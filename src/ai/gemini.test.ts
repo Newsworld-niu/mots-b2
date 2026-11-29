@@ -4,7 +4,12 @@ import { DEFAULT_MODELS, GEMINI_PRESET_MODELS, defaultAiConfig, getAiConfig, san
 import { aiJson, canTranscribeMultimodalAudio, geminiCanSelfHeal, testTextProvider, transcribeViaMultimodalAudio, type JsonRequest } from "./clients.ts";
 import {
   buildGeminiBody,
+  buildGeminiContinuationBody,
   clearGeminiCompatCache,
+  geminiThinkingConfig,
+  stitchJsonContinuation,
+  strictParseJsonObject,
+  trimIncompleteJsonEscape,
   extractSuggestedGeminiModel,
   geminiTranscribeAudio,
   isGeminiModelUnavailable,
@@ -129,7 +134,8 @@ test("buildGeminiBody modes: openapi_schema excludes responseJsonSchema; json_mi
   assert.ok(!("responseSchema" in m.generationConfig) && !("responseJsonSchema" in m.generationConfig));
   assert.match(m.systemInstruction.parts[0].text, /Mark this\.[\s\S]*"properties"/);
   const t = buildGeminiBody("gemini-2.5-flash", req(), "text") as { systemInstruction: { parts: { text: string }[] }; generationConfig: Record<string, unknown> };
-  assert.deepEqual(Object.keys(t.generationConfig).sort(), ["maxOutputTokens", "temperature"]);
+  assert.deepEqual(Object.keys(t.generationConfig).sort(), ["maxOutputTokens", "temperature", "thinkingConfig"]);
+  assert.deepEqual(t.generationConfig.thinkingConfig, { thinkingBudget: 4096 });
   assert.match(t.systemInstruction.parts[0].text, /"properties"/);
   // Gemini 3 keeps its default temperature even when deterministic tasks pass temperature: 0; non-zero creative temperatures still apply
   const g3 = buildGeminiBody("gemini-3.8-flash", req(), "json_schema") as { generationConfig: Record<string, unknown> };
@@ -170,8 +176,9 @@ test("toGeminiOpenApiSchema: number enums become descriptions, string enums (wit
 test("thinking models get output headroom on small budgets; 2.0 / 1.5 stay within 8192", () => {
   assert.equal(geminiMaxOutputTokens("gemini-2.5-flash", 64), 4160);
   assert.equal(geminiMaxOutputTokens("gemini-2.5-pro", 500), 4596);
-  assert.equal(geminiMaxOutputTokens("gemini-3.8-flash", undefined), 12288);
-  assert.equal(geminiMaxOutputTokens("gemini-2.5-flash", 64000), 32768);
+  assert.equal(geminiMaxOutputTokens("gemini-3.8-flash", undefined), 24576);
+  assert.equal(geminiMaxOutputTokens("gemini-2.5-pro", undefined), 28672);
+  assert.equal(geminiMaxOutputTokens("gemini-2.5-flash", 64000), 65536);
   assert.equal(geminiMaxOutputTokens("gemini-2.0-flash", 64), 1024);
   assert.equal(geminiMaxOutputTokens("gemini-1.5-pro", 20000), 8192);
   const body = buildGeminiBody("gemini-2.5-flash", req({ maxTokens: 64 })) as { generationConfig: { maxOutputTokens: number } };
@@ -936,4 +943,341 @@ test("healed model cache is isolated per API key, and stale async heals never ov
   assert.equal(getAiConfig().text.model, "gemini-2.5-flash");
   assert.equal(getAiConfig().lastGoodModel?.gemini, undefined);
   setAiConfig(defaultAiConfig());
+});
+
+/* ---------- output budgets, thinking, relay negotiation, MAX_TOKENS continuation ---------- */
+
+const LIST_SCHEMA = {
+  type: "object",
+  properties: { words: { type: "array", items: { type: "string" } }, note: { type: "string" } },
+  required: ["words", "note"],
+  additionalProperties: false,
+};
+const cut = (text: string, usage?: Record<string, number>) => ({
+  candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "MAX_TOKENS" }],
+  ...(usage ? { usageMetadata: usage } : {}),
+});
+const done = (text: string, usage?: Record<string, number>) => ({
+  candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }],
+  ...(usage ? { usageMetadata: usage } : {}),
+});
+type Body = { systemInstruction?: { parts: { text: string }[] }; contents: Array<{ role: string; parts: Array<Record<string, unknown>> }>; generationConfig: Record<string, unknown> };
+/** A fetcher answering each call with the next prepared Response and keeping every body it was sent. */
+function scripted(responses: Array<() => Response>) {
+  const bodies: Body[] = [];
+  const fetcher: typeof fetch = async (_u, init) => {
+    bodies.push(JSON.parse(String(init?.body)) as Body);
+    const next = responses[bodies.length - 1];
+    if (!next) throw new Error(`unexpected call #${bodies.length}`);
+    return next();
+  };
+  return { fetcher, bodies };
+}
+
+test("geminiMaxOutputTokens: 64k ceiling on 2.5 / 3.x, Pro headroom, light probes, relay aliases within 32768", () => {
+  assert.equal(geminiMaxOutputTokens("gemini-2.5-flash", undefined), 24576);
+  assert.equal(geminiMaxOutputTokens("gemini-2.5-flash", 24576), 28672);
+  assert.equal(geminiMaxOutputTokens("gemini-2.5-pro", 20000), 28192);
+  assert.equal(geminiMaxOutputTokens("gemini-2.5-flash-lite", 16384), 20480);
+  assert.equal(geminiMaxOutputTokens("gemini-3-flash-preview", 16384), 20480);
+  assert.equal(geminiMaxOutputTokens("gemini-3.1-pro-preview", 70000), 65536);
+  assert.equal(geminiMaxOutputTokens("gemini-2.0-flash", undefined), 8192);
+  assert.equal(geminiMaxOutputTokens("my-relay-alias", undefined), 20480);
+  assert.equal(geminiMaxOutputTokens("my-relay-alias", 64), 4160);
+  assert.equal(geminiMaxOutputTokens("my-relay-alias", 64000), 32768);
+});
+
+test("geminiThinkingConfig: bounded per model family, never on 1.5 / 2.0 / aliases / image models", () => {
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-flash"), { thinkingBudget: 4096 });
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-flash", { maxTokens: 64 }), { thinkingBudget: 512 });
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-flash", { thinking: "low" }), { thinkingBudget: 1024 });
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-flash", { thinking: "off", maxTokens: 64 }), { thinkingBudget: 0 });
+  assert.deepEqual(geminiThinkingConfig("models/gemini-2.5-flash-preview-09-2025", { maxTokens: 24576 }), { thinkingBudget: 4096 });
+  assert.equal(geminiThinkingConfig("gemini-2.5-flash-lite"), undefined);
+  assert.equal(geminiThinkingConfig("gemini-2.5-flash-lite", { thinking: "low" }), undefined);
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-flash-lite", { thinking: "off" }), { thinkingBudget: 0 });
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-pro"), { thinkingBudget: 8192 });
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-pro", { thinking: "off" }), { thinkingBudget: 1024 });
+  assert.deepEqual(geminiThinkingConfig("gemini-2.5-pro", { maxTokens: 200 }), { thinkingBudget: 1024 });
+  assert.equal(geminiThinkingConfig("gemini-3-flash-preview"), undefined);
+  assert.deepEqual(geminiThinkingConfig("gemini-3-flash-preview", { thinking: "low" }), { thinkingLevel: "LOW" });
+  assert.deepEqual(geminiThinkingConfig("gemini-3.1-pro-preview", { thinking: "off" }), { thinkingLevel: "LOW" });
+  assert.deepEqual(geminiThinkingConfig("gemini-3.1-flash-lite-preview", { maxTokens: 64 }), { thinkingLevel: "LOW" });
+  assert.equal(geminiThinkingConfig("gemini-3.1-pro-preview", { thinking: "medium" }), undefined);
+  assert.equal(geminiThinkingConfig("gemini-2.0-flash", { thinking: "off" }), undefined);
+  assert.equal(geminiThinkingConfig("gemini-1.5-pro"), undefined);
+  assert.equal(geminiThinkingConfig("my-relay-alias", { thinking: "low" }), undefined);
+  assert.equal(geminiThinkingConfig("gemini-2.5-flash-image", { thinking: "low" }), undefined);
+  const body = buildGeminiBody("gemini-2.0-flash", req()) as Body;
+  assert.equal("thinkingConfig" in body.generationConfig, false);
+  const capped = buildGeminiBody("gemini-2.5-flash", req({ maxTokens: 30000 }), "json_schema", { omitThinkingConfig: true, maxOutputTokensCap: 8192 }) as Body;
+  assert.equal("thinkingConfig" in capped.generationConfig, false);
+  assert.equal(capped.generationConfig.maxOutputTokens, 8192);
+  // gemini-2.5-pro under an 8192 relay cap clamps thinkingBudget strictly below maxOutputTokens (4096) instead of 8192/8192
+  const proCapped = buildGeminiBody("gemini-2.5-pro", req(), "json_schema", { maxOutputTokensCap: 8192 }) as Body;
+  assert.equal(proCapped.generationConfig.maxOutputTokens, 8192);
+  assert.deepEqual(proCapped.generationConfig.thinkingConfig, { thinkingBudget: 4096 });
+});
+
+test("a relay that rejects thinkingConfig is retried without it in json_schema mode, remembered per base|model", async () => {
+  const seen: Array<{ thinking: boolean; schema: boolean }> = [];
+  const fetcher: typeof fetch = async (_u, init) => {
+    const b = JSON.parse(String(init?.body)) as Body;
+    const thinking = "thinkingConfig" in b.generationConfig;
+    seen.push({ thinking, schema: "responseJsonSchema" in b.generationConfig });
+    if (thinking) return json({ error: { code: 400, status: "INVALID_ARGUMENT", message: 'Invalid JSON payload received. Unknown name "thinkingConfig" at \'generation_config\': Cannot find field.' } }, 400);
+    return json(answer('{"ok":true}'));
+  };
+  const opts = { apiKey: KEY, stream: false, geminiBaseUrl: "https://relay-think.example.com", fetcher };
+  assert.deepEqual(await geminiJsonWith("gemini-2.5-flash", req(), opts), { ok: true });
+  assert.deepEqual(seen, [
+    { thinking: true, schema: true },
+    { thinking: false, schema: true },
+  ]);
+  seen.length = 0;
+  assert.deepEqual(await geminiJsonWith("gemini-2.5-flash", req({ schemaName: "other" }), opts), { ok: true });
+  assert.deepEqual(seen, [{ thinking: false, schema: true }]);
+  // the schema mode was never downgraded
+  const { geminiCompatModeFor } = await import("./gemini.ts");
+  assert.equal(geminiCompatModeFor("https://relay-think.example.com", "gemini-2.5-flash", "sample"), "json_schema");
+  // another relay still gets thinkingConfig
+  seen.length = 0;
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req(), { ...opts, geminiBaseUrl: "https://relay-other.example.com", fetcher: async (u, i) => (await fetcher(u, i), json(answer("{}"), 500)) }));
+  assert.equal(seen[0].thinking, true);
+});
+
+test("a relay that caps maxOutputTokens at 8192 is stepped down in json_schema mode and the cap is cached", async () => {
+  const sent: Array<{ max: number; schema: boolean }> = [];
+  const fetcher: typeof fetch = async (_u, init) => {
+    const b = JSON.parse(String(init?.body)) as Body;
+    const max = Number(b.generationConfig.maxOutputTokens);
+    sent.push({ max, schema: "responseJsonSchema" in b.generationConfig });
+    if (max > 8192) return json({ error: { code: 400, message: `maxOutputTokens (${max}) is too large; maximum allowed is 8192` } }, 400);
+    return json(answer('{"ok":true}'));
+  };
+  const opts = { apiKey: KEY, stream: false, geminiBaseUrl: "https://relay-cap.example.com", fetcher };
+  assert.deepEqual(await geminiJsonWith("gemini-2.5-flash", req(), opts), { ok: true });
+  assert.deepEqual(sent, [
+    { max: 24576, schema: true },
+    { max: 16384, schema: true },
+    { max: 8192, schema: true },
+  ]);
+  sent.length = 0;
+  await geminiJsonWith("gemini-2.5-flash", req({ maxTokens: 64000 }), opts);
+  assert.deepEqual(sent, [{ max: 8192, schema: true }]);
+  // a service that refuses even 8192 is not looped on
+  clearGeminiCompatCache();
+  let calls = 0;
+  await assert.rejects(
+    () =>
+      geminiJsonWith("gemini-2.0-flash", req(), {
+        ...opts,
+        fetcher: async () => (calls++, json({ error: { code: 400, message: "max_output_tokens must be at most 4096" } }, 400)),
+      }),
+    /Google Gemini 返回 400/,
+  );
+  assert.equal(calls, 1);
+});
+
+test("MAX_TOKENS continuation (SSE): 2 turns stitched, clean deltas, attachments kept, usage per call, raw-suffix body", async () => {
+  const { getAiUsage, resetAiUsage } = await import("./usage.ts");
+  resetAiUsage();
+  const full = '{"words":["chat","chien","oiseau"],"note":"trois animaux"}';
+  const first = full.slice(0, 22); // {"words":["chat","chie
+  const { fetcher, bodies } = scripted([
+    () => streamOf([sse([{ candidates: [{ content: { parts: [{ text: first.slice(0, 10) }] } }] }, cut(first.slice(10), { promptTokenCount: 100, candidatesTokenCount: 30, thoughtsTokenCount: 50 })])]),
+    () => streamOf([sse([done(full.slice(22), { promptTokenCount: 140, candidatesTokenCount: 20 })])]),
+  ]);
+  const deltas: string[] = [];
+  const attachments = [{ mime: "image/jpeg", data: "PHOTO1" }];
+  const out = await geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA, attachments, maxTokens: 24576 }), { apiKey: KEY, fetcher, onDelta: (d) => deltas.push(d) });
+  assert.deepEqual(out, { words: ["chat", "chien", "oiseau"], note: "trois animaux" });
+  assert.equal(deltas.join(""), full);
+  assert.equal(bodies.length, 2);
+  const cont = bodies[1];
+  assert.equal("responseMimeType" in cont.generationConfig, false);
+  assert.equal("responseJsonSchema" in cont.generationConfig, false);
+  assert.equal("responseSchema" in cont.generationConfig, false);
+  assert.deepEqual(cont.generationConfig.thinkingConfig, { thinkingBudget: 1024 });
+  assert.equal(cont.generationConfig.maxOutputTokens, 28672);
+  assert.deepEqual(cont.contents[0].parts[0], { inlineData: { mimeType: "image/jpeg", data: "PHOTO1" } });
+  assert.deepEqual(cont.contents[1], { role: "model", parts: [{ text: first }] });
+  assert.equal(cont.contents[2].role, "user");
+  assert.match(String(cont.contents[2].parts[0].text), /Continue the JSON output/);
+  assert.match(cont.systemInstruction!.parts[0].text, /Mark this\.[\s\S]*"words"[\s\S]*never restart from `\{`/);
+  const u = getAiUsage();
+  assert.equal(u.calls, 2);
+  assert.equal(u.promptTokens, 240);
+  assert.equal(u.completionTokens, 100);
+});
+
+test("MAX_TOKENS continuation (non-stream): 3 turns, mid-string cuts, overlap dedupe and code fences on the last turn", async () => {
+  const { getAiUsage, resetAiUsage } = await import("./usage.ts");
+  resetAiUsage();
+  const t1 = '{"words":["un","deux","trois","quatre","cinq","six"],"note":"les nombres de un à';
+  const t2 = ' dix, puis onze, douze","words2":';
+  // the last turn repeats the end of the prefix (which a plain join cannot parse) and wraps itself in a fence
+  const t3 = '```json\n"words2":"treize"}\n```';
+  const { fetcher, bodies } = scripted([
+    () => json(cut(t1, { promptTokenCount: 10, candidatesTokenCount: 10 })),
+    () => json(cut(t2, { promptTokenCount: 20, candidatesTokenCount: 10 })),
+    () => json(done(t3, { promptTokenCount: 30, candidatesTokenCount: 5 })),
+  ]);
+  const deltas: string[] = [];
+  const out = await geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher, onDelta: (d) => deltas.push(d) });
+  assert.deepEqual(out, {
+    words: ["un", "deux", "trois", "quatre", "cinq", "six"],
+    note: "les nombres de un à dix, puis onze, douze",
+    words2: "treize",
+  });
+  assert.equal(bodies.length, 3);
+  assert.deepEqual(bodies[2].contents[bodies[2].contents.length - 2], { role: "model", parts: [{ text: t1 + t2 }] });
+  assert.equal(deltas.join(""), `${t1 + t2}"treize"}`);
+  assert.deepEqual(getAiUsage().calls, 3);
+  assert.deepEqual(getAiUsage().promptTokens, 60);
+  assert.deepEqual(getAiUsage().completionTokens, 25);
+});
+
+test("a split escape sequence at the cut is trimmed before the continuation and completed cleanly", async () => {
+  for (const [t1, t2, note] of [
+    ['{"words":[],"note":"il a dit \\', '\\"oui\\""}', 'il a dit "oui"'],
+    ['{"words":[],"note":"caf\\u00', '\\u00e9 cr\\u00e8me"}', "café crème"],
+  ] as const) {
+    clearGeminiCompatCache();
+    const { fetcher, bodies } = scripted([() => json(cut(t1)), () => json(done(t2))]);
+    const out = await geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher });
+    assert.deepEqual(out, { words: [], note });
+    const prefix = bodies[1].contents[bodies[1].contents.length - 2].parts[0].text as string;
+    assert.ok(t1.startsWith(prefix) && t1.length - prefix.length >= 1 && !prefix.endsWith("\\"));
+  }
+});
+
+test("MAX_TOKENS on an already complete object returns it without another call", async () => {
+  const { fetcher, bodies } = scripted([() => json(cut('```json\n{"ok":true}\n```'))]);
+  assert.deepEqual(await geminiJsonWith("gemini-2.5-flash", req(), { apiKey: KEY, stream: false, fetcher }), { ok: true });
+  assert.equal(bodies.length, 1);
+});
+
+test("MAX_TOKENS with no visible text (all thoughts) retries once with the largest budget and low thinking, same schema mode", async () => {
+  const thoughtsOnly = { candidates: [{ content: { parts: [{ text: "hmm…", thought: true }] }, finishReason: "MAX_TOKENS" }] };
+  const { fetcher, bodies } = scripted([() => json(thoughtsOnly), () => json(answer('{"ok":true}'))]);
+  assert.deepEqual(await geminiJsonWith("gemini-2.5-flash", req(), { apiKey: KEY, stream: false, fetcher }), { ok: true });
+  assert.equal(bodies.length, 2);
+  assert.deepEqual(bodies[1].generationConfig.responseJsonSchema, OK_SCHEMA);
+  assert.equal(bodies[1].generationConfig.maxOutputTokens, 65536);
+  assert.deepEqual(bodies[1].generationConfig.thinkingConfig, { thinkingBudget: 1024 });
+  // twice in a row: a clear truncation error, no endless retry
+  const again = scripted([() => json(thoughtsOnly), () => json(thoughtsOnly), () => json(thoughtsOnly)]);
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req(), { apiKey: KEY, stream: false, fetcher: again.fetcher }), /输出太长被截断/);
+  assert.equal(again.bodies.length, 2);
+});
+
+test("exhausted continuations, a turn that adds nothing, or maxContinuations 0 end with the truncation error", async () => {
+  const many = scripted(Array.from({ length: 6 }, (_, i) => () => json(cut(i === 0 ? '{"words":["a"' : `,"w${i}"`))));
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher: many.fetcher }), /输出太长被截断/);
+  assert.equal(many.bodies.length, 4);
+  const empty = scripted([() => json(cut('{"words":["a"')), () => json(done(""))]);
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher: empty.fetcher }), /输出太长被截断/);
+  assert.equal(empty.bodies.length, 2);
+  const prefix = '{"words":["a long repeated prefix of thirty chars"';
+  const repeat = scripted([() => json(cut(prefix)), () => json(cut(prefix.slice(-30)))]);
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher: repeat.fetcher }), /输出太长被截断/);
+  assert.equal(repeat.bodies.length, 2);
+  const off = scripted([() => json(cut('{"words":["a"'))]);
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher: off.fetcher, maxContinuations: 0 }), /输出太长被截断/);
+  assert.equal(off.bodies.length, 1);
+});
+
+test("other finish reasons (OTHER, LANGUAGE), relay-echoed secrets in finish/block reasons, and safety stops on continuation turns", async () => {
+  for (const reason of ["OTHER", "LANGUAGE"]) {
+    await assert.rejects(
+      () => geminiJsonWith("gemini-2.5-flash", req(), { apiKey: KEY, stream: false, fetcher: async () => json({ candidates: [{ content: { parts: [{ text: '{"ok":' }] }, finishReason: reason }] }) }),
+      new RegExp(`未正常完成生成（原因：${reason}）`),
+    );
+  }
+  const relayKey = "custom-relay-secret-999";
+  await assert.rejects(
+    () =>
+      geminiJsonWith("gemini-2.5-flash", req(), {
+        apiKey: relayKey,
+        stream: false,
+        fetcher: async () => json({ candidates: [{ content: { parts: [{ text: "{}" }] }, finishReason: `UPSTREAM_ERR_${relayKey}` }] }),
+      }),
+    (e: unknown) => e instanceof AiError && /未正常完成生成/.test(e.message) && !e.message.includes(relayKey) && e.message.includes("***"),
+  );
+  await assert.rejects(
+    () =>
+      geminiJsonWith("gemini-2.5-flash", req(), {
+        apiKey: relayKey,
+        stream: false,
+        fetcher: async () => json({ promptFeedback: { blockReason: `BLOCKED_${relayKey}` } }),
+      }),
+    (e: unknown) => e instanceof AiError && !e.message.includes(relayKey) && e.message.includes("***"),
+  );
+  // thinking-mode error without literal field name still drops thinkingConfig without downgrading schema
+  const seenModes: boolean[] = [];
+  const res = await geminiJsonWith("gemini-2.5-flash", req({ thinking: "off" }), {
+    apiKey: KEY,
+    stream: false,
+    geminiBaseUrl: "https://relay-think-msg.example.com",
+    fetcher: async (_u, init) => {
+      const b = JSON.parse(String(init?.body)) as Body;
+      seenModes.push("responseJsonSchema" in b.generationConfig);
+      if ("thinkingConfig" in b.generationConfig) {
+        return json({ error: { code: 400, message: "Invalid JSON payload: Budget 0 is invalid. Thinking mode is not supported for this model." } }, 400);
+      }
+      return json(answer('{"ok":true}'));
+    },
+  });
+  assert.deepEqual(res, { ok: true });
+  assert.deepEqual(seenModes, [true, true]);
+
+  const { fetcher } = scripted([() => json(cut('{"words":["a"')), () => json({ candidates: [{ content: { parts: [{ text: ',"b"' }] }, finishReason: "RECITATION" }] })]);
+  await assert.rejects(() => geminiJsonWith("gemini-2.5-flash", req({ schema: LIST_SCHEMA }), { apiKey: KEY, stream: false, fetcher }), /RECITATION/);
+});
+
+test("stitchJsonContinuation, trimIncompleteJsonEscape, strictParseJsonObject and buildGeminiContinuationBody units", () => {
+  // zero overlap wins when it parses, even when the chunk starts with text the prefix ends with
+  assert.deepEqual(stitchJsonContinuation('{"a":"aa', 'aa"}', true), { text: '{"a":"aaaa"}', delta: 'aa"}', progressed: true });
+  assert.deepEqual(stitchJsonContinuation('{"a":"bonjour', 'jour"}', true), { text: '{"a":"bonjourjour"}', delta: 'jour"}', progressed: true });
+  // overlap dedupe on the final turn when only the deduplicated join parses
+  assert.deepEqual(stitchJsonContinuation('{"a":1,"b":', '"b":2}', true), { text: '{"a":1,"b":2}', delta: "2}", progressed: true });
+  assert.deepEqual(stitchJsonContinuation('{"a":1}', "}", true), { text: '{"a":1}', delta: "", progressed: false });
+  // leading space / comma kept as the next JSON character
+  assert.equal(stitchJsonContinuation('{"a":1', ', "b":2}', true).text, '{"a":1, "b":2}');
+  assert.equal(stitchJsonContinuation('{"a":"x', ' y"}', true).text, '{"a":"x y"}');
+  // fences stripped only when the chunk opens with one
+  assert.equal(stitchJsonContinuation('{"a":', '```json\n1}\n```', true).text, '{"a":1}');
+  // nothing that parses: plain join for parseJsonAnswer to judge
+  assert.equal(stitchJsonContinuation('{"a":', "oops", true).text, '{"a":oops');
+  assert.deepEqual(stitchJsonContinuation('{"a":', "", true), { text: '{"a":', delta: "", progressed: false });
+  // intermediate turns drop only long overlaps
+  const p = '{"note":"abcdefghijklmnopqrstuvwxyz';
+  assert.equal(stitchJsonContinuation(p, "uvwxyz0123", false).delta, "uvwxyz0123");
+  assert.equal(stitchJsonContinuation(p, "cdefghijklmnopqrstuvwxyz0123", false).delta, "0123");
+  assert.equal(stitchJsonContinuation(p, "cdefghijklmnopqrstuvwxyz", false).progressed, false);
+
+  assert.equal(trimIncompleteJsonEscape('{"a":"x\\'), '{"a":"x');
+  assert.equal(trimIncompleteJsonEscape('{"a":"x\\u'), '{"a":"x');
+  assert.equal(trimIncompleteJsonEscape('{"a":"x\\u00e'), '{"a":"x');
+  assert.equal(trimIncompleteJsonEscape('{"a":"x\\u00e9'), '{"a":"x\\u00e9');
+  assert.equal(trimIncompleteJsonEscape('{"a":"x\\\\'), '{"a":"x\\\\');
+  assert.equal(trimIncompleteJsonEscape('{"a":"x\\"'), '{"a":"x\\"');
+  assert.equal(trimIncompleteJsonEscape('{"a":1,'), '{"a":1,');
+
+  assert.deepEqual(strictParseJsonObject(' ```json\n{"a":1}\n``` '), { a: 1 });
+  assert.equal(strictParseJsonObject("[1]"), undefined);
+  assert.equal(strictParseJsonObject('{"a":1} trailing'), undefined);
+  assert.equal(strictParseJsonObject('{"a":'), undefined);
+
+  const body = buildGeminiContinuationBody("gemini-3-flash-preview", req({ attachments: [{ mime: "image/png", data: "P" }] }), '{"ok":', { omitThinkingConfig: true, maxOutputTokensCap: 8192 }) as Body;
+  assert.equal("thinkingConfig" in body.generationConfig, false);
+  assert.equal(body.generationConfig.maxOutputTokens, 8192);
+  assert.equal("temperature" in body.generationConfig, false);
+  assert.deepEqual(
+    body.contents.map((c) => c.role),
+    ["user", "model", "user"],
+  );
+  const g3 = buildGeminiContinuationBody("gemini-3-flash-preview", req(), '{"ok":') as Body;
+  assert.deepEqual(g3.generationConfig.thinkingConfig, { thinkingLevel: "LOW" });
 });

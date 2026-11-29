@@ -2311,6 +2311,34 @@
   opacity: 0.5;
   pointer-events: none;
 }
+.read-import-error {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--terra);
+  border-radius: var(--r);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.read-import-error p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.read-import-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.read-import-error-actions .btn {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 12px;
+  max-width: 100%;
+  white-space: normal;
+}
 .read-targets {
   display: flex;
   flex-wrap: wrap;

@@ -77,21 +77,187 @@ Keep rows in reading order (column by column when the list has columns). A trans
 
 When letters are hard to read (blur, glare, a fold, handwriting, small print), give your best reading but say so: set "unsure" to true on that row, and list such words of the running text in "unsureWords" exactly as you transcribed them. Never silently replace an unreadable word with a different word that merely fits the context.`;
 
-export async function recognize(files: Attachment[], signal?: AbortSignal): Promise<Recognized> {
-  const r = await aiJson<Recognized>("vision", {
+const EMPTY_RECOGNIZED: Recognized = { kind: "none", text: "", rows: [], unsureWords: [] };
+
+/** Several pages read one by one, joined in their order: texts with a blank line, rows concatenated, unsure words once each. */
+export function mergeRecognized(parts: Recognized[]): Recognized {
+  const text = parts
+    .map((p) => (typeof p?.text === "string" ? p.text.trim() : ""))
+    .filter(Boolean)
+    .join("\n\n");
+  const rows = parts.flatMap((p) => (Array.isArray(p?.rows) ? p.rows : []));
+  const seen = new Set<string>();
+  const unsureWords: string[] = [];
+  for (const p of parts)
+    for (const w of Array.isArray(p?.unsureWords) ? p.unsureWords : []) {
+      const t = typeof w === "string" ? w.trim() : "";
+      if (t && !seen.has(t)) {
+        seen.add(t);
+        unsureWords.push(t);
+      }
+    }
+  return { kind: text && rows.length ? "mixed" : text ? "text" : rows.length ? "list" : "none", text, rows, unsureWords: unsureWords.slice(0, 500) };
+}
+
+export interface RecognizeOptions {
+  /** Pages read at the same time (default 2). */
+  concurrency?: number;
+  /** Visible answer text as it streams in (all pages together). */
+  onDelta?: (chunk: string) => void;
+  /** Called as each page is read (`index` in the input order). */
+  onPageDone?: (info: { index: number; done: number; total: number; result: Recognized }) => void;
+  /** The JSON request (tests). */
+  request?: typeof aiJson;
+}
+
+const isAbortError = (e: unknown) => (e as Error)?.name === "AbortError";
+const isRateLimited = (e: unknown) => /\b429\b/.test(String((e as Error)?.message ?? ""));
+
+/** One page, one request: small enough that a dense page never runs past the output budget, while keeping other providers within their standard ceiling. */
+async function recognizePage(file: Attachment, signal: AbortSignal | undefined, onDelta: ((chunk: string) => void) | undefined, request: typeof aiJson): Promise<Recognized> {
+  const r = await request<Recognized>("vision", {
     system: RECOGNIZE_SYSTEM,
-    text: files.length > 1 ? `These ${files.length} pages belong together. Read them in order.` : "Read this page.",
-    attachments: files,
+    text: "Read this page.",
+    attachments: [file],
     schema: RECOGNIZE_SCHEMA,
     schemaName: "page",
+    thinking: "low",
+    onDelta,
     signal,
   });
   return {
     kind: ["text", "list", "mixed", "none"].includes(r?.kind) ? r.kind : "none",
     text: typeof r?.text === "string" ? r.text : "",
     rows: Array.isArray(r?.rows) ? r.rows.filter((x) => x && typeof x.word === "string" && x.word.trim()) : [],
-    unsureWords: Array.isArray(r?.unsureWords) ? r.unsureWords.filter((x): x is string => typeof x === "string" && !!x.trim()).slice(0, 200) : [],
+    unsureWords: Array.isArray(r?.unsureWords) ? r.unsureWords.filter((x): x is string => typeof x === "string" && !!x.trim()).slice(0, 500) : [],
   };
+}
+
+/**
+ * Run `count` jobs with at most `limit` in flight, launched in index order; stops launching once `stop()` says so or
+ * a job throws, waits for all in-flight workers to settle, and then rethrows the first error.
+ */
+async function runPool(count: number, limit: number, job: (index: number) => Promise<void>, stop: () => boolean = () => false): Promise<void> {
+  let next = 0;
+  let firstErr: unknown = null;
+  let failed = false;
+  const worker = async () => {
+    while (next < count && !failed && !stop()) {
+      const i = next++;
+      try {
+        await job(i);
+      } catch (e) {
+        if (!failed) {
+          failed = true;
+          firstErr = e;
+        }
+      }
+    }
+  };
+  await Promise.allSettled(Array.from({ length: Math.min(Math.max(1, limit), count) }, worker));
+  if (failed) throw firstErr;
+}
+
+/**
+ * Read photos / scans / PDFs. Several files are read one per request (at most `concurrency` at once) and merged in
+ * their input order, so many pages never share one output budget.
+ */
+export async function recognize(files: Attachment[], signal?: AbortSignal, opts?: RecognizeOptions): Promise<Recognized> {
+  if (!files.length) return { ...EMPTY_RECOGNIZED, rows: [], unsureWords: [] };
+  const request = opts?.request ?? aiJson;
+  if (files.length === 1) {
+    const result = await recognizePage(files[0], signal, opts?.onDelta, request);
+    opts?.onPageDone?.({ index: 0, done: 1, total: 1, result });
+    return result;
+  }
+  const results: Recognized[] = new Array(files.length);
+  let done = 0;
+  await runPool(files.length, opts?.concurrency ?? 2, async (i) => {
+    const result = await recognizePage(files[i], signal, opts?.onDelta, request);
+    results[i] = result;
+    done++;
+    opts?.onPageDone?.({ index: i, done, total: files.length, result });
+  });
+  return mergeRecognized(results);
+}
+
+export interface RecognizeItemsOptions {
+  concurrency?: number;
+  /** Items already read in an earlier pass (by id): reused without asking the AI again. */
+  cached?: ReadonlyMap<string, Recognized>;
+  signal?: AbortSignal;
+  onProgress?: (info: { done: number; total: number; currentName?: string; streamedChars: number }) => void;
+  /** Called as soon as an item is read, so a later failure never loses it. */
+  onItemDone?: (id: string, result: Recognized) => void;
+  request?: typeof aiJson;
+}
+
+/**
+ * Read a list of files one per request, keeping each success and reporting each failure, so a failed or cut-off
+ * page can be retried alone. A 429 stops launching new items in this pass (they are reported as failures to retry);
+ * an abort rejects at once.
+ */
+export async function recognizeItems(
+  items: ReadonlyArray<{ id: string; name?: string; attachment: Attachment }>,
+  opts?: RecognizeItemsOptions,
+): Promise<{ results: Map<string, Recognized>; failures: Array<{ id: string; index: number; name: string; error: Error }> }> {
+  const request = opts?.request ?? aiJson;
+  const signal = opts?.signal;
+  const results = new Map<string, Recognized>();
+  const failures: Array<{ id: string; index: number; name: string; error: Error }> = [];
+  const todo: number[] = [];
+  items.forEach((it, i) => {
+    const hit = opts?.cached?.get(it.id);
+    if (hit) results.set(it.id, hit);
+    else todo.push(i);
+  });
+  const total = items.length;
+  let done = results.size;
+  let streamedChars = 0;
+  let currentName: string | undefined;
+  const progress = () => opts?.onProgress?.({ done, total, currentName, streamedChars });
+  progress();
+  let rateLimited: Error | null = null;
+  const started = new Set<number>();
+  await runPool(
+    todo.length,
+    opts?.concurrency ?? 2,
+    async (n) => {
+      const i = todo[n];
+      const it = items[i];
+      started.add(i);
+      if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+      currentName = it.name;
+      progress();
+      try {
+        const res = await recognizePage(
+          it.attachment,
+          signal,
+          (chunk) => {
+            if (signal?.aborted) return;
+            streamedChars += chunk.length;
+            progress();
+          },
+          request,
+        );
+        if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+        results.set(it.id, res);
+        done++;
+        opts?.onItemDone?.(it.id, res);
+        progress();
+      } catch (e) {
+        if (isAbortError(e) || signal?.aborted) throw e;
+        const error = e instanceof Error ? e : new Error(String(e));
+        if (isRateLimited(error)) rateLimited ??= error;
+        failures.push({ id: it.id, index: i, name: it.name ?? "", error });
+      }
+    },
+    () => rateLimited !== null || !!signal?.aborted,
+  );
+  if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+  if (rateLimited) for (const i of todo) if (!started.has(i)) failures.push({ id: items[i].id, index: i, name: items[i].name ?? "", error: rateLimited });
+  failures.sort((a, b) => a.index - b.index);
+  return { results, failures };
 }
 
 /* ---------- AI 补全释义 ---------- */
@@ -176,23 +342,43 @@ const FILL_SYSTEM = `${FAMILY_RULES}\nYou write flashcard fields for a Chinese l
 - "ipa": the pronunciation in IPA without slashes, or "" if unsure.
 - "example": one short, natural French sentence using the word in that sense (not the given sentence), at the learner's level; "exampleZh": its Chinese translation.`;
 
-/** Fill words in batches; `onProgress` gets how many are done. With `extras`, collocations and a 注意点 too. */
-export async function fillWords(words: FillInput[], onProgress?: (done: number) => void, signal?: AbortSignal, extras = false): Promise<Filled[]> {
+/**
+ * Fill words in batches; `onProgress` gets how many are done. With `extras`, collocations and a 注意点 too.
+ * `opts.onBatch` receives each finished batch at once, so a later failure keeps what was already filled.
+ */
+export async function fillWords(
+  words: FillInput[],
+  onProgress?: (done: number) => void,
+  signal?: AbortSignal,
+  extras = false,
+  opts?: { onBatch?: (batchFilled: Filled[], done: number) => void; request?: typeof aiJson },
+): Promise<Filled[]> {
+  const request = opts?.request ?? aiJson;
   const out: Filled[] = [];
   const BATCH = extras ? 15 : 30;
   for (let i = 0; i < words.length; i += BATCH) {
     const batch = words.slice(i, i + BATCH);
     const lines = batch.map((w) => ({ key: w.key, word: w.word, ...(w.sentence ? { sentence: w.sentence.slice(0, 240) } : {}), ...(w.given ? { given: w.given } : {}), ...(w.maybeMisread ? { maybeMisread: true } : {}) }));
-    const r = await aiJson<{ words: Filled[] }>("text", {
+    const r = await request<{ words: Filled[] }>("text", {
       system: extras ? `${FILL_SYSTEM}\n${EXTRAS_RULES}` : FILL_SYSTEM,
       text: JSON.stringify(lines),
       schema: fillSchema(extras),
       schemaName: "cards",
       signal,
     });
+    if (signal?.aborted) throw new DOMException("已取消", "AbortError");
     const keys = new Set(batch.map((w) => w.key));
-    for (const f of r?.words ?? []) if (f && keys.has(f.key)) out.push({ ...f, fam: cleanFamily(f.fam) });
-    onProgress?.(Math.min(words.length, i + BATCH));
+    const seen = new Set<string>();
+    const filled: Filled[] = [];
+    for (const f of r?.words ?? []) {
+      if (!f || !keys.has(f.key) || seen.has(f.key)) continue;
+      seen.add(f.key);
+      filled.push({ ...f, fam: cleanFamily(f.fam) });
+    }
+    out.push(...filled);
+    const doneCount = out.length;
+    opts?.onBatch?.(filled, doneCount);
+    onProgress?.(doneCount);
   }
   return out;
 }

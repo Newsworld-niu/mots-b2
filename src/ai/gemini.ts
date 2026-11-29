@@ -10,6 +10,9 @@
  *  - retired-model self-healing: newly created Google projects get HTTP 404 ("no longer available to new users") on
  *    `gemini-2.5-*` even while `models.list` still names them; with `allowModelFallback` the request moves to the
  *    model the error suggests, or the best text model of the key's catalog, and reports it through `onModelHealed`
+ *  - output budgets: up to 64k output tokens on 2.5 / 3.x with a bounded thinking budget, a relay that refuses
+ *    `thinkingConfig` or a large `maxOutputTokens` is negotiated down before any schema downgrade, and a JSON answer
+ *    cut off at `MAX_TOKENS` is continued (raw suffix turns, stitched back into one object) a few times
  * The key travels in the `x-goog-api-key` header only, never in the URL.
  */
 import type { Attachment, JsonRequest } from "./clients";
@@ -21,6 +24,12 @@ export { normalizeGeminiModel };
 
 const NAME = "Google Gemini";
 const JSON_TIMEOUT_MS = 120_000;
+/** One deadline for an initial JSON call and all of its MAX_TOKENS continuation turns. */
+const JSON_OVERALL_TIMEOUT_MS = 300_000;
+const DEFAULT_MAX_CONTINUATIONS = 3;
+/** `maxOutputTokens` steps tried when a relay says the requested value is out of range. */
+const MAX_OUTPUT_STEPS = [65536, 32768, 16384, 8192];
+const TRUNCATED = "Google Gemini 的输出太长被截断了，试试少放一些内容";
 const IMAGE_TIMEOUT_MS = 90_000;
 const LIST_TIMEOUT_MS = 30_000;
 
@@ -35,11 +44,18 @@ const noStreamBases = new Set<string>();
 /** Retired models already healed in this visit: `base|model` → the model that answered instead. */
 const healedModels = new Map<string, string>();
 
-/** Clear the in-memory compatibility, streaming and model-healing caches (used in tests). */
+/** `base|model` pairs whose service rejected `thinkingConfig`: it is never sent to them again in this visit. */
+const noThinkingModels = new Set<string>();
+/** `base|model` → the largest `maxOutputTokens` the service accepted after rejecting a bigger one. */
+const maxOutputTokensCaps = new Map<string, number>();
+
+/** Clear the in-memory compatibility, streaming, thinking / output-budget and model-healing caches (used in tests). */
 export function clearGeminiCompatCache(): void {
   compatCache.clear();
   noStreamBases.clear();
   healedModels.clear();
+  noThinkingModels.clear();
+  maxOutputTokensCaps.clear();
 }
 
 /** The mode a request would start with (what 测试连接 reports). */
@@ -56,12 +72,59 @@ export function geminiHeaders(apiKey: string): Record<string, string> {
 
 /**
  * Output budget. Gemini 2.5 / 3.x think by default and `maxOutputTokens` covers the thoughts as well as the answer,
- * so a small request (a 64-token connection probe, a 500-token check) gets room on top for thinking.
+ * so every request gets headroom on top of its visible target (a 64-token probe stays light), up to the 64k output
+ * ceiling of those models; 1.5 / 2.0 stay within 8192; unknown relay aliases within 32768.
  */
 export function geminiMaxOutputTokens(model: string, maxTokens?: number): number {
-  const n = maxTokens ?? 8192;
-  if (/^gemini-(?:2\.0|1\.5)/i.test(normalizeGeminiModel(model))) return Math.min(Math.max(n, 1024), 8192);
-  return Math.min(Math.max(n + 4096, 4096), 32768);
+  const clean = normalizeGeminiModel(model);
+  if (/^gemini-(?:2\.0|1\.5)/i.test(clean)) return Math.min(Math.max(maxTokens ?? 8192, 1024), 8192);
+  if (/^gemini-(?:2\.5|3)/i.test(clean)) {
+    const pro25 = /^gemini-2\.5-pro/i.test(clean);
+    if (maxTokens !== undefined) {
+      const headroom = maxTokens <= 512 ? 4096 : pro25 ? 8192 : 4096;
+      return Math.min(Math.max(maxTokens + headroom, 4096), 65536);
+    }
+    return 20480 + (pro25 ? 8192 : 4096);
+  }
+  return Math.min(Math.max((maxTokens ?? 16384) + 4096, 4096), 32768);
+}
+
+/**
+ * The `thinkingConfig` of a request, or undefined to keep the model's default. Thinking shares `maxOutputTokens`
+ * with the answer, so it is bounded: Flash 4096 (512 for a probe, 1024 when asked low, 0 when off), Pro 8192 (1024
+ * low / probe: Pro cannot turn it off), Flash-Lite only off on request (it does not think by default), Gemini 3
+ * `thinkingLevel: LOW` when asked low / off or for a probe. 1.5 / 2.0 and unknown aliases get none.
+ */
+export function geminiThinkingConfig(model: string, req?: Pick<JsonRequest, "maxTokens" | "thinking">): Record<string, unknown> | undefined {
+  const clean = normalizeGeminiModel(model);
+  if (NOT_TEXT.test(clean)) return undefined;
+  const probe = req?.maxTokens !== undefined && req.maxTokens <= 256;
+  const light = req?.thinking === "off" || req?.thinking === "low" || probe;
+  if (/^gemini-2\.5-flash-lite/i.test(clean)) return req?.thinking === "off" ? { thinkingBudget: 0 } : undefined;
+  if (/^gemini-2\.5-flash/i.test(clean)) {
+    const thinkingBudget = req?.thinking === "off" ? 0 : req?.thinking === "low" ? 1024 : probe ? 512 : 4096;
+    return { thinkingBudget };
+  }
+  if (/^gemini-2\.5-pro/i.test(clean)) return { thinkingBudget: light ? 1024 : 8192 };
+  if (/^gemini-3/i.test(clean)) return light ? { thinkingLevel: "LOW" } : undefined;
+  return undefined;
+}
+
+/** What `buildGeminiBody` must leave out or lower for a service that rejected it. */
+export interface GeminiBodyOptions {
+  omitThinkingConfig?: boolean;
+  maxOutputTokensCap?: number;
+}
+
+const capped = (n: number, cap?: number) => (cap && cap > 0 ? Math.min(n, cap) : n);
+
+/** Keep any positive `thinkingBudget` strictly below `maxOutputTokens` so thoughts never starve JSON or trigger 400 on capped relays. */
+function clampThinkingToOutput(cleanModel: string, tc: Record<string, unknown> | undefined, maxOutputTokens: number): Record<string, unknown> | undefined {
+  if (!tc || typeof tc.thinkingBudget !== "number" || tc.thinkingBudget <= 0) return tc;
+  const minBudget = /^gemini-2\.5-pro/i.test(cleanModel) ? 128 : 0;
+  const maxAllowed = Math.max(minBudget, Math.floor(maxOutputTokens / 2));
+  if (tc.thinkingBudget <= maxAllowed) return tc;
+  return maxOutputTokens > minBudget ? { ...tc, thinkingBudget: maxAllowed } : undefined;
 }
 
 /**
@@ -134,22 +197,132 @@ function geminiTemperature(cleanModel: string, requested?: number): number | und
  * turn); in `json_mime` / `text` modes it also carries the schema. `responseJsonSchema` and `responseSchema` are
  * never sent together.
  */
-export function buildGeminiBody(model: string, req: JsonRequest, mode: GeminiCompatMode = "json_schema"): Record<string, unknown> {
+export function buildGeminiBody(model: string, req: JsonRequest, mode: GeminiCompatMode = "json_schema", opts?: GeminiBodyOptions): Record<string, unknown> {
   const clean = normalizeGeminiModel(model);
   const inline = mode === "json_mime" || mode === "text";
   const systemText = inline ? [req.system, `Answer with one JSON object only, following this JSON schema exactly:\n${JSON.stringify(req.schema)}`].filter((x) => x?.trim()).join("\n\n") : req.system;
   const temp = geminiTemperature(clean, req.temperature);
+  const maxOutputTokens = capped(geminiMaxOutputTokens(clean, req.maxTokens), opts?.maxOutputTokensCap);
+  const thinkingConfig = opts?.omitThinkingConfig ? undefined : clampThinkingToOutput(clean, geminiThinkingConfig(clean, req), maxOutputTokens);
   const generationConfig: Record<string, unknown> = {
     ...(mode === "text" ? {} : { responseMimeType: "application/json" }),
     ...(mode === "json_schema" ? { responseJsonSchema: req.schema } : mode === "openapi_schema" ? { responseSchema: toGeminiOpenApiSchema(req.schema) } : {}),
-    maxOutputTokens: geminiMaxOutputTokens(clean, req.maxTokens),
+    maxOutputTokens,
     ...(temp !== undefined ? { temperature: temp } : {}),
+    ...(thinkingConfig ? { thinkingConfig } : {}),
   };
   return {
     ...(systemText?.trim() ? { systemInstruction: { parts: [{ text: systemText }] } } : {}),
     contents: buildContents(req),
     generationConfig,
   };
+}
+
+const CONTINUE_RULES = [
+  "Your previous answer was cut off by the output limit. The assistant turn above is the exact prefix already written.",
+  "Continue from the exact next character after that prefix so that prefix + continuation forms ONE valid JSON object matching the schema.",
+  "Output ONLY the raw remaining JSON suffix: never repeat any text of the prefix, never restart from `{`, never wrap it in code fences, no commentary.",
+].join("\n");
+const CONTINUE_PROMPT = "Continue the JSON output from the exact character where it stopped. Output only the remaining raw JSON suffix, with no repetition and no markdown fences.";
+
+/**
+ * The request for one continuation turn after a `MAX_TOKENS` cut: the original conversation (attachments included),
+ * the prefix written so far as the model's turn, and a request for the raw suffix. No JSON MIME type or schema (a
+ * suffix is not a JSON value on its own), low thinking, a generous output budget.
+ */
+export function buildGeminiContinuationBody(model: string, req: JsonRequest, prefix: string, opts?: GeminiBodyOptions): Record<string, unknown> {
+  const clean = normalizeGeminiModel(model);
+  const systemText = [req.system, `The answer is ONE JSON object following this JSON schema exactly:\n${JSON.stringify(req.schema)}`, CONTINUE_RULES]
+    .filter((x) => x?.trim())
+    .join("\n\n");
+  const temp = geminiTemperature(clean, 0);
+  const maxOutputTokens = capped(geminiMaxOutputTokens(clean, Math.max(req.maxTokens ?? 24576, 24576)), opts?.maxOutputTokensCap);
+  const thinkingConfig = opts?.omitThinkingConfig ? undefined : clampThinkingToOutput(clean, geminiThinkingConfig(clean, { thinking: "low" }), maxOutputTokens);
+  return {
+    systemInstruction: { parts: [{ text: systemText }] },
+    contents: [...buildContents(req), { role: "model", parts: [{ text: prefix }] }, { role: "user", parts: [{ text: CONTINUE_PROMPT }] }],
+    generationConfig: {
+      maxOutputTokens,
+      ...(temp !== undefined ? { temperature: temp } : {}),
+      ...(thinkingConfig ? { thinkingConfig } : {}),
+    },
+  };
+}
+
+/* ---------- continuation helpers ---------- */
+
+/** `text` parsed when it is (after optional ``` fences) exactly one JSON object, otherwise undefined. */
+export function strictParseJsonObject(text: string): unknown | undefined {
+  const t = text
+    .trim()
+    .replace(/^```(?:json)?[ \t]*\r?\n?/i, "")
+    .replace(/\r?\n?```$/, "")
+    .trim();
+  if (!t.startsWith("{") || !t.endsWith("}")) return undefined;
+  try {
+    const v: unknown = JSON.parse(t);
+    return v && typeof v === "object" && !Array.isArray(v) ? v : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * A cut-off JSON prefix without the escape sequence split at its very end (`\`, or `\u` with 0-3 hex digits) when
+ * the cut falls inside a string, so the continuation starts at a clean character boundary. Anything else is kept.
+ */
+export function trimIncompleteJsonEscape(text: string): string {
+  let inString = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (!inString) {
+      if (c === '"') inString = true;
+      continue;
+    }
+    if (c === '"') {
+      inString = false;
+      continue;
+    }
+    if (c !== "\\") continue;
+    if (i + 1 >= text.length) return text.slice(0, i);
+    if (text[i + 1] === "u") {
+      const rest = text.slice(i + 2);
+      if (rest.length < 4) return /^[0-9a-fA-F]*$/.test(rest) ? text.slice(0, i) : text;
+      i += 5;
+    } else i++;
+  }
+  return text;
+}
+
+/**
+ * Join a continuation chunk onto the prefix. Outer ``` fences are dropped only when the chunk opens with one; the
+ * chunk is otherwise kept as it is (a leading space, quote or comma may be the next JSON character). On the final
+ * turn the plain join wins when it parses, then the shortest boundary overlap that makes it parse; on an
+ * intermediate turn only a long (24+ character) repeated overlap is removed. `progressed` is false when nothing new
+ * was added.
+ */
+export function stitchJsonContinuation(prefix: string, rawChunk: string, isFinal: boolean): { text: string; delta: string; progressed: boolean } {
+  const chunk = rawChunk.trimStart().startsWith("```") ? rawChunk.replace(/^\s*```(?:json)?\r?\n?/i, "").replace(/\r?\n?```\s*$/, "") : rawChunk;
+  if (!chunk) return { text: prefix, delta: "", progressed: false };
+  const most = Math.min(prefix.length, chunk.length, 512);
+  if (isFinal) {
+    if (strictParseJsonObject(prefix + chunk) !== undefined) return { text: prefix + chunk, delta: chunk, progressed: true };
+    for (let k = 1; k <= most; k++) {
+      if (prefix.endsWith(chunk.slice(0, k)) && strictParseJsonObject(prefix + chunk.slice(k)) !== undefined) {
+        return { text: prefix + chunk.slice(k), delta: chunk.slice(k), progressed: chunk.length > k };
+      }
+    }
+    return { text: prefix + chunk, delta: chunk, progressed: true };
+  }
+  let k = 0;
+  for (let n = most; n >= 24; n--) {
+    if (prefix.endsWith(chunk.slice(0, n))) {
+      k = n;
+      break;
+    }
+  }
+  const delta = chunk.slice(k);
+  return { text: prefix + delta, delta, progressed: delta.length > 0 };
 }
 
 /* ---------- errors ---------- */
@@ -192,13 +365,24 @@ const isKeyInvalid = (i: GeminiErrorInfo) => i.reasons.includes("API_KEY_INVALID
 const isRegion = (i: GeminiErrorInfo) =>
   /location is not supported|not available in your (?:country|region)|country, region, or territory is not supported/i.test(`${i.message} ${i.raw}`);
 const isAttachmentIssue = (i: GeminiErrorInfo) => {
-  // Strip responseMimeType / response_mime_type schema fields first (no regex lookbehind needed for older Safari)
-  const stripped = `${i.message} ${i.raw}`.replace(/response_?mime_?type/gi, "");
+  // Strip schema / output-token field names first so "maxOutputTokens is too large" is not misclassified as an attachment error
+  const stripped = `${i.message} ${i.raw}`.replace(/response_?mime_?type|max_?output_?tokens/gi, "");
   return /inline_data|inlineData|mime[\s_-]?type|file size|payload size|too large/i.test(stripped);
+};
+/** The service does not accept the `thinkingConfig` sent (an older relay, a model without thinking controls, or an unsupported budget). */
+const isThinkingConfigIssue = (i: GeminiErrorInfo) =>
+  !isKeyInvalid(i) &&
+  !isAttachmentIssue(i) &&
+  /thinkingConfig|thinking_config|thinkingBudget|thinking_budget|thinkingLevel|thinking_level|thinking\s+(?:mode|is\s+not\s+supported)|budget\s+\d+\s+is\s+invalid/i.test(`${i.message} ${i.raw}`);
+/** The requested `maxOutputTokens` is above what the service / model allows. */
+const isMaxTokensIssue = (i: GeminiErrorInfo) => {
+  const t = `${i.message} ${i.raw}`;
+  return /maxOutputTokens|max_output_tokens/i.test(t) && /exceed|maximum|limit|range|less than|<=|must be|at most|invalid|too large|too big/i.test(t);
 };
 const isSchemaIssue = (i: GeminiErrorInfo) =>
   /responseJsonSchema|response_json_schema|responseSchema|response_schema|generation_config|generationConfig|Unknown name|Invalid JSON payload|schema|response_mime_type|responseMimeType/i.test(`${i.message} ${i.raw}`);
 const detailOf = (i: GeminiErrorInfo, secret?: string) => redactSecrets(String(i.message || i.raw || "").replace(/\s+/g, " ").trim(), secret).slice(0, 200);
+const safeTag = (v: unknown, secret?: string) => redactSecrets(String(v ?? "").replace(/\s+/g, " ").trim(), secret).slice(0, 80);
 
 const MODEL_GONE = /no longer available|not found|is not supported for generateContent|retired|deprecated|shut ?down|discontinued/i;
 
@@ -454,14 +638,21 @@ export async function consumeGeminiResponse(
   return out;
 }
 
-/** The learner-facing error for a blocked, cut-off or empty answer, if any. */
-function answerProblem(a: GeminiAnswer, what = "输出"): AiError | null {
-  if (a.blockReason) return new AiError(`Google Gemini 安全策略拦截了输入内容（${a.blockReason}），请调整文本后重试`);
+/** The learner-facing error for a blocked input or a safety stop, if any. */
+function safetyProblem(a: GeminiAnswer, what = "输出", secret?: string): AiError | null {
+  if (a.blockReason) return new AiError(`Google Gemini 安全策略拦截了输入内容（${safeTag(a.blockReason, secret) || "BLOCKED"}），请调整文本后重试`);
   if (a.finishReason && SAFETY_STOPS.includes(a.finishReason)) {
-    const cats = a.flagged.length ? `：${a.flagged.join(", ")}` : "";
-    return new AiError(`Google Gemini 安全策略拦截了本次${what}（${a.finishReason}${cats}），请调整内容或更换模型重试`);
+    const cats = a.flagged.length ? `：${a.flagged.map((c) => safeTag(c, secret)).filter(Boolean).join(", ")}` : "";
+    return new AiError(`Google Gemini 安全策略拦截了本次${what}（${safeTag(a.finishReason, secret)}${cats}），请调整内容或更换模型重试`);
   }
-  if (a.finishReason === "MAX_TOKENS") return new AiError("Google Gemini 的输出太长被截断了，试试少放一些内容");
+  return null;
+}
+
+/** The learner-facing error for a blocked, cut-off or empty answer, if any. */
+function answerProblem(a: GeminiAnswer, what = "输出", secret?: string): AiError | null {
+  const safety = safetyProblem(a, what, secret);
+  if (safety) return safety;
+  if (a.finishReason === "MAX_TOKENS") return new AiError(TRUNCATED);
   return null;
 }
 
@@ -486,6 +677,8 @@ export interface GeminiOptions {
   onModelHealed?: (fromModel: string, toModel: string) => void;
   /** Single-request probe override (1 步 wizard testing a candidate address without unlocking the saved guard). */
   trustBaseUrl?: boolean;
+  /** JSON answers cut off at MAX_TOKENS are continued at most this many times (default 3; 0 disables it). */
+  maxContinuations?: number;
 }
 
 /** At most this many replacement models are tried after a retired-model 404. */
@@ -598,6 +791,8 @@ export async function geminiJsonWith(model: string, req: JsonRequest, opts: Gemi
   return withModelHealing(model, opts, req.signal, (m) => geminiJsonOnce(m, req, opts));
 }
 
+type GeminiTurn = { answer: GeminiAnswer } | { status: number; info: GeminiErrorInfo };
+
 async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptions): Promise<unknown> {
   guardEndpoint(opts);
   const clean = normalizeGeminiModel(model);
@@ -608,51 +803,137 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
   const modelKey = `${base}|${clean}`;
   const schemaKey = `${modelKey}|${req.schemaName}`;
   const startMode = compatCache.get(schemaKey) ?? compatCache.get(modelKey) ?? "json_schema";
+  const maxContinuations = Math.max(0, Math.floor(opts.maxContinuations ?? DEFAULT_MAX_CONTINUATIONS));
+  const overallTimeoutMs = maxContinuations > 0 ? JSON_OVERALL_TIMEOUT_MS : JSON_TIMEOUT_MS;
+  const deadlineAt = Date.now() + overallTimeoutMs;
   let stream = (opts.stream ?? true) && !(custom && noStreamBases.has(base));
   let streamRetried = false;
   let fellBackFromStream = false;
   let modelFloor: GeminiCompatMode | undefined;
 
-  for (let i = CHAIN.indexOf(startMode); i < CHAIN.length; ) {
-    const mode = CHAIN[i];
-    const url = endpoint(opts, `/models/${encodeURIComponent(clean)}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`);
-    const dl = createRequestDeadline(req.signal, JSON_TIMEOUT_MS, NAME);
-    let answer: GeminiAnswer;
-    try {
-      const r = await dl.wrapRead(
-        fetcher(url, { method: "POST", headers: geminiHeaders(opts.apiKey), body: JSON.stringify(buildGeminiBody(clean, req, mode)), signal: dl.signal }),
-      );
-      if (!r.ok) {
-        if (stream && custom && !streamRetried && [404, 405, 501].includes(r.status)) {
-          // this relay may forward :generateContent only; cache only after :generateContent succeeds
-          void r.body?.cancel().catch(() => undefined);
-          stream = false;
-          streamRetried = true;
-          fellBackFromStream = true;
-          continue;
+  /** One HTTP call (with the relay's stream → generateContent fallback); usage recorded once per answered call. */
+  const call = async (body: Record<string, unknown>, delta?: (chunk: string) => void): Promise<GeminiTurn> => {
+    for (;;) {
+      const left = deadlineAt - Date.now();
+      if (left <= 0) throw new AiError(`${NAME} 请求超时（超过 ${Math.round(overallTimeoutMs / 1000)} 秒未完成），请检查网络或切换接口`);
+      const url = endpoint(opts, `/models/${encodeURIComponent(clean)}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`);
+      const dl = createRequestDeadline(req.signal, Math.min(JSON_TIMEOUT_MS, left), NAME);
+      try {
+        const r = await dl.wrapRead(fetcher(url, { method: "POST", headers: geminiHeaders(opts.apiKey), body: JSON.stringify(body), signal: dl.signal }));
+        if (!r.ok) {
+          if (stream && custom && !streamRetried && [404, 405, 501].includes(r.status)) {
+            // this relay may forward :generateContent only; cache only after :generateContent succeeds
+            void r.body?.cancel().catch(() => undefined);
+            stream = false;
+            streamRetried = true;
+            fellBackFromStream = true;
+            continue;
+          }
+          return { status: r.status, info: await readErrorInfo(r, dl.wrapRead) };
         }
-        const info = await readErrorInfo(r, dl.wrapRead);
-        const downgrade = (r.status === 400 || r.status === 422) && !isKeyInvalid(info) && !isAttachmentIssue(info) && isSchemaIssue(info) && i < CHAIN.length - 1;
-        if (!downgrade) throw geminiError(r.status, info, clean, opts.apiKey);
-        // the field itself is unknown here: every schema of this model needs the next mode
-        if (/Unknown name/i.test(`${info.message} ${info.raw}`)) modelFloor = CHAIN[i + 1];
-        i++;
+        const answer = await consumeGeminiResponse(r, { model: clean, onDelta: delta, read: dl.wrapRead, secret: opts.apiKey });
+        if (fellBackFromStream) noStreamBases.add(base);
+        recordAiUsage({ provider: "gemini", model: clean, promptTokens: answer.promptTokens, completionTokens: answer.completionTokens });
+        return { answer };
+      } finally {
+        dl.cleanup();
+      }
+    }
+  };
+
+  /**
+   * `call`, negotiating what the service refuses before anything else: a rejected `thinkingConfig` is dropped (once)
+   * and a too-large `maxOutputTokens` stepped down (65536 → 32768 → 16384 → 8192), both remembered per base|model,
+   * in the same schema mode.
+   */
+  const send = async (build: (o: GeminiBodyOptions) => Record<string, unknown>, delta?: (chunk: string) => void): Promise<GeminiTurn> => {
+    let thinkingDropped = false;
+    for (;;) {
+      const body = build({ omitThinkingConfig: noThinkingModels.has(modelKey), maxOutputTokensCap: maxOutputTokensCaps.get(modelKey) });
+      const res = await call(body, delta);
+      if ("answer" in res) return res;
+      if (res.status !== 400 && res.status !== 422) return res;
+      const gc = (body.generationConfig ?? {}) as Record<string, unknown>;
+      if (!thinkingDropped && "thinkingConfig" in gc && isThinkingConfigIssue(res.info)) {
+        noThinkingModels.add(modelKey);
+        thinkingDropped = true;
         continue;
       }
-      answer = await consumeGeminiResponse(r, { model: clean, onDelta, read: dl.wrapRead, secret: opts.apiKey });
-    } finally {
-      dl.cleanup();
+      if (!isKeyInvalid(res.info) && isMaxTokensIssue(res.info)) {
+        const sent = Number(gc.maxOutputTokens);
+        const next = MAX_OUTPUT_STEPS.find((n) => n < sent);
+        if (next) {
+          maxOutputTokensCaps.set(modelKey, next);
+          continue;
+        }
+      }
+      return res;
     }
-    if (fellBackFromStream) noStreamBases.add(base);
-    if (modelFloor) compatCache.set(modelKey, modelFloor);
-    if (mode !== startMode && mode !== modelFloor) compatCache.set(schemaKey, mode);
-    recordAiUsage({ provider: "gemini", model: clean, promptTokens: answer.promptTokens, completionTokens: answer.completionTokens });
-    const problem = answerProblem(answer);
-    if (problem) throw problem;
-    if (!answer.text.trim()) throw new AiError("Google Gemini 未返回有效内容，请稍后重试");
-    return parseJsonAnswer(answer.text, NAME);
+  };
+
+  let answer: GeminiAnswer | undefined;
+  let mode: GeminiCompatMode = startMode;
+  for (let i = CHAIN.indexOf(startMode); i < CHAIN.length; ) {
+    mode = CHAIN[i];
+    const m = mode;
+    const res = await send((o) => buildGeminiBody(clean, req, m, o), onDelta);
+    if ("answer" in res) {
+      answer = res.answer;
+      break;
+    }
+    const { status, info } = res;
+    const downgrade = (status === 400 || status === 422) && !isKeyInvalid(info) && !isAttachmentIssue(info) && isSchemaIssue(info) && i < CHAIN.length - 1;
+    if (!downgrade) throw geminiError(status, info, clean, opts.apiKey);
+    // the field itself is unknown here: every schema of this model needs the next mode
+    if (/Unknown name/i.test(`${info.message} ${info.raw}`)) modelFloor = CHAIN[i + 1];
+    i++;
   }
-  throw new AiError("Google Gemini 未返回有效内容，请稍后重试");
+  if (!answer) throw new AiError("Google Gemini 未返回有效内容，请稍后重试");
+  if (modelFloor) compatCache.set(modelKey, modelFloor);
+  if (mode !== startMode && mode !== modelFloor) compatCache.set(schemaKey, mode);
+
+  const answeredMode = mode;
+  let text = "";
+  let continuation = false;
+  let continuationsUsed = 0;
+  let emptyRetried = false;
+  for (;;) {
+    const safety = safetyProblem(answer, "输出", opts.apiKey);
+    if (safety) throw safety;
+    const reason = answer.finishReason;
+    if (reason && reason !== "STOP" && reason !== "MAX_TOKENS")
+      throw new AiError(`Google Gemini 未正常完成生成（原因：${safeTag(reason, opts.apiKey) || "UNKNOWN"}），请重试或更换模型`);
+    if (continuation) {
+      const stitched = stitchJsonContinuation(text, answer.text, reason !== "MAX_TOKENS");
+      if (!stitched.progressed) throw new AiError(TRUNCATED);
+      text = stitched.text;
+      if (stitched.delta) onDelta?.(stitched.delta);
+    } else text = answer.text;
+    if (reason !== "MAX_TOKENS") break;
+
+    const whole = strictParseJsonObject(text);
+    if (whole !== undefined) return whole;
+    if (continuationsUsed >= maxContinuations) throw new AiError(TRUNCATED);
+    continuationsUsed++;
+    let res: GeminiTurn;
+    if (!text.trim()) {
+      // the thoughts ate the whole budget before any visible JSON: once more with the largest budget, thinking low
+      if (emptyRetried) throw new AiError(TRUNCATED);
+      emptyRetried = true;
+      continuation = false;
+      const boosted: JsonRequest = { ...req, maxTokens: 65536, thinking: "low" };
+      res = await send((o) => buildGeminiBody(clean, boosted, answeredMode, o), onDelta);
+    } else {
+      text = trimIncompleteJsonEscape(text);
+      continuation = true;
+      const prefix = text;
+      res = await send((o) => buildGeminiContinuationBody(clean, req, prefix, o));
+    }
+    if (!("answer" in res)) throw geminiError(res.status, res.info, clean, opts.apiKey);
+    answer = res.answer;
+  }
+  if (!text.trim()) throw new AiError("Google Gemini 未返回有效内容，请稍后重试");
+  return parseJsonAnswer(text, NAME);
 }
 
 /** Model ids the key can use for generateContent; the recommended text presets first, then the rest alphabetically. */
@@ -739,7 +1020,7 @@ export async function geminiGenerateImage(model: string, prompt: string, opts: G
     }
   }
   recordAiUsage({ provider: "gemini", model: clean, promptTokens: out.promptTokens, completionTokens: out.completionTokens });
-  const problem = answerProblem(out, "配图");
+  const problem = answerProblem(out, "配图", opts.apiKey);
   if (problem) throw problem;
   const finalImg = visibleImages[visibleImages.length - 1];
   if (finalImg) return new Blob([bytesOf(finalImg.data)], { type: finalImg.mimeType });
@@ -795,8 +1076,8 @@ async function geminiTranscribeOnce(
     dl.cleanup();
   }
   recordAiUsage({ provider: "gemini", model: clean, promptTokens: answer.promptTokens, completionTokens: answer.completionTokens });
-  if (answer.blockReason) throw new AiError(`Google Gemini 安全策略拦截了这段录音（${answer.blockReason}），请重新录一段再试`);
-  const problem = answerProblem(answer, "音频转写");
+  if (answer.blockReason) throw new AiError(`Google Gemini 安全策略拦截了这段录音（${safeTag(answer.blockReason, opts.apiKey) || "BLOCKED"}），请重新录一段再试`);
+  const problem = answerProblem(answer, "音频转写", opts.apiKey);
   if (problem) throw problem;
   return answer.text;
 }

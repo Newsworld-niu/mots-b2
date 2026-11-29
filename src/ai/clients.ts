@@ -34,6 +34,11 @@ export interface JsonRequest {
   messages?: Array<{ role: "user" | "assistant" | "model"; text: string }>;
   /** Visible answer text as it streams in (Gemini). */
   onDelta?: (chunk: string) => void;
+  /**
+   * Reasoning-effort hint (Gemini 2.5 / 3.x): `off` / `low` keep thinking short so the visible JSON is never starved;
+   * left out, the model / task default applies. Other services ignore it.
+   */
+  thinking?: "off" | "low" | "medium";
 }
 
 const NAMES: Record<string, string> = {
