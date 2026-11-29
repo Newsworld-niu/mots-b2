@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpenText, Check, FileUp, Pause, Play, Plus, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowLeft, BookOpenText, Check, FileUp, Pause, Play, Plus, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ready, useAiConfig } from "../ai/config";
@@ -130,6 +130,10 @@ function Library({ presetDone }: { presetDone: Set<string> }) {
   const [title, setTitle] = useState("");
   const [fromFile, setFromFile] = useState(false);
   const [busy, setBusy] = useState<"" | "file" | "ai">("");
+  /** The last file picked, so a failed read can be retried without the picker. */
+  const [lastImportFile, setLastImportFile] = useState<File | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const [streamed, setStreamed] = useState(0);
   const [kind, setKind] = useState<"récit" | "dialogue" | "article">("récit");
   const [length, setLength] = useState(250);
   const [confirm, setConfirm] = useState<string | null>(null);
@@ -159,10 +163,13 @@ function Library({ presetDone }: { presetDone: Set<string> }) {
     go({ page: "read", t: id });
   };
 
-  const onFile = async (file: File | undefined) => {
+  const onFile = async (file: File | undefined | null) => {
     if (!file) return;
     const c = new AbortController();
     ctrl.current = c;
+    setLastImportFile(file);
+    setImportError(null);
+    setStreamed(0);
     setBusy("file");
     try {
       const f = await readImport(file);
@@ -170,16 +177,25 @@ function Library({ presetDone }: { presetDone: Set<string> }) {
       if (f.rows) return toast("这是一张单词表：请到「图鉴 → 卡组 → 导入词」里导入", "warn");
       if (f.attachment) {
         if (!ready.vision(ai)) return toast("图片和 PDF 要先在「我的 → AI 接口」里设置识图服务", "warn");
-        text = (await recognize([f.attachment], c.signal)).text;
+        let chars = 0;
+        text = (await recognize([f.attachment], c.signal, {
+            onDelta: (d) => {
+              chars += d.length;
+              setStreamed(chars);
+            },
+          })).text;
       }
       if (!text.trim()) return toast("没有在里面找到成段的法语", "warn");
-      setDraft(text.trim().slice(0, MAX_TEXT_LENGTH));
+      const clean = text.trim();
+      if (clean.length > MAX_TEXT_LENGTH) toast(`识别内容较长，已截取前 ${MAX_TEXT_LENGTH.toLocaleString()} 个字符`, "info");
+      setDraft(clean.slice(0, MAX_TEXT_LENGTH));
       setFromFile(true);
       if (!title) setTitle(f.name.replace(/\.[^.]+$/, "").slice(0, 80));
     } catch (e) {
-      if (!c.signal.aborted) toast((e as Error).message || "读取失败", "warn");
+      if (!c.signal.aborted) setImportError((e as Error).message || "读取失败");
     } finally {
       setBusy("");
+      setStreamed(0);
     }
   };
 
@@ -325,7 +341,7 @@ function Library({ presetDone }: { presetDone: Set<string> }) {
           />
           <div className="read-actions">
             <label className={`btn btn-ghost ${busy ? "is-disabled" : ""}`}>
-              <FileUp size={16} /> {busy === "file" ? "读取中…" : "从文件或照片"}
+              <FileUp size={16} /> {busy === "file" ? (streamed > 0 ? `读取中（已识别 ${streamed.toLocaleString()} 字）…` : "读取中…") : "从文件或照片"}
               <input
                 type="file"
                 accept={ACCEPT}
@@ -341,6 +357,24 @@ function Library({ presetDone }: { presetDone: Set<string> }) {
               保存并阅读
             </button>
           </div>
+          {importError && (
+            <div className="read-import-error" role="alert">
+              <p>
+                {lastImportFile ? `「${lastImportFile.name}」读取失败：` : "读取失败："}
+                {importError}
+              </p>
+              <div className="read-import-error-actions">
+                {lastImportFile && (
+                  <button className="btn btn-primary btn-sm" onClick={() => void onFile(lastImportFile)} disabled={!!busy}>
+                    <RotateCcw size={15} /> 重试
+                  </button>
+                )}
+                <button className="btn btn-ghost btn-sm" onClick={() => setImportError(null)}>
+                  关闭
+                </button>
+              </div>
+            </div>
+          )}
           <p className="muted small">
             文章只存在这台设备上，会进备份。{draft ? `${wordCount(draft)} 词` : `最多 ${MAX_TEXT_LENGTH} 个字符`}；txt、docx 直接读取，图片和 PDF 用识图服务。
           </p>

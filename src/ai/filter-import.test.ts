@@ -42,3 +42,42 @@ test("malformed or invented selections fail instead of silently importing everyt
     await assert.rejects(filterImport(candidates, "只要名词", "", [], undefined, request), /AI 筛选/);
   }
 });
+
+test("more than 2 photos are filtered 2 images per vision call; selections are unioned in candidate order and page-scoped when scopes exist", async () => {
+  const attachments = [1, 2, 3, 4, 5].map((n) => ({ mime: "image/jpeg", data: `p${n}` }));
+  const seen: string[][] = [];
+  const request = (async (service, req) => {
+    assert.equal(service, "vision");
+    seen.push((req.attachments ?? []).map((a) => a.data));
+    assert.equal(req.thinking, "low");
+    assert.equal(req.maxTokens, undefined);
+    // the first batch picks dormir, the last one chat
+    return { keys: seen.length === 1 ? ["dormir"] : seen.length === 3 ? ["chat", "dormir"] : [] };
+  }) as typeof aiJson;
+  const out = await filterImport(candidates, "只要高亮的词", "", attachments, undefined, request);
+  assert.deepEqual(seen, [["p1", "p2"], ["p3", "p4"], ["p5"]]);
+  assert.deepEqual(out, candidates);
+
+  // Page-scoped filtering prevents batch 1 (pages 1-2) from seeing page 3's excluded exercise word
+  const scopedPayloads: Array<{ candidates: Array<{ key: string }>; source: string }> = [];
+  const scopedReq = (async (_s, req) => {
+    const parsed = JSON.parse(req.text) as { candidates: Array<{ key: string }>; source: string };
+    scopedPayloads.push(parsed);
+    // Batch 1 keeps everything it sees; Batch 2 (page 3) excludes dormir because page 3 shows it in an exercise
+    return { keys: scopedPayloads.length === 1 ? parsed.candidates.map((c) => c.key) : [] };
+  }) as typeof aiJson;
+  const pages = [
+    { attachment: attachments[0], source: "Page 1.", keys: new Set(["chat"]) },
+    { attachment: attachments[1], source: "Page 2.", keys: new Set<string>() },
+    { attachment: attachments[2], source: "Exercice: dormir.", keys: new Set(["dormir"]) },
+  ];
+  const scopedOut = await filterImport(candidates, "忽略练习题里的词", "Page 1.\n\nPage 2.\n\nExercice: dormir.", attachments.slice(0, 3), undefined, scopedReq, pages);
+  assert.deepEqual(scopedPayloads[0].candidates.map((c) => c.key), ["chat"]);
+  assert.deepEqual(scopedPayloads[1].candidates.map((c) => c.key), ["dormir"]);
+  assert.deepEqual(scopedOut, [candidates[0]]);
+
+  // an invented key in any batch fails the whole filter
+  let n = 0;
+  const bad = (async () => (n++ === 1 ? { keys: ["invented"] } : { keys: [] })) as typeof aiJson;
+  await assert.rejects(filterImport(candidates, "只要名词", "", attachments, undefined, bad), /AI 筛选/);
+});

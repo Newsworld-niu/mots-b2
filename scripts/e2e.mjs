@@ -2,6 +2,7 @@
  * Uses CHROME_PATH if set, macOS Chrome if present, or Playwright's bundled Chromium. Writes screenshots and a JSON log to output/. */
 import { chromium } from "playwright";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { crc32, deflateSync } from "node:zlib";
 
 const BASE = (process.env.FR_URL ?? "http://127.0.0.1:5190/").replace(/\/?$/, "/");
 const MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -254,6 +255,7 @@ const ERR = { wrong: "il fait beau", right: "il faisait beau", type: "tense", wh
 const SAY = "Je pense que les écrans prennent trop de place dans la vie des enfants. D'abord, ils dorment moins. Ensuite, ils bougent moins. Cependant, les outils numériques peuvent aussi aider à apprendre.";
 const longDoc = (n) => `Document ${n}. ` + "Selon une étude récente, de plus en plus de jeunes Français choisissent de travailler à distance, mais beaucoup regrettent le manque de contacts avec leurs collègues. ".repeat(5);
 const QS = (doc) => [0, 1, 2].map((a) => ({ doc, q: `Selon le document, la question ${a + 1}…`, options: ["augmente", "diminue", "reste stable"], answer: a, why: "见第一段。", difficulty: a + 1 }));
+const PAGE_WORDS = ["pagezorbalune", "pagezorbadeux", "pagezorbatrois"];
 const MOCK = {
   essay_marking: (k) => (k === 0 ? marks({ task: 3, coherence: 3, socio: 3, lexique: 3, morpho: 3 }, [ERR], LETTER.replace("il fait beau", "il faisait beau")) : marks({ task: 3, coherence: 3, socio: 3, lexique: 5, morpho: 3 }, [], "")),
   essay_model: () => ({ text: "Chère Julie,\n\nMerci mille fois pour ton invitation…", patterns: [{ fr: "Merci mille fois pour", zh: "非常感谢" }] }),
@@ -272,6 +274,8 @@ const MOCK = {
   }),
   debate_question: (k) => ({ question: k === 0 ? "Vous dites que les enfants dorment moins : avez-vous un exemple concret ?" : "Certains diraient que l'école doit utiliser les écrans. Qu'en pensez-vous ?" }),
   speaking_assessment: () => marks({ monologue: 3, interaction: 3, lexique: 3, morpho: 1 }, [{ wrong: "ils bougent moins", right: "ils bougent moins", type: "other", why: "", point: "" }], "Je suis convaincu que…"),
+  // 拍照识别: one page per request; each call answers the next page's word list
+  page: (k) => ({ kind: "list", text: "", rows: [PAGE_WORDS[k % PAGE_WORDS.length]].map((word) => ({ word, article: "", gender: "", pos: "", translation: "测试释义", translationLang: "zh", note: "", example: "", exampleTranslation: "", unsure: false })), unsureWords: [] }),
   ping: () => ({ ok: true }),
   gemini_models: () => ({ ok: true }),
   models_list: () => ({ ok: true }),
@@ -294,6 +298,7 @@ const geminiTask = (body) => {
   if ("monologue" in scores) return "speaking_assessment";
   if ("coherence" in scores) return "essay_marking";
   if ("question" in props) return "debate_question";
+  if ("rows" in props && "unsureWords" in props) return "page";
   if ("ok" in props) return "ping";
   return "?";
 };
@@ -331,7 +336,8 @@ const answerAi = async (route) => {
     try { input = JSON.parse(Array.isArray(user) ? user[0].text : user); } catch {}
   }
   const k = aiCalls.filter((c) => c.name === name).length;
-  aiCalls.push({ name, input, auth: req.headers().authorization, gemini, googKey: req.headers()["x-goog-api-key"], url: req.url() });
+  const images = gemini ? (body.contents ?? []).flatMap((c) => c.parts ?? []).filter((p) => p.inlineData).map((p) => p.inlineData.data) : [];
+  aiCalls.push({ name, input, auth: req.headers().authorization, gemini, googKey: req.headers()["x-goog-api-key"], url: req.url(), images });
   const make = MOCK[name];
   if (!make) return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: { message: `no mock for ${name}` } }) });
   await new Promise((r) => setTimeout(r, 150));
@@ -479,6 +485,48 @@ check("Gemini: usage is counted once per call (2 calls × [prompt 40, output 80 
   const u = JSON.parse(localStorage.getItem("word-atlas:ai-usage:v1") || "{}");
   return u.promptTokens - (prev.promptTokens || 0) === 80 && u.completionTokens - (prev.completionTokens || 0) === 184;
 }, usageBefore));
+
+// 13) 拍照识别 with Gemini: 3 photos are read one per request (never one bundled multi-photo request) and merged
+/** A solid-colour PNG of the given size (distinct photos for the upload). */
+const png = (w, h, [r, g, b]) => {
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const td = Buffer.concat([Buffer.from(type), data]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(td) >>> 0);
+    return Buffer.concat([len, td, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  ihdr.set([8, 2, 0, 0, 0], 8);
+  const raw = Buffer.concat(Array.from({ length: h }, () => Buffer.from([0, ...Array.from({ length: w }, () => [r, g, b]).flat()])));
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
+};
+await p3.goto(BASE + "#/decks", { waitUntil: "networkidle" });
+await p3.getByLabel("新卡组名称").fill("三页照片");
+await p3.getByRole("button", { name: /新建/ }).click();
+await settle(p3, 500);
+await p3.getByRole("button", { name: /导入词（文字 · 拍照 · 文件）/ }).click();
+await p3.getByRole("tab", { name: /拍照识别/ }).click();
+await p3.locator('.extract input[type="file"][multiple]').setInputFiles(
+  [[200, 40, 40], [40, 200, 40], [40, 40, 200]].map((rgb, i) => ({ name: `page${i + 1}.png`, mimeType: "image/png", buffer: png(16 + i * 8, 12 + i * 4, rgb) })),
+);
+await p3.waitForFunction(() => document.querySelectorAll(".extract-photos figure").length === 3, null, { timeout: 10000 }).catch(() => {});
+const beforePages = aiCalls.length;
+await p3.getByRole("button", { name: /找出生词/ }).click();
+await p3.waitForSelector(".extract-item", { timeout: 15000 }).catch(() => {});
+await settle(p3, 400);
+const pageCalls = aiCalls.slice(beforePages).filter((c) => c.name === "page");
+check(
+  "拍照识别 (Gemini): 3 photos go as 3 separate one-photo Gemini requests",
+  pageCalls.length === 3 && pageCalls.every((c) => c.gemini && c.images.length === 1 && c.googKey === "AIzaSy-e2e-key") && new Set(pageCalls.map((c) => c.images[0])).size === 3,
+  `calls=${pageCalls.length} images=${pageCalls.map((c) => c.images.length).join(",")}`,
+);
+const extractText = await p3.locator(".extract").evaluate((el) => el.textContent ?? "").catch(() => "");
+check("拍照识别 (Gemini): the candidates of all three pages are merged into one list", PAGE_WORDS.every((w) => extractText.includes(w)) && /3 张图片/.test(extractText), extractText.slice(0, 120));
+await p3.screenshot({ path: "output/e2e/extract-three-photos.png", fullPage: true });
 
 check("AI studios never reached a real AI service", aiCalls.length > 0 && aiCalls.every((c) => MOCK[c.name]), aiCalls.map((c) => c.name).join(","));
 await ctx3.close();

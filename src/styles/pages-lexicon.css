@@ -1702,6 +1702,39 @@ button.deck-card:hover {
 .extract-busy {
   justify-items: start;
 }
+/* A failed / cut-off step and how to pick it up again (继续识别, 重试筛选, 继续生成). */
+.extract-recovery {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--terra);
+  border-radius: var(--r);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.extract-recovery p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.extract-recovery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.extract-recovery-actions .btn {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 12px;
+  max-width: 100%;
+  white-space: normal;
+}
+.extract-busy small {
+  color: var(--ink-3);
+}
 .extract-photos {
   display: flex;
   flex-wrap: wrap;
