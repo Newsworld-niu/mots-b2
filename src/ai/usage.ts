@@ -23,6 +23,9 @@ export function estimateUsd(provider: string, model: string, promptTokens: numbe
   // Gemini: the most specific names first (image & lite & pro & legacy 2.0 before standard 2.5/3.x flash)
   else if (/flash-lite-image|flash-image/.test(m)) rate = [0.3, 2.5];
   else if (/gemini-(?:2\.5|3\.1|3\.5)-flash-lite/.test(m)) rate = [0.1, 0.4];
+  else if (/gemini-4-(?:carbon|argon)\b/.test(m)) rate = [2.0, 10.0];
+  else if (/gemini-4-neon\b/.test(m)) rate = [3.0, 15.0];
+  else if (/gemini-4-hydrogen\b/.test(m)) rate = [1.5, 7.5];
   else if (/gemini-(?:2\.5|3\.1)-pro|gemini-pro/.test(m)) rate = [1.25, 10.0];
   else if (/gemini-(?:2\.0|1\.5)-flash/.test(m)) rate = [0.15, 0.6];
   else if (m.includes("gemini")) rate = [0.3, 2.5];

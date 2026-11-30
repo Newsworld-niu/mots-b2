@@ -974,7 +974,7 @@ export const MULTIMODAL_AUDIO_STT_SYSTEM =
 export function isMultimodalAudioModel(model: string): boolean {
   const m = model.trim().toLowerCase();
   if (!m) return false;
-  if (/(?:^|\/)gemini-(?:1\.5|2|2\.5|3|flash|pro)/i.test(m)) return true;
+  if (/(?:^|\/)gemini-(?:1\.5|2|2\.5|[3-9]|[1-9]\d+|flash|pro)/i.test(m)) return true;
   if (/(?:^|\/)gpt-4o(?:-[a-z0-9-]+)?-audio/i.test(m) || /(?:^|\/)gpt-audio/i.test(m)) return true;
   if (/(?:^|\/)(?:voxtral|qwen2?-audio|phi-4-multimodal)/i.test(m)) return true;
   return false;

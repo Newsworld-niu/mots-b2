@@ -58,6 +58,8 @@ const healedModels = new Map<string, string>();
 
 /** `base|model` pairs whose service rejected `thinkingConfig`: it is never sent to them again in this visit. */
 const noThinkingModels = new Set<string>();
+/** `base|model` pairs whose relay rejected `includeThoughts` while accepting `thinkingConfig`. */
+const noIncludeThoughtsModels = new Set<string>();
 /** `base|model` → the largest `maxOutputTokens` the service accepted after rejecting a bigger one. */
 const maxOutputTokensCaps = new Map<string, number>();
 
@@ -67,6 +69,7 @@ export function clearGeminiCompatCache(): void {
   noStreamBases.clear();
   healedModels.clear();
   noThinkingModels.clear();
+  noIncludeThoughtsModels.clear();
   maxOutputTokensCaps.clear();
 }
 
@@ -82,21 +85,27 @@ export function geminiHeaders(apiKey: string): Record<string, string> {
   return { "Content-Type": "application/json", "x-goog-api-key": apiKey };
 }
 
+const isGemini3Plus = (cleanModel: string) => /^gemini-(?:[3-9]|[1-9]\d+)(?:[.-]|$)/i.test(cleanModel);
+const isGemini4Plus = (cleanModel: string) => /^gemini-(?:[4-9]|[1-9]\d+)(?:[.-]|$)/i.test(cleanModel);
+const isGemma4Plus = (cleanModel: string) => /^gemma-(?:[4-9]|[1-9]\d+)(?:[.-]|$)/i.test(cleanModel);
+
 /**
- * Output budget. Gemini 2.5 / 3.x think by default and `maxOutputTokens` covers the thoughts as well as the answer,
- * so every request gets headroom on top of its visible target (a 64-token probe stays light), up to the 64k output
- * ceiling of those models; 1.5 / 2.0 stay within 8192; unknown relay aliases within 32768.
+ * Output budget. Gemini 2.5 / 3.x / 4.x think by default and `maxOutputTokens` covers the thoughts as well as the answer,
+ * so every request gets headroom on top of its visible target (a 64-token probe stays light), up to the model's output
+ * ceiling (32k on `gemini-4-argon` / `gemini-4-carbon`, 64k on other 2.5 / 3.x / 4.x); 1.5 / 2.0 stay within 8192;
+ * unknown relay aliases within 32768.
  */
 export function geminiMaxOutputTokens(model: string, maxTokens?: number): number {
   const clean = normalizeGeminiModel(model);
   if (/^gemini-(?:2\.0|1\.5)/i.test(clean)) return Math.min(Math.max(maxTokens ?? 8192, 1024), 8192);
-  if (/^gemini-(?:2\.5|3)/i.test(clean)) {
+  if (isGemini3Plus(clean) || /^gemini-2\.5/i.test(clean)) {
     const pro25 = /^gemini-2\.5-pro/i.test(clean);
+    const ceiling = /^gemini-4-(?:argon|carbon)\b/i.test(clean) ? 32768 : 65536;
     if (maxTokens !== undefined) {
       const headroom = maxTokens <= 512 ? 4096 : pro25 ? 8192 : 4096;
-      return Math.min(Math.max(maxTokens + headroom, 4096), 65536);
+      return Math.min(Math.max(maxTokens + headroom, 4096), ceiling);
     }
-    return 20480 + (pro25 ? 8192 : 4096);
+    return Math.min(20480 + (pro25 ? 8192 : 4096), ceiling);
   }
   return Math.min(Math.max((maxTokens ?? 16384) + 4096, 4096), 32768);
 }
@@ -105,7 +114,9 @@ export function geminiMaxOutputTokens(model: string, maxTokens?: number): number
  * The `thinkingConfig` of a request, or undefined to keep the model's default. Thinking shares `maxOutputTokens`
  * with the answer, so it is bounded: Flash 4096 (512 for a probe, 1024 when asked low, 0 when off), Pro 8192 (1024
  * low / probe: Pro cannot turn it off), Flash-Lite only off on request (it does not think by default), Gemini 3
- * `thinkingLevel: LOW` when asked low / off or for a probe. 1.5 / 2.0 and unknown aliases get none.
+ * `thinkingLevel: LOW` when asked low / off or for a probe, Gemini 4+ `LOW` when light or `MEDIUM` otherwise (since
+ * unbounded default thinking on `gemini-4-neon` can stall >120s before first byte), and Gemma 4+ `MINIMAL` when light
+ * (hosted Gemma 4 accepts binary `MINIMAL` / `HIGH` levels).
  */
 export function geminiThinkingConfig(model: string, req?: Pick<JsonRequest, "maxTokens" | "thinking">): Record<string, unknown> | undefined {
   const clean = normalizeGeminiModel(model);
@@ -118,14 +129,21 @@ export function geminiThinkingConfig(model: string, req?: Pick<JsonRequest, "max
     return { thinkingBudget };
   }
   if (/^gemini-2\.5-pro/i.test(clean)) return { thinkingBudget: light ? 1024 : 8192 };
-  if (/^gemini-3/i.test(clean)) return light ? { thinkingLevel: "LOW" } : undefined;
+  if (isGemini4Plus(clean)) return { thinkingLevel: light ? "LOW" : "MEDIUM" };
+  if (isGemma4Plus(clean)) return light ? { thinkingLevel: "MINIMAL" } : undefined;
+  if (isGemini3Plus(clean)) return light ? { thinkingLevel: "LOW" } : undefined;
   return undefined;
 }
 
-/** What `buildGeminiBody` must leave out or lower for a service that rejected it. */
+/** What `buildGeminiBody` must leave out, lower, or stream-annotate for a service. */
 export interface GeminiBodyOptions {
   omitThinkingConfig?: boolean;
   maxOutputTokensCap?: number;
+  /**
+   * When streaming SSE (`:streamGenerateContent`), ask Gemini to emit `thought: true` chunks during reasoning so HTTP
+   * headers flush within a few seconds and SSE chunks reset the idle deadline continuously (`collector` skips them).
+   */
+  streamThoughts?: boolean;
 }
 
 const capped = (n: number, cap?: number) => (cap && cap > 0 ? Math.min(n, cap) : n);
@@ -194,13 +212,30 @@ function buildContents(req: JsonRequest): GeminiContent[] {
   return turns;
 }
 
+function withStreamThoughts(
+  cleanModel: string,
+  tc: Record<string, unknown> | undefined,
+  streamThoughts?: boolean,
+): Record<string, unknown> | undefined {
+  if (!streamThoughts) return tc;
+  if (tc) {
+    if (typeof tc.thinkingBudget === "number" && tc.thinkingBudget <= 0) return tc;
+    if (tc.thinkingLevel === "MINIMAL") return tc;
+    return { ...tc, includeThoughts: true };
+  }
+  if ((isGemini3Plus(cleanModel) || isGemma4Plus(cleanModel)) && !NOT_TEXT.test(cleanModel)) {
+    return { includeThoughts: true };
+  }
+  return undefined;
+}
+
 /**
- * Gemini 3 is tuned for its default temperature (1.0), and thinking variants omit sampling overrides:
- * an explicit `temperature: 0` from deterministic grading/STT tasks is omitted on `gemini-3*` and `*-thinking` models.
+ * Gemini 3+ / Gemma 4+ thinking models are tuned for their default temperature (1.0), and thinking variants omit
+ * sampling overrides: an explicit `temperature: 0` from deterministic grading/STT tasks is omitted on them.
  */
 function geminiTemperature(cleanModel: string, requested?: number): number | undefined {
   if (/[-/:]thinking\b/i.test(cleanModel)) return undefined;
-  if (/^gemini-3/i.test(cleanModel)) return requested !== undefined && requested > 0 ? requested : undefined;
+  if (isGemini3Plus(cleanModel) || isGemma4Plus(cleanModel)) return requested !== undefined && requested > 0 ? requested : undefined;
   return requested ?? 0;
 }
 
@@ -215,7 +250,8 @@ export function buildGeminiBody(model: string, req: JsonRequest, mode: GeminiCom
   const systemText = inline ? [req.system, `Answer with one JSON object only, following this JSON schema exactly:\n${JSON.stringify(req.schema)}`].filter((x) => x?.trim()).join("\n\n") : req.system;
   const temp = geminiTemperature(clean, req.temperature);
   const maxOutputTokens = capped(geminiMaxOutputTokens(clean, req.maxTokens), opts?.maxOutputTokensCap);
-  const thinkingConfig = opts?.omitThinkingConfig ? undefined : clampThinkingToOutput(clean, geminiThinkingConfig(clean, req), maxOutputTokens);
+  const baseThinking = opts?.omitThinkingConfig ? undefined : clampThinkingToOutput(clean, geminiThinkingConfig(clean, req), maxOutputTokens);
+  const thinkingConfig = opts?.omitThinkingConfig ? undefined : withStreamThoughts(clean, baseThinking, opts?.streamThoughts);
   const generationConfig: Record<string, unknown> = {
     ...(mode === "text" ? {} : { responseMimeType: "application/json" }),
     ...(mode === "json_schema" ? { responseJsonSchema: req.schema } : mode === "openapi_schema" ? { responseSchema: toGeminiOpenApiSchema(req.schema) } : {}),
@@ -249,7 +285,8 @@ export function buildGeminiContinuationBody(model: string, req: JsonRequest, pre
     .join("\n\n");
   const temp = geminiTemperature(clean, 0);
   const maxOutputTokens = capped(geminiMaxOutputTokens(clean, Math.max(req.maxTokens ?? 24576, 24576)), opts?.maxOutputTokensCap);
-  const thinkingConfig = opts?.omitThinkingConfig ? undefined : clampThinkingToOutput(clean, geminiThinkingConfig(clean, { thinking: "low" }), maxOutputTokens);
+  const baseThinking = opts?.omitThinkingConfig ? undefined : clampThinkingToOutput(clean, geminiThinkingConfig(clean, { thinking: "low" }), maxOutputTokens);
+  const thinkingConfig = opts?.omitThinkingConfig ? undefined : withStreamThoughts(clean, baseThinking, opts?.streamThoughts);
   return {
     systemInstruction: { parts: [{ text: systemText }] },
     contents: [...buildContents(req), { role: "model", parts: [{ text: prefix }] }, { role: "user", parts: [{ text: CONTINUE_PROMPT }] }],
@@ -381,11 +418,13 @@ const isAttachmentIssue = (i: GeminiErrorInfo) => {
   const stripped = `${i.message} ${i.raw}`.replace(/response_?mime_?type|max_?output_?tokens/gi, "");
   return /inline_data|inlineData|mime[\s_-]?type|file size|payload size|too large/i.test(stripped);
 };
+const isIncludeThoughtsIssue = (i: GeminiErrorInfo) =>
+  !isKeyInvalid(i) && !isAttachmentIssue(i) && /include[_\s]?thoughts|thought\s+summar/i.test(`${i.message} ${i.raw}`);
 /** The service does not accept the `thinkingConfig` sent (an older relay, a model without thinking controls, or an unsupported budget). */
 const isThinkingConfigIssue = (i: GeminiErrorInfo) =>
   !isKeyInvalid(i) &&
   !isAttachmentIssue(i) &&
-  /thinkingConfig|thinking_config|thinkingBudget|thinking_budget|thinkingLevel|thinking_level|thinking\s+(?:mode|is\s+not\s+supported)|budget\s+\d+\s+is\s+invalid/i.test(`${i.message} ${i.raw}`);
+  /thinkingConfig|thinking_config|thinkingBudget|thinking_budget|thinkingLevel|thinking_level|include[_\s]?thoughts|thought\s+summar|thinking\s+(?:mode|level|is\s+not\s+supported)|budget\s+\d+\s+is\s+invalid/i.test(`${i.message} ${i.raw}`);
 /** The requested `maxOutputTokens` is above what the service / model allows. */
 const isMaxTokensIssue = (i: GeminiErrorInfo) => {
   const t = `${i.message} ${i.raw}`;
@@ -427,26 +466,30 @@ export function extractSuggestedGeminiModel(info: GeminiErrorInfo, failing?: str
 }
 
 /** Models that cannot answer a JSON text request: pictures, speech, embeddings, video, music, live audio, agents. */
-const NOT_TEXT = /image|imagen|tts|embed|aqa|veo|lyria|live|native-audio|robotics|learnlm|computer-use/i;
+const NOT_TEXT = /image|imagen|tts|transcribe|embed|aqa|veo|lyria|live|native-audio|robotics|learnlm|computer-use/i;
+const NOT_CATALOG_DEFAULT = /customtools/i;
 
 /**
- * The text models of a catalog, best first: newest generation first (3 / 3.1 together, then 2.5, then 2.0); inside
- * one generation general Flash, then Pro,
+ * The text models of a catalog, best first: newest generation first (4, then 3 / 3.1 together, then 2.5, then 2.0); inside
+ * one generation general Flash (or 4-hydrogen, the fast free-tier Gemini 4 model), then Pro / frontier (4-neon > 4-argon > 4-carbon),
  * then Flash-Lite; then the newer version; a stable release before a `-preview` / `-exp` of the same version; the
- * shorter (undated) name first. Image / speech / embedding models are never offered, even when nothing else is left.
+ * shorter (undated) name first. Image / speech / embedding / customtools models are never offered by default.
  */
 export function rankGeminiTextModels(models: readonly string[], exclude?: ReadonlySet<string>): string[] {
   const skip = new Set([...(exclude ?? [])].map((m) => normalizeGeminiModel(m)));
-  const ids = [...new Set(models.map((m) => (m ? normalizeGeminiModel(m) : "")))].filter((m) => /^gemini-/i.test(m) && !NOT_TEXT.test(m) && !skip.has(m));
+  const ids = [...new Set(models.map((m) => (m ? normalizeGeminiModel(m) : "")))].filter(
+    (m) => /^gemini-/i.test(m) && !NOT_TEXT.test(m) && !NOT_CATALOG_DEFAULT.test(m) && !skip.has(m),
+  );
   const score = (m: string) => {
     const v = /^gemini-(\d+)(?:\.(\d+))?/i.exec(m);
     const version = v ? Number(v[1]) + Number(`0.${v[2] ?? 0}`) : 0;
     // one generation per half version: 3 and 3.1 together, 2.5 apart from 2.0
     const major = Math.floor(version * 2) / 2;
     const lite = /flash-lite|-lite\b/i.test(m);
-    const tier = /flash/i.test(m) && !lite ? 3 : /pro/i.test(m) ? 2 : lite ? 1 : 0;
+    const tier = (/flash|-hydrogen\b/i.test(m) && !lite) ? 3 : /pro|-neon\b|-argon\b|-carbon\b/i.test(m) ? 2 : lite ? 1 : 0;
+    const g4Sub = /-neon\b/i.test(m) ? 3 : /-argon\b/i.test(m) ? 2 : /-carbon\b/i.test(m) ? 1 : 0;
     const stable = /preview|exp|experimental/i.test(m) ? 0 : 1;
-    return [major, tier, version, stable];
+    return [major, tier, g4Sub, version, stable];
   };
   return ids.sort((a, b) => {
     const sa = score(a);
@@ -798,11 +841,14 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
   const overallTimeoutError = () =>
     new AiError(`${NAME} 请求超时（总耗时超过 ${Math.round(overallTimeoutMs / 1000)} 秒未完成），请检查网络或切换接口`);
 
-  /** One HTTP call (with the relay's stream → generateContent fallback); usage recorded once per answered call. */
-  const call = async (body: Record<string, unknown>, delta?: (chunk: string) => void): Promise<GeminiTurn> => {
+  type GeminiTurnWithBody = { answer: GeminiAnswer } | { status: number; info: GeminiErrorInfo; sentBody: Record<string, unknown> };
+
+  /** One HTTP call (with the relay's stream → generateContent fallback, rebuilding without streamThoughts); usage recorded once per answered call. */
+  const call = async (buildBody: (streaming: boolean) => Record<string, unknown>, delta?: (chunk: string) => void): Promise<GeminiTurnWithBody> => {
     for (;;) {
       const left = deadlineAt - Date.now();
       if (left <= 0) throw overallTimeoutError();
+      const body = buildBody(stream);
       const url = endpoint(opts, `/models/${encodeURIComponent(clean)}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`);
       const dl = createRequestDeadline(req.signal, Math.min(firstByteMs, left), NAME, { maxDurationMs: left });
       try {
@@ -816,7 +862,7 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
             fellBackFromStream = true;
             continue;
           }
-          return { status: r.status, info: await readErrorInfo(r, dl.wrapRead) };
+          return { status: r.status, info: await readErrorInfo(r, dl.wrapRead), sentBody: body };
         }
         const isSse = (r.headers.get("content-type") ?? "").includes("text/event-stream");
         const touchRemaining = () => {
@@ -843,18 +889,32 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
   };
 
   /**
-   * `call`, negotiating what the service refuses before anything else: a rejected `thinkingConfig` is dropped (once)
-   * and a too-large `maxOutputTokens` stepped down (65536 → 32768 → 16384 → 8192), both remembered per base|model,
-   * in the same schema mode.
+   * `call`, negotiating what the service refuses before anything else: a rejected `includeThoughts` is stripped first
+   * (preserving `thinkingLevel` / `thinkingBudget`), then `thinkingConfig` if still rejected, and a too-large
+   * `maxOutputTokens` stepped down (65536 → 32768 → 16384 → 8192), all remembered per base|model in the same schema mode.
    */
   const send = async (build: (o: GeminiBodyOptions) => Record<string, unknown>, delta?: (chunk: string) => void): Promise<GeminiTurn> => {
     let thinkingDropped = false;
+    let thoughtsDropped = false;
     for (;;) {
-      const body = build({ omitThinkingConfig: noThinkingModels.has(modelKey), maxOutputTokensCap: maxOutputTokensCaps.get(modelKey) });
-      const res = await call(body, delta);
+      const res = await call(
+        (streaming) =>
+          build({
+            omitThinkingConfig: noThinkingModels.has(modelKey),
+            maxOutputTokensCap: maxOutputTokensCaps.get(modelKey),
+            streamThoughts: streaming && !noIncludeThoughtsModels.has(modelKey),
+          }),
+        delta,
+      );
       if ("answer" in res) return res;
-      if (res.status !== 400 && res.status !== 422) return res;
-      const gc = (body.generationConfig ?? {}) as Record<string, unknown>;
+      if (res.status !== 400 && res.status !== 422) return { status: res.status, info: res.info };
+      const gc = (res.sentBody.generationConfig ?? {}) as Record<string, unknown>;
+      const tc = gc.thinkingConfig as Record<string, unknown> | undefined;
+      if (!thoughtsDropped && tc && tc.includeThoughts === true && (isIncludeThoughtsIssue(res.info) || isThinkingConfigIssue(res.info))) {
+        noIncludeThoughtsModels.add(modelKey);
+        thoughtsDropped = true;
+        continue;
+      }
       if (!thinkingDropped && "thinkingConfig" in gc && isThinkingConfigIssue(res.info)) {
         noThinkingModels.add(modelKey);
         thinkingDropped = true;
@@ -868,7 +928,7 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
           continue;
         }
       }
-      return res;
+      return { status: res.status, info: res.info };
     }
   };
 
@@ -1050,31 +1110,47 @@ async function geminiTranscribeOnce(
 ): Promise<string> {
   guardEndpoint(opts);
   const clean = normalizeGeminiModel(model);
+  const base = baseKey(opts.geminiBaseUrl);
+  const modelKey = `${base}|${clean}`;
   const fetcher = opts.fetcher ?? aiFetch;
   const temp = geminiTemperature(clean, 0);
-  const dl = createRequestDeadline(opts.signal, IMAGE_TIMEOUT_MS, NAME);
-  let answer: GeminiAnswer;
-  try {
-    const r = await dl.wrapRead(
-      fetcher(endpoint(opts, `/models/${encodeURIComponent(clean)}:generateContent`), {
-        method: "POST",
-        headers: geminiHeaders(opts.apiKey),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: prompts.system }] },
-          contents: [{ role: "user", parts: [{ inlineData: { mimeType: audio.mimeType, data: audio.data } }, { text: prompts.text }] }],
-          generationConfig: {
-            ...(temp !== undefined ? { temperature: temp } : {}),
-            responseMimeType: "application/json",
-            maxOutputTokens: geminiMaxOutputTokens(clean, 4096),
-          },
+  let answer: GeminiAnswer | undefined;
+  let retriedWithoutThinking = false;
+  for (;;) {
+    const tc = noThinkingModels.has(modelKey) ? undefined : geminiThinkingConfig(clean, { thinking: "off" });
+    const dl = createRequestDeadline(opts.signal, IMAGE_TIMEOUT_MS, NAME);
+    try {
+      const r = await dl.wrapRead(
+        fetcher(endpoint(opts, `/models/${encodeURIComponent(clean)}:generateContent`), {
+          method: "POST",
+          headers: geminiHeaders(opts.apiKey),
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: prompts.system }] },
+            contents: [{ role: "user", parts: [{ inlineData: { mimeType: audio.mimeType, data: audio.data } }, { text: prompts.text }] }],
+            generationConfig: {
+              ...(temp !== undefined ? { temperature: temp } : {}),
+              responseMimeType: "application/json",
+              maxOutputTokens: geminiMaxOutputTokens(clean, 4096),
+              ...(tc ? { thinkingConfig: tc } : {}),
+            },
+          }),
+          signal: dl.signal,
         }),
-        signal: dl.signal,
-      }),
-    );
-    if (!r.ok) throw geminiError(r.status, await readErrorInfo(r, dl.wrapRead), clean, opts.apiKey);
-    answer = await consumeGeminiResponse(r, { model: clean, read: dl.wrapRead, secret: opts.apiKey });
-  } finally {
-    dl.cleanup();
+      );
+      if (!r.ok) {
+        const info = await readErrorInfo(r, dl.wrapRead);
+        if (!retriedWithoutThinking && tc && (r.status === 400 || r.status === 422) && isThinkingConfigIssue(info)) {
+          noThinkingModels.add(modelKey);
+          retriedWithoutThinking = true;
+          continue;
+        }
+        throw geminiError(r.status, info, clean, opts.apiKey);
+      }
+      answer = await consumeGeminiResponse(r, { model: clean, read: dl.wrapRead, signal: opts.signal, secret: opts.apiKey });
+      break;
+    } finally {
+      dl.cleanup();
+    }
   }
   recordAiUsage({ provider: "gemini", model: clean, promptTokens: answer.promptTokens, completionTokens: answer.completionTokens });
   if (answer.blockReason) throw new AiError(`Google Gemini 安全策略拦截了这段录音（${safeTag(answer.blockReason, opts.apiKey) || "BLOCKED"}），请重新录一段再试`);

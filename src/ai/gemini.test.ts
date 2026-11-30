@@ -1098,7 +1098,7 @@ test("MAX_TOKENS continuation (SSE): 2 turns stitched, clean deltas, attachments
   assert.equal("responseMimeType" in cont.generationConfig, false);
   assert.equal("responseJsonSchema" in cont.generationConfig, false);
   assert.equal("responseSchema" in cont.generationConfig, false);
-  assert.deepEqual(cont.generationConfig.thinkingConfig, { thinkingBudget: 1024 });
+  assert.deepEqual(cont.generationConfig.thinkingConfig, { thinkingBudget: 1024, includeThoughts: true });
   assert.equal(cont.generationConfig.maxOutputTokens, 28672);
   assert.deepEqual(cont.contents[0].parts[0], { inlineData: { mimeType: "image/jpeg", data: "PHOTO1" } });
   assert.deepEqual(cont.contents[1], { role: "model", parts: [{ text: first }] });
@@ -1370,4 +1370,124 @@ test("streaming idle timeout: active SSE stream exceeding first-byte timeout com
     (e: unknown) => e instanceof AiError && /输出太长被截断/.test(e.message),
   );
   assert.equal(maxTokCalls, 1, "maxContinuations=0 surfaces truncation on the first turn without 3 whole-image retries");
+});
+
+test("Gemini 4 family (neon / hydrogen / carbon / argon): bounded thinkingLevel, temperature=0 omitted, output caps, streaming includeThoughts & relay fallback", async () => {
+  clearGeminiCompatCache();
+  // 1. geminiThinkingConfig bounds Gemini 4+ at LOW for OCR/light and MEDIUM by default, and Gemma 4 at MINIMAL when light
+  assert.deepEqual(geminiThinkingConfig("gemini-4-neon", { thinking: "off", maxTokens: 8192 }), { thinkingLevel: "LOW" });
+  assert.deepEqual(geminiThinkingConfig("gemini-4-neon", { thinking: "low" }), { thinkingLevel: "LOW" });
+  assert.deepEqual(geminiThinkingConfig("gemini-4-neon"), { thinkingLevel: "MEDIUM" });
+  assert.deepEqual(geminiThinkingConfig("gemini-4-carbon", { thinking: "off" }), { thinkingLevel: "LOW" });
+  assert.deepEqual(geminiThinkingConfig("gemma-4-31b-it", { thinking: "off" }), { thinkingLevel: "MINIMAL" });
+  assert.equal(geminiThinkingConfig("gemma-4-31b-it"), undefined);
+  // Explicit customtools selection still keeps thinking controls even though catalog ranking skips it by default
+  assert.deepEqual(geminiThinkingConfig("gemini-3.1-pro-preview-customtools", { thinking: "low" }), { thinkingLevel: "LOW" });
+  assert.equal(geminiThinkingConfig("gemini-001", { thinking: "low" }), undefined, "leading-zero model string is not matched as >= 10");
+
+  // 2. Output token ceilings: 65536 on neon/hydrogen, 32768 on carbon/argon (including MAX_TOKENS empty-thought boost)
+  assert.equal(geminiMaxOutputTokens("gemini-4-neon", 8192), 12288);
+  assert.equal(geminiMaxOutputTokens("gemini-4-neon", 64000), 65536);
+  assert.equal(geminiMaxOutputTokens("gemini-4-hydrogen", 64000), 65536);
+  assert.equal(geminiMaxOutputTokens("gemini-4-carbon", 64000), 32768);
+  assert.equal(geminiMaxOutputTokens("gemini-4-argon", 64000), 32768);
+
+  // 3. Temperature & streamThoughts: temperature=0 omitted on Gemini 4+, skipped on thinkingBudget<=0 / MINIMAL, added on 3+ streams
+  const bOcr = buildGeminiBody("gemini-4-neon", req({ thinking: "off", maxTokens: 8192, temperature: 0 }), "json_schema", { streamThoughts: true }) as Body;
+  assert.equal("temperature" in bOcr.generationConfig, false);
+  assert.deepEqual(bOcr.generationConfig.thinkingConfig, { thinkingLevel: "LOW", includeThoughts: true });
+  const bG25Off = buildGeminiBody("gemini-2.5-flash", req({ thinking: "off" }), "json_schema", { streamThoughts: true }) as Body;
+  assert.deepEqual(bG25Off.generationConfig.thinkingConfig, { thinkingBudget: 0 });
+  const bGemmaMin = buildGeminiBody("gemma-4-31b-it", req({ thinking: "off" }), "json_schema", { streamThoughts: true }) as Body;
+  assert.deepEqual(bGemmaMin.generationConfig.thinkingConfig, { thinkingLevel: "MINIMAL" });
+  const bG3Default = buildGeminiBody("gemini-3-flash-preview", req(), "json_schema", { streamThoughts: true }) as Body;
+  assert.deepEqual(bG3Default.generationConfig.thinkingConfig, { includeThoughts: true });
+  const bCreative = buildGeminiBody("gemini-4-neon", req({ temperature: 0.7 })) as Body;
+  assert.equal(bCreative.generationConfig.temperature, 0.7);
+
+  // 4. Generic relay 400 ("Invalid thinkingConfig") strips ONLY includeThoughts first, keeping thinkingLevel: "LOW" intact
+  const seenConfigs: Array<Record<string, unknown> | undefined> = [];
+  const out = await geminiJsonWith("gemini-4-neon", req({ thinking: "off", maxTokens: 8192 }), {
+    apiKey: KEY,
+    geminiBaseUrl: "https://relay-generic-tc.example.com",
+    fetcher: async (_u, init) => {
+      const parsed = JSON.parse(String(init?.body ?? "{}")) as Body;
+      const tc = parsed.generationConfig.thinkingConfig as Record<string, unknown> | undefined;
+      seenConfigs.push(tc);
+      if (tc?.includeThoughts) {
+        return json({ error: { code: 400, message: "Invalid thinkingConfig payload" } }, 400);
+      }
+      return streamOf([sse([done('{"ok":true}')])]);
+    },
+  });
+  assert.deepEqual(out, { ok: true });
+  assert.deepEqual(seenConfigs, [
+    { thinkingLevel: "LOW", includeThoughts: true },
+    { thinkingLevel: "LOW" },
+  ]);
+  // Subsequent call hits noIncludeThoughtsModels cache and sends { thinkingLevel: "LOW" } directly
+  const cachedConfigs: Array<Record<string, unknown> | undefined> = [];
+  await geminiJsonWith("gemini-4-neon", req({ thinking: "off", maxTokens: 8192 }), {
+    apiKey: KEY,
+    geminiBaseUrl: "https://relay-generic-tc.example.com",
+    fetcher: async (_u, init) => {
+      cachedConfigs.push((JSON.parse(String(init?.body ?? "{}")) as Body).generationConfig.thinkingConfig as Record<string, unknown> | undefined);
+      return streamOf([sse([done('{"ok":true}')])]);
+    },
+  });
+  assert.deepEqual(cachedConfigs, [{ thinkingLevel: "LOW" }]);
+
+  // 5. Custom relay returning 404 on :streamGenerateContent rebuilds :generateContent body with streamThoughts=false
+  const fallbackConfigs: Array<{ url: string; tc: unknown }> = [];
+  await geminiJsonWith("gemini-4-neon", req({ thinking: "off" }), {
+    apiKey: KEY,
+    geminiBaseUrl: "https://relay-nostream-g4.example.com",
+    fetcher: async (u, init) => {
+      const tc = (JSON.parse(String(init?.body ?? "{}")) as Body).generationConfig.thinkingConfig;
+      fallbackConfigs.push({ url: String(u), tc });
+      if (String(u).includes(":streamGenerateContent")) return new Response("not found", { status: 404 });
+      return json(done('{"ok":true}'));
+    },
+  });
+  assert.deepEqual(fallbackConfigs, [
+    { url: "https://relay-nostream-g4.example.com/v1beta/models/gemini-4-neon:streamGenerateContent?alt=sse", tc: { thinkingLevel: "LOW", includeThoughts: true } },
+    { url: "https://relay-nostream-g4.example.com/v1beta/models/gemini-4-neon:generateContent", tc: { thinkingLevel: "LOW" } },
+  ]);
+
+  // 6. Catalog ranking (hydrogen #1 free/Flash tier > neon > argon > carbon), pricing & multimodal audio recognition
+  assert.deepEqual(
+    rankGeminiTextModels([
+      "gemini-4-carbon",
+      "gemini-4-argon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+      "gemini-3.5-transcribe",
+      "gemini-3.1-pro-preview-customtools",
+    ]),
+    ["gemini-4-hydrogen", "gemini-4-neon", "gemini-4-argon", "gemini-4-carbon", "gemini-3.8-flash"],
+  );
+  assert.equal(Math.round(estimateUsd("gemini", "gemini-4-hydrogen", 1_000_000, 1_000_000) * 100) / 100, 9.0);
+  assert.equal(Math.round(estimateUsd("gemini", "gemini-4-carbon", 1_000_000, 1_000_000) * 100) / 100, 12.0);
+  assert.equal(Math.round(estimateUsd("gemini", "gemini-4-neon", 1_000_000, 1_000_000) * 100) / 100, 18.0);
+  const { isMultimodalAudioModel } = await import("./clients.ts");
+  assert.equal(isMultimodalAudioModel("google/gemini-4-neon"), true);
+  assert.equal(isMultimodalAudioModel("gemini-4-hydrogen"), true);
+
+  // 7. Audio transcription on gemini-4-neon passes thinkingLevel: "LOW" and retries without it if relay rejects thinkingConfig
+  const sttSeen: Array<unknown> = [];
+  const blob = new Blob([new Uint8Array([1, 2, 3])], { type: "audio/webm" });
+  const sttCfg = geminiCfg({ geminiBaseUrl: "https://relay-stt-g4.example.com", text: { provider: "gemini", model: "gemini-4-neon" } });
+  await transcribeViaMultimodalAudio(blob, undefined, {
+    cfg: sttCfg,
+    durationSec: 1,
+    fetcher: async (_u, init) => {
+      const gc = (JSON.parse(String(init?.body ?? "{}")) as Body).generationConfig;
+      sttSeen.push(gc.thinkingConfig);
+      if (gc.thinkingConfig) return json({ error: { code: 400, message: "thinkingConfig is not supported" } }, 400);
+      return json(done('{"text":"tout va bien"}'));
+    },
+  });
+  assert.deepEqual(sttSeen, [{ thinkingLevel: "LOW" }, undefined]);
+  clearGeminiCompatCache();
 });
