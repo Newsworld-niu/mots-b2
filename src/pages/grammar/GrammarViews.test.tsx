@@ -220,3 +220,38 @@ test("todo search counts only points in the todo groups", () => {
   assert.ok(screen.getByText("待复习中没有匹配的语法点，可切到「按等级」或「按专题」查看。"));
   assert.equal(screen.queryByRole("group", { name: "分组展开控制" }), null);
 });
+
+test("overview layout: head tool bar, three entries in 今天练什么, 语篇综合训练 as a full-width section after the grid", () => {
+  setGram({});
+  renderOverview();
+  const headBar = document.querySelector(".page-head > .gram-head-bar");
+  assert.ok(headBar, "head tool bar missing");
+  assert.ok(headBar.querySelector('nav.gram-level-jump[aria-label="按等级直达"]'));
+  assert.ok(headBar.querySelector('.gram-own-tools[role="group"][aria-label="添加自己的语法"]'));
+
+  const actions = screen.getByRole("region", { name: "今天练什么" });
+  assert.ok(actions.querySelector(".gram-act-main"));
+  assert.ok(actions.querySelector(".gram-hub-link"));
+  assert.ok(within(actions).getByRole("button", { name: /^TCF（18 题 · 15:00）/ }));
+  assert.equal(within(actions).queryByRole("group", { name: "语篇筛选" }), null);
+
+  const disc = screen.getByRole("region", { name: "语篇综合训练" });
+  assert.ok(disc.classList.contains("gram-discourse-sec"));
+  assert.equal(disc.previousElementSibling?.classList.contains("gram-home-grid"), true);
+  assert.ok(within(disc).getByRole("group", { name: "语篇筛选" }));
+  assert.equal(disc.querySelectorAll(".gram-discourse-list > li").length, 6);
+  assert.ok(within(disc).getByRole("button", { name: /^展开其余 \d+ 篇$/ }));
+});
+
+test("语法集 view marks the empty state and keeps one 新建 form when the first set is added", async () => {
+  renderOverview();
+  fireEvent.click(screen.getByRole("button", { name: "语法集", pressed: false }));
+  const form = document.querySelector("form.deck-new");
+  assert.ok(form);
+  assert.ok(document.querySelector(".gram-decks.is-empty > .gram-deck-grid.is-empty > .gram-deck-new-item > form.deck-new"));
+  fireEvent.change(screen.getByLabelText("新语法集名称"), { target: { value: "Edito B2 第 3 课" } });
+  fireEvent.click(screen.getByRole("button", { name: /新建$/ }));
+  await waitFor(() => assert.equal(document.querySelectorAll(".gram-deck-item").length, 1));
+  assert.equal(document.querySelector(".gram-decks.is-empty"), null);
+  assert.equal(document.querySelector("form.deck-new"), form);
+});

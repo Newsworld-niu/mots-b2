@@ -376,37 +376,39 @@ export function Overview({
         <p className="lede">
           每个语法点都有精讲、判断顺序、规律表和正误对比；练习覆盖它的每条规则和每个易错点。一轮做错得多，就会更早回来；哪一部分常错，那一部分就出得多。
         </p>
-        {levelJump.length > 0 && (
-          <nav className="gram-level-jump" aria-label="按等级直达">
-            <span className="gram-level-jump-label">直达等级</span>
-            {levelJump.map(({ lv, count }) => (
-              <button
-                key={lv}
-                type="button"
-                className={`chip-btn gram-level-jump-btn ${lv === priorityLevel ? "is-priority" : ""}`}
-                aria-label={`直达 ${lv}${lv === priorityLevel ? "（当前起点）" : ""}，共 ${count} 项`}
-                onClick={() => jumpToLevel(lv)}
-              >
-                <span className="gram-level-jump-lv">{lv}</span>
-                {lv === priorityLevel && (
-                  <small className="gram-level-jump-tag" aria-hidden="true">
-                    起点
+        <div className="gram-head-bar">
+          {levelJump.length > 0 && (
+            <nav className="gram-level-jump" aria-label="按等级直达">
+              <span className="gram-level-jump-label">直达等级</span>
+              {levelJump.map(({ lv, count }) => (
+                <button
+                  key={lv}
+                  type="button"
+                  className={`chip-btn gram-level-jump-btn ${lv === priorityLevel ? "is-priority" : ""}`}
+                  aria-label={`直达 ${lv}${lv === priorityLevel ? "（当前起点）" : ""}，共 ${count} 项`}
+                  onClick={() => jumpToLevel(lv)}
+                >
+                  <span className="gram-level-jump-lv">{lv}</span>
+                  {lv === priorityLevel && (
+                    <small className="gram-level-jump-tag" aria-hidden="true">
+                      起点
+                    </small>
+                  )}
+                  <small className="gram-level-jump-count" aria-hidden="true">
+                    {count}
                   </small>
-                )}
-                <small className="gram-level-jump-count" aria-hidden="true">
-                  {count}
-                </small>
-              </button>
-            ))}
-          </nav>
-        )}
-        <div className="gram-own-tools" role="group" aria-label="添加自己的语法">
-          <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
-            <Plus size={16} /> 添加语法点
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={() => setCapturing(true)}>
-            <ScanText size={16} /> 导入讲义（拍照 · AI · 文件）
-          </button>
+                </button>
+              ))}
+            </nav>
+          )}
+          <div className="gram-own-tools" role="group" aria-label="添加自己的语法">
+            <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+              <Plus size={16} /> 添加语法点
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => setCapturing(true)}>
+              <ScanText size={16} /> 导入讲义（拍照 · AI · 文件）
+            </button>
+          </div>
         </div>
       </header>
       <GrammarFormSheet open={adding} title="添加语法点" onClose={() => setAdding(false)} form={adding ? { mode: "create", onDone: () => setAdding(false) } : null} />
@@ -421,11 +423,14 @@ export function Overview({
                   {started} / {data.points.length}
                 </dd>
               </div>
-              <div>
+              <div className={due.length > 0 ? "is-due" : undefined}>
                 <dt>该复习</dt>
                 <dd>{due.length}</dd>
               </div>
             </dl>
+            <div className="gram-prog-track" aria-hidden="true">
+              <span style={{ width: `${(started / Math.max(1, data.points.length)) * 100}%` }} />
+            </div>
             {due.length > 0 ? (
               <button className="btn btn-primary btn-xl" onClick={review}>
                 复习 {due.length} 个语法点（约 {due.length * REVIEW_ROUND} 题） <ArrowRight size={18} />
@@ -485,35 +490,39 @@ export function Overview({
           </div>
 
           <a className="gram-hub-link" href="#/grammar?sheet=1">
-            <Columns3 size={20} />
-            <span>
+            <span className="gram-hub-icon" aria-hidden="true">
+              <Columns3 size={18} />
+            </span>
+            <span className="gram-hub-text">
               <b>语法规律总表 &amp; 易混辨析中心</b>
               <small>
                 {data.matrices?.length ? `${data.matrices.length} 张横向对比表 · ` : ""}全部语法点的口诀与判断顺序 · 可打印
               </small>
             </span>
-            <ArrowRight size={17} />
+            <ArrowRight size={17} aria-hidden="true" className="gram-hub-arrow" />
           </a>
 
-          <div className="panel gram-discourse-box">
-            <div className="gram-discourse-head">
+          <div className="panel gram-sprint-box">
+            <div className="gram-sprint-head">
               <h2 className="eyebrow">
-                <Clock size={13} style={{ verticalAlign: "-2px", marginRight: 4 }} />
+                <Clock size={14} aria-hidden="true" className="gram-sprint-clock" />
                 TCF / TEF 限时语言结构冲刺
               </h2>
               {(examTrack === "tcf" || examTrack === "tef") && (
                 <span className="chip chip-status is-done">当前轨道：{TRACK_META[examTrack].shortName}</span>
               )}
             </div>
-            <p className="muted small">全真倒计时 + 排除干扰项 + 699 分制与 NCLC 换算；错题自动排入对应语法点复习。</p>
-            <div className="chips">
+            <p className="muted small gram-sprint-desc">全真倒计时 + 排除干扰项 + 699 分制与 NCLC 换算；错题自动排入对应语法点复习。</p>
+            <div className="gram-sprint-btns">
               <button
                 type="button"
                 className={`btn btn-sm ${examTrack === "tef" ? "btn-ghost" : "btn-primary"}`}
                 onClick={() => go({ page: "grammar", sprint: "tcf" })}
               >
-                TCF（18 题 · 15:00）
-                {latestStructLog.tcf?.scaledScore !== undefined && ` · 最近 ${latestStructLog.tcf.scaledScore}`}
+                <span>
+                  TCF（18 题 · 15:00）
+                  {latestStructLog.tcf?.scaledScore !== undefined && ` · 最近 ${latestStructLog.tcf.scaledScore}`}
+                </span>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -521,87 +530,19 @@ export function Overview({
                 className={`btn btn-sm ${examTrack === "tef" ? "btn-primary" : "btn-ghost"}`}
                 onClick={() => go({ page: "grammar", sprint: "tef" })}
               >
-                TEF（40 题 · 30:00）
-                {latestStructLog.tef?.scaledScore !== undefined && ` · 最近 ${latestStructLog.tef.scaledScore}`}
+                <span>
+                  TEF（40 题 · 30:00）
+                  {latestStructLog.tef?.scaledScore !== undefined && ` · 最近 ${latestStructLog.tef.scaledScore}`}
+                </span>
                 <ArrowRight size={15} />
               </button>
             </div>
           </div>
 
-          <div className="panel gram-discourse-box">
-            <div className="gram-discourse-head">
-              <h2 className="eyebrow">语篇综合训练 · {DISCOURSE_EXERCISES.length} 篇</h2>
-              <span className="muted small">跨句时态与改错，提交即同步掌握度</span>
-            </div>
-            <div className="chips" role="group" aria-label="语篇筛选">
-              {(
-                [
-                  ["all", `全部 ${DISCOURSE_EXERCISES.length}`],
-                  ["b2", `B2 核心 ${b2Count}`],
-                  ["fix", `改错 ${fixCount}`],
-                  ["todo", `未练 ${todoCount}`],
-                ] as const
-              ).map(([k, label]) => (
-                <button
-                  key={k}
-                  type="button"
-                  className={`chip-btn ${discFilter === k ? "is-on" : ""}`}
-                  aria-pressed={discFilter === k}
-                  onClick={() => setDiscFilter(k)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            {filteredDiscourse.length === 0 ? (
-              <p className="muted small">该筛选下暂无篇章。</p>
-            ) : (
-              <>
-                <ul className="gram-discourse-list">
-                  {visibleDiscourse.map((ex) => (
-                    <li key={ex.id}>
-                      <button type="button" className="gram-discourse-item" onClick={() => onDiscourse(ex)}>
-                        <span>
-                          <span>
-                            <span className="chip">{ex.level}</span> {ex.kind === "fix" && <span className="chip">改错</span>}{" "}
-                            {isPassagePractised(ex) && <span className="chip chip-status is-done">已练</span>} <b>{ex.title}</b>
-                          </span>
-                          <small>{ex.subtitle}</small>
-                        </span>
-                        <ArrowRight size={15} />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                {filteredDiscourse.length > 6 && (
-                  <button type="button" className="link small" onClick={() => setExpandAllDisc((v) => !v)}>
-                    {expandAllDisc ? "收起" : `展开其余 ${filteredDiscourse.length - 6} 篇`}
-                  </button>
-                )}
-              </>
-            )}
-          </div>
         </section>
 
         <section className="gram-catalog" aria-label="语法目录">
           <div className="gram-catalog-tools">
-            {!decksView && (
-              <label className="gram-search">
-                <Search size={16} aria-hidden />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => changeQuery(e.target.value)}
-                  placeholder="搜标题、法语术语、口诀、连词或代词…"
-                  aria-label="搜索语法点"
-                />
-                {query && (
-                  <button type="button" className="gram-search-clear" onClick={() => changeQuery("")} aria-label="清空搜索">
-                    <X size={14} />
-                  </button>
-                )}
-              </label>
-            )}
             <div className="segmented gram-view-switch" role="group" aria-label="目录视图">
               {(
                 [
@@ -626,6 +567,23 @@ export function Overview({
               >
                 我添加的 <small>{mineCount}</small>
               </button>
+            )}
+            {!decksView && (
+              <label className="gram-search">
+                <Search size={16} aria-hidden />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => changeQuery(e.target.value)}
+                  placeholder="搜标题、法语术语、口诀、连词或代词…"
+                  aria-label="搜索语法点"
+                />
+                {query && (
+                  <button type="button" className="gram-search-clear" onClick={() => changeQuery("")} aria-label="清空搜索">
+                    <X size={14} />
+                  </button>
+                )}
+              </label>
             )}
           </div>
           {decksView && <GrammarDeckList data={data} onStart={onStart} />}
@@ -712,6 +670,66 @@ export function Overview({
           })}
         </section>
       </div>
+
+      <section className="panel gram-discourse-sec" aria-label="语篇综合训练">
+        <div className="gram-discourse-sec-head">
+          <div className="gram-discourse-sec-title">
+            <h2 className="eyebrow">语篇综合训练 · {DISCOURSE_EXERCISES.length} 篇</h2>
+            <p className="muted small">跨句时态与改错，提交即同步掌握度</p>
+          </div>
+          <div className="chips gram-discourse-filters" role="group" aria-label="语篇筛选">
+            {(
+              [
+                ["all", `全部 ${DISCOURSE_EXERCISES.length}`],
+                ["b2", `B2 核心 ${b2Count}`],
+                ["fix", `改错 ${fixCount}`],
+                ["todo", `未练 ${todoCount}`],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                className={`chip-btn ${discFilter === k ? "is-on" : ""}`}
+                aria-pressed={discFilter === k}
+                onClick={() => setDiscFilter(k)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {filteredDiscourse.length === 0 ? (
+          <p className="muted small">该筛选下暂无篇章。</p>
+        ) : (
+          <>
+            <ul className="gram-discourse-list">
+              {visibleDiscourse.map((ex) => (
+                <li key={ex.id}>
+                  <button type="button" className="gram-discourse-item" onClick={() => onDiscourse(ex)}>
+                    <span className="gram-discourse-body">
+                      <span className="gram-discourse-badges">
+                        <span className="chip gram-discourse-level">{ex.level}</span>
+                        {ex.kind === "fix" && <span className="chip">改错</span>}
+                        {isPassagePractised(ex) && <span className="chip chip-status is-done">已练</span>}
+                      </span>
+                      <b>{ex.title}</b>
+                      <small>{ex.subtitle}</small>
+                    </span>
+                    <ArrowRight size={15} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {filteredDiscourse.length > 6 && (
+              <div className="gram-discourse-more">
+                <button type="button" className="link small" onClick={() => setExpandAllDisc((v) => !v)}>
+                  {expandAllDisc ? "收起" : `展开其余 ${filteredDiscourse.length - 6} 篇`}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
     </div>
   );
 }

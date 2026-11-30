@@ -95,9 +95,9 @@ export function GrammarDeckList({ data, onStart }: { data: GrammarData; onStart:
     onStart(steps, { mode: "round", label: `语法集 · ${deck.name}`, again: () => deckRound(data, store.get().progress.grammarDecks?.find((d) => d.id === deck.id) ?? deck) });
   };
   return (
-    <div className="gram-decks" aria-label="语法集">
+    <div className={`gram-decks ${sorted.length === 0 ? "is-empty" : ""}`} aria-label="语法集">
       <p className="muted small gram-decks-note">把一课、一个专题的语法点放进一个语法集（文件夹）。同一个语法点可以在几个语法集里，复习进度只有一份。</p>
-      <ul className="deck-grid gram-deck-grid">
+      <ul className={`deck-grid gram-deck-grid ${sorted.length === 0 ? "is-empty" : ""}`}>
         {sorted.map((d, i) => {
           const st = deckStats(d, byId, gram, now);
           return (
@@ -127,10 +127,13 @@ export function GrammarDeckList({ data, onStart }: { data: GrammarData; onStart:
             </li>
           );
         })}
-        <li>
+        <li className="gram-deck-new-item">
           <form className="deck-card deck-new" onSubmit={add}>
             <span className="deck-name">
-              <FolderPlus size={17} aria-hidden /> 新建语法集
+              <span className="gram-deck-new-icon" aria-hidden="true">
+                <FolderPlus size={17} aria-hidden />
+              </span>{" "}
+              新建语法集
             </span>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="例如《Edito B2》第 3 课" maxLength={MAX_DECK_NAME} aria-label="新语法集名称" />
             <button className="btn btn-primary btn-sm" disabled={!name.trim()}>
