@@ -729,6 +729,16 @@ const readB64JpegSof = (b64) => {
   return null;
 };
 const p4 = await ctx3.newPage();
+await p4.addInitScript(() => {
+  localStorage.setItem(
+    "word-atlas:ai:v1",
+    JSON.stringify({
+      keys: { gemini: "AIzaSy-e2e-key" },
+      text: { provider: "gemini", model: "gemini-2.5-flash" },
+      vision: { provider: "gemini", model: "gemini-2.5-flash" },
+    }),
+  );
+});
 p4.on("pageerror", (e) => errors.push(String(e)));
 await p4.goto(BASE + "#/grammar", { waitUntil: "networkidle" });
 await settle(p4, 400);
