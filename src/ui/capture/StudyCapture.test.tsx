@@ -310,3 +310,40 @@ test("PipeListInput keeps spaces & trailing pipes, ExprForm clears optional fiel
   assert.equal(screen.queryByText("au demeurant"), null, "saved candidate removed from list");
   assert.ok(screen.getByText("du reste"), "unsaved candidate kept in list");
 });
+
+test("StudyCaptureSheet accepts camera JPEGs with empty file.type and auto-recovers from a single-page Gemini 120s timeout", async () => {
+  let pageTries = 0;
+  const reqTimeoutOnce = (async (_job: string, req: JsonRequest) => {
+    if (req.schemaName === "study_material_page") {
+      pageTries++;
+      if (pageTries === 1) {
+        throw new Error("Google Gemini 请求超时（超过 120 秒未完成），请检查网络或切换接口");
+      }
+      return PAGES.photo1;
+    }
+    if (req.schemaName === "grammar_extract") {
+      return { items: [grammar("虚拟式（课堂讲义）", "le subjonctif", "subjonctif", [drill("Il faut que tu [viennes] demain.", ["viens", "viendras"])])] };
+    }
+    return { items: [] };
+  }) as unknown as typeof aiJson;
+
+  render(
+    <StudyCaptureSheet
+      defaultTargets={["grammar"]}
+      onDone={() => {}}
+      deps={{
+        request: reqTimeoutOnce,
+        readPhoto: async (f) => ({ mime: "image/jpeg", data: "photo1", name: f.name, width: 1200, height: 1600 }),
+      }}
+    />,
+  );
+  const input = document.querySelector('input[type="file"][accept="image/*"]') as HTMLInputElement;
+  // Android / WebView camera roll file often arrives with empty MIME type ""
+  const camFile = new File(["raw"], "IMG_20261130_140851.jpg", { type: "" });
+  await act(async () => {
+    fireEvent.change(input, { target: { files: [camFile] } });
+  });
+  fireEvent.click(screen.getByRole("button", { name: /识别 1 张讲义/ }));
+  await screen.findByText("虚拟式（课堂讲义）");
+  assert.equal(pageTries, 2, "retried automatically after the first timeout without showing 0 / 1 failure");
+});

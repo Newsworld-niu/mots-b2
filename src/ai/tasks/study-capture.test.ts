@@ -12,6 +12,8 @@ import {
   fillExprDraft,
   generateDrillsForPoint,
   generateGrammarDraft,
+  isRetryableVisionError,
+  mergeStudyPages,
   recognizeStudyMaterial,
   studyPageText,
   type AiDrill,
@@ -48,7 +50,7 @@ const grammarItem = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 
-test("recognizeStudyMaterial: one request per page, at most two at once, layout schema, low thinking", async () => {
+test("recognizeStudyMaterial: one request per page, at most two at once, layout schema, thinking off", async () => {
   let inFlight = 0;
   let maxInFlight = 0;
   const seen: JsonRequest[] = [];
@@ -66,7 +68,7 @@ test("recognizeStudyMaterial: one request per page, at most two at once, layout 
   const out = await recognizeStudyMaterial([1, 2, 3, 4].map(photo), { request, onProgress: (p) => progress.push(p.streamedChars) });
   assert.equal(seen.length, 4);
   assert.equal(maxInFlight, 2);
-  assert.ok(seen.every((r) => r.schemaName === "study_material_page" && r.thinking === "low" && r.attachments?.length === 1));
+  assert.ok(seen.every((r) => r.schemaName === "study_material_page" && r.thinking === "off" && r.maxTokens === 8192 && r.attachments?.length === 1));
   assert.deepEqual([...out.results.keys()].sort(), ["p1", "p2", "p3", "p4"]);
   assert.equal(out.results.get("p3")?.title, "Leçon 3");
   assert.equal(Math.max(...progress), 16, "streamed characters of all pages");
@@ -288,4 +290,127 @@ test("multi-page capture merges distinct material for the same grammar point, re
   await captureStudyItems(items, { protocols: ["grammar"], cache, hint: "多出改错题", request, concurrency: 1 });
   assert.equal(visionCalls, 4, "vision transcript reused across hint changes");
   assert.equal(extractCalls, prevExtracts + 3, "drafts re-extracted for the new hint");
+});
+
+test("recognizeStudyMaterial: timed-out dense photo splits into top/bottom halves and deduplicates seam overlap; non-splittable page retries once", async () => {
+  const calls: string[] = [];
+  const sharedSeamRule = { type: "rule" as const, text: "Bien que + subjonctif", zh: "尽管", wrong: "", right: "", rows: [] };
+  const request = (async (_job: string, req: JsonRequest) => {
+    const att = req.attachments![0];
+    calls.push(`${att.data}:${req.text}`);
+    if (att.data === "dense-photo") {
+      throw new Error("Google Gemini 请求超时（超过 120 秒未完成），请检查网络或切换接口");
+    }
+    if (att.data === "dense-top") {
+      return {
+        title: "La concession",
+        blocks: [
+          { type: "heading", text: "La concession", zh: "让步", wrong: "", right: "", rows: [] },
+          sharedSeamRule,
+        ],
+        unsure: ["quoique"],
+      };
+    }
+    if (att.data === "dense-bottom") {
+      return {
+        title: "",
+        blocks: [
+          sharedSeamRule, // duplicated in the 12% overlap strip -> deduplicated by mergeStudyPages
+          { type: "example", text: "Bien qu'il pleuve, je sors.", zh: "尽管下雨我还是出门。", wrong: "", right: "", rows: [] },
+        ],
+        unsure: ["quoique", "malgré"],
+      };
+    }
+    if (att.data === "flaky-pdf") {
+      if (calls.filter((c) => c.startsWith("flaky-pdf:")).length === 1) {
+        throw new Error("Google Gemini 请求超时（超过 75 秒无新数据返回），请检查网络或切换接口");
+      }
+      return page(1);
+    }
+    throw new Error(`unexpected ${att.data}`);
+  }) as never;
+
+  const out = await recognizeStudyMaterial(
+    [
+      { id: "img1", name: "IMG_20261130_140851.jpg", attachment: { mime: "image/jpeg", data: "dense-photo", width: 1200, height: 1600 } },
+      { id: "pdf1#p1", name: "cours.pdf 第 1 页", attachment: { mime: "application/pdf", data: "flaky-pdf" }, page: { index: 1, total: 1 } },
+    ],
+    {
+      request,
+      concurrency: 1,
+      splitImage: async (att) =>
+        att.data === "dense-photo"
+          ? [
+              { mime: "image/jpeg", data: "dense-top", name: "top" },
+              { mime: "image/jpeg", data: "dense-bottom", name: "bottom" },
+            ]
+          : null,
+    },
+  );
+
+  assert.equal(out.failures.length, 0);
+  const merged = out.results.get("img1")!;
+  assert.equal(merged.title, "La concession");
+  assert.equal(merged.blocks.length, 3, "overlapping seam rule kept once");
+  assert.deepEqual(merged.unsure, ["quoique", "malgré"]);
+  assert.ok(out.results.has("pdf1#p1"), "non-splittable PDF page succeeded on automatic retry");
+
+  // Very tall stitched screenshot (ratio >= 2.4) splits proactively without wasting a full-page timeout first
+  calls.length = 0;
+  const tallOut = await recognizeStudyMaterial(
+    [{ id: "tall1", name: "long-shot.jpg", attachment: { mime: "image/jpeg", data: "dense-photo", width: 960, height: 2800 } }],
+    {
+      request,
+      splitImage: async () => [
+        { mime: "image/jpeg", data: "dense-top", name: "top" },
+        { mime: "image/jpeg", data: "dense-bottom", name: "bottom" },
+      ],
+    },
+  );
+  assert.equal(tallOut.failures.length, 0);
+  assert.equal(calls.some((c) => c.startsWith("dense-photo:")), false, "tall image skipped doomed full-page call");
+  assert.equal(calls.length, 2);
+
+  // Seam merging keeps repeated headings outside the seam AND merges overlapping table rows across the seam
+  const repeatedHeading = { type: "heading" as const, text: "Exemples", zh: "例句", wrong: "", right: "", rows: [] };
+  const padding = Array.from({ length: 12 }, (_, i) => ({
+    type: "paragraph" as const,
+    text: `Ligne ${i + 1}`,
+    zh: "",
+    wrong: "",
+    right: "",
+    rows: [],
+  }));
+  const seamMerged = mergeStudyPages([
+    {
+      title: "Fiche",
+      blocks: [
+        repeatedHeading,
+        ...padding,
+        { type: "table", text: "", zh: "", wrong: "", right: "", rows: [["Pronom", "Forme"], ["je", "puisse"], ["tu", "puisses"]] },
+      ],
+      unsure: [],
+    },
+    {
+      title: "",
+      blocks: [
+        { type: "table", text: "", zh: "", wrong: "", right: "", rows: [["Pronom", "Forme"], ["tu", "puisses"], ["il", "puisse"]] },
+        ...padding.map((b, i) => ({ ...b, text: `Suite ${i + 1}` })),
+        repeatedHeading,
+      ],
+      unsure: [],
+    },
+  ]);
+  const headings = seamMerged.blocks.filter((b) => b.type === "heading" && b.text === "Exemples");
+  assert.equal(headings.length, 2, "identical headings in separate exercises outside seam are preserved");
+  const tables = seamMerged.blocks.filter((b) => b.type === "table");
+  assert.equal(tables.length, 1, "split table merged into a single table block");
+  assert.deepEqual(tables[0].rows, [
+    ["Pronom", "Forme"],
+    ["je", "puisse"],
+    ["tu", "puisses"],
+    ["il", "puisse"],
+  ]);
+  assert.equal(isRetryableVisionError(new Error("OpenAI 返回 502：Bad Gateway")), true);
+  assert.equal(isRetryableVisionError(new Error("Google Gemini 流式响应中断，请检查网络后重试")), true);
 });

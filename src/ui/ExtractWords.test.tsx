@@ -131,7 +131,7 @@ test("a single photo that fails completely keeps the input view with a 重试识
   fail = false;
   fireEvent.click(screen.getByRole("button", { name: /重试识别/ }));
   await waitFor(() => assert.ok(container.querySelector(".extract-item")));
-  assert.deepEqual(asked, ["p1", "p1"]);
+  assert.deepEqual(asked, ["p1", "p1", "p1"], "initial 503 + 1 auto-retry, then 1 manual 重试识别");
 
   // Return to input, trigger failure again, then switch tab -> stale recovery disappears
   fireEvent.click(screen.getByRole("button", { name: /返回修改/ }));

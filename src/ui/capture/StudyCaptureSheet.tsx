@@ -31,7 +31,7 @@ import {
 } from "../../ai/tasks/study-capture";
 import { useGrammarMeta } from "../../atlas/grammar";
 import { EXPR_GROUPS, type ExprGroup } from "../../lib/expressions";
-import { ACCEPT, photoAttachment, readImport, type ReadFile } from "../../lib/files";
+import { ACCEPT, isImageFile, photoAttachment, readImport, type ReadFile } from "../../lib/files";
 import { GRAMMAR_LEVELS, isBuiltinGrammarId, type GrammarLevel } from "../../lib/study-items-schema";
 import { createCustomExpr, findSimilarExpr, validateCustomExprDraft, type CustomExprInput } from "../../store/expr";
 import { addPointToGrammarDeck, appendToGrammarOverlay, createCustomGrammarPoint, findSimilarGrammarPoints } from "../../store/grammar-custom";
@@ -158,7 +158,7 @@ export function StudyCaptureSheet({
           toast(`一次最多 ${MAX_PHOTOS} 张`, "warn");
           break;
         }
-        if (!f.type.startsWith("image/")) continue;
+        if (!isImageFile(f)) continue;
         const att = await readPhoto(f);
         next.push({ id: newId(), name: f.name, url: `data:${att.mime};base64,${att.data}`, att });
       }

@@ -227,23 +227,95 @@ export async function fetchWithTimeout(
   }
 }
 
+export interface RequestDeadlineOptions {
+  /** Optional upper wall-clock cap (ms) across the entire request even while stream chunks keep arriving. */
+  maxDurationMs?: number;
+}
+
 /**
- * One deadline for a whole request: the fetch and every later read of its body or stream. Once it times out or the
- * caller aborts, a pending `wrapRead` rejects at once (after running `onCancel`, e.g. `reader.cancel()`), with a
- * clear timeout AiError or an AbortError. Call `cleanup()` when done.
+ * Deadline for a request and its body / SSE stream reads:
+ *  - `timeoutMs` acts as an idle / first-byte timeout; calling `touch(nextIdleMs)` whenever response headers or new
+ *    stream bytes arrive resets the idle timer so active long streams never die at a fixed wall-clock cutoff.
+ *  - `opts.maxDurationMs` optionally bounds total wall-clock duration as a safety ceiling.
+ * Once timed out or aborted by the caller, any pending `wrapRead` rejects immediately (after running `onCancel`).
  */
-export function createRequestDeadline(callerSignal: AbortSignal | undefined, timeoutMs: number, serviceLabel = "AI 服务") {
+export function createRequestDeadline(
+  callerSignal: AbortSignal | undefined,
+  timeoutMs: number,
+  serviceLabel = "AI 服务",
+  opts?: RequestDeadlineOptions,
+) {
   const ctrl = new AbortController();
-  let timedOut = false;
-  const onAbort = () => ctrl.abort();
-  if (callerSignal?.aborted) ctrl.abort();
-  else callerSignal?.addEventListener("abort", onAbort, { once: true });
-  const timer = setTimeout(() => {
-    timedOut = true;
+  let timedOut: "idle" | "overall" | null = null;
+  let currentIdleMs = timeoutMs;
+  let progressed = false;
+  let disposed = false;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  let overallTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const clearTimers = () => {
+    if (idleTimer !== undefined) {
+      clearTimeout(idleTimer);
+      idleTimer = undefined;
+    }
+    if (overallTimer !== undefined) {
+      clearTimeout(overallTimer);
+      overallTimer = undefined;
+    }
+  };
+
+  const onAbort = () => {
+    if (disposed || ctrl.signal.aborted) return;
+    clearTimers();
     ctrl.abort();
-  }, timeoutMs);
-  const error = () =>
-    timedOut ? new AiError(`${serviceLabel} 请求超时（超过 ${Math.round(timeoutMs / 1000)} 秒未完成），请检查网络或切换接口`) : aborted();
+  };
+  if (callerSignal?.aborted) {
+    ctrl.abort();
+  } else {
+    callerSignal?.addEventListener("abort", onAbort, { once: true });
+  }
+
+  const armIdle = (ms: number) => {
+    if (disposed || ctrl.signal.aborted) return;
+    currentIdleMs = ms;
+    if (idleTimer !== undefined) clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (disposed || ctrl.signal.aborted) return;
+      timedOut = "idle";
+      clearTimers();
+      ctrl.abort();
+    }, ms);
+  };
+  armIdle(timeoutMs);
+
+  const maxMs = opts?.maxDurationMs;
+  if (!ctrl.signal.aborted && maxMs && maxMs > 0) {
+    overallTimer = setTimeout(() => {
+      if (disposed || ctrl.signal.aborted) return;
+      timedOut = "overall";
+      clearTimers();
+      ctrl.abort();
+    }, maxMs);
+  }
+
+  const touch = (nextIdleMs?: number) => {
+    if (disposed || ctrl.signal.aborted) return;
+    progressed = true;
+    armIdle(nextIdleMs ?? currentIdleMs);
+  };
+
+  const error = () => {
+    if (timedOut === "overall" && maxMs) {
+      return new AiError(`${serviceLabel} 请求超时（总耗时超过 ${Math.round(maxMs / 1000)} 秒未完成），请检查网络或切换接口`);
+    }
+    if (timedOut === "idle") {
+      const detail = progressed
+        ? `超过 ${Math.round(currentIdleMs / 1000)} 秒无新数据返回`
+        : `超过 ${Math.round(currentIdleMs / 1000)} 秒未完成`;
+      return new AiError(`${serviceLabel} 请求超时（${detail}），请检查网络或切换接口`);
+    }
+    return aborted();
+  };
   function wrapRead<T>(promise: Promise<T>, onCancel?: () => void): Promise<T> {
     const cancel = () => {
       try {
@@ -276,10 +348,70 @@ export function createRequestDeadline(callerSignal: AbortSignal | undefined, tim
     });
   }
   const cleanup = () => {
-    clearTimeout(timer);
+    disposed = true;
+    clearTimers();
     callerSignal?.removeEventListener("abort", onAbort);
   };
-  return { signal: ctrl.signal, wrapRead, cleanup };
+  return { signal: ctrl.signal, wrapRead, touch, cleanup };
+}
+
+/** Normalize a mid-stream transport read failure (e.g. proxy socket reset `TypeError: terminated`) while preserving aborts & AiErrors. */
+export function wrapStreamReadError(err: unknown, callerSignal: AbortSignal | undefined, serviceLabel: string): never {
+  if (callerSignal?.aborted || (err as Error)?.name === "AbortError") throw aborted();
+  if (err instanceof AiError) throw err;
+  throw new AiError(`${serviceLabel} 流式响应中断，请检查网络后重试`);
+}
+
+/** Shared Server-Sent Events parser: supports multi-line `data:` blocks, relays omitting blank lines between JSON chunks, and `[DONE]`. */
+export function createSseParser(onEvent: (data: string) => void, onDone?: () => void) {
+  let buf = "";
+  let data: string[] = [];
+  const flush = () => {
+    if (!data.length) return;
+    const joined = data.join("\n").trim();
+    data = [];
+    if (!joined) return;
+    if (joined === "[DONE]") {
+      onDone?.();
+      return;
+    }
+    onEvent(joined);
+  };
+  const line = (l: string) => {
+    if (l === "") return flush();
+    if (l.startsWith(":")) return;
+    if (l.startsWith("data:")) {
+      data.push(l.slice(5).replace(/^ /, ""));
+      const joined = data.join("\n").trim();
+      if (joined === "[DONE]") {
+        data = [];
+        onDone?.();
+      } else if (/^[[{]/.test(joined)) {
+        let whole = true;
+        try {
+          JSON.parse(joined);
+        } catch {
+          whole = false;
+        }
+        if (whole) flush();
+      }
+    }
+  };
+  return {
+    feed(text: string) {
+      buf += text;
+      let nl: number;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        line(buf.slice(0, nl).replace(/\r$/, ""));
+        buf = buf.slice(nl + 1);
+      }
+    },
+    end() {
+      if (buf) line(buf.replace(/\r$/, ""));
+      buf = "";
+      flush();
+    },
+  };
 }
 
 /** The JSON object in a model's answer (tolerates ``` fences and text around the object). */
@@ -301,21 +433,28 @@ export function parseJsonAnswer(text: string, service: string) {
   }
 }
 
+export function errorFromText(status: number, rawText: string, service: string, secret?: string) {
+  let detail = "";
+  if (rawText) {
+    try {
+      const j = JSON.parse(rawText);
+      detail = j?.error?.message || j?.message || j?.error || rawText;
+    } catch {
+      detail = rawText;
+    }
+  }
+  const hint = status === 401 || status === 403 ? "（Key 不对或没有权限）" : status === 429 ? "（请求太频繁或额度用完）" : status === 404 ? "（地址或模型名不对）" : "";
+  const safe = detail ? redactSecrets(String(detail), secret) : "";
+  return new AiError(`${service} 返回 ${status}${hint}${safe ? `：${safe.slice(0, 300)}` : ""}`);
+}
+
 /** A readable message from an error response of any of the services; credentials echoed back are redacted. */
 export async function errorFrom(r: Response, service: string, secret?: string) {
-  let detail = "";
+  let rawText = "";
   try {
-    const t = await r.text();
-    try {
-      const j = JSON.parse(t);
-      detail = j?.error?.message || j?.message || j?.error || t;
-    } catch {
-      detail = t;
-    }
+    rawText = await r.text();
   } catch {
     /* no body */
   }
-  const hint = r.status === 401 || r.status === 403 ? "（Key 不对或没有权限）" : r.status === 429 ? "（请求太频繁或额度用完）" : r.status === 404 ? "（地址或模型名不对）" : "";
-  const safe = detail ? redactSecrets(String(detail), secret) : "";
-  return new AiError(`${service} 返回 ${r.status}${hint}${safe ? `：${safe.slice(0, 300)}` : ""}`);
+  return errorFromText(r.status, rawText, service, secret);
 }

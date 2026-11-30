@@ -340,6 +340,7 @@ const geminiTask = (body) => {
   if ("ok" in props) return "ping";
   return "?";
 };
+let forceNextStudyPageTruncated = false;
 const answerAi = async (route) => {
   const req = route.request();
   if (/\/ping$/.test(req.url())) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: false }) });
@@ -376,7 +377,12 @@ const answerAi = async (route) => {
   }
   const k = aiCalls.filter((c) => c.name === name).length;
   const images = gemini ? (body.contents ?? []).flatMap((c) => c.parts ?? []).filter((p) => p.inlineData).map((p) => p.inlineData.data) : [];
-  aiCalls.push({ name, input, auth: req.headers().authorization, gemini, googKey: req.headers()["x-goog-api-key"], url: req.url(), images });
+  aiCalls.push({ name, input, rawText, auth: req.headers().authorization, gemini, googKey: req.headers()["x-goog-api-key"], url: req.url(), images });
+  if (name === "study_material_page" && forceNextStudyPageTruncated) {
+    forceNextStudyPageTruncated = false;
+    const trunc = { candidates: [{ content: { role: "model", parts: [{ text: '{"title":"Lecon' }] }, finishReason: "MAX_TOKENS" }] };
+    return route.fulfill({ contentType: "text/event-stream", body: `data: ${JSON.stringify(trunc)}\r\n\r\n` });
+  }
   const make0 = MOCK[name];
   const make = make0 && ((kk, ii) => make0(kk, ii, rawText));
   if (!make) return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: { message: `no mock for ${name}` } }) });
@@ -671,6 +677,98 @@ await settle(p3, 400);
 const g16 = await gram(p3);
 check("#/expr: a new round starts with a custom expression, checks it and schedules it", !!answer && /写对了/.test(verdict) && Object.keys(g16?.expr ?? {}).some((id) => /^conn-u-/.test(id)), `cue=${cue} verdict=${verdict}`);
 await p3.screenshot({ path: "output/e2e/expr-custom-round.png", fullPage: true });
+
+// 15) EXIF-6 camera photo (empty MIME) + automatic half-page split recovery in real Chromium
+const exif6CameraJpeg = Buffer.from(
+  await p3.evaluate(async () => {
+    const c = document.createElement("canvas");
+    c.width = 500; // raw sensor landscape 500×360; EXIF 6 = 90° CW -> upright portrait 360×500
+    c.height = 360;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#f4efe6";
+    ctx.fillRect(0, 0, 500, 360);
+    ctx.fillStyle = "#1c1917";
+    ctx.fillRect(20, 20, 120, 40);
+    const blob = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+    const raw = new Uint8Array(await blob.arrayBuffer());
+    const app1 = new Uint8Array(36);
+    const av = new DataView(app1.buffer);
+    app1[0] = 0xff;
+    app1[1] = 0xe1;
+    av.setUint16(2, 34, false);
+    app1.set([0x45, 0x78, 0x69, 0x66, 0x00, 0x00], 4);
+    av.setUint16(10, 0x4949, false);
+    av.setUint16(12, 0x002a, true);
+    av.setUint32(14, 8, true);
+    av.setUint16(18, 1, true);
+    av.setUint16(20, 0x0112, true);
+    av.setUint16(22, 3, true);
+    av.setUint32(24, 1, true);
+    av.setUint16(28, 6, true); // Orientation = 6 (90° CW)
+    const out = new Uint8Array(2 + app1.length + (raw.length - 2));
+    out[0] = 0xff;
+    out[1] = 0xd8;
+    out.set(app1, 2);
+    out.set(raw.subarray(2), 2 + app1.length);
+    return Array.from(out);
+  }),
+);
+const readB64JpegSof = (b64) => {
+  const bytes = Buffer.from(b64, "base64");
+  let p = 2;
+  while (p + 8 < bytes.length && bytes[p] === 0xff) {
+    const m = bytes[p + 1];
+    p += 2;
+    if (m === 0xff) { p--; continue; }
+    if (m === 0xd9 || m === 0xda) break;
+    if (m === 0x01 || (m >= 0xd0 && m <= 0xd7)) continue;
+    const len = bytes.readUInt16BE(p);
+    if (m === 0xc0 || m === 0xc1 || m === 0xc2) return { h: bytes.readUInt16BE(p + 3), w: bytes.readUInt16BE(p + 5) };
+    p += len;
+  }
+  return null;
+};
+const p4 = await ctx3.newPage();
+await p4.addInitScript(() => {
+  localStorage.setItem(
+    "word-atlas:ai:v1",
+    JSON.stringify({
+      keys: { gemini: "AIzaSy-e2e-key" },
+      text: { provider: "gemini", model: "gemini-2.5-flash" },
+      vision: { provider: "gemini", model: "gemini-2.5-flash" },
+    }),
+  );
+});
+p4.on("pageerror", (e) => errors.push(String(e)));
+await p4.goto(BASE + "#/grammar", { waitUntil: "networkidle" });
+await settle(p4, 400);
+await p4.getByRole("button", { name: /导入讲义/ }).click();
+await p4.locator(".capture").first().waitFor({ timeout: 10000 });
+await p4.locator('.capture input[type="file"][multiple]').setInputFiles([
+  { name: "IMG_20261130_140851.jpg", mimeType: "", buffer: exif6CameraJpeg },
+]);
+await p4.waitForFunction(() => document.querySelectorAll(".capture .extract-photos figure").length === 1, null, { timeout: 10000 }).catch(() => {});
+const beforeExifSplit = aiCalls.length;
+forceNextStudyPageTruncated = true;
+await p4.getByRole("button", { name: /识别 1 张讲义/ }).click();
+await p4.waitForSelector(".capture-item", { timeout: 20000 }).catch(() => {});
+await settle(p4, 400);
+await p4.close();
+const exifReads = aiCalls.slice(beforeExifSplit).filter((c) => c.name === "study_material_page");
+const dims = exifReads.map((c) => readB64JpegSof(c.images[0] || ""));
+check(
+  "拍照识别 (EXIF-6 + 截断分片): 500×360 EXIF-6 camera JPEG with empty MIME rotates once to 360×500 portrait and splits into 360×280 halves on truncation",
+  exifReads.length === 3 &&
+    dims[0]?.w === 360 &&
+    dims[0]?.h === 500 &&
+    dims[1]?.w === 360 &&
+    dims[1]?.h === 280 &&
+    dims[2]?.w === 360 &&
+    dims[2]?.h === 280 &&
+    /upper half/.test(exifReads[1]?.rawText || "") &&
+    /lower half/.test(exifReads[2]?.rawText || ""),
+  `calls=${exifReads.length} dims=${JSON.stringify(dims)}`,
+);
 
 check("AI studios never reached a real AI service", aiCalls.length > 0 && aiCalls.every((c) => MOCK[c.name]), aiCalls.map((c) => c.name).join(","));
 await ctx3.close();

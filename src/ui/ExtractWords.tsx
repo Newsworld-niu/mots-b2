@@ -8,7 +8,7 @@ import { useAtlas } from "../atlas/context";
 import { foldAccents } from "../lib/accent";
 import { lookupDict } from "../lib/dict";
 import { extractWords, type Candidate, type CandidateKind } from "../lib/extract";
-import { ACCEPT, photoAttachment, readImport, type ReadFile } from "../lib/files";
+import { ACCEPT, isImageFile, photoAttachment, readImport, type ReadFile } from "../lib/files";
 import { openWord } from "../lib/router";
 import { bestSense, checkSpellings, listCandidates, mergeCandidates, type ListInput } from "../lib/wordlist";
 import { addPicked, MAX_SOURCE_SENTENCE, senseGlosses, type PickedWord } from "../store/decks";
@@ -171,7 +171,7 @@ export function ExtractWords({ deckId, deckName, onDone, deps }: { deckId: strin
           toast(`一次最多 ${MAX_PHOTOS} 张`, "warn");
           break;
         }
-        if (!f.type.startsWith("image/")) continue;
+        if (!isImageFile(f)) continue;
         const att = await readPhoto(f);
         next.push({ id: newId(), name: f.name, url: `data:${att.mime};base64,${att.data}`, att });
       }
@@ -191,7 +191,7 @@ export function ExtractWords({ deckId, deckName, onDone, deps }: { deckId: strin
       const next = [...files];
       let visual = next.filter((f) => f.attachment).length;
       for (const f of [...fs]) {
-        const visualFile = f.type.startsWith("image/") || f.type === "application/pdf" || /\.(pdf|png|jpe?g|webp|gif|heic)$/i.test(f.name);
+        const visualFile = isImageFile(f) || f.type === "application/pdf" || /\.pdf$/i.test(f.name);
         if (visualFile && visual >= MAX_PHOTOS) {
           toast(`一次最多 ${MAX_PHOTOS} 个图片或 PDF 文件`, "warn");
           break;

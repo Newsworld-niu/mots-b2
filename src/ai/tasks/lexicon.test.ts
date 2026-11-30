@@ -61,8 +61,8 @@ test("recognize: 3+ photos go one per request, at most 2 in flight, merged in in
   for (const r of seen) {
     assert.equal(r.attachments!.length, 1);
     assert.equal(r.text, "Read this page.");
-    assert.equal(r.maxTokens, undefined);
-    assert.equal(r.thinking, "low");
+    assert.equal(r.maxTokens, 8192);
+    assert.equal(r.thinking, "off");
     assert.equal(r.schemaName, "page");
   }
   assert.deepEqual(order, [1, 2, 0, 3]);
@@ -171,4 +171,54 @@ test("fillWords checkpoints each batch through onBatch, dedupes repeated keys, k
   const all = await fillWords(words.slice(0, 20), (d) => progress.push(d), undefined, true, { request: partialOk });
   assert.equal(all.length, 18);
   assert.deepEqual(progress, [14, 18]);
+});
+
+test("recognizeItems (ExtractWords path) splits timed-out photos into halves, deduplicates seam rows/lines, and preserves item ID", async () => {
+  const seen: string[] = [];
+  const req = (async (_job: string, r: JsonRequest) => {
+    const att = r.attachments![0];
+    seen.push(att.data);
+    if (att.data === "vocab-photo") {
+      throw new Error("Google Gemini 请求超时（超过 75 秒未完成），请检查网络或切换接口");
+    }
+    if (att.data === "vocab-top") {
+      return {
+        kind: "mixed",
+        text: "Chapitre 4\nIl pleut à verse.",
+        rows: [
+          { word: "averse", article: "une", gender: "f", pos: "n.f.", translation: "阵雨", translationLang: "zh", note: "", example: "", exampleTranslation: "", unsure: false },
+          { word: "éclaircie", article: "une", gender: "f", pos: "n.f.", translation: "放晴", translationLang: "zh", note: "", example: "", exampleTranslation: "", unsure: false },
+        ],
+        unsureWords: ["averse"],
+      };
+    }
+    return {
+      kind: "mixed",
+      text: "Il pleut à verse.\nLe ciel se dégage.",
+      rows: [
+        { word: "éclaircie", article: "une", gender: "f", pos: "n.f.", translation: "放晴", translationLang: "zh", note: "", example: "", exampleTranslation: "", unsure: false },
+        { word: "brouillard", article: "le", gender: "m", pos: "n.m.", translation: "雾", translationLang: "zh", note: "", example: "", exampleTranslation: "", unsure: false },
+      ],
+      unsureWords: ["brouillard"],
+    };
+  }) as unknown as typeof aiJson;
+
+  const { results, failures } = await recognizeItems(
+    [{ id: "x1", name: "IMG_20261130_140851.jpg", attachment: { mime: "image/jpeg", data: "vocab-photo", width: 1200, height: 1600 } }],
+    {
+      request: req,
+      splitImage: async () => [
+        { mime: "image/jpeg", data: "vocab-top", name: "top" },
+        { mime: "image/jpeg", data: "vocab-bottom", name: "bottom" },
+      ],
+    },
+  );
+  assert.equal(failures.length, 0);
+  assert.deepEqual(seen, ["vocab-photo", "vocab-top", "vocab-bottom"]);
+  const merged = results.get("x1")!;
+  assert.equal(merged.text, "Chapitre 4\nIl pleut à verse.\nLe ciel se dégage.");
+  assert.deepEqual(
+    merged.rows.map((r) => r.word),
+    ["averse", "éclaircie", "brouillard"],
+  );
 });

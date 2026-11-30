@@ -1,7 +1,17 @@
 import { cleanFamily } from "../../lib/families";
+import { splitImageAttachmentHalves } from "../../lib/files";
 import { sanitizeQuiz, type QuizItem } from "../../lib/reader";
 import { aiJson, generateImage, type Attachment } from "../clients";
-import { runAttachmentRecognition, runPool, type AttachmentFailure, type AttachmentItem, type AttachmentPoolOptions } from "./attachment-pool";
+import {
+  isAbortError,
+  isRetryableVisionError,
+  isTruncationVisionError,
+  runAttachmentRecognition,
+  runPool,
+  type AttachmentFailure,
+  type AttachmentItem,
+  type AttachmentPoolOptions,
+} from "./attachment-pool";
 import { str } from "./shared";
 
 /* ---------- 拍照识别 ---------- */
@@ -109,17 +119,74 @@ export interface RecognizeOptions {
   onPageDone?: (info: { index: number; done: number; total: number; result: Recognized }) => void;
   /** The JSON request (tests). */
   request?: typeof aiJson;
+  /** Image half-splitter for tall or timed-out/truncated photos (tests). */
+  splitImage?: (att: Attachment) => Promise<[Attachment, Attachment] | null>;
+}
+
+/** Merge overlapping top & bottom halves of a single page, trimming duplicated seam lines and word-list rows. */
+export function mergeRecognizedHalves(top: Recognized, bottom: Recognized): Recognized {
+  const topLines = top.text
+    .split(/\r?\n/)
+    .map((l) => l.trimEnd())
+    .filter((l, i, arr) => l.trim() || (i > 0 && i < arr.length - 1));
+  const botLines = bottom.text
+    .split(/\r?\n/)
+    .map((l) => l.trimEnd())
+    .filter((l, i, arr) => l.trim() || (i > 0 && i < arr.length - 1));
+  const normLine = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+
+  let dropBotLines = 0;
+  const maxLineOverlap = Math.min(8, topLines.length, botLines.length);
+  for (let k = maxLineOverlap; k >= 1; k--) {
+    let match = true;
+    for (let j = 0; j < k; j++) {
+      const a = normLine(topLines[topLines.length - k + j]);
+      const b = normLine(botLines[j]);
+      if (!a || a !== b) {
+        match = false;
+        break;
+      }
+    }
+    if (match) {
+      dropBotLines = k;
+      break;
+    }
+  }
+  const mergedText = [...topLines, ...botLines.slice(dropBotLines)].join("\n").trim();
+
+  const rowSig = (r: ListRow) => `${normLine(r.word)}|${normLine(r.pos)}|${normLine(r.translation)}`;
+  const tailWindow = new Set(top.rows.slice(-10).map(rowSig));
+  let skipRows = 0;
+  while (skipRows < Math.min(10, bottom.rows.length) && tailWindow.has(rowSig(bottom.rows[skipRows]))) {
+    skipRows++;
+  }
+  const mergedRows = [...top.rows, ...bottom.rows.slice(skipRows)];
+
+  return mergeRecognized([
+    { ...top, text: mergedText, rows: mergedRows },
+    { kind: "none", text: "", rows: [], unsureWords: bottom.unsureWords },
+  ]);
 }
 
 /** One page, one request: small enough that a dense page never runs past the output budget, while keeping other providers within their standard ceiling. */
-async function recognizePage(file: Attachment, signal: AbortSignal | undefined, onDelta: ((chunk: string) => void) | undefined, request: typeof aiJson): Promise<Recognized> {
+async function recognizePage(
+  file: Attachment,
+  signal: AbortSignal | undefined,
+  onDelta: ((chunk: string) => void) | undefined,
+  request: typeof aiJson,
+  promptText = "Read this page.",
+): Promise<Recognized> {
   const r = await request<Recognized>("vision", {
     system: RECOGNIZE_SYSTEM,
-    text: "Read this page.",
+    text: promptText,
     attachments: [file],
     schema: RECOGNIZE_SCHEMA,
     schemaName: "page",
-    thinking: "low",
+    thinking: "off",
+    maxTokens: 8192,
+    maxContinuations: 0,
+    timeoutMs: 75_000,
+    idleTimeoutMs: 45_000,
     onDelta,
     signal,
   });
@@ -131,6 +198,51 @@ async function recognizePage(file: Attachment, signal: AbortSignal | undefined, 
   };
 }
 
+async function recognizePageResilient(
+  file: Attachment,
+  signal: AbortSignal | undefined,
+  onDelta: ((chunk: string) => void) | undefined,
+  request: typeof aiJson,
+  splitImage: (att: Attachment) => Promise<[Attachment, Attachment] | null>,
+): Promise<Recognized> {
+  const callHalf = async (half: Attachment, label: string): Promise<Recognized> => {
+    try {
+      return await recognizePage(half, signal, onDelta, request, label);
+    } catch (err) {
+      if (signal?.aborted || isAbortError(err) || !isRetryableVisionError(err)) throw err;
+      return recognizePage(half, signal, onDelta, request, label);
+    }
+  };
+  const readHalves = async (halves: [Attachment, Attachment]): Promise<Recognized> => {
+    if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+    const top = await callHalf(halves[0], "Read this upper half of a page.");
+    if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+    const bottom = await callHalf(halves[1], "Read this lower half of a page.");
+    return mergeRecognizedHalves(top, bottom);
+  };
+
+  const isTallImage =
+    file.mime.startsWith("image/") && Boolean(file.width && file.height && file.height / file.width >= 2.4);
+  if (isTallImage) {
+    const halves = await splitImage(file);
+    if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+    if (halves) return readHalves(halves);
+  }
+
+  try {
+    return await recognizePage(file, signal, onDelta, request);
+  } catch (err) {
+    if (signal?.aborted || isAbortError(err) || !isRetryableVisionError(err)) throw err;
+    if (file.mime.startsWith("image/")) {
+      const halves = await splitImage(file);
+      if (signal?.aborted) throw new DOMException("已取消", "AbortError");
+      if (halves) return readHalves(halves);
+    }
+    if (isTruncationVisionError(err)) throw err;
+    return recognizePage(file, signal, onDelta, request);
+  }
+}
+
 /**
  * Read photos / scans / PDFs. Several files are read one per request (at most `concurrency` at once) and merged in
  * their input order, so many pages never share one output budget.
@@ -138,15 +250,16 @@ async function recognizePage(file: Attachment, signal: AbortSignal | undefined, 
 export async function recognize(files: Attachment[], signal?: AbortSignal, opts?: RecognizeOptions): Promise<Recognized> {
   if (!files.length) return { ...EMPTY_RECOGNIZED, rows: [], unsureWords: [] };
   const request = opts?.request ?? aiJson;
+  const splitImage = opts?.splitImage ?? ((att) => splitImageAttachmentHalves(att));
   if (files.length === 1) {
-    const result = await recognizePage(files[0], signal, opts?.onDelta, request);
+    const result = await recognizePageResilient(files[0], signal, opts?.onDelta, request, splitImage);
     opts?.onPageDone?.({ index: 0, done: 1, total: 1, result });
     return result;
   }
   const results: Recognized[] = new Array(files.length);
   let done = 0;
   await runPool(files.length, opts?.concurrency ?? 2, async (i) => {
-    const result = await recognizePage(files[i], signal, opts?.onDelta, request);
+    const result = await recognizePageResilient(files[i], signal, opts?.onDelta, request, splitImage);
     results[i] = result;
     done++;
     opts?.onPageDone?.({ index: i, done, total: files.length, result });
@@ -156,6 +269,7 @@ export async function recognize(files: Attachment[], signal?: AbortSignal, opts?
 
 export interface RecognizeItemsOptions extends AttachmentPoolOptions<Recognized> {
   request?: typeof aiJson;
+  splitImage?: (att: Attachment) => Promise<[Attachment, Attachment] | null>;
 }
 
 /**
@@ -168,7 +282,12 @@ export async function recognizeItems(
   opts?: RecognizeItemsOptions,
 ): Promise<{ results: Map<string, Recognized>; failures: AttachmentFailure[] }> {
   const request = opts?.request ?? aiJson;
-  return runAttachmentRecognition(items, (it, ctx) => recognizePage(it.attachment, ctx.signal, ctx.onDelta, request), opts);
+  const splitImage = opts?.splitImage ?? ((att) => splitImageAttachmentHalves(att));
+  return runAttachmentRecognition(
+    items,
+    (it, ctx) => recognizePageResilient(it.attachment, ctx.signal, ctx.onDelta, request, splitImage),
+    opts,
+  );
 }
 
 /* ---------- AI 补全释义 ---------- */
