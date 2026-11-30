@@ -2685,3 +2685,414 @@ button.rw.is-picked {
     display: none;
   }
 }
+
+/* ---------- the learner's own grammar: toolbar, 语法集, point actions, 课堂补充 ---------- */
+.gram-own-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.gram-catalog-tools .gram-mine-chip {
+  flex: none;
+}
+.gram-mine-chip small {
+  margin-left: 4px;
+  color: var(--ink-3);
+}
+.gram-own-badge {
+  margin-left: auto;
+}
+.gram-decks {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+.gram-decks-note {
+  margin: 0;
+}
+.gram-deck-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.gram-deck-item {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.gram-deck-card {
+  min-height: 130px;
+  color: inherit;
+  text-decoration: none;
+}
+.gram-deck-card:hover {
+  border-color: var(--line-strong);
+}
+.gram-deck-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+}
+.gram-deck-page .deck-actions {
+  margin-top: 12px;
+}
+.gram-deck-points {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.gram-deck-point .deck-word-main {
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  flex-wrap: wrap;
+}
+.gram-deck-point .deck-word-main b {
+  color: var(--ink);
+}
+.gram-deck-order {
+  display: inline-flex;
+  flex-direction: column;
+  flex: none;
+}
+.gram-deck-order .icon-btn {
+  width: 26px;
+  height: 22px;
+}
+.gram-deck-pick li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gram-deck-pick li > span {
+  flex: 1;
+  min-width: 0;
+}
+.gram-deck-quick {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.gram-point-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.gram-user-note {
+  margin-top: 14px;
+}
+.gram-user-note p {
+  margin: 4px 0 0;
+  white-space: pre-line;
+}
+.gram-nodrills {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-color: var(--ochre);
+  background: linear-gradient(160deg, var(--ochre-soft), var(--card) 75%);
+}
+.gram-nodrills p {
+  margin: 0;
+}
+.gram-overlay {
+  display: grid;
+  gap: 16px;
+  border-left: 3px solid var(--sky);
+}
+.gram-overlay > .btn {
+  justify-self: start;
+}
+.gram-overlay-block {
+  display: grid;
+  gap: 8px;
+}
+.gram-overlay-block .gram-box-title {
+  margin: 0;
+}
+.gram-overlay-notes,
+.gram-overlay-pits,
+.gram-overlay-drills {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gram-overlay-drills {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.gram-overlay-notes li,
+.gram-overlay-pits li,
+.gram-overlay-drills li,
+.gram-overlay-examples li {
+  position: relative;
+  padding-right: 64px;
+}
+.gram-overlay-notes li {
+  padding: 10px 64px 10px 12px;
+  border-radius: var(--r);
+  background: var(--sky-soft);
+  color: var(--ink);
+}
+.gram-overlay-notes p {
+  margin: 0;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.gram-overlay-pits li {
+  display: grid;
+  gap: 2px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.gram-overlay-pits s {
+  color: var(--terra-ink);
+}
+.gram-overlay-pits span {
+  color: var(--sage-ink);
+}
+.gram-overlay-pits small {
+  color: var(--ink-3);
+}
+.gram-overlay-tools {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  display: inline-flex;
+  gap: 2px;
+}
+.gram-overlay-tools .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+/* the grammar form and its drills */
+.gram-form .gf-rule,
+.gram-form .gf-drill {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper-2);
+}
+.gram-form .gf-drill.is-ok {
+  border-color: color-mix(in oklab, var(--sage) 45%, var(--line));
+}
+.gram-form .gf-drill.is-bad {
+  border-color: color-mix(in oklab, var(--terra) 35%, var(--line));
+}
+.gf-drill-head,
+.gf-rule-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gf-rule-head input {
+  flex: 1;
+}
+.gf-drill-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper-3);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.gf-drill-kinds {
+  flex-wrap: wrap;
+}
+.gf-drill-kinds button {
+  padding: 4px 10px;
+  font-size: 12.5px;
+}
+.gf-drill-ok {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--sage-ink);
+  font-size: 13px;
+}
+.gf-drill-err {
+  margin: 0;
+}
+.gf-drills {
+  gap: 10px;
+}
+.gf-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.gf-pit,
+.gf-note {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: start;
+}
+.gf-note {
+  grid-template-columns: 1fr auto;
+}
+.gf-same li {
+  flex-wrap: wrap;
+}
+.gf-same li small {
+  color: var(--ink-3);
+}
+.gf-target p {
+  margin: 0;
+}
+.gf-preview {
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+}
+.gf-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.gf-preview-rule {
+  margin-top: 10px;
+}
+.gf-preview-rule p {
+  margin: 4px 0 0;
+}
+.gf-errors ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* 导入讲义 */
+.capture-targets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.capture-targets legend {
+  float: left;
+  margin-right: 8px;
+}
+.capture input[aria-label="主题"] {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+}
+.capture-group {
+  display: grid;
+  gap: 4px;
+}
+.capture-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.capture-group h3 {
+  margin: 8px 0 0;
+}
+.capture-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.capture-action select {
+  min-width: 0;
+  max-width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+}
+.capture-edit {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: var(--r);
+  background: var(--paper-2);
+}
+.capture-edit input,
+.capture-edit select,
+.capture-edit textarea {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.capture-drills {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+.capture-drills li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.capture-drills li span {
+  flex: 1;
+  min-width: 0;
+}
+.capture-intro {
+  white-space: pre-line;
+}
+.capture-page pre {
+  margin: 4px 0 10px;
+  padding: 10px;
+  border-radius: var(--r-sm);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-height: 260px;
+  overflow: auto;
+}
+@media (max-width: 759px) {
+  .gf-pit {
+    grid-template-columns: 1fr auto;
+  }
+  .gf-pit input:nth-of-type(n + 2) {
+    grid-column: 1;
+  }
+  .gram-own-tools .btn {
+    flex: 1 1 auto;
+  }
+  .gram-overlay-notes li,
+  .gram-overlay-pits li,
+  .gram-overlay-drills li,
+  .gram-overlay-examples li {
+    padding-right: 60px;
+  }
+}

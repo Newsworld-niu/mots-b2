@@ -10,6 +10,12 @@ export interface BackupSummary {
   essays: number;
   texts: number;
   lastDay: string | null;
+  /** Custom grammar points plus built-in points with the learner's additions (left out when 0). */
+  customGrammar?: number;
+  /** Grammar sets (left out when 0). */
+  grammarDecks?: number;
+  /** Custom expressions (left out when 0). */
+  customExpr?: number;
 }
 
 export interface SyncConflict {

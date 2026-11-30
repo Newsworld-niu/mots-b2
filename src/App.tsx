@@ -265,7 +265,7 @@ function Shell() {
           {route.page === "reflow" && <MistakeReflow onExit={() => go({ page: "practice" })} />}
           {route.page === "read" && <Read textId={route.t} />}
           {route.page === "conj" && <Conj />}
-          {route.page === "grammar" && <Grammar pointId={route.p} sheet={!!route.sheet} sprint={route.sprint} />}
+          {route.page === "grammar" && <Grammar pointId={route.p} sheet={!!route.sheet} sprint={route.sprint} deckId={route.d} />}
           {route.page === "compare" && <Compare focusId={route.g} />}
           {route.page === "me" && <Me />}
           {route.page === "about" && <About />}

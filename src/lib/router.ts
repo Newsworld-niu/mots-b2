@@ -30,7 +30,7 @@ export type Route =
   | { page: "reflow" }
   | { page: "read"; t?: string }
   | { page: "conj" }
-  | { page: "grammar"; p?: string; sheet?: string; sprint?: "tcf" | "tef"; section?: string }
+  | { page: "grammar"; p?: string; sheet?: string; sprint?: "tcf" | "tef"; section?: string; /** A grammar set (语法集) "gd-…": its page, or the set a point was opened from. */ d?: string }
   | { page: "compare"; g?: string }
   | { page: "me" }
   | { page: "about" }
@@ -100,7 +100,15 @@ export function parseHash(hash: string): Location {
   else if (seg[0] === "grammar") {
     const rawSprint = params.get("sprint");
     const sprint = rawSprint === "tcf" || rawSprint === "tef" ? rawSprint : undefined;
-    route = { page: "grammar", p: params.get("p") || safeDecode(seg[1]) || undefined, sheet: params.get("sheet") || undefined, sprint, section: params.get("section") || undefined };
+    const d = params.get("d");
+    route = {
+      page: "grammar",
+      p: params.get("p") || safeDecode(seg[1]) || undefined,
+      sheet: params.get("sheet") || undefined,
+      sprint,
+      section: params.get("section") || undefined,
+      ...(d && /^gd-[a-z0-9]{4,24}$/.test(d) ? { d } : {}),
+    };
   }
   else if (seg[0] === "compare") route = { page: "compare", g: params.get("g") || undefined };
   else if (seg[0] === "me") route = { page: "me" };
@@ -144,6 +152,7 @@ export function href(route: Route, word?: string | null) {
   if (route.page === "compare" && route.g) params.set("g", route.g);
   if (route.page === "decks" && route.d) params.set("d", route.d);
   if (route.page === "grammar" && route.p) params.set("p", route.p);
+  if (route.page === "grammar" && route.d) params.set("d", route.d);
   if (route.page === "grammar" && route.sheet) params.set("sheet", route.sheet);
   if (route.page === "grammar" && route.sprint) params.set("sprint", route.sprint);
   if (route.page === "grammar" && route.section) params.set("section", route.section);

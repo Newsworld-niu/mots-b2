@@ -20,6 +20,7 @@ import {
 } from "../store/store";
 import type { CardState } from "../store/srs";
 import { MAX_BANK, sanitizeAttempts, sanitizePaper, type Attempt, type BankPaper } from "../store/exam-bank";
+import { cleanupCustomOrphans, mergeCardStateDet, mergeCustomFields } from "../store/custom-merge";
 import { mergeAiSyncPayloads, parseAiSyncPayload } from "./ai-sync";
 import { summarizeBackup } from "./decide";
 import type { BackupSummary } from "./state";
@@ -28,14 +29,7 @@ const MAX_MISTAKES = 300;
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
-function mergeCardState(a: CardState, b: CardState): CardState {
-  const ta = Math.max(a.last ?? 0, a.seen ?? 0);
-  const tb = Math.max(b.last ?? 0, b.seen ?? 0);
-  if (ta !== tb) return ta > tb ? a : b;
-  if (a.reps !== b.reps) return a.reps > b.reps ? a : b;
-  if (a.due !== b.due) return a.due > b.due ? a : b;
-  return b;
-}
+const mergeCardState = mergeCardStateDet;
 
 function mergeCardMap(
   a?: Record<string, CardState>,
@@ -443,6 +437,8 @@ export function mergeBackups(
     keptAfterTombstone(tombstones, `fav:${id}`, -1),
   );
 
+  const customFields = mergeCustomFields(lp, rp, tombstones);
+
   const mergedProgress: Progress = {
     version: 2,
     datasetId,
@@ -571,6 +567,7 @@ export function mergeBackups(
         .slice(0, MAX_LOUNGE_CLIPS);
       return clips?.length ? { loungeClips: clips } : {};
     })(),
+    ...customFields,
   };
 
   const lt = isoTime(rawLocal.exported);
@@ -632,7 +629,7 @@ export function mergeBackups(
     app: "word-atlas",
     version: 2,
     exported: new Date().toISOString(),
-    progress: mergedProgress,
+    progress: cleanupCustomOrphans(mergedProgress),
     ...(mergedSettings ? { settings: mergedSettings } : {}),
     ...(images && Object.keys(images).length ? { images } : {}),
     ...(essayDrafts && Object.keys(essayDrafts).length ? { essayDrafts } : {}),

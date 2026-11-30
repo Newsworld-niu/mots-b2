@@ -8,7 +8,11 @@
  */
 import { drillId, type Drill, type FixDrill, type GrammarData, type GrammarPoint } from "../lib/grammar";
 import { review, Rating, type Grade } from "./srs";
+import { minimalFixSpan } from "../lib/fix-span";
+import { CUSTOM_GRAM_ID } from "../lib/study-items-schema";
 import { dayKey, store, type Progress } from "./store";
+
+export { minimalFixSpan };
 
 /** Drills in one round of a point (practice from the point page), and per point in a review of due points. */
 export const ROUND = 8;
@@ -58,55 +62,6 @@ export function essayErrors(p: Pick<Progress, "essayNotes" | "essays" | "speakCo
     for (const c of sp.corrections) put(c.point, { wrong: c.wrong, right: c.right, why: c.why, at: sp.at, source: "speak" });
   for (const list of out.values()) list.sort((a, b) => b.at - a.at);
   return out;
-}
-
-/** Compute the minimal whole-word diff span `[b0, b1]` in `wrong` and corresponding replacement in `right`. */
-export function minimalFixSpan(wrong: string, right: string): { b: [number, number]; r: string } {
-  if (!wrong || wrong === right) return { b: [0, wrong.length], r: right };
-  const isSep = (ch: string | undefined) => !ch || /\s/.test(ch);
-  let p = 0;
-  let lastWordBoundary = 0;
-  const minLen = Math.min(wrong.length, right.length);
-  while (p < minLen && wrong[p] === right[p]) {
-    if (/\s/.test(wrong[p])) lastWordBoundary = p + 1;
-    p++;
-  }
-  if (p === minLen && isSep(wrong[p]) && isSep(right[p])) lastWordBoundary = p;
-  const b0 = lastWordBoundary;
-
-  let ws = wrong.length;
-  let rs = right.length;
-  let b1 = wrong.length;
-  let r1 = right.length;
-  while (ws > b0 && rs > b0 && wrong[ws - 1] === right[rs - 1]) {
-    ws--;
-    rs--;
-    if (/\s/.test(wrong[ws])) {
-      b1 = ws;
-      r1 = rs;
-    }
-  }
-  if (ws === b0 && isSep(wrong[ws - 1]) && isSep(right[rs - 1])) {
-    b1 = ws;
-    r1 = rs;
-  }
-
-  // Pure insertion between spaces: include one adjacent word so the underlined span is non-empty.
-  if (b0 >= b1) {
-    if (b1 < wrong.length) {
-      let nextSpace = b1;
-      if (/\s/.test(wrong[nextSpace])) nextSpace++;
-      while (nextSpace < wrong.length && !/\s/.test(wrong[nextSpace])) nextSpace++;
-      const tailLen = wrong.length - nextSpace;
-      return { b: [b0, nextSpace], r: right.slice(b0, right.length - tailLen).trim() };
-    }
-    let prevSpace = Math.max(0, b0 - 1);
-    while (prevSpace > 0 && /\s/.test(wrong[prevSpace - 1])) prevSpace--;
-    while (prevSpace > 0 && !/\s/.test(wrong[prevSpace - 1])) prevSpace--;
-    return { b: [prevSpace, wrong.length], r: right.slice(prevSpace).trim() };
-  }
-
-  return { b: [b0, b1], r: right.slice(b0, r1) };
 }
 
 /** The learner's own mistakes as fix drills: only the minimal differing word/phrase span is underlined. */
@@ -239,6 +194,22 @@ export function countMatchingDrills(point: GrammarPoint, p: Pick<Progress, "gram
   const f = filteredPool(point, p, mine, filter);
   return f.pool.length + f.mine.length;
 }
+
+/**
+ * How many drills a round of this point can really use: its own (custom and 课堂补充 drills included, through
+ * withUserGrammar) minus the ones reported as wrong, plus the learner's own mistakes on it.
+ */
+type PracticeSource = Pick<Progress, "gramSkip"> & Partial<Pick<Progress, "essayNotes" | "essays" | "speakCorrections">>;
+
+export function practicableCount(point: GrammarPoint, p: PracticeSource, mine: FixDrill[] = mineDrills(essayErrors(p).get(point.id))) {
+  return countMatchingDrills(point, p, mine);
+}
+
+/** Whether a round of this point can start (a custom point saved without drills cannot, until drills or mistakes come). */
+export const hasPracticableDrills = (point: GrammarPoint, p: PracticeSource, mine?: FixDrill[]) => practicableCount(point, p, mine) > 0;
+
+/** A custom point that was deleted (here or on another device): nothing is recorded for it any more. */
+export const isDeletedCustomPoint = (p: Pick<Progress, "customGrammar">, pointId: string) => CUSTOM_GRAM_ID.test(pointId) && !p.customGrammar?.[pointId];
 
 /** Pick drills for a round: spread over the point's tags, weak tags more often, varied kinds. */
 export function pickDrills(
@@ -491,6 +462,8 @@ export function applyPointRound(
   retention = 0.9,
 ): Progress {
   if (mode === "retry" || !answers.length) return p;
+  // the point was deleted during the round: the day still counts, but no card or tag stats come back for it
+  const gone = isDeletedCustomPoint(p, pointId);
   const total = answers.length;
   const wrong = answers.filter((a) => !a.ok).length;
   const accentSlips = answers.filter((a) => a.ok && a.accent).length;
@@ -507,6 +480,7 @@ export function applyPointRound(
   const nextCard = review(card, grade, now, retention);
   // a focused round moves the card only for a new point, or when mistakes bring a not-yet-due card closer
   const moveCard = mode === "round" || isNew || (wrong > 0 && card.due > now && nextCard.due < card.due);
+  if (gone) return { ...p, gramDays: { ...(p.gramDays ?? {}), [day]: { n: d.n, r: d.r + total, c: d.c + total - wrong } } };
   return {
     ...p,
     gram: moveCard ? { ...(p.gram ?? {}), [pointId]: nextCard } : p.gram,

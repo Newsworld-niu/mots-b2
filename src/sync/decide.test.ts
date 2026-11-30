@@ -187,3 +187,26 @@ test("decidePull handles every pull/push/conflict/noop branch", () => {
     "conflict",
   );
 });
+
+test("first sync: only an empty grammar set, only a built-in point's addition, or only a custom expression counts as progress", () => {
+  const base = emptyProgress("francais-b2-lexicon");
+  const backup = (progress: unknown) => JSON.stringify({ app: "word-atlas", version: 2, exported: "2026-11-30T00:00:00.000Z", progress });
+  const onlyDeck = { ...base, grammarDecks: [{ id: "gd-empty0001", name: "空语法集", order: 0, created: 1, updatedAt: 1, points: [] }] };
+  const onlyOverlay = { ...base, grammarOverlays: { subjonctif: { notes: [{ id: "on-abcd1234", text: "课堂笔记", created: 1, updatedAt: 1 }], updatedAt: 1 } } };
+  const onlyExpr = {
+    ...base,
+    customExpr: { "conn-u-abcd1234": { id: "conn-u-abcd1234", group: "conn", fn: "自建", fr: "en outre", zh: "此外", ex: "[En outre], il pleut.", exZh: "", created: 1, updatedAt: 1 } },
+  };
+  const onlyPoint = { ...base, customGrammar: { "ug-abcd1234": { id: "ug-abcd1234", title: "自建点", level: "B1", category: "tense", fr: "", intro: "", rules: [], traps: [], drills: [], created: 1, updatedAt: 1 } } };
+  for (const p of [onlyDeck, onlyOverlay, onlyExpr, onlyPoint]) {
+    assert.equal(hasAnyProgress(p as never), true);
+    assert.equal(hasBackupProgress(backup(p)), true);
+  }
+  assert.equal(hasAnyProgress({ ...base, grammarOverlays: { subjonctif: { updatedAt: 1 } } }), false, "an overlay with nothing in it is not progress");
+  assert.equal(decidePull({ localHash: "a", lastSyncedHash: null, localHasProgress: hasBackupProgress(backup(onlyDeck)), remote: null }), "push-create");
+
+  assert.deepEqual(summarizeBackup(backup(onlyDeck)), { exported: "2026-11-30T00:00:00.000Z", cards: 0, essays: 0, texts: 0, lastDay: null, grammarDecks: 1 });
+  assert.equal(summarizeBackup(backup({ ...onlyPoint, grammarOverlays: onlyOverlay.grammarOverlays })).customGrammar, 2, "custom points + built-in points with additions");
+  assert.equal(summarizeBackup(backup(onlyExpr)).customExpr, 1);
+  assert.equal(summarizeBackup(backup(base)).customGrammar, undefined, "left out when 0 (older summaries unchanged)");
+});

@@ -74,6 +74,9 @@ function LocalSafetyCopyButton() {
         <b>本机覆盖前安全副本</b>
         <small>
           {summary.cards} 词 · {summary.essays} 篇作文
+          {summary.customGrammar ? ` · ${summary.customGrammar} 个自定义语法` : ""}
+          {summary.grammarDecks ? ` · ${summary.grammarDecks} 个语法集` : ""}
+          {summary.customExpr ? ` · ${summary.customExpr} 条自建表达` : ""}
           {labelTime ? ` · ${labelTime}` : ""}
         </small>
       </div>

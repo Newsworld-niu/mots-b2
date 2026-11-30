@@ -78,6 +78,19 @@ test("grammar route round-trips point, sheet, sprint and section deep links", ()
   assert.equal(href({ page: "grammar", sprint: "tef" }), "#/grammar?sprint=tef");
 });
 
+test("grammar route carries a grammar set (d): its page, and a point opened from it", () => {
+  const deckUrl = href({ page: "grammar", d: "gd-edito3lec" });
+  assert.equal(deckUrl, "#/grammar?d=gd-edito3lec");
+  assert.deepEqual(parseHash(deckUrl).route, { page: "grammar", p: undefined, sheet: undefined, sprint: undefined, section: undefined, d: "gd-edito3lec" });
+  const fromDeck = href({ page: "grammar", p: "ug-abcd1234", d: "gd-edito3lec", section: "overlay" });
+  assert.equal(fromDeck, "#/grammar?p=ug-abcd1234&d=gd-edito3lec&section=overlay");
+  assert.deepEqual(parseHash(fromDeck).route, { page: "grammar", p: "ug-abcd1234", sheet: undefined, sprint: undefined, section: "overlay", d: "gd-edito3lec" });
+  // anything that is not a set id is dropped, never trusted
+  for (const bad of ["evil", "gd-", "gd-AB", "art-gender", "gd-x"]) assert.equal((parseHash(`#/grammar?d=${bad}`).route as { d?: string }).d, undefined, bad);
+  // a path deep link keeps the set
+  assert.equal(resolvePathnameToHash("/grammar/subjonctif", "?d=gd-edito3lec"), "#/grammar?p=subjonctif&d=gd-edito3lec");
+});
+
 test("dict tab deep link round-trips, and the default 法汉释义 tab is never written", () => {
   const url = href({ page: "dict", w: "prendre", tab: "conj" });
   assert.equal(url, "#/dict?w=prendre&tab=conj");

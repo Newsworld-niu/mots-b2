@@ -1,6 +1,7 @@
 import { BookA, BookOpen, Compass, CornerDownLeft, Layers, Search, X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { loadGrammar } from "../atlas/grammar";
+import { loadEffectiveGrammar } from "../atlas/grammar";
+import { stripGrammarMarks } from "../lib/grammar-marks";
 import type { WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { foldAccents } from "../lib/accent";
@@ -9,6 +10,7 @@ import { isCjkQuery, suggest, zhLookup } from "../lib/lexdb/search";
 import type { CuratedYoutubeVideo, LoungeBookMeta, LoungeMicroRead, OpenSampleVideo } from "../lib/lounge-types";
 import { go, openWord, useLocation } from "../lib/router";
 import { searchAtlas } from "../lib/search";
+import { useStoreShallow } from "../store/store";
 import { Illustration } from "./Illustration";
 
 type PaletteHit =
@@ -64,13 +66,41 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     };
   }, [open, onClose]);
 
+  // the catalogue with the learner's own points and 课堂补充, kept current while the palette is open
+  const [customGrammar, grammarOverlays] = useStoreShallow((s) => [s.progress.customGrammar, s.progress.grammarOverlays] as const);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void loadEffectiveGrammar({ customGrammar, grammarOverlays })
+      .then((d) => live && setGrammarData(d))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [open, customGrammar, grammarOverlays]);
+
   const atlasResults = useMemo(() => searchAtlas(atlas, q, 12), [atlas, q]);
 
   const grammarResults = useMemo(() => {
     const needle = foldAccents(q.trim());
     if (!needle || !grammarData) return [];
     return grammarData.points
-      .filter((p) => foldAccents([p.title, p.fr, p.intro, p.motto ?? "", p.level].join(" ")).includes(needle))
+      .filter((p) =>
+        foldAccents(
+          stripGrammarMarks(
+            [
+              p.title,
+              p.fr,
+              p.intro,
+              p.motto ?? "",
+              p.level,
+              p.user?.note ?? "",
+              ...(p.user?.overlay?.notes ?? []).map((n) => n.text),
+              ...(p.user?.overlay?.examples ?? []).flatMap((x) => [x.fr, x.zh]),
+            ].join(" "),
+          ),
+        ).includes(needle),
+      )
       .slice(0, 6);
   }, [grammarData, q]);
 
@@ -123,7 +153,6 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     setQ("");
     setSel(0);
     setLexHits([]);
-    void loadGrammar().then(setGrammarData).catch(() => {});
     void Promise.all([
       import("../lib/lounge-books"),
       import("../lib/lounge-reads"),

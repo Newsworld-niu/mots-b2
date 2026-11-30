@@ -1,6 +1,7 @@
 import { cleanFamily } from "../../lib/families";
 import { sanitizeQuiz, type QuizItem } from "../../lib/reader";
 import { aiJson, generateImage, type Attachment } from "../clients";
+import { runAttachmentRecognition, runPool, type AttachmentFailure, type AttachmentItem, type AttachmentPoolOptions } from "./attachment-pool";
 import { str } from "./shared";
 
 /* ---------- 拍照识别 ---------- */
@@ -110,9 +111,6 @@ export interface RecognizeOptions {
   request?: typeof aiJson;
 }
 
-const isAbortError = (e: unknown) => (e as Error)?.name === "AbortError";
-const isRateLimited = (e: unknown) => /\b429\b/.test(String((e as Error)?.message ?? ""));
-
 /** One page, one request: small enough that a dense page never runs past the output budget, while keeping other providers within their standard ceiling. */
 async function recognizePage(file: Attachment, signal: AbortSignal | undefined, onDelta: ((chunk: string) => void) | undefined, request: typeof aiJson): Promise<Recognized> {
   const r = await request<Recognized>("vision", {
@@ -131,31 +129,6 @@ async function recognizePage(file: Attachment, signal: AbortSignal | undefined, 
     rows: Array.isArray(r?.rows) ? r.rows.filter((x) => x && typeof x.word === "string" && x.word.trim()) : [],
     unsureWords: Array.isArray(r?.unsureWords) ? r.unsureWords.filter((x): x is string => typeof x === "string" && !!x.trim()).slice(0, 500) : [],
   };
-}
-
-/**
- * Run `count` jobs with at most `limit` in flight, launched in index order; stops launching once `stop()` says so or
- * a job throws, waits for all in-flight workers to settle, and then rethrows the first error.
- */
-async function runPool(count: number, limit: number, job: (index: number) => Promise<void>, stop: () => boolean = () => false): Promise<void> {
-  let next = 0;
-  let firstErr: unknown = null;
-  let failed = false;
-  const worker = async () => {
-    while (next < count && !failed && !stop()) {
-      const i = next++;
-      try {
-        await job(i);
-      } catch (e) {
-        if (!failed) {
-          failed = true;
-          firstErr = e;
-        }
-      }
-    }
-  };
-  await Promise.allSettled(Array.from({ length: Math.min(Math.max(1, limit), count) }, worker));
-  if (failed) throw firstErr;
 }
 
 /**
@@ -181,83 +154,21 @@ export async function recognize(files: Attachment[], signal?: AbortSignal, opts?
   return mergeRecognized(results);
 }
 
-export interface RecognizeItemsOptions {
-  concurrency?: number;
-  /** Items already read in an earlier pass (by id): reused without asking the AI again. */
-  cached?: ReadonlyMap<string, Recognized>;
-  signal?: AbortSignal;
-  onProgress?: (info: { done: number; total: number; currentName?: string; streamedChars: number }) => void;
-  /** Called as soon as an item is read, so a later failure never loses it. */
-  onItemDone?: (id: string, result: Recognized) => void;
+export interface RecognizeItemsOptions extends AttachmentPoolOptions<Recognized> {
   request?: typeof aiJson;
 }
 
 /**
  * Read a list of files one per request, keeping each success and reporting each failure, so a failed or cut-off
  * page can be retried alone. A 429 stops launching new items in this pass (they are reported as failures to retry);
- * an abort rejects at once.
+ * an abort rejects at once. (The pool is shared with 讲义采集: ./attachment-pool.ts.)
  */
 export async function recognizeItems(
-  items: ReadonlyArray<{ id: string; name?: string; attachment: Attachment }>,
+  items: ReadonlyArray<AttachmentItem>,
   opts?: RecognizeItemsOptions,
-): Promise<{ results: Map<string, Recognized>; failures: Array<{ id: string; index: number; name: string; error: Error }> }> {
+): Promise<{ results: Map<string, Recognized>; failures: AttachmentFailure[] }> {
   const request = opts?.request ?? aiJson;
-  const signal = opts?.signal;
-  const results = new Map<string, Recognized>();
-  const failures: Array<{ id: string; index: number; name: string; error: Error }> = [];
-  const todo: number[] = [];
-  items.forEach((it, i) => {
-    const hit = opts?.cached?.get(it.id);
-    if (hit) results.set(it.id, hit);
-    else todo.push(i);
-  });
-  const total = items.length;
-  let done = results.size;
-  let streamedChars = 0;
-  let currentName: string | undefined;
-  const progress = () => opts?.onProgress?.({ done, total, currentName, streamedChars });
-  progress();
-  let rateLimited: Error | null = null;
-  const started = new Set<number>();
-  await runPool(
-    todo.length,
-    opts?.concurrency ?? 2,
-    async (n) => {
-      const i = todo[n];
-      const it = items[i];
-      started.add(i);
-      if (signal?.aborted) throw new DOMException("已取消", "AbortError");
-      currentName = it.name;
-      progress();
-      try {
-        const res = await recognizePage(
-          it.attachment,
-          signal,
-          (chunk) => {
-            if (signal?.aborted) return;
-            streamedChars += chunk.length;
-            progress();
-          },
-          request,
-        );
-        if (signal?.aborted) throw new DOMException("已取消", "AbortError");
-        results.set(it.id, res);
-        done++;
-        opts?.onItemDone?.(it.id, res);
-        progress();
-      } catch (e) {
-        if (isAbortError(e) || signal?.aborted) throw e;
-        const error = e instanceof Error ? e : new Error(String(e));
-        if (isRateLimited(error)) rateLimited ??= error;
-        failures.push({ id: it.id, index: i, name: it.name ?? "", error });
-      }
-    },
-    () => rateLimited !== null || !!signal?.aborted,
-  );
-  if (signal?.aborted) throw new DOMException("已取消", "AbortError");
-  if (rateLimited) for (const i of todo) if (!started.has(i)) failures.push({ id: items[i].id, index: i, name: items[i].name ?? "", error: rateLimited });
-  failures.sort((a, b) => a.index - b.index);
-  return { results, failures };
+  return runAttachmentRecognition(items, (it, ctx) => recognizePage(it.attachment, ctx.signal, ctx.onDelta, request), opts);
 }
 
 /* ---------- AI 补全释义 ---------- */

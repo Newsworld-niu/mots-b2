@@ -104,6 +104,7 @@ export function Today() {
     gramTags: s.progress.gramTags,
     conjDays: s.progress.conjDays,
     expr: s.progress.expr,
+    customExpr: s.progress.customExpr,
     essays: s.progress.essays,
     essayTasks: s.progress.essayTasks,
     essayNotes: s.progress.essayNotes,
@@ -765,7 +766,7 @@ export function Today() {
           </section>
           <section className="panel compare-teaser" onClick={() => go({ page: "expr" })} role="link" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && go({ page: "expr" })} aria-labelledby="today-expr-title">
             <p className="eyebrow">B2 论证表达库</p>
-            <h2 id="today-expr-title">{EXPRESSIONS_COUNT} 张连接词与书信套话卡</h2>
+            <h2 id="today-expr-title">{EXPRESSIONS_COUNT + Object.keys(progress.customExpr ?? {}).length} 张连接词与书信套话卡</h2>
             <p>按 FSRS 记忆曲线主动填空掌握让步、因果、立场转折与正式信函表达。</p>
             <span className="compare-teaser-go">
               <MessageSquareQuote size={15} /> 去练表达 <ArrowRight size={16} />

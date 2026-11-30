@@ -1,8 +1,27 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { EXPRESSIONS } from "../lib/expressions.ts";
-import { answerExpr, dueExpr, EXPR_DUE_MAX, EXPR_NEW, exprCounts, exprGrade, exprRound, freshExpr } from "./expr.ts";
+import { checkExpr, EXPRESSIONS } from "../lib/expressions.ts";
+import {
+  allExpressions,
+  answerExpr,
+  applyCreateCustomExpr,
+  applyDeleteCustomExpr,
+  applyUpdateCustomExpr,
+  createCustomExpr,
+  deleteCustomExpr,
+  dueExpr,
+  EXPR_DUE_MAX,
+  EXPR_NEW,
+  exprCounts,
+  exprGrade,
+  exprMapOf,
+  exprRound,
+  findSimilarExpr,
+  freshExpr,
+  updateCustomExpr,
+  validateCustomExprDraft,
+} from "./expr.ts";
 import { Rating, review } from "./srs.ts";
 import { emptyProgress, sanitizeProgress, store } from "./store.ts";
 
@@ -58,4 +77,96 @@ test("answering schedules the card; unknown ids are ignored", () => {
   const expr = store.get().progress.expr ?? {};
   assert.ok(expr[id] && expr[id].due > now);
   assert.equal(expr["conn-not-a-card"], undefined);
+});
+
+const T0 = 1_750_000_000_000;
+const draft = {
+  group: "conn" as const,
+  fn: "让步 · 连词",
+  fr: "quand bien même",
+  zh: "即使",
+  ex: "[Quand bien même] il pleuvrait, nous sortirions.",
+  exZh: "即使下雨，我们也会出门。",
+  note: "+ 条件式",
+};
+const ok = <T,>(r: { ok: true; value: T } | { ok: false; error: string }): T => {
+  if (!r.ok) throw new Error(r.error);
+  return r.value;
+};
+
+test("custom expression: create checks the [gap], id carries the group, built-in data untouched", () => {
+  const before = EXPRESSIONS.length;
+  const { p, result } = applyCreateCustomExpr(emptyProgress("t"), draft, { now: T0, id: "conn-u-quandbien1" });
+  assert.equal(ok(result), "conn-u-quandbien1");
+  assert.equal(p.customExpr?.["conn-u-quandbien1"]?.fr, "quand bien même");
+  assert.equal(EXPRESSIONS.length, before, "EXPRESSIONS is never changed");
+  assert.equal(allExpressions(p).length, before + 1);
+  assert.equal(exprMapOf(p).get("conn-u-quandbien1")?.custom, true);
+  assert.match(validateCustomExprDraft({ ...draft, ex: "Quand bien même il pleuvrait." }) ?? "", /\[ \]/);
+  assert.match(validateCustomExprDraft({ ...draft, ex: "[Quand] bien [même] il pleuvrait." }) ?? "", /一处/);
+  assert.match(validateCustomExprDraft({ ...draft, ex: "[ ] il pleuvrait." }) ?? "", /答案/);
+  assert.equal(applyCreateCustomExpr(emptyProgress("t"), { ...draft, zh: "" }).result.ok, false);
+  // survives a reload; a key that is not the item's id, or a prefix that is not its group, does not
+  const back = sanitizeProgress(JSON.parse(JSON.stringify(p)), "t");
+  assert.deepEqual(back.customExpr, p.customExpr);
+  const bad = sanitizeProgress(
+    { ...emptyProgress("t"), customExpr: { "conn-u-other0001": p.customExpr!["conn-u-quandbien1"], "arg-u-wronggrp1": { ...p.customExpr!["conn-u-quandbien1"], id: "arg-u-wronggrp1" } } },
+    "t",
+  );
+  assert.equal(bad.customExpr, undefined);
+});
+
+test("custom expressions join the rounds: new ones first, due ones by date, counts include them, the check sees them", () => {
+  const now = T0 + 86400000;
+  let p = applyCreateCustomExpr(emptyProgress("t"), draft, { now: T0, id: "conn-u-quandbien1" }).p;
+  p = applyCreateCustomExpr(p, { ...draft, fr: "en dépit de", ex: "[En dépit de] la pluie, nous sortons.", fn: "让步 · 介词" }, { now: T0 + 1, id: "conn-u-endepit001" }).p;
+  const fresh = freshExpr(p, 3);
+  assert.deepEqual(fresh.slice(0, 2), ["conn-u-quandbien1", "conn-u-endepit001"]);
+  assert.equal(fresh[2], EXPRESSIONS[0].id);
+  p = { ...p, expr: { "conn-u-endepit001": { ...review(undefined, Rating.Good, T0), due: now - 1 }, [EXPRESSIONS[0].id]: { ...review(undefined, Rating.Good, T0), due: now - DAY } } };
+  assert.deepEqual(dueExpr(p, now), [EXPRESSIONS[0].id, "conn-u-endepit001"]);
+  assert.deepEqual(exprRound(p, "conn", now, 1), [EXPRESSIONS[0].id, "conn-u-endepit001", "conn-u-quandbien1"]);
+  assert.deepEqual(exprCounts(p), { total: EXPRESSIONS.length + 2, started: 2 });
+  assert.equal(exprCounts(p, "lettre").total, EXPRESSIONS.filter((e) => e.group === "lettre").length);
+  const e = exprMapOf(p).get("conn-u-quandbien1")!;
+  assert.equal(checkExpr("quand bien meme", e, allExpressions(p)).verdict, "accent");
+  assert.equal(checkExpr("Quand bien même", e).verdict, "exact");
+  assert.deepEqual(findSimilarExpr("Quand bien même", p).map((x) => x.id), ["conn-u-quandbien1"]);
+  assert.deepEqual(findSimilarExpr("en dépit", p).map((x) => x.id).includes("conn-u-endepit001"), true);
+});
+
+test("changing the group moves the card's review history to the new id and tombstones the old one", () => {
+  const card = review(undefined, Rating.Good, T0);
+  let p = applyCreateCustomExpr(emptyProgress("t"), draft, { now: T0, id: "conn-u-quandbien1" }).p;
+  p = { ...p, expr: { "conn-u-quandbien1": card } };
+  const same = applyUpdateCustomExpr(p, "conn-u-quandbien1", { zh: "即便" }, { now: T0 + 1 });
+  assert.equal(ok(same.result), "conn-u-quandbien1");
+  assert.equal(same.p.customExpr?.["conn-u-quandbien1"]?.zh, "即便");
+  const moved = applyUpdateCustomExpr(p, "conn-u-quandbien1", { group: "arg" }, { now: T0 + 2 });
+  const newId = ok(moved.result);
+  assert.equal(newId, "arg-u-quandbien1");
+  assert.equal(moved.p.customExpr?.["conn-u-quandbien1"], undefined);
+  assert.equal(moved.p.customExpr?.[newId]?.group, "arg");
+  assert.deepEqual(moved.p.expr, { [newId]: card });
+  assert.ok((moved.p.tombstones?.["exprCustom:conn-u-quandbien1"] ?? 0) > T0);
+  // deleting: card and item go, tombstoned
+  const gone = applyDeleteCustomExpr(moved.p, newId, T0 + 3);
+  assert.equal(gone.customExpr, undefined);
+  assert.equal(gone.expr, undefined);
+  assert.ok(gone.tombstones?.[`exprCustom:${newId}`]);
+});
+
+test("store: an answer to a custom expression deleted meanwhile is not written back", () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  store.useDataset("expr-custom-store");
+  const id = ok(createCustomExpr(draft));
+  assert.match(id, /^conn-u-[a-z0-9]{4,24}$/);
+  answerExpr(id, Rating.Good);
+  assert.ok(store.get().progress.expr?.[id]);
+  const renamed = ok(updateCustomExpr(id, { group: "reform" }));
+  assert.ok(store.get().progress.expr?.[renamed] && !store.get().progress.expr?.[id]);
+  deleteCustomExpr(renamed);
+  answerExpr(renamed, Rating.Good);
+  assert.equal(store.get().progress.expr?.[renamed], undefined, "no resurrection by a late answer");
+  assert.equal(store.get().progress.customExpr?.[renamed], undefined);
 });

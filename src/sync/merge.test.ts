@@ -301,3 +301,216 @@ test("Lounge: mergeBackups merges bookProgress & mediaProgress by newest updated
   );
   assert.equal(merged.settings.loungeMode, "study");
 });
+
+/* ---------- the learner's own grammar / expression data ---------- */
+
+import { canonicalJson, mergeCustomFields } from "../store/custom-merge.ts";
+import {
+  applyAddPointToGrammarDeck,
+  applyCreateGrammarDeck,
+  applyRemovePointFromGrammarDeck,
+  applySetGrammarDeckNote,
+} from "../store/grammar-custom.ts";
+import { handleStorageEvent, mergeTabCustomData, sanitizeProgress, store } from "../store/store.ts";
+
+(globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+
+const NOW = Date.now();
+const card = { due: NOW, s: 1, d: 5, el: 0, sd: 1, ls: 0, reps: 1, lapses: 0, st: 2, seen: NOW - 1000, last: NOW - 1000 };
+const tDrill = (s: string, b: [number, number]) => ({ k: "t", s, b, a: [s.slice(b[0], b[1])], z: "", h: "", y: "" });
+const customFields = (json: string) => {
+  const p = JSON.parse(json).progress;
+  return canonicalJson([p.customGrammar, p.grammarOverlays, p.grammarDecks, p.customExpr, p.gram, p.expr, p.essayNotes]);
+};
+
+test("two devices each add a note and a drill to the same built-in point: all four survive, one shared card", () => {
+  const local = makeBackup({
+    gram: { subjonctif: card },
+    grammarOverlays: {
+      subjonctif: {
+        notes: [{ id: "on-local0001", text: "本机笔记", created: NOW - 50, updatedAt: NOW - 50 }],
+        drills: [{ id: "od-local0001", drill: tDrill("Il faut que tu viennes.", [15, 22]), created: NOW - 50, updatedAt: NOW - 50 }],
+        updatedAt: NOW - 50,
+      },
+    },
+  });
+  const remote = makeBackup({
+    gram: { subjonctif: { ...card, reps: 2, last: NOW - 500 } },
+    grammarOverlays: {
+      subjonctif: {
+        notes: [{ id: "on-remote001", text: "另一台设备的笔记", created: NOW - 40, updatedAt: NOW - 40 }],
+        drills: [{ id: "od-remote001", drill: tDrill("Bien qu'il soit tard.", [12, 16]), created: NOW - 40, updatedAt: NOW - 40 }],
+        updatedAt: NOW - 40,
+      },
+    },
+  });
+  const r = mergeBackups(local, remote);
+  assert.ok(r.ok);
+  const p = JSON.parse(r.json).progress;
+  assert.deepEqual(p.grammarOverlays.subjonctif.notes.map((n: { id: string }) => n.id), ["on-local0001", "on-remote001"]);
+  assert.deepEqual(p.grammarOverlays.subjonctif.drills.map((n: { id: string }) => n.id), ["od-local0001", "od-remote001"]);
+  assert.deepEqual(Object.keys(p.gram), ["subjonctif"]);
+  assert.equal(r.summary.customGrammar, 1, "one built-in point with additions");
+  // commutative and idempotent
+  const back = mergeBackups(remote, local);
+  assert.ok(back.ok);
+  assert.equal(customFields(back.json), customFields(r.json));
+  const again = mergeBackups(r.json, r.json);
+  assert.ok(again.ok);
+  assert.equal(customFields(again.json), customFields(r.json));
+});
+
+test("overlay tombstones: a cleared point drops older items; a removed item stays removed", () => {
+  const items = {
+    notes: [
+      { id: "on-old00001", text: "旧笔记", created: NOW - 100, updatedAt: NOW - 100 },
+      { id: "on-gone0001", text: "删掉的", created: NOW - 100, updatedAt: NOW - 100 },
+    ],
+    updatedAt: NOW - 100,
+  };
+  const local = makeBackup({ grammarOverlays: { subjonctif: items, present: items }, tombstones: { "gramOverlay:present": NOW - 10, "gramOverlayItem:subjonctif:on-gone0001": NOW - 10 } });
+  const remote = makeBackup({
+    grammarOverlays: { subjonctif: items, present: { notes: [...items.notes, { id: "on-new00001", text: "清空之后写的", created: NOW - 5, updatedAt: NOW - 5 }], updatedAt: NOW - 5 } },
+  });
+  const r = mergeBackups(local, remote);
+  assert.ok(r.ok);
+  const o = JSON.parse(r.json).progress.grammarOverlays;
+  assert.deepEqual(o.subjonctif.notes.map((n: { id: string }) => n.id), ["on-old00001"]);
+  assert.deepEqual(o.present.notes.map((n: { id: string }) => n.id), ["on-new00001"], "only what was written after the clearing");
+});
+
+test("grammar sets: a removal beats an older copy, a re-add beats the removal, cleared notes stay cleared", () => {
+  const deck = (over: Record<string, unknown>) => ({ id: "gd-lesson001", name: "第一课", order: 0, created: 1, updatedAt: 10, points: ["present", "subjonctif"], addedAt: { present: 5, subjonctif: 5 }, ...over });
+  const removedHere = makeBackup({ grammarDecks: [deck({ points: ["present"], removedAt: { subjonctif: 20 }, updatedAt: 20, note: {}, notesAt: { present: 20 } })] });
+  const oldThere = makeBackup({ grammarDecks: [deck({ note: { present: "旧备注" }, notesAt: { present: 6 } })] });
+  const r1 = mergeBackups(removedHere, oldThere);
+  assert.ok(r1.ok);
+  const d1 = JSON.parse(r1.json).progress.grammarDecks[0];
+  assert.deepEqual(d1.points, ["present"]);
+  assert.equal(d1.note, undefined, "the clearing (later) wins");
+  // the other device puts it back later (and adds a point of its own)
+  const readded = makeBackup({ grammarDecks: [deck({ points: ["subjonctif", "present", "passif"], addedAt: { present: 5, subjonctif: 30, passif: 31 }, removedAt: { subjonctif: 20 }, updatedAt: 31 })] });
+  const r2 = mergeBackups(removedHere, readded);
+  assert.ok(r2.ok);
+  assert.deepEqual(JSON.parse(r2.json).progress.grammarDecks[0].points, ["subjonctif", "present", "passif"], "newer copy's order");
+  const r3 = mergeBackups(readded, removedHere);
+  assert.ok(r3.ok);
+  assert.equal(customFields(r3.json), customFields(r2.json));
+  // a deleted set does not come back
+  const deleted = makeBackup({ tombstones: { "gramDeck:gd-lesson001": NOW } });
+  const r4 = mergeBackups(deleted, oldThere);
+  assert.ok(r4.ok);
+  assert.equal(JSON.parse(r4.json).progress.grammarDecks, undefined);
+  assert.equal(r1.summary.grammarDecks, 1);
+});
+
+test("same updatedAt on both sides: the result is the same whichever side is local", () => {
+  const pt = (title: string) => ({ "ug-same0001": { id: "ug-same0001", title, level: "B1", category: "tense", fr: "", intro: "", rules: [], traps: [], drills: [], created: 1, updatedAt: 50 } });
+  const a = makeBackup({ customGrammar: pt("版本甲") });
+  const b = makeBackup({ customGrammar: pt("版本乙") });
+  const ab = mergeBackups(a, b);
+  const ba = mergeBackups(b, a);
+  assert.ok(ab.ok && ba.ok);
+  assert.equal(customFields(ab.json), customFields(ba.json));
+  const fa = mergeCustomFields(JSON.parse(a).progress, JSON.parse(b).progress, undefined);
+  const fb = mergeCustomFields(JSON.parse(b).progress, JSON.parse(a).progress, undefined);
+  assert.equal(canonicalJson(fa), canonicalJson(fb));
+});
+
+test("deleted custom point / expression: no resurrection, and their orphaned records are cleaned", () => {
+  const point = { id: "ug-gone0001", title: "删掉的点", level: "B1", category: "tense", fr: "", intro: "", rules: [], traps: [], drills: [], created: 1, updatedAt: 5 };
+  const expr = { id: "conn-u-gone0001", group: "conn", fn: "自建", fr: "en outre", zh: "此外", ex: "[En outre], il pleut.", exZh: "", created: 1, updatedAt: 5 };
+  const deletedHere = makeBackup({ tombstones: { "gramCustom:ug-gone0001": NOW, "exprCustom:conn-u-gone0001": NOW } });
+  const stillThere = makeBackup({
+    customGrammar: { "ug-gone0001": point },
+    customExpr: { "conn-u-gone0001": expr },
+    gram: { "ug-gone0001": card, present: card },
+    gramTags: { "ug-gone0001|r0": { n: 1, w: 0 } },
+    gramSkip: ["ug-gone0001:abc"],
+    expr: { "conn-u-gone0001": card, "conn-cependant": card },
+    grammarDecks: [{ id: "gd-lesson001", name: "课", order: 0, created: 1, updatedAt: 5, points: ["ug-gone0001", "present"], note: { "ug-gone0001": "备注" } }],
+    essayNotes: [{ id: "n1", task: "t", wrong: "a", right: "b", type: "grammar", why: "", point: "ug-gone0001", at: 100, from: "作文" }],
+  });
+  const r = mergeBackups(deletedHere, stillThere);
+  assert.ok(r.ok);
+  const p = JSON.parse(r.json).progress;
+  assert.equal(p.customGrammar, undefined);
+  assert.equal(p.customExpr, undefined);
+  assert.deepEqual(Object.keys(p.gram), ["present"]);
+  assert.equal(p.gramTags, undefined);
+  assert.equal(p.gramSkip, undefined);
+  assert.deepEqual(Object.keys(p.expr), ["conn-cependant"]);
+  assert.deepEqual(p.grammarDecks[0].points, ["present"]);
+  assert.equal(p.grammarDecks[0].note, undefined);
+  assert.equal(p.essayNotes[0].point, "", "the mistake stays, without its point");
+});
+
+test("updatedAt === 0 items survive self-merge without tombstones, and removed+re-added deck member does not resurrect old note", () => {
+  const zeroBackup = makeBackup({
+    customGrammar: { "ug-zero0001": { id: "ug-zero0001", title: "零时间戳", level: "B1", category: "tense", fr: "", intro: "", rules: [], traps: [], drills: [], created: 0, updatedAt: 0 } },
+    grammarOverlays: { subjonctif: { updatedAt: 0, notes: [{ id: "on-zero0001", text: "零时间课堂笔记", created: 0, updatedAt: 0 }] } },
+    grammarDecks: [{ id: "gd-zero0001", name: "零时间集", order: 0, created: 0, updatedAt: 0, points: ["subjonctif"] }],
+    customExpr: { "conn-u-zero0001": { id: "conn-u-zero0001", group: "conn", fn: "自建", fr: "par suite", zh: "因此", ex: "[Par suite], il part.", exZh: "", created: 0, updatedAt: 0 } },
+  });
+  const self = mergeBackups(zeroBackup, zeroBackup);
+  assert.ok(self.ok);
+  const sp = JSON.parse(self.json).progress;
+  assert.ok(sp.customGrammar?.["ug-zero0001"]);
+  assert.equal(sp.grammarOverlays?.subjonctif?.notes?.length, 1);
+  assert.equal(sp.grammarDecks?.length, 1);
+  assert.ok(sp.customExpr?.["conn-u-zero0001"]);
+
+  // Deck member removed (clearing note and bumping notesAt) then re-added without a note: merging older backup does not resurrect note
+  let p = sanitizeProgress({ version: 2, datasetId: "francais-b2-lexicon" }, "francais-b2-lexicon");
+  p = applyCreateGrammarDeck(p, "第1课", { now: 10, id: "gd-note0001" }).p;
+  p = applyAddPointToGrammarDeck(p, "gd-note0001", "present", 20).p;
+  p = applySetGrammarDeckNote(p, "gd-note0001", "present", "旧备注", 30);
+  const olderBackup = makeBackup({ grammarDecks: p.grammarDecks });
+  p = applyRemovePointFromGrammarDeck(p, "gd-note0001", "present", 40);
+  p = applyAddPointToGrammarDeck(p, "gd-note0001", "present", 50).p;
+  const newerBackup = makeBackup({ grammarDecks: p.grammarDecks });
+  const m1 = mergeBackups(olderBackup, newerBackup);
+  const m2 = mergeBackups(newerBackup, olderBackup);
+  assert.ok(m1.ok && m2.ok);
+  assert.equal(JSON.parse(m1.json).progress.grammarDecks[0].note, undefined, "deleted note stays deleted after re-add");
+  assert.equal(JSON.parse(m2.json).progress.grammarDecks[0].note, undefined);
+});
+
+test("cross-tab merge: reconciles custom FSRS cards by recency, keeps re-added bookmark tombstones cleared, and honors reset/import replace epochs", () => {
+  const exprItem = { id: "arg-u-tab00001", group: "arg" as const, fn: "观点", fr: "à mon sens", zh: "在我看来", ex: "[À mon sens], c'est vrai.", exZh: "", created: 10, updatedAt: 10 };
+  const oldCard = { due: 100, s: 1, d: 5, el: 0, sd: 1, ls: 0, reps: 1, lapses: 0, st: 2, seen: 50, last: 100 };
+  const newCard = { due: 500, s: 6, d: 4, el: 3, sd: 5, ls: 0, reps: 4, lapses: 0, st: 2, seen: 50, last: 900 };
+
+  const tabA = sanitizeProgress(
+    {
+      version: 2,
+      datasetId: "francais-b2-lexicon",
+      bookmarks: ["bonjour"],
+      tombstones: { "bookmark:bonjour": 500 },
+      customExpr: { "arg-u-tab00001": exprItem },
+      expr: { "arg-u-tab00001": newCard },
+    },
+    "francais-b2-lexicon",
+  );
+  // Tab B re-bookmarked "bonjour" (cleared bookmark:bonjour tombstone) from an older FSRS snapshot
+  const incomingFromTabB = sanitizeProgress(
+    {
+      version: 2,
+      datasetId: "francais-b2-lexicon",
+      bookmarks: ["bonjour"],
+      customExpr: { "arg-u-tab00001": exprItem },
+      expr: { "arg-u-tab00001": oldCard },
+    },
+    "francais-b2-lexicon",
+  );
+  const reconciled = mergeTabCustomData(tabA, incomingFromTabB);
+  assert.equal(reconciled.expr?.["arg-u-tab00001"]?.reps, 4, "completed FSRS review in Tab A is not rolled back by stale Tab B");
+  assert.equal(reconciled.tombstones?.["bookmark:bonjour"], undefined, "cleared non-custom tombstone is not resurrected");
+
+  // Wholesale reset in Tab A carries replacedAt > Tab B's replacedAt, so Tab B accepts empty state without resurrecting customExpr
+  store.useDataset("francais-b2-lexicon");
+  store.progress((prev) => ({ ...prev, customExpr: { "arg-u-tab00001": exprItem } }));
+  const resetPayload = JSON.stringify({ ...sanitizeProgress({ version: 2, datasetId: "francais-b2-lexicon" }, "francais-b2-lexicon"), replacedAt: Date.now() + 5000 });
+  handleStorageEvent({ key: "word-atlas:v2:francais-b2-lexicon", newValue: resetPayload });
+  assert.equal(store.get().progress.customExpr, undefined, "sibling tab accepts wholesale reset without resurrecting custom items");
+});

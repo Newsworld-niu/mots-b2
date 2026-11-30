@@ -489,3 +489,65 @@ test("settings-only updates flush settings without re-serializing full progress"
   assert.equal(settingsWrites, sBefore + 1);
   assert.equal(progressWrites, pBefore);
 });
+
+/* ---------- two tabs writing the learner's own grammar / expression data ---------- */
+
+import { applyAddPointToGrammarDeck, applyAppendToGrammarOverlay, applyCreateCustomGrammar, applyCreateGrammarDeck } from "./grammar-custom";
+import { mergeTabCustomData } from "./store";
+
+test("two tabs: handleStorageEvent merges sets, custom points and overlay additions instead of overwriting them", async () => {
+  const storage = makeMemoryStorage();
+  (globalThis as Record<string, unknown>).localStorage = storage;
+  (globalThis as Record<string, unknown>).indexedDB = undefined;
+  (globalThis as Record<string, unknown>).window = {
+    setTimeout: globalThis.setTimeout.bind(globalThis),
+    clearTimeout: globalThis.clearTimeout.bind(globalThis),
+    addEventListener: () => undefined,
+  };
+  const ds = "tab-custom-ds";
+  store.useDataset(ds);
+  resetProgress();
+  const t = Date.now();
+  // the shared starting point both tabs saw: one set
+  const shared = applyCreateGrammarDeck(emptyProgress(ds), "第一课", { now: t, id: "gd-shared001" }).p;
+  store.progress(() => shared);
+  flush();
+
+  // tab A (this one) adds a note, a custom point in the set, and a card for it — not yet saved
+  store.progress((p) => {
+    let q = applyAppendToGrammarOverlay(p, "subjonctif", { notes: ["A 的笔记"] }, t + 10).p;
+    q = applyCreateCustomGrammar(q, { title: "A 的自建点" }, { now: t + 11, id: "ug-taba00001", deckId: "gd-shared001" }).p;
+    return { ...q, gram: { ...(q.gram ?? {}), "ug-taba00001": card as never } };
+  });
+  // tab B saved its own additions from the shared state meanwhile
+  let other = applyAppendToGrammarOverlay(shared, "subjonctif", { notes: ["B 的笔记"] }, t + 12).p;
+  other = applyAddPointToGrammarDeck(other, "gd-shared001", "present", t + 13).p;
+  other = { ...other, cards: { bonjour: card as never } };
+  handleStorageEvent({ key: `word-atlas:v2:${ds}`, newValue: JSON.stringify(other) });
+
+  const cur = store.get().progress;
+  assert.ok(cur.cards.bonjour, "tab B's other progress is taken");
+  assert.deepEqual(
+    cur.grammarOverlays?.subjonctif.notes?.map((n) => n.text),
+    ["A 的笔记", "B 的笔记"],
+  );
+  assert.ok(cur.customGrammar?.["ug-taba00001"], "tab A's unsaved custom point survives");
+  assert.ok(cur.gram?.["ug-taba00001"], "and its card");
+  assert.deepEqual(cur.grammarDecks?.[0].points.sort(), ["present", "ug-taba00001"]);
+
+  // the merged copy is written back, and replaying it changes nothing (no ping-pong)
+  await new Promise((r) => setTimeout(r, 1300));
+  const saved = JSON.parse(storage.getItem(`word-atlas:v2:${ds}`) ?? "{}");
+  assert.equal(saved.grammarOverlays?.subjonctif?.notes?.length, 2);
+  const replay = sanitizeProgress(saved, ds);
+  assert.equal(mergeTabCustomData(store.get().progress, replay), replay);
+});
+
+test("backup reminder counts the learner's own grammar and expression data even before any practice", () => {
+  const now = Date.UTC(2026, 10, 30);
+  const deckOnly = applyCreateGrammarDeck(emptyProgress("x"), "空语法集", { now: now - 10 * 86400000, id: "gd-empty0001" }).p;
+  assert.equal(needsBackupReminder(deckOnly, null, now).remind, true);
+  assert.equal(needsBackupReminder(deckOnly, null, now).daysSince, 10);
+  const overlayOnly = applyAppendToGrammarOverlay(emptyProgress("x"), "present", { notes: ["笔记"] }, now - 2 * 86400000).p;
+  assert.deepEqual(needsBackupReminder(overlayOnly, null, now), { remind: false, daysSince: 2 });
+});

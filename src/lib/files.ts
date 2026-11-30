@@ -13,6 +13,8 @@ export interface ReadFile {
   rows?: ListInput[];
   /** For the 识图 service (images, PDF). */
   attachment?: Attachment;
+  /** Number of pages when `attachment` is a PDF (>= 1). */
+  pageCount?: number;
 }
 
 export const ACCEPT = ".txt,.md,.csv,.tsv,.docx,.pdf,image/*";
@@ -25,10 +27,55 @@ export async function readImport(file: File): Promise<ReadFile> {
   const name = file.name;
   const ext = name.toLowerCase().split(".").pop() ?? "";
   if (file.type.startsWith("image/")) return { name, attachment: await photoAttachment(file) };
-  if (ext === "pdf" || file.type === "application/pdf") return { name, attachment: { mime: "application/pdf", data: toBase64(new Uint8Array(await file.arrayBuffer())), name } };
+  if (ext === "pdf" || file.type === "application/pdf") {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const pageCount = await countPdfPages(bytes);
+    return { name, pageCount, attachment: { mime: "application/pdf", data: toBase64(bytes), name } };
+  }
   if (ext === "docx") return textOrList(name, docxText(await unzipEntry(new Uint8Array(await file.arrayBuffer()), "word/document.xml")));
   if (["txt", "md", "csv", "tsv", ""].includes(ext) || file.type.startsWith("text/")) return textOrList(name, await file.text());
   throw new Error(`不支持「${name}」这种文件（可以用 txt、md、csv、tsv、docx、pdf 或图片）`);
+}
+
+function scanPdfPagesInText(raw: string): number {
+  let maxCount = 0;
+  for (const m of raw.matchAll(/\/Type\s*\/Pages\b[^]*?\/Count\s+(\d+)/g)) {
+    if (m[0].length <= 600) maxCount = Math.max(maxCount, Number(m[1]));
+  }
+  for (const m of raw.matchAll(/\/Count\s+(\d+)[^]*?\/Type\s*\/Pages\b/g)) {
+    if (m[0].length <= 600) maxCount = Math.max(maxCount, Number(m[1]));
+  }
+  const leaves = [...raw.matchAll(/\/Type\s*\/Page\b(?![A-Za-z])/g)].length;
+  return Math.max(maxCount, leaves);
+}
+
+/** Estimate page count of a PDF (supports standard page trees and FlateDecode object streams; defaults to 1). */
+export async function countPdfPages(bytes: Uint8Array): Promise<number> {
+  const raw = new TextDecoder("latin1").decode(bytes);
+  let found = scanPdfPagesInText(raw);
+  if (found > 0) return Math.min(200, found);
+  if (typeof DecompressionStream !== "undefined") {
+    let checked = 0;
+    for (const m of raw.matchAll(/<<[\s\S]{0,400}?\/Type\s*\/ObjStm[\s\S]{0,400}?>>\s*stream(?:\r\n|\n)/g)) {
+      if (++checked > 24) break;
+      const start = (m.index ?? 0) + m[0].length;
+      const end = raw.indexOf("endstream", start);
+      if (end <= start || end - start > 512 * 1024) continue;
+      let slice = bytes.subarray(start, end);
+      if (slice.length && slice[slice.length - 1] === 0x0a) slice = slice.subarray(0, slice.length - 1);
+      if (slice.length && slice[slice.length - 1] === 0x0d) slice = slice.subarray(0, slice.length - 1);
+      for (const fmt of ["deflate", "deflate-raw"] as const) {
+        try {
+          const text = await new Response(new Blob([slice as BlobPart]).stream().pipeThrough(new DecompressionStream(fmt))).text();
+          found = Math.max(found, scanPdfPagesInText(text));
+          break;
+        } catch {
+          /* ignore unsupported filter or predictors */
+        }
+      }
+    }
+  }
+  return Math.min(200, Math.max(1, found));
 }
 
 function textOrList(name: string, text: string): ReadFile {

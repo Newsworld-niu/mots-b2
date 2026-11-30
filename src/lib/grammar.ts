@@ -3,71 +3,19 @@
  * data/grammar/points.json (explanations) and the atlas's example sentences (drills).
  */
 import { are1990OrthographyVariants, explainOrthographyError, startsWithFrenchVowel } from "./conjugation";
+import { stripGrammarMarks } from "./grammar-marks";
+import type { GrammarPointUser } from "./study-items-schema";
 export { are1990OrthographyVariants, explainOrthographyError };
 
-/* ---------- inline structure marks: {v:…} {p:…} {c:…} {a:…} {k:…} ---------- */
-
-/** v verb ending / conjugated form, p preposition, c pronoun, a agreement, k conjunction / relative / negation. */
-export type GrammarMarkKind = "v" | "p" | "c" | "a" | "k";
-
-export interface GrammarTextSeg {
-  text: string;
-  mark?: GrammarMarkKind;
-  /** The mark is glued to a letter (or elision apostrophe) before or after it: a word ending, parl{v:ais}. */
-  affix?: boolean;
-}
-
-const MARK_RE = /\{([vpcak]):([^{}]+)\}/g;
-/** A letter, or an apostrophe of an elision (l'{c:ai}, {c:l'}ai): the mark is part of a written word. */
-const GLUED = /[\p{L}'’]/u;
-
-/** The text without marks: for speech, copying and search. */
-export function stripGrammarMarks(s: string): string {
-  return s.replace(MARK_RE, "$2");
-}
-
-/** Plain and marked pieces of a text, in order. */
-export function parseGrammarMarks(s: string): GrammarTextSeg[] {
-  const out: GrammarTextSeg[] = [];
-  let at = 0;
-  for (const m of s.matchAll(MARK_RE)) {
-    const start = m.index!;
-    const end = start + m[0].length;
-    if (start > at) out.push({ text: s.slice(at, start) });
-    const before = start > 0 ? s[start - 1] : "";
-    const after = end < s.length ? s[end] : "";
-    const affix = (before !== "" && GLUED.test(before)) || (after !== "" && GLUED.test(after));
-    out.push({ text: m[2], mark: m[1] as GrammarMarkKind, ...(affix ? { affix: true } : {}) });
-    at = end;
-  }
-  if (at < s.length) out.push({ text: s.slice(at) });
-  return out;
-}
-
-/** Why a marked text is malformed (unclosed or nested braces, unknown kind, empty mark), or null. */
-export function validateGrammarMarks(s: string): string | null {
-  let i = 0;
-  while (i < s.length) {
-    const ch = s[i];
-    if (ch === "}") return `unmatched "}" at ${i}`;
-    if (ch !== "{") {
-      i++;
-      continue;
-    }
-    const close = s.indexOf("}", i + 1);
-    const nextOpen = s.indexOf("{", i + 1);
-    if (close < 0) return `unclosed "{" at ${i}`;
-    if (nextOpen >= 0 && nextOpen < close) return `nested "{" at ${nextOpen}`;
-    const body = s.slice(i + 1, close);
-    const colon = body.indexOf(":");
-    if (colon < 0) return `mark without a kind: {${body}}`;
-    const kind = body.slice(0, colon);
-    if (!/^[vpcak]$/.test(kind)) return `unknown mark kind "${kind}" in {${body}}`;
-    if (!body.slice(colon + 1).trim()) return `empty mark {${body}}`;
-    i = close + 1;
-  }
-  return null;
-}
+/* Inline structure marks {v:…} {p:…} {c:…} {a:…} {k:…} live in the light src/lib/grammar-marks.ts. */
+export {
+  parseGrammarMarks,
+  sanitizeRichMarkText,
+  stripGrammarMarks,
+  validateGrammarMarks,
+  type GrammarMarkKind,
+  type GrammarTextSeg,
+} from "./grammar-marks";
 
 export type GrammarCategory =
   | "tense" // 时态与语式
@@ -230,6 +178,8 @@ export interface GrammarPoint {
   /** High-frequency exceptions, one per line. */
   exceptions?: string[];
   drills: Drill[];
+  /** The learner's own data (custom point or 课堂补充 on a built-in point), set by withUserGrammar; never in grammar.json. */
+  user?: GrammarPointUser;
 }
 
 export interface GrammarData {

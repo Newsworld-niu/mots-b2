@@ -62,7 +62,7 @@ export function createBackupActions(host: BackupHost) {
         app: "word-atlas",
         version: 2,
         exported: new Date().toISOString(),
-        progress: { ...progress, session: null },
+        progress: { ...progress, session: null, replacedAt: undefined },
         settings,
         ...(Object.keys(images).length ? { images } : {}),
         ...(Object.keys(essayDrafts).length ? { essayDrafts } : {}),
@@ -103,7 +103,9 @@ export function createBackupActions(host: BackupHost) {
   function importBackup(text: string): { ok: true; cards: number } | { ok: false; error: string } {
     const parsed = validateBackupJson(text);
     if (!parsed.ok) return parsed;
-    const { progress, settings, imgs, examBank } = parseImportPayload(parsed.data, parsed.datasetId);
+    const { progress: parsedProgress, settings, imgs, examBank } = parseImportPayload(parsed.data, parsed.datasetId);
+    const prevReplaced = host.getState().progress.replacedAt ?? 0;
+    const progress: Progress = { ...parsedProgress, replacedAt: Math.max(Date.now(), prevReplaced + 1) };
     host.setState({ ...host.getState(), progress, settings });
     void replaceImages(imgs);
     void restoreExamBankBackup(examBank).then((ok) => ok && void reloadBank());
@@ -117,7 +119,9 @@ export function createBackupActions(host: BackupHost) {
   async function importBackupAsync(text: string): Promise<{ ok: true; cards: number } | { ok: false; error: string }> {
     const parsed = validateBackupJson(text);
     if (!parsed.ok) return parsed;
-    const { progress, settings, imgs, examBank } = parseImportPayload(parsed.data, parsed.datasetId);
+    const { progress: parsedProgress, settings, imgs, examBank } = parseImportPayload(parsed.data, parsed.datasetId);
+    const prevReplaced = host.getState().progress.replacedAt ?? 0;
+    const progress: Progress = { ...parsedProgress, replacedAt: Math.max(Date.now(), prevReplaced + 1) };
     host.setState({ ...host.getState(), progress, settings });
     const ops: Promise<unknown>[] = [
       replaceImages(imgs),

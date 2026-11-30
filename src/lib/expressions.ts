@@ -58,6 +58,10 @@ export interface Expression {
   reformFrom?: string;
   /** Exam topic of a collocation (TOPICS id). */
   topic?: string;
+  /** Made by the learner (Progress.customExpr); its id is "<group>-u-…". */
+  custom?: boolean;
+  created?: number;
+  updatedAt?: number;
 }
 
 /** A card as written in the data files: [French, Chinese, example with gap, Chinese of the example, extras]. */
@@ -146,9 +150,10 @@ const matches = (typed: string, list: readonly string[]) => list.some((a) => spe
  * card's `syn`, which fits this very gap (toutefois for "[Cependant], …"); `other` is its card when it has one.
  * "wrong": anything else; when what was typed is another card of the same function, `other` is that card, so the
  * learner can be told why it does not fit here (wrong construction, elision or contraction, or a different nuance:
- * grâce à is for a good cause, faute de for a lack).
+ * grâce à is for a good cause, faute de for a lack). `pool`: the cards to look in (built-in ones by default; pass
+ * allExpressions(progress) from store/expr.ts to include the learner's own).
  */
-export function checkExpr(typed: string, e: Expression, all: readonly Expression[] = EXPRESSIONS): { verdict: ExprVerdict; other?: Expression } {
+export function checkExpr(typed: string, e: Expression, pool: readonly Expression[] = EXPRESSIONS): { verdict: ExprVerdict; other?: Expression } {
   const t = trimPunct(typed);
   if (!t) return { verdict: "wrong" };
   let best: "exact" | "accent" | "wrong" = "wrong";
@@ -159,7 +164,7 @@ export function checkExpr(typed: string, e: Expression, all: readonly Expression
   }
   if (best === "accent") return { verdict: "accent" };
   const cardOf = (sameFn: boolean) =>
-    all.find((o) => o.id !== e.id && (!sameFn || (o.group === e.group && o.fn === e.fn)) && matches(t, [o.fr, ...answersOf(o)]));
+    pool.find((o) => o.id !== e.id && (!sameFn || (o.group === e.group && o.fn === e.fn)) && matches(t, [o.fr, ...answersOf(o)]));
   if (matches(t, synonymsOf(e))) return { verdict: "synonym", other: cardOf(true) ?? cardOf(false) };
   const other = e.group === "conn" || e.group === "arg" || e.group === "reform" ? cardOf(true) : undefined;
   return other ? { verdict: "wrong", other } : { verdict: "wrong" };
