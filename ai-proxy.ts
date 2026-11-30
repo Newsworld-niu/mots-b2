@@ -94,6 +94,8 @@ export async function aiProxy(req: IncomingMessage, res: ServerResponse, next: (
     res.statusCode = up.status;
     up.headers.forEach((v, k) => !DROP_RES.has(k) && res.setHeader(k, v));
     res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Accel-Buffering", "no");
+    res.flushHeaders?.();
     if (!up.body) return res.end();
     const reader = up.body.getReader();
     for (;;) {

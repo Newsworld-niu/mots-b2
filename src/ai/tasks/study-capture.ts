@@ -13,6 +13,7 @@
  * Loaded on demand by the capture panel only (never by the entry bundle).
  */
 import { compileDrill, type DrillDraft } from "../../lib/drill-compiler";
+import { splitImageAttachmentHalves } from "../../lib/files";
 import type { Drill, GrammarCategory } from "../../lib/grammar";
 import {
   BUILTIN_GRAMMAR_IDS,
@@ -28,7 +29,16 @@ import {
   type ExprGroupId,
 } from "../../lib/study-items-schema";
 import { aiJson } from "../clients";
-import { isAbortError, isRateLimited, runAttachmentRecognition, type AttachmentFailure, type AttachmentItem, type AttachmentPoolOptions } from "./attachment-pool";
+import {
+  isAbortError,
+  isRateLimited,
+  isRetryableVisionError,
+  isTruncationVisionError,
+  runAttachmentRecognition,
+  type AttachmentFailure,
+  type AttachmentItem,
+  type AttachmentPoolOptions,
+} from "./attachment-pool";
 import { str } from "./shared";
 
 type Request = typeof aiJson;
@@ -98,7 +108,7 @@ Return the page as blocks in reading order:
 - "expression": an idiomatic expression, connector, collocation or set phrase taught on the page ("text"), its meaning in "zh".
 - "note": a remark, a warning (attention !, ⚠), an exception or a handwritten annotation.
 - "paragraph": any other running text.
-Keep every accent and the apostrophes. Chinese annotations go in "zh" of the block they explain; a block with only Chinese keeps it in "zh" with "text" empty. Leave "zh", "wrong", "right" empty and "rows" [] when they do not apply. Skip page numbers, running headers and exercise numbering.
+Keep every accent and the apostrophes. Chinese annotations go in "zh" of the block they explain; a block with only Chinese keeps it in "zh" with "text" empty. Leave "zh", "wrong", "right" empty and "rows" [] when they do not apply. Skip page numbers, running headers, exercise numbering, blank fill-in lines (____) and decorative clutter; never repeat the same block.
 
 When letters are hard to read, give your best reading and list those words in "unsure" exactly as transcribed. Never silently replace an unreadable word with another that merely fits the context.`;
 
@@ -172,6 +182,105 @@ export function studyPageText(page: StudyPage): string {
 
 export interface StudyRecognizeOptions extends AttachmentPoolOptions<StudyPage> {
   request?: Request;
+  /** First-byte / non-stream timeout per page attempt in ms (default 75s so stalled attempts recover quickly). */
+  timeoutMs?: number;
+  /** Max silence between streamed chunks in ms (default 45s). */
+  idleTimeoutMs?: number;
+  /** Image half-splitter for tall or timed-out/truncated handout photos (injectable for tests). */
+  splitImage?: (att: AttachmentItem["attachment"]) => Promise<[AttachmentItem["attachment"], AttachmentItem["attachment"]] | null>;
+}
+
+export { isRetryableVisionError };
+
+/**
+ * Merge two or more slices of the same page (e.g. overlapping top & bottom halves):
+ *  - Deduplicates blocks only across the seam window (`SEAM_WINDOW` blocks at the boundary between consecutive slices),
+ *    preserving legitimately repeated headings/notes (such as two "Exemples" sections) elsewhere on the page.
+ *  - Merges overlapping `table` blocks split across the seam (including repeated header rows + suffix/prefix row overlap).
+ */
+export function mergeStudyPages(parts: ReadonlyArray<StudyPage>): StudyPage {
+  let title = "";
+  const blocks: StudyBlock[] = [];
+  const unsure: string[] = [];
+  const seenUnsure = new Set<string>();
+  const SEAM_WINDOW = 10;
+  const norm = (s: string) => s.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+  const rowKey = (r: ReadonlyArray<string>) => r.map(norm).join("\t");
+  const blockSig = (b: StudyBlock) =>
+    `${b.type}|${norm(b.text)}|${norm(b.zh)}|${norm(b.wrong)}|${norm(b.right)}|${b.rows.map(rowKey).join("\n")}`;
+
+  const tryMergeTableIntoSeam = (tailStart: number, nextTable: StudyBlock): boolean => {
+    if (nextTable.rows.length === 0) return false;
+    for (let idx = blocks.length - 1; idx >= tailStart; idx--) {
+      const prev = blocks[idx];
+      if (prev.type !== "table" || prev.rows.length === 0) continue;
+      const prevKeys = prev.rows.map(rowKey);
+      const nextKeys = nextTable.rows.map(rowKey);
+      // Case A: direct suffix of prev.rows == prefix of next.rows
+      const maxK = Math.min(prevKeys.length, nextKeys.length);
+      for (let k = maxK; k >= 1; k--) {
+        let match = true;
+        for (let j = 0; j < k; j++) {
+          if (prevKeys[prevKeys.length - k + j] !== nextKeys[j]) {
+            match = false;
+            break;
+          }
+        }
+        if (match) {
+          blocks[idx] = { ...prev, rows: [...prev.rows, ...nextTable.rows.slice(k)].slice(0, 60) };
+          return true;
+        }
+      }
+      // Case B: shared header row[0] + suffix of prev.rows[1..] == prefix of next.rows[1..]
+      if (prevKeys.length >= 2 && nextKeys.length >= 2 && prevKeys[0] === nextKeys[0]) {
+        const pBody = prevKeys.slice(1);
+        const nBody = nextKeys.slice(1);
+        let dropBody = 0;
+        for (let k = Math.min(pBody.length, nBody.length); k >= 1; k--) {
+          let match = true;
+          for (let j = 0; j < k; j++) {
+            if (pBody[pBody.length - k + j] !== nBody[j]) {
+              match = false;
+              break;
+            }
+          }
+          if (match) {
+            dropBody = k;
+            break;
+          }
+        }
+        blocks[idx] = { ...prev, rows: [...prev.rows, ...nextTable.rows.slice(1 + dropBody)].slice(0, 60) };
+        return true;
+      }
+    }
+    return false;
+  };
+
+  for (let pIdx = 0; pIdx < parts.length; pIdx++) {
+    const p = parts[pIdx];
+    if (!title && p.title.trim()) title = p.title.trim();
+    const tailStart = Math.max(0, blocks.length - SEAM_WINDOW);
+    const seamSigs = pIdx > 0 ? new Set(blocks.slice(tailStart).map(blockSig)) : null;
+
+    for (let bIdx = 0; bIdx < p.blocks.length; bIdx++) {
+      if (blocks.length >= 200) break;
+      const b = p.blocks[bIdx];
+      const inLeadingSeam = seamSigs !== null && bIdx < SEAM_WINDOW;
+      if (inLeadingSeam) {
+        if (b.type === "table" && tryMergeTableIntoSeam(tailStart, b)) continue;
+        if (seamSigs.has(blockSig(b))) continue;
+      }
+      blocks.push(b);
+    }
+    for (const w of p.unsure) {
+      const k = norm(w);
+      if (k && !seenUnsure.has(k) && unsure.length < 100) {
+        seenUnsure.add(k);
+        unsure.push(w);
+      }
+    }
+  }
+  return { title, blocks, unsure };
 }
 
 /** Expand file attachments into one AttachmentItem per page (splitting multi-page PDFs up to `maxPages`). */
@@ -208,29 +317,103 @@ export function expandAttachmentItems(
   return { items, truncated };
 }
 
-/** Read handout pages, one request per page (see the module comment); successes are kept even when others fail. */
+const PAGE_FIRST_BYTE_TIMEOUT_MS = 75_000;
+const PAGE_STREAM_IDLE_TIMEOUT_MS = 45_000;
+const PAGE_MAX_OUTPUT_TOKENS = 8192;
+
+/**
+ * Read handout pages, one request per page:
+ *  - Uses `thinking: "off"` and a bounded 8k output budget so vision models start streaming immediately.
+ *  - Very tall screenshots (`height / width >= 2.4`) are proactively read as overlapping top + bottom halves.
+ *  - On timeout / stream drop / MAX_TOKENS truncation, images fall back to top + bottom half recognition (when
+ *    splittable) or one clean retry before reporting the page as failed for resumable `继续识别`.
+ */
 export async function recognizeStudyMaterial(
   items: ReadonlyArray<AttachmentItem>,
   opts?: StudyRecognizeOptions,
 ): Promise<{ results: Map<string, StudyPage>; failures: AttachmentFailure[] }> {
   const request = opts?.request ?? aiJson;
+  const splitImage = opts?.splitImage ?? ((att) => splitImageAttachmentHalves(att));
+  const timeoutMs = opts?.timeoutMs ?? PAGE_FIRST_BYTE_TIMEOUT_MS;
+  const idleTimeoutMs = opts?.idleTimeoutMs ?? PAGE_STREAM_IDLE_TIMEOUT_MS;
+
+  const callOne = async (
+    att: AttachmentItem["attachment"],
+    promptText: string,
+    ctx: { signal?: AbortSignal; onDelta: (chunk: string) => void },
+  ): Promise<StudyPage> =>
+    normalizeStudyPage(
+      await request<StudyPage>("vision", {
+        system: PAGE_SYSTEM,
+        text: promptText,
+        attachments: [att],
+        schema: PAGE_SCHEMA,
+        schemaName: "study_material_page",
+        thinking: "off",
+        maxTokens: PAGE_MAX_OUTPUT_TOKENS,
+        maxContinuations: 0,
+        timeoutMs,
+        idleTimeoutMs,
+        onDelta: ctx.onDelta,
+        signal: ctx.signal,
+      }),
+    );
+
+  const callHalfWithRetry = async (
+    half: AttachmentItem["attachment"],
+    promptText: string,
+    ctx: { signal?: AbortSignal; onDelta: (chunk: string) => void },
+  ): Promise<StudyPage> => {
+    try {
+      return await callOne(half, promptText, ctx);
+    } catch (err) {
+      if (ctx.signal?.aborted || isAbortError(err) || !isRetryableVisionError(err)) throw err;
+      return callOne(half, promptText, ctx);
+    }
+  };
+
+  const readTwoHalves = async (
+    halves: [AttachmentItem["attachment"], AttachmentItem["attachment"]],
+    ctx: { signal?: AbortSignal; onDelta: (chunk: string) => void },
+  ): Promise<StudyPage> => {
+    if (ctx.signal?.aborted) throw new DOMException("已取消", "AbortError");
+    const top = await callHalfWithRetry(halves[0], "Read this upper half of a handout page.", ctx);
+    if (ctx.signal?.aborted) throw new DOMException("已取消", "AbortError");
+    const bottom = await callHalfWithRetry(halves[1], "Read this lower half of a handout page.", ctx);
+    return mergeStudyPages([top, bottom]);
+  };
+
   return runAttachmentRecognition(
     items,
-    async (it, ctx) =>
-      normalizeStudyPage(
-        await request<StudyPage>("vision", {
-          system: PAGE_SYSTEM,
-          text: it.page
-            ? `Read ONLY page ${it.page.index} of ${it.page.total} of this PDF document. Do not transcribe any other page.`
-            : "Read this page.",
-          attachments: [it.attachment],
-          schema: PAGE_SCHEMA,
-          schemaName: "study_material_page",
-          thinking: "low",
-          onDelta: ctx.onDelta,
-          signal: ctx.signal,
-        }),
-      ),
+    async (it, ctx) => {
+      const promptText = it.page
+        ? `Read ONLY page ${it.page.index} of ${it.page.total} of this PDF document. Do not transcribe any other page.`
+        : "Read this page.";
+      const isTallImage =
+        !it.page &&
+        it.attachment.mime.startsWith("image/") &&
+        Boolean(it.attachment.width && it.attachment.height && it.attachment.height / it.attachment.width >= 2.4);
+
+      if (isTallImage) {
+        const halves = await splitImage(it.attachment);
+        if (ctx.signal?.aborted) throw new DOMException("已取消", "AbortError");
+        if (halves) return readTwoHalves(halves, ctx);
+      }
+
+      try {
+        return await callOne(it.attachment, promptText, ctx);
+      } catch (err) {
+        if (ctx.signal?.aborted || isAbortError(err) || !isRetryableVisionError(err)) throw err;
+        if (!it.page && it.attachment.mime.startsWith("image/")) {
+          const halves = await splitImage(it.attachment);
+          if (ctx.signal?.aborted) throw new DOMException("已取消", "AbortError");
+          if (halves) return readTwoHalves(halves, ctx);
+        }
+        if (isTruncationVisionError(err)) throw err;
+        // Non-splittable attachment on transient timeout/stream/5xx error: retry once before surfacing failure.
+        return callOne(it.attachment, promptText, ctx);
+      }
+    },
     opts,
   );
 }

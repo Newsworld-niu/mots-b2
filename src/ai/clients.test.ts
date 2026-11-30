@@ -180,3 +180,122 @@ test("anthropicJsonWith parses streamed SSE responses natively without SDK", asy
   });
   assert.deepEqual(res, { ok: true });
 });
+
+test("openaiJsonWith streams SSE with idle timeout reset on custom baseUrl and falls back cleanly if stream is rejected", async () => {
+  clearOpenAiCompatCache();
+  const encoder = new TextEncoder();
+  const deltas: string[] = [];
+  const out = await openaiJsonWith(
+    "openai",
+    "custom-vl-model",
+    { ...sampleReq, timeoutMs: 40, idleTimeoutMs: 60, onDelta: (d) => deltas.push(d) },
+    {
+      apiKey: "sk-test",
+      openaiBaseUrl: "https://vision-relay.example.com/v1",
+      trustBaseUrl: true,
+      fetcher: async (_u, init) => {
+        const parsed = JSON.parse(String(init?.body ?? "{}"));
+        assert.equal(parsed.stream, true);
+        const body = new ReadableStream<Uint8Array>({
+          async start(c) {
+            for (const part of ['{"ok":', "true}"]) {
+              await new Promise((r) => setTimeout(r, 24));
+              c.enqueue(encoder.encode(`data: ${JSON.stringify({ choices: [{ delta: { content: part } }] })}\n\n`));
+            }
+            c.enqueue(encoder.encode(`data: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`));
+            c.close();
+          },
+        });
+        return new Response(body, { status: 200, headers: { "Content-Type": "text/event-stream" } });
+      },
+    },
+  );
+  assert.deepEqual(out, { ok: true });
+  assert.equal(deltas.join(""), '{"ok":true}');
+
+  // Relay that rejects `stream: true` with 400 falls back to non-stream in the same call
+  let calls = 0;
+  const fallback = await openaiJsonWith(
+    "openai",
+    "no-stream-vl",
+    { ...sampleReq, onDelta: () => {} },
+    {
+      apiKey: "sk-test",
+      openaiBaseUrl: "https://nostream-relay.example.com/v1",
+      trustBaseUrl: true,
+      fetcher: async (_u, init) => {
+        calls++;
+        const parsed = JSON.parse(String(init?.body ?? "{}"));
+        if (parsed.stream) return new Response(JSON.stringify({ error: { message: "stream not supported" } }), { status: 400 });
+        return new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":true}' } }] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      },
+    },
+  );
+  assert.deepEqual(fallback, { ok: true });
+  assert.equal(calls, 2);
+  clearOpenAiCompatCache();
+
+  // Relay that supports SSE + json_object but rejects strict json_schema with 400 keeps stream: true on downgrade
+  const seenModes: Array<{ stream: boolean; rf: unknown }> = [];
+  const keepStream = await openaiJsonWith(
+    "openai",
+    "custom-vision-v1",
+    {
+      system: "sys",
+      text: "hi",
+      schema: { type: "object", properties: { ok: { type: "boolean" } }, required: ["ok"], additionalProperties: false },
+      schemaName: "test_schema",
+      onDelta: () => undefined,
+    },
+    {
+      apiKey: "sk-fake",
+      openaiBaseUrl: "https://relay-jsonobj.example.com/v1",
+      trustBaseUrl: true,
+      fetcher: async (_u, init) => {
+        const parsed = JSON.parse(String(init?.body ?? "{}"));
+        seenModes.push({ stream: Boolean(parsed.stream), rf: parsed.response_format?.type });
+        if (parsed.response_format?.type === "json_schema") {
+          return new Response(JSON.stringify({ error: { message: "json_schema response_format is not supported" } }), { status: 400 });
+        }
+        return new Response(
+          new TextEncoder().encode('data: {"choices":[{"delta":{"content":"{\\"ok\\":true}"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'),
+          { status: 200, headers: { "Content-Type": "text/event-stream" } },
+        );
+      },
+    },
+  );
+  assert.deepEqual(keepStream, { ok: true });
+  assert.deepEqual(seenModes, [
+    { stream: true, rf: "json_schema" },
+    { stream: true, rf: "json_object" },
+  ]);
+
+  // Truncated OpenAI SSE (EOF without finish_reason or [DONE]) and corrupted SSE JSON reject instead of caching partial output
+  await assert.rejects(
+    () =>
+      openaiJsonWith(
+        "openai",
+        "gpt-4o-mini",
+        {
+          system: "sys",
+          text: "hi",
+          schema: { type: "object", properties: { ok: { type: "boolean" } }, required: ["ok"], additionalProperties: false },
+          schemaName: "test_schema",
+          onDelta: () => undefined,
+        },
+        {
+          apiKey: "sk-fake",
+          fetcher: async () =>
+            new Response(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"{\\"ok\\":true}"}}]}\n\n'), {
+              status: 200,
+              headers: { "Content-Type": "text/event-stream" },
+            }),
+        },
+      ),
+    /流式响应中断/,
+  );
+  clearOpenAiCompatCache();
+});

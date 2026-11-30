@@ -1281,3 +1281,93 @@ test("stitchJsonContinuation, trimIncompleteJsonEscape, strictParseJsonObject an
   const g3 = buildGeminiContinuationBody("gemini-3-flash-preview", req(), '{"ok":') as Body;
   assert.deepEqual(g3.generationConfig.thinkingConfig, { thinkingLevel: "LOW" });
 });
+
+test("streaming idle timeout: active SSE stream exceeding first-byte timeout completes cleanly, while mid-stream silence aborts", async () => {
+  // 1. Total stream duration (~95ms) exceeds timeoutMs (40ms), but chunks arrive every 22ms (< idleTimeoutMs 55ms) -> succeeds!
+  const slowActiveStream = () =>
+    new Response(
+      new ReadableStream<Uint8Array>({
+        async start(c) {
+          const events = [
+            { candidates: [{ content: { parts: [{ text: "thinking…", thought: true }] } }] },
+            { candidates: [{ content: { parts: [{ text: '{"ok":' }] } }] },
+            { candidates: [{ content: { parts: [{ text: "tr" }] } }] },
+            { candidates: [{ content: { parts: [{ text: "ue}" }] }, finishReason: "STOP" }] },
+          ];
+          for (const ev of events) {
+            await new Promise((r) => setTimeout(r, 24));
+            c.enqueue(sse([ev]));
+          }
+          c.close();
+        },
+      }),
+      { status: 200, headers: { "Content-Type": "text/event-stream" } },
+    );
+
+  const ok = await geminiJsonWith("custom-vision-model", req({ timeoutMs: 40, idleTimeoutMs: 60 }), {
+    apiKey: KEY,
+    geminiBaseUrl: "https://custom-relay.example.com",
+    fetcher: async () => slowActiveStream(),
+  });
+  assert.deepEqual(ok, { ok: true });
+
+  // 2. Stream sends one chunk then stalls with 0 new bytes past idleTimeoutMs (30ms) -> aborts with idle-timeout message
+  let readerCancelled = false;
+  const stalledMidStream = () =>
+    new Response(
+      new ReadableStream<Uint8Array>({
+        start(c) {
+          c.enqueue(sse([{ candidates: [{ content: { parts: [{ text: '{"ok":' }] } }] }]));
+        },
+        cancel() {
+          readerCancelled = true;
+        },
+      }),
+      { status: 200, headers: { "Content-Type": "text/event-stream" } },
+    );
+
+  await assert.rejects(
+    () =>
+      geminiJsonWith("gemini-2.5-flash", req({ timeoutMs: 200, idleTimeoutMs: 30 }), {
+        apiKey: KEY,
+        fetcher: async () => stalledMidStream(),
+      }),
+    (e: unknown) => e instanceof AiError && /Google Gemini 请求超时（超过 .*无新数据返回）/.test(e.message),
+  );
+  assert.equal(readerCancelled, true);
+
+  // 3. Dropped proxy/upstream socket (TypeError: terminated on reader.read) surfaces as retryable 流式响应中断, and maxContinuations=0 skips extra turns
+  let dropCalls = 0;
+  await assert.rejects(
+    () =>
+      geminiJsonWith("gemini-2.5-flash", req(), {
+        apiKey: KEY,
+        fetcher: async () =>
+          new Response(
+            new ReadableStream<Uint8Array>({
+              pull() {
+                dropCalls++;
+                return Promise.reject(new TypeError("terminated"));
+              },
+            }),
+            { status: 200, headers: { "Content-Type": "text/event-stream" } },
+          ),
+      }),
+    (e: unknown) => e instanceof AiError && /Google Gemini 流式响应中断/.test(e.message),
+  );
+  assert.equal(dropCalls, 1);
+
+  let maxTokCalls = 0;
+  await assert.rejects(
+    () =>
+      geminiJsonWith("gemini-2.5-flash", req({ maxContinuations: 0, maxTokens: 8192 }), {
+        apiKey: KEY,
+        fetcher: async () => {
+          maxTokCalls++;
+          return json({ candidates: [{ content: { parts: [{ text: '{"ok":' }] }, finishReason: "MAX_TOKENS" }] });
+        },
+      }),
+    (e: unknown) => e instanceof AiError && /输出太长被截断/.test(e.message),
+  );
+  assert.equal(maxTokCalls, 1, "maxContinuations=0 surfaces truncation on the first turn without 3 whole-image retries");
+});

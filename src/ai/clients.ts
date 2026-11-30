@@ -7,7 +7,22 @@
  *  - Azure AI Speech: text to speech (SSML) and the voice list
  */
 import { DEFAULT_MODELS, assertEndpointTrustedForLocalKey, getAiConfig, setAiConfig, type AiConfig, type TextProvider } from "./config";
-import { AiError, aiFetch, errorFrom, fetchWithTimeout, normalizeGeminiModel, parseJsonAnswer, proxyAvailable, proxyUrl, redactSecrets, resolveOpenAiEndpoint } from "./proxy";
+import {
+  AiError,
+  aiFetch,
+  createRequestDeadline,
+  createSseParser,
+  errorFrom,
+  errorFromText,
+  fetchWithTimeout,
+  normalizeGeminiModel,
+  parseJsonAnswer,
+  proxyAvailable,
+  proxyUrl,
+  redactSecrets,
+  resolveOpenAiEndpoint,
+  wrapStreamReadError,
+} from "./proxy";
 import { buildVoiceSsml, type SsmlOptions } from "./ssml";
 import { recordAiUsage } from "./usage";
 
@@ -17,6 +32,9 @@ export interface Attachment {
   /** Base64, no data: prefix. */
   data: string;
   name?: string;
+  /** Upright pixel dimensions when encoded from an image (for tall/dense page splitting). */
+  width?: number;
+  height?: number;
 }
 
 export interface JsonRequest {
@@ -32,13 +50,19 @@ export interface JsonRequest {
   temperature?: number;
   /** Earlier turns of a conversation (Gemini): `text` follows them as the last user turn. */
   messages?: Array<{ role: "user" | "assistant" | "model"; text: string }>;
-  /** Visible answer text as it streams in (Gemini). */
+  /** Visible answer text as it streams in (Gemini / Anthropic / OpenAI SSE). */
   onDelta?: (chunk: string) => void;
   /**
    * Reasoning-effort hint (Gemini 2.5 / 3.x): `off` / `low` keep thinking short so the visible JSON is never starved;
    * left out, the model / task default applies. Other services ignore it.
    */
   thinking?: "off" | "low" | "medium";
+  /** First-byte / non-stream timeout override in ms (default 120s). */
+  timeoutMs?: number;
+  /** Max silence between streamed chunks in ms once streaming has started (default 60s). */
+  idleTimeoutMs?: number;
+  /** Max MAX_TOKENS continuation turns on Gemini (0 disables whole-request continuations so vision pages split immediately). */
+  maxContinuations?: number;
 }
 
 const NAMES: Record<string, string> = {
@@ -55,10 +79,12 @@ export type OpenAiCompatMode = "strict" | "json_object" | "text";
 /** Where each OpenAI-format service keeps its endpoints. */
 const CHAT_BASE: Record<ChatProvider, string> = { openai: "/v1", deepseek: "", openrouter: "/api/v1" };
 const compatModeCache = new Map<string, OpenAiCompatMode>();
+const noStreamOpenAiBases = new Set<string>();
 
 /** Clear in-memory OpenAI compatibility downgrade cache (used in tests). */
 export function clearOpenAiCompatCache(): void {
   compatModeCache.clear();
+  noStreamOpenAiBases.clear();
 }
 
 /** Settles where requests go (forwarder or direct) before the first one is built. */
@@ -221,33 +247,159 @@ export async function openaiJsonWith(
     usage?: { prompt_tokens?: number; completion_tokens?: number };
     choices?: Array<{
       error?: { code?: string | number; message?: string };
-      finish_reason?: string;
+      finish_reason?: string | null;
       message?: { content?: string; refusal?: string };
+      delta?: { content?: string; refusal?: string };
     }>;
   }
 
+  const consumeOpenAiBody = async (
+    r: Response,
+    dl: ReturnType<typeof createRequestDeadline>,
+    idleMs: number,
+  ): Promise<OpenAiChatWireResponse> => {
+    const label = NAMES[provider];
+    const ct = r.headers.get("content-type") ?? "";
+    let sse = ct.includes("text/event-stream");
+    let content = "";
+    let refusal = "";
+    let finishReason: string | null | undefined;
+    let usage: OpenAiChatWireResponse["usage"];
+    let wireErr: OpenAiChatWireResponse["error"];
+    let sawDone = false;
+
+    const addEvent = (raw: string) => {
+      let ev: OpenAiChatWireResponse;
+      try {
+        ev = JSON.parse(raw) as OpenAiChatWireResponse;
+      } catch {
+        throw new AiError(`${label} 流式响应数据损坏，请重试`);
+      }
+      if (ev.error) wireErr = ev.error;
+      if (ev.usage) usage = ev.usage;
+      const ch = ev.choices?.[0];
+      if (ch?.error) wireErr = ch.error;
+      if (typeof ch?.delta?.content === "string" && ch.delta.content) {
+        content += ch.delta.content;
+        req.onDelta?.(ch.delta.content);
+      }
+      if (typeof ch?.message?.content === "string" && ch.message.content && !content) {
+        content += ch.message.content;
+      }
+      if (typeof ch?.delta?.refusal === "string") refusal += ch.delta.refusal;
+      if (typeof ch?.message?.refusal === "string" && !refusal) refusal = ch.message.refusal;
+      if (ch?.finish_reason) finishReason = ch.finish_reason;
+    };
+
+    if (sse && r.body) {
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      const parser = createSseParser(addEvent, () => {
+        sawDone = true;
+      });
+      let finished = false;
+      try {
+        for (;;) {
+          const { done, value } = await dl
+            .wrapRead(reader.read(), () => void reader.cancel().catch(() => undefined))
+            .catch((e) => wrapStreamReadError(e, req.signal, label));
+          if (done) break;
+          if (value?.byteLength) dl.touch(idleMs);
+          parser.feed(dec.decode(value, { stream: true }));
+        }
+        finished = true;
+        parser.feed(dec.decode());
+        parser.end();
+      } finally {
+        if (!finished) void reader.cancel().catch(() => undefined);
+      }
+    } else {
+      const raw = await dl.wrapRead(r.text()).catch((e) => wrapStreamReadError(e, req.signal, label));
+      const trimmed = raw.trim();
+      if (/^(?::[^\r\n]*\r?\n|\s)*data:/.test(trimmed)) {
+        sse = true;
+        const parser = createSseParser(addEvent, () => {
+          sawDone = true;
+        });
+        parser.feed(raw);
+        parser.end();
+      } else {
+        try {
+          return JSON.parse(trimmed) as OpenAiChatWireResponse;
+        } catch {
+          throw new AiError(`${label} 返回的不是有效的 JSON 响应，请检查接口地址`);
+        }
+      }
+    }
+    if (sse && !wireErr && !finishReason && !sawDone) {
+      throw new AiError(`${label} 流式响应中断，请检查网络后重试`);
+    }
+    return {
+      ...(wireErr ? { error: wireErr } : {}),
+      ...(usage ? { usage } : {}),
+      choices: [{ finish_reason: finishReason ?? undefined, message: { content, ...(refusal ? { refusal } : {}) } }],
+    };
+  };
+
   const fetcher = opts.fetcher ?? aiFetch;
+  const firstByteMs = req.timeoutMs ?? 120_000;
+  const idleMs = req.idleTimeoutMs ?? 60_000;
+  const baseStreamKey = `${provider}|${opts.openaiBaseUrl ?? ""}`;
+  const canNegotiateStream = customBase || provider === "openrouter";
+  let wantStream = Boolean(req.onDelta) && !(customBase && noStreamOpenAiBases.has(baseStreamKey));
+  let streamRetried = false;
+  let fellBackFromStream = false;
   let j: OpenAiChatWireResponse = {};
   for (let i = 0; i < chain.length; i++) {
     const mode = chain[i];
-    const body = buildOpenAiChatBody(provider, model, req, { customBase, mode });
-    const r = await fetchWithTimeout(
-      url,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${opts.apiKey}` },
-        body: JSON.stringify(body),
-        signal: req.signal,
-      },
-      120_000,
-      NAMES[provider],
-      fetcher,
-    );
-    if (!r.ok) {
-      if ((r.status === 400 || r.status === 422) && i < chain.length - 1) continue;
-      throw await errorFrom(r, NAMES[provider], opts.apiKey);
+    const baseBody = buildOpenAiChatBody(provider, model, req, { customBase, mode });
+    const body = wantStream ? { ...baseBody, stream: true } : baseBody;
+    const dl = createRequestDeadline(req.signal, firstByteMs, NAMES[provider], { maxDurationMs: 600_000 });
+    try {
+      const r = await dl.wrapRead(
+        fetcher(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${opts.apiKey}` },
+          body: JSON.stringify(body),
+          signal: dl.signal,
+        }),
+      );
+      if (!r.ok) {
+        if (wantStream && !streamRetried && canNegotiateStream && [404, 405, 501].includes(r.status)) {
+          void r.body?.cancel().catch(() => undefined);
+          wantStream = false;
+          streamRetried = true;
+          fellBackFromStream = true;
+          i--;
+          continue;
+        }
+        if (r.status === 400 || r.status === 422) {
+          const errText = await dl.wrapRead(r.text().catch(() => ""));
+          const blamesStream =
+            wantStream &&
+            !streamRetried &&
+            canNegotiateStream &&
+            /\bstream(?:ing|_options)?\b|event-stream|\bsse\b/i.test(errText) &&
+            !/json_schema|response_format|structured/i.test(errText);
+          if (blamesStream) {
+            wantStream = false;
+            streamRetried = true;
+            fellBackFromStream = true;
+            i--;
+            continue;
+          }
+          if (i < chain.length - 1) continue;
+          throw errorFromText(r.status, errText, NAMES[provider], opts.apiKey);
+        }
+        throw await errorFrom(r, NAMES[provider], opts.apiKey);
+      }
+      const isSse = (r.headers.get("content-type") ?? "").includes("text/event-stream");
+      dl.touch(isSse ? idleMs : firstByteMs);
+      j = await consumeOpenAiBody(r, dl, idleMs);
+      if (customBase && fellBackFromStream) noStreamOpenAiBases.add(baseStreamKey);
+    } finally {
+      dl.cleanup();
     }
-    j = await r.json();
     // OpenRouter can answer 200 with an upstream 400/422 error when a model rejects json_schema
     const failed = j.error ?? j.choices?.[0]?.error;
     if (failed) {
@@ -327,15 +479,25 @@ export function buildAnthropicBody(model: string, req: JsonRequest, opts?: { omi
   };
 }
 
-async function consumeAnthropicStream(res: Response, secret?: string): Promise<{
+async function consumeAnthropicStream(
+  res: Response,
+  secret?: string,
+  opts?: {
+    read?: <T>(p: Promise<T>, onCancel?: () => void) => Promise<T>;
+    onChunk?: () => void;
+    onDelta?: (chunk: string) => void;
+    signal?: AbortSignal;
+  },
+): Promise<{
   text: string;
   stopReason: string | null;
   inputTokens?: number;
   outputTokens?: number;
 }> {
+  const read = opts?.read ?? (<T,>(p: Promise<T>) => p);
   const ct = res.headers.get("content-type") ?? "";
   if (!ct.includes("text/event-stream") || !res.body) {
-    const msg = (await res.json()) as {
+    const msg = (await read(res.json()).catch((e) => wrapStreamReadError(e, opts?.signal, "Anthropic"))) as {
       stop_reason?: string;
       usage?: { input_tokens?: number; output_tokens?: number };
       content?: Array<{ type: string; text?: string }>;
@@ -348,9 +510,11 @@ async function consumeAnthropicStream(res: Response, secret?: string): Promise<{
   let buf = "";
   let text = "";
   let stopReason: string | null = null;
+  let sawStop = false;
   let inputTokens: number | undefined;
   let outputTokens: number | undefined;
   let currentEvent = "";
+  let dataLines: string[] = [];
   interface AnthropicStreamEvent {
     type?: string;
     message?: string | { usage?: { input_tokens?: number } };
@@ -358,43 +522,84 @@ async function consumeAnthropicStream(res: Response, secret?: string): Promise<{
     delta?: { type?: string; text?: string; stop_reason?: string };
     usage?: { output_tokens?: number };
   }
-  const handleData = (raw: string) => {
-    const trimmed = raw.trim();
-    if (!trimmed || trimmed === "[DONE]") return;
+  const flushData = () => {
+    if (!dataLines.length) return;
+    const trimmed = dataLines.join("\n").trim();
+    dataLines = [];
+    if (!trimmed) return;
+    if (trimmed === "[DONE]") {
+      sawStop = true;
+      return;
+    }
     let ev: AnthropicStreamEvent;
     try {
       ev = JSON.parse(trimmed) as AnthropicStreamEvent;
     } catch {
-      return;
+      throw new AiError("Anthropic 流式响应数据损坏，请重试");
     }
     const kind = ev.type || currentEvent;
     if (kind === "error" || ev.error) {
       const m = ev.error?.message || (typeof ev.message === "string" ? ev.message : "") || "流式响应错误";
       throw new AiError(`Anthropic 返回错误：${redactSecrets(String(m), secret).slice(0, 300)}`);
     }
+    if (kind === "message_stop") sawStop = true;
     if (kind === "message_start" && typeof ev.message === "object" && ev.message?.usage) {
       inputTokens = ev.message.usage.input_tokens;
     } else if (kind === "content_block_delta" && ev.delta?.type === "text_delta" && typeof ev.delta.text === "string") {
       text += ev.delta.text;
+      opts?.onDelta?.(ev.delta.text);
     } else if (kind === "message_delta") {
       if (typeof ev.delta?.stop_reason === "string") stopReason = ev.delta.stop_reason;
       if (typeof ev.usage?.output_tokens === "number") outputTokens = ev.usage.output_tokens;
     }
   };
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buf += dec.decode(value, { stream: true });
-    let nl: number;
-    while ((nl = buf.indexOf("\n")) >= 0) {
-      const line = buf.slice(0, nl).replace(/\r$/, "");
-      buf = buf.slice(nl + 1);
-      if (line.startsWith("event:")) currentEvent = line.slice(6).trim();
-      else if (line.startsWith("data:")) handleData(line.slice(5));
-      else if (line === "") currentEvent = "";
+  const handleLine = (line: string) => {
+    if (line === "") {
+      flushData();
+      currentEvent = "";
+      return;
     }
+    if (line.startsWith("event:")) currentEvent = line.slice(6).trim();
+    else if (line.startsWith("data:")) {
+      dataLines.push(line.slice(5).replace(/^ /, ""));
+      const joined = dataLines.join("\n").trim();
+      if (joined === "[DONE]") {
+        dataLines = [];
+        sawStop = true;
+      } else if (/^[[{]/.test(joined)) {
+        let whole = true;
+        try {
+          JSON.parse(joined);
+        } catch {
+          whole = false;
+        }
+        if (whole) flushData();
+      }
+    }
+  };
+  let finished = false;
+  try {
+    for (;;) {
+      const { done, value } = await read(reader.read(), () => void reader.cancel().catch(() => undefined)).catch((e) =>
+        wrapStreamReadError(e, opts?.signal, "Anthropic"),
+      );
+      if (done) break;
+      if (value?.byteLength) opts?.onChunk?.();
+      buf += dec.decode(value, { stream: true });
+      let nl: number;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        handleLine(buf.slice(0, nl).replace(/\r$/, ""));
+        buf = buf.slice(nl + 1);
+      }
+    }
+    finished = true;
+    buf += dec.decode();
+    if (buf) handleLine(buf.replace(/\r$/, ""));
+    flushData();
+  } finally {
+    if (!finished) void reader.cancel().catch(() => undefined);
   }
-  if (buf.startsWith("data:")) handleData(buf.slice(5));
+  if (!stopReason && !sawStop) throw new AiError("Anthropic 流式响应中断，请检查网络后重试");
   return { text, stopReason, inputTokens, outputTokens };
 }
 
@@ -405,27 +610,42 @@ export async function anthropicJsonWith(
 ) {
   const url = opts.url ?? proxyUrl("anthropic", "/v1/messages");
   const fetcher = opts.fetcher ?? aiFetch;
+  const firstByteMs = req.timeoutMs ?? 120_000;
+  const idleMs = req.idleTimeoutMs ?? 60_000;
   const attempts = [buildAnthropicBody(model, req), buildAnthropicBody(model, req, { omitOutputConfig: true })];
-  let r!: Response;
+  let parsed!: Awaited<ReturnType<typeof consumeAnthropicStream>>;
   for (let i = 0; i < attempts.length; i++) {
     const { betas, ...wireBody } = attempts[i];
-    r = await fetchWithTimeout(
-      url,
-      {
-        method: "POST",
-        headers: anthropicHeaders(opts.apiKey, betas),
-        body: JSON.stringify({ ...wireBody, stream: true }),
+    const dl = createRequestDeadline(req.signal, firstByteMs, "Anthropic", { maxDurationMs: 600_000 });
+    try {
+      const r = await dl.wrapRead(
+        fetcher(url, {
+          method: "POST",
+          headers: anthropicHeaders(opts.apiKey, betas),
+          body: JSON.stringify({ ...wireBody, stream: true }),
+          signal: dl.signal,
+        }),
+      );
+      if (!r.ok) {
+        if ((r.status === 400 || r.status === 422) && i === 0) {
+          void r.body?.cancel().catch(() => undefined);
+          continue;
+        }
+        throw await mapAnthropicHttpError(r, model, opts.apiKey);
+      }
+      const isSse = (r.headers.get("content-type") ?? "").includes("text/event-stream");
+      dl.touch(isSse ? idleMs : firstByteMs);
+      parsed = await consumeAnthropicStream(r, opts.apiKey, {
+        read: dl.wrapRead,
+        onChunk: () => dl.touch(idleMs),
+        onDelta: req.onDelta,
         signal: req.signal,
-      },
-      120_000,
-      "Anthropic",
-      fetcher,
-    );
-    if (r.ok) break;
-    if ((r.status === 400 || r.status === 422) && i === 0) continue;
-    throw await mapAnthropicHttpError(r, model, opts.apiKey);
+      });
+      break;
+    } finally {
+      dl.cleanup();
+    }
   }
-  const parsed = await consumeAnthropicStream(r, opts.apiKey);
   recordAiUsage({ provider: "anthropic", model, promptTokens: parsed.inputTokens, completionTokens: parsed.outputTokens });
   if (parsed.stopReason === "refusal") throw new AiError("Anthropic 拒绝了这个请求");
   if (parsed.stopReason === "max_tokens") throw new AiError("Anthropic 的输出太长被截断了，试试少放一些内容");

@@ -8,6 +8,17 @@ import type { Attachment } from "../clients";
 
 export const isAbortError = (e: unknown) => (e as Error)?.name === "AbortError";
 export const isRateLimited = (e: unknown) => /\b429\b/.test(String((e as Error)?.message ?? ""));
+
+/** True when the error is an output-token truncation (recoverable by image splitting, not by repeating the identical whole-page prompt). */
+export const isTruncationVisionError = (e: unknown): boolean => /输出太长被截断/.test(String((e as Error)?.message ?? ""));
+
+/** Errors worth a retry / half-page split (timeouts, dropped/corrupted streams, MAX_TOKENS truncation, transient 5xx); never auth/400/404/429. */
+export function isRetryableVisionError(e: unknown): boolean {
+  if (isAbortError(e) || isRateLimited(e)) return false;
+  const msg = String((e as Error)?.message ?? "");
+  return /请求超时|流式响应中断|流式响应数据损坏|网络连接中断|输出太长被截断|服务暂时不可用|(?:HTTP|返回)\s*50[0234]\b|\btimed? ?out\b/i.test(msg);
+}
+
 const aborted = () => new DOMException("已取消", "AbortError");
 
 /**

@@ -17,15 +17,27 @@
  */
 import type { Attachment, JsonRequest } from "./clients";
 import { GEMINI_PRESET_MODELS, assertEndpointTrustedForLocalKey, sanitizeBaseUrl } from "./config";
-import { AiError, aiFetch, createRequestDeadline, normalizeGeminiModel, parseJsonAnswer, redactSecrets, resolveGeminiEndpoint } from "./proxy";
+import {
+  AiError,
+  aiFetch,
+  createRequestDeadline,
+  createSseParser,
+  normalizeGeminiModel,
+  parseJsonAnswer,
+  redactSecrets,
+  resolveGeminiEndpoint,
+  wrapStreamReadError,
+} from "./proxy";
 import { recordAiUsage } from "./usage";
 
 export { normalizeGeminiModel };
 
 const NAME = "Google Gemini";
 const JSON_TIMEOUT_MS = 120_000;
-/** One deadline for an initial JSON call and all of its MAX_TOKENS continuation turns. */
-const JSON_OVERALL_TIMEOUT_MS = 300_000;
+/** Max silence between streamed SSE chunks once headers arrive (active streams never hit a 120s wall-clock cutoff). */
+const STREAM_IDLE_TIMEOUT_MS = 60_000;
+/** Upper wall-clock safety bound across an initial JSON call and its MAX_TOKENS continuation turns. */
+const JSON_OVERALL_TIMEOUT_MS = 600_000;
 const DEFAULT_MAX_CONTINUATIONS = 3;
 /** `maxOutputTokens` steps tried when a relay says the requested value is out of range. */
 const MAX_OUTPUT_STEPS = [65536, 32768, 16384, 8192];
@@ -531,52 +543,6 @@ function collector(model: string, onDelta?: (chunk: string) => void, secret?: st
   return { out, add };
 }
 
-/** Server-sent events: `data:` lines (CRLF or LF), an event per blank line, `[DONE]` ignored. */
-function sseParser(onEvent: (data: string) => void) {
-  let buf = "";
-  let data: string[] = [];
-  const flush = () => {
-    if (!data.length) return;
-    const joined = data.join("\n").trim();
-    data = [];
-    if (joined && joined !== "[DONE]") onEvent(joined);
-  };
-  const line = (l: string) => {
-    if (l === "") return flush();
-    if (l.startsWith(":")) return;
-    if (l.startsWith("data:")) {
-      data.push(l.slice(5).replace(/^ /, ""));
-      // some relays never send the blank line between events: dispatch as soon as the data is a whole JSON value
-      const joined = data.join("\n").trim();
-      if (joined === "[DONE]") data = [];
-      else if (/^[[{]/.test(joined)) {
-        let whole = true;
-        try {
-          JSON.parse(joined);
-        } catch {
-          whole = false; // more lines to come
-        }
-        if (whole) flush();
-      }
-    }
-  };
-  return {
-    feed(text: string) {
-      buf += text;
-      let nl: number;
-      while ((nl = buf.indexOf("\n")) >= 0) {
-        line(buf.slice(0, nl).replace(/\r$/, ""));
-        buf = buf.slice(nl + 1);
-      }
-    },
-    end() {
-      if (buf) line(buf.replace(/\r$/, ""));
-      buf = "";
-      flush();
-    },
-  };
-}
-
 const parseEvent = (data: string): WireChunk | WireChunk[] | null => {
   try {
     return JSON.parse(data) as WireChunk | WireChunk[];
@@ -591,7 +557,14 @@ const parseEvent = (data: string): WireChunk | WireChunk[] | null => {
  */
 export async function consumeGeminiResponse(
   res: Response,
-  opts: { model: string; onDelta?: (chunk: string) => void; read?: <T>(p: Promise<T>, onCancel?: () => void) => Promise<T>; secret?: string },
+  opts: {
+    model: string;
+    onDelta?: (chunk: string) => void;
+    onChunk?: () => void;
+    read?: <T>(p: Promise<T>, onCancel?: () => void) => Promise<T>;
+    signal?: AbortSignal;
+    secret?: string;
+  },
 ): Promise<GeminiAnswer> {
   const read = opts.read ?? (<T,>(p: Promise<T>) => p);
   const { out, add } = collector(opts.model, opts.onDelta, opts.secret);
@@ -606,12 +579,15 @@ export async function consumeGeminiResponse(
   if (sse && res.body) {
     const reader = res.body.getReader();
     const dec = new TextDecoder();
-    const parser = sseParser(addSseEvent);
+    const parser = createSseParser(addSseEvent);
     let finished = false;
     try {
       for (;;) {
-        const { done, value } = await read(reader.read(), () => void reader.cancel().catch(() => undefined));
+        const { done, value } = await read(reader.read(), () => void reader.cancel().catch(() => undefined)).catch((e) =>
+          wrapStreamReadError(e, opts.signal, NAME),
+        );
         if (done) break;
+        if (value?.byteLength) opts.onChunk?.();
         parser.feed(dec.decode(value, { stream: true }));
       }
       finished = true;
@@ -621,11 +597,11 @@ export async function consumeGeminiResponse(
       if (!finished) void reader.cancel().catch(() => undefined);
     }
   } else {
-    const raw = await read(res.text());
+    const raw = await read(res.text()).catch((e) => wrapStreamReadError(e, opts.signal, NAME));
     const t = raw.trim();
     if (/^(?::[^\r\n]*\r?\n|\s)*data:/.test(t)) {
       sse = true;
-      const parser = sseParser(addSseEvent);
+      const parser = createSseParser(addSseEvent);
       parser.feed(raw);
       parser.end();
     } else {
@@ -679,6 +655,12 @@ export interface GeminiOptions {
   trustBaseUrl?: boolean;
   /** JSON answers cut off at MAX_TOKENS are continued at most this many times (default 3; 0 disables it). */
   maxContinuations?: number;
+  /** First-byte / non-stream timeout override in ms (default 120s). */
+  timeoutMs?: number;
+  /** Max silence between streamed SSE chunks in ms once headers arrive (default 60s). */
+  idleTimeoutMs?: number;
+  /** Overall wall-clock safety bound in ms across the request and any continuations (default 600s). */
+  overallTimeoutMs?: number;
 }
 
 /** At most this many replacement models are tried after a retired-model 404. */
@@ -803,21 +785,26 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
   const modelKey = `${base}|${clean}`;
   const schemaKey = `${modelKey}|${req.schemaName}`;
   const startMode = compatCache.get(schemaKey) ?? compatCache.get(modelKey) ?? "json_schema";
-  const maxContinuations = Math.max(0, Math.floor(opts.maxContinuations ?? DEFAULT_MAX_CONTINUATIONS));
-  const overallTimeoutMs = maxContinuations > 0 ? JSON_OVERALL_TIMEOUT_MS : JSON_TIMEOUT_MS;
+  const maxContinuations = Math.max(0, Math.floor(req.maxContinuations ?? opts.maxContinuations ?? DEFAULT_MAX_CONTINUATIONS));
+  const firstByteMs = req.timeoutMs ?? opts.timeoutMs ?? JSON_TIMEOUT_MS;
+  const idleMs = req.idleTimeoutMs ?? opts.idleTimeoutMs ?? STREAM_IDLE_TIMEOUT_MS;
+  const overallTimeoutMs = opts.overallTimeoutMs ?? (maxContinuations > 0 ? JSON_OVERALL_TIMEOUT_MS : Math.max(firstByteMs, JSON_OVERALL_TIMEOUT_MS));
   const deadlineAt = Date.now() + overallTimeoutMs;
   let stream = (opts.stream ?? true) && !(custom && noStreamBases.has(base));
   let streamRetried = false;
   let fellBackFromStream = false;
   let modelFloor: GeminiCompatMode | undefined;
 
+  const overallTimeoutError = () =>
+    new AiError(`${NAME} 请求超时（总耗时超过 ${Math.round(overallTimeoutMs / 1000)} 秒未完成），请检查网络或切换接口`);
+
   /** One HTTP call (with the relay's stream → generateContent fallback); usage recorded once per answered call. */
   const call = async (body: Record<string, unknown>, delta?: (chunk: string) => void): Promise<GeminiTurn> => {
     for (;;) {
       const left = deadlineAt - Date.now();
-      if (left <= 0) throw new AiError(`${NAME} 请求超时（超过 ${Math.round(overallTimeoutMs / 1000)} 秒未完成），请检查网络或切换接口`);
+      if (left <= 0) throw overallTimeoutError();
       const url = endpoint(opts, `/models/${encodeURIComponent(clean)}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`);
-      const dl = createRequestDeadline(req.signal, Math.min(JSON_TIMEOUT_MS, left), NAME);
+      const dl = createRequestDeadline(req.signal, Math.min(firstByteMs, left), NAME, { maxDurationMs: left });
       try {
         const r = await dl.wrapRead(fetcher(url, { method: "POST", headers: geminiHeaders(opts.apiKey), body: JSON.stringify(body), signal: dl.signal }));
         if (!r.ok) {
@@ -831,7 +818,21 @@ async function geminiJsonOnce(model: string, req: JsonRequest, opts: GeminiOptio
           }
           return { status: r.status, info: await readErrorInfo(r, dl.wrapRead) };
         }
-        const answer = await consumeGeminiResponse(r, { model: clean, onDelta: delta, read: dl.wrapRead, secret: opts.apiKey });
+        const isSse = (r.headers.get("content-type") ?? "").includes("text/event-stream");
+        const touchRemaining = () => {
+          const rem = deadlineAt - Date.now();
+          if (rem <= 0) throw overallTimeoutError();
+          dl.touch(Math.min(isSse ? idleMs : firstByteMs, rem));
+        };
+        touchRemaining();
+        const answer = await consumeGeminiResponse(r, {
+          model: clean,
+          onDelta: delta,
+          onChunk: touchRemaining,
+          read: dl.wrapRead,
+          signal: req.signal,
+          secret: opts.apiKey,
+        });
         if (fellBackFromStream) noStreamBases.add(base);
         recordAiUsage({ provider: "gemini", model: clean, promptTokens: answer.promptTokens, completionTokens: answer.completionTokens });
         return { answer };
