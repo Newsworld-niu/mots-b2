@@ -668,6 +668,7 @@ export async function extractGrammarDrafts(material: string, opts: AiTaskOptions
       additionalProperties: false,
     },
     schemaName: "grammar_extract",
+    thinking: "low",
     signal: opts.signal,
     onDelta: opts.onDelta,
   });
@@ -792,6 +793,7 @@ export async function extractExprDrafts(material: string, opts: AiTaskOptions = 
       additionalProperties: false,
     },
     schemaName: "expr_extract",
+    thinking: "low",
     signal: opts.signal,
     onDelta: opts.onDelta,
   });
