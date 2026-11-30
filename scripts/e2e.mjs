@@ -256,6 +256,19 @@ const SAY = "Je pense que les écrans prennent trop de place dans la vie des enf
 const longDoc = (n) => `Document ${n}. ` + "Selon une étude récente, de plus en plus de jeunes Français choisissent de travailler à distance, mais beaucoup regrettent le manque de contacts avec leurs collègues. ".repeat(5);
 const QS = (doc) => [0, 1, 2].map((a) => ({ doc, q: `Selon le document, la question ${a + 1}…`, options: ["augmente", "diminue", "reste stable"], answer: a, why: "见第一段。", difficulty: a + 1 }));
 const PAGE_WORDS = ["pagezorbalune", "pagezorbadeux", "pagezorbatrois"];
+const studyBlock = (type, text, more = {}) => ({ type, text, zh: "", wrong: "", right: "", rows: [], ...more });
+const STUDY_PAGES = [
+  { title: "Le subjonctif (cours)", blocks: [studyBlock("rule", "Après il faut que, on emploie le subjonctif."), studyBlock("example", "Il faut que tu viennes.", { zh: "你必须来。" })], unsure: [] },
+  { title: "Le ne explétif", blocks: [studyBlock("rule", "Après avant que et avoir peur que, on peut ajouter un ne explétif."), studyBlock("pair", "", { wrong: "avant qu'il pleut", right: "avant qu'il ne pleuve" })], unsure: [] },
+  { title: "Exprimer la concession", blocks: [studyBlock("expression", "quitte à", { zh: "哪怕要" }), studyBlock("expression", "à l'instar de", { zh: "仿照" })], unsure: [] },
+];
+const studyDrill = (sentence, options) => ({ kind: "c", sentence, zh: "", hint: "", why: "看主句。", options, answers: [], wrong: "", right: "", given: "", tag: "r0" });
+const studyGrammar = (title, fr, builtinId, drills) => ({
+  title, fr, level: "B2", category: "clause", intro: `${title}：课堂讲义`, motto: "", decide: [], tables: [], pitfalls: [], note: "", traps: [],
+  rules: [{ h: `${title} · 规则`, text: "见讲义。", formula: [], examples: [{ fr: "Il faut que tu viennes.", zh: "你必须来。" }] }],
+  drills, builtinId,
+});
+const studyExpr = (fr, zh, ex) => ({ group: "conn", fn: "让步 · 课堂", fr, zh, ex, exZh: "", note: "", alt: [], syn: [], frDef: "" });
 const MOCK = {
   essay_marking: (k) => (k === 0 ? marks({ task: 3, coherence: 3, socio: 3, lexique: 3, morpho: 3 }, [ERR], LETTER.replace("il fait beau", "il faisait beau")) : marks({ task: 3, coherence: 3, socio: 3, lexique: 5, morpho: 3 }, [], "")),
   essay_model: () => ({ text: "Chère Julie,\n\nMerci mille fois pour ton invitation…", patterns: [{ fr: "Merci mille fois pour", zh: "非常感谢" }] }),
@@ -276,6 +289,24 @@ const MOCK = {
   speaking_assessment: () => marks({ monologue: 3, interaction: 3, lexique: 3, morpho: 1 }, [{ wrong: "ils bougent moins", right: "ils bougent moins", type: "other", why: "", point: "" }], "Je suis convaincu que…"),
   // 拍照识别: one page per request; each call answers the next page's word list
   page: (k) => ({ kind: "list", text: "", rows: [PAGE_WORDS[k % PAGE_WORDS.length]].map((word) => ({ word, article: "", gender: "", pos: "", translation: "测试释义", translationLang: "zh", note: "", example: "", exampleTranslation: "", unsure: false })), unsureWords: [] }),
+  // 导入讲义: one transcript per page (by call order), then grammar points / expressions drawn from each page's text
+  study_material_page: (k) => STUDY_PAGES[k % STUDY_PAGES.length],
+  grammar_extract: (_k, _input, text) =>
+    /subjonctif/i.test(text)
+      ? { items: [studyGrammar("虚拟式（Edito 第 3 课讲义）", "le subjonctif", "subjonctif", [studyDrill("Il faut que tu [viennes] demain.", ["viens", "viendras"])])] }
+      : /expl[ée]tif/i.test(text)
+        ? { items: [studyGrammar("虚词 ne explétif", "le ne explétif", "", [studyDrill("Pars avant qu'il ne [pleuve].", ["pleut", "pleuvra"]), studyDrill("J'ai peur qu'il ne [soit] malade.", ["est", "sera"])])] }
+        : { items: [] },
+  expr_extract: (_k, _input, text) =>
+    /quitte à/.test(text)
+      ? { items: [studyExpr("quitte à", "哪怕要", "Je viendrai, [quitte à] rentrer tard."), studyExpr("à l'instar de", "仿照；如同", "[À l'instar de] ses parents, il est devenu médecin.")] }
+      : { items: [] },
+  grammar_draft: () => {
+    const { builtinId: _b, ...point } = studyGrammar("AI 生成的语法点", "la mise en relief", "", [studyDrill("[C'est] lui qui a gagné.", ["Il est", "Ce sont"])]);
+    return point;
+  },
+  grammar_drills: () => ({ drills: [studyDrill("Il faut que nous [partions].", ["partons", "partirons"])] }),
+  expr_draft: () => studyExpr("quitte à", "哪怕要", "Je viendrai, [quitte à] rentrer tard."),
   ping: () => ({ ok: true }),
   gemini_models: () => ({ ok: true }),
   models_list: () => ({ ok: true }),
@@ -291,6 +322,13 @@ const geminiTask = (body) => {
   }
   const props = schema?.properties ?? {};
   const scores = props.scores?.properties ?? {};
+  const item = props.items?.items?.properties ?? {};
+  if ("blocks" in props && "unsure" in props) return "study_material_page";
+  if ("builtinId" in item && "drills" in item) return "grammar_extract";
+  if ("group" in item && "frDef" in item) return "expr_extract";
+  if ("rules" in props && "drills" in props && !("builtinId" in props)) return "grammar_draft";
+  if ("drills" in props && Object.keys(props).length === 1) return "grammar_drills";
+  if ("group" in props && "frDef" in props) return "expr_draft";
   if ("consigne" in props) return "essay_task";
   if ("patterns" in props) return "essay_model";
   if ("docs" in props) return "comprehension";
@@ -324,21 +362,23 @@ const answerAi = async (route) => {
   }
   let body = {};
   try { body = JSON.parse(req.postData() || "{}"); } catch {}
-  let name, input = {};
+  let name, input = {}, rawText = "";
   if (gemini) {
     name = geminiTask(body);
     const lastUser = [...(body.contents ?? [])].reverse().find((c) => c.role === "user");
-    const text = (lastUser?.parts ?? []).filter((p) => typeof p.text === "string").map((p) => p.text).join("");
-    try { input = JSON.parse(text); } catch {}
+    rawText = (lastUser?.parts ?? []).filter((p) => typeof p.text === "string").map((p) => p.text).join("");
+    try { input = JSON.parse(rawText); } catch {}
   } else {
     name = body.response_format?.json_schema?.name ?? "?";
     const user = body.messages?.[1]?.content;
-    try { input = JSON.parse(Array.isArray(user) ? user[0].text : user); } catch {}
+    rawText = Array.isArray(user) ? user[0].text : user ?? "";
+    try { input = JSON.parse(rawText); } catch {}
   }
   const k = aiCalls.filter((c) => c.name === name).length;
   const images = gemini ? (body.contents ?? []).flatMap((c) => c.parts ?? []).filter((p) => p.inlineData).map((p) => p.inlineData.data) : [];
   aiCalls.push({ name, input, auth: req.headers().authorization, gemini, googKey: req.headers()["x-goog-api-key"], url: req.url(), images });
-  const make = MOCK[name];
+  const make0 = MOCK[name];
+  const make = make0 && ((kk, ii) => make0(kk, ii, rawText));
   if (!make) return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: { message: `no mock for ${name}` } }) });
   await new Promise((r) => setTimeout(r, 150));
   if (!gemini) return route.fulfill({ contentType: "application/json", body: JSON.stringify({ choices: [{ message: { content: JSON.stringify(make(k, input)) }, finish_reason: "stop" }] }) });
@@ -527,6 +567,110 @@ check(
 const extractText = await p3.locator(".extract").evaluate((el) => el.textContent ?? "").catch(() => "");
 check("拍照识别 (Gemini): the candidates of all three pages are merged into one list", PAGE_WORDS.every((w) => extractText.includes(w)) && /3 张图片/.test(extractText), extractText.slice(0, 120));
 await p3.screenshot({ path: "output/e2e/extract-three-photos.png", fullPage: true });
+
+// 14) 语法集 + 导入讲义: two sets made and reordered, three handout photos read one per Gemini request, the built-in
+//     point found on page 1 gets 课堂补充, page 2 becomes a custom point, page 3 gives expressions; then practice
+const gram = (p) => progressOf(p);
+await p3.goto(BASE + "#/grammar", { waitUntil: "networkidle" });
+await p3.getByRole("button", { name: "语法集", exact: true }).click();
+for (const name of ["Edito B2 第 3 课", "Edito B2 第 4 课"]) {
+  await p3.getByLabel("新语法集名称").fill(name);
+  await p3.getByRole("button", { name: "新建", exact: true }).click();
+  await settle(p3, 250);
+}
+await p3.getByRole("button", { name: "下移「Edito B2 第 3 课」" }).click();
+await settle(p3, 300);
+const deckNames = await p3.locator(".gram-deck-card .deck-name").allInnerTexts();
+check("语法集: two sets are made and reordered (第 4 课 first)", JSON.stringify(deckNames) === JSON.stringify(["Edito B2 第 4 课", "Edito B2 第 3 课"]), deckNames.join(" | "));
+await p3.locator(".gram-deck-card", { hasText: "Edito B2 第 3 课" }).click();
+await p3.waitForURL(/#\/grammar\?d=gd-/);
+const deckId = new URL(p3.url()).hash.match(/d=(gd-[a-z0-9]+)/)?.[1];
+await p3.getByRole("button", { name: /导入本课语法（文字 · 拍照 · 文件 · AI）/ }).click();
+await p3.locator(".capture").first().waitFor({ timeout: 10000 });
+await p3.getByRole("checkbox", { name: /表达句型/ }).check();
+await p3.locator('.capture input[type="file"][multiple]').setInputFiles(
+  [[220, 60, 60], [60, 220, 60], [60, 60, 220]].map((rgb, i) => ({ name: `lecon${i + 1}.png`, mimeType: "image/png", buffer: png(20 + i * 6, 14 + i * 4, rgb) })),
+);
+await p3.waitForFunction(() => document.querySelectorAll(".capture .extract-photos figure").length === 3, null, { timeout: 10000 }).catch(() => {});
+const beforeStudy = aiCalls.length;
+await p3.getByRole("button", { name: /识别 3 张讲义/ }).click();
+await p3.waitForSelector(".capture-item", { timeout: 20000 }).catch(() => {});
+await settle(p3, 400);
+const studyCalls = aiCalls.slice(beforeStudy);
+const pageReads = studyCalls.filter((c) => c.name === "study_material_page");
+check(
+  "导入讲义 (Gemini): 3 photos are read as 3 one-photo Gemini requests, once each, for grammar and expressions together",
+  pageReads.length === 3 && pageReads.every((c) => c.gemini && c.images.length === 1 && c.googKey === "AIzaSy-e2e-key") && new Set(pageReads.map((c) => c.images[0])).size === 3,
+  `reads=${pageReads.length} images=${pageReads.map((c) => c.images.length).join(",")}`,
+);
+check(
+  "导入讲义: grammar and expressions are drawn from each page's transcript (3 + 3 text requests, no re-read)",
+  studyCalls.filter((c) => c.name === "grammar_extract").length === 3 && studyCalls.filter((c) => c.name === "expr_extract").length === 3,
+  studyCalls.map((c) => c.name).join(","),
+);
+const overlayChoice = await p3.getByLabel("虚拟式（Edito 第 3 课讲义） 怎么加入").inputValue().catch(() => "");
+check("导入讲义: the handout's 虚拟式 is recognised as the built-in point and added to it by default", overlayChoice === "overlay");
+await p3.getByRole("button", { name: "加入「Edito B2 第 3 课」" }).click();
+await settle(p3, 600);
+const g14 = await gram(p3);
+const ugId = Object.keys(g14?.customGrammar ?? {})[0];
+const deck14 = g14?.grammarDecks?.find((d) => d.id === deckId);
+check(
+  "导入讲义: 课堂补充 on 虚拟式 (notes + drill), a new custom point, both in the set, and two custom expressions",
+  (g14?.grammarOverlays?.subjonctif?.drills?.length ?? 0) === 1 &&
+    (g14?.grammarOverlays?.subjonctif?.notes?.length ?? 0) >= 1 &&
+    /^ug-/.test(ugId ?? "") &&
+    g14.customGrammar[ugId].drills.length === 2 &&
+    deck14?.points.includes("subjonctif") &&
+    deck14?.points.includes(ugId) &&
+    Object.values(g14?.customExpr ?? {}).map((e) => e.fr).sort().join("|") === "quitte à|à l'instar de",
+  `overlay=${JSON.stringify(g14?.grammarOverlays?.subjonctif ? Object.keys(g14.grammarOverlays.subjonctif) : null)} ug=${ugId} deck=${deck14?.points?.join(",")} expr=${Object.keys(g14?.customExpr ?? {}).length}`,
+);
+check("语法集: the set lists the imported points", (await p3.locator(".gram-deck-point").count()) === 2 && /虚词 ne explétif/.test(await p3.locator(".gram-deck-points").innerText()));
+await p3.screenshot({ path: "output/e2e/grammar-deck-import.png", fullPage: true });
+
+// the custom point, opened from its set: back button to the set, then a whole round
+await p3.locator(".gram-deck-point a", { hasText: "虚词 ne explétif" }).click();
+await p3.waitForURL(/#\/grammar\?p=ug-[a-z0-9]+&d=gd-/);
+await p3.waitForSelector(".gram-point-head", { timeout: 10000 }).catch(() => {});
+const backCount = await p3.getByRole("button", { name: "返回「Edito B2 第 3 课」" }).count();
+const badgeCount = await p3.locator(".gram-point-head .gram-card-top .chip-mine", { hasText: "自建" }).count();
+check("自建语法点: opened from the set, its page offers 返回「Edito B2 第 3 课」 and the 自建 badge", backCount === 1 && badgeCount === 1, `back=${backCount} badge=${badgeCount}`);
+await p3.locator(".gram-read-end .btn-primary").click();
+for (let i = 0; i < 20 && !(await p3.locator(".gram-summary").count()); i++) {
+  const opt = p3.locator(".options .option:not([disabled])").first();
+  if (await opt.count()) await opt.click();
+  await settle(p3, 150);
+  const cont = p3.getByRole("button", { name: /^继续/ }).first();
+  if (await cont.count()) await cont.click();
+  await settle(p3, 150);
+}
+await settle(p3, 400);
+const g15 = await gram(p3);
+check("自建语法点: a round runs to its summary and schedules the custom point", (await p3.locator(".gram-summary").count()) === 1 && !!g15?.gram?.[ugId] && /虚词 ne explétif/.test(await p3.locator(".gram-result").innerText().catch(() => "")));
+
+// the built-in point shows the 课堂补充 in its own section
+await p3.goto(BASE + `#/grammar?p=subjonctif&d=${deckId}`, { waitUntil: "networkidle" });
+await p3.waitForSelector("#gram-sec-overlay", { timeout: 10000 }).catch(() => {});
+check("内置点: 我的课堂补充 section and TOC entry on 虚拟式现在时", (await p3.locator("#gram-sec-overlay").count()) === 1 && (await p3.locator(".gram-toc-card button", { hasText: "我的课堂补充" }).count()) === 1);
+
+// #/expr: the imported expressions are listed and come first in a new round
+await p3.goto(BASE + "#/expr", { waitUntil: "networkidle" });
+await p3.getByRole("button", { name: /我添加的表达 · 2/ }).click();
+check("#/expr: the two custom expressions are listed with 自建 badges", (await p3.locator(".expr-own-list li").count()) === 2 && /quitte à/.test(await p3.locator(".expr-own-list").innerText()));
+await p3.getByRole("button", { name: /学新表达|开始复习/ }).click();
+await p3.waitForSelector(".writing-stage", { timeout: 10000 }).catch(() => {});
+const cue = await p3.locator(".expr-sentence").first().innerText().catch(() => "");
+const answer = /rentrer tard/.test(cue) ? "quitte à" : /ses parents/.test(cue) ? "À l'instar de" : "";
+await p3.getByLabel("空里的法语表达").fill(answer || "zzz");
+await p3.keyboard.press("Enter");
+await settle(p3, 300);
+const verdict = await p3.locator(".writing-verdict").innerText().catch(() => "");
+await p3.getByRole("button", { name: /下一题|看结果/ }).click();
+await settle(p3, 400);
+const g16 = await gram(p3);
+check("#/expr: a new round starts with a custom expression, checks it and schedules it", !!answer && /写对了/.test(verdict) && Object.keys(g16?.expr ?? {}).some((id) => /^conn-u-/.test(id)), `cue=${cue} verdict=${verdict}`);
+await p3.screenshot({ path: "output/e2e/expr-custom-round.png", fullPage: true });
 
 check("AI studios never reached a real AI service", aiCalls.length > 0 && aiCalls.every((c) => MOCK[c.name]), aiCalls.map((c) => c.name).join(","));
 await ctx3.close();

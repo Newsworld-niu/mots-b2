@@ -137,3 +137,77 @@
   font-size: 1.05rem;
   font-weight: 500;
 }
+
+/* the learner's own expressions */
+.expr-own-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.expr-own {
+  margin-top: 16px;
+}
+.expr-own-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.expr-own-head .eyebrow {
+  margin: 0;
+}
+.expr-own-head .is-flipped {
+  transform: rotate(180deg);
+}
+.expr-own-list {
+  display: grid;
+  gap: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.expr-own-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.expr-own-list li > span:not(.expr-own-tools) {
+  flex: 1;
+  min-width: 0;
+}
+.expr-own-tools {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.expr-own-tools .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+.expr-form-groups {
+  flex-wrap: wrap;
+}
+.expr-form-more summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.expr-form-reg {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 559px) {
+  .expr-form-reg {
+    grid-template-columns: 1fr;
+  }
+}

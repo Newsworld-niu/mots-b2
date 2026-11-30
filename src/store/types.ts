@@ -6,6 +6,9 @@ import type { ExamResult, MockRecord, SpeakingSession, WeeklyRemediationPlan } f
 import type { CompMiss, RealSource } from "../lib/listening";
 import type { BookProgressEntry, LoungeMode, MediaProgressEntry, SavedLoungeClip } from "../lib/lounge-types";
 import type { PlacementResult } from "../lib/placement-schema";
+import { overlayHasItems, type CustomExpression, type CustomGrammarPoint, type GrammarDeck, type GrammarPointOverlay } from "../lib/study-items-schema";
+
+export type { CustomExpression, CustomGrammarPoint, GrammarDeck, GrammarPointOverlay } from "../lib/study-items-schema";
 
 /**
  * "gender": choose un / une for a noun (no options list; the two articles are fixed).
@@ -183,6 +186,8 @@ export interface Progress {
   aliasArchive?: Record<string, CardState>;
   /** When the alias migration last changed this progress (epoch ms). */
   aliasMigratedAt?: number;
+  /** Epoch ms of the latest explicit local replace (reset, backup import, snapshot restore) so sibling tabs accept it wholesale. */
+  replacedAt?: number;
   /** Conjugation cards (变位), one per verb × tense × person, keyed "verbId|tense|person"; legacy two-part keys retained. Separate from word cards. */
   conj?: Record<string, CardState>;
   /** Conjugation stats per day: n = new cards started, r = graded answers, c = correct. */
@@ -255,6 +260,14 @@ export interface Progress {
   loungeDays?: Record<string, number>;
   /** Favorite bilingual sentences/quotes clipped in Lounge, newest first, capped at MAX_LOUNGE_CLIPS. */
   loungeClips?: SavedLoungeClip[];
+  /** Grammar points the learner made, by id ("ug-…"; map key = item id), at most MAX_CUSTOM_GRAMMAR. */
+  customGrammar?: Record<string, CustomGrammarPoint>;
+  /** The learner's additions (notes, examples, wrong/right pairs, drills) to built-in points, by built-in point id. */
+  grammarOverlays?: Record<string, GrammarPointOverlay>;
+  /** Grammar sets (语法集), in their order. */
+  grammarDecks?: GrammarDeck[];
+  /** Expression cards the learner made, by id ("<group>-u-…"). */
+  customExpr?: Record<string, CustomExpression>;
 }
 
 export interface DictReport {
@@ -434,9 +447,15 @@ export function bumpDay(p: Progress, patch: Partial<DayStat>): Progress {
   };
 }
 
+/**
+ * Deletion tombstone keys. Besides the generic `<kind>:<id>` kinds, the learner's grammar / expression data use
+ * strict keys (same MAX_TOMBSTONES cap and TOMBSTONE_TTL_MS): `gramCustom:ug-…` (a custom point),
+ * `gramOverlay:<built-in id>` (a whole overlay cleared), `gramOverlayItem:<built-in id>:o[nepd]-…` (one sub-item),
+ * `gramDeck:gd-…` (a grammar set), `exprCustom:<group>-u-…` (a custom expression, or its old id after a group change).
+ */
 export const TOMBSTONE_KEY_RE =
   // eslint-disable-next-line no-control-regex
-  /^(?:essay|task|note|text|source|deck|custom|fav|dictNote|bookmark|draft|speakSess|mock|loungeClip):[^\u0000-\u001f]{1,120}$/;
+  /^(?:(?:essay|task|note|text|source|deck|custom|fav|dictNote|bookmark|draft|speakSess|mock|loungeClip):[^\u0000-\u001f]{1,120}|gramCustom:ug-[a-z0-9]{4,24}|gramOverlay:[a-z0-9-]{2,40}|gramOverlayItem:[a-z0-9-]{2,40}:o[nepd]-[a-z0-9]{4,24}|gramDeck:gd-[a-z0-9]{4,24}|exprCustom:(?:conn|arg|col|reg|lettre|reform)-u-[a-z0-9]{4,24})$/;
 
 /** Remove stale or invalid tombstones past TOMBSTONE_TTL_MS. */
 export function sanitizeTombstones(v: unknown, now = Date.now()): Record<string, number> | undefined {
@@ -487,6 +506,10 @@ export function hasAnyProgress(
     | "mediaProgress"
     | "loungeDays"
     | "loungeClips"
+    | "customGrammar"
+    | "grammarOverlays"
+    | "grammarDecks"
+    | "customExpr"
   >,
 ): boolean {
   if (!p || typeof p !== "object") return false;
@@ -506,6 +529,10 @@ export function hasAnyProgress(
     Object.keys(p.mediaProgress ?? {}).length > 0 ||
     Object.keys(p.loungeDays ?? {}).length > 0 ||
     (p.loungeClips?.length ?? 0) > 0 ||
+    Object.keys(p.customGrammar ?? {}).length > 0 ||
+    Object.values(p.grammarOverlays ?? {}).some(overlayHasItems) ||
+    (p.grammarDecks?.length ?? 0) > 0 ||
+    Object.keys(p.customExpr ?? {}).length > 0 ||
     !!p.placement
   );
 }
@@ -530,6 +557,10 @@ export function needsBackupReminder(
     | "mediaProgress"
     | "loungeDays"
     | "loungeClips"
+    | "customGrammar"
+    | "grammarOverlays"
+    | "grammarDecks"
+    | "customExpr"
   >,
   lastBackupAt: number | null,
   now = Date.now(),
@@ -549,6 +580,11 @@ export function needsBackupReminder(
   for (const r of p.examLog ?? []) stamps.push(r.at);
   for (const t of p.texts ?? []) stamps.push(t.created);
   if (p.placement?.at) stamps.push(p.placement.at);
+  for (const g of Object.values(p.customGrammar ?? {})) if (g.created > 0) stamps.push(g.created);
+  for (const e of Object.values(p.customExpr ?? {})) if (e.created > 0) stamps.push(e.created);
+  for (const d of p.grammarDecks ?? []) if (d.created > 0) stamps.push(d.created);
+  for (const o of Object.values(p.grammarOverlays ?? {}))
+    for (const list of [o.notes, o.examples, o.pitfalls, o.drills]) for (const it of list ?? []) if (it.created > 0) stamps.push(it.created);
   if (!stamps.length) return { remind: false, daysSince: 0 };
   const earliest = Math.min(...stamps);
   const daysSince = Math.max(0, Math.floor((now - earliest) / 86400000));

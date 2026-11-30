@@ -1,3 +1,4 @@
+import { sanitizeCustomExpr, sanitizeCustomGrammar, sanitizeGrammarDecks, sanitizeGrammarOverlays } from "../lib/study-items-schema";
 import { hasAnyProgress, type Progress } from "../store/store";
 import { aiPayloadCountsAsProgress } from "./ai-sync";
 import type { BackupSummary } from "./state";
@@ -56,7 +57,15 @@ export function summarizeBackup(json: string): BackupSummary {
     collectDayKeys(p.gramDays, dayKeys);
     collectDayKeys(p.drillDays, dayKeys);
     const lastDay = dayKeys.size ? [...dayKeys].sort().pop() ?? null : null;
-    return { exported, cards, essays, texts, lastDay };
+    const out: BackupSummary = { exported, cards, essays, texts, lastDay };
+    // counted as the app would load them: only valid custom points, overlays with content, sets and expressions
+    const customGrammar = Object.keys(sanitizeCustomGrammar(p.customGrammar) ?? {}).length + Object.keys(sanitizeGrammarOverlays(p.grammarOverlays) ?? {}).length;
+    if (customGrammar) out.customGrammar = customGrammar;
+    const grammarDecks = sanitizeGrammarDecks(p.grammarDecks)?.length ?? 0;
+    if (grammarDecks) out.grammarDecks = grammarDecks;
+    const customExpr = Object.keys(sanitizeCustomExpr(p.customExpr) ?? {}).length;
+    if (customExpr) out.customExpr = customExpr;
+    return out;
   } catch {
     return empty;
   }

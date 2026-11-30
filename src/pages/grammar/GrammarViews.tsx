@@ -8,7 +8,9 @@ import {
   Flame,
   Lightbulb,
   ListOrdered,
+  Plus,
   Printer,
+  ScanText,
   Search,
   Target,
   X,
@@ -30,6 +32,7 @@ import {
 } from "../../lib/grammar";
 import { DISCOURSE_EXERCISES, type DiscourseExercise } from "../../lib/grammar-discourse";
 import { go } from "../../lib/router";
+import { GrammarFormSheet, StudyCaptureDialog } from "../../ui/capture/sheets";
 import {
   countMatchingDrills,
   duePoints,
@@ -38,6 +41,7 @@ import {
   missingPrereqs,
   nextPoint,
   pickDrills,
+  practicableCount,
   readDoneDiscourseIds,
   REVIEW_ROUND,
   ROUND,
@@ -55,6 +59,8 @@ import {
   type CatalogView,
   type GroupOpenOverrides,
 } from "./catalog-groups";
+import { GRAMMAR_VIEW_KEY, GrammarDeckList, rememberGrammarView } from "./GrammarDecks";
+import { NoDrillsCard, OverlaySection, PointActions } from "./PointUser";
 import { KIND_LABEL, KIND_ORDER, LEVELS, scrollAndFlash, scrollToSection, status, tagNumber, titleOf, type StartRound } from "./helpers";
 import { FormulaBlock, GrammarTableView, MarkLegend, PitfallList, pointHasMarks, RichGrammarText } from "./RichGrammar";
 
@@ -95,9 +101,27 @@ function pointHaystack(p: GrammarPoint) {
       ...p.traps,
       ...(p.exceptions ?? []),
       ...(p.pairs ?? []).flatMap((x) => [x.a, x.b]),
+      p.user?.note ?? "",
+      ...(p.user?.overlay?.notes ?? []).map((n) => n.text),
+      ...(p.user?.overlay?.examples ?? []).flatMap((x) => [x.fr, x.zh, x.note ?? ""]),
+      ...(p.user?.overlay?.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
     ].join(" "),
   );
 }
+
+/** The catalogue's views: the three grouped ones and the learner's grammar sets. */
+type OverviewView = CatalogView | "decks";
+const OVERVIEW_VIEWS: readonly OverviewView[] = ["level", "category", "decks", "todo"];
+const readView = (): OverviewView => {
+  try {
+    const v = sessionStorage.getItem(GRAMMAR_VIEW_KEY) as OverviewView | null;
+    return v && OVERVIEW_VIEWS.includes(v) ? v : "level";
+  } catch {
+    return "level";
+  }
+};
+/** A point the learner made or added to. */
+const isMine = (p: GrammarPoint) => !!(p.user?.custom || p.user?.overlay);
 
 /** Error rate of a tag (0..1), or null when not practised. */
 const errRate = (s: { n: number; w: number } | undefined) => (s?.n ? s.w / s.n : null);
@@ -134,7 +158,14 @@ export function Overview({
   const [expandAllDisc, setExpandAllDisc] = useState(false);
   const doneDiscIds = useMemo(() => readDoneDiscourseIds(), []);
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<CatalogView>("level");
+  const [viewState, setViewState] = useState<OverviewView>(readView);
+  const [mineOnly, setMineOnly] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [capturing, setCapturing] = useState(false);
+  const decksView = viewState === "decks";
+  /** The grouped view (the sets view keeps the level groups' state underneath). */
+  const view: CatalogView = decksView ? "level" : viewState;
+  const mineCount = useMemo(() => data.points.filter(isMine).length, [data.points]);
 
   const byId = useMemo(() => new Map(data.points.map((p) => [p.id, p])), [data]);
   const priorityLevel = LEVELS[Math.min(startLevel, LEVELS.length - 1)];
@@ -210,14 +241,17 @@ export function Overview({
   /* catalog */
   const hay = useMemo(() => new Map(data.points.map((p) => [p.id, pointHaystack(p)])), [data]);
   const q = searchNorm(query.trim());
-  const shown = useMemo(() => (q ? data.points.filter((p) => hay.get(p.id)!.includes(q)) : data.points), [q, data, hay]);
+  const shown = useMemo(
+    () => data.points.filter((p) => (!q || hay.get(p.id)!.includes(q)) && (!mineOnly || isMine(p))),
+    [q, data, hay, mineOnly],
+  );
   const dueSet = useMemo(() => new Set(due), [due]);
   const groups = useMemo((): CatalogGroup[] => {
     const summarize = (inGroup: (p: GrammarPoint) => boolean, list: GrammarPoint[]) => {
       const all = data.points.filter(inGroup);
       const startedCount = all.filter((p) => progress.gram?.[p.id]).length;
       return {
-        meta: q ? `匹配 ${list.length} 个` : `${startedCount} / ${all.length} 已开始`,
+        meta: q || mineOnly ? `匹配 ${list.length} 个` : `${startedCount} / ${all.length} 已开始`,
         dueCount: all.filter((p) => dueSet.has(p.id)).length,
         preview: formatGroupPreview(list, 3),
         list,
@@ -259,14 +293,15 @@ export function Overview({
         return { key: lv, title: lv === priorityLevel ? `${lv} · 当前起点` : lv, ...summarize(inGroup, shown.filter(inGroup)) };
       })
       .filter((x) => x.list.length);
-  }, [view, q, shown, dueSet, progress.gram, progress.gramTags, orderedLevels, priorityLevel, data.points]);
+  }, [view, q, mineOnly, shown, dueSet, progress.gram, progress.gramTags, orderedLevels, priorityLevel, data.points]);
   const matchedInView = useMemo(() => groups.reduce((n, g) => n + g.list.length, 0), [groups]);
 
   /* catalog groups: open/closed */
   const [overrides, setOverrides] = useState<GroupOpenOverrides>(() => readGroupOpenOverrides());
   const [searchState, setSearchState] = useState<SearchOpenState>({ scope: "", map: {} });
-  const isSearching = q !== "";
-  const currentScope = `${view}\0${q}`;
+  // a search, or 我添加的, opens every matching group
+  const isSearching = q !== "" || mineOnly;
+  const currentScope = `${view}\0${q}\0${mineOnly ? 1 : 0}`;
   const activeSearchOverrides = searchState.scope === currentScope ? searchState.map : NO_SEARCH_OVERRIDES;
   const firstGroupKey = groups[0]?.key;
   const openOf = (key: string) =>
@@ -291,9 +326,10 @@ export function Overview({
     setQuery(value);
     if (searchNorm(value.trim()) !== q) setSearchState({ scope: "", map: {} });
   };
-  const changeView = (next: CatalogView) => {
-    setView(next);
-    if (next !== view) setSearchState({ scope: "", map: {} });
+  const changeView = (next: OverviewView) => {
+    setViewState(next);
+    rememberGrammarView(next);
+    if (next !== viewState) setSearchState({ scope: "", map: {} });
   };
   const toggleGroup = (key: string) => setGroupsOpen({ [key]: !openOf(key) });
   const expandAll = () => setGroupsOpen(Object.fromEntries(groups.map((g) => [g.key, true])));
@@ -312,12 +348,13 @@ export function Overview({
     [data.points],
   );
   const jumpToLevel = (lv: string) => {
-    if (view !== "level") changeView("level");
+    if (viewState !== "level") changeView("level");
     const keepSearch = isSearching && shown.some((p) => p.level === lv);
     if (keepSearch) {
-      saveSearchOverrides(`level\0${q}`, { [lv]: true });
+      saveSearchOverrides(`level\0${q}\0${mineOnly ? 1 : 0}`, { [lv]: true });
     } else {
       if (query) changeQuery("");
+      if (mineOnly && !shown.some((p) => p.level === lv)) setMineOnly(false);
       saveOverrides("level", { [lv]: true });
     }
     if (jumpRafRef.current !== null) cancelAnimationFrame(jumpRafRef.current);
@@ -363,7 +400,17 @@ export function Overview({
             ))}
           </nav>
         )}
+        <div className="gram-own-tools" role="group" aria-label="添加自己的语法">
+          <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+            <Plus size={16} /> 添加语法点
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={() => setCapturing(true)}>
+            <ScanText size={16} /> 导入讲义（拍照 · AI · 文件）
+          </button>
+        </div>
       </header>
+      <GrammarFormSheet open={adding} title="添加语法点" onClose={() => setAdding(false)} form={adding ? { mode: "create", onDone: () => setAdding(false) } : null} />
+      <StudyCaptureDialog open={capturing} title="导入讲义 · 语法点与表达" onClose={() => setCapturing(false)} capture={{ defaultTargets: ["grammar"], onDone: () => setCapturing(false) }} />
       <div className="gram-home-grid">
         <section className="gram-actions" aria-label="今天练什么">
           <div className="panel gram-act-main">
@@ -538,36 +585,51 @@ export function Overview({
 
         <section className="gram-catalog" aria-label="语法目录">
           <div className="gram-catalog-tools">
-            <label className="gram-search">
-              <Search size={16} aria-hidden />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => changeQuery(e.target.value)}
-                placeholder="搜标题、法语术语、口诀、连词或代词…"
-                aria-label="搜索语法点"
-              />
-              {query && (
-                <button type="button" className="gram-search-clear" onClick={() => changeQuery("")} aria-label="清空搜索">
-                  <X size={14} />
-                </button>
-              )}
-            </label>
+            {!decksView && (
+              <label className="gram-search">
+                <Search size={16} aria-hidden />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => changeQuery(e.target.value)}
+                  placeholder="搜标题、法语术语、口诀、连词或代词…"
+                  aria-label="搜索语法点"
+                />
+                {query && (
+                  <button type="button" className="gram-search-clear" onClick={() => changeQuery("")} aria-label="清空搜索">
+                    <X size={14} />
+                  </button>
+                )}
+              </label>
+            )}
             <div className="segmented gram-view-switch" role="group" aria-label="目录视图">
               {(
                 [
                   ["level", "按等级"],
                   ["category", "按专题"],
+                  ["decks", "语法集"],
                   ["todo", "待复习"],
                 ] as const
               ).map(([k, label]) => (
-                <button key={k} type="button" className={view === k ? "is-on" : ""} aria-pressed={view === k} onClick={() => changeView(k)}>
+                <button key={k} type="button" className={viewState === k ? "is-on" : ""} aria-pressed={viewState === k} onClick={() => changeView(k)}>
                   {label}
                 </button>
               ))}
             </div>
+            {!decksView && (
+              <button
+                type="button"
+                className={`chip-btn gram-mine-chip ${mineOnly ? "is-on" : ""}`}
+                aria-pressed={mineOnly}
+                onClick={() => setMineOnly((v) => !v)}
+                title="只看自建的和补充过的语法点"
+              >
+                我添加的 <small>{mineCount}</small>
+              </button>
+            )}
           </div>
-          {(groups.length > 0 || q) && (
+          {decksView && <GrammarDeckList data={data} onStart={onStart} />}
+          {!decksView && (groups.length > 0 || q) && (
             <div className="gram-catalog-aux">
               {q ? (
                 <p className="muted small gram-search-count" aria-live="polite">
@@ -590,9 +652,11 @@ export function Overview({
               )}
             </div>
           )}
-          {groups.length === 0 && (
+          {!decksView && groups.length === 0 && (
             <p className="muted gram-empty">
-              {q && view === "todo"
+              {mineOnly && !q
+                ? "还没有自建或补充过的语法点。点上面的「添加语法点」或「导入讲义」开始。"
+                : q && view === "todo"
                 ? "待复习中没有匹配的语法点，可切到「按等级」或「按专题」查看。"
                 : q
                   ? "没有匹配的语法点，换个关键词试试（支持不带重音输入）。"
@@ -601,7 +665,7 @@ export function Overview({
                     : "暂无语法点。"}
             </p>
           )}
-          {groups.map((g) => {
+          {!decksView && groups.map((g) => {
             const isOpen = openOf(g.key);
             const sectionId = `gram-group-${view}-${g.key}`;
             const toggleId = `gram-toggle-${view}-${g.key}`;
@@ -660,6 +724,7 @@ function PointCard({ point, card, now }: { point: GrammarPoint; card: { due: num
         <span className="gram-lv">{point.level}</span>
         {point.category && <span className="gram-cat">{GRAMMAR_CATEGORY_LABEL[point.category]}</span>}
         <span className={`gram-status ${st.cls}`}>{st.label}</span>
+        {point.user?.custom ? <i className="chip chip-mine gram-own-badge">自建</i> : point.user?.overlay ? <i className="chip chip-mine gram-own-badge">已补充</i> : null}
       </span>
       <span className="gram-card-title">{point.title}</span>
       <small className="gram-card-fr" lang="fr">
@@ -993,7 +1058,8 @@ function ExampleList({ examples }: { examples: GrammarPoint["rules"][number]["ex
   );
 }
 
-export function PointView({ data, point, section, onStart }: { data: GrammarData; point: GrammarPoint; section?: string; onStart: StartRound }) {
+export function PointView({ data, point, section, deckId, onStart }: { data: GrammarData; point: GrammarPoint; section?: string; deckId?: string; onStart: StartRound }) {
+  const deckName = useStore((s) => (deckId ? s.progress.grammarDecks?.find((d) => d.id === deckId)?.name : undefined));
   const progress = useStoreShallow((s) => ({
     gram: s.progress.gram,
     gramTags: s.progress.gramTags,
@@ -1049,27 +1115,36 @@ export function PointView({ data, point, section, onStart }: { data: GrammarData
     ...(point.pairs?.length ? [{ id: "pairs", label: "最小对比" }] : []),
     ...(point.walk ? [{ id: "walk", label: "逐句拆解" }] : []),
     ...(point.traps.length || point.pitfalls?.length ? [{ id: "traps", label: "易错与正误对比" }] : []),
+    ...(point.user?.overlay ? [{ id: "overlay", label: "我的课堂补充" }] : []),
     ...(errors.length ? [{ id: "mine", label: "我的错句" }] : []),
     { id: "practice", label: "专项练习" },
   ];
   const jump = (id: string) => {
     setJumpOpen(false);
     if (id === section) scrollToSection(id);
-    else go({ page: "grammar", p: point.id, section: id }, null, true);
+    else go({ page: "grammar", p: point.id, section: id, ...(deckId ? { d: deckId } : {}) }, null, true);
   };
   const quickStart = () => startWith(undefined);
-  const canPractise = point.drills.length + mine.length > 0;
+  const practicable = practicableCount(point, progress, mine);
+  const canPractise = practicable > 0;
 
   return (
     <div className="page gram gram-point">
       <header className="page-head gram-point-head">
-        <button className="link deck-back" onClick={() => go({ page: "grammar" })}>
-          <ArrowLeft size={16} /> 全部语法点
-        </button>
+        {deckId && deckName ? (
+          <button className="link deck-back" onClick={() => go({ page: "grammar", d: deckId })}>
+            <ArrowLeft size={16} /> 返回「{deckName}」
+          </button>
+        ) : (
+          <button className="link deck-back" onClick={() => go({ page: "grammar" })}>
+            <ArrowLeft size={16} /> 全部语法点
+          </button>
+        )}
         <p className="gram-card-top">
           <span className="gram-lv">{point.level}</span>
           {point.category && <span className="gram-cat">{GRAMMAR_CATEGORY_LABEL[point.category]}</span>}
           <span className={`gram-status ${st.cls}`}>{st.label}</span>
+          {point.user?.custom ? <i className="chip chip-mine">自建</i> : point.user?.overlay ? <i className="chip chip-mine">已补充</i> : null}
         </p>
         <p className="eyebrow" lang="fr">
           {point.fr}
@@ -1087,6 +1162,18 @@ export function PointView({ data, point, section, onStart }: { data: GrammarData
           </p>
         )}
         {showLegend && <MarkLegend />}
+        {point.user?.note && (
+          <aside className="tip gram-user-note">
+            <Lightbulb size={17} strokeWidth={1.8} />
+            <div>
+              <b>我的笔记</b>
+              <p>
+                <RichGrammarText text={point.user.note} />
+              </p>
+            </div>
+          </aside>
+        )}
+        <PointActions point={point} />
       </header>
 
       <div className="gram-mobile-bar">
@@ -1109,6 +1196,7 @@ export function PointView({ data, point, section, onStart }: { data: GrammarData
 
       <div className="gram-detail-layout">
         <article className="gram-read">
+          {!canPractise && <NoDrillsCard point={point} />}
           {missing.length > 0 && (
             <aside className="tip gram-prereq">
               <Lightbulb size={17} strokeWidth={1.8} />
@@ -1259,6 +1347,8 @@ export function PointView({ data, point, section, onStart }: { data: GrammarData
             </section>
           )}
 
+          {point.user?.overlay && <OverlaySection point={point} overlay={point.user.overlay} />}
+
           {errors.length > 0 && (
             <section id="gram-sec-mine" className="gram-sec gram-mine">
               <h2 className="gram-sec-title">你在作文或口语里错过</h2>
@@ -1304,7 +1394,7 @@ export function PointView({ data, point, section, onStart }: { data: GrammarData
           <div className="gram-read-end">
             <p>读完了？趁热练一轮，错的地方会自动多出题。</p>
             <button type="button" className="btn btn-primary" onClick={quickStart} disabled={!canPractise}>
-              练 {Math.min(ROUND, point.drills.length + mine.length)} 题 <ArrowRight size={16} />
+              练 {Math.min(ROUND, practicable)} 题 <ArrowRight size={16} />
             </button>
           </div>
         </article>
@@ -1389,10 +1479,12 @@ function PracticePanel({
       </div>
       {available === 0 ? (
         <div className="gram-empty-filter">
-          <p className="muted small">这个题型下暂时没有可练的题。</p>
-          <button type="button" className="link small" onClick={() => setKind(undefined)}>
-            重置筛选
-          </button>
+          <p className="muted small">{kind ? "这个题型下暂时没有可练的题。" : "这个语法点还没有可练的题。"}</p>
+          {kind && (
+            <button type="button" className="link small" onClick={() => setKind(undefined)}>
+              重置筛选
+            </button>
+          )}
         </div>
       ) : (
         <button type="button" className="btn btn-primary gram-practice-go" onClick={() => onStart(kind ? { kind } : undefined, size)}>

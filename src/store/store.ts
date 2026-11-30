@@ -1,6 +1,15 @@
 import { useRef, useSyncExternalStore } from "react";
 import { migrateAliases as migrateAliasesPure, type AliasMap } from "./aliases";
 import { createBackupActions } from "./backup";
+import { CUSTOM_EXPR_ID, CUSTOM_GRAM_ID } from "../lib/study-items-schema";
+import {
+  canonicalJson,
+  cleanupCustomOrphans,
+  mergeCardStateDet,
+  mergeCustomFields,
+  mergeTabTombstones,
+  withCustomFields,
+} from "./custom-merge";
 import { sanitizeProgress, sanitizeSettings } from "./sanitize";
 import {
   SETTINGS_KEY,
@@ -9,6 +18,7 @@ import {
   markTombstone,
   clearTombstone,
   progressKey,
+  sanitizeTombstones,
   syncFavorites,
   type Progress,
   type Settings,
@@ -250,6 +260,61 @@ export function flush(opts?: { skipHeavy?: boolean }) {
   syncSaveError();
 }
 
+/**
+ * Another tab saved its progress: take it, but merge the learner's own grammar / expression data with this tab's
+ * (sets, custom points, overlay notes and drills, custom expressions), so additions made in both tabs at once all
+ * survive. Cards of custom points and expressions this tab created and the other tab has not seen are kept too.
+ * Returns `incoming` itself when this tab adds nothing.
+ */
+export function mergeTabCustomData(prev: Progress, incoming: Progress): Progress {
+  const tombstones = sanitizeTombstones(mergeTabTombstones(prev.tombstones, incoming.tombstones));
+  const { tombstones: _oldTombs, ...incomingRest } = incoming;
+  void _oldTombs;
+  const fields = mergeCustomFields(prev, incoming, tombstones);
+  let next: Progress = withCustomFields({ ...incomingRest, ...(tombstones ? { tombstones } : {}) }, fields);
+  const carryCards = (
+    mine: Record<string, Progress["cards"][string]> | undefined,
+    theirs: Record<string, Progress["cards"][string]> | undefined,
+    own: (k: string) => boolean,
+  ) => {
+    let out = theirs;
+    for (const [k, v] of Object.entries(mine ?? {})) {
+      if (!own(k)) continue;
+      const existing = out?.[k];
+      const merged = existing ? mergeCardStateDet(v, existing) : v;
+      if (merged !== existing) out = { ...(out ?? {}), [k]: merged };
+    }
+    return out;
+  };
+  const carryGramTags = (
+    mine: Progress["gramTags"],
+    theirs: Progress["gramTags"],
+    own: (k: string) => boolean,
+  ) => {
+    let out = theirs;
+    for (const [k, v] of Object.entries(mine ?? {})) {
+      if (!own(k)) continue;
+      const existing = out?.[k];
+      if (!existing) {
+        out = { ...(out ?? {}), [k]: v };
+      } else if (v.n > existing.n || v.w > existing.w) {
+        out = { ...(out ?? {}), [k]: { n: Math.max(v.n, existing.n), w: Math.max(v.w, existing.w) } };
+      }
+    }
+    return out;
+  };
+  const customPoint = (k: string) => CUSTOM_GRAM_ID.test(k.split(/[|:]/)[0]) && !!fields.customGrammar?.[k.split(/[|:]/)[0]];
+  const gram = carryCards(prev.gram, next.gram, customPoint);
+  const gramTags = carryGramTags(prev.gramTags, next.gramTags, customPoint);
+  const expr = carryCards(prev.expr, next.expr, (k) => CUSTOM_EXPR_ID.test(k) && !!fields.customExpr?.[k]);
+  if (gram !== next.gram || gramTags !== next.gramTags || expr !== next.expr) next = { ...next, gram, gramTags, expr };
+  next = cleanupCustomOrphans(next);
+  const same =
+    canonicalJson([incoming.customGrammar, incoming.grammarOverlays, incoming.grammarDecks, incoming.customExpr, incoming.tombstones, incoming.gram, incoming.gramTags, incoming.expr, incoming.gramSkip, incoming.essayNotes]) ===
+    canonicalJson([next.customGrammar, next.grammarOverlays, next.grammarDecks, next.customExpr, next.tombstones, next.gram, next.gramTags, next.expr, next.gramSkip, next.essayNotes]);
+  return same ? incoming : next;
+}
+
 export function handleStorageEvent(e: { key: string | null; newValue: string | null }): void {
   if (!e.newValue) return;
   try {
@@ -258,17 +323,29 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
     } else if (e.key === progressKey(state.progress.datasetId)) {
       const prev = state.progress;
       const incoming = sanitizeProgress(JSON.parse(e.newValue), prev.datasetId);
+      if ((incoming.replacedAt ?? 0) > (prev.replacedAt ?? 0)) {
+        cancelScheduledSave();
+        progressDirty = false;
+        heavyDirty = false;
+        state = { ...state, progress: syncFavorites(incoming) };
+        emit();
+        if (typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
+        return;
+      }
       const texts = incoming.texts?.length ? mergeHeavy(incoming.texts, prev.texts, 60) : prev.texts;
       const essays = incoming.essays?.length ? mergeHeavy(incoming.essays, prev.essays, 40) : prev.essays;
+      const merged = mergeTabCustomData(prev, incoming);
       state = {
         ...state,
         progress: syncFavorites({
-          ...incoming,
+          ...merged,
           ...(texts?.length ? { texts } : {}),
           ...(essays?.length ? { essays } : {}),
         }),
       };
       emit();
+      // this tab held changes the other tab had not seen yet: write the merged copy so both tabs settle on it
+      if (merged !== incoming && loadedId === prev.datasetId) scheduleSave("progress");
       if (typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
       return;
     } else {
@@ -332,8 +409,9 @@ export const store = {
   restoreSnapshot(key: string): boolean {
     const raw = read<Progress>(key);
     if (!raw) return false;
+    const prevReplaced = state.progress.replacedAt ?? 0;
     const restored = sanitizeProgress(raw, state.progress.datasetId);
-    state = { ...state, progress: restored };
+    state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
     markDirty("all");
     emit();
     flush();
@@ -342,8 +420,9 @@ export const store = {
   async restoreSnapshotAsync(key: string): Promise<boolean> {
     const raw = (await getSnapshotIdb(key)) ?? read<Progress>(key);
     if (!raw) return false;
+    const prevReplaced = state.progress.replacedAt ?? 0;
     const restored = sanitizeProgress(raw, state.progress.datasetId);
-    state = { ...state, progress: restored };
+    state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
     markDirty("all");
     emit();
     flush();
@@ -461,7 +540,8 @@ export const importBackupAsync = backupActions.importBackupAsync;
 
 export function resetProgress() {
   const id = state.progress.datasetId;
-  state = { ...state, progress: emptyProgress(id) };
+  const prevReplaced = state.progress.replacedAt ?? 0;
+  state = { ...state, progress: { ...emptyProgress(id), replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
   pendingClearAll.add(id);
   if (typeof indexedDB !== "undefined") void queueHeavySave(state.progress, { clear: true });
   if (typeof localStorage !== "undefined") {

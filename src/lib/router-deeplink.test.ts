@@ -30,3 +30,10 @@ test("on load, a pathname deep link is rewritten to its hash route before the fi
     delete (globalThis as { window?: unknown }).window;
   }
 });
+
+test("a pathname deep link to a point opened from a grammar set keeps the set", async () => {
+  const { resolvePathnameToHash, parseHash } = await import("./router");
+  const h = resolvePathnameToHash("/grammar/ug-abcd1234", "?d=gd-lesson03x&section=practice");
+  assert.equal(h, "#/grammar?p=ug-abcd1234&d=gd-lesson03x&section=practice");
+  assert.deepEqual(parseHash(h!).route, { page: "grammar", p: "ug-abcd1234", sheet: undefined, sprint: undefined, section: "practice", d: "gd-lesson03x" });
+});

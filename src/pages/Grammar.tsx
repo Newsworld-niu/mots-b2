@@ -4,6 +4,7 @@ import type { DiscourseExercise } from "../lib/grammar-discourse";
 import { go, useLocation } from "../lib/router";
 import { DiscourseSession } from "./grammar/DiscourseSession";
 import { Session } from "./grammar/GrammarDrills";
+import { GrammarDeckDetail } from "./grammar/GrammarDecks";
 import { CheatSheet, Overview, PointView } from "./grammar/GrammarViews";
 import type { RunSpec, StartRound } from "./grammar/helpers";
 
@@ -30,12 +31,15 @@ export function Grammar({
   sheet,
   sprint,
   section: sectionProp,
+  deckId,
 }: {
   pointId?: string;
   sheet?: boolean;
   sprint?: "tcf" | "tef";
   /** Section to scroll to (r1, traps, a matrix id …); read from the address when not given. */
   section?: string;
+  /** A grammar set (语法集): its page, or the set the point was opened from. */
+  deckId?: string;
 }) {
   const { data, error } = useGrammar();
   const loc = useLocation();
@@ -46,7 +50,7 @@ export function Grammar({
   useEffect(() => {
     setRun(null);
     setDiscourse(null);
-  }, [pointId, sheet, sprint]);
+  }, [pointId, sheet, sprint, deckId]);
   const start = useCallback<StartRound>((steps, opts) => {
     if (!steps.length) return;
     setRun({ steps, mode: opts?.mode ?? "round", label: opts?.label, origin: opts?.origin, again: opts?.again, key: Date.now() });
@@ -77,6 +81,16 @@ export function Grammar({
   }
   if (sheet) return <CheatSheet data={data} section={section} />;
   const point = pointId ? data.points.find((p) => p.id === pointId) : undefined;
-  if (point) return <PointView key={point.id} data={data} point={point} section={section} onStart={start} />;
+  if (point) return <PointView key={point.id} data={data} point={point} section={section} deckId={deckId} onStart={start} />;
+  if (pointId && !point)
+    return (
+      <div className="page gram">
+        <button className="link deck-back" onClick={() => go(deckId ? { page: "grammar", d: deckId } : { page: "grammar" })}>
+          ← {deckId ? "返回语法集" : "全部语法点"}
+        </button>
+        <p className="muted gram-empty">这个语法点已经不在了（可能在另一台设备上删除了）。</p>
+      </div>
+    );
+  if (deckId) return <GrammarDeckDetail key={deckId} data={data} deckId={deckId} onStart={start} />;
   return <Overview data={data} tabs={<GrammarTabs on="grammar" />} onStart={start} onDiscourse={setDiscourse} />;
 }

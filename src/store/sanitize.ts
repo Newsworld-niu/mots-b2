@@ -8,6 +8,7 @@ import type { BookProgressEntry, MediaProgressEntry, SavedLoungeClip } from "../
 import { sanitizePlacement } from "../lib/placement-schema";
 import { POS_OPTIONS } from "../lib/pos";
 import { sanitizeTexts } from "../lib/reader-schema";
+import { sanitizeCustomExpr, sanitizeCustomGrammar, sanitizeGrammarDecks, sanitizeGrammarOverlays } from "../lib/study-items-schema";
 import { cleanWikiSources } from "../lib/wiktionary";
 import { ERROR_TYPES, type ErrorType } from "../lib/writing";
 import type { CardState, Grade } from "./srs";
@@ -332,6 +333,7 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
     if (Object.keys(arc).length) out.aliasArchive = arc;
   }
   if (typeof v.aliasMigratedAt === "number") out.aliasMigratedAt = v.aliasMigratedAt;
+  if (num(v.replacedAt, 1)) out.replacedAt = Math.floor(v.replacedAt as number);
   if (isObj(v.days))
     for (const [k, d] of Object.entries(v.days))
       if (/^\d{4}-\d{2}-\d{2}$/.test(k) && isObj(d) && num(d.n, 0) && num(d.r, 0) && num(d.c, 0) && num(d.t, 0))
@@ -556,6 +558,14 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
     }
     if (clips.length) out.loungeClips = clips;
   }
+  const customGrammar = sanitizeCustomGrammar(v.customGrammar);
+  if (customGrammar) out.customGrammar = customGrammar;
+  const grammarOverlays = sanitizeGrammarOverlays(v.grammarOverlays);
+  if (grammarOverlays) out.grammarOverlays = grammarOverlays;
+  const grammarDecks = sanitizeGrammarDecks(v.grammarDecks);
+  if (grammarDecks) out.grammarDecks = grammarDecks;
+  const customExpr = sanitizeCustomExpr(v.customExpr);
+  if (customExpr) out.customExpr = customExpr;
   out.session = sanitizeSession(v.session);
   return syncFavorites(out);
 }

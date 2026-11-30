@@ -8,8 +8,9 @@ import { TOPICS, topicOf } from "../lib/topics";
 import { TOPICS as topicsViaExam, topicOf as topicOfViaExam } from "../lib/exam";
 import { dueGrammarCountFromMeta, untouchedGrammarErrorCount } from "./grammar-due";
 import { duePoints, untouchedWithErrors } from "./grammar";
-import { sanitizeSettings } from "./sanitize";
-import { defaultSettings, type Progress } from "./types";
+import { validateGrammarMarks } from "../lib/grammar-marks";
+import { sanitizeProgress, sanitizeSettings } from "./sanitize";
+import { defaultSettings, emptyProgress, markTombstone, TOMBSTONE_KEY_RE, type Progress } from "./types";
 
 test("settings.goal defaults to everyday and keeps a valid stored value", () => {
   assert.equal(defaultSettings.goal, "everyday");
@@ -72,4 +73,97 @@ test("light grammar counters agree with store/grammar on due and untouched point
   assert.equal(untouchedGrammarErrorCount(meta, p), 1);
   assert.equal(dueGrammarCountFromMeta(null, p, now), 0);
   assert.equal(dueGrammarCountFromMeta(meta, { ...p, gram: undefined }, now), 0);
+});
+
+/* ---------- the learner's own grammar / expression data ---------- */
+
+
+const typeDrill = (s: string, b: [number, number]) => ({ k: "t", s, b, a: [s.slice(b[0], b[1])], z: "", h: "", y: "" });
+const point = (id: string, drills: unknown[]) => ({ id, title: "自建", level: "B1", category: "tense", fr: "", intro: "", rules: [{ h: "规则", text: "", ex: [] }], traps: [], drills, created: 1, updatedAt: 2 });
+
+test("custom grammar: map key must be the item id, drill spans must lie inside the sentence", () => {
+  const s = "Il faut que tu viennes.";
+  const good = typeDrill(s, [15, 22]);
+  const raw = {
+    ...emptyProgress("t"),
+    customGrammar: {
+      "ug-good0001": point("ug-good0001", [
+        good,
+        typeDrill(s, [15, 99]), // past the end
+        { ...good, b: [-1, 3] }, // negative
+        { ...good, b: [5, 5] }, // empty
+        { ...good, b: [1.5, 4] }, // not an integer
+        { k: "c", s, b: [15, 22], o: ["viens", "venais"], z: "", h: "", y: "" }, // answer not among the options
+        { k: "c", s, b: [15, 22], o: ["viennes", "viens"], z: "", h: "", y: "", g: "r7" }, // tag of a rule that does not exist
+        { k: "o", s: "a b", t: ["a"], p: ".", z: "", h: "", y: "" }, // one word
+        { k: "x", s: "", q: "x", a: [], z: "", h: "", y: "" },
+        { k: "zz", s },
+      ]),
+      "ug-mismatch1": point("ug-other0001", []),
+      "not-custom": point("not-custom", []),
+    },
+  };
+  const p = sanitizeProgress(raw, "t");
+  assert.deepEqual(Object.keys(p.customGrammar ?? {}), ["ug-good0001"]);
+  const drills = p.customGrammar!["ug-good0001"].drills;
+  assert.equal(drills.length, 2);
+  assert.deepEqual(drills[0], good);
+  assert.equal(drills[1].k, "c");
+  assert.equal(drills[1].g, undefined, "a tag past the point's rules is dropped");
+  for (const d of drills) if (d.k === "c" || d.k === "t" || d.k === "f") assert.ok(0 <= d.b[0] && d.b[0] < d.b[1] && d.b[1] <= d.s.length);
+});
+
+test("custom grammar texts with broken {marks} are repaired so they always render", () => {
+  const p = sanitizeProgress({ ...emptyProgress("t"), customGrammar: { "ug-marks0001": { ...point("ug-marks0001", []), intro: "Je {c:lui {v:parle}", traps: ["{v:parle"] } } }, "t");
+  const g = p.customGrammar!["ug-marks0001"];
+  assert.equal(validateGrammarMarks(g.intro), null);
+  assert.equal(validateGrammarMarks(g.traps[0]), null);
+  assert.ok(g.intro.includes("lui") && g.intro.includes("parle"));
+});
+
+test("overlays only on real built-in points; empty overlays and bad sub-item ids go", () => {
+  const note = { id: "on-abcd1234", text: "笔记", created: 1, updatedAt: 1 };
+  const p = sanitizeProgress(
+    {
+      ...emptyProgress("t"),
+      grammarOverlays: {
+        subjonctif: { notes: [note, { ...note, id: "oe-wrongkind" }, { ...note, id: "on-abcd1234", text: "older", updatedAt: 0 }], drills: [{ id: "od-abcd1234", drill: typeDrill("Il [vient].", [20, 30]) }], updatedAt: 1 },
+        "ug-abcd1234": { notes: [note], updatedAt: 1 },
+        "gd-abcd1234": { notes: [note], updatedAt: 1 },
+        present: { notes: [], updatedAt: 1 },
+      },
+    },
+    "t",
+  );
+  assert.deepEqual(Object.keys(p.grammarOverlays ?? {}), ["subjonctif"]);
+  assert.deepEqual(p.grammarOverlays!.subjonctif.notes, [note]);
+  assert.equal(p.grammarOverlays!.subjonctif.drills, undefined, "drill with an out-of-range span dropped");
+});
+
+test("grammar sets: valid ids only, members built-in or custom, notes only for members", () => {
+  const p = sanitizeProgress(
+    {
+      ...emptyProgress("t"),
+      grammarDecks: [
+        { id: "gd-aaaa0001", name: "B", order: 1, created: 1, updatedAt: 1, points: ["present", "ug-abcd1234", "nope", "gd-aaaa0002", "present"], note: { present: "注", nope: "x", subjonctif: "y" }, addedAt: { present: 5, nope: 1 } },
+        { id: "gd-aaaa0002", name: "", order: 0, created: 1, updatedAt: 1, points: [] },
+        { id: "d-wrong001", name: "x", order: 0, created: 1, updatedAt: 1, points: [] },
+        { id: "gd-aaaa0003", name: "A", order: 0, created: 1, updatedAt: 1, points: [] },
+        { id: "gd-aaaa0003", name: "dup", order: 0, created: 1, updatedAt: 1, points: [] },
+      ],
+    },
+    "t",
+  );
+  assert.deepEqual(p.grammarDecks?.map((d) => d.name), ["A", "B"], "sorted by order, one per id");
+  assert.deepEqual(p.grammarDecks?.[1].points, ["present", "ug-abcd1234"]);
+  assert.deepEqual(p.grammarDecks?.[1].note, { present: "注" });
+  assert.deepEqual(p.grammarDecks?.[1].addedAt, { present: 5 });
+});
+
+test("tombstones: the new strict keys are accepted, malformed ones are not", () => {
+  for (const k of ["gramCustom:ug-abcd1234", "gramOverlay:subjonctif", "gramOverlayItem:subjonctif:on-abcd1234", "gramDeck:gd-abcd1234", "exprCustom:conn-u-abcd1234"])
+    assert.ok(TOMBSTONE_KEY_RE.test(k), k);
+  for (const k of ["gramCustom:present", "gramOverlayItem:subjonctif:xx-abcd1234", "gramDeck:d-abcd1234", "exprCustom:conn-cependant", "gramDeck:"]) assert.ok(!TOMBSTONE_KEY_RE.test(k), k);
+  const p = markTombstone(emptyProgress("t"), "gramDeck:gd-abcd1234", Date.now());
+  assert.ok(p.tombstones?.["gramDeck:gd-abcd1234"]);
 });

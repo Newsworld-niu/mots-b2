@@ -49,6 +49,10 @@ export function Session({
   onExit: () => void;
 }) {
   const initial = run.steps;
+  // the points of the round as they were when it started: a custom point deleted meanwhile (another tab, sync)
+  // still shows its title and its drills, and is never written back (store/grammar.ts)
+  const [snapshot] = useState(() => new Map(initial.map((s) => [s.point, data.points.find((p) => p.id === s.point)] as const).filter((x): x is [string, GrammarPoint] => !!x[1])));
+  const pointOf = (id: string) => data.points.find((p) => p.id === id) ?? snapshot.get(id) ?? missingPoint(id);
   const settings = useStore((s) => s.settings);
   const [i, setI] = useState(0);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -110,7 +114,7 @@ export function Session({
     const baseOrigin = run.origin ?? { mode: run.mode === "retry" ? "round" : run.mode, label: run.label };
     return (
       <Summary
-        data={data}
+        pointOf={pointOf}
         log={log}
         graded={graded ?? []}
         mode={run.mode}
@@ -124,7 +128,7 @@ export function Session({
       />
     );
   }
-  const point = data.points.find((p) => p.id === step.point)!;
+  const point = pointOf(step.point);
   const d = step.drill;
   const q = { point, pending, onAnswer: answer, onNext: next, onAmend: amend, onAccentCleared: clearAccent };
   return (
@@ -281,7 +285,7 @@ function Feedback({
       )}
       {chosenWhy && (
         <p className="gram-chosen">
-          你选的 <b lang="fr">{pending.value}</b>：{chosenWhy}
+          你选的 <b lang="fr">{pending.value}</b>：<RichGrammarText text={chosenWhy} />
         </p>
       )}
       {drill.k === "f" && (
@@ -300,7 +304,9 @@ function Feedback({
       {drill.k === "t" && drill.a.length > 1 && <p className="muted gram-also">也对：{drill.a.slice(1).join(" / ")}</p>}
       {drill.k === "x" && drill.a.length > 1 && <p className="muted gram-also">也可以：{drill.a.slice(1).join(" / ")}</p>}
       {drill.z && <p className="gram-zh">{drill.z}</p>}
-      <p className="gram-why">{drill.y}</p>
+      <p className="gram-why">
+        <RichGrammarText text={drill.y} />
+      </p>
       {otherOpts.length > 0 &&
         (ok ? (
           <details className="gram-others">
@@ -308,7 +314,7 @@ function Feedback({
             <ul>
               {otherOpts.map(([opt, why]) => (
                 <li key={opt}>
-                  <b lang="fr">{opt}</b>：{why}
+                  <b lang="fr">{opt}</b>：<RichGrammarText text={why} />
                 </li>
               ))}
             </ul>
@@ -319,7 +325,7 @@ function Feedback({
             <ul>
               {otherOpts.map(([opt, why]) => (
                 <li key={opt}>
-                  <b lang="fr">{opt}</b>：{why}
+                  <b lang="fr">{opt}</b>：<RichGrammarText text={why} />
                 </li>
               ))}
             </ul>
@@ -417,7 +423,11 @@ function ChoiceQuestion({ point, drill, pending, onAnswer, onNext, onAmend }: Qu
         <span className={`gram-blank ${pending ? (pending.result !== "wrong" ? "is-right" : "is-wrong") : ""}`}>{pending ? right : " ".repeat(Math.max(6, right.length + 2))}</span>
         {drill.s.slice(drill.b[1])}
       </p>
-      {drill.h && <p className="gram-hint">{drill.h}</p>}
+      {drill.h && (
+        <p className="gram-hint">
+          <RichGrammarText text={drill.h} />
+        </p>
+      )}
       <ul className="options conj-options">
         {options.map((o, k) => {
           const isAnswer = o === right;
@@ -458,7 +468,9 @@ function OrderQuestion({ point, drill, pending, onAnswer, onNext, onAmend }: Que
   return (
     <>
       <p className="gram-zh gram-order-zh">{drill.z}</p>
-      <p className="gram-hint">{drill.h}</p>
+      <p className="gram-hint">
+        <RichGrammarText text={drill.h} />
+      </p>
       <div className={`gram-answer ${pending ? (pending.result !== "wrong" ? "is-right" : "is-wrong") : ""}`} lang="fr" aria-label="你的句子">
         {picked.length === 0 && <span className="gram-placeholder">按顺序点下面的词</span>}
         {picked.map((k, n) => (
@@ -581,7 +593,9 @@ function TypeQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAcce
         <span className={`gram-blank ${pending ? (pending.result !== "wrong" ? "is-right" : "is-wrong") : ""}`}>{pending ? right : " ".repeat(Math.max(6, right.length + 2))}</span>
         {after}
       </p>
-      <p className="gram-hint">{drill.h}</p>
+      <p className="gram-hint">
+        <RichGrammarText text={drill.h} />
+      </p>
       <FrenchInput value={pending ? pending.value : value} onChange={setValue} onSubmit={() => void submit()} disabled={!!pending || verifying} label="填空" />
       {verifying && <p className="muted small">AI 正在静默核验等价表达…</p>}
       {pending && <Feedback point={point} drill={drill} pending={pending} onNext={onNext} onAmend={onAmend} onAccentCleared={onAccentCleared} />}
@@ -644,7 +658,9 @@ function FixQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAccen
         <u>{segment}</u>
         {after}
       </p>
-      <p className="gram-hint">{drill.h || "划线部分对吗？有错就改正（也可能没有错）"}</p>
+      <p className="gram-hint">
+        <RichGrammarText text={drill.h || "划线部分对吗？有错就改正（也可能没有错）"} />
+      </p>
       {!pending && !editing && (
         <ul className="options conj-options gram-fix-options">
           <li>
@@ -706,7 +722,9 @@ function TransformQuestion({ point, drill, pending, onAnswer, onNext, onAmend, o
   };
   return (
     <>
-      <p className="gram-hint gram-task">{drill.h}</p>
+      <p className="gram-hint gram-task">
+        <RichGrammarText text={drill.h} />
+      </p>
       <p className="gram-sentence gram-given" lang="fr">
         {drill.q}
         <Speak url={null} text={drill.q} size="sm" />
@@ -837,7 +855,11 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
     <li className="gram-rv">
       <p className="gram-rv-meta">
         <span className="gram-tag-chip">{d.g === ESSAY_TAG ? "作文错句" : d.g ? tagNumber(d.g) : point.title}</span>
-        {d.h && <span className="muted small">{d.h}</span>}
+        {d.h && (
+          <span className="muted small">
+            <RichGrammarText text={d.h} />
+          </span>
+        )}
       </p>
       {prompt}
       <p className="gram-rv-mine">
@@ -848,7 +870,9 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
         <Speak url={null} text={fullOf(d)} size="sm" />
       </p>
       {d.z && d.k !== "o" && <p className="gram-zh">{d.z}</p>}
-      <p className="gram-why">{d.y}</p>
+      <p className="gram-why">
+        <RichGrammarText text={d.y} />
+      </p>
       <a className="link small" href={sectionHref(point.id, d.g)} onClick={onExit}>
         {point.title}
         {d.g && d.g !== ESSAY_TAG ? ` · ${tagLabel(point, d.g) || tagNumber(d.g)}` : ""} <ArrowRight size={13} />
@@ -857,8 +881,11 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
   );
 }
 
+/** A point no longer in the catalogue and not in the round's snapshot: enough to show a title. */
+const missingPoint = (id: string): GrammarPoint => ({ id, level: "B1", title: "（已删除的语法点）", fr: "", intro: "", rules: [], traps: [], drills: [] });
+
 function Summary({
-  data,
+  pointOf,
   log,
   graded,
   mode,
@@ -866,7 +893,7 @@ function Summary({
   onAgain,
   onExit,
 }: {
-  data: GrammarData;
+  pointOf: (id: string) => GrammarPoint;
   log: Answered[];
   graded: Graded[];
   mode: RunSpec["mode"];
@@ -880,7 +907,6 @@ function Summary({
   }, []);
   const right = log.filter((l) => l.ok).length;
   const wrong = log.filter((l) => !l.ok);
-  const pointOf = (id: string) => data.points.find((p) => p.id === id)!;
   const weak = new Map<string, { point: GrammarPoint; tag: string; n: number }>();
   for (const { step } of wrong) {
     const point = pointOf(step.point);

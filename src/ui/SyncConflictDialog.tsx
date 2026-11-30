@@ -43,6 +43,24 @@ function SummaryColumn({ title, badge, summary }: { title: string; badge: string
           <dt>最后学习日</dt>
           <dd>{summary.lastDay ?? "无"}</dd>
         </div>
+        {!!summary.customGrammar && (
+          <div>
+            <dt>自定义语法</dt>
+            <dd>{summary.customGrammar.toLocaleString()} 个</dd>
+          </div>
+        )}
+        {!!summary.grammarDecks && (
+          <div>
+            <dt>语法集</dt>
+            <dd>{summary.grammarDecks.toLocaleString()} 个</dd>
+          </div>
+        )}
+        {!!summary.customExpr && (
+          <div>
+            <dt>自建表达</dt>
+            <dd>{summary.customExpr.toLocaleString()} 条</dd>
+          </div>
+        )}
       </dl>
     </div>
   );

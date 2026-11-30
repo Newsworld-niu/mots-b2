@@ -1,12 +1,14 @@
-import { ArrowRight, BookText, Check, Lightbulb, RotateCcw, X } from "lucide-react";
+import { ArrowRight, BookText, Check, ChevronDown, Lightbulb, Pencil, Plus, RotateCcw, ScanText, Trash2, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { stopAudio } from "../lib/audio";
-import { checkExpr, EXPR_BY_ID, EXPR_GROUPS, EXPRESSIONS, filledEx, gapOf, maskOf, type ExprGroup, type ExprVerdict, type Expression } from "../lib/expressions";
+import { checkExpr, EXPR_GROUPS, filledEx, gapOf, maskOf, type ExprGroup, type ExprVerdict, type Expression } from "../lib/expressions";
 import { readPureFr, writePureFr } from "../lib/pure-fr";
 import { cue } from "../lib/sound";
-import { answerExpr, dueExpr, exprCounts, exprGrade, exprRound, freshExpr, EXPR_NEW } from "../store/expr";
+import { allExpressions, answerExpr, deleteCustomExpr, dueExpr, exprCounts, exprGrade, exprMapOf, exprRound, freshExpr, EXPR_NEW } from "../store/expr";
 import { Rating, type Grade } from "../store/srs";
-import { store, useStore } from "../store/store";
+import { store, useStore, useStoreShallow } from "../store/store";
+import { ExprFormSheet, StudyCaptureDialog } from "../ui/capture/sheets";
+import { toast } from "../ui/Toast";
 import { useNavGuard } from "../lib/nav-guard";
 import { AccentKeys } from "../ui/AccentKeys";
 import { confirmAction } from "../ui/ConfirmSheet";
@@ -33,9 +35,54 @@ const writeGroup = (g: ExprGroup | null) => {
 
 const groupName = (g: ExprGroup) => EXPR_GROUPS.find(([k]) => k === g)?.[1] ?? g;
 
+/** Both halves of the expression data the pages read: review cards and the learner's own expressions. */
+const useExprProgress = () => {
+  const [expr, customExpr] = useStoreShallow((s) => [s.progress.expr, s.progress.customExpr] as const);
+  return useMemo(() => ({ expr, customExpr }), [expr, customExpr]);
+};
+
+type ExprEdit = null | { mode: "create" } | { mode: "edit"; id: string };
+
+/** 添加 / 编辑 / 批量导入 for the learner's own expressions (the forms load on first use). */
+function useOwnExprTools(group: ExprGroup | null) {
+  const [form, setForm] = useState<ExprEdit>(null);
+  const [capturing, setCapturing] = useState(false);
+  const remove = async (e: Expression) => {
+    if (!(await confirmAction({ title: `删除「${e.fr}」？`, message: "这条表达和它的复习记录会一起删除。", confirmLabel: "删除", danger: true }))) return;
+    deleteCustomExpr(e.id);
+    toast("已删除");
+  };
+  const sheets = (
+    <>
+      <ExprFormSheet
+        open={form !== null}
+        title={form?.mode === "edit" ? "编辑表达" : "添加表达"}
+        onClose={() => setForm(null)}
+        form={form ? (form.mode === "edit" ? { mode: "edit", id: form.id, onDone: () => setForm(null) } : { mode: "create", group, onDone: () => setForm(null) }) : null}
+      />
+      <StudyCaptureDialog open={capturing} title="批量导入表达" onClose={() => setCapturing(false)} capture={{ defaultTargets: ["expr"], onDone: () => setCapturing(false) }} />
+    </>
+  );
+  return { add: () => setForm({ mode: "create" }), edit: (id: string) => setForm({ mode: "edit", id }), capture: () => setCapturing(true), remove, sheets };
+}
+
+/** 编辑 / 删除 of one of the learner's expressions. */
+function OwnTools({ e, onEdit, onRemove }: { e: Expression; onEdit: (id: string) => void; onRemove: (e: Expression) => void }) {
+  return (
+    <span className="expr-own-tools">
+      <button type="button" className="icon-btn" onClick={() => onEdit(e.id)} aria-label={`编辑 ${e.fr}`} title="编辑">
+        <Pencil size={14} />
+      </button>
+      <button type="button" className="icon-btn" onClick={() => onRemove(e)} aria-label={`删除 ${e.fr}`} title="删除">
+        <Trash2 size={14} />
+      </button>
+    </span>
+  );
+}
+
 /** 表达: review of connectors, argument frames, collocations, register and letter formulas, and the reference sheet. */
 export function ExprStudio({ onExit, exitLabel = "返回练习" }: { onExit: () => void; exitLabel?: string }) {
-  const expr = useStore((s) => s.progress.expr);
+  const progress = useExprProgress();
   const [group, setGroupState] = useState<ExprGroup | null>(readGroup);
   const setGroup = (g: ExprGroup | null) => {
     setGroupState(g);
@@ -50,11 +97,15 @@ export function ExprStudio({ onExit, exitLabel = "返回练习" }: { onExit: () 
     writePureFr(nextVal);
   };
 
-  const due = dueExpr({ expr }, Date.now(), group).length;
-  const fresh = freshExpr({ expr }, EXPR_NEW, group).length;
-  const counts = exprCounts({ expr }, group);
+  const tools = useOwnExprTools(group);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const due = dueExpr(progress, Date.now(), group).length;
+  const fresh = freshExpr(progress, EXPR_NEW, group).length;
+  const counts = exprCounts(progress, group);
+  const own = useMemo(() => allExpressions(progress).filter((e) => e.custom), [progress]);
   const start = () => {
-    const ids = exprRound({ expr: store.get().progress.expr }, group);
+    const p = store.get().progress;
+    const ids = exprRound(p, group);
     if (ids.length) setRound({ ids, key: Date.now() });
   };
 
@@ -112,7 +163,38 @@ export function ExprStudio({ onExit, exitLabel = "返回练习" }: { onExit: () 
             {due ? "开始复习" : fresh ? "学新表达" : "这一类都学完了"} <ArrowRight size={18} />
           </button>
         </div>
+        <div className="expr-own-actions" role="group" aria-label="我的表达">
+          <button className="btn btn-ghost btn-sm" onClick={tools.add}>
+            <Plus size={15} /> 添加表达
+          </button>
+          <button className="btn btn-ghost btn-sm" onClick={tools.capture}>
+            <ScanText size={15} /> 批量导入（拍照 · AI · 文件）
+          </button>
+        </div>
       </section>
+      {own.length > 0 && (
+        <section className="panel expr-own">
+          <button type="button" className="expr-own-head" aria-expanded={ownOpen} onClick={() => setOwnOpen((v) => !v)}>
+            <span className="eyebrow">我添加的表达 · {own.length}</span>
+            <ChevronDown size={16} className={ownOpen ? "is-flipped" : ""} aria-hidden />
+          </button>
+          {ownOpen && (
+            <ul className="expr-own-list">
+              {own.map((e) => (
+                <li key={e.id}>
+                  <i className="chip chip-mine">自建</i>
+                  <span className="muted small">{groupName(e.group)}</span>
+                  <b lang="fr">{e.fr}</b>
+                  <span>{e.zh}</span>
+                  <small className="muted">{progress.expr?.[e.id] ? "学习中" : "未学"}</small>
+                  <OwnTools e={e} onEdit={tools.edit} onRemove={(x) => void tools.remove(x)} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+      {tools.sheets}
     </div>
   );
 }
@@ -126,10 +208,17 @@ interface Answer {
 
 function ExprRound({ ids, onExit, onAgain }: { ids: string[]; onExit: () => void; onAgain: () => void }) {
   const sfx = useStore((s) => s.settings.sfx);
+  // the cards as they were when the round started: one of the learner's deleted meanwhile (another tab, sync)
+  // stays answerable here and is never written back (answerExpr checks)
+  const [cards] = useState(() => {
+    const p = store.get().progress;
+    const map = exprMapOf(p);
+    return { byId: new Map(ids.map((id) => [id, map.get(id)] as const).filter((x): x is [string, Expression] => !!x[1])), pool: allExpressions(p) };
+  });
   // read once at the start of the round, so a card stays "new" after its first answer
   const isNew = useMemo(() => new Set(ids.filter((id) => !store.get().progress.expr?.[id])), [ids]);
   // a card answered wrong comes back later in the round, as practice only (graded once)
-  const [steps, setSteps] = useState(() => ids.map((id) => ({ id, retry: false })));
+  const [steps, setSteps] = useState(() => ids.filter((id) => cards.byId.has(id)).map((id) => ({ id, retry: false })));
   const [i, setI] = useState(0);
   const [value, setValue] = useState("");
   const [hinted, setHinted] = useState(false);
@@ -147,7 +236,7 @@ function ExprRound({ ids, onExit, onAgain }: { ids: string[]; onExit: () => void
   const nextBtn = useRef<HTMLButtonElement>(null);
 
   const step = steps[i];
-  const e = step ? EXPR_BY_ID.get(step.id) : undefined;
+  const e = step ? cards.byId.get(step.id) : undefined;
   const roundActive = Boolean(step && e && (answers.length > 0 || !!shown || value.trim().length > 0));
   useNavGuard(roundActive, "本轮表达练习尚未完成，确定提前离开？");
   const exitRound = async () => {
@@ -178,7 +267,7 @@ function ExprRound({ ids, onExit, onAgain }: { ids: string[]; onExit: () => void
           {missed.length > 0 && (
             <ul className="writing-review">
               {missed.map((a) => {
-                const x = EXPR_BY_ID.get(a.id)!;
+                const x = cards.byId.get(a.id)!;
                 return (
                   <li key={a.id}>
                     <p className="writing-review-cue">
@@ -213,7 +302,7 @@ function ExprRound({ ids, onExit, onAgain }: { ids: string[]; onExit: () => void
   const gap = gapOf(e.ex);
   const submit = (giveUp = false) => {
     if (shown) return;
-    const res = giveUp ? { verdict: "wrong" as const } : checkExpr(value, e);
+    const res = giveUp ? { verdict: "wrong" as const } : checkExpr(value, e, cards.pool);
     if (!giveUp && !value.trim()) return;
     setShown({ ...res, grade: exprGrade(res.verdict, hinted, Date.now() - started.current) });
     if (sfx) void cue(res.verdict === "wrong" ? "wrong" : "correct");
@@ -422,7 +511,13 @@ function RegisterLine({ reg }: { reg: NonNullable<Expression["reg"]> }) {
 
 /** 速查表: every card of a group (or all), by function; register as a three-column table. */
 function ExprSheet({ group, onExit }: { group: ExprGroup | null; onExit: () => void }) {
-  const groups = EXPR_GROUPS.filter(([k]) => !group || k === group);
+  const customExpr = useStore((s) => s.progress.customExpr);
+  const all = allExpressions({ customExpr });
+  const tools = useOwnExprTools(group);
+  const [ownOnly, setOwnOnly] = useState(false);
+  const ownCount = all.filter((e) => e.custom && (!group || e.group === group)).length;
+  const onlyOwn = ownOnly && ownCount > 0;
+  const groups = EXPR_GROUPS.filter(([k]) => (!group || k === group) && (!onlyOwn || all.some((e) => e.custom && e.group === k)));
   return (
     <div className="page practice expr">
       <header className="page-head">
@@ -432,9 +527,24 @@ function ExprSheet({ group, onExit }: { group: ExprGroup | null; onExit: () => v
         <p className="eyebrow">表达 · 速查表</p>
         <h1 className="display">{group ? groupName(group) : "全部表达"}</h1>
         <p className="lede">写作和口语时对照着用。</p>
+        <div className="expr-own-actions" role="group" aria-label="我的表达">
+          <button className="btn btn-ghost btn-sm" onClick={tools.add}>
+            <Plus size={15} /> 添加表达
+          </button>
+          <button className="btn btn-ghost btn-sm" onClick={tools.capture}>
+            <ScanText size={15} /> 批量导入（拍照 · AI · 文件）
+          </button>
+          {ownCount > 0 && (
+            <button type="button" className={`chip-btn ${onlyOwn ? "is-on" : ""}`} aria-pressed={onlyOwn} onClick={() => setOwnOnly((v) => !v)}>
+              仅看自建 <small>{ownCount}</small>
+            </button>
+          )}
+        </div>
       </header>
+      {tools.sheets}
+      {onlyOwn && !groups.length && <p className="muted">这一类里还没有自建的表达。</p>}
       {groups.map(([g, name, desc]) => {
-        const cards = EXPRESSIONS.filter((e) => e.group === g);
+        const cards = all.filter((e) => e.group === g && (!onlyOwn || e.custom));
         const fns = [...new Set(cards.map((e) => e.fn))];
         return (
           <section key={g} className="panel expr-sheet">
@@ -451,14 +561,26 @@ function ExprSheet({ group, onExit }: { group: ExprGroup | null; onExit: () => v
                   </tr>
                 </thead>
                 <tbody>
-                  {cards.map((e) => (
-                    <tr key={e.id}>
-                      <td>{e.zh}</td>
-                      <td lang="fr">{e.reg?.familier ?? "—"}</td>
-                      <td lang="fr">{e.reg?.courant ?? "—"}</td>
-                      <td lang="fr">{e.reg?.soutenu ?? "—"}</td>
-                    </tr>
-                  ))}
+                  {cards.map((e) => {
+                    const hasReg = !!(e.reg?.familier || e.reg?.courant || e.reg?.soutenu);
+                    return (
+                      <tr key={e.id}>
+                        <td>
+                          {e.zh}
+                          {e.custom && (
+                            <>
+                              {" "}
+                              <i className="chip chip-mine">自建</i>
+                              <OwnTools e={e} onEdit={tools.edit} onRemove={(x) => void tools.remove(x)} />
+                            </>
+                          )}
+                        </td>
+                        <td lang="fr">{e.reg?.familier ?? "—"}</td>
+                        <td lang="fr">{e.reg?.courant ?? (hasReg ? "—" : e.fr)}</td>
+                        <td lang="fr">{e.reg?.soutenu ?? "—"}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             ) : (
@@ -472,6 +594,13 @@ function ExprSheet({ group, onExit }: { group: ExprGroup | null; onExit: () => v
                         <li key={e.id}>
                           <b lang="fr">{e.fr}</b> <span>{e.zh}</span>
                           {e.note && <small> · {e.note}</small>}
+                          {e.custom && (
+                            <>
+                              {" "}
+                              <i className="chip chip-mine">自建</i>
+                              <OwnTools e={e} onEdit={tools.edit} onRemove={(x) => void tools.remove(x)} />
+                            </>
+                          )}
                           <p lang="fr" className="muted small">
                             {filledEx(e.ex)}
                           </p>
@@ -490,9 +619,9 @@ function ExprSheet({ group, onExit }: { group: ExprGroup | null; onExit: () => v
 
 /** Today's card: due expression reviews, or an invitation to start. */
 export function ExprTeaser({ onOpen }: { onOpen: () => void }) {
-  const expr = useStore((s) => s.progress.expr);
-  const due = dueExpr({ expr }).length;
-  const started = exprCounts({ expr }).started;
+  const progress = useExprProgress();
+  const due = dueExpr(progress).length;
+  const started = exprCounts(progress).started;
   return (
     <section className={`panel expr-teaser ${started && !due ? "is-done" : ""}`} onClick={onOpen} role="button" tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onOpen()} aria-label="表达复习">
       <p className="eyebrow">表达 · 会用</p>
