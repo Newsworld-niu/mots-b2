@@ -1,4 +1,5 @@
 import { sanitizeCustomExpr, sanitizeCustomGrammar, sanitizeGrammarDecks, sanitizeGrammarOverlays } from "../lib/study-items-schema";
+import { countCustomComm, isBuiltinCommScenarioId, sanitizeCommOverlays, sanitizeCustomCommScenarios, sanitizeCustomCommTopics } from "../lib/communication-schema";
 import { hasAnyProgress, type Progress } from "../store/store";
 import { aiPayloadCountsAsProgress } from "./ai-sync";
 import type { BackupSummary } from "./state";
@@ -65,6 +66,15 @@ export function summarizeBackup(json: string): BackupSummary {
     if (grammarDecks) out.grammarDecks = grammarDecks;
     const customExpr = Object.keys(sanitizeCustomExpr(p.customExpr) ?? {}).length;
     if (customExpr) out.customExpr = customExpr;
+    // as sanitizeProgress keeps them: a custom topic whose custom scenario is missing is not counted
+    const customCommScenarios = sanitizeCustomCommScenarios(p.customCommScenarios);
+    const customCommTopics = Object.fromEntries(
+      Object.entries(sanitizeCustomCommTopics(p.customCommTopics) ?? {}).filter(
+        ([, t]) => isBuiltinCommScenarioId(t.scenarioId) || !!customCommScenarios?.[t.scenarioId],
+      ),
+    );
+    const customComm = countCustomComm({ customCommScenarios, customCommTopics, commOverlays: sanitizeCommOverlays(p.commOverlays) });
+    if (customComm) out.customComm = customComm;
     return out;
   } catch {
     return empty;

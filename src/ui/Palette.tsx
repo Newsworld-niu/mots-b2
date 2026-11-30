@@ -1,4 +1,4 @@
-import { BookA, BookOpen, Compass, CornerDownLeft, Layers, Search, X } from "lucide-react";
+import { BookA, BookOpen, Compass, CornerDownLeft, Layers, MessagesSquare, Search, X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { loadEffectiveGrammar } from "../atlas/grammar";
 import { stripGrammarMarks } from "../lib/grammar-marks";
@@ -6,6 +6,7 @@ import type { WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { foldAccents } from "../lib/accent";
 import type { GrammarData, GrammarPoint } from "../lib/grammar";
+import type { CommPaletteHit } from "../lib/communication-catalog";
 import { isCjkQuery, suggest, zhLookup } from "../lib/lexdb/search";
 import type { CuratedYoutubeVideo, LoungeBookMeta, LoungeMicroRead, OpenSampleVideo } from "../lib/lounge-types";
 import { go, openWord, useLocation } from "../lib/router";
@@ -16,12 +17,14 @@ import { Illustration } from "./Illustration";
 type PaletteHit =
   | { group: "atlas"; key: string; w: WordRef }
   | { group: "grammar"; key: string; p: GrammarPoint }
+  | { group: "communication"; key: string; hit: CommPaletteHit }
   | { group: "lounge"; key: string; shelf: "books" | "reads" | "videos"; itemId: string; title: string; sub: string }
   | { group: "lexdb"; key: string; id: string; word: string; zh: string };
 
 const GROUP_LABEL: Record<PaletteHit["group"], string> = {
   atlas: "备考核心词库",
   grammar: "B1 / B2 语法点",
+  communication: "交际 · 情景与常用表达",
   lounge: "漫游 · 书影音馆",
   lexdb: "法汉大词典 (LexDB)",
 };
@@ -78,6 +81,27 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
       live = false;
     };
   }, [open, customGrammar, grammarOverlays]);
+
+  // 交际: the catalogue module (built-in content) is loaded only once the palette is open, then follows the learner's own data
+  const [commCustomScenarios, commCustomTopics, commOverlays] = useStoreShallow(
+    (s) => [s.progress.customCommScenarios, s.progress.customCommTopics, s.progress.commOverlays] as const,
+  );
+  const [commSearch, setCommSearch] = useState<((query: string) => CommPaletteHit[]) | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void import("../lib/communication-catalog")
+      .then((m) => {
+        if (!live) return;
+        const cat = m.buildCommCatalog({ customCommScenarios: commCustomScenarios, customCommTopics: commCustomTopics, commOverlays });
+        setCommSearch(() => (query: string) => m.searchCommPalette(cat, query, 6));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [open, commCustomScenarios, commCustomTopics, commOverlays]);
+  const commResults = useMemo(() => (commSearch && q.trim() ? commSearch(q) : []), [commSearch, q]);
 
   const atlasResults = useMemo(() => searchAtlas(atlas, q, 12), [atlas, q]);
 
@@ -211,10 +235,11 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     () => [
       ...atlasResults.map((w) => ({ group: "atlas" as const, key: `a:${w.id}`, w })),
       ...grammarResults.map((p) => ({ group: "grammar" as const, key: `g:${p.id}`, p })),
+      ...commResults.map((hit) => ({ group: "communication" as const, key: `c:${hit.key}`, hit })),
       ...loungeResults,
       ...lexHits.map((l) => ({ group: "lexdb" as const, key: `l:${l.id}`, ...l })),
     ],
-    [atlasResults, grammarResults, loungeResults, lexHits],
+    [atlasResults, grammarResults, commResults, loungeResults, lexHits],
   );
 
   useEffect(() => {
@@ -228,13 +253,14 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
     onClose();
     if (item.group === "atlas") openWord(item.w.id);
     else if (item.group === "grammar") go({ page: "grammar", p: item.p.id });
+    else if (item.group === "communication") go({ page: "communication", s: item.hit.scenarioId, t: item.hit.topicId });
     else if (item.group === "lounge") go({ page: "lounge", shelf: item.shelf, item: item.itemId });
     else go({ page: "dict", w: item.id });
   };
 
   return (
     <div className="palette-root" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="全站搜索：单词、语法与词典">
+      <div className="palette" role="dialog" aria-modal="true" aria-label="全站搜索：单词、语法、交际表达与词典">
         <label className="palette-input">
           <Search size={20} />
           <input
@@ -243,7 +269,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
             aria-expanded={true}
             aria-autocomplete="list"
             value={q}
-            placeholder="搜单词、语法点或大词典（法语 / 中文，如 subjonctif / 环境）"
+            placeholder="搜单词、语法点、交际表达或大词典（法语 / 中文，如 subjonctif / 环境）"
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Escape") onClose();
@@ -302,6 +328,16 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
                         {item.p.level} · <span lang="fr">{item.p.fr}</span>
                       </span>
                     </>
+                  ) : item.group === "communication" ? (
+                    <>
+                      <span className="palette-icon">
+                        <MessagesSquare size={16} />
+                      </span>
+                      <span className="palette-word" lang={item.hit.kind === "phrase" ? "fr" : undefined}>
+                        {item.hit.title}
+                      </span>
+                      <span className="palette-zh">{item.hit.sub}</span>
+                    </>
                   ) : item.group === "lounge" ? (
                     <>
                       <span className="palette-icon">
@@ -335,7 +371,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
           )}
           {!q && (
             <li className="palette-hint" role="presentation">
-              <BookOpen size={14} /> {atlas.count.toLocaleString()} 个词库词条 + B2 语法点 + LexDB 法汉大词典 · 支持忽略重音与中文反查 · <kbd>↑</kbd>
+              <BookOpen size={14} /> {atlas.count.toLocaleString()} 个词库词条 + B2 语法点 + 交际表达 + LexDB 法汉大词典 · 支持忽略重音与中文反查 · <kbd>↑</kbd>
               <kbd>↓</kbd> 选择 <kbd>↵</kbd> 打开
             </li>
           )}

@@ -16,6 +16,8 @@ export interface BackupSummary {
   grammarDecks?: number;
   /** Custom expressions (left out when 0). */
   customExpr?: number;
+  /** 交际: custom scenarios + custom topics + built-in topics with the learner's phrases or note (left out when 0). */
+  customComm?: number;
 }
 
 export interface SyncConflict {

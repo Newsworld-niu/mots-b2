@@ -101,8 +101,17 @@ check("progress stored under word-atlas:v2:francais-b2-lexicon", stored?.dataset
 
 // 5) Practice: typing a French sentence is scored with accents respected
 await page.goto(BASE + "#/practice");
-await settle(page, 700);
-check("practice page renders its own heading", (await page.getByText("听、读、写、说，分科击破。").count()) === 1);
+{
+  // the page is lazy-loaded: wait for its heading instead of a fixed pause (a cold start can take longer)
+  const heading = page.getByText("听、读、写、说，分科击破。", { exact: true });
+  let detail = "";
+  const visible = await heading
+    .first()
+    .waitFor({ state: "visible", timeout: 10000 })
+    .then(() => true)
+    .catch((e) => ((detail = String(e?.message ?? e).split("\n")[0]), false));
+  check("practice page renders its own heading", visible && (await heading.count()) === 1, detail || `count=${await heading.count()}`);
+}
 await page.screenshot({ path: "output/e2e/practice.png" });
 
 // 6) Migration: a prototype payload (mots-b2:v1) is carried over on first load
@@ -772,6 +781,60 @@ check(
 
 check("AI studios never reached a real AI service", aiCalls.length > 0 && aiCalls.every((c) => MOCK[c.name]), aiCalls.map((c) => c.name).join(","));
 await ctx3.close();
+
+// 16) 交际: the sixth pillar — scenarios, search, an own phrase found under 我添加的, a phrase put in the deck 交际表达
+const ctxComm = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "zh-CN" });
+await ctxComm.addInitScript((s) => {
+  if (!sessionStorage.getItem("seeded")) {
+    localStorage.setItem("word-atlas:settings", s);
+    sessionStorage.setItem("seeded", "1");
+  }
+}, SETTINGS);
+const pc = await ctxComm.newPage();
+pc.on("pageerror", (e) => errors.push(`communication: ${e.message}`));
+await pc.goto(BASE + "#/", { waitUntil: "networkidle" });
+await pc.locator(".sidebar a", { hasText: "交际" }).first().click();
+await pc.waitForSelector(".comm-home", { timeout: 10000 }).catch(() => {});
+const commLede = await pc.locator(".comm-head .lede").innerText().catch(() => "");
+check("交际: the 交际 pillar opens the overview with 14 scenarios, 42 topics and all 336 phrases", /14 个生活情景 · 42 个交际主题 · 336 条/.test(commLede) && /#\/communication$/.test(pc.url()), commLede.slice(0, 60));
+const commCardCounts = await pc.locator(".comm-group.is-open .comm-topic-card .comm-topic-foot").allInnerTexts();
+check("交际: every built-in topic card holds exactly 8 phrases", commCardCounts.length === 3 && commCardCounts.every((t) => /共 8 条表达/.test(t)), JSON.stringify(commCardCounts));
+await pc.locator(".comm-scenario-bar a", { hasText: "餐厅点餐" }).click();
+await pc.waitForURL(/#\/communication\?s=restaurant/);
+await settle(pc, 300);
+check("交际: a scenario chip shows its banner and its three topics", (await pc.locator(".comm-banner").count()) === 1 && (await pc.locator(".comm-scenario .comm-topic-card").count()) === 3);
+await pc.goto(BASE + "#/communication", { waitUntil: "networkidle" });
+await pc.getByLabel("搜索交际内容").fill("deja quelque");
+await settle(pc, 300);
+check("交际: searching without accents finds « déjà » in the quick-look list", /j'ai déjà quelque chose de prévu/.test(await pc.locator(".comm-hits").innerText().catch(() => "")));
+await pc.getByLabel("搜索交际内容").fill("");
+await pc.getByRole("button", { name: /添加表达/ }).first().click();
+await pc.waitForSelector(".comm-form", { timeout: 10000 });
+await pc.getByLabel("情景", { exact: true }).selectOption("restaurant");
+await pc.getByLabel("主题", { exact: true }).selectOption("commander-repas");
+await pc.getByLabel("法语表达").fill("Vous avez des plats sans gluten ?");
+await pc.getByLabel("中文意思").fill("有无麸质的菜吗？");
+await pc.locator(".comm-form").getByRole("button", { name: "添加", exact: true }).click();
+await settle(pc, 500);
+await pc.getByRole("button", { name: /我添加的/ }).click();
+await settle(pc, 300);
+const mineHits = await pc.locator(".comm-hits").innerText().catch(() => "");
+check("交际: an own phrase is added to a built-in topic and listed under 我添加的", /sans gluten/.test(mineHits) && (await pc.locator(".comm-catalog .comm-topic-card").count()) === 1, mineHits.slice(0, 80));
+await pc.goto(BASE + "#/communication?t=saluer-aborder", { waitUntil: "networkidle" });
+await pc.getByRole("button", { name: "把「Bonjour, Madame.」加入卡组" }).click();
+await settle(pc, 1600);
+const pComm = await progressOf(pc);
+const commDeck = pComm?.decks?.find((d) => d.id === "d-commexpr");
+check(
+  "交际: 加入卡组 makes the deck 交际表达 and links the phrase, saved in localStorage",
+  commDeck?.name === "交际表达" && commDeck.words.length === 1 && pComm?.commCardLinks?.["saluer-aborder-1"] === commDeck.words[0] && pComm?.commOverlays?.["commander-repas"]?.phrases?.length === 1,
+  JSON.stringify({ deck: commDeck, links: pComm?.commCardLinks }),
+);
+await pc.reload({ waitUntil: "networkidle" });
+await settle(pc, 400);
+check("交际: after a reload the phrase still shows 已加入卡组", (await pc.getByRole("button", { name: "「Bonjour, Madame.」已加入卡组" }).count()) === 1);
+await pc.screenshot({ path: "output/e2e/communication-topic.png", fullPage: true });
+await ctxComm.close();
 
 check("no uncaught page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 writeFileSync("output/e2e/results.json", JSON.stringify(checks, null, 2));

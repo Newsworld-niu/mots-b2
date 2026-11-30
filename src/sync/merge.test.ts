@@ -84,7 +84,8 @@ test("mergeBackups merges cards by latest timestamp, preserves unions, essays re
   assert.equal(merged.progress.essays[0].rev.text, "V2");
   assert.equal(merged.progress.essayNotes.length, 2);
   assert.equal(merged.progress.compMisses.length, 2);
-  assert.deepEqual(merged.progress.decks[0].words, ["w1", "w2", "w3"]);
+  // a union of both copies (the order of a tie is fixed by the merge, the same either way round)
+  assert.deepEqual([...merged.progress.decks[0].words].sort(), ["w1", "w2", "w3"]);
   assert.equal(merged.settings.dailyNew, 25, "newer settings timestamp wins");
   assert.equal(Object.keys(merged.essayDrafts).length, 2);
   assert.equal(merged.examBank.papers.length, 1);

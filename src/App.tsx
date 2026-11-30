@@ -37,6 +37,7 @@ const Practice = lazy(() => import("./pages/Practice").then((m) => ({ default: m
 const Read = lazy(() => import("./pages/Read").then((m) => ({ default: m.Read })));
 const Conj = lazy(() => import("./pages/Conj").then((m) => ({ default: m.Conj })));
 const Grammar = lazy(() => import("./pages/Grammar").then((m) => ({ default: m.Grammar })));
+const Communication = lazy(() => import("./pages/Communication").then((m) => ({ default: m.Communication })));
 const Compare = lazy(() => import("./pages/Compare").then((m) => ({ default: m.Compare })));
 const Decks = lazy(() => import("./pages/Decks").then((m) => ({ default: m.Decks })));
 const Dict = lazy(() => import("./pages/Dict").then((m) => ({ default: m.Dict })));
@@ -267,6 +268,7 @@ function Shell() {
           {route.page === "conj" && <Conj />}
           {route.page === "grammar" && <Grammar pointId={route.p} sheet={!!route.sheet} sprint={route.sprint} deckId={route.d} />}
           {route.page === "compare" && <Compare focusId={route.g} />}
+          {route.page === "communication" && <Communication scenarioId={route.s} topicId={route.t} query={route.q} />}
           {route.page === "me" && <Me />}
           {route.page === "about" && <About />}
           {route.page === "decks" && <Decks deckId={route.d} />}

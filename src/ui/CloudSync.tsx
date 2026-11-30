@@ -77,6 +77,7 @@ function LocalSafetyCopyButton() {
           {summary.customGrammar ? ` · ${summary.customGrammar} 个自定义语法` : ""}
           {summary.grammarDecks ? ` · ${summary.grammarDecks} 个语法集` : ""}
           {summary.customExpr ? ` · ${summary.customExpr} 条自建表达` : ""}
+          {summary.customComm ? ` · ${summary.customComm} 项自建交际` : ""}
           {labelTime ? ` · ${labelTime}` : ""}
         </small>
       </div>

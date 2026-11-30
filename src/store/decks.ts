@@ -8,8 +8,9 @@ import { cleanWikiSources } from "../lib/wiktionary";
  */
 import type { Atlas, Entry, WordRef } from "../atlas/types";
 import { foldAccents } from "../lib/accent";
+import { cleanupCommOrphans, dropWordsFromSession } from "./custom-merge";
 import { setImage } from "./images";
-import { clearTombstone, CORE_DECK, FAVORITES_DECK, markTombstone, MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, store, type CardExtras, type CustomWord, type Deck, type OwnSense, type Progress, type Settings, type Step, type UserExample, type WordEdit } from "./store";
+import { clearTombstone, CORE_DECK, FAVORITES_DECK, markTombstone, MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, store, type CardExtras, type CustomWord, type Deck, type OwnSense, type Progress, type Settings, type UserExample, type WordEdit } from "./store";
 
 export const CORE_NAME = "初始词本";
 
@@ -189,7 +190,14 @@ export function deleteDeck(id: string, dropOrphans = false) {
   if (!deck) return;
   const others = new Set(decksOf(p0).filter((d) => d.id !== id).flatMap((d) => d.words));
   const orphans = dropOrphans ? deck.words.filter((w) => isCustomId(w) && !others.has(w)) : [];
-  store.progress((p) => markTombstone(withDecks(p, decksOf(p).filter((d) => d.id !== id)), `deck:${id}`));
+  store.progress((p) => {
+    const key = `deck:${id}`;
+    const cur = decksOf(p).find((d) => d.id === id) ?? deck;
+    // strictly after the deleted generation was made (a deck made again after a tombstone from a clock ahead of this
+    // one has `created` past this clock), and never before an earlier deletion
+    const at = Math.max(Date.now(), cur.created + 1, p.tombstones?.[key] ?? 0);
+    return markTombstone(withDecks(p, decksOf(p).filter((d) => d.id !== id)), key, at);
+  });
   store.settings({ studyDecks: dropStudyDeck(store.get().settings.studyDecks, id) });
   orphans.forEach((w) => deleteCustomWord(w));
 }
@@ -391,29 +399,26 @@ export function updateCustomWord(id: string, input: Omit<CustomWord, "created">)
   });
 }
 
-/** Delete a word the learner created, with its record, everywhere (decks, mistakes, bookmarks, the open session). */
+/** Delete a word the learner created, with its record, everywhere (decks, mistakes, bookmarks, the open session, phrase links). */
 export function deleteCustomWord(id: string) {
   void setImage(id, null);
   store.progress((p) => {
     const { [id]: _, ...cards } = p.cards;
     void _;
-    let session = p.session;
-    if (session && session.steps.some((s) => s.id === id || (s.kind === "pairing" && s.ids.includes(id)))) {
-      const keep = (s: Step) => s.id !== id && !(s.kind === "pairing" && s.ids.includes(id));
-      const before = session.steps.slice(0, session.index).filter((s) => !keep(s)).length;
-      const steps = session.steps.filter(keep);
-      session = { ...session, steps, index: Math.max(0, session.index - before), newIds: session.newIds.filter((x) => x !== id), reviewIds: session.reviewIds.filter((x) => x !== id) };
-      if (session.pending && p.session!.steps[p.session!.index]?.id === id) session = { ...session, pending: undefined };
-    }
-    return markTombstone({
+    const key = `custom:${id}`;
+    // strictly after the card was made, and never before an earlier deletion of it
+    const at = Math.max(Date.now(), (p.custom?.[id]?.created ?? 0) + 1, p.tombstones?.[key] ?? 0);
+    const next = markTombstone({
       ...p,
       cards,
       custom: without(p.custom, id),
       decks: p.decks?.map((d) => (d.words.includes(id) ? { ...d, words: d.words.filter((x) => x !== id), sense: without(d.sense, id), note: without(d.note, id) } : d)),
       bookmarks: p.bookmarks.filter((x) => x !== id),
       mistakes: p.mistakes.filter((x) => x !== id),
-      session,
-    }, `custom:${id}`);
+      ...(p.dictFavs?.includes(id) ? { dictFavs: p.dictFavs.filter((x) => x !== id) } : {}),
+      session: dropWordsFromSession(p.session, (x) => x === id),
+    }, key, at);
+    return cleanupCommOrphans(next);
   });
 }
 

@@ -181,3 +181,16 @@ test("practice links carry an optional word pool and autostart, and stay bare wi
   assert.equal(resolvePathnameToHash("/practice", "?src=mistakes&autostart=1"), "#/practice?src=mistakes&autostart=1");
   assert.equal(resolvePathnameToHash("/practice", "?src=nope"), "#/practice");
 });
+
+test("communication route round-trips scenario, topic and search, and reads /communication/<topic>", () => {
+  assert.equal(href({ page: "communication" }), "#/communication");
+  assert.deepEqual(parseHash("#/communication").route, { page: "communication" });
+  assert.equal(href({ page: "communication", s: "restaurant" }), "#/communication?s=restaurant");
+  const topicUrl = href({ page: "communication", s: "restaurant", t: "commander-repas" });
+  assert.equal(topicUrl, "#/communication?s=restaurant&t=commander-repas");
+  assert.deepEqual(parseHash(topicUrl).route, { page: "communication", s: "restaurant", t: "commander-repas" });
+  assert.deepEqual(parseHash("#/communication/commander-repas").route, { page: "communication", t: "commander-repas" });
+  // a stale scenario is kept as written: the page looks the topic's real scenario up
+  assert.deepEqual(parseHash("#/communication?s=hotel&t=commander-repas").route, { page: "communication", s: "hotel", t: "commander-repas" });
+  assert.deepEqual(parseHash("#/communication?q=addition").route, { page: "communication", q: "addition" });
+});

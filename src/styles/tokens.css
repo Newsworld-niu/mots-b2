@@ -20,11 +20,13 @@
   --terra-soft: #fbe5de;
   --ochre: #c98a1f;
   --ochre-soft: #f8ebcf;
+  --ochre-ink: #7d5208;
   --sage: #5e8a58;
   --sage-ink: #44683f;
   --sage-soft: #e1ecdc;
   --sky: #4f7fa6;
   --sky-soft: #e0eaf3;
+  --sky-ink: #2b577a;
   --plum: #9a6283;
   --plum-soft: #f3e4ec;
   --glow: rgba(255, 196, 120, 0.16);
@@ -66,11 +68,13 @@
     --terra-soft: rgba(236, 123, 92, 0.15);
     --ochre: #e8b65a;
     --ochre-soft: rgba(232, 182, 90, 0.14);
+    --ochre-ink: #f0c46c;
     --sage: #97b88e;
     --sage-ink: #b5d1ac;
     --sage-soft: rgba(151, 184, 142, 0.14);
     --sky: #8fb2cc;
     --sky-soft: rgba(143, 178, 204, 0.14);
+    --sky-ink: #a6c6df;
     /* AA on --card / --paper (≈ 8:1) */
     --plum: #d6a3c3;
     --plum-soft: rgba(214, 163, 195, 0.15);
@@ -99,11 +103,13 @@
   --terra-soft: rgba(236, 123, 92, 0.15);
   --ochre: #e8b65a;
   --ochre-soft: rgba(232, 182, 90, 0.14);
+  --ochre-ink: #f0c46c;
   --sage: #97b88e;
   --sage-ink: #b5d1ac;
   --sage-soft: rgba(151, 184, 142, 0.14);
   --sky: #8fb2cc;
   --sky-soft: rgba(143, 178, 204, 0.14);
+  --sky-ink: #a6c6df;
   --plum: #d6a3c3;
   --plum-soft: rgba(214, 163, 195, 0.15);
   --glow: rgba(232, 182, 90, 0.07);

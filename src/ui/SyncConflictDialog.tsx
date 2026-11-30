@@ -61,6 +61,12 @@ function SummaryColumn({ title, badge, summary }: { title: string; badge: string
             <dd>{summary.customExpr.toLocaleString()} 条</dd>
           </div>
         )}
+        {!!summary.customComm && (
+          <div>
+            <dt>自建交际</dt>
+            <dd>{summary.customComm.toLocaleString()} 项</dd>
+          </div>
+        )}
       </dl>
     </div>
   );

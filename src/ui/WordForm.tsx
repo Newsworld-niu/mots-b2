@@ -33,7 +33,20 @@ export const POS_CHOICES: [string, string][] = [
 ];
 
 type Props =
-  | { mode: "create"; deckId?: string; initial?: string; /** Content picked from a lookup: the form starts with it (自动填写·待核对). */ seed?: Seed; onDone: (id: string | null) => void }
+  | {
+      mode: "create";
+      deckId?: string;
+      initial?: string;
+      /** Content picked from a lookup: the form starts with it (自动填写·待核对). */
+      seed?: Seed;
+      /** Whether the seed counts as filled in automatically (自动填写·待核对; default true). False: content the learner's own data gave. */
+      seedAuto?: boolean;
+      /** Without `deckId`: an existing card of that spelling is picked instead of a new one (the caller puts it where it belongs). */
+      onPickExisting?: (id: string) => void;
+      /** The caller tells the learner what happened after saving (no "已添加" from the form). */
+      suppressCreateToast?: boolean;
+      onDone: (id: string | null) => void;
+    }
   | { mode: "custom"; id: string; onDone: (id: string | null) => void }
   | { mode: "atlas"; id: string; original: { zh: string }; onDone: (id: string | null) => void };
 
@@ -182,7 +195,7 @@ export function WordForm(props: Props) {
   const [syn, setSyn] = useState<string[]>(() => custom?.syn ?? seed?.syn ?? []);
   const [ant, setAnt] = useState<string[]>(() => custom?.ant ?? seed?.ant ?? []);
   // filled from the offline dictionary in this form: saved as 自动填写·待核对
-  const [auto, setAuto] = useState(!!seed);
+  const [auto, setAuto] = useState(!!seed && (props.mode !== "create" || props.seedAuto !== false));
   const stored = useImages()[props.mode === "create" ? "" : props.id];
   const [image, setImageState] = useState<string | null | undefined>(undefined); // undefined = unchanged
   const picture = image === undefined ? stored ?? null : image;
@@ -290,8 +303,19 @@ export function WordForm(props: Props) {
     }
     const id = createCustomWord({ w, pos, zh, ipa, ex, note, auto, noImg, col: fromPairs(col), senses: more, fam: savedFamily, syn, ant, wikiSources }, props.deckId);
     savePicture(id);
-    toast(props.deckId ? "已加入卡组" : "已添加", "ok");
+    if (!(props.mode === "create" && props.suppressCreateToast)) toast(props.deckId ? "已加入卡组" : "已添加", "ok");
     props.onDone(id);
+  };
+
+  /** An existing card is picked instead of a new one: into the form's deck, or handed to the caller. */
+  const canPick = props.mode === "create" && (!!props.deckId || !!props.onPickExisting);
+  const pickExisting = (id: string, label = "已加入卡组") => {
+    if (props.mode !== "create") return;
+    if (props.deckId) {
+      addToDeck(props.deckId, id);
+      toast(label, "ok");
+      props.onDone(id);
+    } else props.onPickExisting?.(id);
   };
 
   if (props.mode === "custom" && !custom) return <p className="wf-empty">这个词已经删除了。</p>;
@@ -321,17 +345,8 @@ export function WordForm(props: Props) {
                       </button>
                       <span>{s.zh}</span>
                       {s.custom && <i className="chip chip-mine">自建</i>}
-                      {props.mode === "create" && props.deckId && (
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          disabled={inDeck}
-                          onClick={() => {
-                            addToDeck(props.deckId!, s.id);
-                            toast("已加入卡组", "ok");
-                            props.onDone(s.id);
-                          }}
-                        >
+                      {canPick && (
+                        <button type="button" className="btn btn-ghost btn-sm" disabled={inDeck} onClick={() => pickExisting(s.id)}>
                           {inDeck ? "已在卡组里" : "加入这个"}
                         </button>
                       )}
@@ -341,7 +356,7 @@ export function WordForm(props: Props) {
               </ul>
             </div>
           )}
-          {hits && <DictPanel hits={hits} word={w} onFill={fill} onGloss={addGloss} deckId={props.mode === "create" ? props.deckId : undefined} deckWords={deckWords} onLinked={props.onDone} />}
+          {hits && <DictPanel hits={hits} word={w} onFill={fill} onGloss={addGloss} onPick={canPick ? pickExisting : undefined} deckWords={deckWords} />}
           <DictionaryLinks word={w} />
           <div className="wf-ai">
             {ready.text(ai) ? (
@@ -563,17 +578,16 @@ function DictPanel({
   word,
   onFill,
   onGloss,
-  deckId,
+  onPick,
   deckWords,
-  onLinked,
 }: {
   hits: DictHit[];
   word: string;
   onFill: (h: DictHit) => void;
   onGloss: (g: string) => void;
-  deckId?: string;
+  /** Use an existing card instead (into the form's deck, or handed to the caller); absent: no such button. */
+  onPick?: (id: string, label?: string) => void;
   deckWords?: string[];
-  onLinked: (id: string | null) => void;
 }) {
   const atlas = useAtlas();
   if (!hits.length)
@@ -599,16 +613,12 @@ function DictPanel({
                 {h.ipa && <span className="ipa">/{h.ipa}/</span>}
                 {h.form && <small>「{h.form}」是它的变化形式</small>}
                 <span className="wf-spacer" />
-                {inAtlas && deckId ? (
+                {inAtlas && onPick ? (
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
                     disabled={deckWords?.includes(inAtlas.id)}
-                    onClick={() => {
-                      addToDeck(deckId, inAtlas.id);
-                      toast(`已把词库里的 ${inAtlas.word} 加入卡组`, "ok");
-                      onLinked(inAtlas.id);
-                    }}
+                    onClick={() => onPick(inAtlas.id, `已把词库里的 ${inAtlas.word} 加入卡组`)}
                   >
                     {deckWords?.includes(inAtlas.id) ? "原形已在卡组" : "加入词库里的原形"}
                   </button>
