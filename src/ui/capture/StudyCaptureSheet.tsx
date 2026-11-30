@@ -7,7 +7,7 @@
  * default; the learner can make an independent point instead, or (in a grammar set) only put the built-in point in
  * the set. Every candidate can be edited in place before it is added. Loaded on demand only.
  */
-import { ArrowLeft, Camera, Check, FileUp, ImagePlus, Pencil, RotateCcw, ScanText, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowLeft, Camera, Check, ChevronDown, ChevronRight, FileUp, ImagePlus, Pencil, RotateCcw, ScanText, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { aiJson, Attachment } from "../../ai/clients";
 import { ready, useAiConfig } from "../../ai/config";
@@ -82,6 +82,24 @@ interface Recovery {
 }
 
 const errText = (e: unknown) => (e as Error)?.message || "出错了";
+
+/** Highlight `[target]` spans in an expression example while preserving exact textContent. */
+function renderBracketedEx(ex: string) {
+  const parts = ex.split(/(\[[^[\]]+\])/g);
+  if (parts.length === 1) return ex;
+  return parts.map((part, i) =>
+    part.startsWith("[") && part.endsWith("]") && part.length > 2 ? (
+      <mark key={i} className="capture-cloze">
+        <span className="capture-brk">[</span>
+        {part.slice(1, -1)}
+        <span className="capture-brk">]</span>
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
 const exprInputOf = (d: ExprDraft): CustomExprInput => {
   const r = d.expr ?? { ...d.raw, group: d.raw?.group as CustomExprInput["group"] };
   const group = (EXPR_GROUPS.some(([k]) => k === r.group) ? r.group : "arg") as ExprGroup;
@@ -572,67 +590,120 @@ export function StudyCaptureSheet({
   }
 
   return (
-    <div className="extract capture">
+    <div className="extract capture capture-review">
       {recoveryBanner}
-      <button
-        className="link deck-back"
-        onClick={() => {
-          setGrammar(null);
-          setExpr(null);
-          setPages([]);
-          setRecovery(null);
-        }}
-      >
-        <ArrowLeft size={16} /> 返回修改
-      </button>
+      <div className="capture-topbar">
+        <button
+          className="link deck-back capture-back"
+          onClick={() => {
+            setGrammar(null);
+            setExpr(null);
+            setPages([]);
+            setRecovery(null);
+          }}
+        >
+          <ArrowLeft size={15} /> 返回修改
+        </button>
+      </div>
       {pages.length > 0 && (
-        <details className="extract-read">
-          <summary>识别出的讲义原文（{pages.length} 页）</summary>
-          {pages.map((p) => (
-            <div key={p.id} className="capture-page">
-              <b>{p.name}</b>
-              <pre>{p.text || "（这一页没有读出文字）"}</pre>
-            </div>
-          ))}
+        <details className="extract-read capture-read">
+          <summary>
+            <ScanText size={15} className="capture-read-icon" aria-hidden="true" />
+            <span className="capture-read-label">识别出的讲义原文（{pages.length} 页）</span>
+            <ChevronRight size={15} className="capture-read-chevron" aria-hidden="true" />
+          </summary>
+          <div className="capture-pages">
+            {pages.map((p) => (
+              <div key={p.id} className="capture-page">
+                <b>{p.name}</b>
+                <pre>{p.text || "（这一页没有读出文字）"}</pre>
+              </div>
+            ))}
+          </div>
         </details>
       )}
       {grammar && (
         <section className="extract-group capture-group" aria-label="语法点候选">
-          <h3 className="eyebrow">语法点 · {grammar.length}</h3>
-          {grammar.length === 0 && <p className="deck-empty">没有找到语法点。</p>}
-          <ul>
-            {grammar.map((g) => (
-              <li key={g.key} className={`extract-item capture-item ${g.picked ? "is-on" : ""}`}>
-                <button className={`extract-check ${g.picked ? "is-on" : ""}`} onClick={() => setG(g.key, { picked: !g.picked })} aria-pressed={g.picked} aria-label={`${g.picked ? "不加" : "加入"} ${g.point.title}`}>
-                  {g.picked && <Check size={14} />}
-                </button>
-                <div className="extract-body">
-                  <p className="extract-head">
-                    <b>{g.point.title}</b>
-                    {g.point.fr && <small lang="fr">{g.point.fr}</small>}
-                    <i className="chip">{g.point.level}</i>
-                    <i className="chip">{g.point.drills.length} 题</i>
-                    {g.drillErrors > 0 && <i className="chip chip-warn">{g.drillErrors} 题格式不对已略过</i>}
-                    <button className="icon-btn extract-edit" onClick={() => setG(g.key, { open: !g.open })} aria-label={`编辑 ${g.point.title}`} aria-expanded={g.open}>
-                      <Pencil size={14} />
-                    </button>
-                  </p>
-                  {g.builtin ? (
-                    <div className="capture-action">
-                      <span className="chip chip-mine">内置已有：{titleOf(g.builtin)}</span>
-                      <select value={g.action} onChange={(e) => setG(g.key, { action: e.target.value as GrammarAction })} aria-label={`${g.point.title} 怎么加入`}>
-                        <option value="overlay">追加到内置点「{titleOf(g.builtin)}」（共用复习进度）</option>
-                        <option value="custom">另建独立语法点</option>
-                        {deckId && <option value="link">仅关联内置点入语法集</option>}
-                      </select>
+          <header className="capture-group-head">
+            <h3 className="eyebrow">
+              <span>语法点</span>
+              <span className="capture-group-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="capture-group-count">{grammar.length}</span>
+            </h3>
+          </header>
+          {grammar.length === 0 && <p className="deck-empty capture-empty">没有找到语法点。</p>}
+          {grammar.length > 0 && (
+            <ul>
+              {grammar.map((g) => (
+                <li key={g.key} className={`extract-item capture-item ${g.picked ? "is-on" : ""} ${g.open ? "is-open" : ""}`}>
+                  <button
+                    className={`extract-check ${g.picked ? "is-on" : ""}`}
+                    onClick={() => setG(g.key, { picked: !g.picked })}
+                    aria-pressed={g.picked}
+                    aria-label={`${g.picked ? "不加" : "加入"} ${g.point.title}`}
+                  >
+                    {g.picked && <Check size={13} strokeWidth={2.6} />}
+                  </button>
+                  <div className="extract-body">
+                    <div className="capture-item-top">
+                      <div className="extract-head capture-gram-head">
+                        <b>{g.point.title}</b>
+                        {g.point.fr && (
+                          <small className="capture-fr-sub" lang="fr">
+                            {g.point.fr}
+                          </small>
+                        )}
+                        <span className="capture-badges">
+                          <i className={`chip chip-level lv-${g.point.level}`}>{g.point.level}</i>
+                          <i className="chip capture-meta-chip">{g.point.drills.length} 题</i>
+                          {g.drillErrors > 0 && <i className="chip chip-warn">{g.drillErrors} 题格式不对已略过</i>}
+                        </span>
+                      </div>
+                      <button
+                        className={`icon-btn extract-edit ${g.open ? "is-on" : ""}`}
+                        onClick={() => setG(g.key, { open: !g.open })}
+                        aria-label={`编辑 ${g.point.title}`}
+                        aria-expanded={g.open}
+                        title={g.open ? "收起编辑" : "编辑"}
+                      >
+                        <Pencil size={14} />
+                      </button>
                     </div>
-                  ) : (
-                    <p className="extract-meta">新建为自建语法点{deck ? `，放进「${deck.name}」` : ""}</p>
-                  )}
-                  {!g.open && g.point.intro && <p className="extract-meta capture-intro">{g.point.intro.slice(0, 140)}{g.point.intro.length > 140 ? "…" : ""}</p>}
+                    {g.builtin ? (
+                      <div className="capture-action">
+                        <div className="capture-builtin-info">
+                          <span className="chip chip-mine">内置已有</span>
+                          <span className="capture-builtin-title">{titleOf(g.builtin)}</span>
+                        </div>
+                        <div className="capture-select-wrap">
+                          <span className="capture-select-display" aria-hidden="true">
+                            <span className="capture-select-label">
+                              {g.action === "overlay" ? "追加为课堂补充（共用复习进度）" : g.action === "link" ? "仅关联内置点入语法集" : "另建独立语法点"}
+                            </span>
+                            <ChevronDown size={15} className="capture-select-arrow" />
+                          </span>
+                          <select value={g.action} onChange={(e) => setG(g.key, { action: e.target.value as GrammarAction })} aria-label={`${g.point.title} 怎么加入`}>
+                            <option value="overlay">追加到内置点「{titleOf(g.builtin)}」（共用复习进度）</option>
+                            <option value="custom">另建独立语法点</option>
+                            {deckId && <option value="link">仅关联内置点入语法集</option>}
+                          </select>
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="extract-meta capture-new-hint">新建为自建语法点{deck ? `，放进「${deck.name}」` : ""}</p>
+                    )}
+                    {!g.open && g.point.intro && (
+                      <p className="extract-meta capture-intro">
+                        {g.point.intro.slice(0, 140)}
+                        {g.point.intro.length > 140 ? "…" : ""}
+                      </p>
+                    )}
+                  </div>
                   {g.open && (
                     <div className="capture-edit">
-                      <div className="wf-row">
+                      <div className="wf-row capture-row-3">
                         <label className="wf-field">
                           <span>标题</span>
                           <input value={g.point.title} onChange={(e) => setGP(g.key, { title: e.target.value })} maxLength={80} aria-label="候选标题" />
@@ -673,37 +744,66 @@ export function StudyCaptureSheet({
                       )}
                     </div>
                   )}
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
       {expr && (
         <section className="extract-group capture-group" aria-label="表达候选">
-          <h3 className="eyebrow">表达句型 · {expr.length}</h3>
-          {expr.length === 0 && <p className="deck-empty">没有找到表达。</p>}
-          <ul>
-            {expr.map((x) => {
-              const err = validateCustomExprDraft(x.fields);
-              return (
-                <li key={x.key} className={`extract-item capture-item ${x.picked && !err ? "is-on" : ""}`}>
-                  <button className={`extract-check ${x.picked && !err ? "is-on" : ""}`} onClick={() => setE(x.key, { picked: !x.picked })} aria-pressed={x.picked && !err} aria-label={`${x.picked && !err ? "不加" : "加入"} ${x.fields.fr || "这条表达"}`} disabled={!!err}>
-                    {x.picked && !err && <Check size={14} />}
-                  </button>
-                  <div className="extract-body">
-                    <p className="extract-head">
-                      <i className="chip">{EXPR_GROUPS.find(([k]) => k === x.fields.group)?.[1]}</i>
-                      <b lang="fr">{x.fields.fr || "（缺法语）"}</b>
-                      <span className="extract-zh">{x.fields.zh}</span>
-                      {x.fields.fn && <small>{x.fields.fn}</small>}
-                      {x.dup && <i className="chip chip-warn">已有 · {x.dup}</i>}
-                      <button className="icon-btn extract-edit" onClick={() => setE(x.key, { open: !x.open })} aria-label={`编辑 ${x.fields.fr || "这条表达"}`} aria-expanded={x.open}>
-                        <Pencil size={14} />
-                      </button>
-                    </p>
-                    {!x.open && <p className="extract-ctx" lang="fr">{x.fields.ex}</p>}
-                    {err && <p className="extract-warn">{err}</p>}
+          <header className="capture-group-head">
+            <h3 className="eyebrow">
+              <span>表达句型</span>
+              <span className="capture-group-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="capture-group-count">{expr.length}</span>
+            </h3>
+          </header>
+          {expr.length === 0 && <p className="deck-empty capture-empty">没有找到表达。</p>}
+          {expr.length > 0 && (
+            <ul>
+              {expr.map((x) => {
+                const err = validateCustomExprDraft(x.fields);
+                const checked = x.picked && !err;
+                return (
+                  <li key={x.key} className={`extract-item capture-item ${checked ? "is-on" : ""} ${x.open ? "is-open" : ""}`}>
+                    <button
+                      className={`extract-check ${checked ? "is-on" : ""}`}
+                      onClick={() => setE(x.key, { picked: !x.picked })}
+                      aria-pressed={checked}
+                      aria-label={`${checked ? "不加" : "加入"} ${x.fields.fr || "这条表达"}`}
+                      disabled={!!err}
+                    >
+                      {checked && <Check size={13} strokeWidth={2.6} />}
+                    </button>
+                    <div className="extract-body">
+                      <div className="capture-item-top">
+                        <div className="extract-head capture-expr-head">
+                          <i className="chip capture-cat-chip">{EXPR_GROUPS.find(([k]) => k === x.fields.group)?.[1]}</i>
+                          <b lang="fr">{x.fields.fr || "（缺法语）"}</b>
+                          <span className="extract-zh">{x.fields.zh}</span>
+                          {x.fields.fn && <small className="capture-fn">{x.fields.fn}</small>}
+                          {x.dup && <i className="chip chip-warn">已有 · {x.dup}</i>}
+                        </div>
+                        <button
+                          className={`icon-btn extract-edit ${x.open ? "is-on" : ""}`}
+                          onClick={() => setE(x.key, { open: !x.open })}
+                          aria-label={`编辑 ${x.fields.fr || "这条表达"}`}
+                          aria-expanded={x.open}
+                          title={x.open ? "收起编辑" : "编辑"}
+                        >
+                          <Pencil size={14} />
+                        </button>
+                      </div>
+                      {!x.open && x.fields.ex && (
+                        <p className="extract-ctx capture-ex" lang="fr">
+                          {renderBracketedEx(x.fields.ex)}
+                        </p>
+                      )}
+                      {err && <p className="extract-warn">{err}</p>}
+                    </div>
                     {x.open && (
                       <div className="capture-edit">
                         <div className="wf-row">
@@ -746,22 +846,31 @@ export function StudyCaptureSheet({
                         </label>
                       </div>
                     )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
       )}
-      <footer className="wf-actions extract-foot">
-        <span className="extract-count">
-          已选 {pickedG.length} 个语法点 · {pickedE.length} 条表达
-        </span>
-        <span className="wf-spacer" />
-        <button className="btn btn-primary" onClick={submit} disabled={!pickedG.length && !pickedE.length}>
-          <Check size={17} /> 加入{deck ? `「${deck.name}」` : ""}
-        </button>
-      </footer>
+      <div className="capture-foot-dock">
+        <footer className="wf-actions extract-foot capture-foot">
+          <span className="extract-count">
+            已选 <b>{pickedG.length}</b> 个语法点 · <b>{pickedE.length}</b> 条表达
+          </span>
+          <span className="wf-spacer" />
+          <button
+            className="btn btn-primary capture-submit-btn"
+            onClick={submit}
+            disabled={!pickedG.length && !pickedE.length}
+            aria-label={`加入${deck ? `「${deck.name}」` : ""}`}
+            title={deck ? `加入「${deck.name}」` : undefined}
+          >
+            <Check size={16} strokeWidth={2.4} aria-hidden="true" />
+            <span className="capture-submit-label">加入{deck ? `「${deck.name}」` : ""}</span>
+          </button>
+        </footer>
+      </div>
     </div>
   );
 }
