@@ -20,7 +20,7 @@ import {
 } from "../store/store";
 import type { CardState } from "../store/srs";
 import { MAX_BANK, sanitizeAttempts, sanitizePaper, type Attempt, type BankPaper } from "../store/exam-bank";
-import { cleanupCustomOrphans, mergeCardStateDet, mergeCustomFields } from "../store/custom-merge";
+import { canonicalJson, cleanupCustomOrphans, mergeCardStateDet, mergeCustomFields, purgeTombstonedCustomWords } from "../store/custom-merge";
 import { mergeAiSyncPayloads, parseAiSyncPayload } from "./ai-sync";
 import { summarizeBackup } from "./decide";
 import type { BackupSummary } from "./state";
@@ -130,25 +130,42 @@ function mergeEssayCollision(a: SavedEssay, b: SavedEssay): SavedEssay {
   };
 }
 
-function mergeDecks(a?: readonly Deck[], b?: readonly Deck[]): Deck[] | undefined {
+/** Two copies of one deck of the same generation: commutative (merge(x, y) = merge(y, x)). */
+function mergeDeckPair(x: Deck, y: Deck): Deck {
+  // the copy made later leads (its name, its order of words, its sense / note on a conflict); on a tie the larger
+  // name, then the larger canonical JSON, so both sides of a merge settle on the same deck
+  const xFirst =
+    x.created !== y.created ? x.created > y.created : x.name !== y.name ? x.name > y.name : canonicalJson(x) >= canonicalJson(y);
+  const lead = xFirst ? x : y;
+  const other = xFirst ? y : x;
+  const words = mergeStringUnion(lead.words, other.words) ?? [];
+  const sense: Record<string, number> = {};
+  const note: Record<string, string> = {};
+  for (const w of words) {
+    const s = lead.sense?.[w] ?? other.sense?.[w];
+    if (s !== undefined) sense[w] = s;
+    const n = lead.note?.[w] || other.note?.[w];
+    if (n) note[w] = n;
+  }
+  const out: Deck = { id: lead.id, name: lead.name, created: Math.max(x.created, y.created), words };
+  if (Object.keys(sense).length) out.sense = sense;
+  if (Object.keys(note).length) out.note = note;
+  return out;
+}
+
+/**
+ * Decks of two copies. A copy of a deck deleted after it was made (`deck:<id>` tombstone later than its `created`) is
+ * dropped before merging, so the words of a deleted generation never come back into a deck made again under the same
+ * id (the fixed deck "交际表达" is made again with `created` after its tombstone).
+ */
+function mergeDecks(a: readonly Deck[] | undefined, b: readonly Deck[] | undefined, tombstones: Record<string, number> | undefined): Deck[] | undefined {
   if (!a && !b) return undefined;
+  const kept = (d: Deck) => keptAfterTombstone(tombstones, `deck:${d.id}`, d.created);
   const map = new Map<string, Deck>();
   for (const d of [...(a ?? []), ...(b ?? [])]) {
+    if (!kept(d)) continue;
     const prev = map.get(d.id);
-    if (!prev) {
-      map.set(d.id, d);
-    } else {
-      const words = mergeStringUnion(prev.words, d.words) ?? [];
-      const sense = prev.sense || d.sense ? { ...(prev.sense ?? {}), ...(d.sense ?? {}) } : undefined;
-      const note = prev.note || d.note ? { ...(prev.note ?? {}), ...(d.note ?? {}) } : undefined;
-      map.set(d.id, {
-        ...prev,
-        ...d,
-        words,
-        ...(sense ? { sense } : {}),
-        ...(note ? { note } : {}),
-      });
-    }
+    map.set(d.id, prev ? mergeDeckPair(prev, d) : d);
   }
   return [...map.values()];
 }
@@ -403,9 +420,7 @@ export function mergeBackups(
           ),
         )
       : undefined;
-  const mergedDecks = mergeDecks(lp.decks, rp.decks)?.filter((d) =>
-    keptAfterTombstone(tombstones, `deck:${d.id}`, d.created),
-  );
+  const mergedDecks = mergeDecks(lp.decks, rp.decks, tombstones);
   const mergedTexts = mergeIdItems<SavedText>(
     lTexts,
     rTexts,
@@ -629,7 +644,8 @@ export function mergeBackups(
     app: "word-atlas",
     version: 2,
     exported: new Date().toISOString(),
-    progress: cleanupCustomOrphans(mergedProgress),
+    // own word cards deleted on either device go everywhere (cards, decks, bookmarks, mistakes, card links)
+    progress: purgeTombstonedCustomWords(cleanupCustomOrphans(mergedProgress)),
     ...(mergedSettings ? { settings: mergedSettings } : {}),
     ...(images && Object.keys(images).length ? { images } : {}),
     ...(essayDrafts && Object.keys(essayDrafts).length ? { essayDrafts } : {}),

@@ -32,6 +32,8 @@ export type Route =
   | { page: "conj" }
   | { page: "grammar"; p?: string; sheet?: string; sprint?: "tcf" | "tef"; section?: string; /** A grammar set (语法集) "gd-…": its page, or the set a point was opened from. */ d?: string }
   | { page: "compare"; g?: string }
+  /** 交际: `s` a scenario, `t` a topic (a topic id alone is enough: its scenario is looked up), `q` a search. */
+  | { page: "communication"; s?: string; t?: string; q?: string }
   | { page: "me" }
   | { page: "about" }
   | { page: "decks"; d?: string }
@@ -111,6 +113,12 @@ export function parseHash(hash: string): Location {
     };
   }
   else if (seg[0] === "compare") route = { page: "compare", g: params.get("g") || undefined };
+  else if (seg[0] === "communication") {
+    const s = params.get("s");
+    const t = params.get("t") || safeDecode(seg[1]);
+    const q = params.get("q");
+    route = { page: "communication", ...(s ? { s } : {}), ...(t ? { t } : {}), ...(q ? { q } : {}) };
+  }
   else if (seg[0] === "me") route = { page: "me" };
   else if (seg[0] === "about") route = { page: "about" };
   else if (seg[0] === "decks") route = { page: "decks", d: params.get("d") || undefined };
@@ -150,6 +158,11 @@ export function href(route: Route, word?: string | null) {
     if (route.autostart === "1") params.set("autostart", "1");
   }
   if (route.page === "compare" && route.g) params.set("g", route.g);
+  if (route.page === "communication") {
+    if (route.s) params.set("s", route.s);
+    if (route.t) params.set("t", route.t);
+    if (route.q) params.set("q", route.q);
+  }
   if (route.page === "decks" && route.d) params.set("d", route.d);
   if (route.page === "grammar" && route.p) params.set("p", route.p);
   if (route.page === "grammar" && route.d) params.set("d", route.d);
@@ -186,14 +199,15 @@ const PATH_ROUTE_ROOTS = new Set([
   "conj",
   "grammar",
   "compare",
+  "communication",
   "me",
   "about",
   "decks",
   "lounge",
   "w",
 ]);
-/** Pages that take a second path segment: /grammar/<id>, /dict/<word>, /w/<word>. */
-const PATH_ROUTE_DEEP = new Set(["dict", "grammar", "w"]);
+/** Pages that take a second path segment: /grammar/<id>, /dict/<word>, /communication/<topic>, /w/<word>. */
+const PATH_ROUTE_DEEP = new Set(["dict", "grammar", "communication", "w"]);
 const STATIC_ASSET_RE =
   /\.(?:js|mjs|css|json|png|jpg|jpeg|webp|svg|ico|mp3|m4a|aac|ogg|oga|wav|mp4|webm|m4v|webmanifest|txt|vtt|map|woff2?)$/i;
 

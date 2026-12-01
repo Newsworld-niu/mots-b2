@@ -37,3 +37,12 @@ test("a pathname deep link to a point opened from a grammar set keeps the set", 
   assert.equal(h, "#/grammar?p=ug-abcd1234&d=gd-lesson03x&section=practice");
   assert.deepEqual(parseHash(h!).route, { page: "grammar", p: "ug-abcd1234", sheet: undefined, sprint: undefined, section: "practice", d: "gd-lesson03x" });
 });
+
+test("history-style communication links become hash routes; deeper paths are not app routes", async () => {
+  const { resolvePathnameToHash } = await import("./router");
+  assert.equal(resolvePathnameToHash("/communication"), "#/communication");
+  assert.equal(resolvePathnameToHash("/communication/saluer-aborder"), "#/communication?t=saluer-aborder");
+  assert.equal(resolvePathnameToHash("/communication", "?s=restaurant&t=commander-repas"), "#/communication?s=restaurant&t=commander-repas");
+  assert.equal(resolvePathnameToHash("/communication/a/b"), null);
+  assert.equal(resolvePathnameToHash("/communication/app.js"), null);
+});

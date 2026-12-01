@@ -25,12 +25,38 @@ import {
   type GrammarPointOverlay,
   type OverlayKind,
 } from "../lib/study-items-schema";
+import {
+  BUILTIN_COMM_TOPIC_IDS,
+  COMM_DECK_ID,
+  CUSTOM_COMM_PHRASE_ID,
+  CUSTOM_COMM_SCENARIO_ID,
+  MAX_COMM_CARD_LINKS,
+  MAX_COMM_OVERLAYS,
+  MAX_COMM_OVERLAY_PHRASES,
+  MAX_COMM_TOPIC_PHRASES,
+  MAX_CUSTOM_COMM_SCENARIOS,
+  MAX_CUSTOM_COMM_TOPICS,
+  builtinCommPhraseTopic,
+  customCommTopicLatest,
+  formatCommCardLink,
+  isBuiltinCommScenarioId,
+  parseCommCardLink,
+  sortCommPhrases,
+  type CommTopicOverlay,
+  type CustomCommPhrase,
+  type CustomCommScenario,
+  type CustomCommTopic,
+} from "../lib/communication-schema";
 import type { CardState } from "./srs";
-import type { Progress } from "./types";
+import type { ActiveSession, Progress, Step } from "./types";
 
 type Tombs = Record<string, number> | undefined;
 
-export const CUSTOM_TOMBSTONE_RE = /^(?:gramCustom|gramOverlay|gramOverlayItem|gramDeck|exprCustom):/;
+const COMM_DECK_TOMBSTONE = `deck:${COMM_DECK_ID}`;
+/** The deletion of a word card the learner made ("custom:u-…"). */
+const CUSTOM_WORD_TOMBSTONE = /^custom:u-[a-z0-9]{4,24}$/;
+
+export const CUSTOM_TOMBSTONE_RE = /^(?:gramCustom|gramOverlay|gramOverlayItem|gramDeck|exprCustom|commScenario|commTopic|commOverlay|commPhrase):/;
 
 /** JSON with object keys sorted: the same value always gives the same text. */
 export function canonicalJson(v: unknown): string {
@@ -238,10 +264,293 @@ export function mergeGrammarDecks(a: readonly GrammarDeck[] | undefined, b: read
   return sortDecks(out).slice(0, MAX_GRAMMAR_DECKS);
 }
 
-export type CustomFields = Pick<Progress, "customGrammar" | "grammarOverlays" | "grammarDecks" | "customExpr">;
 
-/** The four fields of the learner's own grammar / expression data, merged. */
-export function mergeCustomFields(a: CustomFields, b: CustomFields, tombstones: Tombs): CustomFields {
+/* ---------- 交际: scenarios, topics, phrases, notes on built-in topics, card links ---------- */
+
+export const normComm = (v: string | undefined) => (v ?? "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+/** What makes two phrases the same addition: the same French, meaning, register and reply. */
+export const commPhraseContentKey = (p: Pick<CustomCommPhrase, "fr" | "zh" | "register" | "reply">) =>
+  `${normComm(p.fr)}|${normComm(p.zh)}|${p.register ?? ""}|${normComm(p.reply)}`;
+
+/**
+ * The phrases of one topic from two copies: by id (newer wins), without the deleted ones (the whole topic / overlay
+ * cleared at `parentTombAt`, or the phrase's own `commPhrase:<topic>:<id>` tombstone), one per content (the oldest
+ * kept), at most `cap` (the most recently edited kept), in display order. Shared by custom topics and overlays.
+ */
+export function mergeCommPhraseList(
+  topicId: string,
+  parentTombAt: number | undefined,
+  a: readonly CustomCommPhrase[] | undefined,
+  b: readonly CustomCommPhrase[] | undefined,
+  tombstones: Tombs,
+  cap: number,
+): CustomCommPhrase[] {
+  const byId = new Map<string, CustomCommPhrase>();
+  for (const it of [...(a ?? []), ...(b ?? [])]) {
+    const prev = byId.get(it.id);
+    byId.set(it.id, prev ? pickNewer(prev, it) : it);
+  }
+  const alive = [...byId.values()].filter((it) => {
+    if (parentTombAt !== undefined && it.updatedAt <= parentTombAt) return false;
+    const td = tomb(tombstones, `commPhrase:${topicId}:${it.id}`);
+    return !(td !== undefined && td >= it.updatedAt);
+  });
+  const seen = new Set<string>();
+  let out: CustomCommPhrase[] = [];
+  for (const it of sortCommPhrases(alive)) {
+    const key = commPhraseContentKey(it);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(it);
+  }
+  if (out.length > cap) out = out.sort((p, q) => q.updatedAt - p.updatedAt || cmpId(p.id, q.id)).slice(0, cap);
+  return sortCommPhrases(out);
+}
+
+/**
+ * A note set or cleared on two copies: the later time wins (a cleared note stays cleared, and its time is kept so
+ * that an older copy never brings the note back); a note not later than `parentTombAt` counts as cleared. On equal
+ * times a written note beats a cleared one, then the larger text wins.
+ */
+export function mergeVersionedNote(
+  aNote: string | undefined,
+  aAt: number | undefined,
+  bNote: string | undefined,
+  bAt: number | undefined,
+  parentTombAt?: number,
+): { note?: string; noteUpdatedAt?: number } {
+  const ta = aAt ?? 0;
+  const tb = bAt ?? 0;
+  const na = parentTombAt !== undefined && ta <= parentTombAt ? undefined : aNote || undefined;
+  const nb = parentTombAt !== undefined && tb <= parentTombAt ? undefined : bNote || undefined;
+  let note: string | undefined;
+  if (ta !== tb) note = ta > tb ? na : nb;
+  else if (na !== undefined && nb !== undefined) note = na >= nb ? na : nb;
+  else note = na ?? nb;
+  const at = Math.max(ta, tb);
+  const out: { note?: string; noteUpdatedAt?: number } = {};
+  if (note) out.note = note;
+  // the time of a clear matters only while no tombstone covers it
+  if (at > 0 && (note || parentTombAt === undefined || at > parentTombAt)) out.noteUpdatedAt = at;
+  return out;
+}
+
+const pickBy = <T,>(x: T, xAt: number, y: T, yAt: number): T => {
+  if (xAt !== yAt) return xAt > yAt ? x : y;
+  return canonicalJson(x) >= canonicalJson(y) ? x : y;
+};
+
+/** Two copies of one custom topic, part by part; null when a tombstone removed it. */
+export function mergeCustomCommTopicPair(x: CustomCommTopic, y: CustomCommTopic, tombstones: Tombs): CustomCommTopic | null {
+  const id = x.id;
+  const td = tomb(tombstones, `commTopic:${id}`);
+  if (td !== undefined && td >= Math.max(x.updatedAt, y.updatedAt)) return null;
+  const scenario = pickBy(
+    { scenarioId: x.scenarioId, scenarioUpdatedAt: x.scenarioUpdatedAt },
+    x.scenarioUpdatedAt,
+    { scenarioId: y.scenarioId, scenarioUpdatedAt: y.scenarioUpdatedAt },
+    y.scenarioUpdatedAt,
+  );
+  const metaOf = (t: CustomCommTopic) => ({ level: t.level, title: t.title, fr: t.fr, summary: t.summary, tips: t.tips, dialogue: t.dialogue, metaUpdatedAt: t.metaUpdatedAt });
+  const meta = pickBy(metaOf(x), x.metaUpdatedAt, metaOf(y), y.metaUpdatedAt);
+  const note = mergeVersionedNote(x.note, x.noteUpdatedAt, y.note, y.noteUpdatedAt, td);
+  const phrases = mergeCommPhraseList(id, td, x.phrases, y.phrases, tombstones, MAX_COMM_TOPIC_PHRASES);
+  const out: CustomCommTopic = {
+    id,
+    scenarioId: scenario.scenarioId,
+    scenarioUpdatedAt: scenario.scenarioUpdatedAt,
+    level: meta.level,
+    title: meta.title,
+    fr: meta.fr,
+    summary: meta.summary,
+    tips: meta.tips,
+    dialogue: meta.dialogue,
+    metaUpdatedAt: meta.metaUpdatedAt,
+    phrases,
+    created: Math.min(x.created, y.created),
+    updatedAt: 0,
+  };
+  if (note.note) out.note = note.note;
+  if (note.noteUpdatedAt) out.noteUpdatedAt = note.noteUpdatedAt;
+  out.updatedAt = Math.max(x.updatedAt, y.updatedAt, customCommTopicLatest(out));
+  return out;
+}
+
+export const mergeCustomCommScenarios = (
+  a: Record<string, CustomCommScenario> | undefined,
+  b: Record<string, CustomCommScenario> | undefined,
+  tombstones: Tombs,
+) => mergeRecordById(a, b, (id) => `commScenario:${id}`, tombstones, MAX_CUSTOM_COMM_SCENARIOS);
+
+export function mergeCustomCommTopics(
+  a: Record<string, CustomCommTopic> | undefined,
+  b: Record<string, CustomCommTopic> | undefined,
+  tombstones: Tombs,
+): Record<string, CustomCommTopic> | undefined {
+  if (!a && !b) return undefined;
+  const out: CustomCommTopic[] = [];
+  for (const id of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
+    const x = a?.[id];
+    const y = b?.[id];
+    const t = mergeCustomCommTopicPair((x ?? y)!, (y ?? x)!, tombstones);
+    if (t) out.push(t);
+  }
+  if (!out.length) return undefined;
+  out.sort((p, q) => q.updatedAt - p.updatedAt || cmpId(p.id, q.id));
+  return Object.fromEntries(out.slice(0, MAX_CUSTOM_COMM_TOPICS).map((t) => [t.id, t]));
+}
+
+export function mergeCommOverlays(
+  a: Record<string, CommTopicOverlay> | undefined,
+  b: Record<string, CommTopicOverlay> | undefined,
+  tombstones: Tombs,
+): Record<string, CommTopicOverlay> | undefined {
+  if (!a && !b) return undefined;
+  const out: [string, CommTopicOverlay][] = [];
+  for (const tid of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) {
+    if (!BUILTIN_COMM_TOPIC_IDS.has(tid)) continue;
+    const x = a?.[tid];
+    const y = b?.[tid];
+    const td = tomb(tombstones, `commOverlay:${tid}`);
+    const phrases = mergeCommPhraseList(tid, td, x?.phrases, y?.phrases, tombstones, MAX_COMM_OVERLAY_PHRASES);
+    const note = mergeVersionedNote(x?.note, x?.noteUpdatedAt, y?.note, y?.noteUpdatedAt, td);
+    if (!phrases.length && !note.note && !note.noteUpdatedAt) continue;
+    const merged: CommTopicOverlay = { updatedAt: 0 };
+    if (phrases.length) merged.phrases = phrases;
+    if (note.note) merged.note = note.note;
+    if (note.noteUpdatedAt) merged.noteUpdatedAt = note.noteUpdatedAt;
+    const latest = Math.max(note.noteUpdatedAt ?? 0, ...phrases.map((p) => p.updatedAt));
+    const sides = [x?.updatedAt ?? 0, y?.updatedAt ?? 0].filter((t) => td === undefined || t > td);
+    merged.updatedAt = Math.max(latest, ...sides);
+    out.push([tid, merged]);
+  }
+  if (!out.length) return undefined;
+  out.sort((p, q) => q[1].updatedAt - p[1].updatedAt || cmpId(p[0], q[0]));
+  return Object.fromEntries(out.slice(0, MAX_COMM_OVERLAYS));
+}
+
+/** A learner-made word card id ("u-…"); other ids are atlas words, always there. */
+export const CUSTOM_WORD_CARD_ID = /^u-[a-z0-9]{4,24}$/;
+
+/**
+ * The French revision each phrase key stands for now (built-in phrases: ""; a learner phrase: its `frRev`, "" when
+ * unset), or undefined when the phrase is not there. A link only counts while it was made for that revision.
+ */
+export function commPhraseRevs(p: Pick<Progress, "customCommTopics" | "commOverlays">): (phraseId: string) => string | undefined {
+  const own = new Map<string, string>();
+  for (const t of Object.values(p.customCommTopics ?? {})) for (const ph of t.phrases) own.set(ph.id, ph.frRev ?? "");
+  for (const o of Object.values(p.commOverlays ?? {})) for (const ph of o.phrases ?? []) own.set(ph.id, ph.frRev ?? "");
+  return (k) => (CUSTOM_COMM_PHRASE_ID.test(k) ? own.get(k) : builtinCommPhraseTopic(k) !== null ? "" : undefined);
+}
+
+/**
+ * Phrase → word card links of two copies. With `expectedRev`, a link made for another revision of the phrase's French
+ * (or for a phrase that is gone) is dropped first. The same phrase linked to two different cards then keeps the card
+ * that is still there (`alive`: a custom card neither copy holds any more, or one deleted by a tombstone, loses), then
+ * the larger link: a total order, so the result is the same in any order and grouping. Not cut to
+ * MAX_COMM_CARD_LINKS: cleanupCommOrphans drops the stale links first, then applies the cap.
+ */
+export function mergeCommCardLinks(
+  a: Record<string, string> | undefined,
+  b: Record<string, string> | undefined,
+  alive: (wordId: string) => boolean = () => true,
+  expectedRev?: (phraseId: string) => string | undefined,
+): Record<string, string> | undefined {
+  if (!a && !b) return undefined;
+  const out = new Map<string, { v: string; w: string; alive: boolean }>();
+  for (const [k, raw] of [...Object.entries(a ?? {}), ...Object.entries(b ?? {})]) {
+    const link = parseCommCardLink(raw);
+    if (!link) continue;
+    if (expectedRev && expectedRev(k) !== link.frRev) continue;
+    const v = formatCommCardLink(link.wordId, link.frRev);
+    const cur = out.get(k);
+    if (cur?.v === v) continue;
+    const next = { v, w: link.wordId, alive: alive(link.wordId) };
+    if (!cur || (next.alive !== cur.alive ? next.alive : v > cur.v)) out.set(k, next);
+  }
+  const keys = [...out.keys()].sort();
+  if (!keys.length) return undefined;
+  return Object.fromEntries(keys.map((k) => [k, out.get(k)!.v]));
+}
+
+/**
+ * Communication records that no longer hold together: a custom topic whose custom scenario is gone (deleted on this
+ * or another device and not moved elsewhere meanwhile) is removed with its phrases, and a phrase → card link goes
+ * when its phrase or its custom word card is gone. Light; also run when a progress is loaded or imported.
+ */
+export function cleanupCommOrphans<P extends Progress>(p: P): P {
+  let next: P = p;
+  const topics = p.customCommTopics;
+  if (topics) {
+    const keep = Object.values(topics).filter(
+      (t) => isBuiltinCommScenarioId(t.scenarioId) || (CUSTOM_COMM_SCENARIO_ID.test(t.scenarioId) && !!p.customCommScenarios?.[t.scenarioId]),
+    );
+    if (keep.length !== Object.keys(topics).length) {
+      next = { ...next };
+      if (keep.length) next.customCommTopics = Object.fromEntries(keep.map((t) => [t.id, t]));
+      else delete next.customCommTopics;
+    }
+  }
+  const links = next.commCardLinks;
+  if (links) {
+    // a link holds while its phrase is there with the French revision the card was made for, and its card is there
+    const revOf = commPhraseRevs(next);
+    const alive = ([k, raw]: [string, string]) => {
+      const link = parseCommCardLink(raw);
+      if (!link || revOf(k) !== link.frRev) return false;
+      return !CUSTOM_WORD_CARD_ID.test(link.wordId) || !!next.custom?.[link.wordId];
+    };
+    const entries = Object.entries(links);
+    // the stale links go first, then the cap (in key order), so a dead link never pushes a live one out
+    if (!entries.every(alive) || entries.length > MAX_COMM_CARD_LINKS) {
+      next = next === p ? { ...next } : next;
+      const kept = entries
+        .filter(alive)
+        .sort((x, y) => cmpId(x[0], y[0]))
+        .slice(0, MAX_COMM_CARD_LINKS);
+      if (kept.length) next.commCardLinks = Object.fromEntries(kept);
+      else delete next.commCardLinks;
+    }
+  }
+  return next;
+}
+
+export type CustomFields = Pick<
+  Progress,
+  "customGrammar" | "grammarOverlays" | "grammarDecks" | "customExpr" | "customCommScenarios" | "customCommTopics" | "commOverlays" | "commCardLinks"
+>;
+
+/** The learner's own study-item fields of a progress, in a fixed order (merging and cross-tab comparison share it). */
+export const customFieldValues = (p: CustomFields): unknown[] => [
+  p.customGrammar,
+  p.grammarOverlays,
+  p.grammarDecks,
+  p.customExpr,
+  p.customCommScenarios,
+  p.customCommTopics,
+  p.commOverlays,
+  p.commCardLinks,
+];
+
+/** What mergeCustomFields reads from each copy: its own fields, and its word cards (to tell live card links). */
+export type CustomFieldsSource = CustomFields & Partial<Pick<Progress, "custom">>;
+
+/**
+ * Whether a word card a link points to is still there after merging two copies: atlas words always are; a custom card
+ * ("u-…") only when one copy holds it and no tombstone deleted it after it was made.
+ */
+export function commLinkTargetAlive(a: CustomFieldsSource, b: CustomFieldsSource, tombstones: Tombs): (wordId: string) => boolean {
+  return (w) => {
+    if (!CUSTOM_WORD_CARD_ID.test(w)) return true;
+    const word = a.custom?.[w] ?? b.custom?.[w];
+    if (!word) return false;
+    const td = tomb(tombstones, `custom:${w}`);
+    return !(td !== undefined && td > word.created);
+  };
+}
+
+/** The learner's own grammar / expression / communication data, merged. */
+export function mergeCustomFields(a: CustomFieldsSource, b: CustomFieldsSource, tombstones: Tombs): CustomFields {
   const out: CustomFields = {};
   const customGrammar = mergeCustomGrammar(a.customGrammar, b.customGrammar, tombstones);
   if (customGrammar) out.customGrammar = customGrammar;
@@ -251,6 +560,14 @@ export function mergeCustomFields(a: CustomFields, b: CustomFields, tombstones: 
   if (grammarDecks) out.grammarDecks = grammarDecks;
   const customExpr = mergeCustomExpr(a.customExpr, b.customExpr, tombstones);
   if (customExpr) out.customExpr = customExpr;
+  const customCommScenarios = mergeCustomCommScenarios(a.customCommScenarios, b.customCommScenarios, tombstones);
+  if (customCommScenarios) out.customCommScenarios = customCommScenarios;
+  const customCommTopics = mergeCustomCommTopics(a.customCommTopics, b.customCommTopics, tombstones);
+  if (customCommTopics) out.customCommTopics = customCommTopics;
+  const commOverlays = mergeCommOverlays(a.commOverlays, b.commOverlays, tombstones);
+  if (commOverlays) out.commOverlays = commOverlays;
+  const commCardLinks = mergeCommCardLinks(a.commCardLinks, b.commCardLinks, commLinkTargetAlive(a, b, tombstones), commPhraseRevs(out));
+  if (commCardLinks) out.commCardLinks = commCardLinks;
   return out;
 }
 
@@ -261,31 +578,42 @@ export function maxTombstones(a: Tombs, b: Tombs): Record<string, number> | unde
 
 /**
  * Cross-tab tombstones: keep `incoming`'s non-custom tombstones authoritative (so a re-added bookmark in another tab
- * is never killed by this tab's stale tombstone), while taking the max over custom study-item tombstones.
+ * is never killed by this tab's stale tombstone), while taking the max over custom study-item tombstones, over the
+ * deletion of the fixed deck "交际表达" (made again with `created` after it, so the tombstone only ever hides the deleted
+ * generation of that deck) and over deleted own word cards ("custom:u-…": ids are never reused, and a card made again
+ * under one would carry a `created` after the tombstone), so an older copy written by another tab never revives them.
  */
 export function mergeTabTombstones(prev: Tombs, incoming: Tombs): Record<string, number> | undefined {
   if (!prev && !incoming) return undefined;
   const out: Record<string, number> = { ...(incoming ?? {}) };
   for (const [k, v] of Object.entries(prev ?? {})) {
-    if (CUSTOM_TOMBSTONE_RE.test(k)) out[k] = Math.max(out[k] ?? 0, v);
+    if (CUSTOM_TOMBSTONE_RE.test(k) || k === COMM_DECK_TOMBSTONE || CUSTOM_WORD_TOMBSTONE.test(k)) out[k] = Math.max(out[k] ?? 0, v);
   }
   return Object.keys(out).length ? out : undefined;
 }
 
 /** Put the merged fields on a progress (removing the ones that merged to nothing). */
 export function withCustomFields<P extends Progress>(p: P, fields: CustomFields): P {
-  const { customGrammar: _g, grammarOverlays: _o, grammarDecks: _d, customExpr: _e, ...rest } = p;
-  void _g;
-  void _o;
-  void _d;
-  void _e;
+  const {
+    customGrammar: _g,
+    grammarOverlays: _o,
+    grammarDecks: _d,
+    customExpr: _e,
+    customCommScenarios: _cs,
+    customCommTopics: _ct,
+    commOverlays: _co,
+    commCardLinks: _cl,
+    ...rest
+  } = p;
+  void [_g, _o, _d, _e, _cs, _ct, _co, _cl];
   return { ...rest, ...fields } as P;
 }
 
 /**
  * After a merge: records of custom points or expressions that no longer exist go. A deleted "ug-…" point loses its
  * card, tag stats, skipped drills and set memberships, and mistakes filed under it fall back to "no point" (they
- * stay in 错句本 and keep their own review); a deleted "<group>-u-…" expression loses its card.
+ * stay in 错句本 and keep their own review); a deleted "<group>-u-…" expression loses its card. Communication topics
+ * of a deleted custom scenario and stale phrase → card links go too (cleanupCommOrphans).
  */
 export function cleanupCustomOrphans<P extends Progress>(p: P): P {
   const alive = (id: string) => !CUSTOM_GRAM_ID.test(id) || !!p.customGrammar?.[id];
@@ -338,5 +666,93 @@ export function cleanupCustomOrphans<P extends Progress>(p: P): P {
     if (expr) next.expr = expr;
     else delete next.expr;
   }
-  return changed ? next : p;
+  const base = changed ? next : p;
+  return cleanupCommOrphans(base);
+}
+
+/** An open session without the given words (their steps, new / review lists and a pending answer on them). */
+export function dropWordsFromSession(session: ActiveSession | null, gone: (id: string) => boolean): ActiveSession | null {
+  if (!session) return session;
+  const hit = (st: Step) => gone(st.id) || (st.kind === "pairing" && st.ids.some(gone));
+  if (!session.steps.some(hit) && !session.newIds.some(gone) && !session.reviewIds.some(gone)) return session;
+  const before = session.steps.slice(0, session.index).filter(hit).length;
+  const current = session.steps[session.index];
+  const out: ActiveSession = {
+    ...session,
+    steps: session.steps.filter((st) => !hit(st)),
+    index: Math.max(0, session.index - before),
+    newIds: session.newIds.filter((x) => !gone(x)),
+    reviewIds: session.reviewIds.filter((x) => !gone(x)),
+  };
+  if (out.pending && current && hit(current)) delete out.pending;
+  return out;
+}
+
+/**
+ * Own word cards ("u-…") a `custom:` tombstone deleted after they were made (or that no copy holds any more) go
+ * everywhere, as deleteCustomWord removes them: the word, its review record, its place / note / sense in every deck,
+ * bookmarks, mistakes, dictionary favourites, the open session, and then the phrase → card links to it. Only ids a
+ * tombstone covers are touched. Returns `p` itself when nothing changes.
+ */
+export function purgeTombstonedCustomWords<P extends Progress>(p: P): P {
+  const dead = new Set<string>();
+  for (const [k, td] of Object.entries(p.tombstones ?? {})) {
+    if (!CUSTOM_WORD_TOMBSTONE.test(k) || typeof td !== "number") continue;
+    const id = k.slice("custom:".length);
+    const word = p.custom?.[id];
+    if (word ? td > word.created : td > 0) dead.add(id);
+  }
+  if (!dead.size) return p;
+  const gone = (id: string) => dead.has(id);
+  const next: P = { ...p };
+  let changed = false;
+  if (p.custom && Object.keys(p.custom).some(gone)) {
+    changed = true;
+    const custom = Object.fromEntries(Object.entries(p.custom).filter(([id]) => !gone(id)));
+    if (Object.keys(custom).length) next.custom = custom;
+    else delete next.custom;
+  }
+  if (Object.keys(p.cards).some(gone)) {
+    changed = true;
+    next.cards = Object.fromEntries(Object.entries(p.cards).filter(([id]) => !gone(id)));
+  }
+  const dropKeys = <T,>(rec: Record<string, T> | undefined) => {
+    if (!rec || !Object.keys(rec).some(gone)) return rec;
+    const kept = Object.fromEntries(Object.entries(rec).filter(([id]) => !gone(id)));
+    return Object.keys(kept).length ? kept : undefined;
+  };
+  if (p.decks?.some((d) => d.words.some(gone) || Object.keys(d.note ?? {}).some(gone) || Object.keys(d.sense ?? {}).some(gone))) {
+    changed = true;
+    next.decks = p.decks.map((d) => {
+      if (!d.words.some(gone) && !Object.keys(d.note ?? {}).some(gone) && !Object.keys(d.sense ?? {}).some(gone)) return d;
+      const deck = { ...d, words: d.words.filter((w) => !gone(w)) };
+      const note = dropKeys(d.note);
+      const sense = dropKeys(d.sense);
+      if (note) deck.note = note;
+      else delete deck.note;
+      if (sense) deck.sense = sense;
+      else delete deck.sense;
+      return deck;
+    });
+  }
+  if (p.bookmarks.some(gone)) {
+    changed = true;
+    next.bookmarks = p.bookmarks.filter((x) => !gone(x));
+  }
+  if (p.mistakes.some(gone)) {
+    changed = true;
+    next.mistakes = p.mistakes.filter((x) => !gone(x));
+  }
+  if (p.dictFavs?.some(gone)) {
+    changed = true;
+    const favs = p.dictFavs.filter((x) => !gone(x));
+    if (favs.length) next.dictFavs = favs;
+    else delete next.dictFavs;
+  }
+  const session = dropWordsFromSession(p.session, gone);
+  if (session !== p.session) {
+    changed = true;
+    next.session = session;
+  }
+  return cleanupCommOrphans(changed ? next : p);
 }

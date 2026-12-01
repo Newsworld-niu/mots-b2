@@ -427,6 +427,37 @@ select {
   }
 }
 
+/* six pillars (今日 应试 词库 语法 交际 我的): equal columns, one-line labels, no overlap at 360 px */
+@media (max-width: 559px) {
+  .tabbar {
+    padding-inline: 4px;
+  }
+  .tabbar a {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .tabbar a svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+/* tablet top bar: logo, six pillars, search, ambience and theme on one line from 760 px */
+@media (min-width: 760px) and (max-width: 959px) {
+  .topbar {
+    gap: 6px;
+  }
+  .topbar-logo {
+    margin-right: 0;
+  }
+  .topnav {
+    margin-left: 0;
+  }
+  .topnav a {
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+}
+
 /* ---------- page frame ---------- */
 
 .page {

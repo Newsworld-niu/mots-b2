@@ -7,8 +7,10 @@ import type { CompMiss, RealSource } from "../lib/listening";
 import type { BookProgressEntry, LoungeMode, MediaProgressEntry, SavedLoungeClip } from "../lib/lounge-types";
 import type { PlacementResult } from "../lib/placement-schema";
 import { overlayHasItems, type CustomExpression, type CustomGrammarPoint, type GrammarDeck, type GrammarPointOverlay } from "../lib/study-items-schema";
+import { commOverlayHasContent, type CommTopicOverlay, type CustomCommScenario, type CustomCommTopic } from "../lib/communication-schema";
 
 export type { CustomExpression, CustomGrammarPoint, GrammarDeck, GrammarPointOverlay } from "../lib/study-items-schema";
+export type { CommTopicOverlay, CustomCommPhrase, CustomCommScenario, CustomCommTopic } from "../lib/communication-schema";
 
 /**
  * "gender": choose un / une for a noun (no options list; the two articles are fixed).
@@ -268,6 +270,14 @@ export interface Progress {
   grammarDecks?: GrammarDeck[];
   /** Expression cards the learner made, by id ("<group>-u-…"). */
   customExpr?: Record<string, CustomExpression>;
+  /** 交际: scenarios the learner made, by id ("cs-…"; map key = item id). */
+  customCommScenarios?: Record<string, CustomCommScenario>;
+  /** 交际: topics the learner made, by id ("ct-…"), each with its own phrases. */
+  customCommTopics?: Record<string, CustomCommTopic>;
+  /** 交际: the learner's phrases and note on built-in topics, by built-in topic id. */
+  commOverlays?: Record<string, CommTopicOverlay>;
+  /** 交际: phrase id (built-in "<topic>-<n>" or "cp-…") → the word card it was added to the deck as. */
+  commCardLinks?: Record<string, string>;
 }
 
 export interface DictReport {
@@ -451,11 +461,13 @@ export function bumpDay(p: Progress, patch: Partial<DayStat>): Progress {
  * Deletion tombstone keys. Besides the generic `<kind>:<id>` kinds, the learner's grammar / expression data use
  * strict keys (same MAX_TOMBSTONES cap and TOMBSTONE_TTL_MS): `gramCustom:ug-…` (a custom point),
  * `gramOverlay:<built-in id>` (a whole overlay cleared), `gramOverlayItem:<built-in id>:o[nepd]-…` (one sub-item),
- * `gramDeck:gd-…` (a grammar set), `exprCustom:<group>-u-…` (a custom expression, or its old id after a group change).
+ * `gramDeck:gd-…` (a grammar set), `exprCustom:<group>-u-…` (a custom expression, or its old id after a group change),
+ * and for 交际 `commScenario:cs-…` (a custom scenario; its topics follow it), `commTopic:ct-…` (a custom topic with all
+ * its phrases), `commOverlay:<built-in topic>` (everything added to a built-in topic) and `commPhrase:<topic>:cp-…` (one phrase).
  */
 export const TOMBSTONE_KEY_RE =
   // eslint-disable-next-line no-control-regex
-  /^(?:(?:essay|task|note|text|source|deck|custom|fav|dictNote|bookmark|draft|speakSess|mock|loungeClip):[^\u0000-\u001f]{1,120}|gramCustom:ug-[a-z0-9]{4,24}|gramOverlay:[a-z0-9-]{2,40}|gramOverlayItem:[a-z0-9-]{2,40}:o[nepd]-[a-z0-9]{4,24}|gramDeck:gd-[a-z0-9]{4,24}|exprCustom:(?:conn|arg|col|reg|lettre|reform)-u-[a-z0-9]{4,24})$/;
+  /^(?:(?:essay|task|note|text|source|deck|custom|fav|dictNote|bookmark|draft|speakSess|mock|loungeClip):[^\u0000-\u001f]{1,120}|gramCustom:ug-[a-z0-9]{4,24}|gramOverlay:[a-z0-9-]{2,40}|gramOverlayItem:[a-z0-9-]{2,40}:o[nepd]-[a-z0-9]{4,24}|gramDeck:gd-[a-z0-9]{4,24}|exprCustom:(?:conn|arg|col|reg|lettre|reform)-u-[a-z0-9]{4,24}|commScenario:cs-[a-z0-9]{4,24}|commTopic:ct-[a-z0-9]{4,24}|commOverlay:[a-z0-9-]{2,48}|commPhrase:[a-z0-9-]{2,48}:cp-[a-z0-9]{4,24})$/;
 
 /** Remove stale or invalid tombstones past TOMBSTONE_TTL_MS. */
 export function sanitizeTombstones(v: unknown, now = Date.now()): Record<string, number> | undefined {
@@ -510,6 +522,10 @@ export function hasAnyProgress(
     | "grammarOverlays"
     | "grammarDecks"
     | "customExpr"
+    | "customCommScenarios"
+    | "customCommTopics"
+    | "commOverlays"
+    | "commCardLinks"
   >,
 ): boolean {
   if (!p || typeof p !== "object") return false;
@@ -533,6 +549,10 @@ export function hasAnyProgress(
     Object.values(p.grammarOverlays ?? {}).some(overlayHasItems) ||
     (p.grammarDecks?.length ?? 0) > 0 ||
     Object.keys(p.customExpr ?? {}).length > 0 ||
+    Object.keys(p.customCommScenarios ?? {}).length > 0 ||
+    Object.keys(p.customCommTopics ?? {}).length > 0 ||
+    Object.values(p.commOverlays ?? {}).some(commOverlayHasContent) ||
+    Object.keys(p.commCardLinks ?? {}).length > 0 ||
     !!p.placement
   );
 }
@@ -561,6 +581,9 @@ export function needsBackupReminder(
     | "grammarOverlays"
     | "grammarDecks"
     | "customExpr"
+    | "customCommScenarios"
+    | "customCommTopics"
+    | "commOverlays"
   >,
   lastBackupAt: number | null,
   now = Date.now(),
@@ -585,6 +608,13 @@ export function needsBackupReminder(
   for (const d of p.grammarDecks ?? []) if (d.created > 0) stamps.push(d.created);
   for (const o of Object.values(p.grammarOverlays ?? {}))
     for (const list of [o.notes, o.examples, o.pitfalls, o.drills]) for (const it of list ?? []) if (it.created > 0) stamps.push(it.created);
+  for (const s of Object.values(p.customCommScenarios ?? {})) if (s.created > 0) stamps.push(s.created);
+  for (const t of Object.values(p.customCommTopics ?? {})) if (t.created > 0) stamps.push(t.created);
+  for (const o of Object.values(p.commOverlays ?? {})) {
+    if (!commOverlayHasContent(o)) continue;
+    for (const ph of o.phrases ?? []) if (ph.created > 0) stamps.push(ph.created);
+    if (o.note && (o.noteUpdatedAt ?? 0) > 0) stamps.push(o.noteUpdatedAt!);
+  }
   if (!stamps.length) return { remind: false, daysSince: 0 };
   const earliest = Math.min(...stamps);
   const daysSince = Math.max(0, Math.floor((now - earliest) / 86400000));

@@ -43,14 +43,15 @@ const SPA_PAGES = new Set([
   "conj",
   "grammar",
   "compare",
+  "communication",
   "me",
   "about",
   "decks",
   "lounge",
   "w",
 ]);
-/** Pages that take a second path segment (/grammar/<id>, /dict/<word>, /w/<word>). */
-const SPA_DEEP_PAGES = new Set(["dict", "grammar", "w"]);
+/** Pages that take a second path segment (/grammar/<id>, /dict/<word>, /communication/<topic>, /w/<word>). */
+const SPA_DEEP_PAGES = new Set(["dict", "grammar", "communication", "w"]);
 
 export const STATIC_EXT_RE =
   /\.(?:js|mjs|css|json|png|jpg|jpeg|webp|svg|ico|mp3|m4a|aac|ogg|oga|wav|mp4|webm|m4v|webmanifest|txt|vtt|map|woff2?)$/i;

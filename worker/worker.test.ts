@@ -646,7 +646,7 @@ describe("worker routing", () => {
 
   it("serves the app shell for SPA deep links and 404s for missing static files", async () => {
     const { env } = makeEnv();
-    for (const path of ["/grammar/causatif", "/dict/prendre", "/atlas", "/grammar", "/me", "/w/prendre", "/dict/%C3%A9t%C3%A9"]) {
+    for (const path of ["/grammar/causatif", "/dict/prendre", "/atlas", "/grammar", "/me", "/w/prendre", "/dict/%C3%A9t%C3%A9", "/communication", "/communication/commander-repas"]) {
       const res = await handleFetch(new Request(`${ORIGIN}${path}?x=1`), env);
       assert.equal(res.status, 200, path);
       assert.match(res.headers.get("Content-Type") ?? "", /text\/html/);
@@ -659,7 +659,7 @@ describe("worker routing", () => {
     const head = await handleFetch(new Request(`${ORIGIN}/grammar/causatif`, { method: "HEAD" }), env);
     assert.equal(head.status, 200);
 
-    for (const path of ["/atlas/missing.json", "/dict/missing.json", "/grammar/x/y", "/nope"]) {
+    for (const path of ["/atlas/missing.json", "/dict/missing.json", "/grammar/x/y", "/communication/a/b", "/communication/missing.json", "/nope"]) {
       const res = await handleFetch(new Request(`${ORIGIN}${path}`), env);
       assert.equal(res.status, 404, path);
     }
@@ -675,6 +675,9 @@ describe("worker routing", () => {
   it("classifies SPA routes", () => {
     assert.equal(isSpaRoute("/grammar/causatif"), true);
     assert.equal(isSpaRoute("/lounge"), true);
+    assert.equal(isSpaRoute("/communication"), true);
+    assert.equal(isSpaRoute("/communication/saluer-aborder"), true);
+    assert.equal(isSpaRoute("/communication/a/b"), false);
     assert.equal(isSpaRoute("/w"), false);
     assert.equal(isSpaRoute("/atlas/entries"), false);
     assert.equal(isSpaRoute("/assets/app.js"), false);

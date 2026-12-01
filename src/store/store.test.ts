@@ -292,9 +292,11 @@ test("SYS-5: cross-tab storage event keeps in-memory heavy texts/essays and neve
   assert.equal(before?.texts?.length, 1);
   assert.equal(before?.essays?.length, 1);
 
-  // Another tab writes a compact progress payload (without texts/essays) to localStorage
+  // Another tab (which took this tab's reset, so it carries the same replace generation) writes a compact progress
+  // payload (without texts/essays) to localStorage
   const otherTab = compactProgressForLocalStorage({
     ...emptyProgress(ds),
+    replacedAt: store.get().progress.replacedAt,
     cards: { bonjour: card as never },
     texts: [t1],
     essays: [e1],

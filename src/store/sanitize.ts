@@ -9,6 +9,8 @@ import { sanitizePlacement } from "../lib/placement-schema";
 import { POS_OPTIONS } from "../lib/pos";
 import { sanitizeTexts } from "../lib/reader-schema";
 import { sanitizeCustomExpr, sanitizeCustomGrammar, sanitizeGrammarDecks, sanitizeGrammarOverlays } from "../lib/study-items-schema";
+import { sanitizeCommCardLinks, sanitizeCommOverlays, sanitizeCustomCommScenarios, sanitizeCustomCommTopics } from "../lib/communication-schema";
+import { cleanupCommOrphans, mergeCustomFields, purgeTombstonedCustomWords } from "./custom-merge";
 import { cleanWikiSources } from "../lib/wiktionary";
 import { ERROR_TYPES, type ErrorType } from "../lib/writing";
 import type { CardState, Grade } from "./srs";
@@ -566,8 +568,25 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
   if (grammarDecks) out.grammarDecks = grammarDecks;
   const customExpr = sanitizeCustomExpr(v.customExpr);
   if (customExpr) out.customExpr = customExpr;
+  const customCommScenarios = sanitizeCustomCommScenarios(v.customCommScenarios);
+  if (customCommScenarios) out.customCommScenarios = customCommScenarios;
+  const customCommTopics = sanitizeCustomCommTopics(v.customCommTopics);
+  if (customCommTopics) out.customCommTopics = customCommTopics;
+  const commOverlays = sanitizeCommOverlays(v.commOverlays);
+  if (commOverlays) out.commOverlays = commOverlays;
+  const commCardLinks = sanitizeCommCardLinks(v.commCardLinks);
+  if (commCardLinks) out.commCardLinks = commCardLinks;
   out.session = sanitizeSession(v.session);
-  return syncFavorites(out);
+  // the copy's own 交际 tombstones apply as a merge would apply them (an item deleted after its last edit is gone, a
+  // link to a deleted card loses to a live one); then topics of a missing custom scenario and links to missing
+  // phrases / cards go, and the link cap applies to the live links
+  const comm = mergeCustomFields(out, {}, out.tombstones);
+  for (const key of ["customCommScenarios", "customCommTopics", "commOverlays", "commCardLinks"] as const) {
+    if (comm[key]) (out as Record<typeof key, unknown>)[key] = comm[key];
+    else delete out[key];
+  }
+  // own word cards a tombstone in this copy deleted (an older copy written over a deletion) go everywhere
+  return syncFavorites(purgeTombstonedCustomWords(cleanupCommOrphans(out)));
 }
 
 export function sanitizeSettings(v: unknown): Settings {

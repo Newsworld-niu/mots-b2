@@ -1,0 +1,904 @@
+/* 交际 (#/communication): overview, topic page and the add / edit form. Loaded with the page (lazy chunk). */
+
+.comm {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.comm > * {
+  min-width: 0;
+}
+
+/* ---------- header ---------- */
+.comm-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 0;
+}
+.comm-head .lede {
+  margin-bottom: 0;
+}
+.comm-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .comm-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 28px;
+  }
+  .comm-head-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- scenario bar ---------- */
+.comm-scenario-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.comm-scenario-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.comm-scenario-chip:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+.comm-scenario-chip small {
+  color: var(--ink-4);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.comm-scenario-chip.is-on {
+  border-color: var(--terra);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font-weight: 600;
+}
+.comm-scenario-chip.is-on small {
+  color: var(--terra-ink);
+}
+.comm-scenario-chip.is-mine {
+  border-style: dashed;
+}
+.comm-scenario-new,
+.comm-scenario-more {
+  background: transparent;
+  color: var(--ink-3);
+}
+/* phone: one row that scrolls sideways, so the search and the first topics stay on the first screen */
+@media (max-width: 759px) {
+  .comm-scenario-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .comm-scenario-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .comm-scenario-chip {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- toolbar ---------- */
+.comm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.comm-search {
+  flex: 1 1 280px;
+}
+.comm-reg-filter {
+  flex: none;
+}
+.comm-mine-chip {
+  flex: none;
+}
+@media (max-width: 759px) {
+  .comm-search {
+    flex-basis: 100%;
+  }
+}
+
+/* ---------- sections ---------- */
+.comm-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.comm-section-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.comm-section-head p {
+  margin: 0;
+}
+.comm-empty {
+  margin: 0;
+}
+.comm-empty-box {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r);
+  text-align: center;
+  color: var(--ink-3);
+}
+.comm-empty-box p {
+  margin: 0;
+}
+.comm-more {
+  justify-self: start;
+  margin-top: 12px;
+}
+.comm-hits {
+  display: grid;
+  min-width: 0;
+}
+
+/* ---------- catalog groups ---------- */
+.comm-catalog {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.comm-group-fr {
+  display: block;
+  color: var(--ink-3);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13.5px;
+}
+.comm-group-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.comm-group-body[hidden] {
+  display: none;
+}
+.comm-group-link {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- topic cards: equal height per row ---------- */
+.comm-topic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+@media (min-width: 760px) {
+  .comm-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .comm-topic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.comm-topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
+}
+.comm-topic-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.comm-topic-card:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.comm-topic-card.is-mine {
+  border-color: color-mix(in oklab, var(--plum) 35%, var(--line));
+}
+.comm-topic-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.comm-level {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  color: var(--sky-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.comm-topic-title {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.comm-topic-fr {
+  color: var(--ink-3);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.comm-topic-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.comm-topic-preview {
+  display: grid;
+  gap: 3px;
+  margin-top: 2px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.comm-topic-preview span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.comm-topic-preview span::before {
+  content: "› ";
+  color: var(--terra);
+}
+.comm-topic-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--terra-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- scenario banner ---------- */
+.comm-scenario {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.comm-banner {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+}
+.comm-banner.is-mine {
+  border-style: dashed;
+}
+.comm-banner-text p {
+  margin: 0;
+}
+.comm-banner-text .eyebrow {
+  margin-bottom: 4px;
+}
+.comm-banner-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.comm-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (min-width: 960px) {
+  .comm-banner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+/* ---------- phrase cards ---------- */
+.comm-phrase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (min-width: 760px) {
+  .comm-phrase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* one phrase: French + speak on top, then 中文 / register beside the deck button, notes below */
+.comm-phrase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "main main"
+    "sub actions"
+    "note note"
+    "reply reply"
+    "source source";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+}
+.comm-phrase.is-mine {
+  border-color: color-mix(in oklab, var(--plum) 35%, var(--line));
+  background: color-mix(in oklab, var(--plum-soft) 35%, var(--card));
+}
+.comm-phrase-grid > .comm-phrase {
+  align-content: start;
+}
+/* beside the dialogue: one panel, phrases divided by lines (keeps both columns about the same height) */
+.comm-phrase-list {
+  display: grid;
+  padding: 2px 4px;
+}
+.comm-phrase-list > .comm-phrase {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 12px;
+}
+.comm-phrase-list > .comm-phrase + .comm-phrase {
+  border-top: 1px solid var(--line);
+}
+.comm-phrase-list > .comm-phrase.is-mine {
+  background: color-mix(in oklab, var(--plum-soft) 35%, transparent);
+}
+.comm-phrase-main {
+  grid-area: main;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.comm-phrase-fr {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.comm-phrase-speak {
+  flex: none;
+}
+.comm-phrase-sub {
+  grid-area: sub;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  margin: 0;
+}
+.comm-phrase-zh {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.comm-reg {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.comm-reg-formel {
+  background: var(--sky-soft);
+  color: var(--sky-ink);
+}
+.comm-reg-courant {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.comm-reg-familier {
+  background: var(--ochre-soft);
+  color: var(--ochre-ink);
+}
+.comm-phrase-note {
+  grid-area: note;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.comm-phrase-reply {
+  grid-area: reply;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 8px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.comm-phrase-reply-label {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.comm-phrase-reply > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.comm-phrase-source {
+  grid-area: source;
+  color: var(--terra-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.comm-phrase-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.comm-phrase-actions .btn.is-done {
+  color: var(--sage-ink);
+}
+/* 已在卡组 is a state, not a dead button: full strength on its own soft tint (the global .btn:disabled fade would drop it below AA) */
+.comm-phrase-actions .btn.is-done:disabled {
+  opacity: 1;
+  background: var(--sage-soft);
+  border-color: transparent;
+}
+.comm .chip-mine {
+  color: var(--sky-ink);
+}
+/* a phrase of the learner's (deck button + edit + delete) puts its actions on their own row, so the 中文 keeps the width:
+   always in the phrase grid (two columns from 760px), and in the list too until the list sits beside the dialogue */
+.comm-phrase-grid > .comm-phrase.is-mine {
+  grid-template-areas:
+    "main main"
+    "sub sub"
+    "note note"
+    "reply reply"
+    "source source"
+    "actions actions";
+}
+.comm-phrase-grid > .comm-phrase.is-mine .comm-phrase-actions {
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+@media (max-width: 1199px) {
+  .comm-phrase.is-mine {
+    grid-template-areas:
+      "main main"
+      "sub sub"
+      "note note"
+      "reply reply"
+      "source source"
+      "actions actions";
+  }
+  .comm-phrase.is-mine .comm-phrase-actions {
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+}
+.comm-icon-btn {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- topic page ---------- */
+.comm-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-4);
+}
+.comm-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.comm-topic-head {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+}
+.comm-topic-head.is-mine {
+  border-color: color-mix(in oklab, var(--plum) 35%, var(--line));
+}
+.comm-topic-h1 {
+  margin: 8px 0 2px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.comm-topic-h1-fr {
+  margin: 0 0 8px;
+  color: var(--ink-3);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+}
+.comm-topic-lede {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.comm-topic-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: start;
+}
+@media (min-width: 960px) {
+  .comm-topic-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .comm-topic-head-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* two parts: tips + dialogue beside the first phrases, then every further phrase across the full width */
+.comm-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.comm-work-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.comm-work-main {
+  min-width: 0;
+  scroll-margin-top: calc(var(--top) + 16px);
+}
+.comm-more-grid {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.comm-more-grid .comm-section-title {
+  margin-bottom: 10px;
+}
+/* side by side only from 1200px (as the grammar home and today grids): below, with the sidebar taking 236px, the
+   dialogue column would be too narrow, so the dialogue runs full width and 跳到常用表达 stays */
+@media (min-width: 1200px) {
+  .comm-work {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 20px;
+  }
+  .comm-work-side {
+    position: sticky;
+    top: calc(var(--top) + 16px);
+  }
+  .comm-jump {
+    display: none;
+  }
+}
+.comm-full {
+  min-width: 0;
+  scroll-margin-top: calc(var(--top) + 16px);
+}
+/* 跳到常用表达 moves focus to the section (tabindex -1): no ring for a pointer jump, the ring stays for keyboard focus */
+#comm-phrases:focus:not(:focus-visible) {
+  outline: none;
+}
+/* a topic without a dialogue: its tips full width above the phrase grid */
+.comm-tips-wide ul {
+  max-width: 72ch;
+}
+
+.comm-tips {
+  padding: 16px 18px;
+}
+.comm-tips ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.comm-dialogue {
+  padding: 16px 18px;
+}
+.comm-dialogue .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.comm-lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.comm-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+/* a line without a speaker: the text takes the first column (never squeezed into the speaker's auto column) */
+.comm-line.is-nospeaker {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+/* a speaker label may carry the setting ("Wei (courriel)"): it wraps inside the pill instead of being cut */
+.comm-speaker {
+  min-width: 0;
+  max-width: 132px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.comm-line.is-b .comm-speaker {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.comm-line-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.comm-line-fr {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.comm-line-zh {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* phone: the speaker sits on its own row above the line, so the French keeps the full width */
+@media (max-width: 559px) {
+  .comm-line:not(.is-nospeaker) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "speaker speak"
+      "body speak";
+    row-gap: 4px;
+  }
+  .comm-line:not(.is-nospeaker) > .comm-speaker {
+    grid-area: speaker;
+    justify-self: start;
+    max-width: 100%;
+  }
+  .comm-line:not(.is-nospeaker) > .comm-line-body {
+    grid-area: body;
+  }
+  .comm-line:not(.is-nospeaker) > .comm-line-speak {
+    grid-area: speak;
+  }
+}
+
+.comm-note {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+}
+.comm-note textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.comm-note-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.comm-clear {
+  margin: -6px 0 0;
+  text-align: right;
+}
+
+.comm-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.comm-pager-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.comm-pager-link span {
+  display: grid;
+  min-width: 0;
+}
+.comm-pager-link small {
+  color: var(--ink-4);
+  font-size: 12px;
+  font-weight: 500;
+}
+.comm-pager-link.is-next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* ---------- form ---------- */
+.comm-form-wrap {
+  display: grid;
+  gap: 14px;
+}
+.comm-form-tabs {
+  width: 100%;
+}
+.comm-form-tabs button {
+  flex: 1;
+}
+.comm-form select {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.comm-form-inline {
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+}
+.comm-form-seg {
+  flex-wrap: wrap;
+}
+.comm-form-rows {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.comm-form-rows legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+.comm-form-rows .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+}
+.comm-form-row,
+.comm-form-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.comm-form-line {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.comm-form-line > :not(.icon-btn) {
+  grid-column: 1;
+}
+.comm-form-line > .icon-btn {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (min-width: 760px) {
+  .comm-form-line {
+    grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  }
+  .comm-form-line > :not(.icon-btn) {
+    grid-column: auto;
+  }
+  .comm-form-line > .icon-btn {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .comm-form-line:not(:has(.comm-form-speaker)) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 96px auto;
+  }
+}
+.comm-form-row input,
+.comm-form-line input {
+  min-width: 0;
+}
+/* what AI 一键补全 wrote for a phrase row (usage tip, reply): saved with it, shown under the row */
+.comm-form-line > .comm-form-row-extra {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

@@ -88,6 +88,8 @@ try {
     assertCheck("Suite A: home loads zero requests to atlas/grammar.json", grammarHits.length === 0, `hits=${grammarHits.length}`);
     assertCheck("Suite A: home loads zero requests to atlas/families.json", familiesHits.length === 0, `hits=${familiesHits.length}`);
     assertCheck("Suite A: home loads atlas/grammar-meta.json HTTP 200", meta200.length >= 1, `hits=${meta200.length}`);
+    const commHits = reqs.filter((u) => /\/assets\/[^/]*(?:communication|Communication|CommForm)[^/]*\.js(?:\?|$)/.test(u));
+    assertCheck("Suite A: home loads zero 交际 content / page chunks", commHits.length === 0, JSON.stringify(commHits));
 
     const swStatus = await page.evaluate(async () => {
       if (!("serviceWorker" in navigator)) return { supported: false, active: false, controlled: false };
@@ -132,6 +134,23 @@ try {
         return { len: txt.length, crashed };
       });
       assertCheck(`Suite A: offline ${hash} renders without ErrorBoundary`, info.len > 40 && !info.crashed, JSON.stringify(info));
+    }
+    // 交际 never opened online: offline, its first visit still renders a topic from the service worker cache and opens the form
+    {
+      await page.goto(BASE + "#/communication?t=saluer-aborder", { waitUntil: "domcontentloaded" });
+      const rendered = await page
+        .waitForFunction(() => /Excusez-moi de vous déranger\./.test(document.body.innerText || ""), null, { timeout: 15000 })
+        .then(() => true)
+        .catch(() => false);
+      let formOpened = false;
+      if (rendered) {
+        await page.locator(".comm-topic-head").getByRole("button", { name: /添加表达/ }).click();
+        formOpened = await page
+          .waitForSelector(".comm-form", { timeout: 10000 })
+          .then(() => true)
+          .catch(() => false);
+      }
+      assertCheck("Suite A: offline first visit to #/communication?t=saluer-aborder renders the phrases and opens 添加表达", rendered && formOpened, JSON.stringify({ rendered, formOpened }));
     }
     assertCheck("Suite A: zero uncaught pageerrors online or offline", errors.length === 0 && offlineErrors.length === 0, JSON.stringify([...errors, ...offlineErrors]));
     await ctx.close();
@@ -527,7 +546,7 @@ try {
     }
   }
 
-  // Suite C: 390x844 mobile layout & 5-tab nav gate
+  // Suite C: 390x844 mobile layout & 6-tab nav gate (360 / 390 bottom bar, 760 top bar)
   {
     const ctxMob = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "zh-CN" });
     await ctxMob.addInitScript((s) => {
@@ -543,9 +562,66 @@ try {
     await pageMob.goto(BASE, { waitUntil: "networkidle" });
     await pageMob.waitForSelector(".tabbar a");
     const mobNav = (await pageMob.locator(".tabbar a").allInnerTexts()).map((x) => x.trim());
-    assertCheck("Suite C: mobile 390px tabbar shows 5 unified tabs", JSON.stringify(mobNav) === JSON.stringify(["今日", "应试", "词库", "语法", "我的"]), JSON.stringify(mobNav));
+    assertCheck("Suite C: mobile 390px tabbar shows 6 unified tabs", JSON.stringify(mobNav) === JSON.stringify(["今日", "应试", "词库", "语法", "交际", "我的"]), JSON.stringify(mobNav));
 
-    const routes = ["#/", "#/practice", "#/dict", "#/grammar", "#/conj", "#/me", "#/mock", "#/reflow", "#/read", "#/learn"];
+    /** The boxes of a nav's items (and any other top-bar items): none overlaps another, none leaves the screen, labels stay on one line. */
+    const navBoxes = (sel) =>
+      pageMob.evaluate((selector) => {
+        const els = [...document.querySelectorAll(selector)].filter((el) => el.getBoundingClientRect().width > 0);
+        const boxes = els.map((el) => {
+          const r = el.getBoundingClientRect();
+          const label = el.querySelector("span") ?? el;
+          const lineH = parseFloat(getComputedStyle(label).lineHeight) || 16;
+          return { t: (el.textContent || "").trim() || el.getAttribute("aria-label") || el.tagName, l: r.left, r: r.right, top: r.top, b: r.bottom, wrapped: label.getBoundingClientRect().height > lineH * 1.6 };
+        });
+        const overlaps = [];
+        for (let i = 0; i < boxes.length; i++)
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i];
+            const b = boxes[j];
+            if (a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.top < b.b - 0.5 && b.top < a.b - 0.5) overlaps.push([a.t, b.t]);
+          }
+        return {
+          count: boxes.length,
+          overlaps,
+          outside: boxes.filter((x) => x.l < -0.5 || x.r > document.documentElement.clientWidth + 0.5).map((x) => x.t),
+          wrapped: boxes.filter((x) => x.wrapped).map((x) => x.t),
+          sw: document.documentElement.scrollWidth,
+          cw: document.documentElement.clientWidth,
+        };
+      }, sel);
+    for (const width of [390, 360]) {
+      await pageMob.setViewportSize({ width, height: width === 360 ? 800 : 844 });
+      await pageMob.goto(BASE + "#/communication", { waitUntil: "networkidle" });
+      await pageMob.waitForTimeout(300);
+      const tab = await navBoxes(".tabbar a");
+      assertCheck(
+        `Suite C: ${width}px bottom bar holds 6 tabs on one line without overlap or overflow`,
+        tab.count === 6 && !tab.overlaps.length && !tab.outside.length && !tab.wrapped.length && tab.sw <= tab.cw,
+        JSON.stringify(tab),
+      );
+    }
+    await pageMob.setViewportSize({ width: 760, height: 900 });
+    await pageMob.goto(BASE + "#/communication", { waitUntil: "networkidle" });
+    await pageMob.waitForTimeout(300);
+    const top = await navBoxes(".topbar-logo, .topnav a, .topbar-tools > *");
+    const topNav = (await pageMob.locator(".topnav a").allInnerTexts()).map((x) => x.trim());
+    const oneLine = await pageMob.evaluate(() => {
+      const items = [...document.querySelectorAll(".topbar-logo, .topnav a, .topbar-tools > *")].filter((el) => el.getBoundingClientRect().width > 0);
+      const mids = items.map((el) => {
+        const r = el.getBoundingClientRect();
+        return (r.top + r.bottom) / 2;
+      });
+      return Math.max(...mids) - Math.min(...mids) < 12;
+    });
+    assertCheck(
+      "Suite C: 760px top bar fits the logo, 6 pillars, search, ambience and theme on one line without overlap or overflow",
+      JSON.stringify(topNav) === JSON.stringify(["今日", "应试", "词库", "语法", "交际", "我的"]) && oneLine && !top.overlaps.length && !top.outside.length && !top.wrapped.length && top.sw <= top.cw,
+      JSON.stringify({ topNav, oneLine, ...top }),
+    );
+    await pageMob.setViewportSize({ width: 390, height: 844 });
+
+    const routes = ["#/", "#/practice", "#/dict", "#/grammar", "#/conj", "#/me", "#/mock", "#/reflow", "#/read", "#/learn", "#/communication", "#/communication?t=decliner-negocier"];
     const overflows = [];
     for (const r of routes) {
       await pageMob.goto(BASE + r, { waitUntil: "networkidle" });
@@ -556,7 +632,94 @@ try {
       }));
       if (ov.sw > ov.cw) overflows.push({ route: r, ...ov });
     }
-    assertCheck("Suite C: 390x844 zero horizontal overflow across all 10 routes", overflows.length === 0, JSON.stringify(overflows));
+    assertCheck(`Suite C: 390x844 zero horizontal overflow across all ${routes.length} routes`, overflows.length === 0, JSON.stringify(overflows));
+
+    // 360 px: a 交际 topic page with one of the learner's own phrases (deck button + edit + delete) and a long reply
+    {
+      await pageMob.setViewportSize({ width: 360, height: 800 });
+      await pageMob.goto(BASE + "#/communication?t=commander-repas", { waitUntil: "networkidle" });
+      await pageMob.locator(".comm-topic-head").getByRole("button", { name: /添加表达/ }).click();
+      await pageMob.waitForSelector(".comm-form", { timeout: 10000 });
+      await pageMob.getByLabel("法语表达").fill("Est-ce que vous pourriez me conseiller un vin qui accompagne bien ce plat, s'il vous plaît ?");
+      await pageMob.getByLabel("中文意思").fill("能推荐一款配这道菜的葡萄酒吗？我对酒不太了解，想听听店员的意见。");
+      await pageMob.getByLabel("对方可能的回应").fill("Avec plaisir : je vous propose un petit côtes-du-rhône, très souple et parfait avec le bœuf.");
+      await pageMob.locator(".comm-form").getByRole("button", { name: "添加", exact: true }).click();
+      await pageMob.waitForSelector(".comm-phrase.is-mine", { timeout: 10000 });
+      await pageMob.waitForTimeout(300);
+      const own = await pageMob.evaluate(() => {
+        const cw = document.documentElement.clientWidth;
+        const card = document.querySelector(".comm-phrase.is-mine");
+        const box = (sel) => {
+          const el = card?.querySelector(sel);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { l: r.left, r: r.right, w: r.width, top: r.top, b: r.bottom };
+        };
+        const zh = box(".comm-phrase-zh");
+        const actions = box(".comm-phrase-actions");
+        const reply = box(".comm-phrase-reply");
+        return {
+          sw: document.documentElement.scrollWidth,
+          cw,
+          zh,
+          actions,
+          reply,
+          // the actions sit on their own row below the 中文, and nothing of the card leaves the screen
+          actionsBelow: !!zh && !!actions && actions.top >= zh.b - 0.5,
+          inside: [zh, actions, reply].every((b) => b && b.l >= -0.5 && b.r <= cw + 0.5),
+        };
+      });
+      assertCheck(
+        "Suite C: 360px 交际 topic page with an own phrase: zero horizontal overflow, its actions on their own row, the 中文 and reply inside the screen",
+        own.sw <= own.cw && own.actionsBelow && own.inside && (own.zh?.w ?? 0) > 200,
+        JSON.stringify(own),
+      );
+      // 360 px: each dialogue speaker sits on its own row above its line, so the French keeps (nearly) the full width
+      const lines = await pageMob.evaluate(() =>
+        [...document.querySelectorAll(".comm-line:not(.is-nospeaker)")].map((li) => {
+          const sp = li.querySelector(".comm-speaker")?.getBoundingClientRect();
+          const fr = li.querySelector(".comm-line-fr")?.getBoundingClientRect();
+          return sp && fr ? { above: sp.bottom <= fr.top + 0.5, frW: Math.round(fr.width) } : null;
+        }),
+      );
+      assertCheck(
+        "Suite C: 360px 交际 dialogue: every speaker above its line, the French at least 220px wide",
+        lines.length > 0 && lines.every((l) => l && l.above && l.frW >= 220),
+        JSON.stringify(lines.slice(0, 4)),
+      );
+      // 1024 px (sidebar shown): one column — the dialogue full width, 跳到常用表达 kept, an own phrase's actions on their
+      // own row; from 1200 px the dialogue and the first phrases sit side by side and the jump button goes
+      const layoutAt = async (width) => {
+        await pageMob.setViewportSize({ width, height: 900 });
+        await pageMob.waitForTimeout(200);
+        return pageMob.evaluate(() => {
+          const work = document.querySelector(".comm-work");
+          const cols = work ? getComputedStyle(work).gridTemplateColumns.split(" ").filter(Boolean).length : 0;
+          const jump = document.querySelector(".comm-jump");
+          const dlg = document.querySelector(".comm-dialogue")?.getBoundingClientRect();
+          const card = document.querySelector(".comm-phrase-grid > .comm-phrase.is-mine, .comm-phrase.is-mine");
+          const zh = card?.querySelector(".comm-phrase-zh")?.getBoundingClientRect();
+          const actions = card?.querySelector(".comm-phrase-actions")?.getBoundingClientRect();
+          return {
+            sw: document.documentElement.scrollWidth,
+            cw: document.documentElement.clientWidth,
+            cols,
+            jump: !!jump && getComputedStyle(jump).display !== "none",
+            dlgW: Math.round(dlg?.width ?? 0),
+            actionsBelow: !!zh && !!actions && actions.top >= zh.bottom - 0.5,
+          };
+        });
+      };
+      const narrow = await layoutAt(1024);
+      assertCheck(
+        "Suite C: 1024px 交际 topic page: one column, dialogue ≥ 600px wide, 跳到常用表达 shown, own phrase actions on their own row",
+        narrow.sw <= narrow.cw && narrow.cols === 1 && narrow.jump && narrow.dlgW >= 600 && narrow.actionsBelow,
+        JSON.stringify(narrow),
+      );
+      const wide = await layoutAt(1280);
+      assertCheck("Suite C: 1280px 交际 topic page: dialogue beside the phrases, no jump button", wide.sw <= wide.cw && wide.cols === 2 && !wide.jump, JSON.stringify(wide));
+      await pageMob.setViewportSize({ width: 390, height: 844 });
+    }
 
     // 我的 → 云同步 and 我的 → AI 接口 (both carry the AI sync switches) stay within 390 px
     await pageMob.goto(BASE + "#/me", { waitUntil: "networkidle" });

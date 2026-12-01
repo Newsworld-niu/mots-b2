@@ -1,4 +1,4 @@
-import { BookA, Compass, GraduationCap, Layers, User } from "lucide-react";
+import { BookA, Compass, GraduationCap, Layers, MessagesSquare, User } from "lucide-react";
 import type { Route } from "../lib/router";
 
 export interface NavItem {
@@ -13,7 +13,7 @@ export interface NavGroup extends NavItem {
   sub: NavItem[];
 }
 
-/** Five unified pillars across desktop & mobile: 今日 / 应试 / 词库 / 语法 / 我的. */
+/** Six unified pillars across desktop & mobile: 今日 / 应试 / 词库 / 语法 / 交际 / 我的. */
 export const MAIN_NAV: NavGroup[] = [
   {
     page: "today",
@@ -58,6 +58,7 @@ export const MAIN_NAV: NavGroup[] = [
     icon: Layers,
     sub: [{ page: "conj", label: "动词变位", href: "#/conj" }],
   },
+  { page: "communication", label: "交际", href: "#/communication", icon: MessagesSquare, sub: [] },
   { page: "me", label: "我的", href: "#/me", icon: User, sub: [] },
 ];
 

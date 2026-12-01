@@ -2,12 +2,16 @@ import { useRef, useSyncExternalStore } from "react";
 import { migrateAliases as migrateAliasesPure, type AliasMap } from "./aliases";
 import { createBackupActions } from "./backup";
 import { CUSTOM_EXPR_ID, CUSTOM_GRAM_ID } from "../lib/study-items-schema";
+import { COMM_DECK_ID, parseCommCardLink } from "../lib/communication-schema";
 import {
   canonicalJson,
+  cleanupCommOrphans,
   cleanupCustomOrphans,
+  customFieldValues,
   mergeCardStateDet,
   mergeCustomFields,
   mergeTabTombstones,
+  purgeTombstonedCustomWords,
   withCustomFields,
 } from "./custom-merge";
 import { sanitizeProgress, sanitizeSettings } from "./sanitize";
@@ -20,6 +24,7 @@ import {
   progressKey,
   sanitizeTombstones,
   syncFavorites,
+  type Deck,
   type Progress,
   type Settings,
   type State,
@@ -261,8 +266,9 @@ export function flush(opts?: { skipHeavy?: boolean }) {
 }
 
 /**
- * Another tab saved its progress: take it, but merge the learner's own grammar / expression data with this tab's
- * (sets, custom points, overlay notes and drills, custom expressions), so additions made in both tabs at once all
+ * Another tab saved its progress: take it, but merge the learner's own grammar / expression / communication data with
+ * this tab's (sets, custom points, overlay notes and drills, custom expressions, 交际 scenarios / topics / phrases /
+ * notes and phrase → card links), so additions made in both tabs at once all
  * survive. Cards of custom points and expressions this tab created and the other tab has not seen are kept too.
  * Returns `incoming` itself when this tab adds nothing.
  */
@@ -308,11 +314,103 @@ export function mergeTabCustomData(prev: Progress, incoming: Progress): Progress
   const gramTags = carryGramTags(prev.gramTags, next.gramTags, customPoint);
   const expr = carryCards(prev.expr, next.expr, (k) => CUSTOM_EXPR_ID.test(k) && !!fields.customExpr?.[k]);
   if (gram !== next.gram || gramTags !== next.gramTags || expr !== next.expr) next = { ...next, gram, gramTags, expr };
-  next = cleanupCustomOrphans(next);
-  const same =
-    canonicalJson([incoming.customGrammar, incoming.grammarOverlays, incoming.grammarDecks, incoming.customExpr, incoming.tombstones, incoming.gram, incoming.gramTags, incoming.expr, incoming.gramSkip, incoming.essayNotes]) ===
-    canonicalJson([next.customGrammar, next.grammarOverlays, next.grammarDecks, next.customExpr, next.tombstones, next.gram, next.gramTags, next.expr, next.gramSkip, next.essayNotes]);
-  return same ? incoming : next;
+  next = carryCommCards(prev, incoming, next, tombstones, carryCards);
+  // own word cards deleted in either tab go everywhere (an older copy from the other tab never revives them)
+  next = purgeTombstonedCustomWords(cleanupCustomOrphans(next));
+  const compared = (p: Progress) =>
+    canonicalJson([
+      ...customFieldValues(p),
+      p.tombstones,
+      p.gram,
+      p.gramTags,
+      p.expr,
+      p.gramSkip,
+      p.essayNotes,
+      p.custom,
+      p.decks,
+      p.cards,
+      p.bookmarks,
+      p.mistakes,
+      p.dictFavs,
+      p.session,
+    ]);
+  return compared(incoming) === compared(next) ? incoming : next;
+}
+
+/**
+ * Cross-tab: word cards this tab made (a phrase put into the deck "交际表达") that the other tab has not seen yet. Without
+ * this, the other tab's older copy would drop the new card, its review record, its place in "交际表达" and its note,
+ * and then the phrase → card link with them. Kept: the custom words this tab holds that the other copy lacks and no
+ * tombstone deleted (with their cards), and the members of this tab's "交际表达" the other copy has not seen — the whole
+ * deck when the other copy has none (and did not delete it), else the words this tab added: the carried cards and the
+ * cards of phrase links the other copy lacks and the merge kept (a link the other tab deleted or unbound by changing the
+ * phrase's French brings nothing back). A word the other tab took out of the deck stays out.
+ */
+function carryCommCards(
+  prev: Progress,
+  incoming: Progress,
+  next: Progress,
+  tombstones: Record<string, number> | undefined,
+  carryCards: (
+    mine: Record<string, Progress["cards"][string]> | undefined,
+    theirs: Record<string, Progress["cards"][string]> | undefined,
+    own: (k: string) => boolean,
+  ) => Record<string, Progress["cards"][string]> | undefined,
+): Progress {
+  const deletedAfter = (key: string, at: number) => {
+    const td = tombstones?.[key];
+    return typeof td === "number" && td > at;
+  };
+  const carried = new Set<string>();
+  let custom = next.custom;
+  for (const [id, w] of Object.entries(prev.custom ?? {})) {
+    if (incoming.custom?.[id] || deletedAfter(`custom:${id}`, w.created)) continue;
+    carried.add(id);
+    custom = { ...(custom ?? {}), [id]: w };
+  }
+  let out = next;
+  if (carried.size) {
+    const cards = carryCards(prev.cards, next.cards, (k) => carried.has(k)) ?? next.cards;
+    out = { ...out, custom, cards };
+  }
+  // links the merge left dead (phrase / topic / scenario deleted, French changed, card gone) go before they are read
+  out = cleanupCommOrphans(out);
+  // each side's copy of 交际表达 counts only when no tombstone deleted it after it was made
+  const deckTomb = `deck:${COMM_DECK_ID}`;
+  const decks = out.decks ?? [];
+  const mine = prev.decks?.find((d) => d.id === COMM_DECK_ID);
+  const theirs = decks.find((d) => d.id === COMM_DECK_ID);
+  const mineAlive = !!mine && !deletedAfter(deckTomb, mine.created);
+  const theirsAlive = !!theirs && !deletedAfter(deckTomb, theirs.created);
+  const others = () => decks.filter((d) => d.id !== COMM_DECK_ID);
+  if (!mineAlive && !theirsAlive) return theirs ? { ...out, decks: others() } : out;
+  if (!theirsAlive) return { ...out, decks: [...others(), mine!] };
+  if (!mineAlive) return out;
+  const wordDeleted = (w: string) => {
+    if (!/^u-/.test(w)) return false;
+    const td = tombstones?.[`custom:${w}`];
+    if (typeof td !== "number") return false;
+    const word = out.custom?.[w] ?? prev.custom?.[w];
+    return word ? td > word.created : td > 0;
+  };
+  const unseenLinks = new Set<string>();
+  for (const [phrase, raw] of Object.entries(prev.commCardLinks ?? {})) {
+    // only a link that survived the merge and that the other copy has not seen brings its card back into the deck
+    if (out.commCardLinks?.[phrase] !== raw || incoming.commCardLinks?.[phrase] === raw) continue;
+    const link = parseCommCardLink(raw);
+    if (link && !wordDeleted(link.wordId)) unseenLinks.add(link.wordId);
+  }
+  const own = mine!;
+  const their = theirs!;
+  const add = own.words.filter((w) => !their.words.includes(w) && (carried.has(w) || unseenLinks.has(w)));
+  const created = Math.max(own.created, their.created);
+  if (!add.length && created === their.created) return out;
+  const merged: Deck = { ...their, created, words: [...their.words, ...add] };
+  for (const w of add) {
+    if (own.note?.[w]) merged.note = { ...(merged.note ?? {}), [w]: own.note[w] };
+    if (own.sense?.[w] !== undefined) merged.sense = { ...(merged.sense ?? {}), [w]: own.sense[w] };
+  }
+  return { ...out, decks: decks.map((d) => (d.id === COMM_DECK_ID ? merged : d)) };
 }
 
 export function handleStorageEvent(e: { key: string | null; newValue: string | null }): void {
@@ -330,6 +428,17 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
         state = { ...state, progress: syncFavorites(incoming) };
         emit();
         if (typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
+        return;
+      }
+      if ((prev.replacedAt ?? 0) > (incoming.replacedAt ?? 0)) {
+        // this tab replaced the whole progress (reset, import, snapshot restore) after the copy the other tab just
+        // wrote was made: that copy is from before the replace, so nothing of it is taken (the old data would come
+        // back and the replace generation would go backwards). Write this tab's copy back at once so both tabs and
+        // the storage settle on the replaced data.
+        if (loadedId === prev.datasetId) {
+          progressDirty = true;
+          flush();
+        }
         return;
       }
       const texts = incoming.texts?.length ? mergeHeavy(incoming.texts, prev.texts, 60) : prev.texts;
