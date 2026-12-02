@@ -253,3 +253,38 @@ test("Intro: turning 自动播放 on for the card shown reads it once", async ()
   await settle();
   assert.deepEqual(played, ["/audio/site.mp3"], "not again for the same card");
 });
+
+test("Feedback: each sense of a word with several is one flex item (number + one span of mixed text)", async () => {
+  go({ page: "learn" }, null, true);
+  startSession([
+    { id: "site", kind: "dictation" },
+    { id: "lieu", kind: "intro" },
+  ]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  act(() => {
+    addToCard("site", { sense: { pos: "n.m.", zh: "场所；地点（le site强调地点）" } });
+  });
+  await settle();
+  const input = document.querySelector<HTMLInputElement>(".learn-stage input")!;
+  act(() => {
+    const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(input), "value")!.set!;
+    set.call(input, "site");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  act(() => {
+    if (input.form) input.form.requestSubmit();
+    else input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  });
+  await settle();
+  const senses = [...document.querySelectorAll<HTMLElement>(".feedback-sense")];
+  assert.equal(senses.length, 2, "both senses shown");
+  for (const s of senses) {
+    assert.equal(s.childNodes.length, 2, "the number and one span, no loose tokens");
+    assert.equal(s.children[0].tagName, "B");
+    assert.equal(s.children[1].tagName, "SPAN");
+  }
+  const mixed = senses[1].children[1];
+  assert.equal(mixed.textContent, "场所；地点（le site强调地点）");
+  assert.equal(mixed.querySelector('.mx-fr[lang="fr"]')?.textContent, "le site");
+});

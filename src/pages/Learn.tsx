@@ -24,6 +24,7 @@ import { AmbiencePicker } from "../ui/Ambience";
 import { Ring } from "../ui/Ring";
 import { Speak } from "../ui/Speak";
 import { shareSession } from "../ui/shareSession";
+import { MixedText } from "../ui/MixedText";
 
 export function Learn() {
   const atlas = useAtlas();
@@ -831,10 +832,17 @@ function Feedback({
               ? entry.senses.slice(0, 4).map((s, i) => (
                   <span key={i} className="feedback-sense">
                     <b>{i + 1}</b>
-                    {s.zh}
+                    {/* one flex item: the mixed text is a run of nodes, never split into narrow columns */}
+                    <span>
+                      <MixedText text={s.zh} />
+                    </span>
                   </span>
                 ))
-              : `${entry.senses[0].pos} ${entry.senses[0].zh}`}
+              : (
+                  <>
+                    {entry.senses[0].pos} <MixedText text={entry.senses[0].zh} />
+                  </>
+                )}
           </p>
           {entry.ex[0] && (
             <p className="feedback-ex" lang="fr">
@@ -844,7 +852,12 @@ function Feedback({
           {(entry.syn.length > 0 || entry.tip) && (
             <p className="feedback-meta">
               {entry.syn.length > 0 && <span>近义：{entry.syn.slice(0, 2).join(" · ")}</span>}
-              {entry.tip && <span>提示：{entry.tip.split("\n")[0]}</span>}
+              {entry.tip && (
+                <span>
+                  提示：
+                  <MixedText text={entry.tip.split("\n")[0]} />
+                </span>
+              )}
             </p>
           )}
         </div>
