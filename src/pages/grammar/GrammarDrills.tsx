@@ -34,7 +34,7 @@ import { AccentKeys } from "../../ui/AccentKeys";
 import { confirmAction } from "../../ui/ConfirmSheet";
 import { Speak } from "../../ui/Speak";
 import { gradeRound, tagNumber, useNextKeys, type Answered, type Graded, type Pending, type Result, type RunSpec, type Step } from "./helpers";
-import { FormulaBlock, PitfallList, RichGrammarText, RuleBody } from "./RichGrammar";
+import { FormulaBlock, MixedGrammarText, PitfallList, RichGrammarText, RuleBody } from "./RichGrammar";
 
 export function Session({
   data,
@@ -740,7 +740,7 @@ function TransformQuestion({ point, drill, pending, onAnswer, onNext, onAmend, o
  * 对应语法规则速览: the rule or trap the drill trains, right inside the question (open after a wrong answer).
  * The toggle does not take focus on click, so Enter / space still go on to the next question.
  */
-function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill: Drill; defaultOpen: boolean }) {
+export function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill: Drill; defaultOpen: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   const g = drill.g ?? "";
   const n = Number(g.slice(1));
@@ -760,7 +760,7 @@ function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill:
     title = `${tagNumber(g)} · ${stripGrammarMarks(rule.h)}`;
     body = (
       <>
-        <RuleBody text={rule.text} compact />
+        <RuleBody text={rule.text} lead={rule.lead} sections={rule.sections} compact foldReadingNotes />
         {rule.formula && rule.formula.length > 0 && <FormulaBlock formulas={rule.formula} />}
         {rule.ex[0] && (
           <p className="gram-glance-ex">
@@ -775,7 +775,7 @@ function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill:
     body = (
       <>
         <p>
-          <RichGrammarText text={trap} />
+          <MixedGrammarText text={trap} />
         </p>
         {pitfalls.length > 0 && <PitfallList pitfalls={pitfalls.slice(0, 2)} />}
       </>
@@ -784,7 +784,7 @@ function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill:
     title = "本点口诀";
     body = (
       <p>
-        <RichGrammarText text={point.motto ?? point.intro} />
+        <MixedGrammarText text={point.motto ?? point.intro} />
       </p>
     );
   }

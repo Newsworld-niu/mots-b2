@@ -1731,7 +1731,7 @@
   display: grid;
   gap: 8px;
 }
-.gram-rule-points li {
+.gram-rule-points > li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 10px;
@@ -1758,7 +1758,7 @@
   min-width: 0;
   font-size: 15px;
   line-height: 1.75;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .gram-rule-subhead {
   margin-right: 2px;
@@ -1778,7 +1778,7 @@
 .gram-rule-body.is-compact .gram-rule-points {
   gap: 6px;
 }
-.gram-rule-body.is-compact .gram-rule-points li {
+.gram-rule-body.is-compact .gram-rule-points > li {
   gap: 8px;
   padding: 6px 10px 6px 8px;
 }
@@ -1791,6 +1791,291 @@
 .gram-rule-body.is-compact .gram-rule-point {
   font-size: inherit;
   line-height: 1.65;
+}
+.gram-rule-body.is-compact .gram-rule-headrow .gram-rule-step {
+  margin-top: 0;
+}
+
+/* a step or section with a short title: number, title and subtitle on a top row, the text below at full width */
+.gram-rule-points > li.has-head {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 10px 12px;
+}
+.gram-rule-headrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.gram-rule-headrow .gram-rule-step {
+  margin-top: 0;
+}
+.gram-rule-headrow .gram-rule-subhead {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.gram-rule-subtitle {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gram-rule-sec.is-plain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+.gram-rule-group {
+  margin-top: 4px;
+  font-weight: 650;
+}
+
+/* layer 0 inside Chinese text: a pronunciation, a wrong form, a hyphenated form kept on one line */
+.gram-ipa {
+  font-size: 0.86em;
+  color: var(--ink-3);
+}
+.gram-fr-keep {
+  white-space: nowrap;
+}
+.gram-wrong-inline {
+  color: var(--terra-ink);
+  text-decoration-color: color-mix(in oklab, var(--terra) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+/* a marked word inside a wrong form: struck through like the rest, never on a pill */
+.gram-wrong-inline .gm-pill,
+.gram-fix-wrong s .gm-pill {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* blocks of a structured rule */
+.gram-rule-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.gram-rule-blocks p {
+  margin: 0;
+}
+.gram-blk-label {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.gram-blk-fr {
+  font-family: var(--serif);
+  font-size: 15.5px;
+}
+.gram-blk-ex {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-width: 0;
+}
+.gram-blk-ex ul,
+.gram-blk-contrast ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gram-blk-ex.is-chips ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gram-blk-ex.is-chips li {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  line-height: 1.6;
+}
+.gram-blk-ex.is-lines ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.gram-blk-ex.is-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--line-strong);
+  line-height: 1.65;
+}
+.gram-blk-eq {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.gram-blk-zh,
+.gram-blk-sub {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.gram-blk-ex.is-lines .gram-blk-zh {
+  flex-basis: 100%;
+}
+.gram-blk-fix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+}
+.gram-fix-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.gram-fix-wrong,
+.gram-fix-right {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.gram-fix-wrong s {
+  color: var(--terra-ink);
+  text-decoration-color: color-mix(in oklab, var(--terra) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+.gram-fix-sep {
+  color: var(--ink-3);
+}
+.gram-fix-x,
+.gram-fix-ok {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gram-fix-x {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.gram-fix-ok {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.gram-fix-right {
+  color: var(--sage-ink);
+}
+.gram-fix-arrow {
+  color: var(--ink-3);
+  font-family: var(--sans);
+}
+.gram-fix-note {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.gram-blk-contrast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.gram-blk-contrast ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.gram-blk-contrast li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+}
+.gram-contrast-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.gram-contrast-tag {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.gram-contrast-note {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+@media (min-width: 560px) {
+  .gram-blk-contrast ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.gram-blk-note {
+  padding: 6px 12px;
+  border-left: 3px solid var(--sage);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--sage-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.gram-blk-note.is-warn {
+  border-left-color: var(--ochre);
+  background: var(--ochre-soft);
+}
+.gram-blk-note.is-reading {
+  border-left-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.gram-blk-note-label {
+  margin-right: 2px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.gram-blk-note.is-fold summary {
+  color: var(--ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.gram-blk-note.is-fold p {
+  margin-top: 4px;
+}
+.gram-rule-body.is-compact .gram-rule-points > li.has-head {
+  gap: 4px;
+  padding: 6px 10px;
+}
+.gram-rule-body.is-compact .gram-rule-headrow .gram-rule-subhead,
+.gram-rule-body.is-compact .gram-rule-blocks {
+  font-size: inherit;
+  line-height: 1.65;
+}
+.gram-rule-body.is-compact .gram-blk-fr,
+.gram-rule-body.is-compact .gram-fix-line {
+  font-size: 1.03em;
 }
 .gram-examples {
   list-style: none;
@@ -2170,7 +2455,7 @@
 .gram-glance-ex small {
   color: var(--ink-3);
 }
-.gram-glance .gram-rule-points li {
+.gram-glance .gram-rule-points > li {
   background: var(--card);
 }
 .gram-summary .typing-done {
@@ -3384,6 +3669,9 @@ button.rw.is-picked {
   margin: 4px 0 0;
   white-space: pre-line;
 }
+.gram-user-note .gram-rule-body {
+  margin-top: 4px;
+}
 .gram-nodrills {
   display: grid;
   gap: 8px;
@@ -3422,14 +3710,14 @@ button.rw.is-picked {
   list-style: decimal;
   padding-left: 22px;
 }
-.gram-overlay-notes li,
-.gram-overlay-pits li,
-.gram-overlay-drills li,
-.gram-overlay-examples li {
+.gram-overlay-notes > li,
+.gram-overlay-pits > li,
+.gram-overlay-drills > li,
+.gram-overlay-examples > li {
   position: relative;
   padding-right: 64px;
 }
-.gram-overlay-notes li {
+.gram-overlay-notes > li {
   padding: 10px 64px 10px 12px;
   border-radius: var(--r);
   background: var(--sky-soft);
@@ -3440,17 +3728,17 @@ button.rw.is-picked {
   white-space: pre-line;
   line-height: 1.6;
 }
-.gram-overlay-pits li {
+.gram-overlay-pits > li {
   display: grid;
   gap: 2px;
   padding-top: 8px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
-.gram-overlay-pits s {
+.gram-overlay-pits > li > s {
   color: var(--terra-ink);
 }
-.gram-overlay-pits span {
+.gram-overlay-pits > li > span[lang="fr"] {
   color: var(--sage-ink);
 }
 .gram-overlay-pits small {
@@ -4286,10 +4574,10 @@ button.rw.is-picked {
   .gram-own-tools .btn {
     flex: 1 1 auto;
   }
-  .gram-overlay-notes li,
-  .gram-overlay-pits li,
-  .gram-overlay-drills li,
-  .gram-overlay-examples li {
+  .gram-overlay-notes > li,
+  .gram-overlay-pits > li,
+  .gram-overlay-drills > li,
+  .gram-overlay-examples > li {
     padding-right: 60px;
   }
 }

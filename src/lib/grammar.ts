@@ -36,12 +36,51 @@ export const GRAMMAR_CATEGORY_LABEL: Record<GrammarCategory, string> = {
 
 export const GRAMMAR_CATEGORIES = Object.keys(GRAMMAR_CATEGORY_LABEL) as GrammarCategory[];
 
+/** One French form or sentence of an examples block (written without a leading « * »). */
+export interface GrammarSpecimen {
+  fr: string;
+  /** Pronunciation without the brackets: « pʁɑ̃.tɛl » is shown as [pʁɑ̃.tɛl]. */
+  ipa?: string;
+  /** An equivalent form: shown as « fr = alt ». */
+  alt?: string;
+  zh?: string;
+  note?: string;
+}
+
+/** The ordered blocks of one section of a structured rule. */
+export type GrammarRuleBlock =
+  | { kind: "rule"; text: string }
+  | { kind: "examples"; label?: string; layout?: "chips" | "lines"; items: (string | GrammarSpecimen)[] }
+  /** A wrong form (no hand-written « * ») and the right one. */
+  | { kind: "correction"; wrong: string | string[]; right: string; note?: string }
+  /** Forms that are all right, side by side (never red / green, never struck through). */
+  | { kind: "contrast"; label?: string; items: { fr: string; tag?: string; note: string }[] }
+  | { kind: "note"; tone?: "warn" | "reading" | "tip"; label?: string; text: string };
+
+export interface GrammarRuleSection {
+  /** Sections of one group are counted from ① together; a new group starts again from ①. */
+  group?: string;
+  title?: string;
+  subtitle?: string;
+  /** false: a section without a number (a long rule cut in parts). */
+  numbered?: boolean;
+  blocks: GrammarRuleBlock[];
+}
+
 export interface GrammarRule {
   h: string;
+  /**
+   * The whole explanation as one text. For a structured rule it is built from lead + sections (build-grammar), so
+   * older clients, search, marks detection and drill generation read the same content.
+   */
   text: string;
   formula?: string[];
   /** [French, Chinese, optional structural breakdown] */
   ex: ([string, string] | [string, string, string])[];
+  /** A short lead-in before the sections (structured rules only). */
+  lead?: string;
+  /** The explanation as ordered sections and blocks; text is its projection. */
+  sections?: GrammarRuleSection[];
 }
 
 export interface GrammarTable {
