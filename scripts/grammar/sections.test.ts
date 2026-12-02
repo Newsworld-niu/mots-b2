@@ -373,7 +373,7 @@ test("every structured rule keeps every French form, [IPA] and *wrong form of it
       const wrongs = sectionWrongs(r.sections, slots);
       assert.deepEqual(base.wrong.filter((w) => !wrongs.has(w)), [], `${key}: wrong forms missing from the sections`);
     });
-  assert.ok(checked >= 13, `${checked} structured rules checked`);
+  assert.ok(checked >= 43, `${checked} structured rules checked`);
 });
 
 /* ---------- stage 2: twelve rules across levels, categories and data files ---------- */
@@ -683,4 +683,45 @@ test("stage 2: no projected text doubles an end mark; a contrast label holds no 
   assert.ok(
     stripGrammarMarks(data.points.find((p) => p.id === "accord-pp")!.rules[1].text).includes("coûter、valoir、peser、durer、courir、vivre 的本义与转义：les cent euros"),
   );
+});
+
+/* ---------- stage 3, batch A1: thirty long A1 rules moved into lead + sections ---------- */
+
+const STAGE3_A1 = [
+  ["art-gender", 1], ["contraction", 0], ["contraction", 1], ["contraction", 2], ["adj-agree", 0], ["adj-agree", 2],
+  ["present", 0], ["present", 1], ["present", 2], ["present", 3], ["negation", 0], ["negation", 1], ["negation", 2],
+  ["negation", 3], ["place-prep", 0], ["place-prep", 1], ["place-prep", 2], ["partitif", 1], ["partitif", 3],
+  ["poss-dem", 0], ["poss-dem", 1], ["poss-dem", 2], ["poss-dem", 3], ["toniques", 0], ["toniques", 1],
+  ["cest-ilest", 1], ["cest-ilest", 2], ["cest-ilest", 4], ["pluriel", 2], ["pluriel", 3],
+] as const;
+
+test("stage 3 A1: thirty rules are lead + sections in a1-a2.json, no hand-written text; every *wrong form of the origin is a correction", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const patch = read("data/grammar/enrich/a1-a2.json").points;
+  assert.equal(new Set(STAGE3_A1.map(([id, n]) => `${id}:r${n}`)).size, 30);
+  for (const [id, n] of STAGE3_A1) {
+    const src = patch[id].rulesPatch.find((x: { index: number }) => x.index === n);
+    assert.equal(src.text, undefined, `${id} r${n}: no hand-written text next to the sections`);
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    assert.deepEqual(rule.sections, src.sections, `${id} r${n}`);
+    assert.equal(rule.lead, src.lead, `${id} r${n}`);
+    assert.deepEqual(Object.keys(rule).slice(0, 4), ["h", "text", "lead", "sections"], `${id} r${n}`);
+    const wrongs = rule.sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(wrongs.map(stripGrammarMarks).sort(), [...baseline.rules[`${id}:r${n}`].wrong].sort(), `${id} r${n}: corrections are the origin's wrong forms`);
+    const text = stripGrammarMarks(rule.text);
+    assert.doesNotMatch(text, /[?!？！]\s*。/, `${id} r${n}`);
+    for (const s of rule.sections!)
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(b.label, /[：:]/, `${id} r${n}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(b.text, /[：:]$/, `${id} r${n}: a note never opens onto what follows it`);
+      }
+    for (const s of rule.sections!)
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(prev.text, /[：:]$/, `${id} r${n}: the rule before a contrast ends with « 。 »`);
+      });
+  }
+  // the drill tags still point at the same rules
+  for (const [id] of STAGE3_A1)
+    assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
 });

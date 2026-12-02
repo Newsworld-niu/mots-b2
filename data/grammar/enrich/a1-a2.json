@@ -231,7 +231,237 @@
         },
         {
           "index": 1,
-          "text": "词尾能帮助判断大约八成名词的阴阳性，但高频例外必须单独背：① 多为阴性的词尾：-tion / -sion（une nation、une décision）、-té（une liberté）、-ure（une voiture）、-ette（une baguette）、-ence / -ance（une différence）、-ie（une boulangerie）、-ade（une salade）、-esse（une jeunesse）、-ée（une idée）。② 多为阳性的词尾：-ment（un moment）、-age（un fromage）、-eau（un bateau）、-isme（le tourisme）、-oir（un miroir、le couloir）、-et（un billet）、-al（un journal）、-phone（le téléphone）、-scope（le microscope）。③ -age 的六个阴性例外：{a:la} plage、{a:la} page、{a:l'}image、la nage、la cage、la rage——其余 -age 几乎都是阳性（le garage、le voyage、le message）。④ 以 -e 结尾却是阳性的高频词：-isme、-phone、-scope 全部阳性；来自希腊语的 -ème / -amme 也是阳性：{a:le} problème、{a:le} système、le thème、le poème、le programme；-ée 结尾的 le musée、le lycée 也是阳性。另外 -ment（以 -t 结尾，不属于 -e 词尾）除 la jument（母马）外也全是阳性。⑤ 其他易错对：-tion / -sion 除极少数（如 un bastion）外几乎全为阴性，但只以 -ion 结尾的 un avion、un camion、un million 是阳性；-eur 表抽象多为阴性（la peur、la couleur、la fleur），但 le bonheur、le malheur、l'honneur (m.)、le cœur 是阳性；-té 有 l'été (m.)、le côté、le comité；-eau 有 l'eau (f.)、la peau。",
+          "lead": "词尾能帮助判断大约八成名词的阴阳性，但高频例外必须单独背",
+          "sections": [
+            {
+              "title": "多为阴性的词尾",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "une nation",
+                      "note": "-tion"
+                    },
+                    {
+                      "fr": "une décision",
+                      "note": "-sion"
+                    },
+                    {
+                      "fr": "une liberté",
+                      "note": "-té"
+                    },
+                    {
+                      "fr": "une voiture",
+                      "note": "-ure"
+                    },
+                    {
+                      "fr": "une baguette",
+                      "note": "-ette"
+                    },
+                    {
+                      "fr": "une différence",
+                      "note": "-ence / -ance"
+                    },
+                    {
+                      "fr": "une boulangerie",
+                      "note": "-ie"
+                    },
+                    {
+                      "fr": "une salade",
+                      "note": "-ade"
+                    },
+                    {
+                      "fr": "une jeunesse",
+                      "note": "-esse"
+                    },
+                    {
+                      "fr": "une idée",
+                      "note": "-ée"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "多为阳性的词尾",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "un moment",
+                      "note": "-ment"
+                    },
+                    {
+                      "fr": "un fromage",
+                      "note": "-age"
+                    },
+                    {
+                      "fr": "un bateau",
+                      "note": "-eau"
+                    },
+                    {
+                      "fr": "le tourisme",
+                      "note": "-isme"
+                    },
+                    {
+                      "fr": "un miroir",
+                      "note": "-oir"
+                    },
+                    {
+                      "fr": "le couloir",
+                      "note": "-oir"
+                    },
+                    {
+                      "fr": "un billet",
+                      "note": "-et"
+                    },
+                    {
+                      "fr": "un journal",
+                      "note": "-al"
+                    },
+                    {
+                      "fr": "le téléphone",
+                      "note": "-phone"
+                    },
+                    {
+                      "fr": "le microscope",
+                      "note": "-scope"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "-age 的六个阴性例外",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:la} plage",
+                    "{a:la} page",
+                    "{a:l'}image",
+                    "{a:la} nage",
+                    "{a:la} cage",
+                    "{a:la} rage"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "其余 -age 几乎都是阳性",
+                  "items": [
+                    "le garage",
+                    "le voyage",
+                    "le message"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "以 -e 结尾却是阳性的高频词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-isme、-phone、-scope 全部阳性。"
+                },
+                {
+                  "kind": "examples",
+                  "label": "来自希腊语的 -ème / -amme 也是阳性",
+                  "items": [
+                    "{a:le} problème",
+                    "{a:le} système",
+                    "{a:le} thème",
+                    "{a:le} poème",
+                    "{a:le} programme"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-ée 结尾的阳性词",
+                  "items": [
+                    "le musée",
+                    "le lycée"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "另外 -ment（以 -t 结尾，不属于 -e 词尾）除 la jument（母马）外也全是阳性。"
+                }
+              ]
+            },
+            {
+              "title": "其他易错对",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-tion / -sion 除极少数（如 un bastion）外几乎全为阴性，但只以 -ion 结尾的这几个是阳性："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un avion",
+                    "un camion",
+                    "un million"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "-eur 表抽象多为阴性："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "la peur",
+                    "la couleur",
+                    "la fleur"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "label": "-eur 的阳性例外",
+                  "items": [
+                    "le bonheur",
+                    "le malheur",
+                    {
+                      "fr": "l'honneur",
+                      "note": "m."
+                    },
+                    "le cœur"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "label": "-té 的阳性例外",
+                  "items": [
+                    {
+                      "fr": "l'été",
+                      "note": "m."
+                    },
+                    "le côté",
+                    "le comité"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "label": "-eau 的阴性例外",
+                  "items": [
+                    {
+                      "fr": "l'eau",
+                      "note": "f."
+                    },
+                    "la peau"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "-tion / -sion / -té / -ure / -ette / -ence / -ance / -ie / -ée → 多为阴性",
             "-ment / -age / -eau / -isme / -oir / -et / -al / -phone / -scope → 多为阳性",
@@ -510,7 +740,116 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "介词 {p:à}（去、在、给）后面跟定冠词时：① 必须缩合：à + le → {p:au}，à + les → {p:aux}（复数名词哪怕以元音开头也缩合：aux enfants）。② 不缩合：à + la → à la，à + l' → à l'（元音或哑音 h 开头先省音成 l'，于是不再缩合：à l'hôpital、à l'hôtel）。③ 嘘音 h 不省音，所以照样缩合：au héros、au hasard、aux Halles。④ 带冠词的地名同样缩合：Le Caire → aller au Caire，Le Havre → au Havre，Le Mans → au Mans；国名 le Japon → au Japon，les États-Unis → aux États-Unis。⑤ 只缩冠词，不缩代词：动词不定式前的 le / les 是直接宾语代词，和 à 永远分开写：J'hésite à les déranger，绝不说 *aux déranger。判断方法：le / les 后面紧跟动词原形 → 代词 → 不缩合。",
+          "lead": "介词 {p:à}（去、在、给）后面跟定冠词时",
+          "sections": [
+            {
+              "title": "必须缩合",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "à + le → {p:au}",
+                    "à + les → {p:aux}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "复数名词哪怕以元音开头也缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:aux} enfants"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不缩合",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "à + la → à la",
+                    "à + l' → à l'"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "元音或哑音 h 开头先省音成 l'，于是不再缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "à l'hôpital",
+                    "à l'hôtel"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "嘘音 h",
+              "subtitle": "不省音，所以照样缩合",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:au} héros",
+                    "{p:au} hasard",
+                    "{p:aux} Halles"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "带冠词的地名同样缩合",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Le Caire → aller {p:au} Caire",
+                    "Le Havre → {p:au} Havre",
+                    "Le Mans → {p:au} Mans"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "国名",
+                  "items": [
+                    "le Japon → {p:au} Japon",
+                    "les États-Unis → {p:aux} États-Unis"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "只缩冠词，不缩代词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词不定式前的 le / les 是直接宾语代词，和 à 永远分开写："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "J'hésite à {c:les} déranger"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "aux déranger",
+                  "right": "à {c:les} déranger",
+                  "note": "绝不缩合"
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "判断方法",
+                  "text": "le / les 后面紧跟动词原形 → 代词 → 不缩合。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{p:à} + le → {p:au}；{p:à} + les → {p:aux}；{p:à} + la / l' → 不变",
             "{p:à} + 代词 le / les + 动词原形 → 不缩合（{p:à} {c:les} déranger）"
@@ -555,7 +894,131 @@
         },
         {
           "index": 1,
-          "text": "介词 {p:de}（……的、从……、关于……）后面跟定冠词：① 必须缩合：de + le → {p:du}，de + les → {p:des}；de + la、de + l' 不变。② 不定式前的代词不缩合——这是 B1、B2 头号易错点：venir de、essayer de、avoir peur de、refuser de 后面接 le / les + 动词原形时，le / les 是宾语代词，必须写开：Je viens de le voir（我刚见过他），绝不写 *du voir；J'ai peur de les perdre，绝不写 *des perdre。③ 地名、人名：带冠词的地名缩合（revenir du Caire、du Havre、des États-Unis）；画家的绰号带冠词，也缩合（un tableau du Titien、du Caravage）；但冠词是姓氏本身的一部分时，大写、不缩合：un roman de Le Clézio、les jardins de Le Nôtre；阴性 La 本来就不缩合：les fables de La Fontaine。④ des 的两个来源：de + les（le livre des étudiants = 那些学生的书）和不定冠词复数（J'ai des amis = 我有一些朋友），形式相同，前者可换成单数 du / de la，后者换成单数 un / une。",
+          "lead": "介词 {p:de}（……的、从……、关于……）后面跟定冠词",
+          "sections": [
+            {
+              "title": "必须缩合",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "de + le → {p:du}",
+                    "de + les → {p:des}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "de + la、de + l' 不变。"
+                }
+              ]
+            },
+            {
+              "title": "不定式前的代词不缩合",
+              "subtitle": "B1、B2 头号易错点",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "venir de、essayer de、avoir peur de、refuser de 后面接 le / les + 动词原形时，le / les 是宾语代词，必须写开："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je viens de {c:le} voir",
+                      "zh": "我刚见过他"
+                    },
+                    "J'ai peur de {c:les} perdre"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "du voir",
+                  "right": "de {c:le} voir",
+                  "note": "绝不缩合"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "des perdre",
+                  "right": "de {c:les} perdre",
+                  "note": "绝不缩合"
+                }
+              ]
+            },
+            {
+              "title": "地名、人名",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "带冠词的地名缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "revenir {p:du} Caire",
+                    "{p:du} Havre",
+                    "{p:des} États-Unis"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "画家的绰号带冠词，也缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un tableau {p:du} Titien",
+                    "{p:du} Caravage"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "但冠词是姓氏本身的一部分时，大写、不缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un roman de Le Clézio",
+                    "les jardins de Le Nôtre"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "阴性 La 本来就不缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "les fables de La Fontaine"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "des 的两个来源",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "两种 des 形式相同，换成单数就能分开。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "le livre {p:des} étudiants",
+                      "tag": "de + les",
+                      "note": "那些学生的书；可换成单数 du / de la"
+                    },
+                    {
+                      "fr": "J'ai {p:des} amis",
+                      "tag": "不定冠词复数",
+                      "note": "我有一些朋友；换成单数 un / une"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{p:de} + le → {p:du}；{p:de} + les → {p:des}；{p:de} + la / l' → 不变",
             "venir / essayer / avoir peur {p:de} + 代词 {c:le} / {c:les} + 动词原形 → 不缩合",
@@ -601,7 +1064,135 @@
         },
         {
           "index": 2,
-          "text": "部分冠词和「de + 定冠词」形式完全一样，但功能不同：① 部分冠词本身就是冠词，放在不可数名词前表示「一些」：{p:du} pain（阳）、{p:de la} soupe（阴）、{p:de l'}eau（元音前）；可数名词的「一些」用不定冠词复数 des。② 缩合冠词 du / des = 介词 de + 定冠词，前面一定有一个要求 de 的词：parler de、avoir besoin de、le livre de、près de。③ 区分办法：把名词换成阴性或单数看冠词怎么变——Je mange du pain（部分）→ de la soupe；Je parle du film（de + le）→ de la pièce。同一个形式 du：Il boit du vin（喝些葡萄酒）vs Il parle du vin（谈论这款酒）。④ 「需要」类的 de 后面，部分冠词和不定冠词复数被 de 吸收，只剩 de：J'ai besoin d'argent（泛指「钱」）、J'ai besoin de conseils；而特指某样东西时保留定冠词并缩合：J'ai besoin du livre que tu m'as prêté。详细用法见「部分冠词」一条。",
+          "lead": "部分冠词和「de + 定冠词」形式完全一样，但功能不同",
+          "sections": [
+            {
+              "title": "部分冠词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "部分冠词本身就是冠词，放在不可数名词前表示「一些」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{p:du} pain",
+                      "note": "阳"
+                    },
+                    {
+                      "fr": "{p:de la} soupe",
+                      "note": "阴"
+                    },
+                    {
+                      "fr": "{p:de l'}eau",
+                      "note": "元音前"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "可数名词的「一些」用不定冠词复数 des。"
+                }
+              ]
+            },
+            {
+              "title": "缩合冠词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "缩合冠词 du / des = 介词 de + 定冠词，前面一定有一个要求 de 的词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "parler de",
+                    "avoir besoin de",
+                    "le livre de",
+                    "près de"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "区分办法",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "把名词换成阴性或单数，看冠词怎么变。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je mange {p:du} pain",
+                      "tag": "部分冠词",
+                      "note": "换成阴性 → de la soupe"
+                    },
+                    {
+                      "fr": "Je parle {p:du} film",
+                      "tag": "de + le",
+                      "note": "换成阴性 → de la pièce"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "label": "同一个形式 du，部分冠词 vs 缩合冠词",
+                  "items": [
+                    {
+                      "fr": "Il boit {p:du} vin",
+                      "tag": "部分冠词",
+                      "note": "喝些葡萄酒"
+                    },
+                    {
+                      "fr": "Il parle {p:du} vin",
+                      "tag": "de + le",
+                      "note": "谈论这款酒"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "「需要」类的 de 后面",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "部分冠词和不定冠词复数被 de 吸收，只剩 de："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "J'ai besoin {p:d'}argent",
+                      "note": "泛指「钱」"
+                    },
+                    "J'ai besoin {p:de} conseils"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "而特指某样东西时保留定冠词并缩合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "J'ai besoin {p:du} livre que tu m'as prêté"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "详细用法见「部分冠词」一条。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "部分冠词：{p:du} + 阳性 / {p:de la} + 阴性 / {p:de l'} + 元音开头（不可数）",
             "缩合冠词：要求 de 的词（parler / avoir besoin / près）+ le → {p:du}、+ les → {p:des}",
@@ -790,7 +1381,133 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "形容词和它修饰的名词保持阴阳性、单复数一致：① 基本规则：阴性在阳性后加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；-é 结尾也要加：fatigué → fatiguée。② 不加的情况：阳性本来就以不带重音的 -e 结尾的形容词阴阳同形（rouge、jeune、facile、calme）；以 -s、-x 结尾的阳性复数不再加 s（gris、heureux）。③ 发音会变：阳性词尾的辅音通常不发音，加 -e 后读出来：petit [pəti] → petite [pətit]，grand [ɡʁɑ̃] → grande [ɡʁɑ̃d]，gris → grise [ɡʁiz]；听写和口语里，「有没有尾辅音」就是阴阳性的信号。④ 并列名词：形容词修饰几个名词时用复数；只要其中有一个阳性，就用阳性复数：un garçon et une fille gentils；最好把阳性名词放在形容词旁边（des chemises et des pantalons blancs）。⑤ demi、nu 放在名词前不变并加连字符：une demi-heure、nu-pieds；放在名词后，demi 只配合阴阳、不配合复数（une heure et demie、deux heures et demie），nu 则正常配合（pieds nus）。",
+          "lead": "形容词和它修饰的名词保持阴阳性、单复数一致",
+          "sections": [
+            {
+              "title": "基本规则",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阴性在阳性后加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；-é 结尾也要加："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "fatigué → fatigu{a:ée}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不加的情况",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阳性本来就以不带重音的 -e 结尾的形容词阴阳同形："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "rouge",
+                    "jeune",
+                    "facile",
+                    "calme"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "以 -s、-x 结尾的阳性复数不再加 s："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "gris",
+                    "heureux"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "发音会变",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阳性词尾的辅音通常不发音，加 -e 后读出来："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "petit → petit{a:e}",
+                      "note": "读 [pəti] → [pətit]"
+                    },
+                    {
+                      "fr": "grand → grand{a:e}",
+                      "note": "读 [ɡʁɑ̃] → [ɡʁɑ̃d]"
+                    },
+                    {
+                      "fr": "gris → gris{a:e}",
+                      "note": "阴性读 [ɡʁiz]"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "听写和口语里，「有没有尾辅音」就是阴阳性的信号。"
+                }
+              ]
+            },
+            {
+              "title": "并列名词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "形容词修饰几个名词时用复数；只要其中有一个阳性，就用阳性复数："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un garçon et une fille gentil{a:s}"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "最好把阳性名词放在形容词旁边（des chemises et des pantalons blancs）。"
+                }
+              ]
+            },
+            {
+              "title": "demi、nu",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "放在名词前不变并加连字符："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "une demi-heure",
+                    "nu-pieds"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "放在名词后，demi 只配合阴阳、不配合复数，nu 则正常配合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "une heure et demi{a:e}",
+                    "deux heures et demi{a:e}",
+                    "pieds nu{a:s}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "阴性 = 阳性 + {a:e}；复数 = + {a:s}；阴性复数 = + {a:es}",
             "-e 结尾：阴阳同形；-s / -x 结尾：复数不变；阴 + 阳并列 → 阳性复数",
@@ -1054,7 +1771,120 @@
         },
         {
           "index": 2,
-          "text": "beau、nouveau、vieux、fou、mou 这五个形容词，放在以元音或哑音 h 开头的阳性单数名词前时，为了连读改用特殊形式：① 五个形式：{a:bel}、{a:nouvel}、{a:vieil}、{a:fol}、{a:mol}（读音和阴性 belle、nouvelle、vieille、folle、molle 相同）：un bel arbre、un nouvel ami、un vieil homme；fol、mol 主要见于书面：un fol espoir、un mol oreiller。② 只看紧挨着的下一个词：un bel homme，但 un beau grand homme（下一个词 grand 是辅音）；嘘音 h 算辅音，所以 un beau héros、un vieux héros，不说 *un bel héros。③ 只限阳性单数、放在名词前：复数恢复 beaux、nouveaux、vieux（de beaux arbres）；形容词放在名词后或作表语时也用普通形式：un homme beau、Cet arbre est beau。",
+          "lead": "beau、nouveau、vieux、fou、mou 这五个形容词，放在以元音或哑音 h 开头的阳性单数名词前时，为了连读改用特殊形式",
+          "sections": [
+            {
+              "title": "五个形式",
+              "subtitle": "读音和阴性相同",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "beau → {a:bel}",
+                      "note": "读如 belle"
+                    },
+                    {
+                      "fr": "nouveau → {a:nouvel}",
+                      "note": "读如 nouvelle"
+                    },
+                    {
+                      "fr": "vieux → {a:vieil}",
+                      "note": "读如 vieille"
+                    },
+                    {
+                      "fr": "fou → {a:fol}",
+                      "note": "读如 folle"
+                    },
+                    {
+                      "fr": "mou → {a:mol}",
+                      "note": "读如 molle"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un {a:bel} arbre",
+                    "un {a:nouvel} ami",
+                    "un {a:vieil} homme"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "fol、mol 主要见于书面："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un {a:fol} espoir",
+                    "un {a:mol} oreiller"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "只看紧挨着的下一个词",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "un {a:bel} homme",
+                      "note": "下一个词 homme 是哑音 h"
+                    },
+                    {
+                      "fr": "un {a:beau} grand homme",
+                      "note": "下一个词 grand 是辅音"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "嘘音 h 算辅音，所以照常用普通形式："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un beau héros",
+                    "un vieux héros"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "un bel héros",
+                  "right": "un beau héros"
+                }
+              ]
+            },
+            {
+              "title": "只限阳性单数、放在名词前",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "复数恢复 beaux、nouveaux、vieux："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "de beaux arbres"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "形容词放在名词后或作表语时也用普通形式："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un homme beau",
+                    "Cet arbre est beau"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "beau / nouveau / vieux / fou / mou + 元音或哑音 h 开头的阳性单数名词 → {a:bel} / {a:nouvel} / {a:vieil} / {a:fol} / {a:mol}",
             "嘘音 h、辅音、复数、后置、作表语 → 普通形式：un {a:beau} héros、de {a:beaux} arbres"
@@ -1276,7 +2106,144 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "-er 结尾的动词是第一组，占法语动词的九成：① 基本变位：去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音：j'aime、j'habite。aller 虽以 -er 结尾，却是不规则动词。② -ger / -cer：为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons：nous mang{v:eons}、nous commen{v:çons}、nous voyageons。③ -yer：-oyer、-uyer 在不发音词尾前 y 变 i：j'envoie、il nettoie、tu essuies；-ayer 两种都可以：je paie / je paye。④ -eler / -eter：appeler、jeter（及派生词 rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。⑤ é + 辅音 + er：espérer、préférer、répéter 在不发音词尾前 é 变 è：j'espère、ils préfèrent。\n②—⑤ 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（③④⑤）或 nous 形式（②），另外两个人称保持不定式词干：nous appelons、vous espérez。",
+          "lead": "-er 结尾的动词是第一组，占法语动词的九成",
+          "sections": [
+            {
+              "title": "基本变位",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'aime",
+                    "j'habite"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "aller 虽以 -er 结尾，却是不规则动词。"
+                }
+              ]
+            },
+            {
+              "title": "-ger / -cer",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "nous mang{v:eons}",
+                    "nous commen{v:çons}",
+                    "nous voyag{v:eons}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "-yer",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-oyer、-uyer 在不发音词尾前 y 变 i："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'envoie",
+                    "il nettoie",
+                    "tu essuies"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "-ayer 两种都可以："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je paie",
+                    "je paye"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "-eler / -eter",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "appeler、jeter（及派生词 rappeler、rejeter）双写辅音："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'appelle",
+                    "je jette"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "acheter、geler、peler、modeler 改加重音："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'achète",
+                    "il gèle"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。"
+                }
+              ]
+            },
+            {
+              "title": "é + 辅音 + er",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "espérer、préférer、répéter 在不发音词尾前 é 变 è："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'espère",
+                    "ils préfèrent"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "四类变化的共同规律",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-ger / -cer、-yer、-eler / -eter、é + 辅音 + er 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（-yer、-eler / -eter、é + 辅音 + er）或 nous 形式（-ger / -cer），另外两个人称保持不定式词干："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "nous appelons",
+                    "vous espérez"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "词干（去 -er）+ -{v:e}、-{v:es}、-{v:e}、-{v:ons}、-{v:ez}、-{v:ent}",
             "nous mang{v:eons} / commen{v:çons}；j'appe{v:lle}、j'ach{v:ète}、j'esp{v:ère}、j'envo{v:ie}",
@@ -1317,7 +2284,107 @@
         },
         {
           "index": 1,
-          "text": "第二组动词以 -ir 结尾、现在分词是 -issant（finir、choisir、réussir、grandir、réfléchir、obéir、remplir）：① 变位：单数加 -is、-is、-it，复数在词干后插入 -iss-：nous fin{v:issons}、ils fin{v:issent}。② 怎么认：现在分词是 -issant（finissant），或者 nous 形式是 -issons；很多是由形容词变来的「变得……」：grandir（grand）、rougir（rouge）、vieillir（vieux）。③ 两个不属于第二组的 -ir 家族，必须分开：partir、sortir、dormir、servir、mentir、sentir（单数去掉词干最后的辅音：je pars、je dors、je sers，复数恢复：nous partons、ils servent），以及 ouvrir、offrir、couvrir、découvrir、souffrir、cueillir（照 -er 动词的词尾变：j'ouvre、tu offres、il souffre）。venir、tenir 也是第三组。④ 常见错误就是把 -iss- 加到它们身上：*nous partissons、*ils dormissent 都不存在。",
+          "lead": "第二组动词以 -ir 结尾、现在分词是 -issant（finir、choisir、réussir、grandir、réfléchir、obéir、remplir）",
+          "sections": [
+            {
+              "title": "变位",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "单数加 -is、-is、-it，复数在词干后插入 -iss-："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "nous fin{v:issons}",
+                    "ils fin{v:issent}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "怎么认",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "现在分词是 -issant（finissant），或者 nous 形式是 -issons；很多是由形容词变来的「变得……」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "grandir",
+                      "note": "grand"
+                    },
+                    {
+                      "fr": "rougir",
+                      "note": "rouge"
+                    },
+                    {
+                      "fr": "vieillir",
+                      "note": "vieux"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个不属于第二组的 -ir 家族",
+              "subtitle": "必须分开",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "partir、sortir、dormir、servir、mentir、sentir：单数去掉词干最后的辅音，复数恢复："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je pars",
+                    "je dors",
+                    "je sers",
+                    "nous partons",
+                    "ils servent"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "ouvrir、offrir、couvrir、découvrir、souffrir、cueillir：照 -er 动词的词尾变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'ouvre",
+                    "tu offres",
+                    "il souffre"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "venir、tenir 也是第三组。"
+                }
+              ]
+            },
+            {
+              "title": "常见错误",
+              "subtitle": "把 -iss- 加到它们身上",
+              "blocks": [
+                {
+                  "kind": "correction",
+                  "wrong": "nous partissons",
+                  "right": "nous partons",
+                  "note": "不存在"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "ils dormissent",
+                  "right": "ils dorment",
+                  "note": "不存在"
+                }
+              ]
+            }
+          ],
           "formula": [
             "第二组：词干 + -{v:is}、-{v:is}、-{v:it}、-{v:issons}、-{v:issez}、-{v:issent}",
             "partir 类：je par{v:s} / nous part{v:ons}；ouvrir 类：j'ouvr{v:e} / tu offr{v:es}（照 -er 变）"
@@ -1352,7 +2419,118 @@
         },
         {
           "index": 2,
-          "text": "四个最常用的动词完全不规则，必须整体背：① être：suis, es, est, sommes, {v:êtes}, sont；avoir：ai, as, a, avons, avez, ont；aller：vais, vas, va, allons, allez, vont；faire：fais, fais, fait, faisons, {v:faites}, font。② 两个「陷阱位」：vous 形式 vous êtes、vous faites 不以 -ez 结尾（同类只有 vous dites）；ils 形式四个都以 -ont 结尾：ils sont、ils ont、ils vont、ils font。③ 发音：ils ont [ilzɔ̃]（连诵 [z]）≠ ils sont [ilsɔ̃]（清音 [s]），听写时一个是「有」，一个是「是」；nous faisons 里的 ai 读 [ə]：[fəzɔ̃]。④ 它们同时是「工具动词」：avoir / être 构成复合过去时，aller + 不定式表示最近将来（Je vais partir），faire + 不定式表示使役（Je fais réparer ma voiture），所以变位错一个，整句时态全错。",
+          "lead": "四个最常用的动词完全不规则，必须整体背",
+          "sections": [
+            {
+              "title": "四个变位",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "être : suis, es, est, sommes, {v:êtes}, sont",
+                    "avoir : ai, as, a, avons, avez, ont",
+                    "aller : vais, vas, va, allons, allez, vont",
+                    "faire : fais, fais, fait, faisons, {v:faites}, font"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个「陷阱位」",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "vous 形式不以 -ez 结尾（同类只有 vous dites）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "vous {v:êtes}",
+                    "vous {v:faites}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "ils 形式四个都以 -ont 结尾："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "ils s{v:ont}",
+                    "ils {v:ont}",
+                    "ils v{v:ont}",
+                    "ils f{v:ont}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "发音",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "听写时一个是「有」，一个是「是」。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "ils ont",
+                      "tag": "有",
+                      "note": "[ilzɔ̃]，连诵 [z]"
+                    },
+                    {
+                      "fr": "ils sont",
+                      "tag": "是",
+                      "note": "[ilsɔ̃]，清音 [s]"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "nous faisons 里的 ai 读 [ə]："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "nous faisons",
+                      "ipa": "fəzɔ̃"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "它们同时是「工具动词」",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "avoir / être 构成复合过去时，aller + 不定式表示最近将来，faire + 不定式表示使役："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {v:vais} partir",
+                      "note": "最近将来"
+                    },
+                    {
+                      "fr": "Je {v:fais} réparer ma voiture",
+                      "note": "使役"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "所以变位错一个，整句时态全错。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "être：suis / es / est / sommes / {v:êtes} / {v:sont}；avoir：ai / as / a / avons / avez / {v:ont}",
             "aller：vais / vas / va / allons / allez / {v:vont}；faire：fais / fais / fait / faisons / {v:faites} / {v:font}",
@@ -1388,7 +2566,158 @@
         },
         {
           "index": 3,
-          "text": "第三组动词的共同点是词干会变，按「单数一个词干、复数一个或两个词干」来记：① 单数去掉词干辅音：partir、sortir、dormir、servir、mentir、sentir、vivre：je pars、je sors、je dors、je vis；复数恢复：nous partons、ils dorment、ils vivent。② 单数保留辅音但不发音：mettre、battre、entendre、répondre、prendre：je mets、j'entends、il met、il entend（-d、-t 结尾的第三人称不再加 -t）。③ 三个词干（单数 / nous vous / ils）：prendre（prends / prenons / prennent）、venir、tenir（viens / venons / viennent）、pouvoir（peux / pouvons / peuvent）、vouloir（veux / voulons / veulent）、devoir（dois / devons / doivent）、boire（bois / buvons / boivent）、recevoir（reçois / recevons / reçoivent）。④ 两个词干：dire（dis / disons，但 vous {v:dites}）、lire（lis / lisons）、écrire（écris / écrivons）、connaître（connais, il connaît / connaissons）。⑤ 特殊复数：voir、croire 的第三人称复数是 ils voient、ils croient（不写 *voyent）；ouvrir、offrir、cueillir、souffrir 的现在时变得像 -er 动词：j'ouvre、tu offres。",
+          "lead": "第三组动词的共同点是词干会变，按「单数一个词干、复数一个或两个词干」来记",
+          "sections": [
+            {
+              "title": "单数去掉词干辅音",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "partir、sortir、dormir、servir、mentir、sentir、vivre："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je pars",
+                    "je sors",
+                    "je dors",
+                    "je vis"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "复数恢复",
+                  "items": [
+                    "nous partons",
+                    "ils dorment",
+                    "ils vivent"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "单数保留辅音但不发音",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "mettre、battre、entendre、répondre、prendre："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je mets",
+                    "j'entends",
+                    "il met",
+                    "il entend"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "-d、-t 结尾的第三人称不再加 -t。"
+                }
+              ]
+            },
+            {
+              "title": "三个词干",
+              "subtitle": "单数 / nous vous / ils",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "prends / prenons / prennent",
+                      "note": "prendre"
+                    },
+                    {
+                      "fr": "viens / venons / viennent",
+                      "note": "venir、tenir"
+                    },
+                    {
+                      "fr": "peux / pouvons / peuvent",
+                      "note": "pouvoir"
+                    },
+                    {
+                      "fr": "veux / voulons / veulent",
+                      "note": "vouloir"
+                    },
+                    {
+                      "fr": "dois / devons / doivent",
+                      "note": "devoir"
+                    },
+                    {
+                      "fr": "bois / buvons / boivent",
+                      "note": "boire"
+                    },
+                    {
+                      "fr": "reçois / recevons / reçoivent",
+                      "note": "recevoir"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个词干",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "dis / disons",
+                      "note": "dire；但 vous dites"
+                    },
+                    {
+                      "fr": "lis / lisons",
+                      "note": "lire"
+                    },
+                    {
+                      "fr": "écris / écrivons",
+                      "note": "écrire"
+                    },
+                    {
+                      "fr": "connais, il connaît / connaissons",
+                      "note": "connaître"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "特殊复数",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "voir、croire 的第三人称复数："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "ils voient",
+                    "ils croient"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "voyent",
+                  "right": "voient"
+                },
+                {
+                  "kind": "rule",
+                  "text": "ouvrir、offrir、cueillir、souffrir 的现在时变得像 -er 动词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'ouvre",
+                    "tu offres"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "单数去尾辅音：je par{v:s} / il par{v:t} → nous part{v:ons} / ils part{v:ent}",
             "三词干：je {v:prends} / nous {v:prenons} / ils {v:prennent}；je {v:bois} / nous {v:buvons} / ils {v:boivent}",
@@ -1676,7 +3005,96 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "简单时态（现在时、未完成过去时、将来时……）里：① 基本框架：{k:ne} 放在变位动词前，{k:pas} 紧跟在变位动词后；动词后面的宾语、状语都放在 pas 后面。② 省音：ne 在元音或哑音 h 前省音成 {k:n'}：Il n'aime pas、Je n'habite pas；嘘音 h 前不省音：Je ne hais personne。③ 语体：日常口语常常吞掉 ne（J'sais pas、C'est pas grave），但书面语、考试作文、正式场合一定要写全 ne … pas；只写 pas 在 DELF 写作里会被当作语法错误。④ 否定后的冠词：直接宾语前的 un / une / des / du / de la 变成 {p:de}（Je n'ai pas de voiture）；être 后面和定冠词不变（Ce n'est pas un problème、Je n'aime pas le café）。",
+          "lead": "简单时态（现在时、未完成过去时、将来时……）里",
+          "sections": [
+            {
+              "title": "基本框架",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:ne} 放在变位动词前，{k:pas} 紧跟在变位动词后；动词后面的宾语、状语都放在 pas 后面。"
+                }
+              ]
+            },
+            {
+              "title": "省音",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "ne 在元音或哑音 h 前省音成 {k:n'}："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il {k:n'}aime {k:pas}",
+                    "Je {k:n'}habite {k:pas}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "嘘音 h 前不省音："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} hais {k:personne}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "语体",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "日常口语常常吞掉 ne："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "J'sais pas",
+                    "C'est pas grave"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "书面语、考试作文、正式场合一定要写全 ne … pas；只写 pas 在 DELF 写作里会被当作语法错误。"
+                }
+              ]
+            },
+            {
+              "title": "否定后的冠词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "直接宾语前的 un / une / des / du / de la 变成 {p:de}："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je n'ai pas {p:de} voiture"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "être 后面和定冠词不变："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Ce n'est pas {p:un} problème",
+                    "Je n'aime pas {p:le} café"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {k:ne} (n') + 变位动词 + {k:pas} + 其余成分",
             "书面：必须写 {k:ne}；口语：常省 ne（C'est pas grave）",
@@ -1712,7 +3130,94 @@
         },
         {
           "index": 1,
-          "text": "复合时态和动词原形的否定位置不同：① 复合时态（复合过去时、愈过去时……）里，{k:ne} … {k:pas} 夹住的是助动词 avoir / être，过去分词放在 pas 后面：Je n'ai pas compris。jamais、plus、rien 的位置和 pas 相同：Elle n'est jamais venue。② 动词原形（不定式）前，两部分并拢，一起放在不定式前：{k:ne pas} partir、{k:ne jamais} oublier、{k:ne plus} fumer、{k:ne rien} dire。常见于建议、指示和 de / pour 之后：Je préfère ne pas sortir；Il m'a demandé de ne rien dire；Prière de ne pas fumer。③ 复合不定式（avoir / être + 过去分词）通常也把 ne pas 放在助动词前：Je regrette de ne pas avoir appelé；书面语也可以写 de n'avoir pas appelé，两种都对。",
+          "lead": "复合时态和动词原形的否定位置不同",
+          "sections": [
+            {
+              "title": "复合时态",
+              "subtitle": "夹住助动词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "复合时态（复合过去时、愈过去时……）里，{k:ne} … {k:pas} 夹住的是助动词 avoir / être，过去分词放在 pas 后面："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:n'}ai {k:pas} compris"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "jamais、plus、rien 的位置和 pas 相同："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle {k:n'}est {k:jamais} venue"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "动词原形",
+              "subtitle": "两部分并拢",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "不定式前，两部分并拢，一起放在不定式前："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{k:ne pas} partir",
+                    "{k:ne jamais} oublier",
+                    "{k:ne plus} fumer",
+                    "{k:ne rien} dire"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "常见于建议、指示和 de / pour 之后："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je préfère {k:ne pas} sortir",
+                    "Il m'a demandé de {k:ne rien} dire",
+                    "Prière de {k:ne pas} fumer"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合不定式",
+              "subtitle": "avoir / être + 过去分词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "通常也把 ne pas 放在助动词前；书面语也可以把 pas 放到助动词后，两种都对。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je regrette de {k:ne pas} avoir appelé",
+                      "tag": "通常",
+                      "note": "ne pas 整体放在助动词前"
+                    },
+                    {
+                      "fr": "de {k:n'}avoir {k:pas} appelé",
+                      "tag": "书面语",
+                      "note": "ne … pas 夹住助动词"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {k:ne} + 助动词 + {k:pas} / {k:jamais} / {k:plus} + 过去分词",
             "{k:ne pas} / {k:ne jamais} / {k:ne plus} / {k:ne rien} + 动词原形",
@@ -1748,7 +3253,88 @@
         },
         {
           "index": 2,
-          "text": "动词前有宾语代词（me、te、le、la、lui、leur、y、en）或自反代词时，代词和动词是一个整体：① 变位动词：{k:ne} 放在代词前，{k:pas} 仍在变位动词后：Je ne le connais pas；Je ne me lève pas tôt。② 复合时态：ne + 代词 + 助动词 + pas + 过去分词：Je ne l'ai pas vu；Elle ne s'est pas réveillée。③ 动词原形：代词留在不定式紧前面，ne pas 放在代词前：Je préfère {k:ne pas} {c:le} déranger；Essaie de ne plus y penser。④ 否定命令式：代词回到动词前，和陈述句语序相同：Ne le fais pas !、Ne t'inquiète pas !。\n规律只有一句：宾语代词永远贴着它所属的动词，否定词从外面把这个整体包住。",
+          "lead": "动词前有宾语代词（me、te、le、la、lui、leur、y、en）或自反代词时，代词和动词是一个整体",
+          "sections": [
+            {
+              "title": "变位动词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:ne} 放在代词前，{k:pas} 仍在变位动词后："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} {c:le} connais {k:pas}",
+                    "Je {k:ne} {c:me} lève {k:pas} tôt"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合时态",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "ne + 代词 + 助动词 + pas + 过去分词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} {c:l'}ai {k:pas} vu",
+                    "Elle {k:ne} {c:s'}est {k:pas} réveillée"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "动词原形",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词留在不定式紧前面，ne pas 放在代词前："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je préfère {k:ne pas} {c:le} déranger",
+                    "Essaie de {k:ne plus} {c:y} penser"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "否定命令式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词回到动词前，和陈述句语序相同："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Ne} {c:le} fais {k:pas} !",
+                    "{k:Ne} {c:t'}inquiète {k:pas} !"
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "规律只有一句",
+                  "text": "宾语代词永远贴着它所属的动词，否定词从外面把这个整体包住。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {k:ne} + 宾语代词 + 变位动词 + {k:pas}",
             "复合时态：主语 + {k:ne} + 代词 + 助动词 + {k:pas} + 过去分词",
@@ -1789,7 +3375,113 @@
         },
         {
           "index": 3,
-          "text": "其他否定词的位置分两类，这是 B1、B2 的高频考点：① rien、jamais、plus 和 pas 一样，复合时态里放在助动词后、过去分词前：Je n'ai rien vu、Il n'est jamais venu。② personne、aucun + 名词、nulle part 放在过去分词后：Je n'ai vu personne、Je n'ai lu aucun livre、Je ne suis allé nulle part。不定式前同样分道扬镳：ne rien voir，但 ne voir personne。③ 作主语：否定词放在句首，后面仍然要 ne，但不加 pas：Personne n'est venu、Rien ne bouge、Aucun élève n'a répondu。④ 连用：几个否定词可以连用（plus jamais rien、jamais personne），但都不能再加 pas：Il ne dit plus jamais rien。⑤ rien、personne 后接形容词要加 de：rien d'intéressant、personne d'autre。",
+          "lead": "其他否定词的位置分两类，这是 B1、B2 的高频考点",
+          "sections": [
+            {
+              "title": "rien、jamais、plus",
+              "subtitle": "在过去分词前",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "和 pas 一样，复合时态里放在助动词后、过去分词前："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je n'ai {k:rien} vu",
+                    "Il n'est {k:jamais} venu"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "personne、aucun、nulle part",
+              "subtitle": "在过去分词后",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "personne、aucun + 名词、nulle part 放在过去分词后："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je n'ai vu {k:personne}",
+                    "Je n'ai lu {k:aucun} livre",
+                    "Je ne suis allé {k:nulle part}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "不定式前同样分道扬镳。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "ne {k:rien} voir",
+                      "note": "rien 在不定式前"
+                    },
+                    {
+                      "fr": "ne voir {k:personne}",
+                      "note": "personne 在不定式后"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "作主语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "否定词放在句首，后面仍然要 ne，但不加 pas："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Personne} n'est venu",
+                    "{k:Rien} ne bouge",
+                    "{k:Aucun} élève n'a répondu"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "连用",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "几个否定词可以连用（plus jamais rien、jamais personne），但都不能再加 pas："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il ne dit {k:plus jamais rien}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "后接形容词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "rien、personne 后接形容词要加 de："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "rien {p:d'}intéressant",
+                    "personne {p:d'}autre"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:ne} + 助动词 + {k:rien} / {k:jamais} / {k:plus} + 过去分词",
             "{k:ne} + 助动词 + 过去分词 + {k:personne} / {k:aucun} + 名词 / {k:nulle part}",
@@ -1989,7 +3681,93 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "「在 / 去」某地用哪个介词，先看是城市还是国家，再看国家名的阴阳性、单复数和首字母。① 城市（不带冠词）：{p:à}（à Lyon、à Tokyo）。② 阴性国家（大多以 -e 结尾：la France、la Chine）：{p:en}，不加冠词。③ 以元音开头的单数国家不论阴阳一律用 en：阳性的 l'Iran、l'Irak、Israël、l'Angola、l'Uruguay 也说 en Iran、en Irak、en Israël、en Angola、en Uruguay（en 和元音连诵）。④ 以辅音开头的阳性国家（le Canada、le Japon、le Brésil）：{p:au}。注意以 -e 结尾却是阳性的必背特例：le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize → au Mexique、au Cambodge 等。⑤ 复数国家（les États-Unis、les Pays-Bas、les Philippines）：{p:aux}。",
+          "lead": "「在 / 去」某地用哪个介词，先看是城市还是国家，再看国家名的阴阳性、单复数和首字母。",
+          "sections": [
+            {
+              "title": "城市",
+              "subtitle": "不带冠词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:à} Lyon",
+                    "{p:à} Tokyo"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "阴性国家",
+              "subtitle": "大多以 -e 结尾",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "la France、la Chine 等阴性国家用 {p:en}，不加冠词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:en} France",
+                    "{p:en} Chine"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "以元音开头的单数国家",
+              "subtitle": "不论阴阳一律用 en",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阳性的 l'Iran、l'Irak、Israël、l'Angola、l'Uruguay 也说："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:en} Iran",
+                    "{p:en} Irak",
+                    "{p:en} Israël",
+                    "{p:en} Angola",
+                    "{p:en} Uruguay"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "en 和元音连诵。"
+                }
+              ]
+            },
+            {
+              "title": "以辅音开头的阳性国家",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "le Canada、le Japon、le Brésil 用 {p:au}。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "注意以 -e 结尾却是阳性的必背特例：le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize，同样用 au："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:au} Mexique",
+                    "{p:au} Cambodge"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复数国家",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "les États-Unis、les Pays-Bas、les Philippines 用 {p:aux}。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "城市 → {p:à}；阴性国家 / 元音开头的单数国家（含阳性 Iran、Irak、Angola）→ {p:en}",
             "辅音开头的阳性国家（含 -e 结尾的 Mexique、Cambodge）→ {p:au}；复数国家 → {p:aux}"
@@ -2039,7 +3817,85 @@
         },
         {
           "index": 1,
-          "text": "「从……来」用 de 的各种形式，和「在 / 去」一一对称：à → {p:de}（城市），en → {p:de} / {p:d'}（阴性国家、元音开头的国家，不加冠词），au → {p:du}，aux → {p:des}。① 元音开头的阳性国家也走 en 这一列：en Iran → d'Iran、en Irak → d'Irak、en Israël → d'Israël，绝不说 *du Iran——du 只出现在辅音开头的阳性国名前。② -e 结尾的阳性特例走 au 这一列：au Mexique → du Mexique、au Cambodge → du Cambodge。③ 说产地（les vins de France、le café du Brésil）用的是同一套：阴性国家和地区不加冠词，阳性国家要加冠词（du）。",
+          "lead": "「从……来」用 de 的各种形式，和「在 / 去」一一对称",
+          "sections": [
+            {
+              "title": "对应关系",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "à → {p:de}",
+                      "note": "城市"
+                    },
+                    {
+                      "fr": "en → {p:de} / {p:d'}",
+                      "note": "阴性国家、元音开头的国家，不加冠词"
+                    },
+                    {
+                      "fr": "au → {p:du}",
+                      "note": "辅音开头的阳性国家"
+                    },
+                    {
+                      "fr": "aux → {p:des}",
+                      "note": "复数国家"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "元音开头的阳性国家",
+              "subtitle": "也走 en 这一列",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "en Iran → {p:d'}Iran",
+                    "en Irak → {p:d'}Irak",
+                    "en Israël → {p:d'}Israël"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "du Iran",
+                  "right": "d'Iran",
+                  "note": "du 只出现在辅音开头的阳性国名前"
+                }
+              ]
+            },
+            {
+              "title": "-e 结尾的阳性特例",
+              "subtitle": "走 au 这一列",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "au Mexique → {p:du} Mexique",
+                    "au Cambodge → {p:du} Cambodge"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "说产地",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "用的是同一套：阴性国家和地区不加冠词，阳性国家要加冠词（du）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "les vins {p:de} France",
+                    "le café {p:du} Brésil"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "城市 / 阴性国家 / 元音开头的国家 → {p:de} ({p:d'})，不加冠词",
             "辅音开头的阳性国家 → {p:du}；复数国家 → {p:des}",
@@ -2085,7 +3941,109 @@
         },
         {
           "index": 2,
-          "text": "城市、岛屿、地区的特殊情况：① 带冠词的城市：冠词是城名的一部分，大写保留；遇到 Le / Les 要和 à、de 缩合：Le Havre → {p:au} Havre / du Havre，Le Caire → au Caire / du Caire；La 不缩合：La Rochelle → à La Rochelle / de La Rochelle，La Havane → à La Havane。② 不带冠词的单数岛屿（多为岛国或小岛）当城市处理，用 {p:à} / de：à Cuba、à Madagascar、à Chypre、à Malte、à Singapour。③ 阴性的大岛和阴性地区当国家处理，用 {p:en} / de：en Corse、en Sicile、en Sardaigne、en Bretagne、en Provence。④ 群岛和复数地名用 {p:aux} / des：aux Antilles、aux Philippines、aux Baléares、aux Canaries。⑤ 法国的阳性地区多用 dans le（dans le Périgord），复数山脉用 dans les（dans les Alpes）。",
+          "lead": "城市、岛屿、地区的特殊情况",
+          "sections": [
+            {
+              "title": "带冠词的城市",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "冠词是城名的一部分，大写保留；遇到 Le / Les 要和 à、de 缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Le Havre → {p:au} Havre / {p:du} Havre",
+                    "Le Caire → {p:au} Caire / {p:du} Caire"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "La 不缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "La Rochelle → {p:à} La Rochelle / {p:de} La Rochelle",
+                    "La Havane → {p:à} La Havane"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不带冠词的单数岛屿",
+              "subtitle": "多为岛国或小岛",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "当城市处理，用 {p:à} / de："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:à} Cuba",
+                    "{p:à} Madagascar",
+                    "{p:à} Chypre",
+                    "{p:à} Malte",
+                    "{p:à} Singapour"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "阴性的大岛和阴性地区",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "当国家处理，用 {p:en} / de："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:en} Corse",
+                    "{p:en} Sicile",
+                    "{p:en} Sardaigne",
+                    "{p:en} Bretagne",
+                    "{p:en} Provence"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "群岛和复数地名",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "用 {p:aux} / des："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:aux} Antilles",
+                    "{p:aux} Philippines",
+                    "{p:aux} Baléares",
+                    "{p:aux} Canaries"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "法国的阳性地区与复数山脉",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "法国的阳性地区多用 dans le，复数山脉用 dans les："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:dans le} Périgord",
+                    "{p:dans les} Alpes"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "带冠词城市：{p:à} / {p:de} + Le → {p:au} / {p:du}；La 不缩合（à La Rochelle）",
             "无冠词单数岛屿 → {p:à} / {p:de}；阴性大岛、阴性地区 → {p:en} / {p:de}",
@@ -2364,7 +4322,119 @@
         },
         {
           "index": 1,
-          "text": "两种情况下部分冠词和不定冠词（un、une、des）变成 {p:de}（元音前 d'）。Ⓐ 否定：先看否定「否掉了什么」，形成四句对比链——① 绝对否定，数量归零：ne … pas / plus / jamais + de（Je ne bois pas de café）；② 否定的是一个特指对象：定冠词本来就不表数量，保留不变（Je ne bois pas le café que tu as préparé）；③ 动词是 être，否定的是「归类」而不是数量：保留原冠词（Ce n'est pas du café, c'est du thé）；④ 形式上有 ne 却没有把数量归零——限制 {k:ne} … {k:que}（Je ne bois que du café）和对比否定 pas … mais（Je ne bois pas du thé, mais du café）——部分冠词保留。\nⒷ 数量词之后：beaucoup de、trop de、peu de、assez de、un peu de、un kilo de、une bouteille de。这个 de 只是「数量 / 否定标记」，名词前不再加冠词。例外：bien（= beaucoup）后接 du / de la / des，la plupart 后接 des（固定说法 la plupart du temps），都保留冠词：bien du courage、bien des gens、la plupart des étudiants。",
+          "lead": "两种情况下部分冠词和不定冠词（un、une、des）变成 {p:de}（元音前 d'）。否定时先看否定「否掉了什么」，形成四句对比链。",
+          "sections": [
+            {
+              "group": "否定",
+              "title": "绝对否定",
+              "subtitle": "数量归零",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "ne … pas / plus / jamais + de："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je ne bois pas {p:de} café"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "否定",
+              "title": "否定的是一个特指对象",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "定冠词本来就不表数量，保留不变："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je ne bois pas {p:le} café que tu as préparé"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "否定",
+              "title": "动词是 être",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "否定的是「归类」而不是数量，保留原冠词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Ce n'est pas {p:du} café, c'est {p:du} thé"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "否定",
+              "title": "有 ne 却没有把数量归零",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "限制和对比否定里，部分冠词保留："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {k:ne} bois {k:que} {p:du} café",
+                      "note": "限制 ne … que"
+                    },
+                    {
+                      "fr": "Je ne bois pas {p:du} thé, mais {p:du} café",
+                      "note": "对比否定 pas … mais"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "数量词之后",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "beaucoup de",
+                    "trop de",
+                    "peu de",
+                    "assez de",
+                    "un peu de",
+                    "un kilo de",
+                    "une bouteille de"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "这个 de 只是「数量 / 否定标记」，名词前不再加冠词。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "例外：bien（= beaucoup）后接 du / de la / des，la plupart 后接 des（固定说法 la plupart du temps），都保留冠词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "bien {p:du} courage",
+                    "bien {p:des} gens",
+                    "la plupart {p:des} étudiants"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "真否定（数量归零）：{k:ne} … {k:pas} / {k:plus} / {k:jamais} + {p:de} + 名词",
             "保留冠词：否定特指对象（le / la）、être 的否定、{k:ne} … {k:que}、pas … mais",
@@ -2456,7 +4526,106 @@
         },
         {
           "index": 3,
-          "text": "有几类结构里名词前完全不用冠词：① être、devenir + 职业、身份、国籍（Elle est médecin）；② avoir faim / soif / peur / sommeil / raison / besoin 等固定动词短语；③ {p:sans} + 名词（un café sans sucre、sans problème）；④ {p:avec} + 抽象名词表示方式、态度时，相当于一个副词，也省冠词：avec plaisir、avec patience、avec soin；抽象名词带了形容词时一般恢复不定冠词（avec une grande patience、avec un grand courage），只有 avec grand plaisir 等少数固定搭配仍不加；⑤ {p:en} + 交通工具、材料、状态（en train、en bois、en colère）；⑥ 名词 + de + 表示类别的名词（un professeur de musique）。",
+          "lead": "有几类结构里名词前完全不用冠词",
+          "sections": [
+            {
+              "title": "être、devenir + 职业、身份、国籍",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle est médecin"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "固定动词短语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "avoir 后直接接名词的固定说法："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "avoir faim / soif / peur / sommeil / raison / besoin"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{p:sans} + 名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un café {p:sans} sucre",
+                    "{p:sans} problème"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{p:avec} + 抽象名词",
+              "subtitle": "表示方式、态度",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "相当于一个副词，也省冠词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:avec} plaisir",
+                    "{p:avec} patience",
+                    "{p:avec} soin"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "抽象名词带了形容词时一般恢复不定冠词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:avec} une grande patience",
+                    "{p:avec} un grand courage"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "只有 avec grand plaisir 等少数固定搭配仍不加。"
+                }
+              ]
+            },
+            {
+              "title": "{p:en} + 交通工具、材料、状态",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:en} train",
+                    "{p:en} bois",
+                    "{p:en} colère"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "名词 + de + 表示类别的名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un professeur de musique"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "être / devenir + 职业（无冠词）；avoir faim / soif / peur（无冠词）",
             "{p:sans} / {p:en} + 无冠词名词",
@@ -2699,7 +4868,146 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "主有形容词放在名词前，性数跟着「被拥有的东西」走，和拥有者是男是女无关：sa sœur 可以是「他的姐姐」，也可以是「她的姐姐」，因为 sœur 是阴性。拥有者只决定人称（我的 mon、你的 ton、他 / 她的 son、我们的 notre、你们的 votre、他们的 leur）。① 读音规则：紧跟在后面的词以元音或哑音 h 开头时，阴性单数的 ma、ta、sa 强制换成 {a:mon}、{a:ton}、{a:son}：mon amie、ton idée、son histoire。看的是紧跟的那个词，所以 mon ancienne école（ancienne 元音开头），但 ma nouvelle école。嘘音 h 不连诵，照常用 ma / sa：ma honte、sa hausse。② leur 只有单复两种：{a:leur} + 单数名词，{a:leurs} + 复数名词；它不分阴阳，永远没有 *leure、*leures。③ 身体部位：归属已经由主语或代词说清楚时，法语用定冠词而不用主有形容词：J'ai mal à la tête、Il lève la main、Elle s'est cassé le bras；只有加了修饰语或可能产生歧义时才用主有形容词（Il a levé sa main blessée）。",
+          "lead": "主有形容词放在名词前，性数跟着「被拥有的东西」走，和拥有者是男是女无关",
+          "sections": [
+            {
+              "title": "拥有者只决定人称",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "sa sœur",
+                      "note": "可以是「他的姐姐」，也可以是「她的姐姐」，因为 sœur 是阴性"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "mon",
+                      "note": "我的"
+                    },
+                    {
+                      "fr": "ton",
+                      "note": "你的"
+                    },
+                    {
+                      "fr": "son",
+                      "note": "他 / 她的"
+                    },
+                    {
+                      "fr": "notre",
+                      "note": "我们的"
+                    },
+                    {
+                      "fr": "votre",
+                      "note": "你们的"
+                    },
+                    {
+                      "fr": "leur",
+                      "note": "他们的"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "读音规则",
+              "subtitle": "元音前 ma、ta、sa 变 mon、ton、son",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "紧跟在后面的词以元音或哑音 h 开头时，阴性单数的 ma、ta、sa 强制换成 {a:mon}、{a:ton}、{a:son}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:mon} amie",
+                    "{a:ton} idée",
+                    "{a:son} histoire"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "看的是紧跟的那个词。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{a:mon} ancienne école",
+                      "note": "ancienne 元音开头"
+                    },
+                    {
+                      "fr": "{a:ma} nouvelle école",
+                      "note": "nouvelle 辅音开头"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "嘘音 h 不连诵，照常用 ma / sa："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:ma} honte",
+                    "{a:sa} hausse"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "leur 只有单复两种",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{a:leur} + 单数名词，{a:leurs} + 复数名词；它不分阴阳。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": [
+                    "leure",
+                    "leures"
+                  ],
+                  "right": "leur / leurs",
+                  "note": "永远没有阴性形式"
+                }
+              ]
+            },
+            {
+              "title": "身体部位",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "归属已经由主语或代词说清楚时，法语用定冠词而不用主有形容词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "J'ai mal à {a:la} tête",
+                    "Il lève {a:la} main",
+                    "Elle s'est cassé {a:le} bras"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "只有加了修饰语或可能产生歧义时才用主有形容词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il a levé {a:sa} main blessée"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主有形容词的性数 = 被拥有物的性数（与拥有者无关）",
             "紧跟元音 / 哑音 h 的阴性单数：ma / ta / sa → {a:mon} / {a:ton} / {a:son}（嘘音 h 不变：ma honte）",
@@ -2755,7 +5063,121 @@
         },
         {
           "index": 1,
-          "text": "主有代词代替「主有形容词 + 名词」，避免重复：mon vélo → le mien。它前面总带定冠词，性数跟着所代替的名词走：le mien（阳单）、la mienne（阴单）、les miens（阳复）、les miennes（阴复），tien、sien 同理。① nous、vous 的形式是 le / la {a:nôtre}、le / la {a:vôtre}，带长音符、读闭口 [o]，和不带长音符、读开口 [ɔ] 的形容词 notre / votre 区分；复数 les nôtres、les vôtres。② leur 的形式：le leur、la leur、les leurs。③ 前面有 à / de 时，冠词 le / les 照常缩合：à + le mien → {p:au} mien，de + les siens → {p:des} siens：Je pense au mien、Il parle des siens。",
+          "lead": "主有代词代替「主有形容词 + 名词」，避免重复",
+          "sections": [
+            {
+              "title": "带定冠词、跟名词配合",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "mon vélo → le mien"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "它前面总带定冠词，性数跟着所代替的名词走："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "le mien",
+                      "note": "阳单"
+                    },
+                    {
+                      "fr": "la mienne",
+                      "note": "阴单"
+                    },
+                    {
+                      "fr": "les miens",
+                      "note": "阳复"
+                    },
+                    {
+                      "fr": "les miennes",
+                      "note": "阴复"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "tien、sien 同理。"
+                }
+              ]
+            },
+            {
+              "title": "nous、vous 的形式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "le / la {a:nôtre}",
+                    "le / la {a:vôtre}",
+                    "les {a:nôtres}",
+                    "les {a:vôtres}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "带长音符的代词和不带长音符的形容词 notre / votre 读音不同。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "le {a:nôtre}、le {a:vôtre}",
+                      "tag": "主有代词",
+                      "note": "带长音符，读闭口 [o]"
+                    },
+                    {
+                      "fr": "notre、votre",
+                      "tag": "主有形容词",
+                      "note": "不带长音符，读开口 [ɔ]"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "leur 的形式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "le leur",
+                    "la leur",
+                    "les leurs"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "前面有 à / de 时",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "冠词 le / les 照常缩合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "à + le mien → {p:au} mien",
+                    "de + les siens → {p:des} siens"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je pense {p:au} mien",
+                    "Il parle {p:des} siens"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "le / la / les + {a:mien} / {a:mienne} / {a:miens} / {a:miennes}（tien、sien 同理）",
             "le / la {a:nôtre}、le / la {a:vôtre}、le / la {a:leur}；复数 les nôtres / vôtres / leurs",
@@ -2796,7 +5218,94 @@
         },
         {
           "index": 2,
-          "text": "指示形容词「这 / 那」：① 阳性单数辅音前用 {a:ce}；阳性单数名词（或紧跟的前置形容词）以元音或哑音 h 开头时用 {a:cet}，避免两个元音碰撞：cet ami、cet hôtel、cet homme、cet autre livre；嘘音 h 前仍用 ce：ce héros、ce hasard、ce haricot。② 阴性单数一律 {a:cette}（cette école、cette honte）。③ 复数不分阴阳一律 {a:ces}。④ 法语的指示形容词本身不分远近；需要对比或强调时，在名词后加 -ci（这，近）或 -là（那，远）：ce livre-ci / ce livre-là；时间上 ce jour-là、cette année-là 指过去或将来的那一天、那一年。",
+          "lead": "指示形容词「这 / 那」",
+          "sections": [
+            {
+              "title": "ce / cet",
+              "subtitle": "阳性单数",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阳性单数辅音前用 {a:ce}；阳性单数名词（或紧跟的前置形容词）以元音或哑音 h 开头时用 {a:cet}，避免两个元音碰撞："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:cet} ami",
+                    "{a:cet} hôtel",
+                    "{a:cet} homme",
+                    "{a:cet} autre livre"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "嘘音 h 前仍用 ce："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:ce} héros",
+                    "{a:ce} hasard",
+                    "{a:ce} haricot"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "cette",
+              "subtitle": "阴性单数",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阴性单数一律 {a:cette}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:cette} école",
+                    "{a:cette} honte"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "ces",
+              "subtitle": "复数",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "复数不分阴阳一律 {a:ces}。"
+                }
+              ]
+            },
+            {
+              "title": "-ci / -là",
+              "subtitle": "需要分远近时",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "法语的指示形容词本身不分远近；需要对比或强调时，在名词后加 -ci（这，近）或 -là（那，远）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "ce livre{a:-ci} / ce livre{a:-là}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "时间上指过去或将来的那一天、那一年："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "ce jour{a:-là}",
+                    "cette année{a:-là}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{a:ce} + 阳性辅音 / {a:cet} + 阳性元音或哑音 h / {a:cette} + 阴性 / {a:ces} + 复数",
             "嘘音 h 前仍用 {a:ce}：ce héros、ce hasard",
@@ -2837,7 +5346,79 @@
         },
         {
           "index": 3,
-          "text": "指示代词 {c:celui}（阳单）、{c:celle}（阴单）、{c:ceux}（阳复）、{c:celles}（阴复）代替前面说过的名词，但绝不能单独裸用，后面必须接三者之一：① de + 名词（……的那个）；② qui / que / dont 等关系从句（……的那个人）；③ -ci / -là（celui-ci 这个、celle-là 那个）。ceux qui、celles qui 还可以泛指「……的人」。\n中性指示代词不代替具体名词，指一件事、一句话：{c:ceci} 引出下文（Retenez bien ceci : …），{c:cela} 回指上文、偏书面（Cela m'étonne），{c:ça} 是 cela 的口语形式，日常最常用（Ça va ? Ça me plaît）。",
+          "lead": "指示代词 {c:celui}（阳单）、{c:celle}（阴单）、{c:ceux}（阳复）、{c:celles}（阴复）代替前面说过的名词，但绝不能单独裸用，后面必须接三者之一",
+          "sections": [
+            {
+              "title": "de + 名词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示「……的那个」。"
+                }
+              ]
+            },
+            {
+              "title": "关系从句",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "qui / que / dont 等关系从句，表示「……的那个人」。"
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "ceux qui、celles qui 还可以泛指「……的人」。"
+                }
+              ]
+            },
+            {
+              "title": "-ci / -là",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{c:celui-ci}",
+                      "note": "这个"
+                    },
+                    {
+                      "fr": "{c:celle-là}",
+                      "note": "那个"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "中性指示代词",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "不代替具体名词，指一件事、一句话："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Retenez bien {c:ceci} : …",
+                      "note": "ceci 引出下文"
+                    },
+                    {
+                      "fr": "{c:Cela} m'étonne",
+                      "note": "cela 回指上文、偏书面"
+                    },
+                    {
+                      "fr": "{c:Ça} va ? {c:Ça} me plaît",
+                      "note": "ça 是 cela 的口语形式，日常最常用"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{c:celui} / {c:celle} / {c:ceux} / {c:celles} + {p:de} + 名词",
             "{c:celui} / {c:celle} / {c:ceux} / {c:celles} + {c:qui} / {c:que} / {c:dont} + 从句；或 + -ci / -là（不能裸用）",
@@ -3079,7 +5660,68 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "所有介词后面都要用重读人称代词：avec moi、chez toi、pour lui、sans elle、à côté de nous、derrière vous、entre eux、pour elles。八个形式是 {c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}；主语代词 je、tu、il、ils 只能紧贴在变位动词前，不能放在介词后面。第九个泛指形式是 {c:soi}：主语是 on、chacun、tout le monde、personne，或句子是泛指任何人的不定式结构时，用 soi 而不用 lui：chacun pour soi、chacun chez soi、avoir confiance en soi、rester maître de soi。指一个明确的人时仍用 lui / elle：Paul a confiance en lui。",
+          "lead": "所有介词后面都要用重读人称代词",
+          "sections": [
+            {
+              "title": "八个形式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "avec {c:moi}",
+                    "chez {c:toi}",
+                    "pour {c:lui}",
+                    "sans {c:elle}",
+                    "à côté de {c:nous}",
+                    "derrière {c:vous}",
+                    "entre {c:eux}",
+                    "pour {c:elles}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "八个形式是 {c:moi}、{c:toi}、{c:lui}、{c:elle}、{c:nous}、{c:vous}、{c:eux}、{c:elles}；主语代词 je、tu、il、ils 只能紧贴在变位动词前，不能放在介词后面。"
+                }
+              ]
+            },
+            {
+              "title": "第九个泛指形式 {c:soi}",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "主语是 on、chacun、tout le monde、personne，或句子是泛指任何人的不定式结构时，用 soi 而不用 lui："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "chacun pour {c:soi}",
+                    "chacun chez {c:soi}",
+                    "avoir confiance en {c:soi}",
+                    "rester maître de {c:soi}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "指一个明确的人时仍用 lui / elle。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "avoir confiance en {c:soi}",
+                      "tag": "泛指",
+                      "note": "泛指任何人，用 soi"
+                    },
+                    {
+                      "fr": "Paul a confiance en {c:lui}",
+                      "tag": "特指",
+                      "note": "指一个明确的人，用 lui / elle"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "介词（avec、chez、pour、sans、à côté de…）+ {c:moi} / {c:toi} / {c:lui} / {c:elle} / {c:nous} / {c:vous} / {c:eux} / {c:elles}",
             "on / chacun / tout le monde / 泛指不定式 → 介词 + {c:soi}；具体某人 → {c:lui} / {c:elle}"
@@ -3119,7 +5761,126 @@
         },
         {
           "index": 1,
-          "text": "重读代词用于强调和「单独出现」的位置：① 句首强调主语，后面仍保留主语代词：{c:Moi}, je…；② 不带动词的简短回答：— Qui veut du café ? — Moi !；③ c'est 后面：C'est lui。复数 eux / elles 书面用 ce sont（Ce sont eux），nous / vous 永远用 c'est（C'est nous、C'est vous）。④ {c:c'est} … {c:qui} 强调主语时，qui 后面的动词跟着重读代词的人称变位，而不是一律用第三人称：C'est moi qui suis responsable、C'est toi qui as raison、C'est nous qui avons gagné。⑤ 并列主语里用重读代词，之后常用一个复数主语代词总结，动词按「人称优先」变位：有 moi → nous（Paul et moi, nous partons），有 toi 没有 moi → vous（Toi et lui, vous restez）。⑥ 追问：Et toi ?\n这些位置上都不能用 je、tu、il。",
+          "lead": "重读代词用于强调和「单独出现」的位置",
+          "sections": [
+            {
+              "title": "句首强调主语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "后面仍保留主语代词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{c:Moi}, je…"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不带动词的简短回答",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "— Qui veut du café ? — {c:Moi} !"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "c'est 后面",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "C'est {c:lui}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "复数 eux / elles 书面用 ce sont，nous / vous 永远用 c'est："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Ce sont {c:eux}",
+                    "C'est {c:nous}",
+                    "C'est {c:vous}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{c:c'est} … {c:qui} 强调主语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "qui 后面的动词跟着重读代词的人称变位，而不是一律用第三人称："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "C'est {c:moi} qui {v:suis} responsable",
+                    "C'est {c:toi} qui {v:as} raison",
+                    "C'est {c:nous} qui {v:avons} gagné"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "并列主语",
+              "subtitle": "人称优先",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "并列主语里用重读代词，之后常用一个复数主语代词总结，动词按「人称优先」变位："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Paul et {c:moi}, {c:nous} partons",
+                      "note": "有 moi → nous"
+                    },
+                    {
+                      "fr": "{c:Toi} et {c:lui}, {c:vous} restez",
+                      "note": "有 toi 没有 moi → vous"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "追问",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Et {c:toi} ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "这些位置上都不能用 je、tu、il。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{c:Moi}, je … ；— Qui … ? — {c:Moi} ! ；Et {c:toi} ?",
             "{c:C'est} {c:moi} {c:qui} {v:suis} … / {c:C'est} {c:nous} {c:qui} {v:avons} …（动词随重读代词的人称）",
@@ -3571,7 +6332,51 @@
         },
         {
           "index": 1,
-          "text": "il est / elle est 用来「描述」一个已经知道的人或物：后面直接接形容词，或不带冠词、不带修饰的职业、国籍、宗教、政治身份（这时它们相当于形容词）：Il est médecin、Elle est française、Ils sont catholiques。一旦职业名词前加了冠词，或带了形容词、补语等修饰，它就成了真正的名词，必须改用 c'est + 冠词：{c:C'est} un excellent médecin、C'est une Française très sympathique、C'est le médecin de ma mère。代词 il / elle 的阴阳性跟所指的人或物一致，复数用 ils / elles sont。",
+          "lead": "il est / elle est 用来「描述」一个已经知道的人或物",
+          "sections": [
+            {
+              "title": "il est + 形容词或光杆身份词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "后面直接接形容词，或不带冠词、不带修饰的职业、国籍、宗教、政治身份（这时它们相当于形容词）："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{c:Il} est médecin",
+                    "{c:Elle} est française",
+                    "{c:Ils} sont catholiques"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "代词 il / elle 的阴阳性跟所指的人或物一致，复数用 ils / elles sont。"
+                }
+              ]
+            },
+            {
+              "title": "名词带了冠词或修饰",
+              "subtitle": "改用 c'est + 冠词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "一旦职业名词前加了冠词，或带了形容词、补语等修饰，它就成了真正的名词，必须改用 c'est + 冠词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{c:C'est} un excellent médecin",
+                    "{c:C'est} une Française très sympathique",
+                    "{c:C'est} le médecin de ma mère"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{c:Il} / {c:Elle} est + 形容词",
             "{c:Il} / {c:Elle} est + 职业 / 国籍 / 身份（不带冠词、不带修饰）",
@@ -3612,7 +6417,78 @@
         },
         {
           "index": 2,
-          "text": "形容词前 c'est 和 il / elle est 的分工：① 评论一件事、一个情况、一个泛指的概念时，用 {c:c'est} + 形容词，形容词一律用阳性单数，不管前面的话题是阴性还是复数：Les vacances, c'est génial !话题常放在句首，用逗号隔开。② 描写一个具体的名词（这座城市、这条裙子）时，用 il / elle est + 随名词配合的形容词：Cette robe ? Elle est belle。③ 形容词后面接不定式时又分两种结构，这是 B1、B2 的核心对立：Ⓐ {c:Il} est + 形容词 + {p:de} + 不定式：il 是形式主语，真正的主语是后面的不定式，信息「预示后文」，不定式带着自己的宾语：Il est difficile de traduire ce texte；Ⓑ {c:C'est} + 形容词 + {p:à} + 不定式：ce 回指前文已经提到的东西，那个东西就是不定式的宾语，所以不定式后面不再带宾语：Ce texte ? C'est difficile à traduire。口语里 Ⓐ 也常说成 C'est difficile de traduire ce texte。",
+          "lead": "形容词前 c'est 和 il / elle est 的分工",
+          "sections": [
+            {
+              "title": "评论一件事",
+              "subtitle": "c'est + 阳性单数形容词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "评论一件事、一个情况、一个泛指的概念时，用 {c:c'est} + 形容词，形容词一律用阳性单数，不管前面的话题是阴性还是复数："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Les vacances, {c:c'est} génial !"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "话题常放在句首，用逗号隔开。"
+                }
+              ]
+            },
+            {
+              "title": "描写一个具体的名词",
+              "subtitle": "il / elle est + 配合的形容词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "描写一个具体的名词（这座城市、这条裙子）时，用 il / elle est + 随名词配合的形容词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Cette robe ? {c:Elle} est belle"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "形容词 + 不定式",
+              "subtitle": "B1、B2 的核心对立",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "形容词后面接不定式时又分两种结构。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{c:Il} est difficile {p:de} traduire ce texte",
+                      "tag": "Il est + 形容词 + de",
+                      "note": "il 是形式主语，真正的主语是后面的不定式，信息「预示后文」，不定式带着自己的宾语"
+                    },
+                    {
+                      "fr": "Ce texte ? {c:C'est} difficile {p:à} traduire",
+                      "tag": "C'est + 形容词 + à",
+                      "note": "ce 回指前文已经提到的东西，那个东西就是不定式的宾语，所以不定式后面不再带宾语"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "口语里 Il est … de 也常说成 C'est difficile de traduire ce texte。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "话题，{c:c'est} + 阳性单数形容词（评论整件事）；具体名词 → {c:il} / {c:elle} est + 配合形容词",
             "{c:Il} est + 形容词 + {p:de} + 不定式 + 宾语（形式主语，预示后文）",
@@ -3688,7 +6564,76 @@
         },
         {
           "index": 4,
-          "text": "{k:il y a} 有两个功能：① 存在：「某处有什么」，永远是单数，后面接不定冠词或数量：Il y a trois chambres；② 时间：接一段时间表示「……以前」：Je l'ai vu il y a deux jours。\nc'est 说「它是什么 / 是谁」（指认）；{k:voilà} 用来当面把东西或人指给对方看：Voilà mon bus ! Voilà ma sœur。叙述时常常先用 il y a 引出，再用 c'est 指认，最后用 il / elle est 描述：Il y a un homme devant la porte. C'est le facteur. Il est très pressé。",
+          "lead": "{k:il y a} 有两个功能",
+          "sections": [
+            {
+              "title": "存在",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "「某处有什么」，永远是单数，后面接不定冠词或数量："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Il y a} trois chambres"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "时间",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "接一段时间表示「……以前」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je l'ai vu {k:il y a} deux jours"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "c'est 与 voilà",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "c'est 说「它是什么 / 是谁」（指认）；{k:voilà} 用来当面把东西或人指给对方看："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Voilà} mon bus !",
+                    "{k:Voilà} ma sœur"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "叙述三步",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "叙述时常常先用 il y a 引出，再用 c'est 指认，最后用 il / elle est 描述："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Il y a} un homme devant la porte. {c:C'est} le facteur. {c:Il} est très pressé."
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:il y a} + 名词（存在）→ {c:c'est} + 名词（指认）→ {c:il} / {c:elle} est + 形容词（描述）",
             "{k:il y a} + 一段时间 = ……以前；{k:voilà} + 名词 = 当面指出"
@@ -3965,7 +6910,80 @@
         },
         {
           "index": 2,
-          "text": "① 以 -al 结尾的名词和形容词，复数大多变成 {a:-aux}：un journal → des journaux、un animal → des animaux、national → nationaux。高频的加 -s 例外名词：bals、festivals、carnavals、récitals、chacals、régals；例外形容词：banals、fatals、natals、navals（des chantiers navals）。② 以 -ail 结尾的词正好相反，一般加 -s：des détails、des éventails、des portails；必记的变 -aux 例外：travail → travaux、vitrail → vitraux、bail → baux、corail → coraux、émail → émaux。",
+          "lead": "-al 和 -ail 的复数方向正好相反",
+          "sections": [
+            {
+              "title": "-al 变 -aux",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "以 -al 结尾的名词和形容词，复数大多变成 {a:-aux}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un journal → des journ{a:aux}",
+                    "un animal → des anim{a:aux}",
+                    "national → nation{a:aux}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-al 加 -s 的高频例外名词",
+                  "items": [
+                    "bals",
+                    "festivals",
+                    "carnavals",
+                    "récitals",
+                    "chacals",
+                    "régals"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "label": "-al 加 -s 的例外形容词",
+                  "items": [
+                    "banals",
+                    "fatals",
+                    "natals",
+                    {
+                      "fr": "navals",
+                      "note": "des chantiers navals"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "-ail 一般加 -s",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "以 -ail 结尾的词正好相反，一般加 -s："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "des détails",
+                    "des éventails",
+                    "des portails"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-ail 变 -aux 的必记例外",
+                  "items": [
+                    "travail → trav{a:aux}",
+                    "vitrail → vitr{a:aux}",
+                    "bail → b{a:aux}",
+                    "corail → cor{a:aux}",
+                    "émail → ém{a:aux}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "-al → -{a:aux}（例外加 s：bals、festivals、carnavals、récitals、chacals、régals；banals、fatals、natals、navals）",
             "-ail → -ail{a:s}（例外 -aux：trav{a:aux}、vitr{a:aux}、b{a:aux}、cor{a:aux}）"
@@ -4010,7 +7028,140 @@
         },
         {
           "index": 3,
-          "text": "① -ou 结尾一般加 {a:s}：des trous、des clous、des fous；只有七个词加 {a:x}：bijoux、cailloux、choux、genoux、hiboux、joujoux、poux（口诀：Viens, mon chou, mon bijou, mon joujou, sur mes genoux, et jette des cailloux à ce hibou plein de poux）。② 完全不规则：un œil → des yeux；le ciel → les cieux（天国、诗意），但画作里的天空、气候说 les ciels（les ciels de Turner）；monsieur → messieurs、madame → mesdames、mademoiselle → mesdemoiselles（里面的 mon / ma 一起变成 mes）。③ 姓氏表示一家人时不变：les Martin、les Dupont。④ 复合名词看组成部分：名词和形容词变复数（des grands-pères、des choux-fleurs），动词和副词不变（des tire-bouchons、des avant-postes），名词 + de + 名词只变第一个（des chefs-d'œuvre）。",
+          "lead": "-ou 结尾的词和不规则复数要单独记",
+          "sections": [
+            {
+              "title": "-ou",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-ou 结尾一般加 {a:s}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "des trou{a:s}",
+                    "des clou{a:s}",
+                    "des fou{a:s}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "只有七个词加 {a:x}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "bijou{a:x}",
+                    "caillou{a:x}",
+                    "chou{a:x}",
+                    "genou{a:x}",
+                    "hibou{a:x}",
+                    "joujou{a:x}",
+                    "pou{a:x}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "label": "口诀",
+                  "items": [
+                    "Viens, mon chou, mon bijou, mon joujou, sur mes genoux, et jette des cailloux à ce hibou plein de poux"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "完全不规则",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "un œil → des yeux"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "ciel 的两个复数各有分工。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "le ciel → les cieux",
+                      "note": "天国、诗意"
+                    },
+                    {
+                      "fr": "les ciels",
+                      "note": "画作里的天空、气候，如 les ciels de Turner"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "monsieur → messieurs",
+                    "madame → mesdames",
+                    "mademoiselle → mesdemoiselles"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "里面的 mon / ma 一起变成 mes。"
+                }
+              ]
+            },
+            {
+              "title": "姓氏表示一家人时不变",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "les Martin",
+                    "les Dupont"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合名词看组成部分",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "名词和形容词变复数："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "des grands-pères",
+                    "des choux-fleurs"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "动词和副词不变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "des tire-bouchons",
+                    "des avant-postes"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "名词 + de + 名词只变第一个："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "des chefs-d'œuvre"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "-ou → + {a:s}；七词 + {a:x}：bijou{a:x}、caillou{a:x}、chou{a:x}、genou{a:x}、hibou{a:x}、joujou{a:x}、pou{a:x}",
             "不规则：œil → {a:yeux}；ciel → {a:cieux}（画作、气候：ciels）；monsieur → {a:messieurs}；madame → {a:mesdames}",

@@ -97,12 +97,12 @@ function shape(pointId: string, rule: number) {
 }
 const kinds = (blocks: ReturnType<typeof ruleBodyParts>) => blocks.map((b) => (b.kind === "steps" ? `steps:${b.steps.length}` : b.kind));
 
-test("real rules: present r0 keeps its summary out of the last step", () => {
+test("real rules: present r0 (structured) keeps its summary out of the last step", () => {
   const b = shape("present", 0);
   assert.deepEqual(kinds(b), ["lead", "steps:5", "para"]);
   const steps = b[1].kind === "steps" ? b[1].steps : [];
-  assert.doesNotMatch(steps[4], /②—⑤|规律相同/);
-  assert.ok(b[2].kind === "para" && /^②—⑤ 的规律相同/.test(b[2].text));
+  assert.doesNotMatch(steps[4], /共同规律|规律相同/);
+  assert.ok(b[2].kind === "para" && /^四类变化的共同规律：/.test(b[2].text));
 });
 
 test("real rules: conditionnel r1 does not split at « 不要和 ③ 混为一谈 »", () => {
@@ -123,11 +123,12 @@ test("real rules: pc-imparfait r4 has two lists, each counted from 1", () => {
   assert.deepEqual([...lists].map((ol) => [...ol.querySelectorAll(".gram-rule-step")].map((x) => x.textContent)), [["1", "2", "3"], ["1", "2"]]);
 });
 
-test("real rules: partitif r1 keeps « Ⓑ 数量词之后 » as its own paragraph", () => {
+test("real rules: partitif r1 (structured) keeps « 数量词之后 » as its own paragraph", () => {
   const b = shape("partitif", 1);
   assert.deepEqual(kinds(b), ["lead", "steps:4", "para"]);
-  assert.ok(b[1].kind === "steps" && !/Ⓑ/.test(b[1].steps[3]));
-  assert.ok(b[2].kind === "para" && /^Ⓑ 数量词之后/.test(b[2].text));
+  assert.ok(b[0].kind === "lead" && /否定：$/.test(b[0].text));
+  assert.ok(b[1].kind === "steps" && !/数量词之后/.test(b[1].steps[3]));
+  assert.ok(b[2].kind === "para" && /^数量词之后：/.test(b[2].text));
 });
 
 test("real rules: double-pronoms r0 is paragraphs, no broken list; place-prep r0 bold sub-heads never cut a bracket", () => {
@@ -135,7 +136,7 @@ test("real rules: double-pronoms r0 is paragraphs, no broken list; place-prep r0
   const b = shape("place-prep", 0);
   assert.deepEqual(kinds(b), ["lead", "steps:5"]);
   const steps = b[1].kind === "steps" ? b[1].steps : [];
-  assert.equal(splitLeadLabel(steps[1], 24), null);
+  assert.equal(splitLeadLabel(steps[1], 24)?.label, "阴性国家");
   for (const s of steps) {
     const head = splitLeadLabel(s, 24);
     if (head) assert.equal(head.label.split("（").length, head.label.split("）").length, head.label);
@@ -376,7 +377,7 @@ test("the whole atlas: the Chinese slots render with layer 0 and never show a ra
   // every *wrong form and [IPA] found in these texts is drawn, one element each (structured rules are drawn by
   // RuleSections and are not among these texts)
   const found = (kind: "wrong" | "ipa") => texts.filter(hasChinese).flatMap((t) => inlineTokens(t).filter((x) => x.kind === kind)).length;
-  assert.ok(found("wrong") >= 50 && found("ipa") >= 45);
+  assert.ok(found("wrong") >= 40 && found("ipa") >= 30);
   assert.equal(container.querySelectorAll("s.gram-wrong-inline").length, found("wrong"));
   assert.equal(container.querySelectorAll(".gram-ipa").length, found("ipa"));
   // a struck-through form is never on a soft background (no verb-pill look): never inside a pill, and a pill inside

@@ -89,17 +89,7 @@ function slots(p: GrammarPoint): [string, string][] {
 }
 
 const LOCKED_WRONG = [
-  "contraction r0 *aux déranger",
-  "contraction r1 *du voir",
-  "contraction r1 *des perdre",
-  "adj-agree r2 *un bel héros",
-  "present r1 *nous partissons",
-  "present r1 *ils dormissent",
-  "present r3 *voyent",
   "present exc5 *Peux-je",
-  "place-prep r1 *du Iran",
-  "poss-dem r0 *leure",
-  "poss-dem r0 *leures",
   "poss-dem exc6 *leure",
   "poss-dem exc6 *leures",
   "y-en intro *J'y irai",
@@ -149,22 +139,7 @@ const LOCKED_WRONG = [
   "passif-autres r3 *Vous êtes demandé de…",
 ];
 const LOCKED_IPA = [
-  "adj-agree r0 [pəti]",
-  "adj-agree r0 [pətit]",
-  "adj-agree r0 [ɡʁɑ̃]",
-  "adj-agree r0 [ɡʁɑ̃d]",
-  "adj-agree r0 [ɡʁiz]",
-  "present r0 [ʒ]",
-  "present r0 [s]",
-  "present r2 [ilzɔ̃]",
-  "present r2 [z]",
-  "present r2 [ilsɔ̃]",
-  "present r2 [s]",
-  "present r2 [ə]",
-  "present r2 [fəzɔ̃]",
   "present pf0 [ʒ]",
-  "poss-dem r1 [o]",
-  "poss-dem r1 [ɔ]",
   "pluriel r0 [z]",
   "pluriel t2 [lə]",
   "pluriel t2 [le]",
@@ -277,7 +252,7 @@ test("structured rules: the projected text still reads as their sections for cli
       const groups = [...new Set(r.sections.flatMap((s) => (s.group ? [s.group] : [])))];
       for (const g of groups) assert.ok(parts.some((b) => b.kind === "lead" && b.text.endsWith(`${g}：`)), `${at} group ${g}`);
     });
-  assert.ok(n >= 13, `${n} structured rules`);
+  assert.ok(n >= 43, `${n} structured rules`);
 });
 
 test("expectedParts: lists, groups and unnumbered sections", () => {
