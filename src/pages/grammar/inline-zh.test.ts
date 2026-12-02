@@ -94,16 +94,9 @@ const LOCKED_WRONG = [
   "poss-dem exc6 *leures",
   "y-en intro *J'y irai",
   "y-en exc3 *J'y irai",
-  "subjonctif r1 *soyions",
-  "relatifs r2 *dont ses livres",
-  "relatifs r2 *dont la fille je connais",
   "relatifs exc4 *qu'arrive",
-  "double-pronoms r0 *Il me lui a présenté",
-  "passif r1 *entouré des arbres",
   "passif exc3 *Je suis dit / répondu / téléphoné / permis",
   "passif exc3 *Vous êtes demandé de…",
-  "interrogation r2 *Que ton père fait-il ?",
-  "interrogation r4 *Quelle une belle journée !",
   "interrogation t1 *Qu'est-ce que se passe ?",
   "interrogation exc0 *Peux-je",
   "interrogation exc1 *prends-je",
@@ -111,7 +104,6 @@ const LOCKED_WRONG = [
   "interrogation exc3 *Pourquoi part votre frère ?",
   "interrogation pf4 *Va-t'il",
   "interrogation pf5 *Peux-je",
-  "adverbes r4 *très aimer",
   "opposition-concession decide1 *malgré que",
   "cond-incertain r2 *Selon X, il paraît que…",
   "proportion decide3 *augmenter à",
@@ -139,9 +131,6 @@ const LOCKED_IPA = [
   "comparatif t7 [plys]",
   "imperatif pf1 [mɑ̃ʒzɑ̃]",
   "conditionnel pf1 [ɛ]",
-  "interrogation r3 [kɛ.la.mi]",
-  "interrogation r3 [z]",
-  "interrogation r3 [kɛl.za.mi]",
   "interrogation exc2 [t]",
   "interrogation pf4 [l]",
   "indefinis r0 [tus]",
@@ -234,7 +223,7 @@ test("structured rules: the projected text still reads as their sections for cli
       const groups = [...new Set(r.sections.flatMap((s) => (s.group ? [s.group] : [])))];
       for (const g of groups) assert.ok(parts.some((b) => b.kind === "lead" && b.text.endsWith(`${g}：`)), `${at} group ${g}`);
     });
-  assert.ok(n >= 73, `${n} structured rules`);
+  assert.ok(n >= 87, `${n} structured rules`);
 });
 
 test("expectedParts: lists, groups and unnumbered sections", () => {

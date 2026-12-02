@@ -373,7 +373,7 @@ test("every structured rule keeps every French form, [IPA] and *wrong form of it
       const wrongs = sectionWrongs(r.sections, slots);
       assert.deepEqual(base.wrong.filter((w) => !wrongs.has(w)), [], `${key}: wrong forms missing from the sections`);
     });
-  assert.ok(checked >= 73, `${checked} structured rules checked`);
+  assert.ok(checked >= 87, `${checked} structured rules checked`);
 });
 
 /* ---------- stage 2: twelve rules across levels, categories and data files ---------- */
@@ -766,5 +766,47 @@ test("stage 3 A2: thirty rules are lead + sections in a1-a2.json, no hand-writte
   }
   // the drill tags still point at the same rules
   for (const [id] of STAGE3_A2)
+    assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
+});
+
+/* ---------- stage 3, batch B1: fourteen long B1 rules (moods, pronouns, passive, time, questions, adverbs) ---------- */
+
+const STAGE3_B1 = [
+  ["conditionnel", 1], ["subjonctif", 1], ["subjonctif", 2], ["relatifs", 2], ["double-pronoms", 0], ["passif", 1],
+  ["temps-expr", 1], ["anteriorite", 1], ["interrogation", 0], ["interrogation", 2], ["interrogation", 3],
+  ["interrogation", 4], ["adverbes", 4], ["adj-place", 2],
+] as const;
+
+test("stage 3 B1: fourteen rules are lead + sections in b1.json, no hand-written text; every *wrong form of the origin is a correction", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const patch = read("data/grammar/enrich/b1.json").points;
+  assert.equal(new Set(STAGE3_B1.map(([id, n]) => `${id}:r${n}`)).size, 14);
+  for (const [id, n] of STAGE3_B1) {
+    const src = patch[id].rulesPatch.find((x: { index: number }) => x.index === n);
+    assert.equal(src.text, undefined, `${id} r${n}: no hand-written text next to the sections`);
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    assert.deepEqual(rule.sections, src.sections, `${id} r${n}`);
+    assert.equal(rule.lead, src.lead, `${id} r${n}`);
+    const head = src.lead === undefined ? ["h", "text", "sections"] : ["h", "text", "lead", "sections"];
+    assert.deepEqual(Object.keys(rule).slice(0, head.length), head, `${id} r${n}`);
+    const wrongs = rule.sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(wrongs.map(stripGrammarMarks).sort(), [...baseline.rules[`${id}:r${n}`].wrong].sort(), `${id} r${n}: corrections are the origin's wrong forms`);
+    const text = stripGrammarMarks(rule.text);
+    assert.doesNotMatch(text, /[?!？！]\s*。/, `${id} r${n}`);
+    for (const s of rule.sections!) {
+      if (s.title) assert.doesNotMatch(stripGrammarMarks(s.title), /[：:]/, `${id} r${n}: ${s.title}`);
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(stripGrammarMarks(b.label), /[：:]/, `${id} r${n}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(stripGrammarMarks(b.text), /[：:]$/, `${id} r${n}: a note never opens onto what follows it`);
+        if (b.kind === "contrast") assert.ok(b.items.every((x) => x.tag !== undefined) || b.items.every((x) => x.tag === undefined), `${id} r${n}`);
+      }
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(stripGrammarMarks(prev.text), /[：:]$/, `${id} r${n}: the rule before a contrast ends with « 。 »`);
+      });
+    }
+  }
+  // the drill tags still point at the same rules
+  for (const [id] of STAGE3_B1)
     assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
 });
