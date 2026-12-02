@@ -1,0 +1,1113 @@
+{
+  "drills": {
+    "interrogation": [
+      {
+        "s": "[Puis-je] vous emprunter votre stylo une minute ?",
+        "z": "我可以借用一下您的笔吗？",
+        "x": [
+          [
+            "Peux-je",
+            "pouvoir 的第一人称倒装只有特殊形式 puis-je"
+          ],
+          [
+            "Peux je",
+            "既缺连字符，pouvoir 的 je 倒装也要用 puis-je"
+          ]
+        ],
+        "h": "pouvoir",
+        "y": "pouvoir 直陈式现在时第一人称倒装 → Puis-je",
+        "g": "r1"
+      },
+      {
+        "s": "[Va-t-il] pleuvoir cet après-midi ?",
+        "z": "今天下午会下雨吗？",
+        "x": [
+          [
+            "Va-t'il",
+            "t' 是代词 te 的省音（va-t'en）；疑问倒装的补音 -t- 两边都用连字符"
+          ],
+          [
+            "Va-il",
+            "va 以 -a 结尾，后接 il 必须加补音 -t-"
+          ]
+        ],
+        "y": "va 以 -a 结尾 + il → 补音 va-t-il",
+        "g": "r1"
+      },
+      {
+        "s": "Pourquoi [Léa prend-elle] le train de nuit ?",
+        "z": "莱亚为什么坐夜车？",
+        "x": [
+          [
+            "prend Léa",
+            "pourquoi 之后名词主语不能简单倒装，要用复合倒装"
+          ],
+          [
+            "Léa prend-t-elle",
+            "prend 以 -d 结尾，直接加连字符，不加 -t-"
+          ]
+        ],
+        "y": "pourquoi + 名词主语 → 复合倒装；-d 结尾不补 -t-",
+        "g": "r1"
+      },
+      {
+        "s": "Votre sœur [est-elle arrivée] à l'heure ?",
+        "z": "您妹妹准时到了吗？",
+        "x": [
+          [
+            "est arrivée-elle",
+            "复合时态只倒装助动词和主语代词，过去分词留在后面"
+          ],
+          [
+            "est-t-elle arrivée",
+            "est 以 -t 结尾，直接加连字符，不加补音 -t-"
+          ]
+        ],
+        "y": "复合倒装：名词主语 + 助动词-elle + 过去分词",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "{Ne lui en avez-vous pas} parlé ?",
+        "r": [],
+        "z": "您没跟他提过这件事吗？",
+        "y": "否定倒装：ne + 宾语代词 + 助动词-vous + pas，过去分词在最后 → 原句正确",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Que {ton père fait-il} le week-end ?",
+        "r": [
+          "fait ton père"
+        ],
+        "z": "你父亲周末做什么？",
+        "y": "que 作直接宾语时，名词主语只能简单倒装：Que fait ton père… ?",
+        "g": "r2",
+        "h": "保持正式倒装语体：检查划线部分"
+      },
+      {
+        "k": "f",
+        "s": "Qui {ton père cherche-t-il} dans la foule ?",
+        "r": [],
+        "z": "你父亲在人群里找谁？",
+        "y": "问人的 qui 作宾语时，名词主语可以复合倒装 → 原句正确",
+        "g": "r2"
+      },
+      {
+        "s": "[Que] se passe-t-il dans ce quartier ?",
+        "z": "这个街区出什么事了？",
+        "x": [
+          [
+            "Qu'est-ce qui",
+            "qu'est-ce qui 后面用陈述语序（Qu'est-ce qui se passe… ?），不再倒装"
+          ],
+          [
+            "Qui",
+            "qui 问人；这里问的是发生了什么事"
+          ]
+        ],
+        "y": "正式问法：que + 无人称倒装 se passe-t-il，il 是形式主语",
+        "g": "r2"
+      },
+      {
+        "s": "[Qu'est-ce qui] t'arrive ? Tu as l'air épuisé.",
+        "z": "你怎么了？你看起来累坏了。",
+        "x": [
+          [
+            "Qu'est-ce que",
+            "问物作主语要用 qu'est-ce qui；qu'est-ce que 问的是宾语"
+          ],
+          [
+            "Qui est-ce qui",
+            "qui est-ce qui 问人；这里问的是发生了什么事"
+          ]
+        ],
+        "y": "问物 + 作主语 + 陈述语序 → qu'est-ce qui",
+        "g": "t1"
+      },
+      {
+        "s": "[Auquel] de ces ateliers voulez-vous vous inscrire ?",
+        "z": "这些工作坊里您想报名参加哪一个？",
+        "x": [
+          [
+            "À lequel",
+            "à + lequel 必须缩合成 auquel"
+          ],
+          [
+            "Duquel",
+            "s'inscrire à qqch 要求介词 à，不是 de"
+          ]
+        ],
+        "y": "s'inscrire à + lequel（阳性单数）→ auquel",
+        "g": "r3"
+      },
+      {
+        "s": "[Quelle] belle surprise !",
+        "z": "多么惊喜啊！",
+        "x": [
+          [
+            "Quelle une",
+            "quel 本身是限定词，后面不再加不定冠词"
+          ],
+          [
+            "Que",
+            "que 后接完整陈述句（Que c'est beau !）；名词感叹用 quel"
+          ]
+        ],
+        "y": "名词感叹：quelle + (形容词 +) 名词，不加冠词",
+        "g": "r4"
+      },
+      {
+        "s": "[Que de] temps perdu dans les embouteillages !",
+        "z": "堵车浪费了多少时间啊！",
+        "x": [
+          [
+            "Quel de",
+            "quel 后面直接接名词，不加 de"
+          ],
+          [
+            "Combien du",
+            "感叹数量用 que de / combien de + 无冠词名词，不用部分冠词 du"
+          ],
+          [
+            "Qu'est-ce que de",
+            "qu'est-ce que 引导的感叹句后面接完整的陈述句，不能直接接 de + 名词"
+          ]
+        ],
+        "y": "感叹数量：que de + 无冠词名词",
+        "g": "r4"
+      }
+    ],
+    "accord-pp": [
+      {
+        "s": "Des fautes, il en a [commis] dans sa dictée.",
+        "z": "错误嘛，他在听写里犯了一些。",
+        "x": [
+          [
+            "commises",
+            "en 作前置宾语时，过去分词原则上不配合"
+          ],
+          [
+            "commise",
+            "en 不引起配合，更不会配合成阴性单数"
+          ]
+        ],
+        "h": "commettre",
+        "y": "前置宾语是 en → 过去分词不配合",
+        "g": "t0"
+      },
+      {
+        "k": "f",
+        "s": "Les efforts que ce projet m'a {coûté} sont immenses.",
+        "r": [
+          "coûtés"
+        ],
+        "z": "这个项目让我付出的努力是巨大的。",
+        "y": "coûter 用转义（付出）：que = les efforts 是前置直宾 → 配合 coûtés",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Les trois heures que le trajet a {duré} m'ont paru interminables.",
+        "r": [],
+        "z": "这段路程花的三个小时我觉得没完没了。",
+        "y": "durer 表示时长（本义）：que 是时间状语，不是直宾 → 不配合，原句正确",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Les fortes chaleurs qu'il a {faites} cet été ont épuisé les agriculteurs.",
+        "r": [
+          "fait"
+        ],
+        "z": "今年夏天的酷热让农民们筋疲力尽。",
+        "y": "无人称动词 il a fait 的过去分词永远不变 → fait",
+        "g": "r1"
+      },
+      {
+        "s": "Les deux présidents qui se sont [succédé] ont mené la même politique.",
+        "z": "相继上任的两位总统推行了同样的政策。",
+        "x": [
+          [
+            "succédés",
+            "succéder à qqn：se 是间接宾语，过去分词不变"
+          ],
+          [
+            "succédées",
+            "se 是间接宾语，不配合；主语也不是阴性"
+          ]
+        ],
+        "h": "succéder",
+        "y": "se succéder 里 se 是间宾 → 过去分词永远不变",
+        "g": "r2"
+      }
+    ],
+    "subj-indicatif": [
+      {
+        "s": "Il me semble que ce projet [est] trop ambitieux.",
+        "z": "我觉得这个项目太有野心了。",
+        "x": [
+          [
+            "soit",
+            "il me semble que（肯定）表达个人看法 → 直陈式"
+          ],
+          [
+            "fût",
+            "虚拟式未完成过去时只见于文学，而且 il me semble que 肯定时接直陈式"
+          ]
+        ],
+        "h": "être",
+        "y": "il me semble que（肯定）= 我觉得 → 直陈式",
+        "g": "r0"
+      },
+      {
+        "k": "t",
+        "s": "Il est probable que le train [aura] du retard ce soir.",
+        "a": [
+          "va avoir",
+          "a"
+        ],
+        "h": "avoir",
+        "z": "今晚火车很可能会晚点。",
+        "y": "il est probable que → 直陈式（说将来用 aura 或 va avoir，现在时 a 也可以）",
+        "g": "t2"
+      },
+      {
+        "s": "Il est peu probable qu'il [vienne] ce soir.",
+        "z": "他今晚不太可能来。",
+        "x": [
+          [
+            "viendra",
+            "il est peu probable que 表示怀疑 → 虚拟式（≠ il est probable que + 直陈式）"
+          ],
+          [
+            "vient",
+            "il est peu probable que 后面要用虚拟式"
+          ]
+        ],
+        "h": "venir",
+        "y": "il est peu probable que → 虚拟式",
+        "g": "r1"
+      }
+    ],
+    "double-pronoms": [
+      {
+        "s": "Mon nouveau collègue ? Je vais [te présenter à lui] demain.",
+        "z": "我的新同事？我明天把你介绍给他。",
+        "x": [
+          [
+            "te lui présenter",
+            "te 和 lui 不能同时放在动词前 → 间宾改为 à lui"
+          ],
+          [
+            "lui te présenter",
+            "te 和 lui 不能连用，顺序也不对"
+          ]
+        ],
+        "y": "me / te / nous / vous 不能和 lui / leur 连用 → 直宾代词 + 动词 + à + 重读代词",
+        "g": "t2"
+      },
+      {
+        "k": "f",
+        "s": "Ma fiancée ? Il {me lui a présenté} hier.",
+        "r": [
+          "m'a présenté à elle",
+          "m'a présentée à elle"
+        ],
+        "z": "我的未婚妻？他昨天把我介绍给她了。",
+        "y": "me + lui 禁止连用 → 保留 me，间宾改为 à elle 放到动词后",
+        "g": "t2",
+        "h": "表达「他昨天把我介绍给她了」：划线部分对吗？有错请改正"
+      },
+      {
+        "s": "Tu as des bonbons ? [Donne-m'en] un, s'il te plaît.",
+        "z": "你有糖吗？请给我一颗。",
+        "x": [
+          [
+            "Donne-moi-en",
+            "规范写法是 m'en：moi 在 en 前缩成 m'"
+          ],
+          [
+            "Donne-en-moi",
+            "肯定命令式里间宾在 en 前"
+          ]
+        ],
+        "y": "肯定命令式：动词-间宾-en，moi + en → m'en",
+        "g": "r1"
+      }
+    ],
+    "adverbes": [
+      {
+        "s": "Après cette gaffe, elles étaient [toutes] honteuses.",
+        "z": "出了这个洋相之后，她们羞愧极了。",
+        "x": [
+          [
+            "tout",
+            "honteuses 以嘘音 h 开头，按辅音处理 → 副词 tout 要配合"
+          ],
+          [
+            "tous",
+            "tous 是阳性复数，不能修饰阴性形容词"
+          ]
+        ],
+        "y": "嘘音 h / 辅音开头的阴性形容词前 → toute(s)",
+        "g": "r4"
+      },
+      {
+        "s": "Elle est restée [tout] étonnée devant ce spectacle.",
+        "z": "看到这一幕，她惊讶不已。",
+        "x": [
+          [
+            "toute",
+            "étonnée 以元音开头 → 副词 tout 不变"
+          ],
+          [
+            "tous",
+            "tous 是阳性复数，这里修饰阴性单数形容词"
+          ]
+        ],
+        "y": "元音或哑音 h 开头的阴性形容词前 → tout 不变",
+        "g": "r4"
+      },
+      {
+        "s": "Il a répondu [brièvement] à la question du jury.",
+        "z": "他简短地回答了评委的问题。",
+        "x": [
+          [
+            "brèvement",
+            "bref 的副词是特殊形式 brièvement（有 i）"
+          ],
+          [
+            "brefment",
+            "bref 不能直接加 -ment，要变成 brièvement"
+          ]
+        ],
+        "y": "bref → brièvement（特殊形式）",
+        "g": "r2"
+      },
+      {
+        "s": "Ces chaussures en cuir coûtent [cher].",
+        "z": "这双皮鞋很贵。",
+        "x": [
+          [
+            "chères",
+            "cher 修饰动词 coûter，是副词，不配合"
+          ],
+          [
+            "chers",
+            "形容词作副词用时不变，不和 chaussures 配合"
+          ]
+        ],
+        "y": "coûter cher：形容词作副词，不变",
+        "g": "t2"
+      }
+    ],
+    "passif": [
+      {
+        "s": "[On a répondu à toutes nos questions] en moins d'une heure.",
+        "z": "我们的所有问题在一小时内都得到了答复。",
+        "x": [
+          [
+            "Toutes nos questions ont été répondues",
+            "répondre à qqch 是间接及物动词，间接宾语不能当被动句的主语，要用 on + 主动式"
+          ],
+          [
+            "On a répondu toutes nos questions",
+            "répondre 后面要接 à，不能直接带宾语"
+          ]
+        ],
+        "y": "répondre à：宾语是间接的 → 不能变被动，用 on + 主动式",
+        "g": "t1"
+      },
+      {
+        "s": "La place était couverte [de] feuilles mortes.",
+        "z": "广场上覆满了落叶。",
+        "x": [
+          [
+            "par",
+            "表示覆盖的状态 → de"
+          ],
+          [
+            "avec",
+            "être couvert de：覆盖状态用 de，不用 avec"
+          ]
+        ],
+        "y": "couvert de + 无冠词名词（状态）",
+        "g": "r1"
+      }
+    ],
+    "relatifs": [
+      {
+        "k": "f",
+        "s": "C'est un écrivain dont {ses} romans sont traduits en vingt langues.",
+        "r": [
+          "les"
+        ],
+        "z": "这是一位作品被译成二十种语言的作家。",
+        "y": "dont 已表示所属「……的」→ 名词前用定冠词 les，不再用 ses",
+        "g": "r2",
+        "h": "保持所属原意，检查 dont 后的限定词"
+      },
+      {
+        "s": "C'est la maison à côté [de laquelle] je suis né.",
+        "z": "这就是我出生地旁边的那栋房子。",
+        "x": [
+          [
+            "dont",
+            "à côté de 是介词短语，后面不能用 dont"
+          ],
+          [
+            "duquel",
+            "maison 是阴性单数 → de laquelle"
+          ]
+        ],
+        "y": "介词短语 à côté de + 阴性单数 → de laquelle",
+        "g": "r2"
+      }
+    ],
+    "relatifs-composes": [
+      {
+        "s": "C'est le programme grâce [auquel] j'ai trouvé ce travail.",
+        "z": "正是靠这个项目我找到了这份工作。",
+        "x": [
+          [
+            "dont",
+            "grâce à 以 à 结尾，不能用 dont"
+          ],
+          [
+            "à lequel",
+            "à + lequel 必须缩合成 auquel"
+          ]
+        ],
+        "y": "grâce à + lequel → grâce auquel",
+        "g": "r1"
+      }
+    ],
+    "restriction": [
+      {
+        "s": "Le matin, il ne boit que [du] thé.",
+        "z": "早上他只喝茶。",
+        "x": [
+          [
+            "de",
+            "ne … que 不是否定，部分冠词 du 保持不变"
+          ],
+          [
+            "des",
+            "thé 在这里是不可数名词，用 du"
+          ]
+        ],
+        "y": "ne … que = 只 → 冠词不变（du thé）",
+        "g": "t0"
+      }
+    ],
+    "proportion": [
+      {
+        "s": "Cette région compte 1,5 [million] d'habitants.",
+        "z": "这个地区有一百五十万居民。",
+        "x": [
+          [
+            "millions",
+            "小于 2 的数字后，million 用单数"
+          ],
+          [
+            "milliers",
+            "一百五十万 = 1,5 million；1,5 millier 只有一千五百"
+          ]
+        ],
+        "y": "1,5（小于 2）+ million（单数）+ de",
+        "g": "r1"
+      }
+    ],
+    "negation-nuances": [
+      {
+        "s": "Il est dix heures : il n'a [pas encore] envoyé son dossier, mais il le finira avant midi.",
+        "z": "现在十点：他还没把材料发出去，不过中午前会弄完。",
+        "x": [
+          [
+            "pas toujours",
+            "pas toujours = 不总是，说的是频率，不是「还没有」"
+          ],
+          [
+            "plus",
+            "ne … plus = 不再，暗示以前发过，和「中午前会弄完」矛盾"
+          ]
+        ],
+        "y": "还没做、但预计会做 → pas encore",
+        "g": "r1"
+      },
+      {
+        "s": "Je ne [saurais] vous dire à quelle heure il arrivera.",
+        "z": "我实在说不准他几点到。",
+        "x": [
+          [
+            "saurai",
+            "将来时不对：je ne saurais 是委婉的条件式套语"
+          ],
+          [
+            "sache",
+            "独立句不用虚拟式；这里是条件式套语 je ne saurais"
+          ]
+        ],
+        "h": "savoir",
+        "y": "je ne saurais + 不定式 = 我实在无法（书面，ne 单用）",
+        "g": "r4"
+      }
+    ],
+    "participe-present": [
+      {
+        "s": "Ce voyage en train de nuit était vraiment [fatigant].",
+        "z": "坐夜车的这趟旅行真累人。",
+        "x": [
+          [
+            "fatiguant",
+            "表示性质（可加 vraiment / très）的形容词写 fatigant，没有 u"
+          ],
+          [
+            "fatigué",
+            "fatigué 是「疲倦的」，形容人；这里说旅行「累人」"
+          ]
+        ],
+        "y": "形容词性分词：fatigant（现在分词才写 fatiguant）",
+        "g": "r1"
+      },
+      {
+        "s": "Les jours [précédant] le concours, elle a révisé jour et nuit.",
+        "z": "竞赛前那几天，她日夜复习。",
+        "x": [
+          [
+            "précédents",
+            "后面带宾语 le concours → 是现在分词，不变也不写 -ent"
+          ],
+          [
+            "précédent",
+            "带宾语的是现在分词 précédant（-ant）"
+          ]
+        ],
+        "y": "带宾语 → 现在分词 précédant（≠ 形容词 précédent）",
+        "g": "r1"
+      }
+    ],
+    "contraction": [
+      {
+        "s": "Je viens [de le] voir à la gare.",
+        "z": "我刚在车站见过他。",
+        "x": [
+          [
+            "du",
+            "le 后面紧跟动词原形 voir，是宾语代词，不是冠词，不能缩合"
+          ],
+          [
+            "de lui",
+            "voir 直接接人，宾语代词用 le，不用 lui"
+          ]
+        ],
+        "y": "le 是 voir 的宾语代词（后接动词原形）→ 不缩合：de le",
+        "g": "t1"
+      },
+      {
+        "s": "J'hésite [à les] déranger si tard.",
+        "z": "这么晚了，我犹豫要不要打扰他们。",
+        "x": [
+          [
+            "aux",
+            "les 后面紧跟 déranger，是宾语代词，不和 à 缩合"
+          ],
+          [
+            "à leur",
+            "déranger qqn 直接接人，代词用 les"
+          ]
+        ],
+        "y": "les 是 déranger 的宾语代词 → à les 分开写",
+        "g": "t1"
+      }
+    ],
+    "partitif": [
+      {
+        "s": "Ce n'est pas [du] café, c'est de la chicorée.",
+        "z": "这不是咖啡，是菊苣。",
+        "x": [
+          [
+            "de",
+            "être 的否定句是在说「这东西是什么」，冠词不变"
+          ],
+          [
+            "des",
+            "café 是不可数的阳性单数，部分冠词是 du"
+          ]
+        ],
+        "y": "être 的否定句表归类 → 部分冠词 du 保留",
+        "g": "t0"
+      },
+      {
+        "s": "Je ne bois que [du] thé vert.",
+        "z": "我只喝绿茶。",
+        "x": [
+          [
+            "de",
+            "ne … que 是「只」，句意是肯定的，部分冠词不变成 de"
+          ],
+          [
+            "de la",
+            "thé 是阳性 → du"
+          ]
+        ],
+        "y": "ne … que = 只（肯定意义）→ 部分冠词 du 保留",
+        "g": "r1"
+      },
+      {
+        "s": "Je ne bois pas [le] café que tu as préparé : il est froid.",
+        "z": "你煮的那杯咖啡我不喝：它凉了。",
+        "x": [
+          [
+            "de",
+            "否定的是特指的那杯咖啡（que tu as préparé），定冠词不变"
+          ],
+          [
+            "du",
+            "特指的东西用定冠词 le，不用部分冠词"
+          ]
+        ],
+        "y": "特指（que tu as préparé）→ 定冠词 le，否定后不变",
+        "g": "r1"
+      },
+      {
+        "s": "Il y a beaucoup [de] monde ce soir.",
+        "z": "今晚人很多。",
+        "x": [
+          [
+            "du",
+            "beaucoup 等数量词后面只用 de"
+          ],
+          [
+            "des",
+            "beaucoup 后面不加冠词，只用 de"
+          ]
+        ],
+        "y": "数量词 beaucoup + de + 名词",
+        "g": "r1"
+      }
+    ],
+    "poss-dem": [
+      {
+        "s": "Je te présente [mon] amie Claire.",
+        "z": "我给你介绍我的朋友克莱尔。",
+        "x": [
+          [
+            "ma",
+            "amie 以元音开头，阴性单数前也要改用 mon，避免两个元音相撞"
+          ],
+          [
+            "m'",
+            "主有形容词不省音，元音前改用 mon"
+          ]
+        ],
+        "y": "元音开头的阴性单数名词 amie → mon",
+        "g": "r0"
+      },
+      {
+        "s": "Elle ne cache pas [sa] honte.",
+        "z": "她不掩饰自己的羞愧。",
+        "x": [
+          [
+            "son",
+            "honte 是嘘音 h，算辅音开头，阴性名词前保持 sa"
+          ],
+          [
+            "s'",
+            "主有形容词不省音"
+          ]
+        ],
+        "y": "honte 是嘘音 h 的阴性名词 → sa",
+        "g": "r0"
+      }
+    ],
+    "cest-ilest": [
+      {
+        "s": "Il est difficile [de] traduire ce texte.",
+        "z": "翻译这篇文章很难。",
+        "x": [
+          [
+            "à",
+            "il est 是形式主语，预示后面整个不定式短语（带宾语 ce texte）→ de"
+          ],
+          [
+            "pour",
+            "il est + 形容词 + de + 不定式 是固定结构"
+          ]
+        ],
+        "y": "Il est + 形容词 + de + 不定式（后面带宾语）",
+        "g": "r2"
+      },
+      {
+        "s": "Ce texte est difficile [à] traduire.",
+        "z": "这篇文章很难翻译。",
+        "x": [
+          [
+            "de",
+            "主语 ce texte 本身就是 traduire 的宾语，不定式后不再有宾语 → à"
+          ],
+          [
+            "pour",
+            "形容词 + à + 不定式 表示「难以被……」"
+          ]
+        ],
+        "y": "主语就是不定式的宾语 → 形容词 + à + 不定式",
+        "g": "r2"
+      },
+      {
+        "s": "Je te présente Paul : [c'est] un excellent cardiologue.",
+        "z": "给你介绍一下保罗：他是一位出色的心脏科医生。",
+        "x": [
+          [
+            "il est",
+            "职业名词带了冠词和形容词，不能用 il est"
+          ],
+          [
+            "ce sont",
+            "只介绍 Paul 一个人，用单数 c'est"
+          ]
+        ],
+        "y": "初次介绍 + 冠词 + 形容词 + 职业 → c'est",
+        "g": "t1"
+      }
+    ],
+    "toniques": [
+      {
+        "s": "— Je n'aime pas le jazz. — [Moi si], j'adore !",
+        "z": "——我不喜欢爵士乐。——我可喜欢了，我超爱！",
+        "x": [
+          [
+            "Moi aussi",
+            "对方是否定句，表示「我跟你不一样」要用 si"
+          ],
+          [
+            "Moi non plus",
+            "moi non plus 是「我也不喜欢」，和后面的 j'adore 矛盾"
+          ]
+        ],
+        "y": "反驳否定句 → moi si",
+        "g": "r2"
+      },
+      {
+        "s": "Dans ce métier, chacun doit avoir confiance en [soi].",
+        "z": "干这一行，每个人都得相信自己。",
+        "x": [
+          [
+            "lui",
+            "主语是泛指每个人的 chacun，标准用法是 soi，不用 lui"
+          ],
+          [
+            "eux",
+            "chacun 是单数泛指，不能用复数 eux"
+          ]
+        ],
+        "h": "泛指每个人自己",
+        "y": "chacun、on、personne 等泛指主语 → 重读代词 soi",
+        "g": "t2"
+      }
+    ],
+    "place-prep": [
+      {
+        "s": "Elle a grandi [au] Mexique.",
+        "z": "她在墨西哥长大。",
+        "x": [
+          [
+            "en",
+            "Mexique 虽以 -e 结尾，却是阳性国家 → au"
+          ],
+          [
+            "à",
+            "国家名前不用 à（城市才用）"
+          ]
+        ],
+        "y": "le Mexique 是阳性 → au Mexique",
+        "g": "t0"
+      },
+      {
+        "s": "Ce tapis vient [d'Iran].",
+        "z": "这块地毯来自伊朗。",
+        "x": [
+          [
+            "du Iran",
+            "Iran 以元音开头，和阴性国家一样用 de 省音 → d'Iran"
+          ],
+          [
+            "en Iran",
+            "「从……来」要用 de 一类，en 是「在 / 去」"
+          ]
+        ],
+        "y": "元音开头的国家 → 来源 d'Iran",
+        "g": "t1"
+      }
+    ],
+    "pluriel": [
+      {
+        "s": "J'ai changé les quatre [pneus] de ma voiture.",
+        "z": "我把车的四个轮胎都换了。",
+        "x": [
+          [
+            "pneux",
+            "pneu 是 -eu 结尾加 x 的例外，复数加 s"
+          ]
+        ],
+        "y": "pneu → pneus（-eu 加 s 的例外）",
+        "g": "r1"
+      },
+      {
+        "s": "Elle porte de beaux [bijoux].",
+        "z": "她戴着漂亮的首饰。",
+        "x": [
+          [
+            "bijous",
+            "bijou 是 -ou 结尾复数加 x 的七个例外之一"
+          ]
+        ],
+        "y": "bijou → bijoux（七个 -oux 例外）",
+        "g": "r3"
+      }
+    ],
+    "adj-agree": [
+      {
+        "s": "Il a acheté un [bel] appartement.",
+        "z": "他买了一套漂亮的公寓。",
+        "x": [
+          [
+            "beau",
+            "beau 在元音开头的阳性单数名词前要改成 bel"
+          ],
+          [
+            "belle",
+            "appartement 是阳性"
+          ]
+        ],
+        "y": "元音开头的阳性单数名词前 → bel",
+        "g": "r2"
+      }
+    ],
+    "negation": [
+      {
+        "k": "f",
+        "s": "Je n'ai {personne vu} à la réunion.",
+        "r": [
+          "vu personne"
+        ],
+        "z": "会上我谁也没看见。",
+        "y": "复合时态里 personne 放在过去分词后",
+        "g": "r3"
+      }
+    ],
+    "passe-compose": [
+      {
+        "s": "Ce matin, elle [a sorti] la poubelle avant de partir.",
+        "z": "今天早上她出门前把垃圾拿了出去。",
+        "x": [
+          [
+            "est sortie",
+            "sortir 带了直接宾语 la poubelle（把垃圾拿出去）→ 用 avoir"
+          ],
+          [
+            "a sortie",
+            "用 avoir 时过去分词不和主语 elle 配合"
+          ]
+        ],
+        "y": "sortir + 直接宾语 → avoir，分词不配合",
+        "g": "t0"
+      },
+      {
+        "s": "Hier soir, nous [sommes passés] chez Paul.",
+        "z": "昨晚我们顺路去了保罗家。",
+        "x": [
+          [
+            "avons passé",
+            "passer 这里不带直接宾语（顺路去某处）→ 用 être"
+          ],
+          [
+            "sommes passé",
+            "用 être 时分词要和 nous 配合"
+          ]
+        ],
+        "y": "passer 不带直宾（顺路经过）→ être + 配合",
+        "g": "r1"
+      }
+    ],
+    "imparfait": [
+      {
+        "s": "Quand nous étions petits, nous [étudiions] le piano.",
+        "z": "我们小时候学钢琴。",
+        "x": [
+          [
+            "étudions",
+            "étudions 是现在时；未完成过去时 = 词干 étudi- + -ions"
+          ],
+          [
+            "étudiaient",
+            "主语是 nous"
+          ]
+        ],
+        "y": "étudi- + -ions → nous étudiions（两个 i）",
+        "g": "t0"
+      }
+    ],
+    "imperatif": [
+      {
+        "s": "Tu as du temps libre ? [Profites-en] !",
+        "z": "你有空吗？好好利用吧！",
+        "x": [
+          [
+            "Profite-en",
+            "后面紧跟代词 en，-er 动词的 tu 式命令式要补回 s"
+          ],
+          [
+            "Profites en",
+            "命令式和后置代词之间要用连字符"
+          ]
+        ],
+        "y": "命令式 tu 式 + 代词 en → 补 s 加连字符",
+        "g": "t1"
+      },
+      {
+        "s": "Des bonbons ? [Donne-m'en] un !",
+        "z": "糖果？给我一颗！",
+        "x": [
+          [
+            "Donne-moi-en",
+            "moi 遇到 en 要省音成 m'"
+          ],
+          [
+            "Donnes-m'en",
+            "donner 的 tu 式命令式没有 s；只有紧跟代词 y、en 时才补"
+          ]
+        ],
+        "y": "肯定命令式 moi + en → m'en",
+        "g": "r2"
+      }
+    ],
+    "comparatif": [
+      {
+        "s": "Ce billet coûte [plus de] cent euros.",
+        "z": "这张票一百多欧元。",
+        "x": [
+          [
+            "plus que",
+            "数字前表示「超过」用 plus de，不是在和别的东西比较"
+          ],
+          [
+            "autant de",
+            "这里说的是「超过」，不是「一样多」"
+          ]
+        ],
+        "y": "数字前的「超过」→ plus de",
+        "g": "r1"
+      },
+      {
+        "s": "Je n'en ai pas [la moindre] idée.",
+        "z": "我对此一点头绪都没有。",
+        "x": [
+          [
+            "le moindre",
+            "idée 是阴性，要用 la moindre"
+          ],
+          [
+            "plus moindre",
+            "moindre 本身就是比较级，不能再加 plus"
+          ],
+          [
+            "très petite",
+            "très petite 前没有冠词，也表达不了「丝毫」的抽象程度"
+          ]
+        ],
+        "y": "抽象的「丝毫、一点点」→ la moindre（与阴性 idée 配合）",
+        "g": "r2"
+      }
+    ],
+    "mots-confondus": [
+      {
+        "s": "C'est ma [nouvelle] voiture, mais je l'ai achetée d'occasion.",
+        "z": "这是我新换的车，不过是二手买的。",
+        "x": [
+          [
+            "neuve",
+            "二手车不是全新的；「新换的」用 nouvelle，放在名词前"
+          ],
+          [
+            "nouvel",
+            "voiture 是阴性"
+          ]
+        ],
+        "y": "新换的（可以是二手）→ nouvelle，前置",
+        "g": "r5"
+      },
+      {
+        "s": "Mon fils a trois [ans].",
+        "z": "我儿子三岁。",
+        "x": [
+          [
+            "années",
+            "说年龄用短形式 an：avoir … ans"
+          ],
+          [
+            "an",
+            "三岁是复数，要加 s"
+          ]
+        ],
+        "y": "年龄 = 计数 → 短形式 ans",
+        "g": "r5"
+      }
+    ],
+    "nombres-temps": [
+      {
+        "s": "La ville compte deux [millions d'habitants].",
+        "z": "这座城市有两百万居民。",
+        "x": [
+          [
+            "millions habitants",
+            "million 是名词，后面接名词要加 de"
+          ],
+          [
+            "million d'habitants",
+            "两百万：million 是名词，复数要加 s"
+          ],
+          [
+            "millions des habitants",
+            "泛指数量，de 后面不加定冠词"
+          ]
+        ],
+        "y": "million 是名词：加 s + de + 名词",
+        "g": "r0"
+      },
+      {
+        "s": "Mon anniversaire, c'est le [deux] mai.",
+        "z": "我的生日是五月二日。",
+        "x": [
+          [
+            "deuxième",
+            "日期只有一号用序数词，其余用基数词"
+          ],
+          [
+            "second",
+            "日期只有一号用序数词 premier"
+          ]
+        ],
+        "y": "2–31 号用基数词 → le deux mai",
+        "g": "r1"
+      },
+      {
+        "s": "Le premier train part à midi et demi, le second à trois heures et [demie].",
+        "z": "头班车十二点半开，第二班三点半开。",
+        "x": [
+          [
+            "demi",
+            "heure 是阴性，放在名词后的 demi 要配成阴性 demie（midi 是阳性才写 demi）"
+          ],
+          [
+            "demies",
+            "demi 放在名词后只配阴阳，不加 s"
+          ]
+        ],
+        "y": "trois heures（阴性）et demie；对比 midi（阳性）et demi",
+        "g": "r3"
+      }
+    ]
+  }
+}

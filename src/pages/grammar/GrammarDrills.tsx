@@ -34,7 +34,7 @@ import { AccentKeys } from "../../ui/AccentKeys";
 import { confirmAction } from "../../ui/ConfirmSheet";
 import { Speak } from "../../ui/Speak";
 import { gradeRound, tagNumber, useNextKeys, type Answered, type Graded, type Pending, type Result, type RunSpec, type Step } from "./helpers";
-import { FormulaBlock, PitfallList, RichGrammarText } from "./RichGrammar";
+import { FormulaBlock, PitfallList, RichGrammarText, RuleBody } from "./RichGrammar";
 
 export function Session({
   data,
@@ -760,9 +760,7 @@ function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill:
     title = `${tagNumber(g)} · ${stripGrammarMarks(rule.h)}`;
     body = (
       <>
-        <p>
-          <RichGrammarText text={rule.text} />
-        </p>
+        <RuleBody text={rule.text} compact />
         {rule.formula && rule.formula.length > 0 && <FormulaBlock formulas={rule.formula} />}
         {rule.ex[0] && (
           <p className="gram-glance-ex">

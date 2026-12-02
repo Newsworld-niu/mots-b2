@@ -49,7 +49,7 @@
         },
         {
           "h": "代词式使役：se faire + 不定式、se laisser + 不定式",
-          "text": "主语既是整件事的发起者或承受者时，用代词式。{c:se} {v:faire} + 不定式有两个意思：① 请别人为自己做某事（se faire couper les cheveux、se faire opérer）；② 遭遇某件不愉快的事，口语里常用来代替被动语态（se faire voler son sac、se faire renverser par une voiture、se faire licencier）。{c:se} {v:laisser} + 不定式表示「任由自己、经不住」：se laisser convaincre、se laisser aller、se laisser tenter。非代词的 {v:laisser} + 不定式表示「让、允许、放任别人」：Laisse-moi parler。这一组和「被动的其他说法」（passif-autres）里的 se faire / se voir 是同一套结构。",
+          "text": "主语既是整件事的发起者或承受者时，用代词式。{c:se} {v:faire} + 不定式有两个意思：① 请别人为自己做某事（se faire couper les cheveux、se faire opérer）；② 遭遇某件不愉快的事，口语里常用来代替被动语态（se faire voler son sac、se faire renverser par une voiture、se faire licencier）。\n{c:se} {v:laisser} + 不定式表示「任由自己、经不住」：se laisser convaincre、se laisser aller、se laisser tenter。非代词的 {v:laisser} + 不定式表示「让、允许、放任别人」：Laisse-moi parler。这一组和「被动的其他说法」（passif-autres）里的 se faire / se voir 是同一套结构。",
           "formula": [
             "主语 + {c:se} {v:faire} + 不定式 (+ 名词) (+ {p:par} + 施事者)",
             "主语 + {c:se} {v:laisser} + 不定式 = 任由自己被……、经不住……",
@@ -346,7 +346,7 @@
       "rules": [
         {
           "h": "si 的三大标准公式",
-          "text": "① 现实可能：{k:si} + 现在时，主句用简单将来时、现在时（规律、习惯）或命令式：S'il pleut, on restera à la maison。② 现在不真实或可能性很低：{k:si} + 未完成过去时，主句用条件式现在时：Si j'avais le temps, je voyagerais（现在没时间）。③ 过去与事实相反、表示遗憾：{k:si} + 愈过去时，主句用条件式过去时：Si tu m'avais prévenu, je serais venu（你当时没通知我）。三条公式的共同铁律：si（如果）引导的从句里永远不出现将来时和条件式。",
+          "text": "① 现实可能：{k:si} + 现在时，主句用简单将来时、现在时（规律、习惯）或命令式：S'il pleut, on restera à la maison。② 现在不真实或可能性很低：{k:si} + 未完成过去时，主句用条件式现在时：Si j'avais le temps, je voyagerais（现在没时间）。③ 过去与事实相反、表示遗憾：{k:si} + 愈过去时，主句用条件式过去时：Si tu m'avais prévenu, je serais venu（你当时没通知我）。\n三条公式的共同铁律：si（如果）引导的从句里永远不出现将来时和条件式。",
           "formula": [
             "{k:si} + 现在时 → 将来时 / 现在时 / 命令式",
             "{k:si} + 未完成过去时 → 条件式现在时",
@@ -377,7 +377,7 @@
         },
         {
           "h": "跨时间轴的混合假设",
-          "text": "条件和结果不在同一个时间时，两边各按自己的时间选时态。① 过去的条件 → 现在的结果：{k:si} + 愈过去时，主句用条件式现在时，常带 aujourd'hui、maintenant、encore：Si j'avais accepté ce poste, je vivrais à Montréal aujourd'hui。② 一贯的性格或状态（现在仍然如此）→ 过去某一次的结果：{k:si} + 未完成过去时，主句用条件式过去时：Si elle était plus prudente, elle n'aurait pas eu cet accident（她一向不谨慎，所以那次出了事）。判断窍门：分别问「条件是什么时候的事」「结果是什么时候的事」。",
+          "text": "条件和结果不在同一个时间时，两边各按自己的时间选时态。① 过去的条件 → 现在的结果：{k:si} + 愈过去时，主句用条件式现在时，常带 aujourd'hui、maintenant、encore：Si j'avais accepté ce poste, je vivrais à Montréal aujourd'hui。② 一贯的性格或状态（现在仍然如此）→ 过去某一次的结果：{k:si} + 未完成过去时，主句用条件式过去时：Si elle était plus prudente, elle n'aurait pas eu cet accident（她一向不谨慎，所以那次出了事）。\n判断窍门：分别问「条件是什么时候的事」「结果是什么时候的事」。",
           "formula": [
             "{k:si} + 愈过去时（过去的条件）→ 条件式现在时（现在的结果）",
             "{k:si} + 未完成过去时（一贯的状态）→ 条件式过去时（过去那一次的结果）"
@@ -684,23 +684,23 @@
       "category": "syntax",
       "title": "句首倒装与语体升级：Peut-être、Aussi、À peine 与正式写作",
       "fr": "L'inversion après certains adverbes et les registres de langue",
-      "intro": "书面语里，Peut-être、Sans doute、Aussi（因此）、À peine 等副词放在句首时，主语和动词要倒装，就像疑问句一样。这是 DELF B2 写作里最省力的「语体升级」手段之一；配合 {c:cela}、无人称结构、名词化和礼貌条件式，就能把口语化的句子改写成正式的议论文和信函语体。",
+      "intro": "书面语里，Peut-être、Sans doute、À peine、Aussi（因此）这几个副词放在句首、后面又不带 que 时，主语和动词按常规要倒装，就像疑问句一样；Ainsi、Du moins、Tout au plus 放在句首时倒不倒装都可以。这是 DELF B2 写作里最省力的「语体升级」手段之一；配合 {c:cela}、无人称结构、名词化和礼貌条件式，就能把口语化的句子改写成正式的议论文和信函语体。",
       "motto": "Peut-être 打头要倒装，加 que 就不倒；Aussi 句首是「因此」；元音碰 il / elle 补 -t-",
       "decide": [
-        "句首是不是 Peut-être、Sans doute、Aussi、À peine、Encore、Ainsi、Du moins 这类副词？ → 不是：正常语序",
+        "句首是不是 Peut-être、Sans doute、À peine、Aussi（因此）、Encore（前提是）？ → 是：书面常规要倒装，继续下一步；是 Ainsi、Du moins、Tout au plus：倒装可有可无；都不是：正常语序",
         "副词后面有没有 que（Peut-être que、Sans doute que）？ → 有：不倒装，用陈述语序（较日常）；没有：继续",
         "主语是代词还是名词？ → 代词：直接倒装 动词-代词（Peut-être viendra-t-il）；名词：名词留在前面，再用代词复指倒装（Sans doute cette mesure sera-t-elle…）",
-        "倒装时动词以元音 -e / -a 结尾、主语是 il / elle / on 吗？ → 是：加 -t-（arrive-t-il、sera-t-elle）；以 -t / -d 结尾直接连字符（vient-il、prend-elle）",
+        "倒装时动词以 -e / -a / -c 结尾、主语是 il / elle / on 吗？ → 是：加 -t-（arrive-t-il、sera-t-elle）；以 -t / -d 结尾直接连字符（vient-il、prend-elle）",
         "整篇是正式写作吗？ → 检查语体：ne 不省略，ça → cela，on → nous / 被动 / 无人称，口语连接词换成 en effet、par conséquent、néanmoins"
       ],
       "rules": [
         {
           "h": "句首情态 / 逻辑副词触发倒装",
-          "text": "书面语里，下列副词放在句首、后面不带 que 时，代词主语要和动词倒装：Peut-être（也许）、Sans doute（大概）、Aussi（因此，≠ 也）、À peine（刚刚）、Encore（不过，前提是）、Ainsi（这样）、Du moins、Tout au plus（至多）。其中 Peut-être、Sans doute 句首必须倒装；Ainsi、Du moins 倒装可有可无。不想倒装有两种办法：① 加 que：{k:Peut-être qu'}il viendra（日常语体）；② 把副词移到动词后：Il viendra peut-être（中性）。",
+          "text": "书面语里，句首副词分两组：① 常规倒装：Peut-être（也许）、Sans doute（大概）、À peine（刚刚）、Aussi（因此，≠ 也）、Encore（不过，前提是）放在句首、后面不带 que 时，代词主语要和动词倒装。② 可倒可不倒：Ainsi（这样）、Du moins（至少）、Tout au plus（至多）放在句首时，倒装更正式，不倒装（常加逗号）也对：Ainsi a-t-il pu partir / Ainsi, il a pu partir。③ 不想倒装的两种办法：加 que：{k:Peut-être qu'}il viendra（日常语体）；把副词移到动词后：Il viendra peut-être（中性）。",
           "formula": [
-            "{k:Peut-être} / {k:Sans doute} / {k:Aussi} + 动词-代词主语 …",
-            "{k:Peut-être que} / {k:Sans doute que} + 主语 + 动词（不倒装）",
-            "主语 + 动词 + {k:peut-être} / {k:sans doute}（副词后置，不倒装）"
+            "{k:Peut-être} / {k:Sans doute} / {k:À peine} / {k:Aussi} + 动词-代词主语 …（常规倒装）",
+            "{k:Ainsi} / {k:Du moins} + 动词-代词主语 … 或 {k:Ainsi}, 主语 + 动词（可选）",
+            "{k:Peut-être que} + 主语 + 动词 · 主语 + 动词 + {k:peut-être}（不倒装）"
           ],
           "ex": [
             [
@@ -727,11 +727,11 @@
         },
         {
           "h": "名词主语的复合倒装",
-          "text": "主语是名词时，名词本身不能挪到动词后，而是留在原位，再在动词后加一个同性数的代词（il、elle、ils、elles）复指：{k:Sans doute} cette mesure {v:permettra-t-elle} de réduire les inégalités。复合时态只倒装助动词：{k:Peut-être} le ministre {v:a-t-il} mal évalué la situation。补音 -t- 的规则和疑问句倒装相同：动词以元音结尾（-e、-a）、主语是 il / elle / on 时插入 -t-；以 -t、-d 结尾时已经有读音 [t]，直接用连字符。",
+          "text": "在 Peut-être、Sans doute、Aussi（因此）等副词后，名词主语采用复合倒装——名词留在动词前，再在动词后加同性数的代词（il、elle、ils、elles）复指：{k:Sans doute} cette mesure {v:permettra-t-elle} de réduire les inégalités。复合时态只倒装助动词：{k:Peut-être} le ministre {v:a-t-il} mal évalué la situation。补音 -t- 的规则和疑问句倒装相同：动词拼写以 -e、-a、-c 结尾、主语是 il / elle / on 时插入 -t-；以 -t、-d 结尾时直接用连字符（-d 联诵读 [t]）。（注：Ainsi 后若动词短且不带宾语，也可用简单倒装，如 Ainsi s'achève notre voyage。）",
           "formula": [
             "副词 + 名词主语 + 动词-{c:il} / {c:elle} / {c:ils} / {c:elles} …",
             "复合时态：副词 + (名词主语) + 助动词-代词 + 过去分词",
-            "-e / -a 结尾 + {c:il} / {c:elle} / {c:on} → 动词-t-代词"
+            "-e / -a / -c 结尾 + {c:il} / {c:elle} / {c:on} → 动词-t-代词"
           ],
           "ex": [
             [
@@ -824,7 +824,7 @@
             [
               "{k:Peut-être}",
               "也许",
-              "必须",
+              "常规倒装",
               "{k:Peut-être} {v:a-t-il} raison."
             ],
             [
@@ -836,25 +836,25 @@
             [
               "{k:Sans doute}",
               "大概、想必",
-              "必须",
+              "常规倒装",
               "{k:Sans doute} {v:est-il} déjà parti."
             ],
             [
               "{k:Aussi}",
               "因此（≠ 也）",
-              "通常倒装",
+              "常规倒装",
               "{k:Aussi} {v:faut-il} agir vite."
             ],
             [
               "{k:Ainsi}",
               "这样、因此",
-              "可选",
+              "可倒可不倒",
               "{k:Ainsi} {v:a-t-il} pu partir. / Ainsi, il a pu partir."
             ],
             [
               "{k:Du moins}",
               "至少",
-              "可选",
+              "可倒可不倒",
               "{k:Du moins} {v:est-ce} ce qu'on dit."
             ],
             [
@@ -866,7 +866,7 @@
             [
               "{k:À peine} … {k:que}",
               "刚……就",
-              "倒装",
+              "常规倒装",
               "{k:À peine} {v:était-elle} arrivée {k:qu'}on l'a appelée."
             ],
             [
@@ -876,7 +876,7 @@
               "{k:Toujours est-il que} rien n'a changé."
             ]
           ],
-          "note": "副词放在动词后（Il a peut-être raison）时一律不倒装。"
+          "note": "副词放在动词后（Il a peut-être raison）或后接 que（Peut-être qu'il a raison）时一律不倒装。"
         },
         {
           "title": "倒装的连字符与补音 -t-",
@@ -1006,7 +1006,8 @@
         "Aussi 放在句首、后面有逗号或不倒装时，现代也有人用，但考试里建议「Aussi + 倒装」或改用 C'est pourquoi / Par conséquent。",
         "Ainsi 后的倒装可有可无：Ainsi a-t-il pu partir / Ainsi, il a pu partir。",
         "Sans doute 在现代法语里表示「大概」；「毫无疑问」要说 sans aucun doute。",
-        "引语后的插入句也倒装：« Je viendrai », a-t-il dit；« C'est faux », répondit-elle。"
+        "引语后的插入句也倒装：« Je viendrai », a-t-il dit；« C'est faux », répondit-elle。",
+        "Du moins、Tout au plus 和 Ainsi 一样，句首倒装可有可无：Du moins est-ce ce qu'on dit / Du moins, c'est ce qu'on dit。"
       ],
       "pairs": [
         {
