@@ -93,22 +93,7 @@ const LOCKED_WRONG = [
   "poss-dem exc6 *leure",
   "poss-dem exc6 *leures",
   "y-en intro *J'y irai",
-  "y-en r0 *J'y irai",
   "y-en exc3 *J'y irai",
-  "comparatif r2 *plus bon",
-  "comparatif r2 *plus bien",
-  "comparatif r3 *ma la meilleure amie",
-  "pronominaux r2 *mes mains",
-  "pronominaux r2 *sa jambe",
-  "imperatif r1 *aies",
-  "imperatif r2 *Donne-moi-en",
-  "mots-confondus r1 *Je connais nager",
-  "mots-confondus r1 *Je connais qu'il est parti",
-  "mots-confondus r3 *Je visite mes amis",
-  "nombres-temps r1 *le deuxième mai",
-  "nombres-temps r3 *dix-huit heures et demie",
-  "nombres-temps r4 *trois fois dans une semaine",
-  "nombres-temps r4 *chaque deux jours",
   "subjonctif r1 *soyions",
   "relatifs r2 *dont ses livres",
   "relatifs r2 *dont la fille je connais",
@@ -143,11 +128,8 @@ const LOCKED_IPA = [
   "pluriel r0 [z]",
   "pluriel t2 [lə]",
   "pluriel t2 [le]",
-  "imparfait r0 [ɛ]",
   "imparfait pf1 [ʒ]",
   "futur intro [r]",
-  "futur r0 [r]",
-  "futur r1 [r]",
   "y-en pf2 [vazi]",
   "comparatif decide4 [ply]",
   "comparatif decide4 [plyz]",
@@ -252,7 +234,7 @@ test("structured rules: the projected text still reads as their sections for cli
       const groups = [...new Set(r.sections.flatMap((s) => (s.group ? [s.group] : [])))];
       for (const g of groups) assert.ok(parts.some((b) => b.kind === "lead" && b.text.endsWith(`${g}：`)), `${at} group ${g}`);
     });
-  assert.ok(n >= 43, `${n} structured rules`);
+  assert.ok(n >= 73, `${n} structured rules`);
 });
 
 test("expectedParts: lists, groups and unnumbered sections", () => {

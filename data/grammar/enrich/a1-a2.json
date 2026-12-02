@@ -7403,7 +7403,159 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "绝大多数动词用 {v:avoir} 作助动词：主语 + avoir 的现在时（ai、as、a、avons、avez、ont）+ 过去分词。用 avoir 时过去分词一般不和主语配合。过去分词按词尾族群来记：① 规则：-er 动词 → {v:-é}（parlé），第二组 -ir 动词 → {v:-i}（fini），partir 类 → -i（dormi、servi）。② -u 族：avoir → eu、pouvoir → pu、vouloir → voulu、savoir → su、voir → vu、lire → lu、boire → bu、croire → cru、connaître → connu、recevoir → reçu、venir → venu、tenir → tenu、vivre → vécu、courir → couru、falloir → fallu、pleuvoir 和 plaire 都是 plu；devoir → dû，只有阳性单数戴长音符（due、dus、dues 不戴），以免和冠词 du 混淆。③ -is / -it 族：prendre → pris、mettre → mis、asseoir → assis；dire → dit、écrire → écrit、conduire → conduit。④ -ert / -int 族：ouvrir → ouvert、offrir → offert、couvrir → couvert、souffrir → souffert；peindre → peint、craindre → craint。⑤ 单个记：être → été（永远不配合）、faire → fait、naître → né、mourir → mort。",
+          "lead": "绝大多数动词用 {v:avoir} 作助动词",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "主语 + avoir 的现在时 + 过去分词；avoir 的现在时："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "ai",
+                    "as",
+                    "a",
+                    "avons",
+                    "avez",
+                    "ont"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "用 avoir 时过去分词一般不和主语配合。"
+                }
+              ]
+            },
+            {
+              "group": "过去分词按词尾族群来记",
+              "title": "规则",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-er 动词 → {v:-é}，第二组 -ir 动词 → {v:-i}，partir 类也 → -i："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "parlé",
+                    "fini",
+                    "dormi",
+                    "servi"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "过去分词按词尾族群来记",
+              "title": "-u 族",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "avoir → eu",
+                    "pouvoir → pu",
+                    "vouloir → voulu",
+                    "savoir → su",
+                    "voir → vu",
+                    "lire → lu",
+                    "boire → bu",
+                    "croire → cru",
+                    "connaître → connu",
+                    "recevoir → reçu",
+                    "venir → venu",
+                    "tenir → tenu",
+                    "vivre → vécu",
+                    "courir → couru",
+                    "falloir → fallu"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "pleuvoir 和 plaire 都是 plu。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "devoir → {v:dû}：只有阳性单数戴长音符，以免和冠词 du 混淆；due、dus、dues 不戴。"
+                }
+              ]
+            },
+            {
+              "group": "过去分词按词尾族群来记",
+              "title": "-is / -it 族",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "-is",
+                  "items": [
+                    "prendre → pris",
+                    "mettre → mis",
+                    "asseoir → assis"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-it",
+                  "items": [
+                    "dire → dit",
+                    "écrire → écrit",
+                    "conduire → conduit"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "过去分词按词尾族群来记",
+              "title": "-ert / -int 族",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "-ert",
+                  "items": [
+                    "ouvrir → ouvert",
+                    "offrir → offert",
+                    "couvrir → couvert",
+                    "souffrir → souffert"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-int",
+                  "items": [
+                    "peindre → peint",
+                    "craindre → craint"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "过去分词按词尾族群来记",
+              "title": "单个记",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "être → été",
+                      "note": "永远不配合"
+                    },
+                    {
+                      "fr": "faire → fait"
+                    },
+                    {
+                      "fr": "naître → né"
+                    },
+                    {
+                      "fr": "mourir → mort"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {v:avoir}（现在时）+ 过去分词",
             "-er → -{v:é}；-ir（第二组）→ -{v:i}；-re / -oir → 常为 -{v:u}",
@@ -7642,7 +7794,104 @@
         },
         {
           "index": 2,
-          "text": "用 être 作助动词时，过去分词像形容词一样和主语配合：① 阴性加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；以 -s 结尾的分词（assis、pris）阳性复数不再加 s。② on 的配合：on 泛指「人们、有人」时按阳性单数：On est parti à l'aube（有人一早出发了）；on 表示「我们」时，现代书写可以按实际所指配合：On est arrivés（我们几个男的 / 混合）、On est arrivées（我们几个女的），这在日常和考试里都被接受。③ vous 表示一个人（您）时，按这个人的性别配合单数：Vous êtes arrivée, madame ?；vous 指几个人时用复数：Vous êtes partis。④ 用 avoir 时，过去分词不和主语配合（只有直接宾语前置时才配合，见 B1「过去分词的配合」）；être 的过去分词 été 永远不配合：Elles ont été contentes。",
+          "lead": "用 être 作助动词时，过去分词像形容词一样和主语配合",
+          "sections": [
+            {
+              "title": "性数词尾",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "阴性加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "以 -s 结尾的分词（assis、pris）阳性复数不再加 s。"
+                }
+              ]
+            },
+            {
+              "title": "on 的配合",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "on 泛指「人们、有人」时按阳性单数："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "On est parti à l'aube",
+                      "zh": "有人一早出发了"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "on 表示「我们」时，现代书写可以按实际所指配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "On est arrivés",
+                      "zh": "我们几个男的 / 混合"
+                    },
+                    {
+                      "fr": "On est arrivées",
+                      "zh": "我们几个女的"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "这在日常和考试里都被接受。"
+                }
+              ]
+            },
+            {
+              "title": "vous 的配合",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Vous êtes arrivée, madame ?",
+                      "tag": "表示一个人（您）",
+                      "note": "按这个人的性别配合单数"
+                    },
+                    {
+                      "fr": "Vous êtes partis",
+                      "tag": "指几个人",
+                      "note": "用复数"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不和主语配合的情况",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "用 avoir 时，过去分词不和主语配合（只有直接宾语前置时才配合，见 B1「过去分词的配合」）。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "être 的过去分词 été 永远不配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elles ont été contentes"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:être} + 过去分词 + {a:e}（阴）/ {a:s}（复）/ {a:es}（阴复）",
             "on = 我们 → 可按实际配合：On est arriv{a:és} / arriv{a:ées}；on = 有人 → 阳性单数",
@@ -7882,7 +8131,115 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "构成极其规则：① 铁律：取现在时 nous 的形式，去掉 -ons 得到词干，再加 -ais、-ais、-ait、-ions、-iez、-aient。这个办法对几乎所有动词都适用，包括不规则动词（nous faisons → je faisais，nous prenons → je prenais，nous buvons → je buvais，nous finissons → je finissais）。唯一的例外是 être，词干是 {v:ét-}：j'étais、nous étions。je、tu、il、ils 四个形式读音相同 [ɛ]。② -ger / -cer：词尾以 a 开头（-ais、-ait、-aient）时，为了保住读音要写 -ge-、-ç-：je mange{v:ais}、il commen{v:çait}、ils voyage{v:aient}；词尾以 i 开头（-ions、-iez）时不需要：nous mang{v:ions}、vous commenc{v:iez}。③ -ier / -yer / -iller / -gner：词干本身以 i、y、ill、gn 结尾，再加 -ions、-iez，就会出现双 i 或 yi：nous étudi{v:ions}、vous travaill{v:iez}、nous croy{v:ions}、vous voy{v:iez}。这几个形式读起来几乎和现在时一样（nous étudions），写作时漏掉一个字母就是错。④ 无人称动词也照规则：il pleut → il pleuvait，il faut → il fallait，il y a → il y avait。",
+          "lead": "构成极其规则",
+          "sections": [
+            {
+              "title": "铁律",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "取现在时 nous 的形式，去掉 -ons 得到词干，再加 -ais、-ais、-ait、-ions、-iez、-aient。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "这个办法对几乎所有动词都适用，包括不规则动词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "nous faisons → je faisais",
+                    "nous prenons → je prenais",
+                    "nous buvons → je buvais",
+                    "nous finissons → je finissais"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "唯一的例外是 être，词干是 {v:ét-}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'étais",
+                    "nous étions"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "je、tu、il、ils 四个形式读音相同 [ɛ]。"
+                }
+              ]
+            },
+            {
+              "title": "-ger / -cer",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "词尾以 a 开头（-ais、-ait、-aient）时，为了保住读音要写 -ge-、-ç-："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je mange{v:ais}",
+                    "il commen{v:çait}",
+                    "ils voyage{v:aient}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "词尾以 i 开头（-ions、-iez）时不需要："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "nous mang{v:ions}",
+                    "vous commenc{v:iez}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "-ier、-yer、-iller、-gner",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "词干本身以 i、y、ill、gn 结尾，再加 -ions、-iez，就会出现双 i 或 yi："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "nous étudi{v:ions}",
+                    "vous travaill{v:iez}",
+                    "nous croy{v:ions}",
+                    "vous voy{v:iez}"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "这几个形式读起来几乎和现在时一样（nous étudions），写作时漏掉一个字母就是错。"
+                }
+              ]
+            },
+            {
+              "title": "无人称动词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "也照规则："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "il pleut → il pleuvait",
+                    "il faut → il fallait",
+                    "il y a → il y avait"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "nous 现在时词干（去 -ons）+ -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}",
             "唯一例外：être → {v:ét}- （j'étais）",
@@ -7923,7 +8280,135 @@
         },
         {
           "index": 1,
-          "text": "讲过去的事时，未完成过去时和复合过去时分工明确：① 未完成过去时铺设背景——环境、天气、心情、外貌、正在进行的动作、过去的习惯（d'habitude、souvent、tous les jours、quand j'étais petit）；② 复合过去时讲在这个背景上发生的具体事件，推动故事向前，有明确的开始、结束或次数（hier、soudain、trois fois、pendant deux heures）。③ 不表示过去的四种高分用法：礼貌委婉：Je {v:voulais} vous demander un service、Je {v:venais} vous parler de…（比 je veux 柔和得多）；提议：Et {k:si} on {v:allait} au cinéma ?（「要不我们……？」）；过去的「刚刚」：venir de 的未完成过去时，Il {v:venait} de sortir quand tu as appelé（你打电话时他刚出门）；现在的非真实假设：{k:Si} j'{v:avais} le temps, je viendrais（要是我有时间——其实没有），主句用条件式。\n叙述过去时的典型组合：背景（imparfait）+ {k:quand} + 事件（passé composé）。",
+          "lead": "讲过去的事时，未完成过去时和复合过去时分工明确",
+          "sections": [
+            {
+              "title": "未完成过去时",
+              "subtitle": "铺设背景",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "环境、天气、心情、外貌、正在进行的动作、过去的习惯。"
+                },
+                {
+                  "kind": "examples",
+                  "label": "常见信号",
+                  "items": [
+                    "d'habitude",
+                    "souvent",
+                    "tous les jours",
+                    "quand j'étais petit"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合过去时",
+              "subtitle": "讲具体事件",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "在这个背景上发生的具体事件，推动故事向前，有明确的开始、结束或次数。"
+                },
+                {
+                  "kind": "examples",
+                  "label": "常见信号",
+                  "items": [
+                    "hier",
+                    "soudain",
+                    "trois fois",
+                    "pendant deux heures"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "不表示过去的四种高分用法",
+              "title": "礼貌委婉",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {v:voulais} vous demander un service",
+                    "Je {v:venais} vous parler de…"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "比 je veux 柔和得多。"
+                }
+              ]
+            },
+            {
+              "group": "不表示过去的四种高分用法",
+              "title": "提议",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Et {k:si} on {v:allait} au cinéma ?",
+                      "zh": "要不我们……？"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "不表示过去的四种高分用法",
+              "title": "过去的「刚刚」",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "venir de 的未完成过去时："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Il {v:venait} de sortir quand tu as appelé",
+                      "zh": "你打电话时他刚出门"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "不表示过去的四种高分用法",
+              "title": "现在的非真实假设",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "主句用条件式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "{k:Si} j'{v:avais} le temps, je viendrais",
+                      "zh": "要是我有时间——其实没有"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "叙述过去时的典型组合",
+                  "text": "背景（imparfait）+ {k:quand} + 事件（passé composé）。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "背景 / 状态 / 习惯 / 进行中 → 未完成过去时",
             "背景（{v:imparfait}）+ {k:quand} + 突发事件（{v:passé composé}）",
@@ -8137,7 +8622,131 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "简单将来时的构成和用法：① 词干：就是不定式本身（-re 动词去掉词尾 e：prendre → prendr-），再加 -ai、-as、-a、-ons、-ez、-ont——这组词尾就是 avoir 现在时的形式。所有将来时形式里都有一个 [r] 音，这是辨认它的标志。② 第一组的词干微调：-eler / -eter 的 appeler、jeter 双写：j'appe{v:llerai}、je je{v:tterai}；acheter、lever、geler 改 è：j'ach{v:èterai}、je l{v:èverai}（所有人称都变，因为后面的 e 不发音）；-oyer / -uyer 的 y 变 i：j'emplo{v:ierai}、j'essu{v:ierai}；-ayer 两可：j'essaierai / j'essayerai；envoyer、renvoyer 完全不规则：j'{v:enverrai}。espérer、préférer 传统写法保留 é：j'espérerai；1990 年正字法也接受 j'espèrerai。③ 用法分工：最近将来时 aller + 不定式 是口语首选，说眼前、已经定下或马上要发生的事（Je vais partir、Attention, tu vas tomber !）；简单将来时更正式，用于书面语、承诺、较远的预测和一连串的计划（Je t'appellerai demain、En 2050, la population vieillira）。带时间词的现在时也能表示将来：Je pars demain。",
+          "lead": "简单将来时的构成和用法",
+          "sections": [
+            {
+              "title": "词干与词尾",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "词干就是不定式本身（-re 动词去掉词尾 e：prendre → prendr-），再加 -ai、-as、-a、-ons、-ez、-ont——这组词尾就是 avoir 现在时的形式。"
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "所有将来时形式里都有一个 [r] 音，这是辨认它的标志。"
+                }
+              ]
+            },
+            {
+              "title": "第一组的词干微调",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-eler / -eter 的 appeler、jeter 双写："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'appe{v:llerai}",
+                    "je je{v:tterai}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "acheter、lever、geler 改 è（所有人称都变，因为后面的 e 不发音）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'ach{v:èterai}",
+                    "je l{v:èverai}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "-oyer / -uyer 的 y 变 i："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'emplo{v:ierai}",
+                    "j'essu{v:ierai}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "-ayer 两可："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'essaierai / j'essayerai"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "envoyer、renvoyer 完全不规则："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "j'{v:enverrai}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "espérer、préférer 两种写法都可以。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "j'espérerai",
+                      "tag": "传统写法",
+                      "note": "保留 é"
+                    },
+                    {
+                      "fr": "j'espèrerai",
+                      "tag": "1990 年正字法",
+                      "note": "也接受"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "用法分工",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je vais partir、Attention, tu vas tomber !",
+                      "tag": "aller + 不定式",
+                      "note": "最近将来时，口语首选，说眼前、已经定下或马上要发生的事"
+                    },
+                    {
+                      "fr": "Je t'appellerai demain、En 2050, la population vieillira",
+                      "tag": "简单将来时",
+                      "note": "更正式，用于书面语、承诺、较远的预测和一连串的计划"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "带时间词的现在时也能表示将来："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je pars demain"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "不定式（-re 去 e）+ -{v:ai}、-{v:as}、-{v:a}、-{v:ons}、-{v:ez}、-{v:ont}",
             "appeler → j'appe{v:llerai}；acheter → j'ach{v:èterai}；employer → j'emplo{v:ierai}；envoyer → j'{v:enverrai}",
@@ -8178,7 +8787,133 @@
         },
         {
           "index": 1,
-          "text": "约二十个常用动词的将来时词干不规则，但词尾完全不变，这些词干在条件式里也一样：① 最重要的十个：être → ser-，avoir → aur-，aller → ir-，faire → fer-，venir → viendr-（tenir → tiendr-），voir → verr-，pouvoir → pourr-，vouloir → voudr-，devoir → devr-，savoir → saur-。② 双 rr 六词（rr 要读出长一点的 [r]）：voir → {v:verr}-、pouvoir → {v:pourr}-、courir → {v:courr}-、mourir → {v:mourr}-、envoyer → {v:enverr}-、acquérir → {v:acquerr}-；对比 je courais（未完成过去时，一个 r）/ je courrai（将来时，两个 r）。③ 其他要记的：falloir → il faudra、valoir → il vaudra、pleuvoir → il pleuvra、recevoir → je recevrai、cueillir / accueillir → je cueillerai、j'accueillerai（按 -er 词尾）。④ 时间从句「双将来」：quand、lorsque、dès que、aussitôt que、tant que、une fois que 引出的动作如果发生在将来，从句也用将来时，主句用将来时或命令式：{k:Quand} tu {v:arriveras}, appelle-moi（英语说 when you arrive，法语不能用现在时）。⑤ 条件 si 不用将来时：{k:S'}il {v:fait} beau, nous sortirons；但「是否」的间接疑问 si 可以用：Je me demande s'il {v:viendra}。",
+          "lead": "约二十个常用动词的将来时词干不规则，但词尾完全不变，这些词干在条件式里也一样",
+          "sections": [
+            {
+              "title": "最重要的十个",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "être → ser-",
+                    "avoir → aur-",
+                    "aller → ir-",
+                    "faire → fer-",
+                    "venir → viendr-",
+                    "tenir → tiendr-",
+                    "voir → verr-",
+                    "pouvoir → pourr-",
+                    "vouloir → voudr-",
+                    "devoir → devr-",
+                    "savoir → saur-"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "tenir 跟着 venir 变。"
+                }
+              ]
+            },
+            {
+              "title": "双 rr 六词",
+              "subtitle": "rr 要读出长一点的 [r]",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "voir → {v:verr}-",
+                    "pouvoir → {v:pourr}-",
+                    "courir → {v:courr}-",
+                    "mourir → {v:mourr}-",
+                    "envoyer → {v:enverr}-",
+                    "acquérir → {v:acquerr}-"
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "je courais",
+                      "tag": "未完成过去时",
+                      "note": "一个 r"
+                    },
+                    {
+                      "fr": "je courrai",
+                      "tag": "将来时",
+                      "note": "两个 r"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "其他要记的",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "falloir → il faudra",
+                    "valoir → il vaudra",
+                    "pleuvoir → il pleuvra",
+                    "recevoir → je recevrai"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "cueillir / accueillir 按 -er 词尾："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je cueillerai",
+                    "j'accueillerai"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "时间从句「双将来」",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "quand、lorsque、dès que、aussitôt que、tant que、une fois que 引出的动作如果发生在将来，从句也用将来时，主句用将来时或命令式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Quand} tu {v:arriveras}, appelle-moi"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "英语说 when you arrive，法语不能用现在时。"
+                }
+              ]
+            },
+            {
+              "title": "两种 si",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{k:S'}il {v:fait} beau, nous sortirons",
+                      "tag": "条件 si",
+                      "note": "不用将来时"
+                    },
+                    {
+                      "fr": "Je me demande s'il {v:viendra}",
+                      "tag": "「是否」si",
+                      "note": "间接疑问，可以用将来时"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "不规则词干 + 同样的词尾：ser-、aur-、ir-、fer-、viendr-、verr-、pourr-、voudr-、devr-、saur-",
             "双 rr：{v:verr}- / {v:pourr}- / {v:courr}- / {v:mourr}- / {v:enverr}- / {v:acquerr}-",
@@ -8425,7 +9160,120 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "动词后面不经过介词、直接接的宾语是直接宾语（COD）：① 形式：le（阳性单数）、la（阴性单数）、les（复数），元音或哑音 h 前 le、la 省音成 l'。代词的选择看被替代名词的性数，人和物都一样。第一、二人称 me、te、nous、vous 直接宾语和间接宾语同形。② 判断方法：问「动词 + qui / quoi ?」，答案前面没有介词就是直接宾语。③ 中法、英法错位重灾区：下面这些动词在法语里直接接人，代词只能用 le / la / les：aider qqn（帮助，中文「给他帮忙」）、écouter qqn（听，英语 listen to）、attendre qqn（等，英语 wait for）、chercher qqn（找，英语 look for）、regarder qqn（看，英语 look at）、remercier qqn（感谢）、appeler qqn（打电话给）、féliciter qqn（祝贺）、suivre qqn（跟随）、rencontrer qqn（遇见）。④ 复合时态里，直接宾语代词放在 avoir 前面，过去分词要和它配合：Ces photos, je {c:les} ai pris{a:es}。",
+          "lead": "动词后面不经过介词、直接接的宾语是直接宾语（COD）",
+          "sections": [
+            {
+              "title": "形式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "le",
+                      "note": "阳性单数"
+                    },
+                    {
+                      "fr": "la",
+                      "note": "阴性单数"
+                    },
+                    {
+                      "fr": "les",
+                      "note": "复数"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "元音或哑音 h 前 le、la 省音成 l'。代词的选择看被替代名词的性数，人和物都一样。"
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "第一、二人称 me、te、nous、vous 直接宾语和间接宾语同形。"
+                }
+              ]
+            },
+            {
+              "title": "判断方法",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "问「动词 + qui / quoi ?」，答案前面没有介词就是直接宾语。"
+                }
+              ]
+            },
+            {
+              "title": "中法、英法错位重灾区",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "下面这些动词在法语里直接接人，代词只能用 le / la / les："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "aider qqn",
+                      "note": "帮助，中文「给他帮忙」"
+                    },
+                    {
+                      "fr": "écouter qqn",
+                      "note": "听，英语 listen to"
+                    },
+                    {
+                      "fr": "attendre qqn",
+                      "note": "等，英语 wait for"
+                    },
+                    {
+                      "fr": "chercher qqn",
+                      "note": "找，英语 look for"
+                    },
+                    {
+                      "fr": "regarder qqn",
+                      "note": "看，英语 look at"
+                    },
+                    {
+                      "fr": "remercier qqn",
+                      "note": "感谢"
+                    },
+                    {
+                      "fr": "appeler qqn",
+                      "note": "打电话给"
+                    },
+                    {
+                      "fr": "féliciter qqn",
+                      "note": "祝贺"
+                    },
+                    {
+                      "fr": "suivre qqn",
+                      "note": "跟随"
+                    },
+                    {
+                      "fr": "rencontrer qqn",
+                      "note": "遇见"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合时态",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "直接宾语代词放在 avoir 前面，过去分词要和它配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Ces photos, je {c:les} ai pris{a:es}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "动词 + 直宾（无介词）→ {c:le} / {c:la} / {c:l'} / {c:les} + 动词",
             "{c:me} / {c:te} / {c:nous} / {c:vous}：直宾、间宾同形",
@@ -8466,7 +9314,134 @@
         },
         {
           "index": 1,
-          "text": "动词通过 {p:à} 接人时，这个人是间接宾语（COI），代词用 {c:lui}（他或她，不分阴阳）、{c:leur}（他们或她们）。① leur 作代词时永远不加 -s（Je leur parle）；leurs 只是主有形容词（leurs enfants）。② 常见的「动词 + à + 人」：téléphoner à、répondre à、parler à、écrire à、sourire à、ressembler à、plaire à、obéir à、mentir à、nuire à、succéder à、faire confiance à；以及「动词 + 东西 + à + 人」：donner、dire、demander、montrer、envoyer、prêter qqch à qqn。③ manquer à 主宾颠倒：法语说「谁让谁缺」，被想念的人是主语，想念的人是间接宾语：Tu {c:me} manques（我想你），Ses enfants {c:lui} manquent（他想念孩子们）。④ 不能用 lui / leur 的 à + 人：penser à、songer à、tenir à、s'intéresser à、faire attention à、s'habituer à、se fier à、avoir affaire à 后面的人要用 à + 重读代词，放在动词后：Je pense à {c:lui}。⑤ à + 物不用 lui / leur，而用 y：Je réponds à la lettre → J'y réponds。",
+          "lead": "动词通过 {p:à} 接人时，这个人是间接宾语（COI），代词用 {c:lui}（他或她，不分阴阳）、{c:leur}（他们或她们）",
+          "sections": [
+            {
+              "title": "leur 不加 -s",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je {c:leur} parle",
+                      "tag": "代词",
+                      "note": "leur 永远不加 -s"
+                    },
+                    {
+                      "fr": "{a:leurs} enfants",
+                      "tag": "主有形容词",
+                      "note": "leurs 只是主有形容词"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "常见的「动词 + à + 人」",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "téléphoner à",
+                    "répondre à",
+                    "parler à",
+                    "écrire à",
+                    "sourire à",
+                    "ressembler à",
+                    "plaire à",
+                    "obéir à",
+                    "mentir à",
+                    "nuire à",
+                    "succéder à",
+                    "faire confiance à"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "以及「动词 + 东西 + à + 人」，即 qqch à qqn："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "donner",
+                    "dire",
+                    "demander",
+                    "montrer",
+                    "envoyer",
+                    "prêter"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "manquer à 主宾颠倒",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "法语说「谁让谁缺」，被想念的人是主语，想念的人是间接宾语："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Tu {c:me} manques",
+                      "zh": "我想你"
+                    },
+                    {
+                      "fr": "Ses enfants {c:lui} manquent",
+                      "zh": "他想念孩子们"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不能用 lui / leur 的 à + 人",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "下面这些动词后面的人要用 à + 重读代词，放在动词后："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "penser à",
+                    "songer à",
+                    "tenir à",
+                    "s'intéresser à",
+                    "faire attention à",
+                    "s'habituer à",
+                    "se fier à",
+                    "avoir affaire à"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je pense à {c:lui}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "à + 物用 y",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "à + 物不用 lui / leur，而用 y："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je réponds à la lettre → J'{c:y} réponds"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "动词 + {p:à} + 人 → {c:lui} / {c:leur} + 动词（leur 永不加 s）",
             "动词 + 东西 + {p:à} + 人 → {c:le} / {c:la} / {c:les} + {c:lui} / {c:leur} + 动词",
@@ -8864,7 +9839,99 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "{c:y} 有两大用法：① 代替地点状语，无论原来的介词是 à、dans、sur、chez、en 还是 sous（Tu vas à Paris ? — J'y vais）；② 代替「à + 事物 / 抽象概念」：penser à qqch、s'intéresser à qqch、répondre à qqch、participer à qqch、s'habituer à qqch、tenir à qqch（Je pense à mon examen → J'y pense）。y 和其他宾语代词一样放在变位动词前。③ 指人不用 y：à + 人用 lui / leur（Je lui réponds）或 à + 重读代词（Je pense à elle）。④ aller 的特例：简单将来时和条件式的 irai、irais 以 i 开头，和 y 撞音，所以 y 省掉：— Tu iras à Rome ? — Oui, j'{v:irai}（不说 *J'y irai）；其他时态照常：J'y vais、J'y suis allé、Je vais y aller。",
+          "lead": "{c:y} 有两大用法，和其他宾语代词一样放在变位动词前",
+          "sections": [
+            {
+              "title": "代替地点状语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "无论原来的介词是 à、dans、sur、chez、en 还是 sous："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Tu vas à Paris ? — J'{c:y} vais"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "代替「à + 事物 / 抽象概念」",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "penser à qqch",
+                    "s'intéresser à qqch",
+                    "répondre à qqch",
+                    "participer à qqch",
+                    "s'habituer à qqch",
+                    "tenir à qqch"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je pense à mon examen → J'{c:y} pense"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "指人不用 y",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "à + 人用 lui / leur，或用 à + 重读代词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {c:lui} réponds",
+                    "Je pense à {c:elle}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "aller 的特例",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "简单将来时和条件式的 irai、irais 以 i 开头，和 y 撞音，所以 y 省掉："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "— Tu iras à Rome ? — Oui, j'{v:irai}"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "J'y irai",
+                  "right": "J'irai",
+                  "note": "y 省掉"
+                },
+                {
+                  "kind": "rule",
+                  "text": "其他时态照常："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "J'y vais",
+                    "J'y suis allé",
+                    "Je vais y aller"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{p:à} / {p:dans} / {p:sur} / {p:chez} / {p:en} + 地点 → {c:y}",
             "{p:à} + 事物（penser à、participer à…）→ {c:y}；{p:à} + 人 → {c:lui} / {c:leur} 或 {p:à} + 重读代词",
@@ -8900,7 +9967,143 @@
         },
         {
           "index": 1,
-          "text": "{c:en} 有四大用法：① 代替「de + 事物」：parler de、avoir besoin de、s'occuper de、avoir peur de，以及形容词补语 être content de、être fier de、être sûr de（Il est fier de son travail → Il en est fier）；指人时一般用 de + 重读代词：Il est fier de {c:lui}。② 代替部分冠词或不定冠词引出的名词（du pain、des amis、une voiture），包括否定后的 de + 名词（Je n'ai pas de voiture → Je n'en ai pas）。③ 代替「de + 地点」表示「从那里」（Je reviens de Lyon → J'en reviens）。④ 数量：肯定句里数量词（un、une、deux、plusieurs、beaucoup、un kilo）要保留在动词后面，只去掉名词：J'en achète trois、J'en ai plusieurs；否定句里数词一般去掉：Je n'en ai pas；要强调「一个也没有」时留下 aucun：Je n'en veux aucun。数量结构里的人也可以用 en：Des amis, j'{c:en} ai deux。",
+          "lead": "{c:en} 有四大用法",
+          "sections": [
+            {
+              "title": "代替「de + 事物」",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "parler de",
+                    "avoir besoin de",
+                    "s'occuper de",
+                    "avoir peur de"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "以及形容词补语："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "être content de",
+                    "être fier de",
+                    "être sûr de"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il est fier de son travail → Il {c:en} est fier"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "指人时一般用 de + 重读代词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il est fier de {c:lui}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "代替部分冠词或不定冠词引出的名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "du pain",
+                    "des amis",
+                    "une voiture"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "包括否定后的 de + 名词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je n'ai pas de voiture → Je n'{c:en} ai pas"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "代替「de + 地点」",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示「从那里」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je reviens de Lyon → J'{c:en} reviens"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "数量",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "肯定句里数量词（un、une、deux、plusieurs、beaucoup、un kilo）要保留在动词后面，只去掉名词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "J'en achète trois",
+                    "J'en ai plusieurs"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "否定句里数词一般去掉："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je n'en ai pas"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "要强调「一个也没有」时留下 aucun："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je n'en veux aucun"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "数量结构里的人也可以用 en："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Des amis, j'{c:en} ai deux"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{p:de} + 事物 / {p:du} / {p:de la} / {p:des} + 名词 → {c:en}",
             "数量：{c:en} + 动词 + 数量词（un、trois、beaucoup…）；否定：{k:ne} + {c:en} + 动词 + {k:pas}（不留数词）",
@@ -8941,7 +10144,138 @@
         },
         {
           "index": 2,
-          "text": "中性代词可以代替整句话：① {c:le} 代替一个从句、不定式或形容词，对应「直接宾语」：savoir que…、croire que…、dire que… → je le sais、je le crois；作表语的形容词或名词也用 le（— Tu es fatiguée ? — Oui, je le suis）。② {c:en} 代替 de + 从句或不定式：se douter de ce que… → je m'en doute；être sûr que… → j'en suis sûr；avoir envie de partir → j'en ai envie。③ {c:y} 代替 à + 从句或不定式：penser à ce que… → j'y pense；tenir à venir → j'y tiens；s'attendre à ce que… → je m'y attends。④ 固化的惯用语，en、y 已经不指具体东西，整体记：s'en aller（离开）、en vouloir à qqn（怨恨某人）、s'en sortir（应付过来）、en avoir assez / marre（受够了）、ne plus en pouvoir（受不了）、ne pas s'en faire（别担心）；ça y est（好了）、il y a（有）、n'y être pour rien（与此无关）、s'y connaître（在行）。\n判断方法：先把从句还原成「动词 + 介词 + qqch」，介词是 à 就用 y，是 de 就用 en，没有介词就用 le。",
+          "lead": "中性代词可以代替整句话",
+          "sections": [
+            {
+              "title": "le 对应直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{c:le} 代替一个从句、不定式或形容词，对应「直接宾语」（savoir que…、croire que…、dire que…）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je {c:le} sais",
+                    "je {c:le} crois"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "作表语的形容词或名词也用 le："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "— Tu es fatiguée ? — Oui, je {c:le} suis"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "en 代替 de + 从句或不定式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "se douter de ce que… → je m'{c:en} doute",
+                    "être sûr que… → j'{c:en} suis sûr",
+                    "avoir envie de partir → j'{c:en} ai envie"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "y 代替 à + 从句或不定式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "penser à ce que… → j'{c:y} pense",
+                    "tenir à venir → j'{c:y} tiens",
+                    "s'attendre à ce que… → je m'{c:y} attends"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "固化的惯用语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "en、y 已经不指具体东西，整体记："
+                },
+                {
+                  "kind": "examples",
+                  "label": "带 en",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "s'en aller",
+                      "note": "离开"
+                    },
+                    {
+                      "fr": "en vouloir à qqn",
+                      "note": "怨恨某人"
+                    },
+                    {
+                      "fr": "s'en sortir",
+                      "note": "应付过来"
+                    },
+                    {
+                      "fr": "en avoir assez / marre",
+                      "note": "受够了"
+                    },
+                    {
+                      "fr": "ne plus en pouvoir",
+                      "note": "受不了"
+                    },
+                    {
+                      "fr": "ne pas s'en faire",
+                      "note": "别担心"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "带 y",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "ça y est",
+                      "note": "好了"
+                    },
+                    {
+                      "fr": "il y a",
+                      "note": "有"
+                    },
+                    {
+                      "fr": "n'y être pour rien",
+                      "note": "与此无关"
+                    },
+                    {
+                      "fr": "s'y connaître",
+                      "note": "在行"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "判断方法",
+                  "text": "先把从句还原成「动词 + 介词 + qqch」，介词是 à 就用 y，是 de 就用 en，没有介词就用 le。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "savoir / croire / dire + que … → {c:le}；être + 形容词 → {c:le}",
             "动词 {p:de} + 从句 / 不定式 → {c:en}（je m'{c:en} doute）；动词 {p:à} + 从句 / 不定式 → {c:y}（j'{c:y} tiens）",
@@ -9145,7 +10479,134 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "比较形容词和副词：① 结构：plus（更）/ moins（不如）/ aussi（一样）+ 形容词或副词 + que + 比较对象。形容词照常和主语配合：Elle est plus grand{a:e} que lui。② que 后面：人称代词用重读形式（que moi、que lui、qu'eux）；que 在元音前省音成 qu'（qu'hier、qu'avant）；比较对象可以是名词、代词、副词、甚至介词短语（plus cher qu'à Paris）。③ 比较对象可以省略：Elle est plus grande（比别人高）、Prends le moins cher。④ 否定比较：pas aussi … que 口语常说成 pas si … que：Il n'est pas si bête qu'il en a l'air。⑤ 比较对象用 que，不用 comme：comme 只表示「像……一样」（Elle est blonde comme sa mère）。",
+          "lead": "比较形容词和副词",
+          "sections": [
+            {
+              "title": "结构",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "plus / moins / aussi + 形容词或副词 + que + 比较对象："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "plus",
+                      "note": "更"
+                    },
+                    {
+                      "fr": "moins",
+                      "note": "不如"
+                    },
+                    {
+                      "fr": "aussi",
+                      "note": "一样"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "形容词照常和主语配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle est plus grand{a:e} que lui"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "que 后面",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "人称代词用重读形式："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "que moi",
+                    "que lui",
+                    "qu'eux"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "que 在元音前省音成 qu'："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "qu'hier",
+                    "qu'avant"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "比较对象可以是名词、代词、副词、甚至介词短语："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "plus cher qu'à Paris"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "比较对象可以省略",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Elle est plus grande",
+                      "zh": "比别人高"
+                    },
+                    {
+                      "fr": "Prends le moins cher"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "否定比较",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "pas aussi … que 口语常说成 pas si … que："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il n'est pas si bête qu'il en a l'air"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "用 que 不用 comme",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "比较对象用 que，不用 comme；comme 只表示「像……一样」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle est blonde comme sa mère"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:plus} / {k:moins} / {k:aussi} + 形容词 / 副词 + {k:que} + 比较对象",
             "{k:que} + 重读代词（moi、toi、lui、eux）；元音前 {k:qu'}",
@@ -9318,7 +10779,121 @@
         },
         {
           "index": 2,
-          "text": "三组不规则形式，每组都要分清两种用法：① bon → {a:meilleur}（形容词，和名词性数配合：meilleure、meilleurs、meilleures）vs bien → {a:mieux}（副词，不变）：un meilleur résultat / il travaille mieux；表示身体或情况好转用 aller mieux、se sentir mieux；c'est mieux 里的 mieux 也是副词。不说 *plus bon、*plus bien。② mauvais → plus mauvais vs {a:pire}：具体的品质、味道、成绩差多用 plus mauvais（Ce vin est plus mauvais que l'autre）；抽象的局势更糟、道德上更恶劣多用 pire（La situation est pire qu'avant；le pire ennemi）。副词 mal → plus mal（Il chante plus mal que moi）。③ petit → plus petit vs {a:moindre}：具体的尺寸、身高、年龄用 plus petit（mon plus petit frère = 我最小的弟弟）；抽象的程度、重要性、价值用 moindre（le moindre bruit 一点点声响、à moindre coût 以较低成本、de moindre importance）。\n「同样好」仍然说 aussi bon、aussi bien。",
+          "lead": "三组不规则形式，每组都要分清两种用法",
+          "sections": [
+            {
+              "title": "meilleur vs mieux",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "un {a:meilleur} résultat",
+                      "tag": "bon → meilleur",
+                      "note": "形容词，和名词性数配合：meilleure、meilleurs、meilleures"
+                    },
+                    {
+                      "fr": "il travaille {a:mieux}",
+                      "tag": "bien → mieux",
+                      "note": "副词，不变"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "表示身体或情况好转用 aller mieux、se sentir mieux；c'est mieux 里的 mieux 也是副词。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "plus bon",
+                  "right": "meilleur"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "plus bien",
+                  "right": "mieux"
+                }
+              ]
+            },
+            {
+              "title": "plus mauvais vs pire",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Ce vin est {a:plus mauvais} que l'autre",
+                      "tag": "mauvais → plus mauvais",
+                      "note": "多用于具体的品质、味道、成绩差"
+                    },
+                    {
+                      "fr": "La situation est {a:pire} qu'avant",
+                      "tag": "mauvais → pire",
+                      "note": "多用于抽象的局势更糟、道德上更恶劣，如 le pire ennemi"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "副词 mal → plus mal："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il chante plus mal que moi"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "plus petit vs moindre",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "mon {a:plus petit} frère",
+                      "tag": "petit → plus petit",
+                      "note": "具体的尺寸、身高、年龄；= 我最小的弟弟"
+                    },
+                    {
+                      "fr": "le {a:moindre} bruit",
+                      "tag": "petit → moindre",
+                      "note": "抽象的程度、重要性、价值；一点点声响"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "moindre 还见于："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "à moindre coût",
+                      "note": "以较低成本"
+                    },
+                    {
+                      "fr": "de moindre importance",
+                      "note": "不那么重要"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "「同样好」仍然说 aussi bon、aussi bien。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "bon → {a:meilleur}(e)(s)（形容词）；bien → {a:mieux}（副词，不变）",
             "mauvais → plus mauvais（具体）/ {a:pire}（抽象）；mal → plus mal",
@@ -9359,7 +10934,109 @@
         },
         {
           "index": 3,
-          "text": "最高级：① 结构：定冠词 + plus / moins + 形容词，比较范围用 {p:de}（du、de la、des），不用 dans：le plus grand du monde。② 形容词位置：形容词放在名词前时：la plus grande ville；放在名词后时定冠词必须重复：le restaurant le plus cher、la ville la plus peuplée du monde。③ 主有形容词代替冠词：前面已经有 mon、ma、ton、son… 时不再加 le / la：mon plus beau souvenir、ma meilleure amie（不说 *ma la meilleure amie）；形容词后置时第二个冠词保留：mon souvenir le plus précieux。④ 副词的最高级永远用 le（C'est elle qui court le plus vite）；bon → le meilleur，bien → le mieux，mauvais → le plus mauvais / le pire，petit → le plus petit / le moindre。",
+          "lead": "最高级",
+          "sections": [
+            {
+              "title": "结构",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "定冠词 + plus / moins + 形容词，比较范围用 {p:de}（du、de la、des），不用 dans："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "le plus grand {p:du} monde"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "形容词位置",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "形容词放在名词前时："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "la plus grande ville"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "放在名词后时定冠词必须重复："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "le restaurant le plus cher",
+                    "la ville la plus peuplée du monde"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "主有形容词代替冠词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "前面已经有 mon、ma、ton、son… 时不再加 le / la："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "mon plus beau souvenir",
+                    "ma meilleure amie"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "ma la meilleure amie",
+                  "right": "ma meilleure amie"
+                },
+                {
+                  "kind": "rule",
+                  "text": "形容词后置时第二个冠词保留："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "mon souvenir le plus précieux"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "副词与不规则形式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "副词的最高级永远用 le："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "C'est elle qui court le plus vite"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "不规则形式",
+                  "items": [
+                    "bon → le meilleur",
+                    "bien → le mieux",
+                    "mauvais → le plus mauvais / le pire",
+                    "petit → le plus petit / le moindre"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "le / la / les + {k:plus} / {k:moins} + 形容词 + 名词 + {p:de} + 范围",
             "le / la / les + 名词 + le / la / les + {k:plus} + 形容词 + {p:de} + 范围",
@@ -9557,7 +11234,152 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "代动词带一个和主语同人称的代词：je me、tu te、il / elle / on se、nous nous、vous vous、ils / elles se，元音或哑音 h 前 me、te、se 省音（je m'habille）。按意思分四类：① 自反：动作落在自己身上（se laver、s'habiller、se coucher、se blesser）。② 相互：只用于复数，「彼此」（se parler、se téléphoner、se rencontrer、s'aimer）；为了避免和自反混淆，可以加 l'un l'autre / entre eux。③ 固有代动词：只有代动形式（se souvenir de、s'enfuir、s'évanouir、se méfier de、s'absenter），或代动后意思改变（se moquer de 嘲笑、s'apercevoir de 发觉、s'en aller 离开、se rendre compte 意识到、se douter de 料到）。④ 被动意义：主语是物，表示「通常被怎样」：Ça {c:se} vend bien（好卖）、Ce plat se mange froid（这道菜凉着吃）、Ça ne se dit pas（这话不能这么说）。",
+          "lead": "代动词带一个和主语同人称的代词",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je me",
+                    "tu te",
+                    "il / elle / on se",
+                    "nous nous",
+                    "vous vous",
+                    "ils / elles se"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "元音或哑音 h 前 me、te、se 省音："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "je m'habille"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "按意思分四类",
+              "title": "自反",
+              "subtitle": "动作落在自己身上",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se laver",
+                    "s'habiller",
+                    "se coucher",
+                    "se blesser"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "按意思分四类",
+              "title": "相互",
+              "subtitle": "只用于复数",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示「彼此」："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se parler",
+                    "se téléphoner",
+                    "se rencontrer",
+                    "s'aimer"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "为了避免和自反混淆，可以加 l'un l'autre / entre eux。"
+                }
+              ]
+            },
+            {
+              "group": "按意思分四类",
+              "title": "固有代动词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "只有代动形式："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se souvenir de",
+                    "s'enfuir",
+                    "s'évanouir",
+                    "se méfier de",
+                    "s'absenter"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "或代动后意思改变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "se moquer de",
+                      "note": "嘲笑"
+                    },
+                    {
+                      "fr": "s'apercevoir de",
+                      "note": "发觉"
+                    },
+                    {
+                      "fr": "s'en aller",
+                      "note": "离开"
+                    },
+                    {
+                      "fr": "se rendre compte",
+                      "note": "意识到"
+                    },
+                    {
+                      "fr": "se douter de",
+                      "note": "料到"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "按意思分四类",
+              "title": "被动意义",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "主语是物，表示「通常被怎样」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Ça {c:se} vend bien",
+                      "zh": "好卖"
+                    },
+                    {
+                      "fr": "Ce plat {c:se} mange froid",
+                      "zh": "这道菜凉着吃"
+                    },
+                    {
+                      "fr": "Ça ne {c:se} dit pas",
+                      "zh": "这话不能这么说"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} / {c:se} + 变位动词",
             "自反 / 相互（复数）/ 固有（se souvenir {p:de}）/ 被动（ça {c:se} vend）"
@@ -9593,7 +11415,93 @@
         },
         {
           "index": 1,
-          "text": "所有代动词的复合时态一律用 {v:être}，自反代词放在助动词前。否定时 {k:ne} 在自反代词前，{k:pas} 在助动词后：Je ne me suis pas reposé。过去分词配不配合，按三步判断：① 自反 / 相互代词本身是直接宾语（se laver = laver soi-même）→ 和主语配合：Elle s'est bless{a:ée}、Ils se sont rencontr{a:és}。② 代词是间接宾语（动词本来接 à + 人：téléphoner à、parler à、sourire à、plaire à、succéder à、écrire à），或者后面另有直接宾语（身体部位、东西）→ 不配合：Ils se sont téléphoné / parlé / souri / plu / succédé；Elle s'est lavé les mains。③ 固有代动词（如 se souvenir de、s'enfuir、s'évanouir）以及代动后词义独立的不及物代动词（如 s'apercevoir de、se taire、se douter de、se moquer de）→ 过去分词均与主语性数配合：Elle s'est souven{a:ue}、Elle s'est t{a:ue}；唯独 se rendre compte 因 compte 作直宾而永不配合：Elle s'est rendu compte de son erreur。",
+          "lead": "所有代动词的复合时态一律用 {v:être}，自反代词放在助动词前",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "否定时 {k:ne} 在自反代词前，{k:pas} 在助动词后："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} me suis {k:pas} reposé"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "过去分词配不配合，按三步判断",
+              "title": "代词是直接宾语",
+              "subtitle": "和主语配合",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "自反 / 相互代词本身是直接宾语（se laver = laver soi-même）："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est bless{a:ée}",
+                    "Ils se sont rencontr{a:és}"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "过去分词配不配合，按三步判断",
+              "title": "代词是间接宾语或另有直宾",
+              "subtitle": "不配合",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词本来接 à + 人（téléphoner à、parler à、sourire à、plaire à、succéder à、écrire à），或者后面另有直接宾语（身体部位、东西）："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Ils se sont téléphoné / parlé / souri / plu / succédé",
+                    "Elle s'est lavé les mains"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "过去分词配不配合，按三步判断",
+              "title": "固有代动词和词义独立的代动词",
+              "subtitle": "和主语配合",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "固有代动词（如 se souvenir de、s'enfuir、s'évanouir）以及代动后词义独立的不及物代动词（如 s'apercevoir de、se taire、se douter de、se moquer de），过去分词均与主语性数配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est souven{a:ue}",
+                    "Elle s'est t{a:ue}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "唯独 se rendre compte 因 compte 作直宾而永不配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est rendu compte de son erreur"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + 自反代词 + {v:être} + 过去分词（一般和主语配合）",
             "否定：主语 + {k:ne} + 自反代词 + {v:être} + {k:pas} + 过去分词",
@@ -9634,7 +11542,107 @@
         },
         {
           "index": 2,
-          "text": "不定式和命令式里的代动词：① 不定式中的自反代词必须随逻辑主语（真正做这件事的人）变人称，不是固定的 se：Je vais {c:me} coucher、Nous allons {c:nous} reposer、Vous devez {c:vous} inscrire avant lundi、Tu peux {c:t'}asseoir。只有不定式没有明确人称时（词典形式、泛指）才写 se：Il est important de se reposer。② 肯定命令式里代词放到动词后，用连字符连接，te 变成 {c:toi}：Lève-toi、Levons-nous、Levez-vous、Assieds-toi；s'en aller → Va-t'en、Allez-vous-en。③ 否定命令式代词留在动词前：Ne te lève pas、Ne vous inquiétez pas。④ 身体部位前用定冠词，归属已经由自反代词表明：Je me lave les mains、Elle s'est cassé la jambe（不说 *mes mains、*sa jambe）。",
+          "lead": "不定式和命令式里的代动词",
+          "sections": [
+            {
+              "title": "不定式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "自反代词必须随逻辑主语（真正做这件事的人）变人称，不是固定的 se："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je vais {c:me} coucher",
+                    "Nous allons {c:nous} reposer",
+                    "Vous devez {c:vous} inscrire avant lundi",
+                    "Tu peux {c:t'}asseoir"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "只有不定式没有明确人称时（词典形式、泛指）才写 se："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il est important de {c:se} reposer"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "肯定命令式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词放到动词后，用连字符连接，te 变成 {c:toi}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Lève-toi",
+                    "Levons-nous",
+                    "Levez-vous",
+                    "Assieds-toi"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "s'en aller",
+                  "items": [
+                    "Va-t'en",
+                    "Allez-vous-en"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "否定命令式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词留在动词前："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ne te lève pas",
+                    "Ne vous inquiétez pas"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "身体部位",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "身体部位前用定冠词，归属已经由自反代词表明："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je me lave les mains",
+                    "Elle s'est cassé la jambe"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": [
+                    "mes mains",
+                    "sa jambe"
+                  ],
+                  "right": "les mains、la jambe",
+                  "note": "不用主有形容词"
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + 动词 + 同人称自反代词 + 不定式（Je vais {c:me} coucher / Nous allons {c:nous} reposer）",
             "肯定命令式：动词-{c:toi} / -{c:nous} / -{c:vous}；否定：{k:Ne} + {c:te} + 动词 + {k:pas}",
@@ -9811,7 +11819,122 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "命令式只有三个人称：tu、nous（我们一起……吧）、vous（您 / 你们），没有主语。构成：直接用现在时的对应形式。① 去 -s 铁律：tu 式现在时以 -es 或 -as 结尾的，命令式去掉 -s：所有 -er 动词（tu parles → Parle !），aller（tu vas → Va !），现在时像 -er 动词的 ouvrir、offrir、couvrir、souffrir、cueillir（Ouvre !、Offre !、Souffre !、Cueille !），以及不规则的 savoir → Sache !、avoir → Aie !。② 保留 -s：其他第三组和第二组动词以 -is、-ds、-s 结尾，原样保留：Finis !、Prends !、Fais !、Viens !、Dis !、Bois !。③ 补回 -s：去掉了 -s 的 tu 式，后面紧跟代词 y 或 en 时，为了连读要把 -s 加回来并加连字符：{v:Vas}-y !、{v:Parles}-en !、{v:Manges}-en !、{v:Profites}-en !、{v:Offres}-en !、Penses-y !。④ 不补 -s：en 是介词（Va en France !），或者 en / y 属于后面的不定式而不依附命令式动词（Va en chercher !、Ose y aller !——en 是 chercher 的宾语，所以中间没有连字符），都不加 -s。",
+          "lead": "命令式只有三个人称：tu、nous（我们一起……吧）、vous（您 / 你们），没有主语。构成：直接用现在时的对应形式",
+          "sections": [
+            {
+              "title": "去 -s 铁律",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "tu 式现在时以 -es 或 -as 结尾的，命令式去掉 -s。所有 -er 动词和 aller："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "tu parles → Parle !",
+                    "tu vas → Va !"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "现在时像 -er 动词的 ouvrir、offrir、couvrir、souffrir、cueillir："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ouvre !",
+                    "Offre !",
+                    "Souffre !",
+                    "Cueille !"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "以及不规则的："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "savoir → Sache !",
+                    "avoir → Aie !"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "保留 -s",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "其他第三组和第二组动词以 -is、-ds、-s 结尾，原样保留："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Finis !",
+                    "Prends !",
+                    "Fais !",
+                    "Viens !",
+                    "Dis !",
+                    "Bois !"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "补回 -s",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "去掉了 -s 的 tu 式，后面紧跟代词 y 或 en 时，为了连读要把 -s 加回来并加连字符："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:Vas}-y !",
+                    "{v:Parles}-en !",
+                    "{v:Manges}-en !",
+                    "{v:Profites}-en !",
+                    "{v:Offres}-en !",
+                    "{v:Penses}-y !"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不补 -s",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "en 是介词时："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Va en France !"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "en / y 属于后面的不定式而不依附命令式动词时，中间没有连字符，也不加 -s："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Va en chercher !",
+                      "note": "en 是 chercher 的宾语"
+                    },
+                    {
+                      "fr": "Ose y aller !"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "现在时 tu / nous / vous 的形式，去掉主语",
             "-er 动词（及 aller、ouvrir 类、avoir、savoir）tu 式去 -s：tu parles → {v:Parle} !",
@@ -9852,7 +11975,119 @@
         },
         {
           "index": 1,
-          "text": "四个动词的命令式不规则，要整体背：① être → {v:sois}、{v:soyons}、{v:soyez}：Sois sage !、Soyez prudents !。② avoir → {v:aie}、{v:ayons}、{v:ayez}：N'aie pas peur !（aie 没有 -s，不写 *aies）。③ savoir → {v:sache}、{v:sachons}、{v:sachez}：Sachez que la réunion est annulée（正式通知：「谨告知……」）。④ vouloir → {v:veuille}、{v:veuillons}、{v:veuillez}，几乎只用 veuillez + 不定式，表示正式、书面的「请」：Veuillez patienter（请稍候）、Veuillez trouver ci-joint mon CV（随信附上我的简历）、信末套语 Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées。日常口语的否定 Ne m'en veux pas / Ne m'en veuillez pas 来自 en vouloir à qqn（怪罪某人），意思是「别怪我」，不是「请」。",
+          "lead": "四个动词的命令式不规则，要整体背",
+          "sections": [
+            {
+              "title": "être",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:sois}",
+                    "{v:soyons}",
+                    "{v:soyez}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Sois sage !",
+                    "Soyez prudents !"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "avoir",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:aie}",
+                    "{v:ayons}",
+                    "{v:ayez}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "N'aie pas peur !"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "aies",
+                  "right": "aie",
+                  "note": "aie 没有 -s"
+                }
+              ]
+            },
+            {
+              "title": "savoir",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:sache}",
+                    "{v:sachons}",
+                    "{v:sachez}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Sachez que la réunion est annulée",
+                      "zh": "正式通知：「谨告知……」"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "vouloir",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:veuille}",
+                    "{v:veuillons}",
+                    "{v:veuillez}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "几乎只用 veuillez + 不定式，表示正式、书面的「请」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Veuillez patienter",
+                      "zh": "请稍候"
+                    },
+                    {
+                      "fr": "Veuillez trouver ci-joint mon CV",
+                      "zh": "随信附上我的简历"
+                    },
+                    {
+                      "fr": "Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées",
+                      "zh": "信末套语"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "日常口语的否定 Ne m'en veux pas / Ne m'en veuillez pas 来自 en vouloir à qqn（怪罪某人），意思是「别怪我」，不是「请」。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "être → {v:sois} / {v:soyons} / {v:soyez}；avoir → {v:aie} / {v:ayons} / {v:ayez}",
             "savoir → {v:sache} / {v:sachons} / {v:sachez}；vouloir → {v:veuillez} + 不定式（正式的「请」）",
@@ -9893,7 +12128,77 @@
         },
         {
           "index": 2,
-          "text": "肯定命令式里，宾语代词放在动词后面，用连字符连接：① me、te 在末尾变成重读形式 {c:moi}、{c:toi}：Regarde-moi、Assieds-toi。② 两个代词连用时，顺序是：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en：Donne-le-moi、Donnez-les-leur。③ moi、toi 后面紧跟 en 时省音成 m'、t'，用撇号连接（几乎只出现在 + en 的组合里；+ y 的 m'y、t'y 极少用）：Donne-{c:m'en} !、Va-{c:t'en} !、Occupe-t'en !——绝不说 *Donne-moi-en。④ 代动词同理：Lève-toi、Dépêchons-nous、Allez-vous-en !。",
+          "lead": "肯定命令式里，宾语代词放在动词后面，用连字符连接",
+          "sections": [
+            {
+              "title": "me、te 变成重读形式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "me、te 在末尾变成重读形式 {c:moi}、{c:toi}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Regarde-{c:moi}",
+                    "Assieds-{c:toi}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个代词的顺序",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Donne-le-moi",
+                    "Donnez-les-leur"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "moi、toi + en",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "moi、toi 后面紧跟 en 时省音成 m'、t'，用撇号连接（几乎只出现在 + en 的组合里；+ y 的 m'y、t'y 极少用）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Donne-{c:m'en} !",
+                    "Va-{c:t'en} !",
+                    "Occupe-{c:t'en} !"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Donne-moi-en",
+                  "right": "Donne-m'en !",
+                  "note": "moi + en 必须省音"
+                }
+              ]
+            },
+            {
+              "title": "代动词同理",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Lève-toi",
+                    "Dépêchons-nous",
+                    "Allez-vous-en !"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "动词-直宾-间宾：{v:Donne}-{c:le-moi}",
             "末尾的 me / te → {c:moi} / {c:toi}；en 前 → {c:m'} / {c:t'}（{v:Donne}-{c:m'en}）",
@@ -9929,7 +12234,71 @@
         },
         {
           "index": 3,
-          "text": "否定命令式的代词回到动词前面，形式和顺序都和陈述句一样：① 结构：{k:ne} + 代词 + 动词 + {k:pas}；me、te 不变成 moi、toi：Ne me regarde pas。② 两个代词连用按陈述句的顺序：me / te / se / nous / vous – le / la / les – lui / leur – y – en：Ne le lui donne pas、Ne m'en donne pas。③ 代动词：Ne te lève pas、Ne vous inquiétez pas、Ne t'en va pas。④ 否定时 tu 式照样没有 -s：Ne parle pas、N'y va pas（这里 y 在动词前，不需要补 -s）。",
+          "lead": "否定命令式的代词回到动词前面，形式和顺序都和陈述句一样",
+          "sections": [
+            {
+              "title": "结构",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:ne} + 代词 + 动词 + {k:pas}；me、te 不变成 moi、toi："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Ne} me regarde {k:pas}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个代词的顺序",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "按陈述句的顺序 me / te / se / nous / vous – le / la / les – lui / leur – y – en："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ne le lui donne pas",
+                    "Ne m'en donne pas"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "代动词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ne te lève pas",
+                    "Ne vous inquiétez pas",
+                    "Ne t'en va pas"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "tu 式照样没有 -s",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ne parle pas",
+                    "N'y va pas"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "N'y va pas 里 y 在动词前，不需要补 -s。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:Ne} + 代词 + 动词 + {k:pas}（顺序同陈述句）",
             "{k:Ne} + {c:me} / {c:te} + {c:le} / {c:la} / {c:les} + {c:lui} / {c:leur} + {c:y} + {c:en} + 动词 + {k:pas}"
@@ -10163,7 +12532,125 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "中文说「我饿、我冷、我二十岁」，法语用 {v:avoir}「有」来表达：① 年龄和生理心理状态：avoir vingt ans、avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）、avoir raison / tort（对 / 错）、avoir envie de（想要）、avoir besoin de（需要）、avoir l'air（看起来）、avoir lieu（举行）。这些名词前不加冠词。② 加强程度用 très（不用 beaucoup，也不加冠词）：J'ai très faim、J'ai très peur；书面也说 avoir grand-faim、avoir grand-peur。③ être 的陷阱：Je suis chaud 在口语里是「我（对某事）跃跃欲试」，甚至有性暗示，绝不表示「我觉得热」；Je suis froid 是「我性格冷漠」。物体本身的冷热才用 être：Le café est chaud。④ 天气用 il fait：Il fait froid、Il fait beau；存在用 il y a：Il y a du vent。",
+          "lead": "中文说「我饿、我冷、我二十岁」，法语用 {v:avoir}「有」来表达",
+          "sections": [
+            {
+              "title": "年龄和生理心理状态",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "avoir vingt ans",
+                    "avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "avoir raison / tort",
+                      "note": "对 / 错"
+                    },
+                    {
+                      "fr": "avoir envie de",
+                      "note": "想要"
+                    },
+                    {
+                      "fr": "avoir besoin de",
+                      "note": "需要"
+                    },
+                    {
+                      "fr": "avoir l'air",
+                      "note": "看起来"
+                    },
+                    {
+                      "fr": "avoir lieu",
+                      "note": "举行"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "这些名词前不加冠词。"
+                }
+              ]
+            },
+            {
+              "title": "加强程度用 très",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "不用 beaucoup，也不加冠词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "J'ai très faim",
+                    "J'ai très peur"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "书面也说："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "avoir grand-faim",
+                    "avoir grand-peur"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "être 的陷阱",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je suis chaud",
+                      "note": "口语里是「我（对某事）跃跃欲试」，甚至有性暗示，绝不表示「我觉得热」"
+                    },
+                    {
+                      "fr": "Je suis froid",
+                      "note": "我性格冷漠"
+                    },
+                    {
+                      "fr": "Le café est chaud",
+                      "note": "物体本身的冷热才用 être"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "天气和存在",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "天气用 il fait："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Il fait froid",
+                    "Il fait beau"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "存在用 il y a："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Il y a du vent"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:avoir} + 名词（无冠词）：faim / soif / chaud / froid / peur / sommeil / raison / tort / mal / honte",
             "加强：{v:avoir} très faim / très peur（不说 beaucoup faim）",
@@ -10204,7 +12691,111 @@
         },
         {
           "index": 1,
-          "text": "savoir 和 connaître 都译成「知道、会」，但后面接的东西不同：① {v:savoir} 接不定式（学会的本领：savoir nager、savoir conduire）或从句（知道一件事：savoir que / si / où / pourquoi / comment），也可以接少数抽象名词（savoir sa leçon、savoir la vérité、savoir l'anglais）。② {v:connaître} 只接名词：认识某人、熟悉某地、了解某物（connaître Paris、connaître ce livre、connaître la musique classique），也表示「经历」（connaître un grand succès）。connaître 绝不接不定式，也不接 que 从句：不说 *Je connais nager、*Je connais qu'il est parti。③ savoir 和 pouvoir：savoir 是学会的本领，pouvoir 是当下有没有条件：Je sais nager, mais aujourd'hui je ne peux pas（我会游泳，但今天游不了）。",
+          "lead": "savoir 和 connaître 都译成「知道、会」，但后面接的东西不同",
+          "sections": [
+            {
+              "title": "savoir",
+              "subtitle": "接不定式或从句",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "接不定式，表示学会的本领："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "savoir nager",
+                    "savoir conduire"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "接从句，表示知道一件事："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "savoir que / si / où / pourquoi / comment"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "也可以接少数抽象名词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "savoir sa leçon",
+                    "savoir la vérité",
+                    "savoir l'anglais"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "connaître",
+              "subtitle": "只接名词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "认识某人、熟悉某地、了解某物："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "connaître Paris",
+                    "connaître ce livre",
+                    "connaître la musique classique"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "也表示「经历」："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "connaître un grand succès"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "connaître 绝不接不定式，也不接 que 从句。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Je connais nager",
+                  "right": "Je sais nager",
+                  "note": "接不定式用 savoir"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Je connais qu'il est parti",
+                  "right": "Je sais qu'il est parti",
+                  "note": "接 que 从句用 savoir"
+                }
+              ]
+            },
+            {
+              "title": "savoir 和 pouvoir",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "savoir 是学会的本领，pouvoir 是当下有没有条件："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je sais nager, mais aujourd'hui je ne peux pas",
+                      "zh": "我会游泳，但今天游不了"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:savoir} + 不定式 / 从句（que、si、où…）",
             "{v:connaître} + 名词（人、地方、作品、领域）——不接不定式，不接 que",
@@ -10240,7 +12831,136 @@
         },
         {
           "index": 2,
-          "text": "移动动词按说话人的位置选：① 去和来：{v:aller} 是离开说话人去别处；{v:venir} 是朝说话人（或听话人）所在的地方来，所以邀请别人「跟我们一起去」说 Tu viens avec nous ?。② 回来的三个词：{v:revenir} 回到说话人所在的这里；{v:retourner} 再去一次、回到那里（说话人不在那儿）；{v:rentrer} 回家、回国、回到常待的地方（Je rentre à huit heures）。③ 带人或动物（自己会走的）：{v:amener} 把人带到某处（说话人这边或目的地），{v:emmener} 把人带走、带去别处：J'amène ma sœur à la fête / J'emmène les enfants à l'école。④ 带东西（要用手拿的）：{v:apporter} 把东西带来，{v:emporter} 把东西带走：Apporte du vin / À emporter（外带）。\na- 系列强调「到达」，em- 系列强调「离开」；中文都说「带」，法语先分人和物，再分来和去。",
+          "lead": "移动动词按说话人的位置选",
+          "sections": [
+            {
+              "title": "去和来",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{v:aller}",
+                      "note": "离开说话人去别处"
+                    },
+                    {
+                      "fr": "{v:venir}",
+                      "note": "朝说话人（或听话人）所在的地方来"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "所以邀请别人「跟我们一起去」说："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Tu viens avec nous ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "回来的三个词",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{v:revenir}",
+                      "note": "回到说话人所在的这里"
+                    },
+                    {
+                      "fr": "{v:retourner}",
+                      "note": "再去一次、回到那里（说话人不在那儿）"
+                    },
+                    {
+                      "fr": "{v:rentrer}",
+                      "note": "回家、回国、回到常待的地方"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je rentre à huit heures"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "带人或动物",
+              "subtitle": "自己会走的",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{v:amener}",
+                      "note": "把人带到某处（说话人这边或目的地）"
+                    },
+                    {
+                      "fr": "{v:emmener}",
+                      "note": "把人带走、带去别处"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "J'amène ma sœur à la fête",
+                    "J'emmène les enfants à l'école"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "带东西",
+              "subtitle": "要用手拿的",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{v:apporter}",
+                      "note": "把东西带来"
+                    },
+                    {
+                      "fr": "{v:emporter}",
+                      "note": "把东西带走"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Apporte du vin"
+                    },
+                    {
+                      "fr": "À emporter",
+                      "zh": "外带"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "a- 系列强调「到达」，em- 系列强调「离开」；中文都说「带」，法语先分人和物，再分来和去。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:aller}（去别处）↔ {v:venir}（来说话人这边，含「跟我一起去」）",
             "{v:revenir}（回到这里）/ {v:retourner}（再去那里）/ {v:rentrer}（回家、回国）",
@@ -10276,7 +12996,81 @@
         },
         {
           "index": 3,
-          "text": "{v:visiter} 和「看望」：① visiter 只接地方和机构：参观城市、博物馆、工厂，看房子（visiter un appartement）。② 看望人要说 {v:rendre visite} {p:à} qqn（较正式）或 {v:aller voir} / {v:passer voir} qqn（日常，passer voir 是顺路去看看）。③ visiter 接人只在职业语境里出现，意思是「出诊、巡视、拜访客户」：Le médecin visite ses malades、Le commercial visite ses clients。学习者说 *Je visite mes amis，法国人会听成「我去巡查我朋友」，很别扭。④ 名词 une visite 却可以用在人身上：faire une visite à qqn、Merci de ta visite。",
+          "lead": "{v:visiter} 和「看望」",
+          "sections": [
+            {
+              "title": "visiter 只接地方和机构",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "参观城市、博物馆、工厂，看房子："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "visiter un appartement"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "看望人",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{v:rendre visite} {p:à} qqn",
+                      "note": "较正式"
+                    },
+                    {
+                      "fr": "{v:aller voir} / {v:passer voir} qqn",
+                      "note": "日常，passer voir 是顺路去看看"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "visiter 接人只在职业语境",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "意思是「出诊、巡视、拜访客户」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Le médecin visite ses malades",
+                    "Le commercial visite ses clients"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Je visite mes amis",
+                  "right": "Je vais voir mes amis",
+                  "note": "学习者这样说，法国人会听成「我去巡查我朋友」，很别扭"
+                }
+              ]
+            },
+            {
+              "title": "名词 une visite",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "却可以用在人身上："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "faire une visite à qqn",
+                    "Merci de ta visite"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:visiter} + 地方 / 机构（visiter Paris、visiter un appartement）",
             "看望人：{v:rendre visite} {p:à} qqn（正式）/ {v:aller voir}、{v:passer voir} qqn（日常）",
@@ -10443,7 +13237,80 @@
         },
         {
           "index": 5,
-          "text": "两组「长短形式」和 neuf / nouveau：① an / année、jour / journée、matin / matinée、soir / soirée：短形式（an、jour、matin、soir）是时间单位，用来计数、说年龄和频率：trois ans、deux jours、tous les jours、tous les soirs。长形式（année、journée、matinée、soirée）强调这段时间的过程和内容：toute la journée、toute l'année；前面有描述性形容词、序数词、quelques、plusieurs、combien de 时也用长形式：une belle soirée、une bonne année、en deuxième année、quelques années、plusieurs journées。chaque 后两种都常见（chaque jour、chaque année）。② {a:neuf} 是全新、出厂后没用过的，放在名词后：une voiture neuve、tout neuf；{a:nouveau} 是新换的、另一个、新出现的，放在名词前：ma nouvelle voiture（我刚换的车，可以是二手车）、un nouveau collègue。所以一辆二手车可以是 ma nouvelle voiture, mais elle n'est pas neuve。",
+          "lead": "两组「长短形式」和 neuf / nouveau",
+          "sections": [
+            {
+              "title": "长短形式",
+              "subtitle": "an / année、jour / journée、matin / matinée、soir / soirée",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "trois ans、deux jours、tous les jours、tous les soirs",
+                      "tag": "短形式",
+                      "note": "an、jour、matin、soir 是时间单位，用来计数、说年龄和频率"
+                    },
+                    {
+                      "fr": "toute la journée、toute l'année",
+                      "tag": "长形式",
+                      "note": "année、journée、matinée、soirée 强调这段时间的过程和内容"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "前面有描述性形容词、序数词、quelques、plusieurs、combien de 时也用长形式："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "une belle soirée",
+                    "une bonne année",
+                    "en deuxième année",
+                    "quelques années",
+                    "plusieurs journées"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "chaque 后两种都常见（chaque jour、chaque année）。"
+                }
+              ]
+            },
+            {
+              "title": "neuf 和 nouveau",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "une voiture {a:neuve}、tout {a:neuf}",
+                      "tag": "neuf",
+                      "note": "全新、出厂后没用过的，放在名词后"
+                    },
+                    {
+                      "fr": "ma {a:nouvelle} voiture、un {a:nouveau} collègue",
+                      "tag": "nouveau",
+                      "note": "新换的、另一个、新出现的，放在名词前；ma nouvelle voiture 是我刚换的车，可以是二手车"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "所以一辆二手车可以是："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "ma nouvelle voiture, mais elle n'est pas neuve"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "数词 / 年龄 / tous les → an、jour、matin、soir（trois {a:ans}、tous les {a:jours}）",
             "过程 / toute la / 形容词 / 序数词 / quelques → année、journée、soirée（toute la {a:journée}）",
@@ -10695,7 +13562,149 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "数字拼写的四条规则：① et un：21、31、41、51、61 和 71 用 et 连接：vingt et un、soixante et onze；81、91 不用 et：quatre-vingt-un、quatre-vingt-onze；其余用连字符（vingt-deux）。② vingt 和 cent 加不加 s：被乘、而且后面没有别的数字时加 s：quatre-vingt{a:s}、deux cent{a:s}；后面还有数字就不加：quatre-vingt-trois、deux cent dix；当序数词用（页码、年份、编号）时也不加：page quatre-vingt、l'an mille neuf cent。③ mille 作数词永远不变：deux mille euros、trois mille habitants，年份写 deux mille vingt-six。④ million、milliard、millier 是名词：复数要加 s，后面接名词时要加 {p:de}：deux million{a:s} {p:d'}habitants、un millier de personnes；但后面还跟着零头数字时，de 不再出现：deux millions deux cent mille habitants。⑤ 1990 年正字法允许所有复合数词都用连字符（vingt-et-un、deux-cent-trois），考试两种写法都接受。",
+          "lead": "数字拼写的四条规则",
+          "sections": [
+            {
+              "title": "et un",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "21、31、41、51、61 和 71 用 et 连接："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "vingt et un",
+                    "soixante et onze"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "81、91 不用 et："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "quatre-vingt-un",
+                    "quatre-vingt-onze"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "其余用连字符："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "vingt-deux"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "vingt 和 cent 加不加 s",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "被乘、而且后面没有别的数字时加 s："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "quatre-vingt{a:s}",
+                    "deux cent{a:s}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "后面还有数字就不加："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "quatre-vingt-trois",
+                    "deux cent dix"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "当序数词用（页码、年份、编号）时也不加："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "page quatre-vingt",
+                    "l'an mille neuf cent"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "mille 永远不变",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "mille 作数词永远不变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "deux mille euros",
+                    "trois mille habitants"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "年份写",
+                  "items": [
+                    "deux mille vingt-six"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "million、milliard、millier 是名词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "复数要加 s，后面接名词时要加 {p:de}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "deux million{a:s} {p:d'}habitants",
+                    "un millier {p:de} personnes"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "但后面还跟着零头数字时，de 不再出现："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "deux millions deux cent mille habitants"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "1990 年正字法",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "允许所有复合数词都用连字符，考试两种写法都接受："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "vingt-et-un",
+                    "deux-cent-trois"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "21–71：vingt {k:et} un…soixante {k:et} onze；81 / 91：quatre-vingt-un / quatre-vingt-onze（无 et）",
             "vingt / cent 被乘且在末尾 → 加 {a:s}（quatre-vingt{a:s}、deux cent{a:s}）；后接数字或作序数 → 不加",
@@ -10736,7 +13745,141 @@
         },
         {
           "index": 1,
-          "text": "日期、星期、月份、年份、世纪：① 日期：le + 数字 + 月份。只有一号用序数词：le premier mai（le 1er mai）；二号到三十一号一律用基数词：le deux mai、le trente et un décembre（不说 *le deuxième mai）。问日期：Nous sommes le combien ? / On est le 3 février。② 星期：不加冠词指最近的某一天：lundi（这个周一）、mardi prochain、jeudi dernier；加 le 表示习惯，每周都这样：le lundi = tous les lundis。③ 月份：en mai 或 au mois de mai；月初、月底说 début mai、fin mai、mi-mai。④ 年份用 {p:en}：en 2026、en l'an 2000；世纪用 {p:au}：au XXIe siècle。⑤ 星期和月份在法语里小写：lundi、mai。",
+          "lead": "日期、星期、月份、年份、世纪",
+          "sections": [
+            {
+              "title": "日期",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "le + 数字 + 月份。只有一号用序数词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "le premier mai",
+                      "alt": "le 1er mai"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "二号到三十一号一律用基数词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "le deux mai",
+                    "le trente et un décembre"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "le deuxième mai",
+                  "right": "le deux mai"
+                },
+                {
+                  "kind": "rule",
+                  "text": "问日期："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Nous sommes le combien ?",
+                    "On est le 3 février"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "星期",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "lundi、mardi prochain、jeudi dernier",
+                      "tag": "不加冠词",
+                      "note": "指最近的某一天，lundi 是这个周一"
+                    },
+                    {
+                      "fr": "le lundi = tous les lundis",
+                      "tag": "加 le",
+                      "note": "表示习惯，每周都这样"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "月份",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "en mai",
+                    "au mois de mai"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "月初、月底说："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "début mai",
+                    "fin mai",
+                    "mi-mai"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "年份和世纪",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "年份用 {p:en}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:en} 2026",
+                    "{p:en} l'an 2000"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "世纪用 {p:au}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:au} XXIe siècle"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "小写",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "星期和月份在法语里小写："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "lundi",
+                    "mai"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "le + {a:premier}（1 号）；le + 基数词（2–31 号）+ 月份",
             "lundi（这个周一）↔ {a:le} lundi（每个周一）",
@@ -10802,7 +13945,126 @@
         },
         {
           "index": 3,
-          "text": "说钟点：① 12 小时制：il est + 数字 + heure(s)：et quart（一刻）、et demie（半）、moins le quart（差一刻）、moins dix（差十分）。② demi 的配合：heure 是阴性，所以 une heure et demi{a:e}、deux heures et demie（只配阴性，不加 s）；midi、minuit 是阳性，不加 heures，所以写 midi et dem{a:i}、minuit et demi。③ 24 小时制（官方、车站、广播、日程）：直接读数字，不用 et quart、et demie：18 h 30 = dix-huit heures trente，不说 *dix-huit heures et demie；14 h 15 = quatorze heures quinze。④ 「在几点」用 {p:à}：à huit heures；准时 à l'heure、提前 en avance、迟到 en retard；vers huit heures = 八点左右。",
+          "lead": "说钟点",
+          "sections": [
+            {
+              "title": "12 小时制",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "il est + 数字 + heure(s)："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "et quart",
+                      "note": "一刻"
+                    },
+                    {
+                      "fr": "et demie",
+                      "note": "半"
+                    },
+                    {
+                      "fr": "moins le quart",
+                      "note": "差一刻"
+                    },
+                    {
+                      "fr": "moins dix",
+                      "note": "差十分"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "demi 的配合",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "heure 是阴性，demi 跟着配阴性（只配阴性，不加 s）："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "une heure et demi{a:e}",
+                    "deux heures et demi{a:e}"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "midi、minuit 是阳性，不加 heures，所以写："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "midi et dem{a:i}",
+                    "minuit et dem{a:i}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "24 小时制",
+              "subtitle": "官方、车站、广播、日程",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "直接读数字，不用 et quart、et demie："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "18 h 30",
+                      "alt": "dix-huit heures trente"
+                    },
+                    {
+                      "fr": "14 h 15",
+                      "alt": "quatorze heures quinze"
+                    }
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "dix-huit heures et demie",
+                  "right": "dix-huit heures trente"
+                }
+              ]
+            },
+            {
+              "title": "「在几点」用 à",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:à} huit heures"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "à l'heure",
+                      "note": "准时"
+                    },
+                    {
+                      "fr": "en avance",
+                      "note": "提前"
+                    },
+                    {
+                      "fr": "en retard",
+                      "note": "迟到"
+                    },
+                    {
+                      "fr": "vers huit heures",
+                      "note": "八点左右"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "Il est + 数字 + heure(s) + et quart / et dem{a:ie} / moins le quart",
             "midi / minuit + et dem{a:i}（阳性，不加 heures）",
@@ -10838,7 +14100,97 @@
         },
         {
           "index": 4,
-          "text": "表示频率：① tous les / toutes les + 复数名词（每……）：tous les jours、toutes les semaines；中间加数字表示间隔：tous les deux jours = 每隔一天（每两天一次），toutes les dix minutes = 每十分钟。② 次数：数字 + fois {p:par} + 时间单位：une fois par semaine、trois fois par jour；不说 *trois fois dans une semaine。③ chaque 后面只接单数名词：chaque jour、chaque semaine；「每两天」不能说 *chaque deux jours，要说 tous les deux jours。④ 习惯性的时段：le matin、le soir、le lundi 不加介词就表示「在上午、每周一」：Je travaille le matin。",
+          "lead": "表示频率",
+          "sections": [
+            {
+              "title": "tous les / toutes les + 复数名词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示「每……」："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "tous les jours",
+                    "toutes les semaines"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "中间加数字表示间隔："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "tous les deux jours",
+                      "zh": "每隔一天，即每两天一次"
+                    },
+                    {
+                      "fr": "toutes les dix minutes",
+                      "zh": "每十分钟"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "次数",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "数字 + fois {p:par} + 时间单位："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "une fois {p:par} semaine",
+                    "trois fois {p:par} jour"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "trois fois dans une semaine",
+                  "right": "trois fois par semaine"
+                }
+              ]
+            },
+            {
+              "title": "chaque 只接单数名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "chaque jour",
+                    "chaque semaine"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "chaque deux jours",
+                  "right": "tous les deux jours",
+                  "note": "「每两天」"
+                }
+              ]
+            },
+            {
+              "title": "习惯性的时段",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "le matin、le soir、le lundi 不加介词就表示「在上午、每周一」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je travaille le matin"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "tous les / toutes les + 复数名词（每……；tous les deux jours = 隔一天）",
             "数字 + fois {p:par} + 时间单位（deux fois {p:par} semaine）",

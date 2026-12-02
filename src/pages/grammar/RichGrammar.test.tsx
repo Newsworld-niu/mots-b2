@@ -377,7 +377,7 @@ test("the whole atlas: the Chinese slots render with layer 0 and never show a ra
   // every *wrong form and [IPA] found in these texts is drawn, one element each (structured rules are drawn by
   // RuleSections and are not among these texts)
   const found = (kind: "wrong" | "ipa") => texts.filter(hasChinese).flatMap((t) => inlineTokens(t).filter((x) => x.kind === kind)).length;
-  assert.ok(found("wrong") >= 40 && found("ipa") >= 30);
+  assert.ok(found("wrong") >= 30 && found("ipa") >= 30);
   assert.equal(container.querySelectorAll("s.gram-wrong-inline").length, found("wrong"));
   assert.equal(container.querySelectorAll(".gram-ipa").length, found("ipa"));
   // a struck-through form is never on a soft background (no verb-pill look): never inside a pill, and a pill inside
