@@ -377,7 +377,8 @@ test("the whole atlas: the Chinese slots render with layer 0 and never show a ra
   // every *wrong form and [IPA] found in these texts is drawn, one element each (structured rules are drawn by
   // RuleSections and are not among these texts)
   const found = (kind: "wrong" | "ipa") => texts.filter(hasChinese).flatMap((t) => inlineTokens(t).filter((x) => x.kind === kind)).length;
-  assert.ok(found("wrong") >= 20 && found("ipa") >= 25);
+  assert.equal(found("wrong"), 21);
+  assert.equal(found("ipa"), 29);
   assert.equal(container.querySelectorAll("s.gram-wrong-inline").length, found("wrong"));
   assert.equal(container.querySelectorAll(".gram-ipa").length, found("ipa"));
   // a struck-through form is never on a soft background (no verb-pill look): never inside a pill, and a pill inside
@@ -454,9 +455,14 @@ const STAGE2: [string, number][] = [
   ["registre-inversion", 1],
 ];
 
+/** Every structured rule of the atlas (stage 2, the four stage 3 batches and whatever comes after them). */
+const STRUCTURED: [string, number][] = data.points.flatMap((p) => p.rules.flatMap((r, n): [string, number][] => (r.sections ? [[p.id, n]] : [])));
+
 // (RuleBody, not the whole PointView: the lazy word popup of its example list cannot load its stylesheet here)
-test("stage 2: each of the twelve rules renders its sections, no raw mark, no block in a <p>", () => {
-  for (const [id, n] of STAGE2) {
+test("every structured rule (112) renders its sections, no raw mark, French in lang=fr, no block in a <p>", () => {
+  assert.equal(STRUCTURED.length, 112);
+  for (const [id, n] of STAGE2) assert.ok(STRUCTURED.some(([i, k]) => i === id && k === n), `${id} r${n}`);
+  for (const [id, n] of STRUCTURED) {
     const point = data.points.find((p) => p.id === id)!;
     const r = point.rules[n];
     assert.ok(r.sections, `${id} r${n}`);

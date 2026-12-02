@@ -831,6 +831,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
                     "J'hésite à {c:les} déranger"
                   ]
@@ -954,6 +955,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "revenir {p:du} Caire",
                     "{p:du} Havre",
@@ -966,6 +968,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "un tableau {p:du} Titien",
                     "{p:du} Caravage"
@@ -977,6 +980,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "un roman de Le Clézio",
                     "les jardins de Le Nôtre"
@@ -988,6 +992,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "les fables de La Fontaine"
                   ]
@@ -2374,13 +2379,13 @@
                   "kind": "correction",
                   "wrong": "nous partissons",
                   "right": "nous partons",
-                  "note": "不存在"
+                  "note": "直陈式现在时复数词干不加 -iss-"
                 },
                 {
                   "kind": "correction",
                   "wrong": "ils dormissent",
                   "right": "ils dorment",
-                  "note": "不存在"
+                  "note": "直陈式现在时复数词干不加 -iss-"
                 }
               ]
             }
@@ -3088,8 +3093,8 @@
                   "kind": "examples",
                   "layout": "lines",
                   "items": [
-                    "Ce n'est pas {p:un} problème",
-                    "Je n'aime pas {p:le} café"
+                    "Ce n'est pas {a:un} problème",
+                    "Je n'aime pas {a:le} café"
                   ]
                 }
               ]
@@ -3396,8 +3401,8 @@
               ]
             },
             {
-              "title": "personne、aucun、nulle part",
-              "subtitle": "在过去分词后",
+              "title": "personne、aucun 等",
+              "subtitle": "nulle part 同理，都在过去分词后",
               "blocks": [
                 {
                   "kind": "rule",
@@ -3852,6 +3857,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "en Iran → {p:d'}Iran",
                     "en Irak → {p:d'}Irak",
@@ -3872,6 +3878,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "au Mexique → {p:du} Mexique",
                     "au Cambodge → {p:du} Cambodge"
@@ -4354,7 +4361,7 @@
                   "kind": "examples",
                   "layout": "lines",
                   "items": [
-                    "Je ne bois pas {p:le} café que tu as préparé"
+                    "Je ne bois pas {a:le} café que tu as préparé"
                   ]
                 }
               ]
@@ -5127,12 +5134,12 @@
                   "kind": "contrast",
                   "items": [
                     {
-                      "fr": "le {a:nôtre}、le {a:vôtre}",
+                      "fr": "le {a:nôtre} / le {a:vôtre}",
                       "tag": "主有代词",
                       "note": "带长音符，读闭口 [o]"
                     },
                     {
-                      "fr": "notre、votre",
+                      "fr": "notre / votre",
                       "tag": "主有形容词",
                       "note": "不带长音符，读开口 [ɔ]"
                     }
@@ -5288,6 +5295,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "ce livre{a:-ci} / ce livre{a:-là}"
                   ]
@@ -5298,6 +5306,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "ce jour{a:-là}",
                     "cette année{a:-là}"
@@ -6921,6 +6930,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "un journal → des journ{a:aux}",
                     "un animal → des anim{a:aux}",
@@ -6930,6 +6940,7 @@
                 {
                   "kind": "examples",
                   "label": "-al 加 -s 的高频例外名词",
+                  "layout": "chips",
                   "items": [
                     "bals",
                     "festivals",
@@ -6941,8 +6952,8 @@
                 },
                 {
                   "kind": "examples",
-                  "layout": "chips",
                   "label": "-al 加 -s 的例外形容词",
+                  "layout": "chips",
                   "items": [
                     "banals",
                     "fatals",
@@ -6964,6 +6975,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "des détails",
                     "des éventails",
@@ -6973,6 +6985,7 @@
                 {
                   "kind": "examples",
                   "label": "-ail 变 -aux 的必记例外",
+                  "layout": "chips",
                   "items": [
                     "travail → trav{a:aux}",
                     "vitrail → vitr{a:aux}",
@@ -7076,6 +7089,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "un œil → des yeux"
                   ]
@@ -7099,6 +7113,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "monsieur → messieurs",
                     "madame → mesdames",
@@ -8681,7 +8696,8 @@
                 {
                   "kind": "examples",
                   "items": [
-                    "j'essaierai / j'essayerai"
+                    "j'essaierai",
+                    "j'essayerai"
                   ]
                 },
                 {
@@ -8722,12 +8738,12 @@
                   "kind": "contrast",
                   "items": [
                     {
-                      "fr": "Je vais partir、Attention, tu vas tomber !",
+                      "fr": "Je vais partir / Attention, tu vas tomber !",
                       "tag": "aller + 不定式",
                       "note": "最近将来时，口语首选，说眼前、已经定下或马上要发生的事"
                     },
                     {
-                      "fr": "Je t'appellerai demain、En 2050, la population vieillira",
+                      "fr": "Je t'appellerai demain / En 2050, la population vieillira",
                       "tag": "简单将来时",
                       "note": "更正式，用于书面语、承诺、较远的预测和一连串的计划"
                     }
@@ -9595,7 +9611,7 @@
               "blocks": [
                 {
                   "kind": "rule",
-                  "text": "只有肯定命令式代词放在动词后；否定命令式回到动词前："
+                  "text": "只有肯定命令式代词放在动词后；否定命令式回到动词前。"
                 },
                 {
                   "kind": "contrast",
@@ -9923,6 +9939,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
                     "J'y vais",
                     "J'y suis allé",
@@ -10961,6 +10978,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "la plus grande ville"
                   ]
@@ -10971,7 +10989,7 @@
                 },
                 {
                   "kind": "examples",
-                  "layout": "lines",
+                  "layout": "chips",
                   "items": [
                     "le restaurant le plus cher",
                     "la ville la plus peuplée du monde"
@@ -10988,6 +11006,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "mon plus beau souvenir",
                     "ma meilleure amie"
@@ -11004,6 +11023,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "mon souvenir le plus précieux"
                   ]
@@ -11637,7 +11657,7 @@
                     "mes mains",
                     "sa jambe"
                   ],
-                  "right": "les mains、la jambe",
+                  "right": "les mains / la jambe",
                   "note": "不用主有形容词"
                 }
               ]
@@ -12261,6 +12281,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
                     "Ne le lui donne pas",
                     "Ne m'en donne pas"
@@ -12273,6 +12294,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
                     "Ne te lève pas",
                     "Ne vous inquiétez pas",
@@ -12286,6 +12308,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
                     "Ne parle pas",
                     "N'y va pas"
@@ -12539,13 +12562,25 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "avoir vingt ans",
-                    "avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）"
+                    "avoir faim",
+                    "avoir soif",
+                    "avoir chaud",
+                    "avoir froid",
+                    "avoir peur",
+                    "avoir sommeil",
+                    "avoir honte",
+                    {
+                      "fr": "avoir mal",
+                      "note": "如 avoir mal à la tête"
+                    }
                   ]
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "avoir raison / tort",
@@ -12606,6 +12641,10 @@
               "title": "être 的陷阱",
               "blocks": [
                 {
+                  "kind": "rule",
+                  "text": "说「我觉得热 / 冷」用 avoir chaud / froid；être 用在人身上，意思完全不同。"
+                },
+                {
                   "kind": "contrast",
                   "items": [
                     {
@@ -12615,11 +12654,18 @@
                     {
                       "fr": "Je suis froid",
                       "note": "我性格冷漠"
-                    },
-                    {
-                      "fr": "Le café est chaud",
-                      "note": "物体本身的冷热才用 être"
                     }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "物体本身的冷热才用 être："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Le café est chaud"
                   ]
                 }
               ]
@@ -12703,6 +12749,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "savoir nager",
                     "savoir conduire"
@@ -12714,6 +12761,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "savoir que / si / où / pourquoi / comment"
                   ]
@@ -12724,6 +12772,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "savoir sa leçon",
                     "savoir la vérité",
@@ -13247,12 +13296,12 @@
                   "kind": "contrast",
                   "items": [
                     {
-                      "fr": "trois ans、deux jours、tous les jours、tous les soirs",
+                      "fr": "trois ans / deux jours / tous les jours / tous les soirs",
                       "tag": "短形式",
                       "note": "an、jour、matin、soir 是时间单位，用来计数、说年龄和频率"
                     },
                     {
-                      "fr": "toute la journée、toute l'année",
+                      "fr": "toute la journée / toute l'année",
                       "tag": "长形式",
                       "note": "année、journée、matinée、soirée 强调这段时间的过程和内容"
                     }
@@ -13286,12 +13335,12 @@
                   "kind": "contrast",
                   "items": [
                     {
-                      "fr": "une voiture {a:neuve}、tout {a:neuf}",
+                      "fr": "une voiture {a:neuve} / tout {a:neuf}",
                       "tag": "neuf",
                       "note": "全新、出厂后没用过的，放在名词后"
                     },
                     {
-                      "fr": "ma {a:nouvelle} voiture、un {a:nouveau} collègue",
+                      "fr": "ma {a:nouvelle} voiture / un {a:nouveau} collègue",
                       "tag": "nouveau",
                       "note": "新换的、另一个、新出现的，放在名词前；ma nouvelle voiture 是我刚换的车，可以是二手车"
                     }
@@ -13663,7 +13712,8 @@
               ]
             },
             {
-              "title": "million、milliard、millier 是名词",
+              "title": "million、milliard、millier",
+              "subtitle": "是名词",
               "blocks": [
                 {
                   "kind": "rule",
@@ -13702,7 +13752,8 @@
                     "deux-cent-trois"
                   ]
                 }
-              ]
+              ],
+              "numbered": false
             }
           ],
           "formula": [
@@ -13800,7 +13851,7 @@
                   "kind": "contrast",
                   "items": [
                     {
-                      "fr": "lundi、mardi prochain、jeudi dernier",
+                      "fr": "lundi / mardi prochain / jeudi dernier",
                       "tag": "不加冠词",
                       "note": "指最近的某一天，lundi 是这个周一"
                     },
@@ -14103,7 +14154,8 @@
           "lead": "表示频率",
           "sections": [
             {
-              "title": "tous les / toutes les + 复数名词",
+              "title": "tous les + 复数名词",
+              "subtitle": "阴性名词用 toutes les",
               "blocks": [
                 {
                   "kind": "rule",
@@ -14111,6 +14163,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "tous les jours",
                     "toutes les semaines"
@@ -14122,14 +14175,15 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "tous les deux jours",
-                      "zh": "每隔一天，即每两天一次"
+                      "note": "每隔一天，即每两天一次"
                     },
                     {
                       "fr": "toutes les dix minutes",
-                      "zh": "每十分钟"
+                      "note": "每十分钟"
                     }
                   ]
                 }
@@ -14152,7 +14206,8 @@
                 {
                   "kind": "correction",
                   "wrong": "trois fois dans une semaine",
-                  "right": "trois fois par semaine"
+                  "right": "trois fois par semaine",
+                  "note": "表示每周固定频率用 par；dans une semaine 可表示某特定一周内的次数"
                 }
               ]
             },

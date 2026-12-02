@@ -166,6 +166,7 @@
                 },
                 {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
                     "se laisser convaincre",
                     "se laisser aller",
@@ -745,27 +746,27 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:à condition que}",
-                      "zh": "只要、条件是"
+                      "note": "只要、条件是"
                     },
                     {
                       "fr": "{k:pourvu que}",
-                      "zh": "只要"
+                      "note": "只要"
                     },
                     {
                       "fr": "{k:à moins que}",
-                      "zh": "除非",
-                      "note": "可加不表示否定的赘词 ne"
+                      "note": "除非；可加不表示否定的赘词 ne"
                     },
                     {
                       "fr": "{k:en admettant que} / {k:à supposer que}",
-                      "zh": "假定"
+                      "note": "假定"
                     },
                     {
                       "fr": "{k:pour peu que}",
-                      "zh": "只要稍微"
+                      "note": "只要稍微"
                     }
                   ]
                 }
@@ -777,19 +778,19 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:au cas où}",
-                      "zh": "万一"
+                      "note": "万一"
                     },
                     {
                       "fr": "{k:dans l'hypothèse où}",
-                      "zh": "假如"
+                      "note": "假如"
                     },
                     {
                       "fr": "{k:quand bien même}",
-                      "zh": "即使",
-                      "note": "书面；口语用 même si + 直陈式"
+                      "note": "即使；书面；口语用 même si + 直陈式"
                     }
                   ]
                 }
@@ -800,10 +801,15 @@
               "numbered": false,
               "blocks": [
                 {
+                  "kind": "rule",
+                  "text": "从句主语和主句相同时，改用介词 + 不定式："
+                },
+                {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
-                    "{k:à condition que} → {k:à condition de} + 不定式",
-                    "{k:à moins que} → {k:à moins de} + 不定式"
+                    "{k:à condition que} → {k:à condition de}",
+                    "{k:à moins que} → {k:à moins de}"
                   ]
                 }
               ]
@@ -854,18 +860,20 @@
               ]
             },
             {
-              "title": "{p:en cas de} / {p:à défaut de} + 名词",
+              "title": "{p:en cas de} / {p:à défaut de}",
+              "subtitle": "+ 名词",
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{p:en cas de}",
-                      "zh": "遇到……时"
+                      "note": "遇到……时"
                     },
                     {
                       "fr": "{p:à défaut de}",
-                      "zh": "没有……的话"
+                      "note": "没有……的话"
                     }
                   ]
                 },
@@ -1200,26 +1208,27 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:Peut-être}",
-                      "zh": "也许"
+                      "note": "也许"
                     },
                     {
                       "fr": "{k:Sans doute}",
-                      "zh": "大概"
+                      "note": "大概"
                     },
                     {
                       "fr": "{k:À peine}",
-                      "zh": "刚刚"
+                      "note": "刚刚"
                     },
                     {
                       "fr": "{k:Aussi}",
-                      "zh": "因此，≠ 也"
+                      "note": "因此，≠ 也"
                     },
                     {
                       "fr": "{k:Encore}",
-                      "zh": "不过，前提是"
+                      "note": "不过，前提是"
                     }
                   ]
                 },
@@ -1234,18 +1243,19 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:Ainsi}",
-                      "zh": "这样"
+                      "note": "这样"
                     },
                     {
                       "fr": "{k:Du moins}",
-                      "zh": "至少"
+                      "note": "至少"
                     },
                     {
                       "fr": "{k:Tout au plus}",
-                      "zh": "至多"
+                      "note": "至多"
                     }
                   ]
                 },
@@ -1446,18 +1456,19 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "familier",
-                      "zh": "熟人口语"
+                      "note": "熟人口语"
                     },
                     {
                       "fr": "courant",
-                      "zh": "标准"
+                      "note": "标准"
                     },
                     {
                       "fr": "soutenu",
-                      "zh": "正式书面"
+                      "note": "正式书面"
                     }
                   ]
                 },
@@ -1473,6 +1484,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "{c:ça} → {c:cela}",
                     "c'est pas → ce {k:n'}est pas",
@@ -1540,6 +1552,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "du coup → par conséquent",
                     "mais bon → néanmoins",

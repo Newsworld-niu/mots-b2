@@ -24,6 +24,10 @@ test("projectBlock: each block kind as one readable piece of text", () => {
   assert.equal(projectBlock({ kind: "examples", items: ["Et {k:si} on {v:allait} au cinéma ?"] }), "Et {k:si} on {v:allait} au cinéma ?");
   assert.equal(projectBlock({ kind: "examples", items: ["Je vais {c:lui} parler", "Tu peux {c:les} aider ?"] }), "Je vais {c:lui} parler、Tu peux {c:les} aider ?");
   assert.equal(projectBlock({ kind: "examples", label: "例", items: ["Je {v:voulais} vous demander…"] }), "例：Je {v:voulais} vous demander…");
+  // after a specimen ending with its own « ! » or « ? », a space and no « 、 »
+  assert.equal(projectBlock({ kind: "examples", items: ["Sois sage !", "Soyez prudents !"] }), "Sois sage ! Soyez prudents !");
+  assert.equal(projectBlock({ kind: "examples", items: ["Tu viens ?", "{v:Viens} !", "Allons-y"] }), "Tu viens ? {v:Viens} ! Allons-y。");
+  assert.equal(projectBlock({ kind: "examples", items: [{ fr: "Sois sage !", note: "对一人" }, "Soyez sages"] }), "Sois sage !（对一人）、Soyez sages。");
   assert.equal(projectBlock({ kind: "examples", items: [{ fr: "J'ai trop mangé", note: "→ 现在肚子疼" }] }), "J'ai trop mangé（→ 现在肚子疼）。");
   assert.equal(projectBlock({ kind: "correction", wrong: "cours-je", right: "Est-ce que je cours ?" }), "*cours-je → Est-ce que je cours ?");
   assert.equal(
@@ -866,7 +870,13 @@ test("stage 3 B2: passif-autres r3 keeps its four *wrong forms as corrections; u
   const data: GrammarData = read("public/atlas/grammar.json");
   const blocks = (id: string, n: number) => data.points.find((p) => p.id === id)!.rules[n].sections!.flatMap((s) => s.blocks);
   const corrections = blocks("passif-autres", 3).filter((b) => b.kind === "correction");
-  assert.equal(corrections.length, 3);
+  // « *Je suis dit » and « *Je suis permis » each get their own full right sentence
+  assert.equal(corrections.length, 4);
+  assert.deepEqual(
+    corrections.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])).sort(),
+    ["J'ai été offert un livre", "Je suis dit", "Je suis permis", "Vous êtes demandé de…"],
+  );
+  for (const b of corrections) if (b.kind === "correction") assert.doesNotMatch(b.right, / \/ /, b.right);
   // both sides right: moods, spellings, word orders, verb + preposition meanings
   for (const [id, n, k] of [
     ["subj-indicatif", 3, 5],
@@ -878,4 +888,65 @@ test("stage 3 B2: passif-autres r3 keeps its four *wrong forms as corrections; u
     ["accord-pp", 2, 1],
   ] as const)
     assert.equal(blocks(id, n).filter((b) => b.kind === "contrast").length, k, `${id} r${n}`);
+});
+
+/* ---------- every structured rule: one set of hygiene checks ---------- */
+
+/** Every structured rule of the atlas with its key. */
+function structuredRules(data: GrammarData) {
+  return data.points.flatMap((p) => p.rules.flatMap((r, n) => (r.sections ? [{ key: `${p.id} r${n}`, rule: r }] : [])));
+}
+
+/** The French fields of a structured rule (set in French by the page): example fr / alt, correction wrong / right, contrast fr. */
+function frenchFields(sections: readonly GrammarRuleSection[]): string[] {
+  return sections.flatMap((s) =>
+    s.blocks.flatMap((b) => {
+      switch (b.kind) {
+        case "examples":
+          return b.items.flatMap((x) => (typeof x === "string" ? [x] : [x.fr, ...(x.alt !== undefined ? [x.alt] : [])]));
+        case "correction":
+          return [...(Array.isArray(b.wrong) ? b.wrong : [b.wrong]), b.right];
+        case "contrast":
+          return b.items.map((x) => x.fr);
+        default:
+          return [];
+      }
+    }),
+  );
+}
+
+test("all 112 structured rules: titles, labels, notes and contrasts follow the same layout rules", () => {
+  const rules = structuredRules(read("public/atlas/grammar.json"));
+  assert.equal(rules.length, 112);
+  for (const { key, rule } of rules) {
+    assert.doesNotMatch(stripGrammarMarks(rule.text), /[?!？！]\s*。/, key);
+    // the bold sub-head of the text layout (splitLeadLabel(step, 24)) holds the whole title
+    for (const s of rule.sections!) {
+      if (s.title) {
+        assert.doesNotMatch(stripGrammarMarks(s.title), /[：:]/, `${key}: ${s.title}`);
+        assert.ok(stripGrammarMarks(s.title).length <= 24, `${key}: title « ${s.title} » longer than 24`);
+      }
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(stripGrammarMarks(b.label), /[：:]/, `${key}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(stripGrammarMarks(b.text), /[：:]$/, `${key}: a note never opens onto what follows it`);
+        if (b.kind === "contrast") assert.ok(b.items.every((x) => x.tag !== undefined) || b.items.every((x) => x.tag === undefined), key);
+      }
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(stripGrammarMarks(prev.text), /[：:]$/, `${key}: the rule before a contrast ends with « 。 »`);
+      });
+    }
+    // a projected list of examples never glues « 、 » to a French « ! » or « ? »
+    assert.doesNotMatch(stripGrammarMarks(rule.text), /[!?]、/u, key);
+  }
+});
+
+test("all 112 structured rules: French fields hold no Chinese, no full-width brackets, no « 、 »", () => {
+  for (const { key, rule } of structuredRules(read("public/atlas/grammar.json")))
+    for (const fr of frenchFields(rule.sections!)) assert.doesNotMatch(stripGrammarMarks(fr), /[\p{Script=Han}（）、]/u, `${key}: « ${fr} »`);
+});
+
+test("all 112 structured rules: a definite or indefinite article is marked {a:…}, never as a preposition {p:…}", () => {
+  for (const { key, rule } of structuredRules(read("public/atlas/grammar.json")))
+    for (const t of sectionTexts(rule.lead, rule.sections!)) assert.doesNotMatch(t, /\{p:(?:le|la|les|l'|un|une)\}/iu, `${key}: « ${t} »`);
 });

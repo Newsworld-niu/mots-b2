@@ -53,13 +53,20 @@ function specimenText(x: string | GrammarSpecimen): string {
   return s;
 }
 
+/**
+ * French specimens one after the other: « 、 » between them, but a space after one that ends with its own « ! » or
+ * « ? » (« Sois sage ! Soyez prudents ! », never « Sois sage !、Soyez… »).
+ */
+const joinSpecimens = (xs: readonly string[]) =>
+  xs.reduce((out, t, i) => (i === 0 ? t : /[!?]$/u.test(stripGrammarMarks(out).trim()) ? `${out} ${t}` : `${out}、${t}`), "");
+
 /** One block as text, always ending with an end or lead-in mark. */
 export function projectBlock(b: GrammarRuleBlock): string {
   switch (b.kind) {
     case "rule":
       return sentence(b.text);
     case "examples":
-      return `${b.label ? leadIn(b.label) : ""}${specimenSentence(b.items.map(specimenText).join("、"))}`;
+      return `${b.label ? leadIn(b.label) : ""}${specimenSentence(joinSpecimens(b.items.map(specimenText)))}`;
     case "correction": {
       const wrong = (Array.isArray(b.wrong) ? b.wrong : [b.wrong]).map((w) => `*${w}`).join("、");
       return `${wrong} → ${b.note ? `${b.right}（${b.note}）。` : specimenSentence(b.right)}`;

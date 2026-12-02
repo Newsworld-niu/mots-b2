@@ -312,8 +312,8 @@
                   "kind": "examples",
                   "layout": "lines",
                   "items": [
-                    "être → que je {v:sois}、qu'il {v:soit}、que nous {v:soyons}",
-                    "avoir → que j'{v:aie}、qu'il {v:ait}、que nous {v:ayons}"
+                    "être → que je {v:sois}, qu'il {v:soit}, que nous {v:soyons}",
+                    "avoir → que j'{v:aie}, qu'il {v:ait}, que nous {v:ayons}"
                   ]
                 },
                 {
@@ -400,6 +400,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "être content / triste / surpris que",
                     "avoir peur que",
@@ -1283,7 +1284,7 @@
               "blocks": [
                 {
                   "kind": "rule",
-                  "text": "me、te 在末尾变成 moi、toi，但在 en 前缩成 {c:m'}、{c:t'}："
+                  "text": "me、te 在末尾变成 moi、toi，但在 en 前缩成 {c:m'}、{c:t'}。"
                 },
                 {
                   "kind": "contrast",
@@ -1529,7 +1530,8 @@
                 {
                   "kind": "correction",
                   "wrong": "entouré des arbres",
-                  "right": "entouré {p:d'}arbres"
+                  "right": "entouré {p:d'}arbres",
+                  "note": "此处泛指树木不加冠词；若特指已确定的那些树（de + les）可用 des"
                 }
               ]
             },

@@ -1003,7 +1003,8 @@
               ]
             },
             {
-              "title": "comprendre / admettre que",
+              "title": "comprendre / admettre",
+              "subtitle": "后接 que 从句",
               "blocks": [
                 {
                   "kind": "contrast",
@@ -2229,18 +2230,19 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:bien que}",
-                      "zh": "尽管"
+                      "note": "尽管"
                     },
                     {
                       "fr": "{k:quoique}",
-                      "zh": "连写 = 尽管"
+                      "note": "连写 = 尽管"
                     },
                     {
                       "fr": "{k:quoi que}",
-                      "zh": "分写 = 无论什么"
+                      "note": "分写 = 无论什么"
                     }
                   ]
                 }
@@ -2251,16 +2253,18 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:même si}",
-                      "zh": "即使"
+                      "note": "即使"
                     }
                   ]
                 },
                 {
                   "kind": "examples",
                   "label": "表示对比",
+                  "layout": "chips",
                   "items": [
                     "{k:alors que}",
                     "{k:tandis que}"
@@ -2285,6 +2289,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "{k:pourtant}",
                     "{k:cependant}",
@@ -2295,14 +2300,15 @@
                 {
                   "kind": "examples",
                   "label": "表示对比",
+                  "layout": "chips",
                   "items": [
                     {
                       "fr": "{k:en revanche}",
-                      "zh": "正式"
+                      "note": "正式"
                     },
                     {
                       "fr": "{k:par contre}",
-                      "zh": "口语"
+                      "note": "口语"
                     }
                   ]
                 }
@@ -2321,10 +2327,27 @@
               "title": "「无论……」",
               "blocks": [
                 {
+                  "kind": "rule",
+                  "text": "{k:quel(le)(s) que} soi(en)t + 名词（quel 与名词性数配合）："
+                },
+                {
                   "kind": "examples",
+                  "layout": "lines",
                   "items": [
-                    "{k:quel(le)(s) que} soi(en)t + 名词",
-                    "{k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式"
+                    "{k:Quelles que} {v:soient} vos raisons",
+                    "{k:Quel que} {v:soit} le prix"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "{k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Si} riche {k:qu'}il {v:soit}",
+                    "{k:Aussi} étrange {k:que} cela {v:paraisse}"
                   ]
                 }
               ]
@@ -2523,6 +2546,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "convainquant / convaincant",
                     "provoquant / provocant",
@@ -2981,6 +3005,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "arriver → l'arrivée",
                     "partir → le départ",
@@ -3000,6 +3025,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "entrer → l'entrée",
                     "sortir → la sortie",
@@ -3014,6 +3040,7 @@
               "blocks": [
                 {
                   "kind": "examples",
+                  "layout": "chips",
                   "items": [
                     "mourir → la mort",
                     "revenir → le retour",
@@ -5054,11 +5081,13 @@
                 },
                 {
                   "kind": "correction",
-                  "wrong": [
-                    "Je suis dit",
-                    "Je suis permis"
-                  ],
-                  "right": "{c:On} m'a dit / {c:On} m'a permis"
+                  "wrong": "Je suis dit",
+                  "right": "{c:On} m'a dit que la réunion était annulée"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Je suis permis",
+                  "right": "{c:On} m'a permis de partir"
                 }
               ]
             },
@@ -5108,7 +5137,7 @@
               "blocks": [
                 {
                   "kind": "rule",
-                  "text": "se 是间接宾语，vu 不配合："
+                  "text": "在本类句型中，若 {c:se} 对应间接宾语（如 refuser le prêt à qqn），过去分词 {v:vu} 不配合："
                 },
                 {
                   "kind": "examples",
@@ -5116,6 +5145,11 @@
                   "items": [
                     "Elle s'est {v:vu} refuser le prêt"
                   ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "不是通则：若 se 是 voir 的直接宾语、又是不定式的施动者（她看见自己摔倒），过去分词照常配合，如 Elle s'est vue tomber。"
                 }
               ]
             }
@@ -5331,7 +5365,7 @@
                     "de + le → {p:du}",
                     "de + les → {p:des}",
                     {
-                      "fr": "un / une",
+                      "fr": "{a:un} / {a:une}",
                       "note": "保留"
                     }
                   ]
