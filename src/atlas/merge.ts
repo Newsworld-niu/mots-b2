@@ -155,7 +155,8 @@ export function withUserData(base: Atlas, custom: Record<string, CustomWord> | u
 /** The entry with sense `n` moved first: a deck that studies avocat as 牛油果 shows and asks that sense. */
 export function focusSense(e: Entry, n: number | undefined): Entry {
   if (!n || n <= 0 || n >= e.senses.length) return e;
-  return { ...e, senses: [e.senses[n], ...e.senses.slice(0, n), ...e.senses.slice(n + 1)] };
+  // the senses in their own order stay in `orig`: the edit form changes them by their place in the atlas
+  return { ...e, orig: e.orig ?? { senses: e.senses.map((s) => s.zh), ex: e.ex }, senses: [e.senses[n], ...e.senses.slice(0, n), ...e.senses.slice(n + 1)] };
 }
 
 /** The word's index row with the studied sense as its gloss (the answer option of a meaning question). */

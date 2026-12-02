@@ -1,10 +1,11 @@
 import { Check, ChevronDown, Plus, RefreshCw, Sparkles } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cacheGet, cachePut } from "../ai/cache";
 import { getAiConfig, ready, useAiConfig } from "../ai/config";
 import { explainWord, type WordExplanation } from "../ai/tasks";
 import { useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
+import { keepInView, settleKeepInView } from "../lib/keep-in-view";
 import { href, openWord } from "../lib/router";
 import { addToCard, findSame, headOf, ownParts, removeFromCard, type CardItem } from "../store/decks";
 import { useStore } from "../store/store";
@@ -37,12 +38,15 @@ interface Saved {
 const PROVIDER: Record<string, string> = { openai: "OpenAI", deepseek: "DeepSeek", anthropic: "Anthropic", gemini: "Google Gemini", openrouter: "OpenRouter" };
 const key = (e: Entry) => `explain:${e.id}:${e.w}`;
 
+// kept here too: what was clicked in the explanation stays where it was (see lib/keep-in-view)
+export { keepInView };
+
 /** 加到卡片 for one item of the explanation: add it, take it off again, or say the card already has it. */
 function Pick({ state, what = "加到卡片", onClick }: { state: "mine" | "card" | "none"; what?: string; onClick: () => void }) {
   return (
     <button
       className={`chip-btn ai-add ${state === "none" ? "" : "is-on"}`}
-      onClick={onClick}
+      onClick={(e) => keepInView(e.currentTarget, onClick)}
       disabled={state === "card"}
       aria-pressed={state === "mine"}
       title={state === "mine" ? "已经加到卡片上；点一下移除" : state === "card" ? "卡片上本来就有" : "加到这个词的卡片上"}
@@ -90,6 +94,10 @@ export function AiExplain({ entry }: { entry: Entry }) {
   const mine = ownParts({ custom, edits }, entry.id);
   // the saved explanation belongs to this word and spelling: reload it when they change
   const savedKey = key(entry);
+  // the card changed (an item was added or taken off): a button clicked while the card was loading again stays in place
+  useLayoutEffect(() => {
+    settleKeepInView();
+  }, [entry]);
 
   useEffect(() => {
     let live = true;

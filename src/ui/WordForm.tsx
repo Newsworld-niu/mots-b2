@@ -7,9 +7,11 @@ import { ready, useAiConfig } from "../ai/config";
 import { anotherExample, fillCard, suggestFamily, pictureFor, suggestExtras, type Extras } from "../ai/tasks";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
+import type { Entry } from "../atlas/types";
 import { openWord } from "../lib/router";
-import { addToDeck, cleanCollocations, createCustomWord, deleteCustomWord, findSame, setWordEdit, updateCustomWord } from "../store/decks";
-import { MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, useStore, type OwnSense, type UserExample } from "../store/store";
+import { addToDeck, cleanCollocations, createCustomWord, deleteCustomWord, findSame, headOf, ownParts, setWordEdit, updateCustomWord, type OwnParts } from "../store/decks";
+import { keepInView } from "../lib/keep-in-view";
+import { MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, store, useStore, type OwnSense, type UserExample } from "../store/store";
 import { joinGlosses, lookupDict, type DictHit } from "../lib/dict";
 import type { Seed } from "../lib/lookup";
 import { fileToImage, setImage, useImages } from "../store/images";
@@ -48,7 +50,14 @@ type Props =
       onDone: (id: string | null) => void;
     }
   | { mode: "custom"; id: string; onDone: (id: string | null) => void }
-  | { mode: "atlas"; id: string; original: { zh: string }; onDone: (id: string | null) => void };
+  | {
+      mode: "atlas";
+      id: string;
+      original: { zh: string };
+      /** The card as shown (EntryView): used when the atlas has no cached copy of the entry at hand. */
+      entry?: Entry;
+      onDone: (id: string | null) => void;
+    };
 
 /**
  * The card's examples. With the 生成卡片 service set up, each row has an AI button: it writes a sentence into an empty
@@ -150,8 +159,10 @@ export function WordForm(props: Props) {
   const [w, setW] = useState(props.mode === "create" ? props.initial ?? seed?.w ?? "" : custom?.w ?? "");
   const [pos, setPos] = useState(custom?.pos ?? (seed ? (POS_CHOICES.some(([k]) => k === seed.pos) ? seed.pos : "") : "n.m."));
   const [zh, setZh] = useState(props.mode === "atlas" ? edit?.zh ?? "" : custom?.zh ?? seed?.zh ?? "");
-  // an atlas word: the atlas's own glosses and examples (kept in `orig` once the word has been changed)
-  const shown = props.mode === "atlas" ? atlas.peek(props.id) : undefined;
+  // an atlas word: the atlas's own glosses and examples (kept in `orig` once the word has been changed).
+  // The cached entry first (the card passed in may show the studied sense first); the card itself when the
+  // entry's chunk is not cached at the moment.
+  const shown = props.mode === "atlas" ? atlas.peek(props.id) ?? props.entry : undefined;
   const origSenses = shown?.orig?.senses ?? shown?.senses.map((s) => s.zh) ?? [];
   const origEx = shown?.orig?.ex ?? shown?.ex ?? [];
   const [glosses, setGlosses] = useState<string[]>(() => (props.mode === "atlas" ? edit?.zhMore ?? [] : []));
@@ -168,16 +179,24 @@ export function WordForm(props: Props) {
   const progress = useStore(s=>s.progress);
   const baseFamilies = useFamilies();
   const famTouchedRef = useRef(false);
-  const [fam, setFamRaw] = useState<string[]>(() => (props.mode === "atlas" ? edit?.fam ?? familiesFor(atlas,progress,baseFamilies).find(f=>f.id===props.id)?.examples : custom?.fam ?? seed?.fam) ?? []);
+  // an atlas word: the learner's family words, else the card's own (built in), else its proposed family group
+  const [fam, setFamRaw] = useState<string[]>(
+    () =>
+      (props.mode === "atlas"
+        ? edit?.fam ?? (shown?.fam?.length ? shown.fam : familiesFor(atlas, progress, baseFamilies).find((f) => f.id === props.id)?.examples)
+        : custom?.fam ?? seed?.fam) ?? [],
+  );
   const setFam = (next: string[] | ((prev: string[]) => string[])) => {
     famTouchedRef.current = true;
     setFamRaw(next);
   };
   const atlasId = props.mode === "atlas" ? props.id : "";
+  // a card with family words of its own keeps them: the proposed group only fills a card without any
+  const shownHasFam = !!shown?.fam?.length;
   useEffect(() => {
-    if (!atlasId || edit?.fam || famTouchedRef.current || !baseFamilies.length) return;
+    if (!atlasId || edit?.fam || shownHasFam || famTouchedRef.current || !baseFamilies.length) return;
     setFamRaw(familiesFor(atlas, progress, baseFamilies).find((f) => f.id === atlasId)?.examples ?? []);
-  }, [atlasId, edit?.fam, baseFamilies, atlas, progress]);
+  }, [atlasId, edit?.fam, shownHasFam, baseFamilies, atlas, progress]);
   const familyRows = fam.map((value) => {
     const pair = familyPair(value);
     const match = [...atlas.byId.values()].find((r) => familyHead(r.word) === familyHead(pair.fr));
@@ -279,25 +298,89 @@ export function WordForm(props: Props) {
     }
   };
   const addGloss = (g: string) => setZh((z) => (z.split("；").includes(g) ? z : z.trim() ? `${z}；${g}` : g));
-  // 不要图片 also drops a picture the word had, so a later change of mind starts clean
-  const savePicture = (id: string) => (noImg ? stored && void setImage(id, null) : image !== undefined && void setImage(id, image));
+  // 不要图片 also drops a picture the word had (even one still being written), so a later change of mind starts
+  // clean. A picture written once is not written again by the next 保存并继续改.
+  const savePicture = (id: string) => {
+    if (noImg) {
+      void setImage(id, null);
+      setImageState(undefined);
+      return;
+    }
+    if (image === undefined) return;
+    const written = image;
+    void setImage(id, written).then(() => setImageState((x) => (x === written ? undefined : x)));
+  };
 
   // the same word already in the atlas or among the learner's words: link it instead of making a second copy
   const same = useMemo(() => (props.mode === "create" && w.trim() ? findSame(atlas, w) : []), [atlas, w, props.mode]);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // what the card's own parts were when the form last read or saved them: what changes besides (加到卡片 in the AI
+  // explanation below while the form stays open after 保存并继续改) is taken into the form, and kept by the next save
+  const ownNow = (): OwnParts => (props.mode === "create" ? {} : ownParts(store.get().progress, props.id));
+  const [ownAtStart] = useState(ownNow);
+  const seenOwn = useRef<OwnParts>(ownAtStart);
+  useEffect(() => {
+    if (props.mode === "create") return;
+    const before = seenOwn.current;
+    const now = ownParts(store.get().progress, props.id);
+    seenOwn.current = now;
+    if (JSON.stringify(before) === JSON.stringify(now)) return;
+    const ex = listDelta(before.ex, now.ex, (x) => x.fr);
+    if (ex.changed)
+      setEx((cur) => {
+        const next = syncList(cur, ex, (x) => x.fr, (x) => ({ ...x }), (x) => !x.fr.trim() && !x.zh.trim());
+        return next === cur ? cur : next.length ? next : [{ fr: "", zh: "" }];
+      });
+    const senses = listDelta(before.senses, now.senses, (x) => x.zh);
+    if (senses.changed) setMore((cur) => syncList(cur, senses, (x) => x.zh, (x) => ({ ...x, pos: POS_CHOICES.some(([k]) => k === x.pos) ? x.pos : "" }), (x) => !x.zh.trim()));
+    const cols = listDelta(before.col, now.col, headOf);
+    if (cols.changed) setCol((cur) => syncList(cur, cols, (x) => headOf(x.fr), (x) => toPairs([x])[0], (x) => !x.fr.trim() && !x.zh.trim()));
+    const fams = listDelta(before.fam, now.fam, familyHead);
+    if (fams.changed) setFam((cur) => syncList(cur, fams, familyHead, (x) => x, (x) => !familyPair(x).fr));
+    const tips = listDelta(tipLines(before.tip), tipLines(now.tip), (x) => x);
+    if (tips.changed)
+      setNote((cur) => {
+        const lines = cur.split("\n");
+        const kept = lines.filter((l) => !tips.removed.has(norm(l)));
+        const have = new Set(kept.map(norm));
+        const add = tips.added.filter((l) => !have.has(norm(l)));
+        if (!add.length && kept.length === lines.length) return cur;
+        const body = kept.join("\n").trim();
+        return [...(body ? [body] : []), ...add].join("\n");
+      });
+    if (props.mode === "custom") {
+      const syns = listDelta(before.syn, now.syn, headOf);
+      if (syns.changed) setSyn((cur) => syncList(cur, syns, headOf, (x) => x, () => false));
+      const ants = listDelta(before.ant, now.ant, headOf);
+      if (ants.changed) setAnt((cur) => syncList(cur, ants, headOf, (x) => x, () => false));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when this card's stored parts change
+  }, [custom, edit]);
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  /** Save the form. `keepOpen` (保存并继续改): the form stays open, in place, for more changes. */
+  const saveChanges = (keepOpen: boolean) => {
     if (filling || familyBusy) return toast("AI 还在生成，请稍候再保存", "warn");
     if (props.mode === "atlas") {
-      setWordEdit(props.id, { replaceContent: true, syn: shown?.syn ?? [], ant: shown?.ant ?? [], zh, zhMore: glosses, ex, hideEx, noImg, col: fromPairs(col), tip: note, senses: more, fam: savedFamily, wikiSources });
+      // near and opposite words are not edited here: what the card has now (the AI explanation may have added
+      // some), read from the store as well, as the card on the screen may still be loading again
+      const latest = atlas.peek(props.id) ?? props.entry ?? shown;
+      const cur = store.get().progress.edits?.[props.id];
+      const withStored = (have: string[], own: string[] | undefined) => (cur?.replaceContent ? own ?? [] : [...have, ...(own ?? []).filter((x) => !have.includes(x))]);
+      setWordEdit(props.id, { replaceContent: true, syn: withStored(latest?.syn ?? [], cur?.syn), ant: withStored(latest?.ant ?? [], cur?.ant), zh, zhMore: glosses, ex, hideEx, noImg, col: fromPairs(col), tip: note, senses: more, fam: savedFamily, wikiSources });
+      seenOwn.current = ownNow();
       savePicture(props.id);
+      if (keepOpen) return toast("已保存，可继续修改", "ok");
       toast("已保存，所有卡组里都会这样显示", "ok");
       return props.onDone(props.id);
     }
     if (!w.trim() || !zh.trim()) return toast("法语和中文意思都要填", "warn");
     if (props.mode === "custom") {
       updateCustomWord(props.id, { w, pos, zh, ipa, ex, note, auto, noImg, col: fromPairs(col), senses: more, fam: savedFamily, syn, ant, wikiSources });
+      seenOwn.current = ownNow();
       savePicture(props.id);
+      if (keepOpen) return toast("已保存，可继续修改", "ok");
       toast("已保存", "ok");
       return props.onDone(props.id);
     }
@@ -305,6 +388,11 @@ export function WordForm(props: Props) {
     savePicture(id);
     if (!(props.mode === "create" && props.suppressCreateToast)) toast(props.deckId ? "已加入卡组" : "已添加", "ok");
     props.onDone(id);
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveChanges(false);
   };
 
   /** An existing card is picked instead of a new one: into the form's deck, or handed to the caller. */
@@ -321,7 +409,7 @@ export function WordForm(props: Props) {
   if (props.mode === "custom" && !custom) return <p className="wf-empty">这个词已经删除了。</p>;
 
   return (
-    <form className="word-form" onSubmit={submit}>
+    <form ref={formRef} className="word-form" onSubmit={submit}>
       {ready.text(ai) && <div className="wf-all-ai">
         <button type="button" className="btn btn-primary" onClick={() => aiFill(true)} disabled={filling || familyBusy}><Sparkles size={16}/>{filling ? "AI 正在补全…" : "一键 AI 补全"}</button>
         <p className="wf-hint">补全意思、音标、例句、词族、搭配和注意点。保留已有内容；图片选「AI 生成」且没有图片时一并生成。</p>
@@ -506,9 +594,9 @@ export function WordForm(props: Props) {
       <PictureField mode={imgMode} onMode={setImgMode} value={picture} onChange={setImageState} word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w} meaning={zh || (props.mode === "atlas" ? props.original.zh : "")} />
       <ExtrasField
         word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w}
-        pos={props.mode === "atlas" ? atlas.peek(props.id)?.senses[0]?.pos ?? "" : pos}
+        pos={props.mode === "atlas" ? shown?.senses[0]?.pos ?? "" : pos}
         meaning={zh || (props.mode === "atlas" ? props.original.zh : "")}
-        atlasCol={props.mode === "atlas" ? (atlas.peek(props.id)?.col ?? []).filter((c) => !edit?.col?.includes(c)) : []}
+        atlasCol={props.mode === "atlas" ? (shown?.col ?? []).filter((c) => !edit?.col?.includes(c)) : []}
         col={col}
         onCol={setCol}
         tip={note}
@@ -537,13 +625,21 @@ export function WordForm(props: Props) {
             <Trash2 size={16} /> 删除这个词
           </button>
         )}
-        <span className="wf-spacer" />
-        <button type="button" className="btn btn-ghost" onClick={() => props.onDone(null)}>
-          取消
-        </button>
-        <button type="submit" className="btn btn-primary">
-          {props.mode === "create" ? "添加" : "保存"}
-        </button>
+        {/* kept together on the right, on one line even on a narrow phone */}
+        <div className="wf-actions-main">
+          <button type="button" className="btn btn-ghost" onClick={() => props.onDone(null)}>
+            取消
+          </button>
+          {props.mode !== "create" && (
+            // the button stays where it was on the screen while the card above the form changes (a picture shown or not)
+            <button type="button" className="btn btn-ghost" onClick={(e) => keepInView(e.currentTarget, () => saveChanges(true))}>
+              保存并继续改
+            </button>
+          )}
+          <button type="submit" className="btn btn-primary">
+            {props.mode === "create" ? "添加" : "保存"}
+          </button>
+        </div>
       </footer>
     </form>
   );
@@ -654,6 +750,30 @@ interface Pair {
   fr: string;
   zh: string;
 }
+const norm = (x: string) => x.trim().toLowerCase();
+const tipLines = (t: string | undefined) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+
+/** What was added to a list of the card and what was taken off, between two reads of the store (by `key`). */
+function listDelta<T>(before: T[] | undefined, now: T[] | undefined, key: (x: T) => string) {
+  const had = new Set((before ?? []).map((x) => norm(key(x))));
+  const has = new Set((now ?? []).map((x) => norm(key(x))));
+  const added = (now ?? []).filter((x) => !had.has(norm(key(x))));
+  const removed = new Set([...had].filter((k) => !has.has(k)));
+  return { added, removed, changed: added.length > 0 || removed.size > 0 };
+}
+
+/**
+ * The form's list with what changed on the card besides: rows taken off there are taken out, rows added there are
+ * added (after the rows being written; an empty row gives way). The same list when nothing changes for it.
+ */
+function syncList<T, U>(cur: U[], d: { added: T[]; removed: Set<string> }, key: (x: U) => string, toRow: (x: T) => U, blank: (x: U) => boolean): U[] {
+  const kept = cur.filter((x) => blank(x) || !d.removed.has(norm(key(x))));
+  const have = new Set(kept.filter((x) => !blank(x)).map((x) => norm(key(x))));
+  const add = d.added.map(toRow).filter((x) => !have.has(norm(key(x))));
+  if (!add.length && kept.length === cur.length) return cur;
+  return add.length ? [...kept.filter((x) => !blank(x)), ...add] : kept;
+}
+
 const toPairs = (col: string[] | undefined): Pair[] =>
   (col ?? []).map((c) => {
     const [fr = "", zh = ""] = c.split("｜");

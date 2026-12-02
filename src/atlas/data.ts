@@ -3,7 +3,9 @@ import { MEDIA } from "./types";
 import { resolveMediaUrl } from "../lib/media";
 import { LruCache } from "../lib/lru";
 
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+// (no Vite env outside the build: unit tests load the atlas from "/")
+const APP_BASE: string = import.meta.env?.BASE_URL ?? "/";
+const BASE = APP_BASE.replace(/\/$/, "");
 const url = (p: string) => `${BASE}/atlas/${p}`;
 
 /** Where each recording lives (scripts/build-audio.py) and its media bit: "uk" is the female voice, "us" the male. */
@@ -48,9 +50,11 @@ export async function loadOpenAtlas(): Promise<Atlas> {
     ...(r[8]?.length ? { more: r[8] } : {}),
   }));
   const byId = new Map(words.map((w) => [w.id, w]));
-  const cache = new LruCache<string, Entry>(600);
-  const pending = new Map<number, Promise<void>>();
+  // ~24 chunks of entries: a session and normal browsing stay cached (no reloads after every edit of a card)
+  const cache = new LruCache<string, Entry>(2400);
+  const pending = new Map<number, Promise<Entry[]>>();
 
+  /** One chunk of entries, put in the cache; the list itself is returned too, as loads running at once may evict them. */
   const loadChunk = (n: number) => {
     let p = pending.get(n);
     if (!p) {
@@ -59,7 +63,10 @@ export async function loadOpenAtlas(): Promise<Atlas> {
           if (!r.ok) throw new Error(`词条加载失败（${r.status}）`);
           return r.json() as Promise<Entry[]>;
         })
-        .then((list) => list.forEach((e) => cache.set(e.id, e)))
+        .then((list) => {
+          list.forEach((e) => cache.set(e.id, e));
+          return list;
+        })
         .finally(() => {
           pending.delete(n);
         });
@@ -87,9 +94,13 @@ export async function loadOpenAtlas(): Promise<Atlas> {
       if (hit) return hit;
       const ref = byId.get(id);
       if (!ref) throw new Error(`没有找到词条 ${id}`);
-      await loadChunk(Math.floor(ref.order / idx.chunk));
-      const e = cache.get(id);
+      const list = await loadChunk(Math.floor(ref.order / idx.chunk));
+      const cached = cache.get(id);
+      if (cached) return cached;
+      // evicted again by other chunks loading at the same time: the chunk's own list still has it
+      const e = list.find((x) => x.id === id);
       if (!e) throw new Error(`没有找到词条 ${id}`);
+      cache.set(e.id, e);
       return e;
     },
     img: (ref, size = "full") =>
@@ -101,7 +112,7 @@ export async function loadOpenAtlas(): Promise<Atlas> {
       const first = kind === "uk" || kind === "us" ? kind : voice;
       for (const v of [first, first === "uk" ? "us" : "uk"] as const) {
         const file = AUDIO_FILES[kind === "uk" || kind === "us" ? v : `${kind}-${v}`];
-        if (m & file.bit) return resolveMediaUrl(`atlas/audio/${file.dir}/${ref.id}.mp3`, import.meta.env.BASE_URL);
+        if (m & file.bit) return resolveMediaUrl(`atlas/audio/${file.dir}/${ref.id}.mp3`, APP_BASE);
       }
       return null;
     },

@@ -47,16 +47,21 @@ export function Learn() {
   }, [atlas, familiesReady]);
 
   const ids = useMemo(() => [...new Set(session?.steps.map((s) => s.id) ?? [])], [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the latest atlas, without loading the whole session again each time a card is changed (a new atlas)
+  const atlasRef = useRef(atlas);
+  atlasRef.current = atlas;
+  const atlasId = atlas.id;
   useEffect(() => {
     if (!ids.length) return;
     let live = true;
+    const a = atlasRef.current;
     // Load the first chunk before rendering, the rest in the background.
-    prefetch(atlas, ids.slice(0, 6)).then(() => live && setReady(true));
-    void prefetch(atlas, ids);
+    prefetch(a, ids.slice(0, 6)).then(() => live && setReady(true));
+    void prefetch(a, ids);
     return () => {
       live = false;
     };
-  }, [atlas, ids]);
+  }, [atlasId, ids]);
 
   useEffect(() => () => stopAudio(), []);
 
@@ -123,9 +128,19 @@ function Intro({ step }: { step: Extract<Step, { kind: "intro" }> }) {
   const entry = useMemo(() => raw && focusSense(raw, step.sense), [raw, step.sense]);
   const settings = useStore((s) => s.settings);
   const elapsed = useStepTimer();
+  // a word sheet open on top (#/learn?w=…): nothing is read until it closes
+  const sheetOpen = !!useLocation().word;
+  // read the word once when the card first shows (and again for another voice): changing this card, adding a
+  // meaning or an example, or making another card gives a new entry, and must not read it out again. Not read
+  // while a word sheet is open: once it closes, a card not read yet is; turning 自动播放 on reads it too.
+  const autoPlayedKey = useRef("");
   useEffect(() => {
-    if (entry && settings.autoplay) void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
-  }, [entry, atlas, settings.autoplay, settings.accent]);
+    if (!entry || entry.id !== step.id || !settings.autoplay || sheetOpen) return;
+    const key = `${step.id}:${settings.accent}`;
+    if (autoPlayedKey.current === key) return;
+    autoPlayedKey.current = key;
+    void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
+  }, [entry, atlas, step.id, settings.autoplay, settings.accent, sheetOpen]);
   const next = useCallback(
     (verdict: IntroVerdict) => {
       stopAudio();
@@ -378,11 +393,28 @@ function Quiz({
     [atlas, entry],
   );
 
+  // listen and dictation play once when the question shows: a changed card (new entry, atlas or playSentence)
+  // must not play it again. Undoing the answer asks the question again, and plays it again. Nothing plays while a
+  // word sheet is open on top; once it closes, a question not played yet is.
+  const sheetOpen = !!useLocation().word;
+  const autoPlayedKey = useRef("");
+  const wasPending = useRef(false);
   useEffect(() => {
-    if (pending || !entry) return;
+    if (pending) {
+      wasPending.current = true;
+      return;
+    }
+    if (wasPending.current) {
+      wasPending.current = false;
+      autoPlayedKey.current = "";
+    }
+    if (!entry || entry.id !== step.id || (kind !== "listen" && kind !== "dictation") || sheetOpen) return;
+    const key = `${step.id}:${kind}:${settings.accent}`;
+    if (autoPlayedKey.current === key) return;
+    autoPlayedKey.current = key;
     if (kind === "listen") void play(atlas.audio(entry, settings.accent), entry.w, settings.accent);
-    if (kind === "dictation") void playSentence();
-  }, [kind, entry, atlas, settings.accent, pending, playSentence]);
+    else void playSentence();
+  }, [kind, entry, atlas, step.id, settings.accent, pending, playSentence, sheetOpen]);
 
   const canRegrade = canRegradePending(session.id, session.index);
   const keys: Record<string, () => void> = {};
