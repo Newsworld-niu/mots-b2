@@ -21,15 +21,21 @@
               "Nous aimer{v:ions} visiter le musée.",
               "我们很想参观博物馆。",
               "aimer + -ions"
+            ],
+            [
+              "Ils {v:viendraient} volontiers avec nous.",
+              "他们会很乐意跟我们一起来。",
+              "venir → 将来时词干 viendr- + -aient"
             ]
           ]
         },
         {
           "index": 1,
-          "text": "三个最常见的用法：① 礼貌：把 vouloir、pouvoir、aimer 放进条件式，请求显得委婉（Je voudrais…、Pourriez-vous… ?、J'aimerais…）；② 建议和劝告：tu devrais、vous pourriez；③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事。",
+          "text": "条件式现在时最常见的用法：① 礼貌与缓和：把 vouloir、pouvoir、aimer、avoir 放进条件式，请求显得委婉（Je {v:voudrais}…、Pourriez-vous… ?、Auriez-vous l'heure ?），比直陈式 Je veux…、Avez-vous… ? 客气得多。② 建议和劝告：tu devrais、vous pourriez。③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事；si 后面本身绝不用条件式。④ 过去中的将来：主句是过去时，从句里「将会发生」的事用条件式现在时（Il a dit qu'il viendrait）。这里没有任何假设，只是把将来时搬进过去的视角，不要和 ③ 混为一谈。",
           "formula": [
-            "礼貌：Je {v:voudrais} / J'{v:aimerais} / {v:Pourriez}-vous … ?",
-            "{k:si} + 未完成过去时 → 条件式现在时"
+            "礼貌：Je {v:voudrais} / J'{v:aimerais} / {v:Pourriez}-vous / {v:Auriez}-vous … ?",
+            "{k:si} + 未完成过去时 → 主句条件式现在时",
+            "主句过去时 + {k:que} + 条件式现在时（过去中的将来）"
           ],
           "ex": [
             [
@@ -41,6 +47,16 @@
               "{v:Pourriez}-vous m'aider ?",
               "您能帮我一下吗？",
               "条件式表示礼貌"
+            ],
+            [
+              "{v:Auriez}-vous l'amabilité de fermer la porte ?",
+              "能劳驾您把门关上吗？",
+              "avoir 的条件式 + 倒装 → 非常客气的请求"
+            ],
+            [
+              "Il m'a promis qu'il {v:viendrait}.",
+              "他答应过我他会来。",
+              "主句过去时 → 从句的「将来」用条件式，不是假设"
             ]
           ]
         },
@@ -130,12 +146,18 @@
           "right": "{k:Si} on {v:allait} au cinéma ce soir ?",
           "why": "提建议的 si 问句固定用未完成过去时。",
           "tag": "t2"
+        },
+        {
+          "wrong": "Il m'a dit qu'il viendra demain.",
+          "right": "Il m'a dit qu'il {v:viendrait} le lendemain.",
+          "why": "想转述「他说他会来」→ 照搬原话的将来时 viendra → 主句已是过去时，从句里的将来要用条件式现在时（过去中的将来），demain 也随之变成 le lendemain。"
         }
       ],
       "exceptions": [
         "条件式的词干和将来时完全相同：être → ser-、avoir → aur-、aller → ir-、faire → fer-、venir → viendr-、voir → verr-、savoir → saur-、devoir → devr-、falloir → faudr-。",
         "j'aimerais、je voudrais、je préférerais 是最常用的三种「愿望」表达。",
-        "条件式也用于新闻里报道未经证实的消息，见「条件式表示未经证实的消息」。"
+        "条件式也用于新闻里报道未经证实的消息，见「条件式表示未经证实的消息」。",
+        "过去中的将来：Il a dit qu'il viendrait 里的条件式只是「过去视角的将来」，不表示假设，也不需要 si。"
       ]
     },
     "subjonctif": {
@@ -169,9 +191,11 @@
         },
         {
           "index": 1,
-          "text": "七个最常用的不规则虚拟式必须整体背：être → que je {v:sois}（nous soyons）；avoir → que j'{v:aie}（nous ayons）；aller → que j'{v:aille}（nous allions）；faire → que je {v:fasse}；pouvoir → que je {v:puisse}；savoir → que je {v:sache}；vouloir → que je {v:veuille}（nous voulions）。无人称动词：il faut → qu'il {v:faille}，il pleut → qu'il {v:pleuve}。",
+          "text": "常用不规则虚拟式分三种情况，要整体背：① 单一不规则词干，全人称不变：faire → que je {v:fasse} / que nous fassions；pouvoir → que je puisse / que nous puissions；savoir → que je sache / que nous sachions。② 不规则且分两个词干，nous / vous 回到规则形式：aller → que j'{v:aille} / que nous allions；vouloir → que je veuille / que nous voulions。③ être 和 avoir 完全不规则，词尾也特殊：que je {v:sois}、qu'il soit、que nous soyons；que j'aie、qu'il ait、que nous ayons（nous / vous 没有 i：soyons、ayons，不写 *soyions）。\n无人称动词：il faut → qu'il faille，il pleut → qu'il pleuve。其他动词（prendre、venir、boire、devoir、recevoir、voir、croire）属于规则的双词干，见规则 1。",
           "formula": [
-            "{v:sois}、{v:aie}、{v:aille}、{v:fasse}、{v:puisse}、{v:sache}、{v:veuille}"
+            "单一词干：{v:fasse} / fassions · {v:puisse} / puissions · {v:sache} / sachions",
+            "两个词干：{v:aille} / allions · {v:veuille} / voulions",
+            "être / avoir：{v:sois}, soit, {v:soyons} · {v:aie}, ait, {v:ayons}"
           ],
           "ex": [
             [
@@ -183,12 +207,22 @@
               "Je veux que tu {v:fasses} tes devoirs.",
               "我要你做作业。",
               "faire → fasses"
+            ],
+            [
+              "Il faut que nous {v:allions} à la banque.",
+              "我们得去一趟银行。",
+              "aller：nous / vous 回到 all- 词干（aille / allions）"
+            ],
+            [
+              "Je doute qu'il {v:sache} la vérité.",
+              "我怀疑他知道真相。",
+              "savoir → sache，全人称同一个词干（sachions）"
             ]
           ]
         },
         {
           "index": 2,
-          "text": "虚拟式的触发器可以分成四类：① 意愿与必要：il faut que、vouloir que、souhaiter que、exiger que、il est nécessaire que；② 情感：être content / triste / surpris que、avoir peur que、regretter que；③ 怀疑与可能：douter que、il est possible que、il se peut que；④ 连词：bien que、pour que、afin que、avant que、à condition que、jusqu'à ce que、sans que。所有这些都要求主从句主语不同；主语相同时改用不定式。",
+          "text": "虚拟式的触发器可以分成四类：① 意愿与必要：il faut que、vouloir que、souhaiter que、exiger que、il est nécessaire que；② 情感：être content / triste / surpris que、avoir peur que、regretter que；③ 怀疑与可能：douter que、il est possible que、il se peut que；④ 连词：bien que、pour que、afin que、avant que、à condition que、jusqu'à ce que、sans que。\n所有这些都要求主从句主语不同；主语相同时改用不定式。",
           "formula": [
             "意愿 / 必要 / 情感 / 怀疑 + {k:que} + 虚拟式",
             "{k:bien que} / {k:pour que} / {k:avant que} / {k:à condition que} / {k:jusqu'à ce que} + 虚拟式"
@@ -203,6 +237,11 @@
               "Je parle lentement {k:pour que} tu {v:comprennes}.",
               "我说慢点好让你听懂。",
               "pour que + 虚拟式（主语不同）"
+            ],
+            [
+              "Je suis contente {k:que} tu {v:viennes}.",
+              "你能来我很高兴。",
+              "情感 + que + 虚拟式（主语不同）"
             ]
           ]
         }
@@ -327,6 +366,16 @@
               "C'est un film {c:qui} plaît à tout le monde.",
               "这是一部人人都喜欢的电影。",
               "先行词是物，qui 照样作主语"
+            ],
+            [
+              "C'est moi {c:qui} {v:suis} responsable.",
+              "负责的人是我。",
+              "qui 的动词与先行词 moi 人称配合 → suis"
+            ],
+            [
+              "L'étudiant {c:qui} a gagné le prix vient de Lille.",
+              "获奖的那个学生来自里尔。",
+              "qui 永不省音：qui a，不写 *qu'a"
             ]
           ]
         },
@@ -346,15 +395,21 @@
               "La femme {c:qu'}il aime est médecin.",
               "他爱的那个女人是医生。",
               "元音前 que → qu'"
+            ],
+            [
+              "Les lettres {c:que} j'ai écrit{a:es} sont parties ce matin.",
+              "我写的那些信今早寄出去了。",
+              "que = les lettres，前置直宾 → avoir 的过去分词配合"
             ]
           ]
         },
         {
           "index": 2,
-          "text": "{c:dont} 代替「de + 名词」。从句里的动词（parler de、avoir besoin de、se souvenir de、s'occuper de、avoir peur de）、形容词（fier de、content de、responsable de）或名词（le titre de…）要求 de 时，就用 dont。dont 也表示所属「……的」：un écrivain dont les livres… = 他的书……的作家。",
+          "text": "{c:dont} 代替「de + 名词」：① 动词、形容词、名词要求 de 时用 dont：parler de、avoir besoin de、se souvenir de、être fier de、le titre de…（le livre dont j'ai besoin）。② 表所属「……的」：dont 后面的名词带定冠词，不再用 son / sa / ses（un écrivain dont les livres…，不说 *dont ses livres）。③ dont 后从句保持「主语 + 动词 + 宾语」正序：l'homme dont je connais la fille，不说 *dont la fille je connais。④ de 属于介词短语（à côté de、près de、au sein de、grâce à…）时不能用 dont，要用 duquel / de laquelle 等：la maison à côté de laquelle j'habite。",
           "formula": [
             "先行词 + {c:dont} + 主语 + 动词（替代 de + 先行词）",
-            "先行词 + {c:dont} + 定冠词 + 名词（所属：……的）"
+            "先行词 + {c:dont} + 定冠词 + 名词（所属：……的）",
+            "介词短语（à côté de / près de）+ {c:duquel} / {c:de laquelle}，不用 dont"
           ],
           "ex": [
             [
@@ -366,6 +421,16 @@
               "Un écrivain {c:dont} les livres sont célèbres.",
               "一位作品很有名的作家。",
               "les livres de cet écrivain → dont"
+            ],
+            [
+              "C'est l'élève {c:dont} le père est médecin.",
+              "就是那个父亲当医生的学生。",
+              "所属：dont + 定冠词 le père，不说 *dont son père"
+            ],
+            [
+              "La maison à côté {c:de laquelle} j'habite est à vendre.",
+              "我家旁边那栋房子要出售。",
+              "介词短语 à côté de → de laquelle，不能用 dont"
             ]
           ]
         },
@@ -386,6 +451,11 @@
               "Le jour {c:où} il est parti.",
               "他离开的那天。",
               "时间名词后也用 où"
+            ],
+            [
+              "C'est le pays {c:d'où} vient sa famille.",
+              "这是他家族的故乡。",
+              "d'où = 从那里来（venir de）；où 后名词主语可后置"
             ]
           ]
         }
@@ -463,13 +533,20 @@
           "right": "J'aime la façon {c:dont} tu parles.",
           "why": "按「你说话的方式」直接用 que。法语说 parler d'une façon，所以 la façon / la manière 后面用 dont。",
           "tag": "t3"
+        },
+        {
+          "wrong": "C'est un écrivain dont ses livres sont traduits en vingt langues.",
+          "right": "C'est un écrivain {c:dont} les livres sont traduits en vingt langues.",
+          "why": "想说「他的书被译成二十种语言」→ 把「他的」又写成了 ses → dont 已经表示「……的」，名词前只用定冠词 les。",
+          "tag": "r2"
         }
       ],
       "exceptions": [
         "先行词是人、前面有介词时用「介词 + qui」：la personne à qui je parle、l'ami avec qui je voyage。",
         "先行词是物、前面有介词时用 lequel 系列，见 B2「复合关系代词」。",
-        "没有先行词时用 ce qui、ce que、ce dont：Dis-moi ce que tu veux。",
-        "dont 不能接介词短语里的 de（à côté de、près de），这时用 duquel / de laquelle。"
+        "dont 不能接介词短语里的 de（à côté de、près de），这时用 duquel / de laquelle。",
+        "无先行词：ce qui（主语）、ce que（宾语）、ce dont（de 的补语）、ce à quoi（à 的补语）：Dis-moi ce que tu veux、Ce à quoi je pense…；逗号后还可复指整句：Il a démissionné, ce qui a surpris tout le monde。",
+        "qui 永不省音：l'ami qui arrive，绝不写 *qu'arrive；只有 que 省音成 qu'。"
       ]
     },
     "plus-que-parfait": {
@@ -515,14 +592,21 @@
               "Il a dit qu'il {v:avait fini}.",
               "他说他已经做完了。",
               "间接引语：« J'ai fini » → avait fini"
+            ],
+            [
+              "La veille, il {v:avait plu} toute la nuit.",
+              "前一天夜里下了一整夜的雨。",
+              "la veille 比叙事时间更早 → 愈过去时"
             ]
           ]
         },
         {
           "index": 2,
-          "text": "{k:si} + 愈过去时表示和过去事实相反的假设（「要是当时……」），主句用条件式过去时；也可以单独用 Si seulement + 愈过去时表示遗憾。",
+          "text": "{k:si} + 愈过去时表示和过去事实相反的假设（「要是当时……」）：① 结果也在过去，主句用条件式过去时（Si j'avais su, je serais venu）。② 混合时间：过去的条件影响的是现在的结果，主句用条件式现在时（Si tu avais pris le métro, tu ne serais pas en retard maintenant）。③ 单独用 Si seulement + 愈过去时表示遗憾。\nsi 后面本身永远不用条件式。",
           "formula": [
-            "{k:si} + 愈过去时 → 条件式过去时"
+            "{k:si} + 愈过去时 → 条件式过去时（过去的结果）",
+            "{k:si} + 愈过去时 → 条件式现在时（现在的结果）",
+            "{k:Si seulement} + 愈过去时 !（遗憾）"
           ],
           "ex": [
             [
@@ -534,6 +618,11 @@
               "{k:Si} seulement tu m'{v:avais prévenu} !",
               "要是你早点告诉我就好了！",
               "Si seulement + 愈过去时 = 遗憾"
+            ],
+            [
+              "{k:Si} tu {v:avais pris} le métro, tu ne {v:serais} pas en retard maintenant.",
+              "要是你当时坐了地铁，现在就不会迟到了。",
+              "过去的条件（愈过去时）→ 现在的结果（条件式现在时）"
             ]
           ]
         }
@@ -626,12 +715,17 @@
               "nous prenons → {k:en} pren{v:ant}",
               "我们拿 → 拿着",
               "pren- + -ant"
+            ],
+            [
+              "nous mangeons → {k:en} mange{v:ant}",
+              "我们吃 → 吃着",
+              "-ger 动词保留 e：mangeant；-cer 写 ç：commençant"
             ]
           ]
         },
         {
           "index": 1,
-          "text": "副动词修饰主句的动词，说明它在什么情况下发生，主语必须和主句相同。四种意思要靠上下文判断：① 同时（一边……一边……、……的时候）；② 方式、手段（通过……、靠……）；③ 条件（如果……）；④ 原因。前面加 {k:tout} 强调两个动作同时进行，或者表示让步（虽然……却）。",
+          "text": "副动词修饰主句的动词，说明它在什么情况下发生，主语必须和主句相同。四种意思要靠上下文判断：① 同时（一边……一边……、……的时候）；② 方式、手段（通过……、靠……）；③ 条件（如果……）；④ 原因。\n前面加 {k:tout} 强调两个动作同时进行，或者表示让步（虽然……却）。",
           "formula": [
             "{k:en} + 现在分词 = 同时 / 方式 / 条件 / 原因（主语与主句相同）",
             "{k:tout en} + 现在分词 = 强调同时，或表示让步"
@@ -651,6 +745,11 @@
               "{k:En} {v:partant} maintenant, tu seras à l'heure.",
               "现在出发的话，你就能准时到。",
               "条件 = si tu pars maintenant"
+            ],
+            [
+              "{k:Tout en} {v:étant} riche, il vit très simplement.",
+              "他虽然有钱，却过得很简朴。",
+              "tout en + 现在分词 = 让步（虽然……却）"
             ]
           ]
         }
@@ -722,7 +821,8 @@
       "exceptions": [
         "固定说法：en attendant（在等待期间 / 暂且）、en passant（顺便）、en général（一般）里的 en 后面不一定是副动词。",
         "副动词的否定：en ne disant rien、en n'ayant pas compris。",
-        "主语不同时可以用分词从句（书面）：Le soleil se levant, nous sommes partis（见 B2「现在分词」）。"
+        "主语不同时可以用分词从句（书面）：Le soleil se levant, nous sommes partis（见 B2「现在分词」）。",
+        "同主语铁律：副动词的逻辑主语只能是主句主语；主语不同时改用 quand / pendant que 从句：Quand nous sommes sortis, il pleuvait。"
       ]
     },
     "double-pronoms": {
@@ -730,9 +830,10 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "两个宾语代词同时放在动词前时，按固定的五栏顺序排列：① me / te / se / nous / vous → ② le / la / les → ③ lui / leur → ④ y → ⑤ en。实际上常用的组合是：一二人称 + le / la / les（il me le donne）、le / la / les + lui / leur（je le lui donne）、任一代词 + en（je lui en parle、il m'en donne）。",
+          "text": "两个宾语代词同时放在动词前时，按固定的五栏顺序排列：第一栏 me / te / se / nous / vous → 第二栏 le / la / les → 第三栏 lui / leur → 第四栏 y → 第五栏 en。\n实际上常用的组合是：一二人称 + le / la / les（il me le donne）、le / la / les + lui / leur（je le lui donne）、任一代词 + en（je lui en parle、il m'en donne）。\n禁用组合：第一栏（me、te、se、nous、vous）不能和第三栏（lui、leur）同时放在动词前。这时保留直接宾语代词，把间接宾语改成「{p:à} + 重读代词」放到动词后：Il m'a présenté à elle，不说 *Il me lui a présenté。",
           "formula": [
-            "{c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} → {c:le} / {c:la} / {c:les} → {c:lui} / {c:leur} → {c:y} → {c:en} + 动词"
+            "{c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} → {c:le} / {c:la} / {c:les} → {c:lui} / {c:leur} → {c:y} → {c:en} + 动词",
+            "禁用：me / te / se / nous / vous + lui / leur → 直宾代词 + 动词 + {p:à} + 重读代词"
           ],
           "ex": [
             [
@@ -754,6 +855,11 @@
               "Il {c:m'y} emmène.",
               "他带我去那里。",
               "① me + ④ y"
+            ],
+            [
+              "Il {c:m'}a présenté {p:à} elle.",
+              "他把我介绍给了她。",
+              "me + lui 不能连用 → 间宾改为 à + 重读代词 elle"
             ]
           ]
         },
@@ -779,6 +885,11 @@
               "{v:Donne}-{c:m'en} un peu.",
               "给我一点。",
               "en 前 moi → m'"
+            ],
+            [
+              "{v:Va}-{c:t'en} !",
+              "你走开！",
+              "s'en aller 的命令式：toi 在 en 前缩成 t'"
             ]
           ]
         },
@@ -799,6 +910,11 @@
               "Je {c:le lui} ai donné.",
               "我已经把它给他了。",
               "两个代词都在助动词前"
+            ],
+            [
+              "Ces photos, je {c:te les} ai envoy{a:ées} hier.",
+              "这些照片我昨天发给你了。",
+              "les（= ces photos）前置 → envoyées 配合"
             ]
           ]
         }
@@ -914,10 +1030,10 @@
         },
         {
           "index": 1,
-          "text": "施动者一般用 {p:par} 引出，表示具体的动作执行者。表示感情、状态、认知或伴随的动词常用 {p:de}：aimé de、détesté de、respecté de、connu de、admiré de、entouré de、couvert de、rempli de、accompagné de。施动者不重要时可以省略。",
+          "text": "施动者一般用 {p:par} 引出，表示具体的动作执行者（arrêté par la police、détruit par un incendie）。表示感情、状态、认知或伴随的动词常用 {p:de}：aimé de、détesté de、respecté de、connu de、admiré de、entouré de、couvert de、rempli de、accompagné de。de 后面的复数名词常不带冠词（entouré d'arbres、couvert de neige，不说 *entouré des arbres）。同一个动词用作具体动作时又回到 par：Le président est entouré de ses conseillers（状态）/ La maison a été entourée par la police（具体包围行动）。施动者不重要时可以省略。",
           "formula": [
-            "动作动词 → {p:par} + 施动者",
-            "情感 / 状态 / 伴随动词（aimer、connaître、entourer、couvrir）→ {p:de} + 施动者"
+            "具体动作 → {p:par} + 施动者（arrêté par la police）",
+            "情感 / 状态 / 伴随 → {p:de} + (无冠词) 名词（entouré d'arbres、aimé de tous）"
           ],
           "ex": [
             [
@@ -929,12 +1045,22 @@
               "Il est aimé {p:de} tous.",
               "他受到大家的爱戴。",
               "情感动词 → de"
+            ],
+            [
+              "La maison est entourée {p:d'}arbres.",
+              "房子四周都是树。",
+              "伴随 / 状态 → de，复数名词前省掉 des"
+            ],
+            [
+              "Le village a été détruit {p:par} un incendie.",
+              "村子被一场大火烧毁了。",
+              "具体的破坏动作 → par"
             ]
           ]
         },
         {
           "index": 2,
-          "text": "法语用被动语态比中文、英语少。施动者不知道或不重要时，更自然的说法是：① {c:on} + 主动式（On a volé mon vélo）；② 主语是物、说规则或习惯时用代动式（Ce mot s'écrit avec deux l）。详细用法见 B2「被动的其他说法」。",
+          "text": "法语用被动语态比中文、英语少。施动者不知道或不重要时，更自然的说法是：① {c:on} + 主动式（On a volé mon vélo）；② 主语是物、说规则或习惯时用代动式（Ce mot s'écrit avec deux l）。\n详细用法见 B2「被动的其他说法」。",
           "formula": [
             "{c:on} + 主动式（施动者不明）",
             "物 + {c:se} + 动词（规则、习惯，代动式被动）"
@@ -949,6 +1075,11 @@
               "Ce mot {c:s'}écrit avec deux l.",
               "这个词写两个 l。",
               "代动式表示规则"
+            ],
+            [
+              "Cela {c:se} comprend.",
+              "这可以理解。",
+              "无生命主语 + 代动式 → 表示属性、常理"
             ]
           ]
         }
@@ -1030,7 +1161,8 @@
       "exceptions": [
         "只有带直接宾语的动词能变被动；例外：obéir、désobéir、pardonner 虽接 à，也可以被动（Vous serez pardonné）。",
         "avoir、pouvoir、vouloir 等动词没有被动语态。",
-        "Il est né、elle est morte 不是被动，是用 être 的复合过去时。"
+        "Il est né、elle est morte 不是被动，是用 être 的复合过去时。",
+        "间接宾语不能当被动主语：dire、répondre、téléphoner、permettre à qqn 都不能说 *Je suis dit / répondu / téléphoné / permis，要用 on。带 à 却能变被动的历史例外只有 obéir、désobéir、pardonner（Vous serez obéi、Vous êtes pardonné(e)）。Vous êtes prié(e) de… 并不是例外：prier qqn de 的「人」本来就是直接宾语，正常变被动；同义的 demander à qqn de 是间宾，不能说 *Vous êtes demandé de…。"
       ]
     },
     "pc-imparfait": {
@@ -1076,6 +1208,11 @@
               "Quand j'étais petit, j'{v:allais} chez mes grands-parents chaque été.",
               "我小时候每年夏天都去祖父母家。",
               "过去的习惯"
+            ],
+            [
+              "À cette époque, nous {v:habitions} à Marseille.",
+              "那时候我们住在马赛。",
+              "à cette époque → 过去的状态 → 未完成过去时"
             ]
           ]
         },
@@ -1095,12 +1232,42 @@
               "{k:Pendant que} je {v:faisais} les courses, on m'{v:a volé} mon sac.",
               "我买东西的时候，包被偷了。",
               "pendant que + 未完成过去时"
+            ],
+            [
+              "Il {v:pleuvait} {k:lorsque} nous {v:sommes sortis}.",
+              "我们出门的时候正下着雨。",
+              "背景（天气）+ lorsque + 事件"
+            ]
+          ]
+        },
+        {
+          "index": 3,
+          "text": "提示词能帮你快速判断：soudain、tout à coup、un jour、ce jour-là、à ce moment-là、trois fois 多带复合过去时；d'habitude、tous les jours、souvent、autrefois、à cette époque、chaque été 多带未完成过去时。但提示词只是倾向，最终还是看说话人把动作当「事件」还是「背景」：Il m'a souvent aidé 用复合过去时也对，表示把多次帮助当作一段已经结束的经历来总结。",
+          "formula": [
+            "{k:soudain} / {k:tout à coup} / un jour / ce jour-là → 复合过去时（{v:a pris}）",
+            "{k:d'habitude} / tous les jours / autrefois / à cette époque → 未完成过去时（{v:prenait}）"
+          ],
+          "ex": [
+            [
+              "{k:D'habitude}, il {v:prenait} le métro, mais ce jour-là, il {v:a pris} un taxi.",
+              "他平时坐地铁，但那天他打了车。",
+              "d'habitude → 习惯（未完成过去时）；ce jour-là → 一次事件（复合过去时）"
+            ],
+            [
+              "{k:Tout à coup}, la lumière {v:s'est éteinte}.",
+              "突然，灯灭了。",
+              "tout à coup → 突发事件 → 复合过去时"
+            ],
+            [
+              "Autrefois, on {v:écrivait} les lettres à la main.",
+              "从前人们都手写信件。",
+              "autrefois → 过去的习惯 → 未完成过去时"
             ]
           ]
         },
         {
           "index": 4,
-          "text": "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。",
+          "text": "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。",
           "formula": [
             "建议：Et {k:si} + 未完成过去时 … ?",
             "{k:si} + 复合过去时（已完成的条件）→ 现在时 / 将来时 / 命令式"
@@ -1214,15 +1381,21 @@
               "{k:Ça fait} une heure {k:que} je t'{v:attends} !",
               "我等你等了一个小时了！",
               "ça fait … que + 现在时"
+            ],
+            [
+              "Je ne l'{v:ai} pas {v:vu} {p:depuis} un an.",
+              "我一年没见到他了。",
+              "否定句里 depuis 可以接复合过去时"
             ]
           ]
         },
         {
           "index": 1,
-          "text": "{k:il y a} + 时长 = 「……以前」，指过去的一个时间点，动词用过去时（复合过去时、未完成过去时）。{p:dans} + 时长 = 「……以后」，从说话的此刻往后算，动词用将来时或表示将来的现在时。",
+          "text": "{k:il y a} + 时长 = 「……以前」，指过去的一个时间点，动词用过去时（复合过去时、未完成过去时）。{p:dans} + 时长 = 「……以后」，从说话的此刻往后算，动词用将来时或表示将来的现在时。讲过去的故事时，「……之后」不能用 dans，而要用 {p:au bout de} + 时长（经过……之后）或「时长 + plus tard / après」：Au bout de dix minutes, il est reparti。也别把 il y a 和 depuis 混用：il y a 指一个时间点（Il est arrivé il y a un an），depuis 指一直延续到现在的一段时间（Il est là depuis un an）。",
           "formula": [
             "过去时 + {k:il y a} + 时长（多久以前）",
-            "将来时 / 现在时 + {p:dans} + 时长（从现在算多久以后）"
+            "将来时 / 现在时 + {p:dans} + 时长（从现在算多久以后）",
+            "过去叙事：{p:au bout de} + 时长 / 时长 + plus tard（……之后）"
           ],
           "ex": [
             [
@@ -1234,6 +1407,11 @@
               "Je reviens {p:dans} dix minutes.",
               "我十分钟后回来。",
               "dans + 时长 = 将来"
+            ],
+            [
+              "{p:Au bout de} dix minutes, il {v:est reparti}.",
+              "过了十分钟，他又走了。",
+              "过去叙事里的「……之后」→ au bout de，不用 dans"
             ]
           ]
         },
@@ -1254,6 +1432,11 @@
               "Je pars {p:pour} trois semaines.",
               "我要走三个星期。",
               "计划的时长"
+            ],
+            [
+              "Elle {v:a dormi} huit heures.",
+              "她睡了八个小时。",
+              "pendant 常可省略，直接接时长"
             ]
           ]
         },
@@ -1273,6 +1456,11 @@
               "On fait le trajet {p:en} trois heures.",
               "这段路三个小时能走完。",
               "完成整段路程所需的时间"
+            ],
+            [
+              "J'ai lu {p:pendant} deux heures, mais je n'ai pas fini le livre.",
+              "我读了两个小时，但没读完这本书。",
+              "pendant 只说持续了多久；说「多久读完」才用 en"
             ]
           ]
         }
@@ -1376,14 +1564,19 @@
               "Rentrons {k:avant qu'}il {v:pleuve}.",
               "下雨之前我们回去吧。",
               "主语不同 → avant que + 虚拟式"
+            ],
+            [
+              "Partons {k:avant qu'}il {k:ne} {v:soit} trop tard.",
+              "趁还不算太晚，我们走吧。",
+              "avant que + 虚拟式；书面可加赘词 ne，不表否定"
             ]
           ]
         },
         {
           "index": 1,
-          "text": "「在……之后」：{p:après} + 名词；主语相同时 {k:après} + 不定式过去时（avoir / être + 过去分词），因为后一个动作要等前一个完成；主语不同时用 après que、dès que（一……就）、une fois que（一旦）、aussitôt que + 直陈式（已经或将会成为事实）。",
+          "text": "「在……之后」：{p:après} + 名词；主语相同时用 {k:après} + 不定式过去时，因为后一个动作要等前一个完成。不定式过去时有三种：après avoir fait、après être parti(e)、après s'être levé(e)，用 être 的要和主语配合，代词随主语变（après nous être levés）。主语不同时用 après que、dès que（一……就）、une fois que（一旦）、aussitôt que + 直陈式，因为前一件事已经或将会成为事实。规范语法和考试要求 après que + 直陈式（Après qu'il est parti…）；口语里常听到 après qu'il soit parti，是类推 avant que 的结果，写作时不要用。",
           "formula": [
-            "{k:après} + {v:avoir} / {v:être} + 过去分词（主语相同）",
+            "{k:après} + {v:avoir} + 过去分词 / {v:être} + 过去分词（配合）/ {v:s'être} + 过去分词（主语相同）",
             "{k:après que} / {k:dès que} / {k:une fois que} + 直陈式（主语不同）"
           ],
           "ex": [
@@ -1396,6 +1589,16 @@
               "{k:Dès qu'}il {v:aura} son diplôme, il cherchera du travail.",
               "他一拿到文凭就去找工作。",
               "dès que + 直陈式（将来时）"
+            ],
+            [
+              "{k:Après qu'}il {v:est parti}, nous avons fermé la boutique.",
+              "他走了以后，我们关了店。",
+              "après que + 直陈式（规范用法）"
+            ],
+            [
+              "{k:Après} {v:s'être levée}, elle a pris un café.",
+              "她起床后喝了杯咖啡。",
+              "代动词不定式过去时 s'être + 过去分词，与主语 elle 配合"
             ]
           ]
         },
@@ -1415,6 +1618,11 @@
               "Il a téléphoné {k:au moment où} je {v:sortais}.",
               "我正要出门的时候他打来电话。",
               "au moment où + 未完成过去时"
+            ],
+            [
+              "Il lit le journal {k:tandis qu'}elle {v:prépare} le café.",
+              "他看报的同时，她在煮咖啡。",
+              "tandis que + 直陈式：同时（也可表对比）"
             ]
           ]
         },
@@ -1435,6 +1643,61 @@
               "{k:Depuis qu'}il {v:habite} à la campagne, il est plus calme.",
               "自从住到乡下，他平静多了。",
               "depuis que + 直陈式"
+            ],
+            [
+              "{k:En attendant qu'}il {v:revienne}, prenons un café.",
+              "等他回来的工夫，我们先喝杯咖啡吧。",
+              "en attendant que + 虚拟式（终点未到）"
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "text": "quand、dès que、une fois que、après que 后面先完成的动作，用和主句对应的复合时态：主句现在时 → 复合过去时；主句未完成过去时（过去的习惯）→ 愈过去时；主句将来时 → 先将来时；主句简单过去时 → 先过去时（书面）。",
+          "formula": [
+            "{k:quand} / {k:dès que} / {k:une fois que} + 复合时态（先完成）+ 主句对应的简单时态",
+            "现在时 ↔ 复合过去时 · 未完成过去时 ↔ 愈过去时 · 将来时 ↔ 先将来时"
+          ],
+          "ex": [
+            [
+              "{k:Une fois qu'}elle {v:a déposé} les enfants, elle va au bureau.",
+              "她把孩子送到以后就去办公室。",
+              "主句现在时（习惯）→ 先完成的动作用复合过去时"
+            ],
+            [
+              "{k:Dès qu'}il {v:avait fini} de dîner, il sortait se promener.",
+              "他以前一吃完晚饭就出去散步。",
+              "主句未完成过去时（过去习惯）→ 先完成的用愈过去时"
+            ],
+            [
+              "{k:Quand} tu {v:auras fini}, appelle-moi.",
+              "你做完了给我打电话。",
+              "将来先完成的动作 → 先将来时"
+            ]
+          ]
+        },
+        {
+          "index": 5,
+          "text": "tant que（只要……就一直）、chaque fois que、maintenant que（既然现在）、à mesure que / au fur et à mesure que（随着）+ 直陈式；d'ici (à ce) que（到……之前）+ 虚拟式。书面语里可以用「une fois + 过去分词」。",
+          "formula": [
+            "{k:tant que} / {k:chaque fois que} / {k:maintenant que} / {k:à mesure que} + 直陈式",
+            "{k:d'ici à ce que} + 虚拟式 · {k:une fois} + 名词 + 过去分词（书面）"
+          ],
+          "ex": [
+            [
+              "{k:Tant qu'}il {v:pleuvra}, nous resterons ici.",
+              "只要雨不停，我们就待在这儿。",
+              "tant que + 直陈式；将来的持续 → 将来时"
+            ],
+            [
+              "{k:Une fois} le travail {v:terminé}, ils sont rentrés.",
+              "活干完以后，他们就回家了。",
+              "une fois + 名词 + 过去分词 = 书面的「……之后」"
+            ],
+            [
+              "{k:À mesure que} le temps {v:passe}, il comprend mieux.",
+              "随着时间推移，他理解得更透彻了。",
+              "à mesure que + 直陈式 = 随着"
             ]
           ]
         }
@@ -1539,11 +1802,11 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "同一个问题有三种语体：① 口语（familier）：陈述语序加升调，疑问词常放句末：Tu vas où ?；② 标准（courant）：{k:est-ce que} + 陈述语序，疑问词放在 est-ce que 前：Où est-ce que tu vas ?；③ 正式（soutenu）：主语代词和动词倒装，用连字符：Où vas-tu ?。写作和考试优先用后两种。",
+          "text": "同一个问题有三种语体，另加一个求确认的尾巴：① 口语（familier）：陈述语序 + 升调，疑问词常放句末（Tu vas où ?）。这是语体的差别，不是礼貌的差别：柜台服务员问 Vous avez réservé ? 加上 vous 同样自然得体。② 标准（courant）：{k:est-ce que} + 陈述语序，疑问词放在 est-ce que 前面（Où est-ce que tu vas ?），日常场合最稳妥。元音前省音为 {k:est-ce qu'}（Est-ce qu'il vient ?），后面绝不再倒装。③ 正式（soutenu）：主语代词和动词倒装并用连字符（Où {v:vas-tu} ?）。正式信函、学术议论和 DELF B2 书面优先用倒装或 est-ce que，不用升调式。④ 反意确认：在陈述句后加 {k:n'est-ce pas} ?，期待对方说「是」（Vous êtes d'accord, n'est-ce pas ?）。",
           "formula": [
-            "口语：陈述语序 + 升调（Tu vas où ?）",
-            "标准：(疑问词 +) {k:est-ce que} + 主语 + 动词",
-            "正式：(疑问词 +) 动词-主语代词"
+            "口语：陈述语序 + 升调（Tu vas où ? / Vous avez réservé ?）",
+            "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词",
+            "正式：(疑问词 +) 动词-主语代词 ?（{v:vas-tu}、{v:avez-vous}）"
           ],
           "ex": [
             [
@@ -1560,15 +1823,31 @@
               "Où {v:vas-tu} ?",
               "你去哪儿？",
               "正式：倒装"
+            ],
+            [
+              "{k:Est-ce qu'}elle vient ce soir ?",
+              "她今晚来吗？",
+              "est-ce que 在元音前省音，后面保持陈述语序"
+            ],
+            [
+              "Vous avez réservé ?",
+              "您预订了吗？",
+              "服务场景：升调 + vous，自然得体（语体口语≠不礼貌）"
+            ],
+            [
+              "Vous êtes d'accord, {k:n'est-ce pas} ?",
+              "您同意，对吧？",
+              "陈述句 + n'est-ce pas ? → 求对方确认"
             ]
           ]
         },
         {
           "index": 1,
-          "text": "倒装的两个细节：① 动词以元音结尾（-e、-a）、主语是 il、elle、on 时，中间加 -t- 避免元音相撞：Parle-t-il… ?、A-t-elle… ?；以 -t、-d 结尾的不用加：Vient-il ?、Prend-elle ?。② 主语是名词时，名词不能直接倒装，留在动词前，再用代词复指倒装：Votre frère parle-t-il espagnol ?（复合倒装）。",
+          "text": "疑问倒装有四个必须分清的细节：① 补音 {k:-t-}：看词尾拼写 + 后接代词。第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接：{v:parle-t-elle}、{v:a-t-il}、ira-t-on、convainc-t-il、vainc-t-il。不能只靠听：parle 读出来以辅音 [l] 收尾，照样要加。以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]：vient-il、prend-elle [pʁɑ̃.tɛl]。补音 -t- 也不是省音撇：疑问句写 va-t-il ?，命令式才写 {c:va-t'en} !（t' = te）。② 主语 je 的限制与 {v:Puis-je}：直陈式现在时里 je 很少直接倒装。pouvoir 必须改用特殊形式 Puis-je… ?（绝不说 *Peux-je），相当于 Est-ce que je peux… ?：Puis-je entrer ? = Est-ce que je peux entrer ?。仍可倒装的只有少数单音节高频形式：Ai-je、Suis-je、Dois-je、Sais-je、Fais-je、Vais-je（会话更常说 Est-ce que je vais… ?）、Vois-je、Veux-je（罕用），以及引语插入句里的 dis-je（« Attendez », dis-je）。其余如 *cours-je、*mens-je、*prends-je 一律改用 {k:Est-ce que} je… ?。这个限制只针对直陈式现在时，条件式等照常倒装：Que ferais-je ?、Pourrais-je… ?。阅读提示：-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。③ 名词主语的两种倒装：是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装：Votre frère {v:parle-t-il} espagnol ?、Pourquoi Léa prend-elle ce train ?。在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装：Où habite ton frère ?、Quel train prend Léa ?。quel + 名词本身作主语时保持正序：Quel train dessert Lyon ?。④ 复合时态、否定与宾语代词：复合时态只把助动词和主语代词倒装，过去分词留在后面：{v:A-t-il} téléphoné ?、Votre sœur est-elle arrivée ?。否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块：Ne lui en avez-vous pas parlé ?、Votre directeur n'a-t-il pas signé ?。",
           "formula": [
-            "-e / -a 结尾 + {c:il} / {c:elle} / {c:on} → 动词-t-代词",
-            "名词主语 + 动词-代词（Votre frère {v:parle-t-il} … ?）"
+            "词尾 -e / -a / -c + {c:il} / {c:elle} / {c:on} → 动词{k:-t-}代词（{v:parle-t-elle}、{v:a-t-il}）",
+            "{v:Puis-je} + 不定式 … ?（= {k:Est-ce que} je peux … ?；不说 *Peux-je）",
+            "名词主语 + 动词-{c:il} / {c:elle} … ?（复合倒装）· où / quand / comment / que + 动词 + 名词主语 ?（简单倒装）"
           ],
           "ex": [
             [
@@ -1580,15 +1859,108 @@
               "Votre frère {v:parle-t-il} espagnol ?",
               "您兄弟会说西班牙语吗？",
               "名词主语留前，用 il 倒装"
+            ],
+            [
+              "{v:Puis-je} vous poser une question ?",
+              "我可以问您一个问题吗？",
+              "pouvoir 的 je 倒装只用 puis-je（不说 *peux-je）= Est-ce que je peux…"
+            ],
+            [
+              "Où {v:habite} ton frère ?",
+              "你哥哥住在哪儿？",
+              "où + 不带直接宾语的动词 → 名词主语简单倒装"
+            ],
+            [
+              "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?",
+              "您没跟他提过这件事吗？",
+              "ne … pas 包住「代词 + 助动词-vous」，过去分词留在最后"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "text": "疑问代词按「问人还是问物 × 在句中作什么」来选：① 作主语：问人用 {c:qui} 或 qui est-ce qui（Qui vient ce soir ?）。问物日常用 {c:qu'est-ce qui}（Qu'est-ce qui se passe ?）；正式书面还可用无人称倒装 Que se passe-t-il ?、Que reste-t-il ?，这里的 il 是形式主语，两种说法都对。② 作直接宾语：问人用 qui + 倒装 或 qui est-ce que；问物用 {c:que} + 倒装 或 qu'est-ce que。que 后面的名词主语只能简单倒装（Que fait ton père ?），或改用 Qu'est-ce que ton père fait ?，不能复合倒装（*Que ton père fait-il ?）；问人的 qui 却可以：Qui ton père cherche-t-il ?。③ 介词后：问人用介词 + qui（{p:à} qui、avec qui）；开放式泛问「什么事物」用介词 + {c:quoi}（如 À quoi penses-tu ?、De quoi parlez-vous ?）；若在已知的几个同类事物中选哪一个，则用 lequel 及其缩合形式（见规则 04：Auquel de ces projets penses-tu ?）。que 永远不跟在介词后。④ quoi 的单用：口语放句末（Tu fais quoi ?）、单独追问（Quoi ?），以及固定式 quoi de + 阳性单数形容词：Quoi de neuf ?、Quoi de plus logique ?。⑤ 间接问句：qu'est-ce qui → {c:ce qui}，qu'est-ce que → ce que，qui 和介词 + quoi 不变：Je me demande à quoi il pense。",
+          "formula": [
+            "问人：{c:Qui} + 动词 ?（主语）· {c:Qui} + 动词-主语 ? / {c:Qui est-ce que} + 主语 + 动词 ?（宾语）",
+            "问物：{c:Qu'est-ce qui} + 动词 ?（主语）· {c:Que} + 动词-主语 ? / {c:Qu'est-ce que} + 主语 + 动词 ?（宾语）",
+            "介词 + {c:qui}（人）/ {c:quoi}（物）+ 动词-主语 ?"
+          ],
+          "ex": [
+            [
+              "{c:Qu'est-ce qui} se passe ?",
+              "出什么事了？",
+              "问物作主语：qu'est-ce qui（qui 承担主语）"
+            ],
+            [
+              "{p:À} {c:qui} parles-tu ? {p:De} {c:quoi} parlez-vous ?",
+              "你在跟谁说话？你们在说什么？",
+              "介词后：问人用 qui，问物用 quoi"
+            ],
+            [
+              "{c:Que} se passe-t-il ?",
+              "发生了什么事？",
+              "正式：无人称倒装，il 为形式主语"
+            ],
+            [
+              "{c:Que} fait ton père ?",
+              "你父亲是做什么的？",
+              "que + 名词主语 → 只能简单倒装"
+            ],
+            [
+              "{c:Qui} ton père {v:cherche-t-il} ?",
+              "你父亲在找谁？",
+              "问人的 qui 作宾语 → 名词主语可以复合倒装"
+            ],
+            [
+              "{c:Quoi} de neuf ?",
+              "有什么新鲜事吗？",
+              "quoi de + 阳性单数形容词，固定问法"
+            ]
+          ]
+        },
+        {
+          "index": 3,
+          "text": "① quel 作限定词或表语：quel / quelle / quels / quelles 与它修饰或指代的名词性数配合，可以直接加名词（{a:Quelle} heure est-il ?），也可以放在 être 前作表语（{a:Quels} sont les enjeux ?）。② 发音：单数 quel ami 读 [kɛ.la.mi]，只是 l 和元音连读；复数 quels amis、quelles amies 才有 [z] 联诵，读 [kɛl.za.mi]。③ lequel 选一：lequel / laquelle / lesquels / lesquelles 代替「quel + 名词」，在已知的几个里挑：Lequel de ces livres préférez-vous ?。④ 与 à、de 缩合：{c:auquel}、auxquels、auxquelles，{c:duquel}、desquels、desquelles；只有阴性单数 à laquelle、de laquelle 不缩合。⑤ qui 还是 lequel：问人时泛泛地问用 qui（Qui veut du café ?），在限定的一群人里挑用 lequel d'entre vous（Lequel d'entre vous a fini ?）。",
+          "formula": [
+            "{a:Quel}(le)(s) + 名词 … ? · {a:Quel}(le)(s) + {v:être} + 名词 ?",
+            "{c:Lequel} / {c:Laquelle} / {c:Lesquels} / {c:Lesquelles} (+ {p:de} / d'entre …) ?",
+            "{p:à} + lequel → {c:auquel} · {p:de} + lequel → {c:duquel}（à laquelle / de laquelle 不缩合）"
+          ],
+          "ex": [
+            [
+              "{a:Quelle} est votre adresse ?",
+              "您的地址是什么？",
+              "quelle 作表语，与 adresse（阴性单数）配合"
+            ],
+            [
+              "Il y a deux menus : {c:lequel} choisissez-vous ?",
+              "有两种套餐，您选哪一种？",
+              "lequel = quel menu，在两种里选"
+            ],
+            [
+              "{a:Quels} sont les enjeux de cette réforme ?",
+              "这项改革的关键问题是什么？",
+              "quels 作 être 的表语，与 les enjeux（阳性复数）配合"
+            ],
+            [
+              "{c:Auquel} de ces projets participez-vous ?",
+              "这些项目里您参加哪一个？",
+              "participer à + lequel → auquel"
+            ],
+            [
+              "{c:Lequel} d'entre vous a terminé ?",
+              "你们当中哪一位做完了？",
+              "在限定的一群人里挑 → lequel d'entre vous"
             ]
           ]
         },
         {
           "index": 4,
-          "text": "感叹句有四种句型，都不倒装：① {k:Quel}(le)(s) + (形容词 +) 名词 !（Quelle belle journée !）；② {k:Comme} + 陈述句 !；③ {k:Que} + 陈述句 !（书面）；④ {k:Qu'est-ce que} + 陈述句 !（口语）。quel 要和名词配合。",
+          "text": "感叹句的骨架是「感叹词 + 陈述语序」：日常与标准书面最常用的下面几类感叹句均用陈述语序、不倒装（仅极正式的文学修辞偶见倒装，如 Combien de fois ne lui ai-je pas dit !）：① 名词感叹：{k:Quel}(le)(s) + (形容词 +) 名词 !，quel 和名词配合，名词前不再加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）。② 通用：{k:Comme} + 陈述句 !（Comme c'est gentil !）。③ 偏书面：{k:Que} + 陈述句 !（Que c'est beau !）。④ 口语：{k:Ce que} / {k:Qu'est-ce que} + 陈述句 !（Qu'est-ce qu'il fait chaud !）。⑤ 感叹数量：{k:Que de} + 无冠词名词 !，书面常用（Que de progrès !、Que de temps perdu !）。",
           "formula": [
-            "{k:Quel}(le)(s) + 名词 !",
-            "{k:Comme} / {k:Que} / {k:Qu'est-ce que} + 陈述语序 !"
+            "{k:Quel}(le)(s) + (形容词 +) 名词 !（不加 un / une）",
+            "{k:Comme} / {k:Que} / {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !",
+            "{k:Que de} + 无冠词名词 !（感叹「多」）"
           ],
           "ex": [
             [
@@ -1605,6 +1977,16 @@
               "{k:Comme} c'est gentil !",
               "你真好！",
               "comme + 陈述句"
+            ],
+            [
+              "{k:Que de} progrès en un an !",
+              "一年里进步真大啊！",
+              "que de + 无冠词名词，感叹数量之多"
+            ],
+            [
+              "{k:Que} c'est beau !",
+              "真美啊！",
+              "que + 陈述语序，不倒装"
             ]
           ]
         }
@@ -1622,7 +2004,7 @@
             [
               "主语",
               "{c:Qui} / {c:Qui est-ce qui} vient ?",
-              "{c:Qu'est-ce qui} se passe ?"
+              "{c:Qu'est-ce qui} se passe ? / {c:Que} se passe-t-il ?（正式无人称）"
             ],
             [
               "直接宾语",
@@ -1645,6 +2027,74 @@
               "Je me demande {c:ce qui} se passe / {c:ce que} tu fais."
             ]
           ]
+        },
+        {
+          "title": "疑问倒装规则与特例速查表",
+          "caption": "先看主语是代词还是名词，再看动词词尾和时态",
+          "tag": "r1",
+          "headers": [
+            "情况",
+            "规则",
+            "例句",
+            "注意"
+          ],
+          "rows": [
+            [
+              "词尾 -e / -a / -c + il / elle / on",
+              "中间加 {k:-t-}",
+              "{v:Parle-t-elle} anglais ? · {v:A-t-il} fini ? · Convainc-t-il ?",
+              "看拼写，不看读音"
+            ],
+            [
+              "词尾 -t / -d",
+              "直接加连字符",
+              "Vient-il ? · Prend-elle ?",
+              "-d 联诵读 [t]"
+            ],
+            [
+              "je + pouvoir（现在时）",
+              "只用 {v:Puis-je}",
+              "Puis-je entrer ?",
+              "不说 *Peux-je"
+            ],
+            [
+              "je + 其他动词（现在时）",
+              "少数单音节可倒装",
+              "Ai-je raison ? · Que dois-je faire ?",
+              "其余用 {k:Est-ce que} je…"
+            ],
+            [
+              "je + 条件式",
+              "正常倒装",
+              "Pourrais-je vous aider ? · Que ferais-je ?",
+              "限制只针对直陈式现在时"
+            ],
+            [
+              "名词主语：是非问 / pourquoi",
+              "复合倒装",
+              "Pourquoi Léa {v:prend-elle} ce train ?",
+              "名词留前，代词复指"
+            ],
+            [
+              "名词主语：où / quand / comment / que",
+              "可简单倒装",
+              "Où habite ton frère ? · Que fait ton père ?",
+              "动词后不能再跟直宾名词"
+            ],
+            [
+              "复合时态",
+              "只倒装助动词",
+              "Votre sœur {v:est-elle} arrivée ?",
+              "过去分词留在后面"
+            ],
+            [
+              "否定 + 宾语代词",
+              "ne + 代词 + 动词-主语 + pas",
+              "{k:Ne} lui en avez-vous {k:pas} parlé ?",
+              "ne … pas 包住整块"
+            ]
+          ],
+          "note": "命令式 va-t'en 里的 t' 是代词 te 的省音，和疑问句补音 -t- 无关。"
         }
       ],
       "pitfalls": [
@@ -1657,7 +2107,7 @@
         {
           "wrong": "Qu'est-ce que se passe ici ?",
           "right": "{c:Qu'est-ce qui} se passe ici ?",
-          "why": "问物作主语时只能用 qu'est-ce qui：后一个 qui 表示主语，que 表示宾语。",
+          "why": "在带 est-ce 的结构里，问物作主语只能用 qu'est-ce qui：后一个 qui 表示主语，que 表示宾语（正式语体另可用无人称倒装 Que se passe-t-il ?）。",
           "tag": "t1"
         },
         {
@@ -1671,12 +2121,75 @@
           "right": "Je ne sais pas {c:ce qu'}il veut.",
           "why": "把直接问句原样嵌进来。间接问句里 qu'est-ce que → ce que，qu'est-ce qui → ce qui。",
           "tag": "t4"
+        },
+        {
+          "wrong": "Parle-il français ?",
+          "right": "{v:Parle-t-il} français ?",
+          "why": "听 parle 读音以辅音 [l] 收尾，以为不用补音 → 规则看的是拼写：词尾字母是 -e，后面紧跟 il，就要加 -t-。另外 -t- 是补音字母，两边都用连字符：{v:Va-t-il} pleuvoir ?，不写 *Va-t'il（t' 是宾语代词 te 在元音前的省音，如 je t'aime、va-t'en !，绝不能用来充当疑问倒装的补音 -t-）。",
+          "tag": "r1"
+        },
+        {
+          "wrong": "Peux-je vous poser une question ?",
+          "right": "{v:Puis-je} vous poser une question ?",
+          "why": "按 tu peux → peux-tu 类推出 *Peux-je → pouvoir 的第一人称单数倒装只能用特殊形式 puis-je；不想倒装就说 Est-ce que je peux vous poser une question ?。",
+          "tag": "r1"
+        },
+        {
+          "wrong": "Que ton père fait-il ?",
+          "right": "{c:Que} fait ton père ?",
+          "why": "想正式地问「你父亲是做什么的」→ 套用了 Votre frère parle-t-il… 的复合倒装 → que 作宾语时名词主语只能简单倒装，或改说 Qu'est-ce que ton père fait ?。",
+          "tag": "r2"
+        },
+        {
+          "wrong": "Quelle une belle journée !",
+          "right": "{k:Quelle} belle journée !",
+          "why": "想说「多美好的一天啊」→ 按英语 What a beautiful day 加了 une → 法语 quel 本身就是限定词，后面直接接（形容词 +）名词，不再加冠词。",
+          "tag": "r4"
         }
       ],
       "exceptions": [
-        "主语是 je 时很少倒装，只有少数固定形式：Puis-je… ?、Suis-je… ?、Ai-je… ?。",
-        "pourquoi 后面不能用简单倒装名词主语（Pourquoi part votre frère ?），要用复合倒装：Pourquoi votre frère part-il ?",
-        "où、quand、comment、combien 后面主语是名词、动词无宾语时可以简单倒装：Où habite ton frère ?"
+        "Puis-je：pouvoir 的 je 倒装只用 Puis-je… ?（不说 *Peux-je），会话里也可以说 Est-ce que je peux… ?。",
+        "je 倒装：直陈式现在时只剩 Ai-je、Suis-je、Dois-je、Sais-je、Vais-je 等少数单音节形式；*prends-je、*cours-je 改用 Est-ce que je… ?；条件式 Pourrais-je、Que ferais-je 照常倒装。",
+        "补音 -t-：看拼写不看读音，-e / -a / -c 结尾 + il / elle / on 就加（parle-t-elle、convainc-t-il）；-t / -d 结尾不加（prend-elle 的 d 读 [t]）。",
+        "pourquoi：名词主语用复合倒装 Pourquoi votre frère part-il ?，不说 *Pourquoi part votre frère ?。",
+        "简单倒装：où、quand、comment、combien、que 之后，动词不带直接宾语名词时可直接后置名词主语：Où habite ton frère ?、Que fait ton père ?。"
+      ],
+      "intro": "法语疑问句分三层语体：日常口语靠升调（Tu viens ?），通用标准用 {k:est-ce que}（Est-ce que tu viens ?），正式书面用主谓倒装（{v:Viens-tu} ?）。倒装又分三种机制：代词倒装（Viens-tu ?）、名词主语留前再用代词复指的复合倒装（Paul vient-il ?）、名词直接后置的简单倒装（Où va Paul ?）。疑问词随它在句中的作用（主语 / 宾语 / 介词后，问人 / 问物）变形；一旦把问题放进 Je me demande…、Il veut savoir… 这样的主句，就成了间接问句：改用 {k:si}、ce qui、ce que，主谓恢复正序，句末不带问号。",
+      "trapsPatch": [
+        {
+          "index": 1,
+          "text": "带 est-ce 问物作主语只能用 qu'est-ce qui：Qu'est-ce qui se passe ?（绝不说 *Qu'est-ce que se passe ?；正式书面还可用无人称倒装 Que se passe-t-il ?）。"
+        }
+      ],
+      "motto": "est-ce que 不倒装，-e / -a / -c 词尾加 -t-；带 est-ce 问物作主用 qu'est-ce qui，介后泛问用 quoi",
+      "decide": [
+        "先看是不是间接问句或感叹句 → 间接问句（Je ne sais pas… / Dis-moi… 后）绝不用 est-ce que，也不用主语代词倒装，问「什么」作主语 / 直宾改用 ce qui / ce que，一般疑问用 si；常见感叹句也用陈述语序、不倒装；直接问句 → 下一步",
+        "选语体定语序 → 口语用陈述语序（疑问词常放句末，但 que 要变 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不再倒装）；正式用主谓倒装（加连字符，复合时态只倒装助动词）",
+        "正式倒装时看主语和动词词尾拼写 → 名词主语一般留在动词前、再用代词复指倒装（où、quand、comment、que 后可简单倒装：Que fait Paul ?）；动词拼写以 -e、-a、-c 结尾且后接 il / elle / on 时，中间加 -t-（parle-t-il、a-t-elle、convainc-t-il）；以 -t / -d 结尾不加；je + pouvoir 只用 Puis-je",
+        "问人还是问物？在句中作什么成分？ → 介词后：问人 qui，开放式问物 quoi（在已知几样里选用 lequel / auquel / duquel）；作主语：问人 qui / qui est-ce qui，问物用 qu'est-ce qui（正式也可用无人称 Que se passe-t-il ?）；作直宾：问人 qui / qui est-ce que，问物 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
+        "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里选，用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
+      ],
+      "pairs": [
+        {
+          "a": "Où est-ce que tu travailles ?",
+          "b": "Où travailles-tu ?",
+          "d": "用了 est-ce que 后必须保持陈述语序 tu travailles；去掉 est-ce que 才在正式语体里倒装成 travailles-tu"
+        },
+        {
+          "a": "Qu'est-ce qui a changé ?",
+          "b": "Qu'est-ce qu'il a changé ?",
+          "d": "带 est-ce 的问法里，问物本身作主语用 qu'est-ce qui；已有主语 il、问物作直接宾语时用 qu'est-ce que（正式语体问物作主语还可用无人称倒装 Que se passe-t-il ?）"
+        },
+        {
+          "a": "À qui penses-tu ?",
+          "b": "À quoi penses-tu ?",
+          "d": "介词后面问人用 qui，泛问事物用 quoi（绝不能用 que）；在已知的几样里挑，则用 auquel / duquel 等"
+        },
+        {
+          "a": "Qu'est-ce qu'elle propose ?",
+          "b": "Je me demande ce qu'elle propose.",
+          "d": "直接问句问「什么」作宾语用 qu'est-ce que；放进间接问句后必须换成 ce que，不能保留 qu'est-ce que"
+        }
       ]
     },
     "restriction": {
@@ -1684,9 +2197,11 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "{k:ne} … {k:que} 不是否定，而是「只、仅仅」，相当于 seulement。ne 放在变位动词前，que 紧放在被限定的那个成分（宾语、状语、时间、地点……）前面。复合时态里 que 通常放在过去分词后：Je n'ai vu que lui。",
+          "text": "{k:ne} … {k:que} 不是否定，而是「只、仅仅」，相当于 seulement。ne 放在变位动词前，que 紧放在被限定的那个成分（宾语、状语、时间、地点……）前面。复合时态里 que 通常放在过去分词后：Je n'ai vu que lui。因为它不是否定，不定冠词和部分冠词保持不变：Il ne boit que du thé（只喝茶），对比 Il ne boit pas de thé（不喝茶）和 Il ne boit pas que du thé（不只喝茶）。",
           "formula": [
-            "主语 + {k:ne} + 动词 + {k:que} + 被限定的成分"
+            "主语 + {k:ne} + 动词 + {k:que} + 被限定的成分",
+            "{k:ne} … {k:que} du / des（冠词不变）≠ {k:ne} … {k:pas} de（否定）",
+            "{k:ne} … {k:pas que} = 不只是"
           ],
           "ex": [
             [
@@ -1698,6 +2213,16 @@
               "Ce magasin {k:n'}ouvre {k:que} le matin.",
               "这家店只在上午开门。",
               "限定时间状语"
+            ],
+            [
+              "Il {k:ne} boit {k:que} du thé.",
+              "他只喝茶。",
+              "ne … que 不是否定 → 部分冠词 du 保留"
+            ],
+            [
+              "Il {k:ne} boit {k:pas que} du thé.",
+              "他不只喝茶。",
+              "ne … pas que = 不只是；冠词同样保留"
             ]
           ]
         },
@@ -1718,6 +2243,11 @@
               "Il {k:ne fait que} se plaindre.",
               "他就知道抱怨。",
               "ne faire que + 不定式"
+            ],
+            [
+              "{k:Seuls} les adultes peuvent entrer.",
+              "只有成年人可以进入。",
+              "seuls 与 les adultes 配合，限定主语"
             ]
           ]
         },
@@ -1738,6 +2268,11 @@
               "{k:Ni} mon père {k:ni} ma mère {k:ne} parlent anglais.",
               "我爸爸和妈妈都不会说英语。",
               "否定两个主语，动词复数"
+            ],
+            [
+              "Il {k:ne} boit {k:ni} vin {k:ni} bière.",
+              "他既不喝葡萄酒也不喝啤酒。",
+              "ni 后省略部分冠词 du / de la"
             ]
           ]
         }
@@ -1831,6 +2366,11 @@
               "Les invités sont {a:tous} arrivés.",
               "客人们都到了。",
               "代词 tous 读 [tus]"
+            ],
+            [
+              "Merci pour {a:tout} et merci à {a:tous} !",
+              "谢谢你们做的一切，谢谢大家！",
+              "tout = 一切（不变）；tous = 所有人，读 [tus]"
             ]
           ]
         },
@@ -1851,6 +2391,11 @@
               "{c:Chacun} doit apporter son repas.",
               "每个人都得自带饭。",
               "chacun + 单数动词 + son"
+            ],
+            [
+              "{c:Chacune} {p:de} ces chambres a sa salle de bains.",
+              "这些房间每间都有自己的浴室。",
+              "chacune de + 复数；动词单数，主有形容词用 sa"
             ]
           ]
         },
@@ -1871,6 +2416,11 @@
               "Certains aiment la ville, d'autres préfèrent la campagne.",
               "有些人喜欢城市，另一些人更喜欢乡下。",
               "certains … d'autres … 对照"
+            ],
+            [
+              "Des cerises ? J'en ai acheté {c:quelques-unes}.",
+              "樱桃？我买了几颗。",
+              "代词 quelques-un(e)s 常和 en 连用，与 cerises 同为阴性"
             ]
           ]
         },
@@ -1891,6 +2441,11 @@
               "{k:Personne} {k:n'}a compris.",
               "没有人听懂。",
               "personne 作主语 + ne"
+            ],
+            [
+              "{k:Rien} {k:n'}a changé.",
+              "什么都没变。",
+              "rien 作主语：放句首 + ne，不加 pas"
             ]
           ]
         },
@@ -1910,6 +2465,36 @@
               "Rien {p:de} nouveau ?",
               "没什么新鲜事吗？",
               "rien + de + 形容词"
+            ],
+            [
+              "J'ai vu quelque chose {p:de} beau.",
+              "我看到了一样美的东西。",
+              "chose 虽是阴性，形容词仍用阳性单数 beau"
+            ]
+          ]
+        },
+        {
+          "index": 5,
+          "text": "n'importe qui / quoi / où / quand，n'importe quel + 名词（随便哪个）；un tel、une telle、de tels + 名词（这样的）；le même、la même、les mêmes（同样的）；un autre、d'autres（别的）；quelque part / nulle part；quelconque 放在名词后（随便哪一个，也指平庸）。",
+          "formula": [
+            "{k:n'importe} qui / quoi / où / quand · n'importe quel(le)(s) + 名词",
+            "un(e) {a:tel(le)} / de {a:tels} + 名词 · le / la / les {a:même(s)} + 名词 · d'autres"
+          ],
+          "ex": [
+            [
+              "Tu peux m'appeler {k:n'importe} quand.",
+              "你随时可以给我打电话。",
+              "n'importe quand = 随便什么时候"
+            ],
+            [
+              "Je n'ai jamais vu une {a:telle} foule.",
+              "我从没见过这么多人。",
+              "telle 与 foule（阴性单数）配合"
+            ],
+            [
+              "Elle a {a:d'autres} projets.",
+              "她有别的计划。",
+              "un autre 的复数是 d'autres，不说 des autres"
             ]
           ]
         }
@@ -2014,8 +2599,8 @@
           "index": 0,
           "text": "大多数方式副词由形容词派生：取形容词的阴性形式，加 -ment（lent → lente → lentement；heureux → heureuse → heureusement；doux → douce → doucement）。阳性以元音结尾的形容词直接在阳性后加 -ment（vrai → vraiment，poli → poliment，absolu → absolument）。少数例外：gai → gaiement、nouveau → nouvellement、fou → follement。",
           "formula": [
-            "阴性形容词 + -ment（lent → lente → lentement）",
-            "阳性以元音结尾：阳性 + -ment（vrai → vraiment）"
+            "阴性形容词 + -ment（lent → lent{a:e} → lent{a:e}ment）",
+            "阳性以元音结尾：阳性 + -ment（vrai → vrai{a:ment}）"
           ],
           "ex": [
             [
@@ -2027,6 +2612,11 @@
               "vrai → vraiment ; poli → poliment",
               "真的 → 真正地；礼貌的 → 礼貌地",
               "元音结尾直接加 -ment"
+            ],
+            [
+              "gai → gai{a:ement} ; fou → fol{a:lement}",
+              "愉快的 → 愉快地；疯狂的 → 疯狂地",
+              "例外：gaiement；follement 来自阴性 folle"
             ]
           ]
         },
@@ -2034,7 +2624,8 @@
           "index": 1,
           "text": "以 -ant、-ent 结尾的形容词不加 -ment，而是改词尾：-ant → -amment，-ent → -emment。两种写法读音相同，都读 [amɑ̃]。lent、présent 不属于这条（lentement、présentement），因为它们是按普通规则派生的。",
           "formula": [
-            "-ant → -amment；-ent → -emment（都读 [amɑ̃]）"
+            "-ant → -{a:amment}；-ent → -{a:emment}（都读 [amɑ̃]）",
+            "例外：lent → lent{a:ement}、présent → présent{a:ement}"
           ],
           "ex": [
             [
@@ -2046,6 +2637,99 @@
               "prudent → prudemment ; évident → évidemment",
               "谨慎的 → 谨慎地；明显的 → 显然",
               "-ent → -emment"
+            ],
+            [
+              "Elle parle cour{a:amment} l'italien.",
+              "她意大利语说得很流利。",
+              "courant → couramment"
+            ],
+            [
+              "Il marche lent{a:ement}.",
+              "他走得很慢。",
+              "lent 按普通规则 → lentement，不写 *lemment"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "text": "这些副词的形式要单独记：① 改词干：gentil → gentiment；bref → brièvement。② 加 -ément：précis → précisément、énorme → énormément、profond → profondément、confus → confusément、commun → communément、intense → intensément。③ 以 -é 结尾的形容词直接加 -ment：aisé → aisément。④ 完全不同的词：bon → bien；mauvais → mal；rapide → vite（也说 rapidement）。",
+          "formula": [
+            "gentil → gent{a:iment} · bref → bri{a:èvement}",
+            "précis → précis{a:ément} · énorme → énorm{a:ément} · profond → profond{a:ément}",
+            "bon → {a:bien} · mauvais → {a:mal}"
+          ],
+          "ex": [
+            [
+              "Elle m'a parlé très gent{a:iment}.",
+              "她跟我说话很和气。",
+              "gentil → gentiment（特殊形式）"
+            ],
+            [
+              "Je vous remercie énorm{a:ément}.",
+              "非常感谢您。",
+              "énorme → énormément（加 -ément）"
+            ],
+            [
+              "Il a répondu bri{a:èvement}.",
+              "他简短地回答了。",
+              "bref → brièvement"
+            ]
+          ]
+        },
+        {
+          "index": 3,
+          "text": "简单时态：放在动词后。复合时态：bien、mal、déjà、beaucoup、trop、souvent、toujours 等短副词放在助动词和过去分词之间，较长的 -ment 副词多放在过去分词后。修饰形容词或另一个副词时放在它前面。",
+          "formula": [
+            "简单时态：动词 + 副词（Il vient souvent）",
+            "复合时态：助动词 + bien / déjà / souvent / trop + 过去分词",
+            "长 -ment 副词、地点 / 时间副词：过去分词 + 副词"
+          ],
+          "ex": [
+            [
+              "J'{v:ai} bien {v:dormi}.",
+              "我睡得很好。",
+              "短副词 bien 放在助动词和过去分词之间"
+            ],
+            [
+              "Il {v:a répondu} poliment.",
+              "他很有礼貌地回答了。",
+              "较长的 -ment 副词放在过去分词后"
+            ],
+            [
+              "Je l'{v:ai cherché} partout.",
+              "我到处都找过了。",
+              "地点副词放在过去分词后"
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "text": "① 副词 tout（非常、完全）的配合看读音：阳性形容词前不变（tout content、tout seuls）；元音或哑音 h 开头的阴性形容词前也不变（tout étonnée、tout heureuse）；辅音或嘘音 h 开头的阴性形容词前要变成 {a:toute(s)}（toute contente、toutes honteuses）。② très 修饰形容词和副词，beaucoup 修饰动词（不说 *très aimer）。③ 一些形容词直接作副词用，永远不变：coûter cher、parler fort、voir juste、travailler dur。④ 书面语里 peut-être、sans doute、à peine、aussi（因此）放在句首时主谓倒装；口语说 Peut-être qu'il viendra。",
+          "formula": [
+            "{a:tout} + 阳性 / 元音或哑音 h 开头的阴性形容词（tout étonnée）",
+            "{a:toute(s)} + 辅音或嘘音 h 开头的阴性形容词（toute contente、toutes honteuses）",
+            "形容词作副词不变：coûter cher、parler fort、voir juste"
+          ],
+          "ex": [
+            [
+              "Elle était {a:toute} contente.",
+              "她高兴极了。",
+              "contente 以辅音开头 → toute 配合"
+            ],
+            [
+              "{k:Peut-être} {v:viendra-t-il} demain.",
+              "他也许明天来。",
+              "书面：peut-être 位于句首 → 主谓倒装"
+            ],
+            [
+              "Elle est restée {a:tout} étonnée.",
+              "她一直惊讶不已。",
+              "étonnée 以元音开头 → tout 不变"
+            ],
+            [
+              "Ces billets coûtent {a:cher}.",
+              "这些票很贵。",
+              "cher 作副词不变，不写 *chers"
             ]
           ]
         }
@@ -2121,6 +2805,12 @@
           "right": "Je l'ai cherché partout.",
           "why": "按短副词的位置放在助动词和分词之间。地点和时间副词（partout、ici、hier、tard）放在过去分词后。",
           "tag": "t3"
+        },
+        {
+          "wrong": "Elles étaient tout honteuses.",
+          "right": "Elles étaient {a:toutes} honteuses.",
+          "why": "想说「她们羞愧极了」→ 记得 tout 在元音前不变，看到 h 开头就当元音处理 → honte 的 h 是嘘音 h，按辅音处理，tout 要配合成 toutes。",
+          "tag": "r4"
         }
       ],
       "exceptions": [
@@ -2134,7 +2824,7 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "引出原因从句（后接直陈式）的连词各有分工：{k:parce que} 回答 pourquoi，提供对方不知道的原因，一般放在主句后；{k:car} 用于书面，补充解释，只能放在后半句；{k:comme} 只能放在句首，先交代原因再说结果；{k:puisque}（既然）引出对方已知或显而易见的原因；{k:étant donné que}、{k:vu que} 较正式，强调「鉴于」。",
+          "text": "引出原因从句（后接直陈式）的连词各有分工：{k:parce que} 回答 pourquoi，提供对方不知道的原因，一般放在主句后，也是唯一能单独回答问题的（— Pourquoi ? — Parce que…）；{k:car} 用于书面，补充解释，只能放在后半句；{k:comme} 只能放在句首，先交代原因再说结果；{k:puisque}（既然）引出对方已知或显而易见的原因；{k:étant donné que}、{k:vu que} 较正式，强调「鉴于」。",
           "formula": [
             "{k:parce que} / {k:puisque} / {k:étant donné que} / {k:vu que} + 直陈式",
             "{k:Comme} + 原因（句首）, 结果；结果 , {k:car} + 原因（句中）"
@@ -2179,6 +2869,11 @@
               "Le vol est retardé {p:en raison de} la grève.",
               "因罢工，航班延误。",
               "正式公告用 en raison de"
+            ],
+            [
+              "{p:Faute de} temps, je n'ai pas pu finir.",
+              "因为没时间，我没能做完。",
+              "faute de + 无冠词名词 = 由于缺少"
             ]
           ]
         },
@@ -2199,6 +2894,11 @@
               "Il a plu toute la nuit, {k:si bien que} la route {v:est} fermée.",
               "下了一整夜雨，以致道路封闭了。",
               "si bien que + 直陈式"
+            ],
+            [
+              "Le magasin était fermé ; {k:par conséquent}, nous sommes rentrés.",
+              "商店关门了，因此我们回家了。",
+              "par conséquent：书面语的「因此」"
             ]
           ]
         },
@@ -2219,6 +2919,41 @@
               "Il y avait {k:tant de} monde {k:qu'}on ne pouvait pas entrer.",
               "人多得进不去。",
               "tant de + 名词 + que"
+            ],
+            [
+              "Il a {k:tellement} travaillé {k:qu'}il {v:est tombé} malade.",
+              "他工作太拼命，结果病倒了。",
+              "动词 + tellement + que + 直陈式"
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "text": "原因：étant donné（+ 名词，不变形）、étant donné que、du fait de / du fait que；sous prétexte que（借口，说话人并不相信）；d'autant plus que（何况、尤其因为）。结果：d'où + 名词；c'est la raison pour laquelle；句首的 aussi（因此）后面主谓倒装。",
+          "formula": [
+            "原因：{k:étant donné} + 名词 · {k:étant donné que} / {k:sous prétexte que} / {k:d'autant plus que} + 直陈式",
+            "结果：{k:d'où} + 名词 · {k:c'est la raison pour laquelle} · 句首 {k:Aussi} + 倒装"
+          ],
+          "ex": [
+            [
+              "{k:Étant donné} les circonstances, la réunion est reportée.",
+              "鉴于目前的情况，会议推迟。",
+              "étant donné + 名词，不变形（书面）"
+            ],
+            [
+              "Il n'est pas venu {k:sous prétexte qu'}il {v:avait} trop de travail.",
+              "他借口工作太多没有来。",
+              "sous prétexte que + 直陈式：说话人不信这个理由"
+            ],
+            [
+              "Les prix ont augmenté, {k:d'où} le mécontentement des clients.",
+              "价格涨了，所以顾客不满。",
+              "d'où + 名词 = 由此产生"
+            ],
+            [
+              "Le projet était risqué ; {k:aussi} {v:a-t-il} hésité.",
+              "这个项目有风险，因此他犹豫了。",
+              "句首 aussi（因此）→ 书面倒装"
             ]
           ]
         }
@@ -2327,16 +3062,43 @@
         "non que / non pas que + 虚拟式：否认一个原因（Je ne viens pas, non que je sois fâché, mais je suis fatigué）。",
         "d'autant plus que：何况、尤其因为（加强原因）：Je suis d'autant plus content qu'il est venu de loin。",
         "句首 aussi（因此）在书面语里要倒装：Aussi a-t-il démissionné。"
-      ]
+      ],
+      "intro": "表示原因和结果的词按句法分成四类：连词 + 直陈式（{k:parce que}、puisque、comme、car）；介词 + 名词或不定式（{p:grâce à}、à cause de、faute de、à force de）；句间副词（donc、par conséquent、en effet）；以及少数接虚拟式的否定原因（non que）。同一类里的词再按三点区分：能放在句子的什么位置，原因带来的结果是好是坏，对方是否已经知道这个原因。"
     },
     "opposition-concession": {
       "category": "clause",
       "rulesPatch": [
         {
-          "index": 1,
-          "text": "让步从句：{k:bien que}、{k:quoique}（虽然、尽管）+ 虚拟式——事情虽然存在，但被当作一个「不起作用的条件」；{k:même si}（即使）+ 直陈式。even if 和 although 在法语里语式不同，这是最高频的考点。",
+          "index": 0,
+          "text": "mais；alors que、tandis que + 直陈式；en revanche、au contraire、par contre（口语）；contrairement à + 名词；au lieu de + 不定式。",
           "formula": [
-            "{k:bien que} / {k:quoique} + 虚拟式",
+            "{k:alors que} / {k:tandis que} + 直陈式（对比两件事）",
+            "句间：{k:en revanche} / {k:au contraire} / {k:par contre} · {p:contrairement à} + 名词 · {p:au lieu de} + 不定式"
+          ],
+          "ex": [
+            [
+              "Mon frère adore le sport, {k:alors que} moi, je {v:préfère} lire.",
+              "我哥哥酷爱运动，而我更喜欢看书。",
+              "alors que + 直陈式：对比两种不同情况"
+            ],
+            [
+              "{p:Au lieu de} regarder la télé, tu devrais sortir.",
+              "你别看电视了，该出去走走。",
+              "au lieu de + 不定式 = 不……而……"
+            ],
+            [
+              "{p:Contrairement à} son frère, elle déteste le sport.",
+              "和她哥哥相反，她讨厌运动。",
+              "contrairement à + 名词"
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "text": "让步从句四个最常考的边界：① {k:bien que} / {k:quoique}（连写，= 尽管）+ 虚拟式：事情虽然存在，却被当作一个「不起作用的条件」。② {k:quoi que}（分写，= 无论什么）+ 虚拟式：Quoi que tu fasses, je te soutiendrai。③ {k:même si}（即使）+ 直陈式，从不接虚拟式，也不接条件式；+ 未完成过去时或愈过去时表示假设的让步。④ 主语相同时可以省略主语和 être：Bien que fatiguée, elle a terminé（bien que + 形容词或分词）。",
+          "formula": [
+            "{k:bien que} / {k:quoique} + 虚拟式（尽管）",
+            "{k:quoi que} + 虚拟式（无论什么）",
             "{k:même si} + 直陈式（不接虚拟式、不接条件式）"
           ],
           "ex": [
@@ -2349,6 +3111,16 @@
               "{k:Même si} tu {v:insistes}, je ne changerai pas d'avis.",
               "即使你坚持，我也不会改变主意。",
               "même si + 直陈式"
+            ],
+            [
+              "{k:Quoi que} tu {v:fasses}, je te soutiendrai.",
+              "无论你做什么，我都会支持你。",
+              "quoi que 分写 = 无论什么，+ 虚拟式"
+            ],
+            [
+              "{k:Bien que} fatiguée, elle a terminé son rapport.",
+              "尽管很累，她还是完成了报告。",
+              "主语相同可省略：bien que + 形容词"
             ]
           ]
         },
@@ -2369,15 +3141,21 @@
               "Il était malade ; {k:pourtant}, il est venu.",
               "他病了，然而他还是来了。",
               "pourtant 连接两句"
+            ],
+            [
+              "Il a {k:quand même} réussi son examen.",
+              "他还是考过了。",
+              "quand même 放在助动词后：还是、仍然"
             ]
           ]
         },
         {
           "index": 3,
-          "text": "三个高阶让步结构：① {k:avoir beau} + 不定式（怎么……也没用），后面直接接结果，不再加 mais；② {k:sans que} + 虚拟式（没有……就）；③ {k:quel que soit} + 名词（无论……是什么），quel 和名词配合，soit 随名词单复数变 soient。",
+          "text": "四个高阶让步结构：① {k:avoir beau} + 不定式（怎么……也没用），avoir 变位，后面直接接结果，不再加 mais。② {k:sans que} + 虚拟式（没有……就）。③ {k:quel que soit} + 名词（无论……是什么）：分开写，quel 和名词配合，soit 随名词单复数变 soient。④ {k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式（不管多么）：Si riche qu'il soit…；tout + 形容词 + que 传统上接直陈式，现代也常接虚拟式（Tout riche qu'il est / qu'il soit），两种都对。",
           "formula": [
-            "{k:avoir beau} + 不定式 , 结果（不加 mais）",
-            "{k:sans que} + 虚拟式；{k:quel}(le)(s) {k:que} {v:soit} / {v:soient} + 名词"
+            "{k:avoir beau} + 不定式 , 结果（不加 mais）· {k:sans que} + 虚拟式",
+            "{k:quel}(le)(s) {k:que} {v:soit} / {v:soient} + 名词",
+            "{k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式（不管多么）"
           ],
           "ex": [
             [
@@ -2389,6 +3167,42 @@
               "{k:Quelle que} {v:soit} la météo, nous partirons demain.",
               "不管天气怎样，我们明天都出发。",
               "quelle 和 la météo 配合"
+            ],
+            [
+              "{k:Si} riche {k:qu'}il {v:soit}, il n'est pas heureux.",
+              "不管他多有钱，他都不幸福。",
+              "si + 形容词 + que + 虚拟式"
+            ],
+            [
+              "{k:Quels que} {v:soient} vos arguments, je ne céderai pas.",
+              "不管您有什么理由，我都不会让步。",
+              "quels 与 arguments 配合，soient 用复数"
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "text": "encore que + 虚拟式（书面）；il n'empêche que + 直陈式（尽管如此）；tout de même、malgré tout；or（然而，引出一个转折的事实）。même si + 未完成过去时或愈过去时表示假设的让步。aussi / si + 形容词 + que + 虚拟式（不管多么）；que … ou que … + 虚拟式（无论……还是……）。",
+          "formula": [
+            "{k:encore que} + 虚拟式 · {k:il n'empêche que} + 直陈式",
+            "{k:même si} + 未完成过去时 / 愈过去时 → 条件式（假设的让步）",
+            "{k:que} … {k:ou que} … + 虚拟式（无论……还是……）"
+          ],
+          "ex": [
+            [
+              "{k:Même s'}il {v:avait} le temps, il ne viendrait pas.",
+              "就算他有时间，他也不会来。",
+              "même si + 未完成过去时 → 条件式：假设的让步"
+            ],
+            [
+              "Il est très occupé ; {k:il n'empêche qu'}il {v:aurait pu} téléphoner.",
+              "他是很忙，可他还是可以打个电话的。",
+              "il n'empêche que 后接直陈式或条件式，不接虚拟式（这里是表责备的条件式过去时）"
+            ],
+            [
+              "{k:Qu'}il {v:pleuve} {k:ou qu'}il fasse beau, elle court tous les matins.",
+              "不管下雨还是天晴，她每天早上都跑步。",
+              "que … ou que … + 虚拟式"
             ]
           ]
         }
@@ -2488,6 +3302,11 @@
               "Il marche doucement {p:pour} {k:ne pas} réveiller les enfants.",
               "他轻轻地走，免得吵醒孩子。",
               "pour ne pas + 不定式"
+            ],
+            [
+              "Il économise {p:en vue d'}acheter une maison.",
+              "他攒钱是为了买房。",
+              "en vue de + 不定式（正式）"
             ]
           ]
         },
@@ -2507,6 +3326,11 @@
               "Il parle lentement {k:afin que} tout le monde le {v:comprenne}.",
               "他说得很慢，好让大家都听懂。",
               "afin que + 虚拟式"
+            ],
+            [
+              "Je te prête ma voiture {k:pour que} tu {v:sois} à l'heure.",
+              "我把车借给你，好让你准时到。",
+              "pour que + 虚拟式（être → sois）"
             ]
           ]
         },
@@ -2527,6 +3351,11 @@
               "Elle a fermé la fenêtre {k:de peur que} le chat ne {v:s'échappe}.",
               "她关上窗户，免得猫跑掉。",
               "ne 是赘词，不表示否定"
+            ],
+            [
+              "Parle doucement, {k:de crainte qu'}on ne t'{v:entende}.",
+              "小声点说，免得被人听到。",
+              "de crainte que + 赘词 ne + 虚拟式"
             ]
           ]
         },
@@ -2547,6 +3376,36 @@
               "Parle fort, {k:de sorte que} tout le monde t'{v:entende}.",
               "大声说，好让大家都听见。",
               "de sorte que + 虚拟式 = 目的"
+            ],
+            [
+              "Il a parlé fort, {k:de sorte que} tout le monde l'{v:a entendu}.",
+              "他说得很大声，结果大家都听到了。",
+              "de sorte que + 直陈式 = 已发生的结果，不是目的"
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "text": "faire en sorte que + 虚拟式（设法使）；viser à、chercher à + 不定式；口语 histoire de + 不定式。两个并列的目的，第二个只用 que。想避免的事也可以说 pour que … ne … pas。",
+          "formula": [
+            "{k:faire en sorte que} + 虚拟式 · {k:viser à} / {k:chercher à} + 不定式",
+            "pour que A et {k:que} B + 虚拟式（第二个目的只用 que）"
+          ],
+          "ex": [
+            [
+              "{k:Fais en sorte que} tout {v:soit} prêt à huit heures.",
+              "你想办法在八点前把一切准备好。",
+              "faire en sorte que + 虚拟式 = 设法使"
+            ],
+            [
+              "Parle plus fort {k:pour que} tout le monde t'entende et {k:que} personne ne se {v:plaigne}.",
+              "大声点说，让大家都听见，免得有人抱怨。",
+              "并列的第二个目的只用 que，仍接虚拟式"
+            ],
+            [
+              "Cette réforme {k:vise à} réduire les inégalités.",
+              "这项改革旨在减少不平等。",
+              "viser à + 不定式（议论文常用）"
             ]
           ]
         }
@@ -2638,6 +3497,11 @@
               "Le chanteur {v:donnerait} un concert à Paris l'an prochain.",
               "据说这位歌手明年将在巴黎开演唱会。",
               "将来的事 → 条件式现在时"
+            ],
+            [
+              "{p:Selon} la presse, le ministre {v:quitterait} le gouvernement.",
+              "据媒体报道，这位部长将离开政府。",
+              "selon + 来源 + 条件式：未经证实"
             ]
           ]
         },
@@ -2657,12 +3521,17 @@
               "Le voleur {v:serait entré} par la fenêtre.",
               "据称窃贼是从窗户进来的。",
               "être 动词 → serait entré"
+            ],
+            [
+              "Deux personnes {v:seraient entrées} dans la banque.",
+              "据称有两个人进入了银行。",
+              "être 动词：过去分词与 deux personnes 配合"
             ]
           ]
         },
         {
           "index": 2,
-          "text": "同一个消息，用直陈式表示已经确认的事实，用条件式表示有所保留。新闻里常配合消息来源：{p:selon}、{p:d'après} + 来源，或 de source policière、selon nos informations 等。",
+          "text": "同一个消息，用直陈式表示已经确认的事实，用条件式表示有所保留。新闻里常配合消息来源：{p:selon}、{p:d'après} + 来源，或 de source policière、selon nos informations 等。一个来源标记就够了，切忌叠床架屋：il paraît que、on dit que 本身已经表示「听说」，后面一般用直陈式；不要写成 *Selon X, il paraît que… 再加条件式。",
           "formula": [
             "直陈式 = 已证实；条件式 = 未证实、有保留",
             "{p:selon} / {p:d'après} + 消息来源 + 条件式"
@@ -2677,6 +3546,11 @@
               "Le ministre {v:aurait démissionné}.",
               "据称部长已经辞职。",
               "条件式：尚未证实"
+            ],
+            [
+              "{k:Il paraît qu'}il {v:est} malade.",
+              "听说他病了。",
+              "il paraît que 已表「听说」→ 直陈式"
             ]
           ]
         }
@@ -2736,6 +3610,12 @@
           "right": "Le ministre l'a confirmé : la réforme {v:a été adoptée} hier.",
           "why": "消息已经被正式确认，就不该再用表示保留的条件式；而且过去的事要用过去时。",
           "tag": "r2"
+        },
+        {
+          "wrong": "Selon le journal, il paraît que le maire aurait démissionné.",
+          "right": "{p:Selon} le journal, le maire {v:aurait démissionné}.",
+          "why": "想把「据报纸说、听说、可能」都表达出来 → 叠用了 selon、il paraît que 和条件式 → 一个来源标记就够：selon + 条件式，或 il paraît que + 直陈式。",
+          "tag": "t0"
         }
       ],
       "exceptions": [
@@ -2763,6 +3643,11 @@
               "un film américain, une porte ouverte",
               "一部美国电影，一扇开着的门",
               "国籍、分词 → 名词后"
+            ],
+            [
+              "une chemise {a:blanche} et une jupe {a:noire}",
+              "一件白衬衫和一条黑裙子",
+              "颜色放在名词后，并与名词配合"
             ]
           ]
         },
@@ -2783,6 +3668,41 @@
               "les trois premiers jours",
               "头三天",
               "数词和序数词在前"
+            ],
+            [
+              "une {a:jolie} robe {a:rouge}",
+              "一条漂亮的红裙子",
+              "两个形容词一前一后：jolie（BAGS）在前，颜色在后"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "text": "放在前面多是引申义，放在后面是本义：un grand homme（伟人）/ un homme grand（高个子）；un ancien collègue（以前的同事）/ un meuble ancien（古老的家具）；ma propre chambre（我自己的房间）/ une chambre propre（干净的房间）；un pauvre homme（可怜的人）/ un homme pauvre（穷人）；la seule solution（唯一的办法）/ une femme seule（独自一人的女人）；mon cher ami（亲爱的）/ un livre cher（贵的）；un curieux voisin（奇怪的）/ un voisin curieux（好奇的）。",
+          "formula": [
+            "名词前 = 引申 / 主观义（un {a:grand} homme 伟人）",
+            "名词后 = 本义 / 客观义（un homme {a:grand} 高个子）"
+          ],
+          "ex": [
+            [
+              "C'est mon {a:ancien} professeur.",
+              "这是我以前的老师。",
+              "ancien 在前 = 以前的（不是「年老的」）"
+            ],
+            [
+              "Je l'ai vu de mes {a:propres} yeux.",
+              "这是我亲眼看见的。",
+              "propre 在前 = 自己的；在后 = 干净的"
+            ],
+            [
+              "C'est un meuble {a:ancien}.",
+              "这是一件古董家具。",
+              "ancien 在后 = 古老的（本义）"
+            ],
+            [
+              "Je voudrais une chambre {a:propre}.",
+              "我想要一间干净的房间。",
+              "propre 在后 = 干净的"
             ]
           ]
         },
@@ -2803,6 +3723,16 @@
               "C'est le {a:dernier} métro.",
               "这是末班地铁。",
               "序列中的最后一个 → 名词前"
+            ],
+            [
+              "Je partirai lundi {a:prochain}.",
+              "我下周一出发。",
+              "说日期 → 名词后"
+            ],
+            [
+              "C'est la {a:dernière} fois que je te le dis.",
+              "这是我最后一次跟你说。",
+              "序列中的最后一次 → 名词前"
             ]
           ]
         },
@@ -2823,6 +3753,16 @@
               "{p:de} beaux jardins",
               "一些漂亮的花园",
               "形容词在前 → des 变 de"
+            ],
+            [
+              "un {a:nouvel} hôtel, un {a:vieil} homme",
+              "一家新酒店，一位老人",
+              "哑音 h 开头的阳性单数名词前 → nouvel、vieil"
+            ],
+            [
+              "Elle a {p:de} bonnes idées.",
+              "她有些好主意。",
+              "形容词 + 复数名词 → des 变 de（规范书面语）"
             ]
           ]
         }
@@ -2932,6 +3872,11 @@
               "une tarte {p:aux} pommes",
               "苹果挞",
               "à 表示配料"
+            ],
+            [
+              "la fille {p:aux} yeux bleus",
+              "蓝眼睛的女孩",
+              "à 表示特征（与 les 缩合成 aux）"
             ]
           ]
         },
@@ -2952,6 +3897,11 @@
               "Ma montre avance {p:de} cinq minutes.",
               "我的表快五分钟。",
               "de 表示差额"
+            ],
+            [
+              "Les prix ont augmenté {p:de} 3 %.",
+              "价格上涨了 3%。",
+              "de 表示差额（变化的幅度）"
             ]
           ]
         },
@@ -2971,6 +3921,11 @@
               "Coupe le gâteau {p:en} six.",
               "把蛋糕切成六块。",
               "en + 分割"
+            ],
+            [
+              "une table {p:en} bois",
+              "一张木桌",
+              "en + 无冠词名词表示材料"
             ]
           ]
         },
@@ -2991,6 +3946,37 @@
               "Il a fini {p:par} accepter.",
               "他最终接受了。",
               "finir par + 不定式"
+            ],
+            [
+              "Je l'ai rencontré {p:par} hasard.",
+              "我偶然遇到了他。",
+              "par + 动机 / 偶然"
+            ]
+          ]
+        },
+        {
+          "index": 4,
+          "text": "目的地和对象：le train pour Nice、un cadeau pour toi。原因：fermé pour travaux、condamné pour vol、connu pour ses vins。预计的时长：partir pour trois jours。",
+          "formula": [
+            "{p:pour} + 目的地 / 对象（le train pour Nice、un cadeau pour toi）",
+            "{p:pour} + 原因名词（fermé pour travaux）· {p:pour} + {v:avoir} + 过去分词（因为做过）",
+            "partir / venir + {p:pour} + 预计时长"
+          ],
+          "ex": [
+            [
+              "Le magasin est fermé {p:pour} travaux.",
+              "商店因装修停业。",
+              "pour + 名词表示原因（公告常用）"
+            ],
+            [
+              "Il a été puni {p:pour} {v:avoir menti}.",
+              "他因为撒谎受了惩罚。",
+              "pour + 不定式过去时 = 原因（已做过的事）"
+            ],
+            [
+              "C'est le train {p:pour} Nice.",
+              "这是开往尼斯的火车。",
+              "pour + 目的地"
             ]
           ]
         }
@@ -3084,6 +4070,11 @@
               "Je l'ai vu {p:à} la télévision.",
               "我在电视上看到他了。",
               "固定说法 à la télévision"
+            ],
+            [
+              "J'ai lu cet article {p:sur} Internet.",
+              "我在网上读到这篇文章。",
+              "Internet 看作开放平面 → sur"
             ]
           ]
         },
@@ -3104,6 +4095,61 @@
               "Il s'est assis entre Paul et Marie.",
               "他坐在保罗和玛丽中间。",
               "entre 用于两者之间"
+            ],
+            [
+              "La lampe est {p:au-dessus de} la table.",
+              "灯在桌子上方。",
+              "au-dessus de = 在上方、不接触；sur 是贴着表面"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "text": "à l'intérieur de / à l'extérieur de；hors de、en dehors de（在……之外）；au-delà de（越过）；à travers（穿过）；vers（朝）；jusqu'à（直到）；à partir de（从……起）；aux alentours de、dans les environs de（在……附近）。",
+          "formula": [
+            "{p:à l'intérieur de} / {p:à l'extérieur de} / {p:hors de} / {p:en dehors de} + 名词",
+            "{p:à travers} / {p:vers} / {p:jusqu'à} / {p:au-delà de} + 名词（方向、范围）"
+          ],
+          "ex": [
+            [
+              "Le sentier passe {p:à travers} la forêt.",
+              "小路穿过森林。",
+              "à travers = 穿过（不加 de）"
+            ],
+            [
+              "Ils habitent {p:en dehors de} la ville.",
+              "他们住在城外。",
+              "en dehors de = 在……之外"
+            ],
+            [
+              "Le bus va {p:jusqu'à} la gare.",
+              "公交车一直开到火车站。",
+              "jusqu'à = 直到（终点）"
+            ]
+          ]
+        },
+        {
+          "index": 3,
+          "text": "后面不接名词：ici、là、là-bas；ailleurs（别处）；partout、nulle part、quelque part；dedans / dehors；dessus / dessous；en haut / en bas；devant / derrière；loin、près。",
+          "formula": [
+            "介词 + 名词：{p:sur} la table · {p:dans} la boîte · {p:sous} le lit",
+            "副词单用：dessus · dedans · dessous · partout · nulle part（不接名词）"
+          ],
+          "ex": [
+            [
+              "Il fait froid dehors.",
+              "外面很冷。",
+              "dehors 是副词，单独使用，不接名词"
+            ],
+            [
+              "Je l'{v:ai cherché} partout.",
+              "我到处都找过了。",
+              "地点副词 partout 放在过去分词后"
+            ],
+            [
+              "— Le chat est {p:sur} le lit ? — Oui, il est dessus.",
+              "——猫在床上吗？——对，就在上面。",
+              "sur + 名词；不接名词时改用副词 dessus"
             ]
           ]
         }
@@ -3202,10 +4248,11 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "{v:devoir} 有两大意思：① 义务（必须）：Je dois partir；② 推测（想必、大概）：Il doit être malade（现在）、Elle {v:a dû} oublier（过去，「她准是忘了」）。条件式的 devoir：tu {v:devrais}（建议，你应该）、Le train {v:devrait} arriver à 8 h（预计）；条件式过去时 j'{v:aurais dû}（本该做而没做，表示遗憾或责备）。",
+          "text": "{v:devoir} 的意思随时态变化：① 现在时：义务（Je dois partir）或推测（Il doit être malade，他想必是病了）。② 复合过去时：不得不（J'ai dû partir tôt），或对过去的推测（Elle {v:a dû} oublier，她准是忘了），看上下文。③ 未完成过去时：原计划要、本来应该（Il devait venir, mais…），常暗示结果没做到。④ 条件式现在时：建议（tu {v:devrais}，你应该）或预计（Le train devrait arriver à 8 h）。⑤ 条件式过去时：本该做而没做，表示遗憾或责备（j'{v:aurais dû}）。",
           "formula": [
-            "义务：{v:devoir} + 不定式；推测：{v:doit} / {v:a dû} + 不定式",
-            "建议：{v:devrais}；遗憾 / 责备：{v:aurais dû} + 不定式"
+            "义务 / 推测：{v:doit} + 不定式 · 过去推测：{v:a dû} + 不定式",
+            "原计划：{v:devait} + 不定式 · 建议 / 预计：{v:devrait} + 不定式",
+            "遗憾 / 责备：{v:aurait dû} + 不定式"
           ],
           "ex": [
             [
@@ -3217,6 +4264,16 @@
               "J'{v:aurais dû} t'écouter.",
               "我本该听你的。",
               "aurais dû = 本该（实际没做）"
+            ],
+            [
+              "Il {v:devait} venir, mais il a eu un empêchement.",
+              "他本来要来的，但临时有事。",
+              "未完成过去时 devait = 原计划要（结果没做到）"
+            ],
+            [
+              "Le train {v:devrait} arriver à huit heures.",
+              "火车预计八点到。",
+              "条件式 devrait = 预计"
             ]
           ]
         },
@@ -3237,6 +4294,41 @@
               "{k:Il se peut qu'}il {v:pleuve}.",
               "可能会下雨。",
               "il se peut que + 虚拟式"
+            ],
+            [
+              "{v:Puis}-je vous aider ?",
+              "我能帮您吗？",
+              "pouvoir 的 je 倒装只用 puis-je"
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "text": "avoir le droit de、il est permis de、il est interdit de；être obligé de；être capable de、arriver à（做得到）、avoir du mal à（很难做到）。",
+          "formula": [
+            "{v:avoir} le droit {p:de} / {v:être} obligé {p:de} / il est interdit {p:de} + 不定式",
+            "{v:être} capable {p:de} / {v:arriver} {p:à} / {v:avoir} du mal {p:à} + 不定式（能力）"
+          ],
+          "ex": [
+            [
+              "Tu n'as pas le droit {p:de} sortir.",
+              "你没有权利出去。",
+              "avoir le droit de + 不定式 = 被允许"
+            ],
+            [
+              "J'ai du mal {p:à} me concentrer.",
+              "我很难集中注意力。",
+              "avoir du mal à + 不定式 = 很难做到"
+            ],
+            [
+              "Il n'{v:arrive} pas {p:à} dormir.",
+              "他怎么也睡不着。",
+              "arriver à + 不定式 = 做得到"
+            ],
+            [
+              "Tu n'es pas obligé {p:de} venir.",
+              "你不必来。",
+              "「不必」= ne pas être obligé de；il ne faut pas 是「不许」"
             ]
           ]
         },

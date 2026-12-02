@@ -27,7 +27,7 @@ import {
   updateCustomGrammarPoint,
 } from "../../store/grammar-custom";
 import { useStore } from "../../store/store";
-import { MarkLegend, RichGrammarText } from "../../pages/grammar/RichGrammar";
+import { MarkLegend, RichGrammarText, RuleBody } from "../../pages/grammar/RichGrammar";
 import { toast } from "../Toast";
 import { lessonToOverlayTexts } from "./convert";
 import { DrillEditor, emptyDrillDraft, type TagChoice } from "./DrillEditor";
@@ -725,11 +725,7 @@ export function GrammarForm(props: GrammarFormProps) {
               <b>
                 {i + 1}. <RichGrammarText text={r.h} />
               </b>
-              {r.text.trim() && (
-                <p>
-                  <RichGrammarText text={r.text} />
-                </p>
-              )}
+              {r.text.trim() && <RuleBody text={r.text} compact />}
               {lines(r.formula).map((f) => (
                 <p key={f} className="gram-formula" lang="fr">
                   <RichGrammarText text={f} />

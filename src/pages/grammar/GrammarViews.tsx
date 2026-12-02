@@ -62,7 +62,7 @@ import {
 import { GRAMMAR_VIEW_KEY, GrammarDeckList, rememberGrammarView } from "./GrammarDecks";
 import { NoDrillsCard, OverlaySection, PointActions } from "./PointUser";
 import { KIND_LABEL, KIND_ORDER, LEVELS, scrollAndFlash, scrollToSection, status, tagNumber, titleOf, type StartRound } from "./helpers";
-import { FormulaBlock, GrammarTableView, MarkLegend, PitfallList, pointHasMarks, RichGrammarText } from "./RichGrammar";
+import { ExceptionItem, FormulaBlock, GrammarTableView, MarkLegend, PitfallList, pointHasMarks, RichGrammarText, RuleBody } from "./RichGrammar";
 
 type DiscourseFilter = "all" | "b2" | "fix" | "todo";
 
@@ -1255,9 +1255,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                     </button>
                   )}
                 </header>
-                <p className="gram-rule-text">
-                  <RichGrammarText text={r.text} />
-                </p>
+                <RuleBody text={r.text} />
                 {r.formula && r.formula.length > 0 && <FormulaBlock formulas={r.formula} />}
                 {tablesFor(i).map((t, k) => (
                   <GrammarTableView key={k} table={t} />
@@ -1282,7 +1280,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
               <ul>
                 {point.exceptions.map((x, k) => (
                   <li key={k}>
-                    <RichGrammarText text={x} />
+                    <ExceptionItem text={x} />
                   </li>
                 ))}
               </ul>
