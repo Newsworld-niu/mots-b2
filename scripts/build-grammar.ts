@@ -33,7 +33,7 @@ import {
   type GrammarWalk,
   type OrderDrill,
 } from "../src/lib/grammar.ts";
-import { checkSections, projectRuleText, sectionTexts } from "./grammar/sections.ts";
+import { projectRuleText, resolveStructuredRule, sectionTexts } from "./grammar/sections.ts";
 import { parseWritten, type Problem } from "./grammar/written.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -135,15 +135,9 @@ function checkExamples(where: string, ex: unknown) {
  * next to sections is an error.
  */
 function checkRule(where: string, r: unknown): GrammarRule {
-  const x = r as GrammarRule;
-  if (x && typeof x === "object" && (x.sections !== undefined || x.lead !== undefined)) {
-    if (x.sections === undefined) fail(where, "lead needs sections");
-    const why = checkSections(x.lead, x.sections);
-    if (why) fail(where, why);
-    const text = projectRuleText(x.lead, x.sections!);
-    if (x.text !== undefined && x.text !== text) fail(where, "write either text or lead + sections, not both (text is built from the sections)");
-    x.text = text;
-  }
+  const resolved = resolveStructuredRule(r);
+  if ("error" in resolved) return fail(where, resolved.error);
+  const x = resolved.rule;
   if (!x || typeof x !== "object" || !isStr(x.h) || !isStr(x.text)) fail(where, "a rule needs h and text");
   if (x.formula !== undefined && !isStrList(x.formula)) fail(where, "formula must be a list of strings");
   checkExamples(where, x.ex);
@@ -188,7 +182,8 @@ if (exists("data/grammar/new-points.json")) {
     if (!LEVEL_SET.has(raw.level)) fail(where, `bad level ${raw.level}`);
     if (!isStr(raw.title) || !isStr(raw.fr) || !isStr(raw.intro)) fail(where, "title, fr and intro are required");
     if (!Array.isArray(raw.rules) || !raw.rules.length) fail(where, "rules must be a non-empty list");
-    raw.rules.forEach((r, i) => checkRule(`${where} rule ${i}`, r));
+    // a rule may be written as lead + sections without a text: the text is built from them (as in an enrich patch)
+    raw.rules = raw.rules.map((r, i) => checkRule(`${where} rule ${i}`, r));
     if (!isStrList(raw.traps)) fail(where, "traps must be a list of strings");
     if ("drills" in raw) fail(where, "drills go in drills.json or new-drills/, not with the point");
     ids.add(raw.id);
@@ -260,8 +255,6 @@ for (const file of jsonFiles("data/grammar/enrich")) {
         delete merged.lead;
         if (patch.lead !== undefined) merged.lead = patch.lead;
         merged.sections = patch.sections;
-        // built from the sections by checkRule (the key keeps its place after h)
-        (merged as Partial<GrammarRule>).text = undefined;
       } else if (patch.lead !== undefined) fail(where, `rulesPatch ${n}: lead needs sections`);
       else if (patch.text !== undefined) {
         merged.text = patch.text;
@@ -270,6 +263,10 @@ for (const file of jsonFiles("data/grammar/enrich")) {
       }
       if (patch.formula !== undefined) merged.formula = patch.formula;
       if (patch.ex !== undefined) merged.ex = patch.ex;
+      // a structured rule's text is built again from its sections by checkRule (placed right after h), also when
+      // a later patch only changes its formula or examples
+      // (any sections, also a malformed falsy one, so that checkRule reports what is wrong with them)
+      if (merged.sections !== undefined) delete (merged as Partial<GrammarRule>).text;
       p.rules[n] = checkRule(`${where} rulesPatch ${n}`, merged);
     }
     for (const r of e.appendRules ?? []) p.rules.push(checkRule(`${where} appendRules`, r));

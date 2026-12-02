@@ -142,6 +142,8 @@
 
 - **单源**：同一个补丁项给了 `sections` 就**不能**再写 `text`（构建报错）；`lead` 必须和 `sections` 一起出现。`rules[]` 的条数与下标不变，标签照旧指向它。
 - 小节字段：`title`（顶行粗体小标题）、`subtitle`（顶行弱色副标，需有 `title`）、`group`（同组连续编号；换组从 ① 重新数，组名作为组前导语）、`numbered: false`（无编号分段）。每组最多 8 个编号小节。
+- 编号与标题约束（构建报错）：一串编号小节至少 2 节（只有一节就写 `numbered: false`）；同组里无编号小节之后不能再接编号小节（要另起 `group`）；`title` 中间不能有「：」（只读 `text` 的旧客户端会在第一个「：」处切小标题）；同一个 `contrast` 块里 `tag` 要么每项都有、要么都不写。
+- `new-points.json` 里的新点可以直接写 `{ "h", "lead", "sections", "formula", "ex" }`，**不写** `text`，构建时自动生成并放在 `h` 之后；`text` 与 `sections` 同时出现一律报错。
 - 五种块，按阅读顺序排列：
   - `rule`：中文讲解句。以「：」结尾可引出下一个例词块；没有句末标点时投影自动补「。」。
   - `examples`：法语例词 / 例句（衬线体、`lang="fr"`）。`items` 里是字符串或 `{ fr, ipa?, alt?, zh?, note? }`；`ipa` **不带** `[ ]`；`alt` 是等价说法（显示为 `fr = alt`）。`layout` 省略时：全是短词形 → 流式芯片；有长句、`alt` 或 `zh` → 逐行。`label` 是可选的小引导语。
@@ -149,7 +151,7 @@
   - `contrast`：**两边都正确**的对照（用法、句式、拼写的区别），每项 `{ fr, tag?, note }`，至少两项；不要拿来放错句（错句用 `correction`）。
   - `note`：`tone` 为 `warn`（必须注意）、`reading`（延伸阅读，答题后速览里会折叠）或 `tip`（默认）；`label` 可选（缺省为「注意 / 阅读提示 / 提示」）。
 - 所有字符串叶子都必须非空，`{v/p/c/a/k:…}` 标注规则同第 2 节；同一个例词组里的标注要一致（要么都标，要么都不标）。
-- **迁移旧规则时零删减**：先把旧 `text` 里的法语词形、`[IPA]`、`*错形` 抽成测试基线（见 `scripts/grammar/sections.test.ts`），迁移后断言投影 `text` 与各小节都一个不少。
+- **迁移旧规则时零删减**：`scripts/grammar/origin-rule-baseline.json` 冻结了结构化之前全库 263 条规则原版 `text` 的法语词形、`[IPA]`、`*错形`（`scripts/grammar/make-origin-baseline.ts` 生成）；`scripts/grammar/sections.test.ts` 对每一条带 `sections` 的规则断言投影 `text` 与各小节都一个不少，新迁移的规则自动纳入，无需另写基线。原版 `*错形` 要进 `correction`（或留在中文叶子里的行内 `*错形`）。
 
 ### 中文讲解里的行内写法（未结构化的字段）
 `rules[].text`、`intro`、`decide`、`traps`、`exceptions`、`pitfalls[].why` 和课堂笔记里，只要含中文，前端会自动识别三种行内写法：
@@ -213,7 +215,7 @@
 - `prereq`、`related`、`matrices[].points` 引用的 id 都存在。
 - 所有文本字段匹配 `/\{([vpcak]):([^{}]+)\}/g` 之后不再残留 `{` 或 `}`；`pairs`、`walk.s` 不含花括号。
 - 表格每行单元格数 = 表头数；`pitfalls` 的 `tag` 在范围内，`wrong` ≠ `right`。
-- 结构化规则：补丁项不同时给 `text` 与 `sections`；`correction.wrong` 不带前导 `*`；`examples[].ipa` 不带 `[ ]`；新增或改动的 `[IPA]` / `*错形` 要同步更新 `src/pages/grammar/inline-zh.test.ts` 的全库锁定清单。
+- 结构化规则：补丁项不同时给 `text` 与 `sections`；`correction.wrong` 不带前导 `*`；`examples[].ipa` 不带 `[ ]`。`src/pages/grammar/inline-zh.test.ts` 的全库锁定清单只锁**未结构化**的中文槽位（无 `sections` 的 `rules[].text`、`intro`、`decide`、`traps`、`exceptions`、`pitfalls[].why`）：新增或改动这些槽位里的 `[IPA]` / `*错形` 要同步更新清单；把一条规则迁入 `sections` 时，从清单里删掉它的条目即可（无损由原版基线保证，投影 `text` 的版式由同文件的 `ruleBodyParts` 断言保证）。
 
 ---
 

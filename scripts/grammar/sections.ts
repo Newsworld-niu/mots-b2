@@ -4,7 +4,7 @@
  * pointHasMarks and AI drill generation keep reading the whole explanation. The projected text is shaped like the
  * hand-written ones (« lead：① title：subtitle。… ② … »), so the text layout of RuleBody finds the same steps.
  */
-import { stripGrammarMarks, validateGrammarMarks, type GrammarRuleBlock, type GrammarRuleSection, type GrammarSpecimen } from "../../src/lib/grammar.ts";
+import { stripGrammarMarks, validateGrammarMarks, type GrammarRule, type GrammarRuleBlock, type GrammarRuleSection, type GrammarSpecimen } from "../../src/lib/grammar.ts";
 
 const CIRCLED = "①②③④⑤⑥⑦⑧";
 const BLOCK_KINDS = new Set(["rule", "examples", "correction", "contrast", "note"]);
@@ -27,6 +27,12 @@ const ENDED = /[。！？：；…）」»!?.]$/u;
 const ended = (s: string) => ENDED.test(stripGrammarMarks(s).trim());
 /** A sentence that always ends: « 。 » is added when it has no end mark. */
 const sentence = (s: string) => (ended(s) ? s.trim() : `${s.trim()}。`);
+/**
+ * A list of French specimens as a sentence: like sentence(), no « 。 » after one that ends with its own mark
+ * (« Tu peux les aider ? »), but a bracket closing a translation or a note ends no sentence (« …（我能进来吗）。 »).
+ */
+const SPECIMEN_ENDED = /[。！？…!?.]$/u;
+const specimenSentence = (s: string) => (SPECIMEN_ENDED.test(stripGrammarMarks(s).trim()) ? s.trim() : `${s.trim()}。`);
 /** A lead-in that always opens what follows: « ： » is added unless it ends with a colon or a Chinese sentence end. */
 const leadIn = (s: string) => (/[：:。！？；]$/u.test(stripGrammarMarks(s).trim()) ? s.trim() : `${s.trim()}：`);
 /** The default label of a note shown by the page (RuleSections); a tip has none in the text. */
@@ -53,10 +59,10 @@ export function projectBlock(b: GrammarRuleBlock): string {
     case "rule":
       return sentence(b.text);
     case "examples":
-      return `${b.label ? leadIn(b.label) : ""}${b.items.map(specimenText).join("、")}。`;
+      return `${b.label ? leadIn(b.label) : ""}${specimenSentence(b.items.map(specimenText).join("、"))}`;
     case "correction": {
       const wrong = (Array.isArray(b.wrong) ? b.wrong : [b.wrong]).map((w) => `*${w}`).join("、");
-      return `${wrong} → ${b.right}${b.note ? `（${b.note}）` : ""}。`;
+      return `${wrong} → ${b.note ? `${b.right}（${b.note}）。` : specimenSentence(b.right)}`;
     }
     case "contrast":
       return `${b.label ? leadIn(b.label) : ""}${b.items.map((x) => `${x.fr}（${x.tag ? `${x.tag}：` : ""}${x.note}）`).join("；")}。`;
@@ -69,7 +75,9 @@ export function projectBlock(b: GrammarRuleBlock): string {
 
 /** One section as text (without its number). */
 export function projectSection(s: GrammarRuleSection): string {
-  const body = s.blocks.map(projectBlock).join("");
+  // after a French sentence ending with its own mark (« … aider ? »), a space: the next block never sticks to it
+  // (a « *form » right after « ? » would not be read as a wrong form)
+  const body = s.blocks.map(projectBlock).reduce((out, t) => (/[!?.…]$/u.test(stripGrammarMarks(out)) ? `${out} ${t}` : out + t), "");
   if (!s.title) return body;
   const head = leadIn(s.title);
   return s.subtitle ? `${head}${sentence(s.subtitle)}${body}` : `${head}${body}`;
@@ -97,6 +105,8 @@ export function projectRuleText(lead: string | undefined, sections: readonly Gra
     if (numbered) {
       const last = out.trimEnd().slice(-1);
       if (last && !out.endsWith("\n") && !STEP_BEFORE.has(last)) out = `${out.trimEnd()}。`;
+      // after a French « ? » or « ! » (« … cinéma ? ② »), a space as between French sentences
+      else if (/[!?]$/u.test(out)) out += " ";
       out += `${CIRCLED[n++]} `;
     }
     out += projectSection(s);
@@ -150,6 +160,9 @@ export function checkSections(lead: unknown, sections: unknown): string | null {
   const optStr = (v: unknown, what: string) => (v !== undefined && !isStr(v) ? `${what} must be a non-empty string` : null);
   let group: string | undefined;
   let count = 0;
+  /** Numbered sections in a row of the current group; true once an unnumbered section has followed them. */
+  let runLength = 0;
+  let resumed = false;
   for (const [i, raw] of sections.entries()) {
     const at = `section ${i + 1}`;
     const s = raw as GrammarRuleSection;
@@ -160,10 +173,30 @@ export function checkSections(lead: unknown, sections: unknown): string | null {
       if (why) return why;
     }
     if (s.subtitle !== undefined && s.title === undefined) return `${at}: a subtitle needs a title`;
+    // the text layout of RuleBody takes a step's sub-head up to its first « ： »
+    if (s.title !== undefined && /：/u.test(stripGrammarMarks(s.title).trim().replace(/[：:]$/u, ""))) return `${at}: a title holds no « ： » inside`;
+    // a title is a short head, never a question or a sentence; its lead-in colon is the full-width one
+    if (s.title !== undefined && /[？！?!:]$/u.test(stripGrammarMarks(s.title).trim())) return `${at}: a title never ends with « ？ », « ！ » or « : »`;
     if (s.numbered !== undefined && typeof s.numbered !== "boolean") return `${at}: numbered must be true or false`;
-    if (i === 0 || s.group !== group) count = 0;
+    // a group names a numbered list (the page shows it above the list): an unnumbered section has none
+    if (s.numbered === false && s.group !== undefined) return `${at}: an unnumbered section has no group`;
+    const newGroup = i === 0 || s.group !== group;
+    if (newGroup) {
+      if (i > 0 && runLength === 1) return `section ${i}: a numbered list needs two sections at least (or numbered: false)`;
+      count = 0;
+      runLength = 0;
+      resumed = false;
+    }
     group = s.group;
-    if (s.numbered !== false && ++count > CIRCLED.length) return `${at}: more than ${CIRCLED.length} numbered sections in one group`;
+    if (s.numbered !== false) {
+      // ① ② … of one group must follow each other: after an unnumbered section the count would go on at ②
+      if (resumed) return `${at}: numbered again after an unnumbered section of the same group (start a new group)`;
+      if (++count > CIRCLED.length) return `${at}: more than ${CIRCLED.length} numbered sections in one group`;
+      runLength++;
+    } else if (count > 0) {
+      if (runLength === 1) return `section ${i}: a numbered list needs two sections at least (or numbered: false)`;
+      resumed = true;
+    }
     if (!Array.isArray(s.blocks) || !s.blocks.length) return `${at}: blocks must be a non-empty list`;
     for (const [j, rawB] of s.blocks.entries()) {
       const bt = `${at} block ${j + 1}`;
@@ -198,7 +231,7 @@ export function checkSections(lead: unknown, sections: unknown): string | null {
         case "correction": {
           const wrong = Array.isArray(b.wrong) ? b.wrong : [b.wrong];
           if (!wrong.length || !wrong.every(isStr)) return `${bt}: correction needs wrong`;
-          if (wrong.some((w) => w.trim().startsWith("*"))) return `${bt}: write wrong without the leading « * » (it is added)`;
+          if (wrong.some((w) => stripGrammarMarks(w).trim().startsWith("*"))) return `${bt}: write wrong without the leading « * » (it is added)`;
           if (!isStr(b.right)) return `${bt}: correction needs right`;
           const why = optStr(b.note, `${bt} note`);
           if (why) return why;
@@ -214,6 +247,8 @@ export function checkSections(lead: unknown, sections: unknown): string | null {
             const w = optStr(x.tag, `${bt} tag`);
             if (w) return w;
           }
+          // side by side, a tag on one item only leaves the others out of line
+          if (b.items.some((x) => x.tag !== undefined) && !b.items.every((x) => x.tag !== undefined)) return `${bt}: give a tag to every contrast item or to none`;
           break;
         }
         case "note": {
@@ -230,5 +265,24 @@ export function checkSections(lead: unknown, sections: unknown): string | null {
     const why = validateGrammarMarks(t);
     if (why) return `bad mark (${why}) in « ${t.slice(0, 80)} »`;
   }
+  if (runLength === 1) return `section ${sections.length}: a numbered list needs two sections at least (or numbered: false)`;
   return null;
+}
+
+/**
+ * A rule as written in the data (new-points.json, an enrich patch or appendRules: every rule that build-grammar
+ * passes to checkRule) → the rule of the atlas. The rules of points.json are hand-written texts and do not come
+ * here; a structured rule there fails the final check of the build (its text is not the projection of its sections). A rule with lead + sections never has a hand-written text: its text is built from the sections and placed
+ * right after h (the order of the published fields); a rule without sections is returned as it is.
+ */
+export function resolveStructuredRule(raw: unknown): { rule: GrammarRule } | { error: string } {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { error: "a rule must be an object" };
+  const x = raw as Partial<GrammarRule>;
+  if (x.sections === undefined && x.lead === undefined) return { rule: x as GrammarRule };
+  if (x.sections === undefined) return { error: "lead needs sections" };
+  if (x.text !== undefined) return { error: "write either text or lead + sections, not both (text is built from the sections)" };
+  const why = checkSections(x.lead, x.sections);
+  if (why) return { error: why };
+  const { h, text: _text, lead, sections, ...rest } = x;
+  return { rule: { h: h as string, text: projectRuleText(lead, sections), ...(lead !== undefined ? { lead } : {}), sections, ...rest } as GrammarRule };
 }

@@ -1769,9 +1769,9 @@
   gap: 6px;
   margin-top: 0;
 }
+/* no margin here: the base rules have none, and a group title keeps its room above (.gram-rule-group) */
 .gram-rule-body.is-compact .gram-rule-text,
 .gram-rule-body.is-compact .gram-rule-lead-p {
-  margin: 0;
   font-size: inherit;
   line-height: 1.65;
 }
@@ -1827,9 +1827,22 @@
   gap: 6px;
   min-width: 0;
 }
+/* unnumbered sections one after another (a long rule cut in parts): a hairline between them */
+.gram-rule-sec.is-plain + .gram-rule-sec.is-plain {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
 .gram-rule-group {
   margin-top: 4px;
   font-weight: 650;
+}
+/* a group title after a list (« 复合过去时： » after the ① ② ③ of « 未完成过去时 »): a little more room above */
+.gram-rule-points + .gram-rule-group {
+  margin-top: 8px;
+}
+/* an unnumbered closing section after a list (« 其他动词一律用 avoir。 »): a little room above */
+.gram-rule-points + .gram-rule-sec.is-plain {
+  margin-top: 6px;
 }
 
 /* layer 0 inside Chinese text: a pronunciation, a wrong form, a hyphenated form kept on one line */
