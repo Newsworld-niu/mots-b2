@@ -110,10 +110,6 @@ const LOCKED_WRONG = [
   "comparaison-nuances r3 *le même … comme",
   "comparaison-nuances r3 *comme s'il est",
   "comparaison-nuances r3 *comme s'il serait",
-  "passif-autres r3 *J'ai été offert un livre",
-  "passif-autres r3 *Je suis dit",
-  "passif-autres r3 *Je suis permis",
-  "passif-autres r3 *Vous êtes demandé de…",
 ];
 const LOCKED_IPA = [
   "present pf0 [ʒ]",
@@ -223,7 +219,7 @@ test("structured rules: the projected text still reads as their sections for cli
       const groups = [...new Set(r.sections.flatMap((s) => (s.group ? [s.group] : [])))];
       for (const g of groups) assert.ok(parts.some((b) => b.kind === "lead" && b.text.endsWith(`${g}：`)), `${at} group ${g}`);
     });
-  assert.ok(n >= 87, `${n} structured rules`);
+  assert.ok(n >= 112, `${n} structured rules`);
 });
 
 test("expectedParts: lists, groups and unnumbered sections", () => {

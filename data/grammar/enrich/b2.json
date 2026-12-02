@@ -40,7 +40,89 @@
         },
         {
           "index": 1,
-          "text": "间接问句一律用陈述语序，不倒装、不用 est-ce que、句末不加问号：是非问句用 {k:si} 引导；qu'est-ce que / que → {c:ce que}；qu'est-ce qui → {c:ce qui}；où、quand、pourquoi、comment、combien、qui、quel 保留。不倒装指的是代词主语；名词主语较短时，在 où、quand、comment、quel 之后仍可以简单后置：Je voudrais savoir où habite Paul（也可以说 où Paul habite）。命令式转述为 {p:de} + 不定式，否定命令为 {p:de} {k:ne pas} + 不定式；引述动词随之换成 dire de、demander de、ordonner de、conseiller de。",
+          "lead": "间接问句和转述命令",
+          "sections": [
+            {
+              "title": "间接问句用陈述语序",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "一律不倒装、不用 est-ce que、句末不加问号。"
+                }
+              ]
+            },
+            {
+              "title": "引导词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "{k:si}",
+                      "note": "引导是非问句"
+                    },
+                    "qu'est-ce que / que → {c:ce que}",
+                    "qu'est-ce qui → {c:ce qui}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "保留不变",
+                  "items": [
+                    "où",
+                    "quand",
+                    "pourquoi",
+                    "comment",
+                    "combien",
+                    "qui",
+                    "quel"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "名词主语可以后置",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "不倒装指的是代词主语；名词主语较短时，在 où、quand、comment、quel 之后仍可以简单后置。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je voudrais savoir où {v:habite} Paul",
+                      "tag": "简单后置",
+                      "note": "名词主语较短"
+                    },
+                    {
+                      "fr": "Je voudrais savoir où Paul {v:habite}",
+                      "tag": "正常语序",
+                      "note": "也可以说"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "转述命令",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "命令式转述为 {p:de} + 不定式，否定命令为 {p:de} {k:ne pas} + 不定式；引述动词随之换成："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "dire de",
+                    "demander de",
+                    "ordonner de",
+                    "conseiller de"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "是非问 → {k:si}；qu'est-ce que → {c:ce que}；qu'est-ce qui → {c:ce qui}；其他疑问词保留",
             "命令式 → dire / demander {p:de} + 不定式（否定：{p:de} {k:ne pas} + 不定式）"
@@ -779,7 +861,66 @@
         },
         {
           "index": 1,
-          "text": "主句表示意愿、命令、必要、情感、怀疑、可能时，que 从句用虚拟式：vouloir、souhaiter、exiger、il faut、il est nécessaire / important / normal que；être content / triste / surpris que、avoir peur que、regretter que；douter que、il est possible que、il se peut que、il semble que。连词 bien que、quoique、pour que、afin que、avant que、à condition que、jusqu'à ce que、sans que、à moins que 接虚拟式。",
+          "lead": "主句表示意愿、命令、必要、情感、怀疑、可能时，que 从句用虚拟式：",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "意愿、命令、必要",
+                  "layout": "chips",
+                  "items": [
+                    "vouloir",
+                    "souhaiter",
+                    "exiger",
+                    "il faut",
+                    "il est nécessaire / important / normal que"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "情感",
+                  "layout": "chips",
+                  "items": [
+                    "être content / triste / surpris que",
+                    "avoir peur que",
+                    "regretter que"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "怀疑、可能",
+                  "items": [
+                    "douter que",
+                    "il est possible que",
+                    "il se peut que",
+                    "il semble que"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "接虚拟式的连词",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "bien que",
+                    "quoique",
+                    "pour que",
+                    "afin que",
+                    "avant que",
+                    "à condition que",
+                    "jusqu'à ce que",
+                    "sans que",
+                    "à moins que"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "意愿 / 必要 / 情感 / 怀疑 / 可能 + {k:que} + 虚拟式",
             "{k:bien que} / {k:pour que} / {k:avant que} / {k:sans que} / {k:jusqu'à ce que} + 虚拟式"
@@ -839,7 +980,149 @@
         },
         {
           "index": 3,
-          "text": "同一个词，语式一换，意思就变：① dire / écrire que：+ 直陈式是陈述，+ 虚拟式是命令（Dis-lui qu'il vienne）。② comprendre / admettre que：+ 直陈式是明白、承认一个事实，+ 虚拟式是觉得可以理解、可以接受（Je comprends que tu sois déçu）。③ prétendre que：+ 直陈式是声称，+ 虚拟式是要求（书面）。④ supposer：Je suppose que + 直陈式是推测，Supposons que + 虚拟式是假设。⑤ 唯一性与最高级：le seul、le premier、le dernier、最高级 + {k:qui} / que 表示主观评价时用虚拟式（C'est le meilleur film que j'aie vu），陈述客观事实时用直陈式（C'est le premier homme qui a marché sur la Lune）。⑥ 关系从句：所找的人或物不确定是否存在时用虚拟式（un appartement qui ait un balcon），确定存在时用直陈式。\nattendre que 则只接虚拟式（J'attends qu'il revienne），不要类推成直陈式。",
+          "lead": "同一个词，语式一换，意思就变",
+          "sections": [
+            {
+              "title": "dire / écrire que",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Il dit qu'il {v:vient}",
+                      "tag": "+ 直陈式",
+                      "note": "陈述"
+                    },
+                    {
+                      "fr": "Dis-lui qu'il {v:vienne}",
+                      "tag": "+ 虚拟式",
+                      "note": "命令"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "comprendre / admettre que",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je comprends qu'il {v:est} parti",
+                      "tag": "+ 直陈式",
+                      "note": "明白、承认一个事实"
+                    },
+                    {
+                      "fr": "Je comprends que tu {v:sois} déçu",
+                      "tag": "+ 虚拟式",
+                      "note": "觉得可以理解、可以接受"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "prétendre que",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "prétendre que",
+                      "tag": "+ 直陈式",
+                      "note": "声称"
+                    },
+                    {
+                      "fr": "prétendre que",
+                      "tag": "+ 虚拟式",
+                      "note": "要求，书面"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "supposer",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je suppose que",
+                      "tag": "+ 直陈式",
+                      "note": "推测"
+                    },
+                    {
+                      "fr": "Supposons que",
+                      "tag": "+ 虚拟式",
+                      "note": "假设"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "唯一性与最高级",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "le seul、le premier、le dernier、最高级 + {k:qui} / que：表示主观评价时用虚拟式，陈述客观事实时用直陈式。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "C'est le meilleur film que j'{v:aie} vu",
+                      "tag": "主观评价",
+                      "note": "虚拟式"
+                    },
+                    {
+                      "fr": "C'est le premier homme qui {v:a} marché sur la Lune",
+                      "tag": "客观事实",
+                      "note": "直陈式"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "关系从句",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "所找的人或物不确定是否存在时用虚拟式，确定存在时用直陈式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "un appartement qui {v:ait} un balcon",
+                      "note": "不确定是否存在 → 虚拟式"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "attendre que 则只接虚拟式，不要类推成直陈式"
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "J'attends qu'il {v:revienne}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "dire / écrire {k:que} + 直陈式（陈述）· + 虚拟式（命令）",
             "comprendre / admettre {k:que} + 直陈式（事实）· + 虚拟式（理解、接受）",
@@ -1134,7 +1417,81 @@
         },
         {
           "index": 1,
-          "text": "à 和 de 后面的 lequel 要缩合（只有阴性单数 laquelle 不缩合）：à + lequel → auquel、à laquelle、auxquels、auxquelles；de + lequel → duquel、de laquelle、desquels、desquelles。以 de 结尾的介词短语（près de、à côté de、en face de、au cours de、au milieu de、au sein de、loin de）后面不能用 dont，只能用 duquel 系列：la maison à côté de laquelle j'habite。以 à 结尾的介词短语同理用 auquel 系列：grâce à → grâce auquel，face à → face auquel。",
+          "lead": "à 和 de 后面的 lequel 要缩合（只有阴性单数 laquelle 不缩合）",
+          "sections": [
+            {
+              "title": "à + lequel",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{c:auquel}",
+                    "{c:à laquelle}",
+                    "{c:auxquels}",
+                    "{c:auxquelles}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "de + lequel",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{c:duquel}",
+                    "{c:de laquelle}",
+                    "{c:desquels}",
+                    "{c:desquelles}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "以 de 结尾的介词短语",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "près de",
+                    "à côté de",
+                    "en face de",
+                    "au cours de",
+                    "au milieu de",
+                    "au sein de",
+                    "loin de"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "后面不能用 dont，只能用 duquel 系列："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "la maison à côté {c:de laquelle} j'habite"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "以 à 结尾的介词短语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "同理用 auquel 系列："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "grâce à → grâce {c:auquel}",
+                    "face à → face {c:auquel}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{p:à} + lequel → {c:auquel} / {c:à laquelle} / {c:auxquels} / {c:auxquelles}",
             "介词短语（près de、à côté de、au cours de）+ {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}"
@@ -1488,7 +1845,129 @@
         },
         {
           "index": 2,
-          "text": "判定链三：代词式动词的复合时态都用 être，但按 avoir 的思路判断：① se 是直接宾语、后面没有别的直宾 → 和 se（= 主语）配合：Elle s'est lavée。② 动词后另有直接宾语 → se 变成间宾，不配合：Elle s'est lavé les mains；直宾提前时又和它配合：les mains qu'elle s'est lavées。③ 动词本身接 à + 人 → se 是间宾，永远不变：se parler、se téléphoner、se dire、se sourire、se succéder、se plaire、se déplaire、se ressembler、se nuire、se mentir；se rire de 也不变。④ 只有代动形式、或代动后意义改变的动词（s'enfuir、se souvenir、s'évanouir、se méfier、s'apercevoir）→ 和主语配合；se rendre compte 例外：compte 是直宾，rendu 不变（Elle s'est rendu compte）。⑤ 衔接使役结构：se faire + 不定式里的 fait 永远不变（Elle s'est fait opérer）；se laisser、感官动词 + 不定式另见「使役与感官结构」。",
+          "lead": "判定链三：代词式动词的复合时态都用 être，但按 avoir 的思路判断：",
+          "sections": [
+            {
+              "title": "se 是直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "后面没有别的直宾 → 和 se（= 主语）配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est lavé{a:e}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "另有直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词后另有直接宾语 → se 变成间宾，不配合；直宾提前时又和它配合。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Elle s'est {v:lavé} les mains",
+                      "tag": "直宾在后",
+                      "note": "se 是间宾，不配合"
+                    },
+                    {
+                      "fr": "les mains qu'elle s'est lavé{a:es}",
+                      "tag": "直宾提前",
+                      "note": "和 les mains 配合"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "动词本身接 à + 人",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "se 是间宾，永远不变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se parler",
+                    "se téléphoner",
+                    "se dire",
+                    "se sourire",
+                    "se succéder",
+                    "se plaire",
+                    "se déplaire",
+                    "se ressembler",
+                    "se nuire",
+                    "se mentir"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "se rire de 也不变。"
+                }
+              ]
+            },
+            {
+              "title": "只有代动形式或代动后意义改变",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "这类动词和主语配合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "s'enfuir",
+                    "se souvenir",
+                    "s'évanouir",
+                    "se méfier",
+                    "s'apercevoir"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "label": "se rendre compte 例外",
+                  "text": "compte 是直宾，rendu 不变"
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est {v:rendu} compte"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "衔接使役结构",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "se faire + 不定式里的 fait 永远不变："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est {v:fait} opérer"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "se laisser、感官动词 + 不定式另见「使役与感官结构」。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "se = 直宾，后面无直宾 → 和主语配合（s'est lav{a:ée}）",
             "后面另有直宾 / se = 间宾（se parler、se succéder、se plaire）→ 不变",
@@ -1743,7 +2222,114 @@
         },
         {
           "index": 2,
-          "text": "让步和对比按句法分清六种结构：① 连词 + 虚拟式：bien que、quoique（连写 = 尽管）；quoi que（分写 = 无论什么）。② 连词 + 直陈式：même si（即使）；表示对比用 {k:alors que} / tandis que。③ 介词 + 名词：{p:malgré}、en dépit de。④ 句间副词：pourtant、cependant、néanmoins、toutefois；表示对比用 en revanche（正式）/ par contre（口语）。⑤ 动词结构：{k:avoir beau} + 不定式（怎么……也没用），后面不加 mais。⑥「无论……」：quel(le)(s) que soi(en)t + 名词；si / aussi + 形容词 + que + 虚拟式。",
+          "lead": "让步和对比按句法分清六种结构",
+          "sections": [
+            {
+              "title": "连词 + 虚拟式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "{k:bien que}",
+                      "zh": "尽管"
+                    },
+                    {
+                      "fr": "{k:quoique}",
+                      "zh": "连写 = 尽管"
+                    },
+                    {
+                      "fr": "{k:quoi que}",
+                      "zh": "分写 = 无论什么"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "连词 + 直陈式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "{k:même si}",
+                      "zh": "即使"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "表示对比",
+                  "items": [
+                    "{k:alors que}",
+                    "{k:tandis que}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "介词 + 名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{p:malgré}",
+                    "{p:en dépit de}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "句间副词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{k:pourtant}",
+                    "{k:cependant}",
+                    "{k:néanmoins}",
+                    "{k:toutefois}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "表示对比",
+                  "items": [
+                    {
+                      "fr": "{k:en revanche}",
+                      "zh": "正式"
+                    },
+                    {
+                      "fr": "{k:par contre}",
+                      "zh": "口语"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "动词结构",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:avoir beau} + 不定式（怎么……也没用），后面不加 mais。"
+                }
+              ]
+            },
+            {
+              "title": "「无论……」",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{k:quel(le)(s) que} soi(en)t + 名词",
+                    "{k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:bien que} / {k:quoique} / {k:quoi que} + 虚拟式 · {k:même si} / {k:alors que} + 直陈式",
             "{p:malgré} + 名词 · 句间 {k:pourtant} / {k:en revanche}",
@@ -1915,7 +2501,68 @@
         },
         {
           "index": 1,
-          "text": "形容词性分词（adjectif verbal）表示持久的性质，和名词性数配合，前面可以加 très，不能带宾语。判断方法：后面带宾语或状语、表示一个动作 → 现在分词（不变）；表示性质、能加 très → 形容词性分词（配合）。一批词两种身份拼写不同，要成对记：① -quant / -cant：convainquant / convaincant、provoquant / provocant、communiquant / communicant。② -guant / -gant：fatiguant / fatigant、intriguant / intrigant、naviguant / navigant。③ -ant / -ent：différant / différent、précédant / précédent、négligeant / négligent、influant / influent、équivalant / équivalent、excellant / excellent。",
+          "lead": "形容词性分词（adjectif verbal）表示持久的性质，和名词性数配合，前面可以加 très，不能带宾语。",
+          "sections": [
+            {
+              "title": "判断方法",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "后面带宾语或状语、表示一个动作 → 现在分词（不变）。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "表示性质、能加 très → 形容词性分词（配合）。"
+                }
+              ]
+            },
+            {
+              "group": "一批词两种身份拼写不同，要成对记",
+              "title": "-quant / -cant",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "convainquant / convaincant",
+                    "provoquant / provocant",
+                    "communiquant / communicant"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "一批词两种身份拼写不同，要成对记",
+              "title": "-guant / -gant",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "fatiguant / fatigant",
+                    "intriguant / intrigant",
+                    "naviguant / navigant"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "一批词两种身份拼写不同，要成对记",
+              "title": "-ant / -ent",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "différant / différent",
+                    "précédant / précédent",
+                    "négligeant / négligent",
+                    "influant / influent",
+                    "équivalant / équivalent",
+                    "excellant / excellent"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "现在分词：不变，可带宾语（les jours {v:précédant} l'examen）",
             "形容词性分词：配合，表性质（des arguments convainc{a:ants}）",
@@ -2328,7 +2975,54 @@
         },
         {
           "index": 1,
-          "text": "arriver → l'arrivée，partir → le départ，choisir → le choix，essayer → l'essai，perdre → la perte，vendre → la vente，acheter → l'achat，baisser → la baisse，augmenter → la hausse / l'augmentation。阴性过去分词也能当名词：entrer → l'entrée，sortir → la sortie，prendre → la prise，découvrir → la découverte。词干变了的：mourir → la mort，revenir → le retour，naître → la naissance。",
+          "sections": [
+            {
+              "title": "没有后缀或形式特殊",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "arriver → l'arrivée",
+                    "partir → le départ",
+                    "choisir → le choix",
+                    "essayer → l'essai",
+                    "perdre → la perte",
+                    "vendre → la vente",
+                    "acheter → l'achat",
+                    "baisser → la baisse",
+                    "augmenter → la hausse / l'augmentation"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "阴性过去分词当名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "entrer → l'entrée",
+                    "sortir → la sortie",
+                    "prendre → la prise",
+                    "découvrir → la découverte"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "词干变了的",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "mourir → la mort",
+                    "revenir → le retour",
+                    "naître → la naissance"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "无后缀 / 特殊形式：partir → {a:le} départ · choisir → {a:le} choix · vendre → {a:la} vente",
             "阴性过去分词作名词：sortir → {a:la} sortie · prendre → {a:la} prise · découvrir → {a:la} découverte"
@@ -2353,7 +3047,71 @@
         },
         {
           "index": 2,
-          "text": "形容词变名词的常见后缀（几乎全是阴性）：-té / -ité（beau → la beauté，libre → la liberté，efficace → l'efficacité）；-esse（riche → la richesse）；-ance / -ence（important → l'importance，patient → la patience）；-eur（lent → la lenteur，doux → la douceur）；-itude（seul → la solitude）；-ie（jaloux → la jalousie）；-isme 是阳性（réaliste → le réalisme）。",
+          "lead": "形容词变名词的常见后缀（几乎全是阴性）",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "-té / -ité",
+                  "items": [
+                    "beau → la beauté",
+                    "libre → la liberté",
+                    "efficace → l'efficacité"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-esse",
+                  "items": [
+                    "riche → la richesse"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-ance / -ence",
+                  "items": [
+                    "important → l'importance",
+                    "patient → la patience"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-eur",
+                  "items": [
+                    "lent → la lenteur",
+                    "doux → la douceur"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-itude",
+                  "items": [
+                    "seul → la solitude"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-ie",
+                  "items": [
+                    "jaloux → la jalousie"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "-isme 是阳性"
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "réaliste → le réalisme"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "形容词 → -té / -esse / -ance / -ence / -eur / -itude / -ie（阴性）",
             "形容词 → -isme（阳性）"
@@ -2801,7 +3559,111 @@
         },
         {
           "index": 3,
-          "text": "接名词时，介词同样要连同动词一起记：à：penser à、s'intéresser à、tenir à、participer à、renoncer à、téléphoner à、répondre à、ressembler à、obéir à、plaire à。de：parler de、se souvenir de、s'occuper de、dépendre de、profiter de、se servir de、se méfier de、douter de、manquer de。介词还决定代词：à + 物 → {c:y}（J'y pense）；à + 人 → lui / leur，但 penser à、s'intéresser à、tenir à 只能用「à + 重读代词」（Je pense à lui）；de + 物 → {c:en}（Je m'en souviens）；de + 人 → de lui。",
+          "lead": "接名词时，介词同样要连同动词一起记",
+          "sections": [
+            {
+              "title": "动词 + à",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "penser {p:à}",
+                    "s'intéresser {p:à}",
+                    "tenir {p:à}",
+                    "participer {p:à}",
+                    "renoncer {p:à}",
+                    "téléphoner {p:à}",
+                    "répondre {p:à}",
+                    "ressembler {p:à}",
+                    "obéir {p:à}",
+                    "plaire {p:à}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "动词 + de",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "parler {p:de}",
+                    "se souvenir {p:de}",
+                    "s'occuper {p:de}",
+                    "dépendre {p:de}",
+                    "profiter {p:de}",
+                    "se servir {p:de}",
+                    "se méfier {p:de}",
+                    "douter {p:de}",
+                    "manquer {p:de}"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "介词还决定代词",
+              "title": "à + 物",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "用 {c:y}",
+                  "layout": "lines",
+                  "items": [
+                    "J'{c:y} pense"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "介词还决定代词",
+              "title": "à + 人",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "用 {c:lui} / {c:leur}。"
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "penser à、s'intéresser à、tenir à 只能用「à + 重读代词」。"
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je pense {p:à} {c:lui}"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "介词还决定代词",
+              "title": "de + 物",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "用 {c:en}",
+                  "layout": "lines",
+                  "items": [
+                    "Je m'{c:en} souviens"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "介词还决定代词",
+              "title": "de + 人",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "用 de + 重读代词",
+                  "items": [
+                    "{p:de} {c:lui}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "penser / s'intéresser / participer / tenir / renoncer + {p:à} + 名词（代词 {c:y} / à lui）",
             "parler / se souvenir / s'occuper / dépendre / profiter / se servir + {p:de} + 名词（代词 {c:en} / de lui）"
@@ -2831,7 +3693,105 @@
         },
         {
           "index": 4,
-          "text": "同一个动词换了介词，意思就变：penser à（想到）/ penser de（对……有什么看法）；jouer à（玩游戏、做运动）/ jouer de（演奏乐器）；tenir à（珍视、执意要）/ tenir de（长得像、性格像）；manquer à（被……想念）/ manquer de（缺少）；croire à（相信……存在、可行）/ croire en（信任某人）；servir à（用来做）/ se servir de（使用）；commencer par / finir par（先从…… / 最终）。",
+          "lead": "同一个动词换了介词，意思就变",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "penser {p:à}",
+                      "note": "想到"
+                    },
+                    {
+                      "fr": "penser {p:de}",
+                      "note": "对……有什么看法"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "jouer {p:à}",
+                      "note": "玩游戏、做运动"
+                    },
+                    {
+                      "fr": "jouer {p:de}",
+                      "note": "演奏乐器"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "tenir {p:à}",
+                      "note": "珍视、执意要"
+                    },
+                    {
+                      "fr": "tenir {p:de}",
+                      "note": "长得像、性格像"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "manquer {p:à}",
+                      "note": "被……想念"
+                    },
+                    {
+                      "fr": "manquer {p:de}",
+                      "note": "缺少"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "croire {p:à}",
+                      "note": "相信……存在、可行"
+                    },
+                    {
+                      "fr": "croire {p:en}",
+                      "note": "信任某人"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "servir {p:à}",
+                      "note": "用来做"
+                    },
+                    {
+                      "fr": "se servir {p:de}",
+                      "note": "使用"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "commencer {p:par}",
+                      "note": "先从……"
+                    },
+                    {
+                      "fr": "finir {p:par}",
+                      "note": "最终"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "penser {p:à}（想到）/ penser {p:de}（看法）· jouer {p:à}（游戏、运动）/ jouer {p:de}（乐器）",
             "tenir {p:à}（珍视）/ tenir {p:de}（像）· manquer {p:à}（被想念）/ manquer {p:de}（缺少）",
@@ -3047,7 +4007,83 @@
         },
         {
           "index": 4,
-          "text": "多数形式和过去分词相近：parlé → il parla，parti → il partit，su → il sut，eu → il eut。和过去分词不同的：-endre / -ondre / -ompre 类用 -it（il rendit、il répondit、il perdit）；-indre → il peignit、il craignit；-uire → il conduisit；ouvrir、offrir → il ouvrit、il offrit；écrire → il écrivit；tenir → il tint。先完成的动作用先过去时（avoir / être 的简单过去时 + 过去分词）。",
+          "sections": [
+            {
+              "title": "多数形式和过去分词相近",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "parlé → il {v:parla}",
+                    "parti → il {v:partit}",
+                    "su → il {v:sut}",
+                    "eu → il {v:eut}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "和过去分词不同的",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "-endre / -ondre / -ompre 类用 -it",
+                  "items": [
+                    "il {v:rendit}",
+                    "il {v:répondit}",
+                    "il {v:perdit}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-indre",
+                  "items": [
+                    "il {v:peignit}",
+                    "il {v:craignit}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "-uire",
+                  "items": [
+                    "il {v:conduisit}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "ouvrir、offrir",
+                  "items": [
+                    "il {v:ouvrit}",
+                    "il {v:offrit}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "écrire",
+                  "items": [
+                    "il {v:écrivit}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "tenir",
+                  "items": [
+                    "il {v:tint}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "先完成的动作",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "用先过去时：avoir / être 的简单过去时 + 过去分词。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "和过去分词相近：parti → il part{v:it} · su → il s{v:ut}",
             "-endre / -ondre → -it（il rend{v:it}）· écrire → il écriv{v:it} · conduire → il conduis{v:it}",
@@ -3153,7 +4189,94 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "{k:il est} + 形容词 + {p:de} + 不定式：真正的主语是后面的不定式，il 只是形式主语（Il est important de dormir = Dormir est important）。接从句时形容词决定语式：nécessaire、important、essentiel、possible、impossible、normal、dommage、rare、peu probable + 虚拟式；certain、sûr、évident、clair、vrai、probable + 直陈式。别和「c'est / 具体主语 + 形容词 + {p:à} + 不定式」混淆：il est … de 的不定式带着自己的宾语（Il est difficile de résoudre ce problème）；被说明的东西已经提到前面作主语时，不定式后面不再有宾语，用 à（Ce problème est difficile à résoudre、C'est difficile à dire）。口语里 il est 常换成 c'est。",
+          "lead": "{k:il est} + 形容词 + {p:de} + 不定式",
+          "sections": [
+            {
+              "title": "il 只是形式主语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "真正的主语是后面的不定式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "{k:Il est} important {p:de} dormir",
+                      "alt": "Dormir est important"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "接从句时形容词决定语式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "+ 虚拟式",
+                  "items": [
+                    "nécessaire",
+                    "important",
+                    "essentiel",
+                    "possible",
+                    "impossible",
+                    "normal",
+                    "dommage",
+                    "rare",
+                    "peu probable"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "+ 直陈式",
+                  "items": [
+                    "certain",
+                    "sûr",
+                    "évident",
+                    "clair",
+                    "vrai",
+                    "probable"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "别和 à + 不定式混淆",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "「c'est / 具体主语 + 形容词 + {p:à} + 不定式」是另一种结构。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{k:Il est} difficile {p:de} résoudre ce problème",
+                      "tag": "il est … de",
+                      "note": "不定式带着自己的宾语"
+                    },
+                    {
+                      "fr": "Ce problème est difficile {p:à} résoudre / C'est difficile {p:à} dire",
+                      "tag": "c'est / 主语 … à",
+                      "note": "被说明的东西已经提到前面作主语，不定式后面不再有宾语"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "口语里 il est 常换成 c'est"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:il est} + 形容词 + {p:de} + 不定式（形式主语）",
             "{k:il est} + 必要 / 可能 / 评价形容词 + {k:que} + 虚拟式；+ 确定形容词 + {k:que} + 直陈式"
@@ -3892,7 +5015,111 @@
         },
         {
           "index": 3,
-          "text": "donner、offrir、dire、demander、promettre、interdire、permettre、téléphoner、répondre à qqn 这类动词，「人」是间接宾语，不能变成被动句的主语（不说 *J'ai été offert un livre、*Je suis dit、*Je suis permis）。改用 {c:on} + 主动式，或书面用 se voir + 过去分词 / 不定式。带 à 却能变被动的历史例外只有 obéir、désobéir、pardonner（Vous serez obéi、Vous êtes pardonné(e)）。注意 Vous êtes prié(e) de…（请您……）不是例外：prier qqn de 的「人」本来就是直接宾语，正常变被动；同义的 demander à qqn de 是间宾，不能说 *Vous êtes demandé de…。用 se voir + 不定式时 se 是间接宾语，vu 不配合：Elle s'est vu refuser le prêt。",
+          "sections": [
+            {
+              "title": "「人」是间接宾语",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "动词 + à qqn",
+                  "items": [
+                    "donner",
+                    "offrir",
+                    "dire",
+                    "demander",
+                    "promettre",
+                    "interdire",
+                    "permettre",
+                    "téléphoner",
+                    "répondre"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "这类动词的「人」是间接宾语，不能变成被动句的主语。"
+                }
+              ]
+            },
+            {
+              "title": "改用 on 或 se voir",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "改用 {c:on} + 主动式，或书面用 se voir + 过去分词 / 不定式。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "J'ai été offert un livre",
+                  "right": "{c:On} m'a offert un livre"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": [
+                    "Je suis dit",
+                    "Je suis permis"
+                  ],
+                  "right": "{c:On} m'a dit / {c:On} m'a permis"
+                }
+              ]
+            },
+            {
+              "title": "历史例外",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "带 à 却能变被动的只有 obéir、désobéir、pardonner："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Vous serez obéi",
+                    "Vous êtes pardonné(e)"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "prier 不是例外",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Vous êtes prié(e) de…",
+                      "zh": "请您……"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "prier qqn de 的「人」本来就是直接宾语，正常变被动；同义的 demander à qqn de 是间宾，不能这样变被动。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Vous êtes demandé de…",
+                  "right": "Vous êtes prié(e) de…"
+                }
+              ]
+            },
+            {
+              "title": "se voir + 不定式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "se 是间接宾语，vu 不配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Elle s'est {v:vu} refuser le prêt"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "donner / offrir / dire / demander {p:à} qqn → {c:on} + 动词",
             "书面：人 + {c:se} {v:voir} + 过去分词 / 不定式"
@@ -4030,7 +5257,88 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "de + 不带冠词的名词出现在四类结构后：① 否定和数量词；② 本身带 de 的动词短语：avoir besoin de、avoir envie de、manquer de、se passer de、parler de（泛指）；③ 表示充满、覆盖的形容词：couvert de、plein de、rempli de、entouré de；④ 表示原因的固定说法：mourir de faim、pleurer de joie。\n规律：这时名词是泛指的、不可数的「一些」。一旦名词带了修饰语、变成具体的某一个，冠词就回来了（de + le → du，de + les → des，un / une 保留）。",
+          "lead": "de + 不带冠词的名词出现在四类结构后",
+          "sections": [
+            {
+              "title": "否定和数量词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "ne … pas {p:de}",
+                    "beaucoup {p:de}",
+                    "peu {p:de}",
+                    "trop {p:de}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "本身带 de 的动词短语",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "avoir besoin {p:de}",
+                    "avoir envie {p:de}",
+                    "manquer {p:de}",
+                    "se passer {p:de}",
+                    {
+                      "fr": "parler {p:de}",
+                      "note": "泛指"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "表示充满、覆盖的形容词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "couvert {p:de}",
+                    "plein {p:de}",
+                    "rempli {p:de}",
+                    "entouré {p:de}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "表示原因的固定说法",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "mourir {p:de} faim",
+                    "pleurer {p:de} joie"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "规律",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "这时名词是泛指的、不可数的「一些」。一旦名词带了修饰语、变成具体的某一个，冠词就回来了："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "de + le → {p:du}",
+                    "de + les → {p:des}",
+                    {
+                      "fr": "un / une",
+                      "note": "保留"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "avoir besoin de / plein de / couvert de / 否定 / 数量词 + {p:de} + 无冠词名词（泛指）",
             "名词被限定（特指）→ {p:du} / {p:de la} / {p:des} / {p:d'}un + 名词（冠词回来）"
@@ -4372,7 +5680,116 @@
         },
         {
           "index": 4,
-          "text": "书面语里，四个动词后接不定式时可以只用 {k:ne} 表示否定、省去 pas：① cesser：Il ne cesse de pleuvoir（雨下个不停）。② savoir：Je ne sais que faire（我不知道该做什么）；条件式 je ne saurais + 不定式是委婉的「我实在无法」（Je ne saurais vous dire）。③ pouvoir：Je ne puis accepter（我不能接受，很书面）。④ oser：Je n'ose le dire。\n加不加 pas 要分清：cesser、oser 加 pas 同样正确（Il ne cesse pas de pleuvoir、Je n'ose pas le dire）；但 je ne saurais + 不定式（委婉表「不能」）固定不加 pas；je ne sais que faire 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）；书面的 je ne puis 加 pas 时改用 je ne peux pas。",
+          "lead": "书面语里，四个动词后接不定式时可以只用 {k:ne} 表示否定、省去 pas",
+          "sections": [
+            {
+              "title": "cesser",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Il {k:ne} cesse de pleuvoir",
+                      "zh": "雨下个不停"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "savoir",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {k:ne} sais que faire",
+                      "zh": "我不知道该做什么"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "条件式 je ne saurais + 不定式是委婉的「我实在无法」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} saurais vous dire"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "pouvoir",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {k:ne} puis accepter",
+                      "zh": "我不能接受",
+                      "note": "很书面"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "oser",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:n'}ose le dire"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "加不加 pas 要分清",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "cesser、oser 加 pas 同样正确："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il {k:ne} cesse {k:pas} de pleuvoir",
+                    "Je {k:n'}ose {k:pas} le dire"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "je ne saurais + 不定式（委婉表「不能」）固定不加 pas"
+                },
+                {
+                  "kind": "rule",
+                  "text": "je ne sais que faire 若加 pas，须把 que 换成 quoi："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "je {k:ne} sais {k:pas} quoi faire"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "书面的 je ne puis 加 pas 时改用 je ne peux pas。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:ne} + pouvoir / savoir / oser / cesser + 不定式（书面，不加 pas）"
           ],
