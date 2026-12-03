@@ -403,6 +403,7 @@
   gap: 12px;
   align-items: flex-start;
   padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--ochre) 26%, transparent);
   border-radius: var(--r);
   background: var(--ochre-soft);
   color: var(--ink);
@@ -415,7 +416,9 @@
 .tip p {
   white-space: pre-line;
   font-size: 14.5px;
-  line-height: 1.6;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
 }
 .senses-hidden {
   margin-top: 6px;
@@ -431,7 +434,9 @@
   list-style: none;
   counter-reset: tip;
   font-size: 14.5px;
-  line-height: 1.6;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
 }
 .tip-list li {
   display: flex;
@@ -472,6 +477,38 @@
 }
 .tip-list .own-rm {
   margin: 1px 0 0;
+}
+/* Layer 0 of lexicon typography (src/ui/MixedText.tsx): French inside a Chinese gloss, tip or note. The French keeps
+ * the body font and colour (no pill); a hair of space only where it touches a Chinese character. */
+.mx-fr {
+  font-family: inherit;
+  font-weight: inherit;
+}
+.mx-fr.is-gap-l,
+.mx-wrong.is-gap-l {
+  margin-inline-start: 0.2em;
+}
+.mx-fr.is-gap-r,
+.mx-wrong.is-gap-r {
+  margin-inline-end: 0.2em;
+}
+.mx-keep {
+  white-space: nowrap;
+}
+.mx-ipa {
+  font-size: 0.92em;
+  color: var(--ink-3);
+  margin-inline: 0.12em;
+}
+.mx-wrong {
+  color: var(--terra-ink);
+  text-decoration-line: line-through;
+  text-decoration-color: color-mix(in srgb, var(--terra-ink) 72%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+.mx-lead {
+  font-weight: 600;
+  color: var(--ink);
 }
 /* × on what the learner put on the card themselves (detail view) */
 .own-rm {

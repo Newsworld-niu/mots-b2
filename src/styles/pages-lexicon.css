@@ -1022,15 +1022,40 @@ button.deck-card:hover {
   font-size: 13px;
   padding: 0 6px;
 }
+/* A deck note: two readable lines on the row (the whole note in the title and in the editor). Shared with the
+ * grammar decks (textarea + one button there). */
 .deck-note {
-  max-width: 180px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+  max-height: calc(2 * 1.42em + 6px);
+  padding: 3px 8px;
+  border-radius: var(--r-sm);
   font-size: 13px;
+  line-height: 1.42;
   color: var(--ink-2);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.deck-note:hover,
+.deck-note:focus-visible {
+  background: var(--paper-2);
+  color: var(--ink);
 }
 .deck-note.is-empty {
+  display: inline-flex;
+  align-items: center;
+  max-height: none;
+  padding: 3px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  font-size: 12.5px;
+  white-space: nowrap;
   color: var(--ink-4);
 }
 .deck-note-form {
@@ -1041,6 +1066,166 @@ button.deck-card:hover {
 .deck-note-form input {
   height: 32px;
   font-size: 13px;
+}
+.deck-word .deck-note-form {
+  flex: 0 1 340px;
+  width: min(340px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.deck-word .deck-note-form textarea {
+  flex: 1 1 100%;
+  min-height: 0;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.deck-note-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* A word row of a lexicon deck: the word never runs under the buttons beside it. The word keeps its width and breaks
+ * only when it alone is wider than the room (overflow-wrap), the chip stays whole, the sense is cut with an ellipsis;
+ * whatever is left is clipped inside the button, never drawn over the bookmark or the sense. */
+.deck-word-lex .deck-word-main {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.deck-word-lex .deck-word-main b {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.deck-word-lex .deck-word-main .chip {
+  flex: none;
+}
+.deck-word-lex .deck-word-zh {
+  flex: 0 1 auto;
+}
+
+/* the sense a deck studies: a compact button, every sense in full in a floating list */
+.deck-word-aside {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+.deck-sense-btn {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 300px;
+  height: 32px;
+  padding: 0 8px 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.deck-sense-btn:hover,
+.deck-sense-btn.is-open {
+  border-color: color-mix(in srgb, var(--terra) 45%, var(--line-strong));
+  color: var(--ink);
+}
+.deck-sense-btn:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.deck-sense-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.deck-sense-now {
+  min-width: 0;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.deck-sense-btn > svg {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 0.15s var(--ease);
+}
+.deck-sense-btn.is-open > svg {
+  transform: rotate(180deg);
+}
+/* above the sidebar (40) and the ambience panel (50), under a sheet (60) and the palette (70) */
+.deck-sense-menu {
+  position: fixed;
+  z-index: 55;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+}
+.deck-sense-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.deck-sense-opt.is-active {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.deck-sense-opt.is-on {
+  color: var(--ink);
+}
+.deck-sense-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--paper-3);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.deck-sense-opt.is-on .deck-sense-no {
+  background: var(--terra-ink);
+  color: var(--card);
+}
+.deck-sense-gloss {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.deck-sense-opt > svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--terra-ink);
 }
 .deck-more {
   padding: 14px 0;
@@ -1056,6 +1241,99 @@ button.deck-card:hover {
   .deck-sense,
   .deck-note {
     margin-left: 18px;
+  }
+  .deck-word-aside .deck-note {
+    margin-left: 0;
+  }
+  /* a long word and its 自建 chip or its sense do not fit the word line of a phone: they go on to a second line inside
+     the word button (never under the 44px buttons beside it) */
+  .deck-word-lex .deck-word-main {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  /* on a phone every lexicon row puts its sense and note (even the empty « 备注 ») on the line below: the word line
+     keeps the room the 44px buttons leave */
+  .deck-word-lex .deck-word-aside {
+    order: 1;
+    flex: 1 1 calc(100% - 26px);
+    max-width: none;
+    margin-left: 26px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+/* Up to 1199px (a tablet, a laptop with the sidebar): a row with a sense picker, a note or the note editor goes on
+   two lines, the word and its sense on top, the picker and the note on an indented line below (under the word). */
+@media (max-width: 1199px) {
+  .deck-word-lex.has-sub {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .deck-word-lex.has-sub .deck-word-aside {
+    order: 1;
+    flex: 1 1 calc(100% - 46px);
+    max-width: none;
+    margin-left: 46px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .deck-word-lex.has-sub .deck-sense-btn {
+    max-width: 100%;
+  }
+  .deck-word-lex.has-sub .deck-sense-now {
+    max-width: none;
+  }
+  .deck-word-lex.has-sub .deck-note:not(.is-empty) {
+    flex: 1 1 160px;
+    max-width: none;
+  }
+  .deck-word-lex.has-sub .deck-note-form {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+@media (max-width: 759px) {
+  .deck-word-lex.has-sub .deck-word-aside {
+    flex-basis: calc(100% - 26px);
+    margin-left: 26px;
+  }
+}
+
+/* From 1200px: one line per row (the virtual list counts on it). The picker and the note take at most about half the
+   row, the word keeps at least 180px, a two-line note fits the 40px of the buttons; the note editor goes on its own
+   indented line below. */
+@media (min-width: 1200px) {
+  /* every one-line row the same height (DECK_ROW_H in Decks.tsx): a two-line note (39px) fits inside it */
+  .deck-word-lex {
+    min-height: 60px;
+  }
+  .deck-word-lex .deck-word-main {
+    min-width: 180px;
+  }
+  .deck-word-lex .deck-word-aside {
+    max-width: 52%;
+  }
+  .deck-word-lex .deck-note:not(.is-empty) {
+    max-height: calc(2 * 1.42em + 2px);
+    padding-block: 1px;
+  }
+  .deck-word-lex.is-editing-note {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .deck-word-lex.is-editing-note .deck-word-aside {
+    order: 1;
+    flex: 1 1 calc(100% - 46px);
+    max-width: none;
+    margin-left: 46px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .deck-word-lex.is-editing-note .deck-note-form {
+    flex: 0 1 520px;
+    width: auto;
   }
 }
 
