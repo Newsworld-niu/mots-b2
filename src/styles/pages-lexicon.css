@@ -1228,6 +1228,15 @@ button.deck-card:hover {
 .wf-spacer {
   flex: 1;
 }
+/* the word form's 取消 / 保存并继续改 / 保存: together on the right, 删除这个词 on the left */
+.wf-actions-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-left: auto;
+}
 .entry-edit {
   padding: 16px;
   border-radius: var(--r);
@@ -1237,6 +1246,16 @@ button.deck-card:hover {
 @media (max-width: 559px) {
   .wf-row {
     grid-template-columns: 1fr;
+  }
+  /* a 360px phone: the three buttons on the right stay on one line */
+  .word-form .wf-actions-main {
+    gap: 8px;
+  }
+  .word-form .wf-actions .btn {
+    height: auto;
+    padding: 8px 13px;
+    font-size: 14px;
+    min-height: 38px;
   }
 }
 

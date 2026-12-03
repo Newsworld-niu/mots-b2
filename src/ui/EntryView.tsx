@@ -1,7 +1,7 @@
 import { isNative } from "../lib/native";
 import { DictionaryLinks } from "./DictionaryLinks";
 import { Bookmark, BookmarkCheck, Check, Lightbulb, Pencil, Plus, Share2, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MEDIA, type Accent, type Entry } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { REGISTER_LABELS, splitPair } from "../lib/text";
@@ -202,6 +202,15 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const mine = isCustomId(entry.id);
   const wikiSources = useStore(s => s.progress.custom?.[entry.id]?.wikiSources ?? s.progress.edits?.[entry.id]?.wikiSources);
   const [editing, setEditing] = useState(false);
+  const editBtnRef = useRef<HTMLButtonElement>(null);
+  /** The edit form closes (saved or cancelled): the focus goes back to the pencil, without scrolling the card away. */
+  const doneEditing = () => {
+    setEditing(false);
+    requestAnimationFrame(() => {
+      const b = editBtnRef.current;
+      if (b?.isConnected) b.focus({ preventScroll: true });
+    });
+  };
 
   return (
     <article className={`entry entry-${mode} ${entry.noImg ? "entry-noimg" : ""}`}>
@@ -229,14 +238,14 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
           </div>
           {mode !== "detail" && (
             <div className="entry-actions">
-              <button className={`icon-btn ${editing ? "is-on" : ""}`} onClick={() => setEditing((v) => !v)} aria-pressed={editing} aria-label="编辑这个词" title={mine ? "编辑" : "改释义和例句"}>
+              <button ref={editBtnRef} className={`icon-btn ${editing ? "is-on" : ""}`} onClick={() => setEditing((v) => !v)} aria-pressed={editing} aria-label="编辑这个词" title={mine ? "编辑" : "改释义和例句"}>
                 <Pencil size={18} />
               </button>
             </div>
           )}
           {mode === "detail" && (
             <div className="entry-actions">
-              <button className={`icon-btn ${editing ? "is-on" : ""}`} onClick={() => setEditing((v) => !v)} aria-pressed={editing} aria-label="编辑这个词" title={mine ? "编辑" : "改释义和例句"}>
+              <button ref={editBtnRef} className={`icon-btn ${editing ? "is-on" : ""}`} onClick={() => setEditing((v) => !v)} aria-pressed={editing} aria-label="编辑这个词" title={mine ? "编辑" : "改释义和例句"}>
                 <Pencil size={18} />
               </button>
               <button className={`icon-btn ${saved ? "is-on" : ""}`} onClick={() => toggleBookmark(entry.id)} aria-pressed={saved} aria-label={saved ? "取消收藏" : "收藏"} title={saved ? "取消收藏" : "收藏"}>
@@ -288,12 +297,16 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
                 mode="custom"
                 id={entry.id}
                 onDone={(id) => {
-                  setEditing(false);
-                  if (!id && !store.get().progress.custom?.[entry.id]) closeWord();
+                  if (!id && !store.get().progress.custom?.[entry.id]) {
+                    setEditing(false);
+                    closeWord();
+                    return;
+                  }
+                  doneEditing();
                 }}
               />
             ) : (
-              <WordForm mode="atlas" id={entry.id} original={{ zh: atlas.byId.get(entry.id)?.zh ?? entry.senses[0]?.zh ?? "" }} onDone={() => setEditing(false)} />
+              <WordForm mode="atlas" id={entry.id} entry={entry} original={{ zh: atlas.byId.get(entry.id)?.zh ?? entry.senses[0]?.zh ?? "" }} onDone={doneEditing} />
             )}
           </section>
         )}

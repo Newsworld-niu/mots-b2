@@ -14,6 +14,13 @@ const cacheIdb = createIdb(DB, 1, (d) => {
 const run = <T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>) =>
   cacheIdb.tx(STORE, mode, fn);
 
-export const cacheGet = <T,>(key: string) => run<T>("readonly", (s) => s.get(key) as IDBRequest<T>);
-export const cachePut = (key: string, value: unknown) => run("readwrite", (s) => s.put(value, key));
-export const cacheDelete = (key: string) => run("readwrite", (s) => s.delete(key));
+// component tests: answers kept in memory instead (no IndexedDB there)
+let testCache: Map<string, unknown> | null = null;
+export function setAiCacheForTest(m: Map<string, unknown> | null) {
+  testCache = m;
+}
+
+export const cacheGet = <T,>(key: string): Promise<T | null> =>
+  testCache ? Promise.resolve((testCache.get(key) as T | undefined) ?? null) : run<T>("readonly", (s) => s.get(key) as IDBRequest<T>);
+export const cachePut = (key: string, value: unknown) => (testCache ? Promise.resolve(void testCache.set(key, value)) : run("readwrite", (s) => s.put(value, key)));
+export const cacheDelete = (key: string) => (testCache ? Promise.resolve(void testCache.delete(key)) : run("readwrite", (s) => s.delete(key)));
