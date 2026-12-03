@@ -26,6 +26,7 @@ const TATOEBA = "Tatoeba";
 const ART_TITLE: Record<string, string> = { un: "阳性名词", une: "阴性名词", "un/une": "阴阳同形", des: "复数形式" };
 
 import { Highlight, Pronounce } from "./WordText";
+import { MixedText } from "./MixedText";
 export { Highlight, Pronounce };
 
 const VOICE_LABEL = { uk: "女", us: "男" } as const;
@@ -317,7 +318,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
               {entry.senses.length > 1 && <span className="sense-no" aria-label={`义项 ${i + 1}`}>{i + 1}</span>}
               <span className="pos">{s.pos === "待核实" ? "" : s.pos}</span>
               <span className="zh">
-                {s.zh}
+                <MixedText text={s.zh} />
                 {senseRm(s, i)}
               </span>
               {s.en && (
@@ -428,7 +429,9 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             <ol className={`tip-list ${tipItems.length > 1 ? "is-multi" : ""}`}>
               {tipItems.map((t, i) => (
                 <li key={`${i}-${t.text}`}>
-                  <span>{t.text}</span>
+                  <span>
+                    <MixedText text={t.text} splitLead />
+                  </span>
                   {rm({ tip: t.text })}
                 </li>
               ))}
