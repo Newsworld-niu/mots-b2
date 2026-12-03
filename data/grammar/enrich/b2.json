@@ -636,7 +636,115 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "主句表示确定、看法、陈述或预期时，que 从句用直陈式：penser que、croire que、trouver que（看法）、être sûr / certain que、il est évident / clair / vrai / probable que、dire que、savoir que、apprendre que、espérer que（预期，多接将来时）。连词 parce que、puisque、pendant que、après que、dès que、alors que、tandis que、si bien que、même si 也接直陈式。几个最容易错的边界：espérer que 肯定时接直陈式，否定或疑问时才可能用虚拟式；il me semble que 肯定时接直陈式（il semble que 却常接虚拟式）；il est probable que 接直陈式，il est peu probable que 却接虚拟式。",
+          "lead": "主句表示确定、看法、陈述或预期时，que 从句用直陈式：",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "label": "看法",
+                  "items": [
+                    "penser que",
+                    "croire que",
+                    "trouver que"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "确定",
+                  "layout": "chips",
+                  "items": [
+                    "être sûr / certain que",
+                    "il est évident / clair / vrai / probable que"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "陈述、得知",
+                  "items": [
+                    "dire que",
+                    "savoir que",
+                    "apprendre que"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "预期（多接将来时）",
+                  "items": [
+                    "espérer que"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "也接直陈式的连词",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "parce que",
+                    "puisque",
+                    "pendant que",
+                    "après que",
+                    "dès que",
+                    "alors que",
+                    "tandis que",
+                    "si bien que",
+                    "même si"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "几个最容易错的边界",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "espérer que",
+                      "tag": "肯定",
+                      "note": "接直陈式"
+                    },
+                    {
+                      "fr": "espérer que",
+                      "tag": "否定或疑问",
+                      "note": "才可能用虚拟式"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "il me semble que",
+                      "note": "肯定时接直陈式"
+                    },
+                    {
+                      "fr": "il semble que",
+                      "note": "却常接虚拟式"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "il est probable que",
+                      "note": "接直陈式"
+                    },
+                    {
+                      "fr": "il est peu probable que",
+                      "note": "却接虚拟式"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "确定 / 看法 / 陈述 / 预期（espérer）+ {k:que} + 直陈式",
             "{k:parce que} / {k:pendant que} / {k:après que} / {k:alors que} / {k:même si} + 直陈式"
@@ -1238,7 +1346,103 @@
         },
         {
           "index": 1,
-          "text": "判定链二：用 avoir 作助动词时，过去分词默认不变，按三步判断：① 找直接宾语：问「动词 + qui / quoi ?」。② 看位置：直宾在动词后或根本没有直宾 → 不变；直宾在动词前，而且是 le / la / l' / les、关系代词 que、quel(le)(s) + 名词、combien de + 名词 → 和它配合。③ 排除假直宾：代词 {c:en} 作前置宾语原则上不引起配合（Des erreurs, il en a commis）；无人称动词的过去分词永远不变（les chaleurs qu'il a fait、les efforts qu'il a fallu）；coûter、valoir、peser、durer、courir、vivre 用本义表示价格、重量、时长时，前面的 que 是状语，不配合（les cent euros que ce livre a coûté）；用转义表示「付出、带来、招致」时，que 是真正的直宾，要配合（les efforts que cela m'a coûtés）。",
+          "lead": "判定链二：用 avoir 作助动词时，过去分词默认不变，按三步判断：",
+          "sections": [
+            {
+              "title": "找直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "问「动词 + qui / quoi ?」。"
+                }
+              ]
+            },
+            {
+              "title": "看位置",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "直宾在动词后或根本没有直宾 → 不变；直宾在动词前，而且是下面几种 → 和它配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    "le / la / l' / les",
+                    {
+                      "fr": "que",
+                      "note": "关系代词"
+                    },
+                    {
+                      "fr": "quel(le)(s)",
+                      "note": "+ 名词"
+                    },
+                    {
+                      "fr": "combien de",
+                      "note": "+ 名词"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "J'ai écrit des lettres",
+                      "tag": "直宾在后",
+                      "note": "不变"
+                    },
+                    {
+                      "fr": "Les lettres que j'ai écrit{a:es}",
+                      "tag": "直宾在前",
+                      "note": "que = les lettres，配合"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "排除假直宾",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词 {c:en} 作前置宾语原则上不引起配合："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Des erreurs, il {c:en} a commis"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "无人称动词的过去分词永远不变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "les chaleurs qu'il a fait",
+                    "les efforts qu'il a fallu"
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "label": "coûter、valoir、peser、durer、courir、vivre 的本义与转义",
+                  "items": [
+                    {
+                      "fr": "les cent euros que ce livre a coûté",
+                      "tag": "本义",
+                      "note": "表示价格、重量、时长，前面的 que 是状语，不配合"
+                    },
+                    {
+                      "fr": "les efforts que cela m'a coûtés",
+                      "tag": "转义",
+                      "note": "表示「付出、带来、招致」，que 是真正的直宾，要配合"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:avoir} + 过去分词：直宾在后 / 没有直宾 → 不变",
             "直宾在前（le / la / les、que、quel + 名词）→ 和前置直宾配合",

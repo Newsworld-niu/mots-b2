@@ -727,7 +727,72 @@
         },
         {
           "h": "名词主语的复合倒装",
-          "text": "在 Peut-être、Sans doute、Aussi（因此）等副词后，名词主语采用复合倒装——名词留在动词前，再在动词后加同性数的代词（il、elle、ils、elles）复指：{k:Sans doute} cette mesure {v:permettra-t-elle} de réduire les inégalités。复合时态只倒装助动词：{k:Peut-être} le ministre {v:a-t-il} mal évalué la situation。补音 -t- 的规则和疑问句倒装相同：动词拼写以 -e、-a、-c 结尾、主语是 il / elle / on 时插入 -t-；以 -t、-d 结尾时直接用连字符（-d 联诵读 [t]）。（注：Ainsi 后若动词短且不带宾语，也可用简单倒装，如 Ainsi s'achève notre voyage。）",
+          "lead": "在 Peut-être、Sans doute、Aussi（因此）等副词后，名词主语采用复合倒装：",
+          "sections": [
+            {
+              "title": "名词留前，代词复指",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "名词留在动词前，再在动词后加同性数的代词（il、elle、ils、elles）复指："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{k:Sans doute} cette mesure {v:permettra-t-elle} de réduire les inégalités"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合时态",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "只倒装助动词："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{k:Peut-être} le ministre {v:a-t-il} mal évalué la situation"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "补音 {k:-t-}",
+              "subtitle": "规则和疑问句倒装相同",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词拼写以 -e、-a、-c 结尾、主语是 il / elle / on 时插入 -t-。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "以 -t、-d 结尾时直接用连字符，-d 联诵读 [t]。"
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "注",
+                  "text": "Ainsi 后若动词短且不带宾语，也可用简单倒装。"
+                },
+                {
+                  "kind": "examples",
+                  "label": "Ainsi 后的简单倒装",
+                  "layout": "lines",
+                  "items": [
+                    "Ainsi s'achève notre voyage"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "副词 + 名词主语 + 动词-{c:il} / {c:elle} / {c:ils} / {c:elles} …",
             "复合时态：副词 + (名词主语) + 助动词-代词 + 过去分词",

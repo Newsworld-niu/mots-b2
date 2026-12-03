@@ -2,7 +2,7 @@
  * blocks below at the full width of the card. French blocks (examples, corrections, contrasts) are set in the
  * serif with lang="fr"; Chinese text keeps the body font with the layer-0 forms of MixedGrammarText. */
 import { Check, X } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, useId } from "react";
 import type { GrammarRuleBlock, GrammarRuleSection, GrammarSpecimen } from "../../lib/grammar";
 import { stripGrammarMarks } from "../../lib/grammar-marks";
 import { MixedGrammarText, RichGrammarText } from "./GrammarInline";
@@ -241,6 +241,8 @@ export function RuleSections({
   compact?: boolean;
   foldReadingNotes?: boolean;
 }) {
+  // a group title names the list below it: a screen reader moving from list to list reads « 未完成过去时 »
+  const groupId = useId();
   return (
     <div className={`gram-rule-body is-structured${compact ? " is-compact" : ""}`}>
       {lead && (
@@ -251,12 +253,17 @@ export function RuleSections({
       {runs(sections).map((run, r) => (
         <Fragment key={r}>
           {run.title && (
-            <p className="gram-rule-lead-p gram-rule-group">
+            <p className="gram-rule-lead-p gram-rule-group" id={`${groupId}-g${r}`}>
               <MixedGrammarText text={run.title} />
             </p>
           )}
           {run.numbered ? (
-            <ol className="gram-rule-points" role="list" start={run.start > 1 ? run.start : undefined}>
+            <ol
+              className="gram-rule-points"
+              role="list"
+              start={run.start > 1 ? run.start : undefined}
+              aria-labelledby={run.title ? `${groupId}-g${r}` : undefined}
+            >
               {run.sections.map((s, i) =>
                 s.title ? (
                   <li key={i} className="gram-rule-sec has-head">

@@ -865,7 +865,56 @@
         },
         {
           "index": 1,
-          "text": "肯定命令式里代词放在动词后，用连字符连接，顺序变成：动词 – 直接宾语 – 间接宾语 – y – en。me、te 在末尾变成 moi、toi，但在 en 前缩成 {c:m'}、{c:t'}（Donne-m'en、Va-t'en）。",
+          "lead": "肯定命令式里代词放在动词后，用连字符连接：",
+          "sections": [
+            {
+              "title": "顺序",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词 – 直接宾语 – 间接宾语 – y – en："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:Donne}-{c:le-moi} !",
+                    "{v:Dis}-{c:le-lui} !"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "me / te 的两种形式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "me、te 在末尾变成 moi、toi，但在 en 前缩成 {c:m'}、{c:t'}："
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{v:Donne}-{c:le-moi} !",
+                      "tag": "在末尾",
+                      "note": "me → moi"
+                    },
+                    {
+                      "fr": "{v:Donne}-{c:m'en} !",
+                      "tag": "en 前",
+                      "note": "moi → m'"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "同理 toi → t'",
+                  "items": [
+                    "{v:Va}-{c:t'en} !"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "动词-直宾-间宾-y-en：{v:Donne}-{c:le-moi}、{v:Dis}-{c:le-lui}",
             "en 前：moi → {c:m'}、toi → {c:t'}：{v:Donne}-{c:m'en}"
@@ -1267,7 +1316,97 @@
         },
         {
           "index": 4,
-          "text": "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。",
+          "lead": "两个时态还有几种常考的特殊用法。",
+          "sections": [
+            {
+              "group": "未完成过去时",
+              "title": "提建议",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Et {k:si} on {v:allait} au cinéma ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "未完成过去时",
+              "title": "差一点就……",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "「一点点条件 + 未完成过去时」表示「差一点就……」，实际没有发生："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Une minute de plus et je {v:ratais} le train"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "未完成过去时",
+              "title": "礼貌",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "用未完成过去时把请求说得更委婉："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {v:voulais} vous demander…"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "复合过去时",
+              "title": "结果影响到现在",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动作已经结束、结果影响到现在："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "J'{v:ai} trop {v:mangé}",
+                      "note": "→ 现在肚子疼"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "复合过去时",
+              "title": "已完成的条件",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Si} tu {v:as fini}, tu peux sortir"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "建议：Et {k:si} + 未完成过去时 … ?",
             "{k:si} + 复合过去时（已完成的条件）→ 现在时 / 将来时 / 命令式"

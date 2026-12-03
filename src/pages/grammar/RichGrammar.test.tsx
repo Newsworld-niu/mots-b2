@@ -7,6 +7,7 @@ import type { Drill, GrammarData, GrammarPoint, GrammarRuleSection } from "../..
 import { flush, resetProgress, store } from "../../store/store";
 import { RuleGlance } from "./GrammarDrills";
 import { PointView } from "./GrammarViews";
+import { hasChinese, inlineTokens } from "./inline-zh";
 import { ExceptionItem, MixedGrammarText, PitfallList, RuleBody, ruleBodyParts, splitLeadLabel } from "./RichGrammar";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
@@ -372,8 +373,12 @@ test("the whole atlas: the Chinese slots render with layer 0 and never show a ra
     </div>,
   );
   assertNoRawMarks(container);
-  assert.ok(container.querySelectorAll("s.gram-wrong-inline").length >= 60);
-  assert.ok(container.querySelectorAll(".gram-ipa").length >= 55);
+  // every *wrong form and [IPA] found in these texts is drawn, one element each (structured rules are drawn by
+  // RuleSections and are not among these texts)
+  const found = (kind: "wrong" | "ipa") => texts.filter(hasChinese).flatMap((t) => inlineTokens(t).filter((x) => x.kind === kind)).length;
+  assert.ok(found("wrong") >= 50 && found("ipa") >= 45);
+  assert.equal(container.querySelectorAll("s.gram-wrong-inline").length, found("wrong"));
+  assert.equal(container.querySelectorAll(".gram-ipa").length, found("ipa"));
   // a struck-through form is never on a soft background (no verb-pill look): never inside a pill, and a pill inside
   // it is always under .gram-wrong-inline, where the stylesheet takes the pill off (see the *{v:Peux-je} test)
   for (const s of container.querySelectorAll("s.gram-wrong-inline")) assert.equal(s.closest(".gm-pill"), null);
@@ -429,4 +434,148 @@ test("RuleSections: a correction keeps « 、 » glued to the form before it; an
   assert.equal(untitled.querySelector(":scope > .gram-rule-step")?.textContent, "2");
   assert.equal(untitled.querySelector(":scope > .gram-rule-headrow"), null);
   assert.ok(untitled.querySelector(":scope > .gram-rule-blocks"));
+});
+
+/* ---------- stage 2: twelve structured rules across levels and categories ---------- */
+
+const STAGE2: [string, number][] = [
+  ["art-gender", 0],
+  ["adj-agree", 1],
+  ["passe-compose", 1],
+  ["pronoms-objet", 2],
+  ["double-pronoms", 1],
+  ["toniques", 3],
+  ["comparatif", 1],
+  ["mots-confondus", 4],
+  ["pc-imparfait", 4],
+  ["subj-indicatif", 0],
+  ["accord-pp", 1],
+  ["registre-inversion", 1],
+];
+
+// (RuleBody, not the whole PointView: the lazy word popup of its example list cannot load its stylesheet here)
+test("stage 2: each of the twelve rules renders its sections, no raw mark, no block in a <p>", () => {
+  for (const [id, n] of STAGE2) {
+    const point = data.points.find((p) => p.id === id)!;
+    const r = point.rules[n];
+    assert.ok(r.sections, `${id} r${n}`);
+    const { container, unmount } = render(<RuleBody text={r.text} lead={r.lead} sections={r.sections} />);
+    const sec = container;
+    assert.ok(sec.querySelector(".gram-rule-body.is-structured"), `${id} r${n}`);
+    // corrections are struck through; contrasts never are, and never show ✗ / ✓
+    for (const c of sec.querySelectorAll(".gram-blk-contrast")) assert.equal(c.querySelector("s, .gram-pf-mark"), null, `${id} r${n}`);
+    const struck = [...sec.querySelectorAll(".gram-rule-body .gram-fix-wrong s")].map((x) => x.textContent);
+    const wrongs = point.rules[n].sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(struck, wrongs, `${id} r${n}`);
+    // every French block is set in French
+    for (const fr of sec.querySelectorAll(".gram-blk-ex li > .gram-blk-fr, .gram-blk-contrast .gram-blk-fr, .gram-fix-wrong s"))
+      assert.equal(fr.getAttribute("lang"), "fr", `${id} r${n}`);
+    assertNoBlockInParagraph(container);
+    assertNoRawMarks(sec);
+    unmount();
+  }
+});
+
+test("stage 2: art-gender r0 keeps the dictionary « * » as plain text, its IPA soft, the homonyms as chips", () => {
+  const point = data.points.find((p) => p.id === "art-gender")!;
+  const r = point.rules[0];
+  const { container: sec } = render(<RuleBody text={r.text} lead={r.lead} sections={r.sections} />);
+  assert.equal(sec.querySelector("s"), null, "no struck-through form in art-gender r0");
+  assert.ok([...sec.querySelectorAll(".gram-blk-note")].some((x) => /常标 \* 或 ʼ/.test(x.textContent ?? "")));
+  const ipa = [...sec.querySelectorAll(".gram-rule-body .gram-ipa")].map((x) => x.textContent);
+  for (const x of ["[z]", "[lezotɛl]", "[le aʁiko]", "[ɑ̃ o]"]) assert.ok(ipa.includes(x), x);
+  // homonyms: six chips, each one pair with both genders and both meanings (never two pairs read as one row)
+  const homonyms = [...sec.querySelectorAll(".gram-blk-ex")].find((c) => /un livre \/ une livre/.test(c.textContent ?? ""))!;
+  assert.ok(homonyms.classList.contains("is-chips"));
+  const chips = [...homonyms.querySelectorAll(":scope > ul > li")];
+  assert.equal(chips.length, 6);
+  assert.deepEqual(
+    chips.map((li) => [li.querySelector(".gram-blk-fr")?.textContent, li.querySelector(".gram-blk-sub")?.textContent]),
+    [
+      ["un livre / une livre", "书 / 磅"],
+      ["un tour / une tour", "一圈 / 塔"],
+      ["un poste / la poste", "职位 / 邮局"],
+      ["un mode / la mode", "方式 / 时尚"],
+      ["un critique / une critique", "评论家 / 批评"],
+      ["un mémoire / la mémoire", "学位论文 / 记忆"],
+    ],
+  );
+  assert.equal(sec.querySelector(".gram-blk-contrast li:nth-child(3)"), null, "no contrast of six pairs left");
+  // the two tables of r0 (shown after the sections) go on from the chips: un manche / la manche is only there
+  const tables = (point.tables ?? []).filter((t) => t.tag === "r0");
+  assert.deepEqual(tables.map((t) => t.title), ["同形异义：阴阳一换，意思全变", "哑音 h 与嘘音 h"]);
+  assert.match(tables[0].rows.flat().join(" "), /manche/);
+});
+
+test("stage 2: pc-imparfait r4 renders two groups, each list counted from 1 under its title", () => {
+  const rule = data.points.find((p) => p.id === "pc-imparfait")!.rules[4];
+  const { container } = render(<RuleBody text={rule.text} lead={rule.lead} sections={rule.sections} />);
+  assert.equal(container.querySelector(".gram-rule-lead-p:not(.gram-rule-group)")?.textContent, "两个时态还有几种常考的特殊用法。");
+  assert.deepEqual([...container.querySelectorAll(".gram-rule-group")].map((x) => x.textContent), ["未完成过去时", "复合过去时"]);
+  const lists = [...container.querySelectorAll("ol.gram-rule-points")];
+  assert.deepEqual(lists.map((ol) => [...ol.querySelectorAll(":scope > li > .gram-rule-headrow .gram-rule-step")].map((x) => x.textContent)), [["1", "2", "3"], ["1", "2"]]);
+  assert.ok(lists.every((ol) => !ol.hasAttribute("start")));
+  // each group title comes right before its own list and names it for a screen reader
+  for (const [k, ol] of lists.entries()) {
+    const title = ol.previousElementSibling!;
+    assert.equal(title.textContent, ["未完成过去时", "复合过去时"][k]);
+    assert.ok(title.id, "the group title has an id");
+    assert.equal(ol.getAttribute("aria-labelledby"), title.id);
+    assert.equal(container.ownerDocument.getElementById(ol.getAttribute("aria-labelledby")!)?.textContent, title.textContent);
+  }
+  assert.notEqual(lists[0].getAttribute("aria-labelledby"), lists[1].getAttribute("aria-labelledby"));
+  assertNoRawMarks(container);
+});
+
+test("stage 2: subj-indicatif r0 renders unnumbered sections (no list, no badge), contrasts for the boundaries", () => {
+  const rule = data.points.find((p) => p.id === "subj-indicatif")!.rules[0];
+  const { container } = render(<RuleBody text={rule.text} lead={rule.lead} sections={rule.sections} />);
+  assert.equal(container.querySelector("ol, .gram-rule-step"), null);
+  const secs = container.querySelectorAll("section.gram-rule-sec.is-plain");
+  assert.equal(secs.length, 3);
+  assert.equal(secs[0].querySelector(".gram-rule-headrow"), null);
+  assert.deepEqual([...secs[0].querySelectorAll(".gram-blk-label")].map((x) => x.textContent), ["看法", "确定", "陈述、得知", "预期（多接将来时）"]);
+  assert.deepEqual([...secs].slice(1).map((x) => x.querySelector(".gram-rule-subhead")?.textContent), ["也接直陈式的连词", "几个最容易错的边界"]);
+  assert.equal(secs[2].querySelectorAll(".gram-blk-contrast").length, 3);
+  // the « 确定 » forms stay chips like the other trigger groups, though one of them is long
+  assert.ok([...secs[0].querySelectorAll(".gram-blk-ex")].every((x) => x.classList.contains("is-chips")));
+  // unnumbered sections in a row are parted by a hairline
+  const css = readFileSync(new URL("../../styles/pages-grammar-read.css", import.meta.url), "utf8");
+  assert.match(css, /\.gram-rule-sec\.is-plain \+ \.gram-rule-sec\.is-plain\s*\{[^}]*border-top:\s*1px solid var\(--line\)/);
+  assertNoRawMarks(container);
+});
+
+test("stage 2: a closing unnumbered line after a list (passe-compose r1, toniques r3, registre-inversion r1)", () => {
+  for (const [id, n, list] of [
+    ["passe-compose", 1, 4],
+    ["toniques", 3, 2],
+    ["registre-inversion", 1, 3],
+  ] as const) {
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    const { container, unmount } = render(<RuleBody text={rule.text} lead={rule.lead} sections={rule.sections} />);
+    const body = container.querySelector(".gram-rule-body.is-structured")!;
+    assert.equal(body.querySelectorAll("ol.gram-rule-points > li").length, list, id);
+    const plain = body.querySelectorAll(":scope > section.gram-rule-sec.is-plain");
+    assert.equal(plain.length, 1, id);
+    assert.equal(plain[0].previousElementSibling?.tagName, "OL", id);
+    // a list without a group title is not labelled by anything
+    assert.equal(body.querySelector("ol[aria-labelledby]"), null, id);
+    unmount();
+  }
+  // a little room between the list and the closing line
+  const css = readFileSync(new URL("../../styles/pages-grammar-read.css", import.meta.url), "utf8");
+  assert.match(css, /\.gram-rule-points \+ \.gram-rule-sec\.is-plain\s*\{[^}]*margin-top:\s*6px/);
+});
+
+test("RuleGlance (compact): a group title keeps its room above; the compact lead rule sets no margin", () => {
+  const css = readFileSync(new URL("../../styles/pages-grammar-read.css", import.meta.url), "utf8");
+  const compact = /\.gram-rule-body\.is-compact \.gram-rule-text,\s*\.gram-rule-body\.is-compact \.gram-rule-lead-p\s*\{([^}]*)\}/.exec(css);
+  assert.ok(compact);
+  assert.doesNotMatch(compact![1], /margin/);
+  assert.match(css, /\.gram-rule-group\s*\{[^}]*margin-top:\s*4px/);
+  const rule = data.points.find((p) => p.id === "pc-imparfait")!.rules[4];
+  const { container } = render(<RuleBody text={rule.text} lead={rule.lead} sections={rule.sections} compact />);
+  const lists = [...container.querySelectorAll(".gram-rule-body.is-compact ol.gram-rule-points")];
+  assert.equal(lists.length, 2);
+  for (const ol of lists) assert.equal(ol.getAttribute("aria-labelledby"), ol.previousElementSibling?.id);
 });

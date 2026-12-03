@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import type { GrammarData, GrammarPoint } from "../../lib/grammar";
-import { validateGrammarMarks } from "../../lib/grammar-marks";
+import type { GrammarData, GrammarPoint, GrammarRuleSection } from "../../lib/grammar";
+import { stripGrammarMarks, validateGrammarMarks } from "../../lib/grammar-marks";
 import { hasChinese, inlineTokens, marksInRange, type InlineToken } from "./inline-zh";
+import { ruleBodyParts, splitLeadLabel } from "./RichGrammar";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 const pick = (s: string, kind: InlineToken["kind"]) => inlineTokens(s).filter((t) => t.kind === kind).map((t) => t.raw);
@@ -70,7 +71,11 @@ test("hasChinese: only Chinese text gets layer 0", () => {
   assert.equal(hasChinese("不说 *Je lui pense"), true);
 });
 
-/** The six Chinese slots of a point that are not structured: unstructured rules, intro, decide, traps, exceptions, why. */
+/**
+ * The six Chinese slots of a point that are not structured: unstructured rules, intro, decide, traps, exceptions, why.
+ * A structured rule's text is the projection of its sections: moving a rule into sections takes its forms out of
+ * the lists below, and scripts/grammar/sections.test.ts checks that none of them is lost (origin baseline).
+ */
 function slots(p: GrammarPoint): [string, string][] {
   const out: [string, string][] = [["intro", p.intro]];
   p.rules.forEach((r, i) => {
@@ -97,13 +102,9 @@ const LOCKED_WRONG = [
   "poss-dem r0 *leures",
   "poss-dem exc6 *leure",
   "poss-dem exc6 *leures",
-  "toniques r3 *Je lui pense",
-  "pronoms-objet r2 *Je lui vais parler",
   "y-en intro *J'y irai",
   "y-en r0 *J'y irai",
   "y-en exc3 *J'y irai",
-  "comparatif r1 *aussi de",
-  "comparatif r1 *Il travaille aussi que moi",
   "comparatif r2 *plus bon",
   "comparatif r2 *plus bien",
   "comparatif r3 *ma la meilleure amie",
@@ -114,9 +115,6 @@ const LOCKED_WRONG = [
   "mots-confondus r1 *Je connais nager",
   "mots-confondus r1 *Je connais qu'il est parti",
   "mots-confondus r3 *Je visite mes amis",
-  "mots-confondus r4 *elle conduit rapide",
-  "mots-confondus r4 *très beaucoup",
-  "mots-confondus r4 *beaucoup intéressant",
   "nombres-temps r1 *le deuxième mai",
   "nombres-temps r3 *dix-huit heures et demie",
   "nombres-temps r4 *trois fois dans une semaine",
@@ -151,10 +149,6 @@ const LOCKED_WRONG = [
   "passif-autres r3 *Vous êtes demandé de…",
 ];
 const LOCKED_IPA = [
-  "art-gender r0 [z]",
-  "art-gender r0 [lezotɛl]",
-  "art-gender r0 [le aʁiko]",
-  "art-gender r0 [ɑ̃ o]",
   "adj-agree r0 [pəti]",
   "adj-agree r0 [pətit]",
   "adj-agree r0 [ɡʁɑ̃]",
@@ -180,10 +174,6 @@ const LOCKED_IPA = [
   "futur r0 [r]",
   "futur r1 [r]",
   "y-en pf2 [vazi]",
-  "comparatif r1 [plys]",
-  "comparatif r1 [plys]",
-  "comparatif r1 [ply]",
-  "comparatif r1 [plyz]",
   "comparatif decide4 [ply]",
   "comparatif decide4 [plyz]",
   "comparatif decide4 [plys]",
@@ -209,7 +199,6 @@ const LOCKED_IPA = [
   "negation-nuances decide5 [plyz]",
   "negation-nuances decide5 [plys]",
   "negation-nuances t2 [ply]",
-  "registre-inversion r1 [t]",
 ];
 
 test("the whole atlas: every [IPA] and *wrong form found in the Chinese slots, exactly", () => {
@@ -234,4 +223,67 @@ test("art-gender r0: the lone « * » of « 常标 * 或 ʼ » is never a wrong 
   const r0 = data.points.find((p) => p.id === "art-gender")!.rules[0].text;
   assert.ok(r0.includes("常标 * 或 ʼ"));
   assert.deepEqual(pick(r0, "wrong"), []);
+});
+
+/**
+ * The text layout (ruleBodyParts) a structured rule's projection must give: a lead before the first list (the lead
+ * of the rule) and before each group, a list per run of numbered sections, a paragraph per unnumbered section.
+ */
+function expectedParts(lead: string | undefined, sections: readonly GrammarRuleSection[]): string[] {
+  const out: string[] = [];
+  let steps = 0;
+  const flush = () => {
+    if (steps) out.push(`steps:${steps}`);
+    steps = 0;
+  };
+  sections.forEach((s, i) => {
+    const prev = sections[i - 1];
+    const newGroup = i === 0 || s.group !== prev.group;
+    if (s.numbered === false) {
+      flush();
+      out.push("para");
+      return;
+    }
+    if (i === 0 || newGroup || prev.numbered === false) {
+      flush();
+      if ((i === 0 && lead) || (newGroup && s.group)) out.push("lead");
+    }
+    steps++;
+  });
+  flush();
+  return out;
+}
+
+test("structured rules: the projected text still reads as their sections for clients without sections", () => {
+  let n = 0;
+  for (const p of data.points)
+    p.rules.forEach((r, i) => {
+      if (!r.sections) return;
+      n++;
+      const at = `${p.id} r${i}`;
+      const parts = ruleBodyParts(r.text);
+      assert.deepEqual(
+        parts.map((b) => (b.kind === "steps" ? `steps:${b.steps.length}` : b.kind)),
+        expectedParts(r.lead, r.sections),
+        at,
+      );
+      // each numbered section with a short title gives a step with the same bold sub-head
+      const titles = r.sections.filter((s) => s.numbered !== false).map((s) => s.title);
+      const heads = parts.flatMap((b) => (b.kind === "steps" ? b.steps.map((x) => splitLeadLabel(x, 24)?.label) : []));
+      titles.forEach((t, k) => {
+        if (t && stripGrammarMarks(t).length <= 24) assert.equal(heads[k], t.replace(/[：:]$/u, ""), `${at} step ${k + 1}`);
+      });
+      // every group title is the lead-in of its list
+      const groups = [...new Set(r.sections.flatMap((s) => (s.group ? [s.group] : [])))];
+      for (const g of groups) assert.ok(parts.some((b) => b.kind === "lead" && b.text.endsWith(`${g}：`)), `${at} group ${g}`);
+    });
+  assert.ok(n >= 13, `${n} structured rules`);
+});
+
+test("expectedParts: lists, groups and unnumbered sections", () => {
+  const s = (extra: Partial<GrammarRuleSection> = {}): GrammarRuleSection => ({ blocks: [{ kind: "rule", text: "x" }], ...extra });
+  assert.deepEqual(expectedParts("导语", [s(), s()]), ["lead", "steps:2"]);
+  assert.deepEqual(expectedParts("导语", [s({ numbered: false }), s({ numbered: false })]), ["para", "para"]);
+  assert.deepEqual(expectedParts(undefined, [s({ group: "甲" }), s({ group: "甲" }), s({ group: "乙" }), s({ group: "乙" })]), ["lead", "steps:2", "lead", "steps:2"]);
+  assert.deepEqual(expectedParts("导语", [s(), s(), s({ numbered: false })]), ["lead", "steps:2", "para"]);
 });

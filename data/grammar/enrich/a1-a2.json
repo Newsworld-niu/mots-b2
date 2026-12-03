@@ -6,7 +6,176 @@
       "rulesPatch": [
         {
           "index": 0,
-          "text": "冠词是名词阴阳性最直接的标志，也决定了名词所指的范围：① 四个基本形式：阳性单数用不定冠词 {a:un}、定冠词 {a:le}；阴性单数用 {a:une}、{a:la}；复数不分阴阳：des、les。② 不定 vs 定：不定冠词引出第一次提到的、听话人还不知道的「某个」；定冠词指双方都知道的「这个」，或者泛指一整类事物（J'aime les chats = 我喜欢猫这种动物）。同一个东西第一次说 un，再提到就换 le。③ 省音与连诵：名词以元音或哑音 h 开头时，le、la 都省音成 {a:l'}（l'arbre、l'école、l'hôtel），复数 les 和后面的词连诵 [z]：les hôtels [lezotɛl]。这时冠词看不出阴阳性，必须另外用 un / une 记。④ 嘘音 h 是例外：h 虽然不发音，却像辅音一样「挡住」前面的词——不省音、不连诵：le héros、la hausse、le hasard、la honte、le haricot、les haricots [le aʁiko]、en haut [ɑ̃ o]。词典里嘘音 h 的词前通常标 * 或 ʼ。⑤ 同形异义词：少数名词阴阳不同意思就不同，冠词一换整句意思就变：un livre 书 / une livre 磅，un tour 一圈 / une tour 塔，un poste 职位 / la poste 邮局，un mode 方式 / la mode 时尚，un critique 评论家 / une critique 批评，un mémoire 学位论文 / la mémoire 记忆。",
+          "lead": "冠词是名词阴阳性最直接的标志，也决定了名词所指的范围：",
+          "sections": [
+            {
+              "title": "四个基本形式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{a:un} / {a:le}",
+                      "note": "阳性单数：不定冠词 / 定冠词"
+                    },
+                    {
+                      "fr": "{a:une} / {a:la}",
+                      "note": "阴性单数"
+                    },
+                    {
+                      "fr": "{a:des} / {a:les}",
+                      "note": "复数不分阴阳"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不定 vs 定",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{a:un} / {a:une} / {a:des}",
+                      "tag": "不定冠词",
+                      "note": "引出第一次提到的、听话人还不知道的「某个」"
+                    },
+                    {
+                      "fr": "{a:le} / {a:la} / {a:les}",
+                      "tag": "定冠词",
+                      "note": "指双方都知道的「这个」，或者泛指一整类事物"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "泛指一整类",
+                  "items": [
+                    {
+                      "fr": "J'aime {a:les} chats",
+                      "zh": "我喜欢猫这种动物"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "同一个东西第一次说 un，再提到就换 le。"
+                }
+              ]
+            },
+            {
+              "title": "省音与连诵",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "名词以元音或哑音 h 开头时，le、la 都省音成 {a:l'}："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{a:l'}arbre",
+                    "{a:l'}école",
+                    "{a:l'}hôtel"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "复数 les 和后面的词连诵 [z]："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "{a:les} hôtels",
+                      "ipa": "lezotɛl"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "这时冠词看不出阴阳性，必须另外用 un / une 记。"
+                }
+              ]
+            },
+            {
+              "title": "嘘音 h 是例外",
+              "subtitle": "不省音、不连诵",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "h 虽然不发音，却像辅音一样「挡住」前面的词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    "{a:le} héros",
+                    "{a:la} hausse",
+                    "{a:le} hasard",
+                    "{a:la} honte",
+                    "{a:le} haricot",
+                    {
+                      "fr": "{a:les} haricots",
+                      "ipa": "le aʁiko"
+                    },
+                    {
+                      "fr": "en haut",
+                      "ipa": "ɑ̃ o"
+                    }
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "查词典",
+                  "text": "词典里嘘音 h 的词前通常标 * 或 ʼ。"
+                }
+              ]
+            },
+            {
+              "title": "同形异义词",
+              "subtitle": "冠词一换，意思就变",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "少数名词阴阳不同意思就不同："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{a:un} livre / {a:une} livre",
+                      "note": "书 / 磅"
+                    },
+                    {
+                      "fr": "{a:un} tour / {a:une} tour",
+                      "note": "一圈 / 塔"
+                    },
+                    {
+                      "fr": "{a:un} poste / {a:la} poste",
+                      "note": "职位 / 邮局"
+                    },
+                    {
+                      "fr": "{a:un} mode / {a:la} mode",
+                      "note": "方式 / 时尚"
+                    },
+                    {
+                      "fr": "{a:un} critique / {a:une} critique",
+                      "note": "评论家 / 批评"
+                    },
+                    {
+                      "fr": "{a:un} mémoire / {a:la} mémoire",
+                      "note": "学位论文 / 记忆"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "阳性：{a:un} / {a:le} + 名词；阴性：{a:une} / {a:la} + 名词；复数：des / les",
             "元音 / 哑音 h 前：le、la → {a:l'}，les + [z] 连诵；嘘音 h 前：le / la 不省音、不连诵",
@@ -662,7 +831,184 @@
         },
         {
           "index": 1,
-          "text": "不少形容词的阴性要变词尾，成组记最省力：① 词尾族：-eux → -euse（heureux → heureuse；特例 vieux → vieille）；-if → -ive（sportif → sportive）；-er → -ère（cher → chère）；-eur → -euse（menteur → menteuse，但 meilleur → meilleure）。② 双写辅音：-el → -elle（cruel）、-eil → -eille（pareil）、-en → -enne（ancien）、-on → -onne（bon）、-et → -ette（muet → muette、net → nette）；但 complet、incomplet、concret、discret、inquiet、secret 不双写，改加重音：complète、concrète、discrète、inquiète、secrète。③ 要整体记的：blanc → blanche、franc → franche、sec → sèche、frais → fraîche、public → publique、grec → grecque、turc → turque、long → longue、doux → douce、faux → fausse、roux → rousse、gros → grosse、favori → favorite、beau → belle、nouveau → nouvelle。④ 复数：-al → {a:-aux}（national → nationaux），-eau → -eaux（beau → beaux）；但 banal、fatal、final、natal、naval 加 -s。⑤ 颜色词：来自事物名称的颜色词不变：marron、orange、crème、kaki、turquoise、cerise、noisette（des chaussures marron）；但 rose、mauve、pourpre、écarlate、fauve 已经当作真正的形容词，要配合（des robes roses）。两个词组成的复合颜色一律不变：des chemises bleu marine、des yeux vert clair、une robe vert foncé。",
+          "lead": "不少形容词的阴性要变词尾，成组记最省力：",
+          "sections": [
+            {
+              "title": "词尾族",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "heureux → heur{a:euse}",
+                      "note": "-eux → -euse"
+                    },
+                    {
+                      "fr": "vieux → vie{a:ille}",
+                      "note": "-eux 特例"
+                    },
+                    {
+                      "fr": "sportif → sport{a:ive}",
+                      "note": "-if → -ive"
+                    },
+                    {
+                      "fr": "cher → ch{a:ère}",
+                      "note": "-er → -ère"
+                    },
+                    {
+                      "fr": "menteur → ment{a:euse}",
+                      "note": "-eur → -euse"
+                    },
+                    {
+                      "fr": "meilleur → meilleur{a:e}",
+                      "note": "-eur 特例，只加 -e"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "双写辅音",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "-el → -elle、-eil → -eille、-en → -enne、-on → -onne、-et → -ette："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "cruel → cruel{a:le}",
+                    "pareil → pareil{a:le}",
+                    "ancien → ancien{a:ne}",
+                    "bon → bon{a:ne}",
+                    "muet → muet{a:te}",
+                    "net → net{a:te}"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "但这六个 -et 不双写，改加重音",
+                  "items": [
+                    "complet → compl{a:ète}",
+                    "incomplet → incompl{a:ète}",
+                    "concret → concr{a:ète}",
+                    "discret → discr{a:ète}",
+                    "inquiet → inqui{a:ète}",
+                    "secret → secr{a:ète}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "要整体记的",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "blanc → blanche",
+                    "franc → franche",
+                    "sec → sèche",
+                    "frais → fraîche",
+                    "public → publique",
+                    "grec → grecque",
+                    "turc → turque",
+                    "long → longue",
+                    "doux → douce",
+                    "faux → fausse",
+                    "roux → rousse",
+                    "gros → grosse",
+                    "favori → favorite",
+                    "beau → belle",
+                    "nouveau → nouvelle"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复数",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "national → nation{a:aux}",
+                      "note": "-al → -aux"
+                    },
+                    {
+                      "fr": "beau → beau{a:x}",
+                      "note": "-eau → -eaux"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "但这五个 -al 直接加 -s",
+                  "items": [
+                    "banal → banal{a:s}",
+                    "fatal → fatal{a:s}",
+                    "final → final{a:s}",
+                    "natal → natal{a:s}",
+                    "naval → naval{a:s}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "颜色词",
+              "subtitle": "配合还是不变",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "来自事物名称的颜色词不变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "marron",
+                    "orange",
+                    "crème",
+                    "kaki",
+                    "turquoise",
+                    "cerise",
+                    "noisette"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "但 rose、mauve、pourpre、écarlate、fauve 已经当作真正的形容词，要配合。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "des chaussures marron",
+                      "tag": "不变",
+                      "note": "marron 来自事物名称"
+                    },
+                    {
+                      "fr": "des robes ros{a:es}",
+                      "tag": "配合",
+                      "note": "rose 已是真正的形容词"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "两个词组成的复合颜色一律不变："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "des chemises bleu marine",
+                    "des yeux vert clair",
+                    "une robe vert foncé"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "-eux → -{a:euse}；-if → -{a:ive}；-er → -{a:ère}；-en → -{a:enne}；-el → -{a:elle}",
             "-et → -{a:ette}（muet）或 -{a:ète}（complet / concret / discret / inquiet / secret）",
@@ -2855,7 +3201,89 @@
         },
         {
           "index": 3,
-          "text": "两类「à + 人」不用间接宾语代词 lui / leur（放在动词前），而必须用 {p:à} + 重读代词（放在动词后）：① être à 表示归属：Ce livre est à moi、C'est à eux。② 一批动词的「à + 人」不能变成 lui / leur：penser à、songer à、tenir à、faire attention à、s'intéresser à、s'habituer à、se fier à、avoir affaire à——Je pense à elle（不说 *Je lui pense）、Il tient à eux、Fais attention à lui。代词式动词（s'intéresser、s'habituer、se fier）全部属于这一类。对象是物或事时用 y：J'y pense、Je m'y habitue。对比：parler à、téléphoner à、répondre à、plaire à、donner à 可以用 lui / leur：Je lui parle。",
+          "lead": "两类「à + 人」不用间接宾语代词 lui / leur（放在动词前），而必须用 {p:à} + 重读代词（放在动词后）：",
+          "sections": [
+            {
+              "title": "être à 表示归属",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ce livre est {p:à} {c:moi}",
+                    "C'est {p:à} {c:eux}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "一批动词的「à + 人」",
+              "subtitle": "不能变成 lui / leur",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "penser à",
+                    "songer à",
+                    "tenir à",
+                    "faire attention à",
+                    "s'intéresser à",
+                    "s'habituer à",
+                    "se fier à",
+                    "avoir affaire à"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Je lui pense",
+                  "right": "Je pense {p:à} {c:elle}"
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Il tient {p:à} {c:eux}",
+                    "Fais attention {p:à} {c:lui}"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "代词式动词（s'intéresser、s'habituer、se fier）全部属于这一类。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "对象是物或事时用 y："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "J'{c:y} pense",
+                    "Je m'{c:y} habitue"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "对比",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je {c:lui} parle",
+                      "tag": "parler à 等",
+                      "note": "parler à、téléphoner à、répondre à、plaire à、donner à 可以用 lui / leur，放动词前"
+                    },
+                    {
+                      "fr": "Je pense {p:à} {c:elle}",
+                      "tag": "penser à",
+                      "note": "必须用 à + 重读代词，放动词后"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:être} {p:à} + 重读代词（归属）",
             "penser / songer / tenir / faire attention / s'intéresser / s'habituer / se fier {p:à} + 重读代词（人）；物 → {c:y}",
@@ -3865,7 +4293,164 @@
         },
         {
           "index": 1,
-          "text": "用 {v:être} 作助动词的有两类：① 约 17 个表示位置移动或状态变化、本身不带直接宾语的动词，可以成对记：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer，以及派生词 devenir、revenir、rentrer（还有 repartir、ressortir、intervenir、parvenir）。注意：prévenir、subvenir、contrevenir 虽然带 -venir，却用 avoir：J'ai prévenu mes parents；convenir 要按意思分：convenir à qqn（合适、中意）用 avoir（Cette date m'a convenu），convenir de qqch（商定）在规范书面语里用 être 并配合（Nous sommes convenus d'une date，日常也见 avoir）。② 所有代词式动词（se lever、se promener、s'en aller…）。③ 头号边界：sortir、monter、descendre、rentrer、retourner、passer 不带直接宾语、表示主语自己的位移时用 être；一旦带直接宾语，意思变成「把某物拿出去 / 搬上去 / 拿进来 / 翻过来」或「度过、通过（考试）」，立即改用 avoir，过去分词也不再和主语配合：Elle {v:est sortie} ↔ Elle {v:a sorti} son vélo；Nous sommes passés chez lui ↔ Nous avons passé un examen。④ 表示移动方式而非方向的动词（marcher、courir、sauter、voyager、nager）一律用 avoir。\n其他动词一律用 avoir。",
+          "lead": "用 {v:être} 作助动词的有两类：",
+          "sections": [
+            {
+              "title": "移动或状态变化",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "约 17 个表示位置移动或状态变化、本身不带直接宾语的动词，可以成对记："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "aller / venir",
+                    "arriver / partir",
+                    "entrer / sortir",
+                    "monter / descendre",
+                    "naître / mourir",
+                    "rester",
+                    "tomber",
+                    "retourner",
+                    "passer"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "以及派生词",
+                  "items": [
+                    "devenir",
+                    "revenir",
+                    "rentrer"
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "还有",
+                  "items": [
+                    "repartir",
+                    "ressortir",
+                    "intervenir",
+                    "parvenir"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "text": "prévenir、subvenir、contrevenir 虽然带 -venir，却用 avoir。"
+                },
+                {
+                  "kind": "examples",
+                  "label": "prévenir 用 avoir",
+                  "layout": "lines",
+                  "items": [
+                    "J'ai prévenu mes parents"
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "label": "convenir 要按意思分",
+                  "items": [
+                    {
+                      "fr": "Cette date m'a convenu",
+                      "tag": "convenir à qqn",
+                      "note": "合适、中意，用 avoir"
+                    },
+                    {
+                      "fr": "Nous sommes convenus d'une date",
+                      "tag": "convenir de qqch",
+                      "note": "商定，规范书面语里用 être 并配合（日常也见 avoir）"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "所有代词式动词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词式动词一律用 être："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se lever",
+                    "se promener",
+                    "s'en aller…"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "头号边界",
+              "subtitle": "带不带直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "sortir、monter、descendre、rentrer、retourner、passer 不带直接宾语、表示主语自己的位移时用 être。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "一旦带直接宾语，意思变成「把某物拿出去 / 搬上去 / 拿进来 / 翻过来」或「度过、通过（考试）」，立即改用 avoir，过去分词也不再和主语配合。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Elle {v:est sortie}",
+                      "tag": "être",
+                      "note": "不带直宾，自己出门，分词配合"
+                    },
+                    {
+                      "fr": "Elle {v:a sorti} son vélo",
+                      "tag": "avoir",
+                      "note": "带直宾，把自行车推出去，分词不配合"
+                    },
+                    {
+                      "fr": "Nous {v:sommes passés} chez lui",
+                      "tag": "être",
+                      "note": "不带直宾，顺路去他家"
+                    },
+                    {
+                      "fr": "Nous {v:avons passé} un examen",
+                      "tag": "avoir",
+                      "note": "带直宾，参加考试"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "移动方式动词用 avoir",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示移动方式而非方向的动词一律用 avoir："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "marcher",
+                    "courir",
+                    "sauter",
+                    "voyager",
+                    "nager"
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "其他动词一律用 avoir。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {v:être}（现在时）+ 过去分词（移动 / 状态变化动词、代词式动词）",
             "sortir / monter / descendre / rentrer / retourner / passer + 直接宾语 → {v:avoir}",
@@ -4771,7 +5356,139 @@
         },
         {
           "index": 2,
-          "text": "宾语代词的位置：① 简单时态放在变位动词前：Je le vois。② 复合时态放在助动词前，过去分词不动：Je l'ai vu。③ 否定句中 ne 在代词前，pas 在变位动词（或助动词）后：Je ne l'ai pas vu。④ 「半助动词 + 不定式」（aller、pouvoir、vouloir、devoir、savoir、venir de + 不定式）时，代词是不定式的宾语，放在不定式前：Je vais {c:lui} parler、Tu peux {c:les} aider ?，绝不放在 vais、peux 前（*Je lui vais parler 是古旧用法）；否定时 ne … pas 包住半助动词：Je ne vais pas lui parler。⑤ 例外：使役 faire / laisser 和感官动词 + 不定式时，代词放在 faire / laisser 前：Je {c:le} fais réparer、Je {c:les} entends chanter。⑥ 只有肯定命令式代词放在动词后，用连字符连接，me / te 变 moi / toi：Aide-{c:moi} !；否定命令式回到动词前：Ne {c:me} regarde pas !",
+          "lead": "宾语代词的位置：",
+          "sections": [
+            {
+              "title": "简单时态",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "放在变位动词前："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {c:le} vois"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合时态",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "放在助动词前，过去分词不动："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {c:l'}ai vu"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "否定句",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "ne 在代词前，pas 在变位动词（或助动词）后："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} {c:l'}ai {k:pas} vu"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "半助动词 + 不定式",
+              "subtitle": "代词是不定式的宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "aller、pouvoir、vouloir、devoir、savoir、venir de + 不定式时，代词放在不定式前："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je vais {c:lui} parler",
+                    "Tu peux {c:les} aider ?"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Je lui vais parler",
+                  "right": "Je vais {c:lui} parler",
+                  "note": "绝不放在 vais、peux 前，那是古旧用法"
+                },
+                {
+                  "kind": "rule",
+                  "text": "否定时 ne … pas 包住半助动词："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {k:ne} vais {k:pas} {c:lui} parler"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "使役与感官动词（例外）",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "使役 faire / laisser 和感官动词（entendre、voir、regarder 等）+ 不定式时，代词放在变位的 faire / laisser 或感官动词前，不放在不定式前："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {c:le} fais réparer",
+                      "note": "le 是 réparer 的宾语，放在变位的 fais 前"
+                    },
+                    {
+                      "fr": "Je {c:les} entends chanter",
+                      "note": "les 是「唱歌」的施事，放在变位的感官动词 entends 前"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "命令式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "只有肯定命令式代词放在动词后；否定命令式回到动词前："
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Aide-{c:moi} !",
+                      "tag": "肯定命令式",
+                      "note": "代词后置，用连字符连接，me / te 变 moi / toi"
+                    },
+                    {
+                      "fr": "{k:Ne} {c:me} regarde {k:pas} !",
+                      "tag": "否定命令式",
+                      "note": "代词回到动词前"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + ({k:ne}) + 代词 + 变位动词 / 助动词 (+ {k:pas})",
             "主语 + 变位动词 + 代词 + 不定式（Je vais {c:lui} parler）；使役例外：Je {c:le} fais réparer",
@@ -5313,7 +6030,103 @@
         },
         {
           "index": 1,
-          "text": "比较名词和动词：① 名词（数量）：{k:plus de} / {k:moins de} / {k:autant de} + 名词 + que，名词前不加冠词；「一样多」只能用 autant de，绝不说 *aussi de。② 动词（程度）：动词 + {k:plus} / {k:moins} / {k:autant} + que；「一样」只能用 autant，绝不说 *Il travaille aussi que moi；复合时态里比较词放在过去分词前（Il a autant travaillé que moi）。③ 数字前的「超过 / 不到」：表示数量多于或少于某个数时用 plus de / moins de + 数字，不用 que：Ça coûte {k:plus de} cent euros、Il y avait {k:moins de} dix personnes。只有真正拿两样东西作横向比较时才用 que：Il mange {k:plus que} deux personnes（他一个人吃得比两个人还多）。④ plus 的读音：比较名词和动词、表示「更多」时常读 [plys]（J'en veux plus [plys]），在辅音前比较形容词读 [ply]，元音前连诵 [plyz]。",
+          "lead": "比较名词和动词：",
+          "sections": [
+            {
+              "title": "名词（数量）",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:plus de} / {k:moins de} / {k:autant de} + 名词 + que，名词前不加冠词。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "aussi de",
+                  "right": "{k:autant de}",
+                  "note": "「一样多」只能用 autant de"
+                }
+              ]
+            },
+            {
+              "title": "动词（程度）",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "动词 + {k:plus} / {k:moins} / {k:autant} + que。"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "Il travaille aussi que moi",
+                  "right": "Il travaille {k:autant que} moi",
+                  "note": "「一样」只能用 autant"
+                },
+                {
+                  "kind": "rule",
+                  "text": "复合时态里比较词放在过去分词前："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Il a {k:autant} travaillé {k:que} moi"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "数字前的「超过 / 不到」",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示数量多于或少于某个数时用 plus de / moins de + 数字，不用 que："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Ça coûte {k:plus de} cent euros",
+                    "Il y avait {k:moins de} dix personnes"
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "label": "plus de 与 plus que",
+                  "items": [
+                    {
+                      "fr": "Ça coûte {k:plus de} cent euros",
+                      "tag": "plus de + 数字",
+                      "note": "数量超过某个数"
+                    },
+                    {
+                      "fr": "Il mange {k:plus que} deux personnes",
+                      "tag": "plus que",
+                      "note": "真正拿两样东西作横向比较，他一个人吃得比两个人还多"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "plus 的读音",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "比较名词和动词、表示「更多」时常读 [plys]："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    {
+                      "fr": "J'en veux plus",
+                      "ipa": "plys"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "在辅音前比较形容词读 [ply]，元音前连诵 [plyz]。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:plus de} / {k:moins de} / {k:autant de} + 名词 + {k:que}（不说 aussi de）",
             "动词 + {k:plus} / {k:moins} / {k:autant} + {k:que}（不说 动词 + aussi）",
@@ -6348,7 +7161,102 @@
         },
         {
           "index": 4,
-          "text": "形容词和副词、très 和 beaucoup：① 形容词修饰名词、作表语，要配合：bon、mauvais、rapide；副词修饰动词，不变：bien、mal、vite。une voiture rapide / Elle conduit vite（不说 *elle conduit rapide）。② c'est bon / c'est bien：c'est bon 说味道和身体的感觉（Ce gâteau est bon），c'est bien 评价行为、作品、情况（C'est bien de faire du sport）。③ 程度词：très 只修饰形容词和副词（très bon、très bien、très vite），也用于 avoir faim 类短语；beaucoup 修饰动词（Il parle beaucoup），beaucoup {p:de} + 名词表示数量（beaucoup de travail）。④ 两个常见错误：*très beaucoup 不存在（说 beaucoup 或 vraiment beaucoup）；*beaucoup intéressant 也不存在（说 très intéressant）。唯一能用 beaucoup 修饰的形容词式比较是 beaucoup plus / moins / trop：beaucoup plus intéressant。",
+          "lead": "形容词和副词、très 和 beaucoup：",
+          "sections": [
+            {
+              "title": "形容词 vs 副词",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "une voiture rapide",
+                      "tag": "形容词",
+                      "note": "bon、mauvais、rapide 修饰名词、作表语，要配合"
+                    },
+                    {
+                      "fr": "Elle conduit vite",
+                      "tag": "副词",
+                      "note": "bien、mal、vite 修饰动词，不变"
+                    }
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "elle conduit rapide",
+                  "right": "Elle conduit vite",
+                  "note": "修饰动词要用副词"
+                }
+              ]
+            },
+            {
+              "title": "c'est bon / c'est bien",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Ce gâteau est bon",
+                      "tag": "c'est bon",
+                      "note": "说味道和身体的感觉"
+                    },
+                    {
+                      "fr": "C'est bien de faire du sport",
+                      "tag": "c'est bien",
+                      "note": "评价行为、作品、情况"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "程度词 très / beaucoup",
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "très bon / très bien / très vite",
+                      "tag": "très",
+                      "note": "只修饰形容词和副词，也用于 avoir faim 类短语"
+                    },
+                    {
+                      "fr": "Il parle beaucoup",
+                      "tag": "beaucoup",
+                      "note": "修饰动词；beaucoup {p:de} + 名词表示数量（beaucoup de travail）"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个常见错误",
+              "blocks": [
+                {
+                  "kind": "correction",
+                  "wrong": "très beaucoup",
+                  "right": "beaucoup",
+                  "note": "不存在；说 beaucoup 或 vraiment beaucoup"
+                },
+                {
+                  "kind": "correction",
+                  "wrong": "beaucoup intéressant",
+                  "right": "très intéressant",
+                  "note": "也不存在"
+                },
+                {
+                  "kind": "rule",
+                  "text": "唯一能用 beaucoup 修饰的形容词式比较是 beaucoup plus / moins / trop："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "beaucoup plus intéressant"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "bon / mauvais / rapide（形容词）+ 名词；动词 + bien / mal / vite（副词）",
             "très + 形容词 / 副词；动词 + beaucoup；beaucoup {p:de} + 名词",
