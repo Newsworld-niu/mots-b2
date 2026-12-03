@@ -1,5 +1,5 @@
 import { Bookmark, BookmarkCheck, ArrowLeft, Check, ChevronDown, GraduationCap, Pencil, Plus, ScanText, Search, Star, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useAtlas } from "../atlas/context";
 import type { Atlas, WordRef } from "../atlas/types";
 import type { LexEntry } from "../lib/lexdb/types";
@@ -32,10 +32,30 @@ import { ExtractWords } from "../ui/ExtractWords";
 import { cardFor, inReview, quickAddToReview, REVIEW_DECK } from "../ui/HomeDictionary";
 import { LexiconTabs } from "../ui/LexiconTabs";
 import { useWindowRange } from "../ui/useWindowRange";
+import { DeckSensePicker } from "../ui/DeckSensePicker";
+import { MixedText } from "../ui/MixedText";
 
 const PAUSED = "paused";
 const DECK_ROW_H = 60;
 const DECK_VIRTUAL_THRESHOLD = 80;
+/** From this width a lexicon deck row stays on one line (pages-lexicon.css): the only rows of equal height. */
+const DECK_WIDE = "(min-width: 1200px)";
+
+const wideQuery = () => (typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(DECK_WIDE) : null);
+function subscribeWide(cb: () => void) {
+  const mq = wideQuery();
+  if (mq?.addEventListener) {
+    mq.addEventListener("change", cb);
+    return () => mq.removeEventListener("change", cb);
+  }
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+}
+const isWide = () => wideQuery()?.matches ?? (typeof window !== "undefined" && window.innerWidth >= 1200);
+/** The window is wide enough for one-line deck rows. */
+function useWideDeckRows(): boolean {
+  return useSyncExternalStore(subscribeWide, isWide, () => true);
+}
 
 function counts(cards: Record<string, CardState>, ids: string[]) {
   let learning = 0;
@@ -400,8 +420,21 @@ function DeckDetail({ id }: { id: string }) {
     () => deck.words.map((w) => atlas.byId.get(w)).filter((w): w is WordRef => !!w),
     [atlas, deck.words],
   );
-  const [startIdx, endIdx] = useWindowRange(listRef, DECK_ROW_H, words.length, 16);
-  const visibleWords = words.length > DECK_VIRTUAL_THRESHOLD ? words.slice(startIdx, endIdx) : words;
+  // A big deck is windowed only where every row has the same height: one line from 1200px, no note editor open
+  // (below 1200px a row with a sense or a note takes two lines). Elsewhere the whole list is drawn, so the rows never
+  // jump when the window moves. The row height is measured once drawn (60px by default).
+  const wide = useWideDeckRows();
+  const [editingNotes, setEditingNotes] = useState(0);
+  const onEditingNote = useCallback((on: boolean) => setEditingNotes((n) => Math.max(0, n + (on ? 1 : -1))), []);
+  const virtual = words.length > DECK_VIRTUAL_THRESHOLD && wide && editingNotes === 0;
+  const [rowH, setRowH] = useState(DECK_ROW_H);
+  const [startIdx, endIdx] = useWindowRange(listRef, rowH, words.length, 16);
+  const visibleWords = virtual ? words.slice(startIdx, endIdx) : words;
+  useLayoutEffect(() => {
+    if (!virtual) return;
+    const h = listRef.current?.firstElementChild?.getBoundingClientRect().height ?? 0;
+    if (h > 0 && Math.abs(h - rowH) > 0.5) setRowH(h);
+  }, [virtual, rowH, words.length]);
   const stats = useMemo(() => counts(progress.cards, words.map((w) => w.id)), [progress.cards, words]);
   const bookmarkSet = useMemo(() => new Set(progress.bookmarks), [progress.bookmarks]);
   const results = useMemo(() => (q.trim() ? searchAtlas(atlas, q, 8) : []), [atlas, q]);
@@ -563,10 +596,10 @@ function DeckDetail({ id }: { id: string }) {
           ref={listRef}
           className="deck-words"
           style={
-            words.length > DECK_VIRTUAL_THRESHOLD
+            virtual
               ? {
-                  paddingTop: startIdx * DECK_ROW_H,
-                  paddingBottom: Math.max(0, words.length - endIdx) * DECK_ROW_H,
+                  paddingTop: startIdx * rowH,
+                  paddingBottom: Math.max(0, words.length - endIdx) * rowH,
                 }
               : undefined
           }
@@ -581,6 +614,7 @@ function DeckDetail({ id }: { id: string }) {
               card={progress.cards[w.id]}
               bookmarked={bookmarkSet.has(w.id)}
               selected={selected.has(w.id)}
+              onEditingNote={onEditingNote}
               onSelect={() =>
                 setSelected((prev) => {
                   const next = new Set(prev);
@@ -631,6 +665,7 @@ function DeckWordRow({
   bookmarked,
   selected,
   onSelect,
+  onEditingNote,
 }: {
   deckId: string;
   w: WordRef;
@@ -640,49 +675,103 @@ function DeckWordRow({
   bookmarked: boolean;
   selected: boolean;
   onSelect: () => void;
+  /** The note editor of this row opened (true) or closed (false). */
+  onEditingNote?: (on: boolean) => void;
 }) {
   const glosses = senseGlosses(w);
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(note);
+  const noteBtn = useRef<HTMLButtonElement>(null);
+  const refocus = useRef(false);
   const stClass = card ? (isMastered(card) ? "is-mastered" : "is-learning") : "";
+  const multi = glosses.length > 1;
+  useEffect(() => {
+    if (!editing && refocus.current) {
+      refocus.current = false;
+      noteBtn.current?.focus({ preventScroll: true });
+    }
+  }, [editing]);
+  useEffect(() => {
+    if (!editing || !onEditingNote) return;
+    onEditingNote(true);
+    return () => onEditingNote(false);
+  }, [editing, onEditingNote]);
+  const stopEditing = (save: boolean) => {
+    if (save) setDeckNote(deckId, w.id, text);
+    else setText(note);
+    refocus.current = true;
+    setEditing(false);
+  };
   return (
-    <li className="deck-word">
+    <li className={`deck-word deck-word-lex ${multi || note || editing ? "has-sub" : ""} ${editing ? "is-editing-note" : ""}`}>
       <input className="deck-word-select" type="checkbox" checked={selected} onChange={onSelect} aria-label={`选择 ${w.word}`} />
       <span className={`row-dot ${stClass}`} />
       <button className="deck-word-main" onClick={() => openWord(w.id)}>
         <b lang="fr">{w.word}</b>
         {w.custom && <i className="chip chip-mine">自建</i>}
-        <span className="deck-word-zh">{glosses[sense] ?? w.zh}</span>
+        <span className="deck-word-zh">
+          <MixedText text={glosses[sense] ?? w.zh} />
+        </span>
       </button>
       <button className={`icon-btn ${bookmarked ? "is-on" : ""}`} onClick={() => toggleBookmark(w.id)} aria-pressed={bookmarked} aria-label={`${bookmarked ? "取消收藏" : "收藏"} ${w.word}`} title={bookmarked ? "取消收藏" : "收藏"}>
         {bookmarked ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
       </button>
-      {glosses.length > 1 && (
-        <select className="deck-sense" value={sense} onChange={(e) => setDeckSense(deckId, w.id, Number(e.target.value))} aria-label={`${w.word} 在这个卡组里学哪个意思`} title="这个卡组学哪个意思">
-          {glosses.map((g, i) => (
-            <option key={i} value={i}>
-              义项 {i + 1}：{g.length > 14 ? `${g.slice(0, 14)}…` : g}
-            </option>
-          ))}
-        </select>
-      )}
-      {editing ? (
-        <form
-          className="deck-note-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setDeckNote(deckId, w.id, text);
-            setEditing(false);
-          }}
-        >
-          <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="这个卡组里的备注" aria-label="这个卡组里的备注" maxLength={200} rows={4} autoFocus />
-          <button className="btn btn-ghost btn-sm">好</button>
-        </form>
-      ) : (
-        <button className={`deck-note ${note ? "" : "is-empty"}`} onClick={() => setEditing(true)} title="备注只在这个卡组里显示">
-          {note || "备注"}
-        </button>
-      )}
+      <div className="deck-word-aside">
+        {multi && <DeckSensePicker word={w.word} glosses={glosses} sense={sense} onPick={(i) => setDeckSense(deckId, w.id, i)} />}
+        {editing ? (
+          <form
+            className="deck-note-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              stopEditing(true);
+            }}
+          >
+            <textarea
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === "Escape") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  stopEditing(false);
+                } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                  e.preventDefault();
+                  stopEditing(true);
+                }
+              }}
+              placeholder="这个卡组里的备注"
+              aria-label={`${w.word} 在这个卡组里的备注`}
+              aria-keyshortcuts="Control+Enter Meta+Enter Escape"
+              maxLength={200}
+              rows={3}
+              autoFocus
+            />
+            <div className="deck-note-actions">
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => stopEditing(false)}>
+                取消
+              </button>
+              <button type="submit" className="btn btn-primary btn-sm">
+                保存
+              </button>
+            </div>
+          </form>
+        ) : (
+          <button
+            ref={noteBtn}
+            type="button"
+            className={`deck-note ${note ? "" : "is-empty"}`}
+            onClick={() => {
+              setText(note);
+              setEditing(true);
+            }}
+            aria-label={note ? `编辑 ${w.word} 在此卡组的备注` : `给 ${w.word} 添加卡组备注`}
+            title={note || "备注只在这个卡组里显示"}
+          >
+            {note ? <MixedText text={note} /> : "备注"}
+          </button>
+        )}
+      </div>
       <button className="icon-btn" onClick={() => removeFromDeck(deckId, w.id)} aria-label={`${deckId === FAVORITES_DECK ? "取消收藏" : "从卡组移除"} ${w.word}`} title={deckId === FAVORITES_DECK ? "取消收藏（学习记录保留）" : "移出卡组（学习记录保留）"}>
         <X size={16} />
       </button>
