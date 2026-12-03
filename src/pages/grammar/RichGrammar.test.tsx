@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, test } from "node:test";
 import { cleanup, render } from "@testing-library/react";
-import type { GrammarData } from "../../lib/grammar";
+import type { Drill, GrammarData, GrammarPoint, GrammarRuleSection } from "../../lib/grammar";
 import { flush, resetProgress, store } from "../../store/store";
+import { RuleGlance } from "./GrammarDrills";
 import { PointView } from "./GrammarViews";
-import { ExceptionItem, RuleBody, ruleBodyParts, splitLeadLabel } from "./RichGrammar";
+import { ExceptionItem, MixedGrammarText, PitfallList, RuleBody, ruleBodyParts, splitLeadLabel } from "./RichGrammar";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 
@@ -184,16 +185,59 @@ test("ExceptionItem: the lead-in before « ： » is bold", () => {
   assertNoRawMarks(container);
 });
 
-test("interrogation: the rich explanation renders as steps, with the Puis-je table and no raw marks", () => {
+test("interrogation: r1 renders its 4 sections, with the Puis-je table and no raw marks", () => {
   const point = data.points.find((p) => p.id === "interrogation")!;
   assert.match(point.rules[1].formula?.join(" ") ?? "", /Puis-je/);
+  assert.equal(point.rules[1].sections?.length, 4);
   const { container } = render(<PointView data={data} point={point} onStart={() => {}} />);
   const r1 = document.getElementById("gram-sec-r1")!;
   assert.ok(r1);
+  assert.ok(r1.querySelector(".gram-rule-body.is-structured"));
+  assert.equal(r1.querySelector(".gram-rule-lead-p")?.textContent, "疑问倒装有四个必须分清的细节：");
   const steps = r1.querySelectorAll("ol.gram-rule-points > li");
   assert.equal(steps.length, 4);
-  assert.match(steps[0].querySelector(".gram-rule-subhead")?.textContent ?? "", /补音 -t-/);
+  // number, title and subtitle on the top row; the blocks below at full width
+  const head = steps[0].querySelector(":scope > .gram-rule-headrow")!;
+  assert.equal(head.querySelector(".gram-rule-step")?.textContent, "1");
+  assert.match(head.querySelector(".gram-rule-subhead")?.textContent ?? "", /补音 -t-/);
+  assert.equal(head.querySelector(".gram-rule-subtitle")?.textContent, "看词尾拼写 + 后接代词");
+  assert.ok(steps[0].querySelector(":scope > .gram-rule-blocks"));
   assert.match(steps[1].textContent ?? "", /Puis-je/);
+  assert.deepEqual([...steps].map((li) => li.querySelector(".gram-rule-subhead")?.textContent), ["补音 -t-", "主语 je 的限制与 Puis-je", "名词主语的两种倒装", "复合时态、否定与宾语代词"]);
+  // examples in the serif, lang="fr"; [pʁɑ̃.tɛl] in the soft IPA style
+  const chips = steps[0].querySelector(".gram-blk-ex.is-chips");
+  assert.ok(chips);
+  assert.deepEqual([...chips!.querySelectorAll("li .gram-blk-fr")].map((x) => x.getAttribute("lang")), ["fr", "fr", "fr", "fr", "fr"]);
+  assert.ok([...steps[0].querySelectorAll(".ipa.gram-ipa")].some((x) => x.textContent === "[pʁɑ̃.tɛl]"));
+  assert.ok([...steps[0].querySelectorAll(".gram-blk-rule .gram-ipa, .gram-blk-note .gram-ipa")].some((x) => x.textContent === "[l]"));
+  // the -t- / t' contrast: both right, never struck through
+  const contrast = steps[0].querySelector(".gram-blk-contrast")!;
+  assert.ok(contrast);
+  assert.equal(contrast.querySelector("s"), null);
+  assert.deepEqual([...contrast.querySelectorAll("li [lang='fr']")].map((x) => x.textContent), ["va-t-il ?", "va-t'en !"]);
+  // *Peux-je → Puis-je: ✗ struck through in terra, ✓ right form, both said for screen readers
+  const fix = steps[1].querySelector(".gram-blk-fix")!;
+  assert.equal(fix.querySelector(".gram-fix-wrong s[lang='fr']")?.textContent, "Peux-je");
+  assert.equal(fix.querySelector(".gram-fix-right [lang='fr']")?.textContent, "Puis-je… ?");
+  // ✗ / ✓ are icons with a name (role="img"), never hidden text that a copy or a word lookup would pick up
+  assert.deepEqual([...fix.querySelectorAll(".gram-pf-mark")].map((x) => [x.getAttribute("role"), x.getAttribute("aria-label"), x.textContent]), [
+    ["img", "误写", ""],
+    ["img", "应写", ""],
+  ]);
+  assert.doesNotMatch(fix.textContent ?? "", /误写|应写/);
+  const fixes = [...r1.querySelectorAll(".gram-blk-fix .gram-fix-wrong s")].map((x) => x.textContent);
+  assert.deepEqual(fixes, ["Peux-je", "cours-je", "mens-je", "prends-je"]);
+  // Puis-je entrer ? = Est-ce que je peux entrer ?
+  const eqLine = [...steps[1].querySelectorAll(".gram-blk-ex.is-lines li")].find((li) => /Puis-je entrer \?\s*=\s*Est-ce que je peux entrer \?/.test(li.textContent ?? ""));
+  assert.ok(eqLine, "Puis-je entrer ? = Est-ce que je peux entrer ?");
+  const eq = eqLine!.querySelector(".gram-blk-eq")!;
+  assert.deepEqual([eq.getAttribute("role"), eq.getAttribute("aria-label"), eq.textContent], ["img", "等于", "="]);
+  // a copy of the rule never picks up hidden words
+  assert.doesNotMatch(r1.textContent ?? "", /=\s*等于|误写：|应写：/);
+  // the detail page shows the reading note in full (never folded)
+  assert.equal(r1.querySelector("details"), null);
+  assert.match(r1.querySelector(".gram-blk-note.is-reading")?.textContent ?? "", /^阅读提示：.*parlé-je.*parlè-je/);
+  assert.ok([...r1.querySelectorAll(".gram-blk-note.is-reading .gram-fr-keep")].some((x) => x.textContent === "parlè-je"));
   assert.ok([...r1.querySelectorAll("figure.gram-table figcaption")].some((f) => /疑问倒装规则与特例速查表/.test(f.textContent ?? "")));
   assert.ok(r1.querySelectorAll(".gram-examples > li").length >= 5);
   assert.ok((point.pitfalls ?? []).some((x) => /Peux-je/.test(x.wrong) && /Puis-je/.test(x.right) && x.tag === "r1"), "the Puis-je pitfall card");
@@ -201,4 +245,188 @@ test("interrogation: the rich explanation renders as steps, with the Puis-je tab
   assert.ok(exc.querySelector(".gram-exc-lead"));
   assertNoBlockInParagraph(container);
   assertNoRawMarks(document.querySelector(".gram-main") ?? container.ownerDocument.body);
+});
+
+test("interrogation r1: the projected text still reads as lead + 4 steps for clients without sections", () => {
+  const rule = data.points.find((p) => p.id === "interrogation")!.rules[1];
+  const b = ruleBodyParts(rule.text);
+  assert.deepEqual(kinds(b), ["lead", "steps:4"]);
+  const steps = b[1].kind === "steps" ? b[1].steps : [];
+  assert.deepEqual(
+    steps.map((x) => splitLeadLabel(x, 24)?.label),
+    ["补音 {k:-t-}", "主语 je 的限制与 {v:Puis-je}", "名词主语的两种倒装", "复合时态、否定与宾语代词"],
+  );
+  // the same text without sections: the text layout, with the top-row sub-heads
+  const { container } = render(<RuleBody text={rule.text} />);
+  assert.equal(container.querySelector(".is-structured"), null);
+  assert.equal(container.querySelectorAll("ol.gram-rule-points > li.has-head").length, 4);
+  assertNoRawMarks(container);
+});
+
+const SECTIONS: GrammarRuleSection[] = [
+  {
+    title: "甲",
+    blocks: [
+      { kind: "rule", text: "规则文字" },
+      { kind: "note", tone: "reading", text: "文学语体写 parlé-je，读 [ɛ]。" },
+      { kind: "note", tone: "warn", label: "不能只靠听", text: "parle 读 [l]。" },
+    ],
+  },
+  { title: "乙", numbered: false, blocks: [{ kind: "examples", items: [{ fr: "Votre frère {v:parle-t-il} espagnol ?", zh: "您兄弟会说西班牙语吗？" }] }] },
+];
+
+test("RuleBody: foldReadingNotes folds only the reading notes into <details>; without it every note is open", () => {
+  const folded = render(<RuleBody text="投影文字" sections={SECTIONS} compact foldReadingNotes />);
+  const details = folded.container.querySelectorAll("details.gram-blk-note.is-reading");
+  assert.equal(details.length, 1);
+  assert.equal(details[0].querySelector("summary")?.textContent, "阅读提示");
+  assert.equal(details[0].hasAttribute("open"), false);
+  assert.ok(folded.container.querySelector("div.gram-blk-note.is-warn"), "a warning stays open");
+  assert.ok(folded.container.querySelector(".gram-rule-body.is-structured.is-compact"));
+  folded.unmount();
+  const open = render(<RuleBody text="投影文字" sections={SECTIONS} compact />);
+  assert.equal(open.container.querySelector("details"), null);
+  assert.match(open.container.querySelector(".gram-blk-note.is-reading")?.textContent ?? "", /^阅读提示：文学语体/);
+  // an unnumbered section has no badge; a long sentence with a translation goes on its own line
+  const plain = open.container.querySelector("section.gram-rule-sec.is-plain")!;
+  assert.equal(plain.querySelector(".gram-rule-step"), null);
+  assert.equal(plain.querySelector(".gram-rule-subhead")?.textContent, "乙");
+  assert.ok(plain.querySelector(".gram-blk-ex.is-lines .gram-blk-zh"));
+  assertNoBlockInParagraph(open.container);
+  assertNoRawMarks(open.container);
+  open.unmount();
+  // no sections: the text itself
+  const text = render(<RuleBody text="只有一句 {c:qui} 的讲解。" sections={[]} />);
+  assert.equal(text.container.querySelector("p.gram-rule-text")?.textContent, "只有一句 qui 的讲解。");
+});
+
+test("RuleGlance: the after-answer glance of interrogation r1 folds the reading note", () => {
+  const point = data.points.find((p) => p.id === "interrogation")!;
+  const drill = point.drills.find((d) => d.g === "r1") ?? ({ ...point.drills[0], g: "r1" } as Drill);
+  const { container } = render(<RuleGlance point={point as GrammarPoint} drill={drill} defaultOpen />);
+  const body = container.querySelector(".gram-glance-body")!;
+  assert.ok(body.querySelector(".gram-rule-body.is-structured.is-compact"));
+  assert.equal(body.querySelectorAll("ol.gram-rule-points > li").length, 4);
+  const details = body.querySelectorAll("details.gram-blk-note.is-reading");
+  assert.equal(details.length, 1);
+  assert.equal(details[0].querySelector("summary")?.textContent, "阅读提示");
+  assertNoRawMarks(body);
+});
+
+test("RuleBody: a step with a sub-head puts it on the top row; a step without one keeps its text beside the number", () => {
+  const { container } = render(<RuleBody text={"两类：① 补音 -t-：加在中间；② 只是一句没有小标题的话"} />);
+  const [withHead, without] = container.querySelectorAll("ol.gram-rule-points > li");
+  assert.ok(withHead.classList.contains("has-head"));
+  assert.ok(withHead.querySelector(":scope > .gram-rule-headrow > .gram-rule-step"));
+  assert.ok(withHead.querySelector(":scope > .gram-rule-headrow > .gram-rule-subhead"));
+  assert.equal(withHead.querySelector(":scope > .gram-rule-point")?.textContent, "加在中间。");
+  assert.ok(!without.classList.contains("has-head"));
+  assert.ok(without.querySelector(":scope > .gram-rule-step"));
+  assert.equal(without.querySelector(":scope > .gram-rule-point")?.textContent, "只是一句没有小标题的话。");
+});
+
+test("MixedGrammarText: [IPA] soft, *wrong struck through and read as 误写, hyphenated forms kept whole, French keeps the body font", () => {
+  const { container } = render(
+    <p>
+      <MixedGrammarText text="parle 读 [l]，不说 *Je lui pense）；{v:convainc-t-il} 与 parl{v:ais}、常标 * 或 ʼ。" />
+    </p>,
+  );
+  assert.equal(container.querySelector(".ipa.gram-ipa")?.textContent, "[l]");
+  const s = container.querySelector("s.gram-wrong-inline")!;
+  assert.equal(s.getAttribute("lang"), "fr");
+  assert.equal(s.textContent, "Je lui pense");
+  // described by attributes only: the French is the only text of the form, nothing glued before it
+  assert.equal(s.getAttribute("title"), "误写");
+  assert.equal(s.getAttribute("aria-description"), "误写");
+  assert.doesNotMatch(container.textContent ?? "", /误写/);
+  assert.match(container.textContent ?? "", /不说 Je lui pense）/);
+  const keep = container.querySelector(".gram-fr-keep")!;
+  assert.equal(keep.textContent, "convainc-t-il");
+  assert.ok(keep.querySelector(".gm-v"));
+  // the word ending stays glued to its stem (an affix, no pill), and nothing French switches to lang="fr" inline
+  const affix = [...container.querySelectorAll(".gm-affix")].map((x) => x.textContent);
+  assert.deepEqual(affix, ["ais"]);
+  assert.equal(container.querySelectorAll("[lang='fr']").length, 1);
+  assert.match(container.textContent ?? "", /常标 \* 或 ʼ。$/);
+  // a French text (no Chinese) is never touched
+  const fr = render(<MixedGrammarText text="*Je lui pense [l]" />);
+  assert.equal(fr.container.querySelector("s, .gram-ipa"), null);
+});
+
+test("the whole atlas: the Chinese slots render with layer 0 and never show a raw mark", () => {
+  const texts = data.points.flatMap((p) => [
+    p.intro,
+    ...p.rules.filter((r) => !r.sections).map((r) => r.text),
+    ...(p.decide ?? []),
+    ...p.traps,
+    ...(p.exceptions ?? []),
+    ...(p.pitfalls ?? []).map((x) => x.why),
+  ]);
+  const { container } = render(
+    <div>
+      {texts.map((t, i) => (
+        <p key={i}>
+          <MixedGrammarText text={t} />
+        </p>
+      ))}
+    </div>,
+  );
+  assertNoRawMarks(container);
+  assert.ok(container.querySelectorAll("s.gram-wrong-inline").length >= 60);
+  assert.ok(container.querySelectorAll(".gram-ipa").length >= 55);
+  // a struck-through form is never on a soft background (no verb-pill look): never inside a pill, and a pill inside
+  // it is always under .gram-wrong-inline, where the stylesheet takes the pill off (see the *{v:Peux-je} test)
+  for (const s of container.querySelectorAll("s.gram-wrong-inline")) assert.equal(s.closest(".gm-pill"), null);
+  for (const pill of container.querySelectorAll("s .gm-pill")) assert.ok(pill.closest("s")!.classList.contains("gram-wrong-inline"));
+});
+
+test("PitfallList: the why gets layer 0; ✗ / ✓ are named icons", () => {
+  const { container } = render(<PitfallList pitfalls={[{ wrong: "Va-t'il ?", right: "Va-t-il ?", why: "不写 *Va-t'il（t' 是 te 的省音）" }]} />);
+  assert.equal(container.querySelector(".gram-pf-why s.gram-wrong-inline")?.textContent, "Va-t'il");
+  assert.deepEqual([...container.querySelectorAll(".gram-pf-mark")].map((x) => [x.getAttribute("role"), x.getAttribute("aria-label")]), [
+    ["img", "易错写法"],
+    ["img", "地道法语"],
+  ]);
+});
+
+test("MixedGrammarText: a short hyphenated wrong form stays whole, a marked word in it is struck through without a pill", () => {
+  const { container } = render(
+    <p>
+      <MixedGrammarText text="不说 *{v:Peux-je}，也不说 *Je lui pense，而说 Puis-je。" />
+    </p>,
+  );
+  const [marked, long] = container.querySelectorAll("s.gram-wrong-inline");
+  assert.equal(marked.textContent, "Peux-je");
+  // the pill sits inside the struck form, inside a kept word
+  const pill = marked.querySelector(".gm-pill.gm-v")!;
+  assert.ok(pill);
+  assert.ok(pill.closest(".gram-fr-keep"));
+  // its soft background is taken off inside a wrong form (inline or in a correction block)
+  const css = readFileSync(new URL("../../styles/pages-grammar-read.css", import.meta.url), "utf8");
+  const rule = /\.gram-wrong-inline \.gm-pill,\s*\.gram-fix-wrong s \.gm-pill\s*\{([^}]*)\}/.exec(css);
+  assert.ok(rule, "no-pill rule for marks inside a wrong form");
+  assert.match(rule![1], /background:\s*none/);
+  assert.match(rule![1], /padding:\s*0/);
+  assert.match(rule![1], /color:\s*inherit/);
+  // a long wrong sentence still wraps at its spaces: no kept span around it
+  assert.equal(long.textContent, "Je lui pense");
+  assert.equal(long.querySelector(".gram-fr-keep"), null);
+  assert.doesNotMatch(container.textContent ?? "", /误写/);
+});
+
+test("RuleSections: a correction keeps « 、 » glued to the form before it; an untitled numbered section keeps its badge on the left", () => {
+  const sections: GrammarRuleSection[] = [
+    { title: "甲", blocks: [{ kind: "correction", wrong: ["cours-je", "mens-je", "prends-je"], right: "Est-ce que je… ?" }] },
+    { blocks: [{ kind: "rule", text: "没有标题的一节" }] },
+  ];
+  const { container } = render(<RuleBody text="投影" sections={sections} compact foldReadingNotes />);
+  const items = [...container.querySelectorAll(".gram-fix-w")];
+  assert.deepEqual(items.map((x) => x.textContent), ["cours-je、", "mens-je、", "prends-je"]);
+  assert.ok(items.slice(0, 2).every((x) => x.lastElementChild?.classList.contains("gram-fix-sep")));
+  const [titled, untitled] = container.querySelectorAll("ol.gram-rule-points > li");
+  assert.ok(titled.classList.contains("has-head"));
+  assert.ok(!untitled.classList.contains("has-head"));
+  assert.equal(untitled.querySelector(":scope > .gram-rule-step")?.textContent, "2");
+  assert.equal(untitled.querySelector(":scope > .gram-rule-headrow"), null);
+  assert.ok(untitled.querySelector(":scope > .gram-rule-blocks"));
 });

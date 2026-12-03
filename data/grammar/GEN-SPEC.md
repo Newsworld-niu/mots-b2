@@ -114,6 +114,49 @@
 - `tag` 绑定到该点的 trap（优先 `t0..tN`），没有对应 trap 时可绑 rule（`rN`）。
 - `why` 写法：「想表达什么 → 按什么思路直译出了这个错句 → 法语的规律是什么」。见第 7 节。
 
+### 结构化讲解 `lead` + `sections[].blocks[]`（长规则推荐）
+长规则（三四个小节、夹着例词表、正误、对照）不再手写一整段 `text`，改写成有序小节，由 `npm run lexicon:grammar` 自动投影出完整可读的 `rule.text`（旧客户端、目录搜索、`pointHasMarks` 与 AI 出题都读它）：
+
+```json
+{
+  "index": 1,
+  "lead": "疑问倒装有四个必须分清的细节：",
+  "sections": [
+    {
+      "title": "补音 {k:-t-}",
+      "subtitle": "看词尾拼写 + 后接代词",
+      "blocks": [
+        { "kind": "rule", "text": "以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时加 -t-：" },
+        { "kind": "examples", "items": ["{v:parle-t-elle}", { "fr": "{v:prend-elle}", "ipa": "pʁɑ̃.tɛl" }] },
+        { "kind": "correction", "wrong": "Peux-je", "right": "{v:Puis-je}… ?", "note": "pouvoir 改用特殊形式" },
+        { "kind": "contrast", "label": "补音 -t- 不是省音撇", "items": [
+          { "fr": "{v:va-t-il} ?", "tag": "疑问句", "note": "补音 -t-" },
+          { "fr": "{c:va-t'en} !", "tag": "命令式", "note": "t' = te" }
+        ] },
+        { "kind": "note", "tone": "reading", "label": "阅读提示", "text": "文学语体写 parlé-je，读 [ɛ]。" }
+      ]
+    }
+  ]
+}
+```
+
+- **单源**：同一个补丁项给了 `sections` 就**不能**再写 `text`（构建报错）；`lead` 必须和 `sections` 一起出现。`rules[]` 的条数与下标不变，标签照旧指向它。
+- 小节字段：`title`（顶行粗体小标题）、`subtitle`（顶行弱色副标，需有 `title`）、`group`（同组连续编号；换组从 ① 重新数，组名作为组前导语）、`numbered: false`（无编号分段）。每组最多 8 个编号小节。
+- 五种块，按阅读顺序排列：
+  - `rule`：中文讲解句。以「：」结尾可引出下一个例词块；没有句末标点时投影自动补「。」。
+  - `examples`：法语例词 / 例句（衬线体、`lang="fr"`）。`items` 里是字符串或 `{ fr, ipa?, alt?, zh?, note? }`；`ipa` **不带** `[ ]`；`alt` 是等价说法（显示为 `fr = alt`）。`layout` 省略时：全是短词形 → 流式芯片；有长句、`alt` 或 `zh` → 逐行。`label` 是可选的小引导语。
+  - `correction`：误写 → 应写。`wrong` 是一个或多个错形，**不写前导 `*`**（投影自动加，前端显示 ✗ + 删除线）；`right` 是正确写法；`note` 可选中文说明。
+  - `contrast`：**两边都正确**的对照（用法、句式、拼写的区别），每项 `{ fr, tag?, note }`，至少两项；不要拿来放错句（错句用 `correction`）。
+  - `note`：`tone` 为 `warn`（必须注意）、`reading`（延伸阅读，答题后速览里会折叠）或 `tip`（默认）；`label` 可选（缺省为「注意 / 阅读提示 / 提示」）。
+- 所有字符串叶子都必须非空，`{v/p/c/a/k:…}` 标注规则同第 2 节；同一个例词组里的标注要一致（要么都标，要么都不标）。
+- **迁移旧规则时零删减**：先把旧 `text` 里的法语词形、`[IPA]`、`*错形` 抽成测试基线（见 `scripts/grammar/sections.test.ts`），迁移后断言投影 `text` 与各小节都一个不少。
+
+### 中文讲解里的行内写法（未结构化的字段）
+`rules[].text`、`intro`、`decide`、`traps`、`exceptions`、`pitfalls[].why` 和课堂笔记里，只要含中文，前端会自动识别三种行内写法：
+- `[IPA]`：方括号里只有音标字符（小写拉丁字母、IPA 字母与附加符、`.`、空格），1–24 个字符 → 弱化的音标样式。中文、数字、大写字母放在方括号里不会被当成音标。
+- `*错形`：`*` 左边是行首、空格、中文或开括号，右边**紧贴**拉丁字母或 `{x:…}` 标注 → 删除线 + 读屏「误写」，范围一直到汉字、中文标点、换行、`→` 或「+ 汉字」为止（`*malgré que + 句子` 只划 `malgré que`）。只想写一个星号字符时，在 `*` 后面空一格（如「常标 * 或 ʼ」）。
+- 短连字符词形（无空格、≤ 20 字符，如 `convainc-t-il`）自动不在连字符处断行。
+
 ### `exceptions`
 高频例外和需要整体记忆的词表，每条一句话：Vandertramp 带直宾改用 avoir、-age 阴性例外、嘘音 h 高频词、不规则虚拟式词干、来自名词的颜色词不变、只接不定式的动词清单等。
 
@@ -170,6 +213,7 @@
 - `prereq`、`related`、`matrices[].points` 引用的 id 都存在。
 - 所有文本字段匹配 `/\{([vpcak]):([^{}]+)\}/g` 之后不再残留 `{` 或 `}`；`pairs`、`walk.s` 不含花括号。
 - 表格每行单元格数 = 表头数；`pitfalls` 的 `tag` 在范围内，`wrong` ≠ `right`。
+- 结构化规则：补丁项不同时给 `text` 与 `sections`；`correction.wrong` 不带前导 `*`；`examples[].ipa` 不带 `[ ]`；新增或改动的 `[IPA]` / `*错形` 要同步更新 `src/pages/grammar/inline-zh.test.ts` 的全库锁定清单。
 
 ---
 

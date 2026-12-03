@@ -16,7 +16,7 @@ import { confirmAction } from "../../ui/ConfirmSheet";
 import { Sheet } from "../../ui/Sheet";
 import { Speak } from "../../ui/Speak";
 import { toast } from "../../ui/Toast";
-import { RichGrammarText } from "./RichGrammar";
+import { MixedGrammarText, RichGrammarText, RuleBody } from "./RichGrammar";
 
 type FormOpen = null | { mode: "edit" } | { mode: "overlay" };
 
@@ -214,9 +214,7 @@ export function OverlaySection({ point, overlay }: { point: GrammarPoint; overla
           <ul className="gram-overlay-notes">
             {overlay.notes.map((n) => (
               <li key={n.id}>
-                <p>
-                  <RichGrammarText text={n.text} />
-                </p>
+                <RuleBody text={n.text} compact />
                 {tools(n.id, "笔记")}
               </li>
             ))}
@@ -260,7 +258,7 @@ export function OverlaySection({ point, overlay }: { point: GrammarPoint; overla
                 </span>
                 {x.why && (
                   <small>
-                    <RichGrammarText text={x.why} />
+                    <MixedGrammarText text={x.why} />
                   </small>
                 )}
                 {tools(x.id, "正误对比")}

@@ -1843,7 +1843,215 @@
         },
         {
           "index": 1,
-          "text": "疑问倒装有四个必须分清的细节：① 补音 {k:-t-}：看词尾拼写 + 后接代词。第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接：{v:parle-t-elle}、{v:a-t-il}、ira-t-on、convainc-t-il、vainc-t-il。不能只靠听：parle 读出来以辅音 [l] 收尾，照样要加。以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]：vient-il、prend-elle [pʁɑ̃.tɛl]。补音 -t- 也不是省音撇：疑问句写 va-t-il ?，命令式才写 {c:va-t'en} !（t' = te）。② 主语 je 的限制与 {v:Puis-je}：直陈式现在时里 je 很少直接倒装。pouvoir 必须改用特殊形式 Puis-je… ?（绝不说 *Peux-je），相当于 Est-ce que je peux… ?：Puis-je entrer ? = Est-ce que je peux entrer ?。仍可倒装的只有少数单音节高频形式：Ai-je、Suis-je、Dois-je、Sais-je、Fais-je、Vais-je（会话更常说 Est-ce que je vais… ?）、Vois-je、Veux-je（罕用），以及引语插入句里的 dis-je（« Attendez », dis-je）。其余如 *cours-je、*mens-je、*prends-je 一律改用 {k:Est-ce que} je… ?。这个限制只针对直陈式现在时，条件式等照常倒装：Que ferais-je ?、Pourrais-je… ?。阅读提示：-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。③ 名词主语的两种倒装：是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装：Votre frère {v:parle-t-il} espagnol ?、Pourquoi Léa prend-elle ce train ?。在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装：Où habite ton frère ?、Quel train prend Léa ?。quel + 名词本身作主语时保持正序：Quel train dessert Lyon ?。④ 复合时态、否定与宾语代词：复合时态只把助动词和主语代词倒装，过去分词留在后面：{v:A-t-il} téléphoné ?、Votre sœur est-elle arrivée ?。否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块：Ne lui en avez-vous pas parlé ?、Votre directeur n'a-t-il pas signé ?。",
+          "lead": "疑问倒装有四个必须分清的细节：",
+          "sections": [
+            {
+              "title": "补音 {k:-t-}",
+              "subtitle": "看词尾拼写 + 后接代词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:parle-t-elle}",
+                    "{v:a-t-il}",
+                    "{v:ira-t-on}",
+                    "{v:convainc-t-il}",
+                    "{v:vainc-t-il}"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "warn",
+                  "label": "不能只靠听",
+                  "text": "parle 读出来以辅音 [l] 收尾，照样要加。"
+                },
+                {
+                  "kind": "rule",
+                  "text": "以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:vient-il}",
+                    {
+                      "fr": "{v:prend-elle}",
+                      "ipa": "pʁɑ̃.tɛl"
+                    }
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "label": "补音 -t- 也不是省音撇",
+                  "items": [
+                    {
+                      "fr": "{v:va-t-il} ?",
+                      "tag": "疑问句",
+                      "note": "补音 -t-，前后各一个连字符"
+                    },
+                    {
+                      "fr": "{c:va-t'en} !",
+                      "tag": "命令式",
+                      "note": "t' = te，宾语代词省音"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "主语 je 的限制与 {v:Puis-je}",
+              "subtitle": "直陈式现在时里 je 很少直接倒装",
+              "blocks": [
+                {
+                  "kind": "correction",
+                  "wrong": "Peux-je",
+                  "right": "{v:Puis-je}… ?",
+                  "note": "pouvoir 必须改用特殊形式 Puis-je，绝不倒装成 peux-je"
+                },
+                {
+                  "kind": "examples",
+                  "label": "Puis-je… ? 相当于 Est-ce que je peux… ?",
+                  "items": [
+                    {
+                      "fr": "{v:Puis-je} entrer ?",
+                      "alt": "{k:Est-ce que} je peux entrer ?"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "仍可倒装的只有少数单音节高频形式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    "Ai-je",
+                    "Suis-je",
+                    "Dois-je",
+                    "Sais-je",
+                    "Fais-je",
+                    {
+                      "fr": "Vais-je",
+                      "note": "会话更常说 Est-ce que je vais… ?"
+                    },
+                    "Vois-je",
+                    {
+                      "fr": "Veux-je",
+                      "note": "罕用"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "label": "以及引语插入句里的 dis-je",
+                  "items": [
+                    "« Attendez », dis-je"
+                  ]
+                },
+                {
+                  "kind": "correction",
+                  "wrong": [
+                    "cours-je",
+                    "mens-je",
+                    "prends-je"
+                  ],
+                  "right": "{k:Est-ce que} je… ?",
+                  "note": "其余形式一律改用 est-ce que"
+                },
+                {
+                  "kind": "rule",
+                  "text": "这个限制只针对直陈式现在时，条件式等照常倒装："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Que ferais-je ?",
+                    "Pourrais-je… ?"
+                  ]
+                },
+                {
+                  "kind": "note",
+                  "tone": "reading",
+                  "label": "阅读提示",
+                  "text": "-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。"
+                }
+              ]
+            },
+            {
+              "title": "名词主语的两种倒装",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Votre frère {v:parle-t-il} espagnol ?",
+                    "Pourquoi Léa {v:prend-elle} ce train ?"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Où {v:habite} ton frère ?"
+                  ]
+                },
+                {
+                  "kind": "contrast",
+                  "label": "quel + 名词作宾语还是作主语",
+                  "items": [
+                    {
+                      "fr": "Quel train {v:prend} Léa ?",
+                      "tag": "作宾语",
+                      "note": "quel train 是宾语，名词主语 Léa 简单倒装到动词后"
+                    },
+                    {
+                      "fr": "Quel train {v:dessert} Lyon ?",
+                      "tag": "作主语",
+                      "note": "quel + 名词本身作主语时保持正序"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "复合时态、否定与宾语代词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "复合时态只把助动词和主语代词倒装，过去分词留在后面："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{v:A-t-il} téléphoné ?",
+                    "Votre sœur {v:est-elle} arrivée ?"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "{k:Ne} lui en avez-vous {k:pas} parlé ?",
+                    "Votre directeur {k:n'}a-t-il {k:pas} signé ?"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "词尾 -e / -a / -c + {c:il} / {c:elle} / {c:on} → 动词{k:-t-}代词（{v:parle-t-elle}、{v:a-t-il}）",
             "{v:Puis-je} + 不定式 … ?（= {k:Est-ce que} je peux … ?；不说 *Peux-je）",

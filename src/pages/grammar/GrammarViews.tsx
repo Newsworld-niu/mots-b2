@@ -62,7 +62,7 @@ import {
 import { GRAMMAR_VIEW_KEY, GrammarDeckList, rememberGrammarView } from "./GrammarDecks";
 import { NoDrillsCard, OverlaySection, PointActions } from "./PointUser";
 import { KIND_LABEL, KIND_ORDER, LEVELS, scrollAndFlash, scrollToSection, status, tagNumber, titleOf, type StartRound } from "./helpers";
-import { ExceptionItem, FormulaBlock, GrammarTableView, MarkLegend, PitfallList, pointHasMarks, RichGrammarText, RuleBody } from "./RichGrammar";
+import { ExceptionItem, FormulaBlock, GrammarTableView, MarkLegend, MixedGrammarText, PitfallList, pointHasMarks, RichGrammarText, RuleBody } from "./RichGrammar";
 
 type DiscourseFilter = "all" | "b2" | "fix" | "todo";
 
@@ -921,7 +921,7 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
                       <ol className="gram-decide">
                         {p.decide.map((d) => (
                           <li key={d}>
-                            <RichGrammarText text={d} />
+                            <MixedGrammarText text={d} />
                           </li>
                         ))}
                       </ol>
@@ -1021,11 +1021,11 @@ function DecideTimeline({ steps }: { steps: readonly string[] }) {
             </span>
             <div>
               <p className="gram-tl-ask">
-                <RichGrammarText text={ask} />
+                <MixedGrammarText text={ask} />
               </p>
               {then && (
                 <p className="gram-tl-then">
-                  <ArrowRight size={14} aria-hidden /> <RichGrammarText text={then} />
+                  <ArrowRight size={14} aria-hidden /> <MixedGrammarText text={then} />
                 </p>
               )}
             </div>
@@ -1169,7 +1169,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
         </p>
         <h1 className="display gram-title">{point.title}</h1>
         <p className="lede gram-intro">
-          <RichGrammarText text={point.intro} />
+          <MixedGrammarText text={point.intro} />
         </p>
         {point.motto && (
           <p className="gram-motto gram-motto-banner">
@@ -1185,9 +1185,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
             <Lightbulb size={17} strokeWidth={1.8} />
             <div>
               <b>我的笔记</b>
-              <p>
-                <RichGrammarText text={point.user.note} />
-              </p>
+              <RuleBody text={point.user.note} compact />
             </div>
           </aside>
         )}
@@ -1255,7 +1253,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                     </button>
                   )}
                 </header>
-                <RuleBody text={r.text} />
+                <RuleBody text={r.text} lead={r.lead} sections={r.sections} />
                 {r.formula && r.formula.length > 0 && <FormulaBlock formulas={r.formula} />}
                 {tablesFor(i).map((t, k) => (
                   <GrammarTableView key={k} table={t} />
@@ -1347,7 +1345,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                       <li key={k}>
                         <span className="gram-trap-num">{String(k + 1).padStart(2, "0")}</span>
                         <span>
-                          <RichGrammarText text={t} />
+                          <MixedGrammarText text={t} />
                         </span>
                         {n > 0 && (
                           <button type="button" className="link small" onClick={() => drillTag(tag)}>

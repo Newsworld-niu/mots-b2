@@ -1,28 +1,15 @@
 /* Structured grammar typography: marked text ({v:…} {p:…} {c:…} {a:…} {k:…}), formulas, comparison tables,
  * and ✗ / ✓ pitfall cards. Marks are for reading only: speech, copying and search use stripGrammarMarks. */
 import { Check, Target, X } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
-import {
-  parseGrammarMarks,
-  stripGrammarMarks,
-  type GrammarMarkKind,
-  type GrammarPitfall,
-  type GrammarPoint,
-  type GrammarTable,
-} from "../../lib/grammar";
+import { Fragment } from "react";
+import { stripGrammarMarks, type GrammarMarkKind, type GrammarPitfall, type GrammarPoint, type GrammarRuleSection, type GrammarTable } from "../../lib/grammar";
 import { Speak } from "../../ui/Speak";
+import { hasGrammarMarks, MARK_LABEL, MixedGrammarText, renderMarked, RichGrammarText } from "./GrammarInline";
+import { RuleSections } from "./RuleSections";
 
-export const MARK_LABEL: Record<GrammarMarkKind, string> = {
-  v: "动词变化",
-  p: "介词",
-  c: "代词",
-  a: "配合",
-  k: "引导词",
-};
+export { hasGrammarMarks, MARK_LABEL, MixedGrammarText, RichGrammarText };
+
 const MARK_ORDER: GrammarMarkKind[] = ["v", "p", "c", "a", "k"];
-
-const HAS_MARK = /\{[vpcak]:[^{}]+\}/;
-export const hasGrammarMarks = (s: string | undefined) => !!s && HAS_MARK.test(s);
 
 /** Does the point's reading text use any structure mark (to show the colour legend)? */
 export function pointHasMarks(p: GrammarPoint) {
@@ -33,39 +20,6 @@ export function pointHasMarks(p: GrammarPoint) {
     ...(p.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
   ];
   return texts.some(hasGrammarMarks);
-}
-
-function markNode(text: string, mark: GrammarMarkKind, affix: boolean | undefined, key: number) {
-  return (
-    <span key={key} className={`${affix ? "gm-affix" : "gm-pill"} gm-${mark}`} title={MARK_LABEL[mark]}>
-      {text}
-    </span>
-  );
-}
-
-/** Marked text; plain parts can be passed through `plain` (to set operators of a formula apart). */
-function renderMarked(text: string, plain: (s: string, key: number) => ReactNode = (s) => s) {
-  return parseGrammarMarks(text).map((seg, i) =>
-    seg.mark ? markNode(seg.text, seg.mark, seg.affix, i) : <Fragment key={i}>{plain(seg.text, i)}</Fragment>,
-  );
-}
-
-/** Text with structure marks shown in colour (word endings underlined, whole words as soft pills). */
-export function RichGrammarText({ text, lang, className }: { text: string; lang?: string; className?: string }) {
-  if (!hasGrammarMarks(text)) {
-    return lang || className ? (
-      <span lang={lang} className={className}>
-        {text}
-      </span>
-    ) : (
-      <>{text}</>
-    );
-  }
-  return (
-    <span lang={lang} className={className}>
-      {renderMarked(text)}
-    </span>
-  );
 }
 
 /* ---------- long explanations: steps ① ② …, paragraphs, short sub-heads ---------- */
@@ -220,15 +174,31 @@ export function ruleBodyParts(text: string): RuleBlock[] {
 }
 
 /**
- * A rule's explanation, laid out for reading: numbered steps ① ② … become a list (each with its short sub-head
- * « label： » in bold), line breaks become paragraphs, anything else stays one paragraph. Never a list in a <p>.
+ * A rule's explanation, laid out for reading. A structured rule (sections) shows its sections and blocks; otherwise
+ * the text is laid out: numbered steps ① ② … become a list, line breaks become paragraphs, anything else stays
+ * one paragraph. A step with a short sub-head « label： » puts number and sub-head on a top row and its text below
+ * at the full width; a step without one keeps its text beside the number. Never a list in a <p>.
+ * foldReadingNotes (the after-answer glance only) folds the « reading » notes of a structured rule.
  */
-export function RuleBody({ text, compact }: { text: string; compact?: boolean }) {
+export function RuleBody({
+  text,
+  lead,
+  sections,
+  compact,
+  foldReadingNotes,
+}: {
+  text: string;
+  lead?: string;
+  sections?: readonly GrammarRuleSection[];
+  compact?: boolean;
+  foldReadingNotes?: boolean;
+}) {
+  if (sections?.length) return <RuleSections lead={lead} sections={sections} compact={compact} foldReadingNotes={foldReadingNotes} />;
   const blocks = ruleBodyParts(text);
   if (blocks.length === 1 && blocks[0].kind === "para" && !compact)
     return (
       <p className="gram-rule-text">
-        <RichGrammarText text={blocks[0].text} />
+        <MixedGrammarText text={blocks[0].text} />
       </p>
     );
   return (
@@ -239,22 +209,28 @@ export function RuleBody({ text, compact }: { text: string; compact?: boolean })
           <ol key={i} className="gram-rule-points" role="list">
             {b.steps.map((step, idx) => {
               const head = splitLeadLabel(step, 24);
-              return (
-                <li key={idx}>
-                  <span className="gram-rule-step" aria-hidden="true">
-                    {idx + 1}
-                  </span>
+              const badge = (
+                <span className="gram-rule-step" aria-hidden="true">
+                  {idx + 1}
+                </span>
+              );
+              return head ? (
+                <li key={idx} className="has-head">
+                  <div className="gram-rule-headrow">
+                    {badge}
+                    <b className="gram-rule-subhead">
+                      <MixedGrammarText text={head.label} />：
+                    </b>
+                  </div>
                   <div className="gram-rule-point">
-                    {head ? (
-                      <>
-                        <b className="gram-rule-subhead">
-                          <RichGrammarText text={head.label} />：
-                        </b>
-                        <RichGrammarText text={head.rest} />
-                      </>
-                    ) : (
-                      <RichGrammarText text={step} />
-                    )}
+                    <MixedGrammarText text={head.rest} />
+                  </div>
+                </li>
+              ) : (
+                <li key={idx}>
+                  {badge}
+                  <div className="gram-rule-point">
+                    <MixedGrammarText text={step} />
                   </div>
                 </li>
               );
@@ -262,7 +238,7 @@ export function RuleBody({ text, compact }: { text: string; compact?: boolean })
           </ol>
         ) : (
           <p key={i} className={b.kind === "lead" ? "gram-rule-lead-p" : "gram-rule-text"}>
-            <RichGrammarText text={b.text} />
+            <MixedGrammarText text={b.text} />
           </p>
         ),
       )}
@@ -273,13 +249,13 @@ export function RuleBody({ text, compact }: { text: string; compact?: boolean })
 /** One line of « 高频例外速记 »: a short lead-in before the first « ： » is set in bold. */
 export function ExceptionItem({ text }: { text: string }) {
   const head = splitLeadLabel(text, 26);
-  if (!head) return <RichGrammarText text={text} />;
+  if (!head) return <MixedGrammarText text={text} />;
   return (
     <>
       <b className="gram-exc-lead">
-        <RichGrammarText text={head.label} />：
+        <MixedGrammarText text={head.label} />：
       </b>
-      <RichGrammarText text={head.rest} />
+      <MixedGrammarText text={head.rest} />
     </>
   );
 }
@@ -381,7 +357,7 @@ export function PitfallList({
       {pitfalls.map((x, i) => (
         <li key={i} className="gram-pitfall">
           <p className="gram-pf-wrong">
-            <span className="gram-pf-mark" aria-label="易错写法">
+            <span className="gram-pf-mark" role="img" aria-label="易错写法">
               <X size={14} strokeWidth={2.4} />
             </span>
             <s lang="fr">
@@ -389,7 +365,7 @@ export function PitfallList({
             </s>
           </p>
           <p className="gram-pf-right">
-            <span className="gram-pf-mark" aria-label="地道法语">
+            <span className="gram-pf-mark" role="img" aria-label="地道法语">
               <Check size={14} strokeWidth={2.4} />
             </span>
             <span lang="fr">
@@ -398,7 +374,7 @@ export function PitfallList({
             <Speak url={null} text={stripGrammarMarks(x.right)} size="sm" />
           </p>
           <p className="gram-pf-why">
-            <RichGrammarText text={x.why} />
+            <MixedGrammarText text={x.why} />
           </p>
           {x.tag && onDrillTag && (!canDrill || canDrill(x.tag)) && (
             <button type="button" className="btn btn-ghost btn-sm gram-pf-drill" onClick={() => onDrillTag(x.tag!)}>

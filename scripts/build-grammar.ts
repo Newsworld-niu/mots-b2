@@ -33,6 +33,7 @@ import {
   type GrammarWalk,
   type OrderDrill,
 } from "../src/lib/grammar.ts";
+import { checkSections, projectRuleText, sectionTexts } from "./grammar/sections.ts";
 import { parseWritten, type Problem } from "./grammar/written.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -129,8 +130,20 @@ function checkExamples(where: string, ex: unknown) {
   for (const e of ex as unknown[])
     if (!Array.isArray(e) || (e.length !== 2 && e.length !== 3) || !e.every(isStr)) fail(where, `bad example ${JSON.stringify(e)}: [fr, zh] or [fr, zh, breakdown]`);
 }
+/**
+ * A rule with lead + sections gets its text from them (the sections are the single source): a hand-written text
+ * next to sections is an error.
+ */
 function checkRule(where: string, r: unknown): GrammarRule {
   const x = r as GrammarRule;
+  if (x && typeof x === "object" && (x.sections !== undefined || x.lead !== undefined)) {
+    if (x.sections === undefined) fail(where, "lead needs sections");
+    const why = checkSections(x.lead, x.sections);
+    if (why) fail(where, why);
+    const text = projectRuleText(x.lead, x.sections!);
+    if (x.text !== undefined && x.text !== text) fail(where, "write either text or lead + sections, not both (text is built from the sections)");
+    x.text = text;
+  }
   if (!x || typeof x !== "object" || !isStr(x.h) || !isStr(x.text)) fail(where, "a rule needs h and text");
   if (x.formula !== undefined && !isStrList(x.formula)) fail(where, "formula must be a list of strings");
   checkExamples(where, x.ex);
@@ -195,11 +208,14 @@ interface PointEnrichment {
   exceptions?: string[];
   prereq?: string[];
   related?: string[];
-  rulesPatch?: { index: number; h?: string; text?: string; formula?: string[]; ex?: GrammarRule["ex"] }[];
+  /** lead + sections replace the rule's text (built from them); a patch never gives both text and sections. */
+  rulesPatch?: { index: number; h?: string; text?: string; lead?: string; sections?: GrammarRule["sections"]; formula?: string[]; ex?: GrammarRule["ex"] }[];
   appendRules?: GrammarRule[];
   trapsPatch?: { index: number; text: string }[];
   appendTraps?: string[];
 }
+/** The fields of a rulesPatch entry: a misspelt one (« section ») is an error, never silently ignored. */
+const RULES_PATCH_KEYS = new Set(["index", "h", "text", "lead", "sections", "formula", "ex"]);
 const ENRICH_KEYS = new Set(["category", "intro", "motto", "decide", "pairs", "walk", "tables", "pitfalls", "exceptions", "prereq", "related", "rulesPatch", "appendRules", "trapsPatch", "appendTraps"]);
 const pointById = new Map(points.map((p) => [p.id, p]));
 let enrichCount = 0;
@@ -234,10 +250,24 @@ for (const file of jsonFiles("data/grammar/enrich")) {
     // rule and trap indices are what drill tags point at: patch in place, append at the end, never remove or reorder
     for (const patch of e.rulesPatch ?? []) {
       const n = patch?.index;
+      if (!patch || typeof patch !== "object" || Array.isArray(patch)) fail(where, "a rulesPatch entry must be an object");
+      for (const k of Object.keys(patch)) if (!RULES_PATCH_KEYS.has(k)) fail(where, `rulesPatch ${n}: unknown field ${k} (known: ${[...RULES_PATCH_KEYS].join(", ")})`);
       if (!Number.isInteger(n) || n < 0 || n >= p.rules.length) fail(where, `rulesPatch index ${n} out of range (${p.rules.length} rules)`);
       const merged: GrammarRule = { ...p.rules[n] };
       if (patch.h !== undefined) merged.h = patch.h;
-      if (patch.text !== undefined) merged.text = patch.text;
+      if (patch.sections !== undefined) {
+        if (patch.text !== undefined) fail(where, `rulesPatch ${n}: write either text or lead + sections, not both (text is built from the sections)`);
+        delete merged.lead;
+        if (patch.lead !== undefined) merged.lead = patch.lead;
+        merged.sections = patch.sections;
+        // built from the sections by checkRule (the key keeps its place after h)
+        (merged as Partial<GrammarRule>).text = undefined;
+      } else if (patch.lead !== undefined) fail(where, `rulesPatch ${n}: lead needs sections`);
+      else if (patch.text !== undefined) {
+        merged.text = patch.text;
+        delete merged.lead;
+        delete merged.sections;
+      }
       if (patch.formula !== undefined) merged.formula = patch.formula;
       if (patch.ex !== undefined) merged.ex = patch.ex;
       p.rules[n] = checkRule(`${where} rulesPatch ${n}`, merged);
@@ -326,13 +356,18 @@ function checkMarks(where: string, texts: (string | undefined)[]) {
 const tableTexts = (t: GrammarTable) => [t.title, t.caption, t.note, ...t.headers, ...t.rows.flat()];
 const pitfallTexts = (x: GrammarPitfall) => [x.wrong, x.right, x.why];
 for (const p of points) {
+  // a structured rule's text is always its projection (never a stale hand-written text)
+  p.rules.forEach((r, i) => {
+    if (r.sections && r.text !== projectRuleText(r.lead, r.sections)) fail(`${p.id} rule ${i}`, "text is not the projection of lead + sections");
+    if (!r.sections && r.lead !== undefined) fail(`${p.id} rule ${i}`, "lead needs sections");
+  });
   checkMarks(p.id, [
     p.intro,
     p.motto,
     ...(p.decide ?? []),
     ...(p.exceptions ?? []),
     ...p.traps,
-    ...p.rules.flatMap((r) => [r.h, r.text, ...(r.formula ?? []), ...r.ex.flat()]),
+    ...p.rules.flatMap((r) => [r.h, r.text, ...(r.sections ? sectionTexts(r.lead, r.sections) : []), ...(r.formula ?? []), ...r.ex.flat()]),
     ...(p.tables ?? []).flatMap(tableTexts),
     ...(p.pitfalls ?? []).flatMap(pitfallTexts),
     ...(p.pairs ?? []).flatMap((x) => [x.a, x.b, x.d]),

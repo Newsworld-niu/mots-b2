@@ -27,7 +27,7 @@ import {
   updateCustomGrammarPoint,
 } from "../../store/grammar-custom";
 import { useStore } from "../../store/store";
-import { MarkLegend, RichGrammarText, RuleBody } from "../../pages/grammar/RichGrammar";
+import { MarkLegend, MixedGrammarText, RichGrammarText, RuleBody } from "../../pages/grammar/RichGrammar";
 import { toast } from "../Toast";
 import { lessonToOverlayTexts } from "./convert";
 import { DrillEditor, emptyDrillDraft, type TagChoice } from "./DrillEditor";
@@ -712,7 +712,7 @@ export function GrammarForm(props: GrammarFormProps) {
           <MarkLegend />
           {lesson.intro.trim() && (
             <p className="gram-rule-text">
-              <RichGrammarText text={lesson.intro} />
+              <MixedGrammarText text={lesson.intro} />
             </p>
           )}
           {lesson.motto.trim() && (
