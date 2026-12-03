@@ -1,0 +1,442 @@
+import { resetTestDom } from "../test-dom";
+import assert from "node:assert/strict";
+import { afterEach, beforeEach, test } from "node:test";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { setAiCacheForTest } from "../ai/cache";
+import { defaultAiConfig, setAiConfig } from "../ai/config";
+import type { WordExplanation } from "../ai/tasks";
+import { AtlasContext } from "../atlas/context";
+import type { Entry } from "../atlas/types";
+import { resetKeepInView } from "../lib/keep-in-view";
+import { flush, resetProgress, store } from "../store/store";
+import { evictingAtlas, testEntry } from "../test-atlas";
+import { AiExplain } from "./AiExplain";
+
+const OPEN_KEY = "word-atlas:ai-explain-open";
+const realFetch = globalThis.fetch;
+const frame = () => act(() => new Promise<void>((r) => setTimeout(r, 5)));
+
+const explanation = (): WordExplanation => ({
+  summary: "site指网站或场所，读作 [sit]，不要写成*le site-web。",
+  senses: [
+    { pos: "n.m.", zh: "网站", explain: "常说un site web，口语里直接说site。", example: "Ce site est très utile.", exampleZh: "这个网站很有用。" },
+    { pos: "n.m.", zh: "场所；遗址", explain: "指地点，如site archéologique。", example: "", exampleZh: "" },
+  ],
+  synonyms: [{ fr: "lieu", zh: "地方", diff: "lieu更泛指地点，site强调有特定用途的地方。" }],
+  antonyms: [{ fr: "nulle part", zh: "无处" }],
+  collocations: [
+    { fr: "site web", zh: "网站" },
+    { fr: "site touristique", zh: "旅游景点" },
+  ],
+  tips: ["注意：site是阳性，说le site。", "发音：词尾e不发音。"],
+  family: [{ fr: "situer", zh: "位于" }],
+});
+
+/** The site card with one collocation and one point it has anyway. */
+const site = (): Entry => testEntry("site", "site", "网站", { col: ["site web｜网站"], tip: "发音：词尾e不发音。" });
+
+function View({ entry, inSheet = true }: { entry: Entry; inSheet?: boolean }) {
+  const fake = evictingAtlas([entry, testEntry("lieu", "lieu", "地方")]);
+  return (
+    <AtlasContext.Provider value={fake.atlas}>
+      {inSheet ? (
+        <div className="sheet">
+          <AiExplain entry={entry} />
+        </div>
+      ) : (
+        <main>
+          <div className="learn-top" />
+          <AiExplain entry={entry} />
+        </main>
+      )}
+    </AtlasContext.Provider>
+  );
+}
+
+function mount(entry: Entry = site(), inSheet = true) {
+  return render(<View entry={entry} inSheet={inSheet} />);
+}
+
+const rect = (top: number, height = 20) => ({ top, bottom: top + height, left: 0, right: 10, width: 10, height, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
+
+const cached = (data: WordExplanation = explanation()) => setAiCacheForTest(new Map([["explain:site:site", { at: Date.UTC(2026, 10, 2), provider: "deepseek", model: "deepseek-chat", data }]]));
+const withTextAi = () => setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+
+beforeEach(() => {
+  resetTestDom();
+  store.useDataset("francais-b2-lexicon");
+  resetProgress();
+  localStorage.removeItem(OPEN_KEY);
+  setAiConfig(defaultAiConfig());
+  globalThis.fetch = (async () => new Response("{}", { status: 404 })) as typeof fetch;
+});
+
+afterEach(() => {
+  cleanup();
+  setAiCacheForTest(null);
+  setAiConfig(defaultAiConfig());
+  resetKeepInView();
+  resetProgress();
+  flush();
+  globalThis.fetch = realFetch;
+  localStorage.removeItem(OPEN_KEY);
+  resetTestDom();
+});
+
+test("no explanation and no AI text service: the card says where to set one up", async () => {
+  setAiCacheForTest(new Map());
+  mount();
+  await frame();
+  const card = document.querySelector(".aie.is-empty");
+  assert.ok(card, "the empty card is shown");
+  assert.ok(screen.getByRole("heading", { name: "AI 词汇深度讲解" }));
+  const link = screen.getByRole("link", { name: "我的 → AI 接口" });
+  assert.ok(link.getAttribute("href")?.includes("me"));
+  assert.equal(screen.queryByRole("button", { name: /生成 AI 讲解/ }), null);
+});
+
+test("no explanation with an AI text service: 生成 AI 讲解 in the action area, busy while it is written", async () => {
+  setAiCacheForTest(new Map());
+  withTextAi();
+  // the forwarder's ping is answered (it is asked once per run and kept); the chat request never is
+  globalThis.fetch = ((input: RequestInfo | URL) => (String(input).includes("chat/completions") ? new Promise<Response>(() => {}) : Promise.resolve(new Response("no", { status: 404 })))) as typeof fetch;
+  mount();
+  await frame();
+  const actions = document.querySelector(".aie-cta-actions");
+  assert.ok(actions, "the action area is there for the next buttons");
+  const make = within(actions as HTMLElement).getByRole("button", { name: /生成 AI 讲解/ });
+  fireEvent.click(make);
+  await frame();
+  const busy = screen.getByRole("button", { name: /正在生成讲解/ });
+  assert.equal((busy as HTMLButtonElement).disabled, true);
+  assert.equal(busy.getAttribute("aria-busy"), "true");
+  assert.ok(busy.querySelector("svg.spin"), "the icon turns");
+  assert.ok(document.querySelector(".aie.is-busy"));
+});
+
+test("saved explanation, folded: the summary and a glance at what is inside; the head and foot buttons open and fold it, remembered", async () => {
+  cached();
+  mount();
+  await frame();
+  assert.ok(document.querySelector(".aie-summary")?.textContent?.includes("site指网站或场所"), "the summary is shown folded");
+  assert.deepEqual(
+    [...document.querySelectorAll(".aie-glance li")].map((x) => x.textContent),
+    ["2 个义项", "2 组搭配", "1 组辨析", "2 个反义 / 同族词", "2 条注意"],
+  );
+  assert.equal(document.querySelector(".aie-sense"), null, "the sections are folded away");
+
+  const head = screen.getByRole("button", { name: "展开详情" });
+  assert.equal(head.getAttribute("aria-expanded"), "false");
+  const body = document.getElementById(head.getAttribute("aria-controls")!);
+  assert.ok(body?.hidden, "the body it controls is hidden");
+  fireEvent.click(head);
+  assert.equal(localStorage.getItem(OPEN_KEY), "1");
+  assert.equal(document.querySelectorAll(".aie-sense").length, 2);
+  assert.equal(screen.getByRole("button", { name: "收起" }).getAttribute("aria-expanded"), "true");
+  assert.equal(document.querySelector(".aie-glance"), null, "no glance when open");
+  assert.ok(document.querySelector(".aie-summary"), "the summary stays");
+
+  // the foot: where it came from, and fold again
+  assert.match(document.querySelector(".aie-foot .aie-meta")?.textContent ?? "", /DeepSeek · deepseek-chat · .* · 本地缓存/);
+  fireEvent.click(screen.getByRole("button", { name: "收起讲解" }));
+  assert.equal(localStorage.getItem(OPEN_KEY), "0");
+  assert.equal(document.querySelector(".aie-sense"), null);
+  assert.ok(document.querySelector(".aie-glance"));
+
+  // the bar under the glance opens it too; the head button folds it again
+  fireEvent.click(screen.getByRole("button", { name: "展开全部讲解" }));
+  assert.equal(localStorage.getItem(OPEN_KEY), "1");
+  assert.ok(document.querySelector(".aie-sense"));
+  fireEvent.click(screen.getByRole("button", { name: "收起" }));
+  assert.equal(localStorage.getItem(OPEN_KEY), "0");
+});
+
+test("opened as last time: French in the Chinese is set with MixedText, the example marks the word", async () => {
+  cached();
+  localStorage.setItem(OPEN_KEY, "1");
+  mount();
+  await frame();
+  const summary = document.querySelector(".aie-summary") as HTMLElement;
+  assert.equal(summary.querySelector(".mx-fr[lang=fr]")?.textContent, "site");
+  assert.equal(summary.querySelector(".mx-ipa")?.textContent, "[sit]");
+  assert.equal(summary.querySelector("s.mx-wrong")?.textContent, "le site-web");
+
+  const explain = document.querySelector(".aie-sense-explain") as HTMLElement;
+  assert.ok([...explain.querySelectorAll("[lang=fr]")].some((x) => x.textContent?.includes("site web")));
+  const diff = document.querySelector(".aie-diff") as HTMLElement;
+  assert.deepEqual(
+    [...diff.querySelectorAll(".mx-fr")].map((x) => x.textContent),
+    ["lieu", "site"],
+  );
+  const tip = document.querySelector(".aie-tip-text") as HTMLElement;
+  assert.equal(tip.querySelector(".mx-lead")?.textContent, "注意：");
+  assert.ok(tip.querySelector(".mx-fr[lang=fr]"));
+
+  const ex = document.querySelector(".aie-example-fr") as HTMLElement;
+  assert.equal(ex.querySelector("[lang=fr] mark")?.textContent, "site");
+  assert.equal(document.querySelector(".aie-example-zh")?.textContent, "这个网站很有用。");
+  // the near word is in the atlas: a link to it; the antonym is not
+  assert.ok(screen.getByRole("button", { name: "lieu" }).classList.contains("is-link"));
+  assert.equal(document.querySelector(".aie-rel b.aie-word")?.textContent, "nulle part");
+  // the sections, in order
+  assert.deepEqual(
+    [...document.querySelectorAll(".aie-sec-title")].map((h) => h.firstChild?.textContent),
+    ["核心义项与例句", "近义辨析", "常用搭配", "反义词", "同根词族", "易错与注意点"],
+  );
+});
+
+test("each 加到卡片 adds its item and takes it off again; what the card has anyway is 卡片已有", async () => {
+  cached();
+  localStorage.setItem(OPEN_KEY, "1");
+  mount();
+  await frame();
+  const edits = () => store.get().progress.edits?.site;
+  const pick = (name: RegExp) => screen.getByRole("button", { name });
+  const roundTrip = async (add: RegExp, has: () => boolean, what: string) => {
+    const b = pick(add);
+    assert.equal(b.getAttribute("aria-pressed"), "false", `${what}: not added yet`);
+    fireEvent.click(b);
+    await frame();
+    assert.ok(has(), `${what}: added`);
+    const on = pick(new RegExp(`已加 · 移除：${add.source.split("：")[1]}`));
+    assert.equal(on.getAttribute("aria-pressed"), "true");
+    assert.ok(on.classList.contains("is-mine"));
+    fireEvent.click(on);
+    await frame();
+    assert.ok(!has(), `${what}: taken off again`);
+    assert.ok(pick(add), `${what}: can be added again`);
+  };
+
+  await roundTrip(/加这个意思：场所；遗址/, () => !!edits()?.senses?.some((s) => s.zh === "场所；遗址"), "meaning");
+  await roundTrip(/加这条例句：Ce site est très utile\./, () => !!edits()?.ex?.some((x) => x.fr === "Ce site est très utile." && x.zh === "这个网站很有用。"), "example");
+  await roundTrip(/加到卡片：lieu/, () => !!edits()?.syn?.includes("lieu (地方)"), "near word");
+  await roundTrip(/加到卡片：nulle part/, () => !!edits()?.ant?.includes("nulle part (无处)"), "antonym");
+  await roundTrip(/加到卡片：site touristique/, () => !!edits()?.col?.includes("site touristique｜旅游景点"), "collocation");
+  await roundTrip(/加到卡片：注意点 1/, () => (edits()?.tip ?? "").includes("注意：site是阳性，说le site。"), "point");
+  await roundTrip(/加到卡片：situer/, () => !!edits()?.fam?.includes("situer (位于)"), "family word");
+
+  // already on the card: the meaning 网站, the collocation site web, the second point
+  for (const name of [/卡片已有：网站/, /卡片已有：site web/, /卡片已有：注意点 2/]) {
+    const b = pick(name) as HTMLButtonElement;
+    assert.equal(b.disabled, true, String(name));
+    assert.ok(b.classList.contains("is-card"));
+  }
+});
+
+test("an explanation with nothing but a summary: no fold buttons, the source line stays", async () => {
+  cached({ summary: "网站。", senses: [], synonyms: [], antonyms: [], collocations: [], tips: [], family: [] });
+  mount();
+  await frame();
+  assert.ok(document.querySelector(".aie-summary"));
+  assert.equal(screen.queryByRole("button", { name: /展开/ }), null);
+  assert.ok(document.querySelector(".aie-meta-solo")?.textContent?.includes("DeepSeek"));
+  assert.ok(screen.getByRole("button", { name: /重新生成/ }));
+});
+
+test("收起讲解 in a sheet: only the sheet scrolls, to just below its top edge; the focus goes to the head's toggle", async () => {
+  cached();
+  localStorage.setItem(OPEN_KEY, "1");
+  mount();
+  await frame();
+  const sheet = document.querySelector<HTMLElement>(".sheet")!;
+  const card = document.querySelector<HTMLElement>(".aie")!;
+  sheet.getBoundingClientRect = () => rect(100, 700);
+  card.getBoundingClientRect = () => rect(-200, 400); // the card's top went above the sheet's
+  sheet.scrollTop = 900;
+  const sheetCalls: ScrollToOptions[] = [];
+  sheet.scrollTo = ((o: ScrollToOptions) => void sheetCalls.push(o)) as typeof sheet.scrollTo;
+  const realScrollTo = window.scrollTo;
+  let pageScrolled = 0;
+  window.scrollTo = (() => void pageScrolled++) as typeof window.scrollTo;
+  try {
+    fireEvent.click(screen.getByRole("button", { name: "收起讲解" }));
+    await frame();
+  } finally {
+    window.scrollTo = realScrollTo;
+  }
+  assert.deepEqual(sheetCalls, [{ top: 900 - 200 - 100 - 16, behavior: "smooth" }], "the sheet scrolls the card's top back 16px below its own");
+  assert.equal(pageScrolled, 0, "the page does not move");
+  const toggle = screen.getByRole("button", { name: "展开详情" });
+  assert.equal(document.activeElement, toggle, "the focus is on the head's toggle, not lost to the body");
+});
+
+test("收起讲解 on a page: the window scrolls the card below the sticky bar; a card still in view does not move", async () => {
+  cached();
+  localStorage.setItem(OPEN_KEY, "1");
+  mount(site(), false);
+  await frame();
+  const card = document.querySelector<HTMLElement>(".aie")!;
+  document.querySelector<HTMLElement>(".learn-top")!.getBoundingClientRect = () => rect(0, 60);
+  card.getBoundingClientRect = () => rect(-200, 400);
+  const realScrollTo = window.scrollTo;
+  const realY = Object.getOwnPropertyDescriptor(window, "scrollY");
+  Object.defineProperty(window, "scrollY", { value: 1000, configurable: true });
+  const calls: ScrollToOptions[] = [];
+  window.scrollTo = ((o: ScrollToOptions) => void calls.push(o)) as typeof window.scrollTo;
+  try {
+    fireEvent.click(screen.getByRole("button", { name: "收起讲解" }));
+    await frame();
+    assert.deepEqual(calls, [{ top: 1000 - 200 - 72, behavior: "smooth" }], "12px below the sticky bar's bottom");
+
+    // open again and fold with the card's top already in view: nothing scrolls
+    fireEvent.click(screen.getByRole("button", { name: "展开详情" }));
+    card.getBoundingClientRect = () => rect(140, 400);
+    fireEvent.click(screen.getByRole("button", { name: "收起讲解" }));
+    await frame();
+    assert.equal(calls.length, 1);
+  } finally {
+    window.scrollTo = realScrollTo;
+    if (realY) Object.defineProperty(window, "scrollY", realY);
+    else delete (window as { scrollY?: number }).scrollY;
+  }
+});
+
+test("展开全部讲解 goes away once open: the focus moves to the head's 收起", async () => {
+  cached();
+  mount();
+  await frame();
+  const bar = screen.getByRole("button", { name: "展开全部讲解" });
+  bar.focus();
+  fireEvent.click(bar);
+  await frame();
+  assert.equal(screen.queryByRole("button", { name: "展开全部讲解" }), null);
+  assert.equal(document.activeElement, screen.getByRole("button", { name: "收起" }));
+});
+
+/** A DeepSeek reply held until `release`; the signal of each chat request is kept. */
+function heldService(data: WordExplanation) {
+  const signals: AbortSignal[] = [];
+  const waiting: (() => void)[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (!url.includes("chat/completions")) return new Response("no", { status: 404 });
+    if (init?.signal) signals.push(init.signal);
+    await new Promise<void>((r) => waiting.push(r));
+    const body = JSON.parse(String(init?.body ?? "{}")) as { stream?: boolean };
+    const content = JSON.stringify(data);
+    if (body.stream)
+      return new Response(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\ndata: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`, {
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    return new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+  }) as typeof fetch;
+  return { signals, held: () => waiting.length, release: () => waiting.splice(0).forEach((r) => r()) };
+}
+
+test("the word's spelling changes while its explanation is written: the old request stops and its answer is not shown", async () => {
+  const cache = new Map<string, unknown>();
+  setAiCacheForTest(cache);
+  withTextAi();
+  const svc = heldService(explanation());
+  const view = mount();
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /生成 AI 讲解/ }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+
+  view.rerender(<View entry={{ ...site(), w: "sites" }} />);
+  await frame();
+  assert.ok(svc.signals[0].aborted, "the old request is stopped");
+  assert.equal(screen.getByRole("button", { name: /生成 AI 讲解/ }).getAttribute("aria-busy"), "false", "the new spelling is not busy");
+
+  svc.release();
+  await frame();
+  await frame();
+  assert.ok(document.querySelector(".aie-summary") === null, "the old answer is not shown for the new spelling");
+  assert.ok(document.querySelector(".aie.is-empty"));
+  assert.equal(cache.has("explain:site:sites"), false, "nor saved under the new spelling");
+});
+
+test("the spelling changes while the answer is being saved: kept under its own word, not shown for the new spelling", async () => {
+  let onSet: (() => void) | null = null;
+  class SavingCache extends Map<string, unknown> {
+    set(k: string, v: unknown) {
+      super.set(k, v);
+      const hook = onSet;
+      onSet = null;
+      hook?.();
+      return this;
+    }
+  }
+  const cache = new SavingCache();
+  setAiCacheForTest(cache);
+  withTextAi();
+  const svc = heldService(explanation());
+  const view = mount();
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /生成 AI 讲解/ }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  // the card's spelling changes in the middle of saving the answer
+  onSet = () => act(() => view.rerender(<View entry={{ ...site(), w: "sites" }} />));
+  svc.release();
+  await waitFor(() => assert.ok(cache.has("explain:site:site"), "the answer is kept for the word it was written for"));
+  await frame();
+  await frame();
+  assert.ok(document.querySelector(".aie-summary") === null, "the new spelling does not show it");
+  assert.ok(document.querySelector(".aie.is-empty"));
+  assert.equal(screen.getByRole("button", { name: /生成 AI 讲解/ }).getAttribute("aria-busy"), "false");
+  assert.equal(localStorage.getItem(OPEN_KEY), null, "nor is it opened");
+});
+
+test("unmounted while the explanation is written: the request is stopped", async () => {
+  setAiCacheForTest(new Map());
+  withTextAi();
+  const svc = heldService(explanation());
+  const view = mount();
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /生成 AI 讲解/ }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  view.unmount();
+  assert.ok(svc.signals[0].aborted);
+  svc.release();
+  await frame();
+});
+
+test("the written answer comes back: saved under its word, shown and opened", async () => {
+  const cache = new Map<string, unknown>();
+  setAiCacheForTest(cache);
+  withTextAi();
+  const svc = heldService(explanation());
+  mount();
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /生成 AI 讲解/ }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  svc.release();
+  await waitFor(() => assert.ok(document.querySelector(".aie-summary")));
+  assert.ok(cache.has("explain:site:site"));
+  assert.equal(localStorage.getItem(OPEN_KEY), "1");
+  assert.equal(document.querySelectorAll(".aie-sense").length, 2);
+});
+
+test("empty lists leave their sections out; family words alone are counted as 个同族词", async () => {
+  const d = explanation();
+  cached({ ...d, synonyms: [], antonyms: [], collocations: [], tips: [] });
+  mount();
+  await frame();
+  assert.deepEqual(
+    [...document.querySelectorAll(".aie-glance li")].map((x) => x.textContent),
+    ["2 个义项", "1 个同族词"],
+  );
+  fireEvent.click(screen.getByRole("button", { name: "展开详情" }));
+  assert.deepEqual(
+    [...document.querySelectorAll(".aie-sec-title")].map((h) => h.firstChild?.textContent),
+    ["核心义项与例句", "同根词族"],
+  );
+  assert.equal(document.querySelector(".aie-syns, .aie-cols, .aie-tips"), null);
+  // the meaning without an example has no example block; the one with no translation has no empty placeholder
+  cleanup();
+  cached({ ...d, senses: [{ ...d.senses[0], exampleZh: "" }] });
+  mount();
+  await frame();
+  const foot = document.querySelector(".aie-example-foot")!;
+  assert.equal(foot.children.length, 1, "only the 加这条例句 pill");
+  assert.ok(foot.firstElementChild?.classList.contains("ai-add"));
+});
+
+test("antonyms alone are counted as 个反义词", async () => {
+  const d = explanation();
+  cached({ ...d, family: [] });
+  mount();
+  await frame();
+  assert.ok([...document.querySelectorAll(".aie-glance li")].some((x) => x.textContent === "1 个反义词"));
+});

@@ -1519,3 +1519,694 @@
   font-size: 12px;
   overflow-wrap: anywhere;
 }
+
+/* ---------- AI 讲解（src/ui/AiExplain.tsx）: one paper card in the entry, set like the card itself ----------
+ * Namespace .aie-*; the outer .ai-explain is kept for older selectors. The rules here come after
+ * pages-grammar-read.css and undo what of its old .ai-* layout still reaches the shared classes. */
+.ai-explain.aie {
+  margin-top: 26px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ai-explain.aie.is-empty {
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--terra-soft) 70%, transparent) 0%, transparent 46%),
+    var(--card);
+}
+.aie-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* head: mark, title, badge | tools */
+.aie-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  scroll-margin-top: calc(var(--top) + 12px);
+}
+.aie-head-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.aie-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--terra);
+  background: var(--terra-soft);
+}
+.aie.is-busy .aie-mark {
+  animation: aie-pulse 1.4s var(--ease) infinite;
+}
+@keyframes aie-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--terra) 14%, transparent);
+  }
+}
+.ai-explain.aie .aie-title {
+  margin: 0;
+  font: 650 16px/1.3 var(--sans);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.aie-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.aie-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.aie-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.aie-tool:hover:not(:disabled) {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.aie-tool:disabled {
+  opacity: 0.6;
+}
+.aie-tool.is-strong {
+  border-color: var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.aie-tool.is-strong:hover {
+  border-color: var(--ink-4);
+}
+.aie-chev {
+  transition: transform 0.22s var(--ease);
+}
+.aie-chev.is-flipped {
+  transform: rotate(180deg);
+}
+.aie-tool:focus-visible,
+.aie-expand:focus-visible,
+.aie .ai-add:focus-visible,
+.aie .aie-word.is-link:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+
+/* empty state: what it covers and the way to make it */
+.aie-lede {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.aie-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 2px;
+}
+.aie-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aie .aie-generate {
+  height: auto;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+.aie .aie-generate:hover svg:last-child {
+  transform: none;
+}
+.aie .aie-generate:disabled {
+  opacity: 0.75;
+}
+.aie-cta-note {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.aie-setup {
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--line-strong);
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.aie-setup a {
+  color: var(--terra-ink);
+  font-weight: 600;
+  border-bottom: 1px solid color-mix(in srgb, var(--terra-ink) 40%, transparent);
+}
+
+/* summary: always in view */
+.aie-summary {
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid color-mix(in srgb, var(--terra) 45%, transparent);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* folded: a glance at what is inside, and the way in */
+.aie-folded {
+  display: grid;
+  gap: 10px;
+}
+.aie-glance {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.aie-glance li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.aie-glance b {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.aie-expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  border-radius: var(--r-sm);
+  border: 1px dashed var(--line-strong);
+  background: var(--card-2);
+  color: var(--terra-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.aie-expand:hover {
+  background: var(--terra-soft);
+  border-color: color-mix(in srgb, var(--terra) 40%, transparent);
+}
+
+/* open: the sections */
+.aie-body {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.aie-body[hidden] {
+  display: none;
+}
+.aie-hint {
+  margin-top: -2px;
+  color: var(--ink-4);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.aie-section {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.ai-explain.aie .aie-sec-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 650 13px/1.3 var(--sans);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.ai-explain.aie .aie-sec-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.aie-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.aie-list,
+.aie .aie-senses,
+.aie-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.aie .aie-senses {
+  gap: 10px;
+}
+
+/* the 加到卡片 pill: clear when not added, sage when added (hover: take it off), quiet when the card has it */
+.aie .chip-btn.ai-add {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  justify-self: end;
+}
+.aie .chip-btn.ai-add:hover:not(:disabled) {
+  border-color: var(--ink-4);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.aie .chip-btn.ai-add.is-mine {
+  border-color: color-mix(in srgb, var(--sage) 45%, transparent);
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.aie .chip-btn.ai-add.is-mine:hover {
+  border-color: color-mix(in srgb, var(--terra) 45%, transparent);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.aie .chip-btn.ai-add.is-card,
+.aie .chip-btn.ai-add.is-card:hover {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-3);
+}
+@media (max-width: 759px), (pointer: coarse) {
+  .aie .chip-btn.ai-add {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+  .aie-tool {
+    min-height: 38px;
+  }
+}
+
+/* senses */
+.aie .aie-sense {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  min-width: 0;
+}
+.aie-sense-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+}
+.aie-sense-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+  padding-top: 3px;
+}
+.aie-sense-label .sense-no {
+  align-self: center;
+  color: var(--terra-ink);
+}
+.aie .aie-senses .pos {
+  margin: 0;
+  font: italic 500 14.5px var(--serif);
+  color: var(--terra-ink);
+}
+.aie-sense-zh {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.aie-sense-explain {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.68;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.aie-example {
+  display: grid;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card);
+  min-width: 0;
+}
+.aie-example-fr {
+  font: 400 16.5px/1.5 var(--serif);
+  font-variation-settings: "opsz" 20;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.aie-example-fr mark {
+  background: linear-gradient(transparent 58%, var(--mark) 58%);
+  color: inherit;
+  font-weight: 600;
+  padding: 0 1px;
+}
+.aie-example-fr .aie-speak {
+  margin-left: 8px;
+  vertical-align: -5px;
+}
+.aie-example-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.aie-example-zh {
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* one line for a word, its gloss and its pill */
+.aie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.aie-term {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+.ai-explain.aie .aie-word {
+  font: 500 16.5px/1.35 var(--serif);
+  font-variation-settings: "opsz" 18;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ai-explain.aie .aie-word.is-link {
+  display: inline;
+  padding: 0;
+  text-align: left;
+  border-bottom: 1px dashed var(--ink-4);
+  transition: color 0.2s, border-color 0.2s;
+}
+.ai-explain.aie .aie-word.is-link:hover {
+  color: var(--terra-ink);
+  border-bottom-color: currentColor;
+}
+.aie-gloss {
+  color: var(--ink-3);
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+/* near-synonyms: one full-width card each, the difference below */
+.aie-syn-item {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  min-width: 0;
+}
+.aie-diff {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* collocations: the card's own tiles, with a pill */
+.aie .aie-cols {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.aie-col,
+.aie-rel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  min-width: 0;
+}
+.aie-rel > .aie-row {
+  display: contents;
+}
+.aie-col-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.aie-col-fr {
+  font: 500 16px/1.35 var(--serif);
+  font-variation-settings: "opsz" 18;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.aie-col-zh {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* antonyms and family */
+.aie-rel-groups {
+  display: grid;
+  gap: 20px;
+}
+.aie .aie-rels {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+/* points to watch: the card's amber note */
+.aie .aie-tips {
+  gap: 0;
+  padding: 4px 16px;
+  border-radius: var(--r);
+  border: 1px solid color-mix(in srgb, var(--ochre) 26%, transparent);
+  background: var(--ochre-soft);
+}
+.aie-tip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+}
+.aie-tip + .aie-tip {
+  border-top: 1px solid color-mix(in oklab, var(--ochre) 28%, transparent);
+}
+.aie-tip-no {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ochre-ink);
+  background: color-mix(in oklab, var(--ochre) 18%, transparent);
+}
+.aie-tip-text {
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.72;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.aie-tip .chip-btn.ai-add {
+  margin-top: 1px;
+}
+
+/* foot: where it came from, and fold again */
+.aie-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.aie-meta {
+  flex: 1 1 240px;
+  min-width: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.aie-collapse {
+  margin-left: auto;
+}
+
+@media (max-width: 559px) {
+  .ai-explain.aie {
+    padding: 15px 14px 13px;
+    border-radius: var(--r);
+  }
+  /* the head stays on one line: the badge goes (the foot says where it is kept), 重新生成 keeps its icon only */
+  .aie.is-saved .aie-badge {
+    display: none;
+  }
+  .aie-head {
+    flex-wrap: nowrap;
+  }
+  .aie-head-tools {
+    flex: none;
+    gap: 4px;
+  }
+  .aie .aie-redo-btn {
+    justify-content: center;
+    min-width: 38px;
+    padding: 4px 9px;
+  }
+  .aie .aie-redo-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .aie .aie-sense {
+    padding: 12px;
+  }
+  .aie-example {
+    padding: 9px 10px;
+  }
+  .aie-example-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 10px;
+  }
+  .aie-example-foot > .aie-example-zh {
+    flex: 1 1 160px;
+  }
+  .aie-example-foot > .chip-btn.ai-add {
+    margin-left: auto;
+  }
+  .aie .aie-cols,
+  .aie .aie-rels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aie .aie-tips {
+    padding: 2px 12px;
+  }
+  .aie-tip {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  .aie-tip .chip-btn.ai-add {
+    grid-column: 2;
+    justify-self: end;
+    margin-top: 0;
+  }
+  .aie-cta-actions,
+  .aie .aie-generate {
+    width: 100%;
+  }
+  .aie .aie-generate {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aie.is-busy .aie-mark {
+    animation: none;
+  }
+  .aie-chev {
+    transition: none;
+  }
+}
