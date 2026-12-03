@@ -24,6 +24,10 @@ test("projectBlock: each block kind as one readable piece of text", () => {
   assert.equal(projectBlock({ kind: "examples", items: ["Et {k:si} on {v:allait} au cinéma ?"] }), "Et {k:si} on {v:allait} au cinéma ?");
   assert.equal(projectBlock({ kind: "examples", items: ["Je vais {c:lui} parler", "Tu peux {c:les} aider ?"] }), "Je vais {c:lui} parler、Tu peux {c:les} aider ?");
   assert.equal(projectBlock({ kind: "examples", label: "例", items: ["Je {v:voulais} vous demander…"] }), "例：Je {v:voulais} vous demander…");
+  // after a specimen ending with its own « ! » or « ? », a space and no « 、 »
+  assert.equal(projectBlock({ kind: "examples", items: ["Sois sage !", "Soyez prudents !"] }), "Sois sage ! Soyez prudents !");
+  assert.equal(projectBlock({ kind: "examples", items: ["Tu viens ?", "{v:Viens} !", "Allons-y"] }), "Tu viens ? {v:Viens} ! Allons-y。");
+  assert.equal(projectBlock({ kind: "examples", items: [{ fr: "Sois sage !", note: "对一人" }, "Soyez sages"] }), "Sois sage !（对一人）、Soyez sages。");
   assert.equal(projectBlock({ kind: "examples", items: [{ fr: "J'ai trop mangé", note: "→ 现在肚子疼" }] }), "J'ai trop mangé（→ 现在肚子疼）。");
   assert.equal(projectBlock({ kind: "correction", wrong: "cours-je", right: "Est-ce que je cours ?" }), "*cours-je → Est-ce que je cours ?");
   assert.equal(
@@ -373,7 +377,7 @@ test("every structured rule keeps every French form, [IPA] and *wrong form of it
       const wrongs = sectionWrongs(r.sections, slots);
       assert.deepEqual(base.wrong.filter((w) => !wrongs.has(w)), [], `${key}: wrong forms missing from the sections`);
     });
-  assert.ok(checked >= 13, `${checked} structured rules checked`);
+  assert.ok(checked >= 112, `${checked} structured rules checked`);
 });
 
 /* ---------- stage 2: twelve rules across levels, categories and data files ---------- */
@@ -683,4 +687,266 @@ test("stage 2: no projected text doubles an end mark; a contrast label holds no 
   assert.ok(
     stripGrammarMarks(data.points.find((p) => p.id === "accord-pp")!.rules[1].text).includes("coûter、valoir、peser、durer、courir、vivre 的本义与转义：les cent euros"),
   );
+});
+
+/* ---------- stage 3, batch A1: thirty long A1 rules moved into lead + sections ---------- */
+
+const STAGE3_A1 = [
+  ["art-gender", 1], ["contraction", 0], ["contraction", 1], ["contraction", 2], ["adj-agree", 0], ["adj-agree", 2],
+  ["present", 0], ["present", 1], ["present", 2], ["present", 3], ["negation", 0], ["negation", 1], ["negation", 2],
+  ["negation", 3], ["place-prep", 0], ["place-prep", 1], ["place-prep", 2], ["partitif", 1], ["partitif", 3],
+  ["poss-dem", 0], ["poss-dem", 1], ["poss-dem", 2], ["poss-dem", 3], ["toniques", 0], ["toniques", 1],
+  ["cest-ilest", 1], ["cest-ilest", 2], ["cest-ilest", 4], ["pluriel", 2], ["pluriel", 3],
+] as const;
+
+test("stage 3 A1: thirty rules are lead + sections in a1-a2.json, no hand-written text; every *wrong form of the origin is a correction", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const patch = read("data/grammar/enrich/a1-a2.json").points;
+  assert.equal(new Set(STAGE3_A1.map(([id, n]) => `${id}:r${n}`)).size, 30);
+  for (const [id, n] of STAGE3_A1) {
+    const src = patch[id].rulesPatch.find((x: { index: number }) => x.index === n);
+    assert.equal(src.text, undefined, `${id} r${n}: no hand-written text next to the sections`);
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    assert.deepEqual(rule.sections, src.sections, `${id} r${n}`);
+    assert.equal(rule.lead, src.lead, `${id} r${n}`);
+    assert.deepEqual(Object.keys(rule).slice(0, 4), ["h", "text", "lead", "sections"], `${id} r${n}`);
+    const wrongs = rule.sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(wrongs.map(stripGrammarMarks).sort(), [...baseline.rules[`${id}:r${n}`].wrong].sort(), `${id} r${n}: corrections are the origin's wrong forms`);
+    const text = stripGrammarMarks(rule.text);
+    assert.doesNotMatch(text, /[?!？！]\s*。/, `${id} r${n}`);
+    for (const s of rule.sections!)
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(b.label, /[：:]/, `${id} r${n}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(b.text, /[：:]$/, `${id} r${n}: a note never opens onto what follows it`);
+      }
+    for (const s of rule.sections!)
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(prev.text, /[：:]$/, `${id} r${n}: the rule before a contrast ends with « 。 »`);
+      });
+  }
+  // the drill tags still point at the same rules
+  for (const [id] of STAGE3_A1)
+    assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
+});
+
+/* ---------- stage 3, batch A2: thirty long A1–A2 rules (tenses, pronouns, comparison, confusables, numbers) ---------- */
+
+const STAGE3_A2 = [
+  ["passe-compose", 0], ["passe-compose", 2], ["imparfait", 0], ["imparfait", 1], ["futur", 0], ["futur", 1],
+  ["pronoms-objet", 0], ["pronoms-objet", 1], ["y-en", 0], ["y-en", 1], ["y-en", 2], ["comparatif", 0], ["comparatif", 2],
+  ["comparatif", 3], ["pronominaux", 0], ["pronominaux", 1], ["pronominaux", 2], ["imperatif", 0], ["imperatif", 1],
+  ["imperatif", 2], ["imperatif", 3], ["mots-confondus", 0], ["mots-confondus", 1], ["mots-confondus", 2],
+  ["mots-confondus", 3], ["mots-confondus", 5], ["nombres-temps", 0], ["nombres-temps", 1], ["nombres-temps", 3],
+  ["nombres-temps", 4],
+] as const;
+
+test("stage 3 A2: thirty rules are lead + sections in a1-a2.json, no hand-written text; every *wrong form of the origin is a correction", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const patch = read("data/grammar/enrich/a1-a2.json").points;
+  assert.equal(new Set(STAGE3_A2.map(([id, n]) => `${id}:r${n}`)).size, 30);
+  for (const [id, n] of STAGE3_A2) {
+    const src = patch[id].rulesPatch.find((x: { index: number }) => x.index === n);
+    assert.equal(src.text, undefined, `${id} r${n}: no hand-written text next to the sections`);
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    assert.deepEqual(rule.sections, src.sections, `${id} r${n}`);
+    assert.equal(rule.lead, src.lead, `${id} r${n}`);
+    assert.deepEqual(Object.keys(rule).slice(0, 4), ["h", "text", "lead", "sections"], `${id} r${n}`);
+    const wrongs = rule.sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(wrongs.map(stripGrammarMarks).sort(), [...baseline.rules[`${id}:r${n}`].wrong].sort(), `${id} r${n}: corrections are the origin's wrong forms`);
+    const text = stripGrammarMarks(rule.text);
+    assert.doesNotMatch(text, /[?!？！]\s*。/, `${id} r${n}`);
+    for (const s of rule.sections!) {
+      if (s.title) assert.doesNotMatch(s.title, /[：:]/, `${id} r${n}: ${s.title}`);
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(b.label, /[：:]/, `${id} r${n}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(b.text, /[：:]$/, `${id} r${n}: a note never opens onto what follows it`);
+      }
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(prev.text, /[：:]$/, `${id} r${n}: the rule before a contrast ends with « 。 »`);
+      });
+    }
+  }
+  // the drill tags still point at the same rules
+  for (const [id] of STAGE3_A2)
+    assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
+});
+
+/* ---------- stage 3, batch B1: fourteen long B1 rules (moods, pronouns, passive, time, questions, adverbs) ---------- */
+
+const STAGE3_B1 = [
+  ["conditionnel", 1], ["subjonctif", 1], ["subjonctif", 2], ["relatifs", 2], ["double-pronoms", 0], ["passif", 1],
+  ["temps-expr", 1], ["anteriorite", 1], ["interrogation", 0], ["interrogation", 2], ["interrogation", 3],
+  ["interrogation", 4], ["adverbes", 4], ["adj-place", 2],
+] as const;
+
+test("stage 3 B1: fourteen rules are lead + sections in b1.json, no hand-written text; every *wrong form of the origin is a correction", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const patch = read("data/grammar/enrich/b1.json").points;
+  assert.equal(new Set(STAGE3_B1.map(([id, n]) => `${id}:r${n}`)).size, 14);
+  for (const [id, n] of STAGE3_B1) {
+    const src = patch[id].rulesPatch.find((x: { index: number }) => x.index === n);
+    assert.equal(src.text, undefined, `${id} r${n}: no hand-written text next to the sections`);
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    assert.deepEqual(rule.sections, src.sections, `${id} r${n}`);
+    assert.equal(rule.lead, src.lead, `${id} r${n}`);
+    const head = src.lead === undefined ? ["h", "text", "sections"] : ["h", "text", "lead", "sections"];
+    assert.deepEqual(Object.keys(rule).slice(0, head.length), head, `${id} r${n}`);
+    const wrongs = rule.sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(wrongs.map(stripGrammarMarks).sort(), [...baseline.rules[`${id}:r${n}`].wrong].sort(), `${id} r${n}: corrections are the origin's wrong forms`);
+    const text = stripGrammarMarks(rule.text);
+    assert.doesNotMatch(text, /[?!？！]\s*。/, `${id} r${n}`);
+    for (const s of rule.sections!) {
+      if (s.title) assert.doesNotMatch(stripGrammarMarks(s.title), /[：:]/, `${id} r${n}: ${s.title}`);
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(stripGrammarMarks(b.label), /[：:]/, `${id} r${n}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(stripGrammarMarks(b.text), /[：:]$/, `${id} r${n}: a note never opens onto what follows it`);
+        if (b.kind === "contrast") assert.ok(b.items.every((x) => x.tag !== undefined) || b.items.every((x) => x.tag === undefined), `${id} r${n}`);
+      }
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(stripGrammarMarks(prev.text), /[：:]$/, `${id} r${n}: the rule before a contrast ends with « 。 »`);
+      });
+    }
+  }
+  // the drill tags still point at the same rules
+  for (const [id] of STAGE3_B1)
+    assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
+});
+
+/* ---------- stage 3, batch B2: twenty-five long B2 rules (moods, agreement, connectors, causative, hypothesis, register) ---------- */
+
+const STAGE3_B2 = [
+  ["discours-indirect", 1, "b2"], ["subj-indicatif", 1, "b2"], ["subj-indicatif", 3, "b2"], ["relatifs-composes", 1, "b2"],
+  ["accord-pp", 2, "b2"], ["connecteurs", 2, "b2"], ["participe-present", 1, "b2"], ["nominalisation", 1, "b2"],
+  ["nominalisation", 2, "b2"], ["verbes-prep", 3, "b2"], ["verbes-prep", 4, "b2"], ["passe-simple", 4, "b2"],
+  ["impersonnel", 0, "b2"], ["passif-autres", 3, "b2"], ["articles-nuances", 0, "b2"], ["negation-nuances", 4, "b2"],
+  ["causatif", 0, "new-points"], ["causatif", 1, "new-points"], ["causatif", 2, "new-points"], ["causatif", 3, "new-points"],
+  ["hypothese-systeme", 1, "new-points"], ["hypothese-systeme", 2, "new-points"], ["hypothese-systeme", 3, "new-points"],
+  ["registre-inversion", 0, "new-points"], ["registre-inversion", 3, "new-points"],
+] as const;
+
+test("stage 3 B2: twenty-five rules are lead + sections in b2.json or new-points.json, no hand-written text; every *wrong form of the origin is a correction", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const patch = read("data/grammar/enrich/b2.json").points;
+  const points = read("data/grammar/new-points.json").points as { id: string; rules: Record<string, unknown>[] }[];
+  assert.equal(new Set(STAGE3_B2.map(([id, n]) => `${id}:r${n}`)).size, 25);
+  for (const [id, n, file] of STAGE3_B2) {
+    const src =
+      file === "new-points"
+        ? (points.find((p) => p.id === id)!.rules[n] as { text?: string; lead?: string; sections: GrammarRuleSection[] })
+        : patch[id].rulesPatch.find((x: { index: number }) => x.index === n);
+    assert.equal(src.text, undefined, `${id} r${n}: no hand-written text next to the sections`);
+    const rule = data.points.find((p) => p.id === id)!.rules[n];
+    assert.deepEqual(rule.sections, src.sections, `${id} r${n}`);
+    assert.equal(rule.lead, src.lead, `${id} r${n}`);
+    assert.equal(rule.text, projectRuleText(rule.lead, rule.sections!), `${id} r${n}`);
+    const head = src.lead === undefined ? ["h", "text", "sections"] : ["h", "text", "lead", "sections"];
+    assert.deepEqual(Object.keys(rule).slice(0, head.length), head, `${id} r${n}`);
+    const wrongs = rule.sections!.flatMap((s) => s.blocks.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])));
+    assert.deepEqual(wrongs.map(stripGrammarMarks).sort(), [...baseline.rules[`${id}:r${n}`].wrong].sort(), `${id} r${n}: corrections are the origin's wrong forms`);
+    const text = stripGrammarMarks(rule.text);
+    assert.doesNotMatch(text, /[?!？！]\s*。/, `${id} r${n}`);
+    for (const s of rule.sections!) {
+      if (s.title) assert.doesNotMatch(stripGrammarMarks(s.title), /[：:]/, `${id} r${n}: ${s.title}`);
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(stripGrammarMarks(b.label), /[：:]/, `${id} r${n}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(stripGrammarMarks(b.text), /[：:]$/, `${id} r${n}: a note never opens onto what follows it`);
+        if (b.kind === "contrast") assert.ok(b.items.every((x) => x.tag !== undefined) || b.items.every((x) => x.tag === undefined), `${id} r${n}`);
+      }
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(stripGrammarMarks(prev.text), /[：:]$/, `${id} r${n}: the rule before a contrast ends with « 。 »`);
+      });
+    }
+  }
+  // the drill tags still point at the same rules
+  for (const [id] of STAGE3_B2)
+    assert.equal(data.points.find((p) => p.id === id)!.rules.length, Object.keys(baseline.rules).filter((k) => k.startsWith(`${id}:r`)).length, id);
+});
+
+test("stage 3 B2: passif-autres r3 keeps its four *wrong forms as corrections; usages that are all right are contrasts", () => {
+  const data: GrammarData = read("public/atlas/grammar.json");
+  const blocks = (id: string, n: number) => data.points.find((p) => p.id === id)!.rules[n].sections!.flatMap((s) => s.blocks);
+  const corrections = blocks("passif-autres", 3).filter((b) => b.kind === "correction");
+  // « *Je suis dit » and « *Je suis permis » each get their own full right sentence
+  assert.equal(corrections.length, 4);
+  assert.deepEqual(
+    corrections.flatMap((b) => (b.kind === "correction" ? (Array.isArray(b.wrong) ? b.wrong : [b.wrong]) : [])).sort(),
+    ["J'ai été offert un livre", "Je suis dit", "Je suis permis", "Vous êtes demandé de…"],
+  );
+  for (const b of corrections) if (b.kind === "correction") assert.doesNotMatch(b.right, / \/ /, b.right);
+  // both sides right: moods, spellings, word orders, verb + preposition meanings
+  for (const [id, n, k] of [
+    ["subj-indicatif", 3, 5],
+    ["verbes-prep", 4, 7],
+    ["causatif", 3, 2],
+    ["registre-inversion", 0, 2],
+    ["impersonnel", 0, 1],
+    ["discours-indirect", 1, 1],
+    ["accord-pp", 2, 1],
+  ] as const)
+    assert.equal(blocks(id, n).filter((b) => b.kind === "contrast").length, k, `${id} r${n}`);
+});
+
+/* ---------- every structured rule: one set of hygiene checks ---------- */
+
+/** Every structured rule of the atlas with its key. */
+function structuredRules(data: GrammarData) {
+  return data.points.flatMap((p) => p.rules.flatMap((r, n) => (r.sections ? [{ key: `${p.id} r${n}`, rule: r }] : [])));
+}
+
+/** The French fields of a structured rule (set in French by the page): example fr / alt, correction wrong / right, contrast fr. */
+function frenchFields(sections: readonly GrammarRuleSection[]): string[] {
+  return sections.flatMap((s) =>
+    s.blocks.flatMap((b) => {
+      switch (b.kind) {
+        case "examples":
+          return b.items.flatMap((x) => (typeof x === "string" ? [x] : [x.fr, ...(x.alt !== undefined ? [x.alt] : [])]));
+        case "correction":
+          return [...(Array.isArray(b.wrong) ? b.wrong : [b.wrong]), b.right];
+        case "contrast":
+          return b.items.map((x) => x.fr);
+        default:
+          return [];
+      }
+    }),
+  );
+}
+
+test("all 112 structured rules: titles, labels, notes and contrasts follow the same layout rules", () => {
+  const rules = structuredRules(read("public/atlas/grammar.json"));
+  assert.equal(rules.length, 112);
+  for (const { key, rule } of rules) {
+    assert.doesNotMatch(stripGrammarMarks(rule.text), /[?!？！]\s*。/, key);
+    // the bold sub-head of the text layout (splitLeadLabel(step, 24)) holds the whole title
+    for (const s of rule.sections!) {
+      if (s.title) {
+        assert.doesNotMatch(stripGrammarMarks(s.title), /[：:]/, `${key}: ${s.title}`);
+        assert.ok(stripGrammarMarks(s.title).length <= 24, `${key}: title « ${s.title} » longer than 24`);
+      }
+      for (const b of s.blocks) {
+        if ((b.kind === "contrast" || b.kind === "examples") && b.label) assert.doesNotMatch(stripGrammarMarks(b.label), /[：:]/, `${key}: ${b.label}`);
+        if (b.kind === "note") assert.doesNotMatch(stripGrammarMarks(b.text), /[：:]$/, `${key}: a note never opens onto what follows it`);
+        if (b.kind === "contrast") assert.ok(b.items.every((x) => x.tag !== undefined) || b.items.every((x) => x.tag === undefined), key);
+      }
+      s.blocks.forEach((b, i) => {
+        const prev = s.blocks[i - 1];
+        if (b.kind === "contrast" && prev?.kind === "rule") assert.doesNotMatch(stripGrammarMarks(prev.text), /[：:]$/, `${key}: the rule before a contrast ends with « 。 »`);
+      });
+    }
+    // a projected list of examples never glues « 、 » to a French « ! » or « ? »
+    assert.doesNotMatch(stripGrammarMarks(rule.text), /[!?]、/u, key);
+  }
+});
+
+test("all 112 structured rules: French fields hold no Chinese, no full-width brackets, no « 、 »", () => {
+  for (const { key, rule } of structuredRules(read("public/atlas/grammar.json")))
+    for (const fr of frenchFields(rule.sections!)) assert.doesNotMatch(stripGrammarMarks(fr), /[\p{Script=Han}（）、]/u, `${key}: « ${fr} »`);
+});
+
+test("all 112 structured rules: a definite or indefinite article is marked {a:…}, never as a preposition {p:…}", () => {
+  for (const { key, rule } of structuredRules(read("public/atlas/grammar.json")))
+    for (const t of sectionTexts(rule.lead, rule.sections!)) assert.doesNotMatch(t, /\{p:(?:le|la|les|l'|un|une)\}/iu, `${key}: « ${t} »`);
 });

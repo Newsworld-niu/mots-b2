@@ -18,7 +18,83 @@
       "rules": [
         {
           "h": "基本使役结构：faire + 不定式",
-          "text": "{v:faire} + 不定式 = 让某人做某事 / 请人做某事。施事者（真正做动作的人）永远放在不定式后面，不能放在 faire 和不定式之间。① 不定式不带直接宾语时，施事者是 faire 的直接宾语：Le prof fait travailler ses élèves → il les fait travailler。② 不定式本身带了直接宾语时，一句话里不能有两个直接宾语，施事者要改由 {p:à} 或 {p:par} 引出：Il fait lire ce roman {p:à} ses élèves → il le leur fait lire。③ {p:à} + 人有时会产生歧义（faire écrire une lettre à Paul 可以是「让保罗写信」，也可以是「让人写信给保罗」），这时用 {p:par} 明确施事者。④ 不说出施事者时，结构表示「请人 / 找人做」：Je fais réparer ma voiture（我找人修车）。",
+          "lead": "{v:faire} + 不定式 = 让某人做某事 / 请人做某事。施事者（真正做动作的人）永远放在不定式后面，不能放在 faire 和不定式之间。",
+          "sections": [
+            {
+              "title": "不定式不带直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "施事者是 faire 的直接宾语："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Le prof {v:fait} travailler ses élèves → il {c:les} {v:fait} travailler"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不定式带了直接宾语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "一句话里不能有两个直接宾语，施事者要改由 {p:à} 或 {p:par} 引出："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Il {v:fait} lire ce roman {p:à} ses élèves → il {c:le leur} {v:fait} lire"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{p:à} 有歧义时用 {p:par}",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{p:à} + 人有时会产生歧义："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "faire écrire une lettre {p:à} Paul",
+                      "zh": "可以是「让保罗写信」，也可以是「让人写信给保罗」"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "这时用 {p:par} 明确施事者。"
+                }
+              ]
+            },
+            {
+              "title": "不说出施事者",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "结构表示「请人 / 找人做」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {v:fais} réparer ma voiture",
+                      "zh": "我找人修车"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {v:faire} + 不定式 + 施事者（不定式无直宾）",
             "主语 + {v:faire} + 不定式 + 直宾 + {p:à} / {p:par} + 施事者",
@@ -49,7 +125,78 @@
         },
         {
           "h": "代词式使役：se faire + 不定式、se laisser + 不定式",
-          "text": "主语既是整件事的发起者或承受者时，用代词式。{c:se} {v:faire} + 不定式有两个意思：① 请别人为自己做某事（se faire couper les cheveux、se faire opérer）；② 遭遇某件不愉快的事，口语里常用来代替被动语态（se faire voler son sac、se faire renverser par une voiture、se faire licencier）。\n{c:se} {v:laisser} + 不定式表示「任由自己、经不住」：se laisser convaincre、se laisser aller、se laisser tenter。非代词的 {v:laisser} + 不定式表示「让、允许、放任别人」：Laisse-moi parler。这一组和「被动的其他说法」（passif-autres）里的 se faire / se voir 是同一套结构。",
+          "lead": "主语既是整件事的发起者或承受者时，用代词式。{c:se} {v:faire} + 不定式有两个意思：",
+          "sections": [
+            {
+              "title": "请别人为自己做某事",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se faire couper les cheveux",
+                    "se faire opérer"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "遭遇某件不愉快的事",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "口语里常用来代替被动语态："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "se faire voler son sac",
+                    "se faire renverser par une voiture",
+                    "se faire licencier"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{c:se} {v:laisser} + 不定式",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "表示「任由自己、经不住」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "se laisser convaincre",
+                    "se laisser aller",
+                    "se laisser tenter"
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "非代词的 {v:laisser} + 不定式表示「让、允许、放任别人」："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Laisse-moi parler"
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "text": "这一组和「被动的其他说法」（passif-autres）里的 se faire / se voir 是同一套结构"
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + {c:se} {v:faire} + 不定式 (+ 名词) (+ {p:par} + 施事者)",
             "主语 + {c:se} {v:laisser} + 不定式 = 任由自己被……、经不住……",
@@ -80,7 +227,70 @@
         },
         {
           "h": "使役与感官结构的代词位置",
-          "text": "faire、laisser 和感官动词（voir、entendre、regarder、écouter、sentir）后面接不定式时，所有宾语代词——无论是 faire 的宾语还是不定式的宾语——都放在变位的 faire / laisser / 感官动词前面，不放在不定式前：Je {c:le lui} ai fait lire；Ne {c:les} fais pas attendre。两个代词连用时按普通顺序（le / la / les 在 lui / leur 前）。肯定命令式里代词用连字符接在 faire 后面：{v:Fais}-{c:le-lui} lire。不定式本身是代词式动词时，se 在 faire 后面省去：Je les fais asseoir（不说 se asseoir）。",
+          "lead": "faire、laisser 和感官动词（voir、entendre、regarder、écouter、sentir）后面接不定式时",
+          "sections": [
+            {
+              "title": "代词放在变位动词前",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "所有宾语代词——无论是 faire 的宾语还是不定式的宾语——都放在变位的 faire / laisser / 感官动词前面，不放在不定式前："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je {c:le lui} ai fait lire",
+                    "Ne {c:les} fais pas attendre"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个代词连用",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "按普通顺序：le / la / les 在 lui / leur 前。"
+                }
+              ]
+            },
+            {
+              "title": "肯定命令式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "代词用连字符接在 faire 后面："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{v:Fais}-{c:le-lui} lire"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不定式本身是代词式动词",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "se 在 faire 后面省去："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "Je {c:les} fais asseoir",
+                      "note": "不说 se asseoir"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "主语 + ({k:ne}) + 代词 + {v:faire} / {v:laisser} / 感官动词 + 不定式 (+ {k:pas})",
             "复合时态：主语 + 代词 + {v:avoir} + {v:fait} / {v:laissé} / {v:vu} + 不定式",
@@ -111,7 +321,84 @@
         },
         {
           "h": "过去分词的配合：fait 恒不变，laissé 两可，感官动词看施事",
-          "text": "① {v:fait} + 不定式：永远不配合，前面有什么宾语都不变（la maison qu'ils ont {v:fait} construire；elle s'est {v:fait} opérer）。② {v:laissé} + 不定式：1990 年法国正字法修订建议一律不变（Je les ai {v:laissé} partir），传统规则按感官动词的办法配合（Je les ai laissés partir）也被接受，两种写法都算对。③ 感官动词 + 不定式：看前置的直接宾语是不是亲自做不定式动作的人。是施事者 → 配合：Les chanteuses que j'ai entendu{a:es} chanter（她们在唱）；是不定式的受事 → 不配合：Les chansons que j'ai {v:entendu} chanter（歌是被唱的）。判断方法：能换成「qui + 不定式的变位形式」就配合（j'ai entendu les chanteuses qui chantaient）。",
+          "sections": [
+            {
+              "title": "{v:fait} + 不定式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "永远不配合，前面有什么宾语都不变："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "la maison qu'ils ont {v:fait} construire",
+                    "elle s'est {v:fait} opérer"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{v:laissé} + 不定式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "两种写法都算对。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Je les ai {v:laissé} partir",
+                      "tag": "1990 年正字法修订",
+                      "note": "建议一律不变"
+                    },
+                    {
+                      "fr": "Je les ai laissé{a:s} partir",
+                      "tag": "传统规则",
+                      "note": "按感官动词的办法配合，也被接受"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "感官动词 + 不定式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "看前置的直接宾语是不是亲自做不定式动作的人。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "Les chanteuses que j'ai entendu{a:es} chanter",
+                      "tag": "是施事者 → 配合",
+                      "note": "她们在唱"
+                    },
+                    {
+                      "fr": "Les chansons que j'ai {v:entendu} chanter",
+                      "tag": "是不定式的受事 → 不配合",
+                      "note": "歌是被唱的"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "判断方法：能换成「qui + 不定式的变位形式」就配合："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "j'ai entendu les chanteuses qui chantaient"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{v:fait} + 不定式 → 永远不变",
             "{v:laissé} + 不定式 → 推荐不变（传统按施事者配合亦可）",
@@ -377,7 +664,56 @@
         },
         {
           "h": "跨时间轴的混合假设",
-          "text": "条件和结果不在同一个时间时，两边各按自己的时间选时态。① 过去的条件 → 现在的结果：{k:si} + 愈过去时，主句用条件式现在时，常带 aujourd'hui、maintenant、encore：Si j'avais accepté ce poste, je vivrais à Montréal aujourd'hui。② 一贯的性格或状态（现在仍然如此）→ 过去某一次的结果：{k:si} + 未完成过去时，主句用条件式过去时：Si elle était plus prudente, elle n'aurait pas eu cet accident（她一向不谨慎，所以那次出了事）。\n判断窍门：分别问「条件是什么时候的事」「结果是什么时候的事」。",
+          "lead": "条件和结果不在同一个时间时，两边各按自己的时间选时态。",
+          "sections": [
+            {
+              "title": "过去的条件 → 现在的结果",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:si} + 愈过去时，主句用条件式现在时，常带 aujourd'hui、maintenant、encore："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:Si} j'{v:avais accepté} ce poste, je {v:vivrais} à Montréal aujourd'hui"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "一贯的性格或状态 → 过去某一次的结果",
+              "subtitle": "性格或状态现在仍然如此",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "{k:si} + 未完成过去时，主句用条件式过去时："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    {
+                      "fr": "{k:Si} elle {v:était} plus prudente, elle n'{v:aurait} pas {v:eu} cet accident",
+                      "zh": "她一向不谨慎，所以那次出了事"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "note",
+                  "tone": "tip",
+                  "label": "判断窍门",
+                  "text": "分别问「条件是什么时候的事」「结果是什么时候的事」。"
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:si} + 愈过去时（过去的条件）→ 条件式现在时（现在的结果）",
             "{k:si} + 未完成过去时（一贯的状态）→ 条件式过去时（过去那一次的结果）"
@@ -402,7 +738,83 @@
         },
         {
           "h": "条件与假设连词的语式分工",
-          "text": "si 之外的条件连词按后接语式分成两大阵营。虚拟式阵营（条件被当作要求或设想）：à condition que（只要、条件是）、pourvu que（只要）、à moins que（除非，可加不表示否定的赘词 ne）、en admettant que、à supposer que（假定）、pour peu que（只要稍微）。条件式阵营（条件被当作可能发生的情况）：{k:au cas où}（万一）、{k:dans l'hypothèse où}（假如）、{k:quand bien même}（即使，书面；口语用 même si + 直陈式）。主语相同时，à condition que → {k:à condition de}、à moins que → {k:à moins de} + 不定式。",
+          "lead": "si 之外的条件连词按后接语式分成两大阵营。",
+          "sections": [
+            {
+              "title": "虚拟式阵营",
+              "subtitle": "条件被当作要求或设想",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{k:à condition que}",
+                      "note": "只要、条件是"
+                    },
+                    {
+                      "fr": "{k:pourvu que}",
+                      "note": "只要"
+                    },
+                    {
+                      "fr": "{k:à moins que}",
+                      "note": "除非；可加不表示否定的赘词 ne"
+                    },
+                    {
+                      "fr": "{k:en admettant que} / {k:à supposer que}",
+                      "note": "假定"
+                    },
+                    {
+                      "fr": "{k:pour peu que}",
+                      "note": "只要稍微"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "条件式阵营",
+              "subtitle": "条件被当作可能发生的情况",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{k:au cas où}",
+                      "note": "万一"
+                    },
+                    {
+                      "fr": "{k:dans l'hypothèse où}",
+                      "note": "假如"
+                    },
+                    {
+                      "fr": "{k:quand bien même}",
+                      "note": "即使；书面；口语用 même si + 直陈式"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "主语相同时",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "从句主语和主句相同时，改用介词 + 不定式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:à condition que} → {k:à condition de}",
+                    "{k:à moins que} → {k:à moins de}"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:à condition que} / {k:pourvu que} / {k:à moins que} / {k:à supposer que} + 虚拟式",
             "{k:au cas où} / {k:dans l'hypothèse où} / {k:quand bien même} + 条件式",
@@ -433,7 +845,100 @@
         },
         {
           "h": "不用从句的精炼假设",
-          "text": "书面语和议论文常用更紧凑的结构代替 si 从句，主句照样用条件式（或将来时、命令式）：① {p:sans} / {p:avec} + 名词：Sans ton aide, je n'aurais pas réussi。② {p:en cas de}（遇到……时）、{p:à défaut de}（没有……的话）+ 名词：En cas d'incendie, utilisez l'escalier。③ 副动词 {k:en} + 现在分词：En partant plus tôt, tu éviterais les bouchons。④ 句首的过去分词或形容词同位语：Mieux organisé, ce projet aurait réussi。⑤ 两个并列的条件式，第一句表示假设：Tu me le demanderais, je refuserais。⑥ à + 不定式：À l'entendre, on croirait qu'il sait tout。",
+          "lead": "书面语和议论文常用更紧凑的结构代替 si 从句，主句照样用条件式（或将来时、命令式）",
+          "sections": [
+            {
+              "title": "{p:sans} / {p:avec} + 名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{p:Sans} ton aide, je n'{v:aurais} pas réussi"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{p:en cas de} / {p:à défaut de}",
+              "subtitle": "+ 名词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{p:en cas de}",
+                      "note": "遇到……时"
+                    },
+                    {
+                      "fr": "{p:à défaut de}",
+                      "note": "没有……的话"
+                    }
+                  ]
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{p:En cas d'}incendie, {v:utilisez} l'escalier"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "副动词 {k:en} + 现在分词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{k:En} partant plus tôt, tu {v:éviterais} les bouchons"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "句首的过去分词或形容词同位语",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Mieux organisé, ce projet {v:aurait} réussi"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "两个并列的条件式",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "第一句表示假设："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Tu me le {v:demanderais}, je {v:refuserais}"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "{p:à} + 不定式",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "{p:À} l'entendre, on {v:croirait} qu'il sait tout"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{p:sans} / {p:avec} / {p:en cas de} / {p:à défaut de} + 名词 → 主句条件式 / 将来时 / 命令式",
             "{k:en} + 现在分词 / 句首过去分词 → 主句条件式",
@@ -696,7 +1201,107 @@
       "rules": [
         {
           "h": "句首情态 / 逻辑副词触发倒装",
-          "text": "书面语里，句首副词分两组：① 常规倒装：Peut-être（也许）、Sans doute（大概）、À peine（刚刚）、Aussi（因此，≠ 也）、Encore（不过，前提是）放在句首、后面不带 que 时，代词主语要和动词倒装。② 可倒可不倒：Ainsi（这样）、Du moins（至少）、Tout au plus（至多）放在句首时，倒装更正式，不倒装（常加逗号）也对：Ainsi a-t-il pu partir / Ainsi, il a pu partir。③ 不想倒装的两种办法：加 que：{k:Peut-être qu'}il viendra（日常语体）；把副词移到动词后：Il viendra peut-être（中性）。",
+          "lead": "书面语里，句首副词分两组",
+          "sections": [
+            {
+              "title": "常规倒装",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{k:Peut-être}",
+                      "note": "也许"
+                    },
+                    {
+                      "fr": "{k:Sans doute}",
+                      "note": "大概"
+                    },
+                    {
+                      "fr": "{k:À peine}",
+                      "note": "刚刚"
+                    },
+                    {
+                      "fr": "{k:Aussi}",
+                      "note": "因此，≠ 也"
+                    },
+                    {
+                      "fr": "{k:Encore}",
+                      "note": "不过，前提是"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "放在句首、后面不带 que 时，代词主语要和动词倒装。"
+                }
+              ]
+            },
+            {
+              "title": "可倒可不倒",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "{k:Ainsi}",
+                      "note": "这样"
+                    },
+                    {
+                      "fr": "{k:Du moins}",
+                      "note": "至少"
+                    },
+                    {
+                      "fr": "{k:Tout au plus}",
+                      "note": "至多"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "放在句首时，倒装更正式，不倒装（常加逗号）也对。"
+                },
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{k:Ainsi} {v:a-t-il} pu partir",
+                      "tag": "倒装",
+                      "note": "更正式"
+                    },
+                    {
+                      "fr": "{k:Ainsi}, il {v:a} pu partir",
+                      "tag": "不倒装",
+                      "note": "常加逗号，也对"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "不想倒装的两种办法",
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "contrast",
+                  "items": [
+                    {
+                      "fr": "{k:Peut-être qu'}il viendra",
+                      "tag": "加 que",
+                      "note": "日常语体"
+                    },
+                    {
+                      "fr": "Il viendra {k:peut-être}",
+                      "tag": "把副词移到动词后",
+                      "note": "中性"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "{k:Peut-être} / {k:Sans doute} / {k:À peine} / {k:Aussi} + 动词-代词主语 …（常规倒装）",
             "{k:Ainsi} / {k:Du moins} + 动词-代词主语 … 或 {k:Ainsi}, 主语 + 动词（可选）",
@@ -844,7 +1449,119 @@
         },
         {
           "h": "DELF B2 正式写作的语体升级",
-          "text": "法语分三个语体：familier（熟人口语）、courant（标准）、soutenu（正式书面）。DELF B2 的议论文、正式信函要求 courant 到 soutenu。升级的几条路：① 指代：{c:ça} → {c:cela}，c'est pas → ce n'est pas，y a → il y a；② 泛指主语：on → nous、被动语态，或无人称 Il convient de / Il importe de / Il est essentiel de + 不定式；③ 句法：否定不省 ne，疑问用倒装，句首副词倒装，多用名词化（L'augmentation des prix…）；④ 语气：礼貌条件式（Je vous serais reconnaissant de…、Il serait souhaitable que…）；⑤ 连接词：du coup → par conséquent，mais bon → néanmoins，en plus → de surcroît / en outre。",
+          "lead": "法语分三个语体",
+          "sections": [
+            {
+              "numbered": false,
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    {
+                      "fr": "familier",
+                      "note": "熟人口语"
+                    },
+                    {
+                      "fr": "courant",
+                      "note": "标准"
+                    },
+                    {
+                      "fr": "soutenu",
+                      "note": "正式书面"
+                    }
+                  ]
+                },
+                {
+                  "kind": "rule",
+                  "text": "DELF B2 的议论文、正式信函要求 courant 到 soutenu。"
+                }
+              ]
+            },
+            {
+              "group": "升级的几条路",
+              "title": "指代",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    "{c:ça} → {c:cela}",
+                    "c'est pas → ce {k:n'}est pas",
+                    "y a → {c:il} y a"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "升级的几条路",
+              "title": "泛指主语",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "on → nous、被动语态，或无人称结构 + 不定式："
+                },
+                {
+                  "kind": "examples",
+                  "items": [
+                    "Il convient de",
+                    "Il importe de",
+                    "Il est essentiel de"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "升级的几条路",
+              "title": "句法",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "否定不省 ne，疑问用倒装，句首副词倒装，多用名词化："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "L'augmentation des prix…"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "升级的几条路",
+              "title": "语气",
+              "blocks": [
+                {
+                  "kind": "rule",
+                  "text": "礼貌条件式："
+                },
+                {
+                  "kind": "examples",
+                  "layout": "lines",
+                  "items": [
+                    "Je vous {v:serais} reconnaissant de…",
+                    "Il {v:serait} souhaitable que…"
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "升级的几条路",
+              "title": "连接词",
+              "blocks": [
+                {
+                  "kind": "examples",
+                  "layout": "chips",
+                  "items": [
+                    "du coup → par conséquent",
+                    "mais bon → néanmoins",
+                    "en plus → de surcroît / en outre"
+                  ]
+                }
+              ]
+            }
+          ],
           "formula": [
             "familier → courant → soutenu",
             "{c:ça} → {c:cela}；{c:on} → {c:nous} / 被动 / {k:Il convient de} + 不定式",
