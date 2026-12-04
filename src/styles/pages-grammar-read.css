@@ -1934,6 +1934,11 @@
   color: var(--sage-ink);
   background: color-mix(in oklab, var(--sage) 12%, transparent);
 }
+/* a right form that is one marked word (« *… → {v:Puis-je} »): the mark's own pill only, never a green ground under it */
+.gram-fr-inline.gram-right-inline.is-marked-only {
+  padding: 0;
+  background: none;
+}
 @media print {
   .gram-fr-inline,
   .gram-fr-inline.gram-right-inline {

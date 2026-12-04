@@ -59,7 +59,7 @@ export const KEEP_MAX = 24;
  * Level, exam and grammar codes, Roman numerals, one-capital placeholders (« A + B », « X »): not French words. A
  * French one-letter word with an accent (« À ») is never one.
  */
-const CODE = /^(?:[ABC][12]|DELF|DALF|TCF|TEF|TCFQ|TEFAQ|CECR|CECRL|TV5|RFI|IPA|COD|COI|BAGS|CV|vs|[IVX]{1,5}|[A-Z])$/;
+const CODE = /^(?:[ABC][12]|DELF|DALF|TCF|TEF|TCFQ|TEFAQ|CECR|CECRL|TV5|RFI|IPA|COD|COI|BAGS|CV|PC|IMP|PQP|vs|[IVX]{1,5}|[A-Z])$/;
 /** The words that end with an elision apostrophe: « l' », « jusqu' » (never a closing quote ‘…’). */
 const ELIDED = /^(?:[lLdDcCjJnNmMtTsS]|[qQ]u|[jJ]usqu|[lL]orsqu|[pP]uisqu|[qQ]uoiqu)$/;
 /** A mark whose body is French (Latin letters with light punctuation): a word atom. « {k:①} » is never one. */
@@ -178,8 +178,8 @@ function startsWord(s: string, i: number): boolean {
 
 /** What may join two words of one phrase: one space (no-break ones too), with « , » « ? » « ! » « … » « . » « / ». */
 const JOIN = /^(?:[ \u00a0\u202f]?(?:[?!…/]|\.{1,3}|,)?[ \u00a0\u202f]|\/)/u;
-/** What may close a phrase: « ? » « ! » (after a space or not) or « … ». */
-const TAIL = /^(?:[ \u00a0\u202f]?[?!]|…)/u;
+/** What may close a phrase: « ? » « ! » (after a space or not), « … », or « … ? » « …! » (never a full-width ？ ！). */
+const TAIL = /^(?:…(?:[ \u00a0\u202f]?[?!])?|[ \u00a0\u202f]?[?!])/u;
 
 /** A French word or phrase starting at i: its end, or i. */
 function phraseEnd(s: string, i: number): number {

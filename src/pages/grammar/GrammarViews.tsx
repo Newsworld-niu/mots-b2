@@ -1386,7 +1386,11 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                       </span>
                       <span lang="fr">{e.right}</span>
                     </span>
-                    {e.why && <small>{e.why}</small>}
+                    {e.why && (
+                      <small>
+                        <MixedGrammarText text={e.why} />
+                      </small>
+                    )}
                   </li>
                 ))}
               </ul>

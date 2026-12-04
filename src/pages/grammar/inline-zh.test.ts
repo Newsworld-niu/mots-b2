@@ -261,6 +261,21 @@ test("French words and phrases: marks, elisions, endings and stems, joined phras
   assert.deepEqual(frs("问句 Qu'est-ce que c'est ? 永远用单数；Les vacances, c'est génial !话题"), ["Qu'est-ce que c'est ?", "Les vacances, c'est génial !"]);
   assert.deepEqual(frs("叙述：Il y a un homme devant la porte. C'est le facteur。"), ["Il y a un homme devant la porte. C'est le facteur"]);
   assert.deepEqual(frs("il / elle / on 前"), ["il / elle / on"]);
+  // a question or exclamation cut short « … ? » « … ! » stays one token with its mark (the atlas' own sentences)
+  assert.deepEqual(frs("pouvoir 的条件式（Pourriez-vous… ?）是常用"), ["pouvoir", "Pourriez-vous… ?"]);
+  assert.deepEqual(frs("只用 Puis-je… ?（不说"), ["Puis-je… ?"]);
+  assert.deepEqual(frs("提议（Et {k:si} on {v:allait}… ?）、过去"), ["Et {k:si} on {v:allait}… ?"]);
+  assert.deepEqual(pick("倒装。*Peux-je → {v:Puis-je}… ?（pouvoir", "wrong"), ["*Peux-je"]);
+  assert.deepEqual(frs("倒装。*Peux-je → {v:Puis-je}… ?（pouvoir"), ["{v:Puis-je}… ?", "pouvoir"]);
+  assert.deepEqual(frs("说 Il arrive… !好"), ["Il arrive… !"]);
+  // a full-width « ？ » « ！ » is Chinese punctuation: never taken into the French
+  assert.deepEqual(frs("说 Il arrive…？好"), ["Il arrive…"]);
+  assert.deepEqual(frs("说 Il arrive！好"), ["Il arrive"]);
+});
+
+test("codes: PC, IMP and PQP (tense names) are never French words", () => {
+  assert.deepEqual(codes("PC 和 IMP、PQP"), ["PC", "IMP", "PQP"]);
+  assert.deepEqual(frs("PC 和 IMP、PQP"), []);
 });
 
 test("never French: codes, digits, Chinese brackets, a lone star, a mark with a Chinese body", () => {
