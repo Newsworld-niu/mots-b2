@@ -92,12 +92,13 @@ function balanced(s: string): boolean {
 }
 
 /**
- * A French example: no Chinese, a Latin letter, no wrong-form star, balanced brackets, and not a formula of
- * placeholders or codes only (« A + B », « S + V », « COD »).
+ * A French example: no Chinese, a Latin letter, no wrong-form star, no Chinese dash « —— » (it joins two runs of
+ * text, never one example: « avoir affaire à——Je pense à elle »; a single « — » opens a French line of dialogue),
+ * balanced brackets, and not a formula of placeholders or codes only (« A + B », « S + V », « COD »).
  */
 export function frenchOnly(s: string): boolean {
   // a Chinese colon is a label (« avoir：ai, as … »), a bracket inside is a pronunciation set apart by the page
-  if (!s.trim() || HAN.test(s) || !LATIN.test(s) || /[*：\[\]]/u.test(s) || !balanced(s)) return false;
+  if (!s.trim() || HAN.test(s) || !LATIN.test(s) || /[*：\[\]]/u.test(s) || s.includes("——") || !balanced(s)) return false;
   const words = stripGrammarMarks(s)
     .split(/[\s+→=/()（）,.!?…'’-]+/u)
     .filter((w) => LATIN.test(w));
@@ -136,7 +137,8 @@ interface Item {
 }
 type Piece =
   | { kind: "rule"; at: Range }
-  | { kind: "examples"; items: Item[]; lines?: boolean }
+  /** `apart`: a list of its own after « —— », never joined to the list before it. */
+  | { kind: "examples"; items: Item[]; lines?: boolean; apart?: boolean }
   /** « A（说明）/ B（说明） »: two right forms, each with the text's own note. */
   | { kind: "contrast"; items: { fr: Range; note: Range }[] }
   | { kind: "note"; tone: "warn" | "tip"; label: Range; text: Range };
@@ -277,6 +279,24 @@ function cutAt(raw: string, [s, e]: Range, ends: Set<string>): Range[] {
   return out.map((r) => trim(r, raw)).filter((r) => !empty(r));
 }
 
+/**
+ * A list cut at its one top-level « —— »: a whole French list before it and French examples after it (with a
+ * Chinese tail or not), or null (the clause is then read as before: the dash never sits inside an example).
+ */
+function dashedLists(raw: string, [s, e]: Range): { before: Item[]; after: { items: Item[]; tail: Range | null } } | null {
+  const text = raw.slice(s, e);
+  const top = topLevel(text);
+  const dashes: number[] = [];
+  for (let i = 0; i + 1 < text.length; i++) if (top[i] && top[i + 1] && text.startsWith("——", i)) dashes.push(i);
+  if (dashes.length !== 1) return null;
+  const left = trim([s, s + dashes[0]], raw);
+  const right = trim([s + dashes[0] + 2, e], raw);
+  if (empty(left) || empty(right)) return null;
+  const before = examplesAt(raw, left, true);
+  const after = before ? examplesAt(raw, right, false) : null;
+  return before && after ? { before: before.items, after } : null;
+}
+
 /** One clause (ends with « ； », « 。 » … or not at all): rule text, French examples after its colon or in its bracket. */
 function clausePieces(raw: string, at: Range): Piece[] {
   const [s, e] = at;
@@ -302,6 +322,15 @@ function clausePieces(raw: string, at: Range): Piece[] {
     const lead = trim([s, body[0] + colon + 1], raw);
     const pairAfter = empty(list) ? null : contrastAt(raw, list);
     if (pairAfter) return [{ kind: "rule", at: lead }, { kind: "contrast", items: pairAfter }];
+    // « verbes：a、b、c——Exemple 1（说明）、Exemple 2 »: the verbs and the examples after « —— » are two lists
+    const dashed = empty(list) ? null : dashedLists(raw, list);
+    if (dashed) {
+      const out: Piece[] = [];
+      if (HAN.test(raw.slice(lead[0], lead[1])) || LATIN.test(raw.slice(lead[0], lead[1]))) out.push({ kind: "rule", at: lead });
+      out.push({ kind: "examples", items: dashed.before }, { kind: "examples", items: dashed.after.items, apart: true });
+      if (dashed.after.tail) out.push({ kind: "rule", at: [dashed.after.tail[0], e] });
+      return out;
+    }
     const found = empty(list) ? null : examplesAt(raw, list, false);
     if (found) {
       const out: Piece[] = [];
@@ -354,7 +383,7 @@ function bodyPieces(raw: string, at: Range): Piece[] {
   for (const p of out) {
     const last = merged[merged.length - 1];
     if (p.kind === "rule" && last?.kind === "rule") last.at = [last.at[0], p.at[1]];
-    else if (p.kind === "examples" && last?.kind === "examples") last.items = [...last.items, ...p.items];
+    else if (p.kind === "examples" && last?.kind === "examples" && !p.apart) last.items = [...last.items, ...p.items];
     else merged.push(p.kind === "rule" ? { kind: "rule", at: [...p.at] } : p.kind === "examples" ? { ...p, items: [...p.items] } : p);
   }
   // a contrast « A ↔ B » without a note of its own stays a pair of French on one line each (never a made-up note)

@@ -144,18 +144,46 @@ test("a bare « ↔ » stays a pair of French lines, never a contrast with a mad
 });
 
 test("French-only leaves: no Chinese, a real French word, never a formula of placeholders or a code", () => {
-  for (const s of ["A + B", "S + V", "COD", "A1 / B2", "[lezotɛl]", "*du Iran", "avoir：ai, as"]) assert.equal(frenchOnly(s), false, s);
-  for (const s of ["à + le → {p:au}", "J'aime les chats", "-tion / -sion（une nation、une décision）", "Qu'est-ce que c'est ?"]) assert.equal(frenchOnly(s), true, s);
+  for (const s of ["A + B", "S + V", "COD", "A1 / B2", "[lezotɛl]", "*du Iran", "avoir：ai, as", "avoir affaire à——Je pense à elle", "——Je pense à elle"])
+    assert.equal(frenchOnly(s), false, s);
+  for (const s of ["à + le → {p:au}", "J'aime les chats", "-tion / -sion（une nation、une décision）", "Qu'est-ce que c'est ?", "— Qui veut du café ? — Moi !"])
+    assert.equal(frenchOnly(s), true, s);
   for (const { id, r } of derived)
     for (const b of blocksOf(r.sections)) {
       if (b.kind === "examples")
         for (const x of b.items) {
           const o = typeof x === "string" ? { fr: x } : x;
           assert.ok(frenchOnly(o.fr), `${id}: ${o.fr}`);
-          if (o.alt) assert.ok(frenchOnly(o.alt), `${id}: ${o.alt}`);
+          assert.ok(!o.fr.includes("——"), `${id}: « —— » inside an example: ${o.fr}`);
+          if (o.alt) assert.ok(frenchOnly(o.alt) && !o.alt.includes("——"), `${id}: ${o.alt}`);
         }
-      if (b.kind === "contrast") for (const x of b.items) assert.ok(frenchOnly(x.fr), `${id}: ${x.fr}`);
+      if (b.kind === "contrast") for (const x of b.items) assert.ok(frenchOnly(x.fr) && !x.fr.includes("——"), `${id}: ${x.fr}`);
     }
+});
+
+test("toniques#r3: the verbs before « —— » and the examples after it are two lists, each note on its own example", () => {
+  const r = rule("toniques#r3");
+  const lists = blocksOf(r.sections).flatMap((b) => (b.kind === "examples" ? [b.items.map((x) => (typeof x === "string" ? { fr: x } : x))] : []));
+  const verbs = lists.find((l) => l.some((x) => x.fr === "avoir affaire à"));
+  const examples = lists.find((l) => l.some((x) => x.fr === "Je pense à elle"));
+  assert.ok(verbs && examples, "both lists are there");
+  assert.notEqual(verbs, examples, "« avoir affaire à » and « Je pense à elle » sit in two lists");
+  assert.deepEqual(
+    verbs.map((x) => x.fr),
+    ["penser à", "songer à", "tenir à", "faire attention à", "s'intéresser à", "s'habituer à", "se fier à", "avoir affaire à"],
+  );
+  assert.ok(verbs.every((x) => Object.keys(x).length === 1), "no verb carries a note");
+  assert.deepEqual(examples, [{ fr: "Je pense à elle", note: "不说 *Je lui pense" }, { fr: "Il tient à eux" }, { fr: "Fais attention à lui" }]);
+  // the same lists straight from the compiler, with the source proof
+  const got = structureRuleTextWithSpans(r.text);
+  assert.ok(got);
+  assert.equal(verifySourceSpanReversibility(r.text, got.lead, got.sections, got.spans), null);
+  assert.ok(sameJson({ lead: got.lead, sections: got.sections }, { lead: r.lead, sections: r.sections }));
+  // the other rules with « —— » keep it out of their French leaves
+  for (const id of ["place-prep#r1", "art-gender#r1", "imperatif#r2", "art-gender#r0", "contraction#r1"]) {
+    const x = rule(id);
+    for (const b of blocksOf(x.sections)) if (b.kind === "examples") for (const it of b.items) assert.ok(!(typeof it === "string" ? it : it.fr).includes("——"), id);
+  }
 });
 
 /** A short shape of a structure: lead?, then per section [numbered, group, title, block kinds]. */

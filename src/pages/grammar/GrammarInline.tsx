@@ -81,8 +81,11 @@ function keptRun(s: string, start: number, end: number) {
 
 /** Text between a wrong form and its right form: an arrow only (« → », « -> »), with spaces. */
 const ARROW_ONLY = /^[ \u00a0]*(?:→|->)[ \u00a0]*$/u;
-/** What may follow a right form for a ✓: the end, a line break, punctuation; never a Chinese word (« → pouvoir 的… »). */
-const RIGHT_END = /^(?:$|[ \u00a0]*(?:\n|[。；，、（）()!?！？：:]|$))/u;
+/**
+ * What may follow a right form for a ✓: its own [IPA] or not, then the end, a line break, punctuation; never a
+ * Chinese word (« → pouvoir 的… »).
+ */
+const RIGHT_END = /^(?:[ \u00a0]+\[[^\]\n]*\])?(?:$|[ \u00a0]*(?:\n|[。；，、（）()!?！？：:]|$))/u;
 
 /**
  * Which French tokens are the right form of a wrong form before them: « *wrong → right » with only an arrow between
@@ -108,21 +111,22 @@ function rightForms(text: string, tokens: InlineToken[]): Set<number> {
  * codes (A1, COD) without lang, [IPA] small and soft, *wrong forms struck through after a ✗ (described as « 误写 »
  * by attributes only: no hidden text that a copy or a word lookup would pick up), a right form after « → » with a
  * ✓, short hyphenated forms never cut at a hyphen. A text without Chinese is plain RichGrammarText, unless it holds
- * a wrong form (struck through, nothing else touched).
+ * a wrong form: then the wrong form is struck through after a ✗ and its right form after « → » (if any) gets its ✓,
+ * as in a Chinese text; every other word and [IPA] is left as it is.
  */
 export function MixedGrammarText({ text, className }: { text: string; className?: string }) {
   const zh = hasChinese(text);
   if (!zh && !text.includes("*")) return <RichGrammarText text={text} className={className} />;
   const tokens = inlineTokens(text);
   if (zh ? tokens.every((t) => t.kind === "text") : !tokens.some((t) => t.kind === "wrong")) return <RichGrammarText text={text} className={className} />;
-  const rights = zh ? rightForms(text, tokens) : new Set<number>();
+  const rights = rightForms(text, tokens);
   let at = 0;
   const nodes = tokens.map((t, i) => {
     const start = at;
     at += t.raw.length;
     const segs = () => renderSegs(marksInRange(text, start, at));
-    // French text: only wrong forms are touched
-    if (!zh && t.kind !== "wrong") return <Fragment key={i}>{segs()}</Fragment>;
+    // French text: only wrong forms and their right forms after « → » are touched (no other word, no [IPA])
+    if (!zh && t.kind !== "wrong" && !rights.has(i)) return <Fragment key={i}>{segs()}</Fragment>;
     switch (t.kind) {
       case "text":
         return <Fragment key={i}>{segs()}</Fragment>;

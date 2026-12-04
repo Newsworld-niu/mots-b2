@@ -418,6 +418,42 @@ test("MixedGrammarText: ✓ only for a right form after « → » that ends ther
   }
 });
 
+test("MixedGrammarText: a French text without Chinese pairs its wrong and right forms as a Chinese text does", () => {
+  for (const [t, marked] of [
+    ["*Peux-je → Puis-je", false],
+    ["*Peux-je -> Puis-je", false],
+    ["*Peux-je → {v:Puis-je}", true],
+    ["*Peux-je → Puis-je [pɥiʒ]", false],
+  ] as const) {
+    const { container } = render(<MixedGrammarText text={t} />);
+    assert.equal(container.querySelector("s.gram-wrong-inline")?.textContent, "Peux-je", t);
+    assert.equal(container.querySelector(".gram-inline-mark.is-wrong")?.getAttribute("aria-hidden"), "true", t);
+    const ok = container.querySelectorAll(".gram-inline-mark.is-right");
+    assert.equal(ok.length, 1, `${t}: one ✓`);
+    assert.equal(ok[0].getAttribute("aria-hidden"), "true", t);
+    const right = container.querySelectorAll(".gram-right-inline");
+    assert.equal(right.length, 1, t);
+    assert.equal(right[0].textContent, "Puis-je", t);
+    assert.equal(right[0].getAttribute("lang"), "fr", t);
+    assert.equal(right[0].classList.contains("gram-fr-inline"), true, t);
+    // a lone mark stays a pill: no green ground under it
+    assert.equal(right[0].classList.contains("is-marked-only"), marked, t);
+    if (marked) assert.ok(right[0].querySelector(".gm-pill"), t);
+    // short hyphenated right form kept whole
+    assert.ok(right[0].querySelector(".gram-fr-keep"), `${t}: Puis-je kept on one line`);
+    // nothing else is set apart: no other French run, no IPA wrapper, the [IPA] left as it is
+    assert.equal(container.querySelectorAll(".gram-fr-inline").length, 1, t);
+    assert.equal(container.querySelector(".gram-ipa, .gram-code-inline"), null, t);
+    assert.equal(container.textContent, t.replace("*", "").replace("{v:Puis-je}", "Puis-je"), t);
+    cleanup();
+  }
+  // a French text with a wrong form but no arrow: no ✓, the other words untouched
+  const lone = render(<MixedGrammarText text="*Peux-je ; Puis-je [pɥiʒ]" />);
+  assert.equal(lone.container.querySelector(".gram-inline-mark.is-right, .gram-right-inline, .gram-fr-inline, .gram-ipa"), null);
+  assert.equal(lone.container.querySelector("s.gram-wrong-inline")?.textContent, "Peux-je");
+  assert.equal(lone.container.textContent, "Peux-je ; Puis-je [pɥiʒ]");
+});
+
 test("the whole atlas: the Chinese slots render with layer 0 and never show a raw mark", () => {
   const texts = data.points.flatMap((p) => [
     p.intro,
