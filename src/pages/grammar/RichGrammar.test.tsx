@@ -1,13 +1,15 @@
 import { resetTestDom } from "../../test-dom";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { register } from "node:module";
 import { afterEach, beforeEach, test } from "node:test";
-import { cleanup, render } from "@testing-library/react";
+import { act, cleanup, render } from "@testing-library/react";
 import type { Drill, GrammarData, GrammarPoint, GrammarRuleSection } from "../../lib/grammar";
 import { flush, resetProgress, store } from "../../store/store";
 import { RuleGlance } from "./GrammarDrills";
 import { PointView } from "./GrammarViews";
 import { ExceptionItem, MixedGrammarText, PitfallList, RuleBody, ruleBodyParts, splitLeadLabel } from "./RichGrammar";
+import { examplesLayout } from "./RuleSections";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 
@@ -214,7 +216,7 @@ test("interrogation: r1 renders its 4 sections, with the Puis-je table and no ra
   const contrast = steps[0].querySelector(".gram-blk-contrast")!;
   assert.ok(contrast);
   assert.equal(contrast.querySelector("s"), null);
-  assert.deepEqual([...contrast.querySelectorAll("li [lang='fr']")].map((x) => x.textContent), ["va-t-il ?", "va-t'en !"]);
+  assert.deepEqual([...contrast.querySelectorAll("li .gram-blk-fr[lang='fr']")].map((x) => x.textContent), ["va-t-il ?", "va-t'en !"]);
   // *Peux-je → Puis-je: ✗ struck through in terra, ✓ right form, both said for screen readers
   const fix = steps[1].querySelector(".gram-blk-fix")!;
   assert.equal(fix.querySelector(".gram-fix-wrong s[lang='fr']")?.textContent, "Peux-je");
@@ -325,7 +327,7 @@ test("RuleBody: a step with a sub-head puts it on the top row; a step without on
   assert.equal(without.querySelector(":scope > .gram-rule-point")?.textContent, "只是一句没有小标题的话。");
 });
 
-test("MixedGrammarText: [IPA] soft, *wrong struck through and read as 误写, hyphenated forms kept whole, French keeps the body font", () => {
+test("MixedGrammarText: [IPA] soft, *wrong struck through after ✗ and read as 误写, French set apart with lang=fr, hyphenated forms kept whole", () => {
   const { container } = render(
     <p>
       <MixedGrammarText text="parle 读 [l]，不说 *Je lui pense）；{v:convainc-t-il} 与 parl{v:ais}、常标 * 或 ʼ。" />
@@ -340,17 +342,78 @@ test("MixedGrammarText: [IPA] soft, *wrong struck through and read as 误写, hy
   assert.equal(s.getAttribute("aria-description"), "误写");
   assert.doesNotMatch(container.textContent ?? "", /误写/);
   assert.match(container.textContent ?? "", /不说 Je lui pense）/);
+  // the ✗ is a hidden icon beside the form (the form itself says 误写): no text, no second announcement
+  const wrap = s.closest(".gram-wrong-wrap")!;
+  const x = wrap.querySelector(".gram-inline-mark.is-wrong")!;
+  assert.equal(x.getAttribute("aria-hidden"), "true");
+  assert.equal(x.textContent, "");
+  assert.ok(x.querySelector("svg"));
   const keep = container.querySelector(".gram-fr-keep")!;
   assert.equal(keep.textContent, "convainc-t-il");
   assert.ok(keep.querySelector(".gm-v"));
-  // the word ending stays glued to its stem (an affix, no pill), and nothing French switches to lang="fr" inline
+  assert.ok(keep.closest(".gram-fr-inline[lang='fr']"));
+  // the word ending stays glued to its stem (an affix, no pill), inside one French run
   const affix = [...container.querySelectorAll(".gm-affix")].map((x) => x.textContent);
   assert.deepEqual(affix, ["ais"]);
-  assert.equal(container.querySelectorAll("[lang='fr']").length, 1);
+  assert.deepEqual(
+    [...container.querySelectorAll(".gram-fr-inline")].map((x) => [x.textContent, x.getAttribute("lang")]),
+    [
+      ["parle", "fr"],
+      ["convainc-t-il", "fr"],
+      ["parlais", "fr"],
+    ],
+  );
+  // lang="fr" only on the outer run: never on the affix or pill inside it
+  for (const m of container.querySelectorAll(".gm-affix, .gm-pill")) assert.equal(m.getAttribute("lang"), null);
   assert.match(container.textContent ?? "", /常标 \* 或 ʼ。$/);
-  // a French text (no Chinese) is never touched
-  const fr = render(<MixedGrammarText text="*Je lui pense [l]" />);
-  assert.equal(fr.container.querySelector("s, .gram-ipa"), null);
+  // a French text (no Chinese) is never cut up; only a wrong form is struck through
+  const fr = render(<MixedGrammarText text="Je lui pense [l]" />);
+  assert.equal(fr.container.querySelector("s, .gram-ipa, .gram-fr-inline"), null);
+  const frWrong = render(<MixedGrammarText text="*Je lui pense [l]" />);
+  assert.equal(frWrong.container.querySelector("s.gram-wrong-inline")?.textContent, "Je lui pense [l]".replace(" [l]", ""));
+  assert.equal(frWrong.container.querySelector(".gram-ipa, .gram-fr-inline"), null);
+  assert.equal(frWrong.container.textContent, "Je lui pense [l]");
+});
+
+test("MixedGrammarText: a lone mark is no second pill, codes get no lang, a hair of margin beside Chinese", () => {
+  const { container } = render(
+    <p>
+      <MixedGrammarText text="介词{p:à}后面：A1 和 COD vs COI 用 J'aime les chats表示" />
+    </p>,
+  );
+  const runs = [...container.querySelectorAll(".gram-fr-inline")];
+  assert.deepEqual(
+    runs.map((x) => [x.textContent, x.classList.contains("is-marked-only"), x.classList.contains("is-gap-l"), x.classList.contains("is-gap-r")]),
+    [
+      ["à", true, true, true],
+      ["J'aime les chats", false, false, true],
+    ],
+  );
+  assert.deepEqual([...container.querySelectorAll(".gram-code-inline")].map((x) => [x.textContent, x.getAttribute("lang")]), [
+    ["A1", null],
+    ["COD vs COI", null],
+  ]);
+  // no added space: the copy is the text without marks
+  assert.equal(container.textContent, "介词à后面：A1 和 COD vs COI 用 J'aime les chats表示");
+});
+
+test("MixedGrammarText: ✓ only for a right form after « → » that ends there, never before a Chinese word", () => {
+  const right = render(<MixedGrammarText text="不说 *Peux-je → Puis-je。" />);
+  assert.equal(right.container.querySelector(".gram-right-inline")?.textContent, "Puis-je");
+  assert.equal(right.container.querySelector(".gram-inline-mark.is-right")?.getAttribute("aria-hidden"), "true");
+  cleanup();
+  // interrogation pf5: « pouvoir » after the arrow is the subject of a Chinese sentence, not the right form
+  const pf5 = data.points.find((p) => p.id === "interrogation")!.pitfalls!.find((x) => /\*Peux-je → pouvoir/.test(x.why));
+  assert.ok(pf5, "interrogation pf5 still reads « *Peux-je → pouvoir … »");
+  const trap = render(<MixedGrammarText text={pf5!.why} />);
+  assert.ok(trap.container.querySelector("s.gram-wrong-inline"));
+  assert.equal(trap.container.querySelector(".gram-right-inline, .gram-inline-mark.is-right"), null);
+  cleanup();
+  for (const t of ["*Peux-je → pouvoir 的第一人称", "*A → 的", "*Peux-je，Puis-je。"]) {
+    const r = render(<MixedGrammarText text={t} />);
+    assert.equal(r.container.querySelector(".gram-inline-mark.is-right"), null, t);
+    cleanup();
+  }
 });
 
 test("the whole atlas: the Chinese slots render with layer 0 and never show a raw mark", () => {
@@ -429,4 +492,82 @@ test("RuleSections: a correction keeps « 、 » glued to the form before it; an
   assert.equal(untitled.querySelector(":scope > .gram-rule-step")?.textContent, "2");
   assert.equal(untitled.querySelector(":scope > .gram-rule-headrow"), null);
   assert.ok(untitled.querySelector(":scope > .gram-rule-blocks"));
+});
+
+// WordPopup imports its stylesheet: load .css as an empty module here (the build handles it for real)
+register("data:text/javascript," + encodeURIComponent('export async function load(url, ctx, next) { if (url.endsWith(".css")) return { format: "module", source: "", shortCircuit: true }; return next(url, ctx); }'));
+
+test("WordPopup: a tap on the stem or on the marked ending of parl{v:ais} inside a Chinese sentence looks up « parlais »", async () => {
+  const { WordPopup } = await import("../../ui/WordPopup");
+  const { AtlasContext } = await import("../../atlas/context");
+  const { evictingAtlas } = await import("../../test-atlas");
+  const { container } = render(
+    <AtlasContext.Provider value={evictingAtlas([]).atlas}>
+      <WordPopup>
+        <p>
+          <MixedGrammarText text="未完成过去时：je parl{v:ais}，词尾 -ais 来自词干。" />
+        </p>
+      </WordPopup>
+    </AtlasContext.Provider>,
+  );
+  const run = container.querySelector(".gram-fr-inline[lang='fr']")!;
+  assert.equal(run.textContent, "je parlais");
+  // the affix carries no lang of its own: closest("[lang]") from either text node is the outer French run
+  const affix = run.querySelector(".gm-affix")!;
+  assert.equal(affix.getAttribute("lang"), null);
+  const stemNode = [...run.childNodes].flatMap((n) => (n.nodeType === Node.TEXT_NODE ? [n] : [...n.childNodes])).find((n) => n.textContent?.endsWith("parl"))!;
+  const endingNode = affix.firstChild!;
+  const doc = document as Document & { caretRangeFromPoint?: (x: number, y: number) => Range | null };
+  // happy-dom keeps Range and NodeFilter on its window: lend them to the globals WordPopup reads
+  const win = window as unknown as { Range: typeof Range; NodeFilter: typeof NodeFilter };
+  const g = globalThis as unknown as { Range?: typeof Range; NodeFilter?: typeof NodeFilter };
+  const lent = { Range: g.Range, NodeFilter: g.NodeFilter };
+  g.Range = win.Range;
+  g.NodeFilter = win.NodeFilter;
+  const before = doc.caretRangeFromPoint;
+  const rects = win.Range.prototype.getClientRects;
+  win.Range.prototype.getClientRects = function () {
+    return [{ left: 0, right: 200, top: 0, bottom: 40, width: 200, height: 40, x: 0, y: 0 }] as unknown as DOMRectList;
+  };
+  try {
+    for (const [node, offset] of [
+      [stemNode, stemNode.textContent!.length - 2],
+      [endingNode, 1],
+    ] as const) {
+      doc.caretRangeFromPoint = () => {
+        const r = document.createRange();
+        r.setStart(node, offset);
+        r.collapse(true);
+        return r;
+      };
+      await act(async () => {
+        (node.parentElement as HTMLElement).dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 10, clientY: 10 }));
+        await new Promise((r) => setTimeout(r, 0));
+      });
+      const word = document.querySelector(".word-popup .word-popup-word");
+      assert.ok(word, "popup opened");
+      assert.equal(word!.textContent, "parlais");
+      await act(async () => {
+        (document.querySelector(".word-popup-close") as HTMLButtonElement).click();
+        await new Promise((r) => setTimeout(r, 0));
+      });
+    }
+  } finally {
+    doc.caretRangeFromPoint = before;
+    win.Range.prototype.getClientRects = rects;
+    g.Range = lent.Range;
+    g.NodeFilter = lent.NodeFilter;
+  }
+});
+
+test("RuleSections: an example with a note goes one per line; a group title names its list", () => {
+  assert.equal(examplesLayout({ kind: "examples", items: [{ fr: "le", note: "阳性" }] }), "lines");
+  assert.equal(examplesLayout({ kind: "examples", items: ["le", "la"] }), "chips");
+  const sec = (group: string, text: string): GrammarRuleSection => ({ group, blocks: [{ kind: "rule", text }] });
+  const { container } = render(<RuleBody text="投影" sections={[sec("未完成过去时", "一"), sec("未完成过去时", "二"), sec("复合过去时", "三"), sec("复合过去时", "四")]} />);
+  const lists = [...container.querySelectorAll("ol.gram-rule-points")];
+  assert.equal(lists.length, 2);
+  const names = lists.map((ol) => document.getElementById(ol.getAttribute("aria-labelledby") ?? "")?.textContent);
+  assert.deepEqual(names, ["未完成过去时", "复合过去时"]);
+  assert.notEqual(lists[0].getAttribute("aria-labelledby"), lists[1].getAttribute("aria-labelledby"));
 });

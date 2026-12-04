@@ -717,13 +717,13 @@ export function GrammarForm(props: GrammarFormProps) {
           )}
           {lesson.motto.trim() && (
             <p className="gram-motto">
-              <RichGrammarText text={lesson.motto} />
+              <MixedGrammarText text={lesson.motto} />
             </p>
           )}
           {lesson.rules.filter(ruleHasContent).map((r, i) => (
             <div key={r.uid} className="gf-preview-rule">
               <b>
-                {i + 1}. <RichGrammarText text={r.h} />
+                {i + 1}. <MixedGrammarText text={r.h} />
               </b>
               {r.text.trim() && <RuleBody text={r.text} compact />}
               {lines(r.formula).map((f) => (

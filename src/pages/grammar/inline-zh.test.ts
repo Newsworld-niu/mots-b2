@@ -3,10 +3,12 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { GrammarData, GrammarPoint } from "../../lib/grammar";
 import { validateGrammarMarks } from "../../lib/grammar-marks";
-import { hasChinese, inlineTokens, marksInRange, type InlineToken } from "./inline-zh";
+import { hasChinese, inlineTokens, isMarkedOnly, keepParts, marksInRange, type InlineToken } from "./inline-zh";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 const pick = (s: string, kind: InlineToken["kind"]) => inlineTokens(s).filter((t) => t.kind === kind).map((t) => t.raw);
+/** The French tokens kept on one line (short hyphenated words). */
+const kept = (s: string) => inlineTokens(s).filter((t) => t.kind === "fr" && t.keep).map((t) => t.raw);
 
 test("inlineTokens: joined back, the tokens give the text unchanged", () => {
   for (const s of ["", "纯中文", "parle 读 [l]，不说 *Peux-je）。", "{v:parle-t-elle}、parl{v:ais}", "常标 * 或 ʼ。"]) assert.equal(inlineTokens(s).map((t) => t.raw).join(""), s);
@@ -53,14 +55,14 @@ test("[IPA]: never across a line break, never punctuation only", () => {
 });
 
 test("short hyphenated French is kept on one line, word endings stay inside their word", () => {
-  assert.deepEqual(pick("convainc-t-il、parle-t-elle、{v:Vas}-{c:y}、quatre-vingt{a:s} 和 parl{v:ais}", "keep"), [
+  assert.deepEqual(kept("convainc-t-il、parle-t-elle、{v:Vas}-{c:y}、quatre-vingt{a:s} 和 parl{v:ais}"), [
     "convainc-t-il",
     "parle-t-elle",
     "{v:Vas}-{c:y}",
     "quatre-vingt{a:s}",
   ]);
   // a suffix « -er », a mark with a space, a long compound: not kept
-  assert.deepEqual(pick("-er 动词、{k:est-ce que}、anticonstitutionnellement-là", "keep"), []);
+  assert.deepEqual(kept("-er 动词、{k:est-ce que}、anticonstitutionnellement-là"), []);
   // the affix of a word ending is read in the whole text
   assert.deepEqual(marksInRange("x quatre-vingt{a:s} y", 2, 19), [{ text: "quatre-vingt" }, { text: "s", mark: "a", affix: true }]);
 });
@@ -70,12 +72,13 @@ test("hasChinese: only Chinese text gets layer 0", () => {
   assert.equal(hasChinese("不说 *Je lui pense"), true);
 });
 
-/** The six Chinese slots of a point that are not structured: unstructured rules, intro, decide, traps, exceptions, why. */
+/**
+ * The Chinese slots of a point: every rule text (structured or not: the text of a derived structure is the source, and
+ * a hand-written structure projects to it), intro, decide, traps, exceptions, why.
+ */
 function slots(p: GrammarPoint): [string, string][] {
   const out: [string, string][] = [["intro", p.intro]];
-  p.rules.forEach((r, i) => {
-    if (!r.sections) out.push([`r${i}`, r.text]);
-  });
+  p.rules.forEach((r, i) => out.push([`r${i}`, r.text]));
   (p.decide ?? []).forEach((x, i) => out.push([`decide${i}`, x]));
   p.traps.forEach((x, i) => out.push([`t${i}`, x]));
   (p.exceptions ?? []).forEach((x, i) => out.push([`exc${i}`, x]));
@@ -129,6 +132,10 @@ const LOCKED_WRONG = [
   "passif r1 *entouré des arbres",
   "passif exc3 *Je suis dit / répondu / téléphoné / permis",
   "passif exc3 *Vous êtes demandé de…",
+  "interrogation r1 *Peux-je",
+  "interrogation r1 *cours-je",
+  "interrogation r1 *mens-je",
+  "interrogation r1 *prends-je",
   "interrogation r2 *Que ton père fait-il ?",
   "interrogation r4 *Quelle une belle journée !",
   "interrogation t1 *Qu'est-ce que se passe ?",
@@ -192,6 +199,10 @@ const LOCKED_IPA = [
   "comparatif t7 [plys]",
   "imperatif pf1 [mɑ̃ʒzɑ̃]",
   "conditionnel pf1 [ɛ]",
+  "interrogation r1 [l]",
+  "interrogation r1 [t]",
+  "interrogation r1 [pʁɑ̃.tɛl]",
+  "interrogation r1 [ɛ]",
   "interrogation r3 [kɛ.la.mi]",
   "interrogation r3 [z]",
   "interrogation r3 [kɛl.za.mi]",
@@ -234,4 +245,89 @@ test("art-gender r0: the lone « * » of « 常标 * 或 ʼ » is never a wrong 
   const r0 = data.points.find((p) => p.id === "art-gender")!.rules[0].text;
   assert.ok(r0.includes("常标 * 或 ʼ"));
   assert.deepEqual(pick(r0, "wrong"), []);
+});
+
+const frs = (s: string) => inlineTokens(s).filter((t) => t.kind === "fr" && !t.code).map((t) => t.raw);
+const codes = (s: string) => inlineTokens(s).filter((t) => t.kind === "fr" && t.code).map((t) => t.raw);
+
+test("French words and phrases: marks, elisions, endings and stems, joined phrases", () => {
+  assert.deepEqual(frs("介词 {p:à}（去、在、给）后面跟定冠词时：à + le → {p:au}，aux enfants"), ["{p:à}", "à", "le", "{p:au}", "aux enfants"]);
+  assert.deepEqual(frs("J'aime les chats = 我喜欢猫，parl{v:ais}、{c:se} {v:faire} + 不定式"), ["J'aime les chats", "parl{v:ais}", "{c:se} {v:faire}"]);
+  // a word ending « -er », an infix « -t- », a stem « ser- »
+  assert.deepEqual(frs("-er 动词、补音 -t-、词干 ser-、aur-"), ["-er", "-t-", "ser-", "aur-"]);
+  // elided articles keep their apostrophe, a closing quote never
+  assert.deepEqual(frs("l' 和 d’、jusqu'à、aujourd'hui、‘être en vacances’表示"), ["l'", "d’", "jusqu'à", "aujourd'hui", "être en vacances"]);
+  // a question and a French sentence with its comma and full stop stay one phrase
+  assert.deepEqual(frs("问句 Qu'est-ce que c'est ? 永远用单数；Les vacances, c'est génial !话题"), ["Qu'est-ce que c'est ?", "Les vacances, c'est génial !"]);
+  assert.deepEqual(frs("叙述：Il y a un homme devant la porte. C'est le facteur。"), ["Il y a un homme devant la porte. C'est le facteur"]);
+  assert.deepEqual(frs("il / elle / on 前"), ["il / elle / on"]);
+});
+
+test("never French: codes, digits, Chinese brackets, a lone star, a mark with a Chinese body", () => {
+  assert.deepEqual(codes("A1 和 B2、COD vs COI、DELF、A + B、Ⅲ、IV"), ["A1", "B2", "COD vs COI", "DELF", "A", "B", "IV"]);
+  assert.deepEqual(frs("A1 和 B2、COD vs COI、A + B"), []);
+  assert.deepEqual(frs("见 [规则 2]、1990 年、常标 * 或 ʼ、{k:①}"), []);
+  // a capital with an accent is a French word, never a placeholder
+  assert.deepEqual(frs("À 开头"), ["À"]);
+});
+
+test("gaps: a hair of margin only where a French run touches a Chinese character", () => {
+  const t = inlineTokens("说parle，或 parle 与*Peux-je不同");
+  const runs = t.filter((x) => x.kind === "fr" || x.kind === "wrong") as { raw: string; gapLeft?: boolean; gapRight?: boolean }[];
+  assert.deepEqual(
+    runs.map((x) => [x.raw, !!x.gapLeft, !!x.gapRight]),
+    [
+      ["parle", true, false],
+      ["parle", false, false],
+      ["*Peux-je", true, true],
+    ],
+  );
+});
+
+test("keepParts: short hyphenated words of a French run, joined back unchanged", () => {
+  const parts = keepParts("Votre frère {v:parle-t-il} espagnol, {k:est-ce que} quatre-vingt{a:s} ?");
+  assert.equal(parts.map((p) => p.raw).join(""), "Votre frère {v:parle-t-il} espagnol, {k:est-ce que} quatre-vingt{a:s} ?");
+  assert.deepEqual(
+    parts.filter((p) => p.keep).map((p) => p.raw),
+    ["{v:parle-t-il}", "quatre-vingt{a:s}"],
+  );
+  assert.equal(isMarkedOnly("{p:à}"), true);
+  assert.equal(isMarkedOnly("{k:est-ce que}"), true);
+  assert.equal(isMarkedOnly("parl{v:ais}"), false);
+});
+
+/** Every string of a JSON value. */
+function strings(v: unknown, out: string[] = []): string[] {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) for (const x of v) strings(x, out);
+  else if (v && typeof v === "object") for (const x of Object.values(v)) strings(x, out);
+  return out;
+}
+
+test("the whole grammar.json: every Chinese string is cut losslessly, never through a mark", () => {
+  const all = strings(data).filter(hasChinese);
+  assert.ok(all.length > 20000, `${all.length} Chinese strings`);
+  for (const s of all) {
+    const tokens = inlineTokens(s);
+    assert.equal(tokens.map((t) => t.raw).join(""), s);
+    for (const t of tokens) {
+      assert.ok(t.raw.length > 0);
+      if (validateGrammarMarks(s) === null) assert.equal(validateGrammarMarks(t.raw), null, `${t.raw} in ${s.slice(0, 60)}`);
+      // a French run never holds a Chinese character
+      if (t.kind === "fr") assert.ok(!hasChinese(t.raw), t.raw);
+    }
+  }
+});
+
+test("the structured leaves of the atlas: every [IPA] and *wrong form of their rule text is found there too", () => {
+  for (const p of data.points)
+    p.rules.forEach((r, i) => {
+      if (!r.sections) return;
+      const leaves: string[] = strings({ lead: r.lead, sections: r.sections });
+      const fromLeaves = leaves.flatMap((s) => inlineTokens(s).filter((t) => t.kind === "wrong" || t.kind === "ipa").map((t) => t.raw.replace(/^\[|\]$/g, "")));
+      const fromText = inlineTokens(r.text).filter((t) => t.kind === "wrong" || t.kind === "ipa").map((t) => t.raw.replace(/^\[|\]$/g, ""));
+      // a correction block keeps its wrong form without the star (the page adds ✗)
+      const leafSet = new Set([...fromLeaves, ...leaves.map((x) => `*${x}`), ...leaves]);
+      for (const x of fromText) assert.ok(leafSet.has(x), `${p.id} r${i}: ${x}`);
+    });
 });

@@ -2,18 +2,21 @@
  * blocks below at the full width of the card. French blocks (examples, corrections, contrasts) are set in the
  * serif with lang="fr"; Chinese text keeps the body font with the layer-0 forms of MixedGrammarText. */
 import { Check, X } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, useId } from "react";
 import type { GrammarRuleBlock, GrammarRuleSection, GrammarSpecimen } from "../../lib/grammar";
 import { stripGrammarMarks } from "../../lib/grammar-marks";
 import { MixedGrammarText, RichGrammarText } from "./GrammarInline";
 
 const specimen = (x: string | GrammarSpecimen): GrammarSpecimen => (typeof x === "string" ? { fr: x } : x);
 
-/** Chips for short forms; one per line as soon as one is a long sentence or has an equivalent or a translation. */
+/**
+ * Chips for short forms; one per line as soon as one is a long sentence or has an equivalent, a translation or a
+ * note (a Chinese line under its French never squeezed into a chip).
+ */
 export function examplesLayout(b: Extract<GrammarRuleBlock, { kind: "examples" }>): "chips" | "lines" {
   if (b.layout) return b.layout;
   const items = b.items.map(specimen);
-  return items.some((x) => x.alt || x.zh || stripGrammarMarks(x.fr).length > 24) ? "lines" : "chips";
+  return items.some((x) => x.alt || x.zh || x.note || stripGrammarMarks(x.fr).length > 24) ? "lines" : "chips";
 }
 
 function Specimen({ x }: { x: GrammarSpecimen }) {
@@ -241,6 +244,8 @@ export function RuleSections({
   compact?: boolean;
   foldReadingNotes?: boolean;
 }) {
+  // one id per rule (hooks at the top level only): a group title names its list
+  const baseId = useId();
   return (
     <div className={`gram-rule-body is-structured${compact ? " is-compact" : ""}`}>
       {lead && (
@@ -251,12 +256,17 @@ export function RuleSections({
       {runs(sections).map((run, r) => (
         <Fragment key={r}>
           {run.title && (
-            <p className="gram-rule-lead-p gram-rule-group">
+            <p className="gram-rule-lead-p gram-rule-group" id={`${baseId}-grp-${r}`}>
               <MixedGrammarText text={run.title} />
             </p>
           )}
           {run.numbered ? (
-            <ol className="gram-rule-points" role="list" start={run.start > 1 ? run.start : undefined}>
+            <ol
+              className="gram-rule-points"
+              role="list"
+              start={run.start > 1 ? run.start : undefined}
+              aria-labelledby={run.title ? `${baseId}-grp-${r}` : undefined}
+            >
               {run.sections.map((s, i) =>
                 s.title ? (
                   <li key={i} className="gram-rule-sec has-head">

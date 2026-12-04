@@ -148,11 +148,11 @@ export function GrammarTableView({ table, id }: { table: GrammarTable; id?: stri
     <figure className="gram-table" id={id}>
       <figcaption>
         <b>
-          <RichGrammarText text={table.title} />
+          <MixedGrammarText text={table.title} />
         </b>
         {table.caption && (
           <small>
-            <RichGrammarText text={table.caption} />
+            <MixedGrammarText text={table.caption} />
           </small>
         )}
       </figcaption>
@@ -162,7 +162,7 @@ export function GrammarTableView({ table, id }: { table: GrammarTable; id?: stri
             <tr>
               {table.headers.map((h, i) => (
                 <th key={i} scope="col">
-                  <RichGrammarText text={h} />
+                  <MixedGrammarText text={h} />
                 </th>
               ))}
             </tr>
@@ -173,11 +173,11 @@ export function GrammarTableView({ table, id }: { table: GrammarTable; id?: stri
                 {row.map((cell, c) =>
                   c === 0 ? (
                     <th key={c} scope="row">
-                      <RichGrammarText text={cell} />
+                      <MixedGrammarText text={cell} />
                     </th>
                   ) : (
                     <td key={c}>
-                      <RichGrammarText text={cell} />
+                      <MixedGrammarText text={cell} />
                     </td>
                   ),
                 )}
@@ -188,7 +188,7 @@ export function GrammarTableView({ table, id }: { table: GrammarTable; id?: stri
       </div>
       {table.note && (
         <p className="gram-table-note">
-          <RichGrammarText text={table.note} />
+          <MixedGrammarText text={table.note} />
         </p>
       )}
     </figure>
