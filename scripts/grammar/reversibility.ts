@@ -10,16 +10,20 @@
  *   4. the circled numbers of the gaps, in order, are the numbers the page shows on the numbered sections;
  *   5. leaves and gaps joined in source order give the text back, character for character.
  *
- * Proof B — rendered-DOM bijection (component tests): the visible text of the rendered structure, without the step
- * badges, has the same content characters in the same order as the text (contentChars).
+ * Proof B — rendered-DOM bijection (component tests): the visible text of the rendered structure (step badges left
+ * out) shows every leaf in order, verbatim with the spaces inside it (so « les amis » never reads « lesamis »), and
+ * between two leaves only what the page adds as layout (spaces, « = » « → » « 、 » « ： » « [ ] »); and the marks
+ * the page draws (.gm-pill / .gm-affix, kind gm-v/p/c/a/k) are the marks of the leaves, in order, kind and body.
+ * See verifyRenderedBijection.
  */
 import type { GrammarRuleBlock, GrammarRuleSection } from "../../src/lib/grammar.ts";
-import { stripGrammarMarks } from "../../src/lib/grammar-marks.ts";
+import { parseGrammarMarks, stripGrammarMarks, type GrammarMarkKind } from "../../src/lib/grammar-marks.ts";
+import { inlineTokens } from "../../src/pages/grammar/inline-zh.ts";
 import type { LeafSpan } from "./structure-rules.ts";
 
 const CIRCLED = "①②③④⑤⑥⑦⑧";
 /** What a gap may hold: spaces, circled numbers, the punctuation the page shows as structure. */
-const GAP_CHARS = new Set([..."①②③④⑤⑥⑦⑧：:。；;，,、（）()=→—"]);
+const GAP_CHARS = new Set([..."①②③④⑤⑥⑦⑧：:。；;，,、（）()=—"]);
 const isSpace = (ch: string) => /\s/u.test(ch);
 
 export interface Leaf {
@@ -168,4 +172,63 @@ export function sameJson(a: unknown, b: unknown): boolean {
   const ka = Object.keys(ao).filter((k) => ao[k] !== undefined);
   const kb = Object.keys(bo).filter((k) => bo[k] !== undefined);
   return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(bo, k) && sameJson(ao[k], bo[k]));
+}
+
+/** A mark as the page draws it: its kind and its body. */
+export interface ShownMark {
+  kind: GrammarMarkKind;
+  text: string;
+}
+/** What a page shows: its visible text and its marks in order. */
+export interface Shown {
+  text: string;
+  marks: ShownMark[];
+}
+
+/** Runs of spaces as one space (the page lays text out, it never keeps a run of spaces). */
+const collapse = (s: string) => s.replace(/\s+/gu, " ");
+
+/**
+ * What the page shows of one leaf: its marks drawn (their bodies in the text), the star of a wrong form dropped
+ * (the page strikes the form through after a ✗), spaces collapsed.
+ */
+export function shownLeaf(value: string): Shown {
+  const starless = inlineTokens(value)
+    .map((t) => (t.kind === "wrong" ? t.raw.slice(1) : t.raw))
+    .join("");
+  const marks = parseGrammarMarks(starless).flatMap((x) => (x.mark ? [{ kind: x.mark, text: x.text }] : []));
+  return { text: collapse(stripGrammarMarks(starless)).trim(), marks };
+}
+
+/** What the page may add between two leaves: spaces, « = » of an equivalent, « → » « 、 » of a correction, the
+ * « ： » after a note label, the « [ ] » around a pronunciation. */
+const RENDER_GAP = /^[\s=→、：[\]]*$/u;
+
+/**
+ * Why a rendered structure does not show its leaves (proof B), or null. `rendered` is the visible text of the DOM
+ * (step badges left out) and its marks in document order.
+ */
+export function verifyRenderedBijection(lead: string | undefined, sections: readonly GrammarRuleSection[], rendered: Shown): string | null {
+  const text = collapse(rendered.text);
+  const leaves = displayLeaves(lead, sections);
+  let at = 0;
+  const marks: ShownMark[] = [];
+  for (const [k, leaf] of leaves.entries()) {
+    const shown = shownLeaf(leaf.value);
+    marks.push(...shown.marks);
+    if (!shown.text) continue;
+    const found = text.indexOf(shown.text, at);
+    if (found < 0) return `leaf ${k} (${leaf.what}) « ${shown.text.slice(0, 40)} » is not shown as written after « ${text.slice(Math.max(0, at - 20), at)} »`;
+    const gap = text.slice(at, found);
+    if (!RENDER_GAP.test(gap)) return `the page shows « ${gap.slice(0, 40)} » before leaf ${k} (${leaf.what}), which no leaf holds`;
+    at = found + shown.text.length;
+  }
+  const tail = text.slice(at);
+  if (!RENDER_GAP.test(tail)) return `the page shows « ${tail.slice(0, 40)} » after the last leaf, which no leaf holds`;
+  if (rendered.marks.length !== marks.length) return `${rendered.marks.length} marks drawn, ${marks.length} in the leaves`;
+  for (const [k, m] of marks.entries()) {
+    const r = rendered.marks[k];
+    if (r.kind !== m.kind || r.text !== m.text) return `mark ${k}: drawn as ${r.kind} « ${r.text} », written as ${m.kind} « ${m.text} »`;
+  }
+  return null;
 }

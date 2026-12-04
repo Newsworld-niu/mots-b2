@@ -36,8 +36,9 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
   const base = git("show", `${BASE}:public/atlas/grammar.json`);
   const baseMeta = git("show", `${BASE}:public/atlas/grammar-meta.json`);
   if (base === null || baseMeta === null) return t.skip(`base commit ${BASE} not in this clone`);
-  // the grammar sources changed since: the atlas is a new one, and this baseline no longer applies
-  if (git("diff", "--quiet", BASE, "--", "data/grammar") === null) return t.skip("data/grammar changed since the base commit");
+  // the grammar data changed since (its JSON sources, never the docs beside them): the atlas is a new one, and this
+  // baseline no longer applies
+  if (git("diff", "--quiet", BASE, "--", ":(glob)data/grammar/**/*.json") === null) return t.skip("data/grammar JSON changed since the base commit");
   const was: GrammarData = JSON.parse(base);
   const now: GrammarData = JSON.parse(JSON.stringify(data));
   const handWritten = new Set(was.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections ? [`${p.id}#r${i}`] : []))));
@@ -216,6 +217,85 @@ test("golden shapes of the derived rules the screenshots show", () => {
   // a pair of meanings, each with its own note in the text
   const ap2 = rule("adj-place#r2");
   assert.deepEqual(blocksOf(ap2.sections)[1], { kind: "contrast", items: [{ fr: "un grand homme", note: "伟人" }, { fr: "un homme grand", note: "高个子" }] });
+});
+
+test("a full-width « ！ » or « ？ » ending a clause stays in its leaf: derived, proved, checked", () => {
+  const cases: [string, unknown[]][] = [
+    [
+      "① 感叹：例句：Il arrive！② 疑问：例句：Tu viens？",
+      [
+        { title: "感叹", blocks: [{ kind: "rule", text: "例句：" }, { kind: "examples", items: ["Il arrive！"] }] },
+        { title: "疑问", blocks: [{ kind: "rule", text: "例句：" }, { kind: "examples", items: ["Tu viens？"] }] },
+      ],
+    ],
+    [
+      // a bracket or a contrast pair followed by « ！ »: the tone mark is the sentence's, the whole clause stays rule text
+      "① 喜好：常见表达（J'aime les chats）！② 形容词位置：un grand homme（伟人）/ un homme grand（高个子）！",
+      [
+        { title: "喜好", blocks: [{ kind: "rule", text: "常见表达（J'aime les chats）！" }] },
+        { title: "形容词位置", blocks: [{ kind: "rule", text: "un grand homme（伟人）/ un homme grand（高个子）！" }] },
+      ],
+    ],
+  ];
+  for (const [raw, sections] of cases) {
+    const s = structureRuleTextWithSpans(raw);
+    assert.ok(s, raw);
+    assert.deepEqual(s.sections, sections, raw);
+    assert.equal(checkSections(s.lead, s.sections), null, raw);
+    assert.equal(verifySourceSpanReversibility(raw, s.lead, s.sections, s.spans), null, raw);
+    // the marks are in the leaves, never in a gap
+    for (const mark of ["！", "？"]) assert.equal(displayLeaves(s.lead, s.sections).map((x) => x.value).join("").split(mark).length, raw.split(mark).length, raw);
+  }
+  // « 。 » and « ； » are still laid out as structure (between leaves)
+  const raw = "① 位置：un grand homme（伟人）/ un homme grand（高个子）。② 例句：Il arrive、Tu viens？";
+  const s = structureRuleTextWithSpans(raw)!;
+  assert.deepEqual(s.sections[0].blocks, [{ kind: "contrast", items: [{ fr: "un grand homme", note: "伟人" }, { fr: "un homme grand", note: "高个子" }] }]);
+  assert.deepEqual(s.sections[1].blocks, [{ kind: "examples", items: ["Il arrive", "Tu viens？"] }]);
+  assert.equal(verifySourceSpanReversibility(raw, s.lead, s.sections, s.spans), null);
+});
+
+test("a long one-line explanation without steps or blocks: one plain paragraph per sentence, in order", () => {
+  const sentences = (id: string) => {
+    const r = rule(id);
+    assert.ok(r.sections, `${id} derived`);
+    assert.equal(r.lead, undefined, id);
+    assert.ok(r.sections.every((s) => s.numbered === false && s.blocks.length === 1 && s.blocks[0].kind === "rule"), id);
+    const texts = r.sections.map((s) => (s.blocks[0] as { text: string }).text);
+    // the paragraphs are the text's sentences, in order, each with its end mark, spaces only between them
+    let at = 0;
+    for (const t of texts) {
+      const k = r.text.indexOf(t, at);
+      assert.ok(k >= 0 && !r.text.slice(at, k).trim(), `${id}: « ${t} »`);
+      assert.match(t, /[。！？]$/u, id);
+      at = k + t.length;
+    }
+    assert.equal(r.text.slice(at).trim(), "", id);
+    return texts;
+  };
+  assert.deepEqual(sentences("infinitif#r4"), [
+    "感知动词（voir、entendre、regarder、écouter、sentir）+ 不定式。",
+    "运动动词（aller、venir、sortir、monter、descendre、passer）直接 + 不定式表示目的。",
+    "faire / laisser + 不定式。",
+    "croire、penser、estimer 主语相同时可以直接 + 不定式（书面）。",
+    "不定式还可以当主语，或在说明书、告示里代替命令式。",
+  ]);
+  assert.equal(sentences("passif#r0").length, 4);
+  assert.equal(sentences("negation-nuances#r2").length, 3);
+  assert.equal(sentences("pc-imparfait#r3").length, 2);
+  assert.equal(sentences("discours-indirect#r0").length, 3);
+  assert.match(sentences("cond-incertain#r2")[2], /^一个来源标记就够了/);
+  // a half-width « ? » inside French (« Crois-tu que… ? ») never ends a sentence
+  assert.ok(sentences("subj-indicatif#r2")[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
+  // one sentence, a short rule, or a rule with blocks already: unchanged
+  assert.equal(rule("cause-consequence#r1").sections, undefined);
+  assert.equal(rule("verbes-prep#r2").sections, undefined);
+  assert.deepEqual(shape(rule("cest-ilest#r0")).sections, [["plain", "", "", "rule examples rule examples rule"]]);
+  assert.equal(structureRuleText("第一句。第二句。"), null);
+  // every derived rule of that kind is long and has two sentences or more
+  for (const { id, r } of derived) {
+    const plain = r.sections!.every((s) => s.numbered === false && s.blocks.every((b) => b.kind === "rule"));
+    if (plain && r.lead === undefined) assert.ok([...r.text].length > 150 && r.sections!.length >= 2 && !r.text.includes("\n"), id);
+  }
 });
 
 test("two contracts: a hand-written structure projects to its text, a derived one is cut out of it; tampering fails", () => {

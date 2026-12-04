@@ -11,7 +11,7 @@ import { PointView } from "./GrammarViews";
 import { ExceptionItem, MixedGrammarText, PitfallList, RuleBody, ruleBodyParts, splitLeadLabel } from "./RichGrammar";
 import { examplesLayout } from "./RuleSections";
 import { inlineTokens } from "./inline-zh";
-import { contentChars } from "../../../scripts/grammar/reversibility";
+import { contentChars, verifyRenderedBijection, type Shown } from "../../../scripts/grammar/reversibility";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 
@@ -578,7 +578,19 @@ test("RuleSections: an example with a note goes one per line; a group title name
 /** The rules whose structure is derived from their text (all structured rules but the hand-written one). */
 const derivedRules = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections && !(p.id === "interrogation" && i === 1) ? [{ id: `${p.id}#r${i}`, r }] : [])));
 
-test("proof B: every derived rule renders the content of its text, in order, nothing added or dropped", () => {
+/** What a rendered structure shows: its visible text without the step badges, and the marks it draws, in order. */
+function shown(root: Element): Shown {
+  const clone = root.cloneNode(true) as Element;
+  for (const n of clone.querySelectorAll(".gram-rule-step")) n.remove();
+  const marks = [...clone.querySelectorAll(".gm-pill, .gm-affix")].map((el) => {
+    const kind = /(?:^|\s)gm-([vpcak])(?:\s|$)/.exec(el.className)?.[1];
+    assert.ok(kind, `a mark without its kind: ${el.className}`);
+    return { kind: kind as Shown["marks"][number]["kind"], text: el.textContent ?? "" };
+  });
+  return { text: clone.textContent ?? "", marks };
+}
+
+test("proof B: every derived rule shows each leaf verbatim and in order, and draws each of its marks, nothing added or dropped", () => {
   assert.ok(derivedRules.length >= 200, `${derivedRules.length} derived rules`);
   for (const { id, r } of derivedRules) {
     const { container } = render(<RuleBody text={r.text} lead={r.lead} sections={r.sections} />);
@@ -586,6 +598,8 @@ test("proof B: every derived rule renders the content of its text, in order, not
     // the ✗ / ✓ icons and the step badges never add text a reader copies
     for (const m of container.querySelectorAll(".gram-inline-mark, .gram-pf-mark")) assert.equal(m.textContent, "", id);
     const numbers = [...container.querySelectorAll(".gram-rule-step")].map((x) => x.textContent);
+    // leaf by leaf with the spaces inside each, layout only between them; every mark with its kind and body
+    assert.equal(verifyRenderedBijection(r.lead, r.sections!, shown(container)), null, id);
     for (const n of container.querySelectorAll(".gram-rule-step")) n.remove();
     assert.equal(contentChars(container.textContent ?? ""), contentChars(r.text), id);
     // the step numbers shown are the circled numbers of the text
@@ -603,6 +617,52 @@ test("proof B: every derived rule renders the content of its text, in order, not
     assertNoBlockInParagraph(container);
     cleanup();
   }
+});
+
+test("proof B fails on a lost space, a mark shown as plain text, or a mark of the wrong kind", () => {
+  const sections: GrammarRuleSection[] = [
+    {
+      numbered: false,
+      blocks: [
+        { kind: "rule", text: "复数：les {a:amis} {v:sont} là，不说 *les ami。" },
+        { kind: "examples", items: ["les {a:amis}", { fr: "il {v:est}", ipa: "ilɛ", zh: "他是" }] },
+      ],
+    },
+  ];
+  const fresh = () => {
+    cleanup();
+    return render(<RuleBody text="投影" sections={sections} />).container;
+  };
+  assert.equal(verifyRenderedBijection(undefined, sections, shown(fresh())), null);
+  // a real rule, too
+  const art = derivedRules.find((x) => x.id === "art-gender#r0")!.r;
+  cleanup();
+  assert.equal(verifyRenderedBijection(art.lead, art.sections!, shown(render(<RuleBody text={art.text} lead={art.lead} sections={art.sections} />).container)), null);
+  // 1. « les amis » read as « lesamis »: the space before the mark dropped
+  let c = fresh();
+  const space = [...c.querySelectorAll(".gram-blk-rule *, .gram-blk-rule")]
+    .flatMap((el) => [...el.childNodes])
+    .find((n) => n.nodeType === 3 && n.textContent!.endsWith("les "))!;
+  assert.ok(space, "the text before « amis »");
+  space.textContent = space.textContent!.replace(/les $/u, "les");
+  assert.match(verifyRenderedBijection(undefined, sections, shown(c)) ?? "", /not shown as written/);
+  // 2. a mark shown as plain text: same words, one mark fewer
+  c = fresh();
+  const pill = c.querySelector(".gram-blk-rule .gm-v")!;
+  pill.replaceWith(document.createTextNode(pill.textContent ?? ""));
+  assert.equal(contentChars(shown(c).text), contentChars(shown(fresh()).text));
+  c = fresh();
+  c.querySelector(".gram-blk-rule .gm-v")!.replaceWith(document.createTextNode("sont"));
+  assert.match(verifyRenderedBijection(undefined, sections, shown(c)) ?? "", /marks drawn/);
+  // 3. a mark of the wrong kind: a verb drawn as a preposition
+  c = fresh();
+  const verb = c.querySelector(".gram-blk-ex .gm-v")!;
+  verb.className = verb.className.replace("gm-v", "gm-p");
+  assert.match(verifyRenderedBijection(undefined, sections, shown(c)) ?? "", /drawn as p « est », written as v « est »/);
+  // and a word added between two leaves
+  c = fresh();
+  c.querySelector(".gram-blk-zh")!.before(document.createTextNode("多"));
+  assert.match(verifyRenderedBijection(undefined, sections, shown(c)) ?? "", /which no leaf holds/);
 });
 
 test("plain-text fallback: a point without sections (an older grammar.json) reads every rule text as before", async () => {

@@ -15,6 +15,9 @@
  * form is a guess in this corpus: « d'Iran、d'Irak、d'Israël，绝不说 *du Iran »); it stays in its sentence, struck
  * through by the page.
  *
+ * A long one-line explanation (over LONG_PLAIN characters) with neither steps nor blocks is cut at its top-level
+ * sentence ends into plain paragraphs, one per sentence, each keeping its « 。 » / « ！ » / « ？ ».
+ *
  * When unsure the compiler gives null and the rule keeps the plain-text layout of RuleBody: a rule with two step
  * groups and no title for one, a rule whose only block would be one paragraph, a rule in STRUCTURE_SKIP.
  */
@@ -51,9 +54,16 @@ const NOTE_LABELS: [RegExp, "warn" | "tip"][] = [
 ];
 const SENTENCE_END = new Set(["。", "！", "？"]);
 const CLAUSE_END = new Set(["；"]);
+/**
+ * The end marks a clause lays out as structure (left between two leaves): « 。 » and « ； » only. A « ！ » or « ？ »
+ * is the sentence's own tone and stays in its leaf.
+ */
+const LAYOUT_END = new Set(["。", "；"]);
+/** A one-line rule without steps or blocks longer than this (characters) is cut into one paragraph per sentence. */
+const LONG_PLAIN = 150;
 const ITEM_SEP = new Set(["、", "，", "；"]);
 /** Level, exam and grammar codes and one-capital placeholders: never a French example on their own. */
-const CODE_WORD = /^(?:[ABC][12]|DELF|DALF|TCF|TEF|COD|COI|BAGS|CV|vs|[IVX]{1,5}|[A-Z]|S|V)$/;
+const CODE_WORD = /^(?:[ABC][12]|DELF|DALF|TCF|TEF|COD|COI|BAGS|CV|PC|IMP|PQP|vs|[IVX]{1,5}|[A-Z]|S|V)$/;
 
 const isSpace = (ch: string | undefined) => !!ch && /\s/u.test(ch);
 /** The range without its leading and trailing spaces. */
@@ -270,7 +280,7 @@ function cutAt(raw: string, [s, e]: Range, ends: Set<string>): Range[] {
 /** One clause (ends with « ； », « 。 » … or not at all): rule text, French examples after its colon or in its bracket. */
 function clausePieces(raw: string, at: Range): Piece[] {
   const [s, e] = at;
-  const endMark = SENTENCE_END.has(raw[e - 1]) || CLAUSE_END.has(raw[e - 1]) ? 1 : 0;
+  const endMark = LAYOUT_END.has(raw[e - 1]) ? 1 : 0;
   const body: Range = trim([s, e - endMark], raw);
   const text = raw.slice(body[0], body[1]);
   const top = topLevel(text);
@@ -479,7 +489,15 @@ export function structureRuleTextWithSpans(raw: string): (DerivedStructure & { s
   }
   if (!sections.length) return null;
   // worth it only with steps, several paragraphs with blocks, or a block other than plain text
-  const gain = sections.some((s) => s.numbered) || sections.some((s) => s.pieces.some((p) => p.kind !== "rule"));
+  let gain = sections.some((s) => s.numbered) || sections.some((s) => s.pieces.some((p) => p.kind !== "rule"));
+  // a long one-line explanation without steps or blocks: one paragraph per sentence (each keeps its end mark)
+  if (!gain && ls.length === 1 && !groupCount && [...raw].length > LONG_PLAIN) {
+    const sentences = cutAt(raw, ls[0], SENTENCE_END);
+    if (sentences.length >= 2) {
+      sections.splice(0, sections.length, ...sentences.map((at): RawSection => ({ numbered: false, pieces: [{ kind: "rule", at }] })));
+      gain = true;
+    }
+  }
   if (!gain) return null;
   if (sections.some((s) => !s.pieces.length)) return null;
   return emit(raw, lead, sections);
