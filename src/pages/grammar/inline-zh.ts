@@ -1,6 +1,7 @@
 /* Layer 0 of grammar typography: the inline forms recognised inside Chinese explanations (rules[].text, intro,
  * decide, traps, exceptions, pitfalls[].why, the text blocks of a structured rule, class notes …). Only in text with
- * Chinese in it; a French text (lang="fr") is never cut up (only a *wrong form is struck through there).
+ * Chinese in it; a French text (lang="fr") is never cut up: only a *wrong form is struck through there after a ✗,
+ * and a right form after « → » gets its ✓ (as in Chinese text; see MixedGrammarText in GrammarInline.tsx).
  *
  *   [pʁɑ̃.tɛl]       a pronunciation: set small and soft in the IPA font
  *   *Je lui pense   a wrong form (left: start, space, Chinese, an opening mark, a dash « — » or a slash; right: a

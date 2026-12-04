@@ -418,6 +418,39 @@ test("MixedGrammarText: ✓ only for a right form after « → » that ends ther
   }
 });
 
+test("MixedGrammarText: a bracket after the arrow's word gets a ✓ only when it is an IPA token", () => {
+  // a bracket that is no IPA token (a reference, a number, Chinese) never stands in for the end of a right form
+  for (const t of [
+    "*Peux-je → pouvoir [规则 2]：第一人称单数倒装用 Puis-je",
+    "*Peux-je → pouvoir [2]：第一人称单数倒装用 Puis-je",
+    "*Peux-je → pouvoir [见下]",
+  ]) {
+    const { container } = render(<MixedGrammarText text={t} />);
+    assert.equal(container.querySelector(".gram-inline-mark.is-right, .gram-right-inline"), null, t);
+    assert.equal(container.querySelector("s.gram-wrong-inline")?.textContent, "Peux-je", t);
+    assert.equal(container.querySelector(".gram-inline-mark.is-wrong")?.getAttribute("aria-hidden"), "true", t);
+    assert.equal(container.textContent, t.replace("*", ""), t);
+    cleanup();
+  }
+  // its own [IPA] after it: the ✓ stays, with or without Chinese around, and the [IPA] stays an IPA
+  for (const [t, zh] of [
+    ["*Peux-je → Puis-je [pɥiʒ]", false],
+    ["不说 *Peux-je → Puis-je [pɥiʒ]。", true],
+  ] as const) {
+    const { container } = render(<MixedGrammarText text={t} />);
+    assert.equal(container.querySelector("s.gram-wrong-inline")?.textContent, "Peux-je", t);
+    assert.equal(container.querySelectorAll(".gram-inline-mark.is-right").length, 1, t);
+    const right = container.querySelectorAll(".gram-right-inline");
+    assert.equal(right.length, 1, t);
+    assert.equal(right[0].textContent, "Puis-je", t);
+    // in a Chinese text the [IPA] is set as IPA; in a French text it is left as it is
+    assert.equal(container.querySelector(".gram-ipa")?.textContent ?? null, zh ? "[pɥiʒ]" : null, t);
+    assert.ok(!right[0].textContent!.includes("["), t);
+    assert.equal(container.textContent, t.replace("*", ""), t);
+    cleanup();
+  }
+});
+
 test("MixedGrammarText: a French text without Chinese pairs its wrong and right forms as a Chinese text does", () => {
   for (const [t, marked] of [
     ["*Peux-je → Puis-je", false],

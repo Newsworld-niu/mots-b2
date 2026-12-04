@@ -82,15 +82,16 @@ function keptRun(s: string, start: number, end: number) {
 /** Text between a wrong form and its right form: an arrow only (« → », « -> »), with spaces. */
 const ARROW_ONLY = /^[ \u00a0]*(?:→|->)[ \u00a0]*$/u;
 /**
- * What may follow a right form for a ✓: its own [IPA] or not, then the end, a line break, punctuation; never a
- * Chinese word (« → pouvoir 的… »).
+ * What may follow a right form (or its own [IPA]) for a ✓: the end, a line break, punctuation; never a Chinese word
+ * (« → pouvoir 的… ») nor a bracket that is not an IPA token (« → pouvoir [规则 2]：… »).
  */
-const RIGHT_END = /^(?:[ \u00a0]+\[[^\]\n]*\])?(?:$|[ \u00a0]*(?:\n|[。；，、（）()!?！？：:]|$))/u;
+const RIGHT_END = /^(?:$|[ \u00a0]*(?:\n|[。；，、（）()!?！？：:]|$))/u;
 
 /**
  * Which French tokens are the right form of a wrong form before them: « *wrong → right » with only an arrow between
- * and the end, a line break or punctuation after (never a Chinese word: « *Peux-je → pouvoir 的第一人称… » has no
- * right form).
+ * and the end, a line break or punctuation after — or after its own [IPA], only when inlineTokens reads that bracket
+ * as an IPA token (never a Chinese word: « *Peux-je → pouvoir 的第一人称… » has no right form, nor
+ * « *Peux-je → pouvoir [规则 2]：… »).
  */
 function rightForms(text: string, tokens: InlineToken[]): Set<number> {
   const out = new Set<number>();
@@ -100,7 +101,15 @@ function rightForms(text: string, tokens: InlineToken[]): Set<number> {
     if (t.kind !== "fr" || t.code || i < 2) return;
     const arrow = tokens[i - 1];
     if (tokens[i - 2].kind !== "wrong" || arrow.kind !== "text" || !ARROW_ONLY.test(arrow.raw)) return;
-    if (RIGHT_END.test(text.slice(ends[i]))) out.add(i);
+    const next = tokens[i + 1];
+    // its own [IPA] (as an IPA token only), with or without a space before it
+    const end =
+      next?.kind === "ipa"
+        ? ends[i + 1]
+        : next?.kind === "text" && /^[ \u00a0]+$/u.test(next.raw) && tokens[i + 2]?.kind === "ipa"
+          ? ends[i + 2]
+          : ends[i];
+    if (RIGHT_END.test(text.slice(end))) out.add(i);
   });
   return out;
 }
