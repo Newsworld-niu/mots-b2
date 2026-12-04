@@ -1,0 +1,345 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { test } from "node:test";
+import type { GrammarData, GrammarRule, GrammarRuleSection } from "../../src/lib/grammar.ts";
+import { contentChars, displayLeaves, sameJson, shownNumbers, verifySourceSpanReversibility } from "./reversibility.ts";
+import { checkSections, projectRuleText } from "./sections.ts";
+import { frenchOnly, ruleContract, STRUCTURE_SKIP, structureRuleText, structureRuleTextWithSpans, type LeafSpan } from "./structure-rules.ts";
+
+const ROOT = resolve(import.meta.dirname, "../..");
+const data: GrammarData = JSON.parse(readFileSync(resolve(ROOT, "public/atlas/grammar.json"), "utf8"));
+const rule = (id: string): GrammarRule => {
+  const [p, i] = id.split("#r");
+  const r = data.points.find((x) => x.id === p)?.rules[Number(i)];
+  assert.ok(r, id);
+  return r;
+};
+/** The rules whose lead + sections are hand-written (an enrichment): their text is the projection. */
+const HAND_WRITTEN = new Set(["interrogation#r1"]);
+/** Every rule of the atlas whose structure is derived from its text. */
+const derived = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections && !HAND_WRITTEN.has(`${p.id}#r${i}`) ? [{ id: `${p.id}#r${i}`, r }] : [])));
+const blocksOf = (sections: readonly GrammarRuleSection[] | undefined) => (sections ?? []).flatMap((s) => s.blocks);
+
+/** The commit before this change: the atlas built there is the baseline of every field this change does not add. */
+const BASE = "cccd9f4a";
+function git(...args: string[]): string | null {
+  try {
+    return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+  } catch {
+    return null;
+  }
+}
+
+test("baseline: without the derived lead + sections, grammar.json and grammar-meta.json are the ones of the base commit", (t) => {
+  const base = git("show", `${BASE}:public/atlas/grammar.json`);
+  const baseMeta = git("show", `${BASE}:public/atlas/grammar-meta.json`);
+  if (base === null || baseMeta === null) return t.skip(`base commit ${BASE} not in this clone`);
+  // the grammar data changed since (its JSON sources, never the docs beside them): the atlas is a new one, and this
+  // baseline no longer applies
+  if (git("diff", "--quiet", BASE, "--", ":(glob)data/grammar/**/*.json") === null) return t.skip("data/grammar JSON changed since the base commit");
+  const was: GrammarData = JSON.parse(base);
+  const now: GrammarData = JSON.parse(JSON.stringify(data));
+  const handWritten = new Set(was.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections ? [`${p.id}#r${i}`] : []))));
+  let stripped = 0;
+  for (const p of now.points)
+    p.rules.forEach((r, i) => {
+      if (!r.sections || handWritten.has(`${p.id}#r${i}`)) return;
+      delete r.lead;
+      delete r.sections;
+      stripped++;
+    });
+  assert.ok(stripped >= 200, `${stripped} derived rules`);
+  // every rule text, interrogation r1 whole, drills and their tags, the order of everything: byte for byte
+  assert.equal(JSON.stringify(now), JSON.stringify(was));
+  assert.equal(readFileSync(resolve(ROOT, "public/atlas/grammar-meta.json"), "utf8"), baseMeta);
+});
+
+test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 263);
+  assert.ok(derived.length >= 200, `${derived.length} derived`);
+  for (const { id, r } of derived) {
+    const s = structureRuleTextWithSpans(r.text);
+    assert.ok(s, id);
+    // the atlas holds exactly what the compiler derives from the text
+    assert.ok(sameJson({ lead: r.lead, sections: r.sections }, { lead: s!.lead, sections: s!.sections }), id);
+    assert.equal(checkSections(s!.lead, s!.sections), null, id);
+    assert.equal(verifySourceSpanReversibility(r.text, s!.lead, s!.sections, s!.spans), null, id);
+    // and the content characters of the leaves are the text's, in order
+    assert.equal(contentChars(displayLeaves(s!.lead, s!.sections).map((x) => x.value).join("")), contentChars(r.text), id);
+  }
+});
+
+test("the compiler is deterministic: the same text, the same structure and ranges", () => {
+  for (const { r } of derived) assert.deepEqual(structureRuleTextWithSpans(r.text), structureRuleTextWithSpans(r.text));
+});
+
+test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf or Chinese in a gap", () => {
+  const raw = rule("contraction#r0").text;
+  const s = structureRuleTextWithSpans(raw)!;
+  const ok = verifySourceSpanReversibility(raw, s.lead, s.sections, s.spans);
+  assert.equal(ok, null);
+  const clone = () => JSON.parse(JSON.stringify(s)) as typeof s;
+  // 1. a leaf with one character changed
+  const changed = clone();
+  const firstRule = changed.sections.flatMap((x) => x.blocks).find((b) => b.kind === "rule")!;
+  if (firstRule.kind === "rule") firstRule.text = `甲${firstRule.text.slice(1)}`;
+  assert.match(verifySourceSpanReversibility(raw, changed.lead, changed.sections, changed.spans) ?? "", /is not the text/);
+  // 2. « 绝不说 » dropped from a leaf, its range moved past it: the Chinese lands in a gap
+  const dropped = clone();
+  const k = dropped.spans.findIndex((x) => raw.slice(x.start, x.end).startsWith("绝不说"));
+  assert.ok(k >= 0);
+  dropped.spans[k] = { ...dropped.spans[k], start: dropped.spans[k].start + 3 };
+  const leafAt = displayLeaves(dropped.lead, dropped.sections)[k];
+  for (const b of dropped.sections.flatMap((x) => x.blocks)) if (b.kind === "rule" && b.text === leafAt.value) b.text = b.text.slice(3).trimStart();
+  dropped.spans[k] = { ...dropped.spans[k], start: raw.indexOf(raw.slice(dropped.spans[k].start).trimStart(), dropped.spans[k].start) };
+  assert.match(verifySourceSpanReversibility(raw, dropped.lead, dropped.sections, dropped.spans) ?? "", /holds « 绝 »/);
+  // 3. a leaf given twice
+  const twice = clone();
+  const sec = twice.sections[0];
+  sec.blocks = [...sec.blocks, sec.blocks[0]];
+  assert.ok(verifySourceSpanReversibility(raw, twice.lead, twice.sections, twice.spans));
+  const twiceSpans: LeafSpan[] = [...s.spans];
+  twiceSpans.splice(2, 0, s.spans[1]);
+  assert.match(verifySourceSpanReversibility(raw, s.lead, s.sections, twiceSpans) ?? "", /leaves shown|overlaps/);
+  // 4. a range that leaves a Chinese character out between two leaves
+  const gap = clone();
+  const leadSpan = gap.spans[0];
+  gap.spans[0] = { ...leadSpan, end: leadSpan.end - 3 };
+  gap.lead = raw.slice(leadSpan.start, leadSpan.end - 3);
+  assert.match(verifySourceSpanReversibility(raw, gap.lead, gap.sections, gap.spans) ?? "", /holds « [\p{Script=Han}] »/u);
+  // the circled numbers in the gaps must be the numbers the page shows
+  const renumbered = clone();
+  renumbered.sections[1] = { ...renumbered.sections[1], numbered: false };
+  assert.match(verifySourceSpanReversibility(raw, renumbered.lead, renumbered.sections, renumbered.spans) ?? "", /circled numbers/);
+});
+
+test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
+  for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
+  for (const id of ["place-prep#r1", "adj-agree#r2", "imperatif#r2", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "present#r1", "mots-confondus#r3", "contraction#r0"]) {
+    const r = rule(id);
+    const wrongs = [...r.text.matchAll(/\*[\p{Script=Latin}{]/gu)].length;
+    assert.ok(wrongs > 0, id);
+    // every « * » of the text is still in a Chinese leaf of the structure, before its form
+    const leaves = r.sections ? displayLeaves(r.lead, r.sections).map((x) => x.value) : [r.text];
+    assert.equal(leaves.join("").split("*").length - 1, r.text.split("*").length - 1, id);
+    assert.ok(!blocksOf(r.sections).some((b) => b.kind === "examples" && b.items.some((x) => (typeof x === "string" ? x : x.fr).includes("*"))), `${id}: a wrong form as an example`);
+  }
+  // place-prep r1: « d'Iran、d'Irak、d'Israël，绝不说 *du Iran » stays one sentence (never d'Israël as the right form)
+  const pp = blocksOf(rule("place-prep#r1").sections).find((b) => b.kind === "rule" && b.text.includes("*du Iran"));
+  assert.ok(pp && pp.kind === "rule" && pp.text.includes("d'Israël，绝不说 *du Iran"));
+});
+
+test("a bare « ↔ » stays a pair of French lines, never a contrast with a made-up note", () => {
+  const r = rule("passe-compose#r1");
+  const ex = blocksOf(r.sections).find((b) => b.kind === "examples" && b.items.some((x) => (typeof x === "string" ? x : x.fr).includes("↔")));
+  assert.ok(ex && ex.kind === "examples");
+  assert.equal(ex.layout, "lines");
+  assert.deepEqual(ex.items, ["Elle {v:est sortie} ↔ Elle {v:a sorti} son vélo", "Nous sommes passés chez lui ↔ Nous avons passé un examen"]);
+  // every contrast of the atlas has the text's own note on each side
+  for (const { id, r: x } of derived)
+    for (const b of blocksOf(x.sections))
+      if (b.kind === "contrast") for (const item of b.items) assert.ok(x.text.includes(`${item.fr}（${item.note}）`), `${id}: ${item.fr}`);
+});
+
+test("French-only leaves: no Chinese, a real French word, never a formula of placeholders or a code", () => {
+  for (const s of ["A + B", "S + V", "COD", "A1 / B2", "[lezotɛl]", "*du Iran", "avoir：ai, as", "avoir affaire à——Je pense à elle", "——Je pense à elle"])
+    assert.equal(frenchOnly(s), false, s);
+  for (const s of ["à + le → {p:au}", "J'aime les chats", "-tion / -sion（une nation、une décision）", "Qu'est-ce que c'est ?", "— Qui veut du café ? — Moi !"])
+    assert.equal(frenchOnly(s), true, s);
+  for (const { id, r } of derived)
+    for (const b of blocksOf(r.sections)) {
+      if (b.kind === "examples")
+        for (const x of b.items) {
+          const o = typeof x === "string" ? { fr: x } : x;
+          assert.ok(frenchOnly(o.fr), `${id}: ${o.fr}`);
+          assert.ok(!o.fr.includes("——"), `${id}: « —— » inside an example: ${o.fr}`);
+          if (o.alt) assert.ok(frenchOnly(o.alt) && !o.alt.includes("——"), `${id}: ${o.alt}`);
+        }
+      if (b.kind === "contrast") for (const x of b.items) assert.ok(frenchOnly(x.fr) && !x.fr.includes("——"), `${id}: ${x.fr}`);
+    }
+});
+
+test("toniques#r3: the verbs before « —— » and the examples after it are two lists, each note on its own example", () => {
+  const r = rule("toniques#r3");
+  const lists = blocksOf(r.sections).flatMap((b) => (b.kind === "examples" ? [b.items.map((x) => (typeof x === "string" ? { fr: x } : x))] : []));
+  const verbs = lists.find((l) => l.some((x) => x.fr === "avoir affaire à"));
+  const examples = lists.find((l) => l.some((x) => x.fr === "Je pense à elle"));
+  assert.ok(verbs && examples, "both lists are there");
+  assert.notEqual(verbs, examples, "« avoir affaire à » and « Je pense à elle » sit in two lists");
+  assert.deepEqual(
+    verbs.map((x) => x.fr),
+    ["penser à", "songer à", "tenir à", "faire attention à", "s'intéresser à", "s'habituer à", "se fier à", "avoir affaire à"],
+  );
+  assert.ok(verbs.every((x) => Object.keys(x).length === 1), "no verb carries a note");
+  assert.deepEqual(examples, [{ fr: "Je pense à elle", note: "不说 *Je lui pense" }, { fr: "Il tient à eux" }, { fr: "Fais attention à lui" }]);
+  // the same lists straight from the compiler, with the source proof
+  const got = structureRuleTextWithSpans(r.text);
+  assert.ok(got);
+  assert.equal(verifySourceSpanReversibility(r.text, got.lead, got.sections, got.spans), null);
+  assert.ok(sameJson({ lead: got.lead, sections: got.sections }, { lead: r.lead, sections: r.sections }));
+  // the other rules with « —— » keep it out of their French leaves
+  for (const id of ["place-prep#r1", "art-gender#r1", "imperatif#r2", "art-gender#r0", "contraction#r1"]) {
+    const x = rule(id);
+    for (const b of blocksOf(x.sections)) if (b.kind === "examples") for (const it of b.items) assert.ok(!(typeof it === "string" ? it : it.fr).includes("——"), id);
+  }
+});
+
+/** A short shape of a structure: lead?, then per section [numbered, group, title, block kinds]. */
+const shape = (r: GrammarRule) => ({
+  lead: r.lead !== undefined,
+  sections: (r.sections ?? []).map((s) => [s.numbered === false ? "plain" : "num", s.group ?? "", s.title ?? "", s.blocks.map((b) => b.kind).join(" ")]),
+});
+
+test("golden shapes of the derived rules the screenshots show", () => {
+  assert.deepEqual(shape(rule("art-gender#r0")), {
+    lead: true,
+    sections: [
+      ["num", "", "四个基本形式", "rule examples"],
+      ["num", "", "不定 vs 定", "rule examples rule"],
+      ["num", "", "省音与连诵", "rule examples rule"],
+      ["num", "", "嘘音 h 是例外", "rule examples rule"],
+      ["num", "", "同形异义词", "rule"],
+    ],
+  });
+  assert.deepEqual(blocksOf(rule("art-gender#r0").sections).filter((b) => b.kind === "examples").map((b) => (b.kind === "examples" ? b.items : [])), [
+    ["des", "les"],
+    [{ fr: "J'aime les chats", zh: "我喜欢猫这种动物" }],
+    [{ fr: "les hôtels", ipa: "lezotɛl" }],
+    ["le héros", "la hausse", "le hasard", "la honte", "le haricot", { fr: "les haricots", ipa: "le aʁiko" }, { fr: "en haut", ipa: "ɑ̃ o" }],
+  ]);
+  assert.deepEqual(shape(rule("contraction#r0")).sections, [
+    ["num", "", "必须缩合", "examples"],
+    ["num", "", "不缩合", "examples"],
+    ["num", "", "嘘音 h 不省音，所以照样缩合", "examples"],
+    ["num", "", "带冠词的地名同样缩合", "examples rule"],
+    ["num", "", "只缩冠词，不缩代词", "rule examples rule note"],
+  ]);
+  const note = blocksOf(rule("contraction#r0").sections).find((b) => b.kind === "note");
+  assert.deepEqual(note, { kind: "note", tone: "tip", label: "判断方法", text: "le / les 后面紧跟动词原形 → 代词 → 不缩合。" });
+  assert.deepEqual(shape(rule("contraction#r1")).sections.map((x) => x[2]), ["必须缩合", "", "地名、人名", "des 的两个来源"]);
+  // two step groups, each with its title, each counted from ①
+  const pc4 = rule("pc-imparfait#r4");
+  assert.equal(pc4.lead, "两个时态还有几种常考的特殊用法。");
+  assert.deepEqual(pc4.sections!.map((s) => s.group), ["未完成过去时", "未完成过去时", "未完成过去时", "复合过去时", "复合过去时"]);
+  assert.deepEqual(shownNumbers(pc4.sections!), [1, 2, 3, 1, 2]);
+  // Ⓑ after the step list stays its own paragraph; the lead keeps « Ⓐ 否定：…——»
+  const pa1 = rule("partitif#r1");
+  assert.match(pa1.lead ?? "", /Ⓐ 否定：.*——$/);
+  assert.deepEqual(shape(pa1).sections.map((x) => x[0]), ["num", "num", "num", "num", "plain"]);
+  assert.match((pa1.sections![4].blocks[0] as { text: string }).text, /^Ⓑ 数量词之后：/);
+  // « 不要和 ③ 混为一谈 » is a cross-reference inside a sentence, never a step
+  const c1 = rule("conditionnel#r1");
+  assert.equal(c1.sections!.length, 4);
+  assert.ok(blocksOf(c1.sections).some((b) => b.kind === "rule" && b.text.includes("不要和 ③ 混为一谈")));
+  // « ②—⑤ 的规律相同 » after the list is a paragraph of its own
+  const p0 = rule("present#r0");
+  assert.deepEqual(shape(p0).sections.map((x) => x[0]), ["num", "num", "num", "num", "num", "plain"]);
+  assert.match((p0.sections![5].blocks[0] as { text: string }).text, /^②—⑤ 的规律相同/);
+  // passif-autres r3: one paragraph with its wrong forms inside, the example lists set apart
+  const pa3 = rule("passif-autres#r3");
+  assert.ok(blocksOf(pa3.sections).some((b) => b.kind === "rule" && b.text.includes("*J'ai été offert un livre、*Je suis dit、*Je suis permis")));
+  // c'est / il est: paragraphs with their French example lists
+  assert.deepEqual(shape(rule("cest-ilest#r0")).sections, [["plain", "", "", "rule examples rule examples rule"]]);
+  // a pair of meanings, each with its own note in the text
+  const ap2 = rule("adj-place#r2");
+  assert.deepEqual(blocksOf(ap2.sections)[1], { kind: "contrast", items: [{ fr: "un grand homme", note: "伟人" }, { fr: "un homme grand", note: "高个子" }] });
+});
+
+test("a full-width « ！ » or « ？ » ending a clause stays in its leaf: derived, proved, checked", () => {
+  const cases: [string, unknown[]][] = [
+    [
+      "① 感叹：例句：Il arrive！② 疑问：例句：Tu viens？",
+      [
+        { title: "感叹", blocks: [{ kind: "rule", text: "例句：" }, { kind: "examples", items: ["Il arrive！"] }] },
+        { title: "疑问", blocks: [{ kind: "rule", text: "例句：" }, { kind: "examples", items: ["Tu viens？"] }] },
+      ],
+    ],
+    [
+      // a bracket or a contrast pair followed by « ！ »: the tone mark is the sentence's, the whole clause stays rule text
+      "① 喜好：常见表达（J'aime les chats）！② 形容词位置：un grand homme（伟人）/ un homme grand（高个子）！",
+      [
+        { title: "喜好", blocks: [{ kind: "rule", text: "常见表达（J'aime les chats）！" }] },
+        { title: "形容词位置", blocks: [{ kind: "rule", text: "un grand homme（伟人）/ un homme grand（高个子）！" }] },
+      ],
+    ],
+  ];
+  for (const [raw, sections] of cases) {
+    const s = structureRuleTextWithSpans(raw);
+    assert.ok(s, raw);
+    assert.deepEqual(s.sections, sections, raw);
+    assert.equal(checkSections(s.lead, s.sections), null, raw);
+    assert.equal(verifySourceSpanReversibility(raw, s.lead, s.sections, s.spans), null, raw);
+    // the marks are in the leaves, never in a gap
+    for (const mark of ["！", "？"]) assert.equal(displayLeaves(s.lead, s.sections).map((x) => x.value).join("").split(mark).length, raw.split(mark).length, raw);
+  }
+  // « 。 » and « ； » are still laid out as structure (between leaves)
+  const raw = "① 位置：un grand homme（伟人）/ un homme grand（高个子）。② 例句：Il arrive、Tu viens？";
+  const s = structureRuleTextWithSpans(raw)!;
+  assert.deepEqual(s.sections[0].blocks, [{ kind: "contrast", items: [{ fr: "un grand homme", note: "伟人" }, { fr: "un homme grand", note: "高个子" }] }]);
+  assert.deepEqual(s.sections[1].blocks, [{ kind: "examples", items: ["Il arrive", "Tu viens？"] }]);
+  assert.equal(verifySourceSpanReversibility(raw, s.lead, s.sections, s.spans), null);
+});
+
+test("a long one-line explanation without steps or blocks: one plain paragraph per sentence, in order", () => {
+  const sentences = (id: string) => {
+    const r = rule(id);
+    assert.ok(r.sections, `${id} derived`);
+    assert.equal(r.lead, undefined, id);
+    assert.ok(r.sections.every((s) => s.numbered === false && s.blocks.length === 1 && s.blocks[0].kind === "rule"), id);
+    const texts = r.sections.map((s) => (s.blocks[0] as { text: string }).text);
+    // the paragraphs are the text's sentences, in order, each with its end mark, spaces only between them
+    let at = 0;
+    for (const t of texts) {
+      const k = r.text.indexOf(t, at);
+      assert.ok(k >= 0 && !r.text.slice(at, k).trim(), `${id}: « ${t} »`);
+      assert.match(t, /[。！？]$/u, id);
+      at = k + t.length;
+    }
+    assert.equal(r.text.slice(at).trim(), "", id);
+    return texts;
+  };
+  assert.deepEqual(sentences("infinitif#r4"), [
+    "感知动词（voir、entendre、regarder、écouter、sentir）+ 不定式。",
+    "运动动词（aller、venir、sortir、monter、descendre、passer）直接 + 不定式表示目的。",
+    "faire / laisser + 不定式。",
+    "croire、penser、estimer 主语相同时可以直接 + 不定式（书面）。",
+    "不定式还可以当主语，或在说明书、告示里代替命令式。",
+  ]);
+  assert.equal(sentences("passif#r0").length, 4);
+  assert.equal(sentences("negation-nuances#r2").length, 3);
+  assert.equal(sentences("pc-imparfait#r3").length, 2);
+  assert.equal(sentences("discours-indirect#r0").length, 3);
+  assert.match(sentences("cond-incertain#r2")[2], /^一个来源标记就够了/);
+  // a half-width « ? » inside French (« Crois-tu que… ? ») never ends a sentence
+  assert.ok(sentences("subj-indicatif#r2")[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
+  // one sentence, a short rule, or a rule with blocks already: unchanged
+  assert.equal(rule("cause-consequence#r1").sections, undefined);
+  assert.equal(rule("verbes-prep#r2").sections, undefined);
+  assert.deepEqual(shape(rule("cest-ilest#r0")).sections, [["plain", "", "", "rule examples rule examples rule"]]);
+  assert.equal(structureRuleText("第一句。第二句。"), null);
+  // every derived rule of that kind is long and has two sentences or more
+  for (const { id, r } of derived) {
+    const plain = r.sections!.every((s) => s.numbered === false && s.blocks.every((b) => b.kind === "rule"));
+    if (plain && r.lead === undefined) assert.ok([...r.text].length > 150 && r.sections!.length >= 2 && !r.text.includes("\n"), id);
+  }
+});
+
+test("two contracts: a hand-written structure projects to its text, a derived one is cut out of it; tampering fails", () => {
+  const hand = rule("interrogation#r1");
+  assert.equal(ruleContract(hand, true, projectRuleText, sameJson), null);
+  assert.match(ruleContract({ ...hand, text: hand.text.replace("四个", "五个") }, true, projectRuleText, sameJson) ?? "", /projection/);
+  const der = rule("art-gender#r0");
+  assert.equal(ruleContract(der, false, projectRuleText, sameJson), null);
+  const tampered = JSON.parse(JSON.stringify(der)) as GrammarRule;
+  (tampered.sections![0].blocks[0] as { text: string }).text += "（补充）";
+  assert.match(ruleContract(tampered, false, projectRuleText, sameJson) ?? "", /not the structure derived/);
+  assert.match(ruleContract({ ...der, text: der.text.replace("冠词", "限定词") }, false, projectRuleText, sameJson) ?? "", /not the structure derived/);
+  // a derived rule is never its own projection: the two sources never mix
+  assert.notEqual(projectRuleText(der.lead, der.sections!), der.text);
+  // a text-only rule stays text-only
+  assert.equal(ruleContract({ text: "纯文本" }, false, projectRuleText, sameJson), null);
+  assert.equal(structureRuleText("一句话的规则。"), null);
+  assert.equal(STRUCTURE_SKIP.size, 0);
+});

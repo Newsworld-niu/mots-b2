@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
   ChevronDown,
   Clock,
   Columns3,
@@ -914,7 +915,7 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
                     </h3>
                     {p.motto && (
                       <p className="gram-motto">
-                        <RichGrammarText text={p.motto} />
+                        <MixedGrammarText text={p.motto} />
                       </p>
                     )}
                     {p.decide && p.decide.length > 0 && (
@@ -937,7 +938,10 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
                             <span lang="fr">
                               <RichGrammarText text={x.b} />
                             </span>{" "}
-                            — <small>{stripGrammarMarks(x.d)}</small>
+                            —{" "}
+                            <small>
+                              <MixedGrammarText text={x.d} />
+                            </small>
                           </li>
                         ))}
                       </ul>
@@ -972,11 +976,11 @@ function MatrixCard({ data, matrix: m, open, onToggle }: { data: GrammarData; ma
           {m.title} <small lang="fr">{m.fr}</small>
         </h2>
         <p className="gram-matrix-summary">
-          <RichGrammarText text={m.summary} />
+          <MixedGrammarText text={m.summary} />
         </p>
         {m.motto && (
           <p className="gram-motto">
-            <RichGrammarText text={m.motto} />
+            <MixedGrammarText text={m.motto} />
           </p>
         )}
       </header>
@@ -1063,7 +1067,7 @@ function ExampleList({ examples }: { examples: GrammarPoint["rules"][number]["ex
             <small className="gram-ex-zh">{ex[1]}</small>
             {ex[2] && (
               <span className="gram-ex-break">
-                <b>结构</b> <RichGrammarText text={ex[2]} />
+                <b>结构</b> <MixedGrammarText text={ex[2]} />
               </span>
             )}
           </li>
@@ -1175,7 +1179,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
           <p className="gram-motto gram-motto-banner">
             <Lightbulb size={17} aria-hidden />
             <span>
-              <RichGrammarText text={point.motto} />
+              <MixedGrammarText text={point.motto} />
             </span>
           </p>
         )}
@@ -1245,7 +1249,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                 <header className="gram-rule-head">
                   <span className="gram-rule-num">规则 {String(i + 1).padStart(2, "0")}</span>
                   <h2>
-                    <RichGrammarText text={r.h} />
+                    <MixedGrammarText text={r.h} />
                   </h2>
                   {n > 0 && (
                     <button type="button" className="btn btn-ghost btn-sm gram-rule-drill" onClick={() => drillTag(tag)} title={`共 ${n} 题`}>
@@ -1302,7 +1306,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                       <Speak url={null} text={stripGrammarMarks(p.b)} size="sm" />
                     </p>
                     <small>
-                      <RichGrammarText text={p.d} />
+                      <MixedGrammarText text={p.d} />
                     </small>
                   </li>
                 ))}
@@ -1322,10 +1326,10 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                 {point.walk.steps.map(([q, a], k) => (
                   <li key={k}>
                     <span className="gram-walk-q">
-                      <RichGrammarText text={q} />
+                      <MixedGrammarText text={q} />
                     </span>
                     <span className="gram-walk-a">
-                      <RichGrammarText text={a} />
+                      <MixedGrammarText text={a} />
                     </span>
                   </li>
                 ))}
@@ -1370,9 +1374,23 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
                 {errors.slice(0, 8).map((e) => (
                   <li key={e.wrong + e.right}>
                     <span className="chip">{e.source === "speak" ? "口语" : "作文"}</span>
-                    <s lang="fr">{e.wrong}</s>
-                    <span lang="fr">{e.right}</span>
-                    {e.why && <small>{e.why}</small>}
+                    <span className="gram-mine-wrong">
+                      <span className="gram-pf-mark gram-fix-x" role="img" aria-label="误写">
+                        <X size={12} strokeWidth={2.4} aria-hidden="true" />
+                      </span>
+                      <s lang="fr">{e.wrong}</s>
+                    </span>
+                    <span className="gram-mine-right">
+                      <span className="gram-pf-mark gram-fix-ok" role="img" aria-label="应写">
+                        <Check size={12} strokeWidth={2.4} aria-hidden="true" />
+                      </span>
+                      <span lang="fr">{e.right}</span>
+                    </span>
+                    {e.why && (
+                      <small>
+                        <MixedGrammarText text={e.why} />
+                      </small>
+                    )}
                   </li>
                 ))}
               </ul>

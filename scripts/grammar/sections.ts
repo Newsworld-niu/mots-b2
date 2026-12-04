@@ -1,8 +1,13 @@
 /* Structured rules (lead + sections[].blocks[]): checks and the projection to one readable rule.text.
  *
- * The sections are the single source; rule.text is built from them so that older clients, the catalogue search,
- * pointHasMarks and AI drill generation keep reading the whole explanation. The projected text is shaped like the
- * hand-written ones (« lead：① title：subtitle。… ② … »), so the text layout of RuleBody finds the same steps.
+ * Two sources, one contract each (scripts/build-grammar.ts):
+ *   - hand-written sections (an enrichment's lead + sections) are the single source of their rule: rule.text is
+ *     built from them by projectRuleText, so that older clients, the catalogue search, pointHasMarks and AI drill
+ *     generation keep reading the whole explanation. The projected text is shaped like the hand-written ones
+ *     (« lead：① title：subtitle。… ② … »), so the text layout of RuleBody finds the same steps;
+ *   - every other rule keeps its text as the source; its lead + sections are derived from it at build time
+ *     (structure-rules.ts), each leaf a slice of the text (reversibility.ts), and never projected back.
+ * checkSections holds for both.
  */
 import { stripGrammarMarks, validateGrammarMarks, type GrammarRuleBlock, type GrammarRuleSection, type GrammarSpecimen } from "../../src/lib/grammar.ts";
 
@@ -229,6 +234,8 @@ export function checkSections(lead: unknown, sections: unknown): string | null {
   for (const t of sectionTexts(lead as string | undefined, sections as GrammarRuleSection[])) {
     const why = validateGrammarMarks(t);
     if (why) return `bad mark (${why}) in « ${t.slice(0, 80)} »`;
+    // a star hidden in a mark (« {v:*Peux-je} ») would be shown as text: a wrong form is a correction block or « *… »
+    if (/\{[vpcak]:\*/.test(t)) return `a « * » inside a mark in « ${t.slice(0, 80)} » (write the wrong form outside the mark)`;
   }
   return null;
 }

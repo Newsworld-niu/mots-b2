@@ -3,7 +3,7 @@
  * one, put it in a grammar set), the custom point's note, the card shown when nothing can be practised yet, and
  * 我的课堂补充 (notes, examples, wrong/right pairs and drills added to a built-in point, each editable).
  */
-import { FolderPlus, NotebookPen, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { Check, FolderPlus, NotebookPen, Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ready, useAiConfig } from "../../ai/config";
 import { stripGrammarMarks, type GrammarPoint } from "../../lib/grammar";
@@ -235,7 +235,7 @@ export function OverlaySection({ point, overlay }: { point: GrammarPoint; overla
                 {x.note && (
                   <small className="muted">
                     {" "}
-                    · <RichGrammarText text={x.note} />
+                    · <MixedGrammarText text={x.note} />
                   </small>
                 )}
                 {tools(x.id, "例句")}
@@ -250,11 +250,21 @@ export function OverlaySection({ point, overlay }: { point: GrammarPoint; overla
           <ul className="gram-overlay-pits">
             {overlay.pitfalls.map((x) => (
               <li key={x.id}>
-                <s lang="fr">
-                  <RichGrammarText text={x.wrong} />
-                </s>
-                <span lang="fr">
-                  <RichGrammarText text={x.right} />
+                <span className="gram-overlay-wrong">
+                  <span className="gram-pf-mark gram-fix-x" role="img" aria-label="误写">
+                    <X size={12} strokeWidth={2.4} aria-hidden="true" />
+                  </span>
+                  <s lang="fr">
+                    <RichGrammarText text={x.wrong} />
+                  </s>
+                </span>
+                <span className="gram-overlay-right">
+                  <span className="gram-pf-mark gram-fix-ok" role="img" aria-label="应写">
+                    <Check size={12} strokeWidth={2.4} aria-hidden="true" />
+                  </span>
+                  <span lang="fr">
+                    <RichGrammarText text={x.right} />
+                  </span>
                 </span>
                 {x.why && (
                   <small>

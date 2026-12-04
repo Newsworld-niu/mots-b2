@@ -285,7 +285,7 @@ function Feedback({
       )}
       {chosenWhy && (
         <p className="gram-chosen">
-          你选的 <b lang="fr">{pending.value}</b>：<RichGrammarText text={chosenWhy} />
+          你选的 <b lang="fr">{pending.value}</b>：<MixedGrammarText text={chosenWhy} />
         </p>
       )}
       {drill.k === "f" && (
@@ -305,7 +305,7 @@ function Feedback({
       {drill.k === "x" && drill.a.length > 1 && <p className="muted gram-also">也可以：{drill.a.slice(1).join(" / ")}</p>}
       {drill.z && <p className="gram-zh">{drill.z}</p>}
       <p className="gram-why">
-        <RichGrammarText text={drill.y} />
+        <MixedGrammarText text={drill.y} />
       </p>
       {otherOpts.length > 0 &&
         (ok ? (
@@ -314,7 +314,7 @@ function Feedback({
             <ul>
               {otherOpts.map(([opt, why]) => (
                 <li key={opt}>
-                  <b lang="fr">{opt}</b>：<RichGrammarText text={why} />
+                  <b lang="fr">{opt}</b>：<MixedGrammarText text={why} />
                 </li>
               ))}
             </ul>
@@ -325,7 +325,7 @@ function Feedback({
             <ul>
               {otherOpts.map(([opt, why]) => (
                 <li key={opt}>
-                  <b lang="fr">{opt}</b>：<RichGrammarText text={why} />
+                  <b lang="fr">{opt}</b>：<MixedGrammarText text={why} />
                 </li>
               ))}
             </ul>
@@ -425,7 +425,7 @@ function ChoiceQuestion({ point, drill, pending, onAnswer, onNext, onAmend }: Qu
       </p>
       {drill.h && (
         <p className="gram-hint">
-          <RichGrammarText text={drill.h} />
+          <MixedGrammarText text={drill.h} />
         </p>
       )}
       <ul className="options conj-options">
@@ -469,7 +469,7 @@ function OrderQuestion({ point, drill, pending, onAnswer, onNext, onAmend }: Que
     <>
       <p className="gram-zh gram-order-zh">{drill.z}</p>
       <p className="gram-hint">
-        <RichGrammarText text={drill.h} />
+        <MixedGrammarText text={drill.h} />
       </p>
       <div className={`gram-answer ${pending ? (pending.result !== "wrong" ? "is-right" : "is-wrong") : ""}`} lang="fr" aria-label="你的句子">
         {picked.length === 0 && <span className="gram-placeholder">按顺序点下面的词</span>}
@@ -594,7 +594,7 @@ function TypeQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAcce
         {after}
       </p>
       <p className="gram-hint">
-        <RichGrammarText text={drill.h} />
+        <MixedGrammarText text={drill.h} />
       </p>
       <FrenchInput value={pending ? pending.value : value} onChange={setValue} onSubmit={() => void submit()} disabled={!!pending || verifying} label="填空" />
       {verifying && <p className="muted small">AI 正在静默核验等价表达…</p>}
@@ -659,7 +659,7 @@ function FixQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAccen
         {after}
       </p>
       <p className="gram-hint">
-        <RichGrammarText text={drill.h || "划线部分对吗？有错就改正（也可能没有错）"} />
+        <MixedGrammarText text={drill.h || "划线部分对吗？有错就改正（也可能没有错）"} />
       </p>
       {!pending && !editing && (
         <ul className="options conj-options gram-fix-options">
@@ -723,7 +723,7 @@ function TransformQuestion({ point, drill, pending, onAnswer, onNext, onAmend, o
   return (
     <>
       <p className="gram-hint gram-task">
-        <RichGrammarText text={drill.h} />
+        <MixedGrammarText text={drill.h} />
       </p>
       <p className="gram-sentence gram-given" lang="fr">
         {drill.q}
@@ -764,7 +764,9 @@ export function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint;
         {rule.formula && rule.formula.length > 0 && <FormulaBlock formulas={rule.formula} />}
         {rule.ex[0] && (
           <p className="gram-glance-ex">
-            <RichGrammarText text={rule.ex[0][0]} lang="fr" /> <small>{rule.ex[0][1]}</small>
+            {/* the French example and its translation on two lines */}
+            <RichGrammarText text={rule.ex[0][0]} lang="fr" />
+            <small>{rule.ex[0][1]}</small>
           </p>
         )}
       </>
@@ -855,7 +857,7 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
         <span className="gram-tag-chip">{d.g === ESSAY_TAG ? "作文错句" : d.g ? tagNumber(d.g) : point.title}</span>
         {d.h && (
           <span className="muted small">
-            <RichGrammarText text={d.h} />
+            <MixedGrammarText text={d.h} />
           </span>
         )}
       </p>
@@ -869,7 +871,7 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
       </p>
       {d.z && d.k !== "o" && <p className="gram-zh">{d.z}</p>}
       <p className="gram-why">
-        <RichGrammarText text={d.y} />
+        <MixedGrammarText text={d.y} />
       </p>
       <a className="link small" href={sectionHref(point.id, d.g)} onClick={onExit}>
         {point.title}

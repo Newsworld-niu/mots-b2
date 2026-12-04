@@ -253,11 +253,24 @@
   padding-left: 12px;
   border-left: 2px solid var(--line-strong);
 }
-.gram-mine li > [lang="fr"] {
+.gram-mine li > [lang="fr"],
+.gram-mine-wrong > [lang="fr"],
+.gram-mine-right > [lang="fr"] {
   font-family: var(--serif);
   font-size: 16.5px;
 }
-.gram-mine li > span[lang="fr"] {
+.gram-mine-wrong,
+.gram-mine-right {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.gram-mine-wrong .gram-pf-mark,
+.gram-mine-right .gram-pf-mark {
+  align-self: center;
+}
+.gram-mine-right > [lang="fr"] {
   color: var(--sage-ink);
 }
 .gram-mine small {
@@ -1827,6 +1840,19 @@
   gap: 6px;
   min-width: 0;
 }
+/* paragraphs of a long rule cut in parts: a thin rule between them */
+.gram-rule-sec.is-plain + .gram-rule-sec.is-plain {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+/* French blocks of a paragraph stand on the second card surface, apart from the Chinese around them */
+.gram-rule-sec.is-plain .gram-blk-ex.is-lines,
+.gram-rule-sec.is-plain .gram-blk-fix,
+.gram-rule-sec.is-plain .gram-blk-contrast {
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+}
 .gram-rule-group {
   margin-top: 4px;
   font-weight: 650;
@@ -1844,6 +1870,81 @@
   color: var(--terra-ink);
   text-decoration-color: color-mix(in oklab, var(--terra) 70%, transparent);
   text-decoration-thickness: 1.5px;
+}
+/* French inside a Chinese sentence: the serif on a soft paper ground, so the eye finds it at once. No underline (the
+ * 2px line under a word ending stays the only one); a lone mark is already a pill and gets no second ground. A hair
+ * of margin where it touches a Chinese character (never an added space: a copy stays the text). */
+.gram-fr-inline {
+  font-family: var(--serif);
+  font-size: 1.04em;
+  font-weight: 550;
+  color: var(--ink);
+  padding: 0.01em 0.24em;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--ink) 4.5%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.gram-fr-inline.is-marked-only {
+  padding: 0;
+  background: none;
+}
+.gram-code-inline {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.gram-fr-inline.is-gap-l,
+.gram-code-inline.is-gap-l,
+.gram-wrong-wrap.is-gap-l {
+  margin-inline-start: 0.2em;
+}
+.gram-fr-inline.is-gap-r,
+.gram-code-inline.is-gap-r,
+.gram-wrong-wrap.is-gap-r {
+  margin-inline-end: 0.2em;
+}
+/* ✗ before a wrong form, ✓ before its right form: small round marks that never take part in a copy */
+.gram-wrong-wrap {
+  font-family: var(--serif);
+}
+.gram-inline-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-end: 0.18em;
+  border-radius: 50%;
+  vertical-align: -0.12em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gram-inline-mark svg {
+  width: 0.78em;
+  height: 0.78em;
+}
+.gram-inline-mark.is-wrong {
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.gram-inline-mark.is-right {
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+}
+.gram-fr-inline.gram-right-inline {
+  color: var(--sage-ink);
+  background: color-mix(in oklab, var(--sage) 12%, transparent);
+}
+/* a right form that is one marked word (« *… → {v:Puis-je} »): the mark's own pill only, never a green ground under it */
+.gram-fr-inline.gram-right-inline.is-marked-only {
+  padding: 0;
+  background: none;
+}
+@media print {
+  .gram-fr-inline,
+  .gram-fr-inline.gram-right-inline {
+    background: none;
+    padding: 0;
+  }
 }
 /* a marked word inside a wrong form: struck through like the rest, never on a pill */
 .gram-wrong-inline .gm-pill,
@@ -1928,7 +2029,8 @@
   color: var(--ink-3);
   font-size: 13px;
 }
-.gram-blk-ex.is-lines .gram-blk-zh {
+.gram-blk-ex.is-lines .gram-blk-zh,
+.gram-blk-ex.is-lines .gram-blk-sub {
   flex-basis: 100%;
 }
 .gram-blk-fix {
@@ -2448,12 +2550,17 @@
 .gram-glance-body p {
   margin: 0;
 }
+.gram-glance-ex {
+  display: grid;
+  gap: 2px;
+}
 .gram-glance-ex [lang="fr"] {
   font-family: var(--serif);
   font-size: 15.5px;
 }
 .gram-glance-ex small {
   color: var(--ink-3);
+  font-size: 13px;
 }
 .gram-glance .gram-rule-points > li {
   background: var(--card);
@@ -3735,10 +3842,21 @@ button.rw.is-picked {
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
 }
-.gram-overlay-pits > li > s {
+.gram-overlay-wrong,
+.gram-overlay-right {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.gram-overlay-wrong .gram-pf-mark,
+.gram-overlay-right .gram-pf-mark {
+  align-self: center;
+}
+.gram-overlay-wrong > s {
   color: var(--terra-ink);
 }
-.gram-overlay-pits > li > span[lang="fr"] {
+.gram-overlay-right > span[lang="fr"] {
   color: var(--sage-ink);
 }
 .gram-overlay-pits small {
