@@ -33,7 +33,9 @@ import {
   type GrammarWalk,
   type OrderDrill,
 } from "../src/lib/grammar.ts";
+import { sameJson, verifySourceSpanReversibility } from "./grammar/reversibility.ts";
 import { checkSections, projectRuleText, sectionTexts } from "./grammar/sections.ts";
+import { ruleContract, STRUCTURE_SKIP, structureRuleTextWithSpans } from "./grammar/structure-rules.ts";
 import { parseWritten, type Problem } from "./grammar/written.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -885,6 +887,69 @@ const leaks = problems.filter((x) => x.msg.includes("another person"));
 const broken = problems.filter((x) => !leaks.includes(x));
 if (broken.length) throw new Error(`written drills:\n${broken.map((x) => `  ${x.point} ${x.at}: ${x.msg}`).join("\n")}`);
 if (leaks.length) console.warn(`${leaks.length} distractor(s) differ from the answer only in person (see scripts/grammar/check-gen.ts)`);
+
+/* ---------- derived structure of the text-only rules ---------- */
+
+/*
+ * Two sources, one contract each. A hand-written structure (lead + sections in an enrichment) is the source of its
+ * text: text === projectRuleText(lead, sections), checked above and again below. Every other rule keeps its text as
+ * the source, untouched; its lead + sections are cut out of it (scripts/grammar/structure-rules.ts) only when that
+ * gives steps or blocks, and every leaf must be a slice of the text with typography only between two leaves (proof A,
+ * scripts/grammar/reversibility.ts). A rule that derives nothing keeps the plain-text layout.
+ */
+const handWritten = new Set<GrammarRule>(points.flatMap((p) => p.rules.filter((r) => r.sections)));
+type ReportRule = { id: string; chars: number; derived: boolean; sections?: number; numbered?: number; blocks?: Record<string, number>; why?: string };
+const reportRules: ReportRule[] = [];
+for (const p of points)
+  p.rules.forEach((r, i) => {
+    const id = `${p.id}#r${i}`;
+    const chars = [...r.text].length;
+    if (handWritten.has(r)) {
+      reportRules.push({ id, chars, derived: false, why: "hand-written sections" });
+      return;
+    }
+    if (STRUCTURE_SKIP.has(id)) {
+      reportRules.push({ id, chars, derived: false, why: "STRUCTURE_SKIP" });
+      return;
+    }
+    const s = structureRuleTextWithSpans(r.text);
+    if (!s) {
+      reportRules.push({ id, chars, derived: false, why: "no structure (one paragraph, or two step groups without titles)" });
+      return;
+    }
+    const why = checkSections(s.lead, s.sections) ?? verifySourceSpanReversibility(r.text, s.lead, s.sections, s.spans);
+    if (why) fail(`${id} derived structure`, why);
+    checkMarks(`${id} derived structure`, sectionTexts(s.lead, s.sections));
+    if (s.lead !== undefined) r.lead = s.lead;
+    r.sections = s.sections;
+    const blocks: Record<string, number> = {};
+    for (const sec of s.sections) for (const b of sec.blocks) blocks[b.kind] = (blocks[b.kind] ?? 0) + 1;
+    reportRules.push({ id, chars, derived: true, sections: s.sections.length, numbered: s.sections.filter((x) => x.numbered !== false).length, blocks });
+  });
+for (const p of points)
+  p.rules.forEach((r, i) => {
+    const why = ruleContract(r, handWritten.has(r), projectRuleText, sameJson);
+    if (why) fail(`${p.id} rule ${i}`, why);
+  });
+{
+  // the diagnosis of every rule (never committed: output/ is ignored); long rules left as one paragraph are listed
+  const derived = reportRules.filter((x) => x.derived);
+  const blockTotals: Record<string, number> = {};
+  for (const x of derived) for (const [k, n] of Object.entries(x.blocks ?? {})) blockTotals[k] = (blockTotals[k] ?? 0) + n;
+  const longPlain = reportRules.filter((x) => x.chars > 150 && x.why !== "hand-written sections" && (!x.derived || ((x.sections ?? 0) === 1 && (x.numbered ?? 0) === 0 && Object.keys(x.blocks ?? {}).join() === "rule")));
+  const report = {
+    rules: reportRules.length,
+    handWritten: reportRules.filter((x) => x.why === "hand-written sections").length,
+    derived: derived.length,
+    plainText: reportRules.filter((x) => !x.derived && x.why !== "hand-written sections").length,
+    blockTotals,
+    longPlain: longPlain.map(({ id, chars, why }) => ({ id, chars, ...(why ? { why } : {}) })),
+    perRule: reportRules,
+  };
+  mkdirSync(resolve(ROOT, "output"), { recursive: true });
+  writeFileSync(resolve(ROOT, "output/grammar-structure-report.json"), JSON.stringify(report, null, 1));
+  console.log(`structure     ${report.derived} derived · ${report.handWritten} hand-written · ${report.plainText} plain text (${longPlain.length} over 150 chars) → output/grammar-structure-report.json`);
+}
 
 /* ---------- output ---------- */
 

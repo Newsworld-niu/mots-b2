@@ -10,6 +10,8 @@ import { RuleGlance } from "./GrammarDrills";
 import { PointView } from "./GrammarViews";
 import { ExceptionItem, MixedGrammarText, PitfallList, RuleBody, ruleBodyParts, splitLeadLabel } from "./RichGrammar";
 import { examplesLayout } from "./RuleSections";
+import { inlineTokens } from "./inline-zh";
+import { contentChars } from "../../../scripts/grammar/reversibility";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 
@@ -419,7 +421,8 @@ test("MixedGrammarText: ✓ only for a right form after « → » that ends ther
 test("the whole atlas: the Chinese slots render with layer 0 and never show a raw mark", () => {
   const texts = data.points.flatMap((p) => [
     p.intro,
-    ...p.rules.filter((r) => !r.sections).map((r) => r.text),
+    // every rule text (the plain-text path of a client without sections)
+    ...p.rules.map((r) => r.text),
     ...(p.decide ?? []),
     ...p.traps,
     ...(p.exceptions ?? []),
@@ -570,4 +573,67 @@ test("RuleSections: an example with a note goes one per line; a group title name
   const names = lists.map((ol) => document.getElementById(ol.getAttribute("aria-labelledby") ?? "")?.textContent);
   assert.deepEqual(names, ["未完成过去时", "复合过去时"]);
   assert.notEqual(lists[0].getAttribute("aria-labelledby"), lists[1].getAttribute("aria-labelledby"));
+});
+
+/** The rules whose structure is derived from their text (all structured rules but the hand-written one). */
+const derivedRules = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections && !(p.id === "interrogation" && i === 1) ? [{ id: `${p.id}#r${i}`, r }] : [])));
+
+test("proof B: every derived rule renders the content of its text, in order, nothing added or dropped", () => {
+  assert.ok(derivedRules.length >= 200, `${derivedRules.length} derived rules`);
+  for (const { id, r } of derivedRules) {
+    const { container } = render(<RuleBody text={r.text} lead={r.lead} sections={r.sections} />);
+    assert.ok(container.querySelector(".gram-rule-body.is-structured"), id);
+    // the ✗ / ✓ icons and the step badges never add text a reader copies
+    for (const m of container.querySelectorAll(".gram-inline-mark, .gram-pf-mark")) assert.equal(m.textContent, "", id);
+    const numbers = [...container.querySelectorAll(".gram-rule-step")].map((x) => x.textContent);
+    for (const n of container.querySelectorAll(".gram-rule-step")) n.remove();
+    assert.equal(contentChars(container.textContent ?? ""), contentChars(r.text), id);
+    // the step numbers shown are the circled numbers of the text
+    const circled = [...r.text].flatMap((ch) => {
+      const n = "①②③④⑤⑥⑦⑧".indexOf(ch);
+      return n >= 0 ? [String(n + 1)] : [];
+    });
+    assert.ok(circled.join(",").includes(numbers.join(",")), `${id}: ${numbers} of ${circled}`);
+    // every wrong form of the text is struck through, every pronunciation set soft
+    const wrong = inlineTokens(r.text).filter((t) => t.kind === "wrong").length;
+    assert.equal(container.querySelectorAll("s.gram-wrong-inline").length, wrong, `${id}: wrong forms`);
+    const ipa = inlineTokens(r.text).filter((t) => t.kind === "ipa").length;
+    assert.equal(container.querySelectorAll(".gram-ipa").length, ipa, `${id}: IPA`);
+    assertNoRawMarks(container);
+    assertNoBlockInParagraph(container);
+    cleanup();
+  }
+});
+
+test("plain-text fallback: a point without sections (an older grammar.json) reads every rule text as before", async () => {
+  // the examples' word lookup may already be loaded by an earlier test: give it an atlas
+  const { AtlasContext } = await import("../../atlas/context");
+  const { evictingAtlas } = await import("../../test-atlas");
+  const atlas = evictingAtlas([]).atlas;
+  const point = data.points.find((p) => p.id === "contraction")!;
+  const bare: GrammarPoint = { ...point, rules: point.rules.map(({ lead: _lead, sections: _sections, ...r }) => r) };
+  const { container } = render(
+    <AtlasContext.Provider value={atlas}>
+      <PointView data={data} point={bare} onStart={() => {}} />
+    </AtlasContext.Provider>,
+  );
+  assert.equal(container.querySelector(".gram-rule-body.is-structured"), null);
+  bare.rules.forEach((r, i) => {
+    const card = document.getElementById(`gram-sec-r${i}`)!;
+    const body = card.querySelector(".gram-rule-body, .gram-rule-text")!;
+    assert.ok(body, `r${i}`);
+    const clone = body.cloneNode(true) as Element;
+    for (const n of clone.querySelectorAll(".gram-rule-step")) n.remove();
+    assert.equal(contentChars(clone.textContent ?? ""), contentChars(r.text), `r${i}`);
+  });
+  cleanup();
+  // the same point with its derived sections: blocks, and the same content
+  const { container: structured } = render(
+    <AtlasContext.Provider value={atlas}>
+      <PointView data={data} point={point} onStart={() => {}} />
+    </AtlasContext.Provider>,
+  );
+  assert.ok(structured.querySelectorAll(".gram-rule-body.is-structured").length >= 3);
+  assert.ok(structured.querySelector(".gram-blk-ex .gram-blk-fr[lang='fr']"));
+  assert.ok(structured.querySelector(".gram-blk-note.is-tip"));
 });

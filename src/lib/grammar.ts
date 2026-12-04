@@ -70,8 +70,10 @@ export interface GrammarRuleSection {
 export interface GrammarRule {
   h: string;
   /**
-   * The whole explanation as one text. For a structured rule it is built from lead + sections (build-grammar), so
-   * older clients, search, marks detection and drill generation read the same content.
+   * The whole explanation as one text, always present, so older clients, search, marks detection and drill
+   * generation read the same content. For a hand-written structure it is built from lead + sections (projectRuleText);
+   * otherwise it is the source and lead + sections, when present, are cut out of it at build time, each leaf a slice
+   * of this text (scripts/grammar/structure-rules.ts, proved lossless by scripts/grammar/reversibility.ts).
    */
   text: string;
   formula?: string[];
@@ -79,7 +81,7 @@ export interface GrammarRule {
   ex: ([string, string] | [string, string, string])[];
   /** A short lead-in before the sections (structured rules only). */
   lead?: string;
-  /** The explanation as ordered sections and blocks; text is its projection. */
+  /** The explanation as ordered sections and blocks: hand-written (text is its projection) or derived from text. */
   sections?: GrammarRuleSection[];
 }
 

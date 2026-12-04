@@ -4,7 +4,9 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 import { stripGrammarMarks, type GrammarData, type GrammarRuleSection } from "../../src/lib/grammar.ts";
 import { ruleBodyParts } from "../../src/pages/grammar/RichGrammar.tsx";
+import { sameJson } from "./reversibility.ts";
 import { checkSections, projectBlock, projectRuleText, sectionTexts } from "./sections.ts";
+import { ruleContract, structureRuleText } from "./structure-rules.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const read = (p: string) => JSON.parse(readFileSync(resolve(ROOT, p), "utf8"));
@@ -154,12 +156,25 @@ test("interrogation r1: lead + 4 sections; text is their projection and keeps ev
   assert.deepEqual([...kinds].sort(), ["contrast", "correction", "examples", "note", "rule"]);
 });
 
-test("every structured rule of the atlas is checked and its text is its projection", () => {
+test("every structured rule of the atlas is checked and meets one contract: hand-written (text is its projection) or derived (cut out of its text)", () => {
   const data: GrammarData = read("public/atlas/grammar.json");
+  const handWritten: string[] = [];
   for (const p of data.points)
     p.rules.forEach((r, i) => {
       if (!r.sections) return assert.equal(r.lead, undefined, `${p.id} r${i}`);
       assert.equal(checkSections(r.lead, r.sections), null, `${p.id} r${i}`);
-      assert.equal(r.text, projectRuleText(r.lead, r.sections), `${p.id} r${i}`);
+      const projected = r.text === projectRuleText(r.lead, r.sections);
+      const derived = sameJson({ lead: r.lead, sections: r.sections }, structureRuleText(r.text));
+      assert.ok(projected || derived, `${p.id} r${i}: neither the projection nor the derived structure`);
+      assert.equal(ruleContract(r, projected && !derived, projectRuleText, sameJson), null, `${p.id} r${i}`);
+      if (!derived) handWritten.push(`${p.id} r${i}`);
     });
+  // the only hand-written structure: its text is never derived again
+  assert.deepEqual(handWritten, ["interrogation r1"]);
+});
+
+test("checkSections: a star hidden in a mark is refused", () => {
+  assert.match(checkSections(undefined, [{ blocks: [{ kind: "examples", items: ["{v:*Peux-je}"] }] }]) ?? "", /inside a mark/);
+  assert.match(checkSections(undefined, [{ blocks: [{ kind: "rule", text: "不说 {v:*Peux-je}" }] }]) ?? "", /inside a mark/);
+  assert.equal(checkSections(undefined, [{ blocks: [{ kind: "rule", text: "不说 *{v:Peux-je}" }] }]), null);
 });
