@@ -1042,6 +1042,138 @@ try {
     assertCheck("Suite D: zero uncaught pageerrors across grammar E2E flows", gramErrors.length === 0, JSON.stringify(gramErrors));
     await ctxGram.close();
   }
+
+  // Suite E: 1280x900 big deck (>80 words): the windowed list keeps every row at one height (no note / a two-line
+  // mixed Chinese-French note / a sense picker), no drift down to the last row, and the last rows still work
+  {
+    const idx = await (await fetch(BASE + "atlas/index.json")).json();
+    // 100 words with distinct spellings (a row is found by its word)
+    const seen = new Set();
+    const words = idx.words.filter((w) => !seen.has(w[1]) && seen.add(w[1])).slice(0, 100);
+    const ids = words.map((w) => w[0]);
+    const multiAt = words.map((w, i) => (Array.isArray(w[8]) && w[8].length ? i : -1)).filter((i) => i >= 0);
+    const longNote = "常见搭配：l’afflux de vacanciers（度假人群涌入）、les vacanciers d'été（暑期度假者）；词源：由vacance加后缀-ier构成，读音/vakɑ̃sje/，注意阴性 vacancière。";
+    const note = {};
+    // the first row has no note; every other row from the second on, and the last two, have the long one
+    ids.forEach((id, i) => {
+      if (i > 0 && (i % 2 === 1 || i >= ids.length - 2)) note[id] = longNote;
+    });
+    // (deck ids: « d- » and 4–24 lower-case letters or digits)
+    const deck = { id: "d-e2ebig", name: "E2E 大卡组", created: 1700000000000, words: ids, note };
+    const prog = JSON.stringify({
+      version: 2,
+      datasetId: "francais-b2-lexicon",
+      started: 1700000000000,
+      target: 10,
+      cards: {},
+      essays: [],
+      essayNotes: [],
+      bookmarks: [],
+      hidden: [],
+      days: {},
+      typing: [],
+      session: null,
+      mistakes: [],
+      decks: [deck],
+    });
+    const ctxDeck = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "zh-CN" });
+    await ctxDeck.addInitScript(
+      ({ settings, prog, key }) => {
+        if (!sessionStorage.getItem("seeded")) {
+          localStorage.setItem("word-atlas:settings", settings);
+          localStorage.setItem(key, prog);
+          sessionStorage.setItem("seeded", "1");
+        }
+      },
+      { settings: SETTINGS_DEFAULT, prog, key: DATASET_KEY },
+    );
+    const pageD = await ctxDeck.newPage();
+    const deckErrors = [];
+    pageD.on("pageerror", (e) => deckErrors.push(e.message));
+    await pageD.goto(BASE + "#/decks?d=d-e2ebig", { waitUntil: "networkidle" });
+    await pageD.waitForSelector(".deck-words .deck-word-lex", { timeout: 15000 });
+    await pageD.waitForTimeout(300);
+
+    /** Every drawn row: its place in the deck, height, offset from where a fixed-height list puts it, and whether its note fits. */
+    const measure = () =>
+      pageD.evaluate((ids) => {
+        const ul = document.querySelector(".deck-words");
+        const rows = [...ul.querySelectorAll(":scope > .deck-word-lex")];
+        // windowed, the list's top padding stands for the rows above the window: a row's offset is its index × 68px
+        const ulTop = ul.getBoundingClientRect().top;
+        return {
+          virtual: rows.length < ids.length && parseFloat(ul.style.paddingBottom || "0") >= 0 && ul.style.paddingTop !== "",
+          drawn: rows.length,
+          rows: rows.map((li) => {
+            const word = li.querySelector(".deck-word-select")?.getAttribute("aria-label")?.replace(/^选择 /, "") ?? "";
+            const r = li.getBoundingClientRect();
+            const n = li.querySelector(".deck-note:not(.is-empty)");
+            const nr = n?.getBoundingClientRect();
+            return { word, top: r.top - ulTop, h: r.height, hasNote: !!n, noteFits: !nr || (nr.top >= r.top - 0.5 && nr.bottom <= r.bottom + 0.5), sense: !!li.querySelector(".deck-sense-btn") };
+          }),
+        };
+      }, ids);
+
+    const top = await measure();
+    assertCheck("Suite E: 1280px deck of 100 words is windowed", top.virtual, `drawn=${top.drawn}`);
+    const first = top.rows[0];
+    const withNote = top.rows.find((r) => r.hasNote);
+    const withSense = top.rows.find((r) => r.sense);
+    const hs = top.rows.map((r) => r.h);
+    assertCheck(
+      "Suite E: first row (no note) and rows with a two-line mixed note / a sense picker are all 68px",
+      Math.abs(first.h - 68) < 0.6 && withNote && withSense && hs.every((h) => Math.abs(h - 68) < 0.6) && !first.hasNote,
+      JSON.stringify({ first: first.h, note: withNote?.h, sense: withSense?.h, min: Math.min(...hs), max: Math.max(...hs) }),
+    );
+    assertCheck("Suite E: every drawn note stays inside its row (clamped, not cut by the next row)", top.rows.every((r) => r.noteFits), JSON.stringify(top.rows.filter((r) => !r.noteFits).map((r) => r.word)));
+
+    // to the end of the page: the window moves, the rows stay on their 68px grid, the last word is drawn
+    await pageD.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await pageD.waitForTimeout(400);
+    const bottom = await measure();
+    const wordIdx = (w) => words.findIndex((x) => x[1] === w);
+    const drift = bottom.rows.map((r) => r.top - wordIdx(r.word) * 68);
+    const last = bottom.rows[bottom.rows.length - 1];
+    assertCheck("Suite E: scrolled to the end, the last word is drawn last", last && wordIdx(last.word) === ids.length - 1 && last.hasNote, JSON.stringify(last));
+    assertCheck(
+      "Suite E: no drift: every drawn row sits at its index × 68px (top and bottom of the list)",
+      drift.every((d) => Math.abs(d - drift[0]) < 1) && Math.abs(drift[0]) < 1 && bottom.rows.every((r) => Math.abs(r.h - 68) < 0.6),
+      JSON.stringify({ drift: [Math.min(...drift), Math.max(...drift)], drawn: bottom.drawn }),
+    );
+    const lastBox = await pageD.evaluate(() => {
+      const rows = document.querySelectorAll(".deck-words > .deck-word-lex");
+      const r = rows[rows.length - 1].getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, vh: window.innerHeight };
+    });
+    assertCheck("Suite E: the last row is on screen at the end of the page", lastBox.top >= 0 && lastBox.bottom <= lastBox.vh, JSON.stringify(lastBox));
+
+    // the last rows work: a sense picker near the end picks another sense, the last note opens, saves and closes
+    const lastMulti = multiAt[multiAt.length - 1];
+    const multiWord = words[lastMulti][1];
+    const senseRow = pageD.locator(".deck-word-lex", { has: pageD.getByRole("checkbox", { name: `选择 ${multiWord}`, exact: true }) });
+    await senseRow.scrollIntoViewIfNeeded();
+    await senseRow.locator(".deck-sense-btn").click();
+    await pageD.waitForSelector(".deck-sense-menu [role=option]", { timeout: 5000 });
+    await pageD.locator(".deck-sense-menu [role=option]").nth(1).click();
+    await pageD.waitForTimeout(600);
+    const picked = await pageD.evaluate(({ key, id }) => JSON.parse(localStorage.getItem(key) || "{}").decks?.find((d) => d.id === "d-e2ebig")?.sense?.[id], { key: DATASET_KEY, id: ids[lastMulti] });
+    assertCheck("Suite E: a sense picker near the end of the windowed list picks sense 2", picked === 1, `word=${multiWord} sense=${picked}`);
+
+    await pageD.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await pageD.waitForTimeout(300);
+    const lastWord = words[ids.length - 1][1];
+    await pageD.getByRole("button", { name: `编辑 ${lastWord} 在此卡组的备注`, exact: true }).click();
+    const area = pageD.getByRole("textbox", { name: `${lastWord} 在这个卡组里的备注` });
+    await area.fill("末项备注：fin de liste");
+    await area.press("Control+Enter");
+    await pageD.waitForTimeout(300);
+    const savedNote = await pageD.evaluate(({ key, id }) => JSON.parse(localStorage.getItem(key) || "{}").decks?.find((d) => d.id === "d-e2ebig")?.note?.[id], { key: DATASET_KEY, id: ids[ids.length - 1] });
+    const after = await measure();
+    assertCheck("Suite E: the last row's note opens, saves and closes; the list is windowed again at 68px", savedNote === "末项备注：fin de liste" && after.virtual && after.rows.every((r) => Math.abs(r.h - 68) < 0.6), JSON.stringify({ savedNote, virtual: after.virtual }));
+    const ov = await pageD.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    assertCheck("Suite E: zero horizontal overflow and zero pageerrors on the big deck", ov && deckErrors.length === 0, JSON.stringify(deckErrors));
+    await ctxDeck.close();
+  }
 } finally {
   await browser.close();
 }

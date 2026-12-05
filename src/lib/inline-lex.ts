@@ -46,7 +46,12 @@ function isCjk(ch: string): boolean {
 const OPEN = new Set([0x28, 0xff08, 0x300c, 0xab, 0x201c, 0x2018, 0x5b, 0x3010, 0x300a].map((c) => String.fromCodePoint(c)));
 /** What a wrong form may hold: Latin letters, marks, digits, spaces (no-break ones too), apostrophes, hyphens, light punctuation. */
 const WRONG_CH = /[\p{Script=Latin}\p{M}0-9 \u00a0\u202f'’\-…?!.,/]/u;
-const KEEP_WORD = /^[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)+$/u;
+/**
+ * Kept on one line: a hyphenated word (« chassé-croisé »), a suffix with its hyphen (« -ier », « -tion »), a stem
+ * with the hyphen it ends with (« vacanc- »).
+ */
+const KEEP_WORD =
+  /^(?:-[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)*|[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)+|[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)*-)$/u;
 const KEEP_MAX = 24;
 /** Level and exam codes, Roman numerals: not French words. */
 const CODE = /^(?:[ABC][12]|DELF|DALF|TCF|TEF|TCFQ|TEFAQ|CECR|CECRL|TV5|RFI|IPA|[IVX]{1,5})$/;
@@ -129,10 +134,16 @@ function closesQuote(s: string, j: number): boolean {
     const open = s.lastIndexOf("‘", j - 1);
     return open >= 0 && s.indexOf("’", open + 1) === j;
   }
-  // a plain ' : an odd number of them before it (outside words) opened a quotation
-  let n = 0;
-  for (let k = 0; k < j; k++) if (s[k] === "'" && !(wordCh(s[k - 1]) && LATIN.test(s[k + 1] ?? ""))) n++;
-  return n % 2 === 1;
+  // a plain ' : walked from the start. Outside a quotation, one after a word is an elision (« l' 或 d' »), not an
+  // opening; inside one, one between two letters is an elision (« 'l'homme' »), any other closes it.
+  let inQuote = false;
+  for (let k = 0; k < j; k++) {
+    if (s[k] !== "'") continue;
+    if (!inQuote) {
+      if (!wordCh(s[k - 1])) inQuote = true;
+    } else if (!(wordCh(s[k - 1]) && LATIN.test(s[k + 1] ?? ""))) inQuote = false;
+  }
+  return inQuote;
 }
 
 /**

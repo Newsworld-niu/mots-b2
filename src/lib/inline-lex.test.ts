@@ -216,3 +216,31 @@ test("no-break spaces join a French phrase", () => {
   assert.deepEqual(toks("如 être\u00a0en\u00a0vacances 表示"), ["être\u00a0en\u00a0vacances"]);
   assert.deepEqual(toks("问句 Qu’est-ce\u202fque c’est 很常用"), ["Qu’est-ce\u202fque c’est"]);
 });
+
+test("a suffix and a stem stay on one line (keep), in inlineLex and in keepParts", () => {
+  const frOf = (s: string) => inlineLex(s).filter((t) => t.kind === "fr") as { raw: string; keep?: boolean }[];
+  const ier = frOf("由vacance加后缀-ier构成").find((t) => t.raw === "-ier");
+  assert.equal(ier?.keep, true);
+  assert.equal(frOf("词干vacanc-（不单用）")[0].keep, true);
+  assert.equal(frOf("后缀 -tion 表示动作")[0].keep, true);
+  assert.deepEqual(keepParts("-ier"), [{ raw: "-ier", keep: true }]);
+  assert.deepEqual(keepParts("vacanc-"), [{ raw: "vacanc-", keep: true }]);
+  assert.deepEqual(keepParts("-ier et -ière"), [
+    { raw: "-ier", keep: true },
+    { raw: " et ", keep: false },
+    { raw: "-ière", keep: true },
+  ]);
+  // a plain word or a lone hyphen is not « kept »
+  assert.deepEqual(keepParts("vacance"), [{ raw: "vacance", keep: false }]);
+  assert.deepEqual(keepParts("a - b"), [{ raw: "a - b", keep: false }]);
+  assert.equal(frOf("由vacance加")[0].keep, undefined);
+});
+
+test("plain ASCII quotes: a second elision is not taken for a closing quote", () => {
+  const toks = (s: string) => inlineLex(s).filter((t) => t.kind === "fr").map((t) => t.raw);
+  assert.deepEqual(toks("元音前用 l' 或 d'，不用 le"), ["l'", "d'", "le"]);
+  assert.deepEqual(toks("'l'表示"), ["l"], "a quoted « l »: the quote closes");
+  assert.deepEqual(toks("'l'homme'表示"), ["l'homme"]);
+  assert.deepEqual(toks("'site' 和 l' 和 d'"), ["site", "l'", "d'"]);
+  for (const s of ["元音前用 l' 或 d'，不用 le", "'l'表示", "'l'homme'表示", "'site' 和 l' 和 d'"]) assert.equal(joined(inlineLex(s)), s);
+});
