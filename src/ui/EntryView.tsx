@@ -12,7 +12,8 @@ import { Illustration } from "./Illustration";
 import { Speak, SpeakBoth } from "./Speak";
 import { shareWord } from "./share";
 import { closeWord, href, openWord } from "../lib/router";
-import { addToDeck, createDeck, dropMainSense, findExact, hideExample, hideSense, isCustomId, ownParts, removeFromCard, removeFromDeck, restoreExamples, restoreSenses } from "../store/decks";
+import { addToDeck, createDeck, dropMainSense, findExact, hideExample, hideSense, isCustomId, ownParts, removeFromCard, removeFromDeck, restoreExamples, restoreSenses, type CardPart } from "../store/decks";
+import { toast } from "./Toast";
 import { WordForm } from "./WordForm";
 import { AiExplain } from "./AiExplain";
 import { ready, useAiConfig } from "../ai/config";
@@ -24,6 +25,8 @@ import { useConj } from "../atlas/conj";
 
 /** Examples are numbered, not tagged by source; Tatoeba sentences keep their attribution (CC BY 2.0 FR). */
 const TATOEBA = "Tatoeba";
+/** The parts of a card as the learner knows them (for a removal that cannot be stored). */
+const PART_LABEL: Record<CardPart, string> = { col: "常用搭配", syn: "近义词", ant: "反义词", fam: "词族", tip: "注意点" };
 const ART_TITLE: Record<string, string> = { un: "阳性名词", une: "阴性名词", "un/une": "阴阳同形", des: "复数形式" };
 
 import { Highlight, Pronounce } from "./WordText";
@@ -164,9 +167,17 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
     const anchor = e.currentTarget.closest<HTMLElement>(".block, .senses, .tip, .entry-body") ?? e.currentTarget;
     keepInView(anchor, action, rootRef.current, entry);
   };
+  /** × on a collocation, related word or note line: when the card cannot be stored without losing something, it stays and says why. */
+  const remove = (what: Parameters<typeof removeFromCard>[1]) => {
+    const res = removeFromCard(entry.id, what, entry);
+    if (res.removed) return;
+    cancelKeepInView(rootRef.current);
+    if (res.blockedBy?.length)
+      toast(`${res.blockedBy.map((k) => PART_LABEL[k]).join("、")}超过单栏上限，不能单独移除词库自带的内容。请先移除几条自己添加的，再试。`, "warn");
+  };
   const rm = (what: Parameters<typeof removeFromCard>[1]) =>
     canRemove && (
-      <button className="own-rm" onClick={(e) => keep(e, () => removeFromCard(entry.id, what, entry))} aria-label="从卡片上移除" title="从卡片上移除">
+      <button className="own-rm" onClick={(e) => keep(e, () => remove(what))} aria-label="从卡片上移除" title="从卡片上移除">
         <X size={13} />
       </button>
     );

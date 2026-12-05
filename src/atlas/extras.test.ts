@@ -511,3 +511,101 @@ test("two own examples with the same French: × on the second takes the second o
   }
   resetProgress();
 });
+
+test("× on an atlas item of a card fuller than a part may be stored: nothing is lost, nothing changes, the full parts are named", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addManyToCard, removeFromCard } = await import("../store/decks.ts");
+  const { store, resetProgress, MAX_TIP } = await import("../store/store.ts");
+  const base = { id: "plein2", w: "plein", uk: "", us: "", m: 0, senses: [{ pos: "adj.", zh: "满的", en: "" }], ex: [], col: ["en plein air｜在户外"], syn: ["rempli"], ant: ["vide"], fam: ["plénitude"], tip: "词库提示", cefr: "A2", topic: "" } as unknown as Entry;
+  const edit = () => store.get().progress.edits?.plein2;
+  const shown = () => (edit() ? editedEntry(base, edit()!) : base);
+  const own12 = Array.from({ length: 12 }, (_, i) => `syn${i + 1}`);
+
+  // 1 atlas near word + 12 own: taking the atlas note off would store 13 near words
+  resetProgress();
+  assert.equal(addManyToCard("plein2", own12.map((syn) => ({ syn })), shown()).added, 12);
+  assert.equal(shown().syn.length, 13);
+  let before = store.get().progress;
+  assert.deepEqual(removeFromCard("plein2", { tip: "词库提示" }, shown()), { removed: false, blockedBy: ["syn"] });
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.equal(edit()?.replaceContent, undefined);
+  assert.equal(shown().syn.at(-1), "syn12", "the 12th own near word is kept");
+  assert.equal(shown().tip, "词库提示");
+
+  // an own near word comes off its own list: the card is not replaced, nothing else changes
+  assert.deepEqual(removeFromCard("plein2", { syn: "syn12" }, shown()), { removed: true });
+  assert.equal(edit()?.replaceContent, undefined);
+  assert.deepEqual(shown().syn, ["rempli", ...own12.slice(0, 11)]);
+  assert.equal(shown().tip, "词库提示");
+  // 12 left in all: the atlas note can go now, everything else kept
+  assert.deepEqual(removeFromCard("plein2", { tip: "词库提示" }, shown()), { removed: true });
+  assert.equal(edit()?.replaceContent, true);
+  assert.deepEqual(shown().syn, ["rempli", ...own12.slice(0, 11)]);
+  assert.deepEqual(shown().col, ["en plein air｜在户外"]);
+  assert.equal(shown().tip, "");
+  assert.deepEqual(shown().fam, ["plénitude"], "the family left to the atlas");
+  assert.equal("fam" in edit()!, false);
+
+  // 8 own collocations + the atlas's, a full own note + the atlas's: taking the atlas near word off is refused
+  resetProgress();
+  const cols = Array.from({ length: 8 }, (_, i) => ({ col: `col ${i + 1}｜搭配${i + 1}` }));
+  const full = "注".repeat(MAX_TIP);
+  assert.equal(addManyToCard("plein2", [...cols, { tip: full }], shown()).added, 9);
+  assert.equal(shown().col.length, 9);
+  before = store.get().progress;
+  assert.deepEqual(removeFromCard("plein2", { syn: "rempli" }, shown()), { removed: false, blockedBy: ["col", "tip"] });
+  assert.equal(store.get().progress, before);
+  assert.deepEqual([shown().syn, shown().col.at(-1), shown().tip.endsWith("词库提示")], [["rempli"], "en plein air｜在户外", true]);
+  // the family is never part of the replaced card: taking a family word off works on a full card
+  assert.deepEqual(removeFromCard("plein2", { fam: "plénitude" }, shown()), { removed: true });
+  assert.deepEqual(edit()?.fam, []);
+  assert.equal(edit()?.replaceContent, undefined);
+  assert.equal(edit()?.col?.length, 8);
+  assert.equal(edit()?.tip, full);
+  // own collocation and own note line come off their own lists
+  assert.deepEqual(removeFromCard("plein2", { col: "col 8｜搭配8" }, shown()), { removed: true });
+  assert.deepEqual(removeFromCard("plein2", { tip: full }, shown()), { removed: true });
+  assert.equal(edit()?.replaceContent, undefined);
+  assert.deepEqual([edit()?.col?.length, edit()?.tip, shown().tip], [7, undefined, "词库提示"]);
+  // within the limits again: the atlas near word goes, and nothing else does
+  assert.deepEqual(removeFromCard("plein2", { syn: "rempli" }, shown()), { removed: true });
+  assert.equal(edit()?.replaceContent, true);
+  assert.deepEqual(shown().syn, []);
+  assert.deepEqual(shown().col, [...cols.slice(0, 7).map((c) => c.col), "en plein air｜在户外"]);
+  assert.equal(shown().tip, "词库提示");
+  assert.deepEqual(shown().fam, [], "the family taken off stays off");
+  resetProgress();
+});
+
+test("× on an atlas item: one more than a part holds is refused, exactly as many is fine; real atlas repeats and spaces are no reason to refuse", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addManyToCard, removeFromCard } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  const own12 = Array.from({ length: 12 }, (_, i) => ({ syn: `mien${i + 1}` }));
+  for (const [atlasSyn, ok] of [[["a1", "a2"], false], [["a1"], true]] as const) {
+    resetProgress();
+    const base = { id: "w2", w: "w", m: 0, senses: [{ pos: "n.", zh: "词", en: "" }], ex: [], col: [], syn: [...atlasSyn], ant: [], fam: [], tip: "" } as unknown as Entry;
+    const shown = () => (store.get().progress.edits?.w2 ? editedEntry(base, store.get().progress.edits!.w2) : base);
+    addManyToCard("w2", own12, shown());
+    const before = store.get().progress;
+    const res = removeFromCard("w2", { syn: "a1" }, shown());
+    if (ok) {
+      assert.deepEqual(res, { removed: true });
+      assert.deepEqual(shown().syn, own12.map((x) => x.syn), "12 own near words left, all kept");
+    } else {
+      assert.deepEqual(res, { removed: false, blockedBy: ["syn"] });
+      assert.equal(store.get().progress, before);
+    }
+  }
+
+  // like bulletin (a near word twice) and the families with a trailing space: removing still works, nothing cut
+  resetProgress();
+  const base = { id: "bull", w: "bulletin", m: 0, senses: [{ pos: "n.m.", zh: "公报", en: "" }], ex: [], col: ["bulletin météo｜天气预报"], syn: ["rapport", "communiqué", "rapport"], ant: [], fam: ["bulle ", "bulletiner"], tip: "提示" } as unknown as Entry;
+  assert.deepEqual(removeFromCard("bull", { col: "bulletin météo｜天气预报" }, base), { removed: true });
+  let shown = editedEntry(base, store.get().progress.edits!.bull);
+  assert.deepEqual([shown.col, shown.syn, shown.tip], [[], ["rapport", "communiqué"], "提示"]);
+  assert.deepEqual(removeFromCard("bull", { fam: "bulletiner" }, shown), { removed: true });
+  shown = editedEntry(base, store.get().progress.edits!.bull);
+  assert.deepEqual(shown.fam, ["bulle"]);
+  resetProgress();
+});

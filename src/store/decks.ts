@@ -764,42 +764,105 @@ export function addToCard(id: string, add: CardItem, shown?: Entry): boolean {
   return addManyToCard(id, [add], shown).added > 0;
 }
 
+/** A part of a card that removing an atlas item may have to store whole. */
+export type CardPart = "col" | "tip" | "syn" | "ant" | "fam";
+
+/** What removeFromCard did: `blockedBy`, the parts that could not be stored whole (nothing was changed then). */
+export interface RemoveResult {
+  removed: boolean;
+  blockedBy?: CardPart[];
+}
+
+const strip = (s: string) => s.replace(/\s+/g, "");
 /**
- * Remove content from any card; bundled suggestions use a persisted replacement. What the learner added goes one item
- * at a time: a meaning is named by its Chinese, or by its part of speech and Chinese to tell two apart.
+ * Whether a list can be stored as it is: no item cut by the cleaning that stores it (blank ones and repeats may go),
+ * and what is left fits the part.
+ */
+const storesWhole = (list: string[], clean: (x: string) => string | null, max: number) => {
+  const kept = new Set<string>();
+  for (const x of list) {
+    if (!x.trim()) continue;
+    const c = clean(x);
+    if (c === null || strip(c) !== strip(x)) return false;
+    kept.add(c);
+  }
+  return kept.size <= max;
+};
+const cleanCol = (x: string) => cleanCollocations([x])?.[0] ?? null;
+
+/**
+ * Remove content from any card. What the learner added goes one item at a time: a meaning is named by its Chinese,
+ * or by its part of speech and Chinese to tell two apart. On an atlas card shown as `shown`, an item the atlas has
+ * makes the card as shown the card's content (replaceContent), less that item; it is done only when every part can be
+ * stored whole (a part fuller than it may be stored is `blockedBy`, and nothing changes). What the learner added
+ * themselves, and the family (never replaced with the rest), are taken off their own list.
  */
 export function removeFromCard(
   id: string,
   rm: { col?: string; tip?: string; ex?: string | (UserExample & { index?: number }); sense?: string | OwnSense; syn?: string; ant?: string; fam?: string },
   shown?: Entry,
-) {
+): RemoveResult {
   if (shown && !isCustomId(id) && (rm.col || rm.tip || rm.syn || rm.ant || rm.fam)) {
-    // the card as shown becomes the card's content, less the one item clicked (a line twice on it loses one)
     const cut = <T,>(list: T[], i: number) => [...list.slice(0, i), ...list.slice(i + 1)];
     const old = store.get().progress.edits?.[id];
-    const next = { ...old, replaceContent: true, col: shown.col, tip: shown.tip, syn: shown.syn, ant: shown.ant, fam: shown.fam };
-    let hit = false;
+    const shownTip = tipLines(shown.tip);
+    // where the clicked items are on the card as shown (a line twice on it loses one)
+    const at: Partial<Record<CardPart, number>> = {};
     for (const k of ["col", "syn", "ant", "fam"] as const) {
       const v = rm[k];
       if (!v) continue;
       const i = shown[k].indexOf(v);
-      if (i >= 0) {
-        next[k] = cut(shown[k], i);
-        hit = true;
-      }
+      if (i >= 0) at[k] = i;
     }
     if (rm.tip) {
-      const lines = tipLines(shown.tip);
-      let i = lines.indexOf(rm.tip);
-      if (i < 0) i = lines.indexOf(rm.tip.trim());
-      if (i >= 0) {
-        next.tip = cut(lines, i).join("\n");
-        hit = true;
-      }
+      let i = shownTip.indexOf(rm.tip);
+      if (i < 0) i = shownTip.indexOf(rm.tip.trim());
+      if (i >= 0) at.tip = i;
     }
     // nothing named is on the card: nothing stored
-    if (hit) setWordEdit(id, next);
-    return;
+    if (!Object.keys(at).length) return { removed: false };
+
+    const next: WordEdit = { ...old };
+    const blockedBy: CardPart[] = [];
+    // the family is the learner's list or the atlas's whole (merge.ts), never part of replaceContent
+    if (at.fam !== undefined) {
+      const fam = cut(shown.fam, at.fam);
+      if (storesWhole(fam, cleanRelated, MAX_RELATED)) next.fam = fam;
+      else blockedBy.push("fam");
+    }
+    // an item only the learner added: off their own list, the atlas's part of the card untouched
+    const ownLines = tipLines(old?.tip);
+    const ownOnly = (k: CardPart): boolean => {
+      if (old?.replaceContent) return false;
+      if (k === "tip") return at.tip! < ownLines.length && ownLines.every((x, i) => shownTip[i] === x);
+      if (k === "fam") return true;
+      const v = rm[k]!;
+      const orig = shown.orig?.[k];
+      return !!orig && !orig.includes(v) && !!old?.[k]?.includes(v);
+    };
+    const parts = (["col", "syn", "ant", "tip"] as const).filter((k) => at[k] !== undefined);
+    if (parts.every(ownOnly)) {
+      for (const k of parts) {
+        if (k === "tip") next.tip = cut(ownLines, at.tip!).join("\n");
+        else next[k] = cut(old![k]!, old![k]!.indexOf(rm[k]!));
+      }
+    } else {
+      // an atlas item: the card as shown becomes its content, every part of it stored whole or not at all
+      const content = {
+        col: at.col !== undefined ? cut(shown.col, at.col) : shown.col,
+        syn: at.syn !== undefined ? cut(shown.syn, at.syn) : shown.syn,
+        ant: at.ant !== undefined ? cut(shown.ant, at.ant) : shown.ant,
+        tip: (at.tip !== undefined ? cut(shownTip, at.tip) : shownTip).join("\n"),
+      };
+      if (!storesWhole(content.col, cleanCol, MAX_COLLOCATIONS)) blockedBy.push("col");
+      if (content.tip.length > MAX_TIP) blockedBy.push("tip");
+      if (!storesWhole(content.syn, cleanRelated, MAX_RELATED)) blockedBy.push("syn");
+      if (!storesWhole(content.ant, cleanRelated, MAX_RELATED)) blockedBy.push("ant");
+      Object.assign(next, { replaceContent: true }, content);
+    }
+    if (blockedBy.length) return { removed: false, blockedBy };
+    setWordEdit(id, next);
+    return { removed: true };
   }
   const o = ownParts(store.get().progress, id);
   const next: OwnParts = { ...o };
@@ -850,6 +913,7 @@ export function removeFromCard(
   for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = dropOne(k, o[k], rm[k], sameText);
   // nothing named is on the card: nothing stored, nothing told
   if (changed) saveOwn(id, next);
+  return { removed: changed };
 }
 
 /** Take one of the atlas's own senses off a word's card (a better one was added); 恢复 brings them back. */

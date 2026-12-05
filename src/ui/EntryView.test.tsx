@@ -11,11 +11,12 @@ import type { Atlas } from "../atlas/types";
 import { setBaseFamiliesForTest } from "../lib/families";
 import { setAiCacheForTest } from "../ai/cache";
 import { cancelKeepInView, resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
-import { addToCard, createCustomWord, setWordEdit } from "../store/decks";
+import { addManyToCard, addToCard, createCustomWord, setWordEdit } from "../store/decks";
 import { flush, resetProgress, store, useStore } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
 import { keepInView } from "./AiExplain";
 import { EntryView } from "./EntryView";
+import { Toasts } from "./Toast";
 
 const realFetch = globalThis.fetch;
 
@@ -419,4 +420,42 @@ test("× in a card (detail): a 注意点 twice on an atlas card loses one line; 
     assert.deepEqual(shown(), ["您好！"], `${kind}: the second example is gone from the card`);
     assert.deepEqual(ex(), [two[0]], `${kind}: and from the store`);
   }
+});
+
+test("× in a card fuller than a part may be stored: the atlas line stays, the store is untouched and a toast names the full part; an own near word still goes", async () => {
+  const fake = evictingAtlas([testEntry("plein", "plein", "满的", { syn: ["rempli"], tip: "词库提示" })]);
+  const own = Array.from({ length: 12 }, (_, i) => ({ syn: `mien${i + 1}` }));
+  render(
+    <>
+      <Shell base={fake.atlas} id="plein" mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  act(() => void addManyToCard("plein", own, fake.atlas.peek("plein")));
+  await frame();
+  const tipTexts = () => [...document.querySelectorAll(".tip-list li")].map((li) => li.textContent);
+  const synCount = () => document.querySelectorAll(".rel-item").length;
+  assert.deepEqual(tipTexts(), ["词库提示"]);
+  assert.equal(synCount(), 13);
+  const before = store.get().progress;
+  act(() => fireEvent.click(document.querySelector<HTMLElement>(".tip-list li .own-rm")!));
+  await frame();
+  assert.deepEqual(tipTexts(), ["词库提示"], "the atlas line is still on the card");
+  assert.equal(synCount(), 13, "no near word lost");
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.match(document.querySelector(".toast-warn")?.textContent ?? "", /近义词超过单栏上限/);
+
+  // an own near word comes off; the card is not replaced
+  const mine = [...document.querySelectorAll<HTMLElement>(".rel-item")].find((x) => x.textContent?.includes("mien12"))!;
+  act(() => fireEvent.click(mine.querySelector<HTMLElement>(".own-rm")!));
+  await frame();
+  assert.equal(synCount(), 12);
+  assert.equal(store.get().progress.edits?.plein?.syn?.length, 11);
+  assert.equal(store.get().progress.edits?.plein?.replaceContent, undefined);
+  // and now the atlas line can go
+  act(() => fireEvent.click(document.querySelector<HTMLElement>(".tip-list li .own-rm")!));
+  await frame();
+  assert.deepEqual(tipTexts(), []);
+  assert.equal(synCount(), 12);
 });

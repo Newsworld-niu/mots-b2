@@ -53,8 +53,12 @@ export interface Entry {
   note?: string;
   /** Media bit flags, see MEDIA. */
   m: number;
-  /** On an entry the learner changed: the atlas's own glosses (by sense) and examples, to edit from or restore. */
-  orig?: { senses: string[]; ex: Example[] };
+  /**
+   * On an entry the learner changed: the atlas's own glosses (by sense) and examples, to edit from or restore, and
+   * its own collocations, near and opposite words and note (to tell what the learner added from what the atlas has).
+   * In memory only, never stored.
+   */
+  orig?: { senses: string[]; ex: Example[]; col?: string[]; syn?: string[]; ant?: string[]; tip?: string };
   /** Sources the entry was taken from. */
   sources?: SourceRef[];
   /** "estimated": band inferred from the source books' stated level (推定), not checked per word. */
