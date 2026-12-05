@@ -292,3 +292,58 @@ test("an explanation read back or answered is cleaned: bad lines dropped, missin
   // summary only is an explanation too
   assert.deepEqual(normalizeExplanation({ summary: "只有小结" })?.summary, "只有小结");
 });
+
+test("one matching rule for a single item, the batch and removal: loose meanings, cut lengths, points on one line, « 小结: »", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addManyToCard, cardItemPresence, extractExplanationItems, ownParts, planAddItems, removeFromCard } = await import("../store/decks.ts");
+  const { normalizeExplanation } = await import("../ai/tasks/lexicon.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const own = () => ownParts(store.get().progress, "plein");
+
+  // a point over several lines is one point: joined when read, so single and batch write the same line
+  const d = normalizeExplanation({ summary: "小结: 满的", tips: ["甲\n乙"] })!;
+  assert.deepEqual(d.tips, ["甲 乙"]);
+  assert.deepEqual(extractExplanationItems(d).map((x) => x.tip), ["小结：满的", "甲 乙"], "« 小结: » with a half-width colon is not labelled twice");
+  assert.deepEqual(extractExplanationItems({ ...d, summary: "小结：满的" }).map((x) => x.tip)[0], "小结：满的");
+  addManyToCard("plein", [{ tip: d.tips[0] }]);
+  assert.equal(addManyToCard("plein", extractExplanationItems(d)).added, 1, "only the summary is new");
+  assert.deepEqual(own().tip?.split("\n"), ["甲 乙", "小结：满的"]);
+  assert.deepEqual(cardItemPresence(own(), undefined, { tip: "甲\n乙" }), { mine: true, card: false });
+  removeFromCard("plein", { tip: "甲\n乙" });
+  assert.deepEqual(own().tip?.split("\n"), ["小结：满的"]);
+  // a raw point over several lines given to the store directly is the same one line, never split into two
+  assert.equal(addManyToCard("plein", [{ tip: "甲\n乙" }]).added, 1);
+  assert.deepEqual(own().tip?.split("\n"), ["小结：满的", "甲 乙"]);
+  assert.equal(addManyToCard("plein", [{ tip: "甲 乙" }]).added, 0, "the same point either way");
+  removeFromCard("plein", { tip: "甲 乙" });
+  assert.deepEqual(own().tip?.split("\n"), ["小结：满的"]);
+
+  // meanings: half- and full-width semicolons, spaces, case are one meaning, both ways
+  addManyToCard("plein", [{ sense: { pos: "adj.", zh: "满的；充满的" } }]);
+  assert.deepEqual(cardItemPresence(own(), undefined, { sense: { pos: "adj.", zh: "满的; 充满的" } }), { mine: true, card: false });
+  assert.equal(planAddItems(own(), undefined, [{ sense: { pos: "adj.", zh: "满的;充满的" } }], true).alreadyPresent, 1);
+  removeFromCard("plein", { sense: "满的;充满的" });
+  assert.deepEqual(own().senses ?? [], []);
+
+  // too long: stored cut, then found and removed by what was clicked
+  const longEx = "Il est plein ".repeat(40);
+  const longZh = "满".repeat(320);
+  const longRel = `plein-${"x".repeat(110)} (很长的解释)`;
+  const longCol = `${"y".repeat(120)}｜搭配`;
+  addManyToCard("plein", [{ ex: { fr: longEx, zh: "" } }, { sense: { pos: "", zh: longZh } }, { syn: longRel }, { col: longCol }]);
+  assert.equal(own().ex?.[0].fr.length, 400);
+  assert.equal(own().senses?.[0].zh.length, 300);
+  for (const item of [{ ex: { fr: longEx, zh: "" } }, { sense: { pos: "", zh: longZh } }, { syn: longRel }, { col: longCol }])
+    assert.deepEqual(cardItemPresence(own(), undefined, item), { mine: true, card: false }, Object.keys(item)[0]);
+  removeFromCard("plein", { ex: longEx, sense: longZh, syn: longRel, col: longCol });
+  assert.deepEqual([own().ex ?? [], own().senses ?? [], own().syn ?? [], own().col ?? []], [[], [], [], []]);
+
+  // shown on the card anyway (the atlas's own): card, not mine
+  const shown = { id: "plein", w: "plein", senses: [{ pos: "adj.", zh: "满的", en: "" }], ex: [{ en: "C'est plein.", zh: "" }], col: ["à plein temps｜全职"], fam: [], syn: [], ant: [], tip: "注意\n第二点", cefr: "B1", topic: "", m: 0 } as unknown as Entry;
+  assert.deepEqual(cardItemPresence({}, shown, { col: "à plein temps" }), { mine: false, card: true });
+  assert.deepEqual(cardItemPresence({}, shown, { tip: "第二点" }), { mine: false, card: true });
+  assert.deepEqual(cardItemPresence({}, shown, { tip: "第二" }), { mine: false, card: false }, "whole lines only");
+  assert.deepEqual(cardItemPresence({}, shown, { ex: { fr: " c'est PLEIN. ", zh: "" } }), { mine: false, card: true });
+  resetProgress();
+});

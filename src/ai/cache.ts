@@ -22,7 +22,10 @@ export function setAiCacheForTest(m: Map<string, unknown> | null) {
 
 export const cacheGet = <T,>(key: string): Promise<T | null> =>
   testCache ? Promise.resolve((testCache.get(key) as T | undefined) ?? null) : run<T>("readonly", (s) => s.get(key) as IDBRequest<T>);
-/** Keep an answer; true once it is stored (IndexedDB missing, full or refusing gives false: shown, not kept). */
+/**
+ * Keep an answer; true once its transaction has committed (IndexedDB missing, full, refusing, or aborting while it
+ * commits gives false: shown, not kept).
+ */
 export const cachePut = (key: string, value: unknown): Promise<boolean> => {
   if (testCache) {
     try {
@@ -32,9 +35,6 @@ export const cachePut = (key: string, value: unknown): Promise<boolean> => {
       return Promise.resolve(false);
     }
   }
-  return run("readwrite", (s) => s.put(value, key)).then(
-    (r) => r !== null,
-    () => false,
-  );
+  return cacheIdb.commit(STORE, (s) => s.put(value, key)).catch(() => false);
 };
 export const cacheDelete = (key: string) => (testCache ? Promise.resolve(void testCache.delete(key)) : run("readwrite", (s) => s.delete(key)));

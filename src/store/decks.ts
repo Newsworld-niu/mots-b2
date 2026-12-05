@@ -485,7 +485,6 @@ function saveOwn(id: string, o: OwnParts) {
   setWordEdit(id, patch);
 }
 
-const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** The French part of a collocation ("French｜中文") or of a related word ("mot (中文)"). */
 export const headOf = (x: string) => x.split("｜")[0].replace(/\s*[（(].*[)）]\s*$/, "").trim();
 /** The lines of a 注意点, each one point. */
@@ -520,7 +519,9 @@ export interface AddPlan {
 }
 
 /** A meaning compared loosely: case, spaces and half / full-width semicolons do not count. */
-const senseKey = (zh: string) => zh.trim().toLowerCase().replace(/;/g, "；").replace(/\s+/g, "");
+export const senseKey = (zh: string) => zh.trim().toLowerCase().replace(/;/g, "；").replace(/\s+/g, "");
+/** A text on one line: a 注意点 is one point per line, so a point written over several lines is joined back. */
+export const oneLine = (t: string) => t.replace(/\s*\n+\s*/g, " ").trim();
 
 /** One item cleaned as the store keeps it, or null when nothing is left. */
 function cleanItem(kind: CardKind, v: CardItem[CardKind]): CardItem[CardKind] | null {
@@ -542,7 +543,7 @@ function cleanItem(kind: CardKind, v: CardItem[CardKind]): CardItem[CardKind] | 
     case "col":
       return cleanCollocations([v as string])?.[0] ?? null;
     case "tip": {
-      const t = (v as string).trim();
+      const t = oneLine(v as string);
       return t || null;
     }
     default: {
@@ -553,6 +554,53 @@ function cleanItem(kind: CardKind, v: CardItem[CardKind]): CardItem[CardKind] | 
 }
 
 const KINDS: CardKind[] = ["sense", "ex", "col", "syn", "ant", "fam", "tip"];
+
+/** What two cleaned items of one kind are the same by: a meaning loosely, an example by its French, a 注意点 by the whole line, the rest by their French head. */
+function keyOf(kind: CardKind, v: CardItem[CardKind]): string {
+  if (kind === "sense") return senseKey((v as OwnSense).zh);
+  if (kind === "ex") return (v as UserExample).fr.trim().toLowerCase();
+  if (kind === "tip") return v as string;
+  return headOf(v as string).toLowerCase();
+}
+
+/** The keys of what the learner put in one part of a card (stored values: already clean). */
+function ownKeys(o: OwnParts, kind: CardKind): string[] {
+  if (kind === "sense") return (o.senses ?? []).map((x) => keyOf(kind, x));
+  if (kind === "ex") return (o.ex ?? []).map((x) => keyOf(kind, x));
+  if (kind === "tip") return tipLines(o.tip);
+  return (o[kind] ?? []).map((x) => keyOf(kind, x));
+}
+
+/** The keys of one part of the card as shown (the atlas's own text with the learner's in it). */
+function shownKeys(e: Entry | undefined, kind: CardKind): string[] {
+  if (!e) return [];
+  if (kind === "sense") return e.senses.map((x) => senseKey(x.zh));
+  if (kind === "ex") return e.ex.map((x) => x.en.trim().toLowerCase());
+  if (kind === "tip") return tipLines(e.tip);
+  return e[kind].map((x) => keyOf(kind, x));
+}
+
+/** The first part an item fills, with its value cleaned as stored, or null when it holds nothing. */
+function firstPart(item: CardItem): { kind: CardKind; value: CardItem[CardKind] } | null {
+  for (const kind of KINDS) {
+    const raw = item[kind];
+    if (raw === undefined || raw === null || raw === "") continue;
+    const value = cleanItem(kind, raw);
+    if (value !== null) return { kind, value };
+  }
+  return null;
+}
+
+/**
+ * Whether one item is on a card: put there by the learner (`mine`, removable) or shown on it anyway (`card`). The
+ * same cleaning and matching as planAddItems and removeFromCard, so a button's state is what adding or removing does.
+ */
+export function cardItemPresence(own: OwnParts, shown: Entry | undefined, item: CardItem): { mine: boolean; card: boolean } {
+  const part = firstPart(item);
+  if (!part) return { mine: false, card: false };
+  const k = keyOf(part.kind, part.value);
+  return { mine: ownKeys(own, part.kind).includes(k), card: shownKeys(shown, part.kind).includes(k) };
+}
 
 /**
  * Plan putting `items` on a card, in order: each one cleaned as it would be stored, then left out when the card has
@@ -572,16 +620,16 @@ export function planAddItems(own: OwnParts, shown: Entry | undefined, items: Car
     for (const kind of KINDS) {
       const raw = item[kind];
       if (raw === undefined || raw === null || raw === "") continue;
-      // a 注意点 of several lines: each line is one point
-      const values = kind === "tip" ? tipLines(raw as string) : [raw];
-      for (const value of values) {
-        const v = cleanItem(kind, value);
+      // one item is one value (a 注意点 written over several lines is one point, joined on one line by cleanItem, as
+      // cardItemPresence and removeFromCard read it)
+      {
+        const v = cleanItem(kind, raw);
         if (v === null) continue;
         plan.totalValid++;
         if (kind === "sense") {
           const s = v as OwnSense;
           const have = next.senses ?? [];
-          if (have.some((x) => senseKey(x.zh) === senseKey(s.zh)) || shown?.senses.some((x) => senseKey(x.zh) === senseKey(s.zh))) plan.alreadyPresent++;
+          if (ownKeys(next, kind).includes(keyOf(kind, s)) || shownKeys(shown, kind).includes(keyOf(kind, s))) plan.alreadyPresent++;
           else if (have.length >= MAX_OWN_SENSES) plan.skippedFull++;
           else {
             next.senses = [...have, s];
@@ -590,7 +638,7 @@ export function planAddItems(own: OwnParts, shown: Entry | undefined, items: Car
         } else if (kind === "ex") {
           const x = v as UserExample;
           const have = next.ex ?? [];
-          if (have.some((e) => same(e.fr, x.fr)) || shown?.ex.some((e) => same(e.en, x.fr))) plan.alreadyPresent++;
+          if (ownKeys(next, kind).includes(keyOf(kind, x)) || shownKeys(shown, kind).includes(keyOf(kind, x))) plan.alreadyPresent++;
           else if (have.length >= MAX_EXAMPLES) plan.skippedFull++;
           else {
             // after the learner's other examples: the first example is the one cloze and dictation use
@@ -600,7 +648,7 @@ export function planAddItems(own: OwnParts, shown: Entry | undefined, items: Car
         } else if (kind === "tip") {
           const line = v as string;
           const have = tipLines(next.tip);
-          if (have.includes(line) || tipLines(shown?.tip).includes(line)) plan.alreadyPresent++;
+          if (have.includes(line) || shownKeys(shown, kind).includes(line)) plan.alreadyPresent++;
           else {
             const tip = [...have, line].join("\n");
             if (tip.length > MAX_TIP) plan.skippedFull++;
@@ -614,8 +662,8 @@ export function planAddItems(own: OwnParts, shown: Entry | undefined, items: Car
           const max = k === "col" ? MAX_COLLOCATIONS : MAX_RELATED;
           // an atlas word's family replaces the atlas's own once stored: start from what the card shows
           const have = k === "fam" && isAtlas && next.fam === undefined ? shown?.fam ?? [] : next[k] ?? [];
-          const head = headOf(v as string);
-          if (have.some((x) => same(headOf(x), head)) || shown?.[k].some((x) => same(headOf(x), head))) plan.alreadyPresent++;
+          const key = keyOf(k, v);
+          if (have.some((x) => keyOf(k, x) === key) || shownKeys(shown, k).includes(key)) plan.alreadyPresent++;
           else if (have.length >= max) plan.skippedFull++;
           else {
             next[k] = [...have, v as string];
@@ -643,9 +691,8 @@ export function addManyToCard(id: string, items: CardItem[], shown?: Entry): Add
   return plan;
 }
 
-/** A lead label (« 小结： ») in front of a line, not twice. */
-const withLead = (lead: string, text: string) => `${lead}${text.startsWith(lead) ? text.slice(lead.length).trim() : text}`;
-const oneLine = (t: string) => t.replace(/\s*\n+\s*/g, " ").trim();
+/** A lead label (« 小结： ») in front of a line, not twice: one there already, with a full- or half-width colon, is dropped. */
+const withLead = (label: string, text: string) => `${label}：${text.replace(new RegExp(`^${label}\\s*[：:]\\s*`), "")}`;
 
 /**
  * Everything in an AI explanation as card items, in order: meanings, examples, collocations, near and opposite
@@ -661,10 +708,10 @@ export function extractExplanationItems(d: WordExplanation): CardItem[] {
   for (const x of d.synonyms) items.push({ syn: related(x) });
   for (const x of d.antonyms) items.push({ ant: related(x) });
   for (const x of d.family) items.push({ fam: related(x) });
-  if (d.summary.trim()) items.push({ tip: withLead("小结：", oneLine(d.summary)) });
+  if (d.summary.trim()) items.push({ tip: withLead("小结", oneLine(d.summary)) });
   for (const t of d.tips) if (t.trim()) items.push({ tip: oneLine(t) });
-  for (const s of d.senses) if (s.explain.trim()) items.push({ tip: `用法：${oneLine(s.zh)} — ${oneLine(s.explain).replace(/^用法[：:]\s*/, "")}` });
-  for (const x of d.synonyms) if (x.diff.trim()) items.push({ tip: `辨析：${x.fr} — ${oneLine(x.diff).replace(/^辨析[：:]\s*/, "")}` });
+  for (const s of d.senses) if (s.explain.trim()) items.push({ tip: withLead("用法", `${oneLine(s.zh)} — ${oneLine(s.explain).replace(/^用法\s*[：:]\s*/, "")}`) });
+  for (const x of d.synonyms) if (x.diff.trim()) items.push({ tip: withLead("辨析", `${x.fr} — ${oneLine(x.diff).replace(/^辨析\s*[：:]\s*/, "")}`) });
   return items;
 }
 
@@ -698,11 +745,23 @@ export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?
   }
   const o = ownParts(store.get().progress, id);
   const next: OwnParts = { ...o };
-  if (rm.col) next.col = (o.col ?? []).filter((c) => !same(headOf(c), headOf(rm.col!)));
-  if (rm.tip) next.tip = tipLines(o.tip).filter((t) => t !== rm.tip!.trim()).join("\n");
-  if (rm.ex) next.ex = (o.ex ?? []).filter((x) => !same(x.fr, rm.ex!));
-  if (rm.sense) next.senses = (o.senses ?? []).filter((x) => !same(x.zh, rm.sense!));
-  for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = (o[k] ?? []).filter((x) => !same(headOf(x), headOf(rm[k]!)));
+  // matched as planAddItems matches: the value cleaned as it was stored (cut to length, on one line), then its key
+  const keyFor = (kind: CardKind, raw: CardItem[CardKind]) => {
+    const v = cleanItem(kind, raw);
+    return v === null ? null : keyOf(kind, v);
+  };
+  const drop = <T,>(kind: CardKind, list: T[] | undefined, raw: CardItem[CardKind]) => {
+    const k = keyFor(kind, raw);
+    return k === null ? list ?? [] : (list ?? []).filter((x) => keyOf(kind, x as CardItem[CardKind]) !== k);
+  };
+  if (rm.col) next.col = drop("col", o.col, rm.col);
+  if (rm.tip) {
+    const k = keyFor("tip", rm.tip);
+    next.tip = tipLines(o.tip).filter((t) => t !== k).join("\n");
+  }
+  if (rm.ex) next.ex = drop("ex", o.ex, { fr: rm.ex, zh: "" });
+  if (rm.sense) next.senses = drop("sense", o.senses, { pos: "", zh: rm.sense });
+  for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = drop(k, o[k], rm[k]);
   saveOwn(id, next);
 }
 

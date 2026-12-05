@@ -135,3 +135,70 @@ test("createIdb reuses single connection, resets on close/versionchange, and ret
   assert.equal(await idb.open(), null);
   assert.ok(await idb.open());
 });
+
+/** A database whose one write succeeds as a request, then whose transaction ends as `end` says. */
+function fakeWithTxEnd(end: "complete" | "abort" | "error" | "request-error") {
+  type Cb = (() => void) | null;
+  interface FakeReq { result: unknown; onsuccess: Cb; onerror: Cb; onupgradeneeded?: Cb }
+  interface FakeTx { oncomplete: Cb; onabort: Cb; onerror: Cb; objectStore: () => { put: () => FakeReq } }
+  const db = {
+    objectStoreNames: { contains: () => true },
+    close() {},
+    transaction(): FakeTx {
+      const t: FakeTx = {
+        oncomplete: null,
+        onabort: null,
+        onerror: null,
+        objectStore: () => ({
+          put: () => {
+            const r: FakeReq = { result: undefined, onsuccess: null, onerror: null };
+            queueMicrotask(() => {
+              if (end === "request-error") {
+                r.onerror?.();
+                t.onerror?.();
+                t.onabort?.();
+                return;
+              }
+              r.result = "k";
+              r.onsuccess?.();
+              // the commit comes after the request's success, and may still fail
+              queueMicrotask(() => (end === "complete" ? t.oncomplete?.() : end === "abort" ? t.onabort?.() : (t.onerror?.(), t.onabort?.())));
+            });
+            return r;
+          },
+        }),
+      };
+      return t;
+    },
+  };
+  return {
+    open() {
+      const req: FakeReq = { result: db, onsuccess: null, onerror: null, onupgradeneeded: null };
+      queueMicrotask(() => req.onsuccess?.());
+      return req;
+    },
+  };
+}
+
+test("commit is true only once the transaction has committed, not when the request alone succeeded", async () => {
+  for (const [end, want] of [["complete", true], ["abort", false], ["error", false], ["request-error", false]] as const) {
+    (globalThis as Record<string, unknown>).indexedDB = fakeWithTxEnd(end);
+    const idb = createIdb(`commit-${end}`, 1, () => {});
+    assert.equal(await idb.commit("s", (s) => s.put("v", "k")), want, end);
+  }
+});
+
+test("commit without IndexedDB is false; a stale connection is reopened once", async () => {
+  (globalThis as Record<string, unknown>).indexedDB = undefined;
+  assert.equal(await createIdb("none", 1, () => {}).commit("s", (s) => s.put("v", "k")), false);
+  const fake = makeFakeFactory();
+  (globalThis as Record<string, unknown>).indexedDB = fake.factory;
+  const idb = createIdb("retry", 1, () => {});
+  await idb.open();
+  fake.setFailFirstTxInvalid(true);
+  // the plain fake fires no transaction events: the write never counts as kept (still pending), and the reopen happened
+  const done = idb.commit("s", (s) => s.put("v", "k"));
+  const r = await Promise.race([done, new Promise((res) => setTimeout(() => res("pending"), 20))]);
+  assert.equal(r, "pending");
+  assert.equal(fake.openCount, 2);
+});

@@ -10,9 +10,9 @@ import type { Entry } from "../atlas/types";
 import { resetKeepInView } from "../lib/keep-in-view";
 import { flush, resetProgress, store } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
-import { AiExplain } from "./AiExplain";
+import { AiExplain, inSight } from "./AiExplain";
 import { Toasts } from "./Toast";
-import { createCustomWord, deleteCustomWord } from "../store/decks";
+import { addManyToCard, createCustomWord, deleteCustomWord } from "../store/decks";
 
 const OPEN_KEY = "word-atlas:ai-explain-open";
 const realFetch = globalThis.fetch;
@@ -587,4 +587,175 @@ test("一键生成并加到卡片 while the word list changes: the answer is dro
   await frame();
   assert.equal(store.get().progress.edits?.site, undefined, "nothing written to the other list");
   store.useDataset("francais-b2-lexicon");
+});
+
+/* ---------- one rule for a single 加到卡片, 全部加到卡片 and 移除 ---------- */
+
+const tipLinesOf = () => (own()?.tip ?? "").split("\n").filter(Boolean);
+const MULTI = "注意：site是阳性，\n说le site。";
+const MULTI_LINE = "注意：site是阳性， 说le site。";
+
+test("a point written over two lines: one point on the card, added once whichever button comes first, and removable", async () => {
+  // single first, then 全部加到卡片
+  cached({ ...explanation(), tips: [MULTI] });
+  localStorage.setItem(OPEN_KEY, "1");
+  mount();
+  render(<Toasts />);
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /^加到卡片：注意点 1/ }));
+  await frame();
+  assert.deepEqual(tipLinesOf(), [MULTI_LINE], "joined on one line, as the batch writes it");
+  fireEvent.click(screen.getByRole("button", { name: /全部加到卡片/ }));
+  await frame();
+  assert.equal(tipLinesOf().filter((t) => t.includes("site是阳性")).length, 1, "not twice, in no form");
+  const on = screen.getByRole("button", { name: /^已加 · 移除：注意点 1/ });
+  fireEvent.click(on);
+  await frame();
+  assert.ok(!tipLinesOf().includes(MULTI_LINE), "taken off again");
+  assert.ok(screen.getByRole("button", { name: /^加到卡片：注意点 1/ }));
+  cleanup();
+
+  // 全部加到卡片 first, then the single button says 已加 and removes it
+  resetProgress();
+  cached({ ...explanation(), tips: [MULTI] });
+  mount();
+  render(<Toasts />);
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /全部加到卡片/ }));
+  await frame();
+  assert.equal(tipLinesOf().filter((t) => t.includes("site是阳性")).length, 1);
+  const mine = screen.getByRole("button", { name: /^已加 · 移除：注意点 1/ });
+  fireEvent.click(mine);
+  await frame();
+  assert.ok(!tipLinesOf().some((t) => t.includes("site是阳性")));
+  assert.ok(!toastText().includes("满了"), "nothing said to be full");
+});
+
+test("« 场所;遗址 » from AI and « 场所；遗址 » on the card are the same meaning: one state for single and batch, removable, never « full »", async () => {
+  cached({ ...explanation(), senses: [{ pos: "n.m.", zh: "场所;遗址", explain: "", example: "", exampleZh: "" }] });
+  localStorage.setItem(OPEN_KEY, "1");
+  act(() => void addManyToCard("site", [{ sense: { pos: "n.m.", zh: "场所；遗址" } }]));
+  mount();
+  render(<Toasts />);
+  await frame();
+  const on = screen.getByRole("button", { name: /^已加 · 移除：场所;遗址/ });
+  assert.equal(on.getAttribute("aria-pressed"), "true");
+  // the batch does not count it either
+  const before = own()?.senses?.length;
+  fireEvent.click(screen.getByRole("button", { name: /全部加到卡片/ }));
+  await frame();
+  assert.equal(own()?.senses?.length, before, "not added a second time");
+  fireEvent.click(screen.getByRole("button", { name: /^已加 · 移除：场所;遗址/ }));
+  await frame();
+  assert.deepEqual(own()?.senses ?? [], [], "removed");
+  fireEvent.click(screen.getByRole("button", { name: /^加这个意思：场所;遗址/ }));
+  await frame();
+  assert.deepEqual(own()?.senses?.map((s) => s.zh), ["场所;遗址"]);
+  assert.ok(!toastText().includes("满了"), "nothing said to be full");
+});
+
+test("an example over 400 characters and a meaning over 300: stored cut, then shown as 已加 · 移除 and removable", async () => {
+  const longEx = `Ce site ${"est vraiment très utile ".repeat(20)}.`;
+  const longZh = `场所${"非常".repeat(160)}`;
+  assert.ok(longEx.length > 400 && longZh.length > 300);
+  cached({ ...explanation(), senses: [{ pos: "n.m.", zh: longZh, explain: "", example: longEx, exampleZh: "例句。" }] });
+  localStorage.setItem(OPEN_KEY, "1");
+  mount();
+  render(<Toasts />);
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /^加这条例句：Ce site/ }));
+  fireEvent.click(screen.getByRole("button", { name: /^加这个意思：场所/ }));
+  await frame();
+  assert.equal(own()?.ex?.[0].fr.length, 400, "the example is cut as stored");
+  assert.equal(own()?.senses?.[0].zh.length, 300, "the meaning is cut as stored");
+  const exOn = screen.getByRole("button", { name: /^已加 · 移除：Ce site/ });
+  const senseOn = screen.getByRole("button", { name: /^已加 · 移除：场所/ });
+  // the batch sees them as there too
+  assert.match(screen.getByRole("button", { name: /全部加到卡片|已全部在卡片上/ }).textContent ?? "", /./);
+  fireEvent.click(exOn);
+  fireEvent.click(senseOn);
+  await frame();
+  assert.deepEqual(own()?.ex ?? [], []);
+  assert.deepEqual(own()?.senses ?? [], []);
+  // clicked again: added again, no « full » message
+  fireEvent.click(screen.getByRole("button", { name: /^加这条例句：Ce site/ }));
+  await frame();
+  assert.equal(own()?.ex?.length, 1);
+  assert.ok(!toastText().includes("满了"));
+});
+
+test("a single 加到卡片 on a full part says so; one already there is never called full", async () => {
+  cached();
+  localStorage.setItem(OPEN_KEY, "1");
+  act(() => void addManyToCard("site", Array.from({ length: 6 }, (_, i) => ({ sense: { pos: "n.m.", zh: `意思${i}` } }))));
+  mount();
+  render(<Toasts />);
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: /^加这个意思：场所；遗址/ }));
+  await frame();
+  assert.match(toastText(), /满了/);
+});
+
+/* ---------- 一键生成并加到卡片 and where the panel is ---------- */
+
+test("inSight: in a sheet, only the sheet's visible part counts (its margins cut what scrolled past its edges)", () => {
+  const sheet = document.createElement("div");
+  sheet.className = "sheet";
+  const el = document.createElement("section");
+  sheet.append(el);
+  document.body.append(sheet);
+  sheet.getBoundingClientRect = () => rect(32, 600); // 32 … 632 on a 768 screen
+  const at = (top: number, height: number) => {
+    el.getBoundingClientRect = () => rect(top, height);
+    return inSight(el);
+  };
+  assert.equal(at(-100, 116), false, "bottom at 16: above the sheet's top edge (32)");
+  assert.equal(at(-100, 140), true, "bottom at 40: inside");
+  assert.equal(at(640, 100), false, "top below the sheet's bottom (632)");
+  assert.equal(at(600, 100), true);
+  sheet.remove();
+  // on a page: the screen
+  document.body.append(el);
+  el.getBoundingClientRect = () => rect(-50, 40);
+  assert.equal(inSight(el), false);
+  el.getBoundingClientRect = () => rect(-50, 60);
+  assert.equal(inSight(el), true);
+  el.remove();
+});
+
+async function generateAndAddWithPanelAt(panel: { top: number; height: number }) {
+  setAiCacheForTest(new Map());
+  withTextAi();
+  const svc = heldService(explanation());
+  mount();
+  await frame();
+  const sheet = document.querySelector<HTMLElement>(".sheet")!;
+  const card = document.querySelector<HTMLElement>(".aie")!;
+  sheet.getBoundingClientRect = () => rect(32, 600);
+  sheet.scrollTop = 500;
+  let top = panel.top;
+  card.getBoundingClientRect = () => rect(top, panel.height);
+  fireEvent.click(screen.getByRole("button", { name: "一键生成并加到卡片" }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  // the card grows above the panel as the answer goes on it: the panel moves 60px down
+  const stop = store.subscribe(() => {
+    top = panel.top + 60;
+  });
+  svc.release();
+  await waitFor(() => assert.ok(document.querySelector(".aie-summary")));
+  await frame();
+  stop();
+  return sheet.scrollTop;
+}
+
+test("一键生成并加到卡片 with the panel scrolled above the sheet's top edge: the sheet is not pulled", async () => {
+  assert.equal(await generateAndAddWithPanelAt({ top: -100, height: 116 }), 500, "bottom at 16 < sheet top 32: out of sight, left alone");
+});
+
+test("一键生成并加到卡片 with the panel below the sheet's bottom edge: the sheet is not pulled", async () => {
+  assert.equal(await generateAndAddWithPanelAt({ top: 640, height: 200 }), 500);
+});
+
+test("一键生成并加到卡片 with the panel in the sheet's visible part: it stays where it was", async () => {
+  assert.equal(await generateAndAddWithPanelAt({ top: 100, height: 200 }), 560, "the sheet scrolls by as much as the panel moved");
 });

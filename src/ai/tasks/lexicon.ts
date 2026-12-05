@@ -656,7 +656,8 @@ export function normalizeExplanation(raw: unknown): WordExplanation | null {
     }, 5),
     antonyms: rows(r.antonyms, pair, 4),
     collocations: rows(r.collocations, pair, 8),
-    tips: (Array.isArray(r.tips) ? r.tips : []).map(text).filter(Boolean).slice(0, 5),
+    // a point is one line on the card (a 注意点 is one point per line): one written over several lines is joined
+    tips: (Array.isArray(r.tips) ? r.tips : []).map((t) => text(t).replace(/\s*\n+\s*/g, " ")).filter(Boolean).slice(0, 5),
     family: rows(r.family, pair, 6),
   };
   const empty = !out.summary && [out.senses, out.synonyms, out.antonyms, out.collocations, out.tips, out.family].every((l) => !l.length);

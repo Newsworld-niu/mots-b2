@@ -7,7 +7,7 @@ import { useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { keepInView, settleKeepInView } from "../lib/keep-in-view";
 import { href, openWord } from "../lib/router";
-import { addToCard, applyExplanationToCard, findSame, headOf, isCustomId, ownParts, planExplanationApply, removeFromCard, tipLines, type AddPlan, type CardItem, type CardKind } from "../store/decks";
+import { addManyToCard, applyExplanationToCard, cardItemPresence, findSame, isCustomId, ownParts, planExplanationApply, removeFromCard, type AddPlan, type CardItem, type CardKind } from "../store/decks";
 import { store, useStore } from "../store/store";
 import { MixedText } from "./MixedText";
 import { SpeakBoth } from "./Speak";
@@ -86,7 +86,21 @@ function Pick({ state, what = "加到卡片", label, onClick, keep = keepInView 
   );
 }
 
-const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+/**
+ * Whether an element is in sight: inside the screen and, in a sheet, inside the sheet's visible part (the sheet's
+ * margins above and below cut off what scrolled past its edges).
+ */
+export function inSight(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect();
+  const sheet = el.closest<HTMLElement>(".sheet");
+  const s = sheet?.getBoundingClientRect();
+  const top = Math.max(0, s ? s.top : 0);
+  const bottom = Math.min(window.innerHeight, s ? s.bottom : window.innerHeight);
+  return bottom > top && r.bottom > top && r.top < bottom;
+}
+
+/** An item as removeFromCard names it (meanings by their Chinese, examples by their French). */
+const rmOf = (item: CardItem) => ({ sense: item.sense?.zh, ex: item.ex?.fr, col: item.col, tip: item.tip, syn: item.syn, ant: item.ant, fam: item.fam });
 
 /** A titled part of the explanation, with how many items it holds. */
 function Section({ title, count, className = "", children }: { title: string; count: number; className?: string; children: ReactNode }) {
@@ -257,10 +271,9 @@ export function AiExplain({ entry }: { entry: Entry }) {
         setOpenSaved(true);
       };
       const card = cardRef.current;
-      const r = card?.getBoundingClientRect();
-      // the panel still in sight: it stays where it is while the card above it grows; scrolled away meanwhile: the
-      // learner's new place is kept
-      if (applyAfter && card && r && r.bottom > 0 && r.top < window.innerHeight) keepInView(card, commit, scopeOf(), entryRef.current);
+      // the panel still in sight (in a sheet: in the sheet's visible part): it stays where it is while the card above
+      // it grows; scrolled away meanwhile: the learner's new place is kept
+      if (applyAfter && card && inSight(card)) keepInView(card, commit, scopeOf(), entryRef.current);
       else commit();
     } catch (e) {
       if (!stale()) {
@@ -341,21 +354,28 @@ export function AiExplain({ entry }: { entry: Entry }) {
       </b>
     );
   };
-  /** Whether the learner added it (mine), the card has it anyway (card), or neither. */
-  const stateOf = (inMine: boolean, onCard: boolean): PickState => (inMine ? "mine" : onCard ? "card" : "none");
-  const put = (item: CardItem) => addToCard(entry.id, item, entry) || toast("卡片上这一栏已经满了，先移除几条再加", "warn");
-
-  const colState = (fr: string) => stateOf(!!mine.col?.some((c) => same(headOf(c), fr)), entry.col.some((c) => same(headOf(c), fr)));
-  const tipState = (t: string) => stateOf(tipLines(mine.tip).includes(t.trim()), tipLines(entry.tip).includes(t.trim()));
+  /**
+   * Whether the learner added it (mine), the card has it anyway (card), or neither: the store's own matching (the
+   * item cleaned and cut as it is stored), so the button says what adding and removing do.
+   */
+  const stateOf = (item: CardItem): PickState => {
+    const p = cardItemPresence(mine, entry, item);
+    return p.mine ? "mine" : p.card ? "card" : "none";
+  };
+  // the same rule as 全部加到卡片: only a part that is full is said to be full
+  const put = (item: CardItem) => {
+    const res = addManyToCard(entry.id, [item], entry);
+    if (res.added === 0 && res.skippedFull > 0) toast("卡片上这一栏已经满了，先移除几条再加", "warn");
+  };
+  /** 加到卡片 or, once added, 移除: the same item both ways. */
+  const toggle = (item: CardItem, st: PickState) => (st === "mine" ? removeFromCard(entry.id, rmOf(item)) : put(item));
   // what 全部加到卡片 would add now: the same rule as the store, so the count is what gets added
   const plan = planExplanationApply(mine, entry, d, !isCustomId(entry.id));
-  const senseState = (zh: string) => stateOf(!!mine.senses?.some((x) => same(x.zh, zh)), entry.senses.some((x) => same(x.zh, zh)));
-  const exState = (fr: string) => stateOf(!!mine.ex?.some((x) => same(x.fr, fr)), entry.ex.some((x) => same(x.en, fr)));
-  const relState = (k: "syn" | "ant" | "fam", fr: string) => stateOf(!!mine[k]?.some((x) => same(headOf(x), fr)), entry[k].some((x) => same(headOf(x), fr)));
   const related = (x: { fr: string; zh: string }) => (x.zh ? `${x.fr} (${x.zh})` : x.fr);
   const relPick = (k: "syn" | "ant" | "fam", x: { fr: string; zh: string }) => {
-    const st = relState(k, x.fr);
-    return <Pick state={st} label={x.fr} keep={keep} onClick={() => (st === "mine" ? removeFromCard(entry.id, { [k]: x.fr }) : put({ [k]: related(x) }))} />;
+    const item: CardItem = { [k]: related(x) };
+    const st = stateOf(item);
+    return <Pick state={st} label={x.fr} keep={keep} onClick={() => toggle(item, st)} />;
   };
   /** A word with its gloss and its 加到卡片, on one line however long the gloss. */
   const relRow = (k: "syn" | "ant" | "fam", x: { fr: string; zh: string }) => (
@@ -471,8 +491,10 @@ export function AiExplain({ entry }: { entry: Entry }) {
               <Section title="核心义项与例句" count={d.senses.length}>
                 <ol className="aie-senses ai-senses">
                   {d.senses.map((s, i) => {
-                    const st = senseState(s.zh);
-                    const xs = s.example ? exState(s.example) : "none";
+                    const senseItem: CardItem = { sense: { pos: s.pos, zh: s.zh } };
+                    const exItem: CardItem = { ex: { fr: s.example, zh: s.exampleZh } };
+                    const st = stateOf(senseItem);
+                    const xs = s.example ? stateOf(exItem) : "none";
                     return (
                       <li key={i} className="aie-sense">
                         <div className="aie-sense-head">
@@ -492,7 +514,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                             state={st}
                             what="加这个意思"
                             label={s.zh}
-                            onClick={() => (st === "mine" ? removeFromCard(entry.id, { sense: s.zh }) : put({ sense: { pos: s.pos, zh: s.zh } }))}
+                            onClick={() => toggle(senseItem, st)}
                           />
                         </div>
                         {s.explain && (
@@ -519,7 +541,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                                 state={xs}
                                 what="加这条例句"
                                 label={s.example}
-                                onClick={() => (xs === "mine" ? removeFromCard(entry.id, { ex: s.example }) : put({ ex: { fr: s.example, zh: s.exampleZh } }))}
+                                onClick={() => toggle(exItem, xs)}
                               />
                             </div>
                           </div>
@@ -552,7 +574,8 @@ export function AiExplain({ entry }: { entry: Entry }) {
               <Section title="常用搭配" count={d.collocations.length}>
                 <ul className="aie-list aie-cols">
                   {d.collocations.map((c) => {
-                    const st = colState(c.fr);
+                    const colItem: CardItem = { col: c.zh ? `${c.fr}｜${c.zh}` : c.fr };
+                    const st = stateOf(colItem);
                     return (
                       <li key={c.fr} className="aie-col">
                         <p className="aie-col-text">
@@ -565,7 +588,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                             </small>
                           )}
                         </p>
-                        <Pick state={st} label={c.fr} keep={keep} onClick={() => (st === "mine" ? removeFromCard(entry.id, { col: c.fr }) : put({ col: c.zh ? `${c.fr}｜${c.zh}` : c.fr }))} />
+                        <Pick state={st} label={c.fr} keep={keep} onClick={() => toggle(colItem, st)} />
                       </li>
                     );
                   })}
@@ -604,7 +627,8 @@ export function AiExplain({ entry }: { entry: Entry }) {
               <Section title="易错与注意点" count={d.tips.length}>
                 <ol className="aie-tips">
                   {d.tips.map((t, i) => {
-                    const st = tipState(t);
+                    const tipItem: CardItem = { tip: t };
+                    const st = stateOf(tipItem);
                     return (
                       <li key={t} className="aie-tip">
                         <span className="aie-tip-no" aria-hidden="true">
@@ -613,7 +637,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                         <p className="aie-tip-text">
                           <MixedText text={t} splitLead />
                         </p>
-                        <Pick state={st} label={`注意点 ${i + 1}`} keep={keep} onClick={() => (st === "mine" ? removeFromCard(entry.id, { tip: t }) : put({ tip: t }))} />
+                        <Pick state={st} label={`注意点 ${i + 1}`} keep={keep} onClick={() => toggle(tipItem, st)} />
                       </li>
                     );
                   })}
