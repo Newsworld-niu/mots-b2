@@ -169,11 +169,17 @@ export function WordForm(props: Props) {
   // while the word loads again) with the latest edit, never the entry's own lists (older than the store then)
   const cardParts = (e: WordEdit | undefined) => {
     const base = props.mode === "atlas" ? atlas.peek(props.id) ?? props.entry : undefined;
-    return base ? cardContentNow(base, e) : { col: e?.col ?? [], tip: e?.tip ?? "", syn: e?.syn ?? [], ant: e?.ant ?? [] };
+    return base ? cardContentNow(base, e) : { col: e?.col ?? [], tip: e?.tip ?? "", syn: e?.syn ?? [], ant: e?.ant ?? [], fam: e?.fam ?? [] };
   };
   const [cardAtStart] = useState(() => (props.mode === "atlas" ? cardParts(edit) : undefined));
   const [glosses, setGlosses] = useState<string[]>(() => (props.mode === "atlas" ? edit?.zhMore ?? [] : []));
-  const [hideEx, setHideEx] = useState<number[]>(() => (props.mode === "atlas" ? edit?.hideEx ?? [] : []));
+  // the atlas examples taken off (true) or put back (false) in this form, by number: the others are as the card has
+  // them now (× or 恢复 on the card while the form is open is taken in, and kept by the next save)
+  const [hideExOps, setHideExOps] = useState<Record<number, boolean>>({});
+  const hiddenNow = edit?.hideEx ?? [];
+  const isHidden = (i: number) => (i in hideExOps ? hideExOps[i] : hiddenNow.includes(i));
+  const setHidden = (i: number, off: boolean) => setHideExOps((o) => ({ ...o, [i]: off }));
+  const seenHideEx = useRef<number[]>(hiddenNow);
   const [ipa, setIpa] = useState(custom?.ipa ?? seed?.ipa ?? "");
   // custom words: the note is the card's 注意点; atlas words: an own 注意点 shown before the atlas tip
   const [note, setNoteRaw] = useState(cardAtStart ? cardAtStart.tip : custom?.note ?? seed?.note ?? "");
@@ -210,9 +216,18 @@ export function WordForm(props: Props) {
         ? edit?.fam ?? (shown?.fam?.length ? shown.fam : familiesFor(atlas, progress, baseFamilies).find((f) => f.id === props.id)?.examples)
         : custom?.fam ?? seed?.fam) ?? [],
   );
+  // whether the learner (or the AI in this form) changed the family words: a save writes them only then (an atlas
+  // word left alone keeps the atlas's own family, or its proposed group, as it is: `fam` stays unset)
   const setFam = (next: string[] | ((prev: string[]) => string[])) => {
     famTouchedRef.current = true;
     setFamRaw(next);
+  };
+  const famNow = useRef(fam);
+  famNow.current = fam;
+  /** The family words with what the AI proposes merged in; touched only when that changes them. */
+  const mergeFamNow = (add: unknown) => {
+    const next = withNewFamily(famNow.current, add);
+    if (next !== famNow.current) setFam(next);
   };
   const atlasId = props.mode === "atlas" ? props.id : "";
   // a card with family words of its own keeps them: the proposed group only fills a card without any
@@ -288,10 +303,13 @@ export function WordForm(props: Props) {
       if (f.ipa && (!all || !ipa.trim())) setIpa(f.ipa);
       const kept = ex.filter((x) => x.fr.trim() && (all || !aiWrote.current.has(x.fr.trim())));
       const fresh = f.senses.filter((s) => s.example && !kept.some((x) => x.fr.trim() === s.example)).map((s) => ({ fr: s.example, zh: s.exampleZh }));
-      aiWrote.current = new Set(fresh.map((x) => x.fr));
-      const next = [...kept, ...fresh].slice(0, MAX_EXAMPLES);
+      // the AI's sentences only fill the rows left: those already in the form are kept, even more than a card holds
+      // (refused at saving, never cut here)
+      const added = fresh.slice(0, Math.max(0, MAX_EXAMPLES - kept.length));
+      aiWrote.current = new Set(added.map((x) => x.fr));
+      const next = [...kept, ...added];
       setEx(next.length ? next : [{ fr: "", zh: "" }]);
-      setFam(current => mergeFamily(current, f.fam));
+      mergeFamNow(f.fam);
       setAuto(true);
       setFilled(true);
       if (all) {
@@ -353,6 +371,18 @@ export function WordForm(props: Props) {
   const cardNow = () => (props.mode === "atlas" ? cardParts(store.get().progress.edits?.[props.id]) : undefined);
   useEffect(() => {
     if (props.mode === "create") return;
+    // an atlas example taken off or put back on the card: the card's choice for it, over what the form had for it
+    const hidBefore = seenHideEx.current;
+    const hidNow = edit?.hideEx ?? [];
+    seenHideEx.current = hidNow;
+    const flipped = [...new Set([...hidBefore, ...hidNow])].filter((n) => hidBefore.includes(n) !== hidNow.includes(n));
+    if (flipped.length)
+      setHideExOps((o) => {
+        if (!flipped.some((n) => n in o)) return o;
+        const next = { ...o };
+        for (const n of flipped) delete next[n];
+        return next;
+      });
     const before = seenOwn.current;
     const now = ownParts(store.get().progress, props.id);
     seenOwn.current = now;
@@ -378,8 +408,15 @@ export function WordForm(props: Props) {
       const cols = listDelta(colBefore, colAfter, headOf);
       if (cols.changed) setColRaw((cur) => syncList(cur, cols, (x) => headOf(x.fr), (x) => toPairs([x])[0], (x) => !x.fr.trim() && !x.zh.trim()));
     }
-    const fams = listDelta(before.fam, now.fam, familyHead);
-    if (fams.changed) setFam((cur) => syncList(cur, fams, familyHead, (x) => x, (x) => !familyPair(x).fr));
+    // the family words: an atlas word's as on the card (its own, built in or the learner's). Not changed in the form:
+    // the card's as they are now (a card without any keeps the proposed group shown); changed: what changed on the
+    // card besides is taken into the form's. Never counted as changed in the form.
+    if (card && !famTouchedRef.current) {
+      if (JSON.stringify(cardBefore?.fam) !== JSON.stringify(card.fam) && (edit?.fam !== undefined || card.fam.length)) setFamRaw(card.fam);
+    } else {
+      const fams = listDelta(card ? cardBefore?.fam : before.fam, card ? card.fam : now.fam, familyHead);
+      if (fams.changed) setFamRaw((cur) => syncList(cur, fams, familyHead, (x) => x, (x) => !familyPair(x).fr));
+    }
     const tips = listDelta(tipLines(card ? cardBefore?.tip : before.tip), tipLines(card ? card.tip : now.tip), (x) => x);
     if (card && !noteTouched.current) {
       if (cardBefore?.tip !== card.tip) setNoteRaw(card.tip);
@@ -405,17 +442,56 @@ export function WordForm(props: Props) {
   const formRef = useRef<HTMLFormElement>(null);
 
   /**
+   * The parts of the form that cannot be stored as they are (more rows than the card holds, or a row too long): named
+   * in Chinese. Saving would cut them, so nothing is saved then. What the AI explanation added while the form was open
+   * is among the rows, so a full list is the learner's to shorten, never cut at saving.
+   */
+  const notWhole = (writeFam: boolean): string[] => {
+    const out: string[] = [];
+    const exRows = ex.filter((x) => x.fr.trim());
+    if (exRows.length > MAX_EXAMPLES || exRows.some((x) => x.fr.trim().length > 400 || x.zh.trim().length > 400)) out.push("例句");
+    const senseRows = more.filter((x) => x.zh.trim());
+    if (senseRows.length > MAX_OWN_SENSES || senseRows.some((x) => x.zh.trim().length > 300)) out.push(props.mode === "atlas" ? "我加的意思" : "其他意思");
+    if (writeFam) {
+      const heads = new Set(familyRows.filter((r) => r.fr).map((r) => familyHead(r.fr)));
+      if (heads.size > MAX_RELATED || familyRows.some((r) => r.fr.length > 80)) out.push(PART_NAMES.fam);
+    }
+    if (props.mode !== "atlas") {
+      const colList = col.filter((p) => p.fr.trim()).map((p) => (p.zh.trim() ? `${p.fr}｜${p.zh}` : p.fr));
+      out.push(...partsNotWhole({ col: colList, tip: note, syn, ant }).map((k) => PART_NAMES[k]));
+    }
+    return out;
+  };
+  const refuse = (parts: string[]) => {
+    toast(`${parts.join("、")}超出卡片能存的数量或长度，未保存：请先删掉几条再保存`, "warn");
+    return false;
+  };
+
+  /**
    * Save the form. `keepOpen` (保存并继续改): the form stays open, in place, for more changes. Returns whether it was
-   * saved (nothing is stored when it is not).
+   * saved (nothing is stored when it is not: the form keeps every row, to be shortened by the learner).
    */
   const saveChanges = (keepOpen: boolean): boolean => {
     if (filling || familyBusy) {
       toast("AI 还在生成，请稍候再保存", "warn");
       return false;
     }
+    // the family words are written only when changed in the form (an atlas word left alone keeps the atlas's own
+    // family, or its proposed group, unset; an own word keeps what it has); a new word with some has them
+    const writeFam = famTouchedRef.current || (props.mode === "create" && savedFamily.length > 0);
+    const fam = writeFam ? savedFamily : undefined;
     if (props.mode === "atlas") {
+      const full = notWhole(writeFam);
+      if (full.length) return refuse(full);
       const cur = store.get().progress.edits?.[props.id];
-      const common = { zh, zhMore: glosses, ex, hideEx, noImg, senses: more, fam: savedFamily, wikiSources };
+      // the atlas examples taken off: the card's as they are now, with what was changed in this form
+      const hidden = new Set(cur?.hideEx ?? []);
+      for (const [n, off] of Object.entries(hideExOps)) {
+        if (off) hidden.add(Number(n));
+        else hidden.delete(Number(n));
+      }
+      const hideEx = [...hidden].sort((a, b) => a - b);
+      const common = { zh, zhMore: glosses, ex, hideEx, noImg, senses: more, fam, wikiSources };
       if (!colTouched.current && !noteTouched.current) {
         // collocations and 注意点 not changed here: the card keeps them, and its near and opposite words, as they are
         // stored (a full card loses nothing when only its meaning, examples, family or picture change)
@@ -429,14 +505,14 @@ export function WordForm(props: Props) {
         const colList = colTouched.current ? col.filter((p) => p.fr.trim()).map((p) => (p.zh.trim() ? `${p.fr}｜${p.zh}` : p.fr)) : now.col;
         const tip = noteTouched.current ? note : now.tip;
         const blocked = partsNotWhole({ col: colList, tip, syn: now.syn, ant: now.ant });
-        if (blocked.length) {
-          toast(`${blocked.map((k) => PART_NAMES[k]).join("、")}超出卡片能存的数量或长度，未保存：请先删掉几条再保存`, "warn");
-          return false;
-        }
+        if (blocked.length) return refuse(blocked.map((k) => PART_NAMES[k]));
         setWordEdit(props.id, { ...common, replaceContent: true, syn: now.syn, ant: now.ant, col: colTouched.current ? fromPairs(col) : now.col, tip });
       }
       colTouched.current = false;
       noteTouched.current = false;
+      famTouchedRef.current = false;
+      setHideExOps({});
+      seenHideEx.current = store.get().progress.edits?.[props.id]?.hideEx ?? [];
       seenOwn.current = ownNow();
       seenCard.current = cardNow();
       savePicture(props.id);
@@ -452,8 +528,11 @@ export function WordForm(props: Props) {
       toast("法语和中文意思都要填", "warn");
       return false;
     }
+    const full = notWhole(writeFam);
+    if (full.length) return refuse(full);
     if (props.mode === "custom") {
-      updateCustomWord(props.id, { w, pos, zh, ipa, ex, note, auto, noImg, col: fromPairs(col), senses: more, fam: savedFamily, syn, ant, wikiSources });
+      updateCustomWord(props.id, { w, pos, zh, ipa, ex, note, auto, noImg, col: fromPairs(col), senses: more, fam, syn, ant, wikiSources });
+      famTouchedRef.current = false;
       seenOwn.current = ownNow();
       savePicture(props.id);
       if (keepOpen) {
@@ -464,7 +543,7 @@ export function WordForm(props: Props) {
       props.onDone(props.id);
       return true;
     }
-    const id = createCustomWord({ w, pos, zh, ipa, ex, note, auto, noImg, col: fromPairs(col), senses: more, fam: savedFamily, syn, ant, wikiSources }, props.deckId);
+    const id = createCustomWord({ w, pos, zh, ipa, ex, note, auto, noImg, col: fromPairs(col), senses: more, fam, syn, ant, wikiSources }, props.deckId);
     savePicture(id);
     if (!(props.mode === "create" && props.suppressCreateToast)) toast(props.deckId ? "已加入卡组" : "已添加", "ok");
     props.onDone(id);
@@ -584,13 +663,13 @@ export function WordForm(props: Props) {
           <span>词库例句（不合适的可以去掉，或改写成自己的）</span>
           <ul className="wf-orig-ex">
             {origEx.map((x, i) => {
-              const off = hideEx.includes(i);
+              const off = isHidden(i);
               return (
                 <li key={i} className={off ? "is-off" : ""}>
                   <p lang="fr">{x.en}</p>
                   {x.zh && <small>{x.zh}</small>}
                   <div>
-                    <button type="button" className="link" onClick={() => setHideEx((h) => (off ? h.filter((n) => n !== i) : [...h, i]))}>
+                    <button type="button" className="link" onClick={() => setHidden(i, !off)}>
                       {off ? "恢复这句" : "去掉这句"}
                     </button>
                     {!off && (
@@ -598,7 +677,7 @@ export function WordForm(props: Props) {
                         type="button"
                         className="link"
                         onClick={() => {
-                          setHideEx((h) => [...h, i]);
+                          setHidden(i, true);
                           setEx((l) => [...l.filter((e) => e.fr.trim() || e.zh.trim()), { fr: x.en, zh: x.zh }]);
                         }}
                       >
@@ -634,7 +713,7 @@ export function WordForm(props: Props) {
         }
         if (!wikiSources.includes(source) && wikiSources.length>=20) {toast("这张卡片的词典来源已达上限", "warn");return false;}
         setZh(main);setPos(mainPos);
-        setMore(nextMore);setEx(nextEx.length?nextEx:[{fr:"",zh:""}]);setFam(nextFam);
+        setMore(nextMore);setEx(nextEx.length?nextEx:[{fr:"",zh:""}]);if(JSON.stringify(nextFam)!==JSON.stringify(cleanFamily(fam))) setFam(nextFam);
         setWikiSources(current=>[...new Set([...current,source])]);
         toast("已追加到表单，请核对并保存卡片", "ok");return true;
       }}/>
@@ -660,7 +739,7 @@ export function WordForm(props: Props) {
           const word=props.mode==="atlas" ? atlas.byId.get(props.id)?.word ?? "" : w;
           if(!word.trim()) return toast("先填写法语单词", "warn");
           setFamilyBusy(true);
-          try { const added = await suggestFamily(word); setFam(current => mergeFamily(current, added)); } catch(e) { toast((e as Error).message,"warn"); } finally {setFamilyBusy(false);}
+          try { const added = await suggestFamily(word); mergeFamNow(added); } catch(e) { toast((e as Error).message,"warn"); } finally {setFamilyBusy(false);}
         }}>{familyBusy ? "正在整理词族…" : "AI 补充词族"}</button>}
       </div>
       {(syn.length > 0 || ant.length > 0) && (
@@ -885,6 +964,18 @@ function withNewCollocations(cur: Pair[], add: Pair[]): Pair[] {
   if (!fresh.length) return cur;
   // an empty row gives way to what is added
   return [...cur.filter((p) => p.fr.trim() || p.zh.trim()), ...fresh];
+}
+
+/**
+ * The form's family words with the AI's merged in (new ones after them, a missing Chinese gloss filled in). The same
+ * list when that changes nothing, so the family is not counted as changed in the form.
+ */
+function withNewFamily(cur: string[], add: unknown): string[] {
+  const next = mergeFamily(cur, add);
+  // a list already fuller than a card holds is kept as it is (refused at saving, never cut here)
+  const heads = new Set(cur.map(familyHead).filter(Boolean));
+  if (next.filter((x) => heads.has(familyHead(x))).length < heads.size) return cur;
+  return JSON.stringify(next) === JSON.stringify(cleanFamily(cur)) ? cur : next;
 }
 
 /**

@@ -8,7 +8,7 @@ import { setConfusablesForTest } from "../atlas/confusables";
 import { setConjForTest } from "../atlas/conj";
 import { focusSense, withUserData } from "../atlas/merge";
 import type { Atlas, Entry } from "../atlas/types";
-import { setBaseFamiliesForTest } from "../lib/families";
+import { familiesFor, setBaseFamiliesForTest } from "../lib/families";
 import { setAiCacheForTest } from "../ai/cache";
 import { defaultAiConfig, setAiConfig } from "../ai/config";
 import { cancelKeepInView, resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
@@ -82,7 +82,8 @@ test("WordForm in a card: 保存并继续改 saves and keeps the form open (twic
   await frame();
   assert.ok(document.querySelector(".word-form"), "still open after 保存并继续改");
   assert.equal(store.get().progress.edits?.site?.zh, "网址");
-  assert.deepEqual(store.get().progress.edits?.site?.fam, ["situer｜位于"], "the built-in family is kept");
+  assert.equal(store.get().progress.edits?.site?.fam, undefined, "the family not changed in the form stays the atlas's own (not written over)");
+  assert.ok(document.querySelector(".entry")?.textContent?.includes("situer"), "the built-in family is still on the card");
   // collocations and 注意点 not changed in the form: the card's content is not written over (no replaceContent), the
   // atlas's near word is still the atlas's own
   assert.equal(store.get().progress.edits?.site?.syn, undefined);
@@ -753,4 +754,254 @@ test("一键 AI 补全 adding a 注意点 to a card whose collocations are too m
   assert.equal(store.get().progress, before, "nothing stored");
   assert.match(lastWarn(), /常用搭配超出卡片能存的数量或长度，未保存/);
   assert.deepEqual(store.get().progress.edits?.plein?.col, ownCols, "every own collocation kept");
+});
+
+/* ---------- WordForm: a full list is refused at saving, never cut; examples taken off or put back on the card; the family left alone ---------- */
+
+const formExamples = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-example input[lang=fr]")].map((x) => x.value);
+const formMore = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-extra-sense input")].map((x) => x.value);
+const own4 = Array.from({ length: 4 }, (_, i) => ({ fr: `Phrase ${i + 1}.`, zh: `句子${i + 1}` }));
+const own5Senses = Array.from({ length: 5 }, (_, i) => ({ pos: "n.m.", zh: `意思${i + 1}` }));
+
+/** A row added at the foot of the form's examples (再加一条例句), with this French. */
+function draftExample(fr: string) {
+  fireEvent.click(screen.getByRole("button", { name: /再加一条例句/ }));
+  const rows = document.querySelectorAll<HTMLInputElement>(".word-form .wf-example input[lang=fr]");
+  typeIn(rows[rows.length - 1], fr);
+}
+
+/** A meaning added at the foot of the form's further meanings (再加一个意思), with this Chinese. */
+function draftSense(zh: string) {
+  fireEvent.click(screen.getByRole("button", { name: /再加一个意思/ }));
+  const rows = document.querySelectorAll<HTMLInputElement>(".word-form .wf-extra-sense input");
+  typeIn(rows[rows.length - 1], zh);
+}
+
+/** Both save buttons are refused: nothing stored, the form open and whole, a toast naming the full part. */
+async function bothRefused(part: RegExp) {
+  for (const name of ["保存并继续改", "保存"]) {
+    const before = store.get().progress;
+    fireEvent.click(screen.getByRole("button", { name }));
+    await frame();
+    assert.equal(store.get().progress, before, `${name}: nothing stored`);
+    assert.ok(document.querySelector(".word-form"), `${name}: the form stays open`);
+    assert.match(lastWarn(), part, `${name}: the full part is named`);
+  }
+}
+
+test("WordForm (atlas word): an example 加到卡片 added while a 5th one is being written in the form is not cut at saving: refused until one row goes", async () => {
+  const fake = await detailCard(testEntry("site", "site", "网站"));
+  act(() => setWordEdit("site", { ex: own4 }));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  draftExample("Mon brouillon.");
+  // the AI explanation adds one: the card had 4, so it goes in
+  act(() => void addToCard("site", { ex: { fr: "Phrase IA.", zh: "AI 句子" } }, fake.atlas.peek("site")));
+  await frame();
+  assert.equal(store.get().progress.edits?.site?.ex?.length, 5, "the card took it");
+  assert.deepEqual(formExamples(), [...own4.map((x) => x.fr), "Mon brouillon.", "Phrase IA."], "the form has the draft and the added one: 6 rows");
+  await bothRefused(/例句超出卡片能存的数量或长度，未保存/);
+  assert.deepEqual(formExamples(), [...own4.map((x) => x.fr), "Mon brouillon.", "Phrase IA."], "every row is still in the form");
+  assert.equal(store.get().progress.edits?.site?.ex?.at(-1)?.fr, "Phrase IA.", "the added example is still on the card");
+
+  // one row taken off: saved, the draft and the added one both kept
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这条例句" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.equal(document.querySelector(".word-form"), null, "saved and closed");
+  assert.deepEqual(store.get().progress.edits?.site?.ex?.map((x) => x.fr), ["Phrase 2.", "Phrase 3.", "Phrase 4.", "Mon brouillon.", "Phrase IA."]);
+});
+
+test("WordForm (atlas word): a meaning 加到卡片 added while a 6th one is being written in the form is not cut at saving: refused until one row goes", async () => {
+  const fake = await detailCard(testEntry("site", "site", "网站"));
+  act(() => setWordEdit("site", { senses: own5Senses }));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  draftSense("我写的意思");
+  act(() => void addToCard("site", { sense: { pos: "n.m.", zh: "AI 意思" } }, fake.atlas.peek("site")));
+  await frame();
+  assert.equal(store.get().progress.edits?.site?.senses?.length, 6, "the card took it");
+  assert.deepEqual(formMore(), [...own5Senses.map((x) => x.zh), "我写的意思", "AI 意思"], "7 meanings in the form");
+  await bothRefused(/我加的意思超出卡片能存的数量或长度，未保存/);
+  assert.deepEqual(formMore(), [...own5Senses.map((x) => x.zh), "我写的意思", "AI 意思"], "every meaning is still in the form");
+
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这个意思" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.ok(document.querySelector(".word-form"), "saved, the form stays open");
+  assert.deepEqual(store.get().progress.edits?.site?.senses?.map((x) => x.zh), ["意思2", "意思3", "意思4", "意思5", "我写的意思", "AI 意思"]);
+});
+
+test("WordForm (own word): an example and a meaning 加到卡片 added while the form fills its last rows are not cut at saving (保存并继续改 and 保存)", async () => {
+  const fake = evictingAtlas([testEntry("site", "site", "网站")]);
+  let id = "";
+  act(() => {
+    id = createCustomWord({ w: "truc", pos: "n.m.", zh: "东西", ex: own4, senses: own5Senses });
+  });
+  render(
+    <>
+      <Shell base={fake.atlas} id={id} mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  draftExample("Mon brouillon.");
+  draftSense("我写的意思");
+  act(() => {
+    addToCard(id, { ex: { fr: "Phrase IA.", zh: "AI 句子" } });
+    addToCard(id, { sense: { pos: "n.m.", zh: "AI 意思" } });
+  });
+  await frame();
+  const word = store.get().progress.custom?.[id];
+  assert.equal(word?.ex?.length, 5);
+  assert.equal(word?.senses?.length, 6);
+  assert.equal(formExamples().length, 6);
+  assert.equal(formMore().length, 7);
+  await bothRefused(/例句、其他意思超出卡片能存的数量或长度，未保存/);
+  assert.equal(store.get().progress.custom?.[id], word, "the word is as it was");
+
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这条例句" })[0]);
+  await bothRefused(/其他意思超出卡片能存的数量或长度，未保存/);
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这个意思" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  const saved = store.get().progress.custom?.[id];
+  assert.deepEqual(saved?.ex?.map((x) => x.fr), ["Phrase 2.", "Phrase 3.", "Phrase 4.", "Mon brouillon.", "Phrase IA."]);
+  assert.deepEqual(saved?.senses?.map((x) => x.zh), ["意思2", "意思3", "意思4", "意思5", "我写的意思", "AI 意思"]);
+});
+
+const twoAtlasExamples = () =>
+  testEntry("site", "site", "网站", {
+    ex: [
+      { en: "Le site est beau.", zh: "这个地方很美。" },
+      { en: "Un site web.", zh: "一个网站。" },
+    ],
+  });
+const formExOff = () => [...document.querySelectorAll(".wf-orig-ex li")].map((li) => li.classList.contains("is-off"));
+
+test("WordForm open: an atlas example taken off with × on the card stays off after a save of the meaning only", async () => {
+  await detailCard(twoAtlasExamples());
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  act(() => fireEvent.click(screen.getByRole("button", { name: "删除例句 1" })));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.hideEx, [0]);
+  assert.deepEqual(formExOff(), [true, false], "the form shows it off too");
+  typeIn(screen.getByLabelText("义项 1 的中文"), "网址");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.hideEx, [0], "not brought back");
+  assert.equal(store.get().progress.edits?.site?.zh, "网址");
+});
+
+test("WordForm open: atlas examples put back with 恢复 on the card stay on after a save of the meaning only", async () => {
+  await detailCard(twoAtlasExamples());
+  act(() => setWordEdit("site", { hideEx: [0] }));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  assert.deepEqual(formExOff(), [true, false]);
+  act(() => fireEvent.click(screen.getByRole("button", { name: "恢复" })));
+  await frame();
+  assert.equal(store.get().progress.edits?.site?.hideEx, undefined);
+  assert.deepEqual(formExOff(), [false, false], "the form shows it back too");
+  typeIn(screen.getByLabelText("义项 1 的中文"), "网址");
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.equal(store.get().progress.edits?.site?.hideEx, undefined, "not taken off again");
+});
+
+test("WordForm open: × on the card's first atlas example and 去掉这句 on the second in the form are both kept by the save", async () => {
+  await detailCard(twoAtlasExamples());
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  const second = document.querySelectorAll(".wf-orig-ex li")[1];
+  fireEvent.click(second.querySelector<HTMLButtonElement>("button")!);
+  assert.deepEqual(formExOff(), [false, true], "taken off in the form (not saved yet)");
+  act(() => fireEvent.click(screen.getByRole("button", { name: "删除例句 1" })));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.hideEx, [0]);
+  assert.deepEqual(formExOff(), [true, true], "the card's change and the form's both shown");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.hideEx, [0, 1]);
+});
+
+const siteFamily = { id: "vacance", name: "vacance", zh: "假期", words: ["vacance", "vacancier"], examples: ["vacancier"] };
+
+test("WordForm (atlas word, no family of its own): saved before the proposed families load, the family stays unset and the group is still proposed", async () => {
+  const fake = await detailCard(testEntry("vacance", "vacance", "假期"));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  typeIn(screen.getByLabelText("义项 1 的中文"), "假日");
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.equal(store.get().progress.edits?.vacance?.zh, "假日");
+  assert.equal(store.get().progress.edits?.vacance?.fam, undefined, "no empty family written");
+
+  act(() => setBaseFamiliesForTest([siteFamily]));
+  await frame();
+  assert.ok(familiesFor(fake.atlas, store.get().progress).some((f) => f.id === "vacance"), "the proposed group is still the word's");
+  assert.equal((screen.getByLabelText("同族词法语 1") as HTMLInputElement).value, "vacancier", "the form shows the proposed group");
+  typeIn(screen.getByLabelText("义项 1 的中文"), "休假");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.equal(store.get().progress.edits?.vacance?.fam, undefined, "saving the meaning again writes no family either");
+  assert.ok(familiesFor(fake.atlas, store.get().progress).some((f) => f.id === "vacance"));
+});
+
+test("WordForm (atlas word): every family word deleted in the form is stored as an empty family, and stays so after a save of the meaning only", async () => {
+  setBaseFamiliesForTest([{ id: "site", name: "site", zh: "网站", words: ["site"], examples: ["situer"] }]);
+  const fake = await detailCard(testEntry("site", "site", "网站", { fam: ["situer｜位于"] }));
+  assert.ok(familiesFor(fake.atlas, store.get().progress).some((f) => f.id === "site"));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  fireEvent.click(screen.getByRole("button", { name: "删除同族词 1" }));
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, [], "the family cleared");
+  assert.ok(!familiesFor(fake.atlas, store.get().progress).some((f) => f.id === "site"), "the proposed group goes");
+
+  typeIn(screen.getByLabelText("义项 1 的中文"), "网址");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, [], "still cleared");
+  assert.equal(store.get().progress.edits?.site?.zh, "网址");
+});
+
+test("WordForm open: a built-in family word taken off with × on the card leaves the form, and a save of the meaning only does not bring it back", async () => {
+  await detailCard(testEntry("site", "site", "网站", { fam: ["situer｜位于", "sitologie｜饮食学"] }));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  assert.equal((screen.getByLabelText("同族词法语 2") as HTMLInputElement).value, "sitologie");
+  const situer = [...document.querySelectorAll<HTMLElement>(".entry .rel-item")].find((x) => x.textContent?.includes("situer"))!;
+  act(() => fireEvent.click(situer.querySelector<HTMLElement>(".own-rm")!));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, ["sitologie｜饮食学"]);
+  assert.equal((screen.getByLabelText("同族词法语 1") as HTMLInputElement).value, "sitologie", "the form follows the card");
+  assert.equal(screen.queryByLabelText("同族词法语 2"), null);
+
+  typeIn(screen.getByLabelText("义项 1 的中文"), "网址");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, ["sitologie｜饮食学"], "not brought back");
+  assert.ok(![...document.querySelectorAll(".entry .rel-item")].some((x) => x.textContent?.includes("situer")), "not back on the card");
+});
+
+test("一键 AI 补全 on a form with more examples than a card holds cuts none, leaves the built-in family unset, and saving waits for one row to go", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  fillService({ col: [], tips: [] });
+  const fake = await detailCard(testEntry("site", "site", "网站", { fam: ["situer｜位于"] }));
+  act(() => setWordEdit("site", { ex: own4 }));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  draftExample("Mon brouillon.");
+  act(() => void addToCard("site", { ex: { fr: "Phrase IA.", zh: "AI 句子" } }, fake.atlas.peek("site")));
+  await frame();
+  assert.equal(formExamples().length, 6);
+  await aiFillAll();
+  assert.deepEqual(formExamples(), [...own4.map((x) => x.fr), "Mon brouillon.", "Phrase IA."], "no example cut by the AI's filling");
+  await bothRefused(/例句超出卡片能存的数量或长度，未保存/);
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这条例句" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  const edit = store.get().progress.edits?.site;
+  assert.equal(edit?.ex?.length, 5);
+  assert.ok(edit?.ex?.some((x) => x.fr === "Phrase IA."));
+  assert.equal(edit?.fam, undefined, "the AI proposed no family word: the built-in family is not written over");
 });
