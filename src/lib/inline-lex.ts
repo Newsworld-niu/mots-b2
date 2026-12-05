@@ -230,7 +230,7 @@ export function inlineLex(s: string): LexInlineToken[] {
       const raw = s.slice(i, end);
       const t: LexInlineToken = { kind: "fr", raw };
       if (raw.length <= KEEP_MAX && KEEP_WORD.test(raw)) t.keep = true;
-      if (raw.split(" ").every((w) => CODE.test(w))) t.code = true;
+      if (raw.split(/[ \u00a0\u202f]/).every((w) => CODE.test(w))) t.code = true;
       if (gapAt(s, i - 1)) t.gapLeft = true;
       if (gapAt(s, end)) t.gapRight = true;
       out.push(t);

@@ -213,6 +213,8 @@ test("an elided word on its own keeps its apostrophe; a closing quote is never t
 
 test("no-break spaces join a French phrase", () => {
   const toks = (s: string) => inlineLex(s).filter((t) => t.kind === "fr").map((t) => t.raw);
+  const code = inlineLex("考 DELF\u00a0B2 前").find((t) => t.kind === "fr") as { raw: string; code?: boolean };
+  assert.deepEqual([code.raw, code.code], ["DELF\u00a0B2", true], "a code with a no-break space is still a code");
   assert.deepEqual(toks("如 être\u00a0en\u00a0vacances 表示"), ["être\u00a0en\u00a0vacances"]);
   assert.deepEqual(toks("问句 Qu’est-ce\u202fque c’est 很常用"), ["Qu’est-ce\u202fque c’est"]);
 });
