@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { register } from "node:module";
 import { afterEach, beforeEach, test } from "node:test";
 import { useMemo } from "react";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { setAiCacheForTest } from "../ai/cache";
 import { AtlasContext } from "../atlas/context";
 import { setConfusablesForTest } from "../atlas/confusables";
 import { setConjForTest } from "../atlas/conj";
@@ -287,4 +288,45 @@ test("Feedback: each sense of a word with several is one flex item (number + one
   const mixed = senses[1].children[1];
   assert.equal(mixed.textContent, "场所；地点（le site强调地点）");
   assert.equal(mixed.querySelector('.mx-fr[lang="fr"]')?.textContent, "le site");
+});
+
+test("Intro: 全部加到卡片 from a saved AI explanation puts it all on the card without reading the word again or remounting it", async () => {
+  setAiCacheForTest(
+    new Map([
+      [
+        "explain:site:site",
+        {
+          at: 1,
+          provider: "deepseek",
+          model: "deepseek-chat",
+          data: {
+            summary: "site指网站或场所。",
+            senses: [{ pos: "n.m.", zh: "场所", explain: "指地点。", example: "Ce site est utile.", exampleZh: "这个地方很有用。" }],
+            synonyms: [{ fr: "lieu", zh: "地方", diff: "lieu更泛。" }],
+            antonyms: [],
+            collocations: [{ fr: "site web", zh: "网站" }],
+            tips: ["注意：site是阳性。"],
+            family: [],
+          },
+        },
+      ],
+    ]),
+  );
+  startSession([
+    { id: "site", kind: "intro" },
+    { id: "site", kind: "meaning", options: ["site", "lieu"] },
+  ]);
+  render(<Shell base={fake.atlas} />);
+  await settle();
+  assert.deepEqual(played, ["/audio/site.mp3"]);
+  const card = document.querySelector(".intro .entry");
+  fake.evict("site");
+  fireEvent.click(await screen.findByRole("button", { name: /全部加到卡片/ }));
+  await settle();
+  await settle();
+  assert.equal(document.querySelector(".intro .entry"), card, "the same card element");
+  assert.deepEqual(played, ["/audio/site.mp3"], "not read again");
+  const text = card?.textContent ?? "";
+  assert.ok(text.includes("场所") && text.includes("Ce site est utile.") && text.includes("小结：site指网站或场所。"));
+  setAiCacheForTest(null);
 });

@@ -7,6 +7,7 @@ import { cleanWikiSources } from "../lib/wiktionary";
  *  - studying some decks only draws new words and reviews from those decks.
  */
 import type { Atlas, Entry, WordRef } from "../atlas/types";
+import type { WordExplanation } from "../ai/tasks/lexicon";
 import { foldAccents } from "../lib/accent";
 import { cleanupCommOrphans, dropWordsFromSession } from "./custom-merge";
 import { setImage } from "./images";
@@ -487,7 +488,8 @@ function saveOwn(id: string, o: OwnParts) {
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** The French part of a collocation ("French｜中文") or of a related word ("mot (中文)"). */
 export const headOf = (x: string) => x.split("｜")[0].replace(/\s*[（(].*[)）]\s*$/, "").trim();
-const tipLines = (t: string | undefined) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+/** The lines of a 注意点, each one point. */
+export const tipLines = (t: string | undefined) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
 
 /** One thing to put on a card, or to take off again. Removal names the item by its French (meanings by the Chinese). */
 export interface CardItem {
@@ -500,42 +502,188 @@ export interface CardItem {
   fam?: string;
 }
 
+/** The parts of a card something can be added to. */
+export type CardKind = "sense" | "ex" | "col" | "syn" | "ant" | "fam" | "tip";
+
+/** What adding a list of items to a card would do (nothing is stored by the plan itself). */
+export interface AddPlan {
+  /** The learner's parts with the new items in. */
+  nextOwn: OwnParts;
+  added: number;
+  addedByKind: Partial<Record<CardKind, number>>;
+  /** Already on the card (the learner's or the atlas's own). */
+  alreadyPresent: number;
+  /** Left out: that part of the card is full (a 注意点 line that would make it too long). */
+  skippedFull: number;
+  /** Items with something in them, once cleaned as they would be stored. */
+  totalValid: number;
+}
+
+/** A meaning compared loosely: case, spaces and half / full-width semicolons do not count. */
+const senseKey = (zh: string) => zh.trim().toLowerCase().replace(/;/g, "；").replace(/\s+/g, "");
+
+/** One item cleaned as the store keeps it, or null when nothing is left. */
+function cleanItem(kind: CardKind, v: CardItem[CardKind]): CardItem[CardKind] | null {
+  switch (kind) {
+    case "sense": {
+      const s = v as OwnSense;
+      const zh = (s.zh ?? "").trim().slice(0, 300);
+      return zh ? { pos: (s.pos ?? "").trim().slice(0, 16), zh } : null;
+    }
+    case "ex": {
+      const x = v as UserExample;
+      const fr = (x.fr ?? "").trim().slice(0, 400);
+      if (!fr) return null;
+      const out: UserExample = { fr, zh: (x.zh ?? "").trim().slice(0, 400) };
+      if (x.src && fr === x.fr) out.src = x.src;
+      if (x.hl && fr === x.fr && x.hl[1] <= fr.length) out.hl = x.hl;
+      return out;
+    }
+    case "col":
+      return cleanCollocations([v as string])?.[0] ?? null;
+    case "tip": {
+      const t = (v as string).trim();
+      return t || null;
+    }
+    default: {
+      const t = (v as string).trim().slice(0, 120);
+      return t || null;
+    }
+  }
+}
+
+const KINDS: CardKind[] = ["sense", "ex", "col", "syn", "ant", "fam", "tip"];
+
 /**
- * Put something on a word's card: an atlas word gets it in its edit (shown in every deck), an own word in itself.
- * Returns false when it is already there or that part of the card is full.
+ * Plan putting `items` on a card, in order: each one cleaned as it would be stored, then left out when the card has
+ * it already (what the learner added, or the atlas's own text in `shown`) or that part is full. A 注意点 is compared
+ * line by line, whole lines only; a line that does not fit is skipped and the shorter ones after it still tried.
+ * An atlas word's family starts from the one the card shows (`shown`) when the learner never changed it.
+ * The one rule for a single 加到卡片, 全部加到卡片 and the count shown on that button.
+ */
+export function planAddItems(own: OwnParts, shown: Entry | undefined, items: CardItem[], isAtlas: boolean): AddPlan {
+  const next: OwnParts = { ...own };
+  const plan: AddPlan = { nextOwn: next, added: 0, addedByKind: {}, alreadyPresent: 0, skippedFull: 0, totalValid: 0 };
+  const add = (k: CardKind) => {
+    plan.added++;
+    plan.addedByKind[k] = (plan.addedByKind[k] ?? 0) + 1;
+  };
+  for (const item of items) {
+    for (const kind of KINDS) {
+      const raw = item[kind];
+      if (raw === undefined || raw === null || raw === "") continue;
+      // a 注意点 of several lines: each line is one point
+      const values = kind === "tip" ? tipLines(raw as string) : [raw];
+      for (const value of values) {
+        const v = cleanItem(kind, value);
+        if (v === null) continue;
+        plan.totalValid++;
+        if (kind === "sense") {
+          const s = v as OwnSense;
+          const have = next.senses ?? [];
+          if (have.some((x) => senseKey(x.zh) === senseKey(s.zh)) || shown?.senses.some((x) => senseKey(x.zh) === senseKey(s.zh))) plan.alreadyPresent++;
+          else if (have.length >= MAX_OWN_SENSES) plan.skippedFull++;
+          else {
+            next.senses = [...have, s];
+            add(kind);
+          }
+        } else if (kind === "ex") {
+          const x = v as UserExample;
+          const have = next.ex ?? [];
+          if (have.some((e) => same(e.fr, x.fr)) || shown?.ex.some((e) => same(e.en, x.fr))) plan.alreadyPresent++;
+          else if (have.length >= MAX_EXAMPLES) plan.skippedFull++;
+          else {
+            // after the learner's other examples: the first example is the one cloze and dictation use
+            next.ex = [...have, x];
+            add(kind);
+          }
+        } else if (kind === "tip") {
+          const line = v as string;
+          const have = tipLines(next.tip);
+          if (have.includes(line) || tipLines(shown?.tip).includes(line)) plan.alreadyPresent++;
+          else {
+            const tip = [...have, line].join("\n");
+            if (tip.length > MAX_TIP) plan.skippedFull++;
+            else {
+              next.tip = tip;
+              add(kind);
+            }
+          }
+        } else {
+          const k = kind as "col" | "syn" | "ant" | "fam";
+          const max = k === "col" ? MAX_COLLOCATIONS : MAX_RELATED;
+          // an atlas word's family replaces the atlas's own once stored: start from what the card shows
+          const have = k === "fam" && isAtlas && next.fam === undefined ? shown?.fam ?? [] : next[k] ?? [];
+          const head = headOf(v as string);
+          if (have.some((x) => same(headOf(x), head)) || shown?.[k].some((x) => same(headOf(x), head))) plan.alreadyPresent++;
+          else if (have.length >= max) plan.skippedFull++;
+          else {
+            next[k] = [...have, v as string];
+            add(kind);
+          }
+        }
+      }
+    }
+  }
+  return plan;
+}
+
+const emptyPlan = (own: OwnParts): AddPlan => ({ nextOwn: own, added: 0, addedByKind: {}, alreadyPresent: 0, skippedFull: 0, totalValid: 0 });
+
+/**
+ * Put several things on a word's card at once: an atlas word gets them in its edit (shown in every deck), an own word
+ * in itself. Stored once, and only when something is new: adding what is already there changes nothing at all.
+ */
+export function addManyToCard(id: string, items: CardItem[], shown?: Entry): AddPlan {
+  const p = store.get().progress;
+  const own = ownParts(p, id);
+  if (isCustomId(id) && !p.custom?.[id]) return emptyPlan(own);
+  const plan = planAddItems(own, shown, items, !isCustomId(id));
+  if (plan.added > 0) saveOwn(id, plan.nextOwn);
+  return plan;
+}
+
+/** A lead label (« 小结： ») in front of a line, not twice. */
+const withLead = (lead: string, text: string) => `${lead}${text.startsWith(lead) ? text.slice(lead.length).trim() : text}`;
+const oneLine = (t: string) => t.replace(/\s*\n+\s*/g, " ").trim();
+
+/**
+ * Everything in an AI explanation as card items, in order: meanings, examples, collocations, near and opposite
+ * words, family, then the 注意点 lines: the summary (小结：), the points as they are, how each meaning is used
+ * (用法：) and how each near word differs (辨析：). Nothing new in the stored format.
+ */
+export function extractExplanationItems(d: WordExplanation): CardItem[] {
+  const related = (x: { fr: string; zh: string }) => (x.zh ? `${x.fr} (${x.zh})` : x.fr);
+  const items: CardItem[] = [];
+  for (const s of d.senses) if (s.zh.trim()) items.push({ sense: { pos: s.pos, zh: s.zh } });
+  for (const s of d.senses) if (s.example.trim()) items.push({ ex: { fr: s.example, zh: s.exampleZh } });
+  for (const c of d.collocations) items.push({ col: c.zh ? `${c.fr}｜${c.zh}` : c.fr });
+  for (const x of d.synonyms) items.push({ syn: related(x) });
+  for (const x of d.antonyms) items.push({ ant: related(x) });
+  for (const x of d.family) items.push({ fam: related(x) });
+  if (d.summary.trim()) items.push({ tip: withLead("小结：", oneLine(d.summary)) });
+  for (const t of d.tips) if (t.trim()) items.push({ tip: oneLine(t) });
+  for (const s of d.senses) if (s.explain.trim()) items.push({ tip: `用法：${oneLine(s.zh)} — ${oneLine(s.explain).replace(/^用法[：:]\s*/, "")}` });
+  for (const x of d.synonyms) if (x.diff.trim()) items.push({ tip: `辨析：${x.fr} — ${oneLine(x.diff).replace(/^辨析[：:]\s*/, "")}` });
+  return items;
+}
+
+/** What 全部加到卡片 would add to this card now (for the button), without storing anything. */
+export function planExplanationApply(own: OwnParts, shown: Entry, d: WordExplanation, isAtlas: boolean): AddPlan {
+  return planAddItems(own, shown, extractExplanationItems(d), isAtlas);
+}
+
+/** Put the whole explanation on the card (see addManyToCard): one save, none when everything is there already. */
+export function applyExplanationToCard(id: string, shown: Entry, d: WordExplanation): AddPlan {
+  return addManyToCard(id, extractExplanationItems(d), shown);
+}
+
+/**
+ * Put something on a word's card (see addManyToCard). Returns false when it is already there or that part of the
+ * card is full. `shown`: the card as shown, so an atlas word's own text and family count.
  */
 export function addToCard(id: string, add: CardItem, shown?: Entry): boolean {
-  const o = ownParts(store.get().progress, id);
-  const next: OwnParts = { ...o };
-  if (add.col) {
-    if ((o.col ?? []).some((c) => same(headOf(c), headOf(add.col!))) || (o.col?.length ?? 0) >= MAX_COLLOCATIONS) return false;
-    next.col = [...(o.col ?? []), add.col];
-  }
-  if (add.tip) {
-    const lines = tipLines(o.tip);
-    const tip = [...lines, add.tip.trim()].join("\n");
-    if (lines.includes(add.tip.trim()) || tip.length > MAX_TIP) return false;
-    next.tip = tip;
-  }
-  if (add.ex) {
-    if ((o.ex ?? []).some((x) => same(x.fr, add.ex!.fr)) || (o.ex?.length ?? 0) >= MAX_EXAMPLES) return false;
-    // after the learner's other examples: the first example is the one cloze and dictation use
-    next.ex = [...(o.ex ?? []), add.ex];
-  }
-  if (add.sense) {
-    if ((o.senses ?? []).some((x) => same(x.zh, add.sense!.zh)) || (o.senses?.length ?? 0) >= MAX_OWN_SENSES) return false;
-    next.senses = [...(o.senses ?? []), add.sense];
-  }
-  for (const k of ["syn", "ant", "fam"] as const) {
-    const v = add[k];
-    if (!v) continue;
-    // an atlas word's family replaces the atlas's own once stored: start from what the card shows
-    const have = k === "fam" && !isCustomId(id) && o.fam === undefined ? shown?.fam ?? [] : o[k] ?? [];
-    if (have.some((x) => same(headOf(x), headOf(v))) || have.length >= MAX_RELATED) return false;
-    next[k] = [...have, v];
-  }
-  saveOwn(id, next);
-  return true;
+  return addManyToCard(id, [add], shown).added > 0;
 }
 
 /** Remove content from any card; bundled suggestions use a persisted replacement. */

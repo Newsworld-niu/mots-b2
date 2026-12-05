@@ -1,14 +1,14 @@
-import { Check, ChevronDown, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, ListPlus, Plus, RefreshCw, Sparkles, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cacheGet, cachePut } from "../ai/cache";
 import { getAiConfig, ready, useAiConfig } from "../ai/config";
-import { explainWord, type WordExplanation } from "../ai/tasks";
+import { explainWord, normalizeExplanation, type WordExplanation } from "../ai/tasks";
 import { useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { keepInView, settleKeepInView } from "../lib/keep-in-view";
 import { href, openWord } from "../lib/router";
-import { addToCard, findSame, headOf, ownParts, removeFromCard, type CardItem } from "../store/decks";
-import { useStore } from "../store/store";
+import { addToCard, applyExplanationToCard, findSame, headOf, isCustomId, ownParts, planExplanationApply, removeFromCard, tipLines, type AddPlan, type CardItem, type CardKind } from "../store/decks";
+import { store, useStore } from "../store/store";
 import { MixedText } from "./MixedText";
 import { SpeakBoth } from "./Speak";
 import { toast } from "./Toast";
@@ -42,6 +42,25 @@ const key = (e: Entry) => `explain:${e.id}:${e.w}`;
 
 // kept here too: what was clicked in the explanation stays where it was (see lib/keep-in-view)
 export { keepInView };
+
+const KIND_LABEL: Record<CardKind, string> = { sense: "个意思", ex: "条例句", col: "组搭配", syn: "个近义词", ant: "个反义词", fam: "个同族词", tip: "条注意点" };
+const KIND_ORDER: CardKind[] = ["sense", "ex", "col", "syn", "ant", "fam", "tip"];
+
+/** What putting the explanation on the card did, in words. */
+export function applyMessage(p: AddPlan): string {
+  if (p.added === 0) return p.skippedFull > 0 ? "卡片对应栏位已满，请先移除部分内容再试" : "讲解内容已全部在卡片上";
+  const parts = KIND_ORDER.filter((k) => p.addedByKind[k]).map((k) => `${p.addedByKind[k]} ${KIND_LABEL[k]}`);
+  return `已加入卡片（共 ${p.added} 项：${parts.join("、")}）${p.skippedFull > 0 ? `，另有 ${p.skippedFull} 项因栏位已满未加入` : ""}`;
+}
+
+/** A saved explanation as read back from this device: checked and cleaned, null when unusable. */
+function readSaved(x: unknown): Saved | null {
+  if (!x || typeof x !== "object") return null;
+  const r = x as Partial<Saved>;
+  const data = normalizeExplanation(r.data);
+  if (!data) return null;
+  return { at: typeof r.at === "number" ? r.at : 0, provider: typeof r.provider === "string" ? r.provider : "", model: typeof r.model === "string" ? r.model : "", data };
+}
 
 type PickState = "mine" | "card" | "none";
 
@@ -98,7 +117,15 @@ export function AiExplain({ entry }: { entry: Entry }) {
   const ai = useAiConfig();
   const atlas = useAtlas();
   const [saved, setSaved] = useState<Saved | null | undefined>(undefined);
-  const [busy, setBusy] = useState(false);
+  // what is being written: the explanation alone, or the explanation and then all of it on the card
+  const [busyMode, setBusyMode] = useState<"explain" | "explain-and-add" | null>(null);
+  const busy = busyMode !== null;
+  // a failed request, shown in the panel (as well as a toast) until dismissed or tried again
+  const [error, setError] = useState<string | null>(null);
+  // whether the explanation shown is kept on this device (a full or refused store: shown for this visit only)
+  const [cachedLocally, setCachedLocally] = useState(true);
+  const entryRef = useRef(entry);
+  entryRef.current = entry;
   // the full explanation is long: folded to its summary until the learner opens it (remembered on this device)
   const [open, setOpen] = useState(() => readOpen());
   const bodyId = useId();
@@ -164,44 +191,100 @@ export function AiExplain({ entry }: { entry: Entry }) {
   useEffect(() => {
     let live = true;
     setSaved(undefined);
-    void cacheGet<Saved>(savedKey).then((x) => live && setSaved(x ?? null));
+    setError(null);
+    void cacheGet<Saved>(savedKey).then(
+      (x) => {
+        if (!live) return;
+        setSaved(readSaved(x));
+        setCachedLocally(true);
+      },
+      () => live && setSaved(null),
+    );
     return () => {
       live = false;
       // a request for the word (or spelling) left behind: stopped, and its answer is not shown here
       ctrl.current?.abort();
       ctrl.current = null;
-      setBusy(false);
+      setBusyMode(null);
     };
   }, [savedKey]);
 
-  const run = async () => {
+  /** Put the whole explanation on this card, and say what was added. */
+  const applyAll = (d: WordExplanation) => {
+    const cur = entryRef.current;
+    const plan = applyExplanationToCard(cur.id, cur, d);
+    toast(applyMessage(plan), plan.added > 0 ? "ok" : "warn");
+    return plan;
+  };
+
+  /**
+   * Write the explanation (and with `applyAfter`, put all of it on the card). Everything it needs is taken when
+   * clicked: an answer that comes back for another word, spelling, word list or a deleted own word is dropped.
+   */
+  const run = async (applyAfter = false) => {
     ctrl.current?.abort();
     const c = new AbortController();
     ctrl.current = c;
     const targetKey = savedKey;
-    const stale = () => c.signal.aborted || ctrl.current !== c;
-    setBusy(true);
+    const datasetId = store.get().progress.datasetId;
+    const wordId = entry.id;
+    const spelling = entry.w;
+    const cfg = getAiConfig();
+    const provider = cfg.text.provider;
+    const model = cfg.text.model;
+    const stale = () =>
+      c.signal.aborted ||
+      ctrl.current !== c ||
+      store.get().progress.datasetId !== datasetId ||
+      entryRef.current.id !== wordId ||
+      entryRef.current.w !== spelling ||
+      (isCustomId(wordId) && !store.get().progress.custom?.[wordId]);
+    setBusyMode(applyAfter ? "explain-and-add" : "explain");
+    setError(null);
     try {
       const data = await explainWord(
         { word: entry.w, pos: entry.senses.map((s) => s.pos).filter(Boolean).join(" / "), zh: entry.senses.map((s) => s.zh).filter(Boolean).join("；"), examples: entry.ex.map((x) => x.en) },
         c.signal,
       );
       if (stale()) return;
-      const cfg = getAiConfig();
-      const next: Saved = { at: Date.now(), provider: cfg.text.provider, model: cfg.text.model, data };
-      await cachePut(targetKey, next);
+      const next: Saved = { at: Date.now(), provider, model, data };
+      const kept = await cachePut(targetKey, next);
       if (stale()) return;
-      setSaved(next);
-      setOpenSaved(true);
+      const commit = () => {
+        if (applyAfter) applyAll(data);
+        setSaved(next);
+        setCachedLocally(kept);
+        setOpenSaved(true);
+      };
+      const card = cardRef.current;
+      const r = card?.getBoundingClientRect();
+      // the panel still in sight: it stays where it is while the card above it grows; scrolled away meanwhile: the
+      // learner's new place is kept
+      if (applyAfter && card && r && r.bottom > 0 && r.top < window.innerHeight) keepInView(card, commit, scopeOf(), entryRef.current);
+      else commit();
     } catch (e) {
-      if (!stale()) toast((e as Error).message || "生成失败", "warn");
+      if (!stale()) {
+        const msg = (e as Error).message || "生成失败";
+        setError(msg);
+        toast(msg, "warn");
+      }
     } finally {
       if (ctrl.current === c) {
         ctrl.current = null;
-        setBusy(false);
+        setBusyMode(null);
       }
     }
   };
+
+  const errorNote = error && (
+    <div className="aie-error" role="alert">
+      <AlertTriangle size={15} aria-hidden="true" />
+      <p>{error}</p>
+      <button type="button" className="aie-tool" onClick={() => setError(null)} aria-label="关闭错误提示">
+        <X size={14} aria-hidden="true" />
+      </button>
+    </div>
+  );
 
   if (saved === undefined) return null;
 
@@ -222,14 +305,19 @@ export function AiExplain({ entry }: { entry: Entry }) {
         {ready.text(ai) ? (
           <div className="aie-cta">
             <div className="aie-cta-actions">
-              <button type="button" className="btn btn-primary aie-generate" onClick={run} disabled={busy} aria-busy={busy}>
-                {busy ? <RefreshCw size={16} className="spin" aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
-                {busy ? "正在生成讲解…" : "生成 AI 讲解"}
+              <button type="button" className="btn btn-primary aie-generate-add" onClick={() => void run(true)} disabled={busy} aria-busy={busyMode === "explain-and-add"}>
+                {busyMode === "explain-and-add" ? <RefreshCw size={16} className="spin" aria-hidden="true" /> : <ListPlus size={16} aria-hidden="true" />}
+                {busyMode === "explain-and-add" ? "正在生成并加入…" : "一键生成并加到卡片"}
+              </button>
+              <button type="button" className="btn btn-ghost aie-generate" onClick={() => void run(false)} disabled={busy} aria-busy={busyMode === "explain"}>
+                {busyMode === "explain" ? <RefreshCw size={16} className="spin" aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
+                {busyMode === "explain" ? "正在生成讲解…" : "生成 AI 讲解"}
               </button>
             </div>
             <p className="aie-cta-note" aria-live="polite">
-              {busy ? "大约需要 10–30 秒，可以先看下面的例句。" : "生成一次后保存在这台设备上，再打开不重复收费。"}
+              {busy ? "大约需要 10–30 秒，可以先看下面的例句。" : "一键生成会把讲解里的意思、例句、搭配、近反义、词族和要点都加到这张卡上；生成一次后保存在这台设备上，再打开不重复收费。"}
             </p>
+            {errorNote}
           </div>
         ) : (
           <p className="aie-setup">
@@ -258,7 +346,9 @@ export function AiExplain({ entry }: { entry: Entry }) {
   const put = (item: CardItem) => addToCard(entry.id, item, entry) || toast("卡片上这一栏已经满了，先移除几条再加", "warn");
 
   const colState = (fr: string) => stateOf(!!mine.col?.some((c) => same(headOf(c), fr)), entry.col.some((c) => same(headOf(c), fr)));
-  const tipState = (t: string) => stateOf((mine.tip ?? "").split("\n").some((x) => x.trim() === t.trim()), entry.tip.includes(t));
+  const tipState = (t: string) => stateOf(tipLines(mine.tip).includes(t.trim()), tipLines(entry.tip).includes(t.trim()));
+  // what 全部加到卡片 would add now: the same rule as the store, so the count is what gets added
+  const plan = planExplanationApply(mine, entry, d, !isCustomId(entry.id));
   const senseState = (zh: string) => stateOf(!!mine.senses?.some((x) => same(x.zh, zh)), entry.senses.some((x) => same(x.zh, zh)));
   const exState = (fr: string) => stateOf(!!mine.ex?.some((x) => same(x.fr, fr)), entry.ex.some((x) => same(x.en, fr)));
   const relState = (k: "syn" | "ant" | "fam", fr: string) => stateOf(!!mine[k]?.some((x) => same(headOf(x), fr)), entry[k].some((x) => same(headOf(x), fr)));
@@ -301,12 +391,18 @@ export function AiExplain({ entry }: { entry: Entry }) {
           <h3 className="aie-title" id={titleId}>
             AI 讲解
           </h3>
-          <span className="aie-badge" title="保存在这台设备上，再打开不重复收费">
-            本地已存
-          </span>
+          {cachedLocally ? (
+            <span className="aie-badge" title="保存在这台设备上，再打开不重复收费">
+              本地已存
+            </span>
+          ) : (
+            <span className="aie-badge is-warn" title="这台设备没能保存（存储已满或不可用），关掉后需要重新生成">
+              未写入本地缓存
+            </span>
+          )}
         </div>
         <div className="aie-head-tools aie-actions">
-          <button type="button" className="aie-tool aie-redo-btn" onClick={run} disabled={busy} aria-busy={busy} title="让 AI 重新写一遍">
+          <button type="button" className="aie-tool aie-redo-btn" onClick={() => void run(false)} disabled={busy} aria-busy={busy} title="让 AI 重新写一遍">
             <RefreshCw size={13} className={busy ? "spin" : ""} aria-hidden="true" />
             <span>{busy ? "生成中…" : "重新生成"}</span>
           </button>
@@ -324,6 +420,31 @@ export function AiExplain({ entry }: { entry: Entry }) {
           <MixedText text={d.summary} />
         </p>
       )}
+
+      {plan.totalValid > 0 && (
+        <div className="aie-apply">
+          {plan.added > 0 ? (
+            <button type="button" className="aie-apply-btn" onClick={(e) => keep(e.currentTarget, () => void applyAll(d))} disabled={busy}>
+              <ListPlus size={15} aria-hidden="true" />
+              <span>全部加到卡片</span>
+              <span className="aie-apply-count" aria-label={`${plan.added} 项`}>
+                {plan.added}
+              </span>
+            </button>
+          ) : plan.skippedFull > 0 ? (
+            <button type="button" className="aie-apply-btn is-done" disabled title="卡片对应栏位已满，请先移除部分内容再试">
+              <span>对应栏位已满</span>
+            </button>
+          ) : (
+            <button type="button" className="aie-apply-btn is-done" disabled>
+              <Check size={15} aria-hidden="true" />
+              <span>已全部在卡片上</span>
+            </button>
+          )}
+          <p className="aie-apply-note">意思、例句、搭配、近反义、词族和要点一次加进卡片，已有的不会重复。</p>
+        </div>
+      )}
+      {errorNote}
 
       {!open && total > 0 && (
         <div className="aie-folded">
@@ -502,7 +623,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
 
             <footer className="aie-foot">
               <p className="aie-meta">
-                {PROVIDER[saved.provider] ?? saved.provider} · {saved.model} · {new Date(saved.at).toLocaleDateString("zh-CN")} · 本地缓存，请结合词典核对
+                {PROVIDER[saved.provider] ?? saved.provider} · {saved.model} · {new Date(saved.at).toLocaleDateString("zh-CN")} · {cachedLocally ? "本地缓存" : "未写入本地缓存（仅当前会话可见）"}，请结合词典核对
               </p>
               <button type="button" className="aie-tool aie-collapse" onClick={foldFromFoot} aria-expanded={open} aria-controls={bodyId}>
                 <span>收起讲解</span>
@@ -515,7 +636,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
 
       {total === 0 && (
         <p className="aie-meta aie-meta-solo">
-          {PROVIDER[saved.provider] ?? saved.provider} · {saved.model} · {new Date(saved.at).toLocaleDateString("zh-CN")} · 本地缓存，请结合词典核对
+          {PROVIDER[saved.provider] ?? saved.provider} · {saved.model} · {new Date(saved.at).toLocaleDateString("zh-CN")} · {cachedLocally ? "本地缓存" : "未写入本地缓存（仅当前会话可见）"}，请结合词典核对
         </p>
       )}
     </section>

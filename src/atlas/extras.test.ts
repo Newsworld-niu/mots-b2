@@ -186,3 +186,109 @@ test("adding to a full atlas family is refused (12 at most, the atlas's own coun
   assert.equal(store.get().progress.edits?.plein, undefined, "nothing stored");
   resetProgress();
 });
+
+const EXPLAIN = {
+  summary: "SUMMARY-MARK 指度假的人，常用复数 les vacanciers。",
+  senses: [
+    { pos: "n.m.", zh: "度假者", explain: "EXPLAIN-MARK 多用复数。", example: "Les vacanciers arrivent.", exampleZh: "度假的人来了。" },
+    { pos: "adj.", zh: "度假的", explain: "", example: "", exampleZh: "" },
+  ],
+  synonyms: [{ fr: "touriste", zh: "游客", diff: "DIFF-MARK 强调观光。" }],
+  antonyms: [{ fr: "travailleur", zh: "劳动者" }],
+  collocations: [{ fr: "afflux de vacanciers", zh: "度假人群涌入" }],
+  tips: ["阴性：vacancière。"],
+  family: [{ fr: "vacances", zh: "假期" }],
+};
+
+test("一键 / 全部加到卡片: every part of the explanation goes on the card, prose as lead-labelled 注意点 lines", async () => {
+  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { applyExplanationToCard, extractExplanationItems, ownParts, createCustomWord } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const items = extractExplanationItems(EXPLAIN);
+  assert.deepEqual(items.filter((x) => x.tip).map((x) => x.tip), [
+    "小结：SUMMARY-MARK 指度假的人，常用复数 les vacanciers。",
+    "阴性：vacancière。",
+    "用法：度假者 — EXPLAIN-MARK 多用复数。",
+    "辨析：touriste — DIFF-MARK 强调观光。",
+  ]);
+  const base = { id: "vacancier", w: "vacancier", senses: [{ pos: "n.m.", zh: "度假的人", en: "" }], ex: [{ en: "Un vacancier.", zh: "一个度假者。" }], col: [], fam: ["vacances｜假期"], syn: [], ant: [], tip: "词库的提示", cefr: "B1", topic: "", m: 0 } as unknown as Entry;
+
+  for (const id of ["vacancier", createCustomWord({ w: "vacancier", pos: "n.m.", zh: "度假的人" })]) {
+    const shown = id === "vacancier" ? base : undefined;
+    const plan = applyExplanationToCard(id, shown ?? ({ ...base, id, fam: [] } as Entry), EXPLAIN);
+    const o = ownParts(store.get().progress, id);
+    assert.deepEqual(o.senses?.map((s) => s.zh), ["度假者", "度假的"]);
+    assert.deepEqual(o.ex, [{ fr: "Les vacanciers arrivent.", zh: "度假的人来了。" }]);
+    assert.deepEqual(o.col, ["afflux de vacanciers｜度假人群涌入"]);
+    assert.deepEqual(o.syn, ["touriste (游客)"]);
+    assert.deepEqual(o.ant, ["travailleur (劳动者)"]);
+    for (const mark of ["SUMMARY-MARK", "EXPLAIN-MARK", "DIFF-MARK", "阴性：vacancière。"]) assert.ok(o.tip?.includes(mark), mark);
+    if (id === "vacancier") {
+      assert.equal(o.fam, undefined, "vacances is the atlas's own family already: nothing stored, the family kept");
+      assert.equal(plan.alreadyPresent, 1);
+    } else assert.deepEqual(o.fam, ["vacances (假期)"]);
+    assert.equal(plan.skippedFull, 0);
+    assert.equal(plan.added, id === "vacancier" ? 10 : 11, "2 meanings, 1 example, 1 collocation, 1 near, 1 opposite, (1 family), 4 注意点 lines");
+  }
+  resetProgress();
+});
+
+test("全部加到卡片 twice: the second time stores nothing and tells no one (no emit, no save)", async () => {
+  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { applyExplanationToCard } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const base = { id: "vacancier", w: "vacancier", senses: [{ pos: "n.m.", zh: "度假的人", en: "" }], ex: [], col: [], fam: [], syn: [], ant: [], tip: "", cefr: "B1", topic: "", m: 0 } as unknown as Entry;
+  assert.ok(applyExplanationToCard("vacancier", base, EXPLAIN).added > 0);
+  const before = store.get().progress;
+  let calls = 0;
+  const off = store.subscribe(() => calls++);
+  const shown = editedEntry(base, before.edits!.vacancier);
+  const again = applyExplanationToCard("vacancier", shown, EXPLAIN);
+  off();
+  assert.equal(again.added, 0);
+  assert.equal(calls, 0, "nothing emitted, nothing scheduled to save");
+  assert.equal(store.get().progress, before, "the same progress object");
+  resetProgress();
+});
+
+test("全部加到卡片 keeps what is there: example order, source and span, hidden senses; full parts are said, short lines still fit", async () => {
+  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addManyToCard, planAddItems, setWordEdit } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  setWordEdit("plein", { ex: [{ fr: "Le verre est plein.", zh: "杯子满了。", src: "tatoeba", hl: [12, 17] }], hide: [1], hideEx: [0], tip: "A".repeat(990) });
+  const plan = addManyToCard("plein", [{ ex: { fr: "Il est plein.", zh: "他满了。" } }, { tip: "这一行太长了不会被截断" }, { tip: "短" }]);
+  const e = store.get().progress.edits!.plein;
+  assert.deepEqual(e.ex, [{ fr: "Le verre est plein.", zh: "杯子满了。", src: "tatoeba", hl: [12, 17] }, { fr: "Il est plein.", zh: "他满了。" }]);
+  assert.deepEqual([e.hide, e.hideEx], [[1], [0]]);
+  assert.equal(e.tip, `${"A".repeat(990)}\n短`, "the long line is left out whole, the short one fits");
+  assert.deepEqual([plan.added, plan.skippedFull], [2, 1]);
+
+  // whole lines only: a short point inside a longer line is not « already there »
+  const p2 = planAddItems({ tip: "注意：不要和 vacant 混淆" }, undefined, [{ tip: "vacant" }], true);
+  assert.equal(p2.added, 1);
+  // full lists
+  const full = planAddItems({ col: Array.from({ length: 8 }, (_, i) => `c${i}`) }, undefined, [{ col: "autre｜别的" }], true);
+  assert.deepEqual([full.added, full.skippedFull], [0, 1]);
+  // a deleted own word gets nothing
+  assert.equal(addManyToCard("u-gone12", [{ tip: "x" }]).added, 0);
+  assert.equal(store.get().progress.custom?.["u-gone12"], undefined);
+  resetProgress();
+});
+
+test("an explanation read back or answered is cleaned: bad lines dropped, missing strings empty, nothing at all is null", async () => {
+  const { normalizeExplanation } = await import("../ai/tasks/lexicon.ts");
+  assert.equal(normalizeExplanation(null), null);
+  assert.equal(normalizeExplanation("x"), null);
+  assert.equal(normalizeExplanation({ summary: " ", senses: [{ zh: "" }], tips: [3, null] }), null);
+  const d = normalizeExplanation({ summary: " 小结 ", senses: [{ zh: " 意思 ", pos: 5 }, null, "x"], synonyms: [{ fr: "a" }, { zh: "无法语" }], tips: ["  要点 ", 7], family: "nope" })!;
+  assert.equal(d.summary, "小结");
+  assert.deepEqual(d.senses, [{ pos: "", zh: "意思", explain: "", example: "", exampleZh: "" }]);
+  assert.deepEqual(d.synonyms, [{ fr: "a", zh: "", diff: "" }]);
+  assert.deepEqual(d.tips, ["要点"]);
+  assert.deepEqual([d.antonyms, d.collocations, d.family], [[], [], []]);
+  // summary only is an explanation too
+  assert.deepEqual(normalizeExplanation({ summary: "只有小结" })?.summary, "只有小结");
+});

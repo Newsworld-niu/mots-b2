@@ -2173,6 +2173,98 @@
   margin-left: auto;
 }
 
+/* 一键生成并加到卡片 / 全部加到卡片: the whole explanation onto the card in one go */
+.aie .aie-generate-add {
+  height: auto;
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+.aie .aie-generate-add:disabled {
+  opacity: 0.75;
+}
+.aie-apply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.aie-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 8px 4px 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--terra) 40%, transparent);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.aie-apply-btn:hover:not(:disabled) {
+  border-color: var(--terra);
+  background: color-mix(in oklab, var(--terra-soft) 80%, var(--terra) 20%);
+}
+.aie-apply-btn:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 2px;
+}
+.aie-apply-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--terra-ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.aie-apply-btn.is-done {
+  padding-right: 13px;
+  border-color: transparent;
+  background: var(--sage-soft);
+  color: var(--sage-ink);
+  cursor: default;
+}
+.aie-apply-note {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: var(--ink-4);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.aie-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 6px 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.aie-error > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.aie-error p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.aie-error .aie-tool {
+  min-height: 28px;
+  padding: 2px 6px;
+  color: inherit;
+}
+
 @media (max-width: 559px) {
   /* a phone: the card's frame is thin, the text gets the width */
   .ai-explain.aie {
@@ -2251,10 +2343,12 @@
     justify-self: end;
   }
   .aie-cta-actions,
-  .aie .aie-generate {
+  .aie .aie-generate,
+  .aie .aie-generate-add {
     width: 100%;
   }
-  .aie .aie-generate {
+  .aie .aie-generate,
+  .aie .aie-generate-add {
     min-height: 44px;
   }
 }

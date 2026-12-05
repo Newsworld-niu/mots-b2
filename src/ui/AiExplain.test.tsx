@@ -11,6 +11,8 @@ import { resetKeepInView } from "../lib/keep-in-view";
 import { flush, resetProgress, store } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
 import { AiExplain } from "./AiExplain";
+import { Toasts } from "./Toast";
+import { createCustomWord, deleteCustomWord } from "../store/decks";
 
 const OPEN_KEY = "word-atlas:ai-explain-open";
 const realFetch = globalThis.fetch;
@@ -439,4 +441,150 @@ test("antonyms alone are counted as 个反义词", async () => {
   mount();
   await frame();
   assert.ok([...document.querySelectorAll(".aie-glance li")].some((x) => x.textContent === "1 个反义词"));
+});
+
+const toastText = () => document.querySelector(".toasts")?.textContent ?? "";
+const own = () => store.get().progress.edits?.site;
+
+test("一键生成并加到卡片: both buttons wait while it is written, then the whole explanation is on the card and shown", async () => {
+  const cache = new Map<string, unknown>();
+  setAiCacheForTest(cache);
+  withTextAi();
+  const svc = heldService(explanation());
+  mount();
+  render(<Toasts />);
+  await frame();
+  const go = screen.getByRole("button", { name: "一键生成并加到卡片" });
+  assert.ok(go.classList.contains("btn-primary"), "the main action");
+  assert.ok(screen.getByRole("button", { name: "生成 AI 讲解" }), "generating only is still there");
+  fireEvent.click(go);
+  await waitFor(() => assert.equal(svc.held(), 1));
+  const busy = screen.getByRole("button", { name: /正在生成并加入/ });
+  assert.equal(busy.getAttribute("aria-busy"), "true");
+  assert.equal((busy as HTMLButtonElement).disabled, true);
+  assert.equal((screen.getByRole("button", { name: "生成 AI 讲解" }) as HTMLButtonElement).disabled, true, "no second request meanwhile");
+  assert.equal(own(), undefined, "nothing on the card yet");
+
+  svc.release();
+  await waitFor(() => assert.ok(document.querySelector(".aie-summary")));
+  const e = own()!;
+  assert.deepEqual(e.senses?.map((x) => x.zh), ["场所；遗址"], "网站 is the card's own meaning already");
+  assert.deepEqual(e.ex, [{ fr: "Ce site est très utile.", zh: "这个网站很有用。" }]);
+  assert.deepEqual(e.col, ["site touristique｜旅游景点"], "site web is on the card already");
+  assert.deepEqual([e.syn, e.ant, e.fam], [["lieu (地方)"], ["nulle part (无处)"], ["situer (位于)"]]);
+  assert.ok(e.tip?.startsWith("小结：site指网站或场所"));
+  assert.ok(!e.tip?.split("\n").includes("发音：词尾e不发音。"), "a point the card has is not repeated");
+  assert.ok(cache.has("explain:site:site"));
+  assert.match(toastText(), /已加入卡片（共 \d+ 项：1 个意思、1 条例句、1 组搭配、1 个近义词、1 个反义词、1 个同族词、\d+ 条注意点）/);
+  assert.equal(localStorage.getItem(OPEN_KEY), "1");
+  assert.ok(screen.getByText("本地已存"));
+});
+
+test("the request fails: the panel says why (and a toast), and both buttons are back", async () => {
+  setAiCacheForTest(new Map());
+  withTextAi();
+  globalThis.fetch = (async (input: RequestInfo | URL) =>
+    String(input).includes("chat/completions") ? new Response(JSON.stringify({ error: { message: "bad key" } }), { status: 401 }) : new Response("no", { status: 404 })) as typeof fetch;
+  mount();
+  render(<Toasts />);
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "一键生成并加到卡片" }));
+  const alert = await screen.findByRole("alert");
+  assert.ok(alert.textContent && alert.textContent.length > 0);
+  assert.ok(toastText().length > 0, "a toast too");
+  assert.equal((screen.getByRole("button", { name: "一键生成并加到卡片" }) as HTMLButtonElement).disabled, false);
+  assert.equal(own(), undefined, "nothing put on the card");
+  fireEvent.click(screen.getByRole("button", { name: "关闭错误提示" }));
+  assert.equal(screen.queryByRole("alert"), null);
+});
+
+test("this device cannot keep it: shown and put on the card all the same, and said so (no 本地已存)", async () => {
+  class FullCache extends Map<string, unknown> {
+    set(): this {
+      throw new Error("QuotaExceededError");
+    }
+  }
+  setAiCacheForTest(new FullCache());
+  withTextAi();
+  const svc = heldService(explanation());
+  mount();
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "一键生成并加到卡片" }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  svc.release();
+  await waitFor(() => assert.ok(document.querySelector(".aie-summary")));
+  assert.ok(own()?.senses?.length, "on the card");
+  assert.equal(screen.queryByText("本地已存"), null);
+  assert.ok(screen.getByText("未写入本地缓存"));
+  assert.match(document.querySelector(".aie-foot .aie-meta")?.textContent ?? "", /未写入本地缓存/);
+});
+
+test("a damaged saved explanation is no explanation: the empty card, no crash", async () => {
+  setAiCacheForTest(new Map([["explain:site:site", { at: 1, provider: "x", model: "y", data: { senses: "nope", tips: [null] } }]]));
+  withTextAi();
+  mount();
+  await frame();
+  assert.ok(document.querySelector(".aie.is-empty"));
+  assert.ok(screen.getByRole("button", { name: "一键生成并加到卡片" }));
+});
+
+test("a saved explanation: 全部加到卡片 (with how many) puts it all on, offline; then 已全部在卡片上", async () => {
+  cached();
+  globalThis.fetch = (async () => {
+    throw new Error("offline");
+  }) as typeof fetch;
+  mount();
+  render(<Toasts />);
+  await frame();
+  const all = screen.getByRole("button", { name: /全部加到卡片/ });
+  const n = Number(all.querySelector(".aie-apply-count")?.textContent);
+  assert.ok(n > 5);
+  fireEvent.click(all);
+  await frame();
+  assert.ok(own()?.senses?.length && own()?.tip?.includes("辨析：lieu — "), "the meanings and the prose are on the card");
+  assert.match(toastText(), new RegExp(`共 ${n} 项`), "the count shown is what was added");
+});
+
+test("全部加到卡片 on a card that has it all: 已全部在卡片上, disabled", async () => {
+  cached({ ...explanation(), senses: [{ pos: "n.m.", zh: "网站", explain: "", example: "", exampleZh: "" }], synonyms: [], antonyms: [], family: [], collocations: [{ fr: "site web", zh: "网站" }], tips: ["发音：词尾e不发音。"], summary: "" });
+  mount();
+  await frame();
+  const done = screen.getByRole("button", { name: /已全部在卡片上/ });
+  assert.equal((done as HTMLButtonElement).disabled, true);
+});
+
+test("一键生成并加到卡片 for an own word deleted while it is written: nothing is written anywhere", async () => {
+  setAiCacheForTest(new Map());
+  withTextAi();
+  let id = "";
+  act(() => {
+    id = createCustomWord({ w: "truc", pos: "n.m.", zh: "东西" });
+  });
+  const svc = heldService(explanation());
+  mount({ ...testEntry(id, "truc", "东西") });
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "一键生成并加到卡片" }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  act(() => deleteCustomWord(id));
+  svc.release();
+  await frame();
+  await frame();
+  assert.equal(store.get().progress.custom?.[id], undefined, "the word is not brought back");
+  assert.equal(document.querySelector(".aie-summary"), null);
+});
+
+test("一键生成并加到卡片 while the word list changes: the answer is dropped", async () => {
+  setAiCacheForTest(new Map());
+  withTextAi();
+  const svc = heldService(explanation());
+  mount();
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "一键生成并加到卡片" }));
+  await waitFor(() => assert.equal(svc.held(), 1));
+  act(() => store.useDataset("another-list"));
+  svc.release();
+  await frame();
+  await frame();
+  assert.equal(store.get().progress.edits?.site, undefined, "nothing written to the other list");
+  store.useDataset("francais-b2-lexicon");
 });
