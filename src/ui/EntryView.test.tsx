@@ -758,7 +758,7 @@ test("一键 AI 补全 adding a 注意点 to a card whose collocations are too m
 
 /* ---------- WordForm: a full list is refused at saving, never cut; examples taken off or put back on the card; the family left alone ---------- */
 
-const formExamples = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-example input[lang=fr]")].map((x) => x.value);
+const formExamples = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-example:not(.wf-col) input[lang=fr]")].map((x) => x.value);
 const formMore = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-extra-sense input")].map((x) => x.value);
 const own4 = Array.from({ length: 4 }, (_, i) => ({ fr: `Phrase ${i + 1}.`, zh: `句子${i + 1}` }));
 const own5Senses = Array.from({ length: 5 }, (_, i) => ({ pos: "n.m.", zh: `意思${i + 1}` }));
@@ -1004,4 +1004,355 @@ test("一键 AI 补全 on a form with more examples than a card holds cuts none,
   assert.equal(edit?.ex?.length, 5);
   assert.ok(edit?.ex?.some((x) => x.fr === "Phrase IA."));
   assert.equal(edit?.fam, undefined, "the AI proposed no family word: the built-in family is not written over");
+});
+
+/* ---------- WordForm: aiFill late response preserves concurrent card additions; long family glosses preserved & over-limit refused ---------- */
+
+function sseOrJson(body: string, payload: unknown) {
+  const content = JSON.stringify(payload);
+  if ((JSON.parse(body) as { stream?: boolean }).stream)
+    return new Response(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\ndata: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`, {
+      status: 200,
+      headers: { "Content-Type": "text/event-stream" },
+    });
+  return new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+}
+
+test("一键 AI 补全 while fillCard is in flight: examples, senses and collocations added via 加到卡片 meanwhile are preserved in form and store", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  let releaseFill!: () => void;
+  let fillStarted!: () => void;
+  const fillWait = new Promise<void>((r) => {
+    releaseFill = r;
+  });
+  const fillReady = new Promise<void>((r) => {
+    fillStarted = r;
+  });
+  let extrasHave: string[] = [];
+  const card = {
+    fam: [],
+    valid: true,
+    fix: "",
+    ipa: "",
+    senses: [
+      { pos: "n.m.", zh: "网站", example: "Ce site est utile.", exampleZh: "这个网站很有用。" },
+      { pos: "n.m.", zh: "工地", example: "Le site ouvre demain.", exampleZh: "工地明天开工。" },
+    ],
+  };
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(input).includes("chat/completions")) return new Response("no", { status: 404 });
+    const body = String(init?.body ?? "{}");
+    if (body.includes("alreadyOnCard")) {
+      const parsed = JSON.parse(body) as { messages?: { content?: string }[] };
+      const userMsg = parsed.messages?.at(-1)?.content ?? "{}";
+      extrasHave = (JSON.parse(userMsg) as { alreadyOnCard?: string[] }).alreadyOnCard ?? [];
+      return sseOrJson(body, { col: [{ fr: "site officiel", zh: "官方网站" }], tips: [] });
+    }
+    fillStarted();
+    await fillWait;
+    return sseOrJson(body, card);
+  }) as typeof fetch;
+
+  const fake = await detailCard(testEntry("site", "site", "网站"));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+  await fillReady;
+
+  // while fillCard is still awaiting, 加到卡片 adds an example, a meaning and a collocation to the card
+  act(() => {
+    addToCard("site", { ex: { fr: "Le site marche bien.", zh: "网站运行良好。" } }, fake.atlas.peek("site"));
+    addToCard("site", { sense: { pos: "n.m.", zh: "场所" } }, fake.atlas.peek("site"));
+    addToCard("site", { col: "site web｜网站" }, fake.atlas.peek("site"));
+  });
+  await frame();
+  assert.ok(formExamples().includes("Le site marche bien."), "external example synced into form before fillCard resolves");
+  assert.ok(formMore().includes("场所"), "external sense synced into form before fillCard resolves");
+  assert.ok(formCols().includes("site web"), "external collocation synced into form before fillCard resolves");
+
+  releaseFill();
+  await waitFor(() => assert.ok([...document.querySelectorAll(".toast")].some((t) => /一键补全完成|文字已填写/.test(t.textContent ?? ""))));
+  await frame();
+
+  assert.deepEqual(formExamples(), ["Le site marche bien.", "Ce site est utile.", "Le site ouvre demain."], "external and AI examples both kept");
+  assert.deepEqual(formMore(), ["场所", "工地"], "external and AI senses both kept");
+  assert.ok(extrasHave.includes("site web"), "suggestExtras sees collocation added while fillCard was in flight");
+
+  // 保存并继续改 keeps both external and AI items
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  let edit = store.get().progress.edits?.site;
+  assert.deepEqual(edit?.ex?.map((x) => x.fr), ["Le site marche bien.", "Ce site est utile.", "Le site ouvre demain."]);
+  assert.deepEqual(edit?.senses?.map((x) => x.zh), ["场所", "工地"]);
+
+  // 保存 closes and keeps everything intact
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.equal(document.querySelector(".word-form"), null);
+  edit = store.get().progress.edits?.site;
+  assert.deepEqual(edit?.ex?.map((x) => x.fr), ["Le site marche bien.", "Ce site est utile.", "Le site ouvre demain."]);
+  assert.deepEqual(edit?.senses?.map((x) => x.zh), ["场所", "工地"]);
+});
+
+test("AI 填写意思和例句 (!all) & 一键 AI 补全 (custom): concurrent external additions, learner-typed zh/ipa, and re-fill replacement all work without stale closures", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  let releaseFill: (() => void) | null = null;
+  let fillStarted: (() => void) | null = null;
+  let fillTurn = 0;
+  let extrasMeaning = "";
+  const cards = [
+    {
+      fam: [],
+      valid: true,
+      fix: "",
+      ipa: "sit",
+      senses: [
+        { pos: "n.m.", zh: "网站", example: "AI v1.", exampleZh: "AI 例句1" },
+        { pos: "n.m.", zh: "遗址", example: "", exampleZh: "" },
+      ],
+    },
+    {
+      fam: [],
+      valid: true,
+      fix: "",
+      ipa: "sit",
+      senses: [
+        { pos: "n.m.", zh: "网站", example: "AI v2.", exampleZh: "AI 例句2" },
+        { pos: "n.m.", zh: "工地", example: "", exampleZh: "" },
+      ],
+    },
+  ];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(input).includes("chat/completions")) return new Response("no", { status: 404 });
+    const body = String(init?.body ?? "{}");
+    if (body.includes("alreadyOnCard")) {
+      const parsed = JSON.parse(body) as { messages?: { content?: string }[] };
+      extrasMeaning = (JSON.parse(parsed.messages?.at(-1)?.content ?? "{}") as { meaning?: string }).meaning ?? "";
+      return sseOrJson(body, { col: [], tips: [] });
+    }
+    const payload = cards[Math.min(fillTurn++, cards.length - 1)];
+    if (fillStarted) {
+      const s = fillStarted;
+      fillStarted = null;
+      s();
+    }
+    if (releaseFill) {
+      await new Promise<void>((r) => {
+        const done = releaseFill!;
+        releaseFill = () => {
+          done();
+          r();
+        };
+      });
+    }
+    return sseOrJson(body, payload);
+  }) as typeof fetch;
+
+  const fake = evictingAtlas([testEntry("autre", "autre", "其他")]);
+  let id = "";
+  act(() => {
+    id = createCustomWord({ w: "site", pos: "n.m.", zh: "网站" });
+  });
+  render(
+    <>
+      <Shell base={fake.atlas} id={id} mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+
+  // First !all fill writes "遗址" and "AI v1."
+  fireEvent.click(screen.getByRole("button", { name: "AI 填写意思和例句" }));
+  await waitFor(() => assert.deepEqual(formMore(), ["遗址"]));
+  assert.deepEqual(formExamples(), ["AI v1."]);
+
+  // Second !all fill is delayed; while in flight, external addToCard adds a sense and an example
+  let unlock!: () => void;
+  const started = new Promise<void>((r) => {
+    fillStarted = r;
+  });
+  releaseFill = () => {};
+  const gate = new Promise<void>((r) => {
+    unlock = r;
+  });
+  const baseFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const body = String(init?.body ?? "{}");
+    if (String(input).includes("chat/completions") && !body.includes("alreadyOnCard")) {
+      fillStarted?.();
+      fillStarted = null;
+      await gate;
+      return sseOrJson(body, cards[1]);
+    }
+    return baseFetch(input, init);
+  }) as typeof fetch;
+
+  fireEvent.click(screen.getByRole("button", { name: "不满意？让 AI 重新填写" }));
+  await started;
+  act(() => {
+    addToCard(id, { ex: { fr: "Phrase externe.", zh: "外部例句" } });
+    addToCard(id, { sense: { pos: "n.m.", zh: "场所" } });
+  });
+  await frame();
+  assert.deepEqual(formMore(), ["遗址", "场所"]);
+  assert.deepEqual(formExamples(), ["AI v1.", "Phrase externe."]);
+
+  unlock();
+  await waitFor(() => assert.deepEqual(formMore(), ["场所", "工地"]));
+  assert.deepEqual(formExamples(), ["Phrase externe.", "AI v2."], "AI v1 replaced while external example stays");
+
+  // Test zhNow / ipaNow during delayed 一键 AI 补全 (all = true): user types zh and ipa while in flight
+  const zhInput = screen.getByPlaceholderText("例如 律师；牛油果") as HTMLInputElement;
+  const ipaInput = screen.getByPlaceholderText("avɔka") as HTMLInputElement;
+  typeIn(zhInput, "");
+  typeIn(ipaInput, "");
+  let unlockAll!: () => void;
+  const startedAll = new Promise<void>((r) => {
+    fillStarted = r;
+  });
+  const gateAll = new Promise<void>((r) => {
+    unlockAll = r;
+  });
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const body = String(init?.body ?? "{}");
+    if (String(input).includes("chat/completions") && !body.includes("alreadyOnCard")) {
+      fillStarted?.();
+      fillStarted = null;
+      await gateAll;
+      return sseOrJson(body, { fam: [], valid: true, fix: "", ipa: "ai-ipa", senses: [{ pos: "n.m.", zh: "AI主释义", example: "", exampleZh: "" }] });
+    }
+    return baseFetch(input, init);
+  }) as typeof fetch;
+
+  fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+  await startedAll;
+  typeIn(zhInput, "手写主释义");
+  typeIn(ipaInput, "my-ipa");
+  unlockAll();
+  await waitFor(() => assert.ok([...document.querySelectorAll(".toast")].some((t) => /一键补全完成/.test(t.textContent ?? ""))));
+  await frame();
+  assert.equal(zhInput.value, "手写主释义", "learner-typed zh during fillCard wait is not overwritten");
+  assert.equal(ipaInput.value, "my-ipa", "learner-typed ipa during fillCard wait is not overwritten");
+  assert.equal(extrasMeaning, "手写主释义", "suggestExtras uses latest zh typed during wait");
+
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  const saved = store.get().progress.custom?.[id];
+  assert.equal(saved?.zh, "手写主释义");
+  assert.equal(saved?.ipa, "my-ipa");
+  assert.deepEqual(saved?.senses?.map((x) => x.zh), ["场所", "工地"]);
+  assert.deepEqual(saved?.ex?.map((x) => x.fr), ["Phrase externe.", "AI v2."]);
+});
+
+test("WordForm: a 50-char family Chinese gloss added via 加到卡片 stays whole across manual save, AI 补充词族, 一键 AI 补全, and WikiImport", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  const longZh = "意".repeat(50);
+  const fake = await detailCard(testEntry("site", "site", "网站"));
+  act(() => {
+    addToCard("site", { fam: `situer (${longZh})` }, fake.atlas.peek("site"));
+  });
+  await frame();
+
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.includes("fr.wiktionary.org")) {
+      return new Response(JSON.stringify({ parse: { title: "site", revid: 42, wikitext: "== {{langue|fr}} ==\n=== {{S|dérivés}} ===\n* [[siter]]" } }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    if (!url.includes("chat/completions")) return new Response("no", { status: 404 });
+    const body = String(init?.body ?? "{}");
+    if (body.includes("alreadyOnCard")) return sseOrJson(body, { col: [], tips: [] });
+    if (body.includes("You write one flashcard"))
+      return sseOrJson(body, { fam: ["situé｜位于"], valid: true, fix: "", ipa: "", senses: [{ pos: "n.m.", zh: "网站", example: "", exampleZh: "" }] });
+    return sseOrJson(body, { fam: ["site web｜网站"] });
+  }) as typeof fetch;
+
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  assert.equal((screen.getByLabelText("同族词法语 1") as HTMLInputElement).value, "situer");
+  assert.equal((screen.getByLabelText("同族词中文 1") as HTMLInputElement).value, longZh, "full 50-char Chinese gloss shown in form");
+
+  // 1) Add another family word manually and save
+  fireEvent.click(screen.getByRole("button", { name: /添加同族词/ }));
+  typeIn(screen.getByLabelText("同族词法语 2"), "sitologie");
+  typeIn(screen.getByLabelText("同族词中文 2"), "饮食学");
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, [`situer｜${longZh}`, "sitologie｜饮食学"], "50-char gloss not cut to 38 on manual save");
+
+  // 2) AI 补充词族 preserves 50-char gloss
+  fireEvent.click(screen.getByRole("button", { name: "AI 补充词族" }));
+  await waitFor(() => assert.equal((screen.getByLabelText("同族词法语 3") as HTMLInputElement).value, "site web"));
+  assert.equal((screen.getByLabelText("同族词中文 1") as HTMLInputElement).value, longZh, "50-char gloss intact after AI 补充词族");
+
+  // 3) 一键 AI 补全 preserves 50-char gloss
+  await aiFillAll();
+  assert.equal((screen.getByLabelText("同族词法语 4") as HTMLInputElement).value, "situé");
+  assert.equal((screen.getByLabelText("同族词中文 1") as HTMLInputElement).value, longZh, "50-char gloss intact after 一键 AI 补全");
+
+  // 4) WikiImport family merge preserves 50-char gloss
+  fireEvent.click(screen.getByRole("button", { name: "从维基词典导入内容" }));
+  const wikiCheckbox = await screen.findByRole("checkbox");
+  fireEvent.click(wikiCheckbox);
+  fireEvent.click(screen.getByRole("button", { name: /添加所选 1 项到表单/ }));
+  await frame();
+  assert.equal((screen.getByLabelText("同族词法语 5") as HTMLInputElement).value, "siter");
+  assert.equal((screen.getByLabelText("同族词中文 1") as HTMLInputElement).value, longZh, "50-char gloss intact after WikiImport");
+
+  // Final save preserves all 5 items with full 50-char gloss
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, [`situer｜${longZh}`, "sitologie｜饮食学", "site web｜网站", "situé｜位于", "siter"]);
+});
+
+test("WordForm: family rows exceeding store limits (>120 total chars, fr >80 chars, or >12 heads) are refused without silent truncation", async () => {
+  await detailCard(testEntry("site", "site", "网站"));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+
+  // 1) Total length > 120 (6 + 1 + 114 = 121): refused, form keeps full text
+  fireEvent.click(screen.getByRole("button", { name: /添加同族词/ }));
+  typeIn(screen.getByLabelText("同族词法语 1"), "situer");
+  typeIn(screen.getByLabelText("同族词中文 1"), "意".repeat(114));
+  await bothRefused(/词族超出卡片能存的数量或长度，未保存/);
+  assert.equal((screen.getByLabelText("同族词中文 1") as HTMLInputElement).value, "意".repeat(114));
+  assert.equal(store.get().progress.edits?.site, undefined);
+
+  // Exact 120 boundary (6 + 1 + 113 = 120): saves whole
+  typeIn(screen.getByLabelText("同族词中文 1"), "意".repeat(113));
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.fam, [`situer｜${"意".repeat(113)}`]);
+
+  // 2) French head > 80 chars: refused, previous store data untouched
+  typeIn(screen.getByLabelText("同族词法语 1"), "a".repeat(81));
+  typeIn(screen.getByLabelText("同族词中文 1"), "");
+  await bothRefused(/词族超出卡片能存的数量或长度，未保存/);
+  assert.deepEqual(store.get().progress.edits?.site?.fam, [`situer｜${"意".repeat(113)}`]);
+
+  // 3) More than 12 distinct family heads: refused, nothing sliced
+  cleanup();
+  resetProgress();
+  const fake2 = await detailCard(testEntry("plein", "plein", "满的"));
+  const own11 = Array.from({ length: 11 }, (_, i) => `mot${i + 1}｜词${i + 1}`);
+  act(() => setWordEdit("plein", { fam: own11 }));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  fireEvent.click(screen.getByRole("button", { name: /添加同族词/ }));
+  typeIn(screen.getByLabelText("同族词法语 12"), "brouillon12");
+  act(() => void addToCard("plein", { fam: "externe13｜外部词" }, fake2.atlas.peek("plein")));
+  await frame();
+  assert.equal(store.get().progress.edits?.plein?.fam?.length, 12);
+  await bothRefused(/词族超出卡片能存的数量或长度，未保存/);
+  assert.equal(store.get().progress.edits?.plein?.fam?.length, 12, "store untouched with external 12th item");
+  assert.ok(store.get().progress.edits?.plein?.fam?.some((x) => x.startsWith("externe13")));
+
+  // Drop 1 row -> 12 distinct heads -> saves cleanly
+  fireEvent.click(screen.getByRole("button", { name: "删除同族词 1" }));
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.equal(document.querySelector(".word-form"), null);
+  assert.equal(store.get().progress.edits?.plein?.fam?.length, 12);
+  assert.ok(store.get().progress.edits?.plein?.fam?.includes("brouillon12"));
+  assert.ok(store.get().progress.edits?.plein?.fam?.includes("externe13｜外部词"));
 });

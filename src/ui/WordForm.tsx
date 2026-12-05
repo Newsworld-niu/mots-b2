@@ -1,7 +1,7 @@
 import { isNative } from "../lib/native";
 import { WikiImport } from "./WikiImport";
 import { DictionaryLinks } from "./DictionaryLinks";
-import { cleanFamily, mergeFamily, familiesFor, familyPair, familyHead, useFamilies } from "../lib/families";
+import { cleanFamily, familiesFor, familyPair, familyHead, useFamilies } from "../lib/families";
 import { BookOpen, ImageOff, ImagePlus, Palette, Plus, RefreshCw, Search, Sparkles, Trash2 } from "lucide-react";
 import { ready, useAiConfig } from "../ai/config";
 import { anotherExample, fillCard, suggestFamily, pictureFor, suggestExtras, type Extras } from "../ai/tasks";
@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { openWord } from "../lib/router";
-import { addToDeck, cardContentNow, cleanCollocations, createCustomWord, deleteCustomWord, findSame, headOf, ownParts, partsNotWhole, PART_NAMES, setWordEdit, updateCustomWord, type OwnParts } from "../store/decks";
+import { addToDeck, cardContentNow, cleanCollocations, cleanRelated, createCustomWord, deleteCustomWord, findSame, headOf, ownParts, partsNotWhole, PART_NAMES, senseKey, setWordEdit, updateCustomWord, type OwnParts } from "../store/decks";
 import { cancelKeepInView, keepInView } from "../lib/keep-in-view";
 import { MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, store, useStore, type OwnSense, type UserExample, type WordEdit } from "../store/store";
 import { joinGlosses, lookupDict, type DictHit } from "../lib/dict";
@@ -159,6 +159,8 @@ export function WordForm(props: Props) {
   const [w, setW] = useState(props.mode === "create" ? props.initial ?? seed?.w ?? "" : custom?.w ?? "");
   const [pos, setPos] = useState(custom?.pos ?? (seed ? (POS_CHOICES.some(([k]) => k === seed.pos) ? seed.pos : "") : "n.m."));
   const [zh, setZh] = useState(props.mode === "atlas" ? edit?.zh ?? "" : custom?.zh ?? seed?.zh ?? "");
+  const zhNow = useRef(zh);
+  zhNow.current = zh;
   // an atlas word: the atlas's own glosses and examples (kept in `orig` once the word has been changed).
   // The cached entry first (the card passed in may show the studied sense first); the card itself when the
   // entry's chunk is not cached at the moment.
@@ -181,6 +183,8 @@ export function WordForm(props: Props) {
   const setHidden = (i: number, off: boolean) => setHideExOps((o) => ({ ...o, [i]: off }));
   const seenHideEx = useRef<number[]>(hiddenNow);
   const [ipa, setIpa] = useState(custom?.ipa ?? seed?.ipa ?? "");
+  const ipaNow = useRef(ipa);
+  ipaNow.current = ipa;
   // custom words: the note is the card's 注意点; atlas words: an own 注意点 shown before the atlas tip
   const [note, setNoteRaw] = useState(cardAtStart ? cardAtStart.tip : custom?.note ?? seed?.note ?? "");
   const [col, setColRaw] = useState<Pair[]>(() => toPairs(cardAtStart ? cardAtStart.col : custom?.col ?? seed?.col));
@@ -205,6 +209,8 @@ export function WordForm(props: Props) {
     const src = props.mode === "atlas" ? edit?.ex : custom?.ex ?? seed?.ex;
     return src?.length ? src.map((x) => ({ ...x })) : [{ fr: "", zh: "" }];
   });
+  const exNow = useRef(ex);
+  exNow.current = ex;
   // further meanings, each shown on its own line of the card
   const progress = useStore(s=>s.progress);
   const baseFamilies = useFamilies();
@@ -245,10 +251,12 @@ export function WordForm(props: Props) {
     const next = j===i ? {...r,...patch} : r;
     return `${next.fr}｜${next.zh}`;
   }));
-  const savedFamily = cleanFamily(familyRows.map(r=>`${r.fr}｜${r.zh}`));
+  const savedFamily = formatFamily(familyRows);
   const [familyBusy, setFamilyBusy] = useState(false);
   const [wikiSources,setWikiSources] = useState<string[]>((props.mode === "atlas" ? edit?.wikiSources : custom?.wikiSources) ?? []);
   const [more, setMore] = useState<OwnSense[]>(() => (props.mode === "atlas" ? edit?.senses : custom?.senses ?? seed?.senses)?.map((x) => ({ ...x, pos: POS_CHOICES.some(([k]) => k === x.pos) ? x.pos : "" })) ?? []);
+  const moreNow = useRef(more);
+  moreNow.current = more;
   // near and opposite words: kept on the card (picked from a lookup), taken off here
   const [syn, setSyn] = useState<string[]>(() => custom?.syn ?? seed?.syn ?? []);
   const [ant, setAnt] = useState<string[]>(() => custom?.ant ?? seed?.ant ?? []);
@@ -257,7 +265,11 @@ export function WordForm(props: Props) {
   const stored = useImages()[props.mode === "create" ? "" : props.id];
   const [image, setImageState] = useState<string | null | undefined>(undefined); // undefined = unchanged
   const picture = image === undefined ? stored ?? null : image;
+  const pictureNow = useRef(picture);
+  pictureNow.current = picture;
   const [imgMode, setImgMode] = useState<ImageMode>(() => ((props.mode === "atlas" ? edit?.noImg : custom?.noImg) ? "none" : "upload"));
+  const imgModeNow = useRef(imgMode);
+  imgModeNow.current = imgMode;
   const noImg = imgMode === "none";
 
   const hits = useDictHits(props.mode === "atlas" ? "" : w);
@@ -280,8 +292,9 @@ export function WordForm(props: Props) {
   const [filling, setFilling] = useState(false);
   const [filled, setFilled] = useState(false);
   const fillJob = useRef<AbortController | null>(null);
-  // sentences the AI wrote in this form: filling again replaces them, and leaves the learner's own alone
+  // sentences and further meanings the AI wrote in this form: filling again replaces them, and leaves the learner's own alone
   const aiWrote = useRef(new Set<string>());
+  const aiWroteSenses = useRef(new Set<string>());
   useEffect(() => () => fillJob.current?.abort(), []);
   const aiFill = async (all = false) => {
     const word = (props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w).trim();
@@ -291,31 +304,65 @@ export function WordForm(props: Props) {
     setFilling(true);
     try {
       // the meaning typed by the learner is kept as the first one; one the AI wrote before is written anew
-      const given = filled || zh.includes("□") ? "" : zh.trim();
+      const given = filled || zhNow.current.includes("□") ? "" : zhNow.current.trim();
       const f = await fillCard({ word, ...(given ? { given } : {}) }, job.signal);
       if (job.signal.aborted) return;
       if (!f.valid) return toast(`AI 没有把「${word}」认作要学的法语词，请自己填写`, "warn");
       const [first, ...rest] = f.senses;
-      const blankZh = !zh.trim() || zh.includes("□");
-      if (!all || blankZh) setZh(first.zh);
-      if (!all || blankZh) setPos(POS_CHOICES.some(([k]) => k === first.pos) ? first.pos : "");
-      if (!all || !more.length) setMore(rest.map((s) => ({ pos: POS_CHOICES.some(([k]) => k === s.pos) ? s.pos : "", zh: s.zh })));
-      if (f.ipa && (!all || !ipa.trim())) setIpa(f.ipa);
-      const kept = ex.filter((x) => x.fr.trim() && (all || !aiWrote.current.has(x.fr.trim())));
-      const fresh = f.senses.filter((s) => s.example && !kept.some((x) => x.fr.trim() === s.example)).map((s) => ({ fr: s.example, zh: s.exampleZh }));
+      const curZh = zhNow.current;
+      const blankZh = !curZh.trim() || curZh.includes("□");
+      if (!all || blankZh) {
+        zhNow.current = first.zh;
+        setZh(first.zh);
+        setPos(POS_CHOICES.some(([k]) => k === first.pos) ? first.pos : "");
+      }
+      const keptMore = moreNow.current.filter((x) => x.zh.trim() && (all || !aiWroteSenses.current.has(senseKey(x.zh))));
+      const haveMore = new Set(keptMore.map((x) => senseKey(x.zh)));
+      const freshMore: OwnSense[] = [];
+      for (const s of rest) {
+        const k = senseKey(s.zh);
+        if (!k || haveMore.has(k)) continue;
+        haveMore.add(k);
+        freshMore.push({ pos: POS_CHOICES.some(([p]) => p === s.pos) ? s.pos : "", zh: s.zh });
+      }
+      // the AI's further meanings only fill the rows left: those already in the form are kept, even more than a card
+      // holds (refused at saving, never cut here)
+      const addedMore = freshMore.slice(0, Math.max(0, MAX_OWN_SENSES - keptMore.length));
+      aiWroteSenses.current = new Set(addedMore.map((x) => senseKey(x.zh)));
+      const nextMore = [...keptMore, ...addedMore];
+      moreNow.current = nextMore;
+      setMore(nextMore);
+      if (f.ipa && (!all || !ipaNow.current.trim())) {
+        ipaNow.current = f.ipa;
+        setIpa(f.ipa);
+      }
+      const kept = exNow.current.filter((x) => x.fr.trim() && (all || !aiWrote.current.has(x.fr.trim())));
+      const haveEx = new Set(kept.map((x) => norm(x.fr)));
+      const fresh: UserExample[] = [];
+      for (const s of f.senses) {
+        const fr = s.example.trim();
+        if (!fr || haveEx.has(norm(fr))) continue;
+        haveEx.add(norm(fr));
+        fresh.push({ fr, zh: s.exampleZh });
+      }
       // the AI's sentences only fill the rows left: those already in the form are kept, even more than a card holds
       // (refused at saving, never cut here)
       const added = fresh.slice(0, Math.max(0, MAX_EXAMPLES - kept.length));
       aiWrote.current = new Set(added.map((x) => x.fr));
       const next = [...kept, ...added];
-      setEx(next.length ? next : [{ fr: "", zh: "" }]);
+      const nextEx = next.length ? next : [{ fr: "", zh: "" }];
+      exNow.current = nextEx;
+      setEx(nextEx);
       mergeFamNow(f.fam);
       setAuto(true);
       setFilled(true);
       if (all) {
         const failures: string[] = [];
         try {
-          const extras = await suggestExtras({word, pos:first.pos, zh:zh.trim() || first.zh, have:col.map(c=>c.fr)}, job.signal);
+          const extras = await suggestExtras(
+            { word, pos: first.pos, zh: zhNow.current.trim() || first.zh, have: colNow.current.map((c) => c.fr.trim()).filter(Boolean) },
+            job.signal,
+          );
           if (job.signal.aborted) return;
           // only what the AI adds is fitted in, whole or not at all: what the form has stays as it is (a card fuller
           // than it may be stored keeps every word and is refused at saving, never cut here)
@@ -324,10 +371,10 @@ export function WordForm(props: Props) {
           const nextNote = withNewTips(noteNow.current, extras.tips);
           if (nextNote !== noteNow.current) setNote(nextNote);
         } catch(e) { failures.push(`搭配和注意点：${(e as Error).message}`); }
-        if (!picture && imgMode === "ai") {
+        if (!pictureNow.current && imgModeNow.current === "ai") {
           try {
             if (!ready.image(ai)) throw new Error("请先配置图片接口");
-            const blob = await pictureFor(word, zh.trim() || first.zh, job.signal);
+            const blob = await pictureFor(word, zhNow.current.trim() || first.zh, job.signal);
             const result = await fileToImage(new File([blob],"ai.png",{type:blob.type}));
             if (!job.signal.aborted) setImageState(result);
           } catch(e) { failures.push(`图片：${(e as Error).message}`); }
@@ -453,8 +500,15 @@ export function WordForm(props: Props) {
     const senseRows = more.filter((x) => x.zh.trim());
     if (senseRows.length > MAX_OWN_SENSES || senseRows.some((x) => x.zh.trim().length > 300)) out.push(props.mode === "atlas" ? "我加的意思" : "其他意思");
     if (writeFam) {
-      const heads = new Set(familyRows.filter((r) => r.fr).map((r) => familyHead(r.fr)));
-      if (heads.size > MAX_RELATED || familyRows.some((r) => r.fr.length > 80)) out.push(PART_NAMES.fam);
+      if (
+        savedFamily.length > MAX_RELATED ||
+        savedFamily.some((x) => {
+          const { fr } = familyPair(x);
+          const c = cleanRelated(x);
+          return fr.length > 80 || c === null || c !== x;
+        })
+      )
+        out.push(PART_NAMES.fam);
     }
     if (props.mode !== "atlas") {
       const colList = col.filter((p) => p.fr.trim()).map((p) => (p.zh.trim() ? `${p.fr}｜${p.zh}` : p.fr));
@@ -704,16 +758,16 @@ export function WordForm(props: Props) {
         }
         const nextEx=ex.filter(x=>x.fr.trim());
         for(const item of examples) if(!nextEx.some(x=>x.fr===item.fr)) nextEx.push({fr:item.fr,zh:item.zh});
-        const nextFam=mergeFamily(fam,related.map(x=>`${x.fr}｜${x.zh}`));
+        const nextFam=withNewFamily(fam,related.map(x=>`${x.fr}｜${x.zh}`));
         if(nextMore.length>MAX_OWN_SENSES || nextEx.length>MAX_EXAMPLES || examples.some(x=>x.fr.length>400||x.zh.length>400) || senses.some(x=>x.zh.length>300)) {
           toast("超过卡片容量（6 个其他意思、5 条例句；释义 300 字、例句 400 字），请缩短内容或减少勾选后重试", "warn");return false;
         }
-        if (related.some(x=>x.fr.length>80||x.zh.length>38) || new Set([...fam,...related.map(x=>x.fr)].map(familyHead)).size>12) {
+        if (related.length>0 && (related.some(x=>x.fr.length>80||x.zh.length>38) || new Set([...fam,...related.map(x=>x.fr)].map(familyHead).filter(Boolean)).size>MAX_RELATED)) {
           toast("同族词最多 12 个，法语最多 80 字、中文最多 38 字，请缩短内容或减少勾选后重试", "warn");return false;
         }
         if (!wikiSources.includes(source) && wikiSources.length>=20) {toast("这张卡片的词典来源已达上限", "warn");return false;}
         setZh(main);setPos(mainPos);
-        setMore(nextMore);setEx(nextEx.length?nextEx:[{fr:"",zh:""}]);if(JSON.stringify(nextFam)!==JSON.stringify(cleanFamily(fam))) setFam(nextFam);
+        setMore(nextMore);setEx(nextEx.length?nextEx:[{fr:"",zh:""}]);if(nextFam!==fam) setFam(nextFam);
         setWikiSources(current=>[...new Set([...current,source])]);
         toast("已追加到表单，请核对并保存卡片", "ok");return true;
       }}/>
@@ -967,15 +1021,64 @@ function withNewCollocations(cur: Pair[], add: Pair[]): Pair[] {
 }
 
 /**
- * The form's family words with the AI's merged in (new ones after them, a missing Chinese gloss filled in). The same
- * list when that changes nothing, so the family is not counted as changed in the form.
+ * The form's family rows formatted for saving: deduplicated by French head (keeping a non-empty Chinese gloss) as
+ * `fr｜zh` (or plain `fr`), without cutting longer Chinese glosses that fit the store's 120-character limit.
+ */
+function formatFamily(rows: { fr: string; zh: string }[]): string[] {
+  const pairs = new Map<string, string>();
+  for (const r of rows) {
+    const fr = familyHead(r.fr);
+    if (!fr) continue;
+    const zh = r.zh.trim();
+    if (!pairs.has(fr) || zh) pairs.set(fr, zh);
+  }
+  return [...pairs].map(([fr, zh]) => (zh ? `${fr}｜${zh}` : fr));
+}
+
+/**
+ * The form's family words with the AI's or dictionary's suggestions merged in (new ones after them, a missing Chinese
+ * gloss filled in). Only incoming suggestions are cleaned; existing rows keep their full Chinese glosses and are never
+ * cut (a list already fuller than a card holds is refused at saving, never cut here). Returns `cur` unchanged when
+ * nothing is added or filled in, so the family is not counted as changed in the form.
  */
 function withNewFamily(cur: string[], add: unknown): string[] {
-  const next = mergeFamily(cur, add);
-  // a list already fuller than a card holds is kept as it is (refused at saving, never cut here)
-  const heads = new Set(cur.map(familyHead).filter(Boolean));
-  if (next.filter((x) => heads.has(familyHead(x))).length < heads.size) return cur;
-  return JSON.stringify(next) === JSON.stringify(cleanFamily(cur)) ? cur : next;
+  const suggestions = new Map<string, { fr: string; zh: string; raw: string }>();
+  for (const value of cleanFamily(add)) {
+    const pair = familyPair(value);
+    if (pair.fr) suggestions.set(pair.fr, { ...pair, raw: value });
+  }
+  if (!suggestions.size) return cur;
+  const have = new Set<string>();
+  let changed = false;
+  const kept = cur.map((value) => {
+    const pair = familyPair(value);
+    if (!pair.fr) return value;
+    have.add(pair.fr);
+    const sug = suggestions.get(pair.fr);
+    if (sug) {
+      suggestions.delete(pair.fr);
+      if (!pair.zh && sug.zh) {
+        const filled = `${pair.fr}｜${sug.zh}`;
+        if (cleanRelated(filled) === filled) {
+          changed = true;
+          return filled;
+        }
+      }
+    }
+    return value;
+  });
+  const fresh: string[] = [];
+  let used = have.size;
+  for (const sug of suggestions.values()) {
+    if (used >= MAX_RELATED) break;
+    if (cleanRelated(sug.raw) !== sug.raw) continue;
+    fresh.push(sug.raw);
+    used++;
+  }
+  if (!changed && !fresh.length) return cur;
+  // an empty row gives way when new family words are added
+  const base = fresh.length ? kept.filter((x) => familyPair(x).fr) : kept;
+  return [...base, ...fresh];
 }
 
 /**
