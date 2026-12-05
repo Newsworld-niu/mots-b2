@@ -49,13 +49,13 @@ type PickState = "mine" | "card" | "none";
  * 加到卡片 for one item of the explanation: add it, take it off again, or say the card already has it.
  * `label` names the item for screen readers (the visible text stays first in the name).
  */
-function Pick({ state, what = "加到卡片", label, onClick }: { state: PickState; what?: string; label?: string; onClick: () => void }) {
+function Pick({ state, what = "加到卡片", label, onClick, keep = keepInView }: { state: PickState; what?: string; label?: string; onClick: () => void; keep?: (el: HTMLElement, change: () => void) => void }) {
   const text = state === "mine" ? "已加 · 移除" : state === "card" ? "卡片已有" : what;
   return (
     <button
       type="button"
       className={`chip-btn ai-add aie-pick ${state === "mine" ? "is-mine" : state === "card" ? "is-card" : ""}`}
-      onClick={(e) => keepInView(e.currentTarget, onClick)}
+      onClick={(e) => keep(e.currentTarget, onClick)}
       disabled={state === "card"}
       aria-pressed={state === "card" ? undefined : state === "mine"}
       aria-label={label ? `${text}：${label}` : undefined}
@@ -154,9 +154,12 @@ export function AiExplain({ entry }: { entry: Entry }) {
   // the saved explanation belongs to this word and spelling: reload it when they change
   const savedKey = key(entry);
   // the card changed (an item was added or taken off): a button clicked while the card was loading again stays in place
+  // (the card around this panel, or the panel itself when shown alone): a click on another card is left alone
+  const scopeOf = () => cardRef.current?.closest<HTMLElement>(".entry") ?? cardRef.current;
   useLayoutEffect(() => {
-    settleKeepInView();
+    settleKeepInView(scopeOf(), entry);
   }, [entry]);
+  const keep = (el: HTMLElement, change: () => void) => keepInView(el, change, scopeOf(), entry);
 
   useEffect(() => {
     let live = true;
@@ -252,7 +255,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
   };
   /** Whether the learner added it (mine), the card has it anyway (card), or neither. */
   const stateOf = (inMine: boolean, onCard: boolean): PickState => (inMine ? "mine" : onCard ? "card" : "none");
-  const put = (item: CardItem) => addToCard(entry.id, item) || toast("卡片上这一栏已经满了，先移除几条再加", "warn");
+  const put = (item: CardItem) => addToCard(entry.id, item, entry) || toast("卡片上这一栏已经满了，先移除几条再加", "warn");
 
   const colState = (fr: string) => stateOf(!!mine.col?.some((c) => same(headOf(c), fr)), entry.col.some((c) => same(headOf(c), fr)));
   const tipState = (t: string) => stateOf((mine.tip ?? "").split("\n").some((x) => x.trim() === t.trim()), entry.tip.includes(t));
@@ -262,7 +265,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
   const related = (x: { fr: string; zh: string }) => (x.zh ? `${x.fr} (${x.zh})` : x.fr);
   const relPick = (k: "syn" | "ant" | "fam", x: { fr: string; zh: string }) => {
     const st = relState(k, x.fr);
-    return <Pick state={st} label={x.fr} onClick={() => (st === "mine" ? removeFromCard(entry.id, { [k]: x.fr }) : put({ [k]: related(x) }))} />;
+    return <Pick state={st} label={x.fr} keep={keep} onClick={() => (st === "mine" ? removeFromCard(entry.id, { [k]: x.fr }) : put({ [k]: related(x) }))} />;
   };
   /** A word with its gloss and its 加到卡片, on one line however long the gloss. */
   const relRow = (k: "syn" | "ant" | "fam", x: { fr: string; zh: string }) => (
@@ -364,6 +367,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                             </b>
                           </p>
                           <Pick
+                            keep={keep}
                             state={st}
                             what="加这个意思"
                             label={s.zh}
@@ -390,6 +394,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                                 </p>
                               )}
                               <Pick
+                                keep={keep}
                                 state={xs}
                                 what="加这条例句"
                                 label={s.example}
@@ -439,7 +444,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                             </small>
                           )}
                         </p>
-                        <Pick state={st} label={c.fr} onClick={() => (st === "mine" ? removeFromCard(entry.id, { col: c.fr }) : put({ col: c.zh ? `${c.fr}｜${c.zh}` : c.fr }))} />
+                        <Pick state={st} label={c.fr} keep={keep} onClick={() => (st === "mine" ? removeFromCard(entry.id, { col: c.fr }) : put({ col: c.zh ? `${c.fr}｜${c.zh}` : c.fr }))} />
                       </li>
                     );
                   })}
@@ -487,7 +492,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
                         <p className="aie-tip-text">
                           <MixedText text={t} splitLead />
                         </p>
-                        <Pick state={st} label={`注意点 ${i + 1}`} onClick={() => (st === "mine" ? removeFromCard(entry.id, { tip: t }) : put({ tip: t }))} />
+                        <Pick state={st} label={`注意点 ${i + 1}`} keep={keep} onClick={() => (st === "mine" ? removeFromCard(entry.id, { tip: t }) : put({ tip: t }))} />
                       </li>
                     );
                   })}

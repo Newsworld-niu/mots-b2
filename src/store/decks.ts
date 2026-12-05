@@ -466,15 +466,22 @@ export function ownParts(p: Pick<Progress, "custom" | "edits">, id: string): Own
   return e ? { col: e.col, tip: e.tip, ex: e.ex, senses: e.senses, syn: e.syn, ant: e.ant, fam: e.fam } : {};
 }
 
+/**
+ * Store what the learner put on a card. Empty lists (not undefined) so that what was removed is not carried over
+ * from the stored word, except for the family: `fam` undefined means "the atlas's own family" (an empty list would
+ * clear it, a list replaces it), so a family the learner never touched is left out.
+ */
 function saveOwn(id: string, o: OwnParts) {
   const p = store.get().progress;
   if (isCustomId(id)) {
     const c = p.custom?.[id];
-    // empty lists (not undefined) so that what was removed is not carried over from the stored word
-    if (c) updateCustomWord(id, { ...c, col: o.col ?? [], note: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], fam: o.fam ?? [] });
+    if (c) updateCustomWord(id, { ...c, col: o.col ?? [], note: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], ...(o.fam !== undefined ? { fam: o.fam } : {}) });
     return;
   }
-  setWordEdit(id, { ...p.edits?.[id], ...o, col: o.col ?? [], tip: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], fam: o.fam ?? [] });
+  const patch: WordEdit = { ...p.edits?.[id], ...o, col: o.col ?? [], tip: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [] };
+  if (o.fam !== undefined) patch.fam = o.fam;
+  else delete patch.fam;
+  setWordEdit(id, patch);
 }
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -497,7 +504,7 @@ export interface CardItem {
  * Put something on a word's card: an atlas word gets it in its edit (shown in every deck), an own word in itself.
  * Returns false when it is already there or that part of the card is full.
  */
-export function addToCard(id: string, add: CardItem): boolean {
+export function addToCard(id: string, add: CardItem, shown?: Entry): boolean {
   const o = ownParts(store.get().progress, id);
   const next: OwnParts = { ...o };
   if (add.col) {
@@ -522,8 +529,10 @@ export function addToCard(id: string, add: CardItem): boolean {
   for (const k of ["syn", "ant", "fam"] as const) {
     const v = add[k];
     if (!v) continue;
-    if ((o[k] ?? []).some((x) => same(headOf(x), headOf(v))) || (o[k]?.length ?? 0) >= MAX_RELATED) return false;
-    next[k] = [...(o[k] ?? []), v];
+    // an atlas word's family replaces the atlas's own once stored: start from what the card shows
+    const have = k === "fam" && !isCustomId(id) && o.fam === undefined ? shown?.fam ?? [] : o[k] ?? [];
+    if (have.some((x) => same(headOf(x), headOf(v))) || have.length >= MAX_RELATED) return false;
+    next[k] = [...have, v];
   }
   saveOwn(id, next);
   return true;

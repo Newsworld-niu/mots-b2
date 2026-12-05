@@ -1,7 +1,7 @@
 import { isNative } from "../lib/native";
 import { DictionaryLinks } from "./DictionaryLinks";
 import { Bookmark, BookmarkCheck, Check, Lightbulb, Pencil, Plus, Share2, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { MEDIA, type Accent, type Entry } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { REGISTER_LABELS, splitPair } from "../lib/text";
@@ -17,6 +17,7 @@ import { WordForm } from "./WordForm";
 import { AiExplain } from "./AiExplain";
 import { ready, useAiConfig } from "../ai/config";
 import { articleTone } from "../lib/gender";
+import { cancelKeepInView, keepInView, settleKeepInView } from "../lib/keep-in-view";
 import { AUX_NOTE, VerbConjugation } from "./ConjTable";
 import { CORE_LABEL, isCore, PASSIVE_LABEL } from "../lib/core-words";
 import { useConj } from "../atlas/conj";
@@ -81,6 +82,27 @@ function ExampleSpeak({ entry, index, text }: { entry: Entry; index: number; tex
 }
 
 const CJK_RE = /[\u3400-\u9fff]/;
+
+/** Stable keys for a list that may get lines added in front of it: by content, then by how often it came before. */
+function contentKeys(texts: string[]): string[] {
+  const seen = new Map<string, number>();
+  return texts.map((t) => {
+    const n = seen.get(t) ?? 0;
+    seen.set(t, n + 1);
+    return `${t}#${n}`;
+  });
+}
+
+/** Where the card around an element is on the screen, or the sheet / page holding it: the part a reader can see. */
+function visibleBand(el: HTMLElement): [number, number] {
+  const sheet = el.closest<HTMLElement>(".sheet");
+  if (sheet) {
+    const r = sheet.getBoundingClientRect();
+    return [r.top + 16, r.bottom - 16];
+  }
+  const stickyBottom = Math.max(0, ...[...document.querySelectorAll<HTMLElement>(".learn-top, .topbar")].map((x) => x.getBoundingClientRect().bottom));
+  return [stickyBottom + 12, window.innerHeight - 16];
+}
 const POS_TAG_RE = /^(?:n\.(?:\s*(?:m\.|f\.|m\.\/f\.))?|v\.(?:\s*(?:t\.|i\.|pr\.))?|adj\.|adv\.|prép\.|conj\.|pron\.|interj\.|loc\.(?:\s*[a-zé]+\.)?)$/i;
 
 /**
@@ -127,14 +149,29 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const editsAll = useStore((s) => s.progress.edits);
   const own = ownParts({ custom: customAll, edits: editsAll }, entry.id);
   const canRemove = mode === "detail";
+  const rootRef = useRef<HTMLElement>(null);
+  // the changed card is on the screen: a click waiting for it (加到卡片, ×, 恢复) is kept where it was
+  useLayoutEffect(() => {
+    settleKeepInView(rootRef.current, entry);
+  }, [entry]);
+  useEffect(() => {
+    const el = rootRef.current;
+    return () => cancelKeepInView(el);
+  }, []);
+  /** A change made from inside the card: what is around the clicked button stays where it was on the screen. */
+  const keep = (e: MouseEvent<HTMLElement>, action: () => void) => {
+    // the button itself may go away with what it removes: the part of the card holding it stays
+    const anchor = e.currentTarget.closest<HTMLElement>(".block, .senses, .tip, .entry-body") ?? e.currentTarget;
+    keepInView(anchor, action, rootRef.current, entry);
+  };
   const rm = (what: Parameters<typeof removeFromCard>[1]) =>
     canRemove && (
-      <button className="own-rm" onClick={() => removeFromCard(entry.id, what, entry)} aria-label="从卡片上移除" title="从卡片上移除">
+      <button className="own-rm" onClick={(e) => keep(e, () => removeFromCard(entry.id, what, entry))} aria-label="从卡片上移除" title="从卡片上移除">
         <X size={13} />
       </button>
     );
   const x = (onClick: () => void, title: string) => (
-    <button className="own-rm" onClick={onClick} aria-label="从卡片上去掉这个意思" title={title}>
+    <button className="own-rm" onClick={(e) => keep(e, onClick)} aria-label="从卡片上去掉这个意思" title={title}>
       <X size={13} />
     </button>
   );
@@ -145,7 +182,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
     if (!canRemove) return null;
     if (ex.origin === "mine" || ex.origin === "tatoeba" || isCustomId(entry.id))
       return (
-        <button className="own-rm" onClick={() => removeFromCard(entry.id, { ex: ex.en })} aria-label={`删除例句 ${i + 1}`} title="删除这个例句">
+        <button className="own-rm" onClick={(e) => keep(e, () => removeFromCard(entry.id, { ex: ex.en }))} aria-label={`删除例句 ${i + 1}`} title="删除这个例句">
           <X size={13} />
         </button>
       );
@@ -153,7 +190,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
     const n = atlasList.findIndex((o) => o.en === ex.en);
     if (n < 0) return null;
     return (
-      <button className="own-rm" onClick={() => hideExample(entry.id, n)} aria-label={`删除例句 ${i + 1}`} title="词库原有的例句：从卡片上去掉（可以恢复）">
+      <button className="own-rm" onClick={(e) => keep(e, () => hideExample(entry.id, n))} aria-label={`删除例句 ${i + 1}`} title="词库原有的例句：从卡片上去掉（可以恢复）">
         <X size={13} />
       </button>
     );
@@ -199,22 +236,55 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   // the rest of the 注意点 is the atlas's own (an own word has none besides the learner's)
   const atlasTip = own.tip && entry.tip.startsWith(own.tip) ? entry.tip.slice(own.tip.length).trim() : own.tip ? "" : entry.tip;
   const tipItems = [...lines(own.tip ?? "").map((text) => ({ text, own: true })), ...lines(atlasTip).map((text) => ({ text, own: false }))];
+  const tipKeys = contentKeys(tipItems.map((t) => t.text));
+  const exKeys = contentKeys(entry.ex.map((x) => x.en));
   const status = card ? (isMastered(card) ? "已掌握" : "学习中") : null;
   const mine = isCustomId(entry.id);
   const wikiSources = useStore(s => s.progress.custom?.[entry.id]?.wikiSources ?? s.progress.edits?.[entry.id]?.wikiSources);
   const [editing, setEditing] = useState(false);
   const editBtnRef = useRef<HTMLButtonElement>(null);
-  /** The edit form closes (saved or cancelled): the focus goes back to the pencil, without scrolling the card away. */
+  const sensesRef = useRef<HTMLOListElement>(null);
+  /**
+   * The edit form closes (saved or cancelled): the focus goes back to the pencil, without scrolling the card away.
+   * The form is tall: the meanings under it stay where they were when they were in sight; otherwise (the learner
+   * was at the form's foot) they come up to the top of what can be seen, instead of the page dropping elsewhere.
+   */
   const doneEditing = () => {
-    setEditing(false);
-    requestAnimationFrame(() => {
+    const senses = sensesRef.current;
+    const focusPencil = () => {
       const b = editBtnRef.current;
       if (b?.isConnected) b.focus({ preventScroll: true });
+    };
+    if (!senses) {
+      setEditing(false);
+      requestAnimationFrame(focusPencil);
+      return;
+    }
+    const [visTop, visBottom] = visibleBand(senses);
+    const before = senses.getBoundingClientRect().top;
+    if (before >= visTop && before <= visBottom) {
+      keepInView(senses, () => setEditing(false), rootRef.current);
+      requestAnimationFrame(focusPencil);
+      return;
+    }
+    setEditing(false);
+    requestAnimationFrame(() => {
+      const el = sensesRef.current;
+      if (el?.isConnected) {
+        const [top, bottom] = visibleBand(el);
+        const now = el.getBoundingClientRect().top;
+        if (now < top || now > bottom - 80) {
+          const sheet = el.closest<HTMLElement>(".sheet");
+          if (sheet) sheet.scrollTop += now - top;
+          else window.scrollBy(0, now - top);
+        }
+      }
+      focusPencil();
     });
   };
 
   return (
-    <article className={`entry entry-${mode} ${entry.noImg ? "entry-noimg" : ""}`}>
+    <article ref={rootRef} className={`entry entry-${mode} ${entry.noImg ? "entry-noimg" : ""}`}>
       {!entry.noImg && (
         <div className="entry-art">
           <Illustration src={atlas.img(entry)} word={entry.w} topic={topicIdx} eager={eager} alt={`${entry.w} 插画`} art={entry.art} />
@@ -312,7 +382,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
           </section>
         )}
 
-        <ol className={`senses ${entry.senses.length > 1 ? "is-multi" : ""}`}>
+        <ol ref={sensesRef} className={`senses ${entry.senses.length > 1 ? "is-multi" : ""}`}>
           {entry.senses.map((s, i) => (
             <li key={i}>
               {entry.senses.length > 1 && <span className="sense-no" aria-label={`义项 ${i + 1}`}>{i + 1}</span>}
@@ -333,7 +403,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
         {canRemove && hiddenSenses > 0 && (
           <p className="muted small senses-hidden">
             已从卡片上去掉 {hiddenSenses} 个词库原有的意思
-            <button className="link" onClick={() => restoreSenses(entry.id)}>
+            <button className="link" onClick={(e) => keep(e, () => restoreSenses(entry.id))}>
               恢复
             </button>
           </p>
@@ -346,7 +416,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             <h3 className="eyebrow">例句</h3>
             <ul className="examples">
               {entry.ex.map((x, i) => (
-                <li key={`${i}-${x.en}`} className="ex-item">
+                <li key={exKeys[i]} className="ex-item">
                   <span className="sense-no ex-no" aria-label={`例句 ${i + 1}`}>
                     {i + 1}
                   </span>
@@ -369,7 +439,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
         {canRemove && hiddenExamples > 0 && (
           <p className="muted small senses-hidden">
             已从卡片上去掉 {hiddenExamples} 个词库例句
-            <button className="link" onClick={() => restoreExamples(entry.id)}>
+            <button className="link" onClick={(e) => keep(e, () => restoreExamples(entry.id))}>
               恢复
             </button>
           </p>
@@ -428,7 +498,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
             {/* one point per line, each its own numbered item */}
             <ol className={`tip-list ${tipItems.length > 1 ? "is-multi" : ""}`}>
               {tipItems.map((t, i) => (
-                <li key={`${i}-${t.text}`}>
+                <li key={tipKeys[i]}>
                   <span>
                     <MixedText text={t.text} splitLead />
                   </span>

@@ -10,7 +10,7 @@ import { focusSense, withUserData } from "../atlas/merge";
 import type { Atlas } from "../atlas/types";
 import { setBaseFamiliesForTest } from "../lib/families";
 import { setAiCacheForTest } from "../ai/cache";
-import { resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
+import { cancelKeepInView, resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
 import { addToCard, createCustomWord } from "../store/decks";
 import { flush, resetProgress, store, useStore } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
@@ -267,4 +267,123 @@ test("keepInView: a measure waiting for the card is dropped after a while", asyn
     Date.now = realNow;
   }
   assert.equal(sheet.scrollTop, 100, "an old click does not scroll the page");
+});
+
+/** A sheet with a button in a card, both measured by hand. */
+function sheetWithButton(top: number) {
+  const sheet = document.createElement("div");
+  sheet.className = "sheet";
+  const card = document.createElement("article");
+  card.className = "entry";
+  const btn = document.createElement("button");
+  card.appendChild(btn);
+  sheet.appendChild(card);
+  document.body.appendChild(sheet);
+  const pos = { top };
+  btn.getBoundingClientRect = () => rect(pos.top);
+  return { sheet, card, btn, pos };
+}
+
+test("keepInView: once the changed card is on the screen and nothing moved, the measure is dropped at once", async () => {
+  const { sheet, card, btn, pos } = sheetWithButton(300);
+  sheet.scrollTop = 100;
+  const oldEntry = { v: 1 };
+  keepInView(btn, () => {}, card, oldEntry);
+  await frame();
+  settleKeepInView(card, { v: 2 }); // the new card: nothing above the button moved (an example added below it)
+  pos.top = 360; // later, something else moves it (a picture loads)
+  settleKeepInView(card, { v: 3 });
+  assert.equal(sheet.scrollTop, 100, "no late scroll after the card was settled");
+});
+
+test("keepInView: the learner scrolling (wheel, touch, scroll keys) drops the measure", async () => {
+  for (const fire of [
+    (sheet: HTMLElement) => sheet.dispatchEvent(new Event("wheel")),
+    (sheet: HTMLElement) => sheet.dispatchEvent(new Event("touchmove")),
+    () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "PageDown" })),
+  ]) {
+    const { sheet, card, btn, pos } = sheetWithButton(300);
+    sheet.scrollTop = 100;
+    keepInView(btn, () => {}, card, { v: 1 });
+    fire(sheet);
+    pos.top = 360;
+    await frame();
+    settleKeepInView(card, { v: 2 });
+    assert.equal(sheet.scrollTop, 100, "the learner's own scrolling is not undone");
+    sheet.remove();
+  }
+  // typing a space in a field is not scrolling
+  const { sheet, card, btn, pos } = sheetWithButton(300);
+  const input = document.createElement("input");
+  card.appendChild(input);
+  sheet.scrollTop = 100;
+  keepInView(btn, () => {
+    pos.top = 340;
+  }, card);
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+  await frame();
+  assert.equal(sheet.scrollTop, 140);
+});
+
+test("keepInView: a card under the sheet and the card in the sheet never settle each other's measure", async () => {
+  const under = document.createElement("article");
+  under.className = "entry";
+  document.body.appendChild(under);
+  const { sheet, card, btn, pos } = sheetWithButton(300);
+  sheet.scrollTop = 100;
+  keepInView(btn, () => {}, card, { v: 1 });
+  await frame();
+  settleKeepInView(under, { v: 9 }); // the learning card below updates too: not its measure
+  pos.top = 330;
+  settleKeepInView(card, { v: 2 });
+  assert.equal(sheet.scrollTop, 130, "the sheet's own card settles it");
+  // a card going away drops only its own measure
+  keepInView(btn, () => {}, card, { v: 2 });
+  cancelKeepInView(under);
+  pos.top = 350;
+  await frame();
+  assert.equal(sheet.scrollTop, 150);
+});
+
+test("closing the edit form: the meanings under it stay in place when in sight, come up to the top when not", async () => {
+  const fake = evictingAtlas([testEntry("site", "site", "网站")]);
+  render(<Shell base={fake.atlas} id="site" />);
+  const sheet = document.querySelector<HTMLElement>(".sheet")!;
+  sheet.getBoundingClientRect = () => ({ ...rect(0), top: 0, bottom: 800, height: 800 }) as DOMRect;
+  const senses = () => document.querySelector<HTMLElement>(".entry .senses")!;
+
+  // in sight: the form above them closes, they would move up by its height; the sheet follows
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  senses().getBoundingClientRect = () => rect(document.querySelector(".word-form") ? 700 : 100);
+  sheet.scrollTop = 1500;
+  fireEvent.click(screen.getByRole("button", { name: "取消" }));
+  await frame();
+  assert.equal(document.querySelector(".word-form"), null);
+  assert.equal(sheet.scrollTop, 900, "scrolled up by as much as the meanings moved: they stay at 700");
+
+  // out of sight (below the screen, the learner at the form's foot): they come to the top of the sheet
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  senses().getBoundingClientRect = () => rect(document.querySelector(".word-form") ? 1400 : 900);
+  sheet.scrollTop = 1000;
+  fireEvent.click(screen.getByRole("button", { name: "取消" }));
+  await frame();
+  assert.equal(sheet.scrollTop, 1000 + 900 - 16, "brought up to the sheet's top edge");
+  assert.equal(document.activeElement, screen.getByRole("button", { name: "编辑这个词" }));
+});
+
+test("an example or 注意点 added in front of the card's own: the lines already shown are not mounted again", async () => {
+  const fake = evictingAtlas([testEntry("site", "site", "网站", { ex: [{ en: "Le site est beau.", zh: "这个地方很美。" }], tip: "词库的注意点" })]);
+  render(<Shell base={fake.atlas} id="site" />);
+  const exLi = document.querySelector(".examples li")!;
+  const tipLi = document.querySelector(".tip-list li")!;
+  act(() => {
+    addToCard("site", { ex: { fr: "Ce site web marche.", zh: "这个网站能用。" } });
+    addToCard("site", { tip: "注意：site 是阳性。" });
+  });
+  await frame();
+  const exs = [...document.querySelectorAll(".examples li")];
+  assert.equal(exs.length, 2);
+  assert.ok(exs[0].textContent?.includes("Ce site web marche."), "the learner's example comes first");
+  assert.equal(exs[1], exLi, "the atlas example is the same element");
+  assert.equal(document.querySelectorAll(".tip-list li")[1], tipLi, "the atlas 注意点 is the same element");
 });

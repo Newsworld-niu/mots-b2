@@ -140,3 +140,49 @@ test("bundled content can be deleted completely and stays deleted after saving a
   assert.deepEqual(shown.col,["être prêt｜准备好了"]);
   assert.equal(shown.senses[0].zh,"存在");
 });
+
+test("putting something on an atlas card keeps the atlas's own family; a family word is added to it", async () => {
+  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addToCard, removeFromCard, setWordEdit } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const base = { id: "visite-f", w: "visite", uk: "", us: "", senses: [{ pos: "n.f.", zh: "参观；拜访", en: "" }], ex: [], col: [], fam: ["visiteur｜访客", "revisiter｜重访"], syn: [], ant: [], tip: "", cefr: "A2", topic: "", m: 0 } as unknown as Entry;
+  const edit = () => store.get().progress.edits?.["visite-f"];
+  const shown = () => (edit() ? editedEntry(base, edit()!) : base);
+
+  assert.equal(addToCard("visite-f", { ex: { fr: "Je rends visite à ma tante.", zh: "我去看望姑妈。" } }, shown()), true);
+  assert.equal(addToCard("visite-f", { sense: { pos: "n.f.", zh: "访问" } }, shown()), true);
+  assert.equal(addToCard("visite-f", { col: "rendre visite à｜拜访" }), true);
+  assert.equal(addToCard("visite-f", { tip: "注意：visiter 只接地点" }), true);
+  assert.equal("fam" in edit()!, false, "no family stored: the atlas's own is not cleared");
+  assert.deepEqual(shown().fam, ["visiteur｜访客", "revisiter｜重访"]);
+
+  // taking another item off keeps it too
+  removeFromCard("visite-f", { col: "rendre visite à" });
+  assert.equal("fam" in edit()!, false);
+
+  // a family word from AI 讲解 joins the atlas's own (the card shown is the base)
+  assert.equal(addToCard("visite-f", { fam: "visiter (参观)" }, shown()), true);
+  assert.deepEqual(edit()!.fam, ["visiteur｜访客", "revisiter｜重访", "visiter (参观)"]);
+  assert.equal(addToCard("visite-f", { fam: "visiteur (访客)" }, shown()), false, "already in the family");
+  assert.deepEqual(shown().fam, ["visiteur｜访客", "revisiter｜重访", "visiter (参观)"]);
+
+  // an explicit empty family (the learner took the last one off in the form) stays empty
+  setWordEdit("visite-f", { ...edit(), fam: [] });
+  addToCard("visite-f", { tip: "第二条" });
+  assert.deepEqual(edit()!.fam, []);
+  assert.deepEqual(shown().fam, []);
+  resetProgress();
+});
+
+test("adding to a full atlas family is refused (12 at most, the atlas's own counted)", async () => {
+  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addToCard } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const fam = Array.from({ length: 12 }, (_, i) => `mot${i}｜词${i}`);
+  const base = { id: "plein", w: "plein", senses: [{ pos: "adj.", zh: "满的", en: "" }], ex: [], col: [], fam, syn: [], ant: [], tip: "", cefr: "A1", topic: "", m: 0 } as unknown as Entry;
+  assert.equal(addToCard("plein", { fam: "pleinement (完全地)" }, base), false);
+  assert.equal(store.get().progress.edits?.plein, undefined, "nothing stored");
+  resetProgress();
+});

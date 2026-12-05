@@ -632,7 +632,7 @@ export function WordForm(props: Props) {
           </button>
           {props.mode !== "create" && (
             // the button stays where it was on the screen while the card above the form changes (a picture shown or not)
-            <button type="button" className="btn btn-ghost" onClick={(e) => keepInView(e.currentTarget, () => saveChanges(true))}>
+            <button type="button" className="btn btn-ghost" onClick={(e) => keepInView(e.currentTarget, () => saveChanges(true), e.currentTarget.closest<HTMLElement>(".entry"), props.mode === "atlas" ? props.entry : undefined)}>
               保存并继续改
             </button>
           )}
