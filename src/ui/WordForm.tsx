@@ -34,6 +34,14 @@ export const POS_CHOICES: [string, string][] = [
   ["", "其他"],
 ];
 
+/**
+ * The choices of a 词性 list: the usual ones, and the part of speech the line has when it is none of them (as 加到卡片
+ * and AI 讲解 store it, e.g. v.pr.): shown and kept as it is until the learner picks another one.
+ */
+function posChoices(value: string): [string, string][] {
+  return value && !POS_CHOICES.some(([k]) => k === value) ? [[value, value], ...POS_CHOICES] : POS_CHOICES;
+}
+
 type Props =
   | {
       mode: "create";
@@ -151,8 +159,8 @@ function MoreSenses({ list, onChange, atlasMode }: { list: OwnSense[]; onChange:
       <div className="wf-senses">
         {list.map((x, i) => (
           <div key={i} className="wf-sense wf-extra-sense">
-            <select value={POS_CHOICES.some(([k]) => k === x.pos) ? x.pos : ""} onChange={(e) => set(i, { pos: e.target.value })} aria-label="词性">
-              {POS_CHOICES.map(([k, label]) => (
+            <select value={x.pos} onChange={(e) => set(i, { pos: e.target.value })} aria-label="词性">
+              {posChoices(x.pos).map(([k, label]) => (
                 <option key={k} value={k}>
                   {label}
                 </option>
@@ -292,7 +300,7 @@ export function WordForm(props: Props) {
   const savedFamily = formatFamily(familyRows);
   const [familyBusy, setFamilyBusy] = useState(false);
   const [wikiSources,setWikiSources] = useState<string[]>((props.mode === "atlas" ? edit?.wikiSources : custom?.wikiSources) ?? []);
-  const [more, setMore] = useState<OwnSense[]>(() => (props.mode === "atlas" ? edit?.senses : custom?.senses ?? seed?.senses)?.map((x) => ({ ...x, pos: POS_CHOICES.some(([k]) => k === x.pos) ? x.pos : "" })) ?? []);
+  const [more, setMore] = useState<OwnSense[]>(() => (props.mode === "atlas" ? edit?.senses : custom?.senses ?? seed?.senses)?.map((x) => ({ ...x, pos: x.pos ?? "" })) ?? []);
   const moreNow = useRef(more);
   moreNow.current = more;
   // near and opposite words: kept on the card (picked from a lookup), taken off here
@@ -308,6 +316,19 @@ export function WordForm(props: Props) {
   const [imgMode, setImgMode] = useState<ImageMode>(() => ((props.mode === "atlas" ? edit?.noImg : custom?.noImg) ? "none" : "upload"));
   const imgModeNow = useRef(imgMode);
   imgModeNow.current = imgMode;
+  // counts the learner's picture choices (mode, picture picked or taken off), told at once (before React renders): a
+  // picture the AI draws for 一键 AI 补全 is only put in when none was chosen while it was drawn
+  const imageVer = useRef(0);
+  const chooseImgMode = (m: ImageMode) => {
+    if (m !== imgModeNow.current) imageVer.current++;
+    imgModeNow.current = m;
+    setImgMode(m);
+  };
+  const choosePicture = (v: string | null) => {
+    imageVer.current++;
+    pictureNow.current = v;
+    setImageState(v);
+  };
   const noImg = imgMode === "none";
 
   const hits = useDictHits(props.mode === "atlas" ? "" : w);
@@ -410,8 +431,9 @@ export function WordForm(props: Props) {
         ipaNow.current = f.ipa;
         setIpa(f.ipa);
       }
-      const kept = exNow.current.filter((x) => x.fr.trim() && (all || !aiWrote.current.has(x)));
-      const haveEx = new Set(kept.map((x) => norm(x.fr)));
+      // a row the learner has begun on either side (only the translation, say) is theirs and stays
+      const kept = exNow.current.filter((x) => (x.fr.trim() || x.zh.trim()) && (all || !aiWrote.current.has(x)));
+      const haveEx = new Set(kept.map((x) => norm(x.fr)).filter(Boolean));
       const fresh: UserExample[] = [];
       for (const s of f.senses) {
         const fr = s.example.trim();
@@ -446,14 +468,22 @@ export function WordForm(props: Props) {
         } catch(e) { failures.push(`搭配和注意点：${(e as Error).message}`); }
         if (stale()) return;
         if (!pictureNow.current && imgModeNow.current === "ai") {
+          // the picture is still wanted: AI 生成 is still chosen and no picture was chosen (or taken off) meanwhile
+          const picVer = imageVer.current;
+          const picWanted = () => !stale() && imgModeNow.current === "ai" && !pictureNow.current && imageVer.current === picVer;
           try {
             if (!ready.image(ai)) throw new Error("请先配置图片接口");
             const blob = await pictureFor(word, zhNow.current.trim() || first.zh, job.signal);
             if (stale()) return;
-            const result = await fileToImage(new File([blob],"ai.png",{type:blob.type}));
-            if (stale()) return;
-            setImageState(result);
-          } catch(e) { failures.push(`图片：${(e as Error).message}`); }
+            if (picWanted()) {
+              const result = await fileToImage(new File([blob],"ai.png",{type:blob.type}));
+              if (stale()) return;
+              if (picWanted()) {
+                pictureNow.current = result;
+                setImageState(result);
+              }
+            }
+          } catch(e) { if (picWanted()) failures.push(`图片：${(e as Error).message}`); }
         }
         if (!stale()) toast(failures.length ? `文字已填写；${failures.join("；")}` : "一键补全完成，请核对后保存", failures.length ? "warn" : "ok");
         return;
@@ -523,7 +553,7 @@ export function WordForm(props: Props) {
         return next === cur ? cur : next.length ? next : [{ fr: "", zh: "" }];
       });
     const senses = listDelta(before.senses, now.senses, (x) => x.zh);
-    if (senses.changed) setMore((cur) => syncList(cur, senses, (x) => x.zh, (x) => ({ ...x, pos: POS_CHOICES.some(([k]) => k === x.pos) ? x.pos : "" }), (x) => !x.zh.trim()));
+    if (senses.changed) setMore((cur) => syncList(cur, senses, (x) => x.zh, (x) => ({ ...x, pos: x.pos ?? "" }), (x) => !x.zh.trim()));
     // an atlas word's collocations and 注意点: those of the card (the atlas's and the learner's together). Not changed
     // in the form: the card's as they are now; changed: what changed on the card besides is taken into the form's
     const colBefore = card ? cardBefore?.col : before.col;
@@ -752,7 +782,7 @@ export function WordForm(props: Props) {
             <label className="wf-field">
               <span>词性</span>
               <select value={pos} onChange={(e) => setPos(e.target.value)}>
-                {POS_CHOICES.map(([k, label]) => (
+                {posChoices(pos).map(([k, label]) => (
                   <option key={k} value={k}>
                     {label}
                   </option>
@@ -889,7 +919,7 @@ export function WordForm(props: Props) {
           </div>
         </div>
       )}
-      <PictureField mode={imgMode} onMode={setImgMode} value={picture} onChange={setImageState} word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w} meaning={zh || (props.mode === "atlas" ? props.original.zh : "")} />
+      <PictureField mode={imgMode} onMode={chooseImgMode} value={picture} onChange={choosePicture} word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w} meaning={zh || (props.mode === "atlas" ? props.original.zh : "")} />
       <ExtrasField
         word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w}
         pos={props.mode === "atlas" ? shown?.senses[0]?.pos ?? "" : pos}

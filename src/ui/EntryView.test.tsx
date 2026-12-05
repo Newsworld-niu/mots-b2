@@ -10,9 +10,10 @@ import { focusSense, withUserData } from "../atlas/merge";
 import type { Atlas, Entry } from "../atlas/types";
 import { familiesFor, setBaseFamiliesForTest } from "../lib/families";
 import { setAiCacheForTest } from "../ai/cache";
-import { defaultAiConfig, setAiConfig } from "../ai/config";
+import { defaultAiConfig, getAiConfig, setAiConfig } from "../ai/config";
 import { cancelKeepInView, resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
 import { addManyToCard, addToCard, createCustomWord, setWordEdit } from "../store/decks";
+import { getImage, resetImagesForTest } from "../store/images";
 import { flush, resetProgress, store, useStore } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
 import { keepInView } from "./AiExplain";
@@ -1596,4 +1597,219 @@ test("AI 填写 / 一键 AI 补全 / AI 补充词族 for site, the French change
   assert.deepEqual(saved?.ex?.map((x) => x.fr), ["La visite dure une heure."]);
   assert.deepEqual(saved?.fam, ["visiteur｜参观者"]);
   assert.ok(!JSON.stringify(saved).includes("site est") && !JSON.stringify(saved).includes("sitologie") && !JSON.stringify(saved).includes("工地"));
+});
+
+/* ---------- WordForm: a part of speech none of the usual ones is kept; a draft example with only its translation stays; a picture chosen while the AI draws stays ---------- */
+
+const senseSelects = () => [...document.querySelectorAll<HTMLSelectElement>(".word-form .wf-extra-sense select")];
+
+test("WordForm open: a meaning 加到卡片 stores with part of speech v.pr. keeps it through 保存并继续改 and 保存 (own word and atlas word)", async () => {
+  for (const kind of ["own", "atlas"] as const) {
+    cleanup();
+    resetProgress();
+    let saved: () => { pos: string; zh: string }[] | undefined;
+    let id = "";
+    if (kind === "own") {
+      id = await ownWordForm({ w: "lever", pos: "v.", zh: "举起" });
+      saved = () => store.get().progress.custom?.[id]?.senses;
+    } else {
+      id = "site";
+      await detailCard(testEntry("site", "site", "网站"));
+      fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+      await frame();
+      saved = () => store.get().progress.edits?.site?.senses;
+    }
+    act(() => {
+      addToCard(id, { sense: { pos: "v.pr.", zh: "起床" } });
+    });
+    await frame();
+    assert.equal(senseSelects()[0]?.value, "v.pr.", `${kind}: the form shows v.pr. as it is`);
+    assert.ok([...senseSelects()[0].options].some((o) => o.value === "v.pr."), `${kind}: v.pr. is one of the choices`);
+    fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+    await frame();
+    assert.deepEqual(saved(), [{ pos: "v.pr.", zh: "起床" }], `${kind}: 保存并继续改 keeps v.pr.`);
+    fireEvent.click(screen.getByRole("button", { name: "保存" }));
+    await frame();
+    assert.deepEqual(saved(), [{ pos: "v.pr.", zh: "起床" }], `${kind}: 保存 keeps v.pr.`);
+  }
+});
+
+test("WordForm opened on a meaning (and a word) whose part of speech is v.pr.: saved as it is untouched; another choice, or 其他, is written", async () => {
+  const id = await ownWordForm({ w: "lever", pos: "v.pr.", zh: "起床", senses: [{ pos: "v.pr.", zh: "站起来" }] });
+  const mainPos = () => document.querySelector<HTMLSelectElement>(".word-form .wf-row select")!;
+  assert.equal(mainPos().value, "v.pr.", "the word's own part of speech is shown as it is");
+  assert.equal(senseSelects()[0].value, "v.pr.");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.equal(store.get().progress.custom?.[id]?.pos, "v.pr.");
+  assert.deepEqual(store.get().progress.custom?.[id]?.senses, [{ pos: "v.pr.", zh: "站起来" }], "nothing changed: v.pr. stays");
+
+  for (const pick of ["n.f.", ""]) {
+    fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+    await frame();
+    fireEvent.change(senseSelects()[0], { target: { value: pick } });
+    fireEvent.click(screen.getByRole("button", { name: "保存" }));
+    await frame();
+    assert.deepEqual(store.get().progress.custom?.[id]?.senses, [{ pos: pick, zh: "站起来" }], `the choice ${JSON.stringify(pick)} is written`);
+  }
+  assert.equal(store.get().progress.custom?.[id]?.pos, "v.pr.", "the word's own part of speech is still kept");
+});
+
+for (const button of ["一键 AI 补全", "AI 填写意思和例句"] as const) {
+  test(`${button}: a row begun with only its translation while the AI writes stays, the AI's sentences come after it`, async () => {
+    const ai = heldAi();
+    const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
+    fireEvent.click(screen.getByRole("button", { name: button }));
+    const fill = await ai.next("fill");
+    fireEvent.click(screen.getByRole("button", { name: /再加一条例句/ }));
+    const rows = exampleRows();
+    typeIn(rows[rows.length - 1].querySelector('input[placeholder="中文翻译（可不填）"]')!, "我先写的译文");
+    await frame();
+    fill.answer({
+      fam: [],
+      valid: true,
+      fix: "",
+      ipa: "sit",
+      senses: [{ pos: "n.m.", zh: "网站", example: "Ce site est utile.", exampleZh: "这个网站很有用。" }],
+    });
+    if (button === "一键 AI 补全") (await ai.next("extras")).answer({ col: [], tips: [] });
+    await waitFor(() => assert.ok(formExamples().includes("Ce site est utile.")));
+    await frame();
+    assert.deepEqual(formExampleZh(), ["我先写的译文", "这个网站很有用。"], "the translation-only draft is kept, the AI sentence comes after it");
+    assert.deepEqual(formExamples(), ["", "Ce site est utile."]);
+
+    // the learner then writes its French: both are saved
+    typeIn(exampleRows()[0].querySelector("input[lang=fr]")!, "Mon site est lent.");
+    fireEvent.click(screen.getByRole("button", { name: "保存" }));
+    await frame();
+    assert.deepEqual(store.get().progress.custom?.[id]?.ex?.map((x) => [x.fr, x.zh]), [["Mon site est lent.", "我先写的译文"], ["Ce site est utile.", "这个网站很有用。"]]);
+  });
+}
+
+for (const choice of ["自己上传", "不要图片", "去掉 then 自动配图"] as const) {
+  test(`一键 AI 补全 in AI 生成: the learner chooses ${choice} while the picture is drawn; the late AI picture is not put in, and the save keeps the choice`, async () => {
+    const ai = heldAi();
+    const textFetch = globalThis.fetch;
+    const cfg = getAiConfig();
+    setAiConfig({ ...cfg, keys: { ...cfg.keys, openai: "test-placeholder" } });
+    let releasePicture!: () => void;
+    let pictureAsked!: () => void;
+    const pictureHeld = new Promise<void>((r) => (releasePicture = r));
+    const pictureSent = new Promise<void>((r) => (pictureAsked = r));
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (!String(input).includes("/images/generations")) return textFetch(input, init);
+      pictureAsked();
+      await pictureHeld;
+      return new Response(JSON.stringify({ data: [{ b64_json: "QUk=" }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }) as typeof fetch;
+    // pictures as data URLs named after their file (no canvas in the test DOM)
+    const g = globalThis as unknown as Record<string, unknown>;
+    const realBitmap = g.createImageBitmap;
+    g.createImageBitmap = async (f: File) => ({ width: 10, height: 10, close() {}, name: f.name });
+    const canvasProto = Object.getPrototypeOf(document.createElement("canvas")) as Record<string, unknown>;
+    const realGetContext = canvasProto.getContext;
+    const realToDataURL = canvasProto.toDataURL;
+    canvasProto.getContext = function (this: { drawn?: string }) {
+      return { fillStyle: "", fillRect() {}, drawImage: (b: { name: string }) => (this.drawn = b.name) };
+    };
+    canvasProto.toDataURL = function (this: { drawn?: string }) {
+      return `data:image/jpeg;base64,${(this.drawn ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
+    };
+    const mine = "data:image/jpeg;base64,minepng";
+    try {
+      const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
+      if (choice === "去掉 then 自动配图") {
+        // a picture picked by hand first, then taken off: the form has none, so the AI draws one
+        fireEvent.click(screen.getByRole("radio", { name: /自己上传/ }));
+        fireEvent.change(document.querySelector<HTMLInputElement>('.word-form input[type="file"]')!, { target: { files: [new File(["x"], "first.png", { type: "image/png" })] } });
+        await waitFor(() => assert.ok(document.querySelector(".word-form .wf-picture img")));
+        fireEvent.click(screen.getByRole("button", { name: "去掉图片" }));
+        await frame();
+      }
+      fireEvent.click(screen.getByRole("radio", { name: /AI 生成/ }));
+      await frame();
+      fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+      (await ai.next("fill")).answer({ fam: [], valid: true, fix: "", ipa: "sit", senses: [{ pos: "n.m.", zh: "网站", example: "", exampleZh: "" }] });
+      (await ai.next("extras")).answer({ col: [], tips: [] });
+      await pictureSent;
+
+      // the learner's choice while the picture is drawn
+      if (choice === "自己上传") {
+        fireEvent.click(screen.getByRole("radio", { name: /自己上传/ }));
+        fireEvent.change(document.querySelector<HTMLInputElement>('.word-form input[type="file"]')!, { target: { files: [new File(["x"], "mine.png", { type: "image/png" })] } });
+        await waitFor(() => assert.equal(document.querySelector<HTMLImageElement>(".word-form .wf-picture img")?.getAttribute("src"), mine));
+      } else if (choice === "不要图片") {
+        fireEvent.click(screen.getByRole("radio", { name: /不要图片/ }));
+      } else {
+        fireEvent.click(screen.getByRole("radio", { name: /自动配图/ }));
+      }
+      await frame();
+      releasePicture();
+      await waitFor(() => assert.ok(toasts().some((t) => /一键补全完成|文字已填写/.test(t)), JSON.stringify(toasts())));
+      await frame();
+      assert.ok(!toasts().some((t) => /图片：/.test(t)), "no error for a picture no longer wanted");
+      const shown = () => document.querySelector<HTMLImageElement>(".word-form .wf-picture img")?.getAttribute("src") ?? null;
+      if (choice === "自己上传") assert.equal(shown(), mine, "the learner's picture stays");
+      else if (choice === "不要图片") {
+        fireEvent.click(screen.getByRole("radio", { name: /自己上传/ }));
+        await frame();
+        assert.equal(shown(), null, "the AI picture was not put in meanwhile");
+        fireEvent.click(screen.getByRole("radio", { name: /不要图片/ }));
+        await frame();
+      } else assert.equal(shown(), null, "自动配图 chosen: the AI picture is not put in");
+
+      fireEvent.click(screen.getByRole("button", { name: "保存" }));
+      await frame();
+      await frame();
+      if (choice === "自己上传") assert.equal(getImage(id), mine, "the learner's picture is saved");
+      else assert.equal(getImage(id), undefined, "no AI picture is saved");
+      if (choice === "不要图片") assert.equal(store.get().progress.custom?.[id]?.noImg, true);
+    } finally {
+      g.createImageBitmap = realBitmap;
+      canvasProto.getContext = realGetContext;
+      canvasProto.toDataURL = realToDataURL;
+      resetImagesForTest();
+    }
+  });
+}
+
+test("一键 AI 补全 in AI 生成, nothing chosen meanwhile: the AI picture is put in and saved", async () => {
+  const ai = heldAi();
+  const textFetch = globalThis.fetch;
+  const cfg = getAiConfig();
+  setAiConfig({ ...cfg, keys: { ...cfg.keys, openai: "test-placeholder" } });
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(input).includes("/images/generations")) return textFetch(input, init);
+    return new Response(JSON.stringify({ data: [{ b64_json: "QUk=" }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+  }) as typeof fetch;
+  const g = globalThis as unknown as Record<string, unknown>;
+  const realBitmap = g.createImageBitmap;
+  g.createImageBitmap = async (f: File) => ({ width: 10, height: 10, close() {}, name: f.name });
+  const canvasProto = Object.getPrototypeOf(document.createElement("canvas")) as Record<string, unknown>;
+  const realGetContext = canvasProto.getContext;
+  const realToDataURL = canvasProto.toDataURL;
+  canvasProto.getContext = function (this: { drawn?: string }) {
+    return { fillStyle: "", fillRect() {}, drawImage: (b: { name: string }) => (this.drawn = b.name) };
+  };
+  canvasProto.toDataURL = function (this: { drawn?: string }) {
+    return `data:image/jpeg;base64,${(this.drawn ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
+  };
+  try {
+    const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
+    fireEvent.click(screen.getByRole("radio", { name: /AI 生成/ }));
+    await frame();
+    fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+    (await ai.next("fill")).answer({ fam: [], valid: true, fix: "", ipa: "sit", senses: [{ pos: "n.m.", zh: "网站", example: "", exampleZh: "" }] });
+    (await ai.next("extras")).answer({ col: [], tips: [] });
+    await waitFor(() => assert.equal(document.querySelector<HTMLImageElement>(".word-form .wf-picture img")?.getAttribute("src"), "data:image/jpeg;base64,aipng"));
+    fireEvent.click(screen.getByRole("button", { name: "保存" }));
+    await frame();
+    await frame();
+    assert.equal(getImage(id), "data:image/jpeg;base64,aipng");
+  } finally {
+    g.createImageBitmap = realBitmap;
+    canvasProto.getContext = realGetContext;
+    canvasProto.toDataURL = realToDataURL;
+    resetImagesForTest();
+  }
 });
