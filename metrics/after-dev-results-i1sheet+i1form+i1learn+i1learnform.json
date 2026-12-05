@@ -1,0 +1,322 @@
+{
+  "issue1.sheet.desktop.addExample": {
+    "before": {
+      "top": 435,
+      "sheetTop": 540,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 435,
+      "sheetTop": 540,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "moved": 0
+  },
+  "issue1.sheet.desktop.addSense": {
+    "before": {
+      "top": 325,
+      "sheetTop": 540,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 325,
+      "sheetTop": 578,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "moved": 0
+  },
+  "issue1.sheet.desktop.family": {
+    "famBefore": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\nn.f.\nronde\nn.f.\ninspection\nn.f.",
+    "famAfter": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\nn.f.\nronde\nn.f.\ninspection\nn.f.",
+    "storedFam": "(undefined)"
+  },
+  "issue1.sheet.desktop.errors": [],
+  "issue1.sheet.phone.addExample": {
+    "before": {
+      "top": 406,
+      "sheetTop": 1136,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 406,
+      "sheetTop": 1136,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "moved": 0
+  },
+  "issue1.sheet.phone.addSense": {
+    "before": {
+      "top": 214,
+      "sheetTop": 1136,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 214,
+      "sheetTop": 1174,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "moved": 0
+  },
+  "issue1.sheet.phone.family": {
+    "famBefore": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\nn.f.\nronde\nn.f.\ninspection\nn.f.",
+    "famAfter": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\nn.f.\nronde\nn.f.\ninspection\nn.f.",
+    "storedFam": "(undefined)"
+  },
+  "issue1.sheet.phone.errors": [],
+  "issue1.form.desktop": {
+    "before": {
+      "top": 430,
+      "sheetTop": 1552,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 367,
+      "sheetTop": 0,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "headTop": 68
+  },
+  "issue1.form.phone": {
+    "before": {
+      "top": 405,
+      "sheetTop": 2023,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 483,
+      "sheetTop": 160,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "headTop": 176
+  },
+  "issue1.learn.desktop": {
+    "initial": {
+      "plays": 0,
+      "speaks": 1
+    },
+    "addExample": {
+      "before": {
+        "top": 475,
+        "sheetTop": null,
+        "winY": 344,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 475,
+        "sheetTop": null,
+        "winY": 344,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "moved": 0
+    },
+    "addSense": {
+      "before": {
+        "top": 536,
+        "sheetTop": null,
+        "winY": 344,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 536,
+        "sheetTop": null,
+        "winY": 382,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "moved": 0
+    },
+    "errors": []
+  },
+  "issue1.learn.phone": {
+    "initial": {
+      "plays": 0,
+      "speaks": 1
+    },
+    "addExample": {
+      "before": {
+        "top": 415,
+        "sheetTop": null,
+        "winY": 648,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 415,
+        "sheetTop": null,
+        "winY": 648,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "moved": 0
+    },
+    "addSense": {
+      "before": {
+        "top": 514,
+        "sheetTop": null,
+        "winY": 648,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 514,
+        "sheetTop": null,
+        "winY": 686,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "moved": 0
+    },
+    "errors": []
+  },
+  "issue1.learnForm.desktop": {
+    "initial": {
+      "top": 346,
+      "sheetTop": null,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 1,
+      "entryTag": "orig"
+    },
+    "keepEditing": {
+      "before": {
+        "top": 470,
+        "sheetTop": null,
+        "winY": 1422,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 470,
+        "sheetTop": null,
+        "winY": 1573,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "moved": 0
+    },
+    "save": {
+      "before": {
+        "top": 789,
+        "sheetTop": null,
+        "winY": 1254,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 346,
+        "sheetTop": null,
+        "winY": 0,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "vis": {
+        "sensesTop": 346,
+        "inView": true
+      }
+    },
+    "errors": []
+  },
+  "issue1.learnForm.phone": {
+    "initial": {
+      "top": 365,
+      "sheetTop": null,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 1,
+      "entryTag": "orig"
+    },
+    "keepEditing": {
+      "before": {
+        "top": 413,
+        "sheetTop": null,
+        "winY": 1840,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 413,
+        "sheetTop": null,
+        "winY": 2028,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "moved": 0
+    },
+    "save": {
+      "before": {
+        "top": 413,
+        "sheetTop": null,
+        "winY": 2029,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "after": {
+        "top": 365,
+        "sheetTop": null,
+        "winY": 0,
+        "plays": 0,
+        "speaks": 1,
+        "entryTag": "orig"
+      },
+      "vis": {
+        "sensesTop": 365,
+        "inView": true
+      }
+    },
+    "errors": []
+  }
+}

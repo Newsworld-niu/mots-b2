@@ -1,0 +1,161 @@
+{
+  "issue4.oneclick.desktop.light": {
+    "busy": {
+      "text": "正在生成并加入…",
+      "disabled": [
+        true,
+        true
+      ]
+    },
+    "before": {
+      "top": 328,
+      "sheetTop": 91,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 328,
+      "sheetTop": 167,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "panelMoved": 0,
+    "stored": {
+      "senses": 2,
+      "ex": 2,
+      "col": 3,
+      "syn": 1,
+      "ant": 1,
+      "fam": [
+        "visiteur｜访客；来客；参观者",
+        "revisiter｜重访；重新审视",
+        "vacances (假期)",
+        "vacant (空缺的)"
+      ],
+      "tipLines": 6
+    },
+    "famShown": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\nvacances\n假期\nvacant\n空缺的\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\n",
+    "toast": "已加入卡片（共 17 项：2 个意思、2 条例句、3 组搭配、1 个近义词、1 个反义词、2 个同族词、6 条注意点）",
+    "applyState": "已全部在卡片上",
+    "errors": []
+  },
+  "issue4.offline.desktop.light": {
+    "reloaded": true,
+    "reached": true,
+    "label": "全部加到卡片\n16",
+    "after": "已全部在卡片上",
+    "senses": 2,
+    "ex": 3,
+    "noteLines": 7
+  },
+  "issue4.oneclick.phone.light": {
+    "busy": {
+      "text": "正在生成并加入…",
+      "disabled": [
+        true,
+        true
+      ]
+    },
+    "before": {
+      "top": 287,
+      "sheetTop": 408,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 287,
+      "sheetTop": 484,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "panelMoved": 0,
+    "stored": {
+      "senses": 2,
+      "ex": 2,
+      "col": 3,
+      "syn": 1,
+      "ant": 1,
+      "fam": [
+        "visiteur｜访客；来客；参观者",
+        "revisiter｜重访；重新审视",
+        "vacances (假期)",
+        "vacant (空缺的)"
+      ],
+      "tipLines": 6
+    },
+    "famShown": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\nvacances\n假期\nvacant\n空缺的\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\n",
+    "toast": "已加入卡片（共 17 项：2 个意思、2 条例句、3 组搭配、1 个近义词、1 个反义词、2 个同族词、6 条注意点）",
+    "applyState": "已全部在卡片上",
+    "errors": []
+  },
+  "issue4.offline.phone.light": {
+    "reloaded": true,
+    "reached": true,
+    "label": "全部加到卡片\n16",
+    "after": "已全部在卡片上",
+    "senses": 2,
+    "ex": 3,
+    "noteLines": 7
+  },
+  "issue4.oneclick.phone.dark": {
+    "busy": {
+      "text": "正在生成并加入…",
+      "disabled": [
+        true,
+        true
+      ]
+    },
+    "before": {
+      "top": 287,
+      "sheetTop": 408,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "after": {
+      "top": 287,
+      "sheetTop": 484,
+      "winY": 0,
+      "plays": 0,
+      "speaks": 0,
+      "entryTag": "orig"
+    },
+    "panelMoved": 0,
+    "stored": {
+      "senses": 2,
+      "ex": 2,
+      "col": 3,
+      "syn": 1,
+      "ant": 1,
+      "fam": [
+        "visiteur｜访客；来客；参观者",
+        "revisiter｜重访；重新审视",
+        "vacances (假期)",
+        "vacant (空缺的)"
+      ],
+      "tipLines": 6
+    },
+    "famShown": "词族\n\nvisiteur\n访客；来客；参观者\nrevisiter\n重访；重新审视\nvacances\n假期\nvacant\n空缺的\n\n近义\n\nvoyage\nn.m.\nexamen\nn.m.\ndescente\nn.f.\nperquisition\n",
+    "toast": "已加入卡片（共 17 项：2 个意思、2 条例句、3 组搭配、1 个近义词、1 个反义词、2 个同族词、6 条注意点）",
+    "applyState": "已全部在卡片上",
+    "errors": []
+  },
+  "issue4.offline.phone.dark": {
+    "reloaded": true,
+    "reached": true,
+    "label": "全部加到卡片\n16",
+    "after": "已全部在卡片上",
+    "senses": 2,
+    "ex": 3,
+    "noteLines": 7
+  }
+}

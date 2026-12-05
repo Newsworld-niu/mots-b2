@@ -1,0 +1,386 @@
+[
+  {
+    "hash": "#/grammar",
+    "vp": 1280,
+    "theme": "light",
+    "elements": [
+      885,
+      885
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar-1280-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar-1280-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=art-gender",
+    "vp": 1280,
+    "theme": "light",
+    "elements": [
+      1480,
+      1480
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-1280-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-1280-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=passe-compose",
+    "vp": 1280,
+    "theme": "light",
+    "elements": [
+      1595,
+      1595
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-1280-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-1280-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=subjonctif",
+    "vp": 1280,
+    "theme": "light",
+    "elements": [
+      1117,
+      1117
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-1280-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-1280-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=relatifs",
+    "vp": 1280,
+    "theme": "light",
+    "elements": [
+      1167,
+      1167
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-1280-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-1280-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=opposition-concession",
+    "vp": 1280,
+    "theme": "light",
+    "elements": [
+      1280,
+      1280
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-1280-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-1280-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar",
+    "vp": 1280,
+    "theme": "dark",
+    "elements": [
+      885,
+      885
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar-1280-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar-1280-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=art-gender",
+    "vp": 1280,
+    "theme": "dark",
+    "elements": [
+      1480,
+      1480
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-1280-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-1280-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=passe-compose",
+    "vp": 1280,
+    "theme": "dark",
+    "elements": [
+      1595,
+      1595
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-1280-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-1280-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=subjonctif",
+    "vp": 1280,
+    "theme": "dark",
+    "elements": [
+      1117,
+      1117
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-1280-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-1280-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=relatifs",
+    "vp": 1280,
+    "theme": "dark",
+    "elements": [
+      1167,
+      1167
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-1280-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-1280-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=opposition-concession",
+    "vp": 1280,
+    "theme": "dark",
+    "elements": [
+      1280,
+      1280
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-1280-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-1280-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar",
+    "vp": 360,
+    "theme": "light",
+    "elements": [
+      885,
+      885
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar-360-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar-360-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=art-gender",
+    "vp": 360,
+    "theme": "light",
+    "elements": [
+      1480,
+      1480
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-360-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-360-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=passe-compose",
+    "vp": 360,
+    "theme": "light",
+    "elements": [
+      1595,
+      1595
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-360-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-360-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=subjonctif",
+    "vp": 360,
+    "theme": "light",
+    "elements": [
+      1117,
+      1117
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-360-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-360-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=relatifs",
+    "vp": 360,
+    "theme": "light",
+    "elements": [
+      1167,
+      1167
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-360-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-360-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=opposition-concession",
+    "vp": 360,
+    "theme": "light",
+    "elements": [
+      1280,
+      1280
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-360-light-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-360-light-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar",
+    "vp": 360,
+    "theme": "dark",
+    "elements": [
+      885,
+      885
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar-360-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar-360-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=art-gender",
+    "vp": 360,
+    "theme": "dark",
+    "elements": [
+      1480,
+      1480
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-360-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_art_gender-360-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=passe-compose",
+    "vp": 360,
+    "theme": "dark",
+    "elements": [
+      1595,
+      1595
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-360-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_passe_compose-360-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=subjonctif",
+    "vp": 360,
+    "theme": "dark",
+    "elements": [
+      1117,
+      1117
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-360-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_subjonctif-360-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=relatifs",
+    "vp": 360,
+    "theme": "dark",
+    "elements": [
+      1167,
+      1167
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-360-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_relatifs-360-dark-after.png"
+    ]
+  },
+  {
+    "hash": "#/grammar?p=opposition-concession",
+    "vp": 360,
+    "theme": "dark",
+    "elements": [
+      1280,
+      1280
+    ],
+    "styleDiffs": 0,
+    "lexiconScopedSelectorsOnPage": 0,
+    "firstDiffs": [],
+    "shots": [
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-360-dark-before.png",
+      "/tmp/card-ai-ux-grammar/_grammar_p_opposition_concession-360-dark-after.png"
+    ]
+  }
+]

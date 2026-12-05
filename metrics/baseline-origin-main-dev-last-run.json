@@ -1,0 +1,154 @@
+{
+  "issue3.decklist.desktop.light": {
+    "docOverflow": false,
+    "notes": [
+      {
+        "h": 39,
+        "sh": 57,
+        "frs": 4
+      },
+      {
+        "h": 39,
+        "sh": 57,
+        "frs": 2
+      },
+      {
+        "h": 39,
+        "sh": 57,
+        "frs": 3
+      },
+      {
+        "h": 39,
+        "sh": 39,
+        "frs": 3
+      },
+      {
+        "h": 26,
+        "sh": 24,
+        "frs": 0
+      }
+    ]
+  },
+  "issue3.tip.desktop.light": [
+    "vacance",
+    "ier",
+    "l’afflux de vacanciers",
+    "les vacanciers d'été",
+    "/vakɑ̃sje/"
+  ],
+  "issue3.desktop.light.errors": [],
+  "issue3.decklist.phone.light": {
+    "docOverflow": false,
+    "notes": [
+      {
+        "h": 43,
+        "sh": 61,
+        "frs": 4
+      },
+      {
+        "h": 43,
+        "sh": 61,
+        "frs": 2
+      },
+      {
+        "h": 43,
+        "sh": 61,
+        "frs": 3
+      },
+      {
+        "h": 43,
+        "sh": 43,
+        "frs": 3
+      },
+      {
+        "h": 26,
+        "sh": 24,
+        "frs": 0
+      }
+    ]
+  },
+  "issue3.tip.phone.light": [
+    "vacance",
+    "ier",
+    "l’afflux de vacanciers",
+    "les vacanciers d'été",
+    "/vakɑ̃sje/"
+  ],
+  "issue3.phone.light.errors": [],
+  "issue3.decklist.desktop.dark": {
+    "docOverflow": false,
+    "notes": [
+      {
+        "h": 39,
+        "sh": 57,
+        "frs": 4
+      },
+      {
+        "h": 39,
+        "sh": 57,
+        "frs": 2
+      },
+      {
+        "h": 39,
+        "sh": 57,
+        "frs": 3
+      },
+      {
+        "h": 39,
+        "sh": 39,
+        "frs": 3
+      },
+      {
+        "h": 26,
+        "sh": 24,
+        "frs": 0
+      }
+    ]
+  },
+  "issue3.tip.desktop.dark": [
+    "vacance",
+    "ier",
+    "l’afflux de vacanciers",
+    "les vacanciers d'été",
+    "/vakɑ̃sje/"
+  ],
+  "issue3.desktop.dark.errors": [],
+  "issue3.decklist.phone.dark": {
+    "docOverflow": false,
+    "notes": [
+      {
+        "h": 43,
+        "sh": 61,
+        "frs": 4
+      },
+      {
+        "h": 43,
+        "sh": 61,
+        "frs": 2
+      },
+      {
+        "h": 43,
+        "sh": 61,
+        "frs": 3
+      },
+      {
+        "h": 43,
+        "sh": 43,
+        "frs": 3
+      },
+      {
+        "h": 26,
+        "sh": 24,
+        "frs": 0
+      }
+    ]
+  },
+  "issue3.tip.phone.dark": [
+    "vacance",
+    "ier",
+    "l’afflux de vacanciers",
+    "les vacanciers d'été",
+    "/vakɑ̃sje/"
+  ],
+  "issue3.phone.dark.errors": []
+}
