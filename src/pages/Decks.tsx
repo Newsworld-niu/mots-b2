@@ -36,7 +36,7 @@ import { DeckSensePicker } from "../ui/DeckSensePicker";
 import { MixedText } from "../ui/MixedText";
 
 const PAUSED = "paused";
-const DECK_ROW_H = 60;
+const DECK_ROW_H = 68;
 const DECK_VIRTUAL_THRESHOLD = 80;
 /** From this width a lexicon deck row stays on one line (pages-lexicon.css): the only rows of equal height. */
 const DECK_WIDE = "(min-width: 1200px)";
@@ -422,7 +422,7 @@ function DeckDetail({ id }: { id: string }) {
   );
   // A big deck is windowed only where every row has the same height: one line from 1200px, no note editor open
   // (below 1200px a row with a sense or a note takes two lines). Elsewhere the whole list is drawn, so the rows never
-  // jump when the window moves. The row height is measured once drawn (60px by default).
+  // jump when the window moves. The row height is measured once drawn (68px by default, fixed in CSS from 1200px).
   const wide = useWideDeckRows();
   const [editingNotes, setEditingNotes] = useState(0);
   const onEditingNote = useCallback((on: boolean) => setEditingNotes((n) => Math.max(0, n + (on ? 1 : -1))), []);
@@ -768,7 +768,7 @@ function DeckWordRow({
             aria-label={note ? `编辑 ${w.word} 在此卡组的备注` : `给 ${w.word} 添加卡组备注`}
             title={note || "备注只在这个卡组里显示"}
           >
-            {note ? <MixedText text={note} /> : "备注"}
+            {note ? <MixedText text={note} splitLead /> : "备注"}
           </button>
         )}
       </div>

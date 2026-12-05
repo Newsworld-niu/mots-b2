@@ -510,6 +510,74 @@
   font-weight: 600;
   color: var(--ink);
 }
+/* a level or exam code (B2, DELF): not French, kept in the body font with even figures */
+.mx-fr.is-code {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+/* a wrong form: a small ✗ before it, the hair of space on the pair */
+.mx-wrong-wrap {
+  font-family: var(--serif);
+  white-space: normal;
+}
+.mx-wrong-wrap.is-gap-l {
+  margin-inline-start: 0.2em;
+}
+.mx-wrong-wrap.is-gap-r {
+  margin-inline-end: 0.2em;
+}
+.mx-inline-mark.is-wrong {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-end: 0.18em;
+  vertical-align: -0.12em;
+  border-radius: 50%;
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+  user-select: none;
+}
+
+/* Layer 1, on the lexicon's reading surfaces only (a card's 注意点, a deck's note and studied sense, the AI
+ * explanation): the French set apart from the Chinese in the serif on a soft ground, so a reader's eye finds it at
+ * once. Scoped to those places: the grammar pages (their own .tip and deck notes) and the compact meaning lists keep
+ * layer 0. */
+.entry .tip .mx-fr[lang="fr"] {
+  font-family: var(--serif);
+  font-size: 1.04em;
+  font-weight: 550;
+  color: var(--ink);
+  padding: 0.02em 0.28em;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--ink) 6.5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ochre) 24%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.deck-word-lex .deck-note .mx-fr[lang="fr"],
+.deck-sense-btn .mx-fr[lang="fr"],
+.deck-sense-menu .deck-sense-opt .mx-fr[lang="fr"] {
+  font-family: var(--serif);
+  font-size: 1.04em;
+  font-weight: 550;
+  color: var(--ink);
+  padding: 0.01em 0.26em;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--ink) 5.5%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.entry .tip .mx-ipa,
+.deck-word-lex .deck-note .mx-ipa,
+.deck-sense-menu .mx-ipa {
+  font-size: 0.88em;
+  color: var(--ink-3);
+  background: color-mix(in oklab, var(--ink) 3.5%, transparent);
+  padding: 0 0.24em;
+  border-radius: 4px;
+}
 /* × on what the learner put on the card themselves (detail view) */
 .own-rm {
   display: inline-grid;

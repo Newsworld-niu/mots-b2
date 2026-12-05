@@ -2,6 +2,7 @@
  * words in the body font with lang="fr" and a hair of space where they touch Chinese, short hyphenated words never
  * cut, [IPA] small and soft, *wrong forms struck through. Nothing is added to the text: what is copied or looked up
  * is the text itself (the star of a wrong form aside). Text without Chinese is left as it is. */
+import { X } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { hasChinese, inlineLex, keepParts } from "../lib/inline-lex";
 
@@ -58,14 +59,20 @@ function mixed(text: string, lead: string | undefined): ReactNode[] {
           </span>
         );
       case "wrong":
+        // a small ✗ before the struck form (not text: nothing is added to what is copied or read out)
         return (
-          <s key={i} lang="fr" className={cls("mx-wrong", t.gapLeft && "is-gap-l", t.gapRight && "is-gap-r")} title="误写" aria-description="误写">
-            {kept(t.raw.slice(1))}
-          </s>
+          <span key={i} className={cls("mx-wrong-wrap", t.gapLeft && "is-gap-l", t.gapRight && "is-gap-r")}>
+            <span className="mx-inline-mark is-wrong" aria-hidden="true">
+              <X size={10} strokeWidth={2.6} />
+            </span>
+            <s lang="fr" className="mx-wrong" title="误写" aria-description="误写">
+              {kept(t.raw.slice(1))}
+            </s>
+          </span>
         );
       case "fr":
         return (
-          <span key={i} lang={t.code ? undefined : "fr"} className={cls("mx-fr", t.keep && "mx-keep", t.gapLeft && "is-gap-l", t.gapRight && "is-gap-r")}>
+          <span key={i} lang={t.code ? undefined : "fr"} className={cls("mx-fr", t.code && "is-code", t.keep && "mx-keep", t.gapLeft && "is-gap-l", t.gapRight && "is-gap-r")}>
             {t.keep ? t.raw : kept(t.raw)}
           </span>
         );

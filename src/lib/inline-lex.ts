@@ -120,10 +120,26 @@ function wrongAt(s: string, i: number): number {
   return j > i + 1 ? j - i : 0;
 }
 
+/** The words French elides before a vowel: « l’ », « d’ », « qu’ », « jusqu’ »… */
+const ELIDED = /^(?:[cdjlmnst]|qu|jusqu|lorsqu|puisqu|quelqu)$/i;
+
+/** Whether the quote at j closes a quotation opened before it (« ‘être en vacances’ », « 'site' »), not an elision. */
+function closesQuote(s: string, j: number): boolean {
+  if (s[j] === "’") {
+    const open = s.lastIndexOf("‘", j - 1);
+    return open >= 0 && s.indexOf("’", open + 1) === j;
+  }
+  // a plain ' : an odd number of them before it (outside words) opened a quotation
+  let n = 0;
+  for (let k = 0; k < j; k++) if (s[k] === "'" && !(wordCh(s[k - 1]) && LATIN.test(s[k + 1] ?? ""))) n++;
+  return n % 2 === 1;
+}
+
 /**
  * The end of a French word starting at i: letters, marks and digits, joined by an inner hyphen (« chassé-croisé »,
  * « parle-t-elle ») or an elision apostrophe between two letters (« l’afflux », « aujourd’hui »). A closing quote
- * after a word (« ‘être en vacances’表示 ») is never taken in.
+ * after a word (« ‘être en vacances’表示 ») is never taken in; an elided word on its own keeps its apostrophe
+ * (« 用 l’ 还是 le »), and a stem keeps the hyphen it ends with (« vacanc-（词干） »).
  */
 function wordEnd(s: string, i: number): number {
   let j = i;
@@ -139,15 +155,26 @@ function wordEnd(s: string, i: number): number {
     }
     break;
   }
+  const ch = s[j];
+  const next = s[j + 1];
+  if (j > i && (ch === "'" || ch === "’") && ELIDED.test(s.slice(i, j)) && !closesQuote(s, j)) return j + 1;
+  if (j > i && ch === "-" && wordCh(s[j - 1]) && next !== ">" && next !== "-" && !latinAlnum(next) && !(next && /\s/u.test(next))) return j + 1;
   return j;
 }
 
-/** A French word or space-joined phrase starting at i: its end, or i. */
+/** What joins the words of a phrase: a plain space, or a no-break one (« 100\u00a0km », « Qu’est-ce\u202f? »). */
+const JOIN = /^[ \u00a0\u202f]$/;
+
+/**
+ * A French word or space-joined phrase starting at i: its end, or i. A suffix starts with its hyphen (« 后缀-ier »),
+ * when nothing Latin or a digit comes before it (« 1-2 », « A-B » are no suffix).
+ */
 function phraseEnd(s: string, i: number): number {
-  if (!LATIN.test(s[i]) || wordCh(s[i - 1])) return i;
-  let end = wordEnd(s, i);
+  const suffix = s[i] === "-" && LATIN.test(s[i + 1] ?? "") && !latinAlnum(s[i - 1]) && s[i - 1] !== "-" && !MARK.test(s[i - 1] ?? "");
+  if (!suffix && (!LATIN.test(s[i]) || wordCh(s[i - 1]))) return i;
+  let end = suffix ? wordEnd(s, i + 1) : wordEnd(s, i);
   // one plain space and another word: the same phrase (« être en vacances »)
-  while (s[end] === " " && LATIN.test(s[end + 1] ?? "")) {
+  while (JOIN.test(s[end] ?? "") && LATIN.test(s[end + 1] ?? "")) {
     const next = wordEnd(s, end + 1);
     if (next === end + 1) break;
     end = next;

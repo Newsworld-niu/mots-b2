@@ -165,7 +165,7 @@ test("real lexicon text: vacancier and site", () => {
   assert.equal(joined(toks), note);
   assert.deepEqual(
     toks.filter((t) => t.kind !== "text").map((t) => `${t.kind}:${t.raw}`),
-    ["fr:vacance", "fr:ier", "fr:l’afflux de vacanciers", "fr:les vacanciers d'été", "ipa:/vakɑ̃sje/"],
+    ["fr:vacance", "fr:-ier", "fr:l’afflux de vacanciers", "fr:les vacanciers d'été", "ipa:/vakɑ̃sje/"],
   );
   assert.ok((one(note, "vacance") as { gapLeft?: boolean; gapRight?: boolean }).gapLeft);
   assert.ok((one(note, "vacance") as { gapRight?: boolean }).gapRight);
@@ -187,4 +187,32 @@ test("review fixes: a closing single quote after a wrong form, « 发音为 / �
   assert.deepEqual(kinds("发音[sit]"), ["text:发音", "ipa:[sit]"]);
   assert.ok(kinds("读作 [sit] 即可").includes("ipa:[sit]"));
   assert.ok(kinds("发音[sit]。").includes("ipa:[sit]"));
+});
+
+test("a suffix keeps its hyphen, a stem its trailing one; ranges, arrows and dashes stay plain", () => {
+  const toks = (s: string) => inlineLex(s).filter((t) => t.kind === "fr").map((t) => t.raw);
+  assert.deepEqual(toks("由vacance加后缀-ier构成"), ["vacance", "-ier"]);
+  assert.deepEqual(toks("后缀 -tion 表示动作"), ["-tion"]);
+  assert.deepEqual(toks("词干vacanc-（不单用）"), ["vacanc-"]);
+  assert.deepEqual(toks("第1-2课"), []);
+  assert.deepEqual(toks("site->网站"), ["site"]);
+  assert.deepEqual(toks("site - 网站"), ["site"], "a spaced dash is no stem hyphen");
+  assert.deepEqual(toks("动词以 -er 结尾——-ir 少见"), ["-er", "-ir"]);
+  for (const s of ["由vacance加后缀-ier构成", "词干vacanc-（不单用）", "第1-2课", "site->网站", "site - 网站"]) assert.equal(joined(inlineLex(s)), s);
+});
+
+test("an elided word on its own keeps its apostrophe; a closing quote is never taken", () => {
+  const toks = (s: string) => inlineLex(s).filter((t) => t.kind === "fr").map((t) => t.raw);
+  assert.deepEqual(toks("元音前用 l' 或 d’，不用 le"), ["l'", "d’", "le"]);
+  assert.deepEqual(toks("jusqu’后接元音"), ["jusqu’"]);
+  assert.deepEqual(toks("‘être en vacances’表示在度假"), ["être en vacances"]);
+  assert.deepEqual(toks("用‘l’表示"), ["l"], "the quote closes ‘l’");
+  assert.deepEqual(toks("l’afflux de vacanciers（度假人群涌入）"), ["l’afflux de vacanciers"]);
+  for (const s of ["元音前用 l' 或 d’，不用 le", "‘être en vacances’表示在度假", "用‘l’表示"]) assert.equal(joined(inlineLex(s)), s);
+});
+
+test("no-break spaces join a French phrase", () => {
+  const toks = (s: string) => inlineLex(s).filter((t) => t.kind === "fr").map((t) => t.raw);
+  assert.deepEqual(toks("如 être\u00a0en\u00a0vacances 表示"), ["être\u00a0en\u00a0vacances"]);
+  assert.deepEqual(toks("问句 Qu’est-ce\u202fque c’est 很常用"), ["Qu’est-ce\u202fque c’est"]);
 });

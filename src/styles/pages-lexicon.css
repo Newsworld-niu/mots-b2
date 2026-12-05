@@ -1108,6 +1108,26 @@ button.deck-card:hover {
 .deck-word-lex .deck-word-zh {
   flex: 0 1 auto;
 }
+/* A lexicon deck's note: a soft note card, its lead (« 常见搭配： ») in bold and its French in the serif (components.css);
+ * the grammar decks keep the plain .deck-note. */
+.deck-word-lex .deck-note:not(.is-empty) {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--ink-2);
+  line-height: 1.5;
+  max-height: calc(2 * 1.5em + 10px);
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.deck-word-lex .deck-note:not(.is-empty):hover,
+.deck-word-lex .deck-note:not(.is-empty):focus-visible {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.deck-word-lex .deck-note .mx-lead {
+  color: var(--ink);
+}
 
 /* the sense a deck studies: a compact button, every sense in full in a floating list */
 .deck-word-aside {
@@ -1185,19 +1205,29 @@ button.deck-card:hover {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 9px 10px;
+  padding: 10px 10px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.62;
   color: var(--ink-2);
+}
+.deck-sense-opt + .deck-sense-opt {
+  margin-top: 2px;
 }
 .deck-sense-opt.is-active {
   background: var(--paper-2);
   color: var(--ink);
 }
 .deck-sense-opt.is-on {
-  color: var(--ink);
+  background: var(--terra-soft);
+  color: var(--terra-ink);
+}
+.deck-sense-opt.is-on.is-active {
+  background: color-mix(in oklab, var(--terra-soft) 82%, var(--terra) 18%);
+}
+.deck-sense-opt.is-on .mx-fr[lang="fr"] {
+  color: var(--terra-ink);
 }
 .deck-sense-no {
   flex: none;
@@ -1288,6 +1318,14 @@ button.deck-card:hover {
     flex: 1 1 160px;
     max-width: none;
   }
+  /* rows of two lines are all drawn (no virtual list): the whole note is read, not cut after two lines */
+  .deck-word-lex .deck-note:not(.is-empty) {
+    display: block;
+    max-height: none;
+    -webkit-line-clamp: unset;
+    padding: 6px 10px;
+    line-height: 1.58;
+  }
   .deck-word-lex.has-sub .deck-note-form {
     flex: 1 1 100%;
     width: 100%;
@@ -1304,19 +1342,25 @@ button.deck-card:hover {
    row, the word keeps at least 180px, a two-line note fits the 40px of the buttons; the note editor goes on its own
    indented line below. */
 @media (min-width: 1200px) {
-  /* every one-line row the same height (DECK_ROW_H in Decks.tsx): a two-line note (39px) fits inside it */
+  /* every one-line row the same height (DECK_ROW_H in Decks.tsx): a two-line note (49px at most) fits inside it */
   .deck-word-lex {
-    min-height: 60px;
+    min-height: 68px;
+  }
+  .deck-word-lex:not(.is-editing-note) {
+    height: 68px;
+    box-sizing: border-box;
   }
   .deck-word-lex .deck-word-main {
     min-width: 180px;
   }
   .deck-word-lex .deck-word-aside {
-    max-width: 52%;
+    max-width: 56%;
   }
   .deck-word-lex .deck-note:not(.is-empty) {
-    max-height: calc(2 * 1.42em + 2px);
-    padding-block: 1px;
+    padding: 4px 9px;
+    line-height: 1.48;
+    max-height: calc(2 * 1.48em + 10px);
+    -webkit-line-clamp: 2;
   }
   .deck-word-lex.is-editing-note {
     flex-wrap: wrap;
