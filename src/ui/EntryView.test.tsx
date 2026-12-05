@@ -2,14 +2,15 @@ import { resetTestDom } from "../test-dom";
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { useMemo } from "react";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AtlasContext, useEntry } from "../atlas/context";
 import { setConfusablesForTest } from "../atlas/confusables";
 import { setConjForTest } from "../atlas/conj";
 import { focusSense, withUserData } from "../atlas/merge";
-import type { Atlas } from "../atlas/types";
+import type { Atlas, Entry } from "../atlas/types";
 import { setBaseFamiliesForTest } from "../lib/families";
 import { setAiCacheForTest } from "../ai/cache";
+import { defaultAiConfig, setAiConfig } from "../ai/config";
 import { cancelKeepInView, resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
 import { addManyToCard, addToCard, createCustomWord, setWordEdit } from "../store/decks";
 import { flush, resetProgress, store, useStore } from "../store/store";
@@ -58,6 +59,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   setAiCacheForTest(null);
+  setAiConfig(defaultAiConfig());
   resetKeepInView();
   resetProgress();
   flush();
@@ -600,4 +602,155 @@ test("× on an atlas line while the card loads again, the card filled meanwhile:
   await frame();
   assert.equal(store.get().progress.edits?.plein?.syn?.length, 12, "the near words added meanwhile are all kept");
   assert.equal(document.querySelectorAll(".rel-item").length, 13);
+});
+
+/* ---------- WordForm kept open while × changes the card; 一键 AI 补全 on a card fuller than it may be stored ---------- */
+
+const formCols = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-col input[lang=fr]")].map((x) => x.value).filter(Boolean);
+const formNote = () => document.querySelector<HTMLTextAreaElement>(".wf-note-input")!;
+
+async function detailCard(entry: Entry) {
+  const fake = evictingAtlas([entry]);
+  render(
+    <>
+      <Shell base={fake.atlas} id={entry.id} mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  return fake;
+}
+
+test("WordForm kept open: an atlas collocation taken off with × leaves the form too, and a later save of the 注意点 only does not bring it back", async () => {
+  await detailCard(testEntry("site", "site", "网站", { col: ["faire un site｜建网站"], tip: "词库提示" }));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  assert.deepEqual(formCols(), ["faire un site"], "the card's collocation is in the form");
+  act(() => fireEvent.click(document.querySelector<HTMLElement>(".entry .collocations li .own-rm")!));
+  await frame();
+  assert.deepEqual(store.get().progress.edits?.site?.col ?? [], [], "off the card");
+  assert.deepEqual(formCols(), [], "and out of the form");
+
+  typeIn(formNote(), "词库提示\n我的提示");
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  let edit = store.get().progress.edits?.site;
+  assert.equal(edit?.tip, "词库提示\n我的提示", "the changed 注意点 is saved");
+  assert.deepEqual(edit?.col ?? [], [], "the collocation taken off stays off");
+  assert.equal(document.querySelector(".entry .collocations"), null, "not back on the card");
+
+  // 保存 as well
+  typeIn(formNote(), "我的提示");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  edit = store.get().progress.edits?.site;
+  assert.equal(edit?.tip, "我的提示");
+  assert.deepEqual(edit?.col ?? [], []);
+});
+
+test("WordForm kept open: an atlas 注意点 taken off with × leaves the form too, and a later save of the collocations only does not bring it back", async () => {
+  await detailCard(testEntry("site", "site", "网站", { col: ["faire un site｜建网站"], tip: "词库提示" }));
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  assert.equal(formNote().value, "词库提示");
+  act(() => fireEvent.click(document.querySelector<HTMLElement>(".tip-list li .own-rm")!));
+  await frame();
+  assert.equal(store.get().progress.edits?.site?.tip, undefined, "off the card");
+  assert.equal(formNote().value, "", "and out of the form");
+
+  typeIn(document.querySelector<HTMLInputElement>(".word-form .wf-col input[lang=fr]")!, "créer un site");
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  const edit = store.get().progress.edits?.site;
+  assert.deepEqual(edit?.col, ["créer un site｜建网站"], "the changed collocation is saved");
+  assert.equal(edit?.tip, undefined, "the 注意点 taken off stays off");
+  assert.equal(document.querySelector(".entry .tip-list"), null, "not back on the card");
+});
+
+/** A text AI answering 一键 AI 补全: the card's meanings, then `extras` for its collocations and 注意点. */
+function fillService(extras: { col: { fr: string; zh: string }[]; tips: string[] }) {
+  const card = { fam: [], valid: true, fix: "", ipa: "", senses: [{ pos: "adj.", zh: "满的", example: "", exampleZh: "" }] };
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(input).includes("chat/completions")) return new Response("no", { status: 404 });
+    const body = String(init?.body ?? "{}");
+    const content = JSON.stringify(body.includes("alreadyOnCard") ? extras : card);
+    if ((JSON.parse(body) as { stream?: boolean }).stream)
+      return new Response(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\ndata: ${JSON.stringify({ choices: [{ delta: {}, finish_reason: "stop" }] })}\n\ndata: [DONE]\n\n`, {
+        status: 200,
+        headers: { "Content-Type": "text/event-stream" },
+      });
+    return new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+  }) as typeof fetch;
+}
+
+async function aiFillAll() {
+  fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+  await waitFor(() => assert.ok([...document.querySelectorAll(".toast")].some((t) => /一键补全完成|文字已填写/.test(t.textContent ?? ""))));
+  await frame();
+}
+
+const atlasCols = ["plein de｜很多", "plein air｜户外", "en plein jour｜大白天", "plein temps｜全职"];
+const ownCols = ["faire le plein｜加满油", "plein pot｜全速", "à plein régime｜全速运转", "battre son plein｜达到高潮", "plein emploi｜充分就业"];
+
+for (const [name, extras] of [
+  ["empty", { col: [], tips: [] }],
+  ["new ones", { col: [{ fr: "plein sud", zh: "朝南" }], tips: ["注意：plein 后接 de。"] }],
+] as const) {
+  test(`一键 AI 补全 on a card whose 注意点 and collocations are fuller than it may be stored (AI gives ${name}): nothing in the form is cut`, async () => {
+    setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+    fillService({ col: [...extras.col], tips: [...extras.tips] });
+    await detailCard(testEntry("plein", "plein", "满的", { tip: "词".repeat(700), col: atlasCols }));
+    act(() => setWordEdit("plein", { tip: "我".repeat(600), col: ownCols }));
+    await frame();
+    const before = store.get().progress.edits?.plein;
+    fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+    assert.equal(formNote().value.length, 1302);
+    assert.equal(formCols().length, 9);
+    await aiFillAll();
+    assert.equal(formNote().value.length, 1302, "the 注意点 is whole: nothing cut, the new line did not fit");
+    assert.equal(formCols().length, 9, "every collocation still there, none added to a full list");
+    fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+    await frame();
+    const edit = store.get().progress.edits?.plein;
+    assert.equal(edit?.replaceContent, undefined, "collocations and 注意点 not written over");
+    assert.equal(edit?.tip, before?.tip, "the own 注意点 is whole");
+    assert.deepEqual(edit?.col, before?.col, "the own collocations are whole");
+  });
+}
+
+test("一键 AI 补全 adding to one part of a card whose other part is too full: saving is refused and nothing is lost", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  // the 注意点 too long as a whole, the collocations with room: the AI's collocation goes in
+  fillService({ col: [{ fr: "plein sud", zh: "朝南" }], tips: ["注意：plein 后接 de。"] });
+  await detailCard(testEntry("plein", "plein", "满的", { tip: "词".repeat(700), col: ["plein de｜很多"] }));
+  act(() => void addToCard("plein", { tip: "我".repeat(600) }, undefined));
+  await frame();
+  const own = store.get().progress.edits?.plein;
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  await aiFillAll();
+  assert.deepEqual(formCols(), ["plein de", "plein sud"], "the AI's collocation added after the card's");
+  assert.equal(formNote().value.length, 1302, "the 注意点 is whole");
+  const before = store.get().progress;
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.match(lastWarn(), /注意点超出卡片能存的数量或长度，未保存/);
+  assert.deepEqual(store.get().progress.edits?.plein, own, "the card's own parts are whole");
+  assert.equal(formNote().value.length, 1302, "the form keeps every line");
+});
+
+test("一键 AI 补全 adding a 注意点 to a card whose collocations are too many: saving is refused and no collocation is lost", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  fillService({ col: [{ fr: "plein sud", zh: "朝南" }], tips: ["注意：plein 后接 de。"] });
+  await detailCard(testEntry("plein", "plein", "满的", { tip: "词库提示", col: atlasCols }));
+  act(() => setWordEdit("plein", { col: ownCols }));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  await aiFillAll();
+  assert.equal(formCols().length, 9, "no collocation added to a full list, none cut");
+  assert.equal(formNote().value, "词库提示\n注意：plein 后接 de。", "the AI's 注意点 added after the card's");
+  const before = store.get().progress;
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.match(lastWarn(), /常用搭配超出卡片能存的数量或长度，未保存/);
+  assert.deepEqual(store.get().progress.edits?.plein?.col, ownCols, "every own collocation kept");
 });

@@ -11,7 +11,7 @@ import type { Entry } from "../atlas/types";
 import { openWord } from "../lib/router";
 import { addToDeck, cardContentNow, cleanCollocations, createCustomWord, deleteCustomWord, findSame, headOf, ownParts, partsNotWhole, PART_NAMES, setWordEdit, updateCustomWord, type OwnParts } from "../store/decks";
 import { cancelKeepInView, keepInView } from "../lib/keep-in-view";
-import { MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, store, useStore, type OwnSense, type UserExample } from "../store/store";
+import { MAX_COLLOCATIONS, MAX_EXAMPLES, MAX_OWN_SENSES, MAX_RELATED, MAX_TIP, store, useStore, type OwnSense, type UserExample, type WordEdit } from "../store/store";
 import { joinGlosses, lookupDict, type DictHit } from "../lib/dict";
 import type { Seed } from "../lib/lookup";
 import { fileToImage, setImage, useImages } from "../store/images";
@@ -165,12 +165,24 @@ export function WordForm(props: Props) {
   const shown = props.mode === "atlas" ? atlas.peek(props.id) ?? props.entry : undefined;
   const origSenses = shown?.orig?.senses ?? shown?.senses.map((s) => s.zh) ?? [];
   const origEx = shown?.orig?.ex ?? shown?.ex ?? [];
+  // an atlas word's collocations and 注意点 as on the card now: the atlas's own (from the entry, which may be a copy kept
+  // while the word loads again) with the latest edit, never the entry's own lists (older than the store then)
+  const cardParts = (e: WordEdit | undefined) => {
+    const base = props.mode === "atlas" ? atlas.peek(props.id) ?? props.entry : undefined;
+    return base ? cardContentNow(base, e) : { col: e?.col ?? [], tip: e?.tip ?? "", syn: e?.syn ?? [], ant: e?.ant ?? [] };
+  };
+  const [cardAtStart] = useState(() => (props.mode === "atlas" ? cardParts(edit) : undefined));
   const [glosses, setGlosses] = useState<string[]>(() => (props.mode === "atlas" ? edit?.zhMore ?? [] : []));
   const [hideEx, setHideEx] = useState<number[]>(() => (props.mode === "atlas" ? edit?.hideEx ?? [] : []));
   const [ipa, setIpa] = useState(custom?.ipa ?? seed?.ipa ?? "");
   // custom words: the note is the card's 注意点; atlas words: an own 注意点 shown before the atlas tip
-  const [note, setNoteRaw] = useState(props.mode === "atlas" ? shown?.tip ?? "" : custom?.note ?? seed?.note ?? "");
-  const [col, setColRaw] = useState<Pair[]>(() => toPairs(props.mode === "atlas" ? shown?.col : custom?.col ?? seed?.col));
+  const [note, setNoteRaw] = useState(cardAtStart ? cardAtStart.tip : custom?.note ?? seed?.note ?? "");
+  const [col, setColRaw] = useState<Pair[]>(() => toPairs(cardAtStart ? cardAtStart.col : custom?.col ?? seed?.col));
+  // the latest form values, for what an AI reply adds to after its wait
+  const colNow = useRef(col);
+  colNow.current = col;
+  const noteNow = useRef(note);
+  noteNow.current = note;
   // whether the learner (or the AI in this form) changed the collocations or the 注意点: an atlas word's save writes
   // them as the card's content only then (what changes on the card besides is taken in without counting)
   const colTouched = useRef(false);
@@ -287,8 +299,12 @@ export function WordForm(props: Props) {
         try {
           const extras = await suggestExtras({word, pos:first.pos, zh:zh.trim() || first.zh, have:col.map(c=>c.fr)}, job.signal);
           if (job.signal.aborted) return;
-          setCol(current => [...current, ...extras.col.filter(x=>!current.some(c=>c.fr===x.fr))].slice(0,MAX_COLLOCATIONS));
-          setNote(current => [...new Set([...current.split("\n").filter(Boolean),...extras.tips])].join("\n").slice(0,MAX_TIP));
+          // only what the AI adds is fitted in, whole or not at all: what the form has stays as it is (a card fuller
+          // than it may be stored keeps every word and is refused at saving, never cut here)
+          const nextCol = withNewCollocations(colNow.current, extras.col);
+          if (nextCol !== colNow.current) setCol(nextCol);
+          const nextNote = withNewTips(noteNow.current, extras.tips);
+          if (nextNote !== noteNow.current) setNote(nextNote);
         } catch(e) { failures.push(`搭配和注意点：${(e as Error).message}`); }
         if (!picture && imgMode === "ai") {
           try {
@@ -331,12 +347,19 @@ export function WordForm(props: Props) {
   const ownNow = (): OwnParts => (props.mode === "create" ? {} : ownParts(store.get().progress, props.id));
   const [ownAtStart] = useState(ownNow);
   const seenOwn = useRef<OwnParts>(ownAtStart);
+  // an atlas word: the card's collocations and 注意点 as the form last read or saved them (an atlas item taken off
+  // the card with × shows only here, not in the learner's own parts)
+  const seenCard = useRef(cardAtStart);
+  const cardNow = () => (props.mode === "atlas" ? cardParts(store.get().progress.edits?.[props.id]) : undefined);
   useEffect(() => {
     if (props.mode === "create") return;
     const before = seenOwn.current;
     const now = ownParts(store.get().progress, props.id);
     seenOwn.current = now;
-    if (JSON.stringify(before) === JSON.stringify(now)) return;
+    const cardBefore = seenCard.current;
+    const card = cardNow();
+    seenCard.current = card;
+    if (JSON.stringify(before) === JSON.stringify(now) && JSON.stringify(cardBefore) === JSON.stringify(card)) return;
     const ex = listDelta(before.ex, now.ex, (x) => x.fr);
     if (ex.changed)
       setEx((cur) => {
@@ -345,12 +368,22 @@ export function WordForm(props: Props) {
       });
     const senses = listDelta(before.senses, now.senses, (x) => x.zh);
     if (senses.changed) setMore((cur) => syncList(cur, senses, (x) => x.zh, (x) => ({ ...x, pos: POS_CHOICES.some(([k]) => k === x.pos) ? x.pos : "" }), (x) => !x.zh.trim()));
-    const cols = listDelta(before.col, now.col, headOf);
-    if (cols.changed) setColRaw((cur) => syncList(cur, cols, (x) => headOf(x.fr), (x) => toPairs([x])[0], (x) => !x.fr.trim() && !x.zh.trim()));
+    // an atlas word's collocations and 注意点: those of the card (the atlas's and the learner's together). Not changed
+    // in the form: the card's as they are now; changed: what changed on the card besides is taken into the form's
+    const colBefore = card ? cardBefore?.col : before.col;
+    const colAfter = card ? card.col : now.col;
+    if (card && !colTouched.current) {
+      if (JSON.stringify(cardBefore?.col) !== JSON.stringify(card.col)) setColRaw(toPairs(card.col));
+    } else {
+      const cols = listDelta(colBefore, colAfter, headOf);
+      if (cols.changed) setColRaw((cur) => syncList(cur, cols, (x) => headOf(x.fr), (x) => toPairs([x])[0], (x) => !x.fr.trim() && !x.zh.trim()));
+    }
     const fams = listDelta(before.fam, now.fam, familyHead);
     if (fams.changed) setFam((cur) => syncList(cur, fams, familyHead, (x) => x, (x) => !familyPair(x).fr));
-    const tips = listDelta(tipLines(before.tip), tipLines(now.tip), (x) => x);
-    if (tips.changed)
+    const tips = listDelta(tipLines(card ? cardBefore?.tip : before.tip), tipLines(card ? card.tip : now.tip), (x) => x);
+    if (card && !noteTouched.current) {
+      if (cardBefore?.tip !== card.tip) setNoteRaw(card.tip);
+    } else if (tips.changed)
       setNoteRaw((cur) => {
         const lines = cur.split("\n");
         const kept = lines.filter((l) => !tips.removed.has(norm(l)));
@@ -391,19 +424,21 @@ export function WordForm(props: Props) {
         // the form's collocations and 注意点 become the card's content. Near and opposite words are not edited here:
         // the card's as they are now, worked out from the atlas's own (the card on the screen may still be loading
         // again) and the latest edit (the AI explanation may have added some). Every part stored whole, or nothing.
-        const base = atlas.peek(props.id) ?? props.entry ?? shown;
-        const now = base ? cardContentNow(base, cur) : { syn: cur?.syn ?? [], ant: cur?.ant ?? [] };
-        const colList = col.filter((p) => p.fr.trim()).map((p) => (p.zh.trim() ? `${p.fr}｜${p.zh}` : p.fr));
-        const blocked = partsNotWhole({ col: colList, tip: note, syn: now.syn, ant: now.ant });
+        // The part not changed here is the card's as it is now too (what the form shows of it may be older).
+        const now = cardParts(cur);
+        const colList = colTouched.current ? col.filter((p) => p.fr.trim()).map((p) => (p.zh.trim() ? `${p.fr}｜${p.zh}` : p.fr)) : now.col;
+        const tip = noteTouched.current ? note : now.tip;
+        const blocked = partsNotWhole({ col: colList, tip, syn: now.syn, ant: now.ant });
         if (blocked.length) {
           toast(`${blocked.map((k) => PART_NAMES[k]).join("、")}超出卡片能存的数量或长度，未保存：请先删掉几条再保存`, "warn");
           return false;
         }
-        setWordEdit(props.id, { ...common, replaceContent: true, syn: now.syn, ant: now.ant, col: fromPairs(col), tip: note });
+        setWordEdit(props.id, { ...common, replaceContent: true, syn: now.syn, ant: now.ant, col: colTouched.current ? fromPairs(col) : now.col, tip });
       }
       colTouched.current = false;
       noteTouched.current = false;
       seenOwn.current = ownNow();
+      seenCard.current = cardNow();
       savePicture(props.id);
       if (keepOpen) {
         toast("已保存，可继续修改", "ok");
@@ -830,6 +865,46 @@ const toPairs = (col: string[] | undefined): Pair[] =>
     return { fr, zh };
   });
 const fromPairs = (list: Pair[]) => cleanCollocations(list.map((p) => (p.zh.trim() ? `${p.fr}｜${p.zh}` : p.fr)));
+
+/**
+ * The form's collocations with new ones after them, each while the list has room for it (MAX_COLLOCATIONS rows in
+ * use) and is not there yet. The rows there are kept as they are, even a list already fuller than a card holds.
+ * The same list when nothing new fits.
+ */
+function withNewCollocations(cur: Pair[], add: Pair[]): Pair[] {
+  const have = new Set(cur.filter((p) => p.fr.trim()).map((p) => norm(headOf(p.fr))));
+  let used = cur.filter((p) => p.fr.trim()).length;
+  const fresh: Pair[] = [];
+  for (const x of add) {
+    const fr = (x.fr ?? "").trim();
+    if (!fr || used >= MAX_COLLOCATIONS || have.has(norm(headOf(fr)))) continue;
+    have.add(norm(headOf(fr)));
+    fresh.push({ fr, zh: (x.zh ?? "").trim() });
+    used++;
+  }
+  if (!fresh.length) return cur;
+  // an empty row gives way to what is added
+  return [...cur.filter((p) => p.fr.trim() || p.zh.trim()), ...fresh];
+}
+
+/**
+ * The form's 注意点 with new lines after it, each whole and only while the whole note stays within MAX_TIP (a line
+ * that does not fit is skipped, a shorter one after it still tried). The note there is kept as it is, even one
+ * already longer than a card holds. The same text when nothing new fits.
+ */
+function withNewTips(cur: string, add: string[]): string {
+  const have = new Set(tipLines(cur).map(norm));
+  let out = cur;
+  for (const t of add) {
+    const line = typeof t === "string" ? t.trim() : "";
+    if (!line || have.has(norm(line))) continue;
+    const next = !out.trim() ? line : out.endsWith("\n") ? `${out}${line}` : `${out}\n${line}`;
+    if (next.trim().length > MAX_TIP) continue;
+    have.add(norm(line));
+    out = next;
+  }
+  return out;
+}
 
 /**
  * Collocations and 注意点, typed by the learner or picked from the AI's suggestions (AI 推荐): each suggestion is a
