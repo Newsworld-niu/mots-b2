@@ -1356,3 +1356,244 @@ test("WordForm: family rows exceeding store limits (>120 total chars, fr >80 cha
   assert.ok(store.get().progress.edits?.plein?.fam?.includes("brouillon12"));
   assert.ok(store.get().progress.edits?.plein?.fam?.includes("externe13｜外部词"));
 });
+
+/* ---------- WordForm: AI replies after their wait work on the latest form, for the row and the word they were asked for ---------- */
+
+type AiKind = "example" | "fill" | "extras" | "family";
+/** The text AI as a queue of requests answered by the test (each held until `answer`). */
+function heldAi() {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  const held: { kind: AiKind; body: string; answer: (payload: unknown) => void }[] = [];
+  const asked: { kind: AiKind; body: string }[] = [];
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (!String(input).includes("chat/completions")) return new Response("no", { status: 404 });
+    const body = String(init?.body ?? "{}");
+    const kind: AiKind = body.includes("clearly different from every sentence")
+      ? "example"
+      : body.includes("alreadyOnCard")
+        ? "extras"
+        : body.includes("You write one flashcard")
+          ? "fill"
+          : "family";
+    asked.push({ kind, body });
+    const payload = await new Promise<unknown>((answer) => held.push({ kind, body, answer }));
+    return sseOrJson(body, payload);
+  }) as typeof fetch;
+  return {
+    asked,
+    /** The next request of this kind, once sent. */
+    async next(kind: AiKind) {
+      await waitFor(() => assert.ok(held.some((h) => h.kind === kind), `a ${kind} request is sent`));
+      return held.splice(
+        held.findIndex((h) => h.kind === kind),
+        1,
+      )[0];
+    },
+  };
+}
+
+async function ownWordForm(word: Parameters<typeof createCustomWord>[0]) {
+  const fake = evictingAtlas([testEntry("autre", "autre", "其他")]);
+  let id = "";
+  act(() => {
+    id = createCustomWord(word);
+  });
+  render(
+    <>
+      <Shell base={fake.atlas} id={id} mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  await frame();
+  return id;
+}
+
+const exampleRows = () => [...document.querySelectorAll<HTMLElement>(".word-form .wf-example:not(.wf-col)")];
+const formExampleZh = () => exampleRows().map((r) => r.querySelector<HTMLInputElement>('input[placeholder="中文翻译（可不填）"]')!.value);
+const toasts = () => [...document.querySelectorAll(".toast")].map((t) => t.textContent ?? "");
+
+test("让 AI 换一句: an example 加到卡片 added while the sentence is written stays in the form and is kept by 保存并继续改 and 保存", async () => {
+  const ai = heldAi();
+  const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站", ex: [{ fr: "Phrase A.", zh: "A" }, { fr: "Phrase B.", zh: "B" }] });
+  fireEvent.click(screen.getAllByRole("button", { name: "让 AI 换一句" })[0]);
+  const req = await ai.next("example");
+  act(() => {
+    addToCard(id, { ex: { fr: "Phrase externe.", zh: "外部" } });
+  });
+  await frame();
+  assert.deepEqual(formExamples(), ["Phrase A.", "Phrase B.", "Phrase externe."], "the added example is in the form while the AI writes");
+  req.answer({ fr: "Phrase IA.", zh: "AI 句" });
+  await waitFor(() => assert.deepEqual(formExamples(), ["Phrase IA.", "Phrase B.", "Phrase externe."]));
+  assert.deepEqual(formExampleZh(), ["AI 句", "B", "外部"]);
+
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.deepEqual(store.get().progress.custom?.[id]?.ex?.map((x) => x.fr), ["Phrase IA.", "Phrase B.", "Phrase externe."]);
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.equal(document.querySelector(".word-form"), null);
+  assert.deepEqual(store.get().progress.custom?.[id]?.ex?.map((x) => x.fr), ["Phrase IA.", "Phrase B.", "Phrase externe."]);
+});
+
+test("让 AI 换一句 on a row deleted, or changed by the learner, meanwhile: the reply is dropped, the row does not come back and the change stays", async () => {
+  const ai = heldAi();
+  const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站", ex: [{ fr: "Phrase A.", zh: "A" }, { fr: "Phrase B.", zh: "B" }, { fr: "Phrase C.", zh: "C" }] });
+
+  // the row asked for is deleted while the AI writes: it does not come back, nothing else is replaced
+  const droppedBefore = toasts().filter((t) => /已经改动或删除/.test(t)).length;
+  fireEvent.click(screen.getAllByRole("button", { name: "让 AI 换一句" })[1]);
+  let req = await ai.next("example");
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这条例句" })[1]);
+  await frame();
+  assert.deepEqual(formExamples(), ["Phrase A.", "Phrase C."]);
+  req.answer({ fr: "Phrase IA 1.", zh: "AI 1" });
+  await waitFor(() => assert.equal(toasts().filter((t) => /已经改动或删除/.test(t)).length, droppedBefore + 1));
+  assert.deepEqual(formExamples(), ["Phrase A.", "Phrase C."], "the deleted row stays deleted and no other row is replaced");
+
+  // the row asked for is changed by the learner while the AI writes: the learner's change stays
+  fireEvent.click(screen.getAllByRole("button", { name: "让 AI 换一句" })[0]);
+  req = await ai.next("example");
+  typeIn(exampleRows()[0].querySelector('input[placeholder="中文翻译（可不填）"]')!, "我改的译文");
+  await frame();
+  req.answer({ fr: "Phrase IA 2.", zh: "AI 2" });
+  await frame();
+  await frame();
+  assert.deepEqual(formExamples(), ["Phrase A.", "Phrase C."]);
+  assert.deepEqual(formExampleZh(), ["我改的译文", "C"], "the learner's change is not written over");
+
+  // a row before the one asked for is deleted meanwhile: the reply still goes into the row asked for
+  fireEvent.click(screen.getAllByRole("button", { name: "让 AI 换一句" })[1]);
+  req = await ai.next("example");
+  fireEvent.click(screen.getAllByRole("button", { name: "删除这条例句" })[0]);
+  await frame();
+  assert.deepEqual(formExamples(), ["Phrase C."]);
+  req.answer({ fr: "Phrase IA 3.", zh: "AI 3" });
+  await waitFor(() => assert.deepEqual(formExamples(), ["Phrase IA 3."]));
+
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  assert.deepEqual(store.get().progress.custom?.[id]?.ex, [{ fr: "Phrase IA 3.", zh: "AI 3" }]);
+});
+
+test("不满意？让 AI 重新填写: a meaning whose part of speech the learner changed and an example whose translation was changed are kept; the AI rows left alone are replaced", async () => {
+  const ai = heldAi();
+  const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
+  fireEvent.click(screen.getByRole("button", { name: "AI 填写意思和例句" }));
+  (await ai.next("fill")).answer({
+    fam: [],
+    valid: true,
+    fix: "",
+    ipa: "sit",
+    senses: [
+      { pos: "n.m.", zh: "网站", example: "Ex un.", exampleZh: "例一" },
+      { pos: "n.m.", zh: "遗址", example: "Ex deux.", exampleZh: "例二" },
+      { pos: "n.m.", zh: "工地", example: "", exampleZh: "" },
+    ],
+  });
+  await waitFor(() => assert.deepEqual(formMore(), ["遗址", "工地"]));
+  assert.deepEqual(formExamples(), ["Ex un.", "Ex deux."]);
+
+  // the learner changes only the part of speech of 遗址, and only the translation of "Ex un."
+  const senseSelects = [...document.querySelectorAll<HTMLSelectElement>(".word-form .wf-extra-sense select")];
+  fireEvent.change(senseSelects[0], { target: { value: "n.f." } });
+  typeIn(exampleRows()[0].querySelector('input[placeholder="中文翻译（可不填）"]')!, "我改的例一");
+  await frame();
+
+  fireEvent.click(screen.getByRole("button", { name: "不满意？让 AI 重新填写" }));
+  (await ai.next("fill")).answer({
+    fam: [],
+    valid: true,
+    fix: "",
+    ipa: "sit",
+    senses: [
+      { pos: "n.m.", zh: "网站", example: "Ex trois.", exampleZh: "例三" },
+      { pos: "n.m.", zh: "古迹", example: "Ex quatre.", exampleZh: "例四" },
+    ],
+  });
+  await waitFor(() => assert.deepEqual(formMore(), ["遗址", "古迹"]));
+  assert.equal(document.querySelector<HTMLSelectElement>(".word-form .wf-extra-sense select")!.value, "n.f.");
+  assert.deepEqual(formExamples(), ["Ex un.", "Ex trois.", "Ex quatre."], "the changed example stays, the AI one left alone (Ex deux.) is replaced");
+  assert.deepEqual(formExampleZh(), ["我改的例一", "例三", "例四"]);
+
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  const saved = store.get().progress.custom?.[id];
+  assert.deepEqual(saved?.senses, [{ pos: "n.f.", zh: "遗址" }, { pos: "n.m.", zh: "古迹" }]);
+  assert.deepEqual(saved?.ex?.map((x) => [x.fr, x.zh]), [["Ex un.", "我改的例一"], ["Ex trois.", "例三"], ["Ex quatre.", "例四"]]);
+});
+
+test("AI 填写 / 一键 AI 补全 / AI 补充词族 for site, the French changed to visite meanwhile: nothing for site is written, and visite fills and saves", async () => {
+  const ai = heldAi();
+  const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
+  const french = screen.getByPlaceholderText("例如 avocat") as HTMLInputElement;
+  const familyRowsNow = () => [...document.querySelectorAll<HTMLInputElement>(".word-form .wf-family-row input[lang=fr]")].map((x) => x.value).filter(Boolean);
+  const siteCard = {
+    fam: ["sitologie｜网站学"],
+    valid: true,
+    fix: "",
+    ipa: "sit",
+    senses: [
+      { pos: "n.m.", zh: "网址", example: "Ce site est utile.", exampleZh: "这个网站很有用。" },
+      { pos: "n.m.", zh: "工地", example: "Le site ouvre demain.", exampleZh: "工地明天开工。" },
+    ],
+  };
+
+  // 一键 AI 补全 for site: the word changes while the AI writes
+  const toastsBefore = toasts().filter((t) => /一键补全完成|已填写/.test(t)).length;
+  fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+  const oldFill = await ai.next("fill");
+  typeIn(french, "visite");
+  await frame();
+  assert.ok(!(screen.getByRole("button", { name: "一键 AI 补全" }) as HTMLButtonElement).disabled, "the buttons are free at once for the new word");
+  oldFill.answer(siteCard);
+  await frame();
+  await frame();
+  assert.equal((screen.getByPlaceholderText("例如 律师；牛油果") as HTMLInputElement).value, "网站", "site's meaning is not written");
+  assert.deepEqual(formMore(), []);
+  assert.deepEqual(formExamples().filter(Boolean), []);
+  assert.deepEqual(familyRowsNow(), []);
+  assert.deepEqual(formCols(), []);
+  assert.equal(ai.asked.filter((x) => x.kind === "extras").length, 0, "no collocations are asked for the word before");
+  assert.equal(toasts().filter((t) => /一键补全完成|已填写/.test(t)).length, toastsBefore, `no toast for the word before: ${JSON.stringify(toasts())}`);
+
+  // AI 补充词族 for visite: the word changes again while the AI writes
+  fireEvent.click(screen.getByRole("button", { name: "AI 补充词族" }));
+  const oldFamily = await ai.next("family");
+  assert.match(oldFamily.body, /visite/);
+  typeIn(french, "visites");
+  await frame();
+  assert.ok(!(screen.getByRole("button", { name: "AI 补充词族" }) as HTMLButtonElement).disabled);
+  oldFamily.answer({ fam: ["visiteur｜参观者"] });
+  await frame();
+  await frame();
+  assert.deepEqual(familyRowsNow(), [], "visite's family is not written for visites");
+
+  // back to visite: AI 填写 works for it and the form saves
+  typeIn(french, "visite");
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "AI 填写意思和例句" }));
+  const fill = await ai.next("fill");
+  assert.match(fill.body, /visite/);
+  fill.answer({
+    fam: ["visiteur｜参观者"],
+    valid: true,
+    fix: "",
+    ipa: "vizit",
+    senses: [
+      { pos: "n.f.", zh: "参观", example: "La visite dure une heure.", exampleZh: "参观持续一小时。" },
+      { pos: "n.f.", zh: "拜访", example: "", exampleZh: "" },
+    ],
+  });
+  await waitFor(() => assert.deepEqual(formExamples(), ["La visite dure une heure."]));
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  const saved = store.get().progress.custom?.[id];
+  assert.equal(saved?.w, "visite");
+  assert.equal(saved?.zh, "参观");
+  assert.deepEqual(saved?.senses?.map((x) => x.zh), ["拜访"]);
+  assert.deepEqual(saved?.ex?.map((x) => x.fr), ["La visite dure une heure."]);
+  assert.deepEqual(saved?.fam, ["visiteur｜参观者"]);
+  assert.ok(!JSON.stringify(saved).includes("site est") && !JSON.stringify(saved).includes("sitologie") && !JSON.stringify(saved).includes("工地"));
+});

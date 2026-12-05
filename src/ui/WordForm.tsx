@@ -62,43 +62,71 @@ type Props =
 /**
  * The card's examples. With the 生成卡片 service set up, each row has an AI button: it writes a sentence into an empty
  * row and replaces the sentence of a filled one with a different one.
+ *
+ * `onChange` works on the form's latest list (what 加到卡片 or the AI added meanwhile is in it). An AI sentence goes
+ * into the row it was asked for only while that row is still there as it was: a row deleted, changed by the learner or
+ * given way to an example added meanwhile drops the reply (rows are told apart by the row itself, not by position).
  */
-function Examples({ list, onChange, word, meaning }: { list: UserExample[]; onChange: (l: UserExample[]) => void; word: string; meaning: string }) {
+function Examples({ list, onChange, word, meaning }: { list: UserExample[]; onChange: (f: (cur: UserExample[]) => UserExample[]) => void; word: string; meaning: string }) {
   const ai = useAiConfig();
-  const [busy, setBusy] = useState<number | null>(null);
+  const [busy, setBusy] = useState<UserExample | null>(null);
   const job = useRef<AbortController | null>(null);
   useEffect(() => () => job.current?.abort(), []);
-  const set = (i: number, patch: Partial<UserExample>) => onChange(list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
-  const renew = async (i: number) => {
-    if (!word.trim()) return toast("先填法语", "warn");
+  // another French word in the form: a sentence still being written for the one before is not wanted
+  const wordKey = word.trim();
+  const wordNow = useRef(wordKey);
+  useEffect(() => {
+    if (wordNow.current === wordKey) return;
+    wordNow.current = wordKey;
+    job.current?.abort();
+    job.current = null;
+    setBusy(null);
+  }, [wordKey]);
+  const set = (target: UserExample, patch: Partial<UserExample>) => onChange((cur) => cur.map((x) => (x === target ? { ...x, ...patch } : x)));
+  const renew = async (target: UserExample) => {
+    const asked = word.trim();
+    if (!asked) return toast("先填法语", "warn");
+    job.current?.abort();
     const c = new AbortController();
     job.current = c;
-    setBusy(i);
+    setBusy(target);
     try {
-      const x = await anotherExample({ word: word.trim(), meaning: meaning.trim(), replaces: list[i].fr.trim(), avoid: list.map((e) => e.fr.trim()) }, c.signal);
-      if (c.signal.aborted) return;
+      const x = await anotherExample({ word: asked, meaning: meaning.trim(), replaces: target.fr.trim(), avoid: list.map((e) => e.fr.trim()) }, c.signal);
+      if (c.signal.aborted || job.current !== c || wordNow.current !== asked) return;
       if (!x.fr) return toast("AI 没有写出例句，再试一次", "warn");
-      onChange(list.map((e, j) => (j === i ? { fr: x.fr, zh: x.zh } : e)));
+      let dropped = null as "gone" | "twice" | null;
+      onChange((cur) => {
+        const i = cur.indexOf(target);
+        // the row is gone or no longer as it was asked for, or the sentence is in the form already: nothing changes
+        if (i < 0) dropped = "gone";
+        else if (cur.some((e, j) => j !== i && norm(e.fr) === norm(x.fr))) dropped = "twice";
+        else return cur.map((e, j) => (j === i ? { fr: x.fr, zh: x.zh } : e));
+        return cur;
+      });
+      if (dropped) toast(dropped === "gone" ? "这一行已经改动或删除，AI 写的例句没有放进去" : "AI 写的这句已经在例句里了", "warn");
     } catch (e) {
       if (!c.signal.aborted) toast((e as Error).message, "warn");
     } finally {
-      if (job.current === c) setBusy(null);
+      if (job.current === c) {
+        job.current = null;
+        setBusy(null);
+      }
     }
   };
   return (
     <div className="wf-examples">
       {list.map((x, i) => (
         <div key={i} className="wf-example">
-          <input lang="fr" value={x.fr} onChange={(e) => set(i, { fr: e.target.value, src: undefined, hl: undefined })} placeholder="法语例句，例如 Je mange un avocat." maxLength={400} spellCheck={false} />
-          <input value={x.zh} onChange={(e) => set(i, { zh: e.target.value })} placeholder="中文翻译（可不填）" maxLength={400} />
+          <input lang="fr" value={x.fr} onChange={(e) => set(x, { fr: e.target.value, src: undefined, hl: undefined })} placeholder="法语例句，例如 Je mange un avocat." maxLength={400} spellCheck={false} />
+          <input value={x.zh} onChange={(e) => set(x, { zh: e.target.value })} placeholder="中文翻译（可不填）" maxLength={400} />
           <div className="wf-example-tools">
             {ready.text(ai) && (
-              <button type="button" className="icon-btn" onClick={() => renew(i)} disabled={busy !== null} aria-label={x.fr.trim() ? "让 AI 换一句" : "让 AI 写一句"} title={x.fr.trim() ? "不满意？让 AI 换一句" : "让 AI 写一句"}>
-                {busy === i ? <RefreshCw size={16} className="spin" /> : x.fr.trim() ? <RefreshCw size={16} /> : <Sparkles size={16} />}
+              <button type="button" className="icon-btn" onClick={() => renew(x)} disabled={busy !== null} aria-label={x.fr.trim() ? "让 AI 换一句" : "让 AI 写一句"} title={x.fr.trim() ? "不满意？让 AI 换一句" : "让 AI 写一句"}>
+                {busy === x ? <RefreshCw size={16} className="spin" /> : x.fr.trim() ? <RefreshCw size={16} /> : <Sparkles size={16} />}
               </button>
             )}
             {list.length > 1 && (
-              <button type="button" className="icon-btn" onClick={() => onChange(list.filter((_, j) => j !== i))} aria-label="删除这条例句" title="删除这条例句">
+              <button type="button" className="icon-btn" onClick={() => onChange((cur) => cur.filter((e) => e !== x))} aria-label="删除这条例句" title="删除这条例句">
                 <Trash2 size={16} />
               </button>
             )}
@@ -106,7 +134,7 @@ function Examples({ list, onChange, word, meaning }: { list: UserExample[]; onCh
         </div>
       ))}
       {list.length < MAX_EXAMPLES && (
-        <button type="button" className="link" onClick={() => onChange([...list, { fr: "", zh: "" }])}>
+        <button type="button" className="link" onClick={() => onChange((cur) => [...cur, { fr: "", zh: "" }])}>
           <Plus size={14} /> 再加一条例句
         </button>
       )}
@@ -211,6 +239,16 @@ export function WordForm(props: Props) {
   });
   const exNow = useRef(ex);
   exNow.current = ex;
+  /**
+   * The examples changed from the latest list, which every change goes through (the rows, an AI reply after its wait,
+   * what 加到卡片 adds meanwhile): `exNow` has it at once, so a reply coming later works on it, never on an older list.
+   */
+  const changeEx = (f: (cur: UserExample[]) => UserExample[]) => {
+    const next = f(exNow.current);
+    if (next === exNow.current) return;
+    exNow.current = next;
+    setEx(next);
+  };
   // further meanings, each shown on its own line of the card
   const progress = useStore(s=>s.progress);
   const baseFamilies = useFamilies();
@@ -279,7 +317,10 @@ export function WordForm(props: Props) {
     if (h.ipa) setIpa(h.ipa);
     if (h.zh?.length) setZh(joinGlosses(h.zh));
     const blank = ex.every((x) => !x.fr.trim());
-    if (blank && h.ex?.length) setEx(h.ex.slice(0, 2).map(([fr, z, a, b]) => ({ fr, zh: z, src: "tatoeba", hl: [a, b] })));
+    if (blank && h.ex?.length) {
+      const dictEx: UserExample[] = h.ex.slice(0, 2).map(([fr, z, a, b]) => ({ fr, zh: z, src: "tatoeba", hl: [a, b] }));
+      changeEx(() => dictEx);
+    }
     // lemma-wide extras from the dictionary fill only what the learner has left empty
     if (h.phrases?.length && col.every((c) => !c.fr.trim())) setCol(h.phrases.slice(0, MAX_COLLOCATIONS).map(([fr, zh]) => ({ fr, zh })));
     if (h.derived?.length && fam.every((x) => !familyPair(x).fr)) setFam(h.derived.slice(0, 12).map(([fr, zh]) => (zh ? `${fr}｜${zh}` : fr)));
@@ -292,21 +333,54 @@ export function WordForm(props: Props) {
   const [filling, setFilling] = useState(false);
   const [filled, setFilled] = useState(false);
   const fillJob = useRef<AbortController | null>(null);
-  // sentences and further meanings the AI wrote in this form: filling again replaces them, and leaves the learner's own alone
-  const aiWrote = useRef(new Set<string>());
-  const aiWroteSenses = useRef(new Set<string>());
-  useEffect(() => () => fillJob.current?.abort(), []);
+  const familyJob = useRef<AbortController | null>(null);
+  // the rows the AI wrote in this form and the learner has not changed since (told apart by the row itself: a row
+  // changed in the form, or added by 加到卡片, is another one): filling again replaces them, and leaves the others alone
+  const aiWrote = useRef(new Set<UserExample>());
+  const aiWroteSenses = useRef(new Set<OwnSense>());
+  useEffect(
+    () => () => {
+      fillJob.current?.abort();
+      familyJob.current?.abort();
+    },
+    [],
+  );
+  // the French word the form is about now: an AI reply is for the word it was asked for, and only that one
+  const wNow = useRef(w);
+  wNow.current = w;
+  const wordOf = () => (props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : wNow.current).trim();
+  // another French word typed in (or picked): what the AI is still writing for the word before is not wanted, and the
+  // buttons are free at once for the new word
+  const wordKey = props.mode === "atlas" ? "" : w.trim();
+  const seenWordKey = useRef(wordKey);
+  useEffect(() => {
+    if (seenWordKey.current === wordKey) return;
+    seenWordKey.current = wordKey;
+    if (fillJob.current) {
+      fillJob.current.abort();
+      fillJob.current = null;
+      setFilling(false);
+    }
+    if (familyJob.current) {
+      familyJob.current.abort();
+      familyJob.current = null;
+      setFamilyBusy(false);
+    }
+  }, [wordKey]);
   const aiFill = async (all = false) => {
-    const word = (props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w).trim();
+    const word = wordOf();
     if (!word) return toast("先填法语", "warn");
+    fillJob.current?.abort();
     const job = new AbortController();
     fillJob.current = job;
+    // the reply is dropped once the form is about another word (or the fill was stopped)
+    const stale = () => job.signal.aborted || fillJob.current !== job || wordOf() !== word;
     setFilling(true);
     try {
       // the meaning typed by the learner is kept as the first one; one the AI wrote before is written anew
       const given = filled || zhNow.current.includes("□") ? "" : zhNow.current.trim();
       const f = await fillCard({ word, ...(given ? { given } : {}) }, job.signal);
-      if (job.signal.aborted) return;
+      if (stale()) return;
       if (!f.valid) return toast(`AI 没有把「${word}」认作要学的法语词，请自己填写`, "warn");
       const [first, ...rest] = f.senses;
       const curZh = zhNow.current;
@@ -316,7 +390,7 @@ export function WordForm(props: Props) {
         setZh(first.zh);
         setPos(POS_CHOICES.some(([k]) => k === first.pos) ? first.pos : "");
       }
-      const keptMore = moreNow.current.filter((x) => x.zh.trim() && (all || !aiWroteSenses.current.has(senseKey(x.zh))));
+      const keptMore = moreNow.current.filter((x) => x.zh.trim() && (all || !aiWroteSenses.current.has(x)));
       const haveMore = new Set(keptMore.map((x) => senseKey(x.zh)));
       const freshMore: OwnSense[] = [];
       for (const s of rest) {
@@ -328,7 +402,7 @@ export function WordForm(props: Props) {
       // the AI's further meanings only fill the rows left: those already in the form are kept, even more than a card
       // holds (refused at saving, never cut here)
       const addedMore = freshMore.slice(0, Math.max(0, MAX_OWN_SENSES - keptMore.length));
-      aiWroteSenses.current = new Set(addedMore.map((x) => senseKey(x.zh)));
+      aiWroteSenses.current = new Set(addedMore);
       const nextMore = [...keptMore, ...addedMore];
       moreNow.current = nextMore;
       setMore(nextMore);
@@ -336,7 +410,7 @@ export function WordForm(props: Props) {
         ipaNow.current = f.ipa;
         setIpa(f.ipa);
       }
-      const kept = exNow.current.filter((x) => x.fr.trim() && (all || !aiWrote.current.has(x.fr.trim())));
+      const kept = exNow.current.filter((x) => x.fr.trim() && (all || !aiWrote.current.has(x)));
       const haveEx = new Set(kept.map((x) => norm(x.fr)));
       const fresh: UserExample[] = [];
       for (const s of f.senses) {
@@ -348,11 +422,10 @@ export function WordForm(props: Props) {
       // the AI's sentences only fill the rows left: those already in the form are kept, even more than a card holds
       // (refused at saving, never cut here)
       const added = fresh.slice(0, Math.max(0, MAX_EXAMPLES - kept.length));
-      aiWrote.current = new Set(added.map((x) => x.fr));
+      aiWrote.current = new Set(added);
       const next = [...kept, ...added];
       const nextEx = next.length ? next : [{ fr: "", zh: "" }];
-      exNow.current = nextEx;
-      setEx(nextEx);
+      changeEx(() => nextEx);
       mergeFamNow(f.fam);
       setAuto(true);
       setFilled(true);
@@ -363,7 +436,7 @@ export function WordForm(props: Props) {
             { word, pos: first.pos, zh: zhNow.current.trim() || first.zh, have: colNow.current.map((c) => c.fr.trim()).filter(Boolean) },
             job.signal,
           );
-          if (job.signal.aborted) return;
+          if (stale()) return;
           // only what the AI adds is fitted in, whole or not at all: what the form has stays as it is (a card fuller
           // than it may be stored keeps every word and is refused at saving, never cut here)
           const nextCol = withNewCollocations(colNow.current, extras.col);
@@ -371,23 +444,29 @@ export function WordForm(props: Props) {
           const nextNote = withNewTips(noteNow.current, extras.tips);
           if (nextNote !== noteNow.current) setNote(nextNote);
         } catch(e) { failures.push(`搭配和注意点：${(e as Error).message}`); }
+        if (stale()) return;
         if (!pictureNow.current && imgModeNow.current === "ai") {
           try {
             if (!ready.image(ai)) throw new Error("请先配置图片接口");
             const blob = await pictureFor(word, zhNow.current.trim() || first.zh, job.signal);
+            if (stale()) return;
             const result = await fileToImage(new File([blob],"ai.png",{type:blob.type}));
-            if (!job.signal.aborted) setImageState(result);
+            if (stale()) return;
+            setImageState(result);
           } catch(e) { failures.push(`图片：${(e as Error).message}`); }
         }
-        if (!job.signal.aborted) toast(failures.length ? `文字已填写；${failures.join("；")}` : "一键补全完成，请核对后保存", failures.length ? "warn" : "ok");
+        if (!stale()) toast(failures.length ? `文字已填写；${failures.join("；")}` : "一键补全完成，请核对后保存", failures.length ? "warn" : "ok");
         return;
       }
       const n = f.senses.length;
       toast(f.fix && f.fix !== word ? `已填写 ${n} 个意思；AI 认为拼写应为「${f.fix}」，请核对` : `已填写 ${n} 个意思，每个意思一条例句；请核对`, "ok");
     } catch (e) {
-      if (!job.signal.aborted) toast((e as Error).message, "warn");
+      if (!stale()) toast((e as Error).message, "warn");
     } finally {
-      if (fillJob.current === job) setFilling(false);
+      if (fillJob.current === job) {
+        fillJob.current = null;
+        setFilling(false);
+      }
     }
   };
   const addGloss = (g: string) => setZh((z) => (z.split("；").includes(g) ? z : z.trim() ? `${z}；${g}` : g));
@@ -439,7 +518,7 @@ export function WordForm(props: Props) {
     if (JSON.stringify(before) === JSON.stringify(now) && JSON.stringify(cardBefore) === JSON.stringify(card)) return;
     const ex = listDelta(before.ex, now.ex, (x) => x.fr);
     if (ex.changed)
-      setEx((cur) => {
+      changeEx((cur) => {
         const next = syncList(cur, ex, (x) => x.fr, (x) => ({ ...x }), (x) => !x.fr.trim() && !x.zh.trim());
         return next === cur ? cur : next.length ? next : [{ fr: "", zh: "" }];
       });
@@ -732,7 +811,7 @@ export function WordForm(props: Props) {
                         className="link"
                         onClick={() => {
                           setHidden(i, true);
-                          setEx((l) => [...l.filter((e) => e.fr.trim() || e.zh.trim()), { fr: x.en, zh: x.zh }]);
+                          changeEx((l) => [...l.filter((e) => e.fr.trim() || e.zh.trim()), { fr: x.en, zh: x.zh }]);
                         }}
                       >
                         改写
@@ -767,7 +846,7 @@ export function WordForm(props: Props) {
         }
         if (!wikiSources.includes(source) && wikiSources.length>=20) {toast("这张卡片的词典来源已达上限", "warn");return false;}
         setZh(main);setPos(mainPos);
-        setMore(nextMore);setEx(nextEx.length?nextEx:[{fr:"",zh:""}]);if(nextFam!==fam) setFam(nextFam);
+        setMore(nextMore);changeEx(()=>nextEx.length?nextEx:[{fr:"",zh:""}]);if(nextFam!==fam) setFam(nextFam);
         setWikiSources(current=>[...new Set([...current,source])]);
         toast("已追加到表单，请核对并保存卡片", "ok");return true;
       }}/>
@@ -775,7 +854,7 @@ export function WordForm(props: Props) {
       <MoreSenses list={more} onChange={setMore} atlasMode={props.mode === "atlas"} />
       <div className="wf-field">
         <span>{props.mode === "atlas" ? "我的例句（排在词库例句前面，填空题会先用它；点上面的「改写」会把原句放到这里）" : "例句（可不填；没有例句就不出例句填空和听写）"}</span>
-        <Examples list={ex} onChange={setEx} word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w} meaning={[zh || (props.mode === "atlas" ? props.original.zh : ""), ...more.map((x) => x.zh)].filter(Boolean).join("；")} />
+        <Examples list={ex} onChange={changeEx} word={props.mode === "atlas" ? atlas.byId.get(props.id)?.word ?? "" : w} meaning={[zh || (props.mode === "atlas" ? props.original.zh : ""), ...more.map((x) => x.zh)].filter(Boolean).join("；")} />
       </div>
       <div className="wf-field">
         <span>同族词（法语＋中文释义，可修改或删除）</span>
@@ -790,10 +869,15 @@ export function WordForm(props: Props) {
         {fam.length < 12 && <button type="button" className="link" onClick={()=>setFam([...fam,"｜"])}><Plus size={14}/>添加同族词</button>}
         <small className="muted">旧卡片优先从词库补上中文；词库没有的可点 AI 补充。AI 内容请核对。</small>
         {ready.text(ai) && <button type="button" className="btn btn-ghost btn-sm" disabled={familyBusy || filling} onClick={async()=>{
-          const word=props.mode==="atlas" ? atlas.byId.get(props.id)?.word ?? "" : w;
-          if(!word.trim()) return toast("先填写法语单词", "warn");
+          const word=wordOf();
+          if(!word) return toast("先填写法语单词", "warn");
+          familyJob.current?.abort();
+          const job = new AbortController();
+          familyJob.current = job;
+          // the family is for the word it was asked for: dropped once the form is about another word
+          const stale = () => job.signal.aborted || familyJob.current !== job || wordOf() !== word;
           setFamilyBusy(true);
-          try { const added = await suggestFamily(word); mergeFamNow(added); } catch(e) { toast((e as Error).message,"warn"); } finally {setFamilyBusy(false);}
+          try { const added = await suggestFamily(word, job.signal); if (!stale()) mergeFamNow(added); } catch(e) { if (!stale()) toast((e as Error).message,"warn"); } finally { if (familyJob.current === job) { familyJob.current = null; setFamilyBusy(false); } }
         }}>{familyBusy ? "正在整理词族…" : "AI 补充词族"}</button>}
       </div>
       {(syn.length > 0 || ant.length > 0) && (
