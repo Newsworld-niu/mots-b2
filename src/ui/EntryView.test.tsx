@@ -1773,6 +1773,80 @@ for (const choice of ["自己上传", "不要图片", "去掉 then 自动配图"
   });
 }
 
+for (const start of ["a picture in AI 生成, 去掉图片", "no picture in 自己上传, then AI 生成"] as const) {
+  test(`一键 AI 补全 started with ${start} while the collocations are written: no picture is asked for, none is put in or saved`, async () => {
+    const ai = heldAi();
+    const textFetch = globalThis.fetch;
+    const cfg = getAiConfig();
+    setAiConfig({ ...cfg, keys: { ...cfg.keys, openai: "test-placeholder" } });
+    let pictureCalls = 0;
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (!String(input).includes("/images/generations")) return textFetch(input, init);
+      pictureCalls++;
+      return new Response(JSON.stringify({ data: [{ b64_json: "QUk=" }] }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }) as typeof fetch;
+    const g = globalThis as unknown as Record<string, unknown>;
+    const realBitmap = g.createImageBitmap;
+    g.createImageBitmap = async (f: File) => ({ width: 10, height: 10, close() {}, name: f.name });
+    const canvasProto = Object.getPrototypeOf(document.createElement("canvas")) as Record<string, unknown>;
+    const realGetContext = canvasProto.getContext;
+    const realToDataURL = canvasProto.toDataURL;
+    canvasProto.getContext = function (this: { drawn?: string }) {
+      return { fillStyle: "", fillRect() {}, drawImage: (b: { name: string }) => (this.drawn = b.name) };
+    };
+    canvasProto.toDataURL = function (this: { drawn?: string }) {
+      return `data:image/jpeg;base64,${(this.drawn ?? "").replace(/[^A-Za-z0-9]/g, "")}`;
+    };
+    const shown = () => document.querySelector<HTMLImageElement>(".word-form .wf-picture img")?.getAttribute("src") ?? null;
+    try {
+      const id = await ownWordForm({ w: "site", pos: "n.m.", zh: "网站" });
+      if (start === "a picture in AI 生成, 去掉图片") {
+        // the card has a picture of its own (saved), and AI 生成 is chosen when the fill starts
+        fireEvent.click(screen.getByRole("radio", { name: /自己上传/ }));
+        fireEvent.change(document.querySelector<HTMLInputElement>('.word-form input[type="file"]')!, { target: { files: [new File(["x"], "mine.png", { type: "image/png" })] } });
+        await waitFor(() => assert.equal(shown(), "data:image/jpeg;base64,minepng"));
+        fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+        await waitFor(() => assert.equal(getImage(id), "data:image/jpeg;base64,minepng"));
+        fireEvent.click(screen.getByRole("radio", { name: /AI 生成/ }));
+        await frame();
+        assert.equal(shown(), "data:image/jpeg;base64,minepng", "the picture stays in AI 生成");
+      } else {
+        fireEvent.click(screen.getByRole("radio", { name: /自己上传/ }));
+        await frame();
+        assert.equal(shown(), null);
+      }
+      fireEvent.click(screen.getByRole("button", { name: "一键 AI 补全" }));
+      (await ai.next("fill")).answer({ fam: [], valid: true, fix: "", ipa: "sit", senses: [{ pos: "n.m.", zh: "网站", example: "", exampleZh: "" }] });
+      const extras = await ai.next("extras");
+
+      // while the collocations are written, the picture side changes
+      if (start === "a picture in AI 生成, 去掉图片") fireEvent.click(screen.getByRole("button", { name: "去掉图片" }));
+      else fireEvent.click(screen.getByRole("radio", { name: /AI 生成/ }));
+      await frame();
+      assert.equal(shown(), null);
+
+      extras.answer({ col: [], tips: [] });
+      await waitFor(() => assert.ok(toasts().some((t) => /一键补全完成|文字已填写/.test(t)), JSON.stringify(toasts())));
+      await frame();
+      await frame();
+      assert.equal(pictureCalls, 0, "no picture is asked of the image model");
+      assert.equal(shown(), null, "no picture is put in the form");
+      assert.ok(!toasts().some((t) => /图片：/.test(t)), "no picture error");
+
+      fireEvent.click(screen.getByRole("button", { name: "保存" }));
+      await frame();
+      await frame();
+      assert.equal(getImage(id), undefined, "the card is saved without a picture");
+      assert.equal(pictureCalls, 0);
+    } finally {
+      g.createImageBitmap = realBitmap;
+      canvasProto.getContext = realGetContext;
+      canvasProto.toDataURL = realToDataURL;
+      resetImagesForTest();
+    }
+  });
+}
+
 test("一键 AI 补全 in AI 生成, nothing chosen meanwhile: the AI picture is put in and saved", async () => {
   const ai = heldAi();
   const textFetch = globalThis.fetch;

@@ -396,6 +396,11 @@ export function WordForm(props: Props) {
     fillJob.current = job;
     // the reply is dropped once the form is about another word (or the fill was stopped)
     const stale = () => job.signal.aborted || fillJob.current !== job || wordOf() !== word;
+    // the picture is asked for only if, when the fill was started, AI 生成 was chosen and the card had none, and
+    // nothing about the picture changed since (one taken off or chosen, or the mode switched, while the text is written)
+    const picVer = imageVer.current;
+    const picAtStart = all && imgModeNow.current === "ai" && !pictureNow.current;
+    const picWanted = () => picAtStart && !stale() && imgModeNow.current === "ai" && !pictureNow.current && imageVer.current === picVer;
     setFilling(true);
     try {
       // the meaning typed by the learner is kept as the first one; one the AI wrote before is written anew
@@ -467,10 +472,8 @@ export function WordForm(props: Props) {
           if (nextNote !== noteNow.current) setNote(nextNote);
         } catch(e) { failures.push(`搭配和注意点：${(e as Error).message}`); }
         if (stale()) return;
-        if (!pictureNow.current && imgModeNow.current === "ai") {
+        if (picWanted()) {
           // the picture is still wanted: AI 生成 is still chosen and no picture was chosen (or taken off) meanwhile
-          const picVer = imageVer.current;
-          const picWanted = () => !stale() && imgModeNow.current === "ai" && !pictureNow.current && imageVer.current === picVer;
           try {
             if (!ready.image(ai)) throw new Error("请先配置图片接口");
             const blob = await pictureFor(word, zhNow.current.trim() || first.zh, job.signal);
