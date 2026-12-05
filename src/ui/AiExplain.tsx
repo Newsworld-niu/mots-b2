@@ -99,8 +99,8 @@ export function inSight(el: HTMLElement): boolean {
   return bottom > top && r.bottom > top && r.top < bottom;
 }
 
-/** An item as removeFromCard names it (meanings by their Chinese, examples by their French). */
-const rmOf = (item: CardItem) => ({ sense: item.sense?.zh, ex: item.ex?.fr, col: item.col, tip: item.tip, syn: item.syn, ant: item.ant, fam: item.fam });
+/** An item as removeFromCard names it (meanings by their part of speech and Chinese, examples by their French). */
+const rmOf = (item: CardItem) => ({ sense: item.sense, ex: item.ex?.fr, col: item.col, tip: item.tip, syn: item.syn, ant: item.ant, fam: item.fam });
 
 /** A titled part of the explanation, with how many items it holds. */
 function Section({ title, count, className = "", children }: { title: string; count: number; className?: string; children: ReactNode }) {

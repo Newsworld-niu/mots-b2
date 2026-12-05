@@ -325,6 +325,39 @@ const cleanExamples = (ex: UserExample[] | undefined) => {
   return out.length ? out.slice(0, MAX_EXAMPLES) : undefined;
 };
 
+/** The longest related word kept on a card (French and its hint together). */
+const MAX_RELATED_LEN = 120;
+
+/**
+ * A related word as stored: "fr｜中文", "fr (中文)" or plain "fr", at most 120 characters in all. Too long, the hint is
+ * cut, never the brackets around it or the French before it, so the French head (headOf) is the same before and after:
+ * when not even one character of hint fits, the French alone is kept (no lone "｜", no unclosed bracket). Cleaning a
+ * cleaned value changes nothing. Null when nothing is left.
+ */
+export function cleanRelated(raw: string): string | null {
+  const t = raw.trim();
+  if (!t) return null;
+  const bar = t.indexOf("｜");
+  if (bar > 0) {
+    const fr = t.slice(0, bar).trim().slice(0, MAX_RELATED_LEN).trim();
+    const zh = t.slice(bar + 1).trim();
+    const room = MAX_RELATED_LEN - fr.length - 1;
+    const hint = room > 0 ? zh.slice(0, room).trim() : "";
+    if (fr) return hint ? `${fr}｜${hint}` : fr;
+  }
+  // the hint is in brackets from the first opening one to the end, as headOf reads it
+  const m = bar < 0 ? t.match(/^(.*?)(\s*)([（(])(.*)([)）])$/s) : null;
+  if (m && m[1].trim()) {
+    const fr = m[1].trim().slice(0, MAX_RELATED_LEN).trim();
+    const [, , sep, open, note, close] = m;
+    if (fr.length + sep.length + open.length + note.length + close.length <= MAX_RELATED_LEN) return t;
+    const room = MAX_RELATED_LEN - fr.length - sep.length - open.length - close.length;
+    const hint = room > 0 ? note.slice(0, room).trimEnd() : "";
+    return hint.trim() ? `${fr}${sep}${open}${hint}${close}` : fr;
+  }
+  return t.slice(0, MAX_RELATED_LEN).trim() || null;
+}
+
 /** Further meanings and related words as stored: trimmed, repeats dropped, nothing kept when empty. */
 function cleanExtras(x: CardExtras): CardExtras {
   const out: CardExtras = {};
@@ -336,7 +369,7 @@ function cleanExtras(x: CardExtras): CardExtras {
     .slice(0, MAX_OWN_SENSES);
   if (senses.length) out.senses = senses;
   for (const k of ["syn", "ant", "fam"] as const) {
-    const list = [...new Set((x[k] ?? []).map((v) => v.trim().slice(0, 120)).filter(Boolean))].slice(0, MAX_RELATED);
+    const list = [...new Set((x[k] ?? []).map(cleanRelated).filter((v): v is string => v !== null))].slice(0, MAX_RELATED);
     if (list.length) out[k] = list;
     else if (k === "fam" && x.fam !== undefined) out.fam = [];
   }
@@ -546,10 +579,8 @@ function cleanItem(kind: CardKind, v: CardItem[CardKind]): CardItem[CardKind] | 
       const t = oneLine(v as string);
       return t || null;
     }
-    default: {
-      const t = (v as string).trim().slice(0, 120);
-      return t || null;
-    }
+    default:
+      return cleanRelated(v as string);
   }
 }
 
@@ -733,8 +764,11 @@ export function addToCard(id: string, add: CardItem, shown?: Entry): boolean {
   return addManyToCard(id, [add], shown).added > 0;
 }
 
-/** Remove content from any card; bundled suggestions use a persisted replacement. */
-export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?: string; sense?: string; syn?: string; ant?: string; fam?: string }, shown?: Entry) {
+/**
+ * Remove content from any card; bundled suggestions use a persisted replacement. What the learner added goes one item
+ * at a time: a meaning is named by its Chinese, or by its part of speech and Chinese to tell two apart.
+ */
+export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?: string; sense?: string | OwnSense; syn?: string; ant?: string; fam?: string }, shown?: Entry) {
   if (shown && !isCustomId(id) && (rm.col || rm.tip || rm.syn || rm.ant || rm.fam)) {
     const old = store.get().progress.edits?.[id];
     const next = { ...old, replaceContent: true, col: shown.col, tip: shown.tip, syn: shown.syn, ant: shown.ant, fam: shown.fam };
@@ -745,24 +779,41 @@ export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?
   }
   const o = ownParts(store.get().progress, id);
   const next: OwnParts = { ...o };
-  // matched as planAddItems matches: the value cleaned as it was stored (cut to length, on one line), then its key
-  const keyFor = (kind: CardKind, raw: CardItem[CardKind]) => {
+  let changed = false;
+  /**
+   * Take one item off a list, never more: tried in order, each rule on the text as given and then as cleaned for
+   * storing; else the first that planAddItems calls the same (its key). Two different stored items (other part of
+   * speech, other punctuation) are two items: removing one leaves the other.
+   */
+  type Same<T> = (x: T, v: CardItem[CardKind]) => boolean;
+  const dropOne = <T,>(kind: CardKind, list: T[] | undefined, raw: CardItem[CardKind], ...rules: Same<T>[]): T[] | undefined => {
+    const have = list ?? [];
     const v = cleanItem(kind, raw);
-    return v === null ? null : keyOf(kind, v);
+    const named = v === null ? [raw] : [raw, v];
+    let i = -1;
+    for (const same of rules) for (const n of named) if (i < 0) i = have.findIndex((x) => same(x, n));
+    if (i < 0 && v !== null) i = have.findIndex((x) => keyOf(kind, x as CardItem[CardKind]) === keyOf(kind, v));
+    if (i < 0) return list;
+    changed = true;
+    return [...have.slice(0, i), ...have.slice(i + 1)];
   };
-  const drop = <T,>(kind: CardKind, list: T[] | undefined, raw: CardItem[CardKind]) => {
-    const k = keyFor(kind, raw);
-    return k === null ? list ?? [] : (list ?? []).filter((x) => keyOf(kind, x as CardItem[CardKind]) !== k);
-  };
-  if (rm.col) next.col = drop("col", o.col, rm.col);
+  const sameText: Same<string> = (x, v) => x === v;
+  if (rm.col) next.col = dropOne("col", o.col, rm.col, sameText);
   if (rm.tip) {
-    const k = keyFor("tip", rm.tip);
-    next.tip = tipLines(o.tip).filter((t) => t !== k).join("\n");
+    const lines = tipLines(o.tip);
+    const left = dropOne("tip", lines, rm.tip, (x, v) => x === (v as string).trim());
+    if (left !== lines) next.tip = (left ?? []).join("\n");
   }
-  if (rm.ex) next.ex = drop("ex", o.ex, { fr: rm.ex, zh: "" });
-  if (rm.sense) next.senses = drop("sense", o.senses, { pos: "", zh: rm.sense });
-  for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = drop(k, o[k], rm[k]);
-  saveOwn(id, next);
+  if (rm.ex) next.ex = dropOne("ex", o.ex, { fr: rm.ex, zh: "" }, (x, v) => x.fr === (v as UserExample).fr);
+  if (rm.sense) {
+    const sameZh: Same<OwnSense> = (x, v) => x.zh === (v as OwnSense).zh;
+    // named with its part of speech: that one first (n.「工作」 and v.「工作」 are two meanings), then by the Chinese
+    if (typeof rm.sense === "string") next.senses = dropOne("sense", o.senses, { pos: "", zh: rm.sense }, sameZh);
+    else next.senses = dropOne("sense", o.senses, rm.sense, (x, v) => sameZh(x, v) && x.pos === (v as OwnSense).pos, sameZh);
+  }
+  for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = dropOne(k, o[k], rm[k], sameText);
+  // nothing named is on the card: nothing stored, nothing told
+  if (changed) saveOwn(id, next);
 }
 
 /** Take one of the atlas's own senses off a word's card (a better one was added); 恢复 brings them back. */

@@ -199,7 +199,8 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const senseRm = (s: Entry["senses"][number], i: number) => {
     if (!canRemove || entry.senses.length < 2) return null;
     const added = own.senses?.some((o) => o.zh === s.zh) && (isCustomId(entry.id) ? i > 0 : s.n === undefined);
-    if (added) return rm({ sense: s.zh });
+    // named by its part of speech too: another meaning the learner added with the same Chinese stays
+    if (added) return rm({ sense: { pos: s.pos, zh: s.zh } });
     if (isCustomId(entry.id)) return x(() => dropMainSense(entry.id), "去掉这个意思，下一个意思排到第一");
     return x(() => hideSense(entry.id, s.n ?? i), "词库原有的意思：从卡片上去掉（可以恢复）");
   };

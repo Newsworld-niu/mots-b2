@@ -347,3 +347,112 @@ test("one matching rule for a single item, the batch and removal: loose meanings
   assert.deepEqual(cardItemPresence({}, shown, { ex: { fr: " c'est PLEIN. ", zh: "" } }), { mine: false, card: true });
   resetProgress();
 });
+
+test("× takes one item off, never two: meanings told apart by part of speech and punctuation, the rest by their exact text first", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { ownParts, removeFromCard, setWordEdit, createCustomWord, updateCustomWord } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const edit = () => store.get().progress.edits?.["travail"];
+
+  // two meanings the edit form keeps apart (other part of speech, half- vs full-width semicolon): × on one leaves the other
+  setWordEdit("travail", { senses: [{ pos: "n.", zh: "甲;乙" }, { pos: "v.", zh: "甲；乙" }] });
+  removeFromCard("travail", { sense: "甲;乙" });
+  assert.deepEqual(edit()?.senses, [{ pos: "v.", zh: "甲；乙" }]);
+  removeFromCard("travail", { sense: "甲；乙" });
+  assert.deepEqual(edit()?.senses ?? [], []);
+
+  // the same Chinese under two parts of speech: named with its part of speech, that one goes
+  setWordEdit("travail", { senses: [{ pos: "n.", zh: "工作" }, { pos: "v.", zh: "工作" }] });
+  removeFromCard("travail", { sense: { pos: "v.", zh: "工作" } });
+  assert.deepEqual(edit()?.senses, [{ pos: "n.", zh: "工作" }]);
+  // named only by the Chinese: one of them, not both
+  setWordEdit("travail", { senses: [{ pos: "n.", zh: "工作" }, { pos: "v.", zh: "工作" }] });
+  removeFromCard("travail", { sense: "工作" });
+  assert.equal(edit()?.senses?.length, 1);
+
+  // the AI panel's loose match still works when only that one meaning is there
+  setWordEdit("travail", { senses: [{ pos: "adj.", zh: "满的；充满的" }] });
+  removeFromCard("travail", { sense: "满的;充满的" });
+  assert.deepEqual(edit()?.senses ?? [], []);
+  setWordEdit("travail", { senses: [{ pos: "adj.", zh: "满的；充满的" }] });
+  removeFromCard("travail", { sense: { pos: "", zh: "满的; 充满的" } });
+  assert.deepEqual(edit()?.senses ?? [], []);
+
+  // related words and collocations: the exact one first, then the first with that French
+  setWordEdit("travail", { syn: ["boulot (活儿)", "Boulot"], col: ["au travail｜在工作", "au travail"], tip: "甲\n乙", ex: [{ fr: "Au travail !", zh: "" }, { fr: "au travail !", zh: "" }] });
+  removeFromCard("travail", { syn: "Boulot", col: "au travail", ex: "au travail !", tip: "乙" });
+  assert.deepEqual([edit()?.syn, edit()?.col, edit()?.ex?.map((x) => x.fr), edit()?.tip], [["boulot (活儿)"], ["au travail｜在工作"], ["Au travail !"], "甲"]);
+  removeFromCard("travail", { syn: "boulot" });
+  assert.deepEqual(edit()?.syn ?? [], []);
+
+  // nothing named is there: nothing stored at all
+  const before = store.get().progress;
+  removeFromCard("travail", { sense: "没有这个", syn: "rien" });
+  assert.equal(store.get().progress, before);
+
+  // an own word: the same, one meaning at a time
+  const id = createCustomWord({ w: "boulot", pos: "n.m.", zh: "活儿" });
+  updateCustomWord(id, { ...store.get().progress.custom![id], senses: [{ pos: "n.", zh: "工作" }, { pos: "v.", zh: "工作" }] });
+  removeFromCard(id, { sense: { pos: "n.", zh: "工作" } });
+  assert.deepEqual(ownParts(store.get().progress, id).senses, [{ pos: "v.", zh: "工作" }]);
+  resetProgress();
+});
+
+test("a related word too long is cut in its hint, never in its brackets: one French head when shown, added, matched and removed", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addManyToCard, cardItemPresence, cleanRelated, headOf, ownParts, planAddItems, removeFromCard, setWordEdit } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const own = () => ownParts(store.get().progress, "lieu");
+  const long = `lieu (${"译".repeat(120)})`;
+
+  // cleaning: at most 120, brackets closed, the French head unchanged, cleaning twice changes nothing
+  const c = cleanRelated(long)!;
+  assert.ok(c.length <= 120);
+  assert.ok(c.endsWith(")") && c.startsWith("lieu ("));
+  assert.equal(headOf(c), "lieu");
+  assert.equal(cleanRelated(c), c);
+  assert.equal(cleanRelated("  lieu (地方) "), "lieu (地方)", "short ones as they are");
+  assert.equal(cleanRelated(`lieu（${"译".repeat(200)}）`)?.endsWith("）"), true, "full-width brackets too");
+  // a French head too long for even one character of hint: the French alone, no unclosed bracket
+  const longHead = `${"m".repeat(118)} (地方)`;
+  assert.equal(cleanRelated(longHead), "m".repeat(118));
+  assert.equal(cleanRelated(`${"m".repeat(130)} (地方)`), "m".repeat(120));
+  assert.equal(headOf(cleanRelated(longHead)!), headOf(longHead));
+  // « fr｜中文 »: the hint cut, no lone « ｜ »
+  const bar = cleanRelated(`lieu｜${"译".repeat(200)}`)!;
+  assert.ok(bar.length <= 120 && bar.startsWith("lieu｜") && headOf(bar) === "lieu");
+  assert.equal(cleanRelated(`${"m".repeat(119)}｜地方`), "m".repeat(119));
+  assert.equal(cleanRelated(`${"m".repeat(125)}｜地方`), "m".repeat(120));
+  assert.equal(cleanRelated(bar), bar);
+  assert.equal(cleanRelated("lieu｜"), "lieu");
+  assert.equal(cleanRelated("   "), null);
+
+  // already on the card as « lieu (地方) »: the long one is the same word, for the plan, the button and the batch
+  setWordEdit("lieu", { syn: ["lieu (地方)"] });
+  const plan = planAddItems(own(), undefined, [{ syn: long }], true);
+  assert.deepEqual([plan.added, plan.alreadyPresent], [0, 1]);
+  assert.deepEqual(cardItemPresence(own(), undefined, { syn: long }), { mine: true, card: false });
+  assert.equal(addManyToCard("lieu", [{ syn: long }]).added, 0);
+  assert.deepEqual(own().syn, ["lieu (地方)"]);
+
+  // on an empty card: stored cut and closed, then « lieu (地方) » is not added twice, and either name takes it off
+  for (const name of ["lieu", "lieu (地方)"]) {
+    resetProgress();
+    assert.equal(addManyToCard("lieu", [{ syn: long }]).added, 1);
+    const kept = own().syn![0];
+    assert.ok(kept.length <= 120 && kept.endsWith(")") && headOf(kept) === "lieu");
+    assert.equal(addManyToCard("lieu", [{ syn: "lieu (地方)" }]).added, 0);
+    removeFromCard("lieu", { syn: name });
+    assert.deepEqual(own().syn ?? [], [], name);
+  }
+
+  // the edit form's save cleans the same way (a long one typed or kept from before)
+  resetProgress();
+  setWordEdit("lieu", { fam: [long, `lieu｜${"译".repeat(200)}`] });
+  const fam = store.get().progress.edits?.["lieu"]?.fam ?? [];
+  assert.ok(fam.every((x) => x.length <= 120 && headOf(x) === "lieu"));
+  assert.ok(fam[0].endsWith(")"));
+  resetProgress();
+});
