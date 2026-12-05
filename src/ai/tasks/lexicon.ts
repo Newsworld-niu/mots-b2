@@ -618,17 +618,50 @@ export async function explainWord(input: { word: string; pos: string; zh: string
     signal,
     maxTokens: 6000,
   });
-  const list = <T,>(x: unknown, ok: (v: T) => boolean, n: number): T[] => (Array.isArray(x) ? (x as T[]).filter((v) => v && ok(v)).slice(0, n) : []);
-  const fr = <T extends { fr: string }>(v: T) => typeof v.fr === "string" && !!v.fr.trim();
-  return {
-    summary: typeof r?.summary === "string" ? r.summary : "",
-    senses: list(r?.senses, (v: WordExplanation["senses"][number]) => typeof v.zh === "string" && !!v.zh.trim(), 5),
-    synonyms: list(r?.synonyms, fr<WordExplanation["synonyms"][number]>, 5),
-    antonyms: list(r?.antonyms, fr<WordExplanation["antonyms"][number]>, 4),
-    collocations: list(r?.collocations, fr<Collocation>, 8),
-    tips: list(r?.tips, (t: string) => typeof t === "string" && !!t.trim(), 5),
-    family: list(r?.family, fr<WordExplanation["family"][number]>, 6),
+  const data = normalizeExplanation(r);
+  if (!data) throw new Error("AI 返回的讲解内容为空或格式异常，请重试");
+  return data;
+}
+
+/**
+ * An explanation as the app uses it, from an AI answer or one kept on this device (possibly from an older version
+ * or damaged): every field a trimmed string, bad lines dropped, lists cut to their length. Null when nothing is left.
+ */
+export function normalizeExplanation(raw: unknown): WordExplanation | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const rows = <T,>(x: unknown, map: (v: Record<string, unknown>) => T | null, n: number): T[] =>
+    (Array.isArray(x) ? x : [])
+      .map((v) => (v && typeof v === "object" ? map(v as Record<string, unknown>) : null))
+      .filter((v): v is T => v !== null)
+      .slice(0, n);
+  const pair = (v: Record<string, unknown>) => {
+    const fr = text(v.fr);
+    return fr ? { fr, zh: text(v.zh) } : null;
   };
+  const out: WordExplanation = {
+    summary: text(r.summary),
+    senses: rows(
+      r.senses,
+      (v) => {
+        const zh = text(v.zh);
+        return zh ? { pos: text(v.pos), zh, explain: text(v.explain), example: text(v.example), exampleZh: text(v.exampleZh) } : null;
+      },
+      5,
+    ),
+    synonyms: rows(r.synonyms, (v) => {
+      const p = pair(v);
+      return p ? { ...p, diff: text(v.diff) } : null;
+    }, 5),
+    antonyms: rows(r.antonyms, pair, 4),
+    collocations: rows(r.collocations, pair, 8),
+    // a point is one line on the card (a 注意点 is one point per line): one written over several lines is joined
+    tips: (Array.isArray(r.tips) ? r.tips : []).map((t) => text(t).replace(/\s*\n+\s*/g, " ")).filter(Boolean).slice(0, 5),
+    family: rows(r.family, pair, 6),
+  };
+  const empty = !out.summary && [out.senses, out.synonyms, out.antonyms, out.collocations, out.tips, out.family].every((l) => !l.length);
+  return empty ? null : out;
 }
 
 /* ---------- AI 配图 ---------- */

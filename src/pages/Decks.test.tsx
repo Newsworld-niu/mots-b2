@@ -272,7 +272,7 @@ test("a deck of more than 80 words: below 1200px every row is drawn (rows of two
   act(() => testWindow.happyDOM.setViewport({ width: 1280, height: 800 }));
   assert.ok(rows().length < 120, `windowed from 1200px (${rows().length} rows)`);
   assert.equal(list().style.paddingTop, "0px");
-  assert.equal(list().style.paddingBottom, `${(120 - rows().length) * 60}px`);
+  assert.equal(list().style.paddingBottom, `${(120 - rows().length) * 68}px`);
 });
 
 test("a deck of more than 80 words from 1200px: an open note editor draws the whole list until it closes", () => {
@@ -345,4 +345,27 @@ test("the picker never scrolls the page to show a sense (a page scroll would clo
     if (real) proto.scrollIntoView = real;
     else delete proto.scrollIntoView;
   }
+});
+
+test("a deck note: its lead in bold, its French, suffix and pronunciation set apart, the text itself unchanged", () => {
+  const note = "常见搭配：l’afflux de vacanciers（度假人群涌入），由vacance加后缀-ier构成，读音/vakɑ̃sje/。";
+  act(() => setDeckNote(deckId, "lieu", note));
+  mount();
+  const btn = rowOf("lieu").querySelector<HTMLElement>(".deck-note")!;
+  assert.ok(btn.closest(".deck-word-lex"), "a lexicon deck row (the styles are scoped to it)");
+  assert.equal(btn.querySelector(".mx-lead")?.textContent, "常见搭配：");
+  assert.deepEqual([...btn.querySelectorAll('.mx-fr[lang="fr"]')].map((e) => e.textContent), ["l’afflux de vacanciers", "vacance", "-ier"]);
+  assert.equal(btn.querySelector(".mx-ipa")?.textContent, "/vakɑ̃sje/");
+  assert.equal(btn.textContent, note);
+  assert.equal(btn.getAttribute("title"), note, "the whole note in the title");
+});
+
+test("the sense picker's menu shows French inside a sense as French (the menu is in the body, out of the row)", () => {
+  mount();
+  fireEvent.click(rowOf("site").querySelector<HTMLButtonElement>(".deck-sense-btn")!);
+  const m = menu()!;
+  assert.equal(m.parentElement, document.body);
+  const third = m.querySelectorAll('[role="option"]')[2];
+  assert.ok(third.classList.contains("deck-sense-opt"));
+  assert.equal(third.querySelector('.mx-fr[lang="fr"]')?.textContent, "le site");
 });

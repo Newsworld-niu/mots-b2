@@ -7,6 +7,8 @@ import { cleanWikiSources } from "../lib/wiktionary";
  *  - studying some decks only draws new words and reviews from those decks.
  */
 import type { Atlas, Entry, WordRef } from "../atlas/types";
+import { editedEntry } from "../atlas/merge";
+import type { WordExplanation } from "../ai/tasks/lexicon";
 import { foldAccents } from "../lib/accent";
 import { cleanupCommOrphans, dropWordsFromSession } from "./custom-merge";
 import { setImage } from "./images";
@@ -324,6 +326,39 @@ const cleanExamples = (ex: UserExample[] | undefined) => {
   return out.length ? out.slice(0, MAX_EXAMPLES) : undefined;
 };
 
+/** The longest related word kept on a card (French and its hint together). */
+const MAX_RELATED_LEN = 120;
+
+/**
+ * A related word as stored: "fr｜中文", "fr (中文)" or plain "fr", at most 120 characters in all. Too long, the hint is
+ * cut, never the brackets around it or the French before it, so the French head (headOf) is the same before and after:
+ * when not even one character of hint fits, the French alone is kept (no lone "｜", no unclosed bracket). Cleaning a
+ * cleaned value changes nothing. Null when nothing is left.
+ */
+export function cleanRelated(raw: string): string | null {
+  const t = raw.trim();
+  if (!t) return null;
+  const bar = t.indexOf("｜");
+  if (bar > 0) {
+    const fr = t.slice(0, bar).trim().slice(0, MAX_RELATED_LEN).trim();
+    const zh = t.slice(bar + 1).trim();
+    const room = MAX_RELATED_LEN - fr.length - 1;
+    const hint = room > 0 ? zh.slice(0, room).trim() : "";
+    if (fr) return hint ? `${fr}｜${hint}` : fr;
+  }
+  // the hint is in brackets from the first opening one to the end, as headOf reads it
+  const m = bar < 0 ? t.match(/^(.*?)(\s*)([（(])(.*)([)）])$/s) : null;
+  if (m && m[1].trim()) {
+    const fr = m[1].trim().slice(0, MAX_RELATED_LEN).trim();
+    const [, , sep, open, note, close] = m;
+    if (fr.length + sep.length + open.length + note.length + close.length <= MAX_RELATED_LEN) return t;
+    const room = MAX_RELATED_LEN - fr.length - sep.length - open.length - close.length;
+    const hint = room > 0 ? note.slice(0, room).trimEnd() : "";
+    return hint.trim() ? `${fr}${sep}${open}${hint}${close}` : fr;
+  }
+  return t.slice(0, MAX_RELATED_LEN).trim() || null;
+}
+
 /** Further meanings and related words as stored: trimmed, repeats dropped, nothing kept when empty. */
 function cleanExtras(x: CardExtras): CardExtras {
   const out: CardExtras = {};
@@ -335,7 +370,7 @@ function cleanExtras(x: CardExtras): CardExtras {
     .slice(0, MAX_OWN_SENSES);
   if (senses.length) out.senses = senses;
   for (const k of ["syn", "ant", "fam"] as const) {
-    const list = [...new Set((x[k] ?? []).map((v) => v.trim().slice(0, 120)).filter(Boolean))].slice(0, MAX_RELATED);
+    const list = [...new Set((x[k] ?? []).map(cleanRelated).filter((v): v is string => v !== null))].slice(0, MAX_RELATED);
     if (list.length) out[k] = list;
     else if (k === "fam" && x.fam !== undefined) out.fam = [];
   }
@@ -466,21 +501,28 @@ export function ownParts(p: Pick<Progress, "custom" | "edits">, id: string): Own
   return e ? { col: e.col, tip: e.tip, ex: e.ex, senses: e.senses, syn: e.syn, ant: e.ant, fam: e.fam } : {};
 }
 
+/**
+ * Store what the learner put on a card. Empty lists (not undefined) so that what was removed is not carried over
+ * from the stored word, except for the family: `fam` undefined means "the atlas's own family" (an empty list would
+ * clear it, a list replaces it), so a family the learner never touched is left out.
+ */
 function saveOwn(id: string, o: OwnParts) {
   const p = store.get().progress;
   if (isCustomId(id)) {
     const c = p.custom?.[id];
-    // empty lists (not undefined) so that what was removed is not carried over from the stored word
-    if (c) updateCustomWord(id, { ...c, col: o.col ?? [], note: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], fam: o.fam ?? [] });
+    if (c) updateCustomWord(id, { ...c, col: o.col ?? [], note: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], ...(o.fam !== undefined ? { fam: o.fam } : {}) });
     return;
   }
-  setWordEdit(id, { ...p.edits?.[id], ...o, col: o.col ?? [], tip: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], fam: o.fam ?? [] });
+  const patch: WordEdit = { ...p.edits?.[id], ...o, col: o.col ?? [], tip: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [] };
+  if (o.fam !== undefined) patch.fam = o.fam;
+  else delete patch.fam;
+  setWordEdit(id, patch);
 }
 
-const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** The French part of a collocation ("French｜中文") or of a related word ("mot (中文)"). */
 export const headOf = (x: string) => x.split("｜")[0].replace(/\s*[（(].*[)）]\s*$/, "").trim();
-const tipLines = (t: string | undefined) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
+/** The lines of a 注意点, each one point. */
+export const tipLines = (t: string | undefined) => (t ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
 
 /** One thing to put on a card, or to take off again. Removal names the item by its French (meanings by the Chinese). */
 export interface CardItem {
@@ -493,60 +535,460 @@ export interface CardItem {
   fam?: string;
 }
 
-/**
- * Put something on a word's card: an atlas word gets it in its edit (shown in every deck), an own word in itself.
- * Returns false when it is already there or that part of the card is full.
- */
-export function addToCard(id: string, add: CardItem): boolean {
-  const o = ownParts(store.get().progress, id);
-  const next: OwnParts = { ...o };
-  if (add.col) {
-    if ((o.col ?? []).some((c) => same(headOf(c), headOf(add.col!))) || (o.col?.length ?? 0) >= MAX_COLLOCATIONS) return false;
-    next.col = [...(o.col ?? []), add.col];
-  }
-  if (add.tip) {
-    const lines = tipLines(o.tip);
-    const tip = [...lines, add.tip.trim()].join("\n");
-    if (lines.includes(add.tip.trim()) || tip.length > MAX_TIP) return false;
-    next.tip = tip;
-  }
-  if (add.ex) {
-    if ((o.ex ?? []).some((x) => same(x.fr, add.ex!.fr)) || (o.ex?.length ?? 0) >= MAX_EXAMPLES) return false;
-    // after the learner's other examples: the first example is the one cloze and dictation use
-    next.ex = [...(o.ex ?? []), add.ex];
-  }
-  if (add.sense) {
-    if ((o.senses ?? []).some((x) => same(x.zh, add.sense!.zh)) || (o.senses?.length ?? 0) >= MAX_OWN_SENSES) return false;
-    next.senses = [...(o.senses ?? []), add.sense];
-  }
-  for (const k of ["syn", "ant", "fam"] as const) {
-    const v = add[k];
-    if (!v) continue;
-    if ((o[k] ?? []).some((x) => same(headOf(x), headOf(v))) || (o[k]?.length ?? 0) >= MAX_RELATED) return false;
-    next[k] = [...(o[k] ?? []), v];
-  }
-  saveOwn(id, next);
-  return true;
+/** The parts of a card something can be added to. */
+export type CardKind = "sense" | "ex" | "col" | "syn" | "ant" | "fam" | "tip";
+
+/** What adding a list of items to a card would do (nothing is stored by the plan itself). */
+export interface AddPlan {
+  /** The learner's parts with the new items in. */
+  nextOwn: OwnParts;
+  added: number;
+  addedByKind: Partial<Record<CardKind, number>>;
+  /** Already on the card (the learner's or the atlas's own). */
+  alreadyPresent: number;
+  /** Left out: that part of the card is full (a 注意点 line that would make it too long). */
+  skippedFull: number;
+  /** Items with something in them, once cleaned as they would be stored. */
+  totalValid: number;
 }
 
-/** Remove content from any card; bundled suggestions use a persisted replacement. */
-export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?: string; sense?: string; syn?: string; ant?: string; fam?: string }, shown?: Entry) {
+/** A meaning compared loosely: case, spaces and half / full-width semicolons do not count. */
+export const senseKey = (zh: string) => zh.trim().toLowerCase().replace(/;/g, "；").replace(/\s+/g, "");
+/** A text on one line: a 注意点 is one point per line, so a point written over several lines is joined back. */
+export const oneLine = (t: string) => t.replace(/\s*\n+\s*/g, " ").trim();
+
+/** One item cleaned as the store keeps it, or null when nothing is left. */
+function cleanItem(kind: CardKind, v: CardItem[CardKind]): CardItem[CardKind] | null {
+  switch (kind) {
+    case "sense": {
+      const s = v as OwnSense;
+      const zh = (s.zh ?? "").trim().slice(0, 300);
+      return zh ? { pos: (s.pos ?? "").trim().slice(0, 16), zh } : null;
+    }
+    case "ex": {
+      const x = v as UserExample;
+      const fr = (x.fr ?? "").trim().slice(0, 400);
+      if (!fr) return null;
+      const out: UserExample = { fr, zh: (x.zh ?? "").trim().slice(0, 400) };
+      if (x.src && fr === x.fr) out.src = x.src;
+      if (x.hl && fr === x.fr && x.hl[1] <= fr.length) out.hl = x.hl;
+      return out;
+    }
+    case "col":
+      return cleanCollocations([v as string])?.[0] ?? null;
+    case "tip": {
+      const t = oneLine(v as string);
+      return t || null;
+    }
+    default:
+      return cleanRelated(v as string);
+  }
+}
+
+const KINDS: CardKind[] = ["sense", "ex", "col", "syn", "ant", "fam", "tip"];
+
+/** What two cleaned items of one kind are the same by: a meaning loosely, an example by its French, a 注意点 by the whole line, the rest by their French head. */
+function keyOf(kind: CardKind, v: CardItem[CardKind]): string {
+  if (kind === "sense") return senseKey((v as OwnSense).zh);
+  if (kind === "ex") return (v as UserExample).fr.trim().toLowerCase();
+  if (kind === "tip") return v as string;
+  return headOf(v as string).toLowerCase();
+}
+
+/** The keys of what the learner put in one part of a card (stored values: already clean). */
+function ownKeys(o: OwnParts, kind: CardKind): string[] {
+  if (kind === "sense") return (o.senses ?? []).map((x) => keyOf(kind, x));
+  if (kind === "ex") return (o.ex ?? []).map((x) => keyOf(kind, x));
+  if (kind === "tip") return tipLines(o.tip);
+  return (o[kind] ?? []).map((x) => keyOf(kind, x));
+}
+
+/** The keys of one part of the card as shown (the atlas's own text with the learner's in it). */
+function shownKeys(e: Entry | undefined, kind: CardKind): string[] {
+  if (!e) return [];
+  if (kind === "sense") return e.senses.map((x) => senseKey(x.zh));
+  if (kind === "ex") return e.ex.map((x) => x.en.trim().toLowerCase());
+  if (kind === "tip") return tipLines(e.tip);
+  return e[kind].map((x) => keyOf(kind, x));
+}
+
+/** The first part an item fills, with its value cleaned as stored, or null when it holds nothing. */
+function firstPart(item: CardItem): { kind: CardKind; value: CardItem[CardKind] } | null {
+  for (const kind of KINDS) {
+    const raw = item[kind];
+    if (raw === undefined || raw === null || raw === "") continue;
+    const value = cleanItem(kind, raw);
+    if (value !== null) return { kind, value };
+  }
+  return null;
+}
+
+/**
+ * Whether one item is on a card: put there by the learner (`mine`, removable) or shown on it anyway (`card`). The
+ * same cleaning and matching as planAddItems and removeFromCard, so a button's state is what adding or removing does.
+ */
+export function cardItemPresence(own: OwnParts, shown: Entry | undefined, item: CardItem): { mine: boolean; card: boolean } {
+  const part = firstPart(item);
+  if (!part) return { mine: false, card: false };
+  const k = keyOf(part.kind, part.value);
+  return { mine: ownKeys(own, part.kind).includes(k), card: shownKeys(shown, part.kind).includes(k) };
+}
+
+/**
+ * Plan putting `items` on a card, in order: each one cleaned as it would be stored, then left out when the card has
+ * it already (what the learner added, or the atlas's own text in `shown`) or that part is full. A 注意点 is compared
+ * line by line, whole lines only; a line that does not fit is skipped and the shorter ones after it still tried.
+ * An atlas word's family starts from the one the card shows (`shown`) when the learner never changed it.
+ * The one rule for a single 加到卡片, 全部加到卡片 and the count shown on that button.
+ */
+export function planAddItems(own: OwnParts, shown: Entry | undefined, items: CardItem[], isAtlas: boolean): AddPlan {
+  const next: OwnParts = { ...own };
+  const plan: AddPlan = { nextOwn: next, added: 0, addedByKind: {}, alreadyPresent: 0, skippedFull: 0, totalValid: 0 };
+  const add = (k: CardKind) => {
+    plan.added++;
+    plan.addedByKind[k] = (plan.addedByKind[k] ?? 0) + 1;
+  };
+  for (const item of items) {
+    for (const kind of KINDS) {
+      const raw = item[kind];
+      if (raw === undefined || raw === null || raw === "") continue;
+      // one item is one value (a 注意点 written over several lines is one point, joined on one line by cleanItem, as
+      // cardItemPresence and removeFromCard read it)
+      {
+        const v = cleanItem(kind, raw);
+        if (v === null) continue;
+        plan.totalValid++;
+        if (kind === "sense") {
+          const s = v as OwnSense;
+          const have = next.senses ?? [];
+          if (ownKeys(next, kind).includes(keyOf(kind, s)) || shownKeys(shown, kind).includes(keyOf(kind, s))) plan.alreadyPresent++;
+          else if (have.length >= MAX_OWN_SENSES) plan.skippedFull++;
+          else {
+            next.senses = [...have, s];
+            add(kind);
+          }
+        } else if (kind === "ex") {
+          const x = v as UserExample;
+          const have = next.ex ?? [];
+          if (ownKeys(next, kind).includes(keyOf(kind, x)) || shownKeys(shown, kind).includes(keyOf(kind, x))) plan.alreadyPresent++;
+          else if (have.length >= MAX_EXAMPLES) plan.skippedFull++;
+          else {
+            // after the learner's other examples: the first example is the one cloze and dictation use
+            next.ex = [...have, x];
+            add(kind);
+          }
+        } else if (kind === "tip") {
+          const line = v as string;
+          const have = tipLines(next.tip);
+          if (have.includes(line) || shownKeys(shown, kind).includes(line)) plan.alreadyPresent++;
+          else {
+            const tip = [...have, line].join("\n");
+            if (tip.length > MAX_TIP) plan.skippedFull++;
+            else {
+              next.tip = tip;
+              add(kind);
+            }
+          }
+        } else {
+          const k = kind as "col" | "syn" | "ant" | "fam";
+          const max = k === "col" ? MAX_COLLOCATIONS : MAX_RELATED;
+          // an atlas word's family replaces the atlas's own once stored: start from what the card shows
+          const have = k === "fam" && isAtlas && next.fam === undefined ? shown?.fam ?? [] : next[k] ?? [];
+          const key = keyOf(k, v);
+          if (have.some((x) => keyOf(k, x) === key) || shownKeys(shown, k).includes(key)) plan.alreadyPresent++;
+          else if (have.length >= max) plan.skippedFull++;
+          else {
+            next[k] = [...have, v as string];
+            add(kind);
+          }
+        }
+      }
+    }
+  }
+  return plan;
+}
+
+const emptyPlan = (own: OwnParts): AddPlan => ({ nextOwn: own, added: 0, addedByKind: {}, alreadyPresent: 0, skippedFull: 0, totalValid: 0 });
+
+/**
+ * Put several things on a word's card at once: an atlas word gets them in its edit (shown in every deck), an own word
+ * in itself. Stored once, and only when something is new: adding what is already there changes nothing at all.
+ */
+export function addManyToCard(id: string, items: CardItem[], shown?: Entry): AddPlan {
+  const p = store.get().progress;
+  const own = ownParts(p, id);
+  if (isCustomId(id) && !p.custom?.[id]) return emptyPlan(own);
+  // the card as it is now, not as it was when `shown` was read (a copy kept while the word loads again)
+  const view = shown && !isCustomId(id) ? shownNow(shown, p.edits?.[id]) : shown;
+  const plan = planAddItems(own, view, items, !isCustomId(id));
+  if (plan.added > 0) saveOwn(id, plan.nextOwn);
+  return plan;
+}
+
+/** A lead label (« 小结： ») in front of a line, not twice: one there already, with a full- or half-width colon, is dropped. */
+const withLead = (label: string, text: string) => `${label}：${text.replace(new RegExp(`^${label}\\s*[：:]\\s*`), "")}`;
+
+/**
+ * Everything in an AI explanation as card items, in order: meanings, examples, collocations, near and opposite
+ * words, family, then the 注意点 lines: the summary (小结：), the points as they are, how each meaning is used
+ * (用法：) and how each near word differs (辨析：). Nothing new in the stored format.
+ */
+export function extractExplanationItems(d: WordExplanation): CardItem[] {
+  const related = (x: { fr: string; zh: string }) => (x.zh ? `${x.fr} (${x.zh})` : x.fr);
+  const items: CardItem[] = [];
+  for (const s of d.senses) if (s.zh.trim()) items.push({ sense: { pos: s.pos, zh: s.zh } });
+  for (const s of d.senses) if (s.example.trim()) items.push({ ex: { fr: s.example, zh: s.exampleZh } });
+  for (const c of d.collocations) items.push({ col: c.zh ? `${c.fr}｜${c.zh}` : c.fr });
+  for (const x of d.synonyms) items.push({ syn: related(x) });
+  for (const x of d.antonyms) items.push({ ant: related(x) });
+  for (const x of d.family) items.push({ fam: related(x) });
+  if (d.summary.trim()) items.push({ tip: withLead("小结", oneLine(d.summary)) });
+  for (const t of d.tips) if (t.trim()) items.push({ tip: oneLine(t) });
+  for (const s of d.senses) if (s.explain.trim()) items.push({ tip: withLead("用法", `${oneLine(s.zh)} — ${oneLine(s.explain).replace(/^用法\s*[：:]\s*/, "")}`) });
+  for (const x of d.synonyms) if (x.diff.trim()) items.push({ tip: withLead("辨析", `${x.fr} — ${oneLine(x.diff).replace(/^辨析\s*[：:]\s*/, "")}`) });
+  return items;
+}
+
+/** What 全部加到卡片 would add to this card now (for the button), without storing anything. */
+export function planExplanationApply(own: OwnParts, shown: Entry, d: WordExplanation, isAtlas: boolean): AddPlan {
+  return planAddItems(own, shown, extractExplanationItems(d), isAtlas);
+}
+
+/** Put the whole explanation on the card (see addManyToCard): one save, none when everything is there already. */
+export function applyExplanationToCard(id: string, shown: Entry, d: WordExplanation): AddPlan {
+  return addManyToCard(id, extractExplanationItems(d), shown);
+}
+
+/**
+ * Put something on a word's card (see addManyToCard). Returns false when it is already there or that part of the
+ * card is full. `shown`: the card as shown, so an atlas word's own text and family count.
+ */
+export function addToCard(id: string, add: CardItem, shown?: Entry): boolean {
+  return addManyToCard(id, [add], shown).added > 0;
+}
+
+/** A part of a card that removing an atlas item may have to store whole. */
+export type CardPart = "col" | "tip" | "syn" | "ant" | "fam";
+
+/** What removeFromCard did: `blockedBy`, the parts that could not be stored whole (nothing was changed then). */
+export interface RemoveResult {
+  removed: boolean;
+  blockedBy?: CardPart[];
+}
+
+const strip = (s: string) => s.replace(/\s+/g, "");
+/**
+ * Whether a list can be stored as it is: no item cut by the cleaning that stores it (blank ones and repeats may go),
+ * and what is left fits the part.
+ */
+const storesWhole = (list: string[], clean: (x: string) => string | null, max: number) => {
+  const kept = new Set<string>();
+  for (const x of list) {
+    if (!x.trim()) continue;
+    const c = clean(x);
+    if (c === null || strip(c) !== strip(x)) return false;
+    kept.add(c);
+  }
+  return kept.size <= max;
+};
+const cleanCol = (x: string) => cleanCollocations([x])?.[0] ?? null;
+
+/** The parts of a card's content that cannot be stored as they are (an item cut, or more than the part holds). */
+export function partsNotWhole(c: { col?: string[]; tip?: string; syn?: string[]; ant?: string[] }): CardPart[] {
+  const out: CardPart[] = [];
+  if (c.col && !storesWhole(c.col, cleanCol, MAX_COLLOCATIONS)) out.push("col");
+  if (c.tip !== undefined && c.tip.trim().length > MAX_TIP) out.push("tip");
+  if (c.syn && !storesWhole(c.syn, cleanRelated, MAX_RELATED)) out.push("syn");
+  if (c.ant && !storesWhole(c.ant, cleanRelated, MAX_RELATED)) out.push("ant");
+  return out;
+}
+
+/** The parts of a card a list of `CardPart`s names, in Chinese (for telling the learner what is full). */
+export const PART_NAMES: Record<CardPart, string> = { col: "常用搭配", tip: "注意点", syn: "近义词", ant: "反义词", fam: "词族" };
+
+/** What the atlas itself has in an atlas card's collocations, near and opposite words, 注意点 and family. */
+function atlasParts(shown: Entry) {
+  const o = shown.orig;
+  return { col: o?.col ?? shown.col, syn: o?.syn ?? shown.syn, ant: o?.ant ?? shown.ant, tip: o?.tip ?? shown.tip, fam: o?.fam ?? shown.fam };
+}
+
+const withOwn = (have: string[], own: string[] | undefined) => (own?.length ? [...have, ...own.filter((x) => !have.includes(x))] : have);
+
+/**
+ * An atlas card's collocations, near and opposite words, 注意点 and family as they are now: the atlas's own (read from
+ * `shown`, which may be a copy kept while the word loads again, so possibly older than the store) with the latest
+ * `edit`, put together as merge.ts's editedEntry does.
+ */
+export function cardContentNow(shown: Entry, edit: WordEdit | undefined) {
+  const a = atlasParts(shown);
+  if (!edit) return a;
+  const r = edit.replaceContent;
+  return {
+    col: r ? edit.col ?? [] : edit.col ? [...edit.col, ...a.col.filter((c) => !edit.col!.includes(c))] : a.col,
+    syn: r ? edit.syn ?? [] : withOwn(a.syn, edit.syn),
+    ant: r ? edit.ant ?? [] : withOwn(a.ant, edit.ant),
+    tip: r ? edit.tip ?? "" : edit.tip ? (a.tip ? `${edit.tip}\n\n${a.tip}` : edit.tip) : a.tip,
+    fam: edit.fam !== undefined ? edit.fam : a.fam,
+  };
+}
+
+/**
+ * The atlas's own entry behind an atlas card as shown: its senses (glosses from `orig`, the rest of each sense from
+ * the card where it is still on it) and examples, collocations, near and opposite words, 注意点 and family.
+ */
+function atlasEntry(shown: Entry): Entry {
+  const o = shown.orig;
+  if (!o) return shown;
+  // the card's own senses (status 自己添加) carry no `n`; with every atlas sense taken off, or a studied sense put
+  // first (focusSense), the card shows the atlas's own without `n`: found by their text then
+  const numbered = shown.senses.some((s) => s.n !== undefined);
+  const atlasOnly = shown.senses.filter((s) => s.status !== "自己添加");
+  const senses = o.senses.map((zh, n) => {
+    const s = shown.senses.find((x) => x.n === n) ?? (numbered ? undefined : atlasOnly.find((x) => x.zh === zh) ?? atlasOnly[n]);
+    const { n: _n, status, ...rest } = s ?? { pos: "", en: "" };
+    void _n;
+    return { ...rest, zh, ...(status && status !== "自己改过" ? { status } : {}) };
+  });
+  const { orig: _o, ...rest } = shown;
+  void _o;
+  return { ...rest, senses, ex: o.ex, ...atlasParts(shown) };
+}
+
+/**
+ * `shown` as the card is now: the atlas's own entry (`shown` may be a copy kept while the word loads again, so older
+ * than the store) with the latest `edit`, put together by merge.ts's editedEntry: senses, examples and the rest. For
+ * telling what is on the card (its recordings, `m`, are the copy's: an example that took an atlas one's place took
+ * its recording off for good there).
+ */
+export const shownNow = (shown: Entry, edit: WordEdit | undefined): Entry => {
+  const raw = atlasEntry(shown);
+  return edit ? editedEntry(raw, edit) : raw;
+};
+
+/**
+ * Remove content from any card. What the learner added goes one item at a time: a meaning is named by its Chinese,
+ * or by its part of speech and Chinese to tell two apart. On an atlas card shown as `shown`, an item the atlas has
+ * makes the card as shown the card's content (replaceContent), less that item; it is done only when every part can be
+ * stored whole (a part fuller than it may be stored is `blockedBy`, and nothing changes). What the learner added
+ * themselves, and the family (never replaced with the rest), are taken off their own list.
+ */
+export function removeFromCard(
+  id: string,
+  rm: { col?: string; tip?: string; ex?: string | (UserExample & { index?: number }); sense?: string | OwnSense; syn?: string; ant?: string; fam?: string },
+  shown?: Entry,
+): RemoveResult {
   if (shown && !isCustomId(id) && (rm.col || rm.tip || rm.syn || rm.ant || rm.fam)) {
+    const cut = <T,>(list: T[], i: number) => [...list.slice(0, i), ...list.slice(i + 1)];
     const old = store.get().progress.edits?.[id];
-    const next = { ...old, replaceContent: true, col: shown.col, tip: shown.tip, syn: shown.syn, ant: shown.ant, fam: shown.fam };
-    for (const k of ["col", "syn", "ant", "fam"] as const) if (rm[k]) next[k] = shown[k].filter(x => x !== rm[k]);
-    if (rm.tip) next.tip = tipLines(shown.tip).filter(x => x !== rm.tip).join("\n");
+    // the card as it is now: the atlas's own parts (from `shown`) with the latest edit, never `shown`'s own lists,
+    // which may be older than the store (what was added since would be lost)
+    const base = atlasParts(shown);
+    const now = cardContentNow(shown, old);
+    const nowTip = tipLines(now.tip);
+    // where the clicked items are on the card (a line twice on it loses one)
+    const at: Partial<Record<CardPart, number>> = {};
+    for (const k of ["col", "syn", "ant", "fam"] as const) {
+      const v = rm[k];
+      if (!v) continue;
+      const i = now[k].indexOf(v);
+      if (i >= 0) at[k] = i;
+    }
+    if (rm.tip) {
+      let i = nowTip.indexOf(rm.tip);
+      if (i < 0) i = nowTip.indexOf(rm.tip.trim());
+      if (i >= 0) at.tip = i;
+    }
+    // nothing named is on the card: nothing stored
+    if (!Object.keys(at).length) return { removed: false };
+
+    const next: WordEdit = { ...old };
+    const blockedBy: CardPart[] = [];
+    // the family is the learner's list or the atlas's whole (merge.ts), never part of replaceContent
+    if (at.fam !== undefined) {
+      const fam = cut(now.fam, at.fam);
+      if (storesWhole(fam, cleanRelated, MAX_RELATED)) next.fam = fam;
+      else blockedBy.push("fam");
+    }
+    // an item only the learner added: off their own list, the atlas's part of the card untouched
+    const ownLines = tipLines(old?.tip);
+    const ownOnly = (k: CardPart): boolean => {
+      if (old?.replaceContent) return false;
+      if (k === "tip") return at.tip! < ownLines.length && ownLines.every((x, i) => nowTip[i] === x);
+      if (k === "fam") return true;
+      const v = rm[k]!;
+      return !base[k].includes(v) && !!old?.[k]?.includes(v);
+    };
+    const parts = (["col", "syn", "ant", "tip"] as const).filter((k) => at[k] !== undefined);
+    if (parts.every(ownOnly)) {
+      for (const k of parts) {
+        if (k === "tip") next.tip = cut(ownLines, at.tip!).join("\n");
+        else next[k] = cut(old![k]!, old![k]!.indexOf(rm[k]!));
+      }
+    } else {
+      // an atlas item: the card as it is now becomes its content, every part of it stored whole or not at all
+      const content = {
+        col: at.col !== undefined ? cut(now.col, at.col) : now.col,
+        syn: at.syn !== undefined ? cut(now.syn, at.syn) : now.syn,
+        ant: at.ant !== undefined ? cut(now.ant, at.ant) : now.ant,
+        tip: (at.tip !== undefined ? cut(nowTip, at.tip) : nowTip).join("\n"),
+      };
+      blockedBy.push(...partsNotWhole(content));
+      Object.assign(next, { replaceContent: true }, content);
+    }
+    if (blockedBy.length) return { removed: false, blockedBy };
     setWordEdit(id, next);
-    return;
+    return { removed: true };
   }
   const o = ownParts(store.get().progress, id);
   const next: OwnParts = { ...o };
-  if (rm.col) next.col = (o.col ?? []).filter((c) => !same(headOf(c), headOf(rm.col!)));
-  if (rm.tip) next.tip = tipLines(o.tip).filter((t) => t !== rm.tip!.trim()).join("\n");
-  if (rm.ex) next.ex = (o.ex ?? []).filter((x) => !same(x.fr, rm.ex!));
-  if (rm.sense) next.senses = (o.senses ?? []).filter((x) => !same(x.zh, rm.sense!));
-  for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = (o[k] ?? []).filter((x) => !same(headOf(x), headOf(rm[k]!)));
-  saveOwn(id, next);
+  let changed = false;
+  /**
+   * Take one item off a list, never more: tried in order, each rule on the text as given and then as cleaned for
+   * storing; else the first that planAddItems calls the same (its key). Two different stored items (other part of
+   * speech, other punctuation) are two items: removing one leaves the other.
+   */
+  type Same<T> = (x: T, v: CardItem[CardKind]) => boolean;
+  const dropOne = <T,>(kind: CardKind, list: T[] | undefined, raw: CardItem[CardKind], ...rules: Same<T>[]): T[] | undefined => {
+    const have = list ?? [];
+    const v = cleanItem(kind, raw);
+    const named = v === null ? [raw] : [raw, v];
+    let i = -1;
+    for (const same of rules) for (const n of named) if (i < 0) i = have.findIndex((x) => same(x, n));
+    if (i < 0 && v !== null) i = have.findIndex((x) => keyOf(kind, x as CardItem[CardKind]) === keyOf(kind, v));
+    if (i < 0) return list;
+    changed = true;
+    return [...have.slice(0, i), ...have.slice(i + 1)];
+  };
+  const sameText: Same<string> = (x, v) => x === v;
+  if (rm.col) next.col = dropOne("col", o.col, rm.col, sameText);
+  if (rm.tip) {
+    const lines = tipLines(o.tip);
+    const left = dropOne("tip", lines, rm.tip, (x, v) => x === (v as string).trim());
+    if (left !== lines) next.tip = (left ?? []).join("\n");
+  }
+  if (typeof rm.ex === "string" && rm.ex) next.ex = dropOne("ex", o.ex, { fr: rm.ex, zh: "" }, (x, v) => x.fr === (v as UserExample).fr);
+  else if (rm.ex && typeof rm.ex === "object") {
+    // an example clicked on the card: the very one (its place, if it still holds it), not another with the same French
+    const { index, ...want } = rm.ex;
+    const at = index !== undefined ? o.ex?.[index] : undefined;
+    const sameAll: Same<UserExample> = (x, v) => { const y = v as UserExample; return x.fr === y.fr && x.zh === y.zh && x.src === y.src; };
+    const sameFrZh: Same<UserExample> = (x, v) => x.fr === (v as UserExample).fr && x.zh === (v as UserExample).zh;
+    const sameFr: Same<UserExample> = (x, v) => x.fr === (v as UserExample).fr;
+    if (at && index !== undefined && sameAll(at, want)) {
+      next.ex = [...o.ex!.slice(0, index), ...o.ex!.slice(index + 1)];
+      changed = true;
+    } else next.ex = dropOne("ex", o.ex, want, sameAll, sameFrZh, sameFr);
+  }
+  if (rm.sense) {
+    const sameZh: Same<OwnSense> = (x, v) => x.zh === (v as OwnSense).zh;
+    // named with its part of speech: that one first (n.「工作」 and v.「工作」 are two meanings), then by the Chinese
+    if (typeof rm.sense === "string") next.senses = dropOne("sense", o.senses, { pos: "", zh: rm.sense }, sameZh);
+    else next.senses = dropOne("sense", o.senses, rm.sense, (x, v) => sameZh(x, v) && x.pos === (v as OwnSense).pos, sameZh);
+  }
+  for (const k of ["syn", "ant", "fam"] as const) if (rm[k]) next[k] = dropOne(k, o[k], rm[k], sameText);
+  // nothing named is on the card: nothing stored, nothing told
+  if (changed) saveOwn(id, next);
+  return { removed: changed };
 }
 
 /** Take one of the atlas's own senses off a word's card (a better one was added); 恢复 brings them back. */

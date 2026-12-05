@@ -98,7 +98,7 @@ export function editedEntry(e: Entry, edit: WordEdit): Entry {
     syn: edit.replaceContent ? edit.syn ?? [] : withOwn(e.syn, edit.syn),
     ant: edit.replaceContent ? edit.ant ?? [] : withOwn(e.ant, edit.ant),
     fam: edit.fam !== undefined ? edit.fam : e.fam,
-    orig: { senses: e.senses.map((s) => s.zh), ex: e.ex },
+    orig: { senses: e.senses.map((s) => s.zh), ex: e.ex, col: e.col, syn: e.syn, ant: e.ant, tip: e.tip, fam: e.fam },
     ...(edit.noImg ? { noImg: true } : {}),
   };
 }
@@ -156,7 +156,7 @@ export function withUserData(base: Atlas, custom: Record<string, CustomWord> | u
 export function focusSense(e: Entry, n: number | undefined): Entry {
   if (!n || n <= 0 || n >= e.senses.length) return e;
   // the senses in their own order stay in `orig`: the edit form changes them by their place in the atlas
-  return { ...e, orig: e.orig ?? { senses: e.senses.map((s) => s.zh), ex: e.ex }, senses: [e.senses[n], ...e.senses.slice(0, n), ...e.senses.slice(n + 1)] };
+  return { ...e, orig: e.orig ?? { senses: e.senses.map((s) => s.zh), ex: e.ex, col: e.col, syn: e.syn, ant: e.ant, tip: e.tip, fam: e.fam }, senses: [e.senses[n], ...e.senses.slice(0, n), ...e.senses.slice(n + 1)] };
 }
 
 /** The word's index row with the studied sense as its gloss (the answer option of a meaning question). */

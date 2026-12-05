@@ -62,7 +62,8 @@ test("pronunciations are set small; wrong forms are struck through without the s
   assert.equal(wrong.getAttribute("title"), "误写");
   assert.equal(wrong.getAttribute("aria-description"), "误写");
   assert.equal(wrong.textContent, "le site-web de");
-  assert.ok(wrong.classList.contains("is-gap-l"));
+  assert.ok(wrong.closest(".mx-wrong-wrap")?.classList.contains("is-gap-l"), "the hair of space is on the form with its mark");
+  assert.equal(wrong.closest(".mx-wrong-wrap")?.querySelector(".mx-inline-mark.is-wrong")?.getAttribute("aria-hidden"), "true");
   assert.equal(wrong.querySelector(".mx-keep")?.textContent, "site-web");
   // only the star is gone
   assert.equal(host.textContent, "注意发音/meʃ/，不要说le site-web de -> le site web");
@@ -121,4 +122,13 @@ test("a sense inside an inline-flex row stays one flex item when wrapped in a sp
   assert.equal(host.children.length, 2);
   assert.equal(host.childNodes.length, 2, "no loose text nodes beside the number");
   assert.equal(host.lastElementChild!.querySelector(".mx-fr")?.textContent, "le site");
+});
+
+test("codes are told apart from French (no lang, is-code); the vacancier note's suffix and phrases are French", () => {
+  const host = mount(<MixedText text="DELF B2 必考：由vacance加后缀-ier构成，常见搭配：l’afflux de vacanciers，读音/vakɑ̃sje/。" splitLead />);
+  const code = [...host.querySelectorAll(".mx-fr.is-code")].map((e) => [e.textContent, e.getAttribute("lang")]);
+  assert.deepEqual(code, [["DELF B2", null]]);
+  const fr = [...host.querySelectorAll('.mx-fr[lang="fr"]')].map((e) => e.textContent);
+  assert.deepEqual(fr, ["vacance", "-ier", "l’afflux de vacanciers"]);
+  assert.equal(host.textContent, "DELF B2 必考：由vacance加后缀-ier构成，常见搭配：l’afflux de vacanciers，读音/vakɑ̃sje/。");
 });

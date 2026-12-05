@@ -10,6 +10,11 @@ export interface IdDb {
     mode: IDBTransactionMode,
     fn: (store: IDBObjectStore) => IDBRequest<T>,
   ) => Promise<T | null>;
+  /**
+   * A write that counts once it is kept: true when the transaction commits (oncomplete), false when the request or
+   * the transaction fails or is aborted after it (a full disk at commit time), or no database opens.
+   */
+  commit: <T>(storeName: string, fn: (store: IDBObjectStore) => IDBRequest<T>) => Promise<boolean>;
   reset: () => void;
 }
 
@@ -121,5 +126,43 @@ export function createIdb(
     return retry.started ? retry.promise : null;
   };
 
-  return { open, tx, reset };
+  const runCommit = <T>(
+    db: IDBDatabase,
+    storeName: string,
+    fn: (store: IDBObjectStore) => IDBRequest<T>,
+  ): { started: true; promise: Promise<boolean> } | { started: false; retryable: boolean } => {
+    try {
+      const t = db.transaction(storeName, "readwrite");
+      const req = fn(t.objectStore(storeName));
+      return {
+        started: true,
+        promise: new Promise<boolean>((resolve) => {
+          // the request's success is not enough: the transaction may still abort while it commits
+          req.onerror = () => resolve(false);
+          t.oncomplete = () => resolve(true);
+          t.onabort = () => resolve(false);
+          t.onerror = () => resolve(false);
+        }),
+      };
+    } catch (err) {
+      const retryable =
+        err instanceof Error && (err.name === "InvalidStateError" || /closing|closed/i.test(err.message));
+      return { started: false, retryable };
+    }
+  };
+
+  const commit = async <T>(storeName: string, fn: (store: IDBObjectStore) => IDBRequest<T>): Promise<boolean> => {
+    const db = await open();
+    if (!db) return false;
+    const attempt = runCommit(db, storeName, fn);
+    if (attempt.started) return attempt.promise;
+    if (!attempt.retryable) return false;
+    reset();
+    const fresh = await open();
+    if (!fresh) return false;
+    const retry = runCommit(fresh, storeName, fn);
+    return retry.started ? retry.promise : false;
+  };
+
+  return { open, tx, commit, reset };
 }

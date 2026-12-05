@@ -46,7 +46,12 @@ function isCjk(ch: string): boolean {
 const OPEN = new Set([0x28, 0xff08, 0x300c, 0xab, 0x201c, 0x2018, 0x5b, 0x3010, 0x300a].map((c) => String.fromCodePoint(c)));
 /** What a wrong form may hold: Latin letters, marks, digits, spaces (no-break ones too), apostrophes, hyphens, light punctuation. */
 const WRONG_CH = /[\p{Script=Latin}\p{M}0-9 \u00a0\u202f'’\-…?!.,/]/u;
-const KEEP_WORD = /^[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)+$/u;
+/**
+ * Kept on one line: a hyphenated word (« chassé-croisé »), a suffix with its hyphen (« -ier », « -tion »), a stem
+ * with the hyphen it ends with (« vacanc- »).
+ */
+const KEEP_WORD =
+  /^(?:-[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)*|[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)+|[\p{Script=Latin}\p{M}'’]+(?:-[\p{Script=Latin}\p{M}'’]+)*-)$/u;
 const KEEP_MAX = 24;
 /** Level and exam codes, Roman numerals: not French words. */
 const CODE = /^(?:[ABC][12]|DELF|DALF|TCF|TEF|TCFQ|TEFAQ|CECR|CECRL|TV5|RFI|IPA|[IVX]{1,5})$/;
@@ -120,10 +125,32 @@ function wrongAt(s: string, i: number): number {
   return j > i + 1 ? j - i : 0;
 }
 
+/** The words French elides before a vowel: « l’ », « d’ », « qu’ », « jusqu’ »… */
+const ELIDED = /^(?:[cdjlmnst]|qu|jusqu|lorsqu|puisqu|quelqu)$/i;
+
+/** Whether the quote at j closes a quotation opened before it (« ‘être en vacances’ », « 'site' »), not an elision. */
+function closesQuote(s: string, j: number): boolean {
+  if (s[j] === "’") {
+    const open = s.lastIndexOf("‘", j - 1);
+    return open >= 0 && s.indexOf("’", open + 1) === j;
+  }
+  // a plain ' : walked from the start. Outside a quotation, one after a word is an elision (« l' 或 d' »), not an
+  // opening; inside one, one between two letters is an elision (« 'l'homme' »), any other closes it.
+  let inQuote = false;
+  for (let k = 0; k < j; k++) {
+    if (s[k] !== "'") continue;
+    if (!inQuote) {
+      if (!wordCh(s[k - 1])) inQuote = true;
+    } else if (!(wordCh(s[k - 1]) && LATIN.test(s[k + 1] ?? ""))) inQuote = false;
+  }
+  return inQuote;
+}
+
 /**
  * The end of a French word starting at i: letters, marks and digits, joined by an inner hyphen (« chassé-croisé »,
  * « parle-t-elle ») or an elision apostrophe between two letters (« l’afflux », « aujourd’hui »). A closing quote
- * after a word (« ‘être en vacances’表示 ») is never taken in.
+ * after a word (« ‘être en vacances’表示 ») is never taken in; an elided word on its own keeps its apostrophe
+ * (« 用 l’ 还是 le »), and a stem keeps the hyphen it ends with (« vacanc-（词干） »).
  */
 function wordEnd(s: string, i: number): number {
   let j = i;
@@ -139,15 +166,26 @@ function wordEnd(s: string, i: number): number {
     }
     break;
   }
+  const ch = s[j];
+  const next = s[j + 1];
+  if (j > i && (ch === "'" || ch === "’") && ELIDED.test(s.slice(i, j)) && !closesQuote(s, j)) return j + 1;
+  if (j > i && ch === "-" && wordCh(s[j - 1]) && next !== ">" && next !== "-" && !latinAlnum(next) && !(next && /\s/u.test(next))) return j + 1;
   return j;
 }
 
-/** A French word or space-joined phrase starting at i: its end, or i. */
+/** What joins the words of a phrase: a plain space, or a no-break one (« 100\u00a0km », « Qu’est-ce\u202f? »). */
+const JOIN = /^[ \u00a0\u202f]$/;
+
+/**
+ * A French word or space-joined phrase starting at i: its end, or i. A suffix starts with its hyphen (« 后缀-ier »),
+ * when nothing Latin or a digit comes before it (« 1-2 », « A-B » are no suffix).
+ */
 function phraseEnd(s: string, i: number): number {
-  if (!LATIN.test(s[i]) || wordCh(s[i - 1])) return i;
-  let end = wordEnd(s, i);
+  const suffix = s[i] === "-" && LATIN.test(s[i + 1] ?? "") && !latinAlnum(s[i - 1]) && s[i - 1] !== "-" && !MARK.test(s[i - 1] ?? "");
+  if (!suffix && (!LATIN.test(s[i]) || wordCh(s[i - 1]))) return i;
+  let end = suffix ? wordEnd(s, i + 1) : wordEnd(s, i);
   // one plain space and another word: the same phrase (« être en vacances »)
-  while (s[end] === " " && LATIN.test(s[end + 1] ?? "")) {
+  while (JOIN.test(s[end] ?? "") && LATIN.test(s[end + 1] ?? "")) {
     const next = wordEnd(s, end + 1);
     if (next === end + 1) break;
     end = next;
@@ -192,7 +230,7 @@ export function inlineLex(s: string): LexInlineToken[] {
       const raw = s.slice(i, end);
       const t: LexInlineToken = { kind: "fr", raw };
       if (raw.length <= KEEP_MAX && KEEP_WORD.test(raw)) t.keep = true;
-      if (raw.split(" ").every((w) => CODE.test(w))) t.code = true;
+      if (raw.split(/[ \u00a0\u202f]/).every((w) => CODE.test(w))) t.code = true;
       if (gapAt(s, i - 1)) t.gapLeft = true;
       if (gapAt(s, end)) t.gapRight = true;
       out.push(t);
