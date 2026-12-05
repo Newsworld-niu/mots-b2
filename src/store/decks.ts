@@ -7,6 +7,7 @@ import { cleanWikiSources } from "../lib/wiktionary";
  *  - studying some decks only draws new words and reviews from those decks.
  */
 import type { Atlas, Entry, WordRef } from "../atlas/types";
+import { editedEntry } from "../atlas/merge";
 import type { WordExplanation } from "../ai/tasks/lexicon";
 import { foldAccents } from "../lib/accent";
 import { cleanupCommOrphans, dropWordsFromSession } from "./custom-merge";
@@ -831,8 +832,38 @@ export function cardContentNow(shown: Entry, edit: WordEdit | undefined) {
   };
 }
 
-/** `shown` with those parts as they are now (see cardContentNow). */
-export const shownNow = (shown: Entry, edit: WordEdit | undefined): Entry => ({ ...shown, ...cardContentNow(shown, edit) });
+/**
+ * The atlas's own entry behind an atlas card as shown: its senses (glosses from `orig`, the rest of each sense from
+ * the card where it is still on it) and examples, collocations, near and opposite words, 注意点 and family.
+ */
+function atlasEntry(shown: Entry): Entry {
+  const o = shown.orig;
+  if (!o) return shown;
+  // the card's own senses (status 自己添加) carry no `n`; with every atlas sense taken off, or a studied sense put
+  // first (focusSense), the card shows the atlas's own without `n`: found by their text then
+  const numbered = shown.senses.some((s) => s.n !== undefined);
+  const atlasOnly = shown.senses.filter((s) => s.status !== "自己添加");
+  const senses = o.senses.map((zh, n) => {
+    const s = shown.senses.find((x) => x.n === n) ?? (numbered ? undefined : atlasOnly.find((x) => x.zh === zh) ?? atlasOnly[n]);
+    const { n: _n, status, ...rest } = s ?? { pos: "", en: "" };
+    void _n;
+    return { ...rest, zh, ...(status && status !== "自己改过" ? { status } : {}) };
+  });
+  const { orig: _o, ...rest } = shown;
+  void _o;
+  return { ...rest, senses, ex: o.ex, ...atlasParts(shown) };
+}
+
+/**
+ * `shown` as the card is now: the atlas's own entry (`shown` may be a copy kept while the word loads again, so older
+ * than the store) with the latest `edit`, put together by merge.ts's editedEntry: senses, examples and the rest. For
+ * telling what is on the card (its recordings, `m`, are the copy's: an example that took an atlas one's place took
+ * its recording off for good there).
+ */
+export const shownNow = (shown: Entry, edit: WordEdit | undefined): Entry => {
+  const raw = atlasEntry(shown);
+  return edit ? editedEntry(raw, edit) : raw;
+};
 
 /**
  * Remove content from any card. What the learner added goes one item at a time: a meaning is named by its Chinese,

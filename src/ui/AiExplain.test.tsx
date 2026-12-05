@@ -759,3 +759,78 @@ test("一键生成并加到卡片 with the panel below the sheet's bottom edge: 
 test("一键生成并加到卡片 with the panel in the sheet's visible part: it stays where it was", async () => {
   assert.equal(await generateAndAddWithPanelAt({ top: 100, height: 200 }), 560, "the sheet scrolls by as much as the panel moved");
 });
+
+/* ---------- the card changed while the entry shown is a copy kept while it loads again ---------- */
+
+const twoSenses = (): Entry =>
+  testEntry("site", "site", "网站", { senses: [{ pos: "n.m.", zh: "网站", en: "" }, { pos: "n.m.", zh: "场所", en: "" }], ex: [{ en: "Ce site est très utile.", zh: "这个网站很有用。" }] });
+const senseAndExample = (): WordExplanation => ({
+  summary: "",
+  senses: [{ pos: "n.m.", zh: "场所", explain: "", example: "Ce site est très utile.", exampleZh: "这个网站很有用。" }],
+  synonyms: [],
+  antonyms: [],
+  collocations: [],
+  tips: [],
+  family: [],
+});
+const applyCount = () => Number(screen.getByRole("button", { name: /全部加到卡片/ }).querySelector(".aie-apply-count")?.textContent);
+
+test("an atlas example and meaning taken off while the card loads again: the buttons, the count and 全部加到卡片 go by the card as it is now", async () => {
+  cached(senseAndExample());
+  localStorage.setItem(OPEN_KEY, "1");
+  const { hideExample, hideSense } = await import("../store/decks");
+  // the entry shown stays the copy from before (the chunk loads again): only the store changes
+  mount(twoSenses());
+  render(<Toasts />);
+  await frame();
+  assert.equal((screen.getByRole("button", { name: /已全部在卡片上/ }) as HTMLButtonElement).disabled, true, "both on the card at first");
+  assert.ok(screen.getByRole("button", { name: /卡片已有：场所/ }));
+
+  act(() => {
+    hideExample("site", 0);
+    hideSense("site", 1);
+  });
+  await frame();
+  assert.equal(applyCount(), 2, "the meaning and the example can go in again");
+  for (const name of [/加这个意思：场所/, /加这条例句：Ce site est très utile\./]) {
+    const b = screen.getByRole("button", { name }) as HTMLButtonElement;
+    assert.equal(b.disabled, false, String(name));
+    assert.equal(b.getAttribute("aria-pressed"), "false");
+  }
+  fireEvent.click(screen.getByRole("button", { name: /全部加到卡片/ }));
+  await frame();
+  assert.deepEqual(own()?.senses, [{ pos: "n.m.", zh: "场所" }]);
+  assert.deepEqual(own()?.ex?.map((x) => x.fr), ["Ce site est très utile."]);
+  assert.match(toastText(), /共 2 项/, "the count shown is what was added");
+  assert.ok(screen.getByRole("button", { name: /已全部在卡片上/ }));
+  assert.ok(screen.getByRole("button", { name: /已加 · 移除：场所/ }));
+});
+
+test("own example and meaning taken off while the card loads again: they can be added again, one by one or all at once", async () => {
+  cached(senseAndExample());
+  localStorage.setItem(OPEN_KEY, "1");
+  const { removeFromCard, setWordEdit } = await import("../store/decks");
+  const { editedEntry } = await import("../atlas/merge");
+  const base = testEntry("site", "site", "网站");
+  act(() => setWordEdit("site", { ex: [{ fr: "Ce site est très utile.", zh: "这个网站很有用。" }], senses: [{ pos: "n.m.", zh: "场所" }] }));
+  // the copy shown has them (made before they were taken off)
+  mount(editedEntry(base, own()!));
+  render(<Toasts />);
+  await frame();
+  assert.ok(screen.getByRole("button", { name: /已加 · 移除：场所/ }));
+  act(() => {
+    removeFromCard("site", { ex: "Ce site est très utile." });
+    removeFromCard("site", { sense: "场所" });
+  });
+  await frame();
+  assert.equal(own(), undefined, "nothing of the learner's left");
+  assert.equal(applyCount(), 2);
+  fireEvent.click(screen.getByRole("button", { name: /加这个意思：场所/ }));
+  await frame();
+  assert.deepEqual(own()?.senses, [{ pos: "n.m.", zh: "场所" }], "added one by one");
+  assert.equal(applyCount(), 1, "the example is still to add");
+  fireEvent.click(screen.getByRole("button", { name: /全部加到卡片/ }));
+  await frame();
+  assert.deepEqual(own()?.ex?.map((x) => x.fr), ["Ce site est très utile."]);
+  assert.ok(screen.getByRole("button", { name: /已全部在卡片上/ }));
+});

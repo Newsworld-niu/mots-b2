@@ -239,3 +239,80 @@ test("favorites deck follows existing and new bookmarks across all entry points 
   renameDeck(FAVORITES_DECK,"改名");
   assert.equal(favorite().name,"收藏");
 });
+
+test("shownNow: a copy of an atlas card kept while it loads again is read with the latest edit, senses and examples included", async () => {
+  // the store saves a moment after each change: no saving in this test
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addManyToCard, hideExample, hideSense, ownParts, planExplanationApply, setWordEdit, shownNow } = await import("./decks.ts");
+  const { editedEntry } = await import("../atlas/merge.ts");
+  const { store, resetProgress } = await import("./store.ts");
+  const base: Entry = {
+    id: "site", w: "site", uk: "", us: "", cefr: "B1", topic: "t", m: MEDIA.ex | MEDIA.ex2, col: [], fam: [], syn: [], ant: [], tip: "",
+    senses: [{ pos: "n.m.", zh: "网站", en: "website" }, { pos: "n.m.", zh: "场所", en: "place" }],
+    ex: [{ en: "Ce site est très utile.", zh: "这个网站很有用。" }, { en: "Le site est fermé.", zh: "景点关门了。" }],
+  };
+  const explain = (zh: string, example = "") => ({ summary: "", senses: [{ pos: "n.m.", zh, explain: "", example, exampleZh: "" }], synonyms: [], antonyms: [], collocations: [], tips: [], family: [] });
+  const zhs = (e: Entry) => e.senses.map((s) => s.zh);
+  const frs = (e: Entry) => e.ex.map((x) => x.en);
+  const now = () => store.get().progress.edits?.site;
+  const own = () => ownParts(store.get().progress, "site");
+
+  // an atlas example taken off: the copy still has it, the card does not
+  resetProgress();
+  hideExample("site", 1);
+  assert.deepEqual(frs(shownNow(base, now())), ["Ce site est très utile."]);
+  let plan = planExplanationApply(own(), shownNow(base, now()), explain("网站", "Le site est fermé."), true);
+  assert.deepEqual([plan.added, plan.alreadyPresent], [1, 1], "the example goes in again, the meaning is there");
+  assert.equal(addManyToCard("site", [{ ex: { fr: "Le site est fermé.", zh: "景点关门了。" } }], base).added, 1);
+  assert.equal(now()?.ex?.[0].fr, "Le site est fermé.");
+
+  // an atlas meaning taken off
+  resetProgress();
+  hideSense("site", 1);
+  assert.deepEqual(zhs(shownNow(base, now())), ["网站"]);
+  plan = planExplanationApply(own(), shownNow(base, now()), explain("场所"), true);
+  assert.deepEqual([plan.added, plan.alreadyPresent], [1, 0]);
+  assert.equal(addManyToCard("site", [{ sense: { pos: "n.m.", zh: "场所" } }], base).added, 1);
+  assert.deepEqual(now()?.senses, [{ pos: "n.m.", zh: "场所" }]);
+
+  // the first meaning changed: the old gloss is no longer on the card, the new one is
+  resetProgress();
+  const stale = editedEntry(base, {});
+  setWordEdit("site", { zh: "网址" });
+  assert.deepEqual(zhs(shownNow(stale, now())), ["网址", "场所"]);
+  assert.equal(planExplanationApply(own(), shownNow(stale, now()), explain("网址"), true).alreadyPresent, 1, "the new gloss is there");
+  plan = planExplanationApply(own(), shownNow(stale, now()), explain("网站"), true);
+  assert.deepEqual([plan.added, plan.alreadyPresent], [1, 0], "the old one is not");
+  assert.equal(addManyToCard("site", [{ sense: { pos: "n.m.", zh: "网站" } }], stale).added, 1);
+
+  // own examples and meanings taken off again (the edit gone altogether): the copy still shows them, the card does not
+  resetProgress();
+  setWordEdit("site", { ex: [{ fr: "Mon site marche.", zh: "我的网站能用。" }], senses: [{ pos: "n.m.", zh: "站点" }] });
+  const withOwn = editedEntry(base, now()!);
+  assert.deepEqual(frs(withOwn), ["Mon site marche.", "Ce site est très utile.", "Le site est fermé."]);
+  store.progress((p) => ({ ...p, edits: {} }));
+  assert.equal(now(), undefined);
+  assert.deepEqual(frs(shownNow(withOwn, now())), frs(base), "the atlas's own examples");
+  assert.deepEqual(zhs(shownNow(withOwn, now())), zhs(base), "the atlas's own meanings");
+  plan = planExplanationApply(own(), shownNow(withOwn, now()), explain("站点", "Mon site marche."), true);
+  assert.deepEqual([plan.added, plan.alreadyPresent], [2, 0]);
+  const res = addManyToCard("site", [{ sense: { pos: "n.m.", zh: "站点" } }, { ex: { fr: "Mon site marche.", zh: "我的网站能用。" } }], withOwn);
+  assert.deepEqual([res.added, res.alreadyPresent], [2, 0]);
+
+  // only the own example taken off, the own meaning kept
+  resetProgress();
+  setWordEdit("site", { ex: [{ fr: "Mon site marche.", zh: "" }], senses: [{ pos: "n.m.", zh: "站点" }] });
+  const both = editedEntry(base, now()!);
+  store.progress((p) => ({ ...p, edits: { site: { senses: [{ pos: "n.m.", zh: "站点" }] } } }));
+  assert.deepEqual(frs(shownNow(both, now())), frs(base));
+  assert.deepEqual(zhs(shownNow(both, now())), ["网站", "场所", "站点"]);
+  assert.equal(addManyToCard("site", [{ ex: { fr: "Mon site marche.", zh: "" } }, { sense: { pos: "n.m.", zh: "站点" } }], both).added, 1);
+
+  // a card that studies its second meaning (focusSense): the atlas's own read by their text
+  resetProgress();
+  const focused = focusSense(base, 1);
+  assert.deepEqual(zhs(shownNow(focused, undefined)), ["网站", "场所"]);
+  hideSense("site", 0);
+  assert.deepEqual(shownNow(focused, now()).senses.map((s) => [s.pos, s.zh, s.en]), [["n.m.", "场所", "place"]]);
+  resetProgress();
+});
