@@ -456,3 +456,58 @@ test("a related word too long is cut in its hint, never in its brackets: one Fre
   assert.ok(fam[0].endsWith(")"));
   resetProgress();
 });
+
+test("× on an atlas card takes one line off, never two; naming what is not on the card stores nothing", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { removeFromCard } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  resetProgress();
+  const base = { id: "jia", w: "jia", m: 0, senses: [{ pos: "n.m.", zh: "甲", en: "" }], ex: [], col: ["a｜1", "b｜2"], syn: ["x"], ant: [], fam: [], tip: "甲\n甲\n乙" } as unknown as Entry;
+  removeFromCard("jia", { tip: "甲" }, base);
+  let shown = editedEntry(base, store.get().progress.edits!.jia);
+  assert.equal(shown.tip, "甲\n乙");
+  removeFromCard("jia", { col: "a｜1" }, shown);
+  shown = editedEntry(base, store.get().progress.edits!.jia);
+  assert.deepEqual(shown.col, ["b｜2"]);
+  assert.equal(shown.tip, "甲\n乙", "the 注意点 left as it was");
+  removeFromCard("jia", { tip: "  乙 " }, shown);
+  shown = editedEntry(base, store.get().progress.edits!.jia);
+  assert.equal(shown.tip, "甲", "a line named with spaces around it");
+
+  resetProgress();
+  const before = store.get().progress;
+  for (const rm of [{ tip: "丙" }, { col: "c｜3" }, { syn: "y" }, { ant: "z" }, { fam: "w" }]) removeFromCard("jia", rm, base);
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.equal(store.get().progress.edits?.jia?.replaceContent, undefined);
+  resetProgress();
+});
+
+test("two own examples with the same French: × on the second takes the second off; by its French alone (AI 讲解) the first", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { removeFromCard, setWordEdit, createCustomWord, updateCustomWord, ownParts } = await import("../store/decks.ts");
+  const { store, resetProgress } = await import("../store/store.ts");
+  const two = [{ fr: "Bonjour !", zh: "您好！" }, { fr: "Bonjour !", zh: "早上好！" }];
+  for (const kind of ["atlas", "own"] as const) {
+    resetProgress();
+    const id = kind === "atlas" ? "bonjour" : createCustomWord({ w: "bonjour", pos: "interj.", zh: "你好", ex: two });
+    const reset = () => (kind === "atlas" ? setWordEdit(id, { ex: two }) : updateCustomWord(id, { w: "bonjour", pos: "interj.", zh: "你好", ex: two }));
+    const ex = () => ownParts(store.get().progress, id).ex;
+    reset();
+    assert.deepEqual(ex(), two, kind);
+    removeFromCard(id, { ex: { ...two[1], index: 1 } });
+    assert.deepEqual(ex(), [two[0]], `${kind}: the second goes`);
+
+    reset();
+    removeFromCard(id, { ex: { ...two[1], index: 0 } });
+    assert.deepEqual(ex(), [two[0]], `${kind}: found by its French and Chinese when the place holds another`);
+
+    reset();
+    removeFromCard(id, { ex: "Bonjour !" });
+    assert.deepEqual(ex(), [two[1]], `${kind}: by the French alone, the first`);
+
+    const before = store.get().progress;
+    removeFromCard(id, { ex: { fr: "Salut !", zh: "嗨", index: 0 } });
+    assert.equal(store.get().progress, before, `${kind}: an example not on the card stores nothing`);
+  }
+  resetProgress();
+});

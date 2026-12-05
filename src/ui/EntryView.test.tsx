@@ -11,7 +11,7 @@ import type { Atlas } from "../atlas/types";
 import { setBaseFamiliesForTest } from "../lib/families";
 import { setAiCacheForTest } from "../ai/cache";
 import { cancelKeepInView, resetKeepInView, settleKeepInView } from "../lib/keep-in-view";
-import { addToCard, createCustomWord } from "../store/decks";
+import { addToCard, createCustomWord, setWordEdit } from "../store/decks";
 import { flush, resetProgress, store, useStore } from "../store/store";
 import { evictingAtlas, testEntry } from "../test-atlas";
 import { keepInView } from "./AiExplain";
@@ -20,21 +20,21 @@ import { EntryView } from "./EntryView";
 const realFetch = globalThis.fetch;
 
 /** A card as a session shows it: the sense the deck studies first. */
-function Card({ id, sense }: { id: string; sense?: number }) {
+function Card({ id, sense, mode = "intro" }: { id: string; sense?: number; mode?: "intro" | "detail" }) {
   const { entry: raw } = useEntry(id);
   const entry = useMemo(() => raw && focusSense(raw, sense), [raw, sense]);
-  return entry ? <EntryView entry={entry} mode="intro" /> : <span className="spinner" />;
+  return entry ? <EntryView entry={entry} mode={mode} /> : <span className="spinner" />;
 }
 
 /** The atlas as the learner sees it, rebuilt after every change (as in App), in a sheet that scrolls. */
-function Shell({ base, id, sense }: { base: Atlas; id: string; sense?: number }) {
+function Shell({ base, id, sense, mode }: { base: Atlas; id: string; sense?: number; mode?: "intro" | "detail" }) {
   const custom = useStore((s) => s.progress.custom);
   const edits = useStore((s) => s.progress.edits);
   const atlas = useMemo(() => withUserData(base, custom, edits), [base, custom, edits]);
   return (
     <AtlasContext.Provider value={atlas}>
       <div className="sheet">
-        <Card id={id} sense={sense} />
+        <Card id={id} sense={sense} mode={mode} />
       </div>
     </AtlasContext.Provider>
   );
@@ -386,4 +386,37 @@ test("an example or 注意点 added in front of the card's own: the lines alread
   assert.ok(exs[0].textContent?.includes("Ce site web marche."), "the learner's example comes first");
   assert.equal(exs[1], exLi, "the atlas example is the same element");
   assert.equal(document.querySelectorAll(".tip-list li")[1], tipLi, "the atlas 注意点 is the same element");
+});
+
+test("× in a card (detail): a 注意点 twice on an atlas card loses one line; the second of two own examples with the same French goes, the first stays", async () => {
+  const fake = evictingAtlas([testEntry("jia", "jia", "甲", { tip: "甲\n甲\n乙" })]);
+  render(<Shell base={fake.atlas} id="jia" mode="detail" />);
+  await frame();
+  const tipTexts = () => [...document.querySelectorAll(".tip-list li")].map((li) => li.textContent);
+  assert.deepEqual(tipTexts(), ["甲", "甲", "乙"]);
+  act(() => fireEvent.click(document.querySelectorAll<HTMLElement>(".tip-list li .own-rm")[1]));
+  await frame();
+  assert.deepEqual(tipTexts(), ["甲", "乙"], "one 甲 left on the card");
+  assert.equal(store.get().progress.edits?.jia?.tip, "甲\n乙");
+
+  const two = [{ fr: "Bonjour !", zh: "您好！" }, { fr: "Bonjour !", zh: "早上好！" }];
+  for (const kind of ["atlas", "own"] as const) {
+    cleanup();
+    resetProgress();
+    let id = "bonjour";
+    if (kind === "own") id = createCustomWord({ w: "bonjour", pos: "interj.", zh: "你好", ex: two });
+    // the edit form keeps both (one French, two translations)
+    else setWordEdit(id, { ex: two });
+    const ex = kind === "own" ? () => store.get().progress.custom?.[id]?.ex : () => store.get().progress.edits?.[id]?.ex;
+    assert.deepEqual(ex(), two, kind);
+    const atlas = evictingAtlas([testEntry("bonjour", "bonjour", "你好")]);
+    render(<Shell base={atlas.atlas} id={id} mode="detail" />);
+    await frame();
+    const shown = () => [...document.querySelectorAll(".examples .ex-zh")].map((p) => p.textContent);
+    assert.deepEqual(shown(), ["您好！", "早上好！"], kind);
+    act(() => fireEvent.click(screen.getByRole("button", { name: "删除例句 2" })));
+    await frame();
+    assert.deepEqual(shown(), ["您好！"], `${kind}: the second example is gone from the card`);
+    assert.deepEqual(ex(), [two[0]], `${kind}: and from the store`);
+  }
 });

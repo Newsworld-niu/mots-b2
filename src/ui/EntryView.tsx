@@ -182,7 +182,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
     if (!canRemove) return null;
     if (ex.origin === "mine" || ex.origin === "tatoeba" || isCustomId(entry.id))
       return (
-        <button className="own-rm" onClick={(e) => keep(e, () => removeFromCard(entry.id, { ex: ex.en }))} aria-label={`删除例句 ${i + 1}`} title="删除这个例句">
+        <button className="own-rm" onClick={(e) => keep(e, () => removeFromCard(entry.id, { ex: { fr: ex.en, zh: ex.zh, ...(ex.origin === "tatoeba" ? { src: "tatoeba" as const } : {}), index: i } }))} aria-label={`删除例句 ${i + 1}`} title="删除这个例句">
           <X size={13} />
         </button>
       );
@@ -238,7 +238,7 @@ export function EntryView({ entry, mode = "detail", eager = true }: { entry: Ent
   const atlasTip = own.tip && entry.tip.startsWith(own.tip) ? entry.tip.slice(own.tip.length).trim() : own.tip ? "" : entry.tip;
   const tipItems = [...lines(own.tip ?? "").map((text) => ({ text, own: true })), ...lines(atlasTip).map((text) => ({ text, own: false }))];
   const tipKeys = contentKeys(tipItems.map((t) => t.text));
-  const exKeys = contentKeys(entry.ex.map((x) => x.en));
+  const exKeys = contentKeys(entry.ex.map((x) => `${x.en}\0${x.zh}`));
   const status = card ? (isMastered(card) ? "已掌握" : "学习中") : null;
   const mine = isCustomId(entry.id);
   const wikiSources = useStore(s => s.progress.custom?.[entry.id]?.wikiSources ?? s.progress.edits?.[entry.id]?.wikiSources);

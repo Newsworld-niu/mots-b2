@@ -768,13 +768,37 @@ export function addToCard(id: string, add: CardItem, shown?: Entry): boolean {
  * Remove content from any card; bundled suggestions use a persisted replacement. What the learner added goes one item
  * at a time: a meaning is named by its Chinese, or by its part of speech and Chinese to tell two apart.
  */
-export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?: string; sense?: string | OwnSense; syn?: string; ant?: string; fam?: string }, shown?: Entry) {
+export function removeFromCard(
+  id: string,
+  rm: { col?: string; tip?: string; ex?: string | (UserExample & { index?: number }); sense?: string | OwnSense; syn?: string; ant?: string; fam?: string },
+  shown?: Entry,
+) {
   if (shown && !isCustomId(id) && (rm.col || rm.tip || rm.syn || rm.ant || rm.fam)) {
+    // the card as shown becomes the card's content, less the one item clicked (a line twice on it loses one)
+    const cut = <T,>(list: T[], i: number) => [...list.slice(0, i), ...list.slice(i + 1)];
     const old = store.get().progress.edits?.[id];
     const next = { ...old, replaceContent: true, col: shown.col, tip: shown.tip, syn: shown.syn, ant: shown.ant, fam: shown.fam };
-    for (const k of ["col", "syn", "ant", "fam"] as const) if (rm[k]) next[k] = shown[k].filter(x => x !== rm[k]);
-    if (rm.tip) next.tip = tipLines(shown.tip).filter(x => x !== rm.tip).join("\n");
-    setWordEdit(id, next);
+    let hit = false;
+    for (const k of ["col", "syn", "ant", "fam"] as const) {
+      const v = rm[k];
+      if (!v) continue;
+      const i = shown[k].indexOf(v);
+      if (i >= 0) {
+        next[k] = cut(shown[k], i);
+        hit = true;
+      }
+    }
+    if (rm.tip) {
+      const lines = tipLines(shown.tip);
+      let i = lines.indexOf(rm.tip);
+      if (i < 0) i = lines.indexOf(rm.tip.trim());
+      if (i >= 0) {
+        next.tip = cut(lines, i).join("\n");
+        hit = true;
+      }
+    }
+    // nothing named is on the card: nothing stored
+    if (hit) setWordEdit(id, next);
     return;
   }
   const o = ownParts(store.get().progress, id);
@@ -804,7 +828,19 @@ export function removeFromCard(id: string, rm: { col?: string; tip?: string; ex?
     const left = dropOne("tip", lines, rm.tip, (x, v) => x === (v as string).trim());
     if (left !== lines) next.tip = (left ?? []).join("\n");
   }
-  if (rm.ex) next.ex = dropOne("ex", o.ex, { fr: rm.ex, zh: "" }, (x, v) => x.fr === (v as UserExample).fr);
+  if (typeof rm.ex === "string" && rm.ex) next.ex = dropOne("ex", o.ex, { fr: rm.ex, zh: "" }, (x, v) => x.fr === (v as UserExample).fr);
+  else if (rm.ex && typeof rm.ex === "object") {
+    // an example clicked on the card: the very one (its place, if it still holds it), not another with the same French
+    const { index, ...want } = rm.ex;
+    const at = index !== undefined ? o.ex?.[index] : undefined;
+    const sameAll: Same<UserExample> = (x, v) => { const y = v as UserExample; return x.fr === y.fr && x.zh === y.zh && x.src === y.src; };
+    const sameFrZh: Same<UserExample> = (x, v) => x.fr === (v as UserExample).fr && x.zh === (v as UserExample).zh;
+    const sameFr: Same<UserExample> = (x, v) => x.fr === (v as UserExample).fr;
+    if (at && index !== undefined && sameAll(at, want)) {
+      next.ex = [...o.ex!.slice(0, index), ...o.ex!.slice(index + 1)];
+      changed = true;
+    } else next.ex = dropOne("ex", o.ex, want, sameAll, sameFrZh, sameFr);
+  }
   if (rm.sense) {
     const sameZh: Same<OwnSense> = (x, v) => x.zh === (v as OwnSense).zh;
     // named with its part of speech: that one first (n.「工作」 and v.「工作」 are two meanings), then by the Chinese
