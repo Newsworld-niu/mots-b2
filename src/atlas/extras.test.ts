@@ -142,7 +142,7 @@ test("bundled content can be deleted completely and stays deleted after saving a
 });
 
 test("putting something on an atlas card keeps the atlas's own family; a family word is added to it", async () => {
-  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
   const { addToCard, removeFromCard, setWordEdit } = await import("../store/decks.ts");
   const { store, resetProgress } = await import("../store/store.ts");
   resetProgress();
@@ -176,7 +176,7 @@ test("putting something on an atlas card keeps the atlas's own family; a family 
 });
 
 test("adding to a full atlas family is refused (12 at most, the atlas's own counted)", async () => {
-  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
   const { addToCard } = await import("../store/decks.ts");
   const { store, resetProgress } = await import("../store/store.ts");
   resetProgress();
@@ -201,7 +201,7 @@ const EXPLAIN = {
 };
 
 test("一键 / 全部加到卡片: every part of the explanation goes on the card, prose as lead-labelled 注意点 lines", async () => {
-  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
   const { applyExplanationToCard, extractExplanationItems, ownParts, createCustomWord } = await import("../store/decks.ts");
   const { store, resetProgress } = await import("../store/store.ts");
   resetProgress();
@@ -235,7 +235,7 @@ test("一键 / 全部加到卡片: every part of the explanation goes on the car
 });
 
 test("全部加到卡片 twice: the second time stores nothing and tells no one (no emit, no save)", async () => {
-  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
   const { applyExplanationToCard } = await import("../store/decks.ts");
   const { store, resetProgress } = await import("../store/store.ts");
   resetProgress();
@@ -254,7 +254,7 @@ test("全部加到卡片 twice: the second time stores nothing and tells no one 
 });
 
 test("全部加到卡片 keeps what is there: example order, source and span, hidden senses; full parts are said, short lines still fit", async () => {
-  (globalThis as any).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
   const { addManyToCard, planAddItems, setWordEdit } = await import("../store/decks.ts");
   const { store, resetProgress } = await import("../store/store.ts");
   resetProgress();
