@@ -7,7 +7,7 @@ import { useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { keepInView, settleKeepInView } from "../lib/keep-in-view";
 import { href, openWord } from "../lib/router";
-import { addManyToCard, applyExplanationToCard, cardItemPresence, findSame, isCustomId, ownParts, planExplanationApply, removeFromCard, type AddPlan, type CardItem, type CardKind } from "../store/decks";
+import { addManyToCard, applyExplanationToCard, cardItemPresence, findSame, isCustomId, ownParts, planExplanationApply, removeFromCard, shownNow, type AddPlan, type CardItem, type CardKind } from "../store/decks";
 import { store, useStore } from "../store/store";
 import { MixedText } from "./MixedText";
 import { SpeakBoth } from "./Speak";
@@ -192,6 +192,9 @@ export function AiExplain({ entry }: { entry: Entry }) {
   const custom = useStore((s) => s.progress.custom);
   const edits = useStore((s) => s.progress.edits);
   const mine = ownParts({ custom, edits }, entry.id);
+  // the card as it is now (the entry shown may be a copy kept while the word loads again): what the buttons say is
+  // what adding and removing do
+  const cardNow = isCustomId(entry.id) ? entry : shownNow(entry, edits?.[entry.id]);
   // the saved explanation belongs to this word and spelling: reload it when they change
   const savedKey = key(entry);
   // the card changed (an item was added or taken off): a button clicked while the card was loading again stays in place
@@ -359,7 +362,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
    * item cleaned and cut as it is stored), so the button says what adding and removing do.
    */
   const stateOf = (item: CardItem): PickState => {
-    const p = cardItemPresence(mine, entry, item);
+    const p = cardItemPresence(mine, cardNow, item);
     return p.mine ? "mine" : p.card ? "card" : "none";
   };
   // the same rule as 全部加到卡片: only a part that is full is said to be full
@@ -370,7 +373,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
   /** 加到卡片 or, once added, 移除: the same item both ways. */
   const toggle = (item: CardItem, st: PickState) => (st === "mine" ? removeFromCard(entry.id, rmOf(item)) : put(item));
   // what 全部加到卡片 would add now: the same rule as the store, so the count is what gets added
-  const plan = planExplanationApply(mine, entry, d, !isCustomId(entry.id));
+  const plan = planExplanationApply(mine, cardNow, d, !isCustomId(entry.id));
   const related = (x: { fr: string; zh: string }) => (x.zh ? `${x.fr} (${x.zh})` : x.fr);
   const relPick = (k: "syn" | "ant" | "fam", x: { fr: string; zh: string }) => {
     const item: CardItem = { [k]: related(x) };

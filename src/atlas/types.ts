@@ -55,10 +55,10 @@ export interface Entry {
   m: number;
   /**
    * On an entry the learner changed: the atlas's own glosses (by sense) and examples, to edit from or restore, and
-   * its own collocations, near and opposite words and note (to tell what the learner added from what the atlas has).
-   * In memory only, never stored.
+   * its own collocations, near and opposite words, family and note (to tell what the learner added from what the atlas
+   * has, and to work out the card again from the latest edit). In memory only, never stored.
    */
-  orig?: { senses: string[]; ex: Example[]; col?: string[]; syn?: string[]; ant?: string[]; tip?: string };
+  orig?: { senses: string[]; ex: Example[]; col?: string[]; syn?: string[]; ant?: string[]; tip?: string; fam?: string[] };
   /** Sources the entry was taken from. */
   sources?: SourceRef[];
   /** "estimated": band inferred from the source books' stated level (推定), not checked per word. */

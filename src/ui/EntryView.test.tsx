@@ -459,3 +459,59 @@ test("× in a card fuller than a part may be stored: the atlas line stays, the s
   assert.deepEqual(tipTexts(), []);
   assert.equal(synCount(), 12);
 });
+
+/** The latest warning shown (toasts from an earlier test may still be up). */
+const lastWarn = () => [...document.querySelectorAll(".toast-warn")].at(-1)?.textContent ?? "";
+
+test("× on an atlas line while the card loads again: what was added meanwhile stays (the card as it is now, not the copy shown)", async () => {
+  const fake = evictingAtlas([testEntry("site", "site", "网站", { tip: "词库提示", col: ["faire un site｜建网站"] })]);
+  render(
+    <>
+      <Shell base={fake.atlas} id="site" mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  fake.evict("site");
+  fake.hold();
+  // added while the chunk loads again: the card on the screen is still the copy from before
+  act(() => void addToCard("site", { col: "site web｜网站" }));
+  await frame();
+  assert.ok(document.querySelector(".tip-list li .own-rm"));
+  act(() => fireEvent.click(document.querySelector<HTMLElement>(".tip-list li .own-rm")!));
+  await frame();
+  fake.release();
+  await frame();
+  const edit = store.get().progress.edits?.site;
+  assert.equal(edit?.replaceContent, true, "the atlas line made the card's content its own");
+  assert.deepEqual(edit?.col, ["site web｜网站", "faire un site｜建网站"], "the collocation added meanwhile is kept");
+  assert.equal(edit?.tip, undefined, "the atlas line is gone");
+  const text = document.querySelector(".entry")?.textContent ?? "";
+  assert.ok(text.includes("site web"), "on the card once it has loaded");
+  assert.ok(!text.includes("词库提示"));
+});
+
+test("× on an atlas line while the card loads again, the card filled meanwhile: nothing is cut, a toast names the full part", async () => {
+  const fake = evictingAtlas([testEntry("plein", "plein", "满的", { syn: ["rempli"], tip: "词库提示" })]);
+  render(
+    <>
+      <Shell base={fake.atlas} id="plein" mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  const stale = fake.atlas.peek("plein");
+  fake.evict("plein");
+  fake.hold();
+  act(() => void addManyToCard("plein", Array.from({ length: 12 }, (_, i) => ({ syn: `mien${i + 1}` })), stale));
+  await frame();
+  const before = store.get().progress;
+  act(() => fireEvent.click(document.querySelector<HTMLElement>(".tip-list li .own-rm")!));
+  await frame();
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.match(lastWarn(), /近义词超过单栏上限/);
+  fake.release();
+  await frame();
+  assert.equal(store.get().progress.edits?.plein?.syn?.length, 12, "the near words added meanwhile are all kept");
+  assert.equal(document.querySelectorAll(".rel-item").length, 13);
+});

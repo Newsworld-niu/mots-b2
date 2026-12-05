@@ -609,3 +609,59 @@ test("× on an atlas item: one more than a part holds is refused, exactly as man
   assert.deepEqual(shown.fam, ["bulle"]);
   resetProgress();
 });
+
+test("a card read before the latest change (a copy kept while the word loads again): adding and × go by the card as it is now", async () => {
+  (globalThis as { window?: unknown }).window ??= { setTimeout: () => 0, clearTimeout: () => undefined };
+  const { addToCard, addManyToCard, removeFromCard } = await import("../store/decks.ts");
+  const { store, resetProgress, MAX_RELATED } = await import("../store/store.ts");
+  resetProgress();
+  const base = { id: "site", w: "site", m: 0, senses: [{ pos: "n.m.", zh: "网站", en: "" }], ex: [], col: ["faire un site｜建网站"], syn: ["endroit"], ant: [], fam: ["situer｜位于"], tip: "词库提示" } as unknown as Entry;
+  const edit = () => store.get().progress.edits?.site;
+  const now = () => editedEntry(base, edit() ?? {});
+
+  // × on an atlas line with the card from before an addition: the addition is kept
+  const stale = base;
+  assert.equal(addToCard("site", { col: "site web｜网站" }), true);
+  assert.equal(addToCard("site", { tip: "我的提示" }), true);
+  assert.deepEqual(removeFromCard("site", { tip: "词库提示" }, stale), { removed: true });
+  assert.equal(edit()?.replaceContent, true);
+  assert.deepEqual(now().col, ["site web｜网站", "faire un site｜建网站"], "the collocation added after the copy was read is kept");
+  assert.equal(now().tip, "我的提示", "the own line added after the copy was read is kept, the atlas line gone");
+  assert.deepEqual(now().syn, ["endroit"]);
+
+  // the copy from before still shows the atlas collocation: × on it goes by the card as it is now
+  assert.deepEqual(removeFromCard("site", { col: "faire un site｜建网站" }, stale), { removed: true });
+  assert.deepEqual(now().col, ["site web｜网站"]);
+  // and adding it back (the copy still has it) is not « already there »
+  assert.equal(addManyToCard("site", [{ col: "faire un site｜建网站" }], stale).added, 1, "taken off since: added again");
+  assert.deepEqual(now().col, ["site web｜网站", "faire un site｜建网站"]);
+  // the family: the learner's list now (cleared), not the copy's atlas list
+  resetProgress();
+  assert.deepEqual(removeFromCard("site", { fam: "situer｜位于" }, stale), { removed: true });
+  assert.deepEqual(edit()?.fam, []);
+  assert.deepEqual(removeFromCard("site", { fam: "situer｜位于" }, stale), { removed: false }, "not on the card any more: nothing stored");
+  const plan = addManyToCard("site", [{ fam: "situation (情况)" }], stale);
+  assert.equal(plan.added, 1);
+  assert.deepEqual(edit()?.fam, ["situation (情况)"], "added to the cleared family, the atlas's not brought back");
+
+  // filled after the copy was read: × on an atlas line is refused, nothing is cut
+  resetProgress();
+  const own = Array.from({ length: MAX_RELATED }, (_, i) => ({ syn: `mien${i + 1}` }));
+  assert.equal(addManyToCard("site", own, stale).added, MAX_RELATED);
+  const before = store.get().progress;
+  assert.deepEqual(removeFromCard("site", { tip: "词库提示" }, stale), { removed: false, blockedBy: ["syn"] });
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.equal(now().syn.length, MAX_RELATED + 1);
+  // an own near word, named on the old copy (which does not show it): off the learner's list
+  assert.deepEqual(removeFromCard("site", { syn: "mien3" }, stale), { removed: true });
+  assert.equal(edit()?.syn?.length, MAX_RELATED - 1);
+  assert.equal(edit()?.replaceContent, undefined);
+  resetProgress();
+});
+
+test("an entry changed by the learner keeps the atlas's own family in orig (in memory, for working out the card again)", () => {
+  const base = { id: "x", w: "visite", m: 0, senses: [{ pos: "n.f.", zh: "参观", en: "" }], ex: [], col: [], syn: [], ant: [], fam: ["visiter｜参观"], tip: "" } as unknown as Entry;
+  const e = editedEntry(base, { fam: [] });
+  assert.deepEqual(e.fam, []);
+  assert.deepEqual(e.orig?.fam, ["visiter｜参观"]);
+});
