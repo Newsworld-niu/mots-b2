@@ -81,7 +81,11 @@ test("WordForm in a card: 保存并继续改 saves and keeps the form open (twic
   assert.ok(document.querySelector(".word-form"), "still open after 保存并继续改");
   assert.equal(store.get().progress.edits?.site?.zh, "网址");
   assert.deepEqual(store.get().progress.edits?.site?.fam, ["situer｜位于"], "the built-in family is kept");
-  assert.deepEqual(store.get().progress.edits?.site?.syn, ["endroit"]);
+  // collocations and 注意点 not changed in the form: the card's content is not written over (no replaceContent), the
+  // atlas's near word is still the atlas's own
+  assert.equal(store.get().progress.edits?.site?.syn, undefined);
+  assert.equal(store.get().progress.edits?.site?.replaceContent, undefined);
+  assert.ok(document.querySelector(".entry")?.textContent?.includes("endroit"), "the atlas's near word is still on the card");
   assert.ok(document.querySelector(".entry .senses")?.textContent?.includes("网址"), "the card shows the change");
 
   // the chunk is not cached any more: another save keeps the card and the form
@@ -188,7 +192,10 @@ test("WordForm (atlas word) kept open by 保存并继续改: what 加到卡片 a
   assert.ok(edit?.senses?.some((x) => x.zh === "场所"), "the added meaning is kept");
   assert.ok(edit?.col?.some((x) => x.startsWith("site web")), "the added collocation is kept");
   assert.ok(edit?.tip?.includes("注意：site 是阳性。"), "the added point is kept");
-  assert.deepEqual(edit?.syn, ["endroit", "lieu (地方)"], "the near words, the added one too");
+  assert.deepEqual(edit?.syn, ["lieu (地方)"], "the added near word is kept (the atlas's own stays the atlas's)");
+  assert.equal(edit?.replaceContent, undefined, "nothing written over: collocations and 注意点 were not changed in the form");
+  const text = document.querySelector(".entry")?.textContent ?? "";
+  assert.ok(text.includes("endroit") && text.includes("lieu"), "both near words on the card");
 });
 
 test("WordForm (own word) kept open by 保存并继续改: what 加到卡片 added meanwhile is kept by the next save", async () => {
@@ -462,6 +469,85 @@ test("× in a card fuller than a part may be stored: the atlas line stays, the s
 
 /** The latest warning shown (toasts from an earlier test may still be up). */
 const lastWarn = () => [...document.querySelectorAll(".toast-warn")].at(-1)?.textContent ?? "";
+
+/** A card fuller than may be stored: 12 near words of the learner's own besides the atlas's (13 on the card). */
+async function fullCard() {
+  const fake = evictingAtlas([testEntry("plein", "plein", "满的", { syn: ["rempli"], tip: "词库提示", col: ["plein de｜很多"] })]);
+  render(
+    <>
+      <Shell base={fake.atlas} id="plein" mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  act(() => void addManyToCard("plein", Array.from({ length: 12 }, (_, i) => ({ syn: `mien${i + 1}` })), fake.atlas.peek("plein")));
+  await frame();
+  return fake;
+}
+
+test("WordForm on a full card: 保存并继续改 and 保存 with only the meaning and an example changed lose nothing", async () => {
+  await fullCard();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  typeIn(screen.getByLabelText("义项 1 的中文"), "充满的");
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  let edit = store.get().progress.edits?.plein;
+  assert.equal(edit?.zh, "充满的");
+  assert.equal(edit?.syn?.length, 12, "every own near word kept");
+  assert.equal(edit?.replaceContent, undefined, "the card is not replaced");
+  assert.ok(document.querySelector(".word-form"), "still open");
+
+  typeIn(document.querySelector<HTMLInputElement>(".wf-example input[lang=fr]")!, "Le verre est plein.");
+  fireEvent.click(screen.getByRole("button", { name: "保存" }));
+  await frame();
+  edit = store.get().progress.edits?.plein;
+  assert.equal(document.querySelector(".word-form"), null, "closed after 保存");
+  assert.deepEqual(edit?.ex, [{ fr: "Le verre est plein.", zh: "" }]);
+  assert.equal(edit?.syn?.length, 12, "every own near word kept");
+  assert.equal(edit?.replaceContent, undefined);
+  assert.equal(document.querySelectorAll(".rel-item").length, 13, "13 near words on the card");
+});
+
+test("WordForm on a full card: a changed 注意点 or collocation that cannot be stored whole saves nothing, and says which part is full", async () => {
+  await fullCard();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  typeIn(screen.getByLabelText("义项 1 的中文"), "充满的");
+  typeIn(document.querySelector<HTMLTextAreaElement>(".wf-note-input")!, "词库提示\n我的提示");
+  const before = store.get().progress;
+  for (const name of ["保存并继续改", "保存"]) {
+    fireEvent.click(screen.getByRole("button", { name }));
+    await frame();
+    assert.equal(store.get().progress, before, `${name}: nothing stored`);
+    assert.ok(document.querySelector(".word-form"), `${name}: the form stays open`);
+    assert.match(lastWarn(), /近义词超出卡片能存的数量或长度，未保存/, `${name}: the full part is named`);
+  }
+  assert.equal(document.querySelectorAll(".rel-item").length, 13, "nothing lost on the card");
+});
+
+test("WordForm: a changed 注意点 too long for the card as a whole saves nothing", async () => {
+  const fake = evictingAtlas([testEntry("long", "long", "长的", { tip: "词".repeat(700) })]);
+  render(
+    <>
+      <Shell base={fake.atlas} id="long" mode="detail" />
+      <Toasts />
+    </>,
+  );
+  await frame();
+  act(() => void addToCard("long", { tip: "我".repeat(600) }, fake.atlas.peek("long")));
+  await frame();
+  fireEvent.click(screen.getByRole("button", { name: "编辑这个词" }));
+  // the note shown in the form is the card's (own and atlas lines, 1302 characters): one character is taken off
+  // (保存并继续改: the browser's own check of the text box's length does not stop it)
+  const note = document.querySelector<HTMLTextAreaElement>(".wf-note-input")!;
+  assert.equal(note.value.length, 1302);
+  typeIn(note, note.value.slice(1));
+  const before = store.get().progress;
+  fireEvent.click(screen.getByRole("button", { name: "保存并继续改" }));
+  await frame();
+  assert.equal(store.get().progress, before, "nothing stored");
+  assert.match(lastWarn(), /注意点超出卡片能存的数量或长度/);
+  assert.equal(store.get().progress.edits?.long?.tip, "我".repeat(600), "the own 注意点 is whole");
+});
 
 test("× on an atlas line while the card loads again: what was added meanwhile stays (the card as it is now, not the copy shown)", async () => {
   const fake = evictingAtlas([testEntry("site", "site", "网站", { tip: "词库提示", col: ["faire un site｜建网站"] })]);
