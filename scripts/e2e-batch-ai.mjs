@@ -12,6 +12,10 @@
  *     horizontal overflow or page errors; the cap is said.
  */
 
+import { pathToFileURL } from "node:url";
+import { existsSync } from "node:fs";
+import { chromium } from "playwright";
+
 const DS = "francais-b2-lexicon";
 const KEY = `word-atlas:v2:${DS}`;
 const AI_KEY = "word-atlas:ai:v1";
@@ -126,6 +130,8 @@ async function mockAi(ctx, state) {
       /* a request of another shape: answered with the default word */
     }
     state.calls.push(word);
+    if (state.gate) await state.gate(word);
+    if (state.failWords?.has(word)) return route.fulfill({ status: 500, headers: cors, body: '{"error":{"message":"E2E failure"}}' });
     if (state.delay) await sleep(state.delay);
     if (state.limit > 0) {
       state.limit--;
@@ -333,7 +339,7 @@ export async function runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEF
     await aiBtn.click();
     await page.getByRole("button", { name: /为所选的 12 个词新建任务/ }).click({ timeout: 3000 }).catch(() => undefined);
     await page.locator(".batch-config .batch-stats").waitFor({ timeout: 15000 });
-    await page.locator('input[type=range][aria-label="并发数"]').fill("1");
+    await page.locator('input[type=range][aria-label="并发数"]').press("Home");
     await page.getByRole("button", { name: /开始处理 12 个词/ }).click();
     const mid = await waitJob(page, (j) => j.status === "running" && j.stats.done >= 3, 30000);
     await page.reload({ waitUntil: "networkidle" });
@@ -359,6 +365,121 @@ export async function runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEF
     );
     assertCheck("Suite F1–F3: zero page errors", errors.length === 0, JSON.stringify(errors.slice(0, 3)));
     await ctx.close();
+  }
+
+  for (const scenario of ["subset", "pause", "retry", "tabs"]) {
+    const group = words.slice(18, scenario === "pause" ? 30 : 22);
+    const deck = { id: "d-e2etest", name: "E2E", created: 1700000000000, words: group.map(w => w[0]) };
+    const url = BASE + "#/decks?d=" + deck.id;
+    const ctx = await browser.newContext({ locale: "zh-CN", serviceWorkers: "block", storageState: {
+      cookies: [], origins: [{ origin: new URL(BASE).origin, localStorage: [
+        { name: KEY, value: progressSeed([deck]) }, { name: AI_KEY, value: AI_CONFIG }, { name: "word-atlas:settings", value: SETTINGS_DEFAULT },
+      ] }],
+    } });
+    const errors = [];
+    ctx.on("page", p => p.on("pageerror", error => errors.push(error.message)));
+    const ai = { calls: [], failWords: new Set() };
+    let release;
+    try {
+      await mockAi(ctx, ai);
+      const openDeck = async () => {
+        const page = await ctx.newPage();
+        await page.goto(url);
+        await page.locator(".deck-words").waitFor();
+        await page.waitForFunction(key => JSON.parse(localStorage.getItem(key)).cardHeavyIndex, KEY);
+        return page;
+      };
+      const page = await openDeck();
+      const peer = scenario === "tabs" ? await openDeck() : null;
+      if (peer) await peer.evaluate(key => {
+        window.addEventListener("storage", e => { if (e.key === key) document.body.dataset.peerUpdate = "1"; });
+      }, KEY);
+      await selectAll(page, group.length);
+      await page.locator(".deck-bulk-ai").click();
+      await page.locator(".batch-config .batch-stats").waitFor();
+      if (scenario === "subset") {
+        for (const label of await page.locator(".batch-kind").all()) {
+          if (!/例句|提示/.test(await label.innerText())) await label.locator("input").uncheck();
+        }
+      }
+      // Block requests beyond a checkpoint until the control click has landed.
+      let limit = 3;
+      if (scenario === "pause") {
+        await page.getByRole("slider", { name: "并发数" }).press("Home");
+        ai.delay = 650;
+        ai.gate = () => ai.calls.length > limit ? new Promise(resolve => { release = resolve; }) : Promise.resolve();
+      }
+      if (scenario === "retry") ai.failWords.add(group[1][1]);
+      await page.getByRole("button", { name: /开始处理/ }).click();
+      const records = async () => new Map(await idbAll(page, "fb2-card-heavy", "cards"));
+      if (scenario === "pause") {
+        const running = await waitJob(page, j => j.stats.done > 0 && j.status === "running");
+        assertCheck("F5 batch checkpoint persisted", running?.stats.done > 0);
+        await page.getByRole("button", { name: "暂停", exact: true }).click();
+        limit = Infinity;
+        release?.();
+        const paused = await waitJob(page, j => j.status === "paused");
+        assertCheck("F5 paused with remaining words", paused?.status === "paused" && paused.queue.length > 0);
+        limit = ai.calls.length + 2;
+        await page.getByRole("button", { name: "继续", exact: true }).click();
+        await waitJob(page, j => j.stats.done > paused.stats.done);
+        await page.getByRole("button", { name: "取消", exact: true }).click();
+        limit = Infinity;
+        release?.();
+        const cancelled = await waitJob(page, j => j.status === "cancelled");
+        const summary = await page.locator(".batch-summary", { hasText: "任务已取消。" }).innerText();
+        assertCheck("F5 cancellation retains exactly completed cards", cancelled.stats.done > paused.stats.done &&
+          (await records()).size === cancelled.stats.done && cancelled.queue.length === group.length - cancelled.stats.done &&
+          summary.includes(cancelled.queue.length + " 个未处理"));
+      } else {
+        await page.locator(".batch-summary").waitFor({ timeout: 90000 });
+        if (scenario === "subset") {
+          const cards = await records();
+          assertCheck("F5 only examples and tips persisted", group.every(([id]) => {
+            const f = cards.get(DS + ":e:" + id)?.fields;
+            return f?.ex?.length && f.tip && Object.keys(f).length === 2;
+          }));
+        } else if (scenario === "retry") {
+          const failures = page.locator(".batch-failed");
+          const failed = group[1][1];
+          assertCheck("F6 one failed word listed", (await failures.innerText()).includes("失败的词（1）") &&
+            await failures.getByRole("button", { name: failed, exact: true }).isVisible() && (await records()).size === 3);
+          const before = ai.calls.length;
+          ai.failWords.clear();
+          await page.getByRole("button", { name: "一键重试失败项" }).click();
+          await failures.waitFor({ state: "hidden" });
+          const finalJob = await waitJob(page, j => j.status === "done" && !Object.keys(j.failed).length);
+          const retried = ai.calls.slice(before);
+          assertCheck("F6 retry calls only the failed word", finalJob?.status === "done" && !Object.keys(finalJob.failed).length && retried.length > 0 && retried.every(w => w === failed) && (await records()).size === 4);
+        } else {
+          const [id, word] = group[0];
+          await peer.waitForSelector("body[data-peer-update]");
+          const cardUrl = url + "&w=" + id;
+          await peer.goto(cardUrl);
+          const example = "Phrase e2e avec " + word + ".";
+          await peer.locator(".examples .ex-en").filter({ hasText: example }).first().waitFor();
+          const before = await records();
+          const legacy = await ctx.newPage();
+          await legacy.goto(BASE + "atlas/index.json");
+          await legacy.evaluate(key => {
+            const p = JSON.parse(localStorage.getItem(key));
+            delete p.cardHeavyIndex;
+            localStorage.setItem(key, JSON.stringify(p));
+          }, KEY);
+          await page.waitForFunction(key => JSON.parse(localStorage.getItem(key)).cardHeavyIndex, KEY);
+          await page.reload();
+          await page.goto(cardUrl);
+          await page.locator(".examples .ex-en").filter({ hasText: example }).first().waitFor();
+          const after = await records();
+          assertCheck("F7 peer observed batch and legacy write preserved every card", before.size === group.length &&
+            [...before].every(([k,v]) => JSON.stringify(v.fields) === JSON.stringify(after.get(k)?.fields)));
+        }
+      }
+      assertCheck("Batch " + scenario + " zero page errors", errors.length === 0, JSON.stringify(errors));
+    } finally {
+      release?.();
+      await ctx.close();
+    }
   }
 
   /* ---------- F4: big decks, desktop and phone ---------- */
@@ -434,4 +555,18 @@ export async function runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEF
     assertCheck("Suite F4 (8000+): zero page errors", errors.length === 0, JSON.stringify(errors.slice(0, 3)));
     await ctx.close();
   }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || (existsSync(mac) ? mac : undefined) });
+  try {
+    await runBatchAiSuite({ browser, BASE: (process.env.FR_URL || "http://127.0.0.1:5191/").replace(/\/?$/, "/"),
+      SETTINGS_DEFAULT: JSON.stringify({ onboarded: true, splash: false, theme: "dark", sfx: false, autoplay: false }),
+      assertCheck(name, ok, details) {
+        if (!ok) throw new Error(name + " " + (details ?? ""));
+        console.log("PASS", name);
+      },
+    });
+  } finally { await browser.close(); }
 }

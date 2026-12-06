@@ -26,6 +26,8 @@ import {
   stripCardHeavy,
   type CardHeavyCommitResult,
   type CardHeavyFields,
+  type CardHeavyRecord,
+  type CardHeavyRead,
   type CardHeavyIndex,
   type CardHeavyKind,
   type JobGuard,
@@ -148,6 +150,14 @@ interface HeavyCtx {
    * succeeds never brings back older records of what was deleted meanwhile). Null otherwise.
    */
   fallbackRev: number | null;
+  storageSeq: number;
+  rawSeen: string | null;
+  canDelta: boolean;
+  hydratedRev: number;
+  hydratedRecords: CardHeavyRecord[];
+  pendingLocalPatch: import("./card-heavy-io").CardHeavyPatch[];
+  legacyResave: boolean;
+  protectWhole: boolean;
 }
 
 const newCtx = (ds: string, p: Progress): HeavyCtx => ({
@@ -165,6 +175,7 @@ const newCtx = (ds: string, p: Progress): HeavyCtx => ({
   latest: p,
   pendingFetch: new Map(),
   fallbackRev: null,
+  storageSeq: 0, rawSeen: null, canDelta: false, hydratedRev: 0, hydratedRecords: [], pendingLocalPatch: [], legacyResave: false, protectWhole: false,
 });
 
 let hc: HeavyCtx = newCtx(state.progress.datasetId, state.progress);
@@ -233,14 +244,14 @@ function keepBase(into: HeavyCtx["base"], from: HeavyCtx["base"], key: string) {
 /** The index as written to localStorage: once everything is read back, only the words still there. */
 function lsCardIndex(c: HeavyCtx, p: Progress): CardHeavyIndex {
   if (!c.hydrated) return c.index;
-  const keep = (m: Record<string, number> | undefined, cards: Record<string, unknown> | undefined) => {
+  const keep = (kind: CardHeavyKind, m: Record<string, number> | undefined, cards: Record<string, unknown> | undefined) => {
     if (!m) return undefined;
     const out: Record<string, number> = {};
-    for (const [id, hv] of Object.entries(m)) if (cards?.[id]) out[id] = hv;
+    for (const [id, hv] of Object.entries(m)) if (cards?.[id] || c.pendingFetch.has(`${kind}:${id}`)) out[id] = hv;
     return Object.keys(out).length ? out : undefined;
   };
-  const e = keep(c.index.e, p.edits);
-  const cc = keep(c.index.c, p.custom);
+  const e = keep("e", c.index.e, p.edits);
+  const cc = keep("c", c.index.c, p.custom);
   return { v: 1, rev: c.index.rev, ...(e ? { e } : {}), ...(cc ? { c: cc } : {}) };
 }
 
@@ -252,15 +263,28 @@ function lsProgressFor(c: HeavyCtx, p: Progress, stripTexts: boolean): unknown {
   return c.fallbackRev !== null ? { ...out, cardHeavyFallbackRev: c.fallbackRev } : out;
 }
 
-const lsProgress = (p: Progress, stripTexts: boolean) => lsProgressFor(hc, p, stripTexts);
+function writeLightProgress(c: HeavyCtx, p: Progress, stripTexts: boolean) {
+  // The other tab's whole copy can be the only durable copy until this tab's transaction succeeds.
+  if (c.protectWhole) return true;
+  if (isLive(c) && state.cardHeavyStatus === "error" && c.mode === "synced") {
+    const disk = parseRaw(readRaw(c.ds));
+    if (disk && !readCardHeavyIndex(disk)) return true;
+  }
+  return write(progressKey(c.ds), lsProgressFor(c, p, stripTexts));
+}
 
 /** Every card with a heavy part (a migration, an import or a reset writes them all). */
-function heavyAll(p: Progress) {
+function heavyAll(p: Progress, snapshot: CardHeavyRecord[] = []) {
   const puts: { kind: CardHeavyKind; id: string; fields: CardHeavyFields }[] = [];
   for (const kind of ["e", "c"] as const) {
     for (const [id, item] of Object.entries(cardsOf(p, kind) ?? {})) {
       const f = extractCardHeavy(kind, item);
       if (f) puts.push({ kind, id, fields: f });
+    }
+  }
+  for (const r of snapshot) {
+    if (r.kind === "c" && !p.custom?.[r.id] && p.tombstones?.[`custom:${r.id}`] === undefined) {
+      puts.push({ kind: r.kind, id: r.id, fields: r.fields });
     }
   }
   return puts;
@@ -286,17 +310,23 @@ function setCtxProgress(c: HeavyCtx, p: Progress) {
  * A write went through: the index takes the versions written, and cards merged with fields another tab wrote
  * meanwhile come back into progress (see applyCommitResult in card-heavy-io.ts).
  */
-function applyCommitted(c: HeavyCtx, p: Progress, res: Extract<CardHeavyCommitResult, { ok: true }>, replace: boolean, io: CardHeavyIo) {
-  const out = io.applyCommitResult(c.index, p, isLive(c) ? state.progress : c.latest, res, replace);
+function applyCommitted(c: HeavyCtx, p: Progress, res: Extract<CardHeavyCommitResult, { ok: true }>, replace: boolean, io: CardHeavyIo, startIndex: CardHeavyIndex, startSeq: number) {
+  const out = io.applyCommitResult(c.index, p, isLive(c) ? state.progress : c.latest, res, replace, c.base, startIndex);
+  // Only a transaction planned after the last whole copy arrived may retire that copy.
+  if (startSeq === c.storageSeq) {
+    c.canDelta = false;
+    c.protectWhole = false;
+    c.mode = "synced";
+    c.fallbackRev = null;
+  }
+  c.hydratedRecords = [];
   c.index = out.index;
-  c.mode = "synced";
-  c.fallbackRev = null;
   c.needsReplace = false;
   c.clearJob = false;
   c.legacyMerged = true;
   if (c.pendingFetch.size) {
     // a card this write handed back as stored is read in now; the others keep their last in-sync copy until read
-    const written = new Set(res.records.map((r) => `${r.kind}:${r.id}`));
+    const written = new Set(res.records.filter(r => r.hv >= (out.index[r.kind]?.[r.id] ?? 0)).map((r) => `${r.kind}:${r.id}`));
     for (const k of [...c.pendingFetch.keys()]) {
       if (written.has(k)) {
         c.pendingFetch.delete(k);
@@ -320,8 +350,9 @@ function keepWholeAfterFailure(c: HeavyCtx) {
   // leaving the migrated format: the whole copy supersedes what fb2-card-heavy holds up to the version this tab knows
   const fallbackRev = c.mode === "synced" ? Math.max(c.index.rev, c.fallbackRev ?? 0) : c.fallbackRev;
   const lightOrWhole = vaultSynced.has(c.ds) ? compactProgressForLocalStorage(now) : now;
-  const whole = write(progressKey(c.ds), fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
+  const whole = !c.pendingFetch.size && write(progressKey(c.ds), fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
   if (whole) {
+    c.canDelta ||= c.mode === "synced";
     c.fallbackRev = fallbackRev;
     c.mode = "legacy";
     c.legacyMerged = true;
@@ -370,9 +401,10 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
   if (c.dropped) return "failed";
   const live = isLive(c) ? state.progress : c.latest;
   if (live.datasetId !== c.ds) return "failed";
-  const replace = c.needsReplace || c.mode === "legacy";
+  const migrate = !c.needsReplace && c.mode === "legacy" && !c.canDelta;
+  let replace = c.needsReplace || migrate;
   // replacing everything while another tab's cards are not read in would drop them: later
-  if (replace && !c.needsReplace && c.pendingFetch.size) {
+  if ((replace || c.protectWhole) && !c.needsReplace && c.pendingFetch.size) {
     scheduleHeavyRetry();
     return "failed";
   }
@@ -387,22 +419,42 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
   const jobOp = job !== undefined ? job : replace && c.clearJob ? null : undefined;
   const changes = replace ? [] : io.heavyChangesOf(c.index, c.base, p, new Set(c.pendingFetch.keys()));
   if (!replace && !changes.length && jobOp === undefined) {
+    if (c.pendingFetch.size) { scheduleHeavyRetry(); return "failed"; }
     setBaseFrom(c, p);
-    if (!c.pendingFetch.size) {
-      // nothing (left) to write: a failure shown before is over
-      heavyFailed.delete(c.ds);
-      syncSaveError();
+    if (c.canDelta || c.protectWhole) {
+      c.mode = "synced";
+      c.fallbackRev = null;
+      c.canDelta = c.protectWhole = false;
+      if (!writeLightProgress(c, p, vaultSynced.has(c.ds))) return "failed";
     }
+    heavyFailed.delete(c.ds);
+    syncSaveError();
     return "ok";
   }
-  const res = await (await cardHeavyBackend()).commit({
+  const startIndex = c.index;
+  const startSeq = c.storageSeq;
+  const backend = await cardHeavyBackend();
+  const op = {
     datasetId: c.ds,
-    ...(replace ? { replace: true, puts: heavyAll(p) } : { changes }),
-    minRev: c.index.rev,
+    ...(migrate ? { expectRev: c.hydratedRev } : {}),
+    ...(replace ? { replace: true, puts: heavyAll(p, migrate ? c.hydratedRecords : []) } : { changes }),
+    minRev: Math.max(c.index.rev, c.fallbackRev ?? 0),
     replacedAt: p.replacedAt ?? 0,
     ...(jobOp !== undefined ? { job: jobOp } : {}),
     ...(jobOp !== undefined && opts.guard ? { jobGuard: opts.guard } : {}),
-  });
+  };
+  let res = await backend.commit(op);
+  if (!res.ok && res.conflict && !c.dropped) {
+    const latest = await backend.readDataset(c.ds);
+    if (!latest.ok) { keepWholeAfterFailure(c); return "failed"; }
+    if (c.dropped || (latest.meta?.replacedAt ?? 0) !== op.replacedAt) return "failed";
+    const delta = io.planLegacyConflictChanges(p, c.base, c.hydratedRecords, latest.records);
+    replace = false;
+    res = delta.changes.length || jobOp !== undefined
+      ? await backend.commit({ ...op, replace: false, changes: delta.changes, minRev: latest.meta?.rev ?? 0 })
+      : { ok: true, rev: latest.meta?.rev ?? 0, records: [] };
+    if (res.ok) res.records = [...delta.records, ...res.records];
+  }
   if (c.dropped) return res.ok ? "ok" : "failed";
   if (!res.ok) {
     if (res.jobRejected) {
@@ -420,9 +472,9 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
     const cur = isLive(c) ? state.progress : c.latest;
     setCtxProgress(c, cur === live ? p : mergeBatchInto(io, cur, live, p));
   }
-  applyCommitted(c, p, res, replace, io);
+  applyCommitted(c, p, res, replace, io, startIndex, startSeq);
   heavyFailed.delete(c.ds);
-  const ok = write(progressKey(c.ds), lsProgressFor(c, isLive(c) ? state.progress : c.latest, vaultSynced.has(c.ds)));
+  const ok = writeLightProgress(c, isLive(c) ? state.progress : c.latest, vaultSynced.has(c.ds));
   if (c === hc) storageSaveError = !ok;
   syncSaveError();
   // the light progress and the index not kept (localStorage full): not saved, though the cards are in IndexedDB
@@ -510,7 +562,17 @@ function deleteHeavyOrphans(c: HeavyCtx, orphans: { key: string; hv: number }[])
   if (!orphans.length) return;
   const run = async () => {
     if (c.dropped) return false;
-    const res = await (await cardHeavyBackend()).commit({ datasetId: c.ds, orphans, minRev: c.index.rev, replacedAt: (isLive(c) ? state.progress : c.latest).replacedAt ?? 0 });
+    const backend = await cardHeavyBackend();
+    const p = isLive(c) ? state.progress : c.latest;
+    const remaining = orphans.filter(({ key, hv }) => {
+      const short = key.slice(c.ds.length + 1);
+      const kind = short[0] as CardHeavyKind;
+      const id = short.slice(2);
+      return (c.index[kind]?.[id] ?? -1) < hv && !c.pendingFetch.has(short) &&
+        !(kind === "c" && p.custom?.[id] && !p.tombstones?.[`custom:${id}`]);
+    });
+    if (!remaining.length || c.dropped) return true;
+    const res = await backend.commit({ datasetId: c.ds, orphans: remaining, minRev: c.index.rev, replacedAt: (isLive(c) ? state.progress : c.latest).replacedAt ?? 0 });
     return res.ok;
   };
   heavyChain = heavyChain.then(run, run).catch(() => false);
@@ -527,25 +589,34 @@ function deleteHeavyOrphans(c: HeavyCtx, orphans: { key: string; hv: number }[])
  */
 function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { acceptMissing?: boolean }): Promise<void> {
   const ds = c.ds;
+  c.rawSeen = rawText;
   return (async () => {
     await heavyChain;
     if (c !== hc) return;
     const nowText = readRaw(ds);
-    if (nowText !== rawText) {
+    if (nowText !== c.rawSeen) {
       const raw = parseRaw(nowText);
       const index = readCardHeavyIndex(raw);
       c.mode = index ? "synced" : "legacy";
       c.index = index ?? { v: 1, rev: 0 };
       c.fallbackRev = index ? null : readCardHeavyFallbackRev(raw);
-      state = { ...state, progress: sanitizeProgress(raw, ds) };
+      state = { ...state, progress: { ...sanitizeProgress(raw, ds), texts: state.progress.texts, essays: state.progress.essays } };
       c.latest = state.progress;
     }
     void hydrateVaultForDataset(ds);
     const io = await loadCardHeavyIo();
     ioLoaded = io;
-    const res = await (await cardHeavyBackend()).readDataset(ds);
-    if (c !== hc || state.progress.datasetId !== ds) return;
-    const index = c.mode === "synced" ? c.index : null;
+    const backend = await cardHeavyBackend();
+    let res: CardHeavyRead;
+    let index: CardHeavyIndex | null;
+    for (let attempt = 0; ; attempt++) {
+      const seq = c.storageSeq;
+      index = c.mode === "synced" ? c.index : null;
+      res = await backend.readDataset(ds);
+      if (!isLive(c)) return;
+      if (seq === c.storageSeq) break;
+      if (attempt >= 4) await new Promise(resolve => setTimeout(resolve, 10));
+    }
     if (!res.ok) {
       if (index) {
         heavyProblem = "read";
@@ -554,6 +625,7 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
         syncSaveError();
       } else {
         // the whole progress is in memory: kept in localStorage until IndexedDB can be read
+        setBaseFrom(c, state.progress);
         state = { ...state, cardHeavyStatus: "ready" };
         emit();
       }
@@ -572,11 +644,28 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
     heavyProblem = null;
     state = { ...state, progress: merged.progress, cardHeavyStatus: "ready" };
     c.latest = merged.progress;
+    setBaseFrom(c, merged.progress);
+    if (index && c.legacyResave) {
+      const light = compactCardHeavyForLocalStorage(state.progress, index);
+      const stored = io.mergeHydratedCards(light, res, index);
+      setBaseFrom(c, stored.progress);
+      c.seen = null;
+      void commitHeavy(undefined, c);
+    }
     if (index) {
       c.mode = "synced";
-      setBaseFrom(c, merged.progress);
     } else {
+      const sameGeneration = (res.meta?.replacedAt ?? 0) === (state.progress.replacedAt ?? 0);
+      c.hydratedRecords = sameGeneration ? res.records : [];
+      c.hydratedRev = sameGeneration ? res.meta?.rev ?? 0 : 0;
       c.legacyMerged = true;
+    }
+    if (c.pendingLocalPatch.length) {
+      c.latest = io.applyHeavyPatch(merged.progress, c.pendingLocalPatch);
+      state = { ...state, progress: c.latest };
+      c.pendingLocalPatch = [];
+      c.seen = null;
+      if (index) void commitHeavy(undefined, c);
     }
     emit();
     if (!index) {
@@ -585,12 +674,12 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
     } else if (opts?.acceptMissing) {
       // the loss accepted: what is there now is written back whole, with a meta of its own version and progress
       // generation, so the next load finds the database consistent with the index (and not the error state again)
-      if (loadedId === ds) storageSaveError = !write(progressKey(ds), lsProgress(state.progress, vaultSynced.has(ds)));
+      if (loadedId === ds) storageSaveError = !writeLightProgress(c, state.progress, vaultSynced.has(ds));
       c.needsReplace = true;
       c.clearJob = false;
       void commitHeavy(undefined, c);
     } else {
-      if (merged.recovered && loadedId === ds) storageSaveError = !write(progressKey(ds), lsProgress(state.progress, vaultSynced.has(ds)));
+      if ((merged.recovered || c.legacyResave) && loadedId === ds) storageSaveError = !writeLightProgress(c, state.progress, vaultSynced.has(ds));
       deleteHeavyOrphans(c, merged.orphans);
     }
     syncSaveError();
@@ -605,7 +694,12 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
 function adoptStoredProgress(ds: string, rawText: string | null, progress: Progress, opts?: { drop?: boolean; acceptMissing?: boolean }): boolean {
   datasetGen++;
   if (opts?.drop) hc.dropped = true;
+  return restartCardHeavyHydration(ds, rawText, progress, opts);
+}
+
+function restartCardHeavyHydration(ds: string, rawText: string | null, progress: Progress, opts?: { acceptMissing?: boolean }, patches: HeavyCtx["pendingLocalPatch"] = []): boolean {
   const c = newCtx(ds, progress);
+  c.pendingLocalPatch = patches;
   const parsed = parseRaw(rawText);
   const index = cardHeavyAvailable() ? readCardHeavyIndex(parsed) : null;
   c.mode = index ? "synced" : "legacy";
@@ -728,7 +822,7 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
           emit();
         }
         if (loadedId === datasetId) {
-          storageSaveError = !write(progressKey(datasetId), lsProgress(state.progress, true));
+          storageSaveError = !writeLightProgress(hc, state.progress, true);
           syncSaveError();
         }
       }
@@ -814,16 +908,16 @@ export function flush(opts?: { skipHeavy?: boolean }) {
     if (typeof indexedDB !== "undefined") {
       if (vaultSynced.has(p.datasetId) || clearAll || clearTexts || clearEssays) {
         if (shouldWriteHeavy) void queueHeavySave(p, { clear: clearAll, clearTexts, clearEssays });
-        progressOk = write(progressKey(p.datasetId), lsProgress(p, true));
+        progressOk = writeLightProgress(hc, p, true);
       } else {
-        progressOk = write(progressKey(p.datasetId), lsProgress(p, false));
+        progressOk = writeLightProgress(hc, p, false);
         if (!progressOk) {
           if (!opts?.skipHeavy) void queueHeavySave(p);
-          progressOk = write(progressKey(p.datasetId), lsProgress(p, true));
+          progressOk = writeLightProgress(hc, p, true);
         }
       }
     } else {
-      progressOk = write(progressKey(p.datasetId), lsProgress(p, false));
+      progressOk = writeLightProgress(hc, p, false);
     }
     // the cards' own content: to IndexedDB (a migration first when it is still in the whole format)
     if (cardHeavyAvailable() && state.cardHeavyStatus === "ready" && hc.ds === p.datasetId) {
@@ -1026,7 +1120,40 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       const merged = mergeTabCustomData(prev, incoming);
       const incomingIndex = cardHeavyAvailable() ? readCardHeavyIndex(raw) : null;
       let withCards = { progress: merged, resave: false };
-      if (incomingIndex && state.cardHeavyStatus === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, incoming);
+      const fallback = readCardHeavyFallbackRev(raw);
+      const status = state.cardHeavyStatus;
+      if ((status === "error" && !incomingIndex && fallback !== null) || (status === "ready" && !hc.hydrated && incomingIndex)) {
+        const patches = status === "ready" && ioLoaded ? ioLoaded.captureHeavyPatch(hc.base, prev) : hc.pendingLocalPatch;
+        restartCardHeavyHydration(prev.datasetId, e.newValue, syncFavorites({ ...merged, texts, essays }), undefined, patches);
+        emit();
+        return;
+      }
+      if (status === "hydrating") {
+        hc.storageSeq++;
+        hc.rawSeen = e.newValue;
+        if (!incomingIndex && fallback !== null && (hc.mode === "legacy" || fallback >= hc.index.rev)) {
+          hc.mode = "legacy";
+          hc.fallbackRev = fallback;
+        } else if (!incomingIndex && hc.mode === "synced") hc.legacyResave = true;
+      }
+      if (!incomingIndex && status === "ready" && ioLoaded && (hc.mode === "synced" || hc.canDelta)) {
+        const unseen = new Set(Object.keys(merged.custom ?? {}).filter(id => !incoming.custom?.[id]));
+        withCards = ioLoaded.reattachCards(prev, merged, hc.index, hc.index, hc.base, unseen, { fallbackRev: fallback, pending: hc.pendingFetch });
+        hc.seen = null;
+        if (fallback !== null) {
+          hc.storageSeq++;
+          hc.canDelta = true;
+          hc.protectWhole = hc.pendingFetch.size > 0;
+          if (!hc.protectWhole) {
+            hc.mode = "legacy";
+            hc.fallbackRev = Math.max(fallback, hc.index.rev);
+          }
+        }
+      } else if (!incomingIndex && status === "ready" && !hc.hydrated && ioLoaded) {
+        withCards.progress = ioLoaded.applyHeavyPatch(merged, ioLoaded.captureHeavyPatch(hc.base, prev));
+        setBaseFrom(hc, merged);
+        if (fallback !== null) hc.fallbackRev = Math.max(hc.fallbackRev ?? 0, fallback);
+      } else if (incomingIndex && state.cardHeavyStatus === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, incoming);
       else if (incomingIndex && !hc.hydrated && incomingIndex.rev >= hc.index.rev) {
         // still reading back: the newer index is the one to read with
         hc.mode = "synced";
@@ -1044,7 +1171,8 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       emit();
       // this tab held changes the other tab had not seen yet: write the merged copy so both tabs settle on it
       // (the whole format from a tab not yet migrated: its card content goes to IndexedDB too)
-      if ((merged !== incoming || withCards.resave || (!incomingIndex && hc.mode === "synced")) && loadedId === prev.datasetId) scheduleSave("progress");
+      if (hc.protectWhole) void commitHeavy(undefined, hc);
+      else if (status === "ready" && (merged !== incoming || withCards.resave || (!incomingIndex && hc.mode === "synced")) && loadedId === prev.datasetId) scheduleSave("progress");
       if (typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
       return;
     } else {
@@ -1069,6 +1197,7 @@ function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyInd
   const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen);
   c.index = out.index;
   c.seen = null;
+  for (const [k, v] of c.pendingFetch) if (out.index[v.kind]?.[v.id] === undefined) c.pendingFetch.delete(k);
   if (out.fetch.length) {
     // each entry a new object: a read already under way leaves a card announced again meanwhile still to read
     for (const f of out.fetch) c.pendingFetch.set(`${f.kind}:${f.id}`, { kind: f.kind, id: f.id });
@@ -1111,9 +1240,19 @@ async function fetchPending(c: HeavyCtx): Promise<boolean> {
     scheduleHeavyRetry();
     return false;
   }
-  for (const [k, v] of entries) if (c.pendingFetch.get(k) === v) c.pendingFetch.delete(k);
+  const found = new Map(res.records.map(r => [`${r.kind}:${r.id}`, r]));
+  const active = entries.filter(([key, token]) => {
+    if (c.pendingFetch.get(key) !== token) return false;
+    const listed = c.index[token.kind]?.[token.id];
+    const record = found.get(key);
+    if (record && listed !== undefined && record.hv < listed) { scheduleHeavyRetry(); return false; }
+    c.pendingFetch.delete(key);
+    if (listed === undefined) return false;
+    if (record && record.hv > listed) c.index = { ...c.index, rev: Math.max(c.index.rev, record.hv), [token.kind]: { ...c.index[token.kind], [token.id]: record.hv } };
+    return true;
+  }).map(([, token]) => token);
   const bases = new Map(list.map(({ kind, id }) => [`${kind}:${id}`, c.base[kind].get(id)]));
-  const out = io.mergeFetchedCards(state.progress, list, res.records, bases);
+  const out = io.mergeFetchedCards(state.progress, active, res.records, bases);
   if (out) {
     for (const [k, v] of out.base) {
       const kind = k.slice(0, 1) as CardHeavyKind;
@@ -1247,7 +1386,8 @@ export const store = {
   retryCardHeavy(opts?: { acceptMissing?: boolean }) {
     const ds = loadedId;
     if (!ds || state.cardHeavyStatus !== "error") return;
-    adoptStoredProgress(ds, readRaw(ds), state.progress, opts);
+    datasetGen++;
+    restartCardHeavyHydration(ds, readRaw(ds), state.progress, opts, hc.pendingLocalPatch);
     syncSaveError();
     emit();
   },
