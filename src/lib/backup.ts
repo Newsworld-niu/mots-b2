@@ -71,7 +71,14 @@ export async function downloadRawBackupFile(json: string, name: string, successT
 }
 
 export async function downloadBackupFile(): Promise<void> {
-  const json = await exportBackupAsync();
+  let json: string;
+  try {
+    // the learner's own copy: what is in memory, even when it could not be saved on this device (a rescue)
+    json = await exportBackupAsync({ allowUnsaved: true });
+  } catch (e) {
+    toast((e as Error)?.message || "备份导出失败，请稍后再试", "warn");
+    return;
+  }
   const blob = new Blob([json], { type: "application/json" });
   const name = `atlas-du-francais-backup-${dayKey()}.json`;
   if (isNative()) {

@@ -14,6 +14,23 @@ import {
   purgeTombstonedCustomWords,
   withCustomFields,
 } from "./custom-merge";
+import {
+  cardHeavyAvailable,
+  cardHeavyBackend,
+  cardHeavyKey,
+  compactCardHeavyForLocalStorage,
+  extractCardHeavy,
+  readCardHeavyIndex,
+  readCardHeavyFallbackRev,
+  loadCardHeavyIo,
+  stripCardHeavy,
+  type CardHeavyCommitResult,
+  type CardHeavyFields,
+  type CardHeavyIndex,
+  type CardHeavyKind,
+  type JobGuard,
+  type StoredJob,
+} from "./card-heavy";
 import { sanitizeProgress, sanitizeSettings } from "./sanitize";
 import {
   SETTINGS_KEY,
@@ -26,8 +43,10 @@ import {
   syncFavorites,
   type Deck,
   type Progress,
+  type CustomWord,
   type Settings,
   type State,
+  type WordEdit,
 } from "./types";
 import {
   getHeavy,
@@ -64,6 +83,7 @@ let state: State = {
   progress: emptyProgress("word-atlas-open"),
   settings: sanitizeSettings(read(SETTINGS_KEY)),
   saveError: false,
+  cardHeavyStatus: "ready",
 };
 const listeners = new Set<() => void>();
 let saveTimer: number | undefined;
@@ -85,6 +105,549 @@ const pendingClearEssays = new Set<string>();
 let storageSaveError = false;
 let vaultSaveError = false;
 
+/* ---------- the learner's own card content in IndexedDB (fb2-card-heavy, see card-heavy.ts) ---------- */
+
+/**
+ * How one opened word list's card content is kept. A new one each time a word list is opened or its progress
+ * replaced: a write still queued for the one before finishes on its own when the word list was only left (with the
+ * progress it was handed), and is dropped when its progress was replaced.
+ */
+interface HeavyCtx {
+  ds: string;
+  /**
+   * "synced": the heavy parts of the cards live in fb2-card-heavy and localStorage keeps the light part with the
+   * index; "legacy": the whole progress goes to localStorage (not migrated yet, IndexedDB failing, or just replaced).
+   */
+  mode: "legacy" | "synced";
+  /** What fb2-card-heavy holds, as far as this tab knows: the truth up to `index.rev`. */
+  index: CardHeavyIndex;
+  /** Each card as last in sync with fb2-card-heavy: a card still the same object needs no comparing. */
+  base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>;
+  /** The edits / custom objects last compared: unchanged, nothing to write. */
+  seen: { edits: Progress["edits"]; custom: Progress["custom"] } | null;
+  /** Read back (and merged) from fb2-card-heavy: writes may go there. */
+  hydrated: boolean;
+  /** Whole progress may replace the IndexedDB copy only after that copy was read (and merged) once, or progress was replaced. */
+  legacyMerged: boolean;
+  needsReplace: boolean;
+  /** That replace drops the word list's batch job too (a reset, an import, a snapshot restored). */
+  clearJob: boolean;
+  retryAt: number;
+  /** Progress replaced since: nothing more of this one is written. */
+  dropped: boolean;
+  /** The progress last handed to a save: what a write still queued when the word list is left writes. */
+  latest: Progress;
+  /**
+   * Cards another tab wrote (newer than this tab holds) not read in yet (keys `kind:id`; an entry is replaced when a
+   * newer version is announced meanwhile). Until read, this tab takes nothing of them off and does not export.
+   */
+  pendingFetch: Map<string, { kind: CardHeavyKind; id: string }>;
+  /**
+   * In "legacy" mode after a failed write of a word list already migrated: the version of fb2-card-heavy the whole
+   * progress in localStorage supersedes (kept there as `cardHeavyFallbackRev`, so a reload before the next write
+   * succeeds never brings back older records of what was deleted meanwhile). Null otherwise.
+   */
+  fallbackRev: number | null;
+}
+
+const newCtx = (ds: string, p: Progress): HeavyCtx => ({
+  ds,
+  mode: "legacy",
+  index: { v: 1, rev: 0 },
+  base: { e: new Map(), c: new Map() },
+  seen: null,
+  hydrated: false,
+  legacyMerged: false,
+  needsReplace: false,
+  clearJob: false,
+  retryAt: 0,
+  dropped: false,
+  latest: p,
+  pendingFetch: new Map(),
+  fallbackRev: null,
+});
+
+let hc: HeavyCtx = newCtx(state.progress.datasetId, state.progress);
+let heavyChain: Promise<boolean> = Promise.resolve(true);
+let heavyHydration: Promise<void> = Promise.resolve();
+type CardHeavyIo = Awaited<ReturnType<typeof loadCardHeavyIo>>;
+/** The IndexedDB side once loaded (the first read of a word list loads it). */
+let ioLoaded: CardHeavyIo | null = null;
+/** Word lists whose card content could be kept nowhere (shown until a later write of theirs succeeds). */
+const heavyFailed = new Set<string>();
+/** Why the card content is not read back: the read failed, or the database cannot be the copy the index describes. */
+let heavyProblem: "read" | "missing" | null = null;
+let heavyRetryTimer: number | undefined;
+/** Bumped when another word list is opened or progress replaced (see waitHydrated). */
+let datasetGen = 0;
+const batchInvalidators = new Set<(reason: "dataset" | "replaced") => void>();
+
+function invalidateBatches(reason: "dataset" | "replaced") {
+  batchInvalidators.forEach((f) => {
+    try {
+      f(reason);
+    } catch {
+      /* a listener's own failure is not the store's */
+    }
+  });
+}
+
+const cardsOf = (p: Progress, kind: CardHeavyKind): Record<string, WordEdit | CustomWord> | undefined => (kind === "e" ? p.edits : p.custom);
+/** Whether `c` is the open word list's, with its progress in memory. */
+const isLive = (c: HeavyCtx) => c === hc && !c.dropped && state.progress.datasetId === c.ds;
+
+function readRaw(ds: string): string | null {
+  try {
+    return localStorage.getItem(progressKey(ds));
+  } catch {
+    return null;
+  }
+}
+
+function parseRaw(text: string | null): unknown {
+  if (!text) return null;
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+function setBaseFrom(c: HeavyCtx, p: Progress) {
+  const next: HeavyCtx["base"] = { e: new Map(Object.entries(p.edits ?? {})), c: new Map(Object.entries(p.custom ?? {})) };
+  // cards still to be read in keep their last in-sync copy (what this tab changed is told from it)
+  for (const k of c.pendingFetch.keys()) keepBase(next, c.base, k);
+  c.base = next;
+  c.seen = { edits: p.edits, custom: p.custom };
+}
+
+/** Put `from`'s in-sync copy of card `key` (`kind:id`) into `into` (none: none). */
+function keepBase(into: HeavyCtx["base"], from: HeavyCtx["base"], key: string) {
+  const kind = key.slice(0, 1) as CardHeavyKind;
+  const id = key.slice(2);
+  const b = from[kind].get(id);
+  if (b === undefined) into[kind].delete(id);
+  else into[kind].set(id, b);
+}
+
+/** The index as written to localStorage: once everything is read back, only the words still there. */
+function lsCardIndex(c: HeavyCtx, p: Progress): CardHeavyIndex {
+  if (!c.hydrated) return c.index;
+  const keep = (m: Record<string, number> | undefined, cards: Record<string, unknown> | undefined) => {
+    if (!m) return undefined;
+    const out: Record<string, number> = {};
+    for (const [id, hv] of Object.entries(m)) if (cards?.[id]) out[id] = hv;
+    return Object.keys(out).length ? out : undefined;
+  };
+  const e = keep(c.index.e, p.edits);
+  const cc = keep(c.index.c, p.custom);
+  return { v: 1, rev: c.index.rev, ...(e ? { e } : {}), ...(cc ? { c: cc } : {}) };
+}
+
+/** What localStorage gets for `p`: texts / essays out once the vault has them, card content out once fb2-card-heavy has it. */
+function lsProgressFor(c: HeavyCtx, p: Progress, stripTexts: boolean): unknown {
+  const out = stripTexts ? compactProgressForLocalStorage(p) : p;
+  if (c.mode === "synced" && cardHeavyAvailable()) return compactCardHeavyForLocalStorage(out, lsCardIndex(c, p));
+  // the whole copy after a failed write: it says which stored version it supersedes (see HeavyCtx.fallbackRev)
+  return c.fallbackRev !== null ? { ...out, cardHeavyFallbackRev: c.fallbackRev } : out;
+}
+
+const lsProgress = (p: Progress, stripTexts: boolean) => lsProgressFor(hc, p, stripTexts);
+
+/** Every card with a heavy part (a migration, an import or a reset writes them all). */
+function heavyAll(p: Progress) {
+  const puts: { kind: CardHeavyKind; id: string; fields: CardHeavyFields }[] = [];
+  for (const kind of ["e", "c"] as const) {
+    for (const [id, item] of Object.entries(cardsOf(p, kind) ?? {})) {
+      const f = extractCardHeavy(kind, item);
+      if (f) puts.push({ kind, id, fields: f });
+    }
+  }
+  return puts;
+}
+
+/** Whether a commit would write anything (cheap: the edits / custom objects are compared first; a failed write always retries). */
+function heavyPending(c: HeavyCtx, p: Progress) {
+  if (c.needsReplace || c.mode === "legacy" || heavyFailed.has(c.ds) || c.pendingFetch.size > 0) return true;
+  return !c.seen || c.seen.edits !== p.edits || c.seen.custom !== p.custom;
+}
+
+/** Put a new progress of `c`'s word list where it lives: memory when open, else what a queued write of it writes. */
+function setCtxProgress(c: HeavyCtx, p: Progress) {
+  if (isLive(c)) {
+    state = { ...state, progress: p };
+    emit();
+  } else {
+    c.latest = p;
+  }
+}
+
+/**
+ * A write went through: the index takes the versions written, and cards merged with fields another tab wrote
+ * meanwhile come back into progress (see applyCommitResult in card-heavy-io.ts).
+ */
+function applyCommitted(c: HeavyCtx, p: Progress, res: Extract<CardHeavyCommitResult, { ok: true }>, replace: boolean, io: CardHeavyIo) {
+  const out = io.applyCommitResult(c.index, p, isLive(c) ? state.progress : c.latest, res, replace);
+  c.index = out.index;
+  c.mode = "synced";
+  c.fallbackRev = null;
+  c.needsReplace = false;
+  c.clearJob = false;
+  c.legacyMerged = true;
+  if (c.pendingFetch.size) {
+    // a card this write handed back as stored is read in now; the others keep their last in-sync copy until read
+    const written = new Set(res.records.map((r) => `${r.kind}:${r.id}`));
+    for (const k of [...c.pendingFetch.keys()]) {
+      if (written.has(k)) {
+        c.pendingFetch.delete(k);
+        continue;
+      }
+      keepBase(out.base, c.base, k);
+    }
+  }
+  c.base = out.base;
+  c.seen = { edits: p.edits, custom: p.custom };
+  if (out.progress) {
+    setCtxProgress(c, out.progress);
+    c.seen = null;
+    if (out.resave && isLive(c)) scheduleSave("progress");
+  }
+}
+
+/** A write failed: keep the whole progress in localStorage meanwhile when it fits (read back as the older format), else say so. */
+function keepWholeAfterFailure(c: HeavyCtx) {
+  const now = isLive(c) ? state.progress : c.latest;
+  // leaving the migrated format: the whole copy supersedes what fb2-card-heavy holds up to the version this tab knows
+  const fallbackRev = c.mode === "synced" ? Math.max(c.index.rev, c.fallbackRev ?? 0) : c.fallbackRev;
+  const lightOrWhole = vaultSynced.has(c.ds) ? compactProgressForLocalStorage(now) : now;
+  const whole = write(progressKey(c.ds), fallbackRev !== null ? { ...lightOrWhole, cardHeavyFallbackRev: fallbackRev } : lightOrWhole);
+  if (whole) {
+    c.fallbackRev = fallbackRev;
+    c.mode = "legacy";
+    c.legacyMerged = true;
+    heavyFailed.delete(c.ds);
+  } else {
+    heavyFailed.add(c.ds);
+  }
+  c.retryAt = Date.now() + 15_000;
+  scheduleHeavyRetry();
+  syncSaveError();
+}
+
+/** After a failed write, try again a little later even when nothing changes meanwhile. */
+function scheduleHeavyRetry() {
+  if (typeof window === "undefined" || heavyRetryTimer !== undefined) return;
+  heavyRetryTimer = window.setTimeout(() => {
+    heavyRetryTimer = undefined;
+    if (heavyFailed.has(hc.ds) || (hc.mode === "legacy" && hc.legacyMerged) || hc.pendingFetch.size > 0) {
+      progressDirty = true;
+      flush();
+    }
+  }, 15_500);
+}
+
+/** How a write of card content ended: kept, refused because another tab holds the batch job now, or failed. */
+export type CardCommitOutcome = "ok" | "rejected" | "failed";
+
+/**
+ * A batch of card content to write with its job: given the word list's progress when the write's turn comes, the
+ * progress with the batch on it (null: nothing new) and the job to keep with it.
+ */
+export type BatchPrepare = (p: Progress) => { next: Progress | null; job: StoredJob };
+
+/**
+ * One write of `c`'s cards (see commitHeavy). With `prepare`, the progress written is the one it returns (a batch put
+ * on the cards) and it is put into memory only once the write went through; with a guard, a write refused because the
+ * stored job is not the one expected changes nothing (neither the database nor memory).
+ */
+async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard?: JobGuard; prepare?: BatchPrepare }): Promise<CardCommitOutcome> {
+  if (c.dropped || !c.hydrated || !cardHeavyAvailable()) return "failed";
+  if (c.mode === "legacy" && !c.legacyMerged && !c.needsReplace) return "failed";
+  // cards another tab wrote are read in first (a read that failed before is tried again)
+  if (c.pendingFetch.size && !c.needsReplace) await fetchPending(c);
+  if (c.dropped) return "failed";
+  const io = ioLoaded ?? (ioLoaded = await loadCardHeavyIo());
+  if (c.dropped) return "failed";
+  const live = isLive(c) ? state.progress : c.latest;
+  if (live.datasetId !== c.ds) return "failed";
+  const replace = c.needsReplace || c.mode === "legacy";
+  // replacing everything while another tab's cards are not read in would drop them: later
+  if (replace && !c.needsReplace && c.pendingFetch.size) {
+    scheduleHeavyRetry();
+    return "failed";
+  }
+  let p = live;
+  let job = opts.job;
+  if (opts.prepare) {
+    // planned on progress as it is now (no await between this and the write's start)
+    const r = opts.prepare(live);
+    job = r.job;
+    if (r.next) p = r.next;
+  }
+  const jobOp = job !== undefined ? job : replace && c.clearJob ? null : undefined;
+  const changes = replace ? [] : io.heavyChangesOf(c.index, c.base, p, new Set(c.pendingFetch.keys()));
+  if (!replace && !changes.length && jobOp === undefined) {
+    setBaseFrom(c, p);
+    if (!c.pendingFetch.size) {
+      // nothing (left) to write: a failure shown before is over
+      heavyFailed.delete(c.ds);
+      syncSaveError();
+    }
+    return "ok";
+  }
+  const res = await (await cardHeavyBackend()).commit({
+    datasetId: c.ds,
+    ...(replace ? { replace: true, puts: heavyAll(p) } : { changes }),
+    minRev: c.index.rev,
+    replacedAt: p.replacedAt ?? 0,
+    ...(jobOp !== undefined ? { job: jobOp } : {}),
+    ...(jobOp !== undefined && opts.guard ? { jobGuard: opts.guard } : {}),
+  });
+  if (c.dropped) return res.ok ? "ok" : "failed";
+  if (!res.ok) {
+    if (res.jobRejected) {
+      // another tab holds the job: nothing was written, and memory never had the batch. This tab's own changes
+      // (made meanwhile) are still to write: the next save writes them, without the job.
+      if (isLive(c) && heavyPending(c, state.progress)) scheduleSave("progress");
+      return "rejected";
+    }
+    // progress replaced in another tab (stale): its write takes over
+    if (!res.stale) keepWholeAfterFailure(c);
+    return "failed";
+  }
+  if (p !== live) {
+    // the batch is kept: now it goes into memory (on progress as it is now: what the learner changed meanwhile stays)
+    const cur = isLive(c) ? state.progress : c.latest;
+    setCtxProgress(c, cur === live ? p : mergeBatchInto(io, cur, live, p));
+  }
+  applyCommitted(c, p, res, replace, io);
+  heavyFailed.delete(c.ds);
+  const ok = write(progressKey(c.ds), lsProgressFor(c, isLive(c) ? state.progress : c.latest, vaultSynced.has(c.ds)));
+  if (c === hc) storageSaveError = !ok;
+  syncSaveError();
+  // the light progress and the index not kept (localStorage full): not saved, though the cards are in IndexedDB
+  return ok ? "ok" : "failed";
+}
+
+/**
+ * A batch written on `live` (giving `written`), put on progress as it is now (`cur`): each card the batch changed takes
+ * the batch's fields except those the learner changed since `live` (theirs stay); an own word deleted meanwhile stays
+ * deleted. The light parts are `cur`'s.
+ */
+function mergeBatchInto(io: CardHeavyIo, cur: Progress, live: Progress, written: Progress): Progress {
+  let out = cur;
+  for (const kind of ["e", "c"] as const) {
+    const w = cardsOf(written, kind) ?? {};
+    const l = cardsOf(live, kind) ?? {};
+    let next: Record<string, WordEdit | CustomWord> | null = null;
+    for (const id of new Set([...Object.keys(w), ...Object.keys(l)])) {
+      if (w[id] === l[id]) continue;
+      const now = (next ?? cardsOf(out, kind))?.[id];
+      if (kind === "c" && !now) continue;
+      const merged = io.rebaseCardHeavy(kind, extractCardHeavy(kind, now), extractCardHeavy(kind, l[id]), extractCardHeavy(kind, w[id]));
+      const value = { ...(now ? stripCardHeavy(kind, now) : {}), ...merged.fields } as WordEdit & CustomWord;
+      next ??= { ...(cardsOf(out, kind) ?? {}) };
+      if (kind === "c" || Object.keys(value).length) next[id] = value;
+      else delete next[id];
+    }
+    if (!next) continue;
+    if (kind === "e") {
+      if (Object.keys(next).length) out = { ...out, edits: next as Record<string, WordEdit> };
+      else {
+        const { edits: _drop, ...rest } = out;
+        void _drop;
+        out = rest as Progress;
+      }
+    } else out = { ...out, custom: next as Record<string, CustomWord> };
+  }
+  return out;
+}
+
+/** Queue `run` after the card writes before it (one at a time). */
+function chainHeavy<T>(run: () => Promise<T>, fallback: T): Promise<T> {
+  const op = heavyChain.then(run, run);
+  heavyChain = op.then(
+    () => true,
+    () => false,
+  );
+  return op.catch(() => fallback);
+}
+
+/**
+ * Write the cards changed since they were last in sync to fb2-card-heavy (one transaction, with the batch job when
+ * given; each card's changed fields merged into the latest stored record, the version given out inside it), then the
+ * light progress and the new index to localStorage. Writes run one after another; each takes its word list's
+ * progress as it is when its turn comes (the open one's memory, or what it was handed when the word list was left).
+ * False when nothing could be kept (the whole progress then goes to localStorage when it fits, so nothing is lost, and
+ * a failure is shown when it does not), when progress was replaced meanwhile, or when a guarded job was refused.
+ */
+function commitHeavy(job?: StoredJob | null, c: HeavyCtx = hc, jobGuard?: JobGuard): Promise<boolean> {
+  return commitHeavyOutcome(c, { job, guard: jobGuard }).then((o) => o === "ok");
+}
+
+function commitHeavyOutcome(c: HeavyCtx, opts: { job?: StoredJob | null; guard?: JobGuard; prepare?: BatchPrepare }): Promise<CardCommitOutcome> {
+  return chainHeavy(() => runHeavyCommit(c, opts), "failed" as CardCommitOutcome);
+}
+
+/**
+ * A batch onto the cards with its job, as one write: the learner's own changes not saved yet go first (without the
+ * job: they are kept whatever becomes of the batch), then the batch is planned on progress as it is then and written
+ * with the job (guarded). Memory gets the batch only once that write went through.
+ */
+function commitBatchHeavy(c: HeavyCtx, prepare: BatchPrepare, guard: JobGuard): Promise<CardCommitOutcome> {
+  return chainHeavy(async () => {
+    const live = isLive(c) ? state.progress : c.latest;
+    if (heavyPending(c, live)) {
+      const own = await runHeavyCommit(c, {});
+      if (own !== "ok") return own;
+    }
+    return runHeavyCommit(c, { guard, prepare });
+  }, "failed" as CardCommitOutcome);
+}
+
+/** Drop records nothing lists any more (left by a tab closed between its IndexedDB and localStorage writes), each only while still at that version. */
+function deleteHeavyOrphans(c: HeavyCtx, orphans: { key: string; hv: number }[]) {
+  if (!orphans.length) return;
+  const run = async () => {
+    if (c.dropped) return false;
+    const res = await (await cardHeavyBackend()).commit({ datasetId: c.ds, orphans, minRev: c.index.rev, replacedAt: (isLive(c) ? state.progress : c.latest).replacedAt ?? 0 });
+    return res.ok;
+  };
+  heavyChain = heavyChain.then(run, run).catch(() => false);
+}
+
+/**
+ * Read the word list's card content back from fb2-card-heavy into progress, once writes still queued (of this word
+ * list opened before) are done: localStorage is read again then, as they may have moved its index on. With an index
+ * (the migrated format), the database must be the copy it describes (else the error state: nothing is overwritten,
+ * exported or synced; `acceptMissing` reads on with what is there); records it lists, or written after it (a tab
+ * closed between the two writes), go into their cards; the rest are orphans. Without one (the older, whole format):
+ * records fill only cards that have no heavy part at all and only from the same progress generation; then everything
+ * is migrated (one transaction) and localStorage compacted.
+ */
+function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { acceptMissing?: boolean }): Promise<void> {
+  const ds = c.ds;
+  return (async () => {
+    await heavyChain;
+    if (c !== hc) return;
+    const nowText = readRaw(ds);
+    if (nowText !== rawText) {
+      const raw = parseRaw(nowText);
+      const index = readCardHeavyIndex(raw);
+      c.mode = index ? "synced" : "legacy";
+      c.index = index ?? { v: 1, rev: 0 };
+      c.fallbackRev = index ? null : readCardHeavyFallbackRev(raw);
+      state = { ...state, progress: sanitizeProgress(raw, ds) };
+      c.latest = state.progress;
+    }
+    void hydrateVaultForDataset(ds);
+    const io = await loadCardHeavyIo();
+    ioLoaded = io;
+    const res = await (await cardHeavyBackend()).readDataset(ds);
+    if (c !== hc || state.progress.datasetId !== ds) return;
+    const index = c.mode === "synced" ? c.index : null;
+    if (!res.ok) {
+      if (index) {
+        heavyProblem = "read";
+        state = { ...state, cardHeavyStatus: "error" };
+        emit();
+        syncSaveError();
+      } else {
+        // the whole progress is in memory: kept in localStorage until IndexedDB can be read
+        state = { ...state, cardHeavyStatus: "ready" };
+        emit();
+      }
+      return;
+    }
+    if (index && !opts?.acceptMissing && !io.cardHeavyConsistent(state.progress, res, index)) {
+      heavyProblem = "missing";
+      state = { ...state, cardHeavyStatus: "error" };
+      emit();
+      syncSaveError();
+      return;
+    }
+    const merged = io.mergeHydratedCards(state.progress, res, index, index ? null : c.fallbackRev);
+    c.index = merged.index;
+    c.hydrated = true;
+    heavyProblem = null;
+    state = { ...state, progress: merged.progress, cardHeavyStatus: "ready" };
+    c.latest = merged.progress;
+    if (index) {
+      c.mode = "synced";
+      setBaseFrom(c, merged.progress);
+    } else {
+      c.legacyMerged = true;
+    }
+    emit();
+    if (!index) {
+      // migrate: every card's heavy part into IndexedDB, then the light progress into localStorage
+      void commitHeavy(undefined, c);
+    } else if (opts?.acceptMissing) {
+      // the loss accepted: what is there now is written back whole, with a meta of its own version and progress
+      // generation, so the next load finds the database consistent with the index (and not the error state again)
+      if (loadedId === ds) storageSaveError = !write(progressKey(ds), lsProgress(state.progress, vaultSynced.has(ds)));
+      c.needsReplace = true;
+      c.clearJob = false;
+      void commitHeavy(undefined, c);
+    } else {
+      if (merged.recovered && loadedId === ds) storageSaveError = !write(progressKey(ds), lsProgress(state.progress, vaultSynced.has(ds)));
+      deleteHeavyOrphans(c, merged.orphans);
+    }
+    syncSaveError();
+  })();
+}
+
+/**
+ * Load progress as stored (whole or compact) for the open word list and read its card content back. `drop`: the
+ * progress before was replaced (another tab reset or imported): writes still queued for it are dropped. True when
+ * the card content is being read back (texts / essays are then read once that has started).
+ */
+function adoptStoredProgress(ds: string, rawText: string | null, progress: Progress, opts?: { drop?: boolean; acceptMissing?: boolean }): boolean {
+  datasetGen++;
+  if (opts?.drop) hc.dropped = true;
+  const c = newCtx(ds, progress);
+  const parsed = parseRaw(rawText);
+  const index = cardHeavyAvailable() ? readCardHeavyIndex(parsed) : null;
+  c.mode = index ? "synced" : "legacy";
+  c.index = index ?? { v: 1, rev: 0 };
+  c.fallbackRev = index || !cardHeavyAvailable() ? null : readCardHeavyFallbackRev(parsed);
+  hc = c;
+  heavyProblem = null;
+  const hydrate = cardHeavyAvailable();
+  state = { ...state, progress, cardHeavyStatus: hydrate ? "hydrating" : "ready" };
+  if (hydrate) {
+    heavyHydration = startCardHeavyHydration(c, rawText, opts);
+  } else {
+    c.hydrated = true;
+    heavyHydration = Promise.resolve();
+  }
+  syncSaveError();
+  return hydrate;
+}
+
+/**
+ * Progress was replaced as a whole (reset, import, snapshot): memory is the truth. Writes still queued for the old
+ * progress and reads still running are dropped, the whole progress goes to localStorage until IndexedDB has taken it
+ * (with the word list's batch job deleted in the same write), and running batch jobs stop.
+ */
+function markCardHeavyReplaced() {
+  datasetGen++;
+  const old = hc;
+  old.dropped = true;
+  const c = newCtx(state.progress.datasetId, state.progress);
+  c.index = { v: 1, rev: old.index.rev };
+  c.legacyMerged = true;
+  c.needsReplace = true;
+  c.clearJob = true;
+  c.hydrated = true;
+  hc = c;
+  heavyProblem = null;
+  if (state.cardHeavyStatus !== "ready") state = { ...state, cardHeavyStatus: "ready" };
+  heavyHydration = Promise.resolve();
+  syncSaveError();
+  invalidateBatches("replaced");
+}
+
 const isDirty = () => progressDirty || settingsDirty || heavyDirty;
 
 function markDirty(kind: "progress" | "settings" | "all" = "all") {
@@ -102,7 +665,7 @@ function markDirty(kind: "progress" | "settings" | "all" = "all") {
 }
 
 function syncSaveError() {
-  const next = storageSaveError || vaultSaveError;
+  const next = storageSaveError || vaultSaveError || heavyFailed.size > 0 || heavyProblem !== null;
   if (next !== state.saveError) {
     state = { ...state, saveError: next };
     emit();
@@ -164,7 +727,10 @@ async function hydrateVaultForDataset(datasetId: string): Promise<void> {
           };
           emit();
         }
-        write(progressKey(datasetId), compactProgressForLocalStorage(state.progress));
+        if (loadedId === datasetId) {
+          storageSaveError = !write(progressKey(datasetId), lsProgress(state.progress, true));
+          syncSaveError();
+        }
       }
     } finally {
       vaultHydrating.delete(datasetId);
@@ -248,16 +814,26 @@ export function flush(opts?: { skipHeavy?: boolean }) {
     if (typeof indexedDB !== "undefined") {
       if (vaultSynced.has(p.datasetId) || clearAll || clearTexts || clearEssays) {
         if (shouldWriteHeavy) void queueHeavySave(p, { clear: clearAll, clearTexts, clearEssays });
-        progressOk = write(progressKey(p.datasetId), compactProgressForLocalStorage(p));
+        progressOk = write(progressKey(p.datasetId), lsProgress(p, true));
       } else {
-        progressOk = write(progressKey(p.datasetId), p);
+        progressOk = write(progressKey(p.datasetId), lsProgress(p, false));
         if (!progressOk) {
           if (!opts?.skipHeavy) void queueHeavySave(p);
-          progressOk = write(progressKey(p.datasetId), compactProgressForLocalStorage(p));
+          progressOk = write(progressKey(p.datasetId), lsProgress(p, true));
         }
       }
     } else {
-      progressOk = write(progressKey(p.datasetId), p);
+      progressOk = write(progressKey(p.datasetId), lsProgress(p, false));
+    }
+    // the cards' own content: to IndexedDB (a migration first when it is still in the whole format)
+    if (cardHeavyAvailable() && state.cardHeavyStatus === "ready" && hc.ds === p.datasetId) {
+      hc.latest = p;
+      if (heavyPending(hc, p)) {
+        const unchanged = hc.seen?.edits === p.edits && hc.seen?.custom === p.custom;
+        const failing = hc.mode === "legacy" || heavyFailed.has(hc.ds);
+        const waitRetry = failing && !hc.needsReplace && unchanged && Date.now() < hc.retryAt;
+        if (!waitRetry) void commitHeavy();
+      }
     }
   }
   const settingsOk = writeSettings ? write(SETTINGS_KEY, state.settings) : true;
@@ -420,14 +996,18 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       state = { ...state, settings: sanitizeSettings(JSON.parse(e.newValue)) };
     } else if (e.key === progressKey(state.progress.datasetId)) {
       const prev = state.progress;
-      const incoming = sanitizeProgress(JSON.parse(e.newValue), prev.datasetId);
+      const raw = JSON.parse(e.newValue) as unknown;
+      const incoming = sanitizeProgress(raw, prev.datasetId);
       if ((incoming.replacedAt ?? 0) > (prev.replacedAt ?? 0)) {
         cancelScheduledSave();
         progressDirty = false;
         heavyDirty = false;
-        state = { ...state, progress: syncFavorites(incoming) };
+        // the other tab replaced everything: its card content is read back from IndexedDB (or comes whole); what
+        // this tab still had to write of the old progress is dropped
+        const started = adoptStoredProgress(prev.datasetId, e.newValue, syncFavorites(incoming), { drop: true });
+        invalidateBatches("replaced");
         emit();
-        if (typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
+        if (!started && typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
         return;
       }
       if ((prev.replacedAt ?? 0) > (incoming.replacedAt ?? 0)) {
@@ -444,17 +1024,27 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       const texts = incoming.texts?.length ? mergeHeavy(incoming.texts, prev.texts, 60) : prev.texts;
       const essays = incoming.essays?.length ? mergeHeavy(incoming.essays, prev.essays, 40) : prev.essays;
       const merged = mergeTabCustomData(prev, incoming);
+      const incomingIndex = cardHeavyAvailable() ? readCardHeavyIndex(raw) : null;
+      let withCards = { progress: merged, resave: false };
+      if (incomingIndex && state.cardHeavyStatus === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, incoming);
+      else if (incomingIndex && !hc.hydrated && incomingIndex.rev >= hc.index.rev) {
+        // still reading back: the newer index is the one to read with
+        hc.mode = "synced";
+        hc.index = incomingIndex;
+        hc.fallbackRev = null;
+      }
       state = {
         ...state,
         progress: syncFavorites({
-          ...merged,
+          ...withCards.progress,
           ...(texts?.length ? { texts } : {}),
           ...(essays?.length ? { essays } : {}),
         }),
       };
       emit();
       // this tab held changes the other tab had not seen yet: write the merged copy so both tabs settle on it
-      if (merged !== incoming && loadedId === prev.datasetId) scheduleSave("progress");
+      // (the whole format from a tab not yet migrated: its card content goes to IndexedDB too)
+      if ((merged !== incoming || withCards.resave || (!incomingIndex && hc.mode === "synced")) && loadedId === prev.datasetId) scheduleSave("progress");
       if (typeof indexedDB !== "undefined") void hydrateVaultForDataset(prev.datasetId);
       return;
     } else {
@@ -464,6 +1054,78 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
   } catch {
     /* ignore malformed writes */
   }
+}
+
+/**
+ * Another tab wrote compact progress: put card content back into the merged progress (see reattachCards in
+ * card-heavy-io.ts; loaded by then, as this runs only once the word list was read back). The next save compares
+ * every card again (this tab may hold changes not written yet); cards changed there are read in.
+ */
+function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyIndex, incoming: Progress): { progress: Progress; resave: boolean } {
+  if (!ioLoaded) return { progress: merged, resave: false };
+  const c = hc;
+  // own words the other tab's copy lacks (this tab's, carried back by the merge)
+  const unseen = new Set(Object.keys(merged.custom ?? {}).filter((id) => !incoming.custom?.[id]));
+  const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen);
+  c.index = out.index;
+  c.seen = null;
+  if (out.fetch.length) {
+    // each entry a new object: a read already under way leaves a card announced again meanwhile still to read
+    for (const f of out.fetch) c.pendingFetch.set(`${f.kind}:${f.id}`, { kind: f.kind, id: f.id });
+    queueFetch(c);
+  }
+  return { progress: out.progress, resave: out.resave };
+}
+
+/** Read the cards another tab changed, in turn with the writes (a write queued after it sees them read in). */
+function queueFetch(c: HeavyCtx) {
+  const run = async () => {
+    await fetchPending(c);
+    return true;
+  };
+  heavyChain = heavyChain.then(run, run).catch(() => false);
+}
+
+/**
+ * Read cards another tab changed and put them into this tab's progress: the fields this tab changed since they were
+ * last in sync stay (and are written again when the database lacks them). True when none is left to read; a read
+ * that failed is tried again later (and by the next write).
+ */
+async function fetchPending(c: HeavyCtx): Promise<boolean> {
+  if (!c.pendingFetch.size) return true;
+  if (!isLive(c)) return false;
+  const ds = c.ds;
+  const entries = [...c.pendingFetch.entries()];
+  const list = entries.map(([, v]) => v);
+  const io = ioLoaded ?? (ioLoaded = await loadCardHeavyIo());
+  const backend = await cardHeavyBackend();
+  const keys = list.map(({ kind, id }) => cardHeavyKey(ds, kind, id));
+  let res = await backend.readKeys(ds, keys);
+  // a card missing may have been deleted again since, or not be visible yet: once more shortly
+  if (res.ok && res.records.length < list.length) {
+    await new Promise((r) => setTimeout(r, 120));
+    res = await backend.readKeys(ds, keys);
+  }
+  if (!isLive(c)) return false;
+  if (!res.ok) {
+    scheduleHeavyRetry();
+    return false;
+  }
+  for (const [k, v] of entries) if (c.pendingFetch.get(k) === v) c.pendingFetch.delete(k);
+  const bases = new Map(list.map(({ kind, id }) => [`${kind}:${id}`, c.base[kind].get(id)]));
+  const out = io.mergeFetchedCards(state.progress, list, res.records, bases);
+  if (out) {
+    for (const [k, v] of out.base) {
+      const kind = k.slice(0, 1) as CardHeavyKind;
+      if (v) c.base[kind].set(k.slice(2), v);
+      else c.base[kind].delete(k.slice(2));
+    }
+    c.seen = null;
+    state = { ...state, progress: out.progress };
+    emit();
+    if (out.local && loadedId === ds) scheduleSave("progress");
+  }
+  return c.pendingFetch.size === 0;
 }
 
 if (typeof window !== "undefined") {
@@ -486,6 +1148,16 @@ export const listSnapshots = (datasetId: string) =>
 export async function listSnapshotsAsync(datasetId: string): Promise<string[]> {
   const idb = await listSnapshotsIdb(datasetId);
   return [...new Set([...listSnapshots(datasetId), ...idb])].sort();
+}
+
+/** writeSnapshot, once the snapshot is really kept: its key, or null when it could not be. */
+async function writeSnapshotConfirmed(p: Progress): Promise<string | null> {
+  const key = `word-atlas:snapshot:${p.datasetId}:${Date.now()}`;
+  if (typeof indexedDB !== "undefined") return (await putSnapshotIdb(key, p)) ? key : null;
+  if (!write(key, p)) return null;
+  const keys = listSnapshots(p.datasetId);
+  for (const k of keys.slice(0, Math.max(0, keys.length - 5))) localStorage.removeItem(k);
+  return key;
 }
 
 /** Keep the five newest snapshots; write to IndexedDB when available to spare localStorage quota. */
@@ -521,6 +1193,7 @@ export const store = {
     const prevReplaced = state.progress.replacedAt ?? 0;
     const restored = sanitizeProgress(raw, state.progress.datasetId);
     state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
+    markCardHeavyReplaced();
     markDirty("all");
     emit();
     flush();
@@ -532,9 +1205,11 @@ export const store = {
     const prevReplaced = state.progress.replacedAt ?? 0;
     const restored = sanitizeProgress(raw, state.progress.datasetId);
     state = { ...state, progress: { ...restored, replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
+    markCardHeavyReplaced();
     markDirty("all");
     emit();
     flush();
+    await heavyChain;
     return true;
   },
   subscribe(l: () => void) {
@@ -543,10 +1218,106 @@ export const store = {
   },
   useDataset(datasetId: string) {
     flush();
-    state = { ...state, progress: sanitizeProgress(read(progressKey(datasetId)), datasetId) };
+    const switching = loadedId !== null && loadedId !== datasetId;
+    const text = readRaw(datasetId);
     loadedId = datasetId;
+    const started = adoptStoredProgress(datasetId, text, sanitizeProgress(parseRaw(text), datasetId));
+    if (switching) invalidateBatches("dataset");
     emit();
-    void hydrateVaultForDataset(datasetId);
+    if (!started) void hydrateVaultForDataset(datasetId);
+  },
+  /**
+   * Wait until the word list's card content is read back from IndexedDB (and its texts / essays from the vault).
+   * True when progress is whole and `datasetId` is still the one open (and, with `gen`, not reopened meanwhile).
+   */
+  async waitHydrated(datasetId: string, gen?: number): Promise<boolean> {
+    for (let i = 0; i < 20 && state.progress.datasetId === datasetId && state.cardHeavyStatus === "hydrating"; i++) await heavyHydration;
+    await vaultHydrating.get(datasetId);
+    if (gen !== undefined && gen !== datasetGen) return false;
+    return state.progress.datasetId === datasetId && state.cardHeavyStatus === "ready";
+  },
+  /** Whether `datasetId` is the word list open in the store (opened, not only shown). */
+  isOpen: (datasetId: string) => loadedId === datasetId && state.progress.datasetId === datasetId,
+  /** The current load generation (see waitHydrated). */
+  datasetGen: () => datasetGen,
+  /**
+   * Read the card content again after it could not be read (the error screen's 重试). `acceptMissing`: the database
+   * is known to have lost cards (cleared by the browser): read on with what is there, the index following it.
+   */
+  retryCardHeavy(opts?: { acceptMissing?: boolean }) {
+    const ds = loadedId;
+    if (!ds || state.cardHeavyStatus !== "error") return;
+    adoptStoredProgress(ds, readRaw(ds), state.progress, opts);
+    syncSaveError();
+    emit();
+  },
+  /** Why the card content is not read back (the error screen tells): the read failed, or cards are missing from the database. */
+  cardHeavyProblem: () => heavyProblem,
+  /**
+   * migrateAliases once the card content is read back (it moves that content too), and only once its snapshot is
+   * really kept: null (nothing changed) when the content could not be read, the snapshot not written, or the word
+   * list reopened, switched or replaced meanwhile (`gen`, default the current one).
+   */
+  async migrateAliasesAsync(aliases: AliasMap, gen?: number) {
+    const ds = state.progress.datasetId;
+    const g = gen ?? datasetGen;
+    if (!(await store.waitHydrated(ds, g))) return null;
+    const first = migrateAliasesPure(state.progress, aliases).report;
+    if (!first.changed) return { ...first, snapshot: null as string | null };
+    const snapshot = await writeSnapshotConfirmed(state.progress);
+    const still = datasetGen === g && state.progress.datasetId === ds && loadedId === ds && state.cardHeavyStatus === "ready";
+    if (!snapshot || !still) return null;
+    // on progress as it is now (it may have changed while the snapshot was written)
+    const { progress, report } = migrateAliasesPure(state.progress, aliases);
+    if (!report.changed) return { ...report, snapshot };
+    state = { ...state, progress: syncFavorites(progress) };
+    markDirty("all");
+    emit();
+    flush();
+    return { ...report, snapshot };
+  },
+  /**
+   * Store the cards changed so far in IndexedDB together with a batch job record (one transaction: a job never says
+   * a card was written when it was not). Without IndexedDB, saves to localStorage. True once kept.
+   */
+  async commitCardsWithJob(datasetId: string, job: StoredJob | null, guard?: JobGuard): Promise<boolean> {
+    return (await store.commitJob(datasetId, job, guard)) === "ok";
+  },
+  /** commitCardsWithJob, telling a write refused because another tab holds the job now ("rejected") from a failure. */
+  async commitJob(datasetId: string, job: StoredJob | null, guard?: JobGuard): Promise<CardCommitOutcome> {
+    if (state.progress.datasetId !== datasetId || loadedId !== datasetId || hc.ds !== datasetId) return "failed";
+    if (!cardHeavyAvailable()) {
+      progressDirty = true;
+      flush();
+      return state.saveError ? "failed" : "ok";
+    }
+    hc.latest = state.progress;
+    const out = await commitHeavyOutcome(hc, { job, guard });
+    return out === "ok" && state.progress.datasetId !== datasetId ? "failed" : out;
+  },
+  /**
+   * Put a batch on the cards and keep it with its job, as one guarded write (see commitBatchHeavy): `prepare` gets the
+   * progress when the write's turn comes and gives the progress with the batch on it and the job. Memory is not
+   * touched unless the write went through: a write refused ("rejected": another tab holds the job) or failed leaves
+   * nothing of the batch behind, in memory or for a later save. Without IndexedDB: memory, then localStorage.
+   */
+  async commitBatchWithJob(datasetId: string, prepare: BatchPrepare, guard: JobGuard): Promise<CardCommitOutcome> {
+    if (state.progress.datasetId !== datasetId || loadedId !== datasetId || hc.ds !== datasetId) return "failed";
+    if (!cardHeavyAvailable()) {
+      const { next } = prepare(state.progress);
+      if (next) store.progress(() => next);
+      progressDirty = true;
+      flush();
+      return state.saveError ? "failed" : "ok";
+    }
+    hc.latest = state.progress;
+    const out = await commitBatchHeavy(hc, prepare, guard);
+    return out === "ok" && state.progress.datasetId !== datasetId ? "failed" : out;
+  },
+  /** Called when progress is replaced as a whole or another word list is opened (running batch jobs stop). */
+  onProgressReplaced(fn: (reason: "dataset" | "replaced") => void) {
+    batchInvalidators.add(fn);
+    return () => batchInvalidators.delete(fn);
   },
   progress(fn: (p: Progress) => Progress) {
     const prev = state.progress;
@@ -639,7 +1410,25 @@ const backupActions = createBackupActions({
   hydrateVault: hydrateVaultForDataset,
   waitHeavyWrite: (id) => vaultWriting.get(id),
   queueHeavySave,
+  waitCardsReady: async (id, gen) => {
+    if (!(await store.waitHydrated(id, gen))) return false;
+    return state.cardHeavyStatus === "ready";
+  },
+  datasetGen: () => datasetGen,
+  settleCards: async (id) => {
+    // what is waiting to be saved goes now; cards another tab wrote are read in (once more when that failed)
+    flush();
+    const c = hc;
+    if (c.ds === id && c.pendingFetch.size) queueFetch(c);
+    await heavyChain;
+    return { pendingFetch: c.ds === id ? c.pendingFetch.size : 0, unsaved: heavyFailed.has(id) };
+  },
+  markCardsReplaced: markCardHeavyReplaced,
+  commitCards: () => (cardHeavyAvailable() ? commitHeavy() : Promise.resolve(true)),
 });
+
+/** Whether progress holds the card content (false while it is read back from IndexedDB, or when that failed). */
+export const isCardHeavyReady = () => state.cardHeavyStatus === "ready";
 
 export const markBackupExported = backupActions.markBackupExported;
 export const exportBackup = backupActions.exportBackup;
@@ -651,6 +1440,7 @@ export function resetProgress() {
   const id = state.progress.datasetId;
   const prevReplaced = state.progress.replacedAt ?? 0;
   state = { ...state, progress: { ...emptyProgress(id), replacedAt: Math.max(Date.now(), prevReplaced + 1) } };
+  markCardHeavyReplaced();
   pendingClearAll.add(id);
   if (typeof indexedDB !== "undefined") void queueHeavySave(state.progress, { clear: true });
   if (typeof localStorage !== "undefined") {

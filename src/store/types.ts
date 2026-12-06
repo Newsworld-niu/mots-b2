@@ -365,6 +365,12 @@ export interface State {
   progress: Progress;
   settings: Settings;
   saveError: boolean;
+  /**
+   * The learner's own card content kept in IndexedDB (fb2-card-heavy): "hydrating" while it is read back into
+   * progress after a word list is opened, "error" when it could not be read (progress then lacks it: nothing that
+   * could overwrite it is saved, and the app says so).
+   */
+  cardHeavyStatus: "ready" | "hydrating" | "error";
 }
 
 export const defaultSettings: Settings = {

@@ -1,0 +1,1417 @@
+import assert from "node:assert/strict";
+import { afterEach, test } from "node:test";
+import { compactCardHeavyForLocalStorage, extractCardHeavy, readCardHeavyIndex, setCardHeavyBackendForTest, stripCardHeavy } from "./card-heavy";
+import { createMemoryCardHeavyBackend, idbCardHeavyBackend, resetCardHeavyIdbConnection, sanitizeCardHeavyFields } from "./card-heavy-io";
+import { emptyProgress, exportBackup, exportBackupAsync, flush, handleStorageEvent, importBackupAsync, resetProgress, store, type CustomWord, type Progress, type WordEdit } from "./store";
+import { planExplanationBatch } from "./decks";
+import { createBatchExplainer, type BatchDeps, type BatchJob } from "../ai/batch-explain";
+import type { WordExplanation } from "../ai/tasks/lexicon";
+import type { Entry } from "../atlas/types";
+import { testEntry } from "../test-atlas";
+
+function memoryStorage(opts?: { quota?: number }) {
+  const map = new Map<string, string>();
+  let fail = false;
+  return {
+    map,
+    setFail(v: boolean) {
+      fail = v;
+    },
+    get length() {
+      return map.size;
+    },
+    key: (i: number) => [...map.keys()][i] ?? null,
+    getItem: (k: string) => map.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      if (fail || (opts?.quota !== undefined && v.length > opts.quota)) throw new Error("QuotaExceededError");
+      map.set(k, v);
+    },
+    removeItem: (k: string) => void map.delete(k),
+    clear: () => map.clear(),
+  };
+}
+
+const origLocalStorage = (globalThis as Record<string, unknown>).localStorage;
+const origIndexedDb = (globalThis as Record<string, unknown>).indexedDB;
+
+afterEach(() => {
+  setCardHeavyBackendForTest(null);
+  (globalThis as Record<string, unknown>).localStorage = origLocalStorage;
+  (globalThis as Record<string, unknown>).indexedDB = origIndexedDb;
+});
+
+const tick = () => new Promise((r) => setTimeout(r, 5));
+
+/** A word list with every kind of card content the learner can add (fam: [] and a content-only edit included). */
+function richProgress(ds: string): Progress {
+  const edits: Record<string, WordEdit> = {
+    maison: { replaceContent: true, zh: "房子", ex: [{ fr: "Une grande maison.", zh: "一栋大房子。" }], col: ["maison de campagne｜乡间别墅"], tip: "阴性名词", syn: ["demeure (住所)"], ant: [], fam: [] },
+    chat: { senses: [{ pos: "n.m.", zh: "猫" }], fam: ["chaton (小猫)"] },
+    lire: { zh: "读", hideEx: [1] },
+  };
+  // a content-only edit: no light field at all
+  delete edits.maison.ant;
+  const custom: Record<string, CustomWord> = {
+    "u-abcd1234": { w: "truc", pos: "n.m.", zh: "东西", created: 100, ex: [{ fr: "C'est un truc.", zh: "这是个东西。" }], note: "口语", col: ["un truc de ouf｜疯狂的事"], syn: ["chose (东西)"] },
+    "u-light001": { w: "bidule", pos: "n.m.", zh: "玩意儿", created: 200 },
+  };
+  return { ...emptyProgress(ds), edits, custom, decks: [{ id: "d-test0001", name: "测试", created: 1, words: ["maison", "chat", "u-abcd1234"] }] };
+}
+
+function setup(ds: string, stored?: unknown, opts?: { quota?: number }) {
+  const ls = memoryStorage(opts);
+  (globalThis as Record<string, unknown>).localStorage = ls;
+  (globalThis as Record<string, unknown>).indexedDB = undefined;
+  const mem = createMemoryCardHeavyBackend();
+  setCardHeavyBackendForTest(mem.backend);
+  if (stored !== undefined) ls.map.set(`word-atlas:v2:${ds}`, JSON.stringify(stored));
+  return { ls, mem, key: `word-atlas:v2:${ds}` };
+}
+
+test("card content helpers: heavy fields extracted and stripped, fam: [] kept, the index read strictly", () => {
+  const e: WordEdit = { zh: "x", fam: [], tip: "t" };
+  assert.deepEqual(extractCardHeavy("e", e), { fam: [], tip: "t" });
+  assert.deepEqual(stripCardHeavy("e", e), { zh: "x" });
+  const light: WordEdit = { zh: "y" };
+  assert.equal(stripCardHeavy("e", light), light);
+  assert.equal(extractCardHeavy("e", light), null);
+  const c = { w: "a", pos: "", zh: "b", created: 1, note: "n", tip: "not an own word field" } as CustomWord & { tip: string };
+  assert.deepEqual(extractCardHeavy("c", c), { note: "n" });
+  assert.deepEqual(sanitizeCardHeavyFields("e", { fam: [], ex: [{ fr: "a", zh: "b" }], bogus: 1 }), { fam: [], ex: [{ fr: "a", zh: "b" }] });
+  assert.equal(sanitizeCardHeavyFields("e", "junk"), null);
+  assert.equal(readCardHeavyIndex({ cardHeavyIndex: { v: 2, rev: 1 } }), null);
+  assert.deepEqual(readCardHeavyIndex({ cardHeavyIndex: { v: 1, rev: 3, e: { a: 2, b: "x" } } }), { v: 1, rev: 3, e: { a: 2 } });
+  const compact = compactCardHeavyForLocalStorage(richProgress("x"), { v: 1, rev: 1 });
+  assert.equal(compact.edits?.maison?.ex, undefined);
+  assert.equal(compact.edits?.chat, undefined, "an edit left with nothing light is dropped from localStorage");
+  assert.deepEqual(compact.custom?.["u-abcd1234"], { w: "truc", pos: "n.m.", zh: "东西", created: 100 });
+});
+
+test("old localStorage progress migrates to IndexedDB losslessly; reopened, every field is back", async () => {
+  const ds = "heavy-migrate";
+  const original = richProgress(ds);
+  const { ls, mem, key } = setup(ds, original);
+  store.useDataset(ds);
+  assert.equal(store.get().cardHeavyStatus, "hydrating");
+  assert.equal(await store.waitHydrated(ds), true);
+  await tick();
+  assert.deepEqual(store.get().progress.edits, original.edits);
+  assert.deepEqual(store.get().progress.custom, original.custom);
+  // stored: records in IndexedDB, light progress + index in localStorage
+  assert.equal(mem.cards.size, 3);
+  assert.deepEqual(mem.cards.get(`${ds}:e:maison`)?.fields.fam, []);
+  const saved = JSON.parse(ls.getItem(key)!);
+  assert.equal(saved.cardHeavyIndex.v, 1);
+  assert.deepEqual(Object.keys(saved.cardHeavyIndex.e).sort(), ["chat", "maison"]);
+  assert.deepEqual(Object.keys(saved.cardHeavyIndex.c), ["u-abcd1234"]);
+  assert.equal(saved.edits.maison.ex, undefined);
+  assert.equal(saved.edits.maison.replaceContent, true);
+  assert.equal(saved.custom["u-abcd1234"].note, undefined);
+  // reopened (as after a reload): read back whole
+  store.useDataset("heavy-other");
+  await store.waitHydrated("heavy-other");
+  store.useDataset(ds);
+  assert.equal(await store.waitHydrated(ds), true);
+  assert.deepEqual(store.get().progress.edits, original.edits);
+  assert.deepEqual(store.get().progress.custom, original.custom);
+  assert.equal(store.get().saveError, false);
+});
+
+test("a card change writes that card only; removing an edit deletes its record", async () => {
+  const ds = "heavy-delta";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const before = mem.commits();
+  const chatHv = mem.cards.get(`${ds}:e:chat`)!.hv;
+  store.progress((p) => ({ ...p, edits: { ...p.edits, maison: { ...p.edits!.maison, tip: "阴性名词\n新的一条" } } }));
+  flush();
+  await tick();
+  assert.equal(mem.commits(), before + 1);
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, "阴性名词\n新的一条");
+  assert.equal(mem.cards.get(`${ds}:e:chat`)!.hv, chatHv, "an unchanged card is not written again");
+  store.progress((p) => {
+    const { chat: _drop, ...edits } = p.edits!;
+    void _drop;
+    return { ...p, edits };
+  });
+  flush();
+  await tick();
+  assert.equal(mem.cards.has(`${ds}:e:chat`), false);
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.e.chat, undefined);
+  // a change of a light field only writes no card
+  const n = mem.commits();
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...p.edits!.lire, zh: "阅读" } } }));
+  flush();
+  await tick();
+  assert.equal(mem.commits(), n);
+  assert.equal(JSON.parse(ls.getItem(key)!).edits.lire.zh, "阅读");
+});
+
+test("IndexedDB refusing the migration keeps the whole localStorage copy; failing both shows saveError", async () => {
+  const ds = "heavy-fail";
+  const original = richProgress(ds);
+  const { mem, ls, key } = setup(ds, original);
+  mem.fail.commit = true;
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved = JSON.parse(ls.getItem(key)!);
+  assert.equal(saved.cardHeavyIndex, undefined, "not compacted");
+  assert.deepEqual(saved.edits.maison.ex, original.edits!.maison.ex);
+  assert.equal(store.get().saveError, false, "nothing lost: the whole copy fits");
+  // now localStorage refuses as well: the failure is shown
+  ls.setFail(true);
+  store.progress((p) => ({ ...p, edits: { ...p.edits, chat: { ...p.edits!.chat, tip: "新" } } }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, true);
+  assert.equal(store.get().progress.edits?.chat?.tip, "新", "kept in memory");
+  // both work again: migrated, error cleared
+  ls.setFail(false);
+  mem.fail.commit = false;
+  store.progress((p) => ({ ...p, edits: { ...p.edits, chat: { ...p.edits!.chat, tip: "新2" } } }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, false);
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "新2");
+});
+
+test("compact progress whose IndexedDB read fails: error state, nothing overwritten, a retry recovers", async () => {
+  const ds = "heavy-readfail";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const compactSaved = ls.getItem(key)!;
+  assert.ok(JSON.parse(compactSaved).cardHeavyIndex);
+  mem.fail.read = true;
+  store.useDataset("heavy-elsewhere");
+  await store.waitHydrated("heavy-elsewhere");
+  store.useDataset(ds);
+  assert.equal(await store.waitHydrated(ds), false);
+  assert.equal(store.get().cardHeavyStatus, "error");
+  assert.equal(store.get().saveError, true);
+  await assert.rejects(exportBackupAsync(), /无法导出完整备份/);
+  // a light change while in error: its index stays, records stay
+  store.progress((p) => ({ ...p, bookmarks: ["maison"] }));
+  flush();
+  await tick();
+  const after = JSON.parse(ls.getItem(key)!);
+  assert.deepEqual(after.cardHeavyIndex, JSON.parse(compactSaved).cardHeavyIndex);
+  assert.equal(mem.cards.size, 3);
+  mem.fail.read = false;
+  store.retryCardHeavy();
+  assert.equal(await store.waitHydrated(ds), true);
+  assert.deepEqual(store.get().progress.edits?.maison?.ex, richProgress(ds).edits!.maison.ex);
+  assert.deepEqual(store.get().progress.bookmarks, ["maison"]);
+});
+
+test("a tab closed between the IndexedDB and localStorage writes: the newer record comes back; orphans go", async () => {
+  const ds = "heavy-crash";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved = JSON.parse(ls.getItem(key)!);
+  const rev = saved.cardHeavyIndex.rev as number;
+  // committed to IndexedDB after the last localStorage write: a new card content for "lire"
+  mem.cards.set(`${ds}:e:lire`, { key: `${ds}:e:lire`, datasetId: ds, kind: "e", id: "lire", hv: rev + 1, fields: { tip: "崩溃前写入" } });
+  // and an old record nothing lists
+  mem.cards.set(`${ds}:e:vieux`, { key: `${ds}:e:vieux`, datasetId: ds, kind: "e", id: "vieux", hv: rev, fields: { tip: "孤儿" } });
+  store.useDataset("heavy-crash-2");
+  await store.waitHydrated("heavy-crash-2");
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  assert.equal(store.get().progress.edits?.lire?.tip, "崩溃前写入");
+  assert.equal(store.get().progress.edits?.lire?.zh, "读");
+  assert.equal(store.get().progress.edits?.vieux, undefined);
+  assert.equal(mem.cards.has(`${ds}:e:vieux`), false);
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.e.lire, rev + 1);
+});
+
+test("backup export / import round trip keeps the card content; the index never leaks into it", async () => {
+  const ds = "heavy-backup";
+  const original = richProgress(ds);
+  const { mem } = setup(ds, original);
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const json1 = await exportBackupAsync();
+  assert.equal(json1.includes("cardHeavyIndex"), false);
+  const parsed = JSON.parse(json1);
+  assert.deepEqual(parsed.progress.edits, original.edits);
+  assert.deepEqual(parsed.progress.custom, original.custom);
+  // import into a fresh store of the same word list
+  resetProgress();
+  await tick();
+  assert.equal(store.get().progress.edits, undefined);
+  assert.equal(mem.cards.size, 0, "a reset clears the stored card content");
+  const res = await importBackupAsync(json1);
+  assert.equal(res.ok, true);
+  await tick();
+  assert.deepEqual(store.get().progress.edits, original.edits);
+  assert.equal(mem.cards.size, 3);
+  const json2 = await exportBackupAsync();
+  const p1 = JSON.parse(json1).progress;
+  const p2 = JSON.parse(json2).progress;
+  assert.deepEqual(p2.edits, p1.edits);
+  assert.deepEqual(p2.custom, p1.custom);
+  // reopened after the import: still whole
+  store.useDataset("heavy-backup-2");
+  await store.waitHydrated("heavy-backup-2");
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  assert.deepEqual(store.get().progress.edits, original.edits);
+});
+
+test("8,000 cards of own content: localStorage stays small, everything comes back", async () => {
+  const ds = "heavy-big";
+  const p = emptyProgress(ds);
+  const edits: Record<string, WordEdit> = {};
+  for (let i = 0; i < 8000; i++) {
+    edits[`mot${i}`] = {
+      senses: [{ pos: "n.m.", zh: `第${i}个意思，比较长的中文释义` }],
+      ex: [{ fr: `Voici une phrase d'exemple assez longue numéro ${i}.`, zh: `这是第${i}个比较长的例句翻译。` }],
+      col: [`faire ${i}｜做${i}`],
+      tip: `小结：第${i}个词的注意点，写得稍微长一点以模拟真实内容。`,
+      syn: [`synonyme${i} (近义)`],
+    };
+  }
+  // the whole format would not fit a 1 MB quota
+  const { ls, key } = setup(ds, { ...p, edits }, { quota: 1_000_000 });
+  assert.ok(JSON.stringify({ ...p, edits }).length > 1_000_000);
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  await tick();
+  const saved = ls.getItem(key)!;
+  assert.ok(saved.length < 400_000, `localStorage holds ${saved.length} chars`);
+  assert.equal(Object.keys(store.get().progress.edits ?? {}).length, 8000);
+  const json = exportBackup();
+  assert.equal(Object.keys(JSON.parse(json).progress.edits).length, 8000);
+  assert.equal(json.includes("\n "), false, "a big backup is written compactly");
+});
+
+test("another tab's compact write: cards it changed are read from IndexedDB, the rest keep this tab's content", async () => {
+  const ds = "heavy-tabs";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved = JSON.parse(ls.getItem(key)!);
+  const rev = saved.cardHeavyIndex.rev as number;
+  // tab B changed "chat" (examples) and wrote IndexedDB, then localStorage
+  mem.cards.set(`${ds}:e:chat`, { key: `${ds}:e:chat`, datasetId: ds, kind: "e", id: "chat", hv: rev + 1, fields: { senses: [{ pos: "n.m.", zh: "猫" }], fam: ["chaton (小猫)"], ex: [{ fr: "Le chat dort.", zh: "猫在睡觉。" }] } });
+  // this tab meanwhile changed maison's tip (not saved yet)
+  store.progress((p) => ({ ...p, edits: { ...p.edits, maison: { ...p.edits!.maison, tip: "本页改的注意点" } } }));
+  const other = { ...saved, bookmarks: ["chat"], cardHeavyIndex: { ...saved.cardHeavyIndex, rev: rev + 1, e: { ...saved.cardHeavyIndex.e, chat: rev + 1 } } };
+  handleStorageEvent({ key, newValue: JSON.stringify(other) });
+  await tick();
+  const cur = store.get().progress;
+  assert.deepEqual(cur.bookmarks, ["chat"]);
+  assert.deepEqual(cur.edits?.chat?.ex, [{ fr: "Le chat dort.", zh: "猫在睡觉。" }]);
+  assert.equal(cur.edits?.maison?.tip, "本页改的注意点", "this tab's unsaved change stays");
+  assert.deepEqual(cur.edits?.maison?.ex, richProgress(ds).edits!.maison.ex, "content the other tab did not touch stays");
+  assert.deepEqual(cur.custom?.["u-abcd1234"]?.ex, richProgress(ds).custom!["u-abcd1234"].ex);
+  flush();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, "本页改的注意点");
+  assert.deepEqual(mem.cards.get(`${ds}:e:chat`)?.fields.ex, [{ fr: "Le chat dort.", zh: "猫在睡觉。" }], "not overwritten with an older copy");
+});
+
+test("commitCardsWithJob keeps the cards and the job in one write; a failed write says so", async () => {
+  const ds = "heavy-job";
+  const { mem } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...p.edits!.lire, tip: "批量写入" } } }));
+  assert.equal(await store.commitCardsWithJob(ds, { datasetId: ds, n: 1 }), true);
+  assert.equal(mem.cards.get(`${ds}:e:lire`)?.fields.tip, "批量写入");
+  assert.deepEqual(mem.jobs.get(ds), { datasetId: ds, n: 1 });
+  mem.fail.commit = true;
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...p.edits!.lire, tip: "批量写入2" } } }));
+  assert.equal(await store.commitCardsWithJob(ds, { datasetId: ds, n: 2 }), false);
+  assert.deepEqual(mem.jobs.get(ds), { datasetId: ds, n: 1 }, "the job is not ahead of its cards");
+  mem.fail.commit = false;
+});
+
+test("alias migration runs on the card content read back: a content-only edit under an alias lands on the primary id", async () => {
+  const ds = "heavy-alias";
+  const { mem } = setup(ds, { ...emptyProgress(ds), edits: { "chat-2": { ex: [{ fr: "Un chat.", zh: "一只猫。" }] } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  // reopened from the compact copy: the edit lives in IndexedDB only
+  store.useDataset("heavy-alias-x");
+  await store.waitHydrated("heavy-alias-x");
+  store.useDataset(ds);
+  const gen = store.datasetGen();
+  const report = await store.migrateAliasesAsync({ "chat-2": "chat" }, gen);
+  assert.ok(report?.changed);
+  await tick();
+  assert.deepEqual(store.get().progress.edits?.chat?.ex, [{ fr: "Un chat.", zh: "一只猫。" }]);
+  assert.equal(store.get().progress.edits?.["chat-2"], undefined);
+  flush();
+  await tick();
+  assert.ok(mem.cards.has(`${ds}:e:chat`));
+  assert.equal(mem.cards.has(`${ds}:e:chat-2`), false);
+});
+
+/* ---------- rework round: each case below lost or overwrote card content before ---------- */
+
+const reopen = async (ds: string, other = `${ds}-elsewhere`) => {
+  store.useDataset(other);
+  await store.waitHydrated(other);
+  store.useDataset(ds);
+  return store.waitHydrated(ds);
+};
+
+test("an example's or a meaning's Chinese changed in place (same length) is written and comes back", async () => {
+  const ds = "heavy-inplace";
+  const { mem } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  store.progress((p) => ({ ...p, edits: { ...p.edits, maison: { ...p.edits!.maison, ex: [{ fr: "Une grande maison.", zh: "一座大宅子。" }] } } }));
+  store.progress((p) => ({ ...p, edits: { ...p.edits, chat: { ...p.edits!.chat, senses: [{ pos: "n.m.", zh: "猫咪" }] } } }));
+  flush();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.ex?.[0]?.zh, "一座大宅子。");
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.senses?.[0]?.zh, "猫咪");
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.maison?.ex?.[0]?.zh, "一座大宅子。");
+  assert.equal(store.get().progress.edits?.chat?.senses?.[0]?.zh, "猫咪");
+});
+
+test("a card changed, then another word list opened at once and this one again: the change is kept", async () => {
+  const ds = "heavy-switch";
+  const { mem } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  store.progress((p) => ({ ...p, edits: { ...p.edits, maison: { ...p.edits!.maison, tip: "切换前改的注意点" } } }));
+  // no flush of its own: opening the other word list saves, and its write runs after the switch
+  store.useDataset("heavy-switch-b");
+  store.useDataset(ds);
+  assert.equal(await store.waitHydrated(ds), true);
+  assert.equal(store.get().progress.edits?.maison?.tip, "切换前改的注意点");
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, "切换前改的注意点");
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.maison?.tip, "切换前改的注意点");
+});
+
+test("another tab adds a content-only edit while this tab has none: read in, kept in the index, still there after reopening", async () => {
+  const ds = "heavy-tabs-new";
+  const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), custom: { "u-abcd1234": richProgress(ds).custom!["u-abcd1234"] } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  assert.equal(store.get().progress.edits, undefined);
+  const saved = JSON.parse(ls.getItem(key)!);
+  // the other tab writes the record (in one transaction, as a commit does), then its compact progress
+  const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "另一页加的" }, unset: [] }], minRev: saved.cardHeavyIndex.rev, replacedAt: 0 });
+  assert.ok(res.ok);
+  const rev = res.ok ? res.rev : 0;
+  const other = { ...saved, cardHeavyIndex: { ...saved.cardHeavyIndex, rev, e: { chat: rev } } };
+  ls.map.set(key, JSON.stringify(other));
+  handleStorageEvent({ key, newValue: JSON.stringify(other) });
+  await tick();
+  await tick();
+  assert.equal(store.get().progress.edits?.chat?.tip, "另一页加的");
+  // an unrelated save keeps the card listed
+  store.progress((p) => ({ ...p, bookmarks: ["x"] }));
+  flush();
+  await tick();
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.e.chat, rev);
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.chat?.tip, "另一页加的");
+  assert.ok(mem.cards.has(`${ds}:e:chat`), "not deleted as an orphan");
+});
+
+test("another tab's write while this tab has unsaved card changes (an edit and a deletion): both are written afterwards", async () => {
+  const ds = "heavy-tabs-dirty";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved = JSON.parse(ls.getItem(key)!);
+  store.progress((p) => {
+    const { chat: _drop, ...edits } = p.edits!;
+    void _drop;
+    return { ...p, edits: { ...edits, maison: { ...edits.maison, tip: "未保存的改动" } } };
+  });
+  // the other tab only changed a light field (same card versions)
+  handleStorageEvent({ key, newValue: JSON.stringify({ ...saved, bookmarks: ["lire"] }) });
+  await tick();
+  assert.equal(store.get().progress.edits?.maison?.tip, "未保存的改动");
+  assert.equal(store.get().progress.edits?.chat, undefined, "the unsaved deletion stays");
+  flush();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, "未保存的改动");
+  assert.equal(mem.cards.has(`${ds}:e:chat`), false);
+  assert.deepEqual(store.get().progress.bookmarks, ["lire"]);
+});
+
+test("the same card changed in both tabs (examples there, the tip here, not saved yet): both fields stay, in memory and in IndexedDB", async () => {
+  const ds = "heavy-tabs-both";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved = JSON.parse(ls.getItem(key)!);
+  store.progress((p) => ({ ...p, edits: { ...p.edits, maison: { ...p.edits!.maison, tip: "这页改的注意点" } } }));
+  const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "maison", set: { ex: [{ fr: "La maison bleue.", zh: "蓝房子。" }] }, unset: [] }], minRev: saved.cardHeavyIndex.rev, replacedAt: 0 });
+  const rev = res.ok ? res.rev : 0;
+  const other = { ...saved, cardHeavyIndex: { ...saved.cardHeavyIndex, rev, e: { ...saved.cardHeavyIndex.e, maison: rev } } };
+  handleStorageEvent({ key, newValue: JSON.stringify(other) });
+  await tick();
+  await tick();
+  const m = store.get().progress.edits?.maison;
+  assert.equal(m?.tip, "这页改的注意点");
+  assert.deepEqual(m?.ex, [{ fr: "La maison bleue.", zh: "蓝房子。" }]);
+  flush();
+  await tick();
+  const stored = mem.cards.get(`${ds}:e:maison`)!.fields;
+  assert.equal(stored.tip, "这页改的注意点");
+  assert.deepEqual(stored.ex, [{ fr: "La maison bleue.", zh: "蓝房子。" }]);
+  assert.deepEqual(stored.col, richProgress(ds).edits!.maison.col);
+});
+
+test("two writers change the same word's different parts from the same version: the later write merges, nothing is overwritten", async () => {
+  const ds = "heavy-two-writers";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const rev0 = JSON.parse(ls.getItem(key)!).cardHeavyIndex.rev as number;
+  // the other tab writes its examples from the same version; its storage event has not arrived
+  const theirs = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { ex: [{ fr: "Le chat dort.", zh: "猫在睡觉。" }] }, unset: [] }], minRev: rev0, replacedAt: 0 });
+  assert.ok(theirs.ok);
+  store.progress((p) => ({ ...p, edits: { ...p.edits, chat: { ...p.edits!.chat, tip: "这页写的注意点" } } }));
+  flush();
+  await tick();
+  const stored = mem.cards.get(`${ds}:e:chat`)!;
+  assert.equal(stored.fields.tip, "这页写的注意点");
+  assert.deepEqual(stored.fields.ex, [{ fr: "Le chat dort.", zh: "猫在睡觉。" }]);
+  assert.ok(theirs.ok && stored.hv > theirs.rev, "versions given out in the transaction never repeat");
+  // this tab took the other tab's part in, and its index lists the latest version
+  assert.deepEqual(store.get().progress.edits?.chat?.ex, [{ fr: "Le chat dort.", zh: "猫在睡觉。" }]);
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.e.chat, stored.hv);
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.chat?.tip, "这页写的注意点");
+  assert.deepEqual(store.get().progress.edits?.chat?.ex, [{ fr: "Le chat dort.", zh: "猫在睡觉。" }]);
+});
+
+test("IndexedDB cleared under a compact copy: the error state (no export), until the loss is accepted", async () => {
+  const ds = "heavy-cleared";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const compact = ls.getItem(key)!;
+  mem.cards.clear();
+  mem.meta.clear();
+  assert.equal(await reopen(ds), false);
+  assert.equal(store.get().cardHeavyStatus, "error");
+  assert.equal(store.cardHeavyProblem(), "missing");
+  assert.equal(store.get().saveError, true);
+  await assert.rejects(exportBackupAsync(), /无法导出完整备份/);
+  assert.equal(ls.getItem(key), compact, "the index is not overwritten");
+  store.retryCardHeavy({ acceptMissing: true });
+  assert.equal(await store.waitHydrated(ds), true);
+  assert.equal(store.get().progress.edits?.maison?.ex, undefined);
+  assert.equal(store.get().progress.edits?.maison?.zh, "房子", "the light part stays");
+  assert.equal(store.get().saveError, false);
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.e, undefined, "the index follows what is there");
+});
+
+test("a card deleted by a tab closed before its localStorage write (database newer than the index): read on, the index follows", async () => {
+  const ds = "heavy-crash-delete";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const rev = JSON.parse(ls.getItem(key)!).cardHeavyIndex.rev as number;
+  const r = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: {}, unset: ["senses", "fam"] }], minRev: rev, replacedAt: 0 });
+  assert.ok(r.ok);
+  assert.equal(mem.cards.has(`${ds}:e:chat`), false);
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.chat, undefined);
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.e.chat, undefined);
+  assert.ok(store.get().progress.edits?.maison?.ex);
+});
+
+test("a write failing in IndexedDB and in localStorage (big word list) is tried again later even with no new change", async () => {
+  const ds = "heavy-retry";
+  const p = richProgress(ds);
+  const { mem, ls } = setup(ds, p, { quota: 1500 });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  assert.equal(store.get().saveError, false, "migrated: the compact copy fits");
+  mem.fail.commit = true;
+  store.progress((q) => ({ ...q, edits: { ...q.edits, chat: { ...q.edits!.chat, tip: "要保存的内容".repeat(200) } } }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, true);
+  mem.fail.commit = false;
+  const realNow = Date.now;
+  Date.now = () => realNow() + 20_000;
+  try {
+    // a light change only (the cards unchanged): the failed write goes again
+    store.progress((q) => ({ ...q, bookmarks: ["chat"] }));
+    flush();
+    await tick();
+  } finally {
+    Date.now = realNow;
+  }
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "要保存的内容".repeat(200));
+  assert.equal(store.get().saveError, false);
+  void ls;
+});
+
+test("importBackupAsync says it failed when neither IndexedDB nor localStorage could keep the import", async () => {
+  const ds = "heavy-import-fail";
+  const { mem } = setup(ds, richProgress(ds), { quota: 1500 });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const big = { ...richProgress(ds), edits: { ...richProgress(ds).edits, chat: { tip: "备份里的长内容".repeat(400) } } };
+  const json = JSON.stringify({ app: "word-atlas", version: 2, progress: big, settings: store.get().settings });
+  mem.fail.commit = true;
+  const res = await importBackupAsync(json);
+  assert.equal(res.ok, false);
+  assert.match(res.ok ? "" : res.error, /没能/);
+  mem.fail.commit = false;
+});
+
+test("A → B → A while B is still read back: the store ends on A, with A's content", async () => {
+  const dsA = "heavy-aba-a";
+  const dsB = "heavy-aba-b";
+  const { mem, ls } = setup(dsA, richProgress(dsA));
+  ls.map.set(`word-atlas:v2:${dsB}`, JSON.stringify(richProgress(dsB)));
+  store.useDataset(dsA);
+  await store.waitHydrated(dsA);
+  await tick();
+  let releaseB: () => void = () => undefined;
+  const gate = new Promise<void>((r) => {
+    releaseB = r;
+  });
+  const real = mem.backend.readDataset;
+  setCardHeavyBackendForTest({
+    ...mem.backend,
+    readDataset: async (id) => {
+      if (id === dsB) await gate;
+      return real(id);
+    },
+  });
+  store.useDataset(dsB);
+  assert.equal(store.isOpen(dsA), false);
+  store.useDataset(dsA);
+  assert.equal(store.isOpen(dsA), true);
+  const ready = store.waitHydrated(dsA);
+  releaseB();
+  assert.equal(await ready, true);
+  await tick();
+  assert.equal(store.get().progress.datasetId, dsA);
+  assert.deepEqual(store.get().progress.edits, richProgress(dsA).edits);
+});
+
+test("a reset drops the word list's batch job with the cards it replaces", async () => {
+  const ds = "heavy-reset-job";
+  const { mem } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  assert.equal(await store.commitCardsWithJob(ds, { datasetId: ds, n: 1 }), true);
+  assert.ok(mem.jobs.has(ds));
+  resetProgress();
+  await tick();
+  assert.equal(mem.jobs.has(ds), false);
+  assert.equal(mem.cards.size, 0);
+});
+
+/* ---------- rework round 2 (Tier 3 review) ---------- */
+
+/** Another tab wrote a content-only edit of "chat" (IndexedDB, then its compact progress); its storage event arrives. */
+async function otherTabAddsChat(ds: string, mem: ReturnType<typeof createMemoryCardHeavyBackend>, ls: ReturnType<typeof memoryStorage>, key: string, tip = "另一页加的") {
+  const saved = JSON.parse(ls.getItem(key)!);
+  const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip }, unset: [] }], minRev: saved.cardHeavyIndex.rev, replacedAt: 0 });
+  assert.ok(res.ok);
+  const rev = res.ok ? res.rev : 0;
+  const other = { ...saved, cardHeavyIndex: { ...saved.cardHeavyIndex, rev, e: { ...(saved.cardHeavyIndex.e ?? {}), chat: rev } } };
+  ls.map.set(key, JSON.stringify(other));
+  handleStorageEvent({ key, newValue: JSON.stringify(other) });
+}
+
+test("a save right after another tab's write (before its cards are read in) never clears them", async () => {
+  const ds = "r2-fetch-race";
+  const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), custom: { "u-abcd1234": richProgress(ds).custom!["u-abcd1234"] } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  await otherTabAddsChat(ds, mem, ls, key);
+  // no wait: this tab saves at once
+  store.progress((p) => ({ ...p, bookmarks: ["x"] }));
+  flush();
+  await tick();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "另一页加的", "still in IndexedDB");
+  assert.equal(store.get().progress.edits?.chat?.tip, "另一页加的", "and read in here");
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.chat?.tip, "另一页加的");
+});
+
+test("reading another tab's cards fails: saves meanwhile leave them alone, export waits, the next save reads them in", async () => {
+  const ds = "r2-fetch-fail";
+  const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), custom: { "u-abcd1234": richProgress(ds).custom!["u-abcd1234"] } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  mem.fail.readKeys = true;
+  await otherTabAddsChat(ds, mem, ls, key);
+  await tick();
+  store.progress((p) => ({ ...p, bookmarks: ["x"] }));
+  flush();
+  await tick();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "另一页加的", "not cleared by the save");
+  assert.equal(store.get().progress.edits?.chat?.tip, undefined, "not read in yet");
+  await assert.rejects(exportBackupAsync({ allowUnsaved: true }), /还没能读入/);
+  mem.fail.readKeys = false;
+  store.progress((p) => ({ ...p, bookmarks: ["y"] }));
+  flush();
+  await tick();
+  await tick();
+  assert.equal(store.get().progress.edits?.chat?.tip, "另一页加的");
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "另一页加的");
+  const exported = JSON.parse(await exportBackupAsync());
+  assert.equal(exported.progress.edits.chat.tip, "另一页加的");
+});
+
+test("export right after another tab's write waits for its cards: the backup holds them", async () => {
+  const ds = "r2-export-fetch";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  // the other tab adds a tip to "chat", which here has senses and a family
+  const saved = JSON.parse(ls.getItem(key)!);
+  const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "另一页的注意点" }, unset: [] }], minRev: saved.cardHeavyIndex.rev, replacedAt: 0 });
+  const rev = res.ok ? res.rev : 0;
+  const other = { ...saved, cardHeavyIndex: { ...saved.cardHeavyIndex, rev, e: { ...saved.cardHeavyIndex.e, chat: rev } } };
+  handleStorageEvent({ key, newValue: JSON.stringify(other) });
+  const json = JSON.parse(await exportBackupAsync());
+  assert.equal(json.progress.edits.chat.tip, "另一页的注意点");
+  assert.deepEqual(json.progress.edits.chat.fam, ["chaton (小猫)"]);
+});
+
+test("old whole-format progress and IndexedDB records of the same word: merged field by field (edits and own words)", async () => {
+  const ds = "r2-legacy-merge";
+  const legacy: Progress = {
+    ...emptyProgress(ds),
+    edits: { chat: { tip: "本地的注意点" } },
+    custom: { "u-abcd1234": { w: "truc", pos: "n.m.", zh: "东西", created: 100, note: "本地的备注" } },
+  };
+  const { mem, key, ls } = setup(ds, legacy);
+  mem.cards.set(`${ds}:e:chat`, { key: `${ds}:e:chat`, datasetId: ds, kind: "e", id: "chat", hv: 2, fields: { ex: [{ fr: "Le chat.", zh: "猫。" }] } });
+  mem.cards.set(`${ds}:c:u-abcd1234`, { key: `${ds}:c:u-abcd1234`, datasetId: ds, kind: "c", id: "u-abcd1234", hv: 2, fields: { ex: [{ fr: "Un truc.", zh: "一个东西。" }] } });
+  mem.meta.set(ds, { datasetId: ds, v: 1, rev: 2, migratedAt: 1, replacedAt: 0 });
+  store.useDataset(ds);
+  assert.equal(await store.waitHydrated(ds), true);
+  await tick();
+  const check = () => {
+    const p = store.get().progress;
+    assert.equal(p.edits?.chat?.tip, "本地的注意点");
+    assert.deepEqual(p.edits?.chat?.ex, [{ fr: "Le chat.", zh: "猫。" }]);
+    assert.equal(p.custom?.["u-abcd1234"]?.note, "本地的备注");
+    assert.deepEqual(p.custom?.["u-abcd1234"]?.ex, [{ fr: "Un truc.", zh: "一个东西。" }]);
+  };
+  check();
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "本地的注意点");
+  assert.deepEqual(mem.cards.get(`${ds}:e:chat`)?.fields.ex, [{ fr: "Le chat.", zh: "猫。" }]);
+  assert.equal(mem.cards.get(`${ds}:c:u-abcd1234`)?.fields.note, "本地的备注");
+  assert.deepEqual(mem.cards.get(`${ds}:c:u-abcd1234`)?.fields.ex, [{ fr: "Un truc.", zh: "一个东西。" }]);
+  assert.ok(readCardHeavyIndex(JSON.parse(ls.getItem(key)!)));
+  assert.equal(await reopen(ds), true);
+  check();
+});
+
+test("a card deleted in IndexedDB is not brought back by a late change based on the version before; a new card is written", async () => {
+  const ds = "r2-late-change";
+  const mem = createMemoryCardHeavyBackend();
+  const r1 = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "v1" }, unset: [] }], minRev: 0, replacedAt: 0 });
+  assert.ok(r1.ok);
+  const hv1 = r1.ok ? r1.rev : 0;
+  // another tab deletes it
+  const r2 = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: {}, unset: ["tip"], baseHv: hv1 }], minRev: hv1, replacedAt: 0 });
+  assert.ok(r2.ok && !mem.cards.has(`${ds}:e:chat`));
+  // a tab that last knew it at hv1 changes it, in the same progress generation; and adds a brand-new card
+  const r3 = await mem.backend.commit({
+    datasetId: ds,
+    changes: [
+      { kind: "e", id: "chat", set: { ex: [{ fr: "Tard.", zh: "迟到的改动。" }] }, unset: [], baseHv: hv1 },
+      { kind: "e", id: "lire", set: { tip: "新词" }, unset: [] },
+    ],
+    minRev: hv1,
+    replacedAt: 0,
+  });
+  assert.ok(r3.ok);
+  assert.equal(mem.cards.has(`${ds}:e:chat`), false, "not revived");
+  assert.equal(mem.cards.get(`${ds}:e:lire`)?.fields.tip, "新词");
+  const gone = r3.ok ? r3.records.find((x) => x.id === "chat") : undefined;
+  assert.equal(gone?.fields, null, "the caller learns it is gone");
+  // a database cleared as a whole (no meta) takes the change again: nothing known was deleted there
+  mem.cards.clear();
+  mem.meta.clear();
+  const r4 = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "v2" }, unset: [], baseHv: hv1 }], minRev: 0, replacedAt: 0 });
+  assert.ok(r4.ok);
+  assert.equal(mem.cards.get(`${ds}:e:chat`)?.fields.tip, "v2");
+});
+
+test("loss accepted with part of the cards and no meta left: the next load reads normally (no error loop)", async () => {
+  const ds = "r2-accept-partial";
+  const { mem } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  mem.cards.delete(`${ds}:e:maison`);
+  mem.meta.clear();
+  assert.equal(await reopen(ds), false);
+  assert.equal(store.cardHeavyProblem(), "missing");
+  store.retryCardHeavy({ acceptMissing: true });
+  assert.equal(await store.waitHydrated(ds), true);
+  await tick();
+  await tick();
+  assert.ok(mem.meta.get(ds), "a meta written again");
+  assert.equal(await reopen(ds), true, "consistent now");
+  assert.equal(store.get().cardHeavyStatus, "ready");
+  assert.equal(store.get().saveError, false);
+  assert.deepEqual(store.get().progress.edits?.chat?.fam, ["chaton (小猫)"], "what was left is kept");
+  assert.equal(store.get().progress.edits?.maison?.ex, undefined);
+});
+
+test("IndexedDB kept the cards but localStorage refused the light progress: the write says it failed", async () => {
+  const ds = "r2-ls-fail";
+  const { mem, ls } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...p.edits!.lire, tip: "批量写入" } } }));
+  ls.setFail(true);
+  assert.equal(await store.commitCardsWithJob(ds, { datasetId: ds, n: 1 }), false);
+  assert.equal(mem.cards.get(`${ds}:e:lire`)?.fields.tip, "批量写入", "the cards are in IndexedDB");
+  assert.deepEqual(mem.jobs.get(ds), { datasetId: ds, n: 1 }, "with the job");
+  assert.equal(store.get().saveError, true);
+  ls.setFail(false);
+  store.progress((p) => ({ ...p, bookmarks: ["saved"] }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, false);
+});
+
+test("export: a failed card write refuses the default (sync) export; the learner's rescue download still works", async () => {
+  const ds = "r2-export-unsaved";
+  const { mem, ls } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  mem.fail.commit = true;
+  ls.setFail(true);
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...p.edits!.lire, tip: "没存下来的" } } }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, true);
+  await assert.rejects(exportBackupAsync(), /没能保存/);
+  const rescue = JSON.parse(await exportBackupAsync({ allowUnsaved: true }));
+  assert.equal(rescue.progress.edits.lire.tip, "没存下来的");
+  mem.fail.commit = false;
+  ls.setFail(false);
+  // saved at last: the failure is over (for the next tests too)
+  store.progress((p) => ({ ...p, bookmarks: ["saved"] }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, false);
+});
+
+test("export while the word list is switched away and back (A → B → A) is refused", async () => {
+  const ds = "r2-export-aba";
+  setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const p = exportBackupAsync();
+  store.useDataset(`${ds}-b`);
+  store.useDataset(ds);
+  await assert.rejects(p, /切换|读出/);
+  await store.waitHydrated(ds);
+});
+
+test("a failed write shown, then the card changed back: the failure is no longer shown", async () => {
+  const ds = "r2-failed-then-same";
+  const { mem, ls } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const before = store.get().progress.edits!.lire;
+  mem.fail.commit = true;
+  ls.setFail(true);
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...before, tip: "临时" } } }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, true);
+  mem.fail.commit = false;
+  ls.setFail(false);
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...before } } }));
+  flush();
+  await tick();
+  assert.equal(store.get().saveError, false);
+});
+
+test("alias migration waits for its snapshot: not written (storage refuses), or the word list switched meanwhile: nothing changes", async () => {
+  const ds = "r2-alias-snap";
+  const { ls } = setup(ds, { ...emptyProgress(ds), edits: { "chat-2": { ex: [{ fr: "Un chat.", zh: "一只猫。" }] } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  ls.setFail(true);
+  assert.equal(await store.migrateAliasesAsync({ "chat-2": "chat" }), null);
+  assert.ok(store.get().progress.edits?.["chat-2"], "not migrated");
+  assert.equal(store.get().progress.edits?.chat, undefined);
+  ls.setFail(false);
+  // the word list is switched while the snapshot is written
+  const orig = ls.setItem;
+  ls.setItem = (k: string, v: string) => {
+    orig(k, v);
+    if (k.startsWith("word-atlas:snapshot:")) store.useDataset(`${ds}-other`);
+  };
+  assert.equal(await store.migrateAliasesAsync({ "chat-2": "chat" }), null);
+  ls.setItem = orig;
+  assert.equal(await reopen(ds), true);
+  assert.ok(store.get().progress.edits?.["chat-2"], "the old word list was not migrated after the switch");
+  // and when it goes through, the snapshot key is real
+  const r = await store.migrateAliasesAsync({ "chat-2": "chat" });
+  assert.ok(r?.changed && r.snapshot && ls.getItem(r.snapshot));
+  assert.deepEqual(store.get().progress.edits?.chat?.ex, [{ fr: "Un chat.", zh: "一只猫。" }]);
+});
+
+function explanationOf(w: string): WordExplanation {
+  return {
+    summary: `${w} 的小结`,
+    senses: [{ pos: "n.m.", zh: `${w}的意思`, explain: `${w}用法`, example: `Une phrase avec ${w}.`, exampleZh: `含${w}的例句` }],
+    synonyms: [{ fr: `${w}-syn`, zh: "近", diff: "差别" }],
+    antonyms: [],
+    collocations: [{ fr: `faire ${w}`, zh: "做" }],
+    tips: [`${w} 注意`],
+    family: [],
+  };
+}
+
+/** The batch engine wired to the real store and the memory card database (as the app wires it, minus the AI). */
+function storeEngine(mem: ReturnType<typeof createMemoryCardHeavyBackend>, entries: Map<string, Entry>, opts: { onExplain?: (n: number) => void; now?: () => number } = {}) {
+  const calls: string[] = [];
+  let applyMax = 0;
+  /** AI calls made when a commit first said it failed. */
+  let callsAtFail = -1;
+  const deps: BatchDeps = {
+    now: opts.now ?? (() => Date.now()),
+    sleep: () => new Promise((r) => setTimeout(r, 0)),
+    random: () => 0,
+    datasetId: () => store.get().progress.datasetId,
+    replacedAt: () => store.get().progress.replacedAt ?? 0,
+    wordOf: (id) => entries.get(id)?.w,
+    orderOf: () => 0,
+    loadEntry: async (id) => entries.get(id) ?? null,
+    explain: async (e) => {
+      calls.push(e.id);
+      opts.onExplain?.(calls.length);
+      return explanationOf(e.w);
+    },
+    cacheGetMany: async () => ({ ok: true, values: new Map() }),
+    cachePut: async () => true,
+    aiTarget: () => ({ provider: "openai", model: "gpt-test", ready: true }),
+    waitReady: (ds) => store.waitHydrated(ds),
+    commitBatch: async (batch, kinds, finish, guard) => {
+      const out = await store.commitBatchWithJob(
+        store.get().progress.datasetId,
+        (p) => {
+          const t = performance.now();
+          const { next, plans } = planExplanationBatch(p, batch, kinds);
+          applyMax = Math.max(applyMax, performance.now() - t);
+          return { next, job: finish(plans) };
+        },
+        guard,
+      );
+      if (out !== "ok" && callsAtFail < 0) callsAtFail = calls.length;
+      return out;
+    },
+    commit: async (job, guard) => {
+      const out = await store.commitJob(job.datasetId, job, guard);
+      if (out !== "ok" && callsAtFail < 0) callsAtFail = calls.length;
+      return out;
+    },
+    loadJob: (ds) => mem.backend.loadJob(ds),
+    deleteJob: (ds, guard) => mem.backend.deleteJob(ds, guard),
+    acquireLock: async () => () => undefined,
+  };
+  return { engine: createBatchExplainer(deps), calls, applyMax: () => applyMax, callsAtFail: () => callsAtFail };
+}
+
+async function untilIdle(engine: ReturnType<typeof createBatchExplainer>) {
+  for (let i = 0; i < 3; i++) {
+    await engine.idle();
+    await tick();
+  }
+}
+
+test("localStorage refusing the light progress during a batch: the job pauses at once, no further AI call", async () => {
+  const ds = "r2-batch-ls-fail";
+  const { mem, ls } = setup(ds, emptyProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const ids = Array.from({ length: 40 }, (_, i) => `mot${i}`);
+  const entries = new Map(ids.map((id) => [id, testEntry(id, id, `${id}中`)]));
+  // a clock that moves a second per reading: every word is committed
+  let t = 1_000_000;
+  const { engine, calls, callsAtFail } = storeEngine(mem, entries, { now: () => (t += 1000), onExplain: (n) => n === 5 && ls.setFail(true) });
+  const r = await engine.start({ ids, kinds: ["ex", "tip"], concurrency: 1 });
+  assert.equal(r.ok, true);
+  await untilIdle(engine);
+  ls.setFail(false);
+  const snap = engine.getSnapshot();
+  assert.equal(snap.running, false);
+  assert.equal(snap.job?.status, "paused");
+  assert.match(snap.job?.pauseReason ?? "", /保存失败/);
+  assert.ok(callsAtFail() > 0, "a commit failed");
+  assert.ok(calls.length <= callsAtFail() + 1, `${calls.length} AI calls, ${callsAtFail()} when the write failed`);
+  assert.ok(calls.length < 15);
+  const kept = mem.jobs.get(ds) as unknown as BatchJob;
+  // the checkpoint in IndexedDB is kept: the words written there are done, the rest left
+  assert.equal(kept.queue.length + kept.stats.done, 40);
+  assert.ok(kept.queue.length > 25, `${kept.queue.length} words left`);
+  assert.equal(kept.status, "paused");
+});
+
+test("8,000 words through the batch engine onto the cards: all written, localStorage small, back after reopening, no long block", async () => {
+  const ds = "r2-batch-8000";
+  const { mem, ls, key } = setup(ds, emptyProgress(ds), { quota: 1_000_000 });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const ids = Array.from({ length: 8000 }, (_, i) => `mot${i}`);
+  const entries = new Map(ids.map((id) => [id, testEntry(id, id, `${id}中`)]));
+  const { engine, calls, applyMax } = storeEngine(mem, entries);
+  const t0 = performance.now();
+  const r = await engine.start({ ids, kinds: ["sense", "ex", "syn", "col", "tip"], concurrency: 10 });
+  assert.equal(r.ok, true);
+  await untilIdle(engine);
+  const elapsed = performance.now() - t0;
+  const job = mem.jobs.get(ds) as unknown as BatchJob;
+  assert.equal(job.status, "done");
+  assert.equal(job.stats.updatedWords, 8000);
+  assert.equal(calls.length, 8000);
+  assert.equal(Object.keys(store.get().progress.edits ?? {}).length, 8000);
+  assert.equal([...mem.cards.keys()].filter((k) => k.startsWith(`${ds}:e:`)).length, 8000);
+  const saved = ls.getItem(key)!;
+  assert.ok(saved.length < 400_000, `localStorage holds ${saved.length} chars`);
+  assert.ok(applyMax() < 250, `one batch onto the cards took ${applyMax().toFixed(1)} ms`);
+  assert.ok(elapsed < 60_000, `${elapsed.toFixed(0)} ms in all`);
+  assert.equal(await reopen(ds), true);
+  const e = store.get().progress.edits!;
+  assert.equal(Object.keys(e).length, 8000);
+  assert.deepEqual(e.mot7999.ex, [{ fr: "Une phrase avec mot7999.", zh: "含mot7999的例句" }]);
+  assert.ok(e.mot0.tip?.includes("mot0 注意"));
+});
+
+/* ---------- rework round 3 (Tier 3 review) ---------- */
+
+/**
+ * A fake IndexedDB with the ordering real ones have: the requests of a transaction succeed one by one, in the order
+ * they were made (FIFO), each callback seeing the ones before it done; writes are kept only when the transaction
+ * completes (an abort drops them).
+ */
+function makeFifoIndexedDb() {
+  const stores = new Map<string, Map<string, unknown>>();
+  const factory = {
+    open() {
+      const req: Record<string, unknown> & { result?: unknown } = { result: undefined, error: null, onsuccess: null, onerror: null, onupgradeneeded: null };
+      queueMicrotask(() => {
+        const db = {
+          objectStoreNames: { contains: (n: string) => stores.has(n) },
+          createObjectStore: (n: string) => {
+            if (!stores.has(n)) stores.set(n, new Map());
+          },
+          close: () => undefined,
+          onclose: null,
+          onversionchange: null,
+          transaction(names: string | string[]) {
+            const list = Array.isArray(names) ? names : [names];
+            const work = new Map(list.map((n) => [n, new Map(stores.get(n))]));
+            const tx: Record<string, unknown> & { oncomplete?: () => void; onabort?: () => void; onerror?: () => void } = {};
+            let queued = 0;
+            let aborted = false;
+            let finished = false;
+            const finish = () => {
+              if (finished || aborted || queued) return;
+              finished = true;
+              for (const [n, m] of work) stores.set(n, m);
+              tx.oncomplete?.();
+            };
+            const request = <T,>(fn: () => T) => {
+              queued++;
+              const r: { result?: T; onsuccess: (() => void) | null; onerror: (() => void) | null } = { onsuccess: null, onerror: null };
+              queueMicrotask(() => {
+                queued--;
+                if (aborted) return;
+                r.result = fn();
+                r.onsuccess?.();
+                // completes once nothing is left (a callback may have queued more)
+                queueMicrotask(finish);
+              });
+              return r;
+            };
+            tx.abort = () => {
+              if (aborted || finished) return;
+              aborted = true;
+              queueMicrotask(() => tx.onabort?.());
+            };
+            tx.objectStore = (n: string) => {
+              const m = work.get(n)!;
+              const prefixed = () => [...m.entries()];
+              return {
+                get: (k: string) => request(() => structuredClone(m.get(k))),
+                put: (v: unknown, k: string) => request(() => (m.set(k, structuredClone(v)), k)),
+                delete: (k: string) => request(() => (m.delete(k), undefined)),
+                getAll: () => request(() => prefixed().map(([, v]) => structuredClone(v))),
+                getAllKeys: () => request(() => prefixed().map(([k]) => k)),
+              };
+            };
+            queueMicrotask(finish);
+            return tx;
+          },
+        };
+        req.result = db;
+        (req.onupgradeneeded as (() => void) | null)?.();
+        (req.onsuccess as (() => void) | null)?.();
+      });
+      return req;
+    },
+  };
+  return { factory, stores };
+}
+
+test("IndexedDB commit: a job written by an older run is refused even when no card changes (both reads waited for)", async () => {
+  const ds = "r3-idb-guard";
+  const fake = makeFifoIndexedDb();
+  (globalThis as Record<string, unknown>).indexedDB = fake.factory;
+  resetCardHeavyIdbConnection();
+  try {
+    // the run that took the job over (B) is stored
+    const seed = await idbCardHeavyBackend.commit({ datasetId: ds, changes: [], minRev: 0, replacedAt: 0, job: { datasetId: ds, jobId: "job-B", runId: "run-B", n: 1 } });
+    assert.ok(seed.ok);
+    assert.deepEqual(fake.stores.get("jobs")?.get(ds), { datasetId: ds, jobId: "job-B", runId: "run-B", n: 1 });
+    // an older tab (run A) writes its job with no card change: refused, B's job kept
+    const empty = await idbCardHeavyBackend.commit({ datasetId: ds, changes: [], minRev: 0, replacedAt: 0, job: { datasetId: ds, jobId: "job-A", runId: "run-A", n: 2 }, jobGuard: { jobId: "job-A", runId: "run-A" } });
+    assert.deepEqual(empty, { ok: false, jobRejected: true });
+    assert.deepEqual(fake.stores.get("jobs")?.get(ds), { datasetId: ds, jobId: "job-B", runId: "run-B", n: 1 });
+    // deleting the job (a cancel) the same way: refused too
+    const del = await idbCardHeavyBackend.commit({ datasetId: ds, changes: [], minRev: 0, replacedAt: 0, job: null, jobGuard: { jobId: "job-A", runId: "run-A" } });
+    assert.ok(!del.ok && del.jobRejected);
+    assert.ok(fake.stores.get("jobs")?.has(ds));
+    const metaBefore = structuredClone(fake.stores.get("meta")?.get(ds));
+    // with card changes: nothing of the write goes through (no card, no meta, no job)
+    const withCards = await idbCardHeavyBackend.commit({
+      datasetId: ds,
+      changes: [{ kind: "e", id: "chat", set: { tip: "旧页写的" }, unset: [] }],
+      minRev: 0,
+      replacedAt: 0,
+      job: { datasetId: ds, jobId: "job-A", runId: "run-A", n: 3 },
+      jobGuard: { jobId: "job-A", runId: "run-A" },
+    });
+    assert.deepEqual(withCards, { ok: false, jobRejected: true });
+    assert.equal(fake.stores.get("cards")?.has(`${ds}:e:chat`), false);
+    assert.deepEqual(fake.stores.get("meta")?.get(ds), metaBefore);
+    assert.deepEqual(fake.stores.get("jobs")?.get(ds), { datasetId: ds, jobId: "job-B", runId: "run-B", n: 1 });
+    // a replace guarded the same way: refused whole too
+    const replaced = await idbCardHeavyBackend.commit({
+      datasetId: ds,
+      replace: true,
+      puts: [{ kind: "e", id: "lire", fields: { tip: "旧页" } }],
+      minRev: 0,
+      replacedAt: 0,
+      job: { datasetId: ds, jobId: "job-A", runId: "run-A", n: 5 },
+      jobGuard: { jobId: "job-A", runId: "run-A" },
+    });
+    assert.deepEqual(replaced, { ok: false, jobRejected: true });
+    assert.equal(fake.stores.get("cards")?.has(`${ds}:e:lire`), false);
+    // the run that owns it writes through
+    const own = await idbCardHeavyBackend.commit({
+      datasetId: ds,
+      changes: [{ kind: "e", id: "chat", set: { tip: "接管页写的" }, unset: [] }],
+      minRev: 1,
+      replacedAt: 0,
+      job: { datasetId: ds, jobId: "job-B", runId: "run-B", n: 4 },
+      jobGuard: { jobId: "job-B", runId: "run-B" },
+    });
+    assert.ok(own.ok);
+    assert.equal((fake.stores.get("jobs")?.get(ds) as { n: number }).n, 4);
+    assert.equal((fake.stores.get("cards")?.get(`${ds}:e:chat`) as { fields: { tip: string } }).fields.tip, "接管页写的");
+  } finally {
+    resetCardHeavyIdbConnection();
+  }
+});
+
+const newOwnWord = (): CustomWord => ({ w: "machin", pos: "n.m.", zh: "玩意", created: 500, ex: [{ fr: "Passe-moi le machin.", zh: "把那玩意递给我。" }], note: "口语" });
+
+test("own word made in this tab while another tab saves an edit before seeing it: its content is written again, never orphaned", async () => {
+  const ds = "r3-carry-own";
+  const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), edits: { lire: { tip: "旧的" } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  // the other tab's copy, from before this tab made its word
+  const theirs = JSON.parse(ls.getItem(key)!);
+  store.progress((p) => ({ ...p, custom: { ...(p.custom ?? {}), "u-newword1": newOwnWord() } }));
+  flush();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:c:u-newword1`)?.fields.note, "口语");
+  // the other tab edits "chat" (knowing nothing of the new word) and writes its copy without it
+  const res = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "chat", set: { tip: "另一页" }, unset: [] }], minRev: theirs.cardHeavyIndex.rev, replacedAt: 0 });
+  assert.ok(res.ok);
+  const rev = res.ok ? res.rev : 0;
+  const other = { ...theirs, cardHeavyIndex: { ...theirs.cardHeavyIndex, rev, e: { ...(theirs.cardHeavyIndex.e ?? {}), chat: rev } } };
+  ls.map.set(key, JSON.stringify(other));
+  handleStorageEvent({ key, newValue: JSON.stringify(other) });
+  for (let i = 0; i < 4; i++) await tick();
+  flush();
+  for (let i = 0; i < 4; i++) await tick();
+  const rec = mem.cards.get(`${ds}:c:u-newword1`);
+  assert.equal(rec?.fields.note, "口语", "still in IndexedDB");
+  assert.ok(rec && rec.hv > rev, `written again above the other tab's rev (${rec?.hv} > ${rev})`);
+  const saved = JSON.parse(ls.getItem(key)!);
+  assert.equal(saved.cardHeavyIndex.c?.["u-newword1"], rec?.hv, "listed in localStorage");
+  assert.equal(store.get().progress.edits?.chat?.tip, "另一页");
+  assert.equal(await reopen(ds), true);
+  assert.deepEqual(store.get().progress.custom?.["u-newword1"], newOwnWord());
+  assert.ok(mem.cards.has(`${ds}:c:u-newword1`), "not deleted as an orphan on reload");
+});
+
+test("another tab's new own word reaches this tab's write first (and later its copy): never deleted, read in once it arrives", async () => {
+  const ds = "r3-brought-own";
+  const { mem, ls, key } = setup(ds, { ...emptyProgress(ds), edits: { lire: { tip: "旧的" } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved0 = JSON.parse(ls.getItem(key)!);
+  // the other tab makes an own word with content (IndexedDB first; its localStorage event comes later)
+  const b = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "c", id: "u-newword1", set: { ex: newOwnWord().ex, note: "口语" }, unset: [] }], minRev: saved0.cardHeavyIndex.rev, replacedAt: 0 });
+  assert.ok(b.ok);
+  const bRev = b.ok ? b.rev : 0;
+  const { ex: _ex, note: _note, ...light } = newOwnWord();
+  void _ex;
+  void _note;
+  const theirs = { ...saved0, custom: { ...(saved0.custom ?? {}), "u-newword1": light }, cardHeavyIndex: { ...saved0.cardHeavyIndex, rev: bRev, c: { "u-newword1": bRev } } };
+  // this tab saves an edit: its write sees the database moved on (the new word's record handed back)
+  store.progress((p) => ({ ...p, edits: { ...p.edits, chat: { tip: "这一页" } } }));
+  flush();
+  await tick();
+  await tick();
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.c, undefined, "a word this tab lacks is not listed");
+  // and saves again before the other tab's copy arrives
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { tip: "又改了" } } }));
+  flush();
+  await tick();
+  await tick();
+  assert.equal(mem.cards.get(`${ds}:c:u-newword1`)?.fields.note, "口语", "not deleted by this tab's second write");
+  // the other tab's copy arrives at last: the word comes in, its content read from IndexedDB
+  handleStorageEvent({ key, newValue: JSON.stringify(theirs) });
+  for (let i = 0; i < 4; i++) await tick();
+  assert.deepEqual(store.get().progress.custom?.["u-newword1"], newOwnWord());
+  // a save after it keeps the record and lists it
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { tip: "第三次" } } }));
+  flush();
+  for (let i = 0; i < 3; i++) await tick();
+  const rec = mem.cards.get(`${ds}:c:u-newword1`);
+  assert.equal(rec?.fields.note, "口语");
+  assert.equal(JSON.parse(ls.getItem(key)!).cardHeavyIndex.c?.["u-newword1"], rec?.hv);
+  assert.equal(await reopen(ds), true);
+  assert.deepEqual(store.get().progress.custom?.["u-newword1"], newOwnWord());
+  assert.equal(store.get().progress.edits?.chat?.tip, "这一页");
+});
+
+test("another tab's own word whose version this tab already knows (t === o): its content is still read in, not cleared", async () => {
+  const ds = "r3-brought-known";
+  const { mem, ls, key } = setup(ds, emptyProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const saved0 = JSON.parse(ls.getItem(key)!);
+  const b = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "c", id: "u-newword1", set: { ex: newOwnWord().ex, note: "口语" }, unset: [] }], minRev: saved0.cardHeavyIndex.rev, replacedAt: 0 });
+  const bRev = b.ok ? b.rev : 0;
+  const { ex: _ex, note: _note, ...light } = newOwnWord();
+  void _ex;
+  void _note;
+  // a light-only copy first (the word, its version listed), then a save here
+  const theirs = { ...saved0, custom: { "u-newword1": light }, cardHeavyIndex: { v: 1, rev: bRev, c: { "u-newword1": bRev } } };
+  store.progress((p) => ({ ...p, edits: { chat: { tip: "这一页" } } }));
+  flush();
+  await tick();
+  handleStorageEvent({ key, newValue: JSON.stringify(theirs) });
+  for (let i = 0; i < 3; i++) await tick();
+  store.progress((p) => ({ ...p, edits: { ...p.edits, chat: { tip: "再改" } } }));
+  flush();
+  for (let i = 0; i < 3; i++) await tick();
+  assert.equal(mem.cards.get(`${ds}:c:u-newword1`)?.fields.note, "口语");
+  assert.deepEqual(store.get().progress.custom?.["u-newword1"], newOwnWord());
+});
+
+/* ---------- rework round 5 (Tier 3 review) ---------- */
+
+test("a batch checkpoint refused (another tab took the job over) writes nothing, never reaches memory or a later save; the page's own edit is kept", async () => {
+  const ds = "r5-batch-takeover";
+  const { mem, ls, key } = setup(ds, emptyProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const ids = Array.from({ length: 12 }, (_, i) => `mot${i}`);
+  const entries = new Map(ids.map((id) => [id, testEntry(id, id, `${id}中`)]));
+  let t = 1_000_000;
+  let theirs: BatchJob | null = null;
+  const { engine, calls } = storeEngine(mem, entries, {
+    // a clock that moves a second per reading: every word is committed on its own
+    now: () => (t += 1000),
+    onExplain: (n) => {
+      if (n !== 4) return;
+      // another tab takes the job over now (its run id in the stored job), and the learner edits a card here
+      theirs = { ...(mem.jobs.get(ds) as unknown as BatchJob), runId: "run-other-tab" };
+      mem.jobs.set(ds, structuredClone(theirs) as never);
+      store.progress((p) => ({ ...p, edits: { ...(p.edits ?? {}), lire: { tip: "我自己加的" } } }));
+    },
+  });
+  const r = await engine.start({ ids, kinds: ["ex", "tip"], concurrency: 1 });
+  assert.equal(r.ok, true);
+  await untilIdle(engine);
+  const snap = engine.getSnapshot();
+  assert.equal(snap.running, false);
+  assert.match(snap.job?.pauseReason ?? "", /接管/);
+  assert.ok(calls.length < ids.length, `${calls.length} AI calls: the run stopped`);
+  // the other tab's job stays as it took it
+  const stored = mem.jobs.get(ds) as unknown as BatchJob;
+  assert.equal(stored.runId, "run-other-tab");
+  assert.deepEqual(stored, theirs);
+  const checkpointed = ids.length - theirs!.queue.length;
+  const batchCards = () => [...mem.cards.keys()].filter((k) => k.startsWith(`${ds}:e:mot`)).length;
+  const batchEdits = () => Object.keys(store.get().progress.edits ?? {}).filter((id) => id.startsWith("mot")).length;
+  assert.equal(batchCards(), checkpointed, "only what the kept checkpoint lists is in IndexedDB");
+  assert.equal(batchEdits(), checkpointed, "nothing of the refused batch is in memory");
+  // later saves (the page's own) do not write the refused batch either; the learner's edit is kept
+  store.progress((p) => ({ ...p, edits: { ...(p.edits ?? {}), lire: { tip: "我自己加的", zh: "读" } } }));
+  flush();
+  for (let i = 0; i < 4; i++) await tick();
+  assert.equal(batchCards(), checkpointed);
+  assert.equal(mem.cards.get(`${ds}:e:lire`)?.fields.tip, "我自己加的");
+  assert.equal(JSON.parse(ls.getItem(key)!).edits.lire.zh, "读");
+  assert.equal(await reopen(ds), true);
+  assert.deepEqual(store.get().progress.edits?.lire, { tip: "我自己加的", zh: "读" });
+  assert.equal(batchEdits(), checkpointed);
+});
+
+test("a batch kept while the learner changed the same card meanwhile: the batch's parts are added, the learner's change stays", async () => {
+  const ds = "r5-batch-rebase";
+  const { mem } = setup(ds, { ...emptyProgress(ds), edits: { mot0: { tip: "原来的" } } });
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  mem.jobs.set(ds, { datasetId: ds, jobId: "j1", runId: "r1" } as never);
+  const out = await store.commitBatchWithJob(
+    ds,
+    (p) => {
+      const { next } = planExplanationBatch(p, [{ id: "mot0", shown: testEntry("mot0", "mot0", "中"), data: explanationOf("mot0") }], new Set(["ex", "col"] as const));
+      // the learner edits the card's 注意点 while the write is under way
+      queueMicrotask(() => store.progress((q) => ({ ...q, edits: { ...q.edits, mot0: { ...q.edits!.mot0, tip: "刚改的" } } })));
+      return { next, job: { datasetId: ds, jobId: "j1", runId: "r1", n: 1 } };
+    },
+    { jobId: "j1", runId: "r1" },
+  );
+  assert.equal(out, "ok");
+  const e = store.get().progress.edits!.mot0;
+  assert.equal(e.tip, "刚改的", "the learner's change stays");
+  assert.deepEqual(e.ex, [{ fr: "Une phrase avec mot0.", zh: "含mot0的例句" }]);
+  assert.deepEqual(e.col, ["faire mot0｜做"]);
+  flush();
+  for (let i = 0; i < 3; i++) await tick();
+  assert.equal(mem.cards.get(`${ds}:e:mot0`)?.fields.tip, "刚改的");
+  assert.ok(mem.cards.get(`${ds}:e:mot0`)?.fields.ex?.length);
+});
+
+test("IndexedDB failing after migration, then fields and cards deleted, then a reload: what was deleted stays deleted; later writes of another tab stay", async () => {
+  const ds = "r5-fallback";
+  const { mem, ls, key } = setup(ds, richProgress(ds));
+  store.useDataset(ds);
+  await store.waitHydrated(ds);
+  await tick();
+  const migrated = JSON.parse(ls.getItem(key)!);
+  assert.ok(migrated.cardHeavyIndex, "migrated");
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, "阴性名词");
+  // IndexedDB starts refusing; the learner deletes a field (maison's 注意点), a whole edit (chat) and an own word's
+  // example and note
+  mem.fail.commit = true;
+  store.progress((p) => {
+    const { tip: _tip, ...maison } = p.edits!.maison;
+    void _tip;
+    const { chat: _chat, ...edits } = p.edits!;
+    void _chat;
+    const { ex: _ex, note: _note, ...truc } = p.custom!["u-abcd1234"];
+    void _ex;
+    void _note;
+    return { ...p, edits: { ...edits, maison }, custom: { ...p.custom!, "u-abcd1234": truc } };
+  });
+  flush();
+  for (let i = 0; i < 3; i++) await tick();
+  let saved = JSON.parse(ls.getItem(key)!);
+  assert.equal(saved.cardHeavyIndex, undefined, "the whole copy is kept meanwhile");
+  assert.equal(typeof saved.cardHeavyFallbackRev, "number");
+  const fallbackRev = saved.cardHeavyFallbackRev as number;
+  assert.equal(store.get().saveError, false, "nothing lost: the whole copy fits");
+  // a later save (still failing) keeps the mark
+  store.progress((p) => ({ ...p, edits: { ...p.edits, lire: { ...p.edits!.lire, zh: "阅读" } } }));
+  flush();
+  for (let i = 0; i < 3; i++) await tick();
+  saved = JSON.parse(ls.getItem(key)!);
+  assert.equal(saved.cardHeavyFallbackRev, fallbackRev);
+  assert.equal(saved.edits.lire.zh, "阅读");
+  // never in memory's progress, a backup or a sync payload
+  assert.equal((store.get().progress as unknown as Record<string, unknown>).cardHeavyFallbackRev, undefined);
+  assert.equal((JSON.parse(exportBackup()) as Record<string, unknown>).cardHeavyFallbackRev, undefined);
+  // the old records are still in IndexedDB (the writes failed); another tab writes a newer card meanwhile
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, "阴性名词");
+  assert.ok(mem.cards.has(`${ds}:e:chat`));
+  mem.fail.commit = false;
+  const other = await mem.backend.commit({ datasetId: ds, changes: [{ kind: "e", id: "voir", set: { tip: "另一页写的" }, unset: [] }], minRev: fallbackRev, replacedAt: 0 });
+  assert.ok(other.ok && other.rev > fallbackRev);
+  // reloaded with IndexedDB working again
+  assert.equal(await reopen(ds), true);
+  const p = store.get().progress;
+  assert.equal(p.edits?.maison?.tip, undefined, "a deleted field does not come back");
+  assert.deepEqual(p.edits?.maison?.ex, richProgress(ds).edits!.maison.ex);
+  assert.equal(p.edits?.chat, undefined, "a deleted edit does not come back");
+  assert.equal(p.custom?.["u-abcd1234"]?.ex, undefined);
+  assert.equal(p.custom?.["u-abcd1234"]?.note, undefined);
+  assert.equal(p.edits?.lire?.zh, "阅读");
+  assert.equal(p.edits?.voir?.tip, "另一页写的", "a newer write of another tab is kept");
+  for (let i = 0; i < 3; i++) await tick();
+  // written back whole: the old records are gone, localStorage migrated again without the mark
+  assert.equal(mem.cards.has(`${ds}:e:chat`), false);
+  assert.equal(mem.cards.get(`${ds}:e:maison`)?.fields.tip, undefined);
+  saved = JSON.parse(ls.getItem(key)!);
+  assert.ok(saved.cardHeavyIndex);
+  assert.equal(saved.cardHeavyFallbackRev, undefined);
+  assert.equal(await reopen(ds), true);
+  assert.equal(store.get().progress.edits?.chat, undefined);
+  assert.equal(store.get().progress.edits?.voir?.tip, "另一页写的");
+});

@@ -1,6 +1,6 @@
 import { migrateCoreDeck } from "./store/decks";
 import { ChevronLeft, ChevronRight, Github, Moon, Search, Sun } from "lucide-react";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AtlasContext, useAtlas, useEntry } from "./atlas/context";
 import { loadOpenAtlas } from "./atlas/data";
 import { withUserData } from "./atlas/merge";
@@ -16,6 +16,7 @@ import { useSyncState } from "./sync/state";
 import { AmbienceController, AmbiencePicker } from "./ui/Ambience";
 import { MAIN_NAV, navOn, searchShortcutLabel } from "./ui/nav";
 import { Sidebar } from "./ui/Sidebar";
+import { toast } from "./ui/Toast";
 
 const Onboarding = lazy(() => import("./pages/Onboarding").then((m) => ({ default: m.Onboarding })));
 const EntryView = lazy(() => import("./ui/EntryView").then((m) => ({ default: m.EntryView })));
@@ -23,6 +24,7 @@ const Palette = lazy(() => import("./ui/Palette").then((m) => ({ default: m.Pale
 const Splash = lazy(() => import("./ui/Splash").then((m) => ({ default: m.Splash })));
 const ShortcutsSheet = lazy(() => import("./ui/ShortcutsSheet").then((m) => ({ default: m.ShortcutsSheet })));
 const SyncConflictDialog = lazy(() => import("./ui/SyncConflictDialog").then((m) => ({ default: m.SyncConflictDialog })));
+const CardHeavyError = lazy(() => import("./ui/CardHeavyError").then((m) => ({ default: m.CardHeavyError })));
 import { ConfirmSheetHost } from "./ui/ConfirmSheet";
 import { Logo } from "./ui/Logo";
 import { openSheetCount, Sheet } from "./ui/Sheet";
@@ -104,12 +106,24 @@ export default function App() {
 
   useEffect(() => {
     const next = dataset === "private" && priv ? priv : open;
-    if (next && next !== atlas) {
+    // also when the atlas shown is already `next` but the store is on another word list (switched away and back
+    // before that one was read back)
+    if (next && (next !== atlas || !store.isOpen(next.id))) {
+      let cancelled = false;
       store.useDataset(next.id);
-      // duplicate ids (aliases) move their records to the primary id; snapshot first, idempotent
-      store.migrateAliases(next.aliases ?? {});
-      migrateCoreDeck(next);
-      setAtlas(next);
+      const gen = store.datasetGen();
+      void (async () => {
+        // the cards' own content is read back from IndexedDB first: alias migration moves it too.
+        // duplicate ids (aliases) move their records to the primary id; snapshot first, idempotent
+        const report = await store.migrateAliasesAsync(next.aliases ?? {}, gen);
+        if (cancelled || !store.isOpen(next.id)) return;
+        // read back: the core deck too; not read back: the error screen shows (both run after a successful retry)
+        if (report) migrateCoreDeck(next);
+        setAtlas(next);
+      })();
+      return () => {
+        cancelled = true;
+      };
     }
   }, [dataset, open, priv, atlas]);
 
@@ -136,9 +150,20 @@ export default function App() {
 /** The atlas plus the learner's own words and edits; rebuilt only when those change. */
 function WithUserData({ base }: { base: Atlas }) {
   const coreMigrated = useStore((s) => s.progress.coreMigrated);
+  const cardHeavy = useStore((s) => s.cardHeavyStatus);
+  // only once the cards' own content is read back (it is not while the error screen shows)
   useEffect(() => {
-    if (!coreMigrated) migrateCoreDeck(base);
-  }, [base, coreMigrated]);
+    if (cardHeavy === "ready" && !coreMigrated) migrateCoreDeck(base);
+  }, [base, coreMigrated, cardHeavy]);
+  // read back after the error screen's retry: the alias migration skipped then runs now
+  const afterError = useRef(false);
+  useEffect(() => {
+    if (cardHeavy === "error") afterError.current = true;
+    else if (cardHeavy === "ready" && afterError.current) {
+      afterError.current = false;
+      void store.migrateAliasesAsync(base.aliases ?? {}, store.datasetGen());
+    }
+  }, [cardHeavy, base]);
   const custom = useStore((s) => s.progress.custom);
   const edits = useStore((s) => s.progress.edits);
   const images = useImages();
@@ -146,6 +171,13 @@ function WithUserData({ base }: { base: Atlas }) {
     void loadImages(base.id);
   }, [base.id]);
   const atlas = useMemo(() => withUserData(base, custom, edits, images), [base, custom, edits, images]);
+  if (cardHeavy === "hydrating") return <div className="loading" aria-busy="true" aria-label="正在读取卡片内容"><span className="spinner" /></div>;
+  if (cardHeavy === "error")
+    return (
+      <Suspense fallback={<div className="loading"><span className="spinner" /></div>}>
+        <CardHeavyError />
+      </Suspense>
+    );
   if (!coreMigrated) return <div className="loading"><span className="spinner" /></div>;
   return (
     <AtlasContext.Provider value={atlas}>
@@ -166,6 +198,12 @@ function Shell() {
   const theme = useStore((s) => s.settings.theme);
   const saveError = useStore((s) => s.saveError);
   const [palette, setPalette] = useState(false);
+  // a save that just started failing is also said in a toast (once per failure, not on every retry)
+  const saveErrorShown = useRef(false);
+  useEffect(() => {
+    if (saveError && !saveErrorShown.current) toast("保存失败：本地存储空间不足或被浏览器拒绝，请尽快导出备份", "warn");
+    saveErrorShown.current = saveError;
+  }, [saveError]);
   const [shortcuts, setShortcuts] = useState(false);
   const [splash, setSplash] = useState(shouldShowSplash);
   const shortcutLabel = useMemo(searchShortcutLabel, []);

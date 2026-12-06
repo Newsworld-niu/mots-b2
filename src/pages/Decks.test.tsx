@@ -369,3 +369,87 @@ test("the sense picker's menu shows French inside a sense as French (the menu is
   assert.ok(third.classList.contains("deck-sense-opt"));
   assert.equal(third.querySelector('.mx-fr[lang="fr"]')?.textContent, "le site");
 });
+
+/* ---------- 批量 AI 讲解并加到卡片 ---------- */
+
+import { waitFor } from "@testing-library/react";
+import { setAiCacheForTest } from "../ai/cache";
+import { defaultAiConfig, setAiConfig } from "../ai/config";
+import type { WordExplanation } from "../ai/tasks/lexicon";
+
+const batchExplanation = (w: string): WordExplanation => ({
+  summary: `${w} 小结`,
+  senses: [{ pos: "n.m.", zh: `${w}的新义`, explain: "用法说明", example: `Exemple ${w}.`, exampleZh: "例句" }],
+  synonyms: [{ fr: `${w}-syn`, zh: "近义", diff: "" }],
+  antonyms: [],
+  collocations: [],
+  tips: [],
+  family: [],
+});
+
+test("batch AI explanation: greyed out with the reason and a link to the settings while no text AI is set up", () => {
+  setAiConfig(defaultAiConfig());
+  mount();
+  const btn = [...document.querySelectorAll<HTMLButtonElement>(".deck-bulk button")].find((b) => b.textContent?.includes("AI 讲解并加到卡片"))!;
+  assert.ok(btn);
+  assert.equal(btn.disabled, true);
+  const note = document.getElementById("deck-bulk-ai-why")!;
+  assert.match(note.textContent ?? "", /需先配置文本 AI 接口/);
+  assert.equal(note.querySelector("a")?.getAttribute("href"), "#/me");
+  assert.equal(btn.getAttribute("aria-describedby"), "deck-bulk-ai-why");
+});
+
+test("batch AI explanation: the dialog counts cached words, lets parts be chosen, and only starts when confirmed; cached words call no AI", async () => {
+  setAiConfig({ ...defaultAiConfig(), keys: { ...defaultAiConfig().keys, deepseek: "test-placeholder" }, text: { provider: "deepseek", model: "deepseek-chat" } });
+  const cache = new Map<string, unknown>([
+    ["explain:site:site", { at: 1, provider: "deepseek", model: "deepseek-chat", data: batchExplanation("site") }],
+    ["explain:lieu:lieu", { at: 1, provider: "deepseek", model: "deepseek-chat", data: batchExplanation("lieu") }],
+  ]);
+  setAiCacheForTest(cache);
+  let fetched = 0;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    fetched++;
+    return new Response("{}", { status: 500 });
+  }) as typeof fetch;
+  try {
+    mount();
+    const all = document.querySelector<HTMLInputElement>(".deck-bulk label input")!;
+    fireEvent.click(all);
+    const btn = [...document.querySelectorAll<HTMLButtonElement>(".deck-bulk button")].find((b) => b.textContent?.includes("AI 讲解并加到卡片"))!;
+    assert.equal(btn.disabled, false);
+    fireEvent.click(btn);
+    await waitFor(() => assert.ok(document.querySelector(".batch-config .batch-stats")), { timeout: 3000 });
+    const stats = [...document.querySelectorAll(".batch-config .batch-stats > div")].map((d) => d.textContent);
+    assert.match(stats[0] ?? "", /将处理2 个词/);
+    assert.match(stats[1] ?? "", /已有讲解缓存2/);
+    assert.match(stats[2] ?? "", /需新调用 AI0/);
+    // every part chosen by default; take 例句 off
+    const kinds = [...document.querySelectorAll<HTMLInputElement>(".batch-kind input")];
+    assert.equal(kinds.length, 7);
+    assert.ok(kinds.every((k) => k.checked));
+    const exBox = [...document.querySelectorAll<HTMLLabelElement>(".batch-kind")].find((l) => l.textContent?.startsWith("例句"))!.querySelector("input")!;
+    fireEvent.click(exBox);
+    // concurrency 1–10, 10 by default
+    const range = document.querySelector<HTMLInputElement>(".batch-concurrency input")!;
+    assert.equal(range.min, "1");
+    assert.equal(range.max, "10");
+    assert.equal(range.value, "10");
+    assert.equal(store.get().progress.edits, undefined, "nothing happens before the confirmation");
+    const start = [...document.querySelectorAll<HTMLButtonElement>(".batch-actions button")].find((b) => b.textContent?.includes("开始处理"))!;
+    await act(async () => {
+      fireEvent.click(start);
+    });
+    await waitFor(() => assert.ok(store.get().progress.edits?.site?.senses?.length), { timeout: 3000 });
+    const site = store.get().progress.edits!.site;
+    assert.deepEqual(site.senses, [{ pos: "n.m.", zh: "site的新义" }]);
+    assert.equal(site.ex, undefined, "例句 was not chosen");
+    assert.deepEqual(site.syn, ["site-syn (近义)"]);
+    assert.equal(fetched, 0, "cached words call no AI");
+    await waitFor(() => assert.match(document.querySelector(".batch-summary")?.textContent ?? "", /全部处理完毕/), { timeout: 3000 });
+  } finally {
+    globalThis.fetch = realFetch;
+    setAiCacheForTest(null);
+    setAiConfig(defaultAiConfig());
+  }
+});

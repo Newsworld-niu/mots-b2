@@ -22,8 +22,10 @@ import {
   aiFetch,
   createRequestDeadline,
   createSseParser,
+  isQuotaExhausted,
   normalizeGeminiModel,
   parseJsonAnswer,
+  parseRetryAfterMs,
   redactSecrets,
   resolveGeminiEndpoint,
   wrapStreamReadError,
@@ -381,6 +383,8 @@ export interface GeminiErrorInfo {
   status: string;
   reasons: string[];
   raw: string;
+  /** How long Gemini asked to wait (Retry-After header or `details[].retryDelay`), in ms. */
+  retryAfterMs?: number;
 }
 
 function errorInfo(err: unknown, raw = ""): GeminiErrorInfo {
@@ -403,10 +407,12 @@ async function readErrorInfo(r: Response, read: <T>(p: Promise<T>) => Promise<T>
   } catch (e) {
     if (e instanceof AiError || (e as Error)?.name === "AbortError") throw e;
   }
+  const retryAfterMs = parseRetryAfterMs(r.headers, raw);
+  const wait = retryAfterMs !== undefined ? { retryAfterMs } : {};
   try {
-    return errorInfo(JSON.parse(raw), raw);
+    return { ...errorInfo(JSON.parse(raw), raw), ...wait };
   } catch {
-    return { message: raw, status: "", reasons: [], raw };
+    return { message: raw, status: "", reasons: [], raw, ...wait };
   }
 }
 
@@ -503,7 +509,14 @@ export function rankGeminiTextModels(models: readonly string[], exclude?: Readon
 const httpFailure = new WeakMap<object, { status: number; info: GeminiErrorInfo }>();
 
 function geminiError(status: number, info: GeminiErrorInfo, model: string, secret?: string): AiError {
-  const err = geminiErrorOf(status, info, model, secret);
+  const base = geminiErrorOf(status, info, model, secret);
+  // the same message, with what a retry needs to know (status, the wait asked for, an exhausted quota)
+  const err = new AiError(base.message, {
+    ...(status ? { status } : {}),
+    ...(info.retryAfterMs !== undefined ? { retryAfterMs: info.retryAfterMs } : {}),
+    ...(info.status ? { code: info.status } : {}),
+    ...(isQuotaExhausted(status, info.status, `${info.message} ${info.raw}`) ? { quotaExhausted: true } : {}),
+  });
   httpFailure.set(err, { status, info });
   return err;
 }

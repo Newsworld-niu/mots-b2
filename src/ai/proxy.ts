@@ -433,19 +433,88 @@ export function parseJsonAnswer(text: string, service: string) {
   }
 }
 
-export function errorFromText(status: number, rawText: string, service: string, secret?: string) {
+/** Longest wait a service may ask for that is taken as it is (a day). */
+const MAX_RETRY_AFTER_MS = 86_400_000;
+
+const clampWait = (ms: number) => (Number.isFinite(ms) && ms >= 0 ? Math.min(MAX_RETRY_AFTER_MS, Math.round(ms)) : undefined);
+
+/**
+ * How long a failed AI call says to wait before trying again, in ms, or undefined when it says nothing: the
+ * Retry-After header (seconds or an HTTP date), `retry-after-ms`, Gemini's `details[].retryDelay` ("13s", "1.5s")
+ * and OpenAI's "Please try again in 20s / 1m30s / 450ms" in the error text.
+ */
+export function parseRetryAfterMs(headers: Pick<Headers, "get"> | null | undefined, bodyText = "", now = Date.now()): number | undefined {
+  const ms = headers?.get("retry-after-ms");
+  if (ms && /^\s*\d+(?:\.\d+)?\s*$/.test(ms)) return clampWait(Number(ms));
+  const ra = headers?.get("retry-after");
+  if (ra) {
+    if (/^\s*\d+(?:\.\d+)?\s*$/.test(ra)) return clampWait(Number(ra) * 1000);
+    const at = Date.parse(ra);
+    if (Number.isFinite(at)) return clampWait(Math.max(0, at - now));
+  }
+  if (!bodyText) return undefined;
+  const delay = bodyText.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/);
+  if (delay) return clampWait(Number(delay[1]) * 1000);
+  const again = bodyText.match(/try again in\s+((?:\d+(?:\.\d+)?\s*(?:ms|h|m|s)\s*)+)/i);
+  if (again) {
+    let total = 0;
+    for (const part of again[1].matchAll(/(\d+(?:\.\d+)?)\s*(ms|h|m|s)/gi)) {
+      const n = Number(part[1]);
+      const unit = part[2].toLowerCase();
+      total += unit === "ms" ? n : unit === "s" ? n * 1000 : unit === "m" ? n * 60_000 : n * 3_600_000;
+    }
+    return clampWait(total);
+  }
+  return undefined;
+}
+
+/** Markers of a balance or quota used up for good (until topped up or the day is over). */
+const HARD_QUOTA =
+  /insufficient_quota|billing_hard_limit|PerDay|per[ _-]?day|limit:\s*0\b|"quotaValue"\s*:\s*"0"|credit balance is too low|insufficient (?:balance|credits)|余额不足/i;
+/** Markers of a short window ("too many this minute"): waiting fixes it. */
+const SHORT_WINDOW = /PerMinute|per[ _-]?minute|PerSecond|per[ _-]?second|"retryDelay"/i;
+
+/** Markers of a balance or credits used up (Anthropic says so with a 400): never a malformed request to retry. */
+const BALANCE_GONE = /credit balance is too low|insufficient[ _](?:balance|credits|quota)|billing_hard_limit|余额不足/i;
+
+/**
+ * A 429 (or 402) that means the account's balance or quota is used up rather than "too many requests right now".
+ * Gemini says "You exceeded your current quota" for its per-minute limits too (with a PerMinute quota and a
+ * retryDelay): that one is a rate limit, only a daily / zero / billing quota is used up. A 400 counts only with an
+ * explicit balance / billing marker (Anthropic's "credit balance is too low").
+ */
+export function isQuotaExhausted(status: number, code: string | undefined, text: string): boolean {
+  if (status === 402) return true;
+  const t = `${code ?? ""} ${text}`;
+  if (status === 400) return BALANCE_GONE.test(t);
+  if (status !== 429 && status !== 403) return false;
+  if (HARD_QUOTA.test(t)) return true;
+  if (/exceeded your current quota/i.test(t)) return !SHORT_WINDOW.test(t);
+  return false;
+}
+
+export function errorFromText(status: number, rawText: string, service: string, secret?: string, headers?: Pick<Headers, "get"> | null) {
   let detail = "";
+  let code: string | undefined;
   if (rawText) {
     try {
       const j = JSON.parse(rawText);
       detail = j?.error?.message || j?.message || j?.error || rawText;
+      const c = j?.error?.code ?? j?.error?.type ?? j?.error?.status ?? j?.code;
+      if (typeof c === "string" || typeof c === "number") code = String(c);
     } catch {
       detail = rawText;
     }
   }
   const hint = status === 401 || status === 403 ? "（Key 不对或没有权限）" : status === 429 ? "（请求太频繁或额度用完）" : status === 404 ? "（地址或模型名不对）" : "";
   const safe = detail ? redactSecrets(String(detail), secret) : "";
-  return new AiError(`${service} 返回 ${status}${hint}${safe ? `：${safe.slice(0, 300)}` : ""}`);
+  const retryAfterMs = parseRetryAfterMs(headers, rawText);
+  return new AiError(`${service} 返回 ${status}${hint}${safe ? `：${safe.slice(0, 300)}` : ""}`, {
+    status,
+    ...(retryAfterMs !== undefined ? { retryAfterMs } : {}),
+    ...(code !== undefined ? { code } : {}),
+    ...(isQuotaExhausted(status, code, rawText) ? { quotaExhausted: true } : {}),
+  });
 }
 
 /** A readable message from an error response of any of the services; credentials echoed back are redacted. */
@@ -456,5 +525,5 @@ export async function errorFrom(r: Response, service: string, secret?: string) {
   } catch {
     /* no body */
   }
-  return errorFromText(r.status, rawText, service, secret);
+  return errorFromText(r.status, rawText, service, secret, r.headers);
 }

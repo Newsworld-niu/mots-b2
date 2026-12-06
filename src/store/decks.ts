@@ -7,7 +7,7 @@ import { cleanWikiSources } from "../lib/wiktionary";
  *  - studying some decks only draws new words and reviews from those decks.
  */
 import type { Atlas, Entry, WordRef } from "../atlas/types";
-import { editedEntry } from "../atlas/merge";
+import { customEntry, editedEntry } from "../atlas/merge";
 import type { WordExplanation } from "../ai/tasks/lexicon";
 import { foldAccents } from "../lib/accent";
 import { cleanupCommOrphans, dropWordsFromSession } from "./custom-merge";
@@ -416,22 +416,30 @@ export function createCustomWord(input: Omit<CustomWord, "created">, deckId?: st
 }
 
 export function updateCustomWord(id: string, input: Omit<CustomWord, "created">) {
-  store.progress((p) => {
-    const old = p.custom?.[id];
-    if (!old) return p;
-    const word: CustomWord = { w: input.w.trim().slice(0, 80) || old.w, pos: input.pos.trim().slice(0, 16), zh: input.zh.trim().slice(0, 300) || old.zh, created: old.created };
-    if (input.ipa?.trim()) word.ipa = input.ipa.trim().slice(0, 80);
-    const ex = cleanExamples(input.ex);
-    if (ex) word.ex = ex;
-    if (input.note?.trim()) word.note = input.note.trim().slice(0, MAX_TIP);
-    if (input.auto) word.auto = true;
-    if (input.noImg) word.noImg = true;
-    const col = cleanCollocations(input.col);
-    if (col) word.col = col;
-    // the edit form does not show these: they stay as they were
-    Object.assign(word, keepExtras(input, old));
-    return { ...p, custom: { ...p.custom, [id]: word } };
-  });
+  store.progress((p) => applyCustomWordPure(p, id, input));
+}
+
+/** updateCustomWord on a progress value (nothing stored): the same word, cleaned as the form saves it. */
+export function applyCustomWordPure(p: Progress, id: string, input: Omit<CustomWord, "created">): Progress {
+  const old = p.custom?.[id];
+  if (!old) return p;
+  return { ...p, custom: { ...p.custom, [id]: normalizeCustomWord(old, input) } };
+}
+
+/** An own word as updateCustomWord stores it (one word: nothing else of progress is copied). */
+function normalizeCustomWord(old: CustomWord, input: Omit<CustomWord, "created">): CustomWord {
+  const word: CustomWord = { w: input.w.trim().slice(0, 80) || old.w, pos: input.pos.trim().slice(0, 16), zh: input.zh.trim().slice(0, 300) || old.zh, created: old.created };
+  if (input.ipa?.trim()) word.ipa = input.ipa.trim().slice(0, 80);
+  const ex = cleanExamples(input.ex);
+  if (ex) word.ex = ex;
+  if (input.note?.trim()) word.note = input.note.trim().slice(0, MAX_TIP);
+  if (input.auto) word.auto = true;
+  if (input.noImg) word.noImg = true;
+  const col = cleanCollocations(input.col);
+  if (col) word.col = col;
+  // the edit form does not show these: they stay as they were
+  Object.assign(word, keepExtras(input, old));
+  return word;
 }
 
 /** Delete a word the learner created, with its record, everywhere (decks, mistakes, bookmarks, the open session, phrase links). */
@@ -459,11 +467,23 @@ export function deleteCustomWord(id: string) {
 
 /** Change an atlas word for every deck: own gloss for the first sense, own examples, collocations and 注意点. Empty fields restore the atlas text. */
 export function setWordEdit(id: string, edit: WordEdit) {
+  store.progress((p) => applyWordEditPure(p, id, edit));
+}
+
+/** setWordEdit on a progress value (nothing stored). */
+export function applyWordEditPure(p: Progress, id: string, edit: WordEdit): Progress {
+  const next = normalizeWordEdit(p.edits?.[id], edit);
+  const edits = next ? { ...p.edits, [id]: next } : without(p.edits, id);
+  return { ...p, edits };
+}
+
+/** An atlas word's edit as setWordEdit stores it (`prev` the stored one); null when nothing is left of it. */
+function normalizeWordEdit(prev: WordEdit | undefined, edit: WordEdit): WordEdit | null {
   const zh = edit.zh?.trim().slice(0, 300);
   const ex = cleanExamples(edit.ex);
-  store.progress((p) => {
+  {
     const next: WordEdit = {};
-    if (edit.replaceContent ?? p.edits?.[id]?.replaceContent) next.replaceContent = true;
+    if (edit.replaceContent ?? prev?.replaceContent) next.replaceContent = true;
     if (zh) next.zh = zh;
     const more = (edit.zhMore ?? []).slice(0, 12).map((x) => x.trim().slice(0, 300));
     while (more.length && !more[more.length - 1]) more.pop();
@@ -476,12 +496,11 @@ export function setWordEdit(id: string, edit: WordEdit) {
     if (col) next.col = col;
     const tip = edit.tip?.trim().slice(0, MAX_TIP);
     if (tip) next.tip = tip;
-    Object.assign(next, keepExtras(edit, p.edits?.[id]));
-    const hide = [...new Set((edit.hide ?? p.edits?.[id]?.hide ?? []).filter((n) => Number.isInteger(n) && n >= 0 && n < 40))].sort((a, b) => a - b);
+    Object.assign(next, keepExtras(edit, prev));
+    const hide = [...new Set((edit.hide ?? prev?.hide ?? []).filter((n) => Number.isInteger(n) && n >= 0 && n < 40))].sort((a, b) => a - b);
     if (hide.length) next.hide = hide;
-    const edits = Object.keys(next).length ? { ...p.edits, [id]: next } : without(p.edits, id);
-    return { ...p, edits };
-  });
+    return Object.keys(next).length ? next : null;
+  }
 }
 
 /** What the learner put on a card themselves, whichever kind of word it is (an own word keeps its 注意点 as `note`). */
@@ -507,16 +526,28 @@ export function ownParts(p: Pick<Progress, "custom" | "edits">, id: string): Own
  * clear it, a list replaces it), so a family the learner never touched is left out.
  */
 function saveOwn(id: string, o: OwnParts) {
-  const p = store.get().progress;
+  store.progress((p) => applyOwnPartsPure(p, id, o));
+}
+
+/** saveOwn on a progress value (nothing stored): an own word through updateCustomWord, an atlas word through setWordEdit. */
+export function applyOwnPartsPure(p: Progress, id: string, o: OwnParts): Progress {
   if (isCustomId(id)) {
     const c = p.custom?.[id];
-    if (c) updateCustomWord(id, { ...c, col: o.col ?? [], note: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], ...(o.fam !== undefined ? { fam: o.fam } : {}) });
-    return;
+    if (c) return applyCustomWordPure(p, id, ownCustomInput(c, o));
+    return p;
   }
-  const patch: WordEdit = { ...p.edits?.[id], ...o, col: o.col ?? [], tip: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [] };
+  return applyWordEditPure(p, id, ownEditPatch(p.edits?.[id], o));
+}
+
+/** What applyOwnPartsPure hands updateCustomWord for an own word. */
+const ownCustomInput = (c: CustomWord, o: OwnParts): CustomWord => ({ ...c, col: o.col ?? [], note: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [], ...(o.fam !== undefined ? { fam: o.fam } : {}) });
+
+/** What applyOwnPartsPure hands setWordEdit for an atlas word. */
+function ownEditPatch(prev: WordEdit | undefined, o: OwnParts): WordEdit {
+  const patch: WordEdit = { ...prev, ...o, col: o.col ?? [], tip: o.tip ?? "", ex: o.ex ?? [], senses: o.senses ?? [], syn: o.syn ?? [], ant: o.ant ?? [] };
   if (o.fam !== undefined) patch.fam = o.fam;
   else delete patch.fam;
-  setWordEdit(id, patch);
+  return patch;
 }
 
 /** The French part of a collocation ("French｜中文") or of a related word ("mot (中文)"). */
@@ -733,7 +764,13 @@ const withLead = (label: string, text: string) => `${label}：${text.replace(new
  * words, family, then the 注意点 lines: the summary (小结：), the points as they are, how each meaning is used
  * (用法：) and how each near word differs (辨析：). Nothing new in the stored format.
  */
-export function extractExplanationItems(d: WordExplanation): CardItem[] {
+export function extractExplanationItems(d: WordExplanation, kinds?: ReadonlySet<CardKind>): CardItem[] {
+  const all = extractAllExplanationItems(d);
+  if (!kinds) return all;
+  return all.filter((item) => KINDS.some((k) => item[k] !== undefined && kinds.has(k)));
+}
+
+function extractAllExplanationItems(d: WordExplanation): CardItem[] {
   const related = (x: { fr: string; zh: string }) => (x.zh ? `${x.fr} (${x.zh})` : x.fr);
   const items: CardItem[] = [];
   for (const s of d.senses) if (s.zh.trim()) items.push({ sense: { pos: s.pos, zh: s.zh } });
@@ -1120,4 +1157,79 @@ export function migrateCoreDeck(atlas: Pick<Atlas, "words">) {
     return { ...p, coreMigrated: true, decks: [...(p.decks ?? []).filter(d => d.id !== CORE_DECK),
       { id: CORE_DECK, name: CORE_NAME, created: 0, words: atlas.words.filter(w => !hidden.has(w.id)).map(w => w.id) }] };
   });
+}
+
+/** One word of a batch: its id, the card as loaded (`shown`), and the explanation to put on it. */
+export interface ExplanationBatchItem {
+  id: string;
+  shown: Entry;
+  data: WordExplanation;
+}
+
+/**
+ * Plan putting the explanations of many words on their cards at once (the deck page's batch AI 讲解), keeping only the
+ * parts in `kinds`, on progress `p` (nothing is stored: the batch is written with its job, see commitBatchWithJob).
+ * Each word follows the rules of 全部加到卡片 (applyExplanationToCard): what the card has is left out, a full part is
+ * skipped, an own word deleted meanwhile gets nothing, and an own word whose spelling changed since it was explained
+ * (`shown.w`) gets nothing either (the explanation was for the old spelling). The edits / own words are copied once,
+ * not once per word. Returns the progress with the batch on it (null when nothing is new) and the plan for each word
+ * (a deleted own word: null; a renamed one: "renamed").
+ */
+export function planExplanationBatch(
+  p0: Progress,
+  batch: readonly ExplanationBatchItem[],
+  kinds: ReadonlySet<CardKind>,
+): { next: Progress | null; plans: Map<string, AddPlan | null | "renamed"> } {
+  const plans = new Map<string, AddPlan | null | "renamed">();
+  let edits = p0.edits;
+  let custom = p0.custom;
+  let editsCopied = false;
+  let customCopied = false;
+  for (const item of batch) {
+    const isCustom = isCustomId(item.id);
+    const live = isCustom ? custom?.[item.id] : undefined;
+    if (isCustom && !live) {
+      plans.set(item.id, null);
+      continue;
+    }
+    if (live && live.w !== item.shown.w) {
+      plans.set(item.id, "renamed");
+      continue;
+    }
+    const cur = { edits, custom };
+    const own = ownParts(cur, item.id);
+    const view = live ? customEntry(item.id, live) : shownNow(item.shown, edits?.[item.id]);
+    const plan = planAddItems(own, view, extractExplanationItems(item.data, kinds), !isCustom);
+    plans.set(item.id, plan);
+    if (plan.added <= 0) continue;
+    if (live) {
+      if (!customCopied) {
+        custom = { ...custom };
+        customCopied = true;
+      }
+      custom![item.id] = normalizeCustomWord(live, ownCustomInput(live, plan.nextOwn));
+    } else {
+      const next = normalizeWordEdit(edits?.[item.id], ownEditPatch(edits?.[item.id], plan.nextOwn));
+      if (!editsCopied) {
+        edits = { ...edits };
+        editsCopied = true;
+      }
+      if (next) edits![item.id] = next;
+      else delete edits![item.id];
+    }
+  }
+  if (!editsCopied && !customCopied) return { next: null, plans };
+  const next: Progress = { ...p0, ...(customCopied ? { custom } : {}) };
+  if (editsCopied) {
+    if (edits && Object.keys(edits).length) next.edits = edits;
+    else delete next.edits;
+  }
+  return { next, plans };
+}
+
+/** planExplanationBatch on the progress now, stored at once (one store update, none when nothing is new). */
+export function applyExplanationBatchToCards(batch: readonly ExplanationBatchItem[], kinds: ReadonlySet<CardKind>): Map<string, AddPlan | null | "renamed"> {
+  const { next, plans } = planExplanationBatch(store.get().progress, batch, kinds);
+  if (next) store.progress(() => next);
+  return plans;
 }

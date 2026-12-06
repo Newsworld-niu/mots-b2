@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { webcrypto } from "node:crypto";
+import { runBatchAiSuite } from "./e2e-batch-ai.mjs";
 
 const require = createRequire(process.cwd() + "/package.json");
 const { chromium } = require("playwright");
@@ -1174,6 +1175,11 @@ try {
     assertCheck("Suite E: zero horizontal overflow and zero pageerrors on the big deck", ov && deckErrors.length === 0, JSON.stringify(deckErrors));
     await ctxDeck.close();
   }
+
+  // Suite F: batch 「AI 讲解并加到卡片」 and card content in IndexedDB (fb2-card-heavy): migration and reload, the
+  // dialog's counts and estimate, 429, the word page's cache, a second run, a reload mid-job, big decks on desktop and
+  // phone, more than 8000 words (see e2e-batch-ai.mjs; the AI is answered by a route)
+  await runBatchAiSuite({ browser, BASE, assertCheck, SETTINGS_DEFAULT });
 } finally {
   await browser.close();
 }
