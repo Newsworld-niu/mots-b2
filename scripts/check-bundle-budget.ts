@@ -4,7 +4,8 @@ import zlib from "node:zlib";
 
 const DIST_DIR = path.resolve("dist");
 const ASSETS_DIR = path.join(DIST_DIR, "assets");
-const MAIN_JS_BUDGET_BYTES = 350 * 1024;
+// 400 KiB: the main-bundle ceiling the user explicitly approved for the batch AI 讲解 / card-heavy IndexedDB feature.
+const MAIN_JS_BUDGET_BYTES = 400 * 1024;
 const GRAMMAR_META_PATH = path.resolve("public/atlas/grammar-meta.json");
 const GRAMMAR_META_BUDGET_BYTES = 20 * 1024;
 const FORBIDDEN_PATTERNS = ["@anthropic-ai", "@capacitor"];
@@ -38,7 +39,7 @@ const rawKb = (rawBuf.length / 1024).toFixed(2);
 const gzipKb = (gzipBuf.length / 1024).toFixed(2);
 
 if (rawBuf.length >= MAIN_JS_BUDGET_BYTES) {
-  console.error(`FAIL: ${mainEntries[0]} size ${rawKb} KB >= budget 350 KB`);
+  console.error(`FAIL: ${mainEntries[0]} size ${rawKb} KB >= budget ${MAIN_JS_BUDGET_BYTES / 1024} KB`);
   process.exit(1);
 }
 
@@ -75,5 +76,5 @@ if (grammarMetaBytes >= GRAMMAR_META_BUDGET_BYTES) {
 }
 
 console.log(
-  `OK: ${mainEntries[0]} = ${rawKb} KB raw (${gzipKb} KB gzip) < 350 KB; ${manifest.assets.length} precache assets; grammar-meta.json = ${(grammarMetaBytes / 1024).toFixed(2)} KB; 0 forbidden refs.`,
+  `OK: ${mainEntries[0]} = ${rawKb} KB raw (${gzipKb} KB gzip) < ${MAIN_JS_BUDGET_BYTES / 1024} KB; ${manifest.assets.length} precache assets; grammar-meta.json = ${(grammarMetaBytes / 1024).toFixed(2)} KB; 0 forbidden refs.`,
 );

@@ -1,5 +1,6 @@
-import { Bookmark, BookmarkCheck, ArrowLeft, Check, ChevronDown, GraduationCap, Pencil, Plus, ScanText, Search, Star, Trash2, X } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Bookmark, BookmarkCheck, ArrowLeft, Check, ChevronDown, GraduationCap, Pencil, Plus, ScanText, Search, Sparkles, Star, Trash2, X } from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { ready, useAiConfig } from "../ai/config";
 import { useAtlas } from "../atlas/context";
 import type { Atlas, WordRef } from "../atlas/types";
 import type { LexEntry } from "../lib/lexdb/types";
@@ -34,6 +35,8 @@ import { LexiconTabs } from "../ui/LexiconTabs";
 import { useWindowRange } from "../ui/useWindowRange";
 import { DeckSensePicker } from "../ui/DeckSensePicker";
 import { MixedText } from "../ui/MixedText";
+
+const BatchAiExplain = lazy(() => import("../ui/BatchAiExplain").then((m) => ({ default: m.BatchAiExplain })));
 
 const PAUSED = "paused";
 const DECK_ROW_H = 68;
@@ -438,8 +441,18 @@ function DeckDetail({ id }: { id: string }) {
   const stats = useMemo(() => counts(progress.cards, words.map((w) => w.id)), [progress.cards, words]);
   const bookmarkSet = useMemo(() => new Set(progress.bookmarks), [progress.bookmarks]);
   const results = useMemo(() => (q.trim() ? searchAtlas(atlas, q, 8) : []), [atlas, q]);
-  const inDeck = new Set(deck.words);
-  const chosen = words.filter(w => selected.has(w.id)).map(w => w.id);
+  const inDeck = useMemo(() => new Set(deck.words), [deck.words]);
+  const chosen = useMemo(() => words.filter((w) => selected.has(w.id)).map((w) => w.id), [words, selected]);
+  const ai = useAiConfig();
+  const aiReady = ready.text(ai);
+  // 批量 AI 讲解: the words it was opened with (null: shows the running / last job)
+  const [batchOpen, setBatchOpen] = useState(false);
+  const [batchIds, setBatchIds] = useState<string[] | null>(null);
+  const openBatch = () => {
+    if (!chosen.length || !aiReady) return;
+    setBatchIds(chosen);
+    setBatchOpen(true);
+  };
   const destinations = (progress.decks ?? []).filter(d => d.id !== id);
   const validTarget = destinations.some(d => d.id === target);
   const transfer = (move: boolean) => {
@@ -587,8 +600,41 @@ function DeckDetail({ id }: { id: string }) {
         </div>
         <button className="btn btn-ghost btn-sm" disabled={!chosen.length || !validTarget} onClick={() => transfer(false)}>复制到卡组</button>
         <button className="btn btn-primary btn-sm" disabled={!chosen.length || !validTarget} onClick={() => transfer(true)}>移动到卡组</button>
+        <button
+          className="btn btn-ghost btn-sm deck-bulk-ai"
+          disabled={!chosen.length || !aiReady}
+          onClick={openBatch}
+          title={aiReady ? "为选中的词生成 AI 讲解，并把所选栏目写进卡片" : "需先配置文本 AI 接口"}
+          aria-describedby={aiReady ? undefined : "deck-bulk-ai-why"}
+        >
+          <Sparkles size={15} aria-hidden="true" /> AI 讲解并加到卡片
+        </button>
+        {!aiReady && (
+          <span className="deck-bulk-note" id="deck-bulk-ai-why">
+            需先配置文本 AI 接口才能批量讲解，<a className="link" href="#/me">前往设置</a>
+          </span>
+        )}
         {!!chosen.length && <button className="link" onClick={() => setSelected(new Set())}>取消选择</button>}
       </div>}
+      <Suspense fallback={null}>
+        <BatchAiExplain
+          atlas={atlas}
+          ids={batchIds}
+          open={batchOpen}
+          onOpen={() => {
+            setBatchIds(null);
+            setBatchOpen(true);
+          }}
+          onClose={() => {
+            setBatchOpen(false);
+            setBatchIds(null);
+          }}
+          onStarted={() => {
+            setBatchIds(null);
+            setSelected(new Set());
+          }}
+        />
+      </Suspense>
       {words.length === 0 ? (
         <p className="deck-empty">卡组还是空的。在上面搜索一个词加进来，或者在任何词条页面点「卡组」把它加进来。</p>
       ) : (

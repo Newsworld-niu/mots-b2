@@ -4,7 +4,7 @@
  * this module (never the other way round, so the sync engine stays out of the early chunks).
  */
 import { useSyncExternalStore } from "react";
-import { AiError } from "./errors";
+import { AI_ERROR_CODES, AiError } from "./errors";
 
 export type TextProvider = "openai" | "deepseek" | "anthropic" | "gemini" | "openrouter";
 export type VisionProvider = "openai" | "anthropic" | "gemini" | "openrouter";
@@ -430,7 +430,7 @@ function clearGuardsEditedLocally(prev: AiConfig, next: AiConfig) {
 
 /**
  * Throw before any request that would send this device's own key to a custom address that cloud sync changed and
- * the learner has not confirmed yet, so that the key never reaches it.
+ * the learner has not confirmed yet, so that the key never reaches it (code AI_ERROR_CODES.unconfirmedBaseUrl).
  */
 export function assertEndpointTrustedForLocalKey(kind: UnconfirmedEndpointKind, currentBaseUrl: string | undefined, hasKey: boolean) {
   const u = unconfirmed[kind];
@@ -438,6 +438,7 @@ export function assertEndpointTrustedForLocalKey(kind: UnconfirmedEndpointKind, 
   if (u !== sanitizeBaseUrl(currentBaseUrl ?? "")) return;
   throw new AiError(
     `云同步更新了${KIND_LABEL[kind]}自定义接口地址（${u}）。为保护本机原有的 API Key，确认前不会向该地址发送请求：请前往「我的 → AI 接口」确认启用该地址，或点击「测试连接」。`,
+    { code: AI_ERROR_CODES.unconfirmedBaseUrl },
   );
 }
 

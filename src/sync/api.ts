@@ -36,6 +36,12 @@ export class SyncApiError extends Error {
   }
 }
 
+/** The sync service's largest body (server MAX_SYNC_BYTES). */
+export const MAX_SYNC_BYTES = 30 * 1024 * 1024;
+
+/** The archive is larger than the sync service takes. */
+export const SYNC_TOO_LARGE_MESSAGE = "学习数据超过云同步上限（30 MB），本次未上传。请在「我的」导出 JSON 备份保存完整数据。";
+
 export interface SyncHistoryItem {
   id: string;
   at: string | number;
@@ -222,6 +228,7 @@ export async function pushSync(
   };
   if ("ifMatch" in cond) headers["If-Match"] = cond.ifMatch;
   else headers["If-None-Match"] = "*";
+  if (new TextEncoder().encode(body).length > MAX_SYNC_BYTES) throw new SyncApiError(413, "payload_too_large", SYNC_TOO_LARGE_MESSAGE);
   const res = await fetchWithTimeout(
     `${base}/api/sync/${encodeURIComponent(datasetId)}`,
     { method: "PUT", headers, body },
@@ -229,6 +236,7 @@ export async function pushSync(
   );
   if (res.status === 401) throw new SyncAuthError();
   if (res.status === 412) throw new SyncConflictError();
+  if (res.status === 413) throw new SyncApiError(413, "payload_too_large", SYNC_TOO_LARGE_MESSAGE);
   if (!res.ok) {
     const err = await readErrorBody(res);
     throw new SyncApiError(res.status, err?.error, `上传失败（${res.status}）`);

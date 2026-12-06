@@ -79,7 +79,8 @@ export function Me() {
   const backupDue = useStoreShallow((s) => needsBackupReminder(s.progress, s.settings.lastBackupAt));
   const download = () => void downloadBackupFile();
   const restore = async (f: File) => {
-    if (f.size > 30 * 1024 * 1024) return toast("文件太大，不像是学习备份。", "warn");
+    // thousands of cards with own examples and pictures make a backup of tens of MB
+    if (f.size > 100 * 1024 * 1024) return toast("文件太大，不像是学习备份。", "warn");
     const r = await importBackupAsync(await f.text());
     toast(r.ok ? `已恢复 ${r.cards} 个词的记忆` : r.error, r.ok ? "ok" : "warn");
   };

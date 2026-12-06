@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULT_MODELS, GRADING_RECOMMENDED_MODELS } from "./config.ts";
-import { anthropicJsonWith, buildAnthropicBody, buildOpenAiChatBody, clearOpenAiCompatCache, openaiJsonWith, supportsTemperature, type JsonRequest } from "./clients.ts";
+import { DEFAULT_MODELS, GRADING_RECOMMENDED_MODELS, getAiConfig } from "./config.ts";
+import { aiJson, anthropicJsonWith, buildAnthropicBody, buildOpenAiChatBody, clearOpenAiCompatCache, openaiJsonWith, supportsTemperature, type JsonRequest } from "./clients.ts";
+import { AI_ERROR_CODES, AiError } from "./errors.ts";
 import { checkRewrite, explainDistractor, upgradeParagraph, UPGRADE_SYSTEM, DISTRACTOR_SYSTEM, buildRewritePayload, ESSAY_SCHEMA, ESSAY_SYSTEM, GRADE_SYSTEM, MODEL_SYSTEM, REWRITE_SYSTEM, SPEAK_SCHEMA, SPEAK_SYSTEM, TEXT_SYSTEM } from "./tasks.ts";
 
 const sampleReq: JsonRequest = {
@@ -298,4 +299,27 @@ test("openaiJsonWith streams SSE with idle timeout reset on custom baseUrl and f
     /流式响应中断/,
   );
   clearOpenAiCompatCache();
+});
+
+test("aiJson with an expected provider / model: when the settings say otherwise by then, nothing is sent", async () => {
+  const realFetch = globalThis.fetch;
+  const urls: string[] = [];
+  globalThis.fetch = (async (u: string | URL | Request) => {
+    urls.push(String(u));
+    throw new Error("offline");
+  }) as typeof fetch;
+  try {
+    const cfg = getAiConfig();
+    await assert.rejects(
+      aiJson("text", sampleReq, { provider: cfg.text.provider, model: `${cfg.text.model}-other` }),
+      (e: unknown) => e instanceof AiError && e.code === AI_ERROR_CODES.targetChanged,
+    );
+    await assert.rejects(
+      aiJson("text", sampleReq, { provider: cfg.text.provider === "openai" ? "gemini" : "openai", model: cfg.text.model }),
+      (e: unknown) => e instanceof AiError && e.code === AI_ERROR_CODES.targetChanged,
+    );
+    assert.ok(urls.every((u) => /ping/.test(u)), `only the forwarder probe at most: ${urls.join(", ")}`);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });

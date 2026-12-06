@@ -608,16 +608,27 @@ const EXPLAIN_SYSTEM = `You explain one French word to a Chinese learner (A1 to 
 - "tips": 2–4 short points to watch: gender and article, irregular forms, prepositions it takes, false friends with English, words it is confused with, spelling or pronunciation traps.
 - "family": 0–5 words of the same family (noun / verb / adjective / adverb) with their meanings.`;
 
-/** A full explanation of a word, from the 生成卡片 service. */
-export async function explainWord(input: { word: string; pos: string; zh: string; examples: string[] }, signal?: AbortSignal): Promise<WordExplanation> {
-  const r = await aiJson<WordExplanation>("text", {
-    system: EXPLAIN_SYSTEM,
-    text: JSON.stringify({ word: input.word, partOfSpeech: input.pos, meaningsOnCard: input.zh, examplesOnCard: input.examples.slice(0, 2) }),
-    schema: EXPLAIN_SCHEMA,
-    schemaName: "explanation",
-    signal,
-    maxTokens: 6000,
-  });
+/**
+ * A full explanation of a word, from the 生成卡片 service. `opts.expect`: only from that provider / model (a batch that
+ * settled on one; see aiJson).
+ */
+export async function explainWord(
+  input: { word: string; pos: string; zh: string; examples: string[] },
+  signal?: AbortSignal,
+  opts?: { expect?: { provider: string; model: string } },
+): Promise<WordExplanation> {
+  const r = await aiJson<WordExplanation>(
+    "text",
+    {
+      system: EXPLAIN_SYSTEM,
+      text: JSON.stringify({ word: input.word, partOfSpeech: input.pos, meaningsOnCard: input.zh, examplesOnCard: input.examples.slice(0, 2) }),
+      schema: EXPLAIN_SCHEMA,
+      schemaName: "explanation",
+      signal,
+      maxTokens: 6000,
+    },
+    opts?.expect,
+  );
   const data = normalizeExplanation(r);
   if (!data) throw new Error("AI 返回的讲解内容为空或格式异常，请重试");
   return data;

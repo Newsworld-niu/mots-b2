@@ -666,6 +666,50 @@ export async function restoreHistoryVersion(id: string): Promise<boolean> {
   });
 }
 
+/**
+ * Replace this device's learning data with the cloud's latest version, without exporting the local copy first: the
+ * way back when the cards' own content cannot be read on this device (the error screen), where a normal pull would
+ * refuse (it needs a complete local export to compare and keep as a safety copy). Nothing is uploaded; the cloud
+ * version becomes the one this device is in sync with.
+ */
+export async function restoreFromCloudForRecovery(): Promise<void> {
+  if (!getSyncState().code) throw new Error("还没有连接云同步");
+  await runExclusive(async () => {
+    const s = getSyncState();
+    if (!s.code) throw new Error("还没有连接云同步");
+    const code = s.code;
+    const datasetId = store.get().progress.datasetId;
+    try {
+      const bearer = await resolveBearer(code);
+      const res = await pullSync(bearer, datasetId, null, apiBaseUrl);
+      if (res.status !== "ok") throw new Error("云端还没有这个词库的同步数据");
+      const remotePlain = await openRemotePayload(res.body, code, datasetId);
+      validateBackupShape(remotePlain, datasetId);
+      if (!isActiveSession(code, datasetId)) throw new Error("同步账号或词库已变更，已取消恢复");
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+        debounceTimer = null;
+      }
+      applying = true;
+      try {
+        const imported = await importBackupAsync(remotePlain);
+        if (!imported.ok) throw new Error(imported.error);
+        applyIncomingAiSync(readAiConfigField(remotePlain).payload, s.lastSyncedHash === null ? "merge" : "fast-forward");
+      } finally {
+        applying = false;
+        applyingUntil = Date.now() + 1000;
+      }
+      if (isActiveSession(code, datasetId)) {
+        setSyncState({ baseEtag: res.etag, lastSyncedHash: await canonicalHash(remotePlain), lastOkAt: Date.now(), lastError: null, conflict: null });
+      }
+    } catch (err) {
+      const { message } = mapSyncError(err);
+      if (isActiveSession(code, datasetId)) setSyncState({ lastError: message });
+      throw err instanceof Error ? err : new Error(message);
+    }
+  });
+}
+
 const PENDING_INVITE_KEY = "word-atlas:sync:pending-invite";
 const PENDING_INVITE_TTL_MS = 10 * 60_000;
 

@@ -1,11 +1,10 @@
 import { reloadBank } from "./exam-bank";
-import { getImages, isImageDataUrl, readAllImagesIdb, replaceImages, waitImagesLoaded } from "./images";
+import { getImages, isImageDataUrl, replaceImages } from "./images";
 import { isObj, sanitizeProgress, sanitizeSettings } from "./sanitize";
 import { WORD_ID, type Progress, type Settings, type State } from "./types";
 import {
   collectEssayDrafts,
   collectEssayDraftsAt,
-  readExamBankBackup,
   restoreEssayDrafts,
   restoreExamBankBackup,
   type ExamBankBackup,
@@ -22,7 +21,23 @@ export interface BackupHost {
   hydrateVault: (datasetId: string) => Promise<void>;
   waitHeavyWrite: (datasetId: string) => Promise<boolean> | undefined;
   queueHeavySave: (p: Progress, opts?: PutHeavyOptions) => Promise<boolean>;
+  /** Wait until the word list's card content is read back from IndexedDB: false when it could not be (or, with `gen`, the word list was reopened or replaced). */
+  waitCardsReady: (datasetId: string, gen?: number) => Promise<boolean>;
+  /** Bumped when another word list is opened or progress replaced. */
+  datasetGen: () => number;
+  /**
+   * Save what waits to be saved and wait for the card writes and reads under way: `pendingFetch` cards another tab
+   * wrote that could not be read in; `unsaved` the card content could be kept nowhere (the last write failed).
+   */
+  settleCards: (datasetId: string) => Promise<{ pendingFetch: number; unsaved: boolean }>;
+  /** Progress was replaced as a whole: its card content replaces what IndexedDB holds. */
+  markCardsReplaced: () => void;
+  /** Write the card content to IndexedDB now: true once kept. */
+  commitCards: () => Promise<boolean>;
 }
+
+/** Above this many edited / own words a backup is written without indentation (same data, a third smaller). */
+const COMPACT_BACKUP_CARDS = 200;
 
 export function parseImportPayload(
   data: Record<string, unknown>,
@@ -57,6 +72,7 @@ export function createBackupActions(host: BackupHost) {
     const images = extra?.images ?? getImages();
     const essayDrafts = extra?.essayDrafts ?? collectEssayDrafts();
     const essayDraftsAt = extra?.essayDraftsAt ?? (extra?.essayDrafts ? undefined : collectEssayDraftsAt());
+    const big = Object.keys(progress.edits ?? {}).length + Object.keys(progress.custom ?? {}).length > COMPACT_BACKUP_CARDS;
     return JSON.stringify(
       {
         app: "word-atlas",
@@ -70,17 +86,15 @@ export function createBackupActions(host: BackupHost) {
         ...(extra?.examBank ? { examBank: extra.examBank } : {}),
       },
       null,
-      1,
+      big ? undefined : 1,
     );
   }
 
-  async function exportBackupAsync(): Promise<string> {
+  async function exportBackupAsync(opts?: { allowUnsaved?: boolean }): Promise<string> {
     const datasetId = host.getState().progress.datasetId;
-    await Promise.all([host.hydrateVault(datasetId), waitImagesLoaded()]);
-    const pending = host.waitHeavyWrite(datasetId);
-    if (pending) await pending;
-    const [examBank, images] = await Promise.all([readExamBankBackup(), readAllImagesIdb()]);
-    return exportBackup({ examBank, essayDrafts: collectEssayDrafts(), essayDraftsAt: collectEssayDraftsAt(), images });
+    const gen = host.datasetGen();
+    const { exportSettledBackup } = await import("./backup-export");
+    return exportSettledBackup(host, datasetId, gen, exportBackup, opts);
   }
 
   function validateBackupJson(text: string): { ok: true; data: Record<string, unknown>; datasetId: string } | { ok: false; error: string } {
@@ -107,6 +121,7 @@ export function createBackupActions(host: BackupHost) {
     const prevReplaced = host.getState().progress.replacedAt ?? 0;
     const progress: Progress = { ...parsedProgress, replacedAt: Math.max(Date.now(), prevReplaced + 1) };
     host.setState({ ...host.getState(), progress, settings });
+    host.markCardsReplaced();
     void replaceImages(imgs);
     void restoreExamBankBackup(examBank).then((ok) => ok && void reloadBank());
     if (typeof indexedDB !== "undefined") void host.queueHeavySave(progress, { clear: true });
@@ -123,15 +138,27 @@ export function createBackupActions(host: BackupHost) {
     const prevReplaced = host.getState().progress.replacedAt ?? 0;
     const progress: Progress = { ...parsedProgress, replacedAt: Math.max(Date.now(), prevReplaced + 1) };
     host.setState({ ...host.getState(), progress, settings });
+    host.markCardsReplaced();
+    const cardsKept = host.commitCards();
     const ops: Promise<unknown>[] = [
       replaceImages(imgs),
       restoreExamBankBackup(examBank).then((ok) => (ok ? reloadBank() : undefined)),
+      cardsKept,
     ];
     if (typeof indexedDB !== "undefined") ops.push(host.queueHeavySave(progress, { clear: true }));
     await Promise.all(ops);
     host.emit();
     host.markDirty("all");
     host.flush({ skipHeavy: true });
+    // not kept (IndexedDB refused it and the whole progress does not fit localStorage, or the vault failed): say so,
+    // so neither the page nor a sync takes the import for done
+    if (host.getState().saveError) {
+      const cards = await cardsKept;
+      return {
+        ok: false,
+        error: `导入的数据没能完整保存到本机（${cards ? "部分学习数据" : "卡片内容或学习进度（本地数据库或 localStorage）"}写入失败，可能是存储空间不足或被浏览器拒绝）。数据暂时只在当前页面里，请先导出备份或清理空间后重试。`,
+      };
+    }
     return { ok: true, cards: Object.keys(progress.cards).length };
   }
 

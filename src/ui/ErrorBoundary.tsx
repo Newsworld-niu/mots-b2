@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { downloadRawBackupFile } from "../lib/backup";
-import { dayKey, exportBackup, exportBackupAsync } from "../store/store";
+import { dayKey, exportBackup, exportBackupAsync, isCardHeavyReady } from "../store/store";
+import { toast } from "./Toast";
 
 interface Props {
   children: ReactNode;
@@ -51,7 +52,11 @@ export class ErrorBoundary extends Component<Props, State> {
   private async exportEmergencyBackup() {
     this.setState({ exporting: true });
     try {
-      const json = await exportBackupAsync().catch(() => exportBackup());
+      const json = await exportBackupAsync({ allowUnsaved: true }).catch(() => {
+        // the cards' own content not read back from IndexedDB: this copy lacks it (it stays on this device)
+        if (!isCardHeavyReady()) toast("注意：卡片自加内容尚未读出，这份紧急备份不含它们（它们仍保存在本机）", "warn");
+        return exportBackup();
+      });
       await downloadRawBackupFile(json, `mots-b2-emergency-backup-${dayKey()}.json`, "已导出紧急学习备份");
     } finally {
       this.setState({ exporting: false });

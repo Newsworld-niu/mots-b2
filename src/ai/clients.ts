@@ -7,6 +7,7 @@
  *  - Azure AI Speech: text to speech (SSML) and the voice list
  */
 import { DEFAULT_MODELS, assertEndpointTrustedForLocalKey, getAiConfig, setAiConfig, type AiConfig, type TextProvider } from "./config";
+import { AI_ERROR_CODES } from "./errors";
 import {
   AiError,
   aiFetch,
@@ -15,8 +16,10 @@ import {
   errorFrom,
   errorFromText,
   fetchWithTimeout,
+  isQuotaExhausted,
   normalizeGeminiModel,
   parseJsonAnswer,
+  parseRetryAfterMs,
   proxyAvailable,
   proxyUrl,
   redactSecrets,
@@ -389,7 +392,7 @@ export async function openaiJsonWith(
             continue;
           }
           if (i < chain.length - 1) continue;
-          throw errorFromText(r.status, errText, NAMES[provider], opts.apiKey);
+          throw errorFromText(r.status, errText, NAMES[provider], opts.apiKey, r.headers);
         }
         throw await errorFrom(r, NAMES[provider], opts.apiKey);
       }
@@ -407,7 +410,14 @@ export async function openaiJsonWith(
       if ((code === 400 || code === 422 || /json_schema|response_format|structured/i.test(String(failed.message ?? ""))) && i < chain.length - 1) {
         continue;
       }
-      throw new AiError(`${NAMES[provider]} 返回错误：${redactSecrets(String(failed.message ?? failed.code ?? "未知错误"), opts.apiKey).slice(0, 300)}`);
+      const failedText = String(failed.message ?? failed.code ?? "未知错误");
+      const failedRetry = parseRetryAfterMs(null, failedText);
+      throw new AiError(`${NAMES[provider]} 返回错误：${redactSecrets(failedText, opts.apiKey).slice(0, 300)}`, {
+        ...(code > 0 ? { status: code } : {}),
+        ...(failed.code !== undefined ? { code: String(failed.code) } : {}),
+        ...(failedRetry !== undefined ? { retryAfterMs: failedRetry } : {}),
+        ...(isQuotaExhausted(code, String(failed.code ?? ""), failedText) ? { quotaExhausted: true } : {}),
+      });
     }
     if (chain.length > 1) compatModeCache.set(cacheKey, mode);
     break;
@@ -450,10 +460,18 @@ function anthropicHeaders(apiKey: string, betas?: string[]): Record<string, stri
 }
 
 async function mapAnthropicHttpError(r: Response, model?: string, secret?: string): Promise<AiError> {
-  if (r.status === 401) return new AiError("Anthropic 返回 401（Key 不对）");
-  if (r.status === 403) return new AiError("Anthropic 返回 403（没有权限）");
-  if (r.status === 404) return new AiError(`Anthropic 返回 404（模型名不对？${model ?? ""}）`);
-  if (r.status === 429) return new AiError("Anthropic 返回 429（请求太频繁或额度用完）");
+  if (r.status === 401) return new AiError("Anthropic 返回 401（Key 不对）", { status: 401 });
+  if (r.status === 403) return new AiError("Anthropic 返回 403（没有权限）", { status: 403 });
+  if (r.status === 404) return new AiError(`Anthropic 返回 404（模型名不对？${model ?? ""}）`, { status: 404 });
+  if (r.status === 429) {
+    const text = await r.text().catch(() => "");
+    const retryAfterMs = parseRetryAfterMs(r.headers, text);
+    return new AiError("Anthropic 返回 429（请求太频繁或额度用完）", {
+      status: 429,
+      ...(retryAfterMs !== undefined ? { retryAfterMs } : {}),
+      ...(isQuotaExhausted(429, undefined, text) ? { quotaExhausted: true } : {}),
+    });
+  }
   return errorFrom(r, "Anthropic", secret);
 }
 
@@ -723,11 +741,17 @@ function providerJson(provider: TextProvider, model: string, req: JsonRequest, c
 
 /* ---------- jobs ---------- */
 
-/** Ask the service set for a job (识图 or 文本) for a JSON answer. */
-export async function aiJson<T>(job: "vision" | "text", req: JsonRequest): Promise<T> {
+/**
+ * Ask the service set for a job (识图 or 文本) for a JSON answer. With `expect`, the call goes only to that provider /
+ * model (read after the forwarder is settled, right before the request is built): when the settings say otherwise
+ * now, nothing is sent and an AiError with code AI_ERROR_CODES.targetChanged is thrown.
+ */
+export async function aiJson<T>(job: "vision" | "text", req: JsonRequest, expect?: { provider: string; model: string }): Promise<T> {
   await needProxy();
   const c = getAiConfig();
   const { provider, model } = c[job];
+  if (expect && (expect.provider !== provider || expect.model !== model))
+    throw new AiError("AI 接口或模型已更改，本次请求未发送", { code: AI_ERROR_CODES.targetChanged });
   return providerJson(provider, model, req, c) as Promise<T>;
 }
 

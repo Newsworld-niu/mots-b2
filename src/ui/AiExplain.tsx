@@ -2,7 +2,8 @@ import { AlertTriangle, Check, ChevronDown, ListPlus, Plus, RefreshCw, Sparkles,
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cacheGet, cachePut } from "../ai/cache";
 import { getAiConfig, ready, useAiConfig } from "../ai/config";
-import { explainWord, normalizeExplanation, type WordExplanation } from "../ai/tasks";
+import { buildExplainWordInput, explainCacheKey, EXPLAIN_PROVIDER_LABELS, readSavedExplanation, type SavedExplanation } from "../ai/explain-cache";
+import { explainWord, type WordExplanation } from "../ai/tasks";
 import { useAtlas } from "../atlas/context";
 import type { Entry } from "../atlas/types";
 import { keepInView, settleKeepInView } from "../lib/keep-in-view";
@@ -30,15 +31,10 @@ const writeOpen = (v: boolean) => {
   }
 };
 
-interface Saved {
-  at: number;
-  provider: string;
-  model: string;
-  data: WordExplanation;
-}
+type Saved = SavedExplanation;
 
-const PROVIDER: Record<string, string> = { openai: "OpenAI", deepseek: "DeepSeek", anthropic: "Anthropic", gemini: "Google Gemini", openrouter: "OpenRouter" };
-const key = (e: Entry) => `explain:${e.id}:${e.w}`;
+const PROVIDER = EXPLAIN_PROVIDER_LABELS;
+const key = (e: Entry) => explainCacheKey(e.id, e.w);
 
 // kept here too: what was clicked in the explanation stays where it was (see lib/keep-in-view)
 export { keepInView };
@@ -54,13 +50,7 @@ export function applyMessage(p: AddPlan): string {
 }
 
 /** A saved explanation as read back from this device: checked and cleaned, null when unusable. */
-function readSaved(x: unknown): Saved | null {
-  if (!x || typeof x !== "object") return null;
-  const r = x as Partial<Saved>;
-  const data = normalizeExplanation(r.data);
-  if (!data) return null;
-  return { at: typeof r.at === "number" ? r.at : 0, provider: typeof r.provider === "string" ? r.provider : "", model: typeof r.model === "string" ? r.model : "", data };
-}
+const readSaved = readSavedExplanation;
 
 type PickState = "mine" | "card" | "none";
 
@@ -259,10 +249,7 @@ export function AiExplain({ entry }: { entry: Entry }) {
     setBusyMode(applyAfter ? "explain-and-add" : "explain");
     setError(null);
     try {
-      const data = await explainWord(
-        { word: entry.w, pos: entry.senses.map((s) => s.pos).filter(Boolean).join(" / "), zh: entry.senses.map((s) => s.zh).filter(Boolean).join("；"), examples: entry.ex.map((x) => x.en) },
-        c.signal,
-      );
+      const data = await explainWord(buildExplainWordInput(entry), c.signal);
       if (stale()) return;
       const next: Saved = { at: Date.now(), provider, model, data };
       const kept = await cachePut(targetKey, next);
