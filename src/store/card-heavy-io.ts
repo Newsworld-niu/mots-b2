@@ -525,8 +525,9 @@ export function mergeHydratedCards(
   const seen = new Set<string>();
   let maxHv = 0;
   for (const rec of res.records) {
-    if (index && rec.kind === "c" && !custom?.[rec.id]) {
-      if (p.tombstones?.[`custom:${rec.id}`] !== undefined && index.c?.[rec.id] === undefined && rec.hv <= index.rev) {
+    if (!index && !sameGeneration) continue;
+    if (rec.kind === "c" && !custom?.[rec.id]) {
+      if (index && p.tombstones?.[`custom:${rec.id}`] !== undefined && index.c?.[rec.id] === undefined && rec.hv <= index.rev) {
         orphans.push({ key: rec.key, hv: rec.hv });
       }
       continue;
@@ -544,8 +545,9 @@ export function mergeHydratedCards(
         if (rec.kind === "e") idx.e = { ...(idx.e ?? {}), [rec.id]: rec.hv };
         else idx.c = { ...(idx.c ?? {}), [rec.id]: rec.hv };
       }
-    } else if (!sameGeneration || (fallbackRev !== null && rec.hv <= fallbackRev)) {
-      continue;
+    } else {
+      (idx[rec.kind] ??= {})[rec.id] = rec.hv;
+      if (fallbackRev !== null && rec.hv <= fallbackRev) continue;
     }
     // Stored fields win overlaps. The whole copy may also supply fields absent from IDB.
     if (rec.kind === "e") {
@@ -579,7 +581,7 @@ export function mergeHydratedCards(
     }
   }
   const progress = editsCopied || customCopied ? { ...p, ...(edits ? { edits } : {}), ...(custom ? { custom } : {}) } : p;
-  return { progress, index: { ...idx, rev: Math.max(idx.rev, res.meta?.rev ?? 0, maxHv) }, recovered, orphans };
+  return { progress, index: { ...idx, rev: Math.max(idx.rev, index || sameGeneration ? res.meta?.rev ?? 0 : 0, maxHv) }, recovered, orphans };
 }
 
 /**
@@ -827,7 +829,10 @@ export function applyHeavyPatch(p: Progress, patches: CardHeavyPatch[]): Progres
     else if (Object.keys(value).length) edits[id] = value;
     else delete edits[id];
   }
-  return { ...p, edits, custom };
+  const out = { ...p, edits, custom } as Progress;
+  if (!Object.keys(edits).length) delete out.edits;
+  if (!Object.keys(custom).length) delete out.custom;
+  return out;
 }
 
 export function planLegacyConflictChanges(p: Progress, base: CardBases, initial: CardHeavyRecord[], latest: CardHeavyRecord[]) {
@@ -843,9 +848,9 @@ export function planLegacyConflictChanges(p: Progress, base: CardBases, initial:
       const old = before.get(key);
       const current = after.get(key);
       const ours = extractCardHeavy(kind, cards?.[id]);
-      if (kind === "c" && !cards?.[id] && !p.tombstones?.[`custom:${id}`]) continue;
+      if (kind === "c" && !cards?.[id] && p.tombstones?.[`custom:${id}`] === undefined) continue;
       let target = ours;
-      if (old && !current) target = null;
+      if ((kind === "c" && !cards?.[id]) || (old && !current)) target = null;
       else if (current && current.hv !== old?.hv) {
         const remote = rebaseCardHeavy(kind, current.fields, old?.fields ?? null, ours).fields;
         target = rebaseCardHeavy(kind, ours, extractCardHeavy(kind, base[kind].get(id)), remote).fields;
@@ -866,13 +871,14 @@ export function applyCommitResult(
   replace: boolean,
   curBase?: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>,
   startIndex: CardHeavyIndex = prevIndex,
+  unseenCustom?: ReadonlySet<string>,
 ): { index: CardHeavyIndex; base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>; progress: Progress | null; resave: boolean } {
   const e: Record<string, number> = replace ? {} : { ...(prevIndex.e ?? {}) };
   const cc: Record<string, number> = replace ? {} : { ...(prevIndex.c ?? {}) };
   const superseded = (kind: CardHeavyKind, id: string, hv: number) => {
     if (replace || startIndex === prevIndex) return false;
     const current = prevIndex[kind]?.[id];
-    return current !== undefined ? current > hv : prevIndex.rev > hv && (kind === "e" || !cur.custom?.[id]);
+    return current !== undefined ? current > hv : prevIndex.rev > hv && (kind === "e" || !cur.custom?.[id] || !unseenCustom?.has(id));
   };
   for (const r of res.records) {
     if (superseded(r.kind, r.id, r.hv)) continue;
@@ -909,15 +915,9 @@ export function applyCommitResult(
     }
   }
   const index: CardHeavyIndex = { v: 1, rev, ...(Object.keys(e).length ? { e } : {}), ...(Object.keys(cc).length ? { c: cc } : {}) };
-  const base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>> = { e: new Map(Object.entries(p.edits ?? {})), c: new Map(Object.entries(p.custom ?? {})) };
-  if (curBase && startIndex !== prevIndex) for (const kind of ["e", "c"] as const) {
-    for (const id of new Set([...base[kind].keys(), ...curBase[kind].keys()])) {
-      if (!superseded(kind, id, res.rev)) continue;
-      const latest = curBase[kind].get(id);
-      if (latest) base[kind].set(id, latest);
-      else base[kind].delete(id);
-    }
-  }
+  const base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>> = !replace && curBase
+    ? { e: new Map(curBase.e), c: new Map(curBase.c) }
+    : { e: new Map(Object.entries(p.edits ?? {})), c: new Map(Object.entries(p.custom ?? {})) };
   let next = cur;
   let changed = false;
   let resave = false;
@@ -927,11 +927,15 @@ export function applyCommitResult(
       const newer = superseded(r.kind, r.id, r.hv);
       // A peer deleted the record after our transaction. Its storage event may have
       // retained our in-flight edit as dirty. Keep only edits made since submission.
-      if (newer && (r.kind !== "e" || prevIndex.e?.[r.id] !== undefined || !r.fields)) continue;
+      if (newer && (prevIndex[r.kind]?.[r.id] !== undefined || !r.fields)) continue;
       const storedFields = newer ? null : r.fields;
       const was = (r.kind === "e" ? p.edits : p.custom)?.[r.id];
       const wasHeavy = extractCardHeavy(r.kind, was);
-      if (sameCardHeavy(wasHeavy, storedFields)) continue;
+      if (sameCardHeavy(wasHeavy, storedFields)) {
+        if (was) base[r.kind].set(r.id, was);
+        else base[r.kind].delete(r.id);
+        continue;
+      }
       const now = (r.kind === "e" ? next.edits : next.custom)?.[r.id];
       if (r.kind === "c" && !now) {
         base.c.delete(r.id);

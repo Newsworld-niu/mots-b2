@@ -1,5 +1,5 @@
 import type { CardHeavyBackend, CardHeavyIndex } from "./card-heavy";
-import { mergeHydratedCards, applyCommitResult, reattachCards, cardHeavyConsistent } from "./card-heavy-io";
+import { mergeHydratedCards, applyCommitResult, reattachCards, cardHeavyConsistent, heavyChangesOf } from "./card-heavy-io";
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { compactCardHeavyForLocalStorage, extractCardHeavy, readCardHeavyIndex, setCardHeavyBackendForTest, stripCardHeavy } from "./card-heavy";
@@ -344,6 +344,8 @@ test("[race-4c-legacy-base] concurrent compact announcement before migration", a
   const ds = "migration-base";
   const { mem, p, disk, ls, key, publish } = await migrated(ds);
   const value = disk();
+  p.edits!.maison.ant = ["local"];
+  p.edits!.local = { tip: "local" };
   ls.setItem(key, JSON.stringify(p));
   const gate = gated(mem.backend, "commit", false);
   setCardHeavyBackendForTest(gate.backend);
@@ -357,6 +359,14 @@ test("[race-4c-legacy-base] concurrent compact announcement before migration", a
   await store.commitCardsWithJob(ds, null);
   assert.equal(store.get().progress.edits?.maison.tip, "newer");
   assert.equal(mem.cards.get(ds + ":e:maison")?.fields.tip, "newer");
+  assert.ok(store.get().progress.edits?.chat);
+  assert.ok(mem.cards.has(ds + ":c:u-abcd1234"));
+  const index = disk().cardHeavyIndex;
+  assert.ok(index.e.chat && index.e.maison && index.c["u-abcd1234"]);
+  assert.ok(await reopen(ds));
+  assert.deepEqual(store.get().progress.edits?.maison?.ant, ["local"]);
+  assert.equal(store.get().progress.edits?.local?.tip, "local");
+  assert.ok(store.get().progress.edits?.chat && store.get().progress.custom?.["u-abcd1234"].note);
 });
 
 for (const deleted of [true, false]) test("[race-5-stale-fetch] deleted=" + deleted, async () => {
@@ -540,23 +550,262 @@ test("[race-9-ls-index-pending] local deletion is still indexed during fetch", a
   assert.equal(hv, value.cardHeavyIndex.rev);
 });
 
-test("[race-10-orphan-recheck] claimed before queued orphan deletion", async () => {
-  const ds = "orphan-claimed";
+for (const claimed of [false, true]) test("[race-10-orphan-recheck] claimed=" + claimed, async () => {
+  const ds = "orphan-claimed-" + claimed;
   const { mem, disk, key, ls, publish } = await migrated(ds);
   const value = disk(), id = "u-abcd1234", hv = value.cardHeavyIndex.c[id];
   delete value.cardHeavyIndex.c[id];
-  value.custom[id].note = undefined;
+  const deletedAt = Date.now() - 1000;
+  const word = { ...value.custom[id], created: deletedAt + 1 };
+  if (claimed) {
+    delete value.custom[id];
+    value.tombstones = { ["custom:" + id]: deletedAt };
+  }
   ls.setItem(key, JSON.stringify(value));
   const stop = store.subscribe(() => {
     if (store.get().cardHeavyStatus !== "ready") return;
     stop();
-    value.cardHeavyIndex.c[id] = hv;
-    publish(value);
+    if (claimed) {
+      assert.equal(store.get().progress.tombstones?.["custom:" + id], deletedAt);
+      assert.equal(store.get().progress.custom?.[id], undefined);
+      value.custom[id] = word;
+      value.cardHeavyIndex.c[id] = hv;
+      publish(value);
+    }
   });
   store.useDataset(ds);
   await store.waitHydrated(ds);
   await tick();
-  assert.ok(mem.cards.has(ds + ":c:" + id));
+  assert.equal(mem.cards.has(ds + ":c:" + id), claimed);
+});
+
+for (const unseen of [false, true]) test("[fix-2] delayed custom commit unseen=" + unseen, async () => {
+  const ds = "custom-delay-" + unseen, id = unseen ? "u-newword1" : "u-abcd1234";
+  const { mem, disk, publish } = await migrated(ds);
+  const peer = disk();
+  const gate = gated(mem.backend, "commit");
+  setCardHeavyBackendForTest(gate.backend);
+  store.progress(p => ({ ...p, custom: { ...p.custom, [id]: { ...(p.custom?.[id] ?? newOwnWord()), note: "submitted" } } }));
+  flush();
+  await gate.entered;
+  const peerWrite = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: unseen
+    ? [{ kind: "e", id: "chat", set: { tip: "peer" }, unset: [] }]
+    : [{ kind: "c", id, set: {}, unset: ["ex", "note", "col", "syn"] }] });
+  assert.ok(peerWrite.ok);
+  peer.cardHeavyIndex.rev = peerWrite.rev;
+  if (unseen) peer.cardHeavyIndex.e.chat = peerWrite.rev;
+  else delete peer.cardHeavyIndex.c[id];
+  publish(peer);
+  if (!unseen) store.progress(p => ({ ...p, custom: { ...p.custom, [id]: { ...p.custom![id], ant: ["later"] } } }));
+  gate.open();
+  await tick();
+  assert.equal(store.get().progress.custom?.[id]?.note, unseen ? "submitted" : undefined);
+  if (!unseen) assert.deepEqual(store.get().progress.custom?.[id]?.ant, ["later"]);
+  assert.equal(Boolean(disk().cardHeavyIndex.c?.[id]), unseen);
+  flush();
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.ok(await reopen(ds));
+  assert.equal(store.get().progress.custom?.[id]?.note, unseen ? "submitted" : undefined);
+});
+
+test("[fix-3] reading one newer card preserves the announced dataset revision", async () => {
+  const ds = "partial-read-index";
+  const { mem, disk, publish } = await migrated(ds);
+  const peer = disk();
+  const put = async (id: string, tip: string) => {
+    const r = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [{ kind: "e", id, set: { tip }, unset: [] }] });
+    assert.ok(r.ok);
+    return r;
+  };
+  const gate = gated(mem.backend, "readKeys", false);
+  setCardHeavyBackendForTest(gate.backend);
+  const announced = (await put("chat", "two")).rev;
+  peer.cardHeavyIndex.rev = peer.cardHeavyIndex.e.chat = announced;
+  publish(peer);
+  await gate.entered;
+  const delayed = await put("voir", "three");
+  const newest = await put("chat", "four");
+  gate.open();
+  await tick();
+  store.progress(p => ({ ...p, target: 42 }));
+  flush();
+  const index = disk().cardHeavyIndex;
+  assert.equal(index.rev, announced);
+  assert.equal(index.e.chat, newest.rev);
+  const p = { ...store.get().progress, edits: { voir: { tip: "three" } } };
+  assert.equal(applyCommitResult(index, p, p, delayed, false, undefined, peer.cardHeavyIndex).index.e?.voir, delayed.rev);
+  assert.ok(await reopen(ds));
+  assert.equal(store.get().progress.edits?.voir?.tip, "three");
+});
+
+test("[fix-4] untouched deleted card stays absent from base", () => {
+  const p = richProgress("unwritten-base");
+  const cur = structuredClone(p);
+  delete cur.edits!.chat;
+  const index = { v: 1 as const, rev: 2 };
+  const base = { e: new Map(Object.entries(cur.edits!)), c: new Map(Object.entries(cur.custom!)) };
+  const out = applyCommitResult(index, p, cur, { ok: true, rev: 3, records: [] }, false, base, { v: 1, rev: 1 });
+  assert.equal(out.base.e.has("chat"), false);
+  assert.deepEqual(heavyChangesOf(out.index, out.base, cur), []);
+});
+
+test("[fix-4] unrelated save after peer deletion preserves a recreated card", async () => {
+  const ds = "recreated-unwritten";
+  const { mem, disk, publish } = await migrated(ds);
+  const peer = disk(), gate = gated(mem.backend, "commit", false);
+  setCardHeavyBackendForTest(gate.backend);
+  store.progress(p => ({ ...p, edits: { ...p.edits, maison: { tip: "local" } } }));
+  flush();
+  await gate.entered;
+  const remove = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [{ kind: "e", id: "chat", unset: ["senses", "fam"], set: {} }] });
+  assert.ok(remove.ok);
+  delete peer.cardHeavyIndex.e.chat;
+  peer.cardHeavyIndex.rev = remove.rev;
+  publish(peer);
+  gate.open();
+  await tick();
+  await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [{ kind: "e", id: "chat", unset: [], set: { fam: ["new"] } }] });
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.deepEqual(mem.cards.get(ds + ":e:chat")?.fields.fam, ["new"]);
+});
+
+test("[fix-5] old page writes during first migration", async () => {
+  const ds = "old-during-migration";
+  const { mem, disk, ls, key, p, publish } = await migrated(ds);
+  const stale = disk();
+  delete stale.cardHeavyIndex;
+  stale.edits.maison = { tip: "outdated", ant: ["new"] };
+  ls.setItem(key, JSON.stringify(p));
+  mem.fail.commit = true;
+  store.useDataset(ds);
+  assert.ok(await store.waitHydrated(ds));
+  await tick();
+  publish(stale);
+  mem.fail.commit = false;
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.ok(mem.cards.has(ds + ":e:chat"));
+  assert.equal(mem.cards.get(ds + ":e:maison")?.fields.tip, p.edits!.maison.tip);
+  assert.deepEqual(mem.cards.get(ds + ":e:maison")?.fields.ant, ["new"]);
+});
+
+for (const newer of [false, true]) test("[fix-6] compact while reading fallback newer=" + newer, async () => {
+  const ds = "offline-read-" + newer;
+  const { mem, disk, ls, key, p, publish } = await migrated(ds);
+  const compact = disk(), rev = compact.cardHeavyIndex.rev;
+  p.edits!.maison.tip = "offline";
+  delete p.edits!.chat;
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: newer ? rev : rev + 4 }));
+  const gate = gated(mem.backend, "readDataset");
+  setCardHeavyBackendForTest(gate.backend);
+  store.useDataset(ds);
+  await gate.entered;
+  if (newer) {
+    const r = await mem.backend.commit({ datasetId: ds, minRev: rev, replacedAt: 0, changes: [{ kind: "e", id: "lire", set: { tip: "peer" }, unset: [] }] });
+    assert.ok(r.ok);
+    compact.cardHeavyIndex.rev = compact.cardHeavyIndex.e.lire = r.rev;
+  }
+  publish(compact);
+  gate.open();
+  assert.ok(await store.waitHydrated(ds));
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.equal(mem.cards.get(ds + ":e:maison")?.fields.tip, "offline");
+  assert.equal(mem.cards.has(ds + ":e:chat"), false);
+  if (newer) assert.equal(mem.cards.get(ds + ":e:lire")?.fields.tip, "peer");
+});
+
+test("[fix-7] synchronous flush after protected fetch and failed commit", async () => {
+  const ds = "protected-flush", { mem, publish, disk, p } = await migrated(ds);
+  const compact = disk();
+  const r = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [{ kind: "e", id: "voir", set: { tip: "peer" }, unset: [] }] });
+  assert.ok(r.ok);
+  compact.cardHeavyIndex.rev = compact.cardHeavyIndex.e.voir = r.rev;
+  mem.fail.readKeys = 20;
+  publish(compact);
+  publish({ ...p, cardHeavyFallbackRev: r.rev });
+  assert.equal(await store.commitCardsWithJob(ds, null), false);
+  assert.ok(store.get().saveError);
+  mem.fail.readKeys = 0;
+  mem.fail.commit = true;
+  assert.equal(await store.commitCardsWithJob(ds, null), false);
+  store.progress(cur => ({ ...cur, bookmarks: ["lire"], edits: { ...cur.edits, lire: { tip: "immediate" } } }));
+  flush();
+  assert.deepEqual(disk().bookmarks, ["lire"]);
+  assert.equal(disk().edits.lire.tip, "immediate");
+  await tick();
+});
+
+test("[fix-8] third writer between CAS reread and retry", async () => {
+  const ds = "late-cas", { mem, ls, key, p, disk } = await migrated(ds);
+  p.edits!.maison.ant = ["local"];
+  ls.setItem(key, JSON.stringify(p));
+  const retry = gated(mem.backend, "commit", false);
+  const first = gated(mem.backend, "commit", false);
+  // Gate the two commits separately while peer writes bypass both gates.
+  let calls = 0;
+  setCardHeavyBackendForTest({ ...mem.backend, commit: op => ++calls === 1 ? first.backend.commit(op) : retry.backend.commit(op) });
+  store.useDataset(ds);
+  await first.entered;
+  await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [{ kind: "e", id: "autre", set: { tip: "conflict" }, unset: [] }] });
+  first.open();
+  await retry.entered;
+  const peer = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [
+    { kind: "e", id: "chat", set: { tip: "third" }, unset: [] },
+    { kind: "c", id: "u-abcd1234", set: {}, unset: ["ex", "note", "col", "syn"] },
+  ] });
+  assert.ok(peer.ok);
+  retry.open();
+  await tick();
+  assert.equal(store.get().progress.edits?.chat?.tip, "third");
+  assert.equal(store.get().progress.custom?.["u-abcd1234"]?.note, undefined);
+  assert.equal(disk().cardHeavyIndex.e.chat, peer.rev);
+  assert.equal(disk().cardHeavyIndex.c?.["u-abcd1234"], undefined);
+});
+
+for (const restart of [false, true]) test("[fix-10] half-init patch survives whole write restart=" + restart, async () => {
+  const ds = "half-init-whole-" + restart, { mem, ls, key, disk, publish, p } = await migrated(ds);
+  const compact = disk();
+  ls.setItem(key, JSON.stringify(p));
+  mem.fail.read = true;
+  store.useDataset(ds);
+  assert.ok(await store.waitHydrated(ds));
+  store.progress(cur => ({ ...cur, edits: { ...cur.edits, voir: { tip: "first" } } }));
+  flush();
+  if (restart) {
+    publish(compact);
+    assert.equal(await store.waitHydrated(ds), false);
+    publish({ ...p, cardHeavyFallbackRev: compact.cardHeavyIndex.rev });
+    assert.ok(await store.waitHydrated(ds));
+    store.progress(cur => ({ ...cur, edits: { ...cur.edits, autre: { tip: "second" } } }));
+    mem.fail.read = false;
+    publish(compact);
+    assert.ok(await store.waitHydrated(ds));
+    assert.ok(await store.commitCardsWithJob(ds, null));
+    assert.ok(await reopen(ds));
+    assert.equal(store.get().progress.edits?.autre?.tip, "second");
+    assert.equal(store.get().progress.edits?.voir?.tip, "first");
+  } else {
+    publish(p);
+    flush();
+    assert.equal(disk().edits.voir?.tip, "first");
+  }
+});
+
+test("[fix-6] legacy fields survive successive compact announcements during the same read", async () => {
+  const ds = "legacy-read-compact";
+  const { mem, disk, ls, key, p, publish } = await migrated(ds);
+  const compact = disk();
+  p.edits!.maison.ant = ["local"];
+  ls.setItem(key, JSON.stringify(p));
+  const gate = gated(mem.backend, "readDataset");
+  setCardHeavyBackendForTest(gate.backend);
+  store.useDataset(ds);
+  await gate.entered;
+  publish(compact);
+  publish({ ...compact, bookmarks: ["chat"] });
+  gate.open();
+  assert.ok(await store.waitHydrated(ds));
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.deepEqual(mem.cards.get(ds + ":e:maison")?.fields.ant, ["local"]);
 });
 
 test("[race-11-stale-index-converge] only a stale compact write needs an echo", () => {
