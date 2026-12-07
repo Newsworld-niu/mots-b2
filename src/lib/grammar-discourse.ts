@@ -64,7 +64,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["avait déjà validé"],
         options: ["avait déjà validé", "a déjà validé", "validait déjà", "aura déjà validé"],
         point: "plus-que-parfait",
-        tag: "r1",
+        tag: "pqp-before-past",
         why: "“la semaine précédente”发生在“昨天发现”（ont découvert）之前，属于过去的过去，用愈过去时 avait déjà validé。",
       },
       {
@@ -82,7 +82,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["donnent"],
         options: ["donnent", "donneront", "donnaient", "ont donné"],
         point: "subjonctif",
-        tag: "r2",
+        tag: "subj-triggers-verbs",
         why: "demander à qqn que + 从句表达要求或意愿，从句须用虚拟式 donnent。",
       },
     ],
@@ -170,7 +170,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["voulaient"],
         options: ["voulaient", "veulent", "voudraient", "ont voulu"],
         point: "conditionnel",
-        tag: "t0",
+        tag: "si-no-cond",
         why: "même si 表示非真实假设时从句用未完成过去时 voulaient（不可用 conditionnel）。",
       },
       {
@@ -179,7 +179,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["resteraient"],
         options: ["resteraient", "restent", "resteront", "sont restés"],
         point: "conditionnel",
-        tag: "r1",
+        tag: "si-hypothese",
         why: "对应 si + imparfait 的主句推断，用条件式现在时 resteraient。",
       },
     ],
@@ -260,7 +260,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["En rénovant", "en rénovant"],
         options: ["En rénovant", "Rénovant", "En rénové", "Pour rénové"],
         point: "gerondif",
-        tag: "r1",
+        tag: "ger-meanings",
         why: "en + 现在分词构成副动词（gérondif），表示“通过翻新……”的方式手段。",
       },
       {
@@ -302,7 +302,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["soit"],
         options: ["soit", "est", "sera", "était"],
         point: "subjonctif",
-        tag: "r2",
+        tag: "subj-conjs",
         why: "Bien que 后不能用直陈式 est，须改为虚拟式 soit。",
       },
       {
@@ -614,7 +614,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["En dialoguant", "en dialoguant"],
         options: ["En dialoguant", "Dialoguant", "Ayant dialogué", "Pour dialoguer"],
         point: "gerondif",
-        tag: "r1",
+        tag: "ger-meanings",
         why: "en + 现在分词（副动词 gérondif）表示“通过定期沟通……”的方式方法。",
       },
       {
@@ -672,7 +672,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["devriez"],
         options: ["devriez", "devez", "deviez", "devrez"],
         point: "modaux",
-        tag: "r0",
+        tag: "devoir-cond-past",
         why: "书面礼貌提出合理建议常用条件式 devriez（您应当/最好）。",
       },
       {
@@ -958,7 +958,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["trouves"],
         options: ["trouves", "trouveras", "trouverais", "trouvais"],
         point: "conditionnel",
-        tag: "t0",
+        tag: "si-no-cond",
         why: "Si + 直陈式现在时，主句用简单将来时 progresseras 表示将来可实现的现实条件。",
       },
       {
@@ -967,7 +967,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["avais"],
         options: ["avais", "aurais", "ai", "aie"],
         point: "conditionnel",
-        tag: "r1",
+        tag: "si-hypothese",
         why: "与现在事实相反的假设（假如我现在有空），si 从句须用未完成过去时 avais。",
       },
       {
@@ -976,7 +976,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["rejoindrais"],
         options: ["rejoindrais", "rejoindrai", "rejoins", "rejoignais"],
         point: "conditionnel",
-        tag: "r1",
+        tag: "si-hypothese",
         why: "第二类非真实条件句的主句用条件式现在时 rejoindrais。",
       },
       {
@@ -1519,7 +1519,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["aurait détourné"],
         options: ["aurait détourné", "détournerait", "avait détourné", "a détourné"],
         point: "cond-incertain",
-        tag: "r1",
+        tag: "incertain-passe",
         why: "Selon nos sources 提示消息尚未经法院终审确认，且发生在 2020–2022 过去时段，用新闻条件式过去时 aurait détourné。",
       },
       {
@@ -1528,7 +1528,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["auraient"],
         options: ["auraient", "seraient", "avaient", "ont"],
         point: "cond-incertain",
-        tag: "r1",
+        tag: "incertain-passive",
         why: "被动语态条件式过去时构成是 auraient été utilisées（助动词 avoir 的条件式 + été + 配合的过去分词）。",
       },
       {
@@ -1537,7 +1537,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["seraient"],
         options: ["seraient", "auraient été", "soient", "sont"],
         point: "cond-incertain",
-        tag: "r0",
+        tag: "incertain-pres",
         why: "À l'heure actuelle 指向当前传闻中的状态，用条件式现在时 seraient en cours。",
       },
       {
@@ -1546,7 +1546,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["a"],
         options: ["a", "aurait", "ait", "eût"],
         point: "cond-incertain",
-        tag: "t0",
+        tag: "incertain-il-parait",
         why: "易错陷阱：il paraît que 本身已表达“据传闻”，后面正常接直陈式（a déjà nommé），一般不再叠加条件式或虚拟式。",
       },
     ],

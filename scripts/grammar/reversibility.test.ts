@@ -35,6 +35,12 @@ const OLD_PASSE_COMPOSE_R1 = "用 {v:être} 作助动词的有两类：① 约 1
 const OLD_IMPERATIF_R2 = "肯定命令式里，宾语代词放在动词后面，用连字符连接：① me、te 在末尾变成重读形式 {c:moi}、{c:toi}：Regarde-moi、Assieds-toi。② 两个代词连用时，顺序是：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en：Donne-le-moi、Donnez-les-leur。③ moi、toi 后面紧跟 en 时省音成 m'、t'，用撇号连接（几乎只出现在 + en 的组合里；+ y 的 m'y、t'y 极少用）：Donne-{c:m'en} !、Va-{c:t'en} !、Occupe-t'en !——绝不说 *Donne-moi-en。④ 代动词同理：Lève-toi、Dépêchons-nous、Allez-vous-en !。";
 const OLD_PC_IMPARFAIT_R3 = "提示词能帮你快速判断：soudain、tout à coup、un jour、ce jour-là、à ce moment-là、trois fois 多带复合过去时；d'habitude、tous les jours、souvent、autrefois、à cette époque、chaque été 多带未完成过去时。但提示词只是倾向，最终还是看说话人把动作当「事件」还是「背景」：Il m'a souvent aidé 用复合过去时也对，表示把多次帮助当作一段已经结束的经历来总结。";
 const OLD_PC_IMPARFAIT_R4 = "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。";
+/**
+ * Two rule texts from tense-b1 points before they became tiered (frozen verbatim from baseline 3028acb2): kept so
+ * the compiler stays tested on an in-sentence circled-number cross-reference (« 不要和 ③ 混为一谈 ») and a long one-line split.
+ */
+const OLD_CONDITIONNEL_R1 = "条件式现在时最常见的用法：① 礼貌与缓和：把 vouloir、pouvoir、aimer、avoir 放进条件式，请求显得委婉（Je {v:voudrais}…、Pourriez-vous… ?、Auriez-vous l'heure ?），比直陈式 Je veux…、Avez-vous… ? 客气得多。② 建议和劝告：tu devrais、vous pourriez。③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事；si 后面本身绝不用条件式。④ 过去中的将来：主句是过去时，从句里「将会发生」的事用条件式现在时（Il a dit qu'il viendrait）。这里没有任何假设，只是把将来时搬进过去的视角，不要和 ③ 混为一谈。";
+const OLD_COND_INCERTAIN_R2 = "同一个消息，用直陈式表示已经确认的事实，用条件式表示有所保留。新闻里常配合消息来源：{p:selon}、{p:d'après} + 来源，或 de source policière、selon nos informations 等。一个来源标记就够了，切忌叠床架屋：il paraît que、on dit que 本身已经表示「听说」，后面一般用直陈式；不要写成 *Selon X, il paraît que… 再加条件式。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -77,8 +83,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64) = 328
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 328);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72) = 382
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 382);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -260,7 +266,7 @@ test("golden shapes of the derived rules the screenshots show", () => {
   assert.deepEqual(shape(pa1).sections.map((x) => x[0]), ["num", "num", "num", "num", "plain"]);
   assert.match((pa1.sections![4].blocks[0] as { text: string }).text, /^Ⓑ 数量词之后：/);
   // « 不要和 ③ 混为一谈 » is a cross-reference inside a sentence, never a step
-  const c1 = rule("conditionnel#r1");
+  const c1 = derivedRule(OLD_CONDITIONNEL_R1);
   assert.equal(c1.sections!.length, 4);
   assert.ok(blocksOf(c1.sections).some((b) => b.kind === "rule" && b.text.includes("不要和 ③ 混为一谈")));
   // « ②—⑤ 的规律相同 » after the list is a paragraph of its own
@@ -341,7 +347,7 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
   assert.equal(sentences("negation-nuances#r2").length, 3);
   assert.equal(sentences(["old pc-imparfait#r3", derivedRule(OLD_PC_IMPARFAIT_R3)]).length, 2);
   assert.equal(sentences("discours-indirect#r0").length, 3);
-  assert.match(sentences("cond-incertain#r2")[2], /^一个来源标记就够了/);
+  assert.match(sentences(["old cond-incertain#r2", derivedRule(OLD_COND_INCERTAIN_R2)])[2], /^一个来源标记就够了/);
   // a half-width « ? » inside French (« Crois-tu que… ? ») never ends a sentence
   assert.ok(sentences("subj-indicatif#r2")[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
   // one sentence, a short rule, or a rule with blocks already: unchanged
