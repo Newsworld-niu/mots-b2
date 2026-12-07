@@ -285,6 +285,205 @@ for (const retry of [false, true]) test("[race-3-half-init] set/unset/delete ret
   assert.equal(store.get().progress.edits?.chat, undefined);
 });
 
+for (const retry of [false, true]) test("[compact-unseen] half-initialized custom words, retry=" + retry, async () => {
+  const ds = "compact-unseen-" + retry;
+  const { mem, ls, key, p, disk, publish } = await migrated(ds);
+  const compact = disk();
+  const existing = { ...p.custom!["u-light001"], note: "existing", ex: [{ fr: "Un mot.", zh: "一个词。" }] };
+  const added = { ...existing, note: "new" };
+  p.custom!["u-old00001"] = existing;
+  ls.setItem(key, JSON.stringify(p));
+  mem.fail.read = true;
+  store.useDataset(ds);
+  assert.ok(await store.waitHydrated(ds));
+  store.progress(cur => ({ ...cur, custom: { ...cur.custom, "u-new0001": added } }));
+  mem.fail.read = retry;
+  publish(compact);
+  if (retry) {
+    assert.equal(await store.waitHydrated(ds), false);
+    mem.fail.read = false;
+    store.retryCardHeavy();
+  }
+  assert.ok(await store.waitHydrated(ds));
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.ok(await reopen(ds));
+  for (const [id, word] of Object.entries({ "u-old00001": existing, "u-new0001": added })) {
+    assert.equal(mem.cards.get(ds + ":c:" + id)?.fields.note, word.note);
+    assert.deepEqual(mem.cards.get(ds + ":c:" + id)?.fields.ex, word.ex);
+    assert.ok(disk().cardHeavyIndex.c[id] > 0);
+    assert.deepEqual(store.get().progress.custom?.[id], word);
+  }
+});
+
+for (const mode of ["synced", "legacy", "half"]) test("[older-fallback] " + mode, async () => {
+  const ds = "older-fallback-" + mode;
+  const { mem, ls, key, p, disk, publish } = await migrated(ds);
+  const compact = disk(), fallback = compact.cardHeavyIndex.rev;
+  const peer = await mem.backend.commit({ datasetId: ds, minRev: fallback, replacedAt: 0,
+    changes: [{ kind: "e", id: "voir", set: { tip: "newer" }, unset: [] }] });
+  assert.ok(peer.ok);
+  compact.cardHeavyIndex.rev = compact.cardHeavyIndex.e.voir = peer.rev;
+  const high = mode === "synced" ? peer.rev : peer.rev + 3;
+  ls.setItem(key, JSON.stringify(mode === "synced" ? compact : { ...p, cardHeavyFallbackRev: high }));
+  const gate = gated(mem.backend, "readDataset");
+  mem.fail.read = mode === "half";
+  setCardHeavyBackendForTest(gate.backend);
+  store.useDataset(ds);
+  await gate.entered;
+  if (mode === "half") {
+    gate.open();
+    assert.ok(await store.waitHydrated(ds));
+    mem.fail.read = false;
+  }
+  p.edits!.maison.tip = "remote";
+  delete p.edits!.chat;
+  publish({ ...p, cardHeavyFallbackRev: fallback });
+  gate.open();
+  if (mode === "half") {
+    store.progress(cur => ({ ...cur, edits: { ...cur.edits, lire: { tip: "local" } } }));
+    flush();
+    assert.equal(disk().cardHeavyFallbackRev, fallback);
+    assert.ok(await reopen(ds));
+  }
+  assert.ok(await store.waitHydrated(ds));
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.equal(mem.cards.get(ds + ":e:maison")?.fields.tip, "remote");
+  assert.equal(mem.cards.has(ds + ":e:chat"), false);
+  assert.equal(mem.cards.get(ds + ":e:voir")?.fields.tip, "newer");
+  assert.ok(disk().cardHeavyIndex.rev > (mode === "half" ? peer.rev : high));
+  assert.ok(await reopen(ds));
+  assert.equal(store.get().progress.edits?.maison.tip, "remote");
+  assert.equal(store.get().progress.edits?.chat, undefined);
+  assert.equal(store.get().progress.edits?.voir?.tip, "newer");
+});
+
+for (const action of ["edit", "edit-again", "delete-again"]) test("[delayed-null] " + action, async () => {
+  const ds = "delayed-null-" + action;
+  const { mem, disk, publish } = await migrated(ds);
+  const compact = disk();
+  const reply = gated(mem.backend, "commit");
+  const gate = gated(reply.backend, "commit", false);
+  setCardHeavyBackendForTest(gate.backend);
+  store.progress(p => {
+    const edits = { ...p.edits };
+    if (action === "delete-again") delete edits.chat;
+    else edits.chat = { ...edits.chat, tip: "submitted" };
+    return { ...p, edits };
+  });
+  flush();
+  await gate.entered;
+  const removed = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+    changes: [{ kind: "e", id: "chat", set: {}, unset: ["senses", "fam"] }] });
+  assert.ok(removed.ok);
+  delete compact.cardHeavyIndex.e.chat;
+  compact.cardHeavyIndex.rev = removed.rev;
+  publish(compact);
+  gate.open();
+  await reply.entered;
+  const peer = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+    changes: [{ kind: "e", id: "voir", set: { tip: "peer" }, unset: [] }] });
+  assert.ok(peer.ok);
+  compact.cardHeavyIndex.rev = compact.cardHeavyIndex.e.voir = peer.rev;
+  publish(compact);
+  if (action !== "edit") store.progress(p => ({ ...p, edits: { ...p.edits, chat: { ...p.edits?.chat, ant: ["later"] } } }));
+  reply.open();
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  const expected = action === "edit" ? undefined : { ant: ["later"] };
+  assert.deepEqual(store.get().progress.edits?.chat, expected);
+  assert.deepEqual(mem.cards.get(ds + ":e:chat")?.fields, expected);
+  assert.equal(disk().cardHeavyIndex.e.chat !== undefined, !!expected);
+  assert.ok(await reopen(ds));
+  assert.deepEqual(store.get().progress.edits?.chat, expected);
+});
+
+for (const phase of ["hydrating", "hydrating-fails", "half"]) test("[unversioned-fallback] " + phase, async () => {
+  const ds = "unversioned-" + phase;
+  const { mem, disk, ls, key, p, publish } = await migrated(ds);
+  const rev = disk().cardHeavyIndex.rev;
+  const stale = richProgress(ds);
+  stale.edits!.maison = { tip: "obsolete" };
+  delete stale.edits!.chat;
+  p.edits!.chat.tip = "offline";
+  delete p.edits!.maison;
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: rev }));
+  const gate = gated(mem.backend, "readDataset");
+  mem.fail.read = phase !== "hydrating";
+  setCardHeavyBackendForTest(gate.backend);
+  store.useDataset(ds);
+  await gate.entered;
+  if (phase === "half") {
+    gate.open();
+    assert.ok(await store.waitHydrated(ds));
+  }
+  publish(stale);
+  gate.open();
+  assert.ok(await store.waitHydrated(ds));
+  if (mem.fail.read) {
+    flush();
+    assert.equal(disk().cardHeavyFallbackRev, rev);
+    assert.equal(disk().edits.chat?.tip, "offline");
+    assert.equal(disk().edits.maison, undefined);
+    mem.fail.read = false;
+    assert.ok(await reopen(ds));
+  }
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.equal(mem.cards.get(ds + ":e:chat")?.fields.tip, "offline");
+  assert.equal(mem.cards.has(ds + ":e:maison"), false);
+  assert.ok(await reopen(ds));
+  assert.equal(store.get().progress.edits?.chat?.tip, "offline");
+});
+
+for (const retry of [false, true]) test("[compact-fallback-restart] retry=" + retry, async () => {
+  const ds = "compact-restart-" + retry;
+  const { mem, disk, ls, key, p, publish } = await migrated(ds);
+  const compact = disk(), rev = compact.cardHeavyIndex.rev;
+  p.edits!.maison.tip = "offline";
+  delete p.edits!.chat;
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: rev }));
+  mem.fail.read = true;
+  store.useDataset(ds);
+  assert.ok(await store.waitHydrated(ds));
+  store.progress(cur => ({ ...cur, edits: { ...cur.edits, lire: { tip: "after failure" } } }));
+  const peer = await mem.backend.commit({ datasetId: ds, minRev: rev, replacedAt: 0,
+    changes: [{ kind: "e", id: "voir", set: { tip: "peer" }, unset: [] }] });
+  assert.ok(peer.ok);
+  compact.cardHeavyIndex.rev = compact.cardHeavyIndex.e.voir = peer.rev;
+  mem.fail.read = retry;
+  publish(compact);
+  assert.ok(await store.waitHydrated(ds));
+  if (retry) {
+    flush();
+    assert.equal(disk().cardHeavyFallbackRev, rev);
+    mem.fail.read = false;
+    assert.ok(await reopen(ds));
+  }
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.ok(await reopen(ds));
+  assert.equal(store.get().progress.edits?.maison.tip, "offline");
+  assert.equal(store.get().progress.edits?.chat, undefined);
+  assert.equal(store.get().progress.edits?.voir?.tip, "peer");
+  assert.equal(store.get().progress.edits?.lire?.tip, "after failure");
+  assert.equal(mem.cards.has(ds + ":e:chat"), false);
+});
+
+for (const versioned of [true, false]) test("[flush-while-reading] versioned=" + versioned, async () => {
+  const ds = "flush-reading-" + versioned;
+  const { mem, disk, ls, key, p } = await migrated(ds);
+  const gate = gated(mem.backend, "readDataset");
+  setCardHeavyBackendForTest(gate.backend);
+  store.useDataset(ds);
+  await gate.entered;
+  p.edits!.chat.tip = "only durable copy";
+  const raw = JSON.stringify(versioned ? { ...p, cardHeavyFallbackRev: disk().cardHeavyIndex.rev } : p);
+  ls.setItem(key, raw);
+  store.progress(cur => ({ ...cur, decks: [] }));
+  flush();
+  const saved = ls.getItem(key);
+  gate.open();
+  await store.waitHydrated(ds);
+  assert.equal(saved, raw);
+});
+
 test("[race-4a-generation] mismatched generations cannot hydrate together", () => {
   const p = richProgress("gen");
   const rec = { datasetId: "gen", kind: "e" as const, id: "other", key: "gen:e:other", fields: { tip: "old" }, hv: 2 };

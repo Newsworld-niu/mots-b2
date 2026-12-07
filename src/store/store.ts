@@ -268,7 +268,7 @@ function lsProgressFor(c: HeavyCtx, p: Progress, stripTexts: boolean): unknown {
 function writeLightProgress(c: HeavyCtx, p: Progress, stripTexts: boolean) {
   // The other tab's whole copy can be the only durable copy until this tab's transaction succeeds.
   if (c.protectWhole) return true;
-  if (isLive(c) && state.cardHeavyStatus === "error" && c.mode === "synced") {
+  if (isLive(c) && !c.hydrated && c.mode === "synced") {
     const disk = parseRaw(readRaw(c.ds));
     if (disk && !readCardHeavyIndex(disk)) return true;
   }
@@ -440,7 +440,11 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
       c.mode = "synced";
       c.fallbackRev = null;
       c.canDelta = c.protectWhole = false;
-      if (!writeLightProgress(c, p, vaultSynced.has(c.ds))) return "failed";
+      if (!writeLightProgress(c, p, vaultSynced.has(c.ds))) {
+        if (c === hc) storageSaveError = true;
+        syncSaveError();
+        return "failed";
+      }
     }
     heavyFailed.delete(c.ds);
     syncSaveError();
@@ -661,6 +665,7 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
           if (loadedId === ds) scheduleSave("progress");
         }
         state = { ...state, cardHeavyStatus: "ready" };
+        if (c.legacyResave && loadedId === ds) scheduleSave("progress");
         emit();
       }
       return;
@@ -672,8 +677,10 @@ function startCardHeavyHydration(c: HeavyCtx, rawText: string | null, opts?: { a
       syncSaveError();
       return;
     }
+    const hadHeavy = heavyAll(state.progress).length > 0;
+    if (index && hadHeavy) c.legacyResave = true;
     const merged = io.mergeHydratedCards(state.progress, res, index, index ? null : c.fallbackRev);
-    c.index = merged.index;
+    c.index = { ...merged.index, rev: Math.max(c.index.rev, merged.index.rev) };
     c.hydrated = true;
     heavyProblem = null;
     state = { ...state, progress: merged.progress, cardHeavyStatus: "ready" };
@@ -1117,6 +1124,16 @@ function carryCommCards(
   return { ...out, decks: decks.map((d) => (d.id === COMM_DECK_ID ? merged : d)) };
 }
 
+function retainCardContent(merged: Progress, cards: ReturnType<typeof heavyAll>): Progress {
+  const { cardHeavyIndex: _index, ...light } = compactCardHeavyForLocalStorage(merged, hc.index);
+  void _index;
+  for (const card of cards) {
+    if (card.kind === "e") (light.edits ??= {})[card.id] = { ...light.edits?.[card.id], ...card.fields };
+    else if (light.custom?.[card.id]) Object.assign(light.custom[card.id], card.fields);
+  }
+  return light;
+}
+
 export function handleStorageEvent(e: { key: string | null; newValue: string | null }): void {
   if (!e.newValue) return;
   try {
@@ -1156,6 +1173,16 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       let withCards = { progress: merged, resave: false };
       const fallback = readCardHeavyFallbackRev(raw);
       const status = state.cardHeavyStatus;
+      const unversionedOverFallback = !incomingIndex && fallback === null && hc.fallbackRev !== null;
+      if (status === "ready" && !hc.hydrated && incomingIndex && hc.fallbackRev !== null) {
+        hc.index = { ...hc.index, rev: Math.max(hc.index.rev, incomingIndex.rev) };
+        hc.legacyResave = true;
+        hc.latest = syncFavorites({ ...retainCardContent(merged, heavyAll(prev)), texts, essays });
+        state = { ...state, progress: hc.latest, cardHeavyStatus: "hydrating" };
+        heavyHydration = startCardHeavyHydration(hc, e.newValue);
+        emit();
+        return;
+      }
       if ((status === "error" && !incomingIndex && fallback !== null) || (status === "ready" && !hc.hydrated && incomingIndex)) {
         const patches = status === "ready" && ioLoaded ? ioLoaded.captureHeavyPatch(hc.base, prev) : hc.pendingLocalPatch;
         restartCardHeavyHydration(prev.datasetId, e.newValue, syncFavorites({ ...merged, texts, essays }), undefined, patches);
@@ -1166,18 +1193,16 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
         hc.storageSeq++;
         hc.rawSeen = e.newValue;
         if (incomingIndex && (hc.mode === "legacy" || hc.legacyResave)) {
-          const { cardHeavyIndex: _index, ...light } = compactCardHeavyForLocalStorage(merged, hc.index);
-          void _index;
           const fields = heavyAll(prev);
-          for (const card of fields) {
-            if (card.kind === "e") (light.edits ??= {})[card.id] = { ...light.edits?.[card.id], ...card.fields };
-            else if (light.custom?.[card.id]) Object.assign(light.custom[card.id], card.fields);
-          }
-          withCards.progress = light;
+          withCards.progress = retainCardContent(merged, fields);
           if (hc.fallbackRev === null && fields.length) hc.legacyResave = true;
-        } else if (!incomingIndex && fallback !== null && (hc.mode === "legacy" || fallback >= hc.index.rev)) {
+        } else if (unversionedOverFallback) {
+          withCards.progress = retainCardContent(merged, heavyAll(prev));
+          hc.legacyResave = true;
+        } else if (!incomingIndex && fallback !== null) {
+          hc.index = { ...hc.index, rev: Math.max(hc.index.rev, hc.fallbackRev ?? 0, fallback) };
           hc.mode = "legacy";
-          hc.fallbackRev = Math.max(hc.fallbackRev ?? 0, fallback);
+          hc.fallbackRev = fallback;
         } else if (!incomingIndex && hc.mode === "synced") hc.legacyResave = true;
       }
       if (!incomingIndex && status === "ready" && hc.hydrated && ioLoaded) {
@@ -1191,12 +1216,17 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
           hc.fallbackRev = Math.max(fallback, hc.fallbackRev ?? 0, hc.index.rev);
           if (!hc.protectWhole) hc.mode = "legacy";
         }
+      } else if (unversionedOverFallback && status === "ready" && !hc.hydrated) {
+        withCards = { progress: retainCardContent(merged, heavyAll(prev)), resave: true };
       } else if (!incomingIndex && status === "ready" && !hc.hydrated && ioLoaded) {
         const patches = ioLoaded.captureHeavyPatch(hc.base, prev);
         withCards.progress = ioLoaded.applyHeavyPatch(merged, patches);
         withCards.resave = patches.length > 0;
         setBaseFrom(hc, merged);
-        if (fallback !== null) hc.fallbackRev = Math.max(hc.fallbackRev ?? 0, fallback);
+        if (fallback !== null) {
+          hc.index = { ...hc.index, rev: Math.max(hc.index.rev, hc.fallbackRev ?? 0, fallback) };
+          hc.fallbackRev = fallback;
+        }
       } else if (incomingIndex && state.cardHeavyStatus === "ready" && hc.hydrated) withCards = reattachCardHeavy(prev, merged, incomingIndex, incoming);
       else if (incomingIndex && !hc.hydrated && hc.fallbackRev === null && incomingIndex.rev >= hc.index.rev) {
         // still reading back: the newer index is the one to read with

@@ -933,7 +933,7 @@ export function applyCommitResult(
       const newer = superseded(r.kind, r.id, r.hv);
       // A peer deleted the record after our transaction. Its storage event may have
       // retained our in-flight edit as dirty. Keep only edits made since submission.
-      if (newer && (prevIndex[r.kind]?.[r.id] !== undefined || !r.fields)) continue;
+      if (newer && prevIndex[r.kind]?.[r.id] !== undefined) continue;
       const storedFields = newer ? null : r.fields;
       const was = (r.kind === "e" ? p.edits : p.custom)?.[r.id];
       const wasHeavy = extractCardHeavy(r.kind, was);
