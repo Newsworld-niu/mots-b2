@@ -227,3 +227,127 @@ test("a pitfall hung under no rule (only a layer) is a tag of its own: its layer
   const bare = { ...point, pitfalls: [{ id: "bare-pf", wrong: "a", right: "b", why: "c" }] };
   assert.equal(sectionForTag(bare, "bare-pf"), undefined);
 });
+
+test("tense-a batch: old r/t aliases resolve to rule ids and expand their layer", () => {
+  const cases: {
+    id: string;
+    checks: [oldTag: string, targetId: string, expectedTier: "core" | "advanced" | "detail"][];
+  }[] = [
+    {
+      id: "passe-compose",
+      checks: [
+        ["r0", "avoir-basic", "core"],
+        ["r1", "etre-verbs", "core"],
+        ["r2", "etre-agree", "core"],
+        ["t0", "trans-avoir", "advanced"],
+        ["t1", "avoir-cod-agree", "advanced"],
+        ["t2", "manner-avoir", "advanced"],
+      ],
+    },
+    {
+      id: "imparfait",
+      checks: [
+        ["r0", "imp-stem-endings", "core"],
+        ["r1", "imp-vs-pc", "core"],
+        ["t0", "ier-yer", "advanced"],
+        ["t1", "ger-cer", "advanced"],
+      ],
+    },
+    {
+      id: "pc-imparfait",
+      checks: [
+        ["r0", "pc-events", "core"],
+        ["r1", "imp-background", "core"],
+        ["r2", "bg-interrupted", "core"],
+        ["r3", "signal-words", "advanced"],
+        ["r4", "et-si-suggest", "advanced"],
+        ["t0", "bounded-duration", "core"],
+        ["t1", "sequence-vs-parallel", "advanced"],
+        ["t2", "state-verb-shift", "advanced"],
+        ["t3", "signal-words", "advanced"],
+      ],
+    },
+    {
+      id: "futur",
+      checks: [
+        ["r0", "futur-regular", "core"],
+        ["r1", "irreg-stems-core", "core"],
+        ["t0", "quand-futur", "advanced"],
+        ["t1", "futur-vs-cond", "advanced"],
+        ["t2", "si-no-futur", "core"],
+        ["t3", "futur-vs-proche", "core"],
+      ],
+    },
+    {
+      id: "imperatif",
+      checks: [
+        ["r0", "imp-basic", "core"],
+        ["r1", "imp-irreg", "core"],
+        ["r2", "aff-pronoun", "core"],
+        ["r3", "neg-pronoun", "advanced"],
+        ["t0", "tu-drop-s", "core"],
+        ["t1", "tu-keep-s-y-en", "advanced"],
+        ["t2", "aff-double-pronouns", "advanced"],
+        ["t3", "reflexive-imp", "advanced"],
+      ],
+    },
+  ];
+  for (const { id, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    for (const [oldTag, targetId, expectedTier] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), targetId, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+    }
+    // legacy « traps » anchor still resolves to a valid rule of the point
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+});
+
+test("passe-compose: 课堂补充 old tag mapping, 20-answer fade window, and 细节 drills excluded by default", () => {
+  const pc = grammar.points.find((p) => p.id === "passe-compose")!;
+  const detailCount = pc.drills.filter((d) => drillTier(pc, d) === "detail").length;
+  assert.ok(detailCount > 0, "passe-compose has detail drills");
+  assert.equal(countMatchingDrills(pc, {}, []), pc.drills.length - detailCount);
+  assert.equal(countMatchingDrills(pc, {}, [], { includeDetail: true }), pc.drills.length);
+  assert.equal(practicableCount(pc, {}, []), pc.drills.length - detailCount);
+  assert.equal(practicableCount(pc, {}, [], { includeDetail: true }), pc.drills.length);
+  for (let seed = 1; seed <= 40; seed++) {
+    for (const d of pickDrills(pc, { cards: {} }, 15, seed)) {
+      assert.notEqual(drillTier(pc, d), "detail", `detail drill drawn by default: ${d.s}`);
+    }
+  }
+
+  // 课堂补充 with old tags r0 / r1 / t0 maps cleanly via tagAliases
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "passe-compose": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-pc111111", drill: mk("J'ai fini.", [0, 9], "J'ai fini", "r0"), created: T0, updatedAt: T0 },
+          { id: "od-pc222222", drill: mk("Elle est partie.", [5, 15], "est partie", "r1"), created: T0, updatedAt: T0 },
+          { id: "od-pc333333", drill: mk("J'ai sorti le chien.", [0, 10], "J'ai sorti", "t0"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const mapped = withUserGrammar(grammar, overlayProg).points.find((p) => p.id === "passe-compose")!;
+  assert.deepEqual(mapped.drills.slice(-3).map((d) => d.g), ["avoir-basic", "etre-verbs", "trans-avoir"]);
+
+  // Legacy r1 stat fades into etre-verbs over a 20-answer window without mutating old key
+  const legacy = { [tagKey("passe-compose", "r1")]: { n: 20, w: 20 } };
+  assert.deepEqual(effectiveTagStat(pc, legacy, "etre-verbs"), { n: 20, w: 20 });
+  assert.deepEqual(effectiveTagStat(pc, legacy, "r1"), { n: 20, w: 20 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "etre-verbs", ok: true }));
+  prog = applyPointRound(prog, "passe-compose", ok(10), "focused", T0);
+  const mid = effectiveTagStat(pc, prog.gramTags, "etre-verbs")!;
+  assert.equal(mid.n, 20);
+  assert.equal(mid.w, 10);
+  assert.deepEqual(prog.gramTags![tagKey("passe-compose", "r1")], { n: 20, w: 20 });
+  prog = applyPointRound(prog, "passe-compose", ok(10), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(pc, prog.gramTags, "etre-verbs"), prog.gramTags![tagKey("passe-compose", "etre-verbs")]);
+});
