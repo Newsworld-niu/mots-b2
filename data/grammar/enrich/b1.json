@@ -1166,140 +1166,436 @@
       ]
     },
     "pc-imparfait": {
+      "format": "tiered",
       "category": "tense",
-      "rulesPatch": [
+      "intro": "讲过去的事几乎总要在复合过去时（passé composé）和未完成过去时（imparfait）之间二选一：前者讲推动情节的完整事件，后者铺设当时的背景、状态与习惯。先掌握核心层：两者的基本分工、背景被打断的常见结构，以及有明确时长单次经历的判断；进阶层展开两动作先后与并行、提示词的边界、状态动词换时态换意思，以及影响现在的结果、si + 复合过去时和 Et si 提建议；细节层补充「差一点就……」、礼貌缓冲、过去体貌与新闻文学中的叙事未完成过去时。",
+      "motto": "未完成铺背景、状态与习惯；复合过去推事件、限时与突发；状态动词用复合表变化",
+      "decide": [
+        "先看是不是拓展或特殊句型：Et si + 未完成过去时（提建议）或「差一点就……」→ 未完成过去时；动作已结束但结果延续到现在，或 si + 已完成条件 → 复合过去时",
+        "这个动作在故事里是往前推的一步，或是有明确次数、明确时长（pendant / durant）的完整单次经历吗？ → 复合过去时（若明确时长反复发生，仍是过去习惯，用未完成过去时）",
+        "是在描写背景、天气、环境、外貌、心情、过去反复的习惯，还是当时正在进行的动作吗？ → 未完成过去时",
+        "看两个过去动作的关系：背景被打断 → 未完成过去时 + quand + 复合过去时；先后发生 → 双复合过去时；同时持续 → 双未完成过去时",
+        "最后核对状态动词（avoir peur、savoir、connaître、vouloir、pouvoir、être）：当时持续的状态用未完成过去时，那一刻的变化或结果用复合过去时"
+      ],
+      "walk": {
+        "s": "Il faisait très froid et j'attendais le bus depuis vingt minutes quand, tout à coup, une amie s'est arrêtée devant moi : j'ai eu une belle surprise et je suis monté dans sa voiture.",
+        "z": "当时天气很冷，我已经等了二十分钟公交车，突然一位朋友在我面前停下车：我惊喜了一下，便上了她的车。",
+        "steps": [
+          [
+            "天气 il faisait très froid 为什么用未完成过去时？",
+            "描写当时的天气与环境背景，不推动剧情 → 未完成过去时 faisait"
+          ],
+          [
+            "j'attendais le bus depuis vingt minutes 为什么也用未完成过去时？",
+            "「等车」在朋友到来之前一直正在进行，是即将被打断的背景动作 → 未完成过去时 attendais（若改为总结单次明确时长 pendant vingt minutes，才用复合过去时）"
+          ],
+          [
+            "tout à coup 后面的 s'est arrêtée 为什么换成复合过去时？",
+            "tout à coup 提示突发事件，打断了前面的等待并推动故事前进 → 复合过去时 s'est arrêtée"
+          ],
+          [
+            "avoir 是状态动词，这里为什么写 j'ai eu une belle surprise？",
+            "表示那一刻突然产生的情绪变化（「惊喜了一下」），而不是一直持续的状态 → 复合过去时 ai eu"
+          ],
+          [
+            "最后的 je suis monté 为什么也用复合过去时？",
+            "紧接在停下车、感到惊喜之后发生的下一个动作，事件先后推进 → 复合过去时 suis monté"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "复合过去时讲「发生了什么」：一次完成的动作、接连发生推动情节的一系列动作、有明确次数（trois fois）或明确时长（pendant deux heures、de 8 h à 10 h）的动作。不管动作本身持续多久，只要说话人把它看成一个有起点和终点的完整事件，就用复合过去时。",
+          "id": "pc-events",
+          "tier": "core",
+          "group": "核心分工",
+          "h": "复合过去时：完整事件与情节推进",
+          "text": "复合过去时讲过去「发生了什么」：一次性完成的事件、接连发生推动情节的一系列动作，以及有明确次数（une fois、trois fois）的经历。只要说话人把动作当作故事里往前推的一步，就用复合过去时。",
           "formula": [
-            "一次性完成 / 接连发生 / 有明确次数或时长 → 复合过去时"
+            "一次性完成 / 接连推进情节 / 有明确次数 → 复合过去时"
           ],
           "ex": [
             [
               "Hier, j'{v:ai rencontré} Léa au marché.",
               "昨天我在市场上碰到了莱娅。",
-              "一次完成的事件"
+              "过去一次性完成的事件"
             ],
             [
-              "Elle {v:a ouvert} la porte et elle {v:est entrée}.",
-              "她打开门，走了进去。",
-              "接连发生的动作"
+              "Elle {v:a ouvert} la porte et elle {v:est entrée} sans un mot.",
+              "她打开门，一言不发地走了进去。",
+              "接连推进情节的两个动作"
             ],
             [
-              "Il {v:a vécu} dix ans à Lyon.",
-              "他在里昂住了十年。",
-              "有明确时长 → 复合过去时"
+              "L'an dernier, nous {v:avons vu} cette pièce trois fois.",
+              "去年我们看了三次这部话剧。",
+              "有明确次数 → 复合过去时"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "未完成过去时讲「当时是什么样」：描写环境、天气、时间、心情、外貌、年龄；过去反复、习惯性的动作（d'habitude、tous les jours、souvent）；以及在某个时刻正在进行、没说结束的动作。它不关心开始和结束，就像故事的布景。",
+          "id": "imp-background",
+          "tier": "core",
+          "group": "核心分工",
+          "h": "未完成过去时：背景、状态与习惯",
+          "text": "未完成过去时讲「当时是什么样」：描写环境、天气、时间、外貌、年龄与心情，讲过去反复发生的习惯（d'habitude、tous les jours、souvent），以及在某个时刻正在进行、未说结束的动作。它像故事的布景，不推动情节往前走。",
           "formula": [
-            "环境 / 天气 / 心情 / 外貌 / 习惯 / 进行中 → 未完成过去时"
+            "环境 / 天气 / 心情 / 外貌 / 年龄 / 过去习惯 / 进行中 → 未完成过去时"
           ],
           "ex": [
             [
-              "Il {v:faisait} nuit et les rues {v:étaient} vides.",
-              "天黑了，街上空无一人。",
-              "描写环境"
+              "Il {v:faisait} nuit et les rues {v:étaient} complètement vides.",
+              "当时天已经黑了，街上空无一人。",
+              "描写当时的环境与天色"
             ],
             [
               "Quand j'étais petit, j'{v:allais} chez mes grands-parents chaque été.",
-              "我小时候每年夏天都去祖父母家。",
-              "过去的习惯"
+              "我小时候每年夏天常去祖父母家。",
+              "过去反复发生的习惯"
             ],
             [
               "À cette époque, nous {v:habitions} à Marseille.",
               "那时候我们住在马赛。",
-              "à cette époque → 过去的状态 → 未完成过去时"
+              "描写过去某段时期的持续状态"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "两个时态最典型的组合是「背景被事件打断」：正在进行的动作用未完成过去时，突然发生的事用复合过去时，中间常用 quand、lorsque、au moment où 连接。反过来写成 pendant que + 未完成过去时，主句也可以是复合过去时。",
+          "id": "bg-interrupted",
+          "tier": "core",
+          "group": "核心分工",
+          "h": "常见打断结构：背景遇突发事件",
+          "text": "两个时态最常见的搭配是「背景被事件打断」：正在进行的背景用未完成过去时，突然发生的打断事件用复合过去时，中间常用 {k:quand}、{k:lorsque} 或 {k:au moment où} 连接；也可以由 {k:pendant que} 引出未完成过去时的背景，主句用复合过去时讲其间发生的事。这只是最常见的一种关系，两动作先后或并行见进阶层。",
           "formula": [
-            "进行中的动作（未完成过去时）+ {k:quand} + 打断它的事件（复合过去时）"
+            "正在进行（未完成过去时）+ {k:quand} / {k:lorsque} + 突发事件（复合过去时）",
+            "{k:Pendant que} + 背景（未完成过去时），主句事件（复合过去时）"
           ],
           "ex": [
             [
               "Je {v:dormais} {k:quand} le téléphone {v:a sonné}.",
-              "电话响的时候我正在睡觉。",
-              "背景 + 打断的事件"
+              "电话响的时候，我当时正在睡觉。",
+              "进行中的背景（dormais）被突发事件（a sonné）打断"
             ],
             [
               "{k:Pendant que} je {v:faisais} les courses, on m'{v:a volé} mon sac.",
-              "我买东西的时候，包被偷了。",
-              "pendant que + 未完成过去时"
+              "我当时正在买东西，包突然被偷了。",
+              "pendant que 引出背景，主句用复合过去时表事件"
             ],
             [
-              "Il {v:pleuvait} {k:lorsque} nous {v:sommes sortis}.",
-              "我们出门的时候正下着雨。",
-              "背景（天气）+ lorsque + 事件"
+              "Il {v:pleuvait} {k:lorsque} nous {v:sommes sortis} du cinéma.",
+              "我们走出电影院时，外面正下着雨。",
+              "天气背景（pleuvait）+ lorsque + 事件（sommes sortis）"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "提示词能帮你快速判断：soudain、tout à coup、un jour、ce jour-là、à ce moment-là、trois fois 多带复合过去时；d'habitude、tous les jours、souvent、autrefois、à cette époque、chaque été 多带未完成过去时。但提示词只是倾向，最终还是看说话人把动作当「事件」还是「背景」：Il m'a souvent aidé 用复合过去时也对，表示把多次帮助当作一段已经结束的经历来总结。",
+          "id": "bounded-duration",
+          "tier": "core",
+          "group": "核心分工",
+          "h": "有明确时长或起止的单次经历",
+          "text": "将一段有明确时长（pendant deux heures、durant cinq ans）或明确起止（de 8 h à 10 h）的经历当作完整事件叙述时，无论持续多久，都用复合过去时。注意区分：如果说的是过去反复发生的习惯（例如 Tous les soirs, je lisais pendant une heure），整件事仍是习惯背景，依然用未完成过去时。",
           "formula": [
-            "{k:soudain} / {k:tout à coup} / un jour / ce jour-là → 复合过去时（{v:a pris}）",
-            "{k:d'habitude} / tous les jours / autrefois / à cette époque → 未完成过去时（{v:prenait}）"
+            "完整单次经历 + pendant / durant + 时长（或 de… à…）→ 复合过去时",
+            "过去反复习惯 + pendant + 时长 → 仍用未完成过去时"
+          ],
+          "ex": [
+            [
+              "Il {v:a vécu} dix ans à Lyon avant de partir au Canada.",
+              "他去加拿大之前在里昂住了十年。",
+              "整段十年当作有边界的完整经历 → 复合过去时"
+            ],
+            [
+              "Samedi matin, ils {v:ont joué} au tennis pendant deux heures.",
+              "上周六上午，他们打了两小时网球。",
+              "单次有界时长（pendant deux heures）→ 复合过去时"
+            ],
+            [
+              "Tous les soirs, je {v:lisais} pendant une heure avant de dormir.",
+              "那时每天晚上，我睡前都会看一小时书。",
+              "反复发生的习惯 → 仍用未完成过去时"
+            ]
+          ]
+        },
+        {
+          "id": "sequence-vs-parallel",
+          "tier": "advanced",
+          "group": "多动作关系与提示词",
+          "h": "两动作先后（双 PC）与并行（双 IMP）",
+          "text": "两个过去动作的关系和说话人的叙述视角决定时态搭配：动作一个接一个先后发生、推动情节时，两边都用复合过去时（常配 puis、ensuite）；描绘两个画面同时持续进行、互不打断的过程时，两边常用未完成过去时（常配 pendant que、tandis que）。注意不能单凭 pendant que 一刀切：它既可引出未完成过去时背景配主句复合过去时表打断，也可两边都用复合过去时，把同一时段内各自完成的两件有界事件作整体叙述。",
+          "formula": [
+            "先后发生：复合过去时 + puis + 复合过去时",
+            "同时持续（过程画面）：未完成过去时 + {k:pendant que} / {k:tandis que} + 未完成过去时（若作有界整体叙述，也可用双复合过去时）"
+          ],
+          "ex": [
+            [
+              "Il {v:a lu} la lettre, puis il {v:a répondu} aussitôt.",
+              "他读了信，随后立刻回了信。",
+              "先后发生的两个完成动作 → 双复合过去时"
+            ],
+            [
+              "{k:Pendant que} je {v:préparais} le dîner, Paul {v:mettait} la table.",
+              "我当时正在做晚饭，保罗同时在摆餐具。",
+              "两个动作同时持续进行 → 双未完成过去时"
+            ]
+          ]
+        },
+        {
+          "id": "signal-words",
+          "tier": "advanced",
+          "group": "多动作关系与提示词",
+          "h": "提示词只是倾向，并非铁律",
+          "text": "提示词能帮你快速判断：soudain、tout à coup、un jour、ce jour-là 倾向配复合过去时；d'habitude、autrefois、à cette époque、tous les jours、pendant que 倾向配未完成过去时。但提示词只是倾向，最终仍看说话人把动作当作「完整事件」还是「背景习惯」：把过去多次帮助当作一段已结束的经历来总结时，说 Il m'a souvent aidé 也完全正确。",
+          "formula": [
+            "{k:soudain} / {k:tout à coup} / un jour / ce jour-là → 倾向复合过去时",
+            "{k:d'habitude} / autrefois / à cette époque / {k:pendant que} → 倾向未完成过去时"
           ],
           "ex": [
             [
               "{k:D'habitude}, il {v:prenait} le métro, mais ce jour-là, il {v:a pris} un taxi.",
-              "他平时坐地铁，但那天他打了车。",
-              "d'habitude → 习惯（未完成过去时）；ce jour-là → 一次事件（复合过去时）"
+              "他以前平时常坐地铁，但那天他打了车。",
+              "d'habitude → 习惯（未完成）；ce jour-là → 单次事件（复合）"
             ],
             [
-              "{k:Tout à coup}, la lumière {v:s'est éteinte}.",
-              "突然，灯灭了。",
-              "tout à coup → 突发事件 → 复合过去时"
+              "{k:Tout à coup}, la lumière {v:s'est éteinte} dans tout l'immeuble.",
+              "突然，整栋楼的灯都灭了。",
+              "tout à coup 引出突发事件 → 复合过去时"
             ],
             [
-              "Autrefois, on {v:écrivait} les lettres à la main.",
-              "从前人们都手写信件。",
-              "autrefois → 过去的习惯 → 未完成过去时"
+              "Quand j'avais des soucis, il m'{v:a} souvent {v:aidé}.",
+              "我以前遇到烦心事时，他帮过我很多次。",
+              "souvent 也可配复合过去时，把多次帮助作整体总结"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。",
+          "id": "state-verb-shift",
+          "tier": "advanced",
+          "group": "多动作关系与提示词",
+          "h": "状态动词换时态换意思",
+          "text": "avoir peur、savoir、connaître、vouloir、pouvoir、être 这类状态动词用未完成过去时表示当时持续的状态，换成复合过去时则表示那一刻发生的变化或事件结果（见下表，与「过去时态三剑客」总表一致）。",
           "formula": [
-            "建议：Et {k:si} + 未完成过去时 … ?",
-            "{k:si} + 复合过去时（已完成的条件）→ 现在时 / 将来时 / 命令式"
+            "未完成过去时 = 持续状态（j'{v:avais} peur 一直怕 / je {v:savais} 早就知道）",
+            "复合过去时 = 那一刻的变化或结果（j'{v:ai eu} peur 吓了一跳 / j'{v:ai su} 得知了）"
           ],
           "ex": [
             [
-              "Et {k:si} on {v:allait} au cinéma ?",
-              "我们去看电影怎么样？",
-              "si + 未完成过去时 = 建议"
+              "Je {v:savais} déjà son nom, mais hier j'{v:ai su} son âge.",
+              "我早就知道他的名字，但昨天才得知他的年龄。",
+              "savais = 持续知道；ai su = 得知了"
             ],
             [
-              "Une minute de plus et je {v:ratais} le train.",
-              "再晚一分钟我就误了火车。",
-              "未完成过去时 = 差一点就"
+              "Il {v:voulait} partir tôt, mais finalement il {v:a pu} rester jusqu'à la fin.",
+              "他当时原本想早走，但最终成功留到了最后。",
+              "voulait = 当时的意愿状态；a pu = 成功做到"
+            ]
+          ]
+        },
+        {
+          "id": "pc-present-result",
+          "tier": "advanced",
+          "group": "拓展句型",
+          "h": "复合过去时：已结束但结果影响现在",
+          "text": "动作虽然已经结束，但结果直接持续到现在、解释眼前现状时，用复合过去时。例如刚吃撑所以现在肚子疼，或者丢了钥匙所以此刻打不开门。",
+          "formula": [
+            "过去已完成 + 结果持续影响现在 → 复合过去时"
+          ],
+          "ex": [
+            [
+              "J'{v:ai} trop {v:mangé}, maintenant j'ai mal au ventre.",
+              "我吃太多了，现在肚子疼。",
+              "过去的动作直接造成现在的后果"
             ],
             [
-              "J'{v:ai} trop {v:mangé}, j'ai mal au ventre.",
-              "我吃多了，肚子疼。",
-              "复合过去时：结果影响现在"
+              "Je ne peux pas ouvrir : j'{v:ai perdu} les clés du bureau.",
+              "我开不了门：我把办公室钥匙弄丢了。",
+              "弄丢的后果持续到现在"
+            ]
+          ]
+        },
+        {
+          "id": "si-pc-condition",
+          "tier": "advanced",
+          "group": "拓展句型",
+          "h": "si + 复合过去时：已完成的条件",
+          "text": "{k:si} 后面接复合过去时，表示一个已经完成的条件（「如果你已经做完 / 已经发生」），主句按语境用现在时、简单将来时或命令式（与「条件与假设全体系」总表一致）。",
+          "formula": [
+            "{k:Si} + 复合过去时（已完成的条件）→ 主句现在时 / 将来时 / 命令式"
+          ],
+          "ex": [
+            [
+              "{k:Si} tu {v:as fini} tes devoirs, tu peux sortir jouer.",
+              "如果你已经做完作业了，可以出去玩。",
+              "si + 复合过去时 → 主句现在时"
             ],
             [
-              "{k:Si} tu {v:as fini}, tu peux sortir.",
-              "你要是做完了，可以出去。",
-              "si + 复合过去时 = 已完成的条件"
+              "{k:Si} vous {v:avez aimé} ce livre, vous aimerez aussi le suivant.",
+              "如果您喜欢了这本书，也会喜欢下一本的。",
+              "si + 复合过去时 → 主句简单将来时"
+            ]
+          ]
+        },
+        {
+          "id": "et-si-suggest",
+          "tier": "advanced",
+          "group": "拓展句型",
+          "h": "Et si + 未完成过去时：提建议",
+          "text": "问句 Et {k:si} + 主语 + 未完成过去时 … ? 用来委婉提建议（「要不我们……怎么样？」），口径与「未完成过去时」一致。注意这里绝不用条件式（不说 *Et si tu prendrais）。",
+          "formula": [
+            "Et {k:si} + 主语 + 未完成过去时 … ?（提建议，不用条件式）"
+          ],
+          "ex": [
+            [
+              "Et {k:si} on {v:partait} en train ce week-end ?",
+              "要不我们这周末坐火车去怎么样？",
+              "Et si on + 未完成过去时 = 提建议"
+            ],
+            [
+              "Et {k:si} tu {v:invitais} Camille à dîner vendredi ?",
+              "要不你周五请卡米耶来吃晚饭？",
+              "用 invitais，不用条件式 inviterais"
+            ]
+          ]
+        },
+        {
+          "id": "imp-almost",
+          "tier": "detail",
+          "group": "特殊与书面用法",
+          "h": "未完成过去时表「差一点就……」",
+          "text": "在「一点点差池 + et + 主语 + 未完成过去时」的句型里，未完成过去时表示差点发生、实际并未发生的事。这种意思也可以用条件式过去时（j'aurais raté），未完成过去时语气更紧凑；不能用复合过去时，否则变成真的发生了。",
+          "formula": [
+            "一点点差池 + et + 未完成过去时 = 差一点就……（也可用条件式过去时）"
+          ],
+          "ex": [
+            [
+              "Une minute de plus et je {v:ratais} le train !",
+              "再晚一分钟，我就差点误火车了！",
+              "未完成过去时表险些发生（也可用 j'aurais raté）"
+            ],
+            [
+              "Un pas de plus et il {v:tombait} dans le fossé.",
+              "再多迈一步，他差点就掉进沟里了。",
+              "实际并未掉下去；若用 est tombé 就成了真的掉了"
+            ]
+          ]
+        },
+        {
+          "id": "imp-polite",
+          "tier": "detail",
+          "group": "特殊与书面用法",
+          "h": "未完成过去时的礼貌缓冲",
+          "text": "与「未完成过去时」的礼貌用法一致，在当下的请求或开场白里用 vouloir、venir 等动词的未完成过去时，把语气放轻，并不表示过去。",
+          "formula": [
+            "Je {v:voulais} / Je {v:venais} + 不定式（当前委婉请求）"
+          ],
+          "ex": [
+            [
+              "Excusez-moi, je {v:venais} vérifier l'horaire du prochain train.",
+              "打扰一下，我是来确认下一班火车时刻的。",
+              "venais 缓和语气，不表过去"
+            ],
+            [
+              "Je {v:voulais} simplement vous remercier pour votre aide.",
+              "我只是想感谢您的帮助。",
+              "比 je veux 更客气"
+            ]
+          ]
+        },
+        {
+          "id": "imp-periphrases",
+          "tier": "detail",
+          "group": "特殊与书面用法",
+          "h": "过去体貌：刚刚 / 将要 / 正在",
+          "text": "在过去叙事里表达「当时刚刚……」「当时正要……」「当时正在……」，三个半助动词短语统一用未完成过去时，口径与「未完成过去时」一致。",
+          "formula": [
+            "{v:venait} de / {v:allait} / {v:était} en train de + 不定式"
+          ],
+          "ex": [
+            [
+              "Nous {v:venions} d'arriver quand l'orage a éclaté.",
+              "雷雨突然袭来时，我们刚到不久。",
+              "venions de = 当时刚刚"
+            ],
+            [
+              "Elle {v:allait} fermer la porte, tandis qu'il {v:était} encore en train de chercher ses lunettes.",
+              "她当时正要关门，而他还在找眼镜。",
+              "allait = 当时正要；était en train de = 当时正在"
+            ]
+          ]
+        },
+        {
+          "id": "imp-narratif",
+          "tier": "detail",
+          "group": "特殊与书面用法",
+          "h": "新闻与文学中的「叙事未完成过去时」",
+          "text": "在新闻报道、传记和文学作品里，有时会见到带有明确日期或时间点的未完成过去时，用来拉近镜头、渲染某个历史或关键时刻（称为「叙事未完成过去时」）。日常写作和考试仍按常规用复合过去时，此处主要用于阅读识别。",
+          "formula": [
+            "明确日期 / 时刻 + 未完成过去时（新闻、文学阅读识别用）"
+          ],
+          "ex": [
+            [
+              "Le 14 juillet 1789, le peuple parisien {v:prenait} la Bastille.",
+              "1789 年 7 月 14 日，巴黎民众攻占了巴士底狱。",
+              "历史与文学叙述里用未完成过去时渲染定格画面"
+            ],
+            [
+              "Trois jours plus tard, l'équipe {v:remportait} la finale à la dernière minute.",
+              "三天后，这支球队在最后一分钟赢得了决赛。",
+              "新闻报道常用的叙事未完成过去时"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "pc-events",
+        "r1": "imp-background",
+        "r2": "bg-interrupted",
+        "r3": "signal-words",
+        "r4": "et-si-suggest",
+        "t0": "bounded-duration",
+        "t1": "sequence-vs-parallel",
+        "t2": "state-verb-shift",
+        "t3": "signal-words"
+      },
       "tables": [
         {
+          "title": "复合过去时 vs 未完成过去时速查表",
+          "caption": "这个点最该记住的五行",
+          "role": "quickref",
+          "headers": [
+            "场景",
+            "怎么选",
+            "例"
+          ],
+          "rows": [
+            [
+              "完整事件推进",
+              "一次完成、接连推进情节、明确次数 → 复合过去时",
+              "Elle {v:a ouvert} la porte et {v:est entrée}."
+            ],
+            [
+              "背景状态与习惯",
+              "天气、外貌、心情、环境、过去习惯与进行中 → 未完成过去时",
+              "Il {v:faisait} nuit ; j'{v:allais} au parc chaque soir."
+            ],
+            [
+              "打断与并行",
+              "打断：IMP + quand + PC；并行持续：双 IMP；先后 / 有界整体：双 PC",
+              "Je {v:dormais} {k:quand} le téléphone {v:a sonné}."
+            ],
+            [
+              "明确时长",
+              "完整单次经历用 PC；过去反复习惯仍可用 IMP",
+              "J'{v:ai vécu} cinq ans à Lyon / Je {v:lisais} chaque soir."
+            ],
+            [
+              "状态动词换义",
+              "持续状态用 IMP；那一刻的变化或结果用 PC",
+              "Je {v:savais}（早就知道）↔ J'{v:ai su}（得知了）"
+            ]
+          ]
+        },
+        {
           "title": "时态的提示词",
-          "tag": "r3",
+          "tag": "signal-words",
           "headers": [
             "倾向复合过去时",
             "倾向未完成过去时"
@@ -1322,43 +1618,189 @@
               "pendant que、quand j'étais petit"
             ],
             [
-              "pendant deux heures、de 8 h à 10 h",
+              "pendant deux heures、de 8 h à 10 h（单次经历）",
               "quand j'avais dix ans、à l'époque"
             ]
           ],
-          "note": "提示词只是倾向，最终看说话人把动作当作事件还是背景。"
+          "note": "提示词只是倾向，最终看说话人把动作当作完整事件还是背景习惯。"
+        },
+        {
+          "title": "同一个动词，换时态换意思",
+          "tag": "state-verb-shift",
+          "headers": [
+            "动词",
+            "未完成过去时（状态）",
+            "复合过去时（变化 / 事件）"
+          ],
+          "rows": [
+            [
+              "avoir peur",
+              "J'{v:avais} peur du noir.（一直怕）",
+              "J'{v:ai eu} peur.（吓了一跳）"
+            ],
+            [
+              "savoir",
+              "Je {v:savais} la vérité.（早就知道）",
+              "J'{v:ai su} la vérité.（得知了）"
+            ],
+            [
+              "connaître",
+              "Je {v:connaissais} Paul.（早就认识）",
+              "J'{v:ai connu} Paul à Lyon.（结识了）"
+            ],
+            [
+              "vouloir",
+              "Il {v:voulait} partir.（当时想走）",
+              "Il {v:a voulu} partir.（试图走、决定走）"
+            ],
+            [
+              "pouvoir",
+              "Je {v:pouvais} venir.（有可能来，结果未说）",
+              "J'{v:ai pu} venir.（成功来了）"
+            ],
+            [
+              "être",
+              "La salle {v:était} calme.（当时一直安静）",
+              "Marc {v:a été} très surpris.（那一刻大吃一惊）"
+            ]
+          ]
         }
       ],
       "pitfalls": [
         {
-          "wrong": "Hier, j'attendais le bus pendant une heure.",
-          "right": "Hier, j'{v:ai attendu} le bus pendant une heure.",
-          "why": "觉得「等了一个小时」时间长，就用了表示持续的未完成过去时。有明确时长的动作是一个完整事件，用复合过去时。",
-          "tag": "t0"
+          "wrong": "Hier, j'attendais le bus pendant une heure avant de rentrer.",
+          "right": "Hier, j'{v:ai attendu} le bus pendant une heure avant de rentrer.",
+          "why": "觉得「等了一个小时」时间长，就用了未完成过去时。这里说的是昨天一次已经结束的完整事件，给出明确时长 pendant une heure → 用复合过去时。",
+          "tag": "bounded-duration"
         },
         {
-          "wrong": "Pendant qu'il a lu, j'ai préparé le dîner.",
-          "right": "Pendant qu'il {v:lisait}, je {v:préparais} le dîner.",
-          "why": "两个同时进行的背景动作都要用未完成过去时；两个复合过去时表示一前一后发生。",
-          "tag": "t1"
+          "wrong": "Nous marchions tranquillement quand, soudain, il pleuvait très fort.",
+          "right": "Nous marchions tranquillement quand, soudain, il {v:a commencé} à pleuvoir très fort.",
+          "why": "soudain 引出打断散步的突发事件，需要用复合过去时表示「突然下起了大雨」；单独用未完成过去时 pleuvait 不能表达「突然开始」。",
+          "tag": "signal-words"
         },
         {
           "wrong": "Quand il a vu le serpent, il avait peur et il s'est enfui.",
           "right": "Quand il a vu le serpent, il {v:a eu} peur et il s'est enfui.",
-          "why": "avoir peur 一般用未完成过去时表示状态；但看见蛇那一刻「吓了一跳」是状态的变化，是事件，用复合过去时。",
-          "tag": "t2"
+          "why": "avoir peur 用未完成过去时表示一直害怕的状态；这里看见蛇那一刻「吓了一跳」是情绪突变，属于事件，要用复合过去时。",
+          "tag": "state-verb-shift"
         },
         {
-          "wrong": "Soudain, il pleuvait très fort.",
-          "right": "Soudain, il {v:a commencé} à pleuvoir très fort.",
-          "why": "soudain 引出一个突然发生的事件，用复合过去时；未完成过去时不能表示「突然开始」。",
-          "tag": "t3"
+          "wrong": "Et si tu prendrais un café avec moi ?",
+          "right": "Et {k:si} tu {v:prenais} un café avec moi ?",
+          "why": "觉得提建议很委婉就套了条件式。Et si + 提建议的问句固定用未完成过去时，不能用条件式。",
+          "tag": "et-si-suggest"
         }
       ],
-      "exceptions": [
-        "未完成过去时可以表示「差一点就」：Un pas de plus et il tombait。",
-        "新闻和文学里有「叙事未完成过去时」，用来渲染某个事件：Le 14 juillet 1789, le peuple prenait la Bastille。",
-        "venir de、aller、être en train de 讲过去时一律用未完成过去时：Il venait de partir；J'allais partir。"
+      "pairs": [
+        {
+          "a": "Le dimanche, elle allait au marché.",
+          "b": "Dimanche dernier, elle est allée au marché.",
+          "d": "le dimanche 表示过去每周日的习惯 → 未完成过去时 allait；dimanche dernier 指某一次完成的事件 → 复合过去时 est allée",
+          "tag": "imp-background"
+        },
+        {
+          "a": "Il habitait à Marseille quand il était étudiant.",
+          "b": "Il a habité à Marseille pendant cinq ans.",
+          "d": "描写过去某段时期的背景状态用未完成过去时；一旦作为完整单次经历给出明确时长 pendant cinq ans，持续再久也用复合过去时",
+          "tag": "bounded-duration"
+        },
+        {
+          "a": "Quand il m'a vu, il a traversé la rue.",
+          "b": "Quand il m'a vu, il traversait la rue.",
+          "d": "两个复合过去时表示先后发生（他看见我后过了马路）；复合过去时配未完成过去时表示当时正在进行（他看见我时，他正在过马路）",
+          "tag": "bg-interrupted"
+        },
+        {
+          "a": "Hier soir, pendant qu'il lisait le journal, je préparais le dîner.",
+          "b": "Hier soir, pendant qu'il a lu le journal, j'ai préparé le dîner.",
+          "d": "两种说法都合法，差别在叙述视角：双未完成过去时描绘两个动作同时持续进行的过程画面；双复合过去时把同一时段内各自完成的两件有界事件作整体叙述",
+          "tag": "sequence-vs-parallel"
+        },
+        {
+          "a": "Je savais la vérité.",
+          "b": "J'ai su la vérité.",
+          "d": "状态动词 savoir 用未完成过去时表示「当时就知道」的状态；用复合过去时表示「得知了」的变化",
+          "tag": "state-verb-shift"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Ce matin, il a bu trois cafés.", "g": "pc-events" },
+        { "match": "Elle a ouvert la porte et elle est entrée sans rien dire.", "g": "pc-events" },
+        { "match": "La semaine dernière, j'ai visité le musée d'Orsay deux fois.", "g": "pc-events" },
+        { "match": "Hier soir, le journaliste a posé une question difficile et le ministre a répondu calmement.", "g": "pc-events" },
+        { "match": "Mardi dernier, nous avons signé le bail de notre nouvel appartement.", "g": "pc-events" },
+        { "match": "L'an dernier, mes parents voyaient ce spectacle trois fois à Lyon.", "g": "pc-events" },
+        { "match": "Hier après-midi, Camille a fermé son ordinateur, a pris son manteau et est sortie du bureau.", "g": "pc-events" },
+        { "match": "Quand elle était enfant, elle partait en Bretagne chaque été.", "g": "imp-background" },
+        { "match": "Il faisait nuit et les rues étaient vides.", "g": "imp-background" },
+        { "match": "Elle portait une robe rouge et elle avait les cheveux courts.", "g": "imp-background" },
+        { "match": "Quand nous vivions à Lille, nous allions au marché chaque dimanche matin.", "g": "imp-background" },
+        { "match": "Lorsque nous avons ouvert les volets, un brouillard épais couvrait la vallée et on ne voyait presque rien.", "g": "imp-background" },
+        { "match": "Quand j'étais lycéen, je me suis levé tous les matins à six heures pour prendre le car.", "g": "imp-background" },
+        { "match": "Sur la photo de mariage, mon grand-père souriait largement et tenait un bouquet à la main.", "g": "imp-background" },
+        { "match": "Avant, nous déjeunions souvent dans ce petit bistrot.", "g": "imp-background" },
+        { "match": "Quand je suis sorti, il pleuvait.", "g": "bg-interrupted" },
+        { "match": "Je regardais un film quand tu as appelé.", "g": "bg-interrupted" },
+        { "match": "Je dormais profondément quand le réveil a sonné.", "g": "bg-interrupted" },
+        { "match": "Hier, je rentrais tranquillement chez moi à vélo quand un chat a traversé juste devant ma roue.", "g": "bg-interrupted" },
+        { "match": "Quand je suis tombé de vélo, heureusement, je ne roulais pas vite.", "g": "bg-interrupted" },
+        { "match": "Nous préparions le dîner quand les invités sont arrivés en avance.", "g": "bg-interrupted" },
+        { "match": "Élodie lisait tranquillement sur le balcon lorsque son téléphone a vibré.", "g": "bg-interrupted" },
+        { "match": "Nous avons attendu le train sur le quai quand on a annoncé sa suppression.", "g": "bg-interrupted" },
+        { "match": "Le chirurgien expliquait le protocole à la famille quand son bipeur a sonné.", "g": "bg-interrupted" },
+        { "match": "J'écoutais de la musique quand quelqu'un a frappé à la porte.", "g": "bg-interrupted" },
+        { "match": "D'habitude, il prenait le métro, mais ce jour-là, il a pris un taxi.", "g": "signal-words" },
+        { "match": "Autrefois, les gens écrivaient des lettres ; aujourd'hui, ils envoient des messages.", "g": "signal-words" },
+        { "match": "À cette époque, nous faisions de la voile tous les week-ends en famille.", "g": "signal-words" },
+        { "match": "Un jour, alors que je me promenais au parc, j'ai trouvé un portefeuille sur un banc.", "g": "signal-words" },
+        { "match": "Une main s'est levée au fond de la salle ; à ce moment-là, le conférencier a interrompu son exposé pour répondre.", "g": "signal-words" },
+        { "match": "À cette époque, Sophie a pris le bus de sept heures tous les matins pour aller à l'hôpital.", "drop": true },
+        { "match": "Tous les étés, nos voisins partaient à la montagne, mais cette année-là, ils ont préféré rester près de la mer.", "g": "signal-words" },
+        { "match": "Ce jour-là, Romain a déjeuné seul au bureau.", "g": "signal-words" },
+        { "match": "On s'ennuie… Et si on allait au cinéma ?", "g": "et-si-suggest" },
+        { "match": "Heureusement, j'ai eu le bon réflexe : une seconde de plus et le vase tombait par terre !", "g": "imp-almost" },
+        { "match": "Désolé, je ne peux pas entrer : j'ai oublié mes clés à l'intérieur.", "g": "pc-present-result" },
+        { "match": "Si vous avez reçu notre courriel de confirmation, vous n'avez plus rien à faire.", "g": "si-pc-condition" },
+        { "match": "Il fait un temps magnifique ce soir : et si nous dînions dans le jardin ?", "g": "et-si-suggest" },
+        { "match": "Nous ne pouvons pas ouvrir la fenêtre : quelqu'un a cassé la poignée.", "g": "pc-present-result" },
+        { "match": "Il reste encore du temps avant le train : et si tu prendrais un café avec moi ?", "g": "et-si-suggest" },
+        { "match": "Heureusement que j'ai freiné à temps : un mètre de plus et la voiture a heurté le poteau !", "g": "imp-almost" },
+        { "match": "Si tu as terminé ton dossier, tu peux rentrer plus tôt cet après-midi.", "g": "si-pc-condition" },
+        { "match": "Et si on allait au bord de la mer dimanche ?", "g": "et-si-suggest" },
+        { "match": "Hier, nous avons attendu le bus pendant une heure.", "g": "bounded-duration" },
+        { "match": "Mes grands-parents ont vécu pendant quarante ans dans cette ferme avant de s'installer en ville.", "g": "bounded-duration" },
+        { "match": "Mon oncle a dirigé une petite imprimerie à Toulouse durant cinq ans, puis il a pris sa retraite.", "g": "bounded-duration" },
+        { "match": "Cet hiver-là, il a neigé sans arrêt pendant trois jours.", "g": "bounded-duration" },
+        { "match": "L'été dernier, la sécheresse durait près de deux mois dans le sud du pays.", "g": "bounded-duration" },
+        { "match": "Avant de partir travailler à l'étranger, Inès a étudié le japonais pendant quatre ans.", "g": "bounded-duration" },
+        { "match": "Dimanche dernier, nous avons marché dans la forêt de neuf heures à midi.", "g": "bounded-duration" },
+        { "match": "J'ai freiné trop fort et je suis tombé.", "g": "sequence-vs-parallel" },
+        { "match": "Quand nous sommes entrés dans le parc, le soleil brillait et les enfants jouaient tranquillement sur la pelouse.", "g": "sequence-vs-parallel" },
+        { "match": "Le client a relu attentivement le contrat, puis il l'a signé sans hésiter.", "g": "sequence-vs-parallel" },
+        { "match": "Dans la cuisine, ma mère préparait la sauce tandis que mon père coupait les légumes.", "g": "sequence-vs-parallel" },
+        { "match": "Dès qu'elle a entendu le tonnerre, Nadia a fermé les volets et elle a débranché l'ordinateur.", "g": "sequence-vs-parallel" },
+        { "match": "Le violoniste jouait doucement sur la place tandis que les passants l'ont écouté en silence.", "g": "sequence-vs-parallel" },
+        { "match": "À la terrasse du café, certains clients lisaient le journal et d'autres discutaient à voix basse.", "g": "sequence-vs-parallel" },
+        { "match": "Hier, le médecin a examiné le patient, puis il a rédigé une ordonnance.", "g": "sequence-vs-parallel" },
+        { "match": "C'est seulement hier soir que nous avons su qu'il avait démissionné.", "g": "state-verb-shift" },
+        { "match": "Avant même d'ouvrir la lettre, Claire savait déjà ce qu'elle contenait.", "g": "state-verb-shift" },
+        { "match": "Quand le chien a surgi du buisson, l'enfant a eu peur et a reculé.", "g": "state-verb-shift" },
+        { "match": "En voyant l'averse, j'ai voulu ouvrir mon parapluie, mais il était cassé.", "g": "state-verb-shift" },
+        { "match": "En ouvrant le paquet, Marc a été très surpris de trouver une vieille montre.", "g": "state-verb-shift" },
+        { "match": "Dans son enfance, Lucas avait toujours peur du noir et dormait avec une petite lampe.", "g": "state-verb-shift" },
+        { "match": "Ce n'est qu'après son départ que les voisins savaient qu'il était musicien.", "g": "state-verb-shift" },
+        { "match": "À l'adolescence, comme Thomas a voulu devenir pilote, il passait tous ses week-ends à construire des maquettes d'avions.", "g": "state-verb-shift" },
+        { "match": "Ce soir-là, la salle de concert était si silencieuse qu'on entendait la pluie dehors.", "g": "state-verb-shift" },
+        { "match": "Tout à coup, la lumière s'est éteinte.", "g": "signal-words" },
+        { "match": "Soudain, un chat a traversé la rue.", "g": "signal-words" },
+        { "match": "Pendant que nous dînions sur la terrasse, un vent glacial s'est levé.", "g": "signal-words" },
+        { "match": "Pendant que le guide expliquait l'histoire du château, plusieurs touristes prenaient des notes.", "g": "signal-words" },
+        { "match": "Nous marchions tranquillement sur le sentier quand, tout à coup, un cerf a bondi devant nous.", "g": "signal-words" },
+        { "match": "Pendant qu'elle a cherché sa carte dans son sac, le bus est reparti sans l'attendre.", "g": "signal-words" },
+        { "match": "Les spectateurs attendaient le début du spectacle quand, soudain, le rideau s'ouvrait sous les applaudissements.", "g": "signal-words" },
+        { "match": "Pendant que les techniciens vérifiaient les micros, le public s'installait peu à peu dans la salle.", "g": "signal-words" },
+        { "match": "Pendant que les enfants dormaient à l'étage, les parents rangeaient le salon.", "g": "signal-words" }
       ]
     },
     "temps-expr": {

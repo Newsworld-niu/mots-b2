@@ -4644,16 +4644,53 @@
       ]
     },
     "passe-compose": {
+      "format": "tiered",
       "category": "tense",
-      "intro": "复合过去时表示过去已经完成的动作，是口语和日常书面语里最常用的过去时。它由两部分构成：助动词 {v:avoir} 或 {v:être} 的现在时 + 过去分词。关键有三步：把不规则过去分词按词尾族群记牢（pris、dit、ouvert、dû、né）；选对助动词——约 17 个位移 / 状态变化动词和所有代词式动词用 être；以及到了 B1、B2 最容易翻车的边界：sortir、monter、descendre、rentrer、retourner、passer 一旦带上直接宾语，就改用 avoir，意思也随之改变（Elle {v:est sortie} / Elle {v:a sorti} son vélo）。",
-      "rulesPatch": [
+      "intro": "复合过去时表示过去已经完成的动作，是口语和日常书面语里最常用的过去时，由助动词 {v:avoir} 或 {v:être} 的现在时加过去分词构成。先掌握核心层：多数动词的 avoir 构成、何时使用复合过去时、约 17 个用 être 的位移动词与代词式动词、être 的配合规则以及最高频的不规则分词；进阶层涵盖其余不规则分词族、六个位移动词带直宾改用 avoir、移动方式动词、avoir 前置直宾配合以及 on / 尊称 vous 的配合；细节层补充 -venir 派生词分工、dû 的长音符与同形分词 plu。",
+      "motto": "多数用 {v:avoir}；部分位移动词与代动词用 {v:être}（代动词须另判配合）；带直宾改 {v:avoir}，前置直宾才配合",
+      "decide": [
+        "先确定语境：过去一次完成的事件、推进情节的动作，或有明确次数 / 有界时长的单次经历 → 用复合过去时（背景、状态或习惯见「未完成过去时」）",
+        "是代词式动词（se lever、s'arrêter、se souvenir…）吗？ → 一律用 être 作助动词，代词放在助动词前；配合看纯代动词、se 是否为直宾，以及 se 作间宾时是否另有前置直接宾语（详见「过去分词的配合」）",
+        "在约 17 个位移 / 状态变化动词之列吗（aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer 及 devenir、revenir、rentrer 等）？ → 不在（含 marcher、courir、sauter、voyager、nager 与及物 quitter）直接用 avoir",
+        "如果是 sortir、monter、descendre、rentrer、retourner、passer，句中是否带直接宾语？ → 带直宾改用 avoir（j'ai sorti le chien）；不带直宾且表示主语自身位移时用 être 并与主语性数配合",
+        "选定了 avoir → 不与主语配合；检查直接宾语有没有放在动词前面（que、le / la / l' / les、quel(le)(s) + 名词）→ 一般前置才配合（但代词 en 作前置宾语及 fait + 不定式等例外不配合，详见「过去分词的配合」），直宾后置或前置间宾（lui / leur）不配合"
+      ],
+      "walk": {
+        "s": "Ce matin, Claire s'est levée tôt ; elle a sorti le chien, a marché jusqu'à la boulangerie, puis elle est rentrée : les brioches qu'elle a achetées sont encore chaudes !",
+        "z": "今天早上克莱尔起得很早；她遛了狗，走路去了面包店，然后回了家：她买的布里欧修面包还是热的！",
+        "steps": [
+          [
+            "se lever 用什么助动词，要不要配合？",
+            "代词式动词一律用 être；这里 se 为直接宾语，过去分词与 Claire（阴性单数）配合 → s'est levée"
+          ],
+          [
+            "sortir 平时用 être，这里为什么写 a sorti？",
+            "后面带了直接宾语 le chien（遛狗），所以改用 avoir，且不与主语配合 → a sorti"
+          ],
+          [
+            "marcher 表示移动，为什么用 avoir？",
+            "marcher 表示移动方式（走路），用 avoir，不与主语配合 → a marché"
+          ],
+          [
+            "rentrer 这里用什么助动词？",
+            "后面没有直接宾语（回家），仍用 être 并与 Claire 配合 → est rentrée"
+          ],
+          [
+            "a achetées 用的是 avoir，为什么末尾加了 -es？",
+            "关系代词 que 指代前面的阴性复数 les brioches（une brioche），是前置直接宾语 → 配合写成 achetées"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "绝大多数动词用 {v:avoir} 作助动词：主语 + avoir 的现在时（ai、as、a、avons、avez、ont）+ 过去分词。用 avoir 时过去分词一般不和主语配合。过去分词按词尾族群来记：① 规则：-er 动词 → {v:-é}（parlé），第二组 -ir 动词 → {v:-i}（fini），partir 类 → -i（dormi、servi）。② -u 族：avoir → eu、pouvoir → pu、vouloir → voulu、savoir → su、voir → vu、lire → lu、boire → bu、croire → cru、connaître → connu、recevoir → reçu、venir → venu、tenir → tenu、vivre → vécu、courir → couru、falloir → fallu、pleuvoir 和 plaire 都是 plu；devoir → dû，只有阳性单数戴长音符（due、dus、dues 不戴），以免和冠词 du 混淆。③ -is / -it 族：prendre → pris、mettre → mis、asseoir → assis；dire → dit、écrire → écrit、conduire → conduit。④ -ert / -int 族：ouvrir → ouvert、offrir → offert、couvrir → couvert、souffrir → souffert；peindre → peint、craindre → craint。⑤ 单个记：être → été（永远不配合）、faire → fait、naître → né、mourir → mort。",
+          "id": "avoir-basic",
+          "tier": "core",
+          "group": "基本构成与助动词",
+          "h": "多数动词用 avoir + 规则分词",
+          "text": "绝大多数动词用 {v:avoir} 的现在时（ai、as、a、avons、avez、ont）加过去分词构成复合过去时，过去分词不与主语配合。规则过去分词分三类：第一组 -er 动词把词尾改为 {v:-é}（parler → parlé）；第二组 -ir 动词与 partir 类把词尾改为 {v:-i}（choisir → choisi、partir → parti、dormir → dormi）；常规第三组 -re 动词把词尾改为 {v:-u}（vendre → vendu、rendre → rendu、attendre → attendu、descendre → descendu）。",
           "formula": [
-            "主语 + {v:avoir}（现在时）+ 过去分词",
-            "-er → -{v:é}；-ir（第二组）→ -{v:i}；-re / -oir → 常为 -{v:u}",
-            "-is：pris / mis；-it：dit / écrit；-ert：ouvert / offert；单个记：{v:été}、{v:fait}、{v:dû}、né、mort"
+            "主语 + {v:avoir}（现在时）+ 过去分词（不与主语配合）",
+            "-er → -{v:é}；第二组 -ir / partir 类 → -{v:i}；常规 -re → -{v:u}"
           ],
           "ex": [
             [
@@ -4662,51 +4699,217 @@
               "avoir + mangé（-er → -é）"
             ],
             [
-              "Elles {v:ont fini} leurs devoirs.",
-              "她们做完了作业。",
-              "主语阴性复数，但用 avoir → fini 不配合"
+              "Elles {v:ont choisi} ce film et {v:ont attendu} leurs amis.",
+              "她们选了这部电影，等了朋友们。",
+              "avoir 不与阴性复数主语配合；choisir → choisi，attendre → attendu"
             ],
             [
-              "Il {v:a plu} toute la journée, alors nous {v:avons lu}.",
-              "下了一整天雨，我们就看书。",
-              "pleuvoir → plu，lire → lu"
-            ],
-            [
-              "J'{v:ai dû} partir, mais j'{v:ai pris} un taxi.",
-              "我不得不走，不过我打了辆车。",
-              "devoir → dû（阳性单数带帽），prendre → pris"
-            ],
-            [
-              "Elle m'{v:a offert} un livre qu'elle {v:a écrit}.",
-              "她送了我一本她写的书。",
-              "offrir → offert，écrire → écrit"
-            ],
-            [
-              "Ils {v:ont été} malades et ils {v:ont eu} de la fièvre.",
-              "他们病了，还发了烧。",
-              "être、avoir 自己都用 avoir：ont été、ont eu"
+              "Nous {v:avons vendu} notre ancienne voiture.",
+              "我们卖掉了旧车。",
+              "常规 -re 动词：vendre → vendu"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "用 {v:être} 作助动词的有两类：① 约 17 个表示位置移动或状态变化、本身不带直接宾语的动词，可以成对记：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer，以及派生词 devenir、revenir、rentrer（还有 repartir、ressortir、intervenir、parvenir）。注意：prévenir、subvenir、contrevenir 虽然带 -venir，却用 avoir：J'ai prévenu mes parents；convenir 要按意思分：convenir à qqn（合适、中意）用 avoir（Cette date m'a convenu），convenir de qqch（商定）在规范书面语里用 être 并配合（Nous sommes convenus d'une date，日常也见 avoir）。② 所有代词式动词（se lever、se promener、s'en aller…）。③ 头号边界：sortir、monter、descendre、rentrer、retourner、passer 不带直接宾语、表示主语自己的位移时用 être；一旦带直接宾语，意思变成「把某物拿出去 / 搬上去 / 拿进来 / 翻过来」或「度过、通过（考试）」，立即改用 avoir，过去分词也不再和主语配合：Elle {v:est sortie} ↔ Elle {v:a sorti} son vélo；Nous sommes passés chez lui ↔ Nous avons passé un examen。④ 表示移动方式而非方向的动词（marcher、courir、sauter、voyager、nager）一律用 avoir。\n其他动词一律用 avoir。",
+          "id": "pc-uses",
+          "tier": "core",
+          "group": "基本构成与助动词",
+          "h": "何时使用复合过去时",
+          "text": "复合过去时用来讲过去「发生了什么」：一次性完成的事件、接连发生推动情节的一系列动作，以及作为完整经历叙述的有明确次数（trois fois）或有界时长（pendant deux heures）的事件。如果是在描写当时的背景、天气、状态或过去反复的习惯，改用未完成过去时（完整辨析见「复合过去时和未完成过去时怎么搭配」）。",
           "formula": [
-            "主语 + {v:être}（现在时）+ 过去分词（移动 / 状态变化动词、代词式动词）",
-            "sortir / monter / descendre / rentrer / retourner / passer + 直接宾语 → {v:avoir}",
-            "prévenir / subvenir / contrevenir → {v:avoir}（不跟 venir 走）· convenir {p:à} → {v:avoir}，convenir {p:de} → {v:être}（规范书面）"
+            "单次完成事件 / 接连推进情节 / 有明确次数或有界时长的单次经历 → 复合过去时"
           ],
           "ex": [
             [
-              "Elle {v:est} all{a:ée} à Paris.",
-              "她去了巴黎。",
-              "aller 用 être，分词和 elle 配合"
+              "Hier, j'{v:ai rencontré} Paul devant la gare.",
+              "昨天我在火车站前碰到了保罗。",
+              "过去一次性完成的事件"
             ],
             [
-              "Nous nous {v:sommes} lev{a:és} tôt.",
-              "我们起得很早。",
+              "Elle {v:a fermé} son livre, {v:a mis} son manteau et {v:est sortie}.",
+              "她合上书，穿上外套，走了出去。",
+              "接连推进情节的一串动作"
+            ],
+            [
+              "Il {v:a travaillé} deux heures ce matin.",
+              "他今天早上工作了两个小时。",
+              "有明确时长的单次完整经历"
+            ]
+          ]
+        },
+        {
+          "id": "etre-verbs",
+          "tier": "core",
+          "group": "基本构成与助动词",
+          "h": "用 être 的位移动词与代词式动词",
+          "text": "两类动词用 {v:être} 的现在时作助动词：一是约 17 个不带直接宾语、表示位置移动或状态变化的动词，可以成对记忆（aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer 及常用派生词 devenir、revenir、rentrer 等）；二是所有代词式动词（se lever、se promener、s'en aller 等），自反代词放助动词前，否定 {k:ne} … {k:pas} 夹住自反代词和助动词。注意：代词式动词虽一律用 être，但过去分词的配合规则不同于普通 être 动词，见下一条与「过去分词的配合」。",
+          "formula": [
+            "主语 + {v:être}（现在时）+ 过去分词（约 17 个位移 / 状态变化动词）",
+            "代动词：主语 + 自反代词 + {v:être} + 过去分词（否定：{k:ne} + 自反代词 + {v:être} + {k:pas} + 过去分词）"
+          ],
+          "ex": [
+            [
+              "Elle {v:est allée} à Lyon la semaine dernière.",
+              "她上周去了里昂。",
+              "aller 属于用 être 的位移动词"
+            ],
+            [
+              "Nous nous {v:sommes levés} tôt ce matin.",
+              "我们今天早上起得很早。",
               "代词式动词一律用 être"
             ],
+            [
+              "Il {k:ne} {c:s'}{v:est} pas souvenu de ce nom.",
+              "他没想起这个名字。",
+              "否定夹住自反代词和助动词"
+            ]
+          ]
+        },
+        {
+          "id": "etre-agree",
+          "tier": "core",
+          "group": "基本构成与助动词",
+          "h": "用 être 时过去分词的配合",
+          "text": "普通 être 动词的过去分词像形容词一样与主语性数配合：阴性加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；男女混合用阳性复数；以 -s 结尾的分词（如 assis）阳性复数不再重加 s。代词式动词则不能一概照主语配合：自反代词作直接宾语（Elle s'est lav{a:ée}）或纯代动词（Elles se sont enfu{a:ies}）与主语配合；若 se 是间接宾语，还须检查是否另有前置直接宾语——无直宾（Ils se sont {v:parlé}）或直宾在动词后（Elle s'est {v:lavé} les mains）时不配合，若另有直接宾语前置在动词前，则与该前置直宾配合（les mains {c:qu'}elle s'est lav{a:ées}，详见「过去分词的配合」）。",
+          "formula": [
+            "普通 {v:être} 动词：过去分词 + {a:-e}（阴）/ {a:-s}（复）/ {a:-es}（阴复）",
+            "代动词：se = 直宾 / 纯代动词 → 配合；se = 间宾且无直宾 / 直宾在后 → 不配合；另有前置直宾 → 与前置直宾配合"
+          ],
+          "ex": [
+            [
+              "Il est parti, elle est parti{a:e}, ils sont parti{a:s}.",
+              "他走了，她走了，他们走了。",
+              "普通 être 动词随主语性数变化"
+            ],
+            [
+              "Elles {v:sont} rest{a:ées} à la maison toute la soirée.",
+              "她们一整晚都待在家里。",
+              "阴性复数主语 → -ées"
+            ],
+            [
+              "Elle s'est lav{a:ée}, puis elle s'est {v:lavé} les mains.",
+              "她洗了澡，后来又洗了手。",
+              "前句 se = 直宾配合；后句后有直宾 les mains 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "pp-core-single",
+          "tier": "core",
+          "group": "高频不规则过去分词",
+          "h": "高频单独记的不规则分词",
+          "text": "这五个最高频动词的过去分词自成一格，需要单独背熟：être → été（自己用 avoir 作助动词，且 été 永远不配合）、avoir → eu（自己也用 avoir）、faire → fait、naître → né（用 être）、mourir → mort（用 être）。",
+          "formula": [
+            "être → {v:a été}（永不配合）；avoir → {v:a eu}；faire → {v:a fait}",
+            "naître → {v:est né(e)}；mourir → {v:est mort(e)}（均用 être）"
+          ],
+          "ex": [
+            [
+              "Ils {v:ont été} malades et ils {v:ont eu} de la fièvre.",
+              "他们病了，还发了烧。",
+              "être、avoir 自身都用 avoir：ont été、ont eu"
+            ],
+            [
+              "Elles {v:ont été} très contentes de ce que vous {v:avez fait}.",
+              "她们对您做的事非常满意。",
+              "été 永不配合；faire → fait"
+            ],
+            [
+              "Victor Hugo {v:est né} en 1802 et il {v:est mort} en 1885.",
+              "维克多·雨果生于 1802 年，逝于 1885 年。",
+              "naître → né，mourir → mort，均用 être"
+            ]
+          ]
+        },
+        {
+          "id": "pp-u",
+          "tier": "core",
+          "group": "高频不规则过去分词",
+          "h": "不规则 -u 族过去分词",
+          "text": "许多常见不规则动词的过去分词都以 -u 结尾，成组记最省力：pouvoir → pu、vouloir → voulu、savoir → su、voir → vu、lire → lu、boire → bu、croire → cru、connaître → connu、recevoir → reçu、venir → venu、tenir → tenu、vivre → vécu、courir → couru、falloir → fallu、devoir → dû（dû 的长音符细则见细节层）。除 venir 家族外，这一组大多用 avoir。",
+          "formula": [
+            "pu、voulu、su、vu、lu、bu、cru、connu、reçu、venu、tenu、vécu、couru、fallu、dû"
+          ],
+          "ex": [
+            [
+              "Nous {v:avons lu} ce roman et nous {v:avons vu} le film.",
+              "我们读了这本小说，也看了这部电影。",
+              "lire → lu，voir → vu"
+            ],
+            [
+              "Elle {v:a reçu} un message, puis elle {v:a voulu} répondre aussitôt.",
+              "她收到一条消息，随即想立刻回复。",
+              "recevoir → reçu（注意 ç），vouloir → voulu"
+            ],
+            [
+              "Il {v:a vécu} trois ans à Bordeaux et il {v:a connu} beaucoup d'amis.",
+              "他在波尔多生活了三年，结识了许多朋友。",
+              "vivre → vécu，connaître → connu"
+            ]
+          ]
+        },
+        {
+          "id": "pp-is-it",
+          "tier": "advanced",
+          "group": "其他不规则过去分词",
+          "h": "-is 与 -it 族过去分词",
+          "text": "另一批高频不规则分词以 -is 或 -it 结尾：-is 族有 prendre → pris（含 comprendre → compris、apprendre → appris）、mettre → mis、asseoir → assis；-it 族有 dire → dit、écrire → écrit、conduire → conduit（含 traduire → traduit、produire → produit）。以 -s 结尾的分词在需要配合时，阳性复数不重加 s，阴性为 prise、mise、assise。",
+          "formula": [
+            "-is：prendre → {v:pris}、mettre → {v:mis}、asseoir → {v:assis}",
+            "-it：dire → {v:dit}、écrire → {v:écrit}、conduire → {v:conduit}"
+          ],
+          "ex": [
+            [
+              "J'{v:ai pris} un taxi et j'{v:ai mis} vingt minutes.",
+              "我打了辆出租车，花了二十分钟。",
+              "prendre → pris，mettre → mis"
+            ],
+            [
+              "Il nous {v:a dit} la vérité et il {v:a écrit} un rapport.",
+              "他告诉了我们真相，还写了一份报告。",
+              "dire → dit，écrire → écrit"
+            ],
+            [
+              "Elle {v:a conduit} toute la nuit jusqu'à Marseille.",
+              "她开了一整夜的车到马赛。",
+              "conduire → conduit"
+            ]
+          ]
+        },
+        {
+          "id": "pp-ert-int",
+          "tier": "advanced",
+          "group": "其他不规则过去分词",
+          "h": "-ert 与 -int 族过去分词",
+          "text": "现在时照 -er 变的 ouvrir 家族，过去分词以 -ert 结尾：ouvrir → ouvert、offrir → offert、couvrir → couvert、découvrir → découvert、souffrir → souffert。以 -aindre、-eindre 结尾的动词过去分词以 -int 结尾：peindre → peint、craindre → craint、éteindre → éteint。",
+          "formula": [
+            "-ert：ouvrir → {v:ouvert}、offrir → {v:offert}、couvrir → {v:couvert}、souffrir → {v:souffert}",
+            "-int：peindre → {v:peint}、craindre → {v:craint}、éteindre → {v:éteint}"
+          ],
+          "ex": [
+            [
+              "Elle m'{v:a offert} un livre que j'{v:ai découvert} grâce à elle.",
+              "她送了我一本我因为她才发现的书。",
+              "offrir → offert，découvrir → découvert"
+            ],
+            [
+              "Ils {v:ont peint} le mur et ils {v:ont éteint} la lampe avant de partir.",
+              "他们刷了墙，走前关掉了灯。",
+              "peindre → peint，éteindre → éteint"
+            ]
+          ]
+        },
+        {
+          "id": "trans-avoir",
+          "tier": "advanced",
+          "group": "助动词边界",
+          "h": "六个位移动词带直宾改用 avoir",
+          "text": "sortir、monter、descendre、rentrer、retourner、passer 不带直接宾语、表示主语自身位移时用 {v:être} 并与主语配合。一旦带上直接宾语，意思变成「把某物拿出去 / 搬上去 / 搬进来 / 翻面」或「度过 / 参加（考试）」，必须改用 {v:avoir}，过去分词也不再与主语配合。",
+          "formula": [
+            "不带直宾（自身位移）→ {v:être} + 主语配合：Elle {v:est sortie}.",
+            "带直接宾语（及物）→ {v:avoir}（不配主语）：Elle {v:a sorti} son vélo."
+          ],
+          "ex": [
             [
               "Elle {v:est sortie} à huit heures ; elle {v:a sorti} son vélo du garage.",
               "她八点出了门；她把自行车从车库推了出来。",
@@ -4714,67 +4917,218 @@
             ],
             [
               "Nous {v:sommes passés} chez lui, puis nous {v:avons passé} un examen.",
-              "我们去了他家一趟，然后参加了一场考试。",
-              "passer 不带宾语（顺路经过）→ être；带直宾 un examen → avoir"
+              "我们顺路去了他家，然后参加了一场考试。",
+              "顺路经过 → être；带直宾 un examen → avoir"
             ],
             [
-              "Il {v:a monté} les valises et il {v:est redescendu}.",
-              "他把箱子搬上楼，又下来了。",
-              "monter + les valises → avoir；redescendre 不带宾语 → être"
-            ],
-            [
-              "J'{v:ai prévenu} mes parents que j'{v:étais} rentré.",
-              "我通知父母我回来了。",
-              "prévenir 虽含 -venir，却用 avoir"
+              "Il {v:a monté} les valises et il {v:est descendu} au salon.",
+              "他把箱子搬上了楼，然后下到了客厅。",
+              "monter + les valises → avoir；descendre 不带直宾 → être"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "用 être 作助动词时，过去分词像形容词一样和主语配合：① 阴性加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；以 -s 结尾的分词（assis、pris）阳性复数不再加 s。② on 的配合：on 泛指「人们、有人」时按阳性单数：On est parti à l'aube（有人一早出发了）；on 表示「我们」时，现代书写可以按实际所指配合：On est arrivés（我们几个男的 / 混合）、On est arrivées（我们几个女的），这在日常和考试里都被接受。③ vous 表示一个人（您）时，按这个人的性别配合单数：Vous êtes arrivée, madame ?；vous 指几个人时用复数：Vous êtes partis。④ 用 avoir 时，过去分词不和主语配合（只有直接宾语前置时才配合，见 B1「过去分词的配合」）；être 的过去分词 été 永远不配合：Elles ont été contentes。",
+          "id": "manner-avoir",
+          "tier": "advanced",
+          "group": "助动词边界",
+          "h": "移动方式动词与 quitter 用 avoir",
+          "text": "表示移动方式而非位移方向的动词一律用 {v:avoir}：marcher（走路）、courir（跑步）、sauter（跳）、voyager（旅行）、nager（游泳）。此外，quitter 表示离开某地或某人时直接接宾语（quitter la salle、quitter qqn），复合过去时用 {v:avoir}，要和不及物的 partir（partir de + 地点，用 être）分开。",
           "formula": [
-            "{v:être} + 过去分词 + {a:e}（阴）/ {a:s}（复）/ {a:es}（阴复）",
-            "on = 我们 → 可按实际配合：On est arriv{a:és} / arriv{a:ées}；on = 有人 → 阳性单数",
-            "vous = 您 → 单数配合：Vous êtes arriv{a:ée}, madame ?"
+            "marcher / courir / sauter / voyager / nager → {v:avoir}",
+            "quitter + 直宾 → {v:avoir}（对比：partir de → {v:être}）"
           ],
           "ex": [
             [
-              "Il {v:est} parti.",
-              "他走了。",
-              "阳性单数，不加"
+              "Hier, j'{v:ai marché} deux heures et elle {v:a couru} dans le parc.",
+              "昨天我走了两个小时，她在公园里跑了步。",
+              "移动方式动词一律用 avoir"
             ],
             [
-              "Elle {v:est} parti{a:e}.",
-              "她走了。",
-              "阴性单数 → -e"
+              "Ils {v:ont voyagé} en train et ils {v:ont nagé} dans le lac.",
+              "他们坐火车旅行了，还在湖里游了泳。",
+              "voyager、nager → avoir"
             ],
             [
-              "Ils {v:sont} parti{a:s}.",
-              "他们走了。",
-              "阳性复数 → -s"
+              "Elle {v:a quitté} la salle avant la fin de la réunion.",
+              "她在会议结束前离开了大厅。",
+              "quitter 直接接宾语 la salle → avoir"
+            ]
+          ]
+        },
+        {
+          "id": "avoir-cod-agree",
+          "tier": "advanced",
+          "group": "配合进阶",
+          "h": "avoir + 前置直接宾语一般须配合",
+          "text": "用 {v:avoir} 作助动词时，过去分词不与主语配合；一般规则是当直接宾语出现在动词前面（如关系代词 {c:que}、直宾代词 {c:le} / {c:la} / {c:l'} / {c:les} 或疑问词 quel(le)(s) + 名词）时，过去分词与该前置直接宾语性数配合。直接宾语在动词后、前置的是间接宾语（lui / leur），以及少数常见例外——如代词 {c:en} 作前置宾语（Des erreurs, il {c:en} a {v:commis}.）和使役结构 {v:fait} + 不定式（la maison qu'ils ont {v:fait} construire）——均不引起配合（完整规则与例外详见「过去分词的配合」）。",
+          "formula": [
+            "一般规则：前置直宾（{c:que} / {c:le} / {c:la} / {c:les}）+ {v:avoir} + 过去分词（与前置直宾配合）",
+            "直宾在后 / 前置间宾（{c:lui} / {c:leur}）及 {c:en}、{v:fait} + 不定式等例外 → 不配合"
+          ],
+          "ex": [
+            [
+              "Les lettres {c:que} j'{v:ai} écrit{a:es} sont sur la table.",
+              "我写的那些信在桌子上。",
+              "que = les lettres（阴复）前置 → écrites"
             ],
+            [
+              "Ces photos, nous {c:les} {v:avons} pris{a:es} à Nice.",
+              "这些照片是我们在尼斯拍的。",
+              "直宾代词 les（阴复）前置 → prises"
+            ],
+            [
+              "Je {c:leur} {v:ai} {v:parlé} ce matin.",
+              "我今天早上跟他们说过话了。",
+              "leur 是间接宾语 → parlé 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "agree-on-vous",
+          "tier": "advanced",
+          "group": "配合进阶",
+          "h": "on 与尊称 vous 的配合",
+          "text": "用 {v:être} 作助动词时有两个高频配合要点：on 的助动词一律用第三人称单数 est（与「直陈式现在时」一致）；泛指「有人、人们」时分词用阳性单数，口语指「我们」时现代书写可按实际所指性数配合（On est arrivés / arrivées）。尊称 vous 对单人说「您」时按对方性别配合单数，对多人说「你们」才用复数。",
+          "formula": [
+            "on = 有人 → On {v:est} parti；on = 我们 → On {v:est} arriv{a:és} / arriv{a:ées}",
+            "vous = 您（单人）→ Vous {v:êtes} venu{a:e}, madame ?"
+          ],
+          "ex": [
             [
               "Ma sœur et moi, on {v:est} arriv{a:ées} en retard.",
               "我和我姐姐，我们俩迟到了。",
-              "on = 我们（两个女性）→ 可写 arrivées"
+              "on = 我们（两位女性），助动词用 est，分词可写 arrivées"
             ],
             [
               "Vous {v:êtes} venu{a:e} seule, madame ?",
               "女士，您一个人来的吗？",
-              "vous 指一位女士 → 阴性单数"
+              "尊称 vous 指一位女士 → 阴性单数 venue"
             ],
             [
-              "Elles {v:ont été} très surprises.",
-              "她们非常惊讶。",
-              "été 永远不配合；surprises 是表语形容词，和 elles 配合"
+              "On {v:est} parti à l'aube pour éviter les bouchons.",
+              "大家天一亮就出发避开堵车了。",
+              "泛指用法 → 阳性单数 parti"
+            ]
+          ]
+        },
+        {
+          "id": "venir-compounds",
+          "tier": "detail",
+          "group": "派生词与拼写细节",
+          "h": "-venir 派生词的助动词分工",
+          "text": "并非所有带 -venir 的动词都跟 venir 一样用 être：devenir、revenir、intervenir、parvenir 用 {v:être}；而 prévenir（通知）、subvenir（供养）、contrevenir（违反）用 {v:avoir}。convenir 按意思分工：convenir à qqn（合适、中意）用 {v:avoir}；convenir de qqch（商定）在规范书面语里用 {v:être} 并配合，日常口语也常见 avoir。",
+          "formula": [
+            "devenir / revenir / intervenir / parvenir → {v:être}",
+            "prévenir / subvenir / contrevenir → {v:avoir}；convenir {p:à} → {v:avoir}，convenir {p:de} → {v:être}（书面）"
+          ],
+          "ex": [
+            [
+              "J'{v:ai prévenu} mes parents que j'{v:étais} bien rentré.",
+              "我通知了父母我已经平安回到家。",
+              "prévenir 是及物动词 → avoir"
+            ],
+            [
+              "Cette date m'{v:a convenu}, et nous {v:sommes convenus} de l'heure.",
+              "这个日期对我合适，我们也商定了时间。",
+              "convenir à → avoir；convenir de 规范书面 → être"
+            ]
+          ]
+        },
+        {
+          "id": "du-circumflex",
+          "tier": "detail",
+          "group": "派生词与拼写细节",
+          "h": "devoir 的过去分词 dû 的长音符",
+          "text": "devoir 的过去分词阳性单数写作 {v:dû}，戴长音符是为了和缩合或部分冠词 du 区分开。一旦发生性数配合变成阴性或复数（due、dus、dues），不会再与 du 混淆，长音符随之去掉。",
+          "formula": [
+            "阳单：{v:dû}（戴帽）；阴单 / 复数：due、dus、dues（不戴帽）"
+          ],
+          "ex": [
+            [
+              "J'{v:ai dû} partir plus tôt que prévu.",
+              "我不得不比原计划早走了。",
+              "阳性单数 dû 戴长音符"
+            ],
+            [
+              "Il a réglé la somme {a:due} et les frais {a:dus}.",
+              "他结清了应付的款项和费用。",
+              "阴性与复数不再戴长音符"
+            ]
+          ]
+        },
+        {
+          "id": "plu-homonym",
+          "tier": "detail",
+          "group": "派生词与拼写细节",
+          "h": "pleuvoir 与 plaire 的同形分词 plu",
+          "text": "pleuvoir（下雨）和 plaire（使喜欢）的过去分词同形，都写作 {v:plu}，且都用 {v:avoir} 作助动词。句中靠主语和上下文区分：pleuvoir 表示下雨（天气义）时只用无人称 il（比喻义偶可用复数主语并带方向/对象补语，如 Les critiques {v:ont plu} de toutes parts「批评如雨点般四面袭来」）；plaire 的主语是讨人喜欢的人或物，常带间接宾语 à qqn。",
+          "formula": [
+            "pleuvoir → il {v:a plu}（下雨了）；plaire → ça m'{v:a plu}（我喜欢）"
+          ],
+          "ex": [
+            [
+              "Il {v:a plu} toute la journée, alors nous sommes restés à la maison.",
+              "下了一整天雨，所以我们就待在了家里。",
+              "无人称主语 il → pleuvoir"
+            ],
+            [
+              "Ce concert nous {v:a} beaucoup {v:plu}.",
+              "这场音乐会让我们非常喜欢。",
+              "有具体主语和间宾 nous → plaire"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "avoir-basic",
+        "r1": "etre-verbs",
+        "r2": "etre-agree",
+        "t0": "trans-avoir",
+        "t1": "avoir-cod-agree",
+        "t2": "manner-avoir"
+      },
       "tables": [
         {
+          "title": "复合过去时速查表",
+          "caption": "这个点最该记住的五行",
+          "role": "quickref",
+          "headers": [
+            "要点",
+            "记住这一行",
+            "例"
+          ],
+          "rows": [
+            [
+              "一般动词",
+              "{v:avoir} 现在时 + 规则分词（-é / -i / -u），不配主语",
+              "j'{v:ai parlé}、elle {v:a choisi}、ils {v:ont vendu}"
+            ],
+            [
+              "用 être 的动词",
+              "约 17 个位移 / 状态变化动词 + 所有代词式动词",
+              "elle {v:est partie}、nous nous {v:sommes levés}"
+            ],
+            [
+              "配合速判",
+              "普通 être 配主语；代动词按前置直宾或纯代动配合；avoir 一般仅前置直宾配合（en、fait + 不定式等例外不配）",
+              "elles {v:sont} venu{a:es}；les lettres que j'ai écrit{a:es}"
+            ],
+            [
+              "六动词带直宾改 avoir",
+              "sortir / monter / descendre / rentrer / retourner / passer",
+              "elle {v:est sortie} ↔ elle {v:a sorti} le chien"
+            ],
+            [
+              "何时使用",
+              "完整事件、推进情节，或有明确次数 / 有界时长的单次经历",
+              "Hier, j'{v:ai vu} Paul et nous {v:avons dîné} ensemble."
+            ]
+          ]
+        },
+        {
           "title": "用 être 的动词（成对记忆）",
-          "tag": "r1",
+          "tag": "etre-verbs",
           "headers": [
             "动词",
             "过去分词",
@@ -4791,13 +5145,13 @@
             [
               "arriver",
               "arrivé",
-              "partir（repartir）",
+              "partir",
               "parti"
             ],
             [
               "entrer（rentrer）",
               "entré",
-              "sortir（ressortir）",
+              "sortir",
               "sorti"
             ],
             [
@@ -4831,16 +5185,17 @@
               "allé"
             ]
           ],
-          "note": "prévenir、subvenir、contrevenir 虽带 -venir，却用 avoir；convenir à qqn（合适）用 avoir，convenir de qqch（商定）规范书面用 être：Nous sommes convenus d'une date。"
+          "note": "同族派生词如 intervenir 也用 être；prévenir、subvenir、contrevenir 用 avoir；convenir à 用 avoir，convenir de 规范书面用 être。"
         },
         {
           "title": "常用不规则过去分词",
-          "tag": "r0",
+          "caption": "按词尾族群速查，形式均与本站变位表一致",
+          "tier": "advanced",
           "headers": [
             "-is / -it",
             "-u",
             "-ert / -int",
-            "其他"
+            "单独记"
           ],
           "rows": [
             [
@@ -4858,26 +5213,26 @@
             [
               "dire → dit",
               "pouvoir → pu / vouloir → voulu",
-              "souffrir → souffert",
+              "couvrir → couvert",
               "naître → né"
             ],
             [
               "écrire → écrit",
               "devoir → dû / savoir → su",
-              "peindre → peint",
+              "souffrir → souffert",
               "mourir → mort"
             ],
             [
               "conduire → conduit / asseoir → assis",
               "lire → lu / boire → bu / vivre → vécu",
-              "craindre → craint",
+              "peindre → peint / craindre → craint / éteindre → éteint",
               "pleuvoir / plaire → plu"
             ]
           ]
         },
         {
           "title": "同一个动词，两个助动词",
-          "tag": "r1",
+          "tag": "trans-avoir",
           "headers": [
             "动词",
             "être（不带直宾，自身位移）",
@@ -4922,144 +5277,484 @@
           "wrong": "Je suis sorti la poubelle.",
           "right": "J'{v:ai} sorti la poubelle.",
           "why": "记住了 sortir 用 être，就一律用 être。这里 sortir 带了直接宾语 la poubelle（把垃圾拿出去），要改用 avoir。",
-          "tag": "t0"
+          "tag": "trans-avoir"
         },
         {
-          "wrong": "Les fleurs que j'ai acheté sont belles.",
-          "right": "Les fleurs que j'ai achet{a:ées} sont belles.",
-          "why": "以为 avoir 后面的过去分词永远不变。直接宾语 que（= les fleurs）放在 avoir 前面时，过去分词要和它配合。",
-          "tag": "t1"
+          "wrong": "Nous sommes passés une semaine à Nice.",
+          "right": "Nous {v:avons} passé une semaine à Nice.",
+          "why": "记住了 passer 可以用 être。但这里 une semaine 是直接宾语（度过一周），passer 及物 → 改用 avoir，分词也不配合。",
+          "tag": "trans-avoir"
         },
         {
           "wrong": "Hier, je suis marché pendant deux heures.",
           "right": "Hier, j'{v:ai} marché pendant deux heures.",
           "why": "以为凡是「走动」都用 être。用 être 的是表示方向和位置变化的动词；marcher、courir 这类表示移动方式的动词用 avoir。",
-          "tag": "t2"
+          "tag": "manner-avoir"
         },
         {
-          "wrong": "Nous sommes passés une semaine à Nice.",
-          "right": "Nous {v:avons} passé une semaine à Nice.",
-          "why": "记住了 passer 可以用 être。但这里 une semaine 是直接宾语（度过一周），passer 及物 → avoir，分词也不配合。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Il a du partir très tôt ce matin.",
-          "right": "Il {v:a dû} partir très tôt ce matin.",
-          "why": "照发音写成 du，丢了长音符。devoir 的过去分词阳性单数写 dû，用长音符和冠词 du（de + le）区分；阴性和复数 due、dus、dues 不戴帽。",
-          "tag": "r0"
+          "wrong": "Les fleurs que j'ai acheté sont belles.",
+          "right": "Les fleurs que j'ai achet{a:ées} sont belles.",
+          "why": "以为 avoir 后面的过去分词永远不变。直接宾语 que（= les fleurs）放在 avoir 前面时，过去分词要和它配合。",
+          "tag": "avoir-cod-agree"
         },
         {
           "wrong": "Je suis prévenu mes parents.",
           "right": "J'{v:ai} prévenu mes parents.",
-          "why": "看到 -venir 就类推 venir → être。prévenir 是及物动词（通知某人），用 avoir；subvenir、contrevenir 同理。convenir 要分义：convenir à qqn（合适）用 avoir，convenir de qqch（商定）规范书面用 être（Nous sommes convenus d'une date）。",
-          "tag": "r1"
+          "why": "看到 -venir 就类推 venir → être。prévenir 是及物动词（通知某人），用 avoir；subvenir、contrevenir 同理。convenir 按义分：convenir à qqn 用 avoir，convenir de qqch 规范书面用 être。",
+          "tag": "venir-compounds"
+        },
+        {
+          "wrong": "Il a du partir très tôt ce matin.",
+          "right": "Il {v:a dû} partir très tôt ce matin.",
+          "why": "照发音写成 du，丢了长音符。devoir 的过去分词阳性单数写 dû，用来和冠词 du 区分；阴性和复数 due、dus、dues 不戴帽。",
+          "tag": "du-circumflex"
         }
       ],
-      "exceptions": [
-        "带直宾时改用 avoir 的 être 动词：monter（J'ai monté les valises）、descendre（Il a descendu l'escalier）、sortir（J'ai sorti la voiture）、rentrer（Elle a rentré le linge）、passer（J'ai passé un examen / de bonnes vacances）、retourner（Il a retourné la crêpe）。",
-        "passer 不带宾语表示「经过、顺路」时用 être：Il est passé me voir。",
-        "être 和 avoir 本身都用 avoir 作助动词：j'ai été、j'ai eu；été 永远不配合。",
-        "-venir 派生词的分工：devenir、revenir、intervenir、parvenir 用 être；prévenir、subvenir、contrevenir 用 avoir；convenir 分义：convenir à qqn（合适）用 avoir（Cette date m'a convenu），convenir de qqch（商定）规范书面用 être（Nous sommes convenus d'une date，日常也见 avoir）。",
-        "dû 只有阳性单数戴长音符：la somme due、les efforts dus。",
-        "pleuvoir 和 plaire 的过去分词同形：il a plu（下过雨 / 讨人喜欢），靠上下文区分。",
-        "on = nous 时，现代书写允许过去分词按实际性数配合：On est partis、On est arrivées。"
+      "pairs": [
+        {
+          "a": "Paul et Marie sont arrivés en retard.",
+          "b": "Claire et Marie sont arrivées en retard.",
+          "d": "用 être 时分词与主语配合：男女混合主语用阳性复数 -s，全是阴性才用阴性复数 -es",
+          "tag": "etre-agree"
+        },
+        {
+          "a": "Elle est descendue à la cave.",
+          "b": "Elle a descendu les valises à la cave.",
+          "d": "不带直接宾语（下去）用 être 并与主语配合；加上直接宾语 les valises（搬下去）改用 avoir 且不与主语配合",
+          "tag": "trans-avoir"
+        },
+        {
+          "a": "Elle est allée jusqu'au parc.",
+          "b": "Elle a couru jusqu'au parc.",
+          "d": "aller 表位置移动，用 être 且与主语配合；courir 表移动方式，一律用 avoir 且不与主语配合",
+          "tag": "manner-avoir"
+        },
+        {
+          "a": "Elle a écrit ces lettres hier.",
+          "b": "Ces lettres, elle les a écrites hier.",
+          "d": "助动词是 avoir：直接宾语 ces lettres 在动词后不配合；换成代词 les 放到前面后，过去分词要配合写成 écrites",
+          "tag": "avoir-cod-agree"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Pendant deux ans, Claire a été professeure de piano à Nantes.", "g": "pp-core-single" },
+        { "match": "Ce matin, les étudiantes ont ouvert toutes les fenêtres avant le cours.", "g": "pp-ert-int" },
+        { "match": "En septembre, mes cousines ont déménagé dans un quartier plus calme.", "g": "avoir-basic" },
+        { "match": "Ma grand-mère a vécu longtemps à Marseille.", "g": "pp-u" },
+        { "match": "Pendant la finale, elles ont eu beaucoup de chance.", "g": "pp-core-single" },
+        { "match": "À cause de la neige, Mathilde a dû annuler son déplacement.", "g": "pp-u" },
+        { "match": "Hier matin, mes voisines ont reçu un colis par erreur.", "g": "pp-u" },
+        { "match": "Les candidates ont obtenu d'excellents résultats à l'oral.", "g": "pp-u" },
+        { "match": "Hier soir, Hélène est quittée la soirée avant minuit.", "g": "manner-avoir" },
+        { "match": "Les filles ont écrites un long message à leur grand-père.", "g": "avoir-basic" },
+        { "match": "Hier, mes sœurs ont pris le train de sept heures.", "g": "pp-is-it" },
+        { "match": "Dimanche dernier, Lucas est resté chez lui toute la journée.", "g": "etre-verbs" },
+        { "match": "Mon grand-père est né dans un petit village des Pyrénées.", "g": "pp-core-single" },
+        { "match": "Ce matin, Olivier ne s'est pas souvenu de son mot de passe.", "g": "etre-verbs" },
+        { "match": "En quelques années, cet ancien entrepôt est devenu un centre culturel.", "g": "etre-verbs" },
+        { "match": "Pendant la balade, mon téléphone est tombé dans l'herbe.", "g": "etre-verbs" },
+        { "match": "Tout à coup, le bus s'est arrêté au milieu du carrefour.", "g": "etre-verbs" },
+        { "match": "Cet écrivain est mort en 1960 dans un accident de voiture.", "g": "pp-core-single" },
+        { "match": "Je suis désolé, je m'ai trompé de salle.", "g": "etre-verbs" },
+        { "match": "Sans frapper, le photographe a entré dans la salle de conférence.", "g": "etre-verbs" },
+        { "match": "Ce matin, Julien s'est dépêché pour ne pas rater le bus.", "g": "etre-verbs" },
+        { "match": "Madame Lefèvre, vous êtes venue seule à la conférence ?", "g": "agree-on-vous" },
+        { "match": "Mon frère et ma sœur sont devenus très proches après ce voyage.", "g": "etre-agree" },
+        { "match": "Avec le vent d'automne, toutes les feuilles sont tombées dans la nuit.", "g": "etre-agree" },
+        { "match": "Épuisées par la randonnée, les deux sœurs se sont endormies aussitôt.", "g": "etre-agree" },
+        { "match": "Ma petite sœur est née un dimanche de juillet.", "g": "etre-agree" },
+        { "match": "Hier après-midi, Clara et sa tante se sont promenées le long du canal.", "g": "etre-agree" },
+        { "match": "Monsieur Bernard, vous êtes arrivé à l'heure malgré les bouchons.", "g": "agree-on-vous" },
+        { "match": "Après un an au Québec, ma cousine est revenu vivre à Lyon.", "g": "etre-agree" },
+        { "match": "Les deux équipes françaises sont arrivés en finale du tournoi.", "g": "etre-agree" },
+        { "match": "Mes cousines sont parties tôt et elles sont revenues le soir.", "g": "etre-agree" },
+        { "match": "Les voisines ont monté leurs valises au quatrième étage sans ascenseur.", "g": "trans-avoir" },
+        { "match": "L'été dernier, Sophie a passé trois semaines chez ses grands-parents.", "g": "trans-avoir" },
+        { "match": "Avant l'orage, ma mère a rentré les chaises du jardin.", "g": "trans-avoir" },
+        { "match": "Pour le déménagement, elles ont descendu tous les cartons à la cave.", "g": "trans-avoir" },
+        { "match": "À la fin du concert, Amélie est sortie de la salle en souriant.", "g": "trans-avoir" },
+        { "match": "Au contrôle, la voyageuse a sorti son passeport de son sac.", "g": "trans-avoir" },
+        { "match": "Il commençait à grêler, alors elles ont rentré la voiture dans le garage.", "g": "trans-avoir" },
+        { "match": "Avant de partir au travail, Julie a sorti le chien pendant vingt minutes.", "g": "trans-avoir" },
+        { "match": "Hier matin, Yasmine est passée son permis de conduire.", "g": "trans-avoir" },
+        { "match": "Ma tante a descendu du train à la gare de Dijon.", "g": "trans-avoir" },
+        { "match": "Ce matin, elle a descendu les poubelles avant de partir.", "g": "trans-avoir" },
+        { "match": "Voici les lettres que mon grand-père a écrites pendant la guerre.", "g": "avoir-cod-agree" },
+        { "match": "Cette veste était trop petite, alors je l'ai rendue au magasin.", "g": "avoir-cod-agree" },
+        { "match": "Quelles régions avez-vous découvertes pendant vos vacances ?", "g": "avoir-cod-agree" },
+        { "match": "Les films que nous avons vus au festival étaient tous sous-titrés.", "g": "avoir-cod-agree" },
+        { "match": "Tu cherches tes clés ? Je les ai mises sur la commode de l'entrée.", "g": "avoir-cod-agree" },
+        { "match": "La montre que Benoît a offerte à sa mère vient de Genève.", "g": "avoir-cod-agree" },
+        { "match": "Ces belles photos de montagne, nous les avons prises en Haute-Savoie.", "g": "avoir-cod-agree" },
+        { "match": "Mes amies étaient inquiètes, alors je leur ai écrit dès mon arrivée.", "g": "avoir-cod-agree" },
+        { "match": "Les nouvelles que nous avons lues en classe étaient très touchantes.", "g": "avoir-cod-agree" },
+        { "match": "Les crêpes que j'ai préparé pour le goûter ont déjà toutes disparu.", "g": "avoir-cod-agree" },
+        { "match": "Cette chanson me plaît tellement que je l'ai écouté dix fois aujourd'hui.", "g": "avoir-cod-agree" },
+        { "match": "Paul l'a achetée à Madrid.", "g": "avoir-cod-agree" },
+        { "match": "Voici les trois pages que j'ai traduites hier soir.", "g": "avoir-cod-agree" },
+        { "match": "Ce matin, Inès a couru dix kilomètres le long de la rivière.", "g": "manner-avoir" },
+        { "match": "Dimanche, mes amies ont marché pendant quatre heures dans la forêt.", "g": "manner-avoir" },
+        { "match": "L'hiver dernier, Élodie a voyagé seule à travers le Portugal.", "g": "manner-avoir" },
+        { "match": "Pour éviter la flaque d'eau, les enfants ont sauté sur le trottoir.", "g": "manner-avoir" },
+        { "match": "Malgré l'eau fraîche, Nadine a nagé jusqu'à la bouée jaune.", "g": "manner-avoir" },
+        { "match": "En entendant la cloche, les élèves ont couru vers la sortie.", "g": "manner-avoir" },
+        { "match": "Avant de s'installer à Toulouse, mes parents ont voyagé dans toute l'Europe.", "g": "manner-avoir" },
+        { "match": "Pour visiter la vieille ville, nous sommes marchés presque tout l'après-midi.", "g": "manner-avoir" },
+        { "match": "Ce matin, Manon a couru jusqu'à la gare pour attraper son train.", "g": "manner-avoir" },
+        { "match": "Ce matin, elle a sorti la poubelle avant de partir.", "g": "trans-avoir" },
+        { "match": "Hier soir, nous sommes passés chez Paul.", "g": "trans-avoir" },
+        { "match": "Il a grandi dans un milieu modeste.", "g": "avoir-basic" },
+        { "match": "La chatte a donné naissance à trois petits hier.", "g": "avoir-basic" },
+        { "match": "Nous avons réservé un compartiment dans le train de nuit.", "g": "avoir-basic" },
+        { "match": "Le gardien a arrêté un penalty décisif en finale.", "g": "avoir-basic" },
+        { "match": "Il a choisi l'apprentissage pour devenir boulanger.", "g": "avoir-basic" },
+        { "match": "Elle a pris quatre kilos, elle a grossi de quatre kilos.", "g": "avoir-basic" },
+        { "match": "Elle a formé un souhait en voyant l'étoile.", "g": "avoir-basic" },
+        { "match": "Elle a saisi sa chance au vol.", "g": "avoir-basic" },
+        { "match": "Mon amie Juliette a raté ses examens: je suis déçu(e) pour elle.", "drop": true },
+        { "match": "Les soldats ont agi sauvagement contre les villageois.", "g": "avoir-basic", "tier": "detail" },
+        { "match": "J'ai rempli ma gourde avant la longue randonnée.", "g": "avoir-basic" },
+        { "match": "Cet homme menteur a raconté une histoire absolument invraisemblable.", "g": "avoir-basic", "tier": "detail" },
+        { "match": "Nous avons abordé un sujet difficile.", "g": "avoir-basic" },
+        { "match": "Mon fils a grandi de 4 centimètres!", "g": "avoir-basic" },
+        { "match": "Nous avons convenu de nous retrouver devant la gare à midi.", "drop": true },
+        { "match": "Il est arrivé pile à l'heure.", "g": "etre-verbs" },
+        { "match": "Leur nouveau clip vidéo a dépassé un million de vues.", "g": "avoir-basic" },
+        { "match": "Il a ressenti une immense déception en apprenant la nouvelle.", "g": "avoir-basic" },
+        { "match": "Il a battu le record du monde de natation hier.", "g": "avoir-basic" },
+        { "match": "Il a passé des heures à fignoler son rapport.", "drop": true },
+        { "match": "Son médecin lui a recommandé un spécialiste renommé.", "g": "avoir-basic" },
+        { "match": "Notre chef de projet a fixé la date de livraison.", "g": "avoir-basic" },
+        { "match": "Hier soir, j'ai regardé un téléfilm policier.", "g": "avoir-basic" },
+        { "match": "Le juge a nommé un tuteur pour l'enfant.", "g": "avoir-basic" },
+        { "match": "Ce coureur opiniâtre a traversé le désert seul.", "g": "avoir-basic", "tier": "detail" },
+        { "match": "Le témoin a dénoncé le coupable aux autorités compétentes.", "g": "avoir-basic", "tier": "detail" },
+        { "match": "L'armée est venue renforcer les défenses le long de la frontière.", "g": "etre-agree" },
+        { "match": "Le patron a refusé ma demande d'augmentation de salaire ce mois-ci.", "g": "avoir-basic" },
+        { "match": "Le médecin a consenti à le recevoir immédiatement.", "g": "avoir-basic", "tier": "detail" },
+        { "match": "L'armée ennemie a dû capituler après trois semaines de siège.", "g": "pp-u", "tier": "detail" }
       ]
     },
     "imparfait": {
+      "format": "tiered",
       "category": "tense",
-      "intro": "未完成过去时（imparfait）描写过去的背景、状态、持续或反复发生的动作，相当于「那时候……」「以前常常……」「当时正在……」。它不关心动作的开始和结束，只呈现「当时的样子」。构成上一条铁律就够：nous 现在时去 -ons + 词尾（唯一例外 être → {v:ét-}）；真正丢分的是拼写死角（je mange{v:ais} 但 nous mang{v:ions}，nous étudi{v:ions} 有两个 i）。到了 B1、B2，它还承担四种「不表示过去」的高分用法：礼貌请求（Je {v:voulais} vous demander…）、提议（Et {k:si} on {v:allait}… ?）、过去的「刚刚」（Il {v:venait} de sortir）和现在的非真实假设（{k:Si} j'{v:avais} le temps…）。",
-      "rulesPatch": [
+      "intro": "未完成过去时（imparfait）描写过去的背景、状态、持续或反复发生的动作，相当于「那时候……」「以前常常……」「当时正在……」。它不关心动作的开始和结束，只呈现「当时的样子」。先学核心层：有 nous 形式的动词如何取词干配词尾、être 的不规则词干 {v:ét-}、过去的核心用法以及与复合过去时的基本分工；进阶层攻克 -ger / -cer 与 -ier / -yer / -iller 拼写死角，以及礼貌缓冲、委婉提议和现在的非真实假设；细节层补充无人称动词和过去的「刚刚 / 将要 / 正在」。",
+      "motto": "背景习惯用未完成；nous 去 ons，être 用 {v:ét-}；-ier 留双 i，-ger / -cer 遇 a 改",
+      "decide": [
+        "先看是否属于非过去用法：礼貌缓冲（Je voulais…）、提议（Et si on allait… ?）或与现在不符的假设（si + 未完成过去时 → 条件式）→ 用未完成过去时",
+        "讲过去的事时，看动作扮演什么角色：背景、天气、状态、年龄、外貌、心情、反复习惯，或正在进行时被打断的动作 → 未完成过去时；完整推进情节的事件 → 改用复合过去时",
+        "确定词干：être 用 ét-（j'étais、nous étions）；无 nous 形式的无人称动词直接记 il fallait、il pleuvait；其余有 nous 形式的动词一律取现在时 nous 形式去掉 -ons（nous choisissons → choisiss-，nous faisons → fais-）",
+        "按主语配统一词尾：je / tu 加 -ais，il / elle / on / 单数名词加 -ait，nous 加 -ions，vous 加 -iez，ils / elles / 复数名词加 -aient",
+        "最后核对两类拼写死角：-ger / -cer 在 -ais / -ait / -aient（a 开头）前写 ge / ç，在 -ions / -iez（i 开头）前不加；-ier / -yer / -iller 在 nous / vous 保留完整词干再接 -ions / -iez（nous étudiions、vous voyiez、nous travaillions）"
+      ],
+      "walk": {
+        "s": "Il neigeait dehors et nous étudiions tranquillement quand Paul est arrivé.",
+        "z": "外面当时正在下雪，我们正安安静静地学习，这时保罗到了。",
+        "steps": [
+          [
+            "三个动作分别扮演什么角色？",
+            "「下雪」是天气背景，「学习」是正在进行的动作 → 都用未完成过去时；「保罗到达」是打断背景的单次事件 → 用复合过去时（est arrivé）"
+          ],
+          [
+            "neiger 怎么变成 il 的未完成过去时？",
+            "词干 neig- 加 -ait；因为是 -ger 动词，在 a 前要保留 e 保持 [ʒ] 音 → il neigeait"
+          ],
+          [
+            "étudier 怎么变成 nous 的未完成过去时？",
+            "现在时 nous étudions 去 -ons 得词干 étudi-，再加 -ions → nous étudiions（两个 i）"
+          ],
+          [
+            "为什么最后不用 Paul arrivait？",
+            "到达是一瞬间完成的事件，打断了前面的持续状态，所以用复合过去时 est arrivé"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "构成极其规则：① 铁律：取现在时 nous 的形式，去掉 -ons 得到词干，再加 -ais、-ais、-ait、-ions、-iez、-aient。这个办法对几乎所有动词都适用，包括不规则动词（nous faisons → je faisais，nous prenons → je prenais，nous buvons → je buvais，nous finissons → je finissais）。唯一的例外是 être，词干是 {v:ét-}：j'étais、nous étions。je、tu、il、ils 四个形式读音相同 [ɛ]。② -ger / -cer：词尾以 a 开头（-ais、-ait、-aient）时，为了保住读音要写 -ge-、-ç-：je mange{v:ais}、il commen{v:çait}、ils voyage{v:aient}；词尾以 i 开头（-ions、-iez）时不需要：nous mang{v:ions}、vous commenc{v:iez}。③ -ier / -yer / -iller / -gner：词干本身以 i、y、ill、gn 结尾，再加 -ions、-iez，就会出现双 i 或 yi：nous étudi{v:ions}、vous travaill{v:iez}、nous croy{v:ions}、vous voy{v:iez}。这几个形式读起来几乎和现在时一样（nous étudions），写作时漏掉一个字母就是错。④ 无人称动词也照规则：il pleut → il pleuvait，il faut → il fallait，il y a → il y avait。",
+          "id": "imp-stem-endings",
+          "tier": "core",
+          "group": "构成",
+          "h": "nous 词干 + 统一词尾",
+          "text": "除 être 外，有 nous 形式的动词（包括绝大多数不规则动词）都取直陈式现在时 nous 形式去掉 -ons 得到词干，再加统一的六个词尾 -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}。第二组动词保留 -iss-（nous choisissons → je choisissais），高频不规则动词也照此推导（nous faisons → je faisais、nous prenons → je prenais、nous buvons → je buvais）。je、tu、il、ils 四个形式词尾都读 [ɛ]，写作时靠主语区分拼写。",
           "formula": [
-            "nous 现在时词干（去 -ons）+ -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}",
-            "唯一例外：être → {v:ét}- （j'étais）",
-            "-ger / -cer：je mange{v:ais}、il commen{v:çait}，但 nous mang{v:ions}；-ier / -yer：nous étudi{v:ions}、vous voy{v:iez}"
+            "除 être 外：现在时 nous 形式（去 -ons）+ -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}",
+            "nous choisiss{v:ons} → je choisiss{v:ais}；nous fais{v:ons} → je fais{v:ais}；nous pren{v:ons} → je pren{v:ais}"
           ],
           "ex": [
             [
-              "nous parl{v:ons} → je parl{v:ais}",
-              "我们说 → 我（那时）说",
-              "词干 parl- + -ais"
+              "Autrefois, nous parl{v:ions} souvent ensemble et il parl{v:ait} très lentement.",
+              "以前我们常一起聊天，他那时说话总是很慢。",
+              "nous parlons → 词干 parl-，加 -ions / -ait"
             ],
             [
-              "nous finiss{v:ons} → il finiss{v:ait}",
-              "我们结束 → 他（那时）在结束",
-              "第二组保留 -iss-"
+              "À cette époque, elle choisiss{v:ait} ses livres avec soin.",
+              "那时候，她总是仔细挑选自己要读的书。",
+              "第二组动词保留 -iss-：nous choisissons → choisissait"
             ],
             [
-              "nous fais{v:ons} → je fais{v:ais}",
-              "我们做 → 我（那时）做",
-              "不规则动词同样从 nous 形式取词干"
-            ],
-            [
-              "Avant, nous étudi{v:ions} le soir et vous travaill{v:iez} le jour.",
-              "以前我们晚上学习，你们白天工作。",
-              "étudi- + -ions、travaill- + -iez：双 i 不能少"
-            ],
-            [
-              "Il mange{v:ait} vite, mais nous mang{v:ions} lentement.",
-              "他吃得快，我们吃得慢。",
-              "-ger：a 前写 ge，i 前不加 e"
-            ],
-            [
-              "Quand j'{v:étais} petit, nous croy{v:ions} au père Noël.",
-              "我小时候，我们相信有圣诞老人。",
-              "être → ét-；croire → croy- + -ions"
+              "Chaque hiver, mon grand-père buv{v:ait} du thé et pren{v:ait} le train.",
+              "从前每年冬天，我爷爷常喝茶、坐火车。",
+              "不规则动词同样从 nous 取词干：buvons → buvait，prenons → prenait"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "讲过去的事时，未完成过去时和复合过去时分工明确：① 未完成过去时铺设背景——环境、天气、心情、外貌、正在进行的动作、过去的习惯（d'habitude、souvent、tous les jours、quand j'étais petit）；② 复合过去时讲在这个背景上发生的具体事件，推动故事向前，有明确的开始、结束或次数（hier、soudain、trois fois、pendant deux heures）。③ 不表示过去的四种高分用法：礼貌委婉：Je {v:voulais} vous demander un service、Je {v:venais} vous parler de…（比 je veux 柔和得多）；提议：Et {k:si} on {v:allait} au cinéma ?（「要不我们……？」）；过去的「刚刚」：venir de 的未完成过去时，Il {v:venait} de sortir quand tu as appelé（你打电话时他刚出门）；现在的非真实假设：{k:Si} j'{v:avais} le temps, je viendrais（要是我有时间——其实没有），主句用条件式。\n叙述过去时的典型组合：背景（imparfait）+ {k:quand} + 事件（passé composé）。",
+          "id": "etre-stem",
+          "tier": "core",
+          "group": "构成",
+          "h": "être 的不规则词干 ét-",
+          "text": "在有 nous 形式的动词中，être 是唯一词干不规则的动词：不能从 nous sommes 推导，而是用固定词干 {v:ét-}，再照常接六个未完成过去时词尾（j'étais、tu étais、il était、nous étions、vous étiez、ils étaient）。注意 on、tout le monde 等语法单数主语同样配第三人称单数 était。",
           "formula": [
-            "背景 / 状态 / 习惯 / 进行中 → 未完成过去时",
-            "背景（{v:imparfait}）+ {k:quand} + 突发事件（{v:passé composé}）",
-            "Et {k:si} on + {v:imparfait} ?（提议）；{k:si} + {v:imparfait} → 主句条件式（假设）；{v:venait} de + 不定式（过去的刚刚）"
+            "être → 词干 {v:ét}- + -ais、-ais、-ait、-ions、-iez、-aient",
+            "on / tout le monde → {v:était}（第三人称单数）"
           ],
           "ex": [
             [
-              "Il {v:pleuvait} {k:quand} je {v:suis sorti}.",
-              "我出门的时候正在下雨。",
-              "下雨是背景，出门是事件"
+              "Quand j'{v:étais} petit, nous {v:étions} toujours dehors en été.",
+              "我小时候，夏天我们总是待在外面。",
+              "être 词干 ét-：j'étais、nous étions"
             ],
             [
-              "Quand j'{v:étais} petit, j'{v:allais} à la mer chaque été.",
-              "我小时候每年夏天都去海边。",
-              "过去的习惯 → 未完成过去时"
+              "À ce moment-là, tout le monde {v:était} déjà prêt.",
+              "当时大家早就准备好了。",
+              "tout le monde 是语法单数 → était"
+            ]
+          ]
+        },
+        {
+          "id": "uses-past",
+          "tier": "core",
+          "group": "过去的核心用法",
+          "h": "描写过去的背景、状态与习惯",
+          "text": "未完成过去时呈现过去「当时的样子」，不强调动作的开始和结束。它用来描写过去的背景、环境、天气、时间、年龄、外貌和心情，也用来讲过去反复发生的习惯（常配 d'habitude、souvent、tous les jours、autrefois、quand j'étais petit）。",
+          "formula": [
+            "过去背景 / 天气 / 状态 / 年龄 / 外貌 / 心情 / 反复习惯 → 未完成过去时"
+          ],
+          "ex": [
+            [
+              "Quand j'{v:avais} dix ans, j'{v:allais} à la mer chaque été.",
+              "我十岁那阵子，每年夏天常去海边。",
+              "描写年龄与过去反复习惯"
             ],
             [
-              "Je {v:voulais} vous demander un petit service.",
-              "我想请您帮个小忙。",
-              "用 imparfait 让请求更委婉，并不是说「过去想」"
+              "Il {v:faisait} beau, le vent {v:soufflait} doucement et nous {v:étions} heureux.",
+              "那时天气晴朗，微风轻拂，我们都很开心。",
+              "描写过去的环境天气与心情状态"
+            ]
+          ]
+        },
+        {
+          "id": "imp-vs-pc",
+          "tier": "core",
+          "group": "过去的核心用法",
+          "h": "与复合过去时的基本分工",
+          "text": "讲过去的事时，未完成过去时铺设背景、状态或正在进行的动作，复合过去时讲推动情节的完整事件。常见结构包括背景被突发事件打断（未完成过去时 + {k:quand} + 复合过去时），也可以两动作同时持续（双未完成过去时）或先后发生（双复合过去时），完整辨析见「复合过去时和未完成过去时怎么搭配」。",
+          "formula": [
+            "背景 / 状态 / 进行中（未完成过去时）+ {k:quand} + 完整事件（复合过去时）"
+          ],
+          "ex": [
+            [
+              "Il {v:pleuvait} {k:quand} je {v:suis sorti} de la maison.",
+              "我走出家门时，外面正在下雨。",
+              "下雨是进行中的背景，出门是打断它的完整事件"
+            ],
+            [
+              "D'habitude, elle {v:prenait} le bus, mais hier elle {v:a pris} le métro.",
+              "她以前平时常坐公交，但昨天她坐了地铁。",
+              "过去习惯用未完成过去时，昨天单次事件用复合过去时"
+            ]
+          ]
+        },
+        {
+          "id": "ger-cer",
+          "tier": "advanced",
+          "group": "拼写死角",
+          "h": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "text": "为了保住 [ʒ] 和 [s] 的发音，-ger 动词在以 a 开头的词尾（-ais、-ait、-aient）前写 ge（je mangeais、ils voyageaient），-cer 动词把 c 写成 ç（je commençais、il plaçait）。在以 i 开头的词尾（-ions、-iez）前发音本身已是软音，不加 e 也不写 ç（nous mangions、vous commenciez）。",
+          "formula": [
+            "-ais / -ait / -aient（a 开头）：je mange{v:ais}、il commen{v:çait}",
+            "-ions / -iez（i 开头）：nous mang{v:ions}、vous commenc{v:iez}（不加 e / ç）"
+          ],
+          "ex": [
+            [
+              "Il mange{v:ait} vite, mais nous mang{v:ions} lentement.",
+              "那时他吃得很快，而我们吃得很慢。",
+              "-ger：-ait 前保留 e，-ions 前不加 e"
+            ],
+            [
+              "À l'époque, je commen{v:çais} à huit heures et vous commenc{v:iez} à neuf.",
+              "那时候我常八点开工，你们九点开工。",
+              "-cer：-ais 前写 ç，-iez 前写 c"
+            ]
+          ]
+        },
+        {
+          "id": "ier-yer",
+          "tier": "advanced",
+          "group": "拼写死角",
+          "h": "-ier / -yer / -iller 拼写变化",
+          "text": "词干以 i、y 或 ill 结尾的动词，在 nous 和 vous 形式保留完整词干后再直接接 -ions、-iez：-ier 动词出现双 i（nous étudiions、vous remerciiez），-yer 与 voir / croire 类保留 yi（nous croyions、vous voyiez、nous essayions），-iller 动词则是 ill 后再接 i（nous travaillions）。这些形式读起来常和现在时接近，写作时千万不能漏掉词尾里的 i。",
+          "formula": [
+            "-ier：étudi- + -{v:ions} → nous étudi{v:ions}（双 i）",
+            "-yer / voir / croire：croy- + -{v:ions} → nous croy{v:ions}（yi）；-iller：travaill- + -{v:ions} → nous travaill{v:ions}"
+          ],
+          "ex": [
+            [
+              "Avant, nous étudi{v:ions} le soir et vous travaill{v:iez} le matin.",
+              "以前我们常在晚上学习，你们在早上工作。",
+              "étudi- + -ions（双 i）；travaill- + -iez（ill + i）"
+            ],
+            [
+              "Quand nous étions jeunes, nous croy{v:ions} tout ce que nous voy{v:ions}.",
+              "我们年轻时，凡是看到的几乎都信。",
+              "croy- + -ions，voy- + -ions（保留 yi）"
+            ]
+          ]
+        },
+        {
+          "id": "polite-suggest",
+          "tier": "advanced",
+          "group": "不表示过去的用法",
+          "h": "礼貌缓冲与委婉提议",
+          "text": "未完成过去时也可以不表示过去，而是拉开语气距离。用 vouloir、venir 等动词的未完成过去时能让请求更客气（Je {v:voulais} vous demander…、Je {v:venais} vous parler de…），比直说 je veux 柔和得多。用 Et {k:si} + 未完成过去时 的问句可以委婉地提出建议（「要不我们……？」），口径与「条件式现在时」「复合过去时和未完成过去时怎么搭配」一致。",
+          "formula": [
+            "礼貌缓冲：Je {v:voulais} vous demander… / Je {v:venais} vous parler de…",
+            "委婉提议：Et {k:si} on + 未完成过去时 … ?"
+          ],
+          "ex": [
+            [
+              "Bonjour, je {v:voulais} vous demander un petit renseignement.",
+              "您好，我想向您打听一个小情况。",
+              "用 voulais 缓冲语气，并不是「过去想」"
             ],
             [
               "Et {k:si} on {v:allait} au cinéma ce soir ?",
-              "要不我们今晚去看电影？",
-              "Et si on + imparfait = 提议"
+              "要不我们今晚去看电影吧？",
+              "Et si on + 未完成过去时 = 委婉提议"
+            ]
+          ]
+        },
+        {
+          "id": "si-hypothese",
+          "tier": "advanced",
+          "group": "不表示过去的用法",
+          "h": "si + 未完成过去时：现在非真实假设",
+          "text": "表示与现在事实不符或不太可能实现的假设时，{k:si} 从句用未完成过去时，主句用条件式现在时（与「条件与假设全体系」「条件式现在时」一致）。注意 si 从句本身绝不用条件式。",
+          "formula": [
+            "{k:Si} + 未完成过去时 → 主句条件式现在时（si 后绝不用条件式）"
+          ],
+          "ex": [
+            [
+              "{k:Si} j'{v:avais} une voiture, je t'emmènerais à la gare.",
+              "要是我有车，我就开车送你去车站。",
+              "现在其实没车：si + avais → 主句条件式 emmènerais"
             ],
             [
-              "Il {v:venait} de sortir {k:quand} tu as appelé.",
-              "你打电话的时候他刚出门。",
-              "venir de 的 imparfait = 过去某时刻的「刚刚」"
+              "{k:Si} tu {v:habitais} plus près, on se verrait plus souvent.",
+              "要是你住得近一点，我们就能经常见面了。",
+              "si + habitais → 主句条件式 verrait"
+            ]
+          ]
+        },
+        {
+          "id": "impersonal-imp",
+          "tier": "detail",
+          "group": "无人称与过去近体",
+          "h": "无人称动词的未完成过去时",
+          "text": "无人称动词只有第三人称单数 il 形式。falloir 和 pleuvoir 没有现在时 nous 形式，未完成过去时直接记 il {v:fallait}、il {v:pleuvait}。il y a 和 il neige 照规则变为 il y {v:avait}、il {v:neigeait}（neiger 按 -ger 规则保留 e）。",
+          "formula": [
+            "falloir → il {v:fallait}；pleuvoir → il {v:pleuvait}",
+            "il y a → il y {v:avait}；neiger → il {v:neigeait}"
+          ],
+          "ex": [
+            [
+              "À cette époque, il {v:fallait} réserver des semaines à l'avance.",
+              "那时候总得提前好几周预订。",
+              "falloir 无 nous 形式，直接记 il fallait"
             ],
             [
-              "{k:Si} j'{v:avais} une voiture, je t'emmènerais.",
-              "要是我有车，我就开车送你。",
-              "si + imparfait = 现在不真实的假设，主句条件式"
+              "Ce matin-là, il y {v:avait} du brouillard et il {v:neigeait} légèrement.",
+              "那天早上起着雾，还飘着小雪。",
+              "il y avait 与 il neigeait"
+            ]
+          ]
+        },
+        {
+          "id": "past-periphrases",
+          "tier": "detail",
+          "group": "无人称与过去近体",
+          "h": "过去的「刚刚 / 将要 / 正在」",
+          "text": "在过去语境里表达「当时刚刚做了」「当时正打算做」「当时正在做」，分别把 venir de、aller 和 être en train de 放进未完成过去时，后面直接接动词不定式。",
+          "formula": [
+            "过去的刚刚：{v:venait} de + 不定式；过去的将要：{v:allait} + 不定式",
+            "过去的正在：{v:était} en train de + 不定式"
+          ],
+          "ex": [
+            [
+              "Il {v:venait} de sortir {k:quand} le téléphone a sonné.",
+              "电话响的时候，他刚出门不久。",
+              "venir de 的未完成过去时 = 当时刚刚"
+            ],
+            [
+              "J'{v:allais} t'appeler, et elle {v:était} en train de lire ton message.",
+              "我当时正要给你打电话，而她正在读你的消息。",
+              "allais + 不定式 = 当时正要；était en train de = 当时正在"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "imp-stem-endings",
+        "r1": "imp-vs-pc",
+        "t0": "ier-yer",
+        "t1": "ger-cer"
+      },
       "tables": [
         {
+          "title": "未完成过去时速查表",
+          "caption": "这个点最该记住的五行",
+          "role": "quickref",
+          "headers": [
+            "要点",
+            "记住这一行",
+            "例"
+          ],
+          "rows": [
+            [
+              "词干铁律",
+              "除 être 外，有 nous 形式的动词取现在时 nous 形式去 -ons",
+              "choisissons → choisiss-；faisons → fais-"
+            ],
+            [
+              "六人称词尾",
+              "-{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}（单数与复三同音）",
+              "je parl{v:ais}、nous parl{v:ions}、ils parl{v:aient}"
+            ],
+            [
+              "不规则与无人称",
+              "être → {v:ét-}；无 nous 形式的无人称直接记",
+              "j'{v:étais}、il {v:fallait}、il {v:pleuvait}"
+            ],
+            [
+              "两大拼写死角",
+              "-ger / -cer 遇 a 改；-ier / -yer / -iller 留词干接 -ions / -iez",
+              "il mange{v:ait} / nous mang{v:ions}；nous étudi{v:ions}"
+            ],
+            [
+              "过去核心分工",
+              "背景、状态、习惯与进行中（非过去还可礼貌 / 提议 / 假设）",
+              "Il {v:pleuvait} {k:quand} je suis sorti."
+            ]
+          ]
+        },
+        {
           "title": "未完成过去时变位",
-          "tag": "r0",
+          "tag": "imp-stem-endings",
           "headers": [
             "人称",
             "parler",
-            "finir",
+            "choisir",
             "faire",
             "être"
           ],
@@ -5067,87 +5762,50 @@
             [
               "je",
               "parl{v:ais}",
-              "finiss{v:ais}",
+              "choisiss{v:ais}",
               "fais{v:ais}",
               "ét{v:ais}"
             ],
             [
               "tu",
               "parl{v:ais}",
-              "finiss{v:ais}",
+              "choisiss{v:ais}",
               "fais{v:ais}",
               "ét{v:ais}"
             ],
             [
               "il / elle / on",
               "parl{v:ait}",
-              "finiss{v:ait}",
+              "choisiss{v:ait}",
               "fais{v:ait}",
               "ét{v:ait}"
             ],
             [
               "nous",
               "parl{v:ions}",
-              "finiss{v:ions}",
+              "choisiss{v:ions}",
               "fais{v:ions}",
               "ét{v:ions}"
             ],
             [
               "vous",
               "parl{v:iez}",
-              "finiss{v:iez}",
+              "choisiss{v:iez}",
               "fais{v:iez}",
               "ét{v:iez}"
             ],
             [
               "ils / elles",
               "parl{v:aient}",
-              "finiss{v:aient}",
+              "choisiss{v:aient}",
               "fais{v:aient}",
               "ét{v:aient}"
             ]
           ]
         },
         {
-          "title": "拼写死角：哪些人称会变",
-          "tag": "r0",
-          "headers": [
-            "动词类型",
-            "je / tu / il / ils（-ais、-ait、-aient）",
-            "nous / vous（-ions、-iez）"
-          ],
-          "rows": [
-            [
-              "-ger（manger）",
-              "je mange{v:ais}、ils mange{v:aient}",
-              "nous mang{v:ions}、vous mang{v:iez}"
-            ],
-            [
-              "-cer（commencer）",
-              "je commen{v:çais}、il commen{v:çait}",
-              "nous commenc{v:ions}"
-            ],
-            [
-              "-ier（étudier、oublier）",
-              "j'étudi{v:ais}",
-              "nous étudi{v:ions}、vous oubli{v:iez}（双 i）"
-            ],
-            [
-              "-yer / -oir（voir、croire、essayer）",
-              "je voy{v:ais}、il croy{v:ait}",
-              "nous croy{v:ions}、vous voy{v:iez}（yi）"
-            ],
-            [
-              "-iller / -gner（travailler、gagner）",
-              "je travaill{v:ais}",
-              "vous travaill{v:iez}、nous gagn{v:ions}"
-            ]
-          ],
-          "note": "nous étudiions / nous étudions、vous voyiez / vous voyez 读音几乎相同，只能靠拼写区分时态。"
-        },
-        {
           "title": "imparfait 与 passé composé 的分工",
-          "tag": "r1",
+          "tag": "imp-vs-pc",
           "headers": [
             "imparfait",
             "passé composé"
@@ -5167,154 +5825,675 @@
             ],
             [
               "没有明确界限的持续",
-              "有明确时长：J'{v:ai vécu} dix ans à Lyon."
+              "有明确时长的单次经历：J'{v:ai vécu} dix ans à Lyon."
             ]
           ]
+        },
+        {
+          "title": "拼写死角：哪些人称会变",
+          "caption": "形式均与本站变位表一致",
+          "tier": "advanced",
+          "headers": [
+            "动词类型",
+            "je / tu / il / ils（-ais、-ait、-aient）",
+            "nous / vous（-ions、-iez）"
+          ],
+          "rows": [
+            [
+              "-ger（manger）",
+              "je mange{v:ais}、ils mange{v:aient}",
+              "nous mang{v:ions}、vous mang{v:iez}"
+            ],
+            [
+              "-cer（commencer）",
+              "je commen{v:çais}、il commen{v:çait}",
+              "nous commenc{v:ions}、vous commenc{v:iez}"
+            ],
+            [
+              "-ier（étudier、remercier）",
+              "j'étudi{v:ais}、il remerci{v:ait}",
+              "nous étudi{v:ions}、vous remerci{v:iez}（双 i）"
+            ],
+            [
+              "-yer 与 -oy- 词干（essayer、voir、croire）",
+              "je voy{v:ais}、il croy{v:ait}、j'essay{v:ais}",
+              "nous croy{v:ions}、vous voy{v:iez}、nous essay{v:ions}（yi）"
+            ],
+            [
+              "-iller（travailler）",
+              "je travaill{v:ais}",
+              "nous travaill{v:ions}、vous travaill{v:iez}（ill + i）"
+            ]
+          ],
+          "note": "nous étudiions / nous étudions、vous voyiez / vous voyez 读音接近，写作时要靠拼写区分未完成过去时与现在时。"
         }
       ],
       "pitfalls": [
         {
-          "wrong": "Quand nous étions jeunes, nous étudions beaucoup.",
-          "right": "Quand nous étions jeunes, nous étudi{v:ions} beaucoup.",
-          "why": "nous étudions 是现在时，读音和未完成过去时几乎一样，写的时候就漏了一个 i。étudier 的词干 étudi- 加 -ions，所以有两个 i。",
-          "tag": "t0"
+          "wrong": "Hier soir, je regardais ce film avec Léa, puis nous avons dîné ensemble.",
+          "right": "Hier soir, j'{v:ai regardé} ce film avec Léa, puis nous avons dîné ensemble.",
+          "why": "这里完整叙述昨晚先后发生的两件单次事件，而不是铺设被打断的背景。叙述单独完成的事件链要用复合过去时；在过去叙事里，未完成过去时负责背景、进行中的动作或习惯。",
+          "tag": "imp-vs-pc"
         },
         {
           "wrong": "Quand il était petit, il mangait beaucoup de bonbons.",
           "right": "Quand il était petit, il mange{v:ait} beaucoup de bonbons.",
           "why": "直接加词尾 -ait。-ger 动词在 a 前要保留 e，才能读成 [ʒ]。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Hier soir, j'allais au cinéma avec Léa.",
-          "right": "Hier soir, je {v:suis allé} au cinéma avec Léa.",
-          "why": "想说昨晚发生过的一件事。用未完成过去时就变成了背景或习惯，读者会等后面的「事件」；单独一次完成的事用复合过去时。",
-          "tag": "r1"
-        },
-        {
-          "wrong": "Vous croiez que c'était facile ?",
-          "right": "Vous croy{v:iez} que c'était facile ?",
-          "why": "把 croire 当成 i 词干。nous croyons 的词干是 croy-，加 -iez 写成 croyiez。",
-          "tag": "t0"
+          "tag": "ger-cer"
         },
         {
           "wrong": "Nous commençions à huit heures et il commencait à neuf.",
           "right": "Nous commencions à huit heures et il commen{v:çait} à neuf.",
-          "why": "把 nous 形式的 c 照搬给 il。-cer 动词在 a 开头的词尾前要写 ç（commençait），在 i 前不用（commencions）。",
-          "tag": "t1"
+          "why": "把两个词尾的规则弄反了。-cer 动词在 a 开头的词尾前写 ç（commençait），在 i 开头的词尾前不写 ç（commencions）。",
+          "tag": "ger-cer"
+        },
+        {
+          "wrong": "Quand nous étions jeunes, nous étudions beaucoup.",
+          "right": "Quand nous étions jeunes, nous étudi{v:ions} beaucoup.",
+          "why": "nous étudions 是现在时，读音和未完成过去时接近，写的时候就漏了一个 i。étudier 的词干 étudi- 加 -ions，必须写两个 i。",
+          "tag": "ier-yer"
+        },
+        {
+          "wrong": "Vous croiez que c'était facile ?",
+          "right": "Vous croy{v:iez} que c'était facile ?",
+          "why": "把 croire 当成 i 词干。nous croyons 的词干是 croy-，加 -iez 应写作 croyiez。",
+          "tag": "ier-yer"
         },
         {
           "wrong": "Si j'aurais le temps, je viendrais.",
-          "right": "Si j'{v:avais} le temps, je viendrais.",
-          "why": "想表达「要是我有时间」，按中文「会有」把条件式放进 si 从句。表示现在不真实的假设时，si 后面用未完成过去时，条件式只在主句。",
-          "tag": "r1"
+          "right": "{k:Si} j'{v:avais} le temps, je viendrais.",
+          "why": "想表达「要是我有时间」，把条件式放进了 si 从句。表示现在不真实的假设时，si 后面用未完成过去时，条件式只在主句。",
+          "tag": "si-hypothese"
         }
       ],
-      "exceptions": [
-        "唯一的不规则词干：être → ét-（j'étais、nous étions）。",
-        "si + 未完成过去时的问句用来提建议：Et si on allait au cinéma ?",
-        "礼貌地提出请求：Je voulais vous demander un service、Je venais vous parler de…（比 je veux 更委婉）。",
-        "venir de、aller、être en train de 的未完成过去时讲过去的「刚刚、将要、正在」：Il venait de partir；J'allais t'appeler。",
-        "si + 未完成过去时 → 主句条件式：Si j'avais le temps, je viendrais。",
-        "双 i 和 yi：nous étudiions、vous oubliiez、nous riions、vous travailliez、nous croyions、vous voyiez、nous essayions。",
-        "无人称动词：il pleuvait、il fallait、il y avait、il neigeait。"
+      "pairs": [
+        {
+          "a": "Avant, il choisissait toujours le même menu.",
+          "b": "Avant, il partait toujours à six heures.",
+          "d": "词干来自现在时 nous：nous choisissons 带 -iss- → choisissait；nous partons 不带 -iss- → partait",
+          "tag": "imp-stem-endings"
+        },
+        {
+          "a": "Tous les samedis, il prenait le train pour Lyon.",
+          "b": "Samedi dernier, il a pris le train pour Lyon.",
+          "d": "tous les samedis 表示过去反复的习惯 → 未完成过去时 prenait；samedi dernier 是某一次完成的事件 → 复合过去时 a pris",
+          "tag": "imp-vs-pc"
+        },
+        {
+          "a": "En été, il nageait dans la rivière.",
+          "b": "En été, nous nagions dans la rivière.",
+          "d": "-ger 动词在 -ait（a 开头）前保留 e（nageait），在 -ions（i 开头）前不加 e（nagions）；-cer 动词同理（commençait / commencions）",
+          "tag": "ger-cer"
+        },
+        {
+          "a": "En ce moment, nous étudions l'histoire de France.",
+          "b": "À l'époque, nous étudiions l'histoire de France.",
+          "d": "现在时是 nous étudions（一个 i）；未完成过去时词干 étudi- 加 -ions → nous étudiions（两个 i）",
+          "tag": "ier-yer"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Quand j'étais enfant, nous habitions près de la rivière.", "g": "etre-stem" },
+        { "match": "À cette époque, mes collègues finissaient rarement avant vingt heures.", "g": "imp-stem-endings" },
+        { "match": "Quand vous étiez étudiants, vous faisiez souvent du bénévolat ?", "g": "imp-stem-endings" },
+        { "match": "Hier, dans le métro, je n'entendais pas bien ce que vous disiez à cause du bruit.", "g": "imp-stem-endings" },
+        { "match": "Pendant les longs hivers d'autrefois, mon grand-père buvait toujours une tisane avant de se coucher.", "g": "imp-stem-endings" },
+        { "match": "Autrefois, les voyageurs prenaient le bateau pour traverser la Manche.", "g": "imp-stem-endings" },
+        { "match": "Avant de venir à Bordeaux, je ne connaissais personne dans la région.", "g": "imp-stem-endings" },
+        { "match": "De notre ancien appartement, nous voyions les montagnes par temps clair.", "g": "ier-yer" },
+        { "match": "À vingt ans, ma tante écrivait chaque semaine à ses amis restés au village.", "g": "imp-stem-endings" },
+        { "match": "L'été dernier, quand nous étions en Bretagne, le soleil se couchait très tard.", "g": "etre-stem" },
+        { "match": "Pendant que nous choisissions nos plats, un ami d'enfance est entré dans le restaurant.", "g": "imp-stem-endings" },
+        { "match": "Avant l'arrivée d'Internet, beaucoup de gens lisaient le journal papier chaque matin.", "g": "imp-stem-endings" },
+        { "match": "Quand Julien vivait encore à Nantes, il venait dîner chez nous tous les dimanches.", "g": "imp-stem-endings" },
+        { "match": "Quand j'étais au lycée, notre professeur de physique réfléchait toujours quelques secondes avant de répondre.", "g": "imp-stem-endings" },
+        { "match": "Quand le spectacle a commencé, tout le monde étaient déjà assis dans la salle.", "g": "etre-stem" },
+        { "match": "Autrefois, les marins croyaient que la Terre était plate.", "g": "imp-stem-endings" },
+        { "match": "Avant, nous faisions du sport le dimanche.", "g": "imp-stem-endings" },
+        { "match": "Autrefois, ils prenaient le train tous les matins.", "g": "imp-stem-endings" },
+        { "match": "Nous dînions sur la terrasse quand l'orage a éclaté.", "g": "imp-vs-pc" },
+        { "match": "Je marchais tranquillement dans le parc quand, soudain, un chien a sauté devant moi.", "g": "imp-vs-pc" },
+        { "match": "Quand nous sommes sortis de la gare, il faisait déjà nuit et un vent glacé soufflait.", "g": "uses-past" },
+        { "match": "D'habitude, quand Claire travaillait au centre-ville, elle rentrait à pied, mais ce soir-là, elle a pris un taxi.", "g": "imp-vs-pc" },
+        { "match": "Ma sœur avait à peine six ans quand nous avons déménagé à Toulouse.", "g": "uses-past" },
+        { "match": "Il était presque minuit lorsque le dernier train est enfin arrivé.", "g": "uses-past" },
+        { "match": "Chaque été, nous allions en Espagne, mais en 2022 nous sommes partis en Italie.", "g": "imp-vs-pc" },
+        { "match": "Les témoins ont dit qu'au moment de l'accident, le conducteur roulait beaucoup trop vite.", "g": "uses-past" },
+        { "match": "Pendant que je préparais le dîner, les invités sont arrivés en avance.", "g": "imp-vs-pc" },
+        { "match": "Quand nous étions enfants, nos grands-parents nous racontaient des histoires chaque soir.", "g": "uses-past" },
+        { "match": "Il pleuvait déjà à verse quand nous avons quitté le musée.", "g": "imp-vs-pc" },
+        { "match": "Elle a dormi profondément quand l'alarme s'est déclenchée.", "g": "imp-vs-pc" },
+        { "match": "Nous nous promenions au bord du lac quand, tout à coup, il commençait à grêler.", "g": "imp-vs-pc" },
+        { "match": "Quand j'avais dix ans, j'allais à l'école à vélo tous les matins.", "g": "uses-past" },
+        { "match": "Je traversais la place quand j'ai reconnu un ancien camarade de classe.", "g": "imp-vs-pc" },
+        { "match": "Chaque dimanche, mon père achetait des croissants à la boulangerie.", "g": "uses-past" },
+        { "match": "Pendant que nous étudiions dans le salon, notre voisin jouait du piano.", "g": "ier-yer" },
+        { "match": "Quand vous étiez plus jeune, vous oubliiez souvent où vous aviez posé vos clés.", "g": "ier-yer" },
+        { "match": "À l'époque, nous vérifiions chaque facture à la main avant de la payer.", "g": "ier-yer" },
+        { "match": "Avant la fermeture du bistrot en 2019, les habitués appréciaient beaucoup sa terrasse calme.", "g": "ier-yer" },
+        { "match": "Autrefois, nous remerciions toujours nos hôtes par une lettre écrite à la main.", "g": "ier-yer" },
+        { "match": "Pendant que vous photographiiez le monument, votre sac est tombé par terre.", "g": "ier-yer" },
+        { "match": "Quand nous jouions dans la cour, nous crions si fort que les voisins fermaient leurs fenêtres.", "g": "ier-yer" },
+        { "match": "Quand Marc était au collège, il copiiait toujours ses poèmes dans un carnet bleu.", "g": "ier-yer" },
+        { "match": "Avant 2015, vous publiiez un article par semaine sur votre blog ?", "g": "ier-yer" },
+        { "match": "Avant, nous étudiions à la faculté de médecine.", "g": "ier-yer" },
+        { "match": "Dans mon ancien emploi, je commençais toujours ma journée à sept heures.", "g": "ger-cer" },
+        { "match": "Avant sa retraite, il y a dix ans, mon oncle voyageait souvent en Asie.", "g": "ger-cer" },
+        { "match": "Autrefois, les commerçants plaçaient leurs étals devant l'église chaque dimanche.", "g": "ger-cer" },
+        { "match": "Quand nous habitions en colocation, nous partagions les frais de courses.", "g": "ger-cer" },
+        { "match": "Ce soir-là, à cause du brouillard, vous avanciez très lentement sur la route.", "g": "ger-cer" },
+        { "match": "Avant le changement de propriétaire l'an dernier, on mangeait très bien dans cette brasserie.", "g": "ger-cer" },
+        { "match": "Il neigeait sans arrêt quand le train est entré en gare.", "g": "ger-cer" },
+        { "match": "Quand j'étais à l'école primaire, l'instituteur effaçait le tableau à la fin de chaque leçon.", "g": "ger-cer" },
+        { "match": "Autrefois, chaque été, nous nagions dans le lac avant le petit déjeuner.", "g": "ger-cer" },
+        { "match": "L'année dernière, à l'entraînement, tu lancais toujours le ballon avec beaucoup de précision.", "g": "ger-cer" },
+        { "match": "Quand vous habitiez ici, vous rangeiez toujours vos livres par couleur.", "g": "ger-cer" },
+        { "match": "Quand ils travaillaient à l'étranger, mes cousins déménagaient tous les trois ans.", "g": "ger-cer" },
+        { "match": "Pendant mes années à la mairie, nous remplacions chaque été les agents en congé.", "g": "ger-cer" },
+        { "match": "Autrefois, nous mangions à la cantine du lycée.", "g": "ger-cer" },
+        { "match": "Avant, je commençais toujours par un café.", "g": "ger-cer" },
+        { "match": "Quand nous étions petits, nous étudiions le piano.", "g": "ier-yer" },
+        { "match": "Ce courtisan flatteur cherchait constamment à plaire au monarque.", "g": "imp-stem-endings", "tier": "detail" },
+        { "match": "Son commentaire était trop allusif, personne n'a compris son ironie.", "g": "etre-stem", "tier": "detail" },
+        { "match": "Son visage épanoui rayonnait de pure joie.", "g": "imp-stem-endings" },
+        { "match": "Le blessé commençait à saigner abondamment.", "g": "ger-cer" },
+        { "match": "Son regard possessif trahissait sa jalousie inquiétante.", "g": "imp-stem-endings" },
+        { "match": "Le tapis retourné cachait une tache étrange en dessous.", "g": "imp-stem-endings" },
+        { "match": "Une multitude d'étoiles brillait dans le ciel nocturne.", "g": "imp-stem-endings" },
+        { "match": "Il avait la gorge nouée en attendant les résultats du concours.", "g": "imp-stem-endings" },
+        { "match": "Cet antiquaire vendait d'élégants miroirs d'époque.", "g": "imp-stem-endings" },
+        { "match": "Son excuse pour le retard manquait de crédibilité.", "g": "imp-stem-endings" },
+        { "match": "Le chat dormait au pied du lit toute la nuit.", "g": "imp-stem-endings" },
+        { "match": "On entendait ses sanglots dans le couloir.", "g": "imp-stem-endings" },
+        { "match": "Nous étions embarrassés, nous ne savions pas quoi faire.", "g": "imp-stem-endings" },
+        { "match": "Cette nouvelle l'attriste beaucoup plus qu'elle ne le pensait.", "g": "imp-stem-endings", "tier": "detail" },
+        { "match": "Elle pressentait un grand danger en entrant dans cette maison.", "g": "imp-stem-endings" },
+        { "match": "La joie irradiait de son visage rayonnant ce matin.", "g": "imp-stem-endings", "tier": "detail" },
+        { "match": "L'aristocratie possédait la plupart des terres du pays.", "g": "imp-stem-endings" },
+        { "match": "Ce trésor appartenait à l'ancien empire perdu.", "g": "imp-stem-endings" },
+        { "match": "Il pleuvait: je suis rentré trempé.", "drop": true },
+        { "match": "Il restait effaré devant tant de destruction soudaine.", "g": "imp-stem-endings", "tier": "detail" },
+        { "match": "La modulation de sa voix rendait son discours captivant.", "g": "imp-stem-endings", "tier": "detail" },
+        { "match": "On entendait des chuchotements mystérieux derrière la porte close.", "g": "imp-stem-endings" },
+        { "match": "Il neigeait fort au point que les routes étaient bloquées.", "g": "ger-cer" },
+        { "match": "L'homme corpulent portait avec peine sa valise très lourde.", "g": "imp-stem-endings", "tier": "detail" },
+        { "match": "Sa grand-mère était une aristocrate très connue à Paris.", "g": "etre-stem" },
+        { "match": "Il pleuvait de sorte que la randonnée a été annulée.", "g": "impersonal-imp" },
+        { "match": "Ce diamant brillait sous les projecteurs.", "g": "imp-stem-endings" },
+        { "match": "Elle cherchait un sparadrap dans la trousse.", "g": "imp-stem-endings" },
+        { "match": "Elle détestait que je regarde une jolie femme dans la rue!", "drop": true },
+        { "match": "Après cette course, il se sentait complètement lessivé et vide.", "g": "imp-stem-endings" }
       ]
     },
     "futur": {
+      "format": "tiered",
       "category": "tense",
-      "intro": "简单将来时表示将来的动作、计划、预测和承诺。它的构成只有一条：词干 + avoir 现在时的词尾（-{v:ai}、-{v:as}、-{v:a}、-{v:ons}、-{v:ez}、-{v:ont}），所有形式里都听得到 [r]。难点在三处：第一组动词的词干微调（j'appe{v:llerai}、j'ach{v:èterai}、j'{v:enverrai}）；二十来个必须背的不规则词干，尤其是双 rr 的 verr-、pourr-、courr-、mourr-、enverr-、acquerr-；以及用法上的两条对立——口语的最近将来时 aller + 不定式 vs 正式、承诺、远期的简单将来时，和 {k:quand} 指将来时主从句「双将来」（Quand tu {v:arriveras}…，不像英语 when you arrive），而条件 {k:si} 后绝不用将来时。",
-      "rulesPatch": [
+      "intro": "简单将来时表示将来的计划、预测、承诺与正式安排，所有形式里都听得到 [r] 音。先掌握核心层：规则不定式词干加统一词尾、最常用的不规则词干、三种将来表达的分工，以及条件 si 后不用将来时；进阶层补齐常见双 rr 词干、-er 动词词干微调、falloir / valoir / pleuvoir / recevoir 等词干、时间从句双将来以及将来时与条件式的区分；细节层补充 cueillir、prévoir / pourvoir、1990 年正字法与礼貌指令用法。",
+      "motto": "词尾统一，-re 去 e，不规则记词干；quand 跟将来，条件 si 不用；-ai 将来，-ais 条件",
+      "decide": [
+        "句中有条件从句的 si（如果）吗？ → 表示将来的条件时，si 后绝不用将来时，改用现在时；但间接疑问句的 si（是否）后可以用将来时",
+        "句中有 quand、lorsque、dès que、aussitôt que、tant que 引导将来的事吗？ → 主句表将来或为命令式时，时间从句也要用将来时，不用现在时",
+        "说的是确定计划或承诺，还是礼貌愿望或假设？ → 假设、礼貌愿望用条件式（-ais / -ions 等）；确定计划、承诺或预测用简单将来时（-ai / -ons 等）",
+        "选哪种将来表达？ → 口语眼前安排或马上发生多用近将来时（aller + 不定式），带明确时间词的现在时也可表已定将来；承诺、预测、正式书面和一连串计划多用简单将来时",
+        "确定用简单将来时后，先找词干：属于不规则词干（ser- / aur- / ir- / fer- / viendr- / verr- / pourr- / voudr- / devr- / saur- 等）就用不规则词干；否则用不定式（-re 去 -e；-eler / -eter / -oyer 等词干微调覆盖全部六个人称）",
+        "最后按主语加统一词尾：je -ai、tu -as、il / elle / on -a、nous -ons、vous -ez、ils / elles -ont"
+      ],
+      "walk": {
+        "s": "S'il fait beau demain, nous irons au parc, et quand nous rentrerons, je préparerai un gâteau.",
+        "z": "如果明天天气好，我们就去公园，等我们回来，我来做个蛋糕。",
+        "steps": [
+          [
+            "第一个从句说的是明天的天气，为什么 s'il 后面用 fait 而不是 fera？",
+            "这里的 si 表示条件（如果），条件从句里不用将来时，改用现在时 → fait"
+          ],
+          [
+            "主句动词是 aller，主语是 nous，简单将来时怎么变？",
+            "aller 是不规则词干 ir-，加上 nous 的词尾 -ons → nous irons"
+          ],
+          [
+            "quand 引导「等我们回来」，动词 rentrer 为什么也用将来时？",
+            "quand 引导将来的时间从句，主句表将来时，从句也要用将来时（不用现在时）→ nous rentrerons"
+          ],
+          [
+            "最后 préparer 的主语是 je，词尾是 -ai 还是 -ais？",
+            "这里说的是确定打算做的事，用简单将来时（不是条件式），不定式 préparer + -ai → je préparerai"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "简单将来时的构成和用法：① 词干：就是不定式本身（-re 动词去掉词尾 e：prendre → prendr-），再加 -ai、-as、-a、-ons、-ez、-ont——这组词尾就是 avoir 现在时的形式。所有将来时形式里都有一个 [r] 音，这是辨认它的标志。② 第一组的词干微调：-eler / -eter 的 appeler、jeter 双写：j'appe{v:llerai}、je je{v:tterai}；acheter、lever、geler 改 è：j'ach{v:èterai}、je l{v:èverai}（所有人称都变，因为后面的 e 不发音）；-oyer / -uyer 的 y 变 i：j'emplo{v:ierai}、j'essu{v:ierai}；-ayer 两可：j'essaierai / j'essayerai；envoyer、renvoyer 完全不规则：j'{v:enverrai}。espérer、préférer 传统写法保留 é：j'espérerai；1990 年正字法也接受 j'espèrerai。③ 用法分工：最近将来时 aller + 不定式 是口语首选，说眼前、已经定下或马上要发生的事（Je vais partir、Attention, tu vas tomber !）；简单将来时更正式，用于书面语、承诺、较远的预测和一连串的计划（Je t'appellerai demain、En 2050, la population vieillira）。带时间词的现在时也能表示将来：Je pars demain。",
+          "id": "futur-regular",
+          "tier": "core",
+          "group": "构成",
+          "h": "规则构成：带 r 词干 + 统一词尾",
+          "text": "简单将来时的规则构成只有一步：拿带 r 的动词不定式作词干（-re 动词先去掉词尾 -e，如 prendre → prendr-），再加统一的六个词尾 -{v:ai}、-{v:as}、-{v:a}、-{v:ons}、-{v:ez}、-{v:ont}。注意 -ai、-as、-a、-ont 的拼写同 avoir 现在时，但 nous、vous 只加词尾 -ons、-ez，不是整词 avons、avez。所有简单将来时形式里都听得到 [r] 音。",
           "formula": [
-            "不定式（-re 去 e）+ -{v:ai}、-{v:as}、-{v:a}、-{v:ons}、-{v:ez}、-{v:ont}",
-            "appeler → j'appe{v:llerai}；acheter → j'ach{v:èterai}；employer → j'emplo{v:ierai}；envoyer → j'{v:enverrai}",
-            "口语 / 眼前：{v:aller} + 不定式；正式 / 承诺 / 远期：简单将来时"
+            "不定式（-re 去 -e）+ -{v:ai}、-{v:as}、-{v:a}、-{v:ons}、-{v:ez}、-{v:ont}",
+            "词干末尾必带 r，所有形式均发 [r] 音"
           ],
           "ex": [
             [
-              "je parler{v:ai}, tu finir{v:as}, il prendr{v:a}",
-              "我将说，你将完成，他将拿",
-              "词干 = 不定式；prendre 去掉 e"
+              "Demain, je parler{v:ai} au directeur et tu finir{v:as} ton rapport.",
+              "明天我会跟经理谈，你将完成你的报告。",
+              "-er、-ir 直接用完整不定式加词尾"
             ],
             [
-              "Nous partir{v:ons} à l'aube.",
-              "我们将在黎明出发。",
-              "partir + -ons"
+              "Nous partir{v:ons} à l'aube et ils prendr{v:ont} le premier train.",
+              "我们将在黎明出发，他们会坐第一班火车。",
+              "prendre 去掉 -e 得词干 prendr-，加 -ont"
             ],
             [
-              "Je t'appe{v:llerai} ce soir et je t'{v:enverrai} le dossier.",
-              "我今晚给你打电话，并把材料发给你。",
-              "appeler 双写 ll；envoyer → enverr-"
-            ],
-            [
-              "Il ach{v:ètera} du pain et il essai{v:era} le nouveau vélo.",
-              "他会买面包，还会试试新自行车。",
-              "acheter → è；essayer → essaier-（也可 essayer-）"
-            ],
-            [
-              "Attention, tu {v:vas tomber} !",
-              "小心，你要摔倒了！",
-              "眼前马上要发生 → 最近将来时"
-            ],
-            [
-              "Je vous le promets : je ne {v:recommencerai} plus.",
-              "我向您保证：我再也不这样了。",
-              "承诺 → 简单将来时"
+              "Vous répondr{v:ez} à ce courriel dès demain matin ?",
+              "您明天一早会回复这封邮件吗？",
+              "répondre 去 -e 得 répondr-，加 -ez"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "约二十个常用动词的将来时词干不规则，但词尾完全不变，这些词干在条件式里也一样：① 最重要的十个：être → ser-，avoir → aur-，aller → ir-，faire → fer-，venir → viendr-（tenir → tiendr-），voir → verr-，pouvoir → pourr-，vouloir → voudr-，devoir → devr-，savoir → saur-。② 双 rr 六词（rr 要读出长一点的 [r]）：voir → {v:verr}-、pouvoir → {v:pourr}-、courir → {v:courr}-、mourir → {v:mourr}-、envoyer → {v:enverr}-、acquérir → {v:acquerr}-；对比 je courais（未完成过去时，一个 r）/ je courrai（将来时，两个 r）。③ 其他要记的：falloir → il faudra、valoir → il vaudra、pleuvoir → il pleuvra、recevoir → je recevrai、cueillir / accueillir → je cueillerai、j'accueillerai（按 -er 词尾）。④ 时间从句「双将来」：quand、lorsque、dès que、aussitôt que、tant que、une fois que 引出的动作如果发生在将来，从句也用将来时，主句用将来时或命令式：{k:Quand} tu {v:arriveras}, appelle-moi（英语说 when you arrive，法语不能用现在时）。⑤ 条件 si 不用将来时：{k:S'}il {v:fait} beau, nous sortirons；但「是否」的间接疑问 si 可以用：Je me demande s'il {v:viendra}。",
+          "id": "irreg-stems-core",
+          "tier": "core",
+          "group": "构成",
+          "h": "高频不规则词干",
+          "text": "这组最高频动词的将来时词干不规则，但六个人称的词尾完全不变（同一词干也用于条件式）：être → ser-、avoir → aur-、aller → ir-、faire → fer-、venir / tenir → viendr- / tiendr-、vouloir → voudr-、devoir → devr-、savoir → saur-（双 rr 词干归进阶层单独记）。",
           "formula": [
-            "不规则词干 + 同样的词尾：ser-、aur-、ir-、fer-、viendr-、verr-、pourr-、voudr-、devr-、saur-",
-            "双 rr：{v:verr}- / {v:pourr}- / {v:courr}- / {v:mourr}- / {v:enverr}- / {v:acquerr}-",
-            "{k:quand} / {k:dès que} / {k:lorsque} + 将来时 → 主句将来时 / 命令式；条件 {k:si} + 现在时"
+            "être → {v:ser}-、avoir → {v:aur}-、aller → {v:ir}-、faire → {v:fer}-",
+            "venir / tenir → {v:viendr}- / {v:tiendr}-、vouloir → {v:voudr}-、devoir → {v:devr}-、savoir → {v:saur}-"
           ],
           "ex": [
             [
-              "Demain, il {v:fera} beau.",
-              "明天天气会很好。",
-              "faire → fer- + a"
+              "Demain, il {v:fera} beau et nous {v:irons} à la plage.",
+              "明天天气会很好，我们将去海边。",
+              "faire → fer- + -a；aller → ir- + -ons"
             ],
             [
-              "Nous {v:irons} en Espagne cet été.",
-              "今年夏天我们要去西班牙。",
-              "aller → ir- + ons"
+              "Ils {v:seront} prêts à midi et tu {v:auras} toutes les réponses.",
+              "他们中午就会准备好，到时你会得到全部答复。",
+              "être → ser-，avoir → aur-"
             ],
             [
-              "On {v:verra} bien si tu {v:pourras} venir.",
-              "到时候看你能不能来吧。",
-              "voir → verr-，pouvoir → pourr-；「是否」的 si 可接将来时"
+              "Elle {v:viendra} samedi, et nous {v:saurons} vite ce qu'il {v:devra} faire.",
+              "她周六会来，我们很快就会知道他得做什么。",
+              "venir → viendr-，savoir → saur-，devoir → devr-"
+            ]
+          ]
+        },
+        {
+          "id": "futur-vs-proche",
+          "tier": "core",
+          "group": "核心用法与从句",
+          "h": "近将来时、现在时与简单将来时的分工",
+          "text": "法语表达将来有三种常用方式，各有侧重。口语里眼前的安排、已有迹象或马上要发生的事多用近将来时（{v:aller} 现在时 + 不定式，中间不加介词 à）；带有明确将来时间词的现在时常用来表达已经确定的行程（与「直陈式现在时」一致，并不算错）。简单将来时更正式，常用于书面语、承诺、远期预测和一连串将来计划。",
+          "formula": [
+            "眼前 / 马上 / 口语安排：{v:aller} + 不定式（不加 à）",
+            "已定近期行程：现在时 + 将来时间词；正式 / 承诺 / 远期预测：简单将来时"
+          ],
+          "ex": [
+            [
+              "Attention, tu {v:vas tomber} !",
+              "小心，你马上要摔倒了！",
+              "眼前即将发生 → 近将来时"
             ],
             [
-              "{k:Quand} tu {v:seras} grand, tu {v:comprendras}.",
-              "等你长大了，你就会明白。",
-              "quand 指将来 → 从句也用将来时"
+              "Je {v:pars} demain matin à huit heures, mes billets sont déjà pris.",
+              "我明天早上八点出发，车票已经买好了。",
+              "带明确时间词的现在时表已确定的将来"
             ],
             [
-              "{k:Dès qu'}il {v:saura} le résultat, il nous l'{v:enverra}.",
-              "他一知道结果就会发给我们。",
-              "dès que + 将来时；savoir → saur-，envoyer → enverr-"
+              "Je vous le promets : je ne {v:recommencerai} plus.",
+              "我向您保证：我再也不会这样了。",
+              "承诺与正式表态 → 简单将来时"
+            ]
+          ]
+        },
+        {
+          "id": "si-no-futur",
+          "tier": "core",
+          "group": "核心用法与从句",
+          "h": "条件 si 后不用将来时，间接疑问 si 可以",
+          "text": "表示「如果」的条件从句 {k:si} 后面绝不用简单将来时，即使指明天的事也改用现在时，主句用将来时、现在时或命令式（与「条件与假设全体系」「条件式现在时」一致）。但若 {k:si} 引导的是间接疑问句、意思是「是否」，后面完全可以用将来时。",
+          "formula": [
+            "条件 {k:si}（如果）+ 现在时 → 主句将来时 / 命令式",
+            "间接疑问 {k:si}（是否）+ 将来时（允许）"
+          ],
+          "ex": [
+            [
+              "{k:S'}il {v:fait} beau demain, nous sortirons marcher.",
+              "如果明天天气好，我们就出去散步。",
+              "条件 si 后改用现在时 fait，不用 fera"
             ],
             [
-              "{k:S'}il {v:pleut}, il {v:faudra} rester à la maison.",
-              "如果下雨，就得待在家里。",
-              "条件 si + 现在时；falloir → faudr-"
+              "Je me demande {k:s'}il {v:viendra} à la réunion de vendredi.",
+              "我不知道他周五会不会来开会。",
+              "间接疑问 si（是否）后可用将来时 viendra"
+            ]
+          ]
+        },
+        {
+          "id": "double-rr",
+          "tier": "advanced",
+          "group": "不规则词干与 -er 微调",
+          "h": "常见的双 rr 将来时词干",
+          "text": "一批高频动词的简单将来时词干带双 rr，最常见的有 voir → {v:verr}-、pouvoir → {v:pourr}-、envoyer / renvoyer → {v:enverr}- / {v:renverr}-，以及 courir → {v:courr}-、mourir → {v:mourr}-、acquérir → {v:acquerr}-（这几个词在仔细朗读时 [r] 可略长，以区分未完成过去时的单 r；而 verrai、pourrai、enverrai 通常只发单音、不读长）及它们的多数派生词（如 revoir → reverr-）。写作时注意和未完成过去时的单 r 区分：je courais（那时在跑）↔ je courrai（我将跑）。",
+          "formula": [
+            "{v:verr}-、{v:pourr}-、{v:courr}-、{v:mourr}-、{v:enverr}-、{v:acquerr}-（双 rr）",
+            "对比：je cour{v:ais}（未完成，单 r）↔ je courr{v:ai}（将来，双 rr）"
+          ],
+          "ex": [
+            [
+              "On {v:verra} demain si nous {v:pourrons} finir à temps.",
+              "明天再看我们能不能按时完成吧。",
+              "voir → verr-，pouvoir → pourr-"
+            ],
+            [
+              "Je vous {v:enverrai} le dossier lundi et je {v:courrai} à la poste.",
+              "我周一会把材料发给您，然后跑一趟邮局。",
+              "envoyer → enverr-，courir → courr-"
+            ]
+          ]
+        },
+        {
+          "id": "er-stems",
+          "tier": "advanced",
+          "group": "不规则词干与 -er 微调",
+          "h": "-er 动词的词干微调覆盖全部六人称",
+          "text": "第一组 -er 动词在现在时单数出现的词干微调，到了简单将来时会覆盖全部六个人称（包括 nous、vous）：appeler / jeter 及其派生词双写辅音（j'appe{v:llerai}、nous je{v:tterons}）；acheter / lever / geler 改写 è（j'ach{v:èterai}、nous l{v:èverons}）；-oyer / -uyer 把 y 变 i（j'emplo{v:ierai}、nous netto{v:ierons}）；-ayer 两种写法都可以（j'essaierai / j'essayerai，与「直陈式现在时」一致）。",
+          "formula": [
+            "appeler → j'appe{v:llerai} / nous appe{v:llerons}；acheter → j'ach{v:èterai} / nous ach{v:èterons}",
+            "-oyer / -uyer → y 变 i（j'emplo{v:ierai}）；-ayer → 两可（j'essai{v:erai} / j'essay{v:erai}）"
+          ],
+          "ex": [
+            [
+              "Je t'appe{v:llerai} ce soir et nous ach{v:èterons} les billets demain.",
+              "我今晚会给你打电话，我们明天会去买票。",
+              "appeler 全人称双写 ll；acheter 全人称改 è"
+            ],
+            [
+              "Il netto{v:iera} la terrasse et nous essai{v:erons} cette nouvelle recette.",
+              "他会打扫露台，我们会试试这道新菜谱。",
+              "-oyer 变 i；-ayer 可写 essaierons 或 essayerons"
+            ]
+          ]
+        },
+        {
+          "id": "other-irreg-stems",
+          "tier": "advanced",
+          "group": "不规则词干与 -er 微调",
+          "h": "falloir、valoir 与 recevoir 类",
+          "text": "另外几个常用动词的将来时词干也须熟记：无人称动词 falloir → il {v:faudra}、pleuvoir → il {v:pleuvra}；valoir → il {v:vaudra}（je vaudrai）；recevoir 及其同族（apercevoir、décevoir）去掉 oi 得词干 recevr- → je {v:recevrai}。",
+          "formula": [
+            "falloir → il {v:faudra}；valoir → il {v:vaudra}；pleuvoir → il {v:pleuvra}",
+            "recevoir → je {v:recevrai}、nous {v:recevrons}"
+          ],
+          "ex": [
+            [
+              "S'il {v:pleut} demain, il {v:faudra} prendre le métro.",
+              "如果明天下雨，就得坐地铁了。",
+              "falloir → il faudra（条件 si 后用现在时）"
+            ],
+            [
+              "Demain il {v:pleuvra} sur le nord, et nous {v:recevrons} le colis jeudi.",
+              "明天北部会下雨，我们周四将收到包裹。",
+              "pleuvoir → pleuvra，recevoir → recevrons"
+            ]
+          ]
+        },
+        {
+          "id": "quand-futur",
+          "tier": "advanced",
+          "group": "从句与语式区分",
+          "h": "指将来的时间从句也要用将来时",
+          "text": "当 {k:quand}、{k:lorsque}、{k:dès que}、{k:aussitôt que}、{k:tant que}、{k:une fois que} 引出的动作发生在将来（主句是将来时或命令式）时，时间从句本身也要用简单将来时（或先将来时），不能照英语或中文用现在时。",
+          "formula": [
+            "{k:quand} / {k:lorsque} / {k:dès que} / {k:tant que} + 将来时 → 主句将来时 / 命令式"
+          ],
+          "ex": [
+            [
+              "{k:Quand} tu {v:seras} grand, tu {v:comprendras} mieux cette histoire.",
+              "等你长大了，你就会更明白这件事。",
+              "quand 指将来 → 主从句都用将来时"
+            ],
+            [
+              "{k:Dès qu'}il {v:saura} le résultat, il nous le {v:dira}.",
+              "他一知道结果就会告诉我们。",
+              "dès que 指将来 → 从句用将来时 saura"
+            ]
+          ]
+        },
+        {
+          "id": "futur-vs-cond",
+          "tier": "advanced",
+          "group": "从句与语式区分",
+          "h": "区分简单将来时 -rai 与条件式 -rais",
+          "text": "第一人称单数简单将来时以 -{v:ai} 结尾，条件式现在时以 -{v:ais} 结尾（nous 则是 -{v:ons} 对比 -{v:ions}）。确定的计划、承诺与预测用简单将来时（je parlerai）；假设的结果（si + 未完成过去时主句）、愿望或礼貌请求用条件式（je parlerais、je voudrais，详见「条件式现在时」）。",
+          "formula": [
+            "确定计划 / 承诺 → 简单将来时（je parler{v:ai}、nous parler{v:ons}）",
+            "假设 / 礼貌愿望 → 条件式（je parler{v:ais}、nous parler{v:ions}）"
+          ],
+          "ex": [
+            [
+              "Demain, je vous {v:téléphonerai} sans faute.",
+              "明天我一定会给您打电话。",
+              "确定承诺 → 简单将来时 -ai"
+            ],
+            [
+              "Si j'avais plus de temps, je {v:voyagerais} davantage.",
+              "如果我有更多时间，我就会多去旅行。",
+              "假设结果 → 条件式 -ais"
+            ]
+          ]
+        },
+        {
+          "id": "cueillir-er-stem",
+          "tier": "detail",
+          "group": "正字法与特殊用法",
+          "h": "cueillir 家族将来时按 -er 构成",
+          "text": "cueillir、accueillir、recueillir 虽然是不定式以 -ir 结尾的第三组动词，但简单将来时把词尾的 i 换成 e，像第一组 -er 动词一样构成：je {v:cueillerai}、nous {v:accueillerons}。",
+          "formula": [
+            "cueillir → je {v:cueillerai}；accueillir → nous {v:accueillerons}"
+          ],
+          "ex": [
+            [
+              "Cet été, nous {v:cueillerons} des cerises dans le verger.",
+              "今年夏天我们将在果园里摘樱桃。",
+              "cueillir → cueiller- + -ons"
+            ],
+            [
+              "Demain soir, elle {v:accueillera} les invités à l'entrée.",
+              "明天晚上她会在入口处迎接客人。",
+              "accueillir → accueiller- + -a"
+            ]
+          ]
+        },
+        {
+          "id": "prevoir-single-r",
+          "tier": "detail",
+          "group": "正字法与特殊用法",
+          "h": "prévoir 与 pourvoir 只写单 r",
+          "text": "虽然 voir 和 revoir 的将来时词干是双 rr（verr-、reverr-），但 prévoir（预见、安排）和 pourvoir（供给）不跟 voir 双写 rr，而是直接用完整不定式词干，只写一个 r：je {v:prévoirai}、il {v:pourvoira}。",
+          "formula": [
+            "voir → je {v:verrai}（双 rr）；prévoir → je {v:prévoirai}、pourvoir → il {v:pourvoira}（单 r）"
+          ],
+          "ex": [
+            [
+              "Nous {v:prévoirons} des vêtements chauds pour la montagne.",
+              "我们会为进山准备保暖衣物。",
+              "prévoir 不双写 r → prévoirons"
+            ],
+            [
+              "La mairie {v:pourvoira} aux besoins matériels de l'école.",
+              "市政府将负责提供学校所需的物资。",
+              "pourvoir 同样保持单 r → pourvoira"
+            ]
+          ]
+        },
+        {
+          "id": "ortho-1990-futur",
+          "tier": "detail",
+          "group": "正字法与特殊用法",
+          "h": "1990 年正字法：espérer / préférer",
+          "text": "倒数第二个音节含 é 的 -er 动词（espérer、préférer、répéter 等），传统拼法在简单将来时保留 é（j'{v:espérerai}、nous {v:préférerons}）；1990 年正字法改革也接受改写为 è（j'{v:espèrerai}、nous {v:préfèrerons}），两种写法均正确且与本站变位表一致。",
+          "formula": [
+            "传统：j'esp{v:érerai}、je préf{v:érerai} = 1990 正字法：j'esp{v:èrerai}、je préf{v:èrerai}"
+          ],
+          "ex": [
+            [
+              "J'{v:espérerai} jusqu'au bout que tout se passe bien.",
+              "我会一直盼着一切顺利。",
+              "传统写法保留 é（也可写 j'espèrerai）"
+            ],
+            [
+              "Ils {v:préféreront} sans doute rentrer avant la nuit.",
+              "他们大概会更愿意在天黑前回去。",
+              "传统写法 préféreront，1990 正字法 préfèreront 也对"
+            ]
+          ]
+        },
+        {
+          "id": "futur-imperative",
+          "tier": "detail",
+          "group": "正字法与特殊用法",
+          "h": "简单将来时表礼貌指令或规定",
+          "text": "在日常叮嘱、书信或规章制度里，简单将来时可以代替命令式发出较温和的指令或规定，与「命令式和代词的位置」的语体替代用法相互呼应。",
+          "formula": [
+            "tu / vous + 简单将来时 = 温和叮嘱或正式规定"
+          ],
+          "ex": [
+            [
+              "Vous {v:fermerez} bien la porte en sortant.",
+              "您出去时请把门关好。",
+              "简单将来时代替命令式，语气更礼貌"
+            ],
+            [
+              "Tu {v:feras} attention en traversant ce carrefour.",
+              "过这个十字路口时你要小心点。",
+              "日常叮嘱用简单将来时"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "futur-regular",
+        "r1": "irreg-stems-core",
+        "t0": "quand-futur",
+        "t1": "futur-vs-cond",
+        "t2": "si-no-futur",
+        "t3": "futur-vs-proche"
+      },
       "tables": [
         {
-          "title": "将来时不规则词干",
-          "tag": "r1",
+          "title": "简单将来时速查表",
+          "caption": "这个点最该记住的五行",
+          "role": "quickref",
+          "headers": [
+            "要点",
+            "记住这一行",
+            "例"
+          ],
+          "rows": [
+            [
+              "规则词干",
+              "不定式本身（-re 去 -e）；词干末尾必带 r，全人称发 [r] 音",
+              "parler-、choisir-、prendr-"
+            ],
+            [
+              "六人称词尾",
+              "-{v:ai}、-{v:as}、-{v:a}、-{v:ons}、-{v:ez}、-{v:ont}",
+              "je parler{v:ai}、nous prendr{v:ons}、ils finir{v:ont}"
+            ],
+            [
+              "核心不规则词干",
+              "ser- / aur- / ir- / fer- / viendr- / voudr- / devr- / saur-",
+              "je {v:serai}、il {v:fera}、nous {v:irons}"
+            ],
+            [
+              "时间从句 vs 条件 si",
+              "指将来的 quand / dès que 用将来时；条件 si 改用现在时",
+              "{k:Quand} il {v:arrivera}… ↔ {k:S'}il {v:vient}…"
+            ],
+            [
+              "三种将来 & -rai / -rais",
+              "口语近将来 / 已定现在时 / 正式简单将来；-ai 将来、-ais 条件",
+              "je {v:vais partir} / je {v:partirai} ↔ je {v:partirais}"
+            ]
+          ]
+        },
+        {
+          "title": "最近将来时 vs 简单将来时",
+          "tag": "futur-vs-proche",
+          "headers": [
+            "",
+            "aller + 不定式",
+            "简单将来时"
+          ],
+          "rows": [
+            [
+              "语体",
+              "口语、日常对话",
+              "书面、正式、新闻"
+            ],
+            [
+              "时间感",
+              "眼前、马上、已有迹象",
+              "较远、不确定、一连串计划"
+            ],
+            [
+              "语气",
+              "已经决定或正在准备",
+              "承诺、预测、规定"
+            ],
+            [
+              "例",
+              "Regarde ces nuages, il {v:va pleuvoir}.",
+              "Demain, il {v:pleuvra} sur la Bretagne."
+            ]
+          ]
+        },
+        {
+          "title": "从句里能不能用将来时？",
+          "tag": "quand-futur",
+          "headers": [
+            "连词",
+            "指将来时从句用",
+            "例"
+          ],
+          "rows": [
+            [
+              "{k:quand} / {k:lorsque}",
+              "将来时",
+              "{k:Quand} il {v:arrivera}, on mangera."
+            ],
+            [
+              "{k:dès que} / {k:aussitôt que}",
+              "将来时 / 先将来时",
+              "{k:Dès que} tu {v:auras fini}, appelle-moi."
+            ],
+            [
+              "{k:tant que}",
+              "将来时",
+              "{k:Tant que} tu {v:seras} là, je serai tranquille."
+            ],
+            [
+              "条件 {k:si}",
+              "现在时（绝不用将来时）",
+              "{k:Si} tu {v:viens}, on sortira."
+            ],
+            [
+              "间接疑问 {k:si}（是否）",
+              "将来时可以",
+              "Je ne sais pas {k:s'}il {v:viendra}."
+            ]
+          ],
+          "note": "时间从句强调「先完成再发生」时用先将来时（如 Dès que tu auras fini，同样属于将来时态）。"
+        },
+        {
+          "title": "将来时不规则词干速查表",
+          "caption": "常用不规则动词，形式均与本站变位表一致",
+          "tier": "advanced",
           "headers": [
             "不定式",
             "词干",
-            "je",
+            "je（或 il）",
             "nous"
           ],
           "rows": [
@@ -5379,10 +6558,16 @@
               "nous {v:saurons}"
             ],
             [
-              "falloir / valoir / pleuvoir",
-              "faudr- / vaudr- / pleuvr-",
-              "il {v:faudra}",
-              "il {v:vaudra} / il {v:pleuvra}"
+              "valoir",
+              "vaudr-",
+              "il {v:vaudra}",
+              "nous {v:vaudrons}"
+            ],
+            [
+              "falloir / pleuvoir（无人称）",
+              "faudr- / pleuvr-",
+              "il {v:faudra} / il {v:pleuvra}",
+              "—"
             ],
             [
               "acquérir / cueillir",
@@ -5391,121 +6576,166 @@
               "nous {v:cueillerons}"
             ]
           ]
-        },
-        {
-          "title": "最近将来时 vs 简单将来时",
-          "tag": "r0",
-          "headers": [
-            "",
-            "aller + 不定式",
-            "简单将来时"
-          ],
-          "rows": [
-            [
-              "语体",
-              "口语、日常对话",
-              "书面、正式、新闻"
-            ],
-            [
-              "时间感",
-              "眼前、马上、已有迹象",
-              "较远、不确定、一连串的计划"
-            ],
-            [
-              "语气",
-              "已经决定或正在准备",
-              "承诺、预测、规定"
-            ],
-            [
-              "例",
-              "Regarde ces nuages, il {v:va pleuvoir}.",
-              "Demain, il {v:pleuvra} sur la Bretagne."
-            ]
-          ]
-        },
-        {
-          "title": "从句里能不能用将来时？",
-          "tag": "r1",
-          "headers": [
-            "连词",
-            "指将来时从句用",
-            "例"
-          ],
-          "rows": [
-            [
-              "{k:quand} / {k:lorsque}",
-              "将来时",
-              "{k:Quand} il {v:arrivera}, on mangera."
-            ],
-            [
-              "{k:dès que} / {k:aussitôt que}",
-              "将来时",
-              "{k:Dès que} tu {v:auras} fini, appelle-moi."
-            ],
-            [
-              "{k:tant que}",
-              "将来时",
-              "{k:Tant que} tu {v:seras} là, je serai tranquille."
-            ],
-            [
-              "条件 {k:si}",
-              "现在时（绝不用将来时）",
-              "{k:Si} tu {v:viens}, on sortira."
-            ],
-            [
-              "间接疑问 {k:si}（是否）",
-              "将来时可以",
-              "Je ne sais pas {k:s'}il {v:viendra}."
-            ]
-          ]
         }
       ],
       "pitfalls": [
         {
-          "wrong": "Quand tu arrives à la gare demain, appelle-moi.",
-          "right": "Quand tu {v:arriveras} à la gare demain, appelle-moi.",
-          "why": "照英语 when you arrive 或中文「你到了」用现在时。法语里 quand 引出的动作发生在将来，就要用将来时。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Demain, je vous téléphonerais sans faute.",
-          "right": "Demain, je vous {v:téléphonerai} sans faute.",
-          "why": "-rai（将来）和 -rais（条件）读音接近，多写了一个 s。确定的承诺用将来时 -rai；-rais 是条件式，表示「要是……就会」。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "S'il fera beau, nous irons à la plage.",
-          "right": "S'il {v:fait} beau, nous irons à la plage.",
+          "wrong": "S'il fera beau demain, nous irons à la plage.",
+          "right": "{k:S'}il {v:fait} beau demain, nous irons à la plage.",
           "why": "按中文「如果明天会天晴」把将来时放进 si 从句。表示条件的 si 后面用现在时，将来时只出现在主句。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "Je vous envoierai le contrat lundi.",
-          "right": "Je vous {v:enverrai} le contrat lundi.",
-          "why": "按 -oyer 动词的规律（employer → j'emploierai）类推。envoyer 和 renvoyer 是例外，词干是 enverr-。",
-          "tag": "r1"
+          "tag": "si-no-futur"
         },
         {
           "wrong": "Je pourai venir demain.",
           "right": "Je {v:pourrai} venir demain.",
-          "why": "照发音只写了一个 r。pouvoir、voir、courir、mourir、envoyer、acquérir 的将来时词干都是双 rr。",
-          "tag": "r1"
+          "why": "照发音只写了一个 r。pouvoir、voir、courir、mourir、envoyer、acquérir 等常见动词的将来时词干都是双 rr。",
+          "tag": "double-rr"
+        },
+        {
+          "wrong": "Je vous envoierai le contrat lundi.",
+          "right": "Je vous {v:enverrai} le contrat lundi.",
+          "why": "按 -oyer 动词的规律（employer → j'emploierai）类推。envoyer 和 renvoyer 是例外，词干为双 rr 的 enverr- / renverr-。",
+          "tag": "double-rr"
+        },
+        {
+          "wrong": "Quand tu arrives à la gare demain, appelle-moi.",
+          "right": "{k:Quand} tu {v:arriveras} à la gare demain, appelle-moi.",
+          "why": "照英语 when you arrive 或中文「明天你到了」用现在时。这里有明确将来语境 demain（不是经常性习惯），quand 从句必须用将来时。",
+          "tag": "quand-futur"
         },
         {
           "wrong": "Dès qu'il arrive la semaine prochaine, nous commencerons.",
-          "right": "Dès qu'il {v:arrivera} la semaine prochaine, nous commencerons.",
-          "why": "只在 quand 后面记住了将来时。dès que、lorsque、aussitôt que、tant que 指将来时同样要用将来时。",
-          "tag": "t0"
+          "right": "{k:Dès qu'}il {v:arrivera} la semaine prochaine, nous commencerons.",
+          "why": "只在 quand 后记住了将来时。dès que、lorsque、aussitôt que、tant que 指向明确的将来（la semaine prochaine）时同样要用将来时。",
+          "tag": "quand-futur"
+        },
+        {
+          "wrong": "Demain, je vous téléphonerais sans faute.",
+          "right": "Demain, je vous {v:téléphonerai} sans faute.",
+          "why": "-rai（将来）和 -rais（条件）读音接近，多写了一个 s。确定的承诺用简单将来时 -rai；-rais 是条件式，用于假设或委婉愿望。",
+          "tag": "futur-vs-cond"
         }
       ],
-      "exceptions": [
-        "-eler / -eter 动词双写辅音：j'appellerai、je jetterai；acheter、lever 改 è：j'achèterai、je lèverai。",
-        "-yer 动词 y 变 i：je paierai（也写 payerai）、j'essaierai（也写 essayerai）、j'emploierai、je nettoierai；envoyer → j'enverrai。",
-        "-é- + 辅音 + er 的动词保留 é（传统写法）或写 è（1990 年正字法）：j'espérerai / j'espèrerai、je préférerai / je préfèrerai。",
-        "双 rr 六词：verrai、pourrai、courrai、mourrai、enverrai、acquerrai。",
-        "cueillir、accueillir、recueillir 按 -er 动词构成：je cueillerai、j'accueillerai。",
-        "将来时也表示礼貌的命令或规定：Vous fermerez la porte en sortant。",
-        "时间从句双将来：quand、lorsque、dès que、aussitôt que、tant que、une fois que + 将来时（或先将来时）。"
+      "pairs": [
+        {
+          "a": "Ce soir, nous allons dîner chez mes parents.",
+          "b": "Ce soir, nous dînerons chez mes parents.",
+          "d": "allons dîner（近将来时）偏口语，常用于眼前的安排；dînerons（简单将来时）偏书面，也适合接一连串将来动作",
+          "tag": "futur-vs-proche"
+        },
+        {
+          "a": "Je serai ravi s'il vient samedi.",
+          "b": "Je me demande s'il viendra samedi.",
+          "d": "前句的 si 是「如果」（条件），后面不用将来时；后句的 si 是「是否」（间接问句），后面可以用将来时",
+          "tag": "si-no-futur"
+        },
+        {
+          "a": "Si tu rentres ce soir, appelle-moi.",
+          "b": "Quand tu rentreras ce soir, appelle-moi.",
+          "d": "条件从句 si 后面不用将来时，改用现在时；时间从句 quand 引导将来的事，要用将来时",
+          "tag": "quand-futur"
+        },
+        {
+          "a": "Je serai ravi de vous revoir.",
+          "b": "Je serais ravi de vous revoir.",
+          "d": "只差一个 s：serai 是简单将来时，表示确定会再见；serais 是条件式，表示委婉的愿望",
+          "tag": "futur-vs-cond"
+        }
+      ],
+      "drillPatches": [
+        { "match": "C'est prévu dans le contrat : les locataires rendront les clés le 30 juin.", "g": "futur-regular" },
+        { "match": "Ne t'inquiète pas, tu réussiras facilement cet examen.", "g": "futur-regular" },
+        { "match": "L'année prochaine, nous étudierons l'histoire de l'art moderne.", "g": "futur-regular" },
+        { "match": "Avant l'arrivée des invités, nous nettoierons toute la terrasse.", "g": "er-stems" },
+        { "match": "Dimanche prochain, tout le monde participera à la course du quartier.", "g": "futur-regular" },
+        { "match": "À la fin du concert, le public sortira par la porte nord.", "g": "futur-regular" },
+        { "match": "Un jour, j'achèterai une petite maison près de la mer.", "g": "er-stems" },
+        { "match": "Dès que la pluie s'arrêtera, nous mettrons les valises dans le coffre.", "g": "futur-regular" },
+        { "match": "Je t'appellerai dès que le train arrivera en gare.", "g": "er-stems" },
+        { "match": "Quand vous sortirez du théâtre, nous vous attenderons devant l'entrée principale.", "g": "futur-regular" },
+        { "match": "Je n'oublierai jamais ce voyage en Bretagne.", "g": "futur-regular" },
+        { "match": "Ils choisiront un autre hôtel.", "g": "futur-regular" },
+        { "match": "Après l'opération, il ne pourra pas faire de sport pendant un mois.", "g": "double-rr" },
+        { "match": "Nous verrons bien ce que le jury décidera demain.", "g": "double-rr" },
+        { "match": "À la fin du stage, les étudiants sauront rédiger un rapport complet.", "g": "irreg-stems-core" },
+        { "match": "Les travaux commencent lundi : les automobilistes devront faire un détour.", "g": "irreg-stems-core" },
+        { "match": "Dans vingt ans, ces quartiers seront méconnaissables.", "g": "irreg-stems-core" },
+        { "match": "Pour obtenir ce visa, il faudra fournir une attestation d'assurance.", "g": "other-irreg-stems" },
+        { "match": "Quand mes cousins du Québec seront en vacances cet été, ils viendront nous voir à Bordeaux.", "g": "irreg-stems-core" },
+        { "match": "Je suis certain qu'elle ne voudra jamais vendre cette librairie.", "g": "irreg-stems-core" },
+        { "match": "À ce rythme-là, tu auras bientôt assez d'économies pour ouvrir ton atelier.", "g": "irreg-stems-core" },
+        { "match": "Quand les routes seront dégagées, nous allerons chez mes grands-parents.", "g": "irreg-stems-core" },
+        { "match": "Quand le beau temps reviendra, les enfants fairont un pique-nique dans le parc.", "g": "irreg-stems-core" },
+        { "match": "Sans carte d'identité, vous ne pourrez pas monter dans l'avion.", "g": "double-rr" },
+        { "match": "Nous irons à la montagne et nous ferons du ski.", "g": "irreg-stems-core" },
+        { "match": "Quand tu seras devant la gare tout à l'heure, envoie-moi un message.", "g": "quand-futur" },
+        { "match": "Je te rendrai ce dossier demain, quand nous aurons un moment calme.", "g": "quand-futur" },
+        { "match": "Quand tu habiteras à Toulouse l'an prochain, je viendrai souvent te voir.", "g": "quand-futur" },
+        { "match": "Quand les invités arriveront ce soir, nous servirons l'apéritif dans le jardin.", "g": "quand-futur" },
+        { "match": "Quand vous irez à Lyon le mois prochain, n'oubliez pas de visiter la vieille ville.", "g": "quand-futur" },
+        { "match": "Quand le rapport est prêt vendredi, le directeur vous l'enverra.", "g": "quand-futur" },
+        { "match": "Quand il fera moins chaud ce soir, nous irons marcher au bord du canal.", "g": "quand-futur" },
+        { "match": "Demain, quand le magasin ouvrira, les clients entreront aussitôt.", "g": "quand-futur" },
+        { "match": "Si tu as besoin d'un coup de main samedi, je viendrai t'aider.", "g": "futur-vs-cond" },
+        { "match": "Si j'avais un grand jardin, je planterais des arbres fruitiers dès ce printemps.", "g": "futur-vs-cond" },
+        { "match": "Bonjour, je voudrais un jus d'orange pressé, s'il vous plaît.", "g": "futur-vs-cond" },
+        { "match": "C'est promis : dès demain, je parlerai au directeur de votre demande.", "g": "futur-vs-cond" },
+        { "match": "Si nous prenions le train de nuit ce soir, nous arriverions à l'aube.", "g": "futur-vs-cond" },
+        { "match": "Quand les billets seront en vente lundi, je te réserverai deux places.", "g": "futur-vs-cond" },
+        { "match": "Quand tu reviendras de vacances, je te raconterais toute l'histoire.", "g": "futur-vs-cond" },
+        { "match": "Si j'habitais près de la mer, je nagerai tous les matins.", "g": "futur-vs-cond" },
+        { "match": "Tu peux compter sur moi : je ne dirai rien à personne.", "g": "futur-vs-cond" },
+        { "match": "S'il faisait beau demain, j'irais à la plage.", "g": "futur-vs-cond" },
+        { "match": "S'il pleut demain après-midi, le concert aura lieu à l'intérieur.", "g": "si-no-futur" },
+        { "match": "Nous partirons plus tôt si la circulation est difficile demain matin.", "g": "si-no-futur" },
+        { "match": "Je ne sais pas s'il fera beau la semaine prochaine.", "g": "si-no-futur" },
+        { "match": "Dis-moi si tu pourras venir à la réunion de vendredi.", "g": "si-no-futur" },
+        { "match": "Si vous avez le temps demain, passez prendre un thé à la maison.", "g": "si-no-futur" },
+        { "match": "Je me demande si le temps sera meilleur le week-end prochain.", "g": "si-no-futur" },
+        { "match": "Si vous suivrez cette avenue jusqu'au bout, vous arriverez directement à la gare.", "g": "si-no-futur" },
+        { "match": "Si tu auras froid ce soir, prends ma veste.", "g": "si-no-futur" },
+        { "match": "Je ne sais pas si nous aurons assez de chaises pour tous les invités.", "g": "si-no-futur" },
+        { "match": "Je ne sais pas s'il viendra demain.", "g": "si-no-futur" },
+        { "match": "Attention, le verre déborde : l'eau va couler sur la table !", "g": "futur-vs-proche" },
+        { "match": "Ce soir, je suis trop fatigué : je ne vais pas sortir.", "g": "futur-vs-proche" },
+        { "match": "Il est déjà minuit : je vais me coucher.", "g": "futur-vs-proche" },
+        { "match": "Dans son discours de demain, le maire présentera le budget, puis il répondra aux questions des habitants.", "g": "futur-vs-proche" },
+        { "match": "C'est confirmé, nos billets sont pris : nous partons demain matin à sept heures.", "g": "futur-vs-proche" },
+        { "match": "Regarde ces gros nuages noirs : il va pleuvoir d'un moment à l'autre !", "g": "futur-vs-proche" },
+        { "match": "Lors de la cérémonie de lundi, la présidente prononcera un discours, puis elle remettra les prix aux lauréats.", "g": "futur-vs-proche" },
+        { "match": "Dépêche-toi, le bus va à partir dans deux minutes !", "g": "futur-vs-proche" },
+        { "match": "Mon avion décolle demain à six heures du matin.", "g": "futur-vs-proche" },
+        { "match": "Demain, j'écrirai à mon ancien professeur.", "g": "futur-vs-proche" },
+        { "match": "Il touchera de l'argent chaque mois grâce à cette rente.", "g": "futur-regular", "tier": "detail" },
+        { "match": "Mais oui, rassure-toi, tout ira bien !", "g": "irreg-stems-core" },
+        { "match": "Nous passerons l'après-midi sur la plage de sable fin.", "g": "futur-regular" },
+        { "match": "Les cours reprendront après les vacances de printemps.", "g": "futur-regular" },
+        { "match": "Le troisième tome sortira en librairie au printemps prochain.", "g": "futur-regular" },
+        { "match": "Deux bouteilles d'eau suffiront pour la randonnée d'aujourd'hui.", "g": "futur-regular" },
+        { "match": "Cela va cicatriser assez vite, elle n'aura pas de cicatrice (pas de marque).", "drop": true },
+        { "match": "L'exposition de photos fermera ses portes dimanche prochain.", "g": "futur-regular" },
+        { "match": "Cela créera des problèmes, notamment celui de...", "drop": true },
+        { "match": "En bref, je dirai que cette affaire...", "drop": true },
+        { "match": "Nous irons en ferry depuis Marseille pour traverser la Méditerranée.", "g": "irreg-stems-core" },
+        { "match": "Quand elle arrivera à Bombay, il y aura des formalités de douane à la frontière.", "g": "quand-futur" },
+        { "match": "Ce sera pour une autre fois!", "g": "irreg-stems-core" },
+        { "match": "L'agrandissement coûtera assez cher.", "g": "futur-regular" },
+        { "match": "Au bout de la rue, tu verras une boulangerie artisanale.", "g": "double-rr" },
+        { "match": "Je sortirai, quoique la pluie n'ait pas cessé.", "g": "futur-regular", "tier": "detail" },
+        { "match": "Pendant les vacances, nous visiterons trois pays européens.", "g": "futur-regular" },
+        { "match": "Le comité directeur prendra la décision demain.", "g": "futur-regular" },
+        { "match": "Comme il est malade, il ne viendra pas travailler aujourd'hui.", "g": "irreg-stems-core" },
+        { "match": "Son nouveau roman paraîtra en septembre.", "g": "futur-regular" },
+        { "match": "Je rappellerai plus tard.", "g": "er-stems" },
+        { "match": "N'insiste pas, inutile d'insister, je ne viendrai pas.", "g": "irreg-stems-core" },
+        { "match": "Cette soirée restera un moment mémorable pour nous tous.", "g": "futur-regular" },
+        { "match": "Si ce restaurant est plein, nous irons manger ailleurs ce soir.", "g": "irreg-stems-core" },
+        { "match": "Nous atteindrons Paris à midi.", "g": "futur-regular" },
+        { "match": "Doué(e) d'un réel sens commercial, vous saurez convaincre vos interlocuteurs.", "drop": true },
+        { "match": "Demandez des explications au maître d'hôtel, qui prendra la commande.", "g": "futur-regular" },
+        { "match": "Sa personnalité est en train de se forger et bientôt, elle s'affirmera.", "g": "futur-regular" },
+        { "match": "En second lieu, nous examinerons les propositions du comité technique.", "g": "futur-regular", "tier": "detail" },
+        { "match": "La promulgation de cette loi interviendra la semaine prochaine.", "g": "irreg-stems-core", "tier": "detail" }
       ]
     },
     "pronoms-objet": {
@@ -6667,167 +7897,376 @@
       ]
     },
     "imperatif": {
+      "format": "tiered",
       "category": "tense",
-      "intro": "命令式只有 tu、nous、vous 三个人称，不带主语，形式基本就是现在时。难点全在细节：tu 式什么时候去掉 -s（{v:Parle} !、{v:Va} !、{v:Ouvre} !、{v:Aie} !），什么时候在 y / en 前把 -s 补回来（{v:Vas}-{c:y} !、{v:Parles}-{c:en} !），而 Va en France !、Va en chercher ! 又不补；四个不规则动词，尤其是公文信函里的 {v:Veuillez} … ；以及代词的位置：肯定式放在动词后、me / te 变 moi / toi（遇 en 却省音成 Donne-{c:m'en}），否定式一律回到动词前。",
-      "rulesPatch": [
+      "intro": "命令式只有 tu、nous、vous 三个人称，不带主语，用来发出指令、请求或提议，形式大多借用直陈式现在时。先掌握核心层：三个人称去主语与第二、三组 tu 留 -s，-er / aller / ouvrir 类 tu 去 -s，四个核心不规则命令式，以及肯定命令式的单代词后置；进阶层攻克紧跟 y / en 补回 -s、肯定双代词顺序、否定命令式代词前置、代词式动词命令式与 moi / toi 遇 en 省音；细节层补充介词 en 与不定式前的边界、公文 Veuillez 与 Ne m'en veux pas，以及不定式和简单将来时的替代用法。",
+      "motto": "-er / va / ouvre 去 s，接 y / en 补回；肯定代词后置（直先间、moi / toi），否定放回前",
+      "decide": [
+        "先定对象（tu / nous / vous）并去掉主语 → 看是不是四个核心不规则动词：être（sois / soyons / soyez）、avoir（aie / ayons / ayez）、savoir（sache / sachons / sachez）、vouloir（正式礼貌请求多用 veuillez）",
+        "是规则变化时，取直陈式现在时的 tu / nous / vous 形式 → 检查 tu 形式去不去 -s：-er 动词、aller（va）以及现在时照 -er 变的 ouvrir / offrir / couvrir / découvrir / souffrir / cueillir 去掉 -s；第二组与绝大多数第三组保留 -s（Finis !、Prends !）",
+        "带宾语代词或自反代词时，先分肯定与否定 → 肯定命令式把代词放动词后并加连字符，me / te 在末尾变 moi / toi（遇 en 省音为 m' / t'，如 Donne-m'en !）；否定命令式把代词放回动词前、去连字符，形式和语序同陈述句（Ne m'appelle pas !）",
+        "是肯定命令式，且动词刚去掉了 -s、后面紧跟代词 y 或 en 吗？ → 为连读必须补回 -s 并加连字符（Vas-y !、Parles-en !）；否定式 y / en 移到动词前不补 -s，介词 en 或属于后面不定式的 en / y 也不补 -s",
+        "有两个宾语代词连用吗？ → 肯定命令式顺序固定为「动词 – 直宾（le / la / les）– 间宾（moi / toi / lui / nous / vous / leur）– y – en」；否定命令式恢复陈述句五栏语序"
+      ],
+      "walk": {
+        "s": "Sois calme, ne t'inquiète pas : ouvre ce dossier et parles-en au directeur.",
+        "z": "冷静点，别担心：打开这份文件，然后跟主任谈谈这件事。",
+        "steps": [
+          [
+            "这四个命令式都没有主语，怎么判断是对谁说的？",
+            "从自反代词 t'（te）以及 sois、ouvre、parles 可以看出对象都是 tu；命令式只有 tu、nous、vous 三个人称，一律不写主语"
+          ],
+          [
+            "为什么写 Sois calme 而不是 Es calme？",
+            "être 的命令式是不规则形式（sois、soyons、soyez），不取直陈式现在时 tu es，所以 tu 形式用 Sois"
+          ],
+          [
+            "代动词 s'inquiéter 在否定命令式里怎么排顺序？",
+            "否定命令式里自反代词留在动词前面、不加连字符，也不变 toi；te 在元音前省音 → ne t'inquiète pas"
+          ],
+          [
+            "ouvrir 以 -ir 结尾，为什么 ouvre 后面没有 -s？",
+            "ouvrir、offrir 这类动词的现在时像 -er 动词一样变化（tu ouvres），因此命令式 tu 形式也要去掉词尾 -s → ouvre"
+          ],
+          [
+            "parler 是 -er 动词，为什么 parles-en 这里又带上了 -s？",
+            "肯定命令式里代词 en 放在动词后并加连字符；去 -s 的 tu 形式后面紧跟 y 或 en 时，为了连读必须补回 -s → parles-en"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "命令式只有三个人称：tu、nous（我们一起……吧）、vous（您 / 你们），没有主语。构成：直接用现在时的对应形式。① 去 -s 铁律：tu 式现在时以 -es 或 -as 结尾的，命令式去掉 -s：所有 -er 动词（tu parles → Parle !），aller（tu vas → Va !），现在时像 -er 动词的 ouvrir、offrir、couvrir、souffrir、cueillir（Ouvre !、Offre !、Souffre !、Cueille !），以及不规则的 savoir → Sache !、avoir → Aie !。② 保留 -s：其他第三组和第二组动词以 -is、-ds、-s 结尾，原样保留：Finis !、Prends !、Fais !、Viens !、Dis !、Bois !。③ 补回 -s：去掉了 -s 的 tu 式，后面紧跟代词 y 或 en 时，为了连读要把 -s 加回来并加连字符：{v:Vas}-y !、{v:Parles}-en !、{v:Manges}-en !、{v:Profites}-en !、{v:Offres}-en !、Penses-y !。④ 不补 -s：en 是介词（Va en France !），或者 en / y 属于后面的不定式而不依附命令式动词（Va en chercher !、Ose y aller !——en 是 chercher 的宾语，所以中间没有连字符），都不加 -s。",
+          "id": "imp-basic",
+          "tier": "core",
+          "group": "构成与动词形式",
+          "h": "三个人称去主语，第二、三组 tu 留 -s",
+          "text": "命令式只有 tu、nous（我们一起……吧）和 vous（您 / 你们）三个人称，不带主语代词，直接借用直陈式现在时的对应形式。第二组动词和绝大多数第三组动词的 tu 形式原样保留词尾 -s（Finis !、Choisis !、Prends !、Fais !、Viens !、Mets !）。",
           "formula": [
-            "现在时 tu / nous / vous 的形式，去掉主语",
-            "-er 动词（及 aller、ouvrir 类、avoir、savoir）tu 式去 -s：tu parles → {v:Parle} !",
-            "去 -s 的 tu 式 + 代词 y / en → 补回 -s：{v:Vas}-{c:y} !、{v:Parles}-{c:en} !（介词 en、不定式的 en 不补）"
+            "直接取现在时 tu / nous / vous 形式，去掉主语",
+            "第二组与绝大多数第三组 tu 式保留 -s：{v:Finis} !、{v:Prends} !、{v:Fais} !、{v:Viens} !"
           ],
           "ex": [
             [
-              "{v:Parle} plus fort !",
-              "说大声点！",
-              "tu parles → parle（去 s）"
+              "{v:Prends} ton manteau et {v:viens} avec nous !",
+              "拿上你的大衣，跟我们一起来吧！",
+              "prendre、venir 是第三组，tu 式保留 -s"
             ],
             [
-              "{v:Finissons} ce travail.",
-              "我们把这项工作做完吧。",
-              "nous 式 = 我们一起……吧"
+              "{v:Finissons} ce dossier et {v:faites} une pause ensuite !",
+              "咱们把这份文件收尾，然后你们休息一下吧！",
+              "nous 式与 vous 式直接借用现在时并去主语"
             ],
             [
-              "{v:Ouvre} la fenêtre, s'il te plaît.",
-              "请打开窗户。",
-              "ouvrir 现在时像 -er 动词 → 去 s"
-            ],
-            [
-              "{v:Prends} ton manteau et {v:viens} !",
-              "拿上大衣，来吧！",
-              "prendre、venir 是第三组 → 保留 -s"
-            ],
-            [
-              "Ce gâteau est délicieux, {v:manges}-{c:en} !",
-              "这蛋糕很好吃，吃点吧！",
-              "en 是代词 → manges 补回 -s"
-            ],
-            [
-              "{v:Va} en France, mais {v:va} en chercher d'abord !",
-              "去法国吧，不过先去找些来！",
-              "介词 en、属于 chercher 的 en → va 都不补 -s"
+              "{v:Choisis} le film que tu veux voir ce soir !",
+              "挑一部你今晚想看的电影吧！",
+              "第二组 -ir 动词 tu 式保留 -s"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "四个动词的命令式不规则，要整体背：① être → {v:sois}、{v:soyons}、{v:soyez}：Sois sage !、Soyez prudents !。② avoir → {v:aie}、{v:ayons}、{v:ayez}：N'aie pas peur !（aie 没有 -s，不写 *aies）。③ savoir → {v:sache}、{v:sachons}、{v:sachez}：Sachez que la réunion est annulée（正式通知：「谨告知……」）。④ vouloir → {v:veuille}、{v:veuillons}、{v:veuillez}，几乎只用 veuillez + 不定式，表示正式、书面的「请」：Veuillez patienter（请稍候）、Veuillez trouver ci-joint mon CV（随信附上我的简历）、信末套语 Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées。日常口语的否定 Ne m'en veux pas / Ne m'en veuillez pas 来自 en vouloir à qqn（怪罪某人），意思是「别怪我」，不是「请」。",
+          "id": "tu-drop-s",
+          "tier": "core",
+          "group": "构成与动词形式",
+          "h": "-er、aller 与 ouvrir 类去 -s",
+          "text": "以下三类动词的 tu 式命令式要去掉现在时词尾的 -s：所有第一组 -er 动词（tu parles → {v:Parle} !）、aller（tu vas → {v:Va} !），以及现在时照 -er 变的 ouvrir、offrir、couvrir、découvrir、souffrir、cueillir（与「直陈式现在时」一致，如 {v:Ouvre} !、{v:Offre} !）。否定命令式里同样不加 -s（Ne parle pas !）；不规则的 avoir、savoir 见下一条，不混入此规律。",
           "formula": [
-            "être → {v:sois} / {v:soyons} / {v:soyez}；avoir → {v:aie} / {v:ayons} / {v:ayez}",
-            "savoir → {v:sache} / {v:sachons} / {v:sachez}；vouloir → {v:veuillez} + 不定式（正式的「请」）",
-            "Ne m'en {v:veux} pas / Ne m'en {v:veuillez} pas（en vouloir à qqn：别怪我）"
+            "-er 动词：tu parles → {v:Parle} !；aller：tu vas → {v:Va} !",
+            "ouvrir / offrir / couvrir / découvrir / souffrir / cueillir → {v:Ouvre} !、{v:Offre} !"
           ],
           "ex": [
             [
-              "{v:Sois} sage !",
-              "乖一点！",
-              "être 的 tu 式命令"
+              "{v:Parle} plus fort et ne {v:mange} pas si vite !",
+              "说大声点，别吃那么快！",
+              "-er 动词 tu 式肯定与否定都去 -s"
             ],
             [
-              "N'{v:ayez} pas peur.",
-              "别怕。",
-              "avoir 的 vous 式否定命令"
-            ],
-            [
-              "{v:Veuillez} patienter quelques instants.",
-              "请稍候。",
-              "正式语体的「请」"
-            ],
-            [
-              "{v:Veuillez} agréer, Madame, l'expression de mes salutations distinguées.",
-              "顺致崇高敬意。（信末套语）",
-              "公文信函结尾的固定格式"
-            ],
-            [
-              "Ne m'en {v:veuillez} pas, j'ai oublié.",
-              "别怪我，我忘了。",
-              "en vouloir à qqn 的否定命令 = 别怪我"
-            ],
-            [
-              "{v:Sachez} que le magasin ferme à 18 heures.",
-              "请注意，商店 18 点关门。",
-              "savoir 的 vous 式：正式告知"
+              "{v:Ouvre} la fenêtre et {v:va} chercher de l'eau fraîche !",
+              "把窗户打开，去打点凉水来吧！",
+              "ouvrir 类与 aller 的 tu 式都去 -s"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "肯定命令式里，宾语代词放在动词后面，用连字符连接：① me、te 在末尾变成重读形式 {c:moi}、{c:toi}：Regarde-moi、Assieds-toi。② 两个代词连用时，顺序是：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en：Donne-le-moi、Donnez-les-leur。③ moi、toi 后面紧跟 en 时省音成 m'、t'，用撇号连接（几乎只出现在 + en 的组合里；+ y 的 m'y、t'y 极少用）：Donne-{c:m'en} !、Va-{c:t'en} !、Occupe-t'en !——绝不说 *Donne-moi-en。④ 代动词同理：Lève-toi、Dépêchons-nous、Allez-vous-en !。",
+          "id": "imp-irreg",
+          "tier": "core",
+          "group": "构成与动词形式",
+          "h": "四个核心不规则命令式",
+          "text": "四个常用动词的命令式不规则，借用虚拟式词干（按 tu / nous / vous 排列）：être → {v:sois} / {v:soyons} / {v:soyez}；avoir → {v:aie} / {v:ayons} / {v:ayez}；savoir → {v:sache} / {v:sachons} / {v:sachez}；vouloir → {v:veuille}（罕用）/ {v:veuillons}（罕用）/ {v:veuillez}（常用，礼貌请求「请……」）。注意 aie、sache、veuille 结尾都不加 -s，不说 *aies。",
           "formula": [
-            "动词-直宾-间宾：{v:Donne}-{c:le-moi}",
-            "末尾的 me / te → {c:moi} / {c:toi}；en 前 → {c:m'} / {c:t'}（{v:Donne}-{c:m'en}）",
-            "顺序：动词 – le / la / les – moi / lui / nous / leur – y – en"
+            "être：{v:sois} / {v:soyons} / {v:soyez}；avoir：{v:aie} / {v:ayons} / {v:ayez}",
+            "savoir：{v:sache} / {v:sachons} / {v:sachez}；vouloir：{v:veuille} / {v:veuillons} / {v:veuillez}"
           ],
           "ex": [
             [
-              "{v:Regarde}-{c:moi}.",
-              "看着我。",
-              "me → moi"
+              "{v:Sois} prudent et n'{v:aie} pas peur !",
+              "小心点，别害怕！",
+              "être → sois；avoir → aie（不加 -s）"
             ],
             [
-              "{v:Donne}-{c:le-moi}.",
-              "把它给我。",
+              "{v:Sachez} que la réunion commence à neuf heures ; {v:veuillez} arriver à l'avance.",
+              "请注意会议九点开始，请提前到场。",
+              "savoir → sachez；vouloir → veuillez"
+            ]
+          ]
+        },
+        {
+          "id": "aff-pronoun",
+          "tier": "core",
+          "group": "代词位置",
+          "h": "肯定命令式单代词后置（moi / toi）",
+          "text": "肯定命令式里，宾语代词放在动词后面，用连字符连接。me、te 放在末尾时必须变成重读形式 {c:moi}、{c:toi}（Regarde-moi !）；其余代词保持原形（Lis-le !、Écris-leur !、Allons-y !）。",
+          "formula": [
+            "动词-{c:le} / -{c:la} / -{c:les} / -{c:lui} / -{c:leur} / -{c:nous} / -{c:vous}",
+            "末尾 me / te → {c:moi} / {c:toi}：{v:Regarde}-{c:moi} !"
+          ],
+          "ex": [
+            [
+              "Regarde-{c:moi} et écoute-{c:moi} bien !",
+              "看着我，好好听我说！",
+              "肯定命令式代词后置加连字符，me → moi"
+            ],
+            [
+              "Lis-{c:le} ce soir, puis écris-{c:leur} demain !",
+              "今晚读一下它，明天再给他们写信吧！",
+              "直宾 le 与间宾 leur 放动词后加连字符"
+            ]
+          ]
+        },
+        {
+          "id": "tu-keep-s-y-en",
+          "tier": "advanced",
+          "group": "补回 -s 与代词进阶",
+          "h": "去 -s 的 tu 式接 y / en 补回 -s",
+          "text": "去掉了 -s 的 tu 式命令式，后面紧跟代词 {c:y} 或 {c:en} 时，为了连读 [z] 必须把 -s 补回来并加连字符：{v:Vas}-y !、{v:Parles}-en !、{v:Manges}-en !、{v:Profites}-en !、{v:Offres}-en !、{v:Penses}-y !。改成否定命令式后，y / en 回到动词前面，动词后不再紧跟它们，因此不再补 -s（N'y va pas !、N'en parle pas !）。",
+          "formula": [
+            "去 -s 的 tu 式 + -{c:y} / -{c:en} → 补回 -s：{v:Vas}-{c:y} !、{v:Parles}-{c:en} !",
+            "否定式 y / en 回动词前 → 不补 -s：{k:N'}{c:y} {v:va} {k:pas} !"
+          ],
+          "ex": [
+            [
+              "Ce gâteau est délicieux, {v:manges}-{c:en} une part !",
+              "这蛋糕很好吃，吃一块吧！",
+              "mange 紧跟代词 en → 补回 -s，连读 [mɑ̃ʒzɑ̃]"
+            ],
+            [
+              "{v:Vas}-{c:y} tout de suite, mais n'y {v:va} pas seul ce soir !",
+              "现在就去吧，但今晚别一个人去那儿！",
+              "肯定补 -s（Vas-y）；否定 y 移前不补（n'y va pas）"
+            ]
+          ]
+        },
+        {
+          "id": "aff-double-pronouns",
+          "tier": "advanced",
+          "group": "补回 -s 与代词进阶",
+          "h": "肯定命令式双代词：直宾在前，间宾在后",
+          "text": "肯定命令式里同时出现两个宾语代词时，全都放在动词后面并用连字符连接，顺序固定为「动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en」（与「两个宾语代词连用的顺序」一致）。不要按陈述句或中文语序把间宾排到直宾前面。",
+          "formula": [
+            "动词 – 直宾（{c:le} / {c:la} / {c:les}）– 间宾（{c:moi} / {c:toi} / {c:lui} / {c:nous} / {c:vous} / {c:leur}）– {c:y} – {c:en}"
+          ],
+          "ex": [
+            [
+              "Ce stylo ? {v:Donne}-{c:le-moi}, s'il te plaît !",
+              "这支笔？请把它给我！",
               "直宾 le 在前，间宾 moi 在后"
             ],
             [
-              "Des cerises ? {v:Donne}-{c:m'en} trois !",
-              "樱桃？给我三个！",
-              "moi 遇 en 省音成 m'，不说 donne-moi-en"
-            ],
-            [
-              "{v:Va}-{c:t'en} !",
-              "走开！",
-              "s'en aller：toi 遇 en → t'"
-            ],
-            [
-              "Ces photos ? {v:Envoyez}-{c:les-leur} demain.",
-              "这些照片？明天发给他们。",
+              "Ces photos ? {v:Envoyez}-{c:les-leur} avant demain !",
+              "这些照片？明天前发给他们吧！",
               "直宾 les 在前，间宾 leur 在后"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "否定命令式的代词回到动词前面，形式和顺序都和陈述句一样：① 结构：{k:ne} + 代词 + 动词 + {k:pas}；me、te 不变成 moi、toi：Ne me regarde pas。② 两个代词连用按陈述句的顺序：me / te / se / nous / vous – le / la / les – lui / leur – y – en：Ne le lui donne pas、Ne m'en donne pas。③ 代动词：Ne te lève pas、Ne vous inquiétez pas、Ne t'en va pas。④ 否定时 tu 式照样没有 -s：Ne parle pas、N'y va pas（这里 y 在动词前，不需要补 -s）。",
+          "id": "neg-pronoun",
+          "tier": "advanced",
+          "group": "补回 -s 与代词进阶",
+          "h": "否定命令式：代词回动词前，顺序同陈述句",
+          "text": "否定命令式的宾语代词全部回到动词前面，不加连字符，位置和顺序与陈述句的五栏公式完全一致，me、te 也保持原形不变 moi、toi。否定框 {k:ne} 放在代词前面，{k:pas}（或 rien、jamais 等）放在动词后面。",
           "formula": [
-            "{k:Ne} + 代词 + 动词 + {k:pas}（顺序同陈述句）",
-            "{k:Ne} + {c:me} / {c:te} + {c:le} / {c:la} / {c:les} + {c:lui} / {c:leur} + {c:y} + {c:en} + 动词 + {k:pas}"
+            "{k:Ne} + {c:me / te / nous / vous} + {c:le / la / les} + {c:lui / leur} + {c:y} + {c:en} + 动词 + {k:pas}"
           ],
           "ex": [
             [
-              "{k:Ne} {c:me} regarde {k:pas}.",
-              "别看我。",
+              "{k:Ne} {c:me} regarde {k:pas} comme ça !",
+              "别那样看着我！",
               "代词回到动词前，me 不变 moi"
             ],
             [
-              "{k:Ne} {c:le lui} donne {k:pas}.",
-              "别把它给他。",
-              "顺序同陈述句：le lui"
+              "{k:Ne} {c:le lui} dis pas, et ne {c:me le} répète pas non plus !",
+              "别把它告诉他，也别再跟我重复了！",
+              "双代词按陈述句顺序排列：le lui、me le"
+            ]
+          ]
+        },
+        {
+          "id": "reflexive-imp",
+          "tier": "advanced",
+          "group": "补回 -s 与代词进阶",
+          "h": "代词式动词的肯定与否定命令式",
+          "text": "代词式动词变成命令式时同样去掉主语，只保留自反代词：肯定命令式把自反代词放动词后、加连字符，te 变 {c:toi}（{v:Assieds}-{c:toi} !、{v:Lève}-{c:toi} !、{v:Dépêchons}-{c:nous} !）；否定命令式把自反代词放回动词前、去连字符，用 te（元音前省音 t'）、nous、vous（{k:Ne} {c:t'}assieds {k:pas} !、{k:Ne} {c:vous} inquiétez {k:pas} !）。",
+          "formula": [
+            "肯定：动词-{c:toi} / -{c:nous} / -{c:vous}（{v:Lève}-{c:toi} !）",
+            "否定：{k:Ne} {c:te} / {c:nous} / {c:vous} + 动词 + {k:pas}（{k:Ne} {c:te} lève {k:pas} !）"
+          ],
+          "ex": [
+            [
+              "Lève-{c:toi} vite, mais ne {c:te} presse pas trop !",
+              "快起来，但也别太着急！",
+              "肯定 te → toi 后置；否定 te 放回动词前"
             ],
             [
-              "{k:Ne} {c:m'en} donne {k:pas} trop !",
-              "别给我太多！",
-              "否定：m'en 在动词前"
+              "Asseyez-{c:vous} ici et ne {c:vous} inquiétez pas !",
+              "请坐在这里，别担心！",
+              "vous 肯定后置加连字符，否定前置不加连字符"
+            ]
+          ]
+        },
+        {
+          "id": "moi-toi-en",
+          "tier": "advanced",
+          "group": "补回 -s 与代词进阶",
+          "h": "肯定命令式 moi / toi 遇 en 省音",
+          "text": "肯定命令式里，{c:moi} 和 {c:toi} 后面紧跟代词 {c:en} 时必须省音成 {c:m'}、{c:t'} 并用撇号连接（{v:Donne}-{c:m'en} !、{v:Va}-{c:t'en} !、{v:Occupe}-{c:t'en} !，不说 *Donne-moi-en，与「两个宾语代词连用的顺序」一致）。注意 Va-t'en 中间被 t' 隔开，va 后面不是紧跟 en，所以不加 -s。moi / toi 加 y 的组合（m'y、t'y）极少使用。",
+          "formula": [
+            "动词-{c:m'en} / -{c:t'en}：{v:Donne}-{c:m'en} !、{v:Va}-{c:t'en} !、{v:Occupe}-{c:t'en} !"
+          ],
+          "ex": [
+            [
+              "Des cerises ? {v:Donne}-{c:m'en} une poignée !",
+              "樱桃？给我抓一把吧！",
+              "moi 遇 en 省音成 m'，不说 donne-moi-en"
             ],
             [
-              "{k:N'}{c:y} va {k:pas} seul.",
-              "别一个人去那儿。",
-              "y 在动词前 → va 不补 s"
+              "Va-{c:t'en} d'ici et occupe-{c:t'en} toi-même !",
+              "从这儿走开，你自己去管这事吧！",
+              "t' 隔开 va 与 en，故 va 不补 -s"
+            ]
+          ]
+        },
+        {
+          "id": "no-s-before-prep-inf",
+          "tier": "detail",
+          "group": "不补 -s 边界与语体替代",
+          "h": "介词 en 与不定式的 en / y 前不补 -s",
+          "text": "只有当 en 或 y 是紧跟在命令式动词后面的宾语代词时才补 -s。如果 en 是介词（{v:Va} en ville !），或者 en / y 属于后面的动词不定式而非命令式动词本身（{v:Va} en chercher !、{v:Ose} y aller !，中间无连字符），tu 式都绝不补 -s。",
+          "formula": [
+            "介词 en：{v:Va} en ville !（不补 -s）",
+            "不定式的 en / y：{v:Va} en chercher !、{v:Ose} y aller !（无连字符，不补 -s）"
+          ],
+          "ex": [
+            [
+              "{v:Va} en ville avec ton frère ce matin !",
+              "今天早上跟你哥哥一起去城里吧！",
+              "这里的 en 是介词，va 不补 -s"
             ],
             [
-              "{k:Ne} {c:vous} inquiétez {k:pas}.",
-              "您别担心。",
-              "代动词否定命令式：vous 留在动词前"
+              "Il n'y a plus de pain : {v:va} en chercher à la boulangerie !",
+              "没面包了：去面包店买点回来吧！",
+              "en 是 chercher 的宾语，不依附 va → 无连字符、不补 -s"
+            ]
+          ]
+        },
+        {
+          "id": "vouloir-formal-en-vouloir",
+          "tier": "detail",
+          "group": "不补 -s 边界与语体替代",
+          "h": "公文 Veuillez 与「别怪我」",
+          "text": "公文和正式信函里常用 {v:Veuillez} + 不定式 表示客气的「请」（如 Veuillez trouver ci-joint… 或信末套语 Veuillez agréer…）。日常口语的否定命令式 Ne m'en {v:veux} pas / Ne m'en {v:veuillez} pas 来自固定搭配 en vouloir à qqn（怪罪某人），意思是「别怪我」，与「请」无关。",
+          "formula": [
+            "正式书面：{v:Veuillez} + 不定式（请……）",
+            "en vouloir à qqn：Ne m'en {v:veux} pas / Ne m'en {v:veuillez} pas（别怪我）"
+          ],
+          "ex": [
+            [
+              "{v:Veuillez} trouver ci-joint mon curriculum vitae.",
+              "请查收随信附上的个人简历。",
+              "公文书信固定套语"
+            ],
+            [
+              "Ne m'en {v:veux} pas, j'ai vraiment oublié ton rendez-vous !",
+              "别怪我，我真的把你的约会忘了！",
+              "en vouloir à qqn 的否定命令式 = 别怪我"
+            ]
+          ]
+        },
+        {
+          "id": "imp-alternatives",
+          "tier": "detail",
+          "group": "不补 -s 边界与语体替代",
+          "h": "不定式与简单将来时代替命令式",
+          "text": "并非所有指令都用命令式：说明书、公共告示和菜谱面向不特定读者，常用动词不定式代替命令式（Ne pas fumer、Ajouter le sel）；日常叮嘱或规章制度则常用简单将来时代替命令式，与「简单将来时」的礼貌指令用法呼应。",
+          "formula": [
+            "告示 / 食谱 / 说明书：动词不定式（Ne pas fumer）",
+            "温和叮嘱 / 规定：简单将来时（Vous fermerez la porte）"
+          ],
+          "ex": [
+            [
+              "Ne pas {v:ouvrir} les portes avant l'arrêt complet du train.",
+              "列车完全停稳前请勿打开车门。",
+              "公共告示用不定式代替命令式"
+            ],
+            [
+              "Tu {v:penseras} à éteindre la lumière avant de sortir.",
+              "出去前记得把灯关掉。",
+              "简单将来时代替命令式，语气更缓和"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "imp-basic",
+        "r1": "imp-irreg",
+        "r2": "aff-pronoun",
+        "r3": "neg-pronoun",
+        "t0": "tu-drop-s",
+        "t1": "tu-keep-s-y-en",
+        "t2": "aff-double-pronouns",
+        "t3": "reflexive-imp"
+      },
       "tables": [
         {
+          "title": "命令式速查表",
+          "caption": "这个点最该记住的五行",
+          "role": "quickref",
+          "headers": [
+            "要点",
+            "记住这一行",
+            "例"
+          ],
+          "rows": [
+            [
+              "三个人称去主语",
+              "只用 tu / nous / vous，借用现在时形式",
+              "{v:Prends} !、{v:Finissons} !、{v:Écoutez} !"
+            ],
+            [
+              "tu 式去 -s vs 留 -s",
+              "-er / aller / ouvrir 类去 -s；第二组与多数第三组留 -s",
+              "{v:Parle} !、{v:Va} !、{v:Ouvre} ! ↔ {v:Finis} !、{v:Prends} !"
+            ],
+            [
+              "遇 y / en 补回 -s",
+              "去 -s 的 tu 式紧跟代词 y / en 时补 -s 加连字符",
+              "{v:Vas}-{c:y} !、{v:Parles}-{c:en} !（否定：{k:N'}{c:y} {v:va} {k:pas} !）"
+            ],
+            [
+              "四个不规则动词",
+              "être / avoir / savoir / vouloir 借用虚拟式词干",
+              "{v:sois} / {v:aie} / {v:sache} / {v:veuillez}"
+            ],
+            [
+              "代词位置",
+              "肯定放后（直先间、moi / toi，遇 en 成 m' / t'）；否定放前",
+              "{v:Donne}-{c:le-moi} ! / {v:Donne}-{c:m'en} ! ↔ {k:Ne} {c:me le} donne {k:pas} !"
+            ]
+          ]
+        },
+        {
           "title": "命令式变位",
-          "tag": "r1",
+          "caption": "常用规则与四个核心不规则动词，形式均与本站变位表一致",
+          "tag": "imp-irreg",
           "headers": [
             "动词",
             "tu",
@@ -6843,7 +8282,7 @@
             ],
             [
               "aller",
-              "{v:va}（vas-y）",
+              "{v:va}",
               "{v:allons}",
               "{v:allez}"
             ],
@@ -6854,10 +8293,10 @@
               "{v:ouvrez}"
             ],
             [
-              "finir",
-              "{v:finis}",
-              "{v:finissons}",
-              "{v:finissez}"
+              "choisir",
+              "{v:choisis}",
+              "{v:choisissons}",
+              "{v:choisissez}"
             ],
             [
               "prendre",
@@ -6889,11 +8328,12 @@
               "{v:veuillons}",
               "{v:veuillez}"
             ]
-          ]
+          ],
+          "note": "aller 紧跟代词 y 时补回 -s 写作 Vas-y !；vouloir 表示「请……」的命令式几乎只用 vous 形式 veuillez；否定式 Ne m'en veux pas（别怪我）属于固定搭配 en vouloir à qqn，见细节层。"
         },
         {
           "title": "tu 式的 -s：去掉、保留、补回",
-          "tag": "r0",
+          "tier": "advanced",
           "headers": [
             "情况",
             "规则",
@@ -6901,35 +8341,36 @@
           ],
           "rows": [
             [
-              "-er 动词、aller、ouvrir 类、avoir、savoir",
+              "-er 动词、aller、ouvrir 类",
               "去掉 -s",
-              "{v:Parle} !、{v:Va} !、{v:Offre} !、{v:Aie} !、{v:Sache} !"
+              "{v:Parle} !、{v:Va} !、{v:Ouvre} !、{v:Offre} !"
             ],
             [
-              "其他动词（-is、-ds、-s）",
+              "不规则 avoir / savoir / vouloir",
+              "本身无 -s",
+              "{v:Aie} !、{v:Sache} !、{v:Veuille} !"
+            ],
+            [
+              "第二组与多数第三组（-is、-ds、-s）",
               "保留 -s",
-              "{v:Finis} !、{v:Prends} !、{v:Fais} !"
+              "{v:Choisis} !、{v:Prends} !、{v:Fais} !"
             ],
             [
-              "去 -s 的动词 + 代词 y / en",
+              "去 -s 的 tu 式 + 代词 y / en",
               "补回 -s，加连字符",
-              "{v:Vas}-{c:y} !、{v:Parles}-{c:en} !、{v:Profites}-{c:en} !"
+              "{v:Vas}-{c:y} !、{v:Parles}-{c:en} !、{v:Manges}-{c:en} !"
             ],
             [
-              "+ 介词 en / à",
-              "不补",
-              "{v:Va} en ville !、{v:Va} à la gare !"
-            ],
-            [
-              "+ 属于不定式的 en / y",
+              "+ 介词 en 或属于不定式的 en / y",
               "不补，无连字符",
-              "{v:Va} en chercher !、{v:Ose} y aller !"
+              "{v:Va} en ville !、{v:Va} en chercher !、{v:Ose} y aller !"
             ]
-          ]
+          ],
+          "note": "vouloir 的 tu 式 veuille 罕用，日常和书面多用 vous 式 veuillez。"
         },
         {
           "title": "肯定 vs 否定命令式的代词",
-          "tag": "r2",
+          "tier": "advanced",
           "headers": [
             "",
             "肯定命令式",
@@ -6939,7 +8380,7 @@
             [
               "位置",
               "动词后，连字符",
-              "动词前"
+              "动词前，无连字符"
             ],
             [
               "me / te",
@@ -6969,53 +8410,157 @@
           "wrong": "Parles plus lentement, s'il te plaît.",
           "right": "{v:Parle} plus lentement, s'il te plaît.",
           "why": "照现在时 tu parles 原样照搬。-er 动词的 tu 式命令式要去掉 -s。",
-          "tag": "t0"
+          "tag": "tu-drop-s"
+        },
+        {
+          "wrong": "N'aies pas peur !",
+          "right": "N'{v:aie} pas peur !",
+          "why": "按 tu 的现在时或其他动词加了 -s。avoir 的 tu 式命令式是 aie，结尾没有 -s。",
+          "tag": "imp-irreg"
         },
         {
           "wrong": "Des pommes ? Mange-en deux.",
           "right": "Des pommes ? {v:Manges}-{c:en} deux.",
-          "why": "记住了 -er 动词命令式去 s，却忘了在 en、y 前要加回来，方便连读 [mɑ̃ʒzɑ̃]。",
-          "tag": "t1"
+          "why": "记住了 -er 动词命令式去 -s，却忘了紧跟代词 en、y 时要补回来，方便连读 [mɑ̃ʒzɑ̃]。",
+          "tag": "tu-keep-s-y-en"
         },
         {
           "wrong": "Donne-moi-le tout de suite !",
           "right": "{v:Donne}-{c:le-moi} tout de suite !",
-          "why": "按陈述句 me le 的顺序或英语 give me it 排列。肯定命令式是「动词-直接宾语-间接宾语」。",
-          "tag": "t2"
+          "why": "按陈述句 me le 的顺序或英语 give me it 排列。肯定命令式顺序是「动词 – 直接宾语 – 间接宾语」。",
+          "tag": "aff-double-pronouns"
         },
         {
           "wrong": "Assieds-te ici.",
           "right": "Assieds-{c:toi} ici.",
           "why": "照陈述句 tu t'assieds 用了 te。肯定命令式末尾的 te 要变成重读形式 toi。",
-          "tag": "t3"
+          "tag": "reflexive-imp"
         },
         {
           "wrong": "Du pain ? Donne-moi-en un morceau.",
           "right": "Du pain ? {v:Donne}-{c:m'en} un morceau.",
-          "why": "记住了「me 变 moi」，就把 en 也接在 moi 后面。遇到 en 时 moi 要省音成 m'：donne-m'en。",
-          "tag": "r2"
+          "why": "记住了「me 变 moi」，就把 en 直接接在 moi 后面。遇到 en 时 moi 要省音成 m'：donne-m'en。",
+          "tag": "moi-toi-en"
         },
         {
           "wrong": "Vas en ville avec ton frère !",
           "right": "{v:Va} en ville avec ton frère !",
-          "why": "把「en 前补 -s」的规则用到了介词 en 上。只有代词 en / y 紧跟动词时才补 -s，介词 en 不补。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "N'aies pas peur !",
-          "right": "N'{v:aie} pas peur !",
-          "why": "按 tu 的现在时 tu as 或其他动词加了 -s。avoir 的 tu 式命令式是 aie，没有 -s。",
-          "tag": "r1"
+          "why": "把「en 前补 -s」用到了介词 en 上。只有代词 en / y 紧跟命令式动词时才补 -s，介词 en 不补。",
+          "tag": "no-s-before-prep-inf"
         }
       ],
-      "exceptions": [
-        "aller 的 tu 式是 va，但在代词 y 前写 vas-y；va-t'en（s'en aller）、va en ville、va en chercher 都不加 s。",
-        "tu 式无 -s 的不规则形式：aie（avoir）、sache（savoir）、va（aller）、veuille（vouloir）。",
-        "公文信函：Veuillez patienter、Veuillez trouver ci-joint…、Veuillez agréer l'expression de mes salutations distinguées。",
-        "en vouloir à qqn 的否定命令：Ne m'en veux pas / Ne m'en veuillez pas（别怪我）。",
-        "moi / toi + en → m'en / t'en：Donne-m'en、Va-t'en、Occupe-t'en（不说 donne-moi-en）。",
-        "说明书、告示、食谱常用不定式代替命令式：Ne pas fumer、Ajouter le sel。",
-        "将来时也可以表示命令或嘱咐：Tu feras attention en traversant。"
+      "pairs": [
+        {
+          "a": "Parle de ce projet à ta collègue.",
+          "b": "Parles-en à ta collègue.",
+          "d": "-er 动词的 tu 命令式单用时去掉词尾 -s（Parle）；后面紧跟代词 en 时为了连读必须补回 -s 并加连字符（Parles-en）",
+          "tag": "tu-keep-s-y-en"
+        },
+        {
+          "a": "Vas-y avant midi.",
+          "b": "N'y va pas avant midi.",
+          "d": "肯定式里 va 后紧跟 y，必须补回 -s 写作 Vas-y；否定式里 y 移到动词前，va 后不再接 y，因此不加 -s（N'y va pas）",
+          "tag": "tu-keep-s-y-en"
+        },
+        {
+          "a": "Donne-le-moi demain.",
+          "b": "Ne me le donne pas demain.",
+          "d": "肯定命令式把双代词放动词后、直接宾语在前且 me 变 moi（-le-moi）；否定命令式把代词移回动词前并恢复陈述句语序（me 在 le 前）",
+          "tag": "neg-pronoun"
+        },
+        {
+          "a": "Assieds-toi près de la fenêtre.",
+          "b": "Ne t'assieds pas près de la fenêtre.",
+          "d": "代动词肯定命令式把自反代词放动词后、加连字符且 te 变 toi；否定命令式放回动词前，用 te（元音前省音为 t'）",
+          "tag": "reflexive-imp"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Parle plus fort, je n'entends rien !", "g": "tu-drop-s" },
+        { "match": "Ouvre ton cahier à la page douze, s'il te plaît.", "g": "tu-drop-s" },
+        { "match": "Si tu as cinq minutes, va chercher du pain à la boulangerie !", "g": "tu-drop-s" },
+        { "match": "Les enfants, faites attention à vos affaires dans le métro !", "g": "imp-basic" },
+        { "match": "Nous avons presque terminé : finissons ce chapitre avant le dîner !", "g": "imp-basic" },
+        { "match": "Offre ce bouquet à ta grand-mère pour son anniversaire !", "g": "tu-drop-s" },
+        { "match": "Ouvres la fenêtre, s'il te plaît, il fait trop chaud dans cette pièce !", "g": "tu-drop-s" },
+        { "match": "Écoute bien les consignes avant de commencer.", "g": "tu-drop-s" },
+        { "match": "Sois sage chez mamie !", "g": "imp-irreg" },
+        { "match": "N'ayez pas peur, le chien est gentil.", "g": "imp-irreg" },
+        { "match": "Veuillez patienter quelques instants.", "g": "imp-irreg" },
+        { "match": "Chers clients, sachez que vous pouvez compter sur notre équipe à tout moment.", "g": "imp-irreg" },
+        { "match": "N'aie pas honte de demander de l'aide quand tu ne comprends pas.", "g": "imp-irreg" },
+        { "match": "Léo et Emma, soyez gentils avec votre petite sœur !", "g": "imp-irreg" },
+        { "match": "Le train part dans vingt minutes : soyons prudents et partons tout de suite !", "g": "imp-irreg" },
+        { "match": "Mes amis, avez confiance en vous, vous êtes prêts pour ce concert !", "g": "imp-irreg" },
+        { "match": "Ce gâteau est délicieux, prends-en un morceau !", "g": "aff-pronoun" },
+        { "match": "Quand tu arriveras à l'hôtel, appelle-moi pour me rassurer.", "g": "aff-pronoun" },
+        { "match": "Tes parents attendent de tes nouvelles : écris-leur dès ce soir !", "g": "aff-pronoun" },
+        { "match": "Tu marches trop vite, attends-moi au coin de la rue !", "g": "aff-pronoun" },
+        { "match": "J'ai besoin de ton avis : dis-me franchement ce que tu penses de ce projet.", "g": "aff-pronoun" },
+        { "match": "Lis-le attentivement !", "g": "aff-pronoun" },
+        { "match": "Ne lui dis rien, c'est une surprise.", "g": "neg-pronoun" },
+        { "match": "Je travaille jusqu'à dix-huit heures, ne me dérange pas avant.", "g": "neg-pronoun" },
+        { "match": "Ce secret ne concerne que nous : ne le lui répète pas !", "g": "neg-pronoun" },
+        { "match": "Je connais déjà la nouvelle, ne me la raconte pas encore une fois !", "g": "neg-pronoun" },
+        { "match": "Tu connais la vérité : ne cache-la-nous pas !", "g": "neg-pronoun" },
+        { "match": "Ne lui téléphone pas ce soir !", "g": "neg-pronoun" },
+        { "match": "Ne me le dis pas tout de suite !", "g": "neg-pronoun" },
+        { "match": "Finis tes devoirs avant de sortir !", "g": "imp-basic" },
+        { "match": "Mets ton manteau, il fait très froid dehors !", "g": "imp-basic" },
+        { "match": "Réponds au message de ta cousine, elle attend depuis midi !", "g": "imp-basic" },
+        { "match": "Prends ton parapluie, le ciel devient tout gris !", "g": "imp-basic" },
+        { "match": "Écoutes bien ce que ton professeur t'explique !", "g": "tu-drop-s" },
+        { "match": "Choisis le dessert qui te fait plaisir, c'est moi qui invite !", "g": "imp-basic" },
+        { "match": "Le musée est magnifique, vas-y !", "g": "tu-keep-s-y-en" },
+        { "match": "Tu es malade ? Parles-en à ton médecin.", "g": "tu-keep-s-y-en" },
+        { "match": "Le passeport est obligatoire pour ce vol : penses-y avant de fermer ta valise !", "g": "tu-keep-s-y-en" },
+        { "match": "Ce quartier est très sombre la nuit : n'y va pas seul !", "g": "tu-keep-s-y-en" },
+        { "match": "Ces fraises du jardin sont sucrées : manges-en tant que tu veux !", "g": "tu-keep-s-y-en" },
+        { "match": "Il ne reste presque plus de café à la maison : achète-en un paquet en rentrant, s'il te plaît.", "g": "tu-keep-s-y-en" },
+        { "match": "N'y va pas tout de suite !", "g": "tu-keep-s-y-en" },
+        { "match": "Tu as mon stylo ? Donne-le-moi, s'il te plaît.", "g": "aff-double-pronouns" },
+        { "match": "Tu as pris une photo de ta nouvelle chambre ? Montre-la-nous !", "g": "aff-double-pronouns" },
+        { "match": "Les clients attendent ces factures depuis lundi : envoyez-les-leur aujourd'hui, s'il vous plaît.", "g": "aff-double-pronouns" },
+        { "match": "La bouteille d'eau est près de toi : passe-la-moi, s'il te plaît !", "g": "aff-double-pronouns" },
+        { "match": "Tes notes de cours sont très claires : prête-moi-les pour que je révise ce week-end !", "g": "aff-double-pronouns" },
+        { "match": "Si ton frère ne connaît pas encore ton projet, explique-le-lui tranquillement ce soir.", "g": "aff-double-pronouns" },
+        { "match": "Rends-les-lui !", "g": "aff-double-pronouns" },
+        { "match": "Asseyez-vous, je vous en prie.", "g": "reflexive-imp" },
+        { "match": "Ne t'assieds pas là, la chaise est cassée.", "g": "reflexive-imp" },
+        { "match": "Lève-toi vite, ton bus passe dans dix minutes !", "g": "reflexive-imp" },
+        { "match": "Monsieur Martin, tout est déjà prêt pour la réunion, ne vous inquiétez pas !", "g": "reflexive-imp" },
+        { "match": "Le spectacle commence à vingt heures, dépêchons-nous !", "g": "reflexive-imp" },
+        { "match": "Demain tu as un examen important : ne couche-toi pas trop tard ce soir !", "g": "reflexive-imp" },
+        { "match": "Tais-toi un instant, j'essaie d'écouter la radio !", "g": "reflexive-imp" },
+        { "match": "Ne vous installez pas dans cette salle !", "g": "reflexive-imp" },
+        { "match": "Arrête-toi ici !", "g": "reflexive-imp" },
+        { "match": "Va chercher le pain, s'il te plaît.", "g": "tu-drop-s" },
+        { "match": "N'aie pas peur, le chien est gentil.", "g": "imp-irreg" },
+        { "match": "Sachez que la réunion est reportée à jeudi.", "g": "imp-irreg" },
+        { "match": "Ces documents ? Envoyez-les-moi avant ce soir.", "g": "aff-double-pronouns" },
+        { "match": "Ce gâteau a l'air délicieux : goûtes-en un morceau !", "g": "tu-keep-s-y-en" },
+        { "match": "Ne te lève pas trop tard demain.", "g": "reflexive-imp" },
+        { "match": "Cette lettre, ne la lui montre pas !", "g": "neg-pronoun" },
+        { "match": "Ouvre la fenêtre, il fait chaud.", "g": "tu-drop-s" },
+        { "match": "Finis ton assiette avant de sortir de table.", "g": "imp-basic" },
+        { "match": "Soyons patients, les résultats arrivent bientôt.", "g": "imp-irreg" },
+        { "match": "Tu as des questions ? Pose-les-moi après le cours.", "g": "aff-double-pronouns" },
+        { "match": "Manges ta soupe avant qu'elle refroidisse.", "g": "tu-drop-s" },
+        { "match": "Assieds-toi ici, je reviens tout de suite.", "g": "reflexive-imp" },
+        { "match": "Donne-moi-le, s'il te plaît.", "g": "aff-double-pronouns" },
+        { "match": "Ne le lui raconte pas.", "g": "neg-pronoun" },
+        { "match": "N'oublie pas ton passeport.", "g": "tu-drop-s" },
+        { "match": "Soyez à l'heure demain matin.", "g": "imp-irreg" },
+        { "match": "Envoie-nous une carte postale.", "g": "aff-pronoun" },
+        { "match": "Allons-y tous ensemble.", "g": "aff-pronoun" },
+        { "match": "Ne le lui dis surtout pas.", "g": "neg-pronoun" },
+        { "match": "Parles-en à ton médecin.", "g": "tu-keep-s-y-en" },
+        { "match": "Donne-la-leur dès demain.", "g": "aff-double-pronouns" },
+        { "match": "Montre-le-moi, s'il te plaît.", "g": "aff-double-pronouns" },
+        { "match": "Assieds-toi près de la fenêtre.", "g": "reflexive-imp" },
+        { "match": "Ne t'inquiète pas pour moi.", "g": "reflexive-imp" },
+        { "match": "Tu as du temps libre ? Profites-en !", "g": "tu-keep-s-y-en" },
+        { "match": "Des bonbons ? Donne-m'en un !", "g": "moi-toi-en" }
       ]
     },
     "mots-confondus": {

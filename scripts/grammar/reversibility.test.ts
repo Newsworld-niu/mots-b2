@@ -27,6 +27,14 @@ const blocksOf = (sections: readonly GrammarRuleSection[] | undefined) => (secti
  */
 const OLD_PRESENT_R0 = "-er 结尾的动词是第一组，占法语动词的九成：① 基本变位：去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音：j'aime、j'habite。aller 虽以 -er 结尾，却是不规则动词。② -ger / -cer：为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons：nous mang{v:eons}、nous commen{v:çons}、nous voyageons。③ -yer：-oyer、-uyer 在不发音词尾前 y 变 i：j'envoie、il nettoie、tu essuies；-ayer 两种都可以：je paie / je paye。④ -eler / -eter：appeler、jeter（及派生词 rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。⑤ é + 辅音 + er：espérer、préférer、répéter 在不发音词尾前 é 变 è：j'espère、ils préfèrent。\n②—⑤ 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（③④⑤）或 nous 形式（②），另外两个人称保持不定式词干：nous appelons、vous espérez。";
 const OLD_PRESENT_R1 = "第二组动词以 -ir 结尾、现在分词是 -issant（finir、choisir、réussir、grandir、réfléchir、obéir、remplir）：① 变位：单数加 -is、-is、-it，复数在词干后插入 -iss-：nous fin{v:issons}、ils fin{v:issent}。② 怎么认：现在分词是 -issant（finissant），或者 nous 形式是 -issons；很多是由形容词变来的「变得……」：grandir（grand）、rougir（rouge）、vieillir（vieux）。③ 两个不属于第二组的 -ir 家族，必须分开：partir、sortir、dormir、servir、mentir、sentir（单数去掉词干最后的辅音：je pars、je dors、je sers，复数恢复：nous partons、ils servent），以及 ouvrir、offrir、couvrir、découvrir、souffrir、cueillir（照 -er 动词的词尾变：j'ouvre、tu offres、il souffre）。venir、tenir 也是第三组。④ 常见错误就是把 -iss- 加到它们身上：*nous partissons、*ils dormissent 都不存在。";
+/**
+ * Four rule texts from tense-a points before they became tiered (frozen verbatim from baseline c37776d9): kept so
+ * the compiler stays tested on bare « ↔ » pairs, « —— » + wrong forms, two step groups and long one-line splits.
+ */
+const OLD_PASSE_COMPOSE_R1 = "用 {v:être} 作助动词的有两类：① 约 17 个表示位置移动或状态变化、本身不带直接宾语的动词，可以成对记：aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer，以及派生词 devenir、revenir、rentrer（还有 repartir、ressortir、intervenir、parvenir）。注意：prévenir、subvenir、contrevenir 虽然带 -venir，却用 avoir：J'ai prévenu mes parents；convenir 要按意思分：convenir à qqn（合适、中意）用 avoir（Cette date m'a convenu），convenir de qqch（商定）在规范书面语里用 être 并配合（Nous sommes convenus d'une date，日常也见 avoir）。② 所有代词式动词（se lever、se promener、s'en aller…）。③ 头号边界：sortir、monter、descendre、rentrer、retourner、passer 不带直接宾语、表示主语自己的位移时用 être；一旦带直接宾语，意思变成「把某物拿出去 / 搬上去 / 拿进来 / 翻过来」或「度过、通过（考试）」，立即改用 avoir，过去分词也不再和主语配合：Elle {v:est sortie} ↔ Elle {v:a sorti} son vélo；Nous sommes passés chez lui ↔ Nous avons passé un examen。④ 表示移动方式而非方向的动词（marcher、courir、sauter、voyager、nager）一律用 avoir。\n其他动词一律用 avoir。";
+const OLD_IMPERATIF_R2 = "肯定命令式里，宾语代词放在动词后面，用连字符连接：① me、te 在末尾变成重读形式 {c:moi}、{c:toi}：Regarde-moi、Assieds-toi。② 两个代词连用时，顺序是：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en：Donne-le-moi、Donnez-les-leur。③ moi、toi 后面紧跟 en 时省音成 m'、t'，用撇号连接（几乎只出现在 + en 的组合里；+ y 的 m'y、t'y 极少用）：Donne-{c:m'en} !、Va-{c:t'en} !、Occupe-t'en !——绝不说 *Donne-moi-en。④ 代动词同理：Lève-toi、Dépêchons-nous、Allez-vous-en !。";
+const OLD_PC_IMPARFAIT_R3 = "提示词能帮你快速判断：soudain、tout à coup、un jour、ce jour-là、à ce moment-là、trois fois 多带复合过去时；d'habitude、tous les jours、souvent、autrefois、à cette époque、chaque été 多带未完成过去时。但提示词只是倾向，最终还是看说话人把动作当「事件」还是「背景」：Il m'a souvent aidé 用复合过去时也对，表示把多次帮助当作一段已经结束的经历来总结。";
+const OLD_PC_IMPARFAIT_R4 = "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -69,8 +77,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before present became tiered (its 4 indexed rules are now 21 short ones)
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 280);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64) = 328
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 328);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -131,10 +139,11 @@ test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf o
 test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
   for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
   const rules: [string, GrammarRule][] = [
-    ...["place-prep#r1", "adj-agree#r2", "imperatif#r2", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "mots-confondus#r3", "contraction#r0"].map(
+    ...["place-prep#r1", "adj-agree#r2", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "mots-confondus#r3", "contraction#r0"].map(
       (id) => [id, rule(id)] as [string, GrammarRule],
     ),
     ["old present#r1", derivedRule(OLD_PRESENT_R1)],
+    ["old imperatif#r2", derivedRule(OLD_IMPERATIF_R2)],
   ];
   for (const [id, r] of rules) {
     const wrongs = [...r.text.matchAll(/\*[\p{Script=Latin}{]/gu)].length;
@@ -150,7 +159,7 @@ test("no guessed right form: a wrong form never becomes a correction, its senten
 });
 
 test("a bare « ↔ » stays a pair of French lines, never a contrast with a made-up note", () => {
-  const r = rule("passe-compose#r1");
+  const r = derivedRule(OLD_PASSE_COMPOSE_R1);
   const ex = blocksOf(r.sections).find((b) => b.kind === "examples" && b.items.some((x) => (typeof x === "string" ? x : x.fr).includes("↔")));
   assert.ok(ex && ex.kind === "examples");
   assert.equal(ex.layout, "lines");
@@ -198,8 +207,11 @@ test("toniques#r3: the verbs before « —— » and the examples after it are t
   assert.equal(verifySourceSpanReversibility(r.text, got.lead, got.sections, got.spans), null);
   assert.ok(sameJson({ lead: got.lead, sections: got.sections }, { lead: r.lead, sections: r.sections }));
   // the other rules with « —— » keep it out of their French leaves
-  for (const id of ["place-prep#r1", "art-gender#r1", "imperatif#r2", "art-gender#r0", "contraction#r1"]) {
-    const x = rule(id);
+  const dashRules: [string, GrammarRule][] = [
+    ...["place-prep#r1", "art-gender#r1", "art-gender#r0", "contraction#r1"].map((id) => [id, rule(id)] as [string, GrammarRule]),
+    ["old imperatif#r2", derivedRule(OLD_IMPERATIF_R2)],
+  ];
+  for (const [id, x] of dashRules) {
     for (const b of blocksOf(x.sections)) if (b.kind === "examples") for (const it of b.items) assert.ok(!(typeof it === "string" ? it : it.fr).includes("——"), id);
   }
 });
@@ -238,7 +250,7 @@ test("golden shapes of the derived rules the screenshots show", () => {
   assert.deepEqual(note, { kind: "note", tone: "tip", label: "判断方法", text: "le / les 后面紧跟动词原形 → 代词 → 不缩合。" });
   assert.deepEqual(shape(rule("contraction#r1")).sections.map((x) => x[2]), ["必须缩合", "", "地名、人名", "des 的两个来源"]);
   // two step groups, each with its title, each counted from ①
-  const pc4 = rule("pc-imparfait#r4");
+  const pc4 = derivedRule(OLD_PC_IMPARFAIT_R4);
   assert.equal(pc4.lead, "两个时态还有几种常考的特殊用法。");
   assert.deepEqual(pc4.sections!.map((s) => s.group), ["未完成过去时", "未完成过去时", "未完成过去时", "复合过去时", "复合过去时"]);
   assert.deepEqual(shownNumbers(pc4.sections!), [1, 2, 3, 1, 2]);
@@ -301,8 +313,8 @@ test("a full-width « ！ » or « ？ » ending a clause stays in its leaf: der
 });
 
 test("a long one-line explanation without steps or blocks: one plain paragraph per sentence, in order", () => {
-  const sentences = (id: string) => {
-    const r = rule(id);
+  const sentences = (target: string | [string, GrammarRule]) => {
+    const [id, r] = typeof target === "string" ? [target, rule(target)] : target;
     assert.ok(r.sections, `${id} derived`);
     assert.equal(r.lead, undefined, id);
     assert.ok(r.sections.every((s) => s.numbered === false && s.blocks.length === 1 && s.blocks[0].kind === "rule"), id);
@@ -327,7 +339,7 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
   ]);
   assert.equal(sentences("passif#r0").length, 4);
   assert.equal(sentences("negation-nuances#r2").length, 3);
-  assert.equal(sentences("pc-imparfait#r3").length, 2);
+  assert.equal(sentences(["old pc-imparfait#r3", derivedRule(OLD_PC_IMPARFAIT_R3)]).length, 2);
   assert.equal(sentences("discours-indirect#r0").length, 3);
   assert.match(sentences("cond-incertain#r2")[2], /^一个来源标记就够了/);
   // a half-width « ? » inside French (« Crois-tu que… ? ») never ends a sentence

@@ -55,7 +55,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["attendaient"],
         options: ["attendaient", "ont attendu", "attendront", "avaient attendu"],
         point: "pc-imparfait",
-        tag: "r1",
+        tag: "imp-background",
         why: "“Pendant des mois”描述发现告示之前的持续背景状态，用未完成过去时 attendaient。",
       },
       {
@@ -228,7 +228,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["pourront"],
         options: ["pourront", "pourraient", "peuvent", "ont pu"],
         point: "futur",
-        tag: "r1",
+        tag: "double-rr",
         why: "此处回归客观官方日程的将来结果，主句用简单将来时 pourront。",
       },
     ],
@@ -909,7 +909,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["habitais"],
         options: ["habitais", "ai habité", "habite", "avais habité"],
         point: "pc-imparfait",
-        tag: "r1",
+        tag: "imp-background",
         why: "描述去年夏天住在一起的背景持续状态，用未完成过去时 habitais。",
       },
       {
@@ -918,7 +918,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["pleuvait"],
         options: ["pleuvait", "a plu", "pleut", "pleuvra"],
         point: "imparfait",
-        tag: "r1",
+        tag: "uses-past",
         why: "tous les matins 表示过去重复发生的习惯性天气，用未完成过去时 pleuvait。",
       },
       {
@@ -927,7 +927,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["avons décidé"],
         options: ["avons décidé", "décidions", "avions décidé", "déciderons"],
         point: "passe-compose",
-        tag: "r0",
+        tag: "pc-uses",
         why: "Un jour 引出具体的某一天做出的单一决定，用复合过去时 avons décidé。",
       },
       {
@@ -985,7 +985,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["envoie-le"],
         options: ["envoie-le", "le envoie", "envoies-le", "envoie-lui"],
         point: "imperatif",
-        tag: "r2",
+        tag: "aff-pronoun",
         why: "第一组动词单数肯定命令式省去词尾 -s（envoie），直接宾语代词用连字符接在动词后 envoie-le。",
       },
     ],
