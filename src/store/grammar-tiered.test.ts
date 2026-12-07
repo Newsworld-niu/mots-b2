@@ -351,3 +351,160 @@ test("passe-compose: 课堂补充 old tag mapping, 20-answer fade window, and �
   prog = applyPointRound(prog, "passe-compose", ok(10), "focused", T0 + 1);
   assert.deepEqual(effectiveTagStat(pc, prog.gramTags, "etre-verbs"), prog.gramTags![tagKey("passe-compose", "etre-verbs")]);
 });
+
+test("tense-b1 batch: old r/t aliases resolve to rule/pitfall ids and expand their layer", () => {
+  const cases: {
+    id: string;
+    checks: [oldTag: string, targetId: string, expectedSection: string, expectedTier: "core" | "advanced" | "detail", isPitfall?: boolean][];
+  }[] = [
+    {
+      id: "conditionnel",
+      checks: [
+        ["r0", "cond-regular", "cond-regular", "core"],
+        ["r1", "si-hypothese", "si-hypothese", "core"],
+        ["r2", "cond-advice-expect", "cond-advice-expect", "advanced"],
+        ["t0", "si-no-cond", "si-hypothese", "core", true],
+        ["t1", "cond-vs-futur", "cond-vs-futur", "advanced"],
+        ["t2", "si-suggest", "si-suggest", "advanced"],
+      ],
+    },
+    {
+      id: "cond-incertain",
+      checks: [
+        ["r0", "incertain-pres", "incertain-pres", "core"],
+        ["r1", "incertain-passe", "incertain-passe", "core"],
+        ["r2", "incertain-vs-ind", "incertain-vs-ind", "core"],
+        ["t0", "incertain-il-parait", "incertain-il-parait", "advanced"],
+        ["t1", "incertain-vs-other-cond", "incertain-vs-other-cond", "advanced"],
+        ["t2", "incertain-etre-agree", "incertain-etre-agree", "advanced"],
+      ],
+    },
+    {
+      id: "subjonctif",
+      checks: [
+        ["r0", "subj-regular", "subj-regular", "core"],
+        ["r1", "subj-core-irreg", "subj-core-irreg", "core"],
+        ["r2", "subj-triggers-verbs", "subj-triggers-verbs", "core"],
+        ["t0", "subj-vs-esperer-penser", "subj-vs-esperer-penser", "advanced"],
+        ["t1", "subj-same-subject", "subj-same-subject", "core"],
+        ["t2", "subj-apres-que", "subj-apres-que", "advanced"],
+      ],
+    },
+    {
+      id: "plus-que-parfait",
+      checks: [
+        ["r0", "pqp-formation", "pqp-formation", "core"],
+        ["r1", "pqp-before-past", "pqp-before-past", "core"],
+        ["r2", "si-pqp", "si-pqp", "core"],
+        ["t0", "pqp-before-past", "pqp-before-past", "core"],
+        ["t1", "pqp-formation", "pqp-formation", "core"],
+        ["t2", "si-no-cond-pqp", "si-pqp", "core", true],
+      ],
+    },
+    {
+      id: "gerondif",
+      checks: [
+        ["r0", "ger-formation", "ger-formation", "core"],
+        ["r1", "ger-meanings", "ger-meanings", "core"],
+        ["t0", "ger-same-subject", "ger-same-subject", "core"],
+        ["t1", "ger-no-inf", "ger-formation", "core", true],
+        ["t2", "ger-cer-spell", "ger-cer-spell", "advanced"],
+        ["t3", "ger-pronouns", "ger-pronouns", "advanced"],
+        ["t4", "ger-vs-ppres", "ger-vs-ppres", "advanced"],
+      ],
+    },
+    {
+      id: "modaux",
+      checks: [
+        ["r0", "devoir-obligation-guess", "devoir-obligation-guess", "core"],
+        ["r1", "pouvoir-vs-savoir", "pouvoir-vs-savoir", "core"],
+        ["r2", "permission-ability-phrases", "permission-ability-phrases", "advanced"],
+        ["r3", "periphrases-stages", "periphrases-stages", "core"],
+        ["t0", "venir-de-no-time", "venir-de-no-time", "advanced"],
+        ["t1", "en-train-de-no-state", "en-train-de-no-state", "advanced"],
+        ["t2", "devoir-pc-ambiguous", "devoir-pc-ambiguous", "advanced"],
+        ["t3", "prohibition-vs-unnecessary", "prohibition-vs-unnecessary", "core"],
+      ],
+    },
+  ];
+  for (const { id, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, "B1", id);
+    for (const [oldTag, targetId, expectedSection, expectedTier, isPitfall] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      if (isPitfall) {
+        assert.equal(findPitfallById(pt, oldTag)?.id, targetId, `${id} findPitfallById(${oldTag})`);
+        assert.equal(findRuleByTag(pt, oldTag), undefined, `${id} pitfall alias ${oldTag} should not match a rule directly`);
+      } else {
+        assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+      }
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+});
+
+test("plus-que-parfait: 细节 drills excluded by default, 课堂补充 t0 alias overlay, and r1+t0 dual-alias fade window", () => {
+  const pqp = grammar.points.find((p) => p.id === "plus-que-parfait")!;
+  const detailCount = pqp.drills.filter((d) => drillTier(pqp, d) === "detail").length;
+  assert.equal(detailCount, 2, "plus-que-parfait has 2 effective detail drills");
+  assert.equal(countMatchingDrills(pqp, {}, []), pqp.drills.length - detailCount);
+  assert.equal(countMatchingDrills(pqp, {}, [], { includeDetail: true }), pqp.drills.length);
+  assert.equal(practicableCount(pqp, {}, []), pqp.drills.length - detailCount);
+  assert.equal(practicableCount(pqp, {}, [], { includeDetail: true }), pqp.drills.length);
+  for (let seed = 1; seed <= 40; seed++) {
+    for (const d of pickDrills(pqp, { cards: {} }, 15, seed)) {
+      assert.notEqual(drillTier(pqp, d), "detail", `detail drill drawn by default: ${d.s}`);
+    }
+  }
+
+  // 课堂补充 overlay with legacy t0 alias maps to pqp-before-past without mutating base grammar or overlay
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "plus-que-parfait": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-pqp11111", drill: mk("Quand je suis rentré, il avait fini.", [25, 35], "avait fini", "t0"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const overlaySnap = JSON.stringify(overlayProg.grammarOverlays);
+  const mapped = withUserGrammar(grammar, overlayProg).points.find((p) => p.id === "plus-que-parfait")!;
+  assert.equal(mapped.drills.at(-1)?.g, "pqp-before-past");
+  assert.equal(practicableCount(mapped, {}, []), pqp.drills.length - detailCount + 1);
+  assert.equal(JSON.stringify(overlayProg.grammarOverlays), overlaySnap, "overlay input is not mutated");
+  assert.equal(grammar.points.find((p) => p.id === "plus-que-parfait")!.drills.length, pqp.drills.length, "cached base grammar is untouched");
+
+  // Dual-alias convergence: r1 and t0 both point to pqp-before-past and pool their legacy stats
+  const legacy = {
+    [tagKey("plus-que-parfait", "r1")]: { n: 10, w: 6 },
+    [tagKey("plus-que-parfait", "t0")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(pqp, legacy, "pqp-before-past"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(pqp, legacy, "r1"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(pqp, legacy, "t0"), { n: 20, w: 10 });
+
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "pqp-before-past", ok: true }));
+  // After 19 new right answers, 1 slot of the 20-answer window is still filled by combined legacy rate (10/20 = 0.5)
+  prog = applyPointRound(prog, "plus-que-parfait", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "plus-que-parfait", ok(9), "focused", T0 + 1);
+  const at19 = effectiveTagStat(pqp, prog.gramTags, "pqp-before-past")!;
+  assert.equal(at19.n, 20);
+  assert.equal(at19.w, 0.5);
+  assert.deepEqual(prog.gramTags![tagKey("plus-que-parfait", "r1")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("plus-que-parfait", "t0")], { n: 10, w: 4 });
+
+  // After the 20th answer, legacy aliases are completely out while old keys stay untouched
+  prog = applyPointRound(prog, "plus-que-parfait", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(pqp, prog.gramTags, "pqp-before-past"), { n: 20, w: 0 });
+  assert.deepEqual(effectiveTagStat(pqp, prog.gramTags, "pqp-before-past"), prog.gramTags![tagKey("plus-que-parfait", "pqp-before-past")]);
+  assert.deepEqual(prog.gramTags![tagKey("plus-que-parfait", "r1")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("plus-que-parfait", "t0")], { n: 10, w: 4 });
+});

@@ -125,10 +125,16 @@ const LOCKED_WRONG = [
   "nombres-temps r3 *dix-huit heures et demie",
   "nombres-temps r4 *trois fois dans une semaine",
   "nombres-temps r4 *chaque deux jours",
+  // subjonctif is a tiered point (rules by id): r1 subj-etre-avoir
   "subjonctif r1 *soyions",
+  "subjonctif r1 *ayiez",
   "relatifs r2 *dont ses livres",
   "relatifs r2 *dont la fille je connais",
   "relatifs exc4 *qu'arrive",
+  // plus-que-parfait and gerondif are tiered points (rules by id): plus-que-parfait r3 si-pqp; gerondif r1 ger-irreg-three, r4 ger-tout-en
+  "plus-que-parfait r3 *Si j'aurais su",
+  "gerondif r1 *en savant",
+  "gerondif r4 *toute en",
   "double-pronoms r0 *Il me lui a présenté",
   "passif r1 *entouré des arbres",
   "passif exc3 *Je suis dit / répondu / téléphoné / permis",
@@ -150,7 +156,12 @@ const LOCKED_WRONG = [
   "interrogation pf5 *Peux-je",
   "adverbes r4 *très aimer",
   "opposition-concession decide1 *malgré que",
-  "cond-incertain r2 *Selon X, il paraît que…",
+  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; modaux r12 puis-je-detail, r13 faillir-tenses
+  "cond-incertain r4 *serait été",
+  "cond-incertain r5 *Selon X, il paraît que…",
+  "cond-incertain r5 *irait fermer",
+  "modaux r12 *Peux-je",
+  "modaux r13 *je suis failli",
   "proportion decide3 *augmenter à",
   "comparaison-nuances r3 *le même … comme",
   "comparaison-nuances r3 *comme s'il est",
@@ -207,7 +218,11 @@ const LOCKED_IPA = [
   // imperatif is a tiered point (rules by id): r4 tu-keep-s-y-en
   "imperatif r4 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",
-  "conditionnel pf1 [ɛ]",
+  // conditionnel is a tiered point (rules by id): r7 cond-vs-futur, pf2 cond-vs-futur
+  "conditionnel r7 [e]",
+  "conditionnel r7 [ɛ]",
+  "conditionnel pf2 [ɛ]",
+  "conditionnel pf2 [e]",
   "interrogation r1 [l]",
   "interrogation r1 [t]",
   "interrogation r1 [pʁɑ̃.tɛl]",

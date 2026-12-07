@@ -1,13 +1,14 @@
 /**
- * Parameterized verification for batch 1 (tense-a): passe-compose, imparfait, pc-imparfait, futur, imperatif.
+ * Parameterized verification for batch 1 (tense-a: passe-compose, imparfait, pc-imparfait, futur, imperatif)
+ * and batch 2 (tense-b1: conditionnel, cond-incertain, subjonctif, plus-que-parfait, gerondif, modaux).
  * Checks tiered invariants, drill drop rate <= 10%, and every conjugation/verb table cell in public/atlas/grammar.json
- * directly against public/atlas/conj.json and imperatifForm().
+ * directly against public/atlas/conj.json, imperatifForm(), and participePresentForm().
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
-import { agree, imperatifForm, type ConjVerb } from "../../src/lib/conjugation.ts";
+import { agree, imperatifForm, participePresentForm, type ConjVerb } from "../../src/lib/conjugation.ts";
 import { GRAMMAR_TIERS, type GrammarData, type GrammarPoint } from "../../src/lib/grammar.ts";
 import { checkTieredDrills, checkTieredPoint, type DrillPatch } from "./tiered.ts";
 
@@ -426,4 +427,683 @@ test("tense-a tables vs conj.json: imperatif conjugation and tu -s tables match 
       }
     });
   });
+});
+
+// ---------------- Batch 2 (tense-b1) ----------------
+
+const BATCH_B1 = ["conditionnel", "cond-incertain", "subjonctif", "plus-que-parfait", "gerondif", "modaux"] as const;
+
+function stripSubjPronoun(expr: string): { subj: string; person: number; form: string } {
+  const clean = stripMarks(expr).trim();
+  const m = /^(?:que\s+|qu')(?:(j')|(ils|elles|elle|nous|vous|je|tu|il|on)\s+)(.+)$/i.exec(clean);
+  assert.ok(m, `cannot parse que + subject + form from « ${expr} »`);
+  const subj = (m[1] ?? m[2]).toLowerCase();
+  const person = PERSON_BY_SUBJ[subj];
+  assert.notEqual(person, undefined, `unknown subjunctive subject « ${subj} » in « ${expr} »`);
+  return { subj, person, form: m[3].trim() };
+}
+
+function extractMarkedVerbs(cell: string): string[] {
+  return [...cell.matchAll(/\{v:([^{}]+)\}/g)].map((m) => m[1].trim());
+}
+
+function reflPrefix(person: number, nextWord: string): string {
+  const base = ["me", "te", "se", "nous", "vous", "se"][person];
+  assert.ok(base, `invalid reflexive person ${person}`);
+  if ((base === "me" || base === "te" || base === "se") && /^[aeiouyéèêàâîôùûh]/i.test(nextWord)) {
+    return `${base[0]}'`;
+  }
+  return `${base} `;
+}
+
+for (const id of BATCH_B1) {
+  test(`tense-b1 (${id}): tiered structure, B1 level, 1 quickref, all 3 tiers non-empty, unique examples, drop <= 10%`, () => {
+    const p = pointOf(id);
+    const base = baselinePoints.find((x) => x.id === id)!;
+    assert.equal(p.format, "tiered");
+    assert.equal(p.level, "B1");
+    assert.deepEqual(checkTieredPoint(p, { rules: base.rules.length, traps: base.traps.length }), []);
+    assert.deepEqual(checkTieredDrills(p, p.drills), []);
+
+    // exactly 1 quickref table
+    const quickrefs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(quickrefs.length, 1, `${id}: expected 1 quickref table, got ${quickrefs.length}`);
+
+    // all 3 tiers non-empty, no ①-⑧ in rule text, examples deduplicated by stripped French
+    for (const tier of GRAMMAR_TIERS) {
+      assert.ok(p.rules.some((r) => r.tier === tier), `${id}: tier ${tier} is empty`);
+    }
+    const seenEx = new Set<string>();
+    for (const r of p.rules) {
+      assert.doesNotMatch(r.text, /[①②③④⑤⑥⑦⑧]/, `${id} ${r.id}: circled number in rule text`);
+      assert.ok(r.ex.length >= 2, `${id} ${r.id}: needs >= 2 examples`);
+      for (const ex of r.ex) {
+        const plain = stripMarks(ex[0]).trim();
+        assert.ok(!seenEx.has(plain), `${id}: duplicate example « ${plain} »`);
+        seenEx.add(plain);
+      }
+    }
+
+    // drop rate <= 10% computed from enrich drillPatches
+    const patches = enrichB1[id]?.drillPatches ?? [];
+    assert.ok(patches.length > 0, `${id}: missing drillPatches`);
+    const dropped = patches.filter((x) => x.drop === true).length;
+    const origCount = patches.length;
+    assert.equal(p.drills.length, origCount - dropped, `${id}: kept drills should equal patches - dropped`);
+    assert.ok(dropped <= Math.floor(origCount * 0.1), `${id}: dropped ${dropped}/${origCount} exceeds 10%`);
+  });
+}
+
+test("tense-b1 tables vs conj.json: conditionnel regular table, irregular stems table, and quickref", () => {
+  const p = pointOf("conditionnel");
+
+  // 1. Regular conjugation table
+  const regTbl = p.tables!.find((t) => t.title === "条件式现在时规则变位")!;
+  assert.ok(regTbl);
+  assert.equal(regTbl.headers.length, 4);
+  assert.equal(regTbl.rows.length, 6);
+  const regInfs = regTbl.headers.slice(1).map((h) => stripMarks(h).trim());
+  assert.deepEqual(regInfs, ["parler", "choisir", "prendre"]);
+  regTbl.rows.forEach((row, person) => {
+    assert.equal(row.length, 4);
+    regInfs.forEach((inf, idx) => {
+      assert.equal(stripMarks(row[idx + 1]).trim(), conjByInf(inf).f.cond[person], `conditionnel ${inf}[${person}] mismatch`);
+    });
+  });
+
+  // 2. Irregular stems table
+  const irregTbl = p.tables!.find((t) => t.title === "条件式常用不规则词干速查表")!;
+  assert.ok(irregTbl);
+  assert.equal(irregTbl.headers.length, 4);
+  assert.equal(irregTbl.rows.length, 14);
+  const seenInfs: string[] = [];
+  for (const row of irregTbl.rows) {
+    assert.equal(row.length, 4);
+    const infs = stripMarks(row[0])
+      .replace(/（[^）]*）/g, "")
+      .split("/")
+      .map((s) => s.trim());
+    seenInfs.push(...infs);
+    const stems = stripMarks(row[1])
+      .split("/")
+      .map((s) => s.trim().replace(/-$/, ""));
+    assert.equal(stems.length, infs.length, `cond stem count mismatch for ${row[0]}`);
+    const rowVerbs = infs.map((inf) => conjByInf(inf));
+    rowVerbs.forEach((v, i) => {
+      const expectedStem = v.imp ? v.f.cond[2].replace(/ait$/, "") : v.f.cond[0].replace(/ais$/, "");
+      assert.equal(stems[i], expectedStem, `conditionnel stem mismatch for ${v.i}`);
+    });
+    for (const col of [2, 3] as const) {
+      const raw = stripMarks(row[col]).trim();
+      if (raw === "—") {
+        assert.equal(col, 3, `cond table « — » only allowed in nous col, got col ${col} for ${row[0]}`);
+        assert.ok(
+          rowVerbs.every((v) => v.imp && !v.f.cond[3]),
+          `cond table « — » in ${row[0]} requires impersonal verbs without cond[3]`,
+        );
+        continue;
+      }
+      const allImpersonal = rowVerbs.every((v) => v.imp);
+      const items = raw.split("/").map((s) => s.trim());
+      assert.equal(items.length, rowVerbs.length, `cond table cell count mismatch in col ${col} for ${row[0]}`);
+      items.forEach((item, i) => {
+        const { subj, form } = stripPronoun(item);
+        const v = rowVerbs[i];
+        let person: number;
+        if (col === 2) {
+          assert.ok(subj === "je" || subj === "j'" || subj === "il", `unexpected subject « ${subj} » in « ${item} »`);
+          if (allImpersonal) assert.equal(subj, "il");
+          person = subj === "il" ? 2 : 0;
+        } else {
+          assert.equal(subj, "nous", `expected nous in col 3, got « ${subj} » in « ${item} »`);
+          person = 3;
+        }
+        assert.equal(form, v.f.cond[person], `conditionnel ${v.i}[${person}] mismatch in « ${item} »`);
+      });
+    }
+  }
+  assert.deepEqual(seenInfs, [
+    "être", "avoir", "aller", "faire", "pouvoir", "vouloir", "devoir", "savoir",
+    "venir", "tenir", "voir", "envoyer", "recevoir", "courir", "mourir", "valoir", "falloir", "pleuvoir",
+  ]);
+
+  // 3. Quickref key conjugated examples
+  const qr = p.tables!.find((t) => t.title === "条件式现在时速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 6);
+  const qrRow0 = stripMarks(qr.rows[0][2]).split("、").map((s) => stripPronoun(s));
+  assert.deepEqual(qrRow0.map((x) => x.form), [conjByInf("parler").f.cond[0], conjByInf("choisir").f.cond[3], conjByInf("prendre").f.cond[5]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[1][2]).map((s) => s.toLowerCase()), [conjByInf("vouloir").f.cond[0], conjByInf("pouvoir").f.cond[4]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[2][2]), [conjByInf("devoir").f.cond[1], conjByInf("devoir").f.cond[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[3][2]), [conjByInf("avoir").f.imp[0], conjByInf("voyager").f.cond[0]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[4][2]), [conjByInf("venir").f.cond[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[5][2]), [conjByInf("pouvoir").f.fut[0], conjByInf("pouvoir").f.cond[0]]);
+});
+
+test("tense-b1 tables vs conj.json: cond-incertain quickref and past conditional auxiliary table", () => {
+  const p = pointOf("cond-incertain");
+  const avoir = conjByInf("avoir");
+  const etre = conjByInf("être");
+
+  // 1. Quickref indicative vs conditional
+  const qr = p.tables!.find((t) => t.title === "新闻条件式速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.headers.length, 4);
+  assert.equal(qr.rows.length, 4);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[0][1]), [etre.f.pres[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[0][2]), [etre.f.cond[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[1][1]), [avoir.f.fut[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[1][2]), [avoir.f.cond[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[2][1]), [
+    `${avoir.f.pres[2]} ${conjByInf("détruire").pp}`,
+    `${etre.f.pres[2]} ${conjByInf("entrer").pp}`,
+  ]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[2][2]), [
+    `${avoir.f.cond[2]} ${conjByInf("détruire").pp}`,
+    `${etre.f.cond[2]} ${conjByInf("entrer").pp}`,
+  ]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[3][1]), [`${avoir.f.pres[5]} ${etre.pp}`]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[3][2]), [`${avoir.f.cond[5]} ${etre.pp}`]);
+  assert.ok(stripMarks(qr.rows[3][1]).includes(agree(conjByInf("arrêter").pp, true, true)));
+  assert.ok(stripMarks(qr.rows[3][2]).includes(agree(conjByInf("arrêter").pp, true, true)));
+
+  // 2. Past conditional auxiliary & agreement table
+  const auxTbl = p.tables!.find((t) => t.title === "条件式过去时助动词与配合举例")!;
+  assert.ok(auxTbl);
+  assert.equal(auxTbl.headers.length, 4);
+  assert.equal(auxTbl.rows.length, 3);
+  const auxSpecs: readonly { inf: string; aux: "avoir" | "être"; pronominal?: boolean }[] = [
+    { inf: "annoncer", aux: "avoir" },
+    { inf: "entrer", aux: "être" },
+    { inf: "effondrer", aux: "être", pronominal: true },
+  ];
+  auxTbl.rows.forEach((row, i) => {
+    assert.equal(row.length, 4);
+    const spec = auxSpecs[i];
+    const v = conjByInf(spec.inf);
+    assert.ok(row[0].includes(spec.inf), `unexpected verb in cond-incertain aux row ${i}: ${row[0]}`);
+    assert.ok(row[1].includes(spec.aux), `unexpected auxiliary in cond-incertain aux row ${i}: ${row[1]}`);
+
+    const parsed = parseMarkedCompound(row[3]);
+    assert.deepEqual(extractMarkedVerbs(row[3]), [parsed.compound], `cond-incertain aux row ${i} extra {v:...} marks`);
+    if (spec.aux === "avoir") {
+      const expected = `${avoir.f.cond[parsed.person]} ${v.pp}`;
+      assert.equal(parsed.compound, expected, `cond-incertain aux row ${i} mismatch for subject « ${parsed.subj} »`);
+    } else {
+      const auxForm = etre.f.cond[parsed.person];
+      const prefix = spec.pronominal ? reflPrefix(parsed.person, auxForm) : "";
+      const allowed = SUBJ_AGREEMENTS[parsed.subj].map(([fem, plur]) => `${prefix}${auxForm} ${agree(v.pp, fem, plur)}`);
+      if (allowed.length === 1) {
+        assert.equal(parsed.compound, allowed[0], `cond-incertain aux row ${i} mismatch for subject « ${parsed.subj} »`);
+      } else {
+        assert.ok(
+          allowed.includes(parsed.compound),
+          `cond-incertain aux row ${i} got « ${parsed.compound} », expected one of [${allowed.join(", ")}]`,
+        );
+      }
+    }
+  });
+  // Row 0 col 2 cites preposed-COD feminine plural agreement: les décisions qu'il {v:aurait annoncées}
+  const codMatch = /les décisions qu'([a-z]+)\s+\{v:([^{}]+)\}/i.exec(auxTbl.rows[0][2]);
+  assert.ok(codMatch, `expected preposed-COD example in cond-incertain aux row 0 col 2: ${auxTbl.rows[0][2]}`);
+  const codSubj = codMatch[1].toLowerCase();
+  const codPerson = PERSON_BY_SUBJ[codSubj];
+  assert.notEqual(codPerson, undefined, `unknown subject « ${codSubj} » in cond-incertain aux row 0 col 2`);
+  const codExpected = `${avoir.f.cond[codPerson]} ${agree(conjByInf("annoncer").pp, true, true)}`;
+  assert.equal(codMatch[2], codExpected, `cond-incertain aux row 0 col 2 preposed-COD mismatch`);
+  assert.deepEqual(extractMarkedVerbs(auxTbl.rows[0][2]), [codExpected]);
+});
+
+test("tense-b1 tables vs conj.json: subjonctif regular/two-stem, irregular full table, and quickref", () => {
+  const p = pointOf("subjonctif");
+
+  // 1. Regular & two-stem table (persons 0, 2, 3, 4, 5)
+  const regTbl = p.tables!.find((t) => t.title === "规则与双词干虚拟式变位")!;
+  assert.ok(regTbl);
+  assert.equal(regTbl.headers.length, 6);
+  assert.equal(regTbl.rows.length, 6);
+  const regPersons = [0, 2, 3, 4, 5] as const;
+  assert.deepEqual(regTbl.rows.map((r) => stripMarks(r[0]).trim()), ["parler", "choisir", "dormir", "prendre", "venir", "boire"]);
+  for (const row of regTbl.rows) {
+    assert.equal(row.length, 6);
+    const v = conjByInf(stripMarks(row[0]).trim());
+    regPersons.forEach((person, idx) => {
+      const parsed = stripSubjPronoun(row[idx + 1]);
+      assert.equal(parsed.person, person, `subjonctif reg ${v.i} col ${idx + 1} person mismatch`);
+      assert.equal(parsed.form, v.f.subj[person], `subjonctif ${v.i}[${person}] mismatch`);
+    });
+  }
+
+  // 2. Irregular full table (persons 0..5)
+  const irregTbl = p.tables!.find((t) => t.title === "高频不规则虚拟式全表")!;
+  assert.ok(irregTbl);
+  assert.equal(irregTbl.headers.length, 7);
+  assert.equal(irregTbl.rows.length, 8);
+  assert.deepEqual(irregTbl.rows.map((r) => stripMarks(r[0]).trim()), ["être", "avoir", "aller", "faire", "pouvoir", "savoir", "vouloir", "valoir"]);
+  for (const row of irregTbl.rows) {
+    assert.equal(row.length, 7);
+    const v = conjByInf(stripMarks(row[0]).trim());
+    for (let person = 0; person < 6; person++) {
+      const parsed = stripSubjPronoun(row[person + 1]);
+      assert.equal(parsed.person, person, `subjonctif irreg ${v.i} col ${person + 1} person mismatch`);
+      assert.equal(parsed.form, v.f.subj[person], `subjonctif ${v.i}[${person}] mismatch`);
+    }
+  }
+
+  // 3. Quickref key forms
+  const qr = p.tables!.find((t) => t.title === "虚拟式现在时速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 6);
+  const qrRow0Parts = stripMarks(qr.rows[0][2]).split("→").map((s) => s.trim());
+  assert.equal(stripPronoun(qrRow0Parts[0]).form, conjByInf("choisir").f.pres[5]);
+  assert.equal(stripSubjPronoun(qrRow0Parts[1]).form, conjByInf("choisir").f.subj[2]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[1][2]), [conjByInf("prendre").f.subj[2], conjByInf("prendre").f.subj[3]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[2][2]), [
+    conjByInf("être").f.subj[2],
+    conjByInf("avoir").f.subj[2],
+    conjByInf("faire").f.subj[2],
+    conjByInf("aller").f.subj[3],
+  ]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[3][2]), [conjByInf("venir").f.subj[1], conjByInf("être").f.subj[2]]);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[5][2]), [conjByInf("venir").f.fut[2], conjByInf("être").f.pres[2]]);
+});
+
+test("tense-b1 tables vs conj.json: plus-que-parfait auxiliaries, pc-vs-pqp comparison, and quickref", () => {
+  const p = pointOf("plus-que-parfait");
+  const avoir = conjByInf("avoir");
+  const etre = conjByInf("être");
+
+  // 1. Auxiliaries table
+  const auxTbl = p.tables!.find((t) => t.title === "avoir 与 être 的未完成过去时助动词")!;
+  assert.ok(auxTbl);
+  assert.equal(auxTbl.headers.length, 3);
+  assert.equal(auxTbl.rows.length, 6);
+  auxTbl.rows.forEach((row, person) => {
+    assert.equal(row.length, 3);
+    const av = stripPronoun(row[1]);
+    const et = stripPronoun(row[2]);
+    assert.equal(PERSON_BY_SUBJ[av.subj], person, `pqp avoir row ${person} subject mismatch`);
+    assert.equal(PERSON_BY_SUBJ[et.subj], person, `pqp être row ${person} subject mismatch`);
+    assert.equal(av.form, avoir.f.imp[person], `pqp avoir imp[${person}] mismatch`);
+    assert.equal(et.form, etre.f.imp[person], `pqp être imp[${person}] mismatch`);
+  });
+
+  // 2. PC vs PQP comparison table
+  const cmpTbl = p.tables!.find((t) => t.title === "复合过去时与愈过去时对照")!;
+  assert.ok(cmpTbl);
+  assert.equal(cmpTbl.headers.length, 3);
+  assert.equal(cmpTbl.rows.length, 5);
+  const choisir = conjByInf("choisir");
+  const venir = conjByInf("venir");
+  const lever = conjByInf("lever");
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[0][1]), [`${avoir.f.pres[0]} ${choisir.pp}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[0][2]), [`${avoir.f.imp[0]} ${choisir.pp}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[1][1]), [`${etre.f.pres[2]} ${agree(venir.pp, true, false)}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[1][2]), [`${etre.f.imp[2]} ${agree(venir.pp, true, false)}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[2][1]), [`${etre.f.pres[3]} ${agree(lever.pp, false, true)}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[2][2]), [`${etre.f.imp[3]} ${agree(lever.pp, false, true)}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[4][1]), [`${avoir.f.pres[0]} ${choisir.pp}`]);
+  assert.deepEqual(extractMarkedVerbs(cmpTbl.rows[4][2]), [`${avoir.f.imp[2]} ${choisir.pp}`]);
+
+  // 3. Quickref table (5 rows)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "愈过去时速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.headers.length, 3);
+  assert.equal(qr.rows.length, 5);
+  for (const row of qr.rows) assert.equal(row.length, 3);
+
+  // Row 0: J'{v:avais} déjà {v:mangé}.
+  const r0 = stripPronoun(qr.rows[0][2]);
+  const r0Person = PERSON_BY_SUBJ[r0.subj];
+  assert.equal(r0Person, 0, `pqp quickref row 0 subject mismatch: ${r0.subj}`);
+  assert.equal(r0.form, `${avoir.f.imp[r0Person]} déjà ${conjByInf("manger").pp}.`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[0][2]), [avoir.f.imp[r0Person], conjByInf("manger").pp]);
+
+  // Row 1: Elle {v:était} parti{a:e} avant midi.
+  const r1 = stripPronoun(qr.rows[1][2]);
+  const r1Person = PERSON_BY_SUBJ[r1.subj];
+  assert.equal(r1Person, 2, `pqp quickref row 1 subject mismatch: ${r1.subj}`);
+  const r1Agr = SUBJ_AGREEMENTS[r1.subj];
+  assert.equal(r1Agr.length, 1);
+  const r1ExpectedPp = agree(conjByInf("partir").pp, r1Agr[0][0], r1Agr[0][1]);
+  assert.ok(
+    r1.form.startsWith(`${etre.f.imp[r1Person]} ${r1ExpectedPp} `),
+    `pqp quickref row 1 expected « ${etre.f.imp[r1Person]} ${r1ExpectedPp} ... », got « ${r1.form} »`,
+  );
+  assert.deepEqual(extractMarkedVerbs(qr.rows[1][2]), [etre.f.imp[r1Person]]);
+
+  // Row 2: Ils s'{v:étaient} lev{a:és} tôt.
+  const r2 = stripPronoun(qr.rows[2][2]);
+  const r2Person = PERSON_BY_SUBJ[r2.subj];
+  assert.equal(r2Person, 5, `pqp quickref row 2 subject mismatch: ${r2.subj}`);
+  const r2Agr = SUBJ_AGREEMENTS[r2.subj];
+  assert.equal(r2Agr.length, 1);
+  const r2ExpectedPp = agree(lever.pp, r2Agr[0][0], r2Agr[0][1]);
+  assert.ok(
+    r2.form.startsWith(`s'${etre.f.imp[r2Person]} ${r2ExpectedPp} `),
+    `pqp quickref row 2 expected « s'${etre.f.imp[r2Person]} ${r2ExpectedPp} ... », got « ${r2.form} »`,
+  );
+  assert.deepEqual(extractMarkedVerbs(qr.rows[2][2]), [etre.f.imp[r2Person]]);
+
+  // Row 3: Quand je suis arrivé, le film {v:avait} déjà {v:commencé}.
+  const r3Parts = stripMarks(qr.rows[3][2]).split(",").map((s) => s.trim());
+  assert.equal(r3Parts.length, 2);
+  const r3First = stripPronoun(r3Parts[0].replace(/^Quand\s+/i, ""));
+  const r3FirstPerson = PERSON_BY_SUBJ[r3First.subj];
+  assert.equal(r3FirstPerson, 0);
+  const r3FirstAllowed = SUBJ_AGREEMENTS[r3First.subj].map(([fem, plur]) => `${etre.f.pres[r3FirstPerson]} ${agree(conjByInf("arriver").pp, fem, plur)}`);
+  assert.ok(r3FirstAllowed.includes(r3First.form), `pqp quickref row 3 first clause mismatch: « ${r3First.form} »`);
+  assert.equal(r3Parts[1], `le film ${avoir.f.imp[2]} déjà ${conjByInf("commencer").pp}.`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[3][2]), [avoir.f.imp[2], conjByInf("commencer").pp]);
+
+  // Row 4: {k:Si} j'{v:avais su}, je {v:serais venu}.
+  const r4Parts = stripMarks(qr.rows[4][2]).split(",").map((s) => s.trim());
+  assert.equal(r4Parts.length, 2);
+  const r4Si = stripPronoun(r4Parts[0].replace(/^Si\s+/i, ""));
+  const r4SiPerson = PERSON_BY_SUBJ[r4Si.subj];
+  assert.equal(r4SiPerson, 0);
+  const r4SiExpected = `${avoir.f.imp[r4SiPerson]} ${conjByInf("savoir").pp}`;
+  assert.equal(r4Si.form, r4SiExpected);
+  const r4Main = stripPronoun(r4Parts[1].replace(/\.$/, ""));
+  const r4MainPerson = PERSON_BY_SUBJ[r4Main.subj];
+  assert.equal(r4MainPerson, 0);
+  const r4MainAllowed = SUBJ_AGREEMENTS[r4Main.subj].map(([fem, plur]) => `${etre.f.cond[r4MainPerson]} ${agree(venir.pp, fem, plur)}`);
+  assert.ok(r4MainAllowed.includes(r4Main.form), `pqp quickref row 4 main clause mismatch: « ${r4Main.form} »`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[4][2]), [r4SiExpected, r4Main.form]);
+});
+
+test("tense-b1 tables vs conj.json: gerondif formation table and quickref match nous-présent and participePresentForm()", () => {
+  const p = pointOf("gerondif");
+
+  // 1. Formation table
+  const tbl = p.tables!.find((t) => t.title === "副动词构成与常见变位对照")!;
+  assert.ok(tbl);
+  assert.equal(tbl.headers.length, 4);
+  assert.equal(tbl.rows.length, 12);
+  const expectedVerbs = [
+    "parler", "choisir", "prendre", "boire", "faire", "lire",
+    "écrire", "manger", "commencer", "être", "avoir", "savoir",
+  ];
+  assert.deepEqual(tbl.rows.map((r) => stripMarks(r[0]).trim()), expectedVerbs);
+  for (const row of tbl.rows) {
+    assert.equal(row.length, 4);
+    const inf = stripMarks(row[0]).trim();
+    const v = conjByInf(inf);
+    assert.equal(stripMarks(row[1]).trim(), `nous ${v.f.pres[3]}`, `gerondif nous-présent mismatch for ${inf}`);
+    const ppres = participePresentForm(v);
+    assert.ok(ppres, `missing participePresentForm for ${inf}`);
+    assert.equal(stripMarks(row[2]).trim(), `en ${ppres}`, `gerondif form mismatch for ${inf}`);
+  }
+  // Also confirm edge cases cited in ger-irreg-three
+  assert.equal(participePresentForm(conjByInf("pleuvoir")), "pleuvant");
+  assert.equal(participePresentForm(conjByInf("falloir")), null);
+
+  // 2. Quickref table (5 rows)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "副动词速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.headers.length, 3);
+  assert.equal(qr.rows.length, 5);
+  for (const row of qr.rows) assert.equal(row.length, 3);
+
+  const avoir = conjByInf("avoir");
+  const ppresOf = (inf: string) => {
+    const form = participePresentForm(conjByInf(inf));
+    assert.ok(form, `missing participePresentForm for ${inf}`);
+    return form;
+  };
+
+  // Row 0: irregular forms in col 1 + nous parlons → en parlant; en sachant in col 2
+  const irregPairs = [...stripMarks(qr.rows[0][1]).matchAll(/(être|avoir|savoir)\s*→\s*([a-zà-ÿ]+)/gi)].map((m) => [m[1].toLowerCase(), m[2]]);
+  assert.deepEqual(irregPairs, [
+    ["être", ppresOf("être")],
+    ["avoir", ppresOf("avoir")],
+    ["savoir", ppresOf("savoir")],
+  ]);
+  const qr0ExParts = stripMarks(qr.rows[0][2]).split("；").map((s) => s.trim());
+  assert.equal(qr0ExParts.length, 2);
+  const qr0Arrow = qr0ExParts[0].split("→").map((s) => s.trim());
+  assert.deepEqual(qr0Arrow, [`nous ${conjByInf("parler").f.pres[3]}`, `en ${ppresOf("parler")}`]);
+  assert.equal(qr0ExParts[1], `en ${ppresOf("savoir")}`);
+
+  // Row 1: {k:En} {v:arrivant}, j'ai vu Paul.
+  const qr1Parts = stripMarks(qr.rows[1][2]).split(",").map((s) => s.trim());
+  assert.equal(qr1Parts.length, 2);
+  assert.equal(qr1Parts[0], `En ${ppresOf("arriver")}`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[1][2]), [ppresOf("arriver")]);
+  const qr1Main = stripPronoun(qr1Parts[1]);
+  const qr1Person = PERSON_BY_SUBJ[qr1Main.subj];
+  assert.equal(qr1Person, 0);
+  assert.ok(qr1Main.form.startsWith(`${avoir.f.pres[qr1Person]} ${conjByInf("voir").pp} `), `gerondif quickref row 1 main mismatch: ${qr1Main.form}`);
+
+  // Row 2: {k:Tout en} {v:étant} fatigué, il continue.
+  const qr2Parts = stripMarks(qr.rows[2][2]).split(",").map((s) => s.trim());
+  assert.equal(qr2Parts.length, 2);
+  assert.ok(qr2Parts[0].startsWith(`Tout en ${ppresOf("être")} `), `gerondif quickref row 2 ger mismatch: ${qr2Parts[0]}`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[2][2]), [ppresOf("être")]);
+  const qr2Main = stripPronoun(qr2Parts[1].replace(/\.$/, ""));
+  const qr2Person = PERSON_BY_SUBJ[qr2Main.subj];
+  assert.equal(qr2Person, 2);
+  assert.equal(qr2Main.form, conjByInf("continuer").f.pres[qr2Person]);
+
+  // Row 3: {k:en} mange{v:ant}、{k:en} commenç{v:ant}、{k:en} {c:se} {v:levant}
+  const qr3Items = stripMarks(qr.rows[3][2]).split("、").map((s) => s.trim());
+  assert.deepEqual(qr3Items, [
+    `en ${ppresOf("manger")}`,
+    `en ${ppresOf("commencer")}`,
+    `en se ${ppresOf("lever")}`,
+  ]);
+
+  // Row 4: J'ai vu Paul {k:en} sortant ↔ Paul sortant
+  const qr4Sides = stripMarks(qr.rows[4][2]).split("↔").map((s) => s.trim());
+  assert.equal(qr4Sides.length, 2);
+  const qr4Left = stripPronoun(qr4Sides[0]);
+  const qr4Person = PERSON_BY_SUBJ[qr4Left.subj];
+  assert.equal(qr4Person, 0);
+  assert.equal(qr4Left.form, `${avoir.f.pres[qr4Person]} ${conjByInf("voir").pp} Paul en ${ppresOf("sortir")}`);
+  assert.equal(qr4Sides[1], `Paul ${ppresOf("sortir")}`);
+
+  // 3. Five meanings & paraphrase table (5 rows × 3 cols)
+  const meanTbl = p.tables!.find((t) => t.title === "副动词的五种语义与改写对照")!;
+  assert.ok(meanTbl);
+  assert.equal(meanTbl.headers.length, 3);
+  assert.equal(meanTbl.rows.length, 5);
+  for (const row of meanTbl.rows) assert.equal(row.length, 3);
+  assert.deepEqual(
+    meanTbl.rows.map((r) => stripMarks(r[0]).trim()),
+    ["同时", "方式 / 手段", "条件", "原因", "让步（tout en）"],
+  );
+  const etre = conjByInf("être");
+
+  // Row 0: Elle chante {k:en} {v:cuisinant}. | pendant qu'elle cuisine
+  assert.deepEqual(extractMarkedVerbs(meanTbl.rows[0][1]), [ppresOf("cuisiner")]);
+  const m0Main = stripPronoun(meanTbl.rows[0][1].replace(/\.$/, ""));
+  const m0Person = PERSON_BY_SUBJ[m0Main.subj];
+  assert.notEqual(m0Person, undefined);
+  assert.equal(m0Main.form, `${conjByInf("chanter").f.pres[m0Person]} en ${ppresOf("cuisiner")}`);
+  const m0Rewrite = stripSubjPronoun(stripMarks(meanTbl.rows[0][2]).replace(/^pendant\s+/i, ""));
+  assert.equal(m0Rewrite.subj, m0Main.subj);
+  assert.equal(m0Rewrite.form, conjByInf("cuisiner").f.pres[m0Rewrite.person]);
+
+  // Row 1: Il a maigri {k:en} {v:faisant} du sport. | grâce au sport
+  assert.deepEqual(extractMarkedVerbs(meanTbl.rows[1][1]), [ppresOf("faire")]);
+  const m1Main = stripPronoun(meanTbl.rows[1][1].replace(/\.$/, ""));
+  const m1Person = PERSON_BY_SUBJ[m1Main.subj];
+  assert.notEqual(m1Person, undefined);
+  assert.equal(m1Main.form, `${avoir.f.pres[m1Person]} ${conjByInf("maigrir").pp} en ${ppresOf("faire")} du sport`);
+  assert.equal(stripMarks(meanTbl.rows[1][2]).trim(), "grâce au sport");
+
+  // Row 2: {k:En} {v:cherchant} bien, tu trouveras. | si tu cherches bien
+  assert.deepEqual(extractMarkedVerbs(meanTbl.rows[2][1]), [ppresOf("chercher")]);
+  const m2Parts = stripMarks(meanTbl.rows[2][1]).split(",").map((s) => s.trim());
+  assert.equal(m2Parts.length, 2);
+  assert.equal(m2Parts[0], `En ${ppresOf("chercher")} bien`);
+  const m2Main = stripPronoun(m2Parts[1].replace(/\.$/, ""));
+  const m2Person = PERSON_BY_SUBJ[m2Main.subj];
+  assert.notEqual(m2Person, undefined);
+  assert.equal(m2Main.form, conjByInf("trouver").f.fut[m2Person]);
+  const m2Rewrite = stripPronoun(stripMarks(meanTbl.rows[2][2]).replace(/^si\s+/i, ""));
+  const m2RewritePerson = PERSON_BY_SUBJ[m2Rewrite.subj];
+  assert.equal(m2Rewrite.subj, m2Main.subj);
+  assert.equal(m2Rewrite.form, `${conjByInf("chercher").f.pres[m2RewritePerson]} bien`);
+
+  // Row 3: {k:En} {v:voyant} la police, il s'est enfui. | comme il a vu la police
+  assert.deepEqual(extractMarkedVerbs(meanTbl.rows[3][1]), [ppresOf("voir")]);
+  const m3Parts = stripMarks(meanTbl.rows[3][1]).split(",").map((s) => s.trim());
+  assert.equal(m3Parts.length, 2);
+  assert.equal(m3Parts[0], `En ${ppresOf("voir")} la police`);
+  const m3Main = stripPronoun(m3Parts[1].replace(/\.$/, ""));
+  const m3Person = PERSON_BY_SUBJ[m3Main.subj];
+  assert.notEqual(m3Person, undefined);
+  const m3Aux = etre.f.pres[m3Person];
+  const m3Refl = reflPrefix(m3Person, m3Aux);
+  const m3Allowed = SUBJ_AGREEMENTS[m3Main.subj].map(([fem, plur]) => `${m3Refl}${m3Aux} ${agree(conjByInf("enfuir").pp, fem, plur)}`);
+  assert.ok(m3Allowed.includes(m3Main.form), `gerondif meanings row 3 main mismatch: « ${m3Main.form} », expected one of [${m3Allowed.join(", ")}]`);
+  const m3Rewrite = stripPronoun(stripMarks(meanTbl.rows[3][2]).replace(/^comme\s+/i, ""));
+  const m3RewritePerson = PERSON_BY_SUBJ[m3Rewrite.subj];
+  assert.equal(m3Rewrite.subj, m3Main.subj);
+  assert.equal(m3Rewrite.form, `${avoir.f.pres[m3RewritePerson]} ${conjByInf("voir").pp} la police`);
+
+  // Row 4: {k:Tout en} {v:étant} riche, il vit simplement. | bien qu'il soit riche
+  assert.deepEqual(extractMarkedVerbs(meanTbl.rows[4][1]), [ppresOf("être")]);
+  const m4Parts = stripMarks(meanTbl.rows[4][1]).split(",").map((s) => s.trim());
+  assert.equal(m4Parts.length, 2);
+  assert.equal(m4Parts[0], `Tout en ${ppresOf("être")} riche`);
+  const m4Main = stripPronoun(m4Parts[1].replace(/\.$/, ""));
+  const m4Person = PERSON_BY_SUBJ[m4Main.subj];
+  assert.notEqual(m4Person, undefined);
+  assert.equal(m4Main.form, `${conjByInf("vivre").f.pres[m4Person]} simplement`);
+  const m4Rewrite = stripSubjPronoun(stripMarks(meanTbl.rows[4][2]).replace(/^bien\s+/i, ""));
+  assert.equal(m4Rewrite.subj, m4Main.subj);
+  assert.equal(m4Rewrite.form, `${etre.f.subj[m4Rewrite.person]} riche`);
+});
+
+test("tense-b1 tables vs conj.json: modaux key forms, verbal periphrases stages, and quickref tables", () => {
+  const p = pointOf("modaux");
+
+  // 1. devoir / pouvoir / savoir key forms table
+  const keyTbl = p.tables!.find((t) => t.title === "devoir / pouvoir / savoir 关键形式速查表")!;
+  assert.ok(keyTbl);
+  assert.equal(keyTbl.headers.length, 5);
+  assert.equal(keyTbl.rows.length, 3);
+  assert.deepEqual(keyTbl.rows.map((r) => stripMarks(r[0]).trim()), ["devoir", "pouvoir", "savoir"]);
+  for (const row of keyTbl.rows) {
+    assert.equal(row.length, 5);
+    const v = conjByInf(stripMarks(row[0]).trim());
+    assert.equal(stripMarks(row[1]).trim(), [0, 2, 3, 5].map((i) => v.f.pres[i]).join(" / "), `modaux pres mismatch for ${v.i}`);
+    assert.equal(stripMarks(row[2]).trim(), v.f.imp[2], `modaux imp mismatch for ${v.i}`);
+    assert.equal(stripMarks(row[3]).trim(), [0, 2].map((i) => v.f.cond[i]).join(" / "), `modaux cond mismatch for ${v.i}`);
+    assert.equal(stripMarks(row[4]).trim(), v.pp, `modaux pp mismatch for ${v.i}`);
+  }
+
+  // 2. Stages periphrases table
+  const stageTbl = p.tables!.find((t) => t.title === "动作的阶段对照表")!;
+  assert.ok(stageTbl);
+  assert.equal(stageTbl.headers.length, 4);
+  assert.equal(stageTbl.rows.length, 5);
+  const avoir = conjByInf("avoir");
+  const etre = conjByInf("être");
+  const devoir = conjByInf("devoir");
+  const pouvoir = conjByInf("pouvoir");
+  const savoir = conjByInf("savoir");
+  const venir = conjByInf("venir");
+  const faillir = conjByInf("faillir");
+  const stageChecks: [pres: string | null, past: string][] = [
+    [venir.f.pres[2], venir.f.imp[2]],
+    [etre.f.pres[0], etre.f.imp[0]],
+    [etre.f.pres[2], etre.f.imp[2]],
+    [conjByInf("aller").f.pres[2], conjByInf("aller").f.imp[2]],
+    [null, `${avoir.f.pres[0]} ${faillir.pp}`],
+  ];
+  stageTbl.rows.forEach((row, i) => {
+    assert.equal(row.length, 4);
+    const [expPres, expPast] = stageChecks[i];
+    if (expPres === null) {
+      assert.equal(stripMarks(row[2]).trim(), "—");
+    } else {
+      assert.deepEqual(extractMarkedVerbs(row[2]), [expPres], `modaux stages pres row ${i} mismatch`);
+    }
+    assert.deepEqual(extractMarkedVerbs(row[3]), [expPast], `modaux stages past row ${i} mismatch`);
+  });
+
+  // 3. Quickref table (6 rows)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "情态动词与动作阶段速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.headers.length, 3);
+  assert.equal(qr.rows.length, 6);
+  for (const row of qr.rows) assert.equal(row.length, 3);
+
+  // Row 0 col 1: doit / a dû / devait / devrait / aurait dû
+  const r0GlossForms = stripMarks(qr.rows[0][1])
+    .split("·")
+    .map((part) => {
+      const m = /^([a-zà-ÿ]+(?:\s+[a-zà-ÿ]+)?)\s+[\u4e00-\u9fff]/i.exec(part.trim());
+      assert.ok(m, `cannot parse devoir form from « ${part} »`);
+      return m[1].trim();
+    });
+  assert.deepEqual(r0GlossForms, [
+    devoir.f.pres[2],
+    `${avoir.f.pres[2]} ${devoir.pp}`,
+    devoir.f.imp[2],
+    devoir.f.cond[2],
+    `${avoir.f.cond[2]} ${devoir.pp}`,
+  ]);
+
+  // Row 0 col 2: Il {v:doit} être malade. / Tu {v:aurais dû} venir.
+  const r0Sents = qr.rows[0][2].split("/").map((s) => s.trim());
+  assert.equal(r0Sents.length, 2);
+  const r0S1 = stripPronoun(r0Sents[0]);
+  const r0S1Person = PERSON_BY_SUBJ[r0S1.subj];
+  assert.equal(r0S1Person, 2);
+  assert.ok(r0S1.form.startsWith(`${devoir.f.pres[r0S1Person]} `), `modaux quickref row 0 sent 1 mismatch: ${r0S1.form}`);
+  assert.deepEqual(extractMarkedVerbs(r0Sents[0]), [devoir.f.pres[r0S1Person]]);
+
+  const r0S2 = stripPronoun(r0Sents[1]);
+  const r0S2Person = PERSON_BY_SUBJ[r0S2.subj];
+  assert.equal(r0S2Person, 1);
+  const r0S2Expected = `${avoir.f.cond[r0S2Person]} ${devoir.pp}`;
+  assert.ok(r0S2.form.startsWith(`${r0S2Expected} `), `modaux quickref row 0 sent 2 mismatch: ${r0S2.form}`);
+  assert.deepEqual(extractMarkedVerbs(r0Sents[1]), [r0S2Expected]);
+
+  // Row 1: Je {v:sais} nager, mais je ne {v:peux} pas aujourd'hui.
+  const r1Clauses = qr.rows[1][2].split(/,\s*mais\s+/);
+  assert.equal(r1Clauses.length, 2);
+  const r1C1 = stripPronoun(r1Clauses[0]);
+  const r1C1Person = PERSON_BY_SUBJ[r1C1.subj];
+  assert.equal(r1C1Person, 0);
+  assert.ok(r1C1.form.startsWith(`${savoir.f.pres[r1C1Person]} `), `modaux quickref row 1 clause 1 mismatch: ${r1C1.form}`);
+  assert.deepEqual(extractMarkedVerbs(r1Clauses[0]), [savoir.f.pres[r1C1Person]]);
+
+  const r1C2 = stripPronoun(r1Clauses[1]);
+  const r1C2Person = PERSON_BY_SUBJ[r1C2.subj];
+  assert.equal(r1C2Person, 0);
+  assert.ok(r1C2.form.startsWith(`ne ${pouvoir.f.pres[r1C2Person]} pas `), `modaux quickref row 1 clause 2 mismatch: ${r1C2.form}`);
+  assert.deepEqual(extractMarkedVerbs(r1Clauses[1]), [pouvoir.f.pres[r1C2Person]]);
+
+  // Row 2: Ce n'est pas la peine {p:de} venir demain.
+  assert.ok(
+    stripMarks(qr.rows[2][2]).startsWith(`Ce n'${etre.f.pres[2]} pas `),
+    `modaux quickref row 2 mismatch: ${qr.rows[2][2]}`,
+  );
+
+  // Row 3: Il {v:vient de} sortir.
+  const r3 = stripPronoun(qr.rows[3][2]);
+  const r3Person = PERSON_BY_SUBJ[r3.subj];
+  assert.equal(r3Person, 2);
+  assert.ok(r3.form.startsWith(`${venir.f.pres[r3Person]} de `), `modaux quickref row 3 mismatch: ${r3.form}`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[3][2]), [`${venir.f.pres[r3Person]} de`]);
+
+  // Row 4: Je {v:suis en train de} lire.
+  const r4 = stripPronoun(qr.rows[4][2]);
+  const r4Person = PERSON_BY_SUBJ[r4.subj];
+  assert.equal(r4Person, 0);
+  assert.ok(r4.form.startsWith(`${etre.f.pres[r4Person]} en train de `), `modaux quickref row 4 mismatch: ${r4.form}`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[4][2]), [`${etre.f.pres[r4Person]} en train de`]);
+
+  // Row 5: J'{v:ai failli} tomber.
+  const r5 = stripPronoun(qr.rows[5][2]);
+  const r5Person = PERSON_BY_SUBJ[r5.subj];
+  assert.equal(r5Person, 0);
+  const r5Expected = `${avoir.f.pres[r5Person]} ${faillir.pp}`;
+  assert.ok(r5.form.startsWith(`${r5Expected} `), `modaux quickref row 5 mismatch: ${r5.form}`);
+  assert.deepEqual(extractMarkedVerbs(qr.rows[5][2]), [r5Expected]);
 });

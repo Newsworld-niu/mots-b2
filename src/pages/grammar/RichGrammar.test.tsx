@@ -104,6 +104,8 @@ const kinds = (blocks: ReturnType<typeof ruleBodyParts>) => blocks.map((b) => (b
 const OLD_PRESENT_R0 = "-er 结尾的动词是第一组，占法语动词的九成：① 基本变位：去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音：j'aime、j'habite。aller 虽以 -er 结尾，却是不规则动词。② -ger / -cer：为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons：nous mang{v:eons}、nous commen{v:çons}、nous voyageons。③ -yer：-oyer、-uyer 在不发音词尾前 y 变 i：j'envoie、il nettoie、tu essuies；-ayer 两种都可以：je paie / je paye。④ -eler / -eter：appeler、jeter（及派生词 rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。⑤ é + 辅音 + er：espérer、préférer、répéter 在不发音词尾前 é 变 è：j'espère、ils préfèrent。\n②—⑤ 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（③④⑤）或 nous 形式（②），另外两个人称保持不定式词干：nous appelons、vous espérez。";
 /** The old pc-imparfait r4 (frozen verbatim from baseline c37776d9): two numbered step lists, each starting at 1. */
 const OLD_PC_IMPARFAIT_R4 = "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。";
+/** The old conditionnel r1 (frozen verbatim from baseline 3028acb2): cross-reference « ③ » inside a step. */
+const OLD_CONDITIONNEL_R1 = "条件式现在时最常见的用法：① 礼貌与缓和：把 vouloir、pouvoir、aimer、avoir 放进条件式，请求显得委婉（Je {v:voudrais}…、Pourriez-vous… ?、Auriez-vous l'heure ?），比直陈式 Je veux…、Avez-vous… ? 客气得多。② 建议和劝告：tu devrais、vous pourriez。③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事；si 后面本身绝不用条件式。④ 过去中的将来：主句是过去时，从句里「将会发生」的事用条件式现在时（Il a dit qu'il viendrait）。这里没有任何假设，只是把将来时搬进过去的视角，不要和 ③ 混为一谈。";
 
 test("a ①–⑤ rule (the old present r0) keeps its summary out of the last step", () => {
   const b = ruleBodyParts(OLD_PRESENT_R0);
@@ -113,8 +115,8 @@ test("a ①–⑤ rule (the old present r0) keeps its summary out of the last st
   assert.ok(b[2].kind === "para" && /^②—⑤ 的规律相同/.test(b[2].text));
 });
 
-test("real rules: conditionnel r1 does not split at « 不要和 ③ 混为一谈 »", () => {
-  const b = shape("conditionnel", 1);
+test("a rule with cross-reference (the old conditionnel r1) does not split at « 不要和 ③ 混为一谈 »", () => {
+  const b = ruleBodyParts(OLD_CONDITIONNEL_R1);
   assert.deepEqual(kinds(b), ["lead", "steps:4"]);
   assert.ok(b[1].kind === "steps" && /不要和 ③ 混为一谈。$/.test(b[1].steps[3]));
 });
