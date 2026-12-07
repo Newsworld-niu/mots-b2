@@ -835,7 +835,7 @@ export function applyHeavyPatch(p: Progress, patches: CardHeavyPatch[]): Progres
   return out;
 }
 
-export function planLegacyConflictChanges(p: Progress, base: CardBases, initial: CardHeavyRecord[], latest: CardHeavyRecord[]) {
+export function planLegacyConflictChanges(p: Progress, base: CardBases, initial: CardHeavyRecord[], latest: CardHeavyRecord[], latestRev = 0) {
   const before = new Map(initial.map(r => [r.key, r]));
   const after = new Map(latest.map(r => [r.key, r]));
   const changes: CardHeavyChange[] = [];
@@ -857,7 +857,7 @@ export function planLegacyConflictChanges(p: Progress, base: CardBases, initial:
       }
       const delta = diffCardHeavy(kind, current?.fields ?? null, target);
       if (delta) changes.push({ kind, id, ...delta, baseHv: current?.hv });
-      else records.push({ kind, id, hv: current?.hv ?? old?.hv ?? 0, fields: current?.fields ?? null });
+      else records.push({ kind, id, hv: current?.hv ?? latestRev, fields: current?.fields ?? null });
     }
   }
   return { changes, records };
@@ -873,10 +873,16 @@ export function applyCommitResult(
   startIndex: CardHeavyIndex = prevIndex,
   unseenCustom?: ReadonlySet<string>,
 ): { index: CardHeavyIndex; base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>; progress: Progress | null; resave: boolean } {
-  const e: Record<string, number> = replace ? {} : { ...(prevIndex.e ?? {}) };
-  const cc: Record<string, number> = replace ? {} : { ...(prevIndex.c ?? {}) };
+  const afterReplace = replace && startIndex !== prevIndex && prevIndex.rev > res.rev;
+  function retained(kind: CardHeavyKind): Record<string, number> {
+    if (!replace) return { ...prevIndex[kind] };
+    if (!afterReplace) return {};
+    return Object.fromEntries(Object.entries(prevIndex[kind] ?? {}).filter(([, hv]) => hv > res.rev));
+  }
+  const e = retained("e");
+  const cc = retained("c");
   const superseded = (kind: CardHeavyKind, id: string, hv: number) => {
-    if (replace || startIndex === prevIndex) return false;
+    if ((replace && !afterReplace) || startIndex === prevIndex) return false;
     const current = prevIndex[kind]?.[id];
     return current !== undefined ? current > hv : prevIndex.rev > hv && (kind === "e" || !cur.custom?.[id] || !unseenCustom?.has(id));
   };
@@ -888,7 +894,7 @@ export function applyCommitResult(
     else delete m[r.id];
   }
   const before = { e: { ...e }, c: { ...cc } };
-  let rev = Math.max(replace ? 0 : prevIndex.rev, res.rev);
+  let rev = replace && !afterReplace ? res.rev : Math.max(prevIndex.rev, res.rev);
   const fetched: { kind: CardHeavyKind; id: string }[] = [];
   if (res.all) {
     const written = new Set(res.records.map((r) => `${r.kind}:${r.id}`));
@@ -921,7 +927,7 @@ export function applyCommitResult(
   let next = cur;
   let changed = false;
   let resave = false;
-  if (!replace) {
+  if (!replace || afterReplace) {
     // cards whose stored record also holds fields another tab wrote meanwhile
     for (const r of res.records) {
       const newer = superseded(r.kind, r.id, r.hv);

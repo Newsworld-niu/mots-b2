@@ -608,6 +608,146 @@ for (const unseen of [false, true]) test("[fix-2] delayed custom commit unseen="
   assert.equal(store.get().progress.custom?.[id]?.note, unseen ? "submitted" : undefined);
 });
 
+for (const offset of [0, 1]) test("[rework-1] fallback during hydration, revision offset " + offset, async () => {
+  const ds = "whole-read-" + offset;
+  const { mem, disk, ls, key, p, publish } = await migrated(ds);
+  const rev = disk().cardHeavyIndex.rev + 2;
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: rev }));
+  const read = gated(mem.backend, "readDataset");
+  setCardHeavyBackendForTest(read.backend);
+  store.useDataset(ds);
+  await read.entered;
+  p.edits!.maison.tip = "peer";
+  publish({ ...p, cardHeavyFallbackRev: rev - offset });
+  read.open();
+  assert.ok(await store.waitHydrated(ds));
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.equal(store.get().progress.edits?.maison.tip, "peer");
+  assert.equal(mem.cards.get(ds + ":e:maison")?.fields.tip, "peer");
+  assert.ok(disk().cardHeavyIndex.rev > rev);
+});
+
+test("[rework-2] peer writes after migration lands survive its delayed reply", async () => {
+  const ds = "replace-reply";
+  const { mem, ls, key, p, disk, publish } = await migrated(ds);
+  const compact = disk();
+  p.edits!.maison.tip = "offline";
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: compact.cardHeavyIndex.rev }));
+  const first = gated(mem.backend, "commit");
+  setCardHeavyBackendForTest(first.backend);
+  store.useDataset(ds);
+  await first.entered;
+  const peer = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0, changes: [
+    { kind: "e", id: "maison", set: { tip: "peer" }, unset: [] },
+    { kind: "e", id: "voir", set: { tip: "added" }, unset: [] },
+    { kind: "e", id: "chat", set: {}, unset: ["senses", "fam"] },
+  ] });
+  assert.ok(peer.ok);
+  const index = compact.cardHeavyIndex;
+  for (const record of mem.cards.values()) index[record.kind][record.id] = record.hv;
+  index.rev = peer.rev;
+  delete index.e.chat;
+  publish(compact);
+  first.open();
+  const check = (progress: Progress) => {
+    assert.equal(progress.edits?.maison.tip, "peer");
+    assert.equal(progress.edits?.voir?.tip, "added");
+    assert.equal(progress.edits?.chat, undefined);
+  };
+  await tick();
+  check(store.get().progress);
+  const saved = disk().cardHeavyIndex;
+  assert.equal(saved.e.maison, peer.rev);
+  assert.equal(saved.e.voir, peer.rev);
+  assert.equal(saved.e.chat, undefined);
+  check(JSON.parse(await exportBackupAsync()).progress);
+  assert.ok(await reopen(ds));
+  check(store.get().progress);
+});
+
+test("[rework-3] a fallback arriving during migration uses deltas for the next save", async () => {
+  const ds = "fallback-after-replace";
+  const { mem, ls, key, p, disk, publish } = await migrated(ds);
+  const rev = disk().cardHeavyIndex.rev;
+  p.edits!.maison.tip = "offline";
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: rev }));
+  const first = gated(mem.backend, "commit");
+  setCardHeavyBackendForTest(first.backend);
+  store.useDataset(ds);
+  await first.entered;
+  p.edits!.lire.tip = "fallback";
+  publish({ ...p, cardHeavyFallbackRev: rev });
+  first.open();
+  await tick();
+  assert.ok((await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+    changes: [{ kind: "e", id: "chat", set: {}, unset: ["senses", "fam"] }] })).ok);
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.equal(mem.cards.has(ds + ":e:chat"), false);
+  assert.equal(mem.cards.get(ds + ":e:maison")?.fields.tip, "offline");
+  assert.equal(mem.cards.get(ds + ":e:lire")?.fields.tip, "fallback");
+});
+
+for (const retry of [false, true]) test("[rework-4] confirmed deletion during CAS recovery, retry=" + retry, async () => {
+  const ds = "cas-delete-" + retry;
+  const { mem, ls, key, p, disk, publish } = await migrated(ds);
+  const compact = disk();
+  p.edits!.chat.tip = "offline";
+  if (retry) p.edits!.maison.tip = "force retry";
+  ls.setItem(key, JSON.stringify({ ...p, cardHeavyFallbackRev: compact.cardHeavyIndex.rev }));
+  const first = gated(mem.backend, "commit", false);
+  const second = gated(mem.backend, "commit", false);
+  let calls = 0;
+  setCardHeavyBackendForTest({ ...mem.backend, commit: op => (++calls === 1 ? first : second).backend.commit(op) });
+  store.useDataset(ds);
+  await first.entered;
+  const del = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+    changes: [{ kind: "e", id: "chat", set: {}, unset: ["senses", "fam"] }] });
+  assert.ok(del.ok);
+  delete compact.cardHeavyIndex.e.chat;
+  compact.cardHeavyIndex.rev = del.rev;
+  publish(compact);
+  first.open();
+  if (retry) {
+    await second.entered;
+    const third = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+      changes: [{ kind: "e", id: "voir", set: { tip: "third" }, unset: [] }] });
+    assert.ok(third.ok);
+    compact.cardHeavyIndex.rev = compact.cardHeavyIndex.e.voir = third.rev;
+    publish(compact);
+  }
+  second.open();
+  flush();
+  assert.ok(await store.commitCardsWithJob(ds, null));
+  assert.equal(store.get().progress.edits?.chat, undefined);
+  assert.equal(mem.cards.has(ds + ":e:chat"), false);
+  assert.equal(disk().cardHeavyIndex.e.chat, undefined);
+  assert.equal(disk().edits?.chat, undefined);
+});
+
+test("[rework-5] stale compact event cannot hide a peer's confirmed custom clearing", async () => {
+  const ds = "stale-custom-clear", id = "u-abcd1234";
+  const { mem, disk, publish } = await migrated(ds);
+  const stale = disk(), peer = disk();
+  delete stale.custom[id];
+  delete stale.cardHeavyIndex.c[id];
+  const first = gated(mem.backend, "commit");
+  setCardHeavyBackendForTest(first.backend);
+  store.progress(p => ({ ...p, custom: { ...p.custom, [id]: { ...p.custom![id], note: "submitted" } } }));
+  flush();
+  await first.entered;
+  const clear = await mem.backend.commit({ datasetId: ds, minRev: 0, replacedAt: 0,
+    changes: [{ kind: "c", id, set: {}, unset: ["ex", "note", "col", "syn"] }] });
+  assert.ok(clear.ok);
+  peer.cardHeavyIndex.rev = clear.rev;
+  delete peer.cardHeavyIndex.c[id];
+  publish(peer);
+  publish(stale);
+  first.open();
+  await tick();
+  assert.equal(store.get().progress.custom?.[id]?.note, undefined);
+  assert.equal(disk().cardHeavyIndex.c?.[id], undefined);
+});
+
 test("[fix-3] reading one newer card preserves the announced dataset revision", async () => {
   const ds = "partial-read-index";
   const { mem, disk, publish } = await migrated(ds);

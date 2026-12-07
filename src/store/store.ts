@@ -325,6 +325,8 @@ function applyCommitted(c: HeavyCtx, p: Progress, res: Extract<CardHeavyCommitRe
     c.protectWhole = false;
     c.mode = "synced";
     c.fallbackRev = null;
+  } else if (c.mode === "legacy") {
+    c.canDelta = true;
   }
   c.hydratedRecords = [];
   c.index = out.index;
@@ -339,7 +341,7 @@ function applyCommitted(c: HeavyCtx, p: Progress, res: Extract<CardHeavyCommitRe
         c.pendingFetch.delete(k);
         continue;
       }
-      keepBase(out.base, c.base, k);
+      if (!replace) keepBase(out.base, c.base, k);
     }
   }
   c.base = out.base;
@@ -462,7 +464,7 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
     const latest = await backend.readDataset(c.ds);
     if (!latest.ok) { keepWholeAfterFailure(c); return "failed"; }
     if (c.dropped || (latest.meta?.replacedAt ?? 0) !== op.replacedAt) return "failed";
-    const delta = io.planLegacyConflictChanges(p, startBase, c.hydratedRecords, latest.records);
+    const delta = io.planLegacyConflictChanges(p, startBase, c.hydratedRecords, latest.records, latest.meta?.rev ?? 0);
     replace = false;
     res = delta.changes.length || jobOp !== undefined
       ? await backend.commit({ ...op, replace: false, changes: delta.changes, minRev: Math.max(op.minRev, latest.meta?.rev ?? 0) })
@@ -476,7 +478,7 @@ async function runHeavyCommit(c: HeavyCtx, opts: { job?: StoredJob | null; guard
           const key = cardHeavyKey(c.ds, r.kind, r.id);
           if (written.has(key)) return [];
           const hv = versions.get(key);
-          if (hv === undefined) return [r.fields ? { ...r, hv: rev, fields: null } : r];
+          if (hv === undefined) return [{ ...r, hv: rev, fields: null }];
           return hv === r.hv ? [r] : [];
         });
       }
@@ -1163,9 +1165,7 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
       if (status === "hydrating") {
         hc.storageSeq++;
         hc.rawSeen = e.newValue;
-        const keepFallback = hc.mode === "legacy" && hc.fallbackRev !== null &&
-          (fallback === null || fallback <= hc.fallbackRev);
-        if (keepFallback || (incomingIndex && (hc.mode === "legacy" || hc.legacyResave) && hc.fallbackRev === null)) {
+        if (incomingIndex && (hc.mode === "legacy" || hc.legacyResave)) {
           const { cardHeavyIndex: _index, ...light } = compactCardHeavyForLocalStorage(merged, hc.index);
           void _index;
           const fields = heavyAll(prev);
@@ -1174,10 +1174,10 @@ export function handleStorageEvent(e: { key: string | null; newValue: string | n
             else if (light.custom?.[card.id]) Object.assign(light.custom[card.id], card.fields);
           }
           withCards.progress = light;
-          if (!keepFallback && fields.length) hc.legacyResave = true;
+          if (hc.fallbackRev === null && fields.length) hc.legacyResave = true;
         } else if (!incomingIndex && fallback !== null && (hc.mode === "legacy" || fallback >= hc.index.rev)) {
           hc.mode = "legacy";
-          hc.fallbackRev = fallback;
+          hc.fallbackRev = Math.max(hc.fallbackRev ?? 0, fallback);
         } else if (!incomingIndex && hc.mode === "synced") hc.legacyResave = true;
       }
       if (!incomingIndex && status === "ready" && hc.hydrated && ioLoaded) {
@@ -1238,7 +1238,7 @@ function reattachCardHeavy(prev: Progress, merged: Progress, index: CardHeavyInd
   const c = hc;
   // own words the other tab's copy lacks (this tab's, carried back by the merge)
   const unseen = new Set(Object.keys(merged.custom ?? {}).filter((id) => !incoming.custom?.[id]));
-  c.unseenCustom = unseen;
+  if (index.rev >= c.index.rev) c.unseenCustom = unseen;
   const out = ioLoaded.reattachCards(prev, merged, index, c.index, c.base, unseen);
   c.index = out.index;
   c.seen = null;
