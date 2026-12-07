@@ -6,7 +6,7 @@
  * Inside a point, drills are picked across what they train (their tag: a rule or a trap of the point), so
  * that a round touches every part of the point, and the parts the learner gets wrong come up more often.
  */
-import { drillId, type Drill, type FixDrill, type GrammarData, type GrammarPoint } from "../lib/grammar";
+import { drillId, drillTier, isValidGrammarTagName, resolveTag, type Drill, type FixDrill, type GrammarData, type GrammarPoint } from "../lib/grammar";
 import { review, Rating, type Grade } from "./srs";
 import { minimalFixSpan } from "../lib/fix-span";
 import { CUSTOM_GRAM_ID } from "../lib/study-items-schema";
@@ -161,6 +161,41 @@ export function nextPoint(data: GrammarData, p: Pick<Progress, "gram">, startLev
 /** How the learner did on one tag of a point: answered and wrong. */
 export const tagKey = (point: string, tag: string) => `${point}|${tag}`;
 
+/** Answers a tag's rolling statistic keeps (bumpTagStat): older ones fade. */
+const TAG_WINDOW = 20;
+
+/**
+ * How the learner did on a tag, read side only: on a tiered point the statistic of the rule id, topped up with what
+ * its old index tags (r0, t1 …) had gathered, so that a rule weak before the rewrite stays weak until new answers
+ * fill its window. Nothing is copied or written: once the id has a full window of its own, the old ones are out.
+ */
+export function effectiveTagStat(
+  point: Pick<GrammarPoint, "id"> & Partial<Pick<GrammarPoint, "tagAliases">>,
+  gramTags: Record<string, { n: number; w: number }> | undefined,
+  tag: string,
+): { n: number; w: number } | undefined {
+  const canon = resolveTag(point, tag);
+  const own = gramTags?.[tagKey(point.id, canon)];
+  const aliases = point.tagAliases;
+  if (!aliases) return own;
+  let nl = 0;
+  let wl = 0;
+  for (const [old, target] of Object.entries(aliases)) {
+    if (target !== canon || old === canon) continue;
+    const s = gramTags?.[tagKey(point.id, old)];
+    if (s?.n) {
+      nl += s.n;
+      wl += s.w;
+    }
+  }
+  if (!nl) return own;
+  const n = own?.n ?? 0;
+  const w = own?.w ?? 0;
+  if (n >= TAG_WINDOW) return own;
+  const take = Math.min(nl, TAG_WINDOW - n);
+  return { n: n + take, w: w + (wl * take) / nl };
+}
+
 /**
  * How a finished round counts:
  *  - round: a whole-point round or a review of due points; it schedules the point.
@@ -171,22 +206,49 @@ export const tagKey = (point: string, tag: string) => `${point}|${tag}`;
  */
 export type SessionMode = "round" | "focused" | "retry";
 
-/** Only drills of one tag (rule or trap) and/or one kind. */
+/**
+ * Only drills of one tag (rule or trap, an old alias of a tiered point counts as its rule) and/or one kind. On a
+ * tiered point, 细节 drills come only with includeDetail (the « 包含细节题 » switch, or a 细节 rule drilled on its own).
+ */
 export interface DrillFilter {
   tag?: string;
   kind?: Drill["k"];
+  includeDetail?: boolean;
 }
 
-const matchesFilter = (d: Drill, filter?: DrillFilter) =>
-  (!filter?.tag || d.g === filter.tag) && (!filter?.kind || d.k === filter.kind);
+/** Whether a drill of a point goes into a round with this filter (tag and detail are independent). */
+export function matchesFilter(point: GrammarPoint, d: Drill, filter?: DrillFilter) {
+  if (filter?.tag && resolveTag(point, d.g) !== resolveTag(point, filter.tag)) return false;
+  if (filter?.kind && d.k !== filter.kind) return false;
+  return filter?.includeDetail === true || drillTier(point, d) !== "detail";
+}
 
 /** The drills a round with this filter can draw from: the point's (minus skipped ones) and the learner's own. */
 function filteredPool(point: GrammarPoint, p: Pick<Progress, "gramSkip">, mine: FixDrill[], filter?: DrillFilter) {
   const skip = new Set(p.gramSkip ?? []);
   return {
-    pool: point.drills.filter((d) => !skip.has(drillId(point.id, d)) && matchesFilter(d, filter)),
-    mine: mine.filter((d) => matchesFilter(d, filter)),
+    pool: point.drills.filter((d) => !skip.has(drillId(point.id, d)) && matchesFilter(point, d, filter)),
+    mine: mine.filter((d) => matchesFilter(point, d, filter)),
   };
+}
+
+/** The « 包含细节题 » switch of tiered points (off by default), remembered on this device. */
+export const GRAMMAR_INCLUDE_DETAIL_KEY = "fb2.gram.includeDetail.v1";
+export function readIncludeDetail(): boolean {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem(GRAMMAR_INCLUDE_DETAIL_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+export function writeIncludeDetail(v: boolean): void {
+  try {
+    if (typeof localStorage === "undefined") return;
+    if (v) localStorage.setItem(GRAMMAR_INCLUDE_DETAIL_KEY, "1");
+    else localStorage.removeItem(GRAMMAR_INCLUDE_DETAIL_KEY);
+  } catch {
+    /* ignore quota or private mode storage errors */
+  }
 }
 
 /** How many drills a filter leaves (shown before starting). */
@@ -201,12 +263,18 @@ export function countMatchingDrills(point: GrammarPoint, p: Pick<Progress, "gram
  */
 type PracticeSource = Pick<Progress, "gramSkip"> & Partial<Pick<Progress, "essayNotes" | "essays" | "speakCorrections">>;
 
-export function practicableCount(point: GrammarPoint, p: PracticeSource, mine: FixDrill[] = mineDrills(essayErrors(p).get(point.id))) {
-  return countMatchingDrills(point, p, mine);
+export function practicableCount(
+  point: GrammarPoint,
+  p: PracticeSource,
+  mine: FixDrill[] = mineDrills(essayErrors(p).get(point.id)),
+  filter?: Pick<DrillFilter, "includeDetail">,
+) {
+  return countMatchingDrills(point, p, mine, filter?.includeDetail ? { includeDetail: true } : undefined);
 }
 
 /** Whether a round of this point can start (a custom point saved without drills cannot, until drills or mistakes come). */
-export const hasPracticableDrills = (point: GrammarPoint, p: PracticeSource, mine?: FixDrill[]) => practicableCount(point, p, mine) > 0;
+export const hasPracticableDrills = (point: GrammarPoint, p: PracticeSource, mine?: FixDrill[], filter?: Pick<DrillFilter, "includeDetail">) =>
+  practicableCount(point, p, mine, filter) > 0;
 
 /** A custom point that was deleted (here or on another device): nothing is recorded for it any more. */
 export const isDeletedCustomPoint = (p: Pick<Progress, "customGrammar">, pointId: string) => CUSTOM_GRAM_ID.test(pointId) && !p.customGrammar?.[pointId];
@@ -227,14 +295,17 @@ export function pickDrills(
   };
   const { pool, mine } = filteredPool(point, p, mineAll, filter);
   const byTag = new Map<string, Drill[]>();
-  for (const d of pool) byTag.set(d.g ?? "", [...(byTag.get(d.g ?? "") ?? []), d]);
+  for (const d of pool) {
+    const g = resolveTag(point, d.g) ?? "";
+    byTag.set(g, [...(byTag.get(g) ?? []), d]);
+  }
   // within a tag: written drills and learned-word auto drills come first, shuffled
   for (const list of byTag.values()) {
     const k = new Map(list.map((d) => [d, (!d.w ? 0.15 : p.cards[d.w] ? 0.3 : 1.0) + rnd() * 1.5]));
     list.sort((a, b) => k.get(a)! - k.get(b)!);
   }
   const weight = (tag: string) => {
-    const s = p.gramTags?.[tagKey(point.id, tag)];
+    const s = effectiveTagStat(point, p.gramTags, tag);
     if (!s || !s.n) return 1.6; // never practised: bring it in
     return 0.6 + (2 * (s.w + 1)) / (s.n + 2);
   };
@@ -352,7 +423,7 @@ export function applyDiscourseResult(
     list.push({ ok: s.ok, accent: s.accent });
     byPoint.set(s.point, list);
     bumpTagStat(gramTags, s.point, "discourse", s.ok);
-    if (s.tag && /^[rt]\d{1,2}$/.test(s.tag)) {
+    if (s.tag && isValidGrammarTagName(s.tag)) {
       bumpTagStat(gramTags, s.point, s.tag, s.ok);
     }
   }
@@ -413,7 +484,7 @@ export function applySprintResult(
     const list = byPoint.get(it.point) ?? [];
     list.push(it.ok);
     byPoint.set(it.point, list);
-    if (it.tag && /^[rt]\d{1,2}$/.test(it.tag)) {
+    if (it.tag && isValidGrammarTagName(it.tag)) {
       bumpTagStat(gramTags, it.point, it.tag, it.ok);
     }
   }

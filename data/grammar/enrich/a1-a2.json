@@ -925,15 +925,104 @@
       ]
     },
     "present": {
+      "format": "tiered",
       "category": "tense",
-      "intro": "直陈式现在时表示现在的动作、状态、习惯和普遍事实，也常用来说马上要发生的事（J'arrive !、Je pars demain）和「从过去一直持续到现在」的事（J'habite ici {k:depuis} 2020，不用复合过去时）。动词词尾要和主语人称一致。变位分三组：-er 动词规则，但有一批拼写微调（nous mang{v:eons}、j'appe{v:lle}、j'ach{v:ète}）；-ir 动词要分清 finir 类（-iss-）、partir 类（单数去尾辅音）和 ouvrir 类（按 -er 变）；être、avoir、aller、faire 和多词干的第三组动词（prendre、venir、pouvoir、devoir、boire……）只能整体背。",
-      "rulesPatch": [
+      "intro": "直陈式现在时表示现在的动作、状态、习惯和普遍事实，也常用来说马上要发生的事（J'arrive !、Je pars demain）和从过去一直持续到现在的事（J'habite ici {k:depuis} 2020）。动词词尾要和主语人称一致。先学核心层：主语代词、-er 动词、être / avoir / aller / faire，以及 finir 和 partir 两类 -ir 动词；进阶层是 -er 动词的拼写微调、高频第三组动词家族和现在时的用法；细节层是两可的拼写和少见的形式。",
+      "motto": "-er 加 e、es、e，finir 复数 -iss-，partir → je {v:pars}；ils {v:sont} / {v:ont} / {v:vont} / {v:font}；vous {v:faites} / {v:dites} / {v:êtes}",
+      "decide": [
+        "先找主语定人称：je / tu / nous / vous；il、elle、on、单数名词（ma famille、tout le monde）→ 第三人称单数；复数名词 → 第三人称复数（ils / elles）",
+        "是 être、avoir、aller、faire 吗？→ 用背好的形式：ils sont / ont / vont / font；vous êtes / faites（还有 vous dites）",
+        "是 -er 动词吗？→ 去 -er 加 -e、-es、-e、-ons、-ez、-ent；再看拼写微调：nous mangeons / commençons，j'appelle / j'achète / je préfère",
+        "是 -ir 动词吗？→ finir 类（现在分词 -issant）复数插入 -iss-；partir 类单数去尾辅音：je pars；ouvrir 类照 -er 变：j'ouvre",
+        "是三词干动词（prendre、venir、pouvoir、vouloir、devoir、boire）吗？→ 单数、nous / vous、ils 各一个词干：je prends、nous prenons、ils prennent；savoir 是 sais / savons / savent；其他第三组动词（mettre、dire、voir……）按它的小规则记"
+      ],
+      "walk": {
+        "s": "Le soir, nous mangeons tôt et les enfants finissent leurs devoirs.",
+        "z": "晚上我们很早吃饭，孩子们做完作业。",
+        "steps": [
+          [
+            "第一个动词 manger 的主语是谁？",
+            "nous → 词尾 -ons"
+          ],
+          [
+            "manger 有什么要注意的？",
+            "-ger 动词，nous 形式要在 g 后加 e → mangeons"
+          ],
+          [
+            "第二个动词 finir 的主语是谁？",
+            "les enfants，复数名词 = ils → 第三人称复数"
+          ],
+          [
+            "finir 属于哪一类？",
+            "第二组 finir 类，复数加 -iss- → ils finissent（不是 finent）"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "-er 结尾的动词是第一组，占法语动词的九成：① 基本变位：去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音：j'aime、j'habite。aller 虽以 -er 结尾，却是不规则动词。② -ger / -cer：为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons：nous mang{v:eons}、nous commen{v:çons}、nous voyageons。③ -yer：-oyer、-uyer 在不发音词尾前 y 变 i：j'envoie、il nettoie、tu essuies；-ayer 两种都可以：je paie / je paye。④ -eler / -eter：appeler、jeter（及派生词 rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。⑤ é + 辅音 + er：espérer、préférer、répéter 在不发音词尾前 é 变 è：j'espère、ils préfèrent。\n②—⑤ 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（③④⑤）或 nous 形式（②），另外两个人称保持不定式词干：nous appelons、vous espérez。",
+          "id": "subj-pronouns",
+          "tier": "core",
+          "group": "主语代词",
+          "h": "主语代词与 tu / vous",
+          "text": "动词跟着主语变，先认清六个人称：je（我）、tu（你）、il / elle（他 / 她）、nous（我们）、vous（你们 / 您）、ils / elles（他们 / 她们）。tu 只对家人、朋友、孩子和熟悉的同龄人说；对陌生人、长辈、顾客和工作对象，哪怕只有一个人，也说 vous（礼貌的「您」），动词照样用 vous 形式。je 在元音或哑音 h 开头的动词前省音成 j'：j'aime、j'habite。ils 指全是男性或男女混合的一群人，elles 只指全是女性的一群人。",
+          "formula": [
+            "tu {v:parles}（熟人）↔ vous {v:parlez}（礼貌，或不止一人）",
+            "je + 元音 / 哑音 h → {c:j'}aime、{c:j'}habite"
+          ],
+          "ex": [
+            [
+              "Tu {v:as} faim ? — Oui, j'{v:ai} très faim.",
+              "你饿吗？——嗯，我很饿。",
+              "朋友之间用 tu；je 在 ai 前省音成 j'"
+            ],
+            [
+              "Madame, vous {v:êtes} prête ?",
+              "女士，您准备好了吗？",
+              "对一位女士也用 vous：礼貌的「您」"
+            ],
+            [
+              "Mes sœurs ? Elles {v:habitent} à Nantes.",
+              "我的姐妹们？她们住在南特。",
+              "全是女性 → elles"
+            ]
+          ]
+        },
+        {
+          "id": "on-singular",
+          "tier": "core",
+          "group": "主语代词",
+          "h": "on 在口语里等于「我们」，动词用第三人称单数",
+          "text": "on 在口语里几乎总是代替 nous，意思是「我们」；也可以泛指「人们、大家」。不管实际指几个人，on 的动词都用第三人称单数，和 il 一样。形式上是单数的集体名词也是这样：tout le monde（大家）、ma famille（我们家）、toute l'équipe（整个团队）都用第三人称单数。表语形容词可以按实际意思用复数：On est contents。",
+          "formula": [
+            "on / tout le monde / ma famille + 第三人称单数：on {v:est}、tout le monde {v:sait}",
+            "nous {v:sommes} = on {v:est}（同义，口语多用 on）"
+          ],
+          "ex": [
+            [
+              "On {v:mange} ensemble ce soir ?",
+              "今晚我们一起吃饭吗？",
+              "on = nous，动词用单数 mange"
+            ],
+            [
+              "Tout le monde {v:est} d'accord.",
+              "大家都同意。",
+              "tout le monde 形式上是单数"
+            ],
+            [
+              "Ici, on {v:parle} français et anglais.",
+              "这里的人说法语和英语。",
+              "on 泛指「人们」"
+            ]
+          ]
+        },
+        {
+          "id": "er-basic",
+          "tier": "core",
+          "group": "第一组 -er 动词",
+          "h": "-er 动词的基本变位",
+          "text": "以 -er 结尾的动词是第一组，占法语动词的九成。去掉不定式的 -er 得到词干，再按人称加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出词尾。aller 虽然以 -er 结尾，却是不规则动词，要和 être、avoir、faire 一起背。",
           "formula": [
             "词干（去 -er）+ -{v:e}、-{v:es}、-{v:e}、-{v:ons}、-{v:ez}、-{v:ent}",
-            "nous mang{v:eons} / commen{v:çons}；j'appe{v:lle}、j'ach{v:ète}、j'esp{v:ère}、j'envo{v:ie}",
             "je parle = tu parles = il parle = ils parlent（读音相同）"
           ],
           "ex": [
@@ -943,38 +1032,54 @@
               "词干 parl- + 词尾；-ent 不发音"
             ],
             [
-              "J'habit{v:e} à Lyon depuis deux ans.",
-              "我住在里昂两年了。",
-              "元音开头 je → j'；depuis + 现在时 = 持续到现在"
+              "Tu travaill{v:es} le samedi ?",
+              "你星期六上班吗？",
+              "tu → -es，s 不发音"
             ],
             [
-              "Nous mang{v:eons} à midi et nous commen{v:çons} à deux heures.",
-              "我们中午吃饭，两点开始（上课）。",
-              "-ger → -geons，-cer → -çons，只在 nous 形式"
-            ],
-            [
-              "Je m'appe{v:lle} Léa, mais nous nous appel{v:ons} tous Martin.",
-              "我叫莱亚，不过我们全家都姓马丹。",
-              "appeler：je 双写 ll，nous 保持一个 l"
-            ],
-            [
-              "J'ach{v:ète} du pain et j'esp{v:ère} qu'il est frais.",
-              "我买了面包，希望是新鲜的。",
-              "acheter → è；espérer 的 é → è"
-            ],
-            [
-              "Il envo{v:ie} un message et il nettoi{v:e} la table.",
-              "他发了条消息，然后擦桌子。",
-              "-oyer：y 在不发音词尾前变 i"
+              "Vous regard{v:ez} souvent la télé ?",
+              "你们常看电视吗？",
+              "vous → -ez，听得出来"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "第二组动词以 -ir 结尾、现在分词是 -issant（finir、choisir、réussir、grandir、réfléchir、obéir、remplir）：① 变位：单数加 -is、-is、-it，复数在词干后插入 -iss-：nous fin{v:issons}、ils fin{v:issent}。② 怎么认：现在分词是 -issant（finissant），或者 nous 形式是 -issons；很多是由形容词变来的「变得……」：grandir（grand）、rougir（rouge）、vieillir（vieux）。③ 两个不属于第二组的 -ir 家族，必须分开：partir、sortir、dormir、servir、mentir、sentir（单数去掉词干最后的辅音：je pars、je dors、je sers，复数恢复：nous partons、ils servent），以及 ouvrir、offrir、couvrir、découvrir、souffrir、cueillir（照 -er 动词的词尾变：j'ouvre、tu offres、il souffre）。venir、tenir 也是第三组。④ 常见错误就是把 -iss- 加到它们身上：*nous partissons、*ils dormissent 都不存在。",
+          "id": "etre-avoir-aller-faire",
+          "tier": "core",
+          "group": "高频核心动词与 -ir 动词",
+          "h": "être、avoir、aller、faire 的六个人称",
+          "text": "这四个最常用的动词完全不规则，六个人称要整体背（见下表）。记住两个「陷阱位」：vous 形式 vous êtes、vous faites 不以 -ez 结尾；ils 形式四个都以 -ont 结尾：ils sont、ils ont、ils vont、ils font。读音上 ils ont [ilzɔ̃]（连诵 [z]）和 ils sont [ilsɔ̃]（清音 [s]）不同，一个是「有」，一个是「是」；nous faisons 里的 ai 读 [ə]：[fəzɔ̃]。",
           "formula": [
-            "第二组：词干 + -{v:is}、-{v:is}、-{v:it}、-{v:issons}、-{v:issez}、-{v:issent}",
-            "partir 类：je par{v:s} / nous part{v:ons}；ouvrir 类：j'ouvr{v:e} / tu offr{v:es}（照 -er 变）"
+            "vous {v:êtes} / {v:faites}（不是 -ez）",
+            "ils {v:sont} / {v:ont} / {v:vont} / {v:font}（都是 -ont）"
+          ],
+          "ex": [
+            [
+              "Vous {v:êtes} prêts ? Qu'est-ce que vous {v:faites} ce soir ?",
+              "你们准备好了吗？今晚你们做什么？",
+              "vous êtes、vous faites：不是 -ez"
+            ],
+            [
+              "Ils {v:ont} faim, alors ils {v:vont} au restaurant.",
+              "他们肚子饿，所以去餐馆。",
+              "avoir → ont，aller → vont"
+            ],
+            [
+              "Elles {v:sont} étudiantes et elles {v:ont} vingt ans.",
+              "她们是大学生，二十岁。",
+              "sont [s] 和 ont [z] 读音不同；年龄用 avoir"
+            ]
+          ]
+        },
+        {
+          "id": "finir",
+          "tier": "core",
+          "group": "高频核心动词与 -ir 动词",
+          "h": "finir 类（第二组）：复数插入 -iss-",
+          "text": "第二组动词以 -ir 结尾、现在分词是 -issant：finir、choisir、réussir、grandir、réfléchir、obéir、remplir。单数加 -is、-is、-it，复数在词干后插入 -iss-：nous finissons、ils finissent。很多第二组动词由形容词变来，意思是「变得……」：grandir（grand）、rougir（rouge）、vieillir（vieux）。",
+          "formula": [
+            "词干 + -{v:is}、-{v:is}、-{v:it}、-{v:issons}、-{v:issez}、-{v:issent}",
+            "认法：现在分词是 -issant（finissant）"
           ],
           "ex": [
             [
@@ -983,264 +1088,486 @@
               "复数插入 -iss-"
             ],
             [
-              "Les cours fin{v:issent} à midi.",
-              "课在中午结束。",
-              "ils / elles → -issent"
-            ],
-            [
               "Nous chois{v:issons} un film et les enfants obé{v:issent}.",
-              "我们选了一部电影，孩子们很听话。",
+              "我们挑一部电影，孩子们乖乖听话。",
               "choisir、obéir 都是第二组 → -issons、-issent"
             ],
             [
-              "Nous part{v:ons} tôt, mais les enfants dorm{v:ent} encore.",
-              "我们很早出发，可孩子们还在睡。",
-              "partir、dormir 是第三组：没有 -iss-"
-            ],
-            [
-              "Tu offr{v:es} des fleurs et elle souffr{v:e} de la chaleur.",
-              "你送了花，她却热得难受。",
-              "offrir、souffrir 照 -er 动词变：-es、-e"
+              "En automne, les feuilles jaun{v:issent}.",
+              "秋天树叶变黄。",
+              "jaunir（jaune）：「变得……」"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "四个最常用的动词完全不规则，必须整体背：① être：suis, es, est, sommes, {v:êtes}, sont；avoir：ai, as, a, avons, avez, ont；aller：vais, vas, va, allons, allez, vont；faire：fais, fais, fait, faisons, {v:faites}, font。② 两个「陷阱位」：vous 形式 vous êtes、vous faites 不以 -ez 结尾（同类只有 vous dites）；ils 形式四个都以 -ont 结尾：ils sont、ils ont、ils vont、ils font。③ 发音：ils ont [ilzɔ̃]（连诵 [z]）≠ ils sont [ilsɔ̃]（清音 [s]），听写时一个是「有」，一个是「是」；nous faisons 里的 ai 读 [ə]：[fəzɔ̃]。④ 它们同时是「工具动词」：avoir / être 构成复合过去时，aller + 不定式表示最近将来（Je vais partir），faire + 不定式表示使役（Je fais réparer ma voiture），所以变位错一个，整句时态全错。",
+          "id": "partir",
+          "tier": "core",
+          "group": "高频核心动词与 -ir 动词",
+          "h": "partir 类：单数去掉词干最后的辅音",
+          "text": "partir、sortir、dormir、servir、mentir、sentir 不是第二组，复数不加 -iss-。单数去掉词干最后的辅音再加 -s、-s、-t：je pars、tu dors、il sert；复数把辅音恢复：nous partons、ils dorment。vivre 也这样变：je vis、ils vivent。",
           "formula": [
-            "être：suis / es / est / sommes / {v:êtes} / {v:sont}；avoir：ai / as / a / avons / avez / {v:ont}",
-            "aller：vais / vas / va / allons / allez / {v:vont}；faire：fais / fais / fait / faisons / {v:faites} / {v:font}",
-            "vous {v:êtes} / {v:faites} / {v:dites}（无 -ez）；ils {v:ont} [z] ≠ ils {v:sont} [s]"
-          ],
-          "ex": [
-            [
-              "Nous {v:sommes} en retard.",
-              "我们迟到了。",
-              "être 的 nous 形式 sommes"
-            ],
-            [
-              "Ils {v:font} du sport.",
-              "他们做运动。",
-              "faire 的 ils 形式 font（-ont 家族）"
-            ],
-            [
-              "Vous {v:êtes} prêts ? Qu'est-ce que vous {v:faites} ce soir ?",
-              "你们准备好了吗？今晚你们干什么？",
-              "vous êtes、vous faites：不是 -ez"
-            ],
-            [
-              "Ils {v:ont} faim, alors ils {v:vont} au restaurant.",
-              "他们饿了，所以去餐馆。",
-              "avoir → ont，aller → vont"
-            ],
-            [
-              "Elles {v:sont} étudiantes et elles {v:ont} vingt ans.",
-              "她们是大学生，二十岁。",
-              "sont [s] 和 ont [z] 读音不同，年龄用 avoir"
-            ]
-          ]
-        },
-        {
-          "index": 3,
-          "text": "第三组动词的共同点是词干会变，按「单数一个词干、复数一个或两个词干」来记：① 单数去掉词干辅音：partir、sortir、dormir、servir、mentir、sentir、vivre：je pars、je sors、je dors、je vis；复数恢复：nous partons、ils dorment、ils vivent。② 单数保留辅音但不发音：mettre、battre、entendre、répondre、prendre：je mets、j'entends、il met、il entend（-d、-t 结尾的第三人称不再加 -t）。③ 三个词干（单数 / nous vous / ils）：prendre（prends / prenons / prennent）、venir、tenir（viens / venons / viennent）、pouvoir（peux / pouvons / peuvent）、vouloir（veux / voulons / veulent）、devoir（dois / devons / doivent）、boire（bois / buvons / boivent）、recevoir（reçois / recevons / reçoivent）。④ 两个词干：dire（dis / disons，但 vous {v:dites}）、lire（lis / lisons）、écrire（écris / écrivons）、connaître（connais, il connaît / connaissons）。⑤ 特殊复数：voir、croire 的第三人称复数是 ils voient、ils croient（不写 *voyent）；ouvrir、offrir、cueillir、souffrir 的现在时变得像 -er 动词：j'ouvre、tu offres。",
-          "formula": [
-            "单数去尾辅音：je par{v:s} / il par{v:t} → nous part{v:ons} / ils part{v:ent}",
-            "三词干：je {v:prends} / nous {v:prenons} / ils {v:prennent}；je {v:bois} / nous {v:buvons} / ils {v:boivent}",
-            "ils {v:voient} / {v:croient}（不写 -yent）；vous {v:dites}"
+            "je par{v:s} / il par{v:t} → nous part{v:ons} / ils part{v:ent}",
+            "dormir：je dor{v:s} / ils dorm{v:ent}；vivre：je vi{v:s} / ils viv{v:ent}"
           ],
           "ex": [
             [
               "Je par{v:s} à huit heures, ils part{v:ent} à neuf heures.",
               "我八点走，他们九点走。",
-              "单数去掉 t：je pars；复数恢复 partent"
+              "单数去掉 t：je pars；复数恢复：partent"
             ],
             [
-              "Ils {v:voient} bien sans lunettes.",
-              "他们不戴眼镜也看得清。",
-              "voir 的 ils 形式 voient，不写 voyent"
+              "Le bébé dor{v:t} : ne fais pas de bruit.",
+              "宝宝在睡觉，别出声。",
+              "dormir：il dort，去掉 m"
             ],
+            [
+              "Nous sort{v:ons} ce soir, tu viens ?",
+              "我们今晚出去，你来吗？",
+              "复数恢复 t：sortons"
+            ]
+          ]
+        },
+        {
+          "id": "ger-cer",
+          "tier": "advanced",
+          "group": "第一组 -er 拼写微调",
+          "h": "-ger 和 -cer：nous 形式改拼写",
+          "text": "为了保住 [ʒ]、[s] 的读音，-ger 动词在 -ons 前多写一个 e，-cer 动词把 c 写成 ç：nous mangeons、nous commençons。改动只发生在 nous 形式，因为现在时里只有它的词尾以 o 开头；其余人称照常：je mange、vous commencez、ils mangent。",
+          "formula": [
+            "nous mang{v:eons}、nous voyag{v:eons}（-ger）",
+            "nous commen{v:çons}、nous pla{v:çons}（-cer）"
+          ],
+          "ex": [
+            [
+              "Nous mang{v:eons} à midi et nous commen{v:çons} à deux heures.",
+              "我们中午吃饭，两点开始上课。",
+              "-ger → -geons，-cer → -çons，只在 nous 形式"
+            ],
+            [
+              "Cette année, nous voyag{v:eons} en train.",
+              "今年我们坐火车旅行。",
+              "voyager → voyageons"
+            ],
+            [
+              "Ils mang{v:ent} tard, mais nous mang{v:eons} tôt.",
+              "他们吃得晚，我们吃得早。",
+              "只有 nous 要多写 e"
+            ]
+          ]
+        },
+        {
+          "id": "eler-eter",
+          "tier": "advanced",
+          "group": "第一组 -er 拼写微调",
+          "h": "-eler 和 -eter：双写辅音或加重音",
+          "text": "-eler、-eter 动词在 je、tu、il、ils 四个不发音的词尾前要改写，让 e 读成 [ɛ]。appeler、jeter 及其派生词（rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。nous、vous 保持不定式的拼写：nous appelons、vous achetez。",
+          "formula": [
+            "appeler：j'appe{v:lle} / nous appel{v:ons}；jeter：je je{v:tte} / nous jet{v:ons}",
+            "acheter：j'ach{v:ète} / nous achet{v:ons}"
+          ],
+          "ex": [
+            [
+              "Je m'appe{v:lle} Léa, mais nous nous appel{v:ons} tous Martin.",
+              "我叫莱亚，不过我们全家都姓马丹。",
+              "appeler：je 双写 ll，nous 保持一个 l"
+            ],
+            [
+              "J'ach{v:ète} du pain et ils ach{v:ètent} des croissants.",
+              "我买面包，他们买羊角面包。",
+              "acheter：e → è"
+            ],
+            [
+              "Il je{v:tte} les vieux journaux.",
+              "他把旧报纸扔掉。",
+              "jeter：双写 tt"
+            ]
+          ]
+        },
+        {
+          "id": "e-accent-er",
+          "tier": "advanced",
+          "group": "第一组 -er 拼写微调",
+          "h": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "text": "espérer、préférer、répéter、compléter 这类倒数第二个音节是 é 的动词，在 je、tu、il、ils 四个不发音的词尾前把 é 改成 è：je préfère、ils répètent。nous、vous 保持 é：nous préférons、vous espérez。",
+          "formula": [
+            "je préf{v:ère}、ils rép{v:ètent} / nous préf{v:érons}、vous esp{v:érez}"
+          ],
+          "ex": [
+            [
+              "J'esp{v:ère} que tu vas bien.",
+              "希望你一切都好。",
+              "espérer：é → è"
+            ],
+            [
+              "Ils préf{v:èrent} le thé, nous préf{v:érons} le café.",
+              "他们更喜欢茶，我们更喜欢咖啡。",
+              "ils → è；nous 保持 é"
+            ]
+          ]
+        },
+        {
+          "id": "ouvrir",
+          "tier": "advanced",
+          "group": "第三组高频动词",
+          "h": "ouvrir 类：-ir 动词照 -er 的词尾变",
+          "text": "ouvrir、offrir、couvrir、découvrir、souffrir、cueillir 虽然以 -ir 结尾，现在时却用 -er 动词的词尾 -e、-es、-e、-ons、-ez、-ent：j'ouvre、tu offres、il souffre、nous cueillons。",
+          "formula": [
+            "j'ouvr{v:e}、tu offr{v:es}、il souffr{v:e}、nous ouvr{v:ons}、ils cueill{v:ent}"
+          ],
+          "ex": [
             [
               "J'ouvr{v:e} la fenêtre.",
               "我打开窗户。",
               "ouvrir 照 -er 动词变"
             ],
             [
+              "Tu offr{v:es} des fleurs à ta mère ?",
+              "你给妈妈送花吗？",
+              "offrir → tu offres"
+            ],
+            [
+              "En été, elle souffr{v:e} de la chaleur.",
+              "夏天的炎热让她很难受。",
+              "souffrir → elle souffre"
+            ]
+          ]
+        },
+        {
+          "id": "three-stems",
+          "tier": "advanced",
+          "group": "第三组高频动词",
+          "h": "三词干动词：prendre、venir、pouvoir、vouloir、devoir、boire",
+          "text": "这几个高频动词有三个词干：单数一个，nous、vous 一个，ils 再一个。prendre：prends / prenons / prennent；venir：viens / venons / viennent；pouvoir：peux / pouvons / peuvent；vouloir：veux / voulons / veulent；devoir：dois / devons / doivent；boire：bois / buvons / boivent。由它们派生的动词变法相同：comprendre、apprendre 像 prendre，revenir、devenir、tenir、se souvenir 像 venir。",
+          "formula": [
+            "je {v:prends} / nous {v:prenons} / ils {v:prennent}",
+            "je {v:bois} / nous {v:buvons} / ils {v:boivent}",
+            "je {v:peux}、je {v:veux}（单数以 -x 结尾）"
+          ],
+          "ex": [
+            [
               "Nous {v:prenons} le métro, mais ils {v:prennent} le bus.",
               "我们坐地铁，他们坐公交。",
-              "prendre 三个词干：prends / prenons / prennent"
+              "prendre：prenons / prennent"
             ],
             [
               "Je {v:bois} du thé ; eux, ils {v:boivent} du café.",
               "我喝茶；他们喝咖啡。",
-              "boire：bois / buvons / boivent"
+              "boire：bois / boivent"
             ],
             [
               "Ils {v:veulent} venir, mais ils ne {v:peuvent} pas.",
-              "他们想来，但来不了。",
+              "他们想来，可是没法来。",
               "vouloir → veulent，pouvoir → peuvent"
+            ],
+            [
+              "Tu {v:viens} avec nous ? Les autres {v:viennent} à huit heures.",
+              "你和我们一起来吗？其他人八点来。",
+              "venir：viens / viennent"
+            ]
+          ]
+        },
+        {
+          "id": "savoir",
+          "tier": "advanced",
+          "group": "第三组高频动词",
+          "h": "savoir：sais、sait / savons、savent",
+          "text": "savoir（知道、会）单数是 sais、sais、sait，复数回到词干 sav-：savons、savez、savent。所以是 ils savent，不是 *ils saisent。savoir + 不定式表示学来的本领「会做」：Je sais nager。",
+          "formula": [
+            "je {v:sais}、tu {v:sais}、il {v:sait}",
+            "nous {v:savons}、vous {v:savez}、ils {v:savent}"
+          ],
+          "ex": [
+            [
+              "Je ne {v:sais} pas où il habite.",
+              "我不知道他住在哪儿。",
+              "je sais：以 -s 结尾"
+            ],
+            [
+              "Ils {v:savent} déjà la réponse.",
+              "他们已经知道答案。",
+              "复数词干 sav-"
+            ],
+            [
+              "Tu {v:sais} nager ?",
+              "你会游泳吗？",
+              "savoir + 不定式 = 会"
+            ]
+          ]
+        },
+        {
+          "id": "dre-mettre",
+          "tier": "advanced",
+          "group": "第三组高频动词",
+          "h": "-dre 动词与 mettre：单数保留词干辅音",
+          "text": "attendre、entendre、répondre、vendre、perdre 以及 mettre、battre，单数保留词干的辅音，但不发音：j'entends、tu réponds、je mets。第三人称单数不再加 -t：il entend、il répond、il met。复数照常：nous attendons、ils mettent。",
+          "formula": [
+            "j'entend{v:s} / il entend（不加 -t）/ ils entend{v:ent}",
+            "je me{v:ts} / il me{v:t} / nous mett{v:ons}"
+          ],
+          "ex": [
+            [
+              "Tu entend{v:s} ce bruit ?",
+              "你听见这个声音吗？",
+              "entendre：tu entends"
+            ],
+            [
+              "Elle {v:met} la table pendant que je répond{v:s} au téléphone.",
+              "我接电话的时候，她摆餐具。",
+              "il met 不加 -t；je réponds"
+            ]
+          ]
+        },
+        {
+          "id": "voir-croire",
+          "tier": "advanced",
+          "group": "第三组高频动词",
+          "h": "voir、croire：ils voient、ils croient",
+          "text": "voir、croire 单数三个人称是 vois、vois、voit 和 crois、crois、croit（je / tu 以 -s 结尾，il 以 -t 结尾）；nous、vous 把 i 换成 y：nous voyons、vous croyez；ils 形式又回到 i：ils voient、ils croient，不写 *voyent。y 只出现在发音的词尾 -ons、-ez 前。",
+          "formula": [
+            "je {v:vois} / il {v:voit} / nous {v:voyons} / ils {v:voient}",
+            "je {v:crois} / il {v:croit} / vous {v:croyez} / ils {v:croient}"
+          ],
+          "ex": [
+            [
+              "Ils {v:voient} bien sans lunettes.",
+              "他们不戴眼镜也看得清。",
+              "voir 的 ils 形式 voient，不写 voyent"
+            ],
+            [
+              "Vous {v:croyez} cette histoire ? Moi, je ne la {v:crois} pas.",
+              "你们相信这个故事吗？我可不信。",
+              "vous croyez / je crois"
+            ]
+          ]
+        },
+        {
+          "id": "other-irreg-re",
+          "tier": "advanced",
+          "group": "第三组高频动词",
+          "h": "dire、lire、écrire、conduire 等：复数多出一个辅音",
+          "text": "dire、lire、écrire、conduire、traduire、connaître、paraître 单数很短，复数在词干后多出一个辅音：nous disons、nous lisons、nous écrivons、nous conduisons、nous connaissons。suivre、plaindre 也是两个词干：je suis / nous suivons，je plains / nous plaignons。dire 的 vous 形式是 vous dites，不是 -ez；connaître、paraître 的 il 形式写 î：il connaît、il paraît。",
+          "formula": [
+            "je {v:dis} / nous {v:disons} / vous {v:dites}",
+            "j'écri{v:s} / nous écri{v:vons}；je condui{v:s} / nous condui{v:sons}"
+          ],
+          "ex": [
+            [
+              "Il écri{v:t} à sa grand-mère chaque semaine.",
+              "他每周给奶奶写信。",
+              "écrire：il écrit / nous écrivons"
             ],
             [
               "Vous {v:dites} toujours oui !",
               "您总是说好！",
               "dire 的 vous 形式 dites，不是 disez"
+            ],
+            [
+              "Nous li{v:sons} le journal pendant qu'ils condui{v:sent} les enfants à l'école.",
+              "我们看报的时候，他们送孩子上学。",
+              "lire → lisons；conduire → conduisent"
+            ]
+          ]
+        },
+        {
+          "id": "depuis",
+          "tier": "advanced",
+          "group": "现在时的用法",
+          "h": "depuis + 现在时：持续到现在的事",
+          "text": "一件从过去开始、现在还在继续的事，法语用现在时，配 depuis、ça fait … que、il y a … que。中文常说「住了三年」，英语用完成时，法语却不用复合过去时：J'habite ici depuis trois ans。",
+          "formula": [
+            "现在时 + {k:depuis} + 时长 / 起点",
+            "{k:Ça fait} + 时长 + {k:que} + 现在时"
+          ],
+          "ex": [
+            [
+              "J'habit{v:e} à Lyon {k:depuis} deux ans.",
+              "我在里昂住了两年了（现在还住）。",
+              "depuis + 现在时 = 持续到现在"
+            ],
+            [
+              "{k:Ça fait} une heure {k:qu'}il {v:attend}.",
+              "他已经等了一个小时。",
+              "ça fait … que + 现在时"
+            ],
+            [
+              "Nous nous {v:connaissons} {k:depuis} l'école primaire.",
+              "我们从小学起就认识。",
+              "认识到现在：仍用现在时"
+            ]
+          ]
+        },
+        {
+          "id": "uses",
+          "tier": "advanced",
+          "group": "现在时的用法",
+          "h": "现在时的四种用法",
+          "text": "现在时不只表示「此刻」。它还可以说习惯和普遍事实，说马上或已经安排好的将来，以及从过去持续到现在的事（见「depuis + 现在时」）。要强调「正在」，可以说 être en train de + 不定式。下表各举一例。",
+          "ex": [
+            [
+              "Je {v:lis} un roman en ce moment.",
+              "我现在在读一本小说。",
+              "此刻正在做"
+            ],
+            [
+              "L'eau {v:bout} à 100 degrés.",
+              "水在一百度沸腾。",
+              "普遍事实"
+            ],
+            [
+              "Je {v:pars} demain matin. J'{v:arrive} !",
+              "我明天早上走。我这就来！",
+              "马上 / 已定的将来"
+            ]
+          ]
+        },
+        {
+          "id": "yer",
+          "tier": "detail",
+          "group": "拼写与正字法",
+          "h": "-yer 动词：y 变 i，-ayer 两种写法都可以",
+          "text": "-oyer、-uyer 动词在 je、tu、il、ils 四个不发音的词尾前把 y 改成 i：j'envoie、il nettoie、tu essuies；nous、vous 保留 y：nous envoyons。-ayer 动词两种写法都对：je paie / je paye、il essaie / il essaye。",
+          "formula": [
+            "j'envo{v:ie}、ils nettoi{v:ent} / nous envoy{v:ons}",
+            "je pa{v:ie} = je pa{v:ye}（-ayer 两可）"
+          ],
+          "ex": [
+            [
+              "Il envo{v:ie} un message et il nettoi{v:e} la table.",
+              "他发一条消息，然后擦桌子。",
+              "-oyer：y 在不发音词尾前变 i"
+            ],
+            [
+              "Je pa{v:ie} par carte. — Moi, je pa{v:ye} en espèces.",
+              "我刷卡付钱。——我付现金。",
+              "-ayer：paie / paye 都对"
+            ]
+          ]
+        },
+        {
+          "id": "ortho-1990",
+          "tier": "detail",
+          "group": "拼写与正字法",
+          "h": "1990 年正字法：-eler、-eter 可一律写 è",
+          "text": "1990 年的正字法改革允许除 appeler、jeter 及其派生词以外的 -eler、-eter 动词一律用 è，不再双写：j'étiquète（传统写法 j'étiquette）、il renouvèle（传统写法 il renouvelle）。两种写法考试都接受；appeler、jeter 仍然双写：j'appelle、je jette。",
+          "ex": [
+            [
+              "J'étiqu{v:ète} les cartons avant le déménagement.",
+              "搬家前我给纸箱贴标签。",
+              "传统写法 j'étiquette，两种都对"
+            ],
+            [
+              "Il renouv{v:èle} son abonnement chaque année.",
+              "他每年续订。",
+              "传统写法 renouvelle，两种都对"
+            ]
+          ]
+        },
+        {
+          "id": "dire-compounds",
+          "tier": "detail",
+          "group": "特殊形式与书面语",
+          "h": "vous contredisez 和 vous redites",
+          "text": "dire 的 vous 形式是 vous dites，但它的派生词大多回到规则的 -ez：vous contredisez、vous interdisez、vous prédisez、vous médisez。只有 redire 和 dire 一样：vous redites。",
+          "formula": [
+            "vous {v:dites}、vous {v:redites}",
+            "vous {v:contredisez}、vous {v:interdisez}、vous {v:prédisez}"
+          ],
+          "ex": [
+            [
+              "Vous {v:interdisez} les téléphones en classe ?",
+              "您在课堂上禁止用手机吗？",
+              "interdire → interdisez"
+            ],
+            [
+              "Vous {v:redites} la même chose ?",
+              "您把同样的话再说一遍吗？",
+              "redire → redites，和 dire 一样"
+            ]
+          ]
+        },
+        {
+          "id": "puis-je",
+          "tier": "detail",
+          "group": "特殊形式与书面语",
+          "h": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "text": "pouvoir 的 je 形式在倒装问句里用 puis：Puis-je entrer ?（我可以进来吗？），不说 *Peux-je。这是书面或很客气的说法；口语一般说 Je peux entrer ? 或 Est-ce que je peux entrer ?",
+          "ex": [
+            [
+              "{v:Puis}-je vous aider ?",
+              "我能帮您吗？",
+              "很客气的说法"
+            ],
+            [
+              "{v:Puis}-je entrer ? — Oui, entrez.",
+              "我可以进来吗？——请进。",
+              "口语多说 Je peux entrer ?"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "er-basic",
+        "r1": "finir",
+        "r2": "etre-avoir-aller-faire",
+        "r3": "partir",
+        "t0": "ger-cer",
+        "t1": "vous-non-ez",
+        "t2": "on-singular",
+        "t3": "partir"
+      },
       "tables": [
         {
-          "title": "现在时词尾对照",
+          "title": "现在时速查表",
+          "caption": "这个点最该记住的五行",
+          "role": "quickref",
           "headers": [
-            "人称",
-            "parler（第一组）",
-            "finir（第二组）",
-            "partir（第三组）",
-            "prendre（第三组）"
-          ],
-          "rows": [
-            [
-              "je",
-              "parl{v:e}",
-              "fin{v:is}",
-              "par{v:s}",
-              "prend{v:s}"
-            ],
-            [
-              "tu",
-              "parl{v:es}",
-              "fin{v:is}",
-              "par{v:s}",
-              "prend{v:s}"
-            ],
-            [
-              "il / elle / on",
-              "parl{v:e}",
-              "fin{v:it}",
-              "par{v:t}",
-              "prend"
-            ],
-            [
-              "nous",
-              "parl{v:ons}",
-              "fin{v:issons}",
-              "part{v:ons}",
-              "pren{v:ons}"
-            ],
-            [
-              "vous",
-              "parl{v:ez}",
-              "fin{v:issez}",
-              "part{v:ez}",
-              "pren{v:ez}"
-            ],
-            [
-              "ils / elles",
-              "parl{v:ent}",
-              "fin{v:issent}",
-              "part{v:ent}",
-              "prenn{v:ent}"
-            ]
-          ],
-          "note": "être、avoir、aller、faire 完全不规则，见第三条规则。"
-        },
-        {
-          "title": "第一组动词的拼写微调",
-          "tag": "r0",
-          "headers": [
-            "类型",
-            "变化",
-            "在哪些人称",
+            "类别",
+            "记住这一行",
             "例"
           ],
           "rows": [
             [
-              "-ger",
-              "o 前加 e",
-              "nous",
-              "nous mang{v:eons}、nous voyag{v:eons}"
+              "第一组 -er",
+              "-e、-es、-e、-ons、-ez、-ent（je、tu、il、ils 同音）",
+              "je parl{v:e}、nous parl{v:ons}、ils parl{v:ent}"
             ],
             [
-              "-cer",
-              "c → ç",
-              "nous",
-              "nous commen{v:çons}、nous pla{v:çons}"
+              "第二组 finir 类",
+              "单数 -is、-is、-it，复数插入 -iss-",
+              "je fin{v:is}、nous fin{v:issons}"
             ],
             [
-              "-oyer / -uyer",
-              "y → i",
-              "je、tu、il、ils",
-              "j'envo{v:ie}、ils nettoi{v:ent}、tu essui{v:es}"
+              "partir 类",
+              "单数去掉词干最后的辅音，复数恢复",
+              "je par{v:s}、il par{v:t}、nous part{v:ons}"
             ],
             [
-              "-ayer",
-              "y → i 或保留",
-              "je、tu、il、ils",
-              "je pa{v:ie} / je pa{v:ye}"
+              "四个核心动词",
+              "ils 形式都以 -ont 结尾：sont、ont、vont、font",
+              "nous {v:sommes}、ils {v:vont}"
             ],
             [
-              "appeler、jeter",
-              "双写 l / t",
-              "je、tu、il、ils",
-              "j'appe{v:lle}、ils je{v:ttent}"
-            ],
-            [
-              "acheter、geler、peler",
-              "e → è",
-              "je、tu、il、ils",
-              "j'ach{v:ète}、il g{v:èle}"
-            ],
-            [
-              "é + 辅音 + er",
-              "é → è",
-              "je、tu、il、ils",
-              "j'esp{v:ère}、ils préf{v:èrent}"
-            ]
-          ],
-          "note": "nous、vous 保持不定式的词干：nous appelons、nous achetons、vous espérez、nous envoyons。"
-        },
-        {
-          "title": "-ir 动词四类变位",
-          "tag": "r1",
-          "headers": [
-            "类别",
-            "代表动词",
-            "je",
-            "nous",
-            "ils"
-          ],
-          "rows": [
-            [
-              "第二组（-iss-）",
-              "finir、choisir、réussir、grandir、obéir",
-              "fin{v:is}",
-              "fin{v:issons}",
-              "fin{v:issent}"
-            ],
-            [
-              "partir 类（单数去尾辅音）",
-              "partir、sortir、dormir、servir、mentir、sentir",
-              "par{v:s}",
-              "part{v:ons}",
-              "part{v:ent}"
-            ],
-            [
-              "ouvrir 类（照 -er 变）",
-              "ouvrir、offrir、couvrir、découvrir、souffrir、cueillir",
-              "ouvr{v:e}",
-              "ouvr{v:ons}",
-              "ouvr{v:ent}"
-            ],
-            [
-              "venir 类（三词干）",
-              "venir、tenir、devenir、obtenir",
-              "{v:viens}",
-              "{v:venons}",
-              "{v:viennent}"
+              "两个高频陷阱",
+              "on 用第三人称单数；vous 不是 -ez：êtes、faites、dites",
+              "on {v:est}、vous {v:faites}"
             ]
           ]
         },
         {
+          "title": "être、avoir、aller、faire 的六个人称",
+          "tag": "etre-avoir-aller-faire",
+          "fromConjVerbs": [
+            "être",
+            "avoir",
+            "aller",
+            "faire"
+          ],
+          "note": "je 在元音前省音：j'ai。vous êtes、vous faites 不是 -ez；ils 形式都以 -ont 结尾。"
+        },
+        {
           "title": "现在时的四种用法",
+          "tag": "uses",
           "headers": [
             "用法",
             "例",
@@ -1268,60 +1595,558 @@
               "depuis / ça fait … que + 现在时，不用复合过去时"
             ]
           ]
+        },
+        {
+          "title": "高频不规则动词速查表",
+          "caption": "十个最常用的不规则动词，六个人称",
+          "tier": "advanced",
+          "fromConjVerbs": [
+            "être",
+            "avoir",
+            "aller",
+            "faire",
+            "prendre",
+            "venir",
+            "pouvoir",
+            "vouloir",
+            "devoir",
+            "savoir"
+          ],
+          "note": "形式取自本站动词变位表。nous、vous 常和单数换词干（prenons、pouvons），ils 再换一次（prennent、peuvent）。"
         }
       ],
       "pitfalls": [
         {
-          "wrong": "Nous mangons à midi.",
-          "right": "Nous mang{v:eons} à midi.",
-          "why": "直接套词尾 -ons。-ger 动词在 o 前要保留 e，才能读成 [ʒ]；-cer 动词同理写成 ç：nous commençons。",
-          "tag": "t0"
+          "wrong": "On sommes prêts.",
+          "right": "On {v:est} prêts.",
+          "why": "把 on 当成 nous，用了 nous 的动词。on 的动词永远是第三人称单数；意思是「我们」时，形容词可以用复数。",
+          "tag": "on-singular"
         },
         {
+          "wrong": "Tu parle trop fort.",
+          "right": "Tu parl{v:es} trop fort.",
+          "why": "漏了 tu 的词尾 -s。-er 动词 tu 形式是 -es，s 虽然不发音，写的时候不能少。",
+          "tag": "er-basic"
+        },
+        {
+          "id": "vous-non-ez",
+          "label": "vous êtes / faites / dites（不是 -ez）",
           "wrong": "Qu'est-ce que vous faisez ce soir ?",
           "right": "Qu'est-ce que vous {v:faites} ce soir ?",
-          "why": "按「vous → -ez」的规律类推。vous faites、vous dites、vous êtes 是三个不以 -ez 结尾的例外。",
-          "tag": "t1"
+          "why": "按「vous → -ez」类推。vous 不以 -ez 结尾的只有三个：vous êtes、vous faites、vous dites。",
+          "tag": "etre-avoir-aller-faire"
+        },
+        {
+          "wrong": "Ils allent à la plage.",
+          "right": "Ils {v:vont} à la plage.",
+          "why": "把 aller 当成规则的 -er 动词。aller 不规则：ils vont，和 sont、ont、font 一样以 -ont 结尾。",
+          "tag": "etre-avoir-aller-faire"
+        },
+        {
+          "wrong": "Les cours finent à midi.",
+          "right": "Les cours fin{v:issent} à midi.",
+          "why": "把 finir 当成 partir 类。finir 是第二组，复数要插入 -iss-：ils finissent。",
+          "tag": "finir"
         },
         {
           "wrong": "Je part demain matin.",
           "right": "Je par{v:s} demain matin.",
-          "why": "以为单数去掉词尾就行。partir 类动词单数形式是 je pars、tu pars、il part，je 的形式结尾是 -s。",
-          "tag": "t3"
+          "why": "以为单数去掉词尾就行。partir 类单数是 je pars、tu pars、il part，je 的形式以 -s 结尾。",
+          "tag": "partir"
+        },
+        {
+          "wrong": "Nous partissons à huit heures.",
+          "right": "Nous part{v:ons} à huit heures.",
+          "why": "把 finir 的 -iss- 套到所有 -ir 动词上。partir 不是第二组，复数直接在词干 part- 后加 -ons。",
+          "tag": "partir"
+        },
+        {
+          "wrong": "Nous mangons à midi.",
+          "right": "Nous mang{v:eons} à midi.",
+          "why": "直接套词尾 -ons。-ger 动词在 o 前要保留 e，才能读成 [ʒ]；-cer 动词同理写成 ç：nous commençons。",
+          "tag": "ger-cer"
         },
         {
           "wrong": "Je m'appele Thomas.",
           "right": "Je m'appe{v:lle} Thomas.",
           "why": "照着不定式 appeler 只写一个 l。appeler 在 je、tu、il、ils 四个形式里双写 ll（nous appelons 才是一个 l）。",
-          "tag": "r0"
+          "tag": "eler-eter"
+        },
+        {
+          "wrong": "Ils préférent le thé.",
+          "right": "Ils préf{v:èrent} le thé.",
+          "why": "照着不定式保留 é。ils 的词尾 -ent 不发音，前面的 é 要改成 è（nous préférons 才保留 é）。",
+          "tag": "e-accent-er"
         },
         {
           "wrong": "Le soir, ils prendent le bus.",
           "right": "Le soir, ils {v:prennent} le bus.",
-          "why": "按「去掉 -re 加 -ent」类推。prendre 的复数有两个词干：nous prenons、ils prennent（双写 n）。",
-          "tag": "r3"
+          "why": "按「去掉 -re 加 -ent」类推。prendre 有三个词干：je prends、nous prenons、ils prennent（双写 n）。",
+          "tag": "three-stems"
         },
         {
-          "wrong": "Nous partissons à huit heures.",
-          "right": "Nous part{v:ons} à huit heures.",
-          "why": "把 finir 的 -iss- 套到所有 -ir 动词上。partir 是第三组，复数直接在词干 part- 后加 -ons。",
-          "tag": "r1"
+          "wrong": "Ils saisent la réponse.",
+          "right": "Ils {v:savent} la réponse.",
+          "why": "从单数 sais 类推复数。savoir 的复数词干是 sav-：nous savons、ils savent。",
+          "tag": "savoir"
+        },
+        {
+          "wrong": "Il mets son manteau.",
+          "right": "Il {v:met} son manteau.",
+          "why": "把 je / tu 的 -s 用到第三人称。mettre 的 il 形式是 met：词干的 t 已经在词尾，不再加 -s 或 -t。",
+          "tag": "dre-mettre"
+        },
+        {
+          "wrong": "Ils voyent mal sans lunettes.",
+          "right": "Ils {v:voient} mal sans lunettes.",
+          "why": "把 nous voyons 的 y 带到 ils。ils voient 的词尾 -ent 不发音，前面写 i。",
+          "tag": "voir-croire"
         },
         {
           "wrong": "J'ai habité ici depuis trois ans.",
           "right": "J'{v:habite} ici depuis trois ans.",
-          "why": "按中文「住了三年」或英语 I have lived 用了完成时。动作持续到现在、还会继续时，depuis 后用现在时。"
+          "why": "按中文「住了三年」或英语 I have lived 用了完成时。动作持续到现在、还会继续时，depuis 前用现在时。",
+          "tag": "depuis"
+        },
+        {
+          "wrong": "Vous contredites toujours votre collègue.",
+          "right": "Vous {v:contredisez} toujours votre collègue.",
+          "why": "照 vous dites 类推。dire 的派生词只有 redire 用 -dites，contredire、interdire、prédire 都是 -disez。",
+          "tag": "dire-compounds"
+        },
+        {
+          "wrong": "Peux-je entrer ?",
+          "right": "{v:Puis}-je entrer ?",
+          "why": "照 tu peux 倒装。pouvoir 的 je 倒装只用 puis-je。",
+          "tag": "puis-je"
         }
       ],
-      "exceptions": [
-        "-eler / -eter 动词双写辅音：j'appelle、je jette（nous appelons）；acheter、geler、peler、modeler 改用 è：j'achète。",
-        "-é- + 辅音 + er 的动词在不发音词尾前变 è：je préfère、ils répètent（nous préférons）。",
-        "-oyer / -uyer 动词 y 变 i：j'envoie、il nettoie、tu essuies（nous envoyons）；-ayer 两可：je paie / je paye。",
-        "vous 不以 -ez 结尾的只有三个：vous êtes、vous faites、vous dites；dire 的派生词 contredire、interdire、prédire 却是 vous contredisez、vous interdisez（只有 redire → vous redites）。",
-        "ils 以 -ont 结尾的只有四个：ils sont、ils ont、ils vont、ils font。",
-        "pouvoir 倒装问句的 je 用 puis：Puis-je entrer ?（不说 *Peux-je）。",
-        "现在时也可以表示马上要发生的事和将来的安排：Je pars demain、J'arrive !",
-        "持续到现在：depuis、ça fait … que、il y a … que + 现在时：J'apprends le français depuis deux ans。"
+      "pairs": [
+        {
+          "a": "On part à huit heures.",
+          "b": "Nous partons à huit heures.",
+          "d": "意思都是「我们八点出发」，但 on 后面用第三人称单数 part，nous 后面用 partons",
+          "tag": "on-singular"
+        },
+        {
+          "a": "Nous finissons à six heures.",
+          "b": "Nous partons à six heures.",
+          "d": "finir 是第二组，复数加 -iss-；partir 是第三组，复数只是恢复词干 part-",
+          "tag": "partir"
+        },
+        {
+          "a": "Je sors ce soir.",
+          "b": "Il sort ce soir.",
+          "d": "sortir 单数去掉词干辅音 t 再加词尾：je 加 -s，il 加 -t",
+          "tag": "partir"
+        },
+        {
+          "a": "Nous mangeons à midi.",
+          "b": "Ils mangent à midi.",
+          "d": "现在时里只有 nous 形式要在 g 后多加 e 保持 [ʒ] 音；ils mangent 的词尾 -ent 本身以 e 开头，所以不用再加 e",
+          "tag": "ger-cer"
+        }
+      ],
+      "drillPatches": [
+        {
+          "match": "Tu parles trois langues ? C'est impressionnant !",
+          "g": "er-basic"
+        },
+        {
+          "match": "Mes parents habitent à la campagne depuis dix ans.",
+          "g": "er-basic"
+        },
+        {
+          "match": "Nous étudions le droit à l'université de Lyon.",
+          "g": "er-basic"
+        },
+        {
+          "match": "Le soir, les enfants jouent dans la cour pendant que nous préparons le dîner.",
+          "g": "er-basic"
+        },
+        {
+          "match": "Tu aimes le fromage ? Je t'en coupe un morceau.",
+          "g": "er-basic"
+        },
+        {
+          "match": "Aujourd'hui, je crée des sites web pour de petites entreprises.",
+          "g": "er-basic"
+        },
+        {
+          "match": "Tu parle trop fort, on t'entend depuis le couloir.",
+          "g": "er-basic"
+        },
+        {
+          "match": "Les élèves choisissent leurs options en fin d'année.",
+          "g": "finir"
+        },
+        {
+          "match": "Vous réfléchissez trop : décidez-vous !",
+          "g": "finir"
+        },
+        {
+          "match": "Ce bébé grandit très vite.",
+          "g": "finir"
+        },
+        {
+          "match": "Le spectacle se termine et le public applaudit.",
+          "g": "finir",
+          "z": "演出结束，观众鼓起掌来。"
+        },
+        {
+          "match": "Nous remplissons le formulaire et nous l'envoyons tout de suite.",
+          "g": "finir"
+        },
+        {
+          "match": "Les cours finent à dix-sept heures.",
+          "g": "finir"
+        },
+        {
+          "match": "Elle réussit tous ses examens.",
+          "g": "finir"
+        },
+        {
+          "match": "Elles choisissent toujours le même dessert.",
+          "g": "finir"
+        },
+        {
+          "match": "Ce soir, mes amis vont au cinéma.",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Ils font du vélo tous les dimanches.",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Je vais chez le dentiste cet après-midi.",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Mes voisins ont un grand chien noir.",
+          "g": "etre-avoir-aller-faire",
+          "z": "我的邻居们养着一条大黑狗。"
+        },
+        {
+          "match": "Mes cousins sont en Espagne en ce moment.",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Nous faisons les courses le samedi matin, puis nous rentrons déjeuner.",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Tu va au marché ce matin ?",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Ils allent à la plage tous les week-ends.",
+          "g": "etre-avoir-aller-faire"
+        },
+        {
+          "match": "Les trains pour Paris partent toutes les heures.",
+          "g": "partir"
+        },
+        {
+          "match": "Je vis seule depuis mon divorce.",
+          "g": "partir"
+        },
+        {
+          "match": "Le magasin ouvre à neuf heures.",
+          "g": "ouvrir"
+        },
+        {
+          "match": "Elle met toujours trop de sel dans la soupe.",
+          "g": "dre-mettre"
+        },
+        {
+          "match": "Il répond toujours poliment, même quand il est fatigué.",
+          "g": "dre-mettre"
+        },
+        {
+          "match": "Chaque été, je cueille des fraises et ma grand-mère prépare de la confiture.",
+          "g": "ouvrir"
+        },
+        {
+          "match": "Mes voisins dorment encore, ne fais pas de bruit !",
+          "g": "partir"
+        },
+        {
+          "match": "Il mets son manteau et il sort.",
+          "g": "dre-mettre",
+          "z": "他穿上大衣出门。"
+        },
+        {
+          "match": "Il entend mal de l'oreille gauche.",
+          "g": "dre-mettre"
+        },
+        {
+          "match": "Tu offres toujours des cadeaux originaux.",
+          "g": "ouvrir"
+        },
+        {
+          "match": "Nous partons à sept heures.",
+          "g": "partir"
+        },
+        {
+          "match": "Nous commençons les cours à huit heures.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Ce soir, mes enfants mangent chez leurs grands-parents.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Vous placez les invités autour de la table ?",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Cette année, nous partageons un appartement avec deux étudiants.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Nous avançons bien : le projet est presque terminé.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Nous mangons à la cantine le midi.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Vous commencez à quelle heure demain ?",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Nous commençons demain.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "Qu'est-ce que vous faites ce week-end ?",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Vous êtes sûrs de votre réponse ?",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Pourquoi est-ce que vous dites ça ?",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Je sais que vous dites toujours la vérité.",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Si vous faites du bruit, les voisins vont se plaindre.",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Vous disez n'importe quoi !",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Vous faites du bon travail.",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "Vous faites la vaisselle ?",
+          "g": "vous-non-ez"
+        },
+        {
+          "match": "On mange ensemble ce soir ?",
+          "g": "on-singular"
+        },
+        {
+          "match": "Tout le monde est d'accord ?",
+          "g": "on-singular"
+        },
+        {
+          "match": "Ma famille part en vacances en août.",
+          "g": "on-singular"
+        },
+        {
+          "match": "Dans ce restaurant, on choisit son plat au comptoir.",
+          "g": "on-singular"
+        },
+        {
+          "match": "On sommes prêts, on peut partir.",
+          "g": "on-singular"
+        },
+        {
+          "match": "Toute l'équipe travaille le samedi.",
+          "g": "on-singular"
+        },
+        {
+          "match": "On est contents.",
+          "g": "on-singular"
+        },
+        {
+          "match": "Ils croient tout ce qu'on leur dit.",
+          "g": "voir-croire"
+        },
+        {
+          "match": "Je sors avec mes collègues après le travail.",
+          "g": "partir"
+        },
+        {
+          "match": "Ils ont de la chance : ils voient la mer depuis leur balcon.",
+          "g": "voir-croire"
+        },
+        {
+          "match": "Je part en vacances demain.",
+          "g": "partir"
+        },
+        {
+          "match": "Ils voyent mal sans leurs lunettes.",
+          "g": "voir-croire"
+        },
+        {
+          "match": "Mon frère sort tous les vendredis soir.",
+          "g": "partir"
+        },
+        {
+          "match": "Vous croyez vraiment à cette histoire ?",
+          "g": "voir-croire"
+        },
+        {
+          "match": "Ils croient à cette rumeur.",
+          "g": "voir-croire"
+        },
+        {
+          "match": "Elle comprend un peu le lituanien.",
+          "g": "three-stems"
+        },
+        {
+          "match": "Je me souviens de mon premier jour d'école.",
+          "g": "three-stems"
+        },
+        {
+          "match": "Nous envisageons un déménagement dans une autre ville.",
+          "g": "ger-cer"
+        },
+        {
+          "match": "On interdit les cultures transgéniques dans ce pays.",
+          "g": "other-irreg-re",
+          "tier": "detail"
+        },
+        {
+          "match": "Est-ce que vous voulez du gel ou de la mousse pour que la coiffure tienne bien?",
+          "drop": true
+        },
+        {
+          "match": "Maxime n'est pas douillet, il ne se plaint pas, mais il souffre vraiment beaucoup.",
+          "g": "other-irreg-re",
+          "tier": "detail"
+        },
+        {
+          "match": "On dort dans un sac de couchage.",
+          "g": "partir"
+        },
+        {
+          "match": "Un accident est possible si on conduit trop vite.",
+          "g": "other-irreg-re"
+        },
+        {
+          "match": "Il suit l'actualité internationale chaque matin.",
+          "g": "other-irreg-re"
+        },
+        {
+          "match": "Elle comprend une grande île, la Corse.",
+          "drop": true
+        },
+        {
+          "match": "Il vient d'obtenir son permis de conduire.",
+          "g": "three-stems",
+          "tier": "detail"
+        },
+        {
+          "match": "Nous partons en vacances en Espagne pendant deux semaines.",
+          "g": "partir"
+        },
+        {
+          "match": "Avec ses trois enfants, elle se sent comblée.",
+          "g": "partir",
+          "tier": "detail"
+        },
+        {
+          "match": "Il paraît fatigué ce matin.",
+          "g": "other-irreg-re"
+        },
+        {
+          "match": "Elle traduit des romans du roumain vers le français.",
+          "g": "other-irreg-re"
+        },
+        {
+          "match": "Nous nous réunissons chaque année pour commémorer cette victoire historique.",
+          "g": "finir",
+          "tier": "detail"
+        },
+        {
+          "match": "Soit vous acceptez, soit vous renoncez à...",
+          "b": [
+            10,
+            18
+          ],
+          "drop": true
+        },
+        {
+          "match": "Soit vous acceptez, soit vous renoncez à...",
+          "b": [
+            30,
+            38
+          ],
+          "drop": true
+        },
+        {
+          "match": "Nous voulons agrandir la cuisine pour avoir plus d'espace.",
+          "g": "three-stems"
+        },
+        {
+          "match": "J'ai pris un aller retour pour Marseille, je reviens demain.",
+          "g": "three-stems"
+        },
+        {
+          "match": "Il écrit chaque jour dans son journal intime.",
+          "g": "other-irreg-re"
+        },
+        {
+          "match": "Je mets de la crème solaire avant d'aller à la plage.",
+          "g": "dre-mettre"
+        },
+        {
+          "match": "Qu'est-ce que vous me conseillez?",
+          "g": "er-basic"
+        },
+        {
+          "match": "Est-ce que vous écoutez la radio le matin ?",
+          "g": "er-basic"
+        },
+        {
+          "match": "Il sait diriger son équipe avec calme et fermeté.",
+          "g": "savoir"
+        },
+        {
+          "match": "Elle s'épanouit dans son travail.",
+          "g": "finir",
+          "tier": "detail"
+        },
+        {
+          "match": "Il conduit une voiture allemande.",
+          "g": "other-irreg-re"
+        },
+        {
+          "match": "Je viens juste d'arriver.",
+          "g": "three-stems",
+          "tier": "detail"
+        },
+        {
+          "match": "Nous estimons ce projet réalisable dans six mois.",
+          "g": "er-basic",
+          "tier": "detail"
+        },
+        {
+          "match": "Elle revient dans quinze jours.",
+          "g": "three-stems"
+        }
       ]
     },
     "negation": {

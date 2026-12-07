@@ -130,7 +130,12 @@ const ELISION_SPACE = /(?:^|[^\p{L}])(?:qu|d|l|j|n|m|t|s|c|jusqu|lorsqu|puisqu|q
  * Turn the written drills of a point into built drills. Problems are collected rather than thrown, so a
  * checker can list them all; the build throws on any.
  */
-export function parseWritten(point: string, list: unknown[], counts: { rules: number; traps: number }, problems: Problem[]): Drill[] {
+export function parseWritten(
+  point: string,
+  list: unknown[],
+  counts: { rules: number; traps: number; ids?: ReadonlySet<string> },
+  problems: Problem[],
+): Drill[] {
   const out: Drill[] = [];
   list.forEach((raw, n) => {
     const at = `#${n + 1}`;
@@ -144,7 +149,8 @@ export function parseWritten(point: string, list: unknown[], counts: { rules: nu
     if (!raw || typeof raw !== "object") return bad("not an object");
     const w = raw as Written;
     if (!str(w.z) || !str(w.y)) return bad("z and y are required");
-    if (w.g !== undefined) {
+    // a tiered point also takes its rule and pitfall ids (counts.ids); index tags are checked against the counts
+    if (w.g !== undefined && !(typeof w.g === "string" && counts.ids?.has(w.g))) {
       if (typeof w.g !== "string" || !TAG.test(w.g)) return bad(`bad tag ${w.g}`);
       const i = Number(w.g.slice(1));
       if (w.g[0] === "r" ? i >= counts.rules : i >= counts.traps) return bad(`tag ${w.g} out of range (${counts.rules} rules, ${counts.traps} traps)`);

@@ -21,6 +21,18 @@ const HAND_WRITTEN = new Set(["interrogation#r1"]);
 /** Every rule of the atlas whose structure is derived from its text. */
 const derived = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections && !HAND_WRITTEN.has(`${p.id}#r${i}`) ? [{ id: `${p.id}#r${i}`, r }] : [])));
 const blocksOf = (sections: readonly GrammarRuleSection[] | undefined) => (sections ?? []).flatMap((s) => s.blocks);
+/**
+ * Two rule texts of present before it became a tiered point (its rules are now short ones, by id): kept here so that
+ * the compiler is still checked on a long ①–⑤ rule and on a rule with wrong forms.
+ */
+const OLD_PRESENT_R0 = "-er 结尾的动词是第一组，占法语动词的九成：① 基本变位：去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音：j'aime、j'habite。aller 虽以 -er 结尾，却是不规则动词。② -ger / -cer：为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons：nous mang{v:eons}、nous commen{v:çons}、nous voyageons。③ -yer：-oyer、-uyer 在不发音词尾前 y 变 i：j'envoie、il nettoie、tu essuies；-ayer 两种都可以：je paie / je paye。④ -eler / -eter：appeler、jeter（及派生词 rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。⑤ é + 辅音 + er：espérer、préférer、répéter 在不发音词尾前 é 变 è：j'espère、ils préfèrent。\n②—⑤ 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（③④⑤）或 nous 形式（②），另外两个人称保持不定式词干：nous appelons、vous espérez。";
+const OLD_PRESENT_R1 = "第二组动词以 -ir 结尾、现在分词是 -issant（finir、choisir、réussir、grandir、réfléchir、obéir、remplir）：① 变位：单数加 -is、-is、-it，复数在词干后插入 -iss-：nous fin{v:issons}、ils fin{v:issent}。② 怎么认：现在分词是 -issant（finissant），或者 nous 形式是 -issons；很多是由形容词变来的「变得……」：grandir（grand）、rougir（rouge）、vieillir（vieux）。③ 两个不属于第二组的 -ir 家族，必须分开：partir、sortir、dormir、servir、mentir、sentir（单数去掉词干最后的辅音：je pars、je dors、je sers，复数恢复：nous partons、ils servent），以及 ouvrir、offrir、couvrir、découvrir、souffrir、cueillir（照 -er 动词的词尾变：j'ouvre、tu offres、il souffre）。venir、tenir 也是第三组。④ 常见错误就是把 -iss- 加到它们身上：*nous partissons、*ils dormissent 都不存在。";
+/** A text-only rule with the structure the compiler derives from it (as the build does). */
+const derivedRule = (text: string): GrammarRule => {
+  const s = structureRuleTextWithSpans(text);
+  assert.ok(s);
+  return { h: "", text, ex: [], ...(s.lead !== undefined ? { lead: s.lead } : {}), sections: s.sections };
+};
 
 /** The commit before this change: the atlas built there is the baseline of every field this change does not add. */
 const BASE = "cccd9f4a";
@@ -57,7 +69,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 263);
+  // 263 before present became tiered (its 4 indexed rules are now 21 short ones)
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 280);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -117,8 +130,13 @@ test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf o
 
 test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
   for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
-  for (const id of ["place-prep#r1", "adj-agree#r2", "imperatif#r2", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "present#r1", "mots-confondus#r3", "contraction#r0"]) {
-    const r = rule(id);
+  const rules: [string, GrammarRule][] = [
+    ...["place-prep#r1", "adj-agree#r2", "imperatif#r2", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "mots-confondus#r3", "contraction#r0"].map(
+      (id) => [id, rule(id)] as [string, GrammarRule],
+    ),
+    ["old present#r1", derivedRule(OLD_PRESENT_R1)],
+  ];
+  for (const [id, r] of rules) {
     const wrongs = [...r.text.matchAll(/\*[\p{Script=Latin}{]/gu)].length;
     assert.ok(wrongs > 0, id);
     // every « * » of the text is still in a Chinese leaf of the structure, before its form
@@ -234,7 +252,7 @@ test("golden shapes of the derived rules the screenshots show", () => {
   assert.equal(c1.sections!.length, 4);
   assert.ok(blocksOf(c1.sections).some((b) => b.kind === "rule" && b.text.includes("不要和 ③ 混为一谈")));
   // « ②—⑤ 的规律相同 » after the list is a paragraph of its own
-  const p0 = rule("present#r0");
+  const p0 = derivedRule(OLD_PRESENT_R0);
   assert.deepEqual(shape(p0).sections.map((x) => x[0]), ["num", "num", "num", "num", "num", "plain"]);
   assert.match((p0.sections![5].blocks[0] as { text: string }).text, /^②—⑤ 的规律相同/);
   // passif-autres r3: one paragraph with its wrong forms inside, the example lists set apart

@@ -1,10 +1,18 @@
-import { type Drill, type GrammarData } from "../../lib/grammar";
+import {
+  findPitfallById,
+  GRAMMAR_TIER_LABEL,
+  isTieredPoint,
+  sectionForTag,
+  tagTier,
+  type Drill,
+  type GrammarData,
+  type GrammarPoint,
+} from "../../lib/grammar";
 import { useKeys } from "../../lib/keys";
 import { gradePoint, type SessionMode } from "../../store/grammar";
 
 export type { SessionMode };
 
-export const LEVELS = ["A1", "A2", "B1", "B2"] as const;
 
 export interface Step {
   point: string;
@@ -73,6 +81,25 @@ export function tagNumber(tag: string) {
   return `${tag[0] === "t" ? "易错" : "规则"} ${String(n).padStart(2, "0")}`;
 }
 
+/**
+ * The short badge of a tag: « 规则 02 » / « 易错 01 » on an indexed point; on a tiered point the layer of its rule
+ * (« 核心 », « 进阶 · 易错 »), never a number made from an id.
+ */
+export function tagBadge(point: Pick<GrammarPoint, "rules" | "traps"> & Partial<GrammarPoint>, tag: string) {
+  if (isTieredPoint(point)) {
+    const tier = tagTier(point, tag);
+    if (!tier) return "规则";
+    return findPitfallById(point, tag) ? `${GRAMMAR_TIER_LABEL[tier]} · 易错` : GRAMMAR_TIER_LABEL[tier];
+  }
+  return /^[rt]\d+$/.test(tag) ? tagNumber(tag) : "规则";
+}
+
+/** Where a drill's rule or trap is explained: #/grammar?p=…&section=… (the set it was opened from kept). */
+export function sectionHref(point: Pick<GrammarPoint, "id" | "rules" | "traps"> & Partial<GrammarPoint>, g: string | undefined, deckId?: string) {
+  const section = sectionForTag(point, g);
+  return `#/grammar?p=${encodeURIComponent(point.id)}${deckId ? `&d=${encodeURIComponent(deckId)}` : ""}${section ? `&section=${encodeURIComponent(section)}` : ""}`;
+}
+
 export const KIND_LABEL: Record<Drill["k"], string> = { c: "选择", t: "填空", f: "改错", x: "改写", o: "语序" };
 export const KIND_ORDER: Drill["k"][] = ["c", "t", "f", "x", "o"];
 
@@ -103,6 +130,7 @@ export function scrollToSection(section: string | undefined): boolean {
     .find((x): x is HTMLElement => !!x);
   if (!el) return false;
   if (el instanceof HTMLDetailsElement) el.open = true;
+  for (let d = el.parentElement?.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
   scrollAndFlash(el);
   return true;
 }

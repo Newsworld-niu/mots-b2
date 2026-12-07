@@ -18,12 +18,51 @@
 
 # 第一部分：讲义层
 
-## 1. 标签稳定性（最重要）
+## 1. 标签：规则 id 与旧标签别名（最重要）
 
-练习题的 `g` 标签（`r0`、`t2`……）按 `rules` / `traps` 的**下标**对应。所以：
+练习题的 `g` 标签、细分掌握度统计、错题「去讲义看这条规则」的跳转、课堂补充题都靠标签找到它练的那条规则。语法点有两种格式：
+
+| 格式 | 标签 | 适用 |
+|---|---|---|
+| 旧格式（不写 `format`） | **下标**：`r0` = 第 1 条 rule，`t2` = 第 3 条 trap | 除 `present` 外的所有点 |
+| 分层格式 `"format": "tiered"` | **稳定 id**：每条 rule、每张需要单独练的 pitfall 各有一个 kebab-case id（`er-basic`、`vous-non-ez`） | `present`（样板），以后逐点迁移 |
+
+旧格式的点照旧：
 
 - 原始 63 个点：`rules`、`traps` 的**条数和顺序永远不变**。增强只能「原位改写」某一条（`rulesPatch`），不能追加、删除、调换。
 - 新点：`rules` / `traps` 的条数和含义一旦发布就固定，题库分支按它出题。`causatif`、`hypothese-systeme`、`registre-inversion` 各为 4 条 rules（`r0..r3`）+ 4 条 traps（`t0..t3`）。
+
+分层格式的点：
+
+- 标签就是 id，**和条目的位置无关**：规则可以拆、可以调换顺序、可以换层，只要 id 不变，题目、统计和链接都不受影响。id 发布后不改名、不复用。
+- id 规则（构建会拦）：小写字母、数字和连字符，2–40 个字符；不能像下标（`r0`、`t12`），不能占用页面锚点和保留字（`practice`、`quickref`、`decide`、`traps`、`tables`、`core`、`advanced`、`detail`、`essay`、`discourse` 等）；rule 与 pitfall 的 id 在点内互不重复。
+- **旧标签别名 `tagAliases`**：迁移前该点的每个 `r0..rN`、`t0..tN` 都必须映射到一个 rule 或 pitfall 的 id（构建按 `points.json` 里原来的条数核对，漏一个就失败）。别名让这些东西照常工作：学习者已有的 `present|r0` 统计（读取时并入 `er-basic`，新规则攒满 20 次作答后旧统计自然退出）、课堂补充里带旧标签的题、旧链接 `?p=present&section=r0` / `section=traps`。
+- 每道保留的题都必须有 `g`，而且是本点的 rule 或 pitfall id（不能是旧下标，也不能是不存在的 id）。
+
+### 1.1 分层：核心 / 进阶 / 细节
+
+分层格式的每条 rule 都有 `tier`：
+
+| 层 | 放什么 | 页面上 | 练习里 |
+|---|---|---|---|
+| `core` 核心 | 不会就没法开口的东西：基本词尾、最常用的不规则动词、主语代词 | 默认展开 | 默认出题 |
+| `advanced` 进阶 | 常用但有规律可循的变化：拼写微调、成组的不规则动词、时态用法 | 折叠，标题显示条数 | 默认出题 |
+| `detail` 细节 | 少见拼写、正字法改革、书面语特殊形式、生僻复合词 | 折叠，标题显示条数 | 只有勾选「包含细节题」才出（单练某条细节规则时自动带上） |
+
+- 同一层里用 `group`（可选）给规则分小组，例如「拼写微调」「第三组高频动词」；页面按组列出。
+- 表格、正误卡、对比组都**挂在规则下面**（`tag` 写 rule id），跟着规则所在的层展开或折叠。不挂规则的表格、正误卡、对比组要给 `tier`（例如进阶层的「高频不规则动词速查表」），放在该层末尾；带 `id` 的无宿主正误卡可以出题，答错后「去讲义」跳到它所在的层（`tier-advanced` 等）。
+- 整个点最多一张 `"role": "quickref"` 的速查表，放在页面最上方、所有层之前，不用挂规则。
+- 单道题可以用 `tier` 单独标层（例如挂在核心规则下、但句子明显超纲的题标 `detail`），见第 4 节 `drillPatches`。
+- 不做按掌握度自动解锁：三层始终都能看、都能练。
+
+### 1.2 分层格式的写作规范
+
+- **一条规则只讲一件事。** 原来一条规则里塞了「①…②…③…④…⑤…」五个知识点的，拆成五条带 id 的规则。规则正文里不再出现 ①–⑤ 这类编号。
+- **每条规则至少 2 个自己的例句**（`ex` 里法语和中文都不为空，构建会拦）。例句要正好演示这条规则，不借用别的规则的例句。
+- 一个动词只在一条规则里讲：例如 prendre 只出现在「三词干动词」一条，不在别的规则里重复列出变位。
+- **中文译文要和时态对上**：现在时（présent）的例句不用「了」（「我吃了」是过去），表示正在进行用「在 / 正在」，表示习惯用「常常 / 每天」。构建会把现在时例句里带「了」的中文列为警告，逐条确认。
+- 变位表尽量用 `fromConjVerbs` 从 `public/atlas/conj.json` 生成（见第 4 节），不手抄，避免和变位词典不一致。
+- 旧格式的 `traps`（纯文字易错点）和 `exceptions` 在分层格式里必须为空：易错点写成挂在规则下的 `pitfalls`，例外写成所在层里的一条规则。
 
 ## 2. 内联语法成分标注
 
@@ -90,6 +129,40 @@
 
 每个原始点至少要有：1 条带 `formula` 的 `rulesPatch`、1 张 `tables`、2–4 张 `pitfalls`。偏短、偏薄的规则优先改写。
 
+**分层格式的点**（目前只有 `present`）在同一个补丁条目里整体给出新讲义，而不是逐条 `rulesPatch`：
+
+```json
+{
+  "present": {
+    "category": "tense",
+    "format": "tiered",
+    "intro": "…",
+    "motto": "…",
+    "rules": [
+      { "id": "er-basic", "tier": "core", "group": "第一组 -er 动词", "h": "-er 动词的基本变位", "text": "…", "formula": ["…"], "ex": [["…", "…", "…"], ["…", "…"]] }
+    ],
+    "traps": [],
+    "pitfalls": [{ "id": "vous-non-ez", "label": "vous êtes / faites / dites（不是 -ez）", "wrong": "…", "right": "…", "why": "…", "tag": "etre-avoir-aller-faire" }],
+    "tables": [
+      { "title": "现在时速查表", "role": "quickref", "headers": ["…"], "rows": [["…"]] },
+      { "title": "être、avoir、aller、faire 的六个人称", "tag": "etre-avoir-aller-faire", "fromConjVerbs": ["être", "avoir", "aller", "faire"] }
+    ],
+    "pairs": [{ "a": "…", "b": "…", "d": "…", "tag": "ger-cer" }],
+    "tagAliases": { "r0": "er-basic", "t1": "vous-non-ez" },
+    "drillPatches": [
+      { "match": "Nous mangeons à huit heures.", "g": "ger-cer" },
+      { "match": "Soit vous acceptez, soit vous refusez.", "b": [5, 13], "g": "er-basic", "tier": "detail" },
+      { "match": "…", "drop": true }
+    ]
+  }
+}
+```
+
+- `format: "tiered"` 时 `rules` / `traps` 整体替换原点的内容（构建仍按原点条数核对 `tagAliases`），**不能**同时用 `rulesPatch`、`appendRules`、`trapsPatch`、`appendTraps`。
+- `fromConjVerbs`：列出不定式，构建从 `public/atlas/conj.json` 按不定式（不是按键名：pouvoir 的键是 `pouvoir-v`）取现在时六个人称，生成表头「动词 / je / j' / tu / il / elle / on / nous / vous / ils / elles」和每个动词一行；给了 `fromConjVerbs` 就不要再写 `headers` / `rows`。
+- `drillPatches`：给题库里该点的题改标签、标层、修中文或剔除。每条用 `match`（题目句子 `s`，句型转换题也可以匹配 `q`）或 `id`（`drillId`）定位，同一句子有多个空时再加 `b`；**每条补丁必须恰好命中一道题**，同一道题只能被补一次。可改的只有 `g`、`tier`、`z`，或 `"drop": true` 剔除（超纲、半截句子）。题目的句子和空位不变，所以题目 id 不变，学习者的跳过记录照常有效。
+- `drillPatches` 只能用在分层格式的点上；补丁在「每点自动题上限」之后执行。
+
 ## 5. 富结构字段
 
 ### `formula`（结构公式）
@@ -103,7 +176,8 @@
 { "title": "表格标题", "caption": "可选副标题", "tag": "r1", "headers": ["列1", "列2"], "rows": [["…", "…"]], "note": "可选表注" }
 ```
 - 每行单元格数必须等于表头数。
-- `tag`（可选）把表格挂到某条 rule / trap 上（`r0`、`t2`）。
+- `tag`（可选）把表格挂到某条 rule / trap 上（旧格式写 `r0`、`t2`；分层格式写 rule id）。
+- 分层格式：`tier`（可选）给不挂规则的表格定层；`"role": "quickref"` 标出全点唯一的速查表（页面最上方显示）。
 - 适合做表的：变位词尾表、助动词与配合矩阵、代词顺位表、连词 × 语式对照、介词横向对比、「位置不同意思不同」对照。
 
 ### `pitfalls`（正误对比卡）
@@ -112,6 +186,7 @@
 ```
 - `wrong` / `right` 是完整的法语句子，**不带 ✓ / ✗ 符号**（前端自己加）；两句只在出错的地方不同，其余保持一致。
 - `tag` 绑定到该点的 trap（优先 `t0..tN`），没有对应 trap 时可绑 rule（`rN`）。
+- 分层格式：`tag` 写它所属规则的 id（正误卡显示在那条规则下面）；需要单独练、单独统计的正误卡加 `id`（规则同 rule id）和简短的 `label`（掌握度列表和错题回顾里显示）；不挂规则时给 `tier`。
 - `why` 写法：「想表达什么 → 按什么思路直译出了这个错句 → 法语的规律是什么」。见第 7 节。
 
 ### 结构化讲解 `lead` + `sections[].blocks[]`（长规则推荐）
@@ -224,6 +299,13 @@
 - 所有文本字段匹配 `/\{([vpcak]):([^{}]+)\}/g` 之后不再残留 `{` 或 `}`；`pairs`、`walk.s` 不含花括号。
 - 表格每行单元格数 = 表头数；`pitfalls` 的 `tag` 在范围内，`wrong` ≠ `right`。
 - 结构化规则：补丁项不同时给 `text` 与 `sections`；`correction.wrong` 不带前导 `*`；`examples[].ipa` 不带 `[ ]`；新增或改动的 `[IPA]` / `*错形` 要同步更新 `src/pages/grammar/inline-zh.test.ts` 的全库锁定清单。
+- 分层格式的点（`"format": "tiered"`，见第 1 节）：
+  - 每条 rule 有合法且点内唯一的 `id`、合法的 `tier`（`core` / `advanced` / `detail`），`ex` 至少 2 个法中都不为空的例句；规则正文里没有 ①–⑤ 编号。
+  - `traps`、`exceptions` 为空；pitfall 的 `id`（如有）不和 rule 或其他 pitfall 重复。
+  - 表格、pitfall、pair 要么 `tag` 指向本点的 rule id，要么给 `tier`（只有 `"role": "quickref"` 的速查表两者都可以不给，且整点最多一张）。
+  - `tagAliases` 覆盖迁移前的每个 `r0..rN`、`t0..tN`，目标都是本点的 rule 或 pitfall id。
+  - 每道保留的题 `g` 都是本点的 rule 或 pitfall id（`drillPatches` 已把旧下标全部改掉）；每条 `drillPatches` 恰好命中一道题。
+  - 现在时例句的中文不带「了」（构建对 `present` 会列出警告）。
 
 ---
 
@@ -264,7 +346,7 @@ npx tsx scripts/grammar/check-gen.ts <point-id>
 
 ## 题目格式
 
-`g` 是这道题练的是什么：`"r0"` = 该点第 1 条 rule，`"t2"` = 第 3 条 trap（从 0 数）。**每道题都要有 `g`**。
+`g` 是这道题练的是什么：旧格式的点用下标，`"r0"` = 该点第 1 条 rule，`"t2"` = 第 3 条 trap（从 0 数）；分层格式的点（如 `present`）直接写 rule 或 pitfall 的 id（`"er-basic"`、`"vous-non-ez"`），也接受迁移前范围内的旧下标（随后必须用 `drillPatches` 改成 id，见第 1 节）。**每道题都要有 `g`**。
 
 ### 选择题（默认）
 ```json

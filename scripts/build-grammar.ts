@@ -21,6 +21,7 @@ import { resolve } from "node:path";
 import { startsWithFrenchVowel } from "../src/lib/conjugation.ts";
 import {
   GRAMMAR_CATEGORY_LABEL,
+  tagsOf,
   validateGrammarMarks,
   type Drill,
   type GrammarData,
@@ -36,6 +37,7 @@ import {
 import { sameJson, verifySourceSpanReversibility } from "./grammar/reversibility.ts";
 import { checkSections, projectRuleText, sectionTexts } from "./grammar/sections.ts";
 import { ruleContract, STRUCTURE_SKIP, structureRuleTextWithSpans } from "./grammar/structure-rules.ts";
+import { applyDrillPatches, checkTieredDrills, checkTieredPoint, conjPresentRows, isTier, mixedFormatErrors, PERSON_HEADERS, suspiciousLe, type DrillPatch } from "./grammar/tiered.ts";
 import { parseWritten, type Problem } from "./grammar/written.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -162,12 +164,16 @@ function checkTable(where: string, t: unknown): GrammarTable {
       fail(where, `table « ${x.title} » row ${i + 1}: ${x.headers.length} string cells expected`);
   });
   for (const k of ["caption", "tag", "note"] as const) if (x[k] !== undefined && !isStr(x[k])) fail(where, `table « ${x.title} »: ${k} must be a non-empty string`);
+  if (x.tier !== undefined && !isTier(x.tier)) fail(where, `table « ${x.title} »: bad tier ${x.tier}`);
+  if (x.role !== undefined && x.role !== "quickref") fail(where, `table « ${x.title} »: bad role ${x.role}`);
   return x;
 }
 function checkPitfall(where: string, p: unknown): GrammarPitfall {
   const x = p as GrammarPitfall;
   if (!x || typeof x !== "object" || !isStr(x.wrong) || !isStr(x.right) || !isStr(x.why)) fail(where, "a pitfall needs wrong, right and why");
   if (x.tag !== undefined && !isStr(x.tag)) fail(where, "pitfall tag must be a string");
+  for (const k of ["id", "label"] as const) if (x[k] !== undefined && !isStr(x[k])) fail(where, `pitfall ${k} must be a non-empty string`);
+  if (x.tier !== undefined && !isTier(x.tier)) fail(where, `pitfall « ${x.wrong} »: bad tier ${x.tier}`);
   return x;
 }
 /** A tag (r<i> / t<i>) must name a rule or trap of the point. */
@@ -198,14 +204,26 @@ if (exists("data/grammar/new-points.json")) {
   }
 }
 
+/** A table built from public/atlas/conj.json: the présent of these verbs, one per row (never copied by hand). */
+type EnrichTable = GrammarTable & { fromConjVerbs?: string[] };
 interface PointEnrichment {
+  /** "tiered": the point is rewritten in the tiered format (GEN-SPEC.md §1–§2); rules and traps then replace the old ones. */
+  format?: "tiered";
+  /** Tiered points: the rules, whole (they replace the old indexed rules). */
+  rules?: GrammarRule[];
+  /** Tiered points: must be [] (pitfalls hung under rules take their place). */
+  traps?: string[];
+  /** Tiered points: old index tags (r0 … t3) → rule or pitfall ids. */
+  tagAliases?: Record<string, string>;
+  /** Tiered points: the tag, layer or Chinese of existing drills, or drills left out (applied after the auto-drill cap). */
+  drillPatches?: DrillPatch[];
   category?: GrammarPoint["category"];
   intro?: string;
   motto?: string;
   decide?: string[];
   pairs?: GrammarPair[];
   walk?: GrammarWalk;
-  tables?: GrammarTable[];
+  tables?: EnrichTable[];
   pitfalls?: GrammarPitfall[];
   exceptions?: string[];
   prereq?: string[];
@@ -218,9 +236,22 @@ interface PointEnrichment {
 }
 /** The fields of a rulesPatch entry: a misspelt one (« section ») is an error, never silently ignored. */
 const RULES_PATCH_KEYS = new Set(["index", "h", "text", "lead", "sections", "formula", "ex"]);
-const ENRICH_KEYS = new Set(["category", "intro", "motto", "decide", "pairs", "walk", "tables", "pitfalls", "exceptions", "prereq", "related", "rulesPatch", "appendRules", "trapsPatch", "appendTraps"]);
+const ENRICH_KEYS = new Set(["format", "rules", "traps", "tagAliases", "drillPatches", "category", "intro", "motto", "decide", "pairs", "walk", "tables", "pitfalls", "exceptions", "prereq", "related", "rulesPatch", "appendRules", "trapsPatch", "appendTraps"]);
 const pointById = new Map(points.map((p) => [p.id, p]));
+/** Rules and traps of every point before the enrichments: a tiered point keeps an alias for each old index tag. */
+const baselineCounts = new Map(points.map((p) => [p.id, { rules: p.rules.length, traps: p.traps.length }]));
+const drillPatchesOf = new Map<string, DrillPatch[]>();
 let enrichCount = 0;
+// a point made tiered in one file and patched by index in another: refused whatever the order of the files
+{
+  const mixed = mixedFormatErrors(
+    jsonFiles("data/grammar/enrich").map((file) => {
+      const all: unknown = read(file).points;
+      return { file, points: all && typeof all === "object" && !Array.isArray(all) ? (all as Record<string, unknown>) : {} };
+    }),
+  );
+  if (mixed.length) fail("data/grammar/enrich", mixed.join("; "));
+}
 for (const file of jsonFiles("data/grammar/enrich")) {
   const all: unknown = read(file).points;
   if (!all || typeof all !== "object" || Array.isArray(all)) fail(file, "points must be an object keyed by point id");
@@ -230,6 +261,29 @@ for (const file of jsonFiles("data/grammar/enrich")) {
     if (!raw || typeof raw !== "object") fail(where, "not an object");
     for (const k of Object.keys(raw)) if (!ENRICH_KEYS.has(k)) fail(where, `unknown field ${k}`);
     const e = raw;
+    if (e.format !== undefined) {
+      if (e.format !== "tiered") fail(where, `bad format ${e.format}`);
+      if (e.rules === undefined || e.traps === undefined || e.tagAliases === undefined) fail(where, "a tiered point gives rules, traps and tagAliases");
+      p.format = "tiered";
+    }
+    const tiered = p.format === "tiered";
+    if (!tiered && (e.rules !== undefined || e.traps !== undefined || e.tagAliases !== undefined || e.drillPatches !== undefined))
+      fail(where, "rules, traps, tagAliases and drillPatches are for a tiered point (format: \"tiered\")");
+    if (tiered && (e.rulesPatch !== undefined || e.appendRules !== undefined || e.trapsPatch !== undefined || e.appendTraps !== undefined))
+      fail(where, "a tiered point is rewritten whole: no rulesPatch, appendRules, trapsPatch or appendTraps");
+    if (e.rules !== undefined) {
+      if (!Array.isArray(e.rules) || !e.rules.length) fail(where, "rules must be a non-empty list");
+      p.rules = e.rules.map((r, i) => checkRule(`${where} rule ${i}`, r));
+    }
+    if (e.traps !== undefined) p.traps = Array.isArray(e.traps) && e.traps.every(isStr) ? e.traps : fail(where, "traps must be a list of strings");
+    if (e.tagAliases !== undefined) {
+      if (!e.tagAliases || typeof e.tagAliases !== "object" || Array.isArray(e.tagAliases)) fail(where, "tagAliases must be an object");
+      p.tagAliases = e.tagAliases;
+    }
+    if (e.drillPatches !== undefined) {
+      if (!Array.isArray(e.drillPatches)) fail(where, "drillPatches must be a list");
+      drillPatchesOf.set(id, [...(drillPatchesOf.get(id) ?? []), ...e.drillPatches]);
+    }
     if (e.category !== undefined) {
       if (!CATEGORY_SET.has(e.category)) fail(where, `bad category ${e.category}`);
       p.category = e.category;
@@ -284,7 +338,22 @@ for (const file of jsonFiles("data/grammar/enrich")) {
     // tables and pitfalls add up across files
     if (e.tables !== undefined) {
       if (!Array.isArray(e.tables)) fail(where, "tables must be a list");
-      p.tables = [...(p.tables ?? []), ...e.tables.map((t) => checkTable(where, t))];
+      p.tables = [
+        ...(p.tables ?? []),
+        ...e.tables.map((raw) => {
+          const { fromConjVerbs, ...t } = raw;
+          if (fromConjVerbs !== undefined) {
+            if (raw.headers !== undefined || raw.rows !== undefined) fail(where, `table « ${t.title} »: fromConjVerbs builds headers and rows (write neither)`);
+            try {
+              t.headers = ["动词", ...PERSON_HEADERS];
+              t.rows = conjPresentRows(verbs, fromConjVerbs);
+            } catch (err) {
+              fail(where, `table « ${t.title} »: ${(err as Error).message}`);
+            }
+          }
+          return checkTable(where, t);
+        }),
+      ];
     }
     if (e.pitfalls !== undefined) {
       if (!Array.isArray(e.pitfalls)) fail(where, "pitfalls must be a list");
@@ -293,8 +362,16 @@ for (const file of jsonFiles("data/grammar/enrich")) {
     enrichCount++;
   }
 }
-// tags of tables and pitfalls, once every rule and trap is in
+// tags of tables and pitfalls, once every rule and trap is in (a tiered point: ids, layers and aliases)
 for (const p of points) {
+  if (p.format === "tiered") {
+    const problems = checkTieredPoint(p, baselineCounts.get(p.id) ?? { rules: 0, traps: 0 });
+    if (problems.length) fail(`${p.id} (tiered)`, `\n  ${problems.join("\n  ")}`);
+    // only the présent: a past-tense point rightly translates with 了
+    const le = p.id === "present" ? suspiciousLe(p) : [];
+    if (le.length) console.warn(`${p.id}: ${le.length} example(s) translate a présent with 了:\n  ${le.join("\n  ")}`);
+    continue;
+  }
   for (const t of p.tables ?? []) checkTag(`${p.id} table « ${t.title} »`, p, t.tag);
   for (const x of p.pitfalls ?? []) checkTag(`${p.id} pitfall « ${x.wrong} »`, p, x.tag);
 }
@@ -372,6 +449,8 @@ for (const p of points) {
     ...p.rules.flatMap((r) => [r.h, r.text, ...(r.sections ? sectionTexts(r.lead, r.sections) : []), ...(r.formula ?? []), ...r.ex.flat()]),
     ...(p.tables ?? []).flatMap(tableTexts),
     ...(p.pitfalls ?? []).flatMap(pitfallTexts),
+    ...(p.pitfalls ?? []).map((x) => x.label),
+    ...p.rules.map((r) => r.group),
     ...(p.pairs ?? []).flatMap((x) => [x.a, x.b, x.d]),
     ...(p.walk ? [p.walk.s, p.walk.z, ...p.walk.steps.flat()] : []),
   ]);
@@ -439,7 +518,8 @@ function verbTag(t: string, v: string): string {
   if (t === "pres") {
     if (FOUR.has(v)) return "r2";
     if (verb.i.endsWith("er")) return "r0";
-    if (verb.f.pres?.[3]?.endsWith("issons")) return "r1";
+    // a second-group verb ends in -ir (paraître → paraissons is not one)
+    if (verb.i.endsWith("ir") && verb.f.pres?.[3]?.endsWith("issons")) return "r1";
     return "r3";
   }
   if (t === "fut") return stemOf(verb.f.fut?.[0], /ai$/) === verb.i.replace(/e$/, "") ? "r0" : "r1";
@@ -880,7 +960,11 @@ const writtenBy = new Map<string, Drill[]>();
 for (const [point, list] of Object.entries(written)) {
   const p = points.find((x) => x.id === point);
   if (!p) throw new Error(`drills: no grammar point "${point}"`);
-  writtenBy.set(point, parseWritten(point, list, { rules: p.rules.length, traps: p.traps.length }, problems));
+  // a tiered point's drills.json still carries the old index tags: they are checked against the old rules and traps,
+  // and every one of them is re-tagged by a drill patch (checked once the drills are picked); a new drill may name a
+  // rule or pitfall id outright
+  const counts = p.format === "tiered" ? { ...baselineCounts.get(point)!, ids: new Set(tagsOf(p)) } : { rules: p.rules.length, traps: p.traps.length };
+  writtenBy.set(point, parseWritten(point, list, counts, problems));
 }
 // a distractor that only differs in person is a weakness, not a broken drill: warn
 const leaks = problems.filter((x) => x.msg.includes("another person"));
@@ -966,7 +1050,16 @@ const out: GrammarData = {
       .filter((d) => !seen.has(d.s))
       .sort((a, b) => (a.s.length > 90 ? 1 : 0) - (b.s.length > 90 ? 1 : 0) || hash(a.s) - hash(b.s))
       .slice(0, cap);
-    return { ...p, drills: [...own, ...picked] };
+    const drills = [...own, ...picked];
+    if (p.format !== "tiered") {
+      if (drillPatchesOf.has(p.id)) fail(p.id, "drillPatches are for a tiered point");
+      return { ...p, drills };
+    }
+    // after the cap, so that no unreviewed sentence comes in and the kept drills keep their ids
+    const patched = applyDrillPatches(p.id, drills, drillPatchesOf.get(p.id) ?? []);
+    const why = [...patched.errors, ...checkTieredDrills(p, patched.drills)];
+    if (why.length) fail(`${p.id} (tiered drills)`, `\n  ${why.join("\n  ")}`);
+    return { ...p, drills: patched.drills };
   }),
   ...(matrices.length ? { matrices } : {}),
 };

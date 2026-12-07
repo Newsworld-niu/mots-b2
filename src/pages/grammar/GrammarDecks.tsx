@@ -21,7 +21,7 @@ import {
   reorderPointInGrammarDeck,
   setGrammarDeckNote,
 } from "../../store/grammar-custom";
-import { essayErrors, hasPracticableDrills, mineDrills, pickDrills, REVIEW_ROUND, ROUND } from "../../store/grammar";
+import { essayErrors, hasPracticableDrills, mineDrills, pickDrills, readIncludeDetail, REVIEW_ROUND, ROUND } from "../../store/grammar";
 import { store, useStore } from "../../store/store";
 import type { CardState } from "../../store/srs";
 import { GrammarFormSheet, StudyCaptureDialog } from "../../ui/capture/sheets";
@@ -51,16 +51,18 @@ export function deckRound(data: GrammarData, deck: GrammarDeck, seed = Date.now(
   const full = store.get().progress;
   const now = Date.now();
   const errors = essayErrors(full);
+  /** 细节 drills of tiered points only with the « 包含细节题 » switch on. */
+  const detail = { includeDetail: readIncludeDetail() };
   const byId = new Map(data.points.map((p) => [p.id, p]));
   const pts = deck.points
     .map((id) => byId.get(id))
-    .filter((p): p is GrammarPoint => !!p && hasPracticableDrills(p, full, mineDrills(errors.get(p.id))));
+    .filter((p): p is GrammarPoint => !!p && hasPracticableDrills(p, full, mineDrills(errors.get(p.id)), detail));
   const due = pts.filter((p) => (full.gram?.[p.id]?.due ?? Infinity) <= now);
   const fresh = pts.filter((p) => !full.gram?.[p.id]);
   let chosen = [...due, ...fresh].slice(0, 6);
   if (!chosen.length) chosen = pts.slice(0, 6);
   const per = chosen.length === 1 ? ROUND : chosen.length <= 2 ? 5 : REVIEW_ROUND;
-  return chosen.flatMap((p, i) => pickDrills(p, full, per, seed + i, mineDrills(errors.get(p.id))).map((drill) => ({ point: p.id, drill })));
+  return chosen.flatMap((p, i) => pickDrills(p, full, per, seed + i, mineDrills(errors.get(p.id)), detail).map((drill) => ({ point: p.id, drill })));
 }
 
 function DeckBar({ total, started, due }: { total: number; started: number; due: number }) {
@@ -354,7 +356,6 @@ function DeckPointRow({ deckId, point, note, card, now, first, last }: { deckId:
         </button>
       </span>
       <a className="deck-word-main" href={href({ page: "grammar", p: point.id, d: deckId })}>
-        <span className="gram-lv">{point.level}</span>
         <b>{point.title}</b>
         {point.user?.custom && <i className="chip chip-mine">自建</i>}
         {point.user?.overlay && <i className="chip chip-mine">已补充</i>}

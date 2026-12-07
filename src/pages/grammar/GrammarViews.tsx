@@ -22,14 +22,25 @@ import { TRACK_META } from "../../lib/exam-tracks";
 import {
   GRAMMAR_CATEGORIES,
   GRAMMAR_CATEGORY_LABEL,
+  GRAMMAR_TIER_LABEL,
+  GRAMMAR_TIERS,
+  isTieredPoint,
+  resolveTag,
+  sectionForTag,
   stripGrammarMarks,
   tagLabel,
   tagsOf,
+  tagTier,
+  tierForSection,
   type Drill,
   type GrammarCategory,
   type GrammarData,
   type GrammarMatrix,
+  type GrammarPair,
   type GrammarPoint,
+  type GrammarRule,
+  type GrammarTier,
+  type GrammarWalk,
 } from "../../lib/grammar";
 import { DISCOURSE_EXERCISES, type DiscourseExercise } from "../../lib/grammar-discourse";
 import { go } from "../../lib/router";
@@ -37,6 +48,7 @@ import { GrammarFormSheet, StudyCaptureDialog } from "../../ui/capture/sheets";
 import {
   countMatchingDrills,
   duePoints,
+  effectiveTagStat,
   essayErrors,
   mineDrills,
   missingPrereqs,
@@ -44,10 +56,12 @@ import {
   pickDrills,
   practicableCount,
   readDoneDiscourseIds,
+  readIncludeDetail,
   REVIEW_ROUND,
   ROUND,
   tagKey,
   untouchedWithErrors,
+  writeIncludeDetail,
   type DrillFilter,
 } from "../../store/grammar";
 import { store, useStore, useStoreShallow } from "../../store/store";
@@ -62,7 +76,7 @@ import {
 } from "./catalog-groups";
 import { GRAMMAR_VIEW_KEY, GrammarDeckList, rememberGrammarView } from "./GrammarDecks";
 import { NoDrillsCard, OverlaySection, PointActions } from "./PointUser";
-import { KIND_LABEL, KIND_ORDER, LEVELS, scrollAndFlash, scrollToSection, status, tagNumber, titleOf, type StartRound } from "./helpers";
+import { KIND_LABEL, KIND_ORDER, scrollToSection, status, tagBadge, titleOf, type StartRound } from "./helpers";
 import { ExceptionItem, FormulaBlock, GrammarTableView, MarkLegend, MixedGrammarText, PitfallList, pointHasMarks, RichGrammarText, RuleBody } from "./RichGrammar";
 
 type DiscourseFilter = "all" | "b2" | "fix" | "todo";
@@ -110,15 +124,16 @@ function pointHaystack(p: GrammarPoint) {
   );
 }
 
-/** The catalogue's views: the three grouped ones and the learner's grammar sets. */
+/** The catalogue's views: by topic (the default), the learner's grammar sets, and 待复习 (no view by level). */
 type OverviewView = CatalogView | "decks";
-const OVERVIEW_VIEWS: readonly OverviewView[] = ["level", "category", "decks", "todo"];
+const OVERVIEW_VIEWS: readonly OverviewView[] = ["category", "decks", "todo"];
 const readView = (): OverviewView => {
   try {
+    // a stored « level » view of an older version falls back to the topics
     const v = sessionStorage.getItem(GRAMMAR_VIEW_KEY) as OverviewView | null;
-    return v && OVERVIEW_VIEWS.includes(v) ? v : "level";
+    return v && OVERVIEW_VIEWS.includes(v) ? v : "category";
   } catch {
-    return "level";
+    return "category";
   }
 };
 /** A point the learner made or added to. */
@@ -143,6 +158,7 @@ export function Overview({
   const progress = useStoreShallow((s) => ({
     gram: s.progress.gram,
     gramTags: s.progress.gramTags,
+    gramSkip: s.progress.gramSkip,
     essayNotes: s.progress.essayNotes,
     essays: s.progress.essays,
     speakCorrections: s.progress.speakCorrections,
@@ -164,31 +180,36 @@ export function Overview({
   const [adding, setAdding] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const decksView = viewState === "decks";
-  /** The grouped view (the sets view keeps the level groups' state underneath). */
-  const view: CatalogView = decksView ? "level" : viewState;
+  /** The grouped view (the sets view keeps the topic groups' state underneath). */
+  const view: CatalogView = decksView ? "category" : viewState;
   const mineCount = useMemo(() => data.points.filter(isMine).length, [data.points]);
 
   const byId = useMemo(() => new Map(data.points.map((p) => [p.id, p])), [data]);
-  const priorityLevel = LEVELS[Math.min(startLevel, LEVELS.length - 1)];
-  const orderedLevels = useMemo(() => {
-    const startBand = Math.min(startLevel, LEVELS.length - 1);
-    return [...LEVELS.slice(startBand), ...LEVELS.slice(0, startBand)];
-  }, [startLevel]);
 
-  /** Rules and traps the learner gets wrong most, across points. */
+  /**
+   * Rules and traps the learner gets wrong most, across points (an old tag of a rewritten point counts as its rule).
+   * Only those a focused round can draw now: skipped drills out, and the « 包含细节题 » switch followed (as every
+   * round put together from several points does).
+   */
   const weakTags = useMemo(() => {
     const out: { point: GrammarPoint; tag: string; rate: number }[] = [];
-    for (const [k, s] of Object.entries(progress.gramTags ?? {})) {
+    const seen = new Set<string>();
+    const withDetail = readIncludeDetail();
+    for (const k of Object.keys(progress.gramTags ?? {})) {
       const cut = k.lastIndexOf("|");
       const point = byId.get(k.slice(0, cut));
-      const tag = k.slice(cut + 1);
+      if (!point) continue;
+      const tag = resolveTag(point, k.slice(cut + 1));
+      if (seen.has(tagKey(point.id, tag)) || !tagsOf(point).includes(tag)) continue;
+      seen.add(tagKey(point.id, tag));
+      const s = effectiveTagStat(point, progress.gramTags, tag);
       const rate = errRate(s);
-      if (!point || !/^[rt]\d+$/.test(tag) || rate === null || s.n < 2 || rate < 0.25) continue;
-      if (!point.drills.some((d) => d.g === tag)) continue;
+      if (!s || rate === null || s.n < 2 || rate < 0.25) continue;
+      if (countMatchingDrills(point, { gramSkip: progress.gramSkip }, [], { tag, includeDetail: withDetail }) === 0) continue;
       out.push({ point, tag, rate });
     }
     return out.sort((a, b) => b.rate - a.rate).slice(0, 6);
-  }, [progress.gramTags, byId]);
+  }, [progress.gramTags, progress.gramSkip, byId]);
 
   const isPassagePractised = useCallback(
     (ex: DiscourseExercise) =>
@@ -217,13 +238,25 @@ export function Overview({
     return { tcf, tef };
   }, [progress.examLog]);
 
+  /** Due points a review round can draw from now (skipped drills out, the « 包含细节题 » switch followed). */
+  const reviewable = useMemo(() => {
+    const errors = essayErrors(progress);
+    const can = (includeDetail: boolean) =>
+      due.filter((id) => {
+        const p = byId.get(id);
+        return !!p && countMatchingDrills(p, progress, mineDrills(errors.get(id)), { includeDetail }) > 0;
+      }).length;
+    const withDetail = readIncludeDetail();
+    return { now: can(withDetail), withDetail: withDetail ? 0 : can(true) };
+  }, [due, byId, progress]);
+
   const review = () => {
     const seed = Date.now();
     const full = store.get().progress;
     const errors = essayErrors(full);
     onStart(
       due.flatMap((id) =>
-        pickDrills(byId.get(id)!, full, REVIEW_ROUND, seed, mineDrills(errors.get(id))).map((drill) => ({ point: id, drill })),
+        pickDrills(byId.get(id)!, full, REVIEW_ROUND, seed, mineDrills(errors.get(id)), { includeDetail: readIncludeDetail() }).map((drill) => ({ point: id, drill })),
       ),
       { mode: "round", label: "到期综合复习" },
     );
@@ -233,8 +266,9 @@ export function Overview({
     const seed = Date.now();
     const full = store.get().progress;
     const per = weakTags.length <= 3 ? 4 : 2;
+    const withDetail = readIncludeDetail();
     return weakTags.flatMap(({ point, tag }, i) =>
-      pickDrills(point, full, per, seed + i, [], { tag }).map((drill) => ({ point: point.id, drill })),
+      pickDrills(point, full, per, seed + i, [], { tag, includeDetail: withDetail }).map((drill) => ({ point: point.id, drill })),
     );
   }, [weakTags]);
   const startWeak = () => onStart(weakRound(), { mode: "focused", label: "薄弱细分项特训", again: weakRound });
@@ -258,21 +292,12 @@ export function Overview({
         list,
       };
     };
-    if (view === "category") {
-      const keyed: { key: string; title: string; inGroup: (p: GrammarPoint) => boolean }[] = [
-        ...GRAMMAR_CATEGORIES.map((c) => ({ key: c, title: GRAMMAR_CATEGORY_LABEL[c], inGroup: (p: GrammarPoint) => p.category === c })),
-        { key: "other", title: "其他语法点", inGroup: (p: GrammarPoint) => !p.category },
-      ];
-      return keyed
-        .map(({ key, title, inGroup }) => ({ key, title, ...summarize(inGroup, shown.filter(inGroup)) }))
-        .filter((x) => x.list.length);
-    }
     if (view === "todo") {
       const weakPoint = (p: GrammarPoint) =>
         !!progress.gram?.[p.id] &&
         !dueSet.has(p.id) &&
         tagsOf(p).some((t) => {
-          const s = progress.gramTags?.[tagKey(p.id, t)];
+          const s = effectiveTagStat(p, progress.gramTags, t);
           const r = errRate(s);
           return r !== null && (s?.n ?? 0) >= 2 && r >= 0.4;
         });
@@ -288,13 +313,14 @@ export function Overview({
           return { key, title, meta: hint ? `${hint} · ${count}` : count, dueCount: 0, preview: formatGroupPreview(list, 3), list };
         });
     }
-    return orderedLevels
-      .map((lv) => {
-        const inGroup = (p: GrammarPoint) => p.level === lv;
-        return { key: lv, title: lv === priorityLevel ? `${lv} · 当前起点` : lv, ...summarize(inGroup, shown.filter(inGroup)) };
-      })
+    const keyed: { key: string; title: string; inGroup: (p: GrammarPoint) => boolean }[] = [
+      ...GRAMMAR_CATEGORIES.map((c) => ({ key: c, title: GRAMMAR_CATEGORY_LABEL[c], inGroup: (p: GrammarPoint) => p.category === c })),
+      { key: "other", title: "其他语法点", inGroup: (p: GrammarPoint) => !p.category },
+    ];
+    return keyed
+      .map(({ key, title, inGroup }) => ({ key, title, ...summarize(inGroup, shown.filter(inGroup)) }))
       .filter((x) => x.list.length);
-  }, [view, q, mineOnly, shown, dueSet, progress.gram, progress.gramTags, orderedLevels, priorityLevel, data.points]);
+  }, [view, q, mineOnly, shown, dueSet, progress.gram, progress.gramTags, data.points]);
   const matchedInView = useMemo(() => groups.reduce((n, g) => n + g.list.length, 0), [groups]);
 
   /* catalog groups: open/closed */
@@ -336,38 +362,6 @@ export function Overview({
   const expandAll = () => setGroupsOpen(Object.fromEntries(groups.map((g) => [g.key, true])));
   const collapseAll = () => setGroupsOpen(Object.fromEntries(groups.map((g) => [g.key, false])));
 
-  const jumpRafRef = useRef<number | null>(null);
-  useEffect(
-    () => () => {
-      if (jumpRafRef.current !== null) cancelAnimationFrame(jumpRafRef.current);
-    },
-    [],
-  );
-
-  const levelJump = useMemo(
-    () => LEVELS.map((lv) => ({ lv, count: data.points.filter((p) => p.level === lv).length })).filter((x) => x.count > 0),
-    [data.points],
-  );
-  const jumpToLevel = (lv: string) => {
-    if (viewState !== "level") changeView("level");
-    const keepSearch = isSearching && shown.some((p) => p.level === lv);
-    if (keepSearch) {
-      saveSearchOverrides(`level\0${q}\0${mineOnly ? 1 : 0}`, { [lv]: true });
-    } else {
-      if (query) changeQuery("");
-      if (mineOnly && !shown.some((p) => p.level === lv)) setMineOnly(false);
-      saveOverrides("level", { [lv]: true });
-    }
-    if (jumpRafRef.current !== null) cancelAnimationFrame(jumpRafRef.current);
-    jumpRafRef.current = requestAnimationFrame(() => {
-      jumpRafRef.current = null;
-      const section = document.getElementById(`gram-group-level-${lv}`);
-      const toggle = document.getElementById(`gram-toggle-level-${lv}`);
-      if (section) scrollAndFlash(section, toggle ?? section);
-      toggle?.focus({ preventScroll: true });
-    });
-  };
-
   return (
     <div className="page gram gram-home">
       <header className="page-head">
@@ -378,30 +372,6 @@ export function Overview({
           每个语法点都有精讲、判断顺序、规律表和正误对比；练习覆盖它的每条规则和每个易错点。一轮做错得多，就会更早回来；哪一部分常错，那一部分就出得多。
         </p>
         <div className="gram-head-bar">
-          {levelJump.length > 0 && (
-            <nav className="gram-level-jump" aria-label="按等级直达">
-              <span className="gram-level-jump-label">直达等级</span>
-              {levelJump.map(({ lv, count }) => (
-                <button
-                  key={lv}
-                  type="button"
-                  className={`chip-btn gram-level-jump-btn ${lv === priorityLevel ? "is-priority" : ""}`}
-                  aria-label={`直达 ${lv}${lv === priorityLevel ? "（当前起点）" : ""}，共 ${count} 项`}
-                  onClick={() => jumpToLevel(lv)}
-                >
-                  <span className="gram-level-jump-lv">{lv}</span>
-                  {lv === priorityLevel && (
-                    <small className="gram-level-jump-tag" aria-hidden="true">
-                      起点
-                    </small>
-                  )}
-                  <small className="gram-level-jump-count" aria-hidden="true">
-                    {count}
-                  </small>
-                </button>
-              ))}
-            </nav>
-          )}
           <div className="gram-own-tools" role="group" aria-label="添加自己的语法">
             <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
               <Plus size={16} /> 添加语法点
@@ -433,19 +403,33 @@ export function Overview({
               <span style={{ width: `${(started / Math.max(1, data.points.length)) * 100}%` }} />
             </div>
             {due.length > 0 ? (
-              <button className="btn btn-primary btn-xl" onClick={review}>
-                复习 {due.length} 个语法点（约 {due.length * REVIEW_ROUND} 题） <ArrowRight size={18} />
-              </button>
+              <>
+                <button
+                  className="btn btn-primary btn-xl"
+                  onClick={review}
+                  disabled={reviewable.now === 0}
+                  title={reviewable.now === 0 ? (reviewable.withDetail > 0 ? "勾选「包含细节题」后可练" : "到期的语法点暂无可练题目") : undefined}
+                >
+                  复习 {due.length} 个语法点（约 {due.length * REVIEW_ROUND} 题） <ArrowRight size={18} />
+                </button>
+                {reviewable.now === 0 && (
+                  <p className="muted small gram-review-empty">
+                    {reviewable.withDetail > 0
+                      ? "到期的语法点只剩细节题：在语法点页勾选「包含细节题」后可练。"
+                      : "到期的语法点暂无可练题目。"}
+                  </p>
+                )}
+              </>
             ) : next ? (
               <a className="btn btn-primary btn-xl" href={`#/grammar?p=${next.id}`}>
-                推荐新学：{next.level} · {next.title} <ArrowRight size={18} />
+                推荐新学：{next.title} <ArrowRight size={18} />
               </a>
             ) : (
               <p className="muted">所有语法点都在复习计划里了，今天没有到期的。</p>
             )}
             {due.length > 0 && next && (
               <p className="muted small">
-                下一个推荐新学（{next.level}）：{" "}
+                下一个推荐新学：{" "}
                 <a className="link" href={`#/grammar?p=${next.id}`}>
                   {next.title}
                 </a>
@@ -459,8 +443,8 @@ export function Overview({
                 <ul>
                   {weakTags.slice(0, 3).map(({ point, tag, rate }) => (
                     <li key={point.id + tag}>
-                      <a className="link" href={`#/grammar?p=${point.id}&section=${tag.startsWith("r") ? tag : "traps"}`}>
-                        {tagLabel(point, tag) || tagNumber(tag)}
+                      <a className="link" href={`#/grammar?p=${point.id}${sectionForTag(point, tag) ? `&section=${sectionForTag(point, tag)}` : ""}`}>
+                        {tagLabel(point, tag) || tagBadge(point, tag)}
                       </a>
                       <small>
                         {point.title} · 错 {Math.round(rate * 100)}%
@@ -547,7 +531,6 @@ export function Overview({
             <div className="segmented gram-view-switch" role="group" aria-label="目录视图">
               {(
                 [
-                  ["level", "按等级"],
                   ["category", "按专题"],
                   ["decks", "语法集"],
                   ["todo", "待复习"],
@@ -616,7 +599,7 @@ export function Overview({
               {mineOnly && !q
                 ? "还没有自建或补充过的语法点。点上面的「添加语法点」或「导入讲义」开始。"
                 : q && view === "todo"
-                ? "待复习中没有匹配的语法点，可切到「按等级」或「按专题」查看。"
+                ? "待复习中没有匹配的语法点，可切到「按专题」查看。"
                 : q
                   ? "没有匹配的语法点，换个关键词试试（支持不带重音输入）。"
                   : view === "todo"
@@ -740,7 +723,6 @@ function PointCard({ point, card, now }: { point: GrammarPoint; card: { due: num
   return (
     <a className="gram-card" href={`#/grammar?p=${point.id}`}>
       <span className="gram-card-top">
-        <span className="gram-lv">{point.level}</span>
         {point.category && <span className="gram-cat">{GRAMMAR_CATEGORY_LABEL[point.category]}</span>}
         <span className={`gram-status ${st.cls}`}>{st.label}</span>
         {point.user?.custom ? <i className="chip chip-mine gram-own-badge">自建</i> : point.user?.overlay ? <i className="chip chip-mine gram-own-badge">已补充</i> : null}
@@ -767,7 +749,7 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
   const [open, setOpen] = useState<Set<string>>(() => new Set(matrixOf(section) ? [matrixOf(section)!.id] : []));
   const [cat, setCat] = useState<GrammarCategory | "all">("all");
   const [mq, setMq] = useState("");
-  const [level, setLevel] = useState<"all" | (typeof LEVELS)[number]>("all");
+  const [sheetCat, setSheetCat] = useState<GrammarCategory | "other" | "all">("all");
   const [query, setQuery] = useState("");
   const [showPairs, setShowPairs] = useState(false);
 
@@ -811,7 +793,15 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
     searchNorm(
       [p.title, p.fr, p.motto ?? "", ...(p.decide ?? []), ...p.rules.map((r) => r.h), ...p.traps, ...(p.pairs ?? []).flatMap((x) => [x.a, x.b, x.d])].join(" "),
     ).includes(q);
-  const levels = level === "all" ? LEVELS : ([level] as const);
+  /** The cheat sheet by topic: the six categories, then points without one. */
+  const sheetGroups = useMemo(
+    () =>
+      [
+        ...GRAMMAR_CATEGORIES.map((c) => ({ key: c as GrammarCategory | "other", title: GRAMMAR_CATEGORY_LABEL[c], inGroup: (p: GrammarPoint) => p.category === c })),
+        { key: "other" as const, title: "其他语法点", inGroup: (p: GrammarPoint) => !p.category },
+      ].filter((g) => data.points.some((p) => g.inGroup(p) && (p.motto || p.decide?.length))),
+    [data.points],
+  );
   const toggle = (id: string) =>
     setOpen((s) => {
       const n = new Set(s);
@@ -883,13 +873,13 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
                 aria-label="搜索速查表"
               />
             </label>
-            <div className="segmented" role="group" aria-label="按等级筛选">
-              <button className={level === "all" ? "is-on" : ""} onClick={() => setLevel("all")}>
-                全部
+            <div className="chips gram-sheet-cats" role="group" aria-label="按专题筛选">
+              <button type="button" className={`chip-btn ${sheetCat === "all" ? "is-on" : ""}`} aria-pressed={sheetCat === "all"} onClick={() => setSheetCat("all")}>
+                全部专题
               </button>
-              {LEVELS.map((lv) => (
-                <button key={lv} className={level === lv ? "is-on" : ""} onClick={() => setLevel(lv)}>
-                  {lv}
+              {sheetGroups.map((g) => (
+                <button key={g.key} type="button" className={`chip-btn ${sheetCat === g.key ? "is-on" : ""}`} aria-pressed={sheetCat === g.key} onClick={() => setSheetCat(g.key)}>
+                  {g.title}
                 </button>
               ))}
             </div>
@@ -901,17 +891,16 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
               <Printer size={16} /> 打印 / 存成 PDF
             </button>
           </div>
-          {levels.map((lv) => {
-            const list = data.points.filter((p) => p.level === lv && (p.motto || p.decide?.length) && matches(p));
+          {sheetGroups.filter((g) => sheetCat === "all" || g.key === sheetCat).map((g) => {
+            const list = data.points.filter((p) => g.inGroup(p) && (p.motto || p.decide?.length) && matches(p));
             if (!list.length) return null;
             return (
-              <section key={lv} className="gram-sheet-level">
-                <h2 className="eyebrow">{lv}</h2>
+              <section key={g.key} className="gram-sheet-group">
+                <h2 className="eyebrow">{g.title}</h2>
                 {list.map((p) => (
                   <article key={p.id} id={`gram-sheet-${p.id}`} className="gram-sheet-item">
                     <h3>
                       <a href={`#/grammar?p=${p.id}`}>{p.title}</a>
-                      {p.category && <span className="gram-cat">{GRAMMAR_CATEGORY_LABEL[p.category]}</span>}
                     </h3>
                     {p.motto && (
                       <p className="gram-motto">
@@ -969,7 +958,6 @@ function MatrixCard({ data, matrix: m, open, onToggle }: { data: GrammarData; ma
     <article id={`gram-mat-${m.id}`} className="panel gram-matrix">
       <header className="gram-matrix-head">
         <p className="gram-card-top">
-          <span className="gram-lv">{m.level}</span>
           <span className="gram-cat">{GRAMMAR_CATEGORY_LABEL[m.category]}</span>
         </p>
         <h2>
@@ -1080,6 +1068,212 @@ function ExampleList({ examples }: { examples: GrammarPoint["rules"][number]["ex
   );
 }
 
+/** Minimal pairs: two sentences that differ in one place, and what the difference does. */
+function PairList({ pairs }: { pairs: readonly GrammarPair[] }) {
+  return (
+    <ul>
+      {pairs.map((p) => (
+        <li key={p.a + p.b}>
+          <p lang="fr">
+            <span className="gram-pair-tag">A</span>
+            <RichGrammarText text={p.a} className="gram-pair-s" />
+            <Speak url={null} text={stripGrammarMarks(p.a)} size="sm" />
+          </p>
+          <p lang="fr">
+            <span className="gram-pair-tag">B</span>
+            <RichGrammarText text={p.b} className="gram-pair-s" />
+            <Speak url={null} text={stripGrammarMarks(p.b)} size="sm" />
+          </p>
+          <small>
+            <MixedGrammarText text={p.d} />
+          </small>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** One sentence worked through step by step. */
+function WalkBody({ walk }: { walk: GrammarWalk }) {
+  return (
+    <>
+      <p className="gram-walk-s">
+        <RichGrammarText text={walk.s} lang="fr" />
+        <Speak url={null} text={stripGrammarMarks(walk.s)} size="sm" />
+      </p>
+      <p className="muted">{walk.z}</p>
+      <ol className="gram-walk-steps">
+        {walk.steps.map(([q, a], k) => (
+          <li key={k}>
+            <span className="gram-walk-q">
+              <MixedGrammarText text={q} />
+            </span>
+            <span className="gram-walk-a">
+              <MixedGrammarText text={a} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+const TIER_HINT: Record<GrammarTier, string> = {
+  core: "先掌握这些",
+  advanced: "拼写微调、高频不规则家族与用法",
+  detail: "两可的拼写和少见形式，知道就好",
+};
+
+/** A layer shows when it has a rule, or a table / pair / pitfall hung under no rule but given that layer. */
+const tierHasContent = (point: GrammarPoint, tier: GrammarTier) =>
+  point.rules.some((r) => r.tier === tier) ||
+  (point.tables ?? []).some((t) => !t.tag && t.role !== "quickref" && t.tier === tier) ||
+  (point.pairs ?? []).some((x) => !x.tag && x.tier === tier) ||
+  (point.pitfalls ?? []).some((x) => !x.tag && x.tier === tier);
+
+/**
+ * The three layers of a tiered point (核心 / 进阶 / 细节), each a disclosure with its count. Inside a layer the rules
+ * come in their groups; each rule card carries its own tables, examples, pairs and pitfalls (nothing is repeated in a
+ * section of its own). Layer-wide tables close the layer, the worked sentence closes 核心.
+ */
+function TieredLayers({
+  point,
+  isOpen,
+  onToggle,
+  tagCount,
+  onDrillTag,
+}: {
+  point: GrammarPoint;
+  isOpen: (tier: GrammarTier) => boolean;
+  onToggle: (tier: GrammarTier) => void;
+  tagCount: (tag: string) => number;
+  onDrillTag: (tag: string) => void;
+}) {
+  return (
+    <>
+      {GRAMMAR_TIERS.map((tier) => {
+        const rules = point.rules.filter((r) => r.tier === tier);
+        const looseTables = (point.tables ?? []).filter((t) => !t.tag && t.role !== "quickref" && t.tier === tier);
+        // pairs and pitfalls hung under no rule, only a layer: they close the layer
+        const loosePairs = (point.pairs ?? []).filter((x) => !x.tag && x.tier === tier);
+        const loosePitfalls = (point.pitfalls ?? []).filter((x) => !x.tag && x.tier === tier);
+        if (!rules.length && !looseTables.length && !loosePairs.length && !loosePitfalls.length) return null;
+        const open = isOpen(tier);
+        const panelId = `gram-tier-panel-${tier}`;
+        return (
+          <section key={tier} id={`gram-sec-tier-${tier}`} className={`gram-sec gram-tier gram-tier-${tier} ${open ? "is-open" : "is-collapsed"}`}>
+            <h2 className="gram-tier-heading">
+              <button type="button" id={`gram-tier-toggle-${tier}`} className="gram-tier-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => onToggle(tier)}>
+                <span className="gram-tier-main">
+                  <span className="gram-tier-name">{GRAMMAR_TIER_LABEL[tier]}</span>
+                  <span className="gram-tier-count">· {rules.length} 条</span>
+                  <small className="gram-tier-hint">{TIER_HINT[tier]}</small>
+                </span>
+                <ChevronDown size={18} aria-hidden="true" className={`gram-tier-chevron ${open ? "is-flipped" : ""}`} />
+              </button>
+            </h2>
+            <div id={panelId} className="gram-tier-panel" hidden={!open}>
+              {rules.map((r, k) => (
+                <TieredRuleCard
+                  key={r.id}
+                  point={point}
+                  rule={r}
+                  n={k + 1}
+                  groupTitle={r.group && r.group !== rules[k - 1]?.group ? r.group : undefined}
+                  tagCount={tagCount}
+                  onDrillTag={onDrillTag}
+                />
+              ))}
+              {looseTables.map((t, k) => (
+                <GrammarTableView key={k} table={t} />
+              ))}
+              {loosePairs.length > 0 && (
+                <div className="gram-pairs gram-rule-pairs gram-tier-loose">
+                  <p className="gram-rule-sub">最小对比</p>
+                  <PairList pairs={loosePairs} />
+                </div>
+              )}
+              {loosePitfalls.length > 0 && (
+                <div className="gram-rule-pitfalls gram-tier-loose">
+                  <p className="gram-rule-sub">易错</p>
+                  <PitfallList pitfalls={loosePitfalls} onDrillTag={onDrillTag} canDrill={(t) => tagCount(t) > 0} drillTagOf={(x) => x.id} />
+                </div>
+              )}
+              {tier === "core" && point.walk && (
+                <section id="gram-sec-walk" className="gram-walk gram-tier-walk">
+                  <h3 className="gram-sec-title">一步步拆一句</h3>
+                  <WalkBody walk={point.walk} />
+                </section>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+/** One rule of a tiered point: its explanation, formula, tables, own examples, pairs and pitfalls. */
+function TieredRuleCard({
+  point,
+  rule: r,
+  n,
+  groupTitle,
+  tagCount,
+  onDrillTag,
+}: {
+  point: GrammarPoint;
+  rule: GrammarRule;
+  n: number;
+  groupTitle?: string;
+  tagCount: (tag: string) => number;
+  onDrillTag: (tag: string) => void;
+}) {
+  const id = r.id!;
+  const count = tagCount(id);
+  const tables = (point.tables ?? []).filter((t) => t.tag === id);
+  const pairs = (point.pairs ?? []).filter((x) => x.tag === id);
+  const pitfalls = (point.pitfalls ?? []).filter((x) => x.tag === id);
+  return (
+    <>
+      {groupTitle && <p className="gram-rule-group-title">{groupTitle}</p>}
+      <section id={`gram-sec-${id}`} className="gram-sec gram-rule-card gram-rule-tiered">
+        <header className="gram-rule-head">
+          <span className="gram-rule-num">
+            {GRAMMAR_TIER_LABEL[r.tier ?? "core"]} {String(n).padStart(2, "0")}
+          </span>
+          <h3 className="gram-rule-h">
+            <MixedGrammarText text={r.h} />
+          </h3>
+          {count > 0 && (
+            <button type="button" className="btn btn-ghost btn-sm gram-rule-drill" onClick={() => onDrillTag(id)} title={`共 ${count} 题`}>
+              <Target size={14} /> 单练此条
+            </button>
+          )}
+        </header>
+        <RuleBody text={r.text} lead={r.lead} sections={r.sections} />
+        {r.formula && r.formula.length > 0 && <FormulaBlock formulas={r.formula} />}
+        {tables.map((t, k) => (
+          <GrammarTableView key={k} table={t} />
+        ))}
+        {r.ex.length > 0 && <ExampleList examples={r.ex} />}
+        {pairs.length > 0 && (
+          <div className="gram-pairs gram-rule-pairs">
+            <p className="gram-rule-sub">最小对比</p>
+            <PairList pairs={pairs} />
+          </div>
+        )}
+        {pitfalls.length > 0 && (
+          <div className="gram-rule-pitfalls">
+            <p className="gram-rule-sub">易错</p>
+            <PitfallList pitfalls={pitfalls} onDrillTag={onDrillTag} canDrill={(t) => tagCount(t) > 0} drillTagOf={(x) => x.id} />
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
 export function PointView({ data, point, section, deckId, onStart }: { data: GrammarData; point: GrammarPoint; section?: string; deckId?: string; onStart: StartRound }) {
   const deckName = useStore((s) => (deckId ? s.progress.grammarDecks?.find((d) => d.id === deckId)?.name : undefined));
   const progress = useStoreShallow((s) => ({
@@ -1096,40 +1290,85 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
   const mine = useMemo(() => mineDrills(errors), [errors]);
   const missing = missingPrereqs(data, point, progress);
   const [jumpOpen, setJumpOpen] = useState(false);
+  const tiered = isTieredPoint(point);
+  /** « 包含细节题 » (tiered points): off by default, remembered on this device. */
+  const [includeDetail, setIncludeDetailState] = useState(readIncludeDetail);
+  const setIncludeDetail = useCallback((v: boolean) => {
+    setIncludeDetailState(v);
+    writeIncludeDetail(v);
+  }, []);
+
+  /* the layers of a tiered point: 核心 open, 进阶 and 细节 closed; a deep link opens the layer of its rule */
+  const targetSection = tiered ? (sectionForTag(point, section) ?? section) : section;
+  const forcedTier = tierForSection(point, targetSection);
+  const [tierOpen, setTierOpen] = useState<Record<GrammarTier, boolean>>({ core: true, advanced: false, detail: false });
+  /** The deep link whose layer the learner closed again (it no longer forces that layer open). */
+  const [dismissedFor, setDismissedFor] = useState<string | undefined>(undefined);
+  // a manual close only holds while the learner stays on that anchor: leaving it forgets the close
+  if (dismissedFor !== undefined && dismissedFor !== section) setDismissedFor(undefined);
+  const isTierOpen = (tier: GrammarTier) => tierOpen[tier] || (forcedTier === tier && dismissedFor !== section);
+  const toggleTier = (tier: GrammarTier) => {
+    const open = isTierOpen(tier);
+    if (open && forcedTier === tier) setDismissedFor(section);
+    setTierOpen((m) => ({ ...m, [tier]: !open }));
+  };
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => {
-      if (!scrollToSection(section)) window.scrollTo({ top: 0 });
+      if (!scrollToSection(targetSection)) window.scrollTo({ top: 0 });
     });
     return () => cancelAnimationFrame(raf);
-  }, [point.id, section]);
+  }, [point.id, targetSection]);
 
+  /** A 细节 rule or pitfall drilled on its own brings its 细节 drills, whatever the switch says. */
+  const filterFor = useCallback(
+    (filter: DrillFilter | undefined): DrillFilter | undefined => {
+      if (!tiered) return filter;
+      const detailTag = !!filter?.tag && tagTier(point, filter.tag) === "detail";
+      return { ...filter, includeDetail: filter?.includeDetail ?? (detailTag || includeDetail) };
+    },
+    [tiered, point, includeDetail],
+  );
   /** Start a round: a whole-point one, or one filtered to a tag / a kind (focused). */
   const startWith = useCallback(
-    (filter: DrillFilter | undefined, n = ROUND) => {
+    (raw: DrillFilter | undefined, n = ROUND) => {
+      const filter = filterFor(raw);
       const focused = !!(filter?.tag || filter?.kind);
       const draw = () =>
         pickDrills(point, store.get().progress, n, Date.now(), mine, filter).map((drill) => ({ point: point.id, drill }));
       const label = filter?.tag
-        ? `${tagNumber(filter.tag)} · ${tagLabel(point, filter.tag)}`
+        ? `${tagBadge(point, filter.tag)} · ${tagLabel(point, filter.tag)}`
         : filter?.kind
           ? `${KIND_LABEL[filter.kind]}题专项`
           : undefined;
       onStart(draw(), { mode: focused ? "focused" : "round", label, again: draw });
     },
-    [point, mine, onStart],
+    [point, mine, onStart, filterFor],
   );
   const drillTag = useCallback((tag: string) => startWith({ tag }), [startWith]);
   const tagCount = useCallback(
-    (tag: string) => countMatchingDrills(point, progress, [], { tag }),
-    [point, progress],
+    (tag: string) => countMatchingDrills(point, progress, [], filterFor({ tag })),
+    [point, progress, filterFor],
   );
 
   const tablesFor = (i: number) => (point.tables ?? []).filter((t) => t.tag === `r${i}`);
   const looseTables = (point.tables ?? []).filter((t) => !t.tag || !/^r\d+$/.test(t.tag) || Number(t.tag.slice(1)) >= point.rules.length);
   const showLegend = useMemo(() => pointHasMarks(point), [point]);
 
-  const sections: Section[] = [
+  const quickref = tiered ? (point.tables ?? []).find((t) => t.role === "quickref") : undefined;
+  const sections: Section[] = tiered
+    ? [
+        ...(quickref ? [{ id: "quickref", label: "速查表" }] : []),
+        ...(point.decide?.length ? [{ id: "decide", label: "判断顺序" }] : []),
+        ...GRAMMAR_TIERS.filter((t) => tierHasContent(point, t)).map((t) => ({
+          id: `tier-${t}`,
+          label: `${GRAMMAR_TIER_LABEL[t]} · ${point.rules.filter((r) => r.tier === t).length} 条`,
+        })),
+        ...(point.user?.overlay ? [{ id: "overlay", label: "我的课堂补充" }] : []),
+        ...(errors.length ? [{ id: "mine", label: "我的错句" }] : []),
+        { id: "practice", label: "专项练习" },
+      ]
+    : [
     ...(point.decide?.length ? [{ id: "decide", label: "判断顺序" }] : []),
     ...point.rules.map((r, i) => ({ id: `r${i}`, label: `${String(i + 1).padStart(2, "0")} ${stripGrammarMarks(r.h)}` })),
     ...(looseTables.length ? [{ id: "tables", label: "规律总表" }] : []),
@@ -1143,12 +1382,18 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
   ];
   const jump = (id: string) => {
     setJumpOpen(false);
-    if (id === section) scrollToSection(id);
+    if (id === section) {
+      // the same link again: open its layer if the learner closed it, then go there
+      if (dismissedFor === section) setDismissedFor(undefined);
+      requestAnimationFrame(() => scrollToSection(sectionForTag(point, id) ?? id));
+    }
     else go({ page: "grammar", p: point.id, section: id, ...(deckId ? { d: deckId } : {}) }, null, true);
   };
   const quickStart = () => startWith(undefined);
-  const practicable = practicableCount(point, progress, mine);
+  const practicable = practicableCount(point, progress, mine, tiered ? { includeDetail } : undefined);
   const canPractise = practicable > 0;
+  /** « 还没有可以练的题 » only when nothing is left even with the 细节 drills (else the switch says how). */
+  const noDrillsAtAll = tiered ? practicableCount(point, progress, mine, { includeDetail: true }) === 0 : !canPractise;
 
   return (
     <div className="page gram gram-point">
@@ -1163,7 +1408,6 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
           </button>
         )}
         <p className="gram-card-top">
-          <span className="gram-lv">{point.level}</span>
           {point.category && <span className="gram-cat">{GRAMMAR_CATEGORY_LABEL[point.category]}</span>}
           <span className={`gram-status ${st.cls}`}>{st.label}</span>
           {point.user?.custom ? <i className="chip chip-mine">自建</i> : point.user?.overlay ? <i className="chip chip-mine">已补充</i> : null}
@@ -1216,7 +1460,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
 
       <div className="gram-detail-layout">
         <article className="gram-read">
-          {!canPractise && <NoDrillsCard point={point} />}
+          {noDrillsAtAll && <NoDrillsCard point={point} />}
           {missing.length > 0 && (
             <aside className="tip gram-prereq">
               <Lightbulb size={17} strokeWidth={1.8} />
@@ -1234,6 +1478,13 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
             </aside>
           )}
 
+          {quickref && (
+            <section id="gram-sec-quickref" className="gram-sec gram-quickref">
+              <h2 className="gram-sec-title">速查表</h2>
+              <GrammarTableView table={quickref} />
+            </section>
+          )}
+
           {point.decide && point.decide.length > 0 && (
             <section id="gram-sec-decide" className="gram-sec gram-decide-card">
               <h2 className="gram-sec-title">遇到这类句子，按这个顺序判断</h2>
@@ -1241,7 +1492,9 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
             </section>
           )}
 
-          {point.rules.map((r, i) => {
+          {tiered && <TieredLayers point={point} isOpen={isTierOpen} onToggle={toggleTier} tagCount={tagCount} onDrillTag={drillTag} />}
+
+          {!tiered && point.rules.map((r, i) => {
             const tag = `r${i}`;
             const n = tagCount(tag);
             return (
@@ -1267,7 +1520,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
             );
           })}
 
-          {looseTables.length > 0 && (
+          {!tiered && looseTables.length > 0 && (
             <section id="gram-sec-tables" className="gram-sec gram-tables">
               <h2 className="gram-sec-title">规律总表</h2>
               {looseTables.map((t, k) => (
@@ -1276,7 +1529,7 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
             </section>
           )}
 
-          {point.exceptions && point.exceptions.length > 0 && (
+          {!tiered && point.exceptions && point.exceptions.length > 0 && (
             <section id="gram-sec-exceptions" className="gram-sec gram-exceptions">
               <h2 className="gram-sec-title">高频例外速记</h2>
               <ul>
@@ -1289,55 +1542,21 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
             </section>
           )}
 
-          {point.pairs && point.pairs.length > 0 && (
+          {!tiered && point.pairs && point.pairs.length > 0 && (
             <section id="gram-sec-pairs" className="gram-sec gram-pairs">
               <h2 className="gram-sec-title">最小对比：只差一处，答案就变</h2>
-              <ul>
-                {point.pairs.map((p) => (
-                  <li key={p.a + p.b}>
-                    <p lang="fr">
-                      <span className="gram-pair-tag">A</span>
-                      <RichGrammarText text={p.a} className="gram-pair-s" />
-                      <Speak url={null} text={stripGrammarMarks(p.a)} size="sm" />
-                    </p>
-                    <p lang="fr">
-                      <span className="gram-pair-tag">B</span>
-                      <RichGrammarText text={p.b} className="gram-pair-s" />
-                      <Speak url={null} text={stripGrammarMarks(p.b)} size="sm" />
-                    </p>
-                    <small>
-                      <MixedGrammarText text={p.d} />
-                    </small>
-                  </li>
-                ))}
-              </ul>
+              <PairList pairs={point.pairs} />
             </section>
           )}
 
-          {point.walk && (
+          {!tiered && point.walk && (
             <section id="gram-sec-walk" className="gram-sec gram-walk">
               <h2 className="gram-sec-title">一步步拆一句</h2>
-              <p className="gram-walk-s">
-                <RichGrammarText text={point.walk.s} lang="fr" />
-                <Speak url={null} text={stripGrammarMarks(point.walk.s)} size="sm" />
-              </p>
-              <p className="muted">{point.walk.z}</p>
-              <ol className="gram-walk-steps">
-                {point.walk.steps.map(([q, a], k) => (
-                  <li key={k}>
-                    <span className="gram-walk-q">
-                      <MixedGrammarText text={q} />
-                    </span>
-                    <span className="gram-walk-a">
-                      <MixedGrammarText text={a} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <WalkBody walk={point.walk} />
             </section>
           )}
 
-          {(point.traps.length > 0 || (point.pitfalls?.length ?? 0) > 0) && (
+          {!tiered && (point.traps.length > 0 || (point.pitfalls?.length ?? 0) > 0) && (
             <section id="gram-sec-traps" className="gram-sec gram-traps-sec">
               <h2 className="gram-sec-title">易错陷阱与正误对比</h2>
               {point.traps.length > 0 && (
@@ -1444,7 +1663,18 @@ export function PointView({ data, point, section, deckId, onStart }: { data: Gra
               ))}
             </ol>
           </nav>
-          <PracticePanel point={point} mine={mine} progress={progress} card={card} statusLabel={st.label} onStart={startWith} />
+          <PracticePanel
+            point={point}
+            mine={mine}
+            progress={progress}
+            card={card}
+            statusLabel={st.label}
+            onStart={startWith}
+            onDrillTag={drillTag}
+            tagCount={tagCount}
+            includeDetail={tiered ? includeDetail : undefined}
+            onIncludeDetail={setIncludeDetail}
+          />
         </aside>
       </div>
     </div>
@@ -1459,6 +1689,10 @@ function PracticePanel({
   card,
   statusLabel,
   onStart,
+  onDrillTag,
+  tagCount,
+  includeDetail,
+  onIncludeDetail,
 }: {
   point: GrammarPoint;
   mine: ReturnType<typeof mineDrills>;
@@ -1466,19 +1700,34 @@ function PracticePanel({
   card: { reps: number } | undefined;
   statusLabel: string;
   onStart: (filter: DrillFilter | undefined, n?: number) => void;
+  /** A focused round on one rule or pitfall (a 细节 one brings its 细节 drills). */
+  onDrillTag: (tag: string) => void;
+  /** Drills a focused round on this tag can draw now (skipped ones out; the « 包含细节题 » switch as onDrillTag applies it). */
+  tagCount: (tag: string) => number;
+  /** Tiered points: whether 细节 drills are in (undefined: the point has no layers). */
+  includeDetail?: boolean;
+  onIncludeDetail: (v: boolean) => void;
 }) {
   const [kind, setKind] = useState<Drill["k"] | undefined>(undefined);
   const [size, setSize] = useState(ROUND);
+  const tiered = includeDetail !== undefined;
+  const withDetail = includeDetail === true;
   const kindCounts = useMemo(
-    () => KIND_ORDER.map((k) => [k, countMatchingDrills(point, progress, mine, { kind: k })] as const).filter(([, n]) => n > 0),
-    [point, progress, mine],
+    () => KIND_ORDER.map((k) => [k, countMatchingDrills(point, progress, mine, { kind: k, includeDetail: withDetail })] as const).filter(([, n]) => n > 0),
+    [point, progress, mine, withDetail],
   );
-  const available = countMatchingDrills(point, progress, mine, kind ? { kind } : undefined);
+  const available = countMatchingDrills(point, progress, mine, { ...(kind ? { kind } : {}), includeDetail: withDetail });
+  /** 细节 drills the switch would add (with the kind filter on). */
+  const detailExtra = tiered ? countMatchingDrills(point, progress, mine, { ...(kind ? { kind } : {}), includeDetail: true }) - countMatchingDrills(point, progress, mine, kind ? { kind } : undefined) : 0;
+  const detailTotal = tiered ? countMatchingDrills(point, progress, [], { includeDetail: true }) - countMatchingDrills(point, progress, []) : 0;
+  /** Tiered points: the drills of the point under the switch (skipped ones out), so that it adds up with +N 细节题 and the kinds. */
+  const bankSize = tiered ? countMatchingDrills(point, progress, [], { includeDetail: withDetail }) : point.drills.length;
+  const statOf = useCallback((t: string) => effectiveTagStat(point, progress.gramTags, t), [point, progress.gramTags]);
   const tags = useMemo(
-    () => tagsOf(point).filter((t) => point.drills.some((d) => d.g === t) || Boolean(progress.gramTags?.[tagKey(point.id, t)]?.n)),
-    [point, progress.gramTags],
+    () => tagsOf(point).filter((t) => point.drills.some((d) => resolveTag(point, d.g) === t) || Boolean(statOf(t)?.n)),
+    [point, statOf],
   );
-  const practised = tags.filter((t) => progress.gramTags?.[tagKey(point.id, t)]?.n).length;
+  const practised = tags.filter((t) => statOf(t)?.n).length;
   const discourse = progress.gramTags?.[tagKey(point.id, "discourse")];
   const discourseRate = discourse?.n ? Math.round((1 - discourse.w / discourse.n) * 100) : null;
   const n = Math.min(size, available);
@@ -1487,9 +1736,17 @@ function PracticePanel({
     <section id="gram-sec-practice" className="gram-sec gram-practice-panel" aria-label="专项开练台">
       <p className="gram-box-title">专项开练台</p>
       <p className="muted small">
-        题库 {point.drills.length} 题 · {statusLabel}
+        题库 {bankSize} 题 · {statusLabel}
         {card ? ` · 已复习 ${card.reps} 次` : ""}
       </p>
+      {tiered && detailTotal > 0 && (
+        <label className="gram-detail-toggle">
+          <input type="checkbox" checked={withDetail} onChange={(e) => onIncludeDetail(e.target.checked)} />
+          <span>
+            包含细节题 <small className="muted">{withDetail ? `含 ${detailTotal} 道细节题` : `+${detailTotal} 道细节题`}</small>
+          </span>
+        </label>
+      )}
       {kindCounts.length > 1 && (
         <div className="chips gram-kind-filter" role="group" aria-label="题型">
           <button type="button" className={`chip-btn ${!kind ? "is-on" : ""}`} aria-pressed={!kind} onClick={() => setKind(undefined)}>
@@ -1511,7 +1768,13 @@ function PracticePanel({
       </div>
       {available === 0 ? (
         <div className="gram-empty-filter">
-          <p className="muted small">{kind ? "这个题型下暂时没有可练的题。" : "这个语法点还没有可练的题。"}</p>
+          <p className="muted small">
+            {!withDetail && detailExtra > 0
+              ? "核心和进阶层里没有符合条件的题：勾选「包含细节题」或重置筛选。"
+              : kind
+                ? "这个题型下暂时没有可练的题。"
+                : "这个语法点还没有可练的题。"}
+          </p>
           {kind && (
             <button type="button" className="link small" onClick={() => setKind(undefined)}>
               重置筛选
@@ -1532,14 +1795,20 @@ function PracticePanel({
           </p>
           <ul className="gram-mastery">
             {tags.map((t) => {
-              const s = progress.gramTags?.[tagKey(point.id, t)];
+              const s = statOf(t);
               const rate = s?.n ? Math.round((1 - s.w / s.n) * 100) : null;
-              const has = point.drills.some((d) => d.g === t);
+              const has = tagCount(t) > 0;
+              // a rule whose only drills left are 细节 ones comes back with the switch
+              const why = has
+                ? "专项练这一条"
+                : tiered && !withDetail && countMatchingDrills(point, progress, [], { tag: t, includeDetail: true }) > 0
+                  ? "勾选「包含细节题」后可练"
+                  : "暂无可练题目";
               return (
                 <li key={t}>
-                  <button type="button" onClick={() => onStart({ tag: t })} disabled={!has} title={has ? "专项练这一条" : "暂无题目"}>
+                  <button type="button" onClick={() => onDrillTag(t)} disabled={!has} title={why}>
                     <span className="gram-mastery-label">
-                      <small>{tagNumber(t)}</small>
+                      <small>{tagBadge(point, t)}</small>
                       {tagLabel(point, t)}
                     </span>
                     {rate === null ? (

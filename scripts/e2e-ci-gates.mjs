@@ -18,7 +18,7 @@ const SETTINGS_DEFAULT = JSON.stringify({
   sfx: false,
   autoplay: false,
 });
-/** Same settings with B1 as the learner's start level (grammar catalog order: B1, B2, A1, A2). */
+/** Same settings with B1 as the learner's start level (the grammar recommendation starts at B1; the catalog is by topic). */
 const SETTINGS_START_B1 = JSON.stringify({ ...JSON.parse(SETTINGS_DEFAULT), startLevel: 2 });
 
 /** Decrypt an uploaded E2EE envelope the way the app does (HKDF-SHA256 → AES-GCM-256), to inspect what the cloud holds. */
@@ -771,7 +771,7 @@ try {
     assertCheck("Suite C: zero uncaught pageerrors on 390x844 routes", mobErrors.length === 0, JSON.stringify(mobErrors));
     await ctxMob.close();
 
-    // Grammar catalog on 390px: the level quick-jump is on the first screen and opens a collapsed level in one tap
+    // Grammar on 390px: the catalog opens by topic (no level anywhere); present's detail page shows its layers without overflow
     const ctxMobGram = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "zh-CN" });
     await ctxMobGram.addInitScript((s) => {
       if (!sessionStorage.getItem("seeded")) {
@@ -783,61 +783,37 @@ try {
     const mobGramErrors = [];
     pageMG.on("pageerror", (e) => mobGramErrors.push(e.message));
     await pageMG.goto(BASE + "#/grammar", { waitUntil: "networkidle" });
-    await pageMG.waitForSelector(".gram-level-jump");
-    await pageMG.evaluate(() => window.scrollTo(0, 0));
-    const jumpA2 = pageMG.locator(".gram-level-jump").getByRole("button", { name: /^直达 A2/ });
-    const jumpBox = await jumpA2.boundingBox();
-    const scrollY0 = await pageMG.evaluate(() => window.scrollY);
+    await pageMG.waitForSelector("#gram-toggle-category-tense");
+    const mobCatalog = await pageMG.evaluate(() => ({
+      byTopic: [...document.querySelectorAll(".gram-views button, [aria-pressed]")].some((b) => b.textContent?.trim() === "按专题" && b.getAttribute("aria-pressed") === "true"),
+      levelUi: document.querySelectorAll(".gram-lv, .gram-level-jump, [id^='gram-toggle-level-']").length,
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }));
+    await pageMG.locator("#gram-toggle-category-tense").click();
+    await pageMG.waitForFunction(() => document.getElementById("gram-panel-category-tense")?.hidden === false, null, { timeout: 5000 });
+    const tenseCards = await pageMG.locator("#gram-panel-category-tense .gram-card:visible").count();
     assertCheck(
-      "Suite C: 390x844 grammar level quick-jump A2 is visible on the first screen",
-      scrollY0 === 0 && !!jumpBox && jumpBox.y >= 0 && jumpBox.y + jumpBox.height <= 844,
-      JSON.stringify({ scrollY0, jumpBox }),
+      "Suite C: 390x844 grammar catalog is by topic with no level UI; one tap opens 时态与语式 with zero horizontal overflow",
+      mobCatalog.byTopic && mobCatalog.levelUi === 0 && tenseCards > 0 && mobCatalog.sw <= mobCatalog.cw,
+      JSON.stringify({ ...mobCatalog, tenseCards }),
     );
-    await jumpA2.click();
-    await pageMG.waitForFunction(
-      () => {
-        const toggle = document.getElementById("gram-toggle-level-A2");
-        const panel = document.getElementById("gram-panel-level-A2");
-        const tools = document.querySelector(".gram-catalog-tools");
-        if (!toggle || !panel || panel.hidden || document.activeElement?.id !== "gram-toggle-level-A2") return false;
-        const tRect = toggle.getBoundingClientRect();
-        const toolsBottom = tools ? tools.getBoundingClientRect().bottom : 68;
-        return tRect.top >= toolsBottom - 2 && tRect.bottom <= window.innerHeight;
-      },
-      null,
-      { timeout: 5000 },
-    );
-    const mobJump = await pageMG.evaluate(() => {
-      const toggle = document.getElementById("gram-toggle-level-A2");
-      const panel = document.getElementById("gram-panel-level-A2");
-      const tools = document.querySelector(".gram-catalog-tools");
-      const tRect = toggle?.getBoundingClientRect();
-      return {
-        expanded: toggle?.getAttribute("aria-expanded"),
-        panelHidden: panel ? panel.hidden : null,
-        focused: document.activeElement?.id,
-        toggleTop: tRect ? Math.round(tRect.top) : null,
-        toggleBottom: tRect ? Math.round(tRect.bottom) : null,
-        toolsBottom: tools ? Math.round(tools.getBoundingClientRect().bottom) : 68,
-        sw: document.documentElement.scrollWidth,
-        cw: document.documentElement.clientWidth,
-      };
-    });
-    const panelVisible = !(await pageMG.locator("#gram-panel-level-A2").isHidden());
+
+    await pageMG.goto(BASE + "#/grammar?p=present", { waitUntil: "networkidle" });
+    await pageMG.waitForSelector("#gram-tier-toggle-core");
+    const mobPresent = await pageMG.evaluate(() => ({
+      quickref: !!document.getElementById("gram-sec-quickref"),
+      tiers: ["core", "advanced", "detail"].map((t) => document.getElementById(`gram-tier-toggle-${t}`)?.getAttribute("aria-expanded") ?? null),
+      levelUi: document.querySelectorAll(".gram-lv").length,
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+    }));
     assertCheck(
-      "Suite C: 390x844 quick-jump opens A2 below the sticky header with zero horizontal overflow",
-      mobJump.expanded === "true" &&
-        mobJump.panelHidden === false &&
-        panelVisible &&
-        mobJump.focused === "gram-toggle-level-A2" &&
-        mobJump.toggleTop !== null &&
-        mobJump.toggleBottom !== null &&
-        mobJump.toggleTop >= mobJump.toolsBottom - 2 &&
-        mobJump.toggleBottom <= 844 &&
-        mobJump.sw <= mobJump.cw,
-      JSON.stringify({ ...mobJump, panelVisible }),
+      "Suite C: 390x844 present: 速查表, 核心 open, 进阶 / 细节 closed, no level badge, zero horizontal overflow",
+      mobPresent.quickref && mobPresent.tiers.join() === "true,false,false" && mobPresent.levelUi === 0 && mobPresent.sw <= mobPresent.cw,
+      JSON.stringify(mobPresent),
     );
-    assertCheck("Suite C: zero pageerrors on 390x844 grammar quick-jump", mobGramErrors.length === 0, JSON.stringify(mobGramErrors));
+    assertCheck("Suite C: zero pageerrors on 390x844 grammar pages", mobGramErrors.length === 0, JSON.stringify(mobGramErrors));
     await ctxMobGram.close();
   }
 
@@ -856,59 +832,47 @@ try {
 
     await pageG.goto(BASE + "#/grammar", { waitUntil: "networkidle" });
     await pageG.waitForSelector(".gram-group-toggle");
-    const levelToggleState = () =>
-      pageG.evaluate(() =>
-        Object.fromEntries(
-          ["A1", "A2", "B1", "B2"].map((lv) => [lv, document.getElementById(`gram-toggle-level-${lv}`)?.getAttribute("aria-expanded") ?? null]),
-        ),
+    const CATS = ["tense", "pronoun", "determiner", "syntax", "clause", "preposition"];
+    const groupState = () =>
+      pageG.evaluate(
+        (cats) => Object.fromEntries(cats.map((c) => [c, document.getElementById(`gram-toggle-category-${c}`)?.getAttribute("aria-expanded") ?? null])),
+        CATS,
       );
-    const firstScreen = await pageG.evaluate(() =>
-      ["A1", "A2", "B1", "B2"].map((lv) => {
-        const el = document.getElementById(`gram-toggle-level-${lv}`);
-        const r = el?.getBoundingClientRect();
-        return { lv, expanded: el?.getAttribute("aria-expanded") ?? null, bottom: r ? Math.round(r.bottom) : null };
-      }),
-    );
+    const firstScreen = await groupState();
+    const levelUi = await pageG.locator(".gram-lv, .gram-level-jump, [id^='gram-toggle-level-']").count();
     assertCheck(
-      "Suite D: grammar overview shows all 4 level groups collapsed within the first 900px",
-      firstScreen.every((g) => g.expanded === "false" && g.bottom !== null && g.bottom <= 900),
-      JSON.stringify(firstScreen),
+      "Suite D: grammar overview shows the 6 topic groups collapsed, and no level group, badge or quick-jump",
+      CATS.every((c) => firstScreen[c] === "false") && levelUi === 0,
+      JSON.stringify({ firstScreen, levelUi }),
     );
 
-    await pageG.focus("#gram-toggle-level-A2");
+    await pageG.focus("#gram-toggle-category-pronoun");
     await pageG.keyboard.press("Enter");
     await pageG.waitForTimeout(200);
-    const a2Expanded = await pageG.getAttribute("#gram-toggle-level-A2", "aria-expanded");
-    const a2Cards = await pageG.locator("#gram-panel-level-A2 .gram-card:visible").count();
-    assertCheck("Suite D: Enter on the A2 group toggle opens its 10 points", a2Expanded === "true" && a2Cards === 10, `expanded=${a2Expanded} cards=${a2Cards}`);
+    const pronounExpanded = await pageG.getAttribute("#gram-toggle-category-pronoun", "aria-expanded");
+    const pronounCards = await pageG.locator("#gram-panel-category-pronoun .gram-card:visible").count();
+    assertCheck("Suite D: Enter on the 代词与指代 group toggle opens its points", pronounExpanded === "true" && pronounCards > 0, `expanded=${pronounExpanded} cards=${pronounCards}`);
 
     const searchBox = pageG.getByRole("searchbox", { name: "搜索语法点" });
     await searchBox.fill("subjonctif");
     await pageG.waitForTimeout(200);
-    const searchState = await levelToggleState();
+    const searchState = await groupState();
     const searchVisible = await pageG.locator(".gram-card:visible").count();
     assertCheck(
-      "Suite D: searching auto-expands the matching level groups",
-      searchState.B1 === "true" && searchState.B2 === "true" && searchVisible > 0,
+      "Suite D: searching auto-expands the matching topic groups",
+      searchState.tense === "true" && searchVisible > 0,
       JSON.stringify({ ...searchState, searchVisible }),
     );
     await pageG.getByRole("button", { name: "清空搜索" }).click();
     await pageG.waitForTimeout(200);
-    const afterClear = await levelToggleState();
-    assertCheck(
-      "Suite D: clearing the search restores only A2 open",
-      afterClear.A2 === "true" && afterClear.A1 === "false" && afterClear.B1 === "false" && afterClear.B2 === "false",
-      JSON.stringify(afterClear),
-    );
+    const onlyPronoun = (st) => CATS.every((c) => st[c] === (c === "pronoun" ? "true" : "false"));
+    const afterClear = await groupState();
+    assertCheck("Suite D: clearing the search restores only 代词与指代 open", onlyPronoun(afterClear), JSON.stringify(afterClear));
 
     await pageG.reload({ waitUntil: "networkidle" });
     await pageG.waitForSelector(".gram-group-toggle");
-    const afterReload = await levelToggleState();
-    assertCheck(
-      "Suite D: open grammar groups persist across reload",
-      afterReload.A2 === "true" && afterReload.A1 === "false" && afterReload.B1 === "false" && afterReload.B2 === "false",
-      JSON.stringify(afterReload),
-    );
+    const afterReload = await groupState();
+    assertCheck("Suite D: open grammar groups persist across reload", onlyPronoun(afterReload), JSON.stringify(afterReload));
 
     await pageG.getByRole("button", { name: "全部展开" }).click();
     await pageG.waitForTimeout(200);

@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Repeat, RotateCcw, Sparkles, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ready, useAiConfig } from "../../ai/config";
 import { checkRewrite } from "../../ai/tasks";
 import { checkGrammarEquivalence } from "../../ai/tasks/writing";
@@ -7,10 +7,14 @@ import {
   answerOf,
   checkTyped,
   explainOrthographyError,
+  findPitfallById,
+  findRuleByTag,
   fullOf,
   grammarTokenOverlap,
   joinOrderTokens,
   orderRight,
+  resolveTag,
+  sectionForTag,
   shuffled,
   stripGrammarMarks,
   tagLabel,
@@ -25,6 +29,7 @@ import {
 } from "../../lib/grammar";
 import { useKeys } from "../../lib/keys";
 import { useNavGuard } from "../../lib/nav-guard";
+import { go, useLocation } from "../../lib/router";
 import { cue } from "../../lib/sound";
 import { hashSeed, shuffle } from "../../lib/text";
 import { ESSAY_TAG, shouldAmendRewrite, skipDrill } from "../../store/grammar";
@@ -33,8 +38,11 @@ import { store, useStore } from "../../store/store";
 import { AccentKeys } from "../../ui/AccentKeys";
 import { confirmAction } from "../../ui/ConfirmSheet";
 import { Speak } from "../../ui/Speak";
-import { gradeRound, tagNumber, useNextKeys, type Answered, type Graded, type Pending, type Result, type RunSpec, type Step } from "./helpers";
+import { gradeRound, sectionHref, tagBadge, useNextKeys, type Answered, type Graded, type Pending, type Result, type RunSpec, type Step } from "./helpers";
 import { FormulaBlock, MixedGrammarText, PitfallList, RichGrammarText, RuleBody } from "./RichGrammar";
+
+/** Leave the round for the point page at the rule a drill trains (asks first while the round is unfinished). */
+const OpenRuleContext = createContext<((point: GrammarPoint, g: string | undefined) => void) | null>(null);
 
 export function Session({
   data,
@@ -94,6 +102,30 @@ export function Session({
     setI((n) => n + 1);
   }, [i, initial.length, log, run.mode]);
 
+  const loc = useLocation();
+  /** The grammar set the round was started from, kept on links back to the point page. */
+  const deckId = loc.route.page === "grammar" ? loc.route.d : undefined;
+  const openRule = useCallback(
+    async (target: GrammarPoint, g: string | undefined) => {
+      const section = sectionForTag(target, g);
+      if (
+        active &&
+        run.mode !== "retry" &&
+        !(await confirmAction({
+          title: "离开练习去看讲义？",
+          message: `本轮尚未完成，现在离开不会记入复习调度。${section ? "确定去看这条规则？" : "确定去看本点讲义？"}`,
+          confirmLabel: "去看讲义",
+          cancelLabel: "继续做题",
+        }))
+      ) {
+        return;
+      }
+      onExit();
+      go({ page: "grammar", p: target.id, ...(deckId ? { d: deckId } : {}), ...(section ? { section } : {}) });
+    },
+    [active, run.mode, onExit, deckId],
+  );
+
   const exitSession = async () => {
     if (
       active &&
@@ -125,6 +157,7 @@ export function Session({
             : undefined
         }
         onExit={onExit}
+        deckId={deckId}
       />
     );
   }
@@ -132,6 +165,7 @@ export function Session({
   const d = step.drill;
   const q = { point, pending, onAnswer: answer, onNext: next, onAmend: amend, onAccentCleared: clearAccent };
   return (
+    <OpenRuleContext.Provider value={openRule}>
     <div className="page practice typing gram-run">
       <header className="typing-top">
         <button className="btn btn-ghost" onClick={() => void exitSession()}>
@@ -169,6 +203,7 @@ export function Session({
         )}
       </section>
     </div>
+    </OpenRuleContext.Provider>
   );
 }
 
@@ -742,10 +777,15 @@ function TransformQuestion({ point, drill, pending, onAnswer, onNext, onAmend, o
  */
 export function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint; drill: Drill; defaultOpen: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
+  const openRule = useContext(OpenRuleContext);
   const g = drill.g ?? "";
-  const n = Number(g.slice(1));
-  const rule = /^r\d+$/.test(g) ? point.rules[n] : undefined;
-  const trap = /^t\d+$/.test(g) ? point.traps[n] : undefined;
+  const pitfall = findPitfallById(point, g);
+  // a tiered pitfall is shown with the rule it belongs to
+  const rule = findRuleByTag(point, g) ?? (pitfall ? findRuleByTag(point, pitfall.tag) : undefined);
+  const trap = /^t\d+$/.test(g) && !point.format ? point.traps[Number(g.slice(1))] : undefined;
+  const ruleSection = sectionForTag(point, g);
+  // a drill with no tag (a class supplement) still leads back to its point's page
+  const canOpen = !!openRule && g !== ESSAY_TAG && (!!ruleSection || !drill.g);
   let title: string;
   let body: React.ReactNode;
   if (g === ESSAY_TAG) {
@@ -757,9 +797,10 @@ export function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint;
       </p>
     );
   } else if (rule) {
-    title = `${tagNumber(g)} · ${stripGrammarMarks(rule.h)}`;
+    title = `${tagBadge(point, g)} · ${pitfall ? tagLabel(point, g) : stripGrammarMarks(rule.h)}`;
     body = (
       <>
+        {pitfall && <PitfallList pitfalls={[pitfall]} />}
         <RuleBody text={rule.text} lead={rule.lead} sections={rule.sections} compact foldReadingNotes />
         {rule.formula && rule.formula.length > 0 && <FormulaBlock formulas={rule.formula} />}
         {rule.ex[0] && (
@@ -771,9 +812,13 @@ export function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint;
         )}
       </>
     );
+  } else if (pitfall) {
+    // a tiered pitfall hung under no rule (only a layer)
+    title = `${tagBadge(point, g)} · ${tagLabel(point, g)}`;
+    body = <PitfallList pitfalls={[pitfall]} />;
   } else if (trap) {
     const pitfalls = (point.pitfalls ?? []).filter((x) => x.tag === g);
-    title = `${tagNumber(g)} · ${tagLabel(point, g)}`;
+    title = `${tagBadge(point, g)} · ${tagLabel(point, g)}`;
     body = (
       <>
         <p>
@@ -805,19 +850,22 @@ export function RuleGlance({ point, drill, defaultOpen }: { point: GrammarPoint;
         </span>
         <ChevronDown size={15} className={open ? "is-flipped" : ""} aria-hidden />
       </button>
-      {open && <div className="gram-glance-body">{body}</div>}
+      {open && (
+        <div className="gram-glance-body">
+          {body}
+          {canOpen && (
+            <button type="button" className="link small gram-glance-go" onMouseDown={(e) => e.preventDefault()} onClick={() => openRule!(point, g)}>
+              {ruleSection ? "去讲义看这条规则" : "去本点讲义"} <ArrowRight size={13} aria-hidden />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
-/** Where a drill's rule or trap is explained: #/grammar?p=…&section=r1 (traps share one section). */
-function sectionHref(pointId: string, g: string | undefined) {
-  const section = g && /^r\d+$/.test(g) ? g : g && /^t\d+$/.test(g) ? "traps" : undefined;
-  return `#/grammar?p=${encodeURIComponent(pointId)}${section ? `&section=${section}` : ""}`;
-}
-
 /** One wrong answer in the round's review: the question, yours, the right one, the sentence's meaning and why. */
-function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answered: Answered; onExit: () => void }) {
+function WrongReview({ point, answered, onExit, deckId }: { point: GrammarPoint; answered: Answered; onExit: () => void; deckId?: string }) {
   const d = answered.step.drill;
   const prompt =
     d.k === "c" || d.k === "t" ? (
@@ -854,7 +902,7 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
   return (
     <li className="gram-rv">
       <p className="gram-rv-meta">
-        <span className="gram-tag-chip">{d.g === ESSAY_TAG ? "作文错句" : d.g ? tagNumber(d.g) : point.title}</span>
+        <span className="gram-tag-chip">{d.g === ESSAY_TAG ? "作文错句" : d.g ? tagBadge(point, d.g) : point.title}</span>
         {d.h && (
           <span className="muted small">
             <MixedGrammarText text={d.h} />
@@ -873,9 +921,9 @@ function WrongReview({ point, answered, onExit }: { point: GrammarPoint; answere
       <p className="gram-why">
         <MixedGrammarText text={d.y} />
       </p>
-      <a className="link small" href={sectionHref(point.id, d.g)} onClick={onExit}>
+      <a className="link small" href={sectionHref(point, d.g === ESSAY_TAG ? undefined : d.g, deckId)} onClick={onExit}>
         {point.title}
-        {d.g && d.g !== ESSAY_TAG ? ` · ${tagLabel(point, d.g) || tagNumber(d.g)}` : ""} <ArrowRight size={13} />
+        {d.g && d.g !== ESSAY_TAG ? ` · ${tagLabel(point, d.g) || tagBadge(point, d.g)}` : ""} <ArrowRight size={13} />
       </a>
     </li>
   );
@@ -892,6 +940,7 @@ function Summary({
   onRetry,
   onAgain,
   onExit,
+  deckId,
 }: {
   pointOf: (id: string) => GrammarPoint;
   log: Answered[];
@@ -900,6 +949,7 @@ function Summary({
   onRetry: (steps: Step[]) => void;
   onAgain?: () => void;
   onExit: () => void;
+  deckId?: string;
 }) {
   useEffect(() => {
     if (store.get().settings.sfx) void cue("complete");
@@ -910,7 +960,8 @@ function Summary({
   const weak = new Map<string, { point: GrammarPoint; tag: string; n: number }>();
   for (const { step } of wrong) {
     const point = pointOf(step.point);
-    const tag = step.drill.g ?? "";
+    // a weak rule counted once, whatever tag (an old alias) its drills carry
+    const tag = resolveTag(point, step.drill.g ?? "");
     const k = `${point.id}|${tag}`;
     weak.set(k, { point, tag, n: (weak.get(k)?.n ?? 0) + 1 });
   }
@@ -956,7 +1007,7 @@ function Summary({
             <h2 className="eyebrow">错题复盘 · {wrong.length} 题</h2>
             <ol>
               {wrong.map((a, k) => (
-                <WrongReview key={k} point={pointOf(a.step.point)} answered={a} onExit={onExit} />
+                <WrongReview key={k} point={pointOf(a.step.point)} answered={a} onExit={onExit} deckId={deckId} />
               ))}
             </ol>
           </section>

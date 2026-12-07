@@ -1,0 +1,229 @@
+/**
+ * The tiered format of a grammar point (present is the first one): ids instead of indices, old tags as aliases,
+ * the 细节 layer kept out of rounds unless asked for, and nothing changed for the points still in the old format.
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { compileDrill } from "../lib/drill-compiler.ts";
+import {
+  drillTier,
+  findPitfallById,
+  findRuleByTag,
+  resolveTag,
+  sectionForTag,
+  tagLabel,
+  tagsOf,
+  tagTier,
+  tierForSection,
+  type Drill,
+  type GrammarData,
+} from "../lib/grammar.ts";
+import {
+  applyPointRound,
+  applySprintResult,
+  countMatchingDrills,
+  effectiveTagStat,
+  matchesFilter,
+  nextPoint,
+  pickDrills,
+  practicableCount,
+  tagKey,
+} from "./grammar.ts";
+import { applyAppendToGrammarOverlay, withUserGrammar } from "./grammar-custom.ts";
+import { emptyProgress, sanitizeProgress, type Progress } from "./store.ts";
+
+const grammar = JSON.parse(readFileSync(new URL("../../public/atlas/grammar.json", import.meta.url), "utf8")) as GrammarData;
+const present = grammar.points.find((p) => p.id === "present")!;
+const contraction = grammar.points.find((p) => p.id === "contraction")!;
+const T0 = 1_750_000_000_000;
+
+test("present is tiered: 21 rules by id in three layers, every rule with two examples of its own", () => {
+  assert.equal(present.format, "tiered");
+  assert.equal(present.level, "A1", "the level field stays");
+  assert.deepEqual(
+    Object.fromEntries((["core", "advanced", "detail"] as const).map((t) => [t, present.rules.filter((r) => r.tier === t).length])),
+    { core: 6, advanced: 11, detail: 4 },
+  );
+  for (const r of present.rules) assert.ok(r.ex.length >= 2, `${r.id}: ${r.ex.length} examples`);
+  assert.deepEqual(present.traps, []);
+  assert.equal(present.exceptions, undefined);
+  // every drill names a rule or a pitfall of the point, never an index
+  const tags = new Set(tagsOf(present));
+  for (const d of present.drills) assert.ok(d.g && tags.has(d.g) && !/^[rt]\d+$/.test(d.g), `${d.s}: ${d.g}`);
+  // prendre belongs to one rule only
+  assert.deepEqual(
+    present.rules.filter((r) => /prendre/.test(r.h)).map((r) => r.id),
+    ["three-stems"],
+  );
+});
+
+test("old r0 / t1 tags of present resolve through its aliases", () => {
+  assert.equal(resolveTag(present, "r0"), "er-basic");
+  assert.equal(resolveTag(present, "t1"), "vous-non-ez");
+  assert.equal(resolveTag(present, "er-basic"), "er-basic");
+  assert.equal(findRuleByTag(present, "r0")?.id, "er-basic");
+  assert.equal(findRuleByTag(present, "r2")?.id, "etre-avoir-aller-faire");
+  assert.equal(findPitfallById(present, "t1")?.id, "vous-non-ez");
+  // sections: a rule is its own; a pitfall goes to its rule; the old « traps » section still lands on a rule
+  assert.equal(sectionForTag(present, "r0"), "er-basic");
+  assert.equal(sectionForTag(present, "t1"), "etre-avoir-aller-faire");
+  assert.equal(sectionForTag(present, "t0"), "ger-cer");
+  assert.ok(present.rules.some((r) => r.id === sectionForTag(present, "traps")));
+  assert.equal(sectionForTag(present, "practice"), "practice");
+  assert.equal(sectionForTag(present, "nope"), undefined);
+  assert.equal(tierForSection(present, "ger-cer"), "advanced");
+  assert.equal(tierForSection(present, "yer"), "detail");
+  assert.equal(tierForSection(present, "tier-detail"), "detail");
+  assert.equal(tagLabel(present, "r0"), "-er 动词的基本变位");
+  assert.match(tagLabel(present, "t1"), /vous êtes/);
+  assert.equal(tagTier(present, "vous-non-ez"), "core", "a pitfall takes its rule's layer");
+});
+
+test("an indexed point keeps its index tags, labels and sections", () => {
+  assert.deepEqual(tagsOf(contraction).slice(0, 2), ["r0", "r1"]);
+  assert.equal(resolveTag(contraction, "r0"), "r0");
+  assert.equal(findRuleByTag(contraction, "r1"), contraction.rules[1]);
+  assert.equal(sectionForTag(contraction, "r1"), "r1");
+  assert.equal(sectionForTag(contraction, "t0"), "traps");
+  assert.equal(tagTier(contraction, "r0"), undefined);
+  assert.equal(drillTier(contraction, contraction.drills[0]), undefined);
+  // no detail filter on an indexed point
+  assert.equal(countMatchingDrills(contraction, {}, [], {}), contraction.drills.length);
+});
+
+test("« 包含细节题 »: 细节 drills only when asked, a tag filter and the switch are independent", () => {
+  const detail = present.drills.filter((d) => drillTier(present, d) === "detail");
+  assert.equal(detail.length, 8);
+  assert.equal(countMatchingDrills(present, {}, []), present.drills.length - 8);
+  assert.equal(countMatchingDrills(present, {}, [], { includeDetail: true }), present.drills.length);
+  assert.equal(practicableCount(present, {}, []), present.drills.length - 8);
+  assert.equal(practicableCount(present, {}, [], { includeDetail: true }), present.drills.length);
+  // the switch off: no round ever draws a 细节 drill
+  for (let seed = 1; seed <= 40; seed++)
+    for (const d of pickDrills(present, { cards: {} }, 15, seed)) assert.notEqual(drillTier(present, d), "detail", d.s);
+  // a hard sentence tagged under a core rule is 细节 by itself
+  const hard = present.drills.find((d) => d.s.startsWith("Nous nous réunissons"))!;
+  assert.equal(hard.g, "finir");
+  assert.equal(drillTier(present, hard), "detail");
+  assert.equal(matchesFilter(present, hard, { tag: "finir" }), false);
+  assert.equal(matchesFilter(present, hard, { tag: "finir", includeDetail: true }), true);
+  // an old alias as the tag filter finds the rule's drills
+  assert.equal(countMatchingDrills(present, {}, [], { tag: "r1" }), countMatchingDrills(present, {}, [], { tag: "finir" }));
+  // the dropped sentences are gone
+  for (const s of ["gel ou de la mousse", "la Corse", "commémorer"]) assert.equal(present.drills.filter((d) => d.s.includes(s) && drillTier(present, d) !== "detail").length, 0, s);
+  assert.equal(present.drills.filter((d) => d.s.includes("la Corse") || d.s.includes("coiffure tienne")).length, 0);
+});
+
+test("an old statistic fades into its rule: weak before the rewrite, calm after a window of right answers", () => {
+  const legacy = { [tagKey("present", "r0")]: { n: 20, w: 20 } };
+  // nothing new yet: the old tag counts for the rule, in full
+  assert.deepEqual(effectiveTagStat(present, legacy, "er-basic"), { n: 20, w: 20 });
+  assert.deepEqual(effectiveTagStat(present, legacy, "r0"), { n: 20, w: 20 }, "the alias reads the same");
+  let p: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "er-basic", ok: true }));
+  p = applyPointRound(p, "present", ok(8), "focused", T0);
+  p = applyPointRound(p, "present", ok(8), "focused", T0 + 1);
+  const s = effectiveTagStat(present, p.gramTags, "er-basic")!;
+  assert.equal(s.n, 20);
+  assert.ok(s.w / s.n < 0.25, `error rate ${s.w / s.n}`);
+  // reading never writes: the old key is untouched, reading twice gives the same
+  assert.deepEqual(p.gramTags![tagKey("present", "r0")], { n: 20, w: 20 });
+  assert.deepEqual(effectiveTagStat(present, p.gramTags, "er-basic"), s);
+  // a full window of its own: the old one is out
+  p = applyPointRound(p, "present", ok(8), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(present, p.gramTags, "er-basic"), p.gramTags![tagKey("present", "er-basic")]);
+  // an indexed point reads its own statistic only
+  assert.equal(effectiveTagStat(contraction, legacy, "r0"), undefined);
+});
+
+test("rule-id statistics survive the store's sanitizer; sprints and discourse record them", () => {
+  const p = sanitizeProgress({
+    ...emptyProgress("t"),
+    gramTags: {
+      "present|er-basic": { n: 3, w: 1 },
+      "present|vous-non-ez": { n: 2, w: 2 },
+      "present|r0": { n: 4, w: 1 },
+      "present|discourse": { n: 1, w: 0 },
+      "present|Bad Tag": { n: 1, w: 0 },
+      "present|-x": { n: 1, w: 0 },
+    },
+  }, "t");
+  assert.deepEqual(Object.keys(p.gramTags ?? {}).sort(), ["present|discourse", "present|er-basic", "present|r0", "present|vous-non-ez"]);
+  const sprint = applySprintResult(emptyProgress("t"), [{ point: "present", tag: "three-stems", ok: false }], T0);
+  assert.deepEqual(sprint.gramTags?.["present|three-stems"], { n: 1, w: 1 });
+});
+
+test("课堂补充 on present: practised with the point, never hidden by the 细节 switch; an old tag becomes its rule", () => {
+  const add = {
+    drills: [compileDrill({ k: "t", marked: "Nous [finissons] le travail." }), compileDrill({ k: "t", marked: "Tu [parles] vite." })].map((r) => {
+      if (!r.ok) throw new Error(r.error);
+      return r.value;
+    }),
+  };
+  const { p, result } = applyAppendToGrammarOverlay(emptyProgress("t"), "present", add, T0);
+  assert.ok(result.ok);
+  const stored = sanitizeProgress(JSON.parse(JSON.stringify(p)), "t");
+  const full = withUserGrammar(grammar, stored);
+  const pt = full.points.find((x) => x.id === "present")!;
+  assert.equal(pt.drills.length, present.drills.length + 2);
+  const own = pt.drills.slice(-2);
+  for (const d of own) {
+    assert.equal(d.g, undefined, "a supplement drill on a built-in point has no tag");
+    assert.equal(drillTier(pt, d), undefined);
+  }
+  assert.equal(countMatchingDrills(pt, {}, []), present.drills.length - 8 + 2);
+  const drawn = new Set<string>();
+  for (let seed = 1; seed <= 60; seed++) for (const d of pickDrills(pt, { cards: {} }, 15, seed)) drawn.add(d.s);
+  for (const d of own) assert.ok(drawn.has(d.s), `${d.s} is drawn`);
+
+  // a supplement kept in memory with an old index tag (r0, t1): counted under the rule / pitfall that replaced it
+  const tagged = (g: string): Drill => ({ k: "t", s: "Je mange.", b: [3, 8], a: ["mange"], z: "", h: "", y: "", g });
+  const mem: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      present: {
+        updatedAt: T0,
+        drills: [
+          { id: "od-aaaa1111", drill: tagged("r0"), created: T0, updatedAt: T0 },
+          { id: "od-bbbb2222", drill: { ...tagged("t1"), s: "Vous faites.", b: [5, 11], a: ["faites"] }, created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const mapped = withUserGrammar(grammar, mem).points.find((x) => x.id === "present")!;
+  assert.deepEqual(mapped.drills.slice(-2).map((d) => d.g), ["er-basic", "vous-non-ez"]);
+  assert.equal(grammar.points.find((x) => x.id === "present")!.drills.length, present.drills.length, "the cached base is untouched");
+});
+
+test("推荐下一个学什么 is unchanged: it still follows the level field", () => {
+  const empty = emptyProgress("t");
+  assert.equal(nextPoint(grammar, empty, 0)?.id, "art-gender");
+  assert.equal(nextPoint(grammar, empty, 1)?.id, "passe-compose");
+  assert.equal(nextPoint(grammar, empty, 2)?.id, "subjonctif");
+  assert.equal(nextPoint(grammar, empty, 3)?.id, "subj-indicatif");
+  // the first point started: the A1 order goes on with the next A1 point, exactly as before
+  const started = { ...empty, gram: { "art-gender": { due: 0 } } } as unknown as Progress;
+  assert.equal(nextPoint(grammar, started, 0)?.id, "contraction");
+});
+
+test("a pitfall hung under no rule (only a layer) is a tag of its own: its layer, its label, a section at the end of its layer", () => {
+  const point = {
+    ...present,
+    pitfalls: [...(present.pitfalls ?? []), { id: "loose-pf", tier: "advanced" as const, wrong: "Je suis 20 ans.", right: "J'ai 20 ans.", why: "年龄用 avoir" }],
+    pairs: [...(present.pairs ?? []), { a: "Il part.", b: "Il est parti.", d: "现在 / 已经离开", tier: "detail" as const }],
+  };
+  assert.ok(tagsOf(point).includes("loose-pf"));
+  assert.equal(findPitfallById(point, "loose-pf")?.right, "J'ai 20 ans.");
+  assert.equal(findRuleByTag(point, "loose-pf"), undefined);
+  assert.equal(tagTier(point, "loose-pf"), "advanced");
+  assert.equal(tagLabel(point, "loose-pf"), "J'ai 20 ans.");
+  // no host rule: the section is its layer, and the layer opens for it
+  assert.equal(sectionForTag(point, "loose-pf"), "tier-advanced");
+  assert.equal(tierForSection(point, sectionForTag(point, "loose-pf")), "advanced");
+  // a pitfall hung under a rule still goes to its rule
+  assert.equal(sectionForTag(point, "vous-non-ez"), "etre-avoir-aller-faire");
+  // neither a rule nor a layer: nowhere to go
+  const bare = { ...point, pitfalls: [{ id: "bare-pf", wrong: "a", right: "b", why: "c" }] };
+  assert.equal(sectionForTag(bare, "bare-pf"), undefined);
+});

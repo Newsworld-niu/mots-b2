@@ -19,7 +19,13 @@ import { logExam } from "../../store/essays";
 import { recordSprintResult } from "../../store/grammar";
 import { useStore } from "../../store/store";
 import { confirmAction } from "../../ui/ConfirmSheet";
-import { titleOf } from "./helpers";
+import { sectionHref, titleOf } from "./helpers";
+
+/** The point page at the rule a sprint item trains (any tag form: r1, or a rule id of a tiered point). */
+function sprintPointHref(data: GrammarData, pointId: string, tag: string | undefined) {
+  const point = data.points.find((p) => p.id === pointId);
+  return point ? sectionHref(point, tag) : `#/grammar?p=${encodeURIComponent(pointId)}`;
+}
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 
@@ -526,7 +532,7 @@ export function StructureSprint({
                         ) : null;
                       })()}
                       <p className="muted small">{r.item.why}</p>
-                      <a className="link small" href={`#/grammar?p=${r.item.point}${r.item.tag && /^r\d+$/.test(r.item.tag) ? `&section=${r.item.tag}` : ""}`}>
+                      <a className="link small" href={sprintPointHref(data, r.item.point, r.item.tag)}>
                         去练语法点：{titleOf(data, r.item.point)} <ArrowRight size={13} />
                       </a>
                     </li>

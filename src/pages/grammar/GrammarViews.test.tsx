@@ -7,6 +7,7 @@ import type { GrammarData } from "../../lib/grammar";
 import type { CardState } from "../../store/srs";
 import { flush, resetProgress, store } from "../../store/store";
 import { GRAMMAR_GROUPS_KEY } from "./catalog-groups";
+import { GRAMMAR_VIEW_KEY } from "./GrammarDecks";
 import { Overview } from "./GrammarViews";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
@@ -22,24 +23,27 @@ function renderOverview() {
   return render(<Overview data={data} tabs={<div />} onStart={() => {}} onDiscourse={() => {}} />);
 }
 
-const toggle = (key: string, view = "level") => {
+const toggle = (key: string, view = "category") => {
   const el = document.getElementById(`gram-toggle-${view}-${key}`);
   assert.ok(el, `toggle ${view}/${key} missing`);
   return el as HTMLButtonElement;
 };
-const panel = (key: string, view = "level") => {
+const panel = (key: string, view = "category") => {
   const el = document.getElementById(`gram-panel-${view}-${key}`);
   assert.ok(el, `panel ${view}/${key} missing`);
   return el as HTMLElement;
 };
-const expanded = (key: string, view = "level") => toggle(key, view).getAttribute("aria-expanded");
+const expanded = (key: string, view = "category") => toggle(key, view).getAttribute("aria-expanded");
 const savedGroups = () => JSON.parse(localStorage.getItem(GRAMMAR_GROUPS_KEY) ?? "{}");
+const CATS = ["tense", "pronoun", "determiner", "syntax", "clause", "preposition"];
+const inCat = (c: string) => data.points.filter((p) => p.category === c);
 
 beforeEach(() => {
   store.useDataset("francais-b2-lexicon");
   resetProgress();
   store.settings({ startLevel: 2 });
   localStorage.removeItem(GRAMMAR_GROUPS_KEY);
+  sessionStorage.clear();
 });
 
 afterEach(() => {
@@ -50,12 +54,17 @@ afterEach(() => {
   resetTestDom();
 });
 
-test("level groups render collapsed in start-level order with valid disclosure wiring", () => {
+test("topic groups are the default view, collapsed, with valid disclosure wiring and no level anywhere", () => {
   const { container } = renderOverview();
+  assert.equal(screen.getByRole("button", { name: "按专题" }).getAttribute("aria-pressed"), "true");
+  // no view by level, no level quick-jump, no level badge
+  assert.equal(screen.queryByRole("button", { name: "按等级" }), null);
+  assert.equal(screen.queryByRole("navigation", { name: "按等级直达" }), null);
+  assert.equal(container.querySelector(".gram-lv, .gram-level-jump"), null);
   const toggles = [...container.querySelectorAll<HTMLButtonElement>(".gram-group-toggle")];
   assert.deepEqual(
     toggles.map((t) => t.querySelector(".gram-group-title")?.textContent),
-    ["B1 · 当前起点", "B2", "A1", "A2"],
+    ["时态与语式", "代词与指代", "名词·冠词·配合", "句法结构与语序", "从句与逻辑连接", "介词搭配与辨析"],
   );
   for (const t of toggles) {
     assert.equal(t.getAttribute("aria-expanded"), "false");
@@ -65,43 +74,34 @@ test("level groups render collapsed in start-level order with valid disclosure w
     assert.ok(ul.hasAttribute("hidden"));
   }
   // collapsed groups show a preview and the started count
-  assert.match(toggle("A2").querySelector(".gram-group-meta")!.textContent!, /^0 \/ 10 已开始$/);
-  assert.ok(toggle("A2").querySelector(".gram-group-preview")?.textContent);
-  assert.ok(screen.getByText("共 4 组 · 已展开 0 组"));
+  assert.match(toggle("pronoun").querySelector(".gram-group-meta")!.textContent!, new RegExp(`^0 / ${inCat("pronoun").length} 已开始$`));
+  assert.ok(toggle("pronoun").querySelector(".gram-group-preview")?.textContent);
+  assert.ok(screen.getByText("共 6 组 · 已展开 0 组"));
+  // the recommendation names the point, never its level
+  const rec = container.querySelector(".gram-act-main a.btn-primary")!;
+  assert.match(rec.textContent!, /^推荐新学：/);
+  assert.doesNotMatch(rec.textContent!, /\b(?:A1|A2|B1|B2)\b/);
+});
+
+test("an older stored « 按等级 » view falls back to the topics", () => {
+  sessionStorage.setItem(GRAMMAR_VIEW_KEY, "level");
+  renderOverview();
+  assert.equal(screen.getByRole("button", { name: "按专题" }).getAttribute("aria-pressed"), "true");
+  assert.ok(document.getElementById("gram-toggle-category-tense"));
 });
 
 test("toggling a group opens it and persists the choice", () => {
   renderOverview();
-  fireEvent.click(toggle("A2"));
-  assert.equal(expanded("A2"), "true");
-  assert.equal(panel("A2").hasAttribute("hidden"), false);
-  assert.equal(panel("A2").querySelectorAll(".gram-card").length, 10);
-  assert.equal(toggle("A2").querySelector(".gram-group-preview"), null);
-  assert.deepEqual(savedGroups(), { level: { A2: true } });
+  fireEvent.click(toggle("pronoun"));
+  assert.equal(expanded("pronoun"), "true");
+  assert.equal(panel("pronoun").hasAttribute("hidden"), false);
+  assert.equal(panel("pronoun").querySelectorAll(".gram-card").length, inCat("pronoun").length);
+  assert.equal(toggle("pronoun").querySelector(".gram-group-preview"), null);
+  assert.deepEqual(savedGroups(), { category: { pronoun: true } });
 
-  fireEvent.click(toggle("A2"));
-  assert.equal(expanded("A2"), "false");
-  assert.deepEqual(savedGroups(), { level: { A2: false } });
-});
-
-test("level quick-jump from another view switches back, opens the level and focuses its toggle", async () => {
-  renderOverview();
-  fireEvent.click(screen.getByRole("button", { name: "按专题" }));
-  assert.equal(document.getElementById("gram-toggle-level-A2"), null);
-  assert.ok(document.querySelector("[id^='gram-toggle-category-']"));
-
-  const nav = screen.getByRole("navigation", { name: "按等级直达" });
-  const jumpLabels = within(nav)
-    .getAllByRole("button")
-    .map((b) => b.getAttribute("aria-label"));
-  assert.deepEqual(jumpLabels, ["直达 A1，共 11 项", "直达 A2，共 10 项", "直达 B1（当前起点），共 22 项", "直达 B2，共 23 项"]);
-
-  fireEvent.click(within(nav).getByRole("button", { name: /^直达 A2/ }));
-  assert.equal(screen.getByRole("button", { name: "按等级" }).getAttribute("aria-pressed"), "true");
-  assert.equal(expanded("A2"), "true");
-  assert.equal(panel("A2").hasAttribute("hidden"), false);
-  await waitFor(() => assert.equal(document.activeElement?.id, "gram-toggle-level-A2"));
-  assert.deepEqual(savedGroups(), { level: { A2: true } });
+  fireEvent.click(toggle("pronoun"));
+  assert.equal(expanded("pronoun"), "false");
+  assert.deepEqual(savedGroups(), { category: { pronoun: false } });
 });
 
 test("expand all / collapse all toggle every group and disable themselves", () => {
@@ -111,87 +111,65 @@ test("expand all / collapse all toggle every group and disable themselves", () =
   assert.equal(collapseBtn.disabled, true);
 
   fireEvent.click(expandBtn);
-  for (const lv of ["A1", "A2", "B1", "B2"]) assert.equal(expanded(lv), "true");
+  for (const c of CATS) assert.equal(expanded(c), "true");
   assert.equal(expandBtn.disabled, true);
   assert.equal(collapseBtn.disabled, false);
   assert.equal(document.querySelectorAll(".gram-list:not([hidden]) .gram-card").length, data.points.length);
+  // no card carries a level badge
+  assert.equal(document.querySelector(".gram-card .gram-lv"), null);
+  for (const c of document.querySelectorAll(".gram-card-top")) assert.doesNotMatch(c.textContent!, /^(?:A1|A2|B1|B2)/);
 
   fireEvent.click(collapseBtn);
-  for (const lv of ["A1", "A2", "B1", "B2"]) assert.equal(expanded(lv), "false");
+  for (const c of CATS) assert.equal(expanded(c), "false");
   assert.equal(collapseBtn.disabled, true);
   assert.equal(expandBtn.disabled, false);
 });
 
 test("search auto-expands matching groups and clearing restores the saved state", () => {
   renderOverview();
-  fireEvent.click(toggle("A2"));
-  assert.deepEqual(savedGroups(), { level: { A2: true } });
+  fireEvent.click(toggle("pronoun"));
+  assert.deepEqual(savedGroups(), { category: { pronoun: true } });
 
   const input = screen.getByRole("searchbox", { name: "搜索语法点" });
   fireEvent.change(input, { target: { value: "subjonctif" } });
-  assert.equal(expanded("B1"), "true");
-  assert.match(toggle("B1").querySelector(".gram-group-meta")!.textContent!, /^匹配 \d+ 个$/);
+  assert.equal(expanded("tense"), "true");
+  assert.match(toggle("tense").querySelector(".gram-group-meta")!.textContent!, /^匹配 \d+ 个$/);
   const count = Number(/找到 (\d+) 个语法点/.exec(document.querySelector(".gram-search-count")!.textContent!)![1]);
   assert.equal(count, document.querySelectorAll(".gram-list .gram-card").length);
 
   // closing a group during search only affects this search
-  fireEvent.click(toggle("B1"));
-  assert.equal(expanded("B1"), "false");
-  assert.deepEqual(savedGroups(), { level: { A2: true } });
+  fireEvent.click(toggle("tense"));
+  assert.equal(expanded("tense"), "false");
+  assert.deepEqual(savedGroups(), { category: { pronoun: true } });
 
   fireEvent.click(screen.getByRole("button", { name: "清空搜索" }));
-  assert.equal(expanded("A2"), "true");
-  for (const lv of ["A1", "B1", "B2"]) assert.equal(expanded(lv), "false");
-  assert.deepEqual(savedGroups(), { level: { A2: true } });
+  assert.equal(expanded("pronoun"), "true");
+  for (const c of CATS.filter((x) => x !== "pronoun")) assert.equal(expanded(c), "false");
+  assert.deepEqual(savedGroups(), { category: { pronoun: true } });
 
   // the same query again starts fresh: every match open; backspacing to empty also restores saved state
   fireEvent.change(input, { target: { value: "subjonctif" } });
-  assert.equal(expanded("B1"), "true");
+  assert.equal(expanded("tense"), "true");
   fireEvent.change(input, { target: { value: "" } });
-  assert.equal(expanded("A2"), "true");
-  assert.equal(expanded("B1"), "false");
-});
-
-test("level quick-jump during search preserves matching search or clears non-matching search cleanly", async () => {
-  renderOverview();
-  fireEvent.click(toggle("B1"));
-  assert.deepEqual(savedGroups(), { level: { B1: true } });
-
-  const input = screen.getByRole("searchbox", { name: "搜索语法点" }) as HTMLInputElement;
-  const nav = screen.getByRole("navigation", { name: "按等级直达" });
-  fireEvent.click(screen.getByRole("button", { name: "按专题" }));
-  fireEvent.change(input, { target: { value: "subjonctif" } });
-
-  // Jump to B2 (has matches for "subjonctif"): switches to level view, keeps query, does not overwrite saved overrides
-  fireEvent.click(within(nav).getByRole("button", { name: /^直达 B2/ }));
-  assert.equal(input.value, "subjonctif");
-  assert.equal(expanded("B2"), "true");
-  assert.deepEqual(savedGroups(), { level: { B1: true } });
-
-  // Jump to A1 (0 matches for "subjonctif"): clears query, opens A1, focuses toggle, and keeps prior B1 choice
-  fireEvent.click(within(nav).getByRole("button", { name: /^直达 A1/ }));
-  assert.equal(input.value, "");
-  assert.equal(expanded("A1"), "true");
-  assert.equal(expanded("B1"), "true");
-  await waitFor(() => assert.equal(document.activeElement?.id, "gram-toggle-level-A1"));
-  assert.deepEqual(savedGroups(), { level: { B1: true, A1: true } });
+  assert.equal(expanded("pronoun"), "true");
+  assert.equal(expanded("tense"), "false");
 });
 
 test("todo view opens 该复习了 by default, exposes due badge to assistive tech, and opens 还没掌握 when it leads", () => {
-  const dueId = data.points.find((p) => p.level === "A1")!.id;
+  const dueId = data.points.find((p) => p.category === "determiner")!.id;
   setGram({ [dueId]: card(Date.now() - DAY) });
   const { unmount } = renderOverview();
   fireEvent.click(screen.getByRole("button", { name: "待复习" }));
   assert.equal(expanded("due", "todo"), "true");
   assert.equal(expanded("new", "todo"), "false");
   assert.match(toggle("due", "todo").querySelector(".gram-group-meta")!.textContent!, /^到期或作文里又错了 · 1 个$/);
-  // no due badge inside the todo view, but the level view exposes it in the accessible button name
+  // no due badge inside the todo view, but the topic view exposes it in the accessible button name
   assert.equal(document.querySelector(".gram-group-due"), null);
-  fireEvent.click(screen.getByRole("button", { name: "按等级" }));
-  const dueBadge = toggle("A1").querySelector(".gram-group-due");
+  fireEvent.click(screen.getByRole("button", { name: "按专题" }));
+  const dueBadge = toggle("determiner").querySelector(".gram-group-due");
   assert.equal(dueBadge?.textContent, "1 待复习");
   assert.equal(dueBadge?.hasAttribute("aria-hidden"), false);
-  assert.ok(screen.getByRole("button", { name: /A1.*1 待复习/ }));
+  assert.ok(screen.getByRole("button", { name: /名词·冠词·配合.*1 待复习/ }));
   unmount();
 
   // When no point is due, a weak point leads todo view and opens by default while new stays collapsed
@@ -210,6 +188,24 @@ test("todo view opens 该复习了 by default, exposes due badge to assistive te
   assert.equal(expanded("new", "todo"), "false");
 });
 
+test("an old r0 statistic of present (now a tiered point) still makes present weak, under its new rule", () => {
+  act(() =>
+    store.progress((p) => ({
+      ...p,
+      gram: { present: card(Date.now() + 5 * DAY) },
+      gramTags: { "present|r0": { n: 6, w: 5 } },
+    })),
+  );
+  renderOverview();
+  const box = document.querySelector(".gram-weak-box")!;
+  assert.ok(box, "weak box missing");
+  const link = within(box as HTMLElement).getByRole("link", { name: "-er 动词的基本变位" });
+  assert.equal(link.getAttribute("href"), "#/grammar?p=present&section=er-basic");
+  fireEvent.click(screen.getByRole("button", { name: "待复习" }));
+  assert.equal(expanded("weak", "todo"), "true");
+  assert.ok(panel("weak", "todo").querySelector('a[href="#/grammar?p=present"]'));
+});
+
 test("todo search counts only points in the todo groups", () => {
   const [dueP, ...rest] = data.points;
   setGram({ [dueP.id]: card(Date.now() - DAY), ...Object.fromEntries(rest.map((p) => [p.id, card(Date.now() + 10 * DAY)])) });
@@ -217,7 +213,7 @@ test("todo search counts only points in the todo groups", () => {
   fireEvent.click(screen.getByRole("button", { name: "待复习" }));
   fireEvent.change(screen.getByRole("searchbox", { name: "搜索语法点" }), { target: { value: "subjonctif" } });
   assert.ok(screen.getByText("找到 0 个语法点"));
-  assert.ok(screen.getByText("待复习中没有匹配的语法点，可切到「按等级」或「按专题」查看。"));
+  assert.ok(screen.getByText("待复习中没有匹配的语法点，可切到「按专题」查看。"));
   assert.equal(screen.queryByRole("group", { name: "分组展开控制" }), null);
 });
 
@@ -226,7 +222,7 @@ test("overview layout: head tool bar, three entries in 今天练什么, 语篇�
   renderOverview();
   const headBar = document.querySelector(".page-head > .gram-head-bar");
   assert.ok(headBar, "head tool bar missing");
-  assert.ok(headBar.querySelector('nav.gram-level-jump[aria-label="按等级直达"]'));
+  assert.equal(headBar.querySelector("nav.gram-level-jump"), null);
   assert.ok(headBar.querySelector('.gram-own-tools[role="group"][aria-label="添加自己的语法"]'));
 
   const actions = screen.getByRole("region", { name: "今天练什么" });

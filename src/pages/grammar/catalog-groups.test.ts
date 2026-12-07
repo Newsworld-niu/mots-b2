@@ -45,9 +45,13 @@ afterEach(() => {
   Object.defineProperty(globalThis, "localStorage", { value: saved, configurable: true, writable: true });
 });
 
-test("defaultGroupOpen: level and category groups start collapsed", () => {
-  for (const lv of ["A1", "A2", "B1", "B2"]) assert.equal(defaultGroupOpen("level", lv, "B1"), false);
-  for (const c of ["tense", "pronoun", "other"]) assert.equal(defaultGroupOpen("category", c, "tense"), false);
+test("defaultGroupOpen: category groups start collapsed", () => {
+  for (const c of ["tense", "pronoun", "syntax", "other"]) assert.equal(defaultGroupOpen("category", c, "tense"), false);
+});
+
+test("the old « level » view is gone: its stored choices are dropped, the others kept", () => {
+  mem.setItem(GRAMMAR_GROUPS_KEY, JSON.stringify({ level: { A1: true, B2: false }, category: { tense: true }, todo: { new: true } }));
+  assert.deepEqual(readGroupOpenOverrides(), { category: { tense: true }, todo: { new: true } });
 });
 
 test("defaultGroupOpen: todo opens due, weak only when it leads, never new", () => {
@@ -60,7 +64,7 @@ test("defaultGroupOpen: todo opens due, weak only when it leads, never new", () 
 });
 
 test("read/write overrides round-trip", () => {
-  const o: GroupOpenOverrides = { level: { A2: true, B1: false }, todo: { new: true } };
+  const o: GroupOpenOverrides = { category: { pronoun: true, syntax: false }, todo: { new: true } };
   writeGroupOpenOverrides(o);
   assert.deepEqual(readGroupOpenOverrides(), o);
   assert.deepEqual(JSON.parse(mem.getItem(GRAMMAR_GROUPS_KEY)!), o);
@@ -76,55 +80,56 @@ test("readGroupOpenOverrides survives missing storage, malformed JSON and non-ob
   assert.deepEqual(readGroupOpenOverrides(), {});
   Object.defineProperty(globalThis, "localStorage", { value: undefined, configurable: true, writable: true });
   assert.deepEqual(readGroupOpenOverrides(), {});
-  assert.doesNotThrow(() => writeGroupOpenOverrides({ level: { A1: true } }));
+  assert.doesNotThrow(() => writeGroupOpenOverrides({ category: { tense: true } }));
 });
 
 test("writeGroupOpenOverrides swallows quota errors", () => {
   mem.throwOnSet = true;
-  assert.doesNotThrow(() => writeGroupOpenOverrides({ level: { A1: true } }));
+  assert.doesNotThrow(() => writeGroupOpenOverrides({ category: { tense: true } }));
 });
 
 test("sanitize drops non-boolean values, unknown views and caps keys per view", () => {
   mem.setItem(
     GRAMMAR_GROUPS_KEY,
-    JSON.stringify({ level: { A1: true, A2: "yes", B1: 1, B2: false }, category: [true], todo: null, bogus: { x: true } }),
+    JSON.stringify({ category: { tense: true, pronoun: "yes", syntax: 1, clause: false }, todo: [true], bogus: { x: true } }),
   );
-  assert.deepEqual(readGroupOpenOverrides(), { level: { A1: true, B2: false } });
+  assert.deepEqual(readGroupOpenOverrides(), { category: { tense: true, clause: false } });
 
   const many = Object.fromEntries(Array.from({ length: 50 }, (_, i) => [`k${i}`, true]));
-  const clean = sanitizeGroupOpenOverrides({ category: many, level: { ...many, A2: true } });
-  assert.equal(Object.keys(clean.category ?? {}).length, 32);
+  const clean = sanitizeGroupOpenOverrides({ todo: many, category: { ...many, pronoun: true } });
+  assert.equal(Object.keys(clean.todo ?? {}).length, 32);
   // known keys are never crowded out by obsolete unknown keys
-  assert.equal(clean.level?.A2, true);
+  assert.equal(Object.keys(clean.category ?? {}).length, 32);
+  assert.equal(clean.category?.pronoun, true);
 });
 
 test("sanitize rejects Object.prototype keys and accepts null-prototype objects", () => {
-  mem.setItem(GRAMMAR_GROUPS_KEY, '{"level":{"__proto__":true,"constructor":true,"toString":true,"A2":true}}');
+  mem.setItem(GRAMMAR_GROUPS_KEY, '{"category":{"__proto__":true,"constructor":true,"toString":true,"pronoun":true}}');
   const parsed = readGroupOpenOverrides();
-  assert.deepEqual(parsed, { level: { A2: true } });
+  assert.deepEqual(parsed, { category: { pronoun: true } });
 
   const nullProto = Object.assign(Object.create(null), {
-    level: Object.assign(Object.create(null), { A1: true }),
+    category: Object.assign(Object.create(null), { tense: true }),
   });
-  assert.deepEqual(sanitizeGroupOpenOverrides(nullProto), { level: { A1: true } });
+  assert.deepEqual(sanitizeGroupOpenOverrides(nullProto), { category: { tense: true } });
 
   // inherited keys never masquerade as booleans in isCatalogGroupOpen
   assert.equal(
-    isCatalogGroupOpen({ view: "level", groupKey: "toString", isSearching: false, overrides: { level: {} } }),
+    isCatalogGroupOpen({ view: "category", groupKey: "toString", isSearching: false, overrides: { category: {} } }),
     false,
   );
   assert.equal(
-    isCatalogGroupOpen({ view: "level", groupKey: "toString", isSearching: true, overrides: {}, searchOverrides: {} }),
+    isCatalogGroupOpen({ view: "category", groupKey: "toString", isSearching: true, overrides: {}, searchOverrides: {} }),
     true,
   );
 });
 
 test("mergeGroupOpenOverrides preserves another tab's saved choices", () => {
-  // Tab 1 saved A2: true in storage after Tab 2 mounted with empty state
-  writeGroupOpenOverrides({ level: { A2: true }, todo: { new: false } });
-  const tab2Next = mergeGroupOpenOverrides({}, "level", { B1: true });
-  assert.deepEqual(tab2Next, { level: { A2: true, B1: true }, todo: { new: false } });
-  assert.deepEqual(readGroupOpenOverrides(), { level: { A2: true, B1: true }, todo: { new: false } });
+  // Tab 1 saved pronoun: true in storage after Tab 2 mounted with empty state
+  writeGroupOpenOverrides({ category: { pronoun: true }, todo: { new: false } });
+  const tab2Next = mergeGroupOpenOverrides({}, "category", { syntax: true });
+  assert.deepEqual(tab2Next, { category: { pronoun: true, syntax: true }, todo: { new: false } });
+  assert.deepEqual(readGroupOpenOverrides(), { category: { pronoun: true, syntax: true }, todo: { new: false } });
 });
 
 test("customizing only `new` keeps a future `due` group auto-open", () => {
@@ -135,25 +140,25 @@ test("customizing only `new` keeps a future `due` group auto-open", () => {
 });
 
 test("isCatalogGroupOpen: overrides win over defaults outside search", () => {
-  const overrides: GroupOpenOverrides = { level: { A2: true }, todo: { due: false } };
-  const base = { firstGroupKey: "B1", isSearching: false, overrides };
-  assert.equal(isCatalogGroupOpen({ ...base, view: "level", groupKey: "A2" }), true);
-  assert.equal(isCatalogGroupOpen({ ...base, view: "level", groupKey: "B1" }), false);
+  const overrides: GroupOpenOverrides = { category: { pronoun: true }, todo: { due: false } };
+  const base = { firstGroupKey: "syntax", isSearching: false, overrides };
+  assert.equal(isCatalogGroupOpen({ ...base, view: "category", groupKey: "pronoun" }), true);
+  assert.equal(isCatalogGroupOpen({ ...base, view: "category", groupKey: "syntax" }), false);
   assert.equal(isCatalogGroupOpen({ ...base, view: "todo", groupKey: "due", firstGroupKey: "due" }), false);
   // a view's overrides do not leak into another view
-  assert.equal(isCatalogGroupOpen({ ...base, view: "category", groupKey: "A2" }), false);
+  assert.equal(isCatalogGroupOpen({ ...base, view: "todo", groupKey: "pronoun" }), false);
 });
 
 test("isCatalogGroupOpen: search opens every group, respects search toggles, leaves overrides untouched", () => {
-  const overrides: GroupOpenOverrides = { level: { A2: true } };
+  const overrides: GroupOpenOverrides = { category: { pronoun: true } };
   const snapshot = JSON.stringify(overrides);
-  const search = { view: "level" as const, isSearching: true, overrides };
-  assert.equal(isCatalogGroupOpen({ ...search, groupKey: "B1" }), true);
-  assert.equal(isCatalogGroupOpen({ ...search, groupKey: "A2", searchOverrides: { A2: false } }), false);
-  assert.equal(isCatalogGroupOpen({ ...search, groupKey: "B1", searchOverrides: { A2: false } }), true);
+  const search = { view: "category" as const, isSearching: true, overrides };
+  assert.equal(isCatalogGroupOpen({ ...search, groupKey: "syntax" }), true);
+  assert.equal(isCatalogGroupOpen({ ...search, groupKey: "pronoun", searchOverrides: { pronoun: false } }), false);
+  assert.equal(isCatalogGroupOpen({ ...search, groupKey: "syntax", searchOverrides: { pronoun: false } }), true);
   // search ends: the saved state comes back as it was
-  assert.equal(isCatalogGroupOpen({ ...search, isSearching: false, groupKey: "A2", searchOverrides: { A2: false } }), true);
-  assert.equal(isCatalogGroupOpen({ ...search, isSearching: false, groupKey: "B1", searchOverrides: { B1: true } }), false);
+  assert.equal(isCatalogGroupOpen({ ...search, isSearching: false, groupKey: "pronoun", searchOverrides: { pronoun: false } }), true);
+  assert.equal(isCatalogGroupOpen({ ...search, isSearching: false, groupKey: "syntax", searchOverrides: { syntax: true } }), false);
   assert.equal(JSON.stringify(overrides), snapshot);
 });
 
