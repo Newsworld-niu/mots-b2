@@ -194,6 +194,7 @@ export interface CardHeavyCommit {
   datasetId: string;
   /** Drop every record of the dataset and write `puts` instead (a migration, an import, a reset). */
   replace?: boolean;
+  expectRev?: number;
   puts?: { kind: CardHeavyKind; id: string; fields: CardHeavyFields }[];
   /** Field changes (not with `replace`). */
   changes?: CardHeavyChange[];
@@ -231,7 +232,7 @@ export type CardHeavyCommitResult =
       all?: CardHeavyRecord[];
     }
   /** `jobRejected`: nothing written, the stored job is no longer the one `jobGuard` expected. */
-  | { ok: false; stale?: boolean; jobRejected?: boolean };
+  | { ok: false; stale?: boolean; conflict?: boolean; jobRejected?: boolean };
 
 export type CardHeavyRead = { ok: true; records: CardHeavyRecord[]; meta: CardHeavyMeta | null } | { ok: false };
 

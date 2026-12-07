@@ -112,9 +112,10 @@ export function planCardHeavyCommit(
   op: CardHeavyCommit,
   meta: CardHeavyMeta | null,
   stored: (key: string) => CardHeavyRecord | null,
-): { stale: true } | { stale: false; rev: number; bump: boolean; puts: CardHeavyRecord[]; deletes: string[]; records: CardHeavyCommitted[]; meta: CardHeavyMeta | null } {
+): { stale: true; conflict?: boolean } | { stale: false; rev: number; bump: boolean; puts: CardHeavyRecord[]; deletes: string[]; records: CardHeavyCommitted[]; meta: CardHeavyMeta | null } {
   if ((meta?.replacedAt ?? 0) > op.replacedAt) return { stale: true };
   const storedRev = meta?.rev ?? 0;
+  if (op.replace && (meta?.replacedAt ?? 0) === op.replacedAt && op.expectRev !== undefined && op.expectRev !== storedRev) return { stale: true, conflict: true };
   const bump = !!op.replace || !!op.changes?.length;
   const rev = bump ? Math.max(storedRev, op.minRev) + 1 : storedRev;
   const puts: CardHeavyRecord[] = [];
@@ -266,6 +267,7 @@ export const idbCardHeavyBackend: CardHeavyBackend = {
   async commit(op) {
     const stores = op.job === undefined ? [CARDS, META] : [CARDS, META, JOBS];
     let stale = false;
+    let conflict = false;
     let rejected = false;
     const r = await inTx<CardHeavyCommitResult>(stores, "readwrite", (t, done) => {
       const cards = t.objectStore(CARDS);
@@ -306,7 +308,8 @@ export const idbCardHeavyBackend: CardHeavyBackend = {
           }
           const plan = planCardHeavyCommit(op, meta, (k) => found.get(k) ?? null);
           if (plan.stale) {
-            stale = true;
+            conflict = !!plan.conflict;
+            stale = !conflict;
             t.abort();
             return;
           }
@@ -350,7 +353,7 @@ export const idbCardHeavyBackend: CardHeavyBackend = {
         }
       };
     });
-    if (!r.ok) return { ok: false, ...(stale ? { stale: true } : {}), ...(rejected ? { jobRejected: true } : {}) };
+    if (!r.ok) return { ok: false, ...(stale ? { stale: true } : {}), ...(conflict ? { conflict: true } : {}), ...(rejected ? { jobRejected: true } : {}) };
     return r.value;
   },
   async loadJob(datasetId) {
@@ -424,7 +427,7 @@ export function createMemoryCardHeavyBackend() {
       // a guarded job no longer the stored one: nothing of the write goes through
       if (op.job !== undefined && op.jobGuard && !jobGuardOk(jobs.get(op.datasetId) ?? null, op.jobGuard)) return { ok: false, jobRejected: true };
       const plan = planCardHeavyCommit(op, m, (k) => cards.get(k) ?? null);
-      if (plan.stale) return { ok: false, stale: true };
+      if (plan.stale) return plan.conflict ? { ok: false, conflict: true } : { ok: false, stale: true };
       commits++;
       if (op.replace) for (const k of [...cards.keys()]) if (k.startsWith(`${op.datasetId}:`)) cards.delete(k);
       for (const k of plan.deletes) cards.delete(k);
@@ -472,6 +475,7 @@ const indexOf = (idx: CardHeavyIndex, kind: CardHeavyKind) => (kind === "e" ? id
 export function cardHeavyConsistent(p: Progress, res: { records: CardHeavyRecord[]; meta: CardHeavyMeta | null }, index: CardHeavyIndex): boolean {
   const listed: [CardHeavyKind, string, number][] = [];
   for (const kind of ["e", "c"] as const) for (const [id, hv] of Object.entries(indexOf(index, kind) ?? {})) listed.push([kind, id, hv]);
+  if (res.meta && (res.meta.replacedAt ?? 0) !== (p.replacedAt ?? 0)) return false;
   if (!listed.length) return true;
   const m = res.meta;
   if (!m || m.rev < index.rev || (m.replacedAt ?? 0) < (p.replacedAt ?? 0)) return false;
@@ -510,7 +514,7 @@ export function mergeHydratedCards(
   index: CardHeavyIndex | null,
   fallbackRev: number | null = null,
 ): { progress: Progress; index: CardHeavyIndex; recovered: boolean; orphans: { key: string; hv: number }[] } {
-  const sameGeneration = (res.meta?.replacedAt ?? 0) >= (p.replacedAt ?? 0);
+  const sameGeneration = (res.meta?.replacedAt ?? 0) === (p.replacedAt ?? 0);
   let edits = p.edits;
   let custom = p.custom;
   let editsCopied = false;
@@ -521,6 +525,13 @@ export function mergeHydratedCards(
   const seen = new Set<string>();
   let maxHv = 0;
   for (const rec of res.records) {
+    if (!index && !sameGeneration) continue;
+    if (rec.kind === "c" && !custom?.[rec.id]) {
+      if (index && p.tombstones?.[`custom:${rec.id}`] !== undefined && index.c?.[rec.id] === undefined && rec.hv <= index.rev) {
+        orphans.push({ key: rec.key, hv: rec.hv });
+      }
+      continue;
+    }
     maxHv = Math.max(maxHv, rec.hv);
     seen.add(`${rec.kind}:${rec.id}`);
     if (index) {
@@ -534,18 +545,18 @@ export function mergeHydratedCards(
         if (rec.kind === "e") idx.e = { ...(idx.e ?? {}), [rec.id]: rec.hv };
         else idx.c = { ...(idx.c ?? {}), [rec.id]: rec.hv };
       }
-    } else if (!sameGeneration || (fallbackRev !== null && rec.hv <= fallbackRev)) {
-      continue;
+    } else {
+      (idx[rec.kind] ??= {})[rec.id] = rec.hv;
+      if (fallbackRev !== null && rec.hv <= fallbackRev) continue;
     }
-    // field by field: the stored fields first, then every field progress holds (the older, whole format may hold
-    // some of a card's fields while the database holds others: both stay; `fam: []` counts as held)
+    // Stored fields win overlaps. The whole copy may also supply fields absent from IDB.
     if (rec.kind === "e") {
       const mem = edits?.[rec.id];
       if (!editsCopied) {
         edits = { ...(edits ?? {}) };
         editsCopied = true;
       }
-      edits![rec.id] = withDefined(rec.fields, mem) as WordEdit;
+      edits![rec.id] = withDefined(mem ?? {}, rec.fields) as WordEdit;
     } else {
       const mem = custom?.[rec.id];
       if (!mem) continue;
@@ -553,7 +564,7 @@ export function mergeHydratedCards(
         custom = { ...(custom ?? {}) };
         customCopied = true;
       }
-      custom![rec.id] = withDefined(rec.fields, mem) as unknown as CustomWord;
+      custom![rec.id] = withDefined(mem, rec.fields) as unknown as CustomWord;
     }
   }
   if (index) {
@@ -570,7 +581,7 @@ export function mergeHydratedCards(
     }
   }
   const progress = editsCopied || customCopied ? { ...p, ...(edits ? { edits } : {}), ...(custom ? { custom } : {}) } : p;
-  return { progress, index: { ...idx, rev: Math.max(idx.rev, res.meta?.rev ?? 0, maxHv) }, recovered, orphans };
+  return { progress, index: { ...idx, rev: Math.max(idx.rev, index || sameGeneration ? res.meta?.rev ?? 0 : 0, maxHv) }, recovered, orphans };
 }
 
 /**
@@ -645,6 +656,7 @@ export function reattachCards(
   known: CardHeavyIndex,
   base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>,
   unseen?: ReadonlySet<string>,
+  legacy?: { fallbackRev: number | null; pending: ReadonlyMap<string, unknown> },
 ): { progress: Progress; index: CardHeavyIndex; resave: boolean; fetch: { kind: CardHeavyKind; id: string }[] } {
   let resave = false;
   const fetch: { kind: CardHeavyKind; id: string }[] = [];
@@ -670,9 +682,26 @@ export function reattachCards(
       const dirty = local !== b && (local !== undefined || inBase) && !sameCardHeavy(localHeavy, extractCardHeavy(kind, b));
       if (dirty) resave = true;
       // an own word the merge dropped (deleted in either tab): nothing of it stays
-      if (kind === "c" && !light) continue;
+      if (kind === "c" && !light) {
+        if (b && merged.tombstones?.[`custom:${id}`] !== undefined) resave = true;
+        continue;
+      }
       const t = theirs[id];
       const o = ours[id];
+      if (legacy) {
+        const baseHeavy = extractCardHeavy(kind, b);
+        const incoming = extractCardHeavy(kind, light);
+        const revision = legacy.fallbackRev;
+        const protectedCard = legacy.pending.has(`${kind}:${id}`) || (kind === "c" && unseen?.has(id)) || (revision !== null && o !== undefined && o > revision);
+        const remote = revision === null ? { ...incoming, ...baseHeavy } : incoming;
+        const fields = protectedCard ? localHeavy : rebaseCardHeavy(kind, localHeavy, baseHeavy, remote).fields;
+        const value = { ...(light && stripCardHeavy(kind, light)), ...fields };
+        if (Object.keys(value).length) next[id] = value;
+        else delete next[id];
+        if (o !== undefined) nextIdx[id] = o;
+        resave = true;
+        continue;
+      }
       const withLocal = () => {
         if (localHeavy) next[id] = { ...(light ?? {}), ...localHeavy } as WordEdit;
         else if (light === undefined) delete next[id];
@@ -701,7 +730,7 @@ export function reattachCards(
       if (o !== undefined && (t !== undefined || o > index.rev)) {
         // the version this tab has (or one the other tab cannot have seen yet)
         nextIdx[id] = o;
-        if (t === undefined) resave = true;
+        if (t === undefined || o > t) resave = true;
         withLocal();
         if (!dirty && local && next[id]) kb.set(id, next[id]);
         continue;
@@ -711,6 +740,7 @@ export function reattachCards(
         next[id] = { ...(light ?? {}), ...localHeavy } as WordEdit;
         continue;
       }
+      if (t !== undefined) resave = true;
       // gone (deleted in the other tab, or here and already saved)
       if (light === undefined) delete next[id];
       if (o !== undefined || inBase) {
@@ -779,28 +809,103 @@ export function heavyChangesOf(
  * index becomes what it holds and the cards changed there are read in. `progress`: the new progress when cards came
  * back (null: unchanged); `resave`: a field of this tab's stayed that the database lacks.
  */
+export type CardHeavyPatch = Omit<CardHeavyChange, "baseHv">;
+type CardBases = Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>;
+
+export function captureHeavyPatch(base: CardBases, p: Progress): CardHeavyPatch[] {
+  return heavyChangesOf({ v: 1, rev: 0 }, base, p);
+}
+
+export function applyHeavyPatch(p: Progress, patches: CardHeavyPatch[]): Progress {
+  if (!patches.length) return p;
+  const edits = { ...p.edits };
+  const custom = { ...p.custom };
+  for (const { kind, id, set, unset } of patches) {
+    if (kind === "c" && !custom[id]) continue;
+    const cards = kind === "e" ? edits : custom;
+    const value = { ...cards[id], ...set };
+    for (const key of unset) delete value[key];
+    if (kind === "c") custom[id] = value as CustomWord;
+    else if (Object.keys(value).length) edits[id] = value;
+    else delete edits[id];
+  }
+  const out = { ...p, edits, custom } as Progress;
+  if (!Object.keys(edits).length) delete out.edits;
+  if (!Object.keys(custom).length) delete out.custom;
+  return out;
+}
+
+export function planLegacyConflictChanges(p: Progress, base: CardBases, initial: CardHeavyRecord[], latest: CardHeavyRecord[], latestRev = 0) {
+  const before = new Map(initial.map(r => [r.key, r]));
+  const after = new Map(latest.map(r => [r.key, r]));
+  const changes: CardHeavyChange[] = [];
+  const records: CardHeavyCommitted[] = [];
+  for (const kind of ["e", "c"] as const) {
+    const cards = kind === "e" ? p.edits : p.custom;
+    const ids = new Set([...Object.keys(cards ?? {}), ...initial.concat(latest).filter(r => r.kind === kind).map(r => r.id)]);
+    for (const id of ids) {
+      const key = cardHeavyKey(p.datasetId, kind, id);
+      const old = before.get(key);
+      const current = after.get(key);
+      const ours = extractCardHeavy(kind, cards?.[id]);
+      if (kind === "c" && !cards?.[id] && p.tombstones?.[`custom:${id}`] === undefined) continue;
+      let target = ours;
+      if ((kind === "c" && !cards?.[id]) || (old && !current)) target = null;
+      else if (current && current.hv !== old?.hv) {
+        const remote = rebaseCardHeavy(kind, current.fields, old?.fields ?? null, ours).fields;
+        target = rebaseCardHeavy(kind, ours, extractCardHeavy(kind, base[kind].get(id)), remote).fields;
+      }
+      const delta = diffCardHeavy(kind, current?.fields ?? null, target);
+      if (delta) changes.push({ kind, id, ...delta, baseHv: current?.hv });
+      else records.push({ kind, id, hv: current?.hv ?? latestRev, fields: current?.fields ?? null });
+    }
+  }
+  return { changes, records };
+}
+
 export function applyCommitResult(
   prevIndex: CardHeavyIndex,
   p: Progress,
   cur: Progress,
   res: Extract<CardHeavyCommitResult, { ok: true }>,
   replace: boolean,
+  curBase?: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>,
+  startIndex: CardHeavyIndex = prevIndex,
+  unseenCustom?: ReadonlySet<string>,
 ): { index: CardHeavyIndex; base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>>; progress: Progress | null; resave: boolean } {
-  const e: Record<string, number> = replace ? {} : { ...(prevIndex.e ?? {}) };
-  const cc: Record<string, number> = replace ? {} : { ...(prevIndex.c ?? {}) };
+  const afterReplace = replace && startIndex !== prevIndex && prevIndex.rev > res.rev;
+  function retained(kind: CardHeavyKind): Record<string, number> {
+    if (!replace) return { ...prevIndex[kind] };
+    if (!afterReplace) return {};
+    return Object.fromEntries(Object.entries(prevIndex[kind] ?? {}).filter(([, hv]) => hv > res.rev));
+  }
+  const e = retained("e");
+  const cc = retained("c");
+  const superseded = (kind: CardHeavyKind, id: string, hv: number) => {
+    if ((replace && !afterReplace) || startIndex === prevIndex) return false;
+    const current = prevIndex[kind]?.[id];
+    return current !== undefined ? current > hv : prevIndex.rev > hv && (kind === "e" || !cur.custom?.[id] || !unseenCustom?.has(id));
+  };
   for (const r of res.records) {
+    if (superseded(r.kind, r.id, r.hv)) continue;
+    if (r.kind === "c" && r.fields && !p.custom?.[r.id] && !cur.custom?.[r.id]) continue;
     const m = r.kind === "e" ? e : cc;
     if (r.fields) m[r.id] = r.hv;
     else delete m[r.id];
   }
   const before = { e: { ...e }, c: { ...cc } };
-  let rev = Math.max(replace ? 0 : prevIndex.rev, res.rev);
+  let rev = replace && !afterReplace ? res.rev : Math.max(prevIndex.rev, res.rev);
   const fetched: { kind: CardHeavyKind; id: string }[] = [];
   if (res.all) {
     const written = new Set(res.records.map((r) => `${r.kind}:${r.id}`));
-    for (const k of Object.keys(e)) delete e[k];
-    for (const k of Object.keys(cc)) delete cc[k];
+    for (const k of Object.keys(e)) if (e[k] <= res.rev) delete e[k];
+    for (const k of Object.keys(cc)) if (cc[k] <= res.rev) delete cc[k];
     for (const r of res.all) {
+      if (superseded(r.kind, r.id, r.hv)) {
+        const current = prevIndex[r.kind]?.[r.id];
+        if (current !== undefined) (r.kind === "e" ? e : cc)[r.id] = current;
+        continue;
+      }
       rev = Math.max(rev, r.hv);
       // an own word this tab does not have (made in another tab, not merged in yet): its content is not this tab's to
       // list (listed, a later write here would take it for a card cleared and delete it); it comes with that word
@@ -816,25 +921,36 @@ export function applyCommitResult(
     }
   }
   const index: CardHeavyIndex = { v: 1, rev, ...(Object.keys(e).length ? { e } : {}), ...(Object.keys(cc).length ? { c: cc } : {}) };
-  const base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>> = { e: new Map(Object.entries(p.edits ?? {})), c: new Map(Object.entries(p.custom ?? {})) };
+  const base: Record<CardHeavyKind, Map<string, WordEdit | CustomWord>> = !replace && curBase
+    ? { e: new Map(curBase.e), c: new Map(curBase.c) }
+    : { e: new Map(Object.entries(p.edits ?? {})), c: new Map(Object.entries(p.custom ?? {})) };
   let next = cur;
   let changed = false;
   let resave = false;
-  if (!replace) {
+  if (!replace || afterReplace) {
     // cards whose stored record also holds fields another tab wrote meanwhile
     for (const r of res.records) {
+      const newer = superseded(r.kind, r.id, r.hv);
+      // A peer deleted the record after our transaction. Its storage event may have
+      // retained our in-flight edit as dirty. Keep only edits made since submission.
+      if (newer && prevIndex[r.kind]?.[r.id] !== undefined) continue;
+      const storedFields = newer ? null : r.fields;
       const was = (r.kind === "e" ? p.edits : p.custom)?.[r.id];
       const wasHeavy = extractCardHeavy(r.kind, was);
-      if (sameCardHeavy(wasHeavy, r.fields)) continue;
+      if (sameCardHeavy(wasHeavy, storedFields)) {
+        if (was) base[r.kind].set(r.id, was);
+        else base[r.kind].delete(r.id);
+        continue;
+      }
       const now = (r.kind === "e" ? next.edits : next.custom)?.[r.id];
       if (r.kind === "c" && !now) {
         base.c.delete(r.id);
         continue;
       }
-      const merged = rebaseCardHeavy(r.kind, extractCardHeavy(r.kind, now), wasHeavy, r.fields);
+      const merged = rebaseCardHeavy(r.kind, extractCardHeavy(r.kind, now), wasHeavy, storedFields);
       const light = now ? stripCardHeavy(r.kind, now) : {};
       const value = { ...light, ...merged.fields } as WordEdit & CustomWord;
-      const stored = { ...light, ...(r.fields ?? {}) } as WordEdit & CustomWord;
+      const stored = { ...light, ...(storedFields ?? {}) } as WordEdit & CustomWord;
       if (r.kind === "e") {
         const edits = { ...(next.edits ?? {}) };
         if (Object.keys(value).length) edits[r.id] = value;
