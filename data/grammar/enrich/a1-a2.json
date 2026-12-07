@@ -1633,7 +1633,7 @@
           "label": "vous êtes / faites / dites（不是 -ez）",
           "wrong": "Qu'est-ce que vous faisez ce soir ?",
           "right": "Qu'est-ce que vous {v:faites} ce soir ?",
-          "why": "按「vous → -ez」类推。vous 不以 -ez 结尾的只有三个：vous êtes、vous faites、vous dites。",
+          "why": "按「vous → -ez」类推。vous 不以 -ez 结尾的只有 être、faire、dire 三个动词（vous êtes、vous faites、vous dites）和它们的部分派生词：refaire、défaire、satisfaire → vous refaites、défaites、satisfaites；dire 的派生词里只有 redire 同 dire（vous redites），contredire、interdire、prédire 仍是 -disez。",
           "tag": "etre-avoir-aller-faire"
         },
         {

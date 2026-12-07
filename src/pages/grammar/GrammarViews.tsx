@@ -116,6 +116,7 @@ function pointHaystack(p: GrammarPoint) {
       ...p.traps,
       ...(p.exceptions ?? []),
       ...(p.pairs ?? []).flatMap((x) => [x.a, x.b]),
+      ...(p.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
       p.user?.note ?? "",
       ...(p.user?.overlay?.notes ?? []).map((n) => n.text),
       ...(p.user?.overlay?.examples ?? []).flatMap((x) => [x.fr, x.zh, x.note ?? ""]),
@@ -782,6 +783,7 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
             ...(m.headers ?? []),
             ...(m.rows?.flat() ?? []),
             ...(m.decide ?? []),
+            ...(m.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
             ...m.points.map((id) => titleOf(data, id)),
           ].join(" "),
         ).includes(mqn)),
@@ -791,7 +793,16 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
   const matches = (p: GrammarPoint) =>
     !q ||
     searchNorm(
-      [p.title, p.fr, p.motto ?? "", ...(p.decide ?? []), ...p.rules.map((r) => r.h), ...p.traps, ...(p.pairs ?? []).flatMap((x) => [x.a, x.b, x.d])].join(" "),
+      [
+        p.title,
+        p.fr,
+        p.motto ?? "",
+        ...(p.decide ?? []),
+        ...p.rules.map((r) => r.h),
+        ...p.traps,
+        ...(p.pairs ?? []).flatMap((x) => [x.a, x.b, x.d]),
+        ...(p.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
+      ].join(" "),
     ).includes(q);
   /** The cheat sheet by topic: the six categories, then points without one. */
   const sheetGroups = useMemo(

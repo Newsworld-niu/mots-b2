@@ -8,7 +8,7 @@ import type { CardState } from "../../store/srs";
 import { flush, resetProgress, store } from "../../store/store";
 import { GRAMMAR_GROUPS_KEY } from "./catalog-groups";
 import { GRAMMAR_VIEW_KEY } from "./GrammarDecks";
-import { Overview } from "./GrammarViews";
+import { CheatSheet, Overview } from "./GrammarViews";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
 const DAY = 86400000;
@@ -204,6 +204,36 @@ test("an old r0 statistic of present (now a tiered point) still makes present we
   fireEvent.click(screen.getByRole("button", { name: "待复习" }));
   assert.equal(expanded("weak", "todo"), "true");
   assert.ok(panel("weak", "todo").querySelector('a[href="#/grammar?p=present"]'));
+});
+
+test("search finds a point by its built-in pitfalls (tiered present and an old-format point), wrong and right", () => {
+  renderOverview();
+  const input = screen.getByRole("searchbox", { name: "搜索语法点" });
+  const hrefs = () => [...document.querySelectorAll<HTMLAnchorElement>(".gram-list .gram-card")].map((a) => a.getAttribute("href"));
+  // present (tiered): the wrong form of a built-in pitfall
+  fireEvent.change(input, { target: { value: "ils voyent" } });
+  assert.ok(hrefs().includes("#/grammar?p=present"), `present missing: ${hrefs().join(", ")}`);
+  // place-prep (old format, no tier fields): the wrong and the right sentence of a built-in pitfall
+  assert.notEqual(data.points.find((p) => p.id === "place-prep")?.format, "tiered");
+  fireEvent.change(input, { target: { value: "Il habite en Mexique" } });
+  assert.ok(hrefs().includes("#/grammar?p=place-prep"), `place-prep missing: ${hrefs().join(", ")}`);
+  fireEvent.change(input, { target: { value: "Ils reviennent de Mexique" } });
+  assert.ok(hrefs().includes("#/grammar?p=place-prep"));
+});
+
+test("the cheat sheet searches built-in pitfalls of points and of matrices", () => {
+  render(<CheatSheet data={data} />);
+  fireEvent.click(screen.getByRole("tab", { name: /口诀/ }));
+  const input = screen.getByRole("searchbox", { name: "搜索速查表" });
+  fireEvent.change(input, { target: { value: "ils voyent" } });
+  assert.ok(document.getElementById("gram-sheet-present"), "present missing from the cheat sheet");
+  fireEvent.change(input, { target: { value: "Il habite en Mexique" } });
+  assert.ok(document.getElementById("gram-sheet-place-prep"), "place-prep missing from the cheat sheet");
+  assert.equal(document.getElementById("gram-sheet-present"), null);
+
+  fireEvent.click(screen.getByRole("tab", { name: /横向对比/ }));
+  fireEvent.change(screen.getByRole("searchbox", { name: "搜索对比表" }), { target: { value: "c'est belle" } });
+  assert.ok(document.getElementById("gram-mat-mat-cest-ilest"), "mat-cest-ilest missing");
 });
 
 test("todo search counts only points in the todo groups", () => {
