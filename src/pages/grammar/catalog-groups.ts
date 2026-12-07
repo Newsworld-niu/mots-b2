@@ -3,9 +3,9 @@
  * a one-line preview of a group's titles, and per-view overrides kept in localStorage.
  */
 import { GRAMMAR_CATEGORIES, stripGrammarMarks } from "../../lib/grammar";
-import { LEVELS } from "./helpers";
 
-export type CatalogView = "level" | "category" | "todo";
+/** The grouped views of the catalogue: by topic (the default) and 待复习. Points are no longer grouped by level. */
+export type CatalogView = "category" | "todo";
 
 export const GRAMMAR_GROUPS_KEY = "fb2.gram.groups.v1";
 
@@ -15,12 +15,12 @@ export const GRAMMAR_GROUPS_KEY = "fb2.gram.groups.v1";
  */
 export type GroupOpenOverrides = Partial<Record<CatalogView, Record<string, boolean>>>;
 
-const VIEWS: readonly CatalogView[] = ["level", "category", "todo"];
+/** Views whose saved choices are kept (a stored « level » view of an older version is dropped). */
+const VIEWS: readonly CatalogView[] = ["category", "todo"];
 const MAX_KEYS_PER_VIEW = 32;
 const MAX_KEY_LENGTH = 64;
 
 const KNOWN_KEYS: Record<CatalogView, ReadonlySet<string>> = {
-  level: new Set<string>(LEVELS),
   category: new Set<string>([...GRAMMAR_CATEGORIES, "other"]),
   todo: new Set<string>(["due", "weak", "new"]),
 };
@@ -109,7 +109,7 @@ const readOwnBool = (map: Record<string, boolean> | undefined, key: string): boo
 };
 
 /**
- * How a group starts when the learner has not chosen: level and category groups are compact summary cards;
+ * How a group starts when the learner has not chosen: category groups are compact summary cards;
  * in 待复习, 该复习了 opens, 还没掌握 opens when it leads, 还没开始 stays closed.
  */
 export function defaultGroupOpen(view: CatalogView, groupKey: string, firstGroupKey?: string): boolean {

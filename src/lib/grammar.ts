@@ -36,6 +36,14 @@ export const GRAMMAR_CATEGORY_LABEL: Record<GrammarCategory, string> = {
 
 export const GRAMMAR_CATEGORIES = Object.keys(GRAMMAR_CATEGORY_LABEL) as GrammarCategory[];
 
+/**
+ * Layers of a tiered point (format "tiered"): 核心 is what every learner needs, 进阶 the regular refinements and
+ * frequent irregular families, 细节 rare spellings, variants and literary forms.
+ */
+export type GrammarTier = "core" | "advanced" | "detail";
+export const GRAMMAR_TIERS: readonly GrammarTier[] = ["core", "advanced", "detail"];
+export const GRAMMAR_TIER_LABEL: Record<GrammarTier, string> = { core: "核心", advanced: "进阶", detail: "细节" };
+
 /** One French form or sentence of an examples block (written without a leading « * »). */
 export interface GrammarSpecimen {
   fr: string;
@@ -68,6 +76,12 @@ export interface GrammarRuleSection {
 }
 
 export interface GrammarRule {
+  /** Tiered points only: a stable kebab-case id (never an index like r0), what drills (g) and deep links name. */
+  id?: string;
+  /** Tiered points only: the layer the rule belongs to. */
+  tier?: GrammarTier;
+  /** Tiered points only: a heading shared by neighbouring rules of one layer (「第一组 -er 动词」). */
+  group?: string;
   h: string;
   /**
    * The whole explanation as one text, always present, so older clients, search, marks detection and drill
@@ -88,18 +102,29 @@ export interface GrammarRule {
 export interface GrammarTable {
   title: string;
   caption?: string;
-  /** "r1": shown inside rule 1; otherwise after the rules. */
+  /** "r1": shown inside rule 1; otherwise after the rules. Tiered points: the id of the rule it belongs to. */
   tag?: string;
+  /** Tiered points: the layer of a table that belongs to no rule (shown at the end of that layer). */
+  tier?: GrammarTier;
+  /** "quickref": the 速查表 at the top of a tiered point. */
+  role?: "quickref";
   headers: string[];
   rows: string[][];
   note?: string;
 }
 
 export interface GrammarPitfall {
+  /** Tiered points: a stable id when drills train this pitfall on its own (g = id). */
+  id?: string;
+  /** Tiered points: what a drill on this pitfall trains, in a few words (else taken from the rule). */
+  label?: string;
   wrong: string;
   right: string;
   why: string;
+  /** "t0" / "r1"; tiered points: the id of the rule the pitfall is shown under. */
   tag?: string;
+  /** Tiered points: the layer, when not the one of its rule. */
+  tier?: GrammarTier;
 }
 
 /** A comparison of points that are easily mixed up (语法规律总表). */
@@ -128,8 +153,13 @@ interface DrillBase {
   y: string;
   /** Entry the sentence comes from (none for written and template drills). */
   w?: string;
-  /** What the drill trains: "r2" = the point's third rule, "t0" = its first trap. */
+  /**
+   * What the drill trains: "r2" = the point's third rule, "t0" = its first trap; on a tiered point the id of a rule
+   * or of a pitfall (old r/t tags still resolve through the point's tagAliases).
+   */
   g?: string;
+  /** Tiered points: the drill's layer when it is not its rule's (a hard sentence on a core rule → "detail"). */
+  tier?: GrammarTier;
 }
 
 /** Fill one blank: the answer is s.slice(b[0], b[1]) and is one of the options. */
@@ -186,6 +216,10 @@ export interface GrammarPair {
   a: string;
   b: string;
   d: string;
+  /** Tiered points: the id of the rule the pair is shown under. */
+  tag?: string;
+  /** Tiered points: the layer, when not the one of its rule. */
+  tier?: GrammarTier;
 }
 
 /** One sentence worked through step by step: [question, answer] per step. */
@@ -219,6 +253,13 @@ export interface GrammarPoint {
   /** High-frequency exceptions, one per line. */
   exceptions?: string[];
   drills: Drill[];
+  /**
+   * "tiered": rules with ids in three layers (核心 / 进阶 / 细节), pitfalls, tables and pairs hung under them, drills
+   * tagged by id. Every other point keeps the indexed layout (r0, t1 …).
+   */
+  format?: "tiered";
+  /** Tiered points: the old index tags (r0, t1 …) → the rule or pitfall id that now covers them. */
+  tagAliases?: Record<string, string>;
   /** The learner's own data (custom point or 课堂补充 on a built-in point), set by withUserGrammar; never in grammar.json. */
   user?: GrammarPointUser;
 }
@@ -560,18 +601,142 @@ export function grammarTokenOverlap(candidate: string, references: readonly stri
   return best;
 }
 
-/** Tags of a point in order: its rules, then its traps. */
-export function tagsOf(p: Pick<GrammarPoint, "rules" | "traps">) {
+/* ---------- tags: what a drill trains ---------- */
+
+type TagPoint = Pick<GrammarPoint, "rules" | "traps"> & Partial<Pick<GrammarPoint, "format" | "tagAliases" | "pitfalls">>;
+
+/** A semantic tag of a tiered point: lower-case words joined by hyphens (er-basic, vous-non-ez). */
+export const GRAMMAR_SEMANTIC_TAG_RE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
+/** An old index tag: r0 = first rule, t1 = second trap. */
+export const GRAMMAR_INDEX_TAG_RE = /^[rt]\d{1,2}$/;
+/** A tag that may be stored with a point (an index tag or a semantic id, 2–40 characters). */
+export const isValidGrammarTagName = (tag: string) =>
+  tag.length >= 2 && tag.length <= 40 && (GRAMMAR_INDEX_TAG_RE.test(tag) || GRAMMAR_SEMANTIC_TAG_RE.test(tag));
+/**
+ * Anchors of the point page a section deep link may name on a tiered point (never usable as a rule or pitfall id).
+ */
+export const GRAMMAR_PAGE_ANCHORS: ReadonlySet<string> = new Set([
+  "quickref",
+  "decide",
+  "walk",
+  "overlay",
+  "mine",
+  "practice",
+  "tier-core",
+  "tier-advanced",
+  "tier-detail",
+]);
+
+export const isTieredPoint = (p: Partial<Pick<GrammarPoint, "format">> | undefined): boolean => p?.format === "tiered";
+
+/** The tag a drill or a statistic should be counted under: an old alias (r0) becomes its rule or pitfall id. */
+export function resolveTag(p: Partial<Pick<GrammarPoint, "tagAliases">>, tag: string): string;
+export function resolveTag(p: Partial<Pick<GrammarPoint, "tagAliases">>, tag: string | undefined): string | undefined;
+export function resolveTag(p: Partial<Pick<GrammarPoint, "tagAliases">>, tag: string | undefined) {
+  if (tag === undefined) return undefined;
+  const alias = p.tagAliases && Object.hasOwn(p.tagAliases, tag) ? p.tagAliases[tag] : undefined;
+  return typeof alias === "string" ? alias : tag;
+}
+
+/** The rule a tag names: by id on a tiered point (aliases resolved), by index (r1) otherwise. */
+export function findRuleByTag(p: TagPoint, tag: string | undefined): GrammarRule | undefined {
+  if (!tag) return undefined;
+  if (isTieredPoint(p)) {
+    const canon = resolveTag(p, tag);
+    return p.rules.find((r) => r.id === canon);
+  }
+  const m = /^r(\d+)$/.exec(tag);
+  return m ? p.rules[Number(m[1])] : undefined;
+}
+
+/** The pitfall a tag names on a tiered point (aliases resolved). */
+export function findPitfallById(p: TagPoint, tag: string | undefined): GrammarPitfall | undefined {
+  if (!tag || !isTieredPoint(p)) return undefined;
+  const canon = resolveTag(p, tag);
+  return (p.pitfalls ?? []).find((x) => x.id === canon);
+}
+
+/** Tags of a point in order: its rules, then its traps (tiered: rule ids, then pitfall ids). */
+export function tagsOf(p: TagPoint) {
+  if (isTieredPoint(p)) {
+    const ids = [...p.rules.map((r) => r.id), ...(p.pitfalls ?? []).map((x) => x.id)].filter((x): x is string => !!x);
+    return [...new Set(ids)];
+  }
   return [...p.rules.map((_, i) => `r${i}`), ...p.traps.map((_, i) => `t${i}`)];
 }
 
-/** What a tag trains, in a few words: the rule's heading, or the start of the trap. */
-export function tagLabel(p: Pick<GrammarPoint, "rules" | "traps">, tag: string | undefined) {
+const clipLabel = (t: string) => (t.length > 28 ? t.slice(0, 27) + "…" : t);
+
+/** What a tag trains, in a few words: the rule's heading, or the start of the trap (tiered: the pitfall's label). */
+export function tagLabel(p: TagPoint, tag: string | undefined) {
   if (!tag) return "";
+  if (isTieredPoint(p)) {
+    const rule = findRuleByTag(p, tag);
+    if (rule) return stripGrammarMarks(rule.h);
+    const pf = findPitfallById(p, tag);
+    if (pf) {
+      if (pf.label) return clipLabel(stripGrammarMarks(pf.label));
+      const host = findRuleByTag(p, pf.tag);
+      return clipLabel(host ? `${stripGrammarMarks(host.h)} · 易错` : stripGrammarMarks(pf.right));
+    }
+    return "";
+  }
   const n = Number(tag.slice(1));
   if (tag[0] === "r") return stripGrammarMarks(p.rules[n]?.h ?? "");
   const t = stripGrammarMarks(p.traps[n] ?? "");
   const cut = t.search(/[：:；;，,。]/);
   const head = cut > 0 ? t.slice(0, cut) : t;
-  return head.length > 28 ? head.slice(0, 27) + "…" : head;
+  return clipLabel(head);
+}
+
+/** The layer of a tag on a tiered point (a pitfall without its own layer takes its rule's); undefined otherwise. */
+export function tagTier(p: TagPoint, tag: string | undefined): GrammarTier | undefined {
+  if (!tag || !isTieredPoint(p)) return undefined;
+  const rule = findRuleByTag(p, tag);
+  if (rule) return rule.tier;
+  const pf = findPitfallById(p, tag);
+  if (pf) return pf.tier ?? findRuleByTag(p, pf.tag)?.tier;
+  return undefined;
+}
+
+/** The layer of a drill on a tiered point: its own, else its tag's (none for untagged 课堂补充 and essay drills). */
+export function drillTier(p: TagPoint, d: Pick<Drill, "g" | "tier">): GrammarTier | undefined {
+  if (!isTieredPoint(p)) return undefined;
+  return d.tier ?? tagTier(p, d.g);
+}
+
+/**
+ * The section of the point page that explains a tag: r1 / traps on an indexed point; on a tiered point the id of
+ * the rule (a pitfall goes to its rule, or to its layer when it has none; an old alias or the old « traps » section
+ * still lands somewhere sensible).
+ */
+export function sectionForTag(p: TagPoint, tag: string | undefined): string | undefined {
+  if (!tag) return undefined;
+  if (!isTieredPoint(p)) {
+    if (/^r\d+$/.test(tag)) return tag;
+    if (/^t\d+$/.test(tag)) return "traps";
+    return undefined;
+  }
+  if (tag === "traps") {
+    const hosts = new Set((p.pitfalls ?? []).map((x) => x.tag));
+    return (p.rules.find((r) => r.tier === "core" && r.id && hosts.has(r.id)) ?? p.rules[0])?.id;
+  }
+  const canon = resolveTag(p, tag);
+  if (p.rules.some((r) => r.id === canon)) return canon;
+  const pf = findPitfallById(p, canon);
+  if (pf) {
+    if (pf.tag && p.rules.some((r) => r.id === pf.tag)) return pf.tag;
+    // a pitfall hung under no rule sits at the end of its layer
+    return pf.tier ? `tier-${pf.tier}` : undefined;
+  }
+  if (GRAMMAR_PAGE_ANCHORS.has(canon)) return canon;
+  return undefined;
+}
+
+/** The layer a section of a tiered point sits in (so that a deep link can open it), or undefined. */
+export function tierForSection(p: TagPoint, section: string | undefined): GrammarTier | undefined {
+  if (!section || !isTieredPoint(p)) return undefined;
+  const m = /^tier-(core|advanced|detail)$/.exec(section);
+  if (m) return m[1] as GrammarTier;
+  return p.rules.find((r) => r.id === section)?.tier;
 }

@@ -325,7 +325,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
                       </span>
                       <span className="palette-word">{item.p.title}</span>
                       <span className="palette-zh">
-                        {item.p.level} · <span lang="fr">{item.p.fr}</span>
+                        <span lang="fr">{item.p.fr}</span>
                       </span>
                     </>
                   ) : item.group === "communication" ? (

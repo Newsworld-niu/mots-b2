@@ -153,7 +153,7 @@ export const GRAMMAR_SPRINT_BANK: readonly GrammarSprintItem[] = [
     category: "structure",
     difficulty: 1,
     point: "present",
-    tag: "r1",
+    tag: "three-stems",
     prompt: "À quelle heure ____-vous le train pour Bordeaux demain matin ?",
     options: ["prenez", "prendez", "prenons", "prennent"],
     answer: 0,

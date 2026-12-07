@@ -389,7 +389,8 @@ export function sanitizeProgress(v: unknown, datasetId: string): Progress {
   if (isObj(v.gramTags)) {
     const tags: Record<string, { n: number; w: number }> = {};
     for (const [k, t] of Object.entries(v.gramTags))
-      if (/^[a-z0-9-]{2,40}\|[rt]\d{1,2}$/.test(k) && isObj(t) && num(t.n, 0) && num(t.w, 0) && (t.w as number) <= (t.n as number))
+      // point|tag: an index tag (r0, t1), a semantic rule or pitfall id of a tiered point (er-basic), or discourse
+      if (/^[a-z0-9-]{2,40}\|[a-z0-9][a-z0-9-]{1,39}$/.test(k) && isObj(t) && num(t.n, 0) && num(t.w, 0) && (t.w as number) <= (t.n as number))
         tags[k] = { n: t.n as number, w: t.w as number };
     if (Object.keys(tags).length) out.gramTags = tags;
   }

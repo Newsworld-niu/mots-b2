@@ -200,16 +200,21 @@ export function PitfallList({
   pitfalls,
   onDrillTag,
   canDrill,
+  drillTagOf = (x) => x.tag,
 }: {
   pitfalls: readonly GrammarPitfall[];
   onDrillTag?: (tag: string) => void;
   /** Whether a tag has drills to practise. */
   canDrill?: (tag: string) => boolean;
+  /** The tag a pitfall is drilled by: its tag (r1, t0), or its own id on a tiered point. */
+  drillTagOf?: (x: GrammarPitfall) => string | undefined;
 }) {
   if (!pitfalls.length) return null;
   return (
     <ul className="gram-pitfalls">
-      {pitfalls.map((x, i) => (
+      {pitfalls.map((x, i) => {
+        const tag = drillTagOf(x);
+        return (
         <li key={i} className="gram-pitfall">
           <p className="gram-pf-wrong">
             <span className="gram-pf-mark" role="img" aria-label="易错写法">
@@ -231,13 +236,14 @@ export function PitfallList({
           <p className="gram-pf-why">
             <MixedGrammarText text={x.why} />
           </p>
-          {x.tag && onDrillTag && (!canDrill || canDrill(x.tag)) && (
-            <button type="button" className="btn btn-ghost btn-sm gram-pf-drill" onClick={() => onDrillTag(x.tag!)}>
+          {tag && onDrillTag && (!canDrill || canDrill(tag)) && (
+            <button type="button" className="btn btn-ghost btn-sm gram-pf-drill" onClick={() => onDrillTag(tag)}>
               <Target size={14} /> 单练此易错点
             </button>
           )}
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

@@ -60,7 +60,11 @@ export function withUserGrammar(base: GrammarData, p: UserGrammarSource): Gramma
         ...base.points.map((pt) => {
           const o = ov?.[pt.id];
           if (!overlayHasItems(o)) return pt;
-          const extra = (o!.drills ?? []).map((d) => d.drill);
+          // a 课堂补充 drill tagged with an old index (r0) of a rewritten point counts under its new rule id
+          const aliases = pt.tagAliases;
+          const extra = (o!.drills ?? []).map((d) =>
+            aliases && d.drill.g && Object.hasOwn(aliases, d.drill.g) ? { ...d.drill, g: aliases[d.drill.g] } : d.drill,
+          );
           return { ...pt, drills: extra.length ? [...pt.drills, ...extra] : pt.drills, user: { ...(pt.user ?? {}), overlay: o } };
         }),
         ...custom.filter((c) => !builtinIds.has(c.id)).map(customToGrammarPoint),

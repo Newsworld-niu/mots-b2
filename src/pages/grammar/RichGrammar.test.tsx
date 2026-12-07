@@ -100,8 +100,11 @@ function shape(pointId: string, rule: number) {
 }
 const kinds = (blocks: ReturnType<typeof ruleBodyParts>) => blocks.map((b) => (b.kind === "steps" ? `steps:${b.steps.length}` : b.kind));
 
-test("real rules: present r0 keeps its summary out of the last step", () => {
-  const b = shape("present", 0);
+/** The old present r0 (before present became a tiered point): a ①–⑤ rule with a summary after the list. */
+const OLD_PRESENT_R0 = "-er 结尾的动词是第一组，占法语动词的九成：① 基本变位：去掉不定式的 -er 得到词干，再加 -e、-es、-e、-ons、-ez、-ent。je、tu、il、ils 四个形式读音相同（-e、-es、-ent 都不发音），只有 nous、vous 听得出来。元音开头的动词前 je 省音：j'aime、j'habite。aller 虽以 -er 结尾，却是不规则动词。② -ger / -cer：为了保住 [ʒ]、[s] 的读音，nous 形式在 -ons 前写 -geons、-çons：nous mang{v:eons}、nous commen{v:çons}、nous voyageons。③ -yer：-oyer、-uyer 在不发音词尾前 y 变 i：j'envoie、il nettoie、tu essuies；-ayer 两种都可以：je paie / je paye。④ -eler / -eter：appeler、jeter（及派生词 rappeler、rejeter）双写辅音：j'appelle、je jette；acheter、geler、peler、modeler 改加重音：j'achète、il gèle。1990 年正字法允许除 appeler、jeter 家族外一律写 è（j'étiquète），两种写法都接受。⑤ é + 辅音 + er：espérer、préférer、répéter 在不发音词尾前 é 变 è：j'espère、ils préfèrent。\n②—⑤ 的规律相同：变化只发生在 je、tu、il、ils 四个「词尾不发音」的形式（③④⑤）或 nous 形式（②），另外两个人称保持不定式词干：nous appelons、vous espérez。";
+
+test("a ①–⑤ rule (the old present r0) keeps its summary out of the last step", () => {
+  const b = ruleBodyParts(OLD_PRESENT_R0);
   assert.deepEqual(kinds(b), ["lead", "steps:5", "para"]);
   const steps = b[1].kind === "steps" ? b[1].steps : [];
   assert.doesNotMatch(steps[4], /②—⑤|规律相同/);
