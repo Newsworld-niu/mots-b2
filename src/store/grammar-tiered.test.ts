@@ -35,7 +35,7 @@ import { emptyProgress, sanitizeProgress, type Progress } from "./store.ts";
 
 const grammar = JSON.parse(readFileSync(new URL("../../public/atlas/grammar.json", import.meta.url), "utf8")) as GrammarData;
 const present = grammar.points.find((p) => p.id === "present")!;
-const cestIlest = grammar.points.find((p) => p.id === "cest-ilest")!;
+const legacyPoint = grammar.points.find((p) => p.id === "comparatif")!;
 const T0 = 1_750_000_000_000;
 
 test("present is tiered: 21 rules by id in three layers, every rule with two examples of its own", () => {
@@ -81,15 +81,15 @@ test("old r0 / t1 tags of present resolve through its aliases", () => {
 });
 
 test("an indexed point keeps its index tags, labels and sections", () => {
-  assert.deepEqual(tagsOf(cestIlest).slice(0, 2), ["r0", "r1"]);
-  assert.equal(resolveTag(cestIlest, "r0"), "r0");
-  assert.equal(findRuleByTag(cestIlest, "r1"), cestIlest.rules[1]);
-  assert.equal(sectionForTag(cestIlest, "r1"), "r1");
-  assert.equal(sectionForTag(cestIlest, "t0"), "traps");
-  assert.equal(tagTier(cestIlest, "r0"), undefined);
-  assert.equal(drillTier(cestIlest, cestIlest.drills[0]), undefined);
+  assert.deepEqual(tagsOf(legacyPoint).slice(0, 2), ["r0", "r1"]);
+  assert.equal(resolveTag(legacyPoint, "r0"), "r0");
+  assert.equal(findRuleByTag(legacyPoint, "r1"), legacyPoint.rules[1]);
+  assert.equal(sectionForTag(legacyPoint, "r1"), "r1");
+  assert.equal(sectionForTag(legacyPoint, "t0"), "traps");
+  assert.equal(tagTier(legacyPoint, "r0"), undefined);
+  assert.equal(drillTier(legacyPoint, legacyPoint.drills[0]), undefined);
   // no detail filter on an indexed point
-  assert.equal(countMatchingDrills(cestIlest, {}, [], {}), cestIlest.drills.length);
+  assert.equal(countMatchingDrills(legacyPoint, {}, [], {}), legacyPoint.drills.length);
 });
 
 test("« 包含细节题 »: 细节 drills only when asked, a tag filter and the switch are independent", () => {
@@ -134,7 +134,7 @@ test("an old statistic fades into its rule: weak before the rewrite, calm after 
   p = applyPointRound(p, "present", ok(8), "focused", T0 + 2);
   assert.deepEqual(effectiveTagStat(present, p.gramTags, "er-basic"), p.gramTags![tagKey("present", "er-basic")]);
   // an indexed point reads its own statistic only
-  assert.equal(effectiveTagStat(cestIlest, legacy, "r0"), undefined);
+  assert.equal(effectiveTagStat(legacyPoint, legacy, "r0"), undefined);
 });
 
 test("rule-id statistics survive the store's sanitizer; sprints and discourse record them", () => {
@@ -1106,4 +1106,214 @@ test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-compos
   assert.deepEqual(effectiveTagStat(pd, prog.gramTags, "poss-adj-basic"), { n: 20, w: 0 });
   const sprint = applySprintResult(emptyProgress("t"), [{ point: "double-pronoms", tag: "dp-forbidden-combo", ok: false }], T0);
   assert.deepEqual(sprint.gramTags?.["double-pronoms|dp-forbidden-combo"], { n: 1, w: 1 });
+});
+
+test("syntax-1 batch (Batch 6) tiered points: tagAliases, sectionForTag, tagTier, tierForSection, traps anchor", () => {
+  const cases: { id: string; level: string; checks: [string, string, string, "core" | "advanced" | "detail"][] }[] = [
+    {
+      id: "negation",
+      level: "A1",
+      checks: [
+        ["r0", "neg-simple-tense", "neg-simple-tense", "core"],
+        ["r1", "neg-compound-tense", "neg-compound-tense", "core"],
+        ["r2", "neg-pronoun-order", "neg-pronoun-order", "advanced"],
+        ["r3", "neg-personne-aucun-pos", "neg-personne-aucun-pos", "advanced"],
+        ["t0", "neg-article-de", "neg-article-de", "core"],
+        ["t1", "neg-infinitive", "neg-infinitive", "core"],
+        ["t2", "neg-register-ne", "neg-register-ne", "advanced"],
+        ["t3", "neg-que-ni-bridge", "neg-que-ni-bridge", "advanced"],
+        ["t4", "neg-chain-and-encore", "neg-chain-and-encore", "advanced"],
+      ],
+    },
+    {
+      id: "cest-ilest",
+      level: "A1",
+      checks: [
+        ["r0", "ci-cest-det-noun", "ci-cest-det-noun", "core"],
+        ["r1", "ci-ilest-adj-job", "ci-ilest-adj-job", "core"],
+        ["r2", "ci-cest-comment", "ci-cest-comment", "core"],
+        ["r3", "ci-time-date", "ci-time-date", "core"],
+        ["r4", "ci-il-y-a-voila", "ci-il-y-a-voila", "core"],
+        ["t0", "ci-ilest-adj-job", "ci-ilest-adj-job", "core"],
+        ["t1", "ci-job-modified", "ci-job-modified", "advanced"],
+        ["t2", "ci-cest-comment", "ci-cest-comment", "core"],
+        ["t3", "ci-job-category", "ci-job-category", "advanced"],
+        ["t4", "ci-weather-il-fait", "ci-weather-il-fait", "advanced"],
+      ],
+    },
+    {
+      id: "passif",
+      level: "B1",
+      checks: [
+        ["r0", "passif-formation", "passif-formation", "core"],
+        ["r1", "passif-agent-par", "passif-agent-par", "core"],
+        ["r2", "passif-alternatives", "passif-alternatives", "core"],
+        ["t0", "passif-pc-a-ete", "passif-pc-a-ete", "core"],
+        ["t1", "passif-no-coi", "passif-no-coi", "advanced"],
+        ["t2", "passif-vs-etre-pc", "passif-vs-etre-pc", "advanced"],
+        ["t3", "passif-agent-pronoun", "passif-agent-pronoun", "advanced"],
+        ["t4", "passif-modal-inf", "passif-modal-inf", "advanced"],
+      ],
+    },
+    {
+      id: "interrogation",
+      level: "B1",
+      checks: [
+        ["r0", "int-three-registers", "int-three-registers", "core"],
+        ["r1", "int-inv-t-euphonique", "int-inv-t-euphonique", "core"],
+        ["r2", "int-qui-que-quoi", "int-qui-que-quoi", "core"],
+        ["r3", "int-quel-lequel", "int-quel-lequel", "core"],
+        ["r4", "int-exclam-basic", "int-exclam-basic", "advanced"],
+        ["t0", "int-three-registers", "int-three-registers", "core"],
+        ["t1", "int-qui-que-quoi", "int-qui-que-quoi", "core"],
+        ["t2", "int-prep-and-quoi", "int-prep-and-quoi", "core"],
+        ["t3", "int-lequel-contract", "int-lequel-contract", "advanced"],
+        ["t4", "int-indirect-q", "int-indirect-q", "core"],
+      ],
+    },
+    {
+      id: "restriction",
+      level: "B1",
+      checks: [
+        ["r0", "rest-ne-que-pos", "rest-ne-que-pos", "core"],
+        ["r1", "rest-ne-faire-que", "rest-ne-faire-que", "advanced"],
+        ["r2", "rest-ni-ni-basic", "rest-ni-ni-basic", "core"],
+        ["t0", "rest-ne-que-article", "rest-ne-que-article", "core"],
+        ["t1", "rest-ni-ni-basic", "rest-ni-ni-basic", "core"],
+        ["t2", "rest-ni-ni-article", "rest-ni-ni-article", "core"],
+        ["t3", "rest-subject-seul", "rest-subject-seul", "advanced"],
+      ],
+    },
+    {
+      id: "passif-autres",
+      level: "B2",
+      checks: [
+        ["r0", "pa-on-active", "pa-on-active", "core"],
+        ["r1", "pa-pronominal-passive", "pa-pronominal-passive", "core"],
+        ["r2", "pa-se-faire-laisser", "pa-se-faire-laisser", "core"],
+        ["r3", "pa-coi-no-passive", "pa-coi-no-passive", "core"],
+        ["r4", "pa-agent-de", "pa-agent-de", "advanced"],
+        ["t0", "pa-se-faire-invar", "pa-se-faire-invar", "advanced"],
+        ["t1", "pa-pronominal-passive", "pa-pronominal-passive", "core"],
+        ["t2", "pa-on-active", "pa-on-active", "core"],
+        ["t3", "pa-pronominal-modal", "pa-pronominal-modal", "advanced"],
+      ],
+    },
+    {
+      id: "negation-nuances",
+      level: "B2",
+      checks: [
+        ["r0", "nn-strengthen-weaken", "nn-strengthen-weaken", "core"],
+        ["r1", "nn-correlatives", "nn-correlatives", "core"],
+        ["r2", "nn-chain-position", "nn-chain-position", "core"],
+        ["r3", "nn-ne-expletif-subj", "nn-ne-expletif-subj", "advanced"],
+        ["r4", "nn-ne-alone", "nn-ne-alone", "advanced"],
+        ["t0", "nn-ne-expletif-subj", "nn-ne-expletif-subj", "advanced"],
+        ["t1", "nn-register-ne", "nn-register-ne", "advanced"],
+        ["t2", "nn-plus-pronunciation", "nn-plus-pronunciation", "advanced"],
+        ["t3", "nn-pas-de-ni-de", "nn-pas-de-ni-de", "advanced"],
+      ],
+    },
+  ];
+  for (const { id, level, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, level, id);
+    for (const [oldTag, targetId, expectedSection, expectedTier] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+});
+
+test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
+  // Expected detail drill counts across all 7 syntax-1 points
+  const expectedDetail: Record<string, number> = {
+    negation: 5,
+    "cest-ilest": 2,
+    passif: 3,
+    interrogation: 4,
+    restriction: 1,
+    "passif-autres": 0,
+    "negation-nuances": 2,
+  };
+  for (const [id, wantDetail] of Object.entries(expectedDetail)) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    const det = pt.drills.filter((d) => drillTier(pt, d) === "detail");
+    assert.equal(det.length, wantDetail, `${id}: expected ${wantDetail} detail drills, got ${det.length}`);
+    assert.equal(countMatchingDrills(pt, {}, []), pt.drills.length - wantDetail, `${id}: default count excludes detail`);
+    assert.equal(countMatchingDrills(pt, {}, [], { includeDetail: true }), pt.drills.length, `${id}: includeDetail restores all`);
+    if (wantDetail > 0) {
+      for (let seed = 1; seed <= 40; seed++) {
+        for (const d of pickDrills(pt, { cards: {} }, 15, seed)) {
+          assert.notEqual(drillTier(pt, d), "detail", `${id}: detail drill drawn by default: ${d.s}`);
+        }
+      }
+    }
+  }
+
+  // 课堂补充 overlay mapping on interrogation (t4 -> int-indirect-q) and negation (t0 -> neg-article-de)
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      interrogation: {
+        updatedAt: T0,
+        drills: [
+          { id: "od-int11111", drill: mk("Dis-moi ce que tu veux.", [8, 14], "ce que", "t4"), created: T0, updatedAt: T0 },
+        ],
+      },
+      negation: {
+        updatedAt: T0,
+        drills: [
+          { id: "od-neg11111", drill: mk("Je n'ai pas de temps.", [12, 14], "de", "t0"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const overlaySnap = JSON.stringify(overlayProg.grammarOverlays);
+  const fullWithOverlay = withUserGrammar(grammar, overlayProg);
+  const mappedInt = fullWithOverlay.points.find((p) => p.id === "interrogation")!;
+  const addedInt = mappedInt.drills.at(-1)!;
+  assert.equal(addedInt.g, "int-indirect-q");
+  assert.equal(matchesFilter(mappedInt, addedInt, { tag: "t4" }), true);
+  assert.equal(matchesFilter(mappedInt, addedInt, { tag: "int-indirect-q" }), true);
+  const mappedNeg = fullWithOverlay.points.find((p) => p.id === "negation")!;
+  assert.equal(mappedNeg.drills.at(-1)?.g, "neg-article-de");
+  assert.equal(JSON.stringify(overlayProg.grammarOverlays), overlaySnap, "overlay input is not mutated");
+
+  // Dual-alias 20-answer fade window on negation-nuances (r3 + t0 -> nn-ne-expletif-subj)
+  const nn = grammar.points.find((p) => p.id === "negation-nuances")!;
+  const legacy = {
+    [tagKey("negation-nuances", "r3")]: { n: 10, w: 6 },
+    [tagKey("negation-nuances", "t0")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(nn, legacy, "nn-ne-expletif-subj"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(nn, legacy, "r3"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(nn, legacy, "t0"), { n: 20, w: 10 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "nn-ne-expletif-subj", ok: true }));
+  prog = applyPointRound(prog, "negation-nuances", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "negation-nuances", ok(9), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(nn, prog.gramTags, "nn-ne-expletif-subj"), { n: 20, w: 0.5 });
+  prog = applyPointRound(prog, "negation-nuances", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(nn, prog.gramTags, "nn-ne-expletif-subj"), { n: 20, w: 0 });
+  assert.deepEqual(prog.gramTags![tagKey("negation-nuances", "r3")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("negation-nuances", "t0")], { n: 10, w: 4 });
+
+  // Canonical sprint write for Batch 6 tags
+  const sprint = applySprintResult(
+    emptyProgress("t"),
+    [
+      { point: "interrogation", tag: "int-indirect-q", ok: false },
+      { point: "passif-autres", tag: "pa-se-voir", ok: true },
+    ],
+    T0,
+  );
+  assert.deepEqual(sprint.gramTags?.["interrogation|int-indirect-q"], { n: 1, w: 1 });
+  assert.deepEqual(sprint.gramTags?.["passif-autres|pa-se-voir"], { n: 1, w: 0 });
 });

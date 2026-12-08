@@ -14,6 +14,10 @@ import { inlineTokens } from "./inline-zh";
 import { contentChars, verifyRenderedBijection, type Shown } from "../../../scripts/grammar/reversibility";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
+const frozenInterrogation: GrammarPoint = JSON.parse(
+  readFileSync(new URL("../../../scripts/grammar/fixtures/interrogation-r1-58e4afeb.json", import.meta.url), "utf8"),
+).point;
+const frozenData: GrammarData = { ...data, points: data.points.map((p) => (p.id === "interrogation" ? frozenInterrogation : p)) };
 
 beforeEach(() => {
   store.useDataset("francais-b2-lexicon");
@@ -201,10 +205,10 @@ test("ExceptionItem: the lead-in before « ： » is bold", () => {
 });
 
 test("interrogation: r1 renders its 4 sections, with the Puis-je table and no raw marks", () => {
-  const point = data.points.find((p) => p.id === "interrogation")!;
+  const point = frozenInterrogation;
   assert.match(point.rules[1].formula?.join(" ") ?? "", /Puis-je/);
   assert.equal(point.rules[1].sections?.length, 4);
-  const { container } = render(<PointView data={data} point={point} onStart={() => {}} />);
+  const { container } = render(<PointView data={frozenData} point={point} onStart={() => {}} />);
   const r1 = document.getElementById("gram-sec-r1")!;
   assert.ok(r1);
   assert.ok(r1.querySelector(".gram-rule-body.is-structured"));
@@ -263,7 +267,7 @@ test("interrogation: r1 renders its 4 sections, with the Puis-je table and no ra
 });
 
 test("interrogation r1: the projected text still reads as lead + 4 steps for clients without sections", () => {
-  const rule = data.points.find((p) => p.id === "interrogation")!.rules[1];
+  const rule = frozenInterrogation.rules[1];
   const b = ruleBodyParts(rule.text);
   assert.deepEqual(kinds(b), ["lead", "steps:4"]);
   const steps = b[1].kind === "steps" ? b[1].steps : [];
@@ -316,7 +320,7 @@ test("RuleBody: foldReadingNotes folds only the reading notes into <details>; wi
 });
 
 test("RuleGlance: the after-answer glance of interrogation r1 folds the reading note", () => {
-  const point = data.points.find((p) => p.id === "interrogation")!;
+  const point = frozenInterrogation;
   const drill = point.drills.find((d) => d.g === "r1") ?? ({ ...point.drills[0], g: "r1" } as Drill);
   const { container } = render(<RuleGlance point={point as GrammarPoint} drill={drill} defaultOpen />);
   const body = container.querySelector(".gram-glance-body")!;
@@ -655,8 +659,8 @@ test("RuleSections: an example with a note goes one per line; a group title name
   assert.notEqual(lists[0].getAttribute("aria-labelledby"), lists[1].getAttribute("aria-labelledby"));
 });
 
-/** The rules whose structure is derived from their text (all structured rules but the hand-written one). */
-const derivedRules = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections && !(p.id === "interrogation" && i === 1) ? [{ id: `${p.id}#r${i}`, r }] : [])));
+/** The rules whose structure is derived from their text. */
+const derivedRules = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections ? [{ id: `${p.id}#r${i}`, r }] : [])));
 
 /** What a rendered structure shows: its visible text without the step badges, and the marks it draws, in order. */
 function shown(root: Element): Shown {
@@ -715,7 +719,7 @@ test("proof B fails on a lost space, a mark shown as plain text, or a mark of th
   };
   assert.equal(verifyRenderedBijection(undefined, sections, shown(fresh())), null);
   // a real rule, too
-  const art = derivedRules.find((x) => x.id === "cest-ilest#r0")!.r;
+  const art = derivedRules.find((x) => x.id === "causatif#r0")!.r;
   cleanup();
   assert.equal(verifyRenderedBijection(art.lead, art.sections!, shown(render(<RuleBody text={art.text} lead={art.lead} sections={art.sections} />).container)), null);
   // 1. « les amis » read as « lesamis »: the space before the mark dropped
@@ -750,7 +754,7 @@ test("plain-text fallback: a point without sections (an older grammar.json) read
   const { AtlasContext } = await import("../../atlas/context");
   const { evictingAtlas } = await import("../../test-atlas");
   const atlas = evictingAtlas([]).atlas;
-  const point = data.points.find((p) => p.id === "cest-ilest")!;
+  const point = data.points.find((p) => p.id === "causatif")!;
   const bare: GrammarPoint = { ...point, rules: point.rules.map(({ lead: _lead, sections: _sections, ...r }) => r) };
   const { container } = render(
     <AtlasContext.Provider value={atlas}>

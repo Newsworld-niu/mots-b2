@@ -9399,151 +9399,361 @@
       ]
     },
     "passif-autres": {
+      "format": "tiered",
       "category": "syntax",
-      "rulesPatch": [
+      "intro": "法语日常与书面都很少堆砌「être + 过去分词」。除了标准被动，还有四条高频替代路径：施动者不明时用 {c:on} + 主动式；事物作主语表规矩或可能时用代动式被动（不带 par）；人作主语表请人做、遭遇或听任时用 {c:se} {v:faire} / {c:se} {v:laisser} + 不定式；正式书面语处理间宾与遭遇则善用 {c:se} {v:voir} + 不定式或过去分词。",
+      "motto": "泛指 on 配三单，间宾用 on / se voir；事物代动无 par；fait 不变；情感状态用 de",
+      "decide": [
+        "原句里「人」是间接宾语（donner / offrir / dire / demander / proposer à qqn）吗？ → 不能以人作 être 被动主语，改用 on + 主动式（On m'a offert…），书面语常用 se voir + 不定式（Elle s'est vu proposer…）",
+        "主语是人，要表达「请人为自己做」「遭遇某事」或「听任被……」吗？ → 用 se faire + 不定式（fait 保持不变）、se laisser + 不定式；正式书面用 se voir + 不定式（主语为受事时 vu 不变）或 se voir + 过去分词（vu 随主语配合）",
+        "主语是事物，说明一般习惯、规矩或可能性，且不出现施动者吗？ → 用代动式被动（Ce plat se mange froid），常配 devoir / pouvoir（Ce vin doit se boire frais）；一旦要加 par 引出施动者，就改回普通被动或主动句",
+        "施动者不明或不重要，只是陈述某事发生？ → 用 on + 主动式（On a volé ma voiture），动词保持第三人称单数",
+        "保留 être + 过去分词并引出施动者或伴随物时 → 具体动作施动者用 par；情感、认知、伴随或覆盖状态（aimé、respecté、connu、entouré、couvert、accompagné 等）改用 de"
+      ],
+      "walk": {
+        "s": "À son arrivée, on lui a annoncé que la route était couverte de verglas ; elle s'est donc fait déposer à la gare, où les billets doivent se réserver à l'avance.",
+        "z": "她到达时，有人通知她路面覆盖着一层薄冰；于是她让人送自己去火车站，那里的车票必须提前预订。",
+        "steps": [
+          [
+            "为什么用 on lui a annoncé，而不说 elle a été annoncée？",
+            "annoncer qqch à qqn 中「人」是间接宾语，不能拿人作被动主语；施动者不必说出，改用 on + 主动式，on 后动词配第三人称单数 a annoncé"
+          ],
+          [
+            "couverte 后面为什么用 de verglas，不用 par verglas？",
+            "être couvert de 表示表面覆盖的静态状态（且后接无冠词名词 verglas），用介词 de"
+          ],
+          [
+            "elle s'est fait déposer 表达什么意思？",
+            "主语是人，用 se faire + 不定式表示「让人给自己做某事」（请人送她到车站）"
+          ],
+          [
+            "主语是阴性 elle，为什么 fait 没有写成 faite？",
+            "se faire + 不定式结构里，过去分词 fait 保持阳性单数不变，不与主语配合"
+          ],
+          [
+            "最后为什么用 doivent se réserver，而不是 doivent réserver？",
+            "主语 les billets 是事物，说明一般购票规矩且不提施动者，devoir 后接代动式被动不定式 se réserver"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "施动者不明、不重要或泛指「人们」时，法语首选 {c:on} + 主动式，动词永远用第三人称单数（on a、on dit）。中文「我的车被偷了」「这里说法语」都可以用 on 表达：On m'a volé ma voiture、Ici, on parle français。",
+          "id": "pa-on-active",
+          "tier": "core",
+          "group": "四大替代路径",
+          "h": "on + 主动式：施动者不明或泛指，动词配第三人称单数",
+          "text": "施动者不明、不重要或泛指「人们」时，法语首选 {c:on} + 主动式替代被动。注意两条要点：第一，on 后直接接主动语态（已有直接宾语时不能叠写 *on a été évacué l'immeuble）；第二，即便语义泛指许多人，语法上 on 后的动词和助动词始终用第三人称单数（on parle、on a vendangé、on doit）。",
           "formula": [
-            "{c:on} + 动词第三人称单数（施动者不明 / 泛指）"
+            "{c:on} + 主动动词（第三人称单数）+ 宾语"
           ],
           "ex": [
             [
-              "{c:On} a volé ma voiture.",
-              "我的车被偷了。",
-              "施动者不明 → on"
+              "{c:On} a volé ma voiture pendant la nuit.",
+              "我的车夜里被偷了。",
+              "施动者不明 → on + 主动复合过去时（a volé）"
             ],
             [
               "Au Québec, {c:on} parle français.",
-              "魁北克讲法语。",
-              "泛指 → on"
+              "魁北克说法语。",
+              "泛指当地人 → on + 第三人称单数 parle"
             ],
             [
-              "{c:On} m'a dit que la réunion était annulée.",
-              "有人告诉我会议取消了。",
-              "dire à qqn：人是间宾 → 用 on，不说 *J'ai été dit"
+              "Dans ce laboratoire, {c:on} effectue plus de mille analyses par jour.",
+              "在这个实验室里，每天进行一千多次检测。",
+              "泛指多人也保持三单 effectue"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "主语是事物、说的是一般的规矩、习惯、用法或可能性时，用代动式表示被动：Ce plat se mange froid（这道菜是凉着吃的）、Ce mot ne s'emploie plus、Ça se voit（看得出来）。代动式被动不能带 par + 施动者；常和 pouvoir、devoir 连用。",
+          "id": "pa-pronominal-passive",
+          "tier": "core",
+          "group": "四大替代路径",
+          "h": "物主语代动式被动：表规矩、习惯与可能（不能带 par）",
+          "text": "主语是事物，用来说明一般习惯、做法、规矩、语言用法或可能性时，常用代动式表示被动（Ce plat se mange froid、Ce mot ne s'emploie plus、Les billets se réservent en ligne）。代动式被动不能带 {p:par} + 施动者；一旦需要写出施动者，就必须换回普通被动（être + 过去分词 + par）或主动句（对齐「代词式动词」）。",
           "formula": [
-            "事物 + {c:se} + 动词（第三人称）= 被……（规则、习惯、可能）",
-            "不能带 {p:par} + 施动者"
+            "事物主语 + {c:se} + 动词（第三人称单 / 复数；不带 par + 施动者）",
+            "要带 {p:par} + 施动者 → 改用 {v:être} + 过去分词 + {p:par}"
           ],
           "ex": [
             [
               "Ce plat {c:se} mange froid.",
-              "这道菜要凉着吃。",
-              "规矩、习惯"
+              "这道菜凉着吃。",
+              "事物作主语说明吃法习惯 → 代动式被动"
             ],
             [
-              "Ce mot ne {c:s'}emploie plus.",
-              "这个词已经不用了。",
-              "用法"
+              "En France, les demandes de passeport {c:se} déposent sur rendez-vous.",
+              "在法国，护照申请按预约提交。",
+              "复数事物主语 → se déposent"
             ],
             [
-              "Cela {c:se} comprend.",
-              "这可以理解。",
-              "无生命主语 + 代动式 → 表示常理、可能性"
-            ],
-            [
-              "Ce vin {v:doit} {c:se} boire frais.",
-              "这种葡萄酒要冰着喝。",
-              "代动式被动常和 devoir 连用"
+              "Ces tapis sont tissés à la main {p:par} des artisans locaux.",
+              "这些地毯由当地手工艺人手工编织。",
+              "出现 par 引出施动者 → 改用标准被动 sont tissés"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "主语是人时，用代词式的使役 / 感官结构代替被动：{c:se} {v:faire} + 不定式（请人为自己做；遭遇不幸，口语最常用）；{c:se} {v:laisser} + 不定式（任由自己被……）；{c:se} {v:voir} + 不定式或过去分词（书面，遭受或获得：se voir refuser un visa、se voir attribuer un prix）。se faire 里的 fait 永远不配合。",
+          "id": "pa-se-faire-laisser",
+          "tier": "core",
+          "group": "四大替代路径",
+          "h": "人主语：se faire + 不定式（请人做 / 遭遇）与 se laisser + 不定式（听任）",
+          "text": "主语是人时，用代词式使役结构替代被动更地道：{c:se} {v:faire} + 主动不定式既可表示主动安排请人为自己做某事（Elle s'est fait couper les cheveux），也常用于口语表达遭遇某事（Il s'est fait voler son téléphone）；{c:se} {v:laisser} + 主动不定式表示听任或不加阻拦地让人对自己做某事（Il s'est laissé convaincre）。后面接的是主动不定式，而不是过去分词。",
           "formula": [
             "人 + {c:se} {v:faire} + 不定式（请人做 / 遭遇）",
-            "人 + {c:se} {v:laisser} + 不定式（任由）；人 + {c:se} {v:voir} + 不定式 / 过去分词（书面）"
+            "人 + {c:se} {v:laisser} + 不定式（听任自己被……）"
           ],
           "ex": [
             [
-              "Elle {c:s'}est {v:fait} couper les cheveux.",
-              "她去剪了头发。",
-              "请人做"
+              "Elle {c:s'}est {v:fait} couper les cheveux hier.",
+              "她昨天去剪了头发。",
+              "请人做 → se faire + 主动不定式 couper"
             ],
             [
-              "Il {c:s'}est {v:fait} voler son téléphone.",
-              "他的手机被偷了。",
-              "遭遇不幸"
+              "Il {c:s'}est {v:fait} voler son téléphone dans le métro.",
+              "他的手机在地铁里被偷了。",
+              "遭遇不幸 → se faire + 主动不定式 voler"
             ],
             [
-              "Elle {c:s'}est {v:vu} refuser l'entrée.",
-              "她被拒绝入内。",
-              "se voir + 不定式（书面）"
-            ],
-            [
-              "Elle {c:s'}est {v:laissé} convaincre.",
-              "她被说服了。",
-              "她不是 convaincre 的施事 → laissé 不变（1990 年正字法下也一律不变）"
+              "Il {c:s'}est {v:laissé} convaincre par ses amis.",
+              "他听任朋友们说服了自己。",
+              "听任自己被…… → se laisser + 主动不定式 convaincre"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "donner、offrir、dire、demander、promettre、interdire、permettre、téléphoner、répondre à qqn 这类动词，「人」是间接宾语，不能变成被动句的主语（不说 *J'ai été offert un livre、*Je suis dit、*Je suis permis）。改用 {c:on} + 主动式，或书面用 se voir + 过去分词 / 不定式。带 à 却能变被动的历史例外只有 obéir、désobéir、pardonner（Vous serez obéi、Vous êtes pardonné(e)）。注意 Vous êtes prié(e) de…（请您……）不是例外：prier qqn de 的「人」本来就是直接宾语，正常变被动；同义的 demander à qqn de 是间宾，不能说 *Vous êtes demandé de…。用 se voir + 不定式时 se 是间接宾语，vu 不配合：Elle s'est vu refuser le prêt。",
+          "id": "pa-coi-no-passive",
+          "tier": "core",
+          "group": "四大替代路径",
+          "h": "间接宾语不能作被动主语：用 on + 主动式或书面 se voir",
+          "text": "donner、offrir、dire、demander、proposer、promettre、remettre、poser une question à qqn 等动词中，「人」是间接宾语，不能直接作 être 被动句的主语（不说 *J'ai été offert un livre、*Je suis dit、*Je suis permis、*Vous êtes demandé de…）。日常改用 {c:on} + 间接宾语代词 + 主动式；正式书面语常用 {c:se} {v:voir} + 不定式（关于少数带 à 的历史例外，见 B1「被动语态」细节层）。",
           "formula": [
-            "donner / offrir / dire / demander {p:à} qqn → {c:on} + 动词",
-            "书面：人 + {c:se} {v:voir} + 过去分词 / 不定式"
+            "donner / offrir / dire / demander {p:à} qqn → {c:on} + 间宾代词 + 主动式",
+            "正式书面：人 + {c:se} {v:voir} + 不定式（Elle {c:s'}est {v:vu} proposer un poste.）"
           ],
           "ex": [
             [
-              "{c:On} m'a offert ce livre.",
-              "有人送了我这本书。",
-              "人是间宾 → on"
+              "{c:On} m'a offert ce livre pour mon anniversaire.",
+              "这本书是别人送我的生日礼物。",
+              "offrir à qqn 的人是间宾 → 用 on + 主动式"
             ],
             [
-              "Elle {c:s'}est {v:vu} offrir un poste à Paris.",
-              "她获得了一个巴黎的职位。",
-              "se voir + 不定式"
+              "Lors de son arrivée, {c:on} lui a demandé sa carte d'identité.",
+              "她到达时，有人请她出示身份证。",
+              "demander à qqn → 用 on lui a demandé"
             ],
             [
-              "Vous êtes {v:prié} de ne pas fumer.",
-              "请勿吸烟。",
-              "prier qqn de：人是直宾 → 正常被动（对比 demander à qqn de 是间宾，不能说 *Vous êtes demandé de）"
-            ],
-            [
-              "Elle {c:s'}est {v:vu} refuser le prêt.",
-              "她的贷款申请被拒了。",
-              "se 是 refuser 的间宾 → vu 不配合"
+              "Pour son départ, {c:on} lui a remis une médaille d'honneur.",
+              "在他离任之际，人们向他颁发了一枚荣誉勋章。",
+              "remettre à qqn → 用 on lui a remis"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "被动句中表示状态、情感、伴随或覆盖的动词，施动者用 {p:de} 而不用 par：aimé / détesté / respecté / admiré / craint de；connu / ignoré de；entouré / accompagné / suivi de；couvert / rempli / orné de。动作性强、强调执行者时才用 par。",
+          "id": "pa-se-faire-invar",
+          "tier": "advanced",
+          "group": "配合、情态与书面替代",
+          "h": "se faire + 不定式：过去分词 fait 保持不变",
+          "text": "在 {c:se} {v:faire} + 不定式的复合时态里，助动词用 être，但过去分词 {v:fait} 与后面的不定式结合紧密，保持阳性单数不变，不随阴性或复数主语加 -e 或 -s（不说 *Elle s'est faite opérer 或 *Elles se sont faites applaudir；对齐「过去分词配合」与「代词式动词」）。",
           "formula": [
-            "状态 / 情感 / 伴随动词的过去分词 + {p:de} + 施动者"
+            "主语（无论阴阳性、单复数）+ {c:se} + être + {v:fait}（不变）+ 不定式"
+          ],
+          "ex": [
+            [
+              "Pauline {c:s'}est {v:fait} opérer du genou à Grenoble.",
+              "波莉娜在格勒诺布尔做了膝盖手术。",
+              "主语为阴性单数，fait 仍不变"
+            ],
+            [
+              "Les deux joueuses {c:se} sont {v:fait} applaudir par tout le stade.",
+              "两位女球员赢得了全场观众的掌声。",
+              "主语为阴性复数，fait 仍保持阳性单数"
+            ],
+            [
+              "Mes voisines {c:se} sont {v:fait} installer des panneaux solaires.",
+              "我的女邻居们请人安装了太阳能板。",
+              "se faire + 不定式中 fait 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "pa-pronominal-modal",
+          "tier": "advanced",
+          "group": "配合、情态与书面替代",
+          "h": "情态动词 devoir / pouvoir + 代动式被动不定式",
+          "text": "说明事物的保存方式、饮用规范或操作可能时，devoir、pouvoir 常与代动式被动不定式「{c:se} + 动词原形」连用（不能漏掉反身代词 se，也不能接过去分词）。",
+          "formula": [
+            "事物主语 + devoir / pouvoir（变位）+ {c:se} + 动词不定式"
+          ],
+          "ex": [
+            [
+              "Ce vin {v:doit} {c:se} boire bien frais.",
+              "这种葡萄酒应当冰镇后饮用。",
+              "devoir + 代动式被动不定式 se boire"
+            ],
+            [
+              "Ce musée municipal {v:peut} {c:se} visiter gratuitement le dimanche.",
+              "这家市立博物馆周日可以免费参观。",
+              "pouvoir + se visiter 表示可能性"
+            ],
+            [
+              "Ces archives ne {v:peuvent} pas {c:se} consulter hors de la bibliothèque.",
+              "这些档案不得在图书馆外查阅。",
+              "否定情态动词 + 代动式被动不定式"
+            ]
+          ]
+        },
+        {
+          "id": "pa-se-voir",
+          "tier": "advanced",
+          "group": "配合、情态与书面替代",
+          "h": "书面语 se voir + 不定式（遭遇或获得，受事主语时 vu 不配合）",
+          "text": "在新闻、公文和议论文中，{c:se} {v:voir} + 主动不定式是优雅替代被动（尤其替代间宾动词）的高频结构，常搭配 refuser、proposer、attribuer、décerner、confier、retirer 等动词，表示主语遭遇或获得某项决定。当主语是不定式动作的受事或间接宾语（而非不定式动作的发出者）时，过去分词 {v:vu} 保持阳性单数不变（Elle s'est vu refuser、Elles se sont vu retirer）。",
+          "formula": [
+            "主语 + {c:se} {v:voir} + 不定式（复合时态中主语为受事时 {v:vu} 不配合）"
+          ],
+          "ex": [
+            [
+              "La conductrice {c:s'}est {v:vu} retirer son permis pour six mois.",
+              "这位女司机被吊销驾照六个月。",
+              "主语为 retirer 的受事/间宾 → vu 不与阴性主语配合"
+            ],
+            [
+              "La chercheuse {c:s'}est {v:vu} attribuer une bourse européenne.",
+              "这位女研究员获得了一项欧洲奖学金。",
+              "attribuer qqch à qqn → 书面用 se voir + 不定式，vu 不变"
+            ],
+            [
+              "Plusieurs rames de tramway {c:se} sont {v:vu} retirer du service ce matin.",
+              "数辆有轨电车今天上午被撤出运营。",
+              "物作受事主语同样可用 se voir + 不定式，vu 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "pa-agent-de",
+          "tier": "advanced",
+          "group": "配合、情态与书面替代",
+          "h": "状态、情感、认知与伴随被动用 de 引出",
+          "text": "在保留标准被动（être + 过去分词）时，表示情感（aimé / détesté / respecté / admiré de）、认知（connu / ignoré de）、先后伴随（suivi / précédé / accompagné de）或静态覆盖与环绕（couvert / rempli / entouré / orné de）的动词，用 {p:de} 引出对象（后接无冠词名词或特指短语）。同一动词表示具体行为时才用 par（与 B1「被动语态」口径一致）。",
+          "formula": [
+            "状态 / 情感 / 伴随过去分词 + {p:de} + 名词（具体执行动作才用 {p:par}）"
           ],
           "ex": [
             [
               "La montagne est couverte {p:de} neige.",
               "山上覆盖着雪。",
-              "覆盖 → de"
+              "静态覆盖状态 → de + 无冠词名词"
             ],
             [
-              "Ce professeur est respecté {p:de} tous ses élèves.",
-              "这位老师受到全体学生的尊敬。",
-              "情感 → de"
+              "La signature de l'accord a été précédée {p:de} longues négociations.",
+              "协议签署之前进行了漫长的谈判。",
+              "先后伴随状态 précédé de → 用 de"
             ],
             [
-              "Le ministre était accompagné {p:de} ses conseillers.",
-              "部长由顾问们陪同。",
-              "伴随 → de"
+              "Ce diplomate est connu et respecté {p:de} ses partenaires.",
+              "这位外交官为伙伴们所熟知和尊敬。",
+              "认知与情感动词 → 用 de"
+            ]
+          ]
+        },
+        {
+          "id": "pa-se-voir-agree",
+          "tier": "detail",
+          "group": "书面配合与习语细节",
+          "h": "se voir + 过去分词（vu 配合）与 se laisser + 不定式的配合差异",
+          "text": "与「se voir + 不定式」不同，当 {c:se} {v:voir} 后面直接接过去分词（如 contraint、obligé、récompensé）时，se 是 voir 的直接宾语，过去分词 {v:vu} 随主语性数配合（Elle s'est vue contrainte de partir）。对于 {c:se} {v:laisser} + 不定式：当主语是被动作承受者时（Elle s'est laissé convaincre），传统规则与 1990 年正字法均不配合；当主语是不定式动作发出者时，传统规则配合，1990 年正字法亦允许 laissé 保持不变（对齐「过去分词配合」）。",
+          "formula": [
+            "{c:se} {v:voir} + 过去分词 → vu 与主语配合（Elle s'est {v:vue} contrainte de…）",
+            "{c:se} {v:laisser} + 不定式（受事主语）→ laissé 不配合（1990 正字法均可不变）"
+          ],
+          "ex": [
+            [
+              "Faute de financement, elle {c:s'}est {v:vue} contrainte de fermer son atelier.",
+              "由于缺乏资金，她被迫关闭了工作室。",
+              "se voir + 过去分词 contrainte → se 为直宾，vue 随主语配合"
+            ],
+            [
+              "Elles {c:se} sont {v:laissé} convaincre sans hésiter.",
+              "她们毫不犹豫地被说服了。",
+              "主语是 convaincre 的受事 → laissé 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "pa-se-faire-idioms",
+          "tier": "detail",
+          "group": "书面配合与习语细节",
+          "h": "se faire 高频习语（se faire avoir / remarquer / engueuler / virer）",
+          "text": "日常和报刊法语中有一批由 {c:se} {v:faire} + 不定式凝固而成的高频习语，意思相当于被动遭遇：se faire avoir（上当受骗）、se faire remarquer（引人注目）、se faire engueuler（口语，挨骂）、se faire virer（口语，被解雇）。复合时态里 fait 同样保持不变。",
+          "formula": [
+            "{c:se} {v:faire} avoir（上当）· remarquer（引人注目）· engueuler（挨骂）· virer（被炒）"
+          ],
+          "ex": [
+            [
+              "Attention à ce site, on {c:se} {v:fait} vite avoir.",
+              "小心这个网站，人很容易上当。",
+              "se faire avoir = 上当受骗"
+            ],
+            [
+              "Elles {c:se} sont {v:fait} remarquer par la qualité de leur exposé.",
+              "她们凭借出色的报告引人注目。",
+              "se faire remarquer，fait 保持不变"
+            ],
+            [
+              "Il a craint de {c:se} {v:faire} virer après cette erreur.",
+              "这次失误后，他担心自己会被解雇。",
+              "口语习语 se faire virer = 被解雇"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
+          "title": "被动替代结构速查表",
+          "role": "quickref",
+          "headers": [
+            "结构",
+            "主语",
+            "能否带 par",
+            "例句"
+          ],
+          "rows": [
+            [
+              "{c:on} + 主动式",
+              "on（泛指，配三单）",
+              "不说施动者",
+              "{c:On} a volé ma voiture."
+            ],
+            [
+              "代动式被动",
+              "事物（规矩 / 习惯 / 可能）",
+              "不能带 par",
+              "Ce vin {c:se} boit frais."
+            ],
+            [
+              "{c:se} {v:faire} + 不定式",
+              "人（请人做 / 遭遇）",
+              "可带 par",
+              "Elle {c:s'}est {v:fait} couper les cheveux."
+            ],
+            [
+              "{c:se} {v:laisser} + 不定式",
+              "人（听任被……）",
+              "可带 par",
+              "Il {c:s'}est {v:laissé} convaincre."
+            ],
+            [
+              "{c:se} {v:voir} + 不定式 / 过去分词",
+              "人（书面遭遇 / 获得）",
+              "可带 par",
+              "Elle {c:s'}est {v:vu} refuser un visa."
+            ]
+          ]
+        },
+        {
           "title": "代动式被动的高频说法",
-          "tag": "r1",
+          "tag": "pa-pronominal-passive",
           "headers": [
             "说法",
             "意思",
@@ -9568,7 +9778,7 @@
             [
               "{c:se} prononcer / {c:s'}écrire",
               "读作 / 写作",
-              "Ce mot {c:se} prononce [ʒ]."
+              "Ce nom {c:se} prononce facilement. / Ce mot {c:s'}écrit avec deux l."
             ],
             [
               "{c:se} voir",
@@ -9590,34 +9800,149 @@
       ],
       "pitfalls": [
         {
-          "wrong": "Elle s'est faite opérer la semaine dernière.",
-          "right": "Elle {c:s'}est {v:fait} opérer la semaine dernière.",
-          "why": "按代动词配合主语。se faire + 不定式里的 fait 和不定式构成整体，永远不变。",
-          "tag": "t0"
+          "wrong": "En France, on mangent beaucoup de pain.",
+          "right": "En France, {c:on} {v:mange} beaucoup de pain.",
+          "why": "因为 on 泛指许多人就用了复数变位。语法上 on 配第三人称单数动词和助动词。",
+          "tag": "pa-on-active"
         },
         {
           "wrong": "Ce roman se lit par tous les lycéens.",
           "right": "Ce roman est lu {p:par} tous les lycéens. / Tous les lycéens lisent ce roman.",
-          "why": "代动式被动不能带施动者；要说出施动者就用 être + 过去分词 + par，或直接用主动句。",
-          "tag": "t1"
+          "why": "在代动式被动里硬加了 par + 施动者。要写出施动者须换回普通被动或主动句。",
+          "tag": "pa-pronominal-passive"
         },
         {
-          "wrong": "En France, on mangent beaucoup de pain.",
-          "right": "En France, {c:on} {v:mange} beaucoup de pain.",
-          "why": "on 即使指很多人，动词也用第三人称单数。",
-          "tag": "t2"
+          "wrong": "Elle s'est faite opérer la semaine dernière.",
+          "right": "Elle {c:s'}est {v:fait} opérer la semaine dernière.",
+          "why": "按一般代动词让过去分词随阴性主语配合。se faire + 不定式里的 fait 保持阳性单数不变。",
+          "tag": "pa-se-faire-invar"
         },
         {
           "wrong": "Ce vin doit boire frais.",
           "right": "Ce vin doit {c:se} boire frais.",
-          "why": "中文「这酒要冰着喝」没有被动标记。主语是物、它是被喝的，devoir 后的不定式要用代动式 se boire。",
-          "tag": "t3"
+          "why": "按汉语「这酒要冰着喝」直译漏了被动标记。事物作主语表饮用规矩，devoir 后须用代动式被动不定式 se boire。",
+          "tag": "pa-pronominal-modal"
+        },
+        {
+          "wrong": "La conductrice s'est vue retirer son permis.",
+          "right": "La conductrice {c:s'}est {v:vu} retirer son permis.",
+          "why": "把「se voir + 不定式」和「se voir + 过去分词」混为一谈。这里主语是 retirer 的受事/间宾，vu 不与主语配合。",
+          "tag": "pa-se-voir"
         }
       ],
-      "exceptions": [
-        "se voir + 不定式且 se 为间接宾语时 vu 不配合（Elle s'est vu refuser un visa）；se voir + 过去分词时 se 为直宾，vu 随主语配合（Elle s'est vue contrainte de partir）。",
-        "se faire avoir（上当）、se faire engueuler（挨骂，口语）、se faire remarquer（引人注目）是固定说法。",
-        "被动语态本身见 B1「被动语态」，与使役结构的对比见横向对比「被动与使役」。"
+      "pairs": [
+        {
+          "a": "Ce miel se récolte à la fin de l'été.",
+          "b": "Ce miel est récolté à la fin de l'été par les apiculteurs locaux.",
+          "d": "不提施动者、说一般规律用代动式被动（se récolte）；一旦用 par 引出施动者，须改用 être + 过去分词",
+          "tag": "pa-pronominal-passive"
+        },
+        {
+          "a": "L'écrivain s'est fait photographier devant sa bibliothèque.",
+          "b": "L'écrivain s'est laissé photographier devant sa bibliothèque.",
+          "d": "se faire + 不定式偏主动安排「让人给自己拍照」，se laisser + 不定式表示「听任、不阻拦地让人拍」",
+          "tag": "pa-se-faire-laisser"
+        },
+        {
+          "a": "Elle a été prévenue de cette décision.",
+          "b": "On lui a communiqué cette décision.",
+          "d": "prévenir qqn 直接接人，人可作被动主语；communiquer qqch à qqn 中人是间宾，改用 on + 主动式（或书面 se voir + 不定式）",
+          "tag": "pa-coi-no-passive"
+        },
+        {
+          "a": "Elle s'est vu refuser le prêt.",
+          "b": "Elle s'est vue contrainte de partir.",
+          "d": "se voir + 不定式里主语是受事，vu 不配合；se voir + 过去分词里 se 是直宾，vue 随主语配合",
+          "tag": "pa-se-voir-agree"
+        },
+        {
+          "a": "La conférence a été suivie par deux cents étudiants.",
+          "b": "La conférence a été suivie d'un long débat.",
+          "d": "同是 suivie：前句指「被学生听讲」的具体行为用 par；后句指「紧接着一场辩论」的伴随状态用 de",
+          "tag": "pa-agent-de"
+        }
+      ],
+      "tagAliases": {
+        "r0": "pa-on-active",
+        "r1": "pa-pronominal-passive",
+        "r2": "pa-se-faire-laisser",
+        "r3": "pa-coi-no-passive",
+        "r4": "pa-agent-de",
+        "t0": "pa-se-faire-invar",
+        "t1": "pa-pronominal-passive",
+        "t2": "pa-on-active",
+        "t3": "pa-pronominal-modal"
+      },
+      "drillPatches": [
+        { "match": "Dans cette imprimerie artisanale, on relie encore les livres à la main.", "g": "pa-on-active" },
+        { "match": "Pendant la nuit, on a brisé la vitrine de la bijouterie.", "g": "pa-on-active" },
+        { "match": "Autrefois, dans ce quartier, on lavait le linge au lavoir communal.", "g": "pa-on-active" },
+        { "match": "Selon le communiqué de la mairie, on ouvrira la nouvelle médiathèque au printemps prochain.", "g": "pa-on-active" },
+        { "match": "Ce matin, on a été évacué l'immeuble après une alerte au gaz.", "g": "pa-on-active" },
+        { "match": "Au bout de la rue, on construit actuellement une résidence universitaire.", "g": "pa-on-active" },
+        { "match": "Plusieurs pannes de réseau ont été signalées dans tout le quartier.", "g": "pa-on-active" },
+        { "match": "Ce plat se mange froid.", "g": "pa-pronominal-passive" },
+        { "match": "Ce mot ne s'emploie plus aujourd'hui.", "g": "pa-pronominal-passive" },
+        { "match": "En France, les demandes de passeport se déposent sur rendez-vous à la mairie.", "g": "pa-pronominal-passive" },
+        { "match": "Ce tissu délicat se lave à l'eau froide.", "g": "pa-pronominal-passive" },
+        { "match": "Ce pull en laine ne lave pas à la machine : il rétrécirait aussitôt.", "g": "pa-pronominal-passive" },
+        { "match": "Ce nom de famille breton ne se prononce pas comme il s'écrit.", "g": "pa-pronominal-passive" },
+        { "match": "On lit ce roman d'une seule traite.", "g": "pa-pronominal-passive" },
+        { "match": "Il s'est fait voler son téléphone dans le métro.", "g": "pa-se-faire-laisser" },
+        { "match": "Il s'est laissé convaincre par ses amis.", "g": "pa-se-faire-laisser" },
+        { "match": "Elle s'est vu refuser l'entrée du club.", "g": "pa-se-voir" },
+        { "match": "Après cet excès de vitesse, la conductrice s'est vu retirer son permis pour six mois.", "g": "pa-se-voir" },
+        { "match": "Malgré la fatigue, le coureur ne s'est pas laissé distancer dans la dernière montée.", "g": "pa-se-faire-laisser" },
+        { "match": "En traversant sans regarder, tu risques de te faire renverser par une voiture.", "g": "pa-se-faire-laisser" },
+        { "match": "Hier soir, Hugo s'est fait piraté son compte bancaire en cliquant sur un faux lien.", "g": "pa-se-faire-laisser" },
+        { "match": "Grâce à la qualité de ses travaux, la chercheuse s'est vu attribuer une bourse européenne.", "g": "pa-se-voir" },
+        { "match": "Un dentiste lui a arraché une dent de sagesse hier.", "g": "pa-se-faire-laisser" },
+        { "match": "On m'a offert ce livre pour mon anniversaire.", "g": "pa-coi-no-passive" },
+        { "match": "Lors de son arrivée à l'hôtel, on lui a demandé sa carte d'identité.", "g": "pa-coi-no-passive" },
+        { "match": "Après dix ans d'ancienneté, elle s'est vu proposer la direction du service.", "g": "pa-se-voir" },
+        { "match": "À l'entrée de la salle, on nous a donné des badges nominatifs.", "g": "pa-coi-no-passive" },
+        { "match": "Hier, j'ai été dit que la réunion était reportée à vendredi.", "g": "pa-coi-no-passive" },
+        { "match": "Lors de l'entretien d'embauche, les candidats ont été posé des questions très techniques.", "g": "pa-coi-no-passive" },
+        { "match": "Pour son départ, on lui a remis une médaille d'honneur.", "g": "pa-coi-no-passive" },
+        { "match": "Le jury a décerné le premier prix à cette jeune violoniste.", "g": "pa-se-voir" },
+        { "match": "La montagne est couverte de neige.", "g": "pa-agent-de" },
+        { "match": "Cet acteur est aimé de tous.", "g": "pa-agent-de" },
+        { "match": "Tout dossier d'inscription doit être accompagné de pièces justificatives.", "g": "pa-agent-de" },
+        { "match": "Cette vieille bastide provençale est entourée de lavande et d'oliviers.", "g": "pa-agent-de" },
+        { "match": "La signature de l'accord a été précédée de longues négociations.", "g": "pa-agent-de" },
+        { "match": "La projection du documentaire sera suivie par un débat avec la réalisatrice.", "g": "pa-agent-de" },
+        { "match": "Ce diplomate chevronné est connu et respecté de tous ses partenaires étrangers.", "g": "pa-agent-de" },
+        { "match": "Elle s'est fait couper les cheveux hier.", "g": "pa-se-faire-invar" },
+        { "match": "Après son accident de ski, Pauline s'est fait opérer du genou à Grenoble.", "g": "pa-se-faire-invar" },
+        { "match": "Les touristes imprudents se sont fait piéger par la marée montante.", "g": "pa-se-faire-invar" },
+        { "match": "Elles se sont fait remarquer par la qualité de leur exposé.", "g": "pa-se-faire-invar" },
+        { "match": "Ma sœur s'est faite voler sa valise sur le quai de la gare.", "g": "pa-se-faire-invar" },
+        { "match": "Les deux joueuses se sont faites applaudir par tout le stade.", "g": "pa-se-faire-invar" },
+        { "match": "Mes voisines se sont fait installer des panneaux solaires sur le toit.", "g": "pa-se-faire-invar" },
+        { "match": "Un médecin a vacciné mes deux filles avant le voyage.", "g": "pa-se-faire-invar" },
+        { "match": "Ces tapis traditionnels sont tissés à la main par des artisans berbères.", "g": "pa-pronominal-passive" },
+        { "match": "Les candidatures sont examinées chaque trimestre par une commission indépendante.", "g": "pa-pronominal-passive" },
+        { "match": "Dans cet atelier, les violons sont fabriqués entièrement à la main par un luthier.", "g": "pa-pronominal-passive" },
+        { "match": "Ces fromages d'alpage se vendent directement par les éleveurs sur le marché.", "g": "pa-pronominal-passive" },
+        { "match": "Le texte de loi se rédige actuellement par une équipe de juristes.", "g": "pa-pronominal-passive" },
+        { "match": "Ces huiles essentielles se conservent à l'abri de la lumière.", "g": "pa-pronominal-passive" },
+        { "match": "Ce vin se produit dans la vallée du Rhône.", "g": "pa-pronominal-passive" },
+        { "match": "Au Québec, on parle français.", "g": "pa-on-active" },
+        { "match": "Cette année, dans cette région viticole, on ont vendangé dès la fin août.", "g": "pa-on-active" },
+        { "match": "Dans ce laboratoire, on effectue plus de mille analyses par jour.", "g": "pa-on-active" },
+        { "match": "À cause des travaux sur la ligne, on a dû mettre en place des bus de remplacement.", "g": "pa-on-active" },
+        { "match": "Dans ce village montagnard, on fabriquent encore des sabots en bois.", "g": "pa-on-active" },
+        { "match": "En cas d'alerte météo, on doivent immédiatement fermer les parcs publics.", "g": "pa-on-active" },
+        { "match": "Dans cet institut, on enseigne à la fois l'architecture et l'urbanisme.", "g": "pa-on-active" },
+        { "match": "Les contrôles de sécurité sont renforcés dans tous les aéroports.", "g": "pa-on-active" },
+        { "match": "Ce médicament doit se prendre avant les repas.", "g": "pa-pronominal-modal" },
+        { "match": "Ce blanc sec de Loire doit se servir bien frais, autour de huit degrés.", "g": "pa-pronominal-modal" },
+        { "match": "Ce musée municipal peut se visiter gratuitement le premier dimanche du mois.", "g": "pa-pronominal-modal" },
+        { "match": "Ces archives historiques ne peuvent pas se consulter hors de la bibliothèque.", "g": "pa-pronominal-modal" },
+        { "match": "Ce formulaire administratif doit remplir à l'encre noire uniquement.", "g": "pa-pronominal-modal" },
+        { "match": "Ces billets électroniques peuvent se téléchargés dès la confirmation du paiement.", "g": "pa-pronominal-modal" },
+        { "match": "Ce gâteau aux amandes peut se préparer la veille sans perdre son moelleux.", "g": "pa-pronominal-modal" },
+        { "match": "On doit conserver ces vaccins entre deux et huit degrés.", "g": "pa-pronominal-modal" }
       ]
     },
     "articles-nuances": {
@@ -10233,152 +10558,443 @@
       ]
     },
     "negation-nuances": {
+      "format": "tiered",
       "category": "syntax",
-      "rulesPatch": [
-        {
-          "index": 0,
-          "text": "加强否定：pas du tout、plus du tout、absolument pas；pas un seul、aucun。减弱否定：presque pas、presque jamais；pas grand-chose（没多少）；ne … guère（书面，不太、几乎不）。注意 toujours 的位置：toujours pas 表示「还是没有」，带不耐烦的语气（Il n'a toujours pas répondu）；pas toujours 是部分否定，「不总是」（Il n'est pas toujours à l'heure）。",
-          "formula": [
-            "{k:pas du tout} / {k:absolument pas} / {k:pas un seul}（加强）",
-            "{k:presque pas} / {k:pas grand-chose} / {k:ne} … {k:guère}（减弱）",
-            "{k:toujours pas}（还是没有）≠ {k:pas toujours}（不总是）"
+      "intro": "在基本否定之外，B2 需要分清肯定词与否定词的精确对应、语气的强弱与不耐烦表达、多个否定词及 sans 的连用语序，以及书面语里两种容易看反的 {k:ne}：一种是不表示否定的可选赘词（ne explétif），另一种是四个高频动词单用 ne 却仍表否定。",
+      "motto": "déjà→pas encore，encore→plus；连用无pas；赘词ne非否定；四动词省pas；书面留ne",
+      "decide": [
+        "先看句意与肯定词对应：否定 déjà 用 pas encore（还没，打算做）或 jamais（从未）；否定 encore / toujours（仍然）用 ne … plus；quelqu'un / quelque chose / quelque part 分别对应 personne / rien / nulle part；加强、减弱或不耐烦选用 pas du tout / absolument pas / pas un seul / presque pas / pas grand-chose / ne … guère / toujours pas",
+        "多个否定词或 sans 连用时检查语序：plus、jamais、rien、personne、aucun 可以组合（如 plus jamais、jamais rien、plus personne、plus aucun），不再加 pas；否定不定式时 ne pas / ne plus / ne jamais / ne rien 前置，personne / aucun / nulle part 放不定式或过去分词后；sans 后直接接 rien / jamais / personne / aucun，不加 ne 也不加 pas",
+        "并列否定两项时核对结构与冠词：ni X ni Y 不加 pas 且省去不定/部分冠词（不改 de）；若前项已用 pas de X，后项对称接 ni de Y（pas de X ni de Y），不要混成 *pas ni 或 *ni de",
+        "看到 craindre / avoir peur que（肯定主句）、avant que / à moins que / de peur que、empêcher / éviter que 或肯定不等比较从句里单独出现的 ne → 这是可选书面赘词（ne explétif），不表否定、省略也正确；从句要表达真否定须加上 pas",
+        "书面语里 pouvoir、savoir、oser、cesser（及条件式 je ne saurais）可单用 ne 省略 pas 表否定；一般动词在书面语不能省 pas，也不能在正式文本里省略 ne",
+        "区分 plus 的读音：表示否定（ne … plus、non plus）在句末或辅音前读 [ply]（遇元音联诵读 [plyz]）；表示「更多、此外」（J'en veux plus、en plus）时读 [plys]"
+      ],
+      "walk": {
+        "s": "Bien que le directeur n'ait toujours pas répondu, je crains qu'il ne prenne cette décision sans consulter personne, et je n'ose le déranger.",
+        "z": "尽管主任还是没有回复，我怕他会不征求任何人的意见就作出这个决定，可我又不敢去打扰他。",
+        "steps": [
+          [
+            "为什么是 n'ait toujours pas répondu，而不是 n'ait pas toujours répondu？",
+            "toujours pas（夹在助动词 ait 与过去分词 répondu 之间）表示「还是没有」，带焦急或不耐烦的语气；pas toujours 表示部分否定「不总是」，意思完全不同"
           ],
-          "ex": [
-            [
-              "Je {k:ne} comprends {k:pas du tout}.",
-              "我完全不懂。",
-              "pas du tout = 完全不"
-            ],
-            [
-              "Il {k:n'}a {k:toujours pas} répondu.",
-              "他还是没回复。",
-              "toujours pas = 还是没有（不耐烦）"
-            ],
-            [
-              "Il {k:n'}est {k:pas toujours} à l'heure.",
-              "他并不总是准时。",
-              "pas toujours = 不总是（部分否定）"
-            ],
-            [
-              "Il {k:ne} mange {k:guère}.",
-              "他几乎不吃东西。",
-              "ne … guère（书面）= 不太、几乎不"
-            ]
+          [
+            "je crains qu'il ne prenne cette décision 里的 ne 表示否定吗？",
+            "不表示否定：肯定主句 craindre que 后的 ne 是书面可选赘词（ne explétif），句意是「我怕他作出这个决定」；要表达「怕他不作决定」，须加 pas（qu'il ne prenne pas）"
+          ],
+          [
+            "为什么写 sans consulter personne，而不是 sans ne personne consulter？",
+            "sans 本身带否定意味，后面既不加 ne 也不加 pas；且 personne 放在不定式 consulter 后面"
+          ],
+          [
+            "句尾 je n'ose le déranger 没有 pas，为什么仍是否定句？",
+            "oser 属于书面语中可单用 ne 表示否定的四个高频动词（pouvoir、savoir、oser、cesser）之一，因此 je n'ose le déranger 意思就是「我不敢打扰他」"
           ]
-        },
+        ]
+      },
+      "rules": [
         {
-          "index": 1,
-          "text": "肯定词和否定词要成对记：déjà（已经）→ {k:pas encore}（还没，但会做）或 {k:jamais}（从来没有）；encore、toujours（仍然）→ {k:ne} … {k:plus}（不再）；quelqu'un → {k:personne}；quelque chose → {k:rien}；quelque part → {k:nulle part}；souvent、toujours（总是）→ {k:jamais}。toujours 的三种否定最容易混：Il n'est pas toujours là（不总在）/ Il n'est jamais là（从不在）/ Il n'est plus là（不再在，否定「仍然」）。",
+          "id": "nn-correlatives",
+          "tier": "core",
+          "group": "肯定与否定对应",
+          "h": "déjà、encore、toujours 与 quelqu'un / quelque chose 的精确否定",
+          "text": "法语肯定词与否定词成对对应：déjà（已经）对应 {k:ne} … {k:pas encore}（还没，打算做）或 {k:ne} … {k:jamais}（从未）；encore 和表「仍然」的 toujours 对应 {k:ne} … {k:plus}（不再、没有了）；quelqu'un / quelque chose / quelque part 分别对应 {k:personne} / {k:rien} / {k:nulle part}。尤其要分清 toujours 的三种否定：Il n'est {k:pas toujours} là（不总在，部分否定）、Il n'est {k:jamais} là（从不在，否定频率）、Il n'est {k:plus} là（不再在，否定「仍然」）。",
           "formula": [
             "déjà → {k:pas encore} / {k:jamais}；encore / toujours（仍然）→ {k:ne} … {k:plus}",
+            "toujours 三分：{k:pas toujours}（不总）/ {k:jamais}（从不）/ {k:plus}（不再）",
             "quelqu'un → {k:personne}；quelque chose → {k:rien}；quelque part → {k:nulle part}"
           ],
           "ex": [
             [
               "— Tu as déjà mangé ? — Non, {k:pas encore}.",
-              "——你吃过了吗？——还没。",
-              "déjà → pas encore"
+              "——你吃过了吗？——还没有。",
+              "déjà → 尚未发生但打算做 → pas encore"
             ],
             [
               "— Il habite toujours à Paris ? — Non, il {k:n'}y habite {k:plus}.",
               "——他还住在巴黎吗？——不，他不住那儿了。",
-              "toujours → ne … plus"
+              "表「仍然」的 toujours → ne … plus"
             ],
             [
               "Il {k:n'}est {k:jamais} là le lundi.",
-              "他周一从来不在。",
-              "toujours（总是）→ jamais（从不）"
+              "他星期一从来不在。",
+              "否定频率 → ne … jamais"
+            ],
+            [
+              "Nous {k:ne} partons {k:nulle part} cet été.",
+              "今年夏天我们哪儿也不去。",
+              "quelque part → ne … nulle part（不加 pas）"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "否定词连用和位置：plus、jamais、rien、personne、aucun 可以组合（plus jamais、jamais rien、plus personne），常见顺序 plus > jamais > rien / personne，但一律不再加 pas。不定式前 ne pas、ne plus、ne jamais、ne rien 两部分连在一起；personne、aucun、nulle part 则放在不定式或过去分词后。sans 本身是否定，后面直接接 rien、personne、jamais、aucun。",
+          "id": "nn-strengthen-weaken",
+          "tier": "core",
+          "group": "语气强弱与不耐烦",
+          "h": "加强、减弱否定与 toujours pas（还是没有）",
+          "text": "加强否定常用 {k:pas du tout}、{k:plus du tout}、{k:absolument pas}、{k:pas le moins du monde}，以及表「连一个也没有」的 {k:pas un seul}、{k:aucun}(e)。减弱否定常用 {k:presque pas}、{k:presque jamais}、{k:pas grand-chose}（没多少，grand 不变阴性且不加 de）和书面语 {k:ne} … {k:guère}（不太、几乎不，不加 pas）。注意词序对立：{k:toujours pas} 表示「还是没有」（带焦急或不耐烦语气），不同于部分否定 {k:pas toujours}。",
           "formula": [
-            "{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne}（不加 pas）",
-            "{k:ne rien} + 不定式；{k:ne} + 不定式 + {k:personne}；{k:sans} + {k:rien} / {k:personne}"
+            "加强：{k:pas du tout} / {k:plus du tout} / {k:absolument pas} / {k:pas un seul} / {k:aucun}(e)",
+            "减弱：{k:presque pas} / {k:presque jamais} / {k:pas grand-chose} / {k:ne} … {k:guère}",
+            "{k:toujours pas}（还是没有）≠ {k:pas toujours}（不总）"
           ],
           "ex": [
             [
-              "Je {k:ne} veux {k:plus jamais} le voir.",
-              "我再也不想见到他。",
-              "plus jamais 连用"
+              "Je {k:ne} comprends {k:pas du tout} cette explication.",
+              "我完全听不懂这个解释。",
+              "pas du tout 加强否定"
             ],
+            [
+              "Il {k:n'}a {k:toujours pas} répondu à mon message.",
+              "他还是没回复我的消息。",
+              "toujours pas 夹在助动词与分词之间，带不耐烦语气"
+            ],
+            [
+              "Cette réforme {k:n'}a {k:guère} convaincu les économistes.",
+              "这项改革没怎么说服经济学家们。",
+              "书面减弱 ne … guère，不加 pas"
+            ],
+            [
+              "Nous {k:n'}avons {k:pas grand-chose} à ajouter.",
+              "我们没什么可补充的。",
+              "pas grand-chose 固定不变，不加 de"
+            ]
+          ]
+        },
+        {
+          "id": "nn-chain-position",
+          "tier": "core",
+          "group": "连用与语序",
+          "h": "否定词连用顺序与复合时态 / 不定式两分位置",
+          "text": "plus、jamais、rien、personne、aucun、nulle part 可以组合连用，如 {k:plus jamais}、{k:jamais rien}、{k:plus personne}、{k:plus aucun}，常见顺序为 plus → jamais → rien / personne / aucun，且不再加 pas。在复合时态和不定式中仍分两类：ne pas / ne plus / ne jamais / ne rien（及 ne jamais rien）靠前放在助动词后或不定式前；personne、aucun + 名词、nulle part 靠后放在过去分词或不定式之后。",
+          "formula": [
+            "{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne} / {k:plus aucun}（不加 pas）",
+            "靠前：{k:ne jamais rien} + 不定式；靠后：{k:ne} + 不定式 / 过去分词 + {k:personne} / {k:aucun} / {k:nulle part}"
+          ],
+          "ex": [
+            [
+              "Je {k:ne} veux {k:plus jamais} le revoir.",
+              "我再也不想见到他。",
+              "plus jamais 连用，不加 pas"
+            ],
+            [
+              "Il {k:n'}a {k:jamais rien} demandé à ses voisins.",
+              "他从未向邻居提过任何要求。",
+              "jamais rien 夹在助动词 a 与过去分词 demandé 之间"
+            ],
+            [
+              "Elle a choisi de {k:ne} rencontrer {k:personne} dimanche.",
+              "她决定星期天谁也不见。",
+              "personne 放在不定式 rencontrer 之后"
+            ],
+            [
+              "Ce village {k:n'}a {k:plus aucun} commerce.",
+              "这个村子不再有任何商铺。",
+              "plus aucun 连用，不加 pas"
+            ]
+          ]
+        },
+        {
+          "id": "nn-sans-neg",
+          "tier": "core",
+          "group": "连用与语序",
+          "h": "sans 直接接 rien / jamais / personne / aucun",
+          "text": "介词 {k:sans} 本身已含否定意义，后面可以直接搭配 {k:rien}、{k:jamais}、{k:personne}、{k:aucun}(e)，既不加 ne 也不加 pas。接不定式时语序与否定不定式一致：rien / jamais 放在不定式前（sans rien dire、sans jamais se plaindre），personne 放在不定式后（sans prévenir personne）。",
+          "formula": [
+            "{k:sans} + {k:rien} / {k:jamais} + 不定式（不加 ne / pas）",
+            "{k:sans} + 不定式 + {k:personne}；{k:sans} + {k:aucun}(e) + 单数名词"
+          ],
+          "ex": [
             [
               "Il est parti {k:sans rien} dire.",
-              "他什么也没说就走了。",
-              "sans rien + 不定式"
+              "他什么都没说就走了。",
+              "sans + rien + 不定式，不加 ne / pas"
             ],
             [
-              "Je préfère {k:ne} voir {k:personne}.",
-              "我宁愿谁也不见。",
-              "personne 放在不定式后"
+              "Il a quitté la réunion {k:sans} prévenir {k:personne}.",
+              "他没有通知任何人就离开了会议。",
+              "personne 放在不定式 prévenir 后面"
             ],
             [
-              "Il {k:n'}y a {k:plus personne}.",
-              "已经一个人都没有了。",
-              "plus personne 连用，不加 pas"
+              "Le conseil a adopté le budget {k:sans aucune} opposition.",
+              "委员会在没有任何反对意见的情况下通过了预算。",
+              "sans + aucune + 阴性单数名词"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "赘词 ne（ne explétif）不表示否定，只出现在书面语的几类结构里：① 担心：avoir peur que、craindre que、de peur que、de crainte que；② 连词：avant que、à moins que；③ 比较从句：plus / moins / autre … que + 从句；④ 少数否认动词：empêcher que、éviter que。\n去掉它意思不变；要真正否定必须加 pas。",
+          "id": "nn-pas-de-ni-de",
+          "tier": "advanced",
+          "group": "并列否定与语体",
+          "h": "pas de X ni de Y 与 ni X ni Y 的等价转换",
+          "text": "并列否定两个不定或不可数名词时，法语有两种等价结构：{k:pas de} X {k:ni de} Y（两项都带否定后的 de / d'）与 {k:ni} X {k:ni} Y（不加 pas，且省去冠词和 de）。两套写法意思相同，但不能混杂：不要把 pas 和 ni … ni 叠用（不说 *pas ni X ni Y），也不要在无 pas 的 ni 后加否定 de（不说 *ne propose ni de repas ni de boisson）。",
           "formula": [
-            "craindre / avoir peur {k:que} + {k:ne} + 虚拟式（= 怕会……）",
-            "{k:avant que} / {k:à moins que} / {k:de peur que} + {k:ne}；plus … {k:que} … {k:ne}"
+            "{k:ne} + 动词 + {k:pas de} X {k:ni de} Y = {k:ne} + 动词 + {k:ni} X {k:ni} Y"
           ],
           "ex": [
             [
-              "Je crains {k:qu'}il {k:ne} {v:soit} trop tard.",
+              "Elle {k:ne} met {k:pas de} lait {k:ni de} beurre dans cette pâte.",
+              "她在这块面团里既不放牛奶也不放黄油。",
+              "pas de X ni de Y：两项前对称带 de"
+            ],
+            [
+              "Ce studio {k:n'}a {k:ni} balcon {k:ni} ascenseur.",
+              "这间单间公寓既没有阳台也没有电梯。",
+              "ni X ni Y：不加 pas，省去不定冠词与 de"
+            ],
+            [
+              "Il {k:n'}y avait {k:pas de} chauffage {k:ni d'}eau chaude.",
+              "当时既没有暖气也没有热水。",
+              "元音开头前 de 省音为 d'"
+            ]
+          ]
+        },
+        {
+          "id": "nn-register-ne",
+          "tier": "advanced",
+          "group": "并列否定与语体",
+          "h": "口语省略 ne 与正式书面保留 ne",
+          "text": "日常会话中常省去 {k:ne}（如 C'est pas grave、Il y a pas d'erreur），属于口语语体特征，并非语法错误。但在公文、报告、求职信和正式写作中必须完整写出 ne / n'，包括含 aucun、rien、plus 等其他否定词的句子。尤其是 {k:on n'a pas}、{k:il n'y a pas}、{k:ce n'est pas}，书写时切勿按口语读音漏写 ne / n'。",
+          "formula": [
+            "正式书面：{k:on n'a pas} / {k:il n'y a pas} / {k:ce n'est pas} / {k:il n'y a aucune}…"
+          ],
+          "ex": [
+            [
+              "Dans ce rapport officiel, on {k:n'}a {k:pas encore} chiffré le coût.",
+              "在这份正式报告中，尚未估算出费用。",
+              "正式书面语须写出 on n'a pas 的 n'"
+            ],
+            [
+              "Le comité conclut qu'il {k:n'}y a {k:aucune} preuve de fraude.",
+              "委员会得出结论：没有任何欺诈证据。",
+              "有 aucune 时书面仍须保留 n'"
+            ],
+            [
+              "Dans une lettre formelle, on écrit « {k:Ce n'est pas} possible ».",
+              "在正式信函里应写「Ce n'est pas possible」。",
+              "书面将口语 C'est pas 还原为 Ce n'est pas"
+            ]
+          ]
+        },
+        {
+          "id": "nn-plus-pronunciation",
+          "tier": "advanced",
+          "group": "读音辨义",
+          "h": "plus 的读音三辨：[ply]、[plyz] 与 [plys]",
+          "text": "plus 的末尾 s 发不发音直接区分肯定与否定：表示否定「不再 / 不要了 / 也不」（ne … plus、non plus）时，在句末或辅音前 s 不发音，读 [ply]；后接元音开头词联诵时可读 [plyz]（如 il n'y a plus aucun billet）。表示肯定「更多、此外、加」（J'en veux plus、en plus、de plus）时，s 发清音，读 [plys]。",
+          "formula": [
+            "否定（ne … plus / non plus）：句末或辅音前 [ply]，元音前联诵 [plyz]",
+            "肯定「更多 / 此外」（j'en veux plus / en plus）：[plys]"
+          ],
+          "ex": [
+            [
+              "Je {k:n'}en veux {k:plus}.",
+              "我不要了。",
+              "否定句末 → plus 读 [ply]"
+            ],
+            [
+              "Ce gâteau est délicieux, j'en veux {k:plus} !",
+              "这蛋糕真好吃，我还要多来点！",
+              "肯定句表「更多」→ plus 读 [plys]"
+            ],
+            [
+              "{k:En plus}, la réunion a été reportée à lundi.",
+              "此外，会议推迟到了星期一。",
+              "en plus 表「此外」→ plus 读 [plys]"
+            ]
+          ]
+        },
+        {
+          "id": "nn-ne-expletif-subj",
+          "tier": "advanced",
+          "group": "书面语特殊的 ne",
+          "h": "虚拟式从句中的赘词 ne（可选书面用法，三类触发器）",
+          "text": "书面语的虚拟式从句里常出现不表否定的赘词 {k:ne}（ne explétif），它属于可选书面用法，在日常法语中省略完全正确；若从句要表达真否定，仍须加 pas。按主句极性分清三类触发器：一、表担心的 craindre que、avoir peur que、redouter que 仅在肯定主句时带赘词 ne（否定主句如 je ne crains pas que 一般不加）；二、连词 avant que、à moins que、de peur que、de crainte que 不依赖主句极性，书面常带赘词 ne；三、阻止或怀疑动词 empêcher que、éviter que，以及否定/疑问形式的 ne pas douter que、ne pas nier que 后也可见赘词 ne（对齐「虚拟式」与「虚拟式还是直陈式」）。",
+          "formula": [
+            "肯定主句：craindre / avoir peur / redouter {k:que} + ({k:ne}) + 虚拟式（可选）",
+            "连词：{k:avant que} / {k:à moins que} / {k:de peur que} + ({k:ne}) + 虚拟式（可选）",
+            "真否定必须加 pas：Je crains qu'il {k:ne} vienne {k:pas}（我怕他不来）"
+          ],
+          "ex": [
+            [
+              "Je crains qu'il {k:ne} {v:soit} trop tard.",
               "我怕已经太晚了。",
-              "ne 不表示否定"
+              "肯定主句 craindre que + 赘词 ne（无否定意义）"
             ],
             [
-              "Partons {k:avant qu'}il {k:ne} {v:pleuve}.",
-              "我们趁下雨前走吧。",
-              "avant que + 赘词 ne"
+              "Le projet sera lancé, {k:à moins que} le conseil {k:ne} {v:prenne} une décision contraire.",
+              "该项目将会启动，除非委员会作出相反的决定。",
+              "à moins que + 赘词 ne + 虚拟式"
             ],
             [
-              "Il est plus intelligent {k:qu'}il {k:ne} le paraît.",
-              "他比看上去聪明。",
-              "比较从句里的赘词 ne（书面）"
+              "Signons cet accord {k:avant que} les conditions ({k:ne}) {v:changent}.",
+              "趁条件还没变，我们签下这份协议吧。",
+              "赘词 ne 可选，写成 ne changent 或 changent 均正确"
+            ],
+            [
+              "Je crains qu'il {k:ne} {v:vienne} {k:pas} ce soir.",
+              "我怕他今晚不来了。",
+              "表达真正否定必须加 pas"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "书面语里，四个动词后接不定式时可以只用 {k:ne} 表示否定、省去 pas：① cesser：Il ne cesse de pleuvoir（雨下个不停）。② savoir：Je ne sais que faire（我不知道该做什么）；条件式 je ne saurais + 不定式是委婉的「我实在无法」（Je ne saurais vous dire）。③ pouvoir：Je ne puis accepter（我不能接受，很书面）。④ oser：Je n'ose le dire。\n加不加 pas 要分清：cesser、oser 加 pas 同样正确（Il ne cesse pas de pleuvoir、Je n'ose pas le dire）；但 je ne saurais + 不定式（委婉表「不能」）固定不加 pas；je ne sais que faire 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）；书面的 je ne puis 加 pas 时改用 je ne peux pas。",
+          "id": "nn-ne-alone",
+          "tier": "advanced",
+          "group": "书面语特殊的 ne",
+          "h": "书面四动词（cesser / savoir / pouvoir / oser）单用 ne 表否定",
+          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可以只用 {k:ne}、省去 pas 而仍表示否定（例如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式也是高频正式委婉否定（「实在无法……」，固定不加 pas）。一般动词（如 comprendre、vouloir）不可照搬省去 pas。",
           "formula": [
-            "{k:ne} + pouvoir / savoir / oser / cesser + 不定式（书面，不加 pas）"
+            "{k:ne} + cesser de / savoir / pouvoir / oser + 不定式（书面，可省 pas）",
+            "{k:je ne saurais} / {k:ils ne sauraient} + 不定式（委婉正式「无法……」，不加 pas）"
           ],
           "ex": [
             [
-              "Il {k:ne} cesse de pleuvoir.",
-              "雨下个不停。",
-              "ne cesser de = 不断"
+              "La fréquentation de cette gare {k:ne} cesse d'augmenter.",
+              "这座车站的客流量不断增加。",
+              "cesser 单用 ne 省 pas，表「不停地……」"
             ],
             [
-              "Je {k:ne} sais que faire.",
-              "我不知道该怎么办。",
-              "ne savoir que + 不定式"
+              "Le jeune chercheur {k:n'}ose prendre la parole.",
+              "这位年轻学者不敢发言。",
+              "oser + 不定式在书面语可省 pas"
             ],
             [
-              "Je {k:ne} saurais vous dire.",
-              "我实在说不上来。",
-              "je ne saurais = 我无法（委婉，书面）"
+              "Je {k:ne} saurais vous dire à quelle heure il arrivera.",
+              "我实在说不准他几点到。",
+              "je ne saurais + 不定式，正式委婉否定，不加 pas"
             ],
             [
-              "Il {k:n'}ose le dire.",
-              "他不敢说出来。",
-              "ne + oser + 不定式，省去 pas（书面）"
+              "Face à ces témoignages, le juge {k:ne} sait que penser.",
+              "面对这些证词，法官不知该作何感想。",
+              "ne savoir que + 不定式，书面省 pas"
+            ]
+          ]
+        },
+        {
+          "id": "nn-pas-que",
+          "tier": "advanced",
+          "group": "语气补充",
+          "h": "ne … pas que（不只、不仅仅）与冠词保留",
+          "text": "在限制结构 ne … que（「只」）中加入 pas，构成 {k:ne} … {k:pas que}，意思是「不只、不仅仅」。它否定的是「仅仅」，并未把数量归零，因此后面的不定冠词和部分冠词与 ne … que 一样保持不变（关于 si 反驳否定问句、non plus 附和否定句，见 A1「否定句」细节层）。",
+          "formula": [
+            "{k:ne} + 动词 + {k:pas que} + 成分（= 不只……；不定/部分冠词不变）"
+          ],
+          "ex": [
+            [
+              "Il {k:n'}y a {k:pas que} l'argent dans la vie.",
+              "生活里不止有钱。",
+              "ne … pas que = 不只、不仅仅"
+            ],
+            [
+              "Il {k:ne} boit {k:pas que} {p:du} thé, il aime aussi le café.",
+              "他不只喝茶，也喜欢咖啡。",
+              "pas que 后部分冠词 du 保持不变"
+            ]
+          ]
+        },
+        {
+          "id": "nn-ne-expletif-comp-bound",
+          "tier": "detail",
+          "group": "书面细节与固定搭配",
+          "h": "比较从句里的赘词 ne 与否定主句边界",
+          "text": "书面语中，当主句为肯定不等比较（plus … que、moins … que、meilleur … que、autre … que）时，从句动词前可加不表否定的可选赘词 {k:ne}（仍用直陈式）。若主句本身已是否定（如 Il n'est pas plus grand qu'il était），从句通常不再加赘词 ne。",
+          "formula": [
+            "肯定主句：plus / moins / autre … {k:que} + 主语 + ({k:ne}) + 直陈式动词（可选书面）"
+          ],
+          "ex": [
+            [
+              "Le chantier s'est achevé plus rapidement que les habitants {k:ne} l'espéraient.",
+              "这项工程比居民们期望的更快完工了。",
+              "肯定比较从句 + 可选赘词 ne + 直陈式"
+            ],
+            [
+              "La procédure a été moins longue que les candidats {k:ne} le craignaient.",
+              "流程没有考生们担心的那么冗长。",
+              "moins … que 从句里的赘词 ne 不表否定"
+            ]
+          ]
+        },
+        {
+          "id": "nn-ne-alone-fixed",
+          "tier": "detail",
+          "group": "书面细节与固定搭配",
+          "h": "je ne puis、je ne sais que faire 与固定省 pas 套语",
+          "text": "书面的 {k:je ne puis}（pouvoir 雅语第一人称）固定单用 ne 不加 pas；若要加 pas，应换回日常形 je ne peux pas。{k:je ne sais que faire} 若加 pas，须把 que 换成 quoi（je ne sais pas quoi faire）。此外，一批固定套语也保留了省 pas 的古旧写法，如 n'importe（不要紧 / 无论）、qu'à cela ne tienne（这有什么关系）、si je ne me trompe（如果我没记错）。",
+          "formula": [
+            "书面：{k:je ne puis} + 不定式 ↔ 标准：je {k:ne} peux {k:pas} + 不定式",
+            "书面：{k:je ne sais que} + 不定式 ↔ 标准：je {k:ne} sais {k:pas quoi} + 不定式"
+          ],
+          "ex": [
+            [
+              "Je {k:ne} puis accepter une telle offre.",
+              "我无法接受这样的提议。",
+              "雅语 je ne puis 不加 pas；加 pas 时改说 je ne peux pas"
+            ],
+            [
+              "Si je {k:ne} me trompe, la séance commence à quinze heures.",
+              "如果我没记错，会议十五点开始。",
+              "固定书面套语 si je ne me trompe，省略 pas"
+            ],
+            [
+              "Vous préférez reporter la date ? Qu'à cela {k:ne} tienne !",
+              "您想推迟日期？这没关系！",
+              "固定习语 qu'à cela ne tienne"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
+          "title": "肯定词与否定词对应速查表",
+          "role": "quickref",
+          "headers": [
+            "肯定词",
+            "否定对应",
+            "例句"
+          ],
+          "rows": [
+            [
+              "déjà（已经）",
+              "{k:ne} … {k:pas encore}（还没）/ {k:jamais}（从未）",
+              "Je {k:n'}ai {k:pas encore} mangé."
+            ],
+            [
+              "encore（仍然 / 还有）",
+              "{k:ne} … {k:plus}（不再 / 没有了）",
+              "Il {k:n'}y en a {k:plus}."
+            ],
+            [
+              "toujours（仍然）",
+              "{k:ne} … {k:plus}（不再）",
+              "Il {k:n'}y habite {k:plus}."
+            ],
+            [
+              "toujours（总是）",
+              "{k:ne} … {k:jamais}（从不）/ {k:pas toujours}（不总）",
+              "Il {k:n'}est {k:jamais} en retard."
+            ],
+            [
+              "quelqu'un（某人）",
+              "{k:ne} … {k:personne}",
+              "Je {k:n'}ai vu {k:personne}."
+            ],
+            [
+              "quelque chose（某事）",
+              "{k:ne} … {k:rien}",
+              "Il {k:n'}a {k:rien} dit."
+            ],
+            [
+              "quelque part（某处）",
+              "{k:ne} … {k:nulle part}",
+              "Nous {k:ne} partons {k:nulle part}."
+            ]
+          ]
+        },
+        {
           "title": "否定的加强、减弱与连用",
+          "tag": "nn-strengthen-weaken",
           "headers": [
             "类型",
             "表达",
@@ -10393,7 +11009,7 @@
             [
               "一个也没有",
               "{k:pas un seul}、{k:aucun}",
-              "{k:Pas un seul} élève n'a répondu."
+              "{k:Pas un seul} élève {k:n'}a répondu."
             ],
             [
               "减弱",
@@ -10416,7 +11032,7 @@
               "On {k:ne} voit {k:plus personne} ici."
             ],
             [
-              "不止",
+              "不只",
               "{k:ne} … {k:pas que}",
               "Il {k:n'}y a {k:pas que} l'argent."
             ]
@@ -10425,35 +11041,175 @@
       ],
       "pitfalls": [
         {
-          "wrong": "Je crains qu'il ne vienne, car j'ai besoin de lui.",
-          "right": "Je crains qu'il {k:ne} {v:vienne} {k:pas}, car j'ai besoin de lui.",
-          "why": "想说「我怕他不来，因为我需要他」，把赘词 ne 当成了否定。craindre qu'il ne vienne 是「怕他来」；表示「怕他不来」必须加上 pas。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Je sais pas pourquoi il est parti.",
-          "right": "Je {k:ne} sais {k:pas} pourquoi il est parti.",
-          "why": "口语习惯省略 ne，但书面语和考试写作中 ne 必须写出来。",
-          "tag": "t1"
-        },
-        {
           "wrong": "Je n'ai pas déjà fini mon rapport.",
           "right": "Je {k:n'}ai {k:pas encore} fini mon rapport.",
-          "why": "按「还没有」逐字把 déjà 留在否定句里。déjà 的否定是 pas encore（还没）或 jamais（从未）。",
-          "tag": "r1"
+          "why": "按「还没有」把 déjà 留在否定句里。déjà 的否定要换成 pas encore（还没，打算做）或 jamais（从未）。",
+          "tag": "nn-correlatives"
         },
         {
           "wrong": "Il ne veut pas plus jamais revenir.",
           "right": "Il {k:ne} veut {k:plus jamais} revenir.",
-          "why": "否定词连用时 pas 要去掉：plus、jamais、rien、personne 本身就和 ne 构成否定。",
-          "tag": "r2"
+          "why": "多个否定词连用时又多加了 pas。plus、jamais、rien、personne 本身就与 ne 构成否定，连用时不加 pas。",
+          "tag": "nn-chain-position"
+        },
+        {
+          "wrong": "Je crains qu'il ne vienne, car j'ai besoin de lui.",
+          "right": "Je crains qu'il {k:ne} {v:vienne} {k:pas}, car j'ai besoin de lui.",
+          "why": "想说「我怕他不来，因为我需要他」，却把赘词 ne 当成了真否定。craindre qu'il ne vienne 是「怕他来」，真否定必须加 pas。",
+          "tag": "nn-ne-expletif-subj"
+        },
+        {
+          "wrong": "Malgré vos explications, je ne comprends votre refus.",
+          "right": "Malgré vos explications, je {k:ne} comprends {k:pas} votre refus.",
+          "why": "把四动词单用 ne 的规则套到一般动词上。书面可省 pas 的高频动词主要是 cesser、savoir、pouvoir、oser，comprendre 须加 pas。",
+          "tag": "nn-ne-alone"
+        },
+        {
+          "wrong": "Ce village n'a pas ni gare ni poste.",
+          "right": "Ce village {k:n'}a {k:ni} gare {k:ni} poste. / Ce village {k:n'}a {k:pas de} gare {k:ni de} poste.",
+          "why": "把 pas 和 ni … ni 混在了一起。要么去掉 pas 用 ni X ni Y，要么用对称的 pas de X ni de Y。",
+          "tag": "nn-pas-de-ni-de"
         }
       ],
-      "exceptions": [
-        "non plus 附和否定：— Je ne viens pas. — Moi non plus。",
-        "ne … que 是「只」，不是否定；ne … pas que 是「不只」。",
-        "si 回答否定问句：— Tu n'as pas faim ? — Si, j'ai très faim。",
-        "固定省略 pas 的书面表达：n'importe、qu'à cela ne tienne、si je ne me trompe。"
+      "pairs": [
+        {
+          "a": "Je crains qu'il ne vienne.",
+          "b": "Je crains qu'il ne vienne pas.",
+          "d": "craindre que 后单用 ne 是无否定意义的书面赘词（我怕他来）；要真正否定从句（我怕他不来）须加 pas",
+          "tag": "nn-ne-expletif-subj"
+        },
+        {
+          "a": "Elle ne travaille pas encore ici.",
+          "b": "Elle ne travaille plus ici.",
+          "d": "pas encore 否定 déjà，表示「还没开始在这里工作」；ne … plus 否定 encore / toujours，表示「已经不再在这里工作」",
+          "tag": "nn-correlatives"
+        },
+        {
+          "a": "Il n'a toujours pas répondu.",
+          "b": "Il n'est pas toujours à l'heure.",
+          "d": "toujours pas 表示「还是没有」（带不耐烦语气）；pas toujours 表示部分否定「并不总是」",
+          "tag": "nn-strengthen-weaken"
+        },
+        {
+          "a": "Je sais pas pourquoi il est parti.",
+          "b": "Je ne sais pas pourquoi il est parti.",
+          "d": "日常口语常省略 ne；在报告、公文和正式写作中须写全 ne … pas",
+          "tag": "nn-register-ne"
+        },
+        {
+          "a": "J'en veux plus.",
+          "b": "Je n'en veux plus.",
+          "d": "相差一个 n'，句意相反且读音不同：前句肯定「还要更多」，plus 读 [plys]；后句否定「不要了」，plus 读 [ply]",
+          "tag": "nn-plus-pronunciation"
+        }
+      ],
+      "tagAliases": {
+        "r0": "nn-strengthen-weaken",
+        "r1": "nn-correlatives",
+        "r2": "nn-chain-position",
+        "r3": "nn-ne-expletif-subj",
+        "r4": "nn-ne-alone",
+        "t0": "nn-ne-expletif-subj",
+        "t1": "nn-register-ne",
+        "t2": "nn-plus-pronunciation",
+        "t3": "nn-pas-de-ni-de"
+      },
+      "drillPatches": [
+        { "match": "Je n'ai aucune envie de sortir.", "g": "nn-strengthen-weaken" },
+        { "match": "Je ne comprends pas du tout ce qu'il dit.", "g": "nn-strengthen-weaken" },
+        { "match": "— Et des pains au chocolat ? — Il ne m'en reste pas un seul.", "g": "nn-strengthen-weaken" },
+        { "match": "Mon colis aurait dû arriver lundi, mais il n'est toujours pas arrivé.", "g": "nn-strengthen-weaken" },
+        { "match": "À vrai dire, cette réforme fiscale n'a guère convaincu les économistes.", "g": "nn-strengthen-weaken" },
+        { "match": "Après deux heures de réunion, nous n'avons pas grand-chose à ajouter.", "g": "nn-strengthen-weaken" },
+        { "match": "Ce médicament n'a presque pas d'effets secondaires.", "g": "nn-strengthen-weaken" },
+        { "match": "Ce matin-là, il n'y avait pas un seul nuage au-dessus de la vallée.", "g": "nn-strengthen-weaken" },
+        { "match": "Depuis son accident, il ne conduit plus du tout la nuit.", "g": "nn-strengthen-weaken" },
+        { "match": "Dans cette région aride, il ne pleut pas presque jamais en été.", "g": "nn-strengthen-weaken" },
+        { "match": "Les riverains ne sont absolument pas favorables à l'élargissement de cette route.", "g": "nn-strengthen-weaken" },
+        { "match": "Depuis le mois dernier, les négociations n'ont pas guère avancé.", "g": "nn-strengthen-weaken" },
+        { "match": "— Tu as déjà visité le Louvre ? — Non, pas encore, mais j'y vais samedi.", "g": "nn-correlatives" },
+        { "match": "— Tu fumes toujours ? — Non, je ne fume plus.", "g": "nn-correlatives" },
+        { "match": "— Vous avez encore des croissants ? — Désolé, il n'y en a plus.", "g": "nn-correlatives" },
+        { "match": "— Tu as déjà fait du ski ? — Non, je n'en ai jamais fait, et je n'ai aucune intention d'essayer.", "g": "nn-correlatives" },
+        { "match": "— Vous partez quelque part cet été ? — Non, nous ne partons nulle part : nous restons chez nous.", "g": "nn-correlatives" },
+        { "match": "— Tu as posé tes lunettes quelque part ? — Je les ai cherchées partout, mais je ne les trouve nulle part.", "g": "nn-correlatives" },
+        { "match": "— Le jury a-t-il déjà annoncé les résultats ? — Non, il ne les a pas encore annoncés, nous attendons sa décision.", "g": "nn-correlatives" },
+        { "match": "— Tu as croisé quelqu'un dans le couloir ? — Non, je n'ai pas croisé quelqu'un.", "g": "nn-correlatives" },
+        { "match": "— Est-ce qu'il s'est passé quelque chose pendant mon absence ? — Non, il ne s'est rien passé.", "g": "nn-correlatives" },
+        { "match": "Elle travaille encore dans cette agence.", "g": "nn-correlatives" },
+        { "match": "Nous allons quelque part ce week-end.", "g": "nn-correlatives" },
+        { "match": "Il est parti sans rien dire.", "g": "nn-sans-neg" },
+        { "match": "Je ne veux plus jamais le revoir.", "g": "nn-chain-position" },
+        { "match": "Je préfère ne voir personne ce soir.", "g": "nn-chain-position" },
+        { "match": "Il n'y a plus personne dans la salle : tout le monde est parti.", "g": "nn-chain-position" },
+        { "match": "Bien qu'il vive ici depuis dix ans, il n'a jamais rien demandé à ses voisins.", "g": "nn-chain-position" },
+        { "match": "Après cet incident, la municipalité a décidé de ne plus tolérer le stationnement sauvage.", "g": "nn-chain-position" },
+        { "match": "Le conseil a adopté le budget sans aucune opposition.", "g": "nn-sans-neg" },
+        { "match": "Pendant toute la grève des transports, nous ne sommes allés nulle part.", "g": "nn-chain-position" },
+        { "match": "Depuis la fermeture de l'usine, ce village n'a plus aucun commerce.", "g": "nn-chain-position" },
+        { "match": "Je vous conseille de ne rien signer avant d'avoir lu toutes les clauses.", "g": "nn-chain-position" },
+        { "match": "Elle travaille dans cet hôpital depuis vingt ans sans jamais se plaindre.", "g": "nn-sans-neg" },
+        { "match": "Malgré ses recherches, l'enquêteur n'a aucun indice trouvé sur les lieux.", "g": "nn-chain-position" },
+        { "match": "Fatiguée par cette semaine intense, elle a choisi de ne personne rencontrer dimanche.", "g": "nn-chain-position" },
+        { "match": "Il s'est promis de ne jamais rien cacher à ses associés.", "g": "nn-chain-position" },
+        { "match": "Il a quitté la réunion. Il n'a prévenu personne.", "g": "nn-sans-neg" },
+        { "match": "Rentrons avant qu'il ne pleuve.", "g": "nn-ne-expletif-subj" },
+        { "match": "J'ai peur qu'il ne soit trop tard.", "g": "nn-ne-expletif-subj" },
+        { "match": "Le projet sera lancé en septembre, à moins que le conseil ne prenne une décision contraire.", "g": "nn-ne-expletif-subj" },
+        { "match": "Les archives ont été numérisées de peur qu'un incendie ne détruise ces manuscrits uniques.", "g": "nn-ne-expletif-subj" },
+        { "match": "Le chantier s'est achevé plus rapidement que les habitants ne l'espéraient.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Les médecins craignent que l'épidémie ne s'étende à d'autres départements dans les prochaines semaines.", "g": "nn-ne-expletif-subj" },
+        { "match": "La procédure d'inscription a été moins longue que les candidats ne le craignaient.", "g": "nn-ne-expletif-comp-bound" },
+        { "match": "Signons cet accord avant que les conditions ne changent pas.", "g": "nn-ne-expletif-subj" },
+        { "match": "Depuis l'ouverture de la ligne à grande vitesse, la fréquentation de cette gare ne cesse d'augmenter.", "g": "nn-ne-alone" },
+        { "match": "Face à des témoignages aussi contradictoires, le juge ne sait que penser.", "g": "nn-ne-alone" },
+        { "match": "Devant une telle assemblée, le jeune chercheur n'ose prendre la parole.", "g": "nn-ne-alone" },
+        { "match": "Sans l'accord écrit des propriétaires, l'agence ne peut conclure la vente.", "g": "nn-ne-alone" },
+        { "match": "Aujourd'hui encore, la pollution sonore ne cesse de s'aggraver en centre-ville.", "g": "nn-ne-alone" },
+        { "match": "Je ne peux vous cacher mon inquiétude face à ce retard.", "g": "nn-ne-alone" },
+        { "match": "Malgré vos explications détaillées, je ne comprends votre refus.", "g": "nn-ne-alone" },
+        { "match": "Les prix des matières premières ne cessent pas de grimper.", "g": "nn-ne-alone" },
+        { "match": "Il est très en retard et son téléphone est éteint : je crains qu'il ne vienne pas ce soir.", "g": "nn-ne-expletif-subj" },
+        { "match": "Le contrat contient des clauses ambiguës : nous craignons qu'un litige ne survienne rapidement.", "g": "nn-ne-expletif-subj" },
+        { "match": "À cause des intempéries, l'architecte a peur que le bâtiment ne soit pas prêt pour la rentrée.", "g": "nn-ne-expletif-subj" },
+        { "match": "Le délai est très court : je crains que notre équipe ne finisse pas ce rapport à temps.", "g": "nn-ne-expletif-subj" },
+        { "match": "Vu le peu de neige cette année, les hôteliers craignent que la saison de ski ne soit rentable.", "g": "nn-ne-expletif-subj" },
+        { "match": "Les riverains craignent que ce nouveau centre commercial ne provoque des embouteillages.", "g": "nn-ne-expletif-subj" },
+        { "match": "Je crains qu'elle ne revienne.", "g": "nn-ne-expletif-subj" },
+        { "match": "Dans ce rapport officiel, on n'a pas encore chiffré le coût exact des réparations.", "g": "nn-register-ne" },
+        { "match": "À l'issue de l'enquête, le comité conclut qu'il n'y a aucune preuve de fraude.", "g": "nn-register-ne" },
+        { "match": "Dans une lettre de motivation, on écrit : « Ce n'est pas la première fois que je gère une équipe. »", "g": "nn-register-ne" },
+        { "match": "Je vous confirme qu'il n'y a pas d'erreur dans le calcul final.", "g": "nn-register-ne" },
+        { "match": "Dans sa lettre au maire, l'association souligne qu'on a pas mesuré l'impact écologique du projet.", "g": "nn-register-ne" },
+        { "match": "Veuillez m'excuser, mais je connais pas encore la date exacte de l'examen.", "drop": true },
+        { "match": "Sur ce site de réservation, on n'accepte plus les paiements par chèque.", "g": "nn-register-ne" },
+        { "match": "C'est pas grave, on a rien oublié.", "g": "nn-register-ne" },
+        { "match": "Dans « Je n'en veux plus », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Ce gâteau est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Il ne travaille plus dans cette banque », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « Tu ne viens pas ? Moi non plus », le mot « plus » se prononce /ply/.", "g": "nn-plus-pronunciation" },
+        { "match": "Dans « En plus, la réunion a été reportée à lundi », le mot « plus » se prononce /plys/.", "g": "nn-plus-pronunciation" },
+        { "match": "À cause de ses allergies, elle ne met pas de lait ni de beurre dans cette pâte.", "g": "nn-pas-de-ni-de" },
+        { "match": "Ce studio est très simple : il n'a ni balcon ni ascenseur.", "g": "nn-pas-de-ni-de" },
+        { "match": "Pendant la panne de courant, il n'y avait pas de chauffage ni d'eau chaude dans l'immeuble.", "g": "nn-pas-de-ni-de" },
+        { "match": "Pour mieux dormir, il ne boit pas de café ni de thé après seize heures.", "g": "nn-pas-de-ni-de" },
+        { "match": "Ce village isolé n'a pas ni gare ni bureau de poste.", "g": "nn-pas-de-ni-de" },
+        { "match": "Pour cette recette traditionnelle, on n'ajoute pas de sucre ni de crème.", "g": "nn-pas-de-ni-de" },
+        { "match": "Cette compagnie aérienne ne propose ni de repas ni de boisson sur les vols courts.", "g": "nn-pas-de-ni-de" },
+        { "match": "Ce restaurant ne sert pas de viande ni de poisson.", "g": "nn-pas-de-ni-de" },
+        { "match": "L'entreprise ne verse ni prime ni indemnité de transport.", "g": "nn-pas-de-ni-de" },
+        { "match": "Je ne comprends rien du tout.", "g": "nn-strengthen-weaken" },
+        { "match": "Je n'ai pas encore fini mon rapport.", "g": "nn-correlatives" },
+        { "match": "Il n'a jamais rien dit à personne.", "g": "nn-chain-position" },
+        { "match": "Elle préfère ne plus en parler.", "g": "nn-chain-position" },
+        { "match": "Il n'y a plus aucun billet disponible.", "g": "nn-chain-position" },
+        { "match": "Je crains qu'il ne soit trop tard.", "g": "nn-ne-expletif-subj" },
+        { "match": "Il ne cesse de pleuvoir depuis lundi.", "g": "nn-ne-alone" },
+        { "match": "Elle n'ose lui répondre.", "g": "nn-ne-alone" },
+        { "match": "Je crains qu'il ne vienne pas.", "g": "nn-ne-expletif-subj" },
+        { "match": "Je ne prends pas de fromage ni de dessert.", "g": "nn-pas-de-ni-de" },
+        { "match": "Il est dix heures : il n'a pas encore envoyé son dossier, mais il le finira avant midi.", "g": "nn-correlatives" },
+        { "match": "Je ne saurais vous dire à quelle heure il arrivera.", "g": "nn-ne-alone" }
       ]
     }
   }

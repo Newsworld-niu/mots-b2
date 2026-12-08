@@ -16,8 +16,8 @@ const rule = (id: string): GrammarRule => {
   assert.ok(r, id);
   return r;
 };
-/** The rules whose lead + sections are hand-written (an enrichment): their text is the projection. */
-const HAND_WRITTEN = new Set(["interrogation#r1"]);
+/** The rules whose lead + sections are hand-written (an enrichment): none in the live atlas after Batch 6; interrogation#r1 is tested via its frozen fixture. */
+const HAND_WRITTEN = new Set<string>();
 /** Every rule of the atlas whose structure is derived from its text. */
 const derived = data.points.flatMap((p) => p.rules.flatMap((r, i) => (r.sections && !HAND_WRITTEN.has(`${p.id}#r${i}`) ? [{ id: `${p.id}#r${i}`, r }] : [])));
 const blocksOf = (sections: readonly GrammarRuleSection[] | undefined) => (sections ?? []).flatMap((s) => s.blocks);
@@ -64,6 +64,16 @@ const OLD_ADJ_PLACE_R2 = "放在前面多是引申义，放在后面是本义：
  */
 const OLD_POSS_DEM_R0 = "主有形容词放在名词前，性数跟着「被拥有的东西」走，和拥有者是男是女无关：sa sœur 可以是「他的姐姐」，也可以是「她的姐姐」，因为 sœur 是阴性。拥有者只决定人称（我的 mon、你的 ton、他 / 她的 son、我们的 notre、你们的 votre、他们的 leur）。① 读音规则：紧跟在后面的词以元音或哑音 h 开头时，阴性单数的 ma、ta、sa 强制换成 {a:mon}、{a:ton}、{a:son}：mon amie、ton idée、son histoire。看的是紧跟的那个词，所以 mon ancienne école（ancienne 元音开头），但 ma nouvelle école。嘘音 h 不连诵，照常用 ma / sa：ma honte、sa hausse。② leur 只有单复两种：{a:leur} + 单数名词，{a:leurs} + 复数名词；它不分阴阳，永远没有 *leure、*leures。③ 身体部位：归属已经由主语或代词说清楚时，法语用定冠词而不用主有形容词：J'ai mal à la tête、Il lève la main、Elle s'est cassé le bras；只有加了修饰语或可能产生歧义时才用主有形容词（Il a levé sa main blessée）。";
 const OLD_TONIQUES_R3 = "两类「à + 人」不用间接宾语代词 lui / leur（放在动词前），而必须用 {p:à} + 重读代词（放在动词后）：① être à 表示归属：Ce livre est à moi、C'est à eux。② 一批动词的「à + 人」不能变成 lui / leur：penser à、songer à、tenir à、faire attention à、s'intéresser à、s'habituer à、se fier à、avoir affaire à——Je pense à elle（不说 *Je lui pense）、Il tient à eux、Fais attention à lui。代词式动词（s'intéresser、s'habituer、se fier）全部属于这一类。对象是物或事时用 y：J'y pense、Je m'y habitue。对比：parler à、téléphoner à、répondre à、plaire à、donner à 可以用 lui / leur：Je lui parle。";
+/**
+ * Six rule texts from syntax-1 (Batch 6) points before they became tiered (frozen verbatim from baseline 58e4afeb):
+ * kept so the compiler stays tested on long one-line sentence splits, wrong forms, French example lists and ①–④ contracts.
+ */
+const OLD_PASSIF_R0 = "被动语态 = {v:être} + 过去分词。主动句的直接宾语变成被动句的主语，原来的主语变成 par 引出的施动者。时态全部由 être 体现：现在时 est fait、复合过去时 a été fait、未完成过去时 était fait、将来时 sera fait、条件式 serait fait。过去分词像形容词一样和新主语配合。";
+const OLD_PASSIF_R1 = "施动者一般用 {p:par} 引出，表示具体的动作执行者（arrêté par la police、détruit par un incendie）。表示感情、状态、认知或伴随的动词常用 {p:de}：aimé de、détesté de、respecté de、connu de、admiré de、entouré de、couvert de、rempli de、accompagné de。de 后面的复数名词常不带冠词（entouré d'arbres、couvert de neige，不说 *entouré des arbres）。同一个动词用作具体动作时又回到 par：Le président est entouré de ses conseillers（状态）/ La maison a été entourée par la police（具体包围行动）。施动者不重要时可以省略。";
+const OLD_PASSIF_AUTRES_R3 = "donner、offrir、dire、demander、promettre、interdire、permettre、téléphoner、répondre à qqn 这类动词，「人」是间接宾语，不能变成被动句的主语（不说 *J'ai été offert un livre、*Je suis dit、*Je suis permis）。改用 {c:on} + 主动式，或书面用 se voir + 过去分词 / 不定式。带 à 却能变被动的历史例外只有 obéir、désobéir、pardonner（Vous serez obéi、Vous êtes pardonné(e)）。注意 Vous êtes prié(e) de…（请您……）不是例外：prier qqn de 的「人」本来就是直接宾语，正常变被动；同义的 demander à qqn de 是间宾，不能说 *Vous êtes demandé de…。用 se voir + 不定式时 se 是间接宾语，vu 不配合：Elle s'est vu refuser le prêt。";
+const OLD_CEST_ILEST_R0 = "c'est 用来「介绍、指认」：后面接带限定词的名词（un、une、le、mon、ce…）、专有名词（人名、地名）或重读代词：C'est un médecin、C'est Marie、C'est moi。复数名词和 eux / elles 前，规范的书面语说 {c:ce sont}（Ce sont mes collègues、Ce sont eux），口语也常说 c'est；但 nous、vous 前永远只用 {c:c'est}：C'est nous、C'est vous。问句 Qui est-ce ?、Qu'est-ce que c'est ? 永远用单数。";
+const OLD_NEGATION_NUANCES_R2 = "否定词连用和位置：plus、jamais、rien、personne、aucun 可以组合（plus jamais、jamais rien、plus personne），常见顺序 plus > jamais > rien / personne，但一律不再加 pas。不定式前 ne pas、ne plus、ne jamais、ne rien 两部分连在一起；personne、aucun、nulle part 则放在不定式或过去分词后。sans 本身是否定，后面直接接 rien、personne、jamais、aucun。";
+const OLD_NEGATION_R0 = "简单时态（现在时、未完成过去时、将来时……）里：① 基本框架：{k:ne} 放在变位动词前，{k:pas} 紧跟在变位动词后；动词后面的宾语、状语都放在 pas 后面。② 省音：ne 在元音或哑音 h 前省音成 {k:n'}：Il n'aime pas、Je n'habite pas；嘘音 h 前不省音：Je ne hais personne。③ 语体：日常口语常常吞掉 ne（J'sais pas、C'est pas grave），但书面语、考试作文、正式场合一定要写全 ne … pas；只写 pas 在 DELF 写作里会被当作语法错误。④ 否定后的冠词：直接宾语前的 un / une / des / du / de la 变成 {p:de}（Je n'ai pas de voiture）；être 后面和定冠词不变（Ce n'est pas un problème、Je n'aime pas le café）。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -106,8 +116,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117) = 595
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 595);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117), +53 for syntax-1 batch (30→83) = 648
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 648);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -168,9 +178,11 @@ test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf o
 test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
   for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
   const rules: [string, GrammarRule][] = [
-    ...["place-prep#r1", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "mots-confondus#r3"].map(
+    ...["place-prep#r1", "nombres-temps#r1", "mots-confondus#r3"].map(
       (id) => [id, rule(id)] as [string, GrammarRule],
     ),
+    ["old passif#r1", derivedRule(OLD_PASSIF_R1)],
+    ["old passif-autres#r3", derivedRule(OLD_PASSIF_AUTRES_R3)],
     ["old present#r1", derivedRule(OLD_PRESENT_R1)],
     ["old imperatif#r2", derivedRule(OLD_IMPERATIF_R2)],
     ["old adj-agree#r2", derivedRule(OLD_ADJ_AGREE_R2)],
@@ -306,10 +318,10 @@ test("golden shapes of the derived rules the screenshots show", () => {
   assert.deepEqual(shape(p0).sections.map((x) => x[0]), ["num", "num", "num", "num", "num", "plain"]);
   assert.match((p0.sections![5].blocks[0] as { text: string }).text, /^②—⑤ 的规律相同/);
   // passif-autres r3: one paragraph with its wrong forms inside, the example lists set apart
-  const pa3 = rule("passif-autres#r3");
+  const pa3 = derivedRule(OLD_PASSIF_AUTRES_R3);
   assert.ok(blocksOf(pa3.sections).some((b) => b.kind === "rule" && b.text.includes("*J'ai été offert un livre、*Je suis dit、*Je suis permis")));
   // c'est / il est: paragraphs with their French example lists
-  assert.deepEqual(shape(rule("cest-ilest#r0")).sections, [["plain", "", "", "rule examples rule examples rule"]]);
+  assert.deepEqual(shape(derivedRule(OLD_CEST_ILEST_R0)).sections, [["plain", "", "", "rule examples rule examples rule"]]);
   // a pair of meanings, each with its own note in the text
   const ap2 = derivedRule(OLD_ADJ_PLACE_R2);
   assert.deepEqual(blocksOf(ap2.sections)[1], { kind: "contrast", items: [{ fr: "un grand homme", note: "伟人" }, { fr: "un homme grand", note: "高个子" }] });
@@ -375,8 +387,8 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
     "croire、penser、estimer 主语相同时可以直接 + 不定式（书面）。",
     "不定式还可以当主语，或在说明书、告示里代替命令式。",
   ]);
-  assert.equal(sentences("passif#r0").length, 4);
-  assert.equal(sentences("negation-nuances#r2").length, 3);
+  assert.equal(sentences(["old passif#r0", derivedRule(OLD_PASSIF_R0)]).length, 4);
+  assert.equal(sentences(["old negation-nuances#r2", derivedRule(OLD_NEGATION_NUANCES_R2)]).length, 3);
   assert.equal(sentences(["old pc-imparfait#r3", derivedRule(OLD_PC_IMPARFAIT_R3)]).length, 2);
   assert.equal(sentences("discours-indirect#r0").length, 3);
   assert.match(sentences(["old cond-incertain#r2", derivedRule(OLD_COND_INCERTAIN_R2)])[2], /^一个来源标记就够了/);
@@ -385,7 +397,7 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
   // one sentence, a short rule, or a rule with blocks already: unchanged
   assert.equal(rule("cause-consequence#r1").sections, undefined);
   assert.equal(rule("verbes-prep#r2").sections, undefined);
-  assert.deepEqual(shape(rule("cest-ilest#r0")).sections, [["plain", "", "", "rule examples rule examples rule"]]);
+  assert.deepEqual(shape(derivedRule(OLD_CEST_ILEST_R0)).sections, [["plain", "", "", "rule examples rule examples rule"]]);
   assert.equal(structureRuleText("第一句。第二句。"), null);
   // every derived rule of that kind is long and has two sentences or more
   for (const { id, r } of derived) {
@@ -395,10 +407,10 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
 });
 
 test("two contracts: a hand-written structure projects to its text, a derived one is cut out of it; tampering fails", () => {
-  const hand = rule("interrogation#r1");
+  const hand = (JSON.parse(readFileSync(resolve(ROOT, "scripts/grammar/fixtures/interrogation-r1-58e4afeb.json"), "utf8")) as { point: { rules: GrammarRule[] } }).point.rules[1];
   assert.equal(ruleContract(hand, true, projectRuleText, sameJson), null);
   assert.match(ruleContract({ ...hand, text: hand.text.replace("四个", "五个") }, true, projectRuleText, sameJson) ?? "", /projection/);
-  const der = rule("negation#r0");
+  const der = derivedRule(OLD_NEGATION_R0);
   assert.equal(ruleContract(der, false, projectRuleText, sameJson), null);
   const tampered = JSON.parse(JSON.stringify(der)) as GrammarRule;
   (tampered.sections![0].blocks[0] as { text: string }).text += "（补充）";

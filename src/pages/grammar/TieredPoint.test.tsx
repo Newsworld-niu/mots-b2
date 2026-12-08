@@ -166,7 +166,7 @@ test("« 包含细节题 »: off by default, adds the 细节 drills, remembered 
 });
 
 test("an old-format point is displayed as before: index sections, traps, no layers and no 细节 switch", () => {
-  for (const id of ["cest-ilest", "interrogation"]) {
+  for (const id of ["comparatif", "discours-indirect"]) {
     const point = data.points.find((p) => p.id === id)!;
     const { container } = render(<PointView data={data} point={point} onStart={() => {}} />);
     assert.ok(document.getElementById("gram-sec-r0"), `${id}: r0`);
