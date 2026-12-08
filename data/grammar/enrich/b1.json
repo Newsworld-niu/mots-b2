@@ -1402,125 +1402,339 @@
       ]
     },
     "relatifs": {
+      "format": "tiered",
       "category": "pronoun",
-      "intro": "关系代词把两个句子连成一句，后一句修饰前一句里的名词（先行词）。选哪个关系代词，只取决于它在从句里充当什么成分——主语、直接宾语、de 的补语、地点 / 时间——和先行词是人还是物无关。",
-      "rulesPatch": [
+      "intro": "关系代词把两个句子连成一句，修饰前面的名词（先行词）。选哪个简单关系代词，看它在从句里充当什么成分，和先行词是人还是物无关。核心层先掌握四大关系代词 {c:qui}（主语）、{c:que}（直接宾语）、{c:dont}（de + 名词）和 {c:où}（地点与时间）；进阶层攻克 que 引发的过去分词配合、dont 表所属与正序、la façon dont、dont 表「其中」和从句主语倒装；细节层衔接含 de 介词短语的 duquel、时间边界 la première fois que 以及无先行词的 ce qui / ce que / ce dont。",
+      "motto": "看从句缺什么：主语 qui，直宾 que，简单 de 用 dont，地点时间用 où",
+      "decide": [
+        "把从句还原成独立句子，看先行词在从句里是什么成分：作主语（后面紧跟动词，且没有后置名词主语）→ qui（不省音）",
+        "在从句里作直接宾语（注意从句名词主语可能倒装到动词后，如 les plats que prépare ce chef）→ que（元音 / 哑音 h 前 qu'），复合时态用 avoir 时过去分词要与先行词配合",
+        "从句里的动词、形容词或名词带单独的 de（parler de、avoir besoin de、la façon de、名词所属）或表「其中几项」→ dont；但若 de 属于介词短语（à côté de、près de、au sujet de）→ 改用 duquel / de laquelle（见「复合关系代词」）",
+        "表示地点（含 d'où / par où）或时间名词后的状语（le jour / le moment / l'année / l'époque）→ où（不用 quand；少数固定时间表达如 la première fois que 习惯用 que）",
+        "需要其他介词（avec / pour / sur / à…）或没有具体先行词（ce qui / ce que / ce dont）→ 见「复合关系代词」"
+      ],
+      "walk": {
+        "s": "Les photos que prépare ce photographe viennent du village où il a passé le jour dont il parle souvent.",
+        "z": "这位摄影师正在准备的照片来自那个村子，他在那里度过了自己常提起的那一天。",
+        "steps": [
+          [
+            "Les photos que prépare ce photographe 里，prépare 紧跟在关系代词后面，为什么不用 qui？",
+            "ce photographe 是倒装到动词后的主语，les photos 是 prépare 的直接宾语 → 用 que"
+          ],
+          [
+            "du village où il a passé… 为什么用 où？",
+            "还原为 il a passé ce jour dans ce village，替代地点状语 → 用 où"
+          ],
+          [
+            "le jour dont il parle souvent 虽然先行词是时间名词 le jour，为什么不用 où 而用 dont？",
+            "还原从句是 il parle souvent de ce jour，动词 parler de 要求介词 de → 用 dont"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "{c:qui} 在从句里作主语，后面直接跟动词（或宾语代词 + 动词）。先行词可以是人也可以是物。从句动词和先行词的人称、数配合（C'est moi qui suis…）。qui 永远不省音：qui a、qui est。",
+          "id": "rel-qui-subject",
+          "tier": "core",
+          "group": "四大简单关系代词",
+          "h": "qui：从句的主语（不分人物，不省音）",
+          "text": "{c:qui} 在从句里充当主语，后面直接跟动词（或宾语代词 + 动词）。先行词既可以是人，也可以是物（选 qui 还是 que 只看成分，不看人物）。从句动词要按先行词的人称和数配合（C'est moi qui suis…）。即使后面的动词以元音或哑音 h 开头，qui 也不省音：qui arrive、qui habite（不说 *qu'arrive、*qu'habite）。",
           "formula": [
-            "先行词 + {c:qui} + 动词（qui = 从句主语）"
+            "先行词（人 / 物）+ {c:qui} + 动词（元音前不省音）"
           ],
           "ex": [
             [
-              "J'ai un ami {c:qui} habite à Lyon.",
-              "我有个朋友住在里昂。",
-              "qui 是 habite 的主语，先行词是人"
+              "C'est un film {c:qui} plaît beaucoup aux enfants.",
+              "这是一部孩子们很喜欢的电影。",
+              "先行词是物 un film，作 plaît 的主语 → qui"
             ],
             [
-              "C'est un film {c:qui} plaît à tout le monde.",
-              "这是一部人人都喜欢的电影。",
-              "先行词是物，qui 照样作主语"
+              "Je connais quelqu'un {c:qui} habite en face de la gare.",
+              "我认识一个住在火车站对面的人。",
+              "habite 以哑音 h 开头，qui 不省音"
             ],
             [
-              "C'est moi {c:qui} {v:suis} responsable.",
-              "负责的人是我。",
-              "qui 的动词与先行词 moi 人称配合 → suis"
-            ],
-            [
-              "L'étudiant {c:qui} a gagné le prix vient de Lille.",
-              "获奖的那个学生来自里尔。",
-              "qui 永不省音：qui a，不写 *qu'a"
+              "C'est moi {c:qui} {v:suis} responsable de l'accueil.",
+              "负责接待的人是我。",
+              "从句动词随先行词 moi 配合 → suis"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "{c:que} 在从句里作直接宾语，后面跟「主语 + 动词」。元音前写成 qu'。因为 que 是前置的直接宾语，复合时态里用 avoir 的过去分词要和先行词配合。",
+          "id": "rel-que-cod",
+          "tier": "core",
+          "group": "四大简单关系代词",
+          "h": "que：从句的直接宾语（元音前省音成 qu'）",
+          "text": "{c:que} 在从句里充当直接宾语，同样不区分先行词是人还是物，后面通常跟「主语 + 动词」。遇到元音或哑音 h 开头的词（il、elle、on、un…）时，que 省音写成 {c:qu'}：la robe qu'elle porte、le restaurant qu'on a recommandé。",
           "formula": [
-            "先行词 + {c:que} (qu') + 主语 + 动词（que = 直接宾语）"
+            "先行词（人 / 物）+ {c:que} / {c:qu'} + 主语 + 动词"
           ],
           "ex": [
             [
-              "Le livre {c:que} je lis est long.",
-              "我在读的书很长。",
-              "que 是 lis 的直宾"
+              "Le professeur {c:que} les élèves respectent prend sa retraite.",
+              "学生们尊敬的那位老师要退休了。",
+              "先行词是人 le professeur，作 respectent 的直宾 → que"
             ],
             [
-              "La femme {c:qu'}il aime est médecin.",
-              "他爱的那个女人是医生。",
-              "元音前 que → qu'"
-            ],
-            [
-              "Les lettres {c:que} j'ai écrit{a:es} sont parties ce matin.",
-              "我写的那些信今早寄出去了。",
-              "que = les lettres，前置直宾 → avoir 的过去分词配合"
+              "La robe {c:qu'}elle porte ce soir est magnifique.",
+              "她今晚穿的裙子非常漂亮。",
+              "elle 以元音开头 → que 省音成 qu'"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "{c:dont} 代替「de + 名词」：① 动词、形容词、名词要求 de 时用 dont：parler de、avoir besoin de、se souvenir de、être fier de、le titre de…（le livre dont j'ai besoin）。② 表所属「……的」：dont 后面的名词带定冠词，不再用 son / sa / ses（un écrivain dont les livres…，不说 *dont ses livres）。③ dont 后从句保持「主语 + 动词 + 宾语」正序：l'homme dont je connais la fille，不说 *dont la fille je connais。④ de 属于介词短语（à côté de、près de、au sein de、grâce à…）时不能用 dont，要用 duquel / de laquelle 等：la maison à côté de laquelle j'habite。",
+          "id": "rel-dont-de",
+          "tier": "core",
+          "group": "四大简单关系代词",
+          "h": "dont：代替动词或形容词的简单「de + 名词」",
+          "text": "当从句里的动词或形容词通过单独的介词 {p:de} 连接先行词时（parler de、avoir besoin de、se souvenir de、rêver de、bénéficier de、être fier de、être content de 等），用 {c:dont} 代替「de + 先行词」。用了 dont 后，从句里不再重复出现 de 或 en（不说 *le film dont je t'en ai parlé）。",
           "formula": [
-            "先行词 + {c:dont} + 主语 + 动词（替代 de + 先行词）",
-            "先行词 + {c:dont} + 定冠词 + 名词（所属：……的）",
-            "介词短语（à côté de / près de）+ {c:duquel} / {c:de laquelle}，不用 dont"
+            "动词 / 形容词 + {p:de} + 名词 → 先行词 + {c:dont} + 主语 + 动词"
           ],
           "ex": [
             [
-              "C'est le film {c:dont} je t'ai parlé.",
-              "这就是我跟你提过的电影。",
-              "parler de ce film → dont"
+              "L'outil {c:dont} j'ai besoin est dans le garage.",
+              "我需要的工具在车库里。",
+              "avoir besoin de cet outil → dont"
             ],
             [
-              "Un écrivain {c:dont} les livres sont célèbres.",
-              "一位作品很有名的作家。",
-              "les livres de cet écrivain → dont"
+              "C'est un poste {c:dont} elle rêve depuis trois ans.",
+              "这是她三年来一直梦寐以求的职位。",
+              "rêver de ce poste → dont"
             ],
             [
-              "C'est l'élève {c:dont} le père est médecin.",
-              "就是那个父亲当医生的学生。",
-              "所属：dont + 定冠词 le père，不说 *dont son père"
-            ],
-            [
-              "La maison à côté {c:de laquelle} j'habite est à vendre.",
-              "我家旁边那栋房子要出售。",
-              "介词短语 à côté de → de laquelle，不能用 dont"
+              "C'est une décision {c:dont} il est très fier.",
+              "这是一个让他很自豪的决定。",
+              "être fier de cette décision → dont"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "{c:où} 代替地点状语（la ville où…），也用在时间名词后面（le jour où、le moment où、l'année où、à l'époque où）。où 前可以加 d'（从那里）、par（经过那里）：le pays d'où il vient。",
+          "id": "rel-ou-place",
+          "tier": "core",
+          "group": "四大简单关系代词",
+          "h": "où：代替地点状语",
+          "text": "{c:où} 代替表示地点的状语（原先可由 dans、à、sur、chez 等引出），先行词可以是具体场所或抽象空间（la maison、le quartier、l'entreprise、le village）：Voici la maison {c:où} j'ai passé mon enfance。还原后如果是直接宾语（如 J'aime cette ville），仍用 que（la ville que j'aime），不用 où。",
           "formula": [
-            "地点名词 + {c:où} + 主语 + 动词",
-            "时间名词（le jour、le moment、l'année）+ {c:où}"
+            "地点名词 + {c:où} + 主语 + 动词（替代 dans / à / sur + 地点）"
           ],
           "ex": [
             [
-              "La ville {c:où} je suis né.",
-              "我出生的城市。",
-              "où 代替地点"
+              "Le quartier {c:où} je travaille est très animé le midi.",
+              "我工作的那个街区中午非常热闹。",
+              "je travaille dans ce quartier → où"
             ],
             [
-              "Le jour {c:où} il est parti.",
-              "他离开的那天。",
-              "时间名词后也用 où"
+              "Nous avons loué un chalet {c:où} nous passerons l'hiver.",
+              "我们租了一栋将在那里过冬的小木屋。",
+              "dans ce chalet → où"
+            ]
+          ]
+        },
+        {
+          "id": "rel-ou-time",
+          "tier": "core",
+          "group": "四大简单关系代词",
+          "h": "où：用在时间名词后作状语（不用 quand）",
+          "text": "先行词是时间名词（le jour、le moment、l'année、le soir、le matin、l'époque 等）且在从句里作时间状语时，关系代词用 {c:où}，不能用疑问词 / 连词 quand（不说 *le jour quand）。少数带序数词或泛指词的时间固定说法习惯用 que，见细节层。",
+          "formula": [
+            "le jour / le moment / l'année / l'époque + {c:où} + 主语 + 动词（不用 quand）"
+          ],
+          "ex": [
+            [
+              "Le jour {c:où} nous nous sommes rencontrés, il pleuvait.",
+              "我们相遇的那天在下雨。",
+              "时间名词 le jour 后用 où，不用 quand"
             ],
             [
-              "C'est le pays {c:d'où} vient sa famille.",
-              "这是他家族的故乡。",
-              "d'où = 从那里来（venir de）；où 后名词主语可后置"
+              "Au moment {c:où} le train partait, elle est arrivée sur le quai.",
+              "就在火车正要开动的那一刻，她赶到了站台。",
+              "au moment où"
+            ]
+          ]
+        },
+        {
+          "id": "rel-que-pp-agree",
+          "tier": "advanced",
+          "group": "配合、所属与语序",
+          "h": "que 引出前置直接宾语，avoir 的过去分词要配合",
+          "text": "在以 avoir 作助动词的复合时态里，关系代词 {c:que} 代替先行词并位于助动词前面，构成前置直接宾语，因此过去分词要与先行词的性数配合：Les cartes postales que tu m'as envoy{a:ées}、La mesure que le directeur a pris{a:e}（详见「过去分词的配合」）。",
+          "formula": [
+            "先行词 + {c:que} + 主语 + avoir + 过去分词（与先行词性数配合）"
+          ],
+          "ex": [
+            [
+              "Les photos {c:que} nous avons imprim{a:ées} sont très nettes.",
+              "我们打印的那些照片非常清晰。",
+              "que = les photos（阴性复数）前置 → imprimées"
+            ],
+            [
+              "La pièce de théâtre {c:que} nous avons vu{a:e} samedi était remarquable.",
+              "我们上周六看的那场话剧非常精彩。",
+              "que = la pièce（阴性单数）→ vue"
+            ]
+          ]
+        },
+        {
+          "id": "rel-dont-poss",
+          "tier": "advanced",
+          "group": "配合、所属与语序",
+          "h": "dont 表所属（用定冠词）与从句正序",
+          "text": "{c:dont} 可以代替名词补语「de + 先行词」，表示「……的」。有两条常错的规矩：第一，被拥有的名词前用定冠词，不能再用主有形容词 son / sa / ses（un écrivain {c:dont} les romans…，不说 *dont ses romans）；第二，如果这个所属名词在从句里作宾语，从句仍保持「主语 + 动词 + 宾语」正序（un acteur {c:dont} tout le monde connaît le visage，不说 *dont le visage tout le monde connaît）。",
+          "formula": [
+            "先行词 + {c:dont} + 定冠词 + 名词 + 动词（主语位置）",
+            "先行词 + {c:dont} + 主语 + 动词 + 定冠词 + 名词（宾语保持在动词后）"
+          ],
+          "ex": [
+            [
+              "C'est un écrivain {c:dont} les romans sont traduits en vingt langues.",
+              "这是一位小说被译成二十种语言的作家。",
+              "les romans de cet écrivain → dont les romans，不用 ses"
+            ],
+            [
+              "Voici un acteur {c:dont} tout le monde connaît le visage.",
+              "这是一位人人都认得其长相的演员。",
+              "le visage 作宾语，保持在动词 connaît 后"
+            ]
+          ]
+        },
+        {
+          "id": "rel-facon-dont",
+          "tier": "advanced",
+          "group": "配合、所属与语序",
+          "h": "la façon dont 与 la manière dont",
+          "text": "法语说「以某种方式做某事」带介词 de（parler d'une façon、expliquer d'une manière），所以表示「……的方式」时，先行词 la façon / la manière 后面用 {c:dont}，不用 que 或 comme（不说 *la façon que）。",
+          "formula": [
+            "la façon {c:dont} + 主语 + 动词 / la manière {c:dont} + 主语 + 动词"
+          ],
+          "ex": [
+            [
+              "J'aime bien la façon {c:dont} elle explique le problème.",
+              "我很喜欢她解释这个问题的方式。",
+              "expliquer d'une façon → la façon dont"
+            ],
+            [
+              "La manière {c:dont} ce journaliste présente les faits est très claire.",
+              "这位记者呈现事实的方式非常清晰。",
+              "la manière dont，不用 que"
+            ]
+          ]
+        },
+        {
+          "id": "rel-dont-among",
+          "tier": "advanced",
+          "group": "配合、所属与语序",
+          "h": "dont + 数词 / 不定代词表示「其中」",
+          "text": "{c:dont} 还可以接数词或部分代词（un、deux、trois、plusieurs、quelques-uns 等），表示「在前面提到的这些人 / 物中，有几个……」：Elle a trois frères, {c:dont} deux vivent à l'étranger。逗号后也可以不接动词，直接列举：dix candidats, dont trois femmes。",
+          "formula": [
+            "复数先行词, {c:dont} + 数词 / 不定代词 (+ 动词)"
+          ],
+          "ex": [
+            [
+              "Nous avons visité six châteaux, {c:dont} deux datent du Moyen Âge.",
+              "我们参观了六座城堡，其中两座建于中世纪。",
+              "deux de ces châteaux → dont deux"
+            ],
+            [
+              "L'hôtel compte trente chambres, {c:dont} huit donnent sur la mer.",
+              "这家酒店有三十间客房，其中八间面朝大海。",
+              "dont + 数词表示「其中」"
+            ]
+          ]
+        },
+        {
+          "id": "rel-inversion",
+          "tier": "advanced",
+          "group": "配合、所属与语序",
+          "h": "que / dont / où 从句的名词主语倒装",
+          "text": "在 {c:que}、{c:dont}、{c:où} 引导的关系从句里，如果主语是名词（不是代词 je / il），而且动词后没有别的复杂宾语，名词主语常常倒装放到动词后面：Les plats {c:que} prépare ce chef、la maison {c:où} habitent mes parents。做题时看到关系代词后面紧跟动词，先检查动词后面是不是躺着一个名词主语，避免误选 qui。",
+          "formula": [
+            "先行词 + {c:que} / {c:dont} / {c:où} + 动词 + 名词主语"
+          ],
+          "ex": [
+            [
+              "Les plats {c:que} prépare ce chef attirent de nombreux clients.",
+              "这位主厨做的菜肴吸引着许多顾客。",
+              "ce chef 是倒装主语，les plats 是直宾 → que"
+            ],
+            [
+              "Les bourses {c:dont} bénéficient ces étudiants couvrent les frais.",
+              "这些学生享有的奖学金涵盖这些费用。",
+              "ces étudiants 是倒装主语，bénéficier de → dont"
+            ],
+            [
+              "C'est la ville {c:où} vivent mes grands-parents.",
+              "这就是我祖父母居住的城市。",
+              "mes grands-parents 后置，où 替代地点"
+            ]
+          ]
+        },
+        {
+          "id": "rel-dont-prep-phrase",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "含 de 的介词短语改用 duquel 系列（附 d'où / par où）",
+          "text": "如果 de 属于复合介词短语（à côté de、près de、en face de、au sujet de 等），不能拆开用 dont，而要改用 {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}（详述与缩合规则见「复合关系代词」）。另外，表地点来源或经过的路线，可在 où 前加介词构成 {c:d'où}（从那里）和 {c:par où}（经过那里）。",
+          "formula": [
+            "à côté / près / en face + {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}（不用 dont）",
+            "地点来源 / 途径：{c:d'où} / {c:par où}"
+          ],
+          "ex": [
+            [
+              "C'est la maison à côté {c:de laquelle} je suis né.",
+              "这就是我出生地旁边的那栋房子。",
+              "à côté de 是介词短语 → de laquelle，不用 dont"
+            ],
+            [
+              "C'est le pays {c:d'où} vient sa famille et la route {c:par où} nous passons.",
+              "这是他家族来自的国家，以及我们经过的路。",
+              "venir de + 地点 → d'où；passer par + 地点 → par où"
+            ]
+          ]
+        },
+        {
+          "id": "rel-fois-que-and-ce-preview",
+          "tier": "detail",
+          "group": "细节与衔接",
+          "h": "la première fois que 边界与无先行词 ce qui / ce que / ce dont",
+          "text": "虽然时间名词后常配 où，但带 fois 的短语（la première fois {c:que}、chaque fois {c:que}、la dernière fois {c:que}）以及 maintenant que / depuis que 习惯用 {c:que}。另外，当从句前面没有具体名词作先行词时，在关系代词前加中性指示代词 ce，构成 {c:ce qui}、{c:ce que}、{c:ce dont}（完整用法见「复合关系代词」）。",
+          "formula": [
+            "la première / dernière / chaque fois {c:que} + 从句",
+            "无具体先行词：{c:ce qui}（主语）/ {c:ce que}（直宾）/ {c:ce dont}（de 的补语）"
+          ],
+          "ex": [
+            [
+              "C'est la première fois {c:que} je viens à Strasbourg.",
+              "这是我第一次来斯特拉斯堡。",
+              "la première fois 后习惯用 que"
+            ],
+            [
+              "Dis-moi {c:ce que} tu veux et {c:ce dont} tu as besoin.",
+              "告诉我你想要什么，以及你需要什么。",
+              "无具体先行词 → ce que / ce dont"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "rel-qui-subject",
+        "r1": "rel-que-cod",
+        "r2": "rel-dont-de",
+        "r3": "rel-ou-place",
+        "t0": "rel-ou-time",
+        "t1": "rel-qui-subject",
+        "t2": "rel-que-pp-agree",
+        "t3": "rel-facon-dont",
+        "t4": "rel-dont-among",
+        "t5": "rel-inversion"
+      },
       "tables": [
         {
-          "title": "还原法：找出关系代词替代的成分",
+          "title": "简单关系代词还原速查表",
+          "role": "quickref",
           "headers": [
             "还原后的句子",
-            "被替代的成分",
+            "被替代成分",
             "关系代词",
             "合并后"
           ],
@@ -1539,25 +1753,25 @@
             ],
             [
               "Je parle {p:de} ce film.",
-              "de + 名词",
+              "简单 de + 名词",
               "{c:dont}",
               "le film {c:dont} je parle"
             ],
             [
               "Les livres {p:de} cet auteur sont connus.",
-              "名词的补语（……的）",
+              "所属（……的）",
               "{c:dont}",
               "l'auteur {c:dont} les livres sont connus"
             ],
             [
               "Je suis né {p:dans} cette ville.",
-              "地点",
+              "地点状语",
               "{c:où}",
               "la ville {c:où} je suis né"
             ],
             [
               "Il est parti ce jour-là.",
-              "时间",
+              "时间状语",
               "{c:où}",
               "le jour {c:où} il est parti"
             ]
@@ -1566,42 +1780,172 @@
       ],
       "pitfalls": [
         {
-          "wrong": "Je me souviens du jour quand on s'est rencontrés.",
-          "right": "Je me souviens du jour {c:où} on s'est rencontrés.",
-          "why": "受英语 the day when 影响。法语时间名词后的关系代词是 où，quand 只是连词或疑问词。",
-          "tag": "t0"
+          "wrong": "Je connais quelqu'un qu'habite en face de la gare.",
+          "right": "Je connais quelqu'un {c:qui} habite en face de la gare.",
+          "why": "习惯性在哑音 h 前省音。que 在元音或哑音 h 前省音成 qu'，作主语的 qui 不省音。",
+          "tag": "rel-qui-subject"
         },
         {
           "wrong": "La personne que parle avec Marie est ma tante.",
           "right": "La personne {c:qui} parle avec Marie est ma tante.",
-          "why": "以为人用 qui、物用 que，或者凭感觉乱选。要看成分：后面直接是动词 parle，缺主语 → qui。",
-          "tag": "t1"
+          "why": "没看从句成分就凭感觉选了 que。动词 parle 前缺主语，不论先行词是人还是物都用 qui。",
+          "tag": "rel-qui-subject"
+        },
+        {
+          "wrong": "Je me souviens du jour quand on s'est rencontrés.",
+          "right": "Je me souviens du jour {c:où} on s'est rencontrés.",
+          "why": "受英语 the day when 影响。法语时间名词后的关系代词用 où，不用 quand。",
+          "tag": "rel-ou-time"
         },
         {
           "wrong": "Les photos que j'ai pris sont floues.",
-          "right": "Les photos que j'ai pri{a:ses} sont floues.",
-          "why": "que 代表 les photos，是放在动词前的直接宾语，过去分词要和它配合（阴性复数）。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "J'aime la façon que tu parles.",
-          "right": "J'aime la façon {c:dont} tu parles.",
-          "why": "按「你说话的方式」直接用 que。法语说 parler d'une façon，所以 la façon / la manière 后面用 dont。",
-          "tag": "t3"
+          "right": "Les photos que j'ai pris{a:es} sont floues.",
+          "why": "que 代替 les photos 作前置直接宾语，以 avoir 作助动词时过去分词要配合为阴性复数 prises。",
+          "tag": "rel-que-pp-agree"
         },
         {
           "wrong": "C'est un écrivain dont ses livres sont traduits en vingt langues.",
           "right": "C'est un écrivain {c:dont} les livres sont traduits en vingt langues.",
-          "why": "想说「他的书被译成二十种语言」→ 把「他的」又写成了 ses → dont 已经表示「……的」，名词前只用定冠词 les。",
-          "tag": "r2"
+          "why": "中文想表达「他的书」，就把 ses 留在了名词前。dont 已经包含「……的」，后面只用定冠词 les。",
+          "tag": "rel-dont-poss"
+        },
+        {
+          "wrong": "J'aime la façon que tu parles.",
+          "right": "J'aime la façon {c:dont} tu parles.",
+          "why": "按「你说话的方式」直接用 que。法语是 parler d'une façon，带 de → la façon dont。",
+          "tag": "rel-facon-dont"
+        },
+        {
+          "wrong": "Les conseils qui donne ce guide sont utiles.",
+          "right": "Les conseils {c:que} donne ce guide sont utiles.",
+          "why": "看见后面紧跟动词 donne 就选了 qui。ce guide 是倒装在后的主语，les conseils 是直宾 → que。",
+          "tag": "rel-inversion"
         }
       ],
-      "exceptions": [
-        "先行词是人、前面有介词时用「介词 + qui」：la personne à qui je parle、l'ami avec qui je voyage。",
-        "先行词是物、前面有介词时用 lequel 系列，见 B2「复合关系代词」。",
-        "dont 不能接介词短语里的 de（à côté de、près de），这时用 duquel / de laquelle。",
-        "无先行词：ce qui（主语）、ce que（宾语）、ce dont（de 的补语）、ce à quoi（à 的补语）：Dis-moi ce que tu veux、Ce à quoi je pense…；逗号后还可复指整句：Il a démissionné, ce qui a surpris tout le monde。",
-        "qui 永不省音：l'ami qui arrive，绝不写 *qu'arrive；只有 que 省音成 qu'。"
+      "pairs": [
+        {
+          "a": "C'est le film qui plaît aux enfants.",
+          "b": "C'est le film que les enfants préfèrent.",
+          "d": "先行词都是物 le film：a 句在从句里作主语用 qui，b 句作直接宾语用 que",
+          "tag": "rel-qui-subject"
+        },
+        {
+          "a": "Voici la ville où je suis né.",
+          "b": "Voici la ville que j'aime le plus.",
+          "d": "先行词都是 la ville：a 句作地点状语（dans cette ville）用 où，b 句作直接宾语（j'aime cette ville）用 que",
+          "tag": "rel-ou-place"
+        },
+        {
+          "a": "C'est la maison dont je parle.",
+          "b": "C'est la maison à côté de laquelle j'habite.",
+          "d": "单独的 parler de 用 dont；介词短语 à côté de 里的 de 不能用 dont，改用 de laquelle",
+          "tag": "rel-dont-prep-phrase"
+        },
+        {
+          "a": "Le jour où il est arrivé, il neigeait.",
+          "b": "La première fois qu'il est venu, il neigeait.",
+          "d": "一般时间名词（le jour / le moment）用 où；la première / chaque fois 习惯用 que",
+          "tag": "rel-fois-que-and-ce-preview"
+        }
+      ],
+      "drillPatches": [
+        { "match": "J'ai un ami qui habite au Canada.", "g": "rel-qui-subject" },
+        { "match": "Les étudiants qui ont réussi l'examen sont partis fêter ça.", "g": "rel-qui-subject" },
+        { "match": "C'est une collègue qui arrive toujours avant tout le monde.", "g": "rel-qui-subject" },
+        { "match": "Nous cherchons un ingénieur qui parle couramment l'espagnol.", "g": "rel-qui-subject" },
+        { "match": "Je connais quelqu'un qu'habite juste en face de la gare.", "g": "rel-qui-subject" },
+        { "match": "Voici une étudiante qui organise le festival de musique cette année.", "g": "rel-qui-subject" },
+        { "match": "J'ai acheté un ordinateur. Cet ordinateur démarre très vite.", "g": "rel-qui-subject" },
+        { "match": "Le livre que tu m'as prêté est passionnant.", "g": "rel-que-cod" },
+        { "match": "La robe qu'elle porte ce soir est magnifique.", "g": "rel-que-cod" },
+        { "match": "Le gâteau que ma grand-mère prépare est délicieux.", "g": "rel-que-cod" },
+        { "match": "Le manteau qu'il a commandé en ligne est trop grand.", "g": "rel-que-cod" },
+        { "match": "Le médecin qu'il consulte depuis des années prend sa retraite.", "g": "rel-que-cod" },
+        { "match": "Le restaurant que on nous a recommandé se trouve près du port.", "g": "rel-que-cod" },
+        { "match": "Le dossier est sur ton bureau. Tu attends ce dossier depuis lundi.", "g": "rel-que-cod" },
+        { "match": "C'est le collègue dont je t'ai parlé hier.", "g": "rel-dont-de" },
+        { "match": "C'est une décision dont il est très fier.", "g": "rel-dont-de" },
+        { "match": "C'est un problème dont on parle beaucoup en ce moment.", "g": "rel-dont-de" },
+        { "match": "L'outil dont j'ai besoin est dans le garage.", "g": "rel-dont-de" },
+        { "match": "C'est un écrivain dont les romans sont traduits dans vingt langues.", "g": "rel-dont-poss" },
+        { "match": "C'est un voyage dont je me souviendrai toute ma vie.", "g": "rel-dont-de" },
+        { "match": "Voici un acteur que tout le monde connaît le visage.", "g": "rel-dont-poss" },
+        { "match": "C'est un film dont la bande originale a reçu un prix.", "g": "rel-dont-poss" },
+        { "match": "C'est un poste. Elle rêve de ce poste depuis trois ans.", "g": "rel-dont-de" },
+        { "match": "Voici la maison où j'ai passé mon enfance.", "g": "rel-ou-place" },
+        { "match": "Le quartier où je travaille est très animé le midi.", "g": "rel-ou-place" },
+        { "match": "C'était l'année où nous avons déménagé à Bordeaux.", "g": "rel-ou-time" },
+        { "match": "Le café où nous prenons notre petit déjeuner ferme le lundi.", "g": "rel-ou-place" },
+        { "match": "Le village où mes cousins passent leurs vacances se trouve au bord de la mer.", "g": "rel-ou-place" },
+        { "match": "Voici l'entreprise que ma sœur travaille depuis cinq ans.", "g": "rel-ou-place" },
+        { "match": "Nous avons loué un chalet. Nous passerons les vacances d'hiver dans ce chalet.", "g": "rel-ou-place" },
+        { "match": "Le jour où nous nous sommes rencontrés, il pleuvait.", "g": "rel-ou-time" },
+        { "match": "Au moment où le train partait, elle est arrivée sur le quai.", "g": "rel-ou-time" },
+        { "match": "Je me souviens encore de l'époque où personne n'avait de téléphone portable.", "g": "rel-ou-time" },
+        { "match": "Je n'oublierai jamais le jour quand j'ai obtenu mon permis de conduire.", "g": "rel-ou-time" },
+        { "match": "Le soir que nous sommes arrivés à Nice, un orage a éclaté.", "g": "rel-ou-time" },
+        { "match": "Je me rappelle très bien le matin. Il a neigé pour la première fois ce matin-là.", "g": "rel-ou-time" },
+        { "match": "C'est un film qui plaît beaucoup aux enfants.", "g": "rel-qui-subject" },
+        { "match": "C'est le professeur que tous les élèves respectent le plus.", "g": "rel-que-cod" },
+        { "match": "C'est une application qui fonctionne même sans connexion Internet.", "g": "rel-qui-subject" },
+        { "match": "L'architecte que la mairie a choisi a déjà rénové deux musées.", "g": "rel-que-cod" },
+        { "match": "Le candidat qui le jury a retenu commencera dès lundi.", "g": "rel-que-cod" },
+        { "match": "C'est une erreur qui revient souvent dans les copies d'examen.", "g": "rel-qui-subject" },
+        { "match": "Les cartes postales que tu m'as envoyées sont bien arrivées.", "g": "rel-que-pp-agree" },
+        { "match": "La mesure que le directeur a prise ce matin a surpris toute l'équipe.", "g": "rel-que-pp-agree" },
+        { "match": "Les billets que j'avais réservés sur Internet ont été annulés.", "g": "rel-que-pp-agree" },
+        { "match": "Les chaussures qu'elle a achetées la semaine dernière lui font mal aux pieds.", "g": "rel-que-pp-agree" },
+        { "match": "Les photos que nous avons imprimé pour l'exposition sont très nettes.", "g": "rel-que-pp-agree" },
+        { "match": "La pièce de théâtre que nous avons vue samedi dernier était remarquable.", "g": "rel-que-pp-agree" },
+        { "match": "Les fleurs sont déjà fanées. Tu as cueilli ces fleurs hier.", "g": "rel-que-pp-agree" },
+        { "match": "J'aime la façon dont elle parle.", "g": "rel-facon-dont" },
+        { "match": "La manière dont ce journaliste présente les faits est très claire.", "g": "rel-facon-dont" },
+        { "match": "Tout dépend de la façon dont on organise son temps.", "g": "rel-facon-dont" },
+        { "match": "Je n'ai pas du tout apprécié la façon que le vendeur nous a répondu.", "g": "rel-facon-dont" },
+        { "match": "J'admire la manière dont elle gère les situations stressantes.", "g": "rel-facon-dont" },
+        { "match": "Elle explique le problème de cette façon. J'aime bien cette façon.", "g": "rel-facon-dont" },
+        { "match": "Elle a trois frères, dont deux vivent à l'étranger.", "g": "rel-dont-among" },
+        { "match": "Le musée expose cinquante tableaux, dont trois n'avaient jamais été montrés au public.", "g": "rel-dont-among", "z": "博物馆展出五十幅画，其中三幅从未向公众展出过。" },
+        { "match": "Nous avons visité six châteaux, dont deux datent du Moyen Âge.", "g": "rel-dont-among" },
+        { "match": "Il a posé cinq questions, dont une était vraiment difficile.", "g": "rel-dont-among" },
+        { "match": "La commission a examiné vingt dossiers, que quatre ont été sélectionnés pour l'entretien.", "g": "rel-dont-among" },
+        { "match": "L'hôtel compte trente chambres, dont huit donnent directement sur la mer.", "g": "rel-dont-among" },
+        { "match": "J'ai invité dix collègues. Trois de ces collègues travaillent à Marseille.", "g": "rel-dont-among" },
+        { "match": "Les plats que prépare ce chef attirent des clients de toute la région.", "g": "rel-inversion", "z": "这位主厨做的菜肴吸引着来自整个地区的顾客。" },
+        { "match": "Voici la salle où se déroule la cérémonie de remise des diplômes.", "g": "rel-inversion" },
+        { "match": "Les bourses dont bénéficient ces étudiants couvrent tous les frais d'inscription.", "g": "rel-inversion" },
+        { "match": "Le rapport que rédigent les chercheurs sera publié au printemps.", "g": "rel-inversion" },
+        { "match": "Les conseils qui donne ce guide sont faciles à appliquer.", "g": "rel-inversion" },
+        { "match": "C'est la ville où vivent mes grands-parents depuis quarante ans.", "g": "rel-inversion" },
+        { "match": "Voici l'atelier où ces artisans travaillent.", "g": "rel-inversion" },
+        { "match": "C'est un projet dont tout le monde parle en ce moment.", "g": "rel-dont-de" },
+        { "match": "Je me souviens très bien du jour où nous nous sommes rencontrés.", "g": "rel-ou-time" },
+        { "match": "Le collègue que tu as rencontré hier est italien.", "g": "rel-que-cod" },
+        { "match": "J'aime beaucoup la manière dont elle explique les choses.", "g": "rel-facon-dont" },
+        { "match": "Il a écrit trois romans, dont un a reçu le prix Goncourt.", "g": "rel-dont-among" },
+        { "match": "Voici la ville où mes grands-parents sont nés.", "g": "rel-ou-place" },
+        { "match": "Les chemises que j'ai repassées sont dans l'armoire.", "g": "rel-que-pp-agree" },
+        { "match": "C'est un livre qui m'a profondément marqué.", "g": "rel-qui-subject" },
+        { "match": "La région où vivent mes cousins est très montagneuse.", "g": "rel-inversion" },
+        { "match": "Le film dont je t'ai parlé passe ce soir à la télé.", "g": "rel-dont-de" },
+        { "match": "C'est l'époque que tout a changé.", "g": "rel-ou-time" },
+        { "match": "La personne qui t'a appelé ce matin est ma tante.", "g": "rel-qui-subject" },
+        { "match": "Ce sont des souvenirs que je me souviens rarement.", "g": "rel-dont-de" },
+        { "match": "J'ai lu un article. Cet article parle de l'intelligence artificielle.", "g": "rel-qui-subject" },
+        { "match": "Le professeur est très exigeant. Tu m'as parlé de ce professeur.", "g": "rel-dont-de" },
+        { "match": "Je suis allé dans un village. Mon père est né dans ce village.", "g": "rel-ou-place" },
+        { "match": "J'ai un ami qui habite à Lyon.", "g": "rel-qui-subject" },
+        { "match": "Le livre que je lis est passionnant.", "g": "rel-que-cod" },
+        { "match": "La femme dont je parle est médecin.", "g": "rel-dont-de" },
+        { "match": "La ville où je suis né est au bord de la mer.", "g": "rel-ou-place" },
+        { "match": "C'est le jour où je l'ai rencontrée.", "g": "rel-ou-time" },
+        { "match": "C'est un film qui plaît aux enfants.", "g": "rel-qui-subject" },
+        { "match": "Les lettres que j'ai écrites sont parties.", "g": "rel-que-pp-agree" },
+        { "match": "Je n'aime pas la façon dont il parle.", "g": "rel-facon-dont" },
+        { "match": "J'ai trois frères, dont deux vivent à Lyon.", "g": "rel-dont-among" },
+        { "match": "La maison où habitent mes parents est grande.", "g": "rel-inversion" },
+        { "match": "C'est un écrivain dont ses romans sont traduits en vingt langues.", "g": "rel-dont-poss" },
+        { "match": "C'est la maison à côté de laquelle je suis né.", "g": "rel-dont-prep-phrase" }
       ]
     },
     "plus-que-parfait": {
@@ -2754,102 +3098,378 @@
       ]
     },
     "double-pronoms": {
+      "format": "tiered",
       "category": "pronoun",
-      "rulesPatch": [
+      "intro": "两个宾语代词连用时，位置和先后顺序有固定套路：陈述句、否定句和否定命令式都按动词前五栏顺位排列，肯定命令式把代词搬到动词后面加连字符并改成「直宾 → 间宾 → y → en」。核心层先掌握动词前五栏顺位（一二人称在前、双第三人称直宾在前）、肯定命令式、否定命令式与复合 / 不定式结构；进阶层攻克肯定命令式 m'en / t'en、il y en a、一二人称与 lui / leur 的禁用组合和代动词 + y / en；细节层补充口语省直宾、少用的 m'y / t'y 与使役 faire 双代词。",
+      "motto": "动词前五栏：me/te → le/la/les → lui/leur → y → en；肯定命令直宾在前",
+      "decide": [
+        "先查是不是禁用组合：一、二人称或自反代词（me / te / se / nous / vous）+ 第三人称间宾（lui / leur）？ → 不能同放动词前，保留直宾代词，把间宾改成 à + 重读代词放动词后（Il m'a présenté à elle）",
+        "是肯定命令式吗？ → 代词放动词后加连字符，按「直宾 → 间宾 → y → en」排列（Donne-le-moi !、Envoyez-le-leur !）；moi / toi 遇 en 省音写 m'en / t'en（Donne-m'en !、Va-t'en !），不补 -s",
+        "是否定命令式或陈述句 / 否定句？ → 代词按五栏顺位放动词前：me / te / se / nous / vous → le / la / les → lui / leur → y → en（注意双第三人称直宾在前：le lui / la leur；y 在 en 前：il y en a）",
+        "放哪个动词前？ → 简单时态放变位动词前；复合时态齐放助动词前，注意前置直宾配合；半助动词 + 不定式齐放不定式前；使役 faire + 不定式齐放 faire 前且 fait 不配合"
+      ],
+      "walk": {
+        "s": "Cette lettre, je la leur ai déjà envoyée, mais ne me la renvoie pas ce soir.",
+        "z": "这封信我已经发给他们了，但你今晚别把它发回给我。",
+        "steps": [
+          [
+            "前半句有两个第三人称代词 la 和 leur，谁在前？",
+            "动词前五栏里，第二栏直宾 le / la / les 排在第三栏间宾 lui / leur 前面 → la leur"
+          ],
+          [
+            "复合过去时里 la leur 放哪里？过去分词要不要配合？",
+            "两个代词一起放在助动词 ai 前；la（= cette lettre）是前置直宾，envoyée 配合阴性单数"
+          ],
+          [
+            "后半句是否定命令式，me 和 la 放哪里、谁在前？",
+            "否定命令式回到动词前五栏顺位，第一栏 me 排在第二栏 la 前面 → ne me la renvoie pas"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "两个宾语代词同时放在动词前时，按固定的五栏顺序排列：第一栏 me / te / se / nous / vous → 第二栏 le / la / les → 第三栏 lui / leur → 第四栏 y → 第五栏 en。\n实际上常用的组合是：一二人称 + le / la / les（il me le donne）、le / la / les + lui / leur（je le lui donne）、任一代词 + en（je lui en parle、il m'en donne）。\n禁用组合：第一栏（me、te、se、nous、vous）不能和第三栏（lui、leur）同时放在动词前。这时保留直接宾语代词，把间接宾语改成「{p:à} + 重读代词」放到动词后：Il m'a présenté à elle，不说 *Il me lui a présenté。",
+          "id": "dp-before-12-and-3",
+          "tier": "core",
+          "group": "动词前五栏顺位",
+          "h": "动词前顺位（一）：一、二人称 / 自反排在 le / la / les、y、en 前",
+          "text": "动词前的宾语代词按五栏从左到右排：第一栏 {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} 排在第二栏 {c:le} / {c:la} / {c:les}、第四栏 {c:y} 和第五栏 {c:en} 前面：je {c:te le} prête、je {c:vous les} envoie、je {c:t'en} garde、il {c:m'y} emmène、ils {c:se la} posent。同理，第二栏 le / la / les 也排在 y / en 前面（il {c:les y} accompagne）。",
           "formula": [
-            "{c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} → {c:le} / {c:la} / {c:les} → {c:lui} / {c:leur} → {c:y} → {c:en} + 动词",
-            "禁用：me / te / se / nous / vous + lui / leur → 直宾代词 + 动词 + {p:à} + 重读代词"
+            "第1栏 {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} → 第2栏 {c:le} / {c:la} / {c:les} → 第4栏 {c:y} → 第5栏 {c:en} + 动词"
           ],
           "ex": [
             [
-              "Il {c:me le} donne.",
-              "他把它给我。",
-              "① me + ② le"
+              "Ce livre, je {c:te le} prête jusqu'à lundi.",
+              "这本书我借给你到星期一。",
+              "第1栏 te + 第2栏 le"
             ],
             [
-              "Je {c:le lui} donne.",
-              "我把它给他。",
-              "② le + ③ lui"
+              "Il y a du gâteau ; je {c:t'en} garde un morceau ?",
+              "有蛋糕；我给你留一块吗？",
+              "第1栏 te + 第5栏 en → 省音成 t'en"
             ],
             [
-              "Je {c:lui en} parle.",
-              "我跟他说这件事。",
-              "③ lui + ⑤ en"
-            ],
-            [
-              "Il {c:m'y} emmène.",
-              "他带我去那里。",
-              "① me + ④ y"
-            ],
-            [
-              "Il {c:m'}a présenté {p:à} elle.",
-              "他把我介绍给了她。",
-              "me + lui 不能连用 → 间宾改为 à + 重读代词 elle"
+              "Les enfants adorent la patinoire ; leur oncle {c:les y} accompagne le dimanche.",
+              "孩子们很喜欢滑冰场；他们叔叔星期天陪他们去。",
+              "第2栏 les + 第4栏 y"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "肯定命令式里代词放在动词后，用连字符连接，顺序变成：动词 – 直接宾语 – 间接宾语 – y – en。me、te 在末尾变成 moi、toi，但在 en 前缩成 {c:m'}、{c:t'}（Donne-m'en、Va-t'en）。",
+          "id": "dp-before-3-and-3",
+          "tier": "core",
+          "group": "动词前五栏顺位",
+          "h": "动词前顺位（二）：双第三人称直宾在前（le lui / la leur / lui en）",
+          "text": "两个代词都是第三人称时，第二栏直接宾语 {c:le} / {c:la} / {c:les} 排在第三栏间接宾语 {c:lui} / {c:leur} 前面：elle {c:la lui} donne、nous {c:les leur} montrons（不说 *lui la、*leur les）。第三栏 lui / leur 与第五栏 en 连用时，lui / leur 排在 en 前面：je {c:lui en} ai parlé。",
           "formula": [
-            "动词-直宾-间宾-y-en：{v:Donne}-{c:le-moi}、{v:Dis}-{c:le-lui}",
-            "en 前：moi → {c:m'}、toi → {c:t'}：{v:Donne}-{c:m'en}"
+            "第2栏 {c:le} / {c:la} / {c:les} → 第3栏 {c:lui} / {c:leur}（le lui / la leur，不说 *lui le）",
+            "第3栏 {c:lui} / {c:leur} → 第5栏 {c:en}（lui en / leur en）"
           ],
           "ex": [
             [
-              "{v:Donne}-{c:le-moi} !",
-              "把它给我！",
-              "直宾 le 在前，moi 在后"
+              "Elle a une lettre pour Paul ; elle {c:la lui} donne.",
+              "她有一封给保罗的信；她把信交给他。",
+              "第2栏 la + 第3栏 lui"
             ],
             [
-              "{v:Dis}-{c:le-lui}.",
-              "告诉他。",
-              "le + lui"
+              "Nos voisins veulent voir les plans : nous {c:les leur} montrons demain.",
+              "邻居想看图纸：我们明天给他们看。",
+              "第2栏 les + 第3栏 leur"
             ],
             [
-              "{v:Donne}-{c:m'en} un peu.",
-              "给我一点。",
-              "en 前 moi → m'"
-            ],
-            [
-              "{v:Va}-{c:t'en} !",
-              "你走开！",
-              "s'en aller 的命令式：toi 在 en 前缩成 t'"
+              "Tu as parlé de ce projet au directeur ? — Oui, je {c:lui en} ai parlé.",
+              "你跟主任说过这个项目了吗？——说了。",
+              "第3栏 lui + 第5栏 en"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "否定命令式回到动词前的五栏顺序（Ne me le donne pas）。复合时态里两个代词都放在助动词前（Je le lui ai donné），用 avoir 时过去分词和前置的直接宾语代词配合（Ces photos, je te les ai envoyées）。",
+          "id": "dp-imperatif-aff",
+          "tier": "core",
+          "group": "命令式与复合结构",
+          "h": "肯定命令式：动词后加连字符，直宾在前、间宾在后、y / en 最后",
+          "text": "肯定命令式把两个代词都搬到动词后面，用连字符连起来，顺序变成：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en。注意：和动词前不同，即使有 moi / nous，直宾也排在前面（{v:Rends}-{c:les-moi} !、{v:Prête}-{c:le-nous} !，不说 *apporte-moi-les），me / te 在末尾变成 {c:moi} / {c:toi}（对齐「命令式」与代词顺位矩阵）。",
           "formula": [
-            "否定命令：{k:Ne} + 代词组 + 动词 + {k:pas}",
-            "复合时态：代词组 + 助动词 + 过去分词（和前置直宾配合）"
+            "动词-{c:le / la / les}-{c:moi / lui / nous / leur}（直宾在前，me / te → moi / toi）",
+            "动词-间宾-{c:en}：{v:Parle}-{c:lui-en} !"
           ],
           "ex": [
             [
-              "{k:Ne} {c:me le} donne {k:pas}.",
-              "别把它给我。",
-              "否定命令式回到动词前"
+              "Mes clés ! {v:Rends}-{c:les-moi} tout de suite.",
+              "我的钥匙！马上还给我。",
+              "肯定命令式：直宾 les 在前，moi 在后"
             ],
             [
-              "Je {c:le lui} ai donné.",
-              "我已经把它给他了。",
-              "两个代词都在助动词前"
+              "Les clients attendent le devis : {v:envoyez}-{c:le-leur} avant midi !",
+              "客户们还在等报价单：中午前发给他们吧！",
+              "直宾 le + 间宾 leur"
             ],
             [
-              "Ces photos, je {c:te les} ai envoy{a:ées} hier.",
-              "这些照片我昨天发给你了。",
-              "les（= ces photos）前置 → envoyées 配合"
+              "Si ta sœur s'intéresse à ce concours, {v:parle}-{c:lui-en} ce soir.",
+              "如果你妹妹对这项竞赛感兴趣，今晚跟她谈谈这件事。",
+              "间宾 lui 在 en 前，en 排最后"
+            ]
+          ]
+        },
+        {
+          "id": "dp-imperatif-neg",
+          "tier": "core",
+          "group": "命令式与复合结构",
+          "h": "否定命令式：代词回动词前，恢复五栏顺位",
+          "text": "只要命令式带否定（ne … pas / plus / jamais / rien），两个代词立刻回到动词前面，不加连字符，恢复动词前五栏顺位，且 moi / toi 变回 {c:me} / {c:te}：{k:Ne} {c:me le} renvoie {k:pas} !、{k:Ne} {c:la leur} raconte {k:pas} !、{k:Ne} {c:nous en} parlez {k:plus} !。",
+          "formula": [
+            "{k:Ne} + 五栏顺位代词组 + 动词 + {k:pas} / plus / jamais（用 me / te，无连字符）"
+          ],
+          "ex": [
+            [
+              "J'ai déjà lu ce résumé : {k:ne} {c:me le} renvoie {k:pas}.",
+              "我已经看过这份摘要了：别再发给我了。",
+              "否定命令式：me 在 le 前，回到动词前"
+            ],
+            [
+              "Cette histoire, {k:ne} {c:la leur} raconte {k:pas} !",
+              "这件事，别告诉他们！",
+              "双第三人称仍按 la 在 leur 前"
+            ]
+          ]
+        },
+        {
+          "id": "dp-compound-inf",
+          "tier": "core",
+          "group": "命令式与复合结构",
+          "h": "复合时态齐放助动词前；半助动词 + 不定式齐放不定式前",
+          "text": "复合时态里，两个代词必须一起放在助动词前面，不能拆开夹在助动词两边（il {c:nous les} a rendues，不说 *il nous a les rendues）；用 avoir 时，过去分词要和前置的直接宾语代词配合（je {c:la leur} ai envoy{a:ée}）。半助动词 + 不定式时，两个代词一起放在不定式前面（je vais {c:le lui} rapporter、elle va {c:nous le} rapporter）。",
+          "formula": [
+            "复合时态：代词组 + 助动词 + 过去分词（与前置 COD 配合）",
+            "半助动词 + 不定式：半助动词 + 代词组 + 不定式"
+          ],
+          "ex": [
+            [
+              "Mes amis attendaient cette confirmation ; je {c:la leur} ai envoy{a:ée} ce matin.",
+              "我的朋友们一直在等这份确认函；我今天早上发给他们了。",
+              "la leur 齐放助动词 ai 前，la 前置 → envoyée 配合"
+            ],
+            [
+              "Julien a oublié son passeport ; je vais {c:le lui} rapporter avant son vol.",
+              "朱利安忘了拿护照；我打算在他登机前给他送过去。",
+              "le lui 齐放不定式 rapporter 前"
+            ]
+          ]
+        },
+        {
+          "id": "dp-imp-men-ten",
+          "tier": "advanced",
+          "group": "特殊连用与限制",
+          "h": "肯定命令式：moi / toi 遇 en 省音成 m'en / t'en",
+          "text": "肯定命令式里，moi 和 toi 排在 en 前面时，规范法语省音写成 {c:m'en} 和 {c:t'en}，不写 *moi-en、*toi-en：{v:Donne}-{c:m'en} un peu !、{v:Achète}-{c:m'en} un kilo !、{v:Sers}-{c:t'en} !、{v:Va}-{c:t'en} !。注意：因为动词和 en 之间隔着 m' / t'，原本去 -s 的 tu 式（donne、achète、va）不补 -s（对齐「命令式」与「代词 y 和 en」）。",
+          "formula": [
+            "肯定命令式：动词-{c:m'en} / 动词-{c:t'en}（不说 *moi-en / *toi-en，不补 -s）"
+          ],
+          "ex": [
+            [
+              "Du pain ? Oui, {v:donne}-{c:m'en} un peu, s'il te plaît.",
+              "面包吗？好，请给我一点。",
+              "moi 在 en 前省音成 m'en，donne 不补 -s"
+            ],
+            [
+              "Voici mon dictionnaire : {v:sers}-{c:t'en} pour ton exposé !",
+              "这是我的词典：拿去准备你的报告吧！",
+              "se servir de → sers-t'en"
+            ]
+          ]
+        },
+        {
+          "id": "dp-y-en-order",
+          "tier": "advanced",
+          "group": "特殊连用与限制",
+          "h": "y 在 en 前：il y en a 的各时态与否定",
+          "text": "y（第四栏）与 en（第五栏）同现时，顺序固定为 {c:y} 在 {c:en} 前。最常见的是存在句 {c:il y en a} 的各种时态和否定：il {c:y en} a、il {k:n'}{c:y en} a {k:plus}、il {c:y en} avait、il {c:y en} aura、il va {c:y en} avoir、il {c:y en} a eu（不说 *il en y a）。",
+          "formula": [
+            "il {c:y en} a / avait / aura / a eu · il va {c:y en} avoir · il {k:n'}{c:y en} a {k:pas} / {k:plus}"
+          ],
+          "ex": [
+            [
+              "Il n'y a pas encore d'embouteillages, mais il va {c:y en} avoir dès dix-sept heures.",
+              "现在还没堵车，但从下午五点起就会有。",
+              "半助动词 va 后，y en 齐放不定式 avoir 前"
+            ],
+            [
+              "Il y a eu des problèmes ? — Oui, il {c:y en} a eu au début, mais il {k:n'}{c:y en} a {k:plus}.",
+              "出过问题吗？——是的，一开始出过一些，但现在没有了。",
+              "复合时态与否定里都保持 y 在 en 前"
+            ]
+          ]
+        },
+        {
+          "id": "dp-forbidden-combo",
+          "tier": "advanced",
+          "group": "特殊连用与限制",
+          "h": "禁用组合：me / te / se / nous / vous 不能与 lui / leur 连用",
+          "text": "第一栏（me / te / se / nous / vous）和第三栏（lui / leur）不能同时出现在动词前（在肯定命令式里也不能拼成 *présente-moi-lui）。遇到「把某人介绍 / 推荐 / 托付 / 转介给某人」这类双人宾语时，只保留直接宾语代词在动词前（或命令式动词后），把间接宾语改成「{p:à} + 重读代词」放在动词后面：Il {c:m'}a présenté {p:à} elle、{v:Présente}-{c:moi} {p:à} lui !。",
+          "formula": [
+            "禁：*me lui / *te leur / *vous leur / *présente-moi-lui",
+            "改：直宾代词 + 动词 + {p:à} + 重读代词（{c:lui} / {c:elle} / {c:eux} / {c:elles}）"
+          ],
+          "ex": [
+            [
+              "Cette architecte recrute : mon professeur va {c:me} recommander {p:à} elle.",
+              "这位女建筑师正在招人：我老师会把我推荐给她。",
+              "me 与 lui 不能连用 → 保留 me，间宾改 à elle"
+            ],
+            [
+              "Le doyen {c:nous} a présent{a:és} {p:à} elles ce matin.",
+              "院长今天上午把我们介绍给了她们。",
+              "nous 与 leur 不能连用 → 间宾改 à elles"
+            ],
+            [
+              "{v:Présente}-{c:moi} {p:à} lui après la conférence !",
+              "讲座结束后把我介绍给他吧！",
+              "肯定命令式同样拆成 à lui"
+            ]
+          ]
+        },
+        {
+          "id": "dp-reflexive-y-en",
+          "tier": "advanced",
+          "group": "特殊连用与限制",
+          "h": "代词式动词 + y / en（s'y、s'en）",
+          "text": "代词式动词的自反代词属于第一栏（me / te / se / nous / vous），排在 y 和 en 前面，元音前省音：s'adapter à → il {c:s'y} adapte，s'opposer à → elle {c:s'y} est opposée，se souvenir de → je {c:m'en} souviens，s'occuper de → nous {c:nous en} occupons。",
+          "formula": [
+            "自反代词（me / te / se / nous / vous）+ {c:y} / {c:en} + 动词 / 助动词"
+          ],
+          "ex": [
+            [
+              "Le rythme est soutenu, mais les nouveaux employés {c:s'y} adaptent vite.",
+              "工作节奏很快，但新员工们适应得很快。",
+              "se + y → s'y"
+            ],
+            [
+              "Ce dossier est urgent ? Ne t'inquiète pas, je {c:m'en} occupe.",
+              "这份文件很急吗？别担心，我来处理。",
+              "me + en → m'en"
+            ]
+          ]
+        },
+        {
+          "id": "dp-spoken-drop-cod",
+          "tier": "detail",
+          "group": "细节",
+          "h": "口语常省第三人称直宾 vs 书面写全",
+          "text": "在日常口语里，面对 le / la / les + lui / leur，法国人常把前面的直宾省掉（如说 Je lui ai donné、Je leur ai dit）。但在书面语、DELF / DALF 写作以及考试语法题里，要把两个代词都写全：Je {c:le lui} ai donné、Je {c:le leur} ai dit。",
+          "formula": [
+            "口语偶省：Je lui ai dit → 书面规范写全：Je {c:le lui} ai dit."
+          ],
+          "ex": [
+            [
+              "Ta lettre ? Je {c:la lui} ai remise en main propre.",
+              "你的信？我亲手交给他了。",
+              "书面规范保留直宾 la，不按口语简写成 je lui ai remis"
+            ],
+            [
+              "Cette nouvelle, nous {c:la leur} avons annonc{a:ée} dès lundi.",
+              "这个消息，我们星期一就通知他们了。",
+              "写全 la leur，且 annoncée 与 la 配合"
+            ]
+          ]
+        },
+        {
+          "id": "dp-imp-my-ty-rare",
+          "tier": "detail",
+          "group": "细节",
+          "h": "肯定命令式 m'y / t'y：表达少用，通常换说法",
+          "text": "在肯定命令式里，如果把 moi / toi 和 y 拼在一起，按省音规则会写成 m'y / t'y（如 Mène-m'y !），但现代法语里这种组合听起来拗口、极少使用。日常交流和写作中，通常会把 y 换成地点副词 là-bas，或改用陈述句 / 委婉请求：Emmène-moi là-bas !、Tu peux m'y emmener ?。",
+          "formula": [
+            "少用：Mène-m'y ! → 更自然：{v:Emmène}-{c:moi} là-bas ! / Tu peux {c:m'y} emmener ?"
+          ],
+          "ex": [
+            [
+              "Tu vas à la gare ? {v:Emmène}-{c:moi} là-bas, s'il te plaît !",
+              "你去火车站吗？请带我去那儿吧！",
+              "用 là-bas 避开拗口的肯定命令式 m'y"
+            ],
+            [
+              "Tu pourrais {c:m'y} accompagner demain matin ?",
+              "你明天早上能陪我去那里吗？",
+              "放到不定式前写成 m'y 则非常自然"
+            ]
+          ]
+        },
+        {
+          "id": "dp-causatif-faire",
+          "tier": "detail",
+          "group": "细节",
+          "h": "使役 faire + 不定式：双代词齐放 faire 前且 fait 不配合",
+          "text": "使役结构 {v:faire} + 不定式把两个动词看作一个整体，双代词一起放在 faire 前面（按动词前五栏顺位排列）：Je {c:le lui} fais lire（我让他读它）、Je {c:la leur} ai fait envoyer（我让人把信发给了他们）。复合时态里 fait 后接不定式时不配合（详见「过去分词的配合」）。",
+          "formula": [
+            "五栏顺位双代词 + {v:faire} + 不定式（复合时态 {v:fait} 不变）"
+          ],
+          "ex": [
+            [
+              "Ce rapport est important : je {c:le lui} fais lire avant midi.",
+              "这份报告很重要：我中午前让他看一遍。",
+              "le lui 齐放 faire 前"
+            ],
+            [
+              "Cette lettre, je {c:la leur} ai {v:fait} traduire par un spécialiste.",
+              "这封信，我请专家为他们翻译了。",
+              "la leur 齐放助动词 ai 前，fait + 不定式不配合"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "dp-before-12-and-3",
+        "r1": "dp-imperatif-aff",
+        "r2": "dp-imperatif-neg",
+        "t0": "dp-before-3-and-3",
+        "t1": "dp-y-en-order",
+        "t2": "dp-forbidden-combo"
+      },
       "tables": [
         {
-          "title": "高频双代词组合",
+          "title": "双宾语代词顺位速查表",
+          "role": "quickref",
+          "headers": [
+            "场景",
+            "顺序",
+            "例句"
+          ],
+          "rows": [
+            [
+              "动词前（一二人称）",
+              "{c:me / te / se / nous / vous} → {c:le / la / les} → {c:y} → {c:en}",
+              "Il {c:me le} prête. / Je {c:t'en} garde."
+            ],
+            [
+              "动词前（双第三人称）",
+              "{c:le / la / les} → {c:lui / leur} → {c:y} → {c:en}",
+              "Je {c:le lui} donne. / Je {c:lui en} parle."
+            ],
+            [
+              "存在句 y + en",
+              "{c:y} → {c:en}",
+              "Il {c:y en} a. / Il n'{c:y en} a plus."
+            ],
+            [
+              "肯定命令式",
+              "动词 → {c:le / la / les} → {c:moi / lui / nous / leur} → {c:en}",
+              "{v:Donne}-{c:le-moi} ! / {v:Donne}-{c:m'en} !"
+            ],
+            [
+              "否定命令式",
+              "{k:Ne} + 动词前五栏顺位 + 动词 + {k:pas}",
+              "{k:Ne} {c:me le} donne {k:pas} !"
+            ],
+            [
+              "禁用（一二人称 + lui / leur）",
+              "直宾代词 + 动词 + {p:à} + 重读代词",
+              "Il {c:m'}a présenté {p:à} elle."
+            ]
+          ]
+        },
+        {
+          "title": "高频双代词组合对照",
+          "tag": "dp-before-12-and-3",
           "headers": [
             "组合",
             "陈述句",
@@ -2906,26 +3526,158 @@
         {
           "wrong": "Ce livre ? Je lui le prête demain.",
           "right": "Ce livre ? Je {c:le lui} prête demain.",
-          "why": "按「借给他它」的语序排列。第三人称两个代词连用时，直接宾语 le / la / les 永远在 lui / leur 前。",
-          "tag": "t0"
+          "why": "按「借给他它」的顺序排了代词。两个第三人称代词在动词前时，直宾 le / la / les 排在间宾 lui / leur 前面。",
+          "tag": "dp-before-3-and-3"
+        },
+        {
+          "wrong": "Apporte-moi-les avant de partir !",
+          "right": "{v:Apporte}-{c:les-moi} avant de partir !",
+          "why": "照陈述句 me les 的顺序搬到了动词后。肯定命令式里直宾 les 排在间宾 moi 前面。",
+          "tag": "dp-imperatif-aff"
+        },
+        {
+          "wrong": "Donne-moi-en un peu, s'il te plaît.",
+          "right": "{v:Donne}-{c:m'en} un peu, s'il te plaît.",
+          "why": "把 moi 和 en 直接用连字符拼起来。肯定命令式里 moi / toi 遇 en 省音成 m'en / t'en。",
+          "tag": "dp-imp-men-ten"
+        },
+        {
+          "wrong": "Le professeur nous a les rendues tout à l'heure.",
+          "right": "Le professeur {c:nous les} a rendues tout à l'heure.",
+          "why": "把两个代词拆开放在了助动词两边。复合时态里两个代词要一起放在助动词 a 前面。",
+          "tag": "dp-compound-inf"
         },
         {
           "wrong": "Il en y a encore dans le frigo.",
           "right": "Il {c:y en} a encore dans le frigo.",
-          "why": "y 在 en 前：il y en a 是固定组合。",
-          "tag": "t1"
+          "why": "把 en 放到了 y 前面。y 与 en 同现时，y 排在 en 前。",
+          "tag": "dp-y-en-order"
         },
         {
           "wrong": "Il me lui a présenté hier.",
           "right": "Il {c:m'}a présenté {p:à} lui hier.",
-          "why": "me / te / nous / vous 不能和 lui / leur 同时放在动词前，间接宾语改用 à + 重读代词放在动词后。",
-          "tag": "t2"
+          "why": "试图把 me 和 lui 一起放在动词前。第一栏代词不能与 lui / leur 连用，间宾改用 à + 重读代词放动词后。",
+          "tag": "dp-forbidden-combo"
         }
       ],
-      "exceptions": [
-        "口语里 le / la / les + lui / leur 常省掉直宾：Je lui ai donné（= je le lui ai donné），书面语要写全。",
-        "代动词 + en：s'en aller、s'en souvenir、s'en occuper：Je m'en souviens、Ne t'en fais pas。",
-        "肯定命令式的 moi-en、toi-en 是口语错误，规范是 m'en、t'en。"
+      "pairs": [
+        {
+          "a": "Tu me le donnes.",
+          "b": "Je le lui donne.",
+          "d": "一二人称（me）排在 le 前；双第三人称则是直宾（le）排在间宾（lui）前",
+          "tag": "dp-before-3-and-3"
+        },
+        {
+          "a": "Donne-le-moi !",
+          "b": "Ne me le donne pas !",
+          "d": "肯定命令式直宾在前且放动词后；否定命令式回到动词前五栏顺位",
+          "tag": "dp-imperatif-neg"
+        },
+        {
+          "a": "Je le lui présente.",
+          "b": "Je te présente à lui.",
+          "d": "第三人称直宾 le 可以和 lui 连用；一二人称直宾 te 不能和 lui 连用，间宾改写 à lui",
+          "tag": "dp-forbidden-combo"
+        },
+        {
+          "a": "Donne-m'en un peu !",
+          "b": "Ne m'en donne pas !",
+          "d": "肯定命令式 m'en 放动词后加连字符（不补 -s）；否定命令式回到动词前",
+          "tag": "dp-imp-men-ten"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Ce livre, je te le prête jusqu'à lundi.", "g": "dp-before-12-and-3" },
+        { "match": "Les photos ? Je vous les envoie ce soir.", "g": "dp-before-12-and-3" },
+        { "match": "Il y a du gâteau ; je t'en garde un morceau ?", "g": "dp-before-12-and-3" },
+        { "match": "Je ne trouve plus ton adresse. Tu peux me la redonner ?", "g": "dp-before-12-and-3" },
+        { "match": "C'est une question délicate, et beaucoup de citoyens se la posent.", "g": "dp-before-12-and-3" },
+        { "match": "Les enfants adorent la patinoire ; leur oncle les y accompagne chaque dimanche.", "g": "dp-before-12-and-3" },
+        { "match": "Ce projet de réforme est complexe : la conseillère va nous en parler pendant la réunion.", "g": "dp-before-12-and-3" },
+        { "match": "Ce festival de cinéma à Lyon a l'air formidable : notre professeure nous y emmène vendredi prochain.", "g": "dp-before-12-and-3" },
+        { "match": "J'ai rédigé le compte rendu de la réunion ; je le vous transmets dès que possible.", "g": "dp-before-12-and-3" },
+        { "match": "Le rythme de travail est soutenu dans ce service, mais les nouveaux employés s'y adaptent vite.", "g": "dp-reflexive-y-en" },
+        { "match": "Le bibliothécaire nous prête ces revues pour deux semaines.", "g": "dp-before-12-and-3" },
+        { "match": "Elle va nous rapporter le matériel demain.", "g": "dp-compound-inf" },
+        { "match": "Mes clés ! Rends-les-moi tout de suite.", "g": "dp-imperatif-aff" },
+        { "match": "Du pain ? Oui, donne-m'en un peu, s'il te plaît.", "g": "dp-imp-men-ten" },
+        { "match": "Les clients attendent encore le devis : envoyez-le-leur avant midi !", "g": "dp-imperatif-aff" },
+        { "match": "Voici mon dictionnaire bilingue : sers-t'en pour préparer ton exposé !", "g": "dp-imp-men-ten" },
+        { "match": "Ce roman policier a l'air captivant : prête-le-nous quand tu l'auras fini !", "g": "dp-imperatif-aff" },
+        { "match": "Ces abricots du marché sentent très bon : achète-m'en un kilo, s'il te plaît !", "g": "dp-imp-men-ten" },
+        { "match": "Ces billets de train sont sur ton bureau : apporte-moi-les avant qu'on parte pour la gare !", "g": "dp-imperatif-aff" },
+        { "match": "Si ta sœur s'intéresse à ce concours, parle-lui-en pendant le dîner.", "g": "dp-imperatif-aff" },
+        { "match": "Explique cette méthode aux nouveaux collègues !", "g": "dp-imperatif-aff" },
+        { "match": "Il a demandé de l'argent à ses parents et ils lui en ont donné.", "g": "dp-compound-inf" },
+        { "match": "Tu as parlé de ce projet au directeur ? — Oui, je lui en ai parlé.", "g": "dp-before-3-and-3" },
+        { "match": "Cette histoire, ne la leur raconte pas !", "g": "dp-imperatif-neg" },
+        { "match": "Je connais bien ce musée : mon père m'y a souvent emmené.", "g": "dp-before-12-and-3" },
+        { "match": "Cette affiche de cinéma ? Mon meilleur ami me l'a offerte pour mon anniversaire.", "g": "dp-compound-inf" },
+        { "match": "Ce secret ne concerne pas Thomas : ne le lui répète surtout pas !", "g": "dp-imperatif-neg" },
+        { "match": "J'ai déjà lu ce résumé : ne me le renvoie pas par courriel.", "g": "dp-imperatif-neg" },
+        { "match": "Mes amis attendaient cette confirmation ; je la leur ai envoyée ce matin.", "g": "dp-compound-inf" },
+        { "match": "Les journalistes ne doivent pas voir ce brouillon : ne le leur transmets pas avant ma validation !", "g": "dp-imperatif-neg" },
+        { "match": "Le professeur a corrigé nos copies et il nous a les rendues tout à l'heure.", "g": "dp-compound-inf" },
+        { "match": "Nos partenaires découvriront ces documents demain : ne les leur montre pas avant la signature.", "g": "dp-imperatif-neg" },
+        { "match": "Envoie-la-moi ce soir !", "g": "dp-imperatif-neg" },
+        { "match": "Elle a une lettre pour Paul ; elle la lui donne.", "g": "dp-before-3-and-3" },
+        { "match": "Nos voisins veulent voir les plans : nous les leur montrons demain.", "g": "dp-before-3-and-3" },
+        { "match": "Julien a oublié son passeport chez moi ; je vais le lui rapporter avant son vol.", "g": "dp-compound-inf" },
+        { "match": "Les étudiants attendent la note finale ; le professeur la leur communiquera vendredi.", "g": "dp-before-3-and-3" },
+        { "match": "Mon collègue a besoin de ce dossier : je le lui envoie tout de suite.", "g": "dp-before-3-and-3" },
+        { "match": "Ma voisine aimerait lire mes romans historiques : je les lui prêterai volontiers cet été.", "g": "dp-before-3-and-3" },
+        { "match": "Claire voulait connaître la vérité, alors son frère lui l'a enfin avouée.", "g": "dp-before-3-and-3" },
+        { "match": "Les organisateurs avaient préparé les badges pour les bénévoles, et ils les leur ont distribués à l'entrée.", "g": "dp-before-3-and-3" },
+        { "match": "Lucas raconte son voyage à sa tante.", "g": "dp-before-3-and-3" },
+        { "match": "La factrice a remis ce colis à mes grands-parents.", "g": "dp-before-3-and-3" },
+        { "match": "— Reste-t-il des places pour le concert de samedi ? — Oui, il y en a encore une dizaine.", "g": "dp-y-en-order" },
+        { "match": "Je dois acheter des enveloppes : dans mon bureau, il n'y en a plus.", "g": "dp-y-en-order" },
+        { "match": "Autrefois, on trouvait beaucoup de petites librairies dans ce quartier ; il y en avait presque à chaque coin de rue.", "g": "dp-y-en-order" },
+        { "match": "Sur cette autoroute, il n'y a pas encore d'embouteillages, mais il va y en avoir dès dix-sept heures.", "g": "dp-y-en-order" },
+        { "match": "Tu cherches des vélos en libre-service devant la gare ? À cette heure-ci, il n'y en a presque jamais.", "g": "dp-y-en-order" },
+        { "match": "Ne t'inquiète pas pour les prises électriques dans le train : il y en aura près de chaque siège.", "g": "dp-y-en-order" },
+        { "match": "Tu demandes s'il y a eu des problèmes pendant le chantier ? Oui, il en y a eu quelques-uns au début.", "g": "dp-y-en-order" },
+        { "match": "Le quartier a beaucoup changé : autrefois il y avait peu d'espaces verts, aujourd'hui il y en a partout.", "g": "dp-y-en-order" },
+        { "match": "Il n'y a plus de billets pour la séance de vingt heures.", "g": "dp-y-en-order" },
+        { "match": "Cette architecte recrute des stagiaires ; mon professeur va me recommander à elle.", "g": "dp-forbidden-combo" },
+        { "match": "Nos deux avocats maîtrisent bien ce dossier : le cabinet vous adressera à eux dès demain.", "g": "dp-forbidden-combo" },
+        { "match": "C'est le réalisateur dont je t'ai parlé toute la soirée : présente-moi à lui, s'il te plaît !", "g": "dp-forbidden-combo" },
+        { "match": "Tes grands-parents s'occupaient bien de toi quand tu étais petit : tes parents t'ont souvent confié à eux pendant l'été.", "g": "dp-forbidden-combo" },
+        { "match": "J'aimerais rencontrer le chef d'orchestre ; tu peux me présenter à lui après le concert ?", "g": "dp-forbidden-combo" },
+        { "match": "Monsieur Moreau s'occupe de toutes les inscriptions : l'accueil va vous adresser à lui dans quelques minutes.", "g": "dp-forbidden-combo" },
+        { "match": "Comme sa cousine travaille dans cette maison d'édition, Hugo va me lui recommander pour un entretien.", "g": "dp-forbidden-combo" },
+        { "match": "Ces deux chercheuses dirigent le laboratoire : le doyen nous a présentés à elles ce matin.", "g": "dp-forbidden-combo" },
+        { "match": "Mon directeur me présente à la présidente.", "g": "dp-forbidden-combo" },
+        { "match": "Ton vélo ? Je te le prêterai volontiers ce week-end.", "g": "dp-before-12-and-3" },
+        { "match": "La lettre de démission ? Il la leur a remise hier, aux deux directeurs.", "g": "dp-before-3-and-3" },
+        { "match": "Des places pour le concert ? Il y en a encore quelques-unes.", "g": "dp-y-en-order" },
+        { "match": "Il me présentera à eux la semaine prochaine.", "g": "dp-forbidden-combo" },
+        { "match": "Ces photos, montre-les-moi !", "g": "dp-imperatif-aff" },
+        { "match": "Le dossier, ne le leur envoie pas avant lundi.", "g": "dp-imperatif-neg" },
+        { "match": "Des conseils ? Je vous en donnerai volontiers.", "g": "dp-before-12-and-3" },
+        { "match": "Ces documents, Paul les attendait : je les lui ai envoyés hier.", "g": "dp-before-3-and-3" },
+        { "match": "Les clés ? Donne-les-lui avant de partir.", "g": "dp-imperatif-aff" },
+        { "match": "Du café ? Je vous en sers une tasse ?", "g": "dp-before-12-and-3" },
+        { "match": "Ce secret, ne le leur répète jamais.", "g": "dp-imperatif-neg" },
+        { "match": "Ma voiture ? Je lui l'ai prêtée pour le week-end.", "g": "dp-before-3-and-3" },
+        { "match": "Il y en a trop dans ce plat.", "g": "dp-y-en-order" },
+        { "match": "Il me lui a présenté au festival.", "drop": true },
+        { "match": "Je donne le livre à Marie.", "g": "dp-before-3-and-3" },
+        { "match": "Envoie les photos à tes parents !", "g": "dp-imperatif-aff" },
+        { "match": "Je ne le lui ai pas encore envoyé.", "g": "dp-compound-inf" },
+        { "match": "Elle nous l'a déjà expliqué.", "g": "dp-compound-inf" },
+        { "match": "Je te les rendrai sans faute.", "g": "dp-before-12-and-3" },
+        { "match": "Je vais le leur annoncer ce soir.", "g": "dp-compound-inf" },
+        { "match": "Donne-le-moi tout de suite.", "g": "dp-imperatif-aff" },
+        { "match": "Parle-lui-en avant la réunion.", "g": "dp-imperatif-aff" },
+        { "match": "Ne me le dis pas maintenant.", "g": "dp-imperatif-neg" },
+        { "match": "Ne nous en parlez plus.", "g": "dp-imperatif-neg" },
+        { "match": "Elle la leur a présentée avec fierté.", "g": "dp-before-3-and-3" },
+        { "match": "Il y en a encore dans le frigo.", "g": "dp-y-en-order" },
+        { "match": "Il m'a présenté à lui hier.", "g": "dp-forbidden-combo" },
+        { "match": "Mon nouveau collègue ? Je vais te présenter à lui demain.", "g": "dp-forbidden-combo" },
+        { "match": "Ma fiancée ? Il me lui a présenté hier.", "g": "dp-forbidden-combo" },
+        { "match": "Tu as des bonbons ? Donne-m'en un, s'il te plaît.", "g": "dp-imp-men-ten" }
       ]
     },
     "passif": {
@@ -4925,202 +5677,452 @@
       ]
     },
     "indefinis": {
+      "format": "tiered",
       "category": "pronoun",
-      "rulesPatch": [
+      "intro": "不定形容词放在名词前表示不确指的数量或范围，不定代词单独代替人或物。核心层先掌握 tout / toute / tous / toutes（形容词与代词）、chaque 与 chacun(e)、quelques 与 plusieurs、aucun / personne / rien 以及 quelqu'un / quelque chose + de + 阳单形容词；进阶层区分 certain(e)s、tous 的发音 [tu] vs [tus]、d'autres 与 des autres、n'importe、tel、même 与 quelconque；细节层补充副词 tout 的拼写配合、aucun 配仅复数名词与 tout + 无冠词单数名词。",
+      "motto": "chaque 接单数，plusieurs 不加 de；tous 形容词 [tu] 代词 [tus]",
+      "decide": [
+        "修饰名词（形容词）还是单独指代（代词）？ → chaque / quelques 只能作形容词；chacun(e) / quelques-un(e)s / quelqu'un / personne / rien 只能作代词；tout / plusieurs / certain(e)s / aucun(e) / d'autres 两者皆可",
+        "表示「每一」：接单数名词（无冠词）→ chaque（或书面泛指 tout / toute + 无冠词单数名词）；接复数名词（+ 定冠词）→ tous les / toutes les；单用代词 → chacun(e) + 单数动词",
+        "表示「几个 / 一些」：plusieurs 阴阳同形且不加 de / des；certain(e)s 复数不与 des 连用；un autre 的泛指复数是 d'autres（des autres = de + les autres）",
+        "表示否定：ne … aucun(e) 不加 pas，常规接单数名词（仅复数名词如 frais / archives / vacances 才用复数 aucuns / aucunes）；personne / rien 作主语放句首并保留 ne",
+        "quelqu'un / quelque chose / personne / rien / quoi 后接形容词 → 中间加 de，形容词用阳性单数；tous 作形容词读 [tu]，作代词读 [tus]",
+        "副词 tout（「非常 / 完全」）修饰形容词 → 阳性和元音 / 哑音 h 开头的阴性前不变，只在辅音或嘘音 h 开头的阴性形容词前配合（toute seule、toute honteuse）"
+      ],
+      "walk": {
+        "s": "Chaque invité a apporté quelque chose de différent, mais plusieurs d'entre eux ont eu d'autres idées et tous sont restés jusqu'au soir.",
+        "z": "每位客人都带来了一样不同的东西，不过其中好几个人还有别的想法，而且大家全都待到了晚上。",
+        "steps": [
+          [
+            "Chaque invité 为什么用单数 invité 和单数动词 a apporté？",
+            "chaque 后接无冠词单数名词，主语是单数，动词也用单数"
+          ],
+          [
+            "quelque chose de différent 里，chose 是阴性，为什么形容词写阳性单数 différent？",
+            "quelque chose / quelqu'un / personne / rien + de 后的形容词用阳性单数"
+          ],
+          [
+            "d'autres idées 为什么不写 des autres idées？",
+            "un autre 的泛指复数是 d'autres（前置形容词复数 des 变 de）；des autres 是 de + les autres"
+          ],
+          [
+            "tous sont restés 里的 tous 怎么读？",
+            "这里 tous 单独作代词指「大家、全都」，末尾 s 发清音，读 [tus]"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "tout 作形容词时和名词配合，后面通常跟限定词：tout le / toute la / tous les / toutes les + 名词（整个、所有）。作代词时：tout（一切，不变）；{a:tous}（发音 [tus]）/ {a:toutes}（所有人、全都），可以放在动词后或句末复指主语：Ils sont tous partis。",
+          "id": "indef-tout-adj",
+          "tier": "core",
+          "group": "整体与逐个",
+          "h": "tout / toute / tous / toutes 作不定形容词",
+          "text": "作不定形容词时，{a:tout} 放在限定词（le / la / les、ce / cette、mon / mes 等）和名词前面，随名词的性数变化：阳单 {a:tout}（tout le monde）、阴单 {a:toute}（toute l'année、toute la famille）、阳复 {a:tous}（tous les matins、tous mes dossiers）、阴复 {a:toutes}（toutes les fenêtres）。单数时表「整个、一整……」，复数时表「每一、全体」。",
           "formula": [
-            "{a:tout} le / {a:toute} la / {a:tous} les / {a:toutes} les + 名词",
-            "代词：tout（一切）；{a:tous} [tus] / {a:toutes}（全体、都）"
+            "{a:tout} le / {a:toute} la / {a:tous} les / {a:toutes} les + 名词"
           ],
           "ex": [
             [
-              "{a:Toute} la famille s'est réunie.",
-              "全家人都聚在了一起。",
-              "toute 和 la famille 配合"
+              "{a:Toute} la famille s'est réunie pour Noël.",
+              "全家人聚在一起过圣诞节。",
+              "la famille 阴单 → toute"
             ],
             [
-              "Les invités sont {a:tous} arrivés.",
-              "客人们都到了。",
-              "代词 tous 读 [tus]"
+              "Pendant la canicule, nous fermons {a:toutes} les fenêtres dès le matin.",
+              "酷暑期间，我们一大早就把窗户全都关上。",
+              "les fenêtres 阴复 → toutes"
             ],
             [
-              "Merci pour {a:tout} et merci à {a:tous} !",
-              "谢谢你们做的一切，谢谢大家！",
-              "tout = 一切（不变）；tous = 所有人，读 [tus]"
+              "Le pain est cuit au feu de bois {a:tous} les matins.",
+              "面包每天早上都用柴火烤。",
+              "les matins 阳复 → tous"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "{a:chaque}（每个）是形容词，只接单数名词，强调逐个；{c:chacun} / {c:chacune}（每个人、每一个）是代词，单独使用或接 de + 复数，动词用单数，对应的主有形容词是 son / sa / ses。",
+          "id": "indef-tout-pron",
+          "tier": "core",
+          "group": "整体与逐个",
+          "h": "代词 tout「一切」vs tous / toutes「全体、全都」",
+          "text": "单独作代词时，不变的 {c:tout} 指「一切事情、整件事」（配单数动词：Tout est prêt、J'ai tout compris、Merci pour tout）；复数 {c:tous}（阳复 / 混合，读 [tus]）和 {c:toutes}（阴复）指「大家、全体成员、全都」，可作主语、宾语，也常放在动词或助动词后复指前面的复数名词（Les invités sont {c:tous} arrivés、Elles rentrent {c:toutes} en août）。",
           "formula": [
-            "{a:chaque} + 单数名词",
-            "{c:chacun} / {c:chacune} (+ {p:de} + 复数) + 单数动词"
+            "{c:tout} = 一切（单数动词：Tout est prêt / Merci pour tout）",
+            "{c:tous} [tus] / {c:toutes} = 大家 / 全都（复数动词：Ils sont tous là / Merci à tous）"
           ],
           "ex": [
             [
-              "{a:Chaque} élève a un livre.",
-              "每个学生都有一本书。",
-              "chaque + 单数"
+              "Ne t'inquiète pas, {c:tout} va s'arranger.",
+              "别担心，一切都会好起来的。",
+              "tout 指一切事情，配单数动词 va"
             ],
             [
-              "{c:Chacun} doit apporter son repas.",
-              "每个人都得自带饭。",
-              "chacun + 单数动词 + son"
+              "Mes sœurs vivent à l'étranger, mais elles rentrent {c:toutes} en août.",
+              "我的姐妹们住在国外，但她们八月全都回来。",
+              "复指阴性复数 elles → toutes"
             ],
             [
-              "{c:Chacune} {p:de} ces chambres a sa salle de bains.",
-              "这些房间每间都有自己的浴室。",
-              "chacune de + 复数；动词单数，主有形容词用 sa"
+              "Merci infiniment pour {c:tout}, et un grand merci à {c:tous} !",
+              "非常感谢你们做的一切，也衷心感谢各位！",
+              "pour tout（事物）vs à tous（大家）"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "表示「一些、几个」：quelques + 复数名词（几个，数量少）；plusieurs + 复数名词（好几个，阴阳同形，不加 de）；certain(e)s + 名词（某些，强调其中一部分）；d'autres（别的一些）。对应的代词：quelques-un(e)s、plusieurs、certain(e)s、d'autres。",
+          "id": "indef-chaque-chacun",
+          "tier": "core",
+          "group": "整体与逐个",
+          "h": "chaque 接单数名词；chacun(e) 配单数动词与主有词",
+          "text": "{a:chaque}（每个）是形容词，直接接无冠词的单数名词，不能接复数名词（{a:chaque} étudiant、{a:chaque} classe，不说 *chaque classes；要表达复数用 tous les）。对应的代词是 {c:chacun}（阳）/ {c:chacune}（阴），可单用或接 de + 复数；即使前面提到一群人或物，chacun(e) 作主语时动词和对应的主有形容词仍用单数（son / sa / ses）。",
           "formula": [
-            "quelques / plusieurs / certain(e)s + 复数名词（plusieurs 不加 de）",
-            "代词：quelques-un(e)s、plusieurs、certain(e)s、d'autres"
+            "{a:chaque} + 无冠词单数名词 + 单数动词",
+            "{c:chacun} / {c:chacune} (+ de + 复数) + 单数动词 + son / sa / ses"
           ],
           "ex": [
             [
-              "Plusieurs personnes ont posé la même question.",
-              "好几个人问了同样的问题。",
-              "plusieurs + 复数名词"
+              "Dans cette bibliothèque, {a:chaque} étudiant peut emprunter cinq livres.",
+              "在这座图书馆里，每个学生可以借五本书。",
+              "chaque 直接接单数名词 étudiant"
             ],
             [
-              "Certains aiment la ville, d'autres préfèrent la campagne.",
-              "有些人喜欢城市，另一些人更喜欢乡下。",
-              "certains … d'autres … 对照"
-            ],
-            [
-              "Des cerises ? J'en ai acheté {c:quelques-unes}.",
-              "樱桃？我买了几颗。",
-              "代词 quelques-un(e)s 常和 en 连用，与 cerises 同为阴性"
+              "J'ai invité mes trois nièces : {c:chacune} a choisi son dessert préféré.",
+              "我请了三个侄女：每个人都点了自己最喜欢的甜点。",
+              "阴性单数 chacune + 单数动词 a + 主有词 son"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "表示「一个也没有」：{k:aucun}(e) + 单数名词，和 ne 连用，不加 pas（Je n'ai aucune idée）。作主语时：Aucun(e) … ne + 动词。personne（没有人）、rien（什么也没有）作主语时放在句首，后面仍要 ne：Personne n'est venu、Rien n'a changé。",
+          "id": "indef-quelques-plusieurs",
+          "tier": "core",
+          "group": "数量与部分",
+          "h": "quelques / quelques-un(e)s 与 plusieurs（不分阴阳不加 de）",
+          "text": "表示少量「几个」用形容词 {a:quelques} + 复数名词（quelques questions），对应代词是 {c:quelques-uns}（阳复）/ {c:quelques-unes}（阴复）。表示「好几个」用 {a:plusieurs}，既可作形容词也可作代词：它不分阴阳（没有 *plusieures），而且本身已是限定词，直接接复数名词，后面不加 de 或 des（plusieurs amis、plusieurs villes，不说 *plusieurs de guides）。",
           "formula": [
-            "{k:ne} … {k:aucun}(e) + 单数名词（不加 pas）",
-            "{k:Personne} / {k:Rien} / {k:Aucun} + {k:ne} + 动词（作主语）"
+            "{a:quelques} + 复数名词 ↔ 代词 {c:quelques-uns} / {c:quelques-unes}",
+            "{a:plusieurs} + 复数名词（无阴性形式，不加 de / des）"
           ],
           "ex": [
             [
-              "Je {k:n'}ai {k:aucune} idée.",
-              "我一点头绪都没有。",
-              "aucune 和 idée 配合，不加 pas"
+              "J'ai relu ses lettres et j'en ai gardé {c:quelques-unes} dans un tiroir.",
+              "我重读了她的信，并在抽屉里保留了几封。",
+              "les lettres 阴复 → 代词 quelques-unes"
             ],
             [
-              "{k:Personne} {k:n'}a compris.",
-              "没有人听懂。",
-              "personne 作主语 + ne"
-            ],
-            [
-              "{k:Rien} {k:n'}a changé.",
-              "什么都没变。",
-              "rien 作主语：放句首 + ne，不加 pas"
+              "Nous avons visité {a:plusieurs} villes médiévales et lu {a:plusieurs} guides.",
+              "我们游览了好几座中世纪古城，也翻阅了好几本指南。",
+              "plusieurs 阴阳同形，直接接复数名词不加 de"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "quelqu'un、quelque chose、personne、rien、quoi 后面接形容词时，中间必须加 {p:de}，形容词一律用阳性单数：quelqu'un de gentil、quelque chose d'important、rien de nouveau。",
+          "id": "indef-aucun-personne-rien",
+          "tier": "core",
+          "group": "否定与不定修饰",
+          "h": "ne … aucun(e) 与作主语的 personne / rien",
+          "text": "表示「没有任何……」用 {k:ne} … {k:aucun}(e)，本身含否定意义，不再加 pas（Je n'ai aucune idée，不说 *Je n'ai pas reçu aucun courrier）。常规可数或抽象名词前，aucun(e) 接单数名词（aucune explication、aucune subvention）。否定代词 {k:personne}（没人）、{k:rien}（没东西）和 aucun(e) 作主语时放句首，后面仍保留 ne（Personne n'a compris、Rien ne fonctionne）。",
           "formula": [
-            "quelqu'un / quelque chose / personne / rien + {p:de} + 阳性单数形容词"
+            "{k:ne} + 动词 + {k:aucun} / {k:aucune} + 单数名词（不加 pas）",
+            "{k:Personne} / {k:Rien} / {k:Aucun}(e) + {k:ne} + 动词"
           ],
           "ex": [
             [
-              "J'ai rencontré quelqu'un {p:d'}intéressant.",
-              "我遇到了一个有意思的人。",
-              "quelqu'un + d' + 形容词"
+              "Le maire {k:n'}a fourni {k:aucune} explication après l'annulation.",
+              "取消之后，市长没有给出任何解释。",
+              "n' … aucune，不加 pas，接单数阴性 explication"
             ],
             [
-              "Rien {p:de} nouveau ?",
-              "没什么新鲜事吗？",
-              "rien + de + 形容词"
-            ],
-            [
-              "J'ai vu quelque chose {p:de} beau.",
-              "我看到了一样美的东西。",
-              "chose 虽是阴性，形容词仍用阳性单数 beau"
+              "{k:Personne} {k:n'}a répondu et {k:rien} {k:ne} fonctionne.",
+              "没有人回复，而且什么都运行不了。",
+              "personne / rien 作主语，后配 ne"
             ]
           ]
         },
         {
-          "index": 5,
-          "text": "n'importe qui / quoi / où / quand，n'importe quel + 名词（随便哪个）；un tel、une telle、de tels + 名词（这样的）；le même、la même、les mêmes（同样的）；un autre、d'autres（别的）；quelque part / nulle part；quelconque 放在名词后（随便哪一个，也指平庸）。",
+          "id": "indef-quelquun-de-adj",
+          "tier": "core",
+          "group": "否定与不定修饰",
+          "h": "quelqu'un / quelque chose / personne / rien + de + 阳性单数形容词",
+          "text": "不定代词 {c:quelqu'un}、{c:quelque chose}、{k:personne}、{k:rien} 和疑问词 quoi 后面接形容词修饰时，中间要加介词 {p:de}（元音 / 哑音 h 前 d'），且后面的形容词用阳性单数形式，即使 chose 本身是阴性名词也不变阴性：quelque chose {p:de} sérieux、quelqu'un {p:d'}intéressant、personne {p:de} compétent。",
           "formula": [
-            "{k:n'importe} qui / quoi / où / quand · n'importe quel(le)(s) + 名词",
-            "un(e) {a:tel(le)} / de {a:tels} + 名词 · le / la / les {a:même(s)} + 名词 · d'autres"
+            "quelqu'un / quelque chose / personne / rien + {p:de} / {p:d'} + 阳性单数形容词"
           ],
           "ex": [
             [
-              "Tu peux m'appeler {k:n'importe} quand.",
-              "你随时可以给我打电话。",
-              "n'importe quand = 随便什么时候"
+              "C'est quelque chose {p:de} sérieux et {p:d'}important.",
+              "这是件严肃又重要的事。",
+              "加 de / d'，形容词用阳性单数，不随 chose 变阴性"
             ],
             [
-              "Je n'ai jamais vu une {a:telle} foule.",
-              "我从没见过这么多人。",
-              "telle 与 foule（阴性单数）配合"
+              "Je ne connais personne {p:de} compétent dans cette région.",
+              "这一带我不认识什么懂行的人。",
+              "personne 后不能漏掉 de"
+            ]
+          ]
+        },
+        {
+          "id": "indef-certains",
+          "tier": "advanced",
+          "group": "区分与搭配",
+          "h": "certain(e)s：复数不与 des 连用（对比 un certain）",
+          "text": "表示「某些、一部分」时，复数 {a:certains} / {a:certaines} 直接修饰复数名词或单独作代词，前面不加 des（{a:Certaines} communes、{c:Certains} aiment la ville, d'autres préfèrent la campagne）。作单数时带不定冠词 un(e) certain(e) + 名词，表示「某种 / 某位」（un certain temps「一段时间」、une certaine hésitation「某种犹豫」）。",
+          "formula": [
+            "复数：{a:certains} / {a:certaines} (+ 复数名词)，不加 des",
+            "单数：un(e) {a:certain(e)} + 单数名词（某种 / 某位）"
+          ],
+          "ex": [
+            [
+              "Parmi les candidates retenues, {c:certaines} parlent trois langues.",
+              "在入围的女性候选人中，有些人会说三种语言。",
+              "阴性复数代词 certaines"
             ],
             [
-              "Elle a {a:d'autres} projets.",
-              "她有别的计划。",
-              "un autre 的复数是 d'autres，不说 des autres"
+              "{c:Certains} préfèrent le train, {c:d'autres} choisissent l'avion.",
+              "有些人喜欢坐火车，另一些人选择坐飞机。",
+              "certains … d'autres … 对比"
+            ]
+          ]
+        },
+        {
+          "id": "indef-tous-pronunciation",
+          "tier": "advanced",
+          "group": "区分与搭配",
+          "h": "tous 的发音：形容词 [tu] vs 代词 [tus]",
+          "text": "拼写相同的 tous 有两种读音，取决于词性：作不定形容词修饰名词（后面有限定词 + 名词）时，末尾 s 不发音，读 [tu]（tous les samedis、tous ces rapports）；作不定代词单独使用时，末尾 s 发清音 [s]，读 [tus]（Les bénévoles sont tous arrivés、Bienvenue à tous !），即使后面紧跟元音开头的词（tous arrivés）也读 [tus]，不浊化成 [tuz]。",
+          "formula": [
+            "形容词（tous les / ces / mes + 名词）→ 读 [tu]",
+            "代词（Ils sont tous… / à tous）→ 读 [tus]（不读 [tuz]）"
+          ],
+          "ex": [
+            [
+              "Le marché a lieu {a:tous} les samedis et j'ai relu {a:tous} ces rapports.",
+              "集市每周六举行，而且我把这些报告全都重读了一遍。",
+              "修饰名词作形容词 → 读 [tu]"
+            ],
+            [
+              "Les bénévoles sont {c:tous} arrivés : bienvenue à {c:tous} !",
+              "志愿者们全都到了：欢迎各位！",
+              "单独作代词 → 读 [tus]，arrivés 前也不读 [tuz]"
+            ]
+          ]
+        },
+        {
+          "id": "indef-autre-dautres",
+          "tier": "advanced",
+          "group": "区分与搭配",
+          "h": "泛指复数 d'autres vs 缩合特指 des autres",
+          "text": "un(e) autre（另一个）变成泛指复数「别的、其他的」时，因为 autre 是前置形容词，复数不定冠词 des 变成 de 并省音成 {p:d'}autres（d'autres livres、d'autres amis，对齐「部分冠词」「形容词的位置」和「冠词的细节」）。而 {p:des} autres 是介词 de + 定冠词 les autres 的缩合，意思是「其余那些人的 / 别人的」（l'avis des autres、des nouvelles des autres invités）。",
+          "formula": [
+            "un(e) autre → 泛指复数 {p:d'}autres（别的、其他的）",
+            "de + les autres → 特指缩合 {p:des} autres（其余那些人的）"
+          ],
+          "ex": [
+            [
+              "Peux-tu me conseiller {p:d'}autres livres du même auteur ?",
+              "你能给我推荐几本同一位作家的别的书吗？",
+              "泛指复数「别的书」→ d'autres"
+            ],
+            [
+              "Nadia est arrivée ; nous attendons des nouvelles {p:des} autres invités.",
+              "纳迪娅到了；我们在等其余那些客人的消息。",
+              "de + les autres invités → des autres"
+            ]
+          ]
+        },
+        {
+          "id": "indef-nimporte-nulle-part",
+          "tier": "advanced",
+          "group": "区分与搭配",
+          "h": "n'importe 系列与 quelque part / ne … nulle part",
+          "text": "{k:n'importe} 接疑问词表示「随便……」：n'importe qui（随便谁）、n'importe quoi（随便什么 / 胡说）、n'importe où（随便哪儿）、n'importe quand（随时），接名词时用配合性数的 n'importe quel / quelle / quels / quelles（n'importe quelle salle），对应代词为 n'importe lequel / laquelle。表示「某处」用 quelque part，否定「哪儿也不」用 {k:ne} … nulle part（不加 pas）。",
+          "formula": [
+            "{k:n'importe} qui / quoi / où / quand · {k:n'importe} quel(le)(s) + 名词",
+            "quelque part（某处）↔ {k:ne} … nulle part（哪儿也不）"
+          ],
+          "ex": [
+            [
+              "Tu peux venir {k:n'importe} quand et entrer dans {k:n'importe} quelle salle.",
+              "你随时可以来，而且随便哪个展厅都可以进。",
+              "n'importe quand（随时）+ n'importe quelle（配阴单 salle）"
+            ],
+            [
+              "J'ai cherché mes lunettes partout, mais je {k:ne} les trouve nulle part.",
+              "我到处找了我的眼镜，但哪儿都找不到。",
+              "ne … nulle part 不加 pas"
+            ]
+          ]
+        },
+        {
+          "id": "indef-tel",
+          "tier": "advanced",
+          "group": "区分与搭配",
+          "h": "tel(le)(s)：un(e) tel(le)、de tel(le)s 与 tel que",
+          "text": "表示「如此、这样的」时，{a:tel} 随名词性数配合：单数带不定冠词 un {a:tel} / une {a:telle}（un tel effort、une telle foule）；复数前面用介词 de，写成 {p:de} {a:tels} / {p:de} {a:telles}（de tels risques，不用 *des tels）。另外，tel(le)(s) que 表示「正如、像……那样」，也和前面名词配合。",
+          "formula": [
+            "单数：un {a:tel} / une {a:telle} + 名词；复数：{p:de} {a:tels} / {p:de} {a:telles} + 复数名词"
+          ],
+          "ex": [
+            [
+              "Je n'ai jamais vu une {a:telle} foule devant le musée !",
+              "我从没在博物馆前见过这么多人！",
+              "foule 阴单 → une telle"
+            ],
+            [
+              "Notre équipe a fourni {p:de} {a:tels} efforts pour éviter {p:de} {a:tels} risques.",
+              "我们团队付出了如此大的努力，以避免冒这么大的风险。",
+              "复数用 de tels，不写 *des tels"
+            ]
+          ]
+        },
+        {
+          "id": "indef-meme-quelconque",
+          "tier": "advanced",
+          "group": "区分与搭配",
+          "h": "même 的位置辨义与后置的 quelconque",
+          "text": "le / la / les {a:même}(s) 放在名词前表示「同一个、相同的」（les mêmes goûts、le même bus）；放在名词或代词后面表示「本身、甚至」（le jour même 当天、lui-même 他本人）。{a:quelconque} 放在名词后面，配合单复数，表示「随便哪一个」（un exemple quelconque），在口语或评价语境里也可指「平庸的」。",
+          "formula": [
+            "le / la / les {a:même}(s) + 名词（相同的）↔ 名词 + {a:même}（本身）",
+            "un(e) + 名词 + {a:quelconque}（随便哪一个）"
+          ],
+          "ex": [
+            [
+              "Camille et son frère ont exactement les {a:mêmes} goûts musicaux.",
+              "卡米耶和她哥哥的音乐品味完全相同。",
+              "名词前 les mêmes = 相同的"
+            ],
+            [
+              "Prenez un exemple {a:quelconque} tiré du journal du jour {a:même}.",
+              "从当天的报纸里随便选一个例子。",
+              "后置 quelconque「随便一个」；后置 même「当天」"
+            ]
+          ]
+        },
+        {
+          "id": "indef-tout-adverb",
+          "tier": "detail",
+          "group": "细节",
+          "h": "副词 tout（非常、完全）的特殊拼写配合",
+          "text": "修饰形容词或副词表示「非常、完全」时，tout 是副词，原则上不变：阳性单复数前不变（Ils sont {a:tout} seuls），元音或哑音 h 开头的阴性形容词前也不变（Elle est {a:tout} étonnée、{a:tout} heureuse、{a:tout} entière）。但为了读音顺口，在以辅音或嘘音 h 开头的阴性形容词前，tout 要配合写成 {a:toute} / {a:toutes}（Elle est {a:toute} seule、{a:toute} honteuse、Elles sont {a:toutes} contentes）。",
+          "formula": [
+            "副词 tout + 阳性 / 元音或哑音 h 开头阴性 → 不变（{a:tout} seuls、{a:tout} heureuse）",
+            "副词 tout + 辅音或嘘音 h 开头阴性 → 配合（{a:toute} seule、{a:toute} honteuse、{a:toutes} contentes）"
+          ],
+          "ex": [
+            [
+              "Elle est restée {a:toute} seule, mais elle semble {a:tout} heureuse.",
+              "她独自一人留了下来，但看起来十分开心。",
+              "seule 辅音开头阴性 → toute；heureuse 哑音 h 开头 → tout 不变"
+            ],
+            [
+              "La petite fille était {a:toute} honteuse devant les invités.",
+              "小女孩在客人面前十分害羞。",
+              "honteuse 以嘘音 h 开头 → 副词配合写成 toute"
+            ]
+          ]
+        },
+        {
+          "id": "indef-aucun-pluralia",
+          "tier": "detail",
+          "group": "细节",
+          "h": "aucun(e) 遇仅复数名词用复数：aucuns frais、aucunes archives",
+          "text": "虽然 aucun(e) 常规搭配单数名词，但如果后面的名词在法语里习惯上以复数形式存在（les frais 费用、les archives 档案、les vacances 假期、les funérailles 葬礼），aucun(e) 就要随之用复数 {k:aucuns} / {k:aucunes}：sans aucuns frais、Il n'a pris aucunes vacances。",
+          "formula": [
+            "{k:aucuns} / {k:aucunes} + 仅复数名词（frais、archives、vacances…）"
+          ],
+          "ex": [
+            [
+              "L'annulation est possible sans {k:aucuns} frais jusqu'à la veille.",
+              "前一天之前可以免手续费取消。",
+              "frais 习惯只用复数 → aucuns frais"
+            ],
+            [
+              "Nous n'avons retrouvé {k:aucunes} archives de cette époque.",
+              "我们没找到那个时期的任何档案。",
+              "archives 阴性复数 → aucunes archives"
+            ]
+          ]
+        },
+        {
+          "id": "indef-tout-sans-det",
+          "tier": "detail",
+          "group": "细节",
+          "h": "tout / toute + 无冠词单数名词：表示「任何、每一个」",
+          "text": "在书面语、规章告示或谚语里，{a:tout} / {a:toute} 可以不加冠词直接修饰单数名词，意思相当于「任何一位、凡是……的」：{a:Tout} candidat doit présenter sa carte、{a:Toute} personne intéressée peut s'inscrire、À {a:tout} moment。",
+          "formula": [
+            "{a:tout} / {a:toute} + 无冠词单数名词 = 任何、每一个（书面 / 告示）"
+          ],
+          "ex": [
+            [
+              "{a:Tout} candidat doit présenter une pièce d'identité.",
+              "任何候选人都必须出示身份证件。",
+              "无冠词阳单 candidat → tout 表「任何」"
+            ],
+            [
+              "{a:Toute} question complémentaire peut être envoyée par courriel.",
+              "任何补充问题都可以通过电子邮件发送。",
+              "无冠词阴单 question → toute"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "indef-tout-adj",
+        "r1": "indef-chaque-chacun",
+        "r2": "indef-quelques-plusieurs",
+        "r3": "indef-aucun-personne-rien",
+        "r4": "indef-quelquun-de-adj",
+        "r5": "indef-nimporte-nulle-part",
+        "t0": "indef-chaque-chacun",
+        "t1": "indef-aucun-personne-rien",
+        "t2": "indef-tous-pronunciation",
+        "t3": "indef-quelques-plusieurs",
+        "t4": "indef-autre-dautres",
+        "t5": "indef-tout-pron"
+      },
       "tables": [
         {
-          "title": "不定形容词与不定代词",
+          "title": "不定形容词与不定代词速查表",
+          "role": "quickref",
           "headers": [
             "意思",
-            "形容词（+ 名词）",
+            "形容词",
             "代词",
             "例"
           ],
           "rows": [
             [
-              "所有",
+              "整体 / 全体",
               "{a:tout} le / {a:toute} la / {a:tous} les",
-              "tout / {a:tous} / {a:toutes}",
-              "Ils sont {a:tous} là."
+              "{c:tout} / {c:tous} / {c:toutes}",
+              "Ils sont {c:tous} là."
             ],
             [
               "每个",
               "{a:chaque} + 单数",
               "{c:chacun} / {c:chacune}",
-              "{c:Chacun} son tour."
+              "{c:Chacun} a son avis."
             ],
             [
               "几个",
-              "quelques + 复数",
-              "quelques-un(e)s",
+              "{a:quelques} + 复数",
+              "{c:quelques-un(e)s}",
               "J'en ai lu quelques-uns."
             ],
             [
               "好几个",
-              "plusieurs + 复数",
-              "plusieurs",
+              "{a:plusieurs} + 复数",
+              "{c:plusieurs}",
               "Plusieurs sont partis."
             ],
             [
               "某些",
-              "certain(e)s + 复数",
-              "certain(e)s",
+              "{a:certain(e)s} + 复数",
+              "{c:certain(e)s}",
               "Certains refusent."
             ],
             [
               "别的",
-              "un(e) autre / d'autres",
-              "un(e) autre / d'autres",
+              "un(e) autre / {p:d'}autres",
+              "un(e) autre / {p:d'}autres",
               "J'en veux d'autres."
             ],
             [
@@ -5131,8 +6133,8 @@
             ],
             [
               "随便哪个",
-              "n'importe quel(le)",
-              "n'importe qui / quoi",
+              "{k:n'importe} quel(le)",
+              "{k:n'importe} qui / quoi",
               "Choisis n'importe lequel."
             ]
           ]
@@ -5142,32 +6144,136 @@
         {
           "wrong": "Il va à la salle de sport chaque jours.",
           "right": "Il va à la salle de sport {a:chaque} jour.",
-          "why": "「每天」含复数意味，就给名词加了 s。chaque 后面永远是单数；要用复数就说 tous les jours。",
-          "tag": "t0"
+          "why": "「每天」带复数意味，就给名词加了 s。chaque 后接单数名词；要配复数名词改用 tous les jours。",
+          "tag": "indef-chaque-chacun"
         },
         {
           "wrong": "Je n'ai pas aucune idée.",
           "right": "Je {k:n'}ai {k:aucune} idée.",
-          "why": "aucun 已经是否定词，和 ne 搭配，不能再加 pas。",
-          "tag": "t1"
+          "why": "习惯性在否定句里加 pas。aucun(e) 本身已构成否定，与 ne 连用时不再加 pas。",
+          "tag": "indef-aucun-personne-rien"
+        },
+        {
+          "wrong": "C'est quelque chose de sérieuse.",
+          "right": "C'est quelque chose {p:de} sérieux.",
+          "why": "看到 chose 是阴性就把形容词也改成了阴性。quelque chose + de 后的形容词用阳性单数。",
+          "tag": "indef-quelquun-de-adj"
         },
         {
           "wrong": "J'ai plusieurs d'amis à Paris.",
-          "right": "J'ai plusieurs amis à Paris.",
-          "why": "按 beaucoup de 类推。plusieurs、quelques 是形容词，直接接名词，不加 de。",
-          "tag": "t3"
+          "right": "J'ai {a:plusieurs} amis à Paris.",
+          "why": "按 beaucoup d'amis 类推加了 d'。plusieurs 是不定形容词，直接接复数名词，不加 de。",
+          "tag": "indef-quelques-plusieurs"
         },
         {
           "wrong": "Tu as des autres questions ?",
           "right": "Tu as {p:d'}autres questions ?",
-          "why": "un autre 的复数是 d'autres（形容词前的 des 变 de）；des autres = de + les autres（「其他人的」）。",
-          "tag": "t4"
+          "why": "把 un autre 直接套成了 des autres。泛指复数「别的」用 d'autres，des autres 是 de + les autres（其余那些人的）。",
+          "tag": "indef-autre-dautres"
+        },
+        {
+          "wrong": "Ne t'en fais pas, tous va s'arranger.",
+          "right": "Ne t'en fais pas, {c:tout} va s'arranger.",
+          "why": "把指「一切」的 tout 和指「大家」的 tous 混用了。指一切且配单数动词用 tout。",
+          "tag": "indef-tout-pron"
         }
       ],
-      "exceptions": [
-        "tout 作副词（非常、完全）时：阳性和元音开头的阴性形容词前不变（tout seuls、tout entière），辅音开头的阴性形容词前配合（toute seule、toutes contentes）。",
-        "quelque chose 虽然 chose 是阴性，后面的形容词用阳性：quelque chose de beau。",
-        "même 放在名词前是「相同的」（le même livre），放在名词或代词后是「本身」（le roi même、lui-même）。"
+      "pairs": [
+        {
+          "a": "Merci pour tout !",
+          "b": "Merci à tous !",
+          "d": "tout 指「一切事情」，tous（读 [tus]）指「大家、各位」",
+          "tag": "indef-tout-pron"
+        },
+        {
+          "a": "Elle a lu tous ces romans.",
+          "b": "Ils sont tous arrivés à l'heure.",
+          "d": "a 句 tous 修饰名词作形容词，读 [tu]；b 句 tous 单独作代词，读 [tus]",
+          "tag": "indef-tous-pronunciation"
+        },
+        {
+          "a": "Je cherche d'autres livres.",
+          "b": "Je respecte l'avis des autres.",
+          "d": "d'autres 是泛指复数「别的」；des autres 是 de + les autres「别人的 / 其余人的」",
+          "tag": "indef-autre-dautres"
+        },
+        {
+          "a": "Elle est tout heureuse.",
+          "b": "Elle est toute honteuse.",
+          "d": "副词 tout 在哑音 h 开头阴性形容词前不变（tout heureuse），在嘘音 h 开头阴性形容词前配合（toute honteuse）",
+          "tag": "indef-tout-adverb"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Toute la famille s'est réunie pour Noël.", "g": "indef-tout-adj" },
+        { "match": "Les invités sont tous arrivés à l'heure.", "g": "indef-tout-pron" },
+        { "match": "Mes sœurs vivent à l'étranger, mais elles rentrent toutes en août.", "g": "indef-tout-pron" },
+        { "match": "Pendant la canicule, nous fermons toutes les fenêtres dès le matin.", "g": "indef-tout-adj" },
+        { "match": "Il a travaillé dur tout l'année pour préparer ce concours.", "g": "indef-tout-adj" },
+        { "match": "Dans cette boulangerie, le pain est cuit au feu de bois tous les matins.", "g": "indef-tout-adj" },
+        { "match": "J'ai goûté ces fromages régionaux et je les ai tous trouvés excellents.", "g": "indef-tout-pron" },
+        { "match": "J'ai invité mes anciens camarades de lycée et ils sont tous venus.", "g": "indef-tout-pron" },
+        { "match": "Tous mes dossiers sont déjà classés par ordre chronologique.", "g": "indef-tout-adj" },
+        { "match": "Les randonneurs étaient épuisés, mais ils sont tout arrivés au sommet avant la nuit.", "g": "indef-tout-pron" },
+        { "match": "Chaque matin, je prends le même bus.", "g": "indef-chaque-chacun" },
+        { "match": "Chacun doit apporter son propre repas.", "g": "indef-chaque-chacun" },
+        { "match": "J'ai invité mes trois nièces au restaurant : chacune a choisi son dessert préféré.", "g": "indef-chaque-chacun" },
+        { "match": "Les participants ont reçu le sujet du concours et chacun dispose de deux heures pour rédiger sa réponse.", "g": "indef-chaque-chacun" },
+        { "match": "Ces valises se ressemblent beaucoup, mais chacune ont une étiquette de couleur différente.", "g": "indef-chaque-chacun" },
+        { "match": "Plusieurs personnes ont posé la même question.", "g": "indef-quelques-plusieurs" },
+        { "match": "Certains aiment la ville, d'autres préfèrent la campagne.", "g": "indef-certains" },
+        { "match": "J'ai quelques questions à vous poser.", "g": "indef-quelques-plusieurs" },
+        { "match": "Parmi ces livres, quelques-uns sont très rares.", "g": "indef-quelques-plusieurs" },
+        { "match": "J'ai relu toutes ses lettres et j'en ai gardé quelques-unes dans un tiroir.", "g": "indef-quelques-plusieurs" },
+        { "match": "Nous avons visité plusieures villes médiévales pendant notre séjour en Dordogne.", "g": "indef-quelques-plusieurs" },
+        { "match": "Parmi les candidates retenues, certaines parlent déjà trois langues.", "g": "indef-certains" },
+        { "match": "Je n'ai aucune idée de l'heure qu'il est.", "g": "indef-aucun-personne-rien" },
+        { "match": "Personne n'a compris la question.", "g": "indef-aucun-personne-rien" },
+        { "match": "Malgré le redémarrage, rien ne fonctionne sur cet ordinateur.", "g": "indef-aucun-personne-rien" },
+        { "match": "Nous n'avons rencontré aucun problème pendant le déménagement.", "g": "indef-aucun-personne-rien" },
+        { "match": "Quelqu'un a répondu à ton message.", "g": "indef-aucun-personne-rien" },
+        { "match": "J'ai rencontré quelqu'un d'intéressant hier.", "g": "indef-quelquun-de-adj" },
+        { "match": "Rien de nouveau depuis hier ?", "g": "indef-quelquun-de-adj" },
+        { "match": "Il faut que je te parle, c'est quelque chose de sérieux.", "g": "indef-quelquun-de-adj" },
+        { "match": "Tu veux boire quelque chose de chaud après cette promenade sous la pluie ?", "g": "indef-quelquun-de-adj" },
+        { "match": "Pour réparer cette vieille horloge, je ne connais personne compétent dans la région.", "g": "indef-quelquun-de-adj" },
+        { "match": "Attends une seconde, j'ai oublié de te dire quelque chose d'important.", "g": "indef-quelquun-de-adj" },
+        { "match": "Tu peux venir n'importe quand, je suis chez moi toute la journée.", "g": "indef-nimporte-nulle-part" },
+        { "match": "Je n'ai jamais vu une telle foule !", "g": "indef-tel" },
+        { "match": "Avec cette carte d'abonnement, on peut entrer dans n'importe quelle salle du musée.", "g": "indef-nimporte-nulle-part" },
+        { "match": "J'ai cherché mes lunettes partout dans l'appartement, mais je ne les trouve nulle part.", "g": "indef-nimporte-nulle-part" },
+        { "match": "Je ne comprends pas pourquoi il a pris de tels risques.", "g": "indef-tel" },
+        { "match": "Camille et son frère ne se ressemblent pas, mais ils ont exactement les mêmes goûts musicaux.", "g": "indef-meme-quelconque" },
+        { "match": "Pour illustrer votre exposé, prenez un exemple quelconque tiré de la presse.", "g": "indef-meme-quelconque" },
+        { "match": "Notre équipe a fourni un tel effort pour ce projet.", "g": "indef-tel" },
+        { "match": "Dans cette bibliothèque, chaque étudiant peut emprunter cinq ouvrages à la fois.", "g": "indef-chaque-chacun" },
+        { "match": "Tous les étés, cette petite station balnéaire accueille des milliers de visiteurs.", "g": "indef-chaque-chacun" },
+        { "match": "À la fin du trimestre, chaque classes présente une courte pièce de théâtre.", "g": "indef-chaque-chacun" },
+        { "match": "Tous les voyageurs doivent présenter leur passeport.", "g": "indef-chaque-chacun" },
+        { "match": "Le maire n'a fourni aucune explication après l'annulation du concert.", "g": "indef-aucun-personne-rien" },
+        { "match": "Ce candidat n'a aucune expérience dans le secteur bancaire.", "g": "indef-aucun-personne-rien" },
+        { "match": "Je n'ai pas reçu aucun courrier depuis deux semaines.", "g": "indef-aucun-personne-rien" },
+        { "match": "Ce trimestre, l'association n'a reçu aucunes subventions de la région.", "g": "indef-aucun-personne-rien" },
+        { "match": "Il a posé des questions pendant la réunion.", "g": "indef-aucun-personne-rien" },
+        { "match": "Dans « Le marché a lieu tous les samedis sur la place », le mot « tous » se prononce /tu/.", "g": "indef-tous-pronunciation" },
+        { "match": "Dans « J'ai relu tous ces rapports avant la réunion », le mot « tous » se prononce /tu/.", "g": "indef-tous-pronunciation" },
+        { "match": "Dans « Les bénévoles sont tous arrivés dès huit heures », le mot « tous » se prononce /tus/.", "g": "indef-tous-pronunciation" },
+        { "match": "Dans « La séance est ouverte, bienvenue à tous ! », le mot « tous » se prononce /tus/.", "g": "indef-tous-pronunciation" },
+        { "match": "Depuis son installation à Marseille, Karim s'est fait plusieurs amis.", "g": "indef-quelques-plusieurs" },
+        { "match": "Ce réalisateur a déjà tourné plusieurs films en Belgique.", "g": "indef-quelques-plusieurs" },
+        { "match": "L'avion a eu plusieurs heures de retard à cause du brouillard.", "g": "indef-quelques-plusieurs" },
+        { "match": "Pour préparer son voyage, il a lu plusieurs de guides touristiques.", "g": "indef-quelques-plusieurs" },
+        { "match": "Si cette date ne vous convient pas, nous pouvons proposer d'autres créneaux la semaine prochaine.", "g": "indef-autre-dautres" },
+        { "match": "Nadia est déjà arrivée ; nous attendons des nouvelles des autres invités.", "g": "indef-autre-dautres" },
+        { "match": "J'ai déjà lu ce roman ; peux-tu me conseiller d'autres livres du même auteur ?", "g": "indef-autre-dautres" },
+        { "match": "Après son déménagement, Julien s'est vite fait des autres amis dans son nouveau club de tennis.", "g": "indef-autre-dautres" },
+        { "match": "Contrairement à ses habitudes, Olivier ne s'est pas soucié de l'avis des autres.", "g": "indef-autre-dautres" },
+        { "match": "Elle a trouvé un autre appartement près de la gare.", "g": "indef-autre-dautres" },
+        { "match": "Ne t'inquiète pas, j'ai tout compris.", "g": "indef-tout-pron" },
+        { "match": "Avant de conclure cette soirée, je voudrais dire un grand merci à tous pour votre présence.", "g": "indef-tout-pron" },
+        { "match": "Tout est déjà prêt pour l'exposition de demain matin.", "g": "indef-tout-pron" },
+        { "match": "Votre accueil a été formidable : merci infiniment pour tout !", "g": "indef-tout-pron" },
+        { "match": "Ne t'en fais pas, tous va s'arranger d'ici la fin de la semaine.", "g": "indef-tout-pron" }
       ]
     },
     "adverbes": {

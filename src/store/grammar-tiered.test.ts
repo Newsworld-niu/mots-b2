@@ -890,3 +890,220 @@ test("determiner batch runtime: accord-pp 细节 exclusion & named pitfall overl
   const sprint = applySprintResult(emptyProgress("t"), [{ point: "accord-pp", tag: "pp-fait-inf-invar", ok: false }], T0);
   assert.deepEqual(sprint.gramTags?.["accord-pp|pp-fait-inf-invar"], { n: 1, w: 1 });
 });
+
+test("pronoun batch (Batch 5) tiered points: tagAliases, sectionForTag, tagTier, tierForSection, traps anchor", () => {
+  const cases: { id: string; level: string; checks: [string, string, string, "core" | "advanced" | "detail"][] }[] = [
+    {
+      id: "poss-dem",
+      level: "A1",
+      checks: [
+        ["r0", "poss-adj-basic", "poss-adj-basic", "core"],
+        ["r1", "poss-pron-basic", "poss-pron-basic", "advanced"],
+        ["r2", "dem-adj-forms", "dem-adj-forms", "core"],
+        ["r3", "dem-pron-celui", "dem-pron-celui", "core"],
+        ["t0", "poss-adj-basic", "poss-adj-basic", "core"],
+        ["t1", "poss-adj-leur", "poss-adj-leur", "core"],
+        ["t2", "poss-pron-contract", "poss-pron-contract", "advanced"],
+        ["t3", "poss-pron-basic", "poss-pron-basic", "advanced"],
+        ["t4", "poss-body-def", "poss-body-def", "advanced"],
+        ["t5", "dem-time-ci-la", "dem-time-ci-la", "advanced"],
+        ["t6", "poss-on-chacun", "poss-on-chacun", "advanced"],
+      ],
+    },
+    {
+      id: "toniques",
+      level: "A1",
+      checks: [
+        ["r0", "ton-after-prep", "ton-after-prep", "core"],
+        ["r1", "ton-emphasis-standalone", "ton-emphasis-standalone", "core"],
+        ["r2", "ton-aussi-non-plus", "ton-aussi-non-plus", "advanced"],
+        ["r3", "ton-penser-a", "ton-penser-a", "advanced"],
+        ["t0", "ton-after-prep", "ton-after-prep", "core"],
+        ["t1", "ton-eux-elles", "ton-eux-elles", "core"],
+        ["t2", "ton-soi-generic", "ton-soi-generic", "advanced"],
+      ],
+    },
+    {
+      id: "pronoms-objet",
+      level: "A2",
+      checks: [
+        ["r0", "obj-cod-basic", "obj-cod-basic", "core"],
+        ["r1", "obj-coi-basic", "obj-coi-basic", "core"],
+        ["r2", "obj-place-simple-compound", "obj-place-simple-compound", "core"],
+        ["t0", "obj-cod-traps", "obj-cod-traps", "advanced"],
+        ["t1", "obj-coi-basic", "obj-coi-basic", "core"],
+        ["t2", "obj-penser-a-tonic", "obj-penser-a-tonic", "advanced"],
+        ["t3", "obj-generic-ca", "obj-generic-ca", "advanced"],
+        ["t4", "obj-coi-special-verbs", "obj-coi-special-verbs", "advanced"],
+      ],
+    },
+    {
+      id: "y-en",
+      level: "A2",
+      checks: [
+        ["r0", "y-place-and-a-thing", "y-place-and-a-thing", "core"],
+        ["r1", "en-de-partitif-place", "en-de-partitif-place", "core"],
+        ["r2", "yen-clause-neutral", "yen-clause-neutral", "advanced"],
+        ["t0", "y-no-person", "y-no-person", "advanced"],
+        ["t1", "en-person-boundary", "en-person-boundary", "advanced"],
+        ["t2", "yen-position-neg", "yen-position-neg", "core"],
+        ["t3", "yen-imperatif-s", "yen-imperatif-s", "advanced"],
+        ["t4", "yen-il-y-en-a", "yen-il-y-en-a", "advanced"],
+        ["t5", "en-quantity-un", "en-quantity-un", "core"],
+      ],
+    },
+    {
+      id: "pronominaux",
+      level: "A2",
+      checks: [
+        ["r0", "pron-forms-meanings", "pron-forms-meanings", "core"],
+        ["r1", "pron-pc-etre-neg", "pron-pc-etre-neg", "core"],
+        ["r2", "pron-imperatif", "pron-imperatif", "core"],
+        ["t0", "pron-infinitive-match", "pron-infinitive-match", "core"],
+        ["t1", "pron-pp-coi-no-agree", "pron-pp-coi-no-agree", "advanced"],
+        ["t2", "pron-pp-post-cod", "pron-pp-post-cod", "advanced"],
+        ["t3", "pron-body-def", "pron-body-def", "advanced"],
+      ],
+    },
+    {
+      id: "relatifs",
+      level: "B1",
+      checks: [
+        ["r0", "rel-qui-subject", "rel-qui-subject", "core"],
+        ["r1", "rel-que-cod", "rel-que-cod", "core"],
+        ["r2", "rel-dont-de", "rel-dont-de", "core"],
+        ["r3", "rel-ou-place", "rel-ou-place", "core"],
+        ["t0", "rel-ou-time", "rel-ou-time", "core"],
+        ["t1", "rel-qui-subject", "rel-qui-subject", "core"],
+        ["t2", "rel-que-pp-agree", "rel-que-pp-agree", "advanced"],
+        ["t3", "rel-facon-dont", "rel-facon-dont", "advanced"],
+        ["t4", "rel-dont-among", "rel-dont-among", "advanced"],
+        ["t5", "rel-inversion", "rel-inversion", "advanced"],
+      ],
+    },
+    {
+      id: "double-pronoms",
+      level: "B1",
+      checks: [
+        ["r0", "dp-before-12-and-3", "dp-before-12-and-3", "core"],
+        ["r1", "dp-imperatif-aff", "dp-imperatif-aff", "core"],
+        ["r2", "dp-imperatif-neg", "dp-imperatif-neg", "core"],
+        ["t0", "dp-before-3-and-3", "dp-before-3-and-3", "core"],
+        ["t1", "dp-y-en-order", "dp-y-en-order", "advanced"],
+        ["t2", "dp-forbidden-combo", "dp-forbidden-combo", "advanced"],
+      ],
+    },
+    {
+      id: "indefinis",
+      level: "B1",
+      checks: [
+        ["r0", "indef-tout-adj", "indef-tout-adj", "core"],
+        ["r1", "indef-chaque-chacun", "indef-chaque-chacun", "core"],
+        ["r2", "indef-quelques-plusieurs", "indef-quelques-plusieurs", "core"],
+        ["r3", "indef-aucun-personne-rien", "indef-aucun-personne-rien", "core"],
+        ["r4", "indef-quelquun-de-adj", "indef-quelquun-de-adj", "core"],
+        ["r5", "indef-nimporte-nulle-part", "indef-nimporte-nulle-part", "advanced"],
+        ["t0", "indef-chaque-chacun", "indef-chaque-chacun", "core"],
+        ["t1", "indef-aucun-personne-rien", "indef-aucun-personne-rien", "core"],
+        ["t2", "indef-tous-pronunciation", "indef-tous-pronunciation", "advanced"],
+        ["t3", "indef-quelques-plusieurs", "indef-quelques-plusieurs", "core"],
+        ["t4", "indef-autre-dautres", "indef-autre-dautres", "advanced"],
+        ["t5", "indef-tout-pron", "indef-tout-pron", "core"],
+      ],
+    },
+    {
+      id: "relatifs-composes",
+      level: "B2",
+      checks: [
+        ["r0", "rc-prep-lequel", "rc-prep-lequel", "core"],
+        ["r1", "rc-contract-a-de", "rc-contract-a-de", "core"],
+        ["r2", "rc-ce-qui-que-dont", "rc-ce-qui-que-dont", "core"],
+        ["r3", "rc-clause-antecedent", "rc-clause-antecedent", "advanced"],
+        ["t0", "rc-prep-phrase-duquel", "rc-prep-phrase-duquel", "core"],
+        ["t1", "rc-contract-a-de", "rc-contract-a-de", "core"],
+        ["t2", "rc-prep-lequel", "rc-prep-lequel", "core"],
+        ["t3", "rc-person-vs-thing", "rc-person-vs-thing", "advanced"],
+        ["t4", "rc-parmi-entre-lesquels", "rc-parmi-entre-lesquels", "advanced"],
+      ],
+    },
+  ];
+  for (const { id, level, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, level, id);
+    for (const [oldTag, targetId, expectedSection, expectedTier] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+});
+
+test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-composes & poss-dem detail exclusion, dual-alias r0+t0 convergence", () => {
+  // double-pronoms: r1 deep-link resolves to dp-imperatif-aff; dropped ambiguous gender drill is absent
+  const dp = grammar.points.find((p) => p.id === "double-pronoms")!;
+  assert.equal(sectionForTag(dp, "r1"), "dp-imperatif-aff");
+  assert.equal(dp.drills.length, 90);
+  assert.equal(
+    dp.drills.some((d) => d.s === "Il me lui a présenté au festival."),
+    false,
+    "ambiguous gender drill double-pronoms[74] must stay dropped",
+  );
+
+  // relatifs-composes: 1 detail drill (rc-indirect-q-quoi) excluded by default, restored with includeDetail
+  const rc = grammar.points.find((p) => p.id === "relatifs-composes")!;
+  const rcDetail = rc.drills.filter((d) => drillTier(rc, d) === "detail");
+  assert.equal(rcDetail.length, 1);
+  assert.equal(rcDetail[0].g, "rc-indirect-q-quoi");
+  assert.equal(countMatchingDrills(rc, {}, []), rc.drills.length - 1);
+  assert.equal(countMatchingDrills(rc, {}, [], { includeDetail: true }), rc.drills.length);
+  for (let seed = 1; seed <= 40; seed++) {
+    for (const d of pickDrills(rc, { cards: {} }, 15, seed)) {
+      assert.notEqual(drillTier(rc, d), "detail", `rc detail drill drawn by default: ${d.s}`);
+    }
+  }
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "relatifs-composes": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-rc111111", drill: mk("Le bureau à côté duquel je travaille est calme.", [17, 23], "duquel", "t0"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const mappedRc = withUserGrammar(grammar, overlayProg).points.find((p) => p.id === "relatifs-composes")!;
+  const addedRc = mappedRc.drills.at(-1)!;
+  assert.equal(addedRc.g, "rc-prep-phrase-duquel");
+  assert.equal(matchesFilter(mappedRc, addedRc, { tag: "t0" }), true);
+  assert.equal(matchesFilter(mappedRc, addedRc, { tag: "rc-prep-phrase-duquel" }), true);
+
+  // poss-dem (A1 point): 1 detail drill (poss-dem-h-aspire) excluded by default + dual-alias r0+t0 convergence
+  const pd = grammar.points.find((p) => p.id === "poss-dem")!;
+  const pdDetail = pd.drills.filter((d) => drillTier(pd, d) === "detail");
+  assert.equal(pdDetail.length, 1);
+  assert.equal(pdDetail[0].g, "poss-dem-h-aspire");
+  assert.equal(countMatchingDrills(pd, {}, []), pd.drills.length - 1);
+  assert.equal(countMatchingDrills(pd, {}, [], { includeDetail: true }), pd.drills.length);
+  const legacy = {
+    [tagKey("poss-dem", "r0")]: { n: 10, w: 6 },
+    [tagKey("poss-dem", "t0")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(pd, legacy, "poss-adj-basic"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(pd, legacy, "r0"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(pd, legacy, "t0"), { n: 20, w: 10 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "poss-adj-basic", ok: true }));
+  prog = applyPointRound(prog, "poss-dem", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "poss-dem", ok(9), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(pd, prog.gramTags, "poss-adj-basic"), { n: 20, w: 0.5 });
+  prog = applyPointRound(prog, "poss-dem", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(pd, prog.gramTags, "poss-adj-basic"), { n: 20, w: 0 });
+  const sprint = applySprintResult(emptyProgress("t"), [{ point: "double-pronoms", tag: "dp-forbidden-combo", ok: false }], T0);
+  assert.deepEqual(sprint.gramTags?.["double-pronoms|dp-forbidden-combo"], { n: 1, w: 1 });
+});
