@@ -47,6 +47,17 @@ const OLD_COND_INCERTAIN_R2 = "同一个消息，用直陈式表示已经确认�
  */
 const OLD_INFINITIF_R4 = "感知动词（voir、entendre、regarder、écouter、sentir）+ 不定式。运动动词（aller、venir、sortir、monter、descendre、passer）直接 + 不定式表示目的。faire / laisser + 不定式。croire、penser、estimer 主语相同时可以直接 + 不定式（书面）。不定式还可以当主语，或在说明书、告示里代替命令式。";
 const OLD_SUBJ_INDICATIF_R2 = "penser、croire、être sûr、trouver、il me semble 这类看法动词，肯定时接直陈式；用于否定（je ne pense pas que）或主谓倒装的疑问（Crois-tu que… ?）时，说话人不再确认这件事，从句通常改用虚拟式。用 est-ce que 或语调提问时两种都可以。反过来，douter 被否定（je ne doute pas que）时也可以用直陈式。";
+/**
+ * Seven rule texts from determiner (Batch 4) points before they became tiered (frozen verbatim from baseline 852004b6):
+ * kept so the compiler stays tested on ①–⑤ lists, « —— » + wrong forms, Ⓐ/Ⓑ sections, contrast pairs and golden shapes.
+ */
+const OLD_CONTRACTION_R0 = "介词 {p:à}（去、在、给）后面跟定冠词时：① 必须缩合：à + le → {p:au}，à + les → {p:aux}（复数名词哪怕以元音开头也缩合：aux enfants）。② 不缩合：à + la → à la，à + l' → à l'（元音或哑音 h 开头先省音成 l'，于是不再缩合：à l'hôpital、à l'hôtel）。③ 嘘音 h 不省音，所以照样缩合：au héros、au hasard、aux Halles。④ 带冠词的地名同样缩合：Le Caire → aller au Caire，Le Havre → au Havre，Le Mans → au Mans；国名 le Japon → au Japon，les États-Unis → aux États-Unis。⑤ 只缩冠词，不缩代词：动词不定式前的 le / les 是直接宾语代词，和 à 永远分开写：J'hésite à les déranger，绝不说 *aux déranger。判断方法：le / les 后面紧跟动词原形 → 代词 → 不缩合。";
+const OLD_CONTRACTION_R1 = "介词 {p:de}（……的、从……、关于……）后面跟定冠词：① 必须缩合：de + le → {p:du}，de + les → {p:des}；de + la、de + l' 不变。② 不定式前的代词不缩合——这是 B1、B2 头号易错点：venir de、essayer de、avoir peur de、refuser de 后面接 le / les + 动词原形时，le / les 是宾语代词，必须写开：Je viens de le voir（我刚见过他），绝不写 *du voir；J'ai peur de les perdre，绝不写 *des perdre。③ 地名、人名：带冠词的地名缩合（revenir du Caire、du Havre、des États-Unis）；画家的绰号带冠词，也缩合（un tableau du Titien、du Caravage）；但冠词是姓氏本身的一部分时，大写、不缩合：un roman de Le Clézio、les jardins de Le Nôtre；阴性 La 本来就不缩合：les fables de La Fontaine。④ des 的两个来源：de + les（le livre des étudiants = 那些学生的书）和不定冠词复数（J'ai des amis = 我有一些朋友），形式相同，前者可换成单数 du / de la，后者换成单数 un / une。";
+const OLD_ART_GENDER_R0 = "冠词是名词阴阳性最直接的标志，也决定了名词所指的范围：① 四个基本形式：阳性单数用不定冠词 {a:un}、定冠词 {a:le}；阴性单数用 {a:une}、{a:la}；复数不分阴阳：des、les。② 不定 vs 定：不定冠词引出第一次提到的、听话人还不知道的「某个」；定冠词指双方都知道的「这个」，或者泛指一整类事物（J'aime les chats = 我喜欢猫这种动物）。同一个东西第一次说 un，再提到就换 le。③ 省音与连诵：名词以元音或哑音 h 开头时，le、la 都省音成 {a:l'}（l'arbre、l'école、l'hôtel），复数 les 和后面的词连诵 [z]：les hôtels [lezotɛl]。这时冠词看不出阴阳性，必须另外用 un / une 记。④ 嘘音 h 是例外：h 虽然不发音，却像辅音一样「挡住」前面的词——不省音、不连诵：le héros、la hausse、le hasard、la honte、le haricot、les haricots [le aʁiko]、en haut [ɑ̃ o]。词典里嘘音 h 的词前通常标 * 或 ʼ。⑤ 同形异义词：少数名词阴阳不同意思就不同，冠词一换整句意思就变：un livre 书 / une livre 磅，un tour 一圈 / une tour 塔，un poste 职位 / la poste 邮局，un mode 方式 / la mode 时尚，un critique 评论家 / une critique 批评，un mémoire 学位论文 / la mémoire 记忆。";
+const OLD_ART_GENDER_R1 = "词尾能帮助判断大约八成名词的阴阳性，但高频例外必须单独背：① 多为阴性的词尾：-tion / -sion（une nation、une décision）、-té（une liberté）、-ure（une voiture）、-ette（une baguette）、-ence / -ance（une différence）、-ie（une boulangerie）、-ade（une salade）、-esse（une jeunesse）、-ée（une idée）。② 多为阳性的词尾：-ment（un moment）、-age（un fromage）、-eau（un bateau）、-isme（le tourisme）、-oir（un miroir、le couloir）、-et（un billet）、-al（un journal）、-phone（le téléphone）、-scope（le microscope）。③ -age 的六个阴性例外：{a:la} plage、{a:la} page、{a:l'}image、la nage、la cage、la rage——其余 -age 几乎都是阳性（le garage、le voyage、le message）。④ 以 -e 结尾却是阳性的高频词：-isme、-phone、-scope 全部阳性；来自希腊语的 -ème / -amme 也是阳性：{a:le} problème、{a:le} système、le thème、le poème、le programme；-ée 结尾的 le musée、le lycée 也是阳性。另外 -ment（以 -t 结尾，不属于 -e 词尾）除 la jument（母马）外也全是阳性。⑤ 其他易错对：-tion / -sion 除极少数（如 un bastion）外几乎全为阴性，但只以 -ion 结尾的 un avion、un camion、un million 是阳性；-eur 表抽象多为阴性（la peur、la couleur、la fleur），但 le bonheur、le malheur、l'honneur (m.)、le cœur 是阳性；-té 有 l'été (m.)、le côté、le comité；-eau 有 l'eau (f.)、la peau。";
+const OLD_ADJ_AGREE_R2 = "beau、nouveau、vieux、fou、mou 这五个形容词，放在以元音或哑音 h 开头的阳性单数名词前时，为了连读改用特殊形式：① 五个形式：{a:bel}、{a:nouvel}、{a:vieil}、{a:fol}、{a:mol}（读音和阴性 belle、nouvelle、vieille、folle、molle 相同）：un bel arbre、un nouvel ami、un vieil homme；fol、mol 主要见于书面：un fol espoir、un mol oreiller。② 只看紧挨着的下一个词：un bel homme，但 un beau grand homme（下一个词 grand 是辅音）；嘘音 h 算辅音，所以 un beau héros、un vieux héros，不说 *un bel héros。③ 只限阳性单数、放在名词前：复数恢复 beaux、nouveaux、vieux（de beaux arbres）；形容词放在名词后或作表语时也用普通形式：un homme beau、Cet arbre est beau。";
+const OLD_PARTITIF_R1 = "两种情况下部分冠词和不定冠词（un、une、des）变成 {p:de}（元音前 d'）。Ⓐ 否定：先看否定「否掉了什么」，形成四句对比链——① 绝对否定，数量归零：ne … pas / plus / jamais + de（Je ne bois pas de café）；② 否定的是一个特指对象：定冠词本来就不表数量，保留不变（Je ne bois pas le café que tu as préparé）；③ 动词是 être，否定的是「归类」而不是数量：保留原冠词（Ce n'est pas du café, c'est du thé）；④ 形式上有 ne 却没有把数量归零——限制 {k:ne} … {k:que}（Je ne bois que du café）和对比否定 pas … mais（Je ne bois pas du thé, mais du café）——部分冠词保留。\nⒷ 数量词之后：beaucoup de、trop de、peu de、assez de、un peu de、un kilo de、une bouteille de。这个 de 只是「数量 / 否定标记」，名词前不再加冠词。例外：bien（= beaucoup）后接 du / de la / des，la plupart 后接 des（固定说法 la plupart du temps），都保留冠词：bien du courage、bien des gens、la plupart des étudiants。";
+const OLD_ADJ_PLACE_R2 = "放在前面多是引申义，放在后面是本义：un grand homme（伟人）/ un homme grand（高个子）；un ancien collègue（以前的同事）/ un meuble ancien（古老的家具）；ma propre chambre（我自己的房间）/ une chambre propre（干净的房间）；un pauvre homme（可怜的人）/ un homme pauvre（穷人）；la seule solution（唯一的办法）/ une femme seule（独自一人的女人）；mon cher ami（亲爱的）/ un livre cher（贵的）；un curieux voisin（奇怪的）/ un voisin curieux（好奇的）。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -89,8 +100,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86) = 440
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 440);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105) = 512
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 512);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -109,7 +120,7 @@ test("the compiler is deterministic: the same text, the same structure and range
 });
 
 test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf or Chinese in a gap", () => {
-  const raw = rule("contraction#r0").text;
+  const raw = OLD_CONTRACTION_R0;
   const s = structureRuleTextWithSpans(raw)!;
   const ok = verifySourceSpanReversibility(raw, s.lead, s.sections, s.spans);
   assert.equal(ok, null);
@@ -151,11 +162,13 @@ test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf o
 test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
   for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
   const rules: [string, GrammarRule][] = [
-    ...["place-prep#r1", "adj-agree#r2", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "mots-confondus#r3", "contraction#r0"].map(
+    ...["place-prep#r1", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "mots-confondus#r3"].map(
       (id) => [id, rule(id)] as [string, GrammarRule],
     ),
     ["old present#r1", derivedRule(OLD_PRESENT_R1)],
     ["old imperatif#r2", derivedRule(OLD_IMPERATIF_R2)],
+    ["old adj-agree#r2", derivedRule(OLD_ADJ_AGREE_R2)],
+    ["old contraction#r0", derivedRule(OLD_CONTRACTION_R0)],
   ];
   for (const [id, r] of rules) {
     const wrongs = [...r.text.matchAll(/\*[\p{Script=Latin}{]/gu)].length;
@@ -220,7 +233,10 @@ test("toniques#r3: the verbs before « —— » and the examples after it are t
   assert.ok(sameJson({ lead: got.lead, sections: got.sections }, { lead: r.lead, sections: r.sections }));
   // the other rules with « —— » keep it out of their French leaves
   const dashRules: [string, GrammarRule][] = [
-    ...["place-prep#r1", "art-gender#r1", "art-gender#r0", "contraction#r1"].map((id) => [id, rule(id)] as [string, GrammarRule]),
+    ...["place-prep#r1"].map((id) => [id, rule(id)] as [string, GrammarRule]),
+    ["old art-gender#r1", derivedRule(OLD_ART_GENDER_R1)],
+    ["old art-gender#r0", derivedRule(OLD_ART_GENDER_R0)],
+    ["old contraction#r1", derivedRule(OLD_CONTRACTION_R1)],
     ["old imperatif#r2", derivedRule(OLD_IMPERATIF_R2)],
   ];
   for (const [id, x] of dashRules) {
@@ -235,7 +251,10 @@ const shape = (r: GrammarRule) => ({
 });
 
 test("golden shapes of the derived rules the screenshots show", () => {
-  assert.deepEqual(shape(rule("art-gender#r0")), {
+  const ag0 = derivedRule(OLD_ART_GENDER_R0);
+  const co0 = derivedRule(OLD_CONTRACTION_R0);
+  const co1 = derivedRule(OLD_CONTRACTION_R1);
+  assert.deepEqual(shape(ag0), {
     lead: true,
     sections: [
       ["num", "", "四个基本形式", "rule examples"],
@@ -245,29 +264,29 @@ test("golden shapes of the derived rules the screenshots show", () => {
       ["num", "", "同形异义词", "rule"],
     ],
   });
-  assert.deepEqual(blocksOf(rule("art-gender#r0").sections).filter((b) => b.kind === "examples").map((b) => (b.kind === "examples" ? b.items : [])), [
+  assert.deepEqual(blocksOf(ag0.sections).filter((b) => b.kind === "examples").map((b) => (b.kind === "examples" ? b.items : [])), [
     ["des", "les"],
     [{ fr: "J'aime les chats", zh: "我喜欢猫这种动物" }],
     [{ fr: "les hôtels", ipa: "lezotɛl" }],
     ["le héros", "la hausse", "le hasard", "la honte", "le haricot", { fr: "les haricots", ipa: "le aʁiko" }, { fr: "en haut", ipa: "ɑ̃ o" }],
   ]);
-  assert.deepEqual(shape(rule("contraction#r0")).sections, [
+  assert.deepEqual(shape(co0).sections, [
     ["num", "", "必须缩合", "examples"],
     ["num", "", "不缩合", "examples"],
     ["num", "", "嘘音 h 不省音，所以照样缩合", "examples"],
     ["num", "", "带冠词的地名同样缩合", "examples rule"],
     ["num", "", "只缩冠词，不缩代词", "rule examples rule note"],
   ]);
-  const note = blocksOf(rule("contraction#r0").sections).find((b) => b.kind === "note");
+  const note = blocksOf(co0.sections).find((b) => b.kind === "note");
   assert.deepEqual(note, { kind: "note", tone: "tip", label: "判断方法", text: "le / les 后面紧跟动词原形 → 代词 → 不缩合。" });
-  assert.deepEqual(shape(rule("contraction#r1")).sections.map((x) => x[2]), ["必须缩合", "", "地名、人名", "des 的两个来源"]);
+  assert.deepEqual(shape(co1).sections.map((x) => x[2]), ["必须缩合", "", "地名、人名", "des 的两个来源"]);
   // two step groups, each with its title, each counted from ①
   const pc4 = derivedRule(OLD_PC_IMPARFAIT_R4);
   assert.equal(pc4.lead, "两个时态还有几种常考的特殊用法。");
   assert.deepEqual(pc4.sections!.map((s) => s.group), ["未完成过去时", "未完成过去时", "未完成过去时", "复合过去时", "复合过去时"]);
   assert.deepEqual(shownNumbers(pc4.sections!), [1, 2, 3, 1, 2]);
   // Ⓑ after the step list stays its own paragraph; the lead keeps « Ⓐ 否定：…——»
-  const pa1 = rule("partitif#r1");
+  const pa1 = derivedRule(OLD_PARTITIF_R1);
   assert.match(pa1.lead ?? "", /Ⓐ 否定：.*——$/);
   assert.deepEqual(shape(pa1).sections.map((x) => x[0]), ["num", "num", "num", "num", "plain"]);
   assert.match((pa1.sections![4].blocks[0] as { text: string }).text, /^Ⓑ 数量词之后：/);
@@ -285,7 +304,7 @@ test("golden shapes of the derived rules the screenshots show", () => {
   // c'est / il est: paragraphs with their French example lists
   assert.deepEqual(shape(rule("cest-ilest#r0")).sections, [["plain", "", "", "rule examples rule examples rule"]]);
   // a pair of meanings, each with its own note in the text
-  const ap2 = rule("adj-place#r2");
+  const ap2 = derivedRule(OLD_ADJ_PLACE_R2);
   assert.deepEqual(blocksOf(ap2.sections)[1], { kind: "contrast", items: [{ fr: "un grand homme", note: "伟人" }, { fr: "un homme grand", note: "高个子" }] });
 });
 
@@ -372,12 +391,12 @@ test("two contracts: a hand-written structure projects to its text, a derived on
   const hand = rule("interrogation#r1");
   assert.equal(ruleContract(hand, true, projectRuleText, sameJson), null);
   assert.match(ruleContract({ ...hand, text: hand.text.replace("四个", "五个") }, true, projectRuleText, sameJson) ?? "", /projection/);
-  const der = rule("art-gender#r0");
+  const der = rule("negation#r0");
   assert.equal(ruleContract(der, false, projectRuleText, sameJson), null);
   const tampered = JSON.parse(JSON.stringify(der)) as GrammarRule;
   (tampered.sections![0].blocks[0] as { text: string }).text += "（补充）";
   assert.match(ruleContract(tampered, false, projectRuleText, sameJson) ?? "", /not the structure derived/);
-  assert.match(ruleContract({ ...der, text: der.text.replace("冠词", "限定词") }, false, projectRuleText, sameJson) ?? "", /not the structure derived/);
+  assert.match(ruleContract({ ...der, text: der.text.replace("动词", "谓语") }, false, projectRuleText, sameJson) ?? "", /not the structure derived/);
   // a derived rule is never its own projection: the two sources never mix
   assert.notEqual(projectRuleText(der.lead, der.sections!), der.text);
   // a text-only rule stays text-only

@@ -106,6 +106,8 @@ const OLD_PRESENT_R0 = "-er 结尾的动词是第一组，占法语动词的九�
 const OLD_PC_IMPARFAIT_R4 = "两个时态还有几种常考的特殊用法。未完成过去时：① Et {k:si} + 未完成过去时的问句，用来提建议（我们……怎么样？）；② 「一点点条件 + 未完成过去时」表示「差一点就……」（实际没有发生）；③ 礼貌：Je voulais vous demander…。\n复合过去时：① 动作已经结束、结果影响到现在（J'ai trop mangé → 现在肚子疼）；② {k:si} + 复合过去时表示一个已经完成的条件，主句用现在时、将来时或命令式。";
 /** The old conditionnel r1 (frozen verbatim from baseline 3028acb2): cross-reference « ③ » inside a step. */
 const OLD_CONDITIONNEL_R1 = "条件式现在时最常见的用法：① 礼貌与缓和：把 vouloir、pouvoir、aimer、avoir 放进条件式，请求显得委婉（Je {v:voudrais}…、Pourriez-vous… ?、Auriez-vous l'heure ?），比直陈式 Je veux…、Avez-vous… ? 客气得多。② 建议和劝告：tu devrais、vous pourriez。③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事；si 后面本身绝不用条件式。④ 过去中的将来：主句是过去时，从句里「将会发生」的事用条件式现在时（Il a dit qu'il viendrait）。这里没有任何假设，只是把将来时搬进过去的视角，不要和 ③ 混为一谈。";
+/** The old partitif r1 (frozen verbatim from baseline 852004b6): Ⓐ step list followed by Ⓑ standalone paragraph. */
+const OLD_PARTITIF_R1 = "两种情况下部分冠词和不定冠词（un、une、des）变成 {p:de}（元音前 d'）。Ⓐ 否定：先看否定「否掉了什么」，形成四句对比链——① 绝对否定，数量归零：ne … pas / plus / jamais + de（Je ne bois pas de café）；② 否定的是一个特指对象：定冠词本来就不表数量，保留不变（Je ne bois pas le café que tu as préparé）；③ 动词是 être，否定的是「归类」而不是数量：保留原冠词（Ce n'est pas du café, c'est du thé）；④ 形式上有 ne 却没有把数量归零——限制 {k:ne} … {k:que}（Je ne bois que du café）和对比否定 pas … mais（Je ne bois pas du thé, mais du café）——部分冠词保留。\nⒷ 数量词之后：beaucoup de、trop de、peu de、assez de、un peu de、un kilo de、une bouteille de。这个 de 只是「数量 / 否定标记」，名词前不再加冠词。例外：bien（= beaucoup）后接 du / de la / des，la plupart 后接 des（固定说法 la plupart du temps），都保留冠词：bien du courage、bien des gens、la plupart des étudiants。";
 
 test("a ①–⑤ rule (the old present r0) keeps its summary out of the last step", () => {
   const b = ruleBodyParts(OLD_PRESENT_R0);
@@ -133,8 +135,8 @@ test("a two-group rule (the old pc-imparfait r4) has two lists, each counted fro
   assert.deepEqual([...lists].map((ol) => [...ol.querySelectorAll(".gram-rule-step")].map((x) => x.textContent)), [["1", "2", "3"], ["1", "2"]]);
 });
 
-test("real rules: partitif r1 keeps « Ⓑ 数量词之后 » as its own paragraph", () => {
-  const b = shape("partitif", 1);
+test("a rule with Ⓐ/Ⓑ sections (the old partitif r1) keeps « Ⓑ 数量词之后 » as its own paragraph", () => {
+  const b = ruleBodyParts(OLD_PARTITIF_R1);
   assert.deepEqual(kinds(b), ["lead", "steps:4", "para"]);
   assert.ok(b[1].kind === "steps" && !/Ⓑ/.test(b[1].steps[3]));
   assert.ok(b[2].kind === "para" && /^Ⓑ 数量词之后/.test(b[2].text));
@@ -711,7 +713,7 @@ test("proof B fails on a lost space, a mark shown as plain text, or a mark of th
   };
   assert.equal(verifyRenderedBijection(undefined, sections, shown(fresh())), null);
   // a real rule, too
-  const art = derivedRules.find((x) => x.id === "art-gender#r0")!.r;
+  const art = derivedRules.find((x) => x.id === "cest-ilest#r0")!.r;
   cleanup();
   assert.equal(verifyRenderedBijection(art.lead, art.sections!, shown(render(<RuleBody text={art.text} lead={art.lead} sections={art.sections} />).container)), null);
   // 1. « les amis » read as « lesamis »: the space before the mark dropped
@@ -746,7 +748,7 @@ test("plain-text fallback: a point without sections (an older grammar.json) read
   const { AtlasContext } = await import("../../atlas/context");
   const { evictingAtlas } = await import("../../test-atlas");
   const atlas = evictingAtlas([]).atlas;
-  const point = data.points.find((p) => p.id === "contraction")!;
+  const point = data.points.find((p) => p.id === "cest-ilest")!;
   const bare: GrammarPoint = { ...point, rules: point.rules.map(({ lead: _lead, sections: _sections, ...r }) => r) };
   const { container } = render(
     <AtlasContext.Provider value={atlas}>

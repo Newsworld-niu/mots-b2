@@ -87,10 +87,11 @@ function slots(p: GrammarPoint): [string, string][] {
 }
 
 const LOCKED_WRONG = [
-  "contraction r0 *aux déranger",
-  "contraction r1 *du voir",
-  "contraction r1 *des perdre",
-  "adj-agree r2 *un bel héros",
+  // determiner batch (tiered points, rules by id): contraction r3 pronoun-no-contract; adj-agree r3 adj-bel-nouvel-vieil
+  "contraction r3 *du voir",
+  "contraction r3 *aux déranger",
+  "contraction r3 *des perdre",
+  "adj-agree r3 *un bel héros",
   // present is a tiered point (rules by id): r11 savoir, r13 voir-croire, r20 puis-je
   "present r11 *ils saisent",
   "present r13 *voyent",
@@ -173,7 +174,10 @@ const LOCKED_WRONG = [
   "participe-present r7 *qui sachant",
   "participe-present r7 *comme n'ayant pas",
   "passe-simple r8 *ut",
+  // determiner batch (tiered points): proportion r3 prop-change-de-a
+  "proportion r3 *augmenter à",
   "proportion decide3 *augmenter à",
+  "proportion pf0 *augmenter à",
   "comparaison-nuances r3 *le même … comme",
   "comparaison-nuances r3 *comme s'il est",
   "comparaison-nuances r3 *comme s'il serait",
@@ -181,17 +185,22 @@ const LOCKED_WRONG = [
   "passif-autres r3 *Je suis dit",
   "passif-autres r3 *Je suis permis",
   "passif-autres r3 *Vous êtes demandé de…",
+  // determiner batch (tiered points): articles-nuances r8 art-des-two-origins
+  "articles-nuances r8 *de des",
+  "articles-nuances pf3 *de des",
 ];
 const LOCKED_IPA = [
-  "art-gender r0 [z]",
-  "art-gender r0 [lezotɛl]",
-  "art-gender r0 [le aʁiko]",
-  "art-gender r0 [ɑ̃ o]",
+  // determiner batch (tiered points): art-gender r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r9 adj-fol-mol-literary
+  "art-gender r2 [z]",
+  "art-gender r2 [lezotɛl]",
+  "art-gender r4 [le aʁiko]",
+  "art-gender r4 [ɑ̃ o]",
   "adj-agree r0 [pəti]",
   "adj-agree r0 [pətit]",
   "adj-agree r0 [ɡʁɑ̃]",
   "adj-agree r0 [ɡʁɑ̃d]",
   "adj-agree r0 [ɡʁiz]",
+  "adj-agree r9 [y]",
   "present r3 [ilzɔ̃]",
   "present r3 [z]",
   "present r3 [ilsɔ̃]",
@@ -204,9 +213,11 @@ const LOCKED_IPA = [
   "present pf7 [ʒ]",
   "poss-dem r1 [o]",
   "poss-dem r1 [ɔ]",
-  "pluriel r0 [z]",
-  "pluriel t2 [lə]",
-  "pluriel t2 [le]",
+  // determiner batch (tiered points): pluriel r1 pl-article-sound
+  "pluriel r1 [lə]",
+  "pluriel r1 [le]",
+  "pluriel r1 [z]",
+  "pluriel decide5 [z]",
   // imparfait and futur are tiered points (rules by id): imparfait r0 imp-stem-endings, r4 ger-cer; futur r0 futur-regular, r4 double-rr
   "imparfait r0 [ɛ]",
   "imparfait r4 [ʒ]",
@@ -286,10 +297,10 @@ test("the whole atlas: every [IPA] and *wrong form found in the Chinese slots, e
   assert.deepEqual(ipa, LOCKED_IPA);
 });
 
-test("art-gender r0: the lone « * » of « 常标 * 或 ʼ » is never a wrong form", () => {
-  const r0 = data.points.find((p) => p.id === "art-gender")!.rules[0].text;
-  assert.ok(r0.includes("常标 * 或 ʼ"));
-  assert.deepEqual(pick(r0, "wrong"), []);
+test("art-gender h-aspire: the lone « * » of « 常标 * 或 ʼ » is never a wrong form", () => {
+  const hAspire = data.points.find((p) => p.id === "art-gender")!.rules.find((r) => r.id === "h-aspire")!.text;
+  assert.ok(hAspire.includes("常标 * 或 ʼ"));
+  assert.deepEqual(pick(hAspire, "wrong"), []);
 });
 
 const frs = (s: string) => inlineTokens(s).filter((t) => t.kind === "fr" && !t.code).map((t) => t.raw);
