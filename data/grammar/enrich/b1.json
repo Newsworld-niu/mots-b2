@@ -3681,93 +3681,344 @@
       ]
     },
     "passif": {
+      "format": "tiered",
       "category": "syntax",
-      "rulesPatch": [
+      "intro": "被动语态把动作的承受者放在主语位置上，结构是「{v:être}（承担时态）+ 过去分词（与主语性数配合）」。被动主语通常来自主动句的直接宾语（极少数带 à 的历史例外见细节层）。具体动作的施动者用 {p:par} 引出，情感、认知或静态状态常用 {p:de}。施动者不明、人称代词作施动者或原句为间接宾语时，法语往往改用 {c:on} + 主动式、代动式被动或强调句。",
+      "motto": "直宾作被动主语，时态归 être，分词配主语，été 不变；动作 par 情感 de，间宾改主动",
+      "decide": [
+        "能把动作承受者作被动主语吗？ → 被动主语通常来自主动句的直接宾语（极少数带 à 的历史例外 obéir / désobéir / pardonner 见细节层）；一般带 à 接人的动词（dire / donner / offrir / demander / répondre à qqn）不能拿「人」作被动主语，改用 on + 主动式，有直宾时也可拿直宾作主语",
+        "该用标准被动还是改用其他表达？ → 施动者不明或不重要时，口语常改用 on + 主动式或物主语代动式（Ce mot s'écrit…）；施动者为人称代词（moi、nous 等）时，par + 重读代词虽成立但偏生硬，日常更自然地改用主动句或强调句 c'est … qui",
+        "être 怎么变位？ → 把主动句时态搬到 être 上：现在时 est / sont、复合过去时 a été / ont été（été 不变）、未完成过去时 était、将来时 sera、条件式 serait、虚拟式 soit、愈过去时 avait été；接在 devoir / pouvoir / venir de 后用被动不定式 être + 过去分词",
+        "过去分词要不要配合？ → 被动语态的过去分词随主语的阴阳性、单复数配合（la loi a été votée、les résultats seront publiés）；同时分清 être + arriver / partir 等不及物动词是主动复合过去时（Elle est arrivée），并非被动现在时",
+        "施动者前用 par 还是 de？ → 具体动作的执行者用 par；情感、认知、伴随或静态覆盖 / 环绕状态（aimer、respecter、connaître、entourer、couvrir 等）常用 de（复数泛指常省冠词）"
+      ],
+      "walk": {
+        "s": "Cette ancienne gare a été transformée en musée par la ville, et ses collections peuvent être visitées gratuitement.",
+        "z": "这座老火车站由市政府改造成了博物馆，馆内藏品可以免费参观。",
+        "steps": [
+          [
+            "前半句为什么能用被动语态？",
+            "transformer qqch 带直接宾语，主语 cette ancienne gare 是动作承受者，施动者 la ville 是具体名词，适合用被动语态"
+          ],
+          [
+            "为什么写 a été transformée，而不是 a étée transformée 或 est transformée？",
+            "改造发生在过去，être 用复合过去时 a été；été 保持不变，后面的过去分词与阴性单数主语 cette ancienne gare 配合加 -e → transformée"
+          ],
+          [
+            "施动者前为什么用 par la ville，不用 de la ville？",
+            "transformer 是具体动作，施动者用 par 引出（情感、认知或静态状态才常用 de）"
+          ],
+          [
+            "后半句带情态动词 peuvent，被动怎么构成？",
+            "pouvoir 后把不定式改为被动「être + 过去分词」，且过去分词与阴性复数主语 ses collections 配合加 -es → peuvent être visitées"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "被动语态 = {v:être} + 过去分词。主动句的直接宾语变成被动句的主语，原来的主语变成 par 引出的施动者。时态全部由 être 体现：现在时 est fait、复合过去时 a été fait、未完成过去时 était fait、将来时 sera fait、条件式 serait fait。过去分词像形容词一样和新主语配合。",
+          "id": "passif-formation",
+          "tier": "core",
+          "group": "基本构成与配合",
+          "h": "基本构成：être（承担时态）+ 过去分词（与主语配合）",
+          "text": "法语标准被动语态由「{v:être} + 及物动词过去分词」构成：主动句的直接宾语变为被动句主语，时态与人称由助动词 être 承担（现在时 est / sont、未完成过去时 était、简单将来时 sera 等），过去分词则像形容词一样与被动主语的阴阳性、单复数配合（对齐「过去分词配合」）。注意现在时被动表示当下状态或常规动作，汉语译文不要误加表完成的「了」。",
           "formula": [
-            "主语（原直宾）+ {v:être}（承担时态）+ 过去分词（配合）+ ({p:par} + 施动者)",
-            "复合过去时：{v:a été} + 过去分词"
+            "主语（原直宾）+ {v:être}（随时态变位）+ 过去分词（与主语性数配合）"
           ],
           "ex": [
             [
-              "La lettre {v:est} envoy{a:ée}.",
-              "信被寄出了。",
-              "现在时被动，分词与 la lettre 配合"
+              "Les portes {v:sont} ferm{a:ées} à clé chaque soir par le gardien.",
+              "每天晚上门都由看门人锁上。",
+              "现在时被动 sont + 阴性复数 fermées（惯常动作）"
             ],
             [
-              "La tour {v:a été} construi{a:te} en 1889.",
-              "这座塔建于 1889 年。",
-              "复合过去时被动：a été + 过去分词"
+              "Autrefois, les lettres {v:étaient} distribu{a:ées} à vélo par le facteur.",
+              "从前，信件由邮递员骑自行车派送。",
+              "未完成过去时被动 étaient + 阴性复数 distribuées"
             ],
             [
-              "Les résultats {v:seront} publi{a:és} demain.",
-              "结果明天公布。",
-              "将来时被动"
+              "Les résultats {v:seront} publi{a:és} demain matin.",
+              "结果明天上午公布。",
+              "简单将来时被动 seront + 阳性复数 publiés"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "施动者一般用 {p:par} 引出，表示具体的动作执行者（arrêté par la police、détruit par un incendie）。表示感情、状态、认知或伴随的动词常用 {p:de}：aimé de、détesté de、respecté de、connu de、admiré de、entouré de、couvert de、rempli de、accompagné de。de 后面的复数名词常不带冠词（entouré d'arbres、couvert de neige，不说 *entouré des arbres）。同一个动词用作具体动作时又回到 par：Le président est entouré de ses conseillers（状态）/ La maison a été entourée par la police（具体包围行动）。施动者不重要时可以省略。",
+          "id": "passif-pc-a-ete",
+          "tier": "core",
+          "group": "基本构成与配合",
+          "h": "复合过去时被动：a été / ont été + 过去分词（été 不变）",
+          "text": "被动语态的复合过去时是 {v:a été} / {v:ont été} + 过去分词（将 être 变为复合过去时）。其中 {v:été} 保持阳性单数不变，不能写成 *étée 或 *étés；真正与主语性数配合的是后面的实义动词过去分词（对齐「复合过去时」）。",
           "formula": [
-            "具体动作 → {p:par} + 施动者（arrêté par la police）",
-            "情感 / 状态 / 伴随 → {p:de} + (无冠词) 名词（entouré d'arbres、aimé de tous）"
+            "单数主语 + {v:a été} + 过去分词（配合）；复数主语 + {v:ont été} + 过去分词（配合）"
+          ],
+          "ex": [
+            [
+              "La tour Eiffel {v:a été} construi{a:te} en 1889.",
+              "埃菲尔铁塔建于 1889 年。",
+              "été 不变，construite 与阴性单数 la tour Eiffel 配合"
+            ],
+            [
+              "Ces maisons {v:ont été} vendu{a:es} l'année dernière.",
+              "这些房子是去年卖掉的。",
+              "été 不变，vendues 与阴性复数 ces maisons 配合"
+            ],
+            [
+              "Les blessés {v:ont été} transport{a:és} à l'hôpital.",
+              "伤员被送到了医院。",
+              "transportés 与阳性复数 les blessés 配合"
+            ]
+          ]
+        },
+        {
+          "id": "passif-agent-par",
+          "tier": "core",
+          "group": "施动者与替代",
+          "h": "具体动作的施动者用 par 引出（不重要时可省略）",
+          "text": "被动句中需要交代具体动作的执行者或原因时，用介词 {p:par} 引出施动者（arrêter、construire、concevoir、restaurer、détruire 等具体行为动词均用 par）。如果施动者不明确、显而易见或不重要，可以直接省略 par 短语。",
+          "formula": [
+            "被动动词 + {p:par} + 施动者（施动者不重要时可省）"
           ],
           "ex": [
             [
               "Le voleur a été arrêté {p:par} la police.",
               "小偷被警察逮捕了。",
-              "具体动作 → par"
+              "具体动作 arrêter → 用 par 引出施动者"
             ],
             [
-              "Il est aimé {p:de} tous.",
-              "他受到大家的爱戴。",
-              "情感动词 → de"
-            ],
-            [
-              "La maison est entourée {p:d'}arbres.",
-              "房子四周都是树。",
-              "伴随 / 状态 → de，复数名词前省掉 des"
+              "Cette fresque ancienne a été restaurée {p:par} une équipe italienne.",
+              "这幅古壁画是由一支意大利团队修复的。",
+              "具体修复动作 → par"
             ],
             [
               "Le village a été détruit {p:par} un incendie.",
               "村子被一场大火烧毁了。",
-              "具体的破坏动作 → par"
+              "具体破坏事件 → par"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "法语用被动语态比中文、英语少。施动者不知道或不重要时，更自然的说法是：① {c:on} + 主动式（On a volé mon vélo）；② 主语是物、说规则或习惯时用代动式（Ce mot s'écrit avec deux l）。\n详细用法见 B2「被动的其他说法」。",
+          "id": "passif-alternatives",
+          "tier": "core",
+          "group": "施动者与替代",
+          "h": "替代被动：on + 主动式与物主语代动式",
+          "text": "法语使用标准被动的频率低于汉语和英语。施动者不明或不重要时，常见两种更自然的替代方式：用泛指主语 {c:on} + 主动式（动词配第三人称单数），或者在主语为事物、说明常规做法和属性时用代动式被动（{c:se} + 动词，不能再带 par；详见 B2「被动的其他说法」与「代词式动词」）。",
           "formula": [
-            "{c:on} + 主动式（施动者不明）",
-            "物 + {c:se} + 动词（规则、习惯，代动式被动）"
+            "{c:on} + 主动式（第三人称单数，不交代施动者）",
+            "事物主语 + {c:se} + 动词（常规、用法、属性，不带 par）"
           ],
           "ex": [
             [
-              "{c:On} a volé mon vélo. = Mon vélo a été volé.",
-              "我的自行车被偷了。",
-              "口语首选 on"
+              "{c:On} a volé mon vélo devant la gare.",
+              "我的自行车在车站前被偷了。",
+              "施动者不明，口语首选 on + 主动式"
             ],
             [
               "Ce mot {c:s'}écrit avec deux l.",
               "这个词写两个 l。",
-              "代动式表示规则"
+              "物作主语说明拼写规则 → 代动式被动"
             ],
             [
-              "Cela {c:se} comprend.",
-              "这可以理解。",
-              "无生命主语 + 代动式 → 表示属性、常理"
+              "Ce plat traditionnel {c:se} mange chaud.",
+              "这道传统菜趁热吃。",
+              "说明一般吃法且无施动者 → 代动式被动"
+            ]
+          ]
+        },
+        {
+          "id": "passif-agent-de",
+          "tier": "advanced",
+          "group": "施动者与易混结构",
+          "h": "情感、认知、状态与伴随动词常用 de",
+          "text": "表示情感（aimer、détester、respecter、admirer）、认知（connaître、ignorer）、静态环绕/覆盖或伴随状态（entourer、border、couvrir、remplir、accompagner）的被动句，常用 {p:de} 引出施动者或覆盖物。de 后面接泛指复数名词或不可数名词时常省略冠词（entouré d'arbres、couvert de neige，不说 *entouré des arbres）。若同一动词强调具体动作（如警察包围房屋），则回到 par。",
+          "formula": [
+            "情感 / 认知 / 静态状态过去分词 + {p:de} + 施动者 / 无冠词名词",
+            "静态状态 entouré {p:de} ses conseillers ↔ 具体动作 entourée {p:par} la police"
+          ],
+          "ex": [
+            [
+              "Il est aimé et respecté {p:de} tous ses collègues.",
+              "他受到全体同事的喜爱和尊敬。",
+              "情感动词 → 用 de"
+            ],
+            [
+              "La maison est entourée {p:d'}arbres.",
+              "房子四周环绕着树木。",
+              "静态环绕状态 → de，复数泛指省冠词"
+            ],
+            [
+              "En hiver, les sommets sont couverts {p:de} neige.",
+              "冬天，山峰覆盖着白雪。",
+              "覆盖状态 → de + 无冠词名词"
+            ]
+          ]
+        },
+        {
+          "id": "passif-modal-inf",
+          "tier": "advanced",
+          "group": "施动者与易混结构",
+          "h": "情态动词 devoir / pouvoir + 被动不定式（être + 过去分词）",
+          "text": "当主语是动作承受者，又与 devoir、pouvoir 等情态动词连用时，情态动词随主语变位，后面的不定式必须改用被动不定式「{v:être} + 过去分词」，且过去分词仍与主语性数配合。",
+          "formula": [
+            "主语 + devoir / pouvoir（变位）+ {v:être} + 过去分词（与主语配合）"
+          ],
+          "ex": [
+            [
+              "Le dossier doit {v:être} rendu avant vendredi.",
+              "这份材料必须在周五前交上来。",
+              "devoir + 被动不定式 être rendu"
+            ],
+            [
+              "Ces données ne peuvent pas {v:être} partag{a:ées} sans accord écrit.",
+              "未经书面同意，这些数据不得分享。",
+              "pouvoir + 被动不定式，partagées 与阴性复数主语配合"
+            ],
+            [
+              "Les candidatures tardives ne pourront pas {v:être} accept{a:ées}.",
+              "逾期申请将不予受理。",
+              "将来时情态动词 + 被动不定式，阴性复数配合"
+            ]
+          ]
+        },
+        {
+          "id": "passif-vs-etre-pc",
+          "tier": "advanced",
+          "group": "施动者与易混结构",
+          "h": "区分主动 être 复合过去时（Elle est arrivée）与被动现在时（Elle est invitée）",
+          "text": "两者表面都是「est / sont + 过去分词」，但含义和时态完全不同：arriver、partir、rentrer、naître、mourir 等不及物动词以 être 为助动词构成的是主动复合过去时（表示过去发生的动作）；而 inviter、accueillir、récompenser 等及物动词的「est + 过去分词」是被动现在时，要表达过去被动必须用 {v:a été} + 过去分词。",
+          "formula": [
+            "不及物 être 动词：Elle {v:est} arriv{a:ée}（主动·复合过去时）",
+            "及物动词：Elle {v:est} invit{a:ée}（被动·现在时）vs Elle {v:a été} invit{a:ée}（被动·复合过去时）"
+          ],
+          "ex": [
+            [
+              "Hier soir, Sophie {v:a été} invit{a:ée} au dîner de l'ambassade.",
+              "昨晚，索菲受邀出席了大使馆的晚宴。",
+              "过去时间 hier soir + 及物动词被动 → 用 a été invitée"
+            ],
+            [
+              "La délégation {v:est} arriv{a:ée} ce matin et {v:a été} accueill{a:ie} par le maire.",
+              "代表团今天上午抵达，受到市长迎接。",
+              "est arrivée 是主动复合过去时；a été accueillie 是被动复合过去时"
+            ],
+            [
+              "Elle {v:est} invit{a:ée} chaque année à ce festival.",
+              "她每年都受邀参加这个节日。",
+              "常规现在时被动 → est invitée"
+            ]
+          ]
+        },
+        {
+          "id": "passif-no-coi",
+          "tier": "advanced",
+          "group": "被动的限制",
+          "h": "间接宾语不能作被动主语：改用 on + 主动式或以直宾作主语",
+          "text": "在 dire à qqn、donner / offrir / demander / accorder / permettre qqch à qqn、répondre / téléphoner à qqn 中，「人」是间接宾语，不能照英语 I was told 直译成被动主语（不说 *Je suis dit、*J'ai été offert、*Vous êtes demandé de…）。改用 {c:on} + 主动式，或当动词另有直接宾语时把直接宾语作被动主语（书面也可用 se voir + 不定式，见 B2「被动的其他说法」）。",
+          "formula": [
+            "dire / offrir / demander / répondre {p:à} qqn → {c:On} m'a dit / offert / demandé…",
+            "有直宾时可把直宾作主语：Un jour de congé {v:a été} accordé aux employés."
+          ],
+          "ex": [
+            [
+              "{c:On} m'a dit que la réunion était annulée.",
+              "有人告诉我会议取消了。",
+              "dire à qqn 的人是间宾 → 改用 on + 主动式"
+            ],
+            [
+              "Pour sa retraite, {c:on} lui a offert une belle montre.",
+              "她退休时，大家送了她一块漂亮的手表。",
+              "offrir qqch à qqn → 用 on lui a offert"
+            ],
+            [
+              "Un jour de congé {v:a été} accordé aux employés par la direction.",
+              "管理层给员工们批了一天假。",
+              "用直接宾语 un jour de congé 作被动主语，保留间宾 aux employés"
+            ]
+          ]
+        },
+        {
+          "id": "passif-agent-pronoun",
+          "tier": "advanced",
+          "group": "被动的限制",
+          "h": "施动者为人称代词时的自然表达：优先主动句或强调句 c'est … qui",
+          "text": "当施动者是人称代词（moi、toi、lui、nous 等）时，带 par + 重读代词的被动句（如 Ce tableau a été peint par moi）在语法上虽能成立，但在日常法语里往往显得生硬或带有很强的对比强调意味。自然地道的表达通常是直接改用主动句，或用强调句 {c:c'est} … {c:qui} + 主动式（动词按重读代词人称变位）。",
+          "formula": [
+            "更自然：{c:C'est} moi {c:qui} ai … / {c:C'est} nous {c:qui} avons …（或直接用主动句）"
+          ],
+          "ex": [
+            [
+              "Non, cette brochure n'a pas été réalisée par une agence : {c:c'est} nous {c:qui} avons conçu la mise en page.",
+              "不，这本手册不是广告公司做的：版面是我们设计的。",
+              "名词施动者用被动，换成 nous 时改用 c'est nous qui 更自然"
+            ],
+            [
+              "Tu aimes ce pull ? {c:C'est} moi {c:qui} l'ai tricoté l'hiver dernier.",
+              "你喜欢这件毛衣吗？是我去年冬天织的。",
+              "用 c'est moi qui 强调施动者，动词随 moi 用 ai"
+            ]
+          ]
+        },
+        {
+          "id": "passif-pqp-recent",
+          "tier": "detail",
+          "group": "进阶时态与历史例外",
+          "h": "愈过去时、最近过去时、条件式与虚拟式的被动",
+          "text": "掌握基本构成后，任何时态或语式只需把 être 换到对应形式即可：愈过去时被动为 {v:avait été} / {v:avaient été} + 过去分词（先于过去动作）；最近过去时被动为 {v:vient d'être} + 过去分词（刚刚被……）；条件式用 {v:serait} / {v:aurait été} + 过去分词；虚拟式用 {v:soit} / {v:ait été} + 过去分词。",
+          "formula": [
+            "愈过去时：{v:avait été} + 过去分词 · 最近过去时：{v:vient d'être} + 过去分词",
+            "条件式：{v:serait} / {v:aurait été} + 过去分词 · 虚拟式：{v:soit} / {v:ait été} + 过去分词"
+          ],
+          "ex": [
+            [
+              "La décision {v:avait} déjà {v:été} pri{a:se} quand je suis arrivé.",
+              "我到的时候，决定已经作出了。",
+              "愈过去时被动 avait été + 阴性单数 prise"
+            ],
+            [
+              "Une nouvelle loi {v:vient d'être} vot{a:ée} par le Parlement.",
+              "议会刚刚表决通过了一项新法律。",
+              "最近过去时被动 vient d'être + 阴性单数 votée"
+            ],
+            [
+              "Il faut que le contrat {v:soit} sign{a:é} avant demain.",
+              "合同必须在明天前签署。",
+              "虚拟式现在时被动 soit signé"
+            ]
+          ]
+        },
+        {
+          "id": "passif-exceptions",
+          "tier": "detail",
+          "group": "进阶时态与历史例外",
+          "h": "历史例外（obéir / désobéir / pardonner）、prier qqn de 与无被动动词",
+          "text": "极少数接介词 à 的动词因历史演变而允许被动，主要是 {v:obéir}、{v:désobéir} 和 {v:pardonner}（如 Vous serez obéi、Elle a été pardonnée）。常见告示 Vous êtes {v:prié}(e) de… 并非例外：prier qqn de 的「人」原本就是直接宾语（同义的 demander à qqn de 是间宾，不说 *Vous êtes demandé de…）。另外，avoir、pouvoir、vouloir、comporter 等动词即使后接名词也不用被动语态。",
+          "formula": [
+            "带 à 却可被动的历史例外：{v:obéir} / {v:désobéir} / {v:pardonner}（Vous êtes pardonné）",
+            "直宾正常被动：prier qqn de → Vous êtes {v:prié}(e) de…"
+          ],
+          "ex": [
+            [
+              "Ne vous inquiétez pas, vous {v:serez} pardonn{a:é}.",
+              "别担心，您会得到原谅的。",
+              "pardonner à qqn 属极少数允许被动的历史例外"
+            ],
+            [
+              "Les voyageurs {v:sont} pri{a:és} de présenter leur billet.",
+              "请各位旅客出示车票。",
+              "prier qqn de 直接接人（直宾），按常规变被动"
+            ],
+            [
+              "Ses ordres {v:ont} aussitôt {v:été} obé{a:is}.",
+              "他的命令立即得到了服从。",
+              "obéir à 同样属于历史例外"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "被动语态的时态",
-          "tag": "r0",
+          "title": "被动语态各时态速查表",
+          "role": "quickref",
           "headers": [
             "时态",
             "主动",
@@ -3790,59 +4041,197 @@
               "Le rapport {v:était} publié."
             ],
             [
-              "将来时",
+              "简单将来时",
               "On publiera le rapport.",
               "Le rapport {v:sera} publié."
             ],
             [
-              "条件式",
+              "条件式现在时",
               "On publierait le rapport.",
               "Le rapport {v:serait} publié."
             ],
             [
-              "虚拟式",
+              "虚拟式现在时",
               "Il faut qu'on publie le rapport.",
               "Il faut que le rapport {v:soit} publié."
             ],
             [
-              "近将来时",
+              "最近将来时",
               "On va publier le rapport.",
               "Le rapport {v:va être} publié."
             ]
-          ]
+          ],
+          "note": "被动句的时态由 être 承担；过去分词随主语性数配合，复合时态里的 été 保持不变。"
         }
       ],
       "pitfalls": [
         {
           "wrong": "Elle a été invité à la conférence.",
-          "right": "Elle a été invit{a:ée} à la conférence.",
-          "why": "看到 avoir（a été）就以为不用配合。被动语态里 été 不变，但后面的过去分词要和主语配合。",
-          "tag": "t0"
+          "right": "Elle {v:a été} invit{a:ée} à la conférence.",
+          "why": "看到助动词 avoir（a été）就以为不必配合。复合过去时被动中 été 保持不变，后面的过去分词仍须与主语性数配合。",
+          "tag": "passif-pc-a-ete"
+        },
+        {
+          "wrong": "Le nouveau stade a été conçu de cette architecte.",
+          "right": "Le nouveau stade a été conçu {p:par} cette architecte.",
+          "why": "混淆了 par 和 de 的分工。concevoir（设计）是具体动作，施动者用 par 引出；情感、认知或静态状态才常用 de。",
+          "tag": "passif-agent-par"
         },
         {
           "wrong": "J'ai été dit que la réunion était annulée.",
           "right": "{c:On} m'a dit que la réunion était annulée.",
-          "why": "照英语 I was told 直译。dire à qqn 里人是间接宾语，不能当被动句的主语，用 on。",
-          "tag": "t1"
+          "why": "照英语 I was told 直译。dire à qqn 中「人」是间接宾语，不能作被动主语，改用 on + 主动式。",
+          "tag": "passif-no-coi"
         },
         {
-          "wrong": "Ce tableau a été peint par moi.",
-          "right": "C'est moi qui ai peint ce tableau.",
-          "why": "施动者是人称代词时，法语不用被动，而用强调句 c'est … qui。",
-          "tag": "t3"
+          "wrong": "La semaine dernière, cette chercheuse est récompensée pour ses travaux.",
+          "right": "La semaine dernière, cette chercheuse {v:a été} récompens{a:ée} pour ses travaux.",
+          "why": "把及物动词的被动现在时 est récompensée 误当成过去时。搭配过去时间 la semaine dernière 须用复合过去时被动 a été récompensée。",
+          "tag": "passif-vs-etre-pc"
         },
         {
           "wrong": "Le dossier doit rendre avant vendredi.",
           "right": "Le dossier doit {v:être} rendu avant vendredi.",
-          "why": "中文「材料要在周五前交」不用「被」。主语是被交的东西，devoir 后的不定式要用被动 être + 过去分词。",
-          "tag": "t4"
+          "why": "汉语「材料要在周五前交」不显式出现「被」。主语 le dossier 是被交的对象，devoir 后须用被动不定式 être + 过去分词。",
+          "tag": "passif-modal-inf"
         }
       ],
-      "exceptions": [
-        "只有带直接宾语的动词能变被动；例外：obéir、désobéir、pardonner 虽接 à，也可以被动（Vous serez pardonné）。",
-        "avoir、pouvoir、vouloir 等动词没有被动语态。",
-        "Il est né、elle est morte 不是被动，是用 être 的复合过去时。",
-        "间接宾语不能当被动主语：dire、répondre、téléphoner、permettre à qqn 都不能说 *Je suis dit / répondu / téléphoné / permis，要用 on。带 à 却能变被动的历史例外只有 obéir、désobéir、pardonner（Vous serez obéi、Vous êtes pardonné(e)）。Vous êtes prié(e) de… 并不是例外：prier qqn de 的「人」本来就是直接宾语，正常变被动；同义的 demander à qqn de 是间宾，不能说 *Vous êtes demandé de…。"
+      "pairs": [
+        {
+          "a": "La route est fermée pour travaux.",
+          "b": "La route a été fermée pour travaux.",
+          "d": "est fermée 是现在时被动（眼下处于封闭状态），a été fermée 是复合过去时被动（当时被封闭）；été 不变，仅 fermée 与主语配合",
+          "tag": "passif-pc-a-ete"
+        },
+        {
+          "a": "Ce professeur est félicité par ses élèves.",
+          "b": "Ce professeur est aimé de ses élèves.",
+          "d": "féliciter 是具体动作，施动者用 par；aimer 表示情感，常用 de 引出施动者",
+          "tag": "passif-agent-de"
+        },
+        {
+          "a": "Elle est arrivée au bureau.",
+          "b": "Elle est attendue au bureau.",
+          "d": "表面都是「est + 过去分词」：arriver 是用 être 的不及物动词（主动复合过去时）；attendre 是及物动词（被动现在时）",
+          "tag": "passif-vs-etre-pc"
+        },
+        {
+          "a": "Marie a été informée du changement.",
+          "b": "On a annoncé le changement à Marie.",
+          "d": "informer qqn 直接接人，人可作被动主语；annoncer qqch à qqn 中人是间宾，改用 on + 主动式",
+          "tag": "passif-no-coi"
+        },
+        {
+          "a": "Ce tableau a été peint par moi.",
+          "b": "C'est moi qui ai peint ce tableau.",
+          "d": "par + 重读代词虽合语法，但偏生硬或偏强调；日常表达更自然地用主动句或强调句 c'est … qui",
+          "tag": "passif-agent-pronoun"
+        }
+      ],
+      "tagAliases": {
+        "r0": "passif-formation",
+        "r1": "passif-agent-par",
+        "r2": "passif-alternatives",
+        "t0": "passif-pc-a-ete",
+        "t1": "passif-no-coi",
+        "t2": "passif-vs-etre-pc",
+        "t3": "passif-agent-pronoun",
+        "t4": "passif-modal-inf"
+      },
+      "drillPatches": [
+        { "match": "Ce roman a été écrit par Victor Hugo en 1862.", "g": "passif-formation" },
+        { "match": "Les résultats seront annoncés demain matin.", "g": "passif-formation" },
+        { "match": "Les portes sont fermées à clé tous les soirs par le gardien.", "g": "passif-formation" },
+        { "match": "« Le maire inaugurera le pont. » → Le pont sera inauguré par le maire.", "g": "passif-formation" },
+        { "match": "« On a volé mon vélo. » → Mon vélo a été volé.", "g": "passif-pc-a-ete" },
+        { "match": "La décision avait déjà été prise quand je suis arrivé.", "g": "passif-pqp-recent" },
+        { "match": "« Les élèves respectent ce professeur. » → Ce professeur est respecté de ses élèves.", "g": "passif-formation" },
+        { "match": "Le français est parlé dans de nombreux pays.", "g": "passif-formation" },
+        { "match": "Une nouvelle loi vient d'être votée par le Parlement.", "g": "passif-pqp-recent" },
+        { "match": "Autrefois, les lettres étaient distribuées à vélo par le facteur.", "g": "passif-formation" },
+        { "match": "Les invitations seront envoyées par courriel dès lundi.", "g": "passif-formation" },
+        { "match": "Les inscriptions pour le stage seront ouvert lundi matin.", "g": "passif-formation" },
+        { "match": "Les billets d'avion seront remboursés en cas d'annulation du vol.", "g": "passif-formation" },
+        { "match": "Une commission indépendante examinera les demandes.", "g": "passif-formation" },
+        { "match": "Des bénévoles entretenaient ce jardin.", "g": "passif-formation" },
+        { "match": "Le voleur a été arrêté par la police.", "g": "passif-agent-par" },
+        { "match": "Ce petit village médiéval est entouré de collines boisées.", "g": "passif-agent-de" },
+        { "match": "En hiver, les sommets des Alpes sont couverts de neige.", "g": "passif-agent-de" },
+        { "match": "Cette fresque ancienne a été restaurée par une équipe italienne.", "g": "passif-agent-par" },
+        { "match": "Cette avenue tranquille est bordée de platanes géants.", "g": "passif-agent-de" },
+        { "match": "Le nouveau stade a été conçu de cette architecte.", "g": "passif-agent-par" },
+        { "match": "Ce médecin de campagne est connu et aimé de tous ses patients.", "g": "passif-agent-de" },
+        { "match": "Ce plat traditionnel se mange chaud, avec du pain frais.", "g": "passif-alternatives" },
+        { "match": "Dans cette boutique, les vêtements se vendent très vite pendant les soldes.", "g": "passif-alternatives" },
+        { "match": "La serrure est cassée : on a cambriolé l'appartement pendant notre absence !", "g": "passif-alternatives" },
+        { "match": "Ce fromage se conserve au frais pendant une semaine.", "g": "passif-alternatives" },
+        { "match": "Les billets de concert se réservent uniquement en ligne.", "g": "passif-alternatives" },
+        { "match": "Hier soir, on a été annulé le concert en plein air à cause de l'orage.", "g": "passif-alternatives" },
+        { "match": "Un nouveau pont a été construit près de la gare.", "g": "passif-alternatives" },
+        { "match": "Cette expression est souvent utilisée à l'oral.", "g": "passif-alternatives" },
+        { "match": "La tour Eiffel a été construite en 1889.", "g": "passif-pc-a-ete" },
+        { "match": "Ces maisons ont été vendues l'année dernière.", "g": "passif-pc-a-ete" },
+        { "match": "Les blessés ont été transportés à l'hôpital.", "g": "passif-pc-a-ete" },
+        { "match": "Les deux candidates ont été reçues par la directrice ce matin.", "g": "passif-pc-a-ete" },
+        { "match": "Les victimes de l'incendie ont étées relogées dès le lendemain.", "g": "passif-pc-a-ete" },
+        { "match": "Hier soir, la pièce de théâtre a été applaudi pendant dix minutes.", "g": "passif-pc-a-ete" },
+        { "match": "L'exposition de photographies a été prolongée jusqu'à la fin du mois.", "g": "passif-pc-a-ete" },
+        { "match": "Le ministère a publié les nouvelles consignes.", "g": "passif-pc-a-ete" },
+        { "match": "Je viens d'arriver dans le quartier : on m'a dit que cette boulangerie était excellente.", "g": "passif-no-coi" },
+        { "match": "Pour le départ à la retraite de ma tante, on lui a offert une belle montre.", "g": "passif-no-coi" },
+        { "match": "Claire attend toujours une réponse : on ne lui a pas encore répondu.", "g": "passif-no-coi" },
+        { "match": "À l'entrée du salon, on m'a demandé mon invitation.", "g": "passif-no-coi" },
+        { "match": "À la fin du stage, nous avons été donné un certificat officiel.", "g": "passif-no-coi" },
+        { "match": "Les habitants du quartier ont été prévenus dès l'aube par les pompiers.", "g": "passif-no-coi" },
+        { "match": "La direction a accordé un jour de congé aux employés.", "g": "passif-no-coi" },
+        { "match": "Hier soir, Sophie a été invitée au dîner de l'ambassade.", "g": "passif-vs-etre-pc" },
+        { "match": "Malgré la tempête, l'équipe de secours est arrivée avant la nuit.", "g": "passif-vs-etre-pc" },
+        { "match": "L'an dernier, ma cousine est partie au Québec ; aujourd'hui, elle y est très appréciée de ses collègues.", "g": "passif-vs-etre-pc" },
+        { "match": "La délégation est arrivée ce matin et a été accueillie à l'aéroport par le maire.", "g": "passif-vs-etre-pc" },
+        { "match": "La semaine dernière, cette chercheuse est récompensée pour ses travaux sur le climat.", "g": "passif-vs-etre-pc" },
+        { "match": "Hier après-midi, Clara est rentrée plus tôt que prévu à cause de la grève.", "g": "passif-vs-etre-pc" },
+        { "match": "Ce gâteau te plaît ? C'est moi qui l'ai préparé ce matin.", "drop": true },
+        { "match": "Ne cherche plus qui a préparé la fête : c'est nous qui avons tout organisé.", "drop": true },
+        { "match": "Non, cette brochure n'a pas été réalisée par une agence : c'est nous qui avons conçu toute la mise en page.", "g": "passif-agent-pronoun" },
+        { "match": "Ce bouquet te plaît ? Il a été composé par moi.", "drop": true },
+        { "match": "Tu aimes ce pull ? C'est moi qui l'ai tricoté l'hiver dernier.", "g": "passif-agent-pronoun" },
+        { "match": "Cet ordinateur a été réparé par mon frère.", "drop": true },
+        { "match": "Ce projet devra être présenté au directeur avant vendredi.", "g": "passif-modal-inf" },
+        { "match": "Ces données confidentielles ne peuvent pas être partagées sans accord écrit.", "g": "passif-modal-inf" },
+        { "match": "Cette demande de bourse doit être remise au secrétariat avant le 15 mai.", "g": "passif-modal-inf" },
+        { "match": "Les candidatures tardives ne pourront pas être acceptées cette année.", "g": "passif-modal-inf" },
+        { "match": "Les voitures mal garées peuvent enlever par la fourrière à tout moment.", "g": "passif-modal-inf" },
+        { "match": "Les travaux de réparation devront être terminés avant la rentrée scolaire.", "g": "passif-modal-inf" },
+        { "match": "On doit signer les contrats avant la fin du mois.", "g": "passif-modal-inf" },
+        { "match": "Le nouveau pont sera inauguré par le maire en juin prochain.", "g": "passif-formation" },
+        { "match": "Cette chanteuse est admirée de tous ses fans.", "g": "passif-agent-de" },
+        { "match": "La lettre a été envoyée hier matin.", "g": "passif-pc-a-ete" },
+        { "match": "On m'a demandé de remplir ce formulaire.", "g": "passif-no-coi" },
+        { "match": "Ces médicaments doivent être conservés au frais.", "g": "passif-modal-inf" },
+        { "match": "Ce tableau a été peint par Monet en 1872.", "g": "passif-pc-a-ete" },
+        { "match": "Le français se parle dans de nombreux pays.", "g": "passif-alternatives" },
+        { "match": "Les candidats ont été convoqués par le jury à 9 heures.", "g": "passif-pc-a-ete" },
+        { "match": "Le suspect a été arrêté ce matin par la gendarmerie.", "g": "passif-pc-a-ete" },
+        { "match": "Ce projet doit être validé avant vendredi.", "g": "passif-modal-inf" },
+        { "match": "La décision a été prise à l'unanimité.", "g": "passif-pc-a-ete" },
+        { "match": "J'ai été dit que la réunion était annulée.", "g": "passif-no-coi" },
+        { "match": "Ce gâteau a été fait par moi.", "drop": true },
+        { "match": "Les maisons ont été construites en 1950.", "g": "passif-pc-a-ete" },
+        { "match": "Elle est invitée chaque année à ce festival.", "g": "passif-vs-etre-pc" },
+        { "match": "La police a arrêté deux suspects.", "g": "passif-pc-a-ete" },
+        { "match": "On a volé mon vélo devant la gare.", "g": "passif-alternatives" },
+        { "match": "Les résultats seront publiés la semaine prochaine.", "g": "passif-formation" },
+        { "match": "Le cambrioleur a été arrêté par les gendarmes.", "g": "passif-agent-par" },
+        { "match": "Le directeur est respecté de tous.", "g": "passif-agent-de" },
+        { "match": "Ce vin se boit très frais.", "g": "passif-alternatives" },
+        { "match": "La réunion a été annulée à la dernière minute.", "g": "passif-pc-a-ete" },
+        { "match": "Cette maison a été construite en 1920.", "g": "passif-pc-a-ete" },
+        { "match": "On m'a dit de patienter.", "g": "passif-no-coi" },
+        { "match": "Elle a été invitée par ses voisins.", "g": "passif-vs-etre-pc" },
+        { "match": "C'est moi qui ai fait ce dessin.", "g": "passif-agent-pronoun", "tier": "detail" },
+        { "match": "Le dossier doit être rendu avant vendredi.", "g": "passif-modal-inf" },
+        { "match": "On a répondu à toutes nos questions en moins d'une heure.", "g": "passif-no-coi" },
+        { "match": "La place était couverte de feuilles mortes.", "g": "passif-agent-de" }
       ]
     },
     "pc-imparfait": {
@@ -4920,413 +5309,454 @@
       ]
     },
     "interrogation": {
+      "format": "tiered",
       "category": "syntax",
-      "rulesPatch": [
+      "intro": "法语疑问句按语体分为三种：口语用陈述语序配升调（Tu viens ?），标准语体用 {k:est-ce que}（Est-ce que tu viens ?），正式书面用主谓倒装（{v:Viens-tu} ?）。疑问词随「问人还是问物」和「主语、宾语或介词后」变化；放入 Je me demande… 等主句成为间接问句后，改用 {k:si}、{c:ce qui}、{c:ce que}，不用 est-ce que，也不作代词连字符倒装。",
+      "motto": "est-ce que 不倒装，-e/-a/-c 加 -t-；问物主 qu'est-ce qui，介后 quoi",
+      "decide": [
+        "是间接问句还是感叹句？ → 间接问句不用 est-ce que 也不作代词连字符倒装，一般疑问用 si，问「什么」作主 / 宾改用 ce qui / ce que（代词主语保持陈述语序；名词主语在 où / quand / comment / que 后且无直宾时常见简单倒装）；常见感叹句用陈述语序；直接问句 → 下一步",
+        "选定语体与基本语序 → 口语用陈述语序配升调（疑问词常放句末，que 改用 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不叠加倒装）；正式用主谓倒装（复合时态只倒装助动词）",
+        "正式倒装看主语与动词词尾拼写 → 词尾 -e / -a / -c + il / elle / on 中间加 -t-，-t / -d 不加；je + pouvoir 直陈式现在时改用 Puis-je；名词主语一般用复合倒装，仅在 où / quand / comment / combien / que（或作宾语的 quel + 名词）后且动词后不带直接宾语名词时可简单倒装",
+        "问人还是问物，在句中作什么成分？ → 介词后：问人用 qui，泛问物用 quoi（已知范围选一用 auquel / duquel 等）；作主语：问人用 qui / qui est-ce qui，问物常用 qu'est-ce qui（正式无人称也可用 Que se passe-t-il ?）；作直宾：问人用 qui / qui est-ce que，问物用 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
+        "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里挑用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
+      ],
+      "walk": {
+        "s": "Auquel de ces candidats votre directrice a-t-elle confié le dossier ?",
+        "z": "你们的女主管把这份材料交给了这些候选人中的哪一位？",
+        "steps": [
+          [
+            "为什么句首用 Auquel，而不用 Lequel 或 À quel？",
+            "动词 confier qqch à qqn 带介词 à；要在已知的 ces candidats 里指代单数阳性的一位，用 lequel，与 à 缩合为 auquel"
+          ],
+          [
+            "主语是名词 votre directrice，正式倒装时怎么放？",
+            "动词后带直接宾语 le dossier，名词主语须留在动词前，再用对应人称代词 elle 与动词构成复合倒装"
+          ],
+          [
+            "复合过去时 a confié 倒装时，代词 elle 放哪儿？",
+            "只把助动词 a 和代词 elle 倒装，过去分词 confié 留在后面：a-t-elle confié"
+          ],
+          [
+            "为什么 a 和 elle 之间要加 -t-？",
+            "助动词 a 拼写以 -a 结尾且后接 elle，须用两个连字符加上补音 -t-（写作 a-t-elle，不用省文撇）"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "同一个问题有三种语体，另加一个求确认的尾巴：① 口语（familier）：陈述语序 + 升调，疑问词常放句末（Tu vas où ?）。这是语体的差别，不是礼貌的差别：柜台服务员问 Vous avez réservé ? 加上 vous 同样自然得体。② 标准（courant）：{k:est-ce que} + 陈述语序，疑问词放在 est-ce que 前面（Où est-ce que tu vas ?），日常场合最稳妥。元音前省音为 {k:est-ce qu'}（Est-ce qu'il vient ?），后面绝不再倒装。③ 正式（soutenu）：主语代词和动词倒装并用连字符（Où {v:vas-tu} ?）。正式信函、学术议论和 DELF B2 书面优先用倒装或 est-ce que，不用升调式。④ 反意确认：在陈述句后加 {k:n'est-ce pas} ?，期待对方说「是」（Vous êtes d'accord, n'est-ce pas ?）。",
+          "id": "int-three-registers",
+          "tier": "core",
+          "group": "三种疑问语体",
+          "h": "三种疑问语体（升调 / est-ce que / 倒装）与反意确认 n'est-ce pas",
+          "text": "同一个直接问句有三种常见语体：口语用陈述语序配升调（Tu vas où ?），这是语体差异而非礼貌与否——服务场景里说 Vous avez réservé ? 自然得体，并非错句；标准语体用 {k:est-ce que}（元音前 {k:est-ce qu'}）+ 陈述语序，后面不再叠加倒装；正式书面用主谓代词倒装加连字符（Où {v:vas-tu} ?；观点动词正式倒装引出从句虚拟式见 B2「虚拟式还是直陈式」）。陈述句尾加 {k:n'est-ce pas} ? 用来寻求对方确认。",
           "formula": [
             "口语：陈述语序 + 升调（Tu vas où ? / Vous avez réservé ?）",
-            "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词",
-            "正式：(疑问词 +) 动词-主语代词 ?（{v:vas-tu}、{v:avez-vous}）"
+            "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词（不倒装）",
+            "正式：(疑问词 +) 动词-主语代词 ? · 反意确认：陈述句, {k:n'est-ce pas} ?"
           ],
           "ex": [
             [
-              "Tu vas où ?",
+              "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?",
               "你去哪儿？",
-              "口语：疑问词放句末"
+              "同一问句的口语、标准、正式三种语体"
             ],
             [
-              "Où {k:est-ce que} tu vas ?",
-              "你去哪儿？",
-              "标准：est-ce que + 陈述语序"
-            ],
-            [
-              "Où {v:vas-tu} ?",
-              "你去哪儿？",
-              "正式：倒装"
-            ],
-            [
-              "{k:Est-ce qu'}elle vient ce soir ?",
-              "她今晚来吗？",
-              "est-ce que 在元音前省音，后面保持陈述语序"
+              "{k:Est-ce qu'}elles habitent toujours à Lyon ?",
+              "她们还住在里昂吗？",
+              "est-ce que 在元音前省音，后接陈述语序"
             ],
             [
               "Vous avez réservé ?",
               "您预订了吗？",
-              "服务场景：升调 + vous，自然得体（语体口语≠不礼貌）"
+              "升调 + vous：日常服务场景自然得体"
             ],
             [
               "Vous êtes d'accord, {k:n'est-ce pas} ?",
               "您同意，对吧？",
-              "陈述句 + n'est-ce pas ? → 求对方确认"
+              "陈述句尾加 n'est-ce pas ? 求确认"
             ]
           ]
         },
         {
-          "index": 1,
-          "lead": "疑问倒装有四个必须分清的细节：",
-          "sections": [
-            {
-              "title": "补音 {k:-t-}",
-              "subtitle": "看词尾拼写 + 后接代词",
-              "blocks": [
-                {
-                  "kind": "rule",
-                  "text": "第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接："
-                },
-                {
-                  "kind": "examples",
-                  "items": [
-                    "{v:parle-t-elle}",
-                    "{v:a-t-il}",
-                    "{v:ira-t-on}",
-                    "{v:convainc-t-il}",
-                    "{v:vainc-t-il}"
-                  ]
-                },
-                {
-                  "kind": "note",
-                  "tone": "warn",
-                  "label": "不能只靠听",
-                  "text": "parle 读出来以辅音 [l] 收尾，照样要加。"
-                },
-                {
-                  "kind": "rule",
-                  "text": "以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]："
-                },
-                {
-                  "kind": "examples",
-                  "items": [
-                    "{v:vient-il}",
-                    {
-                      "fr": "{v:prend-elle}",
-                      "ipa": "pʁɑ̃.tɛl"
-                    }
-                  ]
-                },
-                {
-                  "kind": "contrast",
-                  "label": "补音 -t- 也不是省音撇",
-                  "items": [
-                    {
-                      "fr": "{v:va-t-il} ?",
-                      "tag": "疑问句",
-                      "note": "补音 -t-，前后各一个连字符"
-                    },
-                    {
-                      "fr": "{c:va-t'en} !",
-                      "tag": "命令式",
-                      "note": "t' = te，宾语代词省音"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "title": "主语 je 的限制与 {v:Puis-je}",
-              "subtitle": "直陈式现在时里 je 很少直接倒装",
-              "blocks": [
-                {
-                  "kind": "correction",
-                  "wrong": "Peux-je",
-                  "right": "{v:Puis-je}… ?",
-                  "note": "pouvoir 必须改用特殊形式 Puis-je，绝不倒装成 peux-je"
-                },
-                {
-                  "kind": "examples",
-                  "label": "Puis-je… ? 相当于 Est-ce que je peux… ?",
-                  "items": [
-                    {
-                      "fr": "{v:Puis-je} entrer ?",
-                      "alt": "{k:Est-ce que} je peux entrer ?"
-                    }
-                  ]
-                },
-                {
-                  "kind": "rule",
-                  "text": "仍可倒装的只有少数单音节高频形式："
-                },
-                {
-                  "kind": "examples",
-                  "layout": "chips",
-                  "items": [
-                    "Ai-je",
-                    "Suis-je",
-                    "Dois-je",
-                    "Sais-je",
-                    "Fais-je",
-                    {
-                      "fr": "Vais-je",
-                      "note": "会话更常说 Est-ce que je vais… ?"
-                    },
-                    "Vois-je",
-                    {
-                      "fr": "Veux-je",
-                      "note": "罕用"
-                    }
-                  ]
-                },
-                {
-                  "kind": "examples",
-                  "label": "以及引语插入句里的 dis-je",
-                  "items": [
-                    "« Attendez », dis-je"
-                  ]
-                },
-                {
-                  "kind": "correction",
-                  "wrong": [
-                    "cours-je",
-                    "mens-je",
-                    "prends-je"
-                  ],
-                  "right": "{k:Est-ce que} je… ?",
-                  "note": "其余形式一律改用 est-ce que"
-                },
-                {
-                  "kind": "rule",
-                  "text": "这个限制只针对直陈式现在时，条件式等照常倒装："
-                },
-                {
-                  "kind": "examples",
-                  "items": [
-                    "Que ferais-je ?",
-                    "Pourrais-je… ?"
-                  ]
-                },
-                {
-                  "kind": "note",
-                  "tone": "reading",
-                  "label": "阅读提示",
-                  "text": "-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。"
-                }
-              ]
-            },
-            {
-              "title": "名词主语的两种倒装",
-              "blocks": [
-                {
-                  "kind": "rule",
-                  "text": "是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装："
-                },
-                {
-                  "kind": "examples",
-                  "items": [
-                    "Votre frère {v:parle-t-il} espagnol ?",
-                    "Pourquoi Léa {v:prend-elle} ce train ?"
-                  ]
-                },
-                {
-                  "kind": "rule",
-                  "text": "在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装："
-                },
-                {
-                  "kind": "examples",
-                  "layout": "lines",
-                  "items": [
-                    "Où {v:habite} ton frère ?"
-                  ]
-                },
-                {
-                  "kind": "contrast",
-                  "label": "quel + 名词作宾语还是作主语",
-                  "items": [
-                    {
-                      "fr": "Quel train {v:prend} Léa ?",
-                      "tag": "作宾语",
-                      "note": "quel train 是宾语，名词主语 Léa 简单倒装到动词后"
-                    },
-                    {
-                      "fr": "Quel train {v:dessert} Lyon ?",
-                      "tag": "作主语",
-                      "note": "quel + 名词本身作主语时保持正序"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "title": "复合时态、否定与宾语代词",
-              "blocks": [
-                {
-                  "kind": "rule",
-                  "text": "复合时态只把助动词和主语代词倒装，过去分词留在后面："
-                },
-                {
-                  "kind": "examples",
-                  "items": [
-                    "{v:A-t-il} téléphoné ?",
-                    "Votre sœur {v:est-elle} arrivée ?"
-                  ]
-                },
-                {
-                  "kind": "rule",
-                  "text": "否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块："
-                },
-                {
-                  "kind": "examples",
-                  "items": [
-                    "{k:Ne} lui en avez-vous {k:pas} parlé ?",
-                    "Votre directeur {k:n'}a-t-il {k:pas} signé ?"
-                  ]
-                }
-              ]
-            }
-          ],
+          "id": "int-inv-t-euphonique",
+          "tier": "core",
+          "group": "倒装核心规则",
+          "h": "三单倒装补音 -t-（看拼写不看读音），区别于命令式 va-t'en",
+          "text": "第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il、elle、on 倒装时，中间必须加补音 {k:-t-} 并用两个连字符连接（{v:parle-t-elle}、{v:a-t-il}、{v:ira-t-on}、{v:convainc-t-il}）。不能只靠听觉判断：parle 虽以辅音 [l] 结尾，拼写仍是 -e，照样加 -t-。动词已经以 -t 或 -d 结尾则直接连字符，不补 -t-（{v:vient-il}、{v:prend-elle} [pʁɑ̃.tɛl]，-d 联诵读 [t]）。注意区分疑问补音 {v:va-t-il} ?（双连字符）与命令式 {c:va-t'en} !（t' 是代词 te 的省音）。",
           "formula": [
-            "词尾 -e / -a / -c + {c:il} / {c:elle} / {c:on} → 动词{k:-t-}代词（{v:parle-t-elle}、{v:a-t-il}）",
-            "{v:Puis-je} + 不定式 … ?（= {k:Est-ce que} je peux … ?；不说 *Peux-je）",
-            "名词主语 + 动词-{c:il} / {c:elle} … ?（复合倒装）· où / quand / comment / que + 动词 + 名词主语 ?（简单倒装）"
+            "词尾 -e / -a / -c + {c:il} / {c:elle} / {c:on} → 动词{k:-t-}代词（{v:parle-t-elle}、{v:a-t-il}、{v:convainc-t-il}）",
+            "词尾 -t / -d + {c:il} / {c:elle} / {c:on} → 直接连字符（{v:vient-il}、{v:prend-elle}）"
           ],
           "ex": [
             [
-              "{v:A-t-il} téléphoné ?",
-              "他打过电话了吗？",
-              "a 以元音结尾 → 加 -t-"
+              "Ton frère {v:parle-t-il} espagnol ?",
+              "你哥哥说西班牙语吗？",
+              "parle 拼写以 -e 结尾 → 加补音 -t-"
             ],
             [
-              "Votre frère {v:parle-t-il} espagnol ?",
-              "您兄弟会说西班牙语吗？",
-              "名词主语留前，用 il 倒装"
+              "Où {v:va-t-on} dîner après le spectacle ?",
+              "演出结束后我们去哪儿吃晚饭？",
+              "va 以 -a 结尾 + on → va-t-on"
             ],
             [
-              "{v:Puis-je} vous poser une question ?",
-              "我可以问您一个问题吗？",
-              "pouvoir 的 je 倒装只用 puis-je（不说 *peux-je）= Est-ce que je peux…"
+              "Votre fils {v:attend-il} le bus devant l'école ?",
+              "您儿子在学校门口等公交车吗？",
+              "attend 以 -d 结尾 → 不加 -t-，联诵读 [t]"
             ],
             [
-              "Où {v:habite} ton frère ?",
-              "你哥哥住在哪儿？",
-              "où + 不带直接宾语的动词 → 名词主语简单倒装"
-            ],
-            [
-              "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?",
-              "您没跟他提过这件事吗？",
-              "ne … pas 包住「代词 + 助动词-vous」，过去分词留在最后"
+              "{v:Va-t-il} pleuvoir cet après-midi ?",
+              "今天下午会下雨吗？",
+              "双连字符补音 -t-，区别于命令式 va-t'en !"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "疑问代词按「问人还是问物 × 在句中作什么」来选：① 作主语：问人用 {c:qui} 或 qui est-ce qui（Qui vient ce soir ?）。问物日常用 {c:qu'est-ce qui}（Qu'est-ce qui se passe ?）；正式书面还可用无人称倒装 Que se passe-t-il ?、Que reste-t-il ?，这里的 il 是形式主语，两种说法都对。② 作直接宾语：问人用 qui + 倒装 或 qui est-ce que；问物用 {c:que} + 倒装 或 qu'est-ce que。que 后面的名词主语只能简单倒装（Que fait ton père ?），或改用 Qu'est-ce que ton père fait ?，不能复合倒装（*Que ton père fait-il ?）；问人的 qui 却可以：Qui ton père cherche-t-il ?。③ 介词后：问人用介词 + qui（{p:à} qui、avec qui）；开放式泛问「什么事物」用介词 + {c:quoi}（如 À quoi penses-tu ?、De quoi parlez-vous ?）；若在已知的几个同类事物中选哪一个，则用 lequel 及其缩合形式（见规则 04：Auquel de ces projets penses-tu ?）。que 永远不跟在介词后。④ quoi 的单用：口语放句末（Tu fais quoi ?）、单独追问（Quoi ?），以及固定式 quoi de + 阳性单数形容词：Quoi de neuf ?、Quoi de plus logique ?。⑤ 间接问句：qu'est-ce qui → {c:ce qui}，qu'est-ce que → ce que，qui 和介词 + quoi 不变：Je me demande à quoi il pense。",
+          "id": "int-qui-que-quoi",
+          "tier": "core",
+          "group": "疑问代词与限定词",
+          "h": "主语与直宾的问人（qui）和问物（qu'est-ce qui / que / qu'est-ce que）",
+          "text": "疑问代词按「问人 vs 问物」和「主语 vs 直接宾语」分工：问人作主语用 {c:qui} 或 {c:qui est-ce qui}，作直接宾语用 {c:qui} + 倒装或 {c:qui est-ce que} + 陈述语序。问物作主语日常用 {c:qu'est-ce qui}（后一个 qui 表主语，不说 *Qu'est-ce que se passe ?；正式无人称倒装 Que se passe-t-il ? 见细节层）；问物作直接宾语用句首 {c:que} + 倒装，或标准语体 {c:qu'est-ce que} + 陈述语序。",
           "formula": [
-            "问人：{c:Qui} + 动词 ?（主语）· {c:Qui} + 动词-主语 ? / {c:Qui est-ce que} + 主语 + 动词 ?（宾语）",
-            "问物：{c:Qu'est-ce qui} + 动词 ?（主语）· {c:Que} + 动词-主语 ? / {c:Qu'est-ce que} + 主语 + 动词 ?（宾语）",
-            "介词 + {c:qui}（人）/ {c:quoi}（物）+ 动词-主语 ?"
+            "问人：{c:Qui} / {c:Qui est-ce qui} + 动词 ?（主语）· {c:Qui} + 倒装 / {c:Qui est-ce que} + 陈述语序 ?（直宾）",
+            "问物：{c:Qu'est-ce qui} + 动词 ?（主语）· {c:Que} + 倒装 / {c:Qu'est-ce que} + 陈述语序 ?（直宾）"
           ],
           "ex": [
             [
-              "{c:Qu'est-ce qui} se passe ?",
-              "出什么事了？",
-              "问物作主语：qu'est-ce qui（qui 承担主语）"
+              "{c:Qui est-ce qui} s'occupe de l'accueil des invités ?",
+              "是谁负责接待宾客？",
+              "问人作主语 → qui est-ce qui（或直接用 Qui）"
             ],
+            [
+              "{c:Qui est-ce que} tu as invité à ta fête ?",
+              "你请了谁来参加聚会？",
+              "已有主语 tu，问人作直宾 → qui est-ce que"
+            ],
+            [
+              "{c:Qu'est-ce qui} se passe ici ?",
+              "这儿出什么事了？",
+              "问物作主语 → qu'est-ce qui"
+            ],
+            [
+              "{c:Que} fais-tu ce soir ? / {c:Qu'est-ce que} tu fais ce soir ?",
+              "你今晚做什么？",
+              "问物作直宾：正式用 Que + 倒装，标准用 Qu'est-ce que"
+            ]
+          ]
+        },
+        {
+          "id": "int-prep-and-quoi",
+          "tier": "core",
+          "group": "疑问代词与限定词",
+          "h": "介词后问人用 qui、泛问物用 quoi；口语句末 quoi 与 Quoi de + 形容词",
+          "text": "跟在介词（à、de、avec、pour、en 等）后面时，问人用 {c:qui}，开放式泛问事物必须用重读形式 {c:quoi}，不能用 que（若在已知范围的几样事物中选哪一个，改用 lequel 缩合，见下文）。口语陈述语序把问物词放在动词后或句末时，同样改用 {c:quoi}（Tu fais quoi ?）。此外，{c:Quoi de} + 阳性单数形容词是高频固定问法（Quoi de neuf ?）。",
+          "formula": [
+            "介词 + {c:qui}（人）/ {c:quoi}（泛问物）（不用 que）",
+            "口语句末：主语 + 动词 + {c:quoi} ? · 固定问法：{c:Quoi de} + 阳性单数形容词 ?"
+          ],
+          "ex": [
             [
               "{p:À} {c:qui} parles-tu ? {p:De} {c:quoi} parlez-vous ?",
               "你在跟谁说话？你们在说什么？",
-              "介词后：问人用 qui，问物用 quoi"
+              "介词后问人用 qui，问物用 quoi"
             ],
             [
-              "{c:Que} se passe-t-il ?",
-              "发生了什么事？",
-              "正式：无人称倒装，il 为形式主语"
+              "Tu fais {c:quoi} ce week-end ?",
+              "你这个周末干什么？",
+              "口语放动词后问物 → quoi（不用 que）"
             ],
             [
-              "{c:Que} fait ton père ?",
-              "你父亲是做什么的？",
-              "que + 名词主语 → 只能简单倒装"
-            ],
-            [
-              "{c:Qui} ton père {v:cherche-t-il} ?",
-              "你父亲在找谁？",
-              "问人的 qui 作宾语 → 名词主语可以复合倒装"
-            ],
-            [
-              "{c:Quoi} de neuf ?",
-              "有什么新鲜事吗？",
-              "quoi de + 阳性单数形容词，固定问法"
+              "{c:Quoi} de neuf depuis la semaine dernière ?",
+              "从上周以来有什么新鲜事吗？",
+              "quoi de + 阳性单数形容词 neuf"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "① quel 作限定词或表语：quel / quelle / quels / quelles 与它修饰或指代的名词性数配合，可以直接加名词（{a:Quelle} heure est-il ?），也可以放在 être 前作表语（{a:Quels} sont les enjeux ?）。② 发音：单数 quel ami 读 [kɛ.la.mi]，只是 l 和元音连读；复数 quels amis、quelles amies 才有 [z] 联诵，读 [kɛl.za.mi]。③ lequel 选一：lequel / laquelle / lesquels / lesquelles 代替「quel + 名词」，在已知的几个里挑：Lequel de ces livres préférez-vous ?。④ 与 à、de 缩合：{c:auquel}、auxquels、auxquelles，{c:duquel}、desquels、desquelles；只有阴性单数 à laquelle、de laquelle 不缩合。⑤ qui 还是 lequel：问人时泛泛地问用 qui（Qui veut du café ?），在限定的一群人里挑用 lequel d'entre vous（Lequel d'entre vous a fini ?）。",
+          "id": "int-quel-lequel",
+          "tier": "core",
+          "group": "疑问代词与限定词",
+          "h": "quel(le)(s)（修饰或表语）与 lequel(le)(s)（已知范围选一）",
+          "text": "疑问限定词 {a:quel} / {a:quelle} / {a:quels} / {a:quelles} 直接修饰名词，或放在 être 前作表语，随名词性数配合；注意读音区分：单数 quel ami 读 [kɛ.la.mi]，复数 quels amis / quelles amies 带 [z] 联诵读 [kɛl.za.mi]。在已知范围内挑出「哪一个 / 哪几个」并代替「quel + 名词」时，用疑问代词 {c:lequel} / {c:laquelle} / {c:lesquels} / {c:lesquelles}。",
           "formula": [
             "{a:Quel}(le)(s) + 名词 … ? · {a:Quel}(le)(s) + {v:être} + 名词 ?",
-            "{c:Lequel} / {c:Laquelle} / {c:Lesquels} / {c:Lesquelles} (+ {p:de} / d'entre …) ?",
-            "{p:à} + lequel → {c:auquel} · {p:de} + lequel → {c:duquel}（à laquelle / de laquelle 不缩合）"
+            "{c:Lequel} / {c:Laquelle} / {c:Lesquels} / {c:Lesquelles}（代替 quel + 名词，已知范围选一）"
           ],
           "ex": [
             [
               "{a:Quelle} est votre adresse ?",
               "您的地址是什么？",
-              "quelle 作表语，与 adresse（阴性单数）配合"
+              "quelle 作 être 表语，与阴性单数 adresse 配合"
+            ],
+            [
+              "{a:Quels} documents devons-nous fournir ?",
+              "我们需要提供哪些材料？",
+              "quels 修饰阳性复数名词 documents"
             ],
             [
               "Il y a deux menus : {c:lequel} choisissez-vous ?",
               "有两种套餐，您选哪一种？",
-              "lequel = quel menu，在两种里选"
-            ],
-            [
-              "{a:Quels} sont les enjeux de cette réforme ?",
-              "这项改革的关键问题是什么？",
-              "quels 作 être 的表语，与 les enjeux（阳性复数）配合"
-            ],
-            [
-              "{c:Auquel} de ces projets participez-vous ?",
-              "这些项目里您参加哪一个？",
-              "participer à + lequel → auquel"
-            ],
-            [
-              "{c:Lequel} d'entre vous a terminé ?",
-              "你们当中哪一位做完了？",
-              "在限定的一群人里挑 → lequel d'entre vous"
+              "lequel 代替 quel menu，在已知两项里选"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "感叹句的骨架是「感叹词 + 陈述语序」：日常与标准书面最常用的下面几类感叹句均用陈述语序、不倒装（仅极正式的文学修辞偶见倒装，如 Combien de fois ne lui ai-je pas dit !）：① 名词感叹：{k:Quel}(le)(s) + (形容词 +) 名词 !，quel 和名词配合，名词前不再加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）。② 通用：{k:Comme} + 陈述句 !（Comme c'est gentil !）。③ 偏书面：{k:Que} + 陈述句 !（Que c'est beau !）。④ 口语：{k:Ce que} / {k:Qu'est-ce que} + 陈述句 !（Qu'est-ce qu'il fait chaud !）。⑤ 感叹数量：{k:Que de} + 无冠词名词 !，书面常用（Que de progrès !、Que de temps perdu !）。",
+          "id": "int-indirect-q",
+          "tier": "core",
+          "group": "间接问句",
+          "h": "间接问句：si / ce qui / ce que 与语序规则",
+          "text": "把问题嵌入 Je ne sais pas…、Dis-moi…、Je me demande… 等主句成为间接问句后，去掉 {k:est-ce que}，一般疑问用 {k:si} 引导，问「什么」作主语和宾语分别改用 {c:ce qui} 与 {c:ce que}，其他疑问词（qui、où、quand、comment、介词 + quoi 等）原样保留。语序上，主语为代词时保持陈述语序，不作连字符倒装（不说 *où habite-t-elle）；主语为名词时，在 où、quand、comment、que 后且动词不带直接宾语时，书面和礼貌表达常见简单倒装（如 Pourriez-vous m'indiquer où se trouve le guichet 4 ?）。",
+          "formula": [
+            "一般疑问 → {k:si} + 陈述语序；qu'est-ce qui → {c:ce qui}；qu'est-ce que → {c:ce que}",
+            "代词主语：保持陈述语序（où elle habite）；名词主语（où / quand / comment / que 且无直宾）：常见简单倒装（où se trouve la gare）"
+          ],
+          "ex": [
+            [
+              "Je me demande {k:s'}il viendra à notre dîner demain.",
+              "我想知道他明天会不会来参加我们的晚宴。",
+              "间接一般疑问用 si，遇 il 省音为 s'il"
+            ],
+            [
+              "Je ne sais pas {c:ce qu'}il veut exactement.",
+              "我不知道他到底想要什么。",
+              "间接问句问物作直宾 → ce que（不用 qu'est-ce que）"
+            ],
+            [
+              "Sais-tu {c:où} elle habite maintenant ?",
+              "你知道她现在住在哪儿吗？",
+              "代词主语 elle 保持陈述语序"
+            ],
+            [
+              "Pourriez-vous m'indiquer {c:où} se trouve le guichet 4 ?",
+              "请问您能告诉我四号窗口在哪儿吗？",
+              "名词主语 le guichet 4 在 où 后且动词无直宾 → 常见简单倒装"
+            ]
+          ]
+        },
+        {
+          "id": "int-inv-noun-complex",
+          "tier": "advanced",
+          "group": "倒装进阶规则",
+          "h": "名词主语的复合倒装 vs 简单倒装",
+          "text": "正式倒装里主语是名词时分两种：一、是非问句、pourquoi 问句，以及动词后面带有直接宾语名词时，必须用复合倒装——名词留在动词前，动词后加同性数人称代词复指（Votre frère {v:parle-t-il} espagnol ?、Pourquoi Léa {v:prend-elle} ce train ?，不说 *Pourquoi part votre frère ?）；二、在 où、quand、comment、combien 或作宾语的 quel + 名词之后，且动词后面不再带直接宾语名词时，可以把名词主语直接放到动词后，构成简单倒装（Où {v:habite} ton frère ?、Quel train {v:prend} Léa ?；而 quel + 名词本身作主语时保持正序：Quel train {v:dessert} Lyon ?）。",
+          "formula": [
+            "复合倒装（是非问 / pourquoi / 有直宾名词）：名词主语 + 动词-{c:il}/{c:elle}/{c:ils}/{c:elles} ?",
+            "简单倒装（où / quand / comment / combien + 无直宾名词动词）：疑问词 + 动词 + 名词主语 ?"
+          ],
+          "ex": [
+            [
+              "Votre voisin {v:a-t-il} déjà vendu son appartement ?",
+              "您的邻居已经把他的公寓卖了吗？",
+              "是非问名词主语 → 复合倒装"
+            ],
+            [
+              "Pourquoi Léa {v:prend-elle} le train de nuit ?",
+              "莱娅为什么坐夜车？",
+              "pourquoi 后名词主语 → 复合倒装"
+            ],
+            [
+              "Où {v:habite} ton frère ?",
+              "你哥哥住在哪儿？",
+              "où 后动词无直宾名词 → 简单倒装"
+            ],
+            [
+              "Quel train {v:prend} Léa ? / Quel train {v:dessert} Lyon ?",
+              "莱娅坐哪趟车？／哪趟车通往里昂？",
+              "quel train 作宾语可简单倒装；作主语时保持正序"
+            ]
+          ]
+        },
+        {
+          "id": "int-inv-compound-neg",
+          "tier": "advanced",
+          "group": "倒装进阶规则",
+          "h": "复合时态倒装与否定、宾语代词的语序",
+          "text": "复合时态（复合过去时、愈过去时等）倒装时，只把助动词和主语代词倒装并用连字符连接，过去分词留在后面（{v:A-t-il} téléphoné ?、Votre sœur {v:est-elle} arrivée ?）。同时包含否定和宾语代词时，{k:ne} … {k:pas}（或 jamais / plus）整体包住「(宾语代词 +) 变位动词或助动词-主语代词」这一块，过去分词仍在 pas 后面。",
+          "formula": [
+            "复合时态倒装：助动词-主语代词 + 过去分词 ?",
+            "否定 + 代词倒装：{k:Ne} + (代词) + 动词 / 助动词-主语代词 + {k:pas} (+ 过去分词) ?"
+          ],
+          "ex": [
+            [
+              "{v:Avez-vous} réservé une table pour ce soir ?",
+              "你们预订今晚的位子了吗？",
+              "复合过去时只倒装助动词 avez-vous，分词 réservé 在后"
+            ],
+            [
+              "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?",
+              "您没跟他提过这件事吗？",
+              "ne … pas 整体包住「代词 lui en + 助动词-vous」"
+            ],
+            [
+              "Pourquoi Marie {k:n'}{v:est-elle} {k:pas} venue ?",
+              "玛丽为什么没来？",
+              "名词主语留前，n' … pas 包住 est-elle，分词 venue 在后"
+            ]
+          ]
+        },
+        {
+          "id": "int-inv-je-puis",
+          "tier": "advanced",
+          "group": "倒装进阶规则",
+          "h": "主语 je 倒装限制与 Puis-je（条件式照常倒装）",
+          "text": "在直陈式现在时中，主语 je 很少直接倒装：pouvoir 必须改用特殊形式 {v:Puis-je}… ?（相当于 Est-ce que je peux… ?，不说 *Peux-je）。仍可自然倒装的主要是少数高频单音节形式：Ai-je、Suis-je、Dois-je、Sais-je、Fais-je、Vais-je（日常更常说 Est-ce que je vais… ?）、Vois-je，以及引语插入句里的 dis-je（« Attendez », dis-je）。其他动词（如 *cours-je、*mens-je、*prends-je）改用 {k:Est-ce que} je… ?。这项限制针对直陈式现在时，条件式照常倒装（{v:Pourrais-je}… ?、Que {v:ferais-je} ?）。",
+          "formula": [
+            "pouvoir（现在时 je 倒装）→ {v:Puis-je}… ?（= {k:Est-ce que} je peux… ?）",
+            "其他多数动词（直陈现在时）→ {k:Est-ce que} je… ? · 条件式照常倒装：{v:Pourrais-je} / Que {v:ferais-je} ?"
+          ],
+          "ex": [
+            [
+              "{v:Puis-je} vous emprunter votre stylo une minute ?",
+              "我可以借用一下您的笔吗？",
+              "pouvoir 的 je 倒装改用 Puis-je"
+            ],
+            [
+              "Que {v:dois-je} faire maintenant ?",
+              "我现在该怎么办？",
+              "高频单音节 Dois-je 可直接倒装"
+            ],
+            [
+              "{v:Pourrais-je} vous poser une question ?",
+              "我能问您一个问题吗？",
+              "条件式 Pourrais-je 照常倒装"
+            ]
+          ]
+        },
+        {
+          "id": "int-lequel-contract",
+          "tier": "advanced",
+          "group": "疑问代词进阶",
+          "h": "lequel 与 à / de 的缩合及 lequel d'entre vous",
+          "text": "疑问代词 lequel 与介词 à、de 连用时，除阴性单数（{p:à} {c:laquelle}、{p:de} {c:laquelle}）不缩合外，其余形式必须缩合为 {c:auquel}、{c:auxquels}、{c:auxquelles} 与 {c:duquel}、{c:desquels}、{c:desquelles}（与复合关系代词完全一致，对齐「复合关系代词」）。在限定的一群人中选出「哪一位」时，常用 {c:lequel d'entre vous / eux}。",
+          "formula": [
+            "à + lequel → {c:auquel} / {p:à} {c:laquelle} / {c:auxquels} / {c:auxquelles}",
+            "de + lequel → {c:duquel} / {p:de} {c:laquelle} / {c:desquels} / {c:desquelles}"
+          ],
+          "ex": [
+            [
+              "{c:Auquel} de ces projets participez-vous ?",
+              "这些项目里您参与哪一个？",
+              "participer à + lequel（阳性单数）→ auquel"
+            ],
+            [
+              "Nous proposons deux formations : {p:à} {c:laquelle} souhaitez-vous vous inscrire ?",
+              "我们开设两门培训课程：您想报名哪一门？",
+              "阴性单数 à laquelle 不缩合"
+            ],
+            [
+              "{c:Lequel} d'entre vous a terminé l'exercice ?",
+              "你们当中哪一位做完了练习？",
+              "在限定的一群人中挑人用 lequel d'entre…"
+            ]
+          ]
+        },
+        {
+          "id": "int-exclam-basic",
+          "tier": "advanced",
+          "group": "感叹句",
+          "h": "常见感叹句：Quel(le)(s) + 名词与 Comme / Que / Ce que / Qu'est-ce que",
+          "text": "日常与标准书面的常见感叹句均用陈述语序、不倒装：感叹名词用 {k:Quel}(le)(s) + (形容词 +) 名词 !，quel 随名词性数配合，且名词前不加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）；感叹整句话可用通用 {k:Comme}、偏书面 {k:Que} 或口语 {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !。",
           "formula": [
             "{k:Quel}(le)(s) + (形容词 +) 名词 !（不加 un / une）",
-            "{k:Comme} / {k:Que} / {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !",
-            "{k:Que de} + 无冠词名词 !（感叹「多」）"
+            "{k:Comme} / {k:Que} / {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !"
           ],
           "ex": [
             [
               "{k:Quelle} belle journée !",
               "多好的天气啊！",
-              "quel 和 journée 配合"
+              "quelle 与阴性单数 journée 配合，不加 une"
             ],
             [
-              "{k:Qu'est-ce qu'}il fait chaud !",
-              "真热啊！",
-              "口语感叹，不倒装"
+              "{k:Qu'est-ce qu'}il fait chaud aujourd'hui !",
+              "今天真热啊！",
+              "口语感叹句保持陈述语序，不倒装"
             ],
             [
-              "{k:Comme} c'est gentil !",
-              "你真好！",
-              "comme + 陈述句"
+              "{k:Comme} cette pièce est lumineuse le matin !",
+              "这间屋子早上真明亮啊！",
+              "comme + 陈述语序"
+            ]
+          ]
+        },
+        {
+          "id": "int-que-vs-qui-noun-inv",
+          "tier": "detail",
+          "group": "书面语与文学细节",
+          "h": "que 简单倒装 vs qui 复合倒装，以及正式无人称 Que se passe-t-il ?",
+          "text": "正式书面语里，疑问代词 {c:que} 作直接宾语且主语为名词时，只能用简单倒装（{c:Que} fait ton père ?，或改用 Qu'est-ce que ton père fait ?），不能用复合倒装（不说 *Que ton père fait-il ?）。但问人的 {c:qui} 作直接宾语时，名词主语可以用复合倒装（{c:Qui} ton père cherche-t-il ?）。另外，问物作主语除日常 qu'est-ce qui 外，正式书面还常用无人称倒装 {c:Que} se passe-t-il ?、{c:Que} reste-t-il ?（il 为形式主语）。",
+          "formula": [
+            "{c:Que} + 动词 + 名词主语 ?（不可复合倒装）vs {c:Qui} + 名词主语 + 动词-代词 ?",
+            "正式无人称问物主语：{c:Que} se passe-t-il ? / {c:Que} reste-t-il ?"
+          ],
+          "ex": [
+            [
+              "{c:Que} fait ton père le week-end ?",
+              "你父亲周末做什么？",
+              "que 作宾语 + 名词主语 → 简单倒装"
             ],
             [
-              "{k:Que de} progrès en un an !",
-              "一年里进步真大啊！",
-              "que de + 无冠词名词，感叹数量之多"
+              "{c:Qui} ton père cherche-t-il dans la foule ?",
+              "你父亲在人群里找谁？",
+              "qui 作宾语 + 名词主语 → 可用复合倒装"
             ],
             [
-              "{k:Que} c'est beau !",
-              "真美啊！",
-              "que + 陈述语序，不倒装"
+              "{c:Que} se passe-t-il dans ce quartier ?",
+              "这个街区出什么事了？",
+              "正式无人称倒装，il 是形式主语"
+            ]
+          ]
+        },
+        {
+          "id": "int-exclam-que-de",
+          "tier": "detail",
+          "group": "书面语与文学细节",
+          "h": "书面感叹数量 Que de + 无冠词名词与文学修辞倒装",
+          "text": "书面语感叹数量之多时，用 {k:Que de} + 无冠词名词 !（不加 du / des）。另外，尽管日常与标准感叹句均不倒装，极正式的文学修辞问叹句中偶见倒装（如 Combien de fois ne le lui ai-je pas dit !）。",
+          "formula": [
+            "{k:Que de} + 无冠词名词 !（书面感叹数量多）"
+          ],
+          "ex": [
+            [
+              "{k:Que de} temps perdu dans les embouteillages !",
+              "堵车浪费了多少时间啊！",
+              "que de + 无冠词名词 temps"
+            ],
+            [
+              "{k:Que de} progrès en une seule année !",
+              "短短一年里进步真大啊！",
+              "que de 后不加 des"
+            ]
+          ]
+        },
+        {
+          "id": "int-literary-je-accent",
+          "tier": "detail",
+          "group": "书面语与文学细节",
+          "h": "极正式文学语体：-er 动词 je 倒装正字法（parlé-je / parlè-je）",
+          "text": "极正式的文学作品中偶尔会出现第一组 -er 动词与 je 直接倒装，为避免词尾两个哑音 e 相撞，词尾改写为重音 é（传统拼法 parlé-je）或 1990 年正字法的 è（parlè-je），均读 [ɛ]，两种拼写都合法。现代标准法语通常直接用 Est-ce que je… ?。",
+          "formula": [
+            "文学阅读识别：parl{v:é}-je（传统）= parl{v:è}-je（1990 正字法），均读 [ɛ]"
+          ],
+          "ex": [
+            [
+              "{v:Parlé-je} trop vite ? / {v:Parlè-je} trop vite ?",
+              "我说话太快吗？",
+              "传统拼法 -é-je 与 1990 年正字法 -è-je 均读 [ɛ]"
+            ],
+            [
+              "{v:Aimé-je} vraiment cette ville ? / {v:Aimè-je} vraiment cette ville ?",
+              "我真的喜欢这座城市吗？",
+              "极正式文学语体偶见，现代日常用 Est-ce que j'aime… ?"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "问人、问物的疑问代词",
-          "tag": "r2",
+          "title": "问人、问物的疑问代词速查表",
+          "role": "quickref",
           "headers": [
-            "",
+            "成分",
             "问人",
             "问物"
           ],
@@ -5334,7 +5764,7 @@
             [
               "主语",
               "{c:Qui} / {c:Qui est-ce qui} vient ?",
-              "{c:Qu'est-ce qui} se passe ? / {c:Que} se passe-t-il ?（正式无人称）"
+              "{c:Qu'est-ce qui} se passe ? / {c:Que} se passe-t-il ?（正式）"
             ],
             [
               "直接宾语",
@@ -5361,7 +5791,7 @@
         {
           "title": "疑问倒装规则与特例速查表",
           "caption": "先看主语是代词还是名词，再看动词词尾和时态",
-          "tag": "r1",
+          "tag": "int-inv-t-euphonique",
           "headers": [
             "情况",
             "规则",
@@ -5372,32 +5802,32 @@
             [
               "词尾 -e / -a / -c + il / elle / on",
               "中间加 {k:-t-}",
-              "{v:Parle-t-elle} anglais ? · {v:A-t-il} fini ? · Convainc-t-il ?",
+              "{v:Parle-t-elle} anglais ? · {v:A-t-il} répondu ? · {v:Convainc-t-il} ?",
               "看拼写，不看读音"
             ],
             [
               "词尾 -t / -d",
               "直接加连字符",
-              "Vient-il ? · Prend-elle ?",
+              "{v:Vient-il} ? · {v:Prend-elle} ?",
               "-d 联诵读 [t]"
             ],
             [
               "je + pouvoir（现在时）",
-              "只用 {v:Puis-je}",
-              "Puis-je entrer ?",
+              "改用 {v:Puis-je}",
+              "{v:Puis-je} entrer ?",
               "不说 *Peux-je"
             ],
             [
               "je + 其他动词（现在时）",
               "少数单音节可倒装",
-              "Ai-je raison ? · Que dois-je faire ?",
+              "{v:Ai-je} raison ? · Que {v:dois-je} faire ?",
               "其余用 {k:Est-ce que} je…"
             ],
             [
               "je + 条件式",
               "正常倒装",
-              "Pourrais-je vous aider ? · Que ferais-je ?",
-              "限制只针对直陈式现在时"
+              "{v:Pourrais-je} vous aider ? · Que {v:ferais-je} ?",
+              "限制针对直陈式现在时"
             ],
             [
               "名词主语：是非问 / pourquoi",
@@ -5408,8 +5838,8 @@
             [
               "名词主语：où / quand / comment / que",
               "可简单倒装",
-              "Où habite ton frère ? · Que fait ton père ?",
-              "动词后不能再跟直宾名词"
+              "Où {v:habite} ton frère ? · Que {v:fait} ton père ?",
+              "动词后不带直宾名词"
             ],
             [
               "复合时态",
@@ -5420,196 +5850,543 @@
             [
               "否定 + 宾语代词",
               "ne + 代词 + 动词-主语 + pas",
-              "{k:Ne} lui en avez-vous {k:pas} parlé ?",
+              "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?",
               "ne … pas 包住整块"
             ]
           ],
           "note": "命令式 va-t'en 里的 t' 是代词 te 的省音，和疑问句补音 -t- 无关。"
+        },
+        {
+          "title": "lequel 与 à / de 的缩合",
+          "tag": "int-lequel-contract",
+          "headers": [
+            "性数",
+            "原形",
+            "à + lequel",
+            "de + lequel"
+          ],
+          "rows": [
+            [
+              "阳单",
+              "{c:lequel}",
+              "{c:auquel}",
+              "{c:duquel}"
+            ],
+            [
+              "阴单",
+              "{c:laquelle}",
+              "{p:à} {c:laquelle}",
+              "{p:de} {c:laquelle}"
+            ],
+            [
+              "阳复",
+              "{c:lesquels}",
+              "{c:auxquels}",
+              "{c:desquels}"
+            ],
+            [
+              "阴复",
+              "{c:lesquelles}",
+              "{c:auxquelles}",
+              "{c:desquelles}"
+            ]
+          ],
+          "note": "阴性单数 à laquelle、de laquelle 不缩合；其余三种性数均缩合。"
         }
       ],
       "pitfalls": [
         {
           "wrong": "Où est-ce que vas-tu ?",
           "right": "Où {k:est-ce que} tu vas ?",
-          "why": "把两种问法叠在一起。est-ce que 本身就是疑问标记，后面用陈述语序，不再倒装。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Qu'est-ce que se passe ici ?",
-          "right": "{c:Qu'est-ce qui} se passe ici ?",
-          "why": "在带 est-ce 的结构里，问物作主语只能用 qu'est-ce qui：后一个 qui 表示主语，que 表示宾语（正式语体另可用无人称倒装 Que se passe-t-il ?）。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Tu penses à que ?",
-          "right": "Tu penses à {c:quoi} ?",
-          "why": "que 不能放在介词后或句末，要换成重读形式 quoi。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "Je ne sais pas qu'est-ce qu'il veut.",
-          "right": "Je ne sais pas {c:ce qu'}il veut.",
-          "why": "把直接问句原样嵌进来。间接问句里 qu'est-ce que → ce que，qu'est-ce qui → ce qui。",
-          "tag": "t4"
+          "why": "把标准语体和正式倒装叠在一起。est-ce que 本身已是疑问标记，后面保持陈述语序，不再倒装。",
+          "tag": "int-three-registers"
         },
         {
           "wrong": "Parle-il français ?",
           "right": "{v:Parle-t-il} français ?",
-          "why": "听 parle 读音以辅音 [l] 收尾，以为不用补音 → 规则看的是拼写：词尾字母是 -e，后面紧跟 il，就要加 -t-。另外 -t- 是补音字母，两边都用连字符：{v:Va-t-il} pleuvoir ?，不写 *Va-t'il（t' 是宾语代词 te 在元音前的省音，如 je t'aime、va-t'en !，绝不能用来充当疑问倒装的补音 -t-）。",
-          "tag": "r1"
+          "why": "听 parle 读音以辅音 [l] 收尾，以为不用补音。补音规则看拼写：词尾字母是 -e 且后接 il，须加双连字符 -t-；不写 *Va-t'il（t' 是代词 te 的省音，如 va-t'en !，不能充当补音 -t-）。",
+          "tag": "int-inv-t-euphonique"
         },
         {
           "wrong": "Peux-je vous poser une question ?",
           "right": "{v:Puis-je} vous poser une question ?",
-          "why": "按 tu peux → peux-tu 类推出 *Peux-je → pouvoir 的第一人称单数倒装只能用特殊形式 puis-je；不想倒装就说 Est-ce que je peux vous poser une question ?。",
-          "tag": "r1"
+          "why": "按 tu peux → peux-tu 类推出 *Peux-je → pouvoir 的直陈式现在时第一人称单数倒装须改用特殊形式 puis-je；不想倒装就说 Est-ce que je peux vous poser une question ?。",
+          "tag": "int-inv-je-puis"
+        },
+        {
+          "wrong": "Qu'est-ce que se passe ici ?",
+          "right": "{c:Qu'est-ce qui} se passe ici ?",
+          "why": "在带 est-ce 的结构里，问物作主语须用 qu'est-ce qui（后一个 qui 表主语，que 表宾语；正式书面另可用无人称倒装 Que se passe-t-il ?）。",
+          "tag": "int-qui-que-quoi"
+        },
+        {
+          "wrong": "Tu penses à que ?",
+          "right": "Tu penses {p:à} {c:quoi} ?",
+          "why": "que 不能放在介词后或动词后，须换成重读形式 quoi。",
+          "tag": "int-prep-and-quoi"
+        },
+        {
+          "wrong": "Je ne sais pas qu'est-ce qu'il veut.",
+          "right": "Je ne sais pas {c:ce qu'}il veut.",
+          "why": "把直接问句原样嵌进了主句。间接问句里 qu'est-ce que 须换成 ce que，qu'est-ce qui 换成 ce qui。",
+          "tag": "int-indirect-q"
         },
         {
           "wrong": "Que ton père fait-il ?",
           "right": "{c:Que} fait ton père ?",
-          "why": "想正式地问「你父亲是做什么的」→ 套用了 Votre frère parle-t-il… 的复合倒装 → que 作宾语时名词主语只能简单倒装，或改说 Qu'est-ce que ton père fait ?。",
-          "tag": "r2"
+          "why": "把名词复合倒装套到了 que 问句上。que 作直接宾语时名词主语只能简单倒装，或改说 Qu'est-ce que ton père fait ?。",
+          "tag": "int-que-vs-qui-noun-inv"
         },
         {
           "wrong": "Quelle une belle journée !",
           "right": "{k:Quelle} belle journée !",
-          "why": "想说「多美好的一天啊」→ 按英语 What a beautiful day 加了 une → 法语 quel 本身就是限定词，后面直接接（形容词 +）名词，不再加冠词。",
-          "tag": "r4"
+          "why": "按英语 What a beautiful day 多加了 une。法语感叹词 quel 本身就是限定词，后面直接接（形容词 +）名词，不加冠词。",
+          "tag": "int-exclam-basic"
         }
-      ],
-      "exceptions": [
-        "Puis-je：pouvoir 的 je 倒装只用 Puis-je… ?（不说 *Peux-je），会话里也可以说 Est-ce que je peux… ?。",
-        "je 倒装：直陈式现在时只剩 Ai-je、Suis-je、Dois-je、Sais-je、Vais-je 等少数单音节形式；*prends-je、*cours-je 改用 Est-ce que je… ?；条件式 Pourrais-je、Que ferais-je 照常倒装。",
-        "补音 -t-：看拼写不看读音，-e / -a / -c 结尾 + il / elle / on 就加（parle-t-elle、convainc-t-il）；-t / -d 结尾不加（prend-elle 的 d 读 [t]）。",
-        "pourquoi：名词主语用复合倒装 Pourquoi votre frère part-il ?，不说 *Pourquoi part votre frère ?。",
-        "简单倒装：où、quand、comment、combien、que 之后，动词不带直接宾语名词时可直接后置名词主语：Où habite ton frère ?、Que fait ton père ?。"
-      ],
-      "intro": "法语疑问句分三层语体：日常口语靠升调（Tu viens ?），通用标准用 {k:est-ce que}（Est-ce que tu viens ?），正式书面用主谓倒装（{v:Viens-tu} ?）。倒装又分三种机制：代词倒装（Viens-tu ?）、名词主语留前再用代词复指的复合倒装（Paul vient-il ?）、名词直接后置的简单倒装（Où va Paul ?）。疑问词随它在句中的作用（主语 / 宾语 / 介词后，问人 / 问物）变形；一旦把问题放进 Je me demande…、Il veut savoir… 这样的主句，就成了间接问句：改用 {k:si}、ce qui、ce que，主谓恢复正序，句末不带问号。",
-      "trapsPatch": [
-        {
-          "index": 1,
-          "text": "带 est-ce 问物作主语只能用 qu'est-ce qui：Qu'est-ce qui se passe ?（绝不说 *Qu'est-ce que se passe ?；正式书面还可用无人称倒装 Que se passe-t-il ?）。"
-        }
-      ],
-      "motto": "est-ce que 不倒装，-e / -a / -c 词尾加 -t-；带 est-ce 问物作主用 qu'est-ce qui，介后泛问用 quoi",
-      "decide": [
-        "先看是不是间接问句或感叹句 → 间接问句（Je ne sais pas… / Dis-moi… 后）绝不用 est-ce que，也不用主语代词倒装，问「什么」作主语 / 直宾改用 ce qui / ce que，一般疑问用 si；常见感叹句也用陈述语序、不倒装；直接问句 → 下一步",
-        "选语体定语序 → 口语用陈述语序（疑问词常放句末，但 que 要变 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不再倒装）；正式用主谓倒装（加连字符，复合时态只倒装助动词）",
-        "正式倒装时看主语和动词词尾拼写 → 名词主语一般留在动词前、再用代词复指倒装（où、quand、comment、que 后可简单倒装：Que fait Paul ?）；动词拼写以 -e、-a、-c 结尾且后接 il / elle / on 时，中间加 -t-（parle-t-il、a-t-elle、convainc-t-il）；以 -t / -d 结尾不加；je + pouvoir 只用 Puis-je",
-        "问人还是问物？在句中作什么成分？ → 介词后：问人 qui，开放式问物 quoi（在已知几样里选用 lequel / auquel / duquel）；作主语：问人 qui / qui est-ce qui，问物用 qu'est-ce qui（正式也可用无人称 Que se passe-t-il ?）；作直宾：问人 qui / qui est-ce que，问物 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
-        "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里选，用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
       ],
       "pairs": [
         {
           "a": "Où est-ce que tu travailles ?",
           "b": "Où travailles-tu ?",
-          "d": "用了 est-ce que 后必须保持陈述语序 tu travailles；去掉 est-ce que 才在正式语体里倒装成 travailles-tu"
+          "d": "用了 est-ce que 后保持陈述语序 tu travailles；去掉 est-ce que 才在正式语体里倒装为 travailles-tu",
+          "tag": "int-three-registers"
         },
         {
           "a": "Qu'est-ce qui a changé ?",
           "b": "Qu'est-ce qu'il a changé ?",
-          "d": "带 est-ce 的问法里，问物本身作主语用 qu'est-ce qui；已有主语 il、问物作直接宾语时用 qu'est-ce que（正式语体问物作主语还可用无人称倒装 Que se passe-t-il ?）"
+          "d": "问物本身作主语用 qu'est-ce qui；已有主语 il、问物作直接宾语时用 qu'est-ce que",
+          "tag": "int-qui-que-quoi"
         },
         {
           "a": "À qui penses-tu ?",
           "b": "À quoi penses-tu ?",
-          "d": "介词后面问人用 qui，泛问事物用 quoi（绝不能用 que）；在已知的几样里挑，则用 auquel / duquel 等"
+          "d": "介词后面问人用 qui，泛问事物用 quoi（不用 que）；在已知范围中挑一则用 auquel / duquel 等",
+          "tag": "int-prep-and-quoi"
         },
         {
           "a": "Qu'est-ce qu'elle propose ?",
           "b": "Je me demande ce qu'elle propose.",
-          "d": "直接问句问「什么」作宾语用 qu'est-ce que；放进间接问句后必须换成 ce que，不能保留 qu'est-ce que"
+          "d": "直接问句问「什么」作宾语用 qu'est-ce que；放进间接问句后须换成 ce que",
+          "tag": "int-indirect-q"
         }
+      ],
+      "tagAliases": {
+        "r0": "int-three-registers",
+        "r1": "int-inv-t-euphonique",
+        "r2": "int-qui-que-quoi",
+        "r3": "int-quel-lequel",
+        "r4": "int-exclam-basic",
+        "t0": "int-three-registers",
+        "t1": "int-qui-que-quoi",
+        "t2": "int-prep-and-quoi",
+        "t3": "int-lequel-contract",
+        "t4": "int-indirect-q"
+      },
+      "drillPatches": [
+        { "match": "Est-ce qu'elles habitent toujours à Lyon ?", "g": "int-three-registers" },
+        { "match": "Depuis combien de temps travaillez-vous dans cette entreprise ?", "g": "int-three-registers" },
+        { "match": "Avez-vous réservé une table pour ce soir ?", "g": "int-inv-compound-neg" },
+        { "match": "Comment allez-vous au bureau le matin ?", "g": "int-three-registers" },
+        { "match": "À quelle heure prenez-vous votre train pour Bordeaux ?", "g": "int-three-registers" },
+        { "match": "Vous partez quand en stage ?", "g": "int-three-registers" },
+        { "match": "Est-ce que tu connais ce quartier ?", "g": "int-three-registers" },
+        { "match": "Ton frère parle-t-il espagnol ?", "g": "int-inv-t-euphonique" },
+        { "match": "La réunion commence-t-elle à neuf heures précises ?", "g": "int-inv-t-euphonique" },
+        { "match": "Votre voisin a-t-il déjà vendu son appartement ?", "g": "int-inv-noun-complex" },
+        { "match": "Votre fils attend-il le bus devant l'école ?", "g": "int-inv-t-euphonique" },
+        { "match": "Où va-t-on dîner après le spectacle ?", "g": "int-inv-t-euphonique" },
+        { "match": "Le train part-t-il bien du quai numéro quatre ?", "g": "int-inv-t-euphonique" },
+        { "match": "Ce musée ouvre-t-il le dimanche matin ?", "g": "int-inv-t-euphonique" },
+        { "match": "Est-ce que Marie a reçu notre invitation ?", "g": "int-inv-noun-complex" },
+        { "match": "À qui as-tu prêté ta voiture ?", "g": "int-prep-and-quoi" },
+        { "match": "Qui est-ce que tu as invité à ta fête ?", "g": "int-qui-que-quoi" },
+        { "match": "Qu'est-ce que tu veux boire ?", "g": "int-qui-que-quoi" },
+        { "match": "Que fais-tu ce soir ?", "g": "int-qui-que-quoi" },
+        { "match": "Qui est-ce qui s'occupe de l'accueil des invités ?", "g": "int-qui-que-quoi" },
+        { "match": "Avec qui pars-tu en randonnée dimanche ?", "g": "int-prep-and-quoi" },
+        { "match": "Qui est-ce que dirige ce laboratoire de recherche ?", "g": "int-qui-que-quoi" },
+        { "match": "Qui avez-vous rencontré à la conférence ?", "g": "int-qui-que-quoi" },
+        { "match": "Qu'est-ce que vous recommandez comme dessert ?", "g": "int-qui-que-quoi" },
+        { "match": "Il y a deux menus : lequel choisissez-vous ?", "g": "int-quel-lequel" },
+        { "match": "Quelle est votre profession ?", "g": "int-quel-lequel" },
+        { "match": "Quels documents devons-nous fournir pour l'inscription ?", "g": "int-quel-lequel" },
+        { "match": "Parmi toutes ces valises, laquelle est à toi ?", "g": "int-quel-lequel" },
+        { "match": "J'ai apporté trois romans policiers : lesquels veux-tu emprunter ?", "g": "int-quel-lequel" },
+        { "match": "Lequel formulaire devez-vous remplir pour cette démarche ?", "g": "int-quel-lequel" },
+        { "match": "Parmi ces deux robes, quelle robe préfères-tu ?", "g": "int-quel-lequel" },
+        { "match": "Quelle belle journée !", "g": "int-exclam-basic" },
+        { "match": "Qu'est-ce qu'il fait chaud aujourd'hui !", "g": "int-exclam-basic" },
+        { "match": "Que cette soirée est passée vite !", "g": "int-exclam-basic" },
+        { "match": "Quels magnifiques paysages nous avons traversés !", "g": "int-exclam-basic" },
+        { "match": "Quel bonne idée tu viens d'avoir !", "g": "int-exclam-basic" },
+        { "match": "Comme cette pièce est lumineuse le matin !", "g": "int-exclam-basic" },
+        { "match": "Où est-ce que tu vas ce week-end ?", "g": "int-three-registers" },
+        { "match": "Pourquoi est-ce que ton collègue n'est pas venu à la formation ?", "g": "int-three-registers" },
+        { "match": "À quelle heure est-ce qu'ils arrivent à la gare ?", "g": "int-three-registers" },
+        { "match": "Quand est-ce que vous partez pour Montréal ?", "g": "int-three-registers" },
+        { "match": "Comment est-ce que pouvez-vous rester aussi calme ?", "g": "int-three-registers" },
+        { "match": "Depuis quand est-ce que tu apprends le japonais ?", "g": "int-three-registers" },
+        { "match": "Qu'est-ce qui se passe ici ?", "drop": true },
+        { "match": "Qu'est-ce qui vous a fait changer d'avis ?", "g": "int-qui-que-quoi" },
+        { "match": "Qu'est-ce qui fait ce bruit étrange dans le moteur ?", "g": "int-qui-que-quoi" },
+        { "match": "Qu'est-ce qui t'empêche de dormir cette nuit ?", "g": "int-qui-que-quoi" },
+        { "match": "Qu'est-ce que te dérange dans cette proposition ?", "g": "int-qui-que-quoi" },
+        { "match": "Qu'est-ce qui explique la hausse rapide des loyers dans ce quartier ?", "g": "int-qui-que-quoi" },
+        { "match": "De quoi parlez-vous ?", "g": "int-prep-and-quoi" },
+        { "match": "Tu fais quoi ce week-end ?", "g": "int-prep-and-quoi" },
+        { "match": "En quoi consiste exactement votre mission ?", "g": "int-prep-and-quoi" },
+        { "match": "Avec quoi as-tu réparé cette chaise ?", "g": "int-prep-and-quoi" },
+        { "match": "Vous cherchez que dans ce tiroir ?", "g": "int-prep-and-quoi" },
+        { "match": "À quoi sert ce petit bouton rouge sur le côté ?", "g": "int-prep-and-quoi" },
+        { "match": "Qu'est-ce que tu regardes sur ton téléphone ?", "g": "int-prep-and-quoi" },
+        { "match": "Auquel de ces deux projets penses-tu ?", "g": "int-lequel-contract" },
+        { "match": "Tu as mentionné un de ces deux dossiers : duquel parlais-tu exactement ?", "g": "int-lequel-contract" },
+        { "match": "Parmi toutes ces propositions, auxquelles êtes-vous favorable ?", "g": "int-lequel-contract" },
+        { "match": "Nous proposons deux formations cet automne : à laquelle souhaitez-vous vous inscrire ?", "g": "int-lequel-contract" },
+        { "match": "Parmi ces cinq critères essentiels, desquels tenez-vous compte en priorité ?", "g": "int-lequel-contract" },
+        { "match": "Parmi ces ateliers du samedi, à lesquels voulez-vous participer ?", "g": "int-lequel-contract" },
+        { "match": "Parmi ces deux solutions, de laquelle es-tu le plus satisfait ?", "g": "int-lequel-contract" },
+        { "match": "À quel concert assistes-tu ?", "g": "int-lequel-contract" },
+        { "match": "Je ne sais pas ce qu'il veut exactement.", "g": "int-indirect-q" },
+        { "match": "Dis-moi ce qui s'est passé pendant mon absence.", "g": "int-indirect-q" },
+        { "match": "Je me demande s'il viendra à notre dîner demain.", "g": "int-indirect-q" },
+        { "match": "Sais-tu où elle habite maintenant ?", "g": "int-indirect-q" },
+        { "match": "Personne ne comprend ce qui retarde la livraison.", "g": "int-indirect-q", "z": "没人明白是什么在耽误交货。" },
+        { "match": "Explique-moi ce que tu veux dire par là.", "g": "int-indirect-q" },
+        { "match": "Elle m'a demandé qu'est-ce que je faisais pendant les vacances.", "g": "int-indirect-q" },
+        { "match": "Je ne sais pas si elle a déjà lu votre message.", "g": "int-indirect-q" },
+        { "match": "Qu'est-ce que tu penses de ce film ?", "g": "int-indirect-q" },
+        { "match": "Qu'est-ce qui te ferait plaisir ?", "g": "int-indirect-q" },
+        { "match": "À qui parles-tu ?", "g": "int-prep-and-quoi" },
+        { "match": "Ton frère a-t-il réussi son examen ?", "g": "int-inv-noun-complex" },
+        { "match": "Pourquoi Marie n'est-elle pas venue ?", "g": "int-inv-compound-neg" },
+        { "match": "Qui est-ce que tu as invité ?", "g": "int-qui-que-quoi" },
+        { "match": "Laquelle de ces robes préfères-tu ?", "g": "int-quel-lequel" },
+        { "match": "Comme il fait beau aujourd'hui !", "g": "int-exclam-basic" },
+        { "match": "Où est-ce que tu vas ce soir ?", "g": "int-three-registers" },
+        { "match": "Qu'est-ce qui t'inquiète autant ?", "g": "int-qui-que-quoi" },
+        { "match": "De quoi avez-vous besoin ?", "g": "int-prep-and-quoi" },
+        { "match": "Auquel de ces projets participes-tu ?", "g": "int-lequel-contract", "z": "你参与这些项目中的哪一个？" },
+        { "match": "Puis-je vous emprunter votre stylo une minute ?", "g": "int-inv-je-puis" },
+        { "match": "Va-t-il pleuvoir cet après-midi ?", "g": "int-inv-t-euphonique" },
+        { "match": "Pourquoi Léa prend-elle le train de nuit ?", "g": "int-inv-noun-complex" },
+        { "match": "Votre sœur est-elle arrivée à l'heure ?", "g": "int-inv-noun-complex" },
+        { "match": "Ne lui en avez-vous pas parlé ?", "g": "int-inv-compound-neg" },
+        { "match": "Que ton père fait-il le week-end ?", "g": "int-que-vs-qui-noun-inv" },
+        { "match": "Qui ton père cherche-t-il dans la foule ?", "g": "int-que-vs-qui-noun-inv" },
+        { "match": "Que se passe-t-il dans ce quartier ?", "g": "int-que-vs-qui-noun-inv" },
+        { "match": "Qu'est-ce qui t'arrive ? Tu as l'air épuisé.", "g": "int-qui-que-quoi" },
+        { "match": "Auquel de ces ateliers voulez-vous vous inscrire ?", "g": "int-lequel-contract" },
+        { "match": "Quelle belle surprise !", "g": "int-exclam-basic" },
+        { "match": "Que de temps perdu dans les embouteillages !", "g": "int-exclam-que-de" }
       ]
     },
     "restriction": {
+      "format": "tiered",
       "category": "syntax",
-      "rulesPatch": [
+      "intro": "{k:ne} … {k:que} 外形像否定，意思却是肯定的「只、仅仅」（因此冠词不变）；{k:ni} … {k:ni} 才是双重否定（「既不……也不」），句中不再加 pas，且省去不定冠词与部分冠词、保留定冠词。要限定动词前的主语或动词本身时，须改用 {k:seul}(e)(s)、{k:il n'y a que … qui} 或 {k:ne faire que} + 不定式。",
+      "motto": "ne…que 表「只」冠词不变，不限前置主语；ni…ni 无 pas，省不定与部分冠词，留定冠词",
+      "decide": [
+        "句意是「只……」（限定）还是「既不……也不……」（双重否定）？ → 限定进入第 2 步；双重否定进入第 4 步",
+        "表示「只」时，被限定的是动词前的主语、动词本身，还是宾语 / 状语？ → 限定动词前的主语用 seul(e)(s) + 名词或 il n'y a que … qui；限定动词本身用 ne faire que + 不定式或副词 seulement / uniquement（不用 *ne … que + 动词）；限定其他成分 → 下一步",
+        "用 ne … que 限定宾语或状语：ne（元音或哑音 h 前写 n'）放变位动词或助动词前，que（元音前 qu'）紧贴在被限定成分前（复合时态放过去分词后）；ne … que 不是否定，后面的 un / une / des / du / de la / de l' 保持不变，不改 de",
+        "表示「既不……也不」用 ni … ni：否定两个主语写「Ni A ni B + ne + 动词」，否定其他成分写「ne + 动词 + ni A ni B」，不再加 pas；sans 后引出并列第二项同样用 ni（sans bruit ni lumière）",
+        "检查 ni 后面的冠词与介词：不定冠词（un / une / des）和部分冠词（du / de la / de l'）省去且不改 de（ni vin ni bière）；定冠词、主有词、指示词以及动词自带介词 de / à（如 ni de son travail ni de sa famille）照常保留"
+      ],
+      "walk": {
+        "s": "Seule Léa a refusé le menu complet : elle n'a pris ni entrée ni dessert, elle n'a commandé que du poisson.",
+        "z": "只有莱娅拒绝了全套套餐：她既没点前菜也没点甜点，只点了鱼。",
+        "steps": [
+          [
+            "为什么用 Seule Léa，而不用 ne … que？",
+            "ne … que 不能限定放在动词前的主语，改用前置 seul(e)(s) 与阴性单数 Léa 配合 → Seule Léa"
+          ],
+          [
+            "elle n'a pris ni entrée ni dessert 里为什么没有 pas？",
+            "ni … ni 本身已表示否定，句中不再加 pas，只保留助动词前的 n'"
+          ],
+          [
+            "ni entrée ni dessert 前为什么没有冠词？",
+            "原本是不定冠词 une entrée、un dessert；ni 后面省去不定冠词与部分冠词（定冠词才保留）"
+          ],
+          [
+            "elle n'a commandé que du poisson 里，que 为什么在 commandé 后面？",
+            "que 须紧贴被限定成分 du poisson 前面，因此放在过去分词 commandé 之后"
+          ],
+          [
+            "最后为什么是 du poisson 而不是 de poisson？",
+            "ne … que 意思是「只」，不是否定，部分冠词不变 de，保留 du"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "{k:ne} … {k:que} 不是否定，而是「只、仅仅」，相当于 seulement。ne 放在变位动词前，que 紧放在被限定的那个成分（宾语、状语、时间、地点……）前面。复合时态里 que 通常放在过去分词后：Je n'ai vu que lui。因为它不是否定，不定冠词和部分冠词保持不变：Il ne boit que du thé（只喝茶），对比 Il ne boit pas de thé（不喝茶）和 Il ne boit pas que du thé（不只喝茶）。",
+          "id": "rest-ne-que-pos",
+          "tier": "core",
+          "group": "限定「只」：ne … que",
+          "h": "ne … que = seulement 的位置（复合时态在过去分词后；表「直到……才」）",
+          "text": "{k:ne} … {k:que} 相当于 seulement，表示「只、仅仅」，并非否定。{k:ne}（元音或哑音 h 前写 n'）放在变位动词或助动词（及宾语 / 自反代词）前面，{k:que}（元音前 qu'）紧贴在被限定的那个成分（宾语、数量、地点、时间等）前面；复合时态里 que 放在过去分词之后。当 que 限定时间状语时，汉语常译作「直到……才」。",
           "formula": [
-            "主语 + {k:ne} + 动词 + {k:que} + 被限定的成分",
-            "{k:ne} … {k:que} du / des（冠词不变）≠ {k:ne} … {k:pas} de（否定）",
-            "{k:ne} … {k:pas que} = 不只是"
+            "简单时态：主语 + {k:ne} + 变位动词 + {k:que} + 被限定成分",
+            "复合时态：主语 + {k:ne} + 助动词 + 过去分词 + {k:que} + 被限定成分"
           ],
           "ex": [
-            [
-              "Je {k:n'}ai {k:que} dix euros.",
-              "我只有十欧元。",
-              "限定宾语 dix euros"
-            ],
             [
               "Ce magasin {k:n'}ouvre {k:que} le matin.",
               "这家店只在上午开门。",
-              "限定时间状语"
+              "que 紧贴被限定的时间状语 le matin"
             ],
             [
-              "Il {k:ne} boit {k:que} du thé.",
-              "他只喝茶。",
-              "ne … que 不是否定 → 部分冠词 du 保留"
+              "Pendant notre séjour, nous {k:n'}avons visité {k:que} deux musées.",
+              "停留期间，我们只参观了两家博物馆。",
+              "复合时态中 que 放在过去分词 visité 之后"
             ],
             [
-              "Il {k:ne} boit {k:pas que} du thé.",
-              "他不只喝茶。",
-              "ne … pas que = 不只是；冠词同样保留"
+              "Nous {k:ne} partirons {k:qu'}en juillet.",
+              "我们到七月才出发。",
+              "限定时间状语 en juillet，表「直到……才」"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "其他表示「只」的方式：seulement、uniquement（副词，位置较自由）；{k:seul}(e)(s) 放在名词或代词前，用来限定主语（Seul Marc…、Seuls les adultes…）；{k:ne faire que} + 不定式 = 只是不停地做某事、净是……。",
+          "id": "rest-ne-que-article",
+          "tier": "core",
+          "group": "限定「只」：ne … que",
+          "h": "ne … que 后冠词不变（不定冠词与部分冠词不改 de）",
+          "text": "因为 {k:ne} … {k:que} 表示的是肯定的「只」，并未把数量归零，所以它后面的不定冠词（un、une、des）和部分冠词（du、de la、de l'）保持原形，不要按否定句规则改成 de（对齐「部分冠词」与「否定句」）。",
           "formula": [
-            "{k:Seul}(e)(s) + 名词 / 代词（限定主语）",
-            "{k:ne faire que} + 不定式（只是一个劲儿地……）"
+            "{k:ne} … {k:que} + un / une / des / du / de la / de l'（保持不变，不改 de）"
           ],
           "ex": [
             [
-              "{k:Seul} Marc connaît la réponse.",
-              "只有马克知道答案。",
-              "seul 限定主语"
+              "Il {k:ne} boit {k:que} {p:du} thé le matin.",
+              "他早上只喝茶。",
+              "ne … que 非否定 → 部分冠词 du 保留"
             ],
             [
-              "Il {k:ne fait que} se plaindre.",
-              "他就知道抱怨。",
-              "ne faire que + 不定式"
+              "Dans cette librairie, on {k:ne} vend {k:que} {a:des} ouvrages d'occasion.",
+              "这家书店只卖二手书。",
+              "不定冠词复数 des 不变 de"
             ],
             [
-              "{k:Seuls} les adultes peuvent entrer.",
-              "只有成年人可以进入。",
-              "seuls 与 les adultes 配合，限定主语"
+              "Après sa séance de sport, Nadia {k:ne} boit {k:que} {p:de l'}eau fraîche.",
+              "运动后，娜迪娅只喝凉水。",
+              "部分冠词 de l' 保持不变"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "{k:ni} … {k:ni} … 同时否定两样东西（既不……也不……）：ne + 动词 + ni A ni B。否定两个主语时放在句首：Ni A ni B + ne + 动词（动词多用复数）。ni 后面省略不定冠词和部分冠词，定冠词和主有形容词保留。",
+          "id": "rest-ni-ni-basic",
+          "tier": "core",
+          "group": "双重否定：ni … ni",
+          "h": "ne + 动词 + ni A ni B 与双主语 Ni A ni B + ne + 动词（不加 pas）",
+          "text": "{k:ni} … {k:ni} 用来同时否定两个或多个并列成分（「既不……也不」）：否定宾语、表语、不定式等用「{k:ne} + 动词 + {k:ni} A {k:ni} B」；否定两个主语时放在句首，写「{k:Ni} A {k:ni} B + {k:ne} + 动词」（动词前仍须保留 ne）。ni … ni 本身即构成否定，句中不再加 pas。",
           "formula": [
-            "主语 + {k:ne} + 动词 + {k:ni} A {k:ni} B",
-            "{k:Ni} A {k:ni} B + {k:ne} + 动词（否定两个主语）"
+            "主语 + {k:ne} + 动词 + {k:ni} A {k:ni} B（不加 pas）",
+            "{k:Ni} A {k:ni} B + {k:ne} + 动词（否定两个主语，留 ne，不加 pas）"
           ],
           "ex": [
             [
-              "Je {k:n'}aime {k:ni} le thé {k:ni} le café.",
-              "我既不喜欢茶也不喜欢咖啡。",
-              "定冠词保留"
+              "Ce candidat {k:ne} veut {k:ni} déménager {k:ni} travailler le week-end.",
+              "这位候选人既不想搬家，也不想周末上班。",
+              "ni … ni 连接两个不定式，动词前只留 ne"
+            ],
+            [
+              "Cet appartement {k:n'}est {k:ni} trop grand {k:ni} trop cher.",
+              "这套公寓既不太大，也不太贵。",
+              "ni … ni 否定两个形容词，不加 pas"
             ],
             [
               "{k:Ni} mon père {k:ni} ma mère {k:ne} parlent anglais.",
-              "我爸爸和妈妈都不会说英语。",
-              "否定两个主语，动词复数"
+              "我父亲和我母亲都不会说英语。",
+              "双主语 Ni … ni … + ne + 动词，不加 pas"
+            ]
+          ]
+        },
+        {
+          "id": "rest-ni-ni-article",
+          "tier": "core",
+          "group": "双重否定：ni … ni",
+          "h": "ni … ni 后的冠词与动词自带介词（省不定 / 部分冠词，留定冠词与介词）",
+          "text": "在 {k:ni} … {k:ni} 后面，原来的不定冠词（un、une、des）和部分冠词（du、de la、de l'）要直接省去，也不改成 de（ni vin ni bière、ni farine ni œufs）。但定冠词（le、la、l'、les）、主有词、指示词须照常保留（ni le thé ni le café、ni son nom ni son adresse）；如果动词本身带介词 de 或 à，该介词同样保留（如 Il ne parle ni de son travail ni de sa famille；对齐「冠词细节」）。",
+          "formula": [
+            "原为 un / une / des / du / de la → {k:ni} + 零冠词名词（不加 de）",
+            "原为定冠词 / 主有词 / 指示词 / 动词自带介词 → 照常保留"
+          ],
+          "ex": [
+            [
+              "Ce gâteau {k:ne} contient {k:ni} farine {k:ni} œufs.",
+              "这款蛋糕既不含面粉，也不含鸡蛋。",
+              "省去部分冠词和不定冠词，不加 de"
             ],
             [
-              "Il {k:ne} boit {k:ni} vin {k:ni} bière.",
-              "他既不喝葡萄酒也不喝啤酒。",
-              "ni 后省略部分冠词 du / de la"
+              "Mes voisins {k:ne} supportent {k:ni} le froid {k:ni} la pluie.",
+              "我邻居既受不了寒冷，也受不了下雨。",
+              "定冠词 le / la 照常保留"
+            ],
+            [
+              "Il {k:ne} parle {k:ni} {p:de} son travail {k:ni} {p:de} sa famille.",
+              "他既不谈自己的工作，也不谈自己的家庭。",
+              "parler de 自带介词 de，在 ni 后照常保留"
+            ]
+          ]
+        },
+        {
+          "id": "rest-subject-seul",
+          "tier": "advanced",
+          "group": "限定主语与其他「只」",
+          "h": "限定动词前的主语：seul(e)(s) 与 il n'y a que … qui",
+          "text": "由于 ne 必须放在动词前、que 放在被限定成分前，{k:ne} … {k:que} 不能用来限定位于动词前面的主语（不说 *Que Julien ne travaille le dimanche；书面倒装后置主语见细节层）。要限定主语时，改用两种标准说法：一、把随主语性数配合的 {k:seul}(e)(s) 放在主语名词前（也可紧跟在代词或名词后）；二、用强调句 {k:il n'y a que} + 主语 + {k:qui} + 动词。",
+          "formula": [
+            "{k:Seul}(e)(s) + 主语名词 + 动词（与主语性数配合）",
+            "{k:Il n'y a que} + 主语 + {k:qui} + 动词"
+          ],
+          "ex": [
+            [
+              "{k:Seule} la directrice peut signer ce document.",
+              "只有女主任能签这份文件。",
+              "seule 放在阴性单数主语前，随之配合"
+            ],
+            [
+              "{k:Seuls} les membres du club ont accès à la piscine.",
+              "只有俱乐部会员可以使用游泳池。",
+              "seuls 与阳性复数主语 les membres 配合"
+            ],
+            [
+              "Dans cette équipe, {k:il n'y a que} Samira {k:qui} parle japonais.",
+              "在这个团队里，只有萨米拉会说日语。",
+              "用 il n'y a que … qui 限定主语"
+            ]
+          ]
+        },
+        {
+          "id": "rest-ne-faire-que",
+          "tier": "advanced",
+          "group": "限定主语与其他「只」",
+          "h": "限定动词本身：ne faire que + 不定式与副词 seulement / uniquement",
+          "text": "要限定动词本身（不能把 que 直接插在动词前），有两种办法：表示「只是一个劲儿地做某事、不停地……」用固定结构 {k:ne faire que} + 不定式（复合时态写作 n'a fait que + 不定式）；或者不用 ne，直接用副词 {k:seulement} / {k:uniquement}（位置灵活，可修饰各类成分）。",
+          "formula": [
+            "主语 + {k:ne faire que} + 不定式（只是一个劲儿地……）",
+            "不用 ne → 副词 {k:seulement} / {k:uniquement}（不与 ne … que 叠加）"
+          ],
+          "ex": [
+            [
+              "Il {k:ne fait que} se plaindre depuis ce matin.",
+              "从今天早上起他就一直在抱怨。",
+              "ne faire que + 不定式"
+            ],
+            [
+              "Pendant la réunion, le directeur {k:n'a fait que} répéter les mêmes chiffres.",
+              "会议期间，主任只是不停地重复同样的数字。",
+              "复合过去时：que 紧贴不定式 répéter 前"
+            ],
+            [
+              "Ce tarif réduit s'applique {k:uniquement} aux étudiants.",
+              "这项优惠票价仅适用于学生。",
+              "句中无 ne，用副词 uniquement"
+            ]
+          ]
+        },
+        {
+          "id": "rest-sans-ni-and-combos",
+          "tier": "advanced",
+          "group": "拓展搭配",
+          "h": "sans … ni …、ne … plus que（只剩）与 ne … pas que（不只）",
+          "text": "介词 {k:sans} 后并列否定两项时，第二项用 {k:ni} 引出（sans bruit ni lumière、sans dire au revoir ni merci），且省去冠词、不加 ne / pas。此外，ne … que 可以与 plus、pas 组合：{k:ne} … {k:plus que} 表示「不再……而只剩……」，{k:ne} … {k:pas que} 表示「不只、不仅仅」（两者冠词均保持不变）。",
+          "formula": [
+            "{k:sans} A {k:ni} B（零冠词，不加 ne / pas）",
+            "{k:ne} … {k:plus que}（只剩……）· {k:ne} … {k:pas que}（不只……）"
+          ],
+          "ex": [
+            [
+              "Il est parti {k:sans} dire au revoir {k:ni} merci.",
+              "他既没说再见也没说谢谢就走了。",
+              "sans 后并列第二项用 ni"
+            ],
+            [
+              "Il {k:ne} reste {k:plus que} deux places pour le concert.",
+              "这场音乐会只剩两个座位了。",
+              "ne … plus que = 只剩（不与 seulement 叠用）"
+            ],
+            [
+              "Il {k:ne} boit {k:pas que} {p:du} café, il apprécie aussi le thé.",
+              "他不只喝咖啡，也喜欢茶。",
+              "ne … pas que = 不只，部分冠词 du 保留"
+            ]
+          ]
+        },
+        {
+          "id": "rest-il-ny-a-que-mood",
+          "tier": "detail",
+          "group": "书面与语式细节",
+          "h": "il n'y a que … qui 从句的语式：直陈式与虚拟式均合法",
+          "text": "在 {k:il n'y a que} … {k:qui} 引出的关系从句里，直陈式与虚拟式两种语式均合法：客观陈述事实时日常多用直陈式（Il n'y a que toi qui me comprends）；强调主观排他性或书面抒情时也可以用虚拟式（Il n'y a que toi qui puisses m'aider；对齐 B2「虚拟式还是直陈式」的限制性先行词规则）。",
+          "formula": [
+            "{k:Il n'y a que} + 先行词 + {k:qui} + 直陈式（陈述事实）/ 虚拟式（强调主观排他）"
+          ],
+          "ex": [
+            [
+              "{k:Il n'y a que} toi {k:qui} me {v:comprends}.",
+              "只有你懂我。",
+              "陈述事实：直陈式 comprends"
+            ],
+            [
+              "{k:Il n'y a que} toi {k:qui} {v:puisses} m'aider dans cette affaire.",
+              "在这件事上，只有你能帮我。",
+              "强调主观排他：书面虚拟式 puisses，同样正确"
+            ]
+          ]
+        },
+        {
+          "id": "rest-inv-subject-que",
+          "tier": "detail",
+          "group": "书面与语式细节",
+          "h": "书面主谓倒装：ne … que 限定后置主语",
+          "text": "日常陈述语序中 ne … que 不能限定位于动词前的主语；但在正式书面或新闻语体里，使用不及物动词（如 rester、subsister、venir）作主谓倒装、把主语移到动词后面时，{k:ne} … {k:que} 可以直接限定这个后置主语（如 Ne restent que quelques places）。",
+          "formula": [
+            "正式书面倒装：{k:Ne} + 不及物动词 + {k:que} + 后置主语"
+          ],
+          "ex": [
+            [
+              "{k:Ne} restent {k:que} quelques places pour la représentation de samedi.",
+              "周六的演出只剩几个座位。",
+              "书面倒装：主语 quelques places 移至动词后，可用 ne … que 限定"
+            ],
+            [
+              "Après l'incendie, {k:ne} subsistent {k:que} des ruines.",
+              "大火过后，只剩废墟。",
+              "正式书面语中不及物动词主谓倒装"
+            ]
+          ]
+        },
+        {
+          "id": "rest-ni-subject-agree",
+          "tier": "detail",
+          "group": "书面与语式细节",
+          "h": "Ni A ni B 作主语的动词单复数与 pas de X ni de Y 切换",
+          "text": "当两个单数名词由 {k:Ni} A {k:ni} B 构成主语时，动词通常用复数（表示两者并列排除，如 Ni Paul ni Marie ne viendront）；如果两项在语义上互斥、本来至多发生其一（如 Ni l'un ni l'autre ne sera élu président），书面语也可用单数。另外，作宾语时 ni X ni Y 与 pas de X ni de Y 意思等价，可按语体切换（详见 B2「否定的细节」）。",
+          "formula": [
+            "{k:Ni} A {k:ni} B + {k:ne} + 复数动词（并列排除，最常见）/ 单数动词（互斥二选一，书面）"
+          ],
+          "ex": [
+            [
+              "{k:Ni} Paul {k:ni} Marie {k:ne} viendront demain.",
+              "保罗和玛丽明天都不会来。",
+              "并列排除两人 → 动词常用复数 viendront"
+            ],
+            [
+              "{k:Ni} l'un {k:ni} l'autre {k:ne} sera élu président.",
+              "他们俩谁也不会当选总统。",
+              "总统仅有一席（互斥）→ 书面可用单数 sera"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "ne … que、ne … pas、ni … ni 后的冠词",
+          "title": "ne … que、ne … pas、ni … ni 速查表",
+          "role": "quickref",
           "headers": [
             "结构",
             "意思",
@@ -5632,13 +6409,13 @@
             [
               "{k:ne} … {k:ni} … {k:ni}",
               "既不……也不",
-              "省略 du / des",
+              "省略不定 / 部分冠词",
               "Il {k:ne} boit {k:ni} vin {k:ni} bière."
             ],
             [
               "{k:ne} … {k:ni} … {k:ni}（定冠词）",
               "既不……也不",
-              "保留 le / la",
+              "保留 le / la / les",
               "Il {k:n'}aime {k:ni} le vin {k:ni} la bière."
             ]
           ]
@@ -5648,32 +6425,134 @@
         {
           "wrong": "Il ne boit que de thé.",
           "right": "Il {k:ne} boit {k:que} {p:du} thé.",
-          "why": "把 ne … que 当成否定，按「否定 → de」去改冠词。ne … que 是肯定的「只」，冠词保持不变。",
-          "tag": "t0"
+          "why": "把 ne … que 当成否定句，按「否定变 de」改了冠词。ne … que 表肯定的「只」，部分冠词保持不变。",
+          "tag": "rest-ne-que-article"
         },
         {
           "wrong": "Je n'aime pas ni le jazz ni le rap.",
           "right": "Je {k:n'}aime {k:ni} le jazz {k:ni} le rap.",
-          "why": "ni … ni 本身就是否定，不能再加 pas。",
-          "tag": "t1"
+          "why": "在 ni … ni 里又保留了 pas。ni … ni 本身就与 ne 构成否定，不能再加 pas。",
+          "tag": "rest-ni-ni-basic"
         },
         {
           "wrong": "Il ne mange ni de la viande ni du poisson.",
           "right": "Il {k:ne} mange {k:ni} viande {k:ni} poisson.",
-          "why": "ni 后面要去掉部分冠词和不定冠词。",
-          "tag": "t2"
+          "why": "在 ni 后保留了部分冠词。ni 后面要省去不定冠词和部分冠词（也不改成 de），定冠词才保留。",
+          "tag": "rest-ni-ni-article"
         },
         {
-          "wrong": "Ne viennent que mes parents.",
-          "right": "{k:Seuls} mes parents viennent. / Il {k:n'}y a {k:que} mes parents {k:qui} viennent.",
-          "why": "ne … que 不能限定主语。限定主语用 seul，或者 il n'y a que … qui。",
-          "tag": "t3"
+          "wrong": "Parmi mes amis, que Julien ne travaille le dimanche.",
+          "right": "{k:Seul} Julien travaille le dimanche parmi mes amis. / Parmi mes amis, {k:il n'y a que} Julien {k:qui} travaille le dimanche.",
+          "why": "想把 ne … que 硬拆去限定放在动词前的主语。限定动词前的主语须改用前置配合的 seul(e)(s) 或 il n'y a que … qui。",
+          "tag": "rest-subject-seul"
         }
       ],
-      "exceptions": [
-        "ne … que 可以和 plus、jamais 连用：Il ne reste plus que deux places（只剩两个座位了）。",
-        "ne … pas que = 不只是：Il n'y a pas que l'argent dans la vie。",
-        "sans … ni … ：sans sucre ni lait（不加糖也不加奶）。"
+      "pairs": [
+        {
+          "a": "Ce boulanger ne vend pas de pain complet.",
+          "b": "Ce boulanger ne vend que du pain complet.",
+          "d": "ne … pas 是否定，部分冠词改用 de；ne … que 表「只」，不是否定，部分冠词 du 保持不变",
+          "tag": "rest-ne-que-article"
+        },
+        {
+          "a": "Je n'aime ni le poisson ni la viande.",
+          "b": "Je ne mange ni poisson ni viande.",
+          "d": "aimer 后本来用定冠词（le / la），在 ni 后保留；manger 后本来用部分冠词（du / de la），在 ni 后省去",
+          "tag": "rest-ni-ni-article"
+        },
+        {
+          "a": "Il ne lit que ce journal le dimanche.",
+          "b": "Il ne lit ce journal que le dimanche.",
+          "d": "que 紧放在被限定成分前：前句限定 ce journal（周日只看这份报），后句限定 le dimanche（这份报只在周日看）",
+          "tag": "rest-ne-que-pos"
+        },
+        {
+          "a": "Claire n'a invité que Thomas.",
+          "b": "Seule Claire a invité Thomas.",
+          "d": "ne … que 限定宾语 Thomas（只请了托马斯）；要限定动词前的主语（仅克莱尔请了托马斯），改用配合的 Seule",
+          "tag": "rest-subject-seul"
+        }
+      ],
+      "tagAliases": {
+        "r0": "rest-ne-que-pos",
+        "r1": "rest-ne-faire-que",
+        "r2": "rest-ni-ni-basic",
+        "t0": "rest-ne-que-article",
+        "t1": "rest-ni-ni-basic",
+        "t2": "rest-ni-ni-article",
+        "t3": "rest-subject-seul"
+      },
+      "drillPatches": [
+        { "match": "Elle ne mange pas de viande, elle ne mange que des légumes.", "g": "rest-ne-que-pos" },
+        { "match": "Ce magasin n'ouvre que le matin.", "g": "rest-ne-que-pos" },
+        { "match": "Elle ne travaille que trois jours par semaine.", "g": "rest-ne-que-pos" },
+        { "match": "Pendant notre séjour à Lisbonne, nous n'avons visité que deux musées.", "g": "rest-ne-que-pos" },
+        { "match": "Le vol a été retardé, mais nous n'avons attendu que vingt minutes.", "g": "rest-ne-que-pos" },
+        { "match": "Au marché, Damien n'a que pris des fraises et des cerises.", "g": "rest-ne-que-pos" },
+        { "match": "Ce train s'arrête seulement à Dijon.", "g": "rest-ne-que-pos" },
+        { "match": "Seul Marc connaît la réponse.", "g": "rest-subject-seul" },
+        { "match": "Il ne fait que se plaindre.", "g": "rest-ne-faire-que" },
+        { "match": "Seules les personnes inscrites peuvent entrer dans la salle.", "g": "rest-subject-seul" },
+        { "match": "Ce tarif réduit s'applique uniquement aux étudiants de moins de vingt-six ans.", "g": "rest-ne-faire-que" },
+        { "match": "Depuis ce matin, les enfants ne font que rire dans le jardin.", "g": "rest-ne-faire-que" },
+        { "match": "Pendant toute la réunion, le directeur n'a fait que répéter les mêmes chiffres.", "g": "rest-ne-faire-que" },
+        { "match": "Ce téléphone sonne sans arrêt.", "g": "rest-ne-faire-que" },
+        { "match": "Il ne boit ni vin ni bière.", "g": "rest-ni-ni-basic" },
+        { "match": "Ni mon père ni ma mère ne parlent anglais.", "g": "rest-ni-ni-basic" },
+        { "match": "Il est parti sans dire au revoir ni merci.", "g": "rest-sans-ni-and-combos" },
+        { "match": "À cause de la grève, ni les bus ni les tramways ne circulent aujourd'hui.", "g": "rest-ni-ni-basic" },
+        { "match": "Ni Hélène ni Benoît connaissent le code de l'immeuble.", "g": "rest-ni-ni-basic" },
+        { "match": "Lucas n'aime pas le bruit. Lucas n'aime pas la foule.", "g": "rest-ni-ni-basic" },
+        { "match": "Il ne reste que du pain et un peu de fromage.", "g": "rest-ne-que-article" },
+        { "match": "Au petit déjeuner, ma grand-mère ne boit que de la tisane.", "g": "rest-ne-que-article" },
+        { "match": "Après sa séance de sport, Nadia ne boit que de l'eau fraîche.", "g": "rest-ne-que-article" },
+        { "match": "Nous n'avons pas de billets pour samedi, il ne reste que des places pour dimanche.", "g": "rest-ne-que-article" },
+        { "match": "Dans le réfrigérateur, il n'y a que de lait et deux œufs.", "g": "rest-ne-que-article" },
+        { "match": "Dans cette librairie, on ne vend que des ouvrages d'occasion.", "g": "rest-ne-que-article" },
+        { "match": "Je n'aime ni le thé ni le café.", "g": "rest-ni-ni-basic" },
+        { "match": "Nous n'avons vu ni Pierre ni Sophie à la conférence.", "g": "rest-ni-ni-basic" },
+        { "match": "Ce candidat ne veut ni déménager ni travailler le week-end.", "g": "rest-ni-ni-basic" },
+        { "match": "Cet appartement n'est ni trop grand ni trop cher.", "g": "rest-ni-ni-basic" },
+        { "match": "À Paris, mon cousin ne possède pas ni voiture ni vélo.", "g": "rest-ni-ni-basic" },
+        { "match": "Cette salle n'a ni fenêtre ni climatisation.", "g": "rest-ni-ni-basic" },
+        { "match": "Ce gâteau ne contient ni farine ni œufs.", "g": "rest-ni-ni-article" },
+        { "match": "Mes voisins ne supportent ni le froid ni la pluie.", "g": "rest-ni-ni-article" },
+        { "match": "Dans ce village isolé, il n'y a ni pharmacie ni boulangerie.", "g": "rest-ni-ni-article" },
+        { "match": "Je prends mon café nature : je ne mets ni sucre ni lait.", "g": "rest-ni-ni-article" },
+        { "match": "Pour cette recette, on n'utilise ni de beurre ni de crème.", "drop": true },
+        { "match": "Cette touriste ne connaît ni le quartier ni la langue.", "g": "rest-ni-ni-article" },
+        { "match": "Il n'a pas de temps. Il n'a pas d'argent.", "g": "rest-ni-ni-article" },
+        { "match": "Il n'y a que toi qui me comprends.", "g": "rest-subject-seul" },
+        { "match": "Seule la bibliothécaire a la clé de la réserve.", "g": "rest-subject-seul" },
+        { "match": "Dans cette équipe, il n'y a que Samira qui parle japonais.", "g": "rest-subject-seul" },
+        { "match": "Seuls les membres du club ont accès à la piscine.", "g": "rest-subject-seul" },
+        { "match": "Parmi tous mes amis, que Julien ne travaille le dimanche.", "g": "rest-subject-seul" },
+        { "match": "Seul mon frère habite encore à Lyon.", "g": "rest-subject-seul" },
+        { "match": "Pendant l'hiver, le musée n'ouvre que le samedi et le dimanche ; en semaine, il reste fermé.", "g": "rest-ne-que-pos" },
+        { "match": "Dans ce restaurant végétarien, on ne sert que des légumes de saison.", "g": "rest-ne-que-article" },
+        { "match": "Seule la directrice peut signer ce type de document.", "g": "rest-subject-seul" },
+        { "match": "Il n'y a que les abonnés qui ont accès à cette rubrique.", "g": "rest-subject-seul" },
+        { "match": "Je n'ai ni le temps ni l'envie de me disputer avec lui.", "g": "rest-ni-ni-basic" },
+        { "match": "Elle ne fait que répéter les mêmes arguments depuis le début de la réunion.", "g": "rest-ne-faire-que" },
+        { "match": "Je ne connais ni son nom ni son adresse.", "g": "rest-ni-ni-basic" },
+        { "match": "Nous ne partirons qu'après la réunion du conseil.", "g": "rest-ne-que-pos" },
+        { "match": "Seuls les étudiants inscrits pourront passer l'examen.", "g": "rest-subject-seul" },
+        { "match": "Il ne mange que de la viande blanche.", "g": "rest-ne-que-article" },
+        { "match": "Je n'ai pas ni le temps ni l'argent pour ce voyage.", "drop": true },
+        { "match": "Ce marché ne propose ni des fruits ni légumes bio.", "g": "rest-ni-ni-article" },
+        { "match": "Il a seulement deux semaines de congé cette année.", "g": "rest-ne-que-pos" },
+        { "match": "Paul ne viendra pas. Marie ne viendra pas non plus.", "g": "rest-ni-ni-basic" },
+        { "match": "Je n'ai que dix euros sur moi.", "g": "rest-ne-que-pos" },
+        { "match": "Elle n'a lu que deux chapitres.", "g": "rest-ne-que-pos" },
+        { "match": "Nous ne partirons qu'en juillet.", "g": "rest-ne-que-pos" },
+        { "match": "Elle ne fait que travailler.", "g": "rest-ne-faire-que" },
+        { "match": "Je n'aime ni le jazz ni le rap.", "g": "rest-ni-ni-basic" },
+        { "match": "Ni Paul ni Marie ne sont venus.", "g": "rest-ni-ni-basic" },
+        { "match": "Il ne boit que du thé.", "g": "rest-ne-que-article" },
+        { "match": "Il ne mange ni viande ni poisson.", "g": "rest-ni-ni-article" },
+        { "match": "Seul Paul a répondu à la question.", "g": "rest-subject-seul" },
+        { "match": "Il n'y a que toi qui puisses m'aider.", "g": "rest-il-ny-a-que-mood" },
+        { "match": "Le matin, il ne boit que du thé.", "g": "rest-ne-que-article" }
       ]
     },
     "indefinis": {

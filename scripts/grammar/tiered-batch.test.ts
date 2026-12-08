@@ -3,7 +3,8 @@
  * batch 2 (tense-b1: conditionnel, cond-incertain, subjonctif, plus-que-parfait, gerondif, modaux),
  * batch 3 (tense-b2: cond-passe, futur-anterieur, subj-indicatif, subj-passe, participe-present, infinitif, passe-simple),
  * batch 4 (determiner: art-gender, contraction, adj-agree, partitif, pluriel, adj-place, accord-pp, proportion, articles-nuances),
- * and batch 5 (pronoun: poss-dem, toniques, pronoms-objet, y-en, pronominaux, relatifs, double-pronoms, indefinis, relatifs-composes).
+ * batch 5 (pronoun: poss-dem, toniques, pronoms-objet, y-en, pronominaux, relatifs, double-pronoms, indefinis, relatifs-composes),
+ * and batch 6 (syntax-1: negation, cest-ilest, passif, interrogation, restriction, passif-autres, negation-nuances).
  * Checks tiered invariants, strict attachment, drill drop rate <= 10%, absolute-word whitelist, cross-point consistency,
  * and every conjugation/morphological table cell in public/atlas/grammar.json directly against public/atlas/conj.json,
  * conjugation helpers (agree, imperatifForm, participePresentForm, isAspiratedH, startsWithFrenchVowel),
@@ -16,6 +17,8 @@ import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
 import { agree, imperatifForm, isAspiratedH, participePresentForm, startsWithFrenchVowel, type ConjVerb } from "../../src/lib/conjugation.ts";
 import { GRAMMAR_TIERS, type GrammarData, type GrammarPoint } from "../../src/lib/grammar.ts";
+import { DISCOURSE_EXERCISES } from "../../src/lib/grammar-discourse.ts";
+import { GRAMMAR_SPRINT_BANK } from "../../src/lib/grammar-sprint.ts";
 import { checkTieredDrills, checkTieredPoint, type DrillPatch } from "./tiered.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -3899,4 +3902,699 @@ test("pronoun batch quality guards: zero absolute wording across all fields, E2E
   }
   assert.ok(matMap.get("mat-relatifs")!.includes("duquel") && rcJson.includes("rc-prep-phrase-duquel"), "mat-relatifs ↔ relatifs-composes prep+de alignment");
   assert.ok(matMap.get("mat-pronoms-ordre")!.includes("m'y") && dpJson.includes("dp-imp-my-ty-rare"), "mat-pronoms-ordre ↔ double-pronoms m'y/t'y alignment");
+});
+
+// ---------------- Batch 6 (syntax-1) ----------------
+
+const BATCH_6 = [
+  "negation",
+  "cest-ilest",
+  "passif",
+  "interrogation",
+  "restriction",
+  "passif-autres",
+  "negation-nuances",
+] as const;
+
+const BATCH_6_LEVELS: Record<(typeof BATCH_6)[number], "A1" | "B1" | "B2"> = {
+  negation: "A1",
+  "cest-ilest": "A1",
+  passif: "B1",
+  interrogation: "B1",
+  restriction: "B1",
+  "passif-autres": "B2",
+  "negation-nuances": "B2",
+};
+
+function assertNeElision(neTok: string, nextWord: string, ctx: string): void {
+  const shouldElide = startsWithFrenchVowel(nextWord) && !isAspiratedH(nextWord);
+  assert.equal(
+    neTok.toLowerCase(),
+    shouldElide ? "n'" : "ne",
+    `${ctx}: expected « ${shouldElide ? "n'" : "ne"} » before « ${nextWord} », got « ${neTok} »`,
+  );
+}
+
+function assertInversionT(verb: string, pron: string, actualToken: string, ctx: string): void {
+  const p = pron.toLowerCase();
+  const isThirdSg = p === "il" || p === "elle" || p === "on";
+  const needsT = isThirdSg && /[eac]$/i.test(verb);
+  const expected = needsT ? `${verb}-t-${pron}` : `${verb}-${pron}`;
+  assert.equal(actualToken.toLowerCase(), expected.toLowerCase(), `${ctx}: inversion spelling mismatch`);
+  if (isThirdSg && /[td]$/i.test(verb)) {
+    assert.ok(!actualToken.toLowerCase().includes("-t-"), `${ctx}: verb ending in -t/-d must not insert -t-: ${actualToken}`);
+  }
+}
+
+for (const id of BATCH_6) {
+  test(`syntax-1 (${id}): tiered structure, exact level, strict attachment, 1 quickref, 3 tiers, unique examples, drop <= 10%, alias drill guard`, () => {
+    const p = pointOf(id);
+    const base = baselinePoints.find((x) => x.id === id)!;
+    assert.equal(p.format, "tiered");
+    assert.equal(p.category, "syntax");
+    assert.equal(p.level, BATCH_6_LEVELS[id]);
+    assert.deepEqual(checkTieredPoint(p, { rules: base.rules.length, traps: base.traps.length }), []);
+    assert.deepEqual(checkTieredDrills(p, p.drills), []);
+
+    // motto <= 60 chars, decide 2..6 steps, no {} in walk.s or pairs[].a/b
+    assert.ok(p.motto && p.motto.length <= 60 && stripMarks(p.motto).length <= 60, `${id}: motto length > 60`);
+    assert.ok(p.decide && p.decide.length >= 2 && p.decide.length <= 6, `${id}: decide step count out of [2, 6]`);
+    if (p.walk?.s) assert.doesNotMatch(p.walk.s, /[{}]/, `${id}: walk.s contains brace marks`);
+    for (const pr of p.pairs ?? []) {
+      assert.doesNotMatch(pr.a, /[{}]/, `${id}: pair.a contains brace marks`);
+      assert.doesNotMatch(pr.b, /[{}]/, `${id}: pair.b contains brace marks`);
+    }
+
+    // exactly 1 quickref table
+    const quickrefs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(quickrefs.length, 1, `${id}: expected 1 quickref table, got ${quickrefs.length}`);
+
+    // strict attachment: every non-quickref table, pitfall, and pair hangs under a concrete rule id
+    const ruleIds = new Set(p.rules.map((r) => r.id));
+    for (const t of p.tables ?? []) {
+      if (t.role !== "quickref") {
+        assert.ok(t.tag && ruleIds.has(t.tag), `${id}: table « ${t.title} » must attach to a rule id via tag`);
+      }
+    }
+    for (const pf of p.pitfalls ?? []) {
+      assert.ok(pf.tag && ruleIds.has(pf.tag), `${id}: pitfall « ${pf.wrong} » must attach to a rule id via tag`);
+    }
+    for (const pr of p.pairs ?? []) {
+      assert.ok(pr.tag && ruleIds.has(pr.tag), `${id}: pair « ${pr.a} » must attach to a rule id via tag`);
+    }
+
+    // every tagAliases target must carry >= 1 drill (no 0-drill zombie target)
+    for (const [alias, target] of Object.entries(p.tagAliases ?? {})) {
+      const count = p.drills.filter((d) => d.g === target).length;
+      assert.ok(count >= 1, `${id}: tagAlias ${alias} -> ${target} has 0 drills`);
+    }
+
+    // all 3 tiers non-empty, no ①-⑧ in rule text, >= 2 unique examples per rule
+    for (const tier of GRAMMAR_TIERS) {
+      assert.ok(p.rules.some((r) => r.tier === tier), `${id}: tier ${tier} is empty`);
+    }
+    const seenEx = new Set<string>();
+    for (const r of p.rules) {
+      assert.doesNotMatch(r.text, /[①②③④⑤⑥⑦⑧]/, `${id} ${r.id}: circled number in rule text`);
+      assert.ok(r.ex.length >= 2, `${id} ${r.id}: needs >= 2 examples`);
+      for (const ex of r.ex) {
+        const plain = stripMarks(ex[0]).trim();
+        assert.ok(!seenEx.has(plain), `${id}: duplicate example « ${plain} »`);
+        seenEx.add(plain);
+      }
+    }
+
+    // drop rate <= 10% computed from enrich drillPatches
+    const patches = (enrichA1A2[id] ?? enrichB1[id] ?? enrichB2[id])?.drillPatches ?? [];
+    assert.ok(patches.length > 0, `${id}: missing drillPatches`);
+    const dropped = patches.filter((x) => x.drop === true).length;
+    const origCount = patches.length;
+    assert.equal(p.drills.length, origCount - dropped, `${id}: kept drills should equal patches - dropped`);
+    assert.ok(dropped <= Math.floor(origCount * 0.1), `${id}: dropped ${dropped}/${origCount} exceeds 10%`);
+  });
+}
+
+test("syntax-1 tables vs conj.json & Lexique383: negation both tables cell by cell", () => {
+  const p = pointOf("negation");
+  assert.equal(p.tables!.length, 2);
+
+  // T0: Quickref (7x5) — verify simple tense, compound tense (pre-pp vs post-pp), infinitive (pre-inf vs post-inf), elision, and conj.json forms
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "否定词位置速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 7);
+  const etre = conjByInf("être");
+  const avoir = conjByInf("avoir");
+
+  const qrSpecs: readonly {
+    neg2: string;
+    pos: "pre" | "post";
+    person: number;
+    inf: string;
+    aux: "avoir" | "être";
+    tailSimple?: string;
+    tailComp?: string;
+    tailInf?: string;
+  }[] = [
+    { neg2: "pas", pos: "pre", person: 0, inf: "sortir", aux: "être" },
+    { neg2: "jamais", pos: "pre", person: 2, inf: "mentir", aux: "avoir" },
+    { neg2: "plus", pos: "pre", person: 2, inf: "travailler", aux: "avoir" },
+    { neg2: "rien", pos: "pre", person: 0, inf: "voir", aux: "avoir" },
+    { neg2: "personne", pos: "post", person: 0, inf: "voir", aux: "avoir" },
+    { neg2: "aucune", pos: "post", person: 0, inf: "avoir", aux: "avoir", tailSimple: " idée", tailComp: " réponse", tailInf: " idée" },
+    { neg2: "nulle part", pos: "post", person: 0, inf: "aller", aux: "être" },
+  ];
+
+  qr.rows.forEach((row, i) => {
+    assert.equal(row.length, 5);
+    const sp = qrSpecs[i];
+    const v = conjByInf(sp.inf);
+    const auxForm = (sp.aux === "être" ? etre : avoir).f.pres[sp.person];
+
+    // Col 2: simple tense
+    const simpleClean = stripMarks(row[2]).trim();
+    const sm = /^(Je|Il|Elle)\s+(ne\s+|n')([a-zà-ÿ]+)\s+(.+)\.$/.exec(simpleClean);
+    assert.ok(sm, `negation qr R${i}C2 parse failed: ${simpleClean}`);
+    assert.equal(PERSON_BY_SUBJ[sm[1].toLowerCase()], sp.person);
+    assertNeElision(sm[2].trim(), sm[3], `negation qr R${i}C2`);
+    assert.equal(sm[3], v.f.pres[sp.person], `negation qr R${i}C2 verb mismatch`);
+    assert.equal(sm[4], `${sp.neg2}${sp.tailSimple ?? ""}`, `negation qr R${i}C2 neg2 mismatch`);
+
+    // Col 3: compound tense (pre-pp vs post-pp ordering directly checked on actual cell)
+    const compClean = stripMarks(row[3]).trim();
+    const cm = /^(Je|Il|Elle)\s+(ne\s+|n')([a-zà-ÿ]+)\s+(.+)\.$/.exec(compClean);
+    assert.ok(cm, `negation qr R${i}C3 parse failed: ${compClean}`);
+    assertNeElision(cm[2].trim(), cm[3], `negation qr R${i}C3`);
+    assert.equal(cm[3], auxForm, `negation qr R${i}C3 aux mismatch`);
+    const expectedCompRest =
+      sp.pos === "pre" ? `${sp.neg2} ${v.pp}` : `${v.pp} ${sp.neg2}${sp.tailComp ?? ""}`;
+    assert.equal(cm[4], expectedCompRest, `negation qr R${i}C3 order mismatch`);
+
+    // Col 4: infinitive (pre-inf vs post-inf ordering directly checked on actual cell)
+    const infClean = stripMarks(row[4]).trim();
+    if (sp.pos === "pre") {
+      assert.equal(infClean, `ne ${sp.neg2} ${sp.inf}`, `negation qr R${i}C4 pre-inf order`);
+    } else {
+      const im = /^(ne\s+|n')([a-zà-ÿ]+)\s+(.+)$/.exec(infClean);
+      assert.ok(im, `negation qr R${i}C4 parse failed: ${infClean}`);
+      assertNeElision(im[1].trim(), im[2], `negation qr R${i}C4`);
+      assert.equal(im[2], sp.inf, `negation qr R${i}C4 inf mismatch`);
+      assert.equal(im[3], `${sp.neg2}${sp.tailInf ?? ""}`, `negation qr R${i}C4 post-inf order`);
+    }
+    assertVerbInf(sp.inf, `negation qr R${i} inf`);
+  });
+
+  // T1: Pronoun + negation order table (5x3)
+  const pronTbl = p.tables!.find((t) => t.title === "代词与否定的语序")!;
+  assert.ok(pronTbl);
+  assert.equal(pronTbl.rows.length, 5);
+  const voir = conjByInf("voir");
+  assert.equal(stripMarks(pronTbl.rows[0][2]), `Je ne le ${voir.f.pres[0]} pas.`);
+  assert.equal(stripMarks(pronTbl.rows[1][2]), `Je ne l'${avoir.f.pres[0]} pas ${voir.pp}.`);
+  assert.equal(stripMarks(pronTbl.rows[2][2]), `Je ${conjByInf("préférer").f.pres[0]} ne pas le ${voir.i}.`);
+  assert.equal(stripMarks(pronTbl.rows[3][2]), `Je ne ${conjByInf("aller").f.pres[0]} pas le ${voir.i}.`);
+  assert.equal(stripMarks(pronTbl.rows[4][2]), `Ne le ${imperatifForm(conjByInf("regarder"), 1)} pas !`);
+});
+
+test("syntax-1 tables vs conj.json & Lexique383: cest-ilest all 3 tables cell by cell", () => {
+  const p = pointOf("cest-ilest");
+  assert.equal(p.tables!.length, 3);
+  const etre = conjByInf("être");
+  const avoir = conjByInf("avoir");
+  const faire = conjByInf("faire");
+
+  // T0: Quickref (6x4)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "c'est / il est / il y a / il fait 速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 6);
+  assert.equal(stripMarks(qr.rows[0][3]), `Il y ${avoir.f.pres[2]} un chat dans le jardin.`);
+  assertDetNoun("un", "chat", "cest-ilest qr R0");
+  assert.equal(stripMarks(qr.rows[1][3]), `C'${etre.f.pres[2]} le chat de Marie.`);
+  assert.equal(stripMarks(qr.rows[2][3]), `Il ${etre.f.pres[2]} noir et blanc.`);
+  assertAdj("noir", "m", "s", "cest-ilest qr R2 noir");
+  assertAdj("blanc", "m", "s", "cest-ilest qr R2 blanc");
+  const r3m = /^(Les)\s+([a-zà-ÿ]+),\s+c'est\s+([a-zà-ÿ]+)\.$/.exec(stripMarks(qr.rows[3][3]));
+  assert.ok(r3m, `cest-ilest qr R3 parse failed: ${qr.rows[3][3]}`);
+  assertDetNoun(r3m[1], r3m[2], "cest-ilest qr R3");
+  assertAdj(r3m[3], "m", "s", "cest-ilest qr R3 masc sg comment adj");
+  assert.equal(stripMarks(qr.rows[4][3]), `Il ${etre.f.pres[2]} midi.`);
+  assert.equal(stripMarks(qr.rows[5][3]), `Il ${faire.f.pres[2]} beau.`);
+
+  // T1: Job & nationality (6x3)
+  const jobTbl = p.tables!.find((t) => t.title === "职业和国籍：加不加冠词")!;
+  assert.ok(jobTbl);
+  assert.equal(jobTbl.rows.length, 6);
+  assert.equal(stripMarks(jobTbl.rows[0][1]), `Il ${etre.f.pres[2]} médecin.`);
+  assert.equal(stripMarks(jobTbl.rows[1][1]), `C'${etre.f.pres[2]} un médecin.`);
+  assert.equal(stripMarks(jobTbl.rows[2][1]), `C'${etre.f.pres[2]} un excellent médecin.`);
+  assertAdj("excellent", "m", "s", "cest-ilest jobTbl R2");
+  assert.equal(stripMarks(jobTbl.rows[3][1]), `C'${etre.f.pres[2]} le médecin de ma mère.`);
+  assert.equal(stripMarks(jobTbl.rows[4][1]), `Il ${etre.f.pres[2]} professeur de maths.`);
+  const r5 = stripMarks(jobTbl.rows[5][1]);
+  assert.equal(r5, `Elle ${etre.f.pres[2]} française. / C'${etre.f.pres[2]} une Française.`);
+  assertAdj("française", "f", "s", "cest-ilest jobTbl R5 adj");
+  assertNom("française", "f", "s", "cest-ilest jobTbl R5 noun");
+
+  // T2: Adj + infinitive de vs à (3x4)
+  const infTbl = p.tables!.find((t) => t.title === "形容词 + 不定式：de 还是 à")!;
+  assert.ok(infTbl);
+  assert.equal(infTbl.rows.length, 3);
+  assertVerbInf("traduire", "cest-ilest infTbl traduire");
+  assert.equal(stripMarks(infTbl.rows[0][3]), `Il ${etre.f.pres[2]} difficile de traduire ce texte.`);
+  assert.equal(stripMarks(infTbl.rows[1][3]), `Ce texte ? C'${etre.f.pres[2]} difficile à traduire.`);
+  assert.equal(stripMarks(infTbl.rows[2][3]), `C'${etre.f.pres[2]} difficile de traduire ce texte.`);
+});
+
+test("syntax-1 tables vs conj.json: passif 7-row tense quickref cell by cell", () => {
+  const p = pointOf("passif");
+  assert.equal(p.tables!.length, 1);
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "被动语态各时态速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 7);
+
+  const publier = conjByInf("publier");
+  const etre = conjByInf("être");
+  const avoir = conjByInf("avoir");
+  const aller = conjByInf("aller");
+
+  const expectedRows: readonly [string, string][] = [
+    [`On ${publier.f.pres[2]} le rapport.`, `Le rapport ${etre.f.pres[2]} ${publier.pp}.`],
+    [`On ${avoir.f.pres[2]} ${publier.pp} le rapport.`, `Le rapport ${avoir.f.pres[2]} ${etre.pp} ${publier.pp}.`],
+    [`On ${publier.f.imp[2]} le rapport.`, `Le rapport ${etre.f.imp[2]} ${publier.pp}.`],
+    [`On ${publier.f.fut[2]} le rapport.`, `Le rapport ${etre.f.fut[2]} ${publier.pp}.`],
+    [`On ${publier.f.cond[2]} le rapport.`, `Le rapport ${etre.f.cond[2]} ${publier.pp}.`],
+    [`Il faut qu'on ${publier.f.subj[2]} le rapport.`, `Il faut que le rapport ${etre.f.subj[2]} ${publier.pp}.`],
+    [`On ${aller.f.pres[2]} ${publier.i} le rapport.`, `Le rapport ${aller.f.pres[2]} ${etre.i} ${publier.pp}.`],
+  ];
+  qr.rows.forEach((row, i) => {
+    assert.equal(row.length, 3);
+    assert.equal(stripMarks(row[1]).trim(), expectedRows[i][0], `passif qr R${i} active mismatch`);
+    assert.equal(stripMarks(row[2]).trim(), expectedRows[i][1], `passif qr R${i} passive mismatch`);
+  });
+});
+
+test("syntax-1 tables vs conj.json & Lexique383: passif-autres both tables cell by cell", () => {
+  const p = pointOf("passif-autres");
+  assert.equal(p.tables!.length, 2);
+  const etre = conjByInf("être");
+  const avoir = conjByInf("avoir");
+
+  // T0: Quickref (5x4)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "被动替代结构速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 5);
+  assert.equal(stripMarks(qr.rows[0][3]), `On ${avoir.f.pres[2]} ${conjByInf("voler").pp} ma voiture.`);
+  assert.equal(qr.rows[1][2], "不能带 par");
+  assert.equal(stripMarks(qr.rows[1][3]), `Ce vin se ${conjByInf("boire").f.pres[2]} frais.`);
+  assert.equal(stripMarks(qr.rows[2][3]), `Elle s'${etre.f.pres[2]} ${conjByInf("faire").pp} couper les cheveux.`);
+  assert.equal(stripMarks(qr.rows[3][3]), `Il s'${etre.f.pres[2]} ${conjByInf("laisser").pp} convaincre.`);
+  assert.equal(stripMarks(qr.rows[4][3]), `Elle s'${etre.f.pres[2]} ${conjByInf("voir").pp} refuser un visa.`);
+
+  // T1: High-frequency pronominal passives (7x3)
+  const prTbl = p.tables!.find((t) => t.title === "代动式被动的高频说法")!;
+  assert.ok(prTbl);
+  assert.equal(prTbl.rows.length, 7);
+  const expectedVerbs: readonly [readonly string[], string][] = [
+    [["vendre"], `Ce livre se ${conjByInf("vendre").f.pres[2]} bien.`],
+    [["dire"], `Ça ne se ${conjByInf("dire").f.pres[2]} pas en français.`],
+    [["manger", "boire"], `Ce vin se ${conjByInf("boire").f.pres[2]} frais.`],
+    [
+      ["prononcer", "écrire"],
+      `Ce nom se ${conjByInf("prononcer").f.pres[2]} facilement. / Ce mot s'${conjByInf("écrire").f.pres[2]} avec deux l.`,
+    ],
+    [["voir"], `Ça se ${conjByInf("voir").f.pres[2]} tout de suite.`],
+    [["faire"], `Ça ne se ${conjByInf("faire").f.pres[2]} pas !`],
+    [["trouver"], `La gare se ${conjByInf("trouver").f.pres[2]} au centre.`],
+  ];
+  prTbl.rows.forEach((row, i) => {
+    assert.equal(row.length, 3);
+    const [infs, expectedEx] = expectedVerbs[i];
+    const parts = stripMarks(row[0]).split("/").map((s) => s.trim());
+    assert.equal(parts.length, infs.length, `passif-autres prTbl R${i}C0 count`);
+    parts.forEach((part, j) => {
+      const m = /^(se\s+|s')([a-zà-ÿ]+)$/i.exec(part);
+      assert.ok(m, `passif-autres prTbl R${i}C0 parse failed: ${part}`);
+      assert.equal(m[2], infs[j]);
+      assert.equal(m[1], reflPrefix(2, m[2]), `passif-autres prTbl R${i}C0 refl elision for ${m[2]}`);
+      assertVerbInf(m[2], `passif-autres prTbl R${i}C0`);
+    });
+    assert.equal(stripMarks(row[2]).trim(), expectedEx, `passif-autres prTbl R${i}C2 mismatch`);
+  });
+});
+
+test("syntax-1 tables vs conj.json, contraction, relatifs-composes & Lexique383: interrogation all 3 tables cell by cell", () => {
+  const p = pointOf("interrogation");
+  assert.equal(p.tables!.length, 3);
+
+  // T0: Quickref (5x3)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "问人、问物的疑问代词速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 5);
+  assert.equal(stripMarks(qr.rows[0][1]), `Qui / Qui est-ce qui ${conjByInf("venir").f.pres[2]} ?`);
+  assert.equal(
+    stripMarks(qr.rows[0][2]),
+    `Qu'est-ce qui se ${conjByInf("passer").f.pres[2]} ? / Que se ${conjByInf("passer").f.pres[2]}-t-il ?（正式）`,
+  );
+  assert.equal(stripMarks(qr.rows[1][1]), `Qui ${conjByInf("voir").f.pres[1]}-tu ? / Qui est-ce que tu ${conjByInf("voir").f.pres[1]} ?`);
+  assert.equal(stripMarks(qr.rows[1][2]), `Que ${conjByInf("faire").f.pres[1]}-tu ? / Qu'est-ce que tu ${conjByInf("faire").f.pres[1]} ?`);
+  assert.equal(stripMarks(qr.rows[2][1]), `À qui ${conjByInf("parler").f.pres[1]}-tu ?`);
+  assert.equal(stripMarks(qr.rows[2][2]), `De quoi ${conjByInf("parler").f.pres[4]}-vous ?`);
+  assert.equal(stripMarks(qr.rows[3][1]), `Tu ${conjByInf("voir").f.pres[1]} qui ?`);
+  assert.equal(stripMarks(qr.rows[3][2]), `Tu ${conjByInf("faire").f.pres[1]} quoi ?`);
+  assert.equal(stripMarks(qr.rows[4][1]), `Je me ${conjByInf("demander").f.pres[0]} qui ${conjByInf("venir").f.pres[2]}.`);
+  assert.equal(
+    stripMarks(qr.rows[4][2]),
+    `Je me ${conjByInf("demander").f.pres[0]} ce qui se ${conjByInf("passer").f.pres[2]} / ce que tu ${conjByInf("faire").f.pres[1]}.`,
+  );
+
+  // T1: 9-row inversion table — direct cell-by-cell check with algorithmic -t- verification
+  const invTbl = p.tables!.find((t) => t.title === "疑问倒装规则与特例速查表")!;
+  assert.ok(invTbl);
+  assert.equal(invTbl.rows.length, 9);
+
+  // R0: -e / -a / -c + il/elle/on -> -t-
+  const r0Verbs = extractMarkedVerbs(invTbl.rows[0][2]);
+  assert.equal(r0Verbs.length, 3, `interrogation invTbl R0 expected 3 marked inversions: ${invTbl.rows[0][2]}`);
+  assertInversionT(conjByInf("parler").f.pres[2], "elle", r0Verbs[0], "interrogation invTbl R0 parler");
+  assertInversionT(conjByInf("avoir").f.pres[2], "il", r0Verbs[1], "interrogation invTbl R0 avoir");
+  assertInversionT(conjByInf("convaincre").f.pres[2], "il", r0Verbs[2], "interrogation invTbl R0 convaincre");
+  assert.ok(stripMarks(invTbl.rows[0][2]).includes(`A-t-il ${conjByInf("répondre").pp}`), "interrogation invTbl R0 répondu");
+
+  // R1: -t / -d + il/elle/on -> no -t-
+  const r1Verbs = extractMarkedVerbs(invTbl.rows[1][2]);
+  assert.equal(r1Verbs.length, 2);
+  assertInversionT(conjByInf("venir").f.pres[2], "il", r1Verbs[0], "interrogation invTbl R1 venir");
+  assertInversionT(conjByInf("prendre").f.pres[2], "elle", r1Verbs[1], "interrogation invTbl R1 prendre");
+
+  // R2: Puis-je (pouvoir 1s special form)
+  const r2Verbs = extractMarkedVerbs(invTbl.rows[2][2]);
+  assert.deepEqual(r2Verbs, ["Puis-je"]);
+  assert.ok(LEXIQUE.verForms.get("pouvoir|ind:pre:1s")?.has("puis"), "Lexique383 must attest pouvoir ind:pre:1s = puis");
+  assertVerbInf("entrer", "interrogation invTbl R2 entrer");
+
+  // R3: je + monosyllabic present
+  const r3Verbs = extractMarkedVerbs(invTbl.rows[3][2]);
+  assert.equal(r3Verbs.length, 2);
+  assertInversionT(conjByInf("avoir").f.pres[0], "je", r3Verbs[0], "interrogation invTbl R3 avoir");
+  assertInversionT(conjByInf("devoir").f.pres[0], "je", r3Verbs[1], "interrogation invTbl R3 devoir");
+
+  // R4: je + conditionnel
+  const r4Verbs = extractMarkedVerbs(invTbl.rows[4][2]);
+  assert.equal(r4Verbs.length, 2);
+  assertInversionT(conjByInf("pouvoir").f.cond[0], "je", r4Verbs[0], "interrogation invTbl R4 pouvoir cond");
+  assertInversionT(conjByInf("faire").f.cond[0], "je", r4Verbs[1], "interrogation invTbl R4 faire cond");
+  assertVerbInf("aider", "interrogation invTbl R4 aider");
+
+  // R5: Noun subject complex inversion
+  const r5Verbs = extractMarkedVerbs(invTbl.rows[5][2]);
+  assert.equal(r5Verbs.length, 1);
+  assertInversionT(conjByInf("prendre").f.pres[2], "elle", r5Verbs[0], "interrogation invTbl R5 prendre");
+
+  // R6: Noun subject simple inversion
+  const r6Verbs = extractMarkedVerbs(invTbl.rows[6][2]);
+  assert.deepEqual(r6Verbs, [conjByInf("habiter").f.pres[2], conjByInf("faire").f.pres[2]]);
+
+  // R7: Compound tense inversion
+  const r7Verbs = extractMarkedVerbs(invTbl.rows[7][2]);
+  assert.equal(r7Verbs.length, 1);
+  assertInversionT(conjByInf("être").f.pres[2], "elle", r7Verbs[0], "interrogation invTbl R7 être");
+  assert.ok(
+    stripMarks(invTbl.rows[7][2]).endsWith(`${agree(conjByInf("arriver").pp, true, false)} ?`),
+    `interrogation invTbl R7 pp agreement: ${invTbl.rows[7][2]}`,
+  );
+
+  // R8: Negation + object pronouns + inversion
+  const r8Verbs = extractMarkedVerbs(invTbl.rows[8][2]);
+  assert.equal(r8Verbs.length, 1);
+  assertInversionT(conjByInf("avoir").f.pres[4], "vous", r8Verbs[0], "interrogation invTbl R8 avoir");
+  assert.equal(stripMarks(invTbl.rows[8][2]), `Ne lui en ${conjByInf("avoir").f.pres[4]}-vous pas ${conjByInf("parler").pp} ?`);
+  assertCliticOrder("lui en", "pre", "interrogation invTbl R8 clitic order");
+
+  // T2: lequel contraction matrix (4x4) cross-checked against contraction quickref, relatifs-composes quickref, and Lexique383
+  const leqTbl = p.tables!.find((t) => t.title === "lequel 与 à / de 的缩合")!;
+  const rcQr = pointOf("relatifs-composes").tables!.find((t) => t.role === "quickref")!;
+  assert.ok(leqTbl && rcQr);
+  assert.equal(leqTbl.rows.length, 4);
+  const gMeta: readonly ["m" | "f", "s" | "p"][] = [
+    ["m", "s"],
+    ["f", "s"],
+    ["m", "p"],
+    ["f", "p"],
+  ];
+  leqTbl.rows.forEach((row, i) => {
+    assert.equal(row.length, 4);
+    const [g, n] = gMeta[i];
+    for (let c = 0; c < 4; c++) {
+      assert.equal(
+        stripMarks(row[c]).trim(),
+        stripMarks(rcQr.rows[i][c]).trim(),
+        `interrogation lequel R${i}C${c} must match relatifs-composes quickref`,
+      );
+    }
+    const bare = stripMarks(row[1]).trim();
+    const aForm = stripMarks(row[2]).trim();
+    const deForm = stripMarks(row[3]).trim();
+    assertLexCgram(bare, ["PRO:rel", "PRO:int"], g, n, `interrogation lequel R${i}C1`);
+    if (!aForm.includes(" ")) assertLexCgram(aForm, ["PRO:rel", "PRO:int"], g, n, `interrogation lequel R${i}C2`);
+    if (!deForm.includes(" ")) assertLexCgram(deForm, ["PRO:rel", "PRO:int"], g, n, `interrogation lequel R${i}C3`);
+  });
+});
+
+test("syntax-1 tables vs conj.json & Lexique383: restriction & negation-nuances tables cell by cell", () => {
+  // 1. restriction quickref (4x4)
+  const rest = pointOf("restriction");
+  assert.equal(rest.tables!.length, 1);
+  const rQr = rest.tables!.find((t) => t.role === "quickref" && t.title === "ne … que、ne … pas、ni … ni 速查表")!;
+  assert.ok(rQr);
+  assert.equal(rQr.rows.length, 4);
+  const boire3 = conjByInf("boire").f.pres[2];
+  const aimer3 = conjByInf("aimer").f.pres[2];
+  assert.equal(stripMarks(rQr.rows[0][3]), `Il ne ${boire3} pas de vin.`);
+  assert.equal(stripMarks(rQr.rows[1][3]), `Il ne ${boire3} que du vin.`);
+  assert.equal(stripMarks(rQr.rows[2][3]), `Il ne ${boire3} ni vin ni bière.`);
+  assert.equal(stripMarks(rQr.rows[3][3]), `Il n'${aimer3} ni le vin ni la bière.`);
+  assertNom("vin", "m", "s", "restriction qr vin");
+  assertNom("bière", "f", "s", "restriction qr bière");
+  assertNeElision("n'", aimer3, "restriction qr R3");
+
+  // 2. negation-nuances (2 tables)
+  const nn = pointOf("negation-nuances");
+  assert.equal(nn.tables!.length, 2);
+  const nnQr = nn.tables!.find((t) => t.role === "quickref" && t.title === "肯定词与否定词对应速查表")!;
+  assert.ok(nnQr);
+  assert.equal(nnQr.rows.length, 7);
+  const avoir = conjByInf("avoir");
+  const etre = conjByInf("être");
+  assert.equal(stripMarks(nnQr.rows[0][2]), `Je n'${avoir.f.pres[0]} pas encore ${conjByInf("manger").pp}.`);
+  assert.equal(stripMarks(nnQr.rows[1][2]), `Il n'y en ${avoir.f.pres[2]} plus.`);
+  assert.equal(stripMarks(nnQr.rows[2][2]), `Il n'y ${conjByInf("habiter").f.pres[2]} plus.`);
+  assert.equal(stripMarks(nnQr.rows[3][2]), `Il n'${etre.f.pres[2]} jamais en retard.`);
+  assert.equal(stripMarks(nnQr.rows[4][2]), `Je n'${avoir.f.pres[0]} ${conjByInf("voir").pp} personne.`);
+  assert.equal(stripMarks(nnQr.rows[5][2]), `Il n'${avoir.f.pres[2]} rien ${conjByInf("dire").pp}.`);
+  assert.equal(stripMarks(nnQr.rows[6][2]), `Nous ne ${conjByInf("partir").f.pres[3]} nulle part.`);
+
+  const nnStr = nn.tables!.find((t) => t.title === "否定的加强、减弱与连用")!;
+  assert.ok(nnStr);
+  assert.equal(nnStr.rows.length, 7);
+  assert.equal(stripMarks(nnStr.rows[0][2]), `Je ne ${etre.f.pres[0]} pas du tout d'accord.`);
+  assert.equal(stripMarks(nnStr.rows[1][2]), `Pas un seul élève n'${avoir.f.pres[2]} ${conjByInf("répondre").pp}.`);
+  assert.equal(stripMarks(nnStr.rows[2][2]), `Il ne ${conjByInf("manger").f.pres[2]} presque pas.`);
+  assert.equal(stripMarks(nnStr.rows[3][2]), `Il n'${etre.f.pres[2]} guère prudent.`);
+  assert.equal(stripMarks(nnStr.rows[4][2]), `Il n'${avoir.f.pres[2]} toujours pas ${conjByInf("répondre").pp}.`);
+  assert.equal(stripMarks(nnStr.rows[5][2]), `On ne ${conjByInf("voir").f.pres[2]} plus personne ici.`);
+  assert.equal(stripMarks(nnStr.rows[6][2]), `Il n'y ${avoir.f.pres[2]} pas que l'argent.`);
+});
+
+test("syntax-1 quality guards: absolute wording whitelist, no raw ** or ①-⑩, no literal subjonctif in user text, no over-flagged spoken pitfalls, dropped drills, discourse/sprint & cross-point consistency", () => {
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+  const ALLOWED_ABS_PATTERNS: readonly [label: string, re: RegExp][] = [
+    ["negation-nuances:walk.steps[0]", /^negation-nuances:walk\.steps\[0\]$/],
+    ["negation-nuances:table[0].r[3][0]", /^negation-nuances:table\[0\]\.r\[3\]\[0\]$/],
+    ["negation-nuances:pair[2].d", /^negation-nuances:pair\[2\]\.d$/],
+    ["restriction:walk.z", /^restriction:walk\.z$/],
+    ["restriction:rule.rest-subject-seul.ex", /^restriction:rule\.rest-subject-seul\.ex\[[0-2]\]$/],
+    ["restriction:rule.rest-il-ny-a-que-mood.ex", /^restriction:rule\.rest-il-ny-a-que-mood\.ex\[[01]\]$/],
+  ];
+  const usedWhitelist = new Set<string>();
+
+  for (const id of BATCH_6) {
+    const p = pointOf(id);
+    const fields: [string, string][] = [
+      ["intro", p.intro],
+      ["motto", p.motto ?? ""],
+      ...(p.decide ?? []).map((d, i): [string, string] => [`decide[${i}]`, d]),
+      ["walk.s", p.walk?.s ?? ""],
+      ["walk.z", p.walk?.z ?? ""],
+      ...(p.walk?.steps ?? []).map((s, i): [string, string] => [`walk.steps[${i}]`, s.join(" ")]),
+      ...p.rules.flatMap((r): [string, string][] => [
+        [`rule.${r.id}.h`, r.h],
+        [`rule.${r.id}.text`, r.text],
+        ...(r.formula ?? []).map((f, i): [string, string] => [`rule.${r.id}.formula[${i}]`, f]),
+        ...r.ex.map((e, i): [string, string] => [`rule.${r.id}.ex[${i}]`, e.join(" | ")]),
+      ]),
+      ...(p.tables ?? []).flatMap((t, ti): [string, string][] => [
+        [`table[${ti}].title`, t.title],
+        [`table[${ti}].caption`, t.caption ?? ""],
+        [`table[${ti}].note`, t.note ?? ""],
+        ...t.rows.flatMap((row, ri) => row.map((c, ci): [string, string] => [`table[${ti}].r[${ri}][${ci}]`, c])),
+      ]),
+      ...(p.pitfalls ?? []).flatMap((pf, i): [string, string][] => [
+        [`pitfall[${i}].wrong`, pf.wrong],
+        [`pitfall[${i}].right`, pf.right],
+        [`pitfall[${i}].why`, pf.why],
+      ]),
+      ...(p.pairs ?? []).flatMap((pr, i): [string, string][] => [
+        [`pair[${i}].a`, pr.a],
+        [`pair[${i}].b`, pr.b],
+        [`pair[${i}].d`, pr.d],
+      ]),
+    ];
+
+    for (const [loc, txt] of fields) {
+      if (ABS_RE.test(txt)) {
+        const key = `${id}:${loc}`;
+        const hit = ALLOWED_ABS_PATTERNS.find(([, re]) => re.test(key));
+        assert.ok(hit, `Unwhitelisted absolute wording at ${key}: ${txt}`);
+        usedWhitelist.add(hit[0]);
+      }
+      // Scan user-facing text fields (NOT prereq metadata, since negation-nuances.prereq legitimately includes "subjonctif")
+      assert.ok(!txt.toLowerCase().includes("subjonctif"), `${id}:${loc}: unexpected literal "subjonctif" in user-facing text`);
+    }
+
+    // Forbid raw Markdown bold (**) and circled digits (①-⑩) across every string of Batch 6 points
+    const scanForbiddenSyntax = (node: unknown, path: string): void => {
+      if (typeof node === "string") {
+        assert.doesNotMatch(node, /\*\*/, `${path}: raw Markdown bold ** is not rendered by MixedGrammarText`);
+        assert.doesNotMatch(node, /[①-⑩]/, `${path}: circled digit ①-⑩ must not appear in batch 6`);
+      } else if (Array.isArray(node)) {
+        node.forEach((v, i) => scanForbiddenSyntax(v, `${path}[${i}]`));
+      } else if (node && typeof node === "object") {
+        for (const [k, v] of Object.entries(node)) scanForbiddenSyntax(v, `${path}.${k}`);
+      }
+    };
+    scanForbiddenSyntax(p, id);
+  }
+  for (const [label] of ALLOWED_ABS_PATTERNS) {
+    assert.ok(usedWhitelist.has(label), `Stale ALLOWED_ABS_PATTERNS entry: ${label}`);
+  }
+  // Confirm negation-nuances.prereq metadata was preserved intact
+  assert.ok(pointOf("negation-nuances").prereq?.includes("subjonctif"), "negation-nuances.prereq must retain subjonctif");
+
+  // Register guard: do NOT over-flag spoken/natural forms in pitfalls[].wrong
+  const hasSpokenNeOmission = (wrong: string): boolean =>
+    /\b(pas|plus|jamais|rien)\b/i.test(wrong) && !/\bne\b|\bn['’]/i.test(wrong);
+  assert.ok(
+    !(pointOf("negation").pitfalls ?? []).some((pf) => hasSpokenNeOmission(pf.wrong)),
+    "negation must not put spoken ne-omission in pitfalls[].wrong",
+  );
+  assert.ok(
+    !(pointOf("negation-nuances").pitfalls ?? []).some((pf) => hasSpokenNeOmission(pf.wrong)),
+    "negation-nuances must not put spoken ne-omission in pitfalls[].wrong",
+  );
+  assert.ok(
+    !(pointOf("cest-ilest").pitfalls ?? []).some((pf) =>
+      /\bc'est\s+(des|les|mes|tes|ses|nos|vos|leurs|ces|eux|elles)\b/i.test(pf.wrong),
+    ),
+    "cest-ilest must not put spoken c'est + plural in pitfalls[].wrong",
+  );
+  assert.ok(
+    !(pointOf("passif").pitfalls ?? []).some((pf) => /\bpar\s+(moi|toi|lui|elle|nous|vous|eux|elles)\b/i.test(pf.wrong)),
+    "passif must not put grammatical par + tonic pronoun in pitfalls[].wrong",
+  );
+  const INT_QUESTION_ERROR_MARKER = /-(?:je|tu|il|elle|on|nous|vous|ils|elles)\b|\bqu'est-ce que\s+(?:se\b|s['’])|\bque\s*\?$/i;
+  for (const pf of pointOf("interrogation").pitfalls ?? []) {
+    assert.ok(
+      !/升调|语调问句|口语问句/.test(pf.why),
+      `interrogation must not fault rising-intonation questions in pitfalls[].why: ${pf.why}`,
+    );
+    if (pf.wrong.trim().endsWith("?")) {
+      assert.ok(
+        INT_QUESTION_ERROR_MARKER.test(pf.wrong),
+        `interrogation pitfall question must carry an actual syntax error marker, not a valid rising-intonation question: ${pf.wrong}`,
+      );
+    }
+  }
+  assert.ok(
+    !(pointOf("restriction").pitfalls ?? []).some((pf) => /^Ne\s+\S+\s+que\b/i.test(pf.wrong)),
+    "restriction must not put grammatical inverted Ne + verb + que in pitfalls[].wrong",
+  );
+
+  // Dropped drills must stay absent from public/atlas/grammar.json
+  const droppedExpectations: Record<string, readonly string[]> = {
+    negation: [
+      "En hiver, il y a pas beaucoup de lumière dans cette pièce.",
+      "Selon les experts, c'est pas une solution durable.",
+    ],
+    "negation-nuances": ["Veuillez m'excuser, mais je connais pas encore la date exacte de l'examen."],
+    "cest-ilest": [
+      "Voici Lucas et Maxime : ils sont mes meilleurs amis.",
+      "— Qui est-ce ? — Ce sont les nouveaux stagiaires.",
+    ],
+    passif: [
+      "Ce gâteau te plaît ? C'est moi qui l'ai préparé ce matin.",
+      "Ne cherche plus qui a préparé la fête : c'est nous qui avons tout organisé.",
+      "Ce bouquet te plaît ? Il a été composé par moi.",
+      "Ce gâteau a été fait par moi.",
+      "Cet ordinateur a été réparé par mon frère.",
+    ],
+    interrogation: ["Qu'est-ce qui se passe ici ?"],
+    restriction: [
+      "Pour cette recette, on n'utilise ni de beurre ni de crème.",
+      "Je n'ai pas ni le temps ni l'argent pour ce voyage.",
+    ],
+  };
+  const drillKey = (d: GrammarPoint["drills"][number]) => ("q" in d ? d.q : d.s);
+  for (const [id, droppedSentences] of Object.entries(droppedExpectations)) {
+    const pt = pointOf(id);
+    for (const s of droppedSentences) {
+      assert.equal(pt.drills.some((d) => drillKey(d) === s), false, `${id}: dropped drill must be absent: ${s}`);
+    }
+  }
+
+  // Verify interrogation drillPatches.z present-tense Chinese fixes landed in grammar.json
+  const intPt = pointOf("interrogation");
+  assert.equal(
+    intPt.drills.find((d) => d.s === "Personne ne comprend ce qui retarde la livraison.")?.z,
+    "没人明白是什么在耽误交货。",
+  );
+  assert.equal(
+    intPt.drills.find((d) => d.s === "Auquel de ces projets participes-tu ?")?.z,
+    "你参与这些项目中的哪一个？",
+  );
+
+  // Verify restriction retains both indicative & subjunctive il n'y a que ... qui drills
+  const restPt = pointOf("restriction");
+  assert.equal(restPt.drills.find((d) => d.s === "Il n'y a que toi qui me comprends.")?.g, "rest-subject-seul");
+  assert.equal(restPt.drills.find((d) => d.s === "Il n'y a que toi qui puisses m'aider.")?.g, "rest-il-ny-a-que-mood");
+
+  // Verify ALL 21 Batch 6 tag references in grammar-discourse.ts (12) and grammar-sprint.ts (9) point to real rule IDs
+  const batch6Set = new Set<string>(BATCH_6);
+  const discourseSlots = DISCOURSE_EXERCISES.flatMap((ex) => ex.slots).filter((s) => batch6Set.has(s.point));
+  assert.equal(discourseSlots.length, 12, `expected 12 Batch 6 discourse slots, got ${discourseSlots.length}`);
+  for (const slot of discourseSlots) {
+    const pt = pointOf(slot.point);
+    assert.ok(slot.tag && !/^[rt]\d+$/.test(slot.tag), `discourse ${slot.id}: legacy tag ${slot.tag}`);
+    assert.ok(pt.rules.some((r) => r.id === slot.tag), `discourse ${slot.id}: unknown rule ${slot.point}#${slot.tag}`);
+  }
+  const sprintItems = GRAMMAR_SPRINT_BANK.filter((it) => batch6Set.has(it.point));
+  assert.equal(sprintItems.length, 9, `expected 9 Batch 6 sprint items, got ${sprintItems.length}`);
+  for (const item of sprintItems) {
+    const pt = pointOf(item.point);
+    assert.ok(item.tag && !/^[rt]\d+$/.test(item.tag), `sprint ${item.id}: legacy tag ${item.tag}`);
+    assert.ok(pt.rules.some((r) => r.id === item.tag), `sprint ${item.id}: unknown rule ${item.point}#${item.tag}`);
+  }
+
+  // Specific Tier 1 cross-file rule ownership contracts
+  assert.equal(
+    pointOf("negation-nuances").drills.find((d) => d.s === "Je ne saurais vous dire à quelle heure il arrivera.")?.g,
+    "nn-ne-alone",
+  );
+  assert.equal(sprintItems.find((i) => i.id === "gs-73")?.tag, "nn-ne-alone");
+  const paSeVoirDrills = [
+    "Elle s'est vu refuser l'entrée du club.",
+    "Après cet excès de vitesse, la conductrice s'est vu retirer son permis pour six mois.",
+    "Grâce à la qualité de ses travaux, la chercheuse s'est vu attribuer une bourse européenne.",
+    "Après dix ans d'ancienneté, elle s'est vu proposer la direction du service.",
+    "Le jury a décerné le premier prix à cette jeune violoniste.",
+  ];
+  for (const s of paSeVoirDrills) {
+    assert.equal(pointOf("passif-autres").drills.find((d) => drillKey(d) === s)?.g, "pa-se-voir", `passif-autres drill ${s}`);
+  }
+  assert.equal(discourseSlots.find((s) => s.id === "pv2")?.tag, "pa-se-voir");
+  assert.equal(sprintItems.find((i) => i.id === "gs-63")?.tag, "pa-se-voir");
+  assert.equal(sprintItems.find((i) => i.id === "gs-42")?.tag, "int-indirect-q");
+  assert.ok(
+    intPt.rules.find((r) => r.id === "int-indirect-q")!.text.includes("où se trouve"),
+    "int-indirect-q must explicitly document noun simple inversion in indirect questions",
+  );
+
+  // Cross-point & matrix consistency with previously tiered batches
+  assert.ok(pointOf("partitif").rules.some((r) => r.id === "negation-de") && pointOf("negation").rules.some((r) => r.id === "neg-article-de"));
+  assert.ok(pointOf("articles-nuances").rules.some((r) => r.id === "art-neg-keep") && pointOf("restriction").rules.some((r) => r.id === "rest-ne-que-article"));
+  assert.ok(pointOf("accord-pp").rules.some((r) => r.id === "pp-etre-passive") && pointOf("passif").rules.some((r) => r.id === "passif-pc-a-ete"));
+  assert.ok(pointOf("accord-pp").rules.some((r) => r.id === "pp-fait-inf-invar") && pointOf("passif-autres").rules.some((r) => r.id === "pa-se-faire-invar"));
+  assert.ok(pointOf("pronominaux").rules.some((r) => r.id === "pron-passive-sense") && pointOf("passif-autres").rules.some((r) => r.id === "pa-pronominal-passive"));
+  assert.ok(pointOf("imperatif").rules.some((r) => r.id === "neg-pronoun") && pointOf("negation").rules.some((r) => r.id === "neg-imperative"));
+  assert.ok(pointOf("subj-indicatif").rules.some((r) => r.id === "mood-neg-inv-opinion") && pointOf("negation-nuances").rules.some((r) => r.id === "nn-ne-expletif-subj"));
+  const matIds = new Set((grammar.matrices ?? []).map((m) => m.id));
+  assert.ok(matIds.has("mat-passif-causatif") && matIds.has("mat-cest-ilest"), "reference matrices mat-passif-causatif & mat-cest-ilest must exist");
 });

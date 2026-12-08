@@ -1,0 +1,2941 @@
+{
+  "baselineCommit": "58e4afeb",
+  "enrichPatch": {
+    "index": 1,
+    "lead": "疑问倒装有四个必须分清的细节：",
+    "sections": [
+      {
+        "title": "补音 {k:-t-}",
+        "subtitle": "看词尾拼写 + 后接代词",
+        "blocks": [
+          {
+            "kind": "rule",
+            "text": "第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接："
+          },
+          {
+            "kind": "examples",
+            "items": [
+              "{v:parle-t-elle}",
+              "{v:a-t-il}",
+              "{v:ira-t-on}",
+              "{v:convainc-t-il}",
+              "{v:vainc-t-il}"
+            ]
+          },
+          {
+            "kind": "note",
+            "tone": "warn",
+            "label": "不能只靠听",
+            "text": "parle 读出来以辅音 [l] 收尾，照样要加。"
+          },
+          {
+            "kind": "rule",
+            "text": "以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]："
+          },
+          {
+            "kind": "examples",
+            "items": [
+              "{v:vient-il}",
+              {
+                "fr": "{v:prend-elle}",
+                "ipa": "pʁɑ̃.tɛl"
+              }
+            ]
+          },
+          {
+            "kind": "contrast",
+            "label": "补音 -t- 也不是省音撇",
+            "items": [
+              {
+                "fr": "{v:va-t-il} ?",
+                "tag": "疑问句",
+                "note": "补音 -t-，前后各一个连字符"
+              },
+              {
+                "fr": "{c:va-t'en} !",
+                "tag": "命令式",
+                "note": "t' = te，宾语代词省音"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "主语 je 的限制与 {v:Puis-je}",
+        "subtitle": "直陈式现在时里 je 很少直接倒装",
+        "blocks": [
+          {
+            "kind": "correction",
+            "wrong": "Peux-je",
+            "right": "{v:Puis-je}… ?",
+            "note": "pouvoir 必须改用特殊形式 Puis-je，绝不倒装成 peux-je"
+          },
+          {
+            "kind": "examples",
+            "label": "Puis-je… ? 相当于 Est-ce que je peux… ?",
+            "items": [
+              {
+                "fr": "{v:Puis-je} entrer ?",
+                "alt": "{k:Est-ce que} je peux entrer ?"
+              }
+            ]
+          },
+          {
+            "kind": "rule",
+            "text": "仍可倒装的只有少数单音节高频形式："
+          },
+          {
+            "kind": "examples",
+            "layout": "chips",
+            "items": [
+              "Ai-je",
+              "Suis-je",
+              "Dois-je",
+              "Sais-je",
+              "Fais-je",
+              {
+                "fr": "Vais-je",
+                "note": "会话更常说 Est-ce que je vais… ?"
+              },
+              "Vois-je",
+              {
+                "fr": "Veux-je",
+                "note": "罕用"
+              }
+            ]
+          },
+          {
+            "kind": "examples",
+            "label": "以及引语插入句里的 dis-je",
+            "items": [
+              "« Attendez », dis-je"
+            ]
+          },
+          {
+            "kind": "correction",
+            "wrong": [
+              "cours-je",
+              "mens-je",
+              "prends-je"
+            ],
+            "right": "{k:Est-ce que} je… ?",
+            "note": "其余形式一律改用 est-ce que"
+          },
+          {
+            "kind": "rule",
+            "text": "这个限制只针对直陈式现在时，条件式等照常倒装："
+          },
+          {
+            "kind": "examples",
+            "items": [
+              "Que ferais-je ?",
+              "Pourrais-je… ?"
+            ]
+          },
+          {
+            "kind": "note",
+            "tone": "reading",
+            "label": "阅读提示",
+            "text": "-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。"
+          }
+        ]
+      },
+      {
+        "title": "名词主语的两种倒装",
+        "blocks": [
+          {
+            "kind": "rule",
+            "text": "是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装："
+          },
+          {
+            "kind": "examples",
+            "items": [
+              "Votre frère {v:parle-t-il} espagnol ?",
+              "Pourquoi Léa {v:prend-elle} ce train ?"
+            ]
+          },
+          {
+            "kind": "rule",
+            "text": "在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装："
+          },
+          {
+            "kind": "examples",
+            "layout": "lines",
+            "items": [
+              "Où {v:habite} ton frère ?"
+            ]
+          },
+          {
+            "kind": "contrast",
+            "label": "quel + 名词作宾语还是作主语",
+            "items": [
+              {
+                "fr": "Quel train {v:prend} Léa ?",
+                "tag": "作宾语",
+                "note": "quel train 是宾语，名词主语 Léa 简单倒装到动词后"
+              },
+              {
+                "fr": "Quel train {v:dessert} Lyon ?",
+                "tag": "作主语",
+                "note": "quel + 名词本身作主语时保持正序"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "复合时态、否定与宾语代词",
+        "blocks": [
+          {
+            "kind": "rule",
+            "text": "复合时态只把助动词和主语代词倒装，过去分词留在后面："
+          },
+          {
+            "kind": "examples",
+            "items": [
+              "{v:A-t-il} téléphoné ?",
+              "Votre sœur {v:est-elle} arrivée ?"
+            ]
+          },
+          {
+            "kind": "rule",
+            "text": "否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块："
+          },
+          {
+            "kind": "examples",
+            "items": [
+              "{k:Ne} lui en avez-vous {k:pas} parlé ?",
+              "Votre directeur {k:n'}a-t-il {k:pas} signé ?"
+            ]
+          }
+        ]
+      }
+    ],
+    "formula": [
+      "词尾 -e / -a / -c + {c:il} / {c:elle} / {c:on} → 动词{k:-t-}代词（{v:parle-t-elle}、{v:a-t-il}）",
+      "{v:Puis-je} + 不定式 … ?（= {k:Est-ce que} je peux … ?；不说 *Peux-je）",
+      "名词主语 + 动词-{c:il} / {c:elle} … ?（复合倒装）· où / quand / comment / que + 动词 + 名词主语 ?（简单倒装）"
+    ],
+    "ex": [
+      [
+        "{v:A-t-il} téléphoné ?",
+        "他打过电话了吗？",
+        "a 以元音结尾 → 加 -t-"
+      ],
+      [
+        "Votre frère {v:parle-t-il} espagnol ?",
+        "您兄弟会说西班牙语吗？",
+        "名词主语留前，用 il 倒装"
+      ],
+      [
+        "{v:Puis-je} vous poser une question ?",
+        "我可以问您一个问题吗？",
+        "pouvoir 的 je 倒装只用 puis-je（不说 *peux-je）= Est-ce que je peux…"
+      ],
+      [
+        "Où {v:habite} ton frère ?",
+        "你哥哥住在哪儿？",
+        "où + 不带直接宾语的动词 → 名词主语简单倒装"
+      ],
+      [
+        "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?",
+        "您没跟他提过这件事吗？",
+        "ne … pas 包住「代词 + 助动词-vous」，过去分词留在最后"
+      ]
+    ]
+  },
+  "point": {
+    "id": "interrogation",
+    "level": "B1",
+    "title": "疑问句的三种语体，qui / que / quoi，lequel",
+    "fr": "L'interrogation",
+    "intro": "法语疑问句分三层语体：日常口语靠升调（Tu viens ?），通用标准用 {k:est-ce que}（Est-ce que tu viens ?），正式书面用主谓倒装（{v:Viens-tu} ?）。倒装又分三种机制：代词倒装（Viens-tu ?）、名词主语留前再用代词复指的复合倒装（Paul vient-il ?）、名词直接后置的简单倒装（Où va Paul ?）。疑问词随它在句中的作用（主语 / 宾语 / 介词后，问人 / 问物）变形；一旦把问题放进 Je me demande…、Il veut savoir… 这样的主句，就成了间接问句：改用 {k:si}、ce qui、ce que，主谓恢复正序，句末不带问号。",
+    "rules": [
+      {
+        "h": "三种语体",
+        "text": "同一个问题有三种语体，另加一个求确认的尾巴：① 口语（familier）：陈述语序 + 升调，疑问词常放句末（Tu vas où ?）。这是语体的差别，不是礼貌的差别：柜台服务员问 Vous avez réservé ? 加上 vous 同样自然得体。② 标准（courant）：{k:est-ce que} + 陈述语序，疑问词放在 est-ce que 前面（Où est-ce que tu vas ?），日常场合最稳妥。元音前省音为 {k:est-ce qu'}（Est-ce qu'il vient ?），后面绝不再倒装。③ 正式（soutenu）：主语代词和动词倒装并用连字符（Où {v:vas-tu} ?）。正式信函、学术议论和 DELF B2 书面优先用倒装或 est-ce que，不用升调式。④ 反意确认：在陈述句后加 {k:n'est-ce pas} ?，期待对方说「是」（Vous êtes d'accord, n'est-ce pas ?）。",
+        "ex": [
+          [
+            "Tu vas où ?",
+            "你去哪儿？",
+            "口语：疑问词放句末"
+          ],
+          [
+            "Où {k:est-ce que} tu vas ?",
+            "你去哪儿？",
+            "标准：est-ce que + 陈述语序"
+          ],
+          [
+            "Où {v:vas-tu} ?",
+            "你去哪儿？",
+            "正式：倒装"
+          ],
+          [
+            "{k:Est-ce qu'}elle vient ce soir ?",
+            "她今晚来吗？",
+            "est-ce que 在元音前省音，后面保持陈述语序"
+          ],
+          [
+            "Vous avez réservé ?",
+            "您预订了吗？",
+            "服务场景：升调 + vous，自然得体（语体口语≠不礼貌）"
+          ],
+          [
+            "Vous êtes d'accord, {k:n'est-ce pas} ?",
+            "您同意，对吧？",
+            "陈述句 + n'est-ce pas ? → 求对方确认"
+          ]
+        ],
+        "formula": [
+          "口语：陈述语序 + 升调（Tu vas où ? / Vous avez réservé ?）",
+          "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词",
+          "正式：(疑问词 +) 动词-主语代词 ?（{v:vas-tu}、{v:avez-vous}）"
+        ],
+        "lead": "同一个问题有三种语体，另加一个求确认的尾巴：",
+        "sections": [
+          {
+            "title": "口语（familier）",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "陈述语序 + 升调，疑问词常放句末"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Tu vas où ?"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "这是语体的差别，不是礼貌的差别：柜台服务员问 Vous avez réservé ? 加上 vous 同样自然得体。"
+              }
+            ]
+          },
+          {
+            "title": "标准（courant）",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "{k:est-ce que} + 陈述语序，疑问词放在 est-ce que 前面（Où est-ce que tu vas ?），日常场合最稳妥。元音前省音为 {k:est-ce qu'}（Est-ce qu'il vient ?），后面绝不再倒装。"
+              }
+            ]
+          },
+          {
+            "title": "正式（soutenu）",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "主语代词和动词倒装并用连字符"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Où {v:vas-tu} ?"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "正式信函、学术议论和 DELF B2 书面优先用倒装或 est-ce que，不用升调式。"
+              }
+            ]
+          },
+          {
+            "title": "反意确认",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "在陈述句后加 {k:n'est-ce pas} ?，期待对方说「是」"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Vous êtes d'accord, n'est-ce pas ?"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h": "倒装的细节",
+        "text": "疑问倒装有四个必须分清的细节：① 补音 {k:-t-}：看词尾拼写 + 后接代词。第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接：{v:parle-t-elle}、{v:a-t-il}、{v:ira-t-on}、{v:convainc-t-il}、{v:vainc-t-il}。不能只靠听：parle 读出来以辅音 [l] 收尾，照样要加。以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]：{v:vient-il}、{v:prend-elle} [pʁɑ̃.tɛl]。补音 -t- 也不是省音撇：{v:va-t-il} ?（疑问句：补音 -t-，前后各一个连字符）；{c:va-t'en} !（命令式：t' = te，宾语代词省音）。② 主语 je 的限制与 {v:Puis-je}：直陈式现在时里 je 很少直接倒装。*Peux-je → {v:Puis-je}… ?（pouvoir 必须改用特殊形式 Puis-je，绝不倒装成 peux-je）。Puis-je… ? 相当于 Est-ce que je peux… ?：{v:Puis-je} entrer ? = {k:Est-ce que} je peux entrer ?。仍可倒装的只有少数单音节高频形式：Ai-je、Suis-je、Dois-je、Sais-je、Fais-je、Vais-je（会话更常说 Est-ce que je vais… ?）、Vois-je、Veux-je（罕用）。以及引语插入句里的 dis-je：« Attendez », dis-je。*cours-je、*mens-je、*prends-je → {k:Est-ce que} je… ?（其余形式一律改用 est-ce que）。这个限制只针对直陈式现在时，条件式等照常倒装：Que ferais-je ?、Pourrais-je… ?。阅读提示：-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。③ 名词主语的两种倒装：是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装：Votre frère {v:parle-t-il} espagnol ?、Pourquoi Léa {v:prend-elle} ce train ?。在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装：Où {v:habite} ton frère ?。quel + 名词作宾语还是作主语：Quel train {v:prend} Léa ?（作宾语：quel train 是宾语，名词主语 Léa 简单倒装到动词后）；Quel train {v:dessert} Lyon ?（作主语：quel + 名词本身作主语时保持正序）。④ 复合时态、否定与宾语代词：复合时态只把助动词和主语代词倒装，过去分词留在后面：{v:A-t-il} téléphoné ?、Votre sœur {v:est-elle} arrivée ?。否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块：{k:Ne} lui en avez-vous {k:pas} parlé ?、Votre directeur {k:n'}a-t-il {k:pas} signé ?。",
+        "ex": [
+          [
+            "{v:A-t-il} téléphoné ?",
+            "他打过电话了吗？",
+            "a 以元音结尾 → 加 -t-"
+          ],
+          [
+            "Votre frère {v:parle-t-il} espagnol ?",
+            "您兄弟会说西班牙语吗？",
+            "名词主语留前，用 il 倒装"
+          ],
+          [
+            "{v:Puis-je} vous poser une question ?",
+            "我可以问您一个问题吗？",
+            "pouvoir 的 je 倒装只用 puis-je（不说 *peux-je）= Est-ce que je peux…"
+          ],
+          [
+            "Où {v:habite} ton frère ?",
+            "你哥哥住在哪儿？",
+            "où + 不带直接宾语的动词 → 名词主语简单倒装"
+          ],
+          [
+            "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?",
+            "您没跟他提过这件事吗？",
+            "ne … pas 包住「代词 + 助动词-vous」，过去分词留在最后"
+          ]
+        ],
+        "lead": "疑问倒装有四个必须分清的细节：",
+        "sections": [
+          {
+            "title": "补音 {k:-t-}",
+            "subtitle": "看词尾拼写 + 后接代词",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "第三人称单数动词的拼写以 -e、-a 或 -c 结尾，后面紧跟 il / elle / on 时，中间必须加 -t- 并用两个连字符连接："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "{v:parle-t-elle}",
+                  "{v:a-t-il}",
+                  "{v:ira-t-on}",
+                  "{v:convainc-t-il}",
+                  "{v:vainc-t-il}"
+                ]
+              },
+              {
+                "kind": "note",
+                "tone": "warn",
+                "label": "不能只靠听",
+                "text": "parle 读出来以辅音 [l] 收尾，照样要加。"
+              },
+              {
+                "kind": "rule",
+                "text": "以 -t 或 -d 结尾的直接加连字符，-d 在联诵里读 [t]："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "{v:vient-il}",
+                  {
+                    "fr": "{v:prend-elle}",
+                    "ipa": "pʁɑ̃.tɛl"
+                  }
+                ]
+              },
+              {
+                "kind": "contrast",
+                "label": "补音 -t- 也不是省音撇",
+                "items": [
+                  {
+                    "fr": "{v:va-t-il} ?",
+                    "tag": "疑问句",
+                    "note": "补音 -t-，前后各一个连字符"
+                  },
+                  {
+                    "fr": "{c:va-t'en} !",
+                    "tag": "命令式",
+                    "note": "t' = te，宾语代词省音"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "主语 je 的限制与 {v:Puis-je}",
+            "subtitle": "直陈式现在时里 je 很少直接倒装",
+            "blocks": [
+              {
+                "kind": "correction",
+                "wrong": "Peux-je",
+                "right": "{v:Puis-je}… ?",
+                "note": "pouvoir 必须改用特殊形式 Puis-je，绝不倒装成 peux-je"
+              },
+              {
+                "kind": "examples",
+                "label": "Puis-je… ? 相当于 Est-ce que je peux… ?",
+                "items": [
+                  {
+                    "fr": "{v:Puis-je} entrer ?",
+                    "alt": "{k:Est-ce que} je peux entrer ?"
+                  }
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "仍可倒装的只有少数单音节高频形式："
+              },
+              {
+                "kind": "examples",
+                "layout": "chips",
+                "items": [
+                  "Ai-je",
+                  "Suis-je",
+                  "Dois-je",
+                  "Sais-je",
+                  "Fais-je",
+                  {
+                    "fr": "Vais-je",
+                    "note": "会话更常说 Est-ce que je vais… ?"
+                  },
+                  "Vois-je",
+                  {
+                    "fr": "Veux-je",
+                    "note": "罕用"
+                  }
+                ]
+              },
+              {
+                "kind": "examples",
+                "label": "以及引语插入句里的 dis-je",
+                "items": [
+                  "« Attendez », dis-je"
+                ]
+              },
+              {
+                "kind": "correction",
+                "wrong": [
+                  "cours-je",
+                  "mens-je",
+                  "prends-je"
+                ],
+                "right": "{k:Est-ce que} je… ?",
+                "note": "其余形式一律改用 est-ce que"
+              },
+              {
+                "kind": "rule",
+                "text": "这个限制只针对直陈式现在时，条件式等照常倒装："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Que ferais-je ?",
+                  "Pourrais-je… ?"
+                ]
+              },
+              {
+                "kind": "note",
+                "tone": "reading",
+                "label": "阅读提示",
+                "text": "-er 动词在极正式的文学语体里倒装，词尾写成 parlé-je 或 1990 年正字法的 parlè-je，读 [ɛ]，两种拼写都对。"
+              }
+            ]
+          },
+          {
+            "title": "名词主语的两种倒装",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "是非问句和 pourquoi 问句里，名词留在动词前，动词后加同性数的 il / elle / ils / elles 复指，叫复合倒装："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Votre frère {v:parle-t-il} espagnol ?",
+                  "Pourquoi Léa {v:prend-elle} ce train ?"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "在 où、quand、comment、combien、que 或作宾语的 quel + 名词之后，如果动词后面不再跟直接宾语名词，名词主语可以直接放到动词后，叫简单倒装："
+              },
+              {
+                "kind": "examples",
+                "layout": "lines",
+                "items": [
+                  "Où {v:habite} ton frère ?"
+                ]
+              },
+              {
+                "kind": "contrast",
+                "label": "quel + 名词作宾语还是作主语",
+                "items": [
+                  {
+                    "fr": "Quel train {v:prend} Léa ?",
+                    "tag": "作宾语",
+                    "note": "quel train 是宾语，名词主语 Léa 简单倒装到动词后"
+                  },
+                  {
+                    "fr": "Quel train {v:dessert} Lyon ?",
+                    "tag": "作主语",
+                    "note": "quel + 名词本身作主语时保持正序"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "复合时态、否定与宾语代词",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "复合时态只把助动词和主语代词倒装，过去分词留在后面："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "{v:A-t-il} téléphoné ?",
+                  "Votre sœur {v:est-elle} arrivée ?"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "否定时 {k:ne} … {k:pas}（jamais、plus）整体包住「(宾语代词 +) 动词或助动词-主语代词」这一块："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "{k:Ne} lui en avez-vous {k:pas} parlé ?",
+                  "Votre directeur {k:n'}a-t-il {k:pas} signé ?"
+                ]
+              }
+            ]
+          }
+        ],
+        "formula": [
+          "词尾 -e / -a / -c + {c:il} / {c:elle} / {c:on} → 动词{k:-t-}代词（{v:parle-t-elle}、{v:a-t-il}）",
+          "{v:Puis-je} + 不定式 … ?（= {k:Est-ce que} je peux … ?；不说 *Peux-je）",
+          "名词主语 + 动词-{c:il} / {c:elle} … ?（复合倒装）· où / quand / comment / que + 动词 + 名词主语 ?（简单倒装）"
+        ]
+      },
+      {
+        "h": "问人和问物",
+        "text": "疑问代词按「问人还是问物 × 在句中作什么」来选：① 作主语：问人用 {c:qui} 或 qui est-ce qui（Qui vient ce soir ?）。问物日常用 {c:qu'est-ce qui}（Qu'est-ce qui se passe ?）；正式书面还可用无人称倒装 Que se passe-t-il ?、Que reste-t-il ?，这里的 il 是形式主语，两种说法都对。② 作直接宾语：问人用 qui + 倒装 或 qui est-ce que；问物用 {c:que} + 倒装 或 qu'est-ce que。que 后面的名词主语只能简单倒装（Que fait ton père ?），或改用 Qu'est-ce que ton père fait ?，不能复合倒装（*Que ton père fait-il ?）；问人的 qui 却可以：Qui ton père cherche-t-il ?。③ 介词后：问人用介词 + qui（{p:à} qui、avec qui）；开放式泛问「什么事物」用介词 + {c:quoi}（如 À quoi penses-tu ?、De quoi parlez-vous ?）；若在已知的几个同类事物中选哪一个，则用 lequel 及其缩合形式（见规则 04：Auquel de ces projets penses-tu ?）。que 永远不跟在介词后。④ quoi 的单用：口语放句末（Tu fais quoi ?）、单独追问（Quoi ?），以及固定式 quoi de + 阳性单数形容词：Quoi de neuf ?、Quoi de plus logique ?。⑤ 间接问句：qu'est-ce qui → {c:ce qui}，qu'est-ce que → ce que，qui 和介词 + quoi 不变：Je me demande à quoi il pense。",
+        "ex": [
+          [
+            "{c:Qu'est-ce qui} se passe ?",
+            "出什么事了？",
+            "问物作主语：qu'est-ce qui（qui 承担主语）"
+          ],
+          [
+            "{p:À} {c:qui} parles-tu ? {p:De} {c:quoi} parlez-vous ?",
+            "你在跟谁说话？你们在说什么？",
+            "介词后：问人用 qui，问物用 quoi"
+          ],
+          [
+            "{c:Que} se passe-t-il ?",
+            "发生了什么事？",
+            "正式：无人称倒装，il 为形式主语"
+          ],
+          [
+            "{c:Que} fait ton père ?",
+            "你父亲是做什么的？",
+            "que + 名词主语 → 只能简单倒装"
+          ],
+          [
+            "{c:Qui} ton père {v:cherche-t-il} ?",
+            "你父亲在找谁？",
+            "问人的 qui 作宾语 → 名词主语可以复合倒装"
+          ],
+          [
+            "{c:Quoi} de neuf ?",
+            "有什么新鲜事吗？",
+            "quoi de + 阳性单数形容词，固定问法"
+          ]
+        ],
+        "formula": [
+          "问人：{c:Qui} + 动词 ?（主语）· {c:Qui} + 动词-主语 ? / {c:Qui est-ce que} + 主语 + 动词 ?（宾语）",
+          "问物：{c:Qu'est-ce qui} + 动词 ?（主语）· {c:Que} + 动词-主语 ? / {c:Qu'est-ce que} + 主语 + 动词 ?（宾语）",
+          "介词 + {c:qui}（人）/ {c:quoi}（物）+ 动词-主语 ?"
+        ],
+        "lead": "疑问代词按「问人还是问物 × 在句中作什么」来选：",
+        "sections": [
+          {
+            "title": "作主语",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "问人用 {c:qui} 或 qui est-ce qui"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Qui vient ce soir ?"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "问物日常用 {c:qu'est-ce qui}"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Qu'est-ce qui se passe ?"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "正式书面还可用无人称倒装 Que se passe-t-il ?、Que reste-t-il ?，这里的 il 是形式主语，两种说法都对。"
+              }
+            ]
+          },
+          {
+            "title": "作直接宾语",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "问人用 qui + 倒装 或 qui est-ce que；问物用 {c:que} + 倒装 或 qu'est-ce que。que 后面的名词主语只能简单倒装（Que fait ton père ?），或改用 Qu'est-ce que ton père fait ?，不能复合倒装（*Que ton père fait-il ?）；问人的 qui 却可以："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Qui ton père cherche-t-il ?"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "介词后",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "问人用介词 + qui（{p:à} qui、avec qui）；开放式泛问「什么事物」用介词 + {c:quoi}（如 À quoi penses-tu ?、De quoi parlez-vous ?）；若在已知的几个同类事物中选哪一个，则用 lequel 及其缩合形式（见规则 04：Auquel de ces projets penses-tu ?）。que 永远不跟在介词后。"
+              }
+            ]
+          },
+          {
+            "title": "quoi 的单用",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "口语放句末（Tu fais quoi ?）、单独追问（Quoi ?），以及固定式 quoi de + 阳性单数形容词："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Quoi de neuf ?",
+                  "Quoi de plus logique ?"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "间接问句",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "qu'est-ce qui → {c:ce qui}，qu'est-ce que → ce que，qui 和介词 + quoi 不变："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Je me demande à quoi il pense"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h": "quel 和 lequel",
+        "text": "① quel 作限定词或表语：quel / quelle / quels / quelles 与它修饰或指代的名词性数配合，可以直接加名词（{a:Quelle} heure est-il ?），也可以放在 être 前作表语（{a:Quels} sont les enjeux ?）。② 发音：单数 quel ami 读 [kɛ.la.mi]，只是 l 和元音连读；复数 quels amis、quelles amies 才有 [z] 联诵，读 [kɛl.za.mi]。③ lequel 选一：lequel / laquelle / lesquels / lesquelles 代替「quel + 名词」，在已知的几个里挑：Lequel de ces livres préférez-vous ?。④ 与 à、de 缩合：{c:auquel}、auxquels、auxquelles，{c:duquel}、desquels、desquelles；只有阴性单数 à laquelle、de laquelle 不缩合。⑤ qui 还是 lequel：问人时泛泛地问用 qui（Qui veut du café ?），在限定的一群人里挑用 lequel d'entre vous（Lequel d'entre vous a fini ?）。",
+        "ex": [
+          [
+            "{a:Quelle} est votre adresse ?",
+            "您的地址是什么？",
+            "quelle 作表语，与 adresse（阴性单数）配合"
+          ],
+          [
+            "Il y a deux menus : {c:lequel} choisissez-vous ?",
+            "有两种套餐，您选哪一种？",
+            "lequel = quel menu，在两种里选"
+          ],
+          [
+            "{a:Quels} sont les enjeux de cette réforme ?",
+            "这项改革的关键问题是什么？",
+            "quels 作 être 的表语，与 les enjeux（阳性复数）配合"
+          ],
+          [
+            "{c:Auquel} de ces projets participez-vous ?",
+            "这些项目里您参加哪一个？",
+            "participer à + lequel → auquel"
+          ],
+          [
+            "{c:Lequel} d'entre vous a terminé ?",
+            "你们当中哪一位做完了？",
+            "在限定的一群人里挑 → lequel d'entre vous"
+          ]
+        ],
+        "formula": [
+          "{a:Quel}(le)(s) + 名词 … ? · {a:Quel}(le)(s) + {v:être} + 名词 ?",
+          "{c:Lequel} / {c:Laquelle} / {c:Lesquels} / {c:Lesquelles} (+ {p:de} / d'entre …) ?",
+          "{p:à} + lequel → {c:auquel} · {p:de} + lequel → {c:duquel}（à laquelle / de laquelle 不缩合）"
+        ],
+        "sections": [
+          {
+            "title": "quel 作限定词或表语",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "quel / quelle / quels / quelles 与它修饰或指代的名词性数配合，可以直接加名词（{a:Quelle} heure est-il ?），也可以放在 être 前作表语"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "{a:Quels} sont les enjeux ?"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "发音",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "单数 quel ami 读 [kɛ.la.mi]，只是 l 和元音连读；复数 quels amis、quelles amies 才有 [z] 联诵，读 [kɛl.za.mi]。"
+              }
+            ]
+          },
+          {
+            "title": "lequel 选一",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "lequel / laquelle / lesquels / lesquelles 代替「quel + 名词」，在已知的几个里挑："
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Lequel de ces livres préférez-vous ?"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "与 à、de 缩合",
+            "blocks": [
+              {
+                "kind": "examples",
+                "items": [
+                  "{c:auquel}",
+                  "auxquels",
+                  "auxquelles",
+                  "{c:duquel}",
+                  "desquels",
+                  "desquelles"
+                ]
+              },
+              {
+                "kind": "rule",
+                "text": "只有阴性单数 à laquelle、de laquelle 不缩合。"
+              }
+            ]
+          },
+          {
+            "title": "qui 还是 lequel",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "问人时泛泛地问用 qui（Qui veut du café ?），在限定的一群人里挑用 lequel d'entre vous"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Lequel d'entre vous a fini ?"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "h": "感叹句",
+        "text": "感叹句的骨架是「感叹词 + 陈述语序」：日常与标准书面最常用的下面几类感叹句均用陈述语序、不倒装（仅极正式的文学修辞偶见倒装，如 Combien de fois ne lui ai-je pas dit !）：① 名词感叹：{k:Quel}(le)(s) + (形容词 +) 名词 !，quel 和名词配合，名词前不再加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）。② 通用：{k:Comme} + 陈述句 !（Comme c'est gentil !）。③ 偏书面：{k:Que} + 陈述句 !（Que c'est beau !）。④ 口语：{k:Ce que} / {k:Qu'est-ce que} + 陈述句 !（Qu'est-ce qu'il fait chaud !）。⑤ 感叹数量：{k:Que de} + 无冠词名词 !，书面常用（Que de progrès !、Que de temps perdu !）。",
+        "ex": [
+          [
+            "{k:Quelle} belle journée !",
+            "多好的天气啊！",
+            "quel 和 journée 配合"
+          ],
+          [
+            "{k:Qu'est-ce qu'}il fait chaud !",
+            "真热啊！",
+            "口语感叹，不倒装"
+          ],
+          [
+            "{k:Comme} c'est gentil !",
+            "你真好！",
+            "comme + 陈述句"
+          ],
+          [
+            "{k:Que de} progrès en un an !",
+            "一年里进步真大啊！",
+            "que de + 无冠词名词，感叹数量之多"
+          ],
+          [
+            "{k:Que} c'est beau !",
+            "真美啊！",
+            "que + 陈述语序，不倒装"
+          ]
+        ],
+        "formula": [
+          "{k:Quel}(le)(s) + (形容词 +) 名词 !（不加 un / une）",
+          "{k:Comme} / {k:Que} / {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !",
+          "{k:Que de} + 无冠词名词 !（感叹「多」）"
+        ],
+        "lead": "感叹句的骨架是「感叹词 + 陈述语序」：日常与标准书面最常用的下面几类感叹句均用陈述语序、不倒装（仅极正式的文学修辞偶见倒装，如 Combien de fois ne lui ai-je pas dit !）：",
+        "sections": [
+          {
+            "title": "名词感叹",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "{k:Quel}(le)(s) + (形容词 +) 名词 !，quel 和名词配合，名词前不再加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）。"
+              }
+            ]
+          },
+          {
+            "title": "通用",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "{k:Comme} + 陈述句 !（Comme c'est gentil !）。"
+              }
+            ]
+          },
+          {
+            "title": "偏书面",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "{k:Que} + 陈述句 !（Que c'est beau !）。"
+              }
+            ]
+          },
+          {
+            "title": "口语",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "{k:Ce que} / {k:Qu'est-ce que} + 陈述句 !（Qu'est-ce qu'il fait chaud !）。"
+              }
+            ]
+          },
+          {
+            "title": "感叹数量",
+            "blocks": [
+              {
+                "kind": "rule",
+                "text": "{k:Que de} + 无冠词名词 !，书面常用"
+              },
+              {
+                "kind": "examples",
+                "items": [
+                  "Que de progrès !",
+                  "Que de temps perdu !"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "traps": [
+      "est-ce que 后面不再倒装：Où est-ce que tu vas ?",
+      "带 est-ce 问物作主语只能用 qu'est-ce qui：Qu'est-ce qui se passe ?（绝不说 *Qu'est-ce que se passe ?；正式书面还可用无人称倒装 Que se passe-t-il ?）。",
+      "que 不能放在句末或介词后，要变成 quoi：Tu fais quoi ?",
+      "lequel 和 à、de 缩合：auquel、duquel、auxquels、desquels。",
+      "间接问句里不说 qu'est-ce que：Je ne sais pas ce qu'il veut。"
+    ],
+    "decide": [
+      "先看是不是间接问句或感叹句 → 间接问句（Je ne sais pas… / Dis-moi… 后）绝不用 est-ce que，也不用主语代词倒装，问「什么」作主语 / 直宾改用 ce qui / ce que，一般疑问用 si；常见感叹句也用陈述语序、不倒装；直接问句 → 下一步",
+      "选语体定语序 → 口语用陈述语序（疑问词常放句末，但 que 要变 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不再倒装）；正式用主谓倒装（加连字符，复合时态只倒装助动词）",
+      "正式倒装时看主语和动词词尾拼写 → 名词主语一般留在动词前、再用代词复指倒装（où、quand、comment、que 后可简单倒装：Que fait Paul ?）；动词拼写以 -e、-a、-c 结尾且后接 il / elle / on 时，中间加 -t-（parle-t-il、a-t-elle、convainc-t-il）；以 -t / -d 结尾不加；je + pouvoir 只用 Puis-je",
+      "问人还是问物？在句中作什么成分？ → 介词后：问人 qui，开放式问物 quoi（在已知几样里选用 lequel / auquel / duquel）；作主语：问人 qui / qui est-ce qui，问物用 qu'est-ce qui（正式也可用无人称 Que se passe-t-il ?）；作直宾：问人 qui / qui est-ce que，问物 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
+      "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里选，用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
+    ],
+    "motto": "est-ce que 不倒装，-e / -a / -c 词尾加 -t-；带 est-ce 问物作主用 qu'est-ce qui，介后泛问用 quoi",
+    "pairs": [
+      {
+        "a": "Où est-ce que tu travailles ?",
+        "b": "Où travailles-tu ?",
+        "d": "用了 est-ce que 后必须保持陈述语序 tu travailles；去掉 est-ce que 才在正式语体里倒装成 travailles-tu"
+      },
+      {
+        "a": "Qu'est-ce qui a changé ?",
+        "b": "Qu'est-ce qu'il a changé ?",
+        "d": "带 est-ce 的问法里，问物本身作主语用 qu'est-ce qui；已有主语 il、问物作直接宾语时用 qu'est-ce que（正式语体问物作主语还可用无人称倒装 Que se passe-t-il ?）"
+      },
+      {
+        "a": "À qui penses-tu ?",
+        "b": "À quoi penses-tu ?",
+        "d": "介词后面问人用 qui，泛问事物用 quoi（绝不能用 que）；在已知的几样里挑，则用 auquel / duquel 等"
+      },
+      {
+        "a": "Qu'est-ce qu'elle propose ?",
+        "b": "Je me demande ce qu'elle propose.",
+        "d": "直接问句问「什么」作宾语用 qu'est-ce que；放进间接问句后必须换成 ce que，不能保留 qu'est-ce que"
+      }
+    ],
+    "walk": {
+      "s": "Auquel de ces candidats votre directrice a-t-elle confié le dossier ?",
+      "z": "你们的女主管把这份材料交给了这些候选人中的哪一位？",
+      "steps": [
+        [
+          "为什么句首用 Auquel，而不用 Lequel 或 À quel？",
+          "动词 confier qqch à qqn 带介词 à；要在已知的 ces candidats 里指代单数阳性的一位，用 lequel，与 à 缩合为 auquel"
+        ],
+        [
+          "主语是名词 votre directrice，正式倒装时怎么放？",
+          "名词主语留在动词前，再用对应的人称代词 elle 与动词倒装，不能直接把名词挪到动词后"
+        ],
+        [
+          "复合过去时 a confié 倒装时，代词 elle 放哪儿？",
+          "只和助动词 a 倒装，过去分词 confié 留在后面：a-t-elle confié"
+        ],
+        [
+          "为什么 a 和 elle 之间要加 -t-？",
+          "助动词 a 以元音结尾且后接 elle，须用两个连字符加上 -t-（写作 a-t-elle，不用省文撇）"
+        ]
+      ]
+    },
+    "prereq": [
+      "present",
+      "art-gender",
+      "contraction",
+      "passe-compose"
+    ],
+    "related": [
+      "relatifs",
+      "relatifs-composes",
+      "discours-indirect",
+      "verbes-prep",
+      "negation"
+    ],
+    "category": "syntax",
+    "exceptions": [
+      "Puis-je：pouvoir 的 je 倒装只用 Puis-je… ?（不说 *Peux-je），会话里也可以说 Est-ce que je peux… ?。",
+      "je 倒装：直陈式现在时只剩 Ai-je、Suis-je、Dois-je、Sais-je、Vais-je 等少数单音节形式；*prends-je、*cours-je 改用 Est-ce que je… ?；条件式 Pourrais-je、Que ferais-je 照常倒装。",
+      "补音 -t-：看拼写不看读音，-e / -a / -c 结尾 + il / elle / on 就加（parle-t-elle、convainc-t-il）；-t / -d 结尾不加（prend-elle 的 d 读 [t]）。",
+      "pourquoi：名词主语用复合倒装 Pourquoi votre frère part-il ?，不说 *Pourquoi part votre frère ?。",
+      "简单倒装：où、quand、comment、combien、que 之后，动词不带直接宾语名词时可直接后置名词主语：Où habite ton frère ?、Que fait ton père ?。"
+    ],
+    "tables": [
+      {
+        "title": "问人、问物的疑问代词",
+        "tag": "r2",
+        "headers": [
+          "",
+          "问人",
+          "问物"
+        ],
+        "rows": [
+          [
+            "主语",
+            "{c:Qui} / {c:Qui est-ce qui} vient ?",
+            "{c:Qu'est-ce qui} se passe ? / {c:Que} se passe-t-il ?（正式无人称）"
+          ],
+          [
+            "直接宾语",
+            "{c:Qui} vois-tu ? / {c:Qui est-ce que} tu vois ?",
+            "{c:Que} fais-tu ? / {c:Qu'est-ce que} tu fais ?"
+          ],
+          [
+            "介词后",
+            "{p:À} {c:qui} parles-tu ?",
+            "{p:De} {c:quoi} parlez-vous ?"
+          ],
+          [
+            "口语句末",
+            "Tu vois {c:qui} ?",
+            "Tu fais {c:quoi} ?"
+          ],
+          [
+            "间接问句",
+            "Je me demande {c:qui} vient.",
+            "Je me demande {c:ce qui} se passe / {c:ce que} tu fais."
+          ]
+        ]
+      },
+      {
+        "title": "疑问倒装规则与特例速查表",
+        "caption": "先看主语是代词还是名词，再看动词词尾和时态",
+        "tag": "r1",
+        "headers": [
+          "情况",
+          "规则",
+          "例句",
+          "注意"
+        ],
+        "rows": [
+          [
+            "词尾 -e / -a / -c + il / elle / on",
+            "中间加 {k:-t-}",
+            "{v:Parle-t-elle} anglais ? · {v:A-t-il} fini ? · Convainc-t-il ?",
+            "看拼写，不看读音"
+          ],
+          [
+            "词尾 -t / -d",
+            "直接加连字符",
+            "Vient-il ? · Prend-elle ?",
+            "-d 联诵读 [t]"
+          ],
+          [
+            "je + pouvoir（现在时）",
+            "只用 {v:Puis-je}",
+            "Puis-je entrer ?",
+            "不说 *Peux-je"
+          ],
+          [
+            "je + 其他动词（现在时）",
+            "少数单音节可倒装",
+            "Ai-je raison ? · Que dois-je faire ?",
+            "其余用 {k:Est-ce que} je…"
+          ],
+          [
+            "je + 条件式",
+            "正常倒装",
+            "Pourrais-je vous aider ? · Que ferais-je ?",
+            "限制只针对直陈式现在时"
+          ],
+          [
+            "名词主语：是非问 / pourquoi",
+            "复合倒装",
+            "Pourquoi Léa {v:prend-elle} ce train ?",
+            "名词留前，代词复指"
+          ],
+          [
+            "名词主语：où / quand / comment / que",
+            "可简单倒装",
+            "Où habite ton frère ? · Que fait ton père ?",
+            "动词后不能再跟直宾名词"
+          ],
+          [
+            "复合时态",
+            "只倒装助动词",
+            "Votre sœur {v:est-elle} arrivée ?",
+            "过去分词留在后面"
+          ],
+          [
+            "否定 + 宾语代词",
+            "ne + 代词 + 动词-主语 + pas",
+            "{k:Ne} lui en avez-vous {k:pas} parlé ?",
+            "ne … pas 包住整块"
+          ]
+        ],
+        "note": "命令式 va-t'en 里的 t' 是代词 te 的省音，和疑问句补音 -t- 无关。"
+      }
+    ],
+    "pitfalls": [
+      {
+        "wrong": "Où est-ce que vas-tu ?",
+        "right": "Où {k:est-ce que} tu vas ?",
+        "why": "把两种问法叠在一起。est-ce que 本身就是疑问标记，后面用陈述语序，不再倒装。",
+        "tag": "t0"
+      },
+      {
+        "wrong": "Qu'est-ce que se passe ici ?",
+        "right": "{c:Qu'est-ce qui} se passe ici ?",
+        "why": "在带 est-ce 的结构里，问物作主语只能用 qu'est-ce qui：后一个 qui 表示主语，que 表示宾语（正式语体另可用无人称倒装 Que se passe-t-il ?）。",
+        "tag": "t1"
+      },
+      {
+        "wrong": "Tu penses à que ?",
+        "right": "Tu penses à {c:quoi} ?",
+        "why": "que 不能放在介词后或句末，要换成重读形式 quoi。",
+        "tag": "t2"
+      },
+      {
+        "wrong": "Je ne sais pas qu'est-ce qu'il veut.",
+        "right": "Je ne sais pas {c:ce qu'}il veut.",
+        "why": "把直接问句原样嵌进来。间接问句里 qu'est-ce que → ce que，qu'est-ce qui → ce qui。",
+        "tag": "t4"
+      },
+      {
+        "wrong": "Parle-il français ?",
+        "right": "{v:Parle-t-il} français ?",
+        "why": "听 parle 读音以辅音 [l] 收尾，以为不用补音 → 规则看的是拼写：词尾字母是 -e，后面紧跟 il，就要加 -t-。另外 -t- 是补音字母，两边都用连字符：{v:Va-t-il} pleuvoir ?，不写 *Va-t'il（t' 是宾语代词 te 在元音前的省音，如 je t'aime、va-t'en !，绝不能用来充当疑问倒装的补音 -t-）。",
+        "tag": "r1"
+      },
+      {
+        "wrong": "Peux-je vous poser une question ?",
+        "right": "{v:Puis-je} vous poser une question ?",
+        "why": "按 tu peux → peux-tu 类推出 *Peux-je → pouvoir 的第一人称单数倒装只能用特殊形式 puis-je；不想倒装就说 Est-ce que je peux vous poser une question ?。",
+        "tag": "r1"
+      },
+      {
+        "wrong": "Que ton père fait-il ?",
+        "right": "{c:Que} fait ton père ?",
+        "why": "想正式地问「你父亲是做什么的」→ 套用了 Votre frère parle-t-il… 的复合倒装 → que 作宾语时名词主语只能简单倒装，或改说 Qu'est-ce que ton père fait ?。",
+        "tag": "r2"
+      },
+      {
+        "wrong": "Quelle une belle journée !",
+        "right": "{k:Quelle} belle journée !",
+        "why": "想说「多美好的一天啊」→ 按英语 What a beautiful day 加了 une → 法语 quel 本身就是限定词，后面直接接（形容词 +）名词，不再加冠词。",
+        "tag": "r4"
+      }
+    ],
+    "drills": [
+      {
+        "k": "c",
+        "s": "Est-ce qu'elles habitent toujours à Lyon ?",
+        "z": "她们还住在里昂吗？",
+        "b": [
+          0,
+          24
+        ],
+        "o": [
+          "Est-ce qu'elles habitent",
+          "Est-ce que elles habitent",
+          "Est-ce qu'habitent-elles",
+          "Habitent elles"
+        ],
+        "h": "",
+        "y": "标准语体一般疑问句用 est-ce que + 陈述语序，在元音开头的 elles 前省音为 est-ce qu'elles habitent",
+        "e": {
+          "Est-ce que elles habitent": "elles 以元音开头，est-ce que 必须省音写成 est-ce qu'elles",
+          "Est-ce qu'habitent-elles": "用了 est-ce que 后必须用陈述语序，不能再把主谓倒装",
+          "Habitent elles": "正式倒装中，动词与主语代词之间必须加连字符：Habitent-elles"
+        },
+        "g": "r0"
+      },
+      {
+        "k": "c",
+        "s": "Depuis combien de temps travaillez-vous dans cette entreprise ?",
+        "z": "您在这家公司工作多久了？",
+        "b": [
+          24,
+          39
+        ],
+        "o": [
+          "travaillez-vous",
+          "travaillez vous",
+          "est-ce que travaillez-vous",
+          "vous travaillez-vous"
+        ],
+        "h": "",
+        "y": "正式语体将动词与主语代词倒装，并用连字符连接 → travaillez-vous",
+        "e": {
+          "travaillez vous": "正式倒装中，动词与主语代词之间必须用连字符连接：travaillez-vous",
+          "est-ce que travaillez-vous": "用了 est-ce que 就必须用陈述语序，不能再倒装",
+          "vous travaillez-vous": "主语代词 vous 只需倒装在动词后一次，不能在动词前重复"
+        },
+        "g": "r0"
+      },
+      {
+        "k": "c",
+        "s": "Avez-vous réservé une table pour ce soir ?",
+        "z": "你们预订今晚的位子了吗？",
+        "b": [
+          0,
+          17
+        ],
+        "o": [
+          "Avez-vous réservé",
+          "Avez réservé-vous",
+          "Avez vous réservé",
+          "Est-ce qu'avez-vous réservé"
+        ],
+        "h": "",
+        "y": "复合过去时的正式倒装只倒装助动词和主语代词并用连字符连接，过去分词留在后面 → Avez-vous réservé",
+        "e": {
+          "Avez réservé-vous": "复合时态倒装时，主语代词应连在助动词 avez 后面，不能放到过去分词后",
+          "Avez vous réservé": "正式倒装中，助动词与主语代词之间必须加连字符：Avez-vous",
+          "Est-ce qu'avez-vous réservé": "est-ce que 后面须用陈述语序（Est-ce que vous avez réservé），不能再倒装"
+        },
+        "g": "r0"
+      },
+      {
+        "k": "t",
+        "s": "Comment allez-vous au bureau le matin ?",
+        "z": "您早上怎么去办公室？",
+        "b": [
+          8,
+          18
+        ],
+        "a": [
+          "allez-vous"
+        ],
+        "h": "aller（现在时，主语 vous，正式倒装）",
+        "y": "正式语体将变位动词与主语代词倒装，中间加连字符 → allez-vous",
+        "g": "r0"
+      },
+      {
+        "k": "f",
+        "s": "À quelle heure prenez-vous votre train pour Bordeaux ?",
+        "z": "您坐几点去波尔多的火车？",
+        "b": [
+          15,
+          26
+        ],
+        "r": [],
+        "h": "",
+        "y": "正式语体中疑问短语放句首，动词与主语代词 vous 倒装并用连字符连接，原句正确",
+        "g": "r0"
+      },
+      {
+        "k": "x",
+        "q": "Vous partez quand en stage ?",
+        "s": "Quand est-ce que vous partez en stage ?",
+        "z": "您什么时候去实习？",
+        "a": [
+          "Quand est-ce que vous partez en stage ?"
+        ],
+        "h": "改成标准语体（用 est-ce que 提问）",
+        "y": "把口语里放在动词后的疑问词 quand 移到句首，后接 est-ce que + 陈述语序",
+        "g": "r0"
+      },
+      {
+        "k": "x",
+        "q": "Est-ce que tu connais ce quartier ?",
+        "s": "Connais-tu ce quartier ?",
+        "z": "你熟悉这个街区吗？",
+        "a": [
+          "Connais-tu ce quartier ?"
+        ],
+        "h": "改成正式语体（用主谓倒装提问）",
+        "y": "去掉 est-ce que，将动词 connais 与主语代词 tu 倒装并用连字符连接",
+        "g": "r0"
+      },
+      {
+        "k": "c",
+        "s": "Ton frère parle-t-il espagnol ?",
+        "z": "你哥哥说西班牙语吗？",
+        "b": [
+          10,
+          20
+        ],
+        "o": [
+          "parle-t-il",
+          "parle-il",
+          "parle-t'il",
+          "parle il"
+        ],
+        "h": "",
+        "y": "名词主语 ton frère 留在动词前再用代词 il 倒装；parle 以元音结尾，遇 il 加 -t- → parle-t-il",
+        "e": {
+          "parle-il": "动词 parle 以元音 e 结尾且后接 il，中间必须加 -t-",
+          "parle-t'il": "插入的 -t- 前后都要用连字符，不能用省文撇（'）",
+          "parle il": "正式倒装必须加连字符，且元音结尾遇 il 须加 -t-"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "La réunion commence-t-elle à neuf heures précises ?",
+        "z": "会议九点整开始吗？",
+        "b": [
+          11,
+          26
+        ],
+        "o": [
+          "commence-t-elle",
+          "commence-elle",
+          "commence-t'elle",
+          "commence-t-il"
+        ],
+        "h": "",
+        "y": "名词主语 la réunion（阴性单数）留在动词前，用 elle 倒装；commence 以元音结尾，加 -t- → commence-t-elle",
+        "e": {
+          "commence-elle": "动词 commence 以元音结尾、后接 elle，中间必须加 -t-",
+          "commence-t'elle": "插入的 -t- 两侧都是连字符，不能写成省文撇",
+          "commence-t-il": "名词主语 la réunion 是阴性单数，复指代词须用 elle 而非 il"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "Votre voisin a-t-il déjà vendu son appartement ?",
+        "z": "您的邻居已经把他的公寓卖了吗？",
+        "b": [
+          0,
+          19
+        ],
+        "o": [
+          "Votre voisin a-t-il",
+          "A votre voisin",
+          "Votre voisin a-il",
+          "Votre voisin a-t'il"
+        ],
+        "h": "",
+        "y": "名词主语 votre voisin 留在前面，用代词 il 与助动词 a 倒装，a 以元音结尾加 -t- → Votre voisin a-t-il",
+        "e": {
+          "A votre voisin": "一般疑问句不能直接把名词主语放到动词后，应把名词留在动词前并用代词倒装",
+          "Votre voisin a-il": "助动词 a 以元音结尾且后接 il，中间必须加 -t-：a-t-il",
+          "Votre voisin a-t'il": "插入的 -t- 前后都要用连字符，不能写成省文撇"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "Votre fils attend-il le bus devant l'école ?",
+        "z": "您儿子在学校门口等公交车吗？",
+        "b": [
+          11,
+          20
+        ],
+        "o": [
+          "attend-il",
+          "attend-t-il",
+          "attend-t'il",
+          "attend il"
+        ],
+        "h": "",
+        "y": "attend 以辅音 d 结尾（非元音结尾），与 il 倒装时直接加连字符，不加 -t- → attend-il",
+        "e": {
+          "attend-t-il": "动词 attend 已经以辅音 d 结尾（连读时发 /t/ 音），拼写上绝不能再加 -t-",
+          "attend-t'il": "动词以辅音 d 结尾不加 -t-，且倒装也不用省文撇",
+          "attend il": "主谓倒装之间必须用连字符连接：attend-il"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "t",
+        "s": "Où va-t-on dîner après le spectacle ?",
+        "z": "演出结束后我们去哪儿吃晚饭？",
+        "b": [
+          3,
+          10
+        ],
+        "a": [
+          "va-t-on"
+        ],
+        "h": "aller（现在时，主语 on，正式倒装）",
+        "y": "aller 第三人称单数 va 以元音结尾，与 on 倒装时中间加 -t- → va-t-on",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Le train part-t-il bien du quai numéro quatre ?",
+        "z": "这趟火车确实是从四号站台发车吗？",
+        "b": [
+          9,
+          18
+        ],
+        "r": [
+          "part-il"
+        ],
+        "h": "",
+        "y": "动词 part 已经以辅音 t 结尾，与 il 倒装时不能再重复加 -t- → 改为 part-il",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Ce musée ouvre-t-il le dimanche matin ?",
+        "z": "这家博物馆星期天上午开门吗？",
+        "b": [
+          9,
+          19
+        ],
+        "r": [],
+        "h": "",
+        "y": "名词主语 ce musée 留在动词前，用代词 il 倒装；ouvre 以元音结尾加 -t-，原句正确",
+        "g": "r1"
+      },
+      {
+        "k": "x",
+        "q": "Est-ce que Marie a reçu notre invitation ?",
+        "s": "Marie a-t-elle reçu notre invitation ?",
+        "z": "玛丽收到我们的邀请了吗？",
+        "a": [
+          "Marie a-t-elle reçu notre invitation ?"
+        ],
+        "h": "改成正式倒装问句",
+        "y": "名词主语 Marie 留在动词前，用阴性代词 elle 与助动词 a 倒装；a 以元音结尾加 -t- → Marie a-t-elle reçu",
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "À qui as-tu prêté ta voiture ?",
+        "z": "你把车借给谁了？",
+        "b": [
+          2,
+          5
+        ],
+        "o": [
+          "qui",
+          "que",
+          "qu'est-ce que",
+          "quel"
+        ],
+        "h": "",
+        "y": "介词 à 后面问人，直接用 qui → À qui",
+        "e": {
+          "que": "que 不能跟在介词后面，而且只能问物不能问人",
+          "qu'est-ce que": "qu'est-ce que 不能放在介词后面，且问的是物而非人",
+          "quel": "quel 是疑问形容词，后面必须接名词，不能单独使用"
+        },
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Qui est-ce que tu as invité à ta fête ?",
+        "z": "你请了谁来参加聚会？",
+        "b": [
+          0,
+          14
+        ],
+        "o": [
+          "Qui est-ce que",
+          "Qu'est-ce qui",
+          "Qui est-ce qui",
+          "Quoi"
+        ],
+        "h": "",
+        "y": "已有主语 tu，问人作直接宾语 → qui est-ce que",
+        "e": {
+          "Qu'est-ce qui": "qu'est-ce qui 问物且作主语；句中已有主语 tu，且 inviter 的对象是人",
+          "Qui est-ce qui": "qui est-ce qui 作主语；句中已有主语 tu，这里疑问代词作直接宾语，须用 qui est-ce que",
+          "Quoi": "quoi 问物，且不能放句首直接接陈述语序的 tu as invité"
+        },
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Qu'est-ce que tu veux boire ?",
+        "z": "你想喝什么？",
+        "b": [
+          0,
+          13
+        ],
+        "o": [
+          "Qu'est-ce que",
+          "Qu'est-ce qui",
+          "Quoi",
+          "Quel"
+        ],
+        "h": "",
+        "y": "已有主语 tu，问物作直接宾语并用标准陈述语序 → qu'est-ce que",
+        "e": {
+          "Qu'est-ce qui": "qu'est-ce qui 作主语；句中已有主语 tu，这里问物作 boire 的直接宾语，须用 qu'est-ce que",
+          "Quoi": "quoi 不能放句首直接接 tu veux boire（口语应放动词后：Tu veux boire quoi ?）",
+          "Quel": "quel 是疑问形容词，后面必须接名词，不能直接接主语 tu"
+        },
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Que fais-tu ce soir ?",
+        "z": "你今晚做什么？",
+        "b": [
+          0,
+          3
+        ],
+        "o": [
+          "Que",
+          "Quoi",
+          "Qu'est-ce que",
+          "Quel"
+        ],
+        "h": "",
+        "y": "倒装问句里问物作直接宾语，放在句首用 que → Que fais-tu",
+        "e": {
+          "Quoi": "正式倒装句的句首问物作宾语不能用 quoi，必须用 que",
+          "Qu'est-ce que": "qu'est-ce que 后面必须用陈述语序（tu fais），不能接倒装的 fais-tu",
+          "Quel": "quel 是疑问形容词，后面必须接名词，不能直接接动词"
+        },
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Qui est-ce qui s'occupe de l'accueil des invités ?",
+        "z": "是谁负责接待宾客？",
+        "b": [
+          0,
+          14
+        ],
+        "o": [
+          "Qui est-ce qui",
+          "Qui est-ce que",
+          "Qu'est-ce que",
+          "Que"
+        ],
+        "h": "",
+        "y": "句中没有其他主语，问人作主语用 qui est-ce qui（或直接用 qui）",
+        "e": {
+          "Qui est-ce que": "动词 s'occupe 前没有其他主语，问人作主语须用 qui est-ce qui，不能用宾语形式 qui est-ce que",
+          "Qu'est-ce que": "qu'est-ce que 问物且作宾语，这里缺少主语且问的是人",
+          "Que": "que 不能作主语，且只能问物"
+        },
+        "g": "r2"
+      },
+      {
+        "k": "t",
+        "s": "Avec qui pars-tu en randonnée dimanche ?",
+        "z": "你星期天和谁一起去徒步？",
+        "b": [
+          5,
+          8
+        ],
+        "a": [
+          "qui"
+        ],
+        "h": "谁（介词后问人）",
+        "y": "介词 avec 后面问人，固定用 qui → Avec qui",
+        "g": "r2"
+      },
+      {
+        "k": "f",
+        "s": "Qui est-ce que dirige ce laboratoire de recherche ?",
+        "z": "是谁负责这家研究实验室？",
+        "b": [
+          0,
+          14
+        ],
+        "r": [
+          "Qui est-ce qui",
+          "Qui"
+        ],
+        "h": "",
+        "y": "动词 dirige 缺少主语，问人作主语不能用宾语形式 qui est-ce que → 改为 Qui est-ce qui 或 Qui",
+        "g": "r2"
+      },
+      {
+        "k": "f",
+        "s": "Qui avez-vous rencontré à la conférence ?",
+        "z": "您在研讨会上见到了谁？",
+        "b": [
+          0,
+          3
+        ],
+        "r": [],
+        "h": "",
+        "y": "正式倒装中问人作宾语可以直接用 Qui 放句首，后接倒装 avez-vous rencontré，原句正确",
+        "g": "r2"
+      },
+      {
+        "k": "x",
+        "q": "Qu'est-ce que vous recommandez comme dessert ?",
+        "s": "Que recommandez-vous comme dessert ?",
+        "z": "甜点您推荐什么？",
+        "a": [
+          "Que recommandez-vous comme dessert ?"
+        ],
+        "h": "改成正式倒装问句（用 Que 开头）",
+        "y": "问物作直接宾语时，正式语体将 qu'est-ce que 改为 Que 并把主谓倒装 → Que recommandez-vous",
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Il y a deux menus : lequel choisissez-vous ?",
+        "z": "有两种套餐，您选哪一种？",
+        "b": [
+          20,
+          26
+        ],
+        "o": [
+          "lequel",
+          "quel",
+          "laquelle",
+          "qu'est-ce que"
+        ],
+        "h": "",
+        "y": "在已知的两种套餐中选一个，代替 quel menu（阳性单数）→ lequel",
+        "e": {
+          "quel": "quel 是疑问形容词，后面必须接名词（quel menu），不能单独代替名词",
+          "laquelle": "menu 是阳性单数（un menu），须用阳性单数 lequel，不能用阴性 laquelle",
+          "qu'est-ce que": "qu'est-ce que 不能在已知选项中指代「哪一个」，且后面不能接倒装 choisissez-vous"
+        },
+        "g": "r3"
+      },
+      {
+        "k": "c",
+        "s": "Quelle est votre profession ?",
+        "z": "您的职业是什么？",
+        "b": [
+          0,
+          6
+        ],
+        "o": [
+          "Quelle",
+          "Quel",
+          "Qu'est-ce que",
+          "Laquelle"
+        ],
+        "h": "",
+        "y": "「quel + être + 名词」结构，profession 为阴性单数 → Quelle",
+        "e": {
+          "Quel": "profession 是阴性单数（une profession），须配合为阴性 quelle",
+          "Qu'est-ce que": "问「……是什么」用「quel + être + 名词」，不说 Qu'est-ce qu'est votre profession",
+          "Laquelle": "laquelle 用于在刚提到的若干项里选「哪一个」，不用于直接询问职业"
+        },
+        "g": "r3"
+      },
+      {
+        "k": "c",
+        "s": "Quels documents devons-nous fournir pour l'inscription ?",
+        "z": "报名时我们需要提供哪些材料？",
+        "b": [
+          0,
+          5
+        ],
+        "o": [
+          "Quels",
+          "Quel",
+          "Quelles",
+          "Lesquels"
+        ],
+        "h": "",
+        "y": "直接修饰阳性复数名词 documents，用疑问形容词 Quels",
+        "e": {
+          "Quel": "documents 是复数，疑问形容词须配合为复数 Quels",
+          "Quelles": "document 是阳性名词（un document），复数用阳性 Quels 而非阴性 Quelles",
+          "Lesquels": "lesquels 是代词，用来代替「quels + 名词」，不能直接放在名词 documents 前面"
+        },
+        "g": "r3"
+      },
+      {
+        "k": "t",
+        "s": "Parmi toutes ces valises, laquelle est à toi ?",
+        "z": "在所有这些行李箱里，哪一个是你的？",
+        "b": [
+          26,
+          34
+        ],
+        "a": [
+          "laquelle"
+        ],
+        "h": "哪一个（用 lequel 的正确性数形式）",
+        "y": "valise 是阴性名词，谓语动词 est 为单数，代替 quelle valise → laquelle",
+        "g": "r3"
+      },
+      {
+        "k": "f",
+        "s": "J'ai apporté trois romans policiers : lesquels veux-tu emprunter ?",
+        "z": "我带了三本侦探小说：你想借哪几本？",
+        "b": [
+          38,
+          46
+        ],
+        "r": [],
+        "h": "",
+        "y": "代替已知范围里的 quels romans policiers（阳性复数），用疑问代词 lesquels，原句正确",
+        "g": "r3"
+      },
+      {
+        "k": "f",
+        "s": "Lequel formulaire devez-vous remplir pour cette démarche ?",
+        "z": "办理这项手续您需要填写哪张表格？",
+        "b": [
+          0,
+          6
+        ],
+        "r": [
+          "Quel"
+        ],
+        "h": "",
+        "y": "lequel 是疑问代词，用来代替「quel + 名词」，不能直接放在名词 formulaire（阳性单数）前面 → 改为 Quel",
+        "g": "r3"
+      },
+      {
+        "k": "x",
+        "q": "Parmi ces deux robes, quelle robe préfères-tu ?",
+        "s": "Parmi ces deux robes, laquelle préfères-tu ?",
+        "z": "在这两条连衣裙里，你更喜欢哪一条？",
+        "a": [
+          "Parmi ces deux robes, laquelle préfères-tu ?"
+        ],
+        "h": "只把 quelle robe 换成 lequel 的适当形式，避免重复",
+        "y": "robe 是阴性单数，用疑问代词 laquelle 代替 quelle robe",
+        "g": "r3"
+      },
+      {
+        "k": "c",
+        "s": "Quelle belle journée !",
+        "z": "多好的天气啊！",
+        "b": [
+          0,
+          6
+        ],
+        "o": [
+          "Quelle",
+          "Quel",
+          "Qu'est-ce que",
+          "Comme"
+        ],
+        "h": "",
+        "y": "感叹「quel + 名词」结构，journée 为阴性单数 → Quelle",
+        "e": {
+          "Quel": "journée 是阴性单数（une journée），感叹形容词须配合为 Quelle",
+          "Qu'est-ce que": "qu'est-ce que 引导感叹句时后面必须接完整句子（主语 + 动词），不能只接名词短语",
+          "Comme": "comme 引导感叹句时后面必须接完整句子，不能直接修饰名词短语"
+        },
+        "g": "r4"
+      },
+      {
+        "k": "c",
+        "s": "Qu'est-ce qu'il fait chaud aujourd'hui !",
+        "z": "今天真热啊！",
+        "b": [
+          0,
+          26
+        ],
+        "o": [
+          "Qu'est-ce qu'il fait chaud",
+          "Qu'est-ce que fait-il chaud",
+          "Qu'est-ce qu'il fait-il chaud",
+          "Quel il fait chaud"
+        ],
+        "h": "",
+        "y": "口语感叹句用 qu'est-ce que + 陈述语序，绝不倒装 → Qu'est-ce qu'il fait chaud",
+        "e": {
+          "Qu'est-ce que fait-il chaud": "感叹句（且带 qu'est-ce que）一律不倒装，必须用陈述语序 il fait chaud",
+          "Qu'est-ce qu'il fait-il chaud": "感叹句不能倒装，也不能重复主语代词 il",
+          "Quel il fait chaud": "quel 只能修饰名词，不能直接引导完整句子"
+        },
+        "g": "r4"
+      },
+      {
+        "k": "c",
+        "s": "Que cette soirée est passée vite !",
+        "z": "这个夜晚过得真快啊！",
+        "b": [
+          0,
+          3
+        ],
+        "o": [
+          "Que",
+          "Quel",
+          "Quoi",
+          "Lequel"
+        ],
+        "h": "",
+        "y": "用 que + 完整陈述句构成感叹句（不倒装）→ Que cette soirée est passée vite !",
+        "e": {
+          "Quel": "quel 只能直接修饰名词，不能放在带指示形容词的主语 cette soirée 前引导完整句子",
+          "Quoi": "quoi 不能放在句首引导感叹句",
+          "Lequel": "lequel 是疑问代词，不能引导感叹句"
+        },
+        "g": "r4"
+      },
+      {
+        "k": "t",
+        "s": "Quels magnifiques paysages nous avons traversés !",
+        "z": "我们沿途经过了多么壮丽的风景啊！",
+        "b": [
+          0,
+          5
+        ],
+        "a": [
+          "Quels"
+        ],
+        "h": "多么（感叹形容词 quel 的正确形式）",
+        "y": "paysages 是阳性复数，感叹形容词 quel 须配合为 Quels（且感叹句不倒装）",
+        "g": "r4"
+      },
+      {
+        "k": "f",
+        "s": "Quel bonne idée tu viens d'avoir !",
+        "z": "你刚想出的主意真不错！",
+        "b": [
+          0,
+          4
+        ],
+        "r": [
+          "Quelle"
+        ],
+        "h": "",
+        "y": "idée 是阴性单数（une bonne idée），感叹形容词须用阴性形式 → 改为 Quelle",
+        "g": "r4"
+      },
+      {
+        "k": "f",
+        "s": "Comme cette pièce est lumineuse le matin !",
+        "z": "这间屋子早上真明亮啊！",
+        "b": [
+          6,
+          31
+        ],
+        "r": [],
+        "h": "",
+        "y": "感叹句用 comme + 陈述语序（不倒装），原句正确",
+        "g": "r4"
+      },
+      {
+        "k": "c",
+        "s": "Où est-ce que tu vas ce week-end ?",
+        "z": "你这个周末去哪儿？",
+        "b": [
+          3,
+          20
+        ],
+        "o": [
+          "est-ce que tu vas",
+          "est-ce que vas-tu",
+          "est-ce qui tu vas",
+          "que tu vas"
+        ],
+        "h": "",
+        "y": "est-ce que 后面保持陈述语序，不再倒装 → est-ce que tu vas",
+        "e": {
+          "est-ce que vas-tu": "est-ce que 后面必须用陈述语序，不能再主谓倒装",
+          "est-ce qui tu vas": "句中已有主语 tu，标准问句固定用 est-ce que，不用 est-ce qui",
+          "que tu vas": "疑问词 où 后不能只加 que，须完整使用 est-ce que"
+        },
+        "g": "t0"
+      },
+      {
+        "k": "c",
+        "s": "Pourquoi est-ce que ton collègue n'est pas venu à la formation ?",
+        "z": "你同事为什么没来参加培训？",
+        "b": [
+          20,
+          47
+        ],
+        "o": [
+          "ton collègue n'est pas venu",
+          "ton collègue n'est-il pas venu",
+          "n'est pas venu ton collègue",
+          "n'est-il pas venu ton collègue"
+        ],
+        "h": "",
+        "y": "est-ce que 后面只用正常陈述语序（主语 + 动词），不再倒装",
+        "e": {
+          "ton collègue n'est-il pas venu": "前面已经有 est-ce que，后面不能再加代词倒装",
+          "n'est pas venu ton collègue": "est-ce que 后必须用陈述语序，且 pourquoi 后也不能把名词主语直接放动词后",
+          "n'est-il pas venu ton collègue": "est-ce que 后不倒装，不能同时使用倒装代词和句末名词主语"
+        },
+        "g": "t0"
+      },
+      {
+        "k": "c",
+        "s": "À quelle heure est-ce qu'ils arrivent à la gare ?",
+        "z": "他们几点到火车站？",
+        "b": [
+          25,
+          37
+        ],
+        "o": [
+          "ils arrivent",
+          "arrivent-ils",
+          "ils arrivent-ils",
+          "arrivent ils"
+        ],
+        "h": "",
+        "y": "est-ce qu' 后面用陈述语序，不倒装 → ils arrivent",
+        "e": {
+          "arrivent-ils": "前面已用 est-ce qu'，后面必须保持陈述语序，不能再倒装",
+          "ils arrivent-ils": "est-ce que 后不倒装，也不能重复主语代词",
+          "arrivent ils": "est-ce que 后必须用陈述语序 ils arrivent，不能把动词放到主语前"
+        },
+        "g": "t0"
+      },
+      {
+        "k": "t",
+        "s": "Quand est-ce que vous partez pour Montréal ?",
+        "z": "你们什么时候动身去蒙特利尔？",
+        "b": [
+          17,
+          28
+        ],
+        "a": [
+          "vous partez"
+        ],
+        "h": "partir（现在时，主语 vous）",
+        "y": "est-ce que 后面用陈述语序、不倒装 → vous partez",
+        "g": "t0"
+      },
+      {
+        "k": "f",
+        "s": "Comment est-ce que pouvez-vous rester aussi calme ?",
+        "z": "您是怎么做到保持这么冷静的？",
+        "b": [
+          19,
+          30
+        ],
+        "r": [
+          "vous pouvez"
+        ],
+        "h": "",
+        "y": "est-ce que 后面必须用陈述语序，不能再倒装 → 改为 vous pouvez",
+        "g": "t0"
+      },
+      {
+        "k": "f",
+        "s": "Depuis quand est-ce que tu apprends le japonais ?",
+        "z": "你学日语有多久了？",
+        "b": [
+          24,
+          35
+        ],
+        "r": [],
+        "h": "",
+        "y": "est-ce que 后面用陈述语序 tu apprends，没有倒装，原句正确",
+        "g": "t0"
+      },
+      {
+        "k": "c",
+        "s": "Qu'est-ce qui se passe ici ?",
+        "z": "这儿出什么事了？",
+        "b": [
+          0,
+          13
+        ],
+        "o": [
+          "Qu'est-ce qui",
+          "Qu'est-ce que",
+          "Qui est-ce que",
+          "Quoi"
+        ],
+        "h": "",
+        "y": "问物作主语只有一种说法 → qu'est-ce qui",
+        "e": {
+          "Qu'est-ce que": "qu'est-ce que 作直接宾语；se passe 前缺少主语，问物作主语只能用 qu'est-ce qui",
+          "Qui est-ce que": "qui est-ce que 问人且作宾语，这里既缺少主语又问的是事情",
+          "Quoi": "quoi 不能作变位动词的主语"
+        },
+        "g": "t1"
+      },
+      {
+        "k": "c",
+        "s": "Qu'est-ce qui vous a fait changer d'avis ?",
+        "z": "是什么让您改变了主意？",
+        "b": [
+          0,
+          13
+        ],
+        "o": [
+          "Qu'est-ce qui",
+          "Qu'est-ce que",
+          "Que",
+          "Quoi"
+        ],
+        "h": "",
+        "y": "a fait 是第三人称单数，说明 vous 不是主语而是宾语；问物作主语只用 Qu'est-ce qui",
+        "e": {
+          "Qu'est-ce que": "这里 vous 是宾语（让您改变），动词 a fait 缺少主语；问物作主语只能用 qu'est-ce qui",
+          "Que": "que 不能单独作主语引导疑问句，问物作主语只能用 qu'est-ce qui",
+          "Quoi": "quoi 不能放句首作变位动词的主语"
+        },
+        "g": "t1"
+      },
+      {
+        "k": "c",
+        "s": "Qu'est-ce qui fait ce bruit étrange dans le moteur ?",
+        "z": "是什么在发动机里发出这种奇怪的声音？",
+        "b": [
+          0,
+          13
+        ],
+        "o": [
+          "Qu'est-ce qui",
+          "Qu'est-ce que",
+          "Qu'est-ce qu'il",
+          "Que"
+        ],
+        "h": "",
+        "y": "动词 fait 缺少主语，问物作主语只有一种说法 → Qu'est-ce qui",
+        "e": {
+          "Qu'est-ce que": "ce bruit étrange 是直接宾语，动词 fait 缺少主语，不能用宾语形式 qu'est-ce que",
+          "Qu'est-ce qu'il": "问物作主语直接用 qu'est-ce qui；加了 il 后 fait 已有主语和直宾 ce bruit，结构重复多余",
+          "Que": "que 不能作主语；问物作主语只能用 qu'est-ce qui"
+        },
+        "g": "t1"
+      },
+      {
+        "k": "t",
+        "s": "Qu'est-ce qui t'empêche de dormir cette nuit ?",
+        "z": "今晚是什么让你睡不着觉？",
+        "b": [
+          0,
+          13
+        ],
+        "a": [
+          "Qu'est-ce qui"
+        ],
+        "h": "什么（问物作主语）",
+        "y": "t' 是直接宾语，动词 empêche 缺少主语；问物作主语只用 Qu'est-ce qui",
+        "g": "t1"
+      },
+      {
+        "k": "f",
+        "s": "Qu'est-ce que te dérange dans cette proposition ?",
+        "z": "这项提议里是什么让你感到不妥？",
+        "b": [
+          0,
+          13
+        ],
+        "r": [
+          "Qu'est-ce qui"
+        ],
+        "h": "",
+        "y": "te 是直接宾语，dérange 缺少主语；问物作主语只能用 Qu'est-ce qui，不能说 Qu'est-ce que",
+        "g": "t1"
+      },
+      {
+        "k": "f",
+        "s": "Qu'est-ce qui explique la hausse rapide des loyers dans ce quartier ?",
+        "z": "是什么导致了这个街区房租的快速上涨？",
+        "b": [
+          0,
+          13
+        ],
+        "r": [],
+        "h": "",
+        "y": "la hausse rapide des loyers 是直接宾语，问物作 explique 的主语只能用 Qu'est-ce qui，原句正确",
+        "g": "t1"
+      },
+      {
+        "k": "c",
+        "s": "De quoi parlez-vous ?",
+        "z": "你们在说什么？",
+        "b": [
+          3,
+          7
+        ],
+        "o": [
+          "quoi",
+          "que",
+          "quel",
+          "qu'est-ce que"
+        ],
+        "h": "",
+        "y": "介词 de 后面问物不能用 que，必须用 quoi → De quoi",
+        "e": {
+          "que": "que 不能放在介词 de 后面，必须变成 quoi",
+          "quel": "quel 是疑问形容词，后面必须接名词（如 De quel sujet）",
+          "qu'est-ce que": "qu'est-ce que 不能放在介词后面"
+        },
+        "g": "t2"
+      },
+      {
+        "k": "c",
+        "s": "Tu fais quoi ce week-end ?",
+        "z": "你这个周末干什么？",
+        "b": [
+          8,
+          12
+        ],
+        "o": [
+          "quoi",
+          "que",
+          "quel",
+          "qu'est-ce que"
+        ],
+        "h": "",
+        "y": "口语把问物的疑问词放在动词后时，que 必须变成 quoi",
+        "e": {
+          "que": "que 不能放在动词后或句末，必须变成 quoi",
+          "quel": "quel 是疑问形容词，后面必须接名词（如 Tu fais quel sport ?）",
+          "qu'est-ce que": "qu'est-ce que 只能放在句首，不能放在动词 fais 后面"
+        },
+        "g": "t2"
+      },
+      {
+        "k": "c",
+        "s": "En quoi consiste exactement votre mission ?",
+        "z": "您的任务具体包括哪些内容？",
+        "b": [
+          3,
+          7
+        ],
+        "o": [
+          "quoi",
+          "que",
+          "qu'est-ce que",
+          "quel"
+        ],
+        "h": "",
+        "y": "consister en qqch 带介词 en，介词后问物用 quoi → En quoi",
+        "e": {
+          "que": "que 不能跟在介词 en 后面，须变成 quoi",
+          "qu'est-ce que": "qu'est-ce que 不能放在介词后面",
+          "quel": "quel 是疑问形容词，后面必须接名词，不能直接接动词"
+        },
+        "g": "t2"
+      },
+      {
+        "k": "t",
+        "s": "Avec quoi as-tu réparé cette chaise ?",
+        "z": "你用什么把这把椅子修好的？",
+        "b": [
+          5,
+          9
+        ],
+        "a": [
+          "quoi"
+        ],
+        "h": "什么（介词后问物）",
+        "y": "介词 avec 后面问物不能用 que，必须用 quoi → Avec quoi",
+        "g": "t2"
+      },
+      {
+        "k": "f",
+        "s": "Vous cherchez que dans ce tiroir ?",
+        "z": "您在这个抽屉里找什么？",
+        "b": [
+          14,
+          17
+        ],
+        "r": [
+          "quoi"
+        ],
+        "h": "",
+        "y": "que 不能放在动词后面（非句首），口语陈述语序问物须改为 quoi",
+        "g": "t2"
+      },
+      {
+        "k": "f",
+        "s": "À quoi sert ce petit bouton rouge sur le côté ?",
+        "z": "侧面的这个小红按钮是干什么用的？",
+        "b": [
+          2,
+          6
+        ],
+        "r": [],
+        "h": "",
+        "y": "servir à qqch 带介词 à，介词后面问物用 quoi，原句正确",
+        "g": "t2"
+      },
+      {
+        "k": "x",
+        "q": "Qu'est-ce que tu regardes sur ton téléphone ?",
+        "s": "Tu regardes quoi sur ton téléphone ?",
+        "z": "你在手机上看什么呢？",
+        "a": [
+          "Tu regardes quoi sur ton téléphone ?"
+        ],
+        "h": "改成口语语体，把疑问词放在动词后面",
+        "y": "口语保持陈述语序，把问物的疑问词移到动词后时，qu'est-ce que 必须变成 quoi",
+        "g": "t2"
+      },
+      {
+        "k": "c",
+        "s": "Auquel de ces deux projets penses-tu ?",
+        "z": "这两个计划里你想的是哪一个？",
+        "b": [
+          0,
+          6
+        ],
+        "o": [
+          "Auquel",
+          "Lequel",
+          "Duquel",
+          "À quel"
+        ],
+        "h": "",
+        "y": "penser à + lequel（projet 阳性单数）→ 缩合为 Auquel",
+        "e": {
+          "Lequel": "penser à qqch 带介词 à，不能省略介词，à + lequel 须缩合为 auquel",
+          "Duquel": "penser à（想着）带 à 而非 de；表示看法的 penser de 还须带宾语 que，不能直接说 Duquel penses-tu ?",
+          "À quel": "quel 是形容词，须直接修饰名词（À quel projet），不能后接 de ces deux projets"
+        },
+        "g": "t3"
+      },
+      {
+        "k": "c",
+        "s": "Tu as mentionné un de ces deux dossiers : duquel parlais-tu exactement ?",
+        "z": "你刚才提到了这两份材料中的一份：你具体说的是哪一份？",
+        "b": [
+          42,
+          48
+        ],
+        "o": [
+          "duquel",
+          "de lequel",
+          "auquel",
+          "lequel"
+        ],
+        "h": "",
+        "y": "parler de + lequel（dossier 阳性单数，且前文限定 un de...）→ 缩合为 duquel",
+        "e": {
+          "de lequel": "介词 de 与阳性单数 lequel 必须缩合为 duquel，不能分开写",
+          "auquel": "谈论某事用 parler de qqch（parler à 用于对人说话），这里指代 dossiers，不能用 auquel",
+          "lequel": "parler de qqch 的介词 de 不能省略"
+        },
+        "g": "t3"
+      },
+      {
+        "k": "c",
+        "s": "Parmi toutes ces propositions, auxquelles êtes-vous favorable ?",
+        "z": "在所有这些提议中，您赞成哪些？",
+        "b": [
+          31,
+          41
+        ],
+        "o": [
+          "auxquelles",
+          "à lesquelles",
+          "auxquels",
+          "desquelles"
+        ],
+        "h": "",
+        "y": "être favorable à + lesquelles（propositions 阴性复数）→ 缩合为 auxquelles",
+        "e": {
+          "à lesquelles": "介词 à 与复数 lesquelles 必须缩合为 auxquelles，不能分开写",
+          "auxquels": "propositions 是阴性复数（une proposition），须配合为阴性复数 auxquelles",
+          "desquelles": "être favorable à qqch 带介词 à，不带介词 de"
+        },
+        "g": "t3"
+      },
+      {
+        "k": "c",
+        "s": "Nous proposons deux formations cet automne : à laquelle souhaitez-vous vous inscrire ?",
+        "z": "今年秋天我们开设两门培训课程：您想报名哪一门？",
+        "b": [
+          45,
+          55
+        ],
+        "o": [
+          "à laquelle",
+          "auquelle",
+          "auquel",
+          "de laquelle"
+        ],
+        "h": "",
+        "y": "s'inscrire à + laquelle（formation 阴性单数），阴性单数不与 à 缩合 → à laquelle",
+        "e": {
+          "auquelle": "阴性单数 laquelle 与 à 不缩合，保留 à laquelle，不存在 auquelle",
+          "auquel": "formation 是阴性名词（une formation），不能用阳性单数 auquel",
+          "de laquelle": "s'inscrire à qqch 带介词 à，不带介词 de"
+        },
+        "g": "t3"
+      },
+      {
+        "k": "t",
+        "s": "Parmi ces cinq critères essentiels, desquels tenez-vous compte en priorité ?",
+        "z": "在这五条核心标准中，您优先考虑哪些？",
+        "b": [
+          36,
+          44
+        ],
+        "a": [
+          "desquels"
+        ],
+        "h": "哪些（de + lequel 的缩合形式）",
+        "y": "tenir compte de qqch 带介词 de，critères 是阳性复数，de + lesquels 缩合为 desquels",
+        "g": "t3"
+      },
+      {
+        "k": "f",
+        "s": "Parmi ces ateliers du samedi, à lesquels voulez-vous participer ?",
+        "z": "在这些周六的工作坊中，您想参加哪几个？",
+        "b": [
+          30,
+          40
+        ],
+        "r": [
+          "auxquels"
+        ],
+        "h": "",
+        "y": "participer à qqch 带介词 à，atelier 为阳性复数，à + lesquels 必须缩合 → 改为 auxquels",
+        "g": "t3"
+      },
+      {
+        "k": "f",
+        "s": "Parmi ces deux solutions, de laquelle es-tu le plus satisfait ?",
+        "z": "在这两个方案中，你对哪一个最满意？",
+        "b": [
+          26,
+          37
+        ],
+        "r": [],
+        "h": "",
+        "y": "être satisfait de qqch 带介词 de，solution 是阴性单数，de 与 laquelle 不缩合，原句正确",
+        "g": "t3"
+      },
+      {
+        "k": "x",
+        "q": "À quel concert assistes-tu ?",
+        "s": "Auquel assistes-tu ?",
+        "z": "你去听的是哪一场音乐会？",
+        "a": [
+          "Auquel assistes-tu ?"
+        ],
+        "h": "把 À quel concert 换成带缩合的疑问代词（指已知音乐会中的「哪一场」）",
+        "y": "concert 为阳性单数，用疑问代词 lequel 替代 quel concert，并与介词 à 缩合为 Auquel",
+        "g": "t3"
+      },
+      {
+        "k": "c",
+        "s": "Je ne sais pas ce qu'il veut exactement.",
+        "z": "我不知道他到底想要什么。",
+        "b": [
+          15,
+          23
+        ],
+        "o": [
+          "ce qu'il",
+          "qu'est-ce qu'il",
+          "qu'il",
+          "ce qui il"
+        ],
+        "h": "",
+        "y": "间接问句问物作直接宾语，不说 qu'est-ce que，用 ce que（在 il 前省音为 ce qu'）",
+        "e": {
+          "qu'est-ce qu'il": "间接问句里不能使用 qu'est-ce que，须换成 ce que（元音前省音为 ce qu'）",
+          "qu'il": "间接问句问「什么」须用 ce que；只写 qu'il 缺少先行词 ce，句子缺直接宾语",
+          "ce qui il": "从句已有主语 il，这里作 veut 的直接宾语，要用 ce qu' 而非主语形式 ce qui"
+        },
+        "g": "t4"
+      },
+      {
+        "k": "c",
+        "s": "Dis-moi ce qui s'est passé pendant mon absence.",
+        "z": "告诉我我不在期间发生了什么事。",
+        "b": [
+          8,
+          14
+        ],
+        "o": [
+          "ce qui",
+          "qu'est-ce qui",
+          "ce que",
+          "qui"
+        ],
+        "h": "",
+        "y": "直接问句的 qu'est-ce qui 放进间接问句后变为 ce qui",
+        "e": {
+          "qu'est-ce qui": "qu'est-ce qui 只用于直接问句，在间接问句中须改为 ce qui",
+          "ce que": "从句动词 s'est passé 缺少主语，问物作主语须用 ce qui 而非 ce que",
+          "qui": "se passer（发生）的主语是事情而非人，间接问句问物作主语须用 ce qui"
+        },
+        "g": "t4"
+      },
+      {
+        "k": "c",
+        "s": "Je me demande s'il viendra à notre dîner demain.",
+        "z": "我想知道他明天会不会来参加我们的晚宴。",
+        "b": [
+          14,
+          26
+        ],
+        "o": [
+          "s'il viendra",
+          "est-ce qu'il viendra",
+          "si il viendra",
+          "viendra-t-il"
+        ],
+        "h": "",
+        "y": "一般疑问句改为间接问句用 si 引导、保持陈述语序，si 在 il 前省音为 s'il",
+        "e": {
+          "est-ce qu'il viendra": "间接问句中不能保留 est-ce que，一般疑问句转为间接问句须用 si 引导",
+          "si il viendra": "连词 si 在主语代词 il 前必须省音写成 s'il",
+          "viendra-t-il": "间接问句不能主谓倒装，且一般疑问句须用 si 引导"
+        },
+        "g": "t4"
+      },
+      {
+        "k": "c",
+        "s": "Sais-tu où elle habite maintenant ?",
+        "z": "你知道她现在住在哪儿吗？",
+        "b": [
+          8,
+          22
+        ],
+        "o": [
+          "où elle habite",
+          "où est-ce qu'elle habite",
+          "où habite-t-elle",
+          "est-ce qu'elle habite où"
+        ],
+        "h": "",
+        "y": "间接问句保留疑问词 où，去掉 est-ce que，后面用陈述语序 → où elle habite",
+        "e": {
+          "où est-ce qu'elle habite": "间接问句中不能保留 est-ce que，直接用疑问词 où + 陈述语序",
+          "où habite-t-elle": "间接问句中代词主语不能与动词倒装，须保持陈述语序",
+          "est-ce qu'elle habite où": "间接问句不用 est-ce que，疑问词 où 须放在从句开头"
+        },
+        "g": "t4"
+      },
+      {
+        "k": "t",
+        "s": "Personne ne comprend ce qui retarde la livraison.",
+        "z": "没人明白是什么耽误了交货。",
+        "b": [
+          21,
+          27
+        ],
+        "a": [
+          "ce qui"
+        ],
+        "h": "什么（间接问句，问物作主语）",
+        "y": "la livraison 是直接宾语，动词 retarde 缺少主语；间接问句问物作主语用 ce qui（不用 qu'est-ce qui）",
+        "g": "t4"
+      },
+      {
+        "k": "t",
+        "s": "Explique-moi ce que tu veux dire par là.",
+        "z": "跟我解释一下你这话是什么意思。",
+        "b": [
+          13,
+          19
+        ],
+        "a": [
+          "ce que"
+        ],
+        "h": "什么（间接问句，问物作宾语）",
+        "y": "已有主语 tu，间接问句问物作直接宾语不用 qu'est-ce que，用 ce que",
+        "g": "t4"
+      },
+      {
+        "k": "f",
+        "s": "Elle m'a demandé qu'est-ce que je faisais pendant les vacances.",
+        "z": "她问我假期里在做什么。",
+        "b": [
+          17,
+          41
+        ],
+        "r": [
+          "ce que je faisais"
+        ],
+        "h": "",
+        "y": "间接问句中不能用 qu'est-ce que，问物作宾语须改为 ce que → ce que je faisais",
+        "g": "t4"
+      },
+      {
+        "k": "f",
+        "s": "Je ne sais pas si elle a déjà lu votre message.",
+        "z": "我不知道她是否已经读过您的留言。",
+        "b": [
+          15,
+          32
+        ],
+        "r": [],
+        "h": "",
+        "y": "间接一般疑问句用 si 引导、保持陈述语序，且 si 在 elle 前不省音，原句正确",
+        "g": "t4"
+      },
+      {
+        "k": "x",
+        "q": "Qu'est-ce que tu penses de ce film ?",
+        "s": "Dis-moi ce que tu penses de ce film.",
+        "z": "告诉我你对这部电影有什么看法。",
+        "a": [
+          "Dis-moi ce que tu penses de ce film."
+        ],
+        "h": "改成间接问句：Dis-moi…",
+        "y": "直接问句的 qu'est-ce que 进入间接问句后改为 ce que，保持陈述语序，句末用句号",
+        "g": "t4"
+      },
+      {
+        "k": "x",
+        "q": "Qu'est-ce qui te ferait plaisir ?",
+        "s": "Dis-moi ce qui te ferait plaisir.",
+        "z": "告诉我什么会让你开心。",
+        "a": [
+          "Dis-moi ce qui te ferait plaisir."
+        ],
+        "h": "改成间接问句：Dis-moi…",
+        "y": "直接问句的 qu'est-ce qui 进入间接问句后改为 ce qui，句末用句号",
+        "g": "t4"
+      },
+      {
+        "k": "o",
+        "s": "À qui parles-tu ?",
+        "z": "你在跟谁说话？",
+        "t": [
+          "à",
+          "qui",
+          "parles",
+          "-tu"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "介词 + 疑问词 + 倒装",
+        "y": "介词必须放在疑问词前：À qui + 倒装 parles-tu",
+        "g": "r0"
+      },
+      {
+        "k": "o",
+        "s": "Ton frère a-t-il réussi son examen ?",
+        "z": "你哥哥考试通过了吗？",
+        "t": [
+          "ton",
+          "frère",
+          "a",
+          "-t-il",
+          "réussi",
+          "son",
+          "examen"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "名词主语的复合倒装",
+        "y": "名词主语留在动词前，再用代词倒装：Ton frère a-t-il…",
+        "g": "r1"
+      },
+      {
+        "k": "o",
+        "s": "Pourquoi Marie n'est-elle pas venue ?",
+        "z": "玛丽为什么没来？",
+        "t": [
+          "pourquoi",
+          "Marie",
+          "n'",
+          "est",
+          "-elle",
+          "pas",
+          "venue"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "否定 + 复合倒装",
+        "y": "否定倒装疑问：ne + 动词-代词 + pas：n'est-elle pas venue",
+        "g": "r1"
+      },
+      {
+        "k": "o",
+        "s": "Qui est-ce que tu as invité ?",
+        "z": "你邀请了谁？",
+        "t": [
+          "qui",
+          "est-ce",
+          "que",
+          "tu",
+          "as",
+          "invité"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "问人（宾语）",
+        "y": "问人作宾语：qui est-ce que + 陈述语序",
+        "g": "r2"
+      },
+      {
+        "k": "o",
+        "s": "Laquelle de ces robes préfères-tu ?",
+        "z": "这几条裙子你更喜欢哪一条？",
+        "t": [
+          "laquelle",
+          "de",
+          "ces",
+          "robes",
+          "préfères",
+          "-tu"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "lequel 类疑问代词",
+        "y": "laquelle de + 名词 + 倒装：préfères-tu",
+        "g": "r3"
+      },
+      {
+        "k": "o",
+        "s": "Comme il fait beau aujourd'hui !",
+        "z": "今天天气真好啊！",
+        "t": [
+          "comme",
+          "il",
+          "fait",
+          "beau",
+          "aujourd'hui"
+        ],
+        "p": " !",
+        "strict": true,
+        "h": "comme 感叹句",
+        "y": "感叹句 comme + 陈述语序，不倒装",
+        "g": "r4"
+      },
+      {
+        "k": "o",
+        "s": "Où est-ce que tu vas ce soir ?",
+        "z": "你今晚去哪儿？",
+        "t": [
+          "où",
+          "est-ce",
+          "que",
+          "tu",
+          "vas",
+          "ce",
+          "soir"
+        ],
+        "p": " ?",
+        "alts": [
+          [
+            "ce",
+            "soir",
+            "où",
+            "est-ce",
+            "que",
+            "tu",
+            "vas"
+          ]
+        ],
+        "strict": true,
+        "h": "est-ce que 后不倒装",
+        "y": "est-ce que 后用陈述语序：où est-ce que tu vas",
+        "g": "t0"
+      },
+      {
+        "k": "o",
+        "s": "Qu'est-ce qui t'inquiète autant ?",
+        "z": "什么事让你这么担心？",
+        "t": [
+          "qu'est-ce",
+          "qui",
+          "t'",
+          "inquiète",
+          "autant"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "问物作主语",
+        "y": "问物作主语只能用 qu'est-ce qui，后接动词",
+        "g": "t1"
+      },
+      {
+        "k": "o",
+        "s": "De quoi avez-vous besoin ?",
+        "z": "您需要什么？",
+        "t": [
+          "de",
+          "quoi",
+          "avez",
+          "-vous",
+          "besoin"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "介词后用 quoi",
+        "y": "介词后 que 要变成 quoi：De quoi avez-vous besoin",
+        "g": "t2"
+      },
+      {
+        "k": "o",
+        "s": "Auquel de ces projets participes-tu ?",
+        "z": "你参加了这些项目中的哪一个？",
+        "t": [
+          "auquel",
+          "de",
+          "ces",
+          "projets",
+          "participes",
+          "-tu"
+        ],
+        "p": " ?",
+        "strict": true,
+        "h": "lequel 与 à 缩合",
+        "y": "participer à → à + lequel 缩合为 auquel",
+        "g": "t3"
+      },
+      {
+        "k": "c",
+        "s": "Puis-je vous emprunter votre stylo une minute ?",
+        "z": "我可以借用一下您的笔吗？",
+        "b": [
+          0,
+          7
+        ],
+        "o": [
+          "Puis-je",
+          "Peux-je",
+          "Peux je"
+        ],
+        "h": "pouvoir",
+        "y": "pouvoir 直陈式现在时第一人称倒装 → Puis-je",
+        "e": {
+          "Peux-je": "pouvoir 的第一人称倒装只有特殊形式 puis-je",
+          "Peux je": "既缺连字符，pouvoir 的 je 倒装也要用 puis-je"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "Va-t-il pleuvoir cet après-midi ?",
+        "z": "今天下午会下雨吗？",
+        "b": [
+          0,
+          7
+        ],
+        "o": [
+          "Va-t-il",
+          "Va-t'il",
+          "Va-il"
+        ],
+        "h": "",
+        "y": "va 以 -a 结尾 + il → 补音 va-t-il",
+        "e": {
+          "Va-t'il": "t' 是代词 te 的省音（va-t'en）；疑问倒装的补音 -t- 两边都用连字符",
+          "Va-il": "va 以 -a 结尾，后接 il 必须加补音 -t-"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "Pourquoi Léa prend-elle le train de nuit ?",
+        "z": "莱亚为什么坐夜车？",
+        "b": [
+          9,
+          23
+        ],
+        "o": [
+          "Léa prend-elle",
+          "prend Léa",
+          "Léa prend-t-elle"
+        ],
+        "h": "",
+        "y": "pourquoi + 名词主语 → 复合倒装；-d 结尾不补 -t-",
+        "e": {
+          "prend Léa": "pourquoi 之后名词主语不能简单倒装，要用复合倒装",
+          "Léa prend-t-elle": "prend 以 -d 结尾，直接加连字符，不加 -t-"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "c",
+        "s": "Votre sœur est-elle arrivée à l'heure ?",
+        "z": "您妹妹准时到了吗？",
+        "b": [
+          11,
+          27
+        ],
+        "o": [
+          "est-elle arrivée",
+          "est arrivée-elle",
+          "est-t-elle arrivée"
+        ],
+        "h": "",
+        "y": "复合倒装：名词主语 + 助动词-elle + 过去分词",
+        "e": {
+          "est arrivée-elle": "复合时态只倒装助动词和主语代词，过去分词留在后面",
+          "est-t-elle arrivée": "est 以 -t 结尾，直接加连字符，不加补音 -t-"
+        },
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Ne lui en avez-vous pas parlé ?",
+        "z": "您没跟他提过这件事吗？",
+        "b": [
+          0,
+          23
+        ],
+        "r": [],
+        "h": "",
+        "y": "否定倒装：ne + 宾语代词 + 助动词-vous + pas，过去分词在最后 → 原句正确",
+        "g": "r1"
+      },
+      {
+        "k": "f",
+        "s": "Que ton père fait-il le week-end ?",
+        "z": "你父亲周末做什么？",
+        "b": [
+          4,
+          20
+        ],
+        "r": [
+          "fait ton père"
+        ],
+        "h": "保持正式倒装语体：检查划线部分",
+        "y": "que 作直接宾语时，名词主语只能简单倒装：Que fait ton père… ?",
+        "g": "r2"
+      },
+      {
+        "k": "f",
+        "s": "Qui ton père cherche-t-il dans la foule ?",
+        "z": "你父亲在人群里找谁？",
+        "b": [
+          4,
+          25
+        ],
+        "r": [],
+        "h": "",
+        "y": "问人的 qui 作宾语时，名词主语可以复合倒装 → 原句正确",
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Que se passe-t-il dans ce quartier ?",
+        "z": "这个街区出什么事了？",
+        "b": [
+          0,
+          3
+        ],
+        "o": [
+          "Que",
+          "Qu'est-ce qui",
+          "Qui"
+        ],
+        "h": "",
+        "y": "正式问法：que + 无人称倒装 se passe-t-il，il 是形式主语",
+        "e": {
+          "Qu'est-ce qui": "qu'est-ce qui 后面用陈述语序（Qu'est-ce qui se passe… ?），不再倒装",
+          "Qui": "qui 问人；这里问的是发生了什么事"
+        },
+        "g": "r2"
+      },
+      {
+        "k": "c",
+        "s": "Qu'est-ce qui t'arrive ? Tu as l'air épuisé.",
+        "z": "你怎么了？你看起来累坏了。",
+        "b": [
+          0,
+          13
+        ],
+        "o": [
+          "Qu'est-ce qui",
+          "Qu'est-ce que",
+          "Qui est-ce qui"
+        ],
+        "h": "",
+        "y": "问物 + 作主语 + 陈述语序 → qu'est-ce qui",
+        "e": {
+          "Qu'est-ce que": "问物作主语要用 qu'est-ce qui；qu'est-ce que 问的是宾语",
+          "Qui est-ce qui": "qui est-ce qui 问人；这里问的是发生了什么事"
+        },
+        "g": "t1"
+      },
+      {
+        "k": "c",
+        "s": "Auquel de ces ateliers voulez-vous vous inscrire ?",
+        "z": "这些工作坊里您想报名参加哪一个？",
+        "b": [
+          0,
+          6
+        ],
+        "o": [
+          "Auquel",
+          "À lequel",
+          "Duquel"
+        ],
+        "h": "",
+        "y": "s'inscrire à + lequel（阳性单数）→ auquel",
+        "e": {
+          "À lequel": "à + lequel 必须缩合成 auquel",
+          "Duquel": "s'inscrire à qqch 要求介词 à，不是 de"
+        },
+        "g": "r3"
+      },
+      {
+        "k": "c",
+        "s": "Quelle belle surprise !",
+        "z": "多么惊喜啊！",
+        "b": [
+          0,
+          6
+        ],
+        "o": [
+          "Quelle",
+          "Quelle une",
+          "Que"
+        ],
+        "h": "",
+        "y": "名词感叹：quelle + (形容词 +) 名词，不加冠词",
+        "e": {
+          "Quelle une": "quel 本身是限定词，后面不再加不定冠词",
+          "Que": "que 后接完整陈述句（Que c'est beau !）；名词感叹用 quel"
+        },
+        "g": "r4"
+      },
+      {
+        "k": "c",
+        "s": "Que de temps perdu dans les embouteillages !",
+        "z": "堵车浪费了多少时间啊！",
+        "b": [
+          0,
+          6
+        ],
+        "o": [
+          "Que de",
+          "Quel de",
+          "Combien du",
+          "Qu'est-ce que de"
+        ],
+        "h": "",
+        "y": "感叹数量：que de + 无冠词名词",
+        "e": {
+          "Quel de": "quel 后面直接接名词，不加 de",
+          "Combien du": "感叹数量用 que de / combien de + 无冠词名词，不用部分冠词 du",
+          "Qu'est-ce que de": "qu'est-ce que 引导的感叹句后面接完整的陈述句，不能直接接 de + 名词"
+        },
+        "g": "r4"
+      }
+    ]
+  }
+}

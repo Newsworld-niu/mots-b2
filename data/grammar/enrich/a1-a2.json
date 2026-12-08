@@ -3181,68 +3181,148 @@
       ]
     },
     "negation": {
+      "format": "tiered",
       "category": "syntax",
-      "intro": "法语的否定由两部分组成：{k:ne} 放在变位动词前，{k:pas}（或 jamais、plus、rien、personne）放在变位动词后，把动词「夹」在中间。复合时态夹住的是助动词，有宾语代词时代词也一起被夹住；动词原形前则把 {k:ne pas} 并拢放在前面。到了 B1、B2，丢分的往往不是 ne … pas 本身，而是三个位置细节：不定式前的 ne pas 连写、宾语代词紧贴动词、以及复合时态里 rien / jamais 放在过去分词前，而 personne / aucun / nulle part 放在过去分词后。",
-      "rulesPatch": [
+      "intro": "法语的否定通常由两部分组成：{k:ne} 放在变位动词前，{k:pas}（或 jamais、plus、rien、personne 等）放在变位动词后，把动词「夹」在中间。复合时态夹住助动词，有宾语或自反代词时代词紧贴动词一起被夹住；否定不定式时把 {k:ne pas} 等并拢放前面，但 personne、aucun、nulle part 留在后面。否定后直接宾语的不定冠词与部分冠词改用 {p:de}（être 后、定冠词及对比更正保留原形）。",
+      "motto": "ne…pas 夹变位或助动，代词贴动词；personne 居分词后；不定式前连写 ne pas；非 être 变 de",
+      "decide": [
+        "要否定的是不定式还是变位动词？ → 不定式：前置组（ne pas / ne plus / ne jamais / ne rien）并拢放在不定式前；后置组（personne / aucun + 名词 / nulle part）放不定式后（ne voir personne，不说 *ne personne voir）；变位动词 → 下一步",
+        "否定词（personne、rien、aucun + 名词、ni … ni）作主语吗？ → 是：放句首主语位置，动词前保留 ne（n'），不再加 pas；不是 → 下一步",
+        "找出变位动词（复合时态看助动词）及紧贴它的宾语或自反代词 → ne（元音或哑音 h 前写 n'，嘘音 h 前不省音）放最前面，书面语必须写全",
+        "第二个否定词放哪儿？ → pas、jamais、plus 及作直宾的 rien 紧跟变位动词或助动词；复合时态里 personne、aucun + 名词、nulle part 放过去分词后；已用其他否定词或 ni … ni 就不再加 pas",
+        "否定动词的直接宾语（或 il y a 后）带 un / une / des / du / de la / de l' 吗？ → 改用 de（d'）；但 être 后面、定冠词（le / la / les）、更正对比（pas … mais）、动词自带介词 de + 定冠词缩合，以及表「只」的 ne … que 后面均保留原形"
+      ],
+      "walk": {
+        "s": "Je ne lui ai pas donné de réponse.",
+        "z": "我没有给他回复。",
+        "steps": [
+          [
+            "动词是什么时态？",
+            "复合过去时 ai donné → 否定夹住助动词 ai，过去分词 donné 放在 pas 后面"
+          ],
+          [
+            "有宾语代词吗？",
+            "有间接宾语代词 lui，它紧贴助动词 ai → ne 放在 lui 前面：ne lui ai pas"
+          ],
+          [
+            "为什么写 ne 而不是 n'？",
+            "ne 后面紧跟的是辅音开头的 lui（不是 ai），所以不省音"
+          ],
+          [
+            "为什么是 de réponse 而不是 une réponse？",
+            "动词 donner 处于否定句中（不是 être），直接宾语的不定冠词 une 改用 de"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "简单时态（现在时、未完成过去时、将来时……）里：① 基本框架：{k:ne} 放在变位动词前，{k:pas} 紧跟在变位动词后；动词后面的宾语、状语都放在 pas 后面。② 省音：ne 在元音或哑音 h 前省音成 {k:n'}：Il n'aime pas、Je n'habite pas；嘘音 h 前不省音：Je ne hais personne。③ 语体：日常口语常常吞掉 ne（J'sais pas、C'est pas grave），但书面语、考试作文、正式场合一定要写全 ne … pas；只写 pas 在 DELF 写作里会被当作语法错误。④ 否定后的冠词：直接宾语前的 un / une / des / du / de la 变成 {p:de}（Je n'ai pas de voiture）；être 后面和定冠词不变（Ce n'est pas un problème、Je n'aime pas le café）。",
+          "id": "neg-simple-tense",
+          "tier": "core",
+          "group": "基本否定框架",
+          "h": "简单时态：ne … pas 夹住变位动词与省音规则",
+          "text": "在现在时、未完成过去时、简单将来时等简单时态里，{k:ne} 放在变位动词前，{k:pas}（或 jamais、plus、rien 等）紧跟在变位动词后。动词以元音或哑音 h 开头时，ne 省音为 {k:n'}（Il n'aime pas、Je n'habite pas）；嘘音 h 前不省音（Je ne hais personne）。c'est 变否定时还原为 {k:ce n'est pas}；最近将来时（aller + 不定式）夹住变位动词 aller，不定式留在后面。",
           "formula": [
-            "主语 + {k:ne} (n') + 变位动词 + {k:pas} + 其余成分",
-            "书面：必须写 {k:ne}；口语：常省 ne（C'est pas grave）",
-            "{k:ne} … {k:pas} + un / une / des / du / de la → {p:de}（être 后除外）"
+            "主语 + {k:ne} (n') + 变位动词 + {k:pas} / {k:jamais} / {k:plus} + 其余成分",
+            "c'est → {k:ce n'est pas}；最近将来时：{k:ne} + aller + {k:pas} + 不定式"
           ],
           "ex": [
             [
               "Je {k:ne} parle {k:pas} anglais.",
-              "我不会说英语。",
-              "ne + parle + pas"
+              "我不说英语。",
+              "ne + 变位动词 parle + pas"
             ],
             [
               "Il {k:n'}aime {k:pas} le café.",
               "他不喜欢咖啡。",
-              "aime 以元音开头 → n'"
+              "aime 以元音开头 → ne 省音为 n'"
             ],
+            [
+              "Ce {k:n'}est {k:pas} mon manteau.",
+              "这不是我的大衣。",
+              "c'est 否定时 c' 还原为 ce → ce n'est pas"
+            ],
+            [
+              "Nos voisins {k:ne} vont {k:pas} partir demain.",
+              "我们邻居明天不出发。",
+              "最近将来时夹住变位动词 vont，不定式 partir 在后"
+            ]
+          ]
+        },
+        {
+          "id": "neg-compound-tense",
+          "tier": "core",
+          "group": "基本否定框架",
+          "h": "复合时态：夹住助动词，过去分词在后",
+          "text": "在复合过去时、愈过去时、先将来时等复合时态中，{k:ne} 与 {k:pas}（以及 jamais、plus、rien）夹住的是助动词 avoir 或 être，过去分词放在第二个否定词后面。无论助动词是 avoir 还是 être，位置规律一致。",
+          "formula": [
+            "主语 + {k:ne} (n') + 助动词（avoir / être）+ {k:pas} / {k:jamais} / {k:plus} + 过去分词"
+          ],
+          "ex": [
+            [
+              "Je {k:n'}ai {k:pas} compris votre question.",
+              "我没听懂您的问题。",
+              "n' … pas 夹住助动词 ai，分词 compris 在后"
+            ],
+            [
+              "Elle {k:n'}est {k:jamais} venue à Lyon.",
+              "她从来没来过里昂。",
+              "以 être 为助动词时，n' … jamais 同样夹住 est"
+            ],
+            [
+              "Il {k:n'}avait {k:pas} fermé la fenêtre avant de partir.",
+              "他离开前没有关窗户。",
+              "愈过去时同样夹住助动词 avait"
+            ]
+          ]
+        },
+        {
+          "id": "neg-article-de",
+          "tier": "core",
+          "group": "基本否定框架",
+          "h": "否定后的冠词：不定 / 部分冠词变 de，四类情况保留",
+          "text": "一般动词处于否定句中时，直接宾语（及 il y a 后）的不定冠词（un、une、des）和部分冠词（du、de la、de l'）改用 {p:de}（元音或哑音 h 前写 {p:d'}）。但有四类常见情况保留原冠词不变：动词是 être（Ce n'est pas un problème）、定冠词（Je n'aime pas le café）、更正对比句（Je ne bois pas du thé, mais du café），以及动词本身自带介词 de 引起的缩合（Je ne parle pas du film；详见「部分冠词」「冠词细节」与「缩合冠词」）。",
+          "formula": [
+            "一般动词否定 + un / une / des / du / de la / de l' → {p:de} / {p:d'}",
+            "保留原形：être 后 · 定冠词 le / la / les · 对比 pas … mais · 动词自带介词 de + 定冠词"
+          ],
+          "ex": [
             [
               "Nous {k:n'}avons {k:pas} {p:de} voiture.",
               "我们没有车。",
               "否定后 une voiture → de voiture"
             ],
             [
-              "Ce {k:n'}est {k:pas} un problème.",
-              "这不是问题。",
-              "être 后冠词 un 保持不变"
+              "Cet immeuble {k:n'}a {k:pas} {p:d'}ascenseur.",
+              "这栋楼没有电梯。",
+              "元音开头 → de 省音为 d'"
             ],
             [
-              "J'sais pas. → Je {k:ne} sais {k:pas}.",
-              "我不知道。",
-              "口语吞掉 ne；书面要写全"
+              "Ce {k:n'}est {k:pas} {a:un} problème.",
+              "这不是一个问题。",
+              "动词是 être → 不定冠词 un 保持不变"
+            ],
+            [
+              "Je {k:ne} bois {k:pas} {p:du} vin rouge, mais {p:du} vin blanc.",
+              "我喝的不是红葡萄酒，而是白葡萄酒。",
+              "更正对比 pas … mais → 部分冠词 du 保留"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "复合时态和动词原形的否定位置不同：① 复合时态（复合过去时、愈过去时……）里，{k:ne} … {k:pas} 夹住的是助动词 avoir / être，过去分词放在 pas 后面：Je n'ai pas compris。jamais、plus、rien 的位置和 pas 相同：Elle n'est jamais venue。② 动词原形（不定式）前，两部分并拢，一起放在不定式前：{k:ne pas} partir、{k:ne jamais} oublier、{k:ne plus} fumer、{k:ne rien} dire。常见于建议、指示和 de / pour 之后：Je préfère ne pas sortir；Il m'a demandé de ne rien dire；Prière de ne pas fumer。③ 复合不定式（avoir / être + 过去分词）通常也把 ne pas 放在助动词前：Je regrette de ne pas avoir appelé；书面语也可以写 de n'avoir pas appelé，两种都对。",
+          "id": "neg-infinitive",
+          "tier": "core",
+          "group": "基本否定框架",
+          "h": "不定式的否定：ne pas / ne plus / ne jamais / ne rien 并拢前置",
+          "text": "否定动词不定式时，{k:ne pas}、{k:ne plus}、{k:ne jamais}、{k:ne rien} 两部分并拢，一起放在不定式前面（常出现在 préférer、conseiller de、demander de、pour 之后，或告示牌中）。复合不定式（avoir / être + 过去分词）通常也把 ne pas 放在助动词前（de ne pas avoir appelé），书面语偶见 de n'avoir pas appelé。",
           "formula": [
-            "主语 + {k:ne} + 助动词 + {k:pas} / {k:jamais} / {k:plus} + 过去分词",
-            "{k:ne pas} / {k:ne jamais} / {k:ne plus} / {k:ne rien} + 动词原形",
-            "{k:ne pas} + avoir / être + 过去分词（书面亦可 {k:n'}avoir {k:pas} + 过去分词）"
+            "{k:ne pas} / {k:ne plus} / {k:ne jamais} / {k:ne rien} + 动词不定式",
+            "复合不定式：{k:ne pas} + avoir / être + 过去分词（书面偶见 {k:n'}avoir {k:pas} + 过去分词）"
           ],
           "ex": [
             [
-              "Je {k:n'}ai {k:pas} compris.",
-              "我没听懂。",
-              "ne … pas 夹住助动词 ai"
-            ],
-            [
-              "Elle {k:n'}est {k:jamais} venue.",
-              "她从来没来过。",
-              "jamais 和 pas 同位"
-            ],
-            [
               "Je préfère {k:ne pas} sortir ce soir.",
               "我今晚宁愿不出去。",
-              "不定式前 ne pas 并拢"
+              "不定式前 ne pas 并拢前置"
             ],
             [
               "Il m'a demandé de {k:ne rien} dire.",
@@ -3250,103 +3330,294 @@
               "de + ne rien + 不定式"
             ],
             [
-              "Je regrette de {k:ne pas} avoir appelé.",
-              "我后悔没打电话。",
-              "复合不定式：ne pas 放在 avoir 前"
+              "Je regrette de {k:ne pas} avoir appelé plus tôt.",
+              "我后悔没有早点打电话。",
+              "复合不定式通常把 ne pas 放在 avoir 前"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "动词前有宾语代词（me、te、le、la、lui、leur、y、en）或自反代词时，代词和动词是一个整体：① 变位动词：{k:ne} 放在代词前，{k:pas} 仍在变位动词后：Je ne le connais pas；Je ne me lève pas tôt。② 复合时态：ne + 代词 + 助动词 + pas + 过去分词：Je ne l'ai pas vu；Elle ne s'est pas réveillée。③ 动词原形：代词留在不定式紧前面，ne pas 放在代词前：Je préfère {k:ne pas} {c:le} déranger；Essaie de ne plus y penser。④ 否定命令式：代词回到动词前，和陈述句语序相同：Ne le fais pas !、Ne t'inquiète pas !。\n规律只有一句：宾语代词永远贴着它所属的动词，否定词从外面把这个整体包住。",
+          "id": "neg-pronoun-order",
+          "tier": "advanced",
+          "group": "代词与命令式",
+          "h": "带宾语代词或自反代词时的否定语序",
+          "text": "宾语代词（me、te、le、la、lui、leur、y、en）和自反代词始终紧贴它所属的动词，否定词从外侧把「代词 + 动词」整体包住。简单时态和复合时态夹住「代词 + 变位动词 / 助动词」；否定不定式时顺序为「ne pas + 代词 + 不定式」；半助动词 + 不定式结构（如 aller、pouvoir、vouloir）里，否定夹住半助动词，代词仍留在不定式紧前面（详见「宾语代词」与「代词式动词」）。",
           "formula": [
-            "主语 + {k:ne} + 宾语代词 + 变位动词 + {k:pas}",
-            "复合时态：主语 + {k:ne} + 代词 + 助动词 + {k:pas} + 过去分词",
-            "{k:ne pas} + 代词 + 动词原形；否定命令式：{k:Ne} + 代词 + 动词 + {k:pas}"
+            "简单 / 复合时态：主语 + {k:ne} + 代词 + 变位动词 / 助动词 + {k:pas} (+ 过去分词)",
+            "不定式：{k:ne pas} + 代词 + 不定式；半助动词：{k:ne} + 半助动词 + {k:pas} + 代词 + 不定式"
           ],
           "ex": [
             [
-              "Je {k:ne} le connais {k:pas}.",
+              "Je {k:ne} {c:le} connais {k:pas}.",
               "我不认识他。",
-              "ne 在代词 le 前"
+              "ne 放在代词 le 前，pas 在动词后"
             ],
             [
-              "Il {k:ne} me répond {k:plus}.",
-              "他不再回复我了。",
-              "ne … plus = 不再"
-            ],
-            [
-              "Je {k:ne} l'ai {k:pas} vu.",
-              "我没看见他。",
-              "复合时态：ne + l' + ai + pas + vu"
+              "Elle {k:ne} {c:s'}est {k:pas} réveillée à temps.",
+              "她没按时醒来。",
+              "复合时态：ne … pas 夹住「自反代词 s' + 助动词 est」"
             ],
             [
               "Je préfère {k:ne pas} {c:le} déranger.",
               "我宁愿不打扰他。",
-              "ne pas + 代词 le + 不定式"
+              "否定不定式：ne pas + 代词 le + 不定式"
             ],
             [
-              "Elle {k:ne} s'est {k:pas} réveillée à temps.",
-              "她没按时醒来。",
-              "自反代词 s' 也被夹在里面"
-            ],
-            [
-              "{k:Ne} t'inquiète {k:pas} !",
-              "别担心！",
-              "否定命令式：代词回到动词前"
+              "Claire {k:ne} peut {k:pas} {c:lui} faire confiance.",
+              "克莱尔无法信任他。",
+              "半助动词结构：ne … pas 夹住 peut，代词 lui 贴着 faire"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "其他否定词的位置分两类，这是 B1、B2 的高频考点：① rien、jamais、plus 和 pas 一样，复合时态里放在助动词后、过去分词前：Je n'ai rien vu、Il n'est jamais venu。② personne、aucun + 名词、nulle part 放在过去分词后：Je n'ai vu personne、Je n'ai lu aucun livre、Je ne suis allé nulle part。不定式前同样分道扬镳：ne rien voir，但 ne voir personne。③ 作主语：否定词放在句首，后面仍然要 ne，但不加 pas：Personne n'est venu、Rien ne bouge、Aucun élève n'a répondu。④ 连用：几个否定词可以连用（plus jamais rien、jamais personne），但都不能再加 pas：Il ne dit plus jamais rien。⑤ rien、personne 后接形容词要加 de：rien d'intéressant、personne d'autre。",
+          "id": "neg-imperative",
+          "tier": "advanced",
+          "group": "代词与命令式",
+          "h": "否定命令式：代词回到动词前，me / te 不变 moi / toi",
+          "text": "否定命令式不用主语，由 {k:Ne} … {k:pas}（或 jamais / plus）夹住命令式动词。带宾语代词或自反代词时，代词不再放在动词后，而是回到动词前面，顺位与陈述句相同，且 me、te 保持原形，不变成 moi、toi（详见「命令式」与「双宾语代词」）。",
           "formula": [
-            "{k:ne} + 助动词 + {k:rien} / {k:jamais} / {k:plus} + 过去分词",
-            "{k:ne} + 助动词 + 过去分词 + {k:personne} / {k:aucun} + 名词 / {k:nulle part}",
-            "{k:Personne} / {k:Rien} / {k:Aucun} + 名词 + {k:ne} + 动词（作主语，不加 pas）"
+            "{k:Ne} + (代词) + 命令式动词 + {k:pas} !（me / te 不变 moi / toi）"
           ],
           "ex": [
             [
-              "Je {k:n'}ai {k:rien} vu.",
-              "我什么都没看见。",
-              "rien 在过去分词前"
+              "{k:Ne} {c:le} jette {k:pas}, c'est important !",
+              "别把它扔了，这很重要！",
+              "否定命令式：代词 le 回到动词前，由 Ne … pas 夹住"
             ],
             [
-              "Je {k:n'}ai vu {k:personne}.",
-              "我谁也没看见。",
-              "personne 在过去分词后"
+              "{k:Ne} {c:t'}inquiète {k:pas}, tout va bien se passer.",
+              "别担心，一切都会顺利的。",
+              "自反代词用 t'（不变成 toi），放在动词前"
             ],
             [
-              "{k:Personne} {k:n'}est venu.",
-              "没有人来。",
-              "personne 作主语，ne 仍保留，不加 pas"
+              "{k:Ne} {c:me le} répète {k:pas} !",
+              "别再跟我重复这件事了！",
+              "双代词回到动词前，按陈述句顺序排列"
+            ]
+          ]
+        },
+        {
+          "id": "neg-personne-aucun-pos",
+          "tier": "advanced",
+          "group": "多种否定词与语序",
+          "h": "personne、aucun、nulle part 靠后放（对比 rien / jamais / plus）",
+          "text": "多种否定词在复合时态和不定式里的位置分成两组：{k:rien}（作直宾）、{k:jamais}、{k:plus} 与 pas 靠前，放在助动词后、过去分词前，或并拢在不定式前；而 {k:personne}、{k:aucun} + 名词、{k:nulle part} 靠后，放在过去分词之后或不定式之后。用了这些否定词就不再加 pas。",
+          "formula": [
+            "靠前：{k:ne} + 助动词 + {k:rien} / {k:jamais} / {k:plus} + 过去分词（{k:ne rien} + 不定式）",
+            "靠后：{k:ne} + 助动词 + 过去分词 + {k:personne} / {k:aucun} + 名词 / {k:nulle part}（{k:ne} + 不定式 + {k:personne}）"
+          ],
+          "ex": [
+            [
+              "Je {k:n'}ai {k:rien} vu, mais je {k:n'}ai entendu {k:personne}.",
+              "我什么也没看见，也没听见任何人。",
+              "rien 在分词 vu 前，personne 在分词 entendu 后"
             ],
+            [
+              "Les policiers {k:n'}ont découvert {k:aucun} indice.",
+              "警察没有发现任何线索。",
+              "aucun + 名词放在过去分词 découvert 后面"
+            ],
+            [
+              "Cet été, nous {k:ne} sommes allés {k:nulle part}.",
+              "今年夏天我们哪儿也没去。",
+              "nulle part 放在过去分词 allés 后面"
+            ],
+            [
+              "Je préfère {k:ne} voir {k:personne} ce soir.",
+              "我今晚宁愿谁也不见。",
+              "否定不定式时，personne 放在不定式 voir 后面"
+            ]
+          ]
+        },
+        {
+          "id": "neg-subject-neg",
+          "tier": "advanced",
+          "group": "多种否定词与语序",
+          "h": "Personne / Rien / Aucun + 名词作主语：放句首、留 ne、不加 pas",
+          "text": "{k:Personne}、{k:Rien} 和 {k:Aucun}(e) + 单数名词可以直接作主语放在句首。此时动词前依然必须保留 {k:ne}（元音前 n'），但不再加 pas；谓语动词用第三人称单数。",
+          "formula": [
+            "{k:Personne} / {k:Rien} / {k:Aucun}(e) + 名词 + {k:ne} (n') + 第三人称单数动词（不加 pas）"
+          ],
+          "ex": [
+            [
+              "{k:Personne} {k:n'}a répondu au téléphone ce matin.",
+              "今天早上没人接电话。",
+              "Personne 作主语，助动词前留 n'，不加 pas"
+            ],
+            [
+              "{k:Rien} {k:ne} marche depuis la coupure de courant.",
+              "停电以后什么都用不了。",
+              "Rien 作主语，动词前留 ne"
+            ],
+            [
+              "{k:Aucun} train {k:ne} part avant six heures.",
+              "六点前没有火车发车。",
+              "Aucun + 单数名词作主语，动词用三单"
+            ]
+          ]
+        },
+        {
+          "id": "neg-chain-and-encore",
+          "tier": "advanced",
+          "group": "多种否定词与语序",
+          "h": "否定词连用（不加 pas）与 pas encore",
+          "text": "多个否定词可以连用，如 {k:plus jamais}（再也不）、{k:jamais rien}（从未……任何事）、{k:plus personne}（不再有任何人），连用时不加 pas。另外，表示「还没有（但预计会做）」用 {k:ne} … {k:pas encore}，用来否定肯定句里的 déjà（更多语气强弱与连用顺序详见 B2「否定的细节」）。",
+          "formula": [
+            "{k:ne} … {k:plus jamais} / {k:jamais rien} / {k:plus personne}（不加 pas）",
+            "déjà（已经）→ 否定：{k:ne} … {k:pas encore}（还没）"
+          ],
+          "ex": [
             [
               "Il {k:ne} dit {k:plus jamais rien}.",
-              "他再也什么都不说了。",
-              "多个否定词连用，不加 pas"
+              "他再也不说什么了。",
+              "plus、jamais、rien 连用，不加 pas"
             ],
             [
-              "{k:Rien} {k:ne} bouge dans la maison.",
-              "屋里一点动静都没有。",
-              "rien 作主语：Rien ne + 动词"
+              "Attends deux minutes, je {k:n'}ai {k:pas encore} fini.",
+              "等两分钟，我还没弄完。",
+              "pas encore 夹在助动词与过去分词之间"
             ],
             [
-              "Cet été, je {k:ne} suis allé {k:nulle part}.",
-              "今年夏天我哪儿也没去。",
-              "nulle part 放在过去分词后"
+              "Depuis son départ, je {k:ne} vois {k:plus personne} de son équipe.",
+              "他离开后，我不再见他团队里的任何人。",
+              "plus + personne 连用，不加 pas"
+            ]
+          ]
+        },
+        {
+          "id": "neg-register-ne",
+          "tier": "advanced",
+          "group": "语体与跨点衔接",
+          "h": "口语省 ne vs 书面与考试保留 ne",
+          "text": "日常口语里说话人经常省略 {k:ne}（如 Je sais pas、C'est pas grave、Il y a pas de souci），这属于自然口语语体，在聊天中很常见，并非口语错误。但在书面语、正式邮件、报告和 DELF 考试写作里必须写全 ne / n'。尤其要注意 {k:on n'a pas}、{k:on n'entend rien} 这类带 on 的句子：由于联诵听起来和 on a pas 同音，书写时最容易漏掉 n'。",
+          "formula": [
+            "日常口语常省 ne：C'est pas grave. / J'ai pas le temps.",
+            "书面与考试须写全：{k:Ce n'est pas} grave. / Je {k:n'}ai {k:pas} le temps. / On {k:n'}a {k:pas}…"
+          ],
+          "ex": [
+            [
+              "Dans ce courriel, nous écrivons : « Nous {k:n'}avons {k:pas} reçu votre dossier. »",
+              "在这封邮件里我们写：「我们没有收到您的材料。」",
+              "正式书面语必须写出 n'"
             ],
             [
-              "Il {k:n'}a lu {k:aucun} livre de la liste.",
-              "书单上的书他一本也没读。",
-              "aucun + 名词 放在过去分词后"
+              "Dans son article, le journaliste souligne qu'on {k:n'}a {k:pas encore} trouvé {p:de} solution.",
+              "记者在文章中强调，目前尚未找到解决办法。",
+              "on n'a pas 与口语 on a pas 同音，书面须留 n'"
+            ],
+            [
+              "À l'oral : « Je sais pas » ; à l'écrit : « Je {k:ne} sais {k:pas} ».",
+              "口语常说「Je sais pas」，书面写作「Je ne sais pas」。",
+              "语体区分，而非口语有错"
+            ]
+          ]
+        },
+        {
+          "id": "neg-que-ni-bridge",
+          "tier": "advanced",
+          "group": "语体与跨点衔接",
+          "h": "ne … que（只）与 ni … ni（既不……也不）衔接",
+          "text": "{k:ne} … {k:que} 虽然带 ne，却不是否定，意思是「只、仅仅」，因此后面的不定冠词和部分冠词保持不变（不改 de）。{k:ni} … {k:ni} 用来同时否定两项（「既不……也不」），句中不再加 pas，且通常省去不定冠词与部分冠词（完整用法见 B1「ne … que 和 ni … ni」）。",
+          "formula": [
+            "{k:ne} + 动词 + {k:que} + 被限定成分（= 只；冠词不变）",
+            "{k:ne} + 动词 + {k:ni} A {k:ni} B / {k:Ni} A {k:ni} B + {k:ne} + 动词（不加 pas）"
+          ],
+          "ex": [
+            [
+              "On {k:ne} sert {k:que} {a:des} plats sans viande ici.",
+              "这里只供应无肉菜肴。",
+              "ne … que 表「只」，不定冠词 des 保持不变"
+            ],
+            [
+              "Mon grand-père {k:ne} boit {k:ni} café {k:ni} thé.",
+              "我爷爷既不喝咖啡也不喝茶。",
+              "ni … ni 不加 pas，部分冠词省去"
+            ],
+            [
+              "{k:Ni} Lucas {k:ni} Emma {k:ne} sont venus à la fête.",
+              "卢卡斯和艾玛都没来参加聚会。",
+              "双主语 Ni … ni … + ne + 动词，不加 pas"
+            ]
+          ]
+        },
+        {
+          "id": "neg-replies-si-nonplus",
+          "tier": "detail",
+          "group": "延伸与细节",
+          "h": "无动词单用 pas、用 si 反驳否定问句、用 non plus 附和否定句",
+          "text": "没有变位动词时，{k:pas} 可以不带 ne 单独否定一个成分（Pas moi、Pas encore、Pourquoi pas ?、Pas mal）。回答带否定的问句时，要反驳对方说「不，我要……」必须用 {k:si} 而不是 oui；附和别人的否定句说「我也不……」要用 {k:non plus}，不用 aussi（详见「重读代词」）。",
+          "formula": [
+            "无动词短答：{k:Pas} moi / {k:Pas} encore / Pourquoi {k:pas} ?",
+            "反驳否定问句：{k:Si} ! · 附和否定句：Moi {k:non plus}."
+          ],
+          "ex": [
+            [
+              "— Tu {k:ne} viens {k:pas} avec nous ? — {k:Si}, je viens !",
+              "——你不跟我们一起去吗？——不，我去！",
+              "反驳否定问句用 si，不用 oui"
+            ],
+            [
+              "— Je {k:n'}aime {k:pas} le bruit. — Moi {k:non plus}.",
+              "——我不喜欢噪音。——我也不喜欢。",
+              "附和否定句用 non plus，不用 aussi"
+            ],
+            [
+              "— Tu as fini ? — {k:Pas encore}, dans cinq minutes.",
+              "——你做完了吗？——还没，再过五分钟。",
+              "无动词简答直接用 pas encore"
+            ]
+          ]
+        },
+        {
+          "id": "neg-rien-personne-de-adj",
+          "tier": "detail",
+          "group": "延伸与细节",
+          "h": "rien / personne + de + 阳性单数形容词",
+          "text": "在 {k:rien} 或 {k:personne} 后面接形容词作修饰时，中间必须加介词 {p:de}（元音前 {p:d'}），后面的形容词保持阳性单数不变。",
+          "formula": [
+            "{k:rien} / {k:personne} + {p:de} (d') + 阳性单数形容词"
+          ],
+          "ex": [
+            [
+              "Il {k:n'}y a {k:rien} {p:d'}intéressant à la télévision ce soir.",
+              "今晚电视上没什么好看的节目。",
+              "rien + d' + 阳性单数形容词 intéressant"
+            ],
+            [
+              "Il {k:n'}y avait {k:personne} {p:de} disponible au bureau.",
+              "办公室里当时没有人有空。",
+              "personne + de + 阳性单数形容词 disponible"
+            ]
+          ]
+        },
+        {
+          "id": "neg-expletif-bridge",
+          "tier": "detail",
+          "group": "延伸与细节",
+          "h": "书面语无否定意义的赘词 ne（衔接 B2）",
+          "text": "在书面语中，avoir peur que、craindre que、avant que、à moins que 等引出的虚拟式从句里，常会出现一个不带 pas 的 {k:ne}（称作赘词 ne / ne explétif）。它并不表示否定，属于可选书面用法，去掉后句意不变；要真正否定从句仍须加 pas（详细分类与边界见 B2「否定的细节」及「虚拟式还是直陈式」）。",
+          "formula": [
+            "avoir peur / craindre {k:que} / {k:avant que} + ({k:ne}) + 虚拟式（ne 无否定意义，可选）"
+          ],
+          "ex": [
+            [
+              "Prends un parapluie, j'ai peur qu'il {k:ne} pleuve cet après-midi.",
+              "带把伞吧，我怕今天下午会下雨。",
+              "avoir peur que 后的 ne 不表否定，表「怕会下雨」"
+            ],
+            [
+              "Partons vite avant qu'il {k:ne} fasse nuit.",
+              "趁天黑前我们赶紧走吧。",
+              "avant que 后的 ne 为可选书面赘词，不表否定"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "否定词位置速查",
+          "title": "否定词位置速查表",
+          "role": "quickref",
           "headers": [
             "否定词",
             "意思",
@@ -3358,58 +3629,58 @@
             [
               "{k:ne} … {k:pas}",
               "不",
-              "Je ne sors pas.",
-              "Je ne suis pas sorti.",
-              "ne pas sortir"
+              "Je {k:ne} sors {k:pas}.",
+              "Je {k:ne} suis {k:pas} sorti.",
+              "{k:ne pas} sortir"
             ],
             [
               "{k:ne} … {k:jamais}",
               "从不",
-              "Il ne ment jamais.",
-              "Il n'a jamais menti.",
-              "ne jamais mentir"
+              "Il {k:ne} ment {k:jamais}.",
+              "Il {k:n'}a {k:jamais} menti.",
+              "{k:ne jamais} mentir"
             ],
             [
               "{k:ne} … {k:plus}",
               "不再",
-              "Elle ne fume plus.",
-              "Elle n'a plus fumé.",
-              "ne plus fumer"
+              "Elle {k:ne} travaille {k:plus}.",
+              "Elle {k:n'}a {k:plus} travaillé.",
+              "{k:ne plus} travailler"
             ],
             [
               "{k:ne} … {k:rien}",
               "什么也不",
-              "Je ne vois rien.",
-              "Je n'ai rien vu.",
-              "ne rien voir"
+              "Je {k:ne} vois {k:rien}.",
+              "Je {k:n'}ai {k:rien} vu.",
+              "{k:ne rien} voir"
             ],
             [
               "{k:ne} … {k:personne}",
               "谁也不",
-              "Je ne vois personne.",
-              "Je n'ai vu personne.",
-              "ne voir personne"
+              "Je {k:ne} vois {k:personne}.",
+              "Je {k:n'}ai vu {k:personne}.",
+              "{k:ne} voir {k:personne}"
             ],
             [
               "{k:ne} … {k:aucun}",
               "一个也不",
-              "Je n'ai aucune idée.",
-              "Je n'ai eu aucune réponse.",
-              "n'avoir aucune idée"
+              "Je {k:n'}ai {k:aucune} idée.",
+              "Je {k:n'}ai eu {k:aucune} réponse.",
+              "{k:n'}avoir {k:aucune} idée"
             ],
             [
               "{k:ne} … {k:nulle part}",
               "哪儿也不",
-              "Je ne vais nulle part.",
-              "Je ne suis allé nulle part.",
-              "n'aller nulle part"
+              "Je {k:ne} vais {k:nulle part}.",
+              "Je {k:ne} suis allé {k:nulle part}.",
+              "{k:n'}aller {k:nulle part}"
             ]
           ],
           "note": "rien / jamais / plus 靠前（助动词后、不定式前）；personne / aucun / nulle part 靠后（过去分词后、不定式后）。"
         },
         {
           "title": "代词与否定的语序",
-          "tag": "r2",
+          "tag": "neg-pronoun-order",
           "headers": [
             "结构",
             "语序",
@@ -3448,49 +3719,175 @@
         {
           "wrong": "Je n'ai pas une voiture.",
           "right": "Je {k:n'}ai {k:pas} {p:de} voiture.",
-          "why": "照肯定句 J'ai une voiture 直接加上否定词。否定的直接宾语前，不定冠词和部分冠词要变成 de。",
-          "tag": "t0"
+          "why": "照肯定句 J'ai une voiture 直接加上否定词。一般动词否定后的直接宾语前，不定冠词和部分冠词要改用 de。",
+          "tag": "neg-article-de"
         },
         {
           "wrong": "Je préfère ne sortir pas ce soir.",
           "right": "Je préfère {k:ne pas} sortir ce soir.",
-          "why": "照变位动词的语序把 pas 放到动词后。不定式的否定是 ne pas 连在一起放在不定式前。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Je sais pas où il habite.",
-          "right": "Je {k:ne} sais {k:pas} où il habite.",
-          "why": "照口语习惯省掉 ne。书面语和考试作文里 ne 不能省。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "Je n'ai personne vu.",
-          "right": "Je {k:n'}ai vu {k:personne}.",
-          "why": "以为所有否定词都像 pas 一样放在助动词后。personne、aucun、nulle part 要放在过去分词后面。",
-          "tag": "r3"
-        },
-        {
-          "wrong": "Personne n'est pas venu.",
-          "right": "{k:Personne} {k:n'}est venu.",
-          "why": "以为否定一定是 ne … pas 两件套，又补了一个 pas。personne、rien 本身就是否定的第二部分，不能再加 pas。",
-          "tag": "r3"
+          "why": "照变位动词的语序把 pas 放到不定式后面。否定不定式时，ne pas 要并拢放在不定式前面。",
+          "tag": "neg-infinitive"
         },
         {
           "wrong": "Je ne veux le pas voir.",
           "right": "Je {k:ne} veux {k:pas} {c:le} voir.",
-          "why": "把代词 le 塞进 ne … pas 里面。le 是 voir 的宾语，要贴在不定式 voir 前；ne … pas 只夹住变位动词 veux。",
-          "tag": "r2"
+          "why": "把代词 le 塞进了 ne … pas 中间。le 是 voir 的宾语，要紧贴不定式 voir 前；ne … pas 只夹住变位动词 veux。",
+          "tag": "neg-pronoun-order"
+        },
+        {
+          "wrong": "Je n'ai personne vu.",
+          "right": "Je {k:n'}ai vu {k:personne}.",
+          "why": "误以为每个否定词都和 pas 一样放在助动词后。personne、aucun + 名词、nulle part 放在过去分词后面。",
+          "tag": "neg-personne-aucun-pos"
+        },
+        {
+          "wrong": "Personne n'est pas venu.",
+          "right": "{k:Personne} {k:n'}est venu.",
+          "why": "误以为否定必须配齐 ne … pas 两件套，又补了一个 pas。personne、rien、aucun 本身已是否定词，不再加 pas。",
+          "tag": "neg-subject-neg"
         }
       ],
-      "exceptions": [
-        "pas 可以不带 ne 单独否定一个成分：pas moi、pas du tout、pas encore、Pourquoi pas ?、pas mal。",
-        "回答否定问句：「不，我要来」用 si：— Tu ne viens pas ? — Si, je viens !",
-        "附和否定句用 non plus，不用 aussi：— Je n'aime pas ça. — Moi non plus.",
-        "être 后的冠词不变：Ce n'est pas un problème、Je ne suis pas un enfant、Ce n'est pas du vin。",
-        "位置两分：rien、jamais、plus 在过去分词前；personne、aucun、nulle part 在过去分词后。",
-        "不定式否定：ne pas、ne jamais、ne plus、ne rien 并拢放在不定式前；但 ne voir personne、n'aller nulle part。",
-        "rien / personne + 形容词要加 de：rien de nouveau、personne d'intéressant。",
-        "否定词作主语后面不加 pas：Personne ne sait、Rien n'a changé、Aucun train ne part。"
+      "pairs": [
+        {
+          "a": "Je n'ai rien entendu.",
+          "b": "Je n'ai entendu personne.",
+          "d": "复合时态里 rien 放在助动词后、过去分词前；personne 放在过去分词后面",
+          "tag": "neg-personne-aucun-pos"
+        },
+        {
+          "a": "Je n'ai pas de problème.",
+          "b": "Ce n'est pas un problème.",
+          "d": "一般动词否定后 un 改用 de；动词是 être 时冠词保持不变，仍用 un",
+          "tag": "neg-article-de"
+        },
+        {
+          "a": "Tu ne peux pas venir.",
+          "b": "Tu peux ne pas venir.",
+          "d": "夹住变位动词 peux 表示「你不能来」；ne pas 并拢放在不定式 venir 前表示「你可以不来」",
+          "tag": "neg-infinitive"
+        },
+        {
+          "a": "Je sais pas où il habite.",
+          "b": "Je ne sais pas où il habite.",
+          "d": "日常口语常省略 ne（自然可接受），但书面语、报告和考试写作须写全 ne … pas",
+          "tag": "neg-register-ne"
+        },
+        {
+          "a": "Il ne boit pas de café.",
+          "b": "Il ne boit que du café.",
+          "d": "ne … pas 是否定，部分冠词 du 改用 de；ne … que 意思是「只」，不是否定，du 保持不变",
+          "tag": "neg-que-ni-bridge"
+        }
+      ],
+      "tagAliases": {
+        "r0": "neg-simple-tense",
+        "r1": "neg-compound-tense",
+        "r2": "neg-pronoun-order",
+        "r3": "neg-personne-aucun-pos",
+        "t0": "neg-article-de",
+        "t1": "neg-infinitive",
+        "t2": "neg-register-ne",
+        "t3": "neg-que-ni-bridge",
+        "t4": "neg-chain-and-encore"
+      },
+      "drillPatches": [
+        { "match": "Ma sœur n'habite pas à Marseille, elle vit à Toulouse.", "g": "neg-simple-tense" },
+        { "match": "Non, ce n'est pas mon manteau, le mien est bleu.", "g": "neg-simple-tense" },
+        { "match": "Demain, nos voisins ne vont pas partir en vacances à cause de la grève.", "g": "neg-simple-tense" },
+        { "match": "Les banques n'ouvrent pas le lundi matin dans ce quartier.", "g": "neg-simple-tense" },
+        { "match": "Ce soir, j'ai ne pas envie de cuisiner.", "g": "neg-simple-tense" },
+        { "match": "Ce petit café n'accepte pas la carte bancaire.", "g": "neg-simple-tense" },
+        { "match": "J'habite près du métro.", "g": "neg-simple-tense" },
+        { "match": "Nous n'avons pas reçu votre confirmation par courriel.", "g": "neg-compound-tense" },
+        { "match": "Hier soir, Claire n'est pas sortie parce qu'elle avait de la fièvre.", "g": "neg-compound-tense" },
+        { "match": "Elle s'est rendu compte qu'elle n'avait pas éteint le chauffage avant de sortir.", "g": "neg-compound-tense" },
+        { "match": "Tu n'as pas dormi cette nuit ? Tu as l'air épuisé.", "g": "neg-compound-tense" },
+        { "match": "Mes cousins ne sont venus pas au mariage de Lucie.", "g": "neg-compound-tense" },
+        { "match": "Ma collègue n'est jamais allée en Belgique alors qu'elle habite à Lille.", "g": "neg-compound-tense" },
+        { "match": "Karim a fini son rapport.", "g": "neg-compound-tense" },
+        { "match": "Cette actrice est très connue, mais je ne la connais pas.", "g": "neg-pronoun-order" },
+        { "match": "J'adore les cerises, mais cet été je n'en ai pas mangé.", "g": "neg-pronoun-order" },
+        { "match": "Ce matin, Thomas ne s'est pas réveillé à l'heure.", "g": "neg-pronoun-order" },
+        { "match": "Ce ticket de caisse est important : ne le jette pas !", "g": "neg-imperative" },
+        { "match": "J'ai écrit à Paul hier, mais il ne m'a pas répondu.", "g": "neg-pronoun-order" },
+        { "match": "Ce quartier est trop bruyant, nous y n'allons jamais.", "g": "neg-pronoun-order" },
+        { "match": "Elle ne nous a pas prévenus de son changement d'adresse.", "g": "neg-pronoun-order" },
+        { "match": "Je l'ai vu à la bibliothèque.", "g": "neg-pronoun-order" },
+        { "match": "J'ai cherché partout dans le bureau, mais je n'ai trouvé personne.", "g": "neg-personne-aucun-pos" },
+        { "match": "Ne t'inquiète pas, tu n'as rien cassé.", "g": "neg-personne-aucun-pos" },
+        { "match": "C'est étrange : personne n'a répondu au téléphone ce matin.", "g": "neg-subject-neg" },
+        { "match": "Malgré les recherches, les policiers n'ont découvert aucun indice.", "g": "neg-personne-aucun-pos" },
+        { "match": "Dans cette pièce, rien ne marche depuis la coupure de courant.", "g": "neg-subject-neg" },
+        { "match": "J'ai sonné trois fois, mais personne n'a ouvert la porte.", "g": "neg-subject-neg" },
+        { "match": "À la réunion d'hier, nous n'avons pas parlé à personne de cette affaire.", "g": "neg-personne-aucun-pos" },
+        { "match": "Malgré nos questions, il n'a jamais rien dit sur cette histoire.", "g": "neg-chain-and-encore" },
+        { "match": "J'ai rencontré quelqu'un devant la gare.", "g": "neg-personne-aucun-pos" },
+        { "match": "Elle a mangé quelque chose ce matin.", "g": "neg-personne-aucun-pos" },
+        { "match": "En juillet, il n'y a jamais de neige dans cette vallée.", "g": "neg-article-de" },
+        { "match": "Ne vous inquiétez pas, ce n'est pas une urgence.", "g": "neg-article-de" },
+        { "match": "Cet immeuble est ancien : il n'a pas d'ascenseur.", "g": "neg-article-de" },
+        { "match": "Ce pull gratte, mais ce n'est pas de la laine, c'est du synthétique.", "g": "neg-article-de" },
+        { "match": "Je ne prends jamais de sucre dans mon thé.", "g": "neg-article-de" },
+        { "match": "Hors saison, il n'y a pas des vols directs vers cette île.", "g": "neg-article-de" },
+        { "match": "Ce ne sont pas des touristes, ce sont des habitants du quartier.", "g": "neg-article-de" },
+        { "match": "Mes enfants n'aiment pas les épinards.", "g": "neg-article-de" },
+        { "match": "Il fait souvent du sport.", "g": "neg-article-de" },
+        { "match": "Le médecin lui a conseillé de ne pas fumer pendant deux semaines.", "g": "neg-infinitive" },
+        { "match": "Parle moins fort pour ne pas les réveiller.", "g": "neg-pronoun-order" },
+        { "match": "Il vaut mieux ne rien dire avant de connaître toute l'histoire.", "g": "neg-infinitive" },
+        { "match": "Merci de ne pas utiliser votre téléphone dans la salle d'examen.", "g": "neg-infinitive" },
+        { "match": "J'ai mis un rappel sur mon téléphone pour ne oublier pas mon rendez-vous chez le dentiste.", "g": "neg-infinitive" },
+        { "match": "Elle a promis de ne plus mentir à ses parents.", "g": "neg-infinitive" },
+        { "match": "Je préfère rester à la maison ce soir.", "g": "neg-infinitive" },
+        { "match": "Dans un courriel officiel, on écrit : « Nous n'avons pas reçu votre dossier. »", "g": "neg-register-ne" },
+        { "match": "Dans son article, le journaliste souligne qu'on n'a pas encore trouvé de solution.", "g": "neg-register-ne" },
+        { "match": "En semaine, on n'a pas le temps de déjeuner au restaurant.", "g": "neg-register-ne" },
+        { "match": "En hiver, il y a pas beaucoup de lumière dans cette pièce.", "drop": true },
+        { "match": "Selon les experts, c'est pas une solution durable.", "drop": true },
+        { "match": "Malheureusement, on n'entend rien depuis le dernier rang.", "g": "neg-register-ne" },
+        { "match": "J'ai pas encore lu ton message.", "g": "neg-register-ne" },
+        { "match": "Dans ce restaurant végétarien, on ne sert que des plats sans viande.", "g": "neg-que-ni-bridge" },
+        { "match": "Le matin, mon grand-père ne boit ni café ni thé, seulement de l'eau chaude.", "g": "neg-que-ni-bridge" },
+        { "match": "Dépêche-toi, il ne reste que cinq minutes avant le départ du train !", "g": "neg-que-ni-bridge" },
+        { "match": "Ni Lucas ni Emma ne sont pas venus à la fête.", "g": "neg-que-ni-bridge" },
+        { "match": "Ce magasin n'ouvre que le samedi ; il est fermé le reste de la semaine.", "g": "neg-que-ni-bridge" },
+        { "match": "Attends-moi deux minutes, je n'ai pas encore fini de m'habiller !", "g": "neg-chain-and-encore" },
+        { "match": "Après cet accident, elle ne veut plus jamais conduire la nuit.", "g": "neg-chain-and-encore" },
+        { "match": "Prends un parapluie, j'ai peur qu'il ne pleuve cet après-midi.", "g": "neg-expletif-bridge" },
+        { "match": "— Tu as déjà envoyé le colis ? — Non, je ne l'ai pas encore envoyé, j'irai à la poste demain.", "g": "neg-chain-and-encore" },
+        { "match": "Depuis sa démission, il ne voit pas plus personne de l'entreprise.", "g": "neg-chain-and-encore" },
+        { "match": "Partons vite avant qu'il ne fasse nuit.", "g": "neg-expletif-bridge" },
+        { "match": "Je n'ai personne vu à la réunion.", "g": "neg-personne-aucun-pos" },
+        { "match": "Le clignotant droit ne fonctionne plus sur ma voiture.", "g": "neg-simple-tense" },
+        { "match": "Un soda ne suffit pas à me rafraîchir.", "g": "neg-simple-tense" },
+        { "match": "La machine à laver ne marche plus.", "g": "neg-simple-tense" },
+        { "match": "La télé-réalité n'est pas mon genre préféré.", "g": "neg-simple-tense" },
+        { "match": "N'oubliez pas de sauvegarder votre document important.", "g": "neg-imperative" },
+        { "match": "Ne laisse pas tes vêtements par terre.", "g": "neg-imperative" },
+        { "match": "Ne gaspille pas l'eau!", "g": "neg-imperative" },
+        { "match": "N'approche pas trop du bord de la falaise !", "g": "neg-imperative" },
+        { "match": "Je ne parle jamais de politique à table.", "g": "neg-simple-tense" },
+        { "match": "Je n'ai pas d'argent liquide sur moi.", "g": "neg-article-de" },
+        { "match": "Tu n'as pas de chance!", "g": "neg-article-de" },
+        { "match": "Il ne faut jamais doper les animaux de compétition.", "g": "neg-simple-tense" },
+        { "match": "Ce film n'a pas répondu à mes attentes.", "g": "neg-compound-tense" },
+        { "match": "L'enfant n'arrête pas de gigoter.", "g": "neg-simple-tense" },
+        { "match": "Claire ne peut pas lui faire confiance.", "g": "neg-pronoun-order" },
+        { "match": "Je ne comprends pas la logique de sa décision.", "g": "neg-simple-tense" },
+        { "match": "Le stylo-bille bleu ne fonctionne plus très bien.", "g": "neg-simple-tense" },
+        { "match": "Cette prétention en justice n'est absolument pas fondée.", "g": "neg-simple-tense", "tier": "detail" },
+        { "match": "Ce ministre n'a pas bonne presse.", "g": "neg-simple-tense", "tier": "detail" },
+        { "match": "Mon smartphone ne charge plus depuis ce matin.", "g": "neg-simple-tense" },
+        { "match": "Rien ne vaut un bon bain pour se détendre.", "g": "neg-subject-neg" },
+        { "match": "Le bébé ne sait pas encore se moucher seul.", "g": "neg-chain-and-encore" },
+        { "match": "Il ne faut pas jeter les déchets par terre.", "g": "neg-simple-tense" },
+        { "match": "Je n'aime pas les publicités à la télévision.", "g": "neg-simple-tense" },
+        { "match": "Je n'arrive pas à concevoir une telle injustice.", "g": "neg-simple-tense" },
+        { "match": "N'hésite pas à réessayer si tu échoues.", "g": "neg-imperative" },
+        { "match": "Elle ne garde jamais rancune après une dispute amicale.", "g": "neg-simple-tense" },
+        { "match": "Je n'aime pas les voyages organisés !", "g": "neg-simple-tense" },
+        { "match": "Sa silhouette enveloppée ne l'empêche pas de courir.", "g": "neg-pronoun-order" },
+        { "match": "On ne devrait jamais mépriser le travail des autres.", "g": "neg-simple-tense", "tier": "detail" }
       ]
     },
     "place-prep": {
@@ -6000,200 +6397,383 @@
       ]
     },
     "cest-ilest": {
+      "format": "tiered",
       "category": "syntax",
-      "intro": "介绍「这是谁、这是什么」用 {c:c'est}；描述一个已经知道的人或物用 {c:il est} / elle est。看后面跟什么就能判断：带限定词的名词、人名、重读代词 → c'est；不带冠词、不带修饰的职业和国籍、配合的形容词 → il / elle est。职业一加冠词或形容词就改回 c'est（C'est un excellent médecin）。评论整件事用 c'est + 阳性单数形容词。形容词接不定式时：Il est difficile {p:de} traduire ce texte（预示后文）vs Ce texte, c'est difficile {p:à} traduire（回指前文）。钟点用 il est，星期和日期用 c'est，存在和「……以前」用 il y a。",
-      "rulesPatch": [
+      "intro": "指认「这是谁、这是什么」用 {c:c'est}（复数书面用 {c:ce sont}）；描述已经知道的人或物用 {c:il est} / elle est。判断的关键在动词后面跟的词类：带限定词的名词、专有名词、重读代词走 c'est；直接接形容词或无冠词职业、国籍走 il / elle est。此外，钟点与早晚用 il est，星期日期用 c'est / on est，存在和「……以前」用 {k:il y a}，天气用 il fait。",
+      "motto": "冠词人名 c'est，无冠职业形容词 il est；评事 c'est 阳单，钟点 il est，天气 il fait",
+      "decide": [
+        "是在说天气还是说某处「有」什么？ → 天气（froid、chaud、beau）用 il fait；某处存在或「……以前」用 il y a（保持单数）；都不是 → 下一步",
+        "是在说钟点 / 早晚，还是星期 / 日期？ → 钟点与早晚用 il est（Il est huit heures / Il est tard）；星期和日期用 c'est、on est 或 nous sommes；都不是 → 下一步",
+        "后面是带限定词的名词（un / le / mon / ce…）、专有名词或重读代词吗？ → 用 c'est（复数名词和 eux / elles 书面用 ce sont，口语常见 c'est；nous / vous 前保持单数 C'est nous / vous）；职业带评价形容词或归属补语时须加冠词，同样改用 c'est",
+        "后面是不带冠词的职业、国籍、身份（含 professeur de maths 这类类别补充）吗？ → 按人称和性数用 il est / elle est / ils sont / elles sont",
+        "后面直接接形容词吗？ → 评价整件事或泛指概念用 c'est + 阳性单数形容词；描写具体的人或物用 il / elle est + 随名词配合的形容词；形容词接不定式时，预示后文书面用 il est … de（口语常见 c'est … de），回指前文用 c'est / 名词 + est … à"
+      ],
+      "walk": {
+        "s": "Il est neuf heures et il fait beau : voici Claire, elle est professeur de maths et c'est une amie formidable.",
+        "z": "现在九点了，天气晴朗：这是克莱尔，她是数学老师，也是一位了不起的朋友。",
+        "steps": [
+          [
+            "为什么用 Il est neuf heures？",
+            "说钟点用无人称的 il est（不用 c'est）"
+          ],
+          [
+            "为什么说 il fait beau，不说 c'est beau？",
+            "说天气用无人称的 il fait（il fait beau / froid / chaud）"
+          ],
+          [
+            "professeur 后面有 de maths，为什么还用 elle est 而不加冠词？",
+            "de maths 只是说明教学科目类别，不是评价形容词，仍按无冠词职业用 elle est"
+          ],
+          [
+            "最后为什么改用 c'est une amie formidable？",
+            "后面带了冠词 une 和评价形容词 formidable，带限定词的名词短语须用 c'est"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "c'est 用来「介绍、指认」：后面接带限定词的名词（un、une、le、mon、ce…）、专有名词（人名、地名）或重读代词：C'est un médecin、C'est Marie、C'est moi。复数名词和 eux / elles 前，规范的书面语说 {c:ce sont}（Ce sont mes collègues、Ce sont eux），口语也常说 c'est；但 nous、vous 前永远只用 {c:c'est}：C'est nous、C'est vous。问句 Qui est-ce ?、Qu'est-ce que c'est ? 永远用单数。",
+          "id": "ci-cest-det-noun",
+          "tier": "core",
+          "group": "指认 vs 描述",
+          "h": "c'est / ce sont + 带限定词名词、专有名词、重读代词",
+          "text": "指认「是谁、是什么」时，只要后面接带限定词（un、une、le、mon、ce…）的名词、专有名词（人名、地名）或重读代词，就用 {c:c'est}。复数名词以及 eux / elles 前，规范书面语用 {c:ce sont}（Ce sont mes collègues、Ce sont eux），日常口语里也常听到 c'est（属语体差异，并非口语错误）；但重读代词 nous、vous 前保持单数 {c:C'est nous}、{c:C'est vous}（对齐「重读代词」）。",
           "formula": [
-            "{c:C'est} + un / le / mon / ce … + 单数名词；专有名词；{c:moi} / {c:nous} / {c:vous}",
-            "{c:Ce sont} + les / des / mes … + 复数名词；{c:eux} / {c:elles}（书面）"
+            "{c:C'est} + un / le / mon / ce … + 单数名词 · 专有名词 · moi / toi / lui / elle / nous / vous",
+            "{c:Ce sont} + les / des / mes … + 复数名词 · eux / elles（书面规范；口语常见 c'est）"
           ],
           "ex": [
             [
               "{c:C'est} un médecin.",
               "这是一位医生。",
-              "带冠词的名词 → c'est"
+              "带不定冠词 un 的名词 → c'est"
             ],
             [
               "{c:Ce sont} mes collègues.",
               "这些是我的同事。",
-              "复数名词 → ce sont"
+              "复数名词前书面用 ce sont"
             ],
             [
-              "{c:C'est} Marie, ma voisine.",
-              "这是玛丽，我的邻居。",
-              "人名 → c'est"
+              "{c:C'est} Camille, ma voisine.",
+              "这是卡米耶，我的邻居。",
+              "专有名词（人名）→ c'est"
             ],
             [
-              "— Qui a frappé ? — {c:C'est} {c:nous} !",
+              "— Qui frappe ? — {c:C'est} {c:nous} !",
               "——谁在敲门？——是我们！",
-              "nous 前永远用 c'est"
-            ],
-            [
-              "{c:Ce sont} {c:eux} qui ont gagné.",
-              "是他们赢了。",
-              "eux 前书面用 ce sont"
+              "重读代词 nous / vous 前保持单数 C'est"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "il est / elle est 用来「描述」一个已经知道的人或物：后面直接接形容词，或不带冠词、不带修饰的职业、国籍、宗教、政治身份（这时它们相当于形容词）：Il est médecin、Elle est française、Ils sont catholiques。一旦职业名词前加了冠词，或带了形容词、补语等修饰，它就成了真正的名词，必须改用 c'est + 冠词：{c:C'est} un excellent médecin、C'est une Française très sympathique、C'est le médecin de ma mère。代词 il / elle 的阴阳性跟所指的人或物一致，复数用 ils / elles sont。",
+          "id": "ci-ilest-adj-job",
+          "tier": "core",
+          "group": "指认 vs 描述",
+          "h": "il / elle est + 配合形容词，或无冠词职业、国籍、身份",
+          "text": "描述一个已经明确知道的人或物时，用人称代词 {c:il} / {c:elle} est（复数 ils / elles sont），后面直接接随主语性数配合的形容词，或者不带冠词、不带评价修饰的职业、国籍、宗教和身份名词（此时它们起到形容词作用）。",
           "formula": [
-            "{c:Il} / {c:Elle} est + 形容词",
-            "{c:Il} / {c:Elle} est + 职业 / 国籍 / 身份（不带冠词、不带修饰）",
-            "加了冠词或修饰 → {c:C'est} un / une + (形容词) + 职业：C'est un excellent médecin"
+            "{c:Il} / {c:Elle} est + 配合形容词",
+            "{c:Il} / {c:Elle} est + 无冠词职业 / 国籍 / 身份"
           ],
           "ex": [
             [
               "{c:Il} est médecin.",
               "他是医生。",
-              "职业不带冠词 → il est"
+              "无冠词职业 → il est"
             ],
             [
               "{c:Elle} est très gentille.",
               "她很和善。",
-              "描述某人的形容词 → elle est，形容词配合"
+              "描述具体的人 → elle est + 配合形容词"
             ],
             [
-              "{c:C'est} un excellent médecin.",
-              "他是一位出色的医生。",
-              "职业带了评价形容词 → 必须加冠词 → c'est"
+              "Regarde cette maison : {c:elle} est très ancienne.",
+              "看这座房子：它很古老。",
+              "描述具体名词 cette maison（阴性）→ elle est + ancienne"
             ],
             [
-              "{c:Elle} est française.",
-              "她是法国人。",
-              "国籍作形容词，小写、无冠词 → elle est"
-            ],
-            [
-              "{c:C'est} une Française très sympathique.",
-              "她是一个很亲切的法国人。",
-              "名词 Française 大写，带冠词和修饰 → c'est"
-            ],
-            [
-              "{c:Il} est professeur ; {c:c'est} le professeur de ma fille.",
-              "他是老师，是我女儿的老师。",
-              "无冠词 → il est；带冠词和补语 → c'est"
+              "Mes cousines ? {c:Elles} sont étudiantes à Bordeaux.",
+              "我的表妹们？她们在波尔多读大学。",
+              "复数无冠词身份 → elles sont"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "形容词前 c'est 和 il / elle est 的分工：① 评论一件事、一个情况、一个泛指的概念时，用 {c:c'est} + 形容词，形容词一律用阳性单数，不管前面的话题是阴性还是复数：Les vacances, c'est génial !话题常放在句首，用逗号隔开。② 描写一个具体的名词（这座城市、这条裙子）时，用 il / elle est + 随名词配合的形容词：Cette robe ? Elle est belle。③ 形容词后面接不定式时又分两种结构，这是 B1、B2 的核心对立：Ⓐ {c:Il} est + 形容词 + {p:de} + 不定式：il 是形式主语，真正的主语是后面的不定式，信息「预示后文」，不定式带着自己的宾语：Il est difficile de traduire ce texte；Ⓑ {c:C'est} + 形容词 + {p:à} + 不定式：ce 回指前文已经提到的东西，那个东西就是不定式的宾语，所以不定式后面不再带宾语：Ce texte ? C'est difficile à traduire。口语里 Ⓐ 也常说成 C'est difficile de traduire ce texte。",
+          "id": "ci-cest-comment",
+          "tier": "core",
+          "group": "泛评 vs 具体描写",
+          "h": "c'est + 阳性单数形容词（评价事件或泛指概念）",
+          "text": "评价一件事、一种活动、一个情况，或泛指一整类事物时，用 {c:c'est} + 形容词，后面的形容词保持阳性单数，不随前面提到的阴性或复数话题变化（Les vacances, c'est génial !）。一旦转为描写某个具体对象（这座城市、这条裙子），则用 il / elle est + 配合形容词。",
           "formula": [
-            "话题，{c:c'est} + 阳性单数形容词（评论整件事）；具体名词 → {c:il} / {c:elle} est + 配合形容词",
-            "{c:Il} est + 形容词 + {p:de} + 不定式 + 宾语（形式主语，预示后文）",
-            "已提到的东西，{c:c'est} + 形容词 + {p:à} + 不定式（回指前文，不再带宾语）"
+            "事件 / 泛指话题，{c:c'est} + 阳性单数形容词",
+            "具体人或物 → {c:il} / {c:elle} est + 性数配合的形容词"
           ],
           "ex": [
             [
               "Voyager seul, {c:c'est} parfois difficile.",
-              "一个人旅行，有时候挺难的。",
-              "评论一件事 → c'est + 阳性单数"
+              "一个人旅行有时候不容易。",
+              "评价一件事 → c'est + 阳性单数 difficile"
             ],
             [
               "La mer, {c:c'est} beau !",
-              "大海，真美啊！",
-              "泛指 la mer → c'est beau（不是 belle）"
+              "大海真美！",
+              "泛指 la mer → c'est 后用阳性单数 beau（不是 belle）"
             ],
             [
-              "Cette robe ? {c:Elle} est belle.",
-              "这条裙子？很漂亮。",
-              "描写具体名词 → elle est + 阴性 belle"
-            ],
-            [
-              "{c:Il} est difficile {p:de} traduire ce texte.",
-              "翻译这篇文章很难。",
-              "形式主语 il；不定式带宾语 ce texte"
-            ],
-            [
-              "Ce texte, {c:c'est} difficile {p:à} traduire.",
-              "这篇文章难翻译。",
-              "ce 回指 ce texte → à + 不定式，不再带宾语"
-            ],
-            [
-              "{c:Il} est important {p:de} dormir assez.",
-              "睡够觉很重要。",
-              "预示后文的不定式 → il est … de"
+              "Les vacances à la campagne, {c:c'est} reposant.",
+              "去乡下度假真让人放松。",
+              "即使话题为复数，c'est 后形容词仍保持阳性单数"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "说钟点用无人称的 {c:il est}：Il est midi、Il est huit heures；说时间早晚也用 il est：Il est tard、Il est tôt。说星期几和日期用 {c:c'est} 或 on est / nous sommes：C'est lundi、C'est le 5 mai、On est le 3 mai、Nous sommes le 3 mai。可以这样记：钟点和早晚是无人称的时间表达，走 il est；星期和日期是名词，走 c'est。",
+          "id": "ci-time-date",
+          "tier": "core",
+          "group": "时间与存在",
+          "h": "钟点与早晚用 il est，星期与日期用 c'est / on est",
+          "text": "报钟点（包括 midi、minuit）以及说时间早晚（tard、tôt）时，用无人称的 {c:il est}。说星期几和日期时，用 {c:c'est}、on est 或 nous sommes，不用 il est。",
           "formula": [
-            "钟点、早晚：{c:Il} est + 数字 + heure(s) / midi / minuit / tard / tôt",
-            "星期、日期：{c:C'est} / On est / Nous sommes + lundi / le 5 mai"
+            "钟点与早晚：{c:Il} est + 数字 + heure(s) / midi / minuit / tard / tôt",
+            "星期与日期：{c:C'est} / On est / Nous sommes + lundi / le 14 juillet"
           ],
           "ex": [
             [
-              "{c:Il} est huit heures.",
-              "现在八点。",
-              "钟点 → il est"
+              "{c:Il} est huit heures et demie.",
+              "现在八点半。",
+              "钟点用 il est"
             ],
             [
-              "Aujourd'hui, {c:c'est} lundi.",
-              "今天是星期一。",
-              "星期 → c'est"
+              "Dépêche-toi, {c:il} est déjà tard !",
+              "快点，已经不早了！",
+              "时间早晚用 il est"
             ],
             [
-              "{c:Il} est midi, on mange ?",
-              "十二点了，吃饭吗？",
-              "钟点 → il est"
-            ],
-            [
-              "{c:C'est} le 5 mai, l'anniversaire de Léa.",
-              "今天是 5 月 5 日，莱娅的生日。",
-              "日期 → c'est"
-            ],
-            [
-              "Dépêche-toi, {c:il} est tard !",
-              "快点，不早了！",
-              "早晚 → il est"
+              "Aujourd'hui, {c:c'est} le 14 juillet.",
+              "今天是七月十四日。",
+              "日期用 c'est（也可用 on est / nous sommes）"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "{k:il y a} 有两个功能：① 存在：「某处有什么」，永远是单数，后面接不定冠词或数量：Il y a trois chambres；② 时间：接一段时间表示「……以前」：Je l'ai vu il y a deux jours。\nc'est 说「它是什么 / 是谁」（指认）；{k:voilà} 用来当面把东西或人指给对方看：Voilà mon bus ! Voilà ma sœur。叙述时常常先用 il y a 引出，再用 c'est 指认，最后用 il / elle est 描述：Il y a un homme devant la porte. C'est le facteur. Il est très pressé。",
+          "id": "ci-il-y-a-voila",
+          "tier": "core",
+          "group": "时间与存在",
+          "h": "il y a（存在 / ……以前）对比 c'est（指认）与 voilà（当面指出）",
+          "text": "{k:il y a} 表示「某处有……」，后面即使接复数名词也保持单数形式；接时间段则表示「……以前」。先用 il y a 引出某人某物，再用 {c:c'est} 指认身份，再以 il / elle est 描述特征，是最常见的叙述链条。当面把就在眼前的人或物指给对方看时用 {k:voilà}。",
           "formula": [
-            "{k:il y a} + 名词（存在）→ {c:c'est} + 名词（指认）→ {c:il} / {c:elle} est + 形容词（描述）",
-            "{k:il y a} + 一段时间 = ……以前；{k:voilà} + 名词 = 当面指出"
+            "{k:il y a} + 名词（存在，保持单数）→ {c:c'est}（指认）→ {c:il} / {c:elle} est（描述）",
+            "{k:il y a} + 时间段 = ……以前；{k:voilà} + 名词 = 当面指出"
           ],
           "ex": [
             [
-              "Dans la rue, {k:il y a} une voiture rouge. {c:C'est} une Ferrari.",
-              "街上有一辆红色的车，是一辆法拉利。",
-              "il y a 引出 → c'est 指认"
+              "Dans la rue, {k:il y a} une voiture rouge. {c:C'est} celle de mon voisin.",
+              "街上有一辆红色的车。那是我邻居的。",
+              "il y a 说存在 → c'est 指认归属"
             ],
             [
-              "— Qui est-ce ? — {c:Ce sont} mes cousins.",
-              "——这是谁？——是我的表兄弟们。",
-              "问句永远单数，回答可用 ce sont"
+              "Dans ce musée, {k:il y a} plus de trois cents tableaux.",
+              "这家博物馆里有三百多幅画。",
+              "后接复数时 il y a 仍保持单数"
             ],
             [
               "Je l'ai rencontré {k:il y a} deux ans.",
               "我两年前认识了他。",
-              "il y a + 时间段 = 以前"
+              "il y a + 时间段表示「……以前」"
             ],
             [
               "{k:Voilà} mon bus, à demain !",
               "我的公交车来了，明天见！",
-              "当面指出 → voilà"
+              "当面指出眼前事物用 voilà"
+            ]
+          ]
+        },
+        {
+          "id": "ci-job-modified",
+          "tier": "advanced",
+          "group": "职业与国籍边界",
+          "h": "职业带评价形容词或归属补语时：加冠词并改用 c'est",
+          "text": "只要职业或身份名词前面加上冠词，或者带有评价性形容词（bon、excellent、très patient）、定语从句、归属补语（de ma mère）等修饰成分，它就恢复为完整名词短语，必须加冠词并改用 {c:c'est}（复数用 ce sont）。",
+          "formula": [
+            "{c:C'est} + un / une / le / la + (评价形容词) + 职业 (+ 修饰语)"
+          ],
+          "ex": [
+            [
+              "{c:C'est} un excellent médecin.",
+              "他是一位出色的医生。",
+              "带评价形容词 excellent → 加冠词 un 并改用 c'est"
             ],
             [
-              "{k:Il y a} un homme devant la porte. {c:C'est} le facteur.",
-              "门口有个男人，是邮递员。",
-              "il y a 说存在 → c'est 指认"
+              "{c:C'est} le professeur de ma fille.",
+              "他是我女儿的老师。",
+              "带归属补语 de ma fille → 加定冠词 le 并用 c'est"
+            ],
+            [
+              "Voici Nadia : {c:c'est} une dentiste qui travaille près de la gare.",
+              "这是纳迪亚：她是一位在火车站附近工作的牙医。",
+              "带关系从句修饰 → 加冠词 une 并用 c'est"
+            ]
+          ]
+        },
+        {
+          "id": "ci-job-category",
+          "tier": "advanced",
+          "group": "职业与国籍边界",
+          "h": "职业仅带类别补充时：不加冠词，仍用 il / elle est",
+          "text": "如果职业名词后面的成分不是主观评价，而是说明行业细分类别（如 professeur de maths、médecin généraliste、chauffeur de taxi、agent immobilier、pilote de ligne），整个短语仍视为单纯职业名称，不加冠词，继续用 {c:il / elle est}。",
+          "formula": [
+            "{c:Il} / {c:Elle} est + 职业 + 类别限定（de maths / généraliste / de taxi，不加冠词）"
+          ],
+          "ex": [
+            [
+              "Damien travaille dans un cabinet médical : {c:il} est médecin généraliste.",
+              "达米安在一家诊所工作：他是全科医生。",
+              "généraliste 说明医生类别，不加冠词，仍用 il est"
+            ],
+            [
+              "Mon père enseigne au collège : {c:il} est professeur d'histoire.",
+              "我爸爸在初中教书：他是历史老师。",
+              "d'histoire 说明学科类别，不加冠词"
+            ],
+            [
+              "Karim ? {c:Il} est chauffeur de taxi à Marseille.",
+              "卡里姆？他在马赛当出租车司机。",
+              "chauffeur de taxi 为职业类别，仍用 il est"
+            ]
+          ]
+        },
+        {
+          "id": "ci-weather-il-fait",
+          "tier": "advanced",
+          "group": "无人称常用对照",
+          "h": "天气用 il fait，区别于 il est froid 与 c'est",
+          "text": "描述气温和天气状况（froid、chaud、beau、frais、mauvais、doux、du vent、du soleil）时，使用无人称的 {v:il fait}。注意区别：{v:Il fait} froid 说天气冷；{c:Il} est froid 则指某人态度冷淡或某件阳性物体（如咖啡）变凉了。",
+          "formula": [
+            "天气：{v:Il fait} + froid / chaud / beau / frais / mauvais / doux"
+          ],
+          "ex": [
+            [
+              "Prends une écharpe, {v:il fait} vraiment froid dehors.",
+              "带条围巾吧，外面真的很冷。",
+              "说天气冷用 il fait froid"
+            ],
+            [
+              "On peut déjeuner sur la terrasse : {v:il fait} très beau aujourd'hui.",
+              "我们可以在露台上吃午饭：今天天气非常好。",
+              "说天气好用 il fait beau"
+            ],
+            [
+              "Quel plaisir de se promener : {v:il fait} très doux en automne ici.",
+              "散步真惬意：这里秋天天气很温和。",
+              "天气温和用 il fait doux"
+            ]
+          ]
+        },
+        {
+          "id": "ci-questions-singular",
+          "tier": "advanced",
+          "group": "疑问与单复数",
+          "h": "问人与问物常用单数 Qui est-ce ? / Qu'est-ce que c'est ?",
+          "text": "询问身份或事物时，现代法语通常保持单数问法 {c:Qui est-ce ?}（这是谁？）和 {c:Qu'est-ce que c'est ?}（这是什么？），即便预期答案是复数也不必变复数（Qui sont-ce ? 仅属罕见书面语体，日常极少使用）。回答时则按实际数量选用 {c:c'est} 或 {c:ce sont}（衔接「疑问句」）。",
+          "formula": [
+            "问人：{c:Qui est-ce ?} · 问物：{c:Qu'est-ce que c'est ?}（现代常规保持单数）",
+            "答句：单数 {c:C'est} … · 复数 {c:Ce sont} …"
+          ],
+          "ex": [
+            [
+              "— {c:Qui est-ce ?} — {c:Ce sont} mes cousins.",
+              "——这是谁？——是我的表兄弟们。",
+              "问句保持单数，回答按复数用 ce sont"
+            ],
+            [
+              "— {c:Qu'est-ce que c'est ?} — {c:Ce sont} des gâteaux aux amandes.",
+              "——这些是什么？——这些是杏仁蛋糕。",
+              "问物通常用单数 Qu'est-ce que c'est ?"
+            ]
+          ]
+        },
+        {
+          "id": "ci-adj-de-vs-a",
+          "tier": "detail",
+          "group": "书面与进阶细节",
+          "h": "形容词 + 不定式：Il est … de（预示后文）vs C'est / 名词 + est … à（回指前文）",
+          "text": "形容词后接不定式时有两套结构：一、{c:Il} est + 形容词 + {p:de} + 不定式（+ 宾语），il 是形式主语，真正内容在后面（书面标准用 il est，日常口语也常说 C'est difficile de traduire ce texte）；二、{c:C'est} / 名词 + est + 形容词 + {p:à} + 不定式，主语本身就是不定式的动作承受者（回指前文），因此不定式后面不再带宾语（对齐横向对比「c'est 与 il est」及语篇练习）。",
+          "formula": [
+            "预示后文（书面标准）：{c:Il} est + 形容词 + {p:de} + 不定式 (+ 宾语)",
+            "回指前文：{c:C'est} / 名词 + est + 形容词 + {p:à} + 不定式（不带宾语）"
+          ],
+          "ex": [
+            [
+              "{c:Il} est difficile {p:de} traduire ce texte.",
+              "翻译这篇文章很难。",
+              "形式主语 il 预示后文，不定式带宾语 ce texte → de"
+            ],
+            [
+              "Ce texte, {c:c'est} difficile {p:à} traduire.",
+              "这篇文章很难翻译。",
+              "ce 回指 ce texte，不定式后不再带宾语 → à"
+            ],
+            [
+              "Ce problème est facile {p:à} résoudre.",
+              "这个问题很容易解决。",
+              "名词主语本身是不定式宾语 → 形容词 + à + 不定式"
+            ]
+          ]
+        },
+        {
+          "id": "ci-cest-adv-prep",
+          "tier": "detail",
+          "group": "书面与进阶细节",
+          "h": "c'est + 副词或介词短语",
+          "text": "{c:C'est} 还可以直接引出表示地点、时间、对象或方式的副词与介词短语，用来交代位置、归属或安排（如 C'est ici、C'est demain、C'est pour toi、C'est à Paris）。",
+          "formula": [
+            "{c:C'est} + 副词 / 介词短语（ici / demain / pour toi / à Paris）"
+          ],
+          "ex": [
+            [
+              "{c:C'est} ici que nous avons rendez-vous.",
+              "我们约见面的地方就在这里。",
+              "c'est + 地点副词 ici"
+            ],
+            [
+              "Tiens, {c:c'est} {p:pour} toi !",
+              "拿着，这是给你的！",
+              "c'est + 介词短语 pour toi"
+            ],
+            [
+              "La fête, {c:c'est} demain soir à vingt heures.",
+              "聚会就在明晚八点。",
+              "c'est + 时间副词短语 demain soir"
+            ]
+          ]
+        },
+        {
+          "id": "ci-nationality-cap",
+          "tier": "detail",
+          "group": "书面与进阶细节",
+          "h": "国籍词的大小写：形容词小写 vs 带冠词名词大写",
+          "text": "法语国籍词作形容词时（跟在 il / elle est 后，无冠词）首字母小写；作名词指代「某国人」时（带冠词，跟在 c'est / ce sont 后）首字母必须大写。",
+          "formula": [
+            "{c:Il} / {c:Elle} est + 国籍形容词（小写、无冠词）",
+            "{c:C'est} un / une + 国籍名词（大写、带冠词）"
+          ],
+          "ex": [
+            [
+              "{c:Elle} est française, mais elle vit à Rome.",
+              "她是法国人，但她住在罗马。",
+              "国籍作形容词：小写、无冠词 → elle est"
+            ],
+            [
+              "{c:C'est} une Française très sympathique.",
+              "她是一位很亲切的法国人。",
+              "国籍作名词：大写、带冠词 une → c'est"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "c'est / il est / il y a 的分工",
+          "title": "c'est / il est / il y a / il fait 速查表",
+          "role": "quickref",
           "headers": [
             "功能",
             "句型",
@@ -6228,20 +6808,20 @@
             [
               "钟点",
               "{c:il} est",
-              "钟点",
+              "钟点、早晚",
               "{c:Il} est midi."
             ],
             [
               "天气",
               "il fait",
-              "形容词 / 名词",
+              "形容词 / 天气表达",
               "Il fait beau."
             ]
           ]
         },
         {
           "title": "职业和国籍：加不加冠词",
-          "tag": "r1",
+          "tag": "ci-job-modified",
           "headers": [
             "后面是什么",
             "例",
@@ -6259,7 +6839,7 @@
               "c'est"
             ],
             [
-              "加了形容词",
+              "加了评价形容词",
               "{c:C'est} un excellent médecin.",
               "c'est"
             ],
@@ -6282,7 +6862,7 @@
         },
         {
           "title": "形容词 + 不定式：de 还是 à",
-          "tag": "r2",
+          "tag": "ci-adj-de-vs-a",
           "headers": [
             "结构",
             "il / ce 指什么",
@@ -6303,7 +6883,7 @@
               "Ce texte ? {c:C'est} difficile {p:à} traduire."
             ],
             [
-              "口语",
+              "口语（预示后文）",
               "形式主语",
               "带自己的宾语",
               "{c:C'est} difficile {p:de} traduire ce texte."
@@ -6315,47 +6895,158 @@
         {
           "wrong": "Il est un médecin.",
           "right": "{c:C'est} un médecin. / {c:Il} est médecin.",
-          "why": "按英语 He is a doctor 直译，冠词和 il est 一起保留。法语里要么去掉冠词用 il est，要么保留冠词用 c'est。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Cette ville, c'est belle.",
-          "right": "Cette ville, {c:c'est} beau.",
-          "why": "看到 ville 是阴性，就让形容词配合成 belle。c'est 评论的是整体印象，形容词一律用阳性单数。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "C'est très froid aujourd'hui.",
-          "right": "Il fait très froid aujourd'hui.",
-          "why": "中文「今天很冷」没有主语，就套用了 c'est。说天气用无人称的 il fait。",
-          "tag": "t4"
+          "why": "按英语 He is a doctor 直译，同时保留了 il est 和冠词 un。法语里要么去掉冠词用 il est，要么保留冠词改用 c'est。",
+          "tag": "ci-ilest-adj-job"
         },
         {
           "wrong": "Qui est-ce ? — Il est mon voisin.",
           "right": "Qui est-ce ? — {c:C'est} mon voisin.",
-          "why": "按「他是」直译成 il est。回答 Qui est-ce ? 是在指认一个人，而且 voisin 前有限定词 mon：带限定词的名词只能跟 c'est。",
-          "tag": "r0"
+          "why": "按「他是」直译成 il est。回答 Qui est-ce ? 是在指认身份，且 voisin 前有限定词 mon，带限定词的名词须用 c'est。",
+          "tag": "ci-cest-det-noun"
         },
         {
-          "wrong": "Ce texte, c'est difficile de traduire.",
-          "right": "Ce texte, {c:c'est} difficile {p:à} traduire.",
-          "why": "记住了「il est difficile de」就照搬 de。这里 ce 回指已经说过的 ce texte，不定式后面没有宾语，要用 à。",
-          "tag": "r2"
+          "wrong": "Cette ville, c'est belle.",
+          "right": "Cette ville, {c:c'est} beau.",
+          "why": "看到 ville 是阴性，就把形容词配成了 belle。c'est 泛评整体印象时，后面的形容词保持阳性单数；要配合就换成 Elle est belle。",
+          "tag": "ci-cest-comment"
         },
         {
           "wrong": "Il est lundi aujourd'hui.",
           "right": "{c:C'est} lundi aujourd'hui.",
-          "why": "按「Il est huit heures」类推到星期。钟点用 il est，星期和日期用 c'est 或 on est。",
-          "tag": "r3"
+          "why": "按 Il est huit heures 类推到星期。钟点与早晚用 il est，星期和日期用 c'est、on est 或 nous sommes。",
+          "tag": "ci-time-date"
+        },
+        {
+          "wrong": "C'est très froid aujourd'hui.",
+          "right": "{v:Il fait} très froid aujourd'hui.",
+          "why": "中文「今天很冷」没有主语，容易套用 c'est。说天气和气温要用无人称的 il fait。",
+          "tag": "ci-weather-il-fait"
+        },
+        {
+          "wrong": "Ce texte, c'est difficile de traduire.",
+          "right": "Ce texte, {c:c'est} difficile {p:à} traduire.",
+          "why": "记住了 il est difficile de 就照搬介词 de。这里 ce 回指前文的 ce texte，不定式后不带宾语，须用 à。",
+          "tag": "ci-adj-de-vs-a"
         }
       ],
-      "exceptions": [
-        "nous、vous 前不用 ce sont：C'est nous、C'est vous。",
-        "C'est 也接副词和介词短语：C'est ici、C'est pour toi、C'est à Paris。",
-        "il est + 形容词 + de + 不定式是书面无人称结构（Il est difficile de répondre），口语说 C'est difficile de répondre。",
-        "国籍作形容词时小写、无冠词（Il est français），作名词时大写、带冠词（C'est un Français）。",
-        "il y a + 一段时间表示「……以前」：il y a dix ans；il y a 永远单数：Il y a des problèmes。",
-        "时间早晚也用 il est：Il est tard、Il est trop tôt pour partir。"
+      "pairs": [
+        {
+          "a": "Il est médecin.",
+          "b": "C'est un médecin.",
+          "d": "不带冠词的职业用 il est；一旦加上冠词 un，须改用 c'est（不说 *Il est un médecin）",
+          "tag": "ci-ilest-adj-job"
+        },
+        {
+          "a": "Ce sont mes amis.",
+          "b": "C'est mes amis.",
+          "d": "复数名词前规范书面用 ce sont，日常口语常见 c'est（语体差异，口语并非错误）",
+          "tag": "ci-cest-det-noun"
+        },
+        {
+          "a": "Elle est belle, cette ville.",
+          "b": "Cette ville, c'est beau.",
+          "d": "用 elle est 描写具体的 ville 时形容词配合成阴性 belle；用 c'est 泛评时形容词保持阳性单数 beau",
+          "tag": "ci-cest-comment"
+        },
+        {
+          "a": "Il y a un problème.",
+          "b": "C'est un problème.",
+          "d": "il y a 表示存在（「有一个问题」）；c'est 用来指认或评价前面提到的事（「这是一个问题」）",
+          "tag": "ci-il-y-a-voila"
+        },
+        {
+          "a": "Il fait froid.",
+          "b": "Il est froid.",
+          "d": "说天气冷用 il fait froid；il est froid 指某人冷淡或某件阳性物体（如咖啡）凉了",
+          "tag": "ci-weather-il-fait"
+        }
+      ],
+      "tagAliases": {
+        "r0": "ci-cest-det-noun",
+        "r1": "ci-ilest-adj-job",
+        "r2": "ci-cest-comment",
+        "r3": "ci-time-date",
+        "r4": "ci-il-y-a-voila",
+        "t0": "ci-ilest-adj-job",
+        "t1": "ci-job-modified",
+        "t2": "ci-cest-comment",
+        "t3": "ci-job-category",
+        "t4": "ci-weather-il-fait"
+      },
+      "drillPatches": [
+        { "match": "Ce sont mes collègues.", "g": "ci-cest-det-noun" },
+        { "match": "— Qui est-ce ? — C'est Camille, ma voisine.", "g": "ci-cest-det-noun" },
+        { "match": "— Qui a oublié ses clés sur la table ? — Ah, c'est moi !", "g": "ci-cest-det-noun" },
+        { "match": "— C'est ton parapluie ? — Non, c'est le parapluie de Thomas.", "g": "ci-cest-det-noun" },
+        { "match": "Regarde cette photo : ce sont mes grands-parents.", "g": "ci-cest-det-noun" },
+        { "match": "Voici Lucas et Maxime : ils sont mes meilleurs amis.", "drop": true },
+        { "match": "Tu cherches le directeur ? C'est lui, près de la fenêtre.", "g": "ci-cest-det-noun" },
+        { "match": "C'est mon nouveau voisin.", "g": "ci-cest-det-noun" },
+        { "match": "Mon frère ? Il est ingénieur.", "g": "ci-ilest-adj-job" },
+        { "match": "Regarde cette maison : elle est très ancienne.", "g": "ci-ilest-adj-job" },
+        { "match": "Elle habite à Rome mais elle est française.", "g": "ci-ilest-adj-job" },
+        { "match": "J'adore ton manteau, il est magnifique.", "g": "ci-ilest-adj-job" },
+        { "match": "Ma grand-mère ne travaille plus : elle est retraitée.", "g": "ci-ilest-adj-job" },
+        { "match": "Tu connais Kenji ? C'est japonais et il habite à Lyon.", "g": "ci-ilest-adj-job" },
+        { "match": "Mes deux cousines ? Elles sont étudiantes à Bordeaux.", "g": "ci-ilest-adj-job" },
+        { "match": "Voyager seul, c'est parfois difficile.", "g": "ci-cest-comment" },
+        { "match": "Apprendre une nouvelle langue, c'est vraiment passionnant.", "g": "ci-cest-comment" },
+        { "match": "Ah, tu viens avec nous demain soir ? C'est super !", "g": "ci-cest-comment" },
+        { "match": "La lecture avant de dormir, c'est très reposant.", "g": "ci-cest-comment" },
+        { "match": "Faire ses courses le matin, il est souvent plus pratique.", "g": "ci-cest-comment" },
+        { "match": "Habiter près de la mer, c'est vraiment agréable.", "g": "ci-cest-comment" },
+        { "match": "Il est dix heures et demie.", "g": "ci-time-date" },
+        { "match": "Aujourd'hui, c'est le 14 juillet.", "g": "ci-time-date" },
+        { "match": "Dépêche-toi, il est déjà midi !", "g": "ci-time-date" },
+        { "match": "Aujourd'hui, c'est dimanche : les magasins sont fermés.", "g": "ci-time-date" },
+        { "match": "Excusez-moi, quelle heure est-il ? — Il est neuf heures moins le quart.", "g": "ci-time-date" },
+        { "match": "Allons dormir, c'est déjà minuit.", "g": "ci-time-date" },
+        { "match": "On a cours aujourd'hui ? — Oui, aujourd'hui il est mardi.", "g": "ci-time-date" },
+        { "match": "On va au marché ce matin ? — Oui, aujourd'hui on est samedi !", "g": "ci-time-date" },
+        { "match": "Dans la rue, il y a une voiture mal garée. C'est celle de mon voisin.", "g": "ci-il-y-a-voila" },
+        { "match": "Sur la place du village, il y a deux boulangeries et un café.", "g": "ci-il-y-a-voila" },
+        { "match": "Dans le hall, il y a un sac noir. — Ah, c'est mon sac !", "g": "ci-il-y-a-voila" },
+        { "match": "— Qui est-ce ? — Ce sont les nouveaux stagiaires.", "drop": true },
+        { "match": "Dans ce musée, il y a plus de trois cents tableaux.", "g": "ci-il-y-a-voila" },
+        { "match": "Dans mon immeuble, ce sont quinze appartements.", "g": "ci-il-y-a-voila" },
+        { "match": "— Qu'est-ce que c'est ? — Ce sont des gâteaux aux amandes.", "g": "ci-questions-singular" },
+        { "match": "Tu connais Paul ? Il est pharmacien dans le centre-ville.", "g": "ci-ilest-adj-job" },
+        { "match": "Voici Nadia : c'est une dentiste qui travaille près de la gare.", "g": "ci-job-modified" },
+        { "match": "Mon cousin travaille au tribunal : il est avocat.", "g": "ci-ilest-adj-job" },
+        { "match": "Tu vois cet homme ? Il est un architecte.", "g": "ci-ilest-adj-job" },
+        { "match": "Qui a peint ce tableau ? — C'est un artiste de Lyon.", "g": "ci-job-modified" },
+        { "match": "C'est un boulanger.", "g": "ci-ilest-adj-job" },
+        { "match": "Elle est journaliste.", "g": "ci-ilest-adj-job" },
+        { "match": "C'est un excellent professeur.", "g": "ci-job-modified" },
+        { "match": "Tu connais Léo ? C'est un bon médecin.", "g": "ci-job-modified" },
+        { "match": "Les patients adorent Sophie : c'est une infirmière très patiente.", "g": "ci-job-modified" },
+        { "match": "Tout le monde aime les plats de Clara : c'est une cuisinière très créative.", "g": "ci-job-modified" },
+        { "match": "Hugo joue dans un orchestre : il est musicien très doué.", "g": "ci-job-modified" },
+        { "match": "Tu as vu son dernier film ? C'est une réalisatrice très talentueuse.", "g": "ci-job-modified" },
+        { "match": "Il est photographe.", "g": "ci-job-modified" },
+        { "match": "Elle est chanteuse.", "g": "ci-job-modified" },
+        { "match": "La montagne en hiver, c'est merveilleux !", "g": "ci-cest-comment" },
+        { "match": "Les vacances à la campagne, c'est reposant.", "g": "ci-cest-comment" },
+        { "match": "Elle est chère, cette robe, mais la qualité est excellente.", "g": "ci-cest-comment" },
+        { "match": "Cette région, c'est vraiment beau au printemps !", "g": "ci-cest-comment" },
+        { "match": "Cette plage, c'est vraiment belle le soir.", "g": "ci-cest-comment" },
+        { "match": "Les longues marches en forêt, c'est bon pour le moral.", "g": "ci-cest-comment" },
+        { "match": "Elle est très jolie, cette place.", "g": "ci-cest-comment" },
+        { "match": "Damien travaille dans un cabinet médical : il est médecin généraliste.", "g": "ci-job-category" },
+        { "match": "Tu connais Karim ? Il est chauffeur de taxi à Marseille.", "g": "ci-job-category" },
+        { "match": "Mon père enseigne au collège : il est professeur d'histoire.", "g": "ci-job-category" },
+        { "match": "Depuis deux ans, Julien habite à Nantes : il est agent immobilier.", "g": "ci-job-category" },
+        { "match": "Mon oncle voyage beaucoup : il est un pilote de ligne.", "g": "ci-job-category" },
+        { "match": "Ta sœur travaille dans l'éducation ? — Oui, elle est directrice d'école.", "g": "ci-job-category" },
+        { "match": "Prends une écharpe, il fait vraiment froid dehors.", "g": "ci-weather-il-fait" },
+        { "match": "En juillet à Séville, il fait souvent très chaud l'après-midi.", "g": "ci-weather-il-fait" },
+        { "match": "On peut déjeuner sur la terrasse : il fait très beau aujourd'hui.", "g": "ci-weather-il-fait" },
+        { "match": "Prends un pull, il fait un peu frais le soir à la montagne.", "g": "ci-weather-il-fait" },
+        { "match": "On reste à la maison aujourd'hui : c'est mauvais et il pleut.", "g": "ci-weather-il-fait" },
+        { "match": "Quel plaisir de se promener : il fait très doux en automne ici.", "g": "ci-weather-il-fait" },
+        { "match": "Il est difficile de traduire ce texte.", "g": "ci-adj-de-vs-a" },
+        { "match": "Ce texte est difficile à traduire.", "g": "ci-adj-de-vs-a" },
+        { "match": "Je te présente Paul : c'est un excellent cardiologue.", "g": "ci-job-modified" }
       ]
     },
     "pluriel": {

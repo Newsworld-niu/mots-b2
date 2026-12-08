@@ -506,7 +506,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["sont"],
         options: ["sont", "ont", "soient", "étaient"],
         point: "passif",
-        tag: "r0",
+        tag: "passif-formation",
         why: "Chaque année 表示惯常被动事实，直接用 être 现在时 + 过去分词 sont rénovés。",
       },
       {
@@ -515,7 +515,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["se voient"],
         options: ["se voient", "se font", "sont", "se laissent"],
         point: "passif-autres",
-        tag: "r2",
+        tag: "pa-se-voir",
         why: "se voir confier qqch（被委托某任务）是法语 B2 书面语避免生硬被动句的经典高级替代。",
       },
       {
@@ -704,7 +704,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["n'ont guère"],
         options: ["n'ont guère", "n'ont pas beaucoup", "n'ont rien", "ont pas"],
         point: "negation-nuances",
-        tag: "r0",
+        tag: "nn-strengthen-weaken",
         why: "书面语中用 ne ... guère（几乎不/没怎么）优雅替代口语颜色过重的 ne ... pas beaucoup。",
       },
       {
@@ -714,7 +714,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["plus que", "que"],
         options: ["plus que", "seulement", "guère", "point"],
         point: "restriction",
-        tag: "r1",
+        tag: "rest-sans-ni-and-combos",
         why: "句首已有 ne，表达“不再……而仅仅……”应接 ne ... plus que，不可在 ne 后再用 seulement。",
       },
       {
@@ -724,7 +724,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["sans aucune hésitation", "sans hésitation"],
         options: ["sans aucune hésitation", "sans quelques hésitations", "sans des hésitations", "pas aucune hésitation"],
         point: "negation-nuances",
-        tag: "r2",
+        tag: "nn-sans-neg",
         why: "sans 引导绝对否定意涵搭配单数 sans aucune hésitation（毫不犹豫），不接复数 des/quelques。",
       },
       {
@@ -858,7 +858,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Il est"],
         options: ["Il est", "C'est", "Il a", "Ça est"],
         point: "cest-ilest",
-        tag: "r1",
+        tag: "ci-adj-de-vs-a",
         why: "在「形容词 + de + 不定式」作形式主语开头时，书面标准必须用 Il est indispensable de，不可用 C'est。",
       },
       {
@@ -1947,7 +1947,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["se partagent", "se répartissent"],
         options: ["se partagent", "partagent", "ont partagé", "se partager"],
         point: "passif-autres",
-        tag: "r1",
+        tag: "pa-pronominal-passive",
         why: "无生命主语 les tâches administratives 搭配代动词 se partagent（被分担/共享），是地道法语代动式被动。",
       },
       {
@@ -1956,7 +1956,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["se faire"],
         options: ["se faire", "se rendre", "être fait", "faire"],
         point: "passif-autres",
-        tag: "r2",
+        tag: "pa-se-faire-laisser",
         why: "se faire entendre（让别人听到自己的诉求/发声）是 B2 议论文高频 se faire + 不定式固定表达。",
       },
     ],
@@ -1978,7 +1978,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ne"],
         options: ["ne", "ne pas", "n'en", "pas"],
         point: "negation-nuances",
-        tag: "r3",
+        tag: "nn-ne-expletif-subj",
         why: "craindre que + 虚拟式后常加无实际否定意义的赘词 ne（ne explétif），意为“担心租金暴涨会阻碍……”，若加 pas 则意思全反！",
       },
       {
@@ -1987,7 +1987,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ne"],
         options: ["ne", "ne pas", "rien", "aucun"],
         point: "negation-nuances",
-        tag: "r4",
+        tag: "nn-ne-alone",
         why: "cesser、oser、pouvoir、savoir 四个动词在正式书面语中可单用 ne（不加 pas）接不定式表示否定：ne cesse de se creuser（不断拉大）。",
       },
       {
@@ -1996,7 +1996,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ne soit", "soit"],
         options: ["ne soit", "sera", "n'est pas", "serait"],
         point: "negation-nuances",
-        tag: "r3",
+        tag: "nn-ne-expletif-subj",
         why: "à moins que（除非）固定要求虚拟式且常带赘词 ne → ne soit voté。",
       },
       {
@@ -2005,7 +2005,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ni"],
         options: ["ni", "pas", "sans", "aucun"],
         point: "restriction",
-        tag: "r2",
+        tag: "rest-ni-ni-basic",
         why: "ni A ni B + ne + 动词（不再加 pas）构成双主语并列否定：“无论是大学还是地方政府都无法……”。",
       },
     ],

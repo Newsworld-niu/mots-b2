@@ -125,11 +125,11 @@ const BASELINE = {
 const WORD = /[\p{Script=Latin}'’]+(?:-[\p{Script=Latin}'’]+)*/gu;
 
 test("interrogation r1: lead + 4 sections; text is their projection and keeps every form, IPA and wrong form of the old text", () => {
-  const b1 = read("data/grammar/enrich/b1.json").points.interrogation.rulesPatch.find((x: { index: number }) => x.index === 1);
+  const fixture = read("scripts/grammar/fixtures/interrogation-r1-58e4afeb.json");
+  const b1 = fixture.enrichPatch;
   assert.equal(b1.text, undefined, "the patch has no hand-written text next to its sections");
   assert.equal(b1.sections.length, 4);
-  const data: GrammarData = read("public/atlas/grammar.json");
-  const rule = data.points.find((p) => p.id === "interrogation")!.rules[1];
+  const rule = fixture.point.rules[1];
   assert.deepEqual(rule.sections, b1.sections);
   assert.equal(rule.lead, b1.lead);
   assert.equal(rule.text, projectRuleText(rule.lead, rule.sections!));
@@ -169,8 +169,8 @@ test("every structured rule of the atlas is checked and meets one contract: hand
       assert.equal(ruleContract(r, projected && !derived, projectRuleText, sameJson), null, `${p.id} r${i}`);
       if (!derived) handWritten.push(`${p.id} r${i}`);
     });
-  // the only hand-written structure: its text is never derived again
-  assert.deepEqual(handWritten, ["interrogation r1"]);
+  // interrogation r1 moved to tiered format in Batch 6; its frozen hand-written structure is still checked above
+  assert.deepEqual(handWritten, []);
 });
 
 test("checkSections: a star hidden in a mark is refused", () => {
