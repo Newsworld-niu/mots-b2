@@ -4873,152 +4873,398 @@
       ]
     },
     "temps-expr": {
+      "format": "tiered",
       "category": "preposition",
-      "rulesPatch": [
+      "intro": "法语里多个时间介词后面都能接一段时间，但对应的视角和时态各不相同：要分清是「持续至今」「多久以前 / 多久以后」「实际持续多久」「预计停留多久」还是「完成耗时多久」。核心层先掌握 depuis、il y a / dans、pendant、pour 与 en 五条主干；进阶层攻克否定句 depuis + 复合过去时、Ça fait / Voilà … que、depuis que、叙事参照推算 plus tard / au bout de 与 désormais；细节层补充过去延续的 depuis + 未完成过去时以及 à partir de / jusqu'à / durant。",
+      "motto": "延续 depuis+现在；前 il y a 后 dans；持续 pendant，预计 pour，做完 en",
+      "decide": [
+        "动作或状态是从过去某时开始、此刻仍在继续吗？ → 用 depuis（或句首 Ça fait / Il y a / Voilà … que）+ 现在时；否定句表「多久没做」可配复合过去时；depuis 后接完整从句用 depuis que",
+        "说的是「从今以后」的新状态或新规定吗？ → 用副词 désormais 或 dorénavant（单独修饰动词或放句首，不说 *depuis maintenant）",
+        "说的是一个时间点（「多久以前」或「多久以后」）吗？ → 从现在往前推用 il y a + 时长（配过去时）；从现在往后推用 dans + 时长；在过去或将来叙事中以另一参照时间往后推，常用 时长 + plus tard / après 或 au bout de + 时长",
+        "强调「完成一件有终点的事总共花了多久」吗？ → 用 en + 时长，与只表持续的 pendant 和表将来的 dans 区分开",
+        "其余表示「持续多久」→ 实际持续的时段用 pendant + 时长（动词后常可省略）；预计停留、借用或所需时长用 pour + 时长（常配 partir、venir、être là、prêter、en avoir pour）"
+      ],
+      "walk": {
+        "s": "Depuis qu'il a déménagé il y a six mois, Marc va au bureau en vingt minutes ; il n'a pas pris sa voiture depuis l'automne et, dans trois jours, il partira en vacances pour deux semaines.",
+        "z": "自从六个月前搬家以来，马克二十分钟就能到办公室；他从秋天起就没开过车，再过三天，他就要出去度两周假。",
+        "steps": [
+          [
+            "开头为什么写 Depuis qu'il a déménagé，而不是 Depuis il a déménagé？",
+            "后面接带主语和动词的完整从句，用连词 depuis que（元音前省音为 depuis qu'）"
+          ],
+          [
+            "为什么用 il y a six mois？",
+            "a déménagé 是复合过去时，表示从现在往前推「六个月前」的过去时间点 → il y a + 时长"
+          ],
+          [
+            "va au bureau en vingt minutes 为什么用 en，不用 pendant 或 dans？",
+            "强调完成这段通勤路程所需耗时 → 用 en"
+          ],
+          [
+            "il n'a pas pris sa voiture depuis l'automne 为什么能配复合过去时？",
+            "否定句表达「从秋天起至今一直没做某事」，depuis 可以配复合过去时"
+          ],
+          [
+            "结尾为什么先用 dans trois jours，再用 pour deux semaines？",
+            "dans trois jours 指从现在算起三天后的出发时间点；pour deux semaines 与 partir 连用表预计休假时长"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "{p:depuis} 表示一件从过去开始、到现在还在继续的事，动词用现在时（法语看的是「现在仍然如此」）。后面可以接时长（depuis trois ans）或起点（depuis 2020、depuis lundi）。同样的意思可以把时长提前：ça fait / il y a / voilà + 时长 + que + 现在时。提问：Depuis quand… ?（从什么时候）、Depuis combien de temps… ?（多久了）。",
+          "id": "te-depuis-present",
+          "tier": "core",
+          "group": "五大时间介词主干",
+          "h": "depuis + 时长 / 起点 + 现在时（持续至今）",
+          "text": "{p:depuis} 表示一个从过去开始、此刻仍在进行或依然存在的状态或动作，后面接时长（depuis trois ans）或起点（depuis 2019、depuis l'âge de sept ans）。法语着眼于「现在依然如此」，因此表达持续至今的进行动作或状态时用现在时，不用复合过去时（例如中文「我学钢琴五年了（现在还在学）」对应 J'apprends le piano depuis cinq ans；若强调从某起点到现在的累计完成量，才可见 depuis + 复合过去时，如 Depuis lundi, j'ai lu trois livres）。提问用 Depuis quand… ? 或 Depuis combien de temps… ?。",
           "formula": [
-            "现在时 + {p:depuis} + 时长 / 起点",
-            "{k:Ça fait} / {k:Il y a} / {k:Voilà} + 时长 + {k:que} + 现在时"
+            "现在时（持续至今的状态 / 动作）+ {p:depuis} + 时长 / 起点"
           ],
           "ex": [
             [
-              "J'{v:habite} ici {p:depuis} trois ans.",
-              "我在这里住了三年了。",
-              "还住着 → 现在时 + depuis"
+              "J'{v:habite} dans ce quartier {p:depuis} 2019.",
+              "我从 2019 年起就住在这个街区。",
+              "现在还住着 → 现在时 + depuis + 起点"
             ],
             [
-              "{k:Ça fait} une heure {k:que} je t'{v:attends} !",
-              "我等你等了一个小时了！",
-              "ça fait … que + 现在时"
-            ],
-            [
-              "Je ne l'{v:ai} pas {v:vu} {p:depuis} un an.",
-              "我一年没见到他了。",
-              "否定句里 depuis 可以接复合过去时"
+              "Nous {v:attendons} le bus {p:depuis} vingt minutes, et il n'est pas encore là.",
+              "我们等公交车已经等了二十分钟，车还没来。",
+              "动作持续至今仍在进行 → 现在时 + depuis + 时长"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "{k:il y a} + 时长 = 「……以前」，指过去的一个时间点，动词用过去时（复合过去时、未完成过去时）。{p:dans} + 时长 = 「……以后」，从说话的此刻往后算，动词用将来时或表示将来的现在时。讲过去的故事时，「……之后」不能用 dans，而要用 {p:au bout de} + 时长（经过……之后）或「时长 + plus tard / après」：Au bout de dix minutes, il est reparti。也别把 il y a 和 depuis 混用：il y a 指一个时间点（Il est arrivé il y a un an），depuis 指一直延续到现在的一段时间（Il est là depuis un an）。",
+          "id": "te-ilya-dans",
+          "tier": "core",
+          "group": "五大时间介词主干",
+          "h": "il y a + 时长（多久以前）vs dans + 时长（多久以后）",
+          "text": "{k:il y a} + 时长表示从现在往前推的「多久以前」，指向一个过去的时间点，配过去时（Il est parti il y a deux jours；不要和表持续至今的 depuis 混用）。{p:dans} + 时长表示从现在往后推的「多久以后」，指向将来的时间点，配将来时或表即将发生的现在时（Le train part dans cinq minutes）。",
           "formula": [
-            "过去时 + {k:il y a} + 时长（多久以前）",
-            "将来时 / 现在时 + {p:dans} + 时长（从现在算多久以后）",
-            "过去叙事：{p:au bout de} + 时长 / 时长 + plus tard（……之后）"
+            "过去时 + {k:il y a} + 时长（多久以前的时间点）",
+            "将来时 / 现在时 + {p:dans} + 时长（从现在算起多久以后）"
           ],
           "ex": [
             [
-              "Il est parti {k:il y a} deux jours.",
-              "他两天前走了。",
-              "il y a + 时长 = 过去的时间点"
+              "Ils se sont mariés {k:il y a} dix ans.",
+              "他们十年前结的婚。",
+              "过去的时间点 → il y a + 时长"
             ],
             [
-              "Je reviens {p:dans} dix minutes.",
-              "我十分钟后回来。",
-              "dans + 时长 = 将来"
-            ],
-            [
-              "{p:Au bout de} dix minutes, il {v:est reparti}.",
-              "过了十分钟，他又走了。",
-              "过去叙事里的「……之后」→ au bout de，不用 dans"
+              "Le train part {p:dans} cinq minutes, dépêche-toi !",
+              "火车五分钟后发车，快点！",
+              "从现在算起将来的时间点 → dans + 时长"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "{p:pendant} + 时长说动作实际持续了多久（已经结束或将会持续），可以用于任何时态，常常可以省略（J'ai dormi huit heures）。{p:pour} + 时长说的是计划中的、预计的时间，主要和 partir、venir、aller、être là、louer 等动词连用。",
+          "id": "te-pendant-duree",
+          "tier": "core",
+          "group": "五大时间介词主干",
+          "h": "pendant + 时长（实际持续时段，动词后常可省）",
+          "text": "{p:pendant} + 时长说明动作实际持续的一段有头有尾的时间（不限时态，过去、现在、将来均可）：J'ai vécu à Lyon pendant cinq ans（现在不住那儿了，区别于 depuis）。当持续时长紧跟在动词后时，pendant 常常可以省略，直接说 J'ai dormi huit heures、Nous avons marché quatre heures。",
           "formula": [
-            "{p:pendant} + 时长（实际持续，可省略）",
-            "partir / venir / être là + {p:pour} + 时长（预计的时间）"
+            "动词（不限时态）+ ({p:pendant}) + 时长（实际持续的一段时间）"
           ],
           "ex": [
             [
               "J'ai vécu à Lyon {p:pendant} cinq ans.",
-              "我在里昂住过五年。",
-              "实际持续，已结束"
+              "我在里昂生活过五年。",
+              "已经结束的一段持续经历 → pendant"
             ],
             [
-              "Je pars {p:pour} trois semaines.",
-              "我要走三个星期。",
-              "计划的时长"
-            ],
-            [
-              "Elle {v:a dormi} huit heures.",
-              "她睡了八个小时。",
-              "pendant 常可省略，直接接时长"
+              "Après cette randonnée, j'{v:ai dormi} huit heures d'affilée.",
+              "那次徒步之后，我一口气睡了八个小时。",
+              "动词后接持续时长时 pendant 常可省略"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "{p:en} + 时长说完成一件事用了多长时间，强调效率，动词通常是有终点的完成性动作（lire un livre、faire le trajet、construire）。提问用 En combien de temps… ?。",
+          "id": "te-pour-prevu",
+          "tier": "core",
+          "group": "五大时间介词主干",
+          "h": "pour + 时长（预计停留、借用或所需时长）",
+          "text": "{p:pour} + 时长不描述已经发生的实际过程，而是说计划中的、预计的停留或借用时长，常与 partir、venir、aller、être là、louer、prêter 以及固定短语 en avoir {p:pour} + 时长（预计要花多久）连用。",
           "formula": [
-            "完成性动作 + {p:en} + 时长（用了多久完成）"
+            "partir / venir / prêter / en avoir + {p:pour} + 预计时长"
           ],
           "ex": [
             [
-              "Il a lu le livre {p:en} deux jours.",
-              "他两天就读完了这本书。",
-              "en = 用了多久完成"
+              "Nous partons en Italie {p:pour} deux semaines.",
+              "我们要去意大利待两个星期。",
+              "出发计划的预计停留时长 → pour"
             ],
             [
-              "On fait le trajet {p:en} trois heures.",
-              "这段路三个小时能走完。",
-              "完成整段路程所需的时间"
+              "Je reviens tout de suite, j'en ai {p:pour} deux minutes.",
+              "我马上回来，只要两分钟。",
+              "固定表达 en avoir pour + 时长"
+            ]
+          ]
+        },
+        {
+          "id": "te-en-accomplish",
+          "tier": "core",
+          "group": "五大时间介词主干",
+          "h": "en + 时长（完成耗时）及 en / pendant / dans 辨析",
+          "text": "{p:en} + 时长表示完成一件有明确终点的事情总共耗费的时间，强调效率与完工（lire un livre、construire une maison、faire le trajet），提问用 En combien de temps… ?。把三个高频词放在一起辨析：{p:en} deux heures 是「两小时就做完」，{p:pendant} deux heures 是「持续做了两小时（不一定做完）」，{p:dans} deux heures 是「从现在起两小时以后」。",
+          "formula": [
+            "完成性动作 + {p:en} + 时长（两小时做完）",
+            "辨析：{p:en}（耗时完工）/ {p:pendant}（持续过程）/ {p:dans}（多久以后）"
+          ],
+          "ex": [
+            [
+              "Elle a couru le marathon {p:en} quatre heures.",
+              "她四个小时跑完了马拉松。",
+              "有明确终点的完成耗时 → en"
             ],
             [
-              "J'ai lu {p:pendant} deux heures, mais je n'ai pas fini le livre.",
-              "我读了两个小时，但没读完这本书。",
-              "pendant 只说持续了多久；说「多久读完」才用 en"
+              "J'ai lu {p:pendant} deux heures, mais mon vol part {p:dans} une heure.",
+              "我读了两小时书，但我的航班一小时后起飞。",
+              "pendant 表持续过程；dans 表从现在起多久以后"
+            ]
+          ]
+        },
+        {
+          "id": "te-depuis-neg-pc",
+          "tier": "advanced",
+          "group": "延续结构、从句与参照推算",
+          "h": "否定句中 depuis 配复合过去时（多久没做）",
+          "text": "在否定句里，表达「从过去某个起点或某段时间以来一直没有发生某事」时，{p:depuis} 可以直接与复合过去时连用（Je ne l'ai pas vu depuis Noël；Il n'a pas pris l'avion depuis cinq ans）。这时重点是自起点以来该事件尚未再次发生。",
+          "formula": [
+            "否定复合过去时 + {p:depuis} + 起点 / 时长（多久没做某事）"
+          ],
+          "ex": [
+            [
+              "Je ne l'{v:ai} pas {v:vu} {p:depuis} Noël.",
+              "从圣诞节起我就没见过他。",
+              "否定句中 depuis + 起点配复合过去时"
+            ],
+            [
+              "Julien n'{v:a} pas {v:touché} à sa guitare {p:depuis} trois mois.",
+              "朱利安已经三个月没碰过吉他了。",
+              "否定句表连续中断三个月 → 复合过去时 + depuis"
+            ]
+          ]
+        },
+        {
+          "id": "te-ca-fait-voila-que",
+          "tier": "advanced",
+          "group": "延续结构、从句与参照推算",
+          "h": "句首强调持续时长：Ça fait / Il y a / Voilà + 时长 + que",
+          "text": "要把持续至今的时长提到句首加以突出时，可以用 {k:Ça fait} / {k:Cela fait} / {k:Il y a} / {k:Voilà} / {k:Voici} + 时长 + {k:que} + 现在时（否定表多久没做时可配复合过去时；与 B2「强调句型」中的持续时长强调规则一致）。另注：现代法语里 « Depuis + 时长 + que … » 在感叹句或带后续主句时（如 Depuis deux heures qu'elle attend, …）同样是规范合法的表达。",
+          "formula": [
+            "{k:Ça fait} / {k:Cela fait} / {k:Il y a} / {k:Voilà} + 时长 + {k:que} + 现在时"
+          ],
+          "ex": [
+            [
+              "{k:Ça fait} cinq ans {k:que} j'{v:habite} dans ce quartier.",
+              "我在这个街区住了五年了。",
+              "把时长提到句首突出，动作持续至今用现在时"
+            ],
+            [
+              "{k:Il y a} vingt minutes {k:que} nous {v:attendons} le serveur.",
+              "我们等服务员已经二十分钟了。",
+              "Il y a + 时长 + que 与 depuis 同义"
+            ]
+          ]
+        },
+        {
+          "id": "te-depuis-que",
+          "tier": "advanced",
+          "group": "延续结构、从句与参照推算",
+          "h": "介词 / 副词 depuis vs 连词 depuis que + 从句",
+          "text": "{p:depuis} 可以接名词短语、日期、时长，也可以接时间副词（depuis sa rénovation、depuis 2020、depuis longtemps、depuis hier、depuis toujours）。但后面如果要引出带主语和变位动词的完整从句，则必须用连词 {k:depuis que}（元音前省音为 depuis qu'）。从句动作已结束时常配复合过去时，仍持续时配现在时。",
+          "formula": [
+            "{p:depuis} + 名词 / 日期 / 时长 / 时间副词（depuis longtemps / depuis sa rénovation）",
+            "{k:depuis que}（{k:depuis qu'}）+ 主语 + 变位动词"
+          ],
+          "ex": [
+            [
+              "Cette bibliothèque accueille plus de lecteurs {p:depuis} sa rénovation.",
+              "自从翻新以来，这家图书馆接待更多读者。",
+              "sa rénovation 是名词短语 → 介词 depuis"
+            ],
+            [
+              "{k:Depuis que} je fais du sport, je dors beaucoup mieux.",
+              "自从开始运动以来，我睡得好多了。",
+              "后面是完整从句 → 连词 depuis que"
+            ]
+          ]
+        },
+        {
+          "id": "te-ref-plus-tard",
+          "tier": "advanced",
+          "group": "延续结构、从句与参照推算",
+          "h": "以另一参照点往后推：时长 + plus tard / après 与 au bout de",
+          "text": "在过去或将来的叙事中，若不是从说话此刻算起，而是从文中另一个参照时间点往后推一段时间，法语通常不用 dans，而改用「时长 + {k:plus tard} / {k:après}」或「{p:au bout de} + 时长」（经过……之后）。注意 plus tard 放在时长后面（deux heures plus tard），不放在时长前面。",
+          "formula": [
+            "过去 / 将来另一参照点往后推：时长 + {k:plus tard} / {k:après}（deux heures plus tard）",
+            "经过某段时间之后：{p:au bout de} + 时长（{p:au bout de} dix minutes）"
+          ],
+          "ex": [
+            [
+              "Il est arrivé à midi et il est reparti deux heures {k:plus tard}.",
+              "他中午到的，两小时后又出发了。",
+              "从过去的 à midi 往后推两小时 → plus tard"
+            ],
+            [
+              "Le chantier débutera dans six mois et le musée rouvrira trois mois {k:plus tard}.",
+              "工程六个月后动工，博物馆在那之后三个月重新开放。",
+              "从将来的动工节点往后推 → trois mois plus tard"
+            ],
+            [
+              "{p:Au bout de} dix minutes, le train {v:est reparti}.",
+              "过了十分钟，火车重新开动了。",
+              "叙事中经过一段时间后 → au bout de"
+            ]
+          ]
+        },
+        {
+          "id": "te-desormais-dorenavant",
+          "tier": "advanced",
+          "group": "延续结构、从句与参照推算",
+          "h": "「从今以后」：副词 désormais / dorénavant",
+          "text": "表示从现在或某个新节点起往后「从今以后、今后」时，不能按字面拼成 *depuis maintenant，而要用副词 {k:désormais} 或更正式书面的 {k:dorénavant}（也可说 à partir de maintenant / dès à présent）。它们是副词，可置句首或紧跟变位动词之后，不接时长。",
+          "formula": [
+            "「从今以后」→ {k:désormais} / {k:dorénavant}（副词，不说 *depuis maintenant）"
+          ],
+          "ex": [
+            [
+              "Les musées municipaux sont {k:désormais} gratuits le premier dimanche du mois.",
+              "市立博物馆从今以后每月的第一个周日免费开放。",
+              "新规自今生效，副词置于变位动词后"
+            ],
+            [
+              "{k:Dorénavant}, les demandes de congé devront être envoyées par courriel.",
+              "从今以后，请假申请须通过电子邮件提交。",
+              "正式通知句首常用 dorénavant"
+            ]
+          ]
+        },
+        {
+          "id": "te-depuis-imparfait",
+          "tier": "detail",
+          "group": "过去延续与起止变体",
+          "h": "过去叙事中的延续：depuis + 未完成过去时",
+          "text": "当参照点不在「现在」，而在过去某一时刻（表示「在当时那个节点之前已经持续了一段时间且当时仍在进行」）时，{p:depuis} 与 ça fait / il y a … que 的未完成过去时形式（ça faisait / il y avait … que）搭配未完成过去时；若否定表示「到当时为止已多久没做」，则可配愈过去时。",
+          "formula": [
+            "过去叙事延续至过去参照点：未完成过去时 + {p:depuis} + 时长 / 起点"
+          ],
+          "ex": [
+            [
+              "Quand je l'ai rencontré, il {v:habitait} à Nantes {p:depuis} trois ans.",
+              "我遇见他时，他已经在南特住了三年。",
+              "持续到过去参照时刻（遇见时）→ 未完成过去时 + depuis"
+            ],
+            [
+              "Cela {v:faisait} deux semaines {k:qu'}elle n'{v:avait} pas {v:dormi} correctement.",
+              "到那时为止，她已经两周没睡好觉了。",
+              "过去否定延续 → 愈过去时"
+            ]
+          ]
+        },
+        {
+          "id": "te-a-partir-durant",
+          "tier": "detail",
+          "group": "过去延续与起止变体",
+          "h": "将来 / 正式起点 à partir de、终点 jusqu'à 与书面 durant",
+          "text": "depuis 用于从过去开始的起点；若起点在将来或正式通告中宣布「从……起」，要改用 {p:à partir de}（或 dès），终点「直到……」用 {p:jusqu'à}（遇 le / les 缩合为 jusqu'au / jusqu'aux）。{p:durant} 是 pendant 的较书面同义词，强调绵延整段期间，通常不可省略，偶尔还可置于名词之后（des années durant）。",
+          "formula": [
+            "将来 / 正式起点：{p:à partir de} + 时间点；终点：{p:jusqu'à} + 时间点",
+            "书面持续：{p:durant} + 时长（≈ pendant，更书面）"
+          ],
+          "ex": [
+            [
+              "{p:À partir de} lundi prochain, le magasin restera ouvert {p:jusqu'à} vingt heures.",
+              "从下周一起，商店将营业至晚上八点。",
+              "将来起点用 à partir de，终点用 jusqu'à"
+            ],
+            [
+              "Il a plu {p:durant} trois jours sans interruption sur toute la région.",
+              "整个地区连续不停地下了三天雨。",
+              "durant 为 pendant 的书面变体"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "怎么提问，怎么回答",
+          "title": "核心时间介词与提问速查表",
+          "role": "quickref",
           "headers": [
-            "提问",
-            "意思",
-            "回答"
+            "标记",
+            "视角与搭配",
+            "怎么提问",
+            "典型例"
           ],
           "rows": [
             [
-              "{p:Depuis} quand… ?",
-              "从什么时候开始（至今）",
-              "{p:Depuis} 2020."
+              "{p:depuis}",
+              "过去开始持续至今（配现在时；否定可配复合过去时）",
+              "{p:Depuis} quand / combien de temps… ?",
+              "J'habite ici {p:depuis} trois ans."
             ],
             [
-              "{p:Depuis} combien de temps… ?",
-              "多久了（至今）",
-              "{p:Depuis} trois ans."
-            ],
-            [
+              "{k:il y a}",
+              "从现在往前推的过去时间点（配过去时）",
               "Il y a combien de temps que… ?",
-              "多久以前",
-              "{k:Il y a} deux jours."
+              "Il est parti {k:il y a} deux jours."
             ],
             [
-              "{p:Pendant} combien de temps… ?",
-              "持续多久",
-              "({p:Pendant}) une heure."
-            ],
-            [
-              "{p:En} combien de temps… ?",
-              "用多久完成",
-              "{p:En} dix minutes."
-            ],
-            [
+              "{p:dans}",
+              "从现在往后推的将来时间点",
               "{p:Dans} combien de temps… ?",
-              "多久以后",
-              "{p:Dans} une semaine."
+              "Je reviens {p:dans} dix minutes."
             ],
             [
+              "({p:pendant})",
+              "实际持续的时段（不限时态，动词后常可省）",
+              "{p:Pendant} combien de temps… ?",
+              "J'ai vécu à Lyon ({p:pendant}) cinq ans."
+            ],
+            [
+              "{p:pour}",
+              "计划中的预计时长（partir / prêter / en avoir pour）",
               "{p:Pour} combien de temps… ?",
-              "计划多久",
-              "{p:Pour} un mois."
+              "Je pars {p:pour} trois semaines."
+            ],
+            [
+              "{p:en}",
+              "完成有终点动作所需耗时",
+              "{p:En} combien de temps… ?",
+              "Il a lu le livre {p:en} deux jours."
+            ],
+            [
+              "{k:désormais}",
+              "副词：从今以后（不接时长）",
+              "À partir de quand… ?",
+              "Le musée est {k:désormais} gratuit."
+            ]
+          ]
+        },
+        {
+          "title": "en / pendant / dans 同接 deux heures 语义对照",
+          "tag": "te-en-accomplish",
+          "headers": [
+            "写法",
+            "意思",
+            "例句"
+          ],
+          "rows": [
+            [
+              "{p:en} deux heures",
+              "两小时做完（效率 / 完工耗时）",
+              "Il a réparé le moteur {p:en} deux heures."
+            ],
+            [
+              "{p:pendant} deux heures",
+              "持续了两小时（过程，未必做完）",
+              "Nous avons discuté {p:pendant} deux heures."
+            ],
+            [
+              "{p:dans} deux heures",
+              "两小时以后（从现在算起的时间点）",
+              "Le vol atterrira {p:dans} deux heures."
             ]
           ]
         }
@@ -5027,32 +5273,156 @@
         {
           "wrong": "J'ai appris le piano depuis cinq ans.",
           "right": "J'{v:apprends} le piano {p:depuis} cinq ans.",
-          "why": "中文「学了五年」带「了」，就用了复合过去时。法语看的是现在还在学 → depuis + 现在时。",
-          "tag": "t0"
+          "why": "中文「学了五年」带「了」，就用了复合过去时。表示现在仍在继续学习的动作，法语用 depuis + 现在时。",
+          "tag": "te-depuis-present"
         },
         {
           "wrong": "Le film commence en dix minutes.",
           "right": "Le film commence {p:dans} dix minutes.",
-          "why": "受英语 in ten minutes 影响。「十分钟后」用 dans；en 是「用十分钟完成」。",
-          "tag": "t2"
+          "why": "受英语 in ten minutes 影响用了 en。「十分钟后开始」是将来的时间点，用 dans；en 表示用十分钟完成某事。",
+          "tag": "te-en-accomplish"
         },
         {
           "wrong": "Il est arrivé à midi et il est reparti dans une heure.",
-          "right": "Il est arrivé à midi et il est reparti une heure plus tard.",
-          "why": "dans 只能从说话的此刻往后算；从过去某个时间点往后算用 plus tard、après。",
-          "tag": "t4"
+          "right": "Il est arrivé à midi et il est reparti une heure {k:plus tard}.",
+          "why": "在过去叙事中把「一小时后」直译成了 dans。以过去某一时刻为参照往后推，改用 时长 + plus tard / après。",
+          "tag": "te-ref-plus-tard"
         },
         {
           "wrong": "Depuis je fais du yoga, je dors mieux.",
           "right": "{k:Depuis que} je fais du yoga, je dors mieux.",
-          "why": "depuis 是介词，只能接名词；后面接句子要用连词 depuis que。",
-          "tag": "t5"
+          "why": "把介词 depuis 直接接在了带主语动词的完整句子前面。后面接完整从句时须用连词 depuis que。",
+          "tag": "te-depuis-que"
+        },
+        {
+          "wrong": "Depuis maintenant, le parking est réservé aux résidents.",
+          "right": "{k:Désormais}, le parking est réservé aux résidents.",
+          "why": "按字面把「从今以后」直译成 *depuis maintenant。表达「从今以后」改用副词 désormais / dorénavant，或 à partir de maintenant。",
+          "tag": "te-desormais-dorenavant"
         }
       ],
-      "exceptions": [
-        "否定句里 depuis 可以接复合过去时：Je ne l'ai pas vu depuis un an（一年没见他了）。",
-        "à partir de（从……起）可以指将来：À partir de lundi, le magasin ferme à 19 h。",
-        "désormais、dorénavant = 从今以后；jusqu'à + 时间点 = 直到。"
+      "pairs": [
+        {
+          "a": "J'habite à Bordeaux depuis cinq ans.",
+          "b": "J'ai habité à Bordeaux pendant cinq ans.",
+          "d": "动作从过去延续到现在用 depuis + 现在时（现在仍住在波尔多）；已经结束的过去经历用 pendant + 复合过去时（现在不住那儿）",
+          "tag": "te-depuis-present"
+        },
+        {
+          "a": "J'ai lu ce roman en deux jours.",
+          "b": "J'ai lu ce roman pendant deux jours.",
+          "d": "en 强调完成整本书所花的时间（两天读完）；pendant 只说明读的过程持续了两天，未必读完",
+          "tag": "te-en-accomplish"
+        },
+        {
+          "a": "Nous finirons ce projet dans deux semaines.",
+          "b": "Nous finirons ce projet en deux semaines.",
+          "d": "dans 指从现在算起两周后的时间点；en 指完成整个项目需要两周耗时",
+          "tag": "te-en-accomplish"
+        },
+        {
+          "a": "Le train arrive dans une heure.",
+          "b": "Le train est arrivé une heure plus tard.",
+          "d": "从现在往后算用 dans + 时长；从过去或将来的另一参照点往后推，改用 时长 + plus tard",
+          "tag": "te-ref-plus-tard"
+        }
+      ],
+      "tagAliases": {
+        "r0": "te-depuis-present",
+        "r1": "te-ilya-dans",
+        "r2": "te-pendant-duree",
+        "r3": "te-en-accomplish",
+        "t0": "te-depuis-present",
+        "t1": "te-depuis-neg-pc",
+        "t2": "te-en-accomplish",
+        "t3": "te-pendant-duree",
+        "t4": "te-ref-plus-tard",
+        "t5": "te-depuis-que",
+        "t6": "te-desormais-dorenavant"
+      },
+      "drillPatches": [
+        { "match": "J'apprends le français depuis deux ans déjà.", "g": "te-depuis-present" },
+        { "match": "Ça fait une heure que je t'attends !", "drop": true },
+        { "match": "Il y a longtemps que je ne l'ai pas vu.", "drop": true },
+        { "match": "Je travaille dans cette entreprise depuis dix-huit mois maintenant.", "g": "te-depuis-present" },
+        { "match": "Camille joue du violoncelle depuis l'âge de sept ans.", "g": "te-depuis-present" },
+        { "match": "Depuis deux heures que j'essaie de joindre le service client !", "drop": true },
+        { "match": "J'habite dans ce quartier depuis cinq ans.", "g": "te-ca-fait-voila-que" },
+        { "match": "Le train part dans cinq minutes, dépêche-toi !", "g": "te-ilya-dans" },
+        { "match": "Ils se sont mariés il y a dix ans.", "g": "te-ilya-dans" },
+        { "match": "J'ai obtenu mon diplôme il y a deux ans.", "g": "te-ilya-dans" },
+        { "match": "Les résultats du concours seront affichés dans trois jours.", "g": "te-ilya-dans" },
+        { "match": "Cette passerelle piétonne a été inaugurée il y a quatre mois.", "g": "te-ilya-dans" },
+        { "match": "Mon cousin et sa femme se sont rencontrés dans cinq ans lors d'un festival de jazz.", "g": "te-ilya-dans" },
+        { "match": "Nous partons pour l'aéroport dans une demi-heure, vérifie bien ton passeport.", "g": "te-ilya-dans" },
+        { "match": "Hier, j'ai travaillé pendant huit heures sans pause.", "g": "te-pendant-duree" },
+        { "match": "Nous partons en Italie pour deux semaines.", "g": "te-pour-prevu" },
+        { "match": "Je reviens tout de suite, j'en ai pour deux minutes.", "g": "te-pour-prevu" },
+        { "match": "J'ai fait mes études à Lyon pendant trois ans.", "g": "te-pendant-duree" },
+        { "match": "Je te prête ce dictionnaire pour deux semaines, tu me le rendras après l'examen.", "g": "te-pour-prevu" },
+        { "match": "L'hiver dernier, il a neigé sans interruption pendant trois jours.", "g": "te-pendant-duree" },
+        { "match": "Pour trois heures d'affilée, l'orage s'est abattu sur toute la vallée.", "g": "te-pendant-duree" },
+        { "match": "Elle a couru le marathon en quatre heures.", "g": "te-en-accomplish" },
+        { "match": "Ils ont construit cette maison en six mois.", "g": "te-en-accomplish" },
+        { "match": "Avec le nouveau TGV, on relie Paris à Bordeaux en deux heures.", "g": "te-en-accomplish" },
+        { "match": "Cette traductrice expérimentée a traduit tout l'article en une matinée.", "g": "te-en-accomplish" },
+        { "match": "Grâce à cette nouvelle méthode, les élèves résolvent cet exercice en cinq minutes.", "g": "te-en-accomplish" },
+        { "match": "J'habite ici depuis 2019.", "g": "te-depuis-present" },
+        { "match": "Nous attendons le bus devant la mairie depuis vingt minutes, et il n'est toujours pas là.", "g": "te-depuis-present" },
+        { "match": "Nous connaissons cet architecte depuis quinze ans et nous travaillons encore régulièrement avec lui.", "g": "te-depuis-present" },
+        { "match": "Lucie enseigne les mathématiques dans ce lycée depuis dix ans, et elle adore toujours son métier.", "g": "te-depuis-present" },
+        { "match": "Cela fait déjà trois quarts d'heure que j'ai attendu devant le cinéma, où es-tu ?", "g": "te-ca-fait-voila-que" },
+        { "match": "Mes parents ont vécu dans cette maison depuis 1998 et ils ne comptent pas déménager.", "g": "te-depuis-present" },
+        { "match": "Je ne l'ai pas vu depuis Noël.", "g": "te-depuis-neg-pc" },
+        { "match": "Nous n'avons pas revu nos anciens voisins depuis leur déménagement à Lille.", "g": "te-depuis-neg-pc" },
+        { "match": "Julien n'a pas touché à sa guitare depuis trois mois, mais il compte bien reprendre ce week-end.", "g": "te-depuis-neg-pc" },
+        { "match": "Je n'ai pas reçu de nouvelles de Romain depuis l'été dernier.", "g": "te-depuis-neg-pc" },
+        { "match": "Nous n'avons pas pris l'avion depuis cinq ans.", "g": "te-depuis-neg-pc" },
+        { "match": "Installez-vous vite : le spectacle commence dans dix minutes.", "g": "te-ilya-dans" },
+        { "match": "Après le concert, nous avons discuté sur la place pendant deux heures.", "g": "te-en-accomplish" },
+        { "match": "C'est un véritable record : le mécanicien a réparé le moteur en deux heures seulement.", "g": "te-en-accomplish" },
+        { "match": "Demain matin, l'équipe peindra tout le salon en trois heures grâce au pistolet à peinture.", "g": "te-en-accomplish" },
+        { "match": "Mon vol atterrira à Nice dans deux heures.", "g": "te-ilya-dans" },
+        { "match": "Hier soir, le chef a préparé tout le dîner dans quarante minutes seulement.", "g": "te-en-accomplish" },
+        { "match": "Dimanche dernier, nous avons marché quatre heures dans la forêt de Fontainebleau.", "g": "te-pendant-duree" },
+        { "match": "À cause de la panne, les voyageurs ont attendu deux heures sur le quai avant le départ du train.", "g": "te-pendant-duree" },
+        { "match": "Après cette longue randonnée, j'ai dormi neuf heures d'affilée.", "g": "te-pendant-duree" },
+        { "match": "Avant de s'installer à Toulouse, Sofia a vécu trois ans au Portugal.", "g": "te-pendant-duree" },
+        { "match": "L'année dernière, nous sommes restés pendant deux semaines en Corse.", "g": "te-pendant-duree" },
+        { "match": "Il est arrivé à midi et il est reparti deux heures plus tard.", "g": "te-ref-plus-tard" },
+        { "match": "Le chantier débutera dans six mois et le musée rouvrira trois mois plus tard.", "g": "te-ref-plus-tard" },
+        { "match": "Elle a passé l'entretien le 10 mars et a reçu la réponse positive deux jours après.", "g": "te-ref-plus-tard" },
+        { "match": "Le roman a été publié en 2020 et son adaptation au cinéma est sortie deux ans plus tard.", "g": "te-ref-plus-tard" },
+        { "match": "Les épreuves du concours auront lieu dans quatre mois et les résultats seront publiés dans trois semaines.", "g": "te-ref-plus-tard", "tier": "detail" },
+        { "match": "Nous nous sommes rencontrés en juillet et nous avons emménagé ensemble un an plus tard.", "g": "te-ref-plus-tard" },
+        { "match": "Depuis que je vais au travail à vélo, je me sens beaucoup moins stressé.", "g": "te-depuis-que" },
+        { "match": "Le quartier est beaucoup plus calme depuis qu'on a rendu la rue piétonne.", "g": "te-depuis-que" },
+        { "match": "Cette bibliothèque accueille beaucoup plus de lecteurs depuis sa rénovation.", "g": "te-depuis-que" },
+        { "match": "Depuis que nous habitons près de la mer, nous faisons de la voile tous les week-ends.", "g": "te-depuis-que" },
+        { "match": "Depuis ma sœur a eu son permis, elle nous emmène à la campagne tous les dimanches.", "g": "te-depuis-que" },
+        { "match": "J'ai arrêté le café le soir. Maintenant, je dors beaucoup mieux.", "g": "te-depuis-que" },
+        { "match": "La réforme est entrée en vigueur ce matin : les musées municipaux sont désormais gratuits le premier dimanche du mois.", "g": "te-desormais-dorenavant" },
+        { "match": "Dorénavant, toutes les demandes de congé devront être envoyées par courriel une semaine à l'avance.", "g": "te-desormais-dorenavant" },
+        { "match": "Après trois ans de travaux, la nouvelle ligne de tramway dessert désormais tout le quartier nord.", "g": "te-desormais-dorenavant" },
+        { "match": "Désormais, les billets de métro s'achètent uniquement aux bornes automatiques.", "g": "te-desormais-dorenavant" },
+        { "match": "Depuis maintenant, l'accès au parking est réservé aux résidents de l'immeuble.", "g": "te-desormais-dorenavant" },
+        { "match": "Le magasin a changé d'horaires : il ferme dorénavant à vingt heures au lieu de dix-neuf heures.", "g": "te-desormais-dorenavant" },
+        { "match": "J'apprends le français depuis trois ans.", "g": "te-depuis-present" },
+        { "match": "Elle est partie au Canada il y a deux mois.", "g": "te-ilya-dans" },
+        { "match": "J'ai lu tout ce roman en deux jours.", "g": "te-en-accomplish" },
+        { "match": "Dépêche-toi, le train part dans dix minutes !", "g": "te-ilya-dans" },
+        { "match": "Je pars à Rome pour une semaine.", "g": "te-pour-prevu" },
+        { "match": "Je ne l'ai pas vu depuis six mois.", "g": "te-depuis-neg-pc" },
+        { "match": "Depuis que je fais du sport, je dors beaucoup mieux.", "g": "te-depuis-que" },
+        { "match": "Désormais, les réunions auront lieu le lundi.", "g": "te-desormais-dorenavant" },
+        { "match": "Elle a déposé son dossier lundi et elle a reçu la réponse trois jours plus tard.", "g": "te-ref-plus-tard" },
+        { "match": "Ça fait déjà vingt minutes que nous attendons le serveur.", "g": "te-ca-fait-voila-que" },
+        { "match": "Hier soir, j'ai regardé la télévision pendant trois heures.", "g": "te-pendant-duree" },
+        { "match": "Nous habitons dans ce quartier depuis 2015.", "g": "te-depuis-present" },
+        { "match": "J'attends le bus il y a vingt minutes.", "g": "te-depuis-present" },
+        { "match": "Ils ont construit leur maison en six mois.", "g": "te-en-accomplish" },
+        { "match": "Je reviens après une heure, attends-moi ici.", "g": "te-ref-plus-tard" },
+        { "match": "Il y a cinq ans que je travaille dans cette entreprise.", "g": "te-ca-fait-voila-que" }
       ]
     },
     "anteriorite": {
@@ -7156,190 +7526,373 @@
       ]
     },
     "adverbes": {
+      "format": "tiered",
       "category": "preposition",
-      "rulesPatch": [
+      "intro": "法语方式副词大多由形容词派生加 -ment，本身一般不随名词变化，语序则取决于时态和副词类别。核心层先掌握一般派生、-ant / -ent 双 m、高频不规则副词与基本语序；进阶层攻克 -ément、复合时态里的地点时间副词与长副词位置、形容词直接作副词、副词 tout 的读音配合及句首书面倒装；细节层补充少见拼写正字法与句首评注副词。",
+      "motto": "元音和 -é 直加 -ment，辅音先变阴；-ant/-ent 双 m 除 lent；短副夹助分，地时放后",
+      "decide": [
+        "先看修饰对象与特殊副词：修饰动词、形容词或副词用副词 → parler fort、coûter cher、travailler dur、sentir bon 等直接用不变形形容词；bon → bien，mauvais → mal，rapide → vite（或 rapidement）；修饰形容词 / 副词用 très，修饰动词用 beaucoup",
+        "把形容词变 -ment 副词，先查特殊形式与 -ant / -ent → 特殊形式：gentil → gentiment、bref → brièvement、précis → précisément、énorme → énormément、profond → profondément；-ant → -amment、-ent → -emment（例外 lent → lentement）",
+        "普通形容词变 -ment：看阳性词尾是不是元音（含 -é）→ 元音结尾直接加 -ment（poli → poliment、vrai → vraiment、aisé → aisément）；辅音结尾先变阴性再加 -ment（heureux → heureuse → heureusement）",
+        "用副词 tout 表示「非常、完全」时要配合吗？ → 阳性形容词前、元音或哑音 h 开头的阴性形容词前不变（tout seuls、tout émue）；辅音或嘘音 h 开头的阴性形容词前随性数配合（toute contente、toutes honteuses）",
+        "确定副词位置：不夹在主语与变位动词之间 → 修饰形容词或副词放它前面；简单时态放变位动词后；复合时态里 bien、mal、déjà、beaucoup、trop、souvent、toujours 等短副词夹在助动词与过去分词之间，地点和时间副词放过去分词之后",
+        "句首出现 peut-être、sans doute、aussi（因此）、à peine 吗？ → 书面语置于句首不加 que 时主谓倒装（Peut-être viendra-t-il）；日常可用 Peut-être qu'il viendra 或把副词放动词后"
+      ],
+      "walk": {
+        "s": "Peut-être est-il arrivé tard, mais il a bien préparé son exposé : il s'exprime aisément et sa directrice est toute contente.",
+        "z": "他也许到得晚，但报告准备得很好：他表达得很自如，女主任高兴极了。",
+        "steps": [
+          [
+            "句首的 Peut-être 后面为什么写成 est-il，而不是 il est？",
+            "书面语中 peut-être 位于句首且不带 que 时主谓倒装 → est-il（日常也可用 Peut-être qu'il est）"
+          ],
+          [
+            "est-il arrivé tard 里，tard 为什么放在 arrivé 后面？",
+            "tard 是时间副词，在复合时态里放在过去分词之后"
+          ],
+          [
+            "后面的 il a bien préparé 里，bien 为什么插在助动词和分词之间？",
+            "bien 是常见短副词，在复合时态中夹在助动词 a 与过去分词 préparé 之间"
+          ],
+          [
+            "aisément 为什么不写成 aiséement，又为什么放在 s'exprime 后面？",
+            "aisé 以 -é 结尾，直接加 -ment → aisément；简单时态中副词放在变位动词之后"
+          ],
+          [
+            "sa directrice est toute contente 里，副词 tout 为什么要变成 toute？",
+            "tout 作副词表「非常、完全」时，在辅音开头的阴性形容词 contente 前随性数配合 → toute"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "大多数方式副词由形容词派生：取形容词的阴性形式，加 -ment（lent → lente → lentement；heureux → heureuse → heureusement；doux → douce → doucement）。阳性以元音结尾的形容词直接在阳性后加 -ment（vrai → vraiment，poli → poliment，absolu → absolument）。少数例外：gai → gaiement、nouveau → nouvellement、fou → follement。",
+          "id": "adv-ment-basic",
+          "tier": "core",
+          "group": "-ment 派生与基本语序",
+          "h": "一般构成：辅音结尾先变阴性，元音和 -é 结尾直接加 -ment",
+          "text": "多数方式副词按两条主线构成：阳性以辅音结尾的形容词，先变阴性再加 -ment（heureux → heureuse → heureusement；actif → active → activement；franc → franche → franchement）；阳性以元音（-e、-i、-u、-é）结尾的形容词，直接在阳性词形后加 -ment（vrai → vraiment；poli → poliment；absolu → absolument；aisé → aisément；modéré → modérément；spontané → spontanément，不先变阴性多写一个 e）。",
           "formula": [
-            "阴性形容词 + -ment（lent → lent{a:e} → lent{a:e}ment）",
-            "阳性以元音结尾：阳性 + -ment（vrai → vrai{a:ment}）"
+            "辅音结尾形容词 → 阴性形式 + -ment（heureux → heureus{a:e}ment）",
+            "元音或 -é 结尾形容词 → 阳性形式 + -ment（poli → poli{a:ment}；aisé → ais{a:ément}）"
           ],
           "ex": [
             [
-              "lent → lente → lentement ; heureux → heureuse → heureusement",
-              "慢的 → 慢慢地；幸福的 → 幸好",
-              "阴性形式 + -ment"
+              "Il a répondu poli{a:ment} et l'équipe a participé active{a:ment}.",
+              "他礼貌地作了回答，团队也积极参与了活动。",
+              "元音结尾 poli 直加 -ment；辅音结尾 actif 先变阴性 active"
             ],
             [
-              "vrai → vraiment ; poli → poliment",
-              "真的 → 真正地；礼貌的 → 礼貌地",
-              "元音结尾直接加 -ment"
-            ],
-            [
-              "gai → gai{a:ement} ; fou → fol{a:lement}",
-              "愉快的 → 愉快地；疯狂的 → 疯狂地",
-              "例外：gaiement；follement 来自阴性 folle"
+              "Grâce à cette carte, les touristes trouvent ais{a:ément} leur chemin.",
+              "借助这张地图，游客们很容易就能找到路。",
+              "-é 结尾直接加 -ment，不写 aiséement"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "以 -ant、-ent 结尾的形容词不加 -ment，而是改词尾：-ant → -amment，-ent → -emment。两种写法读音相同，都读 [amɑ̃]。lent、présent 不属于这条（lentement、présentement），因为它们是按普通规则派生的。",
+          "id": "adv-ant-ent",
+          "tier": "core",
+          "group": "-ment 派生与基本语序",
+          "h": "-ant → -amment，-ent → -emment 及常见例外",
+          "text": "以 -ant、-ent 结尾的形容词派生副词时不加阴性 -e，而是改词尾：-ant → -{a:amment}（constant → constamment、courant → couramment、suffisant → suffisamment），-ent → -{a:emment}（prudent → prudemment、évident → évidemment、récent → récemment、patient → patiemment、violent → violemment）。两种词尾读音相同，都读 [amɑ̃]。常见例外：lent → lent{a:ement}、présent → présent{a:ement}（按普通阴性规则派生）。",
           "formula": [
-            "-ant → -{a:amment}；-ent → -{a:emment}（都读 [amɑ̃]）",
-            "例外：lent → lent{a:ement}、présent → présent{a:ement}"
+            "-ant → -{a:amment}；-ent → -{a:emment}（均读 [amɑ̃]）",
+            "例外：lent → lent{a:ement}；présent → présent{a:ement}"
           ],
           "ex": [
             [
-              "constant → constamment ; courant → couramment",
-              "持续的 → 不断地；流利的 → 流利地",
-              "-ant → -amment"
+              "Elle parle cour{a:amment} trois langues et conduit prud{a:emment}.",
+              "她流利地说三种语言，开车也很谨慎。",
+              "courant → couramment；prudent → prudemment"
             ],
             [
-              "prudent → prudemment ; évident → évidemment",
-              "谨慎的 → 谨慎地；明显的 → 显然",
-              "-ent → -emment"
-            ],
-            [
-              "Elle parle cour{a:amment} l'italien.",
-              "她意大利语说得很流利。",
-              "courant → couramment"
-            ],
-            [
-              "Il marche lent{a:ement}.",
-              "他走得很慢。",
-              "lent 按普通规则 → lentement，不写 *lemment"
+              "En raison du brouillard, le ferry avance très lent{a:ement}.",
+              "由于大雾，渡轮前进得非常缓慢。",
+              "lent 是 -ent 例外，走阴性 lente + -ment"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "这些副词的形式要单独记：① 改词干：gentil → gentiment；bref → brièvement。② 加 -ément：précis → précisément、énorme → énormément、profond → profondément、confus → confusément、commun → communément、intense → intensément。③ 以 -é 结尾的形容词直接加 -ment：aisé → aisément。④ 完全不同的词：bon → bien；mauvais → mal；rapide → vite（也说 rapidement）。",
+          "id": "adv-irregular-common",
+          "tier": "core",
+          "group": "-ment 派生与基本语序",
+          "h": "高频不规则副词与 très / beaucoup 分工",
+          "text": "几组高频形容词对应的副词形式要单独记：{a:bon} → {a:bien}、{a:mauvais} → {a:mal}、{a:rapide} → {a:vite}（也说 rapidement，现代法语不用 vitement）、{a:gentil} → gent{a:iment}、{a:bref} → bri{a:èvement}。程度副词分工同样重要：{k:très} 修饰形容词和副词（très fatiguée、très gentiment），{k:beaucoup} 修饰动词（Ce spectacle m'a beaucoup plu，不说 *très aimer）。",
           "formula": [
-            "gentil → gent{a:iment} · bref → bri{a:èvement}",
-            "précis → précis{a:ément} · énorme → énorm{a:ément} · profond → profond{a:ément}",
-            "bon → {a:bien} · mauvais → {a:mal}"
+            "bon → {a:bien} · mauvais → {a:mal} · rapide → {a:vite} · gentil → gent{a:iment} · bref → bri{a:èvement}",
+            "{k:très} + 形容词 / 副词；动词 + {k:beaucoup}"
           ],
           "ex": [
             [
-              "Elle m'a parlé très gent{a:iment}.",
-              "她跟我说话很和气。",
-              "gentil → gentiment（特殊形式）"
+              "Elle m'a parlé très gent{a:iment} et il a répondu bri{a:èvement}.",
+              "她跟我说话很和气，他则简短地作了回答。",
+              "gentil → gentiment；bref → brièvement"
             ],
             [
-              "Je vous remercie énorm{a:ément}.",
-              "非常感谢您。",
-              "énorme → énormément（加 -ément）"
-            ],
-            [
-              "Il a répondu bri{a:èvement}.",
-              "他简短地回答了。",
-              "bref → brièvement"
+              "Claire est {k:très} fatiguée, mais ce concert lui a {k:beaucoup} plu.",
+              "克莱尔很累，但这场音乐会她非常喜欢。",
+              "形容词前用 très；动词用 beaucoup"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "简单时态：放在动词后。复合时态：bien、mal、déjà、beaucoup、trop、souvent、toujours 等短副词放在助动词和过去分词之间，较长的 -ment 副词多放在过去分词后。修饰形容词或另一个副词时放在它前面。",
+          "id": "adv-position-basic",
+          "tier": "core",
+          "group": "-ment 派生与基本语序",
+          "h": "副词基本语序（简单时态与复合时态短副词）",
+          "text": "法语副词不夹在主语（或宾语代词）与变位动词之间（说 Il vient souvent，不说 Il souvent vient）。三条主线：修饰形容词或另一个副词时放在它前面（trop vite、très bien）；简单时态里放在变位动词之后（Il se lève souvent vers dix heures）；复合时态里，bien、mal、déjà、beaucoup、trop、souvent、toujours、encore、vite 等常见短副词夹在助动词和过去分词之间（J'ai bien dormi、Tu as déjà réservé）。",
           "formula": [
-            "简单时态：动词 + 副词（Il vient souvent）",
-            "复合时态：助动词 + bien / déjà / souvent / trop + 过去分词",
-            "长 -ment 副词、地点 / 时间副词：过去分词 + 副词"
+            "修饰形容词 / 副词：副词 + 形容词 / 副词（trop vite）",
+            "简单时态：变位动词 + 副词；复合时态短副词：助动词 + 副词 + 过去分词"
           ],
           "ex": [
             [
-              "J'{v:ai} bien {v:dormi}.",
-              "我睡得很好。",
-              "短副词 bien 放在助动词和过去分词之间"
+              "Le week-end, il {v:se lève} souvent tard, mais il {v:rentre} rarement après minuit.",
+              "周末他经常起得晚，但很少在午夜后回家。",
+              "简单时态中副词放在变位动词后，不放主语与动词之间"
             ],
             [
-              "Il {v:a répondu} poliment.",
-              "他很有礼貌地回答了。",
-              "较长的 -ment 副词放在过去分词后"
-            ],
-            [
-              "Je l'{v:ai cherché} partout.",
-              "我到处都找过了。",
-              "地点副词放在过去分词后"
+              "Nous {v:avons} bien {v:compris} ce texte et vous {v:avez} trop {v:travaillé}.",
+              "我们看懂了这篇文章，而您工作太多了。",
+              "复合时态里 bien、trop 等短副词夹在助动词与分词之间"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "① 副词 tout（非常、完全）的配合看读音：阳性形容词前不变（tout content、tout seuls）；元音或哑音 h 开头的阴性形容词前也不变（tout étonnée、tout heureuse）；辅音或嘘音 h 开头的阴性形容词前要变成 {a:toute(s)}（toute contente、toutes honteuses）。② très 修饰形容词和副词，beaucoup 修饰动词（不说 *très aimer）。③ 一些形容词直接作副词用，永远不变：coûter cher、parler fort、voir juste、travailler dur。④ 书面语里 peut-être、sans doute、à peine、aussi（因此）放在句首时主谓倒装；口语说 Peut-être qu'il viendra。",
+          "id": "adv-ement-accent",
+          "tier": "advanced",
+          "group": "进阶形式、语序与配合",
+          "h": "词尾改加 -ément 的高频副词",
+          "text": "一批不以 -é 结尾的形容词，派生副词时需将阴性词尾的 -e 改为闭音 -é 再加 -ment，形成 -{a:ément}：précis → précis{a:ément}、énorme → énorm{a:ément}、profond → profond{a:ément}、confus → confus{a:ément}、commun → commun{a:ément}、intense → intens{a:ément}、aveugle → aveugl{a:ément}、commode → commod{a:ément}。",
           "formula": [
-            "{a:tout} + 阳性 / 元音或哑音 h 开头的阴性形容词（tout étonnée）",
-            "{a:toute(s)} + 辅音或嘘音 h 开头的阴性形容词（toute contente、toutes honteuses）",
-            "形容词作副词不变：coûter cher、parler fort、voir juste"
+            "précis / énorme / profond / confus / commun / intense → -{a:ément}"
           ],
           "ex": [
             [
-              "Elle était {a:toute} contente.",
-              "她高兴极了。",
-              "contente 以辅音开头 → toute 配合"
+              "Je vous remercie énorm{a:ément} pour votre aide.",
+              "非常感谢您的帮助。",
+              "énorme → énormément"
             ],
             [
-              "{k:Peut-être} {v:viendra-t-il} demain.",
-              "他也许明天来。",
-              "书面：peut-être 位于句首 → 主谓倒装"
+              "Ce documentaire m'a profond{a:ément} marqué ; explique-moi précis{a:ément} la fin.",
+              "这部纪录片深深打动了我；把结尾准确地给我讲讲。",
+              "profond → profondément；précis → précisément"
+            ]
+          ]
+        },
+        {
+          "id": "adv-position-long-place-time",
+          "tier": "advanced",
+          "group": "进阶形式、语序与配合",
+          "h": "复合时态中的地点 / 时间副词与较长 -ment 副词位置",
+          "text": "在复合时态里，地点副词（ici、là、dehors、partout）和时间副词（hier、demain、tôt、tard）放在过去分词之后，不插在助动词和分词之间（Je l'ai cherché partout、Il est arrivé tard）。较长的 -ment 副词则比较灵活：放在助动词与过去分词之间（Il a complètement oublié、Il a profondément marqué）和放在过去分词之后（Il a répondu calmement）在口语与书面语中都很常见；放在过去分词之后更突出方式本身。",
+          "formula": [
+            "地点 / 时间副词（ici / partout / tôt / tard）：助动词 + 过去分词 + 副词",
+            "较长 -ment 副词：助动词 + 副词 + 分词 / 助动词 + 分词 + 副词（放后更强调方式）"
+          ],
+          "ex": [
+            [
+              "Je l'{v:ai cherché} partout et mon train {v:est arrivé} tard.",
+              "我到处都找过了，而且我的火车到晚了。",
+              "地点副词 partout 与时间副词 tard 放在过去分词后"
             ],
             [
-              "Elle est restée {a:tout} étonnée.",
-              "她一直惊讶不已。",
-              "étonnée 以元音开头 → tout 不变"
+              "L'avocat {v:a répondu} calmement aux journalistes, et il a {a:complètement} oublié son dossier.",
+              "律师平静地回答了记者，却把文件夹忘得一干二净。",
+              "长方式副词放分词后突出方式；程度义长副词也常夹在助动词与分词之间"
+            ]
+          ]
+        },
+        {
+          "id": "adv-adj-invariable",
+          "tier": "advanced",
+          "group": "进阶形式、语序与配合",
+          "h": "形容词直接作副词用（不变形）",
+          "text": "一批常用搭配中，形容词直接跟在特定动词后作副词使用，修饰动词本身而非主语，因此不随主语或名词变化阴阳性与单复数：parler {a:fort} / {a:bas}（大声 / 小声说）、coûter {a:cher}（贵）、travailler {a:dur}（刻苦工作）、sentir {a:bon} / {a:mauvais}（闻起来香 / 臭）、voir {a:clair} / {a:juste}（看得清楚 / 判断准确）、chanter {a:juste} / {a:faux}（唱准 / 跑调）、s'arrêter {a:net}（戛然而止）。",
+          "formula": [
+            "动词 + 不变形形容词：coûter {a:cher} · parler {a:fort} · travailler {a:dur} · sentir {a:bon}"
+          ],
+          "ex": [
+            [
+              "Ces chaussures coûtent {a:cher} et ces fraises sentent {a:bon}.",
+              "这双鞋很贵，这些草莓闻起来很香。",
+              "cher、bon 修饰动词，不随阴性复数主语配合"
             ],
             [
-              "Ces billets coûtent {a:cher}.",
-              "这些票很贵。",
-              "cher 作副词不变，不写 *chers"
+              "Parle plus {a:fort} : ces étudiantes travaillent {a:dur} chaque soir.",
+              "大声点说：这些女生每天晚上都刻苦学习。",
+              "fort、dur 直接作副词不变形"
+            ]
+          ]
+        },
+        {
+          "id": "adv-tout-agree",
+          "tier": "advanced",
+          "group": "进阶形式、语序与配合",
+          "h": "副词 tout（非常、完全）的读音配合",
+          "text": "修饰形容词或副词表示「非常、完全」时，tout 是副词（与 B1「泛指词」一致）：在阳性形容词（无论单复数）前不变（tout content、de tout nouveaux modèles），在元音或哑音 h 开头的阴性形容词前也不变（tout étonnée、tout heureuse、tout émue）；但为了读音顺口，在辅音或嘘音 h 开头的阴性形容词前随性数配合写成 {a:toute} / {a:toutes}（toute contente、toutes seules、toutes honteuses）。",
+          "formula": [
+            "阳性（单复）或元音 / 哑音 h 开头阴性 → {a:tout} 不变（tout nouveaux、tout émue）",
+            "辅音或嘘音 h 开头阴性 → {a:toute} / {a:toutes}（toute contente、toutes honteuses）"
+          ],
+          "ex": [
+            [
+              "Elle est restée {a:tout} étonnée, mais sa sœur était {a:toute} contente.",
+              "她惊讶不已，而她妹妹高兴极了。",
+              "étonnée 元音开头用 tout；contente 辅音开头用 toute"
+            ],
+            [
+              "La marque lance de {a:tout} nouveaux vélos ; après cette gaffe, elles étaient {a:toutes} honteuses.",
+              "这个品牌推出全新款自行车；出了洋相后她们羞愧极了。",
+              "阳性复数前 tout 不变；嘘音 h 阴性复数前变 toutes"
+            ]
+          ]
+        },
+        {
+          "id": "adv-front-inversion",
+          "tier": "advanced",
+          "group": "进阶形式、语序与配合",
+          "h": "句首副词的书面主谓倒装（peut-être / sans doute / aussi / à peine）",
+          "text": "书面语中，{k:peut-être}（也许）、{k:sans doute}（多半、大概）、{k:aussi}（因此，位于分句句首）、{k:à peine}（刚一……就）置于句首且不带 que 时，主语与变位动词按常规倒装（Peut-être viendra-t-il、Sans doute a-t-elle préféré、aussi avons-nous décidé；元音结尾动词遇 il / elle / on 加 -t-）。日常标准说法可用 Peut-être que + 陈述语序或把副词放动词后（注意 sans doute que 偏口语非正式，正式写作宜避开；详析见 B2「句首倒装与语体升级」）。",
+          "formula": [
+            "书面句首倒装：{k:Peut-être} / {k:Sans doute} / {k:aussi} + 动词-主语代词",
+            "日常标准：{k:Peut-être que} + 陈述语序 / 动词 + peut-être"
+          ],
+          "ex": [
+            [
+              "{k:Peut-être} {v:viendra-t-il} demain, mais {k:peut-être qu'}il préfère attendre.",
+              "他也许明天来，但也可能更愿意等等。",
+              "句首无 que 书面倒装；加 que 恢复正常语序"
+            ],
+            [
+              "Le musée était fermé ; {k:aussi} {v:avons-nous} décidé de longer le fleuve.",
+              "博物馆关门了，因此我们决定沿着河边走。",
+              "分句句首表「因此」的 aussi 触发主谓倒装"
+            ]
+          ]
+        },
+        {
+          "id": "adv-rare-spelling",
+          "tier": "detail",
+          "group": "少见拼写与句首评注",
+          "h": "少见 -ment 拼写例外与 1990 年正字法",
+          "text": "少数以元音结尾的形容词变副词时拼写特殊：gai → gai{a:ement}（传统亦作 gaîment，1990 正字法作 gaiment）、fou → fol{a:lement}（由阴性 folle 派生）、nouveau → nouvel{a:lement}（由阴性 nouvelle 派生）。另有一批 -u 结尾形容词传统带长音符 û（assidu → assidûment、cru → crûment、continu → continûment），1990 年正字法允许省去长音符写作 assidument、crument、continument，两种拼写均被接受。",
+          "formula": [
+            "gai → gai{a:ement} · fou → fol{a:lement} · nouveau → nouvel{a:lement}",
+            "assidûment / assidument · crûment / crument（传统与 1990 均接受）"
+          ],
+          "ex": [
+            [
+              "Les enfants chantaient gai{a:ement} sur le chemin du retour.",
+              "孩子们在回家的路上欢快地唱着歌。",
+              "gai 为元音结尾形容词例外 → gaiement"
+            ],
+            [
+              "Il suit ce cours assid{a:ûment} depuis septembre et il est nouvel{a:lement} inscrit au club.",
+              "他从九月起勤奋地跟读这门课，而且刚加入俱乐部。",
+              "assidûment（亦作 assidument）与 nouvellement"
+            ]
+          ]
+        },
+        {
+          "id": "adv-sentence-comment",
+          "tier": "detail",
+          "group": "少见拼写与句首评注",
+          "h": "句首评注副词修饰全句 vs 句中修饰动词",
+          "text": "部分方式副词（heureusement、malheureusement、franchement、honnêtement、curieusement、naturellement）放在句首并用逗号隔开时，不再修饰单个动作的方式，而是代表说话人对整件事的评价或态度；放到动词之后则回到方式义。位置不同，整句意思也随之变化。",
+          "formula": [
+            "句首 + 逗号（修饰全句表说话人态度）：{k:Franchement}, il m'a répondu.",
+            "动词后（修饰动作方式）：Il m'a répondu {a:franchement}."
+          ],
+          "ex": [
+            [
+              "{k:Franchement}, je ne comprends pas sa décision.",
+              "坦白说，我不理解他的决定。",
+              "句首加逗号，表达说话人的态度"
+            ],
+            [
+              "{k:Heureusement}, personne n'a été blessé dans cet accident.",
+              "幸好这次事故中没有人受伤。",
+              "句首评注全句：「幸好」"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "-ment 副词构成",
+          "title": "-ment 副词构成与复合时态位置速查表",
+          "role": "quickref",
           "headers": [
-            "形容词类型",
+            "类型",
             "规则",
+            "典型例"
+          ],
+          "rows": [
+            [
+              "辅音结尾形容词",
+              "阴性形式 + -ment",
+              "heureux → heureusement；actif → activement"
+            ],
+            [
+              "元音或 -é 结尾形容词",
+              "阳性形式 + -ment",
+              "vrai → vraiment；poli → poliment；aisé → aisément"
+            ],
+            [
+              "-ant / -ent 结尾",
+              "-amment / -emment（读 [amɑ̃]；除 lent）",
+              "courant → couramment；évident → évidemment；lent → lentement"
+            ],
+            [
+              "改加 -ément",
+              "阴性 -e 改 -é + -ment",
+              "précis → précisément；énorme → énormément；profond → profondément"
+            ],
+            [
+              "高频不规则 / 同形副词",
+              "单独记忆，不变形",
+              "bon → bien；bref → brièvement；coûter cher；parler fort"
+            ],
+            [
+              "复合时态短副词",
+              "助动词 + 副词 + 过去分词",
+              "J'ai bien dormi；Tu as déjà fini"
+            ],
+            [
+              "复合时态地点 / 时间副词",
+              "助动词 + 过去分词 + 副词",
+              "Je l'ai cherché partout；Il est arrivé tard"
+            ]
+          ]
+        },
+        {
+          "title": "副词 tout 配合速查",
+          "tag": "adv-tout-agree",
+          "headers": [
+            "后面形容词类型",
+            "tout 形式",
             "例"
           ],
           "rows": [
             [
-              "一般",
-              "阴性 + -ment",
-              "sérieux → sérieusement；actif → activement"
+              "阳性单数 / 阳性复数",
+              "{a:tout}（不变）",
+              "tout content、de tout nouveaux modèles"
             ],
             [
-              "阳性以元音结尾",
-              "阳性 + -ment",
-              "vrai → vraiment；rapide → rapidement"
+              "元音或哑音 h 开头阴性",
+              "{a:tout}（不变）",
+              "tout étonnée、tout heureuse、tout émue"
             ],
             [
-              "-ant",
-              "-amment",
-              "suffisant → suffisamment"
+              "辅音开头阴性单 / 复数",
+              "{a:toute} / {a:toutes}",
+              "toute contente、toutes seules"
             ],
             [
-              "-ent",
-              "-emment",
-              "récent → récemment；fréquent → fréquemment"
-            ],
-            [
-              "-é / -u / -i",
-              "常加 -ément / 直接加",
-              "aisé → aisément；assidu → assidûment"
-            ],
-            [
-              "特殊",
-              "需单独记",
-              "gentil → gentiment；bref → brièvement；précis → précisément；énorme → énormément"
-            ],
-            [
-              "完全不规则",
-              "—",
-              "bon → bien；mauvais → mal；meilleur → mieux"
+              "嘘音 h 开头阴性单 / 复数",
+              "{a:toute} / {a:toutes}",
+              "toute honteuse、toutes honteuses"
             ]
           ]
         }
@@ -7347,39 +7900,161 @@
       "pitfalls": [
         {
           "wrong": "Parle plus lentemment, s'il te plaît.",
-          "right": "Parle plus lentement, s'il te plaît.",
-          "why": "看到 -ent 就套 -emment。lent 是例外，副词是 lentement（阴性 lente + -ment）。",
-          "tag": "t0"
+          "right": "Parle plus lent{a:ement}, s'il te plaît.",
+          "why": "看到 -ent 就套用 -emment。lent 是例外，按阴性 lente + -ment 构成 lentement。",
+          "tag": "adv-ant-ent"
         },
         {
           "wrong": "Il souvent vient me voir le dimanche.",
-          "right": "Il vient souvent me voir le dimanche.",
-          "why": "按「他常常来」的语序把副词放在主语和动词之间。法语副词放在变位动词后，不放在主语和动词之间。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Ce sac coûte chèrement.",
-          "right": "Ce sac coûte cher.",
-          "why": "以为副词都要加 -ment。coûter cher、parler fort、travailler dur、sentir bon 里的形容词直接作副词，不变形。",
-          "tag": "t2"
+          "right": "Il {v:vient} souvent me voir le dimanche.",
+          "why": "按中文「他常常来」的语序把副词放在主语和动词之间。简单时态里副词放在变位动词之后。",
+          "tag": "adv-position-basic"
         },
         {
           "wrong": "Je l'ai partout cherché.",
-          "right": "Je l'ai cherché partout.",
-          "why": "按短副词的位置放在助动词和分词之间。地点和时间副词（partout、ici、hier、tard）放在过去分词后。",
-          "tag": "t3"
+          "right": "Je l'{v:ai cherché} partout.",
+          "why": "套用了短副词位置插在助动词和分词之间。地点副词 partout、ici 与时间副词 tard、tôt 放在过去分词之后。",
+          "tag": "adv-position-long-place-time"
+        },
+        {
+          "wrong": "Ces chaussures coûtent chères.",
+          "right": "Ces chaussures coûtent {a:cher}.",
+          "why": "把 cher 当作修饰 chaussures 的形容词配合了阴性复数。在 coûter cher 里 cher 作副词修饰动词，不变形。",
+          "tag": "adv-adj-invariable"
         },
         {
           "wrong": "Elles étaient tout honteuses.",
           "right": "Elles étaient {a:toutes} honteuses.",
-          "why": "想说「她们羞愧极了」→ 记得 tout 在元音前不变，看到 h 开头就当元音处理 → honte 的 h 是嘘音 h，按辅音处理，tout 要配合成 toutes。",
-          "tag": "r4"
+          "why": "把 honteuses 当作元音或哑音 h 开头处理。honte 是嘘音 h，按辅音处理，副词 tout 须配合写成 toutes。",
+          "tag": "adv-tout-agree"
         }
       ],
-      "exceptions": [
-        "-ment 副词的特殊形式：gentil → gentiment、bref → brièvement、précis → précisément、énorme → énormément、profond → profondément、confus → confusément、commun → communément。",
-        "与形容词同形、直接作副词用的：parler fort / bas、coûter cher、travailler dur、sentir bon / mauvais、voir clair、chanter juste / faux、s'arrêter net。",
-        "句首的 peut-être、sans doute、aussi（因此）在书面语里引起倒装，见 B2「句首倒装与语体升级」。"
+      "pairs": [
+        {
+          "a": "Il conduit prudemment sous la pluie.",
+          "b": "Il conduit lentement sous la pluie.",
+          "d": "prudent 按 -ent → -emment 规律变 prudemment；lent 是例外，由阴性 lente + -ment 构成 lentement",
+          "tag": "adv-ant-ent"
+        },
+        {
+          "a": "Il est bien arrivé à l'aéroport.",
+          "b": "Il est arrivé tard à l'aéroport.",
+          "d": "复合时态里，短副词 bien 夹在助动词与过去分词之间；时间副词 tard 放在过去分词之后",
+          "tag": "adv-position-long-place-time"
+        },
+        {
+          "a": "Ces chaussures sont chères.",
+          "b": "Ces chaussures coûtent cher.",
+          "d": "être 后 chères 是形容词表语，随主语配合；coûter 后 cher 作副词修饰动词，不变形",
+          "tag": "adv-adj-invariable"
+        },
+        {
+          "a": "Peut-être viendra-t-il ce soir.",
+          "b": "Peut-être qu'il viendra ce soir. / Peut-être il viendra ce soir.",
+          "d": "书面正式用句首倒装（viendra-t-il）；日常标准加 que 恢复陈述语序（Peut-être qu'il viendra）；无 que 不倒装的 Peut-être il viendra 属于口语，不用于正式书面语",
+          "tag": "adv-front-inversion"
+        },
+        {
+          "a": "Il m'a répondu franchement.",
+          "b": "Franchement, il ne m'a pas convaincu.",
+          "d": "放动词后修饰回答的方式（坦率地回答）；放句首加逗号修饰全句，表说话人态度（坦白讲）",
+          "tag": "adv-sentence-comment"
+        }
+      ],
+      "tagAliases": {
+        "r0": "adv-ment-basic",
+        "r1": "adv-ant-ent",
+        "r2": "adv-irregular-common",
+        "r3": "adv-position-basic",
+        "r4": "adv-tout-agree",
+        "t0": "adv-ant-ent",
+        "t1": "adv-position-basic",
+        "t2": "adv-adj-invariable",
+        "t3": "adv-position-long-place-time",
+        "t4": "adv-ment-basic"
+      },
+      "drillPatches": [
+        { "match": "Il a répondu poliment à toutes les questions.", "g": "adv-ment-basic" },
+        { "match": "Tu as vraiment lu tout le livre ?", "g": "adv-ment-basic" },
+        { "match": "Heureusement, personne n'a été blessé.", "g": "adv-ment-basic" },
+        { "match": "L'équipe a participé activement à l'organisation du colloque.", "g": "adv-ment-basic" },
+        { "match": "Vous devez absolument goûter cette spécialité locale.", "g": "adv-ment-basic" },
+        { "match": "Il nous a exposé franchement les raisons de son refus.", "g": "adv-ment-basic" },
+        { "match": "Les bénévoles ont accueilli les invités très chaleureuxment.", "g": "adv-ment-basic" },
+        { "match": "Les enfants chantaient gaiement sur le chemin du retour.", "g": "adv-rare-spelling" },
+        { "match": "Elle conduit très prudemment.", "g": "adv-ant-ent" },
+        { "match": "Il travaille constamment, même le week-end.", "g": "adv-ant-ent" },
+        { "match": "Elle parle couramment trois langues.", "g": "adv-ant-ent" },
+        { "match": "La ville a récemment inauguré une nouvelle médiathèque.", "g": "adv-ant-ent" },
+        { "match": "Nous n'avons pas suffisamment de temps pour relire tout le dossier.", "g": "adv-ant-ent" },
+        { "match": "Les voyageurs attendent patiemment l'annonce du départ.", "g": "adv-ant-ent" },
+        { "match": "Il s'agit évidamment d'une erreur de facturation.", "g": "adv-ant-ent" },
+        { "match": "Il réagit avec violence dès qu'on le contredit.", "g": "adv-ant-ent" },
+        { "match": "J'ai bien dormi cette nuit.", "g": "adv-irregular-common" },
+        { "match": "Elle m'a parlé très gentiment.", "g": "adv-irregular-common" },
+        { "match": "Il m'a énormément aidé.", "g": "adv-ement-accent" },
+        { "match": "Pouvez-vous résumer brièvement la situation ?", "g": "adv-irregular-common" },
+        { "match": "Ce documentaire m'a profondément marqué.", "g": "adv-ement-accent" },
+        { "match": "Il a mal compris la consigne et a dû tout recommencer.", "g": "adv-irregular-common" },
+        { "match": "Explique-moi précisément ce qui s'est passé hier.", "g": "adv-ement-accent" },
+        { "match": "Dépêche-toi, le bus arrive, marche plus vitement !", "g": "adv-irregular-common" },
+        { "match": "Nous avons bien compris ce texte dès la première lecture.", "g": "adv-position-basic" },
+        { "match": "Mon frère parle trop vite quand il est stressé.", "g": "adv-position-basic" },
+        { "match": "Tu as déjà réservé nos billets de train pour Marseille ?", "g": "adv-position-basic" },
+        { "match": "Vous avez trop travaillé cette semaine, prenez un peu de repos.", "g": "adv-position-basic" },
+        { "match": "J'ai aimé beaucoup cette exposition sur l'architecture moderne.", "g": "adv-position-basic" },
+        { "match": "L'avocat a répondu calmement aux questions des journalistes.", "g": "adv-position-long-place-time" },
+        { "match": "Tu as fini tes exercices.", "g": "adv-position-basic" },
+        { "match": "Elle était toute contente de son cadeau.", "g": "adv-tout-agree" },
+        { "match": "Peut-être viendra-t-il demain.", "g": "adv-front-inversion" },
+        { "match": "La marque lance de tout nouveaux modèles de vélos cet automne.", "g": "adv-tout-agree", "z": "这个品牌今年秋天推出全新款式的自行车。" },
+        { "match": "À l'annonce du résultat, Nadia était tout émue.", "g": "adv-tout-agree" },
+        { "match": "Ce spectacle m'a beaucoup plu.", "g": "adv-irregular-common" },
+        { "match": "Le musée était fermé ; aussi avons-nous décidé de longer le fleuve.", "g": "adv-front-inversion", "tier": "detail" },
+        { "match": "Les deux sœurs étaient toutes contentes de partir en Bretagne.", "g": "adv-tout-agree" },
+        { "match": "Après ce long voyage en train, Claire est très fatiguée.", "g": "adv-irregular-common" },
+        { "match": "Cet été, il a très plu dans le nord de la France.", "g": "adv-irregular-common" },
+        { "match": "Sans doute a-t-elle préféré attendre notre retour avant de décider.", "g": "adv-front-inversion", "tier": "detail" },
+        { "match": "Peut-être qu'il a oublié son téléphone au bureau.", "g": "adv-front-inversion" },
+        { "match": "Roulez lentement près de l'école.", "g": "adv-ant-ent" },
+        { "match": "En raison du brouillard, le ferry avance très lentement.", "g": "adv-ant-ent" },
+        { "match": "Les travaux de rénovation avancent trop lentemment à cause de la pluie.", "g": "adv-ant-ent" },
+        { "match": "Ce vieux train de montagne roule avec lenteur.", "g": "adv-ant-ent" },
+        { "match": "Mon collègue me demande toujours conseil avant de prendre une décision.", "g": "adv-position-basic" },
+        { "match": "Le week-end, il se lève souvent vers dix heures.", "g": "adv-position-basic" },
+        { "match": "En hiver, il rentre rarement avant dix-neuf heures.", "g": "adv-position-basic" },
+        { "match": "Pendant les vacances, nous toujours mangeons sur la terrasse.", "g": "adv-position-basic" },
+        { "match": "Ma grand-mère écoute souvent la radio en faisant la cuisine.", "g": "adv-position-basic" },
+        { "match": "Parle plus fort, je ne t'entends pas.", "g": "adv-adj-invariable" },
+        { "match": "Cette voiture coûte cher.", "g": "adv-adj-invariable" },
+        { "match": "Ces fraises du jardin sentent vraiment bon.", "g": "adv-adj-invariable" },
+        { "match": "Dans ce quartier touristique, les chambres d'hôtel coûtent très chères.", "g": "adv-adj-invariable" },
+        { "match": "Pour préparer l'examen, ces deux étudiantes travaillent dur chaque soir.", "g": "adv-adj-invariable" },
+        { "match": "Hier soir, mon train est arrivé tard à cause d'un incident technique.", "g": "adv-position-long-place-time" },
+        { "match": "J'ai perdu mon passeport : je l'ai cherché partout dans l'appartement.", "g": "adv-position-long-place-time" },
+        { "match": "Comme il faisait beau, nous avons mangé dehors ce midi.", "g": "adv-position-long-place-time" },
+        { "match": "Ce matin, Paul s'est tôt réveillé pour aller courir au parc.", "g": "adv-position-long-place-time" },
+        { "match": "Nous sommes revenus ici trois ans après notre premier voyage.", "g": "adv-position-long-place-time" },
+        { "match": "Les invités sont partis.", "g": "adv-position-long-place-time" },
+        { "match": "Grâce à cette carte, les touristes trouvent aisément leur chemin.", "g": "adv-ment-basic" },
+        { "match": "Le médecin lui a conseillé de consommer du sel modérément.", "g": "adv-ment-basic" },
+        { "match": "Les deux collègues ont décidé de présenter leurs projets séparément.", "g": "adv-ment-basic" },
+        { "match": "À cette heure-ci, il y aura forcément des embouteillages en centre-ville.", "g": "adv-ment-basic" },
+        { "match": "À la fin du discours, le public a applaudi spontanéement.", "g": "adv-ment-basic" },
+        { "match": "Il parle couramment le japonais.", "g": "adv-ant-ent" },
+        { "match": "Elle a répondu très brièvement à la question.", "g": "adv-position-long-place-time" },
+        { "match": "Il a beaucoup travaillé cette année.", "g": "adv-position-basic" },
+        { "match": "Nous avons déjà visité ce musée.", "g": "adv-position-basic" },
+        { "match": "Il a mal compris la consigne.", "g": "adv-position-basic" },
+        { "match": "Elle est tout heureuse de te revoir.", "g": "adv-tout-agree" },
+        { "match": "Il vient souvent nous voir le dimanche.", "g": "adv-position-basic" },
+        { "match": "Ces chaussures coûtent vraiment cher.", "g": "adv-adj-invariable" },
+        { "match": "Je l'ai cherché partout dans la maison.", "g": "adv-position-long-place-time" },
+        { "match": "Ils sont arrivés tard à la gare.", "g": "adv-position-long-place-time" },
+        { "match": "Après cette gaffe, elles étaient toutes honteuses.", "g": "adv-tout-agree", "tier": "detail" },
+        { "match": "Elle est restée tout étonnée devant ce spectacle.", "g": "adv-tout-agree" },
+        { "match": "Il a répondu brièvement à la question du jury.", "g": "adv-irregular-common" },
+        { "match": "Ces chaussures en cuir coûtent cher.", "g": "adv-adj-invariable" }
       ]
     },
     "cause-consequence": {
@@ -9018,167 +9693,382 @@
       ]
     },
     "prepositions": {
+      "format": "tiered",
       "category": "preposition",
-      "rulesPatch": [
+      "intro": "à、de、en、par、pour 五个高频介词除了表达地点和时间，还各有一套固定分工，选错一个介词整句意思就可能改变。核心层先掌握 à 的用途特征、de 的内容类别、交通方式、en 的无冠词泛指状态以及 en 与 dans 的限定分工；进阶层补齐「从某人那里」与形容词配 à、de 表原因差额神态、par 与 pour 的核心搭配以及并列重复介词；细节层补充信赖搭配（avoir confiance en / croire en）与按重量计单价的定冠词写法。",
+      "motto": "用途 à 内容 de，材料状态 en，途经分配 par，对象预计 pour；en 泛 dans 实，à/de 常重复",
+      "decide": [
+        "先看是不是「名词 + 介词 + 名词 / 不定式」？ → 器皿或机器用途用 à（une tasse à café、une machine à laver），食物风味或外貌特征用 à + 定冠词（une tarte aux pommes、aux yeux bleus）；容器内容、数量或类别用 de（une tasse de café、un kilo de pommes、un billet de train）；制作材料用 en（une table en bois）；目的地或对象用 pour（le train pour Nice、un cadeau pour toi）",
+        "说交通方式还是具体所在？ → 步行和骑行规范用 à（à pied、à vélo、à cheval），坐在里面的交通工具用 en（en bus、en métro、en avion）；名词前加上冠词、主有或指示限定词指具体某一个时，泛指的 en 换成 dans（en voiture → dans ma voiture）",
+        "表达状态、穿着、变化、方式或原因动机吗？ → 状态、穿着、分割与语言转化用 en（en panne、en noir、couper en deux、traduire en français）；方式用 à（à la main、à voix basse），神态语气用 d'un(e)（d'un ton sec）；生理 / 情绪原因用 de（mourir de faim、trembler de peur），主观动机或偶然用 par（par curiosité、par hasard），停业、获罪或闻名缘由用 pour（fermé pour travaux、connu pour）",
+        "表达经过、寄送渠道、分配、差额或预计时长吗？ → 经过、寄送手段、单位分配及 commencer / finir par + 不定式用 par；增减快慢差额用 de（avancer de cinq minutes、augmenter de 8 %）；预计停留时长用 pour（partir pour trois jours）",
+        "是固定动词 / 形容词搭配吗？ → 「从某人那里借、买、拿、偷」用 à（emprunter / acheter / prendre / voler qqch à qqn）；信赖用 en（avoir confiance en、croire en）；形容词按搭配记 prêt / favorable / opposé / supérieur + à，content / fier / sûr / responsable + de",
+        "遇到 et / ou 连接并列补语时，检查 à 和 de 是否重复 → 并列补语前通常重复 à 和 de（Il a écrit à Paul et à Marie；parler de son travail et de sa famille），除非并列两项构成单一固定整体"
+      ],
+      "walk": {
+        "s": "Avant de partir pour trois jours, elle a envoyé les horaires par courriel à Luc et à Nadia, puis elle est rentrée à pied avec une tasse à café en porcelaine et un kilo de pommes.",
+        "z": "出发去待三天之前，她通过电子邮件把时刻表发给了吕克和娜迪娅，然后带着一只瓷咖啡杯和一公斤苹果走回了家。",
+        "steps": [
+          [
+            "partir pour trois jours 为什么用 pour？",
+            "与 partir 连用表示预计外出停留的时长 → pour + 时长"
+          ],
+          [
+            "envoyé … par courriel 为什么用 par？",
+            "表示传递、寄送的手段或渠道 → par + 无冠词名词"
+          ],
+          [
+            "à Luc et à Nadia 里，为什么第二个人名前也写了 à？",
+            "et 连接两个独立并列补语时，介词 à 和 de 通常在每一项前重复"
+          ],
+          [
+            "rentrée à pied 为什么用 à，不用 en？",
+            "步行固定用 à pied；坐在里面的交通工具用 en（en bus、en train）"
+          ],
+          [
+            "句尾 une tasse à café en porcelaine 和 un kilo de pommes 分别用了什么介词？",
+            "tasse à café 用 à 表用途（咖啡杯），en porcelaine 用 en 表材质，un kilo de pommes 用 de 表数量"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "{p:à} 的固定用法：① 用途：une tasse {p:à} café（咖啡杯）、une machine {p:à} laver；② 配料和特征：une tarte {p:aux} pommes、la fille {p:aux} yeux bleus；③ 方式：{p:à} pied、{p:à} la main、{p:à} voix basse；④「从某人那里」：emprunter / acheter / prendre / voler qqch {p:à} qqn；⑤ 形容词 + à：prêt à、favorable à、opposé à、supérieur à。",
+          "id": "prep-a-use-feature",
+          "tier": "core",
+          "group": "核心用法与对比",
+          "h": "à 表用途、配料、外貌特征与方式",
+          "text": "介词 {p:à} 构成四类高频名词或方式搭配：容器或机器的用途用无冠词的 à（une tasse {p:à} café 咖啡杯、un verre à eau 水杯、une machine {p:à} laver 洗衣机）；菜肴糕点的特色配料或人、物的显著特征用 à + 定冠词并按规缩合（une tarte {p:aux} pommes、une glace à la vanille、l'actrice {p:aux} cheveux roux，与 A1「缩合冠词」一致）；动作方式也常用 à（laver {p:à} la main、parler {p:à} voix basse）。",
           "formula": [
-            "名词 + {p:à} + 名词 / 不定式（用途、特征）：une tasse {p:à} café",
-            "emprunter / acheter / voler qqch {p:à} qqn（从某人那里）"
+            "用途：名词 + {p:à} + 名词 / 不定式（une tasse {p:à} café、une machine {p:à} laver）",
+            "配料 / 特征：名词 + {p:à} + 定冠词（une tarte {p:aux} pommes、la fille {p:aux} yeux bleus）",
+            "方式：{p:à} la main、{p:à} voix basse"
           ],
           "ex": [
             [
-              "J'ai emprunté ce livre {p:à} Julien.",
-              "我向朱利安借了这本书。",
-              "emprunter qqch à qqn = 从某人那里借"
+              "Notre machine {p:à} laver est en panne, donc ce pull doit être lavé {p:à} la main.",
+              "我们的洗衣机正出故障，所以这件毛衣必须手洗。",
+              "用途用 à + 不定式；方式用 à la main"
             ],
             [
-              "une tarte {p:aux} pommes",
-              "苹果挞",
-              "à 表示配料"
-            ],
-            [
-              "la fille {p:aux} yeux bleus",
-              "蓝眼睛的女孩",
-              "à 表示特征（与 les 缩合成 aux）"
+              "Je voudrais une tarte {p:aux} pommes ; c'est la pâtissière {p:aux} cheveux roux qui la prépare.",
+              "我要一个苹果派；是那位红发甜点师做的。",
+              "配料与外貌特征用 à + 定冠词缩合为 aux"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "{p:de} 的固定用法：① 内容和数量：une tasse {p:de} café（一杯咖啡）、un kilo {p:de} pommes；② 类别：un billet {p:de} train、une table {p:de} cuisine；③ 原因：mourir {p:de} faim、trembler {p:de} peur；④ 差额：avancer {p:de} cinq minutes、augmenter {p:de} 3 %；⑤ 方式：d'un ton sec；⑥ 形容词 + de：content de、fier de、sûr de。",
+          "id": "prep-de-content-cat",
+          "tier": "core",
+          "group": "核心用法与对比",
+          "h": "de 表容器内容、数量与名词类别",
+          "text": "介词 {p:de}（元音前 d'，泛指时不加冠词）用于表示容器里盛放的内容（une tasse {p:de} café 一杯咖啡、un verre {p:d'}eau 一杯水、un bol {p:de} lait）、计量数量（un kilo {p:de} pommes、deux cents grammes {p:de} farine）以及事物的所属类别（un billet {p:de} train、une table {p:de} nuit、un cours {p:de} français）。把 tasse à café（用途：咖啡杯）和 tasse de café（内容：一杯咖啡）成对记住最不容易混。",
           "formula": [
-            "名词 + {p:de} + 名词（内容、数量、类别）：une tasse {p:de} café",
-            "动词 / 形容词 + {p:de}（原因、差额、方式）：trembler {p:de} froid"
+            "内容 / 数量：容器或量词 + {p:de} / {p:d'} + 名词（une tasse {p:de} café、un kilo {p:de} pommes）",
+            "类别：名词 + {p:de} + 无冠词名词（un billet {p:de} train、une table {p:de} cuisine）"
           ],
           "ex": [
             [
-              "Il tremblait {p:de} froid.",
-              "他冷得发抖。",
-              "de 表示原因"
+              "Je voudrais une tasse {p:de} thé et un grand verre {p:d'}eau fraîche.",
+              "请给我一杯茶和一大杯凉水。",
+              "喝的是容器内容 → de / d'"
             ],
             [
-              "Ma montre avance {p:de} cinq minutes.",
-              "我的表快五分钟。",
-              "de 表示差额"
-            ],
-            [
-              "Les prix ont augmenté {p:de} 3 %.",
-              "价格上涨了 3%。",
-              "de 表示差额（变化的幅度）"
+              "J'ai réservé un billet {p:de} train et j'ai acheté deux cents grammes {p:de} farine.",
+              "我订了一张火车票，还买了两百克面粉。",
+              "类别与数量后均用无冠词的 de"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "{p:en} 后面接不带冠词的名词，表示比较笼统的类别或状态：① 材料：une table {p:en} bois；② 交通工具（坐在里面的）：{p:en} train、{p:en} voiture；③ 状态：en colère、en forme、en panne、en retard；④ 穿着：{p:en} jean；⑤ 分割和变化：couper {p:en} deux、traduire {p:en} français。",
+          "id": "prep-transport",
+          "tier": "core",
+          "group": "核心用法与对比",
+          "h": "交通方式：步行 / 骑行用 à，封闭交通工具用 en",
+          "text": "表示出行交通方式时，靠自身步行或骑在上面（无冠词）标准用 {p:à}（{p:à} pied、{p:à} vélo、{p:à} cheval、{p:à} moto），坐在里面的封闭交通工具（无冠词）用 {p:en}（{p:en} bus、{p:en} métro、{p:en} train、{p:en} voiture、{p:en} avion）。注意日常口语中 en vélo 很常见，但在考试写作与正式书面语中推荐用 à vélo；而「步行」无论口语书面都固定说 à pied，不说 en pied。",
           "formula": [
-            "{p:en} + 无冠词名词（材料、交通工具、状态、语言、分割）"
+            "步行 / 骑行：{p:à} pied、{p:à} vélo（口语亦见 en vélo）、{p:à} cheval",
+            "封闭交通工具：{p:en} bus / métro / train / voiture / avion（无冠词）"
           ],
           "ex": [
             [
-              "La voiture est {p:en} panne.",
-              "车坏了。",
-              "en + 状态"
+              "Je rentre {p:à} pied, mais quand il pleut je fais le trajet {p:en} bus.",
+              "我走路回家，不过下雨时我就坐公交车。",
+              "步行固定 à pied；封闭车厢用 en bus"
             ],
             [
-              "Coupe le gâteau {p:en} six.",
-              "把蛋糕切成六块。",
-              "en + 分割"
-            ],
-            [
-              "une table {p:en} bois",
-              "一张木桌",
-              "en + 无冠词名词表示材料"
+              "Aux heures de pointe, on traverse Paris {p:en} métro, ou bien {p:à} vélo.",
+              "高峰时段可以坐地铁穿行巴黎，或者骑自行车。",
+              "地铁用 en；骑车标准书面用 à vélo"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "{p:par} 的固定用法：① 经过：passer {p:par} Lyon、regarder {p:par} la fenêtre；② 手段：{p:par} avion、{p:par} courriel；③ 动机：{p:par} amour、{p:par} curiosité、{p:par} hasard；④ 分配：deux fois {p:par} semaine、dix euros {p:par} personne；⑤ commencer {p:par}（先从……开始）、finir {p:par} + 不定式（最终……）。",
+          "id": "prep-en-generic-state",
+          "tier": "core",
+          "group": "核心用法与对比",
+          "h": "en + 无冠词名词（材料、状态、穿着、分割与语言转化）",
+          "text": "{p:en} 接无冠词名词表达较笼统的属性、状态或转化结果：制作材料（une table {p:en} bois、une tasse en porcelaine）、所处状态（{p:en} panne、{p:en} forme、{p:en} retard、{p:en} vacances、se mettre {p:en} colère）、穿着颜色或衣物（{p:en} noir、{p:en} jean）、分割与变化结果（couper {p:en} deux、transformer une gare {p:en} médiathèque）以及语言载体与译入语（un livre {p:en} français、traduire {p:en} français）。",
           "formula": [
-            "{p:par} + 途径 / 手段 / 动机 / 分配单位",
-            "{v:commencer} {p:par} / {v:finir} {p:par} + 不定式（先…… / 最终……）"
+            "{p:en} + 无冠词名词：材料（en bois）/ 状态（en panne、en forme）/ 穿着（en noir）",
+            "分割与变化：couper {p:en} deux · transformer {p:en} · traduire {p:en} français"
           ],
           "ex": [
             [
-              "Nous sommes passés {p:par} Lyon.",
-              "我们途经里昂。",
-              "par = 经过"
+              "Cette table {p:en} bois est solide, mais ma voiture est {p:en} panne.",
+              "这张木桌很结实，不过我的车正出故障。",
+              "材质 en bois；状态 en panne"
             ],
             [
-              "Il a fini {p:par} accepter.",
-              "他最终接受了。",
-              "finir par + 不定式"
-            ],
-            [
-              "Je l'ai rencontré {p:par} hasard.",
-              "我偶然遇到了他。",
-              "par + 动机 / 偶然"
+              "Coupe cette pomme {p:en} deux ; ce roman a été traduit {p:en} français.",
+              "把这个苹果切成两半；这部小说被译成了法语。",
+              "分割与语言转化均用 en"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "目的地和对象：le train pour Nice、un cadeau pour toi。原因：fermé pour travaux、condamné pour vol、connu pour ses vins。预计的时长：partir pour trois jours。",
+          "id": "prep-en-vs-dans",
+          "tier": "core",
+          "group": "核心用法与对比",
+          "h": "泛指无冠词 en vs 带限定词特指 dans",
+          "text": "{p:en} 后面一般不加冠词或限定词，用于泛指某种环境或交通方式（en ville、en banlieue、en province、en voiture、en train）；一旦名词前面加上冠词、主有形容词、指示形容词或定语，变成「具体的那一个」，就要改用 {p:dans}（dans une petite ville、dans ma voiture、dans cet avion、dans le train de huit heures）。",
           "formula": [
-            "{p:pour} + 目的地 / 对象（le train pour Nice、un cadeau pour toi）",
-            "{p:pour} + 原因名词（fermé pour travaux）· {p:pour} + {v:avoir} + 过去分词（因为做过）",
-            "partir / venir + {p:pour} + 预计时长"
+            "泛指（无限定词）→ {p:en} ville / en banlieue / en voiture",
+            "特指（带冠词 / ma / ce / 定语）→ {p:dans} une petite ville / dans ma voiture / dans le train de 8 h"
           ],
           "ex": [
             [
-              "Le magasin est fermé {p:pour} travaux.",
-              "商店因装修停业。",
-              "pour + 名词表示原因（公告常用）"
+              "Samedi, nous allons {p:en} ville, mais ma sœur habite {p:dans} une petite ville du Sud.",
+              "周六我们进城，而我姐姐住在南方的一座小城里。",
+              "泛指用 en ville；带 une petite 改用 dans"
             ],
             [
-              "Il a été puni {p:pour} {v:avoir menti}.",
-              "他因为撒谎受了惩罚。",
-              "pour + 不定式过去时 = 原因（已做过的事）"
+              "Monte {p:dans} ma voiture : j'ai oublié mon parapluie {p:dans} le train de huit heures.",
+              "上我的车吧：我把雨伞忘在八点那班火车上了。",
+              "带限定词 ma 与特指定语 → dans"
+            ]
+          ]
+        },
+        {
+          "id": "prep-a-from-person-adj",
+          "tier": "advanced",
+          "group": "高频搭配与并列规则",
+          "h": "à 表「从某人那里」及常配 à 的形容词",
+          "text": "中文说「向 / 从某人那里借、买、拿、偷」，法语不译成 de，而固定用 {p:à}：emprunter / acheter / prendre / voler qqch {p:à} qqn（J'ai emprunté ce livre à Julien）。另有一批高频形容词固定搭配 {p:à}：prêt {p:à}（准备好）、favorable {p:à}（赞成）、opposé {p:à}（反对）、supérieur {p:à} / inférieur {p:à}（高于 / 低于）。",
+          "formula": [
+            "从某人那里：emprunter / acheter / prendre / voler qqch {p:à} qqn",
+            "形容词 + {p:à}：prêt / favorable / opposé / supérieur / inférieur {p:à}"
+          ],
+          "ex": [
+            [
+              "J'ai emprunté ce livre {p:à} Julien et elle a acheté sa guitare {p:à} mon frère.",
+              "我向朱利安借了这本书，她从我哥哥那儿买了这把吉他。",
+              "向某人借 / 买均用 à，不用 de"
             ],
             [
-              "C'est le train {p:pour} Nice.",
-              "这是开往尼斯的火车。",
-              "pour + 目的地"
+              "Le conseil est favorable {p:à} ce projet, mais le syndicat y reste opposé, et nous sommes prêts {p:à} discuter.",
+              "议会赞成这个项目，但工会仍持反对态度，而我们准备好展开讨论。",
+              "favorable à、opposé à、prêt à"
+            ]
+          ]
+        },
+        {
+          "id": "prep-de-cause-diff-adj",
+          "tier": "advanced",
+          "group": "高频搭配与并列规则",
+          "h": "de 表生理情绪原因、增减差额、神态与常配 de 的形容词",
+          "text": "介词 {p:de} 还承担四类常见功能：不由自主的生理或情绪原因（mourir {p:de} faim、trembler {p:de} froid / {p:de} peur）；钟表快慢与统计增减幅度差额（avancer {p:de} cinq minutes、augmenter / baisser {p:de} 8 %，与 B2「比例与数字表达」一致）；伴随的语气或神态（d'un ton sec、d'un air triste）；以及一批高频形容词搭配（content {p:de}、fier {p:de}、sûr {p:de}、responsable {p:de}）。",
+          "formula": [
+            "原因 / 差额：mourir {p:de} faim · trembler {p:de} peur · avancer / augmenter {p:de} + 数值",
+            "神态 / 形容词：{p:d'}un ton sec · content / fier / sûr / responsable {p:de}"
+          ],
+          "ex": [
+            [
+              "Ma montre avance {p:de} cinq minutes, et les prix ont augmenté {p:de} 8 %.",
+              "我的表快五分钟，而且物价上涨了 8%。",
+              "快慢与增减差额用 de"
+            ],
+            [
+              "Il m'a répondu {p:d'}un ton sec, mais la directrice est très fière {p:de} son équipe.",
+              "他用生硬的语气回答了我，不过女主管为她的团队感到非常自豪。",
+              "伴随语气用 d'un；fier 固定配 de"
+            ]
+          ]
+        },
+        {
+          "id": "prep-par-core",
+          "tier": "advanced",
+          "group": "高频搭配与并列规则",
+          "h": "par 表经过、渠道、动机、分配与 commencer / finir par",
+          "text": "介词 {p:par} 涵盖五组高频场景：空间经过或透过（passer {p:par} Lyon、regarder {p:par} la fenêtre）；通信与寄送渠道（{p:par} courriel、{p:par} avion，区别于人乘飞机 en avion）；主观行为动机或偶然（{p:par} curiosité、{p:par} amour、{p:par} hasard，无冠词）；单位分配（deux fois {p:par} semaine、dix euros {p:par} personne，无冠词）；以及动词短语 commencer {p:par}（先……）和 finir {p:par} + 不定式（最终……）。",
+          "formula": [
+            "{p:par} + 途径 / 渠道（par Lyon、par courriel）/ 动机（par hasard）/ 单位（par personne）",
+            "{v:commencer} {p:par} / {v:finir} {p:par} + 不定式（先做…… / 最终做了……）"
+          ],
+          "ex": [
+            [
+              "Nous sommes passés {p:par} Lyon et j'ai envoyé le colis {p:par} avion.",
+              "我们途经里昂，我还通过空运寄了包裹。",
+              "经过某地与寄送渠道均用 par"
+            ],
+            [
+              "Il a commencé {p:par} remercier l'équipe, puis elle a fini {p:par} accepter.",
+              "他先感谢了团队，随后她最终接受了。",
+              "commencer par / finir par + 不定式"
+            ]
+          ]
+        },
+        {
+          "id": "prep-pour-core",
+          "tier": "advanced",
+          "group": "高频搭配与并列规则",
+          "h": "pour 表目的地、对象、原因与预计时长",
+          "text": "介词 {p:pour} 常用在四个方向：车船航班的目的地（le train {p:pour} Nice、le vol {p:pour} Lisbonne）；赠送或留交的对象（un cadeau {p:pour} toi、un colis {p:pour} madame Laurent）；停业、获罪、闻名或奖惩的客观原因（fermé {p:pour} travaux、condamné {p:pour} vol、connu {p:pour} ses vins，接已完成的动作则用 {p:pour} + 不定式过去时，如 puni pour avoir menti）；以及预计停留时长（partir {p:pour} trois jours）。",
+          "formula": [
+            "{p:pour} + 目的地 / 对象 / 预计时长（le train pour Nice、partir pour trois jours）",
+            "{p:pour} + 原因名词（fermé pour travaux）/ {p:pour} + 不定式过去时（pour avoir menti）"
+          ],
+          "ex": [
+            [
+              "Le train {p:pour} Nice a du retard, et le musée est fermé {p:pour} travaux.",
+              "开往尼斯的火车晚点，而且博物馆因施工关闭。",
+              "目的地与停业原因均用 pour"
+            ],
+            [
+              "Cette région est connue {p:pour} ses vins ; il a été puni {p:pour} {v:avoir menti}.",
+              "这个地区以葡萄酒闻名；他因撒谎受了惩罚。",
+              "闻名原因用 connu pour；过去动作原因用 pour + 不定式过去时"
+            ]
+          ]
+        },
+        {
+          "id": "prep-repeat-coord",
+          "tier": "advanced",
+          "group": "高频搭配与并列规则",
+          "h": "并列补语前重复介词 à 与 de",
+          "text": "当 et 或 ou 连接两个及以上独立的并列补语时，法语单音节介词 {p:à} 和 {p:de} 通常要在每一项前面重复（Il a écrit {p:à} Paul et {p:à} Marie；parler {p:de} l'économie et {p:de} l'environnement），不像中文常可共用一个介词。仅当并列名词合起来表示一个不可拆分的固定整体或同一套概念时（如 s'adresser aux élèves et professeurs de l'école、aux us et coutumes 或固定成对头衔），才偶见合用一次介词。",
+          "formula": [
+            "并列独立补语：{p:à} A et {p:à} B；{p:de} A et {p:de} B（通常逐项重复）"
+          ],
+          "ex": [
+            [
+              "La responsable a annoncé la nouvelle {p:à} ses clients et {p:à} ses fournisseurs.",
+              "负责人向客户和供应商宣布了这个消息。",
+              "两个独立对象前重复介词 à"
+            ],
+            [
+              "Il se souvient encore {p:de} ce voyage et {p:de} cette rencontre.",
+              "他还记得那次旅行和那次相遇。",
+              "两个并列补语前重复介词 de"
+            ]
+          ]
+        },
+        {
+          "id": "prep-en-confiance-croire",
+          "tier": "detail",
+          "group": "精细搭配边界",
+          "h": "信赖搭配 en：avoir confiance en vs faire confiance à，croire en vs croire à",
+          "text": "表示深层的信任或信念时，法语用介词 {p:en}：{v:avoir confiance} {p:en} qqn / qqch（信任某人 / 对……有信心）与 {v:croire} {p:en} qqn / qqch（信赖某人、坚信某种价值或能力）。注意区分近义结构：{v:faire confiance} 后接 {p:à}（faire confiance à qqn），而 {v:croire} {p:à} 多指相信某事存在或可行（croire aux fantômes、croire à ce projet）。",
+          "formula": [
+            "{v:avoir confiance} {p:en} qqn ↔ {v:faire confiance} {p:à} qqn",
+            "{v:croire} {p:en} qqn / qqch（信赖）↔ {v:croire} {p:à} qqch（相信存在 / 可行）"
+          ],
+          "ex": [
+            [
+              "J'ai entièrement confiance {p:en} toi, et je fais confiance {p:à} ton jugement.",
+              "我完全信任你，我也相信你的判断。",
+              "avoir confiance 配 en；faire confiance 配 à"
+            ],
+            [
+              "Ses parents croient vraiment {p:en} ses capacités.",
+              "他的父母真心相信他的能力。",
+              "croire en 表深层信赖"
+            ]
+          ]
+        },
+        {
+          "id": "prep-unit-price-le",
+          "tier": "detail",
+          "group": "精细搭配边界",
+          "h": "按重量 / 长度计单价用定冠词（le kilo / au kilo）",
+          "text": "买菜或标价时，按重量、长度、容积或打计单价，法语直接用定冠词（trois euros {a:le} kilo、quatre euros la douzaine，也可说 au kilo；与 B2「冠词的细节」一致）。切勿把 par 与定冠词混写成 *par le kilo（par 表按人头或时间分配时不加冠词：dix euros par personne、deux fois par semaine；商业标价中亦可见无冠词的 par kilo）。",
+          "formula": [
+            "重量 / 长度单价：数字 + euros + {a:le} kilo / {a:la} douzaine / {p:au} kilo（不说 *par le kilo）"
+          ],
+          "ex": [
+            [
+              "Ces pêches coûtent trois euros {a:le} kilo, ou quatre euros {a:la} barquette.",
+              "这些桃子三欧元一公斤，或者四欧元一盒。",
+              "单价直接用定冠词 le / la"
+            ],
+            [
+              "On vend aussi ce fromage {p:au} kilo, mais le billet coûte dix euros {p:par} personne.",
+              "这种奶酪也按公斤卖，而门票按每人十欧元计价。",
+              "单价用 au / le kilo；按人头分配用无冠词 par personne"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "五个介词的核心用法",
+          "title": "五大介词 à / de / en / par / pour 速查表",
+          "role": "quickref",
           "headers": [
             "介词",
-            "核心意思",
-            "典型搭配"
+            "核心功能",
+            "高频搭配"
           ],
           "rows": [
             [
               "{p:à}",
-              "用途、特征、方式、从某人那里",
-              "une tasse {p:à} thé、{p:à} pied、emprunter {p:à}"
+              "用途、配料特征、步行骑行、从某人那里、形容词",
+              "une tasse {p:à} café、tarte {p:aux} pommes、{p:à} pied、emprunter {p:à}、prêt {p:à}"
             ],
             [
               "{p:de}",
-              "内容、数量、类别、原因、差额",
-              "une tasse {p:de} thé、mourir {p:de} faim、augmenter {p:de}"
+              "内容数量、类别、生理情绪原因、差额、神态、形容词",
+              "une tasse {p:de} café、billet {p:de} train、mourir {p:de} faim、augmenter {p:de} 8 %、fier {p:de}"
             ],
             [
               "{p:en}",
-              "材料、交通、状态、分割（无冠词）",
-              "{p:en} bois、{p:en} bus、{p:en} colère、{p:en} deux"
+              "无冠词：材料、封闭交通、状态、穿着、分割、语言、信赖",
+              "{p:en} bois、{p:en} métro、{p:en} panne、{p:en} noir、couper {p:en} deux、confiance {p:en}"
             ],
             [
               "{p:par}",
-              "经过、手段、动机、分配",
-              "{p:par} Lyon、{p:par} hasard、{p:par} jour"
+              "经过、渠道、主观动机、单位分配、先 / 最终",
+              "passer {p:par} Lyon、{p:par} courriel、{p:par} hasard、{p:par} personne、finir {p:par}"
             ],
             [
               "{p:pour}",
-              "目的地、对象、原因、预计时长",
-              "le train {p:pour} Nice、fermé {p:pour} travaux、{p:pour} une semaine"
+              "目的地、对象、客观原因、预计时长",
+              "le train {p:pour} Nice、fermé {p:pour} travaux、puni {p:pour} avoir menti、{p:pour} trois jours"
+            ]
+          ]
+        },
+        {
+          "title": "用途 à vs 内容 de vs 材料 en 对比",
+          "tag": "prep-de-content-cat",
+          "headers": [
+            "结构",
+            "介词分工",
+            "意思"
+          ],
+          "rows": [
+            [
+              "une tasse {p:à} café / un verre {p:à} eau",
+              "{p:à} 表容器用途",
+              "咖啡杯 / 水杯（空器皿本身）"
+            ],
+            [
+              "une tasse {p:de} café / un verre {p:d'}eau",
+              "{p:de} 表容器内容",
+              "一杯咖啡 / 一杯水（里面的饮品）"
+            ],
+            [
+              "une tasse {p:en} porcelaine / un verre {p:en} cristal",
+              "{p:en} 表制作材料",
+              "瓷杯 / 水晶杯（材质）"
             ]
           ]
         }
@@ -9187,144 +10077,480 @@
         {
           "wrong": "Ce matin, j'ai bu une tasse à café.",
           "right": "Ce matin, j'ai bu une tasse {p:de} café.",
-          "why": "une tasse à café 是「咖啡杯」（杯子的用途）；喝的「一杯咖啡」是内容，用 de。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Je t'attends en ma voiture.",
-          "right": "Je t'attends {p:dans} ma voiture.",
-          "why": "en 后面只接不带冠词的泛指名词（en voiture）；有了限定词 ma，就要用 dans。",
-          "tag": "t1"
+          "why": "混淆了用途与内容。une tasse à café 是「咖啡杯」；喝进肚子的「一杯咖啡」表内容，用 de。",
+          "tag": "prep-de-content-cat"
         },
         {
           "wrong": "Je vais au bureau en pied.",
           "right": "Je vais au bureau {p:à} pied.",
-          "why": "靠自己的身体或骑在上面的交通工具用 à（à pied、à vélo、à cheval）；坐在里面的用 en（en bus、en métro）。",
-          "tag": "t2"
+          "why": "把封闭交通工具用的 en 套到了步行上。「步行」固定说 à pied。",
+          "tag": "prep-transport"
+        },
+        {
+          "wrong": "Je t'attends en ma voiture.",
+          "right": "Je t'attends {p:dans} ma voiture.",
+          "why": "en 后面接不带冠词的泛指名词（en voiture）；加上限定词 ma 指具体一辆车时改用 dans。",
+          "tag": "prep-en-vs-dans"
+        },
+        {
+          "wrong": "J'ai emprunté ce livre de Julien.",
+          "right": "J'ai emprunté ce livre {p:à} Julien.",
+          "why": "受英语 borrow from 影响用了 de。法语「从某人那里借 / 买 / 偷」固定用 à（emprunter qqch à qqn）。",
+          "tag": "prep-a-from-person-adj"
         },
         {
           "wrong": "J'ai écrit à Paul et Marie.",
           "right": "J'ai écrit {p:à} Paul et {p:à} Marie.",
-          "why": "并列的补语前，à 和 de 要重复。",
-          "tag": "t3"
+          "why": "按中文习惯省略了第二个介词。并列独立补语前通常重复单音节介词 à 和 de。",
+          "tag": "prep-repeat-coord"
+        },
+        {
+          "wrong": "Ces tomates coûtent trois euros par le kilo.",
+          "right": "Ces tomates coûtent trois euros {a:le} kilo.",
+          "why": "把分配介词 par 和定冠词 le 混在一起。按重量计单价直接用定冠词 le kilo（或 au kilo），不说 *par le kilo。",
+          "tag": "prep-unit-price-le"
         }
       ],
-      "exceptions": [
-        "à vélo 是规范说法，口语里 en vélo 也很常见；考试写作建议用 à vélo。",
-        "比较：traduire en français（译成法语）/ un livre en français（法语书）/ le cours de français（法语课）。",
-        "pour + 不定式表示目的，pour avoir + 过去分词表示原因：Il a été puni pour avoir menti。"
+      "pairs": [
+        {
+          "a": "Elle a posé une tasse à café sur la table.",
+          "b": "Elle a posé une tasse de café sur la table.",
+          "d": "à 表用途（咖啡杯）；de 表内容（一杯咖啡）",
+          "tag": "prep-de-content-cat"
+        },
+        {
+          "a": "Il va au travail à vélo.",
+          "b": "Il va au travail en vélo.",
+          "d": "标准书面语与考试推荐 à vélo（与 à pied、à cheval 一致）；日常口语中 en vélo 也很常见，属于语体差异而非绝对错误",
+          "tag": "prep-transport"
+        },
+        {
+          "a": "Elle suit un cours de français et lit un livre en français.",
+          "b": "Ce roman a été traduit en français.",
+          "d": "课程类别用 de（cours de français）；语言载体与译入语用 en（un livre en français、traduire en français）",
+          "tag": "prep-en-generic-state"
+        },
+        {
+          "a": "Elle habite en ville.",
+          "b": "Elle habite dans une petite ville.",
+          "d": "en + 无冠词名词表泛指（在城里）；加上限定词 une petite 指具体某座城时改用 dans",
+          "tag": "prep-en-vs-dans"
+        },
+        {
+          "a": "Il a emprunté ce dossier à sa collègue.",
+          "b": "Il a emprunté ce dossier pour sa collègue.",
+          "d": "emprunter qqch à qqn 是「向某人借」；换成 pour 则是「替某人借」",
+          "tag": "prep-a-from-person-adj"
+        }
+      ],
+      "tagAliases": {
+        "r0": "prep-a-use-feature",
+        "r1": "prep-de-content-cat",
+        "r2": "prep-en-generic-state",
+        "r3": "prep-par-core",
+        "r4": "prep-pour-core",
+        "t0": "prep-de-content-cat",
+        "t1": "prep-en-vs-dans",
+        "t2": "prep-transport",
+        "t3": "prep-repeat-coord"
+      },
+      "drillPatches": [
+        { "match": "Notre machine à laver est en panne.", "g": "prep-a-use-feature" },
+        { "match": "Je voudrais un kilo de tomates et une tarte aux pommes.", "g": "prep-a-use-feature" },
+        { "match": "J'ai emprunté ce livre à Julien.", "g": "prep-a-from-person-adj" },
+        { "match": "Elle a acheté sa guitare d'occasion à mon frère.", "g": "prep-a-from-person-adj" },
+        { "match": "C'est l'actrice aux cheveux roux qui joue le rôle principal.", "g": "prep-a-use-feature" },
+        { "match": "Comme le bébé dormait, ils se sont parlé à voix basse.", "g": "prep-a-use-feature" },
+        { "match": "Le conseil municipal est favorable à ce projet de tramway.", "g": "prep-a-from-person-adj" },
+        { "match": "Un pickpocket a volé son portefeuille à ce voyageur sur le quai.", "g": "prep-a-from-person-adj" },
+        { "match": "Le syndicat reste fermement opposé à cette réforme.", "g": "prep-a-from-person-adj" },
+        { "match": "Ce pull fragile doit être lavé à la main.", "g": "prep-a-use-feature" },
+        { "match": "Les résultats de cette année sont nettement supérieurs de ceux de l'an dernier.", "g": "prep-a-from-person-adj" },
+        { "match": "Nous sommes prêts à signer le contrat dès demain matin.", "g": "prep-a-from-person-adj" },
+        { "match": "Camille a prêté ce dictionnaire à Thomas.", "g": "prep-a-from-person-adj" },
+        { "match": "Ma montre avance de cinq minutes.", "g": "prep-de-cause-diff-adj" },
+        { "match": "Il tremblait de peur.", "g": "prep-de-cause-diff-adj" },
+        { "match": "J'ai réservé un billet de train pour Bordeaux vendredi soir.", "g": "prep-de-content-cat" },
+        { "match": "Nous avons remplacé la vieille table de nuit par un modèle plus grand.", "g": "prep-de-content-cat" },
+        { "match": "En un an, le prix de l'électricité a augmenté de 8 %.", "g": "prep-de-cause-diff-adj" },
+        { "match": "Il m'a répondu d'un ton sec avant de raccrocher.", "g": "prep-de-cause-diff-adj" },
+        { "match": "La directrice est très fière de son équipe après ce succès.", "g": "prep-de-cause-diff-adj" },
+        { "match": "Elle n'est pas tout à fait sûre de sa réponse.", "g": "prep-de-cause-diff-adj" },
+        { "match": "Nous n'avons rien mangé depuis ce matin : je meurs de faim !", "g": "prep-de-cause-diff-adj" },
+        { "match": "Qui est responsable de l'organisation de cette conférence ?", "g": "prep-de-cause-diff-adj" },
+        { "match": "Pour faire cette pâte à crêpes, il faut deux cents grammes de farine.", "g": "prep-de-content-cat" },
+        { "match": "La fréquentation du musée a baissé par 15 % cet hiver.", "g": "prep-de-cause-diff-adj" },
+        { "match": "Il est très content avec son nouvel appartement.", "g": "prep-de-cause-diff-adj" },
+        { "match": "Elle a regardé la vieille photo d'un air triste.", "g": "prep-de-cause-diff-adj" },
+        { "match": "C'est une table en bois.", "g": "prep-en-generic-state" },
+        { "match": "Ma voiture est en panne.", "g": "prep-en-generic-state" },
+        { "match": "Après deux semaines de repos, Marc est de nouveau en forme.", "g": "prep-en-generic-state", "z": "经过两周休息，马克又恢复好状态。" },
+        { "match": "À gauche sur la photo, l'homme en noir est le chef d'orchestre.", "g": "prep-en-generic-state" },
+        { "match": "Ce roman japonais a été traduit en français l'année dernière.", "g": "prep-en-generic-state" },
+        { "match": "Malgré les difficultés, j'ai entièrement confiance en toi.", "g": "prep-en-confiance-croire" },
+        { "match": "Dépêche-toi, sinon nous allons arriver en retard au concert !", "g": "prep-en-generic-state" },
+        { "match": "Partageons cette pomme : coupe-la en deux, s'il te plaît.", "g": "prep-en-generic-state" },
+        { "match": "La mairie a transformé cette ancienne gare en médiathèque.", "g": "prep-en-generic-state" },
+        { "match": "Quand il a vu la facture, le client s'est mis à colère.", "g": "prep-en-generic-state" },
+        { "match": "Au bureau, personne ne vient dans jean le lundi.", "g": "prep-en-generic-state" },
+        { "match": "Ses parents croient vraiment en ses capacités.", "g": "prep-en-confiance-croire" },
+        { "match": "Nous sommes passés par Lyon pour aller à Marseille.", "g": "prep-par-core" },
+        { "match": "Il fait du sport deux fois par semaine.", "g": "prep-par-core" },
+        { "match": "Après une longue discussion, elle a fini par accepter.", "g": "prep-par-core" },
+        { "match": "J'ai ouvert la lettre par curiosité.", "g": "prep-par-core" },
+        { "match": "C'est combien ? — Trois euros le kilo.", "g": "prep-unit-price-le" },
+        { "match": "Je vous enverrai la confirmation par courriel dès demain.", "g": "prep-par-core" },
+        { "match": "J'ai envoyé ce colis par avion pour qu'il arrive avant Noël.", "g": "prep-par-core" },
+        { "match": "Nous nous sommes rencontrés tout à fait par hasard dans le train.", "g": "prep-par-core" },
+        { "match": "Avant d'aborder le budget, le président a commencé par remercier les bénévoles.", "g": "prep-par-core" },
+        { "match": "Le billet d'entrée coûte douze euros pour personne.", "g": "prep-par-core" },
+        { "match": "Pendant tout le trajet, l'enfant a regardé par la fenêtre.", "g": "prep-par-core" },
+        { "match": "Finalement, les voisins ont accepté notre proposition.", "g": "prep-par-core" },
+        { "match": "Le musée est fermé pour travaux.", "g": "prep-pour-core" },
+        { "match": "Attention, le train pour Nice partira finalement de la voie 4.", "g": "prep-pour-core" },
+        { "match": "Nous avons choisi ce roman historique pour toi.", "g": "prep-pour-core" },
+        { "match": "Cette région est connue dans le monde entier pour ses vins.", "g": "prep-pour-core" },
+        { "match": "Cet homme a été condamné pour vol à six mois de prison avec sursis.", "g": "prep-pour-core" },
+        { "match": "Mathieu part à Toulouse pour trois jours la semaine prochaine.", "g": "prep-pour-core" },
+        { "match": "J'ai laissé un colis à l'accueil pour madame Laurent.", "g": "prep-pour-core" },
+        { "match": "L'exposition est temporairement fermée par rénovation jusqu'au 15 juin.", "g": "prep-pour-core" },
+        { "match": "Le vol pour Lisbonne partira de la porte B12 dans vingt minutes.", "g": "prep-pour-core" },
+        { "match": "Je voudrais une tasse de thé, s'il vous plaît.", "g": "prep-de-content-cat" },
+        { "match": "J'ai rangé les tasses à café dans le placard du haut.", "g": "prep-a-use-feature" },
+        { "match": "Chaque matin avant de sortir, elle boit un grand bol de lait chaud.", "g": "prep-de-content-cat" },
+        { "match": "Dans ce magasin de vaisselle, nous avons acheté quatre verres à eau et une carafe.", "g": "prep-a-use-feature" },
+        { "match": "Il fait très chaud aujourd'hui : veux-tu un grand verre d'eau fraîche ?", "g": "prep-de-content-cat" },
+        { "match": "Il était glacé en rentrant, alors je lui ai préparé une tasse à chocolat chaud.", "g": "prep-de-content-cat" },
+        { "match": "Peux-tu sortir les verres à vin du lave-vaisselle ?", "g": "prep-a-use-feature" },
+        { "match": "Apporte-moi un verre à eau, s'il te plaît.", "g": "prep-de-content-cat" },
+        { "match": "Elle habite dans une petite ville du Sud.", "g": "prep-en-vs-dans" },
+        { "match": "Ils ont préféré vivre en banlieue.", "g": "prep-en-vs-dans" },
+        { "match": "Monte dans ma voiture, je te dépose à la gare.", "g": "prep-en-vs-dans" },
+        { "match": "Samedi après-midi, nous allons faire des courses en ville.", "g": "prep-en-vs-dans" },
+        { "match": "J'ai oublié mon parapluie dans le train de huit heures.", "g": "prep-en-vs-dans" },
+        { "match": "En été, les rues sont très calmes dans ce petit village.", "g": "prep-en-vs-dans" },
+        { "match": "Nous avons passé une heure bloqués en cet avion avant le décollage.", "g": "prep-en-vs-dans" },
+        { "match": "Après dix ans à Paris, ils se sont installés en province.", "g": "prep-en-vs-dans" },
+        { "match": "Mon cousin travaille en ville.", "g": "prep-en-vs-dans" },
+        { "match": "Je rentre à pied.", "g": "prep-transport" },
+        { "match": "Pendant leurs vacances en Camargue, ils ont fait une promenade à cheval.", "g": "prep-transport" },
+        { "match": "Aux heures de pointe, il vaut mieux traverser Paris en métro.", "g": "prep-transport" },
+        { "match": "De Paris à Brest, on met environ une heure en avion.", "g": "prep-transport" },
+        { "match": "Pour éviter les embouteillages, Léo va au lycée à vélo tous les matins.", "g": "prep-transport" },
+        { "match": "Quand il pleut, les écoliers vont à l'école en bus.", "g": "prep-transport" },
+        { "match": "La boulangerie n'est qu'à cinq minutes, j'y vais toujours en pied.", "g": "prep-transport" },
+        { "match": "Ce matin, j'ai laissé ma voiture au garage et je suis venu à bus.", "g": "prep-transport" },
+        { "match": "Depuis le printemps, Claire fait presque tous ses trajets à vélo.", "g": "prep-transport" },
+        { "match": "La responsable a annoncé la nouvelle à ses clients et à ses fournisseurs.", "g": "prep-repeat-coord" },
+        { "match": "Dans son roman, l'autrice parle de son enfance et de ses voyages.", "g": "prep-repeat-coord", "z": "女作家在小说里讲述她的童年和她的旅行。" },
+        { "match": "Cette année, l'exposition aura lieu à Nantes et à Strasbourg.", "g": "prep-repeat-coord" },
+        { "match": "N'oublie pas d'envoyer le compte rendu à ta collègue et à ton responsable.", "g": "prep-repeat-coord" },
+        { "match": "Le journaliste a parlé de l'économie et de l'environnement.", "g": "prep-repeat-coord" },
+        { "match": "Nous avons offert des fleurs à la mariée et ses parents.", "g": "prep-repeat-coord" },
+        { "match": "Le succès de ce projet dépend de votre attention et votre régularité.", "g": "prep-repeat-coord" },
+        { "match": "Il se souvient encore de ce voyage et de cette rencontre.", "g": "prep-repeat-coord" },
+        { "match": "Nous avons téléphoné à Hugo. Nous avons aussi téléphoné à Clara.", "g": "prep-repeat-coord" },
+        { "match": "Ce documentaire parle de la mer. Il parle aussi de la montagne.", "g": "prep-repeat-coord" }
       ]
     },
     "lieu": {
+      "format": "tiered",
       "category": "preposition",
-      "rulesPatch": [
+      "intro": "表达人或物的位置，法语首先看空间形态（围合内部、接触表面、上方悬空）以及后面是否带名词：介词必须接名词，地点副词则单独使用。核心层先掌握 dans / sur / à、封闭交通工具用 dans、sur 与 au-dessus de 及介词与地点副词的切换；进阶层攻克带 de 的位置短语与缩合、entre / parmi、方向范围介词及 ne … nulle part；细节层补充道路媒介微差、à la maison 与 dans la maison 以及 à travers / au travers de。",
+      "motto": "里 dans 表 sur，上方 au-dessus de；副词不接名词；ne … nulle part 放分词后",
+      "decide": [
+        "先看后面有没有接名词？ → 没有名词时，不用纯介词或悬空带 de 的短语，改用地点副词（dedans、dehors、dessus、dessous、en haut、en bas、loin、près、ailleurs 等）；后面有名词时，不用 dessus / dessous / dedans / dehors，改用对应介词或介词短语",
+        "后面有名词，分清空间关系：在围合空间里（含封闭交通工具 dans le train / le bus，及 dans la rue、dans un fauteuil、dans le journal）用 dans；贴着表面或开阔平面（sur la table、sur la place、sur une chaise、sur Internet）用 sur；上方 / 下方不接触用 au-dessus de / au-dessous de；固定媒介与地形用 à（à la télévision、à la radio、à la campagne、à la montagne）",
+        "表达相对位置、范围或方向吗？ → 两者之间用 entre，多个或集合名词之中用 parmi；穿过用 à travers；朝向用 vers，起点用 à partir de，终点用 jusqu'à；在……之外用 hors de / en dehors de，越过用 au-delà de，附近用 aux alentours de / dans les environs de",
+        "检查复合短语里的缩合与是否多余加 de → 带 de 的短语（au-dessus de、à côté de、au coin de、au bout de 等）接 le / les 缩合为 du / des；jusqu'à 接 le / les 缩合为 jusqu'au / jusqu'aux；devant、derrière、entre、parmi、à travers、vers 后不加 de",
+        "遇到 partout / quelque part / ailleurs / nulle part 时，看肯否定与时态 → 否定「哪儿都不」用 ne … nulle part（不加 pas）；复合时态中 nulle part 放在过去分词之后"
+      ],
+      "walk": {
+        "s": "Dans le train, j'ai rangé ma valise au-dessus de mon siège ; en arrivant au bout du quai, je n'ai vu mon ami nulle part, car il m'attendait dehors.",
+        "z": "在火车上，我把行李箱放到了座位上方；走到站台尽头时，我哪儿都没看见我朋友，因为他正在外面等我。",
+        "steps": [
+          [
+            "为什么说 Dans le train，不说 Sur le train？",
+            "人在火车、公交车等封闭交通工具车厢内部，法语视为在空间内部，用 dans"
+          ],
+          [
+            "行李放在座位上方，为什么用 au-dessus de，不用 sur 或 dessus？",
+            "行李架悬在上方不接触座面用 au-dessus de；后面接了名词 mon siège，不能单用副词 dessus"
+          ],
+          [
+            "au bout du quai 里为什么是 du，不是 de le？",
+            "介词短语 au bout de 后接阳性单数 le quai，de + le 缩合为 du"
+          ],
+          [
+            "je n'ai vu mon ami nulle part 为什么没有 pas，而且 nulle part 放最后？",
+            "nulle part 与 ne 构成否定不加 pas；复合时态里放在过去分词 vu 之后"
+          ],
+          [
+            "句尾为什么用 dehors，不用 en dehors de？",
+            "句尾不接名词，单用地点副词 dehors；带 de 的 en dehors de 后必须接名词"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "三个基本地点介词：{p:dans} 表示在一个封闭或有边界的空间里面（dans le train、dans la rue、dans un fauteuil、dans le journal）；{p:sur} 表示在表面上或开放的平面上（sur la table、sur la place、sur une chaise、sur Internet）；{p:à} 用于一批固定说法（à la télévision、à la radio、à la campagne、à la montagne）和城市名。",
+          "id": "lieu-dans-sur-a",
+          "tier": "core",
+          "group": "核心空间与词类切换",
+          "h": "dans（围合内部）vs sur（表面 / 开放平面）vs à（固定媒介与地形）",
+          "text": "三个高频地点介词各有空间意象：{p:dans} 指在围合或有边界的空间内部（dans la rue、dans un fauteuil 扶手椅、dans un journal / un livre 书报刊内容）；{p:sur} 指贴着表面或开阔平面（sur la table、sur la place 广场、sur une chaise 普通椅子、sur Internet）；{p:à} 用于一批常见媒介与地形固定搭配（{p:à} la télévision、{p:à} la radio、{p:à} la campagne、{p:à} la montagne；具体电视台或电台名才用 sur，如 sur Arte）。",
           "formula": [
-            "{p:dans} + 空间内部；{p:sur} + 表面 / 开放平面",
+            "{p:dans} + 围合空间 / 书报（dans la rue、dans un fauteuil、dans le journal）",
+            "{p:sur} + 表面 / 开放平面（sur la place、sur une chaise、sur Internet）",
             "{p:à} + la télévision / la radio / la campagne / la montagne"
           ],
           "ex": [
             [
-              "Les enfants jouent {p:dans} la rue.",
-              "孩子们在街上玩。",
-              "rue 被看作有边界的空间 → dans"
+              "Les enfants jouent {p:dans} la rue et il y a un marché {p:sur} la place.",
+              "孩子们在街上玩，广场上有集市。",
+              "街道两侧围合用 dans；广场是开阔平面用 sur"
             ],
             [
-              "Je l'ai vu {p:à} la télévision.",
-              "我在电视上看到他了。",
-              "固定说法 à la télévision"
-            ],
-            [
-              "J'ai lu cet article {p:sur} Internet.",
-              "我在网上读到这篇文章。",
-              "Internet 看作开放平面 → sur"
+              "J'ai vu ce reportage {p:à} la télévision et j'ai lu un article {p:sur} Internet.",
+              "我在电视上看了这个报道，又在网上读了一篇文章。",
+              "电视固定 à la télévision；网络用 sur Internet"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "表示位置关系的介词短语大多以 de 结尾，接名词时要和冠词缩合：au-dessus de、au-dessous de、en face de、à côté de、près de、loin de、au milieu de、au bord de、au coin de、au bout de、autour de。devant、derrière、entre（两者之间）、parmi（多者之中）、chez 不加 de。",
+          "id": "lieu-transport-dans",
+          "tier": "core",
+          "group": "核心空间与词类切换",
+          "h": "人在封闭交通工具内用 dans（不用 sur）",
+          "text": "法语把火车、公共汽车、地铁、飞机等封闭交通工具看作人待在里面的立体车厢空间，带限定词时表示「在车 / 飞机上」用 {p:dans}（dans le train、dans le bus、dans ce bus、dans le métro、dans l'avion），不像英语说 on the train（sur le train 反而指爬到火车车顶表面上）。",
           "formula": [
-            "au-dessus / à côté / en face / près / loin / au coin + {p:de} + 名词",
-            "devant / derrière / entre / parmi / chez + 名词（不加 de）"
+            "封闭交通工具内部（带限定词）→ {p:dans} le train / le bus / le métro / l'avion"
           ],
           "ex": [
             [
-              "La pharmacie est au coin {p:de} la rue.",
-              "药店在街角。",
-              "au coin de"
+              "J'ai oublié mes lunettes {p:dans} le train et il y a beaucoup de monde {p:dans} le bus.",
+              "我把眼镜忘在火车上了，而且公交车里人很多。",
+              "车厢内部用 dans，不用 sur"
             ],
             [
-              "Il s'est assis entre Paul et Marie.",
+              "Les passagers attendent patiemment {p:dans} l'avion avant le décollage.",
+              "乘客们起飞前在机舱里耐心等待。",
+              "机舱内部同样用 dans l'avion"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-sur-vs-au-dessus",
+          "tier": "core",
+          "group": "核心空间与词类切换",
+          "h": "接触表面 sur vs 上下方不接触 au-dessus de / au-dessous de",
+          "text": "中文的「上面 / 下面」在法语里严格区分是否接触：{p:sur}（以及 {p:sous}）表示紧贴表面或直接在下方；{p:au-dessus de}（在……上方）与 {p:au-dessous de}（在……下方）表示隔开一段距离、不接触表面，且 de 遇定冠词 le / les 须缩合为 du / des（au-dessus du lavabo、au-dessus des nuages、au-dessous du laboratoire）。",
+          "formula": [
+            "贴着表面：{p:sur} la table ↔ 上方不接触：{p:au-dessus de} la table（du / des）",
+            "下方不接触：{p:au-dessous de}（du / des）"
+          ],
+          "ex": [
+            [
+              "Le serveur a posé deux verres {p:sur} la table, juste {p:au-dessous de} la lampe.",
+              "服务员把两只杯子放在桌上，正好在吊灯正下方。",
+              "杯子贴桌面用 sur；在吊灯下方不接触用 au-dessous de"
+            ],
+            [
+              "L'avion vole {p:au-dessus des} nuages et un miroir est accroché {p:au-dessus du} lavabo.",
+              "飞机在云层上方飞行，洗手池上方挂着一面镜子。",
+              "悬空不接触用 au-dessus de，并与 les / le 缩合"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-adv-vs-prep",
+          "tier": "core",
+          "group": "核心空间与词类切换",
+          "h": "地点介词（接名词）vs 地点副词（单用不接名词）",
+          "text": "介词（dans、sur、sous）和带 de 的介词短语（près de、loin de、en haut de、en bas de、à l'intérieur de）后面必须接名词；如果省略名词单独收尾，要换成对应的地点副词（dedans、dehors、dessus、dessous、en haut、en bas、près、loin、devant、derrière），此外还有本身不接名词也不加 à 的地点副词 ici、là、là-bas、ailleurs（别处）、partout（到处）、quelque part（某处）。不要把副词直接拿来接名词（不说 *dessus le lit、*dedans la boîte）。",
+          "formula": [
+            "接名词用介词：{p:sur} le lit / {p:sous} le lit / {p:dans} la boîte / près {p:de} la gare",
+            "不接名词用副词：dessus / dessous / dedans / dehors / près / loin / ailleurs / partout / là-bas"
+          ],
+          "ex": [
+            [
+              "— Le chat est {p:sur} le lit ? — Non, il est {a:dessous} ; mets ton manteau {a:dedans}.",
+              "——猫在床上吗？——不在，在下面；把你的外套放进里面去。",
+              "接名词用 sur；句末无名词换副词 dessous / dedans"
+            ],
+            [
+              "Il fait trop chaud ici, allons {a:ailleurs} ; la gare n'est pas {a:loin}.",
+              "这儿太热，我们去别处吧；火车站不远。",
+              "ailleurs 前不加 à；loin 单独作表语不加 de"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-locutions-de",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "带 de 的位置短语与缩合（对比不加 de 的 devant / derrière / chez）",
+          "text": "表示相对位置的复合介词短语大多以 {p:de} 结尾，后接阳性单数或复数定冠词时必须缩合为 du / des：en face de、à côté de、près de、loin de、au milieu de、au bord de、au coin de、au bout de、le long de、autour de。相反，简单介词 {p:devant}、{p:derrière}、{p:chez} 后直接接名词，不加 de（devant l'amphithéâtre，不说 *devant de）。",
+          "formula": [
+            "带 de（遇 le / les → du / des）：à côté / en face / au bord / au coin / au bout / au milieu / le long / autour + {p:de}",
+            "不加 de：{p:devant} / {p:derrière} / {p:chez} + 名词"
+          ],
+          "ex": [
+            [
+              "La pharmacie est {p:au coin de} la rue, juste {p:à côté du} théâtre.",
+              "药店在街角，就在剧院旁边。",
+              "au coin de + la 不缩合；à côté de + le → du"
+            ],
+            [
+              "Les étudiants attendent {p:devant} l'amphithéâtre, et la fontaine est {p:au milieu des} arbres.",
+              "学生们在阶梯教室前等候，喷泉在树丛中央。",
+              "devant 后不加 de；au milieu de + les → des"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-entre-parmi",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "两者之间 entre vs 多者 / 集合之中 parmi",
+          "text": "{p:entre} 和 {p:parmi} 后均直接接名词、不加 de，但对象数量不同：{p:entre} 用于明确列出的两者之间（entre Paul et Marie、entre Lyon et Marseille）或有限的几个并列个体之间；{p:parmi} 用于三个以上的复数名词或表示人群、群体的单数集合名词之中（parmi les invités、parmi la foule）。",
+          "formula": [
+            "{p:entre} + A et B（两者之间，不加 de）",
+            "{p:parmi} + 复数名词 / 集合名词（多者之中，不加 de）"
+          ],
+          "ex": [
+            [
+              "Il s'est assis {p:entre} Paul et Marie.",
               "他坐在保罗和玛丽中间。",
-              "entre 用于两者之间"
+              "明确两人之间 → entre"
             ],
             [
-              "La lampe est {p:au-dessus de} la table.",
-              "灯在桌子上方。",
-              "au-dessus de = 在上方、不接触；sur 是贴着表面"
+              "J'ai tout de suite repéré notre guide {p:parmi} la foule.",
+              "我在人群中一眼就认出了我们的向导。",
+              "集合名词 la foule 之中 → parmi"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "à l'intérieur de / à l'extérieur de；hors de、en dehors de（在……之外）；au-delà de（越过）；à travers（穿过）；vers（朝）；jusqu'à（直到）；à partir de（从……起）；aux alentours de、dans les environs de（在……附近）。",
+          "id": "lieu-direction-scope",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "范围与方向介词（intérieur / hors de / au-delà / à travers / vers / jusqu'à）",
+          "text": "描述内外范围与行进路线时，区分带 de 与不带 de 的两组搭配：带 de（须按规缩合）的有 {p:à l'intérieur de} / {p:à l'extérieur de}、{p:hors de} / {p:en dehors de}（在……之外）、{p:au-delà de}（越过、超出）、{p:aux alentours de} / {p:dans les environs de}（在……附近）以及起点 {p:à partir de}；不带 de 的有 {p:à travers}（穿过）、{p:vers}（朝向）以及终点 {p:jusqu'à}（遇 le / les 缩合为 jusqu'au / jusqu'aux）。",
           "formula": [
-            "{p:à l'intérieur de} / {p:à l'extérieur de} / {p:hors de} / {p:en dehors de} + 名词",
-            "{p:à travers} / {p:vers} / {p:jusqu'à} / {p:au-delà de} + 名词（方向、范围）"
+            "带 de（缩合 du / des）：à l'intérieur / extérieur / hors / en dehors / au-delà / aux alentours / à partir + {p:de}",
+            "不带 de：{p:à travers} + 名词 · {p:vers} + 名词 · {p:jusqu'à}（jusqu'au / jusqu'aux）"
           ],
           "ex": [
             [
-              "Le sentier passe {p:à travers} la forêt.",
-              "小路穿过森林。",
-              "à travers = 穿过（不加 de）"
+              "Le sentier passe {p:à travers} la forêt et continue {p:jusqu'aux} plages du sud.",
+              "小路穿过森林，一直通到南部的海滩。",
+              "à travers 不加 de；jusqu'à + les → jusqu'aux"
             ],
             [
-              "Ils habitent {p:en dehors de} la ville.",
-              "他们住在城外。",
-              "en dehors de = 在……之外"
-            ],
-            [
-              "Le bus va {p:jusqu'à} la gare.",
-              "公交车一直开到火车站。",
-              "jusqu'à = 直到（终点）"
+              "Ils habitent {p:en dehors de} la ville, {p:aux alentours de} Dijon.",
+              "他们住在城外，在第戎附近。",
+              "在……之外与在……附近均带 de"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "后面不接名词：ici、là、là-bas；ailleurs（别处）；partout、nulle part、quelque part；dedans / dehors；dessus / dessous；en haut / en bas；devant / derrière；loin、près。",
+          "id": "lieu-nulle-part",
+          "tier": "advanced",
+          "group": "位置短语、方向与否定",
+          "h": "否定地点副词 ne … nulle part（不加 pas，复合时态放分词后）",
+          "text": "与 quelque part（某处）相对的否定表达是 {k:ne} … {k:nulle part}（哪儿也不 / 哪儿都没；与 B1「泛指词」及 B2「否定的细微差别」一致）。三处要点：nulle part 本身含否定，不再加 pas；part 是阴性名词，须写作 nulle（不写 nul）；前面不加介词 à；在复合时态中与 personne 一样放在过去分词之后（Je ne l'ai trouvé nulle part、Nous ne sommes allés nulle part）。",
           "formula": [
-            "介词 + 名词：{p:sur} la table · {p:dans} la boîte · {p:sous} le lit",
-            "副词单用：dessus · dedans · dessous · partout · nulle part（不接名词）"
+            "主语 + {k:ne} + 助动词 + 过去分词 + {k:nulle part}（不加 pas，前不加 à）"
           ],
           "ex": [
             [
-              "Il fait froid dehors.",
-              "外面很冷。",
-              "dehors 是副词，单独使用，不接名词"
+              "J'ai cherché mes clés partout, mais je {k:ne} les trouve {k:nulle part}.",
+              "我到处找钥匙，可哪儿都找不到。",
+              "与 ne 搭配构成否定，不加 pas"
             ],
             [
-              "Je l'{v:ai cherché} partout.",
-              "我到处都找过了。",
-              "地点副词 partout 放在过去分词后"
+              "Comme il a plu, nous {k:ne} sommes allés {k:nulle part}.",
+              "因为下雨，我们哪儿也没去。",
+              "复合过去时里 nulle part 放在过去分词 allés 之后"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-street-media-nuances",
+          "tier": "detail",
+          "group": "地点表达微差",
+          "h": "道路与平面媒介介词微差（avenue vs boulevard / route，photo / écran）",
+          "text": "核心层讲过街道与广场，其他道路名称也按围合感与开阔感区分：两侧楼宇围合的林荫大街常用 {p:dans}（dans l'avenue），较宽敞开放的环城大道和公路常用 {p:sur}（sur le boulevard、sur la route、sur l'autoroute）；照片、地图等平面图像与屏幕界面上的内容用 {p:sur}（sur la photo、sur la carte、sur l'écran）。",
+          "formula": [
+            "{p:dans} l'avenue ↔ {p:sur} le boulevard / la route / l'autoroute",
+            "{p:sur} la photo / la carte / l'écran"
+          ],
+          "ex": [
+            [
+              "Le café se trouve {p:dans} l'avenue Foch, juste après le feu {p:sur} le boulevard.",
+              "咖啡馆在福煦大街上，就在环城大道的红绿灯过去一点。",
+              "avenue 常用 dans；boulevard 用 sur"
             ],
             [
-              "— Le chat est {p:sur} le lit ? — Oui, il est dessus.",
-              "——猫在床上吗？——对，就在上面。",
-              "sur + 名词；不接名词时改用副词 dessus"
+              "On te reconnaît tout de suite {p:sur} la photo et le message s'affiche {p:sur} l'écran.",
+              "在照片上一眼就能认出你，消息也显示在屏幕上。",
+              "平面图像与屏幕用 sur"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-maison-chez",
+          "tier": "detail",
+          "group": "地点表达微差",
+          "h": "à la maison（「在家」）vs dans la maison（「在房子里面」）",
+          "text": "{p:à} la maison 表示日常概念的「在家、在自己家里」，意思接近 chez moi / chez nous，强调归属与日常居所；{p:dans} la maison 则强调具体的物理空间「在房屋内部」（与花园或室外相对）。同样地，去某人家里直接用 {p:chez} + 人或重读代词（chez mes parents、chez toi），不用 à + 人。",
+          "formula": [
+            "{p:à} la maison（在家 ≈ chez soi）↔ {p:dans} la maison（在房屋内部，相对室外）"
+          ],
+          "ex": [
+            [
+              "Aujourd'hui je travaille {p:à} la maison, et demain je dîne {p:chez} mes parents.",
+              "今天我在家办公，明天我去父母家吃晚饭。",
+              "泛指在家用 à la maison；某人家用 chez"
+            ],
+            [
+              "Il fait frais {p:dans} la maison même quand le soleil tape fort dehors.",
+              "哪怕外面烈日当头，屋子里面依然很凉快。",
+              "与室外对比、强调建筑内部空间 → dans la maison"
+            ]
+          ]
+        },
+        {
+          "id": "lieu-au-travers-de",
+          "tier": "detail",
+          "group": "地点表达微差",
+          "h": "à travers（不加 de）vs 书面 au travers de（加 de）",
+          "text": "日常和书面通用的「穿过、透过」是 {p:à travers} + 名词，后面直接接名词、不加 de（à travers la forêt、à travers la fenêtre，不说 *à travers de）。较书面的变体 {p:au travers de} 则必须带 de（au travers de la fenêtre、au travers des nuages），常暗含穿过某种阻碍或缝隙。",
+          "formula": [
+            "通用：{p:à travers} + 名词（无 de）↔ 书面：{p:au travers de} + 名词（必带 de）"
+          ],
+          "ex": [
+            [
+              "Elle regarde la pluie tomber {p:à travers} la fenêtre.",
+              "她透过窗户看着雨落下来。",
+              "à travers 后不加 de"
+            ],
+            [
+              "Un rayon de soleil perce {p:au travers des} nuages épais.",
+              "一束阳光穿透厚重的云层。",
+              "书面 au travers de 必须带 de 并与 les 缩合"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "地点介词与对应副词",
+          "title": "地点介词（+ 名词）与地点副词（单用）速查表",
+          "role": "quickref",
           "headers": [
-            "介词（+ 名词）",
-            "副词（单独用）",
+            "介词 / 介词短语（+ 名词）",
+            "对应副词（单独用）",
             "意思"
           ],
           "rows": [
@@ -9344,34 +10570,65 @@
               "在下面"
             ],
             [
-              "au-dessus {p:de}",
-              "au-dessus",
-              "在上方（不接触）"
+              "{p:au-dessus de} / {p:au-dessous de}",
+              "au-dessus / au-dessous",
+              "在上方 / 下方（不接触）"
             ],
             [
+              "{p:devant} / {p:derrière}",
               "devant / derrière",
-              "devant / derrière",
-              "在前 / 在后"
+              "在前 / 在后（不加 de）"
             ],
             [
-              "à côté {p:de}",
-              "à côté",
-              "在旁边"
+              "{p:à côté de} / {p:en face de}",
+              "à côté / en face",
+              "在旁边 / 在对面"
             ],
             [
-              "près {p:de} / loin {p:de}",
+              "{p:près de} / {p:loin de}",
               "près / loin",
               "近 / 远"
             ],
             [
-              "à l'intérieur {p:de} / à l'extérieur {p:de}",
+              "{p:à l'intérieur de} / {p:à l'extérieur de}（{p:en dehors de}）",
               "dedans / dehors",
-              "里面 / 外面"
+              "在内部 / 在外部"
             ],
             [
-              "en haut {p:de} / en bas {p:de}",
+              "{p:en haut de} / {p:en bas de}",
               "en haut / en bas",
-              "上方 / 下方"
+              "在上方（楼上）/ 下方（楼下）"
+            ]
+          ]
+        },
+        {
+          "title": "常见复合位置短语缩合速查",
+          "tag": "lieu-locutions-de",
+          "headers": [
+            "短语",
+            "接 le / les 缩合",
+            "例"
+          ],
+          "rows": [
+            [
+              "à côté de / en face de / près de / loin de",
+              "du / des",
+              "à côté {p:du} théâtre、loin {p:des} routes"
+            ],
+            [
+              "au bord de / au bout de / au milieu de / au coin de",
+              "du / des",
+              "au bord {p:du} lac、au milieu {p:des} arbres"
+            ],
+            [
+              "au-dessus de / au-dessous de / hors de / à l'intérieur de",
+              "du / des",
+              "au-dessus {p:des} nuages、hors {p:du} chantier"
+            ],
+            [
+              "jusqu'à（以 à 结尾）",
+              "jusqu'au / jusqu'aux",
+              "jusqu'{p:au} feu、jusqu'{p:aux} plages"
             ]
           ]
         }
@@ -9380,32 +10637,159 @@
         {
           "wrong": "J'ai lu un roman sur le train.",
           "right": "J'ai lu un roman {p:dans} le train.",
-          "why": "受英语 on the train 影响。人在交通工具里面用 dans。",
-          "tag": "t0"
+          "why": "受英语 on the train 影响用了 sur。法语把人在火车、公交车车厢里看作在封闭空间内部，用 dans。",
+          "tag": "lieu-transport-dans"
         },
         {
-          "wrong": "La lampe est sur la table, elle pend du plafond.",
-          "right": "La lampe est au-dessus {p:de} la table, elle pend du plafond.",
-          "why": "中文「桌子上方」「桌子上」都可能说成「桌上」。sur 是贴着表面；在上方不接触用 au-dessus de。",
-          "tag": "t1"
+          "wrong": "La lampe pend sur la table.",
+          "right": "La lampe pend {p:au-dessus de} la table.",
+          "why": "中文「桌子上」和「桌子上方」容易混。sur 表示紧贴表面接触；吊灯悬在上方不接触用 au-dessus de。",
+          "tag": "lieu-sur-vs-au-dessus"
         },
         {
           "wrong": "Le chat dort dessus le lit.",
           "right": "Le chat dort {p:sur} le lit.",
-          "why": "dessus、dessous、dedans 是副词，不能接名词；接名词用介词 sur、sous、dans。",
-          "tag": "t2"
+          "why": "把地点副词 dessus 当介词接在了名词前。dessus、dessous、dedans 是副词，不接名词；接名词用 sur、sous、dans。",
+          "tag": "lieu-adv-vs-prep"
+        },
+        {
+          "wrong": "Les étudiants attendent devant de l'amphithéâtre.",
+          "right": "Les étudiants attendent {p:devant} l'amphithéâtre.",
+          "why": "按 à côté de、en face de 类推多加了 de。devant、derrière、entre、parmi、vers 都是简单介词，直接接名词不加 de。",
+          "tag": "lieu-locutions-de"
         },
         {
           "wrong": "Je ne l'ai nulle part trouvé.",
-          "right": "Je ne l'ai trouvé nulle part.",
-          "why": "nulle part 和 personne 一样放在过去分词后，不像 pas、jamais 放在助动词后。",
-          "tag": "t3"
+          "right": "Je {k:ne} l'ai trouvé {k:nulle part}.",
+          "why": "把 nulle part 放在了助动词和分词之间。复合时态里 nulle part 与 personne 一样放在过去分词之后，且不加 pas。",
+          "tag": "lieu-nulle-part"
+        },
+        {
+          "wrong": "Elle regarde la pluie à travers de la fenêtre.",
+          "right": "Elle regarde la pluie {p:à travers} la fenêtre.",
+          "why": "混淆了 à travers 和书面变体 au travers de。à travers 后不加 de；要带 de 须写作 au travers de。",
+          "tag": "lieu-au-travers-de"
         }
       ],
-      "exceptions": [
-        "sur 也用于：sur la photo、sur l'écran、sur la route、sur le boulevard；dans 用于 dans la rue、dans l'avenue。",
-        "à la maison = chez moi；dans la maison 强调在房子里面。",
-        "là-bas（那边，较远）、là（那里 / 这里）、ici（这里）；celui-là / celui-ci。"
+      "pairs": [
+        {
+          "a": "Le marché a lieu dans la rue.",
+          "b": "Le marché a lieu sur la place.",
+          "d": "街道两侧有建筑围合，用 dans la rue；广场是开阔平面，用 sur la place",
+          "tag": "lieu-dans-sur-a"
+        },
+        {
+          "a": "Le numéro est sur la porte.",
+          "b": "Le numéro est au-dessus de la porte.",
+          "d": "sur 表示紧贴门面接触；au-dessus de 表示悬在门框上方不接触",
+          "tag": "lieu-sur-vs-au-dessus"
+        },
+        {
+          "a": "Le dossier est sur le bureau.",
+          "b": "Le dossier est dessus.",
+          "d": "后面接名词 le bureau 用介词 sur；省略名词单独收尾改用副词 dessus，不把 dessus 放名词前",
+          "tag": "lieu-adv-vs-prep"
+        },
+        {
+          "a": "Je l'ai vu quelque part.",
+          "b": "Je ne l'ai vu nulle part.",
+          "d": "肯定句表「在某处」用 quelque part；否定句表「哪儿都没」用 ne … nulle part（不加 pas，放分词 vu 后）",
+          "tag": "lieu-nulle-part"
+        }
+      ],
+      "tagAliases": {
+        "r0": "lieu-dans-sur-a",
+        "r1": "lieu-locutions-de",
+        "r2": "lieu-direction-scope",
+        "r3": "lieu-adv-vs-prep",
+        "t0": "lieu-transport-dans",
+        "t1": "lieu-sur-vs-au-dessus",
+        "t2": "lieu-adv-vs-prep",
+        "t3": "lieu-nulle-part"
+      },
+      "drillPatches": [
+        { "match": "Les enfants jouent dans la rue.", "g": "lieu-dans-sur-a" },
+        { "match": "Il y a un marché sur la place du village.", "g": "lieu-dans-sur-a" },
+        { "match": "J'ai vu ce reportage à la télévision.", "g": "lieu-dans-sur-a" },
+        { "match": "J'ai lu cette enquête passionnante dans un journal régional.", "g": "lieu-dans-sur-a" },
+        { "match": "Les auditeurs ont entendu cette nouvelle ce matin à la radio.", "g": "lieu-dans-sur-a" },
+        { "match": "Depuis sa retraite, mon oncle vit à la campagne, loin du bruit.", "g": "lieu-dans-sur-a" },
+        { "match": "Tu trouveras facilement les horaires des musées sur Internet.", "g": "lieu-dans-sur-a" },
+        { "match": "Le soir, mon père aime lire dans son grand fauteuil en velours.", "g": "lieu-dans-sur-a" },
+        { "match": "Nadia s'est assise dans une chaise en bois près de la fenêtre.", "g": "lieu-dans-sur-a" },
+        { "match": "Chaque hiver, cette famille passe deux semaines à la montagne pour skier.", "g": "lieu-dans-sur-a" },
+        { "match": "On se promène le long de la rivière.", "g": "lieu-locutions-de" },
+        { "match": "Il s'est assis entre Paul et Marie.", "g": "lieu-entre-parmi" },
+        { "match": "La pharmacie se trouve au coin de la rue.", "g": "lieu-locutions-de" },
+        { "match": "Ensuite, tournez à gauche : la gare est en face de la poste.", "g": "lieu-locutions-de" },
+        { "match": "J'ai tout de suite repéré notre guide parmi la foule à la sortie du musée.", "g": "lieu-entre-parmi" },
+        { "match": "Les promeneurs ont installé leur nappe au bord du lac pour pique-niquer.", "g": "lieu-locutions-de" },
+        { "match": "Dans cet immeuble, le cabinet dentaire est au deuxième étage, juste au-dessous du laboratoire, situé au troisième.", "g": "lieu-locutions-de" },
+        { "match": "Le bureau du directeur est tout au bout du couloir, dernière porte à gauche.", "g": "lieu-locutions-de" },
+        { "match": "Une vieille fontaine en pierre se dresse au milieu des arbres centenaires.", "g": "lieu-locutions-de" },
+        { "match": "Tous les invités sont assis autour de la grande table.", "g": "lieu-locutions-de" },
+        { "match": "Ce village isolé se situe loin des grandes routes, à plus de trente kilomètres.", "g": "lieu-locutions-de" },
+        { "match": "Les étudiants attendent leur professeur devant de l'amphithéâtre.", "g": "lieu-locutions-de" },
+        { "match": "Cette petite boulangerie se trouve juste à côté du théâtre.", "g": "lieu-locutions-de" },
+        { "match": "Le sentier passe à travers la forêt.", "g": "lieu-direction-scope" },
+        { "match": "Pour aller à la gare, continuez tout droit jusqu'au feu.", "g": "lieu-direction-scope" },
+        { "match": "En fin d'après-midi, les randonneurs se dirigent vers la vallée.", "g": "lieu-direction-scope" },
+        { "match": "Pour profiter du calme, nos voisins ont choisi de vivre en dehors de la ville.", "g": "lieu-direction-scope" },
+        { "match": "Nous avons loué un gîte aux alentours de Dijon pour le week-end.", "g": "lieu-direction-scope" },
+        { "match": "Sur ce sentier balisé, les distances sont calculées à partir du refuge, point de départ de l'itinéraire.", "g": "lieu-direction-scope", "tier": "detail" },
+        { "match": "Pour des raisons de sécurité, les visiteurs doivent rester hors du chantier.", "g": "lieu-direction-scope" },
+        { "match": "La zone protégée s'étend bien au-delà de la rivière.", "g": "lieu-direction-scope", "tier": "detail", "z": "保护区的范围远远超出这条河。" },
+        { "match": "Cette piste cyclable continue jusqu'aux plages du sud.", "g": "lieu-direction-scope" },
+        { "match": "Elle regarde la pluie tomber à travers de la fenêtre.", "g": "lieu-au-travers-de" },
+        { "match": "Les photos au flash sont interdites à l'intérieur le musée.", "g": "lieu-direction-scope" },
+        { "match": "Des tables ont été installées à l'extérieur du café dès les beaux jours.", "g": "lieu-direction-scope" },
+        { "match": "Nous avons découvert une petite auberge dans les environs de Colmar.", "g": "lieu-direction-scope" },
+        { "match": "Il fait trop chaud ici, allons ailleurs.", "g": "lieu-adv-vs-prep" },
+        { "match": "Ce n'est pas loin : cinq minutes à pied.", "g": "lieu-adv-vs-prep" },
+        { "match": "J'ai oublié mon parapluie quelque part, mais je ne me souviens plus où.", "g": "lieu-adv-vs-prep" },
+        { "match": "Montez cet escalier : la salle de lecture se trouve en haut, juste sous le toit.", "g": "lieu-adv-vs-prep" },
+        { "match": "J'ai fouillé toutes les pièces de la maison : j'ai vraiment cherché partout !", "g": "lieu-adv-vs-prep" },
+        { "match": "Regarde là-bas, tout au fond de la baie : on aperçoit le phare.", "g": "lieu-adv-vs-prep" },
+        { "match": "Il fait très doux ce soir : nous allons dîner dehors, sur la terrasse.", "g": "lieu-adv-vs-prep" },
+        { "match": "La station de métro est tout près de, à deux minutes à pied.", "g": "lieu-adv-vs-prep" },
+        { "match": "J'ai laissé les cartons de livres en bas de, dans la cave.", "g": "lieu-adv-vs-prep" },
+        { "match": "Les enfants se sont installés derrière, sur la banquette arrière de la voiture.", "g": "lieu-adv-vs-prep" },
+        { "match": "J'ai oublié mes lunettes de soleil dans le train entre Lyon et Marseille.", "g": "lieu-transport-dans" },
+        { "match": "Aux heures de pointe, il y a toujours beaucoup de monde dans le bus.", "g": "lieu-transport-dans" },
+        { "match": "Il fait une chaleur étouffante dans ce bus : ouvrons une fenêtre !", "g": "lieu-transport-dans" },
+        { "match": "Les contrôleurs vérifient les titres de transport des voyageurs dans le métro.", "g": "lieu-transport-dans" },
+        { "match": "J'aime lire un roman dans le train quand je rentre chez mes parents.", "g": "lieu-transport-dans" },
+        { "match": "Hier matin, j'ai rencontré un ancien camarade de lycée sur le bus.", "g": "lieu-transport-dans" },
+        { "match": "Nous avons discuté pendant tout le voyage sur le train de Paris à Nantes.", "g": "lieu-transport-dans" },
+        { "match": "Les passagers attendent patiemment dans l'avion avant le décollage.", "g": "lieu-transport-dans" },
+        { "match": "L'avion vole au-dessus des nuages.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Un grand miroir rond est accroché au mur, juste au-dessus du lavabo.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Les mouettes tournent lentement au-dessus du port.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Le serveur a posé deux verres d'eau fraîche sur la table.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "La lampe suspendue éclaire bien parce qu'elle se trouve juste au-dessus de la table.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Dans le salon, un grand lustre en verre pend sur la table basse.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Pose simplement la lettre au-dessus de mon bureau, je la lirai ce soir.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Un panneau lumineux est fixé au-dessus de l'entrée principale du cinéma.", "g": "lieu-sur-vs-au-dessus" },
+        { "match": "Le chat n'est pas sur le lit, il est dessous.", "g": "lieu-adv-vs-prep" },
+        { "match": "— Tu as posé les dossiers sur l'étagère ? — Oui, je les ai laissés dessus.", "g": "lieu-adv-vs-prep" },
+        { "match": "Ouvre cette boîte métallique : toutes les vieilles photos de famille sont dedans.", "g": "lieu-adv-vs-prep" },
+        { "match": "Range tes documents dans ce tiroir avant de quitter le bureau.", "g": "lieu-adv-vs-prep" },
+        { "match": "— Le formulaire est bien dans cette enveloppe ? — Oui, je viens de le glisser dedans.", "g": "lieu-adv-vs-prep" },
+        { "match": "Tu as oublié ton portefeuille dessus le comptoir de la boulangerie.", "g": "lieu-adv-vs-prep" },
+        { "match": "Le ballon a roulé dessous la voiture garée devant la maison.", "g": "lieu-adv-vs-prep" },
+        { "match": "Cette chaise est fragile, ne monte surtout pas dessus !", "g": "lieu-adv-vs-prep" },
+        { "match": "Prends ce cahier et écris ton nom sur ce cahier.", "g": "lieu-adv-vs-prep" },
+        { "match": "Ouvre cette valise et mets ton manteau dans cette valise.", "g": "lieu-adv-vs-prep" },
+        { "match": "J'ai cherché mes clés partout, je ne les trouve nulle part.", "g": "lieu-nulle-part" },
+        { "match": "J'ai perdu mon carnet de notes et je ne l'ai vu nulle part.", "g": "lieu-nulle-part" },
+        { "match": "Comme il a plu tout le week-end, nous ne sommes allés nulle part.", "g": "lieu-nulle-part" },
+        { "match": "Elle cherche un exemplaire d'occasion de ce roman, mais elle n'en a trouvé nulle part.", "g": "lieu-nulle-part" },
+        { "match": "Dimanche dernier, Karim était malade : il n'est allé nulle part.", "g": "lieu-nulle-part" },
+        { "match": "Cet ancien voisin a quitté le quartier il y a deux ans et je ne l'ai nulle part revu.", "g": "lieu-nulle-part" },
+        { "match": "Cette pièce détachée est introuvable : je ne l'ai pas trouvée nulle part.", "g": "lieu-nulle-part" },
+        { "match": "Après vingt-deux heures, nous avons cherché un restaurant ouvert, mais nous n'en avons trouvé nulle part.", "g": "lieu-nulle-part" },
+        { "match": "Hier, il est allé quelque part.", "g": "lieu-nulle-part" },
+        { "match": "Je l'ai croisé quelque part.", "g": "lieu-nulle-part" }
       ]
     },
     "modaux": {

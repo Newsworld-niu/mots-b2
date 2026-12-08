@@ -74,6 +74,13 @@ const OLD_PASSIF_AUTRES_R3 = "donner、offrir、dire、demander、promettre、in
 const OLD_CEST_ILEST_R0 = "c'est 用来「介绍、指认」：后面接带限定词的名词（un、une、le、mon、ce…）、专有名词（人名、地名）或重读代词：C'est un médecin、C'est Marie、C'est moi。复数名词和 eux / elles 前，规范的书面语说 {c:ce sont}（Ce sont mes collègues、Ce sont eux），口语也常说 c'est；但 nous、vous 前永远只用 {c:c'est}：C'est nous、C'est vous。问句 Qui est-ce ?、Qu'est-ce que c'est ? 永远用单数。";
 const OLD_NEGATION_NUANCES_R2 = "否定词连用和位置：plus、jamais、rien、personne、aucun 可以组合（plus jamais、jamais rien、plus personne），常见顺序 plus > jamais > rien / personne，但一律不再加 pas。不定式前 ne pas、ne plus、ne jamais、ne rien 两部分连在一起；personne、aucun、nulle part 则放在不定式或过去分词后。sans 本身是否定，后面直接接 rien、personne、jamais、aucun。";
 const OLD_NEGATION_R0 = "简单时态（现在时、未完成过去时、将来时……）里：① 基本框架：{k:ne} 放在变位动词前，{k:pas} 紧跟在变位动词后；动词后面的宾语、状语都放在 pas 后面。② 省音：ne 在元音或哑音 h 前省音成 {k:n'}：Il n'aime pas、Je n'habite pas；嘘音 h 前不省音：Je ne hais personne。③ 语体：日常口语常常吞掉 ne（J'sais pas、C'est pas grave），但书面语、考试作文、正式场合一定要写全 ne … pas；只写 pas 在 DELF 写作里会被当作语法错误。④ 否定后的冠词：直接宾语前的 un / une / des / du / de la 变成 {p:de}（Je n'ai pas de voiture）；être 后面和定冠词不变（Ce n'est pas un problème、Je n'aime pas le café）。";
+/**
+ * Three rule texts from preposition (Batch 8) points before they became tiered (frozen verbatim from baseline eb7175ef):
+ * kept so the compiler stays tested on « *… » wrong forms inside ①–⑤ rules and « —— » kept out of French leaves.
+ */
+const OLD_PLACE_PREP_R1 = "「从……来」用 de 的各种形式，和「在 / 去」一一对称：à → {p:de}（城市），en → {p:de} / {p:d'}（阴性国家、元音开头的国家，不加冠词），au → {p:du}，aux → {p:des}。① 元音开头的阳性国家也走 en 这一列：en Iran → d'Iran、en Irak → d'Irak、en Israël → d'Israël，绝不说 *du Iran——du 只出现在辅音开头的阳性国名前。② -e 结尾的阳性特例走 au 这一列：au Mexique → du Mexique、au Cambodge → du Cambodge。③ 说产地（les vins de France、le café du Brésil）用的是同一套：阴性国家和地区不加冠词，阳性国家要加冠词（du）。";
+const OLD_NOMBRES_TEMPS_R1 = "日期、星期、月份、年份、世纪：① 日期：le + 数字 + 月份。只有一号用序数词：le premier mai（le 1er mai）；二号到三十一号一律用基数词：le deux mai、le trente et un décembre（不说 *le deuxième mai）。问日期：Nous sommes le combien ? / On est le 3 février。② 星期：不加冠词指最近的某一天：lundi（这个周一）、mardi prochain、jeudi dernier；加 le 表示习惯，每周都这样：le lundi = tous les lundis。③ 月份：en mai 或 au mois de mai；月初、月底说 début mai、fin mai、mi-mai。④ 年份用 {p:en}：en 2026、en l'an 2000；世纪用 {p:au}：au XXIe siècle。⑤ 星期和月份在法语里小写：lundi、mai。";
+const OLD_MOTS_CONFONDUS_R3 = "{v:visiter} 和「看望」：① visiter 只接地方和机构：参观城市、博物馆、工厂，看房子（visiter un appartement）。② 看望人要说 {v:rendre visite} {p:à} qqn（较正式）或 {v:aller voir} / {v:passer voir} qqn（日常，passer voir 是顺路去看看）。③ visiter 接人只在职业语境里出现，意思是「出诊、巡视、拜访客户」：Le médecin visite ses malades、Le commercial visite ses clients。学习者说 *Je visite mes amis，法国人会听成「我去巡查我朋友」，很别扭。④ 名词 une visite 却可以用在人身上：faire une visite à qqn、Merci de ta visite。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -116,8 +123,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117), +53 for syntax-1 batch (30→83), +31 for syntax-2 batch (21→52) = 679
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 679);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117), +53 for syntax-1 batch (30→83), +31 for syntax-2 batch (21→52), +61 for preposition batch (37→98) = 740
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 740);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -178,9 +185,9 @@ test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf o
 test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
   for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
   const rules: [string, GrammarRule][] = [
-    ...["place-prep#r1", "nombres-temps#r1", "mots-confondus#r3"].map(
-      (id) => [id, rule(id)] as [string, GrammarRule],
-    ),
+    ["old place-prep#r1", derivedRule(OLD_PLACE_PREP_R1)],
+    ["old nombres-temps#r1", derivedRule(OLD_NOMBRES_TEMPS_R1)],
+    ["old mots-confondus#r3", derivedRule(OLD_MOTS_CONFONDUS_R3)],
     ["old passif#r1", derivedRule(OLD_PASSIF_R1)],
     ["old passif-autres#r3", derivedRule(OLD_PASSIF_AUTRES_R3)],
     ["old present#r1", derivedRule(OLD_PRESENT_R1)],
@@ -197,8 +204,8 @@ test("no guessed right form: a wrong form never becomes a correction, its senten
     assert.equal(leaves.join("").split("*").length - 1, r.text.split("*").length - 1, id);
     assert.ok(!blocksOf(r.sections).some((b) => b.kind === "examples" && b.items.some((x) => (typeof x === "string" ? x : x.fr).includes("*"))), `${id}: a wrong form as an example`);
   }
-  // place-prep r1: « d'Iran、d'Irak、d'Israël，绝不说 *du Iran » stays one sentence (never d'Israël as the right form)
-  const pp = blocksOf(rule("place-prep#r1").sections).find((b) => b.kind === "rule" && b.text.includes("*du Iran"));
+  // old place-prep r1: « d'Iran、d'Irak、d'Israël，绝不说 *du Iran » stays one sentence (never d'Israël as the right form)
+  const pp = blocksOf(derivedRule(OLD_PLACE_PREP_R1).sections).find((b) => b.kind === "rule" && b.text.includes("*du Iran"));
   assert.ok(pp && pp.kind === "rule" && pp.text.includes("d'Israël，绝不说 *du Iran"));
 });
 
@@ -252,7 +259,7 @@ test("old toniques#r3: the verbs before « —— » and the examples after it a
   assert.ok(sameJson({ lead: got.lead, sections: got.sections }, { lead: r.lead, sections: r.sections }));
   // the other rules with « —— » keep it out of their French leaves
   const dashRules: [string, GrammarRule][] = [
-    ...["place-prep#r1"].map((id) => [id, rule(id)] as [string, GrammarRule]),
+    ["old place-prep#r1", derivedRule(OLD_PLACE_PREP_R1)],
     ["old art-gender#r1", derivedRule(OLD_ART_GENDER_R1)],
     ["old art-gender#r0", derivedRule(OLD_ART_GENDER_R0)],
     ["old contraction#r1", derivedRule(OLD_CONTRACTION_R1)],
@@ -396,7 +403,7 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
   assert.ok(sentences(["old subj-indicatif#r2", derivedRule(OLD_SUBJ_INDICATIF_R2)])[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
   // one sentence, a short rule, or a rule with blocks already: unchanged
   assert.equal(rule("cause-consequence#r1").sections, undefined);
-  assert.equal(rule("verbes-prep#r2").sections, undefined);
+  assert.equal(rule("anteriorite#r2").sections, undefined);
   assert.deepEqual(shape(derivedRule(OLD_CEST_ILEST_R0)).sections, [["plain", "", "", "rule examples rule examples rule"]]);
   assert.equal(structureRuleText("第一句。第二句。"), null);
   // every derived rule of that kind is long and has two sentences or more

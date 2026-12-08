@@ -98,7 +98,8 @@ const LOCKED_WRONG = [
   "present r20 *Peux-je",
   // syntax-1 batch (tiered point): negation decide0
   "negation decide0 *ne personne voir",
-  "place-prep r1 *du Iran",
+  // preposition batch (tiered point): place-prep r6 pp-vowel-masc-countries
+  "place-prep r6 *du Iran",
   // pronoun batch (tiered points, rules by id): poss-dem, toniques, pronoms-objet, y-en
   "poss-dem r2 *leure",
   "poss-dem r2 *leures",
@@ -131,16 +132,16 @@ const LOCKED_WRONG = [
   // imperatif is a tiered point (rules by id): r2 imp-irreg, r8 moi-toi-en
   "imperatif r2 *aies",
   "imperatif r8 *Donne-moi-en",
+  // preposition batch (tiered points): mots-confondus r1 mc-savoir-connaitre, r3 mc-visiter-aller-voir, r4 mc-bon-bien-adj-adv, r5 mc-tres-beaucoup; nombres-temps r2 nt-date-weekday, r8 nt-frequency-tous-par
   "mots-confondus r1 *Je connais nager",
   "mots-confondus r1 *Je connais qu'il est parti",
   "mots-confondus r3 *Je visite mes amis",
   "mots-confondus r4 *elle conduit rapide",
-  "mots-confondus r4 *très beaucoup",
-  "mots-confondus r4 *beaucoup intéressant",
-  "nombres-temps r1 *le deuxième mai",
-  "nombres-temps r3 *dix-huit heures et demie",
-  "nombres-temps r4 *trois fois dans une semaine",
-  "nombres-temps r4 *chaque deux jours",
+  "mots-confondus r5 *très beaucoup",
+  "mots-confondus r5 *beaucoup intéressant",
+  "nombres-temps r2 *le deuxième mai",
+  "nombres-temps r8 *chaque deux jours",
+  "nombres-temps r8 *trois fois dans une semaine",
   // subjonctif is a tiered point (rules by id): r1 subj-etre-avoir
   "subjonctif r1 *soyions",
   "subjonctif r1 *ayiez",
@@ -175,6 +176,10 @@ const LOCKED_WRONG = [
   "passif r10 *Vous êtes demandé de…",
   // pc-imparfait is a tiered point (rules by id): r9 et-si-suggest
   "pc-imparfait r9 *Et si tu prendrais",
+  // preposition batch (tiered point): temps-expr r9 te-desormais-dorenavant, decide1, pf4
+  "temps-expr r9 *depuis maintenant",
+  "temps-expr decide1 *depuis maintenant",
+  "temps-expr pf4 *depuis maintenant",
   // syntax-1 batch (tiered points): interrogation & restriction
   "interrogation r2 *Qu'est-ce que se passe ?",
   "interrogation r5 *où habite-t-elle",
@@ -195,12 +200,19 @@ const LOCKED_WRONG = [
   "indefinis r3 *plusieurs de guides",
   "indefinis r4 *Je n'ai pas reçu aucun courrier",
   "indefinis r10 *des tels",
-  "adverbes r4 *très aimer",
+  // preposition batch (tiered point): adverbes r2 adv-irregular-common
+  "adverbes r2 *très aimer",
   "opposition-concession decide1 *malgré que",
-  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; modaux r12 puis-je-detail, r13 faillir-tenses
+  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",
   "cond-incertain r5 *Selon X, il paraît que…",
   "cond-incertain r5 *irait fermer",
+  "prepositions r11 *par le kilo",
+  "prepositions pf5 *par le kilo",
+  "lieu r3 *dessus le lit",
+  "lieu r3 *dedans la boîte",
+  "lieu r4 *devant de",
+  "lieu r10 *à travers de",
   "modaux r12 *Peux-je",
   "modaux r13 *je suis failli",
   // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r7 sp-passive, r8 sp-same-subject-inf; participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
@@ -219,8 +231,12 @@ const LOCKED_WRONG = [
   "participe-present r0 *savant",
   "participe-present r7 *qui sachant",
   "participe-present r7 *comme n'ayant pas",
-  // syntax-2 batch (tiered point): mise-en-relief r0 mr-cest-qui
+  // syntax-2 batch (tiered point): mise-en-relief r0 mr-cest-qui; preposition batch: verbes-prep r8 vp-meaning-shift-prep, r11 vp-prep-ce-que-clause, pf8
   "mise-en-relief r0 *C'est il qui",
+  "verbes-prep r8 *Je lui pense",
+  "verbes-prep r11 *à que",
+  "verbes-prep r11 *de que",
+  "verbes-prep pf8 *Je lui pense",
   "passe-simple r8 *ut",
   // syntax-2 batch (tiered point): impersonnel r2 imp-sagir-de, r7 imp-parait-que, decide0
   "impersonnel r2 *Ce film s'agit de…",
@@ -335,6 +351,7 @@ const LOCKED_IPA = [
   "indefinis r7 [tuz]",
   "indefinis decide4 [tu]",
   "indefinis decide4 [tus]",
+  // preposition batch (tiered point): adverbes r1 adv-ant-ent
   "adverbes r1 [amɑ̃]",
   // tense-b2 batch (tiered points, rules by id): futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
   "futur-anterieur r5 [e]",
