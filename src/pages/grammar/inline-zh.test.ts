@@ -219,7 +219,14 @@ const LOCKED_WRONG = [
   "participe-present r0 *savant",
   "participe-present r7 *qui sachant",
   "participe-present r7 *comme n'ayant pas",
+  // syntax-2 batch (tiered point): mise-en-relief r0 mr-cest-qui
+  "mise-en-relief r0 *C'est il qui",
   "passe-simple r8 *ut",
+  // syntax-2 batch (tiered point): impersonnel r2 imp-sagir-de, r7 imp-parait-que, decide0
+  "impersonnel r2 *Ce film s'agit de…",
+  "impersonnel r2 *ça s'agit de…",
+  "impersonnel r7 *Selon les médias, il paraît que…",
+  "impersonnel decide0 *Ce film s'agit de…",
   // determiner batch (tiered points): proportion r3 prop-change-de-a
   "proportion r3 *augmenter à",
   "proportion decide3 *augmenter à",
@@ -243,6 +250,10 @@ const LOCKED_WRONG = [
   "negation-nuances r4 *ne propose ni de repas ni de boisson",
   "negation-nuances decide2 *pas ni",
   "negation-nuances decide2 *ni de",
+  // syntax-2 batch (tiered points): causatif r7 caus-laisser-percep-order, r8 caus-pronominal-drop-se; registre-inversion r3 ri-t-euphonique
+  "causatif r7 *Je lui ai vu la réparer",
+  "causatif r8 *faire s'asseoir",
+  "registre-inversion r3 *a-t'il",
 ];
 const LOCKED_IPA = [
   // determiner batch (tiered points): art-gender r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r9 adj-fol-mol-literary
@@ -346,7 +357,8 @@ const LOCKED_IPA = [
   "negation-nuances decide5 [ply]",
   "negation-nuances decide5 [plyz]",
   "negation-nuances decide5 [plys]",
-  "registre-inversion r1 [t]",
+  // syntax-2 batch (tiered point): registre-inversion r3 ri-t-euphonique
+  "registre-inversion r3 [t]",
 ];
 
 test("the whole atlas: every [IPA] and *wrong form found in the Chinese slots, exactly", () => {

@@ -36,7 +36,7 @@
 
 - 标签就是 id，**和条目的位置无关**：规则可以拆、可以调换顺序、可以换层，只要 id 不变，题目、统计和链接都不受影响。id 发布后不改名、不复用。
 - id 规则（构建会拦）：小写字母、数字和连字符，2–40 个字符；不能像下标（`r0`、`t12`），不能占用页面锚点和保留字（`practice`、`quickref`、`decide`、`traps`、`tables`、`core`、`advanced`、`detail`、`essay`、`discourse` 等）；rule 与 pitfall 的 id 在点内互不重复。
-- **旧标签别名 `tagAliases`**：迁移前该点的每个 `r0..rN`、`t0..tN` 都必须映射到一个 rule 或 pitfall 的 id（构建按 `points.json` 里原来的条数核对，漏一个就失败）。别名让这些东西照常工作：学习者已有的 `present|r0` 统计（读取时并入 `er-basic`，新规则攒满 20 次作答后旧统计自然退出）、课堂补充里带旧标签的题、旧链接 `?p=present&section=r0` / `section=traps`。
+- **旧标签别名 `tagAliases`**：迁移前该点的每个 `r0..rN`、`t0..tN` 都必须映射到一个 rule 或 pitfall 的 id（构建按 `points.json` / `new-points.json` 里原来的条数核对，漏一个就失败）。别名让这些东西照常工作：学习者已有的 `present|r0` 统计（读取时并入 `er-basic`，新规则攒满 20 次作答后旧统计自然退出）、课堂补充里带旧标签的题、旧链接 `?p=present&section=r0` / `section=traps`。
 - 每道保留的题都必须有 `g`，而且是本点的 rule 或 pitfall id（不能是旧下标，也不能是不存在的 id）。
 
 ### 1.1 分层：核心 / 进阶 / 细节
@@ -158,7 +158,7 @@
 }
 ```
 
-- `format: "tiered"` 时 `rules` / `traps` 整体替换原点的内容（构建仍按原点条数核对 `tagAliases`），**不能**同时用 `rulesPatch`、`appendRules`、`trapsPatch`、`appendTraps`。
+- `format: "tiered"` 时 `rules` / `traps` 整体替换原点的内容，同时清空基线原点（含 `new-points.json`）自带的 `tables` / `pitfalls` / `exceptions` / `pairs`（构建仍按原点条数核对 `tagAliases`），**不能**同时用 `rulesPatch`、`appendRules`、`trapsPatch`、`appendTraps`，也不能把同一个 tiered 点拆分到多个 `enrich/*.json` 文件中。
 - `fromConjVerbs`：列出不定式，构建从 `public/atlas/conj.json` 按不定式（不是按键名：pouvoir 的键是 `pouvoir-v`）取现在时六个人称，生成表头「动词 / je / j' / tu / il / elle / on / nous / vous / ils / elles」和每个动词一行；给了 `fromConjVerbs` 就不要再写 `headers` / `rows`。
 - `drillPatches`：给题库里该点的题改标签、标层、修中文或剔除。每条用 `match`（题目句子 `s`，句型转换题也可以匹配 `q`）或 `id`（`drillId`）定位，同一句子有多个空时再加 `b`；**每条补丁必须恰好命中一道题**，同一道题只能被补一次。可改的只有 `g`、`tier`、`z`，或 `"drop": true` 剔除（超纲、半截句子）。题目的句子和空位不变，所以题目 id 不变，学习者的跳过记录照常有效。
 - `drillPatches` 只能用在分层格式的点上；补丁在「每点自动题上限」之后执行。

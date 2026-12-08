@@ -45,21 +45,39 @@ export function badTagId(id: unknown): string | null {
 
 type TieredPoint = Omit<GrammarPoint, "drills">;
 
+/**
+ * Clear baseline attachments (tables / pitfalls / exceptions / pairs) before a tiered rewrite applies its own,
+ * so points from data/grammar/new-points.json do not leak old tables/pitfalls/exceptions/pairs into the tiered output.
+ * Uses `delete` (never `= undefined` or `= []`) and keeps an existing `pairs` slot when `incoming.pairs` will overwrite it,
+ * preserving exact JSON key order for already-tiered points.
+ */
+export function resetLegacyFieldsForTiered(
+  p: Partial<Pick<GrammarPoint, "tables" | "pitfalls" | "exceptions" | "pairs">>,
+  incoming?: { pairs?: unknown },
+): void {
+  delete p.tables;
+  delete p.pitfalls;
+  delete p.exceptions;
+  if (incoming?.pairs === undefined) delete p.pairs;
+}
+
 /** The index-based patches of the old format: a point rewritten as tiered (in any file) may not take them. */
 export const LEGACY_PATCH_KEYS = ["rulesPatch", "appendRules", "trapsPatch", "appendTraps"] as const;
 
 /**
  * Points that are made tiered in one enrichment file and patched the old way (rulesPatch, appendRules, trapsPatch,
- * appendTraps) in the same or another file: the tiered rewrite would silently drop those patches. The answer does
- * not depend on the order of the files.
+ * appendTraps) in the same or another file, or split across multiple enrichment files: a tiered point must live in
+ * a single enrichment file. The answer does not depend on the order of the files.
  */
 export function mixedFormatErrors(files: readonly { file: string; points: Readonly<Record<string, unknown>> }[]): string[] {
   const tieredIn = new Map<string, string[]>();
   const legacyIn = new Map<string, string[]>();
+  const seenIn = new Map<string, string[]>();
   for (const { file, points } of files) {
     for (const [id, raw] of Object.entries(points)) {
       if (!raw || typeof raw !== "object") continue;
       const e = raw as Record<string, unknown>;
+      seenIn.set(id, [...(seenIn.get(id) ?? []), file]);
       if (e.format === "tiered") tieredIn.set(id, [...(tieredIn.get(id) ?? []), file]);
       const keys = LEGACY_PATCH_KEYS.filter((k) => e[k] !== undefined);
       if (keys.length) legacyIn.set(id, [...(legacyIn.get(id) ?? []), `${file} (${keys.join(", ")})`]);
@@ -68,8 +86,14 @@ export function mixedFormatErrors(files: readonly { file: string; points: Readon
   const out: string[] = [];
   for (const [id, tFiles] of tieredIn) {
     const lFiles = legacyIn.get(id);
-    if (lFiles)
+    if (lFiles) {
       out.push(`${id}: tiered in ${tFiles.join(", ")} but patched the old way in ${lFiles.join(", ")} (a tiered point is rewritten whole)`);
+    } else {
+      const allFiles = seenIn.get(id) ?? [];
+      if (allFiles.length > 1) {
+        out.push(`${id}: tiered in ${tFiles.join(", ")} must live in a single enrichment file, found in ${allFiles.join(", ")}`);
+      }
+    }
   }
   return out;
 }

@@ -37,7 +37,7 @@ import {
 import { sameJson, verifySourceSpanReversibility } from "./grammar/reversibility.ts";
 import { checkSections, projectRuleText, sectionTexts } from "./grammar/sections.ts";
 import { ruleContract, STRUCTURE_SKIP, structureRuleTextWithSpans } from "./grammar/structure-rules.ts";
-import { applyDrillPatches, checkTieredDrills, checkTieredPoint, conjPresentRows, isTier, mixedFormatErrors, PERSON_HEADERS, suspiciousLe, type DrillPatch } from "./grammar/tiered.ts";
+import { applyDrillPatches, checkTieredDrills, checkTieredPoint, conjPresentRows, isTier, mixedFormatErrors, PERSON_HEADERS, resetLegacyFieldsForTiered, suspiciousLe, type DrillPatch } from "./grammar/tiered.ts";
 import { parseWritten, type Problem } from "./grammar/written.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -265,6 +265,7 @@ for (const file of jsonFiles("data/grammar/enrich")) {
       if (e.format !== "tiered") fail(where, `bad format ${e.format}`);
       if (e.rules === undefined || e.traps === undefined || e.tagAliases === undefined) fail(where, "a tiered point gives rules, traps and tagAliases");
       p.format = "tiered";
+      resetLegacyFieldsForTiered(p, e);
     }
     const tiered = p.format === "tiered";
     if (!tiered && (e.rules !== undefined || e.traps !== undefined || e.tagAliases !== undefined || e.drillPatches !== undefined))

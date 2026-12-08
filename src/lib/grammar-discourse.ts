@@ -372,7 +372,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["prendra", "prenne"],
         options: ["prendra", "prenne", "ait pris", "prenait"],
         point: "impersonnel",
-        tag: "t3",
+        tag: "imp-probable-vs-possible",
         why: "Il est probable que（很可能）肯定表达较高可能性，从句标准用法为直陈式将来时 prendra。",
       },
       {
@@ -421,7 +421,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["qui"],
         options: ["qui", "que", "dont", "ce qui"],
         point: "mise-en-relief",
-        tag: "r0",
+        tag: "mr-cest-qui",
         why: "强调句 Ce sont ... qui 突出被强调的主语 ces loyers élevés，从句缺主语须用 qui。",
       },
       {
@@ -1008,7 +1008,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["l'augmentation", "la hausse"],
         options: ["l'augmentation", "augmenter", "qui augmente", "l'augmenté"],
         point: "nominalisation",
-        tag: "r0",
+        tag: "nom-verb-suffixes",
         why: "介词短语 En raison de 后接名词化短语 l'augmentation soudaine des tarifs，替代冗余从句。",
       },
       {
@@ -1059,7 +1059,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["la fermeture"],
         options: ["la fermeture", "le fermement", "la fermeté", "fermer"],
         point: "nominalisation",
-        tag: "r0",
+        tag: "nom-verb-suffixes",
         why: "动词 fermer 的名词形式为 la fermeture（关闭）；la fermeté 是形容词 ferme（坚定）的名词化，切勿混淆。",
       },
       {
@@ -1068,7 +1068,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Il s'agit de", "Il importe de", "Il convient de"],
         options: ["Il s'agit de", "C'est agi de", "Il s'agit que", "Elle s'agit de"],
         point: "impersonnel",
-        tag: "r2",
+        tag: "imp-sagir-de",
         why: "无人称结构 Il s'agit de + 不定式 表示“问题在于 / 核心是……”，主语固定为形式主语 il。",
       },
       {
@@ -1086,7 +1086,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["de l'ouverture"],
         options: ["de l'ouverture", "du ouvert", "de l'ouvertement", "à l'ouverture"],
         point: "nominalisation",
-        tag: "r1",
+        tag: "nom-verb-suffixes",
         why: "dans l'attente de + 名词化：ouvrir 的名词为 l'ouverture（开启），故为 de l'ouverture d'une concertation。",
       },
     ],
@@ -1109,7 +1109,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["la suppression"],
         options: ["la suppression", "le supprimage", "la supprimée", "le supprime"],
         point: "nominalisation",
-        tag: "t2",
+        tag: "nom-verb-suffixes",
         why: "supprimer 的规范阴性名词化是 la suppression（取消），不能生造 -age 后缀。",
       },
       {
@@ -1119,7 +1119,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["reste"],
         options: ["reste", "restent", "restait", "soit resté"],
         point: "impersonnel",
-        tag: "t2",
+        tag: "imp-postposed-singular",
         why: "无人称句 Il reste encore trois semaines 中形式主语 il 决定动词永远用第三人称单数 reste。",
       },
       {
@@ -1139,7 +1139,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["le"],
         options: ["le", "rétablir le", "du", "un"],
         point: "nominalisation",
-        tag: "r3",
+        tag: "nom-sentence-restructure",
         why: "后文已有 rétablissement des horaires，动词 demander 直接接定冠词 le rétablissement 即可。",
       },
     ],
@@ -1929,7 +1929,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Ce qui", "ce qui"],
         options: ["Ce qui", "Ce que", "Ce dont", "C'est qui"],
         point: "mise-en-relief",
-        tag: "r2",
+        tag: "mr-ce-qui-que",
         why: "句首从句缺主语（préoccupe le plus...），用 Ce qui ..., c'est ... 结构聚焦核心痛点。",
       },
       {
@@ -1938,7 +1938,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["face à", "pour pallier", "contre"],
         options: ["face à", "à cause que", "malgré que", "dont"],
         point: "mise-en-relief",
-        tag: "r1",
+        tag: "mr-prep-fronted",
         why: "C'est + 介词短语（face à cette pénurie）+ que 构成介词成分强调句（注意后面只能接 que，不接 où 或 dont）。",
       },
       {
@@ -2082,7 +2082,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["refaire"],
         options: ["refaire", "refait", "refaite", "à refaire"],
         point: "causatif",
-        tag: "r0",
+        tag: "caus-faire-basic",
         why: "faire + 不定式：faire 后紧跟不定式 refaire，中间不加介词，执行者由 par 引出。",
       },
       {
@@ -2091,7 +2091,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["fait"],
         options: ["fait", "faites", "faite", "faire"],
         point: "causatif",
-        tag: "t0",
+        tag: "caus-fait-invar",
         why: "前置直宾 les（les fenêtres，阴性复数）不影响 fait：fait + 不定式恒不配合 → les a fait poser。",
       },
       {
@@ -2100,7 +2100,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["entendus"],
         options: ["entendus", "entendu", "entendues", "entendre"],
         point: "causatif",
-        tag: "t3",
+        tag: "caus-perception-pp",
         why: "les peintres 自己在 chanter，前置直宾 que 是不定式的施动者 → 感官动词过去分词配合：entendus。",
       },
       {
@@ -2109,7 +2109,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["laissé"],
         options: ["laissé", "laissée", "laissés", "laisser"],
         point: "causatif",
-        tag: "r1",
+        tag: "caus-laisse-pp",
         why: "se laisser convaincre：她是“被说服”的一方，并不执行 convaincre；按传统规则与 1990 正字法都写 laissé。",
       },
       {
@@ -2201,7 +2201,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Aussi"],
         options: ["Aussi", "Donc", "Également", "Pourtant"],
         point: "registre-inversion",
-        tag: "t0",
+        tag: "ri-aussi-therefore",
         why: "句首 Aussi 表“因此”并引发复合倒装（la direction a-t-elle）；donc、également、pourtant 都不触发倒装。",
       },
       {
@@ -2210,7 +2210,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["sera-t-elle"],
         options: ["sera-t-elle", "sera-elle", "elle sera", "sera-t-il"],
         point: "registre-inversion",
-        tag: "r1",
+        tag: "ri-compound-inversion",
         why: "句首 Sans doute + 名词主语 → 复合倒装：cette décision sera-t-elle（元音相遇加 -t-，复指代词与阴性主语一致）。",
       },
       {
@@ -2219,7 +2219,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Toujours"],
         options: ["Toujours", "Encore", "Aussi", "Peut-être"],
         point: "registre-inversion",
-        tag: "r2",
+        tag: "ri-toujours-encore",
         why: "Toujours est-il que（尽管如此、事实仍是）是固定倒装短语，后接直陈式。",
       },
       {
@@ -2228,7 +2228,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["faut-il"],
         options: ["faut-il", "il faut", "faut-t-il", "faudra-il"],
         point: "registre-inversion",
-        tag: "r2",
+        tag: "ri-toujours-encore",
         why: "分句首 Encore（但还须）要求倒装：Encore faut-il que + 虚拟式；faut 以 t 结尾，不加补音。",
       },
       {
@@ -2237,7 +2237,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["a-t-il"],
         options: ["a-t-il", "a-il", "il a", "a-t-elle"],
         point: "registre-inversion",
-        tag: "t1",
+        tag: "ri-t-euphonique",
         why: "À peine + 名词主语 le rapport → 复合倒装 a-t-il été publié；a 与 il 元音相遇须加 -t-，代词与阳性主语一致。",
       },
     ],
@@ -2269,7 +2269,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["fait"],
         options: ["fait", "faites", "faite", "faits"],
         point: "causatif",
-        tag: "t0",
+        tag: "caus-fait-invar",
         why: "前置直宾 que（les maquettes，阴性复数）不影响 fait：使役结构 avait fait réaliser 中 fait 恒不配合。",
       },
       {
@@ -2320,7 +2320,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["fait"],
         options: ["fait", "faits", "faites", "faire"],
         point: "causatif",
-        tag: "t0",
+        tag: "caus-fait-invar",
         why: "使役结构 faire + 不定式中 fait 恒不配合，不随前置直宾 que（les travaux）加 -s。",
       },
       {
@@ -2350,7 +2350,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["fait"],
         options: ["fait", "faite", "faits", "laissée"],
         point: "causatif",
-        tag: "r1",
+        tag: "caus-fait-invar",
         why: "se faire + 不定式（遭受某事）中 fait 恒不配合，即使主语是女性：je me suis fait voler mon vélo。",
       },
     ],
@@ -2375,7 +2375,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["recherchez-vous", "que vous recherchez"],
         options: ["recherchez-vous", "que recherchez-vous", "vous recherchez-vous", "recherchez-t-vous"],
         point: "registre-inversion",
-        tag: "t2",
+        tag: "ri-adverb-inv-basic",
         why: "二选一：Peut-être + 倒装（recherchez-vous）或 Peut-être que + 正常语序（que vous recherchez），不能把 que 和倒装混在一起。",
       },
       {
@@ -2415,7 +2415,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["je vous prie"],
         options: ["je vous prie", "je te prie", "je vous prie à", "on vous prie"],
         point: "registre-inversion",
-        tag: "t3",
+        tag: "ri-register-upgrade",
         why: "正式求职信通篇用 vous，结尾套语 je vous prie d'agréer；混入 tu 属于语体混杂。",
       },
     ],

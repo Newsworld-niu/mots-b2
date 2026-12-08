@@ -886,9 +886,9 @@ try {
     const rawMarkLeakSheet = await pageG.evaluate(() => /\{[vpcak]:/.test(document.body.innerText || ""));
     assertCheck("Suite D: comparison hub renders 12 cross-chapter matrices with zero raw mark leaks", matrixCount === 12 && !rawMarkLeakSheet, `matrices=${matrixCount} leak=${rawMarkLeakSheet}`);
 
-    // Open new B2 point causatif with deep-link section=r3
+    // Open new B2 point causatif with deep-link section=r3 (resolves via tagAliases to caus-perception-pp)
     await pageG.goto(BASE + "#/grammar?p=causatif&section=r3", { waitUntil: "networkidle" });
-    await pageG.waitForSelector("#gram-sec-r3");
+    await pageG.waitForSelector("#gram-sec-caus-perception-pp");
     const hasRich = await pageG.evaluate(() => ({
       formulas: document.querySelectorAll(".gram-formula").length,
       tables: document.querySelectorAll(".gram-table").length,

@@ -1317,3 +1317,175 @@ test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 over
   assert.deepEqual(sprint.gramTags?.["interrogation|int-indirect-q"], { n: 1, w: 1 });
   assert.deepEqual(sprint.gramTags?.["passif-autres|pa-se-voir"], { n: 1, w: 0 });
 });
+
+test("syntax-2 batch (Batch 7) tiered points: all 42 tagAliases, sectionForTag, tagTier, tierForSection, traps anchor", () => {
+  const cases: { id: string; checks: [string, string, string, "core" | "advanced" | "detail"][] }[] = [
+    {
+      id: "mise-en-relief",
+      checks: [
+        ["r0", "mr-cest-qui", "mr-cest-qui", "core"],
+        ["r1", "mr-prep-fronted", "mr-prep-fronted", "core"],
+        ["r2", "mr-ce-qui-que", "mr-ce-qui-que", "core"],
+        ["r3", "mr-dislocation", "mr-dislocation", "advanced"],
+        ["r4", "mr-voila-duree", "mr-voila-duree", "advanced"],
+        ["t0", "mr-cest-qui", "mr-cest-qui", "core"],
+        ["t1", "mr-cest-que", "mr-cest-que", "core"],
+        ["t2", "mr-prep-fronted", "mr-prep-fronted", "core"],
+        ["t3", "mr-ce-dont-a-quoi", "mr-ce-dont-a-quoi", "advanced"],
+      ],
+    },
+    {
+      id: "nominalisation",
+      checks: [
+        ["r0", "nom-verb-suffixes", "nom-verb-suffixes", "core"],
+        ["r1", "nom-verb-irregular", "nom-verb-irregular", "core"],
+        ["r2", "nom-adj-suffixes", "nom-adj-suffixes", "core"],
+        ["r3", "nom-sentence-restructure", "nom-sentence-restructure", "core"],
+        ["t0", "nom-gender-agreement", "nom-gender-agreement", "advanced"],
+        ["t1", "nom-same-verb-diff-sense", "nom-same-verb-diff-sense", "advanced"],
+        ["t2", "nom-verb-irregular", "nom-verb-irregular", "core"],
+        ["t3", "nom-same-verb-diff-sense", "nom-same-verb-diff-sense", "advanced"],
+      ],
+    },
+    {
+      id: "impersonnel",
+      checks: [
+        ["r0", "imp-adj-mood", "imp-adj-mood", "advanced"],
+        ["r1", "imp-faut-vaut-suffit", "imp-faut-vaut-suffit", "core"],
+        ["r2", "imp-semble-vs-me-semble", "imp-semble-vs-me-semble", "advanced"],
+        ["r3", "imp-passive", "imp-passive", "advanced"],
+        ["t0", "imp-sagir-de", "imp-sagir-de", "core"],
+        ["t1", "imp-il-est-adj-de", "imp-il-est-adj-de", "core"],
+        ["t2", "imp-postposed-singular", "imp-postposed-singular", "core"],
+        ["t3", "imp-probable-vs-possible", "imp-probable-vs-possible", "advanced"],
+        ["t4", "imp-sagir-de", "imp-sagir-de", "core"],
+      ],
+    },
+    {
+      id: "causatif",
+      checks: [
+        ["r0", "caus-faire-basic", "caus-faire-basic", "core"],
+        ["r1", "caus-se-faire-laisser", "caus-se-faire-laisser", "advanced"],
+        ["r2", "caus-pronoun-pos", "caus-pronoun-pos", "core"],
+        ["r3", "caus-perception-pp", "caus-perception-pp", "advanced"],
+        ["t0", "caus-fait-invar", "caus-fait-invar", "core"],
+        ["t1", "caus-agent-a-par", "caus-agent-a-par", "core"],
+        ["t2", "caus-pronoun-pos", "caus-pronoun-pos", "core"],
+        ["t3", "caus-perception-pp", "caus-perception-pp", "advanced"],
+      ],
+    },
+    {
+      id: "registre-inversion",
+      checks: [
+        ["r0", "ri-adverb-inv-basic", "ri-adverb-inv-basic", "core"],
+        ["r1", "ri-compound-inversion", "ri-compound-inversion", "core"],
+        ["r2", "ri-a-peine-que", "ri-a-peine-que", "advanced"],
+        ["r3", "ri-register-upgrade", "ri-register-upgrade", "advanced"],
+        ["t0", "ri-aussi-therefore", "ri-aussi-therefore", "core"],
+        ["t1", "ri-t-euphonique", "ri-t-euphonique", "core"],
+        ["t2", "ri-adverb-inv-basic", "ri-adverb-inv-basic", "core"],
+        ["t3", "ri-register-upgrade", "ri-register-upgrade", "advanced"],
+      ],
+    },
+  ];
+  let totalAliases = 0;
+  for (const { id, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, "B2", id);
+    assert.equal(Object.keys(pt.tagAliases ?? {}).length, checks.length, `${id} alias count`);
+    totalAliases += checks.length;
+    for (const [oldTag, targetId, expectedSection, expectedTier] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+  assert.equal(totalAliases, 42);
+});
+
+test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
+  const expectedDetail: Record<string, number> = {
+    "mise-en-relief": 3,
+    nominalisation: 6,
+    impersonnel: 2,
+    causatif: 2,
+    "registre-inversion": 5,
+  };
+  for (const [id, wantDetail] of Object.entries(expectedDetail)) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    const det = pt.drills.filter((d) => drillTier(pt, d) === "detail");
+    assert.equal(det.length, wantDetail, `${id}: expected ${wantDetail} detail drills, got ${det.length}`);
+    assert.equal(countMatchingDrills(pt, {}, []), pt.drills.length - wantDetail, `${id}: default count excludes detail`);
+    assert.equal(countMatchingDrills(pt, {}, [], { includeDetail: true }), pt.drills.length, `${id}: includeDetail restores all`);
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const d of pickDrills(pt, { cards: {} }, 15, seed)) {
+        assert.notEqual(drillTier(pt, d), "detail", `${id}: detail drill drawn by default: ${d.s}`);
+      }
+    }
+  }
+
+  // 课堂补充 overlay mapping on causatif (t0 -> caus-fait-invar) and registre-inversion (t1 -> ri-t-euphonique)
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      causatif: {
+        updatedAt: T0,
+        drills: [
+          { id: "od-cau11111", drill: mk("La maison qu'ils ont fait construire.", [21, 25], "fait", "t0"), created: T0, updatedAt: T0 },
+        ],
+      },
+      "registre-inversion": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-ri111111", drill: mk("Peut-être viendra-t-il demain.", [10, 22], "viendra-t-il", "t1"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const overlaySnap = JSON.stringify(overlayProg.grammarOverlays);
+  const fullWithOverlay = withUserGrammar(grammar, overlayProg);
+  const mappedCaus = fullWithOverlay.points.find((p) => p.id === "causatif")!;
+  const addedCaus = mappedCaus.drills.at(-1)!;
+  assert.equal(addedCaus.g, "caus-fait-invar");
+  assert.equal(matchesFilter(mappedCaus, addedCaus, { tag: "t0" }), true);
+  assert.equal(matchesFilter(mappedCaus, addedCaus, { tag: "caus-fait-invar" }), true);
+  const mappedRi = fullWithOverlay.points.find((p) => p.id === "registre-inversion")!;
+  assert.equal(mappedRi.drills.at(-1)?.g, "ri-t-euphonique");
+  assert.equal(JSON.stringify(overlayProg.grammarOverlays), overlaySnap, "overlay input is not mutated");
+
+  // Dual-alias 20-answer fade window on mise-en-relief (r0 + t0 -> mr-cest-qui)
+  const mr = grammar.points.find((p) => p.id === "mise-en-relief")!;
+  const legacy = {
+    [tagKey("mise-en-relief", "r0")]: { n: 10, w: 6 },
+    [tagKey("mise-en-relief", "t0")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(mr, legacy, "mr-cest-qui"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(mr, legacy, "r0"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(mr, legacy, "t0"), { n: 20, w: 10 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "mr-cest-qui", ok: true }));
+  prog = applyPointRound(prog, "mise-en-relief", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "mise-en-relief", ok(9), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(mr, prog.gramTags, "mr-cest-qui"), { n: 20, w: 0.5 });
+  prog = applyPointRound(prog, "mise-en-relief", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(mr, prog.gramTags, "mr-cest-qui"), { n: 20, w: 0 });
+  assert.deepEqual(prog.gramTags![tagKey("mise-en-relief", "r0")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("mise-en-relief", "t0")], { n: 10, w: 4 });
+
+  // Canonical sprint write for Batch 7 tags
+  const sprint = applySprintResult(
+    emptyProgress("t"),
+    [
+      { point: "causatif", tag: "caus-fait-invar", ok: false },
+      { point: "registre-inversion", tag: "ri-toujours-encore", ok: true },
+    ],
+    T0,
+  );
+  assert.deepEqual(sprint.gramTags?.["causatif|caus-fait-invar"], { n: 1, w: 1 });
+  assert.deepEqual(sprint.gramTags?.["registre-inversion|ri-toujours-encore"], { n: 1, w: 0 });
+});

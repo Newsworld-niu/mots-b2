@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
 import { drillId, type Drill, type GrammarData, type GrammarPoint } from "../../src/lib/grammar.ts";
-import { applyDrillPatches, badTagId, checkTieredDrills, checkTieredPoint, conjPresentRows, mixedFormatErrors, type ConjVerb } from "./tiered.ts";
+import { applyDrillPatches, badTagId, checkTieredDrills, checkTieredPoint, conjPresentRows, mixedFormatErrors, resetLegacyFieldsForTiered, type ConjVerb } from "./tiered.ts";
 import { parseWritten, type Problem } from "./written.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -147,6 +147,62 @@ test("a point made tiered in one file and patched by index in another is refused
   // old patches on another point, or no tiered point at all: fine
   assert.deepEqual(mixedFormatErrors([tieredFile, { file: "e.json", points: { other: { rulesPatch: [] } } }]), []);
   assert.deepEqual(mixedFormatErrors([legacyFile]), []);
+});
+
+test("mixedFormatErrors: a tiered point cannot split across multiple enrichment files in either order", () => {
+  const tieredA = { file: "a.json", points: { demo: { format: "tiered", rules: [], traps: [], tagAliases: {} } } };
+  const tieredB = { file: "b.json", points: { demo: { format: "tiered", rules: [], traps: [], tagAliases: {} } } };
+  const extraNonLegacy = { file: "c.json", points: { demo: { tables: [], pitfalls: [], intro: "x" } } };
+  // non-legacy patch before tiered, and tiered before non-legacy patch
+  const before = mixedFormatErrors([extraNonLegacy, tieredA]);
+  assert.equal(before.length, 1);
+  assert.match(before[0], /^demo: tiered in a\.json must live in a single enrichment file, found in c\.json, a\.json$/);
+  const after = mixedFormatErrors([tieredA, extraNonLegacy]);
+  assert.equal(after.length, 1);
+  assert.match(after[0], /^demo: tiered in a\.json must live in a single enrichment file, found in a\.json, c\.json$/);
+  // duplicate tiered declaration across two files
+  const dup = mixedFormatErrors([tieredA, tieredB]);
+  assert.equal(dup.length, 1);
+  assert.match(dup[0], /^demo: tiered in a\.json, b\.json must live in a single enrichment file/);
+});
+
+test("resetLegacyFieldsForTiered: deletes baseline new-points attachments cleanly and preserves pairs slot when incoming.pairs is set", () => {
+  const basePoint: Pt = {
+    ...point({ tagAliases: { r0: "er-basic", r1: "ger-cer", t0: "er-basic" } }),
+    tables: [{ title: "old-t", headers: ["a"], rows: [["b"]] }],
+    pitfalls: [{ wrong: "old-w", right: "old-r", why: "old-why", tag: "t0" }],
+    exceptions: ["old-exc"],
+    pairs: [{ a: "old-a", b: "old-b", d: "old-d" }],
+  };
+  resetLegacyFieldsForTiered(basePoint);
+  assert.equal("tables" in basePoint, false);
+  assert.equal("pitfalls" in basePoint, false);
+  assert.equal("exceptions" in basePoint, false);
+  assert.equal("pairs" in basePoint, false);
+  assert.deepEqual(checkTieredPoint(basePoint, BASE), []);
+  // if an enrichment illegally re-adds exceptions after reset, checkTieredPoint still rejects it
+  basePoint.exceptions = ["illegal-exc"];
+  assert.match(checkTieredPoint(basePoint, BASE).join("\n"), /exceptions must be empty/);
+
+  // two-argument form: when incoming.pairs is provided, keep the pairs slot in-place (no key-order drift) while deleting tables/pitfalls/exceptions
+  const withIncomingPairs: Pt = {
+    ...point({ tagAliases: { r0: "er-basic", r1: "ger-cer", t0: "er-basic" } }),
+    pairs: [{ a: "old-a", b: "old-b", d: "old-d" }],
+    motto: "keep-after-pairs",
+    tables: [{ title: "old-t", headers: ["a"], rows: [["b"]] }],
+    pitfalls: [{ wrong: "old-w", right: "old-r", why: "old-why", tag: "t0" }],
+    exceptions: ["old-exc"],
+  };
+  const incomingPairs = [{ a: "new-a", b: "new-b", d: "new-d", tag: "er-basic" }];
+  const expectedKeys = Object.keys(withIncomingPairs).filter((k) => k !== "tables" && k !== "pitfalls" && k !== "exceptions");
+  resetLegacyFieldsForTiered(withIncomingPairs, { pairs: incomingPairs });
+  assert.equal("tables" in withIncomingPairs, false);
+  assert.equal("pitfalls" in withIncomingPairs, false);
+  assert.equal("exceptions" in withIncomingPairs, false);
+  assert.equal("pairs" in withIncomingPairs, true);
+  withIncomingPairs.pairs = incomingPairs;
+  assert.deepEqual(Object.keys(withIncomingPairs), expectedKeys, "pairs key position must not drift relative to remaining keys");
+  assert.deepEqual(checkTieredPoint(withIncomingPairs, BASE), []);
 });
 
 test("the built present passes its own checks", () => {
