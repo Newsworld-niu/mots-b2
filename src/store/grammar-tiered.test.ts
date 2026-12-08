@@ -508,3 +508,191 @@ test("plus-que-parfait: 细节 drills excluded by default, 课堂补充 t0 alias
   assert.deepEqual(prog.gramTags![tagKey("plus-que-parfait", "r1")], { n: 10, w: 6 });
   assert.deepEqual(prog.gramTags![tagKey("plus-que-parfait", "t0")], { n: 10, w: 4 });
 });
+
+test("tense-b2 batch: old r/t aliases resolve to rule/pitfall ids and expand their layer", () => {
+  const cases: {
+    id: string;
+    checks: [oldTag: string, targetId: string, expectedSection: string, expectedTier: "core" | "advanced" | "detail", isPitfall?: boolean][];
+  }[] = [
+    {
+      id: "cond-passe",
+      checks: [
+        ["r0", "cp-formation", "cp-formation", "core"],
+        ["r1", "cp-si-past", "cp-si-past", "core"],
+        ["r2", "cp-regret-reproach", "cp-regret-reproach", "core"],
+        ["r3", "cp-cond-subjonctif", "cp-cond-subjonctif", "advanced"],
+        ["r4", "cp-mixed-hypothese", "cp-mixed-hypothese", "advanced"],
+        ["t0", "cp-si-no-cond", "cp-si-past", "core", true],
+        ["t1", "cp-si-three", "cp-si-three", "core"],
+        ["t2", "cp-aurais-du-vs-ai-du", "cp-aurais-du-vs-ai-du", "advanced"],
+        ["t3", "cp-au-cas-ou", "cp-au-cas-ou", "advanced"],
+        ["t4", "cp-et-que", "cp-et-que", "detail"],
+      ],
+    },
+    {
+      id: "futur-anterieur",
+      checks: [
+        ["r0", "fa-formation", "fa-formation", "core"],
+        ["r1", "fa-time-clause", "fa-time-clause", "core"],
+        ["r2", "fa-deadline", "fa-deadline", "core"],
+        ["t0", "fa-time-clause", "fa-time-clause", "core"],
+        ["t1", "fa-vs-cond-passe", "fa-vs-cond-passe", "advanced"],
+        ["t2", "fa-si-boundary", "fa-si-boundary", "advanced"],
+      ],
+    },
+    {
+      id: "subj-indicatif",
+      checks: [
+        ["r0", "mood-ind-certain", "mood-ind-certain", "core"],
+        ["r1", "mood-subj-triggers", "mood-subj-triggers", "core"],
+        ["r2", "mood-neg-inv-opinion", "mood-neg-inv-opinion", "advanced"],
+        ["r3", "mood-dual-meaning", "mood-dual-meaning", "advanced"],
+        ["t0", "mood-esperer-souhaiter", "mood-esperer-souhaiter", "advanced"],
+        ["t1", "mood-apres-avant-que", "mood-apres-avant-que", "advanced"],
+        ["t2", "mood-probable-possible", "mood-probable-possible", "advanced"],
+        ["t3", "mood-same-subject", "mood-same-subject", "core"],
+        ["t4", "mood-trouver-eval", "mood-trouver-eval", "advanced"],
+        ["t5", "mood-past-main", "mood-past-main", "advanced"],
+      ],
+    },
+    {
+      id: "subj-passe",
+      checks: [
+        ["r0", "sp-formation", "sp-formation", "core"],
+        ["r1", "sp-triggers", "sp-triggers", "core"],
+        ["t0", "sp-anteriority", "sp-anteriority", "core"],
+        ["t1", "sp-agreement", "sp-agreement", "advanced"],
+        ["t2", "sp-aie-spelling", "sp-aie-spelling", "core"],
+      ],
+    },
+    {
+      id: "participe-present",
+      checks: [
+        ["r0", "ppres-formation", "ppres-formation", "core"],
+        ["r1", "ppres-spell-pairs", "ppres-spell-pairs", "advanced"],
+        ["r2", "ppres-comp-form", "ppres-comp-form", "core"],
+        ["r3", "ppres-clause", "ppres-clause", "advanced"],
+        ["t0", "ppres-vs-adj", "ppres-vs-adj", "core"],
+        ["t1", "ppres-vs-adj", "ppres-vs-adj", "core"],
+        ["t2", "ppres-vs-gerondif", "ppres-vs-gerondif", "advanced"],
+        ["t3", "ppres-register-oral", "ppres-register-oral", "advanced"],
+        ["t4", "ppres-formal-letters", "ppres-formal-letters", "advanced"],
+      ],
+    },
+    {
+      id: "infinitif",
+      checks: [
+        ["r0", "inf-same-subject", "inf-same-subject", "core"],
+        ["r1", "inf-conj-pairs", "inf-conj-pairs", "core"],
+        ["r2", "inf-passe", "inf-passe", "core"],
+        ["r3", "inf-negation", "inf-negation", "advanced"],
+        ["r4", "inf-perception-motion", "inf-perception-motion", "advanced"],
+        ["t0", "inf-no-same-que", "inf-same-subject", "core", true],
+        ["t1", "inf-opinion-both", "inf-opinion-both", "advanced"],
+        ["t2", "inf-il-faut", "inf-il-faut", "core"],
+        ["t3", "inf-adj-de", "inf-adj-de", "core"],
+      ],
+    },
+    {
+      id: "passe-simple",
+      checks: [
+        ["r0", "ps-er-a", "ps-er-a", "core"],
+        ["r1", "ps-ir-re-i", "ps-ir-re-i", "core"],
+        ["r2", "ps-u-type", "ps-u-type", "core"],
+        ["r3", "ps-core-irreg", "ps-core-irreg", "core"],
+        ["r4", "ps-stem-diff-pp", "ps-stem-diff-pp", "advanced"],
+        ["t0", "ps-fut-vs-fit", "ps-fut-vs-fit", "advanced"],
+        ["t1", "ps-homographs", "ps-homographs", "advanced"],
+        ["t2", "ps-vs-imparfait", "ps-vs-imparfait", "advanced"],
+        ["t3", "ps-eut-pron", "ps-eut-pron", "advanced"],
+      ],
+    },
+  ];
+  for (const { id, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, "B2", id);
+    for (const [oldTag, targetId, expectedSection, expectedTier, isPitfall] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      if (isPitfall) {
+        assert.equal(findPitfallById(pt, oldTag)?.id, targetId, `${id} findPitfallById(${oldTag})`);
+        assert.equal(findRuleByTag(pt, oldTag), undefined, `${id} pitfall alias ${oldTag} should not match a rule directly`);
+      } else {
+        assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+      }
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+});
+
+test("futur-anterieur: 细节 drills excluded by default, 课堂补充 t0/r1 overlay mapping, r1+t0 dual-alias 19→20 fade window, and canonical sprint write", () => {
+  const fa = grammar.points.find((p) => p.id === "futur-anterieur")!;
+  const detailCount = fa.drills.filter((d) => drillTier(fa, d) === "detail").length;
+  assert.equal(detailCount, 2, "futur-anterieur has 2 effective detail drills");
+  assert.equal(countMatchingDrills(fa, {}, []), fa.drills.length - detailCount);
+  assert.equal(countMatchingDrills(fa, {}, [], { includeDetail: true }), fa.drills.length);
+  assert.equal(practicableCount(fa, {}, []), fa.drills.length - detailCount);
+  assert.equal(practicableCount(fa, {}, [], { includeDetail: true }), fa.drills.length);
+  for (let seed = 1; seed <= 40; seed++) {
+    for (const d of pickDrills(fa, { cards: {} }, 15, seed)) {
+      assert.notEqual(drillTier(fa, d), "detail", `detail drill drawn by default: ${d.s}`);
+    }
+  }
+
+  // 课堂补充 overlay with legacy t0 alias maps to fa-time-clause and matches both r1 and fa-time-clause filters
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "futur-anterieur": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-fa111111", drill: mk("Dès que tu auras fini, appelle-moi.", [11, 21], "auras fini", "t0"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const overlaySnap = JSON.stringify(overlayProg.grammarOverlays);
+  const mapped = withUserGrammar(grammar, overlayProg).points.find((p) => p.id === "futur-anterieur")!;
+  const added = mapped.drills.at(-1)!;
+  assert.equal(added.g, "fa-time-clause");
+  assert.equal(matchesFilter(mapped, added, { tag: "r1" }), true);
+  assert.equal(matchesFilter(mapped, added, { tag: "fa-time-clause" }), true);
+  assert.equal(practicableCount(mapped, {}, []), fa.drills.length - detailCount + 1);
+  assert.equal(JSON.stringify(overlayProg.grammarOverlays), overlaySnap, "overlay input is not mutated");
+  assert.equal(grammar.points.find((p) => p.id === "futur-anterieur")!.drills.length, fa.drills.length, "cached base grammar is untouched");
+
+  // Dual-alias convergence: r1 and t0 both point to fa-time-clause and pool their legacy stats
+  const legacy = {
+    [tagKey("futur-anterieur", "r1")]: { n: 10, w: 6 },
+    [tagKey("futur-anterieur", "t0")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(fa, legacy, "fa-time-clause"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(fa, legacy, "r1"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(fa, legacy, "t0"), { n: 20, w: 10 });
+
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "fa-time-clause", ok: true }));
+  // After 19 new right answers, 1 slot of the 20-answer window is still filled by combined legacy rate (10/20 = 0.5)
+  prog = applyPointRound(prog, "futur-anterieur", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "futur-anterieur", ok(9), "focused", T0 + 1);
+  const at19 = effectiveTagStat(fa, prog.gramTags, "fa-time-clause")!;
+  assert.equal(at19.n, 20);
+  assert.equal(at19.w, 0.5);
+  assert.deepEqual(prog.gramTags![tagKey("futur-anterieur", "r1")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("futur-anterieur", "t0")], { n: 10, w: 4 });
+
+  // After the 20th answer, legacy aliases are completely out while old keys stay untouched
+  prog = applyPointRound(prog, "futur-anterieur", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(fa, prog.gramTags, "fa-time-clause"), { n: 20, w: 0 });
+  assert.deepEqual(effectiveTagStat(fa, prog.gramTags, "fa-time-clause"), prog.gramTags![tagKey("futur-anterieur", "fa-time-clause")]);
+  assert.deepEqual(prog.gramTags![tagKey("futur-anterieur", "r1")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("futur-anterieur", "t0")], { n: 10, w: 4 });
+
+  // Sprint answers write canonical semantic keys
+  const sprint = applySprintResult(emptyProgress("t"), [{ point: "futur-anterieur", tag: "fa-time-clause", ok: false }], T0);
+  assert.deepEqual(sprint.gramTags?.["futur-anterieur|fa-time-clause"], { n: 1, w: 1 });
+});

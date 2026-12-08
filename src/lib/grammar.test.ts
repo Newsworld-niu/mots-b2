@@ -12,6 +12,7 @@ import {
   joinOrderTokens,
   orderRight,
   parseGrammarMarks,
+  resolveTag,
   sameTokenMultiset,
   shuffled,
   stripGrammarMarks,
@@ -130,18 +131,20 @@ test("pickDrills spreads across tags, varies kinds, favours weak tags and folds 
   assert.ok(new Set(picked.map((d) => d.k)).size >= 3, "mixes drill kinds");
   assert.ok(new Set(picked.map((d) => d.g)).size >= 5, "spreads over tags");
 
-  // make r2 weak and all other tags strong: r2 should come up much more often across seeds
+  // make the resolved r2 tag weak and all other tags strong: weakTag should come up much more often across seeds
+  const weakTag = resolveTag(pt, "r2");
+  const strongTag = resolveTag(pt, "r0");
   const weakP = emptyProgress();
-  weakP.gramTags = Object.fromEntries(tagsOf(pt).map((t) => [tagKey(pt.id, t), t === "r2" ? { n: 10, w: 9 } : { n: 10, w: 0 }]));
+  weakP.gramTags = Object.fromEntries(tagsOf(pt).map((t) => [tagKey(pt.id, t), t === weakTag ? { n: 10, w: 9 } : { n: 10, w: 0 }]));
   let r2 = 0;
   let r0 = 0;
   for (let s = 1; s <= 40; s++) {
     for (const d of pickDrills(pt, weakP, 8, s)) {
-      if (d.g === "r2") r2++;
-      if (d.g === "r0") r0++;
+      if (d.g === weakTag) r2++;
+      if (d.g === strongTag) r0++;
     }
   }
-  assert.ok(r2 > r0 * 1.5, `expected weak tag r2 (${r2}) >> strong tag r0 (${r0})`);
+  assert.ok(r2 > r0 * 1.5, `expected weak tag ${weakTag} (${r2}) >> strong tag ${strongTag} (${r0})`);
   assert.ok(tagLabel(pt, "r0").length > 0 && tagLabel(pt, "t0").length > 0);
 });
 

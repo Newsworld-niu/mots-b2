@@ -41,6 +41,12 @@ const OLD_PC_IMPARFAIT_R4 = "两个时态还有几种常考的特殊用法。未
  */
 const OLD_CONDITIONNEL_R1 = "条件式现在时最常见的用法：① 礼貌与缓和：把 vouloir、pouvoir、aimer、avoir 放进条件式，请求显得委婉（Je {v:voudrais}…、Pourriez-vous… ?、Auriez-vous l'heure ?），比直陈式 Je veux…、Avez-vous… ? 客气得多。② 建议和劝告：tu devrais、vous pourriez。③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事；si 后面本身绝不用条件式。④ 过去中的将来：主句是过去时，从句里「将会发生」的事用条件式现在时（Il a dit qu'il viendrait）。这里没有任何假设，只是把将来时搬进过去的视角，不要和 ③ 混为一谈。";
 const OLD_COND_INCERTAIN_R2 = "同一个消息，用直陈式表示已经确认的事实，用条件式表示有所保留。新闻里常配合消息来源：{p:selon}、{p:d'après} + 来源，或 de source policière、selon nos informations 等。一个来源标记就够了，切忌叠床架屋：il paraît que、on dit que 本身已经表示「听说」，后面一般用直陈式；不要写成 *Selon X, il paraît que… 再加条件式。";
+/**
+ * Two rule texts from tense-b2 points before they became tiered (frozen verbatim from baseline b2b392e1): kept so
+ * the compiler stays tested on long one-line sentence splits and an embedded half-width « ? » (« Crois-tu que… ? »).
+ */
+const OLD_INFINITIF_R4 = "感知动词（voir、entendre、regarder、écouter、sentir）+ 不定式。运动动词（aller、venir、sortir、monter、descendre、passer）直接 + 不定式表示目的。faire / laisser + 不定式。croire、penser、estimer 主语相同时可以直接 + 不定式（书面）。不定式还可以当主语，或在说明书、告示里代替命令式。";
+const OLD_SUBJ_INDICATIF_R2 = "penser、croire、être sûr、trouver、il me semble 这类看法动词，肯定时接直陈式；用于否定（je ne pense pas que）或主谓倒装的疑问（Crois-tu que… ?）时，说话人不再确认这件事，从句通常改用虚拟式。用 est-ce que 或语调提问时两种都可以。反过来，douter 被否定（je ne doute pas que）时也可以用直陈式。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -83,8 +89,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72) = 382
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 382);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86) = 440
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 440);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -336,7 +342,7 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
     assert.equal(r.text.slice(at).trim(), "", id);
     return texts;
   };
-  assert.deepEqual(sentences("infinitif#r4"), [
+  assert.deepEqual(sentences(["old infinitif#r4", derivedRule(OLD_INFINITIF_R4)]), [
     "感知动词（voir、entendre、regarder、écouter、sentir）+ 不定式。",
     "运动动词（aller、venir、sortir、monter、descendre、passer）直接 + 不定式表示目的。",
     "faire / laisser + 不定式。",
@@ -349,7 +355,7 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
   assert.equal(sentences("discours-indirect#r0").length, 3);
   assert.match(sentences(["old cond-incertain#r2", derivedRule(OLD_COND_INCERTAIN_R2)])[2], /^一个来源标记就够了/);
   // a half-width « ? » inside French (« Crois-tu que… ? ») never ends a sentence
-  assert.ok(sentences("subj-indicatif#r2")[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
+  assert.ok(sentences(["old subj-indicatif#r2", derivedRule(OLD_SUBJ_INDICATIF_R2)])[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
   // one sentence, a short rule, or a rule with blocks already: unchanged
   assert.equal(rule("cause-consequence#r1").sections, undefined);
   assert.equal(rule("verbes-prep#r2").sections, undefined);

@@ -104,7 +104,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ait pris"],
         options: ["ait pris", "a pris", "prenait", "prenne"],
         point: "subj-passe",
-        tag: "r1",
+        tag: "sp-triggers",
         why: "Bien que 要求虚拟式，且 l'an dernier 表示动作已在主句之前完成，须用虚拟式过去时 ait pris。",
       },
       {
@@ -122,7 +122,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["doit"],
         options: ["doit", "doive", "devrait", "ait dû"],
         point: "subj-indicatif",
-        tag: "r0",
+        tag: "mood-ind-certain",
         why: "Il est évident que 表示确定事实（非怀疑/愿望），用直陈式 doit。",
       },
       {
@@ -152,7 +152,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["avait investi"],
         options: ["avait investi", "a investi", "investissait", "investirait"],
         point: "cond-passe",
-        tag: "r1",
+        tag: "cp-si-past",
         why: "il y a dix ans 表示与过去事实相反的假设，si 从句用愈过去时 avait investi。",
       },
       {
@@ -161,7 +161,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["n'auraient pas fermé"],
         options: ["n'auraient pas fermé", "ne fermeraient pas", "n'ont pas fermé", "ne fermaient pas"],
         point: "cond-passe",
-        tag: "r1",
+        tag: "cp-si-past",
         why: "en 2020 指向过去已发生的结果，主句用条件式过去时 n'auraient pas fermé。",
       },
       {
@@ -219,7 +219,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["aura adopté"],
         options: ["aura adopté", "adoptera", "ait adopté", "avait adopté"],
         point: "futur-anterieur",
-        tag: "r1",
+        tag: "fa-time-clause",
         why: "dès que 表示“一旦完成……就……”，先于将来主句完成的动作要用先将来时 aura adopté。",
       },
       {
@@ -251,7 +251,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Étant", "étant"],
         options: ["Étant", "Ayant", "Été", "Soit"],
         point: "participe-present",
-        tag: "r3",
+        tag: "ppres-preps-nouns",
         why: "Étant donné（鉴于、考虑到）是高频 B2 因果分词固定短语。",
       },
       {
@@ -312,7 +312,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["avaient préparé"],
         options: ["avaient préparé", "auraient préparé", "ont préparé", "préparaient"],
         point: "cond-passe",
-        tag: "t0",
+        tag: "cp-si-no-cond",
         why: "法语铁律：si 条件从句中绝不直接使用 conditionnel，过去非真实假设须改为愈过去时 avaient préparé。",
       },
       {
@@ -354,7 +354,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["est"],
         options: ["est", "soit", "était", "sera"],
         point: "subj-indicatif",
-        tag: "r0",
+        tag: "mood-ind-certain",
         why: "肯定句 Je pense que 表达确信判断，从句须用直陈式 est。",
       },
       {
@@ -363,7 +363,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["puissent"],
         options: ["puissent", "peuvent", "pourront", "pouvaient"],
         point: "subj-indicatif",
-        tag: "r2",
+        tag: "mood-neg-inv-opinion",
         why: "否定句 je ne suis pas certain que 表示怀疑或不确定，从句用虚拟式 puissent。",
       },
       {
@@ -381,7 +381,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ait voulu"],
         options: ["ait voulu", "a voulu", "veuille", "voulait"],
         point: "subj-passe",
-        tag: "r1",
+        tag: "sp-triggers",
         why: "bien que 要求虚拟式，且 hier 表明发生在过去，须用虚拟式过去时 ait voulu。",
       },
     ],
@@ -605,7 +605,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Prenant conscience", "prenant conscience"],
         options: ["Prenant conscience", "En prenant conscience", "Pris conscience", "Qui prenant conscience"],
         point: "participe-present",
-        tag: "r0",
+        tag: "ppres-uses",
         why: "现在分词短语置于句首直接说明主语这样做的原因/背景，相当于 Comme ils prennent conscience。",
       },
       {
@@ -654,7 +654,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["aura été"],
         options: ["aura été", "sera", "a été", "est"],
         point: "futur-anterieur",
-        tag: "r1",
+        tag: "fa-passive",
         why: "Dès que 后动作先于主句将来时 recevrez 完成，被动语态先将来时为 aura été validé。",
       },
       {
@@ -663,7 +663,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["aurez téléchargé"],
         options: ["aurez téléchargé", "téléchargerez", "téléchargez", "avez téléchargé"],
         point: "futur-anterieur",
-        tag: "r1",
+        tag: "fa-time-clause",
         why: "Une fois que 引导从句表示先于主句动作完成的将来行为，用先将来时 aurez téléchargé。",
       },
       {
@@ -1160,7 +1160,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Convainquant", "convainquant"],
         options: ["Convainquant", "Convaincant", "Convaincues", "Convaincu"],
         point: "participe-present",
-        tag: "t1",
+        tag: "ppres-spell-pairs",
         why: "后接直接宾语 le jury 具有动词支配力，须用现在分词拼写 Convainquant（保留 qu，不变形）。",
       },
       {
@@ -1169,7 +1169,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["convaincant"],
         options: ["convaincant", "convainquant", "convaincante", "convaincu"],
         point: "participe-present",
-        tag: "r1",
+        tag: "ppres-spell-pairs",
         why: "受程度副词 très 修饰作表语/定语，是形容词性分词 un rapport très convaincant（qu 变为 c）。",
       },
       {
@@ -1178,7 +1178,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["fatigantes"],
         options: ["fatigantes", "fatiguantes", "fatiguant", "fatigant"],
         point: "participe-present",
-        tag: "r1",
+        tag: "ppres-spell-pairs",
         why: "作 être 表语说明性质，用形容词性分词 fatigant（去掉 u），并配合阴性复数 ces réunions 为 fatigantes。",
       },
       {
@@ -1187,7 +1187,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ayant obtenu", "ayant provoqué"],
         options: ["ayant obtenu", "obtenues", "avoir obtenu", "étant obtenu"],
         point: "participe-present",
-        tag: "r2",
+        tag: "ppres-comp-form",
         why: "复合分词 ayant obtenu un consensus 表示先于主句 ont permis 完成的原因（“由于已达成共识”）。",
       },
     ],
@@ -1210,7 +1210,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["négligeant"],
         options: ["négligeant", "négligentes", "négligent", "négligeantes"],
         point: "participe-present",
-        tag: "t1",
+        tag: "ppres-spell-pairs",
         why: "后面直接支配宾语 leurs réseaux，必须是动词性的现在分词 négligeant（保留 ge，且不随名词变形）。",
       },
       {
@@ -1220,7 +1220,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["disposant"],
         options: ["disposant", "disposantes", "disposés", "en disposant"],
         point: "participe-present",
-        tag: "t0",
+        tag: "ppres-vs-adj",
         why: "disposer d'un budget 带间接宾语补语，属于现在分词，法语现在分词绝无性数变化，须改为 disposant。",
       },
       {
@@ -1230,7 +1230,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["précédant"],
         options: ["précédant", "précédente", "précédent", "précédée"],
         point: "participe-present",
-        tag: "r1",
+        tag: "ppres-spell-pairs",
         why: "后接直接宾语 la sécheresse（“旱灾之前的那一年”），须用现在分词 précédant 而非形容词 précédente。",
       },
       {
@@ -1240,7 +1240,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["différentes"],
         options: ["différentes", "différant", "différents", "différente"],
         point: "participe-present",
-        tag: "r1",
+        tag: "ppres-spell-pairs",
         why: "表示“不同的策略”作性质定语（若用现在分词应为 différant de qqch），此处须用形容词性分词并配合阴性复数 différentes。",
       },
     ],
@@ -1366,7 +1366,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["ait mesuré"],
         options: ["ait mesuré", "a mesuré", "mesure", "avait mesuré"],
         point: "subj-passe",
-        tag: "r1",
+        tag: "sp-triggers",
         why: "douter que 要求虚拟式，且“衡量事态严重性”发生在过去时间点 avant la grève du mois dernier，须用虚拟式过去时 ait mesuré。",
       },
       {
@@ -1375,7 +1375,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["puisse"],
         options: ["puisse", "peut", "pourra", "pouvait"],
         point: "subj-indicatif",
-        tag: "r1",
+        tag: "mood-probable-possible",
         why: "不带间接宾语的 il semble que 表示主观推测/不确定印象，规范书面语常接虚拟式 puisse。",
       },
       {
@@ -1384,7 +1384,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["est", "reste", "demeure"],
         options: ["est", "soit", "fût", "ait été"],
         point: "subj-indicatif",
-        tag: "r0",
+        tag: "mood-probable-possible",
         why: "带间接宾语代词的 il me semble que 相当于 je pense que（个人肯定判断），后接直陈式 est。",
       },
       {
@@ -1393,7 +1393,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["puisse"],
         options: ["puisse", "peut", "pourrait", "pourra"],
         point: "subj-indicatif",
-        tag: "r1",
+        tag: "mood-relative-subj",
         why: "先行词受唯一定语 le seul（或最高级 le premier / le meilleur）修饰且表达主观判断时，关系从句用虚拟式 puisse。",
       },
     ],
@@ -1417,7 +1417,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["débloquera"],
         options: ["débloquera", "débloque", "ait débloqué", "débloquerait"],
         point: "subj-indicatif",
-        tag: "t0",
+        tag: "mood-esperer-souhaiter",
         why: "espérer que 虽然语义含“希望”，但在法语肯定句中固定接直陈式（dès janvier prochain 用简单将来时 débloquera）。",
       },
       {
@@ -1427,7 +1427,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["puissent"],
         options: ["puissent", "peuvent", "pourront", "pouvaient"],
         point: "subj-indicatif",
-        tag: "r2",
+        tag: "mood-neg-inv-opinion",
         why: "personne ne pense que 为否定观点句，确信度消失，从句必须改为虚拟式 puissent。",
       },
       {
@@ -1437,7 +1437,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["n'ait pas payé"],
         options: ["n'ait pas payé", "n'a pas payé", "ne paie pas", "n'avait pas payé"],
         point: "subj-passe",
-        tag: "r1",
+        tag: "sp-triggers",
         why: "regretter que 表达遗憾情感触发虚拟式，且 l'an passé 指向过去完成事件，须用虚拟式过去时 n'ait pas payé。",
       },
       {
@@ -1447,7 +1447,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["a versé", "avait versé"],
         options: ["a versé", "ait versé", "verse", "verserait"],
         point: "subj-indicatif",
-        tag: "t1",
+        tag: "mood-apres-avant-que",
         why: "考试语法规范中，après que 表示既成事实，必须用直陈式（复合过去时 a versé），不能类推 avant que 而误用虚拟式。",
       },
     ],
@@ -1469,7 +1469,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["avait aménagé"],
         options: ["avait aménagé", "aménageait", "aurait aménagé", "a aménagé"],
         point: "cond-passe",
-        tag: "r4",
+        tag: "cp-mixed-hypothese",
         why: "dès 2015 标明与过去事实相反的条件，si 从句用愈过去时 avait aménagé。",
       },
       {
@@ -1478,7 +1478,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["serait"],
         options: ["serait", "aurait été", "sera", "était"],
         point: "cond-passe",
-        tag: "r4",
+        tag: "cp-mixed-hypothese",
         why: "混合假设句精髓：条件在过去（2015），但结果落在现在（aujourd'hui），主句须用条件式现在时 serait 而非条件式过去时！",
       },
       {
@@ -1487,7 +1487,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["auraient perdu"],
         options: ["auraient perdu", "perdraient", "avaient perdu", "ont perdu"],
         point: "cond-passe",
-        tag: "r1",
+        tag: "cp-si-past",
         why: "l'hiver dernier 属于过去时间段内的非真实结果，用条件式过去时 auraient perdu。",
       },
       {
@@ -1496,7 +1496,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["Au cas où", "Dans le cas où", "au cas où"],
         options: ["Au cas où", "Si", "Bien que", "À condition que"],
         point: "cond-passe",
-        tag: "t3",
+        tag: "cp-au-cas-ou",
         why: "从句动词已是条件式 persisterait，引导“万一……”且后接条件式的固定连词短语是 Au cas où（Si 后绝不接条件式）。",
       },
     ],
@@ -1569,7 +1569,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["aura publié"],
         options: ["aura publié", "publiera", "a publié", "ait publié"],
         point: "futur-anterieur",
-        tag: "r1",
+        tag: "fa-time-clause",
         why: "dès que 引导将来时间从句，发布法令先于恢复通行发生，须用先将来时 aura publié。",
       },
       {
@@ -1578,7 +1578,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["auront pris"],
         options: ["auront pris", "prendront", "seront pris", "aient pris"],
         point: "futur-anterieur",
-        tag: "r1",
+        tag: "fa-time-clause",
         why: "une fois que les travaux auront pris fin（一旦道路工程结束），先完成动作使用先将来时 auront pris。",
       },
       {
@@ -1596,7 +1596,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["auront vérifié"],
         options: ["auront vérifié", "vérifient", "avaient vérifié", "vérifieraient"],
         point: "futur-anterieur",
-        tag: "r2",
+        tag: "fa-deadline",
         why: "d'ici vendredi soir（到周五晚之前）标明将来某一截止时刻前已完成的动作，独立主句用先将来时 auront vérifié。",
       },
     ],
@@ -2118,7 +2118,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["soit"],
         options: ["soit", "est", "sera", "serait"],
         point: "subj-indicatif",
-        tag: "r1",
+        tag: "mood-subj-conjs",
         why: "bien que 表让步，固定要求虚拟式：bien qu'elle soit débordée。",
       },
     ],
@@ -2278,7 +2278,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["sera"],
         options: ["sera", "soit", "ait été", "fût"],
         point: "subj-indicatif",
-        tag: "t2",
+        tag: "mood-probable-possible",
         why: "il est probable que 用直陈式（与 il est possible que + 虚拟式相对）：le budget sera revu。",
       },
       {
@@ -2287,7 +2287,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["soient"],
         options: ["soient", "seront", "sont", "seraient"],
         point: "subj-indicatif",
-        tag: "r2",
+        tag: "mood-neg-inv-opinion",
         why: "certain 用于否定时事情不再确定，从句改用虚拟式：il n'est pas certain que les recrutements soient gelés。",
       },
       {
@@ -2395,7 +2395,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["sois"],
         options: ["sois", "suis", "serai", "serais"],
         point: "subj-indicatif",
-        tag: "r1",
+        tag: "mood-subj-conjs",
         why: "bien que 固定要求虚拟式：bien que je sois encore étudiante。",
       },
       {
