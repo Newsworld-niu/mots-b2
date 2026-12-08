@@ -3877,140 +3877,420 @@
       ]
     },
     "accord-pp": {
+      "format": "tiered",
       "category": "determiner",
-      "rulesPatch": [
+      "intro": "过去分词要不要配合、和谁配合，取决于助动词以及直接宾语的位置。核心层先抓牢三条主链：être 与被动语态（含无助动词定语）、avoir 配前置直宾、间宾不配合，以及代词式动词的直宾 / 间宾区分；进阶层攻克 en、fait + 不定式、固有代动词、听得出来的阴性配合与无人称动词；细节层补充度量动词本义与转义、laissé / 感官动词 + 不定式及介词化分词。",
+      "motto": "être 配主语，avoir 配前置直宾；间宾、en、fait+不定式与无人称不变；代动词判直宾",
+      "decide": [
+        "无助动词作定语，或助动词是普通 être（非代动词）及被动语态吗？ → 与所修饰名词或主语性数配合（被动复合时态里的 été 永远不变；6 个双助动词位移词带直宾改用 avoir，转下一步）",
+        "是代词式动词吗？ → 先排固定不变项（se rendre compte、se faire + 不定式，以及 se parler / se succéder / se demander / se dire 等 se = 间宾）；固有代动词（s'enfuir、se souvenir、se méfier、s'évanouir）与主语配合（se rire de 例外不变）；其余按 avoir 办法找直接宾语：se = 直宾且后无直宾 → 配主语，后另有直宾 → 不变，另有直宾前置 → 配该前置直宾",
+        "用 avoir（或一般代动词）：直接宾语在哪？ → 没有直宾、直宾在动词后，或前置的是间接宾语（lui、leur、auxquels）→ 不配合",
+        "确认有前置成分（le / la / l' / les、que、quel(le)(s) + 名词、combien de + 名词）→ 先排除四大不变特例：前置代词 en、fait + 不定式（含 se faire）、无人称动词（qu'il a fait / fallu / y a eu）、度量动词本义（coûter / valoir / peser / durer）",
+        "确定要配合 → 按配合对象的阴阳性与单复数补写 -e / -s / -es；特别留意 écrit / écrite、ouvert / ouverte、pris / prise、mis / mise 等加 -e 后词尾辅音发音的分词"
+      ],
+      "walk": {
+        "s": "Les propositions qu'elle a soumises ont été adoptées, mais elle s'est rendu compte qu'elle n'avait pas relu l'étude qu'elle avait fait traduire.",
+        "z": "她提交的提案获得了通过，但她意识到自己还没重读让人翻译的那份研究报告。",
+        "steps": [
+          [
+            "a soumises 用的是 avoir，为什么写成 soumises？",
+            "关系代词 que 指代阴性复数 les propositions（une proposition），是前置直接宾语，过去分词与它配合写 soumises（且 soumis 加 -e 后 s 读 /z/，词尾复数 -s 不发音）"
+          ],
+          [
+            "ont été adoptées 里，为什么 été 不变，而 adoptées 要加 -es？",
+            "被动语态的过去分词与主语 les propositions（阴性复数）配合 → adoptées；复合过去时被动里的 été 本身永远不变"
+          ],
+          [
+            "主语是阴性 elle，为什么 s'est rendu compte 里的 rendu 不加 -e？",
+            "se rendre compte 中 compte 是动词后的直接宾语，s' 是间接宾语（rendre compte à soi），所以 rendu 永远不变"
+          ],
+          [
+            "n'avait pas relu l'étude 为什么不配合？",
+            "助动词是 avoir，直接宾语 l'étude（阴性）位于动词后面，不配合 → relu"
+          ],
+          [
+            "最后 qu'elle avait fait traduire 前面有指代阴性名词 l'étude 的关系代词 que，为什么 fait 还是不变？",
+            "fait + 不定式（fait traduire）是固定特例，不论前面有没有宾语，fait 永远不变"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "判定链一：助动词是 être 吗？是 → 过去分词像形容词一样和主语的性数配合（阴性加 -e，复数加 -s）。这包括 aller、venir、partir、naître、mourir 等移动和状态变化动词的复合时态，以及所有被动语态；被动复合时态里 été 本身永远不变：elle a été invitée。注意：sortir、monter、descendre、rentrer、passer、retourner 带直接宾语时改用 avoir，就转到判定链二：Elle a sorti la poubelle（不配合）。",
+          "id": "pp-etre-passive",
+          "tier": "core",
+          "group": "三条核心判定链",
+          "h": "être 动词、被动语态与无助动词定语：与主语或名词配合",
+          "text": "三种情形下过去分词像形容词一样直接与主语或所修饰名词配合（阴性加 -e，复数加 -s）：无助动词单独作定语或表语的分词（Une étude par{a:ue} ce matin）；普通 {v:être} 位移与状态变化动词的复合时态（Elles sont part{a:ies}、Nos voisines étaient ven{a:ues}）；以及被动语态（Les lois ont été vot{a:ées}），其中被动复合时态里的 {v:été} 永远不变。注意 sortir、monter、descendre、rentrer、retourner、passer 带直接宾语时改用 avoir（见「复合过去时」），随即转按 avoir 规则判断。",
           "formula": [
-            "主语 + {v:être} + 过去分词（和主语配合）",
-            "被动复合时态：{v:a été} + 过去分词（été 不变，后者配合）"
+            "普通 {v:être} 动词 / 无助动词定语 → 与主语 / 所修饰名词配合",
+            "被动复合时态：{v:a été} / {v:ont été} + 过去分词（été 永远不变，后者配主语）"
           ],
           "ex": [
             [
-              "Elle est arriv{a:ée}.",
-              "她到了。",
-              "être 动词 → 和 elle 配合"
+              "Les invitées sont ven{a:ues} hier soir, et une étude par{a:ue} ce matin confirme le bilan.",
+              "女客们昨晚来了，今早发表的一项研究证实这一结果。",
+              "être 动词配主语 les invitées；无助动词定语 parue 配 une étude"
             ],
             [
-              "Ils sont parti{a:s}.",
-              "他们走了。",
-              "阳性复数 → -s"
+              "Les nouvelles normes ont {v:été} publi{a:ées} au Journal officiel.",
+              "新的标准已在《政府公报》上公布。",
+              "被动复合时态：été 永远不变，publiées 配阴性复数主语"
             ],
             [
-              "Les lois ont été vot{a:ées}.",
-              "这些法律通过了。",
-              "被动：été 不变，votées 配合"
-            ],
-            [
-              "Les invitées sont ven{a:ues} hier soir.",
-              "女客们昨晚来了。",
-              "être 动词 → 和阴性复数主语配合"
-            ],
-            [
-              "Elle {v:a sorti} la poubelle.",
-              "她把垃圾拿出去了。",
-              "sortir 带直宾 → 改用 avoir；直宾在后 → 不变"
+              "Elle {v:a sorti} la poubelle avant de partir.",
+              "她出门前把垃圾拿了出去。",
+              "sortir 带直宾改用 avoir；直宾在后 → 不配合"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "判定链二：用 avoir 作助动词时，过去分词默认不变，按三步判断：① 找直接宾语：问「动词 + qui / quoi ?」。② 看位置：直宾在动词后或根本没有直宾 → 不变；直宾在动词前，而且是 le / la / l' / les、关系代词 que、quel(le)(s) + 名词、combien de + 名词 → 和它配合。③ 排除假直宾：代词 {c:en} 作前置宾语原则上不引起配合（Des erreurs, il en a commis）；无人称动词的过去分词永远不变（les chaleurs qu'il a fait、les efforts qu'il a fallu）；coûter、valoir、peser、durer、courir、vivre 用本义表示价格、重量、时长时，前面的 que 是状语，不配合（les cent euros que ce livre a coûté）；用转义表示「付出、带来、招致」时，que 是真正的直宾，要配合（les efforts que cela m'a coûtés）。",
+          "id": "pp-avoir-cod",
+          "tier": "core",
+          "group": "三条核心判定链",
+          "h": "avoir：仅与前置直接宾语配合",
+          "text": "用 {v:avoir} 作助动词时，过去分词不与主语配合：没有直接宾语或直接宾语位于动词后面时保持不变（J'ai écrit trois lettres）。当普通直接宾语位于动词前面——包括直宾代词 {c:le} / {c:la} / {c:l'} / {c:les}、关系代词 {c:que}、疑问或感叹短语 quel(le)(s) + 名词、以及 combien de + 名词——过去分词才与该前置直接宾语性数配合（特例见进阶与细节层）。",
           "formula": [
-            "{v:avoir} + 过去分词：直宾在后 / 没有直宾 → 不变",
-            "直宾在前（le / la / les、que、quel + 名词）→ 和前置直宾配合",
-            "不配合：{c:en}、无人称（il a fait / fallu）、度量本义（coûté、pesé、duré）"
+            "{v:avoir} + 过去分词：无直宾 / 直宾在后 → 不变",
+            "前置直宾（{c:le} / {c:la} / {c:l'} / {c:les}、{c:que}、quel(le)(s) + 名词、combien de + 名词）→ 配合"
           ],
           "ex": [
             [
-              "J'ai écrit des lettres.",
-              "我写了几封信。",
-              "直宾在后 → 不变"
+              "J'ai {v:écrit} trois lettres, mais les lettres {c:que} j'ai écrit{a:es} sont sur la table.",
+              "我写了三封信，而我写的那几封信在桌子上。",
+              "前句直宾在后不变；后句 que（= les lettres）前置 → écrites"
             ],
             [
-              "Les lettres que j'ai écrit{a:es}.",
-              "我写的那些信。",
-              "que = les lettres，前置 → 配合"
+              "Ces photos, nous {c:les} avons pris{a:es} en Bretagne.",
+              "这些照片是我们在布列塔尼拍的。",
+              "前置直宾代词 les（阴复）→ prises"
             ],
             [
-              "Je les ai v{a:ues}.",
-              "我看见她们了。",
-              "les（阴性复数）前置 → vues"
-            ],
-            [
-              "Des erreurs, il {c:en} a {v:commis}.",
-              "错误嘛，他犯了一些。",
-              "en 作前置宾语 → 原则上不配合"
-            ],
-            [
-              "Les efforts {c:que} cela m'a coût{a:és} !",
-              "这件事让我花了多少力气啊！",
-              "coûter 转义（付出）→ que 是直宾 → 配合"
-            ],
-            [
-              "Les cent euros {c:que} ce livre a {v:coûté}.",
-              "这本书花掉的那一百欧元。",
-              "coûter 本义（价格）→ que 是状语 → 不配合"
-            ],
-            [
-              "Les chaleurs {c:qu'}il a {v:fait} cet été.",
-              "今年夏天的酷热。",
-              "无人称 il a fait → 过去分词永远不变"
+              "Quelles raisons le comité a-t-il avanc{a:ées}, et combien de pistes a-t-il explor{a:ées} ?",
+              "委员会提出了哪些理由，又排查了多少条线索？",
+              "quelles raisons、combien de pistes 均为前置阴性复数直宾 → 配合"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "判定链三：代词式动词的复合时态都用 être，但按 avoir 的思路判断：① se 是直接宾语、后面没有别的直宾 → 和 se（= 主语）配合：Elle s'est lavée。② 动词后另有直接宾语 → se 变成间宾，不配合：Elle s'est lavé les mains；直宾提前时又和它配合：les mains qu'elle s'est lavées。③ 动词本身接 à + 人 → se 是间宾，永远不变：se parler、se téléphoner、se dire、se sourire、se succéder、se plaire、se déplaire、se ressembler、se nuire、se mentir；se rire de 也不变。④ 只有代动形式、或代动后意义改变的动词（s'enfuir、se souvenir、s'évanouir、se méfier、s'apercevoir）→ 和主语配合；se rendre compte 例外：compte 是直宾，rendu 不变（Elle s'est rendu compte）。⑤ 衔接使役结构：se faire + 不定式里的 fait 永远不变（Elle s'est fait opérer）；se laisser、感官动词 + 不定式另见「使役与感官结构」。",
+          "id": "pp-coi-no-agree",
+          "tier": "core",
+          "group": "三条核心判定链",
+          "h": "前置间接宾语不引起配合",
+          "text": "用 {v:avoir} 作助动词时，前置的若是间接宾语（动词本身接 à + 人 / 物，如 parler à、répondre à、téléphoner à、écrire à、plaire à、sourire à），无论前置代词是 {c:lui}、{c:leur} 还是关系代词 {c:auxquels} / {c:auxquelles}，过去分词都不配合。",
           "formula": [
-            "se = 直宾，后面无直宾 → 和主语配合（s'est lav{a:ée}）",
-            "后面另有直宾 / se = 间宾（se parler、se succéder、se plaire）→ 不变",
-            "纯代动词（s'enfuir、se souvenir）→ 配合；se rendre compte、se faire + 不定式 → 不变"
+            "前置间接宾语（{c:lui} / {c:leur} / {c:auxquels} / {c:auxquelles}）+ {v:avoir} + 过去分词 → 不配合"
           ],
           "ex": [
             [
-              "Elle s'est lav{a:ée}.",
-              "她洗了澡。",
-              "se 是直宾 → 配合"
+              "Mes cousines ? Je {c:leur} ai {v:téléphoné} et je {c:leur} ai {v:répondu} hier.",
+              "我的表姐妹？我昨天给她们打了电话，也回复了她们。",
+              "téléphoner à / répondre à → leur 为间宾，不配合"
             ],
             [
-              "Elle s'est {v:lavé} les mains.",
-              "她洗了手。",
-              "直宾 les mains 在后 → 不变"
+              "Les personnes {c:auxquelles} nous avons {v:écrit} n'ont pas encore donné suite.",
+              "我们写信联系过的那些人还没有回复。",
+              "auxquelles 为前置间宾 → écrit 不配合"
             ],
             [
-              "Ils se sont {v:parlé}.",
-              "他们交谈了。",
-              "parler à qqn → se 是间宾 → 不变"
+              "Ces pièces de théâtre {c:leur} ont beaucoup {v:plu}.",
+              "这些话剧让他们非常喜欢。",
+              "plaire à qqn → leur 为间宾，plu 不配合"
+            ]
+          ]
+        },
+        {
+          "id": "pp-pronominal-cod-coi",
+          "tier": "core",
+          "group": "三条核心判定链",
+          "h": "代词式动词：判清 se 是直宾还是间宾",
+          "text": "一般代词式动词复合时态用 être，但配合按 avoir 的思路找直接宾语：se 本身是直接宾语且动词后无其他直宾时，与 se（即主语）配合（Elle s'est lav{a:ée}、Ils se sont rencontr{a:és}）；动词后另有直接宾语或宾语从句时，se 退作间接宾语，分词不变（Elle s'est {v:lavé} les mains、Elle s'est {v:rendu} compte，以及直宾或宾语从句在后的 se demander、se dire）；若该直接宾语前置到动词前，则与该前置直宾配合（les mains {c:qu'}elle s'est lav{a:ées}、les objectifs {c:qu'}elle s'est fix{a:és}）；若动词本身只接间宾、不带直接宾语（se parler、se téléphoner、se succéder、se plaire、se déplaire、se sourire、se ressembler、se nuire、se mentir），过去分词不配合。",
+          "formula": [
+            "se = 直宾且后无直宾 → 配主语（Elle s'est lav{a:ée}.）",
+            "后另有直宾或宾语从句（se rendre compte、se demander）/ 只接间宾（se parler、se succéder）→ 不变",
+            "另有直宾且前置 → 配前置直宾（les objectifs {c:qu'}elle s'est fix{a:és}）"
+          ],
+          "ex": [
+            [
+              "Elle s'est lav{a:ée}, puis elle s'est {v:lavé} les mains.",
+              "她洗了澡，后来又洗了手。",
+              "前句 se = 直宾配合；后句后有直宾 les mains 不配合"
             ],
             [
-              "Les rois qui se sont {v:succédé}.",
-              "相继在位的国王们。",
-              "succéder à qqn → se 是间宾 → 不变"
+              "Les objectifs {c:qu'}elle s'est fix{a:és} et les lettres {c:qu'}ils se sont écrit{a:es}.",
+              "她给自己定下的目标，以及他们互写的信件。",
+              "se 为间宾，但直宾 que 前置 → 与前置直宾配合"
             ],
             [
-              "Elle s'est {v:rendu} compte de son erreur.",
-              "她意识到了自己的错误。",
-              "compte 是直宾 → rendu 不变"
+              "Les rois qui se sont {v:succédé} se sont rarement {v:parlé}.",
+              "相继在位的国王们很少彼此交谈。",
+              "succéder à / parler à 只接间宾、不带直宾 → 不配合"
             ],
             [
-              "Elles se sont enfui{a:es}.",
-              "她们逃走了。",
-              "纯代动词 → 和主语配合"
+              "Elles se sont {v:demandé} pourquoi il était parti, et la directrice s'est {v:rendu} compte de l'erreur.",
+              "她们纳闷他为什么走了，女主任也意识到了错误。",
+              "se demander 后有直宾从句、se rendre compte 后有直宾 compte → 均不变"
+            ]
+          ]
+        },
+        {
+          "id": "pp-en-invar",
+          "tier": "advanced",
+          "group": "五大必考特例与固有代动词",
+          "h": "前置代词 en 不引起配合",
+          "text": "在现代标准法语中，代词 {c:en} 作前置宾语时不引起过去分词配合，无论指代的名词是什么性数、后面是否带数量词（Des pommes ? J'en ai {v:mangé} deux；Des erreurs, il en a {v:commis}）。传统或文学用法中遇前置数量副词（如 autant / combien … en）偶见配合，但日常书面与考试均保持不变。",
+          "formula": [
+            "{c:en} + {v:avoir} + 过去分词 → 现代标准用法保持不变（J'{c:en} ai {v:mangé} deux.）"
+          ],
+          "ex": [
+            [
+              "Des pommes ? J'{c:en} ai {v:mangé} deux et j'{c:en} ai {v:pris} un kilo.",
+              "苹果吗？我吃了两个，又买了一公斤。",
+              "前置代词 en 不引起配合 → mangé、pris"
             ],
             [
-              "Elle s'est {v:fait} opérer.",
-              "她做了手术。",
-              "se faire + 不定式 → fait 永远不变"
+              "Des erreurs de ce genre, l'entreprise {c:en} avait déjà {v:commis} par le passé.",
+              "这类错误，这家公司过去就已经犯过。",
+              "即便 en 指代阴性复数 des erreurs，commis 仍不变"
+            ]
+          ]
+        },
+        {
+          "id": "pp-fait-inf-invar",
+          "tier": "advanced",
+          "group": "五大必考特例与固有代动词",
+          "h": "fait + 不定式（含 se faire）永远不变",
+          "text": "使役结构 {v:fait} + 不定式（无论助动词是 avoir 还是代词式 se faire）中，fait 与后面的不定式构成紧密整体，前面即便有指代阴性或复数的直宾代词或关系代词 que，过去分词 {v:fait} 永远不变。对比：单独使用 faire 不接不定式时，仍按正常前置直宾配合（la robe qu'elle a faite）。",
+          "formula": [
+            "{v:avoir fait} / {c:se} {v:être fait} + 不定式 → fait 永远不变"
+          ],
+          "ex": [
+            [
+              "La maison qu'ils ont {v:fait} construire et les rapports qu'ils ont {v:fait} traduire.",
+              "他们让人盖的那栋房子和让人翻译的报告。",
+              "fait + 不定式永远不变，不与前置 que 配合"
+            ],
+            [
+              "Elle s'est {v:fait} opérer, et voici la robe qu'elle s'est {v:fait} coudre.",
+              "她做了手术，这就是她让人定做的连衣裙。",
+              "代词式 se faire + 不定式中的 fait 同样永远不变"
+            ]
+          ]
+        },
+        {
+          "id": "pp-pronominal-essential",
+          "tier": "advanced",
+          "group": "五大必考特例与固有代动词",
+          "h": "固有代动词与变义代动词与主语配合",
+          "text": "绝大多数只有代词式形式的固有代动词（s'enfuir、se souvenir、s'évanouir、se méfier、se repentir、s'abstenir）以及代动后词义显著变化的动词（s'apercevoir de、s'emparer de、se douter de、s'attendre à）无法拆出独立宾语，过去分词直接与主语性数配合。少数词须单记：se rire de 永远不变（Elles se sont {v:ri} des menaces），s'arroger（擅自占有）按直宾位置判断（Elles se sont {v:arrogé} des droits / les droits qu'elles se sont arrog{a:és}）。",
+          "formula": [
+            "固有 / 变义代动词（s'enfuir / se souvenir / s'évanouir / se méfier / s'apercevoir de）→ 配主语",
+            "少数特例：se rire de 永远不变；s'arroger 按直宾位置判"
+          ],
+          "ex": [
+            [
+              "Au premier bruit, les biches se sont enfui{a:es} et une spectatrice s'est évanoui{a:e}.",
+              "一听到声响，母鹿们就逃走了，一位女观众晕倒了。",
+              "s'enfuir、s'évanouir 为固有代动词 → 直接配主语"
+            ],
+            [
+              "Mes tantes se sont souven{a:ues} de tout, mais elles se sont {v:ri} des rumeurs.",
+              "我的姑妈们想起了往事，却对传言一笑置之。",
+              "se souvenir 配主语；se rire de 例外永远不变"
+            ]
+          ]
+        },
+        {
+          "id": "pp-audible-fem",
+          "tier": "advanced",
+          "group": "五大必考特例与固有代动词",
+          "h": "听得出来的阴性配合（-t / -s 词尾分词）",
+          "text": "许多过去分词的配合只体现在拼写里（mangé / mangée 同音），但以不发音辅音 -t 或 -s 结尾的分词加 -e 变成阴性后，末尾辅音会清晰读出来：écrit → écrit{a:e}、ouvert → ouvert{a:e}、offert → offert{a:e}、construit → construit{a:e}、peint → peint{a:e}、pris → pris{a:e}（s 读 /z/）、mis → mis{a:e}、promis → promis{a:e}。口语和听力里漏掉这类配合会被立刻听出。",
+          "formula": [
+            "-t 结尾分词 + {a:e} → 词尾 t 发音（ouvert{a:e}、écrit{a:e}、offert{a:e}、peint{a:e}）",
+            "-s 结尾分词 + {a:e} → s 读 /z/（pris{a:e}、mis{a:e}、promis{a:e}）"
+          ],
+          "ex": [
+            [
+              "La fenêtre qu'il a ouvert{a:e} a rafraîchi toute la salle.",
+              "他打开的那扇窗户让整个房间都凉快下来了。",
+              "ouvert 加 -e 后词尾 t 发音"
+            ],
+            [
+              "La tenue qu'elle a mis{a:e} et la bague qu'on lui a offert{a:e} sont magnifiques.",
+              "她穿的那身衣服和别人送她的戒指都很漂亮。",
+              "mise（s 读 /z/）和 offerte（t 发音）口语中均清晰可辨"
+            ]
+          ]
+        },
+        {
+          "id": "pp-impersonal-invar",
+          "tier": "advanced",
+          "group": "五大必考特例与固有代动词",
+          "h": "无人称动词的过去分词永远不变",
+          "text": "无人称动词或作无人称用法的动词（il faut、il y a、il fait + 天气、il pleut、il reste 等）中，il 是形式主语，后面的名词并非真正直接宾语；即便前面出现关系代词 que，过去分词永远保持阳性单数不变：les efforts qu'il a {v:fallu}、les chaleurs qu'il a {v:fait}、les problèmes qu'il y a {v:eu}。",
+          "formula": [
+            "无人称动词（qu'il a {v:fait} / {v:fallu} / y a {v:eu}）→ 过去分词永远不变"
+          ],
+          "ex": [
+            [
+              "Les fortes chaleurs qu'il a {v:fait} cet été ont épuisé les agriculteurs.",
+              "今年夏天的酷热让农民们筋疲力尽。",
+              "无人称 il a fait → 永远不变"
+            ],
+            [
+              "Les efforts qu'il a {v:fallu} et les obstacles qu'il y a {v:eu} ont retardé le chantier.",
+              "所需的努力和遇到的障碍拖慢了工期。",
+              "无人称 il a fallu、il y a eu → 永远不变"
+            ]
+          ]
+        },
+        {
+          "id": "pp-measure-literal-fig",
+          "tier": "detail",
+          "group": "进阶语义与书面细节",
+          "h": "度量动词（coûter、valoir、peser、durer）本义与转义",
+          "text": "coûter、valoir、peser、durer、mesurer、courir、vivre 用本义回答「多少钱 / 多重 / 多久」时，前面的 que 充当数量或时间状语而非直接宾语，过去分词不配合（les cent euros que ce livre a {v:coûté}、les trois heures que le trajet a {v:duré}）。用于及物转义（如 coûter 表「付出、带来」、valoir 表「赢得」、peser 表「称重」）时，que 是真正的前置直接宾语，过去分词须配合（les efforts que ce projet m'a coût{a:és}、les valises que j'ai pes{a:ées}）。",
+          "formula": [
+            "本义表价格 / 时长 / 重量（que = 状语）→ 不配合（les trois heures que le trajet a {v:duré}）",
+            "及物转义（que = 直宾）→ 配合（les efforts que cela m'a coût{a:és}）"
+          ],
+          "ex": [
+            [
+              "Les cent euros que ce livre a {v:coûté} et les trois heures que le trajet a {v:duré}.",
+              "这本书花掉的一百欧元和这段路程耗费的三个小时。",
+              "本义表价格、时长，que 为状语 → 不配合"
+            ],
+            [
+              "Les efforts que ce projet m'a coût{a:és} et les valises que j'ai pes{a:ées}.",
+              "这个项目让我付出的努力，以及我称过重的箱子。",
+              "coûter 转义、peser 及物称重，que 为直宾 → 配合"
+            ]
+          ]
+        },
+        {
+          "id": "pp-laisse-perception",
+          "tier": "detail",
+          "group": "进阶语义与书面细节",
+          "h": "laissé 与感官动词 + 不定式（含 se voir）",
+          "text": "{v:laissé} + 不定式按 1990 年正字法允许保持不变（Je les ai {v:laissé} partir），传统语法则看前置宾语是否亲自执行不定式动作来决定配合（Je les ai laiss{a:ées} partir），两种均被接受。感官动词（voir、entendre、regarder、écouter、sentir）+ 不定式按施事与受事区分：前置宾语执行不定式动作时配合（les chanteuses que j'ai entendu{a:es} chanter），承受不定式动作时不变（les chansons que j'ai {v:entendu} chanter）；代词式 se voir / s'entendre + 不定式同理（Elle s'est {v:vu} refuser le visa，详辨亦见「使役与感官结构」）。",
+          "formula": [
+            "{v:laissé} + 不定式：1990 正字法可不变，传统按施事配合（两种均接受）",
+            "感官动词 + 不定式：前置宾语作施事 → 配合；作受事 → 不变"
+          ],
+          "ex": [
+            [
+              "Les chanteuses que j'ai entendu{a:es} chanter ont ravi la salle ; les chansons que j'ai {v:entendu} chanter étaient belles.",
+              "我听过的那些女歌手的演唱迷倒了全场；我听人唱的那些歌很动听。",
+              "女歌手是唱歌的施事 → entendues；歌曲是受事 → entendu"
+            ],
+            [
+              "Je les ai {v:laissé} partir, et elle s'est {v:vu} refuser ce poste.",
+              "我放她们走了，而她遭到了这个职位的拒绝。",
+              "laissé + 不定式可不变；se voir refuser 中 elle 是受事 → vu 不变"
+            ]
+          ]
+        },
+        {
+          "id": "pp-elliptic-prep",
+          "tier": "detail",
+          "group": "进阶语义与书面细节",
+          "h": "介词化分词（vu、excepté、ci-joint、y compris）",
+          "text": "少数过去分词放在名词前使用时已相当于介词，保持不变：vu、attendu、excepté、passé、supposé、y compris、non compris（Excepté cette erreur、Y compris les taxes、Passé minuit）。当 excepté、compris 或 ci-joint / ci-inclus 放在名词后作定语或表语时，恢复形容词性质并与名词配合（Cette erreur except{a:ée}、Les pièces ci-joint{a:es}；ci-joint 在句首无冠词名词前不变：Ci-joint copie du contrat）。",
+          "formula": [
+            "名词前作介词 → 不变（{v:Excepté} ces clauses、{v:y compris} les taxes）",
+            "名词后作定语 → 配合（les pièces ci-joint{a:es}、cette erreur except{a:ée}）"
+          ],
+          "ex": [
+            [
+              "{v:Excepté} ces deux clauses et {v:y compris} les taxes, tout est clair.",
+              "除这两项条款外且含税在内，一切都很清楚。",
+              "位于名词前相当于介词 → 不变"
+            ],
+            [
+              "Veuillez trouver les pièces ci-joint{a:es}, cette erreur except{a:ée}.",
+              "请查收随附文件，该项错误除外。",
+              "位于名词后作定语 → 与名词性数配合"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "pp-etre-passive",
+        "r1": "pp-avoir-cod",
+        "r2": "pp-pronominal-cod-coi",
+        "t0": "pp-en-invar",
+        "t1": "pp-fait-inf-invar",
+        "t2": "pp-coi-no-agree",
+        "t3": "pp-audible-fem",
+        "t4": "pp-se-coi-rendre-compte"
+      },
       "tables": [
         {
-          "title": "代词式动词的四种配合情况",
-          "tag": "r2",
+          "title": "过去分词配合三条判定链速查表",
+          "caption": "先看助动词，再找直接宾语和它的位置",
+          "role": "quickref",
+          "headers": [
+            "情况",
+            "判定",
+            "例"
+          ],
+          "rows": [
+            [
+              "普通 être / 被动 / 无助动词定语",
+              "配主语或所修饰名词（été 永远不变）",
+              "Elles sont part{a:ies}. · Elle a {v:été} invit{a:ée}."
+            ],
+            [
+              "avoir，直宾在后或无直宾",
+              "不变",
+              "J'ai {v:écrit} des lettres."
+            ],
+            [
+              "avoir，普通直宾在前（le / la / les、que、quel）",
+              "与前置直宾配合",
+              "Les lettres que j'ai écrit{a:es}."
+            ],
+            [
+              "avoir，前置间接宾语（lui / leur / auxquels）",
+              "不变",
+              "Je {c:leur} ai {v:téléphoné}."
+            ],
+            [
+              "avoir，前置宾语是 en",
+              "现代标准不变",
+              "Des pommes ? J'{c:en} ai {v:mangé}."
+            ],
+            [
+              "无人称动词",
+              "永远不变",
+              "les chaleurs qu'il a {v:fait} · qu'il a {v:fallu}"
+            ],
+            [
+              "度量动词本义 vs 转义",
+              "本义不变 / 转义配合",
+              "euros que cela a {v:coûté} ↔ efforts que cela m'a coût{a:és}"
+            ],
+            [
+              "代动词：se = 直宾 / 固有代动词",
+              "配主语（se rire de 除外）",
+              "Elle s'est lav{a:ée}. · Elles se sont souven{a:ues} de tout."
+            ],
+            [
+              "代动词：后另有直宾 / se = 间宾 / se rendre compte",
+              "不变（另有直宾前置时配前置直宾）",
+              "Elle s'est {v:lavé} les mains. · Ils se sont {v:parlé}."
+            ],
+            [
+              "fait + 不定式（含 se faire）",
+              "永远不变",
+              "Elle s'est {v:fait} opérer."
+            ]
+          ]
+        },
+        {
+          "title": "代词式动词的配合分类",
+          "tag": "pp-pronominal-cod-coi",
           "headers": [
             "类型",
             "判断",
@@ -4043,8 +4323,8 @@
               "不变"
             ],
             [
-              "纯代动词",
-              "无非代动形式",
+              "固有代动词",
+              "无非代动形式（se rire de 除外）",
               "Elles se sont souven{a:ues} de tout.",
               "配合"
             ],
@@ -4055,111 +4335,164 @@
               "和 que 配合"
             ]
           ]
-        },
-        {
-          "title": "过去分词配合：三条判定链速查",
-          "caption": "先看助动词，再找直接宾语和它的位置",
-          "headers": [
-            "情况",
-            "判定",
-            "例"
-          ],
-          "rows": [
-            [
-              "être（移动 / 状态变化、被动）",
-              "和主语配合",
-              "Elles sont part{a:ies}. · Elle a été invit{a:ée}."
-            ],
-            [
-              "avoir，直宾在后或无直宾",
-              "不变",
-              "J'ai écrit des lettres."
-            ],
-            [
-              "avoir，直宾在前（le / la / les、que、quel）",
-              "和前置直宾配合",
-              "Les lettres que j'ai écrit{a:es}."
-            ],
-            [
-              "avoir，前置宾语是 en",
-              "原则上不变",
-              "Des pommes ? J'en ai {v:mangé}."
-            ],
-            [
-              "无人称动词",
-              "永远不变",
-              "les chaleurs qu'il a {v:fait}"
-            ],
-            [
-              "coûter / valoir / peser 本义（数量）",
-              "不变",
-              "les cent euros que cela a {v:coûté}"
-            ],
-            [
-              "coûter / valoir 转义（付出、带来）",
-              "配合",
-              "les efforts que cela m'a coût{a:és}"
-            ],
-            [
-              "代动词：se 是直宾",
-              "和主语配合",
-              "Elle s'est lav{a:ée}."
-            ],
-            [
-              "代动词：后面另有直宾 / se 是间宾",
-              "不变",
-              "Elle s'est {v:lavé} les mains. · Ils se sont {v:parlé}."
-            ],
-            [
-              "纯代动词",
-              "和主语配合",
-              "Ils se sont souven{a:us} de tout."
-            ],
-            [
-              "fait + 不定式（含 se faire）",
-              "永远不变",
-              "Elle s'est {v:fait} opérer."
-            ]
-          ]
         }
       ],
       "pitfalls": [
         {
-          "wrong": "Des cerises ? J'en ai mangées tout l'été.",
-          "right": "Des cerises ? J'{c:en} ai {v:mangé} tout l'été.",
-          "why": "看到前面有代词就配合。en 表示「一些」，不被看作确定的前置直宾，过去分词不变。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "La maison qu'ils ont faite construire est immense.",
-          "right": "La maison qu'ils ont {v:fait} construire est immense.",
-          "why": "fait 后面一接不定式，就和不定式构成一个整体，永远不变；que 是 construire 的宾语。",
-          "tag": "t1"
-        },
-        {
           "wrong": "Mes cousines ? Je leur ai téléphonées hier.",
           "right": "Mes cousines ? Je {c:leur} ai {v:téléphoné} hier.",
-          "why": "leur 是间接宾语，前置的间接宾语不引起配合。",
-          "tag": "t2"
+          "why": "看到阴性复数 cousines 和前置代词就配合。leur 是间接宾语，前置间接宾语不引起配合。",
+          "tag": "pp-coi-no-agree"
         },
         {
+          "id": "pp-se-coi-rendre-compte",
+          "label": "se demander / se dire / se rendre compte 不配合",
           "wrong": "Elle s'est rendue compte de son erreur.",
           "right": "Elle s'est {v:rendu} compte de son erreur.",
-          "why": "按代动词配合主语。se rendre compte 里 compte 才是直宾（在动词后），s' 是间宾，所以 rendu 永远不变。",
-          "tag": "t4"
+          "why": "按代动词配主语加了 -e。se rendre compte 中 compte 才是动词后的直接宾语，s' 是间接宾语（rendre compte à soi），所以 rendu 保持不变；se demander、se dire 在直宾位于动词后时同样不变。",
+          "tag": "pp-pronominal-cod-coi"
         },
         {
           "wrong": "Les rois qui se sont succédés ont tous agrandi le royaume.",
           "right": "Les rois qui se sont {v:succédé} ont tous agrandi le royaume.",
-          "why": "想说「相继在位的国王们」→ 看到 être 和复数主语就加了 s → succéder à qqn 里的 se 是间接宾语，代动词的 se 是间宾时过去分词永远不变。",
-          "tag": "r2"
+          "why": "succéder à qqn 只接间接宾语、不带直接宾语，因此 se sont succédé 里的过去分词不配合。",
+          "tag": "pp-pronominal-cod-coi"
+        },
+        {
+          "wrong": "Des cerises ? J'en ai mangées tout l'été.",
+          "right": "Des cerises ? J'{c:en} ai {v:mangé} tout l'été.",
+          "why": "看到前面有代词就配合。在现代标准法语中，en 表示「一些」，不引起过去分词配合。",
+          "tag": "pp-en-invar"
+        },
+        {
+          "wrong": "La maison qu'ils ont faite construire est immense.",
+          "right": "La maison qu'ils ont {v:fait} construire est immense.",
+          "why": "fait 后面一接不定式就构成使役整体，永远不变；que 是 construire 的受事宾语。",
+          "tag": "pp-fait-inf-invar"
         }
       ],
-      "exceptions": [
-        "永远不变的过去分词：été（被动复合时态）、fait + 不定式；直宾留在动词后的代动词也不配合；前置宾语是 en 时按常规标准不变（Des fautes, il en a commis）。",
-        "无人称动词的过去分词不变：les chaleurs qu'il a fait、les efforts qu'il a fallu。",
-        "coûter、valoir、peser、mesurer、vivre 表示价格、时长、重量时，前面的 que 不是直宾，不配合：les 20 euros que ce livre m'a coûté。",
-        "laissé + 不定式按 1990 年正字法不变；感官动词 + 不定式看施事，见「使役与感官结构」。"
+      "pairs": [
+        {
+          "a": "Nous avons ouvert cette enquête en mars.",
+          "b": "Cette enquête, nous l'avons ouverte en mars.",
+          "d": "助动词是 avoir：直接宾语 cette enquête 在动词后时不配合（ouvert）；换成前置直接宾语 l' 后与阴性单数配合（ouverte），且末尾 t 读出音来",
+          "tag": "pp-audible-fem"
+        },
+        {
+          "a": "Ces revues, je les ai lues pendant les vacances.",
+          "b": "Des revues, j'en ai lu pendant les vacances.",
+          "d": "前置代词 les 指代阴性复数 ces revues，过去分词配合写 lues；换成代词 en 后，现代标准法语中过去分词不配合，写 lu",
+          "tag": "pp-en-invar"
+        },
+        {
+          "a": "La robe qu'elle a faite lui va très bien.",
+          "b": "La robe qu'elle a fait retoucher lui va très bien.",
+          "d": "单独用 faire 时，que（= la robe）是前置直接宾语，配合写 faite；后面一旦接不定式（fait retoucher），fait 永远不变",
+          "tag": "pp-fait-inf-invar"
+        },
+        {
+          "a": "Elle s'est coupée en préparant le repas.",
+          "b": "Elle s'est coupé le doigt en préparant le repas.",
+          "d": "a 句没有别的直接宾语，s' 本身就是前置直接宾语，配合主语写 coupée；b 句动词后另有直接宾语 le doigt，s' 变成间接宾语，不配合写 coupé",
+          "tag": "pp-pronominal-cod-coi"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Elles sont arrivées en retard.", "g": "pp-etre-passive" },
+        { "match": "Les nouvelles normes environnementales ont été publiées au Journal officiel ce matin.", "g": "pp-etre-passive" },
+        { "match": "Nadia et son frère sont restés à Lyon jusqu'à la fin du festival.", "g": "pp-etre-passive" },
+        { "match": "Cette réforme fiscale sera examinée par le Sénat la semaine prochaine.", "g": "pp-etre-passive" },
+        { "match": "Lorsque nous sommes rentrés, nos voisines étaient déjà parties pour la gare.", "g": "pp-etre-passive" },
+        { "match": "Après dix ans de recherche, cette biologiste est devenue directrice du laboratoire.", "g": "pp-etre-passive" },
+        { "match": "Toutes les demandes d'asile ont été traité dans un délai de trois mois.", "g": "pp-etre-passive" },
+        { "match": "La cathédrale a été restaurée grâce aux dons des habitants.", "g": "pp-etre-passive" },
+        { "match": "Ces deux propositions ont été approuvées par le conseil municipal.", "g": "pp-etre-passive" },
+        { "match": "Les lettres que j'ai écrites sont sur la table.", "g": "pp-avoir-cod" },
+        { "match": "J'ai écrit trois lettres ce matin.", "g": "pp-avoir-cod" },
+        { "match": "Marie ? Je l'ai vue hier au marché.", "g": "pp-avoir-cod" },
+        { "match": "Quelle belle robe tu as achetée !", "g": "pp-avoir-cod" },
+        { "match": "Les garçons, je les ai emmenés à l'école ce matin.", "g": "pp-avoir-cod" },
+        { "match": "Nous avons regardé la télévision toute la soirée.", "g": "pp-avoir-cod" },
+        { "match": "Combien de pistes la police a-t-elle explorées au cours de l'enquête ?", "g": "pp-avoir-cod" },
+        { "match": "Quelles raisons le comité a-t-il avancées pour rejeter le dossier ?", "g": "pp-avoir-cod" },
+        { "match": "Ces chercheuses ont publié une étude remarquable sur la biodiversité.", "g": "pp-avoir-cod" },
+        { "match": "Les précautions qu'ils avaient pris n'ont pas suffi à éviter la panne.", "g": "pp-avoir-cod" },
+        { "match": "Mes collègues ont consulté toutes les archives avant la réunion.", "g": "pp-avoir-cod" },
+        { "match": "Je les ai relues avant d'envoyer le manuscrit.", "g": "pp-avoir-cod" },
+        { "match": "L'exposition que tu m'as recommandée ferme dimanche.", "g": "pp-avoir-cod" },
+        { "match": "Ils se sont rencontrés à l'université.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Elle s'est lavé les mains avant de manger.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Elle s'est lavée à l'eau froide.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Elles se sont parlé pendant des heures.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Les lettres qu'ils se sont écrites pendant la guerre ont été publiées.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Depuis leur déménagement, les deux sœurs se sont téléphoné presque chaque soir.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Plus de trente étudiantes se sont inscrites à cet atelier d'écriture.", "g": "pp-pronominal-cod-coi" },
+        { "match": "En skiant dans les Alpes, ma sœur s'est cassée la jambe droite.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Après des mois de tension, les deux délégations se sont enfin réconcilié.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Elles se sont acheté une vieille maison en pierre dans le Lot.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Les trois objectifs qu'elle s'est fixés ont été atteints.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Des pommes ? J'en ai mangé deux.", "g": "pp-en-invar" },
+        { "match": "Des candidatures intéressantes, la direction en a reçu une dizaine cette semaine.", "g": "pp-en-invar" },
+        { "match": "— Tu as trouvé des places pour le concert ? — Oui, j'en ai trouvé au dernier moment.", "g": "pp-en-invar" },
+        { "match": "Des erreurs de ce genre, l'entreprise en avait déjà commis par le passé.", "g": "pp-en-invar" },
+        { "match": "Des promesses électorales, les citoyens en ont entendues des dizaines au fil des années.", "g": "pp-en-invar" },
+        { "match": "Tu cherches des revues scientifiques ? J'en ai emprunté trois à la médiathèque.", "g": "pp-en-invar" },
+        { "match": "Elle en a lu pendant le trajet.", "g": "pp-en-invar" },
+        { "match": "La maison qu'ils ont fait construire est immense.", "g": "pp-fait-inf-invar" },
+        { "match": "Sa vieille montre ne marchait plus, alors elle l'a fait réparer chez l'horloger.", "g": "pp-fait-inf-invar" },
+        { "match": "Les rapports que le ministère a fait traduire seront diffusés demain.", "g": "pp-fait-inf-invar" },
+        { "match": "Ces données étaient incomplètes ; nous les avons fait vérifier par un cabinet indépendant.", "g": "pp-fait-inf-invar" },
+        { "match": "Voici les chaussures que j'ai faites ressemeler la semaine dernière.", "g": "pp-fait-inf-invar" },
+        { "match": "C'est une robe sur mesure qu'elle s'est fait coudre pour la cérémonie.", "g": "pp-fait-inf-invar" },
+        { "match": "Cette bibliothèque, la mairie l'a fait rénover l'an dernier.", "g": "pp-fait-inf-invar" },
+        { "match": "Mes amis m'ont envoyé une invitation et je leur ai répondu dès le lendemain.", "g": "pp-coi-no-agree" },
+        { "match": "Ma grand-mère était inquiète, alors je lui ai téléphoné en arrivant à l'hôtel.", "g": "pp-coi-no-agree" },
+        { "match": "Les personnes auxquelles nous avons écrit n'ont pas encore donné suite.", "g": "pp-coi-no-agree" },
+        { "match": "Les pièces de théâtre que nous avons choisies leur ont beaucoup plu.", "g": "pp-coi-no-agree" },
+        { "match": "Les voisins faisaient trop de bruit, alors je leur ai parlés calmement.", "g": "pp-coi-no-agree" },
+        { "match": "Les étudiantes ont présenté leur projet et le jury leur a souri avec bienveillance.", "g": "pp-coi-no-agree" },
+        { "match": "Le directeur leur a répondu après la conférence.", "g": "pp-coi-no-agree" },
+        { "match": "Voici les photos que nous avons prises en Bretagne.", "g": "pp-audible-fem" },
+        { "match": "La fenêtre qu'il a ouverte a rafraîchi toute la salle.", "g": "pp-audible-fem" },
+        { "match": "La bague que son grand-père lui a offerte a plus de cent ans.", "g": "pp-audible-fem" },
+        { "match": "La passerelle que les ingénieurs ont construite relie les deux rives du Rhône.", "g": "pp-audible-fem" },
+        { "match": "La tenue qu'elle a mise pour la remise des prix est très élégante.", "g": "pp-audible-fem" },
+        { "match": "La grotte préhistorique que ces spéléologues ont découvert est désormais classée.", "g": "pp-audible-fem" },
+        { "match": "L'aide financière que la région nous avait promise vient enfin d'être versée.", "g": "pp-audible-fem" },
+        { "match": "Cette aquarelle, je l'ai peinte pendant mon séjour en Provence.", "g": "pp-audible-fem" },
+        { "match": "Elles se sont demandé pourquoi il était parti.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "À la lecture du rapport, la directrice s'est rendu compte de l'ampleur du problème.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "En voyant la file d'attente, Léa s'est dit qu'elle reviendrait plutôt le lendemain.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "En feuilletant l'album, mes tantes se sont souvenues de leur enfance en Normandie.", "g": "pp-pronominal-essential" },
+        { "match": "Les clientes se sont méfiées de cette offre trop belle pour être vraie.", "g": "pp-pronominal-essential" },
+        { "match": "Au premier bruit de pas, les biches se sont enfuies dans la forêt.", "g": "pp-pronominal-essential" },
+        { "match": "À cause de la chaleur étouffante, une spectatrice s'est évanouie pendant le discours.", "g": "pp-pronominal-essential" },
+        { "match": "Elles ne se sont pas rendues compte que la porte était restée ouverte.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "Les joueuses se sont dites que rien n'était encore perdu avant la seconde mi-temps.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "Les anciennes élèves se sont tout de suite souvenues de leur professeure de musique.", "g": "pp-pronominal-essential" },
+        { "match": "Les lettres que j'ai reçues ce matin venaient de Lyon.", "g": "pp-avoir-cod" },
+        { "match": "Des cerises ? J'en ai mangé un kilo hier.", "g": "pp-en-invar" },
+        { "match": "Ses collègues ? Elle leur a téléphoné hier soir.", "g": "pp-coi-no-agree" },
+        { "match": "Quelle robe as-tu finalement choisie pour le mariage ?", "g": "pp-avoir-cod" },
+        { "match": "Elle s'est demandé pourquoi personne ne répondait.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "Mes amies sont arrivées en retard au concert.", "g": "pp-etre-passive" },
+        { "match": "La porte qu'il a ouverte grince horriblement.", "g": "pp-audible-fem" },
+        { "match": "Les maisons qu'ils ont fait construire sont écologiques.", "g": "pp-fait-inf-invar" },
+        { "match": "Elles se sont rendu compte de leur erreur trop tard.", "g": "pp-se-coi-rendre-compte" },
+        { "match": "Elles se sont promis de ne jamais se perdre de vue.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Ces chansons, je les ai écoutées mille fois.", "g": "pp-avoir-cod" },
+        { "match": "Elles se sont lavées avant le dîner.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Combien de livres as-tu lus cet été ?", "g": "pp-avoir-cod" },
+        { "match": "Les fleurs que tu m'as offert sont magnifiques.", "g": "pp-avoir-cod" },
+        { "match": "Des photos ? J'en ai pris des centaines.", "g": "pp-en-invar" },
+        { "match": "Elle s'est coupée les cheveux toute seule.", "g": "pp-pronominal-cod-coi" },
+        { "match": "Ils se sont parlé pendant des heures.", "g": "pp-pronominal-cod-coi" },
+        { "match": "La voiture que j'ai achetée est rouge.", "g": "pp-avoir-cod" },
+        { "match": "Des fautes, il en a commis dans sa dictée.", "g": "pp-en-invar" },
+        { "match": "Les efforts que ce projet m'a coûté sont immenses.", "g": "pp-measure-literal-fig" },
+        { "match": "Les trois heures que le trajet a duré m'ont paru interminables.", "g": "pp-measure-literal-fig" },
+        { "match": "Les fortes chaleurs qu'il a faites cet été ont épuisé les agriculteurs.", "g": "pp-impersonal-invar" },
+        { "match": "Les deux présidents qui se sont succédé ont mené la même politique.", "g": "pp-pronominal-cod-coi" }
       ]
     },
     "connecteurs": {
@@ -7924,113 +8257,321 @@
       ]
     },
     "proportion": {
+      "format": "tiered",
       "category": "determiner",
-      "rulesPatch": [
+      "intro": "解读图表、引用调查数据时离不开分数、百分比、约数和升降表达。核心层先掌握分数与百分比、约数表达、比例主语动词单复数以及增减幅度 de 与终点 à 的区分；进阶层攻克 la plupart 后接限定词、million / milliard 与 mille 的分工及法语小数逗号规范；细节层补充百分点（points）与百分比（%）的区分，以及 vingt / cent 加 -s 与 1990 复合数词连字符。",
+      "motto": "la plupart 接限定词；million 加 de，mille 不加；幅 de 终 à，小数逗号",
+      "decide": [
+        "要表达精确比例还是约数？ → 精确比例用分数（la moitié、un tiers、un quart、les trois quarts、un cinquième…）、百分比（10 %，写作 dix pour cent）或「un … sur …」；约数区分直接接数字的副词/短语（environ、à peu près、presque 后不加 de；près de、plus de、moins de 自带 de）和集合约数名词（une dizaine / vingtaine / centaine / un millier + de + 复数名词）",
+        "数量词后要不要加 de 或限定词？ → mille 是不变数词，不加 s 也不加 de（deux mille habitants）；million / milliard 和 une dizaine / centaine / un millier 是名词，直接接名词须加裸 de（deux millions d'habitants）；la plupart 接名词必用「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / du public）",
+        "比例短语作主语时，动词用单数还是复数？ → la plupart（单用或接复数名词）、复数分数（les trois quarts…）和「deux / trois … sur …」用复数动词；「un … sur …」及 la plupart / la moitié / un quart + 单数名词（du budget、du public）用单数动词；la moitié / la majorité / une minorité / un tiers / 10 % + des + 复数名词单复数皆可，强调个体多用复数",
+        "描述数据变化怎么选介词与动词？ → 增减幅度用 de（augmenter / baisser / diminuer de 10 %）；到达终点用 à（passer de 1 € à 1,20 €、monter / descendre à 10 %、être porté à 80 %，规范法语不用 *augmenter à）；趋势状态用 en（être en hausse / en baisse）；atteindre、représenter 直接接宾语不加介词，doubler / tripler 可作不及物动词",
+        "涉及小数和百分比时检查格式：法语小数点写作逗号（1,5 %、1,20 euro），不用圆点；数字与 % 之间留空格，拼写为分开的两个词 pour cent 且永不加 s；数量小于 2 时单位名词仍用单数（1,5 million、1,20 euro）"
+      ],
+      "walk": {
+        "s": "Dans cette région qui compte deux millions d'habitants, la plupart des salariés prennent les transports en commun : la fréquentation a augmenté de 4,5 % en un an, tandis qu'un usager sur quatre privilégie désormais le vélo.",
+        "z": "在这个拥有两百万居民的地区，大多数上班族乘坐公共交通：客流量一年内增长了 4.5%，而每四名乘客中就有一名如今优先选择自行车。",
+        "steps": [
+          [
+            "为什么写 deux millions d'habitants，既加了 s 又加了 d'？",
+            "million 是名词（不同于不变且不加 de 的 mille）：数量大于等于 2 时加复数 s，直接接名词时必须加介词 de，在哑音 h 前省音为 d' → deux millions d'habitants"
+          ],
+          [
+            "为什么是 la plupart des salariés，不能写 la plupart de salariés？",
+            "la plupart 后接名词必须用「de + 限定词」，不能直接接光杆名词；这里 de + les 缩合为 des → la plupart des salariés"
+          ],
+          [
+            "la plupart des salariés 后面的动词为什么用复数 prennent？",
+            "la plupart des + 复数名词作主语时，动词必须用第三人称复数 → prennent"
+          ],
+          [
+            "「增长了 4.5%」为什么用介词 de，小数点为什么写成逗号？",
+            "augmenter de 引出增长幅度（表变化后的终点数值用 passer à / monter à 等）；法语标准排版中小数点写作逗号，数字与 % 之间留空格 → de 4,5 %"
+          ],
+          [
+            "un usager sur quatre 后面的动词为什么用单数 privilégie？",
+            "un + 单数名词 + sur + 数字作主语时，动词必须用第三人称单数 → privilégie"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "分数和比例：la moitié（一半）、un tiers（三分之一）、un quart（四分之一）、les trois quarts（四分之三）、un cinquième……都后接 {p:de} + 定冠词 + 名词。百分比写作 10 %（读 dix pour cent，数字和 % 之间有空格）。「每……中有……」说 un … {p:sur} …：un Français sur trois。整体中的多少：la majorité、une minorité、la plupart。",
+          "id": "prop-fractions-pct",
+          "tier": "core",
+          "group": "比例、约数与数据变化",
+          "h": "分数、百分比与 un … sur …",
+          "text": "常用分数有专用名词：la moitié（一半）、un tiers（三分之一，词尾自带 s）、un quart（四分之一）、les trois quarts（四分之三）；五分之一及以上用阳性序数词（un cinquième、deux dixièmes），后接 {p:de} + 限定词 + 名词。百分比写数字加空格再加 %（10 %），拼写为分开的两个词 {a:pour cent} 且永不加 s。「每……中有……」用 un / deux … + 名词 + {p:sur} + 数字（un Français sur trois）。",
           "formula": [
-            "la moitié / un tiers / un quart / les trois quarts + {p:de} + 定冠词 + 名词",
-            "数字 + % ；un / deux … + 名词 + {p:sur} + 数字"
+            "la moitié / un tiers / un quart / les trois quarts / un cinquième + {p:de} + 限定词 + 名词",
+            "数字 + %（写作 {a:pour cent}，永不加 s）；un / deux … + 名词 + {p:sur} + 数字"
           ],
           "ex": [
             [
-              "Les trois quarts {p:du} budget sont consacrés à l'éducation.",
-              "四分之三的预算用于教育。",
-              "les trois quarts + du + 名词"
+              "Les trois quarts {p:du} budget sont consacrés à l'éducation, et un cinquième {p:de} la surface reste libre.",
+              "四分之三的预算用于教育，五分之一的面积保持空闲。",
+              "分数后接 de + 限定词；五分之一起用阳性序数词"
             ],
             [
-              "Un Français {p:sur} trois part à l'étranger.",
-              "每三个法国人中有一个出国。",
-              "un … sur …"
-            ],
-            [
-              "Le tourisme {v:représente} 8 % {p:du} PIB.",
-              "旅游业占国内生产总值的 8%。",
-              "représenter + 百分比 + de + 名词"
+              "Un Français {p:sur} trois part à l'étranger, et vingt {a:pour cent} des commerces représentent 8 % {p:du} PIB.",
+              "每三个法国人中有一人出国，百分之二十的商铺占国内生产总值的 8%。",
+              "un … sur …；百分比写 pour cent 且 % 前留空格"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "约数：environ、à peu près、près de、presque、plus de、moins de + 数字；集合约数名词 une dizaine、une vingtaine、une centaine、un millier + {p:de} + 名词。million、milliard 也是名词，后面要加 de：trois millions d'habitants；小数在 2 以下时 million 用单数：1,5 million de visiteurs，2,5 millions 才用复数。mille 是数词，不加 de、也不加 s：deux mille euros。",
+          "id": "prop-approx-words",
+          "tier": "core",
+          "group": "比例、约数与数据变化",
+          "h": "约数副词与集合约数名词",
+          "text": "约数表达分两类：直接放在数字前的副词 environ、à peu près、presque 后不加 de（environ trente titres）；而 près de、plus de、moins de 自带介词 {p:de}（plus de trois cents hectares、moins de deux heures，数字前不用 plus que / moins que）。集合约数名词 une dizaine、une quinzaine、une vingtaine、une centaine（阴性）和 un millier（阳性）表示「大约十来个 / 二十来个 / 一百来个 / 一千来个」，后接裸 {p:de} + 复数名词（une douzaine 既可精确表示十二个「一打」，也常用来泛指大约十来个）。",
           "formula": [
-            "environ / près de / plus de / moins de + 数字",
-            "une dizaine / une centaine / un millier + {p:de} + 名词",
-            "数字 + million(s) / milliard(s) + {p:de} + 名词（小于 2 用单数：1,5 million）"
+            "environ / à peu près / presque + 数字；près {p:de} / plus {p:de} / moins {p:de} + 数字",
+            "une dizaine / vingtaine / centaine / un millier + {p:de} + 复数名词"
           ],
           "ex": [
             [
-              "Il y avait une vingtaine {p:de} personnes.",
-              "大约有二十个人。",
-              "une vingtaine de + 名词 = 二十来个"
+              "L'exposition attire environ quatre mille visiteurs, et près {p:de} 80 % des déchets sont recyclés.",
+              "这场展览吸引约四千名观众，将近 80% 的垃圾得到回收。",
+              "environ 直接接数字不加 de；près de 自带 de"
             ],
             [
-              "La ville compte 1,5 million {p:d'}habitants.",
-              "这座城市有一百五十万居民。",
-              "小于 2 → million 用单数；million 是名词 → de"
-            ],
-            [
-              "Plus {p:de} la moitié des sondés {v:sont} contre.",
-              "超过一半的受访者反对。",
-              "plus de + 数量；动词与 des sondés 配合用复数"
+              "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures.",
+              "这次研讨会汇聚大约一百名研究人员，车程不到两小时。",
+              "集合约数名词 une centaine + de；数字前用 moins de"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "比例主语后的动词单复数：① la plupart {p:des} + 复数名词 → 动词复数；② un … {p:sur} … → 动词单数（主语是 un）；③ la moitié、la majorité、une partie、un tiers、10 % + des + 复数名词 → 单复数都见得到：强调整体用单数，强调其中的个体用复数（考试中两种都对）。",
+          "id": "prop-verb-agree",
+          "tier": "core",
+          "group": "比例、约数与数据变化",
+          "h": "比例主语后的动词单复数",
+          "text": "比例短语作主语时先看强制规则：la plupart 单用（La plupart sont d'accord）或接复数名词（la plupart des étudiants）、复数分数（les trois quarts / les deux tiers，即使后接单数名词如 les trois quarts du budget 仍用复数动词 sont consacrés）以及 deux / trois … sur … 后用复数动词；un … sur … 以及单数分数或 la plupart 接单数不可数 / 集体名词（un quart du budget、la plupart du public）时用单数动词。至于单数集合或分数词 la moitié、la majorité、une minorité、une partie、un tiers 或百分比（10 %）+ des + 复数名词，单复数均可，强调整体用单数、强调个体常用复数。",
           "formula": [
-            "la plupart {p:des} + 复数名词 → 动词复数",
-            "un … {p:sur} … → 动词单数；la moitié / la majorité / 10 % {p:des} + 复数 → 单复数皆可"
+            "复数动词：la plupart（单用 / + des 复数）、les trois quarts / deux tiers、deux … sur …",
+            "单数动词：un … sur …、单数分数 / la plupart + 单数名词（un quart du budget、la plupart du public）",
+            "单复皆可：la moitié / la majorité / 10 % + des + 复数名词"
           ],
           "ex": [
             [
-              "La plupart {p:des} étudiants {v:travaillent} pendant l'été.",
-              "大多数学生暑假都打工。",
-              "la plupart des → 复数"
+              "Un Français {p:sur} trois {v:part} en vacances, mais deux salariés {p:sur} trois {v:travaillent} le samedi.",
+              "每三个法国人中有一人去度假，而每三名员工中有两名周六上班。",
+              "un … sur … 配单数；deux … sur … 配复数"
             ],
             [
-              "Un Français {p:sur} trois {v:part} à l'étranger.",
-              "每三个法国人中有一个出国。",
-              "主语是 un → 单数"
+              "Un quart du budget {v:est consacré} aux écoles, tandis que les trois quarts du budget {v:sont consacrés} aux transports.",
+              "四分之一的预算用于学校，而四分之三的预算用于交通。",
+              "单数分数 + 单数名词用单数；复数分数用复数"
             ],
             [
-              "La moitié des électeurs {v:a voté} / {v:ont voté}.",
-              "一半选民投了票。",
-              "单复数都可以"
+              "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin.",
+              "一半选民一大早就投了票。",
+              "la moitié des + 复数名词：单复数皆可"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "描述数字变化（图表题必备）：augmenter / baisser / diminuer {p:de} + 幅度（增加了多少），{p:à} + 结果（增加到多少）；passer {p:de} … {p:à} …（从……变成……）；atteindre（达到）、représenter（占）、doubler / tripler（翻一番 / 增至三倍）；être en hausse / en baisse {p:de} + 幅度。名词形式：une hausse / une baisse / une augmentation {p:de} 5 %。",
+          "id": "prop-change-de-a",
+          "tier": "core",
+          "group": "比例、约数与数据变化",
+          "h": "增减幅度用 de，变化终点用 à",
+          "text": "描述图表升降须分清幅度与终点：表示增减幅度（增加了 / 下降了多少）用 {p:de}（augmenter / baisser / diminuer / progresser / reculer {p:de} 10 %；名词 une hausse / baisse / augmentation {p:de} 5 %）；表示变化后的终点数值用 {p:à}（passer {p:de} A {p:à} B、monter / descendre {p:à} 10 %、être porté {p:à} 80 %；规范法语表「升至某值」用 passer à / monter à / être porté à，不用 *augmenter à）。表示趋势状态用 être {p:en} hausse / en baisse；atteindre（达到）和 représenter（占）为直接及物动词不加介词，doubler / tripler 可作不及物动词。",
           "formula": [
-            "augmenter / baisser {p:de} + 幅度；… {p:à} + 结果",
-            "passer {p:de} A {p:à} B；être en hausse / en baisse {p:de} + 幅度"
+            "变化幅度：augmenter / baisser / diminuer {p:de} + 幅度；une hausse / baisse {p:de} + 幅度",
+            "到达终点：passer {p:de} A {p:à} B；monter / descendre / être porté {p:à} + 终点（不用 *augmenter à）",
+            "状态与直及物：être {p:en} hausse / baisse；{v:atteindre} / {v:représenter} + 数值；{v:doubler} / {v:tripler}"
           ],
           "ex": [
             [
-              "Le prix est passé {p:de} 1 euro {p:à} 1,20 euro.",
-              "价格从 1 欧元涨到了 1.2 欧元。",
-              "passer de … à …"
+              "Le prix est passé {p:de} 1 euro {p:à} 1,20 euro : il a augmenté {p:de} 20 %.",
+              "价格从 1 欧元涨到了 1.20 欧元：上涨了 20%。",
+              "passer de … à … 表起止；augmenter de 表增幅"
             ],
             [
-              "Le chômage a baissé {p:de} 2 % en un an.",
-              "一年内失业率下降了 2%。",
-              "de + 幅度"
+              "Le chômage a baissé {p:de} 2 points et est descendu {p:à} 7 %.",
+              "失业率下降了 2 个百分点，降到了 7%。",
+              "baisser de 表降幅；descendre à 表终点"
             ],
             [
-              "Le taux de chômage est passé {p:à} 7,5 %.",
-              "失业率升到了 7.5%。",
-              "à + 结果数值；小数写逗号"
+              "Les ventes sont {p:en} hausse, le nombre d'abonnés {v:atteint} trois millions et le réseau a {v:triplé}.",
+              "销量呈上升趋势，订阅用户数达到三百万，网络长度增至三倍。",
+              "être en hausse；atteindre 不加介词；tripler 不及物"
+            ]
+          ]
+        },
+        {
+          "id": "prop-plupart-det",
+          "tier": "advanced",
+          "group": "高频搭配与格式规范",
+          "h": "la plupart 必接 de + 限定词",
+          "text": "la plupart（大多数）后接名词时必须用「{p:de} + 限定词」（定冠词、主有形容词或指示形容词），不能像 beaucoup de 那样直接接光杆名词：最常见的是复数名词（la plupart {p:des} gens、la plupart {p:de} mes amis、la plupart {p:de} ces recherches），动词用复数；也可接单数不可数或集体名词（la plupart {p:du} temps、la plupart {p:du} public、la plupart {p:de} la population），此时动词用单数。la plupart 单独作主语时动词用复数（La plupart sont d'accord）。",
+          "formula": [
+            "la plupart + {p:de} + 限定词（复数：des / de mes… + 复数动词；单数不可数 / 集体：du / de la… + 单数动词）",
+            "la plupart 单用作主语 → 复数动词（La plupart {v:sont} d'accord.）"
+          ],
+          "ex": [
+            [
+              "La plupart {p:des} riverains et la plupart {p:de} mes collègues soutiennent ce projet.",
+              "大多数附近居民和我的大多数同事都支持这个项目。",
+              "la plupart 后须带 de + 限定词，复数配复数动词"
+            ],
+            [
+              "La plupart {p:du} temps, je déjeune au bureau, et la plupart {p:du} public applaudit.",
+              "大部分时候我在办公室吃午饭，大多数观众鼓掌。",
+              "接单数不可数 / 集体名词 du temps / du public，动词用单数"
+            ]
+          ]
+        },
+        {
+          "id": "prop-million-vs-mille",
+          "tier": "advanced",
+          "group": "高频搭配与格式规范",
+          "h": "million / milliard 加 de，mille 不变不加 de",
+          "text": "million 和 milliard 是阳性名词：表示一百万要加 un（un million），数量大于等于 2 时加复数 -s（deux millions、trois milliards），直接接名词时必须加裸 {p:de} / {p:d'}（deux millions d'habitants）；若后面还紧跟其他数词再接名词，则不加 de（deux millions cinq cent mille habitants）。相反，mille 是不变数词，既不加 -s 也不加 de（deux mille habitants、cinq mille spectateurs）。",
+          "formula": [
+            "un million / deux millions / trois milliards + {p:de} / {p:d'} + 名词",
+            "mille：不变数词，不加 -s、不加 de（deux mille habitants）"
+          ],
+          "ex": [
+            [
+              "Cette agglomération regroupe un million {p:d'}habitants et accueille deux millions {p:de} touristes.",
+              "这座城市群拥有一百万居民，接待两百万游客。",
+              "million 是名词：≥ 2 加 -s，直接接名词加 de / d'"
+            ],
+            [
+              "La commune plante deux mille arbres près du stade de cinq mille places.",
+              "市镇在容纳五千人的体育场附近种植两千棵树。",
+              "mille 不加 -s 也不加 de"
+            ]
+          ]
+        },
+        {
+          "id": "prop-decimals-format",
+          "tier": "advanced",
+          "group": "高频搭配与格式规范",
+          "h": "法语小数逗号、空格与小于 2 用单数",
+          "text": "法语标准排版中小数点写作逗号（1,5 %、3,5 %、1,20 euro），不用英文圆点；千位用空格分隔（10 000、500 000）；数字与 % 之间留空格。此外，法语以「大于等于 2」为复数界线，因此 1,5、1,8、1,90 等小于 2 的小数后面的单位名词仍用单数（1,5 million d'habitants、1,8 degré、1,90 euro），达到 2 及以上才变复数（2,5 millions）。",
+          "formula": [
+            "小数用逗号（1,5 %）；千位用空格（500 000）；数字与 % 留空格",
+            "数量 < 2 → 单位用单数（1,5 million、1,90 euro）；≥ 2 → 复数（2,5 millions）"
+          ],
+          "ex": [
+            [
+              "La croissance atteint 1,5 % et la plateforme revendique 1,8 million d'auditeurs.",
+              "增长率达到 1.5%，该平台宣称拥有 180 万听众。",
+              "小数用逗号，小于 2 时 million 用单数"
+            ],
+            [
+              "Le prix du ticket passe de 1,70 euro à 1,90 euro pour 500 000 usagers.",
+              "面向 50 万乘客的车票价格从 1.70 欧元涨至 1.90 欧元。",
+              "小于 2 用单数 euro；千位用空格分隔"
+            ]
+          ]
+        },
+        {
+          "id": "prop-points-vs-pct",
+          "tier": "detail",
+          "group": "统计区分与数词正字法",
+          "h": "百分点（points）与百分比（%）的区分",
+          "text": "描述本身就是百分率的指标（如失业率、利率、税率）升降时，直接相减的绝对差值用 {a:points}（百分点），相对变化比例才用 %：例如某税率从 8 % 升到 10 %，是上调了 2 个百分点（a augmenté de 2 points），而相对增幅则是 25 %（a augmenté de 25 %）。两者混用是图表写作的常见语义失误。",
+          "formula": [
+            "绝对差值（8 % → 10 %）：+ 2 {a:points}（百分点）",
+            "相对增幅（8 % → 10 %）：+ 25 %（百分比）"
+          ],
+          "ex": [
+            [
+              "Le taux est passé de 8 % à 10 % : il a augmenté {p:de} 2 {a:points}, soit une hausse relative de 25 %.",
+              "该比率从 8% 升至 10%：上升了 2 个百分点，即相对增长 25%。",
+              "绝对差值用 points，相对幅度用 %"
+            ],
+            [
+              "Le taux d'absentéisme a reculé {p:de} 3 {a:points}, passant de 9 % à 6 %.",
+              "缺勤率下降了 3 个百分点，从 9% 降到了 6%。",
+              "9 % 减 6 % 差值为 3 个百分点 → 3 points"
+            ]
+          ]
+        },
+        {
+          "id": "prop-vingt-cent-s",
+          "tier": "detail",
+          "group": "统计区分与数词正字法",
+          "h": "vingt / cent 的复数 -s 与 1990 复合数词连字符",
+          "text": "vingt 和 cent 在被前面数字相乘且后面没有紧跟其他数词时加 {a:-s}：quatre-vingt{a:s}、trois cent{a:s} hectares（后面还有数词时不加：quatre-vingt-deux、trois cent cinquante）。在名词 million / milliard 前，vingt 和 cent 仍加 -s（deux cent{a:s} millions）；但用作序数（页码、年份、编号）时不加 -s（page quatre-vingt、l'an deux cent）。1990 年正字法允许复合数词各部分之间统一加连字符（cinq-mille、trois-cents），传统与新式拼写均接受。",
+          "formula": [
+            "相乘且居末（含 million / milliard 前）：quatre-vingt{a:s}、trois cent{a:s}、deux cent{a:s} millions",
+            "后接数词或表序数不加 -s：trois cent dix、page quatre-vingt、l'an deux cent"
+          ],
+          "ex": [
+            [
+              "L'incendie a détruit trois cent{a:s} hectares, pour un coût de deux cent{a:s} millions d'euros.",
+              "大火烧毁了三百公顷林地，损失达两亿欧元。",
+              "trois cents 居末加 -s；million 是名词，前面的 deux cents 仍加 -s"
+            ],
+            [
+              "Ouvrez le livre à la page quatre-vingt : ce texte date de l'an deux cent.",
+              "请翻到第八十页：这段文献写于公元二百年。",
+              "用作序数（页码、年份）时 vingt、cent 不加 -s"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "prop-fractions-pct",
+        "r1": "prop-approx-words",
+        "r2": "prop-verb-agree",
+        "r3": "prop-change-de-a",
+        "t0": "prop-plupart-det",
+        "t1": "prop-million-vs-mille",
+        "t2": "prop-change-de-a",
+        "t3": "prop-decimals-format"
+      },
       "tables": [
         {
+          "title": "比例、约数与数据变化速查表",
+          "caption": "这个点最该记住的六行",
+          "role": "quickref",
+          "headers": [
+            "要点",
+            "规律",
+            "例"
+          ],
+          "rows": [
+            [
+              "分数与百分比",
+              "la moitié / un tiers / un quart / les trois quarts；数字 + 空格 + %（pour cent 不加 s）",
+              "les trois quarts {p:du} budget、20 %（vingt pour cent）"
+            ],
+            [
+              "约数表达",
+              "environ / presque 直接接数字；près / plus / moins {p:de}；集合名词 + {p:de}",
+              "environ 30、plus {p:de} 300、une vingtaine {p:de} personnes"
+            ],
+            [
+              "动词单复数",
+              "la plupart（单用 / 复数）与复数分数用复；un … sur … 与单数补语用单",
+              "Un Français sur trois {v:part}. / La plupart des gens {v:pensent}…"
+            ],
+            [
+              "数据变化介词",
+              "幅度用 {p:de}，终点用 {p:à}（passer à / monter à），趋势用 {p:en}",
+              "a augmenté {p:de} 10 %；est passé {p:de} 8 % {p:à} 10 %"
+            ],
+            [
+              "la plupart / million / mille",
+              "la plupart + de + 限定词；million 加 {p:de}；mille 不加 s 不加 de",
+              "la plupart {p:des} gens；deux millions {p:d'}habitants；deux mille arbres"
+            ],
+            [
+              "小数与千位格式",
+              "小数用逗号，千位用空格，数量 < 2 单位用单数",
+              "1,5 million d'habitants、1,90 euro、500 000"
+            ]
+          ]
+        },
+        {
           "title": "图表描述常用表达",
+          "tag": "prop-change-de-a",
           "headers": [
             "意思",
             "动词",
@@ -8079,34 +8620,134 @@
       ],
       "pitfalls": [
         {
+          "wrong": "Le loyer a augmenté à 5 % cette année.",
+          "right": "Le loyer a augmenté {p:de} 5 % cette année.",
+          "why": "想说「房租涨了 5%」却用了 à。augmenter 后用 de 引出增幅（augmenter de 5 %）；表示变化后的终点数值应改用 passer à / monter à / être porté à，规范法语不用 *augmenter à。",
+          "tag": "prop-change-de-a"
+        },
+        {
           "wrong": "La plupart de gens préfèrent la mer.",
           "right": "La plupart {p:des} gens préfèrent la mer.",
-          "why": "按 beaucoup de 类推。la plupart 后面要接 de + 定冠词：la plupart des gens、la plupart de mes amis。",
-          "tag": "t0"
+          "why": "按 beaucoup de 类推。la plupart 后接名词必须用「de + 限定词」：la plupart des gens、la plupart de mes amis、la plupart du temps。",
+          "tag": "prop-plupart-det"
         },
         {
           "wrong": "La ville compte deux millions habitants.",
           "right": "La ville compte deux millions {p:d'}habitants.",
-          "why": "million、milliard 是名词，后面要加 de；mille 是数词，直接接名词（deux mille habitants）。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Le loyer a augmenté à 5 % cette année.",
-          "right": "Le loyer a augmenté {p:de} 5 % cette année.",
-          "why": "想说「房租涨了 5%」却用了 à。「涨了多少」用 de；à 表示「涨到多少」（augmenter à 5 % = 涨到 5%）。",
-          "tag": "t2"
+          "why": "million、milliard 是名词，直接接名词时必须加 de；mille 是数词，直接接名词不加 de（deux mille habitants）。",
+          "tag": "prop-million-vs-mille"
         },
         {
           "wrong": "Le taux est de 3.5 %.",
           "right": "Le taux est de 3,5 %.",
-          "why": "法语小数点用逗号；千位用空格分隔（10 000）。",
-          "tag": "t3"
+          "why": "照英文写了圆点。法语标准排版中小数点写作逗号，千位用空格分隔（10 000），数字与 % 之间留空格。",
+          "tag": "prop-decimals-format"
         }
       ],
-      "exceptions": [
-        "la plupart 单独作主语时动词用复数：La plupart sont d'accord。",
-        "la plupart du temps（大部分时间）是固定说法。",
-        "约数名词：une dizaine、une quinzaine、une vingtaine、une centaine、un millier（+ de + 名词），une douzaine = 十二个。"
+      "pairs": [
+        {
+          "a": "Un salarié sur trois travaille le samedi.",
+          "b": "Deux salariés sur trois travaillent le samedi.",
+          "d": "主语是 un … sur …（单数）时动词必须用单数 travaille；换成 deux … sur …（复数）后动词须用复数 travaillent",
+          "tag": "prop-verb-agree"
+        },
+        {
+          "a": "La plupart des spectateurs ont applaudi.",
+          "b": "La plupart du public a applaudi.",
+          "d": "la plupart 后必须接 de + 限定词，且动词随后面的名词配合：复数 des spectateurs 配 ont applaudi，单数集体名词 du public 配 a applaudi",
+          "tag": "prop-plupart-det"
+        },
+        {
+          "a": "Ce site accueille deux mille visiteurs par mois.",
+          "b": "Ce site accueille deux millions de visiteurs par mois.",
+          "d": "mille 是不变数词，不加 s 也不加 de；million 是名词，大于等于 2 时加 s，直接接名词时必须加 de",
+          "tag": "prop-million-vs-mille"
+        },
+        {
+          "a": "La température descend de 5 degrés.",
+          "b": "La température descend à 5 degrés.",
+          "d": "descendre de 5 degrés 表示「下降了 5 度」（变化幅度，同 augmenter / baisser de）；descendre à 5 degrés 表示「下降到了 5 度」（最终数值，表升至某终点常用 passer à / monter à / être porté à）",
+          "tag": "prop-change-de-a"
+        }
+      ],
+      "drillPatches": [
+        { "match": "La moitié des habitants a moins de trente ans.", "g": "prop-fractions-pct" },
+        { "match": "Les trois quarts du budget sont consacrés à l'éducation.", "g": "prop-fractions-pct" },
+        { "match": "D'après ce sondage, un Français sur trois déclare faire du sport au moins deux fois par semaine.", "g": "prop-fractions-pct" },
+        { "match": "Dans cette petite commune rurale, un tiers de la surface agricole bénéficie du label biologique.", "g": "prop-fractions-pct", "z": "在这个农村小镇，三分之一的农用面积享有有机认证标识。" },
+        { "match": "Au cours de la dernière décennie, vingt pour cent des commerces de centre-ville ont changé d'activité.", "g": "prop-fractions-pct" },
+        { "match": "À peine un cinquième de la superficie du parc reste accessible en hiver.", "g": "prop-fractions-pct" },
+        { "match": "Dans cette région viticole, près de la moitié de la récolte est exportée vers l'Asie.", "g": "prop-fractions-pct" },
+        { "match": "D'après le bilan financier, les trois quatrièmes des recettes proviennent de la billetterie.", "g": "prop-fractions-pct" },
+        { "match": "Aujourd'hui, une large majorité des ménages français déclare trier régulièrement ses déchets.", "g": "prop-fractions-pct" },
+        { "match": "Un quart des salariés de l'entreprise travaillent à temps partiel.", "g": "prop-fractions-pct" },
+        { "match": "Il y avait une vingtaine de personnes dans la salle.", "g": "prop-approx-words" },
+        { "match": "L'exposition temporaire a attiré environ quatre mille visiteurs dès son premier week-end.", "g": "prop-approx-words" },
+        { "match": "La rénovation complète de la toiture nécessitera une dizaine de semaines de travaux.", "g": "prop-approx-words" },
+        { "match": "L'incendie de forêt a détruit plus de trois cents hectares de pins dans le sud du département.", "g": "prop-approx-words" },
+        { "match": "Au fil des siècles, la bibliothèque municipale a rassemblé un millier de manuscrits rares.", "g": "prop-approx-words" },
+        { "match": "La revue publie chaque année une centaine d'articles consacrés à l'histoire contemporaine.", "g": "prop-approx-words" },
+        { "match": "Le trajet en train à grande vitesse dure moins de deux heures entre Lyon et Paris.", "g": "prop-approx-words" },
+        { "match": "Cette petite maison d'édition publie environ de trente titres par an.", "g": "prop-approx-words" },
+        { "match": "Grâce à la mobilisation des habitants, près de 80 % des déchets de chantier ont été recyclés.", "g": "prop-approx-words" },
+        { "match": "Ce colloque international réunit une centaine de chercheurs.", "g": "prop-approx-words", "z": "这次国际研讨会汇聚大约一百名研究人员。" },
+        { "match": "D'après cette enquête sur le télétravail, un salarié sur quatre souhaite conserver au moins deux jours à distance par semaine.", "g": "prop-verb-agree" },
+        { "match": "Selon cette étude annuelle, la plupart des consommateurs estiment que les prix des produits alimentaires restent trop élevés.", "g": "prop-verb-agree" },
+        { "match": "Cette année, un quart du budget est consacré à la rénovation énergétique des écoles.", "g": "prop-verb-agree" },
+        { "match": "La plupart des étudiants travaillent pendant l'été.", "g": "prop-verb-agree" },
+        { "match": "Un Français sur trois part en vacances à l'étranger.", "g": "prop-verb-agree" },
+        { "match": "Près de 60 % des jeunes vivent encore chez leurs parents.", "g": "prop-verb-agree" },
+        { "match": "Dans cette enquête nationale, la plupart des personnes interrogées pense que le pouvoir d'achat va stagner.", "g": "prop-verb-agree" },
+        { "match": "D'après les derniers chiffres, un automobiliste sur cinq renoncent désormais à la voiture pour ses trajets quotidiens.", "g": "prop-verb-agree" },
+        { "match": "Lors du dernier scrutin, la majorité des électeurs inscrits ont voté dès la matinée.", "g": "prop-verb-agree" },
+        { "match": "La plupart des habitants utilisent la bibliothèque municipale.", "g": "prop-verb-agree" },
+        { "match": "Le chômage est passé de 9 % à 7 % : il a baissé de 2 points.", "g": "prop-change-de-a" },
+        { "match": "Le prix du pain est passé de 1 euro à 1,20 euro.", "g": "prop-change-de-a" },
+        { "match": "Ce trimestre, les ventes de véhicules électriques sont en hausse de 18 % par rapport à l'an dernier.", "g": "prop-change-de-a", "z": "本季度电动汽车销量较去年同期上升 18%。" },
+        { "match": "En 2024, le nombre d'abonnés à cette plateforme a atteint trois millions.", "g": "prop-change-de-a" },
+        { "match": "Désormais, dans ce pays, les énergies renouvelables représentent plus d'un tiers de la production d'électricité.", "g": "prop-change-de-a" },
+        { "match": "En dix ans, la longueur du réseau cyclable est passée de 100 à 300 kilomètres : elle a exactement triplé.", "g": "prop-change-de-a" },
+        { "match": "Selon les statistiques ministérielles, la natalité est en baisse pour la troisième année consécutive.", "g": "prop-change-de-a" },
+        { "match": "Le nombre de visiteurs étrangers a atteint à quatre millions l'année dernière.", "g": "prop-change-de-a" },
+        { "match": "Entre 2015 et 2025, la part des achats en ligne est passée de 8 % à 22 %.", "g": "prop-change-de-a" },
+        { "match": "En cinq ans, le chiffre d'affaires de l'atelier a doublé.", "g": "prop-change-de-a" },
+        { "match": "La plupart du temps, je déjeune au bureau.", "g": "prop-plupart-det" },
+        { "match": "La plupart des riverains du quartier soutiennent la création de cette zone piétonne.", "g": "prop-plupart-det" },
+        { "match": "La plupart de mes collègues viennent au travail à vélo dès le retour des beaux jours.", "g": "prop-plupart-det" },
+        { "match": "La plupart de ces recherches portent sur le vieillissement démographique.", "g": "prop-plupart-det" },
+        { "match": "En hiver, la plupart du temps, la route du col reste fermée à la circulation.", "g": "prop-plupart-det" },
+        { "match": "Claire affirme que la plupart de ses clients préfèrent recevoir leur facture par courriel.", "g": "prop-plupart-det" },
+        { "match": "Dans cette enquête, la plupart de gens estiment que les transports publics devraient être gratuits.", "g": "prop-plupart-det" },
+        { "match": "Au bureau, la plupart de temps, nous réglons les urgences dès le matin.", "g": "prop-plupart-det" },
+        { "match": "Après trois heures de débat, la plupart de nos voisins ont finalement voté pour le jardin partagé.", "g": "prop-plupart-det" },
+        { "match": "Ce pays accueille deux millions de touristes par an.", "g": "prop-million-vs-mille" },
+        { "match": "La nouvelle ligne de métro aura coûté près de trois milliards d'euros à la région.", "g": "prop-million-vs-mille" },
+        { "match": "La commune de Saint-Malo a financé la plantation de deux mille arbres le long des boulevards.", "g": "prop-million-vs-mille" },
+        { "match": "Cette agglomération regroupe aujourd'hui un million d'habitants répartis sur trente communes.", "g": "prop-million-vs-mille" },
+        { "match": "Chaque été, ce parc national accueille plus de deux millions de visiteurs.", "g": "prop-million-vs-mille" },
+        { "match": "Le stade municipal peut recevoir jusqu'à cinq mille spectateurs.", "g": "prop-million-vs-mille" },
+        { "match": "Pour rénover le réseau ferroviaire, l'État a débloqué quatre milliards euros sur cinq ans.", "g": "prop-million-vs-mille" },
+        { "match": "Cette association a distribué trois mille de repas chauds au cours de l'hiver.", "g": "prop-million-vs-mille" },
+        { "match": "Selon le dernier recensement, cette île compte six mille habitants à l'année.", "g": "prop-million-vs-mille" },
+        { "match": "En cinq ans, le budget annuel de la médiathèque a augmenté de 20 %, passant de 500 000 à 600 000 euros.", "g": "prop-change-de-a" },
+        { "match": "D'abord fixé à 8 %, ce taux de cotisation a pris 2 points en janvier : il est donc monté à 10 %.", "g": "prop-change-de-a" },
+        { "match": "Entre 2020 et 2024, la consommation d'eau est passée de 150 à 135 litres par habitant : elle a baissé de 10 %.", "g": "prop-change-de-a" },
+        { "match": "Le taux réduit de cette taxe, jusqu'ici de 5,5 %, a été relevé de 4,5 points ; il est ainsi passé à 10 %.", "g": "prop-change-de-a" },
+        { "match": "En raison de l'inflation, le tarif des cantines scolaires a augmenté de 6 % à la rentrée.", "g": "prop-change-de-a" },
+        { "match": "Après la réforme, le plafond de remboursement a été porté à 80 % du prix du billet.", "g": "prop-change-de-a" },
+        { "match": "Le loyer mensuel est passé de 800 à 880 euros, ce qui signifie qu'il a augmenté à 10 %.", "g": "prop-change-de-a" },
+        { "match": "Établi à 9 % il y a deux ans, le taux d'absentéisme a reculé de 3 points : il est ainsi descendu de 6 %.", "g": "prop-change-de-a" },
+        { "match": "Passant de 20 à 22 euros, le prix de l'abonnement mensuel a augmenté de 10 %.", "g": "prop-change-de-a" },
+        { "match": "Le loyer a augmenté de 70 euros.", "g": "prop-change-de-a" },
+        { "match": "Selon les prévisions économiques, la croissance devrait atteindre 1,5 % cette année.", "g": "prop-decimals-format" },
+        { "match": "La plateforme de podcasts revendique désormais 1,8 million d'auditeurs mensuels.", "g": "prop-decimals-format" },
+        { "match": "Au deuxième trimestre, le taux de chômage s'est stabilisé à 7,4 % de la population active.", "g": "prop-decimals-format" },
+        { "match": "D'après l'institut national de la statistique, les prix à la consommation ont augmenté de 2,8 % sur un an.", "g": "prop-decimals-format" },
+        { "match": "Ce livret d'épargne réglementé offre actuellement un rendement annuel de 3,5 %.", "g": "prop-decimals-format" },
+        { "match": "Selon le rapport météorologique, la température moyenne a augmenté de 1.8 degré en un siècle.", "g": "prop-decimals-format" },
+        { "match": "La banque centrale prévoit une inflation ramenée à 2.2 % d'ici la fin de l'exercice.", "g": "prop-decimals-format" },
+        { "match": "Le prix du ticket de bus est passé de 1,70 euro à 1,90 euro en début d'année.", "g": "prop-decimals-format" },
+        { "match": "Cette région compte 1,5 million d'habitants.", "g": "prop-decimals-format" }
       ]
     },
     "comparaison-nuances": {
@@ -8577,149 +9218,428 @@
       ]
     },
     "articles-nuances": {
+      "format": "tiered",
       "category": "determiner",
-      "rulesPatch": [
+      "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价及天气 / 作品；细节层补充身体部位遇修饰词改主有、ni … ni 保留定冠词与 sans 遇限定修饰回归冠词。",
+      "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
+      "decide": [
+        "是零冠词结构吗（sans + 泛指名词、ni … ni 取代不定或部分冠词、avec + 无修饰抽象名词、en + 名词、avoir faim / faire attention 等固定短语，或标题、招牌、列举）？ → 不加冠词（但 avec 后的抽象名词加上修饰语后冠词回来；sans / ni … ni 遇特指或修饰时见细节层）",
+        "名词前是介词 de 吗（数量词后；avoir besoin / envie de、manquer de、se passer de；couvert / plein / rempli / entouré de；原因 mourir de faim / pleurer de joie；「名词 + de + 名词」表类别）？ → 泛指不可数或复数名词、及表类别时用裸 de / d'（单数可数名词在 besoin / envie de 后仍用 d'un / d'une）；名词被限定为具体某一个时冠词回归",
+        "遇到否定句时先排除不变 de 的情形：动词是 être（ce n'est pas / ce ne sont pas）、限制结构 ne … que、更正或数量对比（pas une moto, un scooter / pas un, trois），以及动词自带介词 de + 定冠词（parler des、se souvenir des）→ 原冠词保留；其余否定直接宾语的不定 / 部分冠词改用 de / d'",
+        "复数名词前紧跟形容词（书面语不定复数）→ 先排固化复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots）和 de + les（如 être fier des bons résultats），其余将 des 改用 de / d'",
+        "要泛指整个类别或抽象概念吗？ → 用定冠词（Les chats…、L'argent…）或单数不定冠词（Un enfant…），泛指通常不用复数 des；la plupart / la moitié / la majorité 后接 de + 限定词",
+        "检查高频固定搭配：归属明确且无描绘性修饰时，身体部位用定冠词（avoir mal à la tête、se cogner le front）；单价用定冠词（4 € le kilo）；天气无形容词用部分冠词（du vent），带形容词换不定冠词（un vent terrible）；作者作品用部分冠词（jouer du Mozart）"
+      ],
+      "walk": {
+        "s": "La plupart des riverains réclament de nouvelles lignes de bus : ce ne sont pas des caprices, car la commune manque de transports et beaucoup doivent encore aller au travail en voiture.",
+        "z": "大多数附近居民要求增设新的公交线路：这些并不是任性的要求，因为该市镇缺乏公共交通，许多人仍然不得不开车去上班。",
+        "steps": [
+          [
+            "La plupart des riverains 中，为什么用 des 而不用裸 de？",
+            "la plupart（以及 la moitié、la majorité）后须接「de + 限定词」，这里 de + les 缩合为 des"
+          ],
+          [
+            "de nouvelles lignes de bus 里，为什么前面是 de、中间 bus 前也不加冠词？",
+            "复数名词 lignes 前紧跟形容词 nouvelles，规范书面语里不定复数 des 改用 de；lignes de bus 中 bus 说明类别（「公交线路」），用裸 de 不加冠词"
+          ],
+          [
+            "ce ne sont pas des caprices 是否定句，为什么 des 没有变成 de？",
+            "动词是 être（ce ne sont pas），否定句中不定冠词和部分冠词不变 de，仍保留 des"
+          ],
+          [
+            "manque de transports 为什么用裸 de，不加冠词？",
+            "manquer de 后接泛指复数名词时不加冠词，只用裸 de"
+          ],
+          [
+            "en voiture 为什么完全没有冠词？",
+            "en + 名词（此处表交通方式）属于零冠词结构，直接写作 en voiture"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "de + 不带冠词的名词出现在四类结构后：① 否定和数量词；② 本身带 de 的动词短语：avoir besoin de、avoir envie de、manquer de、se passer de、parler de（泛指）；③ 表示充满、覆盖的形容词：couvert de、plein de、rempli de、entouré de；④ 表示原因的固定说法：mourir de faim、pleurer de joie。\n规律：这时名词是泛指的、不可数的「一些」。一旦名词带了修饰语、变成具体的某一个，冠词就回来了（de + le → du，de + les → des，un / une 保留）。",
+          "id": "art-de-bare-vs-def",
+          "tier": "core",
+          "group": "裸 de、零冠词与泛指核心",
+          "h": "介词 de 后：泛指用裸 de，特指冠词回归",
+          "text": "在四类带介词 de 的结构后面，接泛指不可数或复数名词时用裸 {p:de} / {p:d'}、不加冠词：数量词后（trop peu de médecins）；自带 de 的动词短语（manquer de recul、se passer de commentaires）；表充满或环绕的形容词（couvert de neige、plein de fruits、rempli de fumée、entouré d'arbres）；表原因的固定搭配（mourir de faim、pleurer de joie）。一旦名词带了限定修饰成为具体对象（或为单数可数名词，如 couverte d'une nappe blanche），冠词立即回来（du / de la / des / d'un / d'une）。",
           "formula": [
-            "avoir besoin de / plein de / couvert de / 否定 / 数量词 + {p:de} + 无冠词名词（泛指）",
-            "名词被限定（特指）→ {p:du} / {p:de la} / {p:des} / {p:d'}un + 名词（冠词回来）"
+            "数量词 / manquer de / plein de / couvert de / 原因 de + 泛指不可数或复数 → 裸 {p:de} / {p:d'}",
+            "名词被限定成具体对象或单数可数名词 → 冠词回归（{p:du} / {p:de la} / {p:des} / {p:d'}un / {p:d'}une）"
           ],
           "ex": [
             [
-              "J'ai besoin {p:de} conseils.",
-              "我需要一些建议。",
-              "泛指 → de + 无冠词"
+              "Le panier est plein {p:de} fruits, et ce candidat manque encore {p:de} recul.",
+              "篮子里装满水果，这位候选人仍欠缺冷静审视的眼光。",
+              "plein de / manquer de 后接泛指名词用裸 de"
             ],
             [
-              "J'ai besoin {p:des} conseils d'un spécialiste.",
-              "我需要专家的建议。",
-              "特指 → de + les = des"
-            ],
-            [
-              "Le sol est couvert {p:de} neige.",
-              "地上盖满了雪。",
-              "couvert de + 泛指"
-            ],
-            [
-              "La table est couverte {p:d'}une nappe blanche.",
-              "桌上铺着一块白桌布。",
-              "具体的一块 → d'une"
+              "La table est couverte {p:d'}une nappe blanche, et la serre est entourée {p:du} jardin botanique inauguré en 1920.",
+              "桌上铺着一块白桌布，温室被 1920 年揭幕的植物园环绕。",
+              "单数可数名词用 d'une；限定特指植物园用 du（= de + le）"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "第二个名词说明类别时不加冠词：un billet de train、une salle de classe、un chef d'entreprise。指具体的那一个时要加：la lampe du salon、le billet du train de 8 h。",
+          "id": "art-noun-de-noun",
+          "tier": "core",
+          "group": "裸 de、零冠词与泛指核心",
+          "h": "名词 + de + 名词：表类别用裸 de，特指加冠词",
+          "text": "「名词 + de + 名词」结构中，第二个名词用来说明事物的类别、用途或属性时，不加冠词，只用裸 {p:de} / {p:d'}（un billet de train、une agence de presse、un chef d'entreprise、une table de jardin）。如果第二个名词指具体的那一个事物，则须加上定冠词并按需缩合（le billet {p:du} train de 8 h、le radiateur {p:du} salon、la lumière {p:de la} salle de conférence）。",
           "formula": [
-            "名词 + {p:de} + 无冠词名词（类别）：un billet de train",
-            "名词 + {p:du} / {p:de la} / {p:des} + 名词（特指那一个）：la lampe du salon"
+            "说明类别 / 用途：名词 + {p:de} / {p:d'} + 无冠词名词（un billet {p:de} train）",
+            "指具体那一个：名词 + {p:du} / {p:de la} / {p:de l'} / {p:des} + 名词（le radiateur {p:du} salon）"
           ],
           "ex": [
             [
-              "Elle achète des lampes {p:de} salon.",
-              "她买客厅用的灯。",
-              "de + 无冠词名词：说明类别"
+              "Elle dirige une agence {p:de} presse et commande une table {p:de} jardin.",
+              "她执掌一家通讯社，并订购一张花园餐桌。",
+              "第二个名词说明类别 → 裸 de，不加冠词"
             ],
             [
-              "La lampe {p:du} salon est cassée.",
-              "客厅的那盏灯坏了。",
-              "特指这间客厅 → du"
-            ],
-            [
-              "C'est le patron {p:de l'}entreprise où je travaille.",
-              "这是我工作的那家公司的老板。",
-              "特指 → de l'entreprise（对比 un chef d'entreprise）"
+              "Le guichetier rembourse le billet {p:du} train supprimé ce matin, et le radiateur {p:du} salon ne chauffe pas.",
+              "售票员退掉今早取消的那趟火车票，客厅的暖气片不热。",
+              "特指具体的列车与客厅 → de + le 缩合为 du"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "sans + 名词；ni … ni …；avec + 抽象名词（avec plaisir、avec patience），带修饰语时则加（avec un plaisir immense）；en + 名词；固定的动词短语（avoir faim、faire attention、rendre service、prendre rendez-vous）；标题、招牌和列举。",
+          "id": "art-zero-structures",
+          "tier": "core",
+          "group": "裸 de、零冠词与泛指核心",
+          "h": "零冠词结构：sans、ni … ni、en、固定短语与标题列举",
+          "text": "多类高频结构中名词前不用冠词：{p:sans} + 泛指名词（sans hésitation、sans parapluie）；{k:ni} … {k:ni} 取代不定冠词或部分冠词时（ni pluie ni neige、ni emploi ni logement，连同否定 de 一并省去）；{p:en} + 名词（en détail、en voiture、en colère）；固定动词短语（avoir faim、faire attention、prendre rendez-vous、rendre service）；以及标题、警示牌与并列列举（Accès réservé；Hommes, femmes, enfants : tous sont là）。",
           "formula": [
-            "{p:sans} / {k:ni} … {k:ni} / {p:en} + 无冠词名词",
-            "{p:avec} + 抽象名词（avec patience）· 带修饰语 → {p:avec} {a:un} plaisir immense",
-            "固定动词短语：avoir faim · faire attention · prendre rendez-vous"
+            "{p:sans} / {k:ni} … {k:ni} / {p:en} + 无冠词名词（sans hésitation、ni piscine ni parking、en détail）",
+            "固定短语（faire attention、avoir faim）与标题 / 招牌 / 列举 → 零冠词"
           ],
           "ex": [
             [
-              "Elle a répondu {p:avec} patience.",
-              "她耐心地回答了。",
-              "avec + 抽象名词 → 不加冠词"
+              "Elle accepte {p:sans} hésitation et examine chaque clause {p:en} détail.",
+              "她毫不犹豫地接受，并详细审查每一项条款。",
+              "sans + 泛指名词、en + 名词 → 零冠词"
             ],
             [
-              "Hommes, femmes, enfants : tous étaient là.",
-              "男人、女人、孩子，都在那儿。",
-              "列举时常省略冠词"
-            ],
-            [
-              "Il a accepté {p:avec} {a:un} plaisir immense.",
-              "他非常乐意地接受了。",
-              "抽象名词带修饰语 → 冠词回来"
-            ],
-            [
-              "Il est parti {p:sans} parapluie.",
-              "他没带伞就走了。",
-              "sans + 无冠词名词"
+              "Cet hôtel n'a {k:ni} piscine {k:ni} parking ; chercheurs, médecins, étudiants doivent faire attention.",
+              "这家酒店既无泳池也无停车场；研究人员、医生、学生都须小心。",
+              "ni … ni 省冠词与 de；并列列举与 faire attention 零冠词"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "泛指（谈论整个类别）用定冠词：Les chats aiment le poisson；L'argent ne fait pas le bonheur。单数的 un / une 也可以泛指「任何一个典型的……」：Un enfant a besoin d'affection。复数的 des 不能泛指，只表示「有一些」：Des enfants jouent dans la cour。la plupart、la moitié、la majorité 后面用 de + 定冠词。",
+          "id": "art-generic-choice",
+          "tier": "core",
+          "group": "裸 de、零冠词与泛指核心",
+          "h": "泛指冠词的选择与 la plupart / la moitié",
+          "text": "谈论整个类别或抽象概念时用定冠词（Les chats aiment dormir au soleil；La confiance se gagne lentement）；单数不定冠词 un / une 也可泛指「任何一个典型的……」（Un journaliste rigoureux vérifie ses sources）。复数不定冠词 des 通常只表示「有一些」，一般不用于泛指整个物种或大类。此外，la plupart、la moitié、la majorité 后接名词须用「de + 限定词」（la plupart des gens、la moitié du budget，详则见「比例和数量」）。",
           "formula": [
-            "泛指整个类别：le / la / les + 名词",
-            "un / une = 任何一个典型的……；des 只表示「一些」，不能泛指"
+            "泛指整类 / 抽象概念：le / la / les + 名词；典型代表：un / une + 名词（泛指通常不用 des）",
+            "la plupart / la moitié / la majorité + {p:de} + 限定词"
           ],
           "ex": [
             [
-              "Un chien a besoin d'un maître.",
-              "狗需要主人。",
-              "un 泛指任何一只狗"
+              "{a:Les} baleines sont des mammifères marins, et {a:la} confiance se gagne lentement.",
+              "鲸鱼是海洋哺乳动物，而信任建立得很慢。",
+              "泛指整个物种与抽象概念用定冠词"
             ],
             [
-              "La plupart {p:des} gens le savent.",
-              "大多数人都知道。",
-              "la plupart + des"
+              "{a:Un} journaliste rigoureux vérifie ses sources, tandis que {a:des} enfants jouent dans la cour.",
+              "严谨的记者总会核实消息来源，而一些孩子在院子里玩耍。",
+              "单数 un 可表典型泛指；des 只表「一些」"
             ],
             [
-              "{a:Des} enfants jouent dans la cour.",
-              "有些孩子在院子里玩。",
-              "des 只表示「一些」，不能泛指"
+              "La moitié {p:du} budget et la majorité {p:des} électeurs soutiennent ce plan.",
+              "一半的预算和大多数选民支持这项方案。",
+              "la moitié / la majorité 后接 de + 限定词"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "身体部位用定冠词：J'ai mal à la tête。单价用定冠词：deux euros le kilo。天气：il y a du vent，带形容词时 il y a un vent terrible。作曲家、作家的作品：jouer du Mozart。",
+          "id": "art-avec-abstract",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "avec + 抽象名词：无修饰省冠词，带修饰冠词回",
+          "text": "{p:avec} 后接无修饰语的抽象名词表示方式或态度时，不加冠词（avec plaisir、avec patience、avec calme）。但抽象名词一旦带有形容词、补语或从句修饰，须补回不定冠词（avec un sang-froid remarquable、avec un calme olympien、avec un plaisir immense；唯 avec grand plaisir 等极少数固定套语仍常不加）。",
           "formula": [
-            "身体部位：avoir mal {p:à la} tête · se laver {a:les} mains",
-            "单价：deux euros {a:le} kilo · 作品：jouer {p:du} Mozart",
-            "il y a {p:du} vent → il y a {a:un} vent terrible（带形容词）"
+            "{p:avec} + 无修饰抽象名词 → 零冠词（avec patience）",
+            "{p:avec} + 带修饰抽象名词 → 不定冠词回归（{p:avec} {a:un} sang-froid remarquable）"
           ],
           "ex": [
             [
-              "Les fraises coûtent quatre euros {a:le} kilo.",
-              "草莓四欧元一公斤。",
-              "单价用定冠词 le kilo"
+              "Elle répond {p:avec} patience et accepte {p:avec} plaisir.",
+              "她耐心地回应，并欣然接受。",
+              "无修饰抽象名词表方式 → 省冠词"
             ],
             [
-              "Il y a {a:un} vent terrible.",
-              "风大得吓人。",
-              "带形容词 → un（对比 il y a du vent）"
+              "L'équipe gère la crise {p:avec} {a:un} sang-froid remarquable.",
+              "团队以非凡的冷静妥善处理这场危机。",
+              "加上修饰语 remarquable → 不定冠词 un 回归"
+            ]
+          ]
+        },
+        {
+          "id": "art-neg-keep",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "否定句保留冠词的边界（être、更正对比与 de + 定冠词）",
+          "text": "并非否定句一概把冠词改成 de：动词是 {v:être}（ce n'est pas / ce ne sont pas）时原冠词保留；语义重在更正对方说法或数量对比（Je n'ai pas {a:une} moto, j'ai un scooter；Nous n'avons pas {a:une} fille, nous en avons trois）时不定冠词保留；ne … que 限制与动词自带介词 de + 定冠词的结构同样不变（绝对否定基础规则见「部分冠词」）。",
+          "formula": [
+            "ce n'est pas / ce ne sont pas + 原冠词保留（un / une / des / du / de la）",
+            "更正或数量对比（pas {a:une} moto, un scooter / pas {a:une} fille, trois）→ 原冠词保留"
+          ],
+          "ex": [
+            [
+              "Ce n'est pas {a:un} défaut, et ce ne sont pas {a:des} chiffres définitifs.",
+              "这不是缺陷，这些也不是最终数据。",
+              "être 的否定不把冠词改成 de"
             ],
             [
-              "J'ai mal {p:à la} tête.",
-              "我头疼。",
-              "身体部位用定冠词，不用主有形容词"
+              "Non, nous n'avons pas {a:une} fille, nous en avons trois !",
+              "不，我们不是有一个女儿，我们有三个！",
+              "数量对比更正 → 不定冠词 une 保留"
+            ]
+          ]
+        },
+        {
+          "id": "art-besoin-envie-de",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "avoir besoin / envie de：泛指裸 de 与特指回归",
+          "text": "avoir besoin de、avoir envie de 后接泛指不可数名词或复数名词时用裸 {p:de} / {p:d'}（avoir besoin de vacances、avoir envie de calme）；接单数可数名词时仍保留 d'un / d'une（avoir besoin d'un guide）。当名词被从句或补语限定为具体某一个时，定冠词回归并按需缩合（avoir envie {p:du} gâteau que ta mère sort du four、avoir besoin {p:des} données du recensement）。",
+          "formula": [
+            "avoir besoin / envie {p:de} + 泛指不可数或复数 → 裸 {p:de} / {p:d'}（单数可数用 {p:d'}un / une）",
+            "带限定修饰成特指 → 定冠词回归（{p:du} / {p:de la} / {p:des}）"
+          ],
+          "ex": [
+            [
+              "Toute l'équipe a besoin {p:de} vacances et envie {p:de} calme.",
+              "整个团队需要休假，也渴望清静。",
+              "泛指复数与不可数名词 → 裸 de"
+            ],
+            [
+              "La chercheuse a besoin {p:des} données du recensement, et j'ai envie {p:du} gâteau que ta mère prépare.",
+              "研究员需要普查的数据，而我想吃你妈妈做的那个蛋糕。",
+              "名词受限定成特指 → 定冠词回归并缩合"
+            ]
+          ]
+        },
+        {
+          "id": "art-adj-plural-de",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "前置复数形容词 des → de 与复合名词例外",
+          "text": "规范书面语中，形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de solides arguments、de nombreux chercheurs、d'autres solutions；口语中 des 也常见）。两类情形保留 des：一是已固化为整体的复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots）；二是来自介词 de + les 的缩合（见下一条）。",
+          "formula": [
+            "书面语：{p:de} / {p:d'} + 前置复数形容词 + 复数名词（{p:de} solides arguments、{p:d'}autres solutions）",
+            "固化复合名词保留 des：{a:des} jeunes gens、{a:des} petits pois、{a:des} grands-parents、{a:des} petits fours"
+          ],
+          "ex": [
+            [
+              "La rédactrice avance {p:de} solides arguments et étudie {p:d'}autres solutions.",
+              "主编提出有力论据，并研究其他方案。",
+              "前置复数形容词前不定复数 des → de / d'"
+            ],
+            [
+              "Le chef cuisine {a:des} petits pois et sert {a:des} petits fours à {a:des} jeunes gens.",
+              "主厨烹制鲜豌豆，并为年轻人端上开胃小点心。",
+              "petits pois、petits fours、jeunes gens 为固化复合名词，保留 des"
+            ]
+          ]
+        },
+        {
+          "id": "art-des-two-origins",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "辨清 des 的两种来源：不定复数 vs de + les",
+          "text": "表面同为 des，来源不同、在否定句和前置形容词前的行为截然不同：来自不定冠词复数的 des（acheter des revues、proposer des mesures）在绝对否定中变 de、在书面语前置形容词前变 de；来自介词 de + 定冠词 les 的 des（parler des Jeux olympiques、se souvenir des noms、se démarquer des autres、s'inspirer des anciennes fermes）则无论否定还是前置形容词前都保留 {p:des}，不改写为 de，也不叠加写成 *de des。",
+          "formula": [
+            "不定复数 des：否定 → {p:de}；前置形容词（书面）→ {p:de}",
+            "缩合 {p:des}（= de + les）：否定与前置形容词前均保留 {p:des}（不写 *de des）"
+          ],
+          "ex": [
+            [
+              "La bibliothèque n'achète plus {p:de} revues, mais elle ne parle jamais {p:des} anciens numéros.",
+              "图书馆不再买期刊了，也从不谈论旧期号。",
+              "acheter 后为不定复数否定变 de；parler de + les 保留 des"
+            ],
+            [
+              "L'architecte s'inspire {p:des} anciennes fermes et se démarque {p:des} autres.",
+              "建筑师借鉴老农舍，并与其余方案拉开差距。",
+              "s'inspirer de / se démarquer de + les → 前置形容词前仍保留 des"
+            ]
+          ]
+        },
+        {
+          "id": "art-body-and-price",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "身体部位与单价用定冠词",
+          "text": "当身体部位的归属已由主语或代词明确、且无描绘性形容词修饰时，法语用定冠词而不用主有形容词：avoir mal {p:à la} tête、se laver {a:les} mains、se cogner {a:le} front、fermer {a:les} yeux。表示商品单价（每公斤、每打、每米）同样用定冠词：quatre euros {a:le} kilo、quatre euros {a:la} douzaine。",
+          "formula": [
+            "归属明确且无修饰的身体部位：avoir mal {p:à la} tête、se cogner {a:le} front",
+            "商品单价：价格 + {a:le} / {a:la} + 单位（quatre euros {a:le} kilo、{a:la} douzaine）"
+          ],
+          "ex": [
+            [
+              "J'ai mal {p:à la} tête et il se cogne {a:le} front contre la poutre.",
+              "我头疼，他额头撞在横梁上。",
+              "主语或代词已明示归属 → 身体部位用定冠词"
+            ],
+            [
+              "Les fraises coûtent quatre euros {a:le} kilo et les œufs quatre euros {a:la} douzaine.",
+              "草莓四欧元一公斤，鸡蛋四欧元一打。",
+              "单价用定冠词 le kilo、la douzaine"
+            ]
+          ]
+        },
+        {
+          "id": "art-weather-and-works",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "天气现象与作家 / 作曲家作品的冠词",
+          "text": "il y a 引出无形容词修饰的天气名词用部分冠词（il y a {p:du} vent、il y a {p:du} brouillard、il y a {p:du} soleil）；一旦加上形容词修饰，改用不定冠词（il y a {a:un} vent terrible、il y a {a:un} vent glacial）。指代某位作曲家、作家或画家的作品时用部分冠词（écouter {p:du} Debussy、jouer {p:du} Chopin、lire {p:du} Proust）。",
+          "formula": [
+            "天气：il y a {p:du} vent / brouillard → 带形容词换不定冠词：il y a {a:un} vent terrible",
+            "作者作品：jouer / écouter / lire + {p:du} + 作者姓氏"
+          ],
+          "ex": [
+            [
+              "Il y a {p:du} brouillard dans la vallée et {a:un} vent glacial sur la côte.",
+              "山谷里有雾，沿海刮着刺骨的寒风。",
+              "无修饰用部分冠词 du；带形容词 glacial 改用不定冠词 un"
+            ],
+            [
+              "Le soir, elle écoute {p:du} Debussy et son fils joue {p:du} Chopin.",
+              "晚上她听德彪西的作品，她儿子弹肖邦的作品。",
+              "表示作曲家的作品用部分冠词 du"
+            ]
+          ]
+        },
+        {
+          "id": "art-body-possessive-adj",
+          "tier": "detail",
+          "group": "修饰语触发冠词回归的细节",
+          "h": "身体部位带描绘性修饰或作主语时改用主有词",
+          "text": "身体部位并非在每种句法里都用定冠词：一旦加上描绘性形容词（elle baisse {a:ses} grands yeux noirs、il montre {a:sa} main blessée），或身体部位本身充当主语且前面没有代词标明归属（{a:Ma} tête me fait mal、{a:Ses} mains tremblent），就须改用主有形容词；用 avoir 描述外貌特征时则可用不定冠词（Il a {a:un} nez aquilin）。",
+          "formula": [
+            "身体部位 + 描绘性修饰 / 作句首主语 → 主有形容词（{a:ses} grands yeux、{a:sa} main blessée）"
+          ],
+          "ex": [
+            [
+              "{a:Ses} mains tremblent, et il montre {a:sa} main blessée au médecin.",
+              "他的双手在颤抖，他把受伤的手给医生看。",
+              "作主语或带描绘性形容词 blessée 时改用主有形容词"
+            ],
+            [
+              "Elle lève {a:ses} grands yeux curieux vers la scène.",
+              "她抬起那双好奇的大眼睛望向舞台。",
+              "带有描绘性修饰语 grands / curieux → 用主有形容词 ses"
+            ]
+          ]
+        },
+        {
+          "id": "art-ni-definite-keep",
+          "tier": "detail",
+          "group": "修饰语触发冠词回归的细节",
+          "h": "ni … ni 保留定冠词与主有词",
+          "text": "ni … ni 只在取代不定冠词或部分冠词时省略冠词（Cet hôtel n'a ni piscine ni parking）。如果动词要求的是表整体类别或特指的定冠词（如喜好动词 aimer、détester）或主有形容词，则在 ni … ni 后必须保留定冠词或主有词（Je n'aime ni {a:le} thé ni {a:le} café；Il ne connaît ni {a:mon} frère ni {a:ma} sœur）。",
+          "formula": [
+            "取代不定 / 部分冠词 → {k:ni} + 裸名词；保留定冠词 / 主有词 → {k:ni} {a:le} A {k:ni} {a:le} B"
+          ],
+          "ex": [
+            [
+              "Je n'aime {k:ni} {a:le} thé {k:ni} {a:le} café.",
+              "茶和咖啡我都不喜欢。",
+              "喜好动词要求定冠词 → ni … ni 后保留 le"
+            ],
+            [
+              "Elle ne craint {k:ni} {a:la} pluie {k:ni} {a:le} vent, mais n'a {k:ni} parapluie {k:ni} manteau.",
+              "她既不怕雨也不怕风，却既没伞也没外套。",
+              "前组保留定冠词 la / le；后组取代不定冠词省略冠词"
+            ]
+          ]
+        },
+        {
+          "id": "art-sans-modified",
+          "tier": "detail",
+          "group": "修饰语触发冠词回归的细节",
+          "h": "sans 后名词带限定修饰时冠词回归",
+          "text": "{p:sans} 后接泛指名词时不加冠词（sans hésitation、sans sucre）。但如果名词带有特定形容词、从句修饰，或强调「连一个也没有」，不定冠词 un / une（以及特指定冠词或主有词）会重新出现：sans {a:un} mot、sans {a:une} seule erreur、sans {a:le} soutien de son équipe。",
+          "formula": [
+            "{p:sans} + 泛指名词 → 零冠词；{p:sans} + 强调「连一个」或特指修饰 → 冠词回归"
+          ],
+          "ex": [
+            [
+              "Il part {p:sans} {a:un} mot et réussit l'épreuve {p:sans} {a:une} seule faute.",
+              "他一言不发地离开，而且一错未犯地通过测试。",
+              "强调「连一个也不」→ 不定冠词 un / une 回归"
+            ],
+            [
+              "Nous ne pouvons rien décider {p:sans} {a:le} consentement du conseil.",
+              "没有委员会的同意，我们什么也不能决定。",
+              "带限定补语 du conseil 成特指 → 定冠词 le 回归"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "art-de-bare-vs-def",
+        "r1": "art-noun-de-noun",
+        "r2": "art-zero-structures",
+        "r3": "art-generic-choice",
+        "r4": "art-body-and-price",
+        "t0": "art-neg-keep",
+        "t1": "art-besoin-envie-de",
+        "t2": "art-adj-plural-de",
+        "t3": "art-des-two-origins"
+      },
       "tables": [
         {
+          "title": "冠词选择与省略速查表",
+          "caption": "这个点最该记住的六行",
+          "role": "quickref",
+          "headers": [
+            "情境",
+            "冠词处理",
+            "例"
+          ],
+          "rows": [
+            [
+              "de 后泛指 vs 特指",
+              "泛指用裸 {p:de} / {p:d'}；特指或单数可数冠词回",
+              "plein {p:de} fruits ↔ couverte {p:d'}une nappe"
+            ],
+            [
+              "名词 + de + 名词",
+              "表类别用裸 {p:de}；指具体那一个加定冠词",
+              "un billet {p:de} train ↔ le radiateur {p:du} salon"
+            ],
+            [
+              "零冠词结构",
+              "sans / ni … ni / en / avec + 无修饰抽象名词 / 招牌列举",
+              "sans hésitation、avec patience、en détail"
+            ],
+            [
+              "泛指整类",
+              "le / la / les 或单数 un / une（泛指通常不用 des）",
+              "{a:Les} baleines… / {a:Un} journaliste…"
+            ],
+            [
+              "否定保留与前置复数形容词",
+              "être / 更正 / de + les 保留；书面形容词前置 des → {p:de}",
+              "ce n'est pas {a:un} défaut；{p:de} solides arguments（但 {a:des} petits pois）"
+            ],
+            [
+              "身体部位 / 单价 / 天气 / 作品",
+              "身体与单价定冠；天气无修饰 du / 带形容词 un；作品 du",
+              "mal {p:à la} tête、4 € {a:le} kilo、{a:un} vent glacial、{p:du} Chopin"
+            ]
+          ]
+        },
+        {
           "title": "冠词选择流程",
+          "tag": "art-generic-choice",
           "headers": [
             "情境",
             "冠词",
@@ -8777,34 +9697,136 @@
       "pitfalls": [
         {
           "wrong": "Ce n'est pas de problème.",
-          "right": "Ce n'est pas un problème.",
-          "why": "把「否定 → de」用到了 être 上。être 的否定是在纠正身份，冠词保持不变。",
-          "tag": "t0"
+          "right": "Ce n'est pas {a:un} problème.",
+          "why": "把「否定 → de」套用到了 être 上。être 的否定是在纠正身份归类，不定冠词和部分冠词保持不变。",
+          "tag": "art-neg-keep"
         },
         {
           "wrong": "Pour réussir, j'ai besoin des conseils.",
           "right": "Pour réussir, j'ai besoin {p:de} conseils.",
-          "why": "按「需要一些建议」加了 des。avoir besoin de 本身带 de，泛指的复数名词前不再加冠词；只有特指时才写 des conseils de mon professeur。",
-          "tag": "t1"
+          "why": "按「需要一些建议」加了 des。avoir besoin de 本身带 de，泛指复数名词前用裸 de；限定成特指时才写 des conseils de mon professeur。",
+          "tag": "art-besoin-envie-de"
         },
         {
           "wrong": "Elle a eu des bonnes notes ce trimestre.",
           "right": "Elle a eu {p:de} bonnes notes ce trimestre.",
-          "why": "规范书面语里，复数形容词放在名词前时 des 变成 de（口语里 des 也很常见，但写作要按规范）。",
-          "tag": "t2"
+          "why": "规范书面语里，复数形容词放在名词前时不定复数 des 改用 de（口语里 des 也常见，但正式写作应按规范写 de）。",
+          "tag": "art-adj-plural-de"
         },
         {
           "wrong": "Le professeur parle de des étudiants étrangers.",
           "right": "Le professeur parle {p:des} étudiants étrangers.",
-          "why": "parler de + les étudiants 要缩合成 des；de des 永远不出现。",
-          "tag": "t3"
+          "why": "parler de + les étudiants 缩合成 des，不能叠写成 *de des。",
+          "tag": "art-des-two-origins"
         }
       ],
-      "exceptions": [
-        "des 保留的复合名词：des jeunes gens、des petits pois、des grands-parents、des petits-enfants。",
-        "avec + 抽象名词不加冠词（avec plaisir），带修饰语则加（avec un plaisir immense）。",
-        "jouer du Mozart / lire du Proust：作者的作品用部分冠词。",
-        "il y a du vent / du soleil，但带形容词时用 un：il y a un vent terrible。"
+      "pairs": [
+        {
+          "a": "Elle a besoin de conseils pour lancer son projet.",
+          "b": "Elle a besoin des conseils de son avocate pour lancer son projet.",
+          "d": "avoir besoin de 后泛指复数名词时不加冠词（de conseils）；加上限定补语 de son avocate 变成特指后，定冠词回来（de + les → des）",
+          "tag": "art-besoin-envie-de"
+        },
+        {
+          "a": "Le médiateur a écouté chaque camp avec calme.",
+          "b": "Le médiateur a écouté chaque camp avec un calme olympien.",
+          "d": "avec + 无修饰抽象名词不用冠词（avec calme）；一旦加上形容词修饰，必须补回不定冠词（avec un calme olympien）",
+          "tag": "art-avec-abstract"
+        },
+        {
+          "a": "Elle a proposé de nouvelles mesures.",
+          "b": "Elle a parlé des nouvelles mesures.",
+          "d": "proposer 后接不定复数，形容词前置时书面语中 des 变 de；parler 自带介词 de，这里的 des 来自 de + les（特指这些新措施），不改成 de",
+          "tag": "art-des-two-origins"
+        },
+        {
+          "a": "Il y a du vent sur toute la côte atlantique.",
+          "b": "Il y a un vent violent sur toute la côte atlantique.",
+          "d": "天气名词无修饰语时用部分冠词 du vent；加上形容词 violent 修饰后须改用不定冠词 un vent violent",
+          "tag": "art-weather-and-works"
+        }
+      ],
+      "drillPatches": [
+        { "match": "La table était couverte d'une nappe blanche.", "g": "art-de-bare-vs-def" },
+        { "match": "Le panier est plein de fruits.", "g": "art-de-bare-vs-def" },
+        { "match": "Après cette longue marche, nous étions morts de faim.", "g": "art-de-bare-vs-def" },
+        { "match": "Malgré son expérience, ce jeune candidat manque encore de recul.", "g": "art-de-bare-vs-def" },
+        { "match": "Cette commune rurale compte encore trop peu de médecins pour répondre aux besoins des habitants.", "g": "art-de-bare-vs-def" },
+        { "match": "La serre tropicale est entourée du jardin botanique que la ville a inauguré en 1920.", "g": "art-de-bare-vs-def" },
+        { "match": "En découvrant son nom sur la liste des admis, elle a pleuré de joie.", "g": "art-de-bare-vs-def" },
+        { "match": "À l'arrivée des pompiers, le sous-sol était rempli de la fumée.", "g": "art-de-bare-vs-def" },
+        { "match": "Cette analyse chiffrée est si claire qu'elle se passe de commentaires.", "g": "art-de-bare-vs-def" },
+        { "match": "Il a besoin du temps nécessaire pour achever cette enquête.", "g": "art-de-bare-vs-def" },
+        { "match": "Je voudrais un billet de train pour Lyon.", "g": "art-noun-de-noun" },
+        { "match": "Après quinze ans dans le journalisme, elle dirige aujourd'hui une agence de presse indépendante.", "g": "art-noun-de-noun" },
+        { "match": "Le guichetier m'a remboursé le billet du train qui a été supprimé ce matin.", "g": "art-noun-de-noun" },
+        { "match": "Personne n'a pensé à éteindre la lumière de la salle de conférence avant de partir.", "g": "art-noun-de-noun" },
+        { "match": "Ce programme accompagne chaque nouveau chef d'entreprise dans ses premières démarches.", "g": "art-noun-de-noun" },
+        { "match": "Nous venons d'emménager, mais le radiateur du salon ne chauffe presque pas.", "g": "art-noun-de-noun" },
+        { "match": "Pour aménager sa terrasse, elle a commandé une table du jardin en bois recyclé.", "g": "art-noun-de-noun" },
+        { "match": "Les architectes ont entièrement restauré la façade du théâtre municipal construit en 1890.", "g": "art-noun-de-noun" },
+        { "match": "— Tu viens dîner samedi ? — Avec plaisir !", "g": "art-avec-abstract" },
+        { "match": "L'équipe médicale a géré cette situation d'urgence avec un sang-froid remarquable.", "g": "art-avec-abstract" },
+        { "match": "Elle a accepté cette mission délicate sans hésitation.", "g": "art-zero-structures" },
+        { "match": "Sur cette route verglacée, les automobilistes doivent faire attention dans les virages.", "g": "art-zero-structures" },
+        { "match": "Sur la porte du laboratoire, un panneau indiquait en lettres rouges : « Accès réservé au personnel autorisé. »", "g": "art-zero-structures" },
+        { "match": "La commission a examiné chaque clause du projet de loi en détail.", "g": "art-zero-structures" },
+        { "match": "Dans cette région aride, il n'y a eu ni pluie ni neige depuis trois mois.", "g": "art-zero-structures" },
+        { "match": "Malgré les provocations répétées, la porte-parole a répondu avec de la patience.", "g": "art-avec-abstract" },
+        { "match": "À son arrivée dans la ville, ce jeune diplômé n'avait ni d'emploi ni logement.", "g": "art-zero-structures" },
+        { "match": "Chercheurs, médecins, étudiants : tous se sont mobilisés pour défendre le budget de la recherche.", "g": "art-zero-structures" },
+        { "match": "Cet hôtel n'a ni piscine ni parking.", "g": "art-zero-structures" },
+        { "match": "Les chats aiment dormir au soleil.", "g": "art-generic-choice" },
+        { "match": "La plupart des gens pensent le contraire.", "g": "art-generic-choice" },
+        { "match": "Comme le rappelle ce vieux proverbe, la confiance se gagne lentement et se perd en un instant.", "g": "art-generic-choice" },
+        { "match": "Selon l'audit publié mardi, la moitié du budget annuel est consacrée à la maintenance du réseau.", "g": "art-generic-choice" },
+        { "match": "À l'issue du référendum, la majorité des électeurs se sont prononcés en faveur de la réforme.", "g": "art-generic-choice" },
+        { "match": "Des baleines sont des mammifères marins qui doivent remonter à la surface pour respirer.", "g": "art-generic-choice" },
+        { "match": "Un journaliste rigoureux vérifie toujours ses sources avant de publier une enquête.", "g": "art-generic-choice" },
+        { "match": "Les enfants ont besoin de sommeil pour bien grandir.", "g": "art-generic-choice" },
+        { "match": "J'ai mal à la tête depuis ce matin.", "g": "art-body-and-price" },
+        { "match": "Les fraises coûtent quatre euros le kilo.", "g": "art-body-and-price" },
+        { "match": "Il y a un vent terrible aujourd'hui.", "g": "art-weather-and-works" },
+        { "match": "Le soir, pour se détendre après ses consultations, elle écoute souvent du Debussy.", "g": "art-weather-and-works" },
+        { "match": "Prudence sur l'autoroute ce matin : il y a du brouillard dans toute la vallée.", "g": "art-weather-and-works" },
+        { "match": "Au concours du conservatoire, le jeune pianiste a choisi de jouer du Chopin.", "g": "art-weather-and-works" },
+        { "match": "En se relevant brusquement sous l'escalier, le plombier s'est cogné son front contre la poutre.", "g": "art-body-and-price" },
+        { "match": "Chez ce producteur bio, les œufs fermiers se vendent quatre euros la douzaine.", "g": "art-body-and-price" },
+        { "match": "Il y a un vent glacial sur le littoral aujourd'hui.", "g": "art-weather-and-works" },
+        { "match": "Rassurez-vous, ce n'est pas un défaut de fabrication, mais une simple rayure superficielle.", "g": "art-neg-keep" },
+        { "match": "Contrairement aux rumeurs, ce ne sont pas des chiffres définitifs : l'audit est encore en cours.", "g": "art-neg-keep" },
+        { "match": "— On m'a dit que vous aviez une fille. — Non, nous n'avons pas une fille, nous en avons trois !", "g": "art-neg-keep" },
+        { "match": "Ne t'inquiète pas, cette poudre blanche, ce n'est pas du sel, c'est du sucre glace.", "g": "art-neg-keep" },
+        { "match": "À mon avis, ce n'est pas d'excuse valable pour annuler la séance au dernier moment.", "g": "art-neg-keep" },
+        { "match": "Ce ne sont pas des promesses en l'air : le contrat a déjà été signé par les deux parties.", "g": "art-neg-keep" },
+        { "match": "— Tu es venu avec ta moto ? — Mais non, je n'ai pas une moto, j'ai un scooter !", "g": "art-neg-keep" },
+        { "match": "Ce n'est pas une solution provisoire.", "g": "art-neg-keep" },
+        { "match": "J'ai besoin de vacances.", "g": "art-besoin-envie-de" },
+        { "match": "Après ces mois de tension au bureau, toute l'équipe a envie de calme.", "g": "art-besoin-envie-de" },
+        { "match": "Depuis que j'ai senti cette odeur dans la cuisine, j'ai vraiment envie du gâteau aux noix que ta mère vient de sortir du four.", "g": "art-besoin-envie-de" },
+        { "match": "Pour finaliser son rapport avant vendredi, la chercheuse a besoin des données complètes du dernier recensement.", "g": "art-besoin-envie-de" },
+        { "match": "Après trois semaines de pluie ininterrompue, tout le monde a envie de soleil.", "g": "art-besoin-envie-de" },
+        { "match": "Pour signer cet acte notarié, vous aurez besoin de la procuration que votre père vous a envoyée la semaine dernière.", "g": "art-besoin-envie-de" },
+        { "match": "En rentrant de randonnée, nous avions tous envie du repos.", "g": "art-besoin-envie-de" },
+        { "match": "Avant de partir en déplacement, l'ingénieur a besoin du dossier technique que le client a validé hier.", "g": "art-besoin-envie-de" },
+        { "match": "Dans son éditorial, la rédactrice en chef avance de solides arguments en faveur de la transition énergétique.", "g": "art-adj-plural-de", "z": "在社论中，主编提出支持能源转型的有力论据。" },
+        { "match": "Comme cette première piste semble trop coûteuse, le comité étudie déjà d'autres solutions à moyen terme.", "g": "art-adj-plural-de" },
+        { "match": "Pour accompagner le rôti, le chef a cuisiné des petits pois frais à la menthe.", "g": "art-adj-plural-de" },
+        { "match": "Chaque été, cette ferme biologique accueille des jeunes gens venus apprendre le maraîchage.", "g": "art-adj-plural-de" },
+        { "match": "Ce colloque international a réuni de nombreux chercheurs spécialisés dans le climat.", "g": "art-adj-plural-de" },
+        { "match": "Pour le cocktail d'inauguration, le traiteur a servi des petits fours variés.", "g": "art-adj-plural-de" },
+        { "match": "Selon le rapport annuel, il subsiste des graves lacunes dans le dispositif de contrôle.", "g": "art-adj-plural-de" },
+        { "match": "En entendant son petit frère répéter des gros mots appris dans la cour de récréation, elle a éclaté de rire.", "g": "art-adj-plural-de" },
+        { "match": "Cette étudiante a formulé d'excellentes remarques.", "g": "art-adj-plural-de" },
+        { "match": "Dans ses mémoires, l'ancienne athlète ne parle presque jamais des Jeux olympiques de Londres.", "g": "art-des-two-origins" },
+        { "match": "En raison des coupes budgétaires, la bibliothèque n'achète plus de revues étrangères cette année.", "g": "art-des-two-origins" },
+        { "match": "Tout le quartier se réjouit des derniers aménagements que la mairie a inaugurés samedi dernier.", "g": "art-des-two-origins" },
+        { "match": "Parmi les six projets en lice, celui-ci se démarque nettement des autres par son faible coût.", "g": "art-des-two-origins", "z": "在入围的六个项目中，这一个凭借低成本明显脱颖而出，与其余项目拉开差距。" },
+        { "match": "Vingt ans plus tard, je ne me souviens plus des noms exacts de tous mes anciens camarades de promotion.", "g": "art-des-two-origins" },
+        { "match": "Pour concevoir cet immeuble écologique, l'architecte s'est inspiré des anciennes fermes en pierre de la région.", "g": "art-des-two-origins" },
+        { "match": "Ce guide touristique ne parle même pas de principaux musées de la capitale.", "g": "art-des-two-origins" },
+        { "match": "Par souci de neutralité, le cabinet d'audit ne se mêle jamais des querelles internes de l'entreprise.", "g": "art-des-two-origins" },
+        { "match": "Ce service ne s'occupe pas des demandes de bourse.", "g": "art-des-two-origins" }
       ]
     },
     "negation-nuances": {

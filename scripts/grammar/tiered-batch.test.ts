@@ -1,17 +1,19 @@
 /**
  * Parameterized verification for batch 1 (tense-a: passe-compose, imparfait, pc-imparfait, futur, imperatif),
  * batch 2 (tense-b1: conditionnel, cond-incertain, subjonctif, plus-que-parfait, gerondif, modaux),
- * and batch 3 (tense-b2: cond-passe, futur-anterieur, subj-indicatif, subj-passe, participe-present, infinitif, passe-simple).
- * Checks tiered invariants, strict attachment, drill drop rate <= 10%, and every conjugation/verb table cell in
- * public/atlas/grammar.json directly against public/atlas/conj.json, imperatifForm(), participePresentForm(),
- * deterministic Bescherelle passé simple generation, and references/lexique/Lexique383.tsv.gz.
+ * batch 3 (tense-b2: cond-passe, futur-anterieur, subj-indicatif, subj-passe, participe-present, infinitif, passe-simple),
+ * and batch 4 (determiner: art-gender, contraction, adj-agree, partitif, pluriel, adj-place, accord-pp, proportion, articles-nuances).
+ * Checks tiered invariants, strict attachment, drill drop rate <= 10%, absolute-word whitelist, cross-point consistency,
+ * and every conjugation/morphological table cell in public/atlas/grammar.json directly against public/atlas/conj.json,
+ * conjugation helpers (agree, imperatifForm, participePresentForm, isAspiratedH, startsWithFrenchVowel),
+ * deterministic Bescherelle passé simple generation, data/nouns.json, data/forms.json, and references/lexique/Lexique383.tsv.gz.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
-import { agree, imperatifForm, participePresentForm, type ConjVerb } from "../../src/lib/conjugation.ts";
+import { agree, imperatifForm, isAspiratedH, participePresentForm, startsWithFrenchVowel, type ConjVerb } from "../../src/lib/conjugation.ts";
 import { GRAMMAR_TIERS, type GrammarData, type GrammarPoint } from "../../src/lib/grammar.ts";
 import { checkTieredDrills, checkTieredPoint, type DrillPatch } from "./tiered.ts";
 
@@ -24,6 +26,8 @@ const baselinePoints: { id: string; rules: unknown[]; traps: unknown[] }[] = rea
 const enrichA1A2: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data/grammar/enrich/a1-a2.json").points;
 const enrichB1: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data/grammar/enrich/b1.json").points;
 const enrichB2: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data/grammar/enrich/b2.json").points;
+const nounsEntries: Record<string, { art: string; check: string; g: string }> = readJson("data/nouns.json").entries;
+const formsEntries: Record<string, { fem?: string; pl?: string; mpl?: string; place?: string }> = readJson("data/forms.json").entries;
 
 const BATCH = ["passe-compose", "imparfait", "pc-imparfait", "futur", "imperatif"] as const;
 const stripMarks = (s: string) => s.replace(/\{[vpcak]:([^{}]+)\}/g, "$1");
@@ -1124,27 +1128,60 @@ const BATCH_B2 = [
   "passe-simple",
 ] as const;
 
+interface LexMorph {
+  g: Set<string>;
+  n: Set<string>;
+  lemmas: Set<string>;
+}
+
 interface LexiqueIndex {
   pas: Map<string, Set<string>>;
   ppre: Map<string, Set<string>>;
+  ppas: Map<string, Set<string>>;
+  verInf: Set<string>;
   adjs: Set<string>;
+  noms: Map<string, LexMorph>;
+  adjMeta: Map<string, LexMorph>;
 }
+
+const normLex = (s: string) => s.toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae");
 
 const LEXIQUE: LexiqueIndex = (() => {
   const text = gunzipSync(readFileSync(resolve(ROOT, "references/lexique/Lexique383.tsv.gz"))).toString("latin1");
   const lines = text.split(/\r?\n/);
   const pas = new Map<string, Set<string>>();
   const ppre = new Map<string, Set<string>>();
+  const ppas = new Map<string, Set<string>>();
+  const verInf = new Set<string>();
   const adjs = new Set<string>();
+  const noms = new Map<string, LexMorph>();
+  const adjMeta = new Map<string, LexMorph>();
+  const addMorph = (map: Map<string, LexMorph>, key: string, genre: string, nombre: string, lemme: string) => {
+    let entry = map.get(key);
+    if (!entry) {
+      entry = { g: new Set(), n: new Set(), lemmas: new Set() };
+      map.set(key, entry);
+    }
+    entry.g.add(genre);
+    entry.n.add(nombre);
+    entry.lemmas.add(lemme);
+  };
   for (let i = 1; i < lines.length; i++) {
     const row = lines[i].split("\t");
     if (row.length < 11) continue;
     const ortho = row[0];
     const lemme = row[2];
     const cg = row[3];
+    const genre = row[4];
+    const nombre = row[5];
     const iv = row[10].replace(/^"|"$/g, "");
-    if (cg === "ADJ") adjs.add(ortho);
+    if (cg === "NOM") addMorph(noms, ortho, genre, nombre, lemme);
+    if (cg === "ADJ") {
+      adjs.add(ortho);
+      addMorph(adjMeta, ortho, genre, nombre, lemme);
+    }
     if (cg !== "VER" && cg !== "AUX") continue;
+    if (iv.split(";").includes("inf")) verInf.add(ortho);
     for (const tag of iv.split(";")) {
       if (tag.startsWith("ind:pas:")) {
         const key = `${lemme}|${tag}`;
@@ -1161,10 +1198,17 @@ const LEXIQUE: LexiqueIndex = (() => {
           ppre.set(lemme, set);
         }
         set.add(ortho);
+      } else if (tag === "par:pas") {
+        let set = ppas.get(lemme);
+        if (!set) {
+          set = new Set();
+          ppas.set(lemme, set);
+        }
+        set.add(ortho);
       }
     }
   }
-  return { pas, ppre, adjs };
+  return { pas, ppre, ppas, verInf, adjs, noms, adjMeta };
 })();
 
 const PS_PERSON_SLOTS = ["ind:pas:1s", "ind:pas:2s", "ind:pas:3s", "ind:pas:1p", "ind:pas:2p", "ind:pas:3p"] as const;
@@ -1261,8 +1305,8 @@ const LEXIQUE_PASSE_SIMPLE_GAPS = new Set([
   "peindre|ind:pas:3p", // peignirent omitted in Lexique383
 ]);
 
-/** Audited Lexique383 ADJ gap: masc. sg. communicant is tagged NOM only while communicante/communicantes/communicants are ADJ. */
-const LEXIQUE_ADJ_GAPS = new Set(["communicant"]);
+/** Audited Lexique383 ADJ gaps: masc. sg. communicant is tagged NOM only; finals (plural of final) is omitted in Lexique383. */
+const LEXIQUE_ADJ_GAPS = new Set(["communicant", "finals"]);
 
 function assertPasseSimpleCell(inf: string, person: number, actual: string, context: string): void {
   const expected = bescherellePasseSimple(inf)[person];
@@ -1725,4 +1769,1087 @@ test("tense-b2 tables vs Bescherelle, Lexique383 & conj.json: passe-simple all 4
   assert.equal(pa0.form, `${bescherellePasseSimple("avoir")[2]} ${conjByInf("terminer").pp}`);
   const pa1 = stripPronoun(paItems[1]);
   assert.equal(pa1.form, `${bescherellePasseSimple("être")[2]} ${agree(conjByInf("partir").pp, true, false)}`);
+});
+
+// ---------------- Batch 4 (determiner) ----------------
+
+const BATCH_4 = [
+  "art-gender",
+  "contraction",
+  "adj-agree",
+  "partitif",
+  "pluriel",
+  "adj-place",
+  "accord-pp",
+  "proportion",
+  "articles-nuances",
+] as const;
+
+const BATCH_4_LEVELS: Record<(typeof BATCH_4)[number], "A1" | "B1" | "B2"> = {
+  "art-gender": "A1",
+  contraction: "A1",
+  "adj-agree": "A1",
+  partitif: "A1",
+  pluriel: "A1",
+  "adj-place": "B1",
+  "accord-pp": "B2",
+  proportion: "B2",
+  "articles-nuances": "B2",
+};
+
+const asciiSlug = (w: string) =>
+  w
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+function assertNom(word: string, expectedGender: "m" | "f" | "mf" | undefined, expectedNumber: "s" | "p" | undefined, ctx: string): void {
+  const key = normLex(word);
+  const entry = LEXIQUE.noms.get(key);
+  assert.ok(entry, `${ctx}: noun « ${word} » not found in Lexique383 NOM`);
+  if (expectedGender === "mf") {
+    assert.ok(
+      entry.g.has("") || (entry.g.has("m") && entry.g.has("f")),
+      `${ctx}: noun « ${word} » expected dual gender in Lexique383, got [${[...entry.g].join(",")}]`,
+    );
+  } else if (expectedGender) {
+    assert.ok(
+      entry.g.has(expectedGender) || entry.g.has(""),
+      `${ctx}: noun « ${word} » gender mismatch (expected ${expectedGender}, Lexique383 has [${[...entry.g].join(",")}])`,
+    );
+  }
+  if (expectedNumber) {
+    assert.ok(
+      entry.n.has(expectedNumber) || entry.n.has(""),
+      `${ctx}: noun « ${word} » number mismatch (expected ${expectedNumber}, Lexique383 has [${[...entry.n].join(",")}])`,
+    );
+  }
+  if (expectedGender && expectedGender !== "mf" && expectedNumber === "s") {
+    const slug = asciiSlug(word);
+    // Only cross-check data/nouns.json when ASCII slug has no accent-stripping homograph collision (e.g. côté vs côte).
+    if (slug === key) {
+      const repoNoun = nounsEntries[slug];
+      if (repoNoun && repoNoun.check === "lexique" && repoNoun.g !== "mf") {
+        assert.equal(repoNoun.g, expectedGender, `${ctx}: data/nouns.json gender mismatch for « ${word} » (${slug})`);
+      }
+    }
+  }
+}
+
+function assertAdj(word: string, expectedGender: "m" | "f" | undefined, expectedNumber: "s" | "p" | undefined, ctx: string): void {
+  const key = normLex(word);
+  const entry = LEXIQUE.adjMeta.get(key);
+  if (LEXIQUE_ADJ_GAPS.has(key)) {
+    assert.ok(!entry, `${ctx}: remove stale LEXIQUE_ADJ_GAPS entry « ${key} »`);
+    return;
+  }
+  assert.ok(entry, `${ctx}: adjective « ${word} » not found in Lexique383 ADJ`);
+  if (expectedGender) {
+    assert.ok(
+      entry.g.has(expectedGender) || entry.g.has(""),
+      `${ctx}: adj « ${word} » gender mismatch (expected ${expectedGender}, Lexique383 has [${[...entry.g].join(",")}])`,
+    );
+  }
+  if (expectedNumber) {
+    assert.ok(
+      entry.n.has(expectedNumber) || entry.n.has(""),
+      `${ctx}: adj « ${word} » number mismatch (expected ${expectedNumber}, Lexique383 has [${[...entry.n].join(",")}])`,
+    );
+  }
+}
+
+function assertDetNoun(det: string, noun: string, ctx: string, genderHint?: "m" | "f"): void {
+  const d = det.trim().toLowerCase();
+  const elides = startsWithFrenchVowel(noun) && !isAspiratedH(noun);
+  switch (d) {
+    case "un":
+    case "ce":
+      assertNom(noun, "m", "s", ctx);
+      break;
+    case "une":
+    case "cette":
+      assertNom(noun, "f", "s", ctx);
+      break;
+    case "le":
+    case "au":
+    case "du":
+      assert.equal(elides, false, `${ctx}: « ${det} ${noun} » should elide before vowel/mute-h`);
+      assertNom(noun, "m", "s", ctx);
+      break;
+    case "la":
+    case "à la":
+    case "de la":
+      assert.equal(elides, false, `${ctx}: « ${det} ${noun} » should elide before vowel/mute-h`);
+      assertNom(noun, "f", "s", ctx);
+      break;
+    case "l'":
+    case "à l'":
+    case "de l'":
+      assert.equal(elides, true, `${ctx}: « ${det}${noun} » must only elide before vowel or mute h`);
+      assertNom(noun, genderHint, "s", ctx);
+      break;
+    case "d'":
+      assert.equal(elides, true, `${ctx}: « d'${noun} » must only elide before vowel or mute h`);
+      assertNom(noun, genderHint, undefined, ctx);
+      break;
+    case "de":
+      assert.equal(elides, false, `${ctx}: « de ${noun} » should elide to d'`);
+      assertNom(noun, genderHint, undefined, ctx);
+      break;
+    case "les":
+    case "des":
+    case "aux":
+      assertNom(noun, genderHint, "p", ctx);
+      break;
+    case "ma":
+      assert.equal(elides, false, `${ctx}: « ma ${noun} » should use mon before vowel/mute-h`);
+      assertNom(noun, "f", "s", ctx);
+      break;
+    case "mon":
+      if (elides) assertNom(noun, genderHint, "s", ctx);
+      else assertNom(noun, "m", "s", ctx);
+      break;
+    default:
+      throw new Error(`${ctx}: unsupported determiner « ${det} » before « ${noun} »`);
+  }
+}
+
+function assertPpForm(inf: string, actual: string, fem: boolean, plural: boolean, ctx: string): void {
+  const conjHits = Object.values(conj).filter((v) => v.i === inf && !v.p);
+  if (conjHits.length === 1) {
+    assert.equal(actual, agree(conjHits[0].pp, fem, plural), `${ctx}: ${inf} pp mismatch vs conj.json`);
+    return;
+  }
+  const lexSet = LEXIQUE.ppas.get(normLex(inf));
+  assert.ok(lexSet && lexSet.size > 0, `${ctx}: verb « ${inf} » missing from both conj.json and Lexique383 par:pas`);
+  assert.ok(
+    [...lexSet].some((basePp) => agree(basePp, fem, plural) === normLex(actual)),
+    `${ctx}: ${inf} pp « ${actual} » does not match Lexique383 par:pas [${[...lexSet].join(", ")}]`,
+  );
+}
+
+for (const id of BATCH_4) {
+  test(`determiner (${id}): tiered structure, exact level, strict attachment, 1 quickref, 3 tiers, unique examples, drop <= 10%`, () => {
+    const p = pointOf(id);
+    const base = baselinePoints.find((x) => x.id === id)!;
+    assert.equal(p.format, "tiered");
+    assert.equal(p.category, "determiner");
+    assert.equal(p.level, BATCH_4_LEVELS[id]);
+    assert.deepEqual(checkTieredPoint(p, { rules: base.rules.length, traps: base.traps.length }), []);
+    assert.deepEqual(checkTieredDrills(p, p.drills), []);
+
+    // motto <= 60 chars, decide 2..6 steps, no {} in walk.s or pairs[].a/b
+    assert.ok(p.motto && p.motto.length <= 60 && stripMarks(p.motto).length <= 60, `${id}: motto length > 60`);
+    assert.ok(p.decide && p.decide.length >= 2 && p.decide.length <= 6, `${id}: decide step count out of [2, 6]`);
+    if (p.walk?.s) assert.doesNotMatch(p.walk.s, /[{}]/, `${id}: walk.s contains brace marks`);
+    for (const pr of p.pairs ?? []) {
+      assert.doesNotMatch(pr.a, /[{}]/, `${id}: pair.a contains brace marks`);
+      assert.doesNotMatch(pr.b, /[{}]/, `${id}: pair.b contains brace marks`);
+    }
+
+    // exactly 1 quickref table
+    const quickrefs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(quickrefs.length, 1, `${id}: expected 1 quickref table, got ${quickrefs.length}`);
+
+    // strict attachment: every non-quickref table, pitfall, and pair hangs under a concrete rule id
+    const ruleIds = new Set(p.rules.map((r) => r.id));
+    for (const t of p.tables ?? []) {
+      if (t.role !== "quickref") {
+        assert.ok(t.tag && ruleIds.has(t.tag), `${id}: table « ${t.title} » must attach to a rule id via tag`);
+      }
+    }
+    for (const pf of p.pitfalls ?? []) {
+      assert.ok(pf.tag && ruleIds.has(pf.tag), `${id}: pitfall « ${pf.wrong} » must attach to a rule id via tag`);
+    }
+    for (const pr of p.pairs ?? []) {
+      assert.ok(pr.tag && ruleIds.has(pr.tag), `${id}: pair « ${pr.a} » must attach to a rule id via tag`);
+    }
+
+    // all 3 tiers non-empty, no ①-⑧ in rule text, >= 2 unique examples per rule
+    for (const tier of GRAMMAR_TIERS) {
+      assert.ok(p.rules.some((r) => r.tier === tier), `${id}: tier ${tier} is empty`);
+    }
+    const seenEx = new Set<string>();
+    for (const r of p.rules) {
+      assert.doesNotMatch(r.text, /[①②③④⑤⑥⑦⑧]/, `${id} ${r.id}: circled number in rule text`);
+      assert.ok(r.ex.length >= 2, `${id} ${r.id}: needs >= 2 examples`);
+      for (const ex of r.ex) {
+        const plain = stripMarks(ex[0]).trim();
+        assert.ok(!seenEx.has(plain), `${id}: duplicate example « ${plain} »`);
+        seenEx.add(plain);
+      }
+    }
+
+    // drop rate <= 10% computed from enrich drillPatches
+    const patches = (enrichA1A2[id] ?? enrichB1[id] ?? enrichB2[id])?.drillPatches ?? [];
+    assert.ok(patches.length > 0, `${id}: missing drillPatches`);
+    const dropped = patches.filter((x) => x.drop === true).length;
+    const origCount = patches.length;
+    assert.equal(p.drills.length, origCount - dropped, `${id}: kept drills should equal patches - dropped`);
+    assert.ok(dropped <= Math.floor(origCount * 0.1), `${id}: dropped ${dropped}/${origCount} exceeds 10%`);
+  });
+}
+
+test("determiner tables vs Lexique383, nouns.json & H_ASPIRE: art-gender all 4 tables cell by cell", () => {
+  const p = pointOf("art-gender");
+
+  // 1. Quickref (5x5)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "冠词与阴阳性速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 5);
+  assert.equal(qr.headers.length, 5);
+  const checkPhrasesInCell = (cell: string, ctx: string) => {
+    const clean = stripMarks(cell);
+    for (const m of clean.matchAll(/\b(un|une|le|la|les|des)\s+([a-zà-ÿœæ'-]+)|\b(l')([a-zà-ÿœæ'-]+)(?:\s*\((m|f)\.\))?/gi)) {
+      const det = m[1] ?? m[3];
+      const noun = m[2] ?? m[4];
+      const hint = m[5] as "m" | "f" | undefined;
+      assertDetNoun(det, noun, `${ctx} (${det} ${noun})`, hint);
+    }
+  };
+  for (let r = 0; r < qr.rows.length; r++) {
+    for (let c = 1; c < qr.rows[r].length; c++) {
+      checkPhrasesInCell(qr.rows[r][c], `art-gender quickref R${r}C${c}`);
+    }
+  }
+  for (const w of ["héros", "hasard", "hausse", "honte"]) {
+    assert.equal(isAspiratedH(w), true, `art-gender quickref R2: ${w} must be h aspiré`);
+  }
+
+  // 2. Suffix table (12x4)
+  const sufTbl = p.tables!.find((t) => t.title === "词尾猜阴阳性速查")!;
+  assert.ok(sufTbl);
+  assert.equal(sufTbl.rows.length, 12);
+  assert.equal(sufTbl.headers.length, 4);
+  sufTbl.rows.forEach((row, i) => {
+    const expectedMainGender = row[1] === "阴性" ? "f" : "m";
+    const exClean = stripMarks(row[2]);
+    let exCount = 0;
+    for (const m of exClean.matchAll(/\b(un|une|le|la)\s+([a-zà-ÿœæ'-]+)|\b(l')([a-zà-ÿœæ'-]+)/gi)) {
+      const det = m[1] ?? m[3];
+      const noun = m[2] ?? m[4];
+      assertDetNoun(det, noun, `art-gender suffix R${i} ex`, expectedMainGender);
+      exCount++;
+    }
+    assert.ok(exCount >= 2, `art-gender suffix R${i}: expected >= 2 examples`);
+    // Exceptions column
+    const excClean = stripMarks(row[3]);
+    if (excClean !== "—" && !excClean.includes("un / une")) {
+      for (const m of excClean.matchAll(/\b(un|une|le|la)\s+([a-zà-ÿœæ'-]+)|\b(l')([a-zà-ÿœæ'-]+)(?:\s*\((m|f)\.\))?/gi)) {
+        const det = m[1] ?? m[3];
+        const noun = m[2] ?? m[4];
+        const hint = (m[5] as "m" | "f" | undefined) ?? (expectedMainGender === "m" ? "f" : "m");
+        assertDetNoun(det, noun, `art-gender suffix R${i} exc`, hint);
+      }
+    }
+  });
+
+  // 3. h muet vs h aspiré table (4x3)
+  const hTbl = p.tables!.find((t) => t.title === "哑音 h 与嘘音 h")!;
+  assert.ok(hTbl);
+  assert.equal(hTbl.rows.length, 4);
+  checkPhrasesInCell(hTbl.rows[0][1], "h-table R0 muet");
+  checkPhrasesInCell(hTbl.rows[0][2], "h-table R0 aspire");
+  // R1: plural liaison vs non-liaison (strip IPA brackets before phrase matching)
+  const hR1Muet = /\b(les)\s+(h[a-zà-ÿœæ]+)/i.exec(stripMarks(hTbl.rows[1][1]).replace(/\[[^\]]*\]/g, ""));
+  assert.ok(hR1Muet, `h-table R1 muet parse failed: ${hTbl.rows[1][1]}`);
+  assertDetNoun(hR1Muet[1], hR1Muet[2], "h-table R1 muet");
+  assert.equal(isAspiratedH(hR1Muet[2]), false);
+  assert.equal(startsWithFrenchVowel(hR1Muet[2]), true);
+  const hR1Asp = /\b(les)\s+(h[a-zà-ÿœæ]+)/i.exec(stripMarks(hTbl.rows[1][2]).replace(/\[[^\]]*\]/g, ""));
+  assert.ok(hR1Asp, `h-table R1 aspire parse failed: ${hTbl.rows[1][2]}`);
+  assertDetNoun(hR1Asp[1], hR1Asp[2], "h-table R1 aspire");
+  assert.equal(isAspiratedH(hR1Asp[2]), true);
+  assert.equal(startsWithFrenchVowel(hR1Asp[2]), false);
+  // R2: de / ne / que elision vs non-elision
+  const hR2Muet = stripMarks(hTbl.rows[2][1]);
+  const hR2MuetD = /\b(d')(h[a-zà-ÿœæ]+)/i.exec(hR2Muet);
+  assert.ok(hR2MuetD, `h-table R2 muet d' parse failed: ${hR2Muet}`);
+  assertDetNoun(hR2MuetD[1], hR2MuetD[2], "h-table R2 muet d'");
+  assert.equal(isAspiratedH(hR2MuetD[2]), false);
+  const hR2MuetQ = /qu'il\s+(h[a-zà-ÿœæ]+)/i.exec(hR2Muet);
+  assert.ok(hR2MuetQ, `h-table R2 muet qu'il parse failed: ${hR2Muet}`);
+  assert.equal(hR2MuetQ[1], conjByInf("habiter").f.pres[2]);
+  assert.equal(isAspiratedH(hR2MuetQ[1]), false);
+  assert.equal(startsWithFrenchVowel(hR2MuetQ[1]), true);
+  const hR2Asp = stripMarks(hTbl.rows[2][2]);
+  const hR2AspHaut = /\bde\s+(h[a-zà-ÿœæ]+)\s+en\s+bas/i.exec(hR2Asp);
+  assert.ok(hR2AspHaut, `h-table R2 aspire de haut parse failed: ${hR2Asp}`);
+  assert.equal(isAspiratedH(hR2AspHaut[1]), true);
+  assert.equal(startsWithFrenchVowel(hR2AspHaut[1]), false);
+  assertAdj(hR2AspHaut[1], "m", "s", "h-table R2 aspire haut");
+  const hR2AspHonte = /\b(un)\s+([a-zà-ÿœæ]+)\s+(de)\s+(h[a-zà-ÿœæ]+)/i.exec(hR2Asp);
+  assert.ok(hR2AspHonte, `h-table R2 aspire de honte parse failed: ${hR2Asp}`);
+  assertDetNoun(hR2AspHonte[1], hR2AspHonte[2], "h-table R2 aspire cri");
+  assertDetNoun(hR2AspHonte[3], hR2AspHonte[4], "h-table R2 aspire honte");
+  assert.equal(isAspiratedH(hR2AspHonte[4]), true);
+  const muetWords = hTbl.rows[3][1].split("、").map((s) => s.trim());
+  assert.equal(muetWords.length, 8);
+  for (const w of muetWords) {
+    assert.equal(isAspiratedH(w), false, `h muet word « ${w} » must not be aspirated`);
+    assert.equal(startsWithFrenchVowel(w), true, `h muet word « ${w} » must allow elision`);
+  }
+  const aspWords = hTbl.rows[3][2].split("、").map((s) => s.trim());
+  assert.equal(aspWords.length, 9);
+  for (const w of aspWords) {
+    assert.equal(isAspiratedH(w), true, `h aspiré word « ${w} » must be in H_ASPIRE`);
+    assert.equal(startsWithFrenchVowel(w), false, `h aspiré word « ${w} » must block elision`);
+  }
+
+  // 4. Homonym gender table (7x4)
+  const homTbl = p.tables!.find((t) => t.title === "同形异义：阴阳一换，意思全变")!;
+  assert.ok(homTbl);
+  assert.equal(homTbl.rows.length, 7);
+  for (const row of homTbl.rows) {
+    const mMatch = /^(un|le)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(row[0]).trim());
+    const fMatch = /^(une|la)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(row[2]).trim());
+    assert.ok(mMatch && fMatch, `homonym row parse failed: ${row[0]} / ${row[2]}`);
+    assert.equal(mMatch[2], fMatch[2], `homonym pair noun mismatch: ${mMatch[2]} vs ${fMatch[2]}`);
+    assertNom(mMatch[2], "mf", "s", `art-gender homonym ${mMatch[2]}`);
+  }
+});
+
+test("determiner tables vs Lexique383 & conj.json: contraction all 3 tables cell by cell", () => {
+  const p = pointOf("contraction");
+
+  // 1. Quickref 2x5 contraction matrix
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "介词 à / de 与定冠词缩合速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 2);
+  assert.deepEqual(qr.headers, ["介词", "+ le", "+ la", "+ l'", "+ les"]);
+  const expectedMatrix = [
+    ["à", "au", "à la", "à l'", "aux"],
+    ["de", "du", "de la", "de l'", "des"],
+  ];
+  qr.rows.forEach((row, r) => {
+    assert.equal(stripMarks(row[0]).trim(), expectedMatrix[r][0]);
+    for (let c = 1; c < 5; c++) {
+      const m = /^([^（]+)（([^）]+)）$/.exec(stripMarks(row[c]).trim());
+      assert.ok(m, `contraction quickref R${r}C${c} parse failed: ${row[c]}`);
+      assert.equal(m[1].trim(), expectedMatrix[r][c], `contraction quickref R${r}C${c} form mismatch`);
+      const ex = m[2].trim();
+      const pm = /^(au|à la|à l'|aux|du|de la|de l'|des)\s*([a-zà-ÿœæ]+)$/i.exec(ex);
+      assert.ok(pm, `contraction quickref R${r}C${c} example parse failed: ${ex}`);
+      assertDetNoun(pm[1], pm[2], `contraction quickref R${r}C${c}`);
+    }
+  });
+
+  // 2. du / des table (4x5)
+  const duTbl = p.tables!.find((t) => t.title === "du / des 的三种身份")!;
+  assert.ok(duTbl);
+  assert.equal(duTbl.rows.length, 4);
+  assertDetNoun("du", "pain", "contraction du/des R0");
+  assertDetNoun("du", "film", "contraction du/des R1");
+  assertDetNoun("des", "amis", "contraction du/des R2");
+  assertDetNoun("des", "étudiants", "contraction du/des R3");
+  assert.ok(stripMarks(duTbl.rows[0][4]).includes("du pain"));
+  assert.ok(stripMarks(duTbl.rows[1][4]).includes("du film"));
+  assert.ok(stripMarks(duTbl.rows[2][4]).includes("des amis"));
+  assert.ok(stripMarks(duTbl.rows[3][4]).includes("des étudiants"));
+
+  // 3. Article vs pronoun table (4x4)
+  const prTbl = p.tables!.find((t) => t.title === "冠词 le / les 还是代词 le / les？")!;
+  assert.ok(prTbl);
+  assert.equal(prTbl.rows.length, 4);
+  const r0Col0Matches = [...stripMarks(prTbl.rows[0][0]).matchAll(/\b(le|la|les)\s+([a-zà-ÿœæ'-]+)/gi)];
+  assert.equal(r0Col0Matches.length, 2, `contraction pron R0C0 expected 2 det+noun phrases: ${prTbl.rows[0][0]}`);
+  for (const m of r0Col0Matches) assertDetNoun(m[1], m[2], `contraction pron R0C0 (${m[0]})`);
+  const r0Col3Matches = [...stripMarks(prTbl.rows[0][3]).matchAll(/\b(au|aux|du|des)\s+([a-zà-ÿœæ'-]+)/gi)];
+  assert.equal(r0Col3Matches.length, 2, `contraction pron R0C3 expected 2 contracted phrases: ${prTbl.rows[0][3]}`);
+  for (const m of r0Col3Matches) assertDetNoun(m[1], m[2], `contraction pron R0C3 (${m[0]})`);
+  const r1Col0Clean = stripMarks(prTbl.rows[1][0]);
+  assert.ok(r1Col0Clean.includes("le voir") && r1Col0Clean.includes("les aider"));
+  assert.ok(stripMarks(prTbl.rows[1][3]).includes("de le voir") && conjByInf("voir").i === "voir");
+  assert.ok(stripMarks(prTbl.rows[1][3]).includes("à les aider") && LEXIQUE.verInf.has("aider"));
+  assert.ok(stripMarks(prTbl.rows[2][3]).includes("de Le Clézio") && stripMarks(prTbl.rows[2][3]).includes("de La Fontaine"));
+  assert.ok(stripMarks(prTbl.rows[3][3]).includes("au Caire") && stripMarks(prTbl.rows[3][3]).includes("du Havre") && stripMarks(prTbl.rows[3][3]).includes("du Titien"));
+});
+
+test("determiner tables vs Lexique383 & forms.json: adj-agree all 3 tables cell by cell", () => {
+  const p = pointOf("adj-agree");
+
+  // 1. Quickref (6x3) — parsed directly from qr.rows[r][2]
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "形容词性数配合速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 6);
+  // R0: petit / petite；fatigué / fatiguée；gris / gris
+  const qrR0Parts = stripMarks(qr.rows[0][2]).split("；").map((s) => s.trim());
+  assert.equal(qrR0Parts.length, 3);
+  const r0Specs: readonly [g1: "m" | "f", n1: "s" | "p", g2: "m" | "f", n2: "s" | "p"][] = [
+    ["m", "s", "f", "s"],
+    ["m", "s", "f", "s"],
+    ["m", "s", "m", "p"],
+  ];
+  qrR0Parts.forEach((part, idx) => {
+    const m = /^([a-zà-ÿœæ]+)\s*\/\s*([a-zà-ÿœæ]+)$/i.exec(part);
+    assert.ok(m, `adj-agree quickref R0 part ${idx} parse failed: ${part}`);
+    const [g1, n1, g2, n2] = r0Specs[idx];
+    assertAdj(m[1], g1, n1, `adj-agree quickref R0 ${m[1]}`);
+    assertAdj(m[2], g2, n2, `adj-agree quickref R0 ${m[2]}`);
+  });
+  // R1: heureuse、sportive、légère、ancienne
+  const qrR1Words = stripMarks(qr.rows[1][2]).split("、").map((s) => s.trim());
+  assert.equal(qrR1Words.length, 4);
+  for (const w of qrR1Words) assertAdj(w, "f", "s", `adj-agree quickref R1 ${w}`);
+  // R2: un bel arbre、un nouvel hôpital、un vieil ami
+  const qrR2Items = stripMarks(qr.rows[2][2]).split("、").map((s) => s.trim());
+  assert.equal(qrR2Items.length, 3);
+  for (const item of qrR2Items) {
+    const m = /^un\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `adj-agree quickref R2 parse failed: ${item}`);
+    assertAdj(m[1], "m", "s", `adj-agree quickref R2 adj ${m[1]}`);
+    assertNom(m[2], "m", "s", `adj-agree quickref R2 noun ${m[2]}`);
+    assert.equal(startsWithFrenchVowel(m[2]) && !isAspiratedH(m[2]), true, `adj-agree quickref R2 elision noun ${m[2]}`);
+  }
+  // R3: Paul et Marie sont gentils.
+  const qrR3Match = /sont\s+([a-zà-ÿœæ]+)/i.exec(stripMarks(qr.rows[3][2]));
+  assert.ok(qrR3Match, `adj-agree quickref R3 parse failed: ${qr.rows[3][2]}`);
+  assertAdj(qrR3Match[1], "m", "p", `adj-agree quickref R3 ${qrR3Match[1]}`);
+  // R4: des robes roses；des chaussures marron；vert clair
+  const qrR4Parts = stripMarks(qr.rows[4][2]).split("；").map((s) => s.trim());
+  assert.equal(qrR4Parts.length, 3);
+  const r4p0 = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR4Parts[0]);
+  assert.ok(r4p0, `adj-agree quickref R4[0] parse failed: ${qrR4Parts[0]}`);
+  assertDetNoun(r4p0[1], r4p0[2], "adj-agree quickref R4[0]", "f");
+  assertAdj(r4p0[3], "f", "p", `adj-agree quickref R4[0] ${r4p0[3]}`);
+  const r4p1 = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR4Parts[1]);
+  assert.ok(r4p1, `adj-agree quickref R4[1] parse failed: ${qrR4Parts[1]}`);
+  assertDetNoun(r4p1[1], r4p1[2], "adj-agree quickref R4[1]", "f");
+  assert.ok(LEXIQUE.adjMeta.has(normLex(r4p1[3])) || LEXIQUE.noms.has(normLex(r4p1[3])), `adj-agree quickref R4[1] ${r4p1[3]}`);
+  const r4p2 = /^([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR4Parts[2]);
+  assert.ok(r4p2, `adj-agree quickref R4[2] parse failed: ${qrR4Parts[2]}`);
+  assertAdj(r4p2[1], "m", "s", `adj-agree quickref R4[2] ${r4p2[1]}`);
+  assertAdj(r4p2[2], "m", "s", `adj-agree quickref R4[2] ${r4p2[2]}`);
+  // R5: une demi-heure、deux heures et demie；coûter cher
+  const qrR5 = stripMarks(qr.rows[5][2]);
+  const r5DemiPre = /\b(une)\s+(demi-heure)\b/i.exec(qrR5);
+  assert.ok(r5DemiPre, `adj-agree quickref R5 demi-heure parse failed: ${qrR5}`);
+  assertDetNoun(r5DemiPre[1], r5DemiPre[2], "adj-agree quickref R5", "f");
+  const r5DemiPost = /deux\s+([a-zà-ÿœæ]+)\s+et\s+([a-zà-ÿœæ]+)/i.exec(qrR5);
+  assert.ok(r5DemiPost, `adj-agree quickref R5 demie parse failed: ${qrR5}`);
+  assertNom(r5DemiPost[1], "f", "p", `adj-agree quickref R5 ${r5DemiPost[1]}`);
+  assertAdj(r5DemiPost[2], "f", "s", `adj-agree quickref R5 ${r5DemiPost[2]}`);
+  const r5Adv = /；\s*([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR5);
+  assert.ok(r5Adv, `adj-agree quickref R5 adv parse failed: ${qrR5}`);
+  assert.ok(LEXIQUE.verInf.has(normLex(r5Adv[1])), `adj-agree quickref R5 verb ${r5Adv[1]}`);
+  assertAdj(r5Adv[2], "m", "s", `adj-agree quickref R5 adv-adj ${r5Adv[2]}`);
+
+  // 2. 12-row feminine/plural suffix table
+  const sufTbl = p.tables!.find((t) => t.title === "形容词阴性 / 复数变化表")!;
+  assert.ok(sufTbl);
+  assert.equal(sufTbl.rows.length, 12);
+  for (const row of sufTbl.rows) {
+    const cleanPairs = stripMarks(row[2]);
+    let pairCount = 0;
+    for (const m of cleanPairs.matchAll(/([a-zà-ÿœæ]+)\s*→\s*([a-zà-ÿœæ]+)/gi)) {
+      const masc = m[1].toLowerCase();
+      const fem = m[2].toLowerCase();
+      assertAdj(masc, "m", "s", `adj-agree table masc ${masc}`);
+      assertAdj(fem, "f", "s", `adj-agree table fem ${fem}`);
+      const fEntry = formsEntries[asciiSlug(masc)] ?? formsEntries[`${asciiSlug(masc)}-adj`];
+      if (fEntry?.fem) assert.equal(fEntry.fem, fem, `data/forms.json fem mismatch for ${masc}`);
+      pairCount++;
+    }
+    assert.ok(pairCount >= 1, `adj-agree table row missing masc → fem pair: ${row[2]}`);
+
+    const plClean = stripMarks(row[3]);
+    const mainPl = /^([a-zà-ÿœæ]+)/i.exec(plClean.trim());
+    assert.ok(mainPl, `adj-agree table row missing masc pl: ${row[3]}`);
+    assertAdj(mainPl[1].toLowerCase(), "m", "p", `adj-agree table pl ${mainPl[1]}`);
+    // Also verify every cited -al exception adjective in row 10
+    if (row[0] === "-al") {
+      for (const exc of ["banals", "fatals", "natals", "navals"]) {
+        assert.ok(plClean.includes(exc), `adj-agree -al row should cite ${exc}`);
+        assertAdj(exc, "m", "p", `adj-agree -al exc ${exc}`);
+      }
+      for (const dual of ["final", "idéal", "glacial"]) {
+        assert.ok(plClean.includes(dual), `adj-agree -al row should cite ${dual}`);
+        assertAdj(dual, "m", "s", `adj-agree -al dual ${dual}`);
+      }
+      assertAdj("finals", "m", "p", "adj-agree finals gap check");
+    }
+  }
+
+  // 3. Color table (5x3) — all 5 rows parsed directly from colTbl.rows[r][2]
+  const colTbl = p.tables!.find((t) => t.title === "颜色形容词：配合还是不变？")!;
+  assert.ok(colTbl);
+  assert.equal(colTbl.rows.length, 5);
+  // R0: des robes vertes、des yeux bleus
+  const colR0 = stripMarks(colTbl.rows[0][2]).split("、").map((s) => s.trim());
+  assert.equal(colR0.length, 2);
+  const colR0Genders: readonly ("m" | "f")[] = ["f", "m"];
+  colR0.forEach((item, idx) => {
+    const m = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `adj-agree color R0[${idx}] parse failed: ${item}`);
+    assertDetNoun(m[1], m[2], `adj-agree color R0[${idx}]`, colR0Genders[idx]);
+    assertAdj(m[3], colR0Genders[idx], "p", `adj-agree color R0[${idx}] ${m[3]}`);
+  });
+  // R1: des chaussures marron、des pulls orange、des pantalons kaki、des murs crème、des rideaux turquoise
+  const colR1 = stripMarks(colTbl.rows[1][2]).split("、").map((s) => s.trim());
+  assert.equal(colR1.length, 5);
+  for (const item of colR1) {
+    const m = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `adj-agree color R1 parse failed: ${item}`);
+    assertDetNoun(m[1], m[2], `adj-agree color R1 ${m[2]}`);
+    assert.ok(LEXIQUE.adjMeta.has(normLex(m[3])) || LEXIQUE.noms.has(normLex(m[3])), `color word ${m[3]} missing from Lexique383`);
+  }
+  // R2: des joues roses、des fleurs mauves、des tissus pourpres、des lèvres écarlates
+  const colR2 = stripMarks(colTbl.rows[2][2]).split("、").map((s) => s.trim());
+  assert.equal(colR2.length, 4);
+  const colR2Genders: readonly ("m" | "f")[] = ["f", "f", "m", "f"];
+  colR2.forEach((item, idx) => {
+    const m = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `adj-agree color R2[${idx}] parse failed: ${item}`);
+    assertDetNoun(m[1], m[2], `adj-agree color R2[${idx}]`, colR2Genders[idx]);
+    assertAdj(m[3], colR2Genders[idx], "p", `adj-agree color R2[${idx}] ${m[3]}`);
+  });
+  // R3: des chemises bleu marine、des yeux vert clair、une robe vert foncé
+  const colR3 = stripMarks(colTbl.rows[3][2]).split("、").map((s) => s.trim());
+  assert.equal(colR3.length, 3);
+  for (const item of colR3) {
+    const m = /^(des|une)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `adj-agree color R3 parse failed: ${item}`);
+    assertDetNoun(m[1], m[2], `adj-agree color R3 ${m[2]}`);
+    assertAdj(m[3], "m", "s", `adj-agree color R3 ${m[3]}`);
+    assert.ok(LEXIQUE.adjMeta.has(normLex(m[4])) || LEXIQUE.noms.has(normLex(m[4])), `adj-agree color R3 mod ${m[4]}`);
+  }
+  // R4: des drapeaux bleu et blanc
+  const colR4 = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)\s+et\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(colTbl.rows[4][2]).trim());
+  assert.ok(colR4, `adj-agree color R4 parse failed: ${colTbl.rows[4][2]}`);
+  assertDetNoun(colR4[1], colR4[2], "adj-agree color R4", "m");
+  assertAdj(colR4[3], "m", "s", `adj-agree color R4 ${colR4[3]}`);
+  assertAdj(colR4[4], "m", "s", `adj-agree color R4 ${colR4[4]}`);
+});
+
+test("determiner tables vs Lexique383 & forms.json: pluriel all 4 tables cell by cell", () => {
+  const p = pointOf("pluriel");
+  assert.equal(p.tables!.length, 4);
+
+  // 1. Quickref (8x4)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "名词与形容词复数速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 8);
+  const checkSgPlPairs = (cell: string, ctx: string) => {
+    const clean = stripMarks(cell);
+    for (const m of clean.matchAll(/(?:(?:un|une|le|la)\s+)?([a-zà-ÿœæ'-]+)\s*→\s*(?:(?:des|les)\s+)?([a-zà-ÿœæ'-]+)/gi)) {
+      const sg = m[1].toLowerCase();
+      const pl = m[2].toLowerCase();
+      assertNom(sg, undefined, "s", `${ctx} sg ${sg}`);
+      assertNom(pl, undefined, "p", `${ctx} pl ${pl}`);
+      const fEntry = formsEntries[asciiSlug(sg)];
+      if (fEntry?.pl) assert.equal(fEntry.pl, pl, `data/forms.json pl mismatch for ${sg}`);
+    }
+  };
+  qr.rows.forEach((row, i) => checkSgPlPairs(row[2], `pluriel quickref R${i}`));
+  // Parse and verify every exception word directly from quickref col 3
+  const r2Exc = /^(des)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(qr.rows[2][3]).trim());
+  assert.ok(r2Exc, `pluriel quickref R2C3 parse failed: ${qr.rows[2][3]}`);
+  assertDetNoun(r2Exc[1], r2Exc[2], "pluriel quickref R2C3");
+  const r3Items = stripMarks(qr.rows[3][3]).split("、").map((s) => s.trim());
+  assert.equal(r3Items.length, 2);
+  const r3p0 = /^(des)\s+([a-zà-ÿœæ]+)$/i.exec(r3Items[0]);
+  const r3p1 = /^(des)\s+([a-zà-ÿœæ]+)$/i.exec(r3Items[1]);
+  assert.ok(r3p0 && r3p1, `pluriel quickref R3C3 parse failed: ${qr.rows[3][3]}`);
+  assertDetNoun(r3p0[1], r3p0[2], "pluriel quickref R3C3");
+  assertAdj(r3p1[2], "m", "p", `pluriel quickref R3C3 adj ${r3p1[2]}`);
+  const r4Segs = stripMarks(qr.rows[4][3]).split("；").map((s) => s.trim());
+  assert.equal(r4Segs.length, 2);
+  const r4Noms = r4Segs[0].split("、").map((s) => s.trim());
+  const r4Adjs = r4Segs[1].split("、").map((s) => s.trim());
+  assert.equal(r4Noms.length, 3);
+  assert.equal(r4Adjs.length, 4);
+  for (const w of r4Noms) assertNom(w, undefined, "p", `pluriel quickref R4C3 nom ${w}`);
+  for (const w of r4Adjs) assertAdj(w, "m", "p", `pluriel quickref R4C3 adj ${w}`);
+  const r5Noms = stripMarks(qr.rows[5][3]).split("、").map((s) => s.trim());
+  assert.equal(r5Noms.length, 5);
+  for (const w of r5Noms) assertNom(w, undefined, "p", `pluriel quickref R5C3 nom ${w}`);
+  const r6Noms = stripMarks(qr.rows[6][3]).split("、").map((s) => s.trim());
+  assert.equal(r6Noms.length, 7);
+  for (const w of r6Noms) assertNom(w, undefined, "p", `pluriel quickref R6C3 nom ${w}`);
+
+  // 2. Exceptions table (4x3) — parsed directly from excTbl.rows[r][1..2]
+  const excTbl = p.tables!.find((t) => t.title === "-eu / -au / -al / -ail 例外速查")!;
+  assert.ok(excTbl);
+  assert.equal(excTbl.rows.length, 4);
+  const parseColonTokens = (cell: string) => {
+    const clean = stripMarks(cell);
+    const afterColon = clean.split("：")[1] ?? "";
+    const mainPart = afterColon.split("（")[0].trim();
+    const paren = /（([^）]+)）/.exec(afterColon)?.[1] ?? "";
+    return {
+      main: mainPart ? mainPart.split("、").map((s) => s.trim()).filter(Boolean) : [],
+      parenWords: [...paren.matchAll(/\b([a-zà-ÿœæ]+)\b/gi)].map((m) => m[1]),
+    };
+  };
+  // R0: -eu / -au
+  const excR0C1 = parseColonTokens(excTbl.rows[0][1]).main;
+  assert.equal(excR0C1.length, 2);
+  for (const w of excR0C1) assertNom(w, undefined, "p", `pluriel excTbl R0C1 ${w}`);
+  const excR0C2 = parseColonTokens(excTbl.rows[0][2]).main;
+  assert.equal(excR0C2.length, 3);
+  for (const w of excR0C2) {
+    if (w === "bleus") assertAdj(w, "m", "p", `pluriel excTbl R0C2 ${w}`);
+    else assertNom(w, undefined, "p", `pluriel excTbl R0C2 ${w}`);
+  }
+  // R1: -al (nouns)
+  const excR1C1 = parseColonTokens(excTbl.rows[1][1]).main;
+  const excR1C2 = parseColonTokens(excTbl.rows[1][2]).main;
+  assert.equal(excR1C1.length, 2);
+  assert.equal(excR1C2.length, 6);
+  for (const w of [...excR1C1, ...excR1C2]) assertNom(w, undefined, "p", `pluriel excTbl R1 ${w}`);
+  // R2: -al (adjectives)
+  const excR2C1 = parseColonTokens(excTbl.rows[2][1]).main;
+  const excR2C2 = parseColonTokens(excTbl.rows[2][2]);
+  assert.equal(excR2C1.length, 2);
+  assert.equal(excR2C2.main.length, 4);
+  assert.equal(excR2C2.parenWords.length, 3);
+  for (const w of [...excR2C1, ...excR2C2.main]) assertAdj(w, "m", "p", `pluriel excTbl R2 ${w}`);
+  for (const w of excR2C2.parenWords) assertAdj(w, "m", "s", `pluriel excTbl R2 dual ${w}`);
+  // R3: -ail
+  const excR3C1 = parseColonTokens(excTbl.rows[3][1]).main;
+  const excR3C2 = parseColonTokens(excTbl.rows[3][2]).main;
+  assert.equal(excR3C1.length, 2);
+  assert.equal(excR3C2.length, 5);
+  for (const w of [...excR3C1, ...excR3C2]) assertNom(w, undefined, "p", `pluriel excTbl R3 ${w}`);
+
+  // 3. Advanced irregulars & surnames table (3x3, attached to pl-irreg-core)
+  const irrTbl = p.tables!.find((t) => t.title === "高频不规则复数与姓氏")!;
+  assert.ok(irrTbl);
+  assert.equal(irrTbl.tag, "pl-irreg-core");
+  assert.equal(irrTbl.rows.length, 3);
+  const irrR0Sg = /^(un)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(irrTbl.rows[0][0]).trim());
+  const irrR0Pl = /^(des)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(irrTbl.rows[0][1]).trim());
+  assert.ok(irrR0Sg && irrR0Pl, `pluriel irrTbl R0 parse failed`);
+  assertDetNoun(irrR0Sg[1], irrR0Sg[2], "pluriel irrTbl R0 sg");
+  assertDetNoun(irrR0Pl[1], irrR0Pl[2], "pluriel irrTbl R0 pl");
+  const irrR1Sgs = stripMarks(irrTbl.rows[1][0]).split("/").map((s) => s.trim());
+  const irrR1Pls = stripMarks(irrTbl.rows[1][1]).split("/").map((s) => s.trim());
+  assert.equal(irrR1Sgs.length, 3);
+  assert.equal(irrR1Pls.length, 3);
+  for (const sg of irrR1Sgs) assertNom(sg, undefined, "s", `pluriel irrTbl R1 sg ${sg}`);
+  for (const pl of irrR1Pls) assertNom(pl, undefined, "p", `pluriel irrTbl R1 pl ${pl}`);
+  assert.equal(stripMarks(irrTbl.rows[2][1]).trim(), "les Martin");
+
+  // 4. Detail dual-plurals & compound nouns table (5x3, attached to pl-compound-nouns)
+  const compTbl = p.tables!.find((t) => t.title === "双复数与复合名词复数")!;
+  assert.ok(compTbl);
+  assert.equal(compTbl.tag, "pl-compound-nouns");
+  assert.equal(compTbl.rows.length, 5);
+  // R0-R1: dual plurals (ciel, aïeul)
+  for (const rIdx of [0, 1]) {
+    const sgM = /^(le|un)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(compTbl.rows[rIdx][0]).trim());
+    assert.ok(sgM, `pluriel compTbl R${rIdx} sg parse failed`);
+    assertDetNoun(sgM[1], sgM[2], `pluriel compTbl R${rIdx} sg`);
+    const plParts = stripMarks(compTbl.rows[rIdx][1]).split("/").map((s) => s.trim());
+    assert.equal(plParts.length, 2);
+    for (const part of plParts) {
+      const plM = /^(les|des)\s+([a-zà-ÿœæ]+)$/i.exec(part);
+      assert.ok(plM, `pluriel compTbl R${rIdx} pl parse failed: ${part}`);
+      assertDetNoun(plM[1], plM[2], `pluriel compTbl R${rIdx} pl ${part}`);
+    }
+  }
+  // R2-R4: compound nouns
+  for (const rIdx of [2, 3, 4]) {
+    const sgM = /^(un)\s+([a-zà-ÿœæ'-]+)$/i.exec(stripMarks(compTbl.rows[rIdx][0]).trim());
+    const plM = /^(des)\s+([a-zà-ÿœæ'-]+)$/i.exec(stripMarks(compTbl.rows[rIdx][1]).trim());
+    assert.ok(sgM && plM, `pluriel compTbl R${rIdx} parse failed`);
+    assertDetNoun(sgM[1], sgM[2], `pluriel compTbl R${rIdx} sg`);
+    assertDetNoun(plM[1], plM[2], `pluriel compTbl R${rIdx} pl`);
+  }
+});
+
+test("determiner tables vs Lexique383 & forms.json: adj-place both tables cell by cell", () => {
+  const p = pointOf("adj-place");
+
+  // 1. Quickref (6x3) — parsed directly from qr.rows[r][2]
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "形容词位置速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 6);
+  // R0: une robe rouge、un film japonais、une porte ouverte
+  const qrR0 = stripMarks(qr.rows[0][2]).split("、").map((s) => s.trim());
+  assert.equal(qrR0.length, 3);
+  for (const item of qrR0) {
+    const m = /^(un|une)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `adj-place qr R0 parse failed: ${item}`);
+    const g = m[1].toLowerCase() === "une" ? "f" : "m";
+    assertDetNoun(m[1], m[2], `adj-place qr R0 ${item}`, g);
+    assertAdj(m[3], g, "s", `adj-place qr R0 ${item}`);
+  }
+  // R1: une jolie librairie、les deux premières semaines
+  const qrR1 = stripMarks(qr.rows[1][2]).split("、").map((s) => s.trim());
+  assert.equal(qrR1.length, 2);
+  const r1p0 = /^(une)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR1[0]);
+  assert.ok(r1p0, `adj-place qr R1[0] parse failed: ${qrR1[0]}`);
+  assertAdj(r1p0[2], "f", "s", `adj-place qr R1[0] ${r1p0[2]}`);
+  assertDetNoun(r1p0[1], r1p0[3], `adj-place qr R1[0] ${r1p0[3]}`, "f");
+  const r1p1 = /^les\s+deux\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR1[1]);
+  assert.ok(r1p1, `adj-place qr R1[1] parse failed: ${qrR1[1]}`);
+  assertAdj(r1p1[1], "f", "p", `adj-place qr R1[1] ${r1p1[1]}`);
+  assertNom(r1p1[2], "f", "p", `adj-place qr R1[1] ${r1p1[2]}`);
+  // R2: un grand homme（伟人）↔ un homme grand（高个子）
+  const qrR2 = stripMarks(qr.rows[2][2]).split("↔").map((s) => s.trim());
+  assert.equal(qrR2.length, 2);
+  const r2Pre = /^(un)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)/i.exec(qrR2[0]);
+  const r2Post = /^(un)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)/i.exec(qrR2[1]);
+  assert.ok(r2Pre && r2Post, `adj-place qr R2 parse failed: ${qr.rows[2][2]}`);
+  assertAdj(r2Pre[2], "m", "s", "adj-place qr R2 pre adj");
+  assertDetNoun(r2Pre[1], r2Pre[3], "adj-place qr R2 pre noun", "m");
+  assertDetNoun(r2Post[1], r2Post[2], "adj-place qr R2 post noun", "m");
+  assertAdj(r2Post[3], "m", "s", "adj-place qr R2 post adj");
+  // R3: la semaine dernière ↔ le dernier métro
+  const qrR3 = stripMarks(qr.rows[3][2]).split("↔").map((s) => s.trim());
+  assert.equal(qrR3.length, 2);
+  const r3Post = /^(la)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR3[0]);
+  const r3Pre = /^(le)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR3[1]);
+  assert.ok(r3Post && r3Pre, `adj-place qr R3 parse failed: ${qr.rows[3][2]}`);
+  assertDetNoun(r3Post[1], r3Post[2], "adj-place qr R3 post noun", "f");
+  assertAdj(r3Post[3], "f", "s", "adj-place qr R3 post adj");
+  assertAdj(r3Pre[2], "m", "s", "adj-place qr R3 pre adj");
+  assertDetNoun(r3Pre[1], r3Pre[3], "adj-place qr R3 pre noun", "m");
+  // R4: un bel appartement、de beaux villages
+  const qrR4 = stripMarks(qr.rows[4][2]).split("、").map((s) => s.trim());
+  assert.equal(qrR4.length, 2);
+  const r4p0 = /^un\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR4[0]);
+  assert.ok(r4p0, `adj-place qr R4[0] parse failed: ${qrR4[0]}`);
+  assertAdj(r4p0[1], "m", "s", `adj-place qr R4[0] ${r4p0[1]}`);
+  assertNom(r4p0[2], "m", "s", `adj-place qr R4[0] ${r4p0[2]}`);
+  assert.equal(startsWithFrenchVowel(r4p0[2]) && !isAspiratedH(r4p0[2]), true);
+  const r4p1 = /^de\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR4[1]);
+  assert.ok(r4p1, `adj-place qr R4[1] parse failed: ${qrR4[1]}`);
+  assertAdj(r4p1[1], "m", "p", `adj-place qr R4[1] ${r4p1[1]}`);
+  assertNom(r4p1[2], "m", "p", `adj-place qr R4[1] ${r4p1[2]}`);
+  // R5: une excellente idée；différentes options ↔ des caractères différents
+  const qrR5 = stripMarks(qr.rows[5][2]).split("；").map((s) => s.trim());
+  assert.equal(qrR5.length, 2);
+  const r5p0 = /^(une)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(qrR5[0]);
+  assert.ok(r5p0, `adj-place qr R5[0] parse failed: ${qrR5[0]}`);
+  assertAdj(r5p0[2], "f", "s", `adj-place qr R5[0] ${r5p0[2]}`);
+  assertDetNoun(r5p0[1], r5p0[3], `adj-place qr R5[0] ${r5p0[3]}`, "f");
+  const r5Pair = qrR5[1].split("↔").map((s) => s.trim());
+  assert.equal(r5Pair.length, 2);
+  const r5Pre = /^([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(r5Pair[0]);
+  const r5Post = /^(des)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(r5Pair[1]);
+  assert.ok(r5Pre && r5Post, `adj-place qr R5[1] parse failed: ${qrR5[1]}`);
+  assertAdj(r5Pre[1], "f", "p", `adj-place qr R5 pre ${r5Pre[1]}`);
+  assertNom(r5Pre[2], "f", "p", `adj-place qr R5 pre ${r5Pre[2]}`);
+  assertDetNoun(r5Post[1], r5Post[2], `adj-place qr R5 post ${r5Post[2]}`, "m");
+  assertAdj(r5Post[3], "m", "p", `adj-place qr R5 post ${r5Post[3]}`);
+
+  // 2. 8-row meaning-shift table — parse det, adj, and noun directly from row[1] and row[2]
+  const shiftTbl = p.tables!.find((t) => t.title === "位置不同，意思不同")!;
+  assert.ok(shiftTbl);
+  assert.equal(shiftTbl.rows.length, 8);
+  const expectedAdjs = ["grand", "ancien", "propre", "pauvre", "seul", "cher", "certain", "même"];
+  assert.deepEqual(shiftTbl.rows.map((r) => stripMarks(r[0]).trim()), expectedAdjs);
+  shiftTbl.rows.forEach((row, i) => {
+    const preM = /^(un|une|le|la|ma|mon)\s+\{a:([^{}]+)\}\s+([a-zà-ÿœæ'-]+)/i.exec(row[1].trim());
+    const postM = /^(un|une|le|la|ma|mon)\s+([a-zà-ÿœæ'-]+)\s+\{a:([^{}]+)\}/i.exec(row[2].trim());
+    assert.ok(preM, `adj-place shift R${i} pre parse failed: ${row[1]}`);
+    assert.ok(postM, `adj-place shift R${i} post parse failed: ${row[2]}`);
+    const [, d1, adj1, n1] = preM;
+    const [, d2, n2, adj2] = postM;
+    const g1 = /^(une|la|ma)$/i.test(d1) ? "f" : "m";
+    const g2 = /^(une|la|ma)$/i.test(d2) ? "f" : "m";
+    assertDetNoun(d1, n1, `adj-place shift R${i} pre (${d1} ${n1})`, g1);
+    assertAdj(adj1, g1, "s", `adj-place shift R${i} pre adj ${adj1}`);
+    assertDetNoun(d2, n2, `adj-place shift R${i} post (${d2} ${n2})`, g2);
+    assertAdj(adj2, g2, "s", `adj-place shift R${i} post adj ${adj2}`);
+  });
+});
+
+test("determiner tables vs conj.json & Lexique383: accord-pp both tables cell by cell", () => {
+  const p = pointOf("accord-pp");
+
+  // 1. Quickref (10x3)
+  const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "过去分词配合三条判定链速查表")!;
+  assert.ok(qr);
+  assert.equal(qr.rows.length, 10);
+  const qrChecks: readonly (readonly [inf: string, expected: string, fem: boolean, plural: boolean])[][] = [
+    [
+      ["partir", "parties", true, true],
+      ["être", "été", false, false],
+      ["inviter", "invitée", true, false],
+    ],
+    [["écrire", "écrit", false, false]],
+    [["écrire", "écrites", true, true]],
+    [["téléphoner", "téléphoné", false, false]],
+    [["manger", "mangé", false, false]],
+    [
+      ["faire", "fait", false, false],
+      ["falloir", "fallu", false, false],
+    ],
+    [
+      ["coûter", "coûté", false, false],
+      ["coûter", "coûtés", false, true],
+    ],
+    [
+      ["laver", "lavée", true, false],
+      ["souvenir", "souvenues", true, true],
+    ],
+    [
+      ["laver", "lavé", false, false],
+      ["parler", "parlé", false, false],
+    ],
+    [["faire", "fait", false, false]],
+  ];
+  qr.rows.forEach((row, i) => {
+    const clean = stripMarks(row[2]);
+    for (const [inf, actual, fem, plural] of qrChecks[i]) {
+      assert.ok(clean.includes(actual), `accord-pp quickref R${i} should contain « ${actual} »: ${clean}`);
+      assertPpForm(inf, actual, fem, plural, `accord-pp quickref R${i} ${inf}`);
+    }
+  });
+
+  // 2. Pronominal table (6x4)
+  const prTbl = p.tables!.find((t) => t.title === "代词式动词的配合分类")!;
+  assert.ok(prTbl);
+  assert.equal(prTbl.rows.length, 6);
+  const prChecks: readonly [inf: string, actual: string, fem: boolean, plural: boolean][] = [
+    ["laver", "lavée", true, false],
+    ["laver", "lavé", false, false],
+    ["voir", "vus", false, true],
+    ["écrire", "écrit", false, false],
+    ["souvenir", "souvenues", true, true],
+    ["laver", "lavées", true, true],
+  ];
+  prTbl.rows.forEach((row, i) => {
+    const [inf, actual, fem, plural] = prChecks[i];
+    const clean = stripMarks(row[2]);
+    assert.ok(clean.includes(actual), `accord-pp pronominal R${i} should contain « ${actual} »: ${clean}`);
+    assertPpForm(inf, actual, fem, plural, `accord-pp pronominal R${i} ${inf}`);
+  });
+  // Verify fallback-verified verbs cited in accord-pp rules exist in Lexique383 par:pas
+  for (const inf of ["succéder", "durer", "évanouir", "arroger", "déplaire", "nuire"]) {
+    assert.ok(LEXIQUE.ppas.get(normLex(inf))?.size, `accord-pp cited verb « ${inf} » missing from Lexique383 par:pas`);
+  }
+});
+
+test("determiner tables vs conj.json & Lexique383: proportion, partitif, and articles-nuances tables", () => {
+  // 1. proportion quickref & chart expressions table
+  const prop = pointOf("proportion");
+  const propQr = prop.tables!.find((t) => t.role === "quickref" && t.title === "比例、约数与数据变化速查表")!;
+  assert.ok(propQr);
+  assert.equal(propQr.rows.length, 6);
+  assert.deepEqual(extractMarkedVerbs(propQr.rows[2][2]), [conjByInf("partir").f.pres[2], conjByInf("penser").f.pres[5]]);
+  assert.ok(stripMarks(propQr.rows[3][2]).includes(`a ${conjByInf("augmenter").pp} de 10 %`));
+  assert.ok(stripMarks(propQr.rows[3][2]).includes(`est ${conjByInf("passer").pp} de 8 % à 10 %`));
+  const propR0M = /\b(du)\s+([a-zà-ÿœæ]+)/i.exec(stripMarks(propQr.rows[0][2]));
+  assert.ok(propR0M, `proportion qr R0 parse failed: ${propQr.rows[0][2]}`);
+  assertDetNoun(propR0M[1], propR0M[2], "proportion qr R0");
+  const propR1M = /\b(une)\s+([a-zà-ÿœæ]+)\s+(de)\s+([a-zà-ÿœæ]+)/i.exec(stripMarks(propQr.rows[1][2]));
+  assert.ok(propR1M, `proportion qr R1 parse failed: ${propQr.rows[1][2]}`);
+  assertDetNoun(propR1M[1], propR1M[2], "proportion qr R1");
+  assertDetNoun(propR1M[3], propR1M[4], "proportion qr R1");
+  const propR2M = /\b(des)\s+([a-zà-ÿœæ]+)/i.exec(stripMarks(propQr.rows[2][2]));
+  assert.ok(propR2M, `proportion qr R2 parse failed: ${propQr.rows[2][2]}`);
+  assertDetNoun(propR2M[1], propR2M[2], "proportion qr R2");
+  const propR4 = stripMarks(propQr.rows[4][2]);
+  const propR4Des = /\b(des)\s+([a-zà-ÿœæ]+)/i.exec(propR4);
+  const propR4Mil = /deux\s+([a-zà-ÿœæ]+)\s+(d')([a-zà-ÿœæ]+)/i.exec(propR4);
+  const propR4Mille = /deux\s+mille\s+([a-zà-ÿœæ]+)/i.exec(propR4);
+  assert.ok(propR4Des && propR4Mil && propR4Mille, `proportion qr R4 parse failed: ${propR4}`);
+  assertDetNoun(propR4Des[1], propR4Des[2], "proportion qr R4 des");
+  assertNom(propR4Mil[1], "m", "p", "proportion qr R4 millions");
+  assertDetNoun(propR4Mil[2], propR4Mil[3], "proportion qr R4 d'");
+  assertNom(propR4Mille[1], "m", "p", "proportion qr R4 mille");
+  const propR5 = stripMarks(propQr.rows[5][2]);
+  const propR5Mil = /1,5\s+([a-zà-ÿœæ]+)\s+(d')([a-zà-ÿœæ]+)/i.exec(propR5);
+  const propR5Eur = /1,90\s+([a-zà-ÿœæ]+)/i.exec(propR5);
+  assert.ok(propR5Mil && propR5Eur, `proportion qr R5 parse failed: ${propR5}`);
+  assertNom(propR5Mil[1], "m", "s", "proportion qr R5 million");
+  assertDetNoun(propR5Mil[2], propR5Mil[3], "proportion qr R5 d'");
+  assertNom(propR5Eur[1], "m", "s", "proportion qr R5 euro");
+
+  const chartTbl = prop.tables!.find((t) => t.title === "图表描述常用表达")!;
+  assert.ok(chartTbl);
+  assert.equal(chartTbl.rows.length, 6);
+  for (const row of chartTbl.rows) {
+    for (const rawV of stripMarks(row[1]).split("、").map((s) => s.trim())) {
+      const inf = rawV.replace(/^se\s+/, "");
+      assert.ok(LEXIQUE.verInf.has(normLex(inf)), `proportion chart verb « ${rawV} » missing from Lexique383 VER inf`);
+    }
+    if (row[2] !== "—") {
+      for (const rawN of stripMarks(row[2]).split("、").map((s) => s.trim())) {
+        const m = /^(un|une)\s+([a-zà-ÿœæ]+)$/i.exec(rawN);
+        assert.ok(m, `proportion chart noun parse failed: ${rawN}`);
+        assertDetNoun(m[1], m[2], `proportion chart noun ${rawN}`);
+      }
+    }
+  }
+  assert.deepEqual(extractMarkedVerbs(chartTbl.rows[0][3]), [conjByInf("augmenter").pp]);
+  assert.deepEqual(extractMarkedVerbs(chartTbl.rows[2][3]), [conjByInf("rester").f.pres[2]]);
+  assert.deepEqual(extractMarkedVerbs(chartTbl.rows[3][3]), [conjByInf("atteindre").f.pres[2]]);
+  assert.deepEqual(extractMarkedVerbs(chartTbl.rows[4][3]), [conjByInf("représenter").f.pres[5]]);
+  assert.deepEqual(extractMarkedVerbs(chartTbl.rows[5][3]), [conjByInf("doubler").pp]);
+
+  // 2. partitif all 4 tables — parse and verify determiner/de + noun phrases directly from every row cell
+  const part = pointOf("partitif");
+  assert.equal(part.tables!.length, 4);
+  const checkDetPhrasesInCell = (cell: string, minCount: number, ctx: string) => {
+    const clean = stripMarks(cell);
+    let count = 0;
+    const re = /(?<![a-zà-ÿœæ])(de la|de l'|à la|à l'|du|des|les|le|la|un|une|de)\s+([a-zà-ÿœæ'-]+)|(?<![a-zà-ÿœæ])(l'|d')([a-zà-ÿœæ'-]+)/gi;
+    for (const m of clean.matchAll(re)) {
+      const det = (m[1] ?? m[3]).trim();
+      const noun = (m[2] ?? m[4]).trim();
+      // Skip adverbial "un peu" (followed by "de <noun>") and "la plupart" (already checked via following "des/du/de la <noun>")
+      if (det.toLowerCase() === "un" && noun.toLowerCase() === "peu") continue;
+      if (det.toLowerCase() === "la" && noun.toLowerCase() === "plupart") continue;
+      assertDetNoun(det, noun, `${ctx} (${det} ${noun})`);
+      count++;
+    }
+    assert.ok(count >= minCount, `${ctx}: expected >= ${minCount} det+noun phrases, got ${count} in « ${clean} »`);
+  };
+  const partExpectedCounts: readonly (readonly number[])[] = [
+    [1, 1, 1, 1, 1, 1, 1], // quickref (7 rows)
+    [1, 1, 1, 1], // negation 4 outcomes (4 rows)
+    [2, 2, 3, 3], // quantity expressions (4 rows)
+    [1, 1, 1, 1], // preference vs action verbs (4 rows)
+  ];
+  part.tables!.forEach((tbl, ti) => {
+    assert.equal(tbl.rows.length, partExpectedCounts[ti].length, `partitif table[${ti}] row count mismatch`);
+    tbl.rows.forEach((row, ri) => {
+      checkDetPhrasesInCell(row[row.length - 1], partExpectedCounts[ti][ri], `partitif T${ti}R${ri}`);
+    });
+  });
+
+  // 3. articles-nuances both tables — parse and verify every row cell directly
+  const artN = pointOf("articles-nuances");
+  assert.equal(artN.tables!.length, 2);
+  const [anQr, anFlow] = artN.tables!;
+  assert.equal(anQr.rows.length, 6);
+  // T0 R0: plein de fruits ↔ couverte d'une nappe
+  const anR0 = stripMarks(anQr.rows[0][2]);
+  const anR0F = /\b(de)\s+([a-zà-ÿœæ]+)/i.exec(anR0);
+  const anR0N = /\bd'(une)\s+([a-zà-ÿœæ]+)/i.exec(anR0);
+  assert.ok(anR0F && anR0N, `articles-nuances T0R0 parse failed: ${anR0}`);
+  assertDetNoun(anR0F[1], anR0F[2], "articles-nuances T0R0");
+  assertDetNoun(anR0N[1], anR0N[2], "articles-nuances T0R0");
+  // T0 R1: un billet de train ↔ le radiateur du salon
+  checkDetPhrasesInCell(anQr.rows[1][2], 4, "articles-nuances T0R1");
+  // T0 R2: sans hésitation、avec patience、en détail (zero-article nouns)
+  const anR2Items = stripMarks(anQr.rows[2][2]).split("、").map((s) => s.trim());
+  assert.equal(anR2Items.length, 3);
+  for (const item of anR2Items) {
+    const m = /^(sans|avec|en)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `articles-nuances T0R2 parse failed: ${item}`);
+    assertNom(m[2], undefined, "s", `articles-nuances T0R2 ${item}`);
+  }
+  // T0 R3: Les baleines… / Un journaliste…
+  const anR3Matches = [...stripMarks(anQr.rows[3][2]).matchAll(/\b(Les|Un)\s+([a-zà-ÿœæ]+)/g)];
+  assert.equal(anR3Matches.length, 2, `articles-nuances T0R3 parse failed: ${anQr.rows[3][2]}`);
+  for (const m of anR3Matches) assertDetNoun(m[1], m[2], `articles-nuances T0R3 (${m[0]})`);
+  // T0 R4: ce n'est pas un défaut；de solides arguments（但 des petits pois）
+  const anR4 = stripMarks(anQr.rows[4][2]);
+  const anR4Def = /\b(un)\s+([a-zà-ÿœæ]+)/i.exec(anR4);
+  const anR4Adj = /\bde\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)/i.exec(anR4);
+  const anR4Comp = /\bdes\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)/i.exec(anR4);
+  assert.ok(anR4Def && anR4Adj && anR4Comp, `articles-nuances T0R4 parse failed: ${anR4}`);
+  assertDetNoun(anR4Def[1], anR4Def[2], "articles-nuances T0R4");
+  assertAdj(anR4Adj[1], "m", "p", "articles-nuances T0R4 adj");
+  assertNom(anR4Adj[2], "m", "p", "articles-nuances T0R4 noun");
+  assertAdj(anR4Comp[1], "m", "p", "articles-nuances T0R4 comp adj");
+  assertNom(anR4Comp[2], "m", "p", "articles-nuances T0R4 comp noun");
+  // T0 R5: mal à la tête、4 € le kilo、un vent glacial、du Chopin
+  const anR5 = stripMarks(anQr.rows[5][2]);
+  const anR5Tete = /(?<![a-zà-ÿœæ])(à la)\s+([a-zà-ÿœæ]+)/i.exec(anR5);
+  const anR5Kilo = /\b(le)\s+([a-zà-ÿœæ]+)/i.exec(anR5);
+  const anR5Vent = /\b(un)\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)/i.exec(anR5);
+  assert.ok(anR5Tete && anR5Kilo && anR5Vent && anR5.includes("du Chopin"), `articles-nuances T0R5 parse failed: ${anR5}`);
+  assertDetNoun(anR5Tete[1], anR5Tete[2], "articles-nuances T0R5");
+  assertDetNoun(anR5Kilo[1], anR5Kilo[2], "articles-nuances T0R5");
+  assertDetNoun(anR5Vent[1], anR5Vent[2], "articles-nuances T0R5", "m");
+  assertAdj(anR5Vent[3], "m", "s", "articles-nuances T0R5 adj");
+
+  // T1: 冠词选择流程 (9x3)
+  assert.equal(anFlow.rows.length, 9);
+  checkDetPhrasesInCell(anFlow.rows[0][2], 2, "articles-nuances T1R0");
+  checkDetPhrasesInCell(anFlow.rows[1][2], 1, "articles-nuances T1R1");
+  checkDetPhrasesInCell(anFlow.rows[2][2], 1, "articles-nuances T1R2");
+  checkDetPhrasesInCell(anFlow.rows[3][2], 2, "articles-nuances T1R3");
+  const anT1R4 = /^de\s+([a-zà-ÿœæ]+)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(anFlow.rows[4][2]).trim());
+  assert.ok(anT1R4, `articles-nuances T1R4 parse failed: ${anFlow.rows[4][2]}`);
+  assertAdj(anT1R4[1], "m", "p", "articles-nuances T1R4 adj");
+  assertNom(anT1R4[2], "m", "p", "articles-nuances T1R4 noun");
+  checkDetPhrasesInCell(anFlow.rows[5][2], 2, "articles-nuances T1R5");
+  const anT1R6 = stripMarks(anFlow.rows[6][2]).split("、").map((s) => s.trim());
+  assert.equal(anT1R6.length, 3);
+  for (const item of anT1R6) {
+    const m = /^(sans|avec|en)\s+([a-zà-ÿœæ]+)$/i.exec(item);
+    assert.ok(m, `articles-nuances T1R6 parse failed: ${item}`);
+    assertNom(m[2], undefined, "s", `articles-nuances T1R6 ${item}`);
+  }
+  checkDetPhrasesInCell(anFlow.rows[7][2], 2, "articles-nuances T1R7");
+  checkDetPhrasesInCell(anFlow.rows[8][2], 2, "articles-nuances T1R8");
+});
+
+test("determiner batch quality guards: absolute-word whitelist & cross-point consistency", () => {
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+  // Every occurrence of an absolute word in Batch 4 must be explicitly audited as factually exhaustive (or Chinese gloss of seul).
+  const ALLOWED_ABS_PATTERNS: readonly [label: string, re: RegExp][] = [
+    ["contraction: only definite le/les contract", /^contraction:(rule\.pronoun-no-contract\.text|pitfall\[3\]\.why)$/],
+    ["adj-agree: national -al only masc pl -> -aux", /^adj-agree:pair\[1\]$/],
+    ["pluriel: liaison [z] only before vowel/mute h", /^pluriel:rule\.pl-article-sound\.text$/],
+    ["adj-place: lexical gloss of seul (唯一)", /^adj-place:(decide\[0\]|table\[1\]\.r\[4\]\[1\])$/],
+    ["accord-pp: été invariable", /^accord-pp:(decide\[0\]|walk\.steps\[1\]|rule\.pp-etre-passive\.(text|formula\[1\]|ex\[1\])|table\[0\]\.r\[0\]\[1\])$/],
+    ["accord-pp: se rendre compte invariable", /^accord-pp:walk\.steps\[2\]$/],
+    ["accord-pp: fait + inf invariable", /^accord-pp:(walk\.steps\[4\]|rule\.pp-fait-inf-invar\.(h|text|formula\[0\]|ex\[0\]|ex\[1\])|table\[0\]\.r\[9\]\[1\]|pitfall\[4\]\.why|pair\[2\])$/],
+    ["accord-pp: essential pronominals & se rire de invariable", /^accord-pp:rule\.pp-pronominal-essential\.(text|formula\[1\]|ex\[1\])$/],
+    ["accord-pp: impersonal verbs invariable", /^accord-pp:(rule\.pp-impersonal-invar\.(h|text|formula\[0\]|ex\[0\]|ex\[1\])|table\[0\]\.r\[5\]\[1\])$/],
+    ["proportion: pour cent never takes -s", /^proportion:(decide\[4\]|rule\.prop-fractions-pct\.(text|formula\[1\]))$/],
+  ];
+  const usedWhitelist = new Set<string>();
+
+  for (const id of BATCH_4) {
+    const p = pointOf(id);
+    const fields: [string, string][] = [
+      ["intro", p.intro],
+      ["motto", p.motto ?? ""],
+      ...(p.decide ?? []).map((d, i): [string, string] => [`decide[${i}]`, d]),
+      ["walk.s", p.walk?.s ?? ""],
+      ["walk.z", p.walk?.z ?? ""],
+      ...(p.walk?.steps ?? []).map((s, i): [string, string] => [`walk.steps[${i}]`, s.join(" ")]),
+      ...p.rules.flatMap((r): [string, string][] => [
+        [`rule.${r.id}.h`, r.h],
+        [`rule.${r.id}.text`, r.text],
+        ...(r.formula ?? []).map((f, i): [string, string] => [`rule.${r.id}.formula[${i}]`, f]),
+        ...r.ex.map((e, i): [string, string] => [`rule.${r.id}.ex[${i}]`, e.join(" | ")]),
+      ]),
+      ...(p.tables ?? []).flatMap((t, ti): [string, string][] => [
+        [`table[${ti}].title`, t.title],
+        [`table[${ti}].note`, t.note ?? ""],
+        ...t.rows.flatMap((row, ri) => row.map((c, ci): [string, string] => [`table[${ti}].r[${ri}][${ci}]`, c])),
+      ]),
+      ...(p.pitfalls ?? []).map((pf, i): [string, string] => [`pitfall[${i}].why`, pf.why]),
+      ...(p.pairs ?? []).map((pr, i): [string, string] => [`pair[${i}]`, pr.d]),
+    ];
+
+    for (const [loc, txt] of fields) {
+      if (ABS_RE.test(txt)) {
+        const key = `${id}:${loc}`;
+        const hit = ALLOWED_ABS_PATTERNS.find(([, re]) => re.test(key));
+        assert.ok(hit, `Unwhitelisted absolute wording at ${key}: ${txt}`);
+        usedWhitelist.add(hit[0]);
+      }
+      // Cross-point redlines
+      assert.doesNotMatch(txt, /(?<!\*)augmenter\s+à/i, `Positive « augmenter à » forbidden at ${id}:${loc}`);
+      assert.doesNotMatch(txt, /只有\s*la plupart du temps/i, `Overly narrow « 只有 la plupart du temps » at ${id}:${loc}`);
+    }
+  }
+  for (const [label] of ALLOWED_ABS_PATTERNS) {
+    assert.ok(usedWhitelist.has(label), `Stale ALLOWED_ABS_PATTERNS entry: ${label}`);
+  }
+
+  // art-gender must never contain "subjonctif" (protects GrammarViews.test.tsx due-search test)
+  assert.ok(!JSON.stringify(pointOf("art-gender")).toLowerCase().includes("subjonctif"));
+
+  // accord-pp cross-point coverage consistency with Batch 1-3 compound tense points
+  const appJson = JSON.stringify(pointOf("accord-pp"));
+  for (const needle of ["pp-en-invar", "pp-fait-inf-invar", "se parler"]) {
+    assert.ok(appJson.includes(needle), `accord-pp must cover « ${needle} » for cross-point consistency`);
+  }
 });

@@ -6485,152 +6485,369 @@
       ]
     },
     "adj-place": {
+      "format": "tiered",
       "category": "determiner",
-      "rulesPatch": [
+      "intro": "法语形容词默认放在名词后面，一小批高频短形容词通常前置，而部分形容词放在名词前后意思会发生变化。核心层先掌握默认后置、常用前置 BAGS 族、双形容词并列和双义形容词；进阶层攻克 dernier / prochain、前置时的 bel / nouvel / vieil 与 des 变 de、主观评价提前及 différents / divers；细节层补充 nouveau 与 neuf 的辨析和带补语或较长形容词的后置。",
+      "motto": "多数放后短词前，双义前引申后本义；日期 dernier / prochain 放后，前置复数 des 变 de",
+      "decide": [
+        "先看是不是「位置不同、意思不同」的词？ → grand（修饰人时前「伟大」/ 后「高大」；修饰一般事物仍前置表「大」）、ancien（前以前 / 后古老）、propre（前自己 / 后干净）、pauvre（前可怜 / 后贫穷）、seul（前唯一 / 后独自）、cher（前亲爱 / 后昂贵）、curieux（前奇怪 / 后好奇）、certain、même；différents / divers 无冠词前置表「若干、各种」，带冠词后置表「彼此不同的」",
+        "是 dernier 或 prochain 吗？ → 指相对说话时刻的日历日期（la semaine dernière、l'année prochaine、le mois dernier）放名词后；指某个序列里的最后一个 / 下一个（le dernier métro、la prochaine station、la dernière semaine du séjour）放名词前",
+        "属于客观分类或带补语的较长形容词吗？ → 颜色、形状、国籍地域、学科宗教用途类别、分词形容词（ouvert、abandonné）以及带介词补语的形容词通常放在名词后",
+        "属于常用短形容词或主观强调吗？ → BAGS 高频短词（beau、joli、bon、mauvais、petit、grand、gros、jeune、vieux、nouveau、autre、même）和数词、序数词（基数词在序数词前）放名词前；两个形容词可按属性一前一后，或双后置时先类别后评价；主观评价词（excellent、magnifique）也可提前加强语气",
+        "确定前置后再检查形态：beau / nouveau / vieux 在元音或哑音 h 开头的阳性单数名词前改写为 bel / nouvel / vieil；书面语里前置复数形容词前的不定复数 des 改用 de / d'（固化复合名词与 de + les 除外）"
+      ],
+      "walk": {
+        "s": "La semaine dernière, mon ancien collègue nous a fait visiter un bel appartement lumineux où il expose de petites sculptures japonaises.",
+        "z": "上星期，我以前的同事带我们参观了一套漂亮又明亮的公寓，他在里面陈列着一些小巧的日本雕塑。",
+        "steps": [
+          [
+            "La semaine dernière 中，dernière 为什么放在名词后面？",
+            "这里指日期「上星期」，dernier 表日期时放在名词后（表序列里的「最后一个」才放前面）"
+          ],
+          [
+            "mon ancien collègue 中，ancien 为什么放在名词前面？",
+            "ancien 放名词前是引申义「以前的」，放名词后才是本义「古老的」；这里指「以前的同事」，所以放前面"
+          ],
+          [
+            "un bel appartement lumineux 里，两个形容词怎么排，为什么用 bel？",
+            "常用短形容词 beau 放前面，较长的客观形容词 lumineux 放后面，一前一后；beau 紧贴元音开头的阳性单数 appartement 前改写为 bel"
+          ],
+          [
+            "de petites sculptures japonaises 里，petites 和 japonaises 各放哪边？",
+            "常用短形容词 petit 放在名词前，表示国籍的 japonais 放在名词后，一前一后修饰 sculptures"
+          ],
+          [
+            "前面的冠词为什么是 de，而不是 des？",
+            "复数形容词 petites 放在名词前时，规范书面语里不定冠词 des 变成 de → de petites sculptures japonaises"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "法语形容词默认放在名词后面，尤其是这些「客观分类」的形容词：颜色（rouge）、形状（rond）、国籍和地域（américain、parisien）、宗教和政治（catholique、socialiste）、技术和学科类别（électrique、médical）、较长的形容词，以及当形容词用的过去分词和现在分词（ouvert、amusant）。",
+          "id": "adj-after-default",
+          "tier": "core",
+          "group": "基本位置与双义形容词",
+          "h": "默认放在名词后（客观分类、颜色、国籍、分词）",
+          "text": "法语形容词默认放在名词后面，尤其是客观分类与描写类形容词：颜色（rouge、blanc）、形状（rond）、国籍和地域（américain、japonais、parisien）、宗教和政治（catholique、socialiste）、技术和学科类别（électrique、médical、scientifique）、较长的形容词，以及作形容词用的过去分词和现在分词（ouvert、abandonné、passionnant）。",
           "formula": [
-            "名词 + 颜色 / 形状 / 国籍 / 类别 / 长形容词 / 分词"
+            "名词 + 颜色 / 形状 / 国籍 / 学科与客观类别 / 长形容词 / 分词"
           ],
           "ex": [
             [
-              "une robe rouge, une table ronde",
-              "一条红裙子，一张圆桌",
-              "颜色、形状 → 名词后"
+              "Elle porte une robe {a:rouge} et choisit une table {a:ronde}.",
+              "她穿着一条红裙子，选一张圆桌。",
+              "颜色、形状放名词后"
             ],
             [
-              "un film américain, une porte ouverte",
-              "一部美国电影，一扇开着的门",
-              "国籍、分词 → 名词后"
+              "Ce festival projette des films {a:japonais} dans une usine {a:abandonnée}.",
+              "这个电影节在一座废弃工厂里放映日本电影。",
+              "国籍、分词形容词放名词后"
             ],
             [
-              "une chemise {a:blanche} et une jupe {a:noire}",
-              "一件白衬衫和一条黑裙子",
-              "颜色放在名词后，并与名词配合"
+              "J'assiste à une conférence {a:scientifique} sur la littérature {a:contemporaine}.",
+              "我参加一场关于当代文学的科学讲座。",
+              "学科类别与较长形容词放名词后"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "一小批常用的短形容词放在名词前，可以用 BAGS 记：Beauty（beau、joli）、Age（jeune、vieux、nouveau）、Goodness（bon、mauvais、gentil）、Size（petit、grand、gros、long）；另外 autre、même、tel 以及数词、序数词也在名词前。",
+          "id": "adj-before-bags",
+          "tier": "core",
+          "group": "基本位置与双义形容词",
+          "h": "常放在名词前的短形容词（BAGS）与数词",
+          "text": "一小批高频短形容词通常放在名词前，可借 BAGS 记忆：Beauty（beau、joli）、Age（jeune、vieux、nouveau）、Goodness（bon、mauvais、gentil）、Size（petit、grand、gros、long）；此外 autre、même（表「同一个」）、tel 以及基数词、序数词也放在名词前，基数词与序数词连用时基数词在前、序数词在后（les deux premières semaines）。",
           "formula": [
             "BAGS 短形容词 + 名词：beau / joli、jeune / vieux / nouveau、bon / mauvais、petit / grand / gros",
-            "数词 / 序数词 / autre / même + 名词"
+            "基数词 + 序数词 / autre / même + 名词（les {a:deux premières} semaines）"
           ],
           "ex": [
             [
-              "une petite maison, un bon restaurant",
-              "一座小房子，一家好餐馆",
-              "BAGS 形容词在前"
+              "Mes amis ouvrent une {a:jolie} librairie près d'un {a:bon} restaurant.",
+              "我的朋友们在一家好餐馆旁边开一家漂亮的书店。",
+              "jolie、bon 属于 BAGS 常用短形容词，前置"
             ],
             [
-              "les trois premiers jours",
-              "头三天",
-              "数词和序数词在前"
+              "Pendant les {a:deux premières} semaines, elle observe l'équipe.",
+              "头两周里，她观察团队工作。",
+              "基数词 deux 在序数词 premières 之前，均前置"
             ],
             [
-              "une {a:jolie} robe {a:rouge}",
-              "一条漂亮的红裙子",
-              "两个形容词一前一后：jolie（BAGS）在前，颜色在后"
+              "Mes deux sœurs sont nées le {a:même} jour.",
+              "我的两个姐妹在同一天出生。",
+              "表「同一个」时 même 放名词前"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "放在前面多是引申义，放在后面是本义：un grand homme（伟人）/ un homme grand（高个子）；un ancien collègue（以前的同事）/ un meuble ancien（古老的家具）；ma propre chambre（我自己的房间）/ une chambre propre（干净的房间）；un pauvre homme（可怜的人）/ un homme pauvre（穷人）；la seule solution（唯一的办法）/ une femme seule（独自一人的女人）；mon cher ami（亲爱的）/ un livre cher（贵的）；un curieux voisin（奇怪的）/ un voisin curieux（好奇的）。",
+          "id": "adj-two-around",
+          "tier": "core",
+          "group": "基本位置与双义形容词",
+          "h": "两个形容词并列：一前一后或先分类后评价",
+          "text": "两个形容词同时修饰一个名词时，不要受中文语序影响都堆在名词前面：一个属于前置短词、另一个属于后置客观词时，就一前一后夹住名词（une jolie robe rouge、un bon restaurant italien）；两个形容词都放在名词后时，表示客观分类的词紧贴名词，表示评价或性质的词放更外侧（un roman policier passionnant），性质相近的并列形容词则用 et 连接。",
           "formula": [
-            "名词前 = 引申 / 主观义（un {a:grand} homme 伟人）",
-            "名词后 = 本义 / 客观义（un homme {a:grand} 高个子）"
+            "前置短词 + 名词 + 后置客观词：une {a:jolie} robe {a:rouge}、un {a:petit} café {a:chaleureux}",
+            "双后置：名词 + 类别词 + 评价词（un roman {a:policier} {a:passionnant}）"
           ],
           "ex": [
             [
-              "C'est mon {a:ancien} professeur.",
-              "这是我以前的老师。",
-              "ancien 在前 = 以前的（不是「年老的」）"
+              "Elle porte une {a:jolie} robe {a:rouge} et une {a:belle} montre {a:suisse}.",
+              "她穿着一条漂亮的红裙子，戴着一块漂亮的瑞士手表。",
+              "jolie / belle 前置，颜色 rouge 与国籍 suisse 后置"
             ],
             [
-              "Je l'ai vu de mes {a:propres} yeux.",
-              "这是我亲眼看见的。",
+              "Nous découvrons un {a:petit} café {a:chaleureux} près du canal.",
+              "我们在运河边发现一家温馨的小咖啡馆。",
+              "短形容词 petit 前置，较长形容词 chaleureux 后置"
+            ],
+            [
+              "Je lis un roman {a:policier} {a:passionnant}.",
+              "我在读一本扣人心弦的侦探小说。",
+              "双后置：表类别的 policier 紧贴名词，评价词 passionnant 在后"
+            ]
+          ]
+        },
+        {
+          "id": "adj-meaning-shift",
+          "tier": "core",
+          "group": "基本位置与双义形容词",
+          "h": "位置不同、意思不同的双义形容词",
+          "text": "一批高频形容词放在名词前后词义不同，大致倾向是前置偏引申或主观义、后置偏本义或客观义。注意 grand 修饰人时区分引申义（un grand homme 伟人）和本义（un homme grand 高个子），而修饰一般事物时仍默认前置表「大」（une grande maison）。其余高频词对见下表：ancien、propre、pauvre、seul、cher、curieux、certain、même。",
+          "formula": [
+            "名词前 ≈ 引申 / 主观义（un {a:grand} homme 伟人、mon {a:ancien} professeur 以前的老师）",
+            "名词后 ≈ 本义 / 客观义（un homme {a:grand} 高个子、un meuble {a:ancien} 古董家具）"
+          ],
+          "ex": [
+            [
+              "Victor Hugo est un {a:grand} écrivain, et son cousin est un homme {a:grand}.",
+              "维克多·雨果是大作家，他表哥是个高个子男人。",
+              "修饰人时 grand 前置表「伟大」，后置表「高大」"
+            ],
+            [
+              "C'est mon {a:ancien} professeur ; il aime les meubles {a:anciens}.",
+              "这是我以前的老师；他喜欢古董家具。",
+              "ancien 在前 = 以前的；在后 = 古老的"
+            ],
+            [
+              "J'ai ma {a:propre} chambre, et je veux une chambre {a:propre}.",
+              "我有自己的房间，我想要一间干净的房间。",
               "propre 在前 = 自己的；在后 = 干净的"
-            ],
-            [
-              "C'est un meuble {a:ancien}.",
-              "这是一件古董家具。",
-              "ancien 在后 = 古老的（本义）"
-            ],
-            [
-              "Je voudrais une chambre {a:propre}.",
-              "我想要一间干净的房间。",
-              "propre 在后 = 干净的"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "dernier 和 prochain：说日期、以说话时为参照时放在名词后：la semaine {a:dernière}（上周）、l'année {a:prochaine}（明年）、lundi prochain。说一个序列中「最后一个、下一个」时放在名词前：le {a:dernier} train（末班车）、la {a:prochaine} fois（下次）、le dernier chapitre。",
+          "id": "adj-dernier-prochain",
+          "tier": "advanced",
+          "group": "时间、形态变化与语用前置",
+          "h": "dernier 与 prochain：日期放后、序列放前",
+          "text": "表示相对说话时刻的日历日期（星期、周、月、季、年）时，dernier 和 prochain 放在名词后：la semaine {a:dernière}（上周）、l'année {a:prochaine}（明年）、le mois {a:prochain}（下个月）。表示某个序列中的「最后一个 / 下一个」时则放在名词前：le {a:dernier} métro（末班地铁）、la {a:prochaine} station（下一站）、la {a:dernière} semaine du séjour（逗留的最后一周）。",
           "formula": [
-            "日期：名词 + {a:dernier} / {a:prochain}（la semaine dernière）",
-            "序列：le {a:dernier} / la {a:prochaine} + 名词（le dernier train）"
+            "日历日期（相对现在）：名词 + {a:dernier} / {a:prochain}（la semaine dernière、l'année prochaine）",
+            "序列次序（最后 / 下一个）：le {a:dernier} / la {a:prochaine} + 名词（le dernier métro）"
           ],
           "ex": [
             [
-              "Je l'ai vu la semaine {a:dernière}.",
-              "我上周见过他。",
-              "日期 → 名词后"
+              "Nous nous sommes vus la semaine {a:dernière}, et je pars lundi {a:prochain}.",
+              "我们上周见过面，我下周一出发。",
+              "相对说话时刻的日期 → 放名词后"
             ],
             [
-              "C'est le {a:dernier} métro.",
-              "这是末班地铁。",
-              "序列中的最后一个 → 名词前"
-            ],
-            [
-              "Je partirai lundi {a:prochain}.",
-              "我下周一出发。",
-              "说日期 → 名词后"
-            ],
-            [
-              "C'est la {a:dernière} fois que je te le dis.",
-              "这是我最后一次跟你说。",
-              "序列中的最后一次 → 名词前"
+              "Dépêche-toi, c'est le {a:dernier} métro ! Descendez à la {a:prochaine} station.",
+              "快点，这是末班地铁！请在下一站下车。",
+              "序列里的末班 / 下一站 → 放名词前"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "形容词放在名词前时有两个形式变化：① beau、nouveau、vieux 在以元音或哑音 h 开头的阳性单数名词前写成 {a:bel}、{a:nouvel}、{a:vieil}（复数仍是 beaux、nouveaux、vieux）；② 规范书面语里，复数不定冠词 des 在「形容词 + 复数名词」前变成 {p:de}：de beaux jardins、de bonnes idées。",
+          "id": "adj-before-elision",
+          "tier": "advanced",
+          "group": "时间、形态变化与语用前置",
+          "h": "前置时的特殊阳性：bel、nouvel、vieil",
+          "text": "beau、nouveau、vieux 放在以元音或哑音 h 开头的阳性单数名词前时，必须改写为 {a:bel}、{a:nouvel}、{a:vieil}（un bel appartement、un nouvel hôpital、un vieil ami）；遇辅音或嘘音 h、变复数或放在名词后时仍用 beau / nouveau / vieux（完整规则见「形容词的配合」）。",
           "formula": [
-            "元音前：beau → {a:bel}、nouveau → {a:nouvel}、vieux → {a:vieil}",
-            "des + 形容词 + 复数名词 → {p:de} + 形容词 + 复数名词"
+            "元音或哑音 h 开头的阳性单数名词前：beau → {a:bel}、nouveau → {a:nouvel}、vieux → {a:vieil}"
           ],
           "ex": [
             [
-              "un {a:bel} appartement, un {a:vieil} ami",
-              "一套漂亮的公寓，一位老朋友",
-              "元音开头的阳性名词前"
+              "Ils habitent dans un {a:bel} appartement près d'un {a:nouvel} hôpital.",
+              "他们住在一家新医院附近的一套漂亮公寓里。",
+              "元音与哑音 h 阳性单数前 → bel、nouvel"
             ],
             [
-              "{p:de} beaux jardins",
-              "一些漂亮的花园",
-              "形容词在前 → des 变 de"
+              "Un {a:vieil} homme lit son journal devant un {a:bel} hôtel.",
+              "一位老人在一家漂亮的酒店前看报。",
+              "homme、hôtel 均为哑音 h 阳性单数 → vieil、bel"
+            ]
+          ]
+        },
+        {
+          "id": "adj-before-des-to-de",
+          "tier": "advanced",
+          "group": "时间、形态变化与语用前置",
+          "h": "前置复数形容词前不定复数 des → de",
+          "text": "规范书面语中，复数形容词放在名词前时，不定冠词复数 des 改用 {p:de}（元音前 {p:d'}）：de beaux jardins、de bonnes idées、d'autres solutions。但若「形容词 + 名词」已固化成复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots），或该 des 来自介词 de + les（如 parler des beaux jardins），则保留 des（详则见 B2「冠词的细节」）。",
+          "formula": [
+            "书面语：{p:de} / {p:d'} + 前置复数形容词 + 复数名词（固化复合名词与 de + les 保留 des）"
+          ],
+          "ex": [
+            [
+              "Ce guide présente {p:de} beaux villages, et nous étudions {p:d'}autres solutions.",
+              "这本指南介绍一些美丽的村庄，我们在研究其他方案。",
+              "前置复数形容词前 des → de / d'"
             ],
             [
-              "un {a:nouvel} hôtel, un {a:vieil} homme",
-              "一家新酒店，一位老人",
-              "哑音 h 开头的阳性单数名词前 → nouvel、vieil"
+              "Ce professeur donne {p:de} bons conseils à {a:des} jeunes gens.",
+              "这位老师给年轻人提很好的建议。",
+              "de bons conseils 变 de；jeunes gens 为固化复合名词保留 des"
+            ]
+          ]
+        },
+        {
+          "id": "adj-subjective-front",
+          "tier": "advanced",
+          "group": "时间、形态变化与语用前置",
+          "h": "主观评价形容词提前加强语气",
+          "text": "表示强烈赞叹、惊讶或主观评价的形容词（如 excellent、magnifique、merveilleux、délicieux、incroyable、terrible）原本可放名词后，在口语和书面语里也常提到名词前加强感情色彩（une excellente idée、un magnifique panorama）；而客观分类词或地域词仍留在名词后（un délicieux fromage normand）。",
+          "formula": [
+            "主观评价词（excellent / magnifique / merveilleux / délicieux）可前置加强语气"
+          ],
+          "ex": [
+            [
+              "C'est une {a:excellente} nouvelle et un {a:magnifique} spectacle.",
+              "这是个极好的消息，也是一场精彩的演出。",
+              "主观评价形容词前置加强赞叹语气"
             ],
             [
-              "Elle a {p:de} bonnes idées.",
-              "她有些好主意。",
-              "形容词 + 复数名词 → des 变 de（规范书面语）"
+              "Nous goûtons un {a:délicieux} fromage {a:normand} chez un producteur local.",
+              "我们在一位当地生产者那里品尝美味的诺曼底奶酪。",
+              "主观评价 délicieux 提前，地域分类 normand 留在名词后"
+            ]
+          ]
+        },
+        {
+          "id": "adj-differents-divers",
+          "tier": "advanced",
+          "group": "时间、形态变化与语用前置",
+          "h": "différents 与 divers：前无冠表若干、后带冠表各异",
+          "text": "différents 和 divers 放在复数名词前时充当不定限定词，不加冠词（不能再写 des），意为「若干、各种、好几个」：différentes personnes、divers commerces、à diverses reprises。放在名词后时仍是普通形容词，名词前保留冠词，意为「彼此不同的、各异的」：des caractères différents。",
+          "formula": [
+            "前置（无冠词）：{a:différents} / {a:divers} + 复数名词 = 若干、各种",
+            "后置（带冠词）：des + 复数名词 + {a:différents} = 彼此不同的"
+          ],
+          "ex": [
+            [
+              "{a:Différentes} personnes et {a:divers} commerces animent ce quartier.",
+              "好些人和各种商铺让这个街区充满活力。",
+              "前置不带冠词，表「若干、各种」"
+            ],
+            [
+              "Ces jumeaux ont des caractères {a:différents}.",
+              "这对双胞胎性格各不相同。",
+              "后置保留冠词 des，表「彼此不同的」"
+            ]
+          ]
+        },
+        {
+          "id": "adj-nouveau-neuf-nuances",
+          "tier": "detail",
+          "group": "近义词与长定语细节",
+          "h": "nouveau（新换的、前置）与 neuf（全新的、后置）",
+          "text": "nouveau 与 neuf 中文常都译作「新」，但位置和语义分工不同：nouveau 通常放在名词前，表示「新换的、新来的、另一个」（une nouvelle voiture 可以是刚买的二手车）；neuf 放在名词后，表示「刚造出来、未用过的全新状态」（une voiture neuve 刚出厂的新车）。",
+          "formula": [
+            "nouveau + 名词（新换的 / 另一个）vs 名词 + neuf（未用过的全新状态）"
+          ],
+          "ex": [
+            [
+              "Il conduit une {a:nouvelle} voiture, mais ce n'est pas une voiture {a:neuve}.",
+              "他开着一辆新换的车，但这并不是一辆新车。",
+              "nouvelle 前置表「新换的」，neuve 后置表「全新的」"
+            ],
+            [
+              "Nous cherchons un {a:nouvel} appartement dans un immeuble {a:neuf}.",
+              "我们在找一栋新建楼房里的新公寓。",
+              "nouvel 前置且变体，neuf 后置表全新建成"
+            ]
+          ]
+        },
+        {
+          "id": "adj-long-complement-post",
+          "tier": "detail",
+          "group": "近义词与长定语细节",
+          "h": "带补语或修饰成分较长的形容词放名词后",
+          "text": "即便原本属于常前置的短形容词（如 bon、grand、haut、gentil），一旦后面带有介词补语、较长副词修饰，或形容词本身比名词长得多，通常移到名词后面以保持节奏平衡（un séjour bon pour la santé、une maison haute de trois étages、un voisin vraiment très gentil）。",
+          "formula": [
+            "带介词补语或长修饰成分的形容词 → 放名词后（une maison {a:haute de trois étages}）"
+          ],
+          "ex": [
+            [
+              "C'est un séjour {a:bon pour la santé} dans une maison {a:haute de trois étages}.",
+              "这是在三层高房子里一次有益健康的旅居。",
+              "bon、haute 带介词补语 → 改放名词后"
+            ],
+            [
+              "Nous avons un voisin {a:vraiment très gentil} et {a:plein d'humour}.",
+              "我们有一位非常友善且富有幽默感的邻居。",
+              "长修饰语与带补语形容词放名词后"
             ]
           ]
         }
       ],
+      "traps": [],
+      "tagAliases": {
+        "r0": "adj-after-default",
+        "r1": "adj-before-bags",
+        "r2": "adj-meaning-shift",
+        "r3": "adj-dernier-prochain",
+        "r4": "adj-before-elision",
+        "t0": "adj-two-around",
+        "t1": "adj-subjective-front",
+        "t2": "adj-differents-divers"
+      },
       "tables": [
         {
+          "title": "形容词位置速查表",
+          "caption": "这个点最该记住的六行",
+          "role": "quickref",
+          "headers": [
+            "类别",
+            "位置",
+            "例"
+          ],
+          "rows": [
+            [
+              "颜色、形状、国籍、学科类别、分词",
+              "名词后（默认）",
+              "une robe {a:rouge}、un film {a:japonais}、une porte {a:ouverte}"
+            ],
+            [
+              "常用短词（BAGS）与数词 / 序数词",
+              "名词前",
+              "une {a:jolie} librairie、les {a:deux premières} semaines"
+            ],
+            [
+              "双义形容词",
+              "前引申 / 后本义",
+              "un {a:grand} homme（伟人）↔ un homme {a:grand}（高个子）"
+            ],
+            [
+              "dernier / prochain",
+              "日期在后 / 序列在前",
+              "la semaine {a:dernière} ↔ le {a:dernier} métro"
+            ],
+            [
+              "前置形态变化",
+              "元音阳单变体；复数书面 des → de",
+              "un {a:bel} appartement、{p:de} beaux villages"
+            ],
+            [
+              "主观评价提前 / différents & divers",
+              "强调可提前；前无冠表若干",
+              "une {a:excellente} idée；{a:différentes} options ↔ des caractères {a:différents}"
+            ]
+          ]
+        },
+        {
           "title": "位置不同，意思不同",
-          "tag": "r2",
+          "tag": "adj-meaning-shift",
           "headers": [
             "形容词",
             "名词前（引申义）",
@@ -6683,33 +6900,136 @@
       "pitfalls": [
         {
           "wrong": "Elle porte une rouge jolie robe.",
-          "right": "Elle porte une jolie robe rouge.",
-          "why": "按中文「一条漂亮的红裙子」把两个形容词都放在前面。BAGS 类的 jolie 在前，颜色 rouge 在后，可以一前一后夹住名词。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Des différentes personnes m'ont posé la question.",
-          "right": "Différentes personnes m'ont posé la question.",
-          "why": "différents、divers 放在名词前、表示「若干、各种」时，本身就起限定词作用，不再加 des。",
-          "tag": "t2"
+          "right": "Elle porte une {a:jolie} robe {a:rouge}.",
+          "why": "按中文「一条漂亮的红裙子」把两个形容词都放在前面。BAGS 类的 jolie 在前，颜色 rouge 在后，一前一后夹住名词。",
+          "tag": "adj-two-around"
         },
         {
           "wrong": "Victor Hugo est un homme grand de la littérature française.",
           "right": "Victor Hugo est un {a:grand} homme de la littérature française.",
-          "why": "「伟大的人」要把 grand 放在名词前；放在后面只是说他个子高。",
-          "tag": "r2"
+          "why": "修饰人表「伟大」时要把 grand 放在名词前；放在后面只是说他身材高大。",
+          "tag": "adj-meaning-shift"
         },
         {
           "wrong": "Ils ont acheté un beau appartement.",
           "right": "Ils ont acheté un {a:bel} appartement.",
-          "why": "元音开头的阳性单数名词前，beau 要变成 bel，否则两个元音相撞。",
-          "tag": "r4"
+          "why": "元音开头的阳性单数名词前，beau 要改写为 bel，避免两个元音直接相撞。",
+          "tag": "adj-before-elision"
+        },
+        {
+          "wrong": "Des différentes personnes m'ont posé la question.",
+          "right": "{a:Différentes} personnes m'ont posé la question.",
+          "why": "différents、divers 放在名词前表示「若干、各种」时，本身起限定词作用，不再加 des。",
+          "tag": "adj-differents-divers"
         }
       ],
-      "exceptions": [
-        "已经成为一个词的「形容词 + 名词」复数仍用 des：des jeunes gens、des petits pois、des grands-parents。",
-        "主观评价形容词可以提前加强语气：une excellente idée、un magnifique paysage、une incroyable histoire。",
-        "nouveau（新换的）放名词前，neuf（全新的）放名词后：une nouvelle voiture / une voiture neuve。"
+      "pairs": [
+        {
+          "a": "C'est un grand homme.",
+          "b": "C'est un homme grand.",
+          "d": "grand 放在名词前多表引申义「伟人」，放在名词后表本义「身材高大的男人」",
+          "tag": "adj-meaning-shift"
+        },
+        {
+          "a": "Il a beaucoup plu le mois dernier.",
+          "b": "Il a beaucoup plu le dernier mois.",
+          "d": "dernier 放在名词后指日期「上个月」，放在名词前指某个时间序列里的「最后一个月」",
+          "tag": "adj-dernier-prochain"
+        },
+        {
+          "a": "On y trouve des jardins magnifiques.",
+          "b": "On y trouve de magnifiques jardins.",
+          "d": "复数形容词放在名词后保留 des；提到名词前加强语气时，规范书面语里 des 变成 de",
+          "tag": "adj-before-des-to-de"
+        },
+        {
+          "a": "J'ai consulté des spécialistes différents.",
+          "b": "J'ai consulté différents spécialistes.",
+          "d": "différents 放在名词后须带冠词，意为「彼此不同的」；放在名词前不带冠词，意为「若干、各种」",
+          "tag": "adj-differents-divers"
+        }
+      ],
+      "drillPatches": [
+        { "match": "Elle porte une robe rouge.", "g": "adj-after-default" },
+        { "match": "L'architecte a installé des miroirs ronds dans le hall d'entrée.", "g": "adj-after-default" },
+        { "match": "Ce festival projette surtout des films japonais en version originale.", "g": "adj-after-default" },
+        { "match": "La mairie souhaite transformer des bâtiments abandonnés en logements sociaux.", "g": "adj-after-default" },
+        { "match": "Cette librairie possède un rayon consacré à la littérature contemporaine.", "g": "adj-after-default" },
+        { "match": "Au salon du livre, j'ai assisté à une scientifique conférence sur le climat.", "g": "adj-after-default" },
+        { "match": "Les archéologues ont découvert une statue romaine enfouie sous la place.", "g": "adj-after-default" },
+        { "match": "Mes amis viennent d'ouvrir une jolie librairie dans le centre-ville.", "g": "adj-before-bags" },
+        { "match": "À la gare, elle tirait une grosse valise remplie de livres.", "g": "adj-before-bags" },
+        { "match": "Mes deux sœurs sont nées le même jour, à trois ans d'intervalle.", "g": "adj-before-bags" },
+        { "match": "Pendant les deux premières semaines de son stage, Nadia a surtout observé l'équipe.", "g": "adj-before-bags" },
+        { "match": "Ce modèle ne me convient pas ; pourriez-vous me montrer une autre couleur ?", "g": "adj-before-bags" },
+        { "match": "Nous avons réservé une table dans un restaurant bon près du théâtre.", "g": "adj-before-bags" },
+        { "match": "C'est déjà la troisième fois que ce train arrive avec trente minutes de retard.", "g": "adj-before-bags" },
+        { "match": "J'ai lu les deux premiers chapitres de ce roman en une soirée.", "g": "adj-before-bags" },
+        { "match": "Victor Hugo est un grand écrivain du XIXe siècle.", "g": "adj-meaning-shift" },
+        { "match": "C'est mon ancien professeur : j'étais son élève il y a dix ans.", "g": "adj-meaning-shift" },
+        { "match": "Je l'ai vu de mes propres yeux.", "g": "adj-meaning-shift" },
+        { "match": "Le pauvre homme a tout perdu dans l'incendie.", "g": "adj-meaning-shift" },
+        { "match": "C'est la seule solution possible.", "g": "adj-meaning-shift" },
+        { "match": "Dans ce quartier très touristique, on trouve surtout des restaurants chers où l'on attend longtemps.", "g": "adj-meaning-shift" },
+        { "match": "Léo veut tout comprendre et pose sans arrêt des questions sur les étoiles et les volcans : c'est un enfant curieux.", "g": "adj-meaning-shift" },
+        { "match": "Dans cette vallée, on peut visiter des églises anciennes où l'on célèbre encore la messe chaque dimanche.", "g": "adj-meaning-shift" },
+        { "match": "Dans cette métropole, l'écart se creuse entre les quartiers riches et les quartiers pauvres.", "g": "adj-meaning-shift" },
+        { "match": "Avant de commencer à cuisiner, assure-toi d'avoir une planche propre pour couper les légumes.", "g": "adj-meaning-shift" },
+        { "match": "Pendant les fêtes de fin d'année, cette association organise des repas pour des personnes seules.", "g": "adj-meaning-shift" },
+        { "match": "Mon cousin mesure un mètre quatre-vingt-quinze : c'est un grand homme qui doit toujours se baisser pour passer les portes.", "g": "adj-meaning-shift" },
+        { "match": "Je t'écris de Lisbonne, mon cher ami, pour te donner de mes nouvelles.", "g": "adj-meaning-shift" },
+        { "match": "C'est une curieuse coïncidence : nous sommes nés dans la même petite ville !", "g": "adj-meaning-shift" },
+        { "match": "J'ai enfin ma propre chambre.", "g": "adj-meaning-shift" },
+        { "match": "Nous nous sommes vus la semaine dernière.", "g": "adj-dernier-prochain" },
+        { "match": "Dépêche-toi, c'est le dernier métro !", "g": "adj-dernier-prochain" },
+        { "match": "Cette année nous sommes allés en Grèce, et nous irons en Norvège l'année prochaine.", "g": "adj-dernier-prochain" },
+        { "match": "Descendez à la prochaine station, puis prenez la sortie numéro deux.", "g": "adj-dernier-prochain" },
+        { "match": "Ne me raconte pas la fin de ce livre : je n'ai pas encore lu le dernier chapitre.", "g": "adj-dernier-prochain" },
+        { "match": "La conférence internationale sur l'énergie aura lieu le prochain mois à Genève.", "g": "adj-dernier-prochain" },
+        { "match": "Pendant la dernière semaine de notre séjour à Rome, il a fait un temps splendide.", "g": "adj-dernier-prochain" },
+        { "match": "Le forum des métiers aura lieu le mois prochain.", "g": "adj-dernier-prochain" },
+        { "match": "Ils habitent dans un bel appartement.", "g": "adj-before-elision" },
+        { "match": "J'ai un vieil ami qui habite à Lyon.", "g": "adj-before-elision" },
+        { "match": "La municipalité vient d'inaugurer un nouvel hôpital dans le nord de la ville.", "g": "adj-before-elision" },
+        { "match": "Ce guide touristique présente de beaux villages perchés au sommet des collines.", "g": "adj-before-des-to-de", "z": "这本旅游指南介绍一些坐落在山顶上的美丽村庄。" },
+        { "match": "Après cette première réunion, nous avons envisagé d'autres solutions plus réalistes.", "g": "adj-before-des-to-de" },
+        { "match": "Elle a acheté un nouvel ordinateur juste avant la rentrée universitaire.", "g": "adj-before-elision" },
+        { "match": "Au cours de son voyage au Maroc, il a pris de belles photos du désert.", "g": "adj-before-des-to-de" },
+        { "match": "Sur un banc du parc, un vieux homme lisait tranquillement son journal.", "g": "adj-before-elision" },
+        { "match": "Si cet horaire ne vous convient pas, nous pouvons vous proposer des autres créneaux la semaine prochaine.", "g": "adj-before-des-to-de" },
+        { "match": "Nous avons séjourné dans un bel hôtel face à la plage.", "g": "adj-before-elision" },
+        { "match": "Ce professeur donne toujours de bons conseils à ses étudiants.", "g": "adj-before-des-to-de" },
+        { "match": "Près du canal, nous avons découvert un petit café chaleureux où l'on sert des tartes maison.", "g": "adj-two-around" },
+        { "match": "Pour son anniversaire, ses parents lui ont offert une belle montre suisse.", "g": "adj-two-around" },
+        { "match": "Au marché aux puces, elle a trouvé de vieux livres illustrés en très bon état.", "g": "adj-two-around" },
+        { "match": "À l'entrée du parc, un gros chien noir dormait au soleil.", "g": "adj-two-around" },
+        { "match": "En vacances dans le Lot, nous avons visité un village petit médiéval au bord de la rivière.", "g": "adj-two-around" },
+        { "match": "Pour son bureau, elle a choisi une jolie lampe verte en céramique.", "g": "adj-two-around" },
+        { "match": "Ils viennent d'ouvrir un bon restaurant italien dans notre rue.", "g": "adj-two-around" },
+        { "match": "C'est vraiment une excellente nouvelle pour l'ensemble des chercheurs.", "g": "adj-subjective-front" },
+        { "match": "Depuis la terrasse du refuge, on découvre un magnifique panorama sur les sommets enneigés.", "g": "adj-subjective-front" },
+        { "match": "Nous avons goûté un délicieux fromage normand chez un producteur local.", "g": "adj-subjective-front" },
+        { "match": "Quelle merveilleuse surprise de te retrouver ici après tant d'années !", "g": "adj-subjective-front" },
+        { "match": "Tu viens de proposer une excellente idée pour simplifier l'organisation de l'événement.", "g": "adj-subjective-front" },
+        { "match": "Nous avons assisté à un incroyable symphonique concert dans cette cathédrale.", "g": "adj-subjective-front" },
+        { "match": "C'est un magnifique spectacle.", "g": "adj-subjective-front" },
+        { "match": "Avant de choisir cet itinéraire, nous avons comparé différentes options sur la carte.", "g": "adj-differents-divers" },
+        { "match": "La séance du conseil municipal a été reportée pour diverses raisons d'organisation.", "g": "adj-differents-divers" },
+        { "match": "Mes deux frères jumeaux se ressemblent beaucoup, mais ils ont des caractères différents.", "g": "adj-differents-divers" },
+        { "match": "Cette rue piétonne rassemble divers commerces : une boulangerie, une fromagerie et un fleuriste.", "g": "adj-differents-divers", "z": "这条步行街汇集各种各样的商铺：一家面包店、一家奶酪店和一家花店。" },
+        { "match": "Le maire a déjà évoqué ce projet de tramway à des diverses reprises.", "g": "adj-differents-divers" },
+        { "match": "Différents témoins ont confirmé avoir entendu un grand bruit vers minuit.", "g": "adj-differents-divers" },
+        { "match": "J'ai consulté différents guides pour préparer ce voyage.", "g": "adj-differents-divers" },
+        { "match": "J'ai lu un roman policier passionnant.", "g": "adj-two-around" },
+        { "match": "Nous avons acheté une vieille maison normande.", "g": "adj-two-around" },
+        { "match": "C'est un grand homme d'État.", "g": "adj-meaning-shift" },
+        { "match": "Mon ancien professeur habite à Nantes.", "g": "adj-meaning-shift" },
+        { "match": "J'ai pris le dernier train de la journée.", "g": "adj-dernier-prochain" },
+        { "match": "Il a un bel appartement ensoleillé.", "g": "adj-before-elision" },
+        { "match": "Elle a de beaux yeux verts.", "g": "adj-before-des-to-de" },
+        { "match": "Elle porte une jolie robe rouge.", "g": "adj-two-around" },
+        { "match": "C'est une excellente idée.", "g": "adj-subjective-front" },
+        { "match": "Différentes personnes me l'ont dit.", "g": "adj-differents-divers" }
       ]
     },
     "prepositions": {

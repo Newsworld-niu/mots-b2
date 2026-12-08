@@ -35,7 +35,7 @@ import { emptyProgress, sanitizeProgress, type Progress } from "./store.ts";
 
 const grammar = JSON.parse(readFileSync(new URL("../../public/atlas/grammar.json", import.meta.url), "utf8")) as GrammarData;
 const present = grammar.points.find((p) => p.id === "present")!;
-const contraction = grammar.points.find((p) => p.id === "contraction")!;
+const cestIlest = grammar.points.find((p) => p.id === "cest-ilest")!;
 const T0 = 1_750_000_000_000;
 
 test("present is tiered: 21 rules by id in three layers, every rule with two examples of its own", () => {
@@ -81,15 +81,15 @@ test("old r0 / t1 tags of present resolve through its aliases", () => {
 });
 
 test("an indexed point keeps its index tags, labels and sections", () => {
-  assert.deepEqual(tagsOf(contraction).slice(0, 2), ["r0", "r1"]);
-  assert.equal(resolveTag(contraction, "r0"), "r0");
-  assert.equal(findRuleByTag(contraction, "r1"), contraction.rules[1]);
-  assert.equal(sectionForTag(contraction, "r1"), "r1");
-  assert.equal(sectionForTag(contraction, "t0"), "traps");
-  assert.equal(tagTier(contraction, "r0"), undefined);
-  assert.equal(drillTier(contraction, contraction.drills[0]), undefined);
+  assert.deepEqual(tagsOf(cestIlest).slice(0, 2), ["r0", "r1"]);
+  assert.equal(resolveTag(cestIlest, "r0"), "r0");
+  assert.equal(findRuleByTag(cestIlest, "r1"), cestIlest.rules[1]);
+  assert.equal(sectionForTag(cestIlest, "r1"), "r1");
+  assert.equal(sectionForTag(cestIlest, "t0"), "traps");
+  assert.equal(tagTier(cestIlest, "r0"), undefined);
+  assert.equal(drillTier(cestIlest, cestIlest.drills[0]), undefined);
   // no detail filter on an indexed point
-  assert.equal(countMatchingDrills(contraction, {}, [], {}), contraction.drills.length);
+  assert.equal(countMatchingDrills(cestIlest, {}, [], {}), cestIlest.drills.length);
 });
 
 test("« 包含细节题 »: 细节 drills only when asked, a tag filter and the switch are independent", () => {
@@ -134,7 +134,7 @@ test("an old statistic fades into its rule: weak before the rewrite, calm after 
   p = applyPointRound(p, "present", ok(8), "focused", T0 + 2);
   assert.deepEqual(effectiveTagStat(present, p.gramTags, "er-basic"), p.gramTags![tagKey("present", "er-basic")]);
   // an indexed point reads its own statistic only
-  assert.equal(effectiveTagStat(contraction, legacy, "r0"), undefined);
+  assert.equal(effectiveTagStat(cestIlest, legacy, "r0"), undefined);
 });
 
 test("rule-id statistics survive the store's sanitizer; sprints and discourse record them", () => {
@@ -695,4 +695,198 @@ test("futur-anterieur: 细节 drills excluded by default, 课堂补充 t0/r1 ove
   // Sprint answers write canonical semantic keys
   const sprint = applySprintResult(emptyProgress("t"), [{ point: "futur-anterieur", tag: "fa-time-clause", ok: false }], T0);
   assert.deepEqual(sprint.gramTags?.["futur-anterieur|fa-time-clause"], { n: 1, w: 1 });
+});
+
+test("determiner batch (Batch 4): old r/t aliases resolve to rule or pitfall ids and expand their layer", () => {
+  const cases: {
+    id: string;
+    level: "A1" | "B1" | "B2";
+    checks: [oldTag: string, targetId: string, expectedSection: string, expectedTier: "core" | "advanced" | "detail", isPitfall?: boolean][];
+  }[] = [
+    {
+      id: "art-gender",
+      level: "A1",
+      checks: [
+        ["r0", "articles-basic", "articles-basic", "core"],
+        ["r1", "suffix-tendencies", "suffix-tendencies", "core"],
+        ["t0", "exc-age-fem", "exc-age-fem", "advanced"],
+        ["t1", "homonym-gender", "homonym-gender", "advanced"],
+        ["t2", "hidden-gender-l", "hidden-gender-l", "advanced"],
+      ],
+    },
+    {
+      id: "contraction",
+      level: "A1",
+      checks: [
+        ["r0", "a-contract", "a-contract", "core"],
+        ["r1", "de-contract", "de-contract", "core"],
+        ["r2", "partitif-vs-contract", "partitif-vs-contract", "core"],
+        ["t0", "no-raw-a-le-de-le", "a-contract", "core", true],
+        ["t1", "pronoun-no-contract", "pronoun-no-contract", "advanced"],
+        ["t2", "negation-de-vs-contract", "negation-de-vs-contract", "advanced"],
+      ],
+    },
+    {
+      id: "adj-agree",
+      level: "A1",
+      checks: [
+        ["r0", "adj-regular", "adj-regular", "core"],
+        ["r1", "adj-suffix-families", "adj-suffix-families", "core"],
+        ["r2", "adj-bel-nouvel-vieil", "adj-bel-nouvel-vieil", "core"],
+        ["t0", "adj-mixed-gender", "adj-mixed-gender", "core"],
+        ["t1", "adj-color-invar", "adj-color-invar", "advanced"],
+      ],
+    },
+    {
+      id: "partitif",
+      level: "A1",
+      checks: [
+        ["r0", "partitif-forms", "partitif-forms", "core"],
+        ["r1", "negation-de", "negation-de", "core"],
+        ["r2", "preference-def", "preference-def", "core"],
+        ["r3", "zero-article-fixed", "zero-article-fixed", "advanced"],
+        ["t0", "etre-neg-keep", "etre-neg-keep", "advanced"],
+        ["t1", "faire-jouer-partitif", "faire-jouer-partitif", "advanced"],
+        ["t2", "adj-before-plural-de", "adj-before-plural-de", "advanced"],
+        ["t3", "besoin-envie-de", "besoin-envie-de", "advanced"],
+      ],
+    },
+    {
+      id: "pluriel",
+      level: "A1",
+      checks: [
+        ["r0", "pl-regular-sxz", "pl-regular-sxz", "core"],
+        ["r1", "pl-eau-au-eu", "pl-eau-au-eu", "core"],
+        ["r2", "pl-al-aux", "pl-al-aux", "core"],
+        ["r3", "pl-ou-seven-x", "pl-ou-seven-x", "advanced"],
+        ["t0", "pl-fem-adj-regular", "pl-fem-adj-regular", "advanced"],
+        ["t1", "pl-surnames", "pl-surnames", "advanced"],
+        ["t2", "pl-article-sound", "pl-article-sound", "core"],
+      ],
+    },
+    {
+      id: "adj-place",
+      level: "B1",
+      checks: [
+        ["r0", "adj-after-default", "adj-after-default", "core"],
+        ["r1", "adj-before-bags", "adj-before-bags", "core"],
+        ["r2", "adj-meaning-shift", "adj-meaning-shift", "core"],
+        ["r3", "adj-dernier-prochain", "adj-dernier-prochain", "advanced"],
+        ["r4", "adj-before-elision", "adj-before-elision", "advanced"],
+        ["t0", "adj-two-around", "adj-two-around", "core"],
+        ["t1", "adj-subjective-front", "adj-subjective-front", "advanced"],
+        ["t2", "adj-differents-divers", "adj-differents-divers", "advanced"],
+      ],
+    },
+    {
+      id: "accord-pp",
+      level: "B2",
+      checks: [
+        ["r0", "pp-etre-passive", "pp-etre-passive", "core"],
+        ["r1", "pp-avoir-cod", "pp-avoir-cod", "core"],
+        ["r2", "pp-pronominal-cod-coi", "pp-pronominal-cod-coi", "core"],
+        ["t0", "pp-en-invar", "pp-en-invar", "advanced"],
+        ["t1", "pp-fait-inf-invar", "pp-fait-inf-invar", "advanced"],
+        ["t2", "pp-coi-no-agree", "pp-coi-no-agree", "core"],
+        ["t3", "pp-audible-fem", "pp-audible-fem", "advanced"],
+        ["t4", "pp-se-coi-rendre-compte", "pp-pronominal-cod-coi", "core", true],
+      ],
+    },
+    {
+      id: "proportion",
+      level: "B2",
+      checks: [
+        ["r0", "prop-fractions-pct", "prop-fractions-pct", "core"],
+        ["r1", "prop-approx-words", "prop-approx-words", "core"],
+        ["r2", "prop-verb-agree", "prop-verb-agree", "core"],
+        ["r3", "prop-change-de-a", "prop-change-de-a", "core"],
+        ["t0", "prop-plupart-det", "prop-plupart-det", "advanced"],
+        ["t1", "prop-million-vs-mille", "prop-million-vs-mille", "advanced"],
+        ["t2", "prop-change-de-a", "prop-change-de-a", "core"],
+        ["t3", "prop-decimals-format", "prop-decimals-format", "advanced"],
+      ],
+    },
+    {
+      id: "articles-nuances",
+      level: "B2",
+      checks: [
+        ["r0", "art-de-bare-vs-def", "art-de-bare-vs-def", "core"],
+        ["r1", "art-noun-de-noun", "art-noun-de-noun", "core"],
+        ["r2", "art-zero-structures", "art-zero-structures", "core"],
+        ["r3", "art-generic-choice", "art-generic-choice", "core"],
+        ["r4", "art-body-and-price", "art-body-and-price", "advanced"],
+        ["t0", "art-neg-keep", "art-neg-keep", "advanced"],
+        ["t1", "art-besoin-envie-de", "art-besoin-envie-de", "advanced"],
+        ["t2", "art-adj-plural-de", "art-adj-plural-de", "advanced"],
+        ["t3", "art-des-two-origins", "art-des-two-origins", "advanced"],
+      ],
+    },
+  ];
+  for (const { id, level, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, level, id);
+    for (const [oldTag, targetId, expectedSection, expectedTier, isPitfall] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      if (isPitfall) {
+        assert.equal(findPitfallById(pt, oldTag)?.id, targetId, `${id} findPitfallById(${oldTag})`);
+        assert.equal(findRuleByTag(pt, oldTag), undefined, `${id} pitfall alias ${oldTag} should not match a rule directly`);
+      } else {
+        assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+      }
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+});
+
+test("determiner batch runtime: accord-pp 细节 exclusion & named pitfall overlay mapping, proportion dual-alias r3+t2 convergence", () => {
+  const app = grammar.points.find((p) => p.id === "accord-pp")!;
+  const detailCount = app.drills.filter((d) => drillTier(app, d) === "detail").length;
+  assert.equal(detailCount, 2, "accord-pp has 2 inherited detail drills under pp-measure-literal-fig");
+  assert.equal(countMatchingDrills(app, {}, []), app.drills.length - detailCount);
+  assert.equal(countMatchingDrills(app, {}, [], { includeDetail: true }), app.drills.length);
+  for (let seed = 1; seed <= 40; seed++) {
+    for (const d of pickDrills(app, { cards: {} }, 15, seed)) {
+      assert.notEqual(drillTier(app, d), "detail", `detail drill drawn by default: ${d.s}`);
+    }
+  }
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "accord-pp": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-ap111111", drill: mk("Elle s'est rendu compte de son erreur.", [11, 16], "rendu", "t4"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const mapped = withUserGrammar(grammar, overlayProg).points.find((p) => p.id === "accord-pp")!;
+  const added = mapped.drills.at(-1)!;
+  assert.equal(added.g, "pp-se-coi-rendre-compte");
+  assert.equal(matchesFilter(mapped, added, { tag: "t4" }), true);
+  assert.equal(matchesFilter(mapped, added, { tag: "pp-se-coi-rendre-compte" }), true);
+
+  // proportion dual-alias: r3 and t2 both converge onto prop-change-de-a
+  const prop = grammar.points.find((p) => p.id === "proportion")!;
+  const legacy = {
+    [tagKey("proportion", "r3")]: { n: 10, w: 6 },
+    [tagKey("proportion", "t2")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(prop, legacy, "prop-change-de-a"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(prop, legacy, "r3"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(prop, legacy, "t2"), { n: 20, w: 10 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "prop-change-de-a", ok: true }));
+  prog = applyPointRound(prog, "proportion", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "proportion", ok(9), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(prop, prog.gramTags, "prop-change-de-a"), { n: 20, w: 0.5 });
+  prog = applyPointRound(prog, "proportion", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(prop, prog.gramTags, "prop-change-de-a"), { n: 20, w: 0 });
+  const sprint = applySprintResult(emptyProgress("t"), [{ point: "accord-pp", tag: "pp-fait-inf-invar", ok: false }], T0);
+  assert.deepEqual(sprint.gramTags?.["accord-pp|pp-fait-inf-invar"], { n: 1, w: 1 });
 });
