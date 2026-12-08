@@ -58,6 +58,12 @@ const OLD_ART_GENDER_R1 = "词尾能帮助判断大约八成名词的阴阳性�
 const OLD_ADJ_AGREE_R2 = "beau、nouveau、vieux、fou、mou 这五个形容词，放在以元音或哑音 h 开头的阳性单数名词前时，为了连读改用特殊形式：① 五个形式：{a:bel}、{a:nouvel}、{a:vieil}、{a:fol}、{a:mol}（读音和阴性 belle、nouvelle、vieille、folle、molle 相同）：un bel arbre、un nouvel ami、un vieil homme；fol、mol 主要见于书面：un fol espoir、un mol oreiller。② 只看紧挨着的下一个词：un bel homme，但 un beau grand homme（下一个词 grand 是辅音）；嘘音 h 算辅音，所以 un beau héros、un vieux héros，不说 *un bel héros。③ 只限阳性单数、放在名词前：复数恢复 beaux、nouveaux、vieux（de beaux arbres）；形容词放在名词后或作表语时也用普通形式：un homme beau、Cet arbre est beau。";
 const OLD_PARTITIF_R1 = "两种情况下部分冠词和不定冠词（un、une、des）变成 {p:de}（元音前 d'）。Ⓐ 否定：先看否定「否掉了什么」，形成四句对比链——① 绝对否定，数量归零：ne … pas / plus / jamais + de（Je ne bois pas de café）；② 否定的是一个特指对象：定冠词本来就不表数量，保留不变（Je ne bois pas le café que tu as préparé）；③ 动词是 être，否定的是「归类」而不是数量：保留原冠词（Ce n'est pas du café, c'est du thé）；④ 形式上有 ne 却没有把数量归零——限制 {k:ne} … {k:que}（Je ne bois que du café）和对比否定 pas … mais（Je ne bois pas du thé, mais du café）——部分冠词保留。\nⒷ 数量词之后：beaucoup de、trop de、peu de、assez de、un peu de、un kilo de、une bouteille de。这个 de 只是「数量 / 否定标记」，名词前不再加冠词。例外：bien（= beaucoup）后接 du / de la / des，la plupart 后接 des（固定说法 la plupart du temps），都保留冠词：bien du courage、bien des gens、la plupart des étudiants。";
 const OLD_ADJ_PLACE_R2 = "放在前面多是引申义，放在后面是本义：un grand homme（伟人）/ un homme grand（高个子）；un ancien collègue（以前的同事）/ un meuble ancien（古老的家具）；ma propre chambre（我自己的房间）/ une chambre propre（干净的房间）；un pauvre homme（可怜的人）/ un homme pauvre（穷人）；la seule solution（唯一的办法）/ une femme seule（独自一人的女人）；mon cher ami（亲爱的）/ un livre cher（贵的）；un curieux voisin（奇怪的）/ un voisin curieux（好奇的）。";
+/**
+ * Two rule texts from pronoun (Batch 5) points before they became tiered (frozen verbatim from baseline c79c87e6):
+ * kept so the compiler stays tested on « *… » wrong forms inside ①–③ rules and « —— » splitting two example lists.
+ */
+const OLD_POSS_DEM_R0 = "主有形容词放在名词前，性数跟着「被拥有的东西」走，和拥有者是男是女无关：sa sœur 可以是「他的姐姐」，也可以是「她的姐姐」，因为 sœur 是阴性。拥有者只决定人称（我的 mon、你的 ton、他 / 她的 son、我们的 notre、你们的 votre、他们的 leur）。① 读音规则：紧跟在后面的词以元音或哑音 h 开头时，阴性单数的 ma、ta、sa 强制换成 {a:mon}、{a:ton}、{a:son}：mon amie、ton idée、son histoire。看的是紧跟的那个词，所以 mon ancienne école（ancienne 元音开头），但 ma nouvelle école。嘘音 h 不连诵，照常用 ma / sa：ma honte、sa hausse。② leur 只有单复两种：{a:leur} + 单数名词，{a:leurs} + 复数名词；它不分阴阳，永远没有 *leure、*leures。③ 身体部位：归属已经由主语或代词说清楚时，法语用定冠词而不用主有形容词：J'ai mal à la tête、Il lève la main、Elle s'est cassé le bras；只有加了修饰语或可能产生歧义时才用主有形容词（Il a levé sa main blessée）。";
+const OLD_TONIQUES_R3 = "两类「à + 人」不用间接宾语代词 lui / leur（放在动词前），而必须用 {p:à} + 重读代词（放在动词后）：① être à 表示归属：Ce livre est à moi、C'est à eux。② 一批动词的「à + 人」不能变成 lui / leur：penser à、songer à、tenir à、faire attention à、s'intéresser à、s'habituer à、se fier à、avoir affaire à——Je pense à elle（不说 *Je lui pense）、Il tient à eux、Fais attention à lui。代词式动词（s'intéresser、s'habituer、se fier）全部属于这一类。对象是物或事时用 y：J'y pense、Je m'y habitue。对比：parler à、téléphoner à、répondre à、plaire à、donner à 可以用 lui / leur：Je lui parle。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -100,8 +106,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105) = 512
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 512);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117) = 595
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 595);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -162,13 +168,14 @@ test("proof A fails on a changed leaf, a dropped Chinese word, a repeated leaf o
 test("no guessed right form: a wrong form never becomes a correction, its sentence keeps it as « *… »", () => {
   for (const { id, r } of derived) assert.ok(!blocksOf(r.sections).some((b) => b.kind === "correction"), `${id}: a derived correction`);
   const rules: [string, GrammarRule][] = [
-    ...["place-prep#r1", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "poss-dem#r0", "mots-confondus#r3"].map(
+    ...["place-prep#r1", "nombres-temps#r1", "passif#r1", "passif-autres#r3", "mots-confondus#r3"].map(
       (id) => [id, rule(id)] as [string, GrammarRule],
     ),
     ["old present#r1", derivedRule(OLD_PRESENT_R1)],
     ["old imperatif#r2", derivedRule(OLD_IMPERATIF_R2)],
     ["old adj-agree#r2", derivedRule(OLD_ADJ_AGREE_R2)],
     ["old contraction#r0", derivedRule(OLD_CONTRACTION_R0)],
+    ["old poss-dem#r0", derivedRule(OLD_POSS_DEM_R0)],
   ];
   for (const [id, r] of rules) {
     const wrongs = [...r.text.matchAll(/\*[\p{Script=Latin}{]/gu)].length;
@@ -213,8 +220,8 @@ test("French-only leaves: no Chinese, a real French word, never a formula of pla
     }
 });
 
-test("toniques#r3: the verbs before « —— » and the examples after it are two lists, each note on its own example", () => {
-  const r = rule("toniques#r3");
+test("old toniques#r3: the verbs before « —— » and the examples after it are two lists, each note on its own example", () => {
+  const r = derivedRule(OLD_TONIQUES_R3);
   const lists = blocksOf(r.sections).flatMap((b) => (b.kind === "examples" ? [b.items.map((x) => (typeof x === "string" ? { fr: x } : x))] : []));
   const verbs = lists.find((l) => l.some((x) => x.fr === "avoir affaire à"));
   const examples = lists.find((l) => l.some((x) => x.fr === "Je pense à elle"));

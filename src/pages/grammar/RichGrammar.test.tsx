@@ -108,6 +108,8 @@ const OLD_PC_IMPARFAIT_R4 = "两个时态还有几种常考的特殊用法。未
 const OLD_CONDITIONNEL_R1 = "条件式现在时最常见的用法：① 礼貌与缓和：把 vouloir、pouvoir、aimer、avoir 放进条件式，请求显得委婉（Je {v:voudrais}…、Pourriez-vous… ?、Auriez-vous l'heure ?），比直陈式 Je veux…、Avez-vous… ? 客气得多。② 建议和劝告：tu devrais、vous pourriez。③ 假设的结果：{k:si} + 未完成过去时，主句用条件式现在时，表示现在不真实或不太可能的事；si 后面本身绝不用条件式。④ 过去中的将来：主句是过去时，从句里「将会发生」的事用条件式现在时（Il a dit qu'il viendrait）。这里没有任何假设，只是把将来时搬进过去的视角，不要和 ③ 混为一谈。";
 /** The old partitif r1 (frozen verbatim from baseline 852004b6): Ⓐ step list followed by Ⓑ standalone paragraph. */
 const OLD_PARTITIF_R1 = "两种情况下部分冠词和不定冠词（un、une、des）变成 {p:de}（元音前 d'）。Ⓐ 否定：先看否定「否掉了什么」，形成四句对比链——① 绝对否定，数量归零：ne … pas / plus / jamais + de（Je ne bois pas de café）；② 否定的是一个特指对象：定冠词本来就不表数量，保留不变（Je ne bois pas le café que tu as préparé）；③ 动词是 être，否定的是「归类」而不是数量：保留原冠词（Ce n'est pas du café, c'est du thé）；④ 形式上有 ne 却没有把数量归零——限制 {k:ne} … {k:que}（Je ne bois que du café）和对比否定 pas … mais（Je ne bois pas du thé, mais du café）——部分冠词保留。\nⒷ 数量词之后：beaucoup de、trop de、peu de、assez de、un peu de、un kilo de、une bouteille de。这个 de 只是「数量 / 否定标记」，名词前不再加冠词。例外：bien（= beaucoup）后接 du / de la / des，la plupart 后接 des（固定说法 la plupart du temps），都保留冠词：bien du courage、bien des gens、la plupart des étudiants。";
+/** The old double-pronoms r0 (frozen verbatim from baseline c79c87e6): three plain paragraphs without a broken list. */
+const OLD_DOUBLE_PRONOMS_R0 = "两个宾语代词同时放在动词前时，按固定的五栏顺序排列：第一栏 me / te / se / nous / vous → 第二栏 le / la / les → 第三栏 lui / leur → 第四栏 y → 第五栏 en。\n实际上常用的组合是：一二人称 + le / la / les（il me le donne）、le / la / les + lui / leur（je le lui donne）、任一代词 + en（je lui en parle、il m'en donne）。\n禁用组合：第一栏（me、te、se、nous、vous）不能和第三栏（lui、leur）同时放在动词前。这时保留直接宾语代词，把间接宾语改成「{p:à} + 重读代词」放到动词后：Il m'a présenté à elle，不说 *Il me lui a présenté。";
 
 test("a ①–⑤ rule (the old present r0) keeps its summary out of the last step", () => {
   const b = ruleBodyParts(OLD_PRESENT_R0);
@@ -142,8 +144,8 @@ test("a rule with Ⓐ/Ⓑ sections (the old partitif r1) keeps « Ⓑ 数量词�
   assert.ok(b[2].kind === "para" && /^Ⓑ 数量词之后/.test(b[2].text));
 });
 
-test("real rules: double-pronoms r0 is paragraphs, no broken list; place-prep r0 bold sub-heads never cut a bracket", () => {
-  assert.ok(shape("double-pronoms", 0).every((b) => b.kind === "para"));
+test("real rules: the old double-pronoms r0 is paragraphs, no broken list; place-prep r0 bold sub-heads never cut a bracket", () => {
+  assert.ok(ruleBodyParts(OLD_DOUBLE_PRONOMS_R0).every((b) => b.kind === "para"));
   const b = shape("place-prep", 0);
   assert.deepEqual(kinds(b), ["lead", "steps:5"]);
   const steps = b[1].kind === "steps" ? b[1].steps : [];

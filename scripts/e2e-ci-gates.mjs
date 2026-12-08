@@ -986,7 +986,7 @@ try {
     await pageG.evaluate(() => navigator.serviceWorker?.ready);
     await ctxGram.setOffline(true);
     await pageG.reload({ waitUntil: "domcontentloaded" });
-    await pageG.waitForSelector("#gram-sec-r1", { timeout: 10000 });
+    await pageG.waitForSelector("#gram-sec-dp-imperatif-aff", { timeout: 10000 });
     const offlineTitle = await pageG.locator("h1.gram-title").innerText();
     assertCheck("Suite D: offline full reload of #/grammar?p=double-pronoms&section=r1 succeeds from SW cache", offlineTitle.includes("两个宾语代词"), offlineTitle);
     await ctxGram.setOffline(false);
