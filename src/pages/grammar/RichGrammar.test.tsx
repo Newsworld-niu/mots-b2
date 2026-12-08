@@ -719,7 +719,7 @@ test("proof B fails on a lost space, a mark shown as plain text, or a mark of th
   };
   assert.equal(verifyRenderedBijection(undefined, sections, shown(fresh())), null);
   // a real rule, too
-  const art = derivedRules.find((x) => x.id === "causatif#r0")!.r;
+  const art = derivedRules.find((x) => x.id === "contraction#r3")!.r;
   cleanup();
   assert.equal(verifyRenderedBijection(art.lead, art.sections!, shown(render(<RuleBody text={art.text} lead={art.lead} sections={art.sections} />).container)), null);
   // 1. « les amis » read as « lesamis »: the space before the mark dropped
@@ -754,7 +754,7 @@ test("plain-text fallback: a point without sections (an older grammar.json) read
   const { AtlasContext } = await import("../../atlas/context");
   const { evictingAtlas } = await import("../../test-atlas");
   const atlas = evictingAtlas([]).atlas;
-  const point = data.points.find((p) => p.id === "causatif")!;
+  const point = data.points.find((p) => p.format !== "tiered" && p.rules.filter((r) => r.sections).length >= 3)!;
   const bare: GrammarPoint = { ...point, rules: point.rules.map(({ lead: _lead, sections: _sections, ...r }) => r) };
   const { container } = render(
     <AtlasContext.Provider value={atlas}>
@@ -779,5 +779,13 @@ test("plain-text fallback: a point without sections (an older grammar.json) read
   );
   assert.ok(structured.querySelectorAll(".gram-rule-body.is-structured").length >= 3);
   assert.ok(structured.querySelector(".gram-blk-ex .gram-blk-fr[lang='fr']"));
-  assert.ok(structured.querySelector(".gram-blk-note.is-tip"));
+  cleanup();
+  // verify tip-note rendering on a tiered point with a derived tip note (contraction#pronoun-no-contract)
+  const contraction = data.points.find((p) => p.id === "contraction")!;
+  const { container: withTip } = render(
+    <AtlasContext.Provider value={atlas}>
+      <PointView data={data} point={contraction} section="pronoun-no-contract" onStart={() => {}} />
+    </AtlasContext.Provider>,
+  );
+  assert.ok(withTip.querySelector(".gram-blk-note.is-tip"));
 });

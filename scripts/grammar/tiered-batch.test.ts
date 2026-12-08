@@ -4,7 +4,8 @@
  * batch 3 (tense-b2: cond-passe, futur-anterieur, subj-indicatif, subj-passe, participe-present, infinitif, passe-simple),
  * batch 4 (determiner: art-gender, contraction, adj-agree, partitif, pluriel, adj-place, accord-pp, proportion, articles-nuances),
  * batch 5 (pronoun: poss-dem, toniques, pronoms-objet, y-en, pronominaux, relatifs, double-pronoms, indefinis, relatifs-composes),
- * and batch 6 (syntax-1: negation, cest-ilest, passif, interrogation, restriction, passif-autres, negation-nuances).
+ * batch 6 (syntax-1: negation, cest-ilest, passif, interrogation, restriction, passif-autres, negation-nuances),
+ * and batch 7 (syntax-2: mise-en-relief, nominalisation, impersonnel, causatif, registre-inversion).
  * Checks tiered invariants, strict attachment, drill drop rate <= 10%, absolute-word whitelist, cross-point consistency,
  * and every conjugation/morphological table cell in public/atlas/grammar.json directly against public/atlas/conj.json,
  * conjugation helpers (agree, imperatifForm, participePresentForm, isAspiratedH, startsWithFrenchVowel),
@@ -26,7 +27,10 @@ const readJson = (p: string) => JSON.parse(readFileSync(resolve(ROOT, p), "utf8"
 
 const grammar: GrammarData = readJson("public/atlas/grammar.json");
 const conj: Record<string, ConjVerb> = readJson("public/atlas/conj.json").verbs;
-const baselinePoints: { id: string; rules: unknown[]; traps: unknown[] }[] = readJson("data/grammar/points.json").points;
+const baselinePoints: { id: string; rules: unknown[]; traps: unknown[] }[] = [
+  ...readJson("data/grammar/points.json").points,
+  ...readJson("data/grammar/new-points.json").points,
+];
 const enrichA1A2: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data/grammar/enrich/a1-a2.json").points;
 const enrichB1: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data/grammar/enrich/b1.json").points;
 const enrichB2: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data/grammar/enrich/b2.json").points;
@@ -4597,4 +4601,511 @@ test("syntax-1 quality guards: absolute wording whitelist, no raw ** or ①-⑩,
   assert.ok(pointOf("subj-indicatif").rules.some((r) => r.id === "mood-neg-inv-opinion") && pointOf("negation-nuances").rules.some((r) => r.id === "nn-ne-expletif-subj"));
   const matIds = new Set((grammar.matrices ?? []).map((m) => m.id));
   assert.ok(matIds.has("mat-passif-causatif") && matIds.has("mat-cest-ilest"), "reference matrices mat-passif-causatif & mat-cest-ilest must exist");
+});
+
+// ---------------- Batch 7 (syntax-2) ----------------
+
+const BATCH_7 = [
+  "mise-en-relief",
+  "nominalisation",
+  "impersonnel",
+  "causatif",
+  "registre-inversion",
+] as const;
+
+for (const id of BATCH_7) {
+  test(`syntax-2 (${id}): tiered structure, B2 syntax, strict attachment, 1 quickref, 3 tiers, unique examples, drop <= 10%, alias drill guard`, () => {
+    const p = pointOf(id);
+    const base = baselinePoints.find((x) => x.id === id)!;
+    assert.ok(base, `${id}: missing baseline point`);
+    assert.equal(p.format, "tiered");
+    assert.equal(p.category, "syntax");
+    assert.equal(p.level, "B2");
+    assert.deepEqual(checkTieredPoint(p, { rules: base.rules.length, traps: base.traps.length }), []);
+    assert.deepEqual(checkTieredDrills(p, p.drills), []);
+
+    // motto <= 60 chars, decide 2..6 steps, no {} in walk.s or pairs[].a/b
+    assert.ok(p.motto && p.motto.length <= 60 && stripMarks(p.motto).length <= 60, `${id}: motto length > 60`);
+    assert.ok(p.decide && p.decide.length >= 2 && p.decide.length <= 6, `${id}: decide step count out of [2, 6]`);
+    if (p.walk?.s) assert.doesNotMatch(p.walk.s, /[{}]/, `${id}: walk.s contains brace marks`);
+    for (const pr of p.pairs ?? []) {
+      assert.doesNotMatch(pr.a, /[{}]/, `${id}: pair.a contains brace marks`);
+      assert.doesNotMatch(pr.b, /[{}]/, `${id}: pair.b contains brace marks`);
+    }
+
+    // exactly 1 quickref table
+    const quickrefs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(quickrefs.length, 1, `${id}: expected 1 quickref table, got ${quickrefs.length}`);
+
+    // strict attachment: every non-quickref table, pitfall, and pair hangs under a concrete rule id
+    const ruleIds = new Set(p.rules.map((r) => r.id));
+    for (const t of p.tables ?? []) {
+      if (t.role !== "quickref") {
+        assert.ok(t.tag && ruleIds.has(t.tag), `${id}: table « ${t.title} » must attach to a rule id via tag`);
+      }
+    }
+    for (const pf of p.pitfalls ?? []) {
+      assert.ok(pf.tag && ruleIds.has(pf.tag), `${id}: pitfall « ${pf.wrong} » must attach to a rule id via tag`);
+    }
+    for (const pr of p.pairs ?? []) {
+      assert.ok(pr.tag && ruleIds.has(pr.tag), `${id}: pair « ${pr.a} » must attach to a rule id via tag`);
+    }
+
+    // every tagAliases target must carry >= 1 drill (no 0-drill zombie target)
+    for (const [alias, target] of Object.entries(p.tagAliases ?? {})) {
+      const count = p.drills.filter((d) => d.g === target).length;
+      assert.ok(count >= 1, `${id}: tagAlias ${alias} -> ${target} has 0 drills`);
+    }
+
+    // all 3 tiers non-empty, no ①-⑩ in rule text, >= 2 unique examples per rule
+    for (const tier of GRAMMAR_TIERS) {
+      assert.ok(p.rules.some((r) => r.tier === tier), `${id}: tier ${tier} is empty`);
+    }
+    const seenEx = new Set<string>();
+    for (const r of p.rules) {
+      assert.doesNotMatch(r.text, /[①-⑩]/, `${id} ${r.id}: circled number in rule text`);
+      assert.ok(r.ex.length >= 2, `${id} ${r.id}: needs >= 2 examples`);
+      for (const ex of r.ex) {
+        const plain = stripMarks(ex[0]).trim();
+        assert.ok(!seenEx.has(plain), `${id}: duplicate example « ${plain} »`);
+        seenEx.add(plain);
+      }
+    }
+
+    // drop rate <= 10% computed from enrich/b2.json drillPatches
+    const patches = enrichB2[id]?.drillPatches ?? [];
+    assert.ok(patches.length > 0, `${id}: missing drillPatches`);
+    const dropped = patches.filter((x) => x.drop === true).length;
+    const origCount = patches.length;
+    assert.equal(p.drills.length, origCount - dropped, `${id}: kept drills should equal patches - dropped`);
+    assert.ok(dropped <= Math.floor(origCount * 0.1), `${id}: dropped ${dropped}/${origCount} exceeds 10%`);
+  });
+}
+
+test("syntax-2 tables vs conj.json & Lexique383: mise-en-relief, nominalisation, impersonnel, causatif, registre-inversion", () => {
+  const avoir = conjByInf("avoir");
+  const etre = conjByInf("être");
+  const faire = conjByInf("faire");
+  const falloir = conjByInf("falloir");
+  const valoir = conjByInf("valoir");
+  const suffire = conjByInf("suffire");
+  const agir = conjByInf("agir");
+
+  // 1. mise-en-relief (2 tables)
+  const mr = pointOf("mise-en-relief");
+  assert.equal(mr.tables!.length, 2);
+  const mrQr = mr.tables!.find((t) => t.role === "quickref" && t.title === "强调句型速查表")!;
+  assert.ok(mrQr);
+  assert.equal(mrQr.rows.length, 7);
+  assert.equal(stripMarks(mrQr.rows[0][2]), `C'est lui qui ${avoir.f.pres[2]} ${conjByInf("gagner").pp}.`);
+  assert.equal(stripMarks(mrQr.rows[1][2]), `C'est en 2010 que je ${etre.f.pres[0]} ${conjByInf("arriver").pp}.`);
+  assert.equal(stripMarks(mrQr.rows[2][2]), `C'est de lui que je ${conjByInf("parler").f.pres[0]}.`);
+  assert.equal(stripMarks(mrQr.rows[3][2]), `Ce que je ${conjByInf("vouloir").f.pres[0]}, c'est la vérité.`);
+  assert.equal(stripMarks(mrQr.rows[4][2]), `Ce dont j'${avoir.f.pres[0]} besoin, c'est de repos.`);
+  assert.equal(stripMarks(mrQr.rows[5][2]), `Ce film, je l'${avoir.f.pres[0]} déjà ${conjByInf("voir").pp}.`);
+  assert.equal(stripMarks(mrQr.rows[6][2]), `Voilà une heure que j'${conjByInf("attendre").f.pres[0]}.`);
+
+  const mrCe = mr.tables!.find((t) => t.title === "ce qui / ce que / ce dont / ce à quoi 揭晓对照表")!;
+  assert.ok(mrCe);
+  assert.equal(mrCe.rows.length, 4);
+  assert.equal(stripMarks(mrCe.rows[0][3]), `Ce qui ${conjByInf("compter").f.pres[2]}, c'est la clarté.`);
+  assert.equal(stripMarks(mrCe.rows[1][3]), `Ce qu'il ${conjByInf("chercher").f.pres[2]}, c'est un emploi stable.`);
+  assert.equal(stripMarks(mrCe.rows[2][3]), `Ce dont nous ${conjByInf("manquer").f.pres[3]}, c'est de temps.`);
+  assert.equal(stripMarks(mrCe.rows[3][3]), `Ce à quoi je ${conjByInf("penser").f.pres[0]}, c'est (à) mes vacances.`);
+
+  // 2. nominalisation (4 tables) — verify every cited noun gender & verb infinitive against Lexique383
+  const nom = pointOf("nominalisation");
+  assert.equal(nom.tables!.length, 4);
+  const nomPairs: readonly [string, "m" | "f"][] = [
+    ["construction", "f"],
+    ["décision", "f"],
+    ["ouverture", "f"],
+    ["promenade", "f"],
+    ["changement", "m"],
+    ["nettoyage", "m"],
+    ["départ", "m"],
+    ["découverte", "f"],
+    ["baisse", "f"],
+    ["beauté", "f"],
+    ["lenteur", "f"],
+    ["solitude", "f"],
+    ["optimisme", "m"],
+    ["réalisme", "m"],
+    ["rénovation", "f"],
+    ["suppression", "f"],
+    ["développement", "m"],
+    ["ralentissement", "m"],
+    ["chauffage", "m"],
+    ["éclairage", "m"],
+    ["signature", "f"],
+    ["fermeture", "f"],
+    ["glissade", "f"],
+    ["rareté", "f"],
+    ["originalité", "f"],
+    ["simplicité", "f"],
+    ["faiblesse", "f"],
+    ["richesse", "f"],
+    ["sécheresse", "f"],
+    ["tolérance", "f"],
+    ["absence", "f"],
+    ["patience", "f"],
+    ["douceur", "f"],
+    ["inquiétude", "f"],
+    ["jalousie", "f"],
+    ["individualisme", "m"],
+    ["change", "m"],
+    ["essai", "m"],
+    ["essayage", "m"],
+    ["arrêt", "m"],
+    ["arrestation", "f"],
+    ["arrivée", "f"],
+    ["arrivage", "m"],
+    ["exposé", "m"],
+    ["exposition", "f"],
+    ["montée", "f"],
+    ["montage", "m"],
+  ];
+  for (const [noun, g] of nomPairs) assertNom(noun, g, "s", `nominalisation table noun ${noun}`);
+  const nomTblText = nom.tables!.map((t) => t.rows.flat().map(stripMarks).join(" ")).join(" ");
+  for (const [noun] of nomPairs) assert.ok(nomTblText.includes(noun), `nominalisation tables should cite ${noun}`);
+
+  // 3. impersonnel (2 tables) — verify quickref & 3-verb conjugation table against conj.json
+  const imp = pointOf("impersonnel");
+  assert.equal(imp.tables!.length, 2);
+  const impQr = imp.tables!.find((t) => t.role === "quickref" && t.title === "无人称结构速查表")!;
+  assert.ok(impQr);
+  assert.equal(impQr.rows.length, 10);
+  assert.equal(stripMarks(impQr.rows[1][3]), `Il ${falloir.f.pres[2]} du temps.`);
+  assert.equal(stripMarks(impQr.rows[2][3]), `Il ${valoir.f.pres[2]} mieux attendre.`);
+  assert.equal(stripMarks(impQr.rows[3][3]), `Il ${suffire.f.pres[2]} d'un clic.`);
+  assert.equal(stripMarks(impQr.rows[4][3]), `Il s'${agir.f.pres[2]} d'être prudent.`);
+  assert.equal(stripMarks(impQr.rows[5][3]), `Il ${conjByInf("rester").f.pres[2]} deux places.`);
+  assert.equal(stripMarks(impQr.rows[6][3]), `Il est probable qu'il ${conjByInf("venir").f.fut[2]}.`);
+  assert.equal(stripMarks(impQr.rows[7][3]), `Il ${conjByInf("sembler").f.pres[2]} qu'il ${avoir.f.subj[2]} raison.`);
+  assert.equal(stripMarks(impQr.rows[8][3]), `Il ${conjByInf("paraître").f.pres[2]} qu'il ${etre.f.pres[2]} malade.`);
+  assert.equal(stripMarks(impQr.rows[9][3]), `Il ${etre.f.pres[2]} interdit de fumer.`);
+
+  const imp3 = imp.tables!.find((t) => t.title === "falloir / valoir mieux / suffire 时态与搭配表")!;
+  assert.ok(imp3);
+  assert.equal(imp3.tag, "imp-faut-vaut-suffit");
+  assert.equal(imp3.rows.length, 3, "imp-faut-vaut-suffit table must contain only falloir / valoir mieux / suffire");
+  assert.equal(
+    stripMarks(imp3.rows[0][1]),
+    `il ${falloir.f.imp[2]} / ${falloir.f.fut[2]} / ${falloir.f.cond[2]} / ${avoir.f.pres[2]} ${falloir.pp} / qu'il ${falloir.f.subj[2]}`,
+  );
+  assert.equal(stripMarks(imp3.rows[0][3]), "il faut que + 虚拟式");
+  assert.equal(
+    stripMarks(imp3.rows[1][1]),
+    `il ${valoir.f.imp[2]} / ${valoir.f.fut[2]} / ${valoir.f.cond[2]} mieux / ${avoir.f.pres[2]} mieux ${valoir.pp} / qu'il ${valoir.f.subj[2]} mieux`,
+  );
+  assert.equal(stripMarks(imp3.rows[1][3]), "il vaut mieux que + 虚拟式");
+  assert.equal(
+    stripMarks(imp3.rows[2][1]),
+    `il ${suffire.f.imp[2]} / ${suffire.f.fut[2]} / ${suffire.f.cond[2]} / ${avoir.f.pres[2]} ${suffire.pp} / qu'il ${suffire.f.subj[2]}`,
+  );
+  assert.equal(stripMarks(imp3.rows[2][3]), "il suffit que + 虚拟式");
+
+  // 4. causatif (3 tables) — verify conj.json verbs, clitic order, and pp agreements
+  const caus = pointOf("causatif");
+  assert.equal(caus.tables!.length, 3);
+  const causQr = caus.tables!.find((t) => t.role === "quickref" && t.title === "使役与感官结构速查表")!;
+  assert.ok(causQr);
+  assert.equal(causQr.rows.length, 6);
+  assert.equal(stripMarks(causQr.rows[0][3]), `Le prof ${faire.f.pres[2]} travailler ses élèves.`);
+  assert.equal(stripMarks(causQr.rows[1][3]), `Je le lui ${faire.f.pres[0]} lire.`);
+  assertCliticOrder("le lui", "pre", "causatif qr R1");
+  assert.equal(stripMarks(causQr.rows[2][3]), `Je l'${avoir.f.pres[0]} ${faire.pp} réparer.`);
+  assert.equal(stripMarks(causQr.rows[3][3]), `Elle s'${etre.f.pres[2]} ${faire.pp} couper les cheveux.`);
+  assert.equal(stripMarks(causQr.rows[4][3]), `Je les ${avoir.f.pres[0]} ${conjByInf("laisser").pp} partir.`);
+  assert.equal(stripMarks(causQr.rows[5][3]), `Les chanteuses que j'${avoir.f.pres[0]} ${agree(conjByInf("entendre").pp, true, true)} chanter.`);
+
+  const causAgent = caus.tables!.find((t) => t.title === "faire + 不定式：施事者与代词对照表")!;
+  assert.ok(causAgent);
+  assert.equal(causAgent.rows.length, 5);
+  assert.equal(stripMarks(causAgent.rows[1][2]), `Je le lui ${faire.f.pres[0]} lire.`);
+  assert.equal(stripMarks(causAgent.rows[4][2]), `${imperatifForm(faire, 1).replace(/^./, (c) => c.toUpperCase())}-le-lui lire.`);
+  assertCliticOrder("le-lui", "imp-aff", "causatif agent R4");
+
+  const causPp = caus.tables!.find((t) => t.title === "使役与感官结构过去分词配合总表")!;
+  assert.ok(causPp);
+  assert.equal(causPp.rows.length, 6);
+  assert.equal(stripMarks(causPp.rows[0][1]), `la maison qu'ils ${avoir.f.pres[5]} ${faire.pp} construire`);
+  assert.equal(stripMarks(causPp.rows[1][1]), `Elle s'${etre.f.pres[2]} ${faire.pp} opérer.`);
+  assert.equal(stripMarks(causPp.rows[3][1]), `les chaises que nous ${avoir.f.pres[3]} ${agree(conjByInf("laisser").pp, true, true)} dehors`);
+  assert.equal(stripMarks(causPp.rows[4][1]), `les chanteuses que j'${avoir.f.pres[0]} ${agree(conjByInf("entendre").pp, true, true)} chanter`);
+  assert.equal(stripMarks(causPp.rows[5][1]), `les chansons que j'${avoir.f.pres[0]} ${conjByInf("entendre").pp} chanter`);
+
+  // 5. registre-inversion (3 tables) — verify conj.json verbs & algorithmic -t- inversion
+  const ri = pointOf("registre-inversion");
+  assert.equal(ri.tables!.length, 3);
+  const riQr = ri.tables!.find((t) => t.role === "quickref" && t.title === "句首副词倒装速查表")!;
+  assert.ok(riQr);
+  assert.equal(riQr.rows.length, 9);
+  assertInversionT(avoir.f.pres[2], "il", extractMarkedVerbs(riQr.rows[0][3])[0], "ri qr R0");
+  assertInversionT(etre.f.pres[2], "il", extractMarkedVerbs(riQr.rows[2][3])[0], "ri qr R2");
+  assertInversionT(falloir.f.pres[2], "il", extractMarkedVerbs(riQr.rows[3][3])[0], "ri qr R3");
+  assertInversionT(avoir.f.pres[2], "on", extractMarkedVerbs(riQr.rows[4][3])[0], "ri qr R4");
+  assertInversionT(falloir.f.pres[2], "il", extractMarkedVerbs(riQr.rows[6][3])[0], "ri qr R6");
+  assertInversionT(etre.f.imp[2], "il", extractMarkedVerbs(riQr.rows[7][3])[0], "ri qr R7");
+
+  const riT = ri.tables!.find((t) => t.title === "倒装连字符与补音 -t- 速查表")!;
+  assert.ok(riT);
+  assert.equal(riT.rows.length, 5);
+  const r0v = extractMarkedVerbs(riT.rows[0][3]);
+  assertInversionT(conjByInf("arriver").f.pres[2], "il", r0v[0], "ri t R0 arriver");
+  assertInversionT(conjByInf("sembler").f.pres[2], "elle", r0v[1], "ri t R0 sembler");
+  const r1v = extractMarkedVerbs(riT.rows[1][3]);
+  assertInversionT(etre.f.fut[2], "elle", r1v[0], "ri t R1 sera");
+  assertInversionT(avoir.f.pres[2], "on", r1v[1], "ri t R1 avoir");
+  assertInversionT(conjByInf("venir").f.fut[2], "il", r1v[2], "ri t R1 viendra");
+  const r2v = extractMarkedVerbs(riT.rows[2][3]);
+  assertInversionT(conjByInf("convaincre").f.pres[2], "il", r2v[0], "ri t R2 convaincre");
+  const r3v = extractMarkedVerbs(riT.rows[3][3]);
+  assertInversionT(conjByInf("venir").f.pres[2], "il", r3v[0], "ri t R3 venir");
+  assertInversionT(falloir.f.cond[2], "il", r3v[1], "ri t R3 faudrait");
+  assertInversionT(conjByInf("prendre").f.pres[2], "il", r3v[2], "ri t R3 prendre");
+  assertInversionT(conjByInf("attendre").f.pres[2], "il", r3v[3], "ri t R3 attendre");
+  const r4v = extractMarkedVerbs(riT.rows[4][3]);
+  assertInversionT(conjByInf("vivre").f.pres[5], "ils", r4v[0], "ri t R4 vivre");
+  assertInversionT(avoir.f.pres[5], "ils", r4v[1], "ri t R4 avoir");
+  assertInversionT(etre.f.imp[5], "ils", r4v[2], "ri t R4 etre imp");
+
+  const riReg = ri.tables!.find((t) => t.title === "三种语体对照表")!;
+  assert.ok(riReg);
+  assert.equal(riReg.rows.length, 7);
+  assertInversionT(avoir.f.pres[3], "nous", extractMarkedVerbs(riReg.rows[3][2])[0], "ri reg R3");
+  assertInversionT(conjByInf("venir").f.fut[2], "il", extractMarkedVerbs(riReg.rows[4][2])[0], "ri reg R4");
+  assert.equal(stripMarks(riReg.rows[4][0]), "Peut-être il viendra.");
+  assert.equal(stripMarks(riReg.rows[4][1]), "Peut-être qu'il viendra. / Il viendra peut-être.");
+  assert.ok(stripMarks(riReg.rows[5][2]).includes(`Nous vous ${etre.f.cond[3]} reconnaissants`));
+});
+
+test("syntax-2 quality guards: zero absolute wording, no ** or ①-⑩ or literal subjonctif, register/French fixes, exact drill contracts, 34 discourse/sprint refs & cross-point consistency", () => {
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+
+  for (const id of BATCH_7) {
+    const p = pointOf(id);
+    const fields: [string, string][] = [
+      ["intro", p.intro],
+      ["motto", p.motto ?? ""],
+      ...(p.decide ?? []).map((d, i): [string, string] => [`decide[${i}]`, d]),
+      ["walk.s", p.walk?.s ?? ""],
+      ["walk.z", p.walk?.z ?? ""],
+      ...(p.walk?.steps ?? []).map((s, i): [string, string] => [`walk.steps[${i}]`, s.join(" ")]),
+      ...p.rules.flatMap((r): [string, string][] => [
+        [`rule.${r.id}.h`, r.h],
+        [`rule.${r.id}.text`, r.text],
+        ...(r.formula ?? []).map((f, i): [string, string] => [`rule.${r.id}.formula[${i}]`, f]),
+        ...r.ex.map((e, i): [string, string] => [`rule.${r.id}.ex[${i}]`, e.join(" | ")]),
+      ]),
+      ...(p.tables ?? []).flatMap((t, ti): [string, string][] => [
+        [`table[${ti}].title`, t.title],
+        [`table[${ti}].caption`, t.caption ?? ""],
+        [`table[${ti}].note`, t.note ?? ""],
+        ...t.rows.flatMap((row, ri) => row.map((c, ci): [string, string] => [`table[${ti}].r[${ri}][${ci}]`, c])),
+      ]),
+      ...(p.pitfalls ?? []).flatMap((pf, i): [string, string][] => [
+        [`pitfall[${i}].wrong`, pf.wrong],
+        [`pitfall[${i}].right`, pf.right],
+        [`pitfall[${i}].why`, pf.why],
+      ]),
+      ...(p.pairs ?? []).flatMap((pr, i): [string, string][] => [
+        [`pair[${i}].a`, pr.a],
+        [`pair[${i}].b`, pr.b],
+        [`pair[${i}].d`, pr.d],
+      ]),
+    ];
+
+    for (const [loc, txt] of fields) {
+      assert.doesNotMatch(txt, ABS_RE, `Absolute wording at ${id}:${loc}: ${txt}`);
+      assert.ok(!txt.toLowerCase().includes("subjonctif"), `${id}:${loc}: unexpected literal "subjonctif" in user-facing text`);
+    }
+
+    // Forbid raw Markdown bold (**) and circled digits (①-⑩) across every string of Batch 7 points
+    const scanForbiddenSyntax = (node: unknown, path: string): void => {
+      if (typeof node === "string") {
+        assert.doesNotMatch(node, /\*\*/, `${path}: raw Markdown bold ** is not rendered by MixedGrammarText`);
+        assert.doesNotMatch(node, /[①-⑩]/, `${path}: circled digit ①-⑩ must not appear in batch 7`);
+      } else if (Array.isArray(node)) {
+        node.forEach((v, i) => scanForbiddenSyntax(v, `${path}[${i}]`));
+      } else if (node && typeof node === "object") {
+        for (const [k, v] of Object.entries(node)) scanForbiddenSyntax(v, `${path}.${k}`);
+      }
+    };
+    scanForbiddenSyntax(p, id);
+
+    // Present-tense 了 guard across all Batch 7 rules.ex and walk (auxiliaries must take a past participle; no bare c'est / il est / il a)
+    const INV_SUFFIX = "(?:-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles))?";
+    const MID_ADV =
+      "(?:\\s+(?:ne|n'|pas|plus|jamais|rien|déjà|encore|toujours|bien|mal|mieux|beaucoup|peu|trop|tout|tous|fortement|nettement|définitivement|brusquement|brutalement|entièrement|complètement|récemment|finalement|vraiment|souvent|vite|à\\s+peine))*";
+    const PP =
+      "(?:été|eu|vu|su|pu|dû|lu|cru|bu|plu|nu|tû|[\\p{L}-]+ée?s?|[\\p{L}-]{2,}[bcdfghjklmnpqrstvwxzç]ue?s?|(?:fini|parti|sorti|choisi|réussi|suivi|servi|dormi|senti|agi|fourni|saisi|ralenti|accompli|réuni|cueilli|accueilli|suffi|ri|souri)e?s?|(?:fait|dit|écrit|décrit|inscrit|construit|détruit|produit|réduit|conduit|traduit|introduit|ouvert|couvert|découvert|offert|souffert|mort|atteint|craint|peint|plaint|joint|rejoint|éteint|pris|appris|compris|repris|surpris|mis|admis|commis|permis|promis|remis|soumis|transmis|assis|acquis|inclus|exclus)e?s?)";
+    const ETRE_MOTION_PP =
+      "(?:allé|venu|revenu|devenu|parvenu|intervenu|survenu|arrivé|parti|reparti|entré|rentré|sorti|ressorti|monté|remonté|descendu|redescendu|tombé|retombé|resté|né|mort|passé|retourné)e?s?";
+    const PAST_OR_DUR = new RegExp(
+      [
+        // avoir auxiliary (+ optional inversion + optional adverb) + past participle
+        `(?:(?:^|[^\\p{L}])(?:ai|as|a|avons|avez|ont)|[jlmnst]['’](?:ai|as|a|avons|avez|ont))${INV_SUFFIX}${MID_ADV}\\s+${PP}(?=$|[^\\p{L}])`,
+        // pronominal être passé composé (+ optional adverb) + past participle
+        `(?:(?:^|[^\\p{L}])(?:me|te|se|nous|vous)\\s+|[mts]['’])(?:suis|es|est|sommes|êtes|sont)${INV_SUFFIX}${MID_ADV}\\s+${PP}(?=$|[^\\p{L}])`,
+        // motion/state-change être passé composé (excluding c'est / ce sont)
+        `(?<![cC]['’])(?:^|[^\\p{L}])(?:suis|es|est|sommes|êtes|sont)${INV_SUFFIX}${MID_ADV}\\s+${ETRE_MOTION_PP}(?=$|[^\\p{L}])`,
+        // explicit past tense forms (imparfait / passé simple / passé antérieur)
+        `(?:^|[^\\p{L}])(?:avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient|eut|eurent|fut|furent|leva|éteignirent)${INV_SUFFIX}(?=$|[^\\p{L}])`,
+        // duration-to-now structures
+        `(?:^|[^\\p{L}])(?:voilà|ça fait|il y a)\\s+[^.?!]+?\\bqu(?:e|['’])|(?:^|[^\\p{L}])depuis(?=$|[^\\p{L}])`,
+      ].join("|"),
+      "iu",
+    );
+    // Sanity-check the tightened guard itself against bare present-tense forms
+    for (const barePresent of [
+      "C'est un succès.",
+      "Il est évident que l'inflation ralentit.",
+      "Il a besoin de temps.",
+      "Il y a un problème.",
+      "La suspension brutale et la lenteur expliquent l'impatience.",
+    ]) {
+      assert.equal(PAST_OR_DUR.test(barePresent), false, `PAST_OR_DUR must not match bare present: ${barePresent}`);
+    }
+    const checkPresentLe = (loc: string, fr: string, zh: string): void => {
+      const cleanFr = stripMarks(fr);
+      if (zh.includes("了")) {
+        assert.ok(PAST_OR_DUR.test(cleanFr), `${loc}: suspicious present-tense 了 in « ${cleanFr} » => « ${zh} »`);
+      }
+    };
+    if (p.walk) checkPresentLe(`${id}.walk`, p.walk.s, p.walk.z);
+    for (const r of p.rules) {
+      for (const [fr, zh] of r.ex) checkPresentLe(`${id}.${r.id}`, fr, zh);
+    }
+  }
+  assert.ok(pointOf("impersonnel").prereq?.includes("subjonctif"), "impersonnel.prereq must retain subjonctif");
+
+  const drillKey = (d: GrammarPoint["drills"][number]) => ("q" in d ? d.q : d.s);
+
+  // mise-en-relief: no bogus Depuis + duration + que in pitfalls, 2 dropped drills absent, 1 zh fix landed
+  const mr = pointOf("mise-en-relief");
+  assert.ok(!(mr.pitfalls ?? []).some((pf) => /\bdepuis\b.+\bque\b/i.test(pf.wrong)), "mise-en-relief must not fault grammatical Depuis + duration + que in pitfalls");
+  for (const dropped of [
+    "Voilà trois heures que je t'attends !",
+    "Depuis deux semaines que je n'ai aucune nouvelle de ce fournisseur.",
+  ]) {
+    assert.equal(mr.drills.some((d) => drillKey(d) === dropped), false, `mise-en-relief dropped drill still present: ${dropped}`);
+  }
+  assert.equal(
+    mr.drills.find((d) => d.s === "Travailler à distance trois jours par semaine, ça change complètement l'équilibre de vie.")?.z,
+    "每周远程办公三天，这会彻底改变生活的平衡。",
+  );
+  assert.equal(
+    mr.drills.find((d) => d.s === "Ce sont les bénévoles du quartier qui ont nettoyé toute la berge après la crue.")?.g,
+    "mr-cest-qui",
+  );
+
+  // nominalisation: 4 zh fixes landed, glissade stays core, 6 fine-paronyms detail drills, suffix bounds align with art-gender
+  const nom = pointOf("nominalisation");
+  assert.equal(
+    nom.drills.find((d) => d.s === "Les archéologues ont découvert une villa romaine. → La découverte d'une villa romaine attire les chercheurs.")?.z,
+    "考古学家发现了一座罗马别墅。→ 一座罗马别墅的发现吸引着众多研究者。",
+  );
+  assert.equal(
+    nom.drills.find((d) => d.s === "L'approbation unanime du plan climat par le conseil régional ouvre une nouvelle étape.")?.z,
+    "大区议会对气候计划的一致批准开启新阶段。",
+  );
+  assert.equal(
+    nom.drills.find((d) => d.s === "L'optimisme de la nouvelle direction semble partagé par l'ensemble du personnel.")?.z,
+    "新管理层的乐观态度似乎获得全体员工的认同。",
+  );
+  assert.equal(
+    nom.drills.find((d) => d.s === "La justice poursuit plusieurs dirigeants pour blanchiment d'argent.")?.z,
+    "司法部门正以洗钱罪起诉多名高管。",
+  );
+  assert.equal(nom.drills.find((d) => d.s === "Sa glissade sur le trottoir gelé lui a valu une entorse à la cheville.")?.g, "nom-verb-suffixes");
+  assert.equal(nom.drills.filter((d) => d.g === "nom-fine-paronyms").length, 6);
+  const nomBounds = nom.rules.find((r) => r.id === "nom-suffix-gender-bounds")!.text;
+  for (const w of ["plage", "page", "cage", "image", "rage", "nage", "été", "côté", "comité", "pâté", "murmure", "bastion", "jument"]) {
+    assert.ok(nomBounds.includes(w), `nom-suffix-gender-bounds missing « ${w} »`);
+  }
+
+  // impersonnel: Ravel sonata & températures stay non-detail; joigniez & anomalies are explicit detail; 2 present-tense zh fixes landed
+  const imp = pointOf("impersonnel");
+  assert.equal(imp.drills.find((d) => d.s === "Cette sonate de Ravel est particulièrement délicate à interpréter au piano.")?.g, "imp-il-est-adj-de");
+  assert.equal(imp.drills.find((d) => d.s === "Selon des données encore provisoires, il semble que les températures aient atteint un record ce mois-ci.")?.g, "imp-semble-vs-me-semble");
+  assert.equal(imp.drills.find((d) => d.s === "Pour finaliser votre inscription, il faut que vous joigniez un justificatif de domicile.")?.tier, "detail");
+  assert.equal(imp.drills.find((d) => d.s === "Lors de l'inspection sanitaire, il a été constaté plusieurs anomalies dans les cuisines.")?.tier, "detail");
+  assert.equal(
+    imp.drills.find((d) => d.s === "Au vu des chiffres publiés ce matin, il est évident que l'inflation ralentit enfin.")?.z,
+    "从今早公布的数据来看，通胀显然终于放缓。",
+  );
+  assert.equal(
+    imp.drills.find((d) => d.s === "Il manque deux pages à ce document.")?.z,
+    "这份文件缺两页。",
+  );
+
+  // causatif: all 23 choice drills non-detail; fait-invar & laisse-pp ownership contracts
+  const caus = pointOf("causatif");
+  const causTier = new Map(caus.rules.map((r) => [r.id, r.tier]));
+  const causChoices = caus.drills.filter((d) => d.k === "c");
+  assert.equal(causChoices.length, 23);
+  for (const d of causChoices) {
+    assert.notEqual(d.tier ?? causTier.get(d.g), "detail", `causatif choice drill must not be detail: ${d.s}`);
+  }
+  for (const s of [
+    "Après la panne, elle s'est faite dépanner par un collègue.",
+    "Les étudiantes que le jury a fait patienter pendant deux heures étaient épuisées.",
+    "Ces lettres, envoyez-les-moi dès que vous les aurez fait traduire.",
+    "Les témoins que le juge a fait comparaître ont tous confirmé la version de l'accusé.",
+  ]) {
+    assert.equal(caus.drills.find((d) => d.s === s)?.g, "caus-fait-invar", `caus-fait-invar ownership: ${s}`);
+  }
+  assert.equal(caus.drills.find((d) => d.s === "Ces lettres, envoyez-les-moi dès que vous les aurez fait traduire.")?.tier, "detail");
+  assert.equal(caus.drills.find((d) => d.s === "Les témoins que le juge a fait comparaître ont tous confirmé la version de l'accusé.")?.tier, undefined);
+  assert.equal(caus.drills.find((d) => d.s === "Ces vieilles chaises, nous les avons laissées dehors tout l'hiver.")?.g, "caus-laisse-pp");
+  assert.equal(caus.drills.find((d) => d.s === "Les enfants que tu as laissé jouer dans le jardin sont rentrés tout sales.")?.g, "caus-laisse-pp");
+  assert.equal(caus.drills.find((d) => d.s === "La robe qu'elle s'est fait faire pour le mariage était superbe.")?.g, "caus-faire-faire-idioms");
+
+  // registre-inversion: no spoken Peut-être il in pitfalls, Sans doute zh fix landed, ci-joint in detail
+  const ri = pointOf("registre-inversion");
+  assert.ok(!(ri.pitfalls ?? []).some((pf) => /^Peut-être\s+il\b/i.test(pf.wrong)), "registre-inversion must not put spoken Peut-être il in pitfalls");
+  const riSansDoute = ri.drills.find((d) => d.s === "Sans doute cette mesure permettra-t-elle de réduire les délais.")!;
+  assert.equal(riSansDoute.z, "这项措施大概将有助于缩短办理期限。");
+  assert.equal(
+    ri.drills.find((d) => d.s === "Madame, je vous prie de bien vouloir trouver ci-joint mon curriculum vitae.")?.g,
+    "ri-formal-letter-formulas",
+  );
+  assert.equal(ri.drills.filter((d) => d.g === "ri-formal-letter-formulas").length, 4);
+  assert.equal(ri.drills.filter((d) => d.g === "ri-literary-tense-a-peine").length, 1);
+
+  // Verify ALL 34 Batch 7 tag references in grammar-discourse.ts (25) and grammar-sprint.ts (9)
+  const batch7Set = new Set<string>(BATCH_7);
+  const discourseSlots = DISCOURSE_EXERCISES.flatMap((ex) => ex.slots).filter((s) => batch7Set.has(s.point));
+  assert.equal(discourseSlots.length, 25, `expected 25 Batch 7 discourse slots, got ${discourseSlots.length}`);
+  for (const slot of discourseSlots) {
+    const pt = pointOf(slot.point);
+    assert.ok(slot.tag && !/^[rt]\d+$/.test(slot.tag), `discourse ${slot.id}: legacy tag ${slot.tag}`);
+    assert.ok(pt.rules.some((r) => r.id === slot.tag), `discourse ${slot.id}: unknown rule ${slot.point}#${slot.tag}`);
+  }
+  const sprintItems = GRAMMAR_SPRINT_BANK.filter((it) => batch7Set.has(it.point));
+  assert.equal(sprintItems.length, 9, `expected 9 Batch 7 sprint items, got ${sprintItems.length}`);
+  for (const item of sprintItems) {
+    const pt = pointOf(item.point);
+    assert.ok(item.tag && !/^[rt]\d+$/.test(item.tag), `sprint ${item.id}: legacy tag ${item.tag}`);
+    assert.ok(pt.rules.some((r) => r.id === item.tag), `sprint ${item.id}: unknown rule ${item.point}#${item.tag}`);
+  }
+
+  // Cross-point consistency with previously tiered batches
+  assert.ok(pointOf("art-gender").rules.some((r) => r.id === "exc-age-fem") && nom.rules.some((r) => r.id === "nom-suffix-gender-bounds"));
+  assert.ok(pointOf("cest-ilest").rules.some((r) => r.id === "ci-cest-det-noun") && mr.rules.some((r) => r.id === "mr-ce-sont-register"));
+  assert.ok(pointOf("subj-indicatif").rules.some((r) => r.id === "mood-probable-possible") && imp.rules.some((r) => r.id === "imp-probable-vs-possible"));
+  assert.ok(pointOf("cond-incertain").rules.some((r) => r.id === "incertain-il-parait") && imp.rules.some((r) => r.id === "imp-parait-que"));
+  assert.ok(pointOf("accord-pp").rules.some((r) => r.id === "pp-fait-inf-invar") && caus.rules.some((r) => r.id === "caus-fait-invar"));
+  assert.ok(pointOf("passif-autres").rules.some((r) => r.id === "pa-se-faire-invar") && caus.rules.some((r) => r.id === "caus-se-faire-laisser"));
+  assert.ok(pointOf("interrogation").rules.some((r) => r.id === "int-inv-t-euphonique") && ri.rules.some((r) => r.id === "ri-t-euphonique"));
+  assert.ok(pointOf("negation-nuances").rules.some((r) => r.id === "nn-register-ne") && ri.rules.some((r) => r.id === "ri-register-upgrade"));
+  assert.ok(pointOf("passe-simple").rules.some((r) => r.id === "ps-passe-anterieur") && ri.rules.some((r) => r.id === "ri-literary-tense-a-peine"));
+  // Verify passé simple forms cited in ri-literary-tense-a-peine against Bescherelle
+  const riLit = ri.rules.find((r) => r.id === "ri-literary-tense-a-peine")!;
+  assert.equal(bescherellePasseSimple("avoir")[2], "eut");
+  assert.equal(bescherellePasseSimple("être")[5], "furent");
+  assert.equal(bescherellePasseSimple("lever")[2], "leva");
+  assert.ok(stripMarks(riLit.ex[0][0]).includes("eut-elle") && stripMarks(riLit.ex[0][0]).includes("se leva"));
+  assert.ok(stripMarks(riLit.ex[1][0]).includes("furent-ils"));
 });
