@@ -556,7 +556,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["à"],
         options: ["à", "de", "pour", "en"],
         point: "verbes-prep",
-        tag: "r0",
+        tag: "vp-verb-a-inf",
         why: "encourager quelqu'un à faire quelque chose 固定搭配介词 à。",
       },
       {
@@ -565,7 +565,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["de"],
         options: ["de", "à", "par", "sans"],
         point: "verbes-prep",
-        tag: "r1",
+        tag: "vp-verb-de-inf",
         why: "éviter de faire quelque chose 固定搭配介词 de。",
       },
       {
@@ -583,7 +583,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["à"],
         options: ["à", "de", "dans", "par"],
         point: "verbes-prep",
-        tag: "r0",
+        tag: "vp-verb-a-inf",
         why: "inciter quelqu'un à faire quelque chose 与 encourager 同理，接介词 à。",
       },
     ],
@@ -868,7 +868,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["aux"],
         options: ["aux", "les", "des", "à les"],
         point: "verbes-prep",
-        tag: "r3",
+        tag: "vp-verb-de-inf",
         why: "permettre à quelqu'un de faire qqch 为间接宾语结构，à + les 缩合为 aux élèves。",
       },
       {
@@ -936,7 +936,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["pendant", "durant"],
         options: ["pendant", "depuis", "dans", "pour"],
         point: "temps-expr",
-        tag: "r2",
+        tag: "te-pendant-duree",
         why: "表示过去已结束的一段持续时间（待了三个小时），用介词 pendant。",
       },
     ],
@@ -1077,7 +1077,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["de"],
         options: ["de", "à", "pour", "en"],
         point: "verbes-prep",
-        tag: "r1",
+        tag: "vp-verb-de-inf",
         why: "正式书信套语 prier quelqu'un de (bien vouloir) faire qqch 固定接介词 de。",
       },
       {
@@ -1129,7 +1129,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["à"],
         options: ["à", "contre", "de", "sur"],
         point: "verbes-prep",
-        tag: "r3",
+        tag: "vp-verb-a-de-noun",
         why: "法语 s'opposer à qqch 固定接介词 à，受英语/中文影响误写 contre 是典型 B2 扣分点。",
       },
       {

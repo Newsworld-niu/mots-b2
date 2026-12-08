@@ -3891,47 +3891,177 @@
       ]
     },
     "place-prep": {
+      "format": "tiered",
       "category": "preposition",
-      "intro": "说「在 / 去」哪里和「从哪里来」时，介词取决于地名的类型：城市用 {p:à} / de，阴性国家和元音开头的国家用 {p:en} / de（d'），辅音开头的阳性国家用 {p:au} / du，复数国家用 aux / des。两组介词一一对称，产地也按同一套走。真正丢分的是边界：以 -e 结尾却是阳性的 le Mexique、le Cambodge（au / du）；元音开头的阳性国家 l'Iran、l'Irak（en / d'，绝不说 du Iran）；不带冠词的岛国 Cuba、Madagascar 当城市处理（à）；阴性大岛 Corse 用 en，群岛 Antilles 用 aux。",
-      "rulesPatch": [
+      "intro": "说「在 / 去」某地和「从某地来」时，介词取决于地名的类型、单复数、阴阳性与首字母：普通城市用 {p:à} / de，阴性国家与大洲用 {p:en} / de（d'），辅音开头的阳性国家用 {p:au} / du，复数国家与群岛用 {p:aux} / des，两组介词一一对称。核心层先掌握这五套主干；进阶层攻克 -e 结尾阳性例外（le Mexique、le Cambodge）、元音开头的阳性国家（l'Iran、l'Irak）、产地冠词取舍、岛屿及法国大区山脉；细节层补充带定冠词的城市名以及北美州省与海外省边界。",
+      "motto": "城市、无冠词岛 à/de，复数 aux/des；元音国 en/d'；阴 en/de 阳 au/du，产地阴省阳留",
+      "decide": [
+        "先看表达「在 / 去」还是「从……来 / 产地」？ → 「在 / 去」用 à / en / au / aux / dans le(s)，「从……来 / 产地」用对称的 de / d' / du / des",
+        "是普通城市，还是不带冠词的岛国或城邦（Cuba、Chypre、Madagascar、Singapour）？ → 直接用 à / de（元音前 d'）；自带定冠词的城市保留冠词，遇到 Le / Les 须缩合（Le Havre → au / du Havre，La Rochelle → à / de La Rochelle）",
+        "是法国大区或山脉吗？ → 阴性大区常用 en / de（元音前 d'：en Bretagne、d'Alsace）；阳性地区常用 dans le / du（dans le Jura、du Périgord）；复数山脉用 dans les / des（dans les Alpes、des Pyrénées）",
+        "是国家或大洲：先看复数，再看首字母 → 复数国名与群岛用 aux / des（aux États-Unis、des Pays-Bas）；各大洲和元音开头的单数国家无论阴阳，在 / 去都用 en，来源用 d'（en Italie、en Iran、d'Iran）",
+        "辅音开头的单数国家，判断阴阳性 → 以 -e 结尾多为阴性，用 en / de（产地省冠词：de France）；其余及 -e 结尾阳性例外（Mexique、Cambodge、Mozambique 等）为阳性，用 au / du（产地保留冠词：du Brésil）"
+      ],
+      "walk": {
+        "s": "Ce chef travaille au Havre ; il vient du Mexique et prépare ses plats avec du beurre de Normandie.",
+        "z": "这位厨师在勒阿弗尔工作；他来自墨西哥，并且用诺曼底黄油做菜。",
+        "steps": [
+          [
+            "城市 Le Havre 前为什么用 au，不用 à？",
+            "Le Havre 自带阳性定冠词 Le，与 à 缩合成 au Havre"
+          ],
+          [
+            "Mexique 以 -e 结尾，为什么用 du，不用 de？",
+            "le Mexique 是以 -e 结尾的阳性例外国家，「从……来」用 du Mexique"
+          ],
+          [
+            "Normandie 是阴性还是阳性地区？",
+            "la Normandie 是法国阴性大区"
+          ],
+          [
+            "说产地时，为什么是 de Normandie，不是 de la Normandie？",
+            "说产地时，阴性国家和地区省去冠词 → du beurre de Normandie"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "「在 / 去」某地用哪个介词，先看是城市还是国家，再看国家名的阴阳性、单复数和首字母。① 城市（不带冠词）：{p:à}（à Lyon、à Tokyo）。② 阴性国家（大多以 -e 结尾：la France、la Chine）：{p:en}，不加冠词。③ 以元音开头的单数国家不论阴阳一律用 en：阳性的 l'Iran、l'Irak、Israël、l'Angola、l'Uruguay 也说 en Iran、en Irak、en Israël、en Angola、en Uruguay（en 和元音连诵）。④ 以辅音开头的阳性国家（le Canada、le Japon、le Brésil）：{p:au}。注意以 -e 结尾却是阳性的必背特例：le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize → au Mexique、au Cambodge 等。⑤ 复数国家（les États-Unis、les Pays-Bas、les Philippines）：{p:aux}。",
+          "id": "pp-city-in",
+          "tier": "core",
+          "group": "「在 / 去」与「从……来」主干",
+          "h": "普通城市前的「在 / 去」用 à",
+          "text": "不带冠词的普通城市名，表示「在某城」或「去某城」都用介词 {p:à}，不加冠词。即便城市名以元音开头（Amsterdam、Athènes）或词尾带 -s（Athènes、Londres、Cannes），它仍是单数城市名，直接用 {p:à}，不缩合也不变 aux。",
           "formula": [
-            "城市 → {p:à}；阴性国家 / 元音开头的单数国家（含阳性 Iran、Irak、Angola）→ {p:en}",
-            "辅音开头的阳性国家（含 -e 结尾的 Mexique、Cambodge）→ {p:au}；复数国家 → {p:aux}"
+            "普通城市名（含元音开头、-s 结尾单数城市）→ {p:à} + 城市名"
           ],
           "ex": [
             [
               "J'habite {p:à} Lyon.",
               "我住在里昂。",
-              "城市 → à"
+              "普通城市名直接用 à"
             ],
             [
-              "Elle va {p:en} Chine.",
-              "她去中国。",
-              "la Chine 阴性 → en"
+              "Nous allons {p:à} Amsterdam ce week-end.",
+              "我们这个周末去阿姆斯特丹。",
+              "元音开头城市不加 l'，仍用 à"
             ],
+            [
+              "Il travaille {p:à} Athènes depuis deux ans.",
+              "他在雅典工作两年了。",
+              "Athènes 虽以 -s 结尾仍是单数城市 → à"
+            ]
+          ]
+        },
+        {
+          "id": "pp-country-fem-vowel",
+          "tier": "core",
+          "group": "「在 / 去」与「从……来」主干",
+          "h": "阴性国家与各大洲的「在 / 去」用 en",
+          "text": "阴性单数国家（大多以 -e 结尾：la France、la Chine、la Suisse、la Corée du Sud、la Nouvelle-Zélande）表示「在 / 去」用 {p:en}，不加冠词。各大洲名称均以元音开头，表示「在 / 去」同样统一用 {p:en}（en Europe、en Asie、en Afrique、en Amérique du Sud、en Océanie、en Antarctique），且 en 与元音连诵。",
+          "formula": [
+            "阴性单数国家（多以 -e 结尾）→ {p:en} + 国名（无冠词）",
+            "各大洲（均元音开头）→ {p:en} Europe / Asie / Afrique / Amérique / Océanie / Antarctique"
+          ],
+          "ex": [
+            [
+              "Elle va {p:en} Chine cet automne.",
+              "她今年秋天去中国。",
+              "la Chine 为阴性国家 → en"
+            ],
+            [
+              "Nous passons nos vacances {p:en} Italie.",
+              "我们在意大利度假。",
+              "l'Italie 为阴性国家 → en"
+            ],
+            [
+              "Ils rêvent de voyager trois mois {p:en} Amérique du Sud.",
+              "他们梦想去南美洲旅行三个月。",
+              "大洲以元音开头 → en"
+            ]
+          ]
+        },
+        {
+          "id": "pp-country-masc",
+          "tier": "core",
+          "group": "「在 / 去」与「从……来」主干",
+          "h": "辅音开头的阳性单数国家用 au",
+          "text": "不以 -e 结尾的国家大多是阳性（le Canada、le Japon、le Brésil、le Maroc、le Royaume-Uni、le Sénégal、le Vietnam）。只要以辅音开头，表示「在 / 去」时用缩合形式 {p:au}（à + le）。注意 le Royaume-Uni 指「联合王国」，核心词 Royaume 为阳性单数，用 au 而非 aux。",
+          "formula": [
+            "辅音开头的阳性单数国家 → {p:au} + 国名（à + le 缩合）"
+          ],
+          "ex": [
             [
               "Il travaille {p:au} Canada.",
               "他在加拿大工作。",
-              "le Canada 阳性 → au"
+              "le Canada 为辅音开头的阳性单数国家 → au"
             ],
             [
-              "Nous partons {p:aux} États-Unis.",
-              "我们去美国。",
+              "Mon cousin fait ses études {p:au} Royaume-Uni.",
+              "我表弟在英国读书。",
+              "le Royaume-Uni 为单数阳性国家 → au"
+            ]
+          ]
+        },
+        {
+          "id": "pp-country-plural",
+          "tier": "core",
+          "group": "「在 / 去」与「从……来」主干",
+          "h": "复数国家与群岛用 aux",
+          "text": "国名本身是复数形式的国家与群岛（les États-Unis、les Pays-Bas、les Philippines、les Émirats arabes unis、les Antilles），表示「在 / 去」时无论首字母是元音还是辅音，都用缩合形式 {p:aux}（à + les）。",
+          "formula": [
+            "复数国家 / 群岛 → {p:aux} + 复数地名（à + les 缩合）"
+          ],
+          "ex": [
+            [
+              "Nous partons {p:aux} États-Unis la semaine prochaine.",
+              "我们下周去美国。",
               "les États-Unis 复数 → aux"
             ],
             [
-              "Mon frère travaille {p:en} Iran.",
-              "我哥哥在伊朗工作。",
-              "l'Iran 阳性但以元音开头 → en"
+              "Ils vivent {p:aux} Antilles.",
+              "他们住在安的列斯群岛。",
+              "复数群岛 → aux"
+            ]
+          ]
+        },
+        {
+          "id": "pp-from-places",
+          "tier": "core",
+          "group": "「在 / 去」与「从……来」主干",
+          "h": "「从……来」对称体系：de / d' / du / des",
+          "text": "表示「来自、从……回来 / 出发」时，介词和「在 / 去」一一对称：用 à 或 en 的地名（普通城市、阴性国家、大洲、元音开头阳性国家）对应 {p:de} 或省音 {p:d'}，不加定冠词；用 au 的辅音开头阳性国家对应 {p:du}；用 aux 的复数国家与群岛对应 {p:des}。",
+          "formula": [
+            "对称转换：{p:à} / {p:en} → {p:de} / {p:d'}（无冠词）",
+            "{p:au} → {p:du}（de + le）；{p:aux} → {p:des}（de + les）"
+          ],
+          "ex": [
+            [
+              "Je viens {p:de} Paris et il rentre {p:d'}Italie.",
+              "我从巴黎来，他从意大利回来。",
+              "城市与阴性国名省冠词，元音前省音为 d'"
             ],
             [
-              "Elle vit {p:en} Uruguay depuis deux ans.",
-              "她在乌拉圭住了两年了。",
-              "l'Uruguay 阳性、元音开头 → en"
+              "Elle arrive {p:du} Japon et ils reviennent {p:des} Pays-Bas.",
+              "她从日本到，他们从荷兰回来。",
+              "辅音阳性国用 du，复数国用 des"
             ],
+            [
+              "Le TGV part {p:d'}Avignon à huit heures vingt.",
+              "高铁八点二十分从阿维尼翁出发。",
+              "元音开头城市省音为 d'Avignon"
+            ]
+          ]
+        },
+        {
+          "id": "pp-masc-e-exceptions",
+          "tier": "advanced",
+          "group": "国名例外与产地",
+          "h": "以 -e 结尾的常见阳性国名例外",
+          "text": "虽然多数以 -e 结尾的国家是阴性，但有几个高频国名虽以 -e 结尾却是阳性：le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize、le Suriname。它们按辅音开头的阳性国名处理，「在 / 去」用 {p:au}，「从……来」用 {p:du}。",
+          "formula": [
+            "le Mexique / le Cambodge / le Mozambique / le Zimbabwe / le Belize / le Suriname → {p:au} / {p:du}"
+          ],
+          "ex": [
             [
               "Ils passent l'hiver {p:au} Mexique.",
               "他们在墨西哥过冬。",
@@ -3940,157 +4070,230 @@
             [
               "Nous allons {p:au} Cambodge cet été.",
               "今年夏天我们去柬埔寨。",
-              "le Cambodge 是阳性特例 → au"
-            ]
-          ]
-        },
-        {
-          "index": 1,
-          "text": "「从……来」用 de 的各种形式，和「在 / 去」一一对称：à → {p:de}（城市），en → {p:de} / {p:d'}（阴性国家、元音开头的国家，不加冠词），au → {p:du}，aux → {p:des}。① 元音开头的阳性国家也走 en 这一列：en Iran → d'Iran、en Irak → d'Irak、en Israël → d'Israël，绝不说 *du Iran——du 只出现在辅音开头的阳性国名前。② -e 结尾的阳性特例走 au 这一列：au Mexique → du Mexique、au Cambodge → du Cambodge。③ 说产地（les vins de France、le café du Brésil）用的是同一套：阴性国家和地区不加冠词，阳性国家要加冠词（du）。",
-          "formula": [
-            "城市 / 阴性国家 / 元音开头的国家 → {p:de} ({p:d'})，不加冠词",
-            "辅音开头的阳性国家 → {p:du}；复数国家 → {p:des}",
-            "对称记：{p:à} → {p:de}，{p:en} → {p:de} / {p:d'}，{p:au} → {p:du}，{p:aux} → {p:des}"
-          ],
-          "ex": [
-            [
-              "Je viens {p:de} Paris.",
-              "我从巴黎来。",
-              "城市 → de"
-            ],
-            [
-              "Il rentre {p:d'}Italie.",
-              "他从意大利回来。",
-              "阴性 + 元音开头 → d'"
-            ],
-            [
-              "Elle arrive {p:du} Japon.",
-              "她从日本来。",
-              "le Japon → du"
-            ],
-            [
-              "Ils reviennent {p:des} Pays-Bas.",
-              "他们从荷兰回来。",
-              "les Pays-Bas → des"
-            ],
-            [
-              "Ce tapis vient {p:d'}Iran.",
-              "这块地毯来自伊朗。",
-              "en Iran → d'Iran，不是 du Iran"
+              "le Cambodge 为阳性例外 → au"
             ],
             [
               "Elle rentre {p:du} Mexique demain.",
               "她明天从墨西哥回来。",
-              "au Mexique → du Mexique"
-            ],
-            [
-              "J'aime le café {p:du} Brésil et les vins {p:de} France.",
-              "我喜欢巴西咖啡和法国葡萄酒。",
-              "产地：阳性 du Brésil；阴性 de France 不加冠词"
+              "au Mexique 对称的来源是 du Mexique"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "城市、岛屿、地区的特殊情况：① 带冠词的城市：冠词是城名的一部分，大写保留；遇到 Le / Les 要和 à、de 缩合：Le Havre → {p:au} Havre / du Havre，Le Caire → au Caire / du Caire；La 不缩合：La Rochelle → à La Rochelle / de La Rochelle，La Havane → à La Havane。② 不带冠词的单数岛屿（多为岛国或小岛）当城市处理，用 {p:à} / de：à Cuba、à Madagascar、à Chypre、à Malte、à Singapour。③ 阴性的大岛和阴性地区当国家处理，用 {p:en} / de：en Corse、en Sicile、en Sardaigne、en Bretagne、en Provence。④ 群岛和复数地名用 {p:aux} / des：aux Antilles、aux Philippines、aux Baléares、aux Canaries。⑤ 法国的阳性地区多用 dans le（dans le Périgord），复数山脉用 dans les（dans les Alpes）。",
+          "id": "pp-vowel-masc-countries",
+          "tier": "advanced",
+          "group": "国名例外与产地",
+          "h": "元音开头的阳性国名与 Israël",
+          "text": "以元音开头的阳性单数国家（l'Iran、l'Irak、l'Angola、l'Uruguay、l'Équateur、l'Afghanistan、l'Ouzbékistan）以及无冠词的元音国名 Israël，为了便于连读，「在 / 去」不用 au 而用 {p:en}，「从……来」对称用 {p:d'}（en Iran / d'Iran、en Israël / d'Israël，不说 *du Iran）。du 仅用在辅音开头的阳性国名前。",
           "formula": [
-            "带冠词城市：{p:à} / {p:de} + Le → {p:au} / {p:du}；La 不缩合（à La Rochelle）",
-            "无冠词单数岛屿 → {p:à} / {p:de}；阴性大岛、阴性地区 → {p:en} / {p:de}",
-            "群岛、复数地名 → {p:aux} / {p:des}；阳性地区 → {p:dans le}；山脉 → {p:dans les}"
+            "元音开头阳性国 / Israël：在 / 去 → {p:en}；从……来 → {p:d'}（不用 au / du）"
           ],
           "ex": [
             [
-              "Ils habitent {p:au} Havre.",
-              "他们住在勒阿弗尔。",
-              "Le Havre：à + le → au"
+              "Mon frère travaille {p:en} Iran.",
+              "我哥哥在伊朗工作。",
+              "l'Iran 虽为阳性，但以元音开头 → en"
             ],
             [
-              "Nous passons l'été {p:en} Bretagne.",
-              "我们在布列塔尼过夏天。",
-              "阴性大区 → en"
+              "Ce tapis vient {p:d'}Iran.",
+              "这块地毯来自伊朗。",
+              "en Iran 对应来源 d'Iran，不说 *du Iran"
             ],
             [
-              "Il fait du ski {p:dans les} Alpes.",
-              "他在阿尔卑斯山滑雪。",
-              "复数山脉 → dans les"
+              "Elle vit {p:en} Uruguay depuis deux ans.",
+              "她在乌拉圭住了两年了。",
+              "l'Uruguay 元音开头 → en"
+            ]
+          ]
+        },
+        {
+          "id": "pp-origin-products",
+          "tier": "advanced",
+          "group": "国名例外与产地",
+          "h": "特产与产地表达的冠词取舍",
+          "text": "说明农产品、饮品或特产的产地时，仍按「从……来」的对称规则走：阴性国家与阴性大区不加冠词，用 {p:de} / {p:d'}（les vins de France、du beurre de Bretagne、un vin blanc d'Alsace）；辅音开头的阳性国家与复数国家保留定冠词并缩合，用 {p:du} / {p:des}（le café du Brésil、du poivre du Cambodge、des tulipes des Pays-Bas）。",
+          "formula": [
+            "阴性国 / 阴性大区产地 → {p:de} / {p:d'}（省冠词）",
+            "辅音阳性国 / 复数国产地 → {p:du} / {p:des}（保留冠词缩合）"
+          ],
+          "ex": [
+            [
+              "J'aime le café {p:du} Brésil et les vins {p:de} France.",
+              "我喜欢巴西咖啡和法国葡萄酒。",
+              "阳性国保留冠词 du；阴性国省冠词 de"
             ],
+            [
+              "Nous avons ouvert une bouteille de vin blanc {p:d'}Alsace.",
+              "我们开了一瓶阿尔萨斯白葡萄酒。",
+              "阴性大区 l'Alsace 省冠词并省音 → d'Alsace"
+            ],
+            [
+              "Au printemps, ce fleuriste vend des tulipes {p:des} Pays-Bas.",
+              "春天这家花店卖荷兰郁金香。",
+              "复数国名保留冠词缩合 → des Pays-Bas"
+            ]
+          ]
+        },
+        {
+          "id": "pp-islands",
+          "tier": "advanced",
+          "group": "岛屿与地区",
+          "h": "岛国、城邦与大岛前的介词",
+          "text": "岛屿按是否带冠词和单复数区分：不带冠词的单数岛国、城邦或小岛当城市处理，用 {p:à} / {p:de}（à Cuba、à Madagascar、à Chypre、à Malte、à Singapour、à Monaco）；带阴性冠词的欧洲大岛按阴性国家处理，用 {p:en} / {p:de}（en Corse、en Sicile、en Sardaigne、en Crète）；群岛则按复数地名用 {p:aux} / {p:des}（aux Antilles、aux Baléares、aux Canaries）。",
+          "formula": [
+            "无冠词单数岛国 / 城邦 → {p:à} / {p:de}（à Cuba、à Madagascar、à Singapour）",
+            "阴性大岛 → {p:en} / {p:de}（en Corse、en Crète）；群岛 → {p:aux} / {p:des}"
+          ],
+          "ex": [
             [
               "Elle a fait ses études {p:à} Madagascar.",
               "她在马达加斯加上的学。",
-              "无冠词岛国 → à，不说 en Madagascar"
+              "无冠词岛国当城市处理 → à"
             ],
             [
               "Nous partons {p:en} Corse, puis {p:à} Malte.",
               "我们先去科西嘉，再去马耳他。",
               "阴性大岛 Corse → en；无冠词岛国 Malte → à"
-            ],
-            [
-              "Ils vivent {p:aux} Antilles.",
-              "他们住在安的列斯群岛。",
-              "群岛 → aux"
-            ],
-            [
-              "Elle est née {p:à} La Rochelle et a grandi {p:au} Caire.",
-              "她生在拉罗谢尔，在开罗长大。",
-              "La 不缩合；Le Caire → au Caire"
-            ]
-          ]
-        }
-      ],
-      "tables": [
-        {
-          "title": "城市和国家前的介词",
-          "headers": [
-            "地名类型",
-            "在 / 去",
-            "从……来",
-            "例"
-          ],
-          "rows": [
-            [
-              "城市",
-              "{p:à}",
-              "{p:de} / {p:d'}",
-              "à Paris / de Paris"
-            ],
-            [
-              "阴性国家",
-              "{p:en}",
-              "{p:de} / {p:d'}",
-              "en France / de France"
-            ],
-            [
-              "元音开头的阳性国家",
-              "{p:en}",
-              "{p:d'}",
-              "en Iran / d'Iran"
-            ],
-            [
-              "辅音开头的阳性国家",
-              "{p:au}",
-              "{p:du}",
-              "au Japon / du Japon"
-            ],
-            [
-              "复数国家",
-              "{p:aux}",
-              "{p:des}",
-              "aux États-Unis / des États-Unis"
-            ],
-            [
-              "不带冠词的岛国",
-              "{p:à}",
-              "{p:de}",
-              "à Cuba / de Cuba"
             ]
           ]
         },
         {
-          "title": "易错国名速查",
-          "tag": "r0",
+          "id": "pp-regions-mountains",
+          "tier": "advanced",
+          "group": "岛屿与地区",
+          "h": "法国大区、阳性地区与山脉",
+          "text": "法国阴性大区（la Bretagne、la Provence、la Bourgogne、l'Alsace、la Normandie）和元音开头的地区用 {p:en} / {p:de}（en Bretagne、en Alsace）。辅音开头的阳性地区常用 {p:dans le} / {p:du}（dans le Périgord、dans le Jura；习惯用法中也可见 en Périgord、en Limousin）。复数山脉与复数地区用 {p:dans les} / {p:des}（dans les Alpes、dans les Pyrénées、dans les Vosges）。",
+          "formula": [
+            "阴性大区 → {p:en} / {p:de}（d'）；阳性地区 → 常用 {p:dans le} / {p:du}",
+            "复数山脉 → {p:dans les} / {p:des}（dans les Alpes、dans les Pyrénées）"
+          ],
+          "ex": [
+            [
+              "Nous passons l'été {p:en} Bretagne.",
+              "我们在布列塔尼过夏天。",
+              "法国阴性大区用 en"
+            ],
+            [
+              "Cet hiver, ils vont faire du ski {p:dans les} Alpes.",
+              "今年冬天他们要去阿尔卑斯山滑雪。",
+              "复数山脉用 dans les"
+            ],
+            [
+              "Nous louons une maison {p:dans le} Jura cet été.",
+              "今年夏天我们在汝拉地区租一栋房子。",
+              "辅音阳性地区常用 dans le"
+            ]
+          ]
+        },
+        {
+          "id": "pp-article-cities",
+          "tier": "detail",
+          "group": "特殊地名边界",
+          "h": "自带定冠词的城市名",
+          "text": "少数城市名本身包含定冠词，冠词须大写保留；遇到阳性 Le 或复数 Les 时，与 à、de 照常缩合（与「缩合冠词」中的地名缩合规则一致）：Le Havre → {p:au} Havre / {p:du} Havre，Le Caire → {p:au} Caire / {p:du} Caire，Le Mans → {p:au} Mans / {p:du} Mans。带阴性 La 的城市名不缩合：La Rochelle → {p:à} La Rochelle / {p:de} La Rochelle，La Havane → {p:à} La Havane。",
+          "formula": [
+            "Le Havre / Le Caire / Le Mans → {p:au} / {p:du} + 城名",
+            "La Rochelle / La Havane → {p:à} La / {p:de} La（不缩合）"
+          ],
+          "ex": [
+            [
+              "Ils habitent {p:au} Havre et reviennent {p:du} Mans.",
+              "他们住在勒阿弗尔，正从勒芒回来。",
+              "Le Havre / Le Mans 自带 Le → 缩合为 au / du"
+            ],
+            [
+              "Elle est née {p:à} La Rochelle et a grandi {p:au} Caire.",
+              "她生在拉罗谢尔，在开罗长大。",
+              "La 不缩合；Le Caire 缩合为 au Caire"
+            ]
+          ]
+        },
+        {
+          "id": "pp-states-provinces",
+          "tier": "detail",
+          "group": "特殊地名边界",
+          "h": "北美州省与法国海外省边界",
+          "text": "美国各州与加拿大各省可参照国名与地区习惯：阴性及元音开头的州省常用 {p:en}（en Californie、en Floride、en Virginie、en Ontario）；辅音开头的阳性州省常用 {p:au} 或 {p:dans le}（au Québec、au Texas；au Montana 与 dans le Montana 均常见）。法国海外省多按习惯用：现代常用 {p:en} Martinique、{p:en} Guadeloupe、{p:en} Guyane 与 {p:à} La Réunion（旧式或地区用法也可见 à la Martinique、à la Guadeloupe）。",
+          "formula": [
+            "北美阴性 / 元音州省 → {p:en}；阳性州省 → {p:au} / {p:dans le}（au Québec、au Texas）",
+            "海外省现代常用：{p:en} Martinique / Guadeloupe / Guyane，{p:à} La Réunion"
+          ],
+          "ex": [
+            [
+              "Elle a étudié un an {p:au} Québec avant de partir {p:en} Californie.",
+              "她在魁北克学习了一年，然后去了加利福尼亚。",
+              "阳性省 au Québec；阴性州 en Californie"
+            ],
+            [
+              "Mes amis passent les vacances {p:en} Martinique, puis {p:à} La Réunion.",
+              "我朋友们先去马提尼克度假，再去留尼汪。",
+              "海外省常见现代搭配"
+            ]
+          ]
+        }
+      ],
+      "traps": [],
+      "tables": [
+        {
+          "title": "地名介词对称速查表",
+          "role": "quickref",
+          "headers": [
+            "地名类型",
+            "在 / 去",
+            "从……来 / 产地",
+            "例"
+          ],
+          "rows": [
+            [
+              "普通城市",
+              "{p:à}",
+              "{p:de} / {p:d'}",
+              "à Paris / d'Avignon"
+            ],
+            [
+              "阴性国家与大洲",
+              "{p:en}",
+              "{p:de} / {p:d'}",
+              "en France / d'Italie / en Asie"
+            ],
+            [
+              "元音开头阳性国家与 Israël",
+              "{p:en}",
+              "{p:d'}",
+              "en Iran / d'Irak / en Israël"
+            ],
+            [
+              "辅音开头阳性国家（含 -e 例外）",
+              "{p:au}",
+              "{p:du}",
+              "au Japon / au Mexique / du Brésil"
+            ],
+            [
+              "复数国家与群岛",
+              "{p:aux}",
+              "{p:des}",
+              "aux États-Unis / des Pays-Bas / aux Antilles"
+            ],
+            [
+              "无冠词岛国 / 城邦",
+              "{p:à}",
+              "{p:de} / {p:d'}",
+              "à Cuba / à Madagascar / à Singapour"
+            ],
+            [
+              "法国大区与山脉",
+              "{p:en} / {p:dans le(s)}",
+              "{p:de} / {p:du} / {p:des}",
+              "en Bretagne / dans le Jura / dans les Alpes"
+            ]
+          ]
+        },
+        {
+          "title": "易错国名速查：-e 结尾阳性与元音开头阳性",
+          "tag": "pp-masc-e-exceptions",
           "headers": [
             "国名",
-            "为什么易错",
+            "易错原因",
             "在 / 去",
             "从……来"
           ],
@@ -4102,35 +4305,35 @@
               "{p:du} Mexique"
             ],
             [
-              "le Zimbabwe、le Belize",
+              "le Zimbabwe、le Belize、le Suriname",
               "以 -e 结尾却是阳性",
               "{p:au} Zimbabwe",
               "{p:du} Belize"
             ],
             [
-              "l'Iran、l'Irak",
-              "阳性但元音开头",
+              "l'Iran、l'Irak、l'Angola、l'Uruguay",
+              "阳性但以元音开头",
               "{p:en} Iran",
               "{p:d'}Irak"
             ],
             [
-              "l'Angola、l'Uruguay",
-              "阳性但元音开头",
-              "{p:en} Angola",
-              "{p:d'}Uruguay"
+              "l'Équateur、l'Afghanistan、l'Ouzbékistan",
+              "阳性但以元音开头",
+              "{p:en} Équateur",
+              "{p:d'}Afghanistan"
             ],
             [
               "Israël",
-              "不带冠词、元音开头",
+              "无冠词且以元音开头",
               "{p:en} Israël",
               "{p:d'}Israël"
             ]
           ],
-          "note": "元音开头的单数国家一律 en / d'；du 只用在辅音开头的阳性国名前。"
+          "note": "元音开头的单数国家统一用 en / d'；du 仅用在辅音开头的阳性国名前。"
         },
         {
-          "title": "岛屿、地区和带冠词的城市",
-          "tag": "r2",
+          "title": "法国大区、阳性地区与山脉对照",
+          "tag": "pp-regions-mountains",
           "headers": [
             "类型",
             "在 / 去",
@@ -4139,40 +4342,22 @@
           ],
           "rows": [
             [
-              "无冠词单数岛屿、岛国",
-              "{p:à}",
-              "{p:de} / {p:d'}",
-              "à Cuba、à Madagascar、à Chypre、à Malte、à Singapour"
-            ],
-            [
-              "阴性大岛、阴性地区",
+              "法国阴性 / 元音大区",
               "{p:en}",
               "{p:de} / {p:d'}",
-              "en Corse、en Sicile、en Bretagne、en Provence"
+              "en Bretagne、en Provence、en Alsace / d'Alsace"
             ],
             [
-              "群岛、复数地名",
-              "{p:aux}",
-              "{p:des}",
-              "aux Antilles、aux Philippines、aux Canaries"
-            ],
-            [
-              "城名带 Le",
-              "{p:au}",
+              "辅音开头阳性地区",
+              "{p:dans le}（习惯亦见 {p:en}）",
               "{p:du}",
-              "au Havre、au Caire"
+              "dans le Périgord、dans le Jura / du Jura"
             ],
             [
-              "城名带 La",
-              "{p:à} La",
-              "{p:de} La",
-              "à La Rochelle、à La Havane"
-            ],
-            [
-              "阳性地区 / 山脉",
-              "{p:dans le} / {p:dans les}",
-              "{p:du} / {p:des}",
-              "dans le Périgord、dans les Alpes"
+              "复数山脉与复数地区",
+              "{p:dans les}",
+              "{p:des}",
+              "dans les Alpes、dans les Pyrénées / des Vosges"
             ]
           ]
         }
@@ -4181,48 +4366,171 @@
         {
           "wrong": "Il habite en Mexique.",
           "right": "Il habite {p:au} Mexique.",
-          "why": "看到 Mexique 以 -e 结尾，就按阴性国家用了 en。le Mexique 是阳性特例，辅音开头的阳性国家用 au。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Elle travaille au Iran.",
-          "right": "Elle travaille {p:en} Iran.",
-          "why": "知道 l'Iran 是阳性，就套用「阳性国家 → au」。元音开头的单数国家不论阴阳都用 en。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "J'aime le café de Brésil.",
-          "right": "J'aime le café {p:du} Brésil.",
-          "why": "按「de France」类推，在所有国名前都只写 de。阳性国家说产地要带冠词：de + le Brésil → du Brésil。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "Ce tapis vient du Iran.",
-          "right": "Ce tapis vient {p:d'}Iran.",
-          "why": "知道 Iran 是阳性，就按「阳性 → du」推出来源。元音开头的国家在 / 去用 en，来源对称地用 d'，du 只用在辅音开头的阳性国名前。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Elle a fait ses études en Madagascar.",
-          "right": "Elle a fait ses études {p:à} Madagascar.",
-          "why": "把 Madagascar 当成阴性国家套用 en。不带冠词的单数岛屿和岛国当城市处理，用 à / de。",
-          "tag": "r2"
+          "why": "看到 Mexique 以 -e 结尾，就按阴性国家用了 en。le Mexique 是阳性例外，辅音开头的阳性国家用 au。",
+          "tag": "pp-masc-e-exceptions"
         },
         {
           "wrong": "Ils reviennent de Mexique.",
           "right": "Ils reviennent {p:du} Mexique.",
-          "why": "以为 -e 结尾的国家都是阴性，来源不加冠词。le Mexique 是阳性，au Mexique 对应的来源是 du Mexique。",
-          "tag": "t0"
+          "why": "以为以 -e 结尾的国家来源都不加冠词。le Mexique 是阳性国家，与 au Mexique 对称的来源是 du Mexique。",
+          "tag": "pp-masc-e-exceptions"
+        },
+        {
+          "wrong": "Elle travaille au Iran.",
+          "right": "Elle travaille {p:en} Iran.",
+          "why": "知道 l'Iran 是阳性，就套用「阳性国家 → au」。元音开头的单数国家无论阴阳都用 en。",
+          "tag": "pp-vowel-masc-countries"
+        },
+        {
+          "wrong": "Ce tapis vient du Iran.",
+          "right": "Ce tapis vient {p:d'}Iran.",
+          "why": "按「阳性国家 → du」推出来源。元音开头的国家在 / 去用 en，来源对称用 d'，du 仅用于辅音开头的阳性国名前。",
+          "tag": "pp-vowel-masc-countries"
+        },
+        {
+          "wrong": "J'aime le café de Brésil.",
+          "right": "J'aime le café {p:du} Brésil.",
+          "why": "按 de France 类推，把国名产地都写成 de。辅音开头的阳性国家说产地要保留冠词并缩合：de + le Brésil → du Brésil。",
+          "tag": "pp-origin-products"
+        },
+        {
+          "wrong": "Elle a fait ses études en Madagascar.",
+          "right": "Elle a fait ses études {p:à} Madagascar.",
+          "why": "把 Madagascar 当成国家套用 en。不带冠词的单数岛国当城市处理，用 à / de。",
+          "tag": "pp-islands"
         }
       ],
-      "exceptions": [
-        "以 -e 结尾的阳性国家：le Mexique、le Cambodge、le Mozambique、le Zimbabwe、le Belize。",
-        "不带冠词的岛国和国家用 à：à Cuba、à Madagascar、à Malte、à Chypre、à Singapour、à Monaco；Israël → en Israël。",
-        "带冠词的城市：au Havre、au Caire、à La Rochelle、à La Havane。",
-        "美国的州、加拿大的省：阴性用 en（en Californie、en Floride），阳性用 au 或 dans le（au Texas、au Québec）。",
-        "元音开头的阳性国家：en / d'Iran、en / d'Irak、en / d'Angola、en / d'Uruguay、en / d'Afghanistan。",
-        "大洲都是阴性，用 en / d'：en Afrique、d'Asie、en Amérique du Sud、d'Europe。",
-        "阴性大岛用 en：en Corse、en Sicile、en Sardaigne、en Crète；群岛用 aux：aux Antilles、aux Baléares、aux Canaries。"
+      "pairs": [
+        {
+          "a": "Elle travaille en Belgique.",
+          "b": "Elle travaille au Mexique.",
+          "d": "都以 -e 结尾，但 la Belgique 是阴性用 en，le Mexique 是阳性例外用 au",
+          "tag": "pp-masc-e-exceptions"
+        },
+        {
+          "a": "Il habite au Japon.",
+          "b": "Il habite en Iran.",
+          "d": "都是阳性国家，但 l'Iran 以元音开头，不用 au，改用 en",
+          "tag": "pp-vowel-masc-countries"
+        },
+        {
+          "a": "J'adore le café de Colombie.",
+          "b": "J'adore le café du Brésil.",
+          "d": "说产地时，阴性国家 la Colombie 省冠词用 de，辅音开头的阳性国家 le Brésil 保留冠词用 du",
+          "tag": "pp-origin-products"
+        },
+        {
+          "a": "Nous allons à Lyon.",
+          "b": "Nous allons au Havre.",
+          "d": "普通城市直接用 à；城市名自带阳性定冠词 Le（Le Havre）时，à + Le 缩合成 au",
+          "tag": "pp-article-cities"
+        }
+      ],
+      "tagAliases": {
+        "r0": "pp-country-fem-vowel",
+        "r1": "pp-from-places",
+        "r2": "pp-regions-mountains",
+        "t0": "pp-masc-e-exceptions",
+        "t1": "pp-vowel-masc-countries",
+        "t2": "pp-origin-products"
+      },
+      "drillPatches": [
+        { "match": "Mon cousin fait ses études au Royaume-Uni.", "g": "pp-country-masc" },
+        { "match": "Cette entreprise ouvre un bureau en Corée du Sud l'an prochain.", "g": "pp-country-fem-vowel" },
+        { "match": "Nous avons passé une semaine à Athènes au printemps.", "g": "pp-city-in" },
+        { "match": "Ils rêvent de voyager trois mois en Amérique du Sud.", "g": "pp-country-fem-vowel" },
+        { "match": "Son frère travaille aux Émirats arabes unis depuis 2022.", "g": "pp-country-plural" },
+        { "match": "Léa s'est installée en Nouvelle-Zélande après ses études.", "g": "pp-country-fem-vowel" },
+        { "match": "Cette journaliste a vécu cinq ans en Royaume-Uni.", "g": "pp-country-masc" },
+        { "match": "Nous allons à Amsterdam en train ce week-end.", "g": "pp-city-in" },
+        { "match": "Mes amis reviennent de République tchèque.", "g": "pp-country-fem-vowel" },
+        { "match": "Ce musicien est originaire d'Autriche, mais il vit à Lyon.", "g": "pp-from-places" },
+        { "match": "Nos nouveaux voisins viennent de Suède.", "g": "pp-from-places" },
+        { "match": "Ce colis est arrivé du Royaume-Uni en trois jours.", "g": "pp-from-places" },
+        { "match": "Le TGV part d'Avignon à huit heures vingt.", "g": "pp-from-places" },
+        { "match": "J'ai reçu une carte postale des Philippines ce matin.", "g": "pp-from-places" },
+        { "match": "Ma collègue revient d'Argentine après deux semaines de mission.", "g": "pp-from-places", "z": "我同事出差两周后从阿根廷回来。" },
+        { "match": "Ce train arrive directement de la Belgique.", "g": "pp-from-places" },
+        { "match": "Mon professeur d'espagnol est originaire du Pérou.", "g": "pp-from-places" },
+        { "match": "Nous allons aux Pays-Bas.", "g": "pp-from-places" },
+        { "match": "Mon oncle a travaillé quatre ans au Caire.", "g": "pp-article-cities" },
+        { "match": "Ils vont passer le week-end de Pâques à La Rochelle.", "g": "pp-article-cities" },
+        { "match": "Cette biologiste observe des lémuriens à Madagascar.", "g": "pp-islands" },
+        { "match": "Elle dirige un hôtel à Singapour.", "g": "pp-islands" },
+        { "match": "Nous louons une petite maison dans le Périgord cet été.", "g": "pp-regions-mountains", "z": "今年夏天我们在佩里戈尔地区租一栋小房子。" },
+        { "match": "Nous faisons souvent de la randonnée dans les Pyrénées en juillet.", "g": "pp-regions-mountains" },
+        { "match": "Beaucoup de touristes passent quelques jours en Alsace pour les marchés de Noël.", "g": "pp-regions-mountains" },
+        { "match": "Mes grands-parents passent l'hiver à Chypre.", "g": "pp-islands" },
+        { "match": "Lucas travaille au Havre depuis trois ans.", "g": "pp-article-cities" },
+        { "match": "Cet hiver, nous allons faire du ski de fond dans le Jura.", "g": "pp-regions-mountains" },
+        { "match": "Mon amie rêve de voyager en Cuba l'hiver prochain.", "g": "pp-islands" },
+        { "match": "Tous les hivers, ils partent faire du ski aux Alpes.", "g": "pp-regions-mountains" },
+        { "match": "Mes parents passent souvent leurs vacances dans la Bourgogne.", "g": "pp-regions-mountains" },
+        { "match": "Le train qui vient du Mans a dix minutes de retard.", "g": "pp-article-cities", "z": "从勒芒开来的火车晚点十分钟。" },
+        { "match": "Le bateau revient du Havre.", "g": "pp-article-cities" },
+        { "match": "Ils ont visité les temples d'Angkor au Cambodge.", "g": "pp-masc-e-exceptions" },
+        { "match": "Cette infirmière travaille au Mozambique dans une clinique locale.", "g": "pp-masc-e-exceptions" },
+        { "match": "Thomas revient tout juste du Mexique.", "g": "pp-masc-e-exceptions" },
+        { "match": "Ce photographe a passé un mois au Zimbabwe.", "g": "pp-masc-e-exceptions" },
+        { "match": "Ma cousine fait un semestre d'échange au Mexique.", "g": "pp-masc-e-exceptions" },
+        { "match": "Ces étudiants sont originaires du Cambodge.", "g": "pp-masc-e-exceptions" },
+        { "match": "Elle veut aller travailler en Mexique l'année prochaine.", "g": "pp-masc-e-exceptions" },
+        { "match": "Le vol en provenance du Mozambique vient d'atterrir.", "g": "pp-masc-e-exceptions" },
+        { "match": "Paul va au Mexique.", "g": "pp-masc-e-exceptions" },
+        { "match": "Cet archéologue a dirigé des fouilles en Iran.", "g": "pp-vowel-masc-countries" },
+        { "match": "Les ruines de Babylone se trouvent en Irak.", "g": "pp-vowel-masc-countries" },
+        { "match": "Elle enseigne le français en Équateur cette année.", "g": "pp-vowel-masc-countries" },
+        { "match": "Son grand-père a grandi en Uruguay avant de venir en France.", "g": "pp-vowel-masc-countries" },
+        { "match": "Nous avons visité Samarcande lors de notre voyage en Ouzbékistan.", "g": "pp-vowel-masc-countries" },
+        { "match": "Cette organisation humanitaire intervient en Afghanistan.", "g": "pp-vowel-masc-countries" },
+        { "match": "Notre voisine a longtemps vécu au Iran.", "g": "pp-vowel-masc-countries" },
+        { "match": "Cet ingénieur doit se rendre à l'Irak le mois prochain.", "g": "pp-vowel-masc-countries" },
+        { "match": "Ma tante travaille en Angola dans une école internationale.", "g": "pp-vowel-masc-countries" },
+        { "match": "Il revient d'Iran.", "g": "pp-vowel-masc-countries" },
+        { "match": "Elle boit tous les matins du thé vert de Chine.", "g": "pp-origin-products" },
+        { "match": "Au petit déjeuner, les enfants adorent le sirop d'érable du Canada.", "g": "pp-origin-products" },
+        { "match": "Nous avons ouvert une bouteille de vin blanc d'Alsace.", "g": "pp-origin-products" },
+        { "match": "Ma sœur assaisonne toujours ses légumes avec du poivre du Cambodge.", "g": "pp-origin-products" },
+        { "match": "Au printemps, le fleuriste vend surtout des tulipes des Pays-Bas.", "g": "pp-origin-products" },
+        { "match": "J'achète toujours du beurre salé de Bretagne au marché.", "g": "pp-origin-products" },
+        { "match": "En hiver, on trouve facilement des oranges du Maroc.", "g": "pp-origin-products" },
+        { "match": "Elle a rapporté du miel de la Provence pour sa famille.", "g": "pp-origin-products" },
+        { "match": "Nous avons goûté un excellent vin rouge de Chili.", "g": "pp-origin-products" },
+        { "match": "Mon père cuisine presque uniquement avec de l'huile d'olive d'Espagne.", "g": "pp-origin-products" },
+        { "match": "Ce fromage est fabriqué en Savoie.", "g": "pp-origin-products" },
+        { "match": "Ce café est cultivé au Pérou.", "g": "pp-origin-products" },
+        { "match": "Elle a grandi au Mexique.", "g": "pp-masc-e-exceptions" },
+        { "match": "Ce tapis vient d'Iran.", "g": "pp-vowel-masc-countries" },
+        { "match": "Nous passons nos vacances à Marseille.", "g": "pp-city-in" },
+        { "match": "Elle part en Chine demain.", "g": "pp-country-fem-vowel" },
+        { "match": "Ils arrivent du Maroc lundi.", "g": "pp-from-places" },
+        { "match": "Nous passons nos vacances à Shanghai.", "g": "pp-city-in" },
+        { "match": "Je viens du Brésil.", "g": "pp-from-places" },
+        { "match": "Ils arrivent du Canada lundi.", "g": "pp-from-places" },
+        { "match": "Nous passons nos vacances en Italie.", "g": "pp-country-fem-vowel" },
+        { "match": "J'habite en Russie.", "g": "pp-country-fem-vowel" },
+        { "match": "Il travaille en Iran depuis deux ans.", "g": "pp-vowel-masc-countries" },
+        { "match": "Ils arrivent de Belgique lundi.", "g": "pp-from-places" },
+        { "match": "Ils arrivent de Grèce lundi.", "g": "pp-from-places" },
+        { "match": "Elle rentre du Vietnam ce soir.", "g": "pp-from-places" },
+        { "match": "Je viens du Mexique.", "g": "pp-masc-e-exceptions" },
+        { "match": "Nous passons nos vacances en Australie.", "g": "pp-country-fem-vowel" },
+        { "match": "Nous passons nos vacances à Amsterdam.", "g": "pp-city-in" },
+        { "match": "Nous passons nos vacances en Suisse.", "g": "pp-country-fem-vowel" },
+        { "match": "Elle rentre de Tokyo ce soir.", "g": "pp-from-places" },
+        { "match": "Il travaille à Athènes depuis deux ans.", "g": "pp-city-in" },
+        { "match": "Elle rentre du Sénégal ce soir.", "g": "pp-from-places" },
+        { "match": "Nous passons nos vacances au Cambodge.", "g": "pp-masc-e-exceptions" },
+        { "match": "Elle part à Berlin demain.", "g": "pp-city-in" },
+        { "match": "Elle rentre d'Australie ce soir.", "g": "pp-from-places" },
+        { "match": "Ils arrivent d'Italie lundi.", "g": "pp-from-places" },
+        { "match": "Je viens des Pays-Bas.", "g": "pp-from-places" },
+        { "match": "Elle rentre d'Irak ce soir.", "g": "pp-vowel-masc-countries" },
+        { "match": "Nous passons nos vacances en Corée.", "g": "pp-country-fem-vowel" },
+        { "match": "Ils arrivent de Corée lundi.", "g": "pp-from-places" },
+        { "match": "Elle rentre d'Allemagne ce soir.", "g": "pp-from-places" },
+        { "match": "Je viens de Suisse.", "g": "pp-from-places" },
+        { "match": "Je viens du Chili.", "g": "pp-from-places" }
       ]
     },
     "partitif": {
@@ -12636,331 +12944,482 @@
       ]
     },
     "mots-confondus": {
+      "format": "tiered",
       "category": "preposition",
-      "intro": "这几组词中文常常是同一个说法，法语却分得很清楚。分清的办法是看后面接什么、修饰谁，以及说话人站在哪里。六组里最容易「中文直译」出错的是：身体和心理状态用 {v:avoir} 不用 être（J'{v:ai} faim，Je suis chaud 反而是俚语，意思全变）；savoir 接动词和从句、connaître 只接名词；aller / venir / revenir / retourner / rentrer 和带人的 amener / emmener、带物的 apporter / emporter；visiter 只接地方；très 和 beaucoup 不能混用；以及 an / année、jour / journée 和 neuf / nouveau 这几对「长短形式」。",
-      "rulesPatch": [
+      "intro": "这几组高频词在中文里常常对应同一个说法，法语却按后面接什么成分、修饰谁以及说话人的立足点严格区分。核心层先掌握 avoir 状态短语、savoir 与 connaître、移动方向词、visiter 与看望人、bon / bien 以及 très / beaucoup；进阶层理清 avoir + très 的加强与 être chaud 陷阱、savoir 与 pouvoir、C'est bon / bien、对人的 aimer 程度、长短时间名词、neuf / nouveau 和带人带物；细节层补充感官动作与结果的辨析。",
+      "motto": "年龄冷饿用 avoir，感觉加强用 très；savoir 接动从，connaître 接名；味 bon 评 bien",
+      "decide": [
+        "说年龄、饿 / 渴 / 冷 / 热 / 怕 / 困 / 对错，还是说天气或存在？ → 人的年龄与生理心理状态用 avoir（无冠词），加强程度用 très；天气用 il fait，某处存在某物用 il y a",
+        "分不清 savoir、connaître 还是 pouvoir？ → 接不定式或 que / si / où 从句用 savoir；直接接人、地方、作品或领域名词用 connaître；当下条件或被允许用 pouvoir",
+        "选移动动词还是「带」？ → 看说话人位置：去别处 aller，来说话人侧或同行 venir，回这里 revenir，再去那里 retourner，回家回国 rentrer；带人 / 动物用 amener / emmener，带物用 apporter / emporter",
+        "「参观 / 看望」后接地方还是人？ → 参观城市、博物馆、房子用 visiter；看望亲友用 aller voir / passer voir / rendre visite à",
+        "修饰名词还是修饰动词？ → 名词用形容词（bon / mauvais / rapide），动词用副词（bien / mal / vite）；修饰形容词 / 副词用 très，修饰动词用 beaucoup；味觉与身体感受用 C'est bon，行为习惯评价用 C'est bien；对人喜欢程度为 aimer bien < aimer beaucoup < aimer",
+        "分不清 neuf / nouveau 或 an / année？ → 全新未用过且后置用 neuf，新换的且前置用 nouveau；计数和年龄用短形 an / jour，强调整段过程或带 tout、序数词、描述性形容词用长形 année / journée"
+      ],
+      "walk": {
+        "s": "Samedi, je vais voir mon nouveau voisin : il a vingt ans, il sait bien cuisiner et on va passer une bonne soirée.",
+        "z": "星期六我去看我的新邻居：他二十岁，很会做饭，我们会度过一个愉快的夜晚。",
+        "steps": [
+          [
+            "看望邻居为什么用 aller voir，不用 visiter？",
+            "看望亲友用 aller voir（或 rendre visite à）；日常语境下 visiter 用于参观地方"
+          ],
+          [
+            "为什么说 mon nouveau voisin，不用 neuf？",
+            "nouveau 放在名词前表示新来的、新换的；neuf 指全新未用过的物品，放名词后，不形容人"
+          ],
+          [
+            "为什么是 il a vingt ans，不用 est 或 années？",
+            "表达年龄固定用 avoir；数词 vingt 后单纯计数用 ans，不用 années"
+          ],
+          [
+            "为什么用 il sait bien cuisiner，不用 connaît 或 bon？",
+            "接不定式表学会的本领用 savoir；修饰动词 cuisiner 用副词 bien，不用形容词 bon"
+          ],
+          [
+            "最后为什么是 une bonne soirée，不用 un bon soir？",
+            "带描述性形容词 bonne、强调整段夜晚时光用长形 soirée，不用 soir"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "中文说「我饿、我冷、我二十岁」，法语用 {v:avoir}「有」来表达：① 年龄和生理心理状态：avoir vingt ans、avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）、avoir raison / tort（对 / 错）、avoir envie de（想要）、avoir besoin de（需要）、avoir l'air（看起来）、avoir lieu（举行）。这些名词前不加冠词。② 加强程度用 très（不用 beaucoup，也不加冠词）：J'ai très faim、J'ai très peur；书面也说 avoir grand-faim、avoir grand-peur。③ être 的陷阱：Je suis chaud 在口语里是「我（对某事）跃跃欲试」，甚至有性暗示，绝不表示「我觉得热」；Je suis froid 是「我性格冷漠」。物体本身的冷热才用 être：Le café est chaud。④ 天气用 il fait：Il fait froid、Il fait beau；存在用 il y a：Il y a du vent。",
+          "id": "mc-avoir-etats",
+          "tier": "core",
+          "group": "状态、认知与移动",
+          "h": "年龄与生理心理状态用 avoir（对比 il fait / il y a）",
+          "text": "表达年龄及饿、渴、冷、热、怕、困、对错等生理心理状态时，法语用 {v:avoir} + 无冠词名词：avoir vingt ans、avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）、avoir raison / tort、avoir envie de、avoir besoin de、avoir l'air、avoir lieu（举行）。不要按中文直译成 être。说天气冷暖晴阴改用无人称 il {v:fait}（il fait froid / beau），说某处存在某物用 il y {v:a}（il y a du vent）；物体本身的温度才用 être（la soupe est chaude）。",
           "formula": [
-            "{v:avoir} + 名词（无冠词）：faim / soif / chaud / froid / peur / sommeil / raison / tort / mal / honte",
-            "加强：{v:avoir} très faim / très peur（不说 beaucoup faim）",
-            "人觉得冷热 → {v:avoir} chaud / froid；东西本身冷热 → {v:être} chaud；天气 → il {v:fait} froid"
+            "人：年龄 / 生理心理状态 → {v:avoir} + 无冠词名词（avoir vingt ans / faim / froid / raison）",
+            "天气 → il {v:fait} froid / chaud；存在 → il y {v:a} + 名词；物体本身冷热 → {v:être} chaud / froid"
           ],
           "ex": [
             [
-              "J'{v:ai} vingt ans.",
-              "我二十岁。",
-              "年龄用 avoir，不说 je suis vingt ans"
+              "J'{v:ai} vingt ans et j'{v:ai} faim.",
+              "我二十岁，现在很饿。",
+              "年龄与饥饿均用 avoir，名词前无冠词"
             ],
             [
-              "J'{v:ai} froid, il {v:fait} froid ici.",
-              "我冷，这儿很冷。",
-              "人的感觉 → avoir froid；天气 → il fait"
+              "J'{v:ai} froid, il {v:fait} très froid dehors.",
+              "我觉得冷，外面天气非常冷。",
+              "人的感觉用 avoir froid；天气用 il fait froid"
             ],
             [
-              "Tu {v:as} raison, j'{v:ai} tort.",
-              "你说得对，是我错了。",
-              "avoir raison / tort：名词前不加冠词"
-            ],
-            [
-              "J'{v:ai} très soif et un peu mal à la tête.",
-              "我很渴，还有点头疼。",
-              "加强用 très；avoir mal à + 身体部位"
-            ],
-            [
-              "Attention, la soupe {v:est} très chaude !",
-              "小心，汤很烫！",
-              "东西本身的温度 → être"
-            ],
-            [
-              "La réunion {v:a} lieu lundi.",
-              "会议周一举行。",
-              "avoir lieu = 举行，不说 être lieu"
+              "Tu {v:as} raison, mais la réunion {v:a} lieu demain.",
+              "你说得对，但会议明天举行。",
+              "avoir raison 与 avoir lieu 均用 avoir"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "savoir 和 connaître 都译成「知道、会」，但后面接的东西不同：① {v:savoir} 接不定式（学会的本领：savoir nager、savoir conduire）或从句（知道一件事：savoir que / si / où / pourquoi / comment），也可以接少数抽象名词（savoir sa leçon、savoir la vérité、savoir l'anglais）。② {v:connaître} 只接名词：认识某人、熟悉某地、了解某物（connaître Paris、connaître ce livre、connaître la musique classique），也表示「经历」（connaître un grand succès）。connaître 绝不接不定式，也不接 que 从句：不说 *Je connais nager、*Je connais qu'il est parti。③ savoir 和 pouvoir：savoir 是学会的本领，pouvoir 是当下有没有条件：Je sais nager, mais aujourd'hui je ne peux pas（我会游泳，但今天游不了）。",
+          "id": "mc-savoir-connaitre",
+          "tier": "core",
+          "group": "状态、认知与移动",
+          "h": "savoir（不定式 / 从句）vs connaître（只接名词）",
+          "text": "{v:savoir} 接动词不定式表示学会的本领（savoir nager、savoir conduire），接 que / si / où / quand / pourquoi / comment 从句表示知道某件事，也可接少数抽象名词（savoir sa leçon、savoir la vérité）。{v:connaître} 只接名词宾语，表示认识某人、熟悉某地、了解某作品或领域（connaître Marc、connaître ce quartier、connaître ce roman），不接不定式，也不接从句（不说 *Je connais nager、*Je connais qu'il est parti）。",
           "formula": [
-            "{v:savoir} + 不定式 / 从句（que、si、où…）",
-            "{v:connaître} + 名词（人、地方、作品、领域）——不接不定式，不接 que",
-            "{v:savoir} = 学会的本领；{v:pouvoir} = 当下做得到"
+            "{v:savoir} + 不定式 / 从句（que、si、où、pourquoi…）",
+            "{v:connaître} + 名词宾语（人、地方、作品、领域）——不接不定式或从句"
           ],
           "ex": [
             [
-              "Je {v:sais} nager.",
-              "我会游泳。",
-              "savoir + 不定式 = 学会的本领"
+              "Je {v:sais} nager et je {v:sais} qu'il habite à Lyon.",
+              "我会游泳，而且我知道他住在里昂。",
+              "接不定式与 que 从句均用 savoir"
             ],
             [
-              "Je {v:sais} qu'il est parti.",
-              "我知道他走了。",
-              "savoir + 从句"
-            ],
-            [
-              "Je {v:connais} bien ce quartier.",
-              "我很熟悉这个街区。",
-              "connaître + 地方"
-            ],
-            [
-              "Tu {v:connais} Marc ? Tu {v:sais} où il habite ?",
-              "你认识马克吗？你知道他住哪儿吗？",
-              "认识人 → connaître；知道一件事（où…）→ savoir"
-            ],
-            [
-              "Je {v:sais} conduire, mais ce soir je ne {v:peux} pas.",
-              "我会开车，但今晚开不了。",
-              "本领 savoir vs 当下条件 pouvoir"
+              "Tu {v:connais} ce quartier ? Tu {v:sais} où se trouve la poste ?",
+              "你熟悉这个街区吗？你知道邮局在哪儿吗？",
+              "接地方名词用 connaître；接 où 从句用 savoir"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "移动动词按说话人的位置选：① 去和来：{v:aller} 是离开说话人去别处；{v:venir} 是朝说话人（或听话人）所在的地方来，所以邀请别人「跟我们一起去」说 Tu viens avec nous ?。② 回来的三个词：{v:revenir} 回到说话人所在的这里；{v:retourner} 再去一次、回到那里（说话人不在那儿）；{v:rentrer} 回家、回国、回到常待的地方（Je rentre à huit heures）。③ 带人或动物（自己会走的）：{v:amener} 把人带到某处（说话人这边或目的地），{v:emmener} 把人带走、带去别处：J'amène ma sœur à la fête / J'emmène les enfants à l'école。④ 带东西（要用手拿的）：{v:apporter} 把东西带来，{v:emporter} 把东西带走：Apporte du vin / À emporter（外带）。\na- 系列强调「到达」，em- 系列强调「离开」；中文都说「带」，法语先分人和物，再分来和去。",
+          "id": "mc-aller-venir-retour",
+          "tier": "core",
+          "group": "状态、认知与移动",
+          "h": "移动方向：aller / venir 与 revenir / retourner / rentrer",
+          "text": "法语移动动词取决于说话人与听话人的立足点：{v:aller} 是离开此处去别处；{v:venir} 是朝说话人或听话人所在处来，因此邀请对方「跟我们一起去」要说 Tu viens avec nous ?。表示「回」分三个词：{v:revenir} 指回到说话人此刻所在的这里；{v:retourner} 指再去一次说话人不在的那个地方（须带地点补语）；{v:rentrer} 指回家、回国或回到常住处（可单用）。",
           "formula": [
-            "{v:aller}（去别处）↔ {v:venir}（来说话人这边，含「跟我一起去」）",
-            "{v:revenir}（回到这里）/ {v:retourner}（再去那里）/ {v:rentrer}（回家、回国）",
-            "带人：{v:amener}（带来）/ {v:emmener}（带走）；带物：{v:apporter}（带来）/ {v:emporter}（带走）"
+            "{v:aller}（去别处）↔ {v:venir}（来这里 / 跟你、跟我同去）",
+            "{v:revenir}（回这里）/ {v:retourner}（再去那里）/ {v:rentrer}（回家、回国）"
           ],
           "ex": [
             [
-              "On {v:va} au cinéma. Tu {v:viens} avec nous ?",
-              "我们去看电影。你跟我们一起去吗？",
-              "加入说话人的行动 → venir"
+              "On {v:va} au cinéma ce soir. Tu {v:viens} avec nous ?",
+              "我们今晚去看电影。你跟我们一起去吗？",
+              "加入说话人同行用 venir avec nous"
             ],
             [
-              "Attends-moi, je {v:reviens} tout de suite.",
-              "等我一下，我马上回来。",
-              "回到这里 → revenir"
+              "Attends-moi ici, je {v:reviens} dans cinq minutes.",
+              "在这儿等我，我五分钟后回来。",
+              "回到说话人此刻所在处 → revenir"
             ],
             [
-              "J'ai adoré Rome, j'y {v:retournerai} l'an prochain.",
-              "我太喜欢罗马了，明年还要再去。",
-              "说话人不在罗马，再去那里 → retourner"
-            ],
-            [
-              "J'{v:emmène} les enfants à l'école et j'{v:apporte} des croissants au bureau.",
-              "我送孩子去学校，再带些可颂到办公室。",
-              "带人走 → emmener；带东西来 → apporter"
-            ],
-            [
-              "Tu peux {v:amener} ton copain samedi, mais {v:apporte} un dessert !",
-              "周六你可以带男朋友来，不过带个甜点！",
-              "带人来 → amener；带东西来 → apporter"
+              "J'ai adoré Rome, j'y {v:retournerai} l'an prochain, mais ce soir je dois {v:rentrer}.",
+              "我太喜欢罗马了，明年还要再去，不过今晚我得回家。",
+              "再去别处用 retourner；回家用 rentrer"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "{v:visiter} 和「看望」：① visiter 只接地方和机构：参观城市、博物馆、工厂，看房子（visiter un appartement）。② 看望人要说 {v:rendre visite} {p:à} qqn（较正式）或 {v:aller voir} / {v:passer voir} qqn（日常，passer voir 是顺路去看看）。③ visiter 接人只在职业语境里出现，意思是「出诊、巡视、拜访客户」：Le médecin visite ses malades、Le commercial visite ses clients。学习者说 *Je visite mes amis，法国人会听成「我去巡查我朋友」，很别扭。④ 名词 une visite 却可以用在人身上：faire une visite à qqn、Merci de ta visite。",
+          "id": "mc-visiter-aller-voir",
+          "tier": "core",
+          "group": "状态、认知与移动",
+          "h": "参观地方 visiter vs 看望亲友 aller voir / rendre visite à",
+          "text": "日常表达里，{v:visiter} 接地方、建筑或机构：参观城市、博物馆、古迹或看房（visiter le château、visiter un appartement）。看望亲友要用 {v:aller voir} qqn、{v:passer voir} qqn（顺路看看）或较正式的 {v:rendre visite} {p:à} qqn（注意不可省去 à）。日常说 *Je visite mes amis 容易引起歧义——visiter + 人见于医生巡诊、商业拜访客户等职业语境（Le médecin visite ses patients）。",
           "formula": [
-            "{v:visiter} + 地方 / 机构（visiter Paris、visiter un appartement）",
-            "看望人：{v:rendre visite} {p:à} qqn（正式）/ {v:aller voir}、{v:passer voir} qqn（日常）",
-            "visiter + 人 → 只用于职业语境：le médecin {v:visite} ses malades"
+            "{v:visiter} + 地方 / 机构（visiter un musée / un appartement）",
+            "看望亲友：{v:aller voir} / {v:passer voir} qqn；{v:rendre visite} {p:à} qqn"
           ],
           "ex": [
             [
-              "Nous avons {v:visité} le château.",
-              "我们参观了城堡。",
-              "visiter + 地方"
+              "Nous avons {v:visité} le château et un appartement près du parc.",
+              "我们参观了城堡，还看了一套公园附近的公寓。",
+              "对象是景点和房子 → visiter"
             ],
             [
-              "Je {v:vais voir} mes parents dimanche.",
-              "星期天我去看我父母。",
-              "看望人 → aller voir"
-            ],
-            [
-              "Elle a {v:rendu visite} {p:à} sa grand-mère à l'hôpital.",
-              "她去医院看望了外婆。",
-              "正式说法：rendre visite à + 人"
-            ],
-            [
-              "Je {v:passerai voir} Paul en rentrant.",
-              "我回去的路上顺道看看保罗。",
-              "passer voir = 顺路看望"
-            ],
-            [
-              "Le médecin {v:visite} ses patients le matin.",
-              "医生上午巡诊。",
-              "visiter + 人：只在职业语境"
+              "Dimanche, je {v:vais voir} mes parents et elle {v:rend visite} {p:à} sa grand-mère.",
+              "星期天我去看父母，她去看望外婆。",
+              "看望亲友用 aller voir 或 rendre visite à"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "形容词和副词、très 和 beaucoup：① 形容词修饰名词、作表语，要配合：bon、mauvais、rapide；副词修饰动词，不变：bien、mal、vite。une voiture rapide / Elle conduit vite（不说 *elle conduit rapide）。② c'est bon / c'est bien：c'est bon 说味道和身体的感觉（Ce gâteau est bon），c'est bien 评价行为、作品、情况（C'est bien de faire du sport）。③ 程度词：très 只修饰形容词和副词（très bon、très bien、très vite），也用于 avoir faim 类短语；beaucoup 修饰动词（Il parle beaucoup），beaucoup {p:de} + 名词表示数量（beaucoup de travail）。④ 两个常见错误：*très beaucoup 不存在（说 beaucoup 或 vraiment beaucoup）；*beaucoup intéressant 也不存在（说 très intéressant）。唯一能用 beaucoup 修饰的形容词式比较是 beaucoup plus / moins / trop：beaucoup plus intéressant。",
+          "id": "mc-bon-bien-adj-adv",
+          "tier": "core",
+          "group": "形容词、副词与程度",
+          "h": "形容词 bon / mauvais / rapide vs 副词 bien / mal / vite",
+          "text": "{a:bon}、{a:mauvais}、{a:rapide} 是形容词，修饰名词或作表语，须随名词配合性数（un bon film、une voiture rapide）；{a:bien}、{a:mal}、{a:vite}（或 rapidement）是副词，修饰动词，不变形（elle chante bien、j'ai mal dormi、elle conduit vite，不说 *elle conduit rapide）。",
           "formula": [
-            "bon / mauvais / rapide（形容词）+ 名词；动词 + bien / mal / vite（副词）",
-            "très + 形容词 / 副词；动词 + beaucoup；beaucoup {p:de} + 名词",
-            "不说 *très beaucoup、*beaucoup intéressant；可以说 beaucoup plus / trop + 形容词"
+            "修饰名词（配合）：{a:bon} / {a:mauvais} / {a:rapide} + 名词",
+            "修饰动词（不变）：动词 + {a:bien} / {a:mal} / {a:vite}"
           ],
           "ex": [
             [
-              "C'est un {a:bon} film. Les acteurs jouent {a:bien}.",
+              "C'est un {a:bon} film et les acteurs jouent {a:bien}.",
               "这是一部好电影，演员演得很好。",
-              "bon 修饰 film；bien 修饰 jouent"
-            ],
-            [
-              "Il est très bavard : il parle {k:beaucoup}.",
-              "他很健谈：话很多。",
-              "très + 形容词；动词 + beaucoup"
+              "bon 修饰名词 film；bien 修饰动词 jouent"
             ],
             [
               "Sa voiture est {a:rapide}, mais elle ne conduit pas {a:vite}.",
               "她的车很快，但她开得不快。",
-              "形容词 rapide 修饰车；副词 vite 修饰 conduire"
-            ],
-            [
-              "Ce livre est très intéressant, je l'aime {k:beaucoup}.",
-              "这本书很有意思，我非常喜欢。",
-              "形容词用 très；动词用 beaucoup，不说 très beaucoup"
-            ],
-            [
-              "Il a {k:beaucoup de} travail, mais c'est {k:beaucoup} plus intéressant qu'avant.",
-              "他工作很多，但比以前有意思多了。",
-              "beaucoup de + 名词；beaucoup + 比较级"
+              "形容词 rapide 修饰车；副词 vite 修饰动词 conduire"
             ]
           ]
         },
         {
-          "index": 5,
-          "text": "两组「长短形式」和 neuf / nouveau：① an / année、jour / journée、matin / matinée、soir / soirée：短形式（an、jour、matin、soir）是时间单位，用来计数、说年龄和频率：trois ans、deux jours、tous les jours、tous les soirs。长形式（année、journée、matinée、soirée）强调这段时间的过程和内容：toute la journée、toute l'année；前面有描述性形容词、序数词、quelques、plusieurs、combien de 时也用长形式：une belle soirée、une bonne année、en deuxième année、quelques années、plusieurs journées。chaque 后两种都常见（chaque jour、chaque année）。② {a:neuf} 是全新、出厂后没用过的，放在名词后：une voiture neuve、tout neuf；{a:nouveau} 是新换的、另一个、新出现的，放在名词前：ma nouvelle voiture（我刚换的车，可以是二手车）、un nouveau collègue。所以一辆二手车可以是 ma nouvelle voiture, mais elle n'est pas neuve。",
+          "id": "mc-tres-beaucoup",
+          "tier": "core",
+          "group": "形容词、副词与程度",
+          "h": "程度副词 très vs beaucoup",
+          "text": "{k:très} 修饰形容词和副词（très intéressant、très vite），不单独修饰动词；{k:beaucoup} 修饰动词（il travaille beaucoup），也可以用 {k:beaucoup de} + 名词表示数量（beaucoup de travail），或修饰比较级与 trop（beaucoup plus intéressant、beaucoup moins cher、beaucoup trop vite）。不能把两者叠用成 *très beaucoup，也不能用 *beaucoup intéressant 直接修饰原级形容词。",
           "formula": [
-            "数词 / 年龄 / tous les → an、jour、matin、soir（trois {a:ans}、tous les {a:jours}）",
-            "过程 / toute la / 形容词 / 序数词 / quelques → année、journée、soirée（toute la {a:journée}）",
-            "{a:neuf}（全新，后置）↔ {a:nouveau} / {a:nouvelle}（新换的，前置）"
+            "{k:très} + 形容词 / 副词（不说 *beaucoup intéressant）",
+            "动词 + {k:beaucoup}；{k:beaucoup de} + 名词；{k:beaucoup} + plus / moins / trop（不说 *très beaucoup）"
+          ],
+          "ex": [
+            [
+              "Il est {k:très} bavard : il parle {k:beaucoup}.",
+              "他很健谈：话很多。",
+              "形容词前用 très；动词后用 beaucoup"
+            ],
+            [
+              "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
+              "他工作很多，但这个项目有意思得多。",
+              "名词前用 beaucoup de；比较级前用 beaucoup"
+            ]
+          ]
+        },
+        {
+          "id": "mc-avoir-tres-etats",
+          "tier": "advanced",
+          "group": "高频语义与搭配辨析",
+          "h": "avoir 状态短语的程度加强与 être chaud 陷阱",
+          "text": "avoir faim / soif / froid / chaud / peur / sommeil / mal / envie de 虽然含名词，但在法语中整体当感受短语用，加强程度固定加 {k:très}（不用 beaucoup，也不加冠词）：J'ai très faim、J'ai très peur、J'ai très mal au dos（书面也见 avoir grand-faim）。切忌把人的冷热说成 être：Je suis chaud 在口语里指「我对某事跃跃欲试」（有时甚至带性暗示），Je suis froid 指「我性格冷漠」，都不表示人觉得热或冷。",
+          "formula": [
+            "{v:avoir} + {k:très} + faim / soif / froid / chaud / peur / sommeil / mal（不用 beaucoup）",
+            "人觉得热 / 冷 → J'{v:ai} chaud / froid（区别于 Je suis chaud / froid）"
+          ],
+          "ex": [
+            [
+              "Après deux heures de marche, j'{v:ai} {k:très} soif et {k:très} faim.",
+              "步行两小时后，我非常渴也非常饿。",
+              "avoir soif / faim 加强程度用 très"
+            ],
+            [
+              "Je suis tombé dans l'escalier et j'{v:ai} {k:très} mal au genou.",
+              "我在楼梯上摔倒了，膝盖非常疼。",
+              "avoir mal 加强程度用 très，不用 beaucoup"
+            ]
+          ]
+        },
+        {
+          "id": "mc-savoir-vs-pouvoir",
+          "tier": "advanced",
+          "group": "高频语义与搭配辨析",
+          "h": "学会的本领 savoir vs 当下条件 pouvoir",
+          "text": "同样接动词不定式，{v:savoir} 指通过学习掌握的技能或本领（会游泳、会开车、会看乐谱），{v:pouvoir} 指此刻客观条件允许、身体状态容许或获得许可（与 B1「情态动词与动词短语」一致）。「会做但今天做不了」最能看出两者的分工。",
+          "formula": [
+            "{v:savoir} + 不定式（学会的本领）↔ {v:pouvoir} + 不定式（当下条件 / 许可）"
+          ],
+          "ex": [
+            [
+              "Je {v:sais} très bien nager, mais aujourd'hui j'ai mal à l'épaule : je ne {v:peux} pas nager.",
+              "我很会游泳，但今天肩膀疼：没法游。",
+              "本领用 savoir；当下受限于身体用 pouvoir"
+            ],
+            [
+              "Excusez-moi, est-ce que je {v:peux} ouvrir la fenêtre ?",
+              "打扰一下，我可以开一下窗户吗？",
+              "请求许可 → pouvoir"
+            ]
+          ]
+        },
+        {
+          "id": "mc-cest-bon-bien",
+          "tier": "advanced",
+          "group": "高频语义与搭配辨析",
+          "h": "味道与身体感受 C'est bon vs 行为评价 C'est bien",
+          "text": "用 C'est 作泛指评价时（表语保持阳性单数）：{a:C'est bon} 用于评价食物饮品的味道好吃或身体感受舒适（Ce chocolat, c'est très bon !）；{a:C'est bien} 用于评价行为、习惯、作品、成绩或做法值得赞许（Lire chaque soir, c'est vraiment bien.）。",
+          "formula": [
+            "味道 / 身体感受 → C'est {a:bon}；行为 / 习惯 / 作品评价 → C'est {a:bien}"
+          ],
+          "ex": [
+            [
+              "Goûte cette tarte aux poires : c'est vraiment {a:bon} !",
+              "尝尝这个梨子派：真好吃！",
+              "食物味道好 → C'est bon（c'est 后保持阳性单数）"
+            ],
+            [
+              "Tu viens au bureau à vélo tous les matins ? C'est très {a:bien} !",
+              "你每天早上骑车上班？这真好！",
+              "赞许某种习惯或做法 → C'est bien"
+            ]
+          ]
+        },
+        {
+          "id": "mc-aimer-degres",
+          "tier": "advanced",
+          "group": "高频语义与搭配辨析",
+          "h": "对人说「喜欢」的程度递进：aimer bien < aimer beaucoup < aimer",
+          "text": "当 {v:aimer} 的宾语是人时，不加副词反而程度最深：aimer qqn 通常指「爱」（爱情或至亲深爱）；加上 bien 反而冲淡语气，aimer bien qqn 只是友善的「有好感、挺喜欢」；aimer beaucoup qqn 介于两者之间，指对挚友或亲友的「非常喜欢」。对食物或事物则正常递增（j'aime bien / beaucoup le jazz）。",
+          "formula": [
+            "对人：aimer {a:bien}（有好感）< aimer {a:beaucoup}（很喜欢，偏友情）< {v:aimer}（爱）"
+          ],
+          "ex": [
+            [
+              "C'est un voisin sympa : je l'{v:aime bien}, mais nous ne sommes pas amis intimes.",
+              "他是一位友善的邻居：我对他挺有好感，但我们算不上深交。",
+              "对人表淡淡好感 → aimer bien"
+            ],
+            [
+              "Antoine est mon meilleur ami, je l'{v:aime beaucoup}.",
+              "安托万是我最好的朋友，我很喜欢他。",
+              "对挚友的深厚喜欢而非爱情 → aimer beaucoup"
+            ]
+          ]
+        },
+        {
+          "id": "mc-an-jour-duree",
+          "tier": "advanced",
+          "group": "时间、新旧与携带",
+          "h": "时间单位短形（an / jour / matin / soir）vs 过程长形（année / journée / matinée / soirée）",
+          "text": "短形（阳性：an、jour、matin、soir）偏重时间刻度与计数，用于数词后、年龄、频率（vingt ans、trois jours、tous les matins、deux fois par an）。长形（阴性：année、journée、matinée、soirée）强调整段持续的过程与内容，常与 tout、序数词、描述性形容词及 quelques / plusieurs 连用（toute la journée、en deuxième année、une belle soirée、quelques années）。注意 chaque jour 与 chaque année 都很常用，l'an dernier / l'année dernière 与 l'an prochain / l'année prochaine 均可。",
+          "formula": [
+            "数词 / 年龄 / tous les / par → an、jour、matin、soir",
+            "toute la / 形容词 / 序数词 / quelques → année、journée、matinée、soirée"
+          ],
+          "ex": [
+            [
+              "Il a vingt {a:ans} et il a passé toute l'{a:année} à Lyon.",
+              "他二十岁，整年都在里昂度过。",
+              "年龄计数用 ans；toute l' 强调一整年过程用 année"
+            ],
+            [
+              "J'ai travaillé toute la {a:journée}, puis nous avons passé une belle {a:soirée}.",
+              "我工作了一整天，然后我们度过了一个美好的夜晚。",
+              "toute la 与形容词 belle 引出长形 journée / soirée"
+            ]
+          ]
+        },
+        {
+          "id": "mc-neuf-nouveau",
+          "tier": "advanced",
+          "group": "时间、新旧与携带",
+          "h": "nouveau（新换的、前置）vs neuf（全新未用、后置）",
+          "text": "{a:nouveau}（阴性 nouvelle，元音 / 哑音 h 开头阳性单数名词前用 nouvel）通常放在名词前，表示「新换的、新来的、另一个、新款」，既可修饰人也可修饰物（mon nouveau collègue、ma nouvelle voiture——刚换的车可以是二手的）；{a:neuf}（阴性 neuve）放在名词后，专指刚造出来、未曾用过的「全新」物品（une voiture neuve），不用于形容人（与 B1「形容词的位置」一致）。固定问候 Quoi de neuf ? 意为「有什么新鲜事？」。",
+          "formula": [
+            "{a:nouveau} / nouvel / nouvelle + 名词（新换的、新来的，前置）",
+            "名词 + {a:neuf} / neuve（全新未用过的物品，后置）"
           ],
           "ex": [
             [
               "Elle a une {a:nouvelle} voiture, mais elle n'est pas {a:neuve}.",
-              "她换了一辆车，不过不是全新的。",
-              "nouvelle = 新换的；neuve = 全新未用过"
+              "她有一辆新换的车，不过不是全新的。",
+              "nouvelle = 新换的（可为二手）；neuve = 全新未用"
             ],
             [
-              "Il a vingt {a:ans}. Il a passé toute l'{a:année} à Lyon.",
-              "他二十岁。他整年都在里昂。",
-              "数词 → ans；整段过程 → toute l'année"
-            ],
-            [
-              "J'ai travaillé toute la {a:journée} et j'ai passé une belle {a:soirée}.",
-              "我工作了一整天，晚上过得很愉快。",
-              "toute la → journée；形容词 belle → soirée"
-            ],
-            [
-              "Il a vingt {a:ans} et il est en deuxième {a:année} de médecine.",
-              "他二十岁，在读医科二年级。",
-              "数词计数 → ans；序数词 → année"
-            ],
-            [
-              "Je fais du sport tous les {a:matins} depuis quelques {a:années}.",
-              "这几年我每天早上都运动。",
-              "tous les → matins；quelques → années"
-            ]
-          ]
-        }
-      ],
-      "tables": [
-        {
-          "title": "易混词对照",
-          "headers": [
-            "意思",
-            "用法 A",
-            "用法 B",
-            "判断"
-          ],
-          "rows": [
-            [
-              "知道 / 会",
-              "savoir + 不定式 / 从句",
-              "connaître + 名词",
-              "后面接什么"
-            ],
-            [
-              "去 / 来",
-              "aller（离开说话人）",
-              "venir（朝说话人来）",
-              "说话人在哪"
-            ],
-            [
-              "回来",
-              "revenir（回这里）/ retourner（再去那里）",
-              "rentrer（回家、回国）",
-              "回到哪"
-            ],
-            [
-              "带人",
-              "amener（带来）",
-              "emmener（带走）",
-              "人自己会走"
-            ],
-            [
-              "带物",
-              "apporter（带来）",
-              "emporter（带走）",
-              "东西要用手拿"
-            ],
-            [
-              "看",
-              "visiter + 地方",
-              "rendre visite à / aller voir + 人",
-              "对象是地方还是人"
-            ],
-            [
-              "好",
-              "bon（形容词）",
-              "bien（副词）",
-              "修饰名词还是动词"
-            ],
-            [
-              "很",
-              "très + 形容词 / 副词",
-              "beaucoup + 动词 / de + 名词",
-              "修饰什么"
-            ],
-            [
-              "新",
-              "neuf（全新，后置）",
-              "nouveau（新换的，前置）",
-              "有没有用过"
-            ],
-            [
-              "年 / 天",
-              "an、jour（计数）",
-              "année、journée（过程）",
-              "计数还是强调过程"
+              "Je te présente mon {a:nouveau} collègue ; il a acheté un vélo {a:neuf}.",
+              "给你介绍我的新同事；他买了一辆全新自行车。",
+              "人用前置 nouveau；全新物品用后置 neuf"
             ]
           ]
         },
         {
-          "title": "avoir + 名词的状态短语",
-          "tag": "r0",
+          "id": "mc-amener-apporter",
+          "tier": "advanced",
+          "group": "时间、新旧与携带",
+          "h": "带人 / 动物 amener / emmener vs 带物 apporter / emporter",
+          "text": "中文都说「带」，法语先区分带的是自己会走的「人 / 动物」还是用手拿的「物」，再按前缀区分「带来（a-，朝向目的地或说话人）」与「带走（em-，离开出发地）」：带人来用 {v:amener}，带人走用 {v:emmener}；带物来用 {v:apporter}，带物走用 {v:emporter}（餐厅常见 plats à emporter「外带餐点」）。",
+          "formula": [
+            "带人 / 动物：{v:amener}（带来）↔ {v:emmener}（带走）",
+            "带东西：{v:apporter}（带来）↔ {v:emporter}（带走）"
+          ],
+          "ex": [
+            [
+              "J'{v:emmène} les enfants à l'école et j'{v:apporte} des croissants au bureau.",
+              "我送孩子去学校，再带些可颂到办公室。",
+              "带人离开用 emmener；带食物到达用 apporter"
+            ],
+            [
+              "Tu peux {v:amener} ton ami samedi, mais n'oublie pas d'{v:emporter} ton parapluie !",
+              "周六你可以带朋友来，但别忘记把雨伞带走！",
+              "带人来用 amener；带物走用 emporter"
+            ]
+          ]
+        },
+        {
+          "id": "mc-voir-entendre-sens",
+          "tier": "detail",
+          "group": "感官动词辨析",
+          "h": "无意感官结果 voir / entendre vs 主动动作 regarder / écouter",
+          "text": "视觉和听觉在法语里严格区分「感官自然接收到（结果）」与「有意识地把注意力投过去（动作）」：{v:voir} 是「看见」，{v:regarder} 是「看、注视」；{v:entendre} 是「听见」，{v:écouter} 是「听、倾听」。另外注意这四个动词都直接接宾语，不加介词（见 B2「动词后面接什么介词」）。",
+          "formula": [
+            "自然接收到（结果）：{v:voir}（看见）、{v:entendre}（听见）",
+            "主动专注（动作）：{v:regarder}（看）、{v:écouter}（听）"
+          ],
+          "ex": [
+            [
+              "J'{v:entends} de la musique dans la rue, mais je n'{v:écoute} pas la radio.",
+              "我听见街上有音乐声，但我没在听广播。",
+              "无意入耳用 entendre；主动收听用 écouter"
+            ],
+            [
+              "Regarde bien ce tableau : tu {v:vois} la signature en bas à droite ?",
+              "仔细看这幅画：你看见右下角的签名吗？",
+              "主动注视用 regarder；看到结果用 voir"
+            ]
+          ]
+        }
+      ],
+      "traps": [],
+      "tables": [
+        {
+          "title": "高频易混词速断表",
+          "role": "quickref",
+          "headers": [
+            "中文常译",
+            "用法 A",
+            "用法 B",
+            "判断关键"
+          ],
+          "rows": [
+            [
+              "冷 / 饿 / 年龄",
+              "{v:avoir} + 无冠词名词",
+              "天气 il {v:fait} / 存在 il y {v:a}",
+              "人的感觉 vs 天气 / 存在"
+            ],
+            [
+              "知道 / 会",
+              "{v:savoir} + 不定式 / 从句",
+              "{v:connaître} + 名词",
+              "看后面接什么成分"
+            ],
+            [
+              "会 / 能",
+              "{v:savoir}（学会的本领）",
+              "{v:pouvoir}（当下条件 / 许可）",
+              "长期技能 vs 此刻条件"
+            ],
+            [
+              "去 / 来 / 回",
+              "{v:aller} / {v:retourner}（别处）",
+              "{v:venir} / {v:revenir}（说话人侧）/ {v:rentrer}（家）",
+              "看说话人立足点"
+            ],
+            [
+              "带",
+              "带人 {v:amener} / {v:emmener}",
+              "带物 {v:apporter} / {v:emporter}",
+              "先分人物，再分来去"
+            ],
+            [
+              "看 / 参观",
+              "{v:visiter} + 地方",
+              "{v:aller voir} / {v:rendre visite} {p:à} + 亲友",
+              "地方 vs 亲友"
+            ],
+            [
+              "好 / 很",
+              "{a:bon}（名）/ {k:très}（形副）",
+              "{a:bien}（动）/ {k:beaucoup}（动、de+名）",
+              "修饰名词还是动词"
+            ],
+            [
+              "新 / 年与天",
+              "{a:nouveau}（前置新换）/ an、jour（计数）",
+              "{a:neuf}（后置全新）/ année、journée（过程）",
+              "全新与否 / 刻度 vs 过程"
+            ]
+          ]
+        },
+        {
+          "title": "高频易混动词现在时变位（对照变位词典）",
+          "tag": "mc-savoir-connaitre",
+          "fromConjVerbs": [
+            "savoir",
+            "connaître",
+            "pouvoir",
+            "aller",
+            "venir"
+          ],
+          "note": "由变位词典自动生成：注意 savoir 单数 sais / sait 与复数 savons / savez / savent，以及 connaître 在 t 前保留长音符 î。"
+        },
+        {
+          "title": "avoir 状态短语与程度加强",
+          "tag": "mc-avoir-tres-etats",
           "headers": [
             "短语",
             "意思",
-            "加强"
+            "程度加强"
           ],
           "rows": [
             [
               "{v:avoir} faim / soif",
               "饿 / 渴",
-              "avoir très faim"
+              "avoir {k:très} faim / soif"
             ],
             [
               "{v:avoir} chaud / froid",
               "（人）觉得热 / 冷",
-              "avoir très froid"
+              "avoir {k:très} chaud / froid"
             ],
             [
               "{v:avoir} peur / honte",
               "害怕 / 羞愧",
-              "avoir très peur"
+              "avoir {k:très} peur"
             ],
             [
               "{v:avoir} sommeil",
               "困",
-              "avoir très sommeil"
+              "avoir {k:très} sommeil"
+            ],
+            [
+              "{v:avoir} mal à + 身体部位",
+              "……疼",
+              "avoir {k:très} mal au dos"
             ],
             [
               "{v:avoir} raison / tort",
@@ -12968,41 +13427,26 @@
               "avoir tout à fait raison"
             ],
             [
-              "{v:avoir} mal à + 身体部位",
-              "……疼",
-              "avoir très mal au dos"
-            ],
-            [
               "{v:avoir} envie de / besoin de",
               "想要 / 需要",
-              "avoir très envie de"
-            ],
-            [
-              "{v:avoir} l'air + 形容词",
-              "看起来",
-              "Elle a l'air fatiguée."
-            ],
-            [
-              "{v:avoir} lieu",
-              "举行、发生",
-              "—"
+              "avoir {k:très} envie de"
             ]
           ],
-          "note": "Je suis chaud / Je suis froid 不表示觉得热 / 冷：前者是俚语「跃跃欲试」，后者是「性格冷漠」。"
+          "note": "Je suis chaud 在口语里指「跃跃欲试」，Je suis froid 指「性格冷漠」，不表示人觉得冷热。"
         },
         {
-          "title": "带人和带物",
-          "tag": "r2",
+          "title": "带人与带物四动词对照",
+          "tag": "mc-amener-apporter",
           "headers": [
-            "",
-            "带来（到这里 / 目的地）",
+            "对象",
+            "带来（朝向这里 / 目的地）",
             "带走（离开这里）"
           ],
           "rows": [
             [
               "人、动物",
-              "{v:amener}：J'amène mon chien.",
-              "{v:emmener}：J'emmène les enfants au parc."
+              "{v:amener}：J'amène mon ami.",
+              "{v:emmener}：J'emmène les enfants à l'école."
             ],
             [
               "东西",
@@ -13016,99 +13460,266 @@
         {
           "wrong": "Je suis faim et je suis vingt ans.",
           "right": "J'{v:ai} faim et j'{v:ai} vingt ans.",
-          "why": "按中文「我饿」「我二十岁」用了 être。法语把饥饿、年龄看作「有」的东西，用 avoir。",
-          "tag": "t0"
+          "why": "按中文「我饿」「我二十岁」用了 être。法语把年龄、饥饿等状态用 avoir 表达，名词前不加冠词。",
+          "tag": "mc-avoir-etats"
         },
         {
           "wrong": "Je connais qu'il habite à Lyon.",
           "right": "Je {v:sais} qu'il habite à Lyon.",
-          "why": "中文都说「知道」。connaître 只接名词；后面接 que 从句时只能用 savoir。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Ce chocolat, c'est très bien !",
-          "right": "Ce chocolat, c'est très bon !",
-          "why": "想夸吃的东西好吃。说味道用 c'est bon；c'est bien 是对行为、作品的评价。",
-          "tag": "t3"
-        },
-        {
-          "wrong": "J'ai beaucoup faim.",
-          "right": "J'ai très faim.",
-          "why": "faim 是名词，以为要用 beaucoup。avoir faim / froid / peur 这类短语习惯用 très 加强。",
-          "tag": "t4"
+          "why": "中文都说「知道」。connaître 只接名词宾语；后面接 que 从句或不定式时用 savoir。",
+          "tag": "mc-savoir-connaitre"
         },
         {
           "wrong": "Ce week-end, je visite mes grands-parents.",
-          "right": "Ce week-end, je {v:rends visite à} mes grands-parents.",
-          "why": "照英语 visit my grandparents 用了 visiter。visiter 只接地方；看望人用 rendre visite à 或 aller voir。",
-          "tag": "r3"
+          "right": "Ce week-end, je {v:rends visite} {p:à} mes grands-parents.",
+          "why": "受英语 visit my grandparents 影响用了 visiter。日常看望亲友用 rendre visite à 或 aller voir。",
+          "tag": "mc-visiter-aller-voir"
         },
         {
-          "wrong": "J'apporte mes enfants à l'école.",
-          "right": "J'{v:emmène} mes enfants à l'école.",
-          "why": "中文「带孩子」「带东西」都是「带」。法语带人用 amener / emmener，apporter / emporter 只用于要拿在手上的东西。",
-          "tag": "r2"
+          "wrong": "J'ai beaucoup faim.",
+          "right": "J'ai {k:très} faim.",
+          "why": "看到 faim 是名词就用了 beaucoup。avoir faim / froid / peur / mal 等状态短语习惯用 très 加强。",
+          "tag": "mc-avoir-tres-etats"
         },
         {
           "wrong": "Il fait chaud, je suis chaud.",
           "right": "Il fait chaud, j'{v:ai} chaud.",
-          "why": "按英语 I am hot 用了 être。人觉得热用 avoir chaud；je suis chaud 是俚语，意思完全不同。",
-          "tag": "r0"
+          "why": "按英语 I am hot 用了 être。人觉得热用 avoir chaud；Je suis chaud 在口语里指「跃跃欲试」，意思完全不同。",
+          "tag": "mc-avoir-tres-etats"
+        },
+        {
+          "wrong": "Ce chocolat, c'est très bien !",
+          "right": "Ce chocolat, c'est très {a:bon} !",
+          "why": "想夸食物好吃。评价食物味道与身体感受用 c'est bon；c'est bien 用于评价行为、习惯或作品。",
+          "tag": "mc-cest-bon-bien"
         },
         {
           "wrong": "J'ai passé toute la jour à la bibliothèque.",
           "right": "J'ai passé toute la {a:journée} à la bibliothèque.",
-          "why": "只记住了 jour。强调「一整天」的过程要用长形式 journée（阴性），toute la 后面就是信号。",
-          "tag": "r5"
+          "why": "只记得短形 jour。与 toute la 连用强调整天持续过程时，要用阴性长形 journée。",
+          "tag": "mc-an-jour-duree"
+        },
+        {
+          "wrong": "J'apporte mes enfants à l'école.",
+          "right": "J'{v:emmène} mes enfants à l'école.",
+          "why": "中文「带孩子」「带东西」都用「带」。法语带人走用 emmener，apporter / emporter 用于东西。",
+          "tag": "mc-amener-apporter"
         }
       ],
-      "exceptions": [
-        "jour / journée、soir / soirée、matin / matinée 和 an / année 同理：数词后用短形式（trois jours），强调整段过程用长形式（toute la journée）。",
-        "an / année 两可的固定说法：l'an dernier / l'année dernière、l'an prochain / l'année prochaine；只用 an：par an、le Nouvel An、Jour de l'An。",
-        "aimer bien < aimer beaucoup < aimer：对人说 Je t'aime 是「我爱你」，Je t'aime bien 只是「我挺喜欢你」。",
-        "entendre（听见）/ écouter（听）；voir（看见）/ regarder（看）：前者是结果，后者是有意的动作。",
-        "Je suis chaud（俚语：跃跃欲试）、Je suis froid（性格冷漠）≠ J'ai chaud / J'ai froid。",
-        "connaître 不接不定式、不接 que 从句：Je sais nager / Je sais que…（不说 je connais nager）。",
-        "neuf（全新）vs nouveau（新换的）：ma nouvelle voiture 可以是二手车；Quoi de neuf ? = 有什么新鲜事？"
+      "pairs": [
+        {
+          "a": "Il fait froid ici.",
+          "b": "J'ai froid ici.",
+          "d": "说环境或天气冷用无人称 il fait froid；说人自己觉得冷用 avoir froid",
+          "tag": "mc-avoir-etats"
+        },
+        {
+          "a": "Je sais jouer du piano.",
+          "b": "Je peux jouer du piano.",
+          "d": "savoir 表示学会了弹钢琴这项本领；pouvoir 表示此刻客观条件允许或被准许弹钢琴",
+          "tag": "mc-savoir-vs-pouvoir"
+        },
+        {
+          "a": "J'aime bien Paul.",
+          "b": "J'aime Paul.",
+          "d": "对人用 aimer bien 只是友善的「有好感」；直接用 aimer 反而程度最深，表示「爱」",
+          "tag": "mc-aimer-degres"
+        },
+        {
+          "a": "Elle a acheté une nouvelle voiture.",
+          "b": "Elle a acheté une voiture neuve.",
+          "d": "nouvelle 放名词前，指新换的车（可能是二手）；neuve 放名词后，指全新未用过的车",
+          "tag": "mc-neuf-nouveau"
+        }
+      ],
+      "tagAliases": {
+        "r0": "mc-avoir-etats",
+        "r1": "mc-savoir-connaitre",
+        "r2": "mc-aller-venir-retour",
+        "r3": "mc-visiter-aller-voir",
+        "r4": "mc-bon-bien-adj-adv",
+        "r5": "mc-an-jour-duree",
+        "t0": "mc-avoir-etats",
+        "t1": "mc-savoir-connaitre",
+        "t2": "mc-savoir-vs-pouvoir",
+        "t3": "mc-cest-bon-bien",
+        "t4": "mc-avoir-tres-etats",
+        "t5": "mc-aimer-degres"
+      },
+      "drillPatches": [
+        { "match": "Ferme la fenêtre, s'il te plaît, j'ai froid.", "g": "mc-avoir-etats" },
+        { "match": "Tu as raison, j'aurais dû t'écouter.", "g": "mc-avoir-etats" },
+        { "match": "Prends ton écharpe : il fait très froid dehors ce matin.", "g": "mc-avoir-etats" },
+        { "match": "Attention, il y a beaucoup de voitures sur cette avenue le matin.", "g": "mc-avoir-etats" },
+        { "match": "Les enfants ont sommeil après cette longue journée au parc.", "g": "mc-avoir-etats" },
+        { "match": "Je pense que tu as tort de refuser cette proposition.", "g": "mc-avoir-etats" },
+        { "match": "Près de chez moi, il y a un marché tous les samedis matin.", "g": "mc-avoir-etats" },
+        { "match": "Ma sœur a dix-huit ans.", "g": "mc-avoir-etats" },
+        { "match": "Tu peux me servir un verre d'eau ? J'ai vraiment soif.", "g": "mc-avoir-etats" },
+        { "match": "Ouvre un peu la fenêtre, nous avons chaud dans cette salle.", "g": "mc-avoir-etats" },
+        { "match": "Mon petit cousin est neuf ans aujourd'hui.", "g": "mc-avoir-etats" },
+        { "match": "Nous sommes faim après ce long trajet en train.", "g": "mc-avoir-etats" },
+        { "match": "Notre chat a peur de l'aspirateur et file sous le canapé.", "g": "mc-avoir-etats", "z": "我们的猫害怕吸尘器，一下子就钻到沙发底下。" },
+        { "match": "Tu sais conduire ?", "g": "mc-savoir-connaitre" },
+        { "match": "Je connais bien ce quartier, j'y ai habité dix ans.", "g": "mc-savoir-connaitre" },
+        { "match": "Est-ce que tu connais le nouveau directeur de l'école ?", "g": "mc-savoir-connaitre" },
+        { "match": "Ma fille sait déjà faire du vélo sans petites roues.", "g": "mc-savoir-connaitre" },
+        { "match": "Est-ce que vous connaissez ce roman de Marguerite Duras ?", "g": "mc-savoir-connaitre" },
+        { "match": "Nous savons très bien la ville de Strasbourg.", "g": "mc-savoir-connaitre" },
+        { "match": "Mes parents connaissent ce médecin depuis quinze ans.", "g": "mc-savoir-connaitre" },
+        { "match": "Je sais qu'elle parle couramment trois langues.", "g": "mc-savoir-connaitre" },
+        { "match": "Est-ce que vous savez si la pharmacie est ouverte le dimanche ?", "g": "mc-savoir-connaitre" },
+        { "match": "Nous savons qu'il va déménager à Nantes en septembre.", "g": "mc-savoir-connaitre" },
+        { "match": "Je ne connais pas quand le train de Bordeaux arrive.", "g": "mc-savoir-connaitre" },
+        { "match": "Tu sais pourquoi Samir n'est pas venu à la réunion ?", "g": "mc-savoir-connaitre" },
+        { "match": "Je connais la ville où il habite.", "g": "mc-savoir-connaitre" },
+        { "match": "Je sais très bien nager, mais aujourd'hui j'ai mal à l'épaule : je ne peux pas aller à la piscine.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "Excusez-moi, est-ce que je peux ouvrir la fenêtre ? Il fait chaud ici.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "Mon grand-père sait jouer aux échecs depuis son enfance, mais il ne voit plus assez bien pour jouer.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "Hugo s'est cassé la jambe : il sait faire du ski, mais cet hiver il ne peut pas en faire.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "La porte est fermée à clé, je ne sais pas entrer dans le bureau.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "Élodie sait lire les partitions, mais elle a oublié ses lunettes chez elle.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "On va au cinéma ce soir. Tu viens avec nous ?", "g": "mc-aller-venir-retour" },
+        { "match": "Attends-moi ici, je reviens dans cinq minutes.", "g": "mc-aller-venir-retour" },
+        { "match": "Tu sais ce qui m'est arrivé ce matin ? Il manquait un papier dans mon dossier, donc je dois retourner à la mairie demain.", "g": "mc-aller-venir-retour" },
+        { "match": "Merci pour cette belle soirée, il est presque minuit : je dois rentrer.", "g": "mc-aller-venir-retour" },
+        { "match": "Demain soir, Thomas va dans un nouveau restaurant du quartier pour la première fois.", "g": "mc-aller-venir-retour" },
+        { "match": "Je vais faire des courses au marché, tu veux venir avec moi ?", "g": "mc-aller-venir-retour" },
+        { "match": "Je passe à la boulangerie et je retourne ici dans dix minutes.", "g": "mc-aller-venir-retour" },
+        { "match": "Après trois ans au Québec, Nadia rentre enfin en France chez ses parents.", "g": "mc-aller-venir-retour", "z": "在魁北克待了三年后，纳迪娅终于回法国父母家。" },
+        { "match": "Dimanche, je vais voir ma grand-mère.", "g": "mc-visiter-aller-voir" },
+        { "match": "Pendant notre voyage en Égypte, nous avons visité cette pyramide avec un guide.", "g": "mc-visiter-aller-voir" },
+        { "match": "Samedi prochain, Camille va rendre visite à son oncle qui habite à Angers.", "g": "mc-visiter-aller-voir" },
+        { "match": "Cet après-midi, nous allons visiter un appartement près du parc.", "g": "mc-visiter-aller-voir" },
+        { "match": "Samedi, je vais visiter mes grands-parents à Dijon.", "g": "mc-visiter-aller-voir" },
+        { "match": "Demain matin, les touristes vont visiter la cathédrale de Chartres.", "g": "mc-visiter-aller-voir" },
+        { "match": "Dimanche, nous allons voir nos cousins à Lille.", "g": "mc-visiter-aller-voir" },
+        { "match": "Elle chante très bien.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Nous avons mangé un très bon gâteau au chocolat.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Elle travaille beaucoup.", "g": "mc-tres-beaucoup" },
+        { "match": "Nous avons pris un train rapide pour arriver avant midi.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Tu parles trop vite, je n'arrive pas à tout noter.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "J'ai mal dormi à cause des travaux dans la rue.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Cette valise est très lourde, je vais t'aider à la porter.", "g": "mc-tres-beaucoup" },
+        { "match": "Il fait beaucoup chaud dans cette salle aujourd'hui.", "g": "mc-tres-beaucoup" },
+        { "match": "Manon court très rapide pour son âge.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "C'est un mauvais moment pour lui parler de ce problème.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "C'est une bonne nageuse.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Mon frère cadet est très bavard.", "g": "mc-tres-beaucoup" },
+        { "match": "Goûte cette tarte aux poires maison : c'est vraiment bon !", "g": "mc-cest-bon-bien" },
+        { "match": "Tu prends le vélo au lieu de la voiture tous les matins ? C'est très bien !", "g": "mc-cest-bon-bien" },
+        { "match": "Lire un peu chaque soir avant de dormir, c'est vraiment bien.", "g": "mc-cest-bon-bien" },
+        { "match": "Cette mangue bien mûre, c'est vraiment bon !", "g": "mc-cest-bon-bien" },
+        { "match": "Mmm, cette soupe aux légumes maison, c'est vraiment bien !", "g": "mc-cest-bon-bien" },
+        { "match": "Tu as aidé ta voisine à monter ses courses ? C'est très bon !", "g": "mc-cest-bon-bien" },
+        { "match": "Ce fromage de chèvre avec du miel, c'est vraiment bon !", "g": "mc-cest-bon-bien" },
+        { "match": "J'ai très faim.", "g": "mc-avoir-tres-etats" },
+        { "match": "En hiver, sans chauffage, nous avons très froid dans cette maison.", "g": "mc-avoir-tres-etats" },
+        { "match": "Ma petite nièce a très peur des chiens dans la rue.", "g": "mc-avoir-tres-etats" },
+        { "match": "Romain a très sommeil parce qu'il s'est couché à deux heures du matin.", "g": "mc-avoir-tres-etats" },
+        { "match": "Je suis tombé dans l'escalier et j'ai beaucoup mal au genou.", "g": "mc-avoir-tres-etats" },
+        { "match": "Après deux heures de marche au soleil, j'ai très soif.", "g": "mc-avoir-tres-etats" },
+        { "match": "J'ai mal à la tête.", "g": "mc-avoir-tres-etats" },
+        { "match": "Ce n'est pas un ami intime, loin de là, mais c'est un voisin sympa : je l'aime bien.", "g": "mc-aimer-degres" },
+        { "match": "Julien a demandé Claire en mariage en lui disant : « Je t'aime ! »", "g": "mc-aimer-degres" },
+        { "match": "Je ne suis pas amoureux d'elle, mais c'est ma meilleure amie depuis dix ans et elle compte énormément pour moi : je l'aime beaucoup.", "g": "mc-aimer-degres" },
+        { "match": "Chloé n'est pas encore une amie proche, mais c'est une camarade de classe sympa : je l'aime bien.", "g": "mc-aimer-degres" },
+        { "match": "La nouvelle comptable est très aimable, même si je la connais à peine : je l'aime.", "g": "mc-aimer-degres" },
+        { "match": "Antoine est mon meilleur ami depuis le lycée, je l'aime beaucoup.", "g": "mc-aimer-degres" },
+        { "match": "Je te présente mon nouveau collègue, il est arrivé lundi.", "g": "mc-neuf-nouveau" },
+        { "match": "J'ai passé toute l'année à Lyon.", "g": "mc-an-jour-duree" },
+        { "match": "Il a acheté une nouvelle voiture d'occasion : elle est récente, mais elle n'est pas neuve.", "g": "mc-neuf-nouveau", "tier": "detail" },
+        { "match": "Mon grand-père fête ses quatre-vingts ans dimanche prochain.", "g": "mc-an-jour-duree" },
+        { "match": "Hier, il a plu sans arrêt toute la journée, nous sommes restés à la maison.", "g": "mc-an-jour-duree" },
+        { "match": "Nous avons passé une belle soirée au théâtre avec nos amis.", "g": "mc-an-jour-duree" },
+        { "match": "Elle change de téléphone : elle veut acheter un nouveau modèle.", "g": "mc-neuf-nouveau" },
+        { "match": "Chaque année, notre village organise une fête de la musique.", "g": "mc-an-jour-duree" },
+        { "match": "J'ai rencontré mon neuf professeur de français ce matin.", "g": "mc-neuf-nouveau" },
+        { "match": "Passe un bon jour au bord de la mer !", "g": "mc-an-jour-duree" },
+        { "match": "Elle a acheté un vélo neuf dans un magasin de sport.", "g": "mc-neuf-nouveau" },
+        { "match": "Elle a acheté une montre neuve.", "g": "mc-neuf-nouveau" },
+        { "match": "C'est ma nouvelle voiture, mais je l'ai achetée d'occasion.", "g": "mc-neuf-nouveau" },
+        { "match": "Mon fils a trois ans.", "g": "mc-an-jour-duree" }
       ]
     },
     "nombres-temps": {
+      "format": "tiered",
       "category": "preposition",
-      "intro": "数字的拼写有几条固定规则；日期、月份、季节、钟点、世纪前面各用不同的小词。看似是 A2 的基础，却是 B2 作文和听写里错得最「整齐」的地方：quatre-vingt{a:s} ans 有 s 而 quatre-vingt-trois 没有；deux mille 永远不加 s，deux million{a:s} 却要加 s 还要接 {p:de}；一号说 le premier、二号起说 le deux；lundi 和 le lundi 意思不同；{p:au} printemps 却 {p:en} été；midi et dem{a:i} 却 une heure et dem{a:ie}；以及 tous les deux jours（每隔一天）这类频率说法。",
-      "rulesPatch": [
+      "intro": "法语数字的拼写与时间前的小词规律清晰，但在听写和写作里最容易丢分：quatre-vingt{a:s}、deux cent{a:s} 在末尾加 s，mille 作数词不变形，million / milliard 作名词加 s 并接 {p:de}；日期、星期、月份、季节、钟点与频率各有固定搭配。核心层先掌握数字尾乘、et un、日期星期、月年季与基本报时；进阶层补齐 million / milliard、demi 配合、24 小时制、频率表达与时段不加介词；细节层涵盖世纪罗马数字、序数词拼写、1990 正字法及比瑞法语数字。",
+      "motto": "尾乘 vingt/cent 加 s，mille 不变；日 le 月年 en 春世纪 au；前 demi- 后配合",
+      "decide": [
+        "在拼写数字吗？ → 先看 vingt / cent 是否被乘且在数字末尾（是才加 s：quatre-vingts、deux cents；后接数字不加）；mille 作数词不变形；million / milliard 为名词，复数加 s 且直连名词时加 de",
+        "数字以 un 或 onze 结尾吗（21–91）？ → 21–71 用 et（vingt et un、soixante et onze）；81、91 不用 et（quatre-vingt-un、quatre-vingt-onze）",
+        "在说日期、星期、时段，还是月份、年份、季节、世纪？ → 日期用 le（每月 1 号用 le 1er / le premier）；星期单次无冠词、习惯加 le；le matin / le soir 不加介词；月份与年份用 en（或 au mois de / début / fin），季节用 au printemps 与 en été / automne / hiver，世纪用 au",
+        "在报钟点或说准点与否吗？ → 报时用 il est；12 小时制用 et quart / et demie / moins le quart，正午午夜直接说 midi / minuit（不加 heures）；准时 à l'heure，早到 en avance，迟到 en retard",
+        "用到 demi（半）了吗？ → 放名词前不变且加连字符（une demi-heure）；放名词后随前面名词配合阴阳性、不加复数 s（une heure et demie、trois kilos et demi）",
+        "在表达频率吗？ → 「每 N 个……」用 tous les / toutes les + 数字 + 复数（不用 chaque）；「每……几次」用次数 + par + 无冠词单数时间名词（deux fois par semaine）"
+      ],
+      "walk": {
+        "s": "Le club ouvre le 1er avril : au printemps, les cours ont lieu le matin, deux fois par semaine, et durent une heure et demie.",
+        "z": "俱乐部四月一日开放：春天课程在上午进行，每周两次，每次一个半小时。",
+        "steps": [
+          [
+            "四月一日为什么写 le 1er avril，不写 le un avril？",
+            "具体日期用 le + 数字 + 月份，每月 1 号用序数词 premier（缩写 1er），2–31 号用基数词"
+          ],
+          [
+            "「在春天」为什么用 au printemps，不用 en printemps？",
+            "été、automne、hiver 以元音或哑音 h 开头用 en，辅音开头的 printemps 用 au printemps"
+          ],
+          [
+            "「在上午」为什么直接写 le matin，前面不加介词？",
+            "习惯时段 le matin、le soir 前面不加介词就表示「在上午 / 在晚上」"
+          ],
+          [
+            "「每周两次」为什么是 deux fois par semaine，不加 la？",
+            "「每……几次」固定用 次数 + fois par + 无冠词单数时间名词"
+          ],
+          [
+            "「一个半小时」里的 demie 为什么加 -e，又不加 -s？",
+            "demi 放在阴性名词 heure 后配合阴性写成 demie，且放在名词后不加复数 s"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "数字拼写的四条规则：① et un：21、31、41、51、61 和 71 用 et 连接：vingt et un、soixante et onze；81、91 不用 et：quatre-vingt-un、quatre-vingt-onze；其余用连字符（vingt-deux）。② vingt 和 cent 加不加 s：被乘、而且后面没有别的数字时加 s：quatre-vingt{a:s}、deux cent{a:s}；后面还有数字就不加：quatre-vingt-trois、deux cent dix；当序数词用（页码、年份、编号）时也不加：page quatre-vingt、l'an mille neuf cent。③ mille 作数词永远不变：deux mille euros、trois mille habitants，年份写 deux mille vingt-six。④ million、milliard、millier 是名词：复数要加 s，后面接名词时要加 {p:de}：deux million{a:s} {p:d'}habitants、un millier de personnes；但后面还跟着零头数字时，de 不再出现：deux millions deux cent mille habitants。⑤ 1990 年正字法允许所有复合数词都用连字符（vingt-et-un、deux-cent-trois），考试两种写法都接受。",
+          "id": "nt-vingt-cent-mille",
+          "tier": "core",
+          "group": "数字拼写基础",
+          "h": "vingt / cent 尾乘加 -s，mille 作数词不变形",
+          "text": "vingt 和 cent 同时满足「被前面的数字相乘」且「后面不再接其他数字」两个条件时加复数 {a:s}：quatre-vingt{a:s}（80）、deux cent{a:s}（200）；后面还有数字时去掉 s（quatre-vingt-trois、deux cent dix），单独的 cent 前面没有乘数也不加 s（cent euros）。mille 作数词时不加 s、也不加 de（deux mille euros、trois mille habitants；作海里名词 un mille marin 除外）。",
           "formula": [
-            "21–71：vingt {k:et} un…soixante {k:et} onze；81 / 91：quatre-vingt-un / quatre-vingt-onze（无 et）",
-            "vingt / cent 被乘且在末尾 → 加 {a:s}（quatre-vingt{a:s}、deux cent{a:s}）；后接数字或作序数 → 不加",
-            "mille 永不变；million / milliard + {a:s} + {p:de} + 名词（零头数字前不加 de）"
+            "被乘且在末尾 → quatre-vingt{a:s}、deux cent{a:s}；后接数字 → quatre-vingt-trois、deux cent dix",
+            "mille 作数词不变形，直连名词不加 de（deux mille mètres）"
           ],
           "ex": [
             [
-              "Il y a trois cent{a:s} élèves.",
-              "有三百个学生。",
-              "cent 被乘且在末尾 → 加 s"
+              "Il y a trois cent{a:s} élèves dans cette école.",
+              "这所学校有三百名学生。",
+              "cent 被乘且位于数字末尾 → 加 s"
             ],
             [
-              "Elle a quatre-vingt-deux ans.",
-              "她八十二岁。",
-              "vingt 后面还有数字 → 不加 s"
-            ],
+              "Elle a quatre-vingt-deux ans et il habite à deux mille mètres d'altitude.",
+              "她八十二岁，他住在海拔两千米处。",
+              "vingt 后有数字不加 s；mille 作数词不变形"
+            ]
+          ]
+        },
+        {
+          "id": "nt-et-un-hyphens",
+          "tier": "core",
+          "group": "数字拼写基础",
+          "h": "21–71 用 et，81 / 91 不用 et",
+          "text": "复合数字中，21、31、41、51、61 和 71 用连词 {k:et} 连接：vingt et un、trente et un、soixante et onze；但 81 和 91 不用 et，直接连字符写作 quatre-vingt-un、quatre-vingt-onze。其余十位与个位之间用连字符（vingt-deux、soixante-dix）。",
+          "formula": [
+            "21 / 31 / 41 / 51 / 61 / 71 → vingt {k:et} un … soixante {k:et} onze",
+            "81 / 91 → quatre-vingt-un / quatre-vingt-onze（无 et，vingt 不加 s）"
+          ],
+          "ex": [
             [
-              "deux mille euros ; deux million{a:s} {p:d'}euros",
-              "两千欧元；两百万欧元",
-              "mille 不变；million 是名词：加 s + de"
-            ],
-            [
-              "Mon grand-père a quatre-vingt{a:s} ans et il habite au numéro quatre-vingt.",
-              "我爷爷八十岁，住在八十号。",
-              "数量 → quatre-vingts；门牌号作序数 → 不加 s"
-            ],
-            [
-              "La ville compte deux million{a:s} deux cent mille habitants.",
-              "这座城市有两百二十万居民。",
-              "后面有零头数字 → 不加 de；cent 后接 mille → 不加 s"
+              "Cette classe compte vingt {k:et} un étudiants.",
+              "这个班有二十一名学生。",
+              "21 属于 21–71 系列 → 用 et"
             ],
             [
               "Il y avait soixante {k:et} onze invités, puis quatre-vingt-onze.",
@@ -13118,238 +13729,383 @@
           ]
         },
         {
-          "index": 1,
-          "text": "日期、星期、月份、年份、世纪：① 日期：le + 数字 + 月份。只有一号用序数词：le premier mai（le 1er mai）；二号到三十一号一律用基数词：le deux mai、le trente et un décembre（不说 *le deuxième mai）。问日期：Nous sommes le combien ? / On est le 3 février。② 星期：不加冠词指最近的某一天：lundi（这个周一）、mardi prochain、jeudi dernier；加 le 表示习惯，每周都这样：le lundi = tous les lundis。③ 月份：en mai 或 au mois de mai；月初、月底说 début mai、fin mai、mi-mai。④ 年份用 {p:en}：en 2026、en l'an 2000；世纪用 {p:au}：au XXIe siècle。⑤ 星期和月份在法语里小写：lundi、mai。",
+          "id": "nt-date-weekday",
+          "tier": "core",
+          "group": "日期、月份、季节与报时",
+          "h": "日期（le + 基数词 / 1 号 le premier）与星期（单次 vs 习惯）",
+          "text": "表达具体日期用定冠词 {a:le} + 数字 + 月份，不加介词：每月 1 号用序数词 le {a:premier}（缩写 le 1er mai），2 号到 31 号用基数词（le deux mai、le 14 juillet，不说 *le deuxième mai）。问日期说 Nous sommes le combien ? / On est le 3 février。星期名称小写：不加冠词指具体的那一天（lundi、mardi prochain、jeudi dernier）；加定冠词 {a:le} 表示习惯性「每个星期……」（le lundi = tous les lundis）。",
           "formula": [
-            "le + {a:premier}（1 号）；le + 基数词（2–31 号）+ 月份",
-            "lundi（这个周一）↔ {a:le} lundi（每个周一）",
-            "{p:en} mai / {p:au} mois de mai；{p:en} 2026；{p:au} XXIe siècle"
+            "日期：{a:le} + 1er (premier) / 基数词（2–31）+ 月份（小写）",
+            "星期：lundi（这一个周一）↔ {a:le} lundi（每个周一）"
           ],
           "ex": [
             [
-              "Nous sommes {a:le} 3 février.",
-              "今天是二月三日。",
-              "le + 基数词 + 月份"
+              "La fête du Travail a lieu {a:le} premier mai, et mon anniversaire {a:le} deux mai.",
+              "劳动节在五月一日，我的生日在五月二日。",
+              "1 号用 premier，2 号起用基数词"
             ],
             [
-              "{a:Le} lundi, je travaille ; lundi, je suis en congé.",
-              "我每周一上班；这个周一我休假。",
-              "le lundi = 每个周一；lundi = 这个周一"
-            ],
-            [
-              "{p:en} 2024, {p:au} XXIe siècle",
-              "在 2024 年，在 21 世纪",
-              "年份 en，世纪 au"
-            ],
-            [
-              "La fête du Travail a lieu le {a:premier} mai, et mon anniversaire le deux mai.",
-              "劳动节是五月一日，我的生日是五月二日。",
-              "只有一号用序数词 premier"
-            ],
+              "{a:Le} lundi, je travaille ; lundi prochain, je suis en congé.",
+              "我每周一上班；下周一我休假。",
+              "习惯加 le；单次具体某天不加冠词"
+            ]
+          ]
+        },
+        {
+          "id": "nt-month-year-season",
+          "tier": "core",
+          "group": "日期、月份、季节与报时",
+          "h": "月份、年份与季节前的介词",
+          "text": "月份（小写）前用 {p:en} 或 {p:au} mois de（en mars、au mois de juillet），月初月底直接用 début / fin / mi- + 月份（début mars、fin octobre，不加介词和冠词）。年份用 {p:en}（en 1998、en 2026）。四个季节名词均为阳性：辅音开头的 printemps 用 {p:au}（au printemps），元音或哑音 h 开头的三个季节用 {p:en}（en été、en automne、en hiver）；带形容词或具体年份时改用定冠词（l'été dernier、pendant l'hiver 2022）。",
+          "formula": [
+            "月份：{p:en} mai / {p:au} mois de mai / début mai / fin mai；年份：{p:en} 2026",
+            "季节：{p:au} printemps；{p:en} été / automne / hiver（四季均为阳性）"
+          ],
+          "ex": [
             [
               "On part {p:en} juillet et on revient fin août.",
               "我们七月出发，八月底回来。",
-              "月份用 en；月底说 fin + 月份"
+              "单独月份用 en；月底用 fin + 月份"
             ],
             [
-              "Je te rappelle mardi prochain.",
-              "我下周二再给你打电话。",
-              "具体某一天 → 不加 le"
+              "{p:Au} printemps, il pleut souvent ; {p:en} hiver, les jours sont courts.",
+              "春天常下雨；冬天白天很短。",
+              "printemps 用 au；hiver 用 en"
+            ],
+            [
+              "Ce pont a été inauguré {p:en} 1998.",
+              "这座桥于 1998 年落成通车。",
+              "年份用 en"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "季节前的介词：① 元音开头的三个季节用 {p:en}：en été、en automne、en hiver；辅音开头的 printemps 用 {p:au}：au printemps。② 前面有形容词、说具体的某一年或作主语时用定冠词：l'été dernier、pendant l'hiver 2022、L'automne est ma saison préférée。③ 「在……季节的时候」也可以说 pendant l'été、durant l'hiver。\n季节名词全部是阳性：un bel été、un hiver froid。",
+          "id": "nt-clock-basic",
+          "tier": "core",
+          "group": "日期、月份、季节与报时",
+          "h": "基本报时（Il est… / à + 钟点 / 准点与早晚）",
+          "text": "报钟点用无人称结构 {v:Il est} + 数字 + heure(s)（不用 c'est）；表示「在几点」用介词 {p:à}（à huit heures，约几点用 vers huit heures）。12 小时制常用 {k:et quart}（过一刻，不加 le）、{k:et demie}（过半）、{k:moins le quart}（差一刻，带 le）、moins dix（差十分）。正午与午夜直接说 midi / minuit，不加 heures。固定短语：准时 {p:à} l'heure、早到 {p:en} avance、迟到 {p:en} retard。",
           "formula": [
-            "{p:au} printemps；{p:en} été / automne / hiver",
-            "形容词 / 年份 / 主语 → 定冠词：l'été dernier、l'hiver 2022"
+            "报时：{v:Il est} + 钟点；在几点：{p:à} + 钟点（midi / minuit 不加 heures）",
+            "et quart / et dem{a:ie} / moins le quart；准时 {p:à} l'heure / 早到 {p:en} avance / 迟到 {p:en} retard"
           ],
           "ex": [
             [
-              "{p:Au} printemps, il pleut souvent.",
-              "春天常下雨。",
-              "printemps 辅音开头 → au"
+              "{v:Il est} huit heures {k:et quart}, et le cours commence {p:à} neuf heures.",
+              "现在八点一刻，课九点开始。",
+              "报时用 il est，在几点用 à，过一刻用 et quart"
             ],
             [
-              "{p:En} hiver, les jours sont courts.",
-              "冬天白天很短。",
-              "hiver 元音开头 → en"
-            ],
-            [
-              "{p:En} automne, les feuilles tombent ; l'été dernier, il a fait très chaud.",
-              "秋天树叶落下；去年夏天特别热。",
-              "automne → en；有形容词 dernier → l'été"
+              "Rendez-vous {p:à} dix heures {k:moins le quart} : essaie d'arriver {p:à} l'heure !",
+              "差一刻十点见：尽量准时到！",
+              "差一刻用 moins le quart；准时用 à l'heure"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "说钟点：① 12 小时制：il est + 数字 + heure(s)：et quart（一刻）、et demie（半）、moins le quart（差一刻）、moins dix（差十分）。② demi 的配合：heure 是阴性，所以 une heure et demi{a:e}、deux heures et demie（只配阴性，不加 s）；midi、minuit 是阳性，不加 heures，所以写 midi et dem{a:i}、minuit et demi。③ 24 小时制（官方、车站、广播、日程）：直接读数字，不用 et quart、et demie：18 h 30 = dix-huit heures trente，不说 *dix-huit heures et demie；14 h 15 = quatorze heures quinze。④ 「在几点」用 {p:à}：à huit heures；准时 à l'heure、提前 en avance、迟到 en retard；vers huit heures = 八点左右。",
+          "id": "nt-million-milliard",
+          "tier": "advanced",
+          "group": "数量、钟点与频率进阶",
+          "h": "million / milliard / millier 作名词加 -s 与 de",
+          "text": "与不变数词 mille 不同，million、milliard、millier 是阳性名词（与 B2「比例与数字表达」一致）：一百万要带 un（un million），数量达到或超过 2 时加复数 {a:s}（deux millions、trois milliards；不到 2 不加 s，如 1,5 million）。直接接名词时必须加 {p:de} / {p:d'}（deux millions d'habitants）；但如果后面还紧跟零头数字再接名词，则不加 de（deux millions deux cent mille habitants）。",
           "formula": [
-            "Il est + 数字 + heure(s) + et quart / et dem{a:ie} / moins le quart",
-            "midi / minuit + et dem{a:i}（阳性，不加 heures）",
-            "24 小时制：dix-huit heures trente（不用 et demie）；{p:à} + 钟点（在几点）"
+            "≥ 2 加 {a:s} + 直连名词加 {p:de} / {p:d'}（deux million{a:s} {p:d'}euros）",
+            "后有零头数字时不加 de（deux million{a:s} deux cent mille habitants）"
           ],
           "ex": [
             [
-              "Il est huit heures {k:et quart}.",
-              "现在八点一刻。",
-              "et quart = 过一刻"
+              "La ville compte deux million{a:s} {p:d'}habitants.",
+              "这座城市有两百万居民。",
+              "million 是名词：复数加 s，直连名词加 d'"
             ],
             [
-              "Il est dix heures {k:moins le quart}.",
-              "现在差一刻十点。",
-              "moins le quart = 差一刻"
-            ],
-            [
-              "Le cours commence {p:à} neuf heures précises.",
-              "课九点整开始。",
-              "在几点 → à"
-            ],
-            [
-              "On mange à midi et dem{a:i} ou à une heure et dem{a:ie} ?",
-              "我们十二点半吃还是一点半吃？",
-              "midi 阳性 → demi；heure 阴性 → demie"
-            ],
-            [
-              "Le train part {p:à} dix-huit heures trente.",
-              "火车十八点三十分开。",
-              "24 小时制直接读分钟数，不说 et demie"
+              "Ce projet dispose de deux million{a:s} cinq cent mille euros.",
+              "这个项目拥有两百五十万欧元资金。",
+              "后面还有零头数字 cinq cent mille → 不加 de"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "表示频率：① tous les / toutes les + 复数名词（每……）：tous les jours、toutes les semaines；中间加数字表示间隔：tous les deux jours = 每隔一天（每两天一次），toutes les dix minutes = 每十分钟。② 次数：数字 + fois {p:par} + 时间单位：une fois par semaine、trois fois par jour；不说 *trois fois dans une semaine。③ chaque 后面只接单数名词：chaque jour、chaque semaine；「每两天」不能说 *chaque deux jours，要说 tous les deux jours。④ 习惯性的时段：le matin、le soir、le lundi 不加介词就表示「在上午、每周一」：Je travaille le matin。",
+          "id": "nt-demi-agree",
+          "tier": "advanced",
+          "group": "数量、钟点与频率进阶",
+          "h": "demi 的前置不变与后置配合",
+          "text": "demi（半）放的位置决定是否配合：放在名词前面时不变形，用连字符连接（une {a:demi}-heure、une demi-journée、une demi-bouteille）；放在名词后面时，随前面名词的阴阳性配合，且不加复数 s（une heure et dem{a:ie}、deux heures et dem{a:ie}、trois kilos et dem{a:i}）。midi 与 minuit 通常按阳性处理，写作 midi et demi、minuit et demi（偶亦见 midi et demie）。",
           "formula": [
-            "tous les / toutes les + 复数名词（每……；tous les deux jours = 隔一天）",
-            "数字 + fois {p:par} + 时间单位（deux fois {p:par} semaine）",
-            "chaque + 单数名词（不说 chaque deux jours）"
+            "名词前（不变 + 连字符）：une {a:demi}-heure / une demi-journée",
+            "名词后（配阴阳性，不加 s）：deux heures et dem{a:ie} / trois kilos et dem{a:i} / midi et dem{a:i}"
+          ],
+          "ex": [
+            [
+              "Le gâteau cuit pendant une {a:demi}-heure, puis le film dure deux heures et dem{a:ie}.",
+              "蛋糕烤半小时，然后电影长两个半小时。",
+              "前置 demi- 不变；阴性 heures 后配成 demie 且不加 s"
+            ],
+            [
+              "Le premier train part à midi et dem{a:i}, et j'ai acheté trois kilos et dem{a:i} de pommes.",
+              "头班车十二点半发车，我买了三公斤半苹果。",
+              "midi 和 kilo 为阳性 → et demi，不加 s"
+            ]
+          ]
+        },
+        {
+          "id": "nt-24h-clock",
+          "tier": "advanced",
+          "group": "数量、钟点与频率进阶",
+          "h": "24 小时制（官方 / 交通）与日常口语报时",
+          "text": "车站广播、时刻表、新闻与正式日程通行 24 小时制，一般直接读出小时与分钟数字（14 h 15 → quatorze heures quinze，18 h 30 → dix-huit heures trente，18 h 45 → dix-huit heures quarante-cinq，0 h 30 → zéro heure trente）。日常口语常用 12 小时制（six heures et demie du soir），在口语里也听得到 dix-huit heures et demie，但正式通知与写作推荐直接读分钟数。",
+          "formula": [
+            "正式 / 交通 24 小时制：小时 + heure(s) + 分钟数字（18 h 30 → dix-huit heures trente）"
+          ],
+          "ex": [
+            [
+              "Le train pour Lyon part {p:à} dix-huit heures trente.",
+              "开往里昂的火车十八点三十分发车。",
+              "官方时刻表 24 小时制直接读分钟数"
+            ],
+            [
+              "La conférence commence {p:à} quatorze heures quinze.",
+              "会议十四点十五分开始。",
+              "14 h 15 读作 quatorze heures quinze"
+            ]
+          ]
+        },
+        {
+          "id": "nt-frequency-tous-par",
+          "tier": "advanced",
+          "group": "数量、钟点与频率进阶",
+          "h": "频率表达：tous les / toutes les 与 fois par",
+          "text": "表达「每……」配复数名词时用 {a:tous les}（阳性）或 {a:toutes les}（阴性），中间可插入数字表示间隔（tous les jours、toutes les semaines、tous les deux jours「每隔一天」、toutes les dix minutes）；chaque 只能接单数名词（chaque jour），不能说 *chaque deux jours（与 B1「泛指词」一致）。表达「每……几次」用 次数 + fois {p:par} + 无冠词单数时间名词（deux fois par semaine、une fois par an，不说 *trois fois dans une semaine）。",
+          "formula": [
+            "{a:tous les} / {a:toutes les} + (数字) + 复数名词（tous les deux jours，不说 *chaque deux jours）",
+            "数字 + fois {p:par} + 无冠词单数时间名词（deux fois {p:par} semaine）"
           ],
           "ex": [
             [
               "Je vais à la piscine deux fois {p:par} semaine.",
-              "我每星期去两次游泳池。",
-              "fois par + 时间单位"
+              "我每周去两次游泳池。",
+              "频率次数用 fois par + 无冠词单数名词"
             ],
             [
-              "Le bus passe {a:toutes les} dix minutes.",
-              "公交车每十分钟一班。",
-              "toutes les + 数字 + 复数名词"
+              "Elle arrose les plantes {a:tous les} deux jours et le bus passe {a:toutes les} dix minutes.",
+              "她每隔一天浇花，公交车每十分钟一班。",
+              "带数字的间隔用 tous les / toutes les，不用 chaque"
+            ]
+          ]
+        },
+        {
+          "id": "nt-time-of-day",
+          "tier": "advanced",
+          "group": "数量、钟点与频率进阶",
+          "h": "习惯时段不加介词：le matin / le soir / le samedi matin",
+          "text": "表示习惯性的「在上午 / 下午 / 晚上」或「每周某天的某时段」时，直接用定冠词 {a:le} + 时段（le matin、l'après-midi、le soir、le samedi matin），前面不加 dans、en 或 à。说「今天早上 / 今晚」则用指示形容词 ce matin、ce soir。",
+          "formula": [
+            "习惯时段：{a:le} matin / {a:le} soir / {a:le} samedi matin（前不加介词）"
+          ],
+          "ex": [
+            [
+              "Je préfère courir {a:le} matin avant le travail.",
+              "我更喜欢早上上班前跑步。",
+              "习惯在早上直接用 le matin，不加 dans"
             ],
             [
-              "Elle arrose les plantes {a:tous les} deux jours.",
-              "她每隔一天浇一次花。",
-              "tous les deux jours = 每两天一次，不说 chaque deux jours"
+              "Sophie fait ses courses {a:le} samedi matin, et nous lisons {a:le} soir.",
+              "索菲周六上午采购，我们晚上看书。",
+              "每周某时段同样不加介词"
+            ]
+          ]
+        },
+        {
+          "id": "nt-century-roman",
+          "tier": "detail",
+          "group": "拼写、正字法与地区变体",
+          "h": "世纪与罗马数字（au XXIe siècle）",
+          "text": "表达「在某世纪」用缩合介词 {p:au} + 序数词 + siècle，书面通常以大写罗马数字加小写上标 e（1 世纪为 Ier）书写：au XVe siècle（15 世纪）、au XIXe siècle（19 世纪）、au XXIe siècle（21 世纪）。区别于年份用 en（en 1998）。",
+          "formula": [
+            "世纪：{p:au} + 罗马数字序数 + siècle（{p:au} XVe siècle、{p:au} XXIe siècle）"
+          ],
+          "ex": [
+            [
+              "Nous vivons {p:au} XXIe siècle.",
+              "我们生活在 21 世纪。",
+              "世纪前用 au，不用 en"
             ],
             [
-              "Prenez ce médicament trois fois {p:par} jour.",
-              "这药一天吃三次。",
-              "次数 + fois par + jour"
+              "L'imprimerie moderne s'est développée en Europe {p:au} XVe siècle.",
+              "现代印刷术于 15 世纪在欧洲发展起来。",
+              "XVe = quinzième，前接 au"
+            ]
+          ]
+        },
+        {
+          "id": "nt-ordinal-and-num-order",
+          "tier": "detail",
+          "group": "拼写、正字法与地区变体",
+          "h": "序数词特殊拼写与作序数时 vingt / cent 不加 -s",
+          "text": "序数词多由基数词去词尾 -e 加 -ième 构成（quatrième、onzième），需留意四处特殊拼写：premier / première、cinquième（加 u）、neuvième（f 变 v），以及两者之间偏用 second(e)、三者及以上用 deuxième。另外，当 vingt 或 cent 表示页码、门牌、年份或编号（起序数作用）时，即使在末尾也不加 s：page quatre-vingt、numéro deux cent、l'an mille neuf cent。",
+          "formula": [
+            "cinq → cinquième（加 u）；neuf → neuvième（f → v）；premier(ère) / deuxième / second(e)",
+            "作序数（页码 / 门牌 / 年份）→ page quatre-vingt、l'an mille neuf cent（不加 s）"
+          ],
+          "ex": [
+            [
+              "Ouvrez le livre à la page quatre-vingt, cinquième ligne.",
+              "把书翻到第八十页第五行。",
+              "页码作序数 → quatre-vingt 不加 s；cinq 变 cinquième"
+            ],
+            [
+              "Mon grand-père a quatre-vingt{a:s} ans et habite au numéro deux cent.",
+              "我爷爷八十岁，住在二百号。",
+              "计数 80 加 s；门牌 200 作序数不加 s"
+            ]
+          ]
+        },
+        {
+          "id": "nt-1990-hyphens",
+          "tier": "detail",
+          "group": "拼写、正字法与地区变体",
+          "h": "1990 年正字法全连字符规则",
+          "text": "传统写法仅在小于 100 且不含 et 的数字间加连字符（vingt-deux、deux cent trois）；1990 年法语正字法建议把复合数词的各个部分都用连字符连起来（包括 et 与 cent、mille 两侧，如 vingt-et-un、deux-cent-trois、quatre-mille；million / milliard 作名词仍不连字符）。考试对传统写法与 1990 写法均予认可。",
+          "formula": [
+            "传统：vingt et un / deux cent trois ↔ 1990 正字法：vingt-et-un / deux-cent-trois"
+          ],
+          "ex": [
+            [
+              "Ce manuel coûte vingt-et-un euros (ou vingt et un euros).",
+              "这本教材售价二十一欧元。",
+              "1990 正字法允许 et 两侧加连字符"
+            ],
+            [
+              "Le billet coûte trois-cent-cinquante euros (ou trois cent cinquante euros).",
+              "这张票售价三百五十欧元。",
+              "两种连字符写法考试均接受"
+            ]
+          ]
+        },
+        {
+          "id": "nt-francophone-numbers",
+          "tier": "detail",
+          "group": "拼写、正字法与地区变体",
+          "h": "比利时与瑞士法语数字变体",
+          "text": "除法国本土的 soixante-dix（70）、quatre-vingts（80）、quatre-vingt-dix（90）外，比利时和瑞士法语区日常使用 septante（70）和 nonante（90），瑞士部分地区还使用 huitante（80）。阅读法语区报刊或听新闻时会遇到，属于标准地区变体。",
+          "formula": [
+            "比利时 / 瑞士：septante (70)、nonante (90)；瑞士部分地区：huitante (80)"
+          ],
+          "ex": [
+            [
+              "À Bruxelles, on dit souvent septante-cinq au lieu de soixante-quinze.",
+              "在布鲁塞尔，人们常说 septante-cinq 来表示七十五。",
+              "比利时常用 septante"
+            ],
+            [
+              "À Lausanne, ce trajet coûte nonante francs.",
+              "在洛桑，这段行程要九十法郎。",
+              "瑞士法语区常用 nonante"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "时间前面用什么小词",
+          "title": "时间前小词与数字拼写速查表",
+          "role": "quickref",
           "headers": [
-            "时间单位",
-            "用法",
+            "项目",
+            "规则 / 小词",
             "例"
           ],
           "rows": [
             [
               "钟点",
-              "{p:à}",
-              "{p:à} huit heures、{p:à} midi"
+              "{v:Il est} + 钟点 / {p:à} + 钟点",
+              "Il est huit heures / à midi"
             ],
             [
               "星期",
-              "不加（这一个）/ le（每一个）",
-              "lundi / le lundi"
+              "单次无冠词 / 每周加 {a:le}",
+              "lundi prochain / le lundi"
             ],
             [
               "日期",
-              "le + 数字（1 号 le premier）",
-              "le 1er mai、le 14 juillet"
+              "{a:le} + 1er (premier) 或基数词 + 月份",
+              "le 1er mai / le 14 juillet"
             ],
             [
-              "月份",
-              "{p:en} / {p:au} mois de",
-              "{p:en} mai、{p:au} mois de mai"
+              "月份与年份",
+              "{p:en} / {p:au} mois de / début / fin",
+              "en mai / fin octobre / en 2026"
             ],
             [
               "季节",
-              "{p:en}（été、automne、hiver）/ {p:au}（printemps）",
-              "{p:en} hiver、{p:au} printemps"
-            ],
-            [
-              "年份",
-              "{p:en}",
-              "{p:en} 2026"
+              "{p:au} printemps；{p:en} été / automne / hiver",
+              "au printemps / en hiver"
             ],
             [
               "世纪",
-              "{p:au}",
-              "{p:au} XXIe siècle"
+              "{p:au} + 罗马数字序数 + siècle",
+              "au XVe siècle / au XXIe siècle"
             ],
             [
-              "一天中的时段",
-              "le（习惯）/ ce（今天的）",
-              "le matin / ce soir"
+              "时段与频率",
+              "{a:le} matin（无介词）；{a:tous les} / fois {p:par}",
+              "le soir / tous les deux jours / deux fois par an"
+            ],
+            [
+              "数字拼写",
+              "尾乘 vingt / cent 加 s；mille 不变；million + s + de",
+              "quatre-vingts / deux mille / deux millions d'euros"
             ]
           ]
         },
         {
-          "title": "vingt、cent、mille、million 的拼写",
-          "tag": "r0",
+          "title": "vingt、cent、mille、million 拼写对照",
+          "tag": "nt-vingt-cent-mille",
           "headers": [
             "数词",
-            "加 s",
-            "不加 s",
-            "注意"
+            "加 -s",
+            "不加 -s",
+            "要点"
           ],
           "rows": [
             [
               "vingt",
               "quatre-vingt{a:s}（80）",
               "quatre-vingt-trois、page quatre-vingt",
-              "只有 80 加 s"
+              "被乘且在末尾才加 s"
             ],
             [
               "cent",
               "deux cent{a:s}、trois cent{a:s} euros",
-              "deux cent cinquante、l'an deux cent",
-              "cent 前没有数字时不加：cent euros"
+              "cent euros、deux cent dix、l'an deux cent",
+              "单独 cent 或后接数字、作序数不加 s"
             ],
             [
               "mille",
-              "—（永远不变）",
+              "—（作数词不变形）",
               "deux mille、trois mille cinq cents",
-              "年份 deux mille vingt-six"
+              "不加 s，直连名词不加 de"
             ],
             [
               "million / milliard",
               "deux million{a:s}、trois milliard{a:s}",
-              "un million、1,5 million（不到 2 不加 s）",
-              "是名词：+ de + 名词（deux millions d'euros）"
+              "un million、1,5 million（不到 2）",
+              "是名词：直连名词加 de；后有零头不加 de"
             ]
           ]
         },
         {
-          "title": "钟点：12 小时制 vs 24 小时制",
-          "tag": "r3",
+          "title": "12 小时制与 24 小时制报时对照",
+          "tag": "nt-24h-clock",
           "headers": [
             "时间",
             "日常（12 小时制）",
-            "官方（24 小时制）"
+            "官方 / 交通（24 小时制）"
           ],
           "rows": [
             [
               "8 h 15",
-              "huit heures et quart",
+              "huit heures {k:et quart}",
               "huit heures quinze"
             ],
             [
@@ -13364,7 +14120,7 @@
             ],
             [
               "18 h 45",
-              "sept heures moins le quart",
+              "sept heures {k:moins le quart}",
               "dix-huit heures quarante-cinq"
             ],
             [
@@ -13377,62 +14133,163 @@
       ],
       "pitfalls": [
         {
+          "wrong": "Ce vélo coûte deux milles euros.",
+          "right": "Ce vélo coûte deux mille euros.",
+          "why": "按 deux cents 类推给 mille 加了 s。mille 作数词时不加复数 s。",
+          "tag": "nt-vingt-cent-mille"
+        },
+        {
           "wrong": "Il a vingt-un ans.",
           "right": "Il a vingt {k:et} un ans.",
-          "why": "照 vingt-deux、vingt-trois 的规律类推。21、31…71 要用 et 连接：vingt et un。",
-          "tag": "t0"
-        },
-        {
-          "wrong": "Je t'attends depuis une demie-heure.",
-          "right": "Je t'attends depuis une demi-heure.",
-          "why": "以为 heure 是阴性，demi 就要配合。demi 在名词前不变，用连字符；只有放在名词后才配合：une heure et demie。",
-          "tag": "t1"
-        },
-        {
-          "wrong": "Je fais du sport chaque deux jours.",
-          "right": "Je fais du sport {a:tous les} deux jours.",
-          "why": "按中文「每两天」直译成 chaque + 数字。chaque 只接单数名词，「每隔几天」用 tous les + 数字 + 复数名词。",
-          "tag": "t2"
-        },
-        {
-          "wrong": "Je travaille dans le matin.",
-          "right": "Je travaille le matin.",
-          "why": "按英语 in the morning 加了介词。法语 le matin、le soir 本身就表示「在上午、在晚上」。",
-          "tag": "t3"
-        },
-        {
-          "wrong": "La France a soixante-huit millions habitants.",
-          "right": "La France a soixante-huit millions {p:d'}habitants.",
-          "why": "把 million 当成 mille 那样的数词。million、milliard 是名词，后面接名词时要加 de。",
-          "tag": "r0"
+          "why": "照 vingt-deux、vingt-trois 类推省了 et。21、31、41、51、61、71 要加 et（81、91 才不加）。",
+          "tag": "nt-et-un-hyphens"
         },
         {
           "wrong": "Mon anniversaire, c'est le deuxième mai.",
           "right": "Mon anniversaire, c'est le deux mai.",
-          "why": "以为日期都用序数词（英语 the second of May）。法语只有一号用 le premier，其余用基数词。",
-          "tag": "r1"
+          "why": "受英语 the second of May 影响用了序数词。法语日期仅每月 1 号用 le premier，2–31 号用基数词。",
+          "tag": "nt-date-weekday"
         },
         {
-          "wrong": "Le train part à dix-huit heures et demie.",
-          "right": "Le train part à dix-huit heures trente.",
-          "why": "把日常说法 et demie 套到 24 小时制上。超过 12 的钟点直接读分钟数：dix-huit heures trente。",
-          "tag": "r3"
+          "wrong": "La France a soixante-huit millions habitants.",
+          "right": "La France a soixante-huit millions {p:d'}habitants.",
+          "why": "把 million 当成 mille 那样的数词直接接名词。million 和 milliard 是名词，直接接名词前须加 de / d'。",
+          "tag": "nt-million-milliard"
         },
         {
-          "wrong": "Ce vélo coûte deux milles euros.",
-          "right": "Ce vélo coûte deux mille euros.",
-          "why": "按 deux cents 类推给 mille 加了 s。mille 作数词永远不变。",
-          "tag": "r0"
+          "wrong": "Je t'attends depuis une demie-heure.",
+          "right": "Je t'attends depuis une {a:demi}-heure.",
+          "why": "因为 heure 是阴性就给前置的 demi 加了 e。demi 放在名词前不变且加连字符；放在名词后才配合（une heure et demie）。",
+          "tag": "nt-demi-agree"
+        },
+        {
+          "wrong": "Je fais du sport chaque deux jours.",
+          "right": "Je fais du sport {a:tous les} deux jours.",
+          "why": "按中文「每两天」直译成 chaque + 数字。chaque 只能接单数名词，「每两天 / 每隔一天」用 tous les deux jours。",
+          "tag": "nt-frequency-tous-par"
+        },
+        {
+          "wrong": "Je travaille dans le matin.",
+          "right": "Je travaille {a:le} matin.",
+          "why": "受英语 in the morning 影响加了 dans。法语习惯时段 le matin、le soir 前不加介词。",
+          "tag": "nt-time-of-day"
         }
       ],
-      "exceptions": [
-        "比利时和瑞士法语：septante（70）、nonante（90），瑞士部分地区 huitante（80）。",
-        "mille 永远不变（deux mille）；million、milliard、millier 是名词，加 s 并接 de（deux millions d'euros）；后接零头数字时不加 de。",
-        "vingt、cent 作序数（页码、门牌、年份）不加 s：page quatre-vingt、l'an mille neuf cent。",
-        "日期只有一号用序数词：le premier mai；二号起用基数词：le deux mai。",
-        "midi、minuit 是阳性：midi et demi；heure 是阴性：une heure et demie。",
-        "序数词：premier / première，deuxième / second(e)，cinquième（加 u），neuvième（f 变 v）。",
-        "1990 年正字法建议所有复合数词都用连字符：vingt-et-un、deux-cent-trois。"
+      "pairs": [
+        {
+          "a": "Le musée expose deux cents tableaux.",
+          "b": "Le musée expose deux cent vingt tableaux.",
+          "d": "cent 被乘且位于数字末尾时加 s（deux cents）；后面还有其他数字时不加 s（deux cent vingt）",
+          "tag": "nt-vingt-cent-mille"
+        },
+        {
+          "a": "Lundi, je travaille à la maison.",
+          "b": "Le lundi, je travaille à la maison.",
+          "d": "无冠词的 lundi 指「这一个星期一」（单次）；加定冠词 le lundi 指「每个星期一」（习惯）",
+          "tag": "nt-date-weekday"
+        },
+        {
+          "a": "La réunion dure une demi-heure.",
+          "b": "La réunion dure une heure et demie.",
+          "d": "demi 在名词前不变且加连字符（une demi-heure）；在阴性名词 heure 后配合阴性且不加 s（une heure et demie）",
+          "tag": "nt-demi-agree"
+        },
+        {
+          "a": "Le train part à dix-huit heures trente.",
+          "b": "Le train part à six heures et demie du soir.",
+          "d": "车站广播与正式时刻表用 24 小时制直接读分钟（dix-huit heures trente）；日常口语多用 12 小时制（six heures et demie du soir，口语中也听得到 dix-huit heures et demie）",
+          "tag": "nt-24h-clock"
+        },
+        {
+          "a": "Elle arrose les plantes chaque jour.",
+          "b": "Elle arrose les plantes tous les deux jours.",
+          "d": "chaque 接单数名词（chaque jour）；表示带数字的间隔「每两天」用 tous les deux jours，不说 *chaque deux jours",
+          "tag": "nt-frequency-tous-par"
+        }
+      ],
+      "tagAliases": {
+        "r0": "nt-vingt-cent-mille",
+        "r1": "nt-date-weekday",
+        "r2": "nt-month-year-season",
+        "r3": "nt-clock-basic",
+        "r4": "nt-frequency-tous-par",
+        "t0": "nt-et-un-hyphens",
+        "t1": "nt-demi-agree",
+        "t2": "nt-frequency-tous-par",
+        "t3": "nt-time-of-day"
+      },
+      "drillPatches": [
+        { "match": "Il y a deux cents personnes dans la salle.", "g": "nt-vingt-cent-mille" },
+        { "match": "Elle a quatre-vingt-trois ans.", "g": "nt-vingt-cent-mille" },
+        { "match": "Ce refuge de montagne se trouve à deux mille mètres d'altitude.", "g": "nt-vingt-cent-mille" },
+        { "match": "Cette région accueille près de trois millions de visiteurs chaque année.", "g": "nt-million-milliard" },
+        { "match": "Mon grand-père fête ses quatre-vingts ans dimanche.", "g": "nt-vingt-cent-mille" },
+        { "match": "Le billet d'avion coûte trois cents cinquante euros.", "g": "nt-vingt-cent-mille" },
+        { "match": "L'association a récolté quatre milles euros pour l'école.", "g": "nt-vingt-cent-mille" },
+        { "match": "Ce programme spatial dispose d'un budget de deux milliards d'euros.", "g": "nt-million-milliard" },
+        { "match": "Ce roman policier compte 300 pages.", "g": "nt-vingt-cent-mille" },
+        { "match": "Nous partons le 3 février.", "g": "nt-date-weekday" },
+        { "match": "Le lundi, je fais toujours du sport.", "g": "nt-date-weekday" },
+        { "match": "Les cours commencent en septembre.", "g": "nt-month-year-season" },
+        { "match": "Nous sommes au XXIe siècle.", "g": "nt-century-roman" },
+        { "match": "La fête du Travail a lieu le 1er mai.", "g": "nt-date-weekday" },
+        { "match": "Ce pont suspendu a été inauguré en 1998.", "g": "nt-month-year-season" },
+        { "match": "Mon avion décolle vendredi prochain à 14 heures.", "g": "nt-date-weekday" },
+        { "match": "Le chantier du musée se termine fin octobre.", "g": "nt-month-year-season" },
+        { "match": "L'imprimerie moderne s'est développée en Europe au XVe siècle.", "g": "nt-century-roman" },
+        { "match": "Mon stage à Bordeaux commence le un avril.", "g": "nt-date-weekday" },
+        { "match": "La nouvelle exposition ouvrira ses portes début mars.", "g": "nt-month-year-season" },
+        { "match": "Ce festival de musique a lieu en juillet.", "g": "nt-month-year-season" },
+        { "match": "Au printemps, les jours rallongent.", "g": "nt-month-year-season" },
+        { "match": "Les feuilles changent de couleur en automne.", "g": "nt-month-year-season" },
+        { "match": "Dans les Alpes, les routes de montagne ferment souvent en hiver.", "g": "nt-month-year-season" },
+        { "match": "Nous louons souvent une maison près de la plage en été.", "g": "nt-month-year-season" },
+        { "match": "Les hirondelles reviennent toujours en printemps.", "g": "nt-month-year-season" },
+        { "match": "Les vendanges commencent généralement en automne dans cette région.", "g": "nt-month-year-season" },
+        { "match": "Rendez-vous à huit heures moins le quart.", "g": "nt-clock-basic" },
+        { "match": "Quelle heure est-il ? — Il est neuf heures et quart.", "g": "nt-clock-basic" },
+        { "match": "La boulangerie du coin ouvre à sept heures et quart.", "g": "nt-clock-basic" },
+        { "match": "Grâce au tramway, je suis arrivé à l'heure au bureau.", "g": "nt-clock-basic" },
+        { "match": "Le train de Marseille a un problème technique ; il va arriver en retard.", "g": "nt-clock-basic", "z": "马赛来的火车有技术故障，将会晚点到达。" },
+        { "match": "Nous déjeunons toujours à midi heures à la cantine.", "g": "nt-clock-basic" },
+        { "match": "Claire aime arriver en avance à l'aéroport pour passer les contrôles sans stress.", "g": "nt-clock-basic" },
+        { "match": "Le dernier bus passe à 23 h 45.", "g": "nt-clock-basic" },
+        { "match": "Ma fille suit des cours de piano deux fois par semaine.", "g": "nt-frequency-tous-par" },
+        { "match": "Nous rendons visite à nos cousins toutes les semaines.", "g": "nt-frequency-tous-par" },
+        { "match": "Toute la famille se retrouve en Bretagne une fois par an.", "g": "nt-frequency-tous-par" },
+        { "match": "Mon oncle promène son chien tous les jours avant le petit déjeuner.", "g": "nt-frequency-tous-par" },
+        { "match": "Le propriétaire encaisse le loyer une fois par le mois.", "g": "nt-frequency-tous-par" },
+        { "match": "Le pharmacien m'a conseillé de prendre ces comprimés trois fois par jour.", "g": "nt-frequency-tous-par" },
+        { "match": "L'appartement de mes parents mesure soixante et onze mètres carrés.", "g": "nt-et-un-hyphens" },
+        { "match": "La grand-mère de Paul vient d'avoir quatre-vingt-un ans.", "g": "nt-et-un-hyphens" },
+        { "match": "Ce bus de banlieue porte le numéro quatre-vingt-onze.", "g": "nt-et-un-hyphens" },
+        { "match": "Cette classe de français compte vingt et un étudiants.", "g": "nt-et-un-hyphens" },
+        { "match": "Le mois de juillet compte trente-un jours.", "g": "nt-et-un-hyphens" },
+        { "match": "Il reste exactement cinquante et un billets pour le spectacle de samedi.", "g": "nt-et-un-hyphens" },
+        { "match": "Notre village se situe à 41 kilomètres de Lyon.", "g": "nt-et-un-hyphens" },
+        { "match": "Le film dure une heure et demie.", "g": "nt-demi-agree" },
+        { "match": "Le gâteau doit cuire pendant une demi-heure à 180 degrés.", "g": "nt-demi-agree" },
+        { "match": "Nous avons marché deux heures et demie dans la forêt.", "g": "nt-demi-agree" },
+        { "match": "Le restaurant commence le service à midi et demi.", "g": "nt-demi-agree" },
+        { "match": "Lucas a pris une demi-journée de congé pour aller chez le dentiste.", "g": "nt-demi-agree" },
+        { "match": "Nous avons commandé une demie-bouteille de vin rouge.", "g": "nt-demi-agree" },
+        { "match": "Le trajet en train dure trois heures et demies.", "g": "nt-demi-agree" },
+        { "match": "J'ai acheté trois kilos et demi de pommes au marché.", "g": "nt-demi-agree" },
+        { "match": "Je vais chez le coiffeur tous les deux mois.", "g": "nt-frequency-tous-par" },
+        { "match": "Ce bus express part de la gare toutes les deux heures.", "g": "nt-frequency-tous-par" },
+        { "match": "Les Jeux olympiques ont lieu tous les quatre ans.", "g": "nt-frequency-tous-par" },
+        { "match": "En été, il faut arroser les tomates chaque deux jours.", "g": "nt-frequency-tous-par" },
+        { "match": "Cette revue culturelle paraît tous les trois mois.", "g": "nt-frequency-tous-par" },
+        { "match": "Je nage à la piscine un jour sur deux.", "g": "nt-frequency-tous-par" },
+        { "match": "Je préfère courir le matin avant d'aller au travail.", "g": "nt-time-of-day" },
+        { "match": "En semaine, nous regardons rarement la télévision le soir.", "g": "nt-time-of-day" },
+        { "match": "Sophie fait toujours ses courses le samedi matin.", "g": "nt-time-of-day" },
+        { "match": "Les rues du centre-ville sont beaucoup plus calmes le matin.", "g": "nt-time-of-day" },
+        { "match": "Mon frère révise mieux ses leçons dans le soir quand tout est silencieux.", "g": "nt-time-of-day" },
+        { "match": "Le marché du quartier est très animé le matin, surtout le dimanche.", "g": "nt-time-of-day" },
+        { "match": "La ville compte deux millions d'habitants.", "g": "nt-million-milliard" },
+        { "match": "Mon anniversaire, c'est le deux mai.", "g": "nt-date-weekday" },
+        { "match": "Le premier train part à midi et demi, le second à trois heures et demie.", "g": "nt-demi-agree" }
       ]
     }
   }

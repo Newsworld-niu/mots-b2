@@ -206,19 +206,25 @@ test("an old r0 statistic of present (now a tiered point) still makes present we
   assert.ok(panel("weak", "todo").querySelector('a[href="#/grammar?p=present"]'));
 });
 
-test("search finds a point by its built-in pitfalls (tiered present and an old-format point), wrong and right", () => {
+test("search finds a point by its built-in pitfalls (tiered points and an old-format point), wrong and right", () => {
   renderOverview();
   const input = screen.getByRole("searchbox", { name: "搜索语法点" });
   const hrefs = () => [...document.querySelectorAll<HTMLAnchorElement>(".gram-list .gram-card")].map((a) => a.getAttribute("href"));
   // present (tiered): the wrong form of a built-in pitfall
   fireEvent.change(input, { target: { value: "ils voyent" } });
   assert.ok(hrefs().includes("#/grammar?p=present"), `present missing: ${hrefs().join(", ")}`);
-  // place-prep (old format, no tier fields): the wrong and the right sentence of a built-in pitfall
-  assert.notEqual(data.points.find((p) => p.id === "place-prep")?.format, "tiered");
+  // place-prep (tiered): the wrong and the right sentence of a built-in pitfall
+  assert.equal(data.points.find((p) => p.id === "place-prep")?.format, "tiered");
   fireEvent.change(input, { target: { value: "Il habite en Mexique" } });
   assert.ok(hrefs().includes("#/grammar?p=place-prep"), `place-prep missing: ${hrefs().join(", ")}`);
   fireEvent.change(input, { target: { value: "Ils reviennent de Mexique" } });
   assert.ok(hrefs().includes("#/grammar?p=place-prep"));
+  // comparatif (old format, no tier fields): the wrong and the right sentence of a built-in pitfall
+  assert.notEqual(data.points.find((p) => p.id === "comparatif")?.format, "tiered");
+  fireEvent.change(input, { target: { value: "Ce vin est plus bon" } });
+  assert.ok(hrefs().includes("#/grammar?p=comparatif"), `comparatif wrong missing: ${hrefs().join(", ")}`);
+  fireEvent.change(input, { target: { value: "Ce vin est meilleur que l'autre" } });
+  assert.ok(hrefs().includes("#/grammar?p=comparatif"), `comparatif right missing: ${hrefs().join(", ")}`);
 });
 
 test("the cheat sheet searches built-in pitfalls of points and of matrices", () => {

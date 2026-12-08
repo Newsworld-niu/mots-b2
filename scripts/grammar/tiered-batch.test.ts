@@ -5,7 +5,8 @@
  * batch 4 (determiner: art-gender, contraction, adj-agree, partitif, pluriel, adj-place, accord-pp, proportion, articles-nuances),
  * batch 5 (pronoun: poss-dem, toniques, pronoms-objet, y-en, pronominaux, relatifs, double-pronoms, indefinis, relatifs-composes),
  * batch 6 (syntax-1: negation, cest-ilest, passif, interrogation, restriction, passif-autres, negation-nuances),
- * and batch 7 (syntax-2: mise-en-relief, nominalisation, impersonnel, causatif, registre-inversion).
+ * batch 7 (syntax-2: mise-en-relief, nominalisation, impersonnel, causatif, registre-inversion),
+ * and batch 8 (preposition: place-prep, mots-confondus, nombres-temps, temps-expr, adverbes, prepositions, lieu, verbes-prep).
  * Checks tiered invariants, strict attachment, drill drop rate <= 10%, absolute-word whitelist, cross-point consistency,
  * and every conjugation/morphological table cell in public/atlas/grammar.json directly against public/atlas/conj.json,
  * conjugation helpers (agree, imperatifForm, participePresentForm, isAspiratedH, startsWithFrenchVowel),
@@ -5108,4 +5109,389 @@ test("syntax-2 quality guards: zero absolute wording, no ** or ①-⑩ or litera
   assert.equal(bescherellePasseSimple("lever")[2], "leva");
   assert.ok(stripMarks(riLit.ex[0][0]).includes("eut-elle") && stripMarks(riLit.ex[0][0]).includes("se leva"));
   assert.ok(stripMarks(riLit.ex[1][0]).includes("furent-ils"));
+});
+
+// ---------------- Batch 8 (preposition) ----------------
+
+const BATCH_8 = [
+  "place-prep",
+  "mots-confondus",
+  "nombres-temps",
+  "temps-expr",
+  "adverbes",
+  "prepositions",
+  "lieu",
+  "verbes-prep",
+] as const;
+
+const BATCH_8_LEVEL: Record<(typeof BATCH_8)[number], "A1" | "A2" | "B1" | "B2"> = {
+  "place-prep": "A1",
+  "mots-confondus": "A2",
+  "nombres-temps": "A2",
+  "temps-expr": "B1",
+  adverbes: "B1",
+  prepositions: "B1",
+  lieu: "B1",
+  "verbes-prep": "B2",
+};
+
+const BATCH_8_ENRICH = { ...enrichA1A2, ...enrichB1, ...enrichB2 };
+
+for (const id of BATCH_8) {
+  test(`preposition (${id}): tiered structure, level, strict attachment, 1 quickref, 3 tiers, unique examples, drop <= 10%, alias drill guard`, () => {
+    const p = pointOf(id);
+    const base = baselinePoints.find((x) => x.id === id)!;
+    assert.ok(base, `${id}: missing baseline point`);
+    assert.equal(p.format, "tiered");
+    assert.equal(p.category, "preposition");
+    assert.equal(p.level, BATCH_8_LEVEL[id]);
+    assert.deepEqual(checkTieredPoint(p, { rules: base.rules.length, traps: base.traps.length }), []);
+    assert.deepEqual(checkTieredDrills(p, p.drills), []);
+
+    // motto <= 60 chars, decide 2..6 steps, no {} in walk.s or pairs[].a/b
+    assert.ok(p.motto && p.motto.length <= 60 && stripMarks(p.motto).length <= 60, `${id}: motto length > 60`);
+    assert.ok(p.decide && p.decide.length >= 2 && p.decide.length <= 6, `${id}: decide step count out of [2, 6]`);
+    if (p.walk?.s) assert.doesNotMatch(p.walk.s, /[{}]/, `${id}: walk.s contains brace marks`);
+    for (const pr of p.pairs ?? []) {
+      assert.doesNotMatch(pr.a, /[{}]/, `${id}: pair.a contains brace marks`);
+      assert.doesNotMatch(pr.b, /[{}]/, `${id}: pair.b contains brace marks`);
+    }
+
+    // exactly 1 quickref table
+    const quickrefs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(quickrefs.length, 1, `${id}: expected 1 quickref table, got ${quickrefs.length}`);
+
+    // strict attachment: every non-quickref table, pitfall, and pair hangs under a concrete rule id
+    const ruleIds = new Set(p.rules.map((r) => r.id));
+    for (const t of p.tables ?? []) {
+      if (t.role !== "quickref") {
+        assert.ok(t.tag && ruleIds.has(t.tag), `${id}: table « ${t.title} » must attach to a rule id via tag`);
+      }
+    }
+    for (const pf of p.pitfalls ?? []) {
+      assert.ok(pf.tag && ruleIds.has(pf.tag), `${id}: pitfall « ${pf.wrong} » must attach to a rule id via tag`);
+    }
+    for (const pr of p.pairs ?? []) {
+      assert.ok(pr.tag && ruleIds.has(pr.tag), `${id}: pair « ${pr.a} » must attach to a rule id via tag`);
+    }
+
+    // every tagAliases target must carry >= 1 drill (no 0-drill zombie target)
+    for (const [alias, target] of Object.entries(p.tagAliases ?? {})) {
+      const count = p.drills.filter((d) => d.g === target).length;
+      assert.ok(count >= 1, `${id}: tagAlias ${alias} -> ${target} has 0 drills`);
+    }
+
+    // all 3 tiers non-empty, no ①-⑩ in rule text, >= 2 unique examples per rule
+    for (const tier of GRAMMAR_TIERS) {
+      assert.ok(p.rules.some((r) => r.tier === tier), `${id}: tier ${tier} is empty`);
+    }
+    const seenEx = new Set<string>();
+    for (const r of p.rules) {
+      assert.doesNotMatch(r.text, /[①-⑩]/, `${id} ${r.id}: circled number in rule text`);
+      assert.ok(r.ex.length >= 2, `${id} ${r.id}: needs >= 2 examples`);
+      for (const ex of r.ex) {
+        const plain = stripMarks(ex[0]).trim();
+        assert.ok(!seenEx.has(plain), `${id}: duplicate example « ${plain} »`);
+        seenEx.add(plain);
+      }
+    }
+
+    // drop rate <= 10% computed from enrich/*.json drillPatches
+    const patches = BATCH_8_ENRICH[id]?.drillPatches ?? [];
+    assert.ok(patches.length > 0, `${id}: missing drillPatches`);
+    const dropped = patches.filter((x) => x.drop === true).length;
+    const origCount = patches.length;
+    assert.equal(p.drills.length, origCount - dropped, `${id}: kept drills should equal patches - dropped`);
+    assert.ok(dropped <= Math.floor(origCount * 0.1), `${id}: dropped ${dropped}/${origCount} exceeds 10%`);
+  });
+}
+
+test("preposition (Batch 8) conjugation tables vs conj.json: mots-confondus & verbes-prep", () => {
+  // 1. mots-confondus: 5-verb present conjugation table built via fromConjVerbs
+  const mc = pointOf("mots-confondus");
+  const mcConj = mc.tables!.find((t) => t.title === "高频易混动词现在时变位（对照变位词典）")!;
+  assert.ok(mcConj);
+  assert.equal(mcConj.tag, "mc-savoir-connaitre");
+  const mcVerbs = ["savoir", "connaître", "pouvoir", "aller", "venir"] as const;
+  assert.equal(mcConj.rows.length, mcVerbs.length);
+  mcVerbs.forEach((inf, idx) => {
+    const v = conjByInf(inf);
+    const row = mcConj.rows[idx];
+    assert.equal(stripMarks(row[0]), inf);
+    assert.deepEqual(row.slice(1).map(stripMarks), v.f.pres, `mots-confondus conj row ${inf} mismatch`);
+  });
+
+  // 2. verbes-prep: 4-verb present conjugation table built via fromConjVerbs
+  const vp = pointOf("verbes-prep");
+  const vpConj = vp.tables!.find((t) => t.title === "部分不规则动词现在时变位（对照变位词典）")!;
+  assert.ok(vpConj);
+  assert.equal(vpConj.tag, "vp-coi-person-pronoun");
+  const vpVerbs = ["plaire", "obéir", "répondre", "sourire"] as const;
+  assert.equal(vpConj.rows.length, vpVerbs.length);
+  vpVerbs.forEach((inf, idx) => {
+    const v = conjByInf(inf);
+    const row = vpConj.rows[idx];
+    assert.equal(stripMarks(row[0]), inf);
+    assert.deepEqual(row.slice(1).map(stripMarks), v.f.pres, `verbes-prep conj row ${inf} mismatch`);
+  });
+
+  // Also verify every Batch 8 point's tables have consistent column counts
+  for (const id of BATCH_8) {
+    const p = pointOf(id);
+    for (const t of p.tables ?? []) {
+      assert.ok(t.rows.length >= 2, `${id} table « ${t.title} » needs >= 2 rows`);
+      for (const row of t.rows) {
+        assert.equal(row.length, t.headers.length, `${id} table « ${t.title} » column mismatch`);
+      }
+    }
+  }
+});
+
+test("preposition (Batch 8) quality guards: zero absolute wording, no ** / ①-⑩ / subjonctif, present-tense 了 guard, temps-expr depuis...que lock, 13 z fixes, 20 discourse/sprint refs & cross-point consistency", () => {
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+
+  const INV_SUFFIX = "(?:-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles))?";
+  const MID_ADV =
+    "(?:\\s+(?:ne|n'|pas|plus|jamais|rien|déjà|encore|toujours|bien|mal|mieux|beaucoup|peu|trop|tout|tous|fortement|nettement|définitivement|brusquement|brutalement|entièrement|complètement|récemment|finalement|vraiment|souvent|vite|profondément|longtemps|enfin|tout\\s+de\\s+suite|à\\s+peine))*";
+  const PP =
+    "(?:été|eu|vu|su|pu|dû|lu|cru|bu|plu|nu|tû|[\\p{L}-]+ée?s?|[\\p{L}-]{2,}[bcdfghjklmnpqrstvwxzç]ue?s?|(?:fini|parti|sorti|choisi|réussi|suivi|servi|dormi|senti|agi|fourni|saisi|ralenti|accompli|réuni|cueilli|accueilli|suffi|ri|souri)e?s?|(?:fait|dit|écrit|décrit|inscrit|construit|détruit|produit|réduit|conduit|traduit|introduit|ouvert|couvert|découvert|offert|souffert|mort|atteint|craint|peint|plaint|joint|rejoint|éteint|pris|appris|compris|repris|surpris|mis|admis|commis|permis|promis|remis|soumis|transmis|assis|acquis|inclus|exclus)e?s?)";
+  const ETRE_MOTION_PP =
+    "(?:allé|venu|revenu|devenu|parvenu|intervenu|survenu|arrivé|parti|reparti|entré|rentré|sorti|ressorti|monté|remonté|descendu|redescendu|tombé|retombé|resté|né|mort|passé|retourné)e?s?";
+  const PAST_OR_DUR = new RegExp(
+    [
+      `(?:(?:^|[^\\p{L}])(?:ai|as|a|avons|avez|ont)|[jlmnst]['’](?:ai|as|a|avons|avez|ont))${INV_SUFFIX}${MID_ADV}\\s+${PP}(?=$|[^\\p{L}])`,
+      `(?:(?:^|[^\\p{L}])(?:me|te|se|nous|vous)\\s+|[mts]['’])(?:suis|es|est|sommes|êtes|sont)${INV_SUFFIX}${MID_ADV}\\s+${PP}(?=$|[^\\p{L}])`,
+      `(?<![cC]['’])(?:^|[^\\p{L}])(?:suis|es|est|sommes|êtes|sont)${INV_SUFFIX}${MID_ADV}\\s+${ETRE_MOTION_PP}(?=$|[^\\p{L}])`,
+      `(?:^|[^\\p{L}])(?:avais|avait|avions|aviez|avaient|étais|était|étions|étiez|étaient|eut|eurent|fut|furent|leva|éteignirent)${INV_SUFFIX}(?=$|[^\\p{L}])`,
+      `(?:^|[^\\p{L}])(?:voilà|ça fait|cela fait|il y a)\\s+[^.?!]+?\\bqu(?:e|['’])|(?:^|[^\\p{L}])depuis(?=$|[^\\p{L}])`,
+    ].join("|"),
+    "iu",
+  );
+
+  for (const id of BATCH_8) {
+    const p = pointOf(id);
+    const fields: [string, string][] = [
+      ["intro", p.intro],
+      ["motto", p.motto ?? ""],
+      ...(p.decide ?? []).map((d, i): [string, string] => [`decide[${i}]`, d]),
+      ["walk.s", p.walk?.s ?? ""],
+      ["walk.z", p.walk?.z ?? ""],
+      ...(p.walk?.steps ?? []).map((s, i): [string, string] => [`walk.steps[${i}]`, s.join(" ")]),
+      ...p.rules.flatMap((r): [string, string][] => [
+        [`rule.${r.id}.h`, r.h],
+        [`rule.${r.id}.text`, r.text],
+        ...(r.formula ?? []).map((f, i): [string, string] => [`rule.${r.id}.formula[${i}]`, f]),
+        ...r.ex.map((e, i): [string, string] => [`rule.${r.id}.ex[${i}]`, e.join(" | ")]),
+      ]),
+      ...(p.tables ?? []).flatMap((t, ti): [string, string][] => [
+        [`table[${ti}].title`, t.title],
+        [`table[${ti}].caption`, t.caption ?? ""],
+        [`table[${ti}].note`, t.note ?? ""],
+        ...t.rows.flatMap((row, ri) => row.map((c, ci): [string, string] => [`table[${ti}].r[${ri}][${ci}]`, c])),
+      ]),
+      ...(p.pitfalls ?? []).flatMap((pf, i): [string, string][] => [
+        [`pitfall[${i}].wrong`, pf.wrong],
+        [`pitfall[${i}].right`, pf.right],
+        [`pitfall[${i}].why`, pf.why],
+      ]),
+      ...(p.pairs ?? []).flatMap((pr, i): [string, string][] => [
+        [`pair[${i}].a`, pr.a],
+        [`pair[${i}].b`, pr.b],
+        [`pair[${i}].d`, pr.d],
+      ]),
+    ];
+
+    for (const [loc, txt] of fields) {
+      assert.doesNotMatch(txt, ABS_RE, `Absolute wording at ${id}:${loc}: ${txt}`);
+      assert.ok(!txt.toLowerCase().includes("subjonctif"), `${id}:${loc}: unexpected literal "subjonctif" in user-facing text`);
+    }
+
+    const scanForbiddenSyntax = (node: unknown, path: string): void => {
+      if (typeof node === "string") {
+        assert.doesNotMatch(node, /\*\*/, `${path}: raw Markdown bold ** is not rendered by MixedGrammarText`);
+        assert.doesNotMatch(node, /[①-⑩]/, `${path}: circled digit ①-⑩ must not appear in batch 8`);
+      } else if (Array.isArray(node)) {
+        node.forEach((v, i) => scanForbiddenSyntax(v, `${path}[${i}]`));
+      } else if (node && typeof node === "object") {
+        for (const [k, v] of Object.entries(node)) scanForbiddenSyntax(v, `${path}.${k}`);
+      }
+    };
+    scanForbiddenSyntax(p, id);
+
+    const checkPresentLe = (loc: string, fr: string, zh: string): void => {
+      const cleanFr = stripMarks(fr);
+      if (zh.includes("了")) {
+        assert.ok(PAST_OR_DUR.test(cleanFr), `${loc}: suspicious present-tense 了 in « ${cleanFr} » => « ${zh} »`);
+      }
+    };
+    if (p.walk) checkPresentLe(`${id}.walk`, p.walk.s, p.walk.z);
+    for (const r of p.rules) {
+      for (const [fr, zh] of r.ex) checkPresentLe(`${id}.${r.id}`, fr, zh);
+    }
+  }
+
+  const drillKey = (d: GrammarPoint["drills"][number]) => ("q" in d ? d.q : d.s);
+
+  // Register & French accuracy locks across Batch 8
+  const nt = pointOf("nombres-temps");
+  assert.ok(!(nt.pitfalls ?? []).some((pf) => /dix-huit heures et demie/i.test(pf.wrong)), "nombres-temps must not fault dix-huit heures et demie in pitfalls");
+  const adv = pointOf("adverbes");
+  assert.ok(!(adv.pitfalls ?? []).some((pf) => /^Peut-être\s+il\b/i.test(pf.wrong)), "adverbes must not fault spoken Peut-être il in pitfalls");
+  const prep = pointOf("prepositions");
+  assert.ok(!(prep.pitfalls ?? []).some((pf) => /\ben vélo\b/i.test(pf.wrong)), "prepositions must not fault attested en vélo in pitfalls");
+  assert.ok(!(prep.pitfalls ?? []).some((pf) => /\bpar kilo\b/i.test(pf.wrong)), "prepositions must not fault attested par kilo in pitfalls");
+
+  // Legacy Batch 7 requirement (#8): temps-expr must NEVER fault grammatical « depuis + duration + que »
+  const te = pointOf("temps-expr");
+  const badDepuisQueRe = /depuis[^。；\n]{0,30}que[^。；\n]{0,25}(?:错|不能|不对|不接|不可|不说|绝不|\*depuis)|\*depuis[^。；\n]{0,30}que/i;
+  const scanTempsExpr = (node: unknown, path: string): void => {
+    if (typeof node === "string") {
+      assert.doesNotMatch(node, badDepuisQueRe, `temps-expr false depuis...que error at ${path}: ${node}`);
+    } else if (Array.isArray(node)) {
+      node.forEach((v, i) => scanTempsExpr(v, `${path}[${i}]`));
+    } else if (node && typeof node === "object") {
+      for (const [k, v] of Object.entries(node)) scanTempsExpr(v, `${path}.${k}`);
+    }
+  };
+  scanTempsExpr(te, "temps-expr");
+  assert.ok(!(te.pitfalls ?? []).some((pf) => /\bdepuis\b.+\bque\b/i.test(pf.wrong)), "temps-expr pitfalls must not fault Depuis + duration + que");
+  for (const dropped of [
+    "Ça fait une heure que je t'attends !",
+    "Il y a longtemps que je ne l'ai pas vu.",
+    "Depuis deux heures que j'essaie de joindre le service client !",
+  ]) {
+    assert.equal(te.drills.some((d) => drillKey(d) === dropped), false, `temps-expr dropped drill still present: ${dropped}`);
+  }
+  for (const kept of [
+    "J'habite dans ce quartier depuis cinq ans.",
+    "Cela fait déjà trois quarts d'heure que j'ai attendu devant le cinéma, où es-tu ?",
+    "Ça fait déjà vingt minutes que nous attendons le serveur.",
+    "Il y a cinq ans que je travaille dans cette entreprise.",
+  ]) {
+    assert.equal(te.drills.find((d) => drillKey(d) === kept)?.g, "te-ca-fait-voila-que", `temps-expr kept drill missing/mis-tagged: ${kept}`);
+  }
+
+  // Verify all 13 present-tense Chinese (z) fixes landed in public/atlas/grammar.json
+  const zFixes: readonly [pointId: string, match: string, expectedZ: string][] = [
+    ["place-prep", "Ma collègue revient d'Argentine après deux semaines de mission.", "我同事出差两周后从阿根廷回来。"],
+    ["place-prep", "Nous louons une petite maison dans le Périgord cet été.", "今年夏天我们在佩里戈尔地区租一栋小房子。"],
+    ["place-prep", "Le train qui vient du Mans a dix minutes de retard.", "从勒芒开来的火车晚点十分钟。"],
+    ["mots-confondus", "Notre chat a peur de l'aspirateur et file sous le canapé.", "我们的猫害怕吸尘器，一下子就钻到沙发底下。"],
+    ["mots-confondus", "Après trois ans au Québec, Nadia rentre enfin en France chez ses parents.", "在魁北克待了三年后，纳迪娅终于回法国父母家。"],
+    ["nombres-temps", "Le train de Marseille a un problème technique ; il va arriver en retard.", "马赛来的火车有技术故障，将会晚点到达。"],
+    ["adverbes", "La marque lance de tout nouveaux modèles de vélos cet automne.", "这个品牌今年秋天推出全新款式的自行车。"],
+    ["prepositions", "Après deux semaines de repos, Marc est de nouveau en forme.", "经过两周休息，马克又恢复好状态。"],
+    ["prepositions", "Dans son roman, l'autrice parle de son enfance et de ses voyages.", "女作家在小说里讲述她的童年和她的旅行。"],
+    ["lieu", "La zone protégée s'étend bien au-delà de la rivière.", "保护区的范围远远超出这条河。"],
+    ["verbes-prep", "Cette méthode pédagogique semble porter ses fruits dès le premier trimestre.", "这种教学方法从第一学期起似乎就初见成效。"],
+    ["verbes-prep", "Avec le retour du soleil, les terrasses commencent à se remplir dès midi.", "天气转晴后，露天座从中午起就开始坐满。"],
+    ["verbes-prep", "Inès quitte l'agence vendredi : l'ambiance du bureau lui manque déjà.", "伊内斯周五就要离开事务所：她已经开始想念办公室的氛围。"],
+  ];
+  for (const [pid, match, expectedZ] of zFixes) {
+    const found = pointOf(pid).drills.find((d) => drillKey(d) === match);
+    assert.ok(found, `${pid}: missing drill for z-fix « ${match} »`);
+    assert.equal(found.z, expectedZ, `${pid}: z-fix mismatch for « ${match} »`);
+  }
+
+  // Verify ALL 20 Batch 8 tag references in grammar-discourse.ts (7) and grammar-sprint.ts (13)
+  const batch8Set = new Set<string>(BATCH_8);
+  const discourseSlots = DISCOURSE_EXERCISES.flatMap((ex) => ex.slots).filter((s) => batch8Set.has(s.point));
+  assert.equal(discourseSlots.length, 7, `expected 7 Batch 8 discourse slots, got ${discourseSlots.length}`);
+  for (const slot of discourseSlots) {
+    const pt = pointOf(slot.point);
+    assert.ok(slot.tag && !/^[rt]\d+$/.test(slot.tag), `discourse ${slot.id}: legacy tag ${slot.tag}`);
+    assert.ok(pt.rules.some((r) => r.id === slot.tag), `discourse ${slot.id}: unknown rule ${slot.point}#${slot.tag}`);
+  }
+  const sprintItems = GRAMMAR_SPRINT_BANK.filter((it) => batch8Set.has(it.point));
+  assert.equal(sprintItems.length, 13, `expected 13 Batch 8 sprint items, got ${sprintItems.length}`);
+  for (const item of sprintItems) {
+    const pt = pointOf(item.point);
+    assert.ok(item.tag && !/^[rt]\d+$/.test(item.tag), `sprint ${item.id}: legacy tag ${item.tag}`);
+    assert.ok(pt.rules.some((r) => r.id === item.tag), `sprint ${item.id}: unknown rule ${item.point}#${item.tag}`);
+  }
+  assert.equal(discourseSlots.find((s) => s.id === "ct2")?.tag, "vp-verb-de-inf");
+  assert.equal(discourseSlots.find((s) => s.id === "pu3")?.tag, "vp-verb-a-de-noun");
+  assert.equal(sprintItems.find((i) => i.id === "gs-24")?.tag, "mc-amener-apporter");
+  assert.equal(sprintItems.find((i) => i.id === "gs-67")?.tag, "vp-manquer-pairs");
+
+  // Cross-point consistency with batches 1-7
+  assert.ok(pointOf("mise-en-relief").rules.some((r) => r.id === "mr-voila-duree") && te.rules.some((r) => r.id === "te-ca-fait-voila-que"));
+  assert.ok(pointOf("contraction").rules.some((r) => r.id === "place-names-contract") && pointOf("place-prep").rules.some((r) => r.id === "pp-article-cities"));
+  assert.ok(pointOf("contraction").rules.some((r) => r.id === "a-composition-idiom") && prep.rules.some((r) => r.id === "prep-a-use-feature"));
+  assert.ok(pointOf("modaux").rules.some((r) => r.id === "pouvoir-vs-savoir") && pointOf("mots-confondus").rules.some((r) => r.id === "mc-savoir-vs-pouvoir"));
+  assert.ok(pointOf("adj-place").rules.some((r) => r.id === "adj-nouveau-neuf-nuances") && pointOf("mots-confondus").rules.some((r) => r.id === "mc-neuf-nouveau"));
+  assert.ok(pointOf("proportion").rules.some((r) => r.id === "prop-million-vs-mille") && nt.rules.some((r) => r.id === "nt-vingt-cent-mille"));
+  assert.ok(pointOf("indefinis").rules.some((r) => r.id === "indef-chaque-chacun") && nt.rules.some((r) => r.id === "nt-frequency-tous-par"));
+  assert.ok(pointOf("indefinis").rules.some((r) => r.id === "indef-tout-adverb") && adv.rules.some((r) => r.id === "adv-tout-agree"));
+  assert.ok(pointOf("indefinis").rules.some((r) => r.id === "indef-nimporte-nulle-part") && pointOf("lieu").rules.some((r) => r.id === "lieu-nulle-part"));
+  assert.ok(pointOf("articles-nuances").rules.some((r) => r.id === "art-body-and-price") && prep.rules.some((r) => r.id === "prep-unit-price-le"));
+  assert.ok(pointOf("infinitif").rules.some((r) => r.id === "inf-opinion-both") && pointOf("verbes-prep").rules.some((r) => r.id === "vp-direct-inf"));
+  assert.ok(pointOf("pronoms-objet").rules.some((r) => r.id === "obj-cod-traps") && pointOf("verbes-prep").rules.some((r) => r.id === "vp-direct-noun-traps"));
+  assert.ok(pointOf("pronoms-objet").rules.some((r) => r.id === "obj-coi-special-verbs") && pointOf("verbes-prep").rules.some((r) => r.id === "vp-coi-person-pronoun"));
+  assert.ok(pointOf("pronoms-objet").rules.some((r) => r.id === "obj-penser-a-tonic") && pointOf("verbes-prep").rules.some((r) => r.id === "vp-coi-person-pronoun"));
+  assert.ok(pointOf("registre-inversion").rules.some((r) => r.id === "ri-adverb-inv-basic") && adv.rules.some((r) => r.id === "adv-front-inversion"));
+  assert.ok(pointOf("negation-nuances").rules.some((r) => r.id === "nn-chain-position") && pointOf("lieu").rules.some((r) => r.id === "lieu-nulle-part"));
+});
+
+test("preposition (Batch 8) final-review follow-ups: tier follows rule for typical sentences, dans drills on te-ilya-dans, single owner for tasse à / de café, lieu detail rule de-duplicated, translations add no information", () => {
+  const drillBy = (pid: string, prefix: string) => {
+    const hits = pointOf(pid).drills.filter((d) => d.s.startsWith(prefix));
+    assert.equal(hits.length, 1, `${pid}: expected exactly 1 drill starting with « ${prefix} », got ${hits.length}`);
+    return hits[0];
+  };
+  const ruleOf = (pid: string, rid: string) => {
+    const r = pointOf(pid).rules.find((x) => x.id === rid);
+    assert.ok(r, `${pid}: missing rule ${rid}`);
+    return r;
+  };
+
+  // 1. Typical sentences of advanced rules carry no explicit detail tier; their tier follows the rule.
+  for (const [pid, prefix, rid] of [
+    ["mots-confondus", "C'est ma nouvelle voiture, mais je l'ai achetée d'occasion.", "mc-neuf-nouveau"],
+    ["temps-expr", "Dorénavant, toutes les demandes de congé", "te-desormais-dorenavant"],
+    ["temps-expr", "Le magasin a changé d'horaires : il ferme dorénavant", "te-desormais-dorenavant"],
+  ] as const) {
+    const d = drillBy(pid, prefix);
+    assert.equal(d.g, rid);
+    assert.equal(d.tier, undefined, `${pid}: « ${prefix} » must not carry an explicit tier`);
+    assert.equal(ruleOf(pid, rid).tier, "advanced");
+  }
+
+  // 2. Drills testing « dans + durée » hang on te-ilya-dans.
+  assert.equal(drillBy("temps-expr", "Installez-vous vite : le spectacle commence dans dix minutes.").g, "te-ilya-dans");
+  assert.equal(drillBy("temps-expr", "Mon vol atterrira à Nice dans deux heures.").g, "te-ilya-dans");
+
+  // 3a. tasse à café / tasse de café: pitfall, comparison table and pair share one owner rule.
+  const prep = pointOf("prepositions");
+  const owners = new Set<string | undefined>([
+    ...(prep.pitfalls ?? []).filter((x) => x.wrong.includes("tasse à café")).map((x) => x.tag),
+    ...(prep.tables ?? []).filter((t) => t.role !== "quickref" && t.rows.some((row) => row.join(" ").includes("tasse {p:de} café"))).map((t) => t.tag),
+    ...(prep.pairs ?? []).filter((x) => x.a.includes("tasse à café") && x.b.includes("tasse de café")).map((x) => x.tag),
+  ]);
+  assert.deepEqual([...owners], ["prep-de-content-cat"]);
+
+  // 3b. lieu detail rule only adds what the core rule lieu-dans-sur-a does not already teach.
+  const nuance = ruleOf("lieu", "lieu-street-media-nuances");
+  assert.equal(nuance.tier, "detail");
+  assert.ok(nuance.ex.length >= 2);
+  const nuanceText = [nuance.h, nuance.text, ...(nuance.formula ?? []), ...nuance.ex.flat()].map(stripMarks).join(" ");
+  for (const dup of ["dans la rue", "dans cette petite rue", "sur la place", "dans le journal", "dans le livre"]) {
+    assert.ok(!nuanceText.includes(dup), `lieu-street-media-nuances repeats core content « ${dup} »`);
+  }
+
+  // 4. Translations do not add information absent from the French.
+  const exZh = (pid: string, rid: string, frPrefix: string) => {
+    const ex = ruleOf(pid, rid).ex.find((e) => stripMarks(e[0]).startsWith(frPrefix));
+    assert.ok(ex, `${pid} ${rid}: missing example « ${frPrefix} »`);
+    return ex[1];
+  };
+  const adv = exZh("adverbes", "adv-adj-invariable", "Parle plus fort");
+  assert.match(adv, /这些女生/);
+  assert.doesNotMatch(adv, /两名/);
+  const verres = exZh("lieu", "lieu-sur-vs-au-dessus", "Le serveur a posé deux verres");
+  assert.match(verres, /两只杯子/);
+  assert.doesNotMatch(verres, /水/);
+  const plu = exZh("verbes-prep", "vp-coi-person-pronoun", "Je lui téléphone");
+  assert.match(plu, /他们非常喜欢/);
+  assert.doesNotMatch(plu, /客户/);
 });

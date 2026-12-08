@@ -1489,3 +1489,239 @@ test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 over
   assert.deepEqual(sprint.gramTags?.["causatif|caus-fait-invar"], { n: 1, w: 1 });
   assert.deepEqual(sprint.gramTags?.["registre-inversion|ri-toujours-encore"], { n: 1, w: 0 });
 });
+
+test("preposition batch (Batch 8) tiered points: all 76 tagAliases, sectionForTag, tagTier, tierForSection, traps anchor", () => {
+  const cases: {
+    id: string;
+    level: "A1" | "A2" | "B1" | "B2";
+    checks: [string, string, string, "core" | "advanced" | "detail"][];
+  }[] = [
+    {
+      id: "place-prep",
+      level: "A1",
+      checks: [
+        ["r0", "pp-country-fem-vowel", "pp-country-fem-vowel", "core"],
+        ["r1", "pp-from-places", "pp-from-places", "core"],
+        ["r2", "pp-regions-mountains", "pp-regions-mountains", "advanced"],
+        ["t0", "pp-masc-e-exceptions", "pp-masc-e-exceptions", "advanced"],
+        ["t1", "pp-vowel-masc-countries", "pp-vowel-masc-countries", "advanced"],
+        ["t2", "pp-origin-products", "pp-origin-products", "advanced"],
+      ],
+    },
+    {
+      id: "mots-confondus",
+      level: "A2",
+      checks: [
+        ["r0", "mc-avoir-etats", "mc-avoir-etats", "core"],
+        ["r1", "mc-savoir-connaitre", "mc-savoir-connaitre", "core"],
+        ["r2", "mc-aller-venir-retour", "mc-aller-venir-retour", "core"],
+        ["r3", "mc-visiter-aller-voir", "mc-visiter-aller-voir", "core"],
+        ["r4", "mc-bon-bien-adj-adv", "mc-bon-bien-adj-adv", "core"],
+        ["r5", "mc-an-jour-duree", "mc-an-jour-duree", "advanced"],
+        ["t0", "mc-avoir-etats", "mc-avoir-etats", "core"],
+        ["t1", "mc-savoir-connaitre", "mc-savoir-connaitre", "core"],
+        ["t2", "mc-savoir-vs-pouvoir", "mc-savoir-vs-pouvoir", "advanced"],
+        ["t3", "mc-cest-bon-bien", "mc-cest-bon-bien", "advanced"],
+        ["t4", "mc-avoir-tres-etats", "mc-avoir-tres-etats", "advanced"],
+        ["t5", "mc-aimer-degres", "mc-aimer-degres", "advanced"],
+      ],
+    },
+    {
+      id: "nombres-temps",
+      level: "A2",
+      checks: [
+        ["r0", "nt-vingt-cent-mille", "nt-vingt-cent-mille", "core"],
+        ["r1", "nt-date-weekday", "nt-date-weekday", "core"],
+        ["r2", "nt-month-year-season", "nt-month-year-season", "core"],
+        ["r3", "nt-clock-basic", "nt-clock-basic", "core"],
+        ["r4", "nt-frequency-tous-par", "nt-frequency-tous-par", "advanced"],
+        ["t0", "nt-et-un-hyphens", "nt-et-un-hyphens", "core"],
+        ["t1", "nt-demi-agree", "nt-demi-agree", "advanced"],
+        ["t2", "nt-frequency-tous-par", "nt-frequency-tous-par", "advanced"],
+        ["t3", "nt-time-of-day", "nt-time-of-day", "advanced"],
+      ],
+    },
+    {
+      id: "temps-expr",
+      level: "B1",
+      checks: [
+        ["r0", "te-depuis-present", "te-depuis-present", "core"],
+        ["r1", "te-ilya-dans", "te-ilya-dans", "core"],
+        ["r2", "te-pendant-duree", "te-pendant-duree", "core"],
+        ["r3", "te-en-accomplish", "te-en-accomplish", "core"],
+        ["t0", "te-depuis-present", "te-depuis-present", "core"],
+        ["t1", "te-depuis-neg-pc", "te-depuis-neg-pc", "advanced"],
+        ["t2", "te-en-accomplish", "te-en-accomplish", "core"],
+        ["t3", "te-pendant-duree", "te-pendant-duree", "core"],
+        ["t4", "te-ref-plus-tard", "te-ref-plus-tard", "advanced"],
+        ["t5", "te-depuis-que", "te-depuis-que", "advanced"],
+        ["t6", "te-desormais-dorenavant", "te-desormais-dorenavant", "advanced"],
+      ],
+    },
+    {
+      id: "adverbes",
+      level: "B1",
+      checks: [
+        ["r0", "adv-ment-basic", "adv-ment-basic", "core"],
+        ["r1", "adv-ant-ent", "adv-ant-ent", "core"],
+        ["r2", "adv-irregular-common", "adv-irregular-common", "core"],
+        ["r3", "adv-position-basic", "adv-position-basic", "core"],
+        ["r4", "adv-tout-agree", "adv-tout-agree", "advanced"],
+        ["t0", "adv-ant-ent", "adv-ant-ent", "core"],
+        ["t1", "adv-position-basic", "adv-position-basic", "core"],
+        ["t2", "adv-adj-invariable", "adv-adj-invariable", "advanced"],
+        ["t3", "adv-position-long-place-time", "adv-position-long-place-time", "advanced"],
+        ["t4", "adv-ment-basic", "adv-ment-basic", "core"],
+      ],
+    },
+    {
+      id: "prepositions",
+      level: "B1",
+      checks: [
+        ["r0", "prep-a-use-feature", "prep-a-use-feature", "core"],
+        ["r1", "prep-de-content-cat", "prep-de-content-cat", "core"],
+        ["r2", "prep-en-generic-state", "prep-en-generic-state", "core"],
+        ["r3", "prep-par-core", "prep-par-core", "advanced"],
+        ["r4", "prep-pour-core", "prep-pour-core", "advanced"],
+        ["t0", "prep-de-content-cat", "prep-de-content-cat", "core"],
+        ["t1", "prep-en-vs-dans", "prep-en-vs-dans", "core"],
+        ["t2", "prep-transport", "prep-transport", "core"],
+        ["t3", "prep-repeat-coord", "prep-repeat-coord", "advanced"],
+      ],
+    },
+    {
+      id: "lieu",
+      level: "B1",
+      checks: [
+        ["r0", "lieu-dans-sur-a", "lieu-dans-sur-a", "core"],
+        ["r1", "lieu-locutions-de", "lieu-locutions-de", "advanced"],
+        ["r2", "lieu-direction-scope", "lieu-direction-scope", "advanced"],
+        ["r3", "lieu-adv-vs-prep", "lieu-adv-vs-prep", "core"],
+        ["t0", "lieu-transport-dans", "lieu-transport-dans", "core"],
+        ["t1", "lieu-sur-vs-au-dessus", "lieu-sur-vs-au-dessus", "core"],
+        ["t2", "lieu-adv-vs-prep", "lieu-adv-vs-prep", "core"],
+        ["t3", "lieu-nulle-part", "lieu-nulle-part", "advanced"],
+      ],
+    },
+    {
+      id: "verbes-prep",
+      level: "B2",
+      checks: [
+        ["r0", "vp-verb-a-inf", "vp-verb-a-inf", "core"],
+        ["r1", "vp-verb-de-inf", "vp-verb-de-inf", "core"],
+        ["r2", "vp-direct-inf", "vp-direct-inf", "core"],
+        ["r3", "vp-verb-a-de-noun", "vp-verb-a-de-noun", "core"],
+        ["r4", "vp-meaning-shift-prep", "vp-meaning-shift-prep", "advanced"],
+        ["t0", "vp-direct-noun-traps", "vp-direct-noun-traps", "core"],
+        ["t1", "vp-coi-person-pronoun", "vp-coi-person-pronoun", "advanced"],
+        ["t2", "vp-commencer-finir-decider", "vp-commencer-finir-decider", "advanced"],
+        ["t3", "vp-manquer-pairs", "vp-manquer-pairs", "advanced"],
+        ["t4", "vp-adj-noun-phrases", "vp-adj-noun-phrases", "advanced"],
+        ["t5", "vp-direct-inf", "vp-direct-inf", "core"],
+      ],
+    },
+  ];
+  let totalAliases = 0;
+  for (const { id, level, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, level, id);
+    assert.equal(Object.keys(pt.tagAliases ?? {}).length, checks.length, `${id} alias count`);
+    totalAliases += checks.length;
+    for (const [oldTag, targetId, expectedSection, expectedTier] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+  assert.equal(totalAliases, 76);
+});
+
+test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
+  const expectedDetail: Record<string, number> = {
+    "place-prep": 5,
+    "mots-confondus": 1,
+    "nombres-temps": 2,
+    "temps-expr": 1,
+    adverbes: 4,
+    prepositions: 3,
+    lieu: 3,
+    "verbes-prep": 3,
+  };
+  for (const [id, wantDetail] of Object.entries(expectedDetail)) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    const det = pt.drills.filter((d) => drillTier(pt, d) === "detail");
+    assert.equal(det.length, wantDetail, `${id}: expected ${wantDetail} detail drills, got ${det.length}`);
+    assert.equal(countMatchingDrills(pt, {}, []), pt.drills.length - wantDetail, `${id}: default count excludes detail`);
+    assert.equal(countMatchingDrills(pt, {}, [], { includeDetail: true }), pt.drills.length, `${id}: includeDetail restores all`);
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const d of pickDrills(pt, { cards: {} }, 15, seed)) {
+        assert.notEqual(drillTier(pt, d), "detail", `${id}: detail drill drawn by default: ${d.s}`);
+      }
+    }
+  }
+
+  // 课堂补充 overlay mapping on temps-expr (t2 -> te-en-accomplish) and verbes-prep (t2 -> vp-commencer-finir-decider)
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "temps-expr": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-te111111", drill: mk("Il a lu ce roman en deux jours.", [17, 19], "en", "t2"), created: T0, updatedAt: T0 },
+        ],
+      },
+      "verbes-prep": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-vp111111", drill: mk("Elle a fini de rédiger son rapport.", [12, 14], "de", "t2"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const overlaySnap = JSON.stringify(overlayProg.grammarOverlays);
+  const fullWithOverlay = withUserGrammar(grammar, overlayProg);
+  const mappedTe = fullWithOverlay.points.find((p) => p.id === "temps-expr")!;
+  const addedTe = mappedTe.drills.at(-1)!;
+  assert.equal(addedTe.g, "te-en-accomplish");
+  assert.equal(matchesFilter(mappedTe, addedTe, { tag: "t2" }), true);
+  assert.equal(matchesFilter(mappedTe, addedTe, { tag: "te-en-accomplish" }), true);
+  const mappedVp = fullWithOverlay.points.find((p) => p.id === "verbes-prep")!;
+  assert.equal(mappedVp.drills.at(-1)?.g, "vp-commencer-finir-decider");
+  assert.equal(JSON.stringify(overlayProg.grammarOverlays), overlaySnap, "overlay input is not mutated");
+
+  // Dual-alias 20-answer fade window on temps-expr (r0 + t0 -> te-depuis-present)
+  const te = grammar.points.find((p) => p.id === "temps-expr")!;
+  const legacy = {
+    [tagKey("temps-expr", "r0")]: { n: 10, w: 6 },
+    [tagKey("temps-expr", "t0")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(te, legacy, "te-depuis-present"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(te, legacy, "r0"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(te, legacy, "t0"), { n: 20, w: 10 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "te-depuis-present", ok: true }));
+  prog = applyPointRound(prog, "temps-expr", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "temps-expr", ok(9), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(te, prog.gramTags, "te-depuis-present"), { n: 20, w: 0.5 });
+  prog = applyPointRound(prog, "temps-expr", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(te, prog.gramTags, "te-depuis-present"), { n: 20, w: 0 });
+  assert.deepEqual(prog.gramTags![tagKey("temps-expr", "r0")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("temps-expr", "t0")], { n: 10, w: 4 });
+
+  // Canonical sprint write for Batch 8 tags
+  const sprint = applySprintResult(
+    emptyProgress("t"),
+    [
+      { point: "temps-expr", tag: "te-en-accomplish", ok: false },
+      { point: "verbes-prep", tag: "vp-manquer-pairs", ok: true },
+    ],
+    T0,
+  );
+  assert.deepEqual(sprint.gramTags?.["temps-expr|te-en-accomplish"], { n: 1, w: 1 });
+  assert.deepEqual(sprint.gramTags?.["verbes-prep|vp-manquer-pairs"], { n: 1, w: 0 });
+});
