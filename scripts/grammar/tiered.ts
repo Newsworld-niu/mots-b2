@@ -10,6 +10,7 @@ import {
   GRAMMAR_SEMANTIC_TAG_RE,
   GRAMMAR_TIERS,
   tagsOf,
+  validateGrammarMarks,
   type Drill,
   type GrammarPoint,
   type GrammarTier,
@@ -156,7 +157,7 @@ export function checkTieredPoint(p: TieredPoint, baseline: { rules: number; trap
   return out;
 }
 
-/** A drill patch: finds exactly one drill (by id, or by sentence and blank) and sets its tag, layer or Chinese. */
+/** A drill patch: finds exactly one drill (by id, or by sentence and blank) and sets its tag, layer, Chinese, explanation, hint or distractor notes. */
 export interface DrillPatch {
   /** drillId (point:hash). */
   id?: string;
@@ -167,10 +168,17 @@ export interface DrillPatch {
   g?: string;
   tier?: GrammarTier;
   z?: string;
+  /** Replace the post-answer explanation (all drill kinds). */
+  y?: string;
+  /** Replace the question hint / prompt (all drill kinds). */
+  h?: string;
+  /** Partially override per-distractor explanations (choice drills k="c" only; keys must exist on drill.e). */
+  e?: Record<string, string>;
   /** Leave the drill out (a sentence beyond the point's level, a cut-off sentence …). */
   drop?: true;
 }
-const PATCH_KEYS = new Set(["id", "match", "b", "g", "tier", "z", "drop"]);
+const PATCH_KEYS = new Set(["id", "match", "b", "g", "tier", "z", "y", "h", "e", "drop"]);
+const isPlainRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
 const patchHits = (pointId: string, d: Drill, x: DrillPatch) => {
   if (x.id !== undefined) return drillId(pointId, d) === x.id;
@@ -188,14 +196,68 @@ export function applyDrillPatches(pointId: string, drills: readonly Drill[], pat
   patches.forEach((x, n) => {
     const at = `drillPatches[${n}] ${x?.id ?? x?.match ?? "?"}${x?.b ? ` [${x.b.join(",")}]` : ""}`;
     if (!x || typeof x !== "object") return errors.push(`${at}: not an object`);
-    for (const k of Object.keys(x)) if (!PATCH_KEYS.has(k)) errors.push(`${at}: unknown field ${k}`);
+    for (const k of Object.keys(x)) {
+      if (!PATCH_KEYS.has(k)) {
+        errors.push(
+          k === "x"
+            ? `${at}: unknown field x (choice distractors are compiled to e; use e to override explanations)`
+            : `${at}: unknown field ${k}`,
+        );
+      }
+    }
     if ((x.id === undefined) === (x.match === undefined)) return errors.push(`${at}: give either id or match`);
     if (x.b !== undefined && !(Array.isArray(x.b) && x.b.length === 2 && x.b.every(Number.isInteger))) return errors.push(`${at}: b must be [start, end]`);
     if (x.tier !== undefined && !isTier(x.tier)) errors.push(`${at}: bad tier ${String(x.tier)}`);
     if (x.z !== undefined && (typeof x.z !== "string" || !x.z.trim())) errors.push(`${at}: z must be a non-empty string`);
     if (x.g !== undefined && (typeof x.g !== "string" || !x.g)) errors.push(`${at}: g must be a non-empty string`);
+    let yOk = false;
+    if (x.y !== undefined) {
+      if (typeof x.y !== "string" || !x.y.trim()) errors.push(`${at}: y must be a non-empty string`);
+      else {
+        const why = validateGrammarMarks(x.y);
+        if (why !== null) errors.push(`${at}: y has malformed mark: ${why}`);
+        else yOk = true;
+      }
+    }
+    let hOk = false;
+    if (x.h !== undefined) {
+      if (typeof x.h !== "string" || !x.h.trim()) errors.push(`${at}: h must be a non-empty string`);
+      else {
+        const why = validateGrammarMarks(x.h);
+        if (why !== null) errors.push(`${at}: h has malformed mark: ${why}`);
+        else hOk = true;
+      }
+    }
+    let eValidMap: Map<string, string> | null = null;
+    let eEntries: [string, unknown][] = [];
+    if (x.e !== undefined) {
+      if (!isPlainRecord(x.e)) {
+        errors.push(`${at}: e must be a plain object`);
+      } else {
+        eEntries = Object.entries(x.e);
+        if (eEntries.length === 0) {
+          errors.push(`${at}: e must not be empty`);
+        } else {
+          eValidMap = new Map();
+          for (const [k, v] of eEntries) {
+            if (typeof v !== "string" || !v.trim()) {
+              errors.push(`${at}: e[${JSON.stringify(k)}] must be a non-empty string`);
+            } else {
+              const why = validateGrammarMarks(v);
+              if (why !== null) errors.push(`${at}: e[${JSON.stringify(k)}] has malformed mark: ${why}`);
+              else eValidMap.set(k, v);
+            }
+          }
+        }
+      }
+    }
     if (x.drop !== undefined && x.drop !== true) errors.push(`${at}: drop must be true`);
-    if (x.drop && (x.g !== undefined || x.tier !== undefined || x.z !== undefined)) errors.push(`${at}: a dropped drill takes no other change`);
+    if (
+      x.drop &&
+      (x.g !== undefined || x.tier !== undefined || x.z !== undefined || x.y !== undefined || x.h !== undefined || x.e !== undefined)
+    ) {
+      errors.push(`${at}: a dropped drill takes no other change`);
+    }
     const hits = drills.map((d, i) => (patchHits(pointId, d, x) ? i : -1)).filter((i) => i >= 0);
     if (hits.length !== 1) return errors.push(`${at}: matches ${hits.length} drills (exactly one expected)`);
     const i = hits[0];
@@ -209,6 +271,22 @@ export function applyDrillPatches(pointId: string, drills: readonly Drill[], pat
     if (x.g !== undefined) d.g = x.g;
     if (x.tier !== undefined) d.tier = x.tier;
     if (x.z !== undefined) d.z = x.z;
+    if (yOk) d.y = x.y!;
+    if (hOk) d.h = x.h!;
+    if (eValidMap !== null) {
+      if (d.k !== "c") {
+        errors.push(`${at}: e is only valid on choice drills (k="c")`);
+      } else if (!d.e) {
+        errors.push(`${at}: drill has no e map to override`);
+      } else {
+        const nextE: Record<string, string> = { ...d.e };
+        for (const [k] of eEntries) {
+          if (!Object.hasOwn(d.e, k)) errors.push(`${at}: e key « ${k} » does not exist on drill`);
+          else if (eValidMap.has(k)) nextE[k] = eValidMap.get(k)!;
+        }
+        d.e = nextE;
+      }
+    }
   });
   return { drills: out.filter((d): d is Drill => d !== null), errors };
 }

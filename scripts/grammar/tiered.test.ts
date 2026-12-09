@@ -106,6 +106,138 @@ test("drill patches hit exactly one drill; tags, layers and Chinese are set, dro
   assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", gg: "x" } as never]).errors.join(), /unknown field gg/);
 });
 
+test("drill patches override y, h, and e (partial merge) cleanly without mutating input or changing drillId", () => {
+  const cDrill: Drill = {
+    k: "c",
+    s: "Je parle français.",
+    b: [3, 8],
+    o: ["parle", "parles", "parlent"],
+    e: { parles: "旧错因1", parlent: "旧错因2" },
+    z: "我说英语。",
+    h: "旧提示c",
+    y: "旧解析c",
+    g: "r0",
+  };
+  const tDrill: Drill = { k: "t", s: "Tu parles vite.", b: [3, 9], a: ["parles"], z: "你说得快。", h: "旧提示t", y: "旧解析t", g: "r0" };
+  const fDrill: Drill = { k: "f", s: "Il parle bien.", b: [3, 8], r: [], z: "他说得好。", h: "旧提示f", y: "旧解析f", g: "r0" };
+  const xDrill: Drill = { k: "x", q: "Elle chante.", s: "Elle ne chante pas.", a: ["Elle ne chante pas."], z: "她不唱歌。", h: "旧提示x", y: "旧解析x", g: "r0" };
+  const oDrill: Drill = { k: "o", s: "Nous mangeons.", t: ["nous", "mangeons"], p: ".", z: "我们吃。", h: "旧提示o", y: "旧解析o", g: "r0" };
+  const input: Drill[] = [cDrill, tDrill, fDrill, xDrill, oDrill];
+  const origIds = input.map((item) => drillId("demo", item));
+
+  const res = applyDrillPatches("demo", input, [
+    { match: "Je parle français.", g: "er-basic", y: "新解析c {c:parle}", h: "新提示c {v:parler}", e: { parles: "新错因1 {c:tu}" } },
+    { match: "Tu parles vite.", g: "er-basic", y: "新解析t", h: "新提示t" },
+    { match: "Il parle bien.", g: "er-basic", y: "新解析f", h: "新提示f" },
+    { match: "Elle chante.", g: "er-basic", y: "新解析x", h: "新提示x" },
+    { match: "Nous mangeons.", g: "ger-cer", y: "新解析o", h: "新提示o" },
+  ]);
+
+  assert.deepEqual(res.errors, []);
+  assert.equal(res.drills.length, 5);
+  assert.deepEqual(
+    res.drills.map((item) => drillId("demo", item)),
+    origIds,
+    "overriding y/h/e must not change drillId",
+  );
+  assert.deepEqual(
+    res.drills.map((item) => [item.y, item.h]),
+    [
+      ["新解析c {c:parle}", "新提示c {v:parler}"],
+      ["新解析t", "新提示t"],
+      ["新解析f", "新提示f"],
+      ["新解析x", "新提示x"],
+      ["新解析o", "新提示o"],
+    ],
+  );
+  const patchedC = res.drills[0];
+  assert.equal(patchedC.k, "c");
+  assert.deepEqual(patchedC.e, { parles: "新错因1 {c:tu}", parlent: "旧错因2" });
+  assert.deepEqual(Object.keys(patchedC.e!), ["parles", "parlent"], "key order of e must be preserved");
+  assert.equal(cDrill.e!.parles, "旧错因1", "input drill.e must not be mutated in place");
+});
+
+test("drill patches validate y, h, e, drop exclusivity, and unknown x field", () => {
+  const cWithE: Drill = {
+    k: "c",
+    s: "Je parle.",
+    b: [3, 8],
+    o: ["parle", "parles", "parlent"],
+    e: { parles: "旧1", parlent: "旧2" },
+    z: "我说。",
+    h: "提示",
+    y: "解析",
+    g: "r0",
+  };
+  const cWithoutE: Drill = { k: "c", s: "Tu parles.", b: [3, 9], o: ["parles", "parle"], z: "你说。", h: "提示", y: "解析", g: "r0" };
+  const tDrill: Drill = { k: "t", s: "Il parle.", b: [3, 8], a: ["parle"], z: "他说。", h: "提示", y: "解析", g: "r0" };
+  const fDrill: Drill = { k: "f", s: "Elle parle.", b: [5, 10], r: [], z: "她说。", h: "提示", y: "解析", g: "r0" };
+  const xDrill: Drill = { k: "x", q: "On parle.", s: "On ne parle pas.", a: ["On ne parle pas."], z: "我们不说。", h: "提示", y: "解析", g: "r0" };
+  const oDrill: Drill = { k: "o", s: "Vous parlez.", t: ["vous", "parlez"], p: ".", z: "你们说。", h: "提示", y: "解析", g: "r0" };
+  const drills: Drill[] = [cWithE, cWithoutE, tDrill, fDrill, xDrill, oDrill];
+
+  // y / h validation: empty, whitespace, non-string, malformed grammar mark
+  for (const field of ["y", "h"] as const) {
+    assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", [field]: "" }]).errors.join("\n"), new RegExp(`${field} must be a non-empty string`));
+    assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", [field]: "   " }]).errors.join("\n"), new RegExp(`${field} must be a non-empty string`));
+    assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", [field]: 123 } as never]).errors.join("\n"), new RegExp(`${field} must be a non-empty string`));
+    assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", [field]: "坏标记 {v:bad" }]).errors.join("\n"), new RegExp(`${field} has malformed mark`));
+    // invalid value must not dirty-write
+    const badRes = applyDrillPatches("demo", drills, [{ match: "Je parle.", [field]: "" }]);
+    assert.equal(badRes.drills[0][field], cWithE[field]);
+  }
+
+  // e container validation: null, array, primitive, empty object (must not throw and must not dirty-write)
+  for (const badE of [null, [], "str", 42]) {
+    const r = applyDrillPatches("demo", drills, [{ match: "Je parle.", e: badE } as never]);
+    assert.match(r.errors.join("\n"), /e must be a plain object/);
+    assert.deepEqual((r.drills[0] as Extract<Drill, { k: "c" }>).e, cWithE.e);
+  }
+  {
+    const r = applyDrillPatches("demo", drills, [{ match: "Je parle.", e: {} }]);
+    assert.match(r.errors.join("\n"), /e must not be empty/);
+    assert.deepEqual((r.drills[0] as Extract<Drill, { k: "c" }>).e, cWithE.e);
+  }
+
+  // e entry values: empty, whitespace, non-string, malformed mark
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", e: { parles: "" } }]).errors.join("\n"), /e\["parles"\] must be a non-empty string/);
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", e: { parles: "  \t " } }]).errors.join("\n"), /e\["parles"\] must be a non-empty string/);
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", e: { parles: 99 } } as never]).errors.join("\n"), /e\["parles"\] must be a non-empty string/);
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", e: { parles: "错 {v:bad" } }]).errors.join("\n"), /e\["parles"\] has malformed mark/);
+
+  // e mixed valid + invalid value + nonexistent key collects all errors without dirty-writing bad value
+  {
+    const r = applyDrillPatches("demo", drills, [{ match: "Je parle.", e: { parles: "有效说明", parlent: "", missing: "不存在" } }]);
+    const joined = r.errors.join("\n");
+    assert.match(joined, /e\["parlent"\] must be a non-empty string/);
+    assert.match(joined, /e key « missing » does not exist on drill/);
+    assert.equal((r.drills[0] as Extract<Drill, { k: "c" }>).e!.parlent, "旧2");
+  }
+
+  // e on non-choice drills (t, f, x, o)
+  for (const m of ["Il parle.", "Elle parle.", "On parle.", "Vous parlez."]) {
+    assert.match(applyDrillPatches("demo", drills, [{ match: m, e: { parles: "说明" } }]).errors.join("\n"), /e is only valid on choice drills/);
+  }
+  // e on choice drill without e map
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Tu parles.", e: { parle: "说明" } }]).errors.join("\n"), /drill has no e map to override/);
+
+  // e nonexistent key, correct answer key, and prototype key "toString"
+  for (const key of ["nope", "parle", "toString"]) {
+    assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", e: { [key]: "说明" } }]).errors.join("\n"), new RegExp(`e key « ${key} » does not exist on drill`));
+  }
+
+  // drop exclusivity with y / h / e
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", drop: true, y: "新解析" }]).errors.join("\n"), /a dropped drill takes no other change/);
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", drop: true, h: "新提示" }]).errors.join("\n"), /a dropped drill takes no other change/);
+  assert.match(applyDrillPatches("demo", drills, [{ match: "Je parle.", drop: true, e: { parles: "新错因" } }]).errors.join("\n"), /a dropped drill takes no other change/);
+
+  // unknown field x gives explicit hint to use e
+  assert.match(
+    applyDrillPatches("demo", drills, [{ match: "Je parle.", x: "bad" } as never]).errors.join("\n"),
+    /unknown field x \(choice distractors are compiled to e; use e to override explanations\)/,
+  );
+});
+
 test("every kept drill of a tiered point names a rule or pitfall: no old index tag, no unknown id", () => {
   assert.deepEqual(checkTieredDrills(point(), [d("a.", "er-basic"), d("b.", "vous-non-ez")]), []);
   assert.match(checkTieredDrills(point(), [d("a.", "r0")]).join(), /old index tag/);

@@ -13,7 +13,7 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function isTransitionAbort(err: unknown): boolean {
   if (!err || typeof err !== "object") return false;
   const name = (err as { name?: unknown }).name;
-  return name === "InvalidStateError" || name === "AbortError";
+  return name === "InvalidStateError" || name === "AbortError" || name === "TimeoutError";
 }
 
 function attachAbortGuards(t: ViewTransitionLike | null | undefined, onSettled?: () => void) {
