@@ -81,6 +81,13 @@ const OLD_NEGATION_R0 = "简单时态（现在时、未完成过去时、将来�
 const OLD_PLACE_PREP_R1 = "「从……来」用 de 的各种形式，和「在 / 去」一一对称：à → {p:de}（城市），en → {p:de} / {p:d'}（阴性国家、元音开头的国家，不加冠词），au → {p:du}，aux → {p:des}。① 元音开头的阳性国家也走 en 这一列：en Iran → d'Iran、en Irak → d'Irak、en Israël → d'Israël，绝不说 *du Iran——du 只出现在辅音开头的阳性国名前。② -e 结尾的阳性特例走 au 这一列：au Mexique → du Mexique、au Cambodge → du Cambodge。③ 说产地（les vins de France、le café du Brésil）用的是同一套：阴性国家和地区不加冠词，阳性国家要加冠词（du）。";
 const OLD_NOMBRES_TEMPS_R1 = "日期、星期、月份、年份、世纪：① 日期：le + 数字 + 月份。只有一号用序数词：le premier mai（le 1er mai）；二号到三十一号一律用基数词：le deux mai、le trente et un décembre（不说 *le deuxième mai）。问日期：Nous sommes le combien ? / On est le 3 février。② 星期：不加冠词指最近的某一天：lundi（这个周一）、mardi prochain、jeudi dernier；加 le 表示习惯，每周都这样：le lundi = tous les lundis。③ 月份：en mai 或 au mois de mai；月初、月底说 début mai、fin mai、mi-mai。④ 年份用 {p:en}：en 2026、en l'an 2000；世纪用 {p:au}：au XXIe siècle。⑤ 星期和月份在法语里小写：lundi、mai。";
 const OLD_MOTS_CONFONDUS_R3 = "{v:visiter} 和「看望」：① visiter 只接地方和机构：参观城市、博物馆、工厂，看房子（visiter un appartement）。② 看望人要说 {v:rendre visite} {p:à} qqn（较正式）或 {v:aller voir} / {v:passer voir} qqn（日常，passer voir 是顺路去看看）。③ visiter 接人只在职业语境里出现，意思是「出诊、巡视、拜访客户」：Le médecin visite ses malades、Le commercial visite ses clients。学习者说 *Je visite mes amis，法国人会听成「我去巡查我朋友」，很别扭。④ 名词 une visite 却可以用在人身上：faire une visite à qqn、Merci de ta visite。";
+/**
+ * Three rule texts from clause (Batch 9) points before they became tiered (frozen verbatim from baseline 3b5110e8):
+ * kept so the compiler stays tested on long one-line splits and unchanged short / single-sentence rules.
+ */
+const OLD_DISCOURS_INDIRECT_R0 = "引述动词是过去时（il a dit、elle a expliqué、ils ont répondu）时，被转述的话整体「往过去退一格」：现在时 → 未完成过去时；复合过去时 → 愈过去时；简单将来时 → 条件式现在时；先将来时 → 条件式过去时。原话已经是未完成过去时、愈过去时、条件式或虚拟式的，保持不变。引述动词是现在时或将来时（il dit、il dira）时，时态一律不变。";
+const OLD_CAUSE_CONSEQUENCE_R1 = "原因后面只接名词或不定式时用介词短语：{p:grâce à} + 名词（带来好结果的原因）；{p:à cause de} + 名词（带来坏结果的原因）；{p:en raison de} + 名词（中性、正式，常见于公告）；{p:à force de} + 不定式或名词（靠反复做某事）；{p:faute de} + 名词或不定式（因为缺少）。";
+const OLD_ANTERIORITE_R2 = "「同时」：pendant que（在……期间）、tandis que（而、同时）、au moment où（正当……的时候）、lorsque / quand（当……时）+ 直陈式。讲过去时，背景动作多用未完成过去时。";
 /** A text-only rule with the structure the compiler derives from it (as the build does). */
 const derivedRule = (text: string): GrammarRule => {
   const s = structureRuleTextWithSpans(text);
@@ -123,8 +130,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 });
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
-  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117), +53 for syntax-1 batch (30→83), +31 for syntax-2 batch (21→52), +61 for preposition batch (37→98) = 740
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 740);
+  // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117), +53 for syntax-1 batch (30→83), +31 for syntax-2 batch (21→52), +61 for preposition batch (37→98), +59 for clause batch (42→101) = 799
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 799);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
@@ -397,13 +404,13 @@ test("a long one-line explanation without steps or blocks: one plain paragraph p
   assert.equal(sentences(["old passif#r0", derivedRule(OLD_PASSIF_R0)]).length, 4);
   assert.equal(sentences(["old negation-nuances#r2", derivedRule(OLD_NEGATION_NUANCES_R2)]).length, 3);
   assert.equal(sentences(["old pc-imparfait#r3", derivedRule(OLD_PC_IMPARFAIT_R3)]).length, 2);
-  assert.equal(sentences("discours-indirect#r0").length, 3);
+  assert.equal(sentences(["old discours-indirect#r0", derivedRule(OLD_DISCOURS_INDIRECT_R0)]).length, 3);
   assert.match(sentences(["old cond-incertain#r2", derivedRule(OLD_COND_INCERTAIN_R2)])[2], /^一个来源标记就够了/);
   // a half-width « ? » inside French (« Crois-tu que… ? ») never ends a sentence
   assert.ok(sentences(["old subj-indicatif#r2", derivedRule(OLD_SUBJ_INDICATIF_R2)])[0].includes("（Crois-tu que… ?）时，说话人不再确认这件事"));
   // one sentence, a short rule, or a rule with blocks already: unchanged
-  assert.equal(rule("cause-consequence#r1").sections, undefined);
-  assert.equal(rule("anteriorite#r2").sections, undefined);
+  assert.equal(structureRuleText(OLD_CAUSE_CONSEQUENCE_R1), null);
+  assert.equal(structureRuleText(OLD_ANTERIORITE_R2), null);
   assert.deepEqual(shape(derivedRule(OLD_CEST_ILEST_R0)).sections, [["plain", "", "", "rule examples rule examples rule"]]);
   assert.equal(structureRuleText("第一句。第二句。"), null);
   // every derived rule of that kind is long and has two sentences or more

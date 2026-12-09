@@ -11359,27 +11359,64 @@
       ]
     },
     "comparatif": {
+      "format": "tiered",
       "category": "clause",
-      "intro": "比较用 {k:plus}、{k:moins}、{k:aussi} / {k:autant} 加 {k:que}。先看比较的是什么：形容词和副词用 plus / moins / aussi + 词 + que；名词用 plus de / moins de / autant de + 名词 + que；动词用「动词 + plus / moins / autant + que」——aussi 和 autant 一换位置就错。三组不规则形式要分清：bon → {a:meilleur} vs bien → mieux；mauvais → plus mauvais（具体）vs pire（抽象）；petit → plus petit（尺寸）vs moindre（程度）。还有两个 B1、B2 常见的坑：数字前的「超过 / 不到」用 {k:plus de} / {k:moins de}，不用 que；最高级的范围用 {p:de}，形容词后置时冠词要重复，前面有 mon、ma 时不再加 le。",
-      "rulesPatch": [
+      "intro": "比较用 {k:plus}、{k:moins}、{k:aussi} / {k:autant} 加 {k:que}。核心层先掌握形容词与副词比较、名词与动词比较（分清 aussi 和 autant）、bon / bien 的不规则形式以及最高级基本构成；进阶层细化 mauvais / mal 与副词最高级、il vaut mieux、数字前 plus de、否定省略与 plus 读音；细节层补充 petit / moindre 与主有形容词替代最高级冠词。",
+      "motto": "形副 aussi 名动 autant，名词加 de；名 meilleur 动 mieux，范围用 de",
+      "decide": [
+        "是两者相比（比较级），还是在范围里「最……」（最高级）？ → 比较级用 plus / moins / aussi / autant … que（不用 comme）；最高级加定冠词，范围用 de（du / des），不用 dans",
+        "涉及 bon / bien / mauvais / mal 或「最好做某事」吗？ → bon → meilleur(e)(s)（修饰名词），bien → mieux（修饰动词）；mauvais 比较级/最高级用 (le) pire 或 (le) plus mauvais，mal 最高级用 le plus mal；「最好……」用 il vaut mieux + 不定式",
+        "比较的是形容词/副词、名词还是动词？ → 形/副用 plus / moins / aussi + 词 + que；名词用 plus de / moins de / autant de + 名词 + que；动词用 动词 + plus / moins / autant + que（aussi 配形/副，autant 配名/动）",
+        "最高级修饰名词还是动词？形容词在名词前还是后？ → 副词最高级固定用 le（le mieux、le plus vite）；形容词最高级冠词随名词变 le / la / les，放在名词后时定冠词要重复（le restaurant le plus cher）",
+        "读到 plus 时怎么发音？ → 辅音开头的形/副前读 [ply]；元音或哑音 h 前联诵读 [plyz]；句末以及 plus de、plus que 表示「更多」时常读 [plys]"
+      ],
+      "walk": {
+        "s": "C'est la boulangerie la plus connue du quartier : ses croissants sont meilleurs qu'ailleurs, et elle a autant de clients que le supermarché.",
+        "z": "这是街区里最有名的面包店：它的牛角面包比别处好吃，客人也跟超市一样多。",
+        "steps": [
+          [
+            "为什么 la boulangerie 后面还要再写一个 la（la plus connue）？",
+            "形容词 connue 放在阴性单数名词 boulangerie 后面，最高级的定冠词必须重复，且 connue 随阴性配合 → la boulangerie la plus connue"
+          ],
+          [
+            "范围「街区里」为什么用 du quartier，不用 dans le quartier？",
+            "最高级的范围用介词 de，不用 dans；de + le 缩合为 du → du quartier"
+          ],
+          [
+            "「更好吃」为什么写 meilleurs，不用 plus bons 或 mieux？",
+            "bon 的比较级是不规则的 meilleur（不说 plus bon）；这里是形容词修饰阳性复数 ses croissants，配合为 meilleurs，不用副词 mieux"
+          ],
+          [
+            "比较对象「别处」前面为什么用 qu'，不用 comme？",
+            "比较级引出比较对象固定用 que（元音前省音为 qu'），不用 comme"
+          ],
+          [
+            "「客人一样多」为什么用 autant de clients，不用 aussi clients？",
+            "比较的是名词 clients 的数量，同级比较用 autant de + 名词 + que（aussi 仅配形容词或副词）"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "比较形容词和副词：① 结构：plus（更）/ moins（不如）/ aussi（一样）+ 形容词或副词 + que + 比较对象。形容词照常和主语配合：Elle est plus grand{a:e} que lui。② que 后面：人称代词用重读形式（que moi、que lui、qu'eux）；que 在元音前省音成 qu'（qu'hier、qu'avant）；比较对象可以是名词、代词、副词、甚至介词短语（plus cher qu'à Paris）。③ 比较对象可以省略：Elle est plus grande（比别人高）、Prends le moins cher。④ 否定比较：pas aussi … que 口语常说成 pas si … que：Il n'est pas si bête qu'il en a l'air。⑤ 比较对象用 que，不用 comme：comme 只表示「像……一样」（Elle est blonde comme sa mère）。",
+          "id": "comp-adj-adv",
+          "tier": "core",
+          "group": "基本比较结构",
+          "h": "比较形容词和副词（含重读代词与 que）",
+          "text": "比较形容词和副词用 {k:plus}（更）、{k:moins}（不如）或 {k:aussi}（一样）+ 形容词 / 副词 + {k:que} + 比较对象。形容词照常与主语性数配合，副词不变形；{k:que} 在元音或哑音 h 前省音成 {k:qu'}，后接人称代词时用重读形式（moi、toi、lui、elle、nous、vous、eux、elles），也可以接副词或介词短语。引出比较对象用 que，不用 comme。",
           "formula": [
             "{k:plus} / {k:moins} / {k:aussi} + 形容词 / 副词 + {k:que} + 比较对象",
-            "{k:que} + 重读代词（moi、toi、lui、eux）；元音前 {k:qu'}",
-            "否定：{k:ne} … {k:pas} {k:aussi} / {k:si} + 形容词 + {k:que}"
+            "{k:que} + 重读代词（moi、lui、eux）；元音或哑音 h 前省音为 {k:qu'}"
           ],
           "ex": [
             [
               "Mon frère est {k:aussi} grand {k:que} moi.",
               "我哥哥和我一样高。",
-              "aussi + 形容词 + que"
+              "aussi + 形容词 + que + 重读代词"
             ],
             [
               "Aujourd'hui, il fait {k:plus} froid {k:qu'}hier.",
               "今天比昨天冷。",
-              "que 在元音前 → qu'"
+              "que 在哑音 h 前省音 → qu'"
             ],
             [
               "Elle parle {k:moins} vite {k:que} sa sœur.",
@@ -11389,63 +11426,52 @@
             [
               "Ces chaussures sont {k:plus} chères {k:qu'}à Paris.",
               "这双鞋比在巴黎还贵。",
-              "chères 随 chaussures 配合；比较对象是介词短语"
-            ],
-            [
-              "Il n'est {k:pas si} bête {k:qu'}il en a l'air.",
-              "他没有看上去那么傻。",
-              "否定比较常用 pas si … que"
+              "chères 与阴性复数 chaussures 配合；比较对象为介词短语"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "比较名词和动词：① 名词（数量）：{k:plus de} / {k:moins de} / {k:autant de} + 名词 + que，名词前不加冠词；「一样多」只能用 autant de，绝不说 *aussi de。② 动词（程度）：动词 + {k:plus} / {k:moins} / {k:autant} + que；「一样」只能用 autant，绝不说 *Il travaille aussi que moi；复合时态里比较词放在过去分词前（Il a autant travaillé que moi）。③ 数字前的「超过 / 不到」：表示数量多于或少于某个数时用 plus de / moins de + 数字，不用 que：Ça coûte {k:plus de} cent euros、Il y avait {k:moins de} dix personnes。只有真正拿两样东西作横向比较时才用 que：Il mange {k:plus que} deux personnes（他一个人吃得比两个人还多）。④ plus 的读音：比较名词和动词、表示「更多」时常读 [plys]（J'en veux plus [plys]），在辅音前比较形容词读 [ply]，元音前连诵 [plyz]。",
+          "id": "comp-noun-verb",
+          "tier": "core",
+          "group": "基本比较结构",
+          "h": "比较名词与动词：aussi vs autant",
+          "text": "比较名词数量用 {k:plus de} / {k:moins de} / {k:autant de} + 无冠词名词 + {k:que}（元音或哑音 h 前用 d'，不加冠词）；「一样多」用 autant de，不说 *aussi de。直接比较动词程度用「动词 + {k:plus} / {k:moins} / {k:autant} + {k:que}」；「一样」用 autant，不说 *Il travaille aussi que moi。复合时态中，plus / moins / autant 放在助动词与过去分词之间。",
           "formula": [
-            "{k:plus de} / {k:moins de} / {k:autant de} + 名词 + {k:que}（不说 aussi de）",
-            "动词 + {k:plus} / {k:moins} / {k:autant} + {k:que}（不说 动词 + aussi）",
-            "数字前：{k:plus de} / {k:moins de} + 数字（超过 / 不到）"
+            "名词：{k:plus de} / {k:moins de} / {k:autant de} + 无冠词名词 + {k:que}",
+            "动词：动词 + {k:plus} / {k:moins} / {k:autant} + {k:que}（aussi 配形副，autant 配名动）"
           ],
           "ex": [
             [
               "J'ai {k:moins de} temps {k:que} toi.",
               "我的时间比你少。",
-              "比较名词：moins de + 名词"
-            ],
-            [
-              "Il travaille {k:autant que} moi.",
-              "他和我工作得一样多。",
-              "比较动词：autant que"
+              "比较名词数量：moins de + 名词"
             ],
             [
               "Elle a lu {k:autant de} livres {k:que} son frère.",
               "她读的书和她哥哥一样多。",
-              "名词前用 autant de，不说 aussi de"
+              "名词同级比较用 autant de"
             ],
             [
-              "Ce billet coûte {k:plus de} cent euros.",
-              "这张票一百多欧元。",
-              "数字前的「超过」→ plus de，不用 que"
-            ],
-            [
-              "Il mange {k:plus que} deux personnes !",
-              "他一个人比两个人吃得还多！",
-              "真正的比较对象是 deux personnes → plus que"
+              "Il travaille {k:autant que} moi.",
+              "他和我工作得一样多。",
+              "直接比较动词用 autant que"
             ],
             [
               "Nous avons {k:moins} dormi {k:que} prévu.",
               "我们睡得比预想的少。",
-              "复合时态：moins 放在过去分词前"
+              "复合时态中 moins 置于过去分词前"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "三组不规则形式，每组都要分清两种用法：① bon → {a:meilleur}（形容词，和名词性数配合：meilleure、meilleurs、meilleures）vs bien → {a:mieux}（副词，不变）：un meilleur résultat / il travaille mieux；表示身体或情况好转用 aller mieux、se sentir mieux；c'est mieux 里的 mieux 也是副词。不说 *plus bon、*plus bien。② mauvais → plus mauvais vs {a:pire}：具体的品质、味道、成绩差多用 plus mauvais（Ce vin est plus mauvais que l'autre）；抽象的局势更糟、道德上更恶劣多用 pire（La situation est pire qu'avant；le pire ennemi）。副词 mal → plus mal（Il chante plus mal que moi）。③ petit → plus petit vs {a:moindre}：具体的尺寸、身高、年龄用 plus petit（mon plus petit frère = 我最小的弟弟）；抽象的程度、重要性、价值用 moindre（le moindre bruit 一点点声响、à moindre coût 以较低成本、de moindre importance）。\n「同样好」仍然说 aussi bon、aussi bien。",
+          "id": "comp-meilleur-mieux",
+          "tier": "core",
+          "group": "不规则比较与最高级",
+          "h": "bon → meilleur 与 bien → mieux",
+          "text": "bon 和 bien 的比较级与最高级是不规则形式：形容词 bon 变为 {a:meilleur}(e)(s) / le {a:meilleur}，修饰名词并随性数配合；副词 bien 变为 {a:mieux} / le {a:mieux}，修饰动词且不变形。不说 *plus bon、*plus bien。表示身体或情况好转的 aller mieux、se sentir mieux 以及判断句 c'est mieux 中的 mieux 也是副词。同级「同样好」仍按常规说 aussi bon、aussi bien。",
           "formula": [
-            "bon → {a:meilleur}(e)(s)（形容词）；bien → {a:mieux}（副词，不变）",
-            "mauvais → plus mauvais（具体）/ {a:pire}（抽象）；mal → plus mal",
-            "petit → plus petit（尺寸、年龄）/ {a:moindre}（程度、重要性）"
+            "bon（形容词）→ {a:meilleur}(e)(s) / le {a:meilleur}（修饰名词并配合）",
+            "bien（副词）→ {a:mieux} / le {a:mieux}（修饰动词；aller mieux / c'est mieux）"
           ],
           "ex": [
             [
@@ -11456,70 +11482,245 @@
             [
               "Elle chante {a:mieux} que moi.",
               "她唱得比我好。",
-              "bien 的比较级 → mieux"
+              "bien 的比较级 → 副词 mieux"
             ],
             [
               "Mon grand-père va {a:mieux} aujourd'hui.",
-              "我爷爷今天好些了。",
-              "身体好转：aller mieux（副词）"
+              "我爷爷今天好一些。",
+              "身体好转用副词 aller mieux"
             ],
             [
-              "La situation est {a:pire} qu'avant.",
-              "局势比以前更糟。",
-              "抽象的坏 → pire"
-            ],
-            [
-              "Ce café est {k:plus} mauvais que celui d'hier.",
-              "这咖啡比昨天的还难喝。",
-              "具体的味道差 → plus mauvais"
-            ],
-            [
-              "Le {a:moindre} bruit le réveille.",
-              "一点点声响都会把他吵醒。",
-              "抽象的程度 → le moindre，不说 le plus petit bruit"
+              "C'est la {a:meilleure} décision de l'année.",
+              "这是今年最好的决定。",
+              "meilleure 随阴性名词 décision 配合"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "最高级：① 结构：定冠词 + plus / moins + 形容词，比较范围用 {p:de}（du、de la、des），不用 dans：le plus grand du monde。② 形容词位置：形容词放在名词前时：la plus grande ville；放在名词后时定冠词必须重复：le restaurant le plus cher、la ville la plus peuplée du monde。③ 主有形容词代替冠词：前面已经有 mon、ma、ton、son… 时不再加 le / la：mon plus beau souvenir、ma meilleure amie（不说 *ma la meilleure amie）；形容词后置时第二个冠词保留：mon souvenir le plus précieux。④ 副词的最高级永远用 le（C'est elle qui court le plus vite）；bon → le meilleur，bien → le mieux，mauvais → le plus mauvais / le pire，petit → le plus petit / le moindre。",
+          "id": "comp-superlatif-basic",
+          "tier": "core",
+          "group": "不规则比较与最高级",
+          "h": "形容词最高级：冠词位置与范围介词 de",
+          "text": "形容词最高级由「定冠词 le / la / les + {k:plus} / {k:moins} + 形容词」构成，冠词与形容词随名词性数变化。前置形容词只写一次定冠词（la plus grande ville）；后置形容词必须在名词后重复定冠词（le restaurant le plus cher）。引出最高级的比较范围用介词 {p:de}（含缩合 du / des），不用 dans。",
           "formula": [
-            "le / la / les + {k:plus} / {k:moins} + 形容词 + 名词 + {p:de} + 范围",
-            "le / la / les + 名词 + le / la / les + {k:plus} + 形容词 + {p:de} + 范围",
-            "mon / ma / ses + {k:plus} + 形容词 + 名词（不再加 le）；副词：动词 + le {k:plus} + 副词"
+            "前置形容词：le / la / les + {k:plus} / {k:moins} + 形容词 + 名词 + {p:de} + 范围",
+            "后置形容词：le / la / les + 名词 + le / la / les + {k:plus} / {k:moins} + 形容词 + {p:de} + 范围"
           ],
           "ex": [
             [
               "C'est la {k:plus} grande ville {p:du} pays.",
               "这是该国最大的城市。",
-              "grande 在名词前，范围 du pays"
+              "grande 前置，定冠词写一次；范围用 du"
             ],
             [
               "C'est le restaurant le {k:plus} cher {p:de} la ville.",
               "这是城里最贵的餐馆。",
-              "cher 在名词后 → 冠词重复"
+              "cher 后置，定冠词 le 重复"
             ],
             [
               "Tokyo est la ville la {k:plus} peuplée {p:du} monde.",
               "东京是世界上人口最多的城市。",
-              "后置形容词 → la … la plus；范围用 du，不用 dans"
+              "后置形容词重复 la，范围用 du 不用 dans"
+            ]
+          ]
+        },
+        {
+          "id": "comp-mauvais-pire-mal",
+          "tier": "advanced",
+          "group": "进阶比较变化",
+          "h": "mauvais / pire、mal / plus mal 与副词最高级固定 le",
+          "text": "形容词 mauvais 有两套比较级与最高级：指具体味道、质量或成绩差，多用 plus mauvais / le plus mauvais；指抽象局势、后果或道德更糟，多用 {a:pire} / le {a:pire}（不可写成 *plus pire）。副词 mal 的比较级和最高级通常用 plus mal / le plus mal（书面也见 pis）。修饰动词的副词最高级前面固定用中性定冠词 {a:le}（le mieux、le plus vite、le plus mal），不随主语阴阳性或单复数变化。",
+          "formula": [
+            "mauvais：plus mauvais（具体）/ {a:pire}（抽象）；最高级 le plus mauvais / le {a:pire}",
+            "副词最高级：动词 + {a:le} {k:plus} / {k:moins} + 副词；{a:le mieux} / {a:le plus mal}（固定用 le）"
+          ],
+          "ex": [
+            [
+              "Ce café est {k:plus} mauvais que celui d'hier.",
+              "这杯咖啡比昨天的难喝。",
+              "具体味道差 → plus mauvais"
             ],
             [
-              "C'est mon {k:plus} beau souvenir et ma {a:meilleure} amie.",
-              "这是我最美好的回忆，她是我最好的朋友。",
-              "有主有形容词就不再加 le / la"
+              "La situation est {a:pire} qu'avant.",
+              "局势比以前更糟。",
+              "抽象处境更糟 → pire"
             ],
             [
-              "C'est elle qui court le {k:plus} vite.",
-              "她跑得最快。",
-              "副词最高级永远用 le"
+              "C'est elle qui court {a:le} {k:plus} vite.",
+              "数她跑得最快。",
+              "副词最高级固定用 le，不随 elle 变 la"
+            ],
+            [
+              "De toute la classe, c'est lui qui s'exprime {a:le plus mal}.",
+              "全班数他表达得最差。",
+              "副词 mal 最高级固定用 le plus mal"
+            ]
+          ]
+        },
+        {
+          "id": "comp-vaut-mieux",
+          "tier": "advanced",
+          "group": "进阶比较变化",
+          "h": "固定句型 il vaut mieux + 不定式",
+          "text": "表达「最好做某事、还是……比较好」用无人称固定句型 {k:il vaut mieux} + 不定式（来自 valoir，条件式为 il vaudrait mieux，省略式为 mieux vaut），否定把 ne pas 放在不定式前（il vaut mieux ne pas + 不定式）。注意不要与表示必须的 il faut 混淆写成 *il faut mieux。",
+          "formula": [
+            "{k:il vaut mieux} (+ {k:ne pas}) + 不定式（来自 valoir，不用 il faut mieux）",
+            "委婉建议：{k:il vaudrait mieux} + 不定式 · 简短说法：{k:mieux vaut} + 不定式"
+          ],
+          "ex": [
+            [
+              "Il {v:vaut} mieux réserver les billets à l'avance.",
+              "最好提前预订门票。",
+              "valoir 第三人称单数 vaut + mieux + 不定式"
+            ],
+            [
+              "Par ce verglas, il {v:vaut} mieux {k:ne pas} prendre la voiture.",
+              "路面这么结冰，最好别开车。",
+              "否定不定式把 ne pas 置于 prendre 前"
+            ]
+          ]
+        },
+        {
+          "id": "comp-plus-de-num",
+          "tier": "advanced",
+          "group": "进阶比较变化",
+          "h": "数字前用 plus de / moins de，横向比较用 plus que",
+          "text": "表示数量「超过 / 不到」某个具体数字时，用 {k:plus de} / {k:moins de} + 数字，不用 que（口径与 B2「比例和数量」「比较的细化」一致）。真正拿两方作横向比较时才用 {k:plus que} / {k:moins que}。",
+          "formula": [
+            "超过 / 不到某个数字：{k:plus de} / {k:moins de} + 数字",
+            "两方横向比较：{k:plus que} / {k:moins que} + 比较对象"
+          ],
+          "ex": [
+            [
+              "Ce billet coûte {k:plus de} cent euros.",
+              "这张票一百多欧元。",
+              "数字前的「超过」用 plus de"
+            ],
+            [
+              "Il y a {k:moins de} dix personnes dans la salle.",
+              "房间里不到十个人。",
+              "数字前的「不到」用 moins de"
+            ],
+            [
+              "Il mange {k:plus que} deux personnes !",
+              "他一个人吃得比两个人还多！",
+              "拿他和两个人作横向比较 → plus que"
+            ]
+          ]
+        },
+        {
+          "id": "comp-neg-omit",
+          "tier": "advanced",
+          "group": "进阶比较变化",
+          "h": "否定比较 pas si … que、省略比较对象与 comme 表「像」",
+          "text": "否定句里的同级比较（ne … pas aussi … que）在日常与书面中都常写作 {k:ne … pas si … que}（没有那么……）。语境明确时，que 及比较对象可以省略（Elle est plus grande / Prends le moins cher）。另外，句中没有 plus / moins / aussi 时，单纯表达「像某人一样」用 {k:comme}，不用 que。",
+          "formula": [
+            "否定同级：{k:ne} … {k:pas} {k:si} / {k:aussi} + 形容词 / 副词 + {k:que}",
+            "单纯表示「像……」：{k:comme} + 名词 / 代词（无比较级）"
+          ],
+          "ex": [
+            [
+              "Il n'est {k:pas si} bête {k:qu'}il en a l'air.",
+              "他没有看上去那么傻。",
+              "否定同级比较常用 pas si … que"
+            ],
+            [
+              "Prends le sac le {k:moins} cher.",
+              "拿那个最便宜的包吧。",
+              "语境明确，比较范围可省略"
+            ],
+            [
+              "Elle est blonde {k:comme} sa mère.",
+              "她像她妈妈一样是金发。",
+              "非比较级，表示「像……」用 comme"
+            ]
+          ]
+        },
+        {
+          "id": "comp-plus-pron",
+          "tier": "advanced",
+          "group": "进阶比较变化",
+          "h": "plus 的三种读音：[ply]、[plyz] 与 [plys]",
+          "text": "比较结构中 plus 的末尾 s 按位置和词义分三种读法：在辅音开头的形容词或副词前不发音，读 [ply]（plus grand）；在元音或哑音 h 开头的形容词或副词前联诵读 [plyz]（plus intéressant、plus heureux）；在句末或 plus de、plus que 表示「更多」时通常读出清辅音 s，读 [plys]（J'en veux plus、il voyage plus que moi）。与 B2「否定的细节」中否定 ne … plus 的读音区分。",
+          "formula": [
+            "辅音前形 / 副 → [ply]；元音或哑音 h 前联诵 → [plyz]",
+            "句末及 plus de / plus que 表「更多」→ [plys]"
+          ],
+          "ex": [
+            [
+              "Ce pull est {k:plus} chaud que ma veste.",
+              "这件毛衣比我的外套暖和。",
+              "辅音开头 chaud 前读 [ply]"
+            ],
+            [
+              "Ce musée est {k:plus} intéressant que l'autre.",
+              "这座博物馆比那座更有意思。",
+              "元音开头 intéressant 前联诵读 [plyz]"
+            ],
+            [
+              "Ce plat est délicieux, j'en veux {k:plus} !",
+              "这道菜很美味，我还想要更多！",
+              "句末表「更多」读 [plys]"
+            ]
+          ]
+        },
+        {
+          "id": "comp-petit-moindre",
+          "tier": "detail",
+          "group": "书面与限定词细节",
+          "h": "petit 的两种比较：plus petit（具体尺寸）vs moindre（抽象程度）",
+          "text": "形容词 petit 按语义分两套比较形式：表示具体尺寸、身高或年龄用 plus petit / le plus petit（mon plus petit frère）；表示抽象的程度、重要性、费用或丝毫差异时，常用 {a:moindre} / le {a:moindre}（le moindre bruit、à moindre coût、de moindre importance、Je n'ai pas la moindre idée）。",
+          "formula": [
+            "具体尺寸 / 年龄：plus petit / le plus petit",
+            "抽象程度 / 重要性：{a:moindre} / le {a:moindre}（le moindre doute、à moindre coût）"
+          ],
+          "ex": [
+            [
+              "Le {a:moindre} bruit le réveille aussitôt.",
+              "一点点声响就会立刻把他吵醒。",
+              "抽象的微小程度 → le moindre"
+            ],
+            [
+              "Cette solution fonctionne à {a:moindre} coût.",
+              "这个方案能以较低成本运作。",
+              "固定搭配 à moindre coût"
+            ],
+            [
+              "Mon {k:plus} petit frère entre au lycée cette année.",
+              "我最小的弟弟今年上高中。",
+              "具体年龄小 → plus petit"
+            ]
+          ]
+        },
+        {
+          "id": "comp-poss-superlatif",
+          "tier": "detail",
+          "group": "书面与限定词细节",
+          "h": "主有形容词替代最高级前置定冠词",
+          "text": "名词前已有主有形容词（mon、ma、ton、son、notre 等）时，前置最高级不再额外加定冠词 le / la / les（mon plus beau souvenir、ma meilleure amie，不说 *ma la meilleure amie）。但形容词放在名词后面时，后置最高级前的定冠词仍要保留（mon souvenir le plus précieux）。",
+          "formula": [
+            "前置形容词：mon / ma / mes + {k:plus} / {k:moins} + 形容词 + 名词（不加 le / la）",
+            "后置形容词：mon / ma / mes + 名词 + le / la / les + {k:plus} + 形容词"
+          ],
+          "ex": [
+            [
+              "C'est mon {k:plus} beau souvenir d'enfance.",
+              "这是我童年最美好的回忆。",
+              "主有形容词 mon 后不再加 le"
+            ],
+            [
+              "Je garde mon souvenir le {k:plus} précieux dans cet album.",
+              "我把我最珍贵的回忆保存在这本相册里。",
+              "形容词 précieux 后置时保留 le"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "比较级与最高级总表",
+          "title": "比较级与最高级速查表",
+          "role": "quickref",
           "headers": [
             "比较对象",
             "更",
@@ -11567,7 +11768,7 @@
         },
         {
           "title": "三组不规则比较",
-          "tag": "r2",
+          "tag": "comp-meilleur-mieux",
           "headers": [
             "原级",
             "比较级",
@@ -11579,7 +11780,7 @@
               "bon（形）",
               "{a:meilleur}(e)(s)",
               "le {a:meilleur}",
-              "修饰名词，要配合"
+              "修饰名词，随性数配合"
             ],
             [
               "bien（副）",
@@ -11624,54 +11825,170 @@
         {
           "wrong": "Ce vin est plus bon que l'autre.",
           "right": "Ce vin est {a:meilleur} que l'autre.",
-          "why": "按「plus + 形容词」的规律类推。bon 的比较级只能是 meilleur。",
-          "tag": "t0"
+          "why": "按「plus + 形容词」的规律类推。bon 的比较级是不规则形式 meilleur。",
+          "tag": "comp-meilleur-mieux"
+        },
+        {
+          "wrong": "Elle chante meilleure que moi.",
+          "right": "Elle chante {a:mieux} que moi.",
+          "why": "「唱得更好」修饰的是动词 chanter，要用副词 bien 的比较级 mieux；meilleur 是形容词 bon 的比较级，仅修饰名词。",
+          "tag": "comp-meilleur-mieux"
         },
         {
           "wrong": "C'est la plus haute tour dans le monde.",
           "right": "C'est la plus haute tour {p:du} monde.",
-          "why": "按中文「在世界上」或英语 in the world 用了 dans。法语最高级的范围用 de。",
-          "tag": "t2"
+          "why": "按中文「在世界上」或英语 in the world 选了 dans。法语最高级的范围用介词 de（de + le → du）。",
+          "tag": "comp-superlatif-basic"
         },
         {
           "wrong": "J'ai aussi de livres que toi.",
           "right": "J'ai {k:autant de} livres que toi.",
-          "why": "把形容词的 aussi 搬到了名词前。比较名词的数量要用 autant de。",
-          "tag": "t3"
+          "why": "把修饰形容词的 aussi 搬到名词前。比较名词数量要用 autant de。",
+          "tag": "comp-noun-verb"
         },
         {
           "wrong": "Il faut mieux partir tôt.",
           "right": "Il {v:vaut} mieux partir tôt.",
-          "why": "il faut 和 il vaut 读音接近被混淆。「最好……」的固定说法是 il vaut mieux + 不定式。",
-          "tag": "t5"
+          "why": "il faut 和 il vaut 读音接近容易混淆。「最好……」的固定说法是 il vaut mieux + 不定式（来自 valoir）。",
+          "tag": "comp-vaut-mieux"
         },
         {
           "wrong": "Ce manteau coûte plus que deux cents euros.",
           "right": "Ce manteau coûte {k:plus de} deux cents euros.",
-          "why": "按英语 more than 一律用 que。表示「超过某个数」时法语用 plus de + 数字。",
-          "tag": "r1"
-        },
-        {
-          "wrong": "Elle chante meilleure que moi.",
-          "right": "Elle chante {v:mieux} que moi.",
-          "why": "「唱得更好」修饰的是动词 chanter，要用副词 bien 的比较级 mieux；meilleur 是形容词 bon 的比较级，只修饰名词。",
-          "tag": "r2"
+          "why": "按英语 more than 直接套用 que。表示「超过某个数」时法语用 plus de + 数字。",
+          "tag": "comp-plus-de-num"
         },
         {
           "wrong": "C'est ma la meilleure amie.",
           "right": "C'est ma {a:meilleure} amie.",
-          "why": "以为最高级一定要有定冠词。主有形容词 ma 已经起限定作用，不再加 la。",
-          "tag": "r3"
+          "why": "以为最高级必须保留定冠词。主有形容词 ma 已经起限定作用，前置最高级不再加 la。",
+          "tag": "comp-poss-superlatif"
         }
       ],
-      "exceptions": [
-        "plus de + 数字 = 超过：plus de cent personnes；moins de + 数字 = 不到；plus que + 比较对象。",
-        "le moindre（最小的、丝毫的）是 petit 的抽象最高级：Je n'ai pas la moindre idée、à moindre coût。",
-        "pire 用于抽象的坏：C'est pire que tout、le pire ennemi；具体的差多用 plus mauvais。",
-        "aller mieux、se sentir mieux、c'est mieux：这里的 mieux 都是副词，不变。",
-        "主有形容词 + 最高级：mon plus beau souvenir、ma meilleure amie（不加 le / la）。",
-        "de plus en plus（越来越）、plus … plus（越……越）见 B2「比较的细化」。",
-        "比较对象可以省略：Elle est plus grande（比别人高）；Prends le moins cher。"
+      "pairs": [
+        {
+          "a": "Elle est plus patiente que lui.",
+          "b": "Elle a plus de patience que lui.",
+          "d": "patiente 是形容词，直接用 plus；patience 是名词，必须加 de（plus de）",
+          "tag": "comp-noun-verb"
+        },
+        {
+          "a": "Marc lit autant que Julie.",
+          "b": "Marc lit aussi vite que Julie.",
+          "d": "直接比较动词 lit 用 autant；加上副词 vite 后变成比较副词，改用 aussi",
+          "tag": "comp-noun-verb"
+        },
+        {
+          "a": "Cette chanteuse est meilleure que l'autre.",
+          "b": "Cette chanteuse chante mieux que l'autre.",
+          "d": "修饰名词作表语形容词用 meilleur 且随阴性变 meilleure；修饰动词 chante 用副词 mieux，不变形",
+          "tag": "comp-meilleur-mieux"
+        },
+        {
+          "a": "C'est le plus beau quartier de la ville.",
+          "b": "C'est le quartier le plus calme de la ville.",
+          "d": "形容词 beau 在名词前，定冠词写一次；形容词 calme 在名词后，定冠词 le 必须重复",
+          "tag": "comp-superlatif-basic"
+        }
+      ],
+      "tagAliases": {
+        "r0": "comp-adj-adv",
+        "r1": "comp-noun-verb",
+        "r2": "comp-meilleur-mieux",
+        "r3": "comp-superlatif-basic",
+        "t0": "comp-meilleur-mieux",
+        "t1": "comp-meilleur-mieux",
+        "t2": "comp-superlatif-basic",
+        "t3": "comp-noun-verb",
+        "t4": "comp-adj-adv",
+        "t5": "comp-vaut-mieux",
+        "t6": "comp-mauvais-pire-mal",
+        "t7": "comp-plus-pron"
+      },
+      "drillPatches": [
+        { "match": "Aujourd'hui, il fait plus froid qu'hier.", "g": "comp-adj-adv" },
+        { "match": "Le train arrive plus vite que le bus aux heures de pointe.", "g": "comp-adj-adv" },
+        { "match": "Cette valise est moins lourde que ton sac à dos.", "g": "comp-adj-adv" },
+        { "match": "En été, les journées sont plus longues qu'en hiver.", "g": "comp-adj-adv" },
+        { "match": "Ma nouvelle collègue parle aussi clairement que le directeur.", "g": "comp-adj-adv" },
+        { "match": "Ce sentier de montagne est plus de dangereux après la pluie.", "g": "comp-adj-adv" },
+        { "match": "Mon vélo est moins rapide que ta voiture.", "g": "comp-adj-adv" },
+        { "match": "Il y a autant de touristes qu'en été.", "g": "comp-noun-verb" },
+        { "match": "Je dors moins que toi.", "g": "comp-noun-verb" },
+        { "match": "Elle a plus de patience que moi.", "g": "comp-noun-verb" },
+        { "match": "Dans ce quartier, il y a moins d'arbres que dans le parc.", "g": "comp-noun-verb" },
+        { "match": "Depuis qu'il travaille à distance, il a plus de temps libre qu'avant.", "g": "comp-noun-verb" },
+        { "match": "Ce camion consomme plus du carburant que cette petite voiture.", "g": "comp-noun-verb" },
+        { "match": "Mon voisin sort moins qu'avant depuis la naissance de son fils.", "g": "comp-noun-verb" },
+        { "match": "Léa a trois frères. Tom a trois frères.", "g": "comp-noun-verb" },
+        { "match": "C'est le meilleur film de l'année.", "g": "comp-meilleur-mieux" },
+        { "match": "Cette recette est meilleure que celle de la semaine dernière.", "g": "comp-meilleur-mieux" },
+        { "match": "La circulation aujourd'hui est pire qu'hier.", "g": "comp-mauvais-pire-mal" },
+        { "match": "Ces pommes du marché sont meilleures que celles du supermarché.", "g": "comp-meilleur-mieux" },
+        { "match": "Dans les années 1980, les conditions de travail étaient pires qu'aujourd'hui.", "g": "comp-mauvais-pire-mal" },
+        { "match": "Le résultat final est plus pire que ce que nous attendions.", "g": "comp-mauvais-pire-mal" },
+        { "match": "Cette tarte est moins bonne que ce gâteau.", "g": "comp-meilleur-mieux" },
+        { "match": "C'est le restaurant le plus cher de la ville.", "g": "comp-superlatif-basic" },
+        { "match": "C'est l'exercice le moins difficile du chapitre.", "g": "comp-superlatif-basic" },
+        { "match": "Parmi toutes les coureuses, c'est Nadia qui court le plus vite.", "g": "comp-mauvais-pire-mal" },
+        { "match": "C'est la rue la plus bruyante de notre quartier.", "g": "comp-superlatif-basic" },
+        { "match": "Nous avons visité les musées plus célèbres de Paris.", "g": "comp-superlatif-basic" },
+        { "match": "C'est la plus jeune joueuse de l'équipe.", "g": "comp-superlatif-basic" },
+        { "match": "Ce parc est très tranquille.", "g": "comp-superlatif-basic" },
+        { "match": "Ce restaurant est meilleur que l'autre.", "g": "comp-meilleur-mieux" },
+        { "match": "Avec ces nouvelles lunettes, je vois beaucoup mieux qu'avant.", "g": "comp-meilleur-mieux" },
+        { "match": "Depuis qu'il s'entraîne tous les matins, il nage beaucoup mieux qu'en janvier.", "g": "comp-meilleur-mieux" },
+        { "match": "À mon avis, le pain de cette boulangerie est plus bon que celui du supermarché.", "g": "comp-meilleur-mieux" },
+        { "match": "Depuis son séjour à Lyon, Thomas comprend plus bien les informations à la radio.", "g": "comp-meilleur-mieux" },
+        { "match": "Elle parle anglais mieux que son frère.", "g": "comp-meilleur-mieux" },
+        { "match": "L'équipe a obtenu un meilleur résultat cette saison.", "g": "comp-meilleur-mieux" },
+        { "match": "Il faut trouver une meilleure solution avant vendredi.", "g": "comp-meilleur-mieux" },
+        { "match": "Après une bonne nuit de sommeil, on réfléchit mieux.", "g": "comp-meilleur-mieux" },
+        { "match": "Grâce à ce stage, j'ai trouvé un mieux emploi près de chez moi.", "g": "comp-meilleur-mieux" },
+        { "match": "Ma grand-mère cuisine beaucoup mieux que moi.", "g": "comp-meilleur-mieux" },
+        { "match": "C'est la plus belle plage de la région.", "g": "comp-superlatif-basic" },
+        { "match": "Le Nil et l'Amazone comptent parmi les plus longs fleuves du monde.", "g": "comp-superlatif-basic" },
+        { "match": "C'est l'hôtel le moins cher du centre-ville.", "g": "comp-superlatif-basic" },
+        { "match": "C'est la pièce la plus lumineuse de l'appartement.", "g": "comp-superlatif-basic" },
+        { "match": "À mes yeux, Kyoto est la plus belle ville dans le monde.", "g": "comp-superlatif-basic" },
+        { "match": "Voici la recette la plus simple du livre.", "g": "comp-superlatif-basic" },
+        { "match": "Mon frère est aussi grand que moi.", "g": "comp-noun-verb" },
+        { "match": "Il travaille autant que moi.", "g": "comp-noun-verb" },
+        { "match": "Dans cette région, il pleut autant qu'en Bretagne.", "g": "comp-noun-verb" },
+        { "match": "Ce train va aussi vite que l'avion sur ce trajet.", "g": "comp-noun-verb" },
+        { "match": "Nous avons autant de vacances que nos collègues belges.", "g": "comp-noun-verb" },
+        { "match": "Son appartement est autant spacieux que le nôtre.", "g": "comp-noun-verb" },
+        { "match": "Ce petit café a aussi de clients que le grand restaurant d'en face.", "g": "comp-noun-verb" },
+        { "match": "Cette année, je lis autant que l'année dernière.", "g": "comp-noun-verb" },
+        { "match": "La robe coûte 60 euros. Le manteau coûte 60 euros.", "g": "comp-noun-verb" },
+        { "match": "Ce village est moins bruyant que la capitale.", "g": "comp-adj-adv" },
+        { "match": "Elle est rousse comme sa grand-mère.", "g": "comp-neg-omit" },
+        { "match": "Le parking coûte aussi cher que le billet de train.", "g": "comp-adj-adv" },
+        { "match": "Mon cousin joue du piano aussi bien que sa professeure.", "g": "comp-adj-adv" },
+        { "match": "Ce film d'animation est plus drôle comme la bande-annonce.", "g": "comp-adj-adv" },
+        { "match": "Ma petite sœur est gauchère comme notre oncle.", "g": "comp-neg-omit" },
+        { "match": "Il vaut mieux réserver à l'avance.", "g": "comp-vaut-mieux" },
+        { "match": "Il pleut fort : il vaut mieux prendre un parapluie.", "g": "comp-vaut-mieux" },
+        { "match": "Pour éviter les embouteillages, il vaut mieux partir avant sept heures.", "g": "comp-vaut-mieux" },
+        { "match": "Le magasin ferme à 19 h : il vaut mieux y aller maintenant.", "g": "comp-vaut-mieux" },
+        { "match": "Avec cette neige, il faut mieux rentrer en métro.", "g": "comp-vaut-mieux" },
+        { "match": "Si tu as mal au dos, il vaut mieux ne pas porter cette caisse.", "g": "comp-vaut-mieux" },
+        { "match": "Tu dois vérifier l'horaire du train avant de partir.", "g": "comp-vaut-mieux" },
+        { "match": "De toute la classe, c'est elle qui chante le mieux.", "g": "comp-mauvais-pire-mal" },
+        { "match": "De tous les candidats, c'est lui qui s'exprime le plus mal en public.", "g": "comp-mauvais-pire-mal" },
+        { "match": "C'est le pire endroit de la ville pour garer sa voiture.", "g": "comp-mauvais-pire-mal" },
+        { "match": "C'est la pire note de tout le trimestre.", "g": "comp-mauvais-pire-mal" },
+        { "match": "Parmi nos amies, c'est Sarah qui cuisine le plus mal.", "g": "comp-mauvais-pire-mal" },
+        { "match": "De tous mes collègues, c'est Claire qui connaît la mieux ce logiciel.", "g": "comp-mauvais-pire-mal" },
+        { "match": "À cause du bruit, c'est dans cette chambre qu'on dort la plus mal.", "g": "comp-mauvais-pire-mal" },
+        { "match": "C'est le plus mauvais souvenir de nos vacances.", "g": "comp-mauvais-pire-mal" },
+        { "match": "Dans « Ce pull est plus chaud que ma veste », le mot « plus » se prononce /ply/.", "g": "comp-plus-pron" },
+        { "match": "Dans « Ce documentaire est plus intéressant que l'article », le mot « plus » se prononce /plyz/.", "g": "comp-plus-pron" },
+        { "match": "Dans « Depuis son déménagement, il est plus heureux qu'avant », le mot « plus » se prononce /plyz/.", "g": "comp-plus-pron" },
+        { "match": "Dans « Ce dessert est délicieux, j'en veux plus ! », le mot « plus » se prononce /plys/.", "g": "comp-plus-pron" },
+        { "match": "Dans « Cette année, elle voyage plus que son frère », le mot « plus » se prononce /plys/.", "g": "comp-plus-pron" },
+        { "match": "Ce billet coûte plus de cent euros.", "g": "comp-plus-de-num" },
+        { "match": "Je n'en ai pas la moindre idée.", "g": "comp-petit-moindre" }
       ]
     },
     "pronominaux": {

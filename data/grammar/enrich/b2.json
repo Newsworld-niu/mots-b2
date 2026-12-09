@@ -1,90 +1,216 @@
 {
   "points": {
     "discours-indirect": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "把直接引语转成间接引语时，先看引述动词的时态与原话句型：核心层掌握主句过去时的核心时态退格、主句现在/将来时不退格、间接问句与命令式转述；进阶层攻克近将来与近过去时退格、si 的省音边界、时间地点指示词的转换与保留，以及并列从句重复 que / si；细节层补充普遍真理的时态处理、短名词主语后置与感叹句转述。",
+      "motto": "引述过去才退格：现→未、复→愈、将→条；是非 si，问物 ce qui/que，命令 de + 不定式",
+      "decide": [
+        "先看原话句型，定引导词与语序 → 陈述句用 que；是非问用 si（仅在 il / ils 前省音为 s'il / s'ils，在 elle / on 前不省）；问「什么」改 ce qui（主语）/ ce que（宾语）；其他疑问词保留并改陈述语序、去 est-ce que 和问号；命令式改 de (+ ne pas) + 不定式；并列从句重复 que 或 si",
+        "再看引述动词的时态 → 引述动词是现在时或将来时（il dit / dira que…），从句时态与时间词均保持不变；引述动词是过去时（il a dit / disait / avait dit…）进入下一步",
+        "按书面规则调整从句时态 → 现在时 → 未完成过去时；复合过去时 → 愈过去时；简单将来时 → 条件式现在时；先将来时 → 条件式过去时；近将来时 va → allait + 不定式；近过去时 vient de → venait de + 不定式；原话已是未完成过去时、愈过去时、条件式或虚拟式则不变",
+        "调整人称代词和主有词 → 从转述者视角重新对应主语、宾语代词、自反代词与主有形容词",
+        "核对时间词相对此刻是否仍成立 → 若参照时刻相对现在已变，须转换（aujourd'hui → ce jour-là、hier → la veille、demain → le lendemain、la semaine prochaine → la semaine suivante、il y a X → X avant）；若话是今早或刚才所说、所指时间从此刻看仍成立，则时间词保留不变"
+      ],
+      "walk": {
+        "s": "Lors de l'entretien, la journaliste a demandé au ministre si elle pouvait le citer et s'il présenterait la réforme le lendemain.",
+        "z": "采访中，女记者问部长她是否可以引用他的话，以及他第二天是否会公布这项改革方案。",
+        "steps": [
+          [
+            "为什么第一个从句写 si elle，而第二个从句写 s'il？",
+            "转述是非问句用 si 引导；si 仅在 il / ils 前省音写作 s'il / s'ils，在 elle、on 等元音开头词前不省音，因此写 si elle"
+          ],
+          [
+            "为什么 et 后面要重复引导词 si，不能写成 et il présenterait？",
+            "法语中并列的转述从句必须重复引导词 que 或 si，因此第二个问句前补上 s'il"
+          ],
+          [
+            "原话 « Puis-je vous citer ? » 和 « Présenterez-vous la réforme ? » 的语序和标点怎么变？",
+            "进入间接问句后改回陈述语序，去掉主谓倒装和问号，并按转述视角把人称与宾语代词调整为 elle、le 和 il"
+          ],
+          [
+            "为什么动词用 pouvait 和 présenterait，而不用 peut 和 présentera？",
+            "引述动词 a demandé 是过去时，按书面时态配合规则：现在时 puis（pouvoir）→ 未完成过去时 pouvait，简单将来时 présenterez → 条件式现在时 présenterait"
+          ],
+          [
+            "原话里的 demain 为什么改成了 le lendemain？",
+            "句子交代的是过去那次采访（Lors de l'entretien），原话中的「明天」相对现在参照点已变，因此 demain 转换为 le lendemain"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "引述动词是过去时（il a dit、elle a expliqué、ils ont répondu）时，被转述的话整体「往过去退一格」：现在时 → 未完成过去时；复合过去时 → 愈过去时；简单将来时 → 条件式现在时；先将来时 → 条件式过去时。原话已经是未完成过去时、愈过去时、条件式或虚拟式的，保持不变。引述动词是现在时或将来时（il dit、il dira）时，时态一律不变。",
+          "id": "di-tense-shift",
+          "tier": "core",
+          "group": "核心转述与时态配合",
+          "h": "主句为过去时的核心时态退格",
+          "text": "当引述动词是过去时（il a dit、elle expliquait、ils ont annoncé）时，被转述从句的时态按视角整体往过去退一格：现在时 → 未完成过去时；复合过去时 → 愈过去时（呼应「愈过去时」）；简单将来时 → 条件式现在时（过去中的将来，呼应「条件式现在时」）；先将来时 → 条件式过去时（呼应「条件式过去时」「先将来时」）。原话本身已是未完成过去时、愈过去时、条件式或虚拟式时保持不变。",
           "formula": [
-            "主句过去时：现在时 → 未完成过去时；复合过去时 → 愈过去时；将来时 → 条件式现在时",
-            "未完成过去时 / 愈过去时 / 条件式 / 虚拟式 → 不变"
+            "现在时 → 未完成过去时 · 复合过去时 → 愈过去时",
+            "简单将来时 → 条件式现在时 · 先将来时 → 条件式过去时",
+            "未完成过去时 / 愈过去时 / 条件式 / 虚拟式 → 保持不变"
           ],
           "ex": [
             [
               "« Je suis prêt. » → Il a dit qu'il {v:était} prêt.",
               "「我准备好了。」→ 他说他准备好了。",
-              "现在时 → 未完成过去时"
+              "现在时 suis → 未完成过去时 était"
             ],
             [
               "« J'ai fini. » → Il a dit qu'il {v:avait fini}.",
               "「我做完了。」→ 他说他已经做完了。",
-              "复合过去时 → 愈过去时"
+              "复合过去时 ai fini → 愈过去时 avait fini"
             ],
             [
               "« Je viendrai. » → Il a dit qu'il {v:viendrait}.",
               "「我会来。」→ 他说他会来。",
-              "将来时 → 条件式现在时"
+              "简单将来时 viendrai → 条件式现在时 viendrait"
             ],
             [
               "« Je voudrais partir. » → Il a dit qu'il {v:voudrait} partir.",
               "「我想走。」→ 他说他想走。",
-              "原话是条件式 → 不变"
-            ],
-            [
-              "« Je suis fatigué. » → Il dit qu'il {v:est} fatigué.",
-              "「我累了。」→ 他说他累了。",
-              "引述动词是现在时 → 时态不变"
+              "原话已是条件式 → 保持不变"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "间接问句一律用陈述语序，不倒装、不用 est-ce que、句末不加问号：是非问句用 {k:si} 引导；qu'est-ce que / que → {c:ce que}；qu'est-ce qui → {c:ce qui}；où、quand、pourquoi、comment、combien、qui、quel 保留。不倒装指的是代词主语；名词主语较短时，在 où、quand、comment、quel 之后仍可以简单后置：Je voudrais savoir où habite Paul（也可以说 où Paul habite）。命令式转述为 {p:de} + 不定式，否定命令为 {p:de} {k:ne pas} + 不定式；引述动词随之换成 dire de、demander de、ordonner de、conseiller de。",
+          "id": "di-present-intro",
+          "tier": "core",
+          "group": "核心转述与时态配合",
+          "h": "引述动词为现在时或将来时：时态与时间词均不变",
+          "text": "如果引述动词是现在时或将来时（il dit que、elle explique que、ils annonceront que），转述时只调整人称代词和主有词，从句的时态和时间指示词均保持原样，不作任何后移。",
           "formula": [
-            "是非问 → {k:si}；qu'est-ce que → {c:ce que}；qu'est-ce qui → {c:ce qui}；其他疑问词保留",
-            "命令式 → dire / demander {p:de} + 不定式（否定：{p:de} {k:ne pas} + 不定式）"
+            "引述动词（现在时 / 将来时）+ {k:que} + 原时态与原时间词不变"
           ],
           "ex": [
             [
-              "« Tu viens ? » → Il m'a demandé {k:si} je venais.",
-              "「你来吗？」→ 他问我来不来。",
-              "是非问 → si"
+              "« Je suis fatigué. » → Il dit qu'il {v:est} fatigué.",
+              "「我很累。」→ 他说他很累。",
+              "引述动词 dit 为现在时 → 从句保留现在时 est"
             ],
             [
-              "« Que fais-tu ? » → Il m'a demandé {c:ce que} je faisais.",
-              "「你在做什么？」→ 他问我在做什么。",
-              "que → ce que，陈述语序"
-            ],
-            [
-              "« Sortez ! » → Il nous a dit {p:de} sortir.",
-              "「出去！」→ 他让我们出去。",
-              "命令 → de + 不定式"
-            ],
-            [
-              "« Où habite Paul ? » → Je voudrais savoir où {v:habite} Paul.",
-              "「保罗住在哪儿？」→ 我想知道保罗住在哪儿。",
-              "短名词主语在 où 后可简单后置（也可说 où Paul habite）"
-            ],
-            [
-              "« Qu'est-ce qui se passe ? » → Il a demandé {c:ce qui} se passait.",
-              "「出了什么事？」→ 他问出了什么事。",
-              "qu'est-ce qui → ce qui；现在时 → 未完成过去时"
+              "« Je viendrai demain. » → Elle confirme qu'elle {v:viendra} demain.",
+              "「我明天会来。」→ 她确认她明天会来。",
+              "引述动词 confirme 为现在时 → 将来时与 demain 均不变"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "引述动词是过去时，而且原话里的时间、地点以说话那一刻为参照时，要换成以「当时」为参照的说法：aujourd'hui → ce jour-là；hier → la veille；demain → le lendemain；ce soir → ce soir-là；la semaine prochaine → la semaine suivante；la semaine dernière → la semaine précédente；il y a deux jours → deux jours avant / plus tôt；ici → là。",
+          "id": "di-questions-si-ce",
+          "tier": "core",
+          "group": "核心转述与时态配合",
+          "h": "间接问句：si、ce qui / ce que 与陈述语序",
+          "text": "直接问句转入间接引语时，去掉 {k:est-ce que} 与句末问号，代词主语改用陈述语序、不作倒装（口径与 B1「疑问句和感叹句」一致）：一般是非问用 {k:si} 引导；问「什么」作主语（qu'est-ce qui）改 {c:ce qui}，作直接宾语（qu'est-ce que / que）改 {c:ce que}；où、quand、pourquoi、comment、combien、qui、quel 等疑问词原样保留。",
           "formula": [
-            "aujourd'hui → ce jour-là；hier → la veille；demain → le lendemain",
-            "la semaine prochaine → la semaine suivante；ici → là"
+            "是非问 → {k:si} + 陈述语序 · qu'est-ce qui → {c:ce qui} · qu'est-ce que / que → {c:ce que}",
+            "où / quand / pourquoi / comment + 主语 + 动词（去掉 est-ce que 与问号）"
+          ],
+          "ex": [
+            [
+              "« Tu viens ? » → Il m'a demandé {k:si} je {v:venais}.",
+              "「你来吗？」→ 他问我来不来。",
+              "是非问句 → si + 陈述语序"
+            ],
+            [
+              "« Que fais-tu ? » → Il m'a demandé {c:ce que} je {v:faisais}.",
+              "「你在做什么？」→ 他问我在做什么。",
+              "que（直宾）→ ce que + 陈述语序"
+            ],
+            [
+              "« Qu'est-ce qui se passe ? » → Elle a demandé {c:ce qui} se {v:passait}.",
+              "「出什么事了？」→ 她问出了什么事。",
+              "qu'est-ce qui（主语）→ ce qui"
+            ]
+          ]
+        },
+        {
+          "id": "di-imperatif-de-inf",
+          "tier": "core",
+          "group": "核心转述与时态配合",
+          "h": "命令式转述：de (+ ne pas) + 不定式",
+          "text": "命令式进入间接引语后，改为「dire / demander / conseiller / ordonner à qqn + {p:de} + 不定式」。否定命令式把 {k:ne pas} 并排放在不定式前（{p:de} {k:ne pas} + 不定式）。原话是代动词命令式时，自反代词随受命对象的人称同步变化并置于不定式前（« Dépêchez-vous ! » → Il nous a dit de nous dépêcher）。",
+          "formula": [
+            "肯定命令：dire / demander / conseiller à qqn {p:de} + 不定式",
+            "否定命令：dire / demander à qqn {p:de} {k:ne pas} + 不定式"
+          ],
+          "ex": [
+            [
+              "« Sortez ! » → Il nous a dit {p:de} sortir.",
+              "「出去！」→ 他叫我们出去。",
+              "肯定命令 → de + 不定式"
+            ],
+            [
+              "« Ne touchez pas à ce bouton ! » → Il nous a dit {p:de} {k:ne pas} toucher à ce bouton.",
+              "「别碰这个按钮！」→ 他叫我们别碰这个按钮。",
+              "否定命令 → de ne pas + 不定式"
+            ],
+            [
+              "« Dépêchez-vous ! » → Elle nous a dit {p:de} {c:nous} dépêcher.",
+              "「你们快点！」→ 她叫我们快点。",
+              "代动词命令式：自反代词随对象变 nous"
+            ]
+          ]
+        },
+        {
+          "id": "di-proche-shift",
+          "tier": "advanced",
+          "group": "进阶转述细节",
+          "h": "近将来时与近过去时的退格：allait / venait de",
+          "text": "主句为过去时时，半助动词构成的两个临近时态也要把半助动词退格为未完成过去时：近将来时 {v:va} + 不定式退为 {v:allait} + 不定式（不能改为条件式 irait）；近过去时 {v:vient de} + 不定式退为 {v:venait de} + 不定式。",
+          "formula": [
+            "近将来时：aller（现在时）+ 不定式 → {v:allait / allaient} + 不定式",
+            "近过去时：venir de（现在时）+ 不定式 → {v:venait / venaient de} + 不定式"
+          ],
+          "ex": [
+            [
+              "« Je vais déménager. » → Il a dit qu'il {v:allait} déménager.",
+              "「我要搬家了。」→ 他说他要搬家了。",
+              "vais + 不定式 → allait + 不定式"
+            ],
+            [
+              "« Le vol vient d'atterrir. » → On a annoncé que le vol {v:venait} d'atterrir.",
+              "「航班刚降落。」→ 有人通知航班刚降落。",
+              "vient de → venait de"
+            ]
+          ]
+        },
+        {
+          "id": "di-si-elision",
+          "tier": "advanced",
+          "group": "进阶转述细节",
+          "h": "引导词 si 的省音边界：仅在 il / ils 前省音",
+          "text": "引导间接是非问句的连词 {k:si} 仅在代词 il 与 ils 前省音，写作 {k:s'il} / {k:s'ils}；在 elle、elles、on 以及其他以元音或哑音 h 开头的词前均不省音，必须完整写作 {k:si elle}、{k:si elles}、{k:si on}。",
+          "formula": [
+            "省音：{k:s'il} / {k:s'ils} · 不省音：{k:si elle} / {k:si elles} / {k:si on}"
+          ],
+          "ex": [
+            [
+              "J'ai demandé à l'assistante {k:s'ils} avaient réservé la salle.",
+              "我问助理他们是否预订了会议室。",
+              "si 在 ils 前省音 → s'ils"
+            ],
+            [
+              "Je lui ai demandé {k:si} elle avait reçu mon courriel.",
+              "我问她是否收到了我的电子邮件。",
+              "si 在 elle 前不省音 → si elle"
+            ]
+          ]
+        },
+        {
+          "id": "di-deixis-shift",
+          "tier": "advanced",
+          "group": "进阶转述细节",
+          "h": "时间与地点指示词转换（参照时刻已变）",
+          "text": "当引述动词为过去时，且原话的时间或地点以「当时说话那一刻」为参照、相对现在已经发生变化时，指示词须一并转换：aujourd'hui → ce jour-là，hier → la veille，demain → le lendemain，ce soir → ce soir-là，la semaine prochaine → la semaine suivante，la semaine dernière → la semaine précédente，il y a X → X avant / plus tôt，dans X → X après / plus tard，ici → là。",
+          "formula": [
+            "aujourd'hui → ce jour-là · hier → la veille · demain → le lendemain",
+            "la semaine prochaine → la semaine suivante · il y a X → X avant · ici → là"
           ],
           "ex": [
             [
               "« Je pars demain. » → Elle a dit qu'elle {v:partait} le lendemain.",
               "「我明天走。」→ 她说她第二天走。",
-              "现在时 → 未完成过去时；demain → le lendemain"
+              "demain → le lendemain"
             ],
             [
               "« Je l'ai vu hier. » → Il a dit qu'il l'{v:avait vu} la veille.",
@@ -94,14 +220,158 @@
             [
               "« Je reviendrai la semaine prochaine. » → Il a dit qu'il {v:reviendrait} la semaine suivante.",
               "「我下周回来。」→ 他说他下一周回来。",
-              "将来时 → 条件式；la semaine prochaine → la semaine suivante"
+              "la semaine prochaine → la semaine suivante"
+            ]
+          ]
+        },
+        {
+          "id": "di-deixis-keep",
+          "tier": "advanced",
+          "group": "进阶转述细节",
+          "h": "参照点相对此刻仍成立时，时间词保留不变",
+          "text": "即使引述动词用了复合过去时，只要说话时刻离现在很近（例如 ce matin、tout à l'heure、il y a une heure），原话里的「今天 / 今晚 / 明天 / 昨天 / 下周」相对此刻依然指向同一天或同一周，时间词就保留原样（aujourd'hui、demain、hier 等），不要机械替换成 ce jour-là 或 le lendemain。",
+          "formula": [
+            "过去引述 + 所指时间相对此刻仍成立 → 动词退格，时间词保留（demain / ce soir / hier）"
+          ],
+          "ex": [
+            [
+              "Il m'a dit ce matin qu'il {v:viendrait} demain.",
+              "他今天早上跟我说他明天会来。",
+              "今早说的「明天」相对现在仍是明天 → 保留 demain"
+            ],
+            [
+              "Ma sœur m'a écrit tout à l'heure que nous {v:dînerions} ensemble ce soir.",
+              "我姐姐刚才发消息说我们今晚一起吃晚饭。",
+              "刚才说的「今晚」仍成立 → 保留 ce soir"
+            ]
+          ]
+        },
+        {
+          "id": "di-coord-repeat",
+          "tier": "advanced",
+          "group": "进阶转述细节",
+          "h": "并列转述从句必须重复 que 或 si",
+          "text": "同一个引述动词后面并列多个宾语从句（由 et、ou、mais 连接）时，法语习惯在第二个从句前重复引导词 {k:que}（元音前 qu'）或 {k:si}，不可省去引导词直接写主语。",
+          "formula": [
+            "引述动词 + {k:que} 分句 1 + et / mais + {k:que} 分句 2",
+            "引述动词 + {k:si} 分句 1 + et / ou + {k:si} 分句 2"
+          ],
+          "ex": [
+            [
+              "Il a expliqué {k:qu'}il avait pris du retard {k:et qu'}il arriverait vers midi.",
+              "他解释说他耽搁了，大概中午会到。",
+              "并列陈述从句重复 qu'"
+            ],
+            [
+              "Elle m'a demandé {k:si} je venais {k:ou si} je restais chez moi.",
+              "她问我是来还是留在家里。",
+              "并列是非问句重复 si"
+            ]
+          ]
+        },
+        {
+          "id": "di-still-true-concord",
+          "tier": "detail",
+          "group": "书面规范与特殊句型",
+          "h": "至今仍成立的事实与普遍真理：口语保留 vs 书面时态配合",
+          "text": "当被转述的内容是客观真理或说话此刻依然成立的常态事实时，日常口语及不少书面语境中允许不退格、保留现在时（如 Le professeur a dit que la Terre tourne autour du Soleil）；但在严格遵守书面时态配合规则的正式文本与对应专项练习中，仍可将现在时统一退格为未完成过去时。",
+          "formula": [
+            "普遍真理 / 至今成立：口语与部分书面可保留现在时；严格书面配合则退为未完成过去时"
+          ],
+          "ex": [
+            [
+              "Le professeur a rappelé que la Terre {v:tourne} autour du Soleil.",
+              "老师重申地球绕太阳转动。",
+              "普遍真理在书面中亦可保留现在时"
+            ],
+            [
+              "Dans son rapport, il a précisé que le siège se {v:trouvait} à Strasbourg.",
+              "他在报告中说明总部位于斯特拉斯堡。",
+              "按严格书面时态配合退为未完成过去时"
+            ]
+          ]
+        },
+        {
+          "id": "di-noun-inv-exclam",
+          "tier": "detail",
+          "group": "书面规范与特殊句型",
+          "h": "短名词主语后置与感叹句转述",
+          "text": "间接问句禁用倒装主要针对代词主语；当主语是较短的名词且动词不带直接宾语时，在 où、quand、comment、quel 之后书面与礼貌说法允许简单后置（Je voudrais savoir où habite Paul，也可用陈述语序 où Paul habite；口径与「疑问句和感叹句」一致）。转述感叹句时改用 s'exclamer / s'écrier que + 直陈式，按主句时态退格并补足完整分句。",
+          "formula": [
+            "短名词主语（où / quand / comment 且无直宾）：où {v:habite} Paul（或 où Paul habite）",
+            "感叹句转述：s'exclamer / s'écrier {k:que} + 完整陈述从句"
+          ],
+          "ex": [
+            [
+              "Je voudrais savoir où {v:habite} Paul.",
+              "我想知道保罗住在哪儿。",
+              "短名词主语 Paul 在 où 后可简单后置"
+            ],
+            [
+              "« Quelle chance ! » → Il s'est exclamé {k:qu'}il {v:avait} de la chance.",
+              "「真走运！」→ 他感叹自己真走运。",
+              "感叹句用 s'exclamer que 补全从句"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
+          "title": "主句过去时时态后移速查表",
+          "role": "quickref",
+          "headers": [
+            "原话时态 / 句型",
+            "转述后",
+            "例"
+          ],
+          "rows": [
+            [
+              "现在时",
+              "未完成过去时",
+              "il {v:était} prêt"
+            ],
+            [
+              "复合过去时",
+              "愈过去时",
+              "il {v:avait} fini"
+            ],
+            [
+              "简单将来时",
+              "条件式现在时",
+              "il {v:viendrait}"
+            ],
+            [
+              "先将来时",
+              "条件式过去时",
+              "il {v:aurait} fini"
+            ],
+            [
+              "近将来时 va + 不定式",
+              "allait + 不定式",
+              "il {v:allait} partir"
+            ],
+            [
+              "近过去时 vient de",
+              "venait de + 不定式",
+              "il {v:venait} d'arriver"
+            ],
+            [
+              "未完成 / 愈过去 / 条件 / 虚拟",
+              "保持不变",
+              "il {v:voudrait} partir"
+            ],
+            [
+              "命令式",
+              "{p:de} (+ {k:ne pas}) + 不定式",
+              "Il m'a dit {p:de} sortir."
+            ]
+          ],
+          "note": "引述动词为现在时或将来时（il dit / dira que）时，从句时态与时间词均不变。"
+        },
+        {
           "title": "引述动词与后接结构",
+          "tag": "di-imperatif-de-inf",
           "headers": [
             "引述动词",
             "后接",
@@ -138,66 +408,14 @@
               "{k:que} + 直陈式",
               "Elle s'est écriée {k:que} c'{v:était} magnifique."
             ]
-          ],
-          "note": "时态回退与时间指示词转换详见规则 01、03。"
-        },
-        {
-          "title": "时态回退表（主句为过去时）",
-          "tag": "r0",
-          "headers": [
-            "原话",
-            "转述后",
-            "例"
-          ],
-          "rows": [
-            [
-              "现在时",
-              "未完成过去时",
-              "il {v:était} prêt"
-            ],
-            [
-              "复合过去时",
-              "愈过去时",
-              "il {v:avait fini}"
-            ],
-            [
-              "简单将来时",
-              "条件式现在时",
-              "il {v:viendrait}"
-            ],
-            [
-              "先将来时",
-              "条件式过去时",
-              "il {v:aurait fini}"
-            ],
-            [
-              "近将来时 va + 不定式",
-              "allait + 不定式",
-              "il {v:allait} partir"
-            ],
-            [
-              "近过去时 vient de",
-              "venait de + 不定式",
-              "il {v:venait} d'arriver"
-            ],
-            [
-              "未完成过去时 / 愈过去时 / 条件式 / 虚拟式",
-              "不变",
-              "il voudrait partir"
-            ],
-            [
-              "命令式",
-              "{p:de} + 不定式",
-              "Il m'a dit {p:de} sortir."
-            ]
           ]
         },
         {
-          "title": "时间、地点指示词转换表",
-          "tag": "r2",
+          "title": "时间与地点指示词转换表",
+          "tag": "di-deixis-shift",
           "headers": [
             "直接引语",
-            "间接引语（主句过去时）"
+            "间接引语（参照时刻已变）"
           ],
           "rows": [
             [
@@ -241,39 +459,189 @@
               "là"
             ]
           ],
-          "note": "说的时间从现在看仍然成立时可以不变：Il m'a dit ce matin qu'il viendrait demain。"
+          "note": "若原话所指时间相对此刻仍成立，时间词保留不变（如 Il m'a dit ce matin qu'il viendrait demain）。"
         }
       ],
       "pitfalls": [
         {
           "wrong": "Il dit qu'il viendrait demain.",
           "right": "Il dit qu'il {v:viendra} demain.",
-          "why": "把时态退后规则用到了一切间接引语上。引述动词 dit 是现在时，被转述的时态保持不变。",
-          "tag": "t0"
+          "why": "把过去时态退格规则套用到现在时引述上。引述动词 dit 是现在时，从句将来时保持不变。",
+          "tag": "di-present-intro"
         },
         {
           "wrong": "Il m'a demandé est-ce que je venais.",
           "right": "Il m'a demandé {k:si} je venais.",
-          "why": "把直接问句的 est-ce que 原样搬进来。间接问句里是非问句由 si 引导，用陈述语序。",
-          "tag": "t1"
+          "why": "把直接问句的 est-ce que 原样搬进间接引语。间接是非问由 si 引导并用陈述语序。",
+          "tag": "di-questions-si-ce"
         },
         {
           "wrong": "Je lui ai demandé s'elle était prête.",
           "right": "Je lui ai demandé {k:si} elle était prête.",
-          "why": "按 s'il 类推。si 只在 il、ils 前省音；si elle、si on 不省。",
-          "tag": "t2"
+          "why": "按 s'il 类推对 elle 省音。连词 si 仅在 il / ils 前省音，在 elle / elles / on 前不省。",
+          "tag": "di-si-elision"
         },
         {
           "wrong": "Il m'a dit hier soir qu'il va partir tout de suite.",
           "right": "Il m'a dit hier soir qu'il {v:allait} partir tout de suite.",
-          "why": "过去叙事中近将来时也要退后：aller 变成未完成过去时 allait + 不定式；venir de 同理变 venait de。",
-          "tag": "t4"
+          "why": "以为近将来时不需要退格。过去叙事中 aller 须变为未完成过去时 allait + 不定式（venir de 同理变 venait de）。",
+          "tag": "di-proche-shift"
         }
       ],
-      "exceptions": [
-        "普遍真理和说话时仍然成立的事，书面也可以不退时态：Le professeur a dit que la Terre tourne autour du Soleil。",
-        "说话的时间离现在很近、时间词仍然成立时，可以不改：Il m'a dit ce matin qu'il viendrait demain。",
-        "感叹句转述：« Quelle chance ! » → Il s'est exclamé qu'il avait de la chance。"
+      "pairs": [
+        {
+          "a": "Elle dit qu'elle viendra avec nous.",
+          "b": "Elle a dit qu'elle viendrait avec nous.",
+          "d": "引述动词 dit 是现在时，将来时 viendra 不变；换成过去时 a dit 后退格为条件式现在时 viendrait",
+          "tag": "di-present-intro"
+        },
+        {
+          "a": "Elle a demandé ce qui avait changé.",
+          "b": "Elle a demandé ce qu'il avait changé.",
+          "d": "间接问句问「什么」：作主语用 ce qui（avait changé 缺主语），作直接宾语用 ce que（已有主语 il）",
+          "tag": "di-questions-si-ce"
+        },
+        {
+          "a": "Je lui ai demandé s'il avait reçu le dossier.",
+          "b": "Je lui ai demandé si elle avait reçu le dossier.",
+          "d": "连词 si 仅在代词 il / ils 前省音写 s'il / s'ils；在 elle、on 等词前不省音",
+          "tag": "di-si-elision"
+        },
+        {
+          "a": "Il m'a dit la semaine dernière qu'il rentrerait le lendemain.",
+          "b": "Il m'a dit ce matin qu'il rentrerait demain.",
+          "d": "上周说的「明天」相对现在已过去，改为 le lendemain；今早说的「明天」相对现在仍是明天，保留 demain",
+          "tag": "di-deixis-keep"
+        }
+      ],
+      "tagAliases": {
+        "r0": "di-tense-shift",
+        "r1": "di-questions-si-ce",
+        "r2": "di-deixis-shift",
+        "t0": "di-present-intro",
+        "t1": "di-questions-si-ce",
+        "t2": "di-si-elision",
+        "t3": "di-still-true-concord",
+        "t4": "di-proche-shift",
+        "t5": "di-coord-repeat",
+        "t6": "di-deixis-keep"
+      },
+      "drillPatches": [
+        { "match": "« Je suis fatigué. » → Il a dit qu'il était fatigué.", "g": "di-tense-shift" },
+        { "match": "« Nous partirons demain. » → Ils ont annoncé qu'ils partiraient le lendemain.", "g": "di-tense-shift" },
+        { "match": "« J'ai fini mon travail. » → Elle a expliqué qu'elle avait fini son travail.", "g": "di-tense-shift" },
+        { "match": "« Je viendrai te voir. » → Il a promis qu'il viendrait me voir.", "g": "di-tense-shift" },
+        { "match": "« Nous habitons à Lille. » → Ils ont répondu qu'ils habitaient à Lille.", "g": "di-tense-shift" },
+        { "match": "« Où as-tu acheté ce sac ? » → Elle m'a demandé où j'avais acheté ce sac.", "g": "di-tense-shift" },
+        { "match": "« Je peux vous aider. » → Il a dit qu'il pouvait nous aider.", "g": "di-tense-shift" },
+        { "match": "« Quand j'étais enfant, je jouais souvent au bord de la mer. » → Mon grand-père m'a raconté que, quand il était enfant, il jouait souvent au bord de la mer.", "g": "di-tense-shift" },
+        { "match": "« Je préférerais reporter la réunion. » → La directrice a précisé qu'elle préférerait reporter la réunion.", "g": "di-tense-shift" },
+        { "match": "« Ma collègue est partie en mission. » → Karim nous a appris que sa collègue était partie en mission.", "g": "di-tense-shift" },
+        { "match": "« Nous ferons tout notre possible. » → Les organisateurs ont assuré qu'ils feraient tout leur possible.", "g": "di-tense-shift" },
+        { "match": "« J'ai envoyé le dossier. » → La comptable a confirmé qu'elle avait envoyé le dossier.", "g": "di-tense-shift" },
+        { "match": "« Je répondrai avant midi. » → Lundi dernier, le directeur a promis qu'il répondra avant midi.", "g": "di-tense-shift" },
+        { "match": "« J'aimerais travailler à l'étranger. » → Nadia m'a confié qu'elle aimerait travailler à l'étranger.", "g": "di-tense-shift" },
+        { "match": "« J'ai perdu mes clés dans le métro. »", "g": "di-tense-shift" },
+        { "match": "« Nous présenterons notre projet au jury. »", "g": "di-tense-shift" },
+        { "match": "« Viens avec nous ! » → Ils m'ont demandé de venir avec eux.", "g": "di-imperatif-de-inf" },
+        { "match": "« Est-ce que tu as faim ? » → Elle m'a demandé si j'avais faim.", "g": "di-questions-si-ce" },
+        { "match": "« Qu'est-ce que tu fais ? » → Il voulait savoir ce que je faisais.", "g": "di-questions-si-ce" },
+        { "match": "« Ne touchez pas à ce bouton ! » → Le technicien nous a dit de ne pas toucher à ce bouton.", "g": "di-imperatif-de-inf" },
+        { "match": "« Qu'est-ce qui s'est passé ? » → Elle a demandé ce qui s'était passé.", "g": "di-questions-si-ce" },
+        { "match": "Dis-moi ce que tu veux.", "g": "di-questions-si-ce" },
+        { "match": "« Dépêchez-vous ! » → Le conducteur nous a dit de nous dépêcher.", "g": "di-imperatif-de-inf" },
+        { "match": "L'inspectrice nous a demandé ce qui avait provoqué cette panne.", "g": "di-questions-si-ce" },
+        { "match": "« Que proposez-vous pour réduire les coûts ? » → La journaliste a demandé au ministre ce qu'il proposait pour réduire les coûts.", "g": "di-questions-si-ce" },
+        { "match": "« N'ouvrez pas cette fenêtre ! » → La gardienne nous a demandé de ne pas ouvrir cette fenêtre.", "g": "di-imperatif-de-inf" },
+        { "match": "« Qu'est-ce qui t'inquiète ? » → Mon amie m'a demandé ce qui m'inquiétait.", "g": "di-questions-si-ce" },
+        { "match": "« Ne publiez pas ces chiffres avant vendredi ! » → La rédactrice en chef nous a dit de ne publier pas ces chiffres avant vendredi.", "g": "di-imperatif-de-inf" },
+        { "match": "« Inscrivez-vous avant la fin du mois ! » → La secrétaire nous a conseillé de nous inscrire avant la fin du mois.", "g": "di-imperatif-de-inf" },
+        { "match": "« Avez-vous reçu ma candidature ? »", "g": "di-questions-si-ce" },
+        { "match": "« Ne laisse pas ton ordinateur allumé ! »", "g": "di-imperatif-de-inf" },
+        { "match": "« Je t'appellerai ce soir. » → Vendredi dernier, elle m'a dit qu'elle m'appellerait ce soir-là.", "g": "di-deixis-shift" },
+        { "match": "« J'ai signé le contrat hier. » → Le 10 mai, l'entrepreneur m'a indiqué qu'il avait signé le contrat la veille.", "g": "di-deixis-shift" },
+        { "match": "« Le tribunal rendra son verdict aujourd'hui. » → Le 12 mars, l'avocate nous a prévenus que le tribunal rendrait son verdict ce jour-là.", "g": "di-deixis-shift" },
+        { "match": "« Les travaux commenceront la semaine prochaine. » → Le 5 avril, la mairie a annoncé que les travaux commenceraient la semaine suivante.", "g": "di-deixis-shift" },
+        { "match": "« L'envoi est parti il y a trois jours. » → Lundi dernier, le fournisseur m'a assuré que l'envoi était parti trois jours avant.", "g": "di-deixis-shift" },
+        { "match": "« Le jury publiera la liste demain. » → Jeudi dernier, le doyen a précisé que le jury publierait la liste le lendemain.", "g": "di-deixis-shift" },
+        { "match": "« Nous avons reçu la confirmation hier. » → Le 4 juin, l'agence nous a écrit qu'elle avait reçu la confirmation la veille.", "g": "di-deixis-shift" },
+        { "match": "« Le ministre visitera l'usine demain. » → Mardi dernier, le préfet a annoncé que le ministre visiterait l'usine demain.", "g": "di-deixis-shift" },
+        { "match": "« J'ai déposé le recours il y a deux jours. » → Le 18 octobre, le délégué syndical a indiqué qu'il avait déposé le recours deux jours avant.", "g": "di-deixis-shift" },
+        { "match": "« Je signerai le bail demain. »", "g": "di-deixis-shift" },
+        { "match": "« Nous publierons les résultats vendredi. » → Les organisateurs annoncent qu'ils publieront les résultats vendredi.", "g": "di-present-intro" },
+        { "match": "« J'ai réservé deux billets pour le concert. » → Chloé me dit qu'elle a réservé deux billets pour le concert.", "g": "di-present-intro" },
+        { "match": "« Je termine ce dossier aujourd'hui. » → Mon collègue explique qu'il termine ce dossier aujourd'hui.", "g": "di-present-intro" },
+        { "match": "« Je viendrai à la conférence. » → Le chercheur confirme qu'il viendra à la conférence.", "g": "di-present-intro" },
+        { "match": "« Je rentre à Marseille demain. » → Antoine nous dit qu'il rentrait à Marseille demain.", "g": "di-present-intro" },
+        { "match": "« Nous avons trouvé un accord. » → Les deux parties déclarent qu'elles ont trouvé un accord.", "g": "di-present-intro" },
+        { "match": "« Je finirai ma thèse au printemps. »", "g": "di-present-intro" },
+        { "match": "« Pourquoi es-tu parti si tôt ? » → Sophie m'a demandé pourquoi j'étais parti si tôt.", "g": "di-questions-si-ce" },
+        { "match": "« Où allez-vous ? » → Le contrôleur nous a demandé où nous allions.", "g": "di-questions-si-ce" },
+        { "match": "« Quand est-ce que tu reviens ? » → Ma mère m'a demandé quand je revenais.", "g": "di-questions-si-ce" },
+        { "match": "« À quelle heure est-ce qu'ils arrivent ? » → Elle m'a demandé à quelle heure est-ce qu'ils arrivaient.", "g": "di-questions-si-ce" },
+        { "match": "« Combien de temps restez-vous à Lyon ? » → Le réceptionniste nous a demandé combien de temps restions-nous à Lyon.", "g": "di-questions-si-ce" },
+        { "match": "« Comment avez-vous résolu ce conflit ? » → Le médiateur nous a demandé comment nous avions résolu ce conflit.", "g": "di-questions-si-ce" },
+        { "match": "« Pourquoi refuses-tu cette offre ? »", "g": "di-questions-si-ce" },
+        { "match": "« Est-ce qu'elle accepte le poste ? » → Le directeur m'a demandé si elle acceptait le poste.", "g": "di-si-elision" },
+        { "match": "« Est-ce qu'on peut payer par carte ? » → Le touriste a demandé au serveur si on pouvait payer par carte.", "g": "di-si-elision" },
+        { "match": "« Ont-ils déjà réservé la salle ? » → J'ai demandé à l'assistante s'ils avaient déjà réservé la salle.", "g": "di-si-elision" },
+        { "match": "« Est-ce qu'elles connaissent le règlement ? » → L'arbitre a demandé à l'entraîneur si elles connaissaient le règlement.", "g": "di-si-elision" },
+        { "match": "Je lui ai demandé s'elle avait bien reçu mon courriel.", "g": "di-si-elision" },
+        { "match": "Nous avons demandé au médecin si il pouvait nous recevoir en fin de journée.", "g": "di-si-elision" },
+        { "match": "L'étudiant a demandé à la bibliothécaire si on pouvait consulter cet ouvrage en ligne.", "g": "di-si-elision" },
+        { "match": "« Je parle couramment le japonais. » → Lors de l'entretien, la candidate a précisé qu'elle parlait couramment le japonais.", "g": "di-still-true-concord" },
+        { "match": "« Le musée ferme à dix-huit heures le mardi. » → La guide nous a rappelé que le musée fermait à dix-huit heures le mardi.", "g": "di-still-true-concord" },
+        { "match": "« Le siège social se trouve à Strasbourg. » → Dans son rapport, le porte-parole a rappelé que le siège social se trouvait à Strasbourg.", "g": "di-still-true-concord" },
+        { "match": "« Ce laboratoire emploie quarante chercheurs. » → Dans son discours de 2023, la présidente de l'institut a souligné que ce laboratoire emploie quarante chercheurs.", "g": "di-still-true-concord" },
+        { "match": "Lors de la visite, l'historien a expliqué que cette cathédrale datait du XIIIe siècle.", "g": "di-still-true-concord" },
+        { "match": "« Je vais déménager. » → Il a dit qu'il allait déménager.", "g": "di-proche-shift" },
+        { "match": "« Je viens d'apprendre la nouvelle. » → Claire m'a écrit qu'elle venait d'apprendre la nouvelle.", "g": "di-proche-shift" },
+        { "match": "« Nous allons lancer une nouvelle gamme. » → Les fondateurs ont révélé qu'ils allaient lancer une nouvelle gamme.", "g": "di-proche-shift" },
+        { "match": "« Le vol vient d'atterrir. » → L'agent d'escale nous a annoncé que le vol venait d'atterrir.", "g": "di-proche-shift" },
+        { "match": "« Je vais changer de poste. » → Sébastien m'a confié qu'il irait changer de poste.", "g": "di-proche-shift" },
+        { "match": "« Nous venons d'ouvrir une nouvelle agence. » → Les dirigeants ont précisé qu'ils venaient d'ouvrir une nouvelle agence.", "g": "di-proche-shift" },
+        { "match": "« Je viens de recevoir ton colis. »", "g": "di-proche-shift" },
+        { "match": "« J'ai pris du retard et j'arriverai vers midi. » → Il a expliqué qu'il avait pris du retard et qu'il arriverait vers midi.", "g": "di-coord-repeat" },
+        { "match": "« Le budget est serré, mais je soutiendrai le projet. » → La directrice a précisé que le budget était serré, mais qu'elle soutiendrait le projet.", "g": "di-coord-repeat" },
+        { "match": "« Viens-tu avec nous ou restes-tu chez toi ? » → Elle m'a demandé si je venais avec eux ou si je restais chez moi.", "g": "di-coord-repeat" },
+        { "match": "« Je suis malade et je ne pourrai pas venir. » → Luc a prévenu qu'il était malade et qu'il ne pourrait pas venir.", "g": "di-coord-repeat" },
+        { "match": "« Le vol est retardé et vos bagages arriveront demain. » → La compagnie nous a informés que le vol était retardé et nos bagages arriveraient le lendemain.", "g": "di-coord-repeat" },
+        { "match": "« Connaissez-vous ce logiciel et savez-vous l'utiliser ? » → Le recruteur m'a demandé si je connaissais ce logiciel et si je savais l'utiliser.", "g": "di-coord-repeat" },
+        { "match": "« Le devis est prêt et je te rappellerai plus tard. »", "g": "di-coord-repeat" },
+        { "match": "« Je te rendrai le livre demain. » → Karim m'a dit ce matin qu'il me rendrait le livre demain.", "g": "di-deixis-keep" },
+        { "match": "« Nous dînerons ensemble ce soir. » → Ma sœur m'a écrit tout à l'heure que nous dînerions ensemble ce soir.", "g": "di-deixis-keep" },
+        { "match": "« La réunion aura lieu la semaine prochaine. » → Le responsable nous a annoncé il y a une heure que la réunion aurait lieu la semaine prochaine.", "g": "di-deixis-keep" },
+        { "match": "« J'ai envoyé le colis hier. » → Le vendeur m'a assuré ce matin qu'il avait envoyé le colis hier.", "g": "di-deixis-keep" },
+        { "match": "« Je passerai te voir ce soir. » → Thomas m'a téléphoné tout à l'heure pour me dire qu'il passerait me voir ce soir-là.", "g": "di-deixis-keep" },
+        { "match": "« Le technicien viendra aujourd'hui. » → La propriétaire m'a confirmé ce matin que le technicien viendrait aujourd'hui.", "g": "di-deixis-keep" },
+        { "match": "« Je présenterai le bilan demain. »", "g": "di-deixis-keep" },
+        { "match": "Elle a dit : « Je suis fatiguée. » → Elle a dit qu'elle était fatiguée.", "g": "di-tense-shift" },
+        { "match": "« Où vas-tu ? » → Il m'a demandé où j'allais.", "g": "di-questions-si-ce" },
+        { "match": "« Qu'est-ce que tu veux ? » → Elle m'a demandé ce que je voulais.", "g": "di-questions-si-ce" },
+        { "match": "« Je viendrai demain. » → Il a promis la semaine dernière qu'il viendrait le lendemain.", "g": "di-deixis-shift" },
+        { "match": "« Tu as fini ? » → Elle m'a demandé si j'avais fini.", "g": "di-questions-si-ce" },
+        { "match": "« Je vais partir. » → Il a annoncé qu'il allait partir.", "g": "di-proche-shift" },
+        { "match": "Il dit qu'il part demain à l'aube.", "g": "di-present-intro" },
+        { "match": "« Est-ce qu'il viendra ? » → Je me demande s'il viendra.", "g": "di-si-elision" },
+        { "match": "« Rangez vos affaires ! » → Le professeur nous a demandé de ranger nos affaires.", "g": "di-imperatif-de-inf" },
+        { "match": "« J'ai perdu mes clés. » → Il a expliqué qu'il avait perdu ses clés.", "g": "di-tense-shift" },
+        { "match": "« Qu'est-ce qui se passe ? » → Elle voulait savoir ce qui se passait.", "g": "di-questions-si-ce" },
+        { "match": "« Je pars et je reviendrai lundi. » → Il a dit qu'il partait et qu'il reviendrait lundi.", "g": "di-coord-repeat" },
+        { "match": "Il m'a demandé où est-ce que j'habitais.", "g": "di-questions-si-ce" },
+        { "match": "Ce matin, elle m'a dit qu'elle viendrait demain.", "g": "di-deixis-keep" },
+        { "match": "Elle m'a demandé si elle pouvait m'aider.", "g": "di-si-elision" },
+        { "match": "Paul a dit : « J'ai réussi mon examen hier. »", "g": "di-deixis-shift" },
+        { "match": "Marie m'a demandé : « Pourquoi est-ce que tu pleures ? »", "g": "di-questions-si-ce" },
+        { "match": "Il m'a demandé comment je m'appelais.", "g": "di-tense-shift" },
+        { "match": "Il m'a demandé ce que je voulais.", "g": "di-questions-si-ce" },
+        { "match": "Elle veut savoir ce qui se passe.", "g": "di-questions-si-ce", "z": "她想知道正在发生什么。" },
+        { "match": "Elle m'a demandé si j'avais faim.", "g": "di-questions-si-ce" },
+        { "match": "Il a dit qu'il viendrait le lendemain.", "g": "di-deixis-shift" },
+        { "match": "Je ne sais pas où il habite.", "g": "di-questions-si-ce" },
+        { "match": "Elle m'a demandé pourquoi je pleurais.", "g": "di-questions-si-ce" },
+        { "match": "Je me demande s'il viendra.", "g": "di-si-elision" },
+        { "match": "Il a dit qu'il allait partir.", "g": "di-proche-shift" },
+        { "match": "Il dit qu'il part et qu'il reviendra lundi.", "g": "di-coord-repeat" }
       ]
     },
     "cond-passe": {
@@ -4899,124 +5267,355 @@
       ]
     },
     "connecteurs": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "这里是 B2 篇章逻辑连接词总览点，梳理四大逻辑关系与议论文谋篇布局（专项细讲详见 B1「原因和结果」「对立和让步」「目的」）。核心层总览原因连词、原因介词色彩、结果表达与目的主语分工；进阶层汇总让步/对比连词语式、让步介词与句间副词以及议论文篇章组织词；细节层补充高阶让步句型、donc 语序与推理词 or 以及 en effet / en fait 辨析。",
+      "motto": "先辨逻辑再看接法：comme 首 car 后，malgré 接名，bien que 虚拟，同主语用不定式",
+      "decide": [
+        "先判逻辑关系 → 交代原因看原因组；推导结果看结果组；与预期相反或并列对比看让步对比组；表达意图看目的组；组织段落层次看篇章连接词",
+        "再看连接词后接什么成分 → 接名词：原因用 grâce à / à cause de / en raison de，让步用 malgré / en dépit de；接不定式：同主语目的用 pour / afin de；接完整句子进入下一步",
+        "核对句中位置与标点 → 放句首表原因用 comme 或 puisque（car 不放句首）；放后半句表原因用 parce que / car / puisque（comme 表原因不放后半句）；独立句间用 donc / par conséquent / pourtant / cependant / néanmoins / en revanche",
+        "核对主语与从句语式 → 目的同主语用 pour / afin de + 不定式，异主语用 pour que / afin que + 虚拟式；让步 bien que / quoique + 虚拟式，même si 与对比 alors que / tandis que + 直陈式；原因连词接直陈式",
+        "检查语义色彩与程度搭配 → 好结果用 grâce à，坏结果用 à cause de，正式中性用 en raison de；程度结果用 si / tellement + 形副 + que（不用 très … que）"
+      ],
+      "walk": {
+        "s": "Comme la sécheresse s'est prolongée, les récoltes sont si faibles que les prix montent ; la région verse donc une aide d'urgence afin que les agriculteurs puissent tenir, malgré un budget déjà serré.",
+        "z": "由于干旱持续不断，收成差到物价上涨；因此大区发放一笔紧急补助，好让农民们撑下去，尽管预算本就紧张。",
+        "steps": [
+          [
+            "句首为什么用 Comme，不能换成 Car？",
+            "这里交代原因且放在句首 → 用 comme + 直陈式（s'est prolongée）；car 仅放后半句，不放句首"
+          ],
+          [
+            "si faibles que 和 donc 各自引出什么关系？",
+            "两者都引出结果：si + 形容词 + que 表程度结果，donc 在动词后自然承接由此采取的举措"
+          ],
+          [
+            "为什么用 afin que，而不用 afin de？",
+            "主句主语是 la région，目的动作主语是 les agriculteurs，主语不同 → 用 afin que 引导从句"
+          ],
+          [
+            "afin que 后面为什么写 puissent，而不是 peuvent？",
+            "afin que 引导目的从句，后接虚拟式 → pouvoir 第三人称复数虚拟式 puissent"
+          ],
+          [
+            "句尾为什么用 malgré，而不用 bien que？",
+            "后面是名词短语 un budget déjà serré、无变位动词 → 用介词 malgré（bien que 须接从句）"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "原因连接词按后面接什么分两组。接句子（直陈式）：parce que（回答 pourquoi）、car（书面补充，只在后半句）、puisque（既然，对方已知）、comme（只在句首）、étant donné que（鉴于）。接名词：grâce à（好结果）、à cause de（坏结果）、en raison de（中性正式）、faute de（因为缺少）。",
+          "id": "conn-cause-clause",
+          "tier": "core",
+          "group": "四大逻辑核心总览",
+          "h": "原因连词 + 直陈式：parce que、car、puisque、comme 位置分工",
+          "text": "引出原因从句的核心连词均接直陈式（细讲见 B1「原因和结果」）：{k:parce que} 回答 pourquoi、交代新原因；{k:puisque} 引出对方已知理由；{k:comme} 表原因时仅放句首；{k:car} 偏书面、仅放后半句；较正式场合还常用 {k:étant donné que}、{k:du fait que}。",
           "formula": [
-            "{k:parce que} / {k:car} / {k:puisque} / {k:comme}（句首）+ 直陈式",
-            "{p:grâce à} / {p:à cause de} / {p:en raison de} / {p:faute de} + 名词"
+            "{k:parce que} / {k:puisque} / {k:étant donné que} + 直陈式",
+            "句首：{k:Comme} + 原因 , 结果 · 后半句：结果 , {k:car} + 原因"
           ],
           "ex": [
             [
-              "{k:Comme} il pleuvait, nous sommes restés.",
-              "因为下雨，我们留了下来。",
-              "comme 在句首"
+              "{k:Comme} il pleuvait, nous sommes restés à la maison.",
+              "因为下雨，我们留在家里了。",
+              "comme 表原因放句首"
             ],
             [
-              "{p:Grâce à} toi, j'ai réussi.",
-              "多亏了你，我成功了。",
-              "好结果 → grâce à"
+              "Le comité rejette l'offre, {k:car} le budget reste flou.",
+              "委员会否决这项报价，因为预算仍不明确。",
+              "car 置于后半句，接直陈式"
             ],
             [
-              "Il a démissionné {k:sous prétexte qu'}on ne le {v:respectait} pas.",
-              "他以没人尊重他为借口辞了职。",
-              "sous prétexte que + 直陈式：说话人不认可这个理由"
+              "{k:Puisque} vous connaissez le dossier, présentez-le au jury.",
+              "既然您熟悉这份材料，就向评审团介绍一下吧。",
+              "puisque 引出已知前提"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "结果连接词：句间副词 donc（通用）、c'est pourquoi、par conséquent、ainsi（正式）、alors、du coup（口语）；连词 {k:si bien que}、{k:de sorte que} + 直陈式；程度结果 si / tellement + 形容词 + que、tant de + 名词 + que。",
+          "id": "conn-cause-noun",
+          "tier": "core",
+          "group": "四大逻辑核心总览",
+          "h": "原因介词 + 名词：grâce à、à cause de、en raison de、faute de",
+          "text": "原因后接名词短语时，改用原因介词并按结果色彩区分（细讲见 B1「原因和结果」）：带来好结果用 {p:grâce à}；带来坏结果用 {p:à cause de}；客观正式的公告与报道用 {p:en raison de} 或 {p:du fait de}；表示缺少用 {p:faute de}（可接无冠词名词或不定式）。",
           "formula": [
-            "句间：{k:donc} / {k:c'est pourquoi} / {k:par conséquent}",
-            "{k:si} / {k:tellement} + 形容词 / 副词 + {k:que} + 直陈式"
+            "{p:grâce à}（好）/ {p:à cause de}（坏）/ {p:en raison de}（中性正式）/ {p:faute de}（缺少）+ 名词"
+          ],
+          "ex": [
+            [
+              "{p:Grâce à} votre soutien, ce projet voit le jour.",
+              "多亏您的支持，这个项目得以落地。",
+              "好结果 + 名词 → grâce à"
+            ],
+            [
+              "La circulation s'arrête {p:en raison de} travaux nocturnes.",
+              "由于夜间施工，交通中断。",
+              "客观正式公告 → en raison de"
+            ],
+            [
+              "Le vol est annulé {p:à cause de} la tempête.",
+              "航班因暴风雨取消。",
+              "不利结果 + 名词 → à cause de"
+            ]
+          ]
+        },
+        {
+          "id": "conn-consequence",
+          "tier": "core",
+          "group": "四大逻辑核心总览",
+          "h": "结果连接词、结果从句与程度结果",
+          "text": "表示结果的连接手段分三类（细讲见 B1「原因和结果」）：句间连接词 {k:donc}（通用）、{k:c'est pourquoi}（不加 que）、{k:par conséquent} / {k:ainsi}（正式）、{k:alors} / {k:du coup}（口语）；结果从句 {k:si bien que}、{k:de sorte que} + 直陈式；程度结果 {k:si} / {k:tellement} + 形容词或副词 + {k:que}（不用 très … que）、动词 + {k:tellement / tant} + {k:que}、{k:tant de} + 名词 + {k:que}。",
+          "formula": [
+            "句间：{k:donc} / {k:c'est pourquoi} / {k:par conséquent} / {k:alors}",
+            "从句：{k:si bien que} / {k:de sorte que} + 直陈式 · {k:si / tellement} + 形副 + {k:que}"
           ],
           "ex": [
             [
               "Il était malade, {k:donc} il n'est pas venu.",
               "他病了，所以没来。",
-              "donc 连接结果"
-            ],
-            [
-              "Il est {k:si} fatigué {k:qu'}il dort debout.",
-              "他累得站着都能睡着。",
-              "si + 形容词 + que"
+              "donc 引出结果"
             ],
             [
               "Le train était en retard ; {k:par conséquent}, j'ai manqué la réunion.",
               "火车晚点了，因此我错过了会议。",
-              "par conséquent：书面的句间结果副词"
+              "正式书面用 par conséquent"
+            ],
+            [
+              "L'article est {k:si} clair {k:que} chacun saisit l'enjeu.",
+              "这篇文章非常清晰，以至于每个人都抓住核心问题。",
+              "si + 形容词 + que（不用 très … que）"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "让步和对比按句法分清六种结构：① 连词 + 虚拟式：bien que、quoique（连写 = 尽管）；quoi que（分写 = 无论什么）。② 连词 + 直陈式：même si（即使）；表示对比用 {k:alors que} / tandis que。③ 介词 + 名词：{p:malgré}、en dépit de。④ 句间副词：pourtant、cependant、néanmoins、toutefois；表示对比用 en revanche（正式）/ par contre（口语）。⑤ 动词结构：{k:avoir beau} + 不定式（怎么……也没用），后面不加 mais。⑥「无论……」：quel(le)(s) que soi(en)t + 名词；si / aussi + 形容词 + que + 虚拟式。",
+          "id": "conn-but-subject",
+          "tier": "core",
+          "group": "四大逻辑核心总览",
+          "h": "目的连接词：同主语不定式 vs 异主语虚拟式",
+          "text": "表达目的先核对前后主语是否一致（细讲见 B1「目的」）：前后主语相同用 {p:pour}、{p:afin de}、{p:en vue de} + 不定式（避险用 {k:de peur de} + 不定式）；前后主语不同用 {k:pour que}、{k:afin que} + 虚拟式（避险用 {k:de peur que} + (ne) + 虚拟式）。",
           "formula": [
-            "{k:bien que} / {k:quoique} / {k:quoi que} + 虚拟式 · {k:même si} / {k:alors que} + 直陈式",
-            "{p:malgré} + 名词 · 句间 {k:pourtant} / {k:en revanche}",
-            "{k:avoir beau} + 不定式 · {k:quel que soit} + 名词"
+            "同主语：{p:pour} / {p:afin de} / {p:en vue de} / {k:de peur de} + 不定式",
+            "异主语：{k:pour que} / {k:afin que} / {k:de peur que} + 虚拟式"
           ],
           "ex": [
             [
-              "{k:Bien qu'}il {v:soit} riche, il n'est pas heureux.",
-              "他虽然有钱，却不快乐。",
-              "让步 + 虚拟式"
-            ],
-            [
-              "{p:Malgré} le froid, il sort.",
-              "尽管天冷，他还是出门了。",
-              "malgré + 名词"
-            ],
-            [
-              "Paul adore la mer, {k:alors que} sa sœur préfère la montagne.",
-              "保罗喜欢海，而他妹妹更喜欢山。",
-              "对比 + 直陈式"
-            ],
-            [
-              "J'{k:ai beau} lui expliquer, il ne comprend pas.",
-              "我怎么给他解释他都不懂。",
-              "avoir beau + 不定式，后面不加 mais"
-            ],
-            [
-              "{k:Quoi qu'}il {v:dise}, je ne changerai pas d'avis.",
-              "不管他说什么，我都不会改变主意。",
-              "quoi que 分写 = 无论什么 + 虚拟式"
-            ]
-          ]
-        },
-        {
-          "index": 3,
-          "text": "目的连接词先看主语：主语相同 → {p:pour}、{p:afin de}、{p:en vue de} + 不定式；主语不同 → {k:pour que}、{k:afin que} + 虚拟式。要避免的事：{k:de peur de} + 不定式 / {k:de peur que} + 虚拟式。",
-          "formula": [
-            "{p:pour} / {p:afin de} + 不定式（主语相同）",
-            "{k:pour que} / {k:afin que} + 虚拟式（主语不同）"
-          ],
-          "ex": [
-            [
-              "Je travaille {p:pour} réussir.",
-              "我努力是为了成功。",
+              "Je travaille {p:pour} réussir ce concours.",
+              "我努力备考，为了通过这次选拔考试。",
               "主语相同 → pour + 不定式"
             ],
             [
-              "Je t'explique {k:pour que} tu {v:comprennes}.",
-              "我给你解释，好让你明白。",
-              "主语不同 → pour que + 虚拟式"
+              "Je vous explique la règle {k:afin que} chacun la {v:comprenne}.",
+              "我向大家讲解这条规则，好让每个人都明白。",
+              "主语不同 → afin que + 虚拟式"
             ],
             [
-              "Il a pris des notes {k:de peur d'}oublier.",
-              "他做了笔记，生怕忘记。",
-              "de peur de + 不定式（主语相同）"
+              "Il prend des notes {k:de peur d'}oublier un détail.",
+              "他记笔记，生怕漏掉一个细节。",
+              "同主语避险 → de peur de + 不定式"
+            ]
+          ]
+        },
+        {
+          "id": "conn-concess-clause",
+          "tier": "advanced",
+          "group": "让步对比与议论文衔接",
+          "h": "让步与对比连词的语式分工",
+          "text": "引导让步或对比从句时须严守语式分工（细讲见 B1「对立和让步」与 B2「虚拟式还是直陈式」）：让步连词 {k:bien que}、{k:quoique}（连写 = 尽管）后接虚拟式；假设或事实让步 {k:même si}（即使）以及并列对比 {k:alors que}、{k:tandis que}（而）后接直陈式。",
+          "formula": [
+            "让步虚拟：{k:bien que} / {k:quoique} + 虚拟式",
+            "让步 / 对比直陈：{k:même si} / {k:alors que} / {k:tandis que} + 直陈式"
+          ],
+          "ex": [
+            [
+              "{k:Bien qu'}il {v:soit} riche, il mène une vie sobre.",
+              "尽管他很富有，却过着简朴的生活。",
+              "bien que + 虚拟式 soit"
+            ],
+            [
+              "Paul adore la mer, {k:alors que} sa sœur {v:préfère} la montagne.",
+              "保罗喜欢海，而他妹妹更喜欢山。",
+              "alors que 表对比 + 直陈式"
+            ],
+            [
+              "{k:Quoique} ce plan {v:soit} ambitieux, il reste réaliste.",
+              "尽管这项计划宏大，但依然切实可行。",
+              "quoique + 虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "conn-concess-prep-adv",
+          "tier": "advanced",
+          "group": "让步对比与议论文衔接",
+          "h": "让步介词 malgré / en dépit de 与句间转折副词",
+          "text": "让步后接名词短语用介词 {p:malgré}（不加 de）或较书面的 {p:en dépit de}；口语中常见 malgré que + 虚拟式，但正式书面语与 DELF / TCF 考试应避免（书面通常只保留文学固定表达 {k:malgré qu'il en ait}「不管他愿不愿意」），接从句宜改用 bien que / quoique + 虚拟式（与 B1「对立和让步」口径一致）。连接两个独立句子表转折或对比用 {k:pourtant}、{k:cependant}、{k:néanmoins}、{k:toutefois}，以及正式对比词 {k:en revanche}。",
+          "formula": [
+            "{p:malgré} / {p:en dépit de} + 名词短语（接从句用 bien que + 虚拟式）",
+            "句间转折：{k:pourtant} / {k:cependant} / {k:néanmoins} / {k:toutefois} · 对比：{k:en revanche}"
+          ],
+          "ex": [
+            [
+              "{p:Malgré} le froid, il sort courir chaque matin.",
+              "尽管天冷，他每天早上还是出去跑步。",
+              "malgré 直接接名词短语"
+            ],
+            [
+              "Le budget baisse ; {k:néanmoins}, le festival maintient sa programmation.",
+              "预算缩减；尽管如此，艺术节仍维持原定节目单。",
+              "néanmoins 连接两个独立分句"
+            ],
+            [
+              "Les ventes reculent en magasin ; {k:en revanche}, la boutique en ligne progresse.",
+              "门店销量回落；相反，网店业务在增长。",
+              "正式书面对比首选 en revanche"
+            ]
+          ]
+        },
+        {
+          "id": "conn-discourse-markers",
+          "tier": "advanced",
+          "group": "让步对比与议论文衔接",
+          "h": "议论文篇章组织连接词：引入、推进、补充、举例、换言之与总结",
+          "text": "除了四大逻辑关系，DELF B2 议论文还靠篇章组织词搭出清晰结构：引入用 {k:Tout d'abord} / {k:Premièrement}；递进列举用 {k:Ensuite} / {k:Puis} / {k:Enfin}；同向补充论据用 {k:De plus} / {k:En outre} / {k:Par ailleurs}；举例用 {k:Par exemple} / {k:Notamment}；重述解释用 {k:Autrement dit} / {k:C'est-à-dire}；收束全文用 {k:En somme} / {k:En conclusion} / {k:Pour conclure}。",
+          "formula": [
+            "引入 {k:Tout d'abord} → 推进 {k:Ensuite} → 补充 {k:En outre} / {k:Par ailleurs} → 总结 {k:En conclusion}"
+          ],
+          "ex": [
+            [
+              "{k:Tout d'abord}, il convient d'examiner les causes de cette crise.",
+              "首先，有必要审视这场危机的成因。",
+              "文章开篇引入第一个论点"
+            ],
+            [
+              "{k:Par ailleurs}, certains pays, {k:notamment} la Suède, testent ce modèle.",
+              "此外，部分国家，尤其是瑞典，正在试行这种模式。",
+              "par ailleurs 补充，notamment 举例"
+            ],
+            [
+              "{k:En conclusion}, une réforme progressive semble préférable.",
+              "综上所述，循序渐进的改革似乎更为可取。",
+              "收束全文引出结论"
+            ]
+          ]
+        },
+        {
+          "id": "conn-concess-idioms",
+          "tier": "detail",
+          "group": "高阶表达与语序细辨",
+          "h": "高阶让步句型：il n'en demeure pas moins que、avoir beau 与 quel que soit",
+          "text": "B2 正式议论文中常用的高阶让步结构除 {k:avoir beau} + 不定式（不加 mais）、{k:quel(le)(s) que soi(en)t} + 名词、分写 {k:quoi que} + 虚拟式（细讲见 B1「对立和让步」）外，还有书面高频句型 {k:il n'en demeure pas moins que} / {k:il n'en reste pas moins que}（「尽管如此，……依然是不争的事实」），后面通常接直陈式。",
+          "formula": [
+            "{k:il n'en demeure pas moins que} / {k:il n'en reste pas moins que} + 直陈式（书面高频让步）",
+            "{k:avoir beau} + 不定式 , 结果 · {k:quel(le)(s) que soi(en)t} + 名词"
+          ],
+          "ex": [
+            [
+              "Cette mesure comporte des limites ; {k:il n'en demeure pas moins qu'}elle {v:marque} un progrès.",
+              "这项措施存在局限；尽管如此，它仍标志着一项进步。",
+              "il n'en demeure pas moins que + 直陈式"
+            ],
+            [
+              "{k:Quoi qu'}il {v:dise}, je ne changerai pas d'avis.",
+              "无论他说什么，我都不会改变主意。",
+              "分写 quoi que 表「无论什么」+ 虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "conn-donc-position",
+          "tier": "detail",
+          "group": "高阶表达与语序细辨",
+          "h": "donc 置动词后的自然语序 与 推理转折词 or",
+          "text": "书面语中 {k:donc} 不必每次都放在句首；把 donc 紧放在变位动词或助动词后面（Il était donc absent / Nous devons donc agir）往往更流畅自然。另外，推理中出现 {k:or} 时表示「然而、可是」，引出推进论证的关键转折事实，不要误读成表选择的 ou。",
+          "formula": [
+            "自然语序：主语 + 变位动词 / 助动词 + {k:donc} + 后续成分",
+            "推理转折：大前提。{k:Or}, 关键事实 → 结论"
+          ],
+          "ex": [
+            [
+              "Le dossier était incomplet ; nous avons {k:donc} demandé un délai.",
+              "材料不完整；因此我们申请了延期。",
+              "donc 置于助动词 avons 后，语气流畅"
+            ],
+            [
+              "Le texte prévoit une hausse ; {k:or}, les chiffres montrent le contraire.",
+              "文本预计会出现增长；然而数据显示恰好相反。",
+              "or 引出反驳前文的关键事实"
+            ]
+          ]
+        },
+        {
+          "id": "conn-en-effet-en-fait",
+          "tier": "detail",
+          "group": "高阶表达与语序细辨",
+          "h": "篇章证实 en effet vs 纠正实情 en fait",
+          "text": "{k:en effet} 用来证实、解释前一句话为什么成立（「确实、因为」），前后两句方向一致；{k:en fait}（或 en réalité）用来纠正前文误解或揭示真实情况（「其实、事实上」），前后常带转折对比（口径与 B1「原因和结果」完全一致）。",
+          "formula": [
+            "{k:en effet} = 证实、解释前文（「确实、因为」）",
+            "{k:en fait} = 纠正误解、说出实情（「其实、事实上」）"
+          ],
+          "ex": [
+            [
+              "La ligne est saturée : {k:en effet}, le trafic a doublé en dix ans.",
+              "这条线路已趋饱和：确实，客流量在十年间翻了一番。",
+              "en effet 证实前句判断"
+            ],
+            [
+              "On pensait l'accord signé ; {k:en fait}, les discussions se poursuivent.",
+              "人们以为协议已经签署；其实讨论仍在进行。",
+              "en fait 纠正前文误判"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "议论文的篇章连接词",
+          "title": "四大逻辑关系句法速查表",
+          "role": "quickref",
+          "headers": [
+            "逻辑关系",
+            "连词 + 直陈式",
+            "连词 + 虚拟式",
+            "介词 + 名词 / 不定式",
+            "句间副词"
+          ],
+          "rows": [
+            [
+              "原因",
+              "{k:parce que}、{k:car}、{k:comme}、{k:puisque}",
+              "{k:non que}（否认）",
+              "{p:grâce à}、{p:à cause de}、{p:en raison de}、{p:faute de}",
+              "{k:en effet}"
+            ],
+            [
+              "结果",
+              "{k:si bien que}、{k:de sorte que}、{k:si … que}",
+              "—",
+              "{k:d'où} + 名词",
+              "{k:donc}、{k:c'est pourquoi}、{k:par conséquent}"
+            ],
+            [
+              "让步 / 对比",
+              "{k:même si}、{k:alors que}、{k:tandis que}",
+              "{k:bien que}、{k:quoique}",
+              "{p:malgré}、{p:en dépit de}",
+              "{k:pourtant}、{k:cependant}、{k:néanmoins}、{k:en revanche}"
+            ],
+            [
+              "目的",
+              "—",
+              "{k:pour que}、{k:afin que}、{k:de peur que}",
+              "{p:pour}、{p:afin de}、{k:de peur de} + 不定式",
+              "—"
+            ]
+          ]
+        },
+        {
+          "title": "议论文篇章连接词表",
           "caption": "四大逻辑关系之外，组织文章结构的常用词",
+          "tag": "conn-discourse-markers",
           "headers": [
             "功能",
             "常用词",
@@ -5059,41 +5658,162 @@
               "{k:En conclusion}, la réforme est nécessaire."
             ]
           ],
-          "note": "四大逻辑关系的接续方式总表见横向对比「议论文四大逻辑关系词」。"
+          "note": "四大逻辑关系的完整横向对比另见「议论文四大逻辑关系词」。"
         }
       ],
       "pitfalls": [
         {
-          "wrong": "Malgré qu'il fasse froid, il est sorti en t-shirt.",
-          "right": "{k:Bien qu'}il {v:fasse} froid, il est sorti en t-shirt.",
-          "why": "malgré que + 虚拟式在口语中常见，但传统规范语法不认可（只保留文学固定说法 malgré qu'il en ait「不管他愿不愿意」）；正式书面与考试（DELF / TCF）中应避免。接句子改用 bien que + 虚拟式，接名词用 malgré（malgré le froid）。",
-          "tag": "t0"
+          "wrong": "Bien que la fatigue, les étudiants ont réussi leurs examens.",
+          "right": "{p:Malgré} la fatigue, les étudiants ont réussi leurs examens.",
+          "why": "把引导从句的 bien que 直接接在了名词短语前。名词短语无变位动词，须改用介词 malgré（或 en dépit de）。",
+          "tag": "conn-concess-prep-adv"
         },
         {
           "wrong": "Car le train était en retard, j'ai manqué la réunion.",
           "right": "{k:Comme} le train était en retard, j'ai manqué la réunion.",
-          "why": "car 只能放在两个分句之间；原因放在句首用 comme。",
-          "tag": "t1"
+          "why": "car 只能放在后半句；原因从句放在句首应改用 comme（或 puisque / étant donné que）。",
+          "tag": "conn-cause-clause"
         },
         {
-          "wrong": "Grâce à la tempête, tous les vols ont été annulés.",
-          "right": "{p:À cause de} la tempête, tous les vols ont été annulés.",
-          "why": "中文「由于」不分好坏。grâce à 只用于带来好结果的原因；坏结果用 à cause de，中性正式用 en raison de。",
-          "tag": "t2"
+          "wrong": "Grâce à la tempête, les vols ont été annulés.",
+          "right": "{p:À cause de} la tempête, les vols ont été annulés.",
+          "why": "中文「由于」不分好坏。grâce à 用于带来好结果的原因；坏结果用 à cause de，中性正式用 en raison de。",
+          "tag": "conn-cause-noun"
         },
         {
           "wrong": "Je fais des économies pour que je puisse voyager.",
           "right": "Je fais des économies {p:pour} {v:pouvoir} voyager.",
-          "why": "主语相同（都是 je）时不用从句，用 pour + 不定式。",
-          "tag": "t3"
+          "why": "主从句主语相同（都是 je）时不用 que 从句，改用 pour / afin de + 不定式。",
+          "tag": "conn-but-subject"
         }
       ],
-      "exceptions": [
-        "donc 可以放在动词后，语气更自然：Il était donc absent。",
-        "or 不是「或者」，而是「然而、可是」，用于推理中引出关键事实。",
-        "en effet 用来证实、解释前文，en fait 用来纠正、补充真实情况。"
+      "pairs": [
+        {
+          "a": "Comme le budget a été réduit, le projet est reporté.",
+          "b": "Le projet est reporté, car le budget a été réduit.",
+          "d": "都接直陈式表原因：comme 表原因放句首，car 放后半句、不放句首",
+          "tag": "conn-cause-clause"
+        },
+        {
+          "a": "Grâce à la pluie, les récoltes ont été sauvées.",
+          "b": "À cause de la pluie, la cérémonie a été annulée.",
+          "d": "同样接名词 la pluie 表原因：带来好结果用 grâce à，带来坏结果用 à cause de",
+          "tag": "conn-cause-noun"
+        },
+        {
+          "a": "Malgré le coût élevé des travaux, la mairie maintient le chantier.",
+          "b": "Bien que les travaux soient coûteux, la mairie maintient le chantier.",
+          "d": "接名词短语用 malgré；接完整从句在正式书面与考试中用 bien que + 虚拟式（避免口语的 malgré que）",
+          "tag": "conn-concess-prep-adv"
+        },
+        {
+          "a": "Nous publions ce rapport afin d'informer les citoyens.",
+          "b": "Nous publions ce rapport afin que les citoyens soient informés.",
+          "d": "目的前后主语相同用 afin de + 不定式；主语不同改用 afin que + 虚拟式",
+          "tag": "conn-but-subject"
+        }
       ],
-      "intro": "写作和口头论述要靠连接词把观点串起来。除了意思，更要按句法分清四类：连词 + 直陈式（{k:parce que}、même si、alors que）；连词 + 虚拟式（{k:bien que}、pour que、quoique）；介词 + 名词或不定式（{p:malgré}、grâce à、pour、afin de）；以及连接两个独立句子的句间副词（pourtant、par conséquent、en revanche）。这里是总览；原因和结果、对立和让步、目的各有一条 B1 的详细讲解。"
+      "tagAliases": {
+        "r0": "conn-cause-clause",
+        "r1": "conn-consequence",
+        "r2": "conn-concess-clause",
+        "r3": "conn-but-subject",
+        "t0": "conn-concess-prep-adv",
+        "t1": "conn-cause-clause",
+        "t2": "conn-cause-noun",
+        "t3": "conn-but-subject"
+      },
+      "drillPatches": [
+        { "match": "Je ne sors pas ce soir, car je dois me lever tôt demain.", "g": "conn-cause-clause" },
+        { "match": "Puisque tu connais déjà la réponse, pourquoi me poses-tu la question ?", "g": "conn-cause-clause" },
+        { "match": "La circulation sur le boulevard est interrompue en raison de travaux sur la chaussée.", "g": "conn-cause-noun" },
+        { "match": "— Pourquoi la mairie a-t-elle fermé la piscine municipale ? — Parce que le système de chauffage est en panne.", "g": "conn-cause-clause" },
+        { "match": "Puisque vous connaissez déjà le règlement, il est inutile de le relire.", "g": "conn-cause-clause" },
+        { "match": "Le projet est retardé parce que le financement soit encore insuffisant.", "g": "conn-cause-clause" },
+        { "match": "La compagnie ferroviaire a annulé plusieurs départs en raison d'une alerte météo.", "g": "conn-cause-noun" },
+        { "match": "La réunion a été reportée parce qu'il y avait une panne d'électricité.", "g": "conn-cause-noun" },
+        { "match": "Il pleuvait très fort, donc nous sommes restés à la maison.", "g": "conn-consequence" },
+        { "match": "Il était tellement fatigué qu'il s'est endormi dans le métro.", "g": "conn-consequence" },
+        { "match": "Elle a raté son train, c'est pourquoi elle est arrivée en retard à la réunion.", "g": "conn-consequence" },
+        { "match": "Les ressources en eau diminuent chaque été ; par conséquent, la préfecture restreint l'arrosage des jardins.", "g": "conn-consequence" },
+        { "match": "La procédure est si complexe que de nombreux candidats abandonnent en cours de route.", "g": "conn-consequence", "z": "这项程序如此复杂，以至于许多申请者中途放弃。" },
+        { "match": "Les magasins ferment dans dix minutes, alors dépêche-toi !", "g": "conn-consequence" },
+        { "match": "L'appartement était si bruyant que les locataires ont décidé de déménager.", "g": "conn-consequence" },
+        { "match": "Le budget a été voté tardivement. Par conséquent, le chantier commencera en octobre.", "g": "conn-consequence" },
+        { "match": "L'exposition est très populaire qu'il faut réserver ses billets deux semaines à l'avance.", "g": "conn-consequence" },
+        { "match": "Le dossier était incomplet ; c'est pourquoi la préfecture a demandé de nouvelles pièces.", "g": "conn-consequence" },
+        { "match": "Ce médicament est très efficace. Les symptômes disparaissent en une heure.", "g": "conn-consequence", "z": "这种药如此有效，以至于症状一小时内就会消失。" },
+        { "match": "Il a beaucoup travaillé ; pourtant, il a échoué.", "g": "conn-concess-prep-adv" },
+        { "match": "Mon frère adore le sport, alors que moi, je préfère lire.", "g": "conn-concess-clause" },
+        { "match": "Il fait très froid. Cependant, les enfants veulent aller jouer dehors.", "g": "conn-concess-prep-adv" },
+        { "match": "Quoique ce quartier soit très recherché, les loyers y restent raisonnables.", "g": "conn-concess-clause" },
+        { "match": "Les exportations de ce secteur ont progressé, tandis que la demande intérieure a reculé.", "g": "conn-concess-clause" },
+        { "match": "Ce projet comporte plusieurs risques financiers ; néanmoins, le conseil d'administration a voté en sa faveur.", "g": "conn-concess-prep-adv" },
+        { "match": "Bien que les négociations soient actuellement tendues, les deux parties gardent espoir.", "g": "conn-concess-clause" },
+        { "match": "Quoique cet immeuble ait plus d'un siècle, sa structure reste solide.", "g": "conn-concess-clause" },
+        { "match": "Bien que ce médicament fait parfois dormir, il reste le traitement le plus efficace.", "g": "conn-concess-clause" },
+        { "match": "Le nord de la région manque d'eau, tandis que le sud a connu des pluies abondantes.", "g": "conn-concess-clause" },
+        { "match": "Ce quartier est excentré. Il attire de nombreuses familles.", "g": "conn-concess-clause", "z": "尽管这个街区位置偏远，它还是吸引着许多家庭。" },
+        { "match": "Elle économise afin de pouvoir voyager cet été.", "g": "conn-but-subject" },
+        { "match": "Parle plus fort pour que tout le monde t'entende.", "g": "conn-but-subject" },
+        { "match": "La municipalité a aménagé des pistes cyclables afin que les élèves puissent se rendre au collège en sécurité.", "g": "conn-but-subject" },
+        { "match": "Les chercheurs publient leurs données en accès libre pour favoriser les avancées médicales.", "g": "conn-but-subject" },
+        { "match": "Le service juridique a simplifié le contrat afin que chaque client le comprenne sans difficulté.", "g": "conn-but-subject" },
+        { "match": "Nous avons envoyé l'ordre du jour la veille pour que tous les participants puissent préparer leurs questions.", "g": "conn-but-subject" },
+        { "match": "L'association organise des ateliers gratuits pour que les personnes âgées savent utiliser les services en ligne.", "g": "conn-but-subject" },
+        { "match": "Le ministère lance une campagne de prévention afin que les jeunes conducteurs soient plus prudents.", "g": "conn-but-subject", "z": "主管部门发起一项预防宣传活动，以便年轻驾驶者更加谨慎。" },
+        { "match": "La médiathèque élargit ses horaires. Les salariés peuvent venir après le travail.", "g": "conn-but-subject", "z": "多媒体图书馆延长开放时间，好让上班族下班后也能来。" },
+        { "match": "Malgré la pluie, ils sont sortis se promener.", "g": "conn-concess-prep-adv" },
+        { "match": "Bien qu'il pleuve, ils sortent se promener.", "g": "conn-concess-prep-adv" },
+        { "match": "Malgré ses nombreux diplômes, il peine à trouver un premier emploi stable.", "g": "conn-concess-prep-adv" },
+        { "match": "Bien que les tarifs aient augmenté, le train reste très fréquenté.", "g": "conn-concess-prep-adv", "tier": "detail" },
+        { "match": "Malgré le manque de moyens, l'hôpital continue d'assurer tous les services d'urgence.", "g": "conn-concess-prep-adv" },
+        { "match": "Malgré qu'elle soit très expérimentée, elle prépare toujours chaque entretien avec soin.", "g": "conn-concess-prep-adv", "tier": "detail" },
+        { "match": "Bien que la fatigue accumulée pendant le trimestre, les étudiants ont réussi leurs partiels.", "g": "conn-concess-prep-adv" },
+        { "match": "Malgré une météo très défavorable, le festival de musique a accueilli dix mille spectateurs.", "g": "conn-concess-prep-adv" },
+        { "match": "Bien que le loyer soit élevé, nous gardons cet appartement.", "g": "conn-concess-prep-adv" },
+        { "match": "Comme il n'y avait plus de train, nous avons pris un taxi.", "g": "conn-cause-clause" },
+        { "match": "Comme le nombre de candidats a doublé cette année, le jury prolonge les entretiens.", "g": "conn-cause-clause", "z": "由于今年候选人数翻了一番，评审团延长面试时间。" },
+        { "match": "Le comité a rejeté la proposition, car le coût total n'était pas précisé.", "g": "conn-cause-clause" },
+        { "match": "Comme le directeur est en déplacement toute la semaine, la signature attendra lundi.", "g": "conn-cause-clause" },
+        { "match": "Car la neige bloquait les routes, les écoles du département sont restées fermées.", "g": "conn-cause-clause" },
+        { "match": "Le vol a été dérouté vers Lyon, comme la piste de Genève était fermée.", "g": "conn-cause-clause" },
+        { "match": "Le musée restera ouvert jusqu'à vingt-deux heures, car la nocturne attire beaucoup de visiteurs.", "g": "conn-cause-clause", "z": "博物馆将开放到晚上十点，因为夜场吸引着许多参观者。" },
+        { "match": "Nous avons reporté le voyage, car les vols étaient complets.", "g": "conn-cause-clause" },
+        { "match": "Grâce à ton aide, j'ai réussi mon examen.", "g": "conn-cause-noun" },
+        { "match": "Le match a été annulé à cause de la pluie.", "g": "conn-cause-noun" },
+        { "match": "La start-up a doublé son chiffre d'affaires grâce au lancement de sa nouvelle application.", "g": "conn-cause-noun" },
+        { "match": "Plusieurs villages ont été privés d'électricité à cause des vents violents.", "g": "conn-cause-noun" },
+        { "match": "Le quartier est devenu beaucoup plus calme grâce à la création de la zone piétonne.", "g": "conn-cause-noun" },
+        { "match": "Le chantier a pris trois mois de retard à cause du manque de matériaux.", "g": "conn-cause-noun" },
+        { "match": "Des milliers de voyageurs sont restés bloqués en gare grâce à la panne de signalisation de ce matin.", "g": "conn-cause-noun" },
+        { "match": "L'équipe a remporté la finale à cause de la solidarité de tous les joueurs.", "g": "conn-cause-noun" },
+        { "match": "Grâce aux énergies renouvelables, la commune a réduit sa facture d'électricité.", "g": "conn-cause-noun" },
+        { "match": "L'association a pu ouvrir un refuge parce que les habitants ont été généreux.", "g": "conn-cause-noun" },
+        { "match": "J'ai suivi ce stage intensif afin d'apprendre à coder en quelques mois.", "g": "conn-but-subject" },
+        { "match": "Vous suivez des cours du soir pour obtenir votre diplôme de comptabilité.", "g": "conn-but-subject" },
+        { "match": "Nous prenons des notes pendant la réunion afin de ne pas oublier les décisions importantes.", "g": "conn-but-subject" },
+        { "match": "J'ai réservé mes billets un mois à l'avance pour payer moins cher.", "g": "conn-but-subject" },
+        { "match": "Nous avons réduit nos dépenses d'énergie pour que nous fassions des économies.", "g": "conn-but-subject" },
+        { "match": "Tu dois relire ton rapport afin que tu corriges les erreurs de chiffres.", "g": "conn-but-subject" },
+        { "match": "Le journaliste interroge plusieurs témoins pour que son article soit plus équilibré.", "g": "conn-but-subject", "z": "记者采访多位目击者，好让他的文章更客观平衡。" },
+        { "match": "Karim vend sa voiture. Il veut financer son tour du monde.", "g": "conn-but-subject" },
+        { "match": "Malgré la pluie, le match a eu lieu comme prévu.", "g": "conn-concess-prep-adv" },
+        { "match": "Nous avons atteint nos objectifs grâce à votre soutien.", "g": "conn-cause-noun" },
+        { "match": "Comme il faisait beau, nous avons déjeuné en terrasse.", "g": "conn-cause-clause" },
+        { "match": "Il a énormément travaillé ; pourtant, il a échoué à l'examen.", "g": "conn-concess-prep-adv" },
+        { "match": "Je vous écris afin de vous informer de mon changement d'adresse.", "g": "conn-but-subject" },
+        { "match": "Il pleuvait tellement que nous sommes restés à la maison.", "g": "conn-consequence" },
+        { "match": "J'ai pris un taxi car j'étais très en retard.", "g": "conn-cause-clause" },
+        { "match": "Je parle lentement pour que tu comprennes bien.", "g": "conn-but-subject" },
+        { "match": "Bien que le projet soit ambitieux, il reste réalisable.", "g": "conn-concess-clause" },
+        { "match": "Le magasin était fermé ; c'est pourquoi nous sommes rentrés.", "g": "conn-consequence" },
+        { "match": "Le vol a été annulé à cause de la tempête.", "g": "conn-cause-noun" },
+        { "match": "Car il était malade, il n'est pas venu.", "g": "conn-cause-clause" },
+        { "match": "Malgré qu'il pleuve, nous sortirons.", "g": "conn-concess-prep-adv", "tier": "detail" },
+        { "match": "Je travaille dur pour réussir mes examens.", "g": "conn-but-subject" },
+        { "match": "Il était fatigué. Il est allé se coucher tôt.", "g": "conn-cause-clause" }
+      ]
     },
     "participe-present": {
       "format": "tiered",
@@ -10755,65 +11475,100 @@
       ]
     },
     "comparaison-nuances": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "在 A2 基本比较级之上，本节把比较表达细化到 B2 写作与阅读水平：核心层掌握渐变 de plus en plus、成比例 Plus …, plus …、差距修饰与倍数以及 comme si；进阶层细化 d'autant plus … que、相同与不同介词搭配、数字前 plus de、comme / tel que、对照取舍、tout aussi / tout autant、avoir l'air / on dirait que 以及书面比较从句的赘词 ne 与中性 le；细节层补充固定比喻、书面倒装与 autant … autant …。",
+      "motto": "越…越不加le，数字用plus de；comme si配未完/愈过；même配que，différent配de",
+      "decide": [
+        "表示「越来越」还是「越……越……」？ → 渐变用 de plus en plus / de moins en moins（接名词加 de）和 de mieux en mieux；成比例用 plus … plus … / moins … plus …（不加 le）；「因为……而更加……」用 d'autant plus / moins … que",
+        "要说明差距大小，还是说超过某个数字？ → 修饰 plus / moins 用 bien、beaucoup、nettement、un peu、légèrement（不用 très），meilleur / mieux 前多用 bien；倍数用 deux / trois fois plus (de) … que；数字前表「超过 / 不到」用 plus de / moins de + 数字，接比较对象用 plus / moins que",
+        "表达「相同、相似、不同」或对照取舍时怎么搭介词？ → le même … que（不用 comme）；pareil / semblable / identique / comparable / ressembler / par rapport 后配 à；différent / en comparaison 后配 de；n'avoir rien à voir 配 avec；tel que 随名词性数配合；强调对等形副用 tout aussi、名动用 tout autant",
+        "表示「好像」时用 comme si 还是 on dirait que / avoir l'air？ → comme si 后配未完成过去时（同时）或愈过去时（先前），不用现在时或条件式；on dirait que 配直陈式；avoir l'air 直接接形容词",
+        "书面语不等比较 plus / moins … que 后接完整从句？ → 肯定主句后的不等比较从句常带无否定意义的赘词 ne（不加 pas），并用不变的中性代词 le 代指前文内容",
+        "遇到固定比喻或书面平行结构？ → 固定比喻整体记忆（rouge comme une tomate、têtu comme une mule、une faim de loup、muet comme une carpe）；书面平行对比用 Autant …, autant …"
+      ],
+      "walk": {
+        "s": "Plus les loyers augmentent, plus les jeunes ménages quittent le centre-ville, d'autant plus que les logements abordables sont bien moins nombreux qu'on ne le pensait.",
+        "z": "房租涨得越多，年轻家庭就越往市中心外搬，更何况平价房源比人们以为的要少得多。",
+        "steps": [
+          [
+            "为什么句首写 Plus les loyers augmentent, plus…，而不在 plus 前加 le？",
+            "表示「越……越……」用 plus … plus … 各带一个完整分句，前面不加定冠词 le（不说 Le plus…）"
+          ],
+          [
+            "d'autant plus que 在这里起什么作用，为什么不用 parce que？",
+            "d'autant plus que 表示「尤其因为、更何况」，固定用 que 引出原因从句，不换成 parce que"
+          ],
+          [
+            "表示「少得多」为什么用 bien moins nombreux，而不用 très moins nombreux？",
+            "说明比较级的差距大小须用 bien / beaucoup / nettement 等修饰，不能用 très 修饰 plus 或 moins"
+          ],
+          [
+            "从句 qu'on ne le pensait 里的 ne 和 le 分别是什么意思？",
+            "书面语中肯定不等比较（plus / moins … que）后的从句常带无否定意义的赘词 ne（不可加 pas）；le 是不变的中性代词，指代前文「房源有那么多」这一整件事，不随复数 logements 变 les"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "表示「越来越……」的渐变：{k:de plus en plus} / {k:de moins en moins} + 形容词或副词；{k:de plus en plus de} / {k:de moins en moins de} + 名词；动词 + de plus en plus；bon、bien 的形式是 {k:de mieux en mieux}，mauvais、mal 是 de pire en pire / de plus en plus mal。",
+          "id": "cn-de-plus-en-plus",
+          "tier": "core",
+          "group": "核心渐进与比例比较",
+          "h": "渐变变化：de plus en plus / de moins en moins / de mieux en mieux",
+          "text": "表示程度随时间逐渐增强或减弱，用 {k:de plus en plus}（越来越）或 {k:de moins en moins}（越来越不）+ 形容词或副词；修饰名词时须加裸 {p:de}（{k:de plus en plus de} + 无冠词名词，不用 des）；修饰动词放在动词后。bon 与 bien 的渐变用 {k:de mieux en mieux}，mauvais / mal 用 de pire en pire 或 de plus en plus mal。",
           "formula": [
-            "{k:de plus en plus} / {k:de moins en moins} + 形容词 / 副词",
-            "{k:de plus en plus de} + 名词；{k:de mieux en mieux}"
+            "{k:de plus en plus} / {k:de moins en moins} + 形容词 / 副词（或 动词 + …）",
+            "{k:de plus en plus de} / {k:de moins en moins de} + 无冠词名词 · {k:de mieux en mieux}"
           ],
           "ex": [
             [
-              "Les loyers sont {k:de plus en plus} chers.",
-              "房租越来越贵。",
+              "Les loyers sont {k:de plus en plus} chers dans cette ville.",
+              "这座城市的房租越来越贵。",
               "de plus en plus + 形容词"
             ],
             [
-              "Il y a {k:de plus en plus de} touristes.",
-              "游客越来越多。",
-              "de plus en plus de + 名词"
+              "Il y a {k:de plus en plus de} touristes chaque été.",
+              "每年夏天游客越来越多。",
+              "接名词加 de，不用 des"
             ],
             [
               "Elle parle français {k:de mieux en mieux}.",
               "她的法语说得越来越好。",
-              "bien → de mieux en mieux（不说 de plus en plus bien）"
+              "bien 的渐变用 de mieux en mieux"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "「越……越……」的比例变化：{k:Plus} + 分句, {k:plus} + 分句（也可 moins … moins、plus … moins、mieux … mieux），两个分句都是完整的句子，前面不加 le，不倒装。「因为……而更加……」：{k:d'autant plus} / {k:d'autant moins} + 形容词或动词 + {k:que} + 原因（直陈式）。",
+          "id": "cn-plus-plus",
+          "tier": "core",
+          "group": "核心渐进与比例比较",
+          "h": "成比例变化：Plus …, plus …（不加 le）",
+          "text": "表示两件事同向或反向成比例变化（「越……越……」），用 {k:Plus} + 分句, {k:plus} + 分句，也可按句意组合 moins … moins …、plus … moins …、moins … plus …、mieux … mieux …。两个分句均保持正常语序，前面不加定冠词 le（不说 *Le plus je lis…）。",
           "formula": [
-            "{k:Plus} / {k:Moins} + 分句 , {k:plus} / {k:moins} + 分句（不加 le，不倒装）",
-            "{k:d'autant plus} / {k:d'autant moins} … {k:que} + 原因（直陈式）"
+            "{k:Plus} / {k:Moins} + 分句 1 , {k:plus} / {k:moins} + 分句 2（不加 le）"
           ],
           "ex": [
             [
               "{k:Plus} je le connais, {k:plus} je l'apprécie.",
-              "我越了解他就越欣赏他。",
-              "plus … plus …"
-            ],
-            [
-              "Je suis {k:d'autant plus} déçu {k:que} j'avais beaucoup travaillé.",
-              "我更失望了，因为我付出了很多努力。",
-              "d'autant plus … que + 原因"
+              "我越了解他，就越欣赏他。",
+              "两分句直接由 plus 引导，不加 le"
             ],
             [
               "{k:Moins} on dort, {k:plus} on est fatigué.",
               "睡得越少，就越累。",
-              "moins … plus：前后可以搭配不同的比较词"
+              "反向组合 moins … plus …"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "bien / beaucoup / nettement / un peu / légèrement + plus / moins；meilleur 和 mieux 前面多用 bien；deux fois plus … que。",
+          "id": "cn-gap-modifiers",
+          "tier": "core",
+          "group": "核心渐进与比例比较",
+          "h": "比较级差距修饰与倍数表达",
+          "text": "说明比较级差距的大小，用 {k:bien} / {k:beaucoup} / {k:nettement}（大得多、明显）或 {k:un peu} / {k:légèrement}（稍微）修饰 plus / moins，不用 très；不规则的 meilleur 和 mieux 前多用 {k:bien} 或 {k:beaucoup}（不用 très）。倍数比较用 {k:deux fois plus} / {k:trois fois moins} … {k:que}，后接名词时须加 de（trois fois plus de papier）。",
           "formula": [
-            "{k:bien} / {k:beaucoup} / {k:nettement} / {k:légèrement} + plus / moins + 形容词 + {k:que}",
-            "{k:bien} / {k:beaucoup} + {a:meilleur} / mieux（不用 très）",
-            "{k:deux fois plus} / {k:trois fois moins} + … {k:que}"
+            "{k:bien} / {k:beaucoup} / {k:nettement} / {k:un peu} / {k:légèrement} + plus / moins（不用 très）",
+            "{k:bien} / {k:beaucoup} + {a:meilleur} / {a:mieux} · {k:deux fois plus} (+ {p:de} 名词) + {k:que}"
           ],
           "ex": [
             [
@@ -10822,107 +11577,363 @@
               "meilleur 前用 bien 加强，不用 très"
             ],
             [
-              "Il gagne {k:deux fois plus} {k:que} son frère.",
-              "他挣的是他弟弟的两倍。",
-              "deux fois plus que = 是……的两倍"
-            ],
-            [
               "Ce train est {k:nettement} plus rapide {k:que} le bus.",
               "这趟火车比公交车快得多。",
-              "nettement + plus：差距明显"
+              "nettement + plus 凸显明显差距"
+            ],
+            [
+              "Il gagne {k:deux fois plus} {k:que} son frère.",
+              "他挣的是他弟弟的两倍。",
+              "动词倍数比较不加 de"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "表示相同、不同和「好像」：le même / la même / les mêmes + 名词 + que（和……一样的，不说 *le même … comme）；{k:pareil à}、{k:semblable à}、{k:identique à}（和……相同）；{k:différent de}（和……不同）。{k:comme si} + 未完成过去时（好像现在……）或愈过去时（好像之前已经……），表示与事实不符的比较；comme si 后面绝不用现在时或条件式（不说 *comme s'il est、*comme s'il serait）。",
+          "id": "cn-comme-si",
+          "tier": "core",
+          "group": "核心渐进与比例比较",
+          "h": "假设比拟：comme si + 未完成过去时 / 愈过去时",
+          "text": "{k:comme si}（「好像……似的」）引出与事实不符的比拟，时态选择与条件句 si 类似：表示仿佛此刻或当时同时如此，用未完成过去时；表示仿佛先前已经发生，用愈过去时。comme si 后面不用现在时，也不用条件式（不说 *comme s'il est、*comme s'il serait）。",
           "formula": [
-            "le / la / les {k:même}(s) + 名词 + {k:que}；{k:pareil à} / {k:différent de}",
-            "{k:comme si} + 未完成过去时 / 愈过去时"
+            "{k:comme si} + 未完成过去时（仿佛同时……）/ 愈过去时（仿佛先前已经……）"
+          ],
+          "ex": [
+            [
+              "Il parle {k:comme s'}il {v:savait} tout.",
+              "他说起话来好像什么都知道。",
+              "comme si + 未完成过去时 savait"
+            ],
+            [
+              "Il m'a regardé {k:comme si} j'{v:avais commis} un crime.",
+              "他看着我，好像我犯了什么罪似的。",
+              "comme si + 愈过去时 avais commis"
+            ]
+          ]
+        },
+        {
+          "id": "cn-dautant-plus",
+          "tier": "advanced",
+          "group": "原因递进与异同搭配",
+          "h": "因故更甚：d'autant plus / moins … que + 直陈式",
+          "text": "{k:d'autant plus}（更加）与 {k:d'autant moins}（更不）搭配 {k:que} + 直陈式原因从句，表示「因为某原因而显得格外……」。不能漏写开头的 d'，也不可把后面的 que 换成 parce que。",
+          "formula": [
+            "{k:d'autant plus} / {k:d'autant moins} + 形容词 / 副词 / 动词 + {k:que} + 直陈式原因"
+          ],
+          "ex": [
+            [
+              "Je suis {k:d'autant plus} déçu {k:que} j'avais beaucoup travaillé.",
+              "我格外失望，因为我此前下过很大功夫。",
+              "d'autant plus + 形容词 + que"
+            ],
+            [
+              "Ce résultat est {k:d'autant moins} surprenant {k:que} les sondages l'avaient annoncé.",
+              "民调早已预告过，所以这个结果更不令人意外。",
+              "d'autant moins + 形容词 + que"
+            ]
+          ]
+        },
+        {
+          "id": "cn-same-different",
+          "tier": "advanced",
+          "group": "原因递进与异同搭配",
+          "h": "相同、相似与不同：le même … que、pareil à、différent de、n'avoir rien à voir avec",
+          "text": "表达相同、相似与差异要记准固定搭配词：{k:le même / la même / les mêmes} + 名词 + {k:que}（不用 comme，不说 *le même … comme）；{k:identique à}、{k:pareil à}、{k:semblable à}、{k:comparable à}、{v:ressembler} {p:à} 均配介词 à；{k:différent} {p:de} 配介词 de；{k:n'avoir rien à voir avec}（「与……毫不相干」）固定配介词 avec。",
+          "formula": [
+            "{k:le / la / les même(s)} + 名词 + {k:que}（不用 comme）",
+            "{k:identique / pareil / semblable / ressembler} {p:à} · {k:différent} {p:de} · {k:n'avoir rien à voir avec}"
           ],
           "ex": [
             [
               "Elle a {k:la même} voiture {k:que} moi.",
               "她的车和我的一样。",
-              "le même … que"
+              "la même 搭配 que，不用 comme"
             ],
             [
-              "Il parle {k:comme s'}il {v:savait} tout.",
-              "他说起话来好像什么都知道。",
-              "comme si + 未完成过去时"
+              "Son avis est {k:différent} {p:du} mien, mais {k:semblable} {p:au} tien.",
+              "他的看法和我的不同，但和你的相似。",
+              "différent de → du；semblable à → au"
             ],
             [
-              "Il m'a regardé {k:comme si} j'{v:avais commis} un crime.",
-              "他看着我，好像我犯了什么罪似的。",
-              "comme si + 愈过去时：好像之前已经……"
-            ],
-            [
-              "Son avis est {k:différent} {p:du} mien.",
-              "他的看法和我的不同。",
-              "différent de + le mien → du mien"
+              "Cela {k:n'a rien à voir avec} ce que tu racontes.",
+              "这跟你说的毫不相干。",
+              "n'avoir rien à voir avec 固定配 avec"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "书面语里，plus / moins / autre / meilleur … que 后面如果是一个带变位动词的从句，常加一个不表示否定的赘词 {k:ne}，并用中性代词 {c:le} 代替前面的形容词或整件事：plus long que je ne le pensais。去掉 ne 和 le 意思不变，只是语体降低。",
+          "id": "cn-plus-de-num",
+          "tier": "advanced",
+          "group": "原因递进与异同搭配",
+          "h": "数字前 plus de / moins de vs 比较对象 plus que / moins que",
+          "text": "表示数量超过或不足某个具体数字用 {k:plus de} / {k:moins de} + 数字；拿两个对象直接比较多少才用 {k:plus que} / {k:moins que}（与 A2「比较级和最高级」、B2「比例和数量」口径一致）。",
           "formula": [
-            "plus / moins + 形容词 + {k:que} + 主语 + {k:ne} + ({c:le}) + 动词（书面）"
+            "数量边界：{k:plus de} / {k:moins de} + 数字",
+            "两方比较：{k:plus que} / {k:moins que} + 比较对象"
+          ],
+          "ex": [
+            [
+              "Cette commune investit {k:plus de} deux millions d'euros par an.",
+              "该市镇每年投资超过两百万欧元。",
+              "数字前表「超过」→ plus de"
+            ],
+            [
+              "Cette voiture hybride consomme {k:moins que} l'ancienne berline.",
+              "这款混合动力车比旧款轿车更省油。",
+              "后接比较对象而非数字 → moins que"
+            ]
+          ]
+        },
+        {
+          "id": "cn-comme-tel-que",
+          "tier": "advanced",
+          "group": "比拟、对照与语气",
+          "h": "比照与举例：comme 与 tel(le)(s) que（性数配合）",
+          "text": "{k:comme} 可接名词或完整句子表示「像……那样、正如……那样」。{k:tel que} 既可表示「正如……原本的样子」，也可用于正式书面举例（「诸如、例如」），其中的 {a:tel} 必须与前面所指的名词或代词性数配合（tel / telle / tels / telles）。",
+          "formula": [
+            "{k:comme} + 名词 / 句子 · {k:tel(le)(s) que}（tel 随先行词性数配合）"
+          ],
+          "ex": [
+            [
+              "Tout s'est passé {k:comme} je {c:l'}avais prévu.",
+              "一切都像我预料的那样发展。",
+              "comme + 完整从句"
+            ],
+            [
+              "Je l'ai retrouvée {a:telle} {k:que} je l'avais quittée.",
+              "我再见到她时，她还是我离开时的样子。",
+              "telle 与阴性单数直宾 l' 配合"
+            ],
+            [
+              "Des métropoles {a:telles} {k:que} Lyon et Lille développent le tramway.",
+              "诸如里昂和里尔这样的大都市正在发展有轨电车。",
+              "telles 与阴性复数 métropoles 配合"
+            ]
+          ]
+        },
+        {
+          "id": "cn-compare-choice",
+          "tier": "advanced",
+          "group": "比拟、对照与语气",
+          "h": "对照与取舍：par rapport à、en comparaison de、plutôt que (de)、autrement que",
+          "text": "在数据分析与论证中，表示「与……相比」用 {p:par rapport à} 或 {p:en comparaison de}（注意介词一为 à、一为 de）；表示取舍「宁选前者而不是后者」用 {k:plutôt que} + 名词或 {k:plutôt que de} + 不定式；表示「以不同于……的方式」用 {k:autrement que}。",
+          "formula": [
+            "{p:par rapport à} / {p:en comparaison de} + 名词（与……相比）",
+            "{k:plutôt que} + 名词 / {k:plutôt que de} + 不定式 · {k:autrement que}"
+          ],
+          "ex": [
+            [
+              "Les ventes progressent {p:par rapport à} l'an dernier.",
+              "与去年相比，销量在增长。",
+              "par rapport à 固定配 à"
+            ],
+            [
+              "Nous prenons le train {k:plutôt que} l'avion pour ce trajet.",
+              "这段行程我们坐火车而不是飞机。",
+              "名词前用 plutôt que（不加 de）"
+            ],
+            [
+              "Lis ce roman {k:plutôt que de} regarder la télévision.",
+              "读这本小说吧，别看电视。",
+              "不定式前用 plutôt que de"
+            ]
+          ]
+        },
+        {
+          "id": "cn-tout-aussi-autant",
+          "tier": "advanced",
+          "group": "比拟、对照与语气",
+          "h": "强调对等：tout aussi（形/副）vs tout autant (de)（动/名）",
+          "text": "在同级比较前加 {k:tout} 强调「同样、毫不逊色」时，仍遵循 aussi 与 autant 的词性分工：修饰形容词或副词用 {k:tout aussi}（此处 tout 在元音开头 aussi 前不变形）；修饰动词用 {k:tout autant}，修饰名词用 {k:tout autant de} + 无冠词名词。",
+          "formula": [
+            "形容词 / 副词：{k:tout aussi} + 形容词 / 副词 + {k:que}",
+            "动词 / 名词：动词 + {k:tout autant} + {k:que} · {k:tout autant de} + 名词 + {k:que}"
+          ],
+          "ex": [
+            [
+              "Cette approche est {k:tout aussi} efficace {k:que} la méthode classique.",
+              "这种做法和传统方法同样有效。",
+              "修饰形容词 efficace → tout aussi"
+            ],
+            [
+              "Les petits commerces souffrent {k:tout autant} de cette hausse {k:que} les grands.",
+              "小商户和大型商户一样承受这次涨价的影响。",
+              "修饰动词 souffrent → tout autant"
+            ],
+            [
+              "Ce dossier demande {k:tout autant de} rigueur {k:que} le précédent.",
+              "这份材料与上一份需要同样多的严谨。",
+              "修饰名词 rigueur → tout autant de"
+            ]
+          ]
+        },
+        {
+          "id": "cn-appear-on-dirait",
+          "tier": "advanced",
+          "group": "比拟、对照与语气",
+          "h": "外表与直觉判断：avoir l'air + 形容词 与 on dirait que + 直陈式",
+          "text": "描述人或事物「看上去……」用 {v:avoir} l'air + 形容词（中间不加 de 或 comme；形容词通常与主语配合）。凭眼前迹象作直觉比喻「看起来像……、好像……」用固定表达 {k:on dirait} + 名词或 {k:on dirait que} + 直陈式（与 B1「条件式现在时」口径一致）。",
+          "formula": [
+            "{v:avoir} l'air + 形容词（中间不加 de / comme）",
+            "{k:on dirait} + 名词 / {k:on dirait que} + 直陈式"
+          ],
+          "ex": [
+            [
+              "Malgré son calme, l'entraîneur {v:a l'air} soucieux.",
+              "尽管表面镇定，教练看上去很担忧。",
+              "avoir l'air 直接接形容词"
+            ],
+            [
+              "{k:On dirait qu'}il {v:va} pleuvoir dans quelques minutes.",
+              "看样子过几分钟就要下雨。",
+              "on dirait que + 直陈式"
+            ]
+          ]
+        },
+        {
+          "id": "cn-ne-expletif-le",
+          "tier": "advanced",
+          "group": "比拟、对照与语气",
+          "h": "书面不等比较从句中的赘词 ne 与中性代词 le",
+          "text": "在书面语中，肯定主句的不等比较（plus / moins / meilleur / autre … que）后接完整从句时，从句动词前常带一个不表否定的可选赘词 {k:ne}（不可加 pas），并常用不变的中性代词 {c:le}（元音前 l'）代指前文形容词或整件事（如 plus long que je ne le pensais）。同级比较（aussi … que）以及否定主句后通常不加赘词 ne（口径与 B2「否定的细节」一致）。",
+          "formula": [
+            "肯定不等比较 + {k:que} + 主语 + ({k:ne}) + ({c:le}) + 直陈式动词（书面可选，不加 pas）"
           ],
           "ex": [
             [
               "Le film est plus long {k:que} je {k:ne} {c:le} pensais.",
-              "电影比我想象的长。",
+              "这部电影比我原先想的长。",
               "赘词 ne + 中性代词 le"
             ],
             [
               "La situation est meilleure {k:qu'}on {k:ne} {c:le} dit.",
               "情况比人们说的要好。",
-              "同上"
+              "肯定不等比较 + ne + le"
             ],
             [
               "C'est moins cher {k:qu'}on {k:ne} {c:le} croit.",
               "这比人们以为的便宜。",
-              "moins … que + 赘词 ne + 中性代词 le（书面）"
+              "moins … que 同样可带 ne le"
             ]
           ]
         },
         {
-          "index": 5,
-          "text": "comme + 名词或句子；tel que（tel 要配合）；ressembler à；pareil à、semblable à、identique à、comparable à；par rapport à、en comparaison de；plutôt que；autrement que；n'avoir rien à voir avec（毫不相干）。tout aussi、tout autant 强调「同样」。说看上去怎样：avoir l'air + 形容词；on dirait que + 直陈式。",
+          "id": "cn-idioms-similes",
+          "tier": "detail",
+          "group": "固定比喻与书面变式",
+          "h": "高频固定比喻：rouge comme une tomate、têtu comme une mule、une faim de loup",
+          "text": "法语里有大量约定俗成的形象比喻，名词搭配相对固定，需要作为整块词组记忆，不要按字面随意替换其中的名词：如 {k:rouge comme une tomate}（脸红得像番茄）、{k:têtu comme une mule}（倔得像头骡子）、{k:muet comme une carpe}（守口如瓶）、{k:une faim de loup}（饿极了）。",
           "formula": [
-            "{k:comme} + 名词 / 句子 · {k:tel que}（tel 配合）· ressembler {p:à}",
-            "{k:par rapport à} / {k:en comparaison de} + 名词 · {k:plutôt que} + 名词 / 不定式",
-            "{k:on dirait que} + 直陈式 · {k:n'avoir rien à voir avec}"
+            "形容词 + {k:comme} + 固定意象名词 · {k:une faim de loup}（整体记忆）"
           ],
           "ex": [
             [
-              "Tout s'est passé {k:comme} je {c:l'}avais prévu.",
-              "一切都像我预料的那样。",
-              "comme + 句子；中性代词 l' 指整件事"
+              "Impossible de le convaincre : il est {k:têtu comme une mule}.",
+              "没法说服他：他倔得像头骡子。",
+              "固定比喻 têtu comme une mule"
             ],
             [
-              "Je l'ai retrouvée {k:telle que} je l'avais quittée.",
-              "我再见到她时，她还是我离开时的样子。",
-              "telle 与 la（她）配合"
+              "Face aux questions, le témoin reste {k:muet comme une carpe}.",
+              "面对提问，证人始终守口如瓶。",
+              "固定比喻 muet comme une carpe"
             ],
             [
-              "Cela {k:n'a rien à voir avec} ce que tu racontes.",
-              "这跟你说的毫不相干。",
-              "n'avoir rien à voir avec = 毫不相干"
+              "Après cette longue marche, j'ai {k:une faim de loup}.",
+              "长途步行之后，我饥肠辘辘。",
+              "固定比喻 une faim de loup"
+            ]
+          ]
+        },
+        {
+          "id": "cn-plus-plus-inversion",
+          "tier": "detail",
+          "group": "固定比喻与书面变式",
+          "h": "书面成比例倒装：Plus grande est la difficulté, plus grand est le mérite",
+          "text": "在正式议论与文学语体中，「{k:Plus} …, {k:plus} …」里作表语的形容词可以紧跟在 plus / moins 后前置，并使系动词 être 与名词主语倒装，形成凝练的格言式对仗。",
+          "formula": [
+            "{k:Plus} / {k:Moins} + 形容词 + {v:est / sont} + 名词主语 , {k:plus} + 形容词 + {v:est / sont} + 名词主语"
+          ],
+          "ex": [
+            [
+              "{k:Plus} grande {v:est} la difficulté, {k:plus} grand {v:est} le mérite.",
+              "困难越大，功绩就越大。",
+              "表语形容词紧跟 plus，主谓倒装"
             ],
             [
-              "{k:On dirait qu'}il {v:va} pleuvoir.",
-              "看样子要下雨了。",
-              "on dirait que + 直陈式"
+              "{k:Moins} nombreux {v:sont} les témoins, {k:plus} délicate {v:est} l'enquête.",
+              "证人越少，调查就越棘手。",
+              "书面凝练对仗"
+            ]
+          ]
+        },
+        {
+          "id": "cn-autant-autant",
+          "tier": "detail",
+          "group": "固定比喻与书面变式",
+          "h": "平行对比句型：Autant …, autant …",
+          "text": "句型「{k:Autant} + 分句 1, {k:autant} + 分句 2」用来把两种相反或并行的态度、特征放在一起作鲜明对照（「一方面多么……，另一方面又多么……」「既……又……」），常用于书面评论与口语总结。",
+          "formula": [
+            "{k:Autant} + 分句 1 , {k:autant} + 分句 2（对比平行）"
+          ],
+          "ex": [
+            [
+              "{k:Autant} j'aime la mer, {k:autant} je déteste la montagne.",
+              "我有多喜欢大海，就有多讨厌大山。",
+              "两个相反喜好平行对照"
+            ],
+            [
+              "{k:Autant} le début du roman captive, {k:autant} la fin déçoit.",
+              "小说开头多么引人入胜，结尾就多么令人失望。",
+              "评价两面形成鲜明反差"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "修饰比较的程度",
-          "tag": "r2",
+          "title": "比较细化速查表",
+          "role": "quickref",
+          "headers": [
+            "语义功能",
+            "核心结构",
+            "例"
+          ],
+          "rows": [
+            [
+              "越来越",
+              "{k:de plus en plus} (+ {p:de} 名词) · {k:de mieux en mieux}",
+              "Il y a {k:de plus en plus de} monde."
+            ],
+            [
+              "越……越……",
+              "{k:Plus} / {k:Moins} …, {k:plus} / {k:moins} …（不加 le）",
+              "{k:Plus} on pratique, {k:plus} on progresse."
+            ],
+            [
+              "因故更甚",
+              "{k:d'autant plus / moins} … {k:que} + 直陈式",
+              "C'est {k:d'autant plus} utile {k:que} …"
+            ],
+            [
+              "假设比拟",
+              "{k:comme si} + 未完成过去时 / 愈过去时",
+              "Il parle {k:comme s'}il {v:savait} tout."
+            ],
+            [
+              "相同与不同",
+              "{k:le même … que} · {k:identique / pareil} {p:à} · {k:différent} {p:de}",
+              "Son avis est {k:différent} {p:du} mien."
+            ],
+            [
+              "书面比较从句",
+              "plus / moins … {k:que} + ({k:ne}) ({c:le}) + 动词",
+              "plus long {k:que} je {k:ne} {c:le} pensais"
+            ]
+          ]
+        },
+        {
+          "title": "修饰比较级的程度表达表",
+          "tag": "cn-gap-modifiers",
           "headers": [
             "程度",
             "表达",
@@ -10931,37 +11942,32 @@
           "rows": [
             [
               "大得多",
-              "{k:bien} / {k:beaucoup} / {k:nettement} + plus",
+              "{k:bien} / {k:beaucoup} / {k:nettement} + plus / moins",
               "C'est {k:bien} plus cher."
             ],
             [
               "稍微",
-              "{k:un peu} / {k:légèrement} + plus",
+              "{k:un peu} / {k:légèrement} + plus / moins",
               "Il est {k:légèrement} plus grand."
             ],
             [
               "倍数",
-              "deux / trois {k:fois plus} … que",
+              "deux / trois {k:fois plus} (+ {p:de} 名词) … {k:que}",
               "Il gagne {k:deux fois plus} que moi."
             ],
             [
               "好得多",
-              "{k:bien meilleur} / {k:bien mieux}（不说 très meilleur）",
+              "{k:bien meilleur} / {k:bien mieux}（不用 très）",
               "C'est {k:bien meilleur}."
             ],
             [
-              "同样",
-              "{k:tout aussi} / {k:tout autant}",
+              "强调同样",
+              "{k:tout aussi}（形/副）/ {k:tout autant}（动/名）",
               "C'est {k:tout aussi} important."
             ],
             [
-              "越来越",
-              "{k:de plus en plus}",
-              "{k:de plus en plus} difficile"
-            ],
-            [
-              "与其……不如",
-              "{k:plutôt que} (de) + 不定式",
+              "取舍对比",
+              "{k:plutôt que} + 名词 / {k:plutôt que de} + 不定式",
               "Lis {k:plutôt que de} regarder la télé."
             ]
           ]
@@ -10971,32 +11977,154 @@
         {
           "wrong": "Le plus je lis, le plus j'apprends.",
           "right": "{k:Plus} je lis, {k:plus} j'apprends.",
-          "why": "受英语 the more … the more 影响加了冠词。法语的「越……越……」不加 le。",
-          "tag": "t0"
+          "why": "受英语 the more … the more 影响加了定冠词 le。法语的「越……越……」直接由 plus 引导，前面不加 le。",
+          "tag": "cn-plus-plus"
         },
         {
           "wrong": "Plus que cent personnes ont assisté au concert.",
           "right": "{k:Plus de} cent personnes ont assisté au concert.",
-          "why": "「超过 + 数量」用 plus de；plus que 后面接比较对象。",
-          "tag": "t1"
+          "why": "「超过 + 具体数字」用 plus de；plus que 用于接比较对象。",
+          "tag": "cn-plus-de-num"
         },
         {
           "wrong": "Il agit comme s'il est le patron.",
           "right": "Il agit {k:comme s'}il {v:était} le patron.",
-          "why": "comme si 后面不用现在时和条件式，用未完成过去时（或愈过去时）。",
-          "tag": "t2"
+          "why": "照字面把现在时放在 comme si 后。comme si 表与事实不符的假设比拟，只配未完成过去时或愈过去时，不用现在时或条件式。",
+          "tag": "cn-comme-si"
         },
         {
           "wrong": "J'ai le même téléphone comme toi.",
           "right": "J'ai {k:le même} téléphone {k:que} toi.",
-          "why": "按「和你一样」用了 comme。le même … 的比较对象用 que。",
-          "tag": "t3"
+          "why": "按「和你一样」用了 comme。le même / la même / les mêmes 固定搭配 que 引出比较对象。",
+          "tag": "cn-same-different"
+        },
+        {
+          "wrong": "Les démarches ont été plus longues que je ne le prévoyais pas.",
+          "right": "Les démarches ont été plus longues {k:que} je {k:ne} {c:le} prévoyais.",
+          "why": "把书面比较从句的赘词 ne 当成否定而补了 pas。此处 ne 不表否定，不能加 pas。",
+          "tag": "cn-ne-expletif-le"
         }
       ],
-      "exceptions": [
-        "meilleur、mieux 前面用 bien、beaucoup 加强，不用 très：bien meilleur、beaucoup mieux。",
-        "plus … plus 的分句可以倒装用于书面：Plus grande est la difficulté, plus grand est le mérite。",
-        "autant … autant …（一方面……另一方面……）：Autant j'aime la mer, autant je déteste la montagne。"
+      "pairs": [
+        {
+          "a": "Cette commune investit plus de deux millions d'euros par an.",
+          "b": "Cette commune investit plus que sa voisine.",
+          "d": "后接具体数字表示「超过」用 plus de；后接比较对象（sa voisine）用 plus que",
+          "tag": "cn-plus-de-num"
+        },
+        {
+          "a": "Son point de vue est semblable au mien.",
+          "b": "Son point de vue est différent du mien.",
+          "d": "semblable（以及 pareil、identique、comparable）固定配介词 à（au）；différent 固定配介词 de（du）",
+          "tag": "cn-same-different"
+        },
+        {
+          "a": "Il évoque ce pays comme s'il y habitait.",
+          "b": "Il évoque ce pays comme s'il y avait habité.",
+          "d": "comme si 配未完成过去时表仿佛正住在那里，配愈过去时表仿佛曾经住过（均不用现在时或条件式）",
+          "tag": "cn-comme-si"
+        },
+        {
+          "a": "Ce trimestre a été plus calme que je ne le pensais.",
+          "b": "Ce trimestre a été aussi calme que je le pensais.",
+          "d": "肯定不等比较（plus / moins … que）后的书面从句常带无否定意义的赘词 ne；同级比较（aussi … que）后不加赘词 ne",
+          "tag": "cn-ne-expletif-le"
+        }
+      ],
+      "tagAliases": {
+        "r0": "cn-de-plus-en-plus",
+        "r1": "cn-plus-plus",
+        "r2": "cn-gap-modifiers",
+        "r3": "cn-same-different",
+        "r4": "cn-ne-expletif-le",
+        "r5": "cn-comme-tel-que",
+        "t0": "cn-plus-plus",
+        "t1": "cn-plus-de-num",
+        "t2": "cn-comme-si",
+        "t3": "cn-same-different",
+        "t4": "cn-idioms-similes"
+      },
+      "drillPatches": [
+        { "match": "Les loyers sont de plus en plus chers dans cette ville.", "g": "cn-de-plus-en-plus" },
+        { "match": "Dans ce quartier historique, il y a de plus en plus de touristes étrangers chaque été.", "g": "cn-de-plus-en-plus" },
+        { "match": "Depuis qu'elle suit ces séances de kinésithérapie, elle marche de mieux en mieux.", "g": "cn-de-plus-en-plus" },
+        { "match": "Depuis la fermeture de la ligne ferroviaire, ce village compte de moins en moins des commerces de proximité.", "g": "cn-de-plus-en-plus" },
+        { "match": "Ce secteur innovant recrute beaucoup de jeunes ingénieurs.", "g": "cn-de-plus-en-plus" },
+        { "match": "Je suis d'autant plus déçu que j'avais beaucoup travaillé.", "g": "cn-dautant-plus" },
+        { "match": "Plus l'hiver approche, moins les journées sont longues.", "g": "cn-plus-plus" },
+        { "match": "Cette panne est d'autant plus gênante que la conférence commence dans dix minutes.", "g": "cn-dautant-plus" },
+        { "match": "Ce résultat est d'autant moins surprenant que les sondages l'avaient annoncé.", "g": "cn-dautant-plus" },
+        { "match": "Moins on consomme d'énergie fossile, moins on émet de gaz à effet de serre.", "g": "cn-plus-plus" },
+        { "match": "Cette décision est inquiétante parce que le budget n'a pas été voté.", "g": "cn-dautant-plus" },
+        { "match": "Ce modèle est bien meilleur que le précédent.", "g": "cn-gap-modifiers" },
+        { "match": "Il gagne deux fois plus que son frère.", "g": "cn-gap-modifiers" },
+        { "match": "Le réseau ferroviaire de cette région est nettement moins développé que celui de la capitale.", "g": "cn-gap-modifiers" },
+        { "match": "Cette nouvelle batterie dure deux fois plus longtemps que l'ancienne.", "g": "cn-gap-modifiers" },
+        { "match": "Cette imprimante consomme trois fois plus papier que l'ancien modèle.", "g": "cn-gap-modifiers" },
+        { "match": "Le second candidat s'exprime bien mieux à l'oral que son adversaire.", "g": "cn-gap-modifiers" },
+        { "match": "Mon opinion est très différente de la tienne.", "g": "cn-same-different" },
+        { "match": "Les symptômes de cette allergie sont très semblables à ceux d'un rhume ordinaire.", "g": "cn-same-different" },
+        { "match": "Tu te comportes comme si rien ne s'était passé hier soir.", "g": "cn-comme-si" },
+        { "match": "Ses réactions sont pareilles à celles de sa sœur aînée.", "g": "cn-same-different" },
+        { "match": "Nos deux propositions aboutissent aux mêmes conclusions que le rapport officiel.", "g": "cn-same-different", "z": "我们的两项提议得出与官方报告相同的结论。" },
+        { "match": "Le film est plus long que je ne le pensais.", "g": "cn-ne-expletif-le" },
+        { "match": "La négociation s'est révélée plus complexe que nous ne le craignions.", "g": "cn-ne-expletif-le" },
+        { "match": "La pénurie de composants a duré moins longtemps qu'on ne le redoutait au printemps.", "g": "cn-ne-expletif-le" },
+        { "match": "Les démarches administratives ont été plus longues que je ne le prévoyais pas.", "g": "cn-ne-expletif-le" },
+        { "match": "Cette conférence a été moins technique que je ne l'imaginais.", "g": "cn-ne-expletif-le" },
+        { "match": "L'entretien a été plus détendu que je pensais.", "g": "cn-ne-expletif-le" },
+        { "match": "Je l'ai retrouvée telle que je l'avais quittée.", "g": "cn-comme-tel-que" },
+        { "match": "Tout s'est passé comme je l'avais prévu.", "g": "cn-comme-tel-que" },
+        { "match": "Les statistiques de cette année sont nettement en hausse par rapport à celles de l'an dernier.", "g": "cn-compare-choice" },
+        { "match": "Ce règlement intérieur n'a rien à voir avec la version publiée en 2020.", "g": "cn-same-different" },
+        { "match": "Cette approche est tout aussi efficace que la méthode traditionnelle.", "g": "cn-tout-aussi-autant" },
+        { "match": "Regarde ces nuages noirs : on dirait que l'orage va éclater.", "g": "cn-appear-on-dirait" },
+        { "match": "Le protocole adopté en mars est identique à celui du laboratoire partenaire.", "g": "cn-same-different" },
+        { "match": "Malgré son calme apparent, l'entraîneur a l'air soucieux.", "g": "cn-appear-on-dirait" },
+        { "match": "Les événements se sont déroulés tout autrement que nous ne l'avions imaginé.", "g": "cn-compare-choice" },
+        { "match": "Des métropoles telles que Lyon, Marseille et Lille investissent massivement dans le tramway.", "g": "cn-comme-tel-que" },
+        { "match": "Pour ce déplacement professionnel, nous prendrons le train plutôt que l'avion.", "g": "cn-compare-choice" },
+        { "match": "Ce bâtiment moderne ressemble beaucoup avec celui du campus voisin.", "g": "cn-same-different" },
+        { "match": "Les petits commerçants souffrent tout aussi de cette inflation que les grandes enseignes.", "g": "cn-tout-aussi-autant" },
+        { "match": "En comparaison de l'année précédente, les exportations ont progressé de 8 %.", "g": "cn-compare-choice" },
+        { "match": "Plus je le connais, plus je l'apprécie.", "g": "cn-plus-plus" },
+        { "match": "Plus on repousse cette réforme, plus elle devient difficile à mettre en œuvre.", "g": "cn-plus-plus" },
+        { "match": "Le plus elle travaille le violoncelle, plus son jeu gagne en finesse.", "g": "cn-plus-plus" },
+        { "match": "On avance dans l'enquête. On découvre de nouvelles pistes.", "g": "cn-plus-plus" },
+        { "match": "Il y avait plus de cent personnes à la réunion.", "g": "cn-plus-de-num" },
+        { "match": "Cette opération de restauration a duré moins de trois semaines.", "g": "cn-plus-de-num" },
+        { "match": "Ce documentaire a dépassé nos attentes : il a attiré plus de deux millions de spectateurs.", "g": "cn-plus-de-num" },
+        { "match": "Les travaux de rénovation du musée ont coûté plus que quatre millions d'euros.", "g": "cn-plus-de-num" },
+        { "match": "Cette voiture hybride consomme moins que l'ancienne berline sur autoroute.", "g": "cn-plus-de-num" },
+        { "match": "Il parle comme s'il savait tout.", "g": "cn-comme-si" },
+        { "match": "Certains responsables réagissent comme si cette mesure pouvait tout régler du jour au lendemain.", "g": "cn-comme-si" },
+        { "match": "Il nous a salués froidement, comme s'il ne nous connaissait pas.", "g": "cn-comme-si" },
+        { "match": "Tu dépenses cet argent comme si tu gagnerais au loto chaque semaine.", "g": "cn-comme-si" },
+        { "match": "Il commente ce rapport. On dirait qu'il l'a écrit.", "g": "cn-comme-si" },
+        { "match": "Elle a la même voiture que moi.", "g": "cn-same-different" },
+        { "match": "Les deux candidats ont défendu les mêmes priorités que leurs prédécesseurs.", "g": "cn-same-different" },
+        { "match": "Nous avons pris exactement la même décision que le conseil municipal.", "g": "cn-same-different" },
+        { "match": "Mon collègue a eu exactement la même réaction comme la directrice.", "g": "cn-same-different" },
+        { "match": "Après cette longue marche en montagne, j'ai une faim de loup.", "g": "cn-idioms-similes" },
+        { "match": "Impossible de le convaincre de changer d'avis : il est têtu comme une mule.", "g": "cn-idioms-similes" },
+        { "match": "En se rendant compte de son erreur devant tout le jury, il est devenu rouge comme une tomate.", "g": "cn-idioms-similes" },
+        { "match": "Face aux questions insistantes des journalistes, le ministre est resté muet comme une carpe.", "g": "cn-idioms-similes" },
+        { "match": "Les loyers augmentent de plus en plus vite dans la capitale.", "g": "cn-de-plus-en-plus" },
+        { "match": "Plus on attend, plus les billets coûtent cher.", "g": "cn-plus-plus" },
+        { "match": "Ce restaurant est bien meilleur que celui d'à côté.", "g": "cn-gap-modifiers" },
+        { "match": "Elle a le même manteau que sa sœur.", "g": "cn-same-different" },
+        { "match": "Il parle comme s'il connaissait le sujet par cœur.", "g": "cn-comme-si" },
+        { "match": "Il y avait plus de trois cents personnes au concert.", "g": "cn-plus-de-num" },
+        { "match": "La situation est plus grave qu'on ne le pense.", "g": "cn-ne-expletif-le" },
+        { "match": "Mon frère est têtu comme une mule.", "g": "cn-idioms-similes" },
+        { "match": "Ce téléphone est d'autant plus cher qu'il vient de sortir.", "g": "cn-dautant-plus" },
+        { "match": "Moins tu dors, plus tu es fatigué.", "g": "cn-plus-plus" },
+        { "match": "Ta valise est identique à la mienne.", "g": "cn-same-different" },
+        { "match": "Ce film est nettement moins bon que le premier.", "g": "cn-gap-modifiers" },
+        { "match": "Le plus je travaille, plus je progresse.", "g": "cn-plus-plus" },
+        { "match": "Il a agi comme si rien ne s'était passé.", "g": "cn-comme-si" },
+        { "match": "J'ai le même avis comme toi sur cette question.", "g": "cn-same-different" },
+        { "match": "Il travaille beaucoup, et en même temps il gagne beaucoup d'argent : les deux augmentent ensemble.", "g": "cn-plus-plus" }
       ]
     },
     "passif-autres": {
@@ -14034,6 +15162,567 @@
         { "match": "Il pleuvait ; aussi sommes-nous restés à la maison.", "g": "ri-aussi-therefore" },
         { "match": "Sans doute a-t-elle déjà fini.", "g": "ri-t-euphonique" },
         { "match": "Peut-être qu'il pleuvra ce soir.", "g": "ri-adverb-inv-basic" }
+      ]
+    },
+    "hypothese-systeme": {
+      "format": "tiered",
+      "category": "clause",
+      "intro": "法语假设体系以 {k:si} 从句的三条标准公式为骨架，并扩展到跨时间轴混合假设、各类条件连词与不用从句的精炼表达。核心层掌握 si 三大标准公式、条件 si 与间接疑问 si 的边界、两类混合假设以及虚拟式阵营条件连词；进阶层攻克条件式阵营连词、介词短语、副动词/分词同位语与 si 变体；细节层补充并列条件 si … et que …、并列条件式与句首独立愿望 Pourvu que。",
+      "motto": "条件 si 不见将来与条件式：现→将，未完→条现，愈过→条过；连词按阵营选语式",
+      "decide": [
+        "先区分是「如果」（条件 si）还是「是否」（间接疑问 si）？ → 「是否」（se demander si、ne pas savoir si）按正常时间选时态，可接将来时和条件式；「如果」进入下一步",
+        "假设的事情现实可能，还是与事实相反？ → 现实可能：si + 现在时（或已完成条件 si + 复合过去时）→ 将来时 / 现在时 / 命令式；与事实相反进入下一步",
+        "条件和结果处于同一时间，还是跨时间轴？ → 同在现在：si + 未完成过去时 → 条件式现在时；同在过去：si + 愈过去时 → 条件式过去时；过去条件导致现在结果：si + 愈过去时 → 条件式现在时；一贯特质导致过去结果：si + 未完成过去时 → 条件式过去时",
+        "不用 si，改用其他条件连词时按语式阵营选 → 虚拟式阵营：à condition que、pourvu que、à moins que (+ ne)、à supposer que、en admettant que（同主语用 à condition de / à moins de + 不定式）；条件式阵营：au cas où、dans l'hypothèse où、quand bien même（对比 même si + 直陈式）",
+        "想不用从句更凝练表达？ → 介词短语 sans / avec / en cas de / à défaut de + 名词，或副动词（en + 现在分词）/ 过去分词同位语，主句配条件式、将来时或命令式"
+      ],
+      "walk": {
+        "s": "Si l'entreprise avait investi dans la recherche il y a dix ans, elle serait aujourd'hui leader du marché, à moins que la crise n'ait tout remis en cause.",
+        "z": "如果这家企业十年前投资了研发，今天它就会是市场龙头，除非那场危机把一切都推翻了。",
+        "steps": [
+          [
+            "si 从句为什么用 avait investi？",
+            "条件发生在过去（il y a dix ans）且与事实相反 → si + 愈过去时"
+          ],
+          [
+            "主句为什么是 serait，而不是 aurait été？",
+            "结果落在现在（aujourd'hui）→ 跨时间轴混合假设：si + 愈过去时 → 条件式现在时"
+          ],
+          [
+            "à moins que 后面为什么是 ait remis？",
+            "à moins que 要求虚拟式；危机的作用发生在过去且已完成 → 虚拟式过去时 ait remis"
+          ],
+          [
+            "n'ait 里的 n' 是否定吗？",
+            "不是，是 à moins que 后可选的书面赘词 ne，不能再加 pas；意思是「除非危机推翻了一切」"
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "id": "hyp-si-three",
+          "tier": "core",
+          "group": "si 假设核心体系",
+          "h": "si 三大标准公式：现实可能、现在反事实与过去反事实",
+          "text": "条件连词 {k:si}（「如果」）的三条标准搭配按可能性与时间划分（与「条件式现在时」「愈过去时」「条件式过去时」一致）：现实可能用「{k:si} + 现在时 → 简单将来时 / 现在时（规律）/ 命令式」；与现在事实相反或可能性低用「{k:si} + 未完成过去时 → 条件式现在时」；与过去事实相反用「{k:si} + 愈过去时 → 条件式过去时」。表「如果」的条件 si 从句中不用将来时，也不用条件式（不说 *Si j'aurais su）。",
+          "formula": [
+            "现实可能：{k:si} + 现在时 → 简单将来时 / 现在时 / 命令式",
+            "现在反事实：{k:si} + 未完成过去时 → 条件式现在时",
+            "过去反事实：{k:si} + 愈过去时 → 条件式过去时"
+          ],
+          "ex": [
+            [
+              "{k:Si} tu {v:viens} demain, on {v:ira} au cinéma.",
+              "如果你明天来，我们就去看电影。",
+              "现实可能：si + 现在时 → 简单将来时"
+            ],
+            [
+              "{k:Si} j'{v:avais} le temps, je {v:voyagerais} davantage.",
+              "要是我有时间，我会多去旅行。",
+              "现在假设：si + 未完成过去时 → 条件式现在时"
+            ],
+            [
+              "{k:Si} nous {v:étions partis} plus tôt, nous {v:aurions pris} le train de 8 h.",
+              "要是我们早点出发，就能赶上 8 点的火车了。",
+              "过去反事实：si + 愈过去时 → 条件式过去时"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-si-indirect-q",
+          "tier": "core",
+          "group": "si 假设核心体系",
+          "h": "条件 si（「如果」）vs 间接疑问 si（「是否」）",
+          "text": "不用将来时和条件式这条限制仅适用于表示「如果」的条件连词 {k:si}。若 {k:si} 跟在 se demander、ne pas savoir、ignorer、demander 等动词后引导间接疑问句、意思是「是否」，则按真实时间关系正常使用将来时、先将来时或条件式（口径与「先将来时」「条件式过去时」一致）。",
+          "formula": [
+            "条件「如果」：{k:si} + 现在 / 未完 / 愈过（不用将来时 / 条件式）",
+            "间接疑问「是否」：se demander / ne pas savoir {k:si} + 可接将来时 / 条件式"
+          ],
+          "ex": [
+            [
+              "Personne ne sait {k:si} le festival {v:aura} lieu cet été.",
+              "还没人知道艺术节今年夏天是否举办。",
+              "间接疑问「是否」→ 可用将来时 aura"
+            ],
+            [
+              "Il m'a demandé {k:si} je {v:viendrais} le lendemain.",
+              "他问我第二天会不会去。",
+              "间接疑问「是否」→ 可用条件式 viendrais"
+            ],
+            [
+              "{k:S'}il {v:fait} beau demain, nous {v:irons} au parc.",
+              "如果明天天气好，我们就去公园。",
+              "条件「如果」→ 用现在时 fait，不用 fera"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-mixed-tenses",
+          "tier": "core",
+          "group": "si 假设核心体系",
+          "h": "跨时间轴两类混合假设：过去因→现在果 / 一贯特质→过去果",
+          "text": "当条件和结果不在同一时间轴上时，从句与主句各自按所属时间选用时态（与「条件式过去时」「愈过去时」一致）：过去的反事实条件影响到现在的处境（常带 aujourd'hui、maintenant），用「{k:si} + 愈过去时 → 条件式现在时」；某种一贯的性格、状态或能力导致过去那次具体后果，用「{k:si} + 未完成过去时 → 条件式过去时」。",
+          "formula": [
+            "过去条件 → 现在结果：{k:si} + 愈过去时 → 条件式现在时",
+            "一贯特质 → 过去结果：{k:si} + 未完成过去时 → 条件式过去时"
+          ],
+          "ex": [
+            [
+              "{k:Si} j'{v:avais accepté} ce poste, je {v:vivrais} à Montréal aujourd'hui.",
+              "如果当初我接受了那个职位，如今就住在蒙特利尔。",
+              "过去条件（愈过去时）→ 现在结果（条件式现在时）"
+            ],
+            [
+              "{k:Si} elle {v:était} plus prudente, elle n'{v:aurait} pas eu cet accident.",
+              "她要是一向更谨慎些，就不会出那次事故了。",
+              "一贯特质（未完成过去时）→ 过去结果（条件式过去时）"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-conjs-subj",
+          "tier": "core",
+          "group": "条件连词与精炼结构",
+          "h": "虚拟式阵营条件连词：à condition que、pourvu que、à moins que、à supposer que",
+          "text": "把条件当作前提要求、排除条件或姑且设想的连词后接虚拟式（与「条件式过去时」一致）：{k:à condition que}（前提是）、{k:pourvu que}（只要）、{k:à moins que}（除非，书面常带不表否定的可选赘词 {k:ne}，不可补 pas）、{k:à supposer que} / {k:en admettant que}（假定、姑且承认）、{k:pour peu que}（只要稍微）。前后主语相同时，à condition que 改用 {k:à condition de} + 不定式，à moins que 改用 {k:à moins de} + 不定式。",
+          "formula": [
+            "异主语：{k:à condition que} / {k:pourvu que} / {k:à moins que} (+ {k:ne}) / {k:à supposer que} + 虚拟式",
+            "同主语：{k:à condition de} / {k:à moins de} + 不定式"
+          ],
+          "ex": [
+            [
+              "Je te prête ma voiture {k:à condition que} tu me la {v:rendes} demain.",
+              "我把车借给你，条件是你明天还我。",
+              "à condition que + 虚拟式 rendes"
+            ],
+            [
+              "Nous partirons à huit heures, {k:à moins qu'}il {k:ne} {v:pleuve}.",
+              "我们八点出发，除非下雨。",
+              "à moins que + 赘词 ne + 虚拟式，不加 pas"
+            ],
+            [
+              "{k:En admettant que} le projet {v:soit} voté, les travaux débuteront en mai.",
+              "姑且假定项目获批，工程将于五月开工。",
+              "en admettant que + 虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-conjs-cond",
+          "tier": "advanced",
+          "group": "条件连词与精炼结构",
+          "h": "条件式阵营连词：au cas où、dans l'hypothèse où、quand bien même",
+          "text": "表示防备或极端设想的连词 {k:au cas où}（万一）、{k:dans l'hypothèse où}（假如、在……的假设下）以及书面让步假设 {k:quand bien même}（即使、就算）后面按规范接条件式（现在时或过去时），不接虚拟式（口径与「条件式现在时」「条件式过去时」一致）。注意区分同义的 {k:même si}，même si 接直陈式，不接条件式或虚拟式。",
+          "formula": [
+            "{k:au cas où} / {k:dans l'hypothèse où} / {k:quand bien même} + 条件式（不接虚拟式）",
+            "对比：{k:même si} + 直陈式"
+          ],
+          "ex": [
+            [
+              "{k:Au cas où} tu {v:aurais} besoin d'aide, appelle-moi.",
+              "万一你需要帮忙，就给我打电话。",
+              "au cas où + 条件式现在时 aurais"
+            ],
+            [
+              "{k:Dans l'hypothèse où} le vol {v:serait} annulé, la compagnie rembourse le billet.",
+              "假如航班取消，航空公司退还票款。",
+              "dans l'hypothèse où + 条件式"
+            ],
+            [
+              "{k:Quand bien même} il s'{v:excuserait}, elle ne lui pardonnerait pas.",
+              "就算他道歉，她也不会原谅他。",
+              "quand bien même + 条件式"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-no-clause-prep",
+          "tier": "advanced",
+          "group": "条件连词与精炼结构",
+          "h": "不用从句的假设（介词短语）：sans、avec、en cas de、à défaut de",
+          "text": "法语常把完整 si 从句压缩成介词短语（与「条件式现在时」「条件式过去时」一致）：{p:sans} + 名词或代词（「要是没有……」）、{p:avec} + 名词（「要是有……」）、{p:à ta / votre place}（「换作是我」）常配条件式主句；{p:en cas de} + 无冠词名词（「如遇……」）和 {p:à défaut de} + 名词（「若没有……」）常见于告示与公文，常配命令式、现在时或将来时。",
+          "formula": [
+            "{p:sans} / {p:avec} + 名词 → 条件式主句",
+            "{p:en cas de} / {p:à défaut de} + 名词 → 命令式 / 将来时 / 条件式"
+          ],
+          "ex": [
+            [
+              "{p:Sans} ton aide, je n'{v:aurais} pas terminé ce mémoire.",
+              "要不是你帮忙，我完不成这篇论文。",
+              "sans + 名词替代否定过去条件"
+            ],
+            [
+              "{p:En cas de} panne, {v:appelez} ce numéro.",
+              "如遇故障，请拨打这个号码。",
+              "en cas de + 无冠词名词 + 命令式"
+            ],
+            [
+              "{p:À défaut de} train direct, {v:prenez} la correspondance à Dijon.",
+              "若没有直达车，就在第戎换乘。",
+              "à défaut de + 无冠词名词"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-no-clause-participle",
+          "tier": "advanced",
+          "group": "条件连词与精炼结构",
+          "h": "不用从句的假设（非谓语）：副动词与句首过去分词 / 形容词同位语",
+          "text": "当条件与结果的主语相同时，可用副动词（{k:en} + 现在分词，呼应「副动词」）或置于句首的过去分词 / 形容词同位语紧凑替代 si 从句，主句使用条件式或简单将来时。",
+          "formula": [
+            "{k:En} + 现在分词 , 主句条件式 / 将来时（同主语）",
+            "句首过去分词 / 形容词 , 主句条件式（同位语表条件）"
+          ],
+          "ex": [
+            [
+              "{k:En} {v:partant} plus tôt, tu {v:éviterais} les embouteillages.",
+              "早点出发的话，你就能避开堵车。",
+              "副动词 en partant 替代 si tu partais"
+            ],
+            [
+              "Mieux {v:organisé}, ce projet {v:aurait réussi}.",
+              "要是组织得更好些，这个项目本可以成功。",
+              "句首过去分词同位语替代过去假设从句"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-si-variants",
+          "tier": "advanced",
+          "group": "条件连词与精炼结构",
+          "h": "si 常见变体与替代连接词：si + 复合过去时、Et si + 未完成、sinon / autrement",
+          "text": "除三条基本公式外，日常和写作还有三组高频变体：{k:si} + 复合过去时表示「如果已经完成某事」，主句配现在时、将来时或命令式（呼应「先将来时」）；疑问句「{k:Et si} + 主语 + 未完成过去时 ?」用来轻松提建议（呼应「条件式现在时」）；{k:sinon} / {k:autrement}（「否则」）放在后半句引出反面后果。",
+          "formula": [
+            "已完成条件：{k:si} + 复合过去时 → 现在时 / 将来时 / 命令式",
+            "提建议：{k:Et si} + 主语 + 未完成过去时 … ? · 反面后果：{k:sinon} / {k:autrement}"
+          ],
+          "ex": [
+            [
+              "{k:Si} tu {v:as fini} tes exercices, tu peux sortir.",
+              "如果你做完练习了，可以出去。",
+              "si + 复合过去时表已完成开放条件"
+            ],
+            [
+              "{k:Et si} on {v:allait} au cinéma ce soir ?",
+              "要不咱们今晚去看电影怎么样？",
+              "Et si + 未完成过去时提建议"
+            ],
+            [
+              "Dépêche-toi, {k:sinon} tu {v:vas} rater le train.",
+              "快点儿，否则你会赶不上火车。",
+              "sinon 引出不照做的反面后果"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-si-et-que",
+          "tier": "detail",
+          "group": "书面与特殊假设句型",
+          "h": "并列条件从句：si … et que …（书面多接虚拟式，不可用条件式）",
+          "text": "两个条件从句并列时，重复写两个 si 后都接直陈式（Si tu viens et s'il fait beau…）；在书面语中，第二个从句常省去重复的 si，改用 {k:et que} 引出，传统书面规范后接虚拟式，现代法语中也常见直陈式，但不可用条件式（与「条件式过去时」口径完全一致）。",
+          "formula": [
+            "{k:Si} + 直陈式 {k:et que} + 虚拟式（现代亦见直陈式，不用条件式）, 主句"
+          ],
+          "ex": [
+            [
+              "{k:Si} tu passes à Lyon {k:et que} tu {v:aies} du temps, appelle-moi.",
+              "如果你路过里昂且有空，给我打个电话。",
+              "第二个条件改用 et que，书面配虚拟式 aies"
+            ],
+            [
+              "{k:S'}il fait beau {k:et que} nous {v:soyons} en forme, nous irons marcher.",
+              "要是天气好而且我们状态不错，就去徒步。",
+              "et que + 虚拟式 soyons"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-juxtaposed-cond",
+          "tier": "detail",
+          "group": "书面与特殊假设句型",
+          "h": "并列条件式假设 与 à + 不定式",
+          "text": "口语与生动叙述中，可以把两个条件式分句直接并列，前一句充当假设、后一句表结果，无需写 si（Tu me le demanderais, je refuserais）。固定结构「{p:à} + 不定式」也常表假设条件，如 À l'entendre, on croirait…（「听他这么说，人家还以为……」）。",
+          "formula": [
+            "分句 1（条件式）, 分句 2（条件式）· {p:À} + 不定式 , 主句条件式"
+          ],
+          "ex": [
+            [
+              "Tu me le {v:demanderais}, je {v:refuserais} quand même.",
+              "就算你求我，我还是会拒绝。",
+              "两个条件式并列，前句隐含假设"
+            ],
+            [
+              "{p:À} l'{v:entendre}, on {v:croirait} qu'il connaît le dossier par cœur.",
+              "听他那口气，人家还以为他对材料烂熟于心。",
+              "à + 不定式表假设条件"
+            ]
+          ]
+        },
+        {
+          "id": "hyp-pourvu-que-wish",
+          "tier": "detail",
+          "group": "书面与特殊假设句型",
+          "h": "句首独立感叹愿望：Pourvu que + 虚拟式 !",
+          "text": "{k:Pourvu que} 除在句中引导「只要」的条件从句外，还能单独置于句首构成感叹句「{k:Pourvu que} + 虚拟式 !」，表示说话人的殷切期盼（「但愿……！」）。",
+          "formula": [
+            "{k:Pourvu que} + 虚拟式 !（「但愿……！」）"
+          ],
+          "ex": [
+            [
+              "{k:Pourvu qu'}il {v:fasse} beau demain !",
+              "但愿明天天气晴朗！",
+              "句首独立 Pourvu que + 虚拟式 fasse"
+            ],
+            [
+              "{k:Pourvu que} le train {v:arrive} à l'heure !",
+              "但愿火车准点到达！",
+              "表达愿望的独立虚拟式感叹句"
+            ]
+          ]
+        }
+      ],
+      "traps": [],
+      "tables": [
+        {
+          "title": "si 假设句时态搭配速查表",
+          "role": "quickref",
+          "caption": "三条标准公式 + 两类混合假设",
+          "headers": [
+            "类型",
+            "si 从句",
+            "主句",
+            "例句"
+          ],
+          "rows": [
+            [
+              "现实可能",
+              "现在时",
+              "将来时 / 现在时 / 命令式",
+              "{k:Si} tu {v:veux}, on {v:partira} demain."
+            ],
+            [
+              "现在不真实",
+              "未完成过去时",
+              "条件式现在时",
+              "{k:Si} j'{v:étais} riche, j'{v:achèterais} une maison."
+            ],
+            [
+              "过去反事实",
+              "愈过去时",
+              "条件式过去时",
+              "{k:Si} tu {v:avais travaillé}, tu {v:aurais réussi}."
+            ],
+            [
+              "混合：过去因 → 现在果",
+              "愈过去时",
+              "条件式现在时",
+              "{k:Si} j'{v:avais étudié} le droit, je {v:serais} avocat aujourd'hui."
+            ],
+            [
+              "混合：一贯特质 → 过去果",
+              "未完成过去时",
+              "条件式过去时",
+              "{k:Si} j'{v:étais} moins distrait, je n'{v:aurais} pas {v:oublié} mes clés."
+            ]
+          ],
+          "note": "表示「如果」的 si 从句不用将来时与条件式；si 仅在 il / ils 前省音为 s'，在 elle / on 前不省。"
+        },
+        {
+          "title": "条件与假设连词语式分工表",
+          "tag": "hyp-conjs-subj",
+          "headers": [
+            "连接词 / 介词",
+            "意思",
+            "后接",
+            "例句"
+          ],
+          "rows": [
+            [
+              "{k:si}",
+              "如果",
+              "直陈式（不接将来 / 条件）",
+              "{k:Si} tu {v:pars}, préviens-moi."
+            ],
+            [
+              "{k:même si}",
+              "即使",
+              "直陈式",
+              "{k:Même si} tu {v:insistes}, je refuserai."
+            ],
+            [
+              "{k:à condition que}",
+              "只要、前提是",
+              "虚拟式",
+              "{k:à condition qu'}il {v:fasse} beau"
+            ],
+            [
+              "{k:pourvu que}",
+              "只要",
+              "虚拟式",
+              "{k:pourvu que} tu {v:sois} là"
+            ],
+            [
+              "{k:à moins que}",
+              "除非",
+              "虚拟式（+ 可选赘词 ne）",
+              "{k:à moins qu'}il {k:ne} {v:soit} trop tard"
+            ],
+            [
+              "{k:à supposer que} / {k:en admettant que}",
+              "假定",
+              "虚拟式",
+              "{k:À supposer qu'}il {v:accepte}…"
+            ],
+            [
+              "{k:au cas où}",
+              "万一",
+              "条件式",
+              "{k:au cas où} il {v:pleuvrait}"
+            ],
+            [
+              "{k:dans l'hypothèse où}",
+              "假如",
+              "条件式",
+              "{k:dans l'hypothèse où} le projet {v:échouerait}"
+            ],
+            [
+              "{k:quand bien même}",
+              "即使（书面）",
+              "条件式",
+              "{k:Quand bien même} il {v:viendrait}, …"
+            ],
+            [
+              "{p:en cas de} / {p:sans} / {p:avec}",
+              "遇到 / 没有 / 有了",
+              "名词",
+              "{p:sans} ton aide, je {v:serais} perdu"
+            ]
+          ]
+        }
+      ],
+      "pitfalls": [
+        {
+          "wrong": "Si j'aurais su, je serais venu.",
+          "right": "{k:Si} j'{v:avais su}, je {v:serais venu}.",
+          "why": "受主句条件式或「如果我早会……」直译影响，在条件 si 后也用了条件式。表示「如果」的 si 从句用愈过去时，条件式留在主句。",
+          "tag": "hyp-si-three"
+        },
+        {
+          "wrong": "Si demain il fera beau, nous irons au lac.",
+          "right": "{k:Si} demain il {v:fait} beau, nous {v:irons} au lac.",
+          "why": "看到 demain 就给条件 si 配了将来时。表「如果」的 si 后不用将来时，改用直陈式现在时；表「是否」的间接疑问 si 才可接将来时。",
+          "tag": "hyp-si-indirect-q"
+        },
+        {
+          "wrong": "Au cas où il pleuve, prends ton parapluie.",
+          "right": "{k:Au cas où} il {v:pleuvrait}, prends ton parapluie.",
+          "why": "因为「万一」带有不确定意味就选了虚拟式。au cas où、dans l'hypothèse où、quand bien même 按规范接条件式。",
+          "tag": "hyp-conjs-cond"
+        },
+        {
+          "wrong": "Je viendrai à moins qu'il ne pleuve pas.",
+          "right": "Je viendrai {k:à moins qu'}il {k:ne} {v:pleuve}.",
+          "why": "把 à moins que 后的书面赘词 ne 当成否定并补了 pas，导致意思变成「除非不下雨」。赘词 ne 不表否定，删去 pas 即可。",
+          "tag": "hyp-conjs-subj"
+        },
+        {
+          "wrong": "Si tu as le temps et que tu voudrais venir, appelle-moi.",
+          "right": "{k:Si} tu as le temps {k:et que} tu {v:veuilles} venir, appelle-moi.",
+          "why": "用 que 代替第二个 si 后误接了条件式。et que 替代 si 时不可用条件式，传统书面配虚拟式（现代也见直陈式 et que tu veux）。",
+          "tag": "hyp-si-et-que"
+        }
+      ],
+      "pairs": [
+        {
+          "a": "Si j'avais le temps, je t'aiderais.",
+          "b": "Si j'avais eu le temps, je t'aurais aidé.",
+          "d": "前句说现在没时间、现在帮不了；后句说过去没时间、当时没帮上",
+          "tag": "hyp-si-three"
+        },
+        {
+          "a": "Je me demande s'il viendra.",
+          "b": "S'il vient, je partirai.",
+          "d": "前句 si 是「是否」（间接疑问），可接将来时；后句 si 是「如果」（条件），用现在时",
+          "tag": "hyp-si-indirect-q"
+        },
+        {
+          "a": "Au cas où il pleuvrait, prends un parapluie.",
+          "b": "À condition qu'il fasse beau, nous sortirons.",
+          "d": "au cas où 属于条件式阵营（pleuvrait）；à condition que 属于虚拟式阵营（fasse）",
+          "tag": "hyp-conjs-cond"
+        },
+        {
+          "a": "Si j'avais fait médecine, je serais médecin aujourd'hui.",
+          "b": "Si j'avais fait médecine, j'aurais eu une vie très différente.",
+          "d": "结果落在现在用条件式现在时（混合假设）；结果也在过去用条件式过去时",
+          "tag": "hyp-mixed-tenses"
+        }
+      ],
+      "tagAliases": {
+        "r0": "hyp-si-three",
+        "r1": "hyp-mixed-tenses",
+        "r2": "hyp-conjs-subj",
+        "r3": "hyp-no-clause-prep",
+        "t0": "hyp-si-indirect-q",
+        "t1": "hyp-conjs-cond",
+        "t2": "hyp-conjs-subj",
+        "t3": "hyp-si-et-que"
+      },
+      "drillPatches": [
+        { "match": "Si tu pars maintenant, tu attraperas le dernier train.", "g": "hyp-si-three" },
+        { "match": "Si nous avions plus de temps, nous visiterions aussi la Bretagne.", "g": "hyp-si-three" },
+        { "match": "Si elle avait su la vérité, elle n'aurait jamais signé ce contrat.", "g": "hyp-si-three" },
+        { "match": "Si j'avais accepté ce poste à Montréal, je vivrais aujourd'hui au Canada.", "g": "hyp-mixed-tenses" },
+        { "match": "Si elle n'était pas si timide, elle aurait pris la parole hier en réunion.", "g": "hyp-mixed-tenses" },
+        { "match": "Si tu avais écouté mes conseils, tu ne serais pas dans cette situation maintenant.", "g": "hyp-mixed-tenses" },
+        { "match": "Je vous prête ma voiture à condition que vous me la rendiez avant dimanche.", "g": "hyp-conjs-subj" },
+        { "match": "Au cas où il pleuvrait demain, la fête aurait lieu dans le gymnase.", "g": "hyp-conjs-cond" },
+        { "match": "Nous partirons demain matin, à moins qu'il ne neige pendant la nuit.", "g": "hyp-conjs-subj" },
+        { "match": "Sans ton aide, je n'aurais jamais terminé ce mémoire à temps.", "g": "hyp-no-clause-prep" },
+        { "match": "En cas d'incendie, utilisez les escaliers et non l'ascenseur.", "g": "hyp-no-clause-prep" },
+        { "match": "En travaillant un peu plus régulièrement, tu réussirais sans difficulté.", "g": "hyp-no-clause-participle" },
+        { "match": "Personne ne sait encore si le festival aura lieu l'été prochain.", "g": "hyp-si-indirect-q" },
+        { "match": "Il m'a demandé si je viendrais à la soirée du lendemain.", "g": "hyp-si-indirect-q" },
+        { "match": "Je ne sais pas si elle accepterait une telle proposition.", "g": "hyp-si-indirect-q" },
+        { "match": "Au cas où vous auriez besoin d'aide, appelez ce numéro.", "g": "hyp-conjs-cond" },
+        { "match": "Quand bien même il insisterait, je ne changerais pas d'avis.", "g": "hyp-conjs-cond" },
+        { "match": "Prends un parapluie au cas où il pleuvrait cet après-midi.", "g": "hyp-conjs-cond" },
+        { "match": "Je te rejoindrai à 20 heures, à moins que mon train n'ait du retard.", "g": "hyp-conjs-subj" },
+        { "match": "Nous signerons l'accord demain, à moins que la direction ne change d'avis.", "g": "hyp-conjs-subj" },
+        { "match": "Si tu passes à Lyon et que tu aies un peu de temps, viens nous voir.", "g": "hyp-si-et-que" },
+        { "match": "S'il fait beau demain et que nous soyons en forme, nous monterons au sommet.", "g": "hyp-si-et-que" },
+        { "match": "Si j'étais à ta place, je refuserais cette offre.", "g": "hyp-si-three" },
+        { "match": "S'il avait plu cette nuit, la route serait glissante maintenant.", "g": "hyp-mixed-tenses" },
+        { "match": "Je viendrai à ta fête pourvu que tu fasses des crêpes.", "g": "hyp-conjs-subj" },
+        { "match": "À défaut de train direct, prenez la correspondance à Dijon.", "g": "hyp-no-clause-prep" },
+        { "match": "Je ne sais pas encore si je pourrai venir demain soir.", "g": "hyp-si-indirect-q" },
+        { "match": "Quand bien même tu me supplierais, je ne te prêterais pas ma moto.", "g": "hyp-conjs-cond" },
+        { "match": "Je t'appellerai ce soir, à moins que tu ne sois trop occupée.", "g": "hyp-conjs-subj" },
+        { "match": "Si vous arrivez en avance et que la salle soit fermée, attendez à l'accueil.", "g": "hyp-si-et-que" },
+        { "match": "Si j'aurais plus de temps libre, j'apprendrais le piano.", "g": "hyp-si-three" },
+        { "match": "Si tu avais révisé sérieusement, tu serais plus serein aujourd'hui.", "g": "hyp-mixed-tenses" },
+        { "match": "Je te prête ce livre à condition que tu me le rends la semaine prochaine.", "g": "hyp-conjs-subj" },
+        { "match": "En cas de besoin, n'hésitez pas à me contacter.", "g": "hyp-no-clause-prep" },
+        { "match": "Je me demande si elle viendra à la réunion de demain.", "g": "hyp-si-indirect-q" },
+        { "match": "Si demain il fera beau, nous irons pique-niquer au bord du lac.", "g": "hyp-si-indirect-q" },
+        { "match": "Au cas où le vol soit annulé, la compagnie vous proposera un autre billet.", "g": "hyp-conjs-cond" },
+        { "match": "Quand bien même il aurait raison, il devrait s'excuser pour le ton employé.", "g": "hyp-conjs-cond" },
+        { "match": "Nous lancerons la campagne lundi, à moins que le client ne s'y oppose pas.", "g": "hyp-conjs-subj" },
+        { "match": "Si le colis arrive abîmé et que vous vouliez le renvoyer, contactez le service client.", "g": "hyp-si-et-que" },
+        { "match": "Je n'ai pas d'argent, donc je ne pars pas en vacances.", "g": "hyp-si-three" },
+        { "match": "Il n'a pas fait ses études de médecine ; aujourd'hui, il n'est pas médecin.", "g": "hyp-mixed-tenses" },
+        { "match": "Tu peux sortir ce soir, mais seulement si tu rentres avant minuit.", "g": "hyp-conjs-subj" },
+        { "match": "Si tu n'avais pas eu ton GPS, tu te serais perdu.", "g": "hyp-no-clause-prep" },
+        { "match": "Si on part tôt, on évitera les bouchons.", "g": "hyp-no-clause-participle" },
+        { "match": "S'il arrive que tu sois en retard, préviens-moi.", "g": "hyp-conjs-cond" },
+        { "match": "Si tu as faim et si tu veux manger, il y a du gâteau dans le frigo.", "g": "hyp-si-et-que" },
+        { "match": "Si j'avais su, je serais venu plus tôt.", "g": "hyp-si-three" },
+        { "match": "Si Léa avait pris ce train, elle serait à Paris maintenant.", "g": "hyp-mixed-tenses" },
+        { "match": "Je viendrai à condition que tu m'attendes.", "g": "hyp-conjs-subj" },
+        { "match": "En cas de panne, appelez ce numéro.", "g": "hyp-no-clause-prep" },
+        { "match": "Je me demande s'il viendra demain.", "g": "hyp-si-indirect-q" },
+        { "match": "Nous sortirons à moins qu'il ne pleuve.", "g": "hyp-conjs-subj" },
+        { "match": "Si tu viens et que tu sois libre, appelle-moi.", "g": "hyp-si-et-que" }
       ]
     }
   }
