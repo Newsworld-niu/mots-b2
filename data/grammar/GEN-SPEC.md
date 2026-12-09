@@ -160,7 +160,7 @@
 
 - `format: "tiered"` 时 `rules` / `traps` 整体替换原点的内容，同时清空基线原点（含 `new-points.json`）自带的 `tables` / `pitfalls` / `exceptions` / `pairs`（构建仍按原点条数核对 `tagAliases`），**不能**同时用 `rulesPatch`、`appendRules`、`trapsPatch`、`appendTraps`，也不能把同一个 tiered 点拆分到多个 `enrich/*.json` 文件中。
 - `fromConjVerbs`：列出不定式，构建从 `public/atlas/conj.json` 按不定式（不是按键名：pouvoir 的键是 `pouvoir-v`）取现在时六个人称，生成表头「动词 / je / j' / tu / il / elle / on / nous / vous / ils / elles」和每个动词一行；给了 `fromConjVerbs` 就不要再写 `headers` / `rows`。
-- `drillPatches`：给题库里该点的题改标签、标层、修中文或剔除。每条用 `match`（题目句子 `s`，句型转换题也可以匹配 `q`）或 `id`（`drillId`）定位，同一句子有多个空时再加 `b`；**每条补丁必须恰好命中一道题**，同一道题只能被补一次。可改的只有 `g`、`tier`、`z`，或 `"drop": true` 剔除（超纲、半截句子）。题目的句子和空位不变，所以题目 id 不变，学习者的跳过记录照常有效。
+- `drillPatches`：给题库里该点的题改标签、标层、修中文、改解析/提示或剔除。每条用 `match`（题目句子 `s`，句型转换题也可以匹配 `q`）或 `id`（`drillId`）定位，同一句子有多个空时再加 `b`；**每条补丁必须恰好命中一道题**，同一道题只能被补一次。可改的只有 `g`、`tier`、`z`、`y`（答后解析）、`h`（题前提示）、`e`（仅选择题 `k:"c"`，按原题已有干扰项键部分覆盖选项说明；原 `drills.json` 的 `x` 在构建态已编译为 `o`/`e`），或 `"drop": true` 剔除（超纲、半截句子，不能与任何修改字段同用）。题目的句子和空位不变，所以题目 id 不变，学习者的跳过记录照常有效。
 - `drillPatches` 只能用在分层格式的点上；补丁在「每点自动题上限」之后执行。
 
 ## 5. 富结构字段

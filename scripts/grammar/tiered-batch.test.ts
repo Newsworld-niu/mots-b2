@@ -5942,3 +5942,204 @@ test("clause (Batch 9) quality guards: 66/66 all tiered, zero absolute wording, 
   assert.ok(cpEtQue.includes("虚拟式") && cpEtQue.includes("直陈式") && cpEtQue.includes("条件式"));
   assert.ok(hypEtQue.includes("虚拟式") && hypEtQue.includes("直陈式") && hypEtQue.includes("条件式"));
 });
+
+test("drillPatches explanation & hint fixes: 8 grammar points align with softened tiered rules", () => {
+  const findDrill = (pid: string, match: string) => {
+    const found = pointOf(pid).drills.find((d) => d.s === match || (d.k === "x" && d.q === match));
+    assert.ok(found, `${pid}: missing drill « ${match} »`);
+    return found;
+  };
+  const choiceE = (pid: string, match: string, key: string): string => {
+    const d = findDrill(pid, match);
+    assert.equal(d.k, "c", `${pid}: expected choice drill for « ${match} »`);
+    assert.ok(d.e && Object.hasOwn(d.e, key), `${pid}: missing e[${key}] on « ${match} »`);
+    return d.e[key];
+  };
+
+  // 1. temps-expr (te-ref-plus-tard): explicit 2 + 5 sibling drills
+  {
+    const d52 = findDrill("temps-expr", "Les épreuves du concours auront lieu dans quatre mois et les résultats seront publiés dans trois semaines.");
+    assert.match(d52.y, /通常从说话此刻算起/);
+    assert.match(d52.y, /通常不用 dans/);
+    assert.doesNotMatch(d52.y, /只从「?现在」?/);
+
+    const s50 = "Elle a passé l'entretien le 10 mars et a reçu la réponse positive deux jours après.";
+    assert.match(findDrill("temps-expr", s50).y, /通常不用 dans/);
+    assert.match(choiceE("temps-expr", s50, "dans deux jours"), /通常从说话此刻往后推/);
+    assert.match(choiceE("temps-expr", s50, "dans deux jours"), /通常不用 dans/);
+
+    const s48 = "Il est arrivé à midi et il est reparti deux heures plus tard.";
+    assert.match(findDrill("temps-expr", s48).y, /通常不用 dans/);
+    assert.match(choiceE("temps-expr", s48, "dans deux heures"), /通常从说话此刻往后推/);
+
+    const s49 = "Le chantier débutera dans six mois et le musée rouvrira trois mois plus tard.";
+    assert.match(findDrill("temps-expr", s49).y, /通常不用 dans/);
+    assert.match(choiceE("temps-expr", s49, "dans trois mois"), /通常从说话此刻往后推/);
+
+    const d51 = findDrill("temps-expr", "Le roman a été publié en 2020 et son adaptation au cinéma est sortie deux ans plus tard.");
+    assert.match(d51.h, /通常不用 dans/);
+    assert.doesNotMatch(d51.h, /不能用 dans/);
+    assert.match(d51.y, /通常不用 dans/);
+
+    const d53 = findDrill("temps-expr", "Nous nous sommes rencontrés en juillet et nous avons emménagé ensemble un an plus tard.");
+    assert.match(d53.y, /通常不用 dans/);
+
+    const s74 = "Elle a déposé son dossier lundi et elle a reçu la réponse trois jours plus tard.";
+    assert.match(findDrill("temps-expr", s74).y, /通常不用 dans/);
+    assert.match(choiceE("temps-expr", s74, "dans"), /通常从说话此刻算起/);
+  }
+
+  // 2. registre-inversion: explicit #32 + 2 ri-aussi-therefore siblings (no whole-point "要求倒装" scan)
+  {
+    const d32 = findDrill("registre-inversion", "À peine il était sorti qu'il se mit à pleuvoir.");
+    assert.ok(d32.y.includes("书面语与考试规范"), `registre-inversion #32 y missing register scope: ${d32.y}`);
+    assert.ok(d32.y.includes("口语里可不倒装"), `registre-inversion #32 y missing spoken allowance: ${d32.y}`);
+
+    const d34 = findDrill("registre-inversion", "La salle était trop petite ; aussi nous avons déplacé la conférence.");
+    assert.ok(d34.y.includes("正式书面语与考试规范"), `registre-inversion #34 y missing register scope: ${d34.y}`);
+
+    const s12 = "Le train était annulé ; aussi avons-nous pris un taxi.";
+    assert.ok(findDrill("registre-inversion", s12).y.includes("正式书面语与考试规范"));
+    assert.ok(choiceE("registre-inversion", s12, "aussi nous avons").includes("正式书面语与考试规范"));
+
+    // À peine c / o siblings: y scoped to written / exam norm (same 口径 as #32); answers untouched
+    const cPeine = findDrill("registre-inversion", "À peine était-il arrivé que le téléphone a sonné.");
+    assert.equal(cPeine.k, "c");
+    assert.equal(cPeine.y, "书面语与考试规范中，句首 À peine 要求主谓倒装：À peine était-il arrivé que…（arriver 用 être；口语里可不倒装）");
+    const oPeine = findDrill("registre-inversion", "À peine était-il sorti qu'il se mit à pleuvoir.");
+    assert.equal(oPeine.k, "o");
+    assert.equal(oPeine.y, "书面语与考试规范中，句首 À peine 后主谓倒装（était-il sorti），que 引出紧接着发生的事（口语里可不倒装）");
+  }
+
+  // 3. opposition-concession: explicit 3 drills only (never whole-point scan, preserving Quoiqu'il soit déjà minuit)
+  {
+    const e63 = choiceE("opposition-concession", "Elle a réglé le problème sans que son collègue s'en rende compte.", "ne s'en rende pas compte");
+    assert.doesNotMatch(e63, /相当于 bien que/);
+    assert.ok(e63.includes("本身已含否定意义"));
+
+    const d65 = findDrill("opposition-concession", "La mise à jour s'installe en arrière-plan sans que l'utilisateur ne perde pas ses fichiers.");
+    assert.doesNotMatch(d65.y, /相当于 bien que/);
+    assert.ok(d65.y.includes("本身已含否定意义"));
+
+    const d66 = findDrill("opposition-concession", "Elle modifie le calendrier, bien que son équipe ne le sache pas.");
+    assert.doesNotMatch(d66.y, /相当于 bien que/);
+    assert.ok(d66.y.includes("本身已含否定意义"));
+  }
+
+  // 4. passif: explicit #53, #55, #89 (both h and y)
+  {
+    const d53 = findDrill("passif", "Non, cette brochure n'a pas été réalisée par une agence : c'est nous qui avons conçu toute la mise en page.");
+    assert.ok(d53.y.includes("合语法但偏生硬"));
+    assert.doesNotMatch(d53.y, /不用 par nous/);
+
+    const d55 = findDrill("passif", "Tu aimes ce pull ? C'est moi qui l'ai tricoté l'hiver dernier.");
+    assert.ok(d55.y.includes("合语法但偏生硬"));
+    assert.doesNotMatch(d55.y, /不用 par moi/);
+
+    const d89 = findDrill("passif", "C'est moi qui ai fait ce dessin.");
+    assert.ok(d89.h.includes("优先用强调句"));
+    assert.doesNotMatch(d89.h, /不用被动/);
+    assert.ok(d89.y.includes("合语法但偏生硬"));
+    assert.doesNotMatch(d89.y, /不说 Ce dessin a été fait par moi/);
+  }
+
+  // 5. interrogation: explicit #45 + 6 siblings
+  {
+    const s45 = "Qu'est-ce qui fait ce bruit étrange dans le moteur ?";
+    const d45 = findDrill("interrogation", s45);
+    assert.doesNotMatch(d45.y, /只有一种说法/);
+    assert.ok(d45.y.includes("日常用"));
+    const e45Que = choiceE("interrogation", s45, "Que");
+    assert.ok(e45Que.includes("ce bruit") && e45Que.includes("直接宾语") && e45Que.includes("日常用"));
+
+    assert.ok(choiceE("interrogation", "Qui est-ce qui s'occupe de l'accueil des invités ?", "Que").includes("普通动词主语"));
+
+    const s44 = "Qu'est-ce qui vous a fait changer d'avis ?";
+    assert.ok(findDrill("interrogation", s44).y.includes("日常用"));
+    assert.ok(choiceE("interrogation", s44, "Qu'est-ce que").includes("日常用"));
+    assert.ok(choiceE("interrogation", s44, "Que").includes("日常用"));
+
+    assert.ok(findDrill("interrogation", "Qu'est-ce qui t'empêche de dormir cette nuit ?").y.includes("日常用"));
+    assert.ok(findDrill("interrogation", "Qu'est-ce que te dérange dans cette proposition ?").y.includes("日常用"));
+    assert.ok(findDrill("interrogation", "Qu'est-ce qui explique la hausse rapide des loyers dans ce quartier ?").y.includes("日常用"));
+    assert.ok(findDrill("interrogation", "Qu'est-ce qui t'inquiète autant ?").y.includes("日常用"));
+  }
+
+  // 6. y-en: rule yen-il-y-en-a + explicit #63 (y, j'y en achète, j'en y achète) + 5 siblings
+  {
+    const yenPt = pointOf("y-en");
+    const r7 = yenPt.rules.find((r) => r.id === "yen-il-y-en-a");
+    assert.ok(r7, "y-en: missing rule yen-il-y-en-a");
+    assert.ok(r7.text.includes("罕用拗口") && r7.text.includes("一般不说"));
+    assert.doesNotMatch(r7.text, /\*J'y en achète/);
+    assert.ok(r7.formula?.[1]?.includes("一般不连用"));
+    assert.ok(r7.ex[1]?.[2]?.includes("罕用拗口") && r7.ex[1]?.[2]?.includes("一般不说"));
+    assert.doesNotMatch(r7.ex[1]?.[2] ?? "", /\*j'y en achète/);
+    assert.equal(r7.sections?.length, 2, "yen-il-y-en-a should still derive 2 unnumbered sections");
+
+    const s63 = "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.";
+    assert.ok(findDrill("y-en", s63).y.includes("罕用拗口") && findDrill("y-en", s63).y.includes("一般不说"));
+    assert.ok(choiceE("y-en", s63, "j'y en achète").includes("罕用拗口") && choiceE("y-en", s63, "j'y en achète").includes("一般不说"));
+    assert.ok(choiceE("y-en", s63, "j'en y achète").includes("罕用拗口") && choiceE("y-en", s63, "j'en y achète").includes("一般不说"));
+
+    assert.ok(findDrill("y-en", "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux.").y.includes("日常最常见"));
+    assert.ok(findDrill("y-en", "— Il y a des places libres dans cette salle ? — Oui, il y en a encore quatre.").y.includes("日常最常见"));
+    assert.ok(findDrill("y-en", "— Il y a encore des œufs dans la boîte ? — Oui, il y en a six.").y.includes("日常最常见"));
+    assert.ok(findDrill("y-en", "Il y a trois cafés sur cette place.").y.includes("日常常见"));
+    assert.ok(findDrill("y-en", "Il y en a beaucoup dans cette région.").y.includes("日常最常见"));
+  }
+
+  // 7. pronoms-objet: explicit #58 (demoted to detail) + 6 obj-generic-ca siblings
+  {
+    const d58 = findDrill("pronoms-objet", "— Tu aimes la cuisine épicée ? — Oui, je l'aime.");
+    assert.equal(d58.tier, "detail", "pronoms-objet #58 must be demoted to detail");
+    assert.ok(d58.y.includes("合语法但不地道"));
+    assert.doesNotMatch(d58.y, /不能用 je l'aime/);
+
+    const s54 = "— Tu aimes le fromage ? — Oui, j'aime ça.";
+    assert.ok(findDrill("pronoms-objet", s54).y.includes("合语法但不地道"));
+    assert.ok(choiceE("pronoms-objet", s54, "je l'aime").includes("合语法但不地道"));
+
+    const s55 = "— Tes enfants mangent des épinards ? — Non, ils détestent ça.";
+    assert.ok(findDrill("pronoms-objet", s55).y.includes("合语法"));
+    assert.ok(choiceE("pronoms-objet", s55, "les détestent").includes("合语法但不够地道"));
+
+    const s56 = "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.";
+    assert.ok(findDrill("pronoms-objet", s56).y.includes("合语法"));
+    assert.ok(choiceE("pronoms-objet", s56, "l'adorons").includes("合语法但不够地道"));
+
+    assert.ok(findDrill("pronoms-objet", "— Tu veux du café ? — Non, merci, je n'aime pas ça.").y.includes("合语法但不地道"));
+    assert.ok(findDrill("pronoms-objet", "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.").y.includes("更自然地道"));
+    assert.ok(findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.").y.includes("合语法但不地道"));
+  }
+
+  // 8. proportion: #25 keeps a=["vivent"] and softens y
+  {
+    const d25 = findDrill("proportion", "Près de 60 % des jeunes vivent encore chez leurs parents.");
+    assert.equal(d25.k, "t");
+    assert.deepEqual(d25.a, ["vivent"]);
+    assert.doesNotMatch(d25.y, /百分比大于等于 2/);
+    assert.ok(d25.y.includes("vit") && d25.y.includes("更常用"));
+  }
+
+  // Exact zero-false-positive phrase scans across drills (h / y / e) of the affected points
+  const scanDrills = (pid: string, re: RegExp, onlyG?: string) => {
+    for (const d of pointOf(pid).drills) {
+      if (onlyG && d.g !== onlyG) continue;
+      const fields: [string, string][] = [["h", d.h], ["y", d.y]];
+      if (d.k === "c" && d.e) {
+        for (const [k, v] of Object.entries(d.e)) fields.push([`e[${k}]`, v]);
+      }
+      for (const [fname, val] of fields) {
+        assert.doesNotMatch(val, re, `${pid} (${d.g ?? "?"}) « ${d.s.slice(0, 48)} » ${fname} matched forbidden absolute phrase: ${val}`);
+      }
+    }
+  };
+  scanDrills("temps-expr", /只(能)?从「?现在」?|只从现在算起/);
+  scanDrills("temps-expr", /(?<!通常)不用 dans|不能用 dans/, "te-ref-plus-tard");
+  scanDrills("interrogation", /只有一种说法|问物作主语只(能)?用/);
+  scanDrills("y-en", /唯一(允许|常见)|固定例外|例外连用/);
+  assert.doesNotMatch(JSON.stringify(pointOf("y-en")), /\*[Jj]'y en achète/, "y-en must not mark J'y en achète with *");
+  scanDrills("passif", /不用 par (nous|moi)|人称代词时不用被动|不说 Ce dessin a été fait par moi/);
+  scanDrills("pronoms-objet", /不(能)?用 je l'aime|不用 (?:le|la|les|l')\b/);
+});

@@ -215,7 +215,7 @@ interface PointEnrichment {
   traps?: string[];
   /** Tiered points: old index tags (r0 … t3) → rule or pitfall ids. */
   tagAliases?: Record<string, string>;
-  /** Tiered points: the tag, layer or Chinese of existing drills, or drills left out (applied after the auto-drill cap). */
+  /** Tiered points: the tag, layer, Chinese, explanation (y), hint (h) or distractor notes (e) of existing drills, or drills left out (applied after the auto-drill cap). */
   drillPatches?: DrillPatch[];
   category?: GrammarPoint["category"];
   intro?: string;

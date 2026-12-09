@@ -113,7 +113,6 @@ const LOCKED_WRONG = [
   "pronoms-objet r7 *Je lui pense",
   "y-en r2 *Je n'en ai pas une",
   "y-en r3 *J'y ne vais plus",
-  "y-en r7 *J'y en achète",
   "y-en r10 *achetées",
   "y-en r11 *J'y irai",
   "y-en r11 *J'y irais",

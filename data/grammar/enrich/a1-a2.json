@@ -10685,13 +10685,13 @@
         { "match": "Mes anciens camarades de lycée vivent à l'étranger : je leur pense de temps en temps.", "g": "obj-penser-a-tonic" },
         { "match": "Ma tante adorait la peinture impressionniste : au musée, j'ai tout de suite pensé à elle.", "g": "obj-penser-a-tonic" },
         { "match": "Je pense souvent à mon frère.", "g": "obj-penser-a-tonic" },
-        { "match": "— Tu aimes le fromage ? — Oui, j'aime ça.", "g": "obj-generic-ca" },
-        { "match": "— Tes enfants mangent des épinards ? — Non, ils détestent ça.", "g": "obj-generic-ca" },
-        { "match": "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.", "g": "obj-generic-ca" },
-        { "match": "— Tu veux du café ? — Non, merci, je n'aime pas ça.", "g": "obj-generic-ca" },
-        { "match": "— Tu aimes la cuisine épicée ? — Oui, je l'aime.", "g": "obj-generic-ca" },
-        { "match": "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.", "g": "obj-generic-ca" },
-        { "match": "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.", "g": "obj-generic-ca" },
+        { "match": "— Tu aimes le fromage ? — Oui, j'aime ça.", "g": "obj-generic-ca", "y": "泛指一类食物（le fromage）时，简短答句通常在动词后用 ça（单说 je l'aime 虽合语法但不地道，易听成指某个人或具体一块） → j'aime ça", "e": { "je l'aime": "le / l' 通常指代具体某一个事物或某个人；泛指一类食物（le fromage）时单说 je l'aime 虽合语法但不地道，通常说 j'aime ça" } },
+        { "match": "— Tes enfants mangent des épinards ? — Non, ils détestent ça.", "g": "obj-generic-ca", "y": "泛指一类食物（les épinards）时，简短答句通常在动词后用 ça（单用 les détestent 虽合语法但偏指具体某份，不够地道） → détestent ça", "e": { "les détestent": "les 通常指具体提到的某几份食物；泛指「菠菜」这一类食物时单用 les détestent 虽合语法但不够地道，通常说 détestent ça" } },
+        { "match": "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.", "g": "obj-generic-ca", "y": "泛指古典音乐这一类事物时，简短答句通常在动词后用 ça（单用 l'adorons 虽合语法但偏指具体某一首乐曲，不够地道） → adorons ça", "e": { "l'adorons": "l' 通常指代某一首具体乐曲；泛指古典音乐这一类事物时单用 l'adorons 虽合语法但不够地道，通常说 adorons ça" } },
+        { "match": "— Tu veux du café ? — Non, merci, je n'aime pas ça.", "g": "obj-generic-ca", "y": "泛指一类饮品（le café）时，简短答句通常在动词后用 ça（单用 le / la / les 虽合语法但不地道） → n'aime pas ça" },
+        { "match": "— Tu aimes la cuisine épicée ? — Oui, je l'aime.", "g": "obj-generic-ca", "tier": "detail", "y": "la cuisine épicée 泛指辛辣菜肴这一类食物，简短答句里单说 je l'aime 虽合语法但不地道（容易听成喜欢某个人），更自然的说法是 j'aime ça / cela" },
+        { "match": "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.", "g": "obj-generic-ca", "y": "泛指恐怖片这一类电影时，简短答句通常在动词后用 ça（je n'aime pas ça，比单用 les 更自然地道），原句正确" },
+        { "match": "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.", "g": "obj-generic-ca", "y": "la randonnée 泛指徒步这项活动，简短答句单说 je l'aime 虽合语法但不地道，通常在动词后用 ça → Oui, j'aime ça." },
         { "match": "Amélie a acheté un manteau vert : cette couleur lui va très bien.", "g": "obj-coi-special-verbs" },
         { "match": "Tu as déjà vu la fille de Karim ? Elle lui ressemble énormément !", "g": "obj-coi-special-verbs" },
         { "match": "Nous avons emmené nos amis dans ce petit bistro : le repas leur a beaucoup plu.", "g": "obj-coi-special-verbs" },
@@ -10939,10 +10939,10 @@
           "tier": "advanced",
           "group": "命令式与连用",
           "h": "y 与 en 少连用：最常见的是 il y en a",
-          "text": "平常句子里一般避免把 y 和 en 连用在一起（例如「我在市场常买菜」拆成 J'{c:en} achète là-bas，不说 *J'y en achète）。日常最常见的连用是存在句 {c:il y en a}（这里有若干……），顺序固定是 {c:y} 在 {c:en} 前，否定写 il n'{c:y en} a pas / plus（与双代词五栏顺位一致）。",
+          "text": "平常句子里一般避免把 y 和 en 连用在一起（例如「我在市场常买菜」通常拆成 J'{c:en} achète là-bas，因为 J'y en achète 罕用拗口、日常一般不说）。日常最常见的连用是存在句 {c:il y en a}（这里有若干……），顺序固定是 {c:y} 在 {c:en} 前，否定写 il n'{c:y en} a pas / plus（与双代词五栏顺位一致）。",
           "formula": [
             "存在句连用：il {c:y en} a (+ 数量词) / il {k:n'}{c:y en} a {k:pas} / {k:plus}",
-            "普通动词不同时用 y + en → 用 {c:en} + 地点副词 là-bas"
+            "普通动词一般不连用 y + en → 用 {c:en} + 地点副词 là-bas"
           ],
           "ex": [
             [
@@ -10953,7 +10953,7 @@
             [
               "— Tu achètes des légumes au marché ? — Oui, j'{c:en} achète là-bas chaque samedi.",
               "——你在市场买蔬菜吗？——是的，我每个星期六都在那儿买。",
-              "不用 *j'y en achète，地点用 là-bas 表达"
+              "j'y en achète 罕用拗口、日常一般不说，地点改用 là-bas 表达"
             ]
           ]
         },
@@ -11331,13 +11331,13 @@
         { "match": "Cette exposition ferme dimanche : va-y dès samedi matin !", "g": "yen-imperatif-s" },
         { "match": "Si tu as un souci au travail, parles-en à ton responsable.", "g": "yen-imperatif-s" },
         { "match": "Va au cinéma ce soir !", "g": "yen-imperatif-s" },
-        { "match": "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux.", "g": "yen-il-y-en-a" },
+        { "match": "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux.", "g": "yen-il-y-en-a", "y": "il y a + 带数量的名词 → 日常最常见的 y 和 en 连用：il y en a，顺序固定为 y 在 en 前" },
         { "match": "— Est-ce qu'il y a encore du lait dans la bouteille ? — Non, il n'y en a plus.", "g": "yen-il-y-en-a" },
-        { "match": "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.", "g": "yen-il-y-en-a" },
-        { "match": "— Il y a des places libres dans cette salle ? — Oui, il y en a encore quatre.", "g": "yen-il-y-en-a" },
+        { "match": "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.", "g": "yen-il-y-en-a", "y": "普通动词前 y 和 en 连用罕用拗口、日常一般不说（常见连用主要是 il y en a）；用 en 代替 des légumes，地点 au marché 改用 là-bas", "e": { "j'y en achète": "普通动词前把 y 和 en 连用（j'y en achète）罕用拗口、日常一般不说；这里保留 en，地点改用 là-bas 等副词", "j'en y achète": "普通动词前 y 和 en 连用罕用拗口、日常一般不说，且 en y 语序也错误" } },
+        { "match": "— Il y a des places libres dans cette salle ? — Oui, il y en a encore quatre.", "g": "yen-il-y-en-a", "y": "il y a 搭配代替 des places libres 的 en → 日常最常见的连用 il y en a，数量词 quatre 留在后面" },
         { "match": "Tu cherches des timbres ? Regarde dans ce tiroir, il en y a encore trois.", "g": "yen-il-y-en-a" },
-        { "match": "— Il y a encore des œufs dans la boîte ? — Oui, il y en a six.", "g": "yen-il-y-en-a" },
-        { "match": "Il y a trois cafés sur cette place.", "g": "yen-il-y-en-a" },
+        { "match": "— Il y a encore des œufs dans la boîte ? — Oui, il y en a six.", "g": "yen-il-y-en-a", "y": "普通动词前 y 和 en 一般不连用，但存在句 il y en a 是日常最常见的固定连用，数量词 six 留在后面，原句正确" },
+        { "match": "Il y a trois cafés sur cette place.", "g": "yen-il-y-en-a", "y": "il y a + 数量名词 → 日常常见的连用 il y en a，数量词 trois 留在动词后 → Il y en a trois sur cette place." },
         { "match": "— Vous avez une voiture ? — Oui, j'en ai une.", "g": "en-quantity-un" },
         { "match": "— Tu as un parapluie dans ton sac ? — Oui, j'en ai un.", "g": "en-quantity-un" },
         { "match": "— Vous avez une imprimante chez vous ? — Non, je n'en ai pas, j'imprime tout au bureau.", "g": "en-quantity-un" },
@@ -11353,7 +11353,7 @@
         { "match": "Je n'en ai pas besoin.", "g": "yen-position-neg" },
         { "match": "Vas-y avant la fermeture.", "g": "yen-imperatif-s" },
         { "match": "Prends-en encore un peu.", "g": "yen-imperatif-s" },
-        { "match": "Il y en a beaucoup dans cette région.", "g": "yen-il-y-en-a" },
+        { "match": "Il y en a beaucoup dans cette région.", "g": "yen-il-y-en-a", "y": "y 和 en 日常最常见的连用：il y en a（y 在 en 前）" },
         { "match": "Oui, j'en ai une.", "g": "en-quantity-un" },
         { "match": "Je pense à lui tous les jours.", "g": "y-no-person" }
       ]
