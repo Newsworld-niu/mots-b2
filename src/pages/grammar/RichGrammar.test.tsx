@@ -751,11 +751,15 @@ test("plain-text fallback: a point without sections (an older grammar.json) read
   const { AtlasContext } = await import("../../atlas/context");
   const { evictingAtlas } = await import("../../test-atlas");
   const atlas = evictingAtlas([]).atlas;
-  const point = data.points.find((p) => p.format !== "tiered" && p.rules.filter((r) => r.sections).length >= 3)!;
+  // All 66 shipped points are now tiered; exercise the legacy old-format rendering & plain-text fallback
+  // via the frozen pre-tiered interrogation fixture (user-created points also render through this legacy path).
+  const point = frozenInterrogation;
+  assert.notEqual(point.format, "tiered");
+  assert.ok(point.rules.filter((r) => r.sections).length >= 3);
   const bare: GrammarPoint = { ...point, rules: point.rules.map(({ lead: _lead, sections: _sections, ...r }) => r) };
   const { container } = render(
     <AtlasContext.Provider value={atlas}>
-      <PointView data={data} point={bare} onStart={() => {}} />
+      <PointView data={frozenData} point={bare} onStart={() => {}} />
     </AtlasContext.Provider>,
   );
   assert.equal(container.querySelector(".gram-rule-body.is-structured"), null);
@@ -768,10 +772,10 @@ test("plain-text fallback: a point without sections (an older grammar.json) read
     assert.equal(contentChars(clone.textContent ?? ""), contentChars(r.text), `r${i}`);
   });
   cleanup();
-  // the same point with its derived sections: blocks, and the same content
+  // the same point with its derived/hand-written sections: blocks, and the same content
   const { container: structured } = render(
     <AtlasContext.Provider value={atlas}>
-      <PointView data={data} point={point} onStart={() => {}} />
+      <PointView data={frozenData} point={point} onStart={() => {}} />
     </AtlasContext.Provider>,
   );
   assert.ok(structured.querySelectorAll(".gram-rule-body.is-structured").length >= 3);

@@ -24,6 +24,10 @@ import { Overview, PointView } from "./GrammarViews";
 register("data:text/javascript," + encodeURIComponent('export async function load(url, ctx, next) { if (url.endsWith(".css")) return { format: "module", source: "", shortCircuit: true }; return next(url, ctx); }'));
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
+const frozenInterrogation: GrammarPoint = JSON.parse(
+  readFileSync(new URL("../../../scripts/grammar/fixtures/interrogation-r1-58e4afeb.json", import.meta.url), "utf8"),
+).point;
+const frozenData: GrammarData = { ...data, points: data.points.map((p) => (p.id === "interrogation" ? frozenInterrogation : p)) };
 const present = data.points.find((p) => p.id === "present")!;
 /** The examples' word lookup loads lazily and needs an atlas. */
 const atlas = evictingAtlas([]).atlas;
@@ -166,14 +170,34 @@ test("« 包含细节题 »: off by default, adds the 细节 drills, remembered 
 });
 
 test("an old-format point is displayed as before: index sections, traps, no layers and no 细节 switch", () => {
-  for (const id of ["comparatif", "discours-indirect"]) {
-    const point = data.points.find((p) => p.id === id)!;
-    const { container } = render(<PointView data={data} point={point} onStart={() => {}} />);
-    assert.ok(document.getElementById("gram-sec-r0"), `${id}: r0`);
-    assert.ok(document.getElementById(`gram-sec-r${point.rules.length - 1}`), `${id}: last rule`);
-    if (point.traps.length || point.pitfalls?.length) assert.ok(document.getElementById("gram-sec-traps"), `${id}: traps`);
-    assert.equal(container.querySelector(".gram-tier, #gram-sec-quickref"), null, `${id}: no layers`);
-    assert.equal(screen.queryByRole("checkbox", { name: /包含细节题/ }), null, `${id}: no switch`);
+  // All 66 shipped points are tiered; keep legacy rendering covered via both the frozen baseline point
+  // and a minimal user-created legacy point without `format`.
+  const userLegacyPoint: GrammarPoint = {
+    id: "ug-legacy-fixture",
+    title: "自建旧格式点",
+    fr: "Point personnalisé",
+    level: "B1",
+    category: "clause",
+    intro: "用户自建语法点仍使用旧格式渲染路径。",
+    rules: [
+      { h: "规则一", text: "第一条规则正文。", ex: [["Il vient.", "他来。"]] },
+      { h: "规则二", text: "第二条规则正文。", ex: [["Elle part.", "她走。"]] },
+    ],
+    traps: ["注意不要漏写冠词。"],
+    drills: [{ k: "c", s: "Il vient ici.", z: "他来这里。", b: [3, 8], o: ["vient", "viens"], h: "venir", y: "第三人称单数", g: "r0" }],
+  };
+  const userLegacyData: GrammarData = { ...data, points: [...data.points, userLegacyPoint] };
+  for (const [d, point] of [
+    [frozenData, frozenInterrogation],
+    [userLegacyData, userLegacyPoint],
+  ] as const) {
+    assert.notEqual(point.format, "tiered", point.id);
+    const { container } = render(<PointView data={d} point={point} onStart={() => {}} />);
+    assert.ok(document.getElementById("gram-sec-r0"), `${point.id}: r0`);
+    assert.ok(document.getElementById(`gram-sec-r${point.rules.length - 1}`), `${point.id}: last rule`);
+    if (point.traps.length || point.pitfalls?.length) assert.ok(document.getElementById("gram-sec-traps"), `${point.id}: traps`);
+    assert.equal(container.querySelector(".gram-tier, #gram-sec-quickref"), null, `${point.id}: no layers`);
+    assert.equal(screen.queryByRole("checkbox", { name: /包含细节题/ }), null, `${point.id}: no switch`);
     assert.equal(container.querySelector(".gram-lv"), null);
     cleanup();
   }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, test } from "node:test";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import type { GrammarData } from "../../lib/grammar";
+import type { GrammarData, GrammarPoint } from "../../lib/grammar";
 import type { CardState } from "../../store/srs";
 import { flush, resetProgress, store } from "../../store/store";
 import { GRAMMAR_GROUPS_KEY } from "./catalog-groups";
@@ -11,6 +11,10 @@ import { GRAMMAR_VIEW_KEY } from "./GrammarDecks";
 import { CheatSheet, Overview } from "./GrammarViews";
 
 const data: GrammarData = JSON.parse(readFileSync(new URL("../../../public/atlas/grammar.json", import.meta.url), "utf8"));
+const frozenInterrogation: GrammarPoint = JSON.parse(
+  readFileSync(new URL("../../../scripts/grammar/fixtures/interrogation-r1-58e4afeb.json", import.meta.url), "utf8"),
+).point;
+const legacyData: GrammarData = { ...data, points: data.points.map((p) => (p.id === "interrogation" ? frozenInterrogation : p)) };
 const DAY = 86400000;
 
 const card = (due: number): CardState => ({ due, s: 3, d: 5, el: 1, sd: 1, ls: 1, reps: 1, lapses: 0, st: 2, seen: Date.now() - 5 * DAY, last: Date.now() - 2 * DAY });
@@ -219,12 +223,22 @@ test("search finds a point by its built-in pitfalls (tiered points and an old-fo
   assert.ok(hrefs().includes("#/grammar?p=place-prep"), `place-prep missing: ${hrefs().join(", ")}`);
   fireEvent.change(input, { target: { value: "Ils reviennent de Mexique" } });
   assert.ok(hrefs().includes("#/grammar?p=place-prep"));
-  // comparatif (old format, no tier fields): the wrong and the right sentence of a built-in pitfall
-  assert.notEqual(data.points.find((p) => p.id === "comparatif")?.format, "tiered");
+  // comparatif (tiered in Batch 9): the wrong and the right sentence of a built-in pitfall
+  assert.equal(data.points.find((p) => p.id === "comparatif")?.format, "tiered");
   fireEvent.change(input, { target: { value: "Ce vin est plus bon" } });
   assert.ok(hrefs().includes("#/grammar?p=comparatif"), `comparatif wrong missing: ${hrefs().join(", ")}`);
   fireEvent.change(input, { target: { value: "Ce vin est meilleur que l'autre" } });
   assert.ok(hrefs().includes("#/grammar?p=comparatif"), `comparatif right missing: ${hrefs().join(", ")}`);
+  cleanup();
+
+  // old-format point (via frozenInterrogation replacing interrogation without ID collision): wrong and right pitfall search
+  assert.notEqual(frozenInterrogation.format, "tiered");
+  render(<Overview data={legacyData} tabs={<div />} onStart={() => {}} onDiscourse={() => {}} />);
+  const legacyInput = screen.getByRole("searchbox", { name: "搜索语法点" });
+  fireEvent.change(legacyInput, { target: { value: "Où est-ce que vas-tu" } });
+  assert.ok(hrefs().includes("#/grammar?p=interrogation"), `legacy interrogation wrong missing: ${hrefs().join(", ")}`);
+  fireEvent.change(legacyInput, { target: { value: "Où est-ce que tu vas" } });
+  assert.ok(hrefs().includes("#/grammar?p=interrogation"), `legacy interrogation right missing: ${hrefs().join(", ")}`);
 });
 
 test("the cheat sheet searches built-in pitfalls of points and of matrices", () => {

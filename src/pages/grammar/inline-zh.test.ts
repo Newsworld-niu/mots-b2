@@ -117,11 +117,14 @@ const LOCKED_WRONG = [
   "y-en r10 *achetées",
   "y-en r11 *J'y irai",
   "y-en r11 *J'y irais",
+  // clause batch (tiered point): comparatif r1 comp-noun-verb, r2 comp-meilleur-mieux, r4 comp-mauvais-pire-mal, r5 comp-vaut-mieux, r10 comp-poss-superlatif
   "comparatif r1 *aussi de",
   "comparatif r1 *Il travaille aussi que moi",
   "comparatif r2 *plus bon",
   "comparatif r2 *plus bien",
-  "comparatif r3 *ma la meilleure amie",
+  "comparatif r4 *plus pire",
+  "comparatif r5 *il faut mieux",
+  "comparatif r10 *ma la meilleure amie",
   // pronoun batch (tiered point): pronominaux
   "pronominaux r1 *Paul et Marc s'ont perdus",
   "pronominaux r1 *se ne sont pas",
@@ -180,6 +183,9 @@ const LOCKED_WRONG = [
   "temps-expr r9 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
   "temps-expr pf4 *depuis maintenant",
+  // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis, r10 ant-passe-anterieur-idioms
+  "anteriorite r3 *jusqu'à que",
+  "anteriorite r10 *après finir",
   // syntax-1 batch (tiered points): interrogation & restriction
   "interrogation r2 *Qu'est-ce que se passe ?",
   "interrogation r5 *où habite-t-elle",
@@ -200,9 +206,11 @@ const LOCKED_WRONG = [
   "indefinis r3 *plusieurs de guides",
   "indefinis r4 *Je n'ai pas reçu aucun courrier",
   "indefinis r10 *des tels",
-  // preposition batch (tiered point): adverbes r2 adv-irregular-common
+  // preposition batch (tiered point): adverbes r2 adv-irregular-common; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r5 oc-quel-que-soit, but r4 but-maniere-facon-sorte
   "adverbes r2 *très aimer",
-  "opposition-concession decide1 *malgré que",
+  "cause-consequence r5 *tellement de faim",
+  "opposition-concession r5 *quelque soit",
+  "but r4 *de manière de",
   // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",
   "cond-incertain r5 *Selon X, il paraît que…",
@@ -247,9 +255,11 @@ const LOCKED_WRONG = [
   "proportion r3 *augmenter à",
   "proportion decide3 *augmenter à",
   "proportion pf0 *augmenter à",
-  "comparaison-nuances r3 *le même … comme",
+  // clause batch (tiered point): comparaison-nuances r1 cn-plus-plus, r3 cn-comme-si, r5 cn-same-different
+  "comparaison-nuances r1 *Le plus je lis…",
   "comparaison-nuances r3 *comme s'il est",
   "comparaison-nuances r3 *comme s'il serait",
+  "comparaison-nuances r5 *le même … comme",
   // syntax-1 batch (tiered point): passif-autres r0 pa-on-active, r3 pa-coi-no-passive, r4 pa-se-faire-invar
   "passif-autres r0 *on a été évacué l'immeuble",
   "passif-autres r3 *J'ai été offert un livre",
@@ -266,9 +276,10 @@ const LOCKED_WRONG = [
   "negation-nuances r4 *ne propose ni de repas ni de boisson",
   "negation-nuances decide2 *pas ni",
   "negation-nuances decide2 *ni de",
-  // syntax-2 batch (tiered points): causatif r7 caus-laisser-percep-order, r8 caus-pronominal-drop-se; registre-inversion r3 ri-t-euphonique
+  // syntax-2 batch (tiered points): causatif r7 caus-laisser-percep-order, r8 caus-pronominal-drop-se; clause batch: hypothese-systeme r0 hyp-si-three; syntax-2 batch: registre-inversion r3 ri-t-euphonique
   "causatif r7 *Je lui ai vu la réparer",
   "causatif r8 *faire s'asseoir",
+  "hypothese-systeme r0 *Si j'aurais su",
   "registre-inversion r3 *a-t'il",
 ];
 const LOCKED_IPA = [
@@ -313,16 +324,13 @@ const LOCKED_IPA = [
   "y-en r6 [vazi]",
   "y-en r11 [i]",
   "y-en pf2 [vazi]",
-  "comparatif r1 [plys]",
-  "comparatif r1 [plys]",
-  "comparatif r1 [ply]",
-  "comparatif r1 [plyz]",
+  // clause batch (tiered point): comparatif r8 comp-plus-pron, decide4
+  "comparatif r8 [ply]",
+  "comparatif r8 [plyz]",
+  "comparatif r8 [plys]",
   "comparatif decide4 [ply]",
   "comparatif decide4 [plyz]",
   "comparatif decide4 [plys]",
-  "comparatif t7 [ply]",
-  "comparatif t7 [plyz]",
-  "comparatif t7 [plys]",
   // imperatif is a tiered point (rules by id): r4 tu-keep-s-y-en
   "imperatif r4 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",

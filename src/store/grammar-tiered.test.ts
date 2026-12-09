@@ -18,6 +18,7 @@ import {
   tierForSection,
   type Drill,
   type GrammarData,
+  type GrammarPoint,
 } from "../lib/grammar.ts";
 import {
   applyPointRound,
@@ -35,7 +36,11 @@ import { emptyProgress, sanitizeProgress, type Progress } from "./store.ts";
 
 const grammar = JSON.parse(readFileSync(new URL("../../public/atlas/grammar.json", import.meta.url), "utf8")) as GrammarData;
 const present = grammar.points.find((p) => p.id === "present")!;
-const legacyPoint = grammar.points.find((p) => p.id === "comparatif")!;
+const legacyPoint = (
+  JSON.parse(readFileSync(new URL("../../scripts/grammar/fixtures/interrogation-r1-58e4afeb.json", import.meta.url), "utf8")) as {
+    point: GrammarPoint;
+  }
+).point;
 const T0 = 1_750_000_000_000;
 
 test("present is tiered: 21 rules by id in three layers, every rule with two examples of its own", () => {
@@ -81,6 +86,7 @@ test("old r0 / t1 tags of present resolve through its aliases", () => {
 });
 
 test("an indexed point keeps its index tags, labels and sections", () => {
+  assert.notEqual(legacyPoint.format, "tiered");
   assert.deepEqual(tagsOf(legacyPoint).slice(0, 2), ["r0", "r1"]);
   assert.equal(resolveTag(legacyPoint, "r0"), "r0");
   assert.equal(findRuleByTag(legacyPoint, "r1"), legacyPoint.rules[1]);
@@ -1724,4 +1730,271 @@ test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 o
   );
   assert.deepEqual(sprint.gramTags?.["temps-expr|te-en-accomplish"], { n: 1, w: 1 });
   assert.deepEqual(sprint.gramTags?.["verbes-prep|vp-manquer-pairs"], { n: 1, w: 0 });
+});
+
+test("clause batch (Batch 9) tiered points: all 94 tagAliases, sectionForTag, tagTier, tierForSection, traps anchor, and 66/66 all tiered", () => {
+  assert.equal(grammar.points.length, 66);
+  assert.equal(grammar.points.filter((p) => p.format === "tiered").length, 66, "all 66 shipped points are tiered");
+
+  const cases: {
+    id: string;
+    level: "A2" | "B1" | "B2";
+    checks: [string, string, string, "core" | "advanced" | "detail"][];
+  }[] = [
+    {
+      id: "comparatif",
+      level: "A2",
+      checks: [
+        ["r0", "comp-adj-adv", "comp-adj-adv", "core"],
+        ["r1", "comp-noun-verb", "comp-noun-verb", "core"],
+        ["r2", "comp-meilleur-mieux", "comp-meilleur-mieux", "core"],
+        ["r3", "comp-superlatif-basic", "comp-superlatif-basic", "core"],
+        ["t0", "comp-meilleur-mieux", "comp-meilleur-mieux", "core"],
+        ["t1", "comp-meilleur-mieux", "comp-meilleur-mieux", "core"],
+        ["t2", "comp-superlatif-basic", "comp-superlatif-basic", "core"],
+        ["t3", "comp-noun-verb", "comp-noun-verb", "core"],
+        ["t4", "comp-adj-adv", "comp-adj-adv", "core"],
+        ["t5", "comp-vaut-mieux", "comp-vaut-mieux", "advanced"],
+        ["t6", "comp-mauvais-pire-mal", "comp-mauvais-pire-mal", "advanced"],
+        ["t7", "comp-plus-pron", "comp-plus-pron", "advanced"],
+      ],
+    },
+    {
+      id: "anteriorite",
+      level: "B1",
+      checks: [
+        ["r0", "ant-avant", "ant-avant", "core"],
+        ["r1", "ant-apres-inf-passe", "ant-apres-inf-passe", "core"],
+        ["r2", "ant-simultaneite", "ant-simultaneite", "core"],
+        ["r3", "ant-jusqua-depuis", "ant-jusqua-depuis", "core"],
+        ["r4", "ant-tense-pairing", "ant-tense-pairing", "advanced"],
+        ["r5", "ant-other-ind-conjs", "ant-other-ind-conjs", "advanced"],
+        ["t0", "ant-apres-inf-passe", "ant-apres-inf-passe", "core"],
+        ["t1", "ant-apres-inf-passe", "ant-apres-inf-passe", "core"],
+        ["t2", "ant-apres-que-ind", "ant-apres-que-ind", "advanced"],
+        ["t3", "ant-avant-ne-expletif", "ant-avant-ne-expletif", "advanced"],
+        ["t4", "ant-tense-pairing", "ant-tense-pairing", "advanced"],
+        ["t5", "ant-apres-pronominal", "ant-apres-pronominal", "advanced"],
+      ],
+    },
+    {
+      id: "cause-consequence",
+      level: "B1",
+      checks: [
+        ["r0", "cc-cause-clause", "cc-cause-clause", "core"],
+        ["r1", "cc-cause-prep", "cc-cause-prep", "core"],
+        ["r2", "cc-conseq-basic", "cc-conseq-basic", "core"],
+        ["r3", "cc-degree-result", "cc-degree-result", "core"],
+        ["r4", "cc-cause-formal", "cc-cause-formal", "advanced"],
+        ["t0", "cc-cause-prep", "cc-cause-prep", "core"],
+        ["t1", "cc-cause-clause", "cc-cause-clause", "core"],
+        ["t2", "cc-degree-result", "cc-degree-result", "core"],
+        ["t3", "cc-en-effet-vs-fait", "cc-en-effet-vs-fait", "advanced"],
+        ["t4", "cc-conseq-register", "cc-conseq-register", "advanced"],
+        ["t5", "cc-coord-et-que", "cc-coord-et-que", "advanced"],
+        ["t6", "cc-degree-avoir-state", "cc-degree-avoir-state", "advanced"],
+      ],
+    },
+    {
+      id: "opposition-concession",
+      level: "B1",
+      checks: [
+        ["r0", "oc-opposition", "oc-opposition", "core"],
+        ["r1", "oc-bien-que-meme-si", "oc-bien-que-meme-si", "core"],
+        ["r2", "oc-malgre-adverbs", "oc-malgre-adverbs", "core"],
+        ["r3", "oc-avoir-beau", "oc-avoir-beau", "advanced"],
+        ["r4", "oc-il-nempeche-or", "oc-il-nempeche-or", "advanced"],
+        ["t0", "oc-bien-que-meme-si", "oc-bien-que-meme-si", "core"],
+        ["t1", "oc-malgre-adverbs", "oc-malgre-adverbs", "core"],
+        ["t2", "oc-avoir-beau", "oc-avoir-beau", "advanced"],
+        ["t3", "oc-quel-que-soit", "oc-quel-que-soit", "advanced"],
+        ["t4", "oc-register-contrast", "oc-register-contrast", "advanced"],
+        ["t5", "oc-quand-meme-reproach", "oc-quand-meme-reproach", "advanced"],
+        ["t6", "oc-sans-que", "oc-sans-que", "core"],
+      ],
+    },
+    {
+      id: "but",
+      level: "B1",
+      checks: [
+        ["r0", "but-same-subject-inf", "but-same-subject-inf", "core"],
+        ["r1", "but-diff-subject-subj", "but-diff-subject-subj", "core"],
+        ["r2", "but-de-peur-crainte", "but-de-peur-crainte", "advanced"],
+        ["r3", "but-maniere-facon-sorte", "but-maniere-facon-sorte", "advanced"],
+        ["r4", "but-verbs-viser-faire", "but-verbs-viser-faire", "advanced"],
+        ["t0", "but-same-subject-inf", "but-same-subject-inf", "core"],
+        ["t1", "but-de-sorte-mood", "but-de-sorte-mood", "advanced"],
+        ["t2", "but-pour-noun", "but-pour-noun", "core"],
+        ["t3", "but-diff-subject-subj", "but-diff-subject-subj", "core"],
+      ],
+    },
+    {
+      id: "discours-indirect",
+      level: "B2",
+      checks: [
+        ["r0", "di-tense-shift", "di-tense-shift", "core"],
+        ["r1", "di-questions-si-ce", "di-questions-si-ce", "core"],
+        ["r2", "di-deixis-shift", "di-deixis-shift", "advanced"],
+        ["t0", "di-present-intro", "di-present-intro", "core"],
+        ["t1", "di-questions-si-ce", "di-questions-si-ce", "core"],
+        ["t2", "di-si-elision", "di-si-elision", "advanced"],
+        ["t3", "di-still-true-concord", "di-still-true-concord", "detail"],
+        ["t4", "di-proche-shift", "di-proche-shift", "advanced"],
+        ["t5", "di-coord-repeat", "di-coord-repeat", "advanced"],
+        ["t6", "di-deixis-keep", "di-deixis-keep", "advanced"],
+      ],
+    },
+    {
+      id: "connecteurs",
+      level: "B2",
+      checks: [
+        ["r0", "conn-cause-clause", "conn-cause-clause", "core"],
+        ["r1", "conn-consequence", "conn-consequence", "core"],
+        ["r2", "conn-concess-clause", "conn-concess-clause", "advanced"],
+        ["r3", "conn-but-subject", "conn-but-subject", "core"],
+        ["t0", "conn-concess-prep-adv", "conn-concess-prep-adv", "advanced"],
+        ["t1", "conn-cause-clause", "conn-cause-clause", "core"],
+        ["t2", "conn-cause-noun", "conn-cause-noun", "core"],
+        ["t3", "conn-but-subject", "conn-but-subject", "core"],
+      ],
+    },
+    {
+      id: "comparaison-nuances",
+      level: "B2",
+      checks: [
+        ["r0", "cn-de-plus-en-plus", "cn-de-plus-en-plus", "core"],
+        ["r1", "cn-plus-plus", "cn-plus-plus", "core"],
+        ["r2", "cn-gap-modifiers", "cn-gap-modifiers", "core"],
+        ["r3", "cn-same-different", "cn-same-different", "advanced"],
+        ["r4", "cn-ne-expletif-le", "cn-ne-expletif-le", "advanced"],
+        ["r5", "cn-comme-tel-que", "cn-comme-tel-que", "advanced"],
+        ["t0", "cn-plus-plus", "cn-plus-plus", "core"],
+        ["t1", "cn-plus-de-num", "cn-plus-de-num", "advanced"],
+        ["t2", "cn-comme-si", "cn-comme-si", "core"],
+        ["t3", "cn-same-different", "cn-same-different", "advanced"],
+        ["t4", "cn-idioms-similes", "cn-idioms-similes", "detail"],
+      ],
+    },
+    {
+      id: "hypothese-systeme",
+      level: "B2",
+      checks: [
+        ["r0", "hyp-si-three", "hyp-si-three", "core"],
+        ["r1", "hyp-mixed-tenses", "hyp-mixed-tenses", "core"],
+        ["r2", "hyp-conjs-subj", "hyp-conjs-subj", "core"],
+        ["r3", "hyp-no-clause-prep", "hyp-no-clause-prep", "advanced"],
+        ["t0", "hyp-si-indirect-q", "hyp-si-indirect-q", "core"],
+        ["t1", "hyp-conjs-cond", "hyp-conjs-cond", "advanced"],
+        ["t2", "hyp-conjs-subj", "hyp-conjs-subj", "core"],
+        ["t3", "hyp-si-et-que", "hyp-si-et-que", "detail"],
+      ],
+    },
+  ];
+
+  let totalAliases = 0;
+  for (const { id, level, checks } of cases) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    assert.equal(pt.format, "tiered", id);
+    assert.equal(pt.level, level, id);
+    assert.equal(Object.keys(pt.tagAliases ?? {}).length, checks.length, `${id} alias count`);
+    totalAliases += checks.length;
+    for (const [oldTag, targetId, expectedSection, expectedTier] of checks) {
+      assert.equal(resolveTag(pt, oldTag), targetId, `${id} resolveTag(${oldTag})`);
+      assert.equal(sectionForTag(pt, oldTag), expectedSection, `${id} sectionForTag(${oldTag})`);
+      assert.equal(tagTier(pt, oldTag), expectedTier, `${id} tagTier(${oldTag})`);
+      assert.equal(tierForSection(pt, sectionForTag(pt, oldTag)), expectedTier, `${id} tierForSection(${oldTag})`);
+      assert.equal(findRuleByTag(pt, oldTag)?.id, targetId, `${id} findRuleByTag(${oldTag})`);
+    }
+    assert.ok(pt.rules.some((r) => r.id === sectionForTag(pt, "traps")), `${id} sectionForTag(traps)`);
+  }
+  assert.equal(totalAliases, 94);
+});
+
+test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overlay mapping, dual-alias 20-answer fade window, and canonical sprint write", () => {
+  const expectedDetail: Record<string, number> = {
+    comparatif: 1,
+    anteriorite: 5,
+    "cause-consequence": 5,
+    "opposition-concession": 7,
+    but: 4,
+    "discours-indirect": 5,
+    connecteurs: 3,
+    "comparaison-nuances": 5,
+    "hypothese-systeme": 6,
+  };
+  for (const [id, wantDetail] of Object.entries(expectedDetail)) {
+    const pt = grammar.points.find((p) => p.id === id)!;
+    const det = pt.drills.filter((d) => drillTier(pt, d) === "detail");
+    assert.equal(det.length, wantDetail, `${id}: expected ${wantDetail} detail drills, got ${det.length}`);
+    assert.equal(countMatchingDrills(pt, {}, []), pt.drills.length - wantDetail, `${id}: default count excludes detail`);
+    assert.equal(countMatchingDrills(pt, {}, [], { includeDetail: true }), pt.drills.length, `${id}: includeDetail restores all`);
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const d of pickDrills(pt, { cards: {} }, 15, seed)) {
+        assert.notEqual(drillTier(pt, d), "detail", `${id}: detail drill drawn by default: ${d.s}`);
+      }
+    }
+  }
+
+  // 课堂补充 overlay mapping on discours-indirect (t2 -> di-si-elision) and hypothese-systeme (t1 -> hyp-conjs-cond)
+  const mk = (s: string, b: [number, number], ans: string, g: string): Drill => ({ k: "t", s, b, a: [ans], z: "", h: "", y: "", g });
+  const overlayProg: Progress = {
+    ...emptyProgress("t"),
+    grammarOverlays: {
+      "discours-indirect": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-di111111", drill: mk("Je lui ai demandé si elle venait.", [18, 25], "si elle", "t2"), created: T0, updatedAt: T0 },
+        ],
+      },
+      "hypothese-systeme": {
+        updatedAt: T0,
+        drills: [
+          { id: "od-hs111111", drill: mk("Au cas où il pleuvrait, reste ici.", [13, 22], "pleuvrait", "t1"), created: T0, updatedAt: T0 },
+        ],
+      },
+    } as Progress["grammarOverlays"],
+  };
+  const overlaySnap = JSON.stringify(overlayProg.grammarOverlays);
+  const fullWithOverlay = withUserGrammar(grammar, overlayProg);
+  const mappedDi = fullWithOverlay.points.find((p) => p.id === "discours-indirect")!;
+  const addedDi = mappedDi.drills.at(-1)!;
+  assert.equal(addedDi.g, "di-si-elision");
+  assert.equal(matchesFilter(mappedDi, addedDi, { tag: "t2" }), true);
+  assert.equal(matchesFilter(mappedDi, addedDi, { tag: "di-si-elision" }), true);
+  const mappedHs = fullWithOverlay.points.find((p) => p.id === "hypothese-systeme")!;
+  assert.equal(mappedHs.drills.at(-1)?.g, "hyp-conjs-cond");
+  assert.equal(JSON.stringify(overlayProg.grammarOverlays), overlaySnap, "overlay input is not mutated");
+
+  // Dual-alias 20-answer fade window on opposition-concession (r2 + t1 -> oc-malgre-adverbs)
+  const oc = grammar.points.find((p) => p.id === "opposition-concession")!;
+  const legacy = {
+    [tagKey("opposition-concession", "r2")]: { n: 10, w: 6 },
+    [tagKey("opposition-concession", "t1")]: { n: 10, w: 4 },
+  };
+  assert.deepEqual(effectiveTagStat(oc, legacy, "oc-malgre-adverbs"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(oc, legacy, "r2"), { n: 20, w: 10 });
+  assert.deepEqual(effectiveTagStat(oc, legacy, "t1"), { n: 20, w: 10 });
+  let prog: Progress = { ...emptyProgress("t"), gramTags: legacy };
+  const ok = (n: number) => Array.from({ length: n }, () => ({ g: "oc-malgre-adverbs", ok: true }));
+  prog = applyPointRound(prog, "opposition-concession", ok(10), "focused", T0);
+  prog = applyPointRound(prog, "opposition-concession", ok(9), "focused", T0 + 1);
+  assert.deepEqual(effectiveTagStat(oc, prog.gramTags, "oc-malgre-adverbs"), { n: 20, w: 0.5 });
+  prog = applyPointRound(prog, "opposition-concession", ok(1), "focused", T0 + 2);
+  assert.deepEqual(effectiveTagStat(oc, prog.gramTags, "oc-malgre-adverbs"), { n: 20, w: 0 });
+  assert.deepEqual(prog.gramTags![tagKey("opposition-concession", "r2")], { n: 10, w: 6 });
+  assert.deepEqual(prog.gramTags![tagKey("opposition-concession", "t1")], { n: 10, w: 4 });
+
+  // Canonical sprint write for Batch 9 tags
+  const sprint = applySprintResult(
+    emptyProgress("t"),
+    [
+      { point: "comparatif", tag: "comp-meilleur-mieux", ok: false },
+      { point: "hypothese-systeme", tag: "hyp-conjs-cond", ok: true },
+      { point: "connecteurs", tag: "conn-concess-idioms", ok: false },
+    ],
+    T0,
+  );
+  assert.deepEqual(sprint.gramTags?.["comparatif|comp-meilleur-mieux"], { n: 1, w: 1 });
+  assert.deepEqual(sprint.gramTags?.["hypothese-systeme|hyp-conjs-cond"], { n: 1, w: 0 });
+  assert.deepEqual(sprint.gramTags?.["connecteurs|conn-concess-idioms"], { n: 1, w: 1 });
 });

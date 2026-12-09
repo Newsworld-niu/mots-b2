@@ -5426,14 +5426,50 @@
       ]
     },
     "anteriorite": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "表达两件事的先后与同时，先看接名词还是接动作，再看两个动作的主语是否相同：核心层掌握 avant、après + 不定式过去时、同时连词以及 jusqu'à / depuis que；进阶层攻克代动词不定式过去时、après que 规范直陈式、先完成时态配对、其他直陈连词与 avant que 赘词 ne；细节层补充 une fois + 过去分词、d'ici (à ce) que 与文学先过去时。",
+      "motto": "同主语 avant de / après + 不定式过去时；avant que 虚拟，après que 直陈",
+      "decide": [
+        "后面接的是名词还是动作？ → 接名词直接用介词：avant + 名词、après + 名词、jusqu'à + 名词、depuis + 名词；接动作进入下一步",
+        "表达「之前 / 之后」且主从句主语相同吗？ → 主语相同用不定式：avant de + 不定式现在时；après + 不定式过去时（avoir / être + 过去分词）；主语不同，或连词没有对应不定式结构（pendant que、dès que、depuis que、tant que 等）则用从句",
+        "写 après + 不定式过去时时，先查助动词与代词 → 用 être 的动词须随主句主语配合（Après être rentrée, elle…）；代动词用 être，自反代词放 être 前并随主句主语变化（Après m'être levé, j'… / Après s'être douchée, elle…）",
+        "要用从句时，按连词定语式 → avant que、jusqu'à ce que、en attendant que、d'ici (à ce) que 用虚拟式（avant que 后可加书面赘词 ne）；après que、une fois que、dès que、aussitôt que、pendant que、tandis que、au moment où、lorsque、depuis que、tant que、chaque fois que、maintenant que、à mesure que 用直陈式",
+        "直陈式从句怎么选时态？ → 同时动作与主句处于同一时间层；先完成动作（quand、dès que、une fois que、après que）按主句配对应复合时态：现在时配复合过去时、未完成过去时配愈过去时、将来时或面向将来的祈使句配先将来时、简单过去时配先过去时",
+        "书面语想压缩「……之后」？ → 可用「une fois + 名词 + 过去分词」，过去分词随该名词配合（Une fois la lettre envoyée…）"
+      ],
+      "walk": {
+        "s": "Après s'être installée dans la salle, Nadia vérifie ses notes avant que le directeur ne prenne la parole ; elle publiera le compte rendu dès qu'il aura validé la version finale.",
+        "z": "在会议室安顿好后，纳迪亚趁主任还没发言先核对一下笔记；等他一批准定稿，她就会发布会议纪要。",
+        "steps": [
+          [
+            "为什么写 Après s'être installée，而不是 Après s'installer 或 Après s'être installé？",
+            "两个动作主语都是 Nadia，après 后须用不定式过去时；代动词 s'installer 用 être，自反代词放 être 前（s'être），s' 作直接宾语指代阴性单数 Nadia，过去分词配合写 installée"
+          ],
+          [
+            "为什么这里用 avant que，不用 avant de？",
+            "前一个动作主语是 Nadia，后一个动作主语换成 le directeur，主语不同 → 改用 avant que + 虚拟式（prenne）"
+          ],
+          [
+            "avant que le directeur ne prenne la parole 里的 ne 表示否定吗？",
+            "不表示否定。avant que 后面可加没有否定意义的赘词 ne，省去直接写 avant que le directeur prenne la parole 同样正确"
+          ],
+          [
+            "为什么 dès que 后面用先将来时 aura validé，而不用现在时或虚拟式？",
+            "dès que 后面用直陈式；主句 publiera 是将来时，且「批准定稿」先于「发布纪要」完成 → 配先将来时 aura validé"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "「在……之前」三种结构，按后面接什么选：{p:avant} + 名词（avant le dîner）；{k:avant de} + 不定式（两个动作主语相同）；{k:avant que} + 虚拟式（主语不同），书面语可以加不表示否定的赘词 ne（avant qu'il ne parte）。用虚拟式是因为「之前」的事还没发生。",
+          "id": "ant-avant",
+          "tier": "core",
+          "group": "先后与同时基本结构",
+          "h": "「在……之前」：avant / avant de / avant que",
+          "text": "「在……之前」按后面接什么选三种结构：接名词直接用 {p:avant}（avant le dîner）；前后动作主语相同用 {k:avant de} + 不定式现在时（元音前省音为 avant d'）；前后动作主语不同用 {k:avant que} + 虚拟式，因为「之前」的事在参照时刻尚未发生。",
           "formula": [
-            "{p:avant} + 名词；{k:avant de} + 不定式（主语相同）",
-            "{k:avant que} + 虚拟式（主语不同，可加赘词 ne）"
+            "{p:avant} + 名词 · 同主语：{k:avant de} + 不定式现在时",
+            "异主语：{k:avant que} + 虚拟式"
           ],
           "ex": [
             [
@@ -5447,72 +5483,76 @@
               "主语不同 → avant que + 虚拟式"
             ],
             [
-              "Partons {k:avant qu'}il {k:ne} {v:soit} trop tard.",
-              "趁还不算太晚，我们走吧。",
-              "avant que + 虚拟式；书面可加赘词 ne，不表否定"
+              "Nous préparons la salle {p:avant} la réunion.",
+              "我们在会议前布置房间。",
+              "后接名词 la réunion → 介词 avant"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "「在……之后」：{p:après} + 名词；主语相同时用 {k:après} + 不定式过去时，因为后一个动作要等前一个完成。不定式过去时有三种：après avoir fait、après être parti(e)、après s'être levé(e)，用 être 的要和主语配合，代词随主语变（après nous être levés）。主语不同时用 après que、dès que（一……就）、une fois que（一旦）、aussitôt que + 直陈式，因为前一件事已经或将会成为事实。规范语法和考试要求 après que + 直陈式（Après qu'il est parti…）；口语里常听到 après qu'il soit parti，是类推 avant que 的结果，写作时不要用。",
+          "id": "ant-apres-inf-passe",
+          "tier": "core",
+          "group": "先后与同时基本结构",
+          "h": "同主语「在……之后」：après + 名词 / 不定式过去时",
+          "text": "「在……之后」接名词用 {p:après}；前后主语相同时，{k:après} 后面按规范接不定式过去时（{v:avoir} 或 {v:être} + 过去分词，中间不加 de），不用不定式现在时（与 B2「不定式和从句」口径一致）。助动词分工和配合与复合过去时相同：用 être 的运动或状态动词，过去分词要随主句主语性数配合。",
           "formula": [
-            "{k:après} + {v:avoir} + 过去分词 / {v:être} + 过去分词（配合）/ {v:s'être} + 过去分词（主语相同）",
-            "{k:après que} / {k:dès que} / {k:une fois que} + 直陈式（主语不同）"
+            "{p:après} + 名词 · 同主语：{k:après} + {v:avoir} / {v:être} + 过去分词（不加 de）",
+            "用 {v:être} 时，过去分词随主句主语性数配合"
           ],
           "ex": [
             [
               "{k:Après} {v:avoir dîné}, il est sorti.",
               "吃完晚饭后他出去了。",
-              "après + 不定式过去时"
+              "avoir 动词：après + avoir + 过去分词"
             ],
             [
-              "{k:Dès qu'}il {v:aura} son diplôme, il cherchera du travail.",
-              "他一拿到文凭就去找工作。",
-              "dès que + 直陈式（将来时）"
+              "{k:Après} {v:être rentrée}, Julie s'est couchée.",
+              "朱莉回到家后就去睡了。",
+              "être 动词：过去分词与阴性主语 Julie 配合"
             ],
             [
-              "{k:Après qu'}il {v:est parti}, nous avons fermé la boutique.",
-              "他走了以后，我们关了店。",
-              "après que + 直陈式（规范用法）"
-            ],
-            [
-              "{k:Après} {v:s'être levée}, elle a pris un café.",
-              "她起床后喝了杯咖啡。",
-              "代动词不定式过去时 s'être + 过去分词，与主语 elle 配合"
+              "{p:Après} le concert, ils sont rentrés à pied.",
+              "音乐会结束后，他们步行回家了。",
+              "后接名词 le concert → 介词 après"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "「同时」：pendant que（在……期间）、tandis que（而、同时）、au moment où（正当……的时候）、lorsque / quand（当……时）+ 直陈式。讲过去时，背景动作多用未完成过去时。",
+          "id": "ant-simultaneite",
+          "tier": "core",
+          "group": "先后与同时基本结构",
+          "h": "「同时」：pendant que、tandis que、au moment où、quand / lorsque",
+          "text": "表达两个动作同时发生，用 {k:pendant que}（在……期间）、{k:tandis que}（同时、而）、{k:au moment où}（正当……之际）、{k:quand} / {k:lorsque}（当……时），这些连词后均接直陈式。叙述过去时，持续背景动作常用未完成过去时，突然介入的瞬间动作用复合过去时。",
           "formula": [
-            "{k:pendant que} / {k:tandis que} / {k:au moment où} / {k:lorsque} + 直陈式"
+            "{k:pendant que} / {k:tandis que} / {k:au moment où} / {k:quand} / {k:lorsque} + 直陈式"
           ],
           "ex": [
             [
               "{k:Pendant que} je {v:cuisine}, il met la table.",
               "我做饭的时候，他摆桌子。",
-              "同时进行"
+              "两动作同时进行 → 直陈式现在时"
             ],
             [
               "Il a téléphoné {k:au moment où} je {v:sortais}.",
               "我正要出门的时候他打来电话。",
-              "au moment où + 未完成过去时"
+              "au moment où + 未完成过去时背景"
             ],
             [
               "Il lit le journal {k:tandis qu'}elle {v:prépare} le café.",
               "他看报的同时，她在煮咖啡。",
-              "tandis que + 直陈式：同时（也可表对比）"
+              "tandis que + 直陈式表同时"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "「直到」：{p:jusqu'à} + 名词；{k:jusqu'à ce que}、{k:en attendant que}（在……之前、等到）+ 虚拟式，因为终点还没到。「自从」：{k:depuis que} + 直陈式。",
+          "id": "ant-jusqua-depuis",
+          "tier": "core",
+          "group": "先后与同时基本结构",
+          "h": "「直到」jusqu'à ce que / en attendant que 与「自从」depuis que",
+          "text": "表达时间终点「直到」：接名词用 {p:jusqu'à}；接从句用 {k:jusqu'à ce que} 或 {k:en attendant que}（等到、在……期间）+ 虚拟式（终点在参照时尚未到达，不可漏写 ce 写成 *jusqu'à que；与 B2「虚拟式还是直陈式」一致，即使主语相同表「直到」仍留从句）。表达时间起点「自从」：接名词或副词用 {p:depuis}，接完整从句用 {k:depuis que} + 直陈式（与「时间表达」一致）。",
           "formula": [
-            "{p:jusqu'à} + 名词；{k:jusqu'à ce que} / {k:en attendant que} + 虚拟式",
-            "{k:depuis que} + 直陈式"
+            "{p:jusqu'à} + 名词 · {k:jusqu'à ce que} / {k:en attendant que} + 虚拟式",
+            "{p:depuis} + 名词 / 时间副词 · {k:depuis que} + 直陈式"
           ],
           "ex": [
             [
@@ -5521,75 +5561,204 @@
               "jusqu'à ce que + 虚拟式"
             ],
             [
-              "{k:Depuis qu'}il {v:habite} à la campagne, il est plus calme.",
-              "自从住到乡下，他平静多了。",
-              "depuis que + 直陈式"
-            ],
-            [
               "{k:En attendant qu'}il {v:revienne}, prenons un café.",
               "等他回来的工夫，我们先喝杯咖啡吧。",
-              "en attendant que + 虚拟式（终点未到）"
+              "en attendant que + 虚拟式"
+            ],
+            [
+              "{k:Depuis qu'}il {v:habite} à la campagne, il est plus calme.",
+              "自从住到乡下以来，他更平静。",
+              "depuis que + 直陈式"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "quand、dès que、une fois que、après que 后面先完成的动作，用和主句对应的复合时态：主句现在时 → 复合过去时；主句未完成过去时（过去的习惯）→ 愈过去时；主句将来时 → 先将来时；主句简单过去时 → 先过去时（书面）。",
+          "id": "ant-apres-pronominal",
+          "tier": "advanced",
+          "group": "进阶时态与代动词结构",
+          "h": "代动词的不定式过去时：après m'être / s'être / nous être",
+          "text": "代动词在 {k:après} 后构成不定式过去时，固定用 {v:être} 作助动词，自反代词放在 être 前并随主句主语变换人称（je → {c:m'}{v:être}、tu → {c:t'}{v:être}、il/elle/ils/elles → {c:s'}{v:être}、nous → {c:nous} {v:être}、vous → {c:vous} {v:être}）。自反代词作直接宾语时，过去分词与主句主语性数配合。",
           "formula": [
-            "{k:quand} / {k:dès que} / {k:une fois que} + 复合时态（先完成）+ 主句对应的简单时态",
-            "现在时 ↔ 复合过去时 · 未完成过去时 ↔ 愈过去时 · 将来时 ↔ 先将来时"
+            "{k:après} + {c:m' / t' / s' / nous / vous} + {v:être} + 过去分词（代词随主句主语变）"
+          ],
+          "ex": [
+            [
+              "{k:Après} {c:s'}{v:être levée}, elle a pris un café.",
+              "她起床后喝了杯咖啡。",
+              "主语 elle → s'être + 阴性单数 levée"
+            ],
+            [
+              "{k:Après} {c:nous} {v:être perdus}, nous avons demandé notre chemin.",
+              "迷路以后，我们向人问了路。",
+              "主语 nous → nous être + 复数 perdus"
+            ]
+          ]
+        },
+        {
+          "id": "ant-apres-que-ind",
+          "tier": "advanced",
+          "group": "进阶时态与代动词结构",
+          "h": "异主语「在……之后」：après que / dès que / une fois que + 直陈式",
+          "text": "前后主语不同、表示先于主句发生的动作，用 {k:après que}（在……之后）、{k:dès que} / {k:aussitôt que}（一……就）、{k:une fois que}（一旦），后面按规范接直陈式（过去多用复合过去时或愈过去时，将来配先将来时）。当代口语中 {k:après que} 受 avant que 类推也常见虚拟式，但规范书面语与 DELF / TCF 考试要求接直陈式（口径与「虚拟式现在时」「虚拟式还是直陈式」「先将来时」一致）。",
+          "formula": [
+            "{k:après que} / {k:dès que} / {k:aussitôt que} / {k:une fois que} + 直陈式"
+          ],
+          "ex": [
+            [
+              "{k:Après qu'}il {v:est parti}, nous avons fermé la boutique.",
+              "他走了以后，我们关了店。",
+              "après que 规范接直陈式"
+            ],
+            [
+              "{k:Dès qu'}il {v:aura} son diplôme, il cherchera du travail.",
+              "他一拿到文凭就去找工作。",
+              "dès que + 直陈式将来时"
+            ],
+            [
+              "{k:Aussitôt qu'}elle {v:a reçu} la réponse, elle a prévenu l'équipe.",
+              "她一收到回复，就通知了团队。",
+              "aussitôt que + 直陈式复合过去时"
+            ]
+          ]
+        },
+        {
+          "id": "ant-tense-pairing",
+          "tier": "advanced",
+          "group": "进阶时态与代动词结构",
+          "h": "先完成动作的复合时态配对",
+          "text": "在 {k:quand}、{k:dès que}、{k:une fois que}、{k:après que} 引导的时间从句里，如果动作先于主句完成，从句用与主句时间层对应的复合时态：主句现在时（习惯）配复合过去时；主句未完成过去时（过去习惯）配愈过去时；主句简单将来时或面向将来的命令式配先将来时（说将来的事，从句不能用现在时替代将来时或先将来时）。",
+          "formula": [
+            "主句现在时 ↔ 从句复合过去时 · 主句未完成过去时 ↔ 从句愈过去时",
+            "主句将来时 / 命令式 ↔ 从句先将来时（或简单将来时）"
           ],
           "ex": [
             [
               "{k:Une fois qu'}elle {v:a déposé} les enfants, elle va au bureau.",
-              "她把孩子送到以后就去办公室。",
-              "主句现在时（习惯）→ 先完成的动作用复合过去时"
+              "她送完孩子后就去办公室。",
+              "主句现在时（习惯）→ 从句复合过去时"
             ],
             [
               "{k:Dès qu'}il {v:avait fini} de dîner, il sortait se promener.",
               "他以前一吃完晚饭就出去散步。",
-              "主句未完成过去时（过去习惯）→ 先完成的用愈过去时"
+              "主句未完成过去时 → 从句愈过去时"
             ],
             [
               "{k:Quand} tu {v:auras fini}, appelle-moi.",
-              "你做完了给我打电话。",
-              "将来先完成的动作 → 先将来时"
+              "等你做完以后，给我打电话。",
+              "主句面向将来 → 从句先将来时"
             ]
           ]
         },
         {
-          "index": 5,
-          "text": "tant que（只要……就一直）、chaque fois que、maintenant que（既然现在）、à mesure que / au fur et à mesure que（随着）+ 直陈式；d'ici (à ce) que（到……之前）+ 虚拟式。书面语里可以用「une fois + 过去分词」。",
+          "id": "ant-other-ind-conjs",
+          "tier": "advanced",
+          "group": "进阶时态与代动词结构",
+          "h": "其他直陈式时间连词：tant que、chaque fois que、maintenant que、à mesure que",
+          "text": "{k:tant que}（只要……就一直；否定配先将来时表「在……尚未完成之前」，呼应「先将来时」）、{k:chaque fois que}（每当）、{k:maintenant que}（既然现在）以及 {k:à mesure que} / {k:au fur et à mesure que}（随着）后面均接直陈式，按句意所在时间选现在时、过去时或将来时。",
           "formula": [
-            "{k:tant que} / {k:chaque fois que} / {k:maintenant que} / {k:à mesure que} + 直陈式",
-            "{k:d'ici à ce que} + 虚拟式 · {k:une fois} + 名词 + 过去分词（书面）"
+            "{k:tant que} / {k:chaque fois que} / {k:maintenant que} / {k:à mesure que} + 直陈式"
           ],
           "ex": [
             [
               "{k:Tant qu'}il {v:pleuvra}, nous resterons ici.",
-              "只要雨不停，我们就待在这儿。",
-              "tant que + 直陈式；将来的持续 → 将来时"
-            ],
-            [
-              "{k:Une fois} le travail {v:terminé}, ils sont rentrés.",
-              "活干完以后，他们就回家了。",
-              "une fois + 名词 + 过去分词 = 书面的「……之后」"
+              "只要雨继续下，我们就待在这儿。",
+              "tant que 表将来持续 → 简单将来时"
             ],
             [
               "{k:À mesure que} le temps {v:passe}, il comprend mieux.",
-              "随着时间推移，他理解得更透彻了。",
-              "à mesure que + 直陈式 = 随着"
+              "随着时间推移，他理解得更透彻。",
+              "à mesure que + 直陈式现在时"
+            ],
+            [
+              "{k:Chaque fois qu'}il {v:vient} à Lyon, il passe nous voir.",
+              "他每次来里昂，都会顺路来看我们。",
+              "chaque fois que + 直陈式现在时"
+            ]
+          ]
+        },
+        {
+          "id": "ant-avant-ne-expletif",
+          "tier": "advanced",
+          "group": "进阶时态与代动词结构",
+          "h": "avant que 后的可选书面赘词 ne",
+          "text": "在正式书面语中，{k:avant que} 后的虚拟式动词前常带一个不表否定的赘词 {k:ne}（元音前省音为 n'），省略完全正确。注意不能把赘词 ne 当成否定而补写 pas，否则句意会反转（与 B2「否定的细节」一致）。",
+          "formula": [
+            "{k:avant que} + 主语 + ({k:ne}) + 虚拟式（ne 为可选书面赘词，不加 pas）"
+          ],
+          "ex": [
+            [
+              "Partons {k:avant qu'}il {k:ne} {v:soit} trop tard.",
+              "趁还不算太晚，我们走吧。",
+              "赘词 ne 不表否定，可省"
+            ],
+            [
+              "Ferme la fenêtre {k:avant que} la pluie {k:n'}{v:entre}.",
+              "趁雨还没飘进来，把窗户关上。",
+              "元音前省音为 n'，动词用虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "ant-une-fois-dici",
+          "tier": "detail",
+          "group": "书面压缩与固定表达",
+          "h": "书面压缩 une fois + 名词 + 过去分词 与 d'ici (à ce) que",
+          "text": "书面语常省去从句主谓，用「{k:une fois} + 名词 + 过去分词」紧凑表达「某事完成后」，过去分词随该名词性数配合。表示「在……之前（期限截止前）」还可用 {k:d'ici à ce que}（或 d'ici que）+ 虚拟式。",
+          "formula": [
+            "{k:une fois} + 名词 + 过去分词（与该名词配合）",
+            "{k:d'ici (à ce) que} + 虚拟式（到……之前）"
+          ],
+          "ex": [
+            [
+              "{k:Une fois} le travail {v:terminé}, ils sont rentrés.",
+              "工作完成后，他们就回家了。",
+              "le travail 阳性单数 → terminé"
+            ],
+            [
+              "{k:Une fois} la lettre {v:envoyée}, elle s'est sentie soulagée.",
+              "信寄出去以后，她松了一口气。",
+              "la lettre 阴性单数 → envoyée"
+            ],
+            [
+              "{k:D'ici à ce que} le pont {v:soit} réparé, la route reste déviée.",
+              "在大桥修好之前，道路继续改道。",
+              "d'ici à ce que + 虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "ant-passe-anterieur-idioms",
+          "tier": "detail",
+          "group": "书面压缩与固定表达",
+          "h": "文学先过去时配对与 après manger / dîner 固定说法",
+          "text": "在文学叙事中，主句使用简单过去时时，{k:dès que}、{k:aussitôt que}、{k:quand}、{k:après que} 后紧接其前瞬间完成的动作用先过去时（passé antérieur = avoir / être 的简单过去时 eut / fut + 过去分词，呼应 B2「简单过去时」）。另外，日常里的 {k:après manger}、{k:après dîner}、{k:après boire} 是少数保留不定式现在时的固定说法，不能类推到其他动词（不说 *après finir）。",
+          "formula": [
+            "文学：{k:dès que} / {k:après que} + {v:eut} / {v:fut} + 过去分词 , 主句简单过去时",
+            "少数固定说法：{k:après manger} / {k:après dîner}（不可类推到一般动词）"
+          ],
+          "ex": [
+            [
+              "{k:Dès qu'}il {v:eut terminé} sa lecture, il ferma le cahier.",
+              "他一读完，便合上笔记本。",
+              "先过去时 eut terminé 配简单过去时 ferma"
+            ],
+            [
+              "Nous faisons souvent une courte promenade {k:après dîner}.",
+              "我们晚饭后常常短暂散步。",
+              "après dîner 为少数固定说法"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "先后与同时：连接词和语式",
+          "title": "先后与同时连接词速查表",
+          "role": "quickref",
           "headers": [
             "关系",
             "+ 名词",
-            "+ 不定式（同主语）",
+            "同主语（不定式 / 副动词）",
             "+ 从句（异主语）",
             "语式"
           ],
@@ -5606,7 +5775,7 @@
               "{p:après}",
               "{k:après} + 不定式过去时",
               "{k:après que}",
-              "直陈式"
+              "直陈式（规范）"
             ],
             [
               "一……就",
@@ -5617,7 +5786,7 @@
             ],
             [
               "一旦",
-              "{k:une fois} + 过去分词",
+              "{k:une fois} + 名词 + 过去分词",
               "—",
               "{k:une fois que}",
               "直陈式"
@@ -5633,7 +5802,7 @@
               "直到",
               "{p:jusqu'à}",
               "—",
-              "{k:jusqu'à ce que}",
+              "{k:jusqu'à ce que} / {k:en attendant que}",
               "虚拟式"
             ],
             [
@@ -5644,38 +5813,190 @@
               "直陈式"
             ]
           ]
+        },
+        {
+          "title": "先完成动作的时态配对表",
+          "tag": "ant-tense-pairing",
+          "headers": [
+            "时间层",
+            "主句时态",
+            "先完成从句时态",
+            "例句"
+          ],
+          "rows": [
+            [
+              "现在习惯",
+              "现在时",
+              "复合过去时",
+              "{k:Dès qu'}il {v:a fini}, il sort."
+            ],
+            [
+              "过去习惯",
+              "未完成过去时",
+              "愈过去时",
+              "{k:Dès qu'}il {v:avait fini}, il sortait."
+            ],
+            [
+              "将来动作",
+              "简单将来时 / 命令式",
+              "先将来时",
+              "{k:Quand} tu {v:auras fini}, appelle-moi."
+            ],
+            [
+              "文学叙事",
+              "简单过去时",
+              "先过去时",
+              "{k:Dès qu'}il {v:eut fini}, il partit."
+            ]
+          ]
         }
       ],
       "pitfalls": [
         {
           "wrong": "Après finir son travail, il est rentré.",
           "right": "{k:Après} {v:avoir fini} son travail, il est rentré.",
-          "why": "按「做完工作之后」直接用不定式。après 后面要用不定式过去时，表示前一个动作已经完成。",
-          "tag": "t0"
+          "why": "照中文「做完工作后」直接用了不定式现在时。après 后面按规范用不定式过去时，体现前一个动作先完成。",
+          "tag": "ant-apres-inf-passe"
         },
         {
           "wrong": "Après être rentré, Julie s'est couchée.",
           "right": "{k:Après} être rentr{a:ée}, Julie s'est couchée.",
-          "why": "不定式过去时用 être 时，过去分词同样要和主语（Julie，阴性）配合。",
-          "tag": "t1"
+          "why": "忽略了 être 不定式过去时的配合。rentrer 用 être 作助动词，过去分词要与阴性主语 Julie 配合写 rentrée。",
+          "tag": "ant-apres-inf-passe"
         },
         {
-          "wrong": "Nous sommes partis après qu'il soit arrivé.",
-          "right": "Nous sommes partis {k:après qu'}il {v:est arrivé}.",
-          "why": "受 avant que + 虚拟式类推。après que 引出的是已经发生的事实，规范用法接直陈式；只有 avant que 接虚拟式。",
-          "tag": "t2"
+          "wrong": "Après s'être levé tôt, j'ai pris le premier train.",
+          "right": "{k:Après} {c:m'}{v:être levé} tôt, j'ai pris le premier train.",
+          "why": "代动词的不定式过去时照搬了词典形式 s'être。主句主语是 je，自反代词必须同步变为 m'。",
+          "tag": "ant-apres-pronominal"
         },
         {
           "wrong": "Quand tu finis tes devoirs, tu pourras sortir.",
           "right": "Quand tu {v:auras fini} tes devoirs, tu pourras sortir.",
-          "why": "中文「做完作业」不标时态。说将来的事时，先完成的那个动作用先将来时。",
-          "tag": "t4"
+          "why": "中文「等你做完作业」不标将来时态。法语说将来的先完成动作，quand 从句须配先将来时。",
+          "tag": "ant-tense-pairing"
+        },
+        {
+          "wrong": "Explique-lui avant qu'elle ne prenne pas une mauvaise décision.",
+          "right": "Explique-lui {k:avant qu'}elle {k:ne} {v:prenne} une mauvaise décision.",
+          "why": "把 avant que 后的书面赘词 ne 当成否定而补了 pas，导致句意相反。赘词 ne 不表否定，删去 pas 即可。",
+          "tag": "ant-avant-ne-expletif"
         }
       ],
-      "exceptions": [
-        "après manger、après dîner 是少数固定说法，不能类推（不说 après finir）。",
-        "口语里 après que + 虚拟式很常见，但规范语法和考试要求直陈式。",
-        "avant que 和 à moins que、de peur que 一样可以带赘词 ne，不表示否定。"
+      "pairs": [
+        {
+          "a": "Je vérifie les billets avant de partir.",
+          "b": "Je vérifie les billets avant que tu partes.",
+          "d": "两个动作主语相同（都是 je）用 avant de + 不定式；主语不同（je 和 tu）改用 avant que + 虚拟式",
+          "tag": "ant-avant"
+        },
+        {
+          "a": "Nous sommes partis après qu'il est arrivé.",
+          "b": "Nous sommes partis avant qu'il soit arrivé.",
+          "d": "avant que 接虚拟式；après que 在规范书面语与考试中接直陈式（当代口语偶见虚拟式类推，正式写作宜用直陈式）",
+          "tag": "ant-apres-que-ind"
+        },
+        {
+          "a": "Dès qu'il avait fini de dîner, il sortait se promener.",
+          "b": "Dès qu'il aura fini de dîner, il sortira se promener.",
+          "d": "主句是未完成过去时（过去习惯），先完成动作用愈过去时；主句是将来的事，先完成动作用先将来时",
+          "tag": "ant-tense-pairing"
+        },
+        {
+          "a": "Après m'être réveillé, j'ai préparé du café.",
+          "b": "Après s'être réveillée, elle a préparé du café.",
+          "d": "代动词不定式过去时的自反代词随主句主语变化，作直宾时过去分词也随主语配合",
+          "tag": "ant-apres-pronominal"
+        }
+      ],
+      "tagAliases": {
+        "r0": "ant-avant",
+        "r1": "ant-apres-inf-passe",
+        "r2": "ant-simultaneite",
+        "r3": "ant-jusqua-depuis",
+        "r4": "ant-tense-pairing",
+        "r5": "ant-other-ind-conjs",
+        "t0": "ant-apres-inf-passe",
+        "t1": "ant-apres-inf-passe",
+        "t2": "ant-apres-que-ind",
+        "t3": "ant-avant-ne-expletif",
+        "t4": "ant-tense-pairing",
+        "t5": "ant-apres-pronominal"
+      },
+      "drillPatches": [
+        { "match": "Éteins la lumière avant de sortir.", "g": "ant-avant" },
+        { "match": "Partons avant qu'il soit trop tard.", "g": "ant-avant" },
+        { "match": "Avant le dîner, les enfants prennent leur bain.", "g": "ant-avant" },
+        { "match": "Rassemblons nos affaires avant qu'il fasse nuit.", "g": "ant-avant" },
+        { "match": "Pense à éteindre ton téléphone avant entrer dans la salle d'examen.", "g": "ant-avant" },
+        { "match": "Je vérifie mon passeport, puis je vais à l'aéroport.", "g": "ant-avant" },
+        { "match": "Termine ce dossier avant de partir.", "g": "ant-avant" },
+        { "match": "Après la conférence, les chercheurs ont échangé leurs coordonnées.", "g": "ant-apres-inf-passe" },
+        { "match": "Aussitôt qu'elle a reçu la réponse, elle a prévenu toute l'équipe.", "g": "ant-apres-que-ind" },
+        { "match": "Après de lire attentivement le contrat, Lucas l'a signé.", "g": "ant-apres-inf-passe" },
+        { "match": "Après avoir signé le bail, les nouveaux locataires ont récupéré les clés.", "g": "ant-apres-inf-passe" },
+        { "match": "J'ai relu mes réponses, puis j'ai rendu ma copie.", "g": "ant-apres-inf-passe" },
+        { "match": "Pendant que les enfants dormaient, elle lisait tranquillement.", "g": "ant-simultaneite" },
+        { "match": "Il a téléphoné au moment où je sortais.", "g": "ant-simultaneite" },
+        { "match": "Tandis que tu faisais la queue au guichet, je gardais les valises sur le quai.", "g": "ant-simultaneite" },
+        { "match": "Tandis que je conduisais sur l'autoroute, ma sœur suivait l'itinéraire sur la carte.", "g": "ant-simultaneite" },
+        { "match": "Pendant que tu fasses la vaisselle, je range le salon.", "g": "ant-simultaneite" },
+        { "match": "Lorsque je suis entré dans la bibliothèque, tout le monde travaillait en silence.", "g": "ant-simultaneite" },
+        { "match": "Attends-moi ici jusqu'à ce que je revienne.", "g": "ant-jusqua-depuis" },
+        { "match": "Depuis qu'il a déménagé, on ne le voit plus.", "g": "ant-jusqua-depuis" },
+        { "match": "Je lis un peu en attendant que le dîner soit prêt.", "g": "ant-jusqua-depuis" },
+        { "match": "Depuis qu'elle vit à Bordeaux, elle va souvent à la mer le week-end.", "g": "ant-jusqua-depuis" },
+        { "match": "Je reste dans le couloir en attendant que le bureau soit libre.", "g": "ant-jusqua-depuis" },
+        { "match": "Le musée reste ouvert jusqu'à que tous les visiteurs soient sortis.", "g": "ant-jusqua-depuis" },
+        { "match": "Nous avons discuté jusqu'à la fermeture du restaurant.", "g": "ant-jusqua-depuis" },
+        { "match": "Une fois que tu auras lu ce livre, prête-le-moi.", "g": "ant-tense-pairing" },
+        { "match": "Chaque matin, dès qu'elle a préparé son thé, elle ouvre les volets.", "g": "ant-tense-pairing" },
+        { "match": "Quand nous étions enfants, une fois que nous avions fini nos devoirs, nous allions jouer dans le jardin.", "g": "ant-tense-pairing" },
+        { "match": "Dès qu'elle eut ouvert l'enveloppe, elle reconnut l'écriture de son grand-père.", "g": "ant-passe-anterieur-idioms" },
+        { "match": "Quand j'habitais à Lyon, dès que j'avais terminé mon cours, je passais à la librairie.", "g": "ant-tense-pairing" },
+        { "match": "Chaque été, une fois que nous avons récolté les tomates, ma grand-mère préparait de la sauce.", "g": "ant-tense-pairing" },
+        { "match": "Vous signerez le contrat, puis vous recevrez votre badge d'accès.", "g": "ant-tense-pairing" },
+        { "match": "Tant que tu n'auras pas fini tes devoirs, tu ne sortiras pas.", "g": "ant-other-ind-conjs" },
+        { "match": "Une fois le dîner terminé, nous sommes sortis.", "g": "ant-une-fois-dici" },
+        { "match": "D'ici à ce que le nouveau bâtiment soit inauguré, les cours auront lieu dans l'annexe.", "g": "ant-une-fois-dici" },
+        { "match": "Maintenant que vous savez toute la vérité, quelle décision allez-vous prendre ?", "g": "ant-other-ind-conjs", "z": "既然您现在知道整个真相，您打算做什么决定？" },
+        { "match": "Chaque fois qu'il vient à Strasbourg, il passe saluer son ancien professeur.", "g": "ant-other-ind-conjs" },
+        { "match": "Une fois la lettre envoyée, il s'est senti soulagé.", "g": "ant-une-fois-dici" },
+        { "match": "À mesure que le soleil disparaît, la température baisse rapidement.", "g": "ant-other-ind-conjs" },
+        { "match": "Quand la décision a été prise, le comité a publié un communiqué.", "g": "ant-une-fois-dici" },
+        { "match": "Après avoir fini son travail, il est allé courir.", "g": "ant-apres-inf-passe" },
+        { "match": "Après avoir vérifié tous les chiffres, la comptable a transmis le bilan.", "g": "ant-apres-inf-passe" },
+        { "match": "Après avoir consulté son médecin, Julien a décidé de ralentir le rythme.", "g": "ant-apres-inf-passe" },
+        { "match": "Après fermer les fenêtres, nous avons coupé le chauffage.", "g": "ant-apres-inf-passe" },
+        { "match": "Après avoir bu un café serré, Marc s'est remis au travail.", "g": "ant-apres-inf-passe" },
+        { "match": "Après être rentrée, Sophie a pris une douche.", "g": "ant-apres-inf-passe" },
+        { "match": "Après être partis à l'aube, les randonneurs ont atteint le sommet avant midi.", "g": "ant-apres-inf-passe" },
+        { "match": "Après être arrivées à Marseille, Claire et Léa ont déposé leurs sacs à l'hôtel.", "g": "ant-apres-inf-passe" },
+        { "match": "Après être descendu du train, Amélie a immédiatement appelé sa mère.", "g": "ant-apres-inf-passe" },
+        { "match": "Après être restés deux heures dans les embouteillages, mes collègues sont enfin arrivés.", "g": "ant-apres-inf-passe" },
+        { "match": "Mes sœurs sont allées au marché, puis elles ont préparé le déjeuner.", "g": "ant-apres-inf-passe" },
+        { "match": "Le journaliste a publié l'article après que le ministre a fait sa déclaration.", "g": "ant-apres-que-ind" },
+        { "match": "Prévenez-moi avant que le livreur parte.", "g": "ant-avant" },
+        { "match": "La bibliothécaire ferme les portes après que le dernier lecteur est parti.", "g": "ant-apres-que-ind" },
+        { "match": "Le quartier redevient calme après que les touristes soient partis.", "g": "ant-apres-que-ind", "z": "游客离开以后，这个街区又恢复宁静。" },
+        { "match": "Nous avons quitté le quai après que le train est parti.", "g": "ant-apres-que-ind" },
+        { "match": "Ferme les volets avant qu'il ne pleuve.", "g": "ant-avant-ne-expletif" },
+        { "match": "Parle-lui franchement avant qu'il n'apprenne la nouvelle par quelqu'un d'autre.", "g": "ant-avant-ne-expletif" },
+        { "match": "Rappelle ton frère avant qu'il ne parte en voyage.", "g": "ant-avant-ne-expletif" },
+        { "match": "Nous devons rentrer avant que le brouillard ne devienne trop épais.", "g": "ant-avant-ne-expletif" },
+        { "match": "Explique-lui la situation avant qu'elle ne prenne pas une mauvaise décision.", "g": "ant-avant-ne-expletif" },
+        { "match": "Dès qu'il aura son diplôme, il cherchera du travail.", "g": "ant-tense-pairing" },
+        { "match": "Quand tu seras à Paris la semaine prochaine, passe prendre un café chez moi.", "g": "ant-tense-pairing" },
+        { "match": "Dès que nous recevrons les résultats, nous vous contacterons.", "g": "ant-tense-pairing" },
+        { "match": "Quand tu verras Paul demain, transmets-lui mes amitiés.", "g": "ant-tense-pairing" },
+        { "match": "Une fois que tu finis cet exercice, nous passerons à la suite.", "g": "ant-tense-pairing" },
+        { "match": "Quand le printemps reviendra, nous planterons des fleurs sur le balcon.", "g": "ant-tense-pairing" },
+        { "match": "Après s'être douchée, Marie est sortie.", "g": "ant-apres-pronominal" },
+        { "match": "Après nous être perdus dans la vieille ville, nous avons demandé notre chemin.", "g": "ant-apres-pronominal" },
+        { "match": "Après t'être reposé un moment, tu te sentiras beaucoup mieux.", "g": "ant-apres-pronominal" },
+        { "match": "Après s'être levé très tôt, j'ai pu prendre le premier train.", "g": "ant-apres-pronominal" },
+        { "match": "Après m'être préparé en cinq minutes, je suis descendu ouvrir la porte.", "g": "ant-apres-pronominal" },
+        { "match": "Elle s'est inscrite au cours, puis elle a reçu le programme.", "g": "ant-apres-pronominal" }
       ]
     },
     "interrogation": {
@@ -8058,94 +8379,144 @@
       ]
     },
     "cause-consequence": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "因果连接词按句法分为连词（接完整从句）、介词短语（接名词或不定式）与句间副词。核心层掌握基本原因连词与位置、原因介词的好坏色彩、常见结果表达与程度结果；进阶层细化书面原因表达、avoir 状态短语的结果从句、结果词的语体分工、en effet 与 en fait 以及并列原因 et que；细节层补充 d'où + 名词、句首 Aussi 倒装与否定原因 non que。",
+      "motto": "原因分句名与好坏，comme 首 car 后；结果分语体，si 配形副 tant de 配名",
+      "decide": [
+        "先分清引出原因还是结果？ → 引出原因看第 2–3 步；引出结果看第 4–5 步；证实解释前句用 en effet，纠正误解说出实情用 en fait",
+        "原因后面接名词 / 不定式，还是完整句子？ → 接名词：好结果用 grâce à，坏结果用 à cause de，正式中性用 en raison de / du fait de / 通常不变形的 étant donné；反复导致用 à force de，缺少用 faute de；接完整句子进入下一步",
+        "原因 + 完整句子（直陈式），看位置与语境 → 句首常用 comme（不放后半句）；后半句补充用 car（不放句首）；回答 pourquoi 用 parce que；对方已知用 puisque；正式用 étant donné que / vu que / du fait que；借口用 sous prétexte que；并列第二个原因用 et que",
+        "结果是一般结果，还是程度引出的结果？ → 仅接名词用 d'où；接句子按语体选（口语 du coup / alors / c'est pour ça que，通用 donc / si bien que / de sorte que + 直陈式，正式 par conséquent / c'est pourquoi / c'est la raison pour laquelle；分句首 aussi 倒装）；程度结果进入下一步",
+        "程度结果看被修饰的词性 → 形容词、副词以及 avoir faim / peur / envie 等状态短语用 si / tellement … que；动词用 tellement / tant … que；名词用 tellement de / tant de + 无冠词名词 + que（或 un(e) tel(le) + 名词 + que）"
+      ],
+      "walk": {
+        "s": "Comme il pleuvait fort et que la route était bloquée à cause d'un accident, nous avons dû faire un long détour, d'où notre retard.",
+        "z": "因为雨下得很大，而且道路因事故受阻，我们不得不绕了一大圈，所以才迟到了。",
+        "steps": [
+          [
+            "句首的原因从句为什么用 Comme，不用 Car？",
+            "原因从句放句首用 comme（后接直陈式 pleuvait）；car 仅放后半句，不放句首"
+          ],
+          [
+            "第二个并列原因从句为什么写 et que，不重复 comme？",
+            "两个原因从句并列时，第二个用 et que 替代前面的连词，仍接直陈式"
+          ],
+          [
+            "un accident 前面为什么用 à cause d'，不用 parce que 或 grâce à？",
+            "后面是名词短语（无动词），不用 parce que；路被堵是不利结果，不用 grâce à → à cause d'"
+          ],
+          [
+            "句尾 notre retard 前面为什么用 d'où，不用 donc 或 si bien que？",
+            "这里引出结果，但后面仅有表结果的名词短语 notre retard、无变位动词 → 用 d'où + 名词"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "引出原因从句（后接直陈式）的连词各有分工：{k:parce que} 回答 pourquoi，提供对方不知道的原因，一般放在主句后，也是唯一能单独回答问题的（— Pourquoi ? — Parce que…）；{k:car} 用于书面，补充解释，只能放在后半句；{k:comme} 只能放在句首，先交代原因再说结果；{k:puisque}（既然）引出对方已知或显而易见的原因；{k:étant donné que}、{k:vu que} 较正式，强调「鉴于」。",
+          "id": "cc-cause-clause",
+          "tier": "core",
+          "group": "核心因果结构",
+          "h": "原因从句：parce que、comme、car、puisque + 直陈式",
+          "text": "引出原因从句的四组核心连词均接直陈式，但位置和语用各不相同：{k:parce que} 提供新信息，可单独回答 pourquoi，通常置于主句后；{k:comme} 表原因时仅放句首，先因后果；{k:car} 偏书面、作补充说明，仅放后半句；{k:puisque}（「既然」）引出对方已知或显而易见的理由，前后皆可。",
           "formula": [
-            "{k:parce que} / {k:puisque} / {k:étant donné que} / {k:vu que} + 直陈式",
-            "{k:Comme} + 原因（句首）, 结果；结果 , {k:car} + 原因（句中）"
+            "{k:parce que} / {k:puisque} + 直陈式（parce que 回答 pourquoi）",
+            "句首：{k:Comme} + 原因 , 结果 · 后半句：结果 , {k:car} + 原因"
           ],
           "ex": [
             [
               "{k:Comme} il n'y avait plus de train, nous avons pris un taxi.",
               "因为没有火车了，我们打了车。",
-              "comme 放在句首"
+              "comme 放句首，先因后果"
             ],
             [
-              "{k:Puisque} tu es là, aide-moi.",
-              "既然你在，就帮帮我。",
-              "puisque = 对方已知的原因"
+              "{k:Puisque} tu es là, aide-moi à ranger la table.",
+              "既然你在，就帮我收拾桌子吧。",
+              "puisque 引出对方已知事实"
             ],
             [
               "Il est resté chez lui, {k:car} il était malade.",
               "他待在家里，因为他病了。",
-              "car 只能放在后半句"
+              "car 置于后半句补充原因"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "原因后面只接名词或不定式时用介词短语：{p:grâce à} + 名词（带来好结果的原因）；{p:à cause de} + 名词（带来坏结果的原因）；{p:en raison de} + 名词（中性、正式，常见于公告）；{p:à force de} + 不定式或名词（靠反复做某事）；{p:faute de} + 名词或不定式（因为缺少）。",
+          "id": "cc-cause-prep",
+          "tier": "core",
+          "group": "核心因果结构",
+          "h": "原因介词短语：grâce à、à cause de、en raison de、à force de、faute de",
+          "text": "原因后面接名词（而不是完整句子）时，不能用 parce que，要按结果色彩选介词短语：{p:grâce à} + 名词用于带来好结果的原因；{p:à cause de} + 名词用于带来坏结果的原因；{p:en raison de} + 名词中性正式，常见于公告与报道。接不定式或无冠词名词时，{p:à force de} 表「靠反复做」，{p:faute de} 表「由于缺少」。",
           "formula": [
-            "{p:grâce à}（好）/ {p:à cause de}（坏）/ {p:en raison de}（中性正式）+ 名词",
-            "{p:à force de} + 不定式 / 名词；{p:faute de} + 名词 / 不定式"
+            "{p:grâce à}（好结果）/ {p:à cause de}（坏结果）/ {p:en raison de}（中性正式）+ 名词",
+            "{p:à force de}（反复）/ {p:faute de}（缺少）+ 名词或不定式"
           ],
           "ex": [
             [
               "Le match a été annulé {p:à cause de} la pluie.",
               "比赛因下雨被取消了。",
-              "坏结果 → à cause de"
+              "不利结果 + 名词 → à cause de"
             ],
             [
-              "{p:À force de} répéter, il a retenu le poème.",
-              "反复背诵，他终于记住了这首诗。",
-              "à force de + 不定式"
+              "La pianiste a progressé {p:grâce au} soutien de sa professeure.",
+              "多亏她老师的支持，这位钢琴手取得了进步。",
+              "好结果 + 阳性名词 → grâce à + le = grâce au"
             ],
             [
               "Le vol est retardé {p:en raison de} la grève.",
               "因罢工，航班延误。",
-              "正式公告用 en raison de"
+              "正式中性公告 → en raison de"
             ],
             [
-              "{p:Faute de} temps, je n'ai pas pu finir.",
-              "因为没时间，我没能做完。",
-              "faute de + 无冠词名词 = 由于缺少"
+              "{p:À force de} répéter, il a retenu le poème.",
+              "反复背诵后，他记住了这首诗。",
+              "à force de + 不定式"
+            ],
+            [
+              "{p:Faute de} temps, je n'ai pas pu terminer ce rapport.",
+              "因为缺少时间，我没能完成这份报告。",
+              "faute de + 无冠词名词"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "表示结果：① 句间副词或连接词：donc（所以，通用）、alors（口语）、c'est pourquoi、par conséquent（正式）、du coup（口语）；② 连词 + 直陈式：{k:si bien que}、{k:de sorte que}（以致于，结果已成事实）。",
+          "id": "cc-conseq-basic",
+          "tier": "core",
+          "group": "核心因果结构",
+          "h": "基本结果表达：donc、c'est pourquoi、si bien que / de sorte que",
+          "text": "引出一般结果有两类基本工具：句间连接词 {k:donc}（通用）、{k:c'est pourquoi}（后直接接主语，不加 que）、{k:par conséquent}（较正式）、{k:alors} / {k:du coup}（偏口语）；以及连词 {k:si bien que}、{k:de sorte que} + 直陈式，引出客观发生的实际结果（区分于「目的」中 de sorte que + 虚拟式）。",
           "formula": [
-            "句间：{k:donc} / {k:alors} / {k:c'est pourquoi} / {k:par conséquent}",
-            "{k:si bien que} / {k:de sorte que} + 直陈式（实际结果）"
+            "句间：{k:donc} / {k:c'est pourquoi} / {k:par conséquent} / {k:alors} / {k:du coup}",
+            "从句：{k:si bien que} / {k:de sorte que} + 直陈式（客观结果）"
           ],
           "ex": [
             [
               "Il a raté son train, {k:donc} il est arrivé en retard.",
               "他错过了火车，所以迟到了。",
-              "donc 连接结果"
+              "donc 引出结果"
             ],
             [
               "Il a plu toute la nuit, {k:si bien que} la route {v:est} fermée.",
-              "下了一整夜雨，以致道路封闭了。",
+              "下了一整夜雨，以致道路封闭。",
               "si bien que + 直陈式"
             ],
             [
-              "Le magasin était fermé ; {k:par conséquent}, nous sommes rentrés.",
-              "商店关门了，因此我们回家了。",
-              "par conséquent：书面语的「因此」"
+              "Le pont est fermé ; {k:c'est pourquoi} le bus change d'itinéraire.",
+              "这座桥目前封闭；因此公交车改道。",
+              "c'est pourquoi 后直接接主语，不加 que"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "「如此……以至于……」：{k:si} / {k:tellement} + 形容词或副词 + {k:que}；动词 + {k:tellement} / {k:tant} + {k:que}；{k:tellement de} / {k:tant de} + 名词 + {k:que}。que 后面用直陈式，表示实际发生的结果。",
+          "id": "cc-degree-result",
+          "tier": "core",
+          "group": "核心因果结构",
+          "h": "程度引出的结果：si / tellement / tant / un(e) tel(le) … que",
+          "text": "表示「如此……以至于……」并接实际结果（直陈式），须按被修饰成分选词：形容词或副词前用 {k:si} / {k:tellement} … {k:que}（不用 très / tant）；动词用「动词 + {k:tellement} / {k:tant} + {k:que}」（复合时态放在助动词后，不用 si）；名词前用 {k:tellement de} / {k:tant de} + 无冠词名词 + {k:que}，也可用配合性数的 {k:un(e) tel(le)} + 名词 + {k:que}。",
           "formula": [
             "{k:si} / {k:tellement} + 形容词 / 副词 + {k:que} + 直陈式",
-            "动词 + {k:tellement} / {k:tant} + {k:que}；{k:tant de} / {k:tellement de} + 名词 + {k:que}"
+            "动词 + {k:tellement} / {k:tant} + {k:que} · {k:tant de} / {k:tellement de} + 名词 + {k:que}",
+            "{k:un(e) tel(le)} + 单数名词 + {k:que}（tel 随名词性数配合）"
           ],
           "ex": [
             [
@@ -8156,55 +8527,240 @@
             [
               "Il y avait {k:tant de} monde {k:qu'}on ne pouvait pas entrer.",
               "人多得进不去。",
-              "tant de + 名词 + que"
+              "tant de + 无冠词名词 + que"
             ],
             [
               "Il a {k:tellement} travaillé {k:qu'}il {v:est tombé} malade.",
               "他工作太拼命，结果病倒了。",
-              "动词 + tellement + que + 直陈式"
+              "动词 + tellement + que"
+            ],
+            [
+              "Il y avait {k:une telle} foule {k:qu'}on avançait à peine.",
+              "人群太密集，大家几乎走不动。",
+              "une telle 随阴性名词 foule 配合"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "原因：étant donné（+ 名词，不变形）、étant donné que、du fait de / du fait que；sous prétexte que（借口，说话人并不相信）；d'autant plus que（何况、尤其因为）。结果：d'où + 名词；c'est la raison pour laquelle；句首的 aussi（因此）后面主谓倒装。",
+          "id": "cc-cause-formal",
+          "tier": "advanced",
+          "group": "进阶辨析与语体",
+          "h": "书面与带态度的原因表达：étant donné、vu que、du fait de / que、sous prétexte que、d'autant plus que",
+          "text": "报刊与正式写作中常用的原因表达包括：{k:étant donné} + 名词（置于名词前通常不变形）或 {k:étant donné que} + 直陈式（「鉴于」）；{k:vu que} + 直陈式（偏日常到中性）；{k:du fait de} + 名词 / {k:du fait que} + 直陈式（「由于……」）；{k:sous prétexte que} + 直陈式（「以……为借口」，暗示说话人不信这个理由）；{k:d'autant plus que} + 直陈式（「何况、尤其因为」，追加分量更重的原因）。",
           "formula": [
-            "原因：{k:étant donné} + 名词 · {k:étant donné que} / {k:sous prétexte que} / {k:d'autant plus que} + 直陈式",
-            "结果：{k:d'où} + 名词 · {k:c'est la raison pour laquelle} · 句首 {k:Aussi} + 倒装"
+            "{k:étant donné} / {k:du fait de} + 名词 · {k:étant donné que} / {k:vu que} / {k:du fait que} + 直陈式",
+            "{k:sous prétexte que}（借口）/ {k:d'autant plus que}（何况）+ 直陈式"
           ],
           "ex": [
             [
               "{k:Étant donné} les circonstances, la réunion est reportée.",
-              "鉴于目前的情况，会议推迟。",
-              "étant donné + 名词，不变形（书面）"
+              "鉴于目前情况，会议推迟。",
+              "étant donné + 名词通常不变形"
             ],
             [
               "Il n'est pas venu {k:sous prétexte qu'}il {v:avait} trop de travail.",
               "他借口工作太多没有来。",
-              "sous prétexte que + 直陈式：说话人不信这个理由"
+              "sous prétexte que 带不信任色彩"
             ],
             [
+              "Les ventes reculent {k:du fait de} la hausse des prix.",
+              "由于涨价，销量下滑。",
+              "du fait de + 名词短语"
+            ]
+          ]
+        },
+        {
+          "id": "cc-degree-avoir-state",
+          "tier": "advanced",
+          "group": "进阶辨析与语体",
+          "h": "结果从句中的 avoir 状态短语：si / tellement + faim / peur / envie … que",
+          "text": "在「如此……以至于……」的结果从句场景里，{v:avoir} faim / soif / froid / chaud / peur / sommeil / envie 等无冠词状态短语整体相当于形容词性状语，前面直接加 {k:si} 或 {k:tellement}（不加 de，不说 *tellement de faim），也可以换用 une telle faim 等结构。单独加强这些状态短语的程度时用 très，详见 A2「易混词辨析」。",
+          "formula": [
+            "{v:avoir} + {k:si} / {k:tellement} + faim / peur / froid / sommeil / envie + {k:que}（不加 de）"
+          ],
+          "ex": [
+            [
+              "J'avais {k:si} peur {k:que} je n'ai pas pu bouger.",
+              "我吓得动弹不得。",
+              "avoir peur 中间直接用 si，不加 de"
+            ],
+            [
+              "Les enfants avaient {k:tellement} envie de jouer {k:qu'}ils se sont levés à six heures.",
+              "孩子们太想玩，六点就起床了。",
+              "avoir envie 中间直接用 tellement，不加 de"
+            ]
+          ]
+        },
+        {
+          "id": "cc-conseq-register",
+          "tier": "advanced",
+          "group": "进阶辨析与语体",
+          "h": "结果连接词的语体分工：口语 vs 通用 vs 正式书面",
+          "text": "结果连接词须按场合选择语体，口语表达在日常对话里自然得体，但不宜直接放进公函或 B2 议论文：日常口语常用 {k:du coup}、{k:alors}、{k:c'est pour ça que}；通用场合用 {k:donc}；正式书面与公函优先用 {k:par conséquent}、{k:en conséquence}、{k:c'est pourquoi}、{k:c'est la raison pour laquelle}。",
+          "formula": [
+            "口语：{k:du coup} / {k:alors} / {k:c'est pour ça que} · 通用：{k:donc}",
+            "正式书面：{k:par conséquent} / {k:c'est pourquoi} / {k:c'est la raison pour laquelle}"
+          ],
+          "ex": [
+            [
+              "Mon train a été supprimé, {k:du coup} je suis rentré en bus.",
+              "我的火车取消了，结果我坐公交车回家的。",
+              "口语对话用 du coup 很自然"
+            ],
+            [
+              "La salle est en travaux ; {k:par conséquent}, le colloque est déplacé.",
+              "礼堂正在施工；因此，研讨会改址举行。",
+              "正式书面语选用 par conséquent"
+            ],
+            [
+              "Les ressources diminuent ; {k:c'est la raison pour laquelle} la mairie agit.",
+              "资源在减少；这就是市政府采取行动的原因。",
+              "正式书面句型，laquelle 与阴性 raison 配合"
+            ]
+          ]
+        },
+        {
+          "id": "cc-en-effet-vs-fait",
+          "tier": "advanced",
+          "group": "进阶辨析与语体",
+          "h": "证实解释 en effet vs 纠正实情 en fait",
+          "text": "{k:en effet} 用来证实、解释前一句话为什么成立（「确实、因为」），前后两句方向一致；{k:en fait}（或 en réalité）用来纠正前文误解或揭示真实情况（「其实、事实上」），前后常带转折对比（口径与 B2「逻辑连接词」完全一致）。",
+          "formula": [
+            "{k:en effet} = 证实、补充原因（「确实如此，因为……」）",
+            "{k:en fait} = 纠正看法、说出实情（「其实、事实上」）"
+          ],
+          "ex": [
+            [
+              "Cet hiver a été doux : {k:en effet}, il n'a presque pas gelé.",
+              "今年冬天很暖和：确实，几乎没结过冰。",
+              "后句用事实证实前句 → en effet"
+            ],
+            [
+              "Je croyais qu'il était suisse ; {k:en fait}, il vient de Belgique.",
+              "我以为他是瑞士人；其实他来自比利时。",
+              "后句纠正前文误解 → en fait"
+            ]
+          ]
+        },
+        {
+          "id": "cc-coord-et-que",
+          "tier": "advanced",
+          "group": "进阶辨析与语体",
+          "h": "并列原因从句：第二个用 et que + 直陈式",
+          "text": "两个原因从句并列且各有独立主语时，第二个从句不能只写 et 省去连词，也不必笨重重复前面的 parce que / comme / puisque，通常用 {k:et que}（元音前省音为 et qu'）替代前面的原因连词，且动词照常使用直陈式。",
+          "formula": [
+            "{k:Comme} / {k:Parce que} / {k:Puisque} + 分句 1 + {k:et que} + 分句 2（直陈式）"
+          ],
+          "ex": [
+            [
+              "{k:Comme} il pleuvait {k:et que} j'étais fatigué, je suis resté chez moi.",
+              "因为下雨，而且我又累，我就待在家里了。",
+              "et que 代替第二个 comme，仍接直陈式"
+            ],
+            [
+              "Elle a refusé {k:parce que} le trajet était long {k:et qu'}elle travaillait le samedi.",
+              "她拒绝了，因为通勤远而且周六还要上班。",
+              "et qu' 代替第二个 parce que"
+            ]
+          ]
+        },
+        {
+          "id": "cc-dou-aussi-inv",
+          "tier": "detail",
+          "group": "高阶书面表达",
+          "h": "书面结果 d'où + 名词 与 分句首 Aussi 倒装",
+          "text": "书面语中，{k:d'où} 后直接接名词短语（不带动词）表示「由此导致……」。分句开头的 {k:Aussi} 表示「因此」（区别于动词后表示「也」的 aussi），在正式书面与考试规范中后接主谓倒装（{k:aussi} {v:a-t-il} hésité；与 B2「语体与倒装」口径一致）。",
+          "formula": [
+            "{k:d'où} + 名词短语（结果，无动词）",
+            "分句 1 ; {k:aussi} + 动词-代词（或名词 + 动词-代词）= 因此"
+          ],
+          "ex": [
+            [
               "Les prix ont augmenté, {k:d'où} le mécontentement des clients.",
-              "价格涨了，所以顾客不满。",
-              "d'où + 名词 = 由此产生"
+              "价格上涨了，由此引发顾客不满。",
+              "d'où 直接接结果名词短语"
             ],
             [
               "Le projet était risqué ; {k:aussi} {v:a-t-il} hésité.",
               "这个项目有风险，因此他犹豫了。",
-              "句首 aussi（因此）→ 书面倒装"
+              "分句首 aussi 表「因此」+ 主谓倒装"
+            ]
+          ]
+        },
+        {
+          "id": "cc-non-que-subj",
+          "tier": "detail",
+          "group": "高阶书面表达",
+          "h": "书面否认原因：non que / non pas que + 虚拟式",
+          "text": "在正式书面语中，先排除一个并非真实的原因、再引出真正原因（「并非因为……而是因为……」），用 {k:non que} 或 {k:non pas que} + 虚拟式，随后常接 mais parce que + 直陈式。",
+          "formula": [
+            "{k:non (pas) que} + 虚拟式 , {k:mais} (parce que) + 直陈式"
+          ],
+          "ex": [
+            [
+              "Je décline l'invitation, {k:non que} je {v:sois} fâché, mais je pars en voyage.",
+              "我婉拒邀请，并非因为我生气，而是我要去旅行。",
+              "non que 否定虚假原因 → 虚拟式 sois"
+            ],
+            [
+              "Il a quitté la ville, {k:non pas qu'}il {v:manque} d'amis, mais pour son travail.",
+              "他离开这座城市，并非因为缺少朋友，而是出于工作需要。",
+              "non pas que + 虚拟式 manque"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "原因表达的细微差别",
-          "tag": "r0",
+          "title": "原因与结果速查表",
+          "role": "quickref",
+          "headers": [
+            "关系与类别",
+            "常用表达",
+            "后接结构 / 位置"
+          ],
+          "rows": [
+            [
+              "原因连词",
+              "{k:parce que}、{k:comme}、{k:car}、{k:puisque}",
+              "+ 直陈式（comme 放句首，car 放后半句）"
+            ],
+            [
+              "原因介词",
+              "{p:grâce à}、{p:à cause de}、{p:en raison de}、{p:faute de}",
+              "+ 名词（faute de / à force de 也可接不定式）"
+            ],
+            [
+              "结果连接词",
+              "{k:donc}、{k:c'est pourquoi}、{k:par conséquent}、{k:du coup}",
+              "连接分句 / 独立句（按语体选用）"
+            ],
+            [
+              "结果从句",
+              "{k:si bien que}、{k:de sorte que}",
+              "+ 直陈式（客观结果）"
+            ],
+            [
+              "程度结果",
+              "{k:si / tellement} + 形副、{k:tant de} + 名词、动词 + {k:tellement}",
+              "+ {k:que} + 直陈式"
+            ],
+            [
+              "书面结果",
+              "{k:d'où} + 名词 · 分句首 {k:Aussi} + 倒装",
+              "正式书面表达"
+            ]
+          ]
+        },
+        {
+          "title": "原因连词与介词色彩分工表",
+          "tag": "cc-cause-prep",
           "headers": [
             "表达",
             "后接",
             "位置 / 语体",
-            "色彩"
+            "语义色彩"
           ],
           "rows": [
             [
@@ -8216,56 +8772,56 @@
             [
               "{k:car}",
               "直陈式",
-              "只在后半句，书面",
+              "仅在后半句，书面",
               "补充解释"
             ],
             [
               "{k:comme}",
               "直陈式",
-              "只在句首",
+              "仅在句首",
               "先因后果"
             ],
             [
               "{k:puisque}",
               "直陈式",
               "前后皆可",
-              "已知、显然的原因"
+              "对方已知、显然的理由"
             ],
             [
               "{k:étant donné que} / {k:vu que}",
               "直陈式",
-              "正式 / 口语",
+              "正式 / 日常",
               "鉴于"
             ],
             [
               "{k:sous prétexte que}",
               "直陈式",
-              "—",
+              "前后皆可",
               "借口，说话人不信"
             ],
             [
               "{p:grâce à}",
               "名词",
-              "—",
-              "好结果"
+              "通用",
+              "带来好结果"
             ],
             [
               "{p:à cause de}",
               "名词",
-              "—",
-              "坏结果"
+              "通用",
+              "带来坏结果"
             ],
             [
               "{p:en raison de}",
               "名词",
               "正式",
-              "中性"
+              "中性客观"
             ],
             [
               "{p:faute de}",
               "名词 / 不定式",
-              "—",
-              "因为缺少"
+              "通用到书面",
+              "由于缺少"
             ]
           ]
         }
@@ -8274,70 +8830,245 @@
         {
           "wrong": "Le concert a été annulé parce que la tempête.",
           "right": "Le concert a été annulé {p:à cause de} la tempête.",
-          "why": "中文「因为」后面接名词、接句子都行。法语 parce que 只能接完整的句子；接名词要用 à cause de / grâce à / en raison de。",
-          "tag": "t0"
+          "why": "中文「因为」接名词和句子都可以。法语 parce que 仅接完整句子；接名词短语（不利结果）要改用 à cause de。",
+          "tag": "cc-cause-prep"
         },
         {
           "wrong": "Car il pleuvait, nous sommes restés à la maison.",
           "right": "{k:Comme} il pleuvait, nous sommes restés à la maison.",
-          "why": "car 只能放在后半句。原因放在句首要用 comme。",
-          "tag": "t1"
+          "why": "把后半句的 car 搬到了句首。原因从句放在句首应改用 comme（或 puisque / étant donné que）。",
+          "tag": "cc-cause-clause"
         },
         {
           "wrong": "Il y avait si de monde qu'on est partis.",
           "right": "Il y avait {k:tant de} monde {k:qu'}on est partis.",
-          "why": "si 只修饰形容词和副词；修饰名词要用 tant de / tellement de。",
-          "tag": "t2"
+          "why": "把修饰形容词的 si 错用到名词前。修饰名词引出结果要用 tant de 或 tellement de。",
+          "tag": "cc-degree-result"
+        },
+        {
+          "wrong": "Après quatre heures de marche, nous avions tellement de faim que nous avons tout mangé.",
+          "right": "Après quatre heures de marche, nous avions {k:tellement} faim {k:que} nous avons tout mangé.",
+          "why": "看到 faim 是名词就加了 de。avoir faim / peur / envie 这类无冠词状态短语在结果从句里直接用 si 或 tellement，不加 de。",
+          "tag": "cc-degree-avoir-state"
         },
         {
           "wrong": "Je croyais qu'il était français ; en effet, il est belge.",
           "right": "Je croyais qu'il était français ; {k:en fait}, il est belge.",
-          "why": "en effet 用来证实前面的话（确实如此）；纠正前面的看法要用 en fait（其实）。",
-          "tag": "t3"
+          "why": "把表示证实解释的 en effet 当成「其实」。纠正前句误解、说出实情要用 en fait。",
+          "tag": "cc-en-effet-vs-fait"
         }
       ],
-      "exceptions": [
-        "non que / non pas que + 虚拟式：否认一个原因（Je ne viens pas, non que je sois fâché, mais je suis fatigué）。",
-        "d'autant plus que：何况、尤其因为（加强原因）：Je suis d'autant plus content qu'il est venu de loin。",
-        "句首 aussi（因此）在书面语里要倒装：Aussi a-t-il démissionné。"
+      "pairs": [
+        {
+          "a": "Le vol a été retardé parce qu'il y avait du brouillard.",
+          "b": "Le vol a été retardé à cause du brouillard.",
+          "d": "后接完整句子用 parce que，换成名词短语（不利结果）改用 à cause de",
+          "tag": "cc-cause-prep"
+        },
+        {
+          "a": "Comme il pleuvait, nous sommes restés chez nous.",
+          "b": "Nous sommes restés chez nous, car il pleuvait.",
+          "d": "同样接直陈式表原因：comme 表原因放句首，car 放后半句",
+          "tag": "cc-cause-clause"
+        },
+        {
+          "a": "Il travaille tellement qu'il n'a plus le temps de lire.",
+          "b": "Il a tellement de travail qu'il n'a plus le temps de lire.",
+          "d": "修饰动词 travaille 直接用 tellement，修饰名词 travail 须加 de 写成 tellement de",
+          "tag": "cc-degree-result"
+        },
+        {
+          "a": "Mon train est annulé, du coup je prends le bus.",
+          "b": "Le train est supprimé ; par conséquent, la réunion est reportée.",
+          "d": "du coup / c'est pour ça que 属于日常口语，正式公函与书面论证优先用 par conséquent / c'est pourquoi",
+          "tag": "cc-conseq-register"
+        },
+        {
+          "a": "Le train a du retard : en effet, un incident bloque la ligne.",
+          "b": "On croyait le train en retard : en fait, il est déjà arrivé.",
+          "d": "en effet 证实并解释前一句话，en fait 纠正误解、说出实际情况",
+          "tag": "cc-en-effet-vs-fait"
+        }
       ],
-      "intro": "表示原因和结果的词按句法分成四类：连词 + 直陈式（{k:parce que}、puisque、comme、car）；介词 + 名词或不定式（{p:grâce à}、à cause de、faute de、à force de）；句间副词（donc、par conséquent、en effet）；以及少数接虚拟式的否定原因（non que）。同一类里的词再按三点区分：能放在句子的什么位置，原因带来的结果是好是坏，对方是否已经知道这个原因。"
+      "tagAliases": {
+        "r0": "cc-cause-clause",
+        "r1": "cc-cause-prep",
+        "r2": "cc-conseq-basic",
+        "r3": "cc-degree-result",
+        "r4": "cc-cause-formal",
+        "t0": "cc-cause-prep",
+        "t1": "cc-cause-clause",
+        "t2": "cc-degree-result",
+        "t3": "cc-en-effet-vs-fait",
+        "t4": "cc-conseq-register",
+        "t5": "cc-coord-et-que",
+        "t6": "cc-degree-avoir-state"
+      },
+      "drillPatches": [
+        { "match": "Comme il n'y avait plus de train, nous avons pris un taxi.", "g": "cc-cause-clause" },
+        { "match": "Puisque tu es là, aide-moi à porter ça.", "g": "cc-cause-clause" },
+        { "match": "— Pourquoi n'es-tu pas venu à la fête ? — Parce que j'avais de la fièvre.", "g": "cc-cause-clause" },
+        { "match": "Puisque tu connais déjà le quartier, montre-nous le chemin.", "g": "cc-cause-clause" },
+        { "match": "Vu que les dossiers soient complets, le jury peut délibérer dès aujourd'hui.", "g": "cc-cause-formal" },
+        { "match": "Étant donné que le contrat expire demain, nous devons le renouveler dès aujourd'hui.", "g": "cc-cause-formal" },
+        { "match": "Le match a été annulé à cause de la pluie.", "g": "cc-cause-prep" },
+        { "match": "À force de répéter, il a fini par retenir le poème.", "g": "cc-cause-prep" },
+        { "match": "Faute de temps, je n'ai pas pu finir le rapport.", "g": "cc-cause-prep" },
+        { "match": "Grâce à ton aide, j'ai réussi mon examen.", "g": "cc-cause-prep" },
+        { "match": "Le vol est annulé en raison d'une grève.", "g": "cc-cause-prep" },
+        { "match": "La jeune pianiste a gagné le premier prix grâce au soutien de ses professeurs.", "g": "cc-cause-prep" },
+        { "match": "Faute de trouver un logement abordable, Damien a choisi de vivre en banlieue.", "g": "cc-cause-prep" },
+        { "match": "Nous avons dû fermer la terrasse grâce à la tempête d'hier soir.", "g": "cc-cause-prep" },
+        { "match": "Le projet a réussi parce que tous les bénévoles se sont mobilisés.", "g": "cc-cause-prep" },
+        { "match": "Il a raté son train, donc il est arrivé en retard.", "g": "cc-conseq-basic" },
+        { "match": "Il a plu toute la nuit, si bien que la route est fermée.", "g": "cc-conseq-basic" },
+        { "match": "L'incendie a endommagé les câbles, de sorte que le quartier est privé d'électricité depuis ce matin.", "g": "cc-conseq-basic" },
+        { "match": "Les places partent très vite ; c'est pourquoi que je te conseille de réserver dès maintenant.", "g": "cc-conseq-basic" },
+        { "match": "Les vents ont soufflé toute la journée, de sorte que plusieurs navires sont restés au port.", "g": "cc-conseq-basic" },
+        { "match": "Le pont est en travaux. La circulation est déviée vers le sud.", "g": "cc-conseq-basic" },
+        { "match": "Elle était si fatiguée qu'elle s'est endormie dans le bus.", "g": "cc-degree-result" },
+        { "match": "Il a tellement mangé qu'il a mal au ventre.", "g": "cc-degree-result" },
+        { "match": "Il y avait une telle foule qu'on ne pouvait plus avancer.", "g": "cc-degree-result" },
+        { "match": "Le conférencier parlait si vite que les étudiants n'arrivaient pas à tout noter.", "g": "cc-degree-result" },
+        { "match": "Les spectateurs ont tant applaudi que les musiciens sont revenus deux fois sur scène.", "g": "cc-degree-result" },
+        { "match": "Il a si neigé cette nuit que les routes de montagne sont impraticables.", "g": "cc-degree-result" },
+        { "match": "Il y a beaucoup de brouillard sur la côte. On ne distingue même plus le phare.", "g": "cc-degree-result" },
+        { "match": "Il s'est opposé au projet ; aussi a-t-il dû démissionner.", "g": "cc-dou-aussi-inv" },
+        { "match": "Les loyers ont beaucoup augmenté, d'où le départ de nombreuses familles.", "g": "cc-dou-aussi-inv" },
+        { "match": "Il n'est pas venu sous prétexte qu'il était malade, mais je ne le crois pas.", "g": "cc-cause-formal" },
+        { "match": "Je suis ravi de participer à ce voyage, d'autant plus que je n'ai jamais visité l'Écosse.", "g": "cc-cause-formal" },
+        { "match": "Les ventes ont baissé du fait de la hausse des matières premières.", "g": "cc-cause-formal" },
+        { "match": "Plusieurs trains ont été supprimés ce matin, d'où l'affluence sur les quais.", "g": "cc-dou-aussi-inv" },
+        { "match": "Étant donné les fortes chaleurs prévues cette semaine, le parc fermera plus tôt.", "g": "cc-cause-formal" },
+        { "match": "Le témoin a donné deux versions contradictoires ; aussi il a été convoqué une seconde fois.", "g": "cc-dou-aussi-inv" },
+        { "match": "Le dossier était incomplet, donc elle a dû le renvoyer.", "g": "cc-dou-aussi-inv" },
+        { "match": "Nous avons annulé la sortie en mer parce que le vent soufflait trop fort.", "g": "cc-cause-prep" },
+        { "match": "La livraison a pris deux jours de retard à cause de la neige.", "g": "cc-cause-prep" },
+        { "match": "Claire a raté son rendez-vous parce que la panne de métro.", "g": "cc-cause-prep" },
+        { "match": "La réunion a été écourtée à cause d'une coupure d'électricité dans l'immeuble.", "g": "cc-cause-prep" },
+        { "match": "Le pique-nique a été annulé parce qu'il y avait de l'orage.", "g": "cc-cause-prep" },
+        { "match": "Je reste à la maison, car je suis malade.", "g": "cc-cause-clause" },
+        { "match": "Comme les billets étaient épuisés, nous avons choisi une autre date.", "g": "cc-cause-clause" },
+        { "match": "Les inscriptions sont closes, car le nombre maximal de participants est atteint.", "g": "cc-cause-clause" },
+        { "match": "Car la route était inondée, les secours ont évacué le village.", "g": "cc-cause-clause" },
+        { "match": "Nous avons pris le train de nuit, comme les vols du matin étaient tous complets.", "g": "cc-cause-clause" },
+        { "match": "Il y avait tellement de bruit que je n'ai pas pu dormir.", "g": "cc-degree-result" },
+        { "match": "Ce boulanger vend tant de croissants le dimanche qu'il n'en reste plus à dix heures.", "g": "cc-degree-result" },
+        { "match": "Ce quartier est devenu tant cher que beaucoup d'étudiants doivent déménager.", "g": "cc-degree-result" },
+        { "match": "L'exposition a attiré tant d'amateurs d'art que le musée a prolongé ses horaires.", "g": "cc-degree-result" },
+        { "match": "Les résultats de cette étude sont très fiables ; en effet, les chercheurs ont suivi plus de dix mille patients pendant cinq ans.", "g": "cc-en-effet-vs-fait" },
+        { "match": "Je pensais que Marc habitait encore à Bordeaux ; en fait, il vit à Toulouse depuis deux ans.", "g": "cc-en-effet-vs-fait" },
+        { "match": "Cet hiver a été particulièrement doux : en effet, les températures sont rarement descendues sous zéro.", "g": "cc-en-effet-vs-fait" },
+        { "match": "Nous pensions que le concert commençait à vingt heures ; en effet, il débute à dix-neuf heures trente.", "g": "cc-en-effet-vs-fait", "z": "我们以为音乐会八点开始；其实，它七点半就开始。" },
+        { "match": "Cette ville attire de nombreux cyclistes : en effet, la mairie a créé de nouvelles pistes sécurisées.", "g": "cc-en-effet-vs-fait", "z": "这座城市吸引着众多骑行者：确实，市政府新建了许多安全的自行车道。" },
+        { "match": "Madame la Directrice, la salle principale est en travaux ; par conséquent, la cérémonie se tiendra dans le grand amphithéâtre.", "g": "cc-conseq-register" },
+        { "match": "Les ressources en eau diminuent chaque été ; c'est la raison pour laquelle la commune limite l'arrosage.", "g": "cc-conseq-register" },
+        { "match": "Le fournisseur n'a pas respecté le cahier des charges ; c'est pourquoi notre entreprise met fin au contrat.", "g": "cc-conseq-register" },
+        { "match": "— Mon réveil n'a pas sonné ce matin, du coup j'ai raté le bus !", "g": "cc-conseq-register" },
+        { "match": "Monsieur le Directeur, nos fournisseurs ont augmenté leurs tarifs ; c'est pour ça que nous révisons nos prix.", "g": "cc-conseq-register" },
+        { "match": "Comme le restaurant était complet et que nous avions très faim, nous avons acheté des sandwichs.", "g": "cc-coord-et-que" },
+        { "match": "Sophie a quitté cet emploi parce que le salaire était bas et qu'elle travaillait tous les week-ends.", "g": "cc-coord-et-que" },
+        { "match": "Puisque tu as terminé ton travail et que le temps est beau, allons nous promener au parc.", "g": "cc-coord-et-que" },
+        { "match": "Comme les grèves bloquaient les trains et les autoroutes étaient saturées, le congrès a eu lieu en ligne.", "g": "cc-coord-et-que" },
+        { "match": "Il faisait déjà nuit. Nous ne connaissions pas la route. Nous avons dormi à l'hôtel.", "g": "cc-coord-et-que" },
+        { "match": "Les randonneurs avaient si froid qu'ils ont dû rebrousser chemin avant le sommet.", "g": "cc-degree-avoir-state" },
+        { "match": "Les enfants avaient tellement envie de voir la neige qu'ils se sont levés à six heures.", "g": "cc-degree-avoir-state" },
+        { "match": "En entendant ce bruit dans le grenier, le chat a eu si peur qu'il s'est caché sous le lit.", "g": "cc-degree-avoir-state" },
+        { "match": "Après quatre heures de marche, nous avions tellement de faim que nous avons tout mangé.", "g": "cc-degree-avoir-state" },
+        { "match": "L'enfant avait si sommeil qu'il s'est endormi avant la fin de l'histoire.", "g": "cc-degree-avoir-state" },
+        { "match": "Le match a été annulé à cause de la neige.", "g": "cc-cause-prep" },
+        { "match": "Puisque tu connais la réponse, dis-la-nous !", "g": "cc-cause-clause" },
+        { "match": "Il a fini par réussir à force de travailler.", "g": "cc-cause-prep" },
+        { "match": "Il était si fatigué qu'il s'est endormi en réunion.", "g": "cc-degree-result" },
+        { "match": "Il y avait tant de monde que nous sommes repartis.", "g": "cc-degree-result" },
+        { "match": "La réunion est reportée en raison de la grève des transports.", "g": "cc-cause-prep" },
+        { "match": "Il ne viendra pas ce soir ; en effet, il est malade depuis hier.", "g": "cc-en-effet-vs-fait" },
+        { "match": "Dans un rapport officiel : le budget a été réduit ; par conséquent, certains projets sont suspendus.", "g": "cc-conseq-register" },
+        { "match": "Comme il pleuvait et que j'étais fatigué, je suis resté chez moi.", "g": "cc-coord-et-que" },
+        { "match": "J'avais si peur que je n'ai pas pu bouger.", "g": "cc-degree-avoir-state" },
+        { "match": "Étant donné la situation, nous annulons le voyage.", "g": "cc-cause-formal" },
+        { "match": "Il a raté son train parce qu'il s'est levé trop tard.", "g": "cc-cause-clause" },
+        { "match": "Il travaille tellement qu'il n'a plus de vie sociale.", "g": "cc-degree-result" },
+        { "match": "Il a démissionné sous prétexte qu'il était surmené.", "g": "cc-cause-formal" },
+        { "match": "Car il faisait froid, nous sommes restés à l'intérieur.", "g": "cc-cause-clause" },
+        { "match": "Il est parti tôt à cause qu'il était fatigué.", "g": "cc-cause-prep" },
+        { "match": "Il avait tellement faim qu'il a tout mangé.", "g": "cc-degree-avoir-state" },
+        { "match": "Il a beaucoup neigé. Les routes sont fermées.", "g": "cc-conseq-basic" }
+      ]
     },
     "opposition-concession": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "对立把两件不同的事并列对比，让步则表达「虽然有 A，却未出现预期结果」。核心层先分清对立结构、bien que 与 même si 的语式分工、malgré 与句间转折词以及 sans / sans que；进阶层掌握 avoir beau、quel que soit 与 quoi que / quoique 辨析、语体对照、quand même 责备语气与 il n'empêche que / or；细节层补充 si / aussi / tout + 形容词 + que、encore que 与 que … ou que …。",
+      "motto": "对立直陈；bien que 虚拟，même si 直陈；malgré 接名，avoir beau 不加 mais",
+      "decide": [
+        "先分清是对立还是让步？ → 并列对比两件事（对立）：用 mais、alors que / tandis que + 直陈式、contrairement à + 名词、au lieu de + 不定式，或句间副词 en revanche / au contraire（口语 par contre）；「虽然有 A，却没出现预期结果」（让步）进入下一步",
+        "让步后面接什么成分？ → 接名词或代词用 malgré / en dépit de（正式书面与考试避免用 malgré que 接从句）；同主语「没做……却……」用 sans + 不定式；「怎么……也没用」用 avoir beau + 不定式（不加 mais）；连接独立句用 pourtant / cependant / néanmoins / toutefois / or，或 quand même / tout de même；接从句进入下一步",
+        "是非现实假设让步，还是事实让步？ → 非现实或反事实假设（「就算……也不会……」）：用 même si + 未完成过去时 / 愈过去时，主句配条件式（même si 后不接虚拟式或条件式）；事实让步进入下一步",
+        "从句连词接直陈式还是虚拟式？ → même si、alors que、tandis que、il n'empêche que 接直陈式；bien que、quoique、sans que、encore que、aussi / si + 形容词 + que、que … ou que … 接虚拟式",
+        "要表达「无论……」吗？ → 后接名词用分写的 quel(le)(s) que soi(en)t + 名词（quel 与 être 随后面的名词变化）；表示「无论什么」用分写的 quoi que + 虚拟式（区别于连写的 quoique「尽管」）",
+        "最后核对语体与语气 → 正式书面优先用 en revanche、tout de même、cependant、néanmoins、toutefois、en dépit de、encore que；日常口语常用 par contre、quand même（搭配条件式过去时还可表责备）"
+      ],
+      "walk": {
+        "s": "Malgré son emploi du temps chargé, Claire a accepté le projet, alors que ses collègues ont hésité ; bien que la tâche soit complexe, elle avance sans que son chef intervienne.",
+        "z": "尽管日程排得很满，克莱尔还是接下了这个项目，而她的同事们都犹豫了；虽然任务很复杂，但她在主管没有介入的情况下依然稳步推进。",
+        "steps": [
+          [
+            "为什么用 Malgré son emploi du temps chargé，而不用 Bien que？",
+            "后面接的是名词短语（son emploi du temps chargé），不是带动词的从句 → 用介词 malgré"
+          ],
+          [
+            "alors que ses collègues ont hésité 是对立还是让步？后面用什么语式？",
+            "把克莱尔和同事的不同反应并列对比，属于对立 → alors que 后接直陈式（ont hésité）"
+          ],
+          [
+            "为什么写 bien que la tâche soit complexe，而不是 est？",
+            "bien que 引导让步从句，后接虚拟式 → être 的虚拟式第三人称单数 soit"
+          ],
+          [
+            "为什么用 sans que son chef intervienne，而不用 sans + 不定式？",
+            "前后主语不同（elle 和 son chef），不能用 sans + 不定式，改用 sans que + 虚拟式（intervienne）；且 sans que 本身已含否定，不再加 ne … pas"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "mais；alors que、tandis que + 直陈式；en revanche、au contraire、par contre（口语）；contrairement à + 名词；au lieu de + 不定式。",
+          "id": "oc-opposition",
+          "tier": "core",
+          "group": "核心对立与让步",
+          "h": "客观对立与相反：alors que、tandis que、contrairement à、au lieu de",
+          "text": "把两件不同的事实并列对比，用 {k:mais}、{k:alors que}、{k:tandis que} + 直陈式；后接名词表示「与……相反」用 {p:contrairement à}（固定配 à，不配 de）；表示「不做 A 而做 B」用 {p:au lieu de} + 不定式或名词；句间表示「相反」用 {k:au contraire}（前句常为否定）。",
           "formula": [
-            "{k:alors que} / {k:tandis que} + 直陈式（对比两件事）",
-            "句间：{k:en revanche} / {k:au contraire} / {k:par contre} · {p:contrairement à} + 名词 · {p:au lieu de} + 不定式"
+            "{k:alors que} / {k:tandis que} + 直陈式（并列对比两件事）",
+            "{p:contrairement à} + 名词 · {p:au lieu de} + 不定式 / 名词 · 句间 {k:au contraire}"
           ],
           "ex": [
             [
               "Mon frère adore le sport, {k:alors que} moi, je {v:préfère} lire.",
               "我哥哥酷爱运动，而我更喜欢看书。",
-              "alors que + 直陈式：对比两种不同情况"
+              "alors que + 直陈式对比两人"
             ],
             [
               "{p:Au lieu de} regarder la télé, tu devrais sortir.",
-              "你别看电视了，该出去走走。",
-              "au lieu de + 不定式 = 不……而……"
+              "与其看电视，你不如出去走走。",
+              "au lieu de + 不定式"
             ],
             [
-              "{p:Contrairement à} son frère, elle déteste le sport.",
-              "和她哥哥相反，她讨厌运动。",
+              "{p:Contrairement à} son frère, elle déteste le football.",
+              "和她哥哥相反，她讨厌足球。",
               "contrairement à + 名词"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "让步从句四个最常考的边界：① {k:bien que} / {k:quoique}（连写，= 尽管）+ 虚拟式：事情虽然存在，却被当作一个「不起作用的条件」。② {k:quoi que}（分写，= 无论什么）+ 虚拟式：Quoi que tu fasses, je te soutiendrai。③ {k:même si}（即使）+ 直陈式，从不接虚拟式，也不接条件式；+ 未完成过去时或愈过去时表示假设的让步。④ 主语相同时可以省略主语和 être：Bien que fatiguée, elle a terminé（bien que + 形容词或分词）。",
+          "id": "oc-bien-que-meme-si",
+          "tier": "core",
+          "group": "核心对立与让步",
+          "h": "让步从句：bien que / quoique + 虚拟式 vs même si + 直陈式",
+          "text": "{k:bien que} 和连写的 {k:quoique}（「尽管」）引导让步从句时接虚拟式，前后主语相同时可省略主语与 être（Bien que fatiguée, elle…；但两者没有不定式替换形式，详见「虚拟式还是直陈式」）。{k:même si}（「即使」）接直陈式，不接虚拟式也不接条件式：配现在时表一般或现实让步，配未完成过去时或愈过去时配条件式主句表假设让步。",
           "formula": [
-            "{k:bien que} / {k:quoique} + 虚拟式（尽管）",
-            "{k:quoi que} + 虚拟式（无论什么）",
-            "{k:même si} + 直陈式（不接虚拟式、不接条件式）"
+            "{k:bien que} / {k:quoique} + 虚拟式（同主语可省略为 bien que + 形容词 / 分词）",
+            "{k:même si} + 直陈式（假设让步：未完成 / 愈过去时 → 条件式主句）"
           ],
           "ex": [
             [
@@ -8346,113 +9077,280 @@
               "bien que + 虚拟式"
             ],
             [
-              "{k:Même si} tu {v:insistes}, je ne changerai pas d'avis.",
-              "即使你坚持，我也不会改变主意。",
-              "même si + 直陈式"
-            ],
-            [
-              "{k:Quoi que} tu {v:fasses}, je te soutiendrai.",
-              "无论你做什么，我都会支持你。",
-              "quoi que 分写 = 无论什么，+ 虚拟式"
-            ],
-            [
               "{k:Bien que} fatiguée, elle a terminé son rapport.",
               "尽管很累，她还是完成了报告。",
-              "主语相同可省略：bien que + 形容词"
+              "同主语省略主语与 être"
+            ],
+            [
+              "{k:Même si} tu {v:insistes}, je ne changerai pas d'avis.",
+              "即使你坚持，我也不会改变主意。",
+              "même si + 直陈式现在时"
+            ],
+            [
+              "{k:Même s'}il {v:avait} le temps, il ne viendrait pas.",
+              "就算他有时间，他也不会来。",
+              "même si + 未完成过去时 → 条件式假设让步"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "让步后面只接名词时用介词 {p:malgré}、{p:en dépit de}（书面）。连接两个独立句子时用副词：pourtant、cependant、néanmoins、toutefois（然而），可以放在句首或动词后；{k:quand même}、{k:tout de même}（还是、仍然）放在动词后。",
+          "id": "oc-malgre-adverbs",
+          "tier": "core",
+          "group": "核心对立与让步",
+          "h": "让步介词 malgré / en dépit de 与句间转折副词",
+          "text": "让步后接名词或代词用介词 {p:malgré}（直接接名词，不加 de）或较书面的 {p:en dépit de}（固定短语 malgré tout 意为「尽管如此」）。口语中常见 malgré que + 虚拟式，但正式书面语与 DELF / TCF 考试应避免（书面通常只保留文学固定表达 {k:malgré qu'il en ait}「不管他愿不愿意」），接从句宜改用 bien que / quoique + 虚拟式或 malgré le fait que。连接两个独立句子表让步转折用 {k:pourtant}、{k:cependant}、{k:néanmoins}、{k:toutefois}。",
           "formula": [
-            "{p:malgré} / {p:en dépit de} + 名词",
-            "句间：{k:pourtant} / {k:cependant} / {k:néanmoins} / {k:toutefois}；动词后：{k:quand même}"
+            "{p:malgré} / {p:en dépit de} + 名词或代词（malgré 不加 de）",
+            "句间转折：{k:pourtant} / {k:cependant} / {k:néanmoins} / {k:toutefois}"
           ],
           "ex": [
             [
-              "{p:Malgré} la fatigue, elle a continué.",
-              "尽管很累，她还是继续了。",
-              "malgré + 名词"
+              "{p:Malgré} la fatigue, elle a continué à travailler.",
+              "尽管很累，她还是继续工作。",
+              "malgré 直接接名词短语"
             ],
             [
-              "Il était malade ; {k:pourtant}, il est venu.",
-              "他病了，然而他还是来了。",
-              "pourtant 连接两句"
+              "{p:En dépit du} coût élevé, la mairie restaure ce théâtre.",
+              "尽管费用高昂，市政府还是修缮这座剧院。",
+              "en dépit de + le → en dépit du"
             ],
             [
-              "Il a {k:quand même} réussi son examen.",
-              "他还是考过了。",
-              "quand même 放在助动词后：还是、仍然"
+              "Il était malade ; {k:pourtant}, il est venu travailler.",
+              "他病了，然而他还是来上班了。",
+              "pourtant 连接两个独立句子"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "四个高阶让步结构：① {k:avoir beau} + 不定式（怎么……也没用），avoir 变位，后面直接接结果，不再加 mais。② {k:sans que} + 虚拟式（没有……就）。③ {k:quel que soit} + 名词（无论……是什么）：分开写，quel 和名词配合，soit 随名词单复数变 soient。④ {k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式（不管多么）：Si riche qu'il soit…；tout + 形容词 + que 传统上接直陈式，现代也常接虚拟式（Tout riche qu'il est / qu'il soit），两种都对。",
+          "id": "oc-sans-que",
+          "tier": "core",
+          "group": "核心对立与让步",
+          "h": "「在没有……的情况下」：同主语 sans + 不定式 vs 异主语 sans que + 虚拟式",
+          "text": "表达「没做某事却……」或「在未……的情况下」：前后主语相同时用 {p:sans} + 不定式（不加 de，口径与 B2「不定式和从句」一致）；前后主语不同时改用 {k:sans que} + 虚拟式。sans que 本身已含否定意义（「在……没有……的情况下」），从句里不再加 ne … pas。",
           "formula": [
-            "{k:avoir beau} + 不定式 , 结果（不加 mais）· {k:sans que} + 虚拟式",
-            "{k:quel}(le)(s) {k:que} {v:soit} / {v:soient} + 名词",
-            "{k:si} / {k:aussi} + 形容词 + {k:que} + 虚拟式（不管多么）"
+            "同主语：{p:sans} + 不定式（不加 de）",
+            "异主语：{k:sans que} + 虚拟式（不再加 ne … pas）"
+          ],
+          "ex": [
+            [
+              "Il est parti {p:sans} dire au revoir.",
+              "他没说再见就走了。",
+              "主语相同 → sans + 不定式"
+            ],
+            [
+              "Il est parti {k:sans que} personne le {v:remarque}.",
+              "他出去了，没有人注意到。",
+              "主语不同 → sans que + 虚拟式（personne 后不加 ne … pas）"
+            ],
+            [
+              "Elle a réglé le souci {k:sans que} son collègue s'en {v:rende} compte.",
+              "她在同事未察觉的情况下解决了问题。",
+              "sans que 本身含否定，不加 ne … pas"
+            ]
+          ]
+        },
+        {
+          "id": "oc-avoir-beau",
+          "tier": "advanced",
+          "group": "进阶让步句型与语体",
+          "h": "徒劳让步：avoir beau + 不定式（不加 mais）",
+          "text": "{k:avoir beau} + 不定式表示「无论怎么……也没用」：avoir 按主语和时态变位，形容词 beau 固定不变性数，直接接不定式（中间不加介词）。该结构本身已含转折意味，后面直接用逗号连接结果分句，不再加 mais。",
+          "formula": [
+            "主语 + {k:avoir beau}（avoir 变位，beau 不变）+ 不定式 , 结果分句（不加 mais）"
           ],
           "ex": [
             [
               "J'{k:ai beau} chercher, je ne trouve pas mes clés.",
-              "我怎么找也找不到钥匙。",
-              "avoir beau 变位，结果直接跟上"
+              "我怎么找都找不到钥匙。",
+              "avoir beau + 不定式，逗号直接接主句"
             ],
+            [
+              "Elle {k:a beau} relire ce chapitre, elle oublie ces dates.",
+              "她怎么重读这一章，还是记不住这些日期。",
+              "主语阴性，beau 仍不变形"
+            ]
+          ]
+        },
+        {
+          "id": "oc-quel-que-soit",
+          "tier": "advanced",
+          "group": "进阶让步句型与语体",
+          "h": "无条件让步：quel(le)(s) que soi(en)t 与分写 quoi que vs 连写 quoique",
+          "text": "表示「无论……是什么」用分写的 {k:quel(le)(s) que} + être 虚拟式（{v:soit} / {v:soient}）+ 名词，quel 与 être 均随后面的名词主语变性数（不可连写成 *quelque soit）。同时区分分写的 {k:quoi que}（「无论什么」，在从句中作宾语等成分，+ 虚拟式）与连写的 {k:quoique}（「尽管」，相当于 bien que，+ 虚拟式）。",
+          "formula": [
+            "{k:quel}(le)(s) {k:que} {v:soit} / {v:soient} + 名词（分写，随名词配合）",
+            "{k:quoi que}（分写 = 无论什么）+ 虚拟式 ≠ {k:quoique}（连写 = 尽管）+ 虚拟式"
+          ],
+          "ex": [
             [
               "{k:Quelle que} {v:soit} la météo, nous partirons demain.",
               "不管天气怎样，我们明天都出发。",
-              "quelle 和 la météo 配合"
+              "la météo 阴性单数 → Quelle que soit"
             ],
+            [
+              "{k:Quels que} {v:soient} vos arguments, je ne céderai pas.",
+              "不管您有什么理由，我都不会让步。",
+              "vos arguments 阳性复数 → Quels que soient"
+            ],
+            [
+              "{k:Quoi que} tu {v:fasses}, je te soutiendrai.",
+              "无论你做什么，我都会支持你。",
+              "分写 quoi que 作 fasses 的宾语"
+            ]
+          ]
+        },
+        {
+          "id": "oc-register-contrast",
+          "tier": "advanced",
+          "group": "进阶让步句型与语体",
+          "h": "对立与让步的语体选择：en revanche vs par contre、tout de même vs quand même",
+          "text": "日常口语里 {k:par contre}（相反、不过）和 {k:quand même}（还是、仍然）非常高频，但在正式报告、公函与 B2 议论文中，通常优先换成更正式的 {k:en revanche} 与 {k:tout de même}（或 cependant / néanmoins / toutefois）。这是语体差异，口语使用 par contre / quand même 完全自然。",
+          "formula": [
+            "正式书面：{k:en revanche}（相反）/ {k:tout de même}（仍然）",
+            "日常口语：{k:par contre} / {k:quand même}"
+          ],
+          "ex": [
+            [
+              "Les ventes en magasin baissent ; {k:en revanche}, le commerce en ligne progresse.",
+              "实体店销量在下降；相反，线上贸易在增长。",
+              "正式报告优先用 en revanche"
+            ],
+            [
+              "Ce délai est court ; je m'engage {k:tout de même} à livrer vendredi.",
+              "这个期限很紧；我仍然保证周五交付。",
+              "正式信函用 tout de même 替代 quand même"
+            ]
+          ]
+        },
+        {
+          "id": "oc-quand-meme-reproach",
+          "tier": "advanced",
+          "group": "进阶让步句型与语体",
+          "h": "quand même 表让步「还是」与责备感叹语气",
+          "text": "{k:quand même} 放在动词或助动词后既可表示让步（「还是、照样」），也常用于感叹句或搭配条件式过去时（Tu aurais pu quand même…），表达责备、惊讶或不满（「你好歹也该……吧」「也太过分了吧」）。",
+          "formula": [
+            "让步：动词 / 助动词 + {k:quand même}（还是、照样）",
+            "责备：条件式过去时 / 感叹句 + {k:quand même} !"
+          ],
+          "ex": [
+            [
+              "Il a {k:quand même} réussi son examen.",
+              "他还是考过了。",
+              "放助动词后表让步「还是」"
+            ],
+            [
+              "Tu aurais pu {k:quand même} me prévenir avant d'annuler !",
+              "取消之前，你好歹也该通知我一声吧！",
+              "配条件式过去时表责备"
+            ]
+          ]
+        },
+        {
+          "id": "oc-il-nempeche-or",
+          "tier": "advanced",
+          "group": "进阶让步句型与语体",
+          "h": "承认前情后的转折：il n'empêche que 与推理转折词 or",
+          "text": "{k:il n'empêche que}（「尽管如此、话虽如此」）接直陈式或条件式（不接虚拟式），用于承认前文后引出反面事实。议论文推理中，{k:or} 不是表示选择的「或者」，而是连接词「然而、可是」，用来引出一个与前文预期冲突的关键事实。",
+          "formula": [
+            "{k:il n'empêche que} + 直陈式 / 条件式（不接虚拟式）",
+            "前情 ; {k:or}, 转折的新事实（推进论证）"
+          ],
+          "ex": [
+            [
+              "Il est très occupé ; {k:il n'empêche qu'}il {v:aurait pu} téléphoner.",
+              "他很忙，可他还是可以打个电话的。",
+              "il n'empêche que + 条件式过去时"
+            ],
+            [
+              "Tout le monde pensait réussir ; {k:or}, les résultats ont surpris l'équipe.",
+              "大家都以为会成功；然而结果让团队大感意外。",
+              "or 引出转折事实"
+            ]
+          ]
+        },
+        {
+          "id": "oc-si-aussi-tout-que",
+          "tier": "detail",
+          "group": "书面高阶让步",
+          "h": "「不管多么……」：si / aussi / pour / quelque + 形容词 + que 与 tout … que",
+          "text": "正式书面语表达「不管多么……」常用 {k:si} / {k:aussi} / {k:pour} / {k:quelque} + 形容词或副词 + {k:que} + 虚拟式（quelque 作副词时不变形）。结构 {k:tout} + 形容词 + {k:que} 传统上接直陈式，现代法语中也常见虚拟式，两种语式均可（tout 遵循副词 tout 的阴性辅音配合规则，见「不定代词和限定词」）。",
+          "formula": [
+            "{k:si} / {k:aussi} / {k:pour} / {k:quelque} + 形容词 / 副词 + {k:que} + 虚拟式",
+            "{k:tout} + 形容词 + {k:que} + 直陈式 / 虚拟式（两种皆可）"
+          ],
+          "ex": [
             [
               "{k:Si} riche {k:qu'}il {v:soit}, il n'est pas heureux.",
               "不管他多有钱，他都不幸福。",
               "si + 形容词 + que + 虚拟式"
             ],
             [
-              "{k:Quels que} {v:soient} vos arguments, je ne céderai pas.",
-              "不管您有什么理由，我都不会让步。",
-              "quels 与 arguments 配合，soient 用复数"
+              "{k:Aussi} surprenant {k:que} cela {v:puisse} paraître, ce village reste calme.",
+              "不管这听起来多么令人惊讶，这座村庄依然宁静。",
+              "aussi + 形容词 + que + 虚拟式"
+            ],
+            [
+              "{k:Tout} brillant {k:qu'}il {v:est}, il reste très modeste.",
+              "尽管他才华横溢，依然十分谦逊。",
+              "tout … que 接直陈式（接虚拟式 soit 也成立）"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "encore que + 虚拟式（书面）；il n'empêche que + 直陈式（尽管如此）；tout de même、malgré tout；or（然而，引出一个转折的事实）。même si + 未完成过去时或愈过去时表示假设的让步。aussi / si + 形容词 + que + 虚拟式（不管多么）；que … ou que … + 虚拟式（无论……还是……）。",
+          "id": "oc-encore-que",
+          "tier": "detail",
+          "group": "书面高阶让步",
+          "h": "书面补充修正让步：encore que + 虚拟式",
+          "text": "{k:encore que}（「尽管、虽然说」）属于偏书面的让步连词，通常放在主句之后，对刚才的说法作出补充限定或轻微修正，后面接虚拟式。",
           "formula": [
-            "{k:encore que} + 虚拟式 · {k:il n'empêche que} + 直陈式",
-            "{k:même si} + 未完成过去时 / 愈过去时 → 条件式（假设的让步）",
-            "{k:que} … {k:ou que} … + 虚拟式（无论……还是……）"
+            "主句 , {k:encore que} + 虚拟式（书面补充修正）"
           ],
           "ex": [
             [
-              "{k:Même s'}il {v:avait} le temps, il ne viendrait pas.",
-              "就算他有时间，他也不会来。",
-              "même si + 未完成过去时 → 条件式：假设的让步"
+              "Cette proposition paraît intéressante, {k:encore qu'}elle {v:soit} difficile à financer.",
+              "这项提议看起来很有意思，尽管它在资金上难以落实。",
+              "encore que 放主句后补充让步 + 虚拟式"
             ],
             [
-              "Il est très occupé ; {k:il n'empêche qu'}il {v:aurait pu} téléphoner.",
-              "他是很忙，可他还是可以打个电话的。",
-              "il n'empêche que 后接直陈式或条件式，不接虚拟式（这里是表责备的条件式过去时）"
-            ],
+              "Le bilan reste positif, {k:encore que} plusieurs points {v:méritent} un examen attentif.",
+              "总体总结仍然积极，不过有几点值得仔细审查。",
+              "encore que + 虚拟式 méritent"
+            ]
+          ]
+        },
+        {
+          "id": "oc-que-ou-que",
+          "tier": "detail",
+          "group": "书面高阶让步",
+          "h": "并列无条件让步：que … ou que … + 虚拟式",
+          "text": "表达「无论 A 还是 B，结果都不受影响」时，可以用两个并列的虚拟式从句 {k:que} … {k:ou que} …（或 {k:soit que} … {k:soit que} …）置于句首或句尾，两个从句动词均用虚拟式。",
+          "formula": [
+            "{k:Que} + 虚拟式 {k:ou que} + 虚拟式 , 主句（无论……还是……）"
+          ],
+          "ex": [
             [
-              "{k:Qu'}il {v:pleuve} {k:ou qu'}il fasse beau, elle court tous les matins.",
+              "{k:Qu'}il {v:pleuve} {k:ou qu'}il {v:fasse} beau, elle court chaque matin.",
               "不管下雨还是天晴，她每天早上都跑步。",
+              "两个并列分句都用虚拟式"
+            ],
+            [
+              "{k:Que} vous {v:acceptiez} {k:ou que} vous {v:refusiez}, la réunion a lieu demain.",
+              "无论您同意还是拒绝，会议都在明天举行。",
               "que … ou que … + 虚拟式"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "对立与让步：接什么",
+          "title": "对立与让步速查表",
+          "role": "quickref",
           "headers": [
             "关系",
             "+ 直陈式",
             "+ 虚拟式",
-            "+ 名词",
+            "+ 名词 / 不定式",
             "句间副词"
           ],
           "rows": [
@@ -8473,16 +9371,58 @@
             [
               "让步（无论）",
               "—",
-              "{k:quel que soit}、{k:qui que}、{k:quoi que}、{k:où que}",
+              "{k:quel que soit}、{k:quoi que}、{k:que … ou que}",
               "—",
               "{k:de toute façon}"
             ],
             [
-              "让步（徒劳）",
+              "排除 / 徒劳",
               "—",
-              "—",
-              "{k:avoir beau} + 不定式",
-              "{k:quand même}"
+              "{k:sans que}",
+              "{p:sans} / {k:avoir beau} + 不定式",
+              "{k:quand même}、{k:tout de même}"
+            ]
+          ]
+        },
+        {
+          "title": "对比与让步语式速分表",
+          "tag": "oc-bien-que-meme-si",
+          "headers": [
+            "连接词",
+            "语义",
+            "后接语式",
+            "例句"
+          ],
+          "rows": [
+            [
+              "{k:alors que} / {k:tandis que}",
+              "客观对比",
+              "直陈式",
+              "Il pleut à Paris, {k:alors qu'}il {v:fait} beau à Nice."
+            ],
+            [
+              "{k:même si}",
+              "事实 / 假设让步",
+              "直陈式（不接虚拟 / 条件）",
+              "{k:Même s'}il {v:est} fatigué, il continue."
+            ],
+            [
+              "{k:bien que} / {k:quoique}",
+              "让步（尽管）",
+              "虚拟式",
+              "{k:Bien qu'}il {v:soit} tard, il travaille."
+            ],
+            [
+              "{k:sans que}",
+              "未……却……",
+              "虚拟式（不加 pas）",
+              "Il sort {k:sans que} personne le {v:voie}."
+            ],
+            [
+              "{k:il n'empêche que}",
+              "尽管如此",
+              "直陈式 / 条件式",
+              "{k:Il n'empêche qu'}il {v:a} raison."
             ]
           ]
         }
@@ -8491,68 +9431,241 @@
         {
           "wrong": "Bien qu'il est riche, il vit simplement.",
           "right": "{k:Bien qu'}il {v:soit} riche, il vit simplement.",
-          "why": "「他确实有钱」是事实，就用了直陈式。bien que 无论如何都接虚拟式；想用直陈式就换成 même si。",
-          "tag": "t0"
+          "why": "因为「他有钱」是既成事实就用了直陈式。bien que 后须接虚拟式；想用直陈式应换用 même si。",
+          "tag": "oc-bien-que-meme-si"
         },
         {
           "wrong": "Malgré il pleut, on sort.",
           "right": "{p:Malgré} la pluie, on sort. / {k:Bien qu'}il {v:pleuve}, on sort.",
-          "why": "按「尽管下雨」直接接句子。malgré 是介词，只接名词；接句子要用 bien que + 虚拟式。",
-          "tag": "t1"
+          "why": "按「尽管下雨」直接把句子接在 malgré 后面。malgré 是介词，不能直接接完整句子，应改接名词或换用 bien que + 虚拟式。",
+          "tag": "oc-malgre-adverbs"
+        },
+        {
+          "wrong": "Le match a continué malgré de la pluie.",
+          "right": "Le match a continué {p:malgré} la pluie.",
+          "why": "受 en dépit de 影响在 malgré 后多加了 de。malgré 直接接名词短语，中间不加 de。",
+          "tag": "oc-malgre-adverbs"
         },
         {
           "wrong": "J'ai beau lui expliquer, mais il ne comprend pas.",
           "right": "J'{k:ai beau} lui expliquer, il ne comprend pas.",
-          "why": "按中文「虽然……但是……」加了 mais。avoir beau 本身已经包含转折，后面直接接结果。",
-          "tag": "t2"
+          "why": "按中文「虽然……但是……」补了 mais。avoir beau 本身已含转折关系，后半句直接用逗号相连，不加 mais。",
+          "tag": "oc-avoir-beau"
         },
         {
           "wrong": "Quelque soit ton choix, je te soutiendrai.",
           "right": "{k:Quel que} {v:soit} ton choix, je te soutiendrai.",
-          "why": "把 quel que 连写成 quelque。quel que soit 是分开的三个词，quel 要和后面的名词配合（quelle que soit ta décision）。",
-          "tag": "t3"
+          "why": "把分写的 quel que 错连成 quelque。表「无论……是什么」须分写为 quel(le)(s) que + soit / soient，并随后面的名词配合。",
+          "tag": "oc-quel-que-soit"
         }
       ],
-      "exceptions": [
-        "quoique（尽管）+ 虚拟式 ≠ quoi que（无论什么）+ 虚拟式：Quoi que tu fasses, je t'aimerai。",
-        "même si + 未完成过去时 / 愈过去时 表示假设性让步：Même s'il pleuvait, je sortirais。",
-        "si / aussi + 形容词 + que + 虚拟式（不管多么）：Si riche qu'il soit, il n'est pas heureux。",
-        "or（然而）引出一个转折的新事实，常见于议论文推理：Tout le monde pensait réussir. Or, personne n'a réussi。"
+      "pairs": [
+        {
+          "a": "Bien qu'il soit fatigué, il continue de travailler.",
+          "b": "Même s'il est fatigué, il continue de travailler.",
+          "d": "意思接近，但 bien que 接虚拟式（soit），même si 接直陈式（est）",
+          "tag": "oc-bien-que-meme-si"
+        },
+        {
+          "a": "Malgré le froid, ils sortent courir.",
+          "b": "Bien qu'il fasse froid, ils sortent courir.",
+          "d": "接名词短语用 malgré；接完整从句在正式书面与考试中用 bien que + 虚拟式（避免口语的 malgré que）",
+          "tag": "oc-malgre-adverbs"
+        },
+        {
+          "a": "L'hôtel est loin du centre ; par contre, le service est excellent.",
+          "b": "Les ventes baissent ; en revanche, les commandes en ligne progressent.",
+          "d": "par contre 偏日常口语，正式报告与书面议论文优先选用 en revanche（tout de même 同理对应口语 quand même）",
+          "tag": "oc-register-contrast"
+        },
+        {
+          "a": "Il est sorti sans faire de bruit.",
+          "b": "Il est sorti sans que sa sœur l'entende.",
+          "d": "前后主语相同用 sans + 不定式；主语不同改用 sans que + 虚拟式（不加 ne … pas）",
+          "tag": "oc-sans-que"
+        },
+        {
+          "a": "Quoiqu'il dise la vérité, personne ne le croit.",
+          "b": "Quoi qu'il dise, personne ne le croit.",
+          "d": "连写 quoique = 「尽管」（从句自带宾语 la vérité）；分写 quoi que = 「无论什么」（作 dise 的宾语）",
+          "tag": "oc-quel-que-soit"
+        }
+      ],
+      "tagAliases": {
+        "r0": "oc-opposition",
+        "r1": "oc-bien-que-meme-si",
+        "r2": "oc-malgre-adverbs",
+        "r3": "oc-avoir-beau",
+        "r4": "oc-il-nempeche-or",
+        "t0": "oc-bien-que-meme-si",
+        "t1": "oc-malgre-adverbs",
+        "t2": "oc-avoir-beau",
+        "t3": "oc-quel-que-soit",
+        "t4": "oc-register-contrast",
+        "t5": "oc-quand-meme-reproach",
+        "t6": "oc-sans-que"
+      },
+      "drillPatches": [
+        { "match": "Mon frère adore le sport, alors que moi, je préfère lire.", "g": "oc-opposition" },
+        { "match": "Au lieu de regarder la télé, tu devrais sortir un peu.", "g": "oc-opposition" },
+        { "match": "Contrairement à son frère, elle déteste le football.", "g": "oc-opposition" },
+        { "match": "Il fait beau à Nice, tandis qu'il pleut à Paris.", "g": "oc-opposition" },
+        { "match": "Ce quartier n'est pas bruyant ; au contraire, il est très calme le soir.", "g": "oc-opposition" },
+        { "match": "Camille lit surtout des essais, alors que son frère fait beaucoup de sport.", "g": "oc-opposition" },
+        { "match": "Contrairement de son prédécesseur, la nouvelle directrice favorise le télétravail.", "g": "oc-opposition" },
+        { "match": "Bien qu'il pleuve, ils sont allés se promener.", "g": "oc-bien-que-meme-si" },
+        { "match": "Quoique ce projet soit ambitieux, l'équipe compte le terminer avant l'été.", "g": "oc-bien-que-meme-si" },
+        { "match": "Même si les billets sont chers, le concert affiche déjà complet.", "g": "oc-bien-que-meme-si" },
+        { "match": "Bien que vous ayez raison sur le fond, la forme reste à revoir.", "g": "oc-bien-que-meme-si" },
+        { "match": "Quoique nous fassions des économies, le budget de l'association reste serré.", "g": "oc-bien-que-meme-si" },
+        { "match": "Malgré la fatigue, elle a continué à travailler.", "g": "oc-malgre-adverbs" },
+        { "match": "Il était malade ; pourtant, il est venu travailler.", "g": "oc-malgre-adverbs" },
+        { "match": "Je n'ai pas faim, mais je vais manger quand même.", "g": "oc-quand-meme-reproach" },
+        { "match": "En dépit du coût élevé des travaux, la mairie a décidé de restaurer le théâtre.", "g": "oc-malgre-adverbs" },
+        { "match": "L'appartement est petit ; cependant, il est très lumineux et bien situé.", "g": "oc-malgre-adverbs" },
+        { "match": "Le budget a été réduit de moitié ; néanmoins, l'équipe maintient l'ensemble du programme.", "g": "oc-malgre-adverbs", "z": "预算被削减了一半；尽管如此，团队仍然保留整个项目。" },
+        { "match": "En dépit de son manque d'expérience, Thomas a rapidement convaincu le jury.", "g": "oc-malgre-adverbs" },
+        { "match": "Le rapport comporte quelques lacunes ; toutefois, ses conclusions restent convaincantes.", "g": "oc-malgre-adverbs" },
+        { "match": "J'ai beau lui expliquer, il ne comprend pas.", "g": "oc-avoir-beau" },
+        { "match": "Il est parti sans que personne le sache.", "g": "oc-sans-que" },
+        { "match": "Elle a beau relire ce chapitre, elle n'arrive pas à retenir les dates.", "g": "oc-avoir-beau" },
+        { "match": "Quels que soient vos projets, je vous soutiendrai.", "g": "oc-quel-que-soit" },
+        { "match": "Le technicien a réparé le micro sans que nous ayons à interrompre la conférence.", "g": "oc-sans-que" },
+        { "match": "Même s'il avait le temps, il ne viendrait pas.", "g": "oc-bien-que-meme-si" },
+        { "match": "Il est très riche ; il n'empêche qu'il vit simplement.", "g": "oc-il-nempeche-or" },
+        { "match": "Cette proposition paraît intéressante, encore qu'elle soit difficile à financer.", "g": "oc-encore-que" },
+        { "match": "Aussi surprenant que cela puisse paraître, ce petit village attire des visiteurs du monde entier.", "g": "oc-si-aussi-tout-que", "z": "不管这听起来多么令人惊讶，这个小村庄吸引着来自世界各地的游客。" },
+        { "match": "L'accusé affirme qu'il était chez lui ce soir-là ; or deux témoins l'ont vu près de la gare.", "g": "oc-il-nempeche-or" },
+        { "match": "Même si vous m'aviez prévenu la veille, je n'aurais pas pu modifier l'horaire.", "g": "oc-bien-que-meme-si" },
+        { "match": "Qu'il fasse beau ou qu'il pleuve, le marché de plein air a lieu tous les dimanches.", "g": "oc-que-ou-que" },
+        { "match": "Si compétent qu'il soit, ce consultant ne peut pas résoudre ce problème seul.", "g": "oc-si-aussi-tout-que" },
+        { "match": "Le démarrage a été difficile, mais l'équipe a malgré tout livré le projet à temps.", "g": "oc-malgre-adverbs" },
+        { "match": "Même si tu as raison, je ne changerai pas d'avis.", "g": "oc-bien-que-meme-si" },
+        { "match": "Bien que cette méthode prenne plus de temps, elle donne de meilleurs résultats.", "g": "oc-bien-que-meme-si" },
+        { "match": "Bien que le train est en retard, nous arriverons avant le début de la réunion.", "g": "oc-bien-que-meme-si" },
+        { "match": "Même si tu sois pressé en ce moment, prends le temps de relire ton texte.", "g": "oc-bien-que-meme-si" },
+        { "match": "Même s'il connaît bien la région, il s'est perdu dans la forêt.", "g": "oc-bien-que-meme-si" },
+        { "match": "Nous avons décidé de maintenir la sortie, bien qu'il fasse très froid.", "g": "oc-malgre-adverbs", "tier": "detail" },
+        { "match": "Malgré qu'elle ait beaucoup travaillé, elle n'a pas obtenu le poste.", "g": "oc-malgre-adverbs", "tier": "detail" },
+        { "match": "Le match a continué malgré de la pluie battante.", "g": "oc-malgre-adverbs" },
+        { "match": "Bien qu'il y ait eu des retards, le festival a été un succès.", "g": "oc-malgre-adverbs" },
+        { "match": "Nous avons beau lui répéter les consignes, il oublie toujours un détail.", "g": "oc-avoir-beau" },
+        { "match": "J'ai beau chercher mes lunettes partout, mais je ne les retrouve pas.", "g": "oc-avoir-beau" },
+        { "match": "Tu as beau courir vite, tu n'attraperas pas ce bus.", "g": "oc-avoir-beau" },
+        { "match": "Elle essaie de le joindre, mais il ne répond pas.", "g": "oc-avoir-beau" },
+        { "match": "Quelle que soit la météo, nous partirons demain.", "g": "oc-quel-que-soit" },
+        { "match": "Quoi qu'il fasse pour s'excuser, elle ne veut plus lui parler.", "g": "oc-quel-que-soit" },
+        { "match": "Quoiqu'il soit déjà minuit, les rues du centre-ville restent animées.", "g": "oc-quel-que-soit" },
+        { "match": "Quelles que soient les raisons de son départ, nous devons respecter sa décision.", "g": "oc-quel-que-soit" },
+        { "match": "Quelque soit le résultat du vote, le débat aura été utile.", "g": "oc-quel-que-soit" },
+        { "match": "Dans un rapport officiel, pour opposer deux données de façon soutenue, on écrit : « Les ventes en magasin ont baissé ; en revanche, le commerce en ligne a progressé de 15 %. »", "g": "oc-register-contrast" },
+        { "match": "Dans un courrier formel, on préfère écrire : « Ce délai est court ; je m'engage tout de même à vous transmettre le dossier d'ici vendredi. »", "g": "oc-register-contrast" },
+        { "match": "Les négociations ont été longues ; les deux parties ont tout de même signé l'accord.", "g": "oc-register-contrast" },
+        { "match": "Dans un rapport économique officiel, l'auteur écrit : « Les exportations ont reculé ; par contre, la demande intérieure reste dynamique. »", "g": "oc-register-contrast" },
+        { "match": "Dans un rapport ministériel, on lit : « Le nombre d'inscriptions a diminué ; en revanche, le taux de réussite a atteint un record. »", "g": "oc-register-contrast" },
+        { "match": "L'hôtel est un peu loin du centre ; par contre, le service est irréprochable.", "g": "oc-register-contrast" },
+        { "match": "Tu aurais pu quand même me prévenir avant d'annuler le rendez-vous !", "g": "oc-quand-meme-reproach" },
+        { "match": "Il arrive avec une heure de retard sans s'excuser : il exagère quand même !", "g": "oc-quand-meme-reproach", "z": "他迟到一个小时还不道歉：他也太过分了吧！" },
+        { "match": "Vous auriez quand même pu nous avertir que la réunion était reportée !", "g": "oc-quand-meme-reproach" },
+        { "match": "Tu n'as pas répondu à un seul message depuis trois jours : tu aurais pu quand même m'appeler !", "g": "oc-quand-meme-reproach" },
+        { "match": "J'ai quitté la salle sans dire un seul mot.", "g": "oc-sans-que" },
+        { "match": "Elle a réglé le problème sans que son collègue s'en rende compte.", "g": "oc-sans-que" },
+        { "match": "Je suis rentré tard sans que je réveille les enfants.", "g": "oc-sans-que" },
+        { "match": "La mise à jour s'installe en arrière-plan sans que l'utilisateur ne perde pas ses fichiers.", "g": "oc-sans-que" },
+        { "match": "Elle modifie le calendrier, bien que son équipe ne le sache pas.", "g": "oc-sans-que", "z": "她在团队不知情的情况下修改日程表。" },
+        { "match": "Même s'il pleut, nous irons à la plage.", "g": "oc-bien-que-meme-si" },
+        { "match": "Bien qu'il soit malade, il est venu travailler.", "g": "oc-bien-que-meme-si" },
+        { "match": "J'ai beau insister, il refuse de venir.", "g": "oc-avoir-beau" },
+        { "match": "Quelles que soient vos raisons, votre comportement est inacceptable.", "g": "oc-quel-que-soit" },
+        { "match": "Paul adore le sport, alors que son frère préfère la lecture.", "g": "oc-opposition" },
+        { "match": "Il est sorti sans que personne le remarque.", "g": "oc-sans-que" },
+        { "match": "Il est parti sans dire au revoir.", "g": "oc-sans-que" },
+        { "match": "En dépit de ses efforts, il n'a pas obtenu le poste.", "g": "oc-malgre-adverbs" },
+        { "match": "Quoi qu'il arrive, je serai à tes côtés.", "g": "oc-quel-que-soit" },
+        { "match": "Le projet est risqué ; il n'empêche que c'est une belle occasion.", "g": "oc-il-nempeche-or" },
+        { "match": "Quoiqu'il fasse beau, il reste à la maison.", "g": "oc-bien-que-meme-si" },
+        { "match": "Tu aurais pu me prévenir, quand même !", "g": "oc-quand-meme-reproach" },
+        { "match": "Cependant, ce rapport présente quelques lacunes.", "g": "oc-malgre-adverbs" },
+        { "match": "Malgré qu'il soit fatigué, il continue à travailler.", "g": "oc-malgre-adverbs", "tier": "detail" },
+        { "match": "Il a beau être riche, mais il n'est pas heureux.", "g": "oc-avoir-beau" },
+        { "match": "Les ventes ont progressé au premier trimestre ; en revanche, les résultats du second sont décevants.", "g": "oc-register-contrast" },
+        { "match": "Il pleut. Pourtant, nous allons nous promener.", "g": "oc-bien-que-meme-si" },
+        { "match": "Il est très intelligent, mais il échoue souvent.", "g": "oc-avoir-beau" }
       ]
     },
     "but": {
+      "format": "tiered",
       "category": "clause",
-      "rulesPatch": [
+      "intro": "表达目的时先判断后面接名词还是动作，接动作再看主从句主语是否相同：核心层掌握同主语介词 + 不定式、异主语连词 + 虚拟式以及 pour + 名词；进阶层攻克避险结构 de peur / de crainte、方式目的 de manière / façon à、de sorte que 的语式分界以及 viser à / faire en sorte que；细节层补充并列目的 et que、运动动词表目的与语体差异 histoire de。",
+      "motto": "同主语介词配不定式，异主语连词配虚拟式；de sorte que 虚拟表目的直陈表结果",
+      "decide": [
+        "目的后面接名词还是动作？ → 接名词用 pour + 名词（pour le plaisir、pour son travail，不用 afin de）；接动作进入下一步",
+        "表达的是主观意图（目的），还是客观原因 / 既成结果？ → 原因用 parce que + 直陈式；已发生结果用 de sorte que + 直陈式；主观目的或想要避免的事进入下一步",
+        "前后动作的主语是否相同？ → 相同用介词 + 不定式（不用 que 从句）：正面目的用 pour、afin de、dans le but de、en vue de、de manière à、de façon à、口语 histoire de；避险用 pour ne pas、de peur de、de crainte de",
+        "前后主语不同 → 用连词 + 虚拟式：正面目的用 pour que、afin que、de manière que、de façon que、de sorte que；避险用 de peur que、de crainte que 或 pour que … ne … pas",
+        "使用 de peur que / de crainte que 时检查 ne → 怕某事发生可加无否定意义的赘词 ne（不可补 pas）；怕某事不发生才写完整 ne … pas",
+        "遇到固定动词或并列目的 → viser à / chercher à 后接不定式；faire en sorte que 后接虚拟式；并列第二个目的从句用 et que + 虚拟式"
+      ],
+      "walk": {
+        "s": "J'ai imprimé le dossier à l'avance pour ne pas perdre de temps ; j'ai aussi vérifié le micro afin que toute la salle m'entende et que la présentation soit fluide.",
+        "z": "我提前把文件打印出来，免得浪费时间；我也检查了麦克风，好让全场都听见我说话，并且让汇报进行得顺畅。",
+        "steps": [
+          [
+            "为什么前半句用 pour ne pas perdre，而不用 pour que je ne perde pas？",
+            "两个动作的主语都是 je，主语相同时用介词 + 不定式；不定式否定把 ne pas 并排放在动词原形前 → pour ne pas perdre"
+          ],
+          [
+            "为什么后半句改用 afin que，不用 afin de？",
+            "主句主语是 je，目的动作的主语变成 toute la salle，主语不同 → 改用连词 afin que 引导从句"
+          ],
+          [
+            "为什么 afin que 后面写 entende，而不是 entend 或 entendra？",
+            "afin que 表示目的，后接虚拟式现在时（即使主句是过去时也不变）→ entende"
+          ],
+          [
+            "为什么最后一个分句只写 et que，且动词用 soit？",
+            "并列的第二个目的从句只需用 et que 承接，不必重复 afin，动词仍用虚拟式 → soit"
+          ]
+        ]
+      },
+      "rules": [
         {
-          "index": 0,
-          "text": "表达目的先看主语：两个动作的主语相同时，用介词 + 不定式：pour（最常用）、afin de（较正式）、dans le but de、en vue de（为了，正式）。否定的目的：pour ne pas + 不定式、afin de ne pas + 不定式，ne pas 放在不定式前。",
+          "id": "but-same-subject-inf",
+          "tier": "core",
+          "group": "核心目的结构",
+          "h": "主语相同：pour / afin de / dans le but de / en vue de + 不定式",
+          "text": "当主句动作与目的动作的主语相同时，法语改用介词 + 不定式，不用 que 从句（口径与 B2「不定式和从句」一致）：常用 {p:pour}、较正式的 {p:afin de}，以及正式书面的 {p:dans le but de}、{p:en vue de}。否定目的把 {k:ne pas} 并排放在不定式前（pour ne pas + 不定式）。",
           "formula": [
-            "{p:pour} / {p:afin de} / {p:dans le but de} / {p:en vue de} + 不定式（主语相同）",
-            "{p:pour} {k:ne pas} + 不定式（为了不……）"
+            "{p:pour} / {p:afin de} / {p:dans le but de} / {p:en vue de} + 不定式（同主语）",
+            "否定目的：{p:pour} / {p:afin de} + {k:ne pas} + 不定式"
           ],
           "ex": [
             [
               "Elle fait du sport {p:pour} rester en forme.",
-              "她做运动来保持身材。",
+              "她做运动来保持体形。",
               "主语相同 → pour + 不定式"
             ],
             [
               "Il marche doucement {p:pour} {k:ne pas} réveiller les enfants.",
               "他轻轻地走，免得吵醒孩子。",
-              "pour ne pas + 不定式"
+              "ne pas 紧挨着置于不定式前"
             ],
             [
-              "Il économise {p:en vue d'}acheter une maison.",
-              "他攒钱是为了买房。",
+              "Elle économise {p:en vue d'}acheter un appartement.",
+              "她存钱是为了买一套公寓。",
               "en vue de + 不定式（正式）"
             ]
           ]
         },
         {
-          "index": 1,
-          "text": "两个动作的主语不同时，用连词 + 虚拟式：{k:pour que}、{k:afin que}（为了让……）。虚拟式是因为目的还没实现，只是一个愿望。",
+          "id": "but-diff-subject-subj",
+          "tier": "core",
+          "group": "核心目的结构",
+          "h": "主语不同：pour que / afin que + 虚拟式（区分 parce que）",
+          "text": "当主句与目的动作的主语不同时，用 {k:pour que} 或较正式的 {k:afin que} + 虚拟式（即使主句为过去时，现代法语也用虚拟式现在时；表示想避免的事也可写成 pour que … ne … pas）。注意把表目的的 {k:pour que}（+ 虚拟式）与表原因的 {k:parce que}（+ 直陈式）区分开。",
           "formula": [
-            "{k:pour que} / {k:afin que} + 虚拟式（主语不同）"
+            "{k:pour que} / {k:afin que} + 虚拟式（异主语，表目的）",
+            "对比原因：{k:parce que} + 直陈式"
           ],
           "ex": [
             [
@@ -8566,126 +9679,261 @@
               "afin que + 虚拟式"
             ],
             [
-              "Je te prête ma voiture {k:pour que} tu {v:sois} à l'heure.",
-              "我把车借给你，好让你准时到。",
-              "pour que + 虚拟式（être → sois）"
+              "Ferme le portail {k:pour que} le chien {k:ne} {v:sorte} {k:pas} dans la rue.",
+              "把大门关好，免得狗跑到街上去。",
+              "异主语否定目的：pour que … ne … pas"
             ]
           ]
         },
         {
-          "index": 2,
-          "text": "表示想要避免的事（「免得、生怕」）：主语相同用 {k:de peur de}、{k:de crainte de} + 不定式；主语不同用 {k:de peur que}、{k:de crainte que} + 虚拟式，书面语可加不表示否定的赘词 ne。",
+          "id": "but-pour-noun",
+          "tier": "core",
+          "group": "核心目的结构",
+          "h": "名词作目的：pour + 名词（不用 afin de）",
+          "text": "目的后面直接接名词短语时，用介词 {p:pour}（pour le plaisir、pour sa santé、pour la sécurité）；{p:afin de} 后面仅接动词不定式，不能接名词。",
           "formula": [
-            "{k:de peur de} / {k:de crainte de} + 不定式",
-            "{k:de peur que} / {k:de crainte que} + (ne) + 虚拟式"
+            "{p:pour} + 名词（pour le plaisir / pour son travail；不用 afin de + 名词）"
+          ],
+          "ex": [
+            [
+              "Elle joue du piano uniquement {p:pour} le plaisir.",
+              "她弹钢琴纯粹是为了乐趣。",
+              "后接名词 le plaisir → pour"
+            ],
+            [
+              "Cette fondation collecte des dons {p:pour} la recherche médicale.",
+              "这个基金会募集捐款是为了医学研究。",
+              "pour + 名词短语表目的"
+            ]
+          ]
+        },
+        {
+          "id": "but-de-peur-crainte",
+          "tier": "advanced",
+          "group": "进阶目的与语式辨析",
+          "h": "想要避免的事：de peur de / que 与 de crainte de / que",
+          "text": "表达「免得、生怕」的避险目的同样看主语：同主语用 {k:de peur de} / {k:de crainte de} + 不定式；异主语用 {k:de peur que} / {k:de crainte que} + 虚拟式。正式书面语中从句动词前常加无否定意义的赘词 {k:ne}（可省），不可多加 pas 导致句意反转（与 B2「否定的细节」一致）。",
+          "formula": [
+            "同主语：{k:de peur de} / {k:de crainte de} + 不定式",
+            "异主语：{k:de peur que} / {k:de crainte que} + ({k:ne}) + 虚拟式"
           ],
           "ex": [
             [
               "Il a noté l'adresse {k:de peur de} l'oublier.",
-              "他记下地址，生怕忘了。",
-              "主语相同 → 不定式"
+              "他记下地址，生怕忘记。",
+              "同主语 → de peur de + 不定式"
             ],
             [
-              "Elle a fermé la fenêtre {k:de peur que} le chat ne {v:s'échappe}.",
+              "Elle a fermé la fenêtre {k:de peur que} le chat {k:ne} {v:s'échappe}.",
               "她关上窗户，免得猫跑掉。",
-              "ne 是赘词，不表示否定"
+              "异主语 → de peur que + 赘词 ne + 虚拟式"
             ],
             [
-              "Parle doucement, {k:de crainte qu'}on ne t'{v:entende}.",
-              "小声点说，免得被人听到。",
-              "de crainte que + 赘词 ne + 虚拟式"
+              "Parle doucement, {k:de crainte qu'}on {k:ne} t'{v:entende}.",
+              "小声点说，免得被人听见。",
+              "de crainte que 偏书面，ne 不表否定"
             ]
           ]
         },
         {
-          "index": 3,
-          "text": "强调「以便、使得」的方式：{k:de manière à}、{k:de façon à} + 不定式（主语相同）；{k:de manière que}、{k:de façon que}、{k:de sorte que} + 虚拟式（目的）。注意 de sorte que 接直陈式时表示已发生的结果，接虚拟式时才是目的。",
+          "id": "but-maniere-facon-sorte",
+          "tier": "advanced",
+          "group": "进阶目的与语式辨析",
+          "h": "方式型目的：de manière à / de façon à + 不定式 与 que + 虚拟式",
+          "text": "强调「通过某种做法以便达到目的」：主语相同时用 {k:de manière à} / {k:de façon à} + 不定式（固定用介词 {p:à}，不写 *de manière de）；主语不同表目的时用 {k:de manière que} / {k:de façon que} + 虚拟式（也可见较书面的 de manière à ce que / de façon à ce que + 虚拟式）。",
           "formula": [
-            "{k:de manière à} / {k:de façon à} + 不定式",
-            "{k:de manière que} / {k:de façon que} / {k:de sorte que} + 虚拟式（目的）"
+            "同主语：{k:de manière à} / {k:de façon à} + 不定式（用介词 à，不用 de）",
+            "异主语表目的：{k:de manière que} / {k:de façon que} + 虚拟式"
           ],
           "ex": [
             [
               "Range tes affaires {k:de manière à} tout retrouver facilement.",
-              "把东西收拾好，以便都能轻松找到。",
-              "de manière à + 不定式"
+              "把东西收拾好，以便轻松找到每样物品。",
+              "同主语 → de manière à + 不定式"
             ],
             [
-              "Parle fort, {k:de sorte que} tout le monde t'{v:entende}.",
-              "大声说，好让大家都听见。",
-              "de sorte que + 虚拟式 = 目的"
+              "Organisez vos notes {k:de façon à} répondre vite aux questions.",
+              "整理好你们的笔记，以便迅速回答问题。",
+              "同主语 → de façon à + 不定式"
             ],
             [
-              "Il a parlé fort, {k:de sorte que} tout le monde l'{v:a entendu}.",
-              "他说得很大声，结果大家都听到了。",
-              "de sorte que + 直陈式 = 已发生的结果，不是目的"
+              "Il divise la classe en groupes {k:de manière que} chacun {v:puisse} parler.",
+              "他把全班分成小组，好让每个人都能发言。",
+              "异主语表目的 → de manière que + 虚拟式"
             ]
           ]
         },
         {
-          "index": 4,
-          "text": "faire en sorte que + 虚拟式（设法使）；viser à、chercher à + 不定式；口语 histoire de + 不定式。两个并列的目的，第二个只用 que。想避免的事也可以说 pour que … ne … pas。",
+          "id": "but-de-sorte-mood",
+          "tier": "advanced",
+          "group": "进阶目的与语式辨析",
+          "h": "de sorte que / de façon que / de manière que 的语式分界：目的虚拟 vs 结果直陈",
+          "text": "{k:de sorte que}（以及 {k:de façon que}、{k:de manière que}）本身兼具目的与结果两重含义，靠从句动词的语式区分：后接虚拟式表示主语有意促成的目的（「以便、好让……」）；后接直陈式表示客观造成的既成结果（「以至于、结果……」；口径与 B2「虚拟式还是直陈式」一致）。",
           "formula": [
-            "{k:faire en sorte que} + 虚拟式 · {k:viser à} / {k:chercher à} + 不定式",
-            "pour que A et {k:que} B + 虚拟式（第二个目的只用 que）"
+            "{k:de sorte que} / {k:de façon que} / {k:de manière que} + 虚拟式 = 主观目的",
+            "{k:de sorte que} / {k:de façon que} / {k:de manière que} + 直陈式 = 客观结果"
+          ],
+          "ex": [
+            [
+              "Parle fort, {k:de sorte que} tout le monde t'{v:entende}.",
+              "大声点说，好让大家都听见。",
+              "虚拟式 entende → 主观目的"
+            ],
+            [
+              "Il a parlé fort, {k:de sorte que} tout le monde l'{v:a entendu}.",
+              "他说得很大声，结果大家都听见了。",
+              "直陈式 a entendu → 客观结果"
+            ]
+          ]
+        },
+        {
+          "id": "but-verbs-viser-faire",
+          "tier": "advanced",
+          "group": "进阶目的与语式辨析",
+          "h": "动词目的结构：faire en sorte que + 虚拟式、viser à / chercher à + 不定式",
+          "text": "除了目的连词，法语还常用带目的含义的动词结构：{k:faire en sorte que}（「设法使……」，后接虚拟式），以及议论文高频的 {v:viser} {p:à}（「旨在……」）和 {v:chercher} {p:à}（「力图、设法……」），后两者固定接介词 à + 不定式。",
+          "formula": [
+            "{k:faire en sorte que} + 虚拟式（设法使）",
+            "{v:viser} {p:à} / {v:chercher} {p:à} + 不定式"
           ],
           "ex": [
             [
               "{k:Fais en sorte que} tout {v:soit} prêt à huit heures.",
               "你想办法在八点前把一切准备好。",
-              "faire en sorte que + 虚拟式 = 设法使"
+              "faire en sorte que + 虚拟式 soit"
             ],
             [
-              "Parle plus fort {k:pour que} tout le monde t'entende et {k:que} personne ne se {v:plaigne}.",
-              "大声点说，让大家都听见，免得有人抱怨。",
-              "并列的第二个目的只用 que，仍接虚拟式"
-            ],
-            [
-              "Cette réforme {k:vise à} réduire les inégalités.",
+              "Cette réforme {v:vise} {p:à} réduire les inégalités.",
               "这项改革旨在减少不平等。",
-              "viser à + 不定式（议论文常用）"
+              "viser à + 不定式"
+            ],
+            [
+              "L'association {v:cherche} {p:à} sensibiliser le public.",
+              "该协会力图提高公众意识。",
+              "chercher à + 不定式"
+            ]
+          ]
+        },
+        {
+          "id": "but-coord-et-que",
+          "tier": "detail",
+          "group": "并列、省略与语体",
+          "h": "并列目的从句 et que + 虚拟式 与 运动动词直连不定式",
+          "text": "两个目的从句并列时，第二个从句只需用 {k:et que} 承接（不再重复 pour / afin），动词仍须使用虚拟式。另外，aller、venir、sortir、passer 等运动动词后面可以直接接不定式表示目的，不加 pour 或 à（与 B2「不定式和从句」一致）。",
+          "formula": [
+            "{k:pour que} / {k:afin que} + 虚拟式 + {k:et que} + 虚拟式",
+            "运动动词（aller / venir / sortir / passer）+ 直接不定式（表目的）"
+          ],
+          "ex": [
+            [
+              "Parle plus fort {k:pour que} chacun t'entende {k:et que} personne ne se {v:plaigne}.",
+              "大声点说，让每个人都听见，也免得有人抱怨。",
+              "并列第二目的用 et que + 虚拟式"
+            ],
+            [
+              "Elle est sortie {v:acheter} du pain à la boulangerie.",
+              "她出门去面包店买面包了。",
+              "运动动词 sortir 直接接不定式表目的"
+            ]
+          ]
+        },
+        {
+          "id": "but-register-histoire",
+          "tier": "detail",
+          "group": "并列、省略与语体",
+          "h": "目的表达的语体：口语 histoire de vs 正式 en vue de / dans le but de",
+          "text": "日常口语里常用 {k:histoire de} + 不定式表达轻松、顺带的小目的（「权当……、顺便……」），只用于非正式对话；正式公文、报告与议论文则多用 {p:en vue de}、{p:dans le but de} 或 {p:afin de} + 不定式。",
+          "formula": [
+            "日常口语：{k:histoire de} + 不定式（顺便、权当）",
+            "正式书面：{p:en vue de} / {p:dans le but de} / {p:afin de} + 不定式"
+          ],
+          "ex": [
+            [
+              "On fait une pause, {k:histoire de} prendre l'air cinq minutes ?",
+              "咱们休息一下，顺便出去透五分钟气怎么样？",
+              "口语轻松目的 → histoire de + 不定式"
+            ],
+            [
+              "La ville crée un fonds {p:dans le but de} soutenir les jeunes artisans.",
+              "市政府设立一项基金，旨在扶持青年手工艺人。",
+              "正式书面目的 → dans le but de"
             ]
           ]
         }
       ],
+      "traps": [],
       "tables": [
         {
-          "title": "目的表达总表",
+          "title": "目的表达速查表",
+          "role": "quickref",
           "headers": [
-            "意思",
-            "主语相同（+ 不定式）",
-            "主语不同（+ 虚拟式）"
+            "语义",
+            "同主语（+ 不定式）",
+            "异主语（+ 虚拟式）",
+            "备注"
           ],
           "rows": [
             [
               "为了",
               "{p:pour}、{p:afin de}",
-              "{k:pour que}、{k:afin que}"
+              "{k:pour que}、{k:afin que}",
+              "接名词仅用 {p:pour} + 名词"
             ],
             [
-              "正式：以……为目标",
+              "正式目标",
               "{p:dans le but de}、{p:en vue de}",
-              "{k:dans le but que}（少用）"
+              "{k:dans le but que}（少用）",
+              "正式书面"
             ],
             [
-              "以便",
+              "以便（方式）",
               "{k:de manière à}、{k:de façon à}",
-              "{k:de manière que}、{k:de façon que}、{k:de sorte que}"
+              "{k:de manière que}、{k:de façon que}、{k:de sorte que}",
+              "de sorte que + 直陈 = 结果"
             ],
             [
-              "免得、生怕",
+              "免得 / 生怕",
               "{k:de peur de}、{k:de crainte de}",
-              "{k:de peur que}、{k:de crainte que}（+ ne）"
+              "{k:de peur que}、{k:de crainte que} (+ ne)",
+              "赘词 ne 不表否定"
             ],
             [
-              "设法使",
-              "{v:chercher à}、{v:viser à}",
-              "{v:faire en sorte que}"
+              "设法 / 旨在",
+              "{v:chercher} {p:à}、{v:viser} {p:à}",
+              "{k:faire en sorte que}",
+              "动词目的结构"
             ],
             [
-              "口语",
+              "顺便（口语）",
               "{k:histoire de}",
-              "—"
+              "—",
+              "仅日常口语"
+            ]
+          ]
+        },
+        {
+          "title": "目的表达同 / 异主语对照表",
+          "tag": "but-same-subject-inf",
+          "headers": [
+            "同主语（不定式）",
+            "异主语（虚拟式）",
+            "要点"
+          ],
+          "rows": [
+            [
+              "Je travaille {p:pour} {v:réussir}.",
+              "Je travaille {k:pour que} tu {v:réussisses}.",
+              "同主语不用 pour que"
+            ],
+            [
+              "Il se lève tôt {p:afin de} {k:ne pas} rater le train.",
+              "Il explique {k:afin que} vous {v:compreniez}.",
+              "不定式否定把 ne pas 放原形前"
+            ],
+            [
+              "Elle note l'adresse {k:de peur de} l'oublier.",
+              "Elle ferme la fenêtre {k:de peur que} le chat ne {v:sorte}.",
+              "避险同样按主语分工"
             ]
           ]
         }
@@ -8694,26 +9942,154 @@
         {
           "wrong": "Je travaille dur pour que je réussisse.",
           "right": "Je travaille dur {p:pour} {v:réussir}.",
-          "why": "按「为了我能成功」直接造从句。主语相同时法语用 pour + 不定式。",
-          "tag": "t0"
+          "why": "照中文「为了我能成功」重复了主语造从句。前后主语相同时，法语改用 pour / afin de + 不定式。",
+          "tag": "but-same-subject-inf"
         },
         {
           "wrong": "Parle fort de sorte que tout le monde t'entend.",
           "right": "Parle fort {k:de sorte que} tout le monde t'{v:entende}.",
-          "why": "de sorte que + 直陈式表示已发生的结果；这里是希望达到的目的，用虚拟式。",
-          "tag": "t1"
+          "why": "de sorte que 接直陈式表示已发生的结果；祈使句这里是力求达到的目的，动词须用虚拟式。",
+          "tag": "but-de-sorte-mood"
         },
         {
           "wrong": "Je t'explique encore une fois parce que tu comprennes.",
           "right": "Je t'explique encore une fois {k:pour que} tu {v:comprennes}.",
-          "why": "parce que 表示原因（+ 直陈式），pour que 表示目的（+ 虚拟式），两者不能互换。",
-          "tag": "t3"
+          "why": "混淆了原因连词与目的连词。parce que 表原因配直陈式，pour que 表目的配虚拟式。",
+          "tag": "but-diff-subject-subj"
+        },
+        {
+          "wrong": "Il court chaque dimanche afin de sa santé.",
+          "right": "Il court chaque dimanche {p:pour} sa santé.",
+          "why": "以为 afin de 和 pour 一样能接名词。afin de 仅接动词不定式；名词作目的须用 pour。",
+          "tag": "but-pour-noun"
+        },
+        {
+          "wrong": "Il a adapté son horaire de manière de suivre ce cours.",
+          "right": "Il a adapté son horaire {k:de manière à} suivre ce cours.",
+          "why": "受 afin de / dans le but de 影响写成了 de。de manière 与 de façon 后接不定式固定用介词 à。",
+          "tag": "but-maniere-facon-sorte"
         }
       ],
-      "exceptions": [
-        "pour + 名词也表示目的：travailler pour l'argent、pour le plaisir。",
-        "两个并列的目的从句，第二个只用 que：pour que tu viennes et que tu voies。",
-        "运动动词后直接接不定式就能表示目的：Je suis venu te voir；Elle est sortie acheter du pain。"
+      "pairs": [
+        {
+          "a": "Je travaille dur pour réussir.",
+          "b": "Je travaille dur pour que mes enfants réussissent.",
+          "d": "前后主语相同（都是 je）用 pour + 不定式；主语换成 mes enfants 后改用 pour que + 虚拟式",
+          "tag": "but-same-subject-inf"
+        },
+        {
+          "a": "Il a laissé la porte ouverte de sorte que le chat puisse sortir.",
+          "b": "Il a laissé la porte ouverte de sorte que le chat a pu sortir.",
+          "d": "de sorte que 接虚拟式（puisse）表有意促成的目的，接直陈式（a pu）表客观造成的结果",
+          "tag": "but-de-sorte-mood"
+        },
+        {
+          "a": "Je ferme la porte pour que tu dormes.",
+          "b": "Je ferme la porte parce que tu dors.",
+          "d": "pour que 表目的接虚拟式（dormes）；parce que 表原因接直陈式（dors）",
+          "tag": "but-diff-subject-subj"
+        },
+        {
+          "a": "Il baisse la voix de peur de réveiller le bébé.",
+          "b": "Il baisse la voix de peur que le bébé ne se réveille.",
+          "d": "同主语用 de peur de + 不定式；异主语用 de peur que + 虚拟式（赘词 ne 不表否定）",
+          "tag": "but-de-peur-crainte"
+        }
+      ],
+      "tagAliases": {
+        "r0": "but-same-subject-inf",
+        "r1": "but-diff-subject-subj",
+        "r2": "but-de-peur-crainte",
+        "r3": "but-maniere-facon-sorte",
+        "r4": "but-verbs-viser-faire",
+        "t0": "but-same-subject-inf",
+        "t1": "but-de-sorte-mood",
+        "t2": "but-pour-noun",
+        "t3": "but-diff-subject-subj"
+      },
+      "drillPatches": [
+        { "match": "Elle fait du sport pour rester en forme.", "g": "but-same-subject-inf" },
+        { "match": "Je me lève tôt afin d'éviter les embouteillages.", "g": "but-same-subject-inf" },
+        { "match": "Il est sorti sur la pointe des pieds pour ne pas réveiller les enfants.", "g": "but-same-subject-inf" },
+        { "match": "Elle économise en vue d'acheter une maison.", "g": "but-same-subject-inf" },
+        { "match": "La mairie a créé des pistes cyclables dans le but de réduire la circulation automobile.", "g": "but-same-subject-inf" },
+        { "match": "Il a coupé son téléphone pour ne pas être dérangé pendant la conférence.", "g": "but-same-subject-inf" },
+        { "match": "J'ai mis une alarme pour ne manquer pas le premier train.", "g": "but-same-subject-inf" },
+        { "match": "Sophie prend le métro tôt. Elle ne veut pas arriver en retard au rendez-vous.", "g": "but-same-subject-inf" },
+        { "match": "Je t'envoie le plan pour que tu puisses trouver la maison.", "g": "but-diff-subject-subj" },
+        { "match": "Parlez lentement afin que tout le monde comprenne.", "g": "but-diff-subject-subj" },
+        { "match": "Mes parents ont économisé pour que je puisse faire des études.", "g": "but-diff-subject-subj" },
+        { "match": "Le directeur a expliqué les nouvelles règles pour que chaque employé sache quoi faire.", "g": "but-diff-subject-subj" },
+        { "match": "J'ai préparé des fiches détaillées afin que vous fassiez moins d'erreurs.", "g": "but-diff-subject-subj" },
+        { "match": "L'architecte a agrandi les fenêtres afin que la pièce devient plus lumineuse.", "g": "but-diff-subject-subj" },
+        { "match": "Le responsable nous a envoyé le règlement afin que nous soyons bien informés.", "g": "but-diff-subject-subj" },
+        { "match": "Le chef baisse le feu. La sauce devient plus épaisse.", "g": "but-diff-subject-subj" },
+        { "match": "Il a noté l'adresse de peur de l'oublier.", "g": "but-de-peur-crainte" },
+        { "match": "Elle a fermé la fenêtre de peur que le chat ne s'échappe.", "g": "but-de-peur-crainte" },
+        { "match": "Les randonneurs sont rentrés tôt de crainte de se perdre dans le brouillard.", "g": "but-de-peur-crainte" },
+        { "match": "La municipalité a fermé le parc de crainte que la tempête ne fasse tomber des arbres.", "g": "but-de-peur-crainte" },
+        { "match": "Prends un manteau de peur qu'il ne fasse froid ce soir.", "g": "but-de-peur-crainte" },
+        { "match": "Nous avons emporté une lampe de poche de peur que le courant ne soit coupé.", "g": "but-de-peur-crainte" },
+        { "match": "Il a caché le cadeau dans le placard de peur que sa fille ne le voie pas avant son anniversaire.", "g": "but-de-peur-crainte" },
+        { "match": "Nadia vérifie deux fois l'adresse. Elle ne veut pas se tromper de rue.", "g": "but-de-peur-crainte", "z": "纳迪亚把地址核对两遍，生怕走错街。" },
+        { "match": "Range tes affaires de manière à tout retrouver facilement.", "g": "but-maniere-facon-sorte" },
+        { "match": "Il parle lentement de façon que tout le monde le comprenne.", "g": "but-maniere-facon-sorte" },
+        { "match": "Organisez vos notes de façon à répondre rapidement aux questions du jury.", "g": "but-maniere-facon-sorte" },
+        { "match": "Il faut diviser la classe en petits groupes de manière que chaque étudiant puisse s'exprimer.", "g": "but-maniere-facon-sorte" },
+        { "match": "Place les chaises en demi-cercle de sorte que chacun voie bien l'écran.", "g": "but-de-sorte-mood" },
+        { "match": "Il a adapté son emploi du temps de manière de suivre ce cours du soir.", "g": "but-maniere-facon-sorte" },
+        { "match": "L'équipe a réaménagé l'accueil de façon à orienter les visiteurs dès l'entrée.", "g": "but-maniere-facon-sorte" },
+        { "match": "Elle a réorganisé son atelier. Elle veut travailler plus efficacement.", "g": "but-maniere-facon-sorte" },
+        { "match": "Fais en sorte que tout soit prêt à huit heures.", "g": "but-verbs-viser-faire" },
+        { "match": "Cette nouvelle loi vise à protéger les consommateurs contre les arnaques en ligne.", "g": "but-verbs-viser-faire" },
+        { "match": "Depuis des années, cette association cherche à sensibiliser le public au tri des déchets.", "g": "but-verbs-viser-faire" },
+        { "match": "On fait une petite pause, histoire de prendre l'air cinq minutes ?", "g": "but-register-histoire" },
+        { "match": "Nous avons laissé des consignes claires pour que l'installation avance vite et que la salle soit prête avant midi.", "g": "but-coord-et-que" },
+        { "match": "Ferme bien le portail pour que le chien ne sorte pas dans la rue.", "g": "but-diff-subject-subj" },
+        { "match": "Nous ferons en sorte que votre séjour est le plus agréable possible.", "g": "but-verbs-viser-faire" },
+        { "match": "Le médecin a rédigé une fiche claire pour que le patient suive bien son traitement et que sa famille sache comment réagir en cas d'urgence.", "g": "but-coord-et-que" },
+        { "match": "Le musée propose des audioguides. Chacun comprend les œuvres et la visite devient plus vivante.", "g": "but-coord-et-que" },
+        { "match": "Je prends des cours du soir pour améliorer mon niveau d'espagnol.", "g": "but-same-subject-inf" },
+        { "match": "Nous sommes partis une heure plus tôt de peur de rater notre correspondance.", "g": "but-de-peur-crainte" },
+        { "match": "Nous préparons un dossier complet pour obtenir cette subvention.", "g": "but-same-subject-inf" },
+        { "match": "J'étudie deux heures par jour pour que je réussisse mon concours.", "g": "but-same-subject-inf" },
+        { "match": "Vous avez loué un appartement près du métro afin que vous arriviez plus vite au bureau.", "g": "but-same-subject-inf" },
+        { "match": "J'ai économisé pendant un an. Je voulais financer mon voyage au Canada.", "g": "but-same-subject-inf" },
+        { "match": "Un arbre est tombé sur la voie, de sorte que tous les trains ont été supprimés.", "g": "but-de-sorte-mood" },
+        { "match": "Il a plu toute la semaine, de sorte que la rivière est sortie de son lit.", "g": "but-de-sorte-mood" },
+        { "match": "Avance un peu ton siège de sorte que le passager derrière toi ait plus de place.", "g": "but-de-sorte-mood" },
+        { "match": "La route est bloquée par la neige en ce moment, de sorte que les voitures ne peuvent pas passer.", "g": "but-de-sorte-mood" },
+        { "match": "Marc a oublié son passeport à l'hôtel, de sorte qu'il n'a pas pu embarquer.", "g": "but-de-sorte-mood" },
+        { "match": "Il faut installer des panneaux lumineux de sorte que chaque conducteur voit le virage de loin.", "g": "but-de-sorte-mood" },
+        { "match": "Elle joue du piano uniquement pour le plaisir, sans jamais participer à des concours.", "g": "but-pour-noun" },
+        { "match": "La commune a installé des caméras pour la sécurité des piétons.", "g": "but-pour-noun" },
+        { "match": "Ce journaliste est parti trois mois au Japon pour son reportage sur l'architecture.", "g": "but-pour-noun" },
+        { "match": "Tu fais tout ce voyage juste pour un concert ?", "g": "but-pour-noun" },
+        { "match": "Il court dix kilomètres chaque dimanche afin de sa santé, sans chercher la performance.", "g": "but-pour-noun" },
+        { "match": "Cette fondation collecte des dons pour la recherche médicale.", "g": "but-pour-noun" },
+        { "match": "J'utilise ce shampoing pour que mes cheveux soient plus brillants.", "g": "but-diff-subject-subj" },
+        { "match": "Je prends mon manteau parce que le vent est glacial ce matin.", "g": "but-diff-subject-subj" },
+        { "match": "Je parle plus fort parce que la salle est très bruyante.", "g": "but-diff-subject-subj" },
+        { "match": "Chut ! Parle moins fort parce que le bébé dort encore.", "g": "but-diff-subject-subj" },
+        { "match": "Je t'ai laissé un double des clés parce que tu puisses rentrer tard.", "g": "but-diff-subject-subj" },
+        { "match": "Nous avons annulé la sortie pour que la météo annonçait de forts orages.", "g": "but-diff-subject-subj" },
+        { "match": "Je travaille le soir pour payer mes études.", "g": "but-same-subject-inf" },
+        { "match": "Il parle fort pour que tout le monde l'entende.", "g": "but-diff-subject-subj" },
+        { "match": "Prends un parapluie de peur qu'il ne pleuve.", "g": "but-de-peur-crainte" },
+        { "match": "Elle a noté l'adresse de peur de l'oublier.", "g": "but-de-peur-crainte" },
+        { "match": "Il s'est levé tôt afin de ne pas manquer son train.", "g": "but-same-subject-inf" },
+        { "match": "Parle plus fort, de sorte que tout le monde puisse t'entendre.", "g": "but-de-sorte-mood" },
+        { "match": "Il a parlé fort, de sorte que tout le monde l'a entendu.", "g": "but-de-sorte-mood" },
+        { "match": "Je t'appelle parce que j'ai une question à te poser.", "g": "but-diff-subject-subj" },
+        { "match": "Nous ferons en sorte que le dossier soit prêt à temps.", "g": "but-verbs-viser-faire" },
+        { "match": "Il est venu uniquement pour le plaisir de te voir.", "g": "but-pour-noun" },
+        { "match": "Je vous explique la règle afin que vous ne fassiez plus d'erreurs.", "g": "but-diff-subject-subj" },
+        { "match": "Parlez lentement de manière à être bien compris.", "g": "but-maniere-facon-sorte" },
+        { "match": "Elle économise chaque mois pour s'acheter une voiture.", "g": "but-same-subject-inf" },
+        { "match": "Je fais du sport pour que je reste en forme.", "g": "but-same-subject-inf" },
+        { "match": "J'ai fermé la porte de peur que le chat ne sorte.", "g": "but-de-peur-crainte" },
+        { "match": "Il prend des notes. Il veut se souvenir de tout.", "g": "but-same-subject-inf" },
+        { "match": "Le professeur répète la consigne. Il veut que les élèves comprennent.", "g": "but-diff-subject-subj" }
       ]
     },
     "cond-incertain": {
