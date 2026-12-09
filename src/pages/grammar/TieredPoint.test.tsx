@@ -195,7 +195,7 @@ test("an old-format point is displayed as before: index sections, traps, no laye
     const { container } = render(<PointView data={d} point={point} onStart={() => {}} />);
     assert.ok(document.getElementById("gram-sec-r0"), `${point.id}: r0`);
     assert.ok(document.getElementById(`gram-sec-r${point.rules.length - 1}`), `${point.id}: last rule`);
-    if (point.traps.length || point.pitfalls?.length) assert.ok(document.getElementById("gram-sec-traps"), `${point.id}: traps`);
+    assert.ok(point.traps.length > 0 && document.getElementById("gram-sec-traps"), `${point.id}: traps`);
     assert.equal(container.querySelector(".gram-tier, #gram-sec-quickref"), null, `${point.id}: no layers`);
     assert.equal(screen.queryByRole("checkbox", { name: /包含细节题/ }), null, `${point.id}: no switch`);
     assert.equal(container.querySelector(".gram-lv"), null);

@@ -241,8 +241,24 @@ test("search finds a point by its built-in pitfalls (tiered points and an old-fo
   assert.ok(hrefs().includes("#/grammar?p=interrogation"), `legacy interrogation right missing: ${hrefs().join(", ")}`);
 });
 
-test("the cheat sheet searches built-in pitfalls of points and of matrices", () => {
-  render(<CheatSheet data={data} />);
+test("the cheat sheet searches built-in pitfalls (tiered and legacy points), overlay pitfalls, and matrices", () => {
+  const withOverlay: GrammarData = {
+    ...data,
+    points: data.points.map((p) =>
+      p.id === "passif"
+        ? {
+            ...p,
+            user: {
+              overlay: {
+                pitfalls: [{ id: "op-sheet", wrong: "Ce pont est bâtis en pierre.", right: "Ce pont est bâti en pierre.", why: "单数配合", created: 1, updatedAt: 1 }],
+                updatedAt: 1,
+              },
+            },
+          }
+        : p,
+    ),
+  };
+  render(<CheatSheet data={withOverlay} />);
   fireEvent.click(screen.getByRole("tab", { name: /口诀/ }));
   const input = screen.getByRole("searchbox", { name: "搜索速查表" });
   fireEvent.change(input, { target: { value: "ils voyent" } });
@@ -250,10 +266,38 @@ test("the cheat sheet searches built-in pitfalls of points and of matrices", () 
   fireEvent.change(input, { target: { value: "Il habite en Mexique" } });
   assert.ok(document.getElementById("gram-sheet-place-prep"), "place-prep missing from the cheat sheet");
   assert.equal(document.getElementById("gram-sheet-present"), null);
+  fireEvent.change(input, { target: { value: "pont est batis" } });
+  assert.ok(document.getElementById("gram-sheet-passif"), "passif overlay pitfall missing from the cheat sheet");
 
   fireEvent.click(screen.getByRole("tab", { name: /横向对比/ }));
   fireEvent.change(screen.getByRole("searchbox", { name: "搜索对比表" }), { target: { value: "c'est belle" } });
   assert.ok(document.getElementById("gram-mat-mat-cest-ilest"), "mat-cest-ilest missing");
+  cleanup();
+
+  // legacy old-format point via frozenInterrogation: wrong and right built-in pitfalls in 口诀 tab
+  render(<CheatSheet data={legacyData} />);
+  fireEvent.click(screen.getByRole("tab", { name: /口诀/ }));
+  const legacyInput = screen.getByRole("searchbox", { name: "搜索速查表" });
+  fireEvent.change(legacyInput, { target: { value: "Où est-ce que vas-tu" } });
+  assert.ok(document.getElementById("gram-sheet-interrogation"), "legacy interrogation wrong pitfall missing from cheat sheet");
+  fireEvent.change(legacyInput, { target: { value: "Où est-ce que tu vas" } });
+  assert.ok(document.getElementById("gram-sheet-interrogation"), "legacy interrogation right pitfall missing from cheat sheet");
+});
+
+test("CheatSheet deep link to a matrix clears active category and search filters and expands the target matrix", () => {
+  const ui = render(<CheatSheet data={data} />);
+  // filter to 时态与语式 + a query that excludes mat-cest-ilest (which is under syntax)
+  fireEvent.click(screen.getByRole("button", { name: "时态与语式" }));
+  fireEvent.change(screen.getByRole("searchbox", { name: "搜索对比表" }), { target: { value: "subjonctif" } });
+  assert.equal(document.getElementById("gram-mat-mat-cest-ilest"), null, "mat-cest-ilest should be filtered out before deep link");
+
+  // deep link from Palette to mat-cest-ilest
+  ui.rerender(<CheatSheet data={data} section="mat-cest-ilest" />);
+  const card = document.getElementById("gram-mat-mat-cest-ilest");
+  assert.ok(card, "mat-cest-ilest should be rendered after deep link resets filters");
+  assert.equal((screen.getByRole("searchbox", { name: "搜索对比表" }) as HTMLInputElement).value, "");
+  assert.equal(screen.getByRole("button", { name: "全部专题" }).getAttribute("aria-pressed"), "true");
+  assert.equal(within(card).getByRole("button", { name: /收起判断步骤与正误对比/ }).getAttribute("aria-expanded"), "true");
 });
 
 test("todo search counts only points in the todo groups", () => {

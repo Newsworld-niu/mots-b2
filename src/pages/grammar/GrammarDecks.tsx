@@ -6,8 +6,8 @@
  */
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, FolderPlus, Pencil, Plus, ScanText, Search, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { foldAccents } from "../../lib/accent";
-import { stripGrammarMarks, type GrammarData, type GrammarPoint } from "../../lib/grammar";
+import type { GrammarData, GrammarPoint } from "../../lib/grammar";
+import { normalizeGrammarSearch, pointPitfallSearchTexts } from "../../lib/grammar-search";
 import { go, href } from "../../lib/router";
 import { MAX_DECK_NAME, MAX_DECK_NOTE, sortDecks, type GrammarDeck } from "../../lib/study-items-schema";
 import {
@@ -150,8 +150,6 @@ export function GrammarDeckList({ data, onStart }: { data: GrammarData; onStart:
 
 /* ---------- one set ---------- */
 
-const norm = (s: string) => foldAccents(stripGrammarMarks(s));
-
 export function GrammarDeckDetail({ data, deckId, onStart }: { data: GrammarData; deckId: string; onStart: StartRound }) {
   const deck = useStore((s) => s.progress.grammarDecks?.find((d) => d.id === deckId));
   const gram = useStore((s) => s.progress.gram);
@@ -167,9 +165,11 @@ export function GrammarDeckDetail({ data, deckId, onStart }: { data: GrammarData
     go({ page: "grammar" });
   };
   const results = useMemo(() => {
-    const needle = norm(q.trim());
+    const needle = normalizeGrammarSearch(q.trim());
     if (!needle) return [];
-    return data.points.filter((p) => norm([p.title, p.fr, p.motto ?? ""].join(" ")).includes(needle)).slice(0, 8);
+    return data.points
+      .filter((p) => normalizeGrammarSearch([p.title, p.fr, p.motto ?? "", ...pointPitfallSearchTexts(p)].join(" ")).includes(needle))
+      .slice(0, 8);
   }, [q, data]);
 
   if (!deck)

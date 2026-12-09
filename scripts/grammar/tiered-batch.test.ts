@@ -2382,9 +2382,9 @@ test("determiner tables vs Lexique383 & forms.json: adj-agree all 3 tables cell 
   assertAdj(colR4[4], "m", "s", `adj-agree color R4 ${colR4[4]}`);
 });
 
-test("determiner tables vs Lexique383 & forms.json: pluriel all 4 tables cell by cell", () => {
+test("determiner tables vs Lexique383 & forms.json: pluriel all 5 tables cell by cell", () => {
   const p = pointOf("pluriel");
-  assert.equal(p.tables!.length, 4);
+  assert.equal(p.tables!.length, 5);
 
   // 1. Quickref (8x4)
   const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "名词与形容词复数速查表")!;
@@ -2491,26 +2491,29 @@ test("determiner tables vs Lexique383 & forms.json: pluriel all 4 tables cell by
   for (const pl of irrR1Pls) assertNom(pl, undefined, "p", `pluriel irrTbl R1 pl ${pl}`);
   assert.equal(stripMarks(irrTbl.rows[2][1]).trim(), "les Martin");
 
-  // 4. Detail dual-plurals & compound nouns table (5x3, attached to pl-compound-nouns)
-  const compTbl = p.tables!.find((t) => t.title === "双复数与复合名词复数")!;
-  assert.ok(compTbl);
-  assert.equal(compTbl.tag, "pl-compound-nouns");
-  assert.equal(compTbl.rows.length, 5);
-  // R0-R1: dual plurals (ciel, aïeul)
+  // 4. Detail dual-plurals table (2x3, attached to pl-ciel-aieul)
+  const dualTbl = p.tables!.find((t) => t.title === "双复数名词（ciel、aïeul）")!;
+  assert.ok(dualTbl);
+  assert.equal(dualTbl.tag, "pl-ciel-aieul");
+  assert.equal(dualTbl.rows.length, 2);
   for (const rIdx of [0, 1]) {
-    const sgM = /^(le|un)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(compTbl.rows[rIdx][0]).trim());
-    assert.ok(sgM, `pluriel compTbl R${rIdx} sg parse failed`);
-    assertDetNoun(sgM[1], sgM[2], `pluriel compTbl R${rIdx} sg`);
-    const plParts = stripMarks(compTbl.rows[rIdx][1]).split("/").map((s) => s.trim());
+    const sgM = /^(le|un)\s+([a-zà-ÿœæ]+)$/i.exec(stripMarks(dualTbl.rows[rIdx][0]).trim());
+    assert.ok(sgM, `pluriel dualTbl R${rIdx} sg parse failed`);
+    assertDetNoun(sgM[1], sgM[2], `pluriel dualTbl R${rIdx} sg`);
+    const plParts = stripMarks(dualTbl.rows[rIdx][1]).split("/").map((s) => s.trim());
     assert.equal(plParts.length, 2);
     for (const part of plParts) {
       const plM = /^(les|des)\s+([a-zà-ÿœæ]+)$/i.exec(part);
-      assert.ok(plM, `pluriel compTbl R${rIdx} pl parse failed: ${part}`);
-      assertDetNoun(plM[1], plM[2], `pluriel compTbl R${rIdx} pl ${part}`);
+      assert.ok(plM, `pluriel dualTbl R${rIdx} pl parse failed: ${part}`);
+      assertDetNoun(plM[1], plM[2], `pluriel dualTbl R${rIdx} pl ${part}`);
     }
   }
-  // R2-R4: compound nouns
-  for (const rIdx of [2, 3, 4]) {
+  // 5. Detail compound nouns table (3x3, attached to pl-compound-nouns)
+  const compTbl = p.tables!.find((t) => t.title === "复合名词复数")!;
+  assert.ok(compTbl);
+  assert.equal(compTbl.tag, "pl-compound-nouns");
+  assert.equal(compTbl.rows.length, 3);
+  for (const rIdx of [0, 1, 2]) {
     const sgM = /^(un)\s+([a-zà-ÿœæ'-]+)$/i.exec(stripMarks(compTbl.rows[rIdx][0]).trim());
     const plM = /^(des)\s+([a-zà-ÿœæ'-]+)$/i.exec(stripMarks(compTbl.rows[rIdx][1]).trim());
     assert.ok(sgM && plM, `pluriel compTbl R${rIdx} parse failed`);
@@ -2653,10 +2656,12 @@ test("determiner tables vs conj.json & Lexique383: accord-pp both tables cell by
     ],
     [["faire", "fait", false, false]],
   ];
+  const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasFrenchWord = (clean: string, word: string) => new RegExp(`(?<!\\p{L})${escapeRe(word)}(?!\\p{L})`, "u").test(clean);
   qr.rows.forEach((row, i) => {
     const clean = stripMarks(row[2]);
     for (const [inf, actual, fem, plural] of qrChecks[i]) {
-      assert.ok(clean.includes(actual), `accord-pp quickref R${i} should contain « ${actual} »: ${clean}`);
+      assert.ok(hasFrenchWord(clean, actual), `accord-pp quickref R${i} should contain standalone word « ${actual} »: ${clean}`);
       assertPpForm(inf, actual, fem, plural, `accord-pp quickref R${i} ${inf}`);
     }
   });
@@ -2676,7 +2681,7 @@ test("determiner tables vs conj.json & Lexique383: accord-pp both tables cell by
   prTbl.rows.forEach((row, i) => {
     const [inf, actual, fem, plural] = prChecks[i];
     const clean = stripMarks(row[2]);
-    assert.ok(clean.includes(actual), `accord-pp pronominal R${i} should contain « ${actual} »: ${clean}`);
+    assert.ok(hasFrenchWord(clean, actual), `accord-pp pronominal R${i} should contain standalone word « ${actual} »: ${clean}`);
     assertPpForm(inf, actual, fem, plural, `accord-pp pronominal R${i} ${inf}`);
   });
   // Verify fallback-verified verbs cited in accord-pp rules exist in Lexique383 par:pas
@@ -2738,6 +2743,7 @@ test("determiner tables vs conj.json & Lexique383: proportion, partitif, and art
     }
   }
   assert.deepEqual(extractMarkedVerbs(chartTbl.rows[0][3]), [conjByInf("augmenter").pp]);
+  assert.deepEqual(extractMarkedVerbs(chartTbl.rows[1][3]), [agree(conjByInf("enregistrer").pp, true, false)]);
   assert.deepEqual(extractMarkedVerbs(chartTbl.rows[2][3]), [conjByInf("rester").f.pres[2]]);
   assert.deepEqual(extractMarkedVerbs(chartTbl.rows[3][3]), [conjByInf("atteindre").f.pres[2]]);
   assert.deepEqual(extractMarkedVerbs(chartTbl.rows[4][3]), [conjByInf("représenter").f.pres[5]]);
@@ -3710,7 +3716,7 @@ test("pronoun tables vs Lexique383 & conj.json: indefinis quickref cell by cell"
 
   // Directly read qr.rows[r][1] (adjective col) & qr.rows[r][2] (pronoun col), expand parenthesized forms, and verify each cell in Lexique383
   const expectedIndefRows: readonly [readonly string[], readonly string[], readonly string[], readonly string[]][] = [
-    [["tout", "toute", "tous"], ["ADJ:ind", "ADJ"], ["tout", "tous", "toutes"], ["PRO:ind"]],
+    [["tout", "toute", "tous", "toutes"], ["ADJ:ind", "ADJ"], ["tout", "tous", "toutes"], ["PRO:ind"]],
     [["chaque"], ["ADJ:ind"], ["chacun", "chacune"], ["PRO:ind"]],
     [["quelques"], ["ADJ:ind"], ["quelques-uns", "quelques-unes"], ["PRO:ind"]],
     [["plusieurs"], ["ADJ:ind"], ["plusieurs"], ["PRO:ind"]],
@@ -6142,4 +6148,162 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
   assert.doesNotMatch(JSON.stringify(pointOf("y-en")), /\*[Jj]'y en achète/, "y-en must not mark J'y en achète with *");
   scanDrills("passif", /不用 par (nous|moi)|人称代词时不用被动|不说 Ce dessin a été fait par moi/);
   scanDrills("pronoms-objet", /不(能)?用 je l'aime|不用 (?:le|la|les|l')\b/);
+});
+
+test("Task B (Batch 1-9 residual fixes #2-#21): semantic regression locks across all 20 affected points", () => {
+  const ruleOf = (pid: string, rid: string) => {
+    const r = pointOf(pid).rules.find((x) => x.id === rid);
+    assert.ok(r, `${pid}: missing rule ${rid}`);
+    return r;
+  };
+
+  // #2 futur-anterieur decide[1]
+  {
+    const d1 = pointOf("futur-anterieur").decide![1];
+    assert.ok(d1.includes("tant que（多用于否定句）"));
+    assert.doesNotMatch(d1, /仅限否定句/);
+  }
+
+  // #3 passe-simple ps-stem-diff-pp
+  {
+    const r = ruleOf("passe-simple", "ps-stem-diff-pp");
+    assert.ok(r.text.includes("-erdre") && r.text.includes("perdu → perdit"));
+    assert.ok(r.formula![0].includes("-erdre"));
+  }
+
+  // #4 partitif negation-de split into natural sentences
+  {
+    const r = ruleOf("partitif", "negation-de");
+    assert.ok(r.ex.length >= 4);
+    assert.doesNotMatch(r.ex[2][0], /pas\s+\{p:du\}\s+thé\s+mais/);
+    assert.ok(r.ex[2][0].includes("{k:que}"));
+    assert.ok(r.ex[3][0].includes("pas") && r.ex[3][0].includes("mais"));
+  }
+
+  // #5 contraction a-contract ex[2] zh removes extraneous "带"
+  {
+    const zh = ruleOf("contraction", "a-contract").ex[2][1];
+    assert.ok(!zh.includes("带"), `contraction a-contract ex[2] zh still contains 带: ${zh}`);
+    assert.ok(zh.includes("想到了"));
+  }
+
+  // #6 adj-agree adj-as-adverb ex[1] removes subject ambiguity
+  {
+    const r = ruleOf("adj-agree", "adj-as-adverb");
+    assert.ok(r.ex[1][0].includes("ces étudiantes"));
+    assert.doesNotMatch(r.ex[1][0], /mais elles travaillent/);
+  }
+
+  // #7 accord-pp pp-measure-literal-fig: peser is 及物用法, not 转义
+  {
+    const r = ruleOf("accord-pp", "pp-measure-literal-fig");
+    assert.ok(r.h.includes("及物用法"));
+    assert.ok(r.text.includes("及物用法") && !r.text.includes("及物转义"));
+    assert.ok(r.formula![1].includes("转义或及物用法"));
+  }
+
+  // #9 contraction tables[1] & partitif-vs-contract formula[0] mark indefinite plural des as {a:des}
+  {
+    const tbl = pointOf("contraction").tables!.find((t) => t.title === "du / des 的三种身份")!;
+    assert.ok(tbl);
+    assert.equal(tbl.rows[2][0], "{a:des}");
+    assert.ok(tbl.rows[2][4].includes("{a:des}") && !tbl.rows[2][4].includes("{p:des}"));
+    const r = ruleOf("contraction", "partitif-vs-contract");
+    assert.ok(r.formula![0].includes("不定复数：{a:des}"));
+  }
+
+  // #12 relatifs-composes rc-ce-qui-que-dont body includes tout ce dont
+  {
+    const r = ruleOf("relatifs-composes", "rc-ce-qui-que-dont");
+    assert.ok(r.text.includes("{c:tout ce dont}"));
+  }
+
+  // #13 toniques ton-aussi-non-plus removes absolute *moi oui and keeps no derived sections
+  {
+    const r = ruleOf("toniques", "ton-aussi-non-plus");
+    assert.doesNotMatch(r.text, /\*moi oui/);
+    assert.ok(r.text.includes("口语"));
+    assert.equal(r.sections, undefined, "ton-aussi-non-plus must not accidentally derive sections");
+  }
+
+  // #14 poss-dem poss-emphatic-a-moi unifies to {p:à} {c:...}
+  {
+    const r = ruleOf("poss-dem", "poss-emphatic-a-moi");
+    const serialized = JSON.stringify({ formula: r.formula, ex: r.ex });
+    assert.doesNotMatch(serialized, /\{c:à /);
+    assert.ok(serialized.includes("{p:à} {c:moi}"));
+    assert.ok(serialized.includes("{p:à} {c:elle}"));
+  }
+
+  // #15 y-en[78] re-tagged to en-de-partitif-place
+  {
+    const d = pointOf("y-en").drills[78];
+    assert.equal(d.s, "Je m'en souviens très bien.");
+    assert.equal(d.g, "en-de-partitif-place");
+  }
+
+  // #16 translations & examples
+  {
+    const yEx = ruleOf("y-en", "y-aller-fut-cond").ex[1];
+    assert.ok(yEx[0].includes("concert") && !yEx[1].includes("去那里"));
+
+    const indZh = ruleOf("indefinis", "indef-tout-pron").ex[2][1];
+    assert.ok(!indZh.includes("你们做的"), `indef-tout-pron ex[2] zh over-explicit: ${indZh}`);
+
+    const dpEx = ruleOf("double-pronoms", "dp-causatif-faire").ex[1];
+    assert.ok(dpEx[0].includes("signer") && !dpEx[0].includes("par un spécialiste"));
+
+    const walkZ = pointOf("toniques").walk!.z;
+    assert.equal(walkZ, "我姐姐和我常常想起他们，而且在我们家办的晚饭是由我来组织的。");
+  }
+
+  // #17 negation-nuances deduplication between nn-ne-alone and nn-ne-alone-fixed
+  {
+    const adv = ruleOf("negation-nuances", "nn-ne-alone");
+    const det = ruleOf("negation-nuances", "nn-ne-alone-fixed");
+    assert.ok(adv.ex.length >= 2 && det.ex.length >= 2);
+    assert.ok(!adv.ex.some((e) => e[0].includes("sait que penser")));
+    assert.ok(adv.ex.some((e) => e[0].includes("l'agence {k:ne} peut conclure la vente")));
+    assert.ok(det.ex.some((e) => e[0] === "Je {k:ne} sais que faire."));
+  }
+
+  // #18 negation neg-imperative removes extraneous "再"
+  {
+    const zh = ruleOf("negation", "neg-imperative").ex[2][1];
+    assert.ok(!zh.includes("再"), `neg-imperative ex[2] zh still contains 再: ${zh}`);
+  }
+
+  // #19 passif-autres pa-se-voir ex[2] uses human subject
+  {
+    const r = ruleOf("passif-autres", "pa-se-voir");
+    assert.ok(r.ex[2][0].startsWith("Elle {c:s'}est {v:vu} refuser"));
+    assert.ok(!r.ex.some((e) => e[0].includes("rames de tramway")));
+  }
+
+  // #20 interrogation *Peux-je pitfall why smoothed
+  {
+    const pf = pointOf("interrogation").pitfalls!.find((x) => x.wrong.includes("Peux-je"))!;
+    assert.ok(pf);
+    assert.ok(pf.why.includes("*Peux-je"));
+    assert.doesNotMatch(pf.why, /\*Peux-je → pouvoir/);
+  }
+
+  // #21 opposition-concession #40 & connecteurs #43 re-tagged to bien que rules, keeping detail tier;
+  // connecteurs #41 (answer "Bien qu'il" + subjunctive pleuve, malgré only one distractor) also tests the bien que clause → re-tagged too
+  {
+    const oc40 = pointOf("opposition-concession").drills[39];
+    assert.equal(oc40.s, "Nous avons décidé de maintenir la sortie, bien qu'il fasse très froid.");
+    assert.equal(oc40.g, "oc-bien-que-meme-si");
+    assert.equal(oc40.tier, "detail");
+
+    const conn43 = pointOf("connecteurs").drills[42];
+    assert.equal(conn43.s, "Bien que les tarifs aient augmenté, le train reste très fréquenté.");
+    assert.equal(conn43.g, "conn-concess-clause");
+    assert.equal(conn43.tier, "detail");
+
+    const conn41 = pointOf("connecteurs").drills[40];
+    assert.equal(conn41.s, "Bien qu'il pleuve, ils sortent se promener.");
+    assert.equal(conn41.g, "conn-concess-clause");
+    assert.equal(conn41.tier, undefined);
+  }
 });

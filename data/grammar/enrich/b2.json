@@ -1618,7 +1618,7 @@
       "motto": "将来先完成用先将来：助动词将来 + 分词；将来时间从句常用，条件 si 改复过，aurai 别写 aurais",
       "decide": [
         "先看句中有没有表示「如果」的条件连词 si？ → 有：条件 si 从句不用将来时，先完成的将来条件改用复合过去时（Si tu as fini, nous sortirons）；注意表示「是否」的间接疑问句 si 除外，可以使用先将来时（Je me demande s'il aura fini）",
-        "句中有 quand、lorsque、dès que、aussitôt que、une fois que、après que、tant que（仅限否定句）引导时间从句，且主句是简单将来时或面向将来的命令式吗？ → 若强调从句动作先于主句完成，用先将来时（与主句同时或仅述将来事实时用简单将来时；主句为现在时表习惯则配复合过去时，为过去时则配愈过去时等过去时态）",
+        "句中有 quand、lorsque、dès que、aussitôt que、une fois que、après que、tant que（多用于否定句）引导时间从句，且主句是简单将来时或面向将来的命令式吗？ → 若强调从句动作先于主句完成，用先将来时（与主句同时或仅述将来事实时用简单将来时；主句为现在时表习惯则配复合过去时，为过去时则配愈过去时等过去时态）",
         "句中有 dans + 时长、d'ici / avant + 将来节点，或是根据眼前线索对已发生之事作推测（「想必是……」）吗？ → 是：用先将来时（若只是将来某个尚未开始的动作本身，用简单将来时）",
         "需要区分先将来时与条件式过去时吗？ → 将来计划、将来时间从句或对过去的推测用先将来时（aurai / serai，je 无 -s）；与过去事实相反的假设、遗憾或未证实消息用条件式过去时（aurais / serais，je 有 -s）",
         "确定用先将来时后怎么构成与配合？ → 助动词 avoir / être（分工同复合过去时）变简单将来时 + 过去分词；否定 ne … pas 与 déjà、beaucoup 等短副词夹住助动词；être 非代动词与主语配合，avoir 仅遇普通前置直宾才配合（代词 en、fait + 不定式、无人称动词等例外不配合），代动词区分自反代词作直宾还是间宾"
@@ -4156,7 +4156,7 @@
           "tier": "core",
           "group": "无先行词与中性结构",
           "h": "无具体先行词：ce qui / ce que / ce dont / ce + 介词 + quoi",
-          "text": "当关系从句前面没有具体名词作先行词（相当于「……的事 / 东西」）时，在关系代词前面加上中性指示代词 ce：从句缺主语用 {c:ce qui}，缺直接宾语用 {c:ce que}，缺简单 de 补语用 {c:ce dont}，缺 à 或其他介词补语用 {c:ce à quoi} / {c:ce sur quoi}。前面加 tout 构成 {c:tout ce qui} / {c:tout ce que} / {c:tout ce sur quoi}（「……的一切」）。",
+          "text": "当关系从句前面没有具体名词作先行词（相当于「……的事 / 东西」）时，在关系代词前面加上中性指示代词 ce：从句缺主语用 {c:ce qui}，缺直接宾语用 {c:ce que}，缺简单 de 补语用 {c:ce dont}，缺 à 或其他介词补语用 {c:ce à quoi} / {c:ce sur quoi}。前面加 tout 构成 {c:tout ce qui} / {c:tout ce que} / {c:tout ce dont} / {c:tout ce sur quoi}（「……的一切」）。",
           "formula": [
             "主语 {c:ce qui} · 直宾 {c:ce que} · de 补语 {c:ce dont} · 其他介词 {c:ce + 介词 + quoi}",
             "加强范围：{c:tout ce qui} / {c:tout ce que} / {c:tout ce dont} / {c:tout ce sur quoi}"
@@ -4919,11 +4919,11 @@
           "id": "pp-measure-literal-fig",
           "tier": "detail",
           "group": "进阶语义与书面细节",
-          "h": "度量动词（coûter、valoir、peser、durer）本义与转义",
-          "text": "coûter、valoir、peser、durer、mesurer、courir、vivre 用本义回答「多少钱 / 多重 / 多久」时，前面的 que 充当数量或时间状语而非直接宾语，过去分词不配合（les cent euros que ce livre a {v:coûté}、les trois heures que le trajet a {v:duré}）。用于及物转义（如 coûter 表「付出、带来」、valoir 表「赢得」、peser 表「称重」）时，que 是真正的前置直接宾语，过去分词须配合（les efforts que ce projet m'a coût{a:és}、les valises que j'ai pes{a:ées}）。",
+          "h": "度量动词（coûter、valoir、peser、durer）：不及物度量用法与及物用法",
+          "text": "coûter、valoir、peser、durer、mesurer、courir、vivre 用本义回答「多少钱 / 多重 / 多久」时，前面的 que 充当数量或时间状语而非直接宾语，过去分词不配合（les cent euros que ce livre a {v:coûté}、les trois heures que le trajet a {v:duré}）。用于转义或及物用法（如 coûter 表「付出、带来」、valoir 表「赢得」，以及 peser 用作及物动词表「称重」）时，que 是真正的前置直接宾语，过去分词须配合（les efforts que ce projet m'a coût{a:és}、les valises que j'ai pes{a:ées}）。",
           "formula": [
             "本义表价格 / 时长 / 重量（que = 状语）→ 不配合（les trois heures que le trajet a {v:duré}）",
-            "及物转义（que = 直宾）→ 配合（les efforts que cela m'a coût{a:és}）"
+            "转义或及物用法（que = 直宾）→ 配合（les efforts que cela m'a coût{a:és}）"
           ],
           "ex": [
             [
@@ -5764,9 +5764,9 @@
         { "match": "Le ministère lance une campagne de prévention afin que les jeunes conducteurs soient plus prudents.", "g": "conn-but-subject", "z": "主管部门发起一项预防宣传活动，以便年轻驾驶者更加谨慎。" },
         { "match": "La médiathèque élargit ses horaires. Les salariés peuvent venir après le travail.", "g": "conn-but-subject", "z": "多媒体图书馆延长开放时间，好让上班族下班后也能来。" },
         { "match": "Malgré la pluie, ils sont sortis se promener.", "g": "conn-concess-prep-adv" },
-        { "match": "Bien qu'il pleuve, ils sortent se promener.", "g": "conn-concess-prep-adv" },
+        { "match": "Bien qu'il pleuve, ils sortent se promener.", "g": "conn-concess-clause" },
         { "match": "Malgré ses nombreux diplômes, il peine à trouver un premier emploi stable.", "g": "conn-concess-prep-adv" },
-        { "match": "Bien que les tarifs aient augmenté, le train reste très fréquenté.", "g": "conn-concess-prep-adv", "tier": "detail" },
+        { "match": "Bien que les tarifs aient augmenté, le train reste très fréquenté.", "g": "conn-concess-clause", "tier": "detail" },
         { "match": "Malgré le manque de moyens, l'hôpital continue d'assurer tous les services d'urgence.", "g": "conn-concess-prep-adv" },
         { "match": "Malgré qu'elle soit très expérimentée, elle prépare toujours chaque entretien avec soin.", "g": "conn-concess-prep-adv", "tier": "detail" },
         { "match": "Bien que la fatigue accumulée pendant le trimestre, les étudiants ont réussi leurs partiels.", "g": "conn-concess-prep-adv" },
@@ -9706,9 +9706,9 @@
           "tier": "advanced",
           "group": "正字法、叙事分工与易混辨析",
           "h": "与过去分词词干差异较大的常见动词",
-          "text": "虽然不少简单过去时和过去分词词干相近（parti → partit、su → sut），但有一批常用动词的简单过去时与过去分词差异明显，阅读时要单独辨认：-endre / -ondre / -ompre 虽过去分词以 -u 结尾，简单过去时却走 -i 型（rendu → rendit、perdu → perdit）；-indre 改用 -ign-（peint → peignit、craint → craignit）；-uire 改用 -uis-（conduit → conduisit）；ouvrir / offrir → ouvrit / offrit；écrire → écrivit。",
+          "text": "虽然不少简单过去时和过去分词词干相近（parti → partit、su → sut），但有一批常用动词的简单过去时与过去分词差异明显，阅读时要单独辨认：-dre 类（-endre / -ondre / -erdre）与 -ompre 虽过去分词以 -u 结尾，简单过去时却走 -i 型（rendu → rendit、perdu → perdit）；-indre 改用 -ign-（peint → peignit、craint → craignit）；-uire 改用 -uis-（conduit → conduisit）；ouvrir / offrir → ouvrit / offrit；écrire → écrivit。",
           "formula": [
-            "-endre / -ondre → -{v:it} · -indre → -{v:ignit} · -uire → -{v:uisit}",
+            "-endre / -ondre / -erdre → -{v:it} · -indre → -{v:ignit} · -uire → -{v:uisit}",
             "ouvrir / offrir → {v:ouvrit} / {v:offrit} · écrire → {v:écrivit}"
           ],
           "ex": [
@@ -11313,7 +11313,7 @@
               "下降",
               "baisser、diminuer、chuter",
               "une baisse、une diminution、une chute",
-              "Une {a:baisse} {p:de} 5 % a été enregistrée."
+              "Une {a:baisse} {p:de} 5 % a été {v:enregistrée}."
             ],
             [
               "稳定",
@@ -12352,9 +12352,9 @@
               "attribuer qqch à qqn → 书面用 se voir + 不定式，vu 不变"
             ],
             [
-              "Plusieurs rames de tramway {c:se} sont {v:vu} retirer du service ce matin.",
-              "数辆有轨电车今天上午被撤出运营。",
-              "物作受事主语同样可用 se voir + 不定式，vu 不配合"
+              "Elle {c:s'}est {v:vu} refuser l'entrée du club.",
+              "她被拒绝进入俱乐部。",
+              "refuser qqch à qqn：主语是间宾 → vu 不配合"
             ]
           ]
         },
@@ -13572,7 +13572,7 @@
           "tier": "advanced",
           "group": "书面语特殊的 ne",
           "h": "书面四动词（cesser / savoir / pouvoir / oser）单用 ne 表否定",
-          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可以只用 {k:ne}、省去 pas 而仍表示否定（例如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式也是高频正式委婉否定（「实在无法……」，固定不加 pas）。一般动词（如 comprendre、vouloir）不可照搬省去 pas。",
+          "text": "在正式书面语中，{k:cesser}、{k:savoir}、{k:pouvoir}、{k:oser} 四个高频动词后接不定式时，可以只用 {k:ne}、省去 pas 而仍表示否定（例如 Il ne cesse de pleuvoir、Je n'ose le dire、L'agence ne peut conclure）。条件式 {k:je ne saurais} / {k:ils ne sauraient} + 不定式也是高频正式委婉否定（「实在无法……」，固定不加 pas）；{k:ne savoir que} + 不定式见细节层。一般动词（如 comprendre、vouloir）不可照搬省去 pas。",
           "formula": [
             "{k:ne} + cesser de / savoir / pouvoir / oser + 不定式（书面，可省 pas）",
             "{k:je ne saurais} / {k:ils ne sauraient} + 不定式（委婉正式「无法……」，不加 pas）"
@@ -13594,9 +13594,9 @@
               "je ne saurais + 不定式，正式委婉否定，不加 pas"
             ],
             [
-              "Face à ces témoignages, le juge {k:ne} sait que penser.",
-              "面对这些证词，法官不知该作何感想。",
-              "ne savoir que + 不定式，书面省 pas"
+              "Sans l'accord écrit des propriétaires, l'agence {k:ne} peut conclure la vente.",
+              "没有房主的书面同意，中介机构无法成交这笔买卖。",
+              "pouvoir + 不定式在书面语可省 pas"
             ]
           ]
         },
@@ -13669,6 +13669,11 @@
               "Vous préférez reporter la date ? Qu'à cela {k:ne} tienne !",
               "您想推迟日期？这没关系！",
               "固定习语 qu'à cela ne tienne"
+            ],
+            [
+              "Je {k:ne} sais que faire.",
+              "我不知道该怎么办。",
+              "ne savoir que + 不定式，书面省 pas；加 pas 时改用 quoi（je ne sais pas quoi faire）"
             ]
           ]
         }

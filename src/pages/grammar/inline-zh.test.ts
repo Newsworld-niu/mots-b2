@@ -108,7 +108,6 @@ const LOCKED_WRONG = [
   "toniques r0 *avec ils",
   "toniques r3 *Ce sont nous",
   "toniques r5 *moi aussi",
-  "toniques r5 *moi oui",
   "pronoms-objet r3 *Nous le devons finir",
   "pronoms-objet r7 *Je lui pense",
   "y-en r2 *Je n'en ai pas une",
