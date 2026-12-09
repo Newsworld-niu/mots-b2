@@ -416,14 +416,20 @@ test("MixedGrammarText: ✓ only for a right form after « → » that ends ther
   assert.equal(right.container.querySelector(".gram-right-inline")?.textContent, "Puis-je");
   assert.equal(right.container.querySelector(".gram-inline-mark.is-right")?.getAttribute("aria-hidden"), "true");
   cleanup();
-  // interrogation pf5: « pouvoir » after the arrow is the subject of a Chinese sentence, not the right form
-  const pf5 = data.points.find((p) => p.id === "interrogation")!.pitfalls!.find((x) => /\*Peux-je → pouvoir/.test(x.why));
-  assert.ok(pf5, "interrogation pf5 still reads « *Peux-je → pouvoir … »");
-  const trap = render(<MixedGrammarText text={pf5!.why} />);
+  // interrogation *Peux-je pitfall still strikes through *Peux-je without marking a Chinese-headed sentence as ✓
+  const pf = data.points.find((p) => p.id === "interrogation")!.pitfalls!.find((x) => x.wrong.includes("Peux-je"));
+  assert.ok(pf, "interrogation *Peux-je pitfall missing");
+  const trap = render(<MixedGrammarText text={pf!.why} />);
   assert.ok(trap.container.querySelector("s.gram-wrong-inline"));
   assert.equal(trap.container.querySelector(".gram-right-inline, .gram-inline-mark.is-right"), null);
   cleanup();
-  for (const t of ["*Peux-je → pouvoir 的第一人称", "*A → 的", "*Peux-je，Puis-je。"]) {
+  // « pouvoir » after the arrow is the subject of a Chinese sentence, not the right form
+  for (const t of [
+    "按 tu peux → peux-tu 类推出 *Peux-je → pouvoir 的直陈式现在时第一人称单数倒装须改用特殊形式 puis-je。",
+    "*Peux-je → pouvoir 的第一人称",
+    "*A → 的",
+    "*Peux-je，Puis-je。",
+  ]) {
     const r = render(<MixedGrammarText text={t} />);
     assert.equal(r.container.querySelector(".gram-inline-mark.is-right"), null, t);
     cleanup();

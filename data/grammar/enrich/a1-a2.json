@@ -805,7 +805,7 @@
             ],
             [
               "Nous avons retrouvé le chien grâce {p:aux} voisins, et Paul a pensé {p:au} sien.",
-              "多亏了邻居们我们找回了狗，保罗也记得带他的了。",
+              "多亏了邻居们我们找回了狗，保罗也想到了他的那只。",
               "grâce à + les → grâce aux；penser à + le sien → au sien"
             ]
           ]
@@ -845,7 +845,7 @@
           "h": "du / des 的几种身份区分",
           "text": "形式同为 {p:du} 或 {p:des}，语法身份却不同：部分冠词 du / de la / de l' 用在不可数名词前表「一些」（Je bois du café），不定冠词复数 des 用在可数复数名词前表「一些」（J'ai des amis）；缩合冠词 du（= de + le）与 des（= de + les）前面则一定有要求介词 de 的词（parler de、le livre de、près de）。把名词换成阴性或单数即可检验：Je mange du pain → de la soupe（部分冠词），On parle du film → de la pièce（de + 定冠词）。",
           "formula": [
-            "部分冠词：{p:du} / {p:de la} / {p:de l'}（不可数「一些」）；不定复数：des（可数「一些」）",
+            "部分冠词：{p:du} / {p:de la} / {p:de l'}（不可数「一些」）；不定复数：{a:des}（可数「一些」）",
             "缩合冠词：带 de 的词 + le / les → {p:du} / {p:des}"
           ],
           "ex": [
@@ -1091,11 +1091,11 @@
               "On parle {p:du} film."
             ],
             [
-              "{p:des}",
+              "{a:des}",
               "不定冠词复数",
               "没有",
               "un / une",
-              "J'ai {p:des} amis à Lyon."
+              "J'ai {a:des} amis à Lyon."
             ],
             [
               "{p:des}",
@@ -1552,8 +1552,8 @@
               "bon、cher 修饰动词 sentir / coûter → 作副词不变"
             ],
             [
-              "Ces robes sont chèr{a:es}, mais elles travaillent dur pour les acheter.",
-              "这些裙子很贵，但她们努力工作去买。",
+              "Ces robes sont chèr{a:es}, mais ces étudiantes travaillent dur pour les acheter.",
+              "这些裙子很贵，但这些女学生为了买它们努力工作。",
               "sont chères 作表语配合；travaillent dur 作副词不变"
             ]
           ]
@@ -3391,7 +3391,7 @@
             ],
             [
               "{k:Ne} {c:me le} répète {k:pas} !",
-              "别再跟我重复这件事了！",
+              "别跟我重复这件事了！",
               "双代词回到动词前，按陈述句顺序排列"
             ]
           ]
@@ -4618,9 +4618,14 @@
               "否定特指对象 → 定冠词 le 保留"
             ],
             [
-              "Je ne bois {k:que} {p:du} café, pas {p:du} thé mais {p:du} café.",
-              "我只喝咖啡，喝的不是茶而是咖啡。",
-              "ne … que（限制）和 pas … mais（更正对比）不归零 → du 保留"
+              "Je ne bois {k:que} {p:du} thé vert.",
+              "我只喝绿茶。",
+              "ne … que（限制「只」）不归零 → du 保留"
+            ],
+            [
+              "Je ne bois pas {p:du} thé, mais {p:du} café.",
+              "我喝的不是茶，而是咖啡。",
+              "pas … mais（更正对比）不归零 → du 保留"
             ]
           ]
         },
@@ -5563,17 +5568,17 @@
           "h": "强调归属：C'est à moi、un ami à moi",
           "text": "要强调「是我的、属于我」时，用 être à + 重读代词（C'est à moi、Ce livre est à elle）；「我的一个朋友」口语里可以说 un ami à moi，意思接近 un de mes amis。être à 表归属的用法另见「重读人称代词」。",
           "formula": [
-            "être {p:à} + 重读代词：C'est {c:à moi}",
-            "名词 + {p:à} + 重读代词：un ami {c:à moi}"
+            "être {p:à} + 重读代词：C'est {p:à} {c:moi}",
+            "名词 + {p:à} + 重读代词：un ami {p:à} {c:moi}"
           ],
           "ex": [
             [
-              "Ce sac n'est pas {c:à moi}, il est {c:à elle}.",
+              "Ce sac n'est pas {p:à} {c:moi}, il est {p:à} {c:elle}.",
               "这个包不是我的，是她的。",
               "être à + 重读代词表归属"
             ],
             [
-              "C'est un ami {c:à moi} qui m'a aidé.",
+              "C'est un ami {p:à} {c:moi} qui m'a aidé.",
               "是我的一个朋友帮了我。",
               "un ami à moi = 我的一个朋友"
             ]
@@ -6072,7 +6077,7 @@
       ],
       "walk": {
         "s": "Ma sœur et moi, nous pensons souvent à eux, et c'est moi qui organise le dîner chez nous.",
-        "z": "我姐姐和我常常想起他们，而且是在我们家办晚饭、由我来组织的。",
+        "z": "我姐姐和我常常想起他们，而且在我们家办的晚饭是由我来组织的。",
         "steps": [
           [
             "并列主语为什么写 Ma sœur et moi 而不是 *Ma sœur et je？",
@@ -6226,7 +6231,7 @@
           "tier": "advanced",
           "group": "附和、归属与搭配",
           "h": "附和与反驳：moi aussi / moi non plus / pas moi / moi si",
-          "text": "用重读代词回应对方的话分四种情况：对方说肯定句，你同意用 {c:moi} aussi（我也是），不同意用 pas {c:moi}（我不）；对方说否定句，你同意用 {c:moi} non plus（我也不，不用 *moi aussi），不同意用 {c:moi} {k:si}（我可是 / 我可喜欢，不用 *moi oui）。",
+          "text": "用重读代词回应对方的话分四种情况：对方说肯定句，你同意用 {c:moi} aussi（我也是），不同意用 pas {c:moi}（我不）；对方说否定句，你同意用 {c:moi} non plus（我也不，不用 *moi aussi），不同意用 {c:moi} {k:si}（我可是 / 我可喜欢；规范说法不用 moi oui，只在随意口语里偶尔听到）。",
           "formula": [
             "同意：肯定 → {c:moi} aussi；否定 → {c:moi} non plus",
             "不同意：肯定 → pas {c:moi}；否定 → {c:moi} {k:si}"
@@ -7816,8 +7821,8 @@
           ]
         },
         {
-          "title": "双复数与复合名词复数",
-          "tag": "pl-compound-nouns",
+          "title": "双复数名词（ciel、aïeul）",
+          "tag": "pl-ciel-aieul",
           "headers": [
             "单数",
             "复数",
@@ -7833,7 +7838,18 @@
               "un aïeul",
               "des {a:aïeux} / des aïeul{a:s}",
               "aïeux：祖先；aïeuls：祖父母"
-            ],
+            ]
+          ]
+        },
+        {
+          "title": "复合名词复数",
+          "tag": "pl-compound-nouns",
+          "headers": [
+            "单数",
+            "复数",
+            "说明"
+          ],
+          "rows": [
             [
               "un grand-père",
               "des grand{a:s}-père{a:s}",
@@ -11051,9 +11067,9 @@
               "简单将来时 irai 前省掉 y"
             ],
             [
-              "Si j'avais le temps, j'{v:irais} volontiers avec vous.",
-              "要是我有时间，我很乐意和你们一起去那里。",
-              "条件式 irais 前同样省掉 y"
+              "— Vous allez au concert ? — Si j'avais le temps, j'{v:irais} volontiers avec vous.",
+              "——你们要去听音乐会吗？——要是我有时间，我很乐意和你们一起去。",
+              "条件式 irais 前省掉代替 au concert 的 y"
             ]
           ]
         },
@@ -11348,7 +11364,7 @@
         { "match": "Elle achète un vélo pour l'été.", "g": "en-quantity-un", "z": "她为夏天买一辆。" },
         { "match": "J'en ai acheté trois kilos.", "g": "en-quantity-un" },
         { "match": "Elle s'y intéresse beaucoup depuis l'enfance.", "g": "y-place-and-a-thing" },
-        { "match": "Je m'en souviens très bien.", "g": "yen-clause-neutral" },
+        { "match": "Je m'en souviens très bien.", "g": "en-de-partitif-place" },
         { "match": "Je n'y suis jamais allé.", "g": "yen-position-neg" },
         { "match": "Je n'en ai pas besoin.", "g": "yen-position-neg" },
         { "match": "Vas-y avant la fermeture.", "g": "yen-imperatif-s" },

@@ -860,6 +860,7 @@
 .palette-word {
   font: 600 18px var(--serif);
   font-variation-settings: "opsz" 24;
+  min-width: 0;
 }
 .palette-zh {
   color: var(--ink-3);
@@ -880,6 +881,33 @@
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
+}
+@media (max-width: 559px) {
+  .palette-list li[role="option"] {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    row-gap: 2px;
+    column-gap: 12px;
+  }
+  .palette-list li[role="option"] .palette-thumb,
+  .palette-list li[role="option"] .palette-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .palette-list li[role="option"] .palette-word {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .palette-list li[role="option"] .palette-zh {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .palette-list li[role="option"] .palette-enter {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
 }
 
 /* ---------- toasts ---------- */

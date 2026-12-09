@@ -3409,8 +3409,8 @@
               "le lui 齐放 faire 前"
             ],
             [
-              "Cette lettre, je {c:la leur} ai {v:fait} traduire par un spécialiste.",
-              "这封信，我请专家为他们翻译了。",
+              "Cette lettre, je {c:la leur} ai {v:fait} signer ce matin.",
+              "这封信，我今天早上让他们签了。",
               "la leur 齐放助动词 ai 前，fait + 不定式不配合"
             ]
           ]
@@ -6601,7 +6601,7 @@
         {
           "wrong": "Peux-je vous poser une question ?",
           "right": "{v:Puis-je} vous poser une question ?",
-          "why": "按 tu peux → peux-tu 类推出 *Peux-je → pouvoir 的直陈式现在时第一人称单数倒装须改用特殊形式 puis-je；不想倒装就说 Est-ce que je peux vous poser une question ?。",
+          "why": "按 tu peux → peux-tu 类推出 *Peux-je。pouvoir 的直陈式现在时第一人称单数倒装须改用特殊形式 puis-je；不想倒装就说 Est-ce que je peux vous poser une question ?。",
           "tag": "int-inv-je-puis"
         },
         {
@@ -7332,7 +7332,7 @@
             ],
             [
               "Merci infiniment pour {c:tout}, et un grand merci à {c:tous} !",
-              "非常感谢你们做的一切，也衷心感谢各位！",
+              "非常感谢这一切，也衷心感谢大家！",
               "pour tout（事物）vs à tous（大家）"
             ]
           ]
@@ -7661,7 +7661,7 @@
           "rows": [
             [
               "整体 / 全体",
-              "{a:tout} le / {a:toute} la / {a:tous} les",
+              "{a:tout} le / {a:toute} la / {a:tous} les / {a:toutes} les",
               "{c:tout} / {c:tous} / {c:toutes}",
               "Ils sont {c:tous} là."
             ],
@@ -9545,7 +9545,7 @@
         { "match": "Bien que le train est en retard, nous arriverons avant le début de la réunion.", "g": "oc-bien-que-meme-si" },
         { "match": "Même si tu sois pressé en ce moment, prends le temps de relire ton texte.", "g": "oc-bien-que-meme-si" },
         { "match": "Même s'il connaît bien la région, il s'est perdu dans la forêt.", "g": "oc-bien-que-meme-si" },
-        { "match": "Nous avons décidé de maintenir la sortie, bien qu'il fasse très froid.", "g": "oc-malgre-adverbs", "tier": "detail" },
+        { "match": "Nous avons décidé de maintenir la sortie, bien qu'il fasse très froid.", "g": "oc-bien-que-meme-si", "tier": "detail" },
         { "match": "Malgré qu'elle ait beaucoup travaillé, elle n'a pas obtenu le poste.", "g": "oc-malgre-adverbs", "tier": "detail" },
         { "match": "Le match a continué malgré de la pluie battante.", "g": "oc-malgre-adverbs" },
         { "match": "Bien qu'il y ait eu des retards, le festival a été un succès.", "g": "oc-malgre-adverbs" },

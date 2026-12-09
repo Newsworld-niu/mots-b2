@@ -222,6 +222,39 @@ test("语法集详情: rename, add from search, order inside the set, a note, ta
   assert.equal(store.get().progress.customGrammar?.[ug], undefined);
 });
 
+test("语法集添加框: 搜索内置易错点（错句、正句、弯撇号）与课堂补充易错点并加入本集", () => {
+  let deckId = "";
+  act(() =>
+    store.progress((p) => {
+      const d = applyCreateGrammarDeck(p, "易错点检索测试集");
+      deckId = d.result.ok ? d.result.value : "";
+      return applyAppendToGrammarOverlay(d.p, "passif", {
+        pitfalls: [{ wrong: "Le pont a été construis.", right: "Le pont a été construit.", why: "过去分词拼写" }],
+      }).p;
+    }),
+  );
+  const ui = render(<GrammarDeckDetail data={data()} deckId={deckId} onStart={() => {}} />);
+  const deck = () => store.get().progress.grammarDecks!.find((d) => d.id === deckId)!;
+  const box = screen.getByLabelText("搜索语法点加入本集");
+
+  // built-in wrong pitfall
+  fireEvent.change(box, { target: { value: "ils voyent" } });
+  fireEvent.click(screen.getByRole("button", { name: "把 直陈式现在时 加入本集" }));
+  assert.deepEqual(deck().points, ["present"]);
+
+  // built-in right pitfall + curly apostrophe
+  ui.rerender(<GrammarDeckDetail data={data()} deckId={deckId} onStart={() => {}} />);
+  fireEvent.change(box, { target: { value: "Ce vin est meilleur que l’autre" } });
+  fireEvent.click(screen.getByRole("button", { name: "把 比较级和最高级 加入本集" }));
+  assert.deepEqual(deck().points, ["present", "comparatif"]);
+
+  // overlay pitfall
+  ui.rerender(<GrammarDeckDetail data={data()} deckId={deckId} onStart={() => {}} />);
+  fireEvent.change(box, { target: { value: "a ete construis" } });
+  fireEvent.click(screen.getByRole("button", { name: "把 被动语态 加入本集" }));
+  assert.deepEqual(deck().points, ["present", "comparatif", "passif"]);
+});
+
 test("PointView: 我的课堂补充 section with its TOC entry, items edited and removed one by one; a set's back button", async () => {
   let deckId = "";
   act(() =>

@@ -17,8 +17,8 @@ import {
   X,
 } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { foldAccents } from "../../lib/accent";
 import { TRACK_META } from "../../lib/exam-tracks";
+import { normalizeGrammarSearch, pitfallSearchTexts, pointPitfallSearchTexts } from "../../lib/grammar-search";
 import {
   GRAMMAR_CATEGORIES,
   GRAMMAR_CATEGORY_LABEL,
@@ -100,11 +100,8 @@ interface SearchOpenState {
 
 const NO_SEARCH_OVERRIDES: Record<string, boolean> = {};
 
-/** Search text: no marks, no accents, one kind of apostrophe, lower case. */
-const searchNorm = (s: string) => foldAccents(stripGrammarMarks(s).replace(/[’‘`ʼ]/g, "'"));
-
 function pointHaystack(p: GrammarPoint) {
-  return searchNorm(
+  return normalizeGrammarSearch(
     [
       p.title,
       p.fr,
@@ -116,11 +113,10 @@ function pointHaystack(p: GrammarPoint) {
       ...p.traps,
       ...(p.exceptions ?? []),
       ...(p.pairs ?? []).flatMap((x) => [x.a, x.b]),
-      ...(p.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
+      ...pointPitfallSearchTexts(p),
       p.user?.note ?? "",
       ...(p.user?.overlay?.notes ?? []).map((n) => n.text),
       ...(p.user?.overlay?.examples ?? []).flatMap((x) => [x.fr, x.zh, x.note ?? ""]),
-      ...(p.user?.overlay?.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
     ].join(" "),
   );
 }
@@ -276,7 +272,7 @@ export function Overview({
 
   /* catalog */
   const hay = useMemo(() => new Map(data.points.map((p) => [p.id, pointHaystack(p)])), [data]);
-  const q = searchNorm(query.trim());
+  const q = normalizeGrammarSearch(query.trim());
   const shown = useMemo(
     () => data.points.filter((p) => (!q || hay.get(p.id)!.includes(q)) && (!mineOnly || isMine(p))),
     [q, data, hay, mineOnly],
@@ -352,7 +348,7 @@ export function Overview({
   /** Search-only choices end with their search: a new query or view starts with every match open. */
   const changeQuery = (value: string) => {
     setQuery(value);
-    if (searchNorm(value.trim()) !== q) setSearchState({ scope: "", map: {} });
+    if (normalizeGrammarSearch(value.trim()) !== q) setSearchState({ scope: "", map: {} });
   };
   const changeView = (next: OverviewView) => {
     setViewState(next);
@@ -754,13 +750,19 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
   const [query, setQuery] = useState("");
   const [showPairs, setShowPairs] = useState(false);
 
-  // a deep link to a matrix opens its tab and the matrix, then scrolls to it
+  // a deep link to a matrix opens its tab and the matrix, clearing filters, then scrolls to it
   useEffect(() => {
     const m = matrixOf(section);
     if (m) {
       setTab("matrix");
+      setCat("all");
+      setMq("");
       setOpen((s) => (s.has(m.id) ? s : new Set([...s, m.id])));
-    } else if (section) setTab("points");
+    } else if (section) {
+      setTab("points");
+      setSheetCat("all");
+      setQuery("");
+    }
     const raf = requestAnimationFrame(() => {
       if (!scrollToSection(section)) window.scrollTo({ top: 0 });
     });
@@ -768,12 +770,12 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
   }, [section, matrixOf]);
 
   const cats = useMemo(() => GRAMMAR_CATEGORIES.filter((c) => matrices.some((m) => m.category === c)), [matrices]);
-  const mqn = searchNorm(mq.trim());
+  const mqn = normalizeGrammarSearch(mq.trim());
   const shownMatrices = matrices.filter(
     (m) =>
       (cat === "all" || m.category === cat) &&
       (!mqn ||
-        searchNorm(
+        normalizeGrammarSearch(
           [
             m.title,
             m.fr,
@@ -783,16 +785,16 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
             ...(m.headers ?? []),
             ...(m.rows?.flat() ?? []),
             ...(m.decide ?? []),
-            ...(m.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
+            ...pitfallSearchTexts(m.pitfalls),
             ...m.points.map((id) => titleOf(data, id)),
           ].join(" "),
         ).includes(mqn)),
   );
 
-  const q = searchNorm(query.trim());
+  const q = normalizeGrammarSearch(query.trim());
   const matches = (p: GrammarPoint) =>
     !q ||
-    searchNorm(
+    normalizeGrammarSearch(
       [
         p.title,
         p.fr,
@@ -801,7 +803,7 @@ export function CheatSheet({ data, section }: { data: GrammarData; section?: str
         ...p.rules.map((r) => r.h),
         ...p.traps,
         ...(p.pairs ?? []).flatMap((x) => [x.a, x.b, x.d]),
-        ...(p.pitfalls ?? []).flatMap((x) => [x.wrong, x.right]),
+        ...pointPitfallSearchTexts(p),
       ].join(" "),
     ).includes(q);
   /** The cheat sheet by topic: the six categories, then points without one. */

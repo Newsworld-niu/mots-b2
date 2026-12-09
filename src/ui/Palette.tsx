@@ -1,11 +1,11 @@
 import { BookA, BookOpen, Compass, CornerDownLeft, Layers, MessagesSquare, Search, X } from "lucide-react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { loadEffectiveGrammar } from "../atlas/grammar";
-import { stripGrammarMarks } from "../lib/grammar-marks";
 import type { WordRef } from "../atlas/types";
 import { useAtlas } from "../atlas/context";
 import { foldAccents } from "../lib/accent";
-import type { GrammarData, GrammarPoint } from "../lib/grammar";
+import type { GrammarData, GrammarMatrix, GrammarPoint } from "../lib/grammar";
+import { searchGrammarForPalette } from "../lib/grammar-search";
 import type { CommPaletteHit } from "../lib/communication-catalog";
 import { isCjkQuery, suggest, zhLookup } from "../lib/lexdb/search";
 import type { CuratedYoutubeVideo, LoungeBookMeta, LoungeMicroRead, OpenSampleVideo } from "../lib/lounge-types";
@@ -16,7 +16,8 @@ import { Illustration } from "./Illustration";
 
 type PaletteHit =
   | { group: "atlas"; key: string; w: WordRef }
-  | { group: "grammar"; key: string; p: GrammarPoint }
+  | { group: "grammar"; key: string; kind: "point"; p: GrammarPoint }
+  | { group: "grammar"; key: string; kind: "matrix"; m: GrammarMatrix }
   | { group: "communication"; key: string; hit: CommPaletteHit }
   | { group: "lounge"; key: string; shelf: "books" | "reads" | "videos"; itemId: string; title: string; sub: string }
   | { group: "lexdb"; key: string; id: string; word: string; zh: string };
@@ -105,28 +106,10 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
 
   const atlasResults = useMemo(() => searchAtlas(atlas, q, 12), [atlas, q]);
 
-  const grammarResults = useMemo(() => {
-    const needle = foldAccents(q.trim());
-    if (!needle || !grammarData) return [];
-    return grammarData.points
-      .filter((p) =>
-        foldAccents(
-          stripGrammarMarks(
-            [
-              p.title,
-              p.fr,
-              p.intro,
-              p.motto ?? "",
-              p.level,
-              p.user?.note ?? "",
-              ...(p.user?.overlay?.notes ?? []).map((n) => n.text),
-              ...(p.user?.overlay?.examples ?? []).flatMap((x) => [x.fr, x.zh]),
-            ].join(" "),
-          ),
-        ).includes(needle),
-      )
-      .slice(0, 6);
-  }, [grammarData, q]);
+  const grammarResults = useMemo(
+    () => (grammarData ? searchGrammarForPalette(grammarData, q) : { points: [], matrices: [] }),
+    [grammarData, q],
+  );
 
   const loungeResults = useMemo(() => {
     const needle = foldAccents(q.trim());
@@ -234,7 +217,8 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   const items: PaletteHit[] = useMemo(
     () => [
       ...atlasResults.map((w) => ({ group: "atlas" as const, key: `a:${w.id}`, w })),
-      ...grammarResults.map((p) => ({ group: "grammar" as const, key: `g:${p.id}`, p })),
+      ...grammarResults.points.map((p) => ({ group: "grammar" as const, key: `g:${p.id}`, kind: "point" as const, p })),
+      ...grammarResults.matrices.map((m) => ({ group: "grammar" as const, key: `gm:${m.id}`, kind: "matrix" as const, m })),
       ...commResults.map((hit) => ({ group: "communication" as const, key: `c:${hit.key}`, hit })),
       ...loungeResults,
       ...lexHits.map((l) => ({ group: "lexdb" as const, key: `l:${l.id}`, ...l })),
@@ -252,8 +236,10 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
   const pick = (item: PaletteHit) => {
     onClose();
     if (item.group === "atlas") openWord(item.w.id);
-    else if (item.group === "grammar") go({ page: "grammar", p: item.p.id });
-    else if (item.group === "communication") go({ page: "communication", s: item.hit.scenarioId, t: item.hit.topicId });
+    else if (item.group === "grammar") {
+      if (item.kind === "matrix") go({ page: "grammar", sheet: "1", section: item.m.id });
+      else go({ page: "grammar", p: item.p.id });
+    } else if (item.group === "communication") go({ page: "communication", s: item.hit.scenarioId, t: item.hit.topicId });
     else if (item.group === "lounge") go({ page: "lounge", shelf: item.shelf, item: item.itemId });
     else go({ page: "dict", w: item.id });
   };
@@ -319,15 +305,27 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
                       <span className="palette-zh">{item.w.zh}</span>
                     </>
                   ) : item.group === "grammar" ? (
-                    <>
-                      <span className="palette-icon">
-                        <Layers size={16} />
-                      </span>
-                      <span className="palette-word">{item.p.title}</span>
-                      <span className="palette-zh">
-                        <span lang="fr">{item.p.fr}</span>
-                      </span>
-                    </>
+                    item.kind === "matrix" ? (
+                      <>
+                        <span className="palette-icon">
+                          <Layers size={16} />
+                        </span>
+                        <span className="palette-word">{item.m.title}</span>
+                        <span className="palette-zh">
+                          对比表 · <span lang="fr">{item.m.fr}</span>
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="palette-icon">
+                          <Layers size={16} />
+                        </span>
+                        <span className="palette-word">{item.p.title}</span>
+                        <span className="palette-zh">
+                          <span lang="fr">{item.p.fr}</span>
+                        </span>
+                      </>
+                    )
                   ) : item.group === "communication" ? (
                     <>
                       <span className="palette-icon">
