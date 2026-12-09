@@ -6003,11 +6003,11 @@
       "format": "tiered",
       "category": "syntax",
       "intro": "法语疑问句按语体分为三种：口语用陈述语序配升调（Tu viens ?），标准语体用 {k:est-ce que}（Est-ce que tu viens ?），正式书面用主谓倒装（{v:Viens-tu} ?）。疑问词随「问人还是问物」和「主语、宾语或介词后」变化；放入 Je me demande… 等主句成为间接问句后，改用 {k:si}、{c:ce qui}、{c:ce que}，不用 est-ce que，也不作代词连字符倒装。",
-      "motto": "est-ce que 不倒装，-e/-a/-c 加 -t-；问物主 qu'est-ce qui，介后 quoi",
+      "motto": "est-ce que 不叠代词倒装，-e/-a/-c 加 -t-；问物主 qu'est-ce qui，介后 quoi",
       "decide": [
-        "是间接问句还是感叹句？ → 间接问句不用 est-ce que 也不作代词连字符倒装，一般疑问用 si，问「什么」作主 / 宾改用 ce qui / ce que（代词主语保持陈述语序；名词主语在 où / quand / comment / que 后且无直宾时常见简单倒装）；常见感叹句用陈述语序；直接问句 → 下一步",
-        "选定语体与基本语序 → 口语用陈述语序配升调（疑问词常放句末，que 改用 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不叠加倒装）；正式用主谓倒装（复合时态只倒装助动词）",
-        "正式倒装看主语与动词词尾拼写 → 词尾 -e / -a / -c + il / elle / on 中间加 -t-，-t / -d 不加；je + pouvoir 直陈式现在时改用 Puis-je；名词主语一般用复合倒装，仅在 où / quand / comment / combien / que（或作宾语的 quel + 名词）后且动词后不带直接宾语名词时可简单倒装",
+        "是间接问句还是感叹句？ → 间接问句不用 est-ce que 也不作代词连字符倒装，一般疑问用 si，问「什么」作主 / 宾改用 ce qui / ce que（代词主语保持陈述语序；名词主语在 où / quand / comment / ce que 等后、动词不带直宾时常见简单倒装；si 后不倒装，间接问句不用复合倒装）；常见感叹句用陈述语序；直接问句 → 下一步",
+        "选定语体与基本语序 → 口语用陈述语序配升调（疑问词常放句末，que 改用 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不叠加代词倒装）；正式用主谓倒装（复合时态只倒装助动词）",
+        "正式问句先看疑问成分：疑问词作主语不倒装；名词主语的是非问、pourquoi 问句或动词带直宾名词时必须复合倒装；que 作宾语或疑问词作表语时只能简单倒装；où 等后没有补足成分时两种都对；仍有间宾、状语或表语时推荐复合倒装。拿不准用 est-ce que 加陈述语序。",
         "问人还是问物，在句中作什么成分？ → 介词后：问人用 qui，泛问物用 quoi（已知范围选一用 auquel / duquel 等）；作主语：问人用 qui / qui est-ce qui，问物常用 qu'est-ce qui（正式无人称也可用 Que se passe-t-il ?）；作直宾：问人用 qui / qui est-ce que，问物用 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
         "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里挑用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
       ],
@@ -6039,10 +6039,10 @@
           "tier": "core",
           "group": "三种疑问语体",
           "h": "三种疑问语体（升调 / est-ce que / 倒装）与反意确认 n'est-ce pas",
-          "text": "同一个直接问句有三种常见语体：口语用陈述语序配升调（Tu vas où ?），这是语体差异而非礼貌与否——服务场景里说 Vous avez réservé ? 自然得体，并非错句；标准语体用 {k:est-ce que}（元音前 {k:est-ce qu'}）+ 陈述语序，后面不再叠加倒装；正式书面用主谓代词倒装加连字符（Où {v:vas-tu} ?；观点动词正式倒装引出从句虚拟式见 B2「虚拟式还是直陈式」）。陈述句尾加 {k:n'est-ce pas} ? 用来寻求对方确认。",
+          "text": "同一个直接问句有三种常见语体：口语用陈述语序配升调（Tu vas où ?），这是语体差异而非礼貌与否——服务场景里说 Vous avez réservé ? 自然得体，并非错句；标准语体用 {k:est-ce que}（元音前 {k:est-ce qu'}）+ 陈述语序，后面不再叠加代词倒装；正式书面用主谓代词倒装加连字符（Où {v:vas-tu} ?；观点动词正式倒装引出从句虚拟式见 B2「虚拟式还是直陈式」）。陈述句尾加 {k:n'est-ce pas} ? 用来寻求对方确认。选择问用 ou 给出选项。熟人交谈时，疑问词留在句末更自然；没听清时推荐用 Pardon ? 或 Comment ? 请对方重复。读到能认：句尾 hein 或 non 寻求确认；加 déjà 可提醒对方再说一遍；où ça、qui ça 可用来追问。法国排印常在问号前留窄空格，加拿大法语的空格习惯有所不同。语体还取决于说话双方的关系；请人帮忙时礼貌条件式尤其常见。",
           "formula": [
             "口语：陈述语序 + 升调（Tu vas où ? / Vous avez réservé ?）",
-            "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词（不倒装）",
+            "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词（不叠加代词倒装）",
             "正式：(疑问词 +) 动词-主语代词 ? · 反意确认：陈述句, {k:n'est-ce pas} ?"
           ],
           "ex": [
@@ -6065,6 +6065,35 @@
               "Vous êtes d'accord, {k:n'est-ce pas} ?",
               "您同意，对吧？",
               "陈述句尾加 n'est-ce pas ? 求确认"
+            ],
+            [
+              "Tu viens en train ou en bus ? / Tu viens en train, non ? / Tu viens, hein ?",
+              "你坐火车还是公交？／你坐火车来，对吧？"
+            ],
+            [
+              "Tu pars quand, déjà ? — Vendredi. — Où ça ?",
+              "你什么时候出发来着？——周五。——去哪儿？"
+            ],
+            [
+              "Pardon ? Pourriez-vous répéter la question ?",
+              "抱歉，您能重复一遍问题吗？"
+            ]
+          ]
+        },
+        {
+          "id": "int-neg-question-si",
+          "tier": "core",
+          "group": "三种疑问语体",
+          "h": "否定问句：用 si 反驳，用 non 确认",
+          "text": "反驳否定问句里的否定用 si；认同否定用 non，再补一个完整分句能让立场更清楚。对方要确认哪种意思，取决于上下文；不要把听到的 oui 脱离后文单独判错。",
+          "ex": [
+            [
+              "Tu n'as pas faim ? — Si, j'ai faim. / Non, je n'ai pas faim.",
+              "你不饿吗？——不，我饿。／对，我不饿。"
+            ],
+            [
+              "Vous ne prenez pas le train ? — Non, nous venons en voiture.",
+              "您不坐火车吗？——是的，我们开车来。"
             ]
           ]
         },
@@ -6098,6 +6127,10 @@
               "{v:Va-t-il} pleuvoir cet après-midi ?",
               "今天下午会下雨吗？",
               "双连字符补音 -t-，区别于命令式 va-t'en !"
+            ],
+            [
+              "Va-t-il rentrer ? / Va-t'en !",
+              "他要回家吗？／走开！"
             ]
           ]
         },
@@ -6106,7 +6139,7 @@
           "tier": "core",
           "group": "疑问代词与限定词",
           "h": "主语与直宾的问人（qui）和问物（qu'est-ce qui / que / qu'est-ce que）",
-          "text": "疑问代词按「问人 vs 问物」和「主语 vs 直接宾语」分工：问人作主语用 {c:qui} 或 {c:qui est-ce qui}，作直接宾语用 {c:qui} + 倒装或 {c:qui est-ce que} + 陈述语序。问物作主语日常用 {c:qu'est-ce qui}（后一个 qui 表主语，不说 *Qu'est-ce que se passe ?；正式无人称倒装 Que se passe-t-il ? 见细节层）；问物作直接宾语用句首 {c:que} + 倒装，或标准语体 {c:qu'est-ce que} + 陈述语序。",
+          "text": "疑问代词按「问人 vs 问物」和「主语 vs 直接宾语」分工：问人作主语用 {c:qui} 或 {c:qui est-ce qui}，作直接宾语用 {c:qui} + 倒装或 {c:qui est-ce que} + 陈述语序。问物作主语日常用 {c:qu'est-ce qui}（后一个 qui 表主语，不说 *Qu'est-ce que se passe ?；正式无人称倒装 Que se passe-t-il ? 见进阶层）；问物作直接宾语用句首 {c:que} + 倒装，或标准语体 {c:qu'est-ce que} + 陈述语序。句首 que 遇元音省音，qui 不省音；倒装时 que 和变位动词之间可以放 ne 或宾语代词。",
           "formula": [
             "问人：{c:Qui} / {c:Qui est-ce qui} + 动词 ?（主语）· {c:Qui} + 倒装 / {c:Qui est-ce que} + 陈述语序 ?（直宾）",
             "问物：{c:Qu'est-ce qui} + 动词 ?（主语）· {c:Que} + 倒装 / {c:Qu'est-ce que} + 陈述语序 ?（直宾）"
@@ -6131,6 +6164,14 @@
               "{c:Que} fais-tu ce soir ? / {c:Qu'est-ce que} tu fais ce soir ?",
               "你今晚做什么？",
               "问物作直宾：正式用 Que + 倒装，标准用 Qu'est-ce que"
+            ],
+            [
+              "Qui a appelé ? / Qu'as-tu répondu ?",
+              "谁打来的？／你答了什么？"
+            ],
+            [
+              "Que lui as-tu dit ?",
+              "你对他说了什么？"
             ]
           ]
         },
@@ -6139,7 +6180,7 @@
           "tier": "core",
           "group": "疑问代词与限定词",
           "h": "介词后问人用 qui、泛问物用 quoi；口语句末 quoi 与 Quoi de + 形容词",
-          "text": "跟在介词（à、de、avec、pour、en 等）后面时，问人用 {c:qui}，开放式泛问事物必须用重读形式 {c:quoi}，不能用 que（若在已知范围的几样事物中选哪一个，改用 lequel 缩合，见下文）。口语陈述语序把问物词放在动词后或句末时，同样改用 {c:quoi}（Tu fais quoi ?）。此外，{c:Quoi de} + 阳性单数形容词是高频固定问法（Quoi de neuf ?）。",
+          "text": "跟在介词（à、de、avec、pour、en 等）后面时，问人用 {c:qui}，开放式泛问事物必须用重读形式 {c:quoi}，不能用 que（若在已知范围的几样事物中选哪一个，改用 lequel 缩合，见下文）。口语陈述语序把问物词放在动词后或句末时，同样改用 {c:quoi}（Tu fais quoi ?）。此外，{c:Quoi de} + 阳性单数形容词是高频固定问法（Quoi de neuf ?）。问人时，介词与 qui 一起前置，也可一起留在原位；不能把介词单独留在句末。与朋友说话，泛问事物推荐用句末 quoi。",
           "formula": [
             "介词 + {c:qui}（人）/ {c:quoi}（泛问物）（不用 que）",
             "口语句末：主语 + 动词 + {c:quoi} ? · 固定问法：{c:Quoi de} + 阳性单数形容词 ?"
@@ -6159,6 +6200,10 @@
               "{c:Quoi} de neuf depuis la semaine dernière ?",
               "从上周以来有什么新鲜事吗？",
               "quoi de + 阳性单数形容词 neuf"
+            ],
+            [
+              "Avec qui est-ce que tu parles ? / Tu parles avec qui ?",
+              "你在跟谁说话？"
             ]
           ]
         },
@@ -6167,7 +6212,7 @@
           "tier": "core",
           "group": "疑问代词与限定词",
           "h": "quel(le)(s)（修饰或表语）与 lequel(le)(s)（已知范围选一）",
-          "text": "疑问限定词 {a:quel} / {a:quelle} / {a:quels} / {a:quelles} 直接修饰名词，或放在 être 前作表语，随名词性数配合；注意读音区分：单数 quel ami 读 [kɛ.la.mi]，复数 quels amis / quelles amies 带 [z] 联诵读 [kɛl.za.mi]。在已知范围内挑出「哪一个 / 哪几个」并代替「quel + 名词」时，用疑问代词 {c:lequel} / {c:laquelle} / {c:lesquels} / {c:lesquelles}。",
+          "text": "疑问限定词 {a:quel} / {a:quelle} / {a:quels} / {a:quelles} 直接修饰名词，或放在 être 前作表语，随名词性数配合；注意读音区分：单数 quel ami 读 [kɛ.la.mi]，复数 quels amis / quelles amies 带 [z] 联诵读 [kɛl.za.mi]。在已知范围内挑出「哪一个 / 哪几个」并代替「quel + 名词」时，用疑问代词 {c:lequel} / {c:laquelle} / {c:lesquels} / {c:lesquelles}。地点或范围可以用介词引出 quel 短语。lequel 已经替代名词，不说 *Lequel livre veux-tu ?。用 avoir 时，疑问短语若是提前的直接宾语，过去分词随它配合。",
           "formula": [
             "{a:Quel}(le)(s) + 名词 … ? · {a:Quel}(le)(s) + {v:être} + 名词 ?",
             "{c:Lequel} / {c:Laquelle} / {c:Lesquels} / {c:Lesquelles}（代替 quel + 名词，已知范围选一）"
@@ -6187,6 +6232,68 @@
               "Il y a deux menus : {c:lequel} choisissez-vous ?",
               "有两种套餐，您选哪一种？",
               "lequel 代替 quel menu，在已知两项里选"
+            ],
+            [
+              "Dans quel quartier habites-tu ?",
+              "你住在哪个街区？"
+            ],
+            [
+              "Quels livres as-tu lus ?",
+              "你读过哪些书？"
+            ],
+            [
+              "Quel ami vient ? / Quels amis viennent ?",
+              "哪位朋友来？／哪些朋友来？"
+            ]
+          ]
+        },
+        {
+          "id": "int-identity-questions",
+          "tier": "core",
+          "group": "疑问代词与限定词",
+          "h": "问身份、定义与归属",
+          "text": "辨认人用 Qui est-ce ?；问概念的定义用 Qu'est-ce que + 名词？问物品归谁，用 À qui est + 名词？口头问东西是什么可说 Qu'est-ce que c'est ? 或 C'est quoi ?。",
+          "ex": [
+            [
+              "Qui est-ce ? — C'est Léa.",
+              "这是谁？——是莱娅。"
+            ],
+            [
+              "Qu'est-ce qu'un algorithme ? / Qu'est-ce que c'est ?",
+              "什么是算法？／这是什么？"
+            ],
+            [
+              "À qui est ce vélo ?",
+              "这辆自行车是谁的？"
+            ]
+          ]
+        },
+        {
+          "id": "int-wh-adverbs",
+          "tier": "core",
+          "group": "疑问副词与数量",
+          "h": "问地点、时间、方式和数量",
+          "text": "où、quand、comment 分别问地点、时间、方式。问起点或起始时间时，把介词连同疑问副词前置，如 d'où、depuis quand。开放数量用 combien de + 无冠词名词；已知集合可用 combien de ces billets。名词省去而用 en 代指时，en 放在支配它的动词前。读到能认：数量和名词也可分开放置。",
+          "ex": [
+            [
+              "Où vas-tu ? / Quand pars-tu ? / Comment voyages-tu ?",
+              "你去哪儿？／何时出发？／怎么去？"
+            ],
+            [
+              "D'où viens-tu ? / Depuis quand habites-tu ici ?",
+              "你从哪里来？／你从何时起住在这里？"
+            ],
+            [
+              "Combien de frères as-tu ? / Combien as-tu de frères ?",
+              "你有几个兄弟？"
+            ],
+            [
+              "Combien en veux-tu ?",
+              "你要几个？"
+            ],
+            [
+              "Combien de ces billets sont valables ?",
+              "这些票里有几张有效？"
             ]
           ]
         },
@@ -6195,10 +6302,10 @@
           "tier": "core",
           "group": "间接问句",
           "h": "间接问句：si / ce qui / ce que 与语序规则",
-          "text": "把问题嵌入 Je ne sais pas…、Dis-moi…、Je me demande… 等主句成为间接问句后，去掉 {k:est-ce que}，一般疑问用 {k:si} 引导，问「什么」作主语和宾语分别改用 {c:ce qui} 与 {c:ce que}，其他疑问词（qui、où、quand、comment、介词 + quoi 等）原样保留。语序上，主语为代词时保持陈述语序，不作连字符倒装（不说 *où habite-t-elle）；主语为名词时，在 où、quand、comment、que 后且动词不带直接宾语时，书面和礼貌表达常见简单倒装（如 Pourriez-vous m'indiquer où se trouve le guichet 4 ?）。",
+          "text": "把问题嵌入 Je ne sais pas…、Dis-moi…、Je me demande… 等主句成为间接问句后，去掉 {k:est-ce que}，一般疑问用 {k:si} 引导，问「什么」作主语和宾语分别改用 {c:ce qui} 与 {c:ce que}，其他疑问词（qui、où、quand、comment、介词 + quoi 等）原样保留。语序上，主语为代词时保持陈述语序，不作连字符倒装（不说 *où habite-t-elle）；主语为名词时，在 où、quand、comment、ce que 后且动词不另带直宾名词时，书面和礼貌表达常见简单倒装（如 Pourriez-vous m'indiquer où se trouve le guichet 4 ?）。si 在 il、ils 前省音，在 elle 前保留。这里的 si 表示「是否」，可接将来时，也可用条件式询问设想（Je me demande s'il accepterait）；与引出假设的 si 不同；询问事实时用直陈式。主句用过去时转述时，要按时间关系选时态；从过去看将来用条件式。句末标点取决于主句是否在提问。",
           "formula": [
             "一般疑问 → {k:si} + 陈述语序；qu'est-ce qui → {c:ce qui}；qu'est-ce que → {c:ce que}",
-            "代词主语：保持陈述语序（où elle habite）；名词主语（où / quand / comment / que 且无直宾）：常见简单倒装（où se trouve la gare）"
+            "代词主语：保持陈述语序（où elle habite）；名词主语（où / quand / comment / ce que 且无后续直宾名词）：常见简单倒装（où se trouve la gare）"
           ],
           "ex": [
             [
@@ -6220,19 +6327,31 @@
               "Pourriez-vous m'indiquer {c:où} se trouve le guichet 4 ?",
               "请问您能告诉我四号窗口在哪儿吗？",
               "名词主语 le guichet 4 在 où 后且动词无直宾 → 常见简单倒装"
+            ],
+            [
+              "Je me demande si elle viendra. / Savez-vous si elle viendra ?",
+              "我想知道她会不会来。／您知道她会不会来吗？"
+            ],
+            [
+              "Il a demandé si elle viendrait.",
+              "他问过她会不会来。"
+            ],
+            [
+              "Dis-moi de qui elle parle.",
+              "告诉我她说的是谁。"
+            ],
+            [
+              "Je sais ce qui manque. / Je sais ce que tu veux.",
+              "我知道缺什么。／我知道你想要什么。"
             ]
           ]
         },
         {
           "id": "int-inv-noun-complex",
           "tier": "advanced",
-          "group": "倒装进阶规则",
-          "h": "名词主语的复合倒装 vs 简单倒装",
-          "text": "正式倒装里主语是名词时分两种：一、是非问句、pourquoi 问句，以及动词后面带有直接宾语名词时，必须用复合倒装——名词留在动词前，动词后加同性数人称代词复指（Votre frère {v:parle-t-il} espagnol ?、Pourquoi Léa {v:prend-elle} ce train ?，不说 *Pourquoi part votre frère ?）；二、在 où、quand、comment、combien 或作宾语的 quel + 名词之后，且动词后面不再带直接宾语名词时，可以把名词主语直接放到动词后，构成简单倒装（Où {v:habite} ton frère ?、Quel train {v:prend} Léa ?；而 quel + 名词本身作主语时保持正序：Quel train {v:dessert} Lyon ?）。",
-          "formula": [
-            "复合倒装（是非问 / pourquoi / 有直宾名词）：名词主语 + 动词-{c:il}/{c:elle}/{c:ils}/{c:elles} ?",
-            "简单倒装（où / quand / comment / combien + 无直宾名词动词）：疑问词 + 动词 + 名词主语 ?"
-          ],
+          "group": "名词主语倒装",
+          "h": "名词主语倒装：何时必须 / 推荐复合倒装",
+          "text": "名词主语做复合倒装时留在动词前，动词后加同性数代词复指。要用倒装提是非问，必须用复合倒装，不说 *Vient Paul ?。当代标准法语的 pourquoi 问句也用复合倒装，不说 *Pourquoi part votre frère ?；文学作品偶见名词后置，读到能认。动词后还带直接宾语名词时，要用复合倒装，不说 *Où a acheté Marie ce livre ?。动词带表语时推荐复合倒装，简单倒装也会读到。拿不准时，可用 est-ce que 加陈述语序。",
           "ex": [
             [
               "Votre voisin {v:a-t-il} déjà vendu son appartement ?",
@@ -6245,6 +6364,29 @@
               "pourquoi 后名词主语 → 复合倒装"
             ],
             [
+              "Où Marie {v:a-t-elle} acheté ce livre ?",
+              "玛丽在哪里买的这本书？"
+            ],
+            [
+              "Quand le musée {v:sera-t-il} ouvert au public ?",
+              "博物馆什么时候对公众开放？"
+            ],
+            [
+              "Les voisines {v:sont-elles} déjà parties ?",
+              "邻居们已经走了吗？"
+            ],
+            [
+              "Où est-ce que ton frère habite ?",
+              "你哥哥住在哪儿？"
+            ]
+          ]
+        },
+        {
+          "id": "int-inv-noun-simple",
+          "tier": "advanced",
+          "group": "名词主语倒装",
+          "ex": [
+            [
               "Où {v:habite} ton frère ?",
               "你哥哥住在哪儿？",
               "où 后动词无直宾名词 → 简单倒装"
@@ -6253,15 +6395,104 @@
               "Quel train {v:prend} Léa ? / Quel train {v:dessert} Lyon ?",
               "莱娅坐哪趟车？／哪趟车通往里昂？",
               "quel train 作宾语可简单倒装；作主语时保持正序"
+            ],
+            [
+              "Où est allé Paul ? / Où Paul est-il allé ?",
+              "保罗去了哪儿？"
+            ],
+            [
+              "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ? / Avec qui partira le directeur de l'agence pour les États-Unis ?",
+              "这家机构的主任将和谁一起去美国？",
+              "第二句里地点短语紧跟 l'agence，容易被读成机构的修饰语。"
+            ],
+            [
+              "Qu'est-ce que dit le professeur ?",
+              "老师说什么？"
+            ]
+          ],
+          "h": "简单倒装：名词放在哪里？",
+          "text": "où、quand、comment 等开头，动词没有后续补足语时，两种都对，短问句用简单倒装通常更自然。名词放在整个动词组之后，包括过去分词，不说 *Où est Paul allé ?。有间接宾语或状语时推荐复合倒装，因为简单倒装可能产生修饰歧义：Avec qui partira le directeur de l'agence pour les États-Unis ? 末尾地点也可能被理解成修饰 l'agence。作宾语的 quel + 名词也可引出简单倒装。读到能认：est-ce que 后有时也能看到名词主语后置。"
+        },
+        {
+          "id": "int-que-vs-qui-noun-inv",
+          "tier": "advanced",
+          "group": "名词主语倒装",
+          "h": "只能简单倒装：que 作宾语、疑问词作表语",
+          "text": "名词主语配 que 作直宾或表语时，只能简单倒装，不说 *Que ton père fait-il ?。qui 或 quel 作表语时也用简单倒装，不说 *Qui cet homme est-il ?。动词与后面真正的主语配合。qui 作直宾时，Qui cherche ton père ? 容易读成「谁在找你父亲」，推荐改成复合倒装或用 est-ce que 明确宾语身份。",
+          "ex": [
+            [
+              "{c:Que} fait ton père le week-end ?",
+              "你父亲周末做什么？",
+              "que 作宾语 + 名词主语 → 简单倒装"
+            ],
+            [
+              "{c:Qui} ton père cherche-t-il dans la foule ?",
+              "你父亲在人群里找谁？",
+              "qui 作宾语 + 名词主语 → 可用复合倒装"
+            ],
+            [
+              "Que devient Paul ? / Quel est son nom ?",
+              "保罗近况如何？／他叫什么名字？"
+            ],
+            [
+              "Qui est cet homme ? / Qui sont ces gens ?",
+              "这个男人是谁？／这些人是谁？"
+            ],
+            [
+              "Qui est-ce que ton père cherche ?",
+              "你父亲在找谁？"
             ]
           ]
         },
         {
+          "id": "int-wh-subject-order",
+          "tier": "advanced",
+          "group": "名词主语倒装",
+          "h": "疑问成分本身作主语",
+          "text": "疑问成分作主语时直接接谓语，不另用代词复指。读到能认：较郑重的数量问句也会用复指，不能把这种用法当作语病。",
+          "ex": [
+            [
+              "Quel train dessert Lyon ? / Qui vient ?",
+              "哪趟车到里昂？／谁来？"
+            ],
+            [
+              "Combien de personnes sont-elles venues ?",
+              "来了多少人？"
+            ]
+          ]
+        },
+        {
+          "id": "int-inv-other-subjects",
+          "tier": "advanced",
+          "group": "代词倒装进阶",
+          "ex": [
+            [
+              "{c:Que} se passe-t-il dans ce quartier ?",
+              "这个街区出什么事了？",
+              "正式无人称倒装，il 是形式主语"
+            ],
+            [
+              "Est-ce vrai ? / Peut-on entrer ?",
+              "这是真的吗？／可以进去吗？"
+            ],
+            [
+              "Cela vous convient-il ? / Quelqu'un a-t-il appelé ?",
+              "您方便吗？／有人打来过电话吗？"
+            ],
+            [
+              "Y a-t-il une gare ici ? / N'y a-t-il pas de bus ?",
+              "这里有车站吗？／没有公交吗？"
+            ]
+          ],
+          "h": "ce、on、cela 与无人称 il",
+          "text": "ce、on 可直接与动词倒装；cela 或 quelqu'un 留在动词前，用 il 复指。无人称 il 不指代某个人：想用正式问法时，推荐 Que reste-t-il ?。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。"
+        },
+        {
           "id": "int-inv-compound-neg",
           "tier": "advanced",
-          "group": "倒装进阶规则",
+          "group": "代词倒装进阶",
           "h": "复合时态倒装与否定、宾语代词的语序",
-          "text": "复合时态（复合过去时、愈过去时等）倒装时，只把助动词和主语代词倒装并用连字符连接，过去分词留在后面（{v:A-t-il} téléphoné ?、Votre sœur {v:est-elle} arrivée ?）。同时包含否定和宾语代词时，{k:ne} … {k:pas}（或 jamais / plus）整体包住「(宾语代词 +) 变位动词或助动词-主语代词」这一块，过去分词仍在 pas 后面。",
+          "text": "复合时态（复合过去时、愈过去时等）倒装时，只把助动词和主语代词倒装并用连字符连接，过去分词留在后面（{v:A-t-il} téléphoné ?、Votre sœur {v:est-elle} arrivée ?）。同时包含否定和宾语代词时，{k:ne} … {k:pas}（或 jamais / plus）整体包住「(宾语代词 +) 变位动词或助动词-主语代词」这一块，过去分词仍在 pas 后面。代动词倒装时，自反代词留在助动词前；情态动词后接不定式时，把该不定式的宾语代词放在不定式前。",
           "formula": [
             "复合时态倒装：助动词-主语代词 + 过去分词 ?",
             "否定 + 代词倒装：{k:Ne} + (代词) + 动词 / 助动词-主语代词 + {k:pas} (+ 过去分词) ?"
@@ -6281,18 +6512,26 @@
               "Pourquoi Marie {k:n'}{v:est-elle} {k:pas} venue ?",
               "玛丽为什么没来？",
               "名词主语留前，n' … pas 包住 est-elle，分词 venue 在后"
+            ],
+            [
+              "Vous êtes-vous inscrits ?",
+              "你们报名了吗？"
+            ],
+            [
+              "Peux-tu me le montrer ?",
+              "你能给我看看它吗？"
             ]
           ]
         },
         {
           "id": "int-inv-je-puis",
           "tier": "advanced",
-          "group": "倒装进阶规则",
-          "h": "主语 je 倒装限制与 Puis-je（条件式照常倒装）",
-          "text": "在直陈式现在时中，主语 je 很少直接倒装：pouvoir 必须改用特殊形式 {v:Puis-je}… ?（相当于 Est-ce que je peux… ?，不说 *Peux-je）。仍可自然倒装的主要是少数高频单音节形式：Ai-je、Suis-je、Dois-je、Sais-je、Fais-je、Vais-je（日常更常说 Est-ce que je vais… ?）、Vois-je，以及引语插入句里的 dis-je（« Attendez », dis-je）。其他动词（如 *cours-je、*mens-je、*prends-je）改用 {k:Est-ce que} je… ?。这项限制针对直陈式现在时，条件式照常倒装（{v:Pourrais-je}… ?、Que {v:ferais-je} ?）。",
+          "group": "代词倒装进阶",
+          "h": "主语 je 倒装限制与 Puis-je（条件式 je 倒装常见）",
+          "text": "在直陈式现在时中，主语 je 很少直接倒装：pouvoir 必须改用特殊形式 {v:Puis-je}… ?（相当于 Est-ce que je peux… ?，不说 *Peux-je）。仍可自然倒装的主要是少数高频单音节形式：Ai-je、Suis-je、Dois-je、Sais-je、Fais-je、Vais-je（日常推荐说 Est-ce que je vais… ?）、Vois-je，以及引语插入句里的 dis-je（« Attendez », dis-je）。其他动词（如 *cours-je、*mens-je、*prends-je）改用 {k:Est-ce que} je… ?。这项限制针对直陈式现在时，条件式 je 倒装常见（{v:Pourrais-je}… ?、Que {v:ferais-je} ?）。",
           "formula": [
             "pouvoir（现在时 je 倒装）→ {v:Puis-je}… ?（= {k:Est-ce que} je peux… ?）",
-            "其他多数动词（直陈现在时）→ {k:Est-ce que} je… ? · 条件式照常倒装：{v:Pourrais-je} / Que {v:ferais-je} ?"
+            "其他多数动词（直陈现在时）→ {k:Est-ce que} je… ? · 条件式 je 倒装常见：{v:Pourrais-je} / Que {v:ferais-je} ?"
           ],
           "ex": [
             [
@@ -6308,16 +6547,20 @@
             [
               "{v:Pourrais-je} vous poser une question ?",
               "我能问您一个问题吗？",
-              "条件式 Pourrais-je 照常倒装"
+              "礼貌条件式常用 Pourrais-je"
+            ],
+            [
+              "Est-ce que je cours trop vite ?",
+              "我跑得太快了吗？"
             ]
           ]
         },
         {
           "id": "int-lequel-contract",
           "tier": "advanced",
-          "group": "疑问代词进阶",
+          "group": "疑问词进阶",
           "h": "lequel 与 à / de 的缩合及 lequel d'entre vous",
-          "text": "疑问代词 lequel 与介词 à、de 连用时，除阴性单数（{p:à} {c:laquelle}、{p:de} {c:laquelle}）不缩合外，其余形式必须缩合为 {c:auquel}、{c:auxquels}、{c:auxquelles} 与 {c:duquel}、{c:desquels}、{c:desquelles}（与复合关系代词完全一致，对齐「复合关系代词」）。在限定的一群人中选出「哪一位」时，常用 {c:lequel d'entre vous / eux}。",
+          "text": "疑问代词 lequel 与介词 à、de 连用时，除阴性单数（{p:à} {c:laquelle}、{p:de} {c:laquelle}）不缩合外，其余形式必须缩合为 {c:auquel}、{c:auxquels}、{c:auxquelles} 与 {c:duquel}、{c:desquels}、{c:desquelles}（与复合关系代词完全一致，对齐「复合关系代词」）。在限定的一群人中选出「哪一位」时，推荐用 {c:lequel d'entre vous / eux}。",
           "formula": [
             "à + lequel → {c:auquel} / {p:à} {c:laquelle} / {c:auxquels} / {c:auxquelles}",
             "de + lequel → {c:duquel} / {p:de} {c:laquelle} / {c:desquels} / {c:desquelles}"
@@ -6341,11 +6584,61 @@
           ]
         },
         {
+          "id": "int-infinitive-q",
+          "tier": "advanced",
+          "group": "疑问词进阶",
+          "h": "不定式疑问与提出建议",
+          "text": "说话人思量怎么办时，可以用疑问词加不定式。间接问句的行动者能由上下文确定时，问「做什么」推荐用 quoi faire；展开后写 ce que je dois faire。Pourquoi ne pas + 不定式常用来提出建议。",
+          "ex": [
+            [
+              "Où aller maintenant ?",
+              "现在去哪儿呢？"
+            ],
+            [
+              "Je ne sais pas quoi faire. / Je ne sais pas ce que je dois faire.",
+              "我不知道该做什么。"
+            ],
+            [
+              "Pourquoi ne pas prendre le train ?",
+              "为什么不坐火车呢？"
+            ]
+          ]
+        },
+        {
+          "id": "int-indirect-noun-inv",
+          "tier": "advanced",
+          "group": "间接问句进阶",
+          "h": "间接问句中的名词主语",
+          "text": "询问地点或时间时，若动词不带直宾名词，名词放在动词前后都可以；正式问路时简单倒装很自然，推荐熟悉两种说法。嵌入问句不用复合倒装。si 后保持正序；动词还有直接宾语名词时也保留正序。pourquoi 后一般把主语放在动词前。",
+          "ex": [
+            [
+              "Savez-vous à quelle heure ouvre la bibliothèque ?",
+              "您知道图书馆几点开门吗？"
+            ],
+            [
+              "Je me demande où habite Paul. / Je me demande où Paul habite.",
+              "我想知道保罗住在哪儿。"
+            ],
+            [
+              "Je me demande si sa sœur est venue.",
+              "我想知道他姐姐来了没有。"
+            ],
+            [
+              "Je sais où Marie a acheté ce livre.",
+              "我知道玛丽是在哪里买这本书的。"
+            ],
+            [
+              "Je me demande pourquoi Paul part.",
+              "我想知道保罗为什么要离开。"
+            ]
+          ]
+        },
+        {
           "id": "int-exclam-basic",
           "tier": "advanced",
           "group": "感叹句",
           "h": "常见感叹句：Quel(le)(s) + 名词与 Comme / Que / Ce que / Qu'est-ce que",
-          "text": "日常与标准书面的常见感叹句均用陈述语序、不倒装：感叹名词用 {k:Quel}(le)(s) + (形容词 +) 名词 !，quel 随名词性数配合，且名词前不加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）；感叹整句话可用通用 {k:Comme}、偏书面 {k:Que} 或口语 {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !。",
+          "text": "日常与标准书面的常见感叹句均用陈述语序、不倒装：感叹名词用 {k:Quel}(le)(s) + (形容词 +) 名词 !，quel 随名词性数配合，且名词前不加不定冠词（Quelle belle journée !，不说 *Quelle une belle journée !）；感叹整句话可用通用 {k:Comme}、偏书面 {k:Que} 或口语 {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !。感叹性质时，推荐用 Comme + 主语 + 谓语；程度副词 si、tellement 也可加强形容词或副词。读到能认：熟人口语会用 Ce que、Qu'est-ce que 表示惊叹。",
           "formula": [
             "{k:Quel}(le)(s) + (形容词 +) 名词 !（不加 un / une）",
             "{k:Comme} / {k:Que} / {k:Ce que} / {k:Qu'est-ce que} + 陈述语序 !"
@@ -6365,34 +6658,10 @@
               "{k:Comme} cette pièce est lumineuse le matin !",
               "这间屋子早上真明亮啊！",
               "comme + 陈述语序"
-            ]
-          ]
-        },
-        {
-          "id": "int-que-vs-qui-noun-inv",
-          "tier": "detail",
-          "group": "书面语与文学细节",
-          "h": "que 简单倒装 vs qui 复合倒装，以及正式无人称 Que se passe-t-il ?",
-          "text": "正式书面语里，疑问代词 {c:que} 作直接宾语且主语为名词时，只能用简单倒装（{c:Que} fait ton père ?，或改用 Qu'est-ce que ton père fait ?），不能用复合倒装（不说 *Que ton père fait-il ?）。但问人的 {c:qui} 作直接宾语时，名词主语可以用复合倒装（{c:Qui} ton père cherche-t-il ?）。另外，问物作主语除日常 qu'est-ce qui 外，正式书面还常用无人称倒装 {c:Que} se passe-t-il ?、{c:Que} reste-t-il ?（il 为形式主语）。",
-          "formula": [
-            "{c:Que} + 动词 + 名词主语 ?（不可复合倒装）vs {c:Qui} + 名词主语 + 动词-代词 ?",
-            "正式无人称问物主语：{c:Que} se passe-t-il ? / {c:Que} reste-t-il ?"
-          ],
-          "ex": [
-            [
-              "{c:Que} fait ton père le week-end ?",
-              "你父亲周末做什么？",
-              "que 作宾语 + 名词主语 → 简单倒装"
             ],
             [
-              "{c:Qui} ton père cherche-t-il dans la foule ?",
-              "你父亲在人群里找谁？",
-              "qui 作宾语 + 名词主语 → 可用复合倒装"
-            ],
-            [
-              "{c:Que} se passe-t-il dans ce quartier ?",
-              "这个街区出什么事了？",
-              "正式无人称倒装，il 是形式主语"
+              "Comme il est grand ! / Elle chante si bien !",
+              "他真高啊！／她唱得真好！"
             ]
           ]
         },
@@ -6401,7 +6670,7 @@
           "tier": "detail",
           "group": "书面语与文学细节",
           "h": "书面感叹数量 Que de + 无冠词名词与文学修辞倒装",
-          "text": "书面语感叹数量之多时，用 {k:Que de} + 无冠词名词 !（不加 du / des）。另外，尽管日常与标准感叹句均不倒装，极正式的文学修辞问叹句中偶见倒装（如 Combien de fois ne le lui ai-je pas dit !）。",
+          "text": "书面语感叹数量之多时，用 {k:Que de} + 无冠词名词 !（不加 du / des）。另外，日常感叹句通常用陈述语序，极正式的文学修辞问叹句中偶见倒装（如 Combien de fois ne le lui ai-je pas dit !）。读到能认：要结合语境和标点区分感叹与真问，同样的倒装可以读出不同的语气。",
           "formula": [
             "{k:Que de} + 无冠词名词 !（书面感叹数量多）"
           ],
@@ -6415,6 +6684,10 @@
               "{k:Que de} progrès en une seule année !",
               "短短一年里进步真大啊！",
               "que de 后不加 des"
+            ],
+            [
+              "Est-il distrait ! / Est-il distrait ?",
+              "他可真粗心！／他粗心吗？"
             ]
           ]
         },
@@ -6423,7 +6696,7 @@
           "tier": "detail",
           "group": "书面语与文学细节",
           "h": "极正式文学语体：-er 动词 je 倒装正字法（parlé-je / parlè-je）",
-          "text": "极正式的文学作品中偶尔会出现第一组 -er 动词与 je 直接倒装，为避免词尾两个哑音 e 相撞，词尾改写为重音 é（传统拼法 parlé-je）或 1990 年正字法的 è（parlè-je），均读 [ɛ]，两种拼写都合法。现代标准法语通常直接用 Est-ce que je… ?。",
+          "text": "读到能认：极正式的文学作品中偶尔会出现第一组 -er 动词与 je 直接倒装，为避免词尾两个哑音 e 相撞，词尾改写为重音 é（传统拼法 parlé-je）或 1990 年正字法的 è（parlè-je），均读 [ɛ]，两种拼写都合法。现代标准法语通常直接用 Est-ce que je… ?。",
           "formula": [
             "文学阅读识别：parl{v:é}-je（传统）= parl{v:è}-je（1990 正字法），均读 [ɛ]"
           ],
@@ -6437,6 +6710,27 @@
               "{v:Aimé-je} vraiment cette ville ? / {v:Aimè-je} vraiment cette ville ?",
               "我真的喜欢这座城市吗？",
               "极正式文学语体偶见，现代日常用 Est-ce que j'aime… ?"
+            ]
+          ]
+        },
+        {
+          "id": "int-literary-fixed-questions",
+          "tier": "detail",
+          "group": "书面语与文学细节",
+          "h": "文学问句与省略问法",
+          "text": "读到能认：ce 的过去式倒装 Était-ce… ? 常见于叙述；À quoi bon + 不定式表示做这件事有什么用，Quoi de plus + 形容词 常构成无动词的反问。",
+          "ex": [
+            [
+              "Était-ce vraiment nécessaire ?",
+              "这真的有必要吗？"
+            ],
+            [
+              "À quoi bon continuer ?",
+              "继续下去有什么用？"
+            ],
+            [
+              "Quoi de plus simple ?",
+              "还有比这更简单的吗？"
             ]
           ]
         }
@@ -6528,9 +6822,9 @@
             ],
             [
               "名词主语：où / quand / comment / que",
-              "可简单倒装",
+              "où / quand / comment：可简单倒装；que：只能简单倒装",
               "Où {v:habite} ton frère ? · Que {v:fait} ton père ?",
-              "动词后不带直宾名词"
+              "où 类带直宾名词时改用复合倒装"
             ],
             [
               "复合时态",
@@ -6583,13 +6877,61 @@
             ]
           ],
           "note": "阴性单数 à laquelle、de laquelle 不缩合；其余三种性数均缩合。"
+        },
+        {
+          "title": "名词主语倒装：复合还是简单",
+          "tag": "int-inv-noun-complex",
+          "headers": [
+            "情形",
+            "强度",
+            "例句",
+            "说明"
+          ],
+          "rows": [
+            [
+              "是非问、原因问、动词后带直宾名词",
+              "必须复合倒装",
+              "Paul {v:vient-il} ? · Pourquoi Léa {v:part-elle} ? · Où Marie {v:a-t-elle} acheté ce livre ?",
+              "用代词复指前面的名词"
+            ],
+            [
+              "系词后仍有描述成分，或动词带间宾、状语",
+              "推荐复合倒装",
+              "Quand le musée {v:sera-t-il} ouvert ?",
+              "复指有助于避免修饰关系不清"
+            ],
+            [
+              "où 等后不带补足语",
+              "两者皆可（简单倒装更自然）",
+              "Où {v:habite} ton frère ?",
+              "名词也可留在动词前再用代词复指"
+            ],
+            [
+              "que 作宾语或疑问词表示身份、性质",
+              "只能简单倒装",
+              "Que {v:fait} Paul ? · Qui {v:sont} ces gens ?",
+              "动词随真正的主语变化"
+            ],
+            [
+              "疑问成分作主语",
+              "不倒装",
+              "Quel train {v:dessert} Lyon ?",
+              "车次是 dessert 的主语"
+            ],
+            [
+              "把握不准",
+              "改用 est-ce que",
+              "Où {k:est-ce que} ton frère habite ?",
+              "名词留在动词前即可"
+            ]
+          ]
         }
       ],
       "pitfalls": [
         {
           "wrong": "Où est-ce que vas-tu ?",
           "right": "Où {k:est-ce que} tu vas ?",
-          "why": "把标准语体和正式倒装叠在一起。est-ce que 本身已是疑问标记，后面保持陈述语序，不再倒装。",
+          "why": "此处已有代词主语 tu，est-ce que 后用 tu vas，不能再把动词与代词倒装。",
           "tag": "int-three-registers"
         },
         {
@@ -6633,6 +6975,78 @@
           "right": "{k:Quelle} belle journée !",
           "why": "按英语 What a beautiful day 多加了 une。法语感叹词 quel 本身就是限定词，后面直接接（形容词 +）名词，不加冠词。",
           "tag": "int-exclam-basic"
+        },
+        {
+          "wrong": "Vient Paul ?",
+          "right": "Paul {v:vient-il} ?",
+          "why": "是非问采用倒装时，名词在动词前，由代词复指。",
+          "tag": "int-inv-noun-complex"
+        },
+        {
+          "wrong": "Où a acheté Marie ce livre ?",
+          "right": "Où Marie {v:a-t-elle} acheté ce livre ?",
+          "why": "宾语 ce livre 仍在动词后，用复合倒装。",
+          "tag": "int-inv-noun-complex"
+        },
+        {
+          "wrong": "Où est Paul allé ?",
+          "right": "Où {v:est} allé Paul ? / Où Paul {v:est-il} allé ?",
+          "why": "简单倒装要把名词放在助动词和分词之后。",
+          "tag": "int-inv-noun-simple"
+        },
+        {
+          "wrong": "Qui cet homme est-il ?",
+          "right": "{c:Qui} {v:est} cet homme ?",
+          "why": "qui 作表语时动词后接真正的主语。",
+          "tag": "int-que-vs-qui-noun-inv"
+        },
+        {
+          "wrong": "Qui est ces gens ?",
+          "right": "{c:Qui} {v:sont} ces gens ?",
+          "why": "动词随真正的复数主语 ces gens 配合。",
+          "tag": "int-que-vs-qui-noun-inv"
+        },
+        {
+          "wrong": "Qui est-ce que tu parles avec ?",
+          "right": "{p:Avec} {c:qui} est-ce que tu parles ? / Tu parles {p:avec} {c:qui} ?",
+          "why": "介词要与 qui 连在一起，可以一起前置或一起留在原位。",
+          "tag": "int-prep-and-quoi"
+        },
+        {
+          "wrong": "Est-ce que il vient ce soir ?",
+          "right": "{k:Est-ce qu'}il vient ce soir ?",
+          "why": "est-ce que 遇 il 要省音。",
+          "tag": "int-three-registers"
+        },
+        {
+          "wrong": "Que tu fais ce soir ?",
+          "right": "{c:Que} {v:fais-tu} ce soir ? / {c:Qu'est-ce que} tu fais ce soir ?",
+          "why": "句首 que 作直宾时，代词主语须倒装，或改用 qu'est-ce que。",
+          "tag": "int-qui-que-quoi"
+        },
+        {
+          "wrong": "Combien des frères as-tu ?",
+          "right": "{k:Combien de} frères as-tu ?",
+          "why": "泛问兄弟的数量，用 combien de 加名词。",
+          "tag": "int-wh-adverbs"
+        },
+        {
+          "wrong": "Je me demande où Paul habite-t-il.",
+          "right": "Je me demande où {v:habite} Paul. / Je me demande où Paul {v:habite}.",
+          "why": "间接问句不能把名词主语和复指代词一起倒装。",
+          "tag": "int-indirect-noun-inv"
+        },
+        {
+          "wrong": "Je me demande s'il vienne demain.",
+          "right": "Je me demande {k:s'}il {v:viendra} demain.",
+          "why": "si 引出询问是否会发生的事实，用直陈式。",
+          "tag": "int-indirect-q"
+        },
+        {
+          "wrong": "Comme grand il est !",
+          "right": "{k:Comme} il est grand !",
+          "why": "comme 引出感叹句时，主语在谓语前面。",
+          "tag": "int-exclam-basic"
         }
       ],
       "pairs": [
@@ -6674,102 +7088,183 @@
         "t4": "int-indirect-q"
       },
       "drillPatches": [
-        { "match": "Est-ce qu'elles habitent toujours à Lyon ?", "g": "int-three-registers" },
-        { "match": "Depuis combien de temps travaillez-vous dans cette entreprise ?", "g": "int-three-registers" },
-        { "match": "Avez-vous réservé une table pour ce soir ?", "g": "int-inv-compound-neg" },
-        { "match": "Comment allez-vous au bureau le matin ?", "g": "int-three-registers" },
-        { "match": "À quelle heure prenez-vous votre train pour Bordeaux ?", "g": "int-three-registers" },
-        { "match": "Vous partez quand en stage ?", "g": "int-three-registers" },
-        { "match": "Est-ce que tu connais ce quartier ?", "g": "int-three-registers" },
-        { "match": "Ton frère parle-t-il espagnol ?", "g": "int-inv-t-euphonique" },
-        { "match": "La réunion commence-t-elle à neuf heures précises ?", "g": "int-inv-t-euphonique" },
-        { "match": "Votre voisin a-t-il déjà vendu son appartement ?", "g": "int-inv-noun-complex" },
-        { "match": "Votre fils attend-il le bus devant l'école ?", "g": "int-inv-t-euphonique" },
-        { "match": "Où va-t-on dîner après le spectacle ?", "g": "int-inv-t-euphonique" },
-        { "match": "Le train part-t-il bien du quai numéro quatre ?", "g": "int-inv-t-euphonique" },
-        { "match": "Ce musée ouvre-t-il le dimanche matin ?", "g": "int-inv-t-euphonique" },
-        { "match": "Est-ce que Marie a reçu notre invitation ?", "g": "int-inv-noun-complex" },
-        { "match": "À qui as-tu prêté ta voiture ?", "g": "int-prep-and-quoi" },
-        { "match": "Qui est-ce que tu as invité à ta fête ?", "g": "int-qui-que-quoi" },
-        { "match": "Qu'est-ce que tu veux boire ?", "g": "int-qui-que-quoi" },
-        { "match": "Que fais-tu ce soir ?", "g": "int-qui-que-quoi" },
-        { "match": "Qui est-ce qui s'occupe de l'accueil des invités ?", "g": "int-qui-que-quoi", "e": { "Que": "que 不能直接作普通动词主语，且只能问物" } },
-        { "match": "Avec qui pars-tu en randonnée dimanche ?", "g": "int-prep-and-quoi" },
-        { "match": "Qui est-ce que dirige ce laboratoire de recherche ?", "g": "int-qui-que-quoi" },
-        { "match": "Qui avez-vous rencontré à la conférence ?", "g": "int-qui-que-quoi" },
-        { "match": "Qu'est-ce que vous recommandez comme dessert ?", "g": "int-qui-que-quoi" },
-        { "match": "Il y a deux menus : lequel choisissez-vous ?", "g": "int-quel-lequel" },
-        { "match": "Quelle est votre profession ?", "g": "int-quel-lequel" },
-        { "match": "Quels documents devons-nous fournir pour l'inscription ?", "g": "int-quel-lequel" },
-        { "match": "Parmi toutes ces valises, laquelle est à toi ?", "g": "int-quel-lequel" },
-        { "match": "J'ai apporté trois romans policiers : lesquels veux-tu emprunter ?", "g": "int-quel-lequel" },
-        { "match": "Lequel formulaire devez-vous remplir pour cette démarche ?", "g": "int-quel-lequel" },
-        { "match": "Parmi ces deux robes, quelle robe préfères-tu ?", "g": "int-quel-lequel" },
-        { "match": "Quelle belle journée !", "g": "int-exclam-basic" },
-        { "match": "Qu'est-ce qu'il fait chaud aujourd'hui !", "g": "int-exclam-basic" },
-        { "match": "Que cette soirée est passée vite !", "g": "int-exclam-basic" },
-        { "match": "Quels magnifiques paysages nous avons traversés !", "g": "int-exclam-basic" },
-        { "match": "Quel bonne idée tu viens d'avoir !", "g": "int-exclam-basic" },
-        { "match": "Comme cette pièce est lumineuse le matin !", "g": "int-exclam-basic" },
-        { "match": "Où est-ce que tu vas ce week-end ?", "g": "int-three-registers" },
-        { "match": "Pourquoi est-ce que ton collègue n'est pas venu à la formation ?", "g": "int-three-registers" },
-        { "match": "À quelle heure est-ce qu'ils arrivent à la gare ?", "g": "int-three-registers" },
-        { "match": "Quand est-ce que vous partez pour Montréal ?", "g": "int-three-registers" },
-        { "match": "Comment est-ce que pouvez-vous rester aussi calme ?", "g": "int-three-registers" },
-        { "match": "Depuis quand est-ce que tu apprends le japonais ?", "g": "int-three-registers" },
-        { "match": "Qu'est-ce qui se passe ici ?", "drop": true },
-        { "match": "Qu'est-ce qui vous a fait changer d'avis ?", "g": "int-qui-que-quoi", "y": "a fait 是第三人称单数，说明 vous 不是主语而是宾语；问物作主语日常用 Qu'est-ce qui", "e": { "Qu'est-ce que": "这里 vous 是宾语（让您改变），动词 a fait 缺少主语；问物作主语日常用 qu'est-ce qui", "Que": "que 不能直接作普通动词主语引导疑问句，问物作主语日常用 qu'est-ce qui" } },
-        { "match": "Qu'est-ce qui fait ce bruit étrange dans le moteur ?", "g": "int-qui-que-quoi", "y": "动词 fait 缺少主语，问物作主语日常用 Qu'est-ce qui（正式书面仅在部分无人称倒装如 Que se passe-t-il ?、Que reste-t-il ? 等少数结构中另有用法）", "e": { "Que": "按本句意思，ce bruit étrange 是直接宾语、动词 fait 缺少主语（若用 Que 则 ce bruit 会被倒装成主语，意思走偏）；问物作普通动词主语日常用 qu'est-ce qui" } },
-        { "match": "Qu'est-ce qui t'empêche de dormir cette nuit ?", "g": "int-qui-que-quoi", "y": "t' 是直接宾语，动词 empêche 缺少主语；问物作主语日常用 Qu'est-ce qui" },
-        { "match": "Qu'est-ce que te dérange dans cette proposition ?", "g": "int-qui-que-quoi", "y": "te 是直接宾语，dérange 缺少主语；问物作主语日常用 Qu'est-ce qui，不用 Qu'est-ce que" },
-        { "match": "Qu'est-ce qui explique la hausse rapide des loyers dans ce quartier ?", "g": "int-qui-que-quoi", "y": "la hausse rapide des loyers 是直接宾语，问物作 explique 的主语日常用 Qu'est-ce qui，原句正确" },
-        { "match": "De quoi parlez-vous ?", "g": "int-prep-and-quoi" },
-        { "match": "Tu fais quoi ce week-end ?", "g": "int-prep-and-quoi" },
-        { "match": "En quoi consiste exactement votre mission ?", "g": "int-prep-and-quoi" },
-        { "match": "Avec quoi as-tu réparé cette chaise ?", "g": "int-prep-and-quoi" },
-        { "match": "Vous cherchez que dans ce tiroir ?", "g": "int-prep-and-quoi" },
-        { "match": "À quoi sert ce petit bouton rouge sur le côté ?", "g": "int-prep-and-quoi" },
-        { "match": "Qu'est-ce que tu regardes sur ton téléphone ?", "g": "int-prep-and-quoi" },
-        { "match": "Auquel de ces deux projets penses-tu ?", "g": "int-lequel-contract" },
-        { "match": "Tu as mentionné un de ces deux dossiers : duquel parlais-tu exactement ?", "g": "int-lequel-contract" },
-        { "match": "Parmi toutes ces propositions, auxquelles êtes-vous favorable ?", "g": "int-lequel-contract" },
-        { "match": "Nous proposons deux formations cet automne : à laquelle souhaitez-vous vous inscrire ?", "g": "int-lequel-contract" },
-        { "match": "Parmi ces cinq critères essentiels, desquels tenez-vous compte en priorité ?", "g": "int-lequel-contract" },
-        { "match": "Parmi ces ateliers du samedi, à lesquels voulez-vous participer ?", "g": "int-lequel-contract" },
-        { "match": "Parmi ces deux solutions, de laquelle es-tu le plus satisfait ?", "g": "int-lequel-contract" },
-        { "match": "À quel concert assistes-tu ?", "g": "int-lequel-contract" },
-        { "match": "Je ne sais pas ce qu'il veut exactement.", "g": "int-indirect-q" },
-        { "match": "Dis-moi ce qui s'est passé pendant mon absence.", "g": "int-indirect-q" },
-        { "match": "Je me demande s'il viendra à notre dîner demain.", "g": "int-indirect-q" },
-        { "match": "Sais-tu où elle habite maintenant ?", "g": "int-indirect-q" },
-        { "match": "Personne ne comprend ce qui retarde la livraison.", "g": "int-indirect-q", "z": "没人明白是什么在耽误交货。" },
-        { "match": "Explique-moi ce que tu veux dire par là.", "g": "int-indirect-q" },
-        { "match": "Elle m'a demandé qu'est-ce que je faisais pendant les vacances.", "g": "int-indirect-q" },
-        { "match": "Je ne sais pas si elle a déjà lu votre message.", "g": "int-indirect-q" },
-        { "match": "Qu'est-ce que tu penses de ce film ?", "g": "int-indirect-q" },
-        { "match": "Qu'est-ce qui te ferait plaisir ?", "g": "int-indirect-q" },
-        { "match": "À qui parles-tu ?", "g": "int-prep-and-quoi" },
-        { "match": "Ton frère a-t-il réussi son examen ?", "g": "int-inv-noun-complex" },
-        { "match": "Pourquoi Marie n'est-elle pas venue ?", "g": "int-inv-compound-neg" },
-        { "match": "Qui est-ce que tu as invité ?", "g": "int-qui-que-quoi" },
-        { "match": "Laquelle de ces robes préfères-tu ?", "g": "int-quel-lequel" },
-        { "match": "Comme il fait beau aujourd'hui !", "g": "int-exclam-basic" },
-        { "match": "Où est-ce que tu vas ce soir ?", "g": "int-three-registers" },
-        { "match": "Qu'est-ce qui t'inquiète autant ?", "g": "int-qui-que-quoi", "y": "问物作主语日常用 qu'est-ce qui，后接动词" },
-        { "match": "De quoi avez-vous besoin ?", "g": "int-prep-and-quoi" },
-        { "match": "Auquel de ces projets participes-tu ?", "g": "int-lequel-contract", "z": "你参与这些项目中的哪一个？" },
-        { "match": "Puis-je vous emprunter votre stylo une minute ?", "g": "int-inv-je-puis" },
-        { "match": "Va-t-il pleuvoir cet après-midi ?", "g": "int-inv-t-euphonique" },
-        { "match": "Pourquoi Léa prend-elle le train de nuit ?", "g": "int-inv-noun-complex" },
-        { "match": "Votre sœur est-elle arrivée à l'heure ?", "g": "int-inv-noun-complex" },
-        { "match": "Ne lui en avez-vous pas parlé ?", "g": "int-inv-compound-neg" },
-        { "match": "Que ton père fait-il le week-end ?", "g": "int-que-vs-qui-noun-inv" },
-        { "match": "Qui ton père cherche-t-il dans la foule ?", "g": "int-que-vs-qui-noun-inv" },
-        { "match": "Que se passe-t-il dans ce quartier ?", "g": "int-que-vs-qui-noun-inv" },
-        { "match": "Qu'est-ce qui t'arrive ? Tu as l'air épuisé.", "g": "int-qui-que-quoi" },
-        { "match": "Auquel de ces ateliers voulez-vous vous inscrire ?", "g": "int-lequel-contract" },
-        { "match": "Quelle belle surprise !", "g": "int-exclam-basic" },
-        { "match": "Que de temps perdu dans les embouteillages !", "g": "int-exclam-que-de" }
+        {"match": "Est-ce qu'elles habitent toujours à Lyon ?", "g": "int-three-registers", "e": {"Est-ce qu'habitent-elles": "用了 本句在 est-ce que 后用陈述语序，不能再把主谓倒装"}},
+        {"match": "Depuis combien de temps travaillez-vous dans cette entreprise ?", "g": "int-three-registers"},
+        {"match": "Avez-vous réservé une table pour ce soir ?", "g": "int-inv-compound-neg", "e": {"Est-ce qu'avez-vous réservé": "本句在 est-ce que 后用陈述语序（Est-ce que vous avez réservé），不能再倒装"}},
+        {"match": "Comment allez-vous au bureau le matin ?", "g": "int-three-registers"},
+        {"match": "À quelle heure prenez-vous votre train pour Bordeaux ?", "g": "int-three-registers"},
+        {"match": "Vous partez quand en stage ?", "g": "int-three-registers"},
+        {"match": "Est-ce que tu connais ce quartier ?", "g": "int-three-registers"},
+        {"match": "Ton frère parle-t-il espagnol ?", "g": "int-inv-t-euphonique"},
+        {"match": "La réunion commence-t-elle à neuf heures précises ?", "g": "int-inv-t-euphonique"},
+        {"match": "Votre voisin a-t-il déjà vendu son appartement ?", "g": "int-inv-noun-complex"},
+        {"match": "Votre fils attend-il le bus devant l'école ?", "g": "int-inv-t-euphonique"},
+        {"match": "Où va-t-on dîner après le spectacle ?", "g": "int-inv-t-euphonique"},
+        {"match": "Le train part-t-il bien du quai numéro quatre ?", "g": "int-inv-t-euphonique"},
+        {"match": "Ce musée ouvre-t-il le dimanche matin ?", "g": "int-inv-t-euphonique"},
+        {"match": "Est-ce que Marie a reçu notre invitation ?", "g": "int-inv-noun-complex"},
+        {"match": "À qui as-tu prêté ta voiture ?", "g": "int-prep-and-quoi"},
+        {"match": "Qui est-ce que tu as invité à ta fête ?", "g": "int-qui-que-quoi"},
+        {"match": "Qu'est-ce que tu veux boire ?", "g": "int-qui-que-quoi"},
+        {"match": "Que fais-tu ce soir ?", "g": "int-qui-que-quoi", "e": {"Qu'est-ce que": "qu'本句在 est-ce que 后用陈述语序（tu fais），不能接倒装的 fais-tu"}},
+        {"match": "Qui est-ce qui s'occupe de l'accueil des invités ?", "g": "int-qui-que-quoi", "e": {"Que": "que 不能直接作普通动词主语，且只能问物"}},
+        {"match": "Avec qui pars-tu en randonnée dimanche ?", "g": "int-prep-and-quoi"},
+        {"match": "Qui est-ce que dirige ce laboratoire de recherche ?", "g": "int-qui-que-quoi"},
+        {"match": "Qui avez-vous rencontré à la conférence ?", "g": "int-qui-que-quoi"},
+        {"match": "Qu'est-ce que vous recommandez comme dessert ?", "g": "int-qui-que-quoi"},
+        {"match": "Il y a deux menus : lequel choisissez-vous ?", "g": "int-quel-lequel"},
+        {"match": "Quelle est votre profession ?", "g": "int-quel-lequel"},
+        {"match": "Quels documents devons-nous fournir pour l'inscription ?", "g": "int-quel-lequel"},
+        {"match": "Parmi toutes ces valises, laquelle est à toi ?", "g": "int-quel-lequel"},
+        {"match": "J'ai apporté trois romans policiers : lesquels veux-tu emprunter ?", "g": "int-quel-lequel"},
+        {"match": "Lequel formulaire devez-vous remplir pour cette démarche ?", "g": "int-quel-lequel"},
+        {"match": "Parmi ces deux robes, quelle robe préfères-tu ?", "g": "int-quel-lequel"},
+        {"match": "Quelle belle journée !", "g": "int-exclam-basic"},
+        {"match": "Qu'est-ce qu'il fait chaud aujourd'hui !", "g": "int-exclam-basic"},
+        {"match": "Que cette soirée est passée vite !", "g": "int-exclam-basic"},
+        {"match": "Quels magnifiques paysages nous avons traversés !", "g": "int-exclam-basic"},
+        {"match": "Quel bonne idée tu viens d'avoir !", "g": "int-exclam-basic"},
+        {"match": "Comme cette pièce est lumineuse le matin !", "g": "int-exclam-basic"},
+        {"match": "Où est-ce que tu vas ce week-end ?", "g": "int-three-registers", "y": "est-ce que 后代词主语保持陈述语序，不再倒装 → est-ce que tu vas", "e": {"est-ce que vas-tu": "本句在 est-ce que 后用陈述语序，不能再作代词倒装"}},
+        {"match": "Pourquoi est-ce que ton collègue n'est pas venu à la formation ?", "g": "int-three-registers", "y": "本句在 est-ce que 后用陈述语序（主语 + 动词），不再倒装", "e": {"n'est pas venu ton collègue": "本句在 est-ce que 后用陈述语序，且 pourquoi 后也不能把名词主语直接放动词后", "n'est-il pas venu ton collègue": "est-ce que 后不叠加代词倒装，不能同时使用倒装代词和句末名词主语"}},
+        {"match": "À quelle heure est-ce qu'ils arrivent à la gare ?", "g": "int-three-registers", "e": {"ils arrivent-ils": "est-ce que 后不叠加代词倒装，也不能重复主语代词", "arrivent ils": "本句在 est-ce que 后用陈述语序 ils arrivent，不能把动词放到主语前"}},
+        {"match": "Quand est-ce que vous partez pour Montréal ?", "g": "int-three-registers", "y": "本句在 est-ce que 后用陈述语序、不倒装 → vous partez"},
+        {"match": "Comment est-ce que pouvez-vous rester aussi calme ?", "g": "int-three-registers", "y": "本句在 est-ce que 后用陈述语序，不能再倒装 → 改为 vous pouvez"},
+        {"match": "Depuis quand est-ce que tu apprends le japonais ?", "g": "int-three-registers", "y": "本句在 est-ce que 后用陈述语序 tu apprends，没有倒装，原句正确"},
+        {"match": "Qu'est-ce qui se passe ici ?", "drop": true},
+        {"match": "Qu'est-ce qui vous a fait changer d'avis ?", "g": "int-qui-que-quoi", "y": "a fait 是第三人称单数，说明 vous 不是主语而是宾语；问物作主语日常用 Qu'est-ce qui", "e": {"Qu'est-ce que": "这里 vous 是宾语（让您改变），动词 a fait 缺少主语；问物作主语日常用 qu'est-ce qui", "Que": "que 不能直接作普通动词主语引导疑问句，问物作主语日常用 qu'est-ce qui"}},
+        {"match": "Qu'est-ce qui fait ce bruit étrange dans le moteur ?", "g": "int-qui-que-quoi", "y": "动词 fait 缺少主语，问物作主语日常用 Qu'est-ce qui（正式书面仅在部分无人称倒装如 Que se passe-t-il ?、Que reste-t-il ? 等少数结构中另有用法）", "e": {"Que": "按本句意思，ce bruit étrange 是直接宾语、动词 fait 缺少主语（若用 Que 则 ce bruit 会被倒装成主语，意思走偏）；问物作普通动词主语日常用 qu'est-ce qui"}},
+        {"match": "Qu'est-ce qui t'empêche de dormir cette nuit ?", "g": "int-qui-que-quoi", "y": "t' 是直接宾语，动词 empêche 缺少主语；问物作主语日常用 Qu'est-ce qui"},
+        {"match": "Qu'est-ce que te dérange dans cette proposition ?", "g": "int-qui-que-quoi", "y": "te 是直接宾语，dérange 缺少主语；问物作主语日常用 Qu'est-ce qui，不用 Qu'est-ce que"},
+        {"match": "Qu'est-ce qui explique la hausse rapide des loyers dans ce quartier ?", "g": "int-qui-que-quoi", "y": "la hausse rapide des loyers 是直接宾语，问物作 explique 的主语日常用 Qu'est-ce qui，原句正确"},
+        {"match": "De quoi parlez-vous ?", "g": "int-prep-and-quoi"},
+        {"match": "Tu fais quoi ce week-end ?", "g": "int-prep-and-quoi"},
+        {"match": "En quoi consiste exactement votre mission ?", "g": "int-prep-and-quoi"},
+        {"match": "Avec quoi as-tu réparé cette chaise ?", "g": "int-prep-and-quoi"},
+        {"match": "Vous cherchez que dans ce tiroir ?", "g": "int-prep-and-quoi"},
+        {"match": "À quoi sert ce petit bouton rouge sur le côté ?", "g": "int-prep-and-quoi"},
+        {"match": "Qu'est-ce que tu regardes sur ton téléphone ?", "g": "int-prep-and-quoi"},
+        {"match": "Auquel de ces deux projets penses-tu ?", "g": "int-lequel-contract"},
+        {"match": "Tu as mentionné un de ces deux dossiers : duquel parlais-tu exactement ?", "g": "int-lequel-contract"},
+        {"match": "Parmi toutes ces propositions, auxquelles êtes-vous favorable ?", "g": "int-lequel-contract"},
+        {"match": "Nous proposons deux formations cet automne : à laquelle souhaitez-vous vous inscrire ?", "g": "int-lequel-contract"},
+        {"match": "Parmi ces cinq critères essentiels, desquels tenez-vous compte en priorité ?", "g": "int-lequel-contract"},
+        {"match": "Parmi ces ateliers du samedi, à lesquels voulez-vous participer ?", "g": "int-lequel-contract"},
+        {"match": "Parmi ces deux solutions, de laquelle es-tu le plus satisfait ?", "g": "int-lequel-contract"},
+        {"match": "À quel concert assistes-tu ?", "g": "int-lequel-contract"},
+        {"match": "Je ne sais pas ce qu'il veut exactement.", "g": "int-indirect-q"},
+        {"match": "Dis-moi ce qui s'est passé pendant mon absence.", "g": "int-indirect-q"},
+        {"match": "Je me demande s'il viendra à notre dîner demain.", "g": "int-indirect-q"},
+        {"match": "Sais-tu où elle habite maintenant ?", "g": "int-indirect-q"},
+        {"match": "Personne ne comprend ce qui retarde la livraison.", "g": "int-indirect-q", "z": "没人明白是什么在耽误交货。"},
+        {"match": "Explique-moi ce que tu veux dire par là.", "g": "int-indirect-q"},
+        {"match": "Elle m'a demandé qu'est-ce que je faisais pendant les vacances.", "g": "int-indirect-q"},
+        {"match": "Je ne sais pas si elle a déjà lu votre message.", "g": "int-indirect-q"},
+        {"match": "Qu'est-ce que tu penses de ce film ?", "g": "int-indirect-q"},
+        {"match": "Qu'est-ce qui te ferait plaisir ?", "g": "int-indirect-q"},
+        {"match": "À qui parles-tu ?", "g": "int-prep-and-quoi"},
+        {"match": "Ton frère a-t-il réussi son examen ?", "g": "int-inv-noun-complex"},
+        {"match": "Pourquoi Marie n'est-elle pas venue ?", "g": "int-inv-compound-neg"},
+        {"match": "Qui est-ce que tu as invité ?", "g": "int-qui-que-quoi"},
+        {"match": "Laquelle de ces robes préfères-tu ?", "g": "int-quel-lequel"},
+        {"match": "Comme il fait beau aujourd'hui !", "g": "int-exclam-basic"},
+        {"match": "Où est-ce que tu vas ce soir ?", "g": "int-three-registers", "y": "本句在 est-ce que 后用陈述语序：où est-ce que tu vas", "h": "est-ce que 后不叠加代词倒装"},
+        {"match": "Qu'est-ce qui t'inquiète autant ?", "g": "int-qui-que-quoi", "y": "问物作主语日常用 qu'est-ce qui，后接动词"},
+        {"match": "De quoi avez-vous besoin ?", "g": "int-prep-and-quoi"},
+        {"match": "Auquel de ces projets participes-tu ?", "g": "int-lequel-contract", "z": "你参与这些项目中的哪一个？"},
+        {"match": "Puis-je vous emprunter votre stylo une minute ?", "g": "int-inv-je-puis"},
+        {"match": "Va-t-il pleuvoir cet après-midi ?", "g": "int-inv-t-euphonique"},
+        {"match": "Pourquoi Léa prend-elle le train de nuit ?", "g": "int-inv-noun-complex"},
+        {"match": "Votre sœur est-elle arrivée à l'heure ?", "g": "int-inv-noun-complex"},
+        {"match": "Ne lui en avez-vous pas parlé ?", "g": "int-inv-compound-neg"},
+        {"match": "Que ton père fait-il le week-end ?", "g": "int-que-vs-qui-noun-inv"},
+        {"match": "Qui ton père cherche-t-il dans la foule ?", "g": "int-que-vs-qui-noun-inv"},
+        {"match": "Que se passe-t-il dans ce quartier ?", "g": "int-inv-other-subjects"},
+        {"match": "Qu'est-ce qui t'arrive ? Tu as l'air épuisé.", "g": "int-qui-que-quoi"},
+        {"match": "Auquel de ces ateliers voulez-vous vous inscrire ?", "g": "int-lequel-contract"},
+        {"match": "Quelle belle surprise !", "g": "int-exclam-basic"},
+        {"match": "Que de temps perdu dans les embouteillages !", "g": "int-exclam-que-de"},
+        {"match": "Est-ce que il vient ce soir ?", "g": "int-three-registers"},
+        {"match": "Pourriez-vous répéter la question ?", "g": "int-three-registers"},
+        {"match": "Pardon, pourriez-vous répéter ?", "g": "int-three-registers"},
+        {"match": "Tu viens en train ou en bus ?", "g": "int-three-registers"},
+        {"match": "Tu connais déjà Léa, n'est-ce pas ?", "g": "int-three-registers"},
+        {"match": "Tu ne viens pas ? — Si, je viens !", "g": "int-neg-question-si"},
+        {"match": "Tu n'as pas faim ?", "g": "int-neg-question-si"},
+        {"match": "Va-t-il venir ? — Va-t'en sans lui !", "g": "int-inv-t-euphonique"},
+        {"match": "Qui a appelé la directrice ?", "g": "int-qui-que-quoi"},
+        {"match": "Que tu fais ce soir ?", "g": "int-qui-que-quoi"},
+        {"match": "Que lui as-tu dit ?", "g": "int-qui-que-quoi"},
+        {"match": "Qui est-ce que tu parles avec ?", "g": "int-prep-and-quoi"},
+        {"match": "Quoi de neuf cette semaine ?", "g": "int-prep-and-quoi"},
+        {"match": "Quelle est ton adresse ?", "g": "int-quel-lequel"},
+        {"match": "Dans quel quartier habitez-vous ?", "g": "int-quel-lequel"},
+        {"match": "Quels livres as-tu lus ?", "g": "int-quel-lequel"},
+        {"match": "Quels amis arrivent demain ?", "g": "int-quel-lequel"},
+        {"match": "Qui est-ce ? — C'est notre guide.", "g": "int-identity-questions"},
+        {"match": "À qui est ce vélo ? — À Paul.", "g": "int-identity-questions"},
+        {"match": "Qu'est-ce qu'un algorithme ?", "g": "int-identity-questions"},
+        {"match": "D'où vient ce train ? — De Dijon.", "g": "int-wh-adverbs"},
+        {"match": "Depuis quand habites-tu ici ? — Depuis mars.", "g": "int-wh-adverbs"},
+        {"match": "Combien des frères as-tu ?", "g": "int-wh-adverbs"},
+        {"match": "Des places ? Combien en veux-tu ?", "g": "int-wh-adverbs"},
+        {"match": "Combien de ces billets sont valables ?", "g": "int-wh-adverbs"},
+        {"match": "Je me demande s'il vienne demain.", "g": "int-indirect-q"},
+        {"match": "Je me demande s'il viendra demain.", "g": "int-indirect-q"},
+        {"match": "Léa a demandé : « Viendra-t-il ? »", "g": "int-indirect-q"},
+        {"match": "Où habite Léa ?", "g": "int-indirect-q"},
+        {"match": "Vient Paul ?", "g": "int-inv-noun-complex"},
+        {"match": "Où a acheté Marie ce livre ?", "g": "int-inv-noun-complex"},
+        {"match": "Pourquoi part votre frère ?", "g": "int-inv-noun-complex"},
+        {"match": "Quand ce musée sera-t-il ouvert au public ?", "g": "int-inv-noun-complex"},
+        {"match": "Où est-ce que ton frère habite ?", "g": "int-inv-noun-complex"},
+        {"match": "Où est Paul allé ?", "g": "int-inv-noun-simple"},
+        {"match": "Où ton frère habite-t-il ?", "g": "int-inv-noun-simple"},
+        {"match": "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ?", "g": "int-inv-noun-simple"},
+        {"match": "Quel train prend Léa ?", "g": "int-inv-noun-simple"},
+        {"match": "Qui cet homme est-il ?", "g": "int-que-vs-qui-noun-inv"},
+        {"match": "Qui sont ces gens ?", "g": "int-que-vs-qui-noun-inv"},
+        {"match": "Qui est-ce que ton père cherche ?", "g": "int-que-vs-qui-noun-inv"},
+        {"match": "Quel train dessert Lyon ?", "g": "int-wh-subject-order"},
+        {"match": "Qui vient au rendez-vous ?", "g": "int-wh-subject-order"},
+        {"match": "Cela vous convient-il ?", "g": "int-inv-other-subjects"},
+        {"match": "Y a-t-il un arrêt près d'ici ?", "g": "int-inv-other-subjects"},
+        {"match": "Quelqu'un a-t-il vu le dossier ?", "g": "int-inv-other-subjects"},
+        {"match": "Peut-on entrer ?", "g": "int-inv-other-subjects"},
+        {"match": "Vous êtes-vous déjà inscrits ?", "g": "int-inv-compound-neg"},
+        {"match": "Peux-tu me le montrer ?", "g": "int-inv-compound-neg"},
+        {"match": "Pourrais-je vous accompagner ?", "g": "int-inv-je-puis"},
+        {"match": "Que dois-je préparer ?", "g": "int-inv-je-puis"},
+        {"match": "Je cours trop vite ?", "g": "int-inv-je-puis"},
+        {"match": "Lequel d'entre vous veut commencer ?", "g": "int-lequel-contract"},
+        {"match": "Je ne sais pas quoi faire.", "g": "int-infinitive-q"},
+        {"match": "Où aller après la fermeture ? — À la gare.", "g": "int-infinitive-q"},
+        {"match": "Et si nous prenions le train ?", "g": "int-infinitive-q"},
+        {"match": "Je me demande où Paul habite-t-il.", "g": "int-indirect-noun-inv"},
+        {"match": "Je me demande si est venue sa sœur.", "g": "int-indirect-noun-inv"},
+        {"match": "Savez-vous à quelle heure ouvre la bibliothèque ?", "g": "int-indirect-noun-inv"},
+        {"match": "Je sais où Marie a acheté ce livre.", "g": "int-indirect-noun-inv"},
+        {"match": "Je sais pourquoi le guide part demain.", "g": "int-indirect-noun-inv"},
+        {"match": "Comme grand il est !", "g": "int-exclam-basic"},
+        {"match": "Elle chante si bien !", "g": "int-exclam-basic"},
+        {"match": "— Est-il distrait !", "g": "int-exclam-que-de"},
+        {"match": "Parlé-je trop vite ?", "g": "int-literary-je-accent"},
+        {"match": "Était-ce vraiment nécessaire ?", "g": "int-literary-fixed-questions"},
+        {"match": "À quoi bon continuer ?", "g": "int-literary-fixed-questions"},
+        {"match": "Vous avez réservé pour ce soir ?", "g": "int-three-registers"},
+        {"match": "Qu'as-tu décidé ?", "g": "int-qui-que-quoi"},
+        {"match": "Dis-moi de qui elle parle.", "g": "int-indirect-q"}
+      ],
+      "related": [
+        "relatifs",
+        "relatifs-composes",
+        "discours-indirect",
+        "verbes-prep",
+        "negation",
+        "registre-inversion",
+        "accord-pp",
+        "hypothese-systeme",
+        "cest-ilest"
       ]
     },
     "restriction": {

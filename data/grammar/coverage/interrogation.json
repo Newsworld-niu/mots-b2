@@ -1,0 +1,4831 @@
+{
+  "point": "interrogation",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "q-three-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "同一问题可用升调、est-ce que 或代词倒装表达。",
+      "cue": "三种常见语体",
+      "examples": [
+        "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?"
+      ],
+      "drills": [
+        {
+          "s": "Vous partez quand en stage ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I01",
+        "A-01",
+        "A-02"
+      ],
+      "cross": {
+        "topic": "question-registers",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-three-registers"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-register-upgrade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q-registers-not-politeness",
+      "kind": "register",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "升调问句也可配合 vous 礼貌地询问。",
+      "cue": "礼貌与否",
+      "examples": [
+        "Vous avez réservé ?"
+      ],
+      "drills": [
+        {
+          "s": "Vous avez réservé pour ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I01"
+      ],
+      "cross": {
+        "topic": "register-levels",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-register-upgrade"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-three-registers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q-est-ce-que-no-inversion",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "est-ce que 后不再叠加代词倒装。",
+      "cue": "代词倒装",
+      "examples": [
+        "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?"
+      ],
+      "wrong": [
+        "Où est-ce que vas-tu ?"
+      ],
+      "drills": [
+        {
+          "s": "Comment est-ce que pouvez-vous rester aussi calme ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I02",
+        "A-03"
+      ]
+    },
+    {
+      "id": "q-est-ce-que-elision",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "est-ce que 在元音开头的 il 等前面省音。",
+      "cue": "元音前",
+      "examples": [
+        "{k:Est-ce qu'}elles habitent toujours à Lyon ?"
+      ],
+      "wrong": [
+        "Est-ce que il vient ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Est-ce que il vient ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "q-nest-ce-pas",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "用 n'est-ce pas 邀请听者确认。",
+      "cue": "寻求对方确认",
+      "examples": [
+        "Vous êtes d'accord, {k:n'est-ce pas} ?"
+      ],
+      "drills": [
+        {
+          "s": "Tu connais déjà Léa, n'est-ce pas ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I03",
+        "A-06"
+      ]
+    },
+    {
+      "id": "q-spoken-tags",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-three-registers",
+      "claim": "熟人口语用 non、hein 等附加语征求确认。",
+      "cue": "句尾",
+      "examples": [
+        "Tu viens en train ou en bus ? / Tu viens en train, non ? / Tu viens, hein ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I03",
+        "F-I05"
+      ]
+    },
+    {
+      "id": "q-alternative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "选择问用 ou 连接备选项。",
+      "cue": "给出选项",
+      "examples": [
+        "Tu viens en train ou en bus ? / Tu viens en train, non ? / Tu viens, hein ?"
+      ],
+      "drills": [
+        {
+          "s": "Tu viens en train ou en bus ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-04",
+        "F-I05"
+      ]
+    },
+    {
+      "id": "q-spoken-wh-in-situ",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "int-three-registers",
+      "claim": "熟人对话可把疑问词放到句末。",
+      "cue": "疑问词留在句末",
+      "examples": [
+        "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?"
+      ],
+      "drills": [
+        {
+          "s": "Vous partez quand en stage ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I08",
+        "A-08"
+      ]
+    },
+    {
+      "id": "q-echo-deja",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-three-registers",
+      "claim": "用 déjà 回问一度知道的信息。",
+      "cue": "提醒对方",
+      "examples": [
+        "Tu pars quand, déjà ? — Vendredi. — Où ça ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "q-polite-conditional",
+      "kind": "register",
+      "strength": "must",
+      "rule": "int-three-registers",
+      "claim": "用礼貌条件式向对方提出请求。",
+      "cue": "礼貌条件式",
+      "examples": [
+        "Pardon ? Pourriez-vous répéter la question ?"
+      ],
+      "drills": [
+        {
+          "s": "Pourriez-vous répéter la question ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I10"
+      ],
+      "cross": {
+        "topic": "polite-conditional",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-register-upgrade"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-three-registers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q-repeat-request",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "int-three-registers",
+      "claim": "没听清时优先用 Pardon 或 Comment 请求重复。",
+      "cue": "没听清",
+      "examples": [
+        "Pardon ? Pourriez-vous répéter la question ?"
+      ],
+      "drills": [
+        {
+          "s": "Pardon, pourriez-vous répéter ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-05"
+      ]
+    },
+    {
+      "id": "q-ou-ca",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-three-registers",
+      "claim": "口语 où ça 可接续对方的话追问地点。",
+      "cue": "追问",
+      "examples": [
+        "Tu pars quand, déjà ? — Vendredi. — Où ça ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-06"
+      ]
+    },
+    {
+      "id": "q-typography-space",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-three-registers",
+      "claim": "问号前的空格随地区排印惯例变化。",
+      "cue": "排印",
+      "examples": [
+        "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I09",
+        "A-10"
+      ]
+    },
+    {
+      "id": "neg-q-si-answer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-neg-question-si",
+      "claim": "si 反驳否定，non 可确认否定。",
+      "cue": "反驳否定",
+      "examples": [
+        "Tu n'as pas faim ? — Si, j'ai faim. / Non, je n'ai pas faim."
+      ],
+      "drills": [
+        {
+          "s": "Tu ne viens pas ? — Si, je viens !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I04",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "neg-question-si",
+        "owner": {
+          "point": "negation",
+          "rule": "neg-replies-si-nonplus"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-neg-question-si"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inv-hyphen",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-t-euphonique",
+      "claim": "倒装代词与动词之间用连字符。",
+      "cue": "连字符",
+      "examples": [
+        "Votre fils {v:attend-il} le bus devant l'école ?"
+      ],
+      "drills": [
+        {
+          "s": "Votre fils attend-il le bus devant l'école ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I11",
+        "A-42"
+      ]
+    },
+    {
+      "id": "inv-t-euphonic",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-t-euphonique",
+      "claim": "动词末尾拼写与后接代词决定是否补 t。",
+      "cue": "中间必须加补音",
+      "examples": [
+        "Ton frère {v:parle-t-il} espagnol ?"
+      ],
+      "wrong": [
+        "Parle-il français ?"
+      ],
+      "drills": [
+        {
+          "s": "Ton frère parle-t-il espagnol ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I12",
+        "A-42"
+      ],
+      "cross": {
+        "topic": "t-euphonique",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-t-euphonique"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-t-euphonique"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inv-t-vs-va-ten",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "int-inv-t-euphonique",
+      "claim": "辨别倒装补音与命令式 t' 的省音。",
+      "cue": "命令式",
+      "examples": [
+        "Va-t-il rentrer ? / Va-t'en !"
+      ],
+      "drills": [
+        {
+          "s": "Va-t-il venir ? — Va-t'en sans lui !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I13",
+        "A-43"
+      ]
+    },
+    {
+      "id": "qui-subject",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "问人的主语用 qui 或 qui est-ce qui。",
+      "cue": "问人作主语",
+      "examples": [
+        "Qui a appelé ? / Qu'as-tu répondu ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui a appelé la directrice ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I37",
+        "A-11"
+      ]
+    },
+    {
+      "id": "qui-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "问人的宾语可用 qui est-ce que。",
+      "cue": "作直接宾语",
+      "examples": [
+        "{c:Qui est-ce que} tu as invité à ta fête ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui est-ce que tu as invité à ta fête ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I38",
+        "A-12"
+      ]
+    },
+    {
+      "id": "que-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "问物作直宾用 que 加倒装或 qu'est-ce que。",
+      "cue": "问物作直接宾语",
+      "examples": [
+        "{c:Que} fais-tu ce soir ? / {c:Qu'est-ce que} tu fais ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Que fais-tu ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I39",
+        "A-14"
+      ]
+    },
+    {
+      "id": "quest-ce-qui-subject",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "问物作主语时，qu'est-ce qui 末尾用 qui。",
+      "cue": "问物作主语",
+      "examples": [
+        "{c:Qu'est-ce qui} se passe ici ?"
+      ],
+      "wrong": [
+        "Qu'est-ce que se passe ici ?",
+        "Qu'est-ce que se passe ?"
+      ],
+      "drills": [
+        {
+          "s": "Qu'est-ce que te dérange dans cette proposition ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I40",
+        "A-13"
+      ]
+    },
+    {
+      "id": "que-elides-qui-not",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "que 在元音前省音，qui 保留。",
+      "cue": "元音省音",
+      "examples": [
+        "Qui a appelé ? / Qu'as-tu répondu ?"
+      ],
+      "drills": [
+        {
+          "s": "Qu'as-tu décidé ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I41"
+      ]
+    },
+    {
+      "id": "que-position",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "直宾 que 在句首可与动词隔着宾语代词或 ne。",
+      "cue": "宾语代词",
+      "examples": [
+        "Que lui as-tu dit ?"
+      ],
+      "wrong": [
+        "Que tu fais ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Que tu fais ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I42",
+        "A-14"
+      ]
+    },
+    {
+      "id": "prep-qui-quoi",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-prep-and-quoi",
+      "claim": "介词后泛问事物时用 quoi，问人用 qui。",
+      "cue": "重读形式",
+      "examples": [
+        "{p:À} {c:qui} parles-tu ? {p:De} {c:quoi} parlez-vous ?"
+      ],
+      "wrong": [
+        "Tu penses à que ?"
+      ],
+      "drills": [
+        {
+          "s": "De quoi parlez-vous ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I43",
+        "A-16"
+      ]
+    },
+    {
+      "id": "prep-not-stranded",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-prep-and-quoi",
+      "claim": "介词须与疑问代词一起移动或一起留在原位。",
+      "cue": "介词单独",
+      "examples": [
+        "Avec qui est-ce que tu parles ? / Tu parles avec qui ?"
+      ],
+      "wrong": [
+        "Qui est-ce que tu parles avec ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui est-ce que tu parles avec ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I44",
+        "A-16"
+      ]
+    },
+    {
+      "id": "quoi-in-situ",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "int-prep-and-quoi",
+      "claim": "会话中，重读的 quoi 可放在句末。",
+      "cue": "句末",
+      "examples": [
+        "Tu fais {c:quoi} ce week-end ?"
+      ],
+      "drills": [
+        {
+          "s": "Tu fais quoi ce week-end ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I45",
+        "A-15"
+      ]
+    },
+    {
+      "id": "quoi-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-prep-and-quoi",
+      "claim": "quoi de 后接阳性单数形容词。",
+      "cue": "阳性单数形容词",
+      "examples": [
+        "{c:Quoi} de neuf depuis la semaine dernière ?"
+      ],
+      "drills": [
+        {
+          "s": "Quoi de neuf cette semaine ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I46"
+      ]
+    },
+    {
+      "id": "quel-agreement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "限定词 quel 与被修饰的名词性数一致。",
+      "cue": "性数配合",
+      "examples": [
+        "{a:Quels} documents devons-nous fournir ?"
+      ],
+      "drills": [
+        {
+          "s": "Quels documents devons-nous fournir pour l'inscription ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I51",
+        "A-17"
+      ]
+    },
+    {
+      "id": "quel-attribute",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "quel 作 être 的表语时仍与后面的名词配合。",
+      "cue": "前作表语",
+      "examples": [
+        "{a:Quelle} est votre adresse ?"
+      ],
+      "drills": [
+        {
+          "s": "Quelle est ton adresse ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I52",
+        "A-20",
+        "A-38"
+      ]
+    },
+    {
+      "id": "prep-quel",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "有介词时，quel 与它限定的名词一起作补语。",
+      "cue": "介词引出",
+      "examples": [
+        "Dans quel quartier habites-tu ?"
+      ],
+      "drills": [
+        {
+          "s": "Dans quel quartier habitez-vous ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I53"
+      ]
+    },
+    {
+      "id": "lequel-replaces",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "lequel 在已知选择范围内指代名词。",
+      "cue": "已知范围",
+      "examples": [
+        "Il y a deux menus : {c:lequel} choisissez-vous ?"
+      ],
+      "drills": [
+        {
+          "s": "Il y a deux menus : lequel choisissez-vous ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I54",
+        "A-18"
+      ]
+    },
+    {
+      "id": "lequel-no-noun",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "lequel 已代替名词，后面不能再直接接被代替的名词。",
+      "cue": "替代名词",
+      "examples": [
+        "Il y a deux menus : {c:lequel} choisissez-vous ?"
+      ],
+      "wrong": [
+        "Lequel livre veux-tu ?"
+      ],
+      "drills": [
+        {
+          "s": "Lequel formulaire devez-vous remplir pour cette démarche ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I54"
+      ]
+    },
+    {
+      "id": "quel-liaison",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "复数 quels amis 与单数 quel ami 的连读不同。",
+      "cue": "读音区分",
+      "examples": [
+        "Quel ami vient ? / Quels amis viennent ?"
+      ],
+      "drills": [
+        {
+          "s": "Quels amis arrivent demain ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I57"
+      ]
+    },
+    {
+      "id": "pp-agreement-fronted-cod",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-quel-lequel",
+      "claim": "avoir 的过去分词与前置疑问直宾配合。",
+      "cue": "过去分词",
+      "examples": [
+        "Quels livres as-tu lus ?"
+      ],
+      "drills": [
+        {
+          "s": "Quels livres as-tu lus ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I58",
+        "A-24"
+      ],
+      "cross": {
+        "topic": "pp-agreement-fronted-cod",
+        "owner": {
+          "point": "accord-pp",
+          "rule": "pp-avoir-cod"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-quel-lequel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "identity-qui-est-ce",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-identity-questions",
+      "claim": "询问人的身份可用 Qui est-ce。",
+      "cue": "辨认人",
+      "examples": [
+        "Qui est-ce ? — C'est Léa."
+      ],
+      "drills": [
+        {
+          "s": "Qui est-ce ? — C'est notre guide."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I47"
+      ],
+      "cross": {
+        "topic": "identity-questions",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-identity-questions"
+        },
+        "peers": [
+          {
+            "point": "cest-ilest",
+            "rule": "ci-questions-singular"
+          }
+        ]
+      }
+    },
+    {
+      "id": "definition-quest-ce-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-identity-questions",
+      "claim": "询问概念定义用 Qu'est-ce que 加名词。",
+      "cue": "问概念的定义",
+      "examples": [
+        "Qu'est-ce qu'un algorithme ? / Qu'est-ce que c'est ?"
+      ],
+      "drills": [
+        {
+          "s": "Qu'est-ce qu'un algorithme ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I47"
+      ]
+    },
+    {
+      "id": "a-qui-est",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-identity-questions",
+      "claim": "à qui est 用于询问某物属于谁。",
+      "cue": "问物品归谁",
+      "examples": [
+        "À qui est ce vélo ?"
+      ],
+      "drills": [
+        {
+          "s": "À qui est ce vélo ? — À Paul."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I48",
+        "A-23"
+      ]
+    },
+    {
+      "id": "wh-adverbs-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-wh-adverbs",
+      "claim": "où、quand、comment 分别询问地点、时间和方式。",
+      "cue": "地点、时间、方式",
+      "examples": [
+        "Où vas-tu ? / Quand pars-tu ? / Comment voyages-tu ?"
+      ],
+      "drills": [
+        {
+          "s": "D'où vient ce train ? — De Dijon."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I06"
+      ]
+    },
+    {
+      "id": "wh-prep-fronted",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-wh-adverbs",
+      "claim": "询问来源或起始时间时，把介词和疑问副词一起前置。",
+      "cue": "介词连同疑问副词",
+      "examples": [
+        "D'où viens-tu ? / Depuis quand habites-tu ici ?"
+      ],
+      "drills": [
+        {
+          "s": "Depuis quand habites-tu ici ? — Depuis mars."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I06"
+      ]
+    },
+    {
+      "id": "combien-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-wh-adverbs",
+      "claim": "泛问个数用 combien de 加无冠词名词。",
+      "cue": "开放数量",
+      "examples": [
+        "Combien de frères as-tu ? / Combien as-tu de frères ?"
+      ],
+      "wrong": [
+        "Combien des frères as-tu ?"
+      ],
+      "drills": [
+        {
+          "s": "Combien des frères as-tu ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I07",
+        "A-21"
+      ]
+    },
+    {
+      "id": "combien-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-wh-adverbs",
+      "claim": "数量表达中 en 可回指名词，放在支配它的动词前。",
+      "cue": "支配它的动词前",
+      "examples": [
+        "Combien en veux-tu ?"
+      ],
+      "drills": [
+        {
+          "s": "Des places ? Combien en veux-tu ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I07",
+        "A-21"
+      ]
+    },
+    {
+      "id": "combien-de-ces",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "int-wh-adverbs",
+      "claim": "combien de ces 指从已知集合中取多少。",
+      "cue": "已知集合",
+      "examples": [
+        "Combien de ces billets sont valables ?"
+      ],
+      "drills": [
+        {
+          "s": "Combien de ces billets sont valables ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-22"
+      ]
+    },
+    {
+      "id": "combien-split",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-wh-adverbs",
+      "claim": "数量词与 de 加名词有时分处动词两侧。",
+      "cue": "分开放置",
+      "examples": [
+        "Combien de frères as-tu ? / Combien as-tu de frères ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-04"
+      ]
+    },
+    {
+      "id": "indirect-si",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "嵌入是非问用 si 引出。",
+      "cue": "一般疑问",
+      "examples": [
+        "Je me demande {k:s'}il viendra à notre dîner demain."
+      ],
+      "drills": [
+        {
+          "s": "Je me demande s'il viendra à notre dîner demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I59",
+        "A-51"
+      ]
+    },
+    {
+      "id": "indirect-si-elle",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "si 在 il 前省音，在 elle 前保留。",
+      "cue": "在 elle 前保留",
+      "examples": [
+        "Je me demande si elle viendra. / Savez-vous si elle viendra ?"
+      ],
+      "drills": [
+        {
+          "s": "Je ne sais pas si elle a déjà lu votre message."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I59",
+        "A-52"
+      ]
+    },
+    {
+      "id": "indirect-ce-qui-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "问物时按从句成分选择 ce qui 或 ce que。",
+      "cue": "主语和宾语",
+      "examples": [
+        "Je sais ce qui manque. / Je sais ce que tu veux."
+      ],
+      "drills": [
+        {
+          "s": "Dis-moi ce qui s'est passé pendant mon absence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I60",
+        "A-53"
+      ]
+    },
+    {
+      "id": "indirect-keep-wh",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "间接问保留 où、quand 以及介词加疑问词等。",
+      "cue": "原样保留",
+      "examples": [
+        "Dis-moi de qui elle parle."
+      ],
+      "drills": [
+        {
+          "s": "Dis-moi de qui elle parle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I61",
+        "A-54"
+      ]
+    },
+    {
+      "id": "indirect-no-est-ce-que",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "间接问句需去掉 est-ce que。",
+      "cue": "去掉",
+      "examples": [
+        "Je ne sais pas {c:ce qu'}il veut exactement."
+      ],
+      "wrong": [
+        "Je ne sais pas qu'est-ce qu'il veut."
+      ],
+      "drills": [
+        {
+          "s": "Elle m'a demandé qu'est-ce que je faisais pendant les vacances."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I62"
+      ]
+    },
+    {
+      "id": "indirect-pronoun-order",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "嵌入问句中，代词主语在动词前。",
+      "cue": "保持陈述语序",
+      "examples": [
+        "Sais-tu {c:où} elle habite maintenant ?"
+      ],
+      "wrong": [
+        "où habite-t-elle"
+      ],
+      "drills": [
+        {
+          "s": "Sais-tu où elle habite maintenant ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I63",
+        "A-55"
+      ]
+    },
+    {
+      "id": "indirect-punctuation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "句号或问号由主句是否发问决定。",
+      "cue": "句末标点",
+      "examples": [
+        "Je me demande si elle viendra. / Savez-vous si elle viendra ?"
+      ],
+      "drills": [
+        {
+          "s": "Où habite Léa ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I66",
+        "A-09",
+        "A-56"
+      ]
+    },
+    {
+      "id": "indirect-si-future",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "表示是否的 si 可接将来时，与条件句用法有别。",
+      "cue": "将来时",
+      "examples": [
+        "Je me demande {k:s'}il viendra à notre dîner demain."
+      ],
+      "drills": [
+        {
+          "s": "Je me demande s'il viendra à notre dîner demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I67",
+        "O-08"
+      ],
+      "cross": {
+        "topic": "indirect-si-future",
+        "owner": {
+          "point": "hypothese-systeme",
+          "rule": "hyp-si-indirect-q"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-indirect-q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indirect-no-subjunctive",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "si 引出的事实性疑问使用直陈式。",
+      "cue": "询问事实",
+      "examples": [
+        "Je me demande {k:s'}il viendra à notre dîner demain."
+      ],
+      "wrong": [
+        "Je me demande s'il vienne demain."
+      ],
+      "drills": [
+        {
+          "s": "Je me demande s'il vienne demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-07"
+      ]
+    },
+    {
+      "id": "indirect-tense-sequence",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-q",
+      "claim": "过去主句转述当时的将来时可用条件式。",
+      "cue": "从过去看将来",
+      "examples": [
+        "Il a demandé si elle viendrait."
+      ],
+      "drills": [
+        {
+          "s": "Léa a demandé : « Viendra-t-il ? »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I68"
+      ],
+      "cross": {
+        "topic": "indirect-tense-sequence",
+        "owner": {
+          "point": "discours-indirect",
+          "rule": "di-questions-si-ce"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-indirect-q"
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-inv-yes-no",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-noun-complex",
+      "claim": "当代标准语的名词主语是非问选倒装时须用复合倒装。",
+      "cue": "是非问",
+      "examples": [
+        "Votre voisin {v:a-t-il} déjà vendu son appartement ?"
+      ],
+      "wrong": [
+        "Vient Paul ?"
+      ],
+      "drills": [
+        {
+          "s": "Vient Paul ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I23",
+        "A-26"
+      ]
+    },
+    {
+      "id": "noun-inv-pourquoi",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-noun-complex",
+      "claim": "当代标准语的 pourquoi 原因问用复合倒装；文学后置可识别。",
+      "cue": "pourquoi 问句",
+      "examples": [
+        "Pourquoi Léa {v:prend-elle} le train de nuit ?"
+      ],
+      "wrong": [
+        "Pourquoi part votre frère ?"
+      ],
+      "drills": [
+        {
+          "s": "Pourquoi part votre frère ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I24",
+        "A-27"
+      ]
+    },
+    {
+      "id": "noun-inv-direct-object",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-noun-complex",
+      "claim": "动词后有未被提问的直宾名词时须用复合倒装。",
+      "cue": "直接宾语",
+      "examples": [
+        "Où Marie {v:a-t-elle} acheté ce livre ?"
+      ],
+      "wrong": [
+        "Où a acheté Marie ce livre ?"
+      ],
+      "drills": [
+        {
+          "s": "Où a acheté Marie ce livre ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I25",
+        "A-28"
+      ]
+    },
+    {
+      "id": "noun-inv-attribute",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-noun-complex",
+      "claim": "动词带后置表语时推荐复合倒装，简单倒装也会读到。",
+      "cue": "表语",
+      "examples": [
+        "Quand le musée {v:sera-t-il} ouvert au public ?"
+      ],
+      "drills": [
+        {
+          "s": "Quand ce musée sera-t-il ouvert au public ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "other",
+          "title": "Université de Neuchâtel · G. Zumwald",
+          "topic": "部分疑问句中名词主语后置的条件",
+          "status": "unchecked",
+          "url": "https://libra.unine.ch/server/api/core/bitstreams/bdf967b4-45f9-49ae-8d69-d22f24aeb34e/content"
+        }
+      ],
+      "from": [
+        "F-I26",
+        "A-37"
+      ]
+    },
+    {
+      "id": "noun-inv-when-unsure",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "int-inv-noun-complex",
+      "claim": "拿不准名词能否后置时可用 est-ce que 加陈述语序。",
+      "cue": "拿不准",
+      "examples": [
+        "Où est-ce que ton frère habite ?"
+      ],
+      "drills": [
+        {
+          "s": "Où est-ce que ton frère habite ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I36",
+        "A-39"
+      ]
+    },
+    {
+      "id": "noun-inv-anaphoric-pronoun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-noun-complex",
+      "claim": "倒装代词随前面的名词主语配合。",
+      "cue": "同性数",
+      "examples": [
+        "Les voisines {v:sont-elles} déjà parties ?"
+      ],
+      "drills": [
+        {
+          "s": "Votre sœur est-elle arrivée à l'heure ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-26"
+      ],
+      "cross": {
+        "topic": "noun-complex-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-noun-complex"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-compound-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "noun-simple-no-complement",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-noun-simple",
+      "claim": "无后续补足成分时，两种倒装都可，短问句常用简单倒装。",
+      "cue": "两种都对",
+      "examples": [
+        "Où {v:habite} ton frère ?"
+      ],
+      "drills": [
+        {
+          "s": "Où ton frère habite-t-il ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "other",
+          "title": "Université de Neuchâtel · G. Zumwald",
+          "topic": "部分疑问句中名词主语后置的条件",
+          "status": "unchecked",
+          "url": "https://libra.unine.ch/server/api/core/bitstreams/bdf967b4-45f9-49ae-8d69-d22f24aeb34e/content"
+        }
+      ],
+      "from": [
+        "F-I28",
+        "A-34",
+        "A-39"
+      ]
+    },
+    {
+      "id": "noun-simple-other-complements",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-noun-simple",
+      "claim": "间宾或状语可能造成修饰歧义，推荐复合倒装。",
+      "cue": "歧义",
+      "examples": [
+        "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ? / Avec qui partira le directeur de l'agence pour les États-Unis ?"
+      ],
+      "drills": [
+        {
+          "s": "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "other",
+          "title": "Université de Neuchâtel · G. Zumwald",
+          "topic": "部分疑问句中名词主语后置的条件",
+          "status": "unchecked",
+          "url": "https://libra.unine.ch/server/api/core/bitstreams/bdf967b4-45f9-49ae-8d69-d22f24aeb34e/content"
+        }
+      ],
+      "from": [
+        "F-I27",
+        "A-35",
+        "A-36"
+      ]
+    },
+    {
+      "id": "noun-simple-after-participle",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-noun-simple",
+      "claim": "简单倒装时名词须在助动词和过去分词之后。",
+      "cue": "整个动词组之后",
+      "examples": [
+        "Où est allé Paul ? / Où Paul est-il allé ?"
+      ],
+      "wrong": [
+        "Où est Paul allé ?"
+      ],
+      "drills": [
+        {
+          "s": "Où est Paul allé ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "other",
+          "title": "Université de Neuchâtel · G. Zumwald",
+          "topic": "部分疑问句中名词主语后置的条件",
+          "status": "unchecked",
+          "url": "https://libra.unine.ch/server/api/core/bitstreams/bdf967b4-45f9-49ae-8d69-d22f24aeb34e/content"
+        }
+      ],
+      "from": [
+        "F-I29",
+        "A-32"
+      ]
+    },
+    {
+      "id": "noun-simple-quel-object",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-noun-simple",
+      "claim": "作宾语的 quel 名词短语前置后，可用名词主语简单倒装。",
+      "cue": "作宾语的 quel + 名词",
+      "examples": [
+        "Quel train {v:prend} Léa ? / Quel train {v:dessert} Lyon ?"
+      ],
+      "drills": [
+        {
+          "s": "Quel train prend Léa ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "other",
+          "title": "Université de Neuchâtel · G. Zumwald",
+          "topic": "部分疑问句中名词主语后置的条件",
+          "status": "unchecked",
+          "url": "https://libra.unine.ch/server/api/core/bitstreams/bdf967b4-45f9-49ae-8d69-d22f24aeb34e/content"
+        }
+      ],
+      "from": [
+        "A-30"
+      ]
+    },
+    {
+      "id": "noun-after-est-ce-que",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-inv-noun-simple",
+      "claim": "est-ce que 后有时可见名词主语后置。",
+      "cue": "est-ce que 后",
+      "examples": [
+        "Qu'est-ce que dit le professeur ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I36"
+      ]
+    },
+    {
+      "id": "que-object-simple-only",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-que-vs-qui-noun-inv",
+      "claim": "que 作直宾或表语时，名词主语倒装须用简单倒装。",
+      "cue": "只能简单倒装",
+      "examples": [
+        "{c:Que} fait ton père le week-end ?"
+      ],
+      "wrong": [
+        "Que ton père fait-il ?"
+      ],
+      "drills": [
+        {
+          "s": "Que ton père fait-il le week-end ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I30",
+        "A-29"
+      ]
+    },
+    {
+      "id": "qui-quel-attribute-simple-only",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-que-vs-qui-noun-inv",
+      "claim": "qui 或 quel 作表语而主语是名词时用简单倒装。",
+      "cue": "作表语",
+      "examples": [
+        "Que devient Paul ? / Quel est son nom ?",
+        "Qui est cet homme ? / Qui sont ces gens ?"
+      ],
+      "wrong": [
+        "Qui cet homme est-il ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui cet homme est-il ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I31",
+        "A-38"
+      ]
+    },
+    {
+      "id": "qui-attribute-agreement",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-que-vs-qui-noun-inv",
+      "claim": "疑问表语不决定动词的数，动词随真正的主语变化。",
+      "cue": "真正的主语",
+      "examples": [
+        "Qui est cet homme ? / Qui sont ces gens ?"
+      ],
+      "wrong": [
+        "Qui est ces gens ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui sont ces gens ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "qui-object-ambiguity",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-que-vs-qui-noun-inv",
+      "claim": "qui 问直宾时可用复合倒装或 est-ce que 消除主宾歧义。",
+      "cue": "读成",
+      "examples": [
+        "Qui est-ce que ton père cherche ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui est-ce que ton père cherche ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I32",
+        "A-33"
+      ]
+    },
+    {
+      "id": "wh-subject-no-inversion",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-wh-subject-order",
+      "claim": "疑问成分作主语时直接接谓语。",
+      "cue": "直接接谓语",
+      "examples": [
+        "Quel train dessert Lyon ? / Qui vient ?"
+      ],
+      "drills": [
+        {
+          "s": "Quel train dessert Lyon ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I33",
+        "A-31"
+      ]
+    },
+    {
+      "id": "wh-subject-resumptive",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-wh-subject-order",
+      "claim": "数量问句有时用复指，不把这种书面形式判错。",
+      "cue": "数量问句",
+      "examples": [
+        "Combien de personnes sont-elles venues ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I33"
+      ]
+    },
+    {
+      "id": "inv-ce-on",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-other-subjects",
+      "claim": "ce、on 能直接与动词倒装。",
+      "cue": "直接与动词倒装",
+      "examples": [
+        "Est-ce vrai ? / Peut-on entrer ?"
+      ],
+      "drills": [
+        {
+          "s": "Peut-on entrer ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I22",
+        "A-41"
+      ]
+    },
+    {
+      "id": "inv-cela-quelquun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-other-subjects",
+      "claim": "cela、quelqu'un 留在动词前，用 il 复指。",
+      "cue": "用 il 复指",
+      "examples": [
+        "Cela vous convient-il ? / Quelqu'un a-t-il appelé ?"
+      ],
+      "drills": [
+        {
+          "s": "Cela vous convient-il ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I34",
+        "A-41"
+      ]
+    },
+    {
+      "id": "que-impersonal",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-other-subjects",
+      "claim": "询问事件可用正式的无人称倒装 Que se passe-t-il。",
+      "cue": "无人称",
+      "examples": [
+        "{c:Que} se passe-t-il dans ce quartier ?"
+      ],
+      "drills": [
+        {
+          "s": "Que se passe-t-il dans ce quartier ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I35",
+        "A-40"
+      ]
+    },
+    {
+      "id": "y-a-t-il",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-other-subjects",
+      "claim": "无人称结构 il y a 倒装为 y a-t-il。",
+      "cue": "问有没有",
+      "examples": [
+        "Y a-t-il une gare ici ? / N'y a-t-il pas de bus ?"
+      ],
+      "drills": [
+        {
+          "s": "Y a-t-il un arrêt près d'ici ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "inv-compound-aux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-compound-neg",
+      "claim": "复合时态中，主语代词与助动词倒装。",
+      "cue": "只把助动词",
+      "examples": [
+        "{v:Avez-vous} réservé une table pour ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Avez-vous réservé une table pour ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I14",
+        "A-44"
+      ],
+      "cross": {
+        "topic": "compound-tense-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-compound-neg"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-compound-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inv-neg-clitic-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-compound-neg",
+      "claim": "否定包住宾语代词、助动词和主语代词。",
+      "cue": "整体包住",
+      "examples": [
+        "{k:Ne} lui en {v:avez-vous} {k:pas} parlé ?"
+      ],
+      "drills": [
+        {
+          "s": "Ne lui en avez-vous pas parlé ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I15",
+        "A-45"
+      ],
+      "cross": {
+        "topic": "inversion-neg-clitics",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-compound-neg"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-inv-neg-clitics"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inv-pronominal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-compound-neg",
+      "claim": "代动词倒装时自反代词仍在助动词前。",
+      "cue": "自反代词",
+      "examples": [
+        "Vous êtes-vous inscrits ?"
+      ],
+      "drills": [
+        {
+          "s": "Vous êtes-vous déjà inscrits ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I16",
+        "A-46"
+      ]
+    },
+    {
+      "id": "inv-modal-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-compound-neg",
+      "claim": "情态动词倒装时，不定式的宾语代词仍放在不定式前。",
+      "cue": "不定式前",
+      "examples": [
+        "Peux-tu me le montrer ?"
+      ],
+      "drills": [
+        {
+          "s": "Peux-tu me le montrer ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I17",
+        "A-47"
+      ]
+    },
+    {
+      "id": "je-puis",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-je-puis",
+      "claim": "pouvoir 的 je 现在时倒装写作 puis-je。",
+      "cue": "特殊形式",
+      "examples": [
+        "{v:Puis-je} vous emprunter votre stylo une minute ?"
+      ],
+      "wrong": [
+        "Peux-je vous poser une question ?",
+        "Peux-je"
+      ],
+      "drills": [
+        {
+          "s": "Puis-je vous emprunter votre stylo une minute ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I18",
+        "A-48"
+      ],
+      "cross": {
+        "topic": "je-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-je-puis"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-je-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "je-inv-limited-forms",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-je-puis",
+      "claim": "je 的现在时倒装集中在一些高频形式。",
+      "cue": "高频单音节形式",
+      "examples": [
+        "Que {v:dois-je} faire maintenant ?"
+      ],
+      "drills": [
+        {
+          "s": "Que dois-je préparer ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I19"
+      ]
+    },
+    {
+      "id": "je-inv-avoid",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-inv-je-puis",
+      "claim": "现代语中不自然的 je 现在时倒装可改用 est-ce que。",
+      "cue": "其他动词",
+      "examples": [
+        "Est-ce que je cours trop vite ?"
+      ],
+      "wrong": [
+        "cours-je",
+        "mens-je",
+        "prends-je"
+      ],
+      "drills": [
+        {
+          "s": "Je cours trop vite ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I19",
+        "A-50"
+      ]
+    },
+    {
+      "id": "je-inv-conditional",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-je-puis",
+      "claim": "礼貌请求常用条件式 je 倒装。",
+      "cue": "条件式",
+      "examples": [
+        "{v:Pourrais-je} vous poser une question ?"
+      ],
+      "drills": [
+        {
+          "s": "Pourrais-je vous accompagner ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I20",
+        "A-50"
+      ]
+    },
+    {
+      "id": "lequel-contraction",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-lequel-contract",
+      "claim": "lequel 与 à、de 缩合时，阴性单数保留 à laquelle、de laquelle。",
+      "cue": "阴性单数",
+      "examples": [
+        "Nous proposons deux formations : {p:à} {c:laquelle} souhaitez-vous vous inscrire ?"
+      ],
+      "drills": [
+        {
+          "s": "Nous proposons deux formations cet automne : à laquelle souhaitez-vous vous inscrire ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I55",
+        "A-19"
+      ]
+    },
+    {
+      "id": "lequel-dentre",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-lequel-contract",
+      "claim": "在限定群体中选择成员可用 lequel d'entre。",
+      "cue": "限定的一群人",
+      "examples": [
+        "{c:Lequel} d'entre vous a terminé l'exercice ?"
+      ],
+      "drills": [
+        {
+          "s": "Lequel d'entre vous veut commencer ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I56"
+      ]
+    },
+    {
+      "id": "wh-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-infinitive-q",
+      "claim": "询问怎么办、去哪儿可直接用疑问词加不定式。",
+      "cue": "疑问词加不定式",
+      "examples": [
+        "Où aller maintenant ?"
+      ],
+      "drills": [
+        {
+          "s": "Où aller après la fermeture ? — À la gare."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I49"
+      ]
+    },
+    {
+      "id": "pourquoi-ne-pas",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-infinitive-q",
+      "claim": "提出建议可用 Pourquoi ne pas 加不定式。",
+      "cue": "提出建议",
+      "examples": [
+        "Pourquoi ne pas prendre le train ?"
+      ],
+      "drills": [
+        {
+          "s": "Et si nous prenions le train ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I49",
+        "A-27"
+      ]
+    },
+    {
+      "id": "indirect-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-infinitive-q",
+      "claim": "同一施事可在间接问句中省去主语，用疑问不定式。",
+      "cue": "间接问句",
+      "examples": [
+        "Je ne sais pas quoi faire. / Je ne sais pas ce que je dois faire."
+      ],
+      "drills": [
+        {
+          "s": "Je ne sais pas quoi faire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I69",
+        "A-58"
+      ]
+    },
+    {
+      "id": "quoi-faire-vs-ce-que",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "int-infinitive-q",
+      "claim": "quoi faire 与 ce que je dois faire 的宾语形式不同。",
+      "cue": "展开后",
+      "examples": [
+        "Je ne sais pas quoi faire. / Je ne sais pas ce que je dois faire."
+      ],
+      "drills": [
+        {
+          "s": "Je ne sais pas quoi faire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-59"
+      ]
+    },
+    {
+      "id": "indirect-noun-simple",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-indirect-noun-inv",
+      "claim": "间接问地点或时间时，无后续直宾可用名词简单倒装。",
+      "cue": "名词放在动词前后",
+      "examples": [
+        "Savez-vous à quelle heure ouvre la bibliothèque ?"
+      ],
+      "drills": [
+        {
+          "s": "Savez-vous à quelle heure ouvre la bibliothèque ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I64",
+        "A-57"
+      ],
+      "cross": {
+        "topic": "indirect-noun-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-indirect-noun-inv"
+        },
+        "peers": [
+          {
+            "point": "discours-indirect",
+            "rule": "di-noun-inv-exclam"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indirect-no-complex",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-indirect-noun-inv",
+      "claim": "间接问句中不作名词加复指代词的复合倒装。",
+      "cue": "不用复合倒装",
+      "examples": [
+        "Je me demande où habite Paul. / Je me demande où Paul habite."
+      ],
+      "wrong": [
+        "Je me demande où Paul habite-t-il."
+      ],
+      "drills": [
+        {
+          "s": "Je me demande où Paul habite-t-il."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I65"
+      ]
+    },
+    {
+      "id": "indirect-no-inv-si",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-noun-inv",
+      "claim": "si 后保留普通主谓顺序。",
+      "cue": "si 后",
+      "examples": [
+        "Je me demande si sa sœur est venue."
+      ],
+      "drills": [
+        {
+          "s": "Je me demande si est venue sa sœur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I65"
+      ]
+    },
+    {
+      "id": "indirect-no-inv-with-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-indirect-noun-inv",
+      "claim": "动词仍带名词直宾时，嵌入问句的名词主语在谓语前。",
+      "cue": "直接宾语名词",
+      "examples": [
+        "Je sais où Marie a acheté ce livre."
+      ],
+      "drills": [
+        {
+          "s": "Je sais où Marie a acheté ce livre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I65"
+      ]
+    },
+    {
+      "id": "indirect-pourquoi-usually",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-indirect-noun-inv",
+      "claim": "嵌入的 pourquoi 问句通常保留正序。",
+      "cue": "一般把主语",
+      "examples": [
+        "Je me demande pourquoi Paul part."
+      ],
+      "drills": [
+        {
+          "s": "Je sais pourquoi le guide part demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "间接疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：间接疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I65"
+      ]
+    },
+    {
+      "id": "exclam-quel",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-exclam-basic",
+      "claim": "quel 引出的感叹名词短语不再加不定冠词。",
+      "cue": "不定冠词",
+      "examples": [
+        "{k:Quelle} belle journée !"
+      ],
+      "wrong": [
+        "Quelle une belle journée !"
+      ],
+      "drills": [
+        {
+          "s": "Quelle belle journée !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I70",
+        "A-60"
+      ]
+    },
+    {
+      "id": "exclam-word-order",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-exclam-basic",
+      "claim": "comme 感叹句保留主语、谓语、表语的顺序。",
+      "cue": "主语",
+      "examples": [
+        "Comme il est grand ! / Elle chante si bien !"
+      ],
+      "wrong": [
+        "Comme grand il est !"
+      ],
+      "drills": [
+        {
+          "s": "Comme grand il est !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I71"
+      ]
+    },
+    {
+      "id": "exclam-comme",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-exclam-basic",
+      "claim": "用 comme 加完整陈述句感叹一种性质或程度。",
+      "cue": "感叹整句话",
+      "examples": [
+        "{k:Comme} cette pièce est lumineuse le matin !"
+      ],
+      "drills": [
+        {
+          "s": "Comme cette pièce est lumineuse le matin !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I72",
+        "A-61"
+      ]
+    },
+    {
+      "id": "exclam-spoken-que",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-exclam-basic",
+      "claim": "Ce que、Qu'est-ce que 在会话里也可引出感叹。",
+      "cue": "熟人口语",
+      "examples": [
+        "{k:Qu'est-ce qu'}il fait chaud aujourd'hui !"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I72"
+      ]
+    },
+    {
+      "id": "exclam-si-tellement",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-exclam-basic",
+      "claim": "si 或 tellement 放在形容词、副词前加强程度。",
+      "cue": "程度副词",
+      "examples": [
+        "Comme il est grand ! / Elle chante si bien !"
+      ],
+      "drills": [
+        {
+          "s": "Elle chante si bien !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I73"
+      ]
+    },
+    {
+      "id": "exclam-que-de",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-exclam-que-de",
+      "claim": "que de 加无冠词名词表达数量之多。",
+      "cue": "感叹数量",
+      "examples": [
+        "{k:Que de} temps perdu dans les embouteillages !"
+      ],
+      "drills": [
+        {
+          "s": "Que de temps perdu dans les embouteillages !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I74",
+        "A-62"
+      ]
+    },
+    {
+      "id": "exclam-literary-inversion",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-exclam-que-de",
+      "claim": "文学感叹偶用疑问式倒装。",
+      "cue": "文学修辞",
+      "examples": [
+        "Est-il distrait ! / Est-il distrait ?"
+      ],
+      "drills": [
+        {
+          "s": "— Est-il distrait !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I75",
+        "A-63"
+      ]
+    },
+    {
+      "id": "exclam-vs-question",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "int-exclam-que-de",
+      "claim": "结合语境和标点区分倒装感叹与提问。",
+      "cue": "语境和标点",
+      "examples": [
+        "Est-il distrait ! / Est-il distrait ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "感叹句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：感叹句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-64"
+      ]
+    },
+    {
+      "id": "je-accent-literary",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-literary-je-accent",
+      "claim": "文学 je 倒装可见传统 é 和新拼法 è。",
+      "cue": "重音",
+      "examples": [
+        "{v:Parlé-je} trop vite ? / {v:Parlè-je} trop vite ?"
+      ],
+      "drills": [
+        {
+          "s": "Parlé-je trop vite ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I21",
+        "A-49"
+      ]
+    },
+    {
+      "id": "literary-ce-forms",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-literary-fixed-questions",
+      "claim": "ce 的过去式倒装可出现在叙事性疑问中。",
+      "cue": "过去式倒装",
+      "examples": [
+        "Était-ce vraiment nécessaire ?"
+      ],
+      "drills": [
+        {
+          "s": "Était-ce vraiment nécessaire ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I22",
+        "A-49"
+      ]
+    },
+    {
+      "id": "a-quoi-bon",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-literary-fixed-questions",
+      "claim": "À quoi bon 加不定式，反问某行动有何用。",
+      "cue": "做这件事",
+      "examples": [
+        "À quoi bon continuer ?"
+      ],
+      "drills": [
+        {
+          "s": "À quoi bon continuer ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I50"
+      ]
+    },
+    {
+      "id": "quoi-de-plus",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-literary-fixed-questions",
+      "claim": "Quoi de plus 加形容词可构成省略式反问。",
+      "cue": "无动词的反问",
+      "examples": [
+        "Quoi de plus simple ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-25"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "一般疑问三种形式"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "部分疑问形式"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "est-ce que 与语序"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "用 ou 给出选项"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "否定问句的回答"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "附加确认"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "回声确认 déjà"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "熟人问句词末位"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "标点取决于整句"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "法语排印的地区差别"
+    },
+    {
+      "id": "A-11",
+      "by": "astra",
+      "text": "问人主语"
+    },
+    {
+      "id": "A-12",
+      "by": "astra",
+      "text": "问人直宾"
+    },
+    {
+      "id": "A-13",
+      "by": "astra",
+      "text": "问物主语"
+    },
+    {
+      "id": "A-14",
+      "by": "astra",
+      "text": "问物直宾"
+    },
+    {
+      "id": "A-15",
+      "by": "astra",
+      "text": "重读位置的 quoi"
+    },
+    {
+      "id": "A-16",
+      "by": "astra",
+      "text": "介词保留"
+    },
+    {
+      "id": "A-17",
+      "by": "astra",
+      "text": "疑问限定词随名词配合"
+    },
+    {
+      "id": "A-18",
+      "by": "astra",
+      "text": "lequel 替代被选名词"
+    },
+    {
+      "id": "A-19",
+      "by": "astra",
+      "text": "à 与 lequel 的缩合及阴性例外"
+    },
+    {
+      "id": "A-20",
+      "by": "astra",
+      "text": "疑问表语 quelle"
+    },
+    {
+      "id": "A-21",
+      "by": "astra",
+      "text": "数量短语与 en"
+    },
+    {
+      "id": "A-22",
+      "by": "astra",
+      "text": "已知集合中的数量"
+    },
+    {
+      "id": "A-23",
+      "by": "astra",
+      "text": "询问物主"
+    },
+    {
+      "id": "A-24",
+      "by": "astra",
+      "text": "前置疑问直宾与过去分词"
+    },
+    {
+      "id": "A-25",
+      "by": "astra",
+      "text": "省略式反问"
+    },
+    {
+      "id": "A-26",
+      "by": "astra",
+      "text": "名词保留并用相应代词复指"
+    },
+    {
+      "id": "A-27",
+      "by": "astra",
+      "text": "原因问与不定式边界"
+    },
+    {
+      "id": "A-28",
+      "by": "astra",
+      "text": "动词后保留名词直宾"
+    },
+    {
+      "id": "A-29",
+      "by": "astra",
+      "text": "前置直宾 que"
+    },
+    {
+      "id": "A-30",
+      "by": "astra",
+      "text": "quel 限定前置宾语"
+    },
+    {
+      "id": "A-31",
+      "by": "astra",
+      "text": "疑问成分作主语"
+    },
+    {
+      "id": "A-32",
+      "by": "astra",
+      "text": "名词位于助动词与分词整体之后"
+    },
+    {
+      "id": "A-33",
+      "by": "astra",
+      "text": "qui 问宾语的歧义"
+    },
+    {
+      "id": "A-34",
+      "by": "astra",
+      "text": "无后续重成分的简单倒装"
+    },
+    {
+      "id": "A-35",
+      "by": "astra",
+      "text": "间宾对语序选择的影响"
+    },
+    {
+      "id": "A-36",
+      "by": "astra",
+      "text": "状语对语序选择的影响"
+    },
+    {
+      "id": "A-37",
+      "by": "astra",
+      "text": "后置表语"
+    },
+    {
+      "id": "A-38",
+      "by": "astra",
+      "text": "疑问表语与后置表语的区别"
+    },
+    {
+      "id": "A-39",
+      "by": "astra",
+      "text": "倒装选择取决于语境"
+    },
+    {
+      "id": "A-40",
+      "by": "astra",
+      "text": "无人称问句"
+    },
+    {
+      "id": "A-41",
+      "by": "astra",
+      "text": "形式主语、cela 与 ce"
+    },
+    {
+      "id": "A-42",
+      "by": "astra",
+      "text": "倒装连字符与补音"
+    },
+    {
+      "id": "A-43",
+      "by": "astra",
+      "text": "命令式的省音"
+    },
+    {
+      "id": "A-44",
+      "by": "astra",
+      "text": "复合时态的助动词"
+    },
+    {
+      "id": "A-45",
+      "by": "astra",
+      "text": "否定与弱代词"
+    },
+    {
+      "id": "A-46",
+      "by": "astra",
+      "text": "代动词"
+    },
+    {
+      "id": "A-47",
+      "by": "astra",
+      "text": "情态动词和不定式"
+    },
+    {
+      "id": "A-48",
+      "by": "astra",
+      "text": "puis-je 的形式"
+    },
+    {
+      "id": "A-49",
+      "by": "astra",
+      "text": "文学 je 和古典 ce"
+    },
+    {
+      "id": "A-50",
+      "by": "astra",
+      "text": "je 倒装随词形与时态变化"
+    },
+    {
+      "id": "A-51",
+      "by": "astra",
+      "text": "si 引出间接问"
+    },
+    {
+      "id": "A-52",
+      "by": "astra",
+      "text": "si elle 与 s'il"
+    },
+    {
+      "id": "A-53",
+      "by": "astra",
+      "text": "ce qui 与 ce que"
+    },
+    {
+      "id": "A-54",
+      "by": "astra",
+      "text": "介词与疑问成分"
+    },
+    {
+      "id": "A-55",
+      "by": "astra",
+      "text": "间接问从句代词正序"
+    },
+    {
+      "id": "A-56",
+      "by": "astra",
+      "text": "主句本身可为问句"
+    },
+    {
+      "id": "A-57",
+      "by": "astra",
+      "text": "嵌入名词主语的简单倒装"
+    },
+    {
+      "id": "A-58",
+      "by": "astra",
+      "text": "疑问不定式"
+    },
+    {
+      "id": "A-59",
+      "by": "astra",
+      "text": "quoi faire 与 ce que je dois faire"
+    },
+    {
+      "id": "A-60",
+      "by": "astra",
+      "text": "感叹词配合"
+    },
+    {
+      "id": "A-61",
+      "by": "astra",
+      "text": "感叹程度"
+    },
+    {
+      "id": "A-62",
+      "by": "astra",
+      "text": "感叹数量"
+    },
+    {
+      "id": "A-63",
+      "by": "astra",
+      "text": "文学感叹倒装"
+    },
+    {
+      "id": "A-64",
+      "by": "astra",
+      "text": "语境、语气与标点"
+    },
+    {
+      "id": "F-I01",
+      "by": "fable",
+      "text": "三种问法（升调 / est-ce que / 倒装），语体不等于礼貌度"
+    },
+    {
+      "id": "F-I02",
+      "by": "fable",
+      "text": "est-ce que 后不再倒装"
+    },
+    {
+      "id": "F-I03",
+      "by": "fable",
+      "text": "n'est-ce pas（M ✔）；口语 non ? / hein ?（R ✘）"
+    },
+    {
+      "id": "F-I04",
+      "by": "fable",
+      "text": "否定问句与 si / non 回答"
+    },
+    {
+      "id": "F-I05",
+      "by": "fable",
+      "text": "… ou non ? / ou pas ?、选择问 A ou B ?"
+    },
+    {
+      "id": "F-I06",
+      "by": "fable",
+      "text": "疑问副词与介词前移"
+    },
+    {
+      "id": "F-I07",
+      "by": "fable",
+      "text": "combien de + 无冠词名词"
+    },
+    {
+      "id": "F-I08",
+      "by": "fable",
+      "text": "口语特殊疑问语序：Tu vas où ?"
+    },
+    {
+      "id": "F-I09",
+      "by": "fable",
+      "text": "问号、叹号前空格"
+    },
+    {
+      "id": "F-I10",
+      "by": "fable",
+      "text": "礼貌条件式倒装 Pourriez-vous… ?"
+    },
+    {
+      "id": "F-I11",
+      "by": "fable",
+      "text": "动词-代词加连字符"
+    },
+    {
+      "id": "F-I12",
+      "by": "fable",
+      "text": "补音 -t-（-e / -a / -c），-t / -d 不补"
+    },
+    {
+      "id": "F-I13",
+      "by": "fable",
+      "text": "不写 -t'-；区别 va-t'en"
+    },
+    {
+      "id": "F-I14",
+      "by": "fable",
+      "text": "复合时态只倒助动词"
+    },
+    {
+      "id": "F-I15",
+      "by": "fable",
+      "text": "否定与宾语代词的位置"
+    },
+    {
+      "id": "F-I16",
+      "by": "fable",
+      "text": "代动词倒装（Vous êtes-vous inscrits ?）"
+    },
+    {
+      "id": "F-I17",
+      "by": "fable",
+      "text": "动词 + 不定式：只倒变位动词（Peux-tu me le prêter ?）"
+    },
+    {
+      "id": "F-I18",
+      "by": "fable",
+      "text": "Puis-je（*Peux-je）"
+    },
+    {
+      "id": "F-I19",
+      "by": "fable",
+      "text": "je 倒装限于少数形式，其余改 est-ce que"
+    },
+    {
+      "id": "F-I20",
+      "by": "fable",
+      "text": "条件式的 je 照常倒装"
+    },
+    {
+      "id": "F-I21",
+      "by": "fable",
+      "text": "parlé-je / parlè-je"
+    },
+    {
+      "id": "F-I22",
+      "by": "fable",
+      "text": "ce / on 按代词倒装"
+    },
+    {
+      "id": "F-I23",
+      "by": "fable",
+      "text": "是非问只能复合倒装（*Vient Paul ?）"
+    },
+    {
+      "id": "F-I24",
+      "by": "fable",
+      "text": "pourquoi 后用复合倒装（标准用法；文学偶见简单倒装 R）"
+    },
+    {
+      "id": "F-I25",
+      "by": "fable",
+      "text": "动词后带直宾名词 → 必须复合"
+    },
+    {
+      "id": "F-I26",
+      "by": "fable",
+      "text": "动词带表语 → 推荐复合"
+    },
+    {
+      "id": "F-I27",
+      "by": "fable",
+      "text": "有间宾、状语等其他补充成分 → 推荐复合；简单倒装不算错但别扭，可能歧义"
+    },
+    {
+      "id": "F-I28",
+      "by": "fable",
+      "text": "动词后无补充成分 → 两者皆可，简单倒装更自然"
+    },
+    {
+      "id": "F-I29",
+      "by": "fable",
+      "text": "简单倒装时主语在整个动词组之后"
+    },
+    {
+      "id": "F-I30",
+      "by": "fable",
+      "text": "que 作直宾或表语 → 只能简单倒装"
+    },
+    {
+      "id": "F-I31",
+      "by": "fable",
+      "text": "qui / quel 作表语 → 只能简单倒装"
+    },
+    {
+      "id": "F-I32",
+      "by": "fable",
+      "text": "qui 作直宾的主宾歧义"
+    },
+    {
+      "id": "F-I33",
+      "by": "fable",
+      "text": "疑问词本身作主语：正序、不倒装、不复指"
+    },
+    {
+      "id": "F-I34",
+      "by": "fable",
+      "text": "cela / quelqu'un / tout 等作主语 → 复合倒装"
+    },
+    {
+      "id": "F-I35",
+      "by": "fable",
+      "text": "正式无人称问句的 que"
+    },
+    {
+      "id": "F-I36",
+      "by": "fable",
+      "text": "拿不准就用 est-ce que"
+    },
+    {
+      "id": "F-I37",
+      "by": "fable",
+      "text": "qui 作主语（Qui / Qui est-ce qui），动词三单"
+    },
+    {
+      "id": "F-I38",
+      "by": "fable",
+      "text": "qui 作直宾"
+    },
+    {
+      "id": "F-I39",
+      "by": "fable",
+      "text": "que 作直宾"
+    },
+    {
+      "id": "F-I40",
+      "by": "fable",
+      "text": "问物作主语用 qu'est-ce qui"
+    },
+    {
+      "id": "F-I41",
+      "by": "fable",
+      "text": "que 省音、qui 不省音"
+    },
+    {
+      "id": "F-I42",
+      "by": "fable",
+      "text": "que 必须紧贴动词（*Que tu fais ?）"
+    },
+    {
+      "id": "F-I43",
+      "by": "fable",
+      "text": "介词 + qui / quoi"
+    },
+    {
+      "id": "F-I44",
+      "by": "fable",
+      "text": "介词不能留在句末"
+    },
+    {
+      "id": "F-I45",
+      "by": "fable",
+      "text": "口语动词后用 quoi"
+    },
+    {
+      "id": "F-I46",
+      "by": "fable",
+      "text": "Quoi de neuf ? / Quoi d'autre ?"
+    },
+    {
+      "id": "F-I47",
+      "by": "fable",
+      "text": "问身份、指物与定义的问式"
+    },
+    {
+      "id": "F-I48",
+      "by": "fable",
+      "text": "À qui est ce sac ?"
+    },
+    {
+      "id": "F-I49",
+      "by": "fable",
+      "text": "疑问词 + 不定式"
+    },
+    {
+      "id": "F-I50",
+      "by": "fable",
+      "text": "À quoi bon ?"
+    },
+    {
+      "id": "F-I51",
+      "by": "fable",
+      "text": "quel 的性数配合；作表语"
+    },
+    {
+      "id": "F-I52",
+      "by": "fable",
+      "text": "用 quel 作表语询问姓名"
+    },
+    {
+      "id": "F-I53",
+      "by": "fable",
+      "text": "介词 + quel + 名词"
+    },
+    {
+      "id": "F-I54",
+      "by": "fable",
+      "text": "lequel 代替 quel + 名词；*Lequel livre"
+    },
+    {
+      "id": "F-I55",
+      "by": "fable",
+      "text": "lequel 与 à / de 缩合"
+    },
+    {
+      "id": "F-I56",
+      "by": "fable",
+      "text": "lequel d'entre…"
+    },
+    {
+      "id": "F-I57",
+      "by": "fable",
+      "text": "quels amis 的联诵"
+    },
+    {
+      "id": "F-I58",
+      "by": "fable",
+      "text": "前置疑问直宾的过去分词配合（Quels livres as-tu lus ?）"
+    },
+    {
+      "id": "F-I59",
+      "by": "fable",
+      "text": "si；si elle 不省音"
+    },
+    {
+      "id": "F-I60",
+      "by": "fable",
+      "text": "ce qui / ce que"
+    },
+    {
+      "id": "F-I61",
+      "by": "fable",
+      "text": "其他疑问词与「介词 + quoi」原样保留"
+    },
+    {
+      "id": "F-I62",
+      "by": "fable",
+      "text": "不用 est-ce que"
+    },
+    {
+      "id": "F-I63",
+      "by": "fable",
+      "text": "代词主语不倒装（*Je me demande où va-t-il）"
+    },
+    {
+      "id": "F-I64",
+      "by": "fable",
+      "text": "名词主语可简单倒装（où se trouve le guichet）"
+    },
+    {
+      "id": "F-I65",
+      "by": "fable",
+      "text": "不可复合倒装；si / pourquoi 后不倒装；带直宾不倒装"
+    },
+    {
+      "id": "F-I66",
+      "by": "fable",
+      "text": "标点：主句是陈述用句号"
+    },
+    {
+      "id": "F-I67",
+      "by": "fable",
+      "text": "间接问句的 si 后可用将来时"
+    },
+    {
+      "id": "F-I68",
+      "by": "fable",
+      "text": "主句过去时的时态配合（主讲 discours-indirect）"
+    },
+    {
+      "id": "F-I69",
+      "by": "fable",
+      "text": "嵌入问句的疑问不定式"
+    },
+    {
+      "id": "F-I70",
+      "by": "fable",
+      "text": "Quel + 名词 !（不加冠词）"
+    },
+    {
+      "id": "F-I71",
+      "by": "fable",
+      "text": "感叹句语序（*Comme grand il est !）"
+    },
+    {
+      "id": "F-I72",
+      "by": "fable",
+      "text": "Comme（P）/ Que、Ce que、Qu'est-ce que（R）"
+    },
+    {
+      "id": "F-I73",
+      "by": "fable",
+      "text": "si / tellement 感叹"
+    },
+    {
+      "id": "F-I74",
+      "by": "fable",
+      "text": "Que de + 名词 !"
+    },
+    {
+      "id": "F-I75",
+      "by": "fable",
+      "text": "文学感叹倒装（Est-il bête !）"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "存在问句 y a-t-il"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "疑问表语后谓语随真正的主语配合"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "est-ce que 的省音"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "combien 分离结构"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "请对方重复时的语体"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "où ça 等追问"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "间接事实问句不用虚拟式"
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "间接与条件 si 的时态区别"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D2",
+      "topic": "q-est-ce-que-no-inversion",
+      "positions": {
+        "fable": "est-ce que 后不再倒装",
+        "opus": "禁叠代词倒装；名词主语后置可辨认。"
+      },
+      "ruling": "est-ce que 后只禁止代词倒装；名词主语后置（Qu'est-ce que dit le professeur ?）为 R，不判错（采纳 Opus、Astra）。",
+      "reason": "代词倒装与名词后置是不同结构，不能由一个反例推及另一个结构。",
+      "items": [
+        "q-est-ce-que-no-inversion",
+        "noun-after-est-ce-que"
+      ],
+      "candidates": [
+        "F-I02",
+        "A-03",
+        "F-I36"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "noun-inv-pourquoi",
+      "positions": {
+        "fable": "pourquoi 后用复合倒装（标准用法；文学偶见简单倒装 R）",
+        "opus": "标准语的产出规则与文学后置分开。"
+      },
+      "ruling": "pourquoi：当代标准法语用复合倒装，为 M；文学偶见简单倒装为 R；Pourquoi + 不定式 / 名词另立边界。",
+      "reason": "当代产出、文学阅读和提出建议的任务不同。",
+      "items": [
+        "noun-inv-pourquoi",
+        "pourquoi-ne-pas"
+      ],
+      "candidates": [
+        "F-I24",
+        "A-27",
+        "F-I49"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "noun-inv-attribute",
+      "positions": {
+        "fable": "动词带表语 → 推荐复合",
+        "astra": "后置表语应单独讲明，与疑问表语区分。"
+      },
+      "ruling": "表语：推荐复合倒装（P）；简单倒装「也会读到」，不称报刊专属。",
+      "reason": "后置表语增加处理负担；文体和主语长短会影响选择。",
+      "items": [
+        "noun-inv-attribute"
+      ],
+      "candidates": [
+        "F-I26",
+        "A-37"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "wh-subject-no-inversion",
+      "positions": {
+        "fable": "疑问词本身作主语：正序、不倒装、不复指",
+        "opus": "常规正序主动掌握，复指式列为辨认。"
+      },
+      "ruling": "Combien de personnes sont-elles venues ? 为 R，不做错卡。",
+      "reason": "数量主语有复指实例，适合作阅读例。",
+      "items": [
+        "wh-subject-no-inversion",
+        "wh-subject-resumptive"
+      ],
+      "candidates": [
+        "F-I33",
+        "A-31"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "que-position",
+      "positions": {
+        "fable": "que 必须紧贴动词（*Que tu fais ?）",
+        "astra": "应限定 que 的位置，容许宾语代词或 ne 插入。"
+      },
+      "ruling": "que 的位置：允许 ne 和宾语代词插在 que 与动词之间（Astra）。",
+      "reason": "弱代词或否定词可以介于疑问词和变位动词之间。",
+      "items": [
+        "que-position"
+      ],
+      "candidates": [
+        "F-I42",
+        "A-14"
+      ]
+    },
+    {
+      "id": "D7",
+      "topic": "prep-not-stranded",
+      "positions": {
+        "fable": "介词不能留在句末",
+        "astra": "保留介词，区分整组原位与单独滞留。"
+      },
+      "ruling": "介词前置或与疑问词一起留在原位都可以；只禁止介词单独滞留在句末。",
+      "reason": "介词与疑问代词组成的短语可以整体留在原位。",
+      "items": [
+        "prep-not-stranded"
+      ],
+      "candidates": [
+        "F-I44",
+        "A-16"
+      ]
+    },
+    {
+      "id": "D8",
+      "topic": "combien-en",
+      "positions": {
+        "fable": "combien de + 无冠词名词",
+        "astra": "区分 combien de 与代词 en 的数量结构。"
+      },
+      "ruling": "en 放在支配它的动词前，省略名词时是否用 en 取决于句法环境。",
+      "reason": "代词位置由支配动词决定，省略名词须结合句法环境。",
+      "items": [
+        "combien-en"
+      ],
+      "candidates": [
+        "F-I07",
+        "A-21"
+      ]
+    },
+    {
+      "id": "D9",
+      "topic": "neg-q-si-answer",
+      "positions": {
+        "fable": "否定问句与 si / non 回答",
+        "astra": "用 Si, je viens 示范对否定提问的反驳。"
+      },
+      "ruling": "否定问句的回答 Oui 不做通用错卡。",
+      "reason": "肯定答词须结合所接分句和实际回应的命题理解。",
+      "items": [
+        "neg-q-si-answer"
+      ],
+      "candidates": [
+        "F-I04",
+        "A-05"
+      ]
+    },
+    {
+      "id": "D10",
+      "topic": "indirect-no-inv-si",
+      "positions": {
+        "fable": "不可复合倒装；si / pourquoi 后不倒装；带直宾不倒装",
+        "opus": "前两条为必会，原因问句的常见语序为推荐。"
+      },
+      "ruling": "I65 拆为：si 后不倒装 M、带直宾不倒装 M、pourquoi 后一般不倒装 P。",
+      "reason": "三个限制的约束力不同，应分别练习。",
+      "items": [
+        "indirect-no-inv-si",
+        "indirect-no-inv-with-object",
+        "indirect-pourquoi-usually"
+      ],
+      "candidates": [
+        "F-I65"
+      ]
+    },
+    {
+      "id": "D17",
+      "topic": "q-spoken-wh-in-situ",
+      "positions": {
+        "fable": "口语特殊疑问语序：Tu vas où ?",
+        "astra": "熟人口语问词留在原位属于可主动选择的表达。"
+      },
+      "ruling": "口语语序为 P（Astra），不是 R（Fable）。",
+      "reason": "句末问词是熟人交谈中的日常选择，值得练习主动使用。",
+      "items": [
+        "q-spoken-wh-in-situ"
+      ],
+      "candidates": [
+        "F-I08",
+        "A-08"
+      ]
+    },
+    {
+      "id": "D18",
+      "topic": "q-typography-space",
+      "positions": {
+        "fable": "问号、叹号前空格",
+        "astra": "法语问句排印须考虑地区差异。"
+      },
+      "ruling": "排印空格为 R，并注明地区规范不同。",
+      "reason": "排印规范有地区差异，问号前的空格不宜作句法错卡。",
+      "items": [
+        "q-typography-space"
+      ],
+      "candidates": [
+        "F-I09",
+        "A-10"
+      ]
+    },
+    {
+      "id": "D19",
+      "topic": "je-puis",
+      "positions": {
+        "fable": "Puis-je（*Peux-je）",
+        "astra": "按词形和时态列例，避免对条件式作无例外推广。"
+      },
+      "ruling": "je 倒装的措辞改为「常见」，并拆为错误 / 推荐 / 条件式三条。",
+      "reason": "能否自然倒装取决于动词、时态及使用场景。",
+      "items": [
+        "je-puis",
+        "je-inv-limited-forms",
+        "je-inv-conditional"
+      ],
+      "candidates": [
+        "F-I18",
+        "A-48",
+        "F-I19",
+        "F-I20",
+        "A-50"
+      ]
+    }
+  ]
+}
