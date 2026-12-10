@@ -185,6 +185,7 @@ const LOCKED_WRONG = [
   "anteriorite r3 *jusqu'à que",
   "anteriorite r10 *après finir",
   // syntax-1 batch (tiered points): interrogation & restriction
+  "interrogation r3 *Qui viennent ce soir ?",
   "interrogation r3 *Qu'est-ce que se passe ?",
   "interrogation r5 *Lequel livre veux-tu ?",
   "interrogation r8 *où habite-t-elle",

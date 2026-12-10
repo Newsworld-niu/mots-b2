@@ -380,6 +380,8 @@ test("pilot tiers, grouping and learner-facing evidence", () => {
     assert.equal(new Set(groups).size, groups.length);
     for (const r of p.rules) {
       assert.ok(r.ex.length <= 8, r.id);
+      for (const f of r.formula ?? [])
+        assert.doesNotMatch(normCoverageText(f), /l'expression de mes salutations/i, r.id);
       for (const [fr] of r.ex)
         assert.doesNotMatch(
           normCoverageText(fr),
@@ -393,6 +395,11 @@ test("pilot tiers, grouping and learner-facing evidence", () => {
       );
   }
   assert.match(rule("int-inv-noun-complex").text, /表语/);
+  assert.match((rule("ri-register-upgrade").formula ?? []).join(" "), /指「我们」/);
+  assert.match(rule("int-qui-que-quoi").text, /第三人称单数/);
+  assert.match(rule("int-three-registers").text, /ou non/);
+  assert.match(rule("ri-formal-letter-formulas").text, /ci-jointes/);
+  assert.match(rule("ri-register-upgrade").text, /guère/);
   assert.match(rule("int-inv-noun-complex").text, /直接宾语/);
   assert.match(rule("int-inv-noun-simple").text, /歧义/);
   assert.match(rule("int-inv-noun-simple").text, /整个动词组之后/);

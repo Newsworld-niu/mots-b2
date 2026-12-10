@@ -211,7 +211,7 @@
         "s": "[Dans quel] quartier habitez-vous ?",
         "x": [
           [
-            "Dans lequel un",
+            "Dans lequel",
             "lequel 是代词，不能再限定 quartier。"
           ],
           [
@@ -288,14 +288,14 @@
         "g": "int-identity-questions"
       },
       {
-        "s": "[Qu'est-ce qu']un algorithme ?",
+        "s": "[Qu'est-ce qu'un] algorithme ?",
         "x": [
           [
             "Qu'est-ce qui un",
             "qui 标主语且不能直接接 un algorithme 来问定义。"
           ],
           [
-            "Qui est qu'",
+            "Qui est qu'un",
             "qui 类问人身份，这里问概念定义。"
           ]
         ],
@@ -550,8 +550,8 @@
         "s": "Qui [sont] ces gens ?",
         "x": [
           [
-            "être",
-            "句中需要变位动词。"
+            "est",
+            "动词随真正的主语 ces gens 用复数，不用单数 est。"
           ],
           [
             "sont-ils",
@@ -973,6 +973,22 @@
         "z": "告诉我她说的是谁。",
         "y": "parler de 的介词与疑问词一起保留。",
         "g": "int-indirect-q"
+      },
+      {
+        "s": "Qui [veut] encore du café ? — Nous deux.",
+        "x": [
+          [
+            "veulent",
+            "qui 作主语时动词用第三人称单数，即使答案是多人。"
+          ],
+          [
+            "voulons",
+            "主语是 qui，不是 nous。"
+          ]
+        ],
+        "z": "谁还要咖啡？——我们俩。",
+        "y": "qui 作主语，动词用第三人称单数。",
+        "g": "int-qui-que-quoi"
       }
     ],
     "registre-inversion": [
@@ -1281,12 +1297,12 @@
         "s": "Ce [domaine] de recherche évolue rapidement.",
         "x": [
           [
-            "domaines",
-            "ce 接单数名词。"
+            "truc",
+            "truc 是口头泛称，正式文字要用具体名词。"
           ],
           [
-            "domainant",
-            "表示研究领域的名词是 domaine。"
+            "machin",
+            "machin 同样是口头泛称，不用于正式文字。"
           ]
         ],
         "z": "这个研究领域发展很快。",

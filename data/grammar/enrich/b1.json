@@ -6008,6 +6008,7 @@
         "是间接问句还是感叹句？ → 间接问句不用 est-ce que 也不作代词连字符倒装，一般疑问用 si，问「什么」作主 / 宾改用 ce qui / ce que（代词主语保持陈述语序；名词主语在 où / quand / comment / ce que 等后、动词不带直宾时常见简单倒装；si 后不倒装，间接问句不用复合倒装）；常见感叹句用陈述语序；直接问句 → 下一步",
         "选定语体与基本语序 → 口语用陈述语序配升调（疑问词常放句末，que 改用 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不叠加代词倒装）；正式用主谓倒装（复合时态只倒装助动词）",
         "正式问句先看疑问成分：疑问词作主语不倒装；名词主语的是非问、pourquoi 问句或动词带直宾名词时必须复合倒装；que 作宾语或疑问词作表语时只能简单倒装；où 等后没有补足成分时两种都对；仍有间宾、状语或表语时推荐复合倒装。拿不准用 est-ce que 加陈述语序。",
+        "正式倒装还要看动词词尾拼写与主语 je → 词尾 -e / -a / -c + il / elle / on 中间加 -t-，-t / -d 不加；je + pouvoir 直陈式现在时改用 Puis-je，其他不自然的 je 现在时倒装改用 est-ce que",
         "问人还是问物，在句中作什么成分？ → 介词后：问人用 qui，泛问物用 quoi（已知范围选一用 auquel / duquel 等）；作主语：问人用 qui / qui est-ce qui，问物常用 qu'est-ce qui（正式无人称也可用 Que se passe-t-il ?）；作直宾：问人用 qui / qui est-ce que，问物用 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
         "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里挑用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
       ],
@@ -6039,7 +6040,7 @@
           "tier": "core",
           "group": "三种疑问语体",
           "h": "三种疑问语体（升调 / est-ce que / 倒装）与反意确认 n'est-ce pas",
-          "text": "同一个直接问句有三种常见语体：口语用陈述语序配升调（Tu vas où ?），这是语体差异而非礼貌与否——服务场景里说 Vous avez réservé ? 自然得体，并非错句；标准语体用 {k:est-ce que}（元音前 {k:est-ce qu'}）+ 陈述语序，后面不再叠加代词倒装；正式书面用主谓代词倒装加连字符（Où {v:vas-tu} ?；观点动词正式倒装引出从句虚拟式见 B2「虚拟式还是直陈式」）。陈述句尾加 {k:n'est-ce pas} ? 用来寻求对方确认。选择问用 ou 给出选项。熟人交谈时，疑问词留在句末更自然；没听清时推荐用 Pardon ? 或 Comment ? 请对方重复。读到能认：句尾 hein 或 non 寻求确认；加 déjà 可提醒对方再说一遍；où ça、qui ça 可用来追问。法国排印常在问号前留窄空格，加拿大法语的空格习惯有所不同。语体还取决于说话双方的关系；请人帮忙时礼貌条件式尤其常见。",
+          "text": "同一个直接问句有三种常见语体：口语用陈述语序配升调（Tu vas où ?），这是语体差异而非礼貌与否——服务场景里说 Vous avez réservé ? 自然得体，并非错句；标准语体用 {k:est-ce que}（元音前 {k:est-ce qu'}）+ 陈述语序，后面不再叠加代词倒装；正式书面用主谓代词倒装加连字符（Où {v:vas-tu} ?；观点动词正式倒装引出从句虚拟式见 B2「虚拟式还是直陈式」）。陈述句尾加 {k:n'est-ce pas} ? 用来寻求对方确认。选择问用 ou 给出选项。熟人交谈时，疑问词留在句末比倒装更自然（Tu vas où ?），放在句首而不倒装的 Où tu vas ? 也常听到；没听清时推荐用 Pardon ? 或 Comment ? 请对方重复。读到能认：句尾 hein 或 non 寻求确认；是非问句末加 ou non（口语也说 ou pas）是要求对方明确表态；句尾加 déjà 表示这件事自己原本知道、一时想不起来，请对方再提醒一次；où ça、qui ça 可用来追问。法国排印常在问号、叹号前留窄空格，加拿大法语的空格习惯有所不同。语体还取决于说话双方的关系；请人帮忙时礼貌条件式尤其常见。",
           "formula": [
             "口语：陈述语序 + 升调（Tu vas où ? / Vous avez réservé ?）",
             "标准：(疑问词 +) {k:est-ce que} / {k:est-ce qu'} + 主语 + 动词（不叠加代词倒装）",
@@ -6077,6 +6078,10 @@
             [
               "Pardon ? Pourriez-vous répéter la question ?",
               "抱歉，您能重复一遍问题吗？"
+            ],
+            [
+              "Tu viens ou non ? / Tu viens ou pas ?",
+              "你到底来不来？"
             ]
           ]
         },
@@ -6139,7 +6144,7 @@
           "tier": "core",
           "group": "疑问代词与限定词",
           "h": "主语与直宾的问人（qui）和问物（qu'est-ce qui / que / qu'est-ce que）",
-          "text": "疑问代词按「问人 vs 问物」和「主语 vs 直接宾语」分工：问人作主语用 {c:qui} 或 {c:qui est-ce qui}，作直接宾语用 {c:qui} + 倒装或 {c:qui est-ce que} + 陈述语序。问物作主语日常用 {c:qu'est-ce qui}（后一个 qui 表主语，不说 *Qu'est-ce que se passe ?；正式无人称倒装 Que se passe-t-il ? 见进阶层）；问物作直接宾语用句首 {c:que} + 倒装，或标准语体 {c:qu'est-ce que} + 陈述语序。句首 que 遇元音省音，qui 不省音；倒装时 que 和变位动词之间可以放 ne 或宾语代词。",
+          "text": "疑问代词按「问人 vs 问物」和「主语 vs 直接宾语」分工：问人作主语用 {c:qui} 或 {c:qui est-ce qui}，动词用第三人称单数，即使答案是多人（Qui vient ce soir ? — Paul et Léa.，不说 *Qui viennent ce soir ?），作直接宾语用 {c:qui} + 倒装或 {c:qui est-ce que} + 陈述语序。问物作主语日常用 {c:qu'est-ce qui}（后一个 qui 表主语，不说 *Qu'est-ce que se passe ?；正式无人称倒装 Que se passe-t-il ? 见进阶层）；问物作直接宾语用句首 {c:que} + 倒装，或标准语体 {c:qu'est-ce que} + 陈述语序。句首 que 遇元音省音，qui 不省音；倒装时 que 和变位动词之间可以放 ne 或宾语代词。",
           "formula": [
             "问人：{c:Qui} / {c:Qui est-ce qui} + 动词 ?（主语）· {c:Qui} + 倒装 / {c:Qui est-ce que} + 陈述语序 ?（直宾）",
             "问物：{c:Qu'est-ce qui} + 动词 ?（主语）· {c:Que} + 倒装 / {c:Qu'est-ce que} + 陈述语序 ?（直宾）"
@@ -6172,6 +6177,11 @@
             [
               "Que lui as-tu dit ?",
               "你对他说了什么？"
+            ],
+            [
+              "{c:Qui} {v:vient} ce soir ? — Paul et Léa.",
+              "今晚谁来？——保罗和莱娅。",
+              "qui 作主语，动词用第三人称单数 vient"
             ]
           ]
         },
@@ -6485,7 +6495,7 @@
             ]
           ],
           "h": "ce、on、cela 与无人称 il",
-          "text": "ce、on 可直接与动词倒装；cela 或 quelqu'un 留在动词前，用 il 复指。无人称 il 不指代某个人：想用正式问法时，推荐 Que reste-t-il ?。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。"
+          "text": "ce、on 可直接与动词倒装；cela 或 quelqu'un 留在动词前，用 il 复指。问物作主语：日常用 Qu'est-ce qui se passe ?；正式书面推荐无人称倒装 Que se passe-t-il ?、Que reste-t-il ?（il 是形式主语，不指代某个人）。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。"
         },
         {
           "id": "int-inv-compound-neg",
@@ -6609,7 +6619,7 @@
           "tier": "advanced",
           "group": "间接问句进阶",
           "h": "间接问句中的名词主语",
-          "text": "询问地点或时间时，若动词不带直宾名词，名词放在动词前后都可以；正式问路时简单倒装很自然，推荐熟悉两种说法。嵌入问句不用复合倒装。si 后保持正序；动词还有直接宾语名词时也保留正序。pourquoi 后一般把主语放在动词前。",
+          "text": "询问地点或时间时，若动词不带直宾名词，名词放在动词前后都可以；主语较长而动词较短时，把名词放在动词后更自然（Savez-vous où se trouve la gare routière ?）。嵌入问句不用复合倒装。si 后保持正序；动词还有直接宾语名词时也保留正序。pourquoi 后一般把主语放在动词前。",
           "ex": [
             [
               "Savez-vous à quelle heure ouvre la bibliothèque ?",
@@ -6810,7 +6820,7 @@
             ],
             [
               "je + 条件式",
-              "正常倒装",
+              "倒装常见",
               "{v:Pourrais-je} vous aider ? · Que {v:ferais-je} ?",
               "限制针对直陈式现在时"
             ],
@@ -7088,7 +7098,7 @@
         "t4": "int-indirect-q"
       },
       "drillPatches": [
-        {"match": "Est-ce qu'elles habitent toujours à Lyon ?", "g": "int-three-registers", "e": {"Est-ce qu'habitent-elles": "用了 本句在 est-ce que 后用陈述语序，不能再把主谓倒装"}},
+        {"match": "Est-ce qu'elles habitent toujours à Lyon ?", "g": "int-three-registers", "e": {"Est-ce qu'habitent-elles": "用了 est-ce que，后面就用陈述语序 elles habitent，不能再把主谓倒装"}},
         {"match": "Depuis combien de temps travaillez-vous dans cette entreprise ?", "g": "int-three-registers"},
         {"match": "Avez-vous réservé une table pour ce soir ?", "g": "int-inv-compound-neg", "e": {"Est-ce qu'avez-vous réservé": "本句在 est-ce que 后用陈述语序（Est-ce que vous avez réservé），不能再倒装"}},
         {"match": "Comment allez-vous au bureau le matin ?", "g": "int-three-registers"},
@@ -7106,7 +7116,7 @@
         {"match": "À qui as-tu prêté ta voiture ?", "g": "int-prep-and-quoi"},
         {"match": "Qui est-ce que tu as invité à ta fête ?", "g": "int-qui-que-quoi"},
         {"match": "Qu'est-ce que tu veux boire ?", "g": "int-qui-que-quoi"},
-        {"match": "Que fais-tu ce soir ?", "g": "int-qui-que-quoi", "e": {"Qu'est-ce que": "qu'本句在 est-ce que 后用陈述语序（tu fais），不能接倒装的 fais-tu"}},
+        {"match": "Que fais-tu ce soir ?", "g": "int-qui-que-quoi", "e": {"Qu'est-ce que": "qu'est-ce que 后面用陈述语序（tu fais），不能接倒装的 fais-tu"}},
         {"match": "Qui est-ce qui s'occupe de l'accueil des invités ?", "g": "int-qui-que-quoi", "e": {"Que": "que 不能直接作普通动词主语，且只能问物"}},
         {"match": "Avec qui pars-tu en randonnée dimanche ?", "g": "int-prep-and-quoi"},
         {"match": "Qui est-ce que dirige ce laboratoire de recherche ?", "g": "int-qui-que-quoi"},
@@ -7120,7 +7130,7 @@
         {"match": "Lequel formulaire devez-vous remplir pour cette démarche ?", "g": "int-quel-lequel"},
         {"match": "Parmi ces deux robes, quelle robe préfères-tu ?", "g": "int-quel-lequel"},
         {"match": "Quelle belle journée !", "g": "int-exclam-basic"},
-        {"match": "Qu'est-ce qu'il fait chaud aujourd'hui !", "g": "int-exclam-basic"},
+        {"match": "Qu'est-ce qu'il fait chaud aujourd'hui !", "g": "int-exclam-basic", "y": "口语感叹句用 qu'est-ce que + 陈述语序，不倒装 → Qu'est-ce qu'il fait chaud", "e": {"Qu'est-ce que fait-il chaud": "qu'est-ce que 引出的感叹句用陈述语序 il fait chaud，不倒装", "Qu'est-ce qu'il fait-il chaud": "qu'est-ce que 引出的感叹句不倒装，也不能重复主语代词 il", "Quel il fait chaud": "quel 只能修饰名词，不能直接引导完整句子"}},
         {"match": "Que cette soirée est passée vite !", "g": "int-exclam-basic"},
         {"match": "Quels magnifiques paysages nous avons traversés !", "g": "int-exclam-basic"},
         {"match": "Quel bonne idée tu viens d'avoir !", "g": "int-exclam-basic"},
@@ -7223,6 +7233,7 @@
         {"match": "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ?", "g": "int-inv-noun-simple"},
         {"match": "Quel train prend Léa ?", "g": "int-inv-noun-simple"},
         {"match": "Qui cet homme est-il ?", "g": "int-que-vs-qui-noun-inv"},
+        {"match": "Qui veut encore du café ? — Nous deux.", "g": "int-qui-que-quoi"},
         {"match": "Qui sont ces gens ?", "g": "int-que-vs-qui-noun-inv"},
         {"match": "Qui est-ce que ton père cherche ?", "g": "int-que-vs-qui-noun-inv"},
         {"match": "Quel train dessert Lyon ?", "g": "int-wh-subject-order"},

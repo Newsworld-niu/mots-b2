@@ -14725,7 +14725,7 @@
           "tier": "advanced",
           "group": "倒装细节",
           "h": "时间倒装句型：À peine + 倒装 + … que（刚一……就……）",
-          "text": "表示两个动作紧接着发生（「刚一……就……」），把 {k:À peine} 提到句首时，前半句触发主谓倒装（名词主语用复合倒装），后半句用 {k:que} 引出紧随其后的事件；前半句常用愈过去时体现先时性（{k:À peine} {v:était-il} arrivé {k:que} le téléphone a sonné）。不倒装的常规语序则是把 à peine 放回助动词与过去分词之间（Il était à peine arrivé que…）。推荐把 à peine 放回助动词后表达同样的先后关系。若两个动作的施事相同，也可用 À peine + 过去分词，分词要与主句主语配合。读到能认：à peine 表程度「几乎没」时并不引出这一时间结构。",
+          "text": "表示两个动作紧接着发生（「刚一……就……」），把 {k:À peine} 提到句首时，前半句触发主谓倒装（名词主语用复合倒装），后半句用 {k:que} 引出紧随其后的事件；前半句常用愈过去时体现先时性（{k:À peine} {v:était-il} arrivé {k:que} le téléphone a sonné）。不倒装的常规语序则是把 à peine 放回助动词与过去分词之间（Il était à peine arrivé que…）。这种不倒装的写法同样规范，日常叙述里更自然；句首 À peine 加倒装是正式书面写法。若两个动作的施事相同，也可用 À peine + 过去分词，分词要与主句主语配合。读到能认：à peine 表程度「几乎没」时并不引出这一时间结构。",
           "formula": [
             "{k:À peine} + (名词主语) + 助动词-代词 + 过去分词 + {k:que} + 主句",
             "常规语序：主语 + 助动词 + {k:à peine} + 过去分词 + {k:que} + 主句"
@@ -14797,7 +14797,7 @@
           "tier": "advanced",
           "group": "倒装细节",
           "h": "可倒可不倒的句首副词：Ainsi、Du moins、Tout au plus",
-          "text": "{k:Ainsi}（这样、因此）、{k:Du moins}（至少）和 {k:Tout au plus}（至多）置于句首时，倒装更具正式书面感，加逗号不倒装同样规范（{k:Ainsi} {v:a-t-on} pu réduire les coûts / Ainsi, on a pu réduire les coûts）。此外，Ainsi 后若接较短的不及物动词且不带宾语，还可采用简单名词倒装（{k:Ainsi} {v:s'achève} notre voyage）。推荐按行文节奏选择；保留陈述语序也合乎规范。读到能认：Ainsi 后也可直接跟动词和名词主语。",
+          "text": "{k:Ainsi}（这样、因此）、{k:Du moins}（至少）和 {k:Tout au plus}（至多）置于句首时，倒装更具正式书面感，加逗号不倒装同样规范（{k:Ainsi} {v:a-t-on} pu réduire les coûts / Ainsi, on a pu réduire les coûts）。此外，Ainsi 后若接较短的不及物动词且不带宾语，还可采用简单名词倒装（{k:Ainsi} {v:s'achève} notre voyage）。一般说明文字里，加逗号用陈述语序更稳妥；倒装适合正式的书面论述。读到能认：Ainsi 后也可直接跟动词和名词主语。",
           "formula": [
             "{k:Ainsi} / {k:Du moins} / {k:Tout au plus} + 倒装（正式）或 , 主语 + 动词（标准）",
             "{k:Ainsi} + 短不及物动词 + 名词主语（书面简单倒装）"
@@ -14830,6 +14830,9 @@
           "group": "其他书面倒装",
           "h": "引语插入句：谁说的？",
           "text": "书面引语后的插入句中，说话动词与代词主语倒装；复合时态倒装助动词。用名词点明说话人时，可把名词放在动词组后。若先介绍说话人，再用冒号引出话语，前面的主句用陈述语序。",
+          "formula": [
+            "« 引语 », 动词-主语（{v:a-t-il} dit / {v:précisa} le maire）"
+          ],
           "ex": [
             [
               "« Je viendrai demain », a-t-il dit.",
@@ -14872,9 +14875,9 @@
           "tier": "advanced",
           "group": "语体升级",
           "h": "DELF B2 三语体对照与正式写作升级",
-          "text": "法语日常区分 familier（熟人口语）、courant（标准）与 soutenu（正式书面）三个语体层级。DELF B2 议论文与正式信函需保持 courant 到 soutenu，避免语体混杂：否定补全 {k:ne}（对齐「否定的细微差别」）；正式指示用 {c:cela} 可替代口头的 {c:ça}；on 指「我们」时可改 nous；泛指 on 在书面语中规范，也可用被动或无人称表达；口语连接词 du coup / en plus 换作 par conséquent / par ailleurs / néanmoins；正式疑问与间接疑问用 quelle est / connaître le montant 替代口语 c'est quoi / c'est combien；请求改礼貌条件式（Nous vous {v:serions} reconnaissants de…、{v:Pourriez-vous}… ?），向同一收信人行文时，称呼与 tu 或 vous 统一使用。正式请求可以用 Je vous saurais gré de，动词是 savoir。形容词 reconnaissant 随写信人配合。正式书面推荐 Il est essentiel de + 不定式。读到能认：叙事的简单过去时、文学从句中的虚拟式未完成过去时，以及 avant que 后不表否定的 ne 都可能提示书面语体。",
+          "text": "法语日常区分 familier（熟人口语）、courant（标准）与 soutenu（正式书面）三个语体层级。DELF B2 议论文与正式信函需保持 courant 到 soutenu，避免语体混杂：否定补全 {k:ne}（对齐「否定的细微差别」）；正式指示用 {c:cela} 可替代口头的 {c:ça}；on 指「我们」时可改 nous；泛指 on 在书面语中规范，也可用被动或无人称表达；口语连接词 du coup / en plus 换作 par conséquent / par ailleurs / néanmoins；正式疑问与间接疑问用 quelle est / connaître le montant 替代口语 c'est quoi / c'est combien；请求改礼貌条件式（Nous vous {v:serions} reconnaissants de…、{v:Pourriez-vous}… ?），向同一收信人行文时，称呼与 tu 或 vous 统一使用。正式请求可以用 Je vous saurais gré de，动词是 savoir。形容词 reconnaissant 随写信人配合。正式书面推荐 Il est essentiel de + 不定式。读到能认：叙事的简单过去时、文学从句中的虚拟式未完成过去时、书面否定 ne … guère（Il ne sort guère），以及 avant que 后不表否定的 ne 都可能提示书面语体。",
           "formula": [
-            "familier → courant → soutenu：{c:ça} → {c:cela} · {c:on} → {c:nous} / {k:Il convient de} + 不定式",
+            "familier → courant → soutenu：{c:ça} → {c:cela} · 指「我们」的 {c:on} → {c:nous}（泛指 on 可保留）· {k:Il convient de} + 不定式",
             "正式请求：Je / Nous vous {v:serais} / {v:serions} reconnaissant(s) de bien vouloir + 不定式"
           ],
           "ex": [
@@ -14960,8 +14963,7 @@
           "h": "句首副词后的 je 倒装",
           "text": "句首副词后若主语是 {c:je}，现代法语直接倒装较少见，主要出现在若干高频单音节形式中，如 {v:ai-je}、{v:suis-je}、{v:dois-je}、{v:puis-je}、{v:sais-je} 等（例如 Peut-être ai-je tort、Sans doute suis-je trop sévère；与「疑问句的三种语体，qui / que / quoi，lequel」中 je 倒装限制一致）。读到能认：高频的 suis-je、ai-je 可出现在句首副词之后。普通叙述推荐用 peut-être que je 加陈述语序。",
           "formula": [
-            "{k:Peut-être} {v:ai-je} / {v:suis-je} / {v:dois-je} / {v:puis-je} …（高频固定形式）",
-            "« 引语 », 动词-主语（{v:a-t-il} dit / {v:précisa} le maire）"
+            "{k:Peut-être} {v:ai-je} / {v:suis-je} / {v:dois-je} / {v:puis-je} …（高频固定形式）"
           ],
           "ex": [
             [
@@ -15002,11 +15004,11 @@
           "tier": "detail",
           "group": "文学倒装与公函套语",
           "h": "正式公函固定套语：saurions gré、trouver ci-joint 与 salutations distinguées",
-          "text": "法语行政公函、求职信与官方致函有三类高频固定礼貌套语：委婉致谢请求用 « Nous vous {v:saurions} gré de bien vouloir + 不定式 »（savoir gré à qqn de 的条件式）；附寄材料用 « Je vous {v:prie} de bien vouloir trouver ci-joint + 名词 »；信末敬语用 « Je vous {v:prie} d'agréer, Madame, mes salutations distinguées »（呼应开头称呼，不混用口语祝语）。推荐让称呼与开头一致。读到能认：有些公函沿用 l'expression de mes salutations distinguées，OQLF 不建议 l'expression de 后接 salutations。",
+          "text": "法语行政公函、求职信与官方致函有三类高频固定礼貌套语：委婉致谢请求用 « Nous vous {v:saurions} gré de bien vouloir + 不定式 »（savoir gré à qqn de 的条件式）；附寄材料用 « Je vous {v:prie} de bien vouloir trouver ci-joint + 名词 »；信末敬语用 « Je vous {v:prie} d'agréer, Madame, mes salutations distinguées »（呼应开头称呼，不混用口语祝语）。推荐让称呼与开头一致。读到能认：有些公函沿用 l'expression de mes salutations distinguées，OQLF 不建议 l'expression de 后接 salutations。读到能认：ci-joint 在句首或紧接名词前通常不变（Ci-joint les documents demandés），放在名词后随名词配合（les pièces ci-jointes）。",
           "formula": [
             "Je / Nous vous {v:saurais} / {v:saurions} gré de bien vouloir + 不定式",
             "Je vous {v:prie} de bien vouloir trouver ci-joint …",
-            "Je vous {v:prie} d'agréer, Madame / Monsieur, l'expression de mes salutations distinguées."
+            "Je vous {v:prie} d'agréer, Madame / Monsieur, mes salutations distinguées."
           ],
           "ex": [
             [
@@ -15027,6 +15029,10 @@
             [
               "Veuillez agréer, Monsieur, l'expression de ma considération distinguée.",
               "先生，谨向您致以崇高的敬意。"
+            ],
+            [
+              "Ci-joint les documents demandés. / Veuillez consulter les pièces ci-jointes.",
+              "随函附上所需文件。／请查阅随附文件。"
             ]
           ]
         },

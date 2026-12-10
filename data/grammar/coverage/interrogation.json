@@ -122,7 +122,7 @@
       "strength": "must",
       "rule": "int-three-registers",
       "claim": "est-ce que 后不再叠加代词倒装。",
-      "cue": "代词倒装",
+      "cue": "后面不再叠加代词倒装",
       "examples": [
         "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?"
       ],
@@ -229,7 +229,7 @@
       "strength": "recognize",
       "rule": "int-three-registers",
       "claim": "熟人口语用 non、hein 等附加语征求确认。",
-      "cue": "句尾",
+      "cue": "句尾 hein 或 non 寻求确认",
       "examples": [
         "Tu viens en train ou en bus ? / Tu viens en train, non ? / Tu viens, hein ?"
       ],
@@ -254,8 +254,7 @@
         }
       ],
       "from": [
-        "F-I03",
-        "F-I05"
+        "F-I03"
       ]
     },
     {
@@ -338,7 +337,7 @@
       "strength": "recognize",
       "rule": "int-three-registers",
       "claim": "用 déjà 回问一度知道的信息。",
-      "cue": "提醒对方",
+      "cue": "再提醒一次",
       "examples": [
         "Tu pars quand, déjà ? — Vendredi. — Où ça ?"
       ],
@@ -496,7 +495,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "int-three-registers",
-      "claim": "问号前的空格随地区排印惯例变化。",
+      "claim": "问号、叹号前的空格随地区排印惯例变化。",
       "cue": "排印",
       "examples": [
         "Tu vas où ? / Où {k:est-ce que} tu vas ? / Où {v:vas-tu} ?"
@@ -579,7 +578,7 @@
       "strength": "must",
       "rule": "int-inv-t-euphonique",
       "claim": "倒装代词与动词之间用连字符。",
-      "cue": "连字符",
+      "cue": "直接连字符，不补 -t-",
       "examples": [
         "Votre fils {v:attend-il} le bus devant l'école ?"
       ],
@@ -731,7 +730,7 @@
       "strength": "must",
       "rule": "int-qui-que-quoi",
       "claim": "问人的宾语可用 qui est-ce que。",
-      "cue": "作直接宾语",
+      "cue": "作直接宾语用 qui + 倒装",
       "examples": [
         "{c:Qui est-ce que} tu as invité à ta fête ?"
       ],
@@ -981,7 +980,7 @@
       "strength": "preferred",
       "rule": "int-prep-and-quoi",
       "claim": "会话中，重读的 quoi 可放在句末。",
-      "cue": "句末",
+      "cue": "把问物词放在动词后或句末",
       "examples": [
         "Tu fais {c:quoi} ce week-end ?"
       ],
@@ -3872,6 +3871,70 @@
       "from": [
         "A-25"
       ]
+    },
+    {
+      "id": "qui-subject-verb-singular",
+      "kind": "error",
+      "strength": "must",
+      "rule": "int-qui-que-quoi",
+      "claim": "qui 作主语时动词用第三人称单数，即使答案是多人。",
+      "cue": "即使答案是多人",
+      "examples": [
+        "Qui vient ce soir ? — Paul et Léa."
+      ],
+      "wrong": [
+        "Qui viennent ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Qui veut encore du café ? — Nous deux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I37"
+      ]
+    },
+    {
+      "id": "q-ou-non",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "int-three-registers",
+      "claim": "是非问句末加 ou non 或口语的 ou pas，要求对方明确表态。",
+      "cue": "要求对方明确表态",
+      "examples": [
+        "Tu viens ou non ? / Tu viens ou pas ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I05"
+      ]
     }
   ],
   "candidates": [
@@ -4825,6 +4888,26 @@
         "F-I19",
         "F-I20",
         "A-50"
+      ]
+    },
+    {
+      "id": "D20",
+      "topic": "qui-subject-verb-singular",
+      "positions": {
+        "fable": "F-I37 原文含动词三单，T3 指出合并时漏讲",
+        "astra": "首轮并入 qui-subject，只保留疑问词选择"
+      },
+      "ruling": "补回三单并立错误考点；ou non / ou pas 另立 recognize；排印补叹号",
+      "reason": "候选内容不得在合并时删减",
+      "items": [
+        "qui-subject-verb-singular",
+        "q-ou-non",
+        "q-typography-space"
+      ],
+      "candidates": [
+        "F-I37",
+        "F-I05",
+        "F-I09"
       ]
     }
   ]

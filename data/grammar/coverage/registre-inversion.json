@@ -22,7 +22,7 @@
       "strength": "must",
       "rule": "ri-adverb-inv-basic",
       "claim": "peut-être、sans doute 在句首不接 que 时书面常用倒装。",
-      "cue": "放在句首",
+      "cue": "放在句首且不带 que 时",
       "examples": [
         "{k:Peut-être} {v:viendra-t-il} nous voir ce week-end."
       ],
@@ -275,7 +275,7 @@
       "strength": "must",
       "rule": "ri-adverb-inv-basic",
       "claim": "同一个副词在句首与动词后对语序的影响不同。",
-      "cue": "放在句首",
+      "cue": "把副词移到动词后",
       "examples": [
         "Il a sans doute raison. / Sans aucun doute, il a raison."
       ],
@@ -492,7 +492,7 @@
       "strength": "recognize",
       "rule": "ri-aussi-therefore",
       "claim": "句首 aussi 后的逗号并非判断词义或语序的充分条件。",
-      "cue": "逗号",
+      "cue": "有没有逗号不能单独决定词义",
       "examples": [
         "Aussi, dans cette petite commune, les élus ont préféré attendre."
       ],
@@ -1632,7 +1632,7 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ri-register-upgrade",
-      "claim": "文学时态或不表否定的 ne 可提示较郑重的语体。",
+      "claim": "文学时态、ne … guère 或不表否定的 ne 可提示较郑重的语体。",
       "cue": "文学从句",
       "examples": [
         "Avant qu'il ne parte, elle lui remit la lettre."
@@ -2278,7 +2278,7 @@
       "strength": "recognize",
       "rule": "ri-concessive-hypothetical-inv",
       "claim": "Puisse-t-il 加不定式表达祝愿。",
-      "cue": "祝愿",
+      "cue": "用虚拟式表达祝愿",
       "examples": [
         "Puisse-t-il réussir !"
       ],
@@ -2416,6 +2416,34 @@
       "from": [
         "F-R07",
         "A-75"
+      ]
+    },
+    {
+      "id": "ci-joint-agreement",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "ci-joint 在句首或名词前通常不变，在名词后随名词配合。",
+      "cue": "放在名词后随名词配合",
+      "examples": [
+        "Ci-joint les documents demandés. / Veuillez consulter les pièces ci-jointes."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R45"
       ]
     }
   ],
@@ -2955,6 +2983,24 @@
       "candidates": [
         "F-R35",
         "A-87"
+      ]
+    },
+    {
+      "id": "D21",
+      "topic": "ci-joint-agreement",
+      "positions": {
+        "fable": "F-R45 含位置与配合，F-R42 含 ne … guère",
+        "astra": "首轮只保留附件用法和部分书面语体标志"
+      },
+      "ruling": "补 ci-joint 位置与配合、ne … guère",
+      "reason": "候选内容不得在合并时删减",
+      "items": [
+        "ci-joint-agreement",
+        "soutenu-markers"
+      ],
+      "candidates": [
+        "F-R45",
+        "F-R42"
       ]
     }
   ]
