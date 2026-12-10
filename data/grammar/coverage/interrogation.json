@@ -1299,6 +1299,10 @@
           {
             "point": "interrogation",
             "rule": "int-quel-lequel"
+          },
+          {
+            "point": "passe-compose",
+            "rule": "avoir-cod-agree"
           }
         ]
       }
@@ -3022,6 +3026,53 @@
           {
             "point": "registre-inversion",
             "rule": "ri-je-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puis-je-present-form",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-inv-je-puis",
+      "claim": "pouvoir 的 je 现在时在倒装问句里用 puis；词形在「直陈式现在时」回指本条。",
+      "cue": "必须改用特殊形式",
+      "examples": [
+        "{v:Puis-je} vous emprunter votre stylo une minute ?"
+      ],
+      "drills": [
+        {
+          "s": "Puis-je vous emprunter votre stylo une minute ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I18",
+        "A-48"
+      ],
+      "cross": {
+        "topic": "puis-je-form",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-je-puis"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "puis-je"
           }
         ]
       }
@@ -5129,6 +5180,23 @@
       "candidates": [
         "O-15",
         "F-I22"
+      ]
+    },
+    {
+      "id": "D25",
+      "topic": "puis-je-form-backref",
+      "positions": {
+        "fable": "为 present#puis-je 另立 topic puis-je-form 并在本点回指",
+        "astra": "不得靠换名绕过 C9，仅当现象不同才另立"
+      },
+      "ruling": "另立 puis-je-form：本 topic 只讲 pouvoir 的特殊词形，je-inversion 讲一人称倒装的范围。",
+      "reason": "registre-inversion 冻结且与 present 无 related 边，present 无法加入 je-inversion。",
+      "items": [
+        "puis-je-present-form"
+      ],
+      "candidates": [
+        "F-I18",
+        "A-48"
       ]
     }
   ]

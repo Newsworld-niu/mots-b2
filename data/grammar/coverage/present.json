@@ -1,0 +1,5067 @@
+{
+  "point": "present",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "subj-pronouns-subject-required",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "subj-pronouns",
+      "claim": "普通陈述句中，动词随六个人称变位，代词主语通常要写出。",
+      "cue": "普通陈述句中",
+      "examples": [
+        "Nous parlons français à la maison."
+      ],
+      "drills": [
+        {
+          "s": "Nous parlons français à la maison."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-01"
+      ]
+    },
+    {
+      "id": "subj-pronouns-address",
+      "kind": "register",
+      "strength": "must",
+      "rule": "subj-pronouns",
+      "claim": "对熟人用 tu；对一人礼貌称呼也用 vous 及相应的动词形式。",
+      "cue": "动词照样用 vous 形式",
+      "examples": [
+        "Madame, vous cherchez la gare ?"
+      ],
+      "drills": [
+        {
+          "s": "Madame, vous cherchez la gare ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "subj-pronouns-elision",
+      "kind": "error",
+      "strength": "must",
+      "rule": "subj-pronouns",
+      "claim": "habite 的 h 是哑音，je 在它前面省音成 j’。",
+      "cue": "habite 的 h 是哑音",
+      "examples": [
+        "{c:J'}habite à Lyon."
+      ],
+      "wrong": [
+        "Je habite à Lyon."
+      ],
+      "drills": [
+        {
+          "s": "Je habite à Lyon."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "subj-pronouns-gender-group",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "subj-pronouns",
+      "claim": "全女性群体用 elles，男性或混合群体用 ils。",
+      "cue": "ils 指全是男性或男女混合的一群人",
+      "examples": [
+        "Louise et Ana habitent ensemble ; elles étudient à Tours."
+      ],
+      "drills": [
+        {
+          "s": "Louise et Ana habitent ensemble ; elles étudient à Tours."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "subj-pronouns-shared-subject",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "subj-pronouns",
+      "claim": "并列动词主语相同时，第二个动词可共用前一个主语。",
+      "cue": "第二个动词前可省重复主语",
+      "examples": [
+        "Je lis le chapitre et prends des notes."
+      ],
+      "drills": [
+        {
+          "s": "Je lis le chapitre et prends des notes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "subj-pronouns-informal-elision",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "subj-pronouns",
+      "claim": "熟人口语可缩合 tu as 或省略否定词 ne。",
+      "cue": "口语里也会听到",
+      "examples": [
+        "À un ami : « T'as pas froid ? »"
+      ],
+      "drills": [
+        {
+          "s": "À un ami : « T'as pas froid ? »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "主语代词与 tu / vous",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-09"
+      ]
+    },
+    {
+      "id": "on-singular-third-singular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "on-singular",
+      "claim": "主语 on 的动词用第三人称单数。",
+      "cue": "on 的动词都用第三人称单数",
+      "examples": [
+        "On {v:mange} ensemble ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "On mange ensemble ce soir ?",
+          "b": [
+            3,
+            8
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "on-singular-sommes",
+      "kind": "error",
+      "strength": "must",
+      "rule": "on-singular",
+      "claim": "把 on 当成 nous，用了 nous 的动词。on 的动词用第三人称单数；意思是「我们」时，形容词可以用复数。",
+      "cue": "把 on 当成 nous",
+      "examples": [
+        "On {v:est} prêts."
+      ],
+      "wrong": [
+        "On sommes prêts."
+      ],
+      "drills": [
+        {
+          "s": "On sommes prêts."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-06"
+      ]
+    },
+    {
+      "id": "on-singular-shared-nous",
+      "kind": "register",
+      "strength": "must",
+      "rule": "on-singular",
+      "claim": "日常对话中 on 可指我们，也可泛指人们。",
+      "cue": "也可以泛指",
+      "examples": [
+        "— On rentre ensemble ? — Oui, on prend le même bus."
+      ],
+      "drills": [
+        {
+          "s": "— On rentre ensemble ? — Oui, on prend le même bus."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "on-singular-formal-nous",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "on-singular",
+      "claim": "正式报告中推荐用 nous 指作者群体，口语也常用 on。",
+      "cue": "推荐用 nous",
+      "examples": [
+        "Dans notre rapport, nous présentons les résultats."
+      ],
+      "drills": [
+        {
+          "s": "Dans notre rapport, nous présentons les résultats."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "on-singular-collective",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "on-singular",
+      "claim": "集合名词作单数主语，动词用第三人称单数。",
+      "cue": "形式上是单数的集体名词",
+      "examples": [
+        "Tout le monde est d'accord ?"
+      ],
+      "drills": [
+        {
+          "s": "Tout le monde est d'accord ?",
+          "b": [
+            14,
+            17
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "on-singular-referent",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "on-singular",
+      "claim": "on 指我们时推荐按所指配合；按泛指理解时也可见阳性单数。",
+      "cue": "表语按所指配合",
+      "examples": [
+        "On est contents."
+      ],
+      "drills": [
+        {
+          "s": "Nous sommes contents.",
+          "answer": "On est contents."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 在口语里等于「我们」，动词用第三人称单数",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "所指明确时的性数配合与泛指的区别",
+          "status": "checked",
+          "source": "oqlf",
+          "title": "Accord de l’adjectif avec le pronom on",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/21708/la-grammaire/ladjectif/accord-de-ladjectif/accord-de-ladjectif-qui-qualifie-un-pronom-personnel/accord-de-ladjectif-avec-le-pronom-on"
+        }
+      ],
+      "from": [
+        "F-09",
+        "A-02"
+      ],
+      "cross": {
+        "topic": "on-agreement",
+        "owner": {
+          "point": "passe-compose",
+          "rule": "agree-on-vous"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "on-singular"
+          }
+        ]
+      }
+    },
+    {
+      "id": "er-basic-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "er-basic",
+      "claim": "规则第一组动词去掉 -er，再按人称加词尾。",
+      "cue": "去掉不定式的",
+      "examples": [
+        "Tu parles trois langues ? C'est impressionnant !"
+      ],
+      "drills": [
+        {
+          "s": "Tu parles trois langues ? C'est impressionnant !",
+          "b": [
+            3,
+            9
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-10"
+      ]
+    },
+    {
+      "id": "er-basic-silent-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "er-basic",
+      "claim": "单数和第三人称复数的哑音词尾，要看主语确定写法。",
+      "cue": "四个形式读音相同",
+      "examples": [
+        "Mes parents habitent à la campagne depuis dix ans."
+      ],
+      "drills": [
+        {
+          "s": "Mes parents habitent à la campagne depuis dix ans.",
+          "b": [
+            12,
+            20
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "er-basic-tu-s",
+      "kind": "error",
+      "strength": "must",
+      "rule": "er-basic",
+      "claim": "漏了 tu 的词尾 -s。-er 动词 tu 形式是 -es，s 虽然不发音，写的时候不能少。",
+      "cue": "漏了 tu 的词尾 -s",
+      "examples": [
+        "Tu parl{v:es} trop fort."
+      ],
+      "wrong": [
+        "Tu parle trop fort."
+      ],
+      "drills": [
+        {
+          "s": "Tu parle trop fort."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-12"
+      ]
+    },
+    {
+      "id": "er-basic-vowel-stem",
+      "kind": "error",
+      "strength": "must",
+      "rule": "er-basic",
+      "claim": "étudier 去 -er 后词干是 étudi-，再为 je 加 -e。",
+      "cue": "étudier 去 -er 后词干是 étudi-",
+      "examples": [
+        "J'étudi{v:e} le français."
+      ],
+      "wrong": [
+        "J'étudis le français."
+      ],
+      "drills": [
+        {
+          "s": "J'étudis le français."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "er-basic-irregular-aller",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "er-basic",
+      "claim": "aller 虽以 -er 结尾，却有自己的变位。",
+      "cue": "却是不规则动词",
+      "examples": [
+        "Vous regardez la carte et vous allez au marché."
+      ],
+      "drills": [
+        {
+          "s": "Vous regardez la carte et vous allez au marché."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的基本变位",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-14"
+      ]
+    },
+    {
+      "id": "etre-avoir-aller-faire-four-verbs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-avoir-aller-faire",
+      "claim": "être、avoir、aller、faire 的六个人称须单独掌握。",
+      "cue": "六个人称要整体背",
+      "examples": [
+        "Nous faisons les courses le samedi matin, puis nous rentrons déjeuner."
+      ],
+      "drills": [
+        {
+          "s": "Nous faisons les courses le samedi matin, puis nous rentrons déjeuner.",
+          "b": [
+            5,
+            12
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "etre-avoir-aller-faire-faites",
+      "kind": "error",
+      "strength": "must",
+      "rule": "etre-avoir-aller-faire",
+      "claim": "按「vous → -ez」类推。vous 不以 -ez 结尾的只有 être、faire、dire 三个动词（vous êtes、vous faites、vous dites）和它们的部分派生词：refaire、défaire、satisfaire → vous refaites、défaites、satisfaites；dire 的派生词里只有 redire 同 dire（vous redites），contredire、interdire、prédire 仍是 -disez。",
+      "cue": "按「vous → -ez」类推",
+      "examples": [
+        "Qu'est-ce que vous {v:faites} ce soir ?"
+      ],
+      "wrong": [
+        "Qu'est-ce que vous faisez ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Qu'est-ce que vous faisez ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-16"
+      ]
+    },
+    {
+      "id": "etre-avoir-aller-faire-vont",
+      "kind": "error",
+      "strength": "must",
+      "rule": "etre-avoir-aller-faire",
+      "claim": "把 aller 当成规则的 -er 动词。aller 不规则：ils vont，和 sont、ont、font 一样以 -ont 结尾。",
+      "cue": "把 aller 当成规则的 -er 动词",
+      "examples": [
+        "Ils {v:vont} à la plage."
+      ],
+      "wrong": [
+        "Ils allent à la plage."
+      ],
+      "drills": [
+        {
+          "s": "Ils allent à la plage."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "etre-avoir-aller-faire-liaison",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-avoir-aller-faire",
+      "claim": "ils sont 的 s 是清音，ils ont 的连读辅音是浊音 z。",
+      "cue": "连诵",
+      "examples": [
+        "Paul et Luc ont trente ans : ils ont le même âge."
+      ],
+      "drills": [
+        {
+          "s": "Paul et Luc ont trente ans : ils ont le même âge."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-18"
+      ]
+    },
+    {
+      "id": "etre-avoir-aller-faire-avoir-states",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "etre-avoir-aller-faire",
+      "claim": "表达饥渴、恐惧或年龄时，常用 avoir 加名词。",
+      "cue": "表达饥渴、恐惧或年龄时",
+      "examples": [
+        "Après le sport, j'ai soif."
+      ],
+      "drills": [
+        {
+          "s": "Après le sport, j'ai soif."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être、avoir、aller、faire 的六个人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-19"
+      ],
+      "cross": {
+        "topic": "avoir-etats",
+        "owner": {
+          "point": "mots-confondus",
+          "rule": "mc-avoir-etats"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "etre-avoir-aller-faire"
+          }
+        ]
+      }
+    },
+    {
+      "id": "finir-iss-stem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "finir",
+      "claim": "第二组单数用 -is、-is、-it，复数使用带 iss 的词干。",
+      "cue": "复数在词干后插入",
+      "examples": [
+        "Les élèves choisissent leurs options en fin d'année."
+      ],
+      "drills": [
+        {
+          "s": "Les élèves choisissent leurs options en fin d'année.",
+          "b": [
+            11,
+            22
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "finir-plural-issent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "finir",
+      "claim": "把 finir 当成 partir 类。finir 是第二组，复数要插入 -iss-：ils finissent。",
+      "cue": "把 finir 当成 partir 类",
+      "examples": [
+        "Les cours fin{v:issent} à midi."
+      ],
+      "wrong": [
+        "Les cours finent à midi."
+      ],
+      "drills": [
+        {
+          "s": "Les cours finent à midi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "finir-participle-test",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "finir",
+      "claim": "现在分词有 -issant 的 -ir 动词通常属第二组。",
+      "cue": "现在分词是",
+      "examples": [
+        "En grandissant, les enfants grandissent aussi en autonomie."
+      ],
+      "drills": [
+        {
+          "s": "En grandissant, les enfants grandissent aussi en autonomie."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "finir 类（第二组）：复数插入 -iss-",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "partir-stem-shortening",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partir",
+      "claim": "partir 类单数缩短词干，复数恢复末辅音。",
+      "cue": "单数去掉词干最后的辅音",
+      "examples": [
+        "Les trains pour Paris partent toutes les heures."
+      ],
+      "drills": [
+        {
+          "s": "Les trains pour Paris partent toutes les heures.",
+          "b": [
+            22,
+            29
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "partir-je-s",
+      "kind": "error",
+      "strength": "must",
+      "rule": "partir",
+      "claim": "以为单数去掉词尾就行。partir 类单数是 je pars、tu pars、il part，je 的形式以 -s 结尾。",
+      "cue": "以为单数去掉词尾就行",
+      "examples": [
+        "Je par{v:s} demain matin."
+      ],
+      "wrong": [
+        "Je part demain matin."
+      ],
+      "drills": [
+        {
+          "s": "Je part demain matin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "partir-plural-stem",
+      "kind": "error",
+      "strength": "must",
+      "rule": "partir",
+      "claim": "把 finir 的 -iss- 套到所有 -ir 动词上。partir 不是第二组，复数直接在词干 part- 后加 -ons。",
+      "cue": "把 finir 的 -iss- 套到所有 -ir 动词上",
+      "examples": [
+        "Nous part{v:ons} à huit heures."
+      ],
+      "wrong": [
+        "Nous partissons à huit heures."
+      ],
+      "drills": [
+        {
+          "s": "Nous partissons à huit heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-25"
+      ]
+    },
+    {
+      "id": "partir-stable-stems",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "partir",
+      "claim": "courir、rire、conclure 不按 partir 的方式缩短单数词干。",
+      "cue": "courir、rire、conclure 不按 partir 的方式缩短单数词干",
+      "examples": [
+        "Tu cours, nous courons à tes côtés."
+      ],
+      "drills": [
+        {
+          "s": "Tu cours, nous courons à tes côtés."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "partir 类：单数去掉词干最后的辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-26"
+      ]
+    },
+    {
+      "id": "impersonal-present-dummy-il",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "impersonal-present",
+      "claim": "无人称天气与必要性结构中的 il 不指任何人。",
+      "cue": "并不指某个人",
+      "examples": [
+        "Dehors, il pleut ; il faut prendre un parapluie."
+      ],
+      "drills": [
+        {
+          "s": "Dehors, il pleut ; il faut prendre un parapluie."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-69"
+      ]
+    },
+    {
+      "id": "impersonal-present-valoir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "impersonal-present",
+      "claim": "ça vaut 用来估价，il vaut mieux 加不定式给建议。",
+      "cue": "说价格用",
+      "examples": [
+        "Pour économiser, il vaut mieux attendre les soldes."
+      ],
+      "drills": [
+        {
+          "s": "Pour économiser, il vaut mieux attendre les soldes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-70"
+      ]
+    },
+    {
+      "id": "impersonal-present-figurative-rain",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "impersonal-present",
+      "claim": "比喻性的 pleuvoir 可以随复数主语变位。",
+      "cue": "偶有复数主语",
+      "examples": [
+        "À l'annonce des résultats, les critiques pleuvent."
+      ],
+      "drills": [
+        {
+          "s": "À l'annonce des résultats, les critiques pleuvent."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "无人称的 il：il faut、il pleut",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "subject-agreement-coordination",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "subject-agreement",
+      "claim": "并列主语含 moi 按 nous 配合，含 toi 而无 moi 按 vous 配合。",
+      "cue": "并列主语里有",
+      "examples": [
+        "Paul et moi faisons la cuisine ; toi et lui, vous servez la soupe."
+      ],
+      "drills": [
+        {
+          "s": "Paul et moi faisons la cuisine ; toi et lui, vous servez la soupe."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "subject-agreement-majority",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "subject-agreement",
+      "claim": "la plupart des gens 按复数配合，tout le monde 按单数配合。",
+      "cue": "用单数，la plupart des gens 用复数",
+      "examples": [
+        "La plupart des invités arrivent à pied."
+      ],
+      "drills": [
+        {
+          "s": "La plupart des invités arrivent à pied."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "subject-agreement-qui-antecedent",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "subject-agreement",
+      "claim": "主语关系代词 qui 后的动词随先行词配合。",
+      "cue": "所指的先行词配合",
+      "examples": [
+        "C'est moi qui {v:suis} responsable du projet."
+      ],
+      "drills": [
+        {
+          "s": "C'est moi qui est responsable du projet.",
+          "b": [
+            14,
+            17
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "subject-agreement-qui-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "subject-agreement",
+      "claim": "qui 指前面的 moi，être 按 je 变成 suis。",
+      "cue": "qui 指前面的 moi",
+      "examples": [
+        "C'est moi qui {v:suis} responsable du projet."
+      ],
+      "wrong": [
+        "C'est moi qui est responsable du projet."
+      ],
+      "drills": [
+        {
+          "s": "C'est moi qui est responsable du projet."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "并列主语、数量词与 qui：动词跟谁配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "ger-cer-geons",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "-ger 的 nous 形式保留 e 来维持软音。",
+      "cue": "前多写一个 e",
+      "examples": [
+        "Cette année, nous partageons un appartement avec deux étudiants."
+      ],
+      "drills": [
+        {
+          "s": "Cette année, nous partageons un appartement avec deux étudiants.",
+          "b": [
+            18,
+            28
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-27"
+      ],
+      "cross": {
+        "topic": "ger-cer-soft-consonant",
+        "owner": {
+          "point": "present",
+          "rule": "ger-cer"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "ger-cer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ger-cer-soft-g",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "直接套词尾 -ons。-ger 动词在 o 前要保留 e，才能读成 [ʒ]；-cer 动词同理写成 ç：nous commençons。",
+      "cue": "直接套词尾 -ons",
+      "examples": [
+        "Nous mang{v:eons} à midi."
+      ],
+      "wrong": [
+        "Nous mangons à midi."
+      ],
+      "drills": [
+        {
+          "s": "Nous mangons à midi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    },
+    {
+      "id": "ger-cer-cedilla",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "nous 的 -ons 以 o 开头，为保持软音写 çons。",
+      "cue": "nous 的 -ons 以 o 开头",
+      "examples": [
+        "Nous commen{v:çons} à neuf heures."
+      ],
+      "wrong": [
+        "Nous commencons à neuf heures."
+      ],
+      "drills": [
+        {
+          "s": "Nous commencons à neuf heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "ger-cer-nous-only",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "在直陈式现在时，软音所需的 ge、ç 微调只出现在 nous 形式。",
+      "cue": "改动只发生在 nous 形式",
+      "examples": [
+        "Vous commencez à quelle heure demain ?"
+      ],
+      "drills": [
+        {
+          "s": "Vous commencez à quelle heure demain ?",
+          "b": [
+            5,
+            14
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-30"
+      ]
+    },
+    {
+      "id": "ger-cer-guer",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "-guer 的词干保留 u，不照 -ger 增加 e。",
+      "cue": "的 u 属于词干",
+      "examples": [
+        "Nous naviguons près des îles."
+      ],
+      "drills": [
+        {
+          "s": "Nous naviguons près des îles."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ger 和 -cer：nous 形式改拼写",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "O-04"
+      ]
+    },
+    {
+      "id": "eler-eter-consonant-doubling",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "eler-eter",
+      "claim": "appeler、jeter 在哑音词尾前双写辅音。",
+      "cue": "双写辅音",
+      "examples": [
+        "Je m'appe{v:lle} Thomas."
+      ],
+      "drills": [
+        {
+          "s": "Je m'appele Thomas.",
+          "b": [
+            3,
+            11
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "eler-eter-appelle",
+      "kind": "error",
+      "strength": "must",
+      "rule": "eler-eter",
+      "claim": "照着不定式 appeler 只写一个 l。appeler 在 je、tu、il、ils 四个形式里双写 ll（nous appelons 才是一个 l）。",
+      "cue": "照着不定式 appeler 只写一个 l",
+      "examples": [
+        "Je m'appe{v:lle} Thomas."
+      ],
+      "wrong": [
+        "Je m'appele Thomas."
+      ],
+      "drills": [
+        {
+          "s": "Je m'appele Thomas."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-32"
+      ]
+    },
+    {
+      "id": "eler-eter-single-l",
+      "kind": "error",
+      "strength": "must",
+      "rule": "eler-eter",
+      "claim": "nous 的词尾发音，appeler 不双写 l。",
+      "cue": "nous 的词尾发音",
+      "examples": [
+        "Nous appe{v:lons} le médecin."
+      ],
+      "wrong": [
+        "Nous appellons le médecin."
+      ],
+      "drills": [
+        {
+          "s": "Nous appellons le médecin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "eler-eter-accent-choice",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "eler-eter",
+      "claim": "acheter、geler 在同一位置写 è，不双写辅音。",
+      "cue": "改加重音",
+      "examples": [
+        "Tu achètes toujours tes légumes ici ?"
+      ],
+      "drills": [
+        {
+          "s": "Tu achètes toujours tes légumes ici ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "eler-eter-mute-e",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "eler-eter",
+      "claim": "lever、mener、peser 在哑音词尾前也写 è。",
+      "cue": "的 e 也会变成",
+      "examples": [
+        "Je me l{v:ève} à sept heures."
+      ],
+      "drills": [
+        {
+          "s": "Je me leve à sept heures.",
+          "b": [
+            6,
+            10
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "eler-eter-leve",
+      "kind": "error",
+      "strength": "must",
+      "rule": "eler-eter",
+      "claim": "je 的词尾不发音，lever 的词干 e 变为 è。",
+      "cue": "je 的词尾不发音",
+      "examples": [
+        "Je me l{v:ève} à sept heures."
+      ],
+      "wrong": [
+        "Je me leve à sept heures."
+      ],
+      "drills": [
+        {
+          "s": "Je me leve à sept heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-eler、-eter 与 lever 类：双写辅音或写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "e-accent-er-accent-shift",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "e-accent-er",
+      "claim": "préférer 一类在哑音词尾前把词干的 é 改为 è。",
+      "cue": "四个不发音的词尾前",
+      "examples": [
+        "Ils préf{v:èrent} le thé."
+      ],
+      "drills": [
+        {
+          "s": "Ils préférent le thé.",
+          "b": [
+            4,
+            13
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-37"
+      ]
+    },
+    {
+      "id": "e-accent-er-preferent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "e-accent-er",
+      "claim": "照着不定式保留 é。ils 的词尾 -ent 不发音，前面的 é 要改成 è（nous préférons 才保留 é）。",
+      "cue": "照着不定式保留 é",
+      "examples": [
+        "Ils préf{v:èrent} le thé."
+      ],
+      "wrong": [
+        "Ils préférent le thé."
+      ],
+      "drills": [
+        {
+          "s": "Ils préférent le thé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "e-accent-er-plural-accent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "e-accent-er",
+      "claim": "nous 的词尾发音，préférer 保留 é。",
+      "cue": "nous 的词尾发音",
+      "examples": [
+        "Nous préf{v:érons} le café."
+      ],
+      "wrong": [
+        "Nous préfèrons le café."
+      ],
+      "drills": [
+        {
+          "s": "Nous préfèrons le café."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "é + 辅音 + er：é 在不发音词尾前变 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-39"
+      ]
+    },
+    {
+      "id": "oyer-uyer-y-i",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "oyer-uyer",
+      "claim": "-oyer、-uyer 在哑音词尾前把 y 改 i，nous 和 vous 留 y。",
+      "cue": "在不发音的词尾前把 y 换成 i",
+      "examples": [
+        "J'envo{v:ie} un message à Paul."
+      ],
+      "drills": [
+        {
+          "s": "J'envoye un message à Paul.",
+          "b": [
+            0,
+            8
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-oyer、-uyer：y 在不发音词尾前变 i",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-oyer、-uyer：y 在不发音词尾前变 i",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-oyer、-uyer：y 在不发音词尾前变 i",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    },
+    {
+      "id": "oyer-uyer-envoie",
+      "kind": "error",
+      "strength": "must",
+      "rule": "oyer-uyer",
+      "claim": "envoyer 在 je 的哑音词尾前把 y 改成 i。",
+      "cue": "envoyer 在 je 的哑音词尾前把 y 改成 i",
+      "examples": [
+        "J'envo{v:ie} un message à Paul."
+      ],
+      "wrong": [
+        "J'envoye un message à Paul."
+      ],
+      "drills": [
+        {
+          "s": "J'envoye un message à Paul."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-oyer、-uyer：y 在不发音词尾前变 i",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-oyer、-uyer：y 在不发音词尾前变 i",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-oyer、-uyer：y 在不发音词尾前变 i",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-41"
+      ]
+    },
+    {
+      "id": "ouvrir-er-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ouvrir",
+      "claim": "ouvrir、offrir、cueillir 等第三组动词用第一组样式的单数词尾。",
+      "cue": "现在时却用",
+      "examples": [
+        "Le magasin ouvre à neuf heures."
+      ],
+      "drills": [
+        {
+          "s": "Le magasin ouvre à neuf heures.",
+          "b": [
+            11,
+            16
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "ouvrir 类：-ir 动词照 -er 的词尾变",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "ouvrir 类：-ir 动词照 -er 的词尾变",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "ouvrir 类：-ir 动词照 -er 的词尾变",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-42"
+      ],
+      "cross": {
+        "topic": "ouvrir-class-er-endings",
+        "owner": {
+          "point": "present",
+          "rule": "ouvrir"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "tu-drop-s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-stems-stem-sets",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "三词干动词要分别记单数、nous 或 vous、以及 ils 形式。",
+      "cue": "有三个词干",
+      "examples": [
+        "Nous voulons agrandir la cuisine pour avoir plus d'espace."
+      ],
+      "drills": [
+        {
+          "s": "Nous voulons agrandir la cuisine pour avoir plus d'espace.",
+          "b": [
+            5,
+            12
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-43"
+      ]
+    },
+    {
+      "id": "three-stems-prennent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "按「去掉 -re 加 -ent」类推。prendre 有三个词干：je prends、nous prenons、ils prennent（双写 n）。",
+      "cue": "按「去掉 -re 加 -ent」类推",
+      "examples": [
+        "Le soir, ils {v:prennent} le bus."
+      ],
+      "wrong": [
+        "Le soir, ils prendent le bus."
+      ],
+      "drills": [
+        {
+          "s": "Le soir, ils prendent le bus."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-44"
+      ]
+    },
+    {
+      "id": "three-stems-x-ending",
+      "kind": "error",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "peut 属于 il；je 搭配 peux。",
+      "cue": "peut 属于 il",
+      "examples": [
+        "Je {v:peux} venir demain."
+      ],
+      "wrong": [
+        "Je peut venir demain."
+      ],
+      "drills": [
+        {
+          "s": "Je peut venir demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-45"
+      ]
+    },
+    {
+      "id": "three-stems-recevoir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "recevoir 要分清 reçois、recevons、reçoivent 三种词干。",
+      "cue": "三种词干",
+      "examples": [
+        "Ces jeunes artistes reçoivent une bourse."
+      ],
+      "drills": [
+        {
+          "s": "Ces jeunes artistes reçoivent une bourse."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-46"
+      ]
+    },
+    {
+      "id": "three-stems-cedilla",
+      "kind": "error",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "reçois 的 ç 在 o 前保持软音。",
+      "cue": "reçois 的 ç 在 o 前保持软音",
+      "examples": [
+        "Je re{v:çois} beaucoup de messages."
+      ],
+      "wrong": [
+        "Je recois beaucoup de messages."
+      ],
+      "drills": [
+        {
+          "s": "Je recois beaucoup de messages."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-47"
+      ]
+    },
+    {
+      "id": "three-stems-derivatives",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "同一家族的派生词通常沿用基本动词的变位模式。",
+      "cue": "由它们派生的动词变法相同",
+      "examples": [
+        "Elle comprend un peu le lituanien."
+      ],
+      "drills": [
+        {
+          "s": "Elle comprend un peu le lituanien.",
+          "b": [
+            5,
+            13
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-48"
+      ]
+    },
+    {
+      "id": "three-stems-mourir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "three-stems",
+      "claim": "mourir 的三组形式以 meurs、mourons、meurent 为代表。",
+      "cue": "mourir 的三组形式以 meurs、mourons、meurent 为代表",
+      "examples": [
+        "Ces plantes meurent sans lumière."
+      ],
+      "drills": [
+        {
+          "s": "Ces plantes meurent sans lumière."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三词干动词：prendre、venir、pouvoir 等",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-49"
+      ]
+    },
+    {
+      "id": "puis-je-inverted-form",
+      "kind": "error",
+      "strength": "must",
+      "rule": "puis-je",
+      "claim": "照 tu peux 倒装。pouvoir 的 je 倒装只用 puis-je。",
+      "cue": "照 tu peux 倒装",
+      "examples": [
+        "{v:Puis}-je entrer ?"
+      ],
+      "wrong": [
+        "Peux-je entrer ?",
+        "Peux-je"
+      ],
+      "drills": [
+        {
+          "s": "Peux-je entrer ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-74"
+      ],
+      "cross": {
+        "topic": "puis-je-form",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-je-puis"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "puis-je"
+          }
+        ]
+      }
+    },
+    {
+      "id": "puis-je-everyday-request",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "puis-je",
+      "claim": "正式请求可说 Puis-je，日常说 Je peux… ? 更自然。",
+      "cue": "日常提问用",
+      "examples": [
+        "Entre amis : « Je peux entrer ? »"
+      ],
+      "drills": [
+        {
+          "s": "Entre amis : « Je peux entrer ? »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-75"
+      ]
+    },
+    {
+      "id": "puis-je-affirmative-puis",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "puis-je",
+      "claim": "肯定句中的 je puis 也见于正式语体。",
+      "cue": "是较正式的变体",
+      "examples": [
+        "Dans sa lettre, elle écrit : « Je puis vous assurer de mon soutien. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans sa lettre, elle écrit : « Je puis vous assurer de mon soutien. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "Puis-je…？：pouvoir 倒装时的 je 形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-06"
+      ]
+    },
+    {
+      "id": "dre-mettre-third-singular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "dre-mettre",
+      "claim": "vendre 类的第三人称单数保留词干末辅音，不另加 t。",
+      "cue": "第三人称单数不再加",
+      "examples": [
+        "Elle met toujours trop de sel dans la soupe."
+      ],
+      "drills": [
+        {
+          "s": "Elle met toujours trop de sel dans la soupe.",
+          "b": [
+            5,
+            8
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-53"
+      ]
+    },
+    {
+      "id": "dre-mettre-met",
+      "kind": "error",
+      "strength": "must",
+      "rule": "dre-mettre",
+      "claim": "把 je / tu 的 -s 用到第三人称。mettre 的 il 形式是 met：词干的 t 已经在词尾，不再加 -s 或 -t。",
+      "cue": "il 形式",
+      "examples": [
+        "Il {v:met} son manteau."
+      ],
+      "wrong": [
+        "Il mets son manteau."
+      ],
+      "drills": [
+        {
+          "s": "Il mets son manteau."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-54"
+      ]
+    },
+    {
+      "id": "dre-mettre-attend",
+      "kind": "error",
+      "strength": "must",
+      "rule": "dre-mettre",
+      "claim": "attendre 的第三人称单数保留 d，不再另加 t。",
+      "cue": "attendre 的第三人称单数保留 d",
+      "examples": [
+        "Elle atten{v:d} le bus."
+      ],
+      "wrong": [
+        "Elle attent le bus."
+      ],
+      "drills": [
+        {
+          "s": "Elle attent le bus."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-55"
+      ]
+    },
+    {
+      "id": "dre-mettre-indre-boundary",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "dre-mettre",
+      "claim": "-indre、-soudre 的第三人称单数不能照 vendre 保留 d。",
+      "cue": "-indre、-soudre 的第三人称单数不能照 vendre 保留 d",
+      "examples": [
+        "Il vend ses tableaux, mais il peint encore chaque matin."
+      ],
+      "drills": [
+        {
+          "s": "Il vend ses tableaux, mais il peint encore chaque matin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-dre 动词与 mettre：单数保留词干辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-08"
+      ]
+    },
+    {
+      "id": "indre-soudre-indre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indre-soudre",
+      "claim": "-indre 的单数词干不留 d，复数词干出现 gn。",
+      "cue": "复数词干有 gn",
+      "examples": [
+        "Il étein{v:t} la lumière."
+      ],
+      "drills": [
+        {
+          "s": "Il éteind la lumière.",
+          "b": [
+            3,
+            9
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-56"
+      ]
+    },
+    {
+      "id": "indre-soudre-extinguish",
+      "kind": "error",
+      "strength": "must",
+      "rule": "indre-soudre",
+      "claim": "éteindre 的单数词干不用 d，il 的形式为 éteint。",
+      "cue": "éteindre 的单数词干不用 d",
+      "examples": [
+        "Il étein{v:t} la lumière."
+      ],
+      "wrong": [
+        "Il éteind la lumière."
+      ],
+      "drills": [
+        {
+          "s": "Il éteind la lumière."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-57"
+      ]
+    },
+    {
+      "id": "indre-soudre-resoudre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "indre-soudre",
+      "claim": "résoudre 的单数 résout 与复数 résolvons 分属两套词干。",
+      "cue": "复数用 résolv-",
+      "examples": [
+        "Il résout seul ce cas ; nous résolvons les autres ensemble."
+      ],
+      "drills": [
+        {
+          "s": "Il résout seul ce cas ; nous résolvons les autres ensemble."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-58"
+      ]
+    },
+    {
+      "id": "indre-soudre-related-stems",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "indre-soudre",
+      "claim": "dissoudre 和 absoudre 的复数也可见 solv 词干。",
+      "cue": "的相似变位读到能认",
+      "examples": [
+        "Pendant la démonstration, les cristaux se dissolvent dans l'eau."
+      ],
+      "drills": [
+        {
+          "s": "Pendant la démonstration, les cristaux se dissolvent dans l'eau."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-indre 与 résoudre 的单复数词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-59"
+      ]
+    },
+    {
+      "id": "voir-croire-plural-stems",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "voir-croire",
+      "claim": "voir 的单数及 ils 形式用 i，nous 和 vous 形式用 y。",
+      "cue": "形式又回到 i",
+      "examples": [
+        "Ils ont de la chance : ils voient la mer depuis leur balcon."
+      ],
+      "drills": [
+        {
+          "s": "Ils ont de la chance : ils voient la mer depuis leur balcon.",
+          "b": [
+            27,
+            33
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-60"
+      ]
+    },
+    {
+      "id": "voir-croire-voient",
+      "kind": "error",
+      "strength": "must",
+      "rule": "voir-croire",
+      "claim": "把 nous voyons 的 y 带到 ils。ils voient 的词尾 -ent 不发音，前面写 i。",
+      "cue": "把 nous voyons 的 y 带到 ils",
+      "examples": [
+        "Ils {v:voient} mal sans lunettes."
+      ],
+      "wrong": [
+        "Ils voyent mal sans lunettes.",
+        "voyent"
+      ],
+      "drills": [
+        {
+          "s": "Ils voyent mal sans lunettes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-61"
+      ]
+    },
+    {
+      "id": "voir-croire-fuir",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "voir-croire",
+      "claim": "fuir 与 s’enfuir 在 nous、vous 也有 y。",
+      "cue": "fuir 与 s’enfuir 在 nous、vous 也有 y",
+      "examples": [
+        "Le chat avance ; les oiseaux s'enfuient."
+      ],
+      "drills": [
+        {
+          "s": "Le chat avance ; les oiseaux s'enfuient."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "voir、croire：ils voient、croient",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-62"
+      ]
+    },
+    {
+      "id": "other-irreg-re-plural-consonant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "other-irreg-re",
+      "claim": "dire、lire、écrire 等在复数词干中可见额外的辅音。",
+      "cue": "复数在词干后多出一个辅音",
+      "examples": [
+        "Elle traduit des romans du roumain vers le français."
+      ],
+      "drills": [
+        {
+          "s": "Elle traduit des romans du roumain vers le français.",
+          "b": [
+            5,
+            12
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-63"
+      ]
+    },
+    {
+      "id": "other-irreg-re-dites",
+      "kind": "error",
+      "strength": "must",
+      "rule": "other-irreg-re",
+      "claim": "dire 对 vous 的特殊形式为 dites。",
+      "cue": "dire 对 vous 的特殊形式为 dites",
+      "examples": [
+        "Vous {v:dites} toujours la même chose."
+      ],
+      "wrong": [
+        "Vous disez toujours la même chose."
+      ],
+      "drills": [
+        {
+          "s": "Vous disez toujours la même chose."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-64"
+      ]
+    },
+    {
+      "id": "other-irreg-re-circumflex",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "other-irreg-re",
+      "claim": "传统拼法在 il connaît、il paraît 中保留长音符。",
+      "cue": "形式写 î",
+      "examples": [
+        "Il paraît fatigué ce matin."
+      ],
+      "drills": [
+        {
+          "s": "Il paraît fatigué ce matin.",
+          "b": [
+            3,
+            9
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-65"
+      ]
+    },
+    {
+      "id": "other-irreg-re-suivre",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "other-irreg-re",
+      "claim": "je suis 可以表示身份，也可以是 suivre 的第一人称形式。",
+      "cue": "看宾语辨义",
+      "examples": [
+        "« Je suis le guide dans la forêt » peut vouloir dire « je marche derrière lui »."
+      ],
+      "drills": [
+        {
+          "s": "« Je suis le guide dans la forêt » peut vouloir dire « je marche derrière lui »."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "dire、lire、écrire 等：复数多一个辅音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-66"
+      ]
+    },
+    {
+      "id": "dire-compounds-contredisez",
+      "kind": "error",
+      "strength": "must",
+      "rule": "dire-compounds",
+      "claim": "照 vous dites 类推。dire 的派生词只有 redire 用 -dites，contredire、interdire、prédire 都是 -disez。",
+      "cue": "照 vous dites 类推",
+      "examples": [
+        "Vous {v:contredisez} toujours votre collègue."
+      ],
+      "wrong": [
+        "Vous contredites toujours votre collègue."
+      ],
+      "drills": [
+        {
+          "s": "Vous contredites toujours votre collègue."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "dire 派生词：contredisez、redites",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "dire 派生词：contredisez、redites",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-67"
+      ]
+    },
+    {
+      "id": "dire-compounds-derived-verbs",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "dire-compounds",
+      "claim": "redire 保留 redites，médire 和 maudire 的 vous 形式另记。",
+      "cue": "只有 redire 和 dire 一样",
+      "examples": [
+        "Vous redites souvent qu'il ne faut pas médire."
+      ],
+      "drills": [
+        {
+          "s": "Vous redites souvent qu'il ne faut pas médire."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "dire 派生词：contredisez、redites",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "dire 派生词：contredisez、redites",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-68"
+      ]
+    },
+    {
+      "id": "savoir-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "savoir",
+      "claim": "savoir 的单数以 sai 开头，复数用 sav 词干。",
+      "cue": "复数回到词干",
+      "examples": [
+        "Ils {v:savent} la réponse."
+      ],
+      "drills": [
+        {
+          "s": "Ils saisent la réponse.",
+          "b": [
+            4,
+            11
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-50"
+      ]
+    },
+    {
+      "id": "savoir-savent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "savoir",
+      "claim": "从单数 sais 类推复数。savoir 的复数词干是 sav-：nous savons、ils savent。",
+      "cue": "从单数 sais 类推复数",
+      "examples": [
+        "Ils {v:savent} la réponse."
+      ],
+      "wrong": [
+        "Ils saisent la réponse.",
+        "ils saisent"
+      ],
+      "drills": [
+        {
+          "s": "Ils saisent la réponse."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-51"
+      ]
+    },
+    {
+      "id": "savoir-learned-skill",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "savoir",
+      "claim": "savoir 加不定式可表达已经学会的本领。",
+      "cue": "表示学来的本领",
+      "examples": [
+        "Il sait diriger son équipe avec calme et fermeté."
+      ],
+      "drills": [
+        {
+          "s": "Il sait diriger son équipe avec calme et fermeté.",
+          "b": [
+            3,
+            7
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-52"
+      ]
+    },
+    {
+      "id": "savoir-ability",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "savoir",
+      "claim": "学会做某事用 savoir，条件允许做某事用 pouvoir。",
+      "cue": "要看身体、时间或许可等条件",
+      "examples": [
+        "Je sais nager, mais avec ce bras cassé je ne peux pas nager aujourd'hui."
+      ],
+      "drills": [
+        {
+          "s": "Je sais nager, mais avec ce bras cassé je ne peux pas nager aujourd'hui."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "savoir：sais / savons / savent",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-03"
+      ]
+    },
+    {
+      "id": "asseoir-two-paradigms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "asseoir",
+      "claim": "s’asseoir 有两套规范变位，可主动掌握其中一套。",
+      "cue": "两套变位都通行",
+      "examples": [
+        "Je m'ass{v:ois} ici."
+      ],
+      "drills": [
+        {
+          "s": "Je m'asseois ici.",
+          "b": [
+            3,
+            12
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-71"
+      ]
+    },
+    {
+      "id": "asseoir-assois",
+      "kind": "error",
+      "strength": "must",
+      "rule": "asseoir",
+      "claim": "je m’assois 不保留 asseoir 的 e；另一套 Je m’assieds 也对。",
+      "cue": "je m’assois 不保留 asseoir 的 e",
+      "examples": [
+        "Je m'ass{v:ois} ici."
+      ],
+      "wrong": [
+        "Je m'asseois ici."
+      ],
+      "drills": [
+        {
+          "s": "Je m'asseois ici."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-72"
+      ]
+    },
+    {
+      "id": "asseoir-spelling",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "asseoir",
+      "claim": "另一套变位和改革拼法 assoir 在阅读中也会遇到。",
+      "cue": "也接受不定式 assoir",
+      "examples": [
+        "Dans cette édition, l'infinitif est écrit assoir."
+      ],
+      "drills": [
+        {
+          "s": "Dans cette édition, l'infinitif est écrit assoir."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "s'asseoir：两套变位都对",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-73"
+      ]
+    },
+    {
+      "id": "depuis-ongoing",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "depuis",
+      "claim": "持续至今的情况用现在时，可配 depuis 或 ça fait… que。",
+      "cue": "现在还在继续的事",
+      "examples": [
+        "Je travaille encore ici : j'y travaille depuis onze ans."
+      ],
+      "drills": [
+        {
+          "s": "Je travaille encore ici : j'y travaille depuis onze ans."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "depuis + 现在时：持续到现在的事",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "depuis + 现在时：持续到现在的事",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-76"
+      ],
+      "cross": {
+        "topic": "depuis-present",
+        "owner": {
+          "point": "temps-expr",
+          "rule": "te-depuis-present"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "depuis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "depuis-completed-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "depuis",
+      "claim": "按中文「住了三年」或英语 I have lived 用了完成时。动作持续到现在、还会继续时，depuis 前用现在时。",
+      "cue": "按中文「住了三年」或英语 I have lived 用了完成时",
+      "examples": [
+        "J'{v:habite} ici depuis trois ans."
+      ],
+      "wrong": [
+        "J'ai habité ici depuis trois ans."
+      ],
+      "drills": [
+        {
+          "s": "J'ai habité ici depuis trois ans."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "depuis + 现在时：持续到现在的事",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "depuis + 现在时：持续到现在的事",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-77"
+      ],
+      "cross": {
+        "topic": "pc-vs-present-depuis",
+        "owner": {
+          "point": "present",
+          "rule": "depuis"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "depuis-negative-duration",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "depuis",
+      "claim": "说到自某时以来一次也没做过，可用否定的复合过去时。",
+      "cue": "一次也没发生",
+      "examples": [
+        "Je le voyais chaque matin, mais je ne l'ai pas vu depuis lundi."
+      ],
+      "drills": [
+        {
+          "s": "Je le voyais chaque matin, mais je ne l'ai pas vu depuis lundi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "depuis + 现在时：持续到现在的事",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "depuis + 现在时：持续到现在的事",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-78",
+        "A-04",
+        "O-05"
+      ]
+    },
+    {
+      "id": "uses-current",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "uses",
+      "claim": "现在时可描写说话当下正在做的事。",
+      "cue": "此刻",
+      "examples": [
+        "Chut, j'écoute les nouvelles en ce moment."
+      ],
+      "drills": [
+        {
+          "s": "Chut, j'écoute les nouvelles en ce moment."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-79"
+      ]
+    },
+    {
+      "id": "uses-habitual",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "uses",
+      "claim": "习惯动作和一般事实可用现在时。",
+      "cue": "习惯和普遍事实",
+      "examples": [
+        "Chaque automne, les feuilles tombent dans la cour."
+      ],
+      "drills": [
+        {
+          "s": "Chaque automne, les feuilles tombent dans la cour."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-80"
+      ]
+    },
+    {
+      "id": "uses-scheduled",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "uses",
+      "claim": "已确定的将来安排可以用现在时加将来时间词表达。",
+      "cue": "已经安排好的将来",
+      "examples": [
+        "C'est confirmé : notre vol décolle demain à sept heures."
+      ],
+      "drills": [
+        {
+          "s": "C'est confirmé : notre vol décolle demain à sept heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-81"
+      ],
+      "cross": {
+        "topic": "present-for-future",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-vs-proche"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uses-conditional-si",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "uses",
+      "claim": "表将来条件的 si 从句可用现在时。",
+      "cue": "指尚未发生的条件",
+      "examples": [
+        "Si tu arrives demain avant midi, appelle-moi."
+      ],
+      "drills": [
+        {
+          "s": "Si tu arrives demain avant midi, appelle-moi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时的四种用法",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-82"
+      ],
+      "cross": {
+        "topic": "si-condition-present",
+        "owner": {
+          "point": "futur",
+          "rule": "si-no-futur"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "periphrases-present-prospective",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "aller 加不定式构成近将来，中间不加 à。",
+      "cue": "加不定式表达将要做",
+      "examples": [
+        "Je vais {v:manger} au restaurant ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Je vais mange au restaurant ce soir.",
+          "b": [
+            8,
+            13
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-83"
+      ],
+      "cross": {
+        "topic": "futur-proche-aller-inf",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-vs-proche"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "periphrases-present"
+          }
+        ]
+      }
+    },
+    {
+      "id": "periphrases-present-recent",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "venir de 加不定式表示刚刚做过。",
+      "cue": "加不定式表达刚刚做过",
+      "examples": [
+        "Le cours vient de finir à l'instant."
+      ],
+      "drills": [
+        {
+          "s": "Le cours vient de finir à l'instant."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-84"
+      ]
+    },
+    {
+      "id": "periphrases-present-progressive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "être en train de 加不定式强调动作正在进行。",
+      "cue": "être en train de 加不定式强调动作正在进行",
+      "examples": [
+        "Au téléphone : « Je suis en train de rédiger le rapport. »"
+      ],
+      "drills": [
+        {
+          "s": "Au téléphone : « Je suis en train de rédiger le rapport. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-85"
+      ],
+      "cross": {
+        "topic": "periphrases-stages",
+        "owner": {
+          "point": "modaux",
+          "rule": "periphrases-stages"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "periphrases-present"
+          }
+        ]
+      }
+    },
+    {
+      "id": "periphrases-present-infinitive-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "vais 已经变位，后面的 manger 要用不定式。",
+      "cue": "vais 已经变位",
+      "examples": [
+        "Je vais {v:manger} au restaurant ce soir."
+      ],
+      "wrong": [
+        "Je vais mange au restaurant ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Je vais mange au restaurant ce soir."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-86"
+      ]
+    },
+    {
+      "id": "periphrases-present-clitic-position",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "属于不定式的宾语代词放在不定式前。",
+      "cue": "宾语代词紧贴不定式",
+      "examples": [
+        "Ton article ? Je vais le relire avant la réunion."
+      ],
+      "drills": [
+        {
+          "s": "Ton article ? Je vais le relire avant la réunion."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-05"
+      ]
+    },
+    {
+      "id": "periphrases-present-stative",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "表示稳定状态时一般不用 en train de。",
+      "cue": "描述稳定状态一般不用",
+      "examples": [
+        "Pour décrire une parenté stable, on dit : « Elle a deux frères. »"
+      ],
+      "drills": [
+        {
+          "s": "Pour décrire une parenté stable, on dit : « Elle a deux frères. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-06"
+      ]
+    },
+    {
+      "id": "periphrases-present-literal-motion",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "periphrases-present",
+      "claim": "aller 加不定式也可指实际出发去做某事。",
+      "cue": "也可保留移动的意思",
+      "examples": [
+        "Je quitte la maison : je vais chercher mon fils à l'école."
+      ],
+      "drills": [
+        {
+          "s": "Je quitte la maison : je vais chercher mon fils à l'école."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "现在时表达将要、刚刚与正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-07"
+      ]
+    },
+    {
+      "id": "yer-two-spellings",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "yer",
+      "claim": "-ayer 的哑音词尾前保留 y 或改 i 均可。",
+      "cue": "也可保留 y",
+      "examples": [
+        "Je paye mes courses en espèces."
+      ],
+      "drills": [
+        {
+          "s": "Je paye mes courses en espèces."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ayer 动词：paie / paye 两种写法",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ayer 动词：paie / paye 两种写法",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ayer 动词：paie / paye 两种写法",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-89"
+      ]
+    },
+    {
+      "id": "ortho-1990-accent-instead-of-doubling",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ortho-1990",
+      "claim": "部分 -eler、-eter 动词在改革拼法中可用 è 代替双辅音。",
+      "cue": "不再双写",
+      "examples": [
+        "Le comité renouvèle son appel."
+      ],
+      "drills": [
+        {
+          "s": "Le comité renouvèle son appel."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-90"
+      ]
+    },
+    {
+      "id": "ortho-1990-circumflex-variants",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ortho-1990",
+      "claim": "改革拼法接受 il connait、il parait，与传统拼法并行。",
+      "cue": "改革拼法接受 il connait、il parait",
+      "examples": [
+        "Il connait déjà le trajet."
+      ],
+      "drills": [
+        {
+          "s": "Il connait déjà le trajet."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-91"
+      ]
+    },
+    {
+      "id": "ortho-1990-retained-doubling",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ortho-1990",
+      "claim": "appeler 和 jeter 在两套拼法中都保留双辅音。",
+      "cue": "仍然双写",
+      "examples": [
+        "Même avec l'orthographe rectifiée, il jette ses vieux tickets."
+      ],
+      "drills": [
+        {
+          "s": "Même avec l'orthographe rectifiée, il jette ses vieux tickets."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "1990 年正字法：-eler、-eter 可一律写 è",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "A-08"
+      ]
+    },
+    {
+      "id": "present-narration-historic",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "present-narration",
+      "claim": "历史叙述可用现在时让旧事仿佛发生在眼前。",
+      "cue": "表现历史现场",
+      "examples": [
+        "En 1789, la foule prend la Bastille."
+      ],
+      "drills": [
+        {
+          "s": "En 1789, la foule prend la Bastille."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "叙事现在时与标题现在时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "叙事现在时与标题现在时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-87"
+      ]
+    },
+    {
+      "id": "present-narration-headlines",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "present-narration",
+      "claim": "新闻标题可用现在时概括新近发生的事。",
+      "cue": "概括新近消息",
+      "examples": [
+        "En une du journal : « La mairie annonce la réouverture du pont »."
+      ],
+      "drills": [
+        {
+          "s": "En une du journal : « La mairie annonce la réouverture du pont »."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "叙事现在时与标题现在时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "叙事现在时与标题现在时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-88"
+      ]
+    },
+    {
+      "id": "rare-third-group-convaincre",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "rare-third-group",
+      "claim": "convaincre 的 il 形式留 c，nous 形式写 qu。",
+      "cue": "形式保留 c",
+      "examples": [
+        "Son témoignage convainc le jury."
+      ],
+      "drills": [
+        {
+          "s": "Son témoignage convainc le jury."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-92"
+      ]
+    },
+    {
+      "id": "rare-third-group-interrompre-hair",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "rare-third-group",
+      "claim": "interrompre 的 il 形式写 pt；haïr 在复数保留分音符。",
+      "cue": "单数去分音符",
+      "examples": [
+        "Nous haïssons les interruptions constantes."
+      ],
+      "drills": [
+        {
+          "s": "Nous haïssons les interruptions constantes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-93"
+      ]
+    },
+    {
+      "id": "rare-third-group-bouillir",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "rare-third-group",
+      "claim": "bouillir 的第三人称为单数 bout、复数 bouillent。",
+      "cue": "也换词干",
+      "examples": [
+        "Deux marmites bouillent sur le feu."
+      ],
+      "drills": [
+        {
+          "s": "Deux marmites bouillent sur le feu."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-94"
+      ]
+    },
+    {
+      "id": "rare-third-group-acquerir",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "rare-third-group",
+      "claim": "acquérir 的第一人称 acquiers 对应第三人称复数 acquièrent。",
+      "cue": "也换词干",
+      "examples": [
+        "Les apprentis acquièrent de nouveaux réflexes."
+      ],
+      "drills": [
+        {
+          "s": "Les apprentis acquièrent de nouveaux réflexes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "少见的第三组形式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-95"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "六个人称，陈述句主语代词不省"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "tu 对熟人，vous 礼貌或多人，对一人说 vous 动词仍用 vous 形式"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "误用：Je habite à Lyon."
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "ils 男性或混合，elles 全女性"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "并列动词主语相同时，第二个动词可共用前一个主语"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "口语 t'as、省 ne：读到能认"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "on + 三单"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "误用：On sommes prêts."
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "口语 on 指 nous，正式书面倾向 nous"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "tout le monde、ma famille、l'équipe + 三单"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "on = nous 时表语推荐按所指配合，单数也可"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "所指明确时，动词三单，表语按所指配合"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "词干 + -e、-es、-e、-ons、-ez、-ent"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "-e / -es / -ent 不发音，书写看主语"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "误用：Tu parle trop fort."
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "误用：J'étudis le français."
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "aller 不是规则 -er 动词"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "四动词六人称"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "误用：Qu'est-ce que vous faisez ce soir ?"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "误用：Ils allent à la plage."
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "ils sont [s] / ils ont [z]"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "饿、渴、怕、年龄用 avoir"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "单数 -is、-is、-it，复数 -iss-"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "误用：Les cours finent à midi."
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "认第二组看现在分词 -issant"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "单数去词干末辅音，复数恢复"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "误用：Je part demain matin."
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "误用：Nous partissons à huit heures."
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "courir、rire、conclure 词干不变"
+    },
+    {
+      "id": "F-69",
+      "by": "fable",
+      "text": "il faut / il pleut / il y a 只有三单，il 不指人"
+    },
+    {
+      "id": "F-70",
+      "by": "fable",
+      "text": "ça vaut、il vaut mieux + 不定式"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "比喻性的 pleuvoir 可以随复数主语变位"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "Paul et moi → nous，toi et lui → vous"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "la plupart des gens 按复数配合"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "qui 的动词随先行词：C’est moi qui suis。"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "-ger → nous -geons"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "误用：Nous mangons à midi."
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "误用：Nous commencons à neuf heures."
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "只有 nous 形式改"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "-guer 动词保留 u：nous naviguons"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "appeler、jeter 类 je / tu / il / ils 双写"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "误用：Je m'appele Thomas."
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "误用：Nous appellons le médecin."
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "acheter、geler 类写 è"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "lever、mener、peser 类写 è"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "误用：Je me leve à sept heures."
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "é → è（je préfère、ils répètent）"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "误用：Ils préférent le thé."
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "误用：Nous préfèrons le café."
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "y → i，nous / vous 留 y"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "误用：J'envoye un message à Paul."
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "ouvrir、offrir、cueillir 等用 -er 式词尾"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "六个三词干动词"
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "误用：Le soir, ils prendent le bus."
+    },
+    {
+      "id": "F-45",
+      "by": "fable",
+      "text": "误用：Je peut venir demain."
+    },
+    {
+      "id": "F-46",
+      "by": "fable",
+      "text": "recevoir 三组词干的分工"
+    },
+    {
+      "id": "F-47",
+      "by": "fable",
+      "text": "误用：Je recois beaucoup de messages."
+    },
+    {
+      "id": "F-48",
+      "by": "fable",
+      "text": "派生词同变"
+    },
+    {
+      "id": "F-49",
+      "by": "fable",
+      "text": "mourir：meurs / mourons / meurent"
+    },
+    {
+      "id": "F-74",
+      "by": "fable",
+      "text": "误用：Peux-je entrer ?"
+    },
+    {
+      "id": "F-75",
+      "by": "fable",
+      "text": "正式请求可说 Puis-je，日常说 Je peux… ? 更自然"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "je puis 也见于正式肯定句"
+    },
+    {
+      "id": "F-53",
+      "by": "fable",
+      "text": "单数保留词干辅音，il 形式不加 -t"
+    },
+    {
+      "id": "F-54",
+      "by": "fable",
+      "text": "il met 中不保留第一人称的 s"
+    },
+    {
+      "id": "F-55",
+      "by": "fable",
+      "text": "误用：Elle attent le bus."
+    },
+    {
+      "id": "O-08",
+      "by": "opus",
+      "text": "-indre、-soudre 不照 vendre 变"
+    },
+    {
+      "id": "F-56",
+      "by": "fable",
+      "text": "-indre：-ns、-ns、-nt / -gnons、-gnez、-gnent"
+    },
+    {
+      "id": "F-57",
+      "by": "fable",
+      "text": "误用：Il éteind la lumière."
+    },
+    {
+      "id": "F-58",
+      "by": "fable",
+      "text": "résoudre：il résout、nous résolvons"
+    },
+    {
+      "id": "F-59",
+      "by": "fable",
+      "text": "dissoudre、absoudre 同型"
+    },
+    {
+      "id": "F-60",
+      "by": "fable",
+      "text": "vois / voyons / voient"
+    },
+    {
+      "id": "F-61",
+      "by": "fable",
+      "text": "误用：Ils voyent mal sans lunettes."
+    },
+    {
+      "id": "F-62",
+      "by": "fable",
+      "text": "fuir、s'enfuir 同型"
+    },
+    {
+      "id": "F-63",
+      "by": "fable",
+      "text": "复数多一个辅音"
+    },
+    {
+      "id": "F-64",
+      "by": "fable",
+      "text": "误用：Vous disez toujours la même chose."
+    },
+    {
+      "id": "F-65",
+      "by": "fable",
+      "text": "il connaît、il paraît 传统写 î"
+    },
+    {
+      "id": "F-66",
+      "by": "fable",
+      "text": "je suis 既属 être 也属 suivre"
+    },
+    {
+      "id": "F-67",
+      "by": "fable",
+      "text": "照 vous dites 类推"
+    },
+    {
+      "id": "F-68",
+      "by": "fable",
+      "text": "redire 保留 redites"
+    },
+    {
+      "id": "F-50",
+      "by": "fable",
+      "text": "savoir 的六个人称现在时"
+    },
+    {
+      "id": "F-51",
+      "by": "fable",
+      "text": "误用：Ils saisent la réponse."
+    },
+    {
+      "id": "F-52",
+      "by": "fable",
+      "text": "savoir + 不定式 = 学会的本领"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "会做（savoir）与条件允许（pouvoir）分开"
+    },
+    {
+      "id": "F-71",
+      "by": "fable",
+      "text": "两套都对，主动掌握一套"
+    },
+    {
+      "id": "F-72",
+      "by": "fable",
+      "text": "误用：Je m'asseois ici."
+    },
+    {
+      "id": "F-73",
+      "by": "fable",
+      "text": "另一套与 assoir 读到能认"
+    },
+    {
+      "id": "F-76",
+      "by": "fable",
+      "text": "持续至今的情况用现在时，可配 depuis 或 ça fait… que"
+    },
+    {
+      "id": "F-77",
+      "by": "fable",
+      "text": "误用：J'ai habité ici depuis trois ans."
+    },
+    {
+      "id": "F-78",
+      "by": "fable",
+      "text": "说到自某时以来一次也没做过，可用否定的复合过去时"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "说到自某时以来一次也没做过，可用否定的复合过去时"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "说到自某时以来一次也没做过，可用否定的复合过去时"
+    },
+    {
+      "id": "F-79",
+      "by": "fable",
+      "text": "此刻正在做"
+    },
+    {
+      "id": "F-80",
+      "by": "fable",
+      "text": "习惯与普遍事实"
+    },
+    {
+      "id": "F-81",
+      "by": "fable",
+      "text": "现在时 + 将来时间词表已定的将来"
+    },
+    {
+      "id": "F-82",
+      "by": "fable",
+      "text": "条件 si 后用现在时指将来的条件"
+    },
+    {
+      "id": "F-83",
+      "by": "fable",
+      "text": "aller + 不定式，中间不加 à"
+    },
+    {
+      "id": "F-84",
+      "by": "fable",
+      "text": "venir de + 不定式 = 刚刚"
+    },
+    {
+      "id": "F-85",
+      "by": "fable",
+      "text": "être en train de 强调正在进行"
+    },
+    {
+      "id": "F-86",
+      "by": "fable",
+      "text": "误用：Je vais mange au restaurant ce soir."
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "不定式的宾语代词放在不定式前（Je vais le lire）"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "en train de 一般不配表状态的动词"
+    },
+    {
+      "id": "O-07",
+      "by": "opus",
+      "text": "Je vais chercher… 也可表「去做」"
+    },
+    {
+      "id": "F-89",
+      "by": "fable",
+      "text": "paie / paye 两种写法都对"
+    },
+    {
+      "id": "F-90",
+      "by": "fable",
+      "text": "-eler / -eter 可写 è（il renouvèle）"
+    },
+    {
+      "id": "F-91",
+      "by": "fable",
+      "text": "il connait、il parait 与传统 î 并存"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "appeler、jeter 两种拼写体系都保留双辅音"
+    },
+    {
+      "id": "F-87",
+      "by": "fable",
+      "text": "叙事 / 历史现在时"
+    },
+    {
+      "id": "F-88",
+      "by": "fable",
+      "text": "标题、新闻提要的现在时"
+    },
+    {
+      "id": "F-92",
+      "by": "fable",
+      "text": "il convainc、nous convainquons"
+    },
+    {
+      "id": "F-93",
+      "by": "fable",
+      "text": "il interrompt；je hais / nous haïssons"
+    },
+    {
+      "id": "F-94",
+      "by": "fable",
+      "text": "l'eau bout / ils bouillent"
+    },
+    {
+      "id": "F-95",
+      "by": "fable",
+      "text": "j'acquiers / ils acquièrent"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "on 配合强度",
+      "positions": {
+        "fable": "P，单数也可",
+        "astra": "所指明确时按所指配合是规范，M",
+        "opus": "P"
+      },
+      "ruling": "P",
+      "reason": "描写语法承认单数，不能把合法变体判错",
+      "candidates": [
+        "F-09",
+        "A-02"
+      ],
+      "items": [
+        "on-singular-referent"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "depuis 否定句",
+      "positions": {
+        "fable": "R",
+        "astra": "M",
+        "opus": "M"
+      },
+      "ruling": "M",
+      "reason": "否定句参照现在却回顾一段时间内未发生的动作，是主动表达所需。",
+      "candidates": [
+        "F-78",
+        "A-04",
+        "O-05"
+      ],
+      "items": [
+        "depuis-negative-duration"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "并列省主语",
+      "positions": {
+        "astra": "M",
+        "fable": "初稿未列此条，正文只写主语代词不省"
+      },
+      "ruling": "R",
+      "reason": "重复主语始终正确，省略只需读懂",
+      "candidates": [
+        "A-01",
+        "F-01"
+      ],
+      "items": [
+        "subj-pronouns-subject-required",
+        "subj-pronouns-shared-subject"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "lever 类归属",
+      "positions": {
+        "fable": "新规则 e-muet-er",
+        "opus": "与 acheter 同一现象，并入 eler-eter"
+      },
+      "ruling": "并入",
+      "reason": "两类动词的词干元音变化相同。",
+      "candidates": [
+        "F-35",
+        "F-36"
+      ],
+      "items": [
+        "eler-eter-mute-e",
+        "eler-eter-leve"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "无人称规则分层",
+      "positions": {
+        "fable": "advanced 规则 falloir-valoir，含 valoir 六人称",
+        "opus": "进阶层膨胀稀释核心练习"
+      },
+      "ruling": "core 规则 impersonal-present，不列 valoir 六人称",
+      "reason": "无人称结构是日常表达必要性和天气的起点。",
+      "candidates": [
+        "F-69",
+        "F-70"
+      ],
+      "items": [
+        "impersonal-present-dummy-il",
+        "impersonal-present-valoir"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "Je suis faim",
+      "positions": {
+        "fable": "新立正误卡",
+        "opus": "mots-confondus 已有同卡，改 boundary",
+        "astra": "错句可用"
+      },
+      "ruling": "不立卡，boundary + cross avoir-etats",
+      "reason": "辨别 avoir 表状态已有专点和错卡。",
+      "candidates": [
+        "F-19"
+      ],
+      "items": [
+        "etre-avoir-aller-faire-avoir-states"
+      ]
+    },
+    {
+      "id": "D7",
+      "topic": "asseoir 措辞",
+      "positions": {
+        "fable": "变位里没有 e",
+        "astra": "不能这样写",
+        "opus": "e 只在不定式里"
+      },
+      "ruling": "按 A、O",
+      "reason": "区分不定式的 e 与 asseyons 这套词干的 e。",
+      "candidates": [
+        "F-72"
+      ],
+      "items": [
+        "asseoir-assois"
+      ]
+    },
+    {
+      "id": "D8",
+      "topic": "主谓一致三条",
+      "positions": {
+        "opus": "挂 subj-pronouns / on-singular",
+        "fable": "初稿未列此条"
+      },
+      "ruling": "新 advanced 规则 subject-agreement + 卡 15",
+      "reason": "C'est moi qui suis 不属 A1 核心",
+      "candidates": [
+        "O-01",
+        "O-02",
+        "O-03"
+      ],
+      "items": [
+        "subject-agreement-coordination",
+        "subject-agreement-majority",
+        "subject-agreement-qui-antecedent",
+        "subject-agreement-qui-error"
+      ]
+    },
+    {
+      "id": "D9",
+      "topic": "puis-je 另立 topic",
+      "positions": {
+        "fable": "另立 puis-je-form",
+        "astra": "不得靠换名绕过 C9，仅当现象不同才另立"
+      },
+      "ruling": "另立",
+      "reason": "既有 je-inversion 讲一人称倒装的范围，本 topic 讲 pouvoir 的特殊词形；registre-inversion 冻结且与 present 无边",
+      "candidates": [
+        "F-74"
+      ],
+      "items": [
+        "puis-je-inverted-form"
+      ]
+    },
+    {
+      "id": "D10",
+      "topic": "暂不互链的重叠",
+      "positions": {
+        "opus": "modaux 批次回指 Puis-je",
+        "astra": "逐项写明冻结端与后批动作"
+      },
+      "ruling": "modaux#puis-je-detail（interrogation 与 modaux 无边）、mise-en-relief / relatifs 的 c'est moi qui 留待后批；后批须自行解决 related",
+      "reason": "冻结点缺少所需的关联边，由相应批次处理。",
+      "candidates": [
+        "F-74",
+        "O-03"
+      ],
+      "items": [
+        "subject-agreement-qui-antecedent",
+        "subject-agreement-qui-error",
+        "puis-je-inverted-form"
+      ]
+    }
+  ]
+}

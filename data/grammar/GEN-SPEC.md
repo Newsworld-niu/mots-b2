@@ -306,11 +306,11 @@
   - `tagAliases` 覆盖迁移前的每个 `r0..rN`、`t0..tN`，目标都是本点的 rule 或 pitfall id。
   - 每道保留的题 `g` 都是本点的 rule 或 pitfall id（`drillPatches` 已把旧下标全部改掉）；每条 `drillPatches` 恰好命中一道题。
   - 现在时例句的中文不带「了」（构建对 `present` 会列出警告）。
-  - 试点运行 `npm run lexicon:grammar` 后，再运行 `npx tsx scripts/grammar/coverage-cli.ts check`。核对每条引用的例句和练习确实展示相应条件，并检查表格、判断步骤和解析的措辞一致。
+  - 有清单的点运行 `npm run lexicon:grammar` 后，再运行 `npx tsx scripts/grammar/coverage-cli.ts check`。核对每条引用的例句和练习确实展示相应条件，并检查表格、判断步骤和解析的措辞一致。
 
 ## 10 内容完整性：考点清单
 
-interrogation 与 registre-inversion 的作者清单分别位于 `data/grammar/coverage/<point>.json`。新增覆盖点时把点 id 加入 `COVERAGE_REQUIRED`。构建检查最终保留的题目，在写出 atlas 前报告问题。CI 重建并逐字节比较入库产物。
+`COVERAGE_REQUIRED` 里的每个点各有一份作者清单，位于 `data/grammar/coverage/<point>.json`（现有 interrogation、registre-inversion、present、passe-compose、imparfait、pc-imparfait、futur、imperatif）。新增覆盖点时把点 id 加入 `COVERAGE_REQUIRED`。构建检查最终保留的题目，在写出 atlas 前报告问题。CI 重建并逐字节比较入库产物。
 
 - **C1–C3**　版本 1 的文件包含 `point, v, listers, items, candidates, decisions`。文件名对应一个 tiered 点；拒绝未知字段。每个 item 有点内唯一的 kebab-case id、kind、strength、本点 rule id、中文 claim、可定位讲解的 cue、examples、refs 和 from。kind 取 condition、blocker、exception、register、boundary 或 error。examples 至少一条，必须匹配该规则的完整法语例句（包括并列的 A / B）。比较前剥除语法标注，统一 NFC、撇号和空白，保留词序、重音和标点。
 - **C4–C6**　只有 error 填非空 wrong，并须标 must。错形要与同规则正误卡或正文行内错形对应。反向检查每条规则均有考点与练习，每张正误卡和每个行内错形均有人认领。must 表示主动掌握，规则和至少一道题应在默认层。preferred 表示有合法替代的偏好，至少有一道相应练习，不能用有纠正答案的改错题判罚合法变体。选择题同理：preferred / recognize 考点的合法变体不得作干扰项，干扰项说明出现“推荐”“更自然”“更稳妥”即报错。recognize 表示读到能认，若引用题目，则用选择题或原句正确的判断题。
@@ -397,7 +397,7 @@ npx tsx scripts/grammar/check-gen.ts <point-id>
 
 ## 数量与覆盖（检查脚本会核对）
 
-- 试点按第 10 节逐条引用练习。用 `npx tsx scripts/grammar/coverage-cli.ts drills <point>` 查看构建后的题。引用取 `{s}`（改写题填输入 q），同句多空加 `b:[开始,结束]`，同输入多种改写题加 `answer`。每个引用应精确命中本规则的一道保留题。
+- 有清单的点按第 10 节逐条引用练习。用 `npx tsx scripts/grammar/coverage-cli.ts drills <point>` 查看构建后的题。引用取 `{s}`（改写题填输入 q），同句多空加 `b:[开始,结束]`，同输入多种改写题加 `answer`。每个引用应精确命中本规则的一道保留题。
 
 - **面面俱到**：每条 rule、每条 trap 至少 3 道题（`g` 标记）。重点、易错的标签可以多出。
 - 总数 ≥ 30，且 ≥ 3 × (rules + traps)。

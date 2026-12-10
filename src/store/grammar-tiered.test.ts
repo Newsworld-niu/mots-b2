@@ -43,12 +43,12 @@ const legacyPoint = (
 ).point;
 const T0 = 1_750_000_000_000;
 
-test("present is tiered: 21 rules by id in three layers, every rule with two examples of its own", () => {
+test("present is tiered: 29 rules by id in three layers, every rule with two examples of its own", () => {
   assert.equal(present.format, "tiered");
   assert.equal(present.level, "A1", "the level field stays");
   assert.deepEqual(
     Object.fromEntries((["core", "advanced", "detail"] as const).map((t) => [t, present.rules.filter((r) => r.tier === t).length])),
-    { core: 6, advanced: 11, detail: 4 },
+    { core: 7, advanced: 18, detail: 4 },
   );
   for (const r of present.rules) assert.ok(r.ex.length >= 2, `${r.id}: ${r.ex.length} examples`);
   assert.deepEqual(present.traps, []);
@@ -100,10 +100,10 @@ test("an indexed point keeps its index tags, labels and sections", () => {
 
 test("« 包含细节题 »: 细节 drills only when asked, a tag filter and the switch are independent", () => {
   const detail = present.drills.filter((d) => drillTier(present, d) === "detail");
-  assert.equal(detail.length, 8);
-  assert.equal(countMatchingDrills(present, {}, []), present.drills.length - 8);
+  assert.equal(detail.length, 19);
+  assert.equal(countMatchingDrills(present, {}, []), present.drills.length - 19);
   assert.equal(countMatchingDrills(present, {}, [], { includeDetail: true }), present.drills.length);
-  assert.equal(practicableCount(present, {}, []), present.drills.length - 8);
+  assert.equal(practicableCount(present, {}, []), present.drills.length - 19);
   assert.equal(practicableCount(present, {}, [], { includeDetail: true }), present.drills.length);
   // the switch off: no round ever draws a 细节 drill
   for (let seed = 1; seed <= 40; seed++)
@@ -178,7 +178,7 @@ test("课堂补充 on present: practised with the point, never hidden by the 细
     assert.equal(d.g, undefined, "a supplement drill on a built-in point has no tag");
     assert.equal(drillTier(pt, d), undefined);
   }
-  assert.equal(countMatchingDrills(pt, {}, []), present.drills.length - 8 + 2);
+  assert.equal(countMatchingDrills(pt, {}, []), present.drills.length - 19 + 2);
   const drawn = new Set<string>();
   for (let seed = 1; seed <= 60; seed++) for (const d of pickDrills(pt, { cards: {} }, 15, seed)) drawn.add(d.s);
   for (const d of own) assert.ok(drawn.has(d.s), `${d.s} is drawn`);

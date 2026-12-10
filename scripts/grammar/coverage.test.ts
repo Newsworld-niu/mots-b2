@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkTyped } from "../../src/lib/grammar.ts";
 import {
+  COVERAGE_REQUIRED,
   checkCoverage,
   normCoverageText,
   readCoverageDir,
@@ -453,5 +454,206 @@ test("reviewed corrections accept every valid answer in context", () => {
     const context = { before: sentence.slice(0, drill.b[0]), after: sentence.slice(drill.b[1]) };
     for (const answer of answers)
       assert.equal(checkTyped(answer, drill.r, context), "right", sentence + " / " + answer);
+  }
+});
+
+test("tense-a batch: complete contracts, locked nomination pools, a drill for every item", () => {
+  const pools = {
+    present: [95, 8, 9],
+    "passe-compose": [72, 10, 6],
+    imparfait: [46, 7, 4],
+    "pc-imparfait": [46, 8, 4],
+    futur: [49, 8, 6],
+    imperatif: [47, 9, 6],
+  };
+  assert.deepEqual(COVERAGE_REQUIRED, ["interrogation", "registre-inversion", ...Object.keys(pools)]);
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const contract = JSON.parse(readFileSync("data/grammar/coverage/" + id + ".json", "utf8")) as {
+      candidates: { id: string }[];
+      items: { id: string; drills?: unknown[] }[];
+    };
+    assert.deepEqual(contract.candidates.map(c => c.id).sort(), [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)]);
+    for (const item of contract.items)
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, id + "/" + item.id);
+  }
+});
+
+test("tense-a batch: tiers, grouping and titles", () => {
+  const tiers = {
+    "present": {
+      "core": [
+        "subj-pronouns",
+        "on-singular",
+        "er-basic",
+        "etre-avoir-aller-faire",
+        "finir",
+        "partir",
+        "impersonal-present"
+      ],
+      "advanced": [
+        "subject-agreement",
+        "ger-cer",
+        "eler-eter",
+        "e-accent-er",
+        "oyer-uyer",
+        "ouvrir",
+        "three-stems",
+        "puis-je",
+        "dre-mettre",
+        "indre-soudre",
+        "voir-croire",
+        "other-irreg-re",
+        "dire-compounds",
+        "savoir",
+        "asseoir",
+        "depuis",
+        "uses",
+        "periphrases-present"
+      ],
+      "detail": [
+        "yer",
+        "ortho-1990",
+        "present-narration",
+        "rare-third-group"
+      ]
+    },
+    "passe-compose": {
+      "core": [
+        "avoir-basic",
+        "pc-uses",
+        "etre-verbs",
+        "etre-agree",
+        "pc-word-order",
+        "pp-core-single",
+        "pp-u"
+      ],
+      "advanced": [
+        "pp-is-it",
+        "pp-i-re",
+        "pp-ert-int",
+        "du-circumflex",
+        "trans-avoir",
+        "manner-avoir",
+        "venir-compounds",
+        "avoir-cod-agree",
+        "agree-on-vous",
+        "pron-pp-agree"
+      ],
+      "detail": [
+        "plu-homonym",
+        "convenir-aux",
+        "aux-variable-rare",
+        "passe-surcompose"
+      ]
+    },
+    "imparfait": {
+      "core": [
+        "imp-stem-endings",
+        "etre-stem",
+        "impersonal-imp",
+        "uses-past",
+        "imp-vs-pc"
+      ],
+      "advanced": [
+        "ger-cer",
+        "ier-yer",
+        "past-periphrases",
+        "imp-indirect",
+        "polite-suggest",
+        "et-si-imparfait",
+        "si-hypothese",
+        "comme-si"
+      ],
+      "detail": [
+        "imp-stylistic-uses"
+      ]
+    },
+    "pc-imparfait": {
+      "core": [
+        "pc-events",
+        "imp-background",
+        "bg-interrupted",
+        "bounded-duration"
+      ],
+      "advanced": [
+        "sequence-vs-parallel",
+        "signal-words",
+        "state-verb-shift",
+        "depuis-imparfait",
+        "anterior-pqp",
+        "pc-present-result",
+        "si-pc-condition",
+        "et-si-suggest"
+      ],
+      "detail": [
+        "imp-almost",
+        "imp-polite",
+        "imp-periphrases",
+        "imp-narratif",
+        "recit-passe-simple"
+      ]
+    },
+    "futur": {
+      "core": [
+        "futur-regular",
+        "irreg-stems-core",
+        "futur-vs-proche",
+        "si-no-futur"
+      ],
+      "advanced": [
+        "double-rr",
+        "er-stems",
+        "other-irreg-stems",
+        "cueillir-er-stem",
+        "quand-futur",
+        "esperer-futur",
+        "futur-vs-cond"
+      ],
+      "detail": [
+        "prevoir-single-r",
+        "ortho-1990-futur",
+        "futur-imperative",
+        "futur-modal-uses"
+      ]
+    },
+    "imperatif": {
+      "core": [
+        "imp-basic",
+        "imp-negative-basic",
+        "tu-drop-s",
+        "imp-irreg",
+        "aff-pronoun"
+      ],
+      "advanced": [
+        "imp-spelling",
+        "tu-keep-s-y-en",
+        "no-s-before-prep-inf",
+        "aff-double-pronouns",
+        "neg-pronoun",
+        "reflexive-imp",
+        "moi-toi-en"
+      ],
+      "detail": [
+        "vouloir-formal-en-vouloir",
+        "imp-alternatives",
+        "imp-third-person-que",
+        "imp-passe",
+        "imp-interjections"
+      ]
+    }
+  };
+  for (const [id, expected] of Object.entries(tiers)) {
+    const point = data.points.find(p => p.id === id)!;
+    for (const [tier, rules] of Object.entries(expected)) {
+      assert.deepEqual(point.rules.filter(r => r.tier === tier).map(r => r.id), rules, id + "/" + tier);
+    }
+    const groups = point.rules.map(r => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, id);
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
+      assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+    }
   }
 });

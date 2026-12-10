@@ -39,7 +39,7 @@ const enrichB2: Record<string, { drillPatches?: DrillPatch[] }> = readJson("data
 const nounsEntries: Record<string, { art: string; check: string; g: string }> = readJson("data/nouns.json").entries;
 const formsEntries: Record<string, { fem?: string; pl?: string; mpl?: string; place?: string }> = readJson("data/forms.json").entries;
 
-const BATCH = ["passe-compose", "imparfait", "pc-imparfait", "futur", "imperatif"] as const;
+const BATCH = ["present", "passe-compose", "imparfait", "pc-imparfait", "futur", "imperatif"] as const;
 const stripMarks = (s: string) => s.replace(/\{[vpcak]:([^{}]+)\}/g, "$1");
 
 function pointOf(id: string): GrammarPoint {
@@ -6337,4 +6337,77 @@ test("Task B (Batch 1-9 residual fixes #2-#21): semantic regression locks across
     assert.equal(conn41.g, "conn-concess-clause");
     assert.equal(conn41.tier, undefined);
   }
+});
+
+test("tense-a coverage batch: new pitfall triples appended after the reviewed ones", () => {
+  assert.deepEqual(pointOf("present").pitfalls!.slice(17).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Je habite à Lyon.","{c:J'}habite à Lyon.","subj-pronouns"],
+    ["J'étudis le français.","J'étudi{v:e} le français.","er-basic"],
+    ["Nous commencons à neuf heures.","Nous commen{v:çons} à neuf heures.","ger-cer"],
+    ["Nous appellons le médecin.","Nous appe{v:lons} le médecin.","eler-eter"],
+    ["Je me leve à sept heures.","Je me l{v:ève} à sept heures.","eler-eter"],
+    ["Nous préfèrons le café.","Nous préf{v:érons} le café.","e-accent-er"],
+    ["J'envoye un message à Paul.","J'envo{v:ie} un message à Paul.","oyer-uyer"],
+    ["Je peut venir demain.","Je {v:peux} venir demain.","three-stems"],
+    ["Je recois beaucoup de messages.","Je re{v:çois} beaucoup de messages.","three-stems"],
+    ["Elle attent le bus.","Elle atten{v:d} le bus.","dre-mettre"],
+    ["Il éteind la lumière.","Il étein{v:t} la lumière.","indre-soudre"],
+    ["Vous disez toujours la même chose.","Vous {v:dites} toujours la même chose.","other-irreg-re"],
+    ["Je m'asseois ici.","Je m'ass{v:ois} ici.","asseoir"],
+    ["Je vais mange au restaurant ce soir.","Je vais {v:manger} au restaurant ce soir.","periphrases-present"],
+    ["C'est moi qui est responsable du projet.","C'est moi qui {v:suis} responsable du projet.","subject-agreement"],
+  ]);
+  assert.deepEqual(pointOf("passe-compose").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Elles ont mangées au restaurant.","Elles ont mang{v:é} au restaurant.","avoir-basic"],
+    ["Hier, je regardé un film.","Hier, j'{v:ai} regardé un film.","avoir-basic"],
+    ["J'ai allé au cinéma hier.","Je {v:suis} allé au cinéma hier.","etre-verbs"],
+    ["Je m'ai levé à six heures.","Je me {v:suis} levé à six heures.","etre-verbs"],
+    ["Marie est allé à Lyon.","Marie est all{a:ée} à Lyon.","etre-agree"],
+    ["Elle s'est lavée les mains.","Elle s'est lav{v:é} les mains.","pron-pp-agree"],
+    ["Elles ont étées malades.","Elles ont {v:été} malades.","pp-core-single"],
+    ["J'ai lit ce roman en deux jours.","J'ai {v:lu} ce roman en deux jours.","pp-u"],
+    ["Il a prendu le bus.","Il a {v:pris} le bus.","pp-is-it"],
+    ["J'ai ouvri la fenêtre.","J'ai ouv{v:ert} la fenêtre.","pp-ert-int"],
+    ["Je n'ai mangé pas ce matin.","Je n'ai {k:pas} mangé ce matin.","pc-word-order"],
+    ["J'ai le vu hier.","Je {c:l'}ai vu hier.","pc-word-order"],
+    ["Je leur ai téléphonés hier.","Je leur ai téléphon{v:é} hier.","avoir-cod-agree"],
+    ["Madame, vous êtes arrivés en avance.","Madame, vous êtes arriv{a:ée} en avance.","agree-on-vous"],
+  ]);
+  assert.deepEqual(pointOf("imparfait").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Il finait ses devoirs à huit heures.","Il fin{v:issait} ses devoirs à huit heures.","imp-stem-endings"],
+    ["Je prendais le bus tous les jours.","Je pren{v:ais} le bus tous les jours.","imp-stem-endings"],
+    ["Les enfants jouait dans le jardin.","Les enfants jou{v:aient} dans le jardin.","imp-stem-endings"],
+    ["Quand j'ai été petit, j'habitais à Lyon.","Quand j'{v:étais} petit, j'habitais à Lyon.","uses-past"],
+    ["Et si on irait au cinéma ce soir ?","Et {k:si} on {v:allait} au cinéma ce soir ?","et-si-imparfait"],
+    ["Il fait comme s'il ne me connaît pas.","Il fait comme s'il ne me {v:connaissait} pas.","comme-si"],
+    ["Il est venu de sortir quand tu as appelé.","Il {v:venait} de sortir quand tu as appelé.","past-periphrases"],
+  ]);
+  assert.deepEqual(pointOf("pc-imparfait").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Samedi dernier, nous visitions le Louvre, puis nous avons déjeuné au bord de la Seine.","Samedi dernier, nous {v:avons visité} le Louvre, puis nous avons déjeuné au bord de la Seine.","pc-events"],
+    ["Avant, je suis allé à l'école à pied tous les jours.","Avant, j'{v:allais} à l'école à pied tous les jours.","imp-background"],
+    ["Soudain, il y avait un grand bruit dans la rue.","Soudain, il y {v:a eu} un grand bruit dans la rue.","state-verb-shift"],
+    ["J'ai attendu le bus depuis vingt minutes quand il est arrivé.","J'{v:attendais} le bus depuis vingt minutes quand il est arrivé.","depuis-imparfait"],
+    ["Quand je suis arrivé à la gare, le train est déjà parti.","Quand je suis arrivé à la gare, le train {v:était déjà parti}.","anterior-pqp"],
+  ]);
+  assert.deepEqual(pointOf("futur").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Je prenderai le train de huit heures.","Je prend{v:rai} le train de huit heures.","futur-regular"],
+    ["J'étudirai le chinois l'année prochaine.","J'étudi{v:erai} le chinois l'année prochaine.","futur-regular"],
+    ["Demain, j'allerai chez le médecin.","Demain, j'{v:irai} chez le médecin.","irreg-stems-core"],
+    ["Je fairai mes devoirs ce soir.","Je {v:ferai} mes devoirs ce soir.","irreg-stems-core"],
+    ["Je vais à partir demain.","Je {v:vais partir} demain.","futur-vs-proche"],
+    ["Je t'appelerai demain.","Je t'appe{v:llerai} demain.","er-stems"],
+    ["Nous acheterons les billets.","Nous ach{v:èterons} les billets.","er-stems"],
+    ["Il fallera partir tôt.","Il {v:faudra} partir tôt.","other-irreg-stems"],
+    ["Nous vous accueillirons à la gare.","Nous vous accueill{v:erons} à la gare.","cueillir-er-stem"],
+    ["J'espère que tu viennes demain.","J'espère que tu {v:viendras} demain.","esperer-futur"],
+  ]);
+  assert.deepEqual(pointOf("imperatif").pitfalls!.slice(7).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Ne pas parle si fort !","{k:Ne} parle {k:pas} si fort !","imp-negative-basic"],
+    ["Es prudent sur la route !","{v:Sois} prudent sur la route !","imp-irreg"],
+    ["Mangons vite !","Mang{v:eons} vite !","imp-spelling"],
+    ["Écoute-me bien !","Écoute-{c:moi} bien !","aff-pronoun"],
+    ["Me donne ce livre !","Donne-{c:moi} ce livre !","aff-pronoun"],
+    ["Ne regarde-moi pas !","Ne {c:me} regarde pas !","neg-pronoun"],
+    ["Va-le chercher tout de suite !","Va {c:le} chercher tout de suite !","no-s-before-prep-inf"],
+  ]);
 });

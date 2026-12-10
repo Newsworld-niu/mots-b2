@@ -65,7 +65,7 @@ test("present: 速查表 first, 核心 open, 进阶 and 细节 closed with their
   assert.match(quickref.textContent ?? "", /现在时速查表/);
   assert.ok(quickref.compareDocumentPosition(document.getElementById("gram-sec-tier-core")!) & Node.DOCUMENT_POSITION_FOLLOWING);
   // layers: 核心 open, 进阶 and 细节 closed, each with its count
-  const expect = { core: ["true", 6], advanced: ["false", 11], detail: ["false", 4] } as const;
+  const expect = { core: ["true", 7], advanced: ["false", 18], detail: ["false", 4] } as const;
   for (const [tier, [open, n]] of Object.entries(expect)) {
     const t = tierToggle(tier);
     assert.equal(t.getAttribute("aria-expanded"), open, tier);
@@ -129,7 +129,7 @@ test("a layer closed by hand opens again when its anchor is visited again (back 
   // the same link in the contents again: open again, the anchor unchanged
   fireEvent.click(screen.getByRole("button", { name: /章节跳转/ }));
   const nav = screen.getByRole("navigation", { name: "章节快速跳转" });
-  fireEvent.click(within(nav).getByRole("button", { name: /进阶 · 11 条/ }));
+  fireEvent.click(within(nav).getByRole("button", { name: /进阶 · 18 条/ }));
   assert.equal(tierToggle("advanced").getAttribute("aria-expanded"), "true");
 });
 
@@ -141,7 +141,7 @@ test("« 包含细节题 »: off by default, adds the 细节 drills, remembered 
   render(<PointView data={data} point={present} onStart={onStart} />);
   const box = screen.getByRole("checkbox", { name: /包含细节题/ }) as HTMLInputElement;
   assert.equal(box.checked, false);
-  assert.match(box.closest("label")!.textContent ?? "", /\+8 道细节题/);
+  assert.match(box.closest("label")!.textContent ?? "", /\+19 道细节题/);
   // off: a round never draws a 细节 drill
   for (let i = 0; i < 10; i++) {
     fireEvent.click(document.querySelector(".gram-practice-go")!);
@@ -152,7 +152,7 @@ test("« 包含细节题 »: off by default, adds the 细节 drills, remembered 
     fireEvent.click(box);
   });
   assert.equal(box.checked, true);
-  assert.match(box.closest("label")!.textContent ?? "", /含 8 道细节题/);
+  assert.match(box.closest("label")!.textContent ?? "", /含 19 道细节题/);
   assert.equal(localStorage.getItem(GRAMMAR_INCLUDE_DETAIL_KEY), "1");
   // on: across rounds the 细节 drills come in
   let seen = 0;
@@ -252,7 +252,7 @@ const masteryButton = (label: string) => {
 
 test("细分掌握度: a rule whose drills are all skipped is disabled (no empty round); one left with 细节 drills only waits for the switch", () => {
   const savoir = present.drills.filter((d) => d.g === "savoir");
-  assert.equal(savoir.length, 1, "savoir has a single drill");
+  assert.equal(savoir.length, 3, "savoir keeps three drills");
   // the non-细节 er-basic drills skipped too: only its 细节 drill is left
   const erPlain = present.drills.filter((d) => d.g === "er-basic" && drillTier(present, d) !== "detail");
   assert.ok(erPlain.length > 0 && present.drills.some((d) => d.g === "er-basic" && drillTier(present, d) === "detail"));
@@ -284,7 +284,7 @@ test("专项开练台: the bank count follows the 细节 switch and adds up with
   const kinds = () => [...panel.querySelectorAll(".gram-kind-filter .chip-btn small")].reduce((n, x) => n + Number(x.textContent), 0);
   const plain = countMatchingDrills(present, {}, [], {});
   const extra = present.drills.length - plain;
-  assert.equal(extra, 8);
+  assert.equal(extra, 19);
   assert.equal(bank(), plain);
   assert.equal(kinds(), plain);
   assert.match(panel.textContent ?? "", new RegExp(`\\+${extra} 道细节题`));
