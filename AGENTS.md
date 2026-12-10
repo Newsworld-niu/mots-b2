@@ -4,7 +4,7 @@
 
 ## 1. 多模型分层协作规则
 
-开发、重构与界面优化任务走 t123 Playbook（`start_playbook("t123", …)`）。**模型分工以 `.paseo/plugins/playbooks/t123.yaml`（及其引用的 `roles/*/role.yaml`、`defaults/main.yaml`）为准；本节与 yaml 不一致时以 yaml 为准。** 下表为与 yaml 核对后的摘要：
+开发、重构与界面优化任务走 t123 Playbook（`start_playbook("t123", …)`）；原因清楚、只动一侧（前端或后端/数据之一）、不改对外接口、数据格式与依赖的小活可走 quick Playbook（`start_playbook("quick", { request, constraints })`）。**模型分工以 `.paseo/plugins/playbooks/t123.yaml`、`quick.yaml`（及其引用的 `roles/*/role.yaml`、`defaults/main.yaml`）为准；本节与 yaml 不一致时以 yaml 为准。** 下表为与 yaml 核对后的摘要：
 
 模型档位（`defaults/main.yaml`）：
 
@@ -24,6 +24,9 @@
 | `t1_critique_opus` 独立评估（前端与交互） | Opus 5.5 |
 | `t1_finalize_plan` 融合定稿并判定 lane | Fable |
 
+- **任务书按编码模型分写法**：`routine`（Neon）、`backend_hard`（Astra）写细——逐文件改动点、按序步骤、验收命令，设计决定定死；`frontend_hard`（Opus 5.5）、`complex`（Fable）写目标式——只写目标、根因、硬约束、验收标准并保留禁止捷径要求，不规定具体做法。
+- **分线原则（看主要难点，不看文件类型）**：难点在自然语言内容（讲解、例句、解析、文案、翻译；即使存成 JSON 等数据文件）→ `routine`；难点在代码逻辑、数据结构或迁移、接口/契约、并发 → `backend_hard`；前端交互、布局、视觉 → `frontend_hard`；跨前后端、架构级、疑难 bug → `complex`。几样都有时按主要难点判，`final_plan` 开头必须写一句判定理由。`request` 或 `constraints` 可预设 lane，预设了就按预设，明显不合理时写明理由再改。判错线时由第 3 轮起接手返工的 Fable 兜底。
+
 **Tier 2（按 lane 分线实现与返工）与 Tier 3（避开自审的双审）**
 
 | lane | 首次实现 + 第 1–2 轮返工 | 第 3 轮返工起 | T3 审查（全部轮次） | T3 分诊 |
@@ -36,11 +39,25 @@
 - Fable 只负责出方案（`t1_draft`、`t1_finalize_plan`）、`complex` 线编码与返工、以及前三条线第 3 轮起的升级返工，不参与 T3 审查与分诊；Fable 接手返工后审查组合不变。
 - 每轮 T3 双审之后由 Opus 5.5 分诊（通过 / 返工 / 退回 T1 重新定案）。自动返工最多 4 轮（本线原模型 2 轮 + Fable 2 轮；`complex` 线 Fable 3 轮），再被打回时打开 loop-limit 人工闸门；退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
 - T2 之后由 `t2_shortcut_scan` 脚本机械扫描 diff 里的绕过式写法。
+- T2 实现与返工每步时限 2 小时（90 分钟起收尾，汇报未完成项）。
+- 审查以是否达到任务书的目标和验收标准为准：做法与任务书设想不同不算错，达不到目标或违反硬约束才算问题。
+
+**quick（小活快速流程，不用 Fable）**
+
+| 步骤 | 模型 |
+| --- | --- |
+| `q1_plan` 简短方案与适用性判断（只读） | Opus 5.5 |
+| `q2_impl` 编码 / `q2_fix` 定点返工（最多 2 轮） | Neon |
+| `q2_shortcut_scan` 捷径扫描 | 脚本（`scan_shortcuts.py`） |
+| `q3_review` 审查（只读） | Astra |
+
+- 适用范围：原因清楚、只动一侧、不改对外接口、数据格式、依赖的小活。`q1_plan` 判断不适用（拿不准、跨两侧、要改接口/格式/依赖）时以 `use_t123` 结束并给出理由；第 2 轮返工后审查仍不过同样以 `use_t123` 结束，建议改走 t123（审查仍打回时由 loop-limit 人工闸门兜底）。
+- 根因优先、禁止捷径与 t123 一致；方案写给 Neon，写细；编码与返工每步时限 2 小时。
 
 **通用条款**
 
 - **严禁**使用 `cursor`（或经 Antigravity）调用 Claude 模型。
-- **可追溯证据汇报**：最终任务汇报必须逐层列出 Tier 1、Tier 2、Tier 3 实际执行的模型名称及对应的子线程链接（原样保留 `link`），作为执行证据。
+- **可追溯证据汇报**：最终任务汇报必须逐层（quick 为逐步骤）列出 Tier 1、Tier 2、Tier 3 实际执行的模型名称及对应的子线程链接（原样保留 `link`），作为执行证据。
 - 不走 Playbook 的手动小任务（纯文档、只读查询、极小单处改动）可直接完成，不另设分工，但须遵守第 2 节。
 
 ## 2. 分支、全量门禁与提交流程
