@@ -2008,7 +2008,7 @@
             ],
             [
               "Madame, vous {v:êtes} prête ?",
-              "女士，您准备好了吗？",
+              "女士，您准备妥当吗？",
               "对一位女士也用 vous：礼貌的「您」"
             ],
             [
@@ -2125,7 +2125,7 @@
             ],
             [
               "Mes parents habitent à la campagne depuis dix ans.",
-              "我父母在乡下住了十年了。"
+              "我父母在乡下居住已有十年。"
             ],
             [
               "Vous regardez la carte et vous allez au marché.",
@@ -2146,7 +2146,7 @@
           "ex": [
             [
               "Vous {v:êtes} prêts ? Qu'est-ce que vous {v:faites} ce soir ?",
-              "你们准备好了吗？今晚你们做什么？",
+              "你们都准备妥当吗？今晚你们做什么？",
               "vous êtes、vous faites：不是 -ez"
             ],
             [
@@ -2848,12 +2848,12 @@
           "ex": [
             [
               "J'habit{v:e} à Lyon {k:depuis} deux ans.",
-              "我在里昂住了两年了（现在还住）。",
+              "我在里昂居住已有两年，现在仍住在这里。",
               "depuis + 现在时 = 持续到现在"
             ],
             [
               "{k:Ça fait} une heure {k:qu'}il {v:attend}.",
-              "他已经等了一个小时。",
+              "他一直在等，至今已有一个小时。",
               "ça fait … que + 现在时"
             ],
             [
