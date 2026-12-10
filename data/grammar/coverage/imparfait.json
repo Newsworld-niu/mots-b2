@@ -1,0 +1,2602 @@
+{
+  "point": "imparfait",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "imp-stem-endings-nous-stem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "通常从现在时 nous 形式去掉 -ons，再接未完成过去时词尾。",
+      "cue": "形式去掉 -ons 得到词干",
+      "examples": [
+        "Autrefois, les voyageurs prenaient le bateau pour traverser la Manche."
+      ],
+      "drills": [
+        {
+          "s": "Autrefois, les voyageurs prenaient le bateau pour traverser la Manche.",
+          "b": [
+            25,
+            34
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-01"
+      ]
+    },
+    {
+      "id": "imp-stem-endings-iss",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "第二组动词的未完成过去时词干保留 -iss-。",
+      "cue": "第二组动词保留",
+      "examples": [
+        "À cette époque, mes collègues finissaient rarement avant vingt heures."
+      ],
+      "drills": [
+        {
+          "s": "À cette époque, mes collègues finissaient rarement avant vingt heures.",
+          "b": [
+            30,
+            41
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "imp-stem-endings-missing-iss",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "finir 的 nous 形式是 finissons，词干 finiss- 配 il 的 -ait。",
+      "cue": "finir 的 nous 形式是 finissons",
+      "examples": [
+        "Il fin{v:issait} ses devoirs à huit heures."
+      ],
+      "wrong": [
+        "Il finait ses devoirs à huit heures."
+      ],
+      "drills": [
+        {
+          "s": "Il finait ses devoirs à huit heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "imp-stem-endings-prendre-stem",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "从 nous prenons 得到 pren-，再给 je 加 -ais。",
+      "cue": "从 nous prenons 得到 pren-",
+      "examples": [
+        "Je pren{v:ais} le bus tous les jours."
+      ],
+      "wrong": [
+        "Je prendais le bus tous les jours."
+      ],
+      "drills": [
+        {
+          "s": "Je prendais le bus tous les jours."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "imp-stem-endings-silent-endings",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "主语 les enfants 是复数，词尾虽与 -ait 同音，书写要用 -aient。",
+      "cue": "主语 les enfants 是复数",
+      "examples": [
+        "Les enfants jou{v:aient} dans le jardin."
+      ],
+      "wrong": [
+        "Les enfants jouait dans le jardin."
+      ],
+      "drills": [
+        {
+          "s": "Les enfants jouait dans le jardin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "imp-stem-endings-irregular-nous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "许多现在时不规则的动词仍可由 nous 形式推出词干。",
+      "cue": "高频不规则动词也照此推导",
+      "examples": [
+        "Pendant les longs hivers d'autrefois, mon grand-père buvait toujours une tisane avant de se coucher."
+      ],
+      "drills": [
+        {
+          "s": "Pendant les longs hivers d'autrefois, mon grand-père buvait toujours une tisane avant de se coucher.",
+          "b": [
+            53,
+            59
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-06"
+      ]
+    },
+    {
+      "id": "imp-stem-endings-faire-dire",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-stem-endings",
+      "claim": "vous faisiez 和 vous disiez 从 nous 推导，不照 faites 和 dites 变。",
+      "cue": "vous faisiez 和 vous disiez 从 nous 推导",
+      "examples": [
+        "Quand vous étiez étudiants, vous faisiez souvent du bénévolat ?"
+      ],
+      "drills": [
+        {
+          "s": "Quand vous étiez étudiants, vous faisiez souvent du bénévolat ?",
+          "b": [
+            33,
+            40
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "nous 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "etre-stem-etre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-stem",
+      "claim": "être 的未完成过去时用特殊词干 ét-。",
+      "cue": "而是用固定词干",
+      "examples": [
+        "L'été dernier, quand nous étions en Bretagne, le soleil se couchait très tard."
+      ],
+      "drills": [
+        {
+          "s": "L'été dernier, quand nous étions en Bretagne, le soleil se couchait très tard.",
+          "b": [
+            26,
+            32
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être 的不规则词干 ét-",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être 的不规则词干 ét-",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "être 的不规则词干 ét-",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "etre-stem-collective",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-stem",
+      "claim": "on 和 tout le monde 作主语时，être 用 était。",
+      "cue": "等语法单数主语",
+      "examples": [
+        "À cette époque, tout le monde était en congé."
+      ],
+      "drills": [
+        {
+          "s": "À cette époque, tout le monde était en congé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "être 的不规则词干 ét-",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "être 的不规则词干 ét-",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "impersonal-imp-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "impersonal-imp",
+      "claim": "天气、必要性及存在的背景常用 il pleuvait、il fallait 或 il y avait。",
+      "cue": "未完成过去时直接记",
+      "examples": [
+        "Il pleuvait de sorte que la randonnée a été annulée."
+      ],
+      "drills": [
+        {
+          "s": "Il pleuvait de sorte que la randonnée a été annulée.",
+          "b": [
+            3,
+            11
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "无人称动词的未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "无人称动词的未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "impersonal-imp-falloir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "impersonal-imp",
+      "claim": "falloir 没有可供推导的 nous 形式，直接记 il fallait。",
+      "cue": "直接记 il fallait",
+      "examples": [
+        "Avant le tram, il fallait une heure pour aller en ville."
+      ],
+      "drills": [
+        {
+          "s": "Avant le tram, il fallait une heure pour aller en ville."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "无人称动词的未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "无人称动词的未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "uses-past-scene",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "uses-past",
+      "claim": "描绘过去场景中的环境、外貌和天气可用未完成过去时。",
+      "cue": "描写过去的背景",
+      "examples": [
+        "Quand nous sommes sortis de la gare, il faisait déjà nuit et un vent glacé soufflait."
+      ],
+      "drills": [
+        {
+          "s": "Quand nous sommes sortis de la gare, il faisait déjà nuit et un vent glacé soufflait.",
+          "b": [
+            40,
+            47
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-10"
+      ],
+      "cross": {
+        "topic": "imparfait-background-habit",
+        "owner": {
+          "point": "imparfait",
+          "rule": "uses-past"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "imp-background"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uses-past-habit",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "uses-past",
+      "claim": "没有限定总次数的过去习惯可用未完成过去时。",
+      "cue": "反复发生的习惯",
+      "examples": [
+        "Quand j'avais dix ans, j'allais à l'école à vélo tous les matins."
+      ],
+      "drills": [
+        {
+          "s": "Quand j'avais dix ans, j'allais à l'école à vélo tous les matins.",
+          "b": [
+            25,
+            31
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "uses-past-in-progress",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "uses-past",
+      "claim": "呈现过去某一刻正在进行的动作可用未完成过去时。",
+      "cue": "呈现过去某一刻正在进行的动作",
+      "examples": [
+        "À dix heures pile, quand tu as appelé, je lisais encore ton dossier."
+      ],
+      "drills": [
+        {
+          "s": "À dix heures pile, quand tu as appelé, je lisais encore ton dossier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-12"
+      ]
+    },
+    {
+      "id": "uses-past-childhood",
+      "kind": "error",
+      "strength": "must",
+      "rule": "uses-past",
+      "claim": "这里交代童年居住的背景，用 j’étais petit 展开那段生活。",
+      "cue": "这里交代童年居住的背景",
+      "examples": [
+        "Quand j'{v:étais} petit, j'habitais à Lyon."
+      ],
+      "wrong": [
+        "Quand j'ai été petit, j'habitais à Lyon."
+      ],
+      "drills": [
+        {
+          "s": "Quand j'ai été petit, j'habitais à Lyon."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "uses-past-state",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "uses-past",
+      "claim": "呈现当时已有的状态可用未完成过去时。",
+      "cue": "交代当时已有的状态",
+      "examples": [
+        "Il était presque minuit lorsque le dernier train est enfin arrivé."
+      ],
+      "drills": [
+        {
+          "s": "Il était presque minuit lorsque le dernier train est enfin arrivé.",
+          "b": [
+            3,
+            8
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-14"
+      ],
+      "cross": {
+        "topic": "state-verbs-aspect",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "state-verb-shift"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "uses-past"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uses-past-internal-view",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "uses-past",
+      "claim": "未完成过去时本身不说明事情后来是否结束。",
+      "cue": "动作后来是否结束",
+      "examples": [
+        "À midi, le peintre travaillait encore ; j'ignore quand il a terminé."
+      ],
+      "drills": [
+        {
+          "s": "À midi, le peintre travaillait encore ; j'ignore quand il a terminé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "描写过去的背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "imp-vs-pc-interruption",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-vs-pc",
+      "claim": "把背景置于未完成过去时，把打断背景的事件置于复合过去时。",
+      "cue": "背景被突发事件打断",
+      "examples": [
+        "Nous dînions sur la terrasse quand l'orage a éclaté."
+      ],
+      "drills": [
+        {
+          "s": "Nous dînions sur la terrasse quand l'orage a éclaté.",
+          "b": [
+            5,
+            12
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-15"
+      ],
+      "cross": {
+        "topic": "pc-event-vs-imparfait-background",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "pc-events"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          },
+          {
+            "point": "imparfait",
+            "rule": "imp-vs-pc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-vs-pc-event-chain",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-vs-pc",
+      "claim": "这里完整叙述昨晚先后发生的两件单次事件，而不是铺设被打断的背景。叙述单独完成的事件链要用复合过去时；在过去叙事里，未完成过去时负责背景、进行中的动作或习惯。",
+      "cue": "这里完整叙述昨晚先后发生的两件单次事件",
+      "examples": [
+        "Hier soir, j'{v:ai regardé} ce film avec Léa, puis nous avons dîné ensemble."
+      ],
+      "wrong": [
+        "Hier soir, je regardais ce film avec Léa, puis nous avons dîné ensemble."
+      ],
+      "drills": [
+        {
+          "s": "Hier soir, je regardais ce film avec Léa, puis nous avons dîné ensemble."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-16"
+      ]
+    },
+    {
+      "id": "imp-vs-pc-bounded-event",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-vs-pc",
+      "claim": "把有界经历作为一次整体或明确数次来总结时可用复合过去时。",
+      "cue": "把有界经历作为一次整体或明确数次来总结时可用复合过去时",
+      "examples": [
+        "Hier, au total, elle a téléphoné trois fois avant de recevoir une réponse."
+      ],
+      "drills": [
+        {
+          "s": "Hier, au total, elle a téléphoné trois fois avant de recevoir une réponse."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "imp-vs-pc-anterior",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-vs-pc",
+      "claim": "要定位在过去参照点前已经完成的事，可用愈过去时。",
+      "cue": "要定位在过去参照点前已经完成的事",
+      "examples": [
+        "Quand je suis sorti, la neige avait déjà cessé de tomber une heure plus tôt."
+      ],
+      "drills": [
+        {
+          "s": "Quand je suis sorti, la neige avait déjà cessé de tomber une heure plus tôt."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-18"
+      ],
+      "cross": {
+        "topic": "anterior-pqp",
+        "owner": {
+          "point": "plus-que-parfait",
+          "rule": "pqp-before-past"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "anterior-pqp"
+          },
+          {
+            "point": "imparfait",
+            "rule": "imp-vs-pc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-vs-pc-pendant-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-vs-pc",
+      "claim": "pendant que 引出事件发生时正在进行的背景，可用未完成过去时。",
+      "cue": "pendant que 引出事件发生时正在进行的背景",
+      "examples": [
+        "Pendant que nous dormions encore, l'alarme s'est déclenchée."
+      ],
+      "drills": [
+        {
+          "s": "Pendant que nous dormions encore, l'alarme s'est déclenchée."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "与复合过去时的基本分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-46"
+      ]
+    },
+    {
+      "id": "ger-cer-soft-consonant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "-ger、-cer 在以 a 开头的词尾前用 ge、ç 保持软音。",
+      "cue": "以 a 开头的词尾",
+      "examples": [
+        "Dans mon ancien emploi, je commençais toujours ma journée à sept heures."
+      ],
+      "drills": [
+        {
+          "s": "Dans mon ancien emploi, je commençais toujours ma journée à sept heures.",
+          "b": [
+            27,
+            37
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-19"
+      ],
+      "cross": {
+        "topic": "ger-cer-soft-consonant",
+        "owner": {
+          "point": "present",
+          "rule": "ger-cer"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "ger-cer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ger-cer-mangeait",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "直接加词尾 -ait。-ger 动词在 a 前要保留 e，才能读成 [ʒ]。",
+      "cue": "直接加词尾 -ait",
+      "examples": [
+        "Quand il était petit, il mange{v:ait} beaucoup de bonbons."
+      ],
+      "wrong": [
+        "Quand il était petit, il mangait beaucoup de bonbons."
+      ],
+      "drills": [
+        {
+          "s": "Quand il était petit, il mangait beaucoup de bonbons."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "ger-cer-commencions",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "把两个词尾的规则弄反了。-cer 动词在 a 开头的词尾前写 ç（commençait），在 i 开头的词尾前不写 ç（commencions）。",
+      "cue": "把两个词尾的规则弄反了",
+      "examples": [
+        "Nous commencions à huit heures et il commen{v:çait} à neuf."
+      ],
+      "wrong": [
+        "Nous commençions à huit heures et il commencait à neuf."
+      ],
+      "drills": [
+        {
+          "s": "Nous commençions à huit heures et il commencait à neuf."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "ger-cer-i-ending",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "-ions 和 -iez 以 i 开头，不需额外的 e 或软音符。",
+      "cue": "发音本身已是软音",
+      "examples": [
+        "Quand nous habitions en colocation, nous partagions les frais de courses."
+      ],
+      "drills": [
+        {
+          "s": "Quand nous habitions en colocation, nous partagions les frais de courses.",
+          "b": [
+            41,
+            51
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "ger-cer-guer",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "ger-cer",
+      "claim": "-guer 的未完成过去时保留词干末尾的 u。",
+      "cue": "在 a 前也保留",
+      "examples": [
+        "À l'époque des voiliers, le capitaine naviguait sans radio."
+      ],
+      "drills": [
+        {
+          "s": "À l'époque des voiliers, le capitaine naviguait sans radio."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ger 与 -cer：遇 -a 词尾改拼写",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "ier-yer-double-i",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ier-yer",
+      "claim": "-ier 在 nous 和 vous 的词尾前保留词干的 i，因而连写两个 i。",
+      "cue": "动词出现双 i",
+      "examples": [
+        "Pendant que nous étudiions dans le salon, notre voisin jouait du piano."
+      ],
+      "drills": [
+        {
+          "s": "Pendant que nous étudiions dans le salon, notre voisin jouait du piano.",
+          "b": [
+            17,
+            26
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "ier-yer-present-confusion",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ier-yer",
+      "claim": "nous étudions 是现在时，读音和未完成过去时接近，写的时候就漏了一个 i。étudier 的词干 étudi- 加 -ions，必须写两个 i。",
+      "cue": "nous étudions 是现在时",
+      "examples": [
+        "Quand nous étions jeunes, nous étudi{v:ions} beaucoup."
+      ],
+      "wrong": [
+        "Quand nous étions jeunes, nous étudions beaucoup."
+      ],
+      "drills": [
+        {
+          "s": "Quand nous étions jeunes, nous étudions beaucoup."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "ier-yer-croyiez",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ier-yer",
+      "claim": "把 croire 当成 i 词干。nous croyons 的词干是 croy-，加 -iez 应写作 croyiez。",
+      "cue": "把 croire 当成 i 词干",
+      "examples": [
+        "Vous croy{v:iez} que c'était facile ?"
+      ],
+      "wrong": [
+        "Vous croiez que c'était facile ?"
+      ],
+      "drills": [
+        {
+          "s": "Vous croiez que c'était facile ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-25"
+      ]
+    },
+    {
+      "id": "ier-yer-retained-stem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ier-yer",
+      "claim": "以 y、ill、gn 结尾的词干仍保留完整形式，再接 -ions、-iez。",
+      "cue": "以 y、ill、gn 结尾的词干仍保留完整形式",
+      "examples": [
+        "De notre ancien appartement, nous voyions les montagnes par temps clair."
+      ],
+      "drills": [
+        {
+          "s": "De notre ancien appartement, nous voyions les montagnes par temps clair.",
+          "b": [
+            34,
+            41
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-26"
+      ]
+    },
+    {
+      "id": "ier-yer-riions",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ier-yer",
+      "claim": "rire 的未完成过去时 nous 形式连写两个 i。",
+      "cue": "连写两个 i",
+      "examples": [
+        "Dans ces réunions, nous riions souvent de bon cœur."
+      ],
+      "drills": [
+        {
+          "s": "Dans ces réunions, nous riions souvent de bon cœur."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "ier-yer-subjunctive",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ier-yer",
+      "claim": "这些 nous、vous 形式也见于虚拟式现在时，要靠句法区分。",
+      "cue": "与虚拟式现在时同形",
+      "examples": [
+        "« Nous étudiions » a la même forme que « que nous étudiions »."
+      ],
+      "drills": [
+        {
+          "s": "« Nous étudiions » a la même forme que « que nous étudiions »."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ier / -yer / -iller 拼写变化",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    },
+    {
+      "id": "past-periphrases-stages",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "past-periphrases",
+      "claim": "过去的刚刚、将要、正在可让相应的半助动词用未完成过去时。",
+      "cue": "在过去语境里表达",
+      "examples": [
+        "Il {v:venait} de sortir quand tu as appelé."
+      ],
+      "drills": [
+        {
+          "s": "Il est venu de sortir quand tu as appelé.",
+          "b": [
+            3,
+            11
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "过去的「刚刚 / 将要 / 正在」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "过去的「刚刚 / 将要 / 正在」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-41"
+      ],
+      "cross": {
+        "topic": "past-periphrases",
+        "owner": {
+          "point": "imparfait",
+          "rule": "past-periphrases"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "imp-periphrases"
+          }
+        ]
+      }
+    },
+    {
+      "id": "past-periphrases-recent-past",
+      "kind": "error",
+      "strength": "must",
+      "rule": "past-periphrases",
+      "claim": "要表达你来电话时他刚出去，用 venait de sortir。est venu 加不定式另可表示来做某事。",
+      "cue": "要表达你来电话时他刚出去",
+      "examples": [
+        "Il {v:venait} de sortir quand tu as appelé."
+      ],
+      "wrong": [
+        "Il est venu de sortir quand tu as appelé."
+      ],
+      "drills": [
+        {
+          "s": "Il est venu de sortir quand tu as appelé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "过去的「刚刚 / 将要 / 正在」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "过去的「刚刚 / 将要 / 正在」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-42"
+      ]
+    },
+    {
+      "id": "past-periphrases-unrealized-plan",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "past-periphrases",
+      "claim": "allait 加不定式呈现当时的计划，不保证后来实现。",
+      "cue": "后来是否实现还要看下文",
+      "examples": [
+        "J'allais sortir quand le bébé a pleuré ; finalement je suis restée."
+      ],
+      "drills": [
+        {
+          "s": "J'allais sortir quand le bébé a pleuré ; finalement je suis restée."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "过去的「刚刚 / 将要 / 正在」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "过去的「刚刚 / 将要 / 正在」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-04"
+      ]
+    },
+    {
+      "id": "imp-indirect-backshift",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-indirect",
+      "claim": "在过去时主句后，原话中同时发生的现在时可退成未完成过去时。",
+      "cue": "通常退为未完成过去时",
+      "examples": [
+        "Hier elle a dit : « Je suis malade. » Elle a expliqué qu'elle était malade à ce moment-là."
+      ],
+      "drills": [
+        {
+          "s": "Hier elle a dit : « Je suis malade. » Elle a expliqué qu'elle était malade à ce moment-là."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "转述里的未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "转述里的未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-39"
+      ],
+      "cross": {
+        "topic": "imparfait-discours-indirect",
+        "owner": {
+          "point": "discours-indirect",
+          "rule": "di-tense-shift"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "imp-indirect"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-indirect-ongoing-truth",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "imp-indirect",
+      "claim": "报告时仍成立的事实也可在转述里保留现在时。",
+      "cue": "可以保留现在时",
+      "examples": [
+        "Le guide a précisé que le Rhône se jette dans la Méditerranée."
+      ],
+      "drills": [
+        {
+          "s": "Le guide a précisé que le Rhône se jette dans la Méditerranée."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "转述里的未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "转述里的未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-40",
+        "A-03"
+      ]
+    },
+    {
+      "id": "polite-suggest-request",
+      "kind": "register",
+      "strength": "must",
+      "rule": "polite-suggest",
+      "claim": "当面提出请求时，je voulais 或 je venais 可以作客气的开场白。",
+      "cue": "常作当面开场白",
+      "examples": [
+        "À l'accueil, une visiteuse prend la parole : « Bonjour, je voulais vous demander un renseignement. »"
+      ],
+      "drills": [
+        {
+          "s": "À l'accueil, une visiteuse prend la parole : « Bonjour, je voulais vous demander un renseignement. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "礼貌缓冲：Je voulais…、Je venais…",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "礼貌缓冲：Je voulais…、Je venais…",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-30"
+      ],
+      "cross": {
+        "topic": "imparfait-politesse",
+        "owner": {
+          "point": "imparfait",
+          "rule": "polite-suggest"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "imp-polite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "polite-suggest-contextual-choice",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "polite-suggest",
+      "claim": "点单时推荐用 je voudrais，je voulais 也可作对话开场。",
+      "cue": "点单或写信提出请求时",
+      "examples": [
+        "Au restaurant : « Je voudrais une carafe d'eau, s'il vous plaît. »"
+      ],
+      "drills": [
+        {
+          "s": "Au restaurant : « Je voudrais une carafe d'eau, s'il vous plaît. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "礼貌缓冲：Je voulais…、Je venais…",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "礼貌缓冲：Je voulais…、Je venais…",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "polite-suggest-reproach",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "polite-suggest",
+      "claim": "Tu pouvais le dire 可以表达事后的责备。",
+      "cue": "可以用来责备对方当时怎么没说",
+      "examples": [
+        "Après la mauvaise surprise : « Tu pouvais me prévenir ! »"
+      ],
+      "drills": [
+        {
+          "s": "Après la mauvaise surprise : « Tu pouvais me prévenir ! »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "礼貌缓冲：Je voulais…、Je venais…",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "礼貌缓冲：Je voulais…、Je venais…",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "et-si-imparfait-proposal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "et-si-imparfait",
+      "claim": "用 Et si 加未完成过去时的问句可以提出建议。",
+      "cue": "把设想作为建议交给对方",
+      "examples": [
+        "Et si nous allions voir la mer dimanche ?"
+      ],
+      "drills": [
+        {
+          "s": "Et si nous allions voir la mer dimanche ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "(Et) si + 未完成过去时 ?：提建议",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "(Et) si + 未完成过去时 ?：提建议",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-32"
+      ],
+      "cross": {
+        "topic": "et-si-imparfait-suggestion",
+        "owner": {
+          "point": "imparfait",
+          "rule": "et-si-imparfait"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "et-si-suggest"
+          },
+          {
+            "point": "conditionnel",
+            "rule": "si-suggest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "et-si-imparfait-conditionnel-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "et-si-imparfait",
+      "claim": "Et si 开头的这句问话在提建议；把 aller 变成未完成过去时 allait。",
+      "cue": "Et si 开头的这句问话在提建议",
+      "examples": [
+        "Et {k:si} on {v:allait} au cinéma ce soir ?"
+      ],
+      "wrong": [
+        "Et si on irait au cinéma ce soir ?"
+      ],
+      "drills": [
+        {
+          "s": "Et si on irait au cinéma ce soir ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "(Et) si + 未完成过去时 ?：提建议",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "(Et) si + 未完成过去时 ?：提建议",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "si-hypothese-hypothesis",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "现在非现实的假设在 si 从句用未完成过去时，主句用条件式。",
+      "cue": "主句用条件式",
+      "examples": [
+        "{k:Si} j'{v:avais} le temps, je viendrais."
+      ],
+      "drills": [
+        {
+          "s": "Si j'aurais le temps, je viendrais.",
+          "b": [
+            3,
+            11
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-34"
+      ],
+      "cross": {
+        "topic": "si-imparfait-conditionnel",
+        "owner": {
+          "point": "conditionnel",
+          "rule": "si-hypothese"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "si-hypothese"
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-hypothese-conditional-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "想表达「要是我有时间」，把条件式放进了 si 从句。表示现在不真实的假设时，si 后面用未完成过去时，条件式只在主句。",
+      "cue": "想表达「要是我有时间」",
+      "examples": [
+        "{k:Si} j'{v:avais} le temps, je viendrais."
+      ],
+      "wrong": [
+        "Si j'aurais le temps, je viendrais."
+      ],
+      "drills": [
+        {
+          "s": "Si j'aurais le temps, je viendrais."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "si-hypothese-wish",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "Si seulement 加未完成过去时可以表达对现在的愿望。",
+      "cue": "表达此刻的愿望",
+      "examples": [
+        "Si seulement j'avais un peu plus de temps aujourd'hui !"
+      ],
+      "drills": [
+        {
+          "s": "Si seulement j'avais un peu plus de temps aujourd'hui !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "si-hypothese-past-regret",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "Si seulement 后表达过去的遗憾可用愈过去时。",
+      "cue": "回顾过去的遗憾",
+      "examples": [
+        "Le train est déjà parti. Si seulement j'étais arrivée plus tôt !"
+      ],
+      "drills": [
+        {
+          "s": "Le train est déjà parti. Si seulement j'étais arrivée plus tôt !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-05"
+      ]
+    },
+    {
+      "id": "si-hypothese-real-habit",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "si-hypothese",
+      "claim": "si 也可描述过去真实反复的情况，不一定是假设。",
+      "cue": "真实的反复情形",
+      "examples": [
+        "Autrefois, s'il pleuvait, on restait à la maison."
+      ],
+      "drills": [
+        {
+          "s": "Autrefois, s'il pleuvait, on restait à la maison."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "si + 未完成过去时：现在非真实假设",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "comme-si-simultaneous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "comme-si",
+      "claim": "comme si 指与主句同时的想象情形时用未完成过去时。",
+      "cue": "情形与主句同时",
+      "examples": [
+        "Elle parle comme si elle connaissait déjà la solution."
+      ],
+      "drills": [
+        {
+          "s": "Elle parle comme si elle connaissait déjà la solution."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "comme si + 未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "comme si + 未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-37"
+      ],
+      "cross": {
+        "topic": "comme-si-imparfait",
+        "owner": {
+          "point": "comparaison-nuances",
+          "rule": "cn-comme-si"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "comme-si"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comme-si-present-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "comme-si",
+      "claim": "认识与假装发生在同一时刻，comme si 后用 connaissait。",
+      "cue": "认识与假装发生在同一时刻",
+      "examples": [
+        "Il fait comme s'il ne me {v:connaissait} pas."
+      ],
+      "wrong": [
+        "Il fait comme s'il ne me connaît pas."
+      ],
+      "drills": [
+        {
+          "s": "Il fait comme s'il ne me connaît pas."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "comme si + 未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "comme si + 未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "comme-si-anterior",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "comme-si",
+      "claim": "comme si 指想象中更早完成的事时用愈过去时。",
+      "cue": "如果想象中的事已经先发生",
+      "examples": [
+        "Il court comme s'il avait vu un fantôme juste avant."
+      ],
+      "drills": [
+        {
+          "s": "Il court comme s'il avait vu un fantôme juste avant."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "comme si + 未完成过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "comme si + 未完成过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-02"
+      ]
+    },
+    {
+      "id": "imp-stylistic-uses-historic",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-stylistic-uses",
+      "claim": "带确切日期的未完成过去时也能把历史事件呈现在读者眼前。",
+      "cue": "把完成的事件呈现在读者眼前",
+      "examples": [
+        "Le 11 novembre 1918, la guerre prenait fin."
+      ],
+      "drills": [
+        {
+          "s": "Le 11 novembre 1918, la guerre prenait fin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-43"
+      ],
+      "cross": {
+        "topic": "imparfait-narratif",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "imp-narratif"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "imp-stylistic-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-stylistic-uses-near-miss",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-stylistic-uses",
+      "claim": "在特定条件下未完成过去时能表达险些发生但避免的结果。",
+      "cue": "实际上避免的结果",
+      "examples": [
+        "Sans ton coup de frein, on finissait dans le fossé !"
+      ],
+      "drills": [
+        {
+          "s": "Sans ton coup de frein, on finissait dans le fossé !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-44"
+      ],
+      "cross": {
+        "topic": "imparfait-imminence",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "imp-almost"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "imp-stylistic-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-stylistic-uses-affection",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-stylistic-uses",
+      "claim": "对小孩或宠物说话时，未完成过去时有时表达亲昵。",
+      "cue": "对幼儿或宠物的亲昵问话",
+      "examples": [
+        "À son chien, en lui servant sa gamelle : « Alors, il avait faim, mon grand ? »"
+      ],
+      "drills": [
+        {
+          "s": "À son chien, en lui servant sa gamelle : « Alors, il avait faim, mon grand ? »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-45"
+      ]
+    },
+    {
+      "id": "imp-stylistic-uses-pretend-play",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-stylistic-uses",
+      "claim": "儿童游戏可用未完成过去时设定假想角色。",
+      "cue": "儿童分派游戏角色",
+      "examples": [
+        "Au début du jeu : « On disait que tu étais le capitaine. »"
+      ],
+      "drills": [
+        {
+          "s": "Au début du jeu : « On disait que tu étais le capitaine. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "叙事、「差一点",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-06",
+        "O-04"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "nous 词干 + 六个词尾"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "第二组保留 -iss-"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "误用：Il finait ses devoirs à huit heures."
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "误用：Je prendais le bus tous les jours."
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "误用：Les enfants jouait dans le jardin."
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "不规则动词同样从 nous 推"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "vous faisiez 和 vous disiez 从 nous 推导"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "être → ét-"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "on、tout le monde → était"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "il fallait、il pleuvait 等无人称过去背景"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "falloir 没有 nous 形式，直接记 il fallait"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "背景描写"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "过去的习惯"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "当时正在进行的动作"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "这里交代童年居住的背景"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "状态动词描写状态时用未完成过去时"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "未完成视角本身不说明事件后来是否结束"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "背景 + quand + 事件"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "这里完整叙述昨晚先后发生的两件单次事件"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "明确次数或有界时长的单次经历用复合过去时"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "更早已完成的事用愈过去时"
+    },
+    {
+      "id": "F-46",
+      "by": "fable",
+      "text": "pendant que + 未完成作背景"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "-ger / -cer 在 a 前写 ge / ç"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "直接加词尾 -ait"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "把两个词尾的规则弄反了"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "-ions / -iez 前不加 e、不写 ç"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "-guer 保留 u：il naviguait"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "-ier：nous étudiions"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "nous étudions 是现在时"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "误用：Vous croiez que c'était facile ?"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "以 y、ill、gn 结尾的词干仍保留完整形式，再接 -ions、-iez"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "rire：nous riions"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "与虚拟式现在时 nous / vous 同形"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "过去的刚刚、将要、正在可让相应的半助动词用未完成过去时"
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "要表达你来电话时他刚出去"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "allait + 不定式不保证计划实现"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "主句过去时，转述里的现在时退为未完成过去时"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "报告时仍成立的事实可保留现在时"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "报告时仍成立的事实可保留现在时"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "Je voulais / Je venais + 不定式是当下的客气开场"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "点单时推荐用 je voudrais，je voulais 也可作对话开场"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "Tu pouvais le dire !：事后责备"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "(Et) si + 未完成过去时 ? 提建议"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "误用：Et si on irait au cinéma ce soir ?"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "si + 未完成 → 主句条件式现在时"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "误用：Si j'aurais le temps, je viendrais."
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "Si seulement + 未完成过去时 = 但愿"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "si seulement：现在的愿望用未完成，过去的遗憾用愈过去时"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "S'il pleuvait, on restait：过去习惯的 si"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "comme si + 未完成过去时"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "误用：Il fait comme s'il ne me connaît pas."
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "同时用未完成，先时用愈过去时"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "叙事未完成过去时"
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "「差一点就……」"
+    },
+    {
+      "id": "F-45",
+      "by": "fable",
+      "text": "对小孩、宠物的亲昵用法"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "儿童游戏设定（On disait que tu étais le roi）"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "儿童游戏设定（On disait que tu étais le roi）"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "impersonal-imp 分层",
+      "positions": {
+        "fable": "升 advanced",
+        "opus": "il y avait、il fallait 是 A2 高频，升 core 以保住核心占比"
+      },
+      "ruling": "core",
+      "reason": "il y avait 与 il fallait 频繁用于基础背景描写。",
+      "candidates": [
+        "F-29",
+        "A-07"
+      ],
+      "items": [
+        "impersonal-imp-forms",
+        "impersonal-imp-falloir"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "comme-si 是否并入 si-hypothese",
+      "positions": {
+        "fable": "独立规则",
+        "opus": "并入，减少进阶标签",
+        "astra": "提名 comme-si 规则下的同时 / 先时区分"
+      },
+      "ruling": "独立",
+      "reason": "一条规则一件事；并入后 si-hypothese 例句超过 8 句上限；核心占比已由 D1 缓解",
+      "candidates": [
+        "F-37",
+        "F-38",
+        "A-02"
+      ],
+      "items": [
+        "comme-si-simultaneous",
+        "comme-si-present-error",
+        "comme-si-anterior"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "polite-suggest 拆分与偏好说法",
+      "positions": {
+        "fable": "正式请求更稳妥的是 je voudrais",
+        "astra": "分别讲使用场景，不排语气高低"
+      },
+      "ruling": "保留 P，但按场景表述",
+      "reason": "不同请求场景有各自常见的表达。",
+      "candidates": [
+        "F-31",
+        "F-32"
+      ],
+      "items": [
+        "polite-suggest-contextual-choice",
+        "et-si-imparfait-proposal"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "仍成立事实保留现在时",
+      "positions": {
+        "fable": "口语可保留，R",
+        "astra": "M，不限于口语"
+      },
+      "ruling": "R，去掉「口语」限定",
+      "reason": "退格始终正确，保留现在时只需读懂",
+      "candidates": [
+        "F-40",
+        "A-03"
+      ],
+      "items": [
+        "imp-indirect-ongoing-truth"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "Il est venu de sortir",
+      "positions": {
+        "fable": "把握较低",
+        "astra": "须指明目标意义是刚出去，不泛禁 est venu + 不定式",
+        "opus": "错句真实可用"
+      },
+      "ruling": "保留，why 按 A 写",
+      "reason": "目标是过去参照点上的刚刚，并非排除 venir 表实际移动。",
+      "candidates": [
+        "F-42"
+      ],
+      "items": [
+        "past-periphrases-recent-past"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "Et si 互链范围",
+      "positions": {
+        "fable": "只连 pc-imparfait",
+        "astra": "核对 conditionnel#si-suggest、hypothese-systeme#hyp-si-variants",
+        "opus": "漏了已发现的重叠"
+      },
+      "ruling": "加 conditionnel#si-suggest；hypothese-systeme 留待后批",
+      "reason": "条件式点已有相同建议句，其他端点留待后批。",
+      "candidates": [
+        "F-32"
+      ],
+      "items": [
+        "et-si-imparfait-proposal"
+      ]
+    }
+  ]
+}

@@ -44,7 +44,7 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
     subtitle: "Récit au passé · 未完成 / 愈过去 / 过去将来 / 虚拟式",
     text:
       "Hier matin, les habitants du quartier ont découvert une affiche devant la mairie. " +
-      "Pendant des mois, ils {{0}} des informations précises sur le projet de parc urbain. " +
+      "Depuis des mois, ils {{0}} des informations précises sur le projet de parc urbain. " +
       "En réalité, la commission municipale {{1}} les plans la semaine précédente. " +
       "Lors de la réunion d'hier, le maire a précisé que les travaux {{2}} dès le mois prochain " +
       "et a demandé aux riverains qu'ils {{3}} leur avis avant vendredi.",
@@ -55,8 +55,8 @@ export const DISCOURSE_EXERCISES: readonly DiscourseExercise[] = [
         answer: ["attendaient"],
         options: ["attendaient", "ont attendu", "attendront", "avaient attendu"],
         point: "pc-imparfait",
-        tag: "imp-background",
-        why: "“Pendant des mois”描述发现告示之前的持续背景状态，用未完成过去时 attendaient。",
+        tag: "depuis-imparfait",
+        why: "“Depuis des mois”说明到发现告示那一刻，等待已经持续了好几个月且还在继续，用未完成过去时 attendaient。",
       },
       {
         id: "r2",

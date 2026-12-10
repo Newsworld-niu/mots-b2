@@ -1,0 +1,3804 @@
+{
+  "point": "passe-compose",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "avoir-basic-auxiliary",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "avoir-basic",
+      "claim": "多数动词用 avoir 的现在时加过去分词。",
+      "cue": "加过去分词构成复合过去时",
+      "examples": [
+        "En septembre, mes cousines ont déménagé dans un quartier plus calme."
+      ],
+      "drills": [
+        {
+          "s": "En septembre, mes cousines ont déménagé dans un quartier plus calme.",
+          "b": [
+            27,
+            39
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-01"
+      ]
+    },
+    {
+      "id": "avoir-basic-regular-participles",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "avoir-basic",
+      "claim": "常见规则过去分词以 -é、-i 或 -u 结尾。",
+      "cue": "规则过去分词分三类",
+      "examples": [
+        "Elles {v:ont choisi} ce film et {v:ont attendu} leurs amis."
+      ],
+      "drills": [
+        {
+          "s": "Au terminus, nous avons attendu le dernier bus."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "avoir-basic-subject-agreement",
+      "kind": "error",
+      "strength": "must",
+      "rule": "avoir-basic",
+      "claim": "elles 使助动词变成 ont。后面没有前置直接宾语，mangé 不随 elles 加 -es。",
+      "cue": "elles 使助动词变成 ont",
+      "examples": [
+        "Elles ont mang{v:é} au restaurant."
+      ],
+      "wrong": [
+        "Elles ont mangées au restaurant."
+      ],
+      "drills": [
+        {
+          "s": "Elles ont mangées au restaurant."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "avoir-basic-missing-aux",
+      "kind": "error",
+      "strength": "must",
+      "rule": "avoir-basic",
+      "claim": "regardé 只是分词，需要 avoir 的第一人称形式 ai 才能叙述昨天的事。",
+      "cue": "regardé 只是分词",
+      "examples": [
+        "Hier, j'{v:ai} regardé un film."
+      ],
+      "wrong": [
+        "Hier, je regardé un film."
+      ],
+      "drills": [
+        {
+          "s": "Hier, je regardé un film."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "avoir-basic-irregular-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "avoir-basic",
+      "claim": "不定式词尾相同也可能有不同的过去分词。",
+      "cue": "不定式词尾相同也可能有不同的过去分词",
+      "examples": [
+        "Nous avons ouvert le colis après avoir fini le tri."
+      ],
+      "drills": [
+        {
+          "s": "Nous avons ouvert le colis après avoir fini le tri."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "多数动词用 avoir + 规则分词",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "pc-uses-single-event",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "单次已经完成的事件用复合过去时叙述。",
+      "cue": "一次性完成的事件",
+      "examples": [
+        "Il y a trois jours, j'ai appelé le médecin deux fois ; le deuxième appel a suffi."
+      ],
+      "drills": [
+        {
+          "s": "Hier, à quinze heures précises, la cloche a sonné une seule fois, puis le silence est revenu."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "pc-uses-sequence",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "一连串完成的动作可用复合过去时推进情节。",
+      "cue": "推动情节的一系列动作",
+      "examples": [
+        "Il a pris la lettre, l'a lue, puis l'a rangée dans son sac."
+      ],
+      "drills": [
+        {
+          "s": "Il a pris la lettre, l'a lue, puis l'a rangée dans son sac."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-06"
+      ]
+    },
+    {
+      "id": "pc-uses-bounded-duration",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "总结明确次数或有界时长内的事件时可用复合过去时。",
+      "cue": "有界时长",
+      "examples": [
+        "Il y a trois jours, j'ai appelé le médecin deux fois ; le deuxième appel a suffi."
+      ],
+      "drills": [
+        {
+          "s": "Entre lundi et vendredi dernier, le gardien a fermé la grille exactement cinq fois."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-07"
+      ],
+      "cross": {
+        "topic": "bounded-duration-pc",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "bounded-duration"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-uses-background",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "从内部呈现过去的背景、习惯或状态时用未完成过去时。",
+      "cue": "过去反复的习惯",
+      "examples": [
+        "La rue était déserte quand le premier taxi est arrivé."
+      ],
+      "drills": [
+        {
+          "s": "La rue était déserte quand le premier taxi est arrivé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-08"
+      ],
+      "cross": {
+        "topic": "pc-event-vs-imparfait-background",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "pc-events"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          },
+          {
+            "point": "imparfait",
+            "rule": "imp-vs-pc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-uses-current-result",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "完成的事件在眼前留下结果时可以用复合过去时。",
+      "cue": "结果仍在",
+      "examples": [
+        "Impossible d'entrer maintenant : j'ai perdu mon badge ce matin et je ne l'ai pas retrouvé."
+      ],
+      "drills": [
+        {
+          "s": "Impossible d'entrer maintenant : j'ai perdu mon badge ce matin et je ne l'ai pas retrouvé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-09"
+      ],
+      "cross": {
+        "topic": "pc-present-result",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "pc-present-result"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-uses-ongoing",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "说到现在仍在持续的事，用现在时加 depuis。",
+      "cue": "用现在时加 depuis",
+      "examples": [
+        "Je suis toujours à la même adresse : j'habite ici depuis 2020."
+      ],
+      "drills": [
+        {
+          "s": "Je suis toujours à la même adresse : j'habite ici depuis 2020."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-10"
+      ],
+      "cross": {
+        "topic": "pc-vs-present-depuis",
+        "owner": {
+          "point": "present",
+          "rule": "depuis"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-uses-experience",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "déjà 或 ne… jamais 可与复合过去时一起回顾经历。",
+      "cue": "可交代到目前为止的经历",
+      "examples": [
+        "C'est ma première visite : je ne suis jamais venu ici auparavant."
+      ],
+      "drills": [
+        {
+          "s": "C'est ma première visite : je ne suis jamais venu ici auparavant."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "pc-uses-time-ago",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-uses",
+      "claim": "il y a 加时长把一次事件定位在多久以前。",
+      "cue": "把事件定位到三天前",
+      "examples": [
+        "Il y a trois jours, j'ai appelé le médecin deux fois ; le deuxième appel a suffi."
+      ],
+      "drills": [
+        {
+          "s": "J'ai remis mon dossier il y a trois jours ; la réponse est arrivée ce matin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-12"
+      ]
+    },
+    {
+      "id": "pc-uses-literary-mainline",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pc-uses",
+      "claim": "文学主线常用简单过去时，口头复述可换复合过去时。",
+      "cue": "文学叙事用简单过去时",
+      "examples": [
+        "Dans le roman, « il sortit » correspond dans un récit oral à « il est sorti »."
+      ],
+      "drills": [
+        {
+          "s": "Dans le roman, « il sortit » correspond dans un récit oral à « il est sorti »."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "pc-uses-anticipated-completion",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pc-uses",
+      "claim": "口语可把即将完成的事提前说成已经完成。",
+      "cue": "预告即将完成",
+      "examples": [
+        "Attends-moi, j'ai fini dans cinq minutes !"
+      ],
+      "drills": [
+        {
+          "s": "Attends-moi, j'ai fini dans cinq minutes !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "何时使用复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-06"
+      ]
+    },
+    {
+      "id": "etre-verbs-movement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "一组位移或状态变化动词用 être 构成复合过去时。",
+      "cue": "表示位置移动或状态变化",
+      "examples": [
+        "Il est arrivé pile à l'heure."
+      ],
+      "drills": [
+        {
+          "s": "Il est arrivé pile à l'heure.",
+          "b": [
+            3,
+            13
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-14"
+      ]
+    },
+    {
+      "id": "etre-verbs-aller",
+      "kind": "error",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "aller 表示主语去了某地，用 être，第一人称为 suis。",
+      "cue": "aller 表示主语去了某地",
+      "examples": [
+        "Je {v:suis} allé au cinéma hier."
+      ],
+      "wrong": [
+        "J'ai allé au cinéma hier."
+      ],
+      "drills": [
+        {
+          "s": "J'ai allé au cinéma hier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "etre-verbs-pronominal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "代词式动词用 être，自反代词在助动词前。",
+      "cue": "自反代词放助动词前",
+      "examples": [
+        "Ce matin, Olivier ne s'est pas souvenu de son mot de passe."
+      ],
+      "drills": [
+        {
+          "s": "Ce matin, Olivier ne s'est pas souvenu de son mot de passe.",
+          "b": [
+            18,
+            38
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-16"
+      ],
+      "cross": {
+        "topic": "pc-pronominal-etre",
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-pc-etre-neg"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "etre-verbs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "etre-verbs-reflexive-aux",
+      "kind": "error",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "se lever 是代词式动词，me 后的助动词用 suis。",
+      "cue": "se lever 是代词式动词",
+      "examples": [
+        "Je me {v:suis} levé à six heures."
+      ],
+      "wrong": [
+        "Je m'ai levé à six heures."
+      ],
+      "drills": [
+        {
+          "s": "Je m'ai levé à six heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "etre-verbs-change-of-state",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "rester、devenir、naître、mourir 虽不限于位移，也用 être。",
+      "cue": "rester、devenir、naître、mourir 虽不限于位移",
+      "examples": [
+        "Dimanche dernier, Lucas est resté chez lui toute la journée."
+      ],
+      "drills": [
+        {
+          "s": "Dimanche dernier, Lucas est resté chez lui toute la journée.",
+          "b": [
+            24,
+            33
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-18"
+      ]
+    },
+    {
+      "id": "etre-verbs-derivatives",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "若干 aller、venir 等家族的派生词保留主词的助动词。",
+      "cue": "及常用派生词",
+      "examples": [
+        "Après l'entracte, les danseuses sont revenues sur scène."
+      ],
+      "drills": [
+        {
+          "s": "Après l'entracte, les danseuses sont revenues sur scène."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "etre-verbs-spoken-etre",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "etre-verbs",
+      "claim": "口语中 avoir été 加地点可表示去过那里。",
+      "cue": "表示去过巴黎",
+      "examples": [
+        "En vacances, j'ai été à Bruxelles, puis à Gand."
+      ],
+      "drills": [
+        {
+          "s": "En vacances, j'ai été à Bruxelles, puis à Gand."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "etre-verbs-passive",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "etre-verbs",
+      "claim": "être 加分词也可能是被动式，要区分动作和受事。",
+      "cue": "复合过去时被动是",
+      "examples": [
+        "Aujourd'hui elle est invitée ; hier aussi, elle a été invitée par le maire."
+      ],
+      "drills": [
+        {
+          "s": "Aujourd'hui elle est invitée ; hier aussi, elle a été invitée par le maire."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 的位移动词与代词式动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "etre-agree-agreement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-agree",
+      "claim": "普通 être 动词的分词随主语的性与数配合。",
+      "cue": "与主语性数配合",
+      "examples": [
+        "Avec le vent d'automne, toutes les feuilles sont tombées dans la nuit."
+      ],
+      "drills": [
+        {
+          "s": "Avec le vent d'automne, toutes les feuilles sont tombées dans la nuit.",
+          "b": [
+            44,
+            56
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "etre-agree-feminine",
+      "kind": "error",
+      "strength": "must",
+      "rule": "etre-agree",
+      "claim": "Marie 是一位女性，aller 的分词与主语配合，加 -e。",
+      "cue": "Marie 是一位女性",
+      "examples": [
+        "Marie est all{a:ée} à Lyon."
+      ],
+      "wrong": [
+        "Marie est allé à Lyon."
+      ],
+      "drills": [
+        {
+          "s": "Marie est allé à Lyon."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "etre-agree-mixed-group",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-agree",
+      "claim": "混合群体用阳性复数，第一和第二人称则看实际所指。",
+      "cue": "混合群体用阳性复数",
+      "examples": [
+        "Mon frère et ma sœur sont devenus très proches après ce voyage."
+      ],
+      "drills": [
+        {
+          "s": "Mon frère et ma sœur sont devenus très proches après ce voyage.",
+          "b": [
+            21,
+            33
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "etre-agree-pronominal-default",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "etre-agree",
+      "claim": "多数代词式动词的分词也随主语配合。",
+      "cue": "代词式动词多数随主语配合",
+      "examples": [
+        "Hier après-midi, Clara et sa tante se sont promenées le long du canal."
+      ],
+      "drills": [
+        {
+          "s": "Hier après-midi, Clara et sa tante se sont promenées le long du canal.",
+          "b": [
+            35,
+            52
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "用 être 时过去分词的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "pc-word-order-negative-frame",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "否定词 ne 与 pas 分别位于助动词的前后。",
+      "cue": "围住助动词",
+      "examples": [
+        "Ce dimanche-là, je ne me suis pas levé avant midi."
+      ],
+      "drills": [
+        {
+          "s": "Je n'ai mangé pas ce matin.",
+          "b": [
+            8,
+            17
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-42"
+      ],
+      "cross": {
+        "topic": "neg-compound-tense",
+        "owner": {
+          "point": "negation",
+          "rule": "neg-compound-tense"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-word-order"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-word-order-misplaced-pas",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "否定副词 pas 放在助动词 ai 后面，再接 mangé。",
+      "cue": "否定副词 pas 放在助动词 ai 后面",
+      "examples": [
+        "Je n'ai {k:pas} mangé ce matin."
+      ],
+      "wrong": [
+        "Je n'ai mangé pas ce matin."
+      ],
+      "drills": [
+        {
+          "s": "Je n'ai mangé pas ce matin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-43"
+      ]
+    },
+    {
+      "id": "pc-word-order-negative-complements",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "personne 作宾语及带 aucun 的后置宾语可在分词后。",
+      "cue": "作宾语则在分词后",
+      "examples": [
+        "Personne n'a téléphoné et nous n'avons rencontré personne."
+      ],
+      "drills": [
+        {
+          "s": "Nous n'avons rencontré personne et nous n'avons reçu aucune lettre."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-44"
+      ]
+    },
+    {
+      "id": "pc-word-order-negative-subject",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "personne 作主语时放在助动词前。",
+      "cue": "作主语在助动词前",
+      "examples": [
+        "Personne n'a téléphoné et nous n'avons rencontré personne."
+      ],
+      "drills": [
+        {
+          "s": "Personne n'a appelé et je n'ai vu personne."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-02"
+      ]
+    },
+    {
+      "id": "pc-word-order-restricted-focus",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "在 ne… que 中，que 紧贴受到限制的成分。",
+      "cue": "紧贴受限制的成分",
+      "examples": [
+        "J'ai gardé les autres clés : je n'ai rendu que la clé rouge."
+      ],
+      "drills": [
+        {
+          "s": "J'ai gardé les autres clés : je n'ai rendu que la clé rouge."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-03"
+      ]
+    },
+    {
+      "id": "pc-word-order-misplaced-clitic",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "宾语代词 le 要放在 ai 前，在元音前省音成 l’。",
+      "cue": "宾语代词 le 要放在 ai 前",
+      "examples": [
+        "Je {c:l'}ai vu hier."
+      ],
+      "wrong": [
+        "J'ai le vu hier."
+      ],
+      "drills": [
+        {
+          "s": "J'ai le vu hier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-45"
+      ]
+    },
+    {
+      "id": "pc-word-order-adverbs",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "pc-word-order",
+      "claim": "短副词通常推荐放在助动词与分词之间，强调时也可后移。",
+      "cue": "推荐紧随助动词",
+      "examples": [
+        "À l'hôtel, nous avons bien dormi la nuit dernière."
+      ],
+      "drills": [
+        {
+          "s": "À l'hôtel, nous avons bien dormi la nuit dernière."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-46"
+      ]
+    },
+    {
+      "id": "pc-word-order-medial-quantifiers",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "rien、jamais 和表示整体的 tout 通常位于助动词与分词之间。",
+      "cue": "通常在助动词与分词之间",
+      "examples": [
+        "Le témoin n'a rien dit et le juge a tout noté."
+      ],
+      "drills": [
+        {
+          "s": "Le témoin n'a rien dit et le juge a tout noté."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "pc-word-order-reflexive-negation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "否定代词式动词时，ne 在自反代词前，pas 在助动词后。",
+      "cue": "否定代词式动词时",
+      "examples": [
+        "Ce dimanche-là, je ne me suis pas levé avant midi."
+      ],
+      "drills": [
+        {
+          "s": "Ce dimanche-là, je ne me suis pas levé avant midi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "pc-word-order-y-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-word-order",
+      "claim": "地点代词 y 和数量代词 en 同样置于助动词前。",
+      "cue": "都放在助动词前",
+      "examples": [
+        "À ce marché, j'y suis allé hier et j'en ai rapporté deux melons."
+      ],
+      "drills": [
+        {
+          "s": "À ce marché, j'y suis allé hier et j'en ai rapporté deux melons."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定、代词与短副词：都围着助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "pp-core-single-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-core-single",
+      "claim": "été、eu、fait、né、mort 是要单独记忆的高频分词。",
+      "cue": "过去分词自成一格",
+      "examples": [
+        "Mon grand-père est né dans un petit village des Pyrénées."
+      ],
+      "drills": [
+        {
+          "s": "Mon grand-père est né dans un petit village des Pyrénées.",
+          "b": [
+            15,
+            21
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频单独记的不规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频单独记的不规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    },
+    {
+      "id": "pp-core-single-invariable-ete",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-core-single",
+      "claim": "été 是 être 的过去分词，这里保持不变；malades 才与 elles 配合。",
+      "cue": "été 是 être 的过去分词",
+      "examples": [
+        "Elles ont {v:été} malades."
+      ],
+      "wrong": [
+        "Elles ont étées malades."
+      ],
+      "drills": [
+        {
+          "s": "Elles ont étées malades."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频单独记的不规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频单独记的不规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "pp-core-single-eu-sound",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-core-single",
+      "claim": "eu 虽然写作两个字母，读音与 tu 的元音相同。",
+      "cue": "读音与 tu 的元音相同",
+      "examples": [
+        "Dans « il a eu peur », eu se prononce comme le u de tu."
+      ],
+      "drills": [
+        {
+          "s": "Dans « il a eu peur », eu se prononce comme le u de tu."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频单独记的不规则分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频单独记的不规则分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-30"
+      ]
+    },
+    {
+      "id": "pp-u-family",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-u",
+      "claim": "多种常见不规则动词的过去分词以 -u 结尾。",
+      "cue": "都以 -u 结尾",
+      "examples": [
+        "Ma grand-mère a vécu longtemps à Marseille."
+      ],
+      "drills": [
+        {
+          "s": "Ma grand-mère a vécu longtemps à Marseille.",
+          "b": [
+            14,
+            20
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "pp-u-lu",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-u",
+      "claim": "lit 是 lire 的第三人称单数现在时。助动词 ai 后需要分词 lu。",
+      "cue": "lit 是 lire 的第三人称单数现在时",
+      "examples": [
+        "J'ai {v:lu} ce roman en deux jours."
+      ],
+      "wrong": [
+        "J'ai lit ce roman en deux jours."
+      ],
+      "drills": [
+        {
+          "s": "J'ai lit ce roman en deux jours."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-32"
+      ]
+    },
+    {
+      "id": "pp-u-spelling",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-u",
+      "claim": "reçu 需要软音符，而 vécu 用 c。",
+      "cue": "reçu 需要软音符",
+      "examples": [
+        "Hier matin, mes voisines ont reçu un colis par erreur."
+      ],
+      "drills": [
+        {
+          "s": "Hier matin, mes voisines ont reçu un colis par erreur.",
+          "b": [
+            25,
+            33
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "pp-u-venu",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-u",
+      "claim": "venu 及 devenu 用 être，并随主语配合。",
+      "cue": "venu 及 devenu 用 être",
+      "examples": [
+        "Les stagiaires sont devenues responsables du service toutes les deux."
+      ],
+      "drills": [
+        {
+          "s": "Les stagiaires sont devenues responsables du service toutes les deux."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不规则 -u 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "pp-is-it-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-is-it",
+      "claim": "prendre、mettre 的分词以 -is 结尾，dire、écrire 等以 -it 结尾。",
+      "cue": "以 -is 或 -it 结尾",
+      "examples": [
+        "Hier, mes sœurs ont pris le train de sept heures."
+      ],
+      "drills": [
+        {
+          "s": "Mes sœurs prennent le train de sept heures.",
+          "answer": "Hier, mes sœurs ont pris le train de sept heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-is 与 -it 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-is 与 -it 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "pp-is-it-pris",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-is-it",
+      "claim": "prendre 的分词是 pris，不能按 vendre → vendu 推成 prendu。",
+      "cue": "prendre 的分词是 pris",
+      "examples": [
+        "Il a {v:pris} le bus."
+      ],
+      "wrong": [
+        "Il a prendu le bus."
+      ],
+      "drills": [
+        {
+          "s": "Il a prendu le bus."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-is 与 -it 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-is 与 -it 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "pp-is-it-audible-feminine",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-is-it",
+      "claim": "prise、mise 和 écrite 的阴性形式可听到末辅音。",
+      "cue": "prise、mise 和 écrite 的阴性形式可听到末辅音",
+      "examples": [
+        "Les notes qu'elle a écrites seront lues à voix haute."
+      ],
+      "drills": [
+        {
+          "s": "Les notes qu'elle a écrites seront lues à voix haute."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-is 与 -it 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-is 与 -it 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-37"
+      ],
+      "cross": {
+        "topic": "pp-audible-feminine",
+        "owner": {
+          "point": "accord-pp",
+          "rule": "pp-audible-fem"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pp-is-it"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pp-i-re-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-i-re",
+      "claim": "rire、sourire、suivre、suffire 的分词均以 i 结尾。",
+      "cue": "过去分词分别是",
+      "examples": [
+        "Cette indication a suffi : nous avons suivi le bon sentier."
+      ],
+      "drills": [
+        {
+          "s": "Cette indication a suffi : nous avons suivi le bon sentier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "rire、suivre、suffire：-i 结尾的分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "rire、suivre、suffire：-i 结尾的分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "pp-ert-int-ert",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-ert-int",
+      "claim": "ouvrir、offrir 等动词的分词以 -ert 结尾。",
+      "cue": "过去分词以 -ert 结尾",
+      "examples": [
+        "Ce matin, les étudiantes ont ouvert toutes les fenêtres avant le cours."
+      ],
+      "drills": [
+        {
+          "s": "Ce matin, les étudiantes ont ouvert toutes les fenêtres avant le cours.",
+          "b": [
+            25,
+            35
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ert 与 -int 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ert 与 -int 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-39"
+      ]
+    },
+    {
+      "id": "pp-ert-int-ouvert",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-ert-int",
+      "claim": "ouvrir 的分词是 ouvert，不能照 finir → fini 去掉 -r。",
+      "cue": "ouvrir 的分词是 ouvert",
+      "examples": [
+        "J'ai ouv{v:ert} la fenêtre."
+      ],
+      "wrong": [
+        "J'ai ouvri la fenêtre."
+      ],
+      "drills": [
+        {
+          "s": "J'ai ouvri la fenêtre."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ert 与 -int 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ert 与 -int 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    },
+    {
+      "id": "pp-ert-int-int",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-ert-int",
+      "claim": "-indre 动词的过去分词通常以 -int 结尾。",
+      "cue": "结尾的动词过去分词以",
+      "examples": [
+        "Le soir, nous avons éteint toutes les lampes."
+      ],
+      "drills": [
+        {
+          "s": "Le soir, nous avons éteint toutes les lampes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-ert 与 -int 族过去分词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-ert 与 -int 族过去分词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-41"
+      ]
+    },
+    {
+      "id": "du-circumflex-accent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "du-circumflex",
+      "claim": "照发音写成 du，丢了长音符。devoir 的过去分词阳性单数写 dû，用来和冠词 du 区分；阴性和复数 due、dus、dues 不戴帽。",
+      "cue": "照发音写成 du",
+      "examples": [
+        "Il {v:a dû} partir très tôt ce matin."
+      ],
+      "wrong": [
+        "Il a du partir très tôt ce matin."
+      ],
+      "drills": [
+        {
+          "s": "Il a du partir très tôt ce matin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "devoir 的过去分词 dû 的长音符",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "devoir 的过去分词 dû 的长音符",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-64"
+      ],
+      "cross": {
+        "topic": "du-circumflex-spelling",
+        "owner": {
+          "point": "passe-compose",
+          "rule": "du-circumflex"
+        },
+        "peers": [
+          {
+            "point": "modaux",
+            "rule": "devoir-du-ortho"
+          }
+        ]
+      }
+    },
+    {
+      "id": "du-circumflex-nonmasculine",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "du-circumflex",
+      "claim": "due、dus、dues 不再保留阳性单数 dû 的长音符。",
+      "cue": "长音符随之去掉",
+      "examples": [
+        "Les sommes dues aux fournisseurs ont été réglées."
+      ],
+      "drills": [
+        {
+          "s": "Les sommes dues aux fournisseurs ont été réglées."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "devoir 的过去分词 dû 的长音符",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "devoir 的过去分词 dû 的长音符",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-65"
+      ]
+    },
+    {
+      "id": "trans-avoir-intransitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "这组两用动词在描述主语自身位移且没有直宾时常用 être。",
+      "cue": "表示主语自身位移时",
+      "examples": [
+        "À la fin du concert, Amélie est sortie de la salle en souriant."
+      ],
+      "drills": [
+        {
+          "s": "À la fin du concert, Amélie est sortie de la salle en souriant.",
+          "b": [
+            28,
+            38
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-47"
+      ]
+    },
+    {
+      "id": "trans-avoir-sortir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "记住了 sortir 用 être，就一律用 être。这里 sortir 带了直接宾语 la poubelle（把垃圾拿出去），要改用 avoir。",
+      "cue": "记住了 sortir 用 être",
+      "examples": [
+        "J'{v:ai} sorti la poubelle."
+      ],
+      "wrong": [
+        "Je suis sorti la poubelle."
+      ],
+      "drills": [
+        {
+          "s": "Je suis sorti la poubelle."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-48"
+      ]
+    },
+    {
+      "id": "trans-avoir-passer",
+      "kind": "error",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "记住了 passer 可以用 être。但这里 une semaine 是直接宾语（度过一周），passer 及物 → 改用 avoir，分词也不配合。",
+      "cue": "记住了 passer 可以用 être",
+      "examples": [
+        "Nous {v:avons} passé une semaine à Nice."
+      ],
+      "wrong": [
+        "Nous sommes passés une semaine à Nice."
+      ],
+      "drills": [
+        {
+          "s": "Nous sommes passés une semaine à Nice."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-49"
+      ]
+    },
+    {
+      "id": "trans-avoir-prepositional-place",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "介词引出的地点不等于直接宾语。",
+      "cue": "介词引出的地点不等于直接宾语",
+      "examples": [
+        "Hier soir, nous sommes passés chez Paul."
+      ],
+      "drills": [
+        {
+          "s": "Hier soir, nous sommes passés chez Paul.",
+          "b": [
+            16,
+            29
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-50"
+      ]
+    },
+    {
+      "id": "trans-avoir-transitive-meaning",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "主语自身位移与使物体移动会改变动词意思和助动词。",
+      "cue": "带上直接宾语",
+      "examples": [
+        "Les voisines ont monté leurs valises au quatrième étage sans ascenseur."
+      ],
+      "drills": [
+        {
+          "s": "Les voisines ont monté leurs valises au quatrième étage sans ascenseur.",
+          "b": [
+            13,
+            22
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-51"
+      ]
+    },
+    {
+      "id": "trans-avoir-direct-path",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "直接作宾语的楼梯或街道也能让 monter、descendre 改用 avoir。",
+      "cue": "直接作宾语的楼梯或街道也能让 monter、descendre 改用 avoir",
+      "examples": [
+        "Elle a descendu l'escalier à pied, marche après marche."
+      ],
+      "drills": [
+        {
+          "s": "Elle a descendu l'escalier à pied, marche après marche."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-04"
+      ]
+    },
+    {
+      "id": "trans-avoir-fronted-object",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "trans-avoir",
+      "claim": "及物的 monter 用 avoir，直宾前置仍要考虑配合。",
+      "cue": "及物的 monter 用 avoir",
+      "examples": [
+        "Les caisses qu'elle a montées sont au grenier."
+      ],
+      "drills": [
+        {
+          "s": "Les caisses qu'elle a montées sont au grenier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "六个位移动词带直宾改用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-05"
+      ]
+    },
+    {
+      "id": "manner-avoir-manner",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "manner-avoir",
+      "claim": "表示移动方式的 marcher、courir、nager 等用 avoir。",
+      "cue": "表示移动方式",
+      "examples": [
+        "Ce matin, Inès a couru dix kilomètres le long de la rivière."
+      ],
+      "drills": [
+        {
+          "s": "Ce matin, Inès a couru dix kilomètres le long de la rivière.",
+          "b": [
+            15,
+            22
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "移动方式动词与 quitter 用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "移动方式动词与 quitter 用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-52"
+      ]
+    },
+    {
+      "id": "manner-avoir-marcher",
+      "kind": "error",
+      "strength": "must",
+      "rule": "manner-avoir",
+      "claim": "以为凡是「走动」都用 être。用 être 的是表示方向和位置变化的动词；marcher、courir 这类表示移动方式的动词用 avoir。",
+      "cue": "以为凡是「走动」都用 être",
+      "examples": [
+        "Hier, j'{v:ai} marché pendant deux heures."
+      ],
+      "wrong": [
+        "Hier, je suis marché pendant deux heures."
+      ],
+      "drills": [
+        {
+          "s": "Hier, je suis marché pendant deux heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "移动方式动词与 quitter 用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "移动方式动词与 quitter 用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-53"
+      ]
+    },
+    {
+      "id": "manner-avoir-quitter",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "manner-avoir",
+      "claim": "quitter 带直接宾语用 avoir，partir 用 être。",
+      "cue": "直接接宾语",
+      "examples": [
+        "Hier soir, Hélène a quitté la soirée avant minuit."
+      ],
+      "drills": [
+        {
+          "s": "Hier soir, Hélène est quittée la soirée avant minuit.",
+          "b": [
+            18,
+            29
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "移动方式动词与 quitter 用 avoir",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "移动方式动词与 quitter 用 avoir",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-54"
+      ]
+    },
+    {
+      "id": "venir-compounds-etre-group",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "venir-compounds",
+      "claim": "devenir、revenir、intervenir 和 parvenir 都用 être。",
+      "cue": "和 parvenir 都用",
+      "examples": [
+        "Les infirmières sont intervenues immédiatement."
+      ],
+      "drills": [
+        {
+          "s": "Les infirmières sont intervenues immédiatement."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-venir 派生词的助动词分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-venir 派生词的助动词分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-62"
+      ]
+    },
+    {
+      "id": "venir-compounds-prevenir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "venir-compounds",
+      "claim": "prévenir quelqu’un 用 avoir，不能因词尾是 -venir 而改用 être。",
+      "cue": "表示通知某人",
+      "examples": [
+        "J'{v:ai} prévenu mes parents."
+      ],
+      "wrong": [
+        "Je suis prévenu mes parents."
+      ],
+      "drills": [
+        {
+          "s": "Je suis prévenu mes parents."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-venir 派生词的助动词分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-venir 派生词的助动词分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-63"
+      ]
+    },
+    {
+      "id": "venir-compounds-survenir",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "venir-compounds",
+      "claim": "survenir、advenir 用 être，不能照 prévenir 推断。",
+      "cue": "表示「发生」时也用",
+      "examples": [
+        "Un incident est survenu pendant la projection."
+      ],
+      "drills": [
+        {
+          "s": "Un incident est survenu pendant la projection."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-venir 派生词的助动词分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-venir 派生词的助动词分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-09"
+      ]
+    },
+    {
+      "id": "avoir-cod-agree-fronted-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "avoir-cod-agree",
+      "claim": "avoir 的分词一般只在直接宾语前置时与它配合。",
+      "cue": "直接宾语出现在动词前面",
+      "examples": [
+        "Voici les lettres que mon grand-père a écrites pendant la guerre."
+      ],
+      "drills": [
+        {
+          "s": "Voici les lettres que mon grand-père a écrites pendant la guerre.",
+          "b": [
+            37,
+            46
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-55"
+      ],
+      "cross": {
+        "topic": "pp-agreement-fronted-cod",
+        "owner": {
+          "point": "accord-pp",
+          "rule": "pp-avoir-cod"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-quel-lequel"
+          },
+          {
+            "point": "passe-compose",
+            "rule": "avoir-cod-agree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "avoir-cod-agree-relative-agreement",
+      "kind": "error",
+      "strength": "must",
+      "rule": "avoir-cod-agree",
+      "claim": "以为 avoir 后面的过去分词永远不变。直接宾语 que（= les fleurs）放在 avoir 前面时，过去分词要和它配合。",
+      "cue": "以为 avoir 后面的过去分词永远不变",
+      "examples": [
+        "Les fleurs que j'ai achet{a:ées} sont belles."
+      ],
+      "wrong": [
+        "Les fleurs que j'ai acheté sont belles."
+      ],
+      "drills": [
+        {
+          "s": "Les fleurs que j'ai acheté sont belles."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-56"
+      ]
+    },
+    {
+      "id": "avoir-cod-agree-indirect-object",
+      "kind": "error",
+      "strength": "must",
+      "rule": "avoir-cod-agree",
+      "claim": "téléphoner à quelqu’un 的 leur 是间接宾语；即使前置也不让 téléphoné 加 -s。",
+      "cue": "téléphoner à quelqu’un 的 leur 是间接宾语",
+      "examples": [
+        "Je leur ai téléphon{v:é} hier."
+      ],
+      "wrong": [
+        "Je leur ai téléphonés hier."
+      ],
+      "drills": [
+        {
+          "s": "Je leur ai téléphonés hier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-57"
+      ]
+    },
+    {
+      "id": "avoir-cod-agree-en",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "avoir-cod-agree",
+      "claim": "en 代替数量不定的直接宾语时，过去分词通常不配合。",
+      "cue": "代词 en 作前置宾语",
+      "examples": [
+        "Des lettres, elle en a reçu des dizaines."
+      ],
+      "drills": [
+        {
+          "s": "Des lettres, elle en a reçu des dizaines."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-58",
+        "A-10"
+      ],
+      "cross": {
+        "topic": "pp-en-invariable",
+        "owner": {
+          "point": "accord-pp",
+          "rule": "pp-en-invar"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "avoir-cod-agree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "avoir-cod-agree-causative-fait",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "avoir-cod-agree",
+      "claim": "使役结构 fait 加不定式中的 fait 保持原形。",
+      "cue": "使役结构",
+      "examples": [
+        "Les portes qu'il a fait repeindre sont sèches."
+      ],
+      "drills": [
+        {
+          "s": "Les portes qu'il a fait repeindre sont sèches."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-58",
+        "A-10"
+      ]
+    },
+    {
+      "id": "avoir-cod-agree-infinitive-agent",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "avoir-cod-agree",
+      "claim": "分词后接不定式时，要辨别前置宾语是不是不定式的动作执行者。",
+      "cue": "歌手在唱",
+      "examples": [
+        "Les solistes que j'ai entendues chanter sont arrivées."
+      ],
+      "drills": [
+        {
+          "s": "Les solistes que j'ai entendues chanter sont arrivées."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-06"
+      ]
+    },
+    {
+      "id": "avoir-cod-agree-impersonal",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "avoir-cod-agree",
+      "claim": "无人称结构中的过去分词不配合。",
+      "cue": "无人称结构",
+      "examples": [
+        "Les heures qu'il a fallu pour finir ce travail ont été nombreuses."
+      ],
+      "drills": [
+        {
+          "s": "Les heures qu'il a fallu pour finir ce travail ont été nombreuses."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "avoir + 前置直接宾语一般须配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-08"
+      ]
+    },
+    {
+      "id": "agree-on-vous-on-aux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "agree-on-vous",
+      "claim": "on 的助动词用第三人称单数 est。",
+      "cue": "用第三人称单数 est",
+      "examples": [
+        "Mon frère et moi, on est repartis avant la nuit."
+      ],
+      "drills": [
+        {
+          "s": "Mon frère et moi, on est repartis avant la nuit."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 与尊称 vous 的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 与尊称 vous 的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-59"
+      ]
+    },
+    {
+      "id": "agree-on-vous-on-referent",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "agree-on-vous",
+      "claim": "on 明确指我们时推荐按所指配合，泛指时可用阳性单数。",
+      "cue": "推荐按实际所指性数配合",
+      "examples": [
+        "Nous étions deux sœurs : on est rentrées ensemble."
+      ],
+      "drills": [
+        {
+          "s": "Nous étions deux sœurs : on est rentrées ensemble."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 与尊称 vous 的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 与尊称 vous 的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "所指明确时的性数配合与泛指的区别",
+          "status": "checked",
+          "source": "oqlf",
+          "title": "Accord de l’adjectif avec le pronom on",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/21708/la-grammaire/ladjectif/accord-de-ladjectif/accord-de-ladjectif-qui-qualifie-un-pronom-personnel/accord-de-ladjectif-avec-le-pronom-on"
+        }
+      ],
+      "from": [
+        "F-60"
+      ],
+      "cross": {
+        "topic": "on-agreement",
+        "owner": {
+          "point": "passe-compose",
+          "rule": "agree-on-vous"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "on-singular"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agree-on-vous-polite-vous",
+      "kind": "error",
+      "strength": "must",
+      "rule": "agree-on-vous",
+      "claim": "Madame 说明 vous 是一位女士，分词用阴性单数 arrivée。",
+      "cue": "Madame 说明 vous 是一位女士",
+      "examples": [
+        "Madame, vous êtes arriv{a:ée} en avance."
+      ],
+      "wrong": [
+        "Madame, vous êtes arrivés en avance."
+      ],
+      "drills": [
+        {
+          "s": "Madame, vous êtes arrivés en avance."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "on 与尊称 vous 的配合",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "on 与尊称 vous 的配合",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-61"
+      ]
+    },
+    {
+      "id": "pron-pp-agree-indirect-se",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-agree",
+      "claim": "se 是间接宾语且没有前置直宾时，过去分词不配合。",
+      "cue": "是间接宾语",
+      "examples": [
+        "Les deux amies se sont parlé au téléphone."
+      ],
+      "drills": [
+        {
+          "s": "Les deux amies se sont parlé au téléphone."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-25"
+      ],
+      "cross": {
+        "topic": "pronominal-pp-agreement",
+        "owner": {
+          "point": "pronominaux",
+          "rule": "pron-pp-cod-agree"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pron-pp-agree"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pron-pp-agree-following-object",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-pp-agree",
+      "claim": "laver quoi ? 洗的是 les mains。直宾放在后面，se 表示给自己洗，lavé 不加 -e。",
+      "cue": "laver quoi ? 洗的是 les mains",
+      "examples": [
+        "Elle s'est lav{v:é} les mains."
+      ],
+      "wrong": [
+        "Elle s'est lavée les mains."
+      ],
+      "drills": [
+        {
+          "s": "Elle s'est lavée les mains."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-26"
+      ]
+    },
+    {
+      "id": "pron-pp-agree-fronted-object",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pron-pp-agree",
+      "claim": "有另一个直接宾语前置时，与那个直宾配合。",
+      "cue": "指前置直宾",
+      "examples": [
+        "Les mains qu'elle s'est lavées sont encore humides."
+      ],
+      "drills": [
+        {
+          "s": "Les mains qu'elle s'est lavées sont encore humides."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "pron-pp-agree-se-function",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-agree",
+      "claim": "判断 se 的作用，应还原 voir quelqu’un 或 parler à quelqu’un 等搭配。",
+      "cue": "先还原动词搭配",
+      "examples": [
+        "Les voisines se sont vues à la gare et se sont parlé."
+      ],
+      "drills": [
+        {
+          "s": "Les voisines se sont vues à la gare et se sont parlé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-04"
+      ]
+    },
+    {
+      "id": "pron-pp-agree-essential",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-agree",
+      "claim": "本质代词式动词如 s’enfuir 通常随主语配合。",
+      "cue": "通常与主语配合",
+      "examples": [
+        "À notre arrivée, les voleuses se sont enfuies."
+      ],
+      "drills": [
+        {
+          "s": "À notre arrivée, les voleuses se sont enfuies."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的配合：se 是不是直接宾语",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-05"
+      ]
+    },
+    {
+      "id": "plu-homonym-two-verbs",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "plu-homonym",
+      "claim": "pleuvoir 与 plaire 的过去分词都写 plu。",
+      "cue": "过去分词同形",
+      "examples": [
+        "Hier il a plu, mais ce spectacle nous a plu."
+      ],
+      "drills": [
+        {
+          "s": "Hier il a plu, mais ce spectacle nous a plu."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "pleuvoir 与 plaire 的同形分词 plu",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "pleuvoir 与 plaire 的同形分词 plu",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-66"
+      ]
+    },
+    {
+      "id": "plu-homonym-figurative",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "plu-homonym",
+      "claim": "pleuvoir 表示纷至沓来的比喻义时可带复数主语。",
+      "cue": "比喻义偶可用复数主语",
+      "examples": [
+        "Après l'incident, les reproches ont plu."
+      ],
+      "drills": [
+        {
+          "s": "Après l'incident, les reproches ont plu."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "pleuvoir 与 plaire 的同形分词 plu",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "pleuvoir 与 plaire 的同形分词 plu",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-67"
+      ]
+    },
+    {
+      "id": "convenir-aux-agreement-sense",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "convenir-aux",
+      "claim": "convenir de 表商定时，规范书面用 être 更稳妥，日常也见 avoir。",
+      "cue": "正式书面用 être 更稳妥",
+      "examples": [
+        "Dans l'accord écrit : « Nous sommes convenus de ces modalités. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans l'accord écrit : « Nous sommes convenus de ces modalités. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "convenir 类的助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "convenir 类的助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-68"
+      ]
+    },
+    {
+      "id": "convenir-aux-indirect-complements",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "convenir-aux",
+      "claim": "convenir à、subvenir à、contrevenir à 都用助动词 avoir。",
+      "cue": "引出的成分是间接宾语",
+      "examples": [
+        "Cette solution lui a convenu dès le début."
+      ],
+      "drills": [
+        {
+          "s": "Cette solution lui a convenu dès le début."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "convenir 类的助动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "convenir 类的助动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-69"
+      ]
+    },
+    {
+      "id": "aux-variable-rare-demeurer",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "aux-variable-rare",
+      "claim": "demeurer 表居住可用 avoir，表示保持某种状态可用 être。",
+      "cue": "表示停留",
+      "examples": [
+        "Elle est demeurée silencieuse, bien qu'elle ait demeuré longtemps à Paris."
+      ],
+      "drills": [
+        {
+          "s": "Elle est demeurée silencieuse, bien qu'elle ait demeuré longtemps à Paris."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "两个助动词都见得到的动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "两个助动词都见得到的动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-70"
+      ]
+    },
+    {
+      "id": "aux-variable-rare-passer-paraitre",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "aux-variable-rare",
+      "claim": "passer 描写时光流逝时有两种助动词，出版义的 paraître 也见 être。",
+      "cue": "谈时间流逝时",
+      "examples": [
+        "L'hiver a passé très vite."
+      ],
+      "drills": [
+        {
+          "s": "L'hiver a passé très vite."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "两个助动词都见得到的动词",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "两个助动词都见得到的动词",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-71"
+      ]
+    },
+    {
+      "id": "passe-surcompose-completion",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "passe-surcompose",
+      "claim": "超复合形式 a eu fini 可突出先于另一过去事件完成。",
+      "cue": "凸显更早一步已经做完",
+      "examples": [
+        "Dès qu'il a eu terminé son discours, il est descendu de scène."
+      ],
+      "drills": [
+        {
+          "s": "Dès qu'il a eu terminé son discours, il est descendu de scène."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "超复合过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "超复合过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-72"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "avoir 现在时 + 过去分词"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "规则分词 -é / -i / -u"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "误用：Elles ont mangées au restaurant."
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "误用：Hier, je regardé un film."
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "不定式词尾相同也可能有不同的过去分词"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "单次完成的事件"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "接连推进的动作"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "明确次数或有界时长"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "背景、习惯、状态改用未完成过去时"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "已完成而结果在眼前"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "持续到现在的事用现在时 + depuis"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "经历：déjà、ne … jamais"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "il y a + 时长 = 多久以前"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "书面叙事的简单过去时相当于口语的复合过去时"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "J'ai fini dans cinq minutes：表将来完成"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "约 17 个位移 / 状态变化动词用 être"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "误用：J'ai allé au cinéma hier."
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "代词式动词都用 être，自反代词在助动词前"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "误用：Je m'ai levé à six heures."
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "rester、devenir、naître、mourir 不表位移也用 être"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "派生词同主词"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "口语中 avoir été 加地点可表示去过那里"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "être 加分词也可能是被动式，要区分动作和受事"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "分词随主语性数"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "误用：Marie est allé à Lyon."
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "男女混合用阳性复数，je / tu / nous / vous 按实际所指"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "代词式动词多数随主语配合"
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "ne … pas 夹住助动词"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "误用：Je n'ai mangé pas ce matin."
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "personne、aucun、nulle part、que 放在分词后"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "personne 作主语时在助动词前（Personne n'est venu）"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "ne … que 的 que 紧贴被限制的成分"
+    },
+    {
+      "id": "F-45",
+      "by": "fable",
+      "text": "误用：J'ai le vu hier."
+    },
+    {
+      "id": "F-46",
+      "by": "fable",
+      "text": "短副词推荐放在助动词和分词之间，时间地点副词在分词后"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "rien、jamais、tout 夹在助动词与分词间"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "Je ne me suis pas levé"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "y、en 也在助动词前（J'y suis allé）"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "été、eu、fait、né、mort"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "误用：Elles ont étées malades."
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "eu 读 [y]"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "-u 族清单"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "误用：J'ai lit ce roman en deux jours."
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "reçu 的 ç、vécu 的拼写"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "venu、devenu 用 être 并配合"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "pris、mis、assis；dit、écrit、conduit"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "误用：Il a prendu le bus."
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "阴性听得出（prise、mise、écrite）"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "ri、souri、suivi、suffi"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "ouvert、offert、couvert、découvert、souffert"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "误用：J'ai ouvri la fenêtre."
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "-indre → -int"
+    },
+    {
+      "id": "F-64",
+      "by": "fable",
+      "text": "误用：Il a du partir très tôt ce matin."
+    },
+    {
+      "id": "F-65",
+      "by": "fable",
+      "text": "due、dus、dues 不戴长音符"
+    },
+    {
+      "id": "F-47",
+      "by": "fable",
+      "text": "六动词不带直宾用 être"
+    },
+    {
+      "id": "F-48",
+      "by": "fable",
+      "text": "误用：Je suis sorti la poubelle."
+    },
+    {
+      "id": "F-49",
+      "by": "fable",
+      "text": "记住了 passer 可以用 être"
+    },
+    {
+      "id": "F-50",
+      "by": "fable",
+      "text": "介词引出的地点不是直宾"
+    },
+    {
+      "id": "F-51",
+      "by": "fable",
+      "text": "带直宾时意思也变"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "直接作宾语的楼梯或街道也能让 monter、descendre 改用 avoir"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "les valises qu'elle a montées：直宾前置仍配合"
+    },
+    {
+      "id": "F-52",
+      "by": "fable",
+      "text": "表示移动方式的 marcher、courir、nager 等用 avoir"
+    },
+    {
+      "id": "F-53",
+      "by": "fable",
+      "text": "以为凡是「走动」都用 être"
+    },
+    {
+      "id": "F-54",
+      "by": "fable",
+      "text": "quitter + 直宾用 avoir，partir 用 être"
+    },
+    {
+      "id": "F-62",
+      "by": "fable",
+      "text": "常用 -venir 派生词用 être，排除 prévenir 等例外"
+    },
+    {
+      "id": "F-63",
+      "by": "fable",
+      "text": "误用：Je suis prévenu mes parents."
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "不能都照 prévenir 类推：survenir、advenir 用 être"
+    },
+    {
+      "id": "F-55",
+      "by": "fable",
+      "text": "前置直宾才配合"
+    },
+    {
+      "id": "F-56",
+      "by": "fable",
+      "text": "以为 avoir 后面的过去分词永远不变"
+    },
+    {
+      "id": "F-57",
+      "by": "fable",
+      "text": "误用：Je leur ai téléphonés hier."
+    },
+    {
+      "id": "F-58",
+      "by": "fable",
+      "text": "en 与 fait 加不定式的分词配合例外"
+    },
+    {
+      "id": "A-10",
+      "by": "astra",
+      "text": "将 en 和 fait 加不定式分列"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "分词后接不定式时，要辨别前置宾语是不是不定式的动作执行者"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "无人称结构分词不变"
+    },
+    {
+      "id": "F-59",
+      "by": "fable",
+      "text": "on 的助动词用 est"
+    },
+    {
+      "id": "F-60",
+      "by": "fable",
+      "text": "on = nous 时分词推荐按所指配合，泛指用阳性单数"
+    },
+    {
+      "id": "F-61",
+      "by": "fable",
+      "text": "误用：Madame, vous êtes arrivés en avance."
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "se 是间接宾语不配合（Ils se sont parlé）"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "误用：Elle s'est lavée les mains."
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "有另一个直接宾语前置时，与那个直宾配合"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "判断 se 的作用"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "本质代词式动词随主语（elles se sont enfuies）"
+    },
+    {
+      "id": "F-66",
+      "by": "fable",
+      "text": "plu 同属 pleuvoir 与 plaire"
+    },
+    {
+      "id": "F-67",
+      "by": "fable",
+      "text": "比喻义可带复数主语"
+    },
+    {
+      "id": "F-68",
+      "by": "fable",
+      "text": "convenir de 规范书面更稳妥的是 être，日常 avoir 也常见"
+    },
+    {
+      "id": "F-69",
+      "by": "fable",
+      "text": "convenir à、subvenir、contrevenir 用 avoir"
+    },
+    {
+      "id": "F-70",
+      "by": "fable",
+      "text": "demeurer：avoir（居住）/ être（停留）"
+    },
+    {
+      "id": "F-71",
+      "by": "fable",
+      "text": "passer 与 paraître 类两个助动词都见得到"
+    },
+    {
+      "id": "F-72",
+      "by": "fable",
+      "text": "Quand il a eu fini…"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "etre-agree 拆分",
+      "positions": {
+        "fable": "细则拆到 pron-pp-agree，lavée les mains 定 M",
+        "astra": "同意，另覆盖 les mains qu'elles se sont lavées",
+        "opus": "同意，主讲在 pronominaux"
+      },
+      "ruling": "拆分，前置直宾配合为 R",
+      "reason": "先掌握普通配合，再区分 se 作直宾或间宾。",
+      "candidates": [
+        "F-25",
+        "F-26",
+        "F-27"
+      ],
+      "items": [
+        "pron-pp-agree-indirect-se",
+        "pron-pp-agree-following-object",
+        "pron-pp-agree-fronted-object"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "venir-compounds / du-circumflex 升层",
+      "positions": {
+        "fable": "升 advanced",
+        "astra": "同意，卡与规则同挂",
+        "opus": "同意，但须同时改组"
+      },
+      "ruling": "升层并改组",
+      "reason": "正误卡和练习须随可主动掌握的规则一起出现。",
+      "candidates": [
+        "F-63",
+        "F-64"
+      ],
+      "items": [
+        "du-circumflex-accent",
+        "venir-compounds-prevenir"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "扩充既有 topic pp-agreement-fronted-cod",
+      "positions": {
+        "fable": "扩充",
+        "astra": "同意",
+        "opus": "同意"
+      },
+      "ruling": "扩充，interrogation.json 同步",
+      "reason": "前置直接宾语在两点讲的是同一配合条件。",
+      "candidates": [
+        "F-55"
+      ],
+      "items": [
+        "avoir-cod-agree-fronted-object"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "dû 互链",
+      "positions": {
+        "astra": "主讲 passe-compose#du-circumflex，对端 modaux#devoir-du-ortho",
+        "opus": "related 加 modaux 即可互链",
+        "fable": "初稿漏列"
+      },
+      "ruling": "采纳",
+      "reason": "读音相同的词形涉及分词拼写与情态动词两处教学。",
+      "candidates": [
+        "F-64"
+      ],
+      "items": [
+        "du-circumflex-accent"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "F-58 拆分",
+      "positions": {
+        "astra": "en 与 fait + 不定式分两条",
+        "fable": "合为一条"
+      },
+      "ruling": "拆两条",
+      "reason": "en 的宾语功能和使役结构是两种不同的不配合原因。",
+      "candidates": [
+        "F-58",
+        "A-10"
+      ],
+      "items": [
+        "avoir-cod-agree-en",
+        "avoir-cod-agree-causative-fait"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "简单过去时不互链",
+      "positions": {
+        "fable": "pc-uses 留 R",
+        "astra": "无法接入的写明后批动作"
+      },
+      "ruling": "不加 passe-simple 边，留待 passe-simple 批次",
+      "reason": "跨点边由简单过去时批次处理。",
+      "candidates": [
+        "F-13"
+      ],
+      "items": [
+        "pc-uses-literary-mainline"
+      ]
+    },
+    {
+      "id": "D7",
+      "topic": "paraître 类措辞",
+      "positions": {
+        "fable": "两个助动词都见得到",
+        "astra": "disparaître 的用法须单独核实"
+      },
+      "ruling": "只写「偶见，读到能认」",
+      "reason": "按动词和义项说明，避免把个别书面用法推广到整个词族。",
+      "candidates": [
+        "F-71"
+      ],
+      "items": [
+        "aux-variable-rare-passer-paraitre"
+      ]
+    }
+  ]
+}

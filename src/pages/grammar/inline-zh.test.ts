@@ -92,10 +92,10 @@ const LOCKED_WRONG = [
   "contraction r3 *aux déranger",
   "contraction r3 *des perdre",
   "adj-agree r3 *un bel héros",
-  // present is a tiered point (rules by id): r11 savoir, r13 voir-croire, r20 puis-je
-  "present r11 *ils saisent",
-  "present r13 *voyent",
-  "present r20 *Peux-je",
+  // present: r14 puis-je, r17 voir-croire, r20 savoir
+  "present r14 *Peux-je",
+  "present r17 *voyent",
+  "present r20 *ils saisent",
   // syntax-1 batch (tiered point): negation decide0
   "negation decide0 *ne personne voir",
   // preposition batch (tiered point): place-prep r6 pp-vowel-masc-countries
@@ -130,9 +130,9 @@ const LOCKED_WRONG = [
   "pronominaux r9 *Ce plat se mange froid par les Français",
   "pronominaux r12 *faite",
   "pronominaux r12 *faites",
-  // imperatif is a tiered point (rules by id): r2 imp-irreg, r8 moi-toi-en
-  "imperatif r2 *aies",
-  "imperatif r8 *Donne-moi-en",
+  // imperatif: r3 imp-irreg, r11 moi-toi-en
+  "imperatif r3 *aies",
+  "imperatif r11 *Donne-moi-en",
   // preposition batch (tiered points): mots-confondus r1 mc-savoir-connaitre, r3 mc-visiter-aller-voir, r4 mc-bon-bien-adj-adv, r5 mc-tres-beaucoup; nombres-temps r2 nt-date-weekday, r8 nt-frequency-tous-par
   "mots-confondus r1 *Je connais nager",
   "mots-confondus r1 *Je connais qu'il est parti",
@@ -175,8 +175,8 @@ const LOCKED_WRONG = [
   "passif r7 *J'ai été offert",
   "passif r7 *Vous êtes demandé de…",
   "passif r10 *Vous êtes demandé de…",
-  // pc-imparfait is a tiered point (rules by id): r9 et-si-suggest
-  "pc-imparfait r9 *Et si tu prendrais",
+  // pc-imparfait: r11 et-si-suggest
+  "pc-imparfait r11 *Et si tu prendrais",
   // preposition batch (tiered point): temps-expr r9 te-desormais-dorenavant, decide1, pf4
   "temps-expr r9 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
@@ -304,9 +304,9 @@ const LOCKED_IPA = [
   "present r3 [s]",
   "present r3 [ə]",
   "present r3 [fəzɔ̃]",
-  "present r6 [ʒ]",
-  "present r6 [s]",
-  "present r7 [ɛ]",
+  "present r8 [ʒ]",
+  "present r8 [s]",
+  "present r9 [ɛ]",
   "present pf7 [ʒ]",
   // pronoun batch (tiered point): poss-dem r5 poss-pron-basic
   "poss-dem r5 [o]",
@@ -316,10 +316,11 @@ const LOCKED_IPA = [
   "pluriel r1 [le]",
   "pluriel r1 [z]",
   "pluriel decide5 [z]",
-  // imparfait and futur are tiered points (rules by id): imparfait r0 imp-stem-endings, r4 ger-cer; futur r0 futur-regular, r4 double-rr
+  "passe-compose r5 [y]",
+  // imparfait and futur are tiered points (rules by id): imparfait r0 imp-stem-endings, r5 ger-cer; futur r0 futur-regular, r4 double-rr
   "imparfait r0 [ɛ]",
-  "imparfait r4 [ʒ]",
-  "imparfait r4 [s]",
+  "imparfait r5 [ʒ]",
+  "imparfait r5 [s]",
   "imparfait pf1 [ʒ]",
   "futur intro [r]",
   "futur r0 [r]",
@@ -335,8 +336,8 @@ const LOCKED_IPA = [
   "comparatif decide4 [ply]",
   "comparatif decide4 [plyz]",
   "comparatif decide4 [plys]",
-  // imperatif is a tiered point (rules by id): r4 tu-keep-s-y-en
-  "imperatif r4 [z]",
+  // imperatif is a tiered point (rules by id): r6 tu-keep-s-y-en
+  "imperatif r6 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",
   // conditionnel is a tiered point (rules by id): r7 cond-vs-futur, pf2 cond-vs-futur
   "conditionnel r7 [e]",

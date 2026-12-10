@@ -1,0 +1,2584 @@
+{
+  "point": "pc-imparfait",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "pc-events-event",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-events",
+      "claim": "叙述一次已完成的事件可用复合过去时。",
+      "cue": "一次性完成的事件",
+      "examples": [
+        "Mardi dernier, nous avons signé le bail de notre nouvel appartement."
+      ],
+      "drills": [
+        {
+          "s": "Mardi dernier, nous avons signé le bail de notre nouvel appartement.",
+          "b": [
+            20,
+            31
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-01"
+      ],
+      "cross": {
+        "topic": "pc-event-vs-imparfait-background",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "pc-events"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          },
+          {
+            "point": "imparfait",
+            "rule": "imp-vs-pc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc-events-sequence",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-events",
+      "claim": "前后完成的多个动作可用复合过去时推进情节。",
+      "cue": "接连发生推动情节",
+      "examples": [
+        "Elle a ouvert la porte et elle est entrée sans rien dire."
+      ],
+      "drills": [
+        {
+          "s": "Elle a ouvert la porte et elle est entrée sans rien dire.",
+          "b": [
+            31,
+            41
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "pc-events-counted",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-events",
+      "claim": "总结一个时段内发生的明确次数可用复合过去时。",
+      "cue": "有明确次数",
+      "examples": [
+        "La semaine dernière, j'ai visité le musée d'Orsay deux fois."
+      ],
+      "drills": [
+        {
+          "s": "La semaine dernière, j'ai visité le musée d'Orsay deux fois.",
+          "b": [
+            21,
+            32
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "pc-events-sequence-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pc-events",
+      "claim": "在这个语境里，puis 把参观与吃饭作为先后发生的两件完整事件来叙述。",
+      "cue": "在这个语境里",
+      "examples": [
+        "Samedi dernier, nous {v:avons visité} le Louvre, puis nous avons déjeuné au bord de la Seine."
+      ],
+      "wrong": [
+        "Samedi dernier, nous visitions le Louvre, puis nous avons déjeuné au bord de la Seine."
+      ],
+      "drills": [
+        {
+          "s": "Samedi dernier, nous visitions le Louvre, puis nous avons déjeuné au bord de la Seine."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "复合过去时：完整事件与情节推进",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "imp-background-scene",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-background",
+      "claim": "环境、天气和外貌作为背景时常用未完成过去时。",
+      "cue": "描写环境",
+      "examples": [
+        "Il faisait nuit et les rues étaient vides."
+      ],
+      "drills": [
+        {
+          "s": "Il faisait nuit et les rues étaient vides.",
+          "b": [
+            3,
+            10
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-05"
+      ],
+      "cross": {
+        "topic": "imparfait-background-habit",
+        "owner": {
+          "point": "imparfait",
+          "rule": "uses-past"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "imp-background"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-background-habit",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-background",
+      "claim": "描写过去未限定时段的习惯常用未完成过去时。",
+      "cue": "反复发生的习惯",
+      "examples": [
+        "Quand nous vivions à Lille, nous allions au marché chaque dimanche matin."
+      ],
+      "drills": [
+        {
+          "s": "Quand nous vivions à Lille, nous allions au marché chaque dimanche matin.",
+          "b": [
+            33,
+            40
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-06"
+      ]
+    },
+    {
+      "id": "imp-background-habit-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-background",
+      "claim": "在这个语境里，Avant 与 tous les jours 交代过去未限定时段的日常习惯。",
+      "cue": "在这个语境里",
+      "examples": [
+        "Avant, j'{v:allais} à l'école à pied tous les jours."
+      ],
+      "wrong": [
+        "Avant, je suis allé à l'école à pied tous les jours."
+      ],
+      "drills": [
+        {
+          "s": "Avant, je suis allé à l'école à pied tous les jours."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "imp-background-ongoing",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-background",
+      "claim": "从内部呈现正在进行而未交代终点的动作可用未完成过去时。",
+      "cue": "未说结束的动作",
+      "examples": [
+        "À cet instant, la voisine lisait encore ; personne ne savait quand elle finirait."
+      ],
+      "drills": [
+        {
+          "s": "À cet instant, la voisine lisait encore ; personne ne savait quand elle finirait."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "imp-background-evaluation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-background",
+      "claim": "回顾当时的感受或评价常用 c’était 加形容词。",
+      "cue": "回顾当时的感受或评价常用 c’était 加形容词",
+      "examples": [
+        "Après la soirée, il m'a dit : « Dans l'ensemble, c'était très agréable ! »"
+      ],
+      "drills": [
+        {
+          "s": "Après la soirée, il m'a dit : « Dans l'ensemble, c'était très agréable ! »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "imp-background-colloquial-evaluation",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-background",
+      "claim": "评价已结束的事情，也可用 Ça a été 表示进展还算顺利。",
+      "cue": "事后评价也可说",
+      "examples": [
+        "— Et ton examen ? — Ça a été, merci !"
+      ],
+      "drills": [
+        {
+          "s": "— Et ton examen ? — Ça a été, merci !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时：背景、状态与习惯",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "bg-interrupted-interruption",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "bg-interrupted",
+      "claim": "背景被一个事件打断时，时态分工不由 quand 或 lorsque 的选择决定。",
+      "cue": "中间常用",
+      "examples": [
+        "Je regardais un film quand tu as appelé."
+      ],
+      "drills": [
+        {
+          "s": "Je regardais un film quand tu as appelé.",
+          "b": [
+            30,
+            39
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-10",
+        "F-46"
+      ]
+    },
+    {
+      "id": "bg-interrupted-pendant-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "bg-interrupted",
+      "claim": "pendant que 可以引出持续的背景，主句叙述一次事件。",
+      "cue": "引出未完成过去时的背景",
+      "examples": [
+        "Pendant que je dormais, une branche est tombée sur le toit."
+      ],
+      "drills": [
+        {
+          "s": "Pendant que je dormais, une branche est tombée sur le toit."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "bg-interrupted-succession",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "bg-interrupted",
+      "claim": "quand 两边若按先后叙述完成的动作，可都用复合过去时。",
+      "cue": "quand 两边若按先后叙述完成的动作",
+      "examples": [
+        "Quand le rideau est tombé, le public a applaudi, puis il est sorti."
+      ],
+      "drills": [
+        {
+          "s": "Quand le rideau est tombé, le public a applaudi, puis il est sorti."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-12"
+      ]
+    },
+    {
+      "id": "bg-interrupted-recurring",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "bg-interrupted",
+      "claim": "在反复语境中 quand 配两个未完成过去时可理解为每当。",
+      "cue": "须有反复语境",
+      "examples": [
+        "Tous les hivers, quand la rivière gelait, les enfants patinaient sur la glace."
+      ],
+      "drills": [
+        {
+          "s": "Tous les hivers, quand la rivière gelait, les enfants patinaient sur la glace."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-13",
+        "A-05"
+      ]
+    },
+    {
+      "id": "bg-interrupted-temporal-comme",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "bg-interrupted",
+      "claim": "comme 可能表时间也可能表原因，要看所连接的两件事。",
+      "cue": "表时间或原因要看句意",
+      "examples": [
+        "Comme je sortais de chez moi, j'ai croisé le facteur."
+      ],
+      "drills": [
+        {
+          "s": "Comme je sortais de chez moi, j'ai croisé le facteur."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见打断结构：背景遇突发事件",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "bounded-duration-whole-event",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "把限定时段内的一次经历作整体回顾时可用复合过去时。",
+      "cue": "当作完整事件叙述时",
+      "examples": [
+        "Hier, nous avons attendu le bus pendant une heure."
+      ],
+      "drills": [
+        {
+          "s": "Hier, nous avons attendu le bus pendant une heure.",
+          "b": [
+            11,
+            24
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-14"
+      ],
+      "cross": {
+        "topic": "bounded-duration-pc",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "bounded-duration"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bounded-duration-single-duration",
+      "kind": "error",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "觉得「等了一个小时」时间长，就用了未完成过去时。这里说的是昨天一次已经结束的完整事件，给出明确时长 pendant une heure → 用复合过去时。",
+      "cue": "觉得「等了一个小时」时间长",
+      "examples": [
+        "Hier, j'{v:ai attendu} le bus pendant une heure avant de rentrer."
+      ],
+      "wrong": [
+        "Hier, j'attendais le bus pendant une heure avant de rentrer."
+      ],
+      "drills": [
+        {
+          "s": "Hier, j'attendais le bus pendant une heure avant de rentrer."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "bounded-duration-recurring-duration",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "反复的习惯即使带有每次的时长，也可用未完成过去时。",
+      "cue": "过去反复发生的习惯",
+      "examples": [
+        "Chaque été, elle nageait une heure par jour, quelle que soit la météo."
+      ],
+      "drills": [
+        {
+          "s": "Chaque été, elle nageait une heure par jour, quelle que soit la météo."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-16"
+      ]
+    },
+    {
+      "id": "bounded-duration-retrospective",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "截至现在总结从未、一直或长期有过的经历可用复合过去时。",
+      "cue": "截至现在总结从未、一直或长期有过的经历可用复合过去时",
+      "examples": [
+        "Jusqu'à présent, je n'ai jamais raté ce rendez-vous annuel."
+      ],
+      "drills": [
+        {
+          "s": "Jusqu'à présent, je n'ai jamais raté ce rendez-vous annuel."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "bounded-duration-time-to-finish",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "en 加时长可说明一次已经完成的动作总共耗时多久。",
+      "cue": "en 加时长可说明一次已经完成的动作总共耗时多久",
+      "examples": [
+        "Hier, chronomètre en main, elle a terminé la course en huit minutes."
+      ],
+      "drills": [
+        {
+          "s": "Hier, chronomètre en main, elle a terminé la course en huit minutes."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-18"
+      ]
+    },
+    {
+      "id": "bounded-duration-bounded-repetition",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "在限定时段内反复发生的事可以作为一个整体用复合过去时总结。",
+      "cue": "把整组事件作为一个整体回顾",
+      "examples": [
+        "Cet été-là, en tout, nous avons nagé trente fois, presque tous les jours."
+      ],
+      "drills": [
+        {
+          "s": "Cet été-là, en tout, nous avons nagé trente fois, presque tous les jours."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "bounded-duration-endpoint",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "bounded-duration",
+      "claim": "jusqu’à 引出终点，回顾整段已经结束的事件可用复合过去时。",
+      "cue": "jusqu’à 引出终点",
+      "examples": [
+        "Hier, j'ai travaillé jusqu'à minuit, puis j'ai éteint l'ordinateur."
+      ],
+      "drills": [
+        {
+          "s": "Hier, j'ai travaillé jusqu'à minuit, puis j'ai éteint l'ordinateur."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "有明确时长或起止的单次经历",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-04"
+      ]
+    },
+    {
+      "id": "sequence-vs-parallel-succession",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sequence-vs-parallel",
+      "claim": "连续推进的两个已完成动作可以都用复合过去时。",
+      "cue": "先后发生",
+      "examples": [
+        "Le client a relu attentivement le contrat, puis il l'a signé sans hésiter."
+      ],
+      "drills": [
+        {
+          "s": "Le client a relu attentivement le contrat, puis il l'a signé sans hésiter.",
+          "b": [
+            51,
+            60
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "sequence-vs-parallel-parallel-processes",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sequence-vs-parallel",
+      "claim": "并列呈现两个同时进行的过程，可以都用未完成过去时。",
+      "cue": "同时持续进行",
+      "examples": [
+        "Quand nous sommes entrés dans le parc, le soleil brillait et les enfants jouaient tranquillement sur la pelouse."
+      ],
+      "drills": [
+        {
+          "s": "Quand nous sommes entrés dans le parc, le soleil brillait et les enfants jouaient tranquillement sur la pelouse.",
+          "b": [
+            73,
+            81
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "sequence-vs-parallel-overlapping-completions",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "sequence-vs-parallel",
+      "claim": "pendant que 连接两个各自完成的动作时，两边可都用复合过去时。",
+      "cue": "各自完成的两件有界事件",
+      "examples": [
+        "Pendant que Lina a rédigé trois lettres, j'ai corrigé deux dossiers de bout en bout."
+      ],
+      "drills": [
+        {
+          "s": "Pendant que Lina a rédigé trois lettres, j'ai corrigé deux dossiers de bout en bout."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "sequence-vs-parallel-single-scene",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "sequence-vs-parallel",
+      "claim": "完整事件可以重叠，单次场景也可用两个未完成过去时呈现。",
+      "cue": "双未完成也能展示一次具体场景",
+      "examples": [
+        "À neuf heures exactement, elle écrivait pendant que je dessinais son portrait."
+      ],
+      "drills": [
+        {
+          "s": "À neuf heures exactement, elle écrivait pendant que je dessinais son portrait."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "两动作先后（双 PC）与并行（双 IMP）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-02"
+      ]
+    },
+    {
+      "id": "signal-words-onset",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "signal-words",
+      "claim": "引入突然事件的 soudain 或 un jour 常与复合过去时连用。",
+      "cue": "倾向配复合过去时",
+      "examples": [
+        "Un jour, alors que je me promenais au parc, j'ai trouvé un portefeuille sur un banc."
+      ],
+      "drills": [
+        {
+          "s": "Un jour, alors que je me promenais au parc, j'ai trouvé un portefeuille sur un banc.",
+          "b": [
+            44,
+            55
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "signal-words-habitual",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "signal-words",
+      "claim": "交代往日习惯的 autrefois 或 d’habitude 常与未完成过去时连用。",
+      "cue": "倾向配未完成过去时",
+      "examples": [
+        "Autrefois, les gens écrivaient des lettres ; aujourd'hui, ils envoient des messages."
+      ],
+      "drills": [
+        {
+          "s": "Autrefois, les gens écrivaient des lettres ; aujourd'hui, ils envoient des messages.",
+          "b": [
+            20,
+            30
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "signal-words-frequency",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "signal-words",
+      "claim": "提示词只是线索，souvent 也可修饰用复合过去时总结的多次事件。",
+      "cue": "提示词只是倾向",
+      "examples": [
+        "Depuis notre rencontre, il m'a souvent aidé : hier encore, il a porté mes valises."
+      ],
+      "drills": [
+        {
+          "s": "Depuis notre rencontre, il m'a souvent aidé : hier encore, il a porté mes valises."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "signal-words-onset-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "signal-words",
+      "claim": "soudain 引出打断散步的突发事件，需要用复合过去时表示「突然下起了大雨」；单独用未完成过去时 pleuvait 不能表达「突然开始」。",
+      "cue": "soudain 引出打断散步的突发事件",
+      "examples": [
+        "Nous marchions tranquillement quand, soudain, il {v:a commencé} à pleuvoir très fort."
+      ],
+      "wrong": [
+        "Nous marchions tranquillement quand, soudain, il pleuvait très fort."
+      ],
+      "drills": [
+        {
+          "s": "Nous marchions tranquillement quand, soudain, il pleuvait très fort."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-25"
+      ]
+    },
+    {
+      "id": "signal-words-time-frame",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "signal-words",
+      "claim": "叙事写作中推荐先给时间框，也可先写事件再补背景。",
+      "cue": "先交代时间框再选时态更稳妥",
+      "examples": [
+        "Dans mon récit : « Cet hiver-là, la neige couvrait les chemins quand il est arrivé. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans mon récit : « Cet hiver-là, la neige couvrait les chemins quand il est arrivé. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "提示词只是倾向，并非铁律",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-08"
+      ]
+    },
+    {
+      "id": "state-verb-shift-change",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "state-verb-shift",
+      "claim": "状态动词用未完成过去时可描写原状，复合过去时可引出一次变化。",
+      "cue": "那一刻发生的变化或事件结果",
+      "examples": [
+        "C'est seulement hier soir que nous avons su qu'il avait démissionné."
+      ],
+      "drills": [
+        {
+          "s": "C'est seulement hier soir que nous avons su qu'il avait démissionné.",
+          "b": [
+            35,
+            43
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-26"
+      ],
+      "cross": {
+        "topic": "state-verbs-aspect",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "state-verb-shift"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "uses-past"
+          }
+        ]
+      }
+    },
+    {
+      "id": "state-verb-shift-fear",
+      "kind": "error",
+      "strength": "must",
+      "rule": "state-verb-shift",
+      "claim": "avoir peur 用未完成过去时表示一直害怕的状态；这里看见蛇那一刻「吓了一跳」是情绪突变，属于事件，要用复合过去时。",
+      "cue": "avoir peur 用未完成过去时表示一直害怕的状态",
+      "examples": [
+        "Quand il a vu le serpent, il {v:a eu} peur et il s'est enfui."
+      ],
+      "wrong": [
+        "Quand il a vu le serpent, il avait peur et il s'est enfui."
+      ],
+      "drills": [
+        {
+          "s": "Quand il a vu le serpent, il avait peur et il s'est enfui."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "state-verb-shift-volition",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "state-verb-shift",
+      "claim": "a voulu 可写决定或尝试，否定可写拒绝；a pu 也可写成功做到。",
+      "cue": "a voulu 可写决定或尝试",
+      "examples": [
+        "Le gardien n'a pas voulu ouvrir, mais Léa a pu entrer par une autre porte."
+      ],
+      "drills": [
+        {
+          "s": "En voyant l'averse, j'ai voulu ouvrir mon parapluie, mais il était cassé.",
+          "b": [
+            20,
+            30
+          ]
+        },
+        {
+          "s": "Hier, le témoin n'a pas voulu signer : il a refusé net."
+        },
+        {
+          "s": "Après trois essais, Léa a pu ouvrir le coffre : enfin, la porte s’est ouverte."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    },
+    {
+      "id": "state-verb-shift-sudden-noise",
+      "kind": "error",
+      "strength": "must",
+      "rule": "state-verb-shift",
+      "claim": "在这个语境里，Soudain 引出突然发生的一声响，用 il y a eu。",
+      "cue": "在这个语境里",
+      "examples": [
+        "Soudain, il y {v:a eu} un grand bruit dans la rue."
+      ],
+      "wrong": [
+        "Soudain, il y avait un grand bruit dans la rue."
+      ],
+      "drills": [
+        {
+          "s": "Soudain, il y avait un grand bruit dans la rue."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "state-verb-shift-devoir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "state-verb-shift",
+      "claim": "devait 可写当时的安排，a dû 可把不得不做作为一次事件。",
+      "cue": "交代当时已有的义务或安排",
+      "examples": [
+        "Il devait rester jusqu'à vendredi, mais hier il a dû rentrer en urgence."
+      ],
+      "drills": [
+        {
+          "s": "Il devait rester jusqu'à vendredi, mais hier il a dû rentrer en urgence."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-30",
+        "O-01"
+      ]
+    },
+    {
+      "id": "state-verb-shift-bounded-state",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "state-verb-shift",
+      "claim": "整段已经结束的状态也可以用复合过去时概括。",
+      "cue": "完整的一段状态",
+      "examples": [
+        "Il a été malade pendant exactement trois jours, puis il a repris le travail."
+      ],
+      "drills": [
+        {
+          "s": "Il a été malade pendant exactement trois jours, puis il a repris le travail."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-03"
+      ]
+    },
+    {
+      "id": "state-verb-shift-possibility",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "state-verb-shift",
+      "claim": "a pu 表推测时只说明有可能，不能断言事情真的发生。",
+      "cue": "不保证事情真的发生",
+      "examples": [
+        "Il est absent : il a pu se tromper d'adresse ; appelons-le pour vérifier."
+      ],
+      "drills": [
+        {
+          "s": "Il est absent : il a pu se tromper d'adresse ; appelons-le pour vérifier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "状态动词换时态换意思",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-04"
+      ]
+    },
+    {
+      "id": "depuis-imparfait-duration",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "depuis-imparfait",
+      "claim": "到过去参照点仍在持续的事，可用未完成过去时加 depuis。",
+      "cue": "而且此刻还在进行",
+      "examples": [
+        "Quand la grille s'est ouverte, j'attendais depuis une demi-heure."
+      ],
+      "drills": [
+        {
+          "s": "Quand la grille s'est ouverte, j'attendais depuis une demi-heure."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-35"
+      ],
+      "cross": {
+        "topic": "depuis-imparfait",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "depuis-imparfait"
+        },
+        "peers": [
+          {
+            "point": "temps-expr",
+            "rule": "te-depuis-imparfait"
+          }
+        ]
+      }
+    },
+    {
+      "id": "depuis-imparfait-completed-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "depuis-imparfait",
+      "claim": "公交到达是参照点；在这一刻之前等待已持续二十分钟，用 attendais。",
+      "cue": "公交到达是参照点",
+      "examples": [
+        "J'{v:attendais} le bus depuis vingt minutes quand il est arrivé."
+      ],
+      "wrong": [
+        "J'ai attendu le bus depuis vingt minutes quand il est arrivé."
+      ],
+      "drills": [
+        {
+          "s": "J'ai attendu le bus depuis vingt minutes quand il est arrivé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "depuis-imparfait-duration-frame",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "depuis-imparfait",
+      "claim": "ça faisait 或 il y avait 加时长和 que 也可交代已持续多久。",
+      "cue": "把累计时长放在句首",
+      "examples": [
+        "Ça faisait trois ans qu'elle habitait là quand le propriétaire a vendu la maison."
+      ],
+      "drills": [
+        {
+          "s": "Ça faisait trois ans qu'elle habitait là quand le propriétaire a vendu la maison."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "depuis-imparfait-ongoing-reference",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "depuis-imparfait",
+      "claim": "参照点上还在进行时，用未完成过去时展示当时的状态。",
+      "cue": "动作在此刻之前开始",
+      "examples": [
+        "J'{v:attendais} le bus depuis vingt minutes quand il est arrivé."
+      ],
+      "drills": [
+        {
+          "s": "J'ai attendu le bus depuis vingt minutes quand il est arrivé.",
+          "b": [
+            0,
+            12
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "到那一刻已持续的事：未完成 + depuis",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-06"
+      ]
+    },
+    {
+      "id": "anterior-pqp-earlier-event",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "anterior-pqp",
+      "claim": "参照点之前已经完成的事用愈过去时交代先后。",
+      "cue": "在那之前已经完成的事",
+      "examples": [
+        "À notre arrivée, le dernier car était parti depuis longtemps."
+      ],
+      "drills": [
+        {
+          "s": "À notre arrivée, le dernier car était parti depuis longtemps."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "更早完成的事用愈过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "更早完成的事用愈过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-37"
+      ],
+      "cross": {
+        "topic": "anterior-pqp",
+        "owner": {
+          "point": "plus-que-parfait",
+          "rule": "pqp-before-past"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "anterior-pqp"
+          },
+          {
+            "point": "imparfait",
+            "rule": "imp-vs-pc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "anterior-pqp-reference-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "anterior-pqp",
+      "claim": "这里旅客抵达车站时车已经开走，partir 的完成早于抵达，用 était parti。",
+      "cue": "这里旅客抵达车站时车已经开走",
+      "examples": [
+        "Quand je suis arrivé à la gare, le train {v:était déjà parti}."
+      ],
+      "wrong": [
+        "Quand je suis arrivé à la gare, le train est déjà parti."
+      ],
+      "drills": [
+        {
+          "s": "Quand je suis arrivé à la gare, le train est déjà parti."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "更早完成的事用愈过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "更早完成的事用愈过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "anterior-pqp-completed-reference",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "anterior-pqp",
+      "claim": "如果动作在参照点之前已结束，就要与仍在进行的背景区分。",
+      "cue": "还在持续的背景",
+      "examples": [
+        "Quand je suis arrivé à la gare, le train {v:était déjà parti}."
+      ],
+      "drills": [
+        {
+          "s": "Quand je suis arrivé à la gare, le train est déjà parti.",
+          "b": [
+            41,
+            44
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "更早完成的事用愈过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "更早完成的事用愈过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-06"
+      ]
+    },
+    {
+      "id": "pc-present-result-result",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pc-present-result",
+      "claim": "已经发生的事若能解释眼前的结果，可以用复合过去时。",
+      "cue": "解释眼前现状",
+      "examples": [
+        "Désolé, je ne peux pas entrer : j'ai oublié mes clés à l'intérieur."
+      ],
+      "drills": [
+        {
+          "s": "Désolé, je ne peux pas entrer : j'ai oublié mes clés à l'intérieur.",
+          "b": [
+            32,
+            43
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "复合过去时：已结束但结果影响现在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "复合过去时：已结束但结果影响现在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-31"
+      ],
+      "cross": {
+        "topic": "pc-present-result",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "pc-present-result"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-pc-condition-completed-condition",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-pc-condition",
+      "claim": "si 加复合过去时可把已经完成的事作为条件。",
+      "cue": "表示一个已经完成的条件",
+      "examples": [
+        "Si vous avez reçu notre courriel de confirmation, vous n'avez plus rien à faire."
+      ],
+      "drills": [
+        {
+          "s": "Si vous avez reçu notre courriel de confirmation, vous n'avez plus rien à faire.",
+          "b": [
+            8,
+            17
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "si + 复合过去时：已完成的条件",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "si + 复合过去时：已完成的条件",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-32"
+      ]
+    },
+    {
+      "id": "et-si-suggest-suggestion",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "et-si-suggest",
+      "claim": "Et si 加未完成过去时的独立问句可以提建议。",
+      "cue": "用来委婉提建议",
+      "examples": [
+        "On s'ennuie… Et si on allait au cinéma ?"
+      ],
+      "drills": [
+        {
+          "s": "On s'ennuie… Et si on allait au cinéma ?",
+          "b": [
+            22,
+            28
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "Et si + 未完成过去时：提建议",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "Et si + 未完成过去时：提建议",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-33"
+      ],
+      "cross": {
+        "topic": "et-si-imparfait-suggestion",
+        "owner": {
+          "point": "imparfait",
+          "rule": "et-si-imparfait"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "et-si-suggest"
+          },
+          {
+            "point": "conditionnel",
+            "rule": "si-suggest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "et-si-suggest-conditional-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "et-si-suggest",
+      "claim": "觉得提建议很委婉就套了条件式。Et si + 提建议的问句固定用未完成过去时，不能用条件式。",
+      "cue": "觉得提建议很委婉就套了条件式",
+      "examples": [
+        "Et {k:si} tu {v:prenais} un café avec moi ?"
+      ],
+      "wrong": [
+        "Et si tu prendrais un café avec moi ?",
+        "Et si tu prendrais"
+      ],
+      "drills": [
+        {
+          "s": "Et si tu prendrais un café avec moi ?"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "Et si + 未完成过去时：提建议",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "Et si + 未完成过去时：提建议",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "imp-almost-near-miss",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-almost",
+      "claim": "某些条件和语境下，未完成过去时描述险些发生的后果。",
+      "cue": "实际并未发生的事",
+      "examples": [
+        "Heureusement, j'ai eu le bon réflexe : une seconde de plus et le vase tombait par terre !"
+      ],
+      "drills": [
+        {
+          "s": "Heureusement, j'ai eu le bon réflexe : une seconde de plus et le vase tombait par terre !",
+          "b": [
+            70,
+            77
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时表「差一点就……」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时表「差一点就……」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-39"
+      ],
+      "cross": {
+        "topic": "imparfait-imminence",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "imp-almost"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "imp-stylistic-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-almost-actual-result",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "imp-almost",
+      "claim": "换成复合过去时叙述结果，往往表示事情实际已经发生。",
+      "cue": "否则变成真的发生了",
+      "examples": [
+        "La barrière a cédé : cette fois, il est tombé dans le fossé."
+      ],
+      "drills": [
+        {
+          "s": "La barrière a cédé : cette fois, il est tombé dans le fossé."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时表「差一点就……」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时表「差一点就……」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    },
+    {
+      "id": "imp-polite-request",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-polite",
+      "claim": "未完成过去时可在当面提出请求时起礼貌缓冲作用。",
+      "cue": "在当下的请求或开场白里",
+      "examples": [
+        "À la réception : « Bonjour, je venais vous demander une chambre. »"
+      ],
+      "drills": [
+        {
+          "s": "À la réception : « Bonjour, je venais vous demander une chambre. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "未完成过去时的礼貌缓冲",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "未完成过去时的礼貌缓冲",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-41"
+      ],
+      "cross": {
+        "topic": "imparfait-politesse",
+        "owner": {
+          "point": "imparfait",
+          "rule": "polite-suggest"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "imp-polite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-periphrases-stages",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-periphrases",
+      "claim": "过去的刚刚、将要或正在可用半助动词的未完成过去时表达。",
+      "cue": "三个半助动词短语",
+      "examples": [
+        "Le téléphone a sonné juste au moment où je venais de rentrer."
+      ],
+      "drills": [
+        {
+          "s": "Le téléphone a sonné juste au moment où je venais de rentrer."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "过去体貌：刚刚 / 将要 / 正在",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "过去体貌：刚刚 / 将要 / 正在",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-42"
+      ],
+      "cross": {
+        "topic": "past-periphrases",
+        "owner": {
+          "point": "imparfait",
+          "rule": "past-periphrases"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "imp-periphrases"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-narratif-dated-event",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-narratif",
+      "claim": "带明确日期的叙事未完成过去时可突出历史现场感。",
+      "cue": "带有明确日期或时间点",
+      "examples": [
+        "Le 20 juillet 1969, un module lunaire se posait sur la Lune."
+      ],
+      "drills": [
+        {
+          "s": "Le 20 juillet 1969, un module lunaire se posait sur la Lune."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "新闻与文学中的「叙事未完成过去时」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "新闻与文学中的「叙事未完成过去时」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-43"
+      ],
+      "cross": {
+        "topic": "imparfait-narratif",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "imp-narratif"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "imp-stylistic-uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-narratif-everyday-account",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "imp-narratif",
+      "claim": "日常写作推荐用复合过去时叙述已完成的主线，文学叙事也可有意换时态。",
+      "cue": "复合过去时更稳妥",
+      "examples": [
+        "Dans mon compte rendu : « À vingt heures précises, le spectacle a commencé. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans mon compte rendu : « À vingt heures précises, le spectacle a commencé. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "新闻与文学中的「叙事未完成过去时」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "新闻与文学中的「叙事未完成过去时」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-44"
+      ]
+    },
+    {
+      "id": "recit-passe-simple-mainline",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "recit-passe-simple",
+      "claim": "书面叙事可用简单过去时推进主线，未完成过去时仍负责背景。",
+      "cue": "正在进行的背景仍用未完成过去时",
+      "examples": [
+        "Le vent soufflait lorsque le voyageur franchit le seuil."
+      ],
+      "drills": [
+        {
+          "s": "Le vent soufflait lorsque le voyageur franchit le seuil."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "书面叙事：简单过去时推主线",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "书面叙事：简单过去时推主线",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-45"
+      ],
+      "cross": {
+        "topic": "recit-passe-simple",
+        "owner": {
+          "point": "passe-simple",
+          "rule": "ps-vs-imparfait"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "recit-passe-simple"
+          }
+        ]
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "一次完成的事件"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "接连推进情节"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "明确次数"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "puis 连接先后完成的事件：visitions → avons visité"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "环境、天气、外貌、心情"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "过去的习惯"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "往日习惯：je suis allé → j’allais"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "进行中、未说结束的动作"
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "事后评价常用 c'était + 形容词"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "C'était bien ↔ Ça a été：评价的两种说法"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "背景被一个事件打断时，时态分工不由 quand 或 lorsque 的选择决定"
+    },
+    {
+      "id": "F-46",
+      "by": "fable",
+      "text": "背景被一个事件打断时，时态分工不由 quand 或 lorsque 的选择决定"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "pendant que + 未完成，主句复合过去时"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "quand 两边复合过去时 = 先后"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "quand 两边未完成常表「每当」，但须看语境，不能单凭时态推出"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "quand 两边未完成常表「每当」，但须看语境，不能单凭时态推出"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "表时间的 comme 与表原因的 comme 看语义"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "pendant / durant / de … à … 的单次经历用复合过去时"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "觉得「等了一个小时」时间长"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "反复的习惯带时长仍用未完成"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "截至现在总结从未、一直或长期有过的经历可用复合过去时"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "en + 时长 + 复合过去时"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "限定时段内反复也可整体用复合过去时"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "jusqu'à minuit 等终点 + 复合过去时"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "先后：双复合"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "并列呈现两个同时进行的过程，可以都用未完成过去时"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "pendant que 两边复合 = 同一时段内各自完成"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "两个复合过去时可以重叠，两个未完成也能叙述单次场景"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "soudain、tout à coup、un jour 倾向复合"
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "d'habitude、autrefois 倾向未完成"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "提示词只是倾向（Il m'a souvent aidé）"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "soudain 引出打断散步的突发事件"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "写作时更稳妥的做法是先交代时间框再选时态"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "未完成 = 状态，复合 = 那一刻的变化"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "avoir peur 用未完成过去时表示一直害怕的状态"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "a voulu 可写决定或尝试，否定可写拒绝；a pu 也可写成功做到"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "突发声响：il y avait → il y a eu"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "il devait ↔ il a dû"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "il devait ↔ il a dû"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "完整的一段状态也可用复合过去时"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "a pu 表推测时不能推出事情已发生（Il a pu se tromper）"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "到那一刻已持续：未完成 + depuis"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "公交到达是参照点"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "ça faisait 或 il y avait 加时长和 que"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "参照点上仍持续与参照点前已完成要分开"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "更早完成的事用愈过去时"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "这里旅客抵达车站时车已经开走"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "已完成而结果在眼前"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "si + 复合过去时 = 已完成的条件"
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "Et si + 未完成 ?"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "误用：Et si tu prendrais un café avec moi ?"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "「差一点就……」"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "换成复合过去时就成了真的发生"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "礼貌缓冲"
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "venait de / allait / était en train de"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "带确切日期的叙事未完成"
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "自己写作更稳妥的是复合过去时"
+    },
+    {
+      "id": "F-45",
+      "by": "fable",
+      "text": "简单过去时推主线，未完成照旧铺背景"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "三张新卡是否绝对错",
+      "positions": {
+        "fable": "立为错句",
+        "astra": "三句都能构造合法语境，禁止标成绝对错"
+      },
+      "ruling": "保留卡，句内带定语境的提示词，why 写「在这个语境里」",
+      "reason": "时态是否成立取决于叙述者选择的时间框。",
+      "candidates": [
+        "F-04",
+        "F-07",
+        "F-29"
+      ],
+      "items": [
+        "pc-events-sequence-error",
+        "imp-background-habit-error",
+        "state-verb-shift-sudden-noise"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "devoir 强度",
+      "positions": {
+        "fable": "R",
+        "opus": "M，B1–B2 主动用法"
+      },
+      "ruling": "M",
+      "reason": "devoir 的两种过去时是主动叙述中常用的区分。",
+      "candidates": [
+        "F-30",
+        "O-01"
+      ],
+      "items": [
+        "state-verb-shift-devoir"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "imp-periphrases 是否升层",
+      "positions": {
+        "opus": "升 advanced，或写明本点只要认出",
+        "fable": "留 detail"
+      },
+      "ruling": "留 detail，加回指措辞（imp-polite 同样处理）",
+      "reason": "主讲点在 imparfait，错卡也在那里；不再增加进阶标签",
+      "candidates": [
+        "F-41",
+        "F-42"
+      ],
+      "items": [
+        "imp-polite-request",
+        "imp-periphrases-stages"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "F-46 去留",
+      "positions": {
+        "fable": "待确认",
+        "opus": "并入 F-10",
+        "astra": "保留为有语义条件的 boundary"
+      },
+      "ruling": "并入 F-10 的 from；comme 的两义另立 A-07（R）",
+      "reason": "连接词可以替换，comme 的语义仍须另辨。",
+      "candidates": [
+        "F-46",
+        "F-10",
+        "A-07"
+      ],
+      "items": [
+        "bg-interrupted-interruption",
+        "bg-interrupted-temporal-comme"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "a pu 推测义",
+      "positions": {
+        "astra": "M",
+        "fable": "初稿只列 a pu = 做成了"
+      },
+      "ruling": "R",
+      "reason": "这是阅读时不过度推断的要求，填空题难以作主动考查",
+      "candidates": [
+        "A-04",
+        "F-28"
+      ],
+      "items": [
+        "state-verb-shift-volition",
+        "state-verb-shift-possibility"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "quand + 双未完成",
+      "positions": {
+        "fable": "= 每当",
+        "astra": "不能单凭时态推出"
+      },
+      "ruling": "合为一条并改措辞",
+      "reason": "反复义依赖上下文，还存在同时进行的一次性场景。",
+      "candidates": [
+        "F-13",
+        "A-05"
+      ],
+      "items": [
+        "bg-interrupted-recurring"
+      ]
+    },
+    {
+      "id": "D7",
+      "topic": "pendant que 题解析",
+      "positions": {
+        "opus": "5 道 signal-words 题解析与 sequence-vs-parallel 冲突，须一起改",
+        "fable": "初稿未发现"
+      },
+      "ruling": "改 y 与 e",
+      "reason": "练习解析应准确说明本句的体貌关系。",
+      "candidates": [
+        "F-11",
+        "F-21"
+      ],
+      "items": [
+        "bg-interrupted-pendant-que",
+        "sequence-vs-parallel-overlapping-completions"
+      ]
+    }
+  ]
+}

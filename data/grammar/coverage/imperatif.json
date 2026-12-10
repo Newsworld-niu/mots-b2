@@ -1,0 +1,2591 @@
+{
+  "point": "imperatif",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "imp-basic-persons",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-basic",
+      "claim": "命令式的动词只变 tu、nous、vous 三个人称，不写主语代词。",
+      "cue": "不带主语代词",
+      "examples": [
+        "Les enfants, faites attention à vos affaires dans le métro !"
+      ],
+      "drills": [
+        {
+          "s": "Les enfants, faites attention à vos affaires dans le métro !",
+          "b": [
+            13,
+            19
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-01"
+      ]
+    },
+    {
+      "id": "imp-basic-retained-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-basic",
+      "claim": "多数第二、三组动词的 tu 命令式保留 s。",
+      "cue": "形式原样保留词尾",
+      "examples": [
+        "Finis tes devoirs avant de sortir !"
+      ],
+      "drills": [
+        {
+          "s": "Finis tes devoirs avant de sortir !",
+          "b": [
+            0,
+            5
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "imp-basic-joint-action",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-basic",
+      "claim": "nous 形式可以邀请大家一起行动。",
+      "cue": "我们一起",
+      "examples": [
+        "Nous avons presque terminé : finissons ce chapitre avant le dîner !"
+      ],
+      "drills": [
+        {
+          "s": "Nous avons presque terminé : finissons ce chapitre avant le dîner !",
+          "b": [
+            29,
+            38
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "imp-basic-polite-request",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "imp-basic",
+      "claim": "请求别人时加礼貌语更自然，也可改用疑问句。",
+      "cue": "请求对方帮忙时",
+      "examples": [
+        "À la bibliothèque : « Pourriez-vous parler moins fort ? »"
+      ],
+      "drills": [
+        {
+          "s": "À la bibliothèque : « Pourriez-vous parler moins fort ? »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "imp-basic-vocative",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-basic",
+      "claim": "被直接称呼的人名是呼语，和命令式的语法主语须区分。",
+      "cue": "呼语另用逗号隔开",
+      "examples": [
+        "Paul, écoute bien la consigne !"
+      ],
+      "drills": [
+        {
+          "s": "Paul, écoute bien la consigne !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-02"
+      ]
+    },
+    {
+      "id": "imp-basic-respectful-vous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-basic",
+      "claim": "对一人用敬称时，命令式仍用 vous 的形式。",
+      "cue": "对一个人表示尊敬",
+      "examples": [
+        "Madame, prenez place près de moi."
+      ],
+      "drills": [
+        {
+          "s": "Madame, prenez place près de moi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "三个人称去主语，第二、三组 tu 留 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-08"
+      ]
+    },
+    {
+      "id": "imp-negative-basic-negation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-negative-basic",
+      "claim": "否定命令把 ne 和 pas、plus、jamais 或 rien 放在动词两侧。",
+      "cue": "放在动词后",
+      "examples": [
+        "Ne réponds plus à ces messages !"
+      ],
+      "drills": [
+        {
+          "s": "Ne réponds plus à ces messages !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "imp-negative-basic-misplaced-pas",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-negative-basic",
+      "claim": "ne pas 连用在不定式前；这里 parle 已变位，要把 ne 与 pas 分放在动词两边。",
+      "cue": "ne pas 连用在不定式前",
+      "examples": [
+        "{k:Ne} parle {k:pas} si fort !"
+      ],
+      "wrong": [
+        "Ne pas parle si fort !"
+      ],
+      "drills": [
+        {
+          "s": "Ne pas parle si fort !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-06"
+      ]
+    },
+    {
+      "id": "imp-negative-basic-notice",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-negative-basic",
+      "claim": "否定告示用不定式时，ne pas 整体位于动词前。",
+      "cue": "都放在动词前",
+      "examples": [
+        "Sur la pancarte : « Ne pas fumer dans le hall. »"
+      ],
+      "drills": [
+        {
+          "s": "Sur la pancarte : « Ne pas fumer dans le hall. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "imp-negative-basic-omit-ne",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-negative-basic",
+      "claim": "熟人口语的否定命令有时省去 ne。",
+      "cue": "省略了 ne",
+      "examples": [
+        "Dans la cour, un ami crie : « Bouge pas ! »"
+      ],
+      "drills": [
+        {
+          "s": "Dans la cour, un ami crie : « Bouge pas ! »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：ne + 动词 + pas",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-06",
+        "O-05"
+      ]
+    },
+    {
+      "id": "tu-drop-s-no-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "tu-drop-s",
+      "claim": "-er 动词与 aller 的 tu 命令式通常去掉 s。",
+      "cue": "去掉现在时词尾",
+      "examples": [
+        "Parle plus fort, je n'entends rien !"
+      ],
+      "drills": [
+        {
+          "s": "Parle plus fort, je n'entends rien !",
+          "b": [
+            0,
+            5
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "tu-drop-s-parles",
+      "kind": "error",
+      "strength": "must",
+      "rule": "tu-drop-s",
+      "claim": "照现在时 tu parles 原样照搬。-er 动词的 tu 式命令式要去掉 -s。",
+      "cue": "照现在时 tu parles 原样照搬",
+      "examples": [
+        "{v:Parle} plus lentement, s'il te plaît."
+      ],
+      "wrong": [
+        "Parles plus lentement, s'il te plaît."
+      ],
+      "drills": [
+        {
+          "s": "Parles plus lentement, s'il te plaît."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "tu-drop-s-ouvrir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "tu-drop-s",
+      "claim": "ouvrir 一类虽属第三组，tu 命令式也去掉 s。",
+      "cue": "现在时照 -er 变的",
+      "examples": [
+        "Ouvre ton cahier à la page douze, s'il te plaît."
+      ],
+      "drills": [
+        {
+          "s": "Ouvre ton cahier à la page douze, s'il te plaît.",
+          "b": [
+            0,
+            5
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-09"
+      ],
+      "cross": {
+        "topic": "ouvrir-class-er-endings",
+        "owner": {
+          "point": "present",
+          "rule": "ouvrir"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "tu-drop-s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tu-drop-s-negative",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "tu-drop-s",
+      "claim": "改成否定式并不会让已去掉的 s 恢复。",
+      "cue": "否定命令式里同样不加",
+      "examples": [
+        "N'oublie pas ton passeport."
+      ],
+      "drills": [
+        {
+          "s": "N'oublie pas ton passeport."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er、aller 与 ouvrir 类去 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-10"
+      ]
+    },
+    {
+      "id": "imp-irreg-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-irreg",
+      "claim": "être、avoir 和 savoir 的命令式要单独记忆。",
+      "cue": "借用虚拟式词干",
+      "examples": [
+        "Sois sage chez mamie !"
+      ],
+      "drills": [
+        {
+          "s": "Sois sage chez mamie !",
+          "b": [
+            0,
+            4
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-11"
+      ]
+    },
+    {
+      "id": "imp-irreg-aie",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-irreg",
+      "claim": "按 tu 的现在时或其他动词加了 -s。avoir 的 tu 式命令式是 aie，结尾没有 -s。",
+      "cue": "按 tu 的现在时或其他动词加了 -s",
+      "examples": [
+        "N'{v:aie} pas peur !"
+      ],
+      "wrong": [
+        "N'aies pas peur !",
+        "aies"
+      ],
+      "drills": [
+        {
+          "s": "N'aies pas peur !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-12"
+      ]
+    },
+    {
+      "id": "imp-irreg-sois",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-irreg",
+      "claim": "直接叮嘱对方时 être 的 tu 命令式是 sois，es 是陈述句形式。",
+      "cue": "直接叮嘱对方时 être 的 tu 命令式是 sois",
+      "examples": [
+        "{v:Sois} prudent sur la route !"
+      ],
+      "wrong": [
+        "Es prudent sur la route !"
+      ],
+      "drills": [
+        {
+          "s": "Es prudent sur la route !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "imp-irreg-veuillez",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-irreg",
+      "claim": "veuillez 加不定式表示正式的请。",
+      "cue": "礼貌请求",
+      "examples": [
+        "Veuillez patienter quelques instants."
+      ],
+      "drills": [
+        {
+          "s": "Veuillez patienter quelques instants.",
+          "b": [
+            0,
+            8
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-14"
+      ]
+    },
+    {
+      "id": "imp-irreg-rare-forms",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-irreg",
+      "claim": "veuille 和 veuillons 都是少见的形式。",
+      "cue": "较少用",
+      "examples": [
+        "Dans une prière : « Veuille entendre ma demande. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans une prière : « Veuille entendre ma demande. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "四个核心不规则命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "aff-pronoun-postposition",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "aff-pronoun",
+      "claim": "肯定命令的宾语代词后置，并用连字符连接。",
+      "cue": "用连字符连接",
+      "examples": [
+        "Quand tu arriveras à l'hôtel, appelle-moi pour me rassurer."
+      ],
+      "drills": [
+        {
+          "s": "Quand tu arriveras à l'hôtel, appelle-moi pour me rassurer.",
+          "b": [
+            30,
+            41
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-18"
+      ],
+      "cross": {
+        "topic": "imperatif-single-pronoun",
+        "owner": {
+          "point": "imperatif",
+          "rule": "aff-pronoun"
+        },
+        "peers": [
+          {
+            "point": "pronoms-objet",
+            "rule": "obj-place-imp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aff-pronoun-strong-form",
+      "kind": "error",
+      "strength": "must",
+      "rule": "aff-pronoun",
+      "claim": "肯定命令里宾语 me 后置变 moi，用连字符连接。",
+      "cue": "肯定命令里宾语 me 后置变 moi",
+      "examples": [
+        "Écoute-{c:moi} bien !"
+      ],
+      "wrong": [
+        "Écoute-me bien !"
+      ],
+      "drills": [
+        {
+          "s": "Écoute-me bien !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "aff-pronoun-misplaced-clitic",
+      "kind": "error",
+      "strength": "must",
+      "rule": "aff-pronoun",
+      "claim": "这是独立的肯定命令句，宾语放在 donne 后面，me 改成 moi。",
+      "cue": "这是独立的肯定命令句",
+      "examples": [
+        "Donne-{c:moi} ce livre !"
+      ],
+      "wrong": [
+        "Me donne ce livre !"
+      ],
+      "drills": [
+        {
+          "s": "Me donne ce livre !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "aff-pronoun-causative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "aff-pronoun",
+      "claim": "在 laisse-moi entrer 或 fais-le venir 中代词与前一动词连接。",
+      "cue": "代词跟在让某人行动的",
+      "examples": [
+        "Il attend devant la porte : laisse-le entrer."
+      ],
+      "drills": [
+        {
+          "s": "Il attend devant la porte : laisse-le entrer."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式单代词后置（moi / toi）",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "imp-spelling-stem-changes",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-spelling",
+      "claim": "命令式仍沿用相应现在时词干所需的拼写变化。",
+      "cue": "沿用现在时的词干",
+      "examples": [
+        "Commençons par envoyer les invitations !"
+      ],
+      "drills": [
+        {
+          "s": "Commençons par envoyer les invitations !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "拼写微调照现在时：Mangeons、Appelle",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "拼写微调照现在时：Mangeons、Appelle",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "拼写微调照现在时：Mangeons、Appelle",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-16"
+      ]
+    },
+    {
+      "id": "imp-spelling-mangeons",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-spelling",
+      "claim": "nous 的 -ons 以 o 开头，保留 e 才能让 g 发软音。",
+      "cue": "nous 的 -ons 以 o 开头",
+      "examples": [
+        "Mang{v:eons} vite !"
+      ],
+      "wrong": [
+        "Mangons vite !"
+      ],
+      "drills": [
+        {
+          "s": "Mangons vite !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "拼写微调照现在时：Mangeons、Appelle",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "拼写微调照现在时：Mangeons、Appelle",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-17"
+      ]
+    },
+    {
+      "id": "tu-keep-s-y-en-linking-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "tu-keep-s-y-en",
+      "claim": "在通常去掉 s 的 tu 形式后紧接代词 y、en 时补回 s。",
+      "cue": "后面紧跟代词",
+      "examples": [
+        "Le musée est magnifique, vas-y !"
+      ],
+      "drills": [
+        {
+          "s": "Le musée est magnifique, vas-y !",
+          "b": [
+            25,
+            30
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "去 -s 的 tu 式接 y / en 补回 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "去 -s 的 tu 式接 y / en 补回 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-21"
+      ],
+      "cross": {
+        "topic": "imperatif-y-en-s",
+        "owner": {
+          "point": "imperatif",
+          "rule": "tu-keep-s-y-en"
+        },
+        "peers": [
+          {
+            "point": "y-en",
+            "rule": "yen-imperatif-s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tu-keep-s-y-en-mange-en",
+      "kind": "error",
+      "strength": "must",
+      "rule": "tu-keep-s-y-en",
+      "claim": "记住了 -er 动词命令式去 -s，却忘了紧跟代词 en、y 时要补回来，方便连读 [mɑ̃ʒzɑ̃]。",
+      "cue": "记住了 -er 动词命令式去 -s",
+      "examples": [
+        "Des pommes ? {v:Manges}-{c:en} deux."
+      ],
+      "wrong": [
+        "Des pommes ? Mange-en deux."
+      ],
+      "drills": [
+        {
+          "s": "Des pommes ? Mange-en deux."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "去 -s 的 tu 式接 y / en 补回 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "去 -s 的 tu 式接 y / en 补回 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "tu-keep-s-y-en-negative",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "tu-keep-s-y-en",
+      "claim": "否定命令的代词前置，此处不为了 y、en 补 s。",
+      "cue": "因此不再补",
+      "examples": [
+        "N'y va pas tout de suite !"
+      ],
+      "drills": [
+        {
+          "s": "Vas-y tout de suite !",
+          "answer": "N'y va pas tout de suite !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "去 -s 的 tu 式接 y / en 补回 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "去 -s 的 tu 式接 y / en 补回 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "no-s-before-prep-inf-preposition",
+      "kind": "error",
+      "strength": "must",
+      "rule": "no-s-before-prep-inf",
+      "claim": "把「en 前补 -s」用到了介词 en 上。只有代词 en / y 紧跟命令式动词时才补 -s，介词 en 不补。",
+      "cue": "把「en 前补 -s」用到了介词 en 上",
+      "examples": [
+        "{v:Va} en ville avec ton frère !"
+      ],
+      "wrong": [
+        "Vas en ville avec ton frère !"
+      ],
+      "drills": [
+        {
+          "s": "Vas en ville avec ton frère !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "介词 en 与不定式的 en / y 前不补 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "介词 en 与不定式的 en / y 前不补 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "no-s-before-prep-inf-infinitive",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "no-s-before-prep-inf",
+      "claim": "代词属于后面的不定式时不加连字符，也不因此补 s。",
+      "cue": "属于后面的动词不定式",
+      "examples": [
+        "Il manque du lait : va en acheter un litre."
+      ],
+      "drills": [
+        {
+          "s": "Il manque du lait : va en acheter un litre."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "介词 en 与不定式的 en / y 前不补 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "介词 en 与不定式的 en / y 前不补 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-39",
+        "O-02",
+        "A-03"
+      ],
+      "cross": {
+        "topic": "imperatif-no-s-boundary",
+        "owner": {
+          "point": "imperatif",
+          "rule": "no-s-before-prep-inf"
+        },
+        "peers": [
+          {
+            "point": "y-en",
+            "rule": "yen-imp-no-s-boundary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-s-before-prep-inf-attachment",
+      "kind": "error",
+      "strength": "must",
+      "rule": "no-s-before-prep-inf",
+      "claim": "le 是 chercher 的宾语，写在 chercher 前，与 va 之间没有连字符。",
+      "cue": "le 是 chercher 的宾语",
+      "examples": [
+        "Va {c:le} chercher tout de suite !"
+      ],
+      "wrong": [
+        "Va-le chercher tout de suite !"
+      ],
+      "drills": [
+        {
+          "s": "Va-le chercher tout de suite !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "介词 en 与不定式的 en / y 前不补 -s",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "介词 en 与不定式的 en / y 前不补 -s",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "aff-double-pronouns-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "aff-double-pronouns",
+      "claim": "肯定双代词命令先排直接宾语代词，再排间接宾语代词。",
+      "cue": "顺序固定为",
+      "examples": [
+        "Tu as mon stylo ? Donne-le-moi, s'il te plaît."
+      ],
+      "drills": [
+        {
+          "s": "Tu as mon stylo ? Donne-le-moi, s'il te plaît.",
+          "b": [
+            18,
+            30
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式双代词：直宾在前，间宾在后",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式双代词：直宾在前，间宾在后",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-24"
+      ],
+      "cross": {
+        "topic": "imperatif-double-pronoun-order",
+        "owner": {
+          "point": "double-pronoms",
+          "rule": "dp-imperatif-aff"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "aff-double-pronouns"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aff-double-pronouns-pronoun-reversal",
+      "kind": "error",
+      "strength": "must",
+      "rule": "aff-double-pronouns",
+      "claim": "按陈述句 me le 的顺序或英语 give me it 排列。肯定命令式顺序是「动词 – 直接宾语 – 间接宾语」。口语里听得到 Donne-moi-le，书面和考试写 le-moi。",
+      "cue": "按陈述句 me le 的顺序或英语 give me it 排列",
+      "examples": [
+        "{v:Donne}-{c:le-moi} tout de suite !"
+      ],
+      "wrong": [
+        "Donne-moi-le tout de suite !"
+      ],
+      "drills": [
+        {
+          "s": "Donne-moi-le tout de suite !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式双代词：直宾在前，间宾在后",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式双代词：直宾在前，间宾在后",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-25",
+        "F-26"
+      ]
+    },
+    {
+      "id": "aff-double-pronouns-lui-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "aff-double-pronouns",
+      "claim": "肯定命令中间接宾语 lui、leur 可以放在 en 前。",
+      "cue": "肯定命令中间接宾语 lui、leur 可以放在 en 前",
+      "examples": [
+        "Il veut connaître ce projet : parle-lui-en dès ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Il veut connaître ce projet : parle-lui-en dès ce soir."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式双代词：直宾在前，间宾在后",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式双代词：直宾在前，间宾在后",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "neg-pronoun-prepositioned-clitic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "neg-pronoun",
+      "claim": "否定命令把代词放回动词前，使用 me 或 te，不加连字符。",
+      "cue": "不加连字符",
+      "examples": [
+        "Je travaille jusqu'à dix-huit heures, ne me dérange pas avant."
+      ],
+      "drills": [
+        {
+          "s": "Je travaille jusqu'à dix-huit heures, ne me dérange pas avant.",
+          "b": [
+            41,
+            51
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：代词回动词前，顺序同陈述句",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：代词回动词前，顺序同陈述句",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-28"
+      ],
+      "cross": {
+        "topic": "imperatif-neg-pronouns",
+        "owner": {
+          "point": "imperatif",
+          "rule": "neg-pronoun"
+        },
+        "peers": [
+          {
+            "point": "negation",
+            "rule": "neg-imperative"
+          },
+          {
+            "point": "double-pronoms",
+            "rule": "dp-imperatif-neg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neg-pronoun-strong-form-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "neg-pronoun",
+      "claim": "否定式把 me 放回 regarde 前，动词后没有连字符。",
+      "cue": "否定式把 me 放回 regarde 前",
+      "examples": [
+        "Ne {c:me} regarde pas !"
+      ],
+      "wrong": [
+        "Ne regarde-moi pas !"
+      ],
+      "drills": [
+        {
+          "s": "Ne regarde-moi pas !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：代词回动词前，顺序同陈述句",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：代词回动词前，顺序同陈述句",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "neg-pronoun-two-clitics",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "neg-pronoun",
+      "claim": "否定命令的双代词按普通陈述句的顺序排列。",
+      "cue": "五栏公式完全一致",
+      "examples": [
+        "Ce secret ne concerne que nous : ne le lui répète pas !"
+      ],
+      "drills": [
+        {
+          "s": "Ce secret ne concerne que nous : ne le lui répète pas !",
+          "b": [
+            36,
+            49
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "否定命令式：代词回动词前，顺序同陈述句",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "否定命令式：代词回动词前，顺序同陈述句",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-30"
+      ]
+    },
+    {
+      "id": "reflexive-imp-positive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "reflexive-imp",
+      "claim": "肯定的代词式命令在动词后连接 toi、nous 或 vous。",
+      "cue": "把自反代词放动词后",
+      "examples": [
+        "Lève-toi vite, ton bus passe dans dix minutes !"
+      ],
+      "drills": [
+        {
+          "s": "Lève-toi vite, ton bus passe dans dix minutes !",
+          "b": [
+            0,
+            8
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-31"
+      ],
+      "cross": {
+        "topic": "imperatif-reflexive",
+        "owner": {
+          "point": "imperatif",
+          "rule": "reflexive-imp"
+        },
+        "peers": [
+          {
+            "point": "pronominaux",
+            "rule": "pron-imperatif"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reflexive-imp-toi",
+      "kind": "error",
+      "strength": "must",
+      "rule": "reflexive-imp",
+      "claim": "照陈述句 tu t'assieds 用了 te。肯定命令式末尾的 te 要变成重读形式 toi。",
+      "cue": "照陈述句 tu t'assieds 用了 te",
+      "examples": [
+        "Assieds-{c:toi} ici."
+      ],
+      "wrong": [
+        "Assieds-te ici."
+      ],
+      "drills": [
+        {
+          "s": "Assieds-te ici."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-32"
+      ]
+    },
+    {
+      "id": "reflexive-imp-negative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "reflexive-imp",
+      "claim": "否定的代词式命令把自反代词放回变位动词前。",
+      "cue": "否定命令式把自反代词放回动词前",
+      "examples": [
+        "Monsieur Martin, tout est déjà prêt pour la réunion, ne vous inquiétez pas !"
+      ],
+      "drills": [
+        {
+          "s": "Monsieur Martin, tout est déjà prêt pour la réunion, ne vous inquiétez pas !",
+          "b": [
+            56,
+            70
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "reflexive-imp-asseoir",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "reflexive-imp",
+      "claim": "Assieds-toi 和 Assois-toi 都可用于请人坐下。",
+      "cue": "两种都对",
+      "examples": [
+        "« Assois-toi près du feu », dit-elle."
+      ],
+      "drills": [
+        {
+          "s": "« Assois-toi près du feu », dit-elle."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "代词式动词的肯定与否定命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "moi-toi-en-elision",
+      "kind": "error",
+      "strength": "must",
+      "rule": "moi-toi-en",
+      "claim": "记住了「me 变 moi」，就把 en 直接接在 moi 后面。遇到 en 时 moi 要省音成 m'：donne-m'en。",
+      "cue": "记住了「me 变 moi」",
+      "examples": [
+        "Du pain ? {v:Donne}-{c:m'en} un morceau."
+      ],
+      "wrong": [
+        "Du pain ? Donne-moi-en un morceau.",
+        "Donne-moi-en"
+      ],
+      "drills": [
+        {
+          "s": "Du pain ? Donne-moi-en un morceau."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-35"
+      ],
+      "cross": {
+        "topic": "imperatif-men-ten",
+        "owner": {
+          "point": "double-pronoms",
+          "rule": "dp-imp-men-ten"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "moi-toi-en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "moi-toi-en-va-ten",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "moi-toi-en",
+      "claim": "s’en aller 的命令式写 Va-t’en，复数写 Allez-vous-en。",
+      "cue": "里的 en 属于",
+      "examples": [
+        "Je veux rester seul : va-t'en, s'il te plaît."
+      ],
+      "drills": [
+        {
+          "s": "Je veux rester seul : va-t'en, s'il te plaît."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-36",
+        "A-05"
+      ]
+    },
+    {
+      "id": "moi-toi-en-rare-y",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "moi-toi-en",
+      "claim": "在少见的组合中，moi 和 toi 在 y 前也可省音。",
+      "cue": "的组合",
+      "examples": [
+        "En montrant le fauteuil : « Mets-m'y, si tu peux. »"
+      ],
+      "drills": [
+        {
+          "s": "En montrant le fauteuil : « Mets-m'y, si tu peux. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-37"
+      ]
+    },
+    {
+      "id": "moi-toi-en-no-s",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "moi-toi-en",
+      "claim": "Donne-m’en 中 en 没有紧跟动词，因此不给 donne 加 s。",
+      "cue": "Donne-m’en 中 en 没有紧跟动词",
+      "examples": [
+        "Des bonbons ? Donne-m'en un !"
+      ],
+      "drills": [
+        {
+          "s": "Des bonbons ? Donne-m'en un !",
+          "b": [
+            14,
+            24
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-04"
+      ]
+    },
+    {
+      "id": "moi-toi-en-negative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "moi-toi-en",
+      "claim": "Va-t’en 的否定式把代词移到前面，写 Ne t’en va pas。",
+      "cue": "Va-t’en 的否定式把代词移到前面",
+      "examples": [
+        "Tu peux rester ici : ne t'en va pas maintenant !"
+      ],
+      "drills": [
+        {
+          "s": "Tu peux rester ici : ne t'en va pas maintenant !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "肯定命令式 moi / toi 遇 en 省音",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-04"
+      ]
+    },
+    {
+      "id": "vouloir-formal-en-vouloir-letter",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "vouloir-formal-en-vouloir",
+      "claim": "正式信函中 Veuillez 或 Je vous prie de 更稳妥，两种写法都可用。",
+      "cue": "两者都可以",
+      "examples": [
+        "Dans un courrier officiel : « Veuillez joindre une copie de votre pièce d'identité. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans un courrier officiel : « Veuillez joindre une copie de votre pièce d'identité. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "公文 Veuillez 与「别怪我」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "公文 Veuillez 与「别怪我」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-40"
+      ]
+    },
+    {
+      "id": "vouloir-formal-en-vouloir-forgiveness",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "vouloir-formal-en-vouloir",
+      "claim": "Ne m’en veux pas 是请对方别怪我的固定说法。",
+      "cue": "来自固定搭配",
+      "examples": [
+        "J'ai oublié ton livre ; ne m'en veux pas !"
+      ],
+      "drills": [
+        {
+          "s": "J'ai oublié ton livre ; ne m'en veux pas !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "公文 Veuillez 与「别怪我」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "公文 Veuillez 与「别怪我」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-41"
+      ]
+    },
+    {
+      "id": "vouloir-formal-en-vouloir-set-phrases",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "vouloir-formal-en-vouloir",
+      "claim": "vouloir 的礼貌套语和 en vouloir 的形式应随搭配辨认。",
+      "cue": "vouloir 的礼貌套语和 en vouloir 的形式应随搭配辨认",
+      "examples": [
+        "Pardon pour hier ; ne m'en veuillez pas."
+      ],
+      "drills": [
+        {
+          "s": "Pardon pour hier ; ne m'en veuillez pas."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "公文 Veuillez 与「别怪我」",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "公文 Veuillez 与「别怪我」",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-09"
+      ]
+    },
+    {
+      "id": "imp-alternatives-infinitive",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-alternatives",
+      "claim": "面向所有读者的告示、食谱和操作规程可用不定式。",
+      "cue": "面向不特定读者",
+      "examples": [
+        "Dans la recette : « Ajouter deux œufs et mélanger. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans la recette : « Ajouter deux œufs et mélanger. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-42"
+      ]
+    },
+    {
+      "id": "imp-alternatives-future-instruction",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-alternatives",
+      "claim": "将来时也能用来发出指示或叮嘱。",
+      "cue": "用简单将来时代替命令式",
+      "examples": [
+        "Le chef précise : « Vous fermerez la porte en partant. »"
+      ],
+      "drills": [
+        {
+          "s": "Le chef précise : « Vous fermerez la porte en partant. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-43"
+      ],
+      "cross": {
+        "topic": "futur-as-instruction",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-imperative"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "imp-alternatives"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-alternatives-present-directions",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-alternatives",
+      "claim": "说明路线或操作步骤时，直陈式现在时也可表达指令。",
+      "cue": "说明路线或操作步骤时",
+      "examples": [
+        "Pour aller à la mairie, vous tournez à droite après la poste."
+      ],
+      "drills": [
+        {
+          "s": "Pour aller à la mairie, vous tournez à droite après la poste."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-44"
+      ]
+    },
+    {
+      "id": "imp-alternatives-implied-condition",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-alternatives",
+      "claim": "命令式后接 et 引出结果时，有时可理解为条件。",
+      "cue": "相当于「只要……就……」",
+      "examples": [
+        "Fais un pas et je donne l'alarme !"
+      ],
+      "drills": [
+        {
+          "s": "Fais un pas et je donne l'alarme !"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "不定式与简单将来时代替命令式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-06"
+      ]
+    },
+    {
+      "id": "imp-third-person-que-third-person",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-third-person-que",
+      "claim": "针对第三者的指令可用独立的 que 加虚拟式。",
+      "cue": "加虚拟式构成独立句",
+      "examples": [
+        "La directrice ordonne : « Qu'ils sortent immédiatement ! »"
+      ],
+      "drills": [
+        {
+          "s": "La directrice ordonne : « Qu'ils sortent immédiatement ! »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "对第三者的命令：Que + 虚拟式",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "对第三者的命令：Que + 虚拟式",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-45"
+      ],
+      "cross": {
+        "topic": "que-subjonctif-order",
+        "owner": {
+          "point": "subjonctif",
+          "rule": "subj-independent"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "imp-third-person-que"
+          }
+        ]
+      }
+    },
+    {
+      "id": "imp-passe-deadline",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-passe",
+      "claim": "命令式过去时表示要求在期限前已经完成。",
+      "cue": "在将来某个期限前已经做完",
+      "examples": [
+        "Aie terminé ton rapport avant dix heures."
+      ],
+      "drills": [
+        {
+          "s": "Aie terminé ton rapport avant dix heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "命令式过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "命令式过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-46"
+      ]
+    },
+    {
+      "id": "imp-passe-etre-agreement",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-passe",
+      "claim": "命令式过去时用 être 作助动词时，分词按所指性数配合。",
+      "cue": "做性数配合",
+      "examples": [
+        "Mesdames, soyez revenues avant la fermeture."
+      ],
+      "drills": [
+        {
+          "s": "Mesdames, soyez revenues avant la fermeture."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "命令式过去时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "命令式过去时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-07"
+      ]
+    },
+    {
+      "id": "imp-interjections-discourse-markers",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-interjections",
+      "claim": "Tiens、Allez、Voyons 等可脱离原来动作义而用作语气词。",
+      "cue": "不再直接要求对方完成该动词的动作",
+      "examples": [
+        "« Tiens, quelle bonne surprise ! »"
+      ],
+      "drills": [
+        {
+          "s": "« Tiens, quelle bonne surprise ! »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "变成语气词的命令式：Tiens !、Allez !",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "变成语气词的命令式：Tiens !、Allez !",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-47"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "只有 tu / nous / vous，不写主语"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "第二、三组 tu 式保留 -s"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "nous 式 = 咱们……吧"
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "请求别人时加礼貌语更自然，也可改用疑问句"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "名词呼语不是语法主语（Paul, écoute）"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "礼貌 vous 对一人仍用 vous 形式"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "ne + 动词 + pas / plus / jamais / rien"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "误用：Ne pas parle si fort !"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "否定告示用不定式时，ne pas 整体位于动词前"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "口语省 ne：Bouge pas !"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "口语省 ne：Bouge pas !"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "-er 动词与 aller 的 tu 式无 -s"
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "误用：Parles plus lentement, s'il te plaît."
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "ouvrir 类同样无 -s"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "否定式同样无 -s"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "être、avoir 和 savoir 的命令式要单独记忆"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "误用：N'aies pas peur !"
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "误用：Es prudent sur la route !"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "veuillez + 不定式 = 正式的「请」"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "veuille、veuillons 少用"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "代词在动词后加连字符"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "误用：Écoute-me bien !"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "误用：Me donne ce livre !"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "Laisse-moi entrer、Fais-le venir：代词跟前一动词"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "命令式仍沿用相应现在时词干所需的拼写变化"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "误用：Mangons vite !"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "紧跟 y / en 补 -s"
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "误用：Des pommes ? Mange-en deux."
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "否定式不补（N'y va pas）"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "误用：Vas en ville avec ton frère !"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "代词属于后面的不定式时不加连字符，也不因此补 s"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "代词属于后面的不定式时不加连字符，也不因此补 s"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "代词属于后面的不定式时不加连字符，也不因此补 s"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "误用：Va-le chercher tout de suite !"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "肯定双代词命令先排直接宾语代词，再排间接宾语代词"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "误用：Donne-moi-le tout de suite !"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "口语中听得到 Donne-moi-le，阅读辨认"
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "肯定命令中间接宾语 lui、leur 可以放在 en 前"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "代词回动词前，无连字符，me / te 不变"
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "误用：Ne regarde-moi pas !"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "双代词顺序同陈述句"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "肯定：动词-toi / -nous / -vous"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "误用：Assieds-te ici."
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "否定：Ne te / nous / vous + 动词 + pas"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "Assieds-toi / Assois-toi 两套都对"
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "误用：Du pain ? Donne-moi-en un morceau."
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "s’en aller 的命令式写 Va-t’en"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "s’en aller 的命令式写 Va-t’en"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "m'y / t'y 很少用"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "Donne-m'en：en 不紧跟动词，不补 -s"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "Ne t'en va pas：Va-t'en 的否定"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "正式信函中 Veuillez 或 Je vous prie de 更稳妥"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "Ne m'en veux pas = 别怪我"
+    },
+    {
+      "id": "A-09",
+      "by": "astra",
+      "text": "vouloir 的套语不照普通命令式类推"
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "告示、菜谱用不定式"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "简单将来时表叮嘱"
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "现在时表指令或指路"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "Fais un pas et je crie：命令式 + et 表条件"
+    },
+    {
+      "id": "F-45",
+      "by": "fable",
+      "text": "Qu'il entre !"
+    },
+    {
+      "id": "F-46",
+      "by": "fable",
+      "text": "Aie fini avant midi"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "命令式过去时用 être 作助动词时，分词按所指性数配合"
+    },
+    {
+      "id": "F-47",
+      "by": "fable",
+      "text": "Tiens !、Allez !、Voyons !、Dis donc !"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "Donne-moi-le",
+      "positions": {
+        "fable": "error，另加 R",
+        "astra": "标准书面顺序的 error，口语辨认另练",
+        "opus": "不能同时是 error 和 R，现有 5 道题都把它当错项"
+      },
+      "ruling": "只留 error，why 加口语说明",
+      "reason": "同一语境区分规范书面顺序和口语变体。",
+      "candidates": [
+        "F-25",
+        "F-26"
+      ],
+      "items": [
+        "aff-double-pronouns-pronoun-reversal"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "Veuillez",
+      "positions": {
+        "fable": "core 定 M、detail 定 P",
+        "astra": "形式与句法 M，选择该礼貌策略 P"
+      },
+      "ruling": "一致，照此落",
+      "reason": "形式和句法可以要求掌握，是否选择这种礼貌策略取决于场合。",
+      "candidates": [
+        "F-14",
+        "F-40"
+      ],
+      "items": [
+        "imp-irreg-veuillez",
+        "vouloir-formal-en-vouloir-letter"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "no-s 边界强度与升层",
+      "positions": {
+        "fable": "R，规则升 advanced",
+        "opus": "M，与正文要求一致",
+        "astra": "M"
+      },
+      "ruling": "M",
+      "reason": "补 s 与否直接取决于代词归属。",
+      "candidates": [
+        "F-39",
+        "O-02",
+        "A-03"
+      ],
+      "items": [
+        "no-s-before-prep-inf-infinitive"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "互链主讲点",
+      "positions": {
+        "fable": "单代词、y / en 补 -s、否定、代动词、不补 -s 边界以 imperatif 为主讲；双代词顺序与 m'en / t'en 以 double-pronoms 为主讲",
+        "astra": "按本次所教操作定 owner，否定词序与双代词内部顺序分 topic",
+        "opus": "同意"
+      },
+      "ruling": "照 F",
+      "reason": "否定前置和双代词内部顺序是不同操作。",
+      "candidates": [
+        "F-18",
+        "F-24",
+        "F-28"
+      ],
+      "items": [
+        "aff-pronoun-postposition",
+        "aff-double-pronouns-order",
+        "neg-pronoun-prepositioned-clitic"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "Me donne ce livre、Es prudent",
+      "positions": {
+        "fable": "把握较低",
+        "astra": "写成独立肯定命令并排除省略语境",
+        "opus": "真实可用"
+      },
+      "ruling": "保留，why 按 A 写",
+      "reason": "让练习明确针对独立的肯定命令句。",
+      "candidates": [
+        "F-13",
+        "F-20"
+      ],
+      "items": [
+        "imp-irreg-sois",
+        "aff-pronoun-misplaced-clitic"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "超纲项去留",
+      "positions": {
+        "fable": "放 detail / R",
+        "astra": "全部保留 detail",
+        "opus": "全部保留 detail"
+      },
+      "ruling": "保留（imp-passe 等）",
+      "reason": "少见的形式保留在细节层并配辨认题。",
+      "candidates": [
+        "F-46",
+        "F-47"
+      ],
+      "items": [
+        "imp-passe-deadline",
+        "imp-interjections-discourse-markers"
+      ]
+    }
+  ]
+}

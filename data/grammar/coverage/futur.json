@@ -1,0 +1,2810 @@
+{
+  "point": "futur",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "futur-regular-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-regular",
+      "claim": "规则将来时用词干加 -ai、-as、-a、-ons、-ez、-ont。",
+      "cue": "再加统一的六个词尾",
+      "examples": [
+        "Ne t'inquiète pas, tu réussiras facilement cet examen."
+      ],
+      "drills": [
+        {
+          "s": "Ne t'inquiète pas, tu réussiras facilement cet examen.",
+          "b": [
+            22,
+            31
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-01"
+      ]
+    },
+    {
+      "id": "futur-regular-re-stem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-regular",
+      "claim": "-re 动词构成将来词干时去掉不定式末尾的 e。",
+      "cue": "先去掉词尾",
+      "examples": [
+        "C'est prévu dans le contrat : les locataires rendront les clés le 30 juin."
+      ],
+      "drills": [
+        {
+          "s": "C'est prévu dans le contrat : les locataires rendront les clés le 30 juin.",
+          "b": [
+            45,
+            53
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-02"
+      ]
+    },
+    {
+      "id": "futur-regular-prendre",
+      "kind": "error",
+      "strength": "must",
+      "rule": "futur-regular",
+      "claim": "prendre 去掉结尾的 e 后直接接 -ai，不能在 d 和 r 之间加元音。",
+      "cue": "prendre 去掉结尾的 e 后直接接 -ai",
+      "examples": [
+        "Je prend{v:rai} le train de huit heures."
+      ],
+      "wrong": [
+        "Je prenderai le train de huit heures."
+      ],
+      "drills": [
+        {
+          "s": "Je prenderai le train de huit heures."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-03"
+      ]
+    },
+    {
+      "id": "futur-regular-silent-e",
+      "kind": "error",
+      "strength": "must",
+      "rule": "futur-regular",
+      "claim": "étudier 的不定式含 e，组成将来时仍要写出这个不发音的 e。",
+      "cue": "étudier 的不定式含 e",
+      "examples": [
+        "J'étudi{v:erai} le chinois l'année prochaine."
+      ],
+      "wrong": [
+        "J'étudirai le chinois l'année prochaine."
+      ],
+      "drills": [
+        {
+          "s": "J'étudirai le chinois l'année prochaine."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-04"
+      ]
+    },
+    {
+      "id": "futur-regular-plural-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-regular",
+      "claim": "nous 和 vous 的将来时词尾是 -ons、-ez，不是整个 avons、avez。",
+      "cue": "只加词尾",
+      "examples": [
+        "L'année prochaine, nous étudierons l'histoire de l'art moderne."
+      ],
+      "drills": [
+        {
+          "s": "Demain, nous parlerons au directeur."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "规则构成：带 r 词干 + 统一词尾",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-05"
+      ]
+    },
+    {
+      "id": "irreg-stems-core-stems",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "irreg-stems-core",
+      "claim": "常见不规则词干须连同基本动词记忆，如 savoir 用 saur-。",
+      "cue": "将来时词干不规则",
+      "examples": [
+        "À la fin du stage, les étudiants sauront rédiger un rapport complet."
+      ],
+      "drills": [
+        {
+          "s": "À la fin du stage, les étudiants sauront rédiger un rapport complet.",
+          "b": [
+            33,
+            40
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-06"
+      ],
+      "cross": {
+        "topic": "futur-cond-stems",
+        "owner": {
+          "point": "futur",
+          "rule": "irreg-stems-core"
+        },
+        "peers": [
+          {
+            "point": "conditionnel",
+            "rule": "cond-irreg-stems"
+          }
+        ]
+      }
+    },
+    {
+      "id": "irreg-stems-core-aller",
+      "kind": "error",
+      "strength": "must",
+      "rule": "irreg-stems-core",
+      "claim": "aller 的将来词干是 ir-，第一人称为 irai。",
+      "cue": "aller 的将来词干是 ir-",
+      "examples": [
+        "Demain, j'{v:irai} chez le médecin."
+      ],
+      "wrong": [
+        "Demain, j'allerai chez le médecin."
+      ],
+      "drills": [
+        {
+          "s": "Demain, j'allerai chez le médecin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-07"
+      ]
+    },
+    {
+      "id": "irreg-stems-core-faire",
+      "kind": "error",
+      "strength": "must",
+      "rule": "irreg-stems-core",
+      "claim": "faire 的将来词干是 fer-，写 ferai。",
+      "cue": "faire 的将来词干是 fer-",
+      "examples": [
+        "Je {v:ferai} mes devoirs ce soir."
+      ],
+      "wrong": [
+        "Je fairai mes devoirs ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Je fairai mes devoirs ce soir."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-08"
+      ]
+    },
+    {
+      "id": "irreg-stems-core-similar-stems",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "irreg-stems-core",
+      "claim": "serai、saurai、aurai 分别属于 être、savoir、avoir。",
+      "cue": "分别属于 être、savoir、avoir",
+      "examples": [
+        "Demain, après l'annonce des résultats, je saurai si j'ai réussi."
+      ],
+      "drills": [
+        {
+          "s": "Demain, après l'annonce des résultats, je saurai si j'ai réussi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-09"
+      ]
+    },
+    {
+      "id": "irreg-stems-core-derivatives",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "irreg-stems-core",
+      "claim": "派生词一般沿用基本动词的将来词干。",
+      "cue": "派生词一般沿用基本动词的将来词干",
+      "examples": [
+        "Demain, les bénévoles reviendront pour la distribution."
+      ],
+      "drills": [
+        {
+          "s": "Demain, les bénévoles reviendront pour la distribution."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-10"
+      ]
+    },
+    {
+      "id": "irreg-stems-core-omit-y",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "irreg-stems-core",
+      "claim": "在规范书面语中，aller 的简单将来时前通常省去表地点的 y。",
+      "cue": "通常省去指地点的",
+      "examples": [
+        "— Tu iras à la foire ? — Oui, j'irai avec Louise."
+      ],
+      "drills": [
+        {
+          "s": "— Tu iras à la foire ? — Oui, j'irai avec Louise."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "高频不规则词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-04"
+      ],
+      "cross": {
+        "topic": "y-aller-futur",
+        "owner": {
+          "point": "y-en",
+          "rule": "y-aller-fut-cond"
+        },
+        "peers": [
+          {
+            "point": "futur",
+            "rule": "irreg-stems-core"
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-vs-proche-near-future",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-vs-proche",
+      "claim": "眼下已有计划或迹象时，常用 aller 加不定式。",
+      "cue": "已有迹象",
+      "examples": [
+        "Attention, le verre déborde : l'eau va couler sur la table !"
+      ],
+      "drills": [
+        {
+          "s": "Attention, le verre déborde : l'eau va couler sur la table !",
+          "b": [
+            36,
+            45
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-11"
+      ],
+      "cross": {
+        "topic": "futur-proche-aller-inf",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-vs-proche"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "periphrases-present"
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-vs-proche-extra-preposition",
+      "kind": "error",
+      "strength": "must",
+      "rule": "futur-vs-proche",
+      "claim": "aller 作为近将来时助动词时直接接 partir，中间不加 à。",
+      "cue": "aller 作为近将来时助动词时直接接 partir",
+      "examples": [
+        "Je {v:vais partir} demain."
+      ],
+      "wrong": [
+        "Je vais à partir demain."
+      ],
+      "drills": [
+        {
+          "s": "Je vais à partir demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-12"
+      ]
+    },
+    {
+      "id": "futur-vs-proche-forecast",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-vs-proche",
+      "claim": "承诺、预测或列出将来的一连串计划时常用简单将来时。",
+      "cue": "承诺、远期预测",
+      "examples": [
+        "Lors de la cérémonie de lundi, la présidente prononcera un discours, puis elle remettra les prix aux lauréats."
+      ],
+      "drills": [
+        {
+          "s": "Lors de la cérémonie de lundi, la présidente prononcera un discours, puis elle remettra les prix aux lauréats.",
+          "b": [
+            79,
+            87
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-13"
+      ]
+    },
+    {
+      "id": "futur-vs-proche-schedule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-vs-proche",
+      "claim": "确定的行程也可用现在时配将来时间词。",
+      "cue": "已经确定的行程",
+      "examples": [
+        "C'est confirmé, nos billets sont pris : nous partons demain matin à sept heures."
+      ],
+      "drills": [
+        {
+          "s": "C'est confirmé, nos billets sont pris : nous partons demain matin à sept heures.",
+          "b": [
+            45,
+            52
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-14"
+      ],
+      "cross": {
+        "topic": "present-for-future",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-vs-proche"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-vs-proche-everyday-choice",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "futur-vs-proche",
+      "claim": "日常谈论眼前计划时近将来时更自然，简单将来时也可用。",
+      "cue": "近将来时更自然",
+      "examples": [
+        "À un ami, en prenant ses clés : « Je vais sortir chercher le pain. »"
+      ],
+      "drills": [
+        {
+          "s": "À un ami, en prenant ses clés : « Je vais sortir chercher le pain. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-15"
+      ]
+    },
+    {
+      "id": "futur-vs-proche-present-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "futur-vs-proche",
+      "claim": "近将来时的依据是与说话时刻的联系，不是日历距离。",
+      "cue": "计划或迹象与此刻的联系",
+      "examples": [
+        "Nous avons déjà signé le contrat : nous allons déménager dans deux ans."
+      ],
+      "drills": [
+        {
+          "s": "Nous avons déjà signé le contrat : nous allons déménager dans deux ans."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "futur-vs-proche-formal-plan",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "futur-vs-proche",
+      "claim": "正式指示和预测可用简单将来时，口语交代行程也可用现在时。",
+      "cue": "正式指示或预测",
+      "examples": [
+        "Au téléphone : « C'est réservé, on part samedi. »"
+      ],
+      "drills": [
+        {
+          "s": "Au téléphone : « C'est réservé, on part samedi. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-08"
+      ]
+    },
+    {
+      "id": "futur-vs-proche-clitics",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-vs-proche",
+      "claim": "否定近将来时围住 aller，不定式的宾语代词放在不定式前。",
+      "cue": "否定围住 aller",
+      "examples": [
+        "Ce livre ? Je ne vais pas le lire ce soir."
+      ],
+      "drills": [
+        {
+          "s": "Ce livre ? Je ne vais pas le lire ce soir."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "近将来时、现在时与简单将来时的分工",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-01"
+      ]
+    },
+    {
+      "id": "si-no-futur-conditional-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "si-no-futur",
+      "claim": "按中文「如果明天会天晴」把将来时放进 si 从句。表示条件的 si 后面用现在时，将来时只出现在主句。",
+      "cue": "按中文「如果明天会天晴」把将来时放进 si 从句",
+      "examples": [
+        "{k:S'}il {v:fait} beau demain, nous irons à la plage."
+      ],
+      "wrong": [
+        "S'il fera beau demain, nous irons à la plage."
+      ],
+      "drills": [
+        {
+          "s": "S'il fera beau demain, nous irons à la plage."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-16"
+      ]
+    },
+    {
+      "id": "si-no-futur-indirect-question",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "si-no-futur",
+      "claim": "在间接疑问句中，si 表示是否，其后可以用将来时。",
+      "cue": "引导的是间接疑问句",
+      "examples": [
+        "Je ne sais pas s'il viendra demain."
+      ],
+      "drills": [
+        {
+          "s": "Est-ce qu'il viendra demain ?",
+          "answer": "Je ne sais pas s'il viendra demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-17",
+        "A-02"
+      ]
+    },
+    {
+      "id": "si-no-futur-main-clause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-no-futur",
+      "claim": "si 加现在时写将来条件，主句可用将来时、现在时或命令式。",
+      "cue": "主句用将来时",
+      "examples": [
+        "S'il pleut demain après-midi, le concert aura lieu à l'intérieur."
+      ],
+      "drills": [
+        {
+          "s": "S'il pleut demain après-midi, le concert aura lieu à l'intérieur.",
+          "b": [
+            5,
+            10
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-18"
+      ],
+      "cross": {
+        "topic": "si-condition-present",
+        "owner": {
+          "point": "futur",
+          "rule": "si-no-futur"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "uses"
+          }
+        ]
+      }
+    },
+    {
+      "id": "si-no-futur-conditional-markers",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "si-no-futur",
+      "claim": "même si 和 sauf si 引出条件时，从句可用现在时指将来。",
+      "cue": "表条件时也用现在时",
+      "examples": [
+        "Nous réserverons la terrasse, sauf s'il pleut demain."
+      ],
+      "drills": [
+        {
+          "s": "Nous réserverons la terrasse, sauf s'il pleut demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-19"
+      ]
+    },
+    {
+      "id": "si-no-futur-concessive-si",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "si-no-futur",
+      "claim": "书面语中 si 表对比或让步时，可见将来时或条件式。",
+      "cue": "可见将来时或条件式",
+      "examples": [
+        "Si cette décision fera plaisir aux uns, elle décevra les autres."
+      ],
+      "drills": [
+        {
+          "s": "Si cette décision fera plaisir aux uns, elle décevra les autres."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "条件 si 后不用将来时，间接疑问 si 可以",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "A-03",
+        "O-06"
+      ]
+    },
+    {
+      "id": "double-rr-stems",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "double-rr",
+      "claim": "voir、pouvoir、envoyer、courir、mourir 的将来词干双写 r。",
+      "cue": "简单将来时词干带双",
+      "examples": [
+        "Après l'opération, il ne pourra pas faire de sport pendant un mois."
+      ],
+      "drills": [
+        {
+          "s": "Après l'opération, il ne pourra pas faire de sport pendant un mois.",
+          "b": [
+            25,
+            31
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-20"
+      ]
+    },
+    {
+      "id": "double-rr-pouvoir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "double-rr",
+      "claim": "照发音只写了一个 r。pouvoir、voir、courir、mourir、envoyer、acquérir 等常见动词的将来时词干都是双 rr。",
+      "cue": "照发音只写了一个 r",
+      "examples": [
+        "Je {v:pourrai} venir demain."
+      ],
+      "wrong": [
+        "Je pourai venir demain."
+      ],
+      "drills": [
+        {
+          "s": "Je pourai venir demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-21"
+      ]
+    },
+    {
+      "id": "double-rr-envoyer",
+      "kind": "error",
+      "strength": "must",
+      "rule": "double-rr",
+      "claim": "按 -oyer 动词的规律（employer → j'emploierai）类推。envoyer 和 renvoyer 是例外，词干为双 rr 的 enverr- / renverr-。",
+      "cue": "按 -oyer 动词的规律",
+      "examples": [
+        "Je vous {v:enverrai} le contrat lundi."
+      ],
+      "wrong": [
+        "Je vous envoierai le contrat lundi."
+      ],
+      "drills": [
+        {
+          "s": "Je vous envoierai le contrat lundi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-22"
+      ]
+    },
+    {
+      "id": "double-rr-courir",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "double-rr",
+      "claim": "je courais 是未完成过去时，je courrai 是简单将来时。",
+      "cue": "和未完成过去时的单 r 区分",
+      "examples": [
+        "Autrefois je courais au parc ; demain, pour la première fois, je courrai le marathon."
+      ],
+      "drills": [
+        {
+          "s": "Autrefois je courais au parc ; demain, pour la première fois, je courrai le marathon."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-23"
+      ]
+    },
+    {
+      "id": "double-rr-acquerir",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "double-rr",
+      "claim": "acquérir 的将来词干写 acquerr-。",
+      "cue": "的 acquerr- 读到能认",
+      "examples": [
+        "Grâce à ce stage, vous acquerrez une expérience précieuse."
+      ],
+      "drills": [
+        {
+          "s": "Grâce à ce stage, vous acquerrez une expérience précieuse."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-24"
+      ]
+    },
+    {
+      "id": "double-rr-renvoyer",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "double-rr",
+      "claim": "envoyer 和 renvoyer 不按普通的 -oyer 推导将来词干。",
+      "cue": "不照一般 -oyer 推",
+      "examples": [
+        "Je vous {v:enverrai} le contrat lundi."
+      ],
+      "drills": [
+        {
+          "s": "Je vous envoierai le contrat lundi.",
+          "b": [
+            8,
+            17
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "常见的双 rr 将来时词干",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "A-06"
+      ]
+    },
+    {
+      "id": "er-stems-double-consonant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "er-stems",
+      "claim": "appeler 和 jeter 的将来词干在各人称都双写辅音。",
+      "cue": "及其派生词双写辅音",
+      "examples": [
+        "Je t'appellerai dès que le train arrivera en gare."
+      ],
+      "drills": [
+        {
+          "s": "Je t'appellerai dès que le train arrivera en gare.",
+          "b": [
+            5,
+            15
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-25"
+      ]
+    },
+    {
+      "id": "er-stems-appeler",
+      "kind": "error",
+      "strength": "must",
+      "rule": "er-stems",
+      "claim": "appeler 的将来词干双写 l，写 appellerai。",
+      "cue": "appeler 的将来词干双写 l",
+      "examples": [
+        "Je t'appe{v:llerai} demain."
+      ],
+      "wrong": [
+        "Je t'appelerai demain."
+      ],
+      "drills": [
+        {
+          "s": "Je t'appelerai demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-26"
+      ]
+    },
+    {
+      "id": "er-stems-grave-accent",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "er-stems",
+      "claim": "acheter 和 lever 一类在将来时各人称都保留 è。",
+      "cue": "改写 è",
+      "examples": [
+        "Un jour, j'achèterai une petite maison près de la mer."
+      ],
+      "drills": [
+        {
+          "s": "Un jour, j'achèterai une petite maison près de la mer.",
+          "b": [
+            11,
+            20
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-27"
+      ]
+    },
+    {
+      "id": "er-stems-acheter",
+      "kind": "error",
+      "strength": "must",
+      "rule": "er-stems",
+      "claim": "acheter 在将来时各人称都用 achèter-。",
+      "cue": "acheter 在将来时各人称都用 achèter-",
+      "examples": [
+        "Nous ach{v:èterons} les billets."
+      ],
+      "wrong": [
+        "Nous acheterons les billets."
+      ],
+      "drills": [
+        {
+          "s": "Nous acheterons les billets."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-28"
+      ]
+    },
+    {
+      "id": "er-stems-yer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "er-stems",
+      "claim": "规则的 -oyer、-uyer 动词在将来词干中把 y 改 i。",
+      "cue": "把 y 变 i",
+      "examples": [
+        "Avant l'arrivée des invités, nous nettoierons toute la terrasse."
+      ],
+      "drills": [
+        {
+          "s": "Avant l'arrivée des invités, nous nettoierons toute la terrasse.",
+          "b": [
+            34,
+            45
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-29"
+      ]
+    },
+    {
+      "id": "er-stems-ayer",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "er-stems",
+      "claim": "-ayer 动词的将来时可以保留 y 或写 i。",
+      "cue": "两种写法都可以",
+      "examples": [
+        "Dans sa lettre, Léa écrit : « Je payerai avant vendredi. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans sa lettre, Léa écrit : « Je payerai avant vendredi. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "-er 动词的词干微调覆盖全部六人称",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-30"
+      ]
+    },
+    {
+      "id": "other-irreg-stems-impersonal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "other-irreg-stems",
+      "claim": "无人称结构常见 il faudra、il pleuvra、il vaudra mieux。",
+      "cue": "无人称动词",
+      "examples": [
+        "Pour obtenir ce visa, il faudra fournir une attestation d'assurance."
+      ],
+      "drills": [
+        {
+          "s": "Pour obtenir ce visa, il faudra fournir une attestation d'assurance.",
+          "b": [
+            25,
+            31
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-31"
+      ]
+    },
+    {
+      "id": "other-irreg-stems-falloir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "other-irreg-stems",
+      "claim": "falloir 的将来时只需记 il faudra。",
+      "cue": "falloir 的将来时只需记 il faudra",
+      "examples": [
+        "Il {v:faudra} partir tôt."
+      ],
+      "wrong": [
+        "Il fallera partir tôt."
+      ],
+      "drills": [
+        {
+          "s": "Il fallera partir tôt."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-32"
+      ]
+    },
+    {
+      "id": "other-irreg-stems-recevoir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "other-irreg-stems",
+      "claim": "recevoir 的将来词干写 recevr-。",
+      "cue": "去掉 oi 得词干",
+      "examples": [
+        "Vous recevrez la confirmation par courrier."
+      ],
+      "drills": [
+        {
+          "s": "Vous recevrez la confirmation par courrier."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-33"
+      ]
+    },
+    {
+      "id": "other-irreg-stems-asseoir",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "other-irreg-stems",
+      "claim": "s’asseoir 可见 je m’assiérai 和 je m’assoirai。",
+      "cue": "两套将来形式",
+      "examples": [
+        "Je m'assiérai au premier rang demain."
+      ],
+      "drills": [
+        {
+          "s": "Je m'assiérai au premier rang demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "falloir、valoir 与 recevoir 类",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-34"
+      ]
+    },
+    {
+      "id": "cueillir-er-stem-er-stem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cueillir-er-stem",
+      "claim": "cueillir 及其派生词的将来词干含 er，不能直接照不定式写。",
+      "cue": "把词尾的 i 换成 e",
+      "examples": [
+        "Nous vous accueill{v:erons} à la gare."
+      ],
+      "drills": [
+        {
+          "s": "Nous vous accueillirons à la gare.",
+          "b": [
+            10,
+            23
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "cueillir 家族将来时按 -er 构成",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "cueillir 家族将来时按 -er 构成",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "cueillir 家族将来时按 -er 构成",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-43"
+      ]
+    },
+    {
+      "id": "cueillir-er-stem-accueillir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cueillir-er-stem",
+      "claim": "accueillir 与 cueillir 一样，将来词干用 -er-。",
+      "cue": "accueillir 与 cueillir 一样",
+      "examples": [
+        "Nous vous accueill{v:erons} à la gare."
+      ],
+      "wrong": [
+        "Nous vous accueillirons à la gare."
+      ],
+      "drills": [
+        {
+          "s": "Nous vous accueillirons à la gare."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "cueillir 家族将来时按 -er 构成",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "cueillir 家族将来时按 -er 构成",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "cueillir 家族将来时按 -er 构成",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "O-05"
+      ]
+    },
+    {
+      "id": "quand-futur-time-clause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "quand-futur",
+      "claim": "规范书面语的将来时间从句常在 quand、dès que 等词后用将来时。",
+      "cue": "时间从句用简单将来时",
+      "examples": [
+        "Quand les invités arriveront ce soir, nous servirons l'apéritif dans le jardin."
+      ],
+      "drills": [
+        {
+          "s": "Quand les invités arriveront ce soir, nous servirons l'apéritif dans le jardin.",
+          "b": [
+            18,
+            28
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-35"
+      ]
+    },
+    {
+      "id": "quand-futur-quand-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "quand-futur",
+      "claim": "demain 指明这次抵达还没发生。规范书面和考试中，quand 从句用将来时；口语里也听得到现在时。",
+      "cue": "规范书面和考试中",
+      "examples": [
+        "{k:Quand} tu {v:arriveras} à la gare demain, appelle-moi."
+      ],
+      "wrong": [
+        "Quand tu arrives à la gare demain, appelle-moi."
+      ],
+      "drills": [
+        {
+          "s": "Quand tu arrives à la gare demain, appelle-moi."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-36"
+      ]
+    },
+    {
+      "id": "quand-futur-des-que-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "quand-futur",
+      "claim": "la semaine prochaine 把抵达定在下周。规范书面和考试中，dès que 引出的时间从句用将来时；口语里也听得到现在时。",
+      "cue": "规范书面和考试中",
+      "examples": [
+        "{k:Dès qu'}il {v:arrivera} la semaine prochaine, nous commencerons."
+      ],
+      "wrong": [
+        "Dès qu'il arrive la semaine prochaine, nous commencerons."
+      ],
+      "drills": [
+        {
+          "s": "Dès qu'il arrive la semaine prochaine, nous commencerons."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-37"
+      ]
+    },
+    {
+      "id": "quand-futur-habit",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "quand-futur",
+      "claim": "quand 描述经常发生的习惯时可以用现在时。",
+      "cue": "习惯性的 quand",
+      "examples": [
+        "D'habitude, quand ma sœur arrive, le chien court à la porte."
+      ],
+      "drills": [
+        {
+          "s": "D'habitude, quand ma sœur arrive, le chien court à la porte."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-38"
+      ]
+    },
+    {
+      "id": "quand-futur-anterior",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "quand-futur",
+      "claim": "相对将来的参照点已经做完，可用先将来时。",
+      "cue": "参照点之前已经做完",
+      "examples": [
+        "Dès que vous aurez signé, je vous remettrai les clés."
+      ],
+      "drills": [
+        {
+          "s": "Dès que vous aurez signé, je vous remettrai les clés."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-39",
+        "A-04"
+      ],
+      "cross": {
+        "topic": "futur-time-clause-anterior",
+        "owner": {
+          "point": "futur-anterieur",
+          "rule": "fa-time-clause"
+        },
+        "peers": [
+          {
+            "point": "futur",
+            "rule": "quand-futur"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quand-futur-subjunctive",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "quand-futur",
+      "claim": "avant que 和 jusqu’à ce que 引出的从句用虚拟式。",
+      "cue": "用虚拟式",
+      "examples": [
+        "Nous attendrons jusqu'à ce que tu sois prêt."
+      ],
+      "drills": [
+        {
+          "s": "Nous attendrons jusqu'à ce que tu sois prêt."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "指将来的时间从句也要用将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-03"
+      ]
+    },
+    {
+      "id": "esperer-futur-indicative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "esperer-futur",
+      "claim": "肯定陈述中 espérer que 和 promettre que 可用直陈式将来时指将来的事。",
+      "cue": "期望将来会发生的事用将来时",
+      "examples": [
+        "J'espère que tu {v:viendras} demain."
+      ],
+      "drills": [
+        {
+          "s": "J'espère que tu viennes demain.",
+          "b": [
+            16,
+            23
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "espérer、promettre 与将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "espérer、promettre 与将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-02"
+      ],
+      "cross": {
+        "topic": "esperer-indicatif",
+        "owner": {
+          "point": "subjonctif",
+          "rule": "subj-vs-esperer-penser"
+        },
+        "peers": [
+          {
+            "point": "futur",
+            "rule": "esperer-futur"
+          }
+        ]
+      }
+    },
+    {
+      "id": "esperer-futur-subjunctive-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "esperer-futur",
+      "claim": "这是对明天的肯定期望，标准表达用直陈式将来时 viendras。",
+      "cue": "这是对明天的肯定期望",
+      "examples": [
+        "J'espère que tu {v:viendras} demain."
+      ],
+      "wrong": [
+        "J'espère que tu viennes demain."
+      ],
+      "drills": [
+        {
+          "s": "J'espère que tu viennes demain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "espérer、promettre 与将来时",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "espérer、promettre 与将来时",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "O-02"
+      ]
+    },
+    {
+      "id": "futur-vs-cond-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "futur-vs-cond",
+      "claim": "将来词尾 -rai、-rons 要与条件式 -rais、-rions 区分。",
+      "cue": "条件式现在时以",
+      "examples": [
+        "Si tu as besoin d'un coup de main samedi, je viendrai t'aider."
+      ],
+      "drills": [
+        {
+          "s": "Si tu as besoin d'un coup de main samedi, je viendrai t'aider.",
+          "b": [
+            45,
+            53
+          ]
+        }
+      ],
+      "refs": [
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-40"
+      ],
+      "cross": {
+        "topic": "futur-vs-conditionnel-endings",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-vs-cond"
+        },
+        "peers": [
+          {
+            "point": "conditionnel",
+            "rule": "cond-vs-futur"
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-vs-cond-promise",
+      "kind": "error",
+      "strength": "must",
+      "rule": "futur-vs-cond",
+      "claim": "-rai（将来）和 -rais（条件）读音接近，多写了一个 s。确定的承诺用简单将来时 -rai；-rais 是条件式，用于假设或委婉愿望。",
+      "cue": "-rai（将来）和 -rais（条件）读音接近，多写了一个 s",
+      "examples": [
+        "Demain, je vous {v:téléphonerai} sans faute."
+      ],
+      "wrong": [
+        "Demain, je vous téléphonerais sans faute."
+      ],
+      "drills": [
+        {
+          "s": "Demain, je vous téléphonerais sans faute."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-41"
+      ]
+    },
+    {
+      "id": "futur-vs-cond-reported-future",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "futur-vs-cond",
+      "claim": "站在过去的时点转述当时的将来，可用条件式形式。",
+      "cue": "时间参照点移到过去",
+      "examples": [
+        "Hier Léa a promis qu'elle reviendrait le lendemain."
+      ],
+      "drills": [
+        {
+          "s": "Hier Léa a promis qu'elle reviendrait le lendemain."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "区分简单将来时 -rai 与条件式 -rais",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-42",
+        "A-05"
+      ],
+      "cross": {
+        "topic": "futur-in-the-past",
+        "owner": {
+          "point": "conditionnel",
+          "rule": "cond-future-in-past"
+        },
+        "peers": [
+          {
+            "point": "futur",
+            "rule": "futur-vs-cond"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prevoir-single-r-single-r",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "prevoir-single-r",
+      "claim": "prévoir 和 pourvoir 的将来词干不照 voir 双写 r。",
+      "cue": "只写一个 r",
+      "examples": [
+        "Je prévoirai deux places de plus."
+      ],
+      "drills": [
+        {
+          "s": "Je prévoirai deux places de plus."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "prévoir 与 pourvoir 只写单 r",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "prévoir 与 pourvoir 只写单 r",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "prévoir 与 pourvoir 只写单 r",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-44"
+      ]
+    },
+    {
+      "id": "ortho-1990-futur-two-spellings",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ortho-1990-futur",
+      "claim": "传统 espérerai 与改革拼法 espèrerai 并行。",
+      "cue": "两种写法均正确",
+      "examples": [
+        "Dans la graphie rectifiée, on peut écrire : « J'espèrerai jusqu'au bout. »"
+      ],
+      "drills": [
+        {
+          "s": "Dans la graphie rectifiée, on peut écrire : « J'espèrerai jusqu'au bout. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "1990 年正字法：espérer / préférer",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "1990 年正字法：espérer / préférer",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        },
+        {
+          "topic": "1990 年正字法：espérer / préférer",
+          "status": "unchecked",
+          "source": "bescherelle",
+          "title": "Bescherelle – La conjugaison pour tous"
+        }
+      ],
+      "from": [
+        "F-45"
+      ]
+    },
+    {
+      "id": "futur-imperative-instruction",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "futur-imperative",
+      "claim": "简单将来时可用于叮嘱或规定。",
+      "cue": "较温和的指令或规定",
+      "examples": [
+        "Consigne du musée : « Vous laisserez vos sacs à l'entrée. »"
+      ],
+      "drills": [
+        {
+          "s": "Consigne du musée : « Vous laisserez vos sacs à l'entrée. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "简单将来时表礼貌指令或规定",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "简单将来时表礼貌指令或规定",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-46"
+      ],
+      "cross": {
+        "topic": "futur-as-instruction",
+        "owner": {
+          "point": "futur",
+          "rule": "futur-imperative"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "imp-alternatives"
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-modal-uses-conjecture",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "futur-modal-uses",
+      "claim": "对眼下情况作推测时也能见到将来时。",
+      "cue": "对当下来客作推测",
+      "examples": [
+        "On frappe déjà : ce sera notre voisin."
+      ],
+      "drills": [
+        {
+          "s": "On frappe déjà : ce sera notre voisin."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "推测、缓和与历史将来",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "推测、缓和与历史将来",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-47",
+        "A-07"
+      ]
+    },
+    {
+      "id": "futur-modal-uses-mitigation",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "futur-modal-uses",
+      "claim": "将来时可缓和请求、报出金额等日常表达。",
+      "cue": "缓和直说的语气",
+      "examples": [
+        "À la caisse : « Ça fera douze euros. »"
+      ],
+      "drills": [
+        {
+          "s": "À la caisse : « Ça fera douze euros. »"
+        }
+      ],
+      "refs": [
+        {
+          "topic": "推测、缓和与历史将来",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "推测、缓和与历史将来",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-48"
+      ]
+    },
+    {
+      "id": "futur-modal-uses-historic",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "futur-modal-uses",
+      "claim": "从过去的叙事时点向后看，历史事件可以用将来时表达。",
+      "cue": "站在人物所处年代向前看",
+      "examples": [
+        "En 1802 naît Victor Hugo ; il mourra à Paris en 1885."
+      ],
+      "drills": [
+        {
+          "s": "En 1802 naît Victor Hugo ; il mourra à Paris en 1885."
+        }
+      ],
+      "refs": [
+        {
+          "topic": "推测、缓和与历史将来",
+          "status": "unchecked",
+          "source": "grevisse",
+          "title": "Le Bon Usage"
+        },
+        {
+          "topic": "推测、缓和与历史将来",
+          "status": "unchecked",
+          "source": "riegel",
+          "title": "Grammaire méthodique du français"
+        }
+      ],
+      "from": [
+        "F-49"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "F-01",
+      "by": "fable",
+      "text": "不定式 + -ai、-as、-a、-ons、-ez、-ont"
+    },
+    {
+      "id": "F-02",
+      "by": "fable",
+      "text": "-re 去 e"
+    },
+    {
+      "id": "F-03",
+      "by": "fable",
+      "text": "误用：Je prenderai le train de huit heures."
+    },
+    {
+      "id": "F-04",
+      "by": "fable",
+      "text": "étudier 的不定式含 e"
+    },
+    {
+      "id": "F-05",
+      "by": "fable",
+      "text": "-ons / -ez 不是 avons / avez"
+    },
+    {
+      "id": "F-06",
+      "by": "fable",
+      "text": "常见不规则词干须连同基本动词记忆，如 savoir 用 saur-"
+    },
+    {
+      "id": "F-07",
+      "by": "fable",
+      "text": "误用：Demain, j'allerai chez le médecin."
+    },
+    {
+      "id": "F-08",
+      "by": "fable",
+      "text": "误用：Je fairai mes devoirs ce soir."
+    },
+    {
+      "id": "F-09",
+      "by": "fable",
+      "text": "辨别 serai、saurai、aurai"
+    },
+    {
+      "id": "F-10",
+      "by": "fable",
+      "text": "派生词沿用词干"
+    },
+    {
+      "id": "O-04",
+      "by": "opus",
+      "text": "J'irai：将来时前省去 y"
+    },
+    {
+      "id": "F-11",
+      "by": "fable",
+      "text": "aller + 不定式：眼前、已定、有迹象"
+    },
+    {
+      "id": "F-12",
+      "by": "fable",
+      "text": "误用：Je vais à partir demain."
+    },
+    {
+      "id": "F-13",
+      "by": "fable",
+      "text": "简单将来时：承诺、预测、正式书面、一连串计划"
+    },
+    {
+      "id": "F-14",
+      "by": "fable",
+      "text": "现在时 + 将来时间词表已定行程"
+    },
+    {
+      "id": "F-15",
+      "by": "fable",
+      "text": "口语里近期的事用近将来时更自然，两者常可互换"
+    },
+    {
+      "id": "A-01",
+      "by": "astra",
+      "text": "近将来看与说话时刻的联系，不看日历距离"
+    },
+    {
+      "id": "A-08",
+      "by": "astra",
+      "text": "正式指示或预测按意图选时态，口语可用计划现在时"
+    },
+    {
+      "id": "O-01",
+      "by": "opus",
+      "text": "近将来的否定和代词：Je ne vais pas le faire"
+    },
+    {
+      "id": "F-16",
+      "by": "fable",
+      "text": "按中文「如果明天会天晴」把将来时放进 si 从句"
+    },
+    {
+      "id": "F-17",
+      "by": "fable",
+      "text": "条件 si 与间接疑问 si 按句法功能区分，后者可接将来时"
+    },
+    {
+      "id": "A-02",
+      "by": "astra",
+      "text": "条件 si 与间接疑问 si 按句法功能区分，后者可接将来时"
+    },
+    {
+      "id": "F-18",
+      "by": "fable",
+      "text": "si + 现在时的主句用将来时、现在时或命令式"
+    },
+    {
+      "id": "F-19",
+      "by": "fable",
+      "text": "表条件的 même si、sauf si 同样不接将来时"
+    },
+    {
+      "id": "A-03",
+      "by": "astra",
+      "text": "si 表对比、让步时可见将来时或条件式"
+    },
+    {
+      "id": "O-06",
+      "by": "opus",
+      "text": "si 表对比、让步时可见将来时或条件式"
+    },
+    {
+      "id": "F-20",
+      "by": "fable",
+      "text": "verr-、pourr-、enverr-、courr-、mourr-"
+    },
+    {
+      "id": "F-21",
+      "by": "fable",
+      "text": "误用：Je pourai venir demain."
+    },
+    {
+      "id": "F-22",
+      "by": "fable",
+      "text": "误用：Je vous envoierai le contrat lundi."
+    },
+    {
+      "id": "F-23",
+      "by": "fable",
+      "text": "je courais ↔ je courrai"
+    },
+    {
+      "id": "F-24",
+      "by": "fable",
+      "text": "acquérir → acquerr-"
+    },
+    {
+      "id": "A-06",
+      "by": "astra",
+      "text": "envoyer / renvoyer 不按一般 -oyer 词干"
+    },
+    {
+      "id": "F-25",
+      "by": "fable",
+      "text": "appeler / jeter 类全人称双写"
+    },
+    {
+      "id": "F-26",
+      "by": "fable",
+      "text": "误用：Je t'appelerai demain."
+    },
+    {
+      "id": "F-27",
+      "by": "fable",
+      "text": "acheter / lever 类全人称 è"
+    },
+    {
+      "id": "F-28",
+      "by": "fable",
+      "text": "误用：Nous acheterons les billets."
+    },
+    {
+      "id": "F-29",
+      "by": "fable",
+      "text": "-oyer / -uyer → -ierai"
+    },
+    {
+      "id": "F-30",
+      "by": "fable",
+      "text": "-ayer 两可"
+    },
+    {
+      "id": "F-31",
+      "by": "fable",
+      "text": "il faudra、il pleuvra、il vaudra"
+    },
+    {
+      "id": "F-32",
+      "by": "fable",
+      "text": "误用：Il fallera partir tôt."
+    },
+    {
+      "id": "F-33",
+      "by": "fable",
+      "text": "recevoir 类 recevr-"
+    },
+    {
+      "id": "F-34",
+      "by": "fable",
+      "text": "asseoir 的两套将来词干"
+    },
+    {
+      "id": "F-43",
+      "by": "fable",
+      "text": "cueillir、accueillir、recueillir → -erai"
+    },
+    {
+      "id": "O-05",
+      "by": "opus",
+      "text": "误用：Nous vous accueillirons à la gare."
+    },
+    {
+      "id": "F-35",
+      "by": "fable",
+      "text": "规范书面语的将来时间从句常在 quand、dès que 等词后用将来时"
+    },
+    {
+      "id": "F-36",
+      "by": "fable",
+      "text": "照英语 when you arrive 或中文「明天你到了」用现在时"
+    },
+    {
+      "id": "F-37",
+      "by": "fable",
+      "text": "只在 quand 后记住了将来时"
+    },
+    {
+      "id": "F-38",
+      "by": "fable",
+      "text": "表习惯的 quand + 现在时不变"
+    },
+    {
+      "id": "F-39",
+      "by": "fable",
+      "text": "先完成的动作用先将来时"
+    },
+    {
+      "id": "A-04",
+      "by": "astra",
+      "text": "先完成的动作用先将来时"
+    },
+    {
+      "id": "O-03",
+      "by": "opus",
+      "text": "avant que、jusqu'à ce que 用虚拟式，不用将来时"
+    },
+    {
+      "id": "O-02",
+      "by": "opus",
+      "text": "肯定的 espérer 或 promettre 可引出将来时从句"
+    },
+    {
+      "id": "F-40",
+      "by": "fable",
+      "text": "-rai / -rons ↔ -rais / -rions"
+    },
+    {
+      "id": "F-41",
+      "by": "fable",
+      "text": "确定承诺用将来时，不误加条件式的 s"
+    },
+    {
+      "id": "F-42",
+      "by": "fable",
+      "text": "主句过去时的转述里将来改条件式"
+    },
+    {
+      "id": "A-05",
+      "by": "astra",
+      "text": "主句过去时的转述里将来改条件式"
+    },
+    {
+      "id": "F-44",
+      "by": "fable",
+      "text": "prévoirai、pourvoira"
+    },
+    {
+      "id": "F-45",
+      "by": "fable",
+      "text": "espérerai / espèrerai 两种写法"
+    },
+    {
+      "id": "F-46",
+      "by": "fable",
+      "text": "将来时表叮嘱或规定"
+    },
+    {
+      "id": "F-47",
+      "by": "fable",
+      "text": "推测：ce sera le facteur"
+    },
+    {
+      "id": "A-07",
+      "by": "astra",
+      "text": "推测：ce sera le facteur"
+    },
+    {
+      "id": "F-48",
+      "by": "fable",
+      "text": "将来时可缓和请求、报出金额等日常表达"
+    },
+    {
+      "id": "F-49",
+      "by": "fable",
+      "text": "历史将来时"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "「绝不」措辞",
+      "positions": {
+        "fable": "去掉绝，不展开例外",
+        "astra": "须区分普通假设、间接疑问和让步，已有官方反例",
+        "opus": "同意去绝，même si 让步读到能认，F-19 不能一概禁止"
+      },
+      "ruling": "去「绝」，F-19 限定为条件义，让步 / 对比义立 R",
+      "reason": "假设、间接问句、让步各有不同的从句限制。",
+      "candidates": [
+        "F-16",
+        "F-19",
+        "A-03",
+        "O-06"
+      ],
+      "items": [
+        "si-no-futur-conditional-error",
+        "si-no-futur-conditional-markers",
+        "si-no-futur-concessive-si"
+      ]
+    },
+    {
+      "id": "D2",
+      "topic": "cueillir 升层",
+      "positions": {
+        "fable": "detail，R",
+        "opus": "B2 信函高频，升 advanced 并立错卡"
+      },
+      "ruling": "升层，F-43 改 M",
+      "reason": "书信接待用语经常用到 accueillir。",
+      "candidates": [
+        "F-43",
+        "O-05"
+      ],
+      "items": [
+        "cueillir-er-stem-er-stem",
+        "cueillir-er-stem-accueillir"
+      ]
+    },
+    {
+      "id": "D3",
+      "topic": "quand 两张卡的语体",
+      "positions": {
+        "fable": "错句",
+        "astra": "保留三元组，写明是规范书面要求"
+      },
+      "ruling": "采纳 A",
+      "reason": "考试目标是规范书面语，口语的现在时另作说明。",
+      "candidates": [
+        "F-36",
+        "F-37"
+      ],
+      "items": [
+        "quand-futur-quand-error",
+        "quand-futur-des-que-error"
+      ]
+    },
+    {
+      "id": "D4",
+      "topic": "J'irai 省 y 的强度",
+      "positions": {
+        "opus": "M，blocker",
+        "fable": "初稿未列此条"
+      },
+      "ruling": "M，挂 irreg-stems-core，主讲 y-en#y-aller-fut-cond",
+      "reason": "避免地点代词在 irai 前重复出现。",
+      "candidates": [
+        "O-04"
+      ],
+      "items": [
+        "irreg-stems-core-omit-y"
+      ]
+    },
+    {
+      "id": "D5",
+      "topic": "过去视角的将来",
+      "positions": {
+        "fable": "R",
+        "astra": "M"
+      },
+      "ruling": "M（B1 主动用法）",
+      "reason": "转述中过去视角的将来是主动表达要求。",
+      "candidates": [
+        "F-42",
+        "A-05"
+      ],
+      "items": [
+        "futur-vs-cond-reported-future"
+      ]
+    },
+    {
+      "id": "D6",
+      "topic": "先将来时",
+      "positions": {
+        "fable": "R",
+        "astra": "M"
+      },
+      "ruling": "R（主讲 futur-anterieur）",
+      "reason": "完成先后在先将来时点系统讲解。",
+      "candidates": [
+        "F-39",
+        "A-04"
+      ],
+      "items": [
+        "quand-futur-anterior"
+      ]
+    },
+    {
+      "id": "D7",
+      "topic": "esperer-futur 新规则",
+      "positions": {
+        "opus": "新 advanced 规则",
+        "fable": "初稿进阶层只有 5 条，请两方补提"
+      },
+      "ruling": "采纳并立卡 10",
+      "reason": "希望和承诺的补语是常用的将来时环境。",
+      "candidates": [
+        "O-02"
+      ],
+      "items": [
+        "esperer-futur-indicative",
+        "esperer-futur-subjunctive-error"
+      ]
+    },
+    {
+      "id": "D8",
+      "topic": "Je fairai、Il fallera、Je prenderai 的真实性",
+      "positions": {
+        "fable": "把握较低",
+        "astra": "可用作教学反例，不称高频实测",
+        "opus": "真实可用"
+      },
+      "ruling": "保留",
+      "reason": "这些错形能检验词干选择，不声称来自频率调查。",
+      "candidates": [
+        "F-03",
+        "F-08",
+        "F-32"
+      ],
+      "items": [
+        "futur-regular-prendre",
+        "irreg-stems-core-faire",
+        "other-irreg-stems-falloir"
+      ]
+    }
+  ]
+}
