@@ -26,14 +26,15 @@
 
 **Tier 2（按 lane 分线实现与返工）与 Tier 3（避开自审的双审）**
 
-| lane | 首次实现 + 第 1–2 轮返工 | 第 3 轮返工起 | T3 审查：首轮及第 1–2 轮返工后 | T3 审查：Fable 接手返工后 |
+| lane | 首次实现 + 第 1–2 轮返工 | 第 3 轮返工起 | T3 审查（全部轮次） | T3 分诊 |
 | --- | --- | --- | --- | --- |
-| `frontend_hard` | Opus 5.5 | Fable | Astra ∥ Fable | Astra ∥ Neon |
-| `backend_hard` | Astra | Fable | Opus 5.5 ∥ Fable | Opus 5.5 ∥ Neon |
-| `routine` | Neon | Fable | Astra ∥ Fable | Astra ∥ Opus 5.5 |
-| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | —— | Astra ∥ Opus 5.5 | —— |
+| `frontend_hard` | Opus 5.5 | Fable | Astra ∥ Neon | Opus 5.5 |
+| `backend_hard` | Astra | Fable | Opus 5.5 ∥ Neon | Opus 5.5 |
+| `routine` | Neon | Fable | Opus 5.5 ∥ Astra | Opus 5.5 |
+| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | —— | Astra ∥ Opus 5.5 | Opus 5.5 |
 
-- 每轮 T3 双审之后由 Fable 分诊（通过 / 返工 / 退回 T1 重新定案）。自动返工最多 4 轮（本线原模型 2 轮 + Fable 2 轮；`complex` 线 Fable 3 轮），再被打回时打开 loop-limit 人工闸门；退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
+- Fable 只负责出方案（`t1_draft`、`t1_finalize_plan`）、`complex` 线编码与返工、以及前三条线第 3 轮起的升级返工，不参与 T3 审查与分诊；Fable 接手返工后审查组合不变。
+- 每轮 T3 双审之后由 Opus 5.5 分诊（通过 / 返工 / 退回 T1 重新定案）。自动返工最多 4 轮（本线原模型 2 轮 + Fable 2 轮；`complex` 线 Fable 3 轮），再被打回时打开 loop-limit 人工闸门；退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
 - T2 之后由 `t2_shortcut_scan` 脚本机械扫描 diff 里的绕过式写法。
 
 **通用条款**
