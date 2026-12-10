@@ -88,7 +88,7 @@ export const SOCIAL_TOPICS = [
     summary: "把电话里商定的内容写成正式确认邮件（附件、要点、结尾套语），对方迟迟未回复时礼貌跟进，打通从口头商定到书面确认的收尾。",
     tips: [
       "邮件结构：称呼 Madame, Monsieur, → 回顾电话 Suite à notre conversation téléphonique… → 确认要点 → 结尾套语。",
-      "正式结尾：Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées. 较轻的：Bien cordialement。",
+      "正式结尾：Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées. 较轻的：Bien cordialement。",
       "催复要礼貌：Je me permets de revenir vers vous concernant…",
     ],
     dialogue: [

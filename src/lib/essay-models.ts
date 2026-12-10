@@ -75,7 +75,7 @@ export const ESSAY_MODELS: StaticEssayModel[] = [
         zhNote: "提出具体、可执行的方案（免费换新或 10 天内全额退款），并用条件式 « je me verrais contraint(e) de » 温和而坚定地表达后续维权保留。",
       },
       {
-        fr: "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\nCamille Laurent",
+        fr: "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.\n\nCamille Laurent",
         technique: "正式落款（禁用 Cordialement）",
         zhNote: "将维权声明留在正文中，结尾段单独使用完整正式落款套语，版式更地道。",
       },
@@ -120,7 +120,7 @@ export const ESSAY_MODELS: StaticEssayModel[] = [
         zhNote: "用条件式 « représenterait » 体现谦逊与期待，突出中法双语与跨文化沟通能力对旅行社业务的具体价值。",
       },
       {
-        fr: "Je reste à votre disposition pour tout entretien que vous jugerez utile, au cours duquel je pourrai vous exposer plus en détail mes motivations. Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\nLin Wei",
+        fr: "Je reste à votre disposition pour tout entretien que vous jugerez utile, au cours duquel je pourrai vous exposer plus en détail mes motivations. Veuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nLin Wei",
         technique: "请求面试 + 完整敬语落款",
         zhNote: "用 « tout entretien que vous jugerez utile » 与关系从句 « au cours duquel » 优雅衔接面试邀约，保持全篇尊称 « vous » 与最高级正式敬语。",
       },
@@ -305,7 +305,7 @@ export const ESSAY_MODELS: StaticEssayModel[] = [
         zhNote: "三层递进反驳「一刀切全免费」：财政挤占风险、游客红利外溢、以及仅仅免费并不能解决文化参与鸿沟。",
       },
       {
-        fr: "C'est pourquoi il serait plus juste d'instaurer une gratuité ciblée, réservée aux habitants de la commune, aux jeunes de moins de vingt-six ans, aux étudiants et aux demandeurs d'emploi, tout en maintenant un billet modéré pour les visiteurs extérieurs. On concilierait ainsi justice sociale et responsabilité budgétaire.\n\nVeuillez agréer, Madame, Monsieur, l'expression de mes salutations respectueuses.\n\nSophie Mercier",
+        fr: "C'est pourquoi il serait plus juste d'instaurer une gratuité ciblée, réservée aux habitants de la commune, aux jeunes de moins de vingt-six ans, aux étudiants et aux demandeurs d'emploi, tout en maintenant un billet modéré pour les visiteurs extérieurs. On concilierait ainsi justice sociale et responsabilité budgétaire.\n\nVeuillez agréer, Madame, Monsieur, mes salutations respectueuses.\n\nSophie Mercier",
         technique: "精准分级定价方案 + 双赢结论 + 正式落款",
         zhNote: "提出对本地居民、26 岁以下青年、学生和求职者定向免费，对外地游客保留适度票价，兼顾社会公平与财政可持续性。",
       },

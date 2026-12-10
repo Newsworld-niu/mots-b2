@@ -128,7 +128,7 @@ export const ESSAY_TASKS: EssayTask[] = [
       { zh: "为什么写信", fr: "Votre annonce parue sur… a retenu toute mon attention." },
       { zh: "我是谁、做过什么", fr: "Titulaire d'un diplôme de…, j'ai travaillé pendant… en tant que…" },
       { zh: "我能带来什么", fr: "Ma connaissance du chinois et du français me permettrait de…" },
-      { zh: "请求面试和结尾", fr: "Je me tiens à votre disposition pour un entretien. Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées." },
+      { zh: "请求面试和结尾", fr: "Je me tiens à votre disposition pour un entretien. Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées." },
     ],
     phrases: [
       ["Je souhaite vous proposer ma candidature pour…", "我想应聘……"],
@@ -572,7 +572,7 @@ export const LETTER_TEMPLATE: { part: string; fr: string; tip?: string }[] = [
   { part: "时间地点（右上）", fr: "Lyon, le 15 mai 2026" },
   { part: "事由（Objet）", fr: "Objet : Demande de… / Protestation concernant…", tip: "简短名词短语，不加句号" },
   { part: "称呼（Appellation）", fr: "Madame, Monsieur,（或 Monsieur le Maire,）", tip: "后接逗号，另起一行首字母大写" },
-  { part: "正文结尾与落款（Formule de politesse）", fr: "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.", tip: "正式信件忌用 Cordialement / Bien à vous" },
+  { part: "正文结尾与落款（Formule de politesse）", fr: "Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.", tip: "正式信件忌用 Cordialement / Bien à vous" },
   { part: "署名（右下）", fr: "Prénom Nom" },
 ];
 
