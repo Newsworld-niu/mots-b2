@@ -4233,9 +4233,25 @@ test("syntax-1 tables vs conj.json & Lexique383: passif-autres both tables cell 
   });
 });
 
-test("syntax-1 tables vs conj.json, contraction, relatifs-composes & Lexique383: interrogation all 3 tables cell by cell", () => {
+test("syntax-1 tables vs conj.json, contraction, relatifs-composes & Lexique383: interrogation all 4 tables cell by cell", () => {
   const p = pointOf("interrogation");
-  assert.equal(p.tables!.length, 3);
+  assert.equal(p.tables!.length, 4);
+  const noun = p.tables!.find(t => t.title === "名词主语倒装：复合还是简单")!;
+  assert.equal(noun.tag, "int-inv-noun-complex");
+  assert.deepEqual(noun.headers, ["情形", "强度", "例句", "说明"]);
+  assert.deepEqual(noun.rows, [
+    ["是非问、原因问、动词后带直宾名词","必须复合倒装","Paul {v:vient-il} ? · Pourquoi Léa {v:part-elle} ? · Où Marie {v:a-t-elle} acheté ce livre ?","用代词复指前面的名词"],
+    ["系词后仍有描述成分，或动词带间宾、状语","推荐复合倒装","Quand le musée {v:sera-t-il} ouvert ?","复指有助于避免修饰关系不清"],
+    ["où 等后不带补足语","两者皆可（简单倒装更自然）","Où {v:habite} ton frère ?","名词也可留在动词前再用代词复指"],
+    ["que 作宾语或疑问词表示身份、性质","只能简单倒装","Que {v:fait} Paul ? · Qui {v:sont} ces gens ?","动词随真正的主语变化"],
+    ["疑问成分作主语","不倒装","Quel train {v:dessert} Lyon ?","车次是 dessert 的主语"],
+    ["把握不准","改用 est-ce que","Où {k:est-ce que} ton frère habite ?","名词留在动词前即可"],
+  ]);
+  const verbs = extractMarkedVerbs(noun.rows[0][2]);
+  assert.equal(verbs.length, 3);
+  assertInversionT(conjByInf("venir").f.pres[2], "il", verbs[0], "Paul vient-il");
+  assertInversionT(conjByInf("partir").f.pres[2], "elle", verbs[1], "Léa part-elle");
+  assertInversionT(conjByInf("avoir").f.pres[2], "elle", verbs[2], "Marie a-t-elle");
 
   // T0: Quickref (5x3)
   const qr = p.tables!.find((t) => t.role === "quickref" && t.title === "问人、问物的疑问代词速查表")!;
@@ -4493,6 +4509,21 @@ test("syntax-1 quality guards: absolute wording whitelist, no raw ** or ①-⑩,
     "passif must not put grammatical par + tonic pronoun in pitfalls[].wrong",
   );
   const INT_QUESTION_ERROR_MARKER = /-(?:je|tu|il|elle|on|nous|vous|ils|elles)\b|\bqu'est-ce que\s+(?:se\b|s['’])|\bque\s*\?$/i;
+  const INT_REVIEWED_NOUN_ERRORS = [
+    ["Vient Paul ?", "Paul {v:vient-il} ?", "int-inv-noun-complex"],
+    ["Où a acheté Marie ce livre ?", "Où Marie {v:a-t-elle} acheté ce livre ?", "int-inv-noun-complex"],
+    ["Où est Paul allé ?", "Où {v:est} allé Paul ? / Où Paul {v:est-il} allé ?", "int-inv-noun-simple"],
+    ["Qui est ces gens ?", "{c:Qui} {v:sont} ces gens ?", "int-que-vs-qui-noun-inv"],
+    ["Qui est-ce que tu parles avec ?", "{p:Avec} {c:qui} est-ce que tu parles ? / Tu parles {p:avec} {c:qui} ?", "int-prep-and-quoi"],
+    ["Est-ce que il vient ce soir ?", "{k:Est-ce qu'}il vient ce soir ?", "int-three-registers"],
+    ["Que tu fais ce soir ?", "{c:Que} {v:fais-tu} ce soir ? / {c:Qu'est-ce que} tu fais ce soir ?", "int-qui-que-quoi"],
+  ] as const;
+  const reviewed = (pf: {wrong: string; right: string; tag?: string}, [wrong,right,tag]: typeof INT_REVIEWED_NOUN_ERRORS[number]) =>
+    pf.wrong === wrong && pf.right === right && pf.tag === tag;
+  for (const entry of INT_REVIEWED_NOUN_ERRORS) {
+    assert.ok(!INT_QUESTION_ERROR_MARKER.test(entry[0]), `redundant exception: ${entry[0]}`);
+    assert.ok(pointOf("interrogation").pitfalls?.some(pf => reviewed(pf,entry)), `stale reviewed triple: ${entry[0]}`);
+  }
   for (const pf of pointOf("interrogation").pitfalls ?? []) {
     assert.ok(
       !/升调|语调问句|口语问句/.test(pf.why),
@@ -4500,7 +4531,7 @@ test("syntax-1 quality guards: absolute wording whitelist, no raw ** or ①-⑩,
     );
     if (pf.wrong.trim().endsWith("?")) {
       assert.ok(
-        INT_QUESTION_ERROR_MARKER.test(pf.wrong),
+        INT_QUESTION_ERROR_MARKER.test(pf.wrong) || INT_REVIEWED_NOUN_ERRORS.some(entry => reviewed(pf, entry)),
         `interrogation pitfall question must carry an actual syntax error marker, not a valid rising-intonation question: ${pf.wrong}`,
       );
     }
@@ -5079,7 +5110,7 @@ test("syntax-2 quality guards: zero absolute wording, no ** or ①-⑩ or litera
     ri.drills.find((d) => d.s === "Madame, je vous prie de bien vouloir trouver ci-joint mon curriculum vitae.")?.g,
     "ri-formal-letter-formulas",
   );
-  assert.equal(ri.drills.filter((d) => d.g === "ri-formal-letter-formulas").length, 4);
+  assert.equal(ri.drills.filter((d) => d.g === "ri-formal-letter-formulas").length, 6);
   assert.equal(ri.drills.filter((d) => d.g === "ri-literary-tense-a-peine").length, 1);
 
   // Verify ALL 34 Batch 7 tag references in grammar-discourse.ts (25) and grammar-sprint.ts (9)

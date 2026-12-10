@@ -131,7 +131,8 @@ test("baseline: without the derived lead + sections, grammar.json and grammar-me
 
 test("proof A: every derived rule gives its text back, leaf by leaf, with typography only between leaves", () => {
   // 263 before tiered rewrites: +17 for present (4→21), +48 for tense-a batch (16→64), +54 for tense-b1 batch (18→72), +58 for tense-b2 batch (28→86), +72 for determiner batch (33→105), +83 for pronoun batch (34→117), +53 for syntax-1 batch (30→83), +31 for syntax-2 batch (21→52), +61 for preposition batch (37→98), +59 for clause batch (42→101) = 799
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 799);
+  // Coverage pilots add nine interrogation and nine registre-inversion rules.
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 817);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);

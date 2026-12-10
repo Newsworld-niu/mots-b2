@@ -1,0 +1,3163 @@
+{
+  "point": "registre-inversion",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "adv-inv-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "peut-être、sans doute 在句首不接 que 时书面常用倒装。",
+      "cue": "放在句首且不带 que 时",
+      "examples": [
+        "{k:Peut-être} {v:viendra-t-il} nous voir ce week-end."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être viendra-t-il nous voir ce week-end."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "主语倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        }
+      ],
+      "from": [
+        "F-R01",
+        "A-65"
+      ],
+      "cross": {
+        "topic": "adverb-fronted-inversion",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-adverb-inv-basic"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-front-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adv-no-inv-alternatives",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "不倒装时可用 peut-être que，或把副词放回动词后。",
+      "cue": "移到动词后",
+      "examples": [
+        "Il a sans doute raison. / Sans aucun doute, il a raison."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être le train arrivera-t-il à midi."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "主语倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        }
+      ],
+      "from": [
+        "F-R02"
+      ]
+    },
+    {
+      "id": "adv-que-xor-inversion",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "peut-être que 与主语倒装不能叠用。",
+      "cue": "不可叠用",
+      "examples": [
+        "{k:Peut-être qu'}il {v:viendra} demain, mais rien n'est sûr."
+      ],
+      "wrong": [
+        "Peut-être qu'il arrivera-t-il en retard."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être qu'il arrivera-t-il en retard."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R03"
+      ]
+    },
+    {
+      "id": "adv-spoken-no-inversion",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "口语里可听到句首 peut-être 后用正序。",
+      "cue": "口头叙述",
+      "examples": [
+        "Sans doute qu'il est parti. / Peut-être il est déjà loin."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "主语倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        }
+      ],
+      "from": [
+        "F-R04"
+      ]
+    },
+    {
+      "id": "peut-etre-que-mood",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "peut-être que 后用直陈式或条件式，不用虚拟式。",
+      "cue": "直陈式或条件式",
+      "examples": [
+        "{k:Peut-être qu'}il {v:viendra} demain, mais rien n'est sûr.",
+        "Peut-être qu'il faudrait attendre."
+      ],
+      "wrong": [
+        "Peut-être qu'il vienne demain."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être qu'il vienne demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R05"
+      ],
+      "cross": {
+        "topic": "peut-etre-que-mood",
+        "owner": {
+          "point": "modaux",
+          "rule": "il-se-peut-que"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-adverb-inv-basic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sans-doute-vs-aucun",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "sans doute 表推测；sans aucun doute 表确信，通常不倒装。",
+      "cue": "确信",
+      "examples": [
+        "Il a sans doute raison. / Sans aucun doute, il a raison."
+      ],
+      "drills": [
+        {
+          "s": "Sans aucun doute, il a raison."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R06"
+      ]
+    },
+    {
+      "id": "adv-head-position",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "同一个副词在句首与动词后对语序的影响不同。",
+      "cue": "把副词移到动词后",
+      "examples": [
+        "Il a sans doute raison. / Sans aucun doute, il a raison."
+      ],
+      "drills": [
+        {
+          "s": "Il a sans doute raison."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R07"
+      ]
+    },
+    {
+      "id": "adv-inv-ce-on-il",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "on、无人称 il 可在句首副词后与动词倒装；ce 限与 être 连用（Peut-être est-ce…）。",
+      "cue": "无人称",
+      "examples": [
+        "Peut-être est-ce possible. / Peut-être pourra-t-on venir."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être est-ce une erreur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R08"
+      ]
+    },
+    {
+      "id": "sans-doute-que-spoken",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "sans doute que 后用陈述语序，较偏口语。",
+      "cue": "口语非正式",
+      "examples": [
+        "Sans doute qu'il est parti. / Peut-être il est déjà loin."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-11"
+      ]
+    },
+    {
+      "id": "formal-statement-period",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-adverb-inv-basic",
+      "claim": "书面陈述句也可倒装，句末用句号。",
+      "cue": "句号收尾",
+      "examples": [
+        "{k:Peut-être} {v:viendra-t-il} nous voir ce week-end."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être viendront-ils demain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-68"
+      ]
+    },
+    {
+      "id": "aussi-therefore",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-aussi-therefore",
+      "claim": "因果连接词 aussi 在正式书面语中常配倒装。",
+      "cue": "分句开头",
+      "examples": [
+        "Le train était annulé ; {k:aussi} {v:avons-nous} pris un taxi."
+      ],
+      "wrong": [
+        "Il pleuvait ; aussi nous avons pris un parapluie."
+      ],
+      "drills": [
+        {
+          "s": "La salle était trop petite ; aussi nous avons déplacé la conférence."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R09",
+        "A-67"
+      ],
+      "cross": {
+        "topic": "aussi-therefore",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-aussi-therefore"
+        },
+        "peers": [
+          {
+            "point": "cause-consequence",
+            "rule": "cc-dou-aussi-inv"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aussi-also-position",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ri-aussi-therefore",
+      "claim": "追加信息时把 aussi 放在动词后，明确表达「也」。",
+      "cue": "放在动词后",
+      "examples": [
+        "Il parle aussi espagnol. / Il est aussi patient que Léa."
+      ],
+      "drills": [
+        {
+          "s": "Il parle aussi espagnol."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R10",
+        "A-67"
+      ]
+    },
+    {
+      "id": "aussi-comma",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ri-aussi-therefore",
+      "claim": "句首 aussi 后的逗号并非判断词义或语序的充分条件。",
+      "cue": "有没有逗号不能单独决定词义",
+      "examples": [
+        "Aussi, dans cette petite commune, les élus ont préféré attendre."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R11"
+      ]
+    },
+    {
+      "id": "aussi-comparative",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ri-aussi-therefore",
+      "claim": "aussi 加形容词与 que 构成比较，不要求倒装。",
+      "cue": "同级比较",
+      "examples": [
+        "Il parle aussi espagnol. / Il est aussi patient que Léa."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-12"
+      ]
+    },
+    {
+      "id": "adv-noun-complex",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-compound-inversion",
+      "claim": "句首 peut-être 后用名词主语时，倒装须有复指代词。",
+      "cue": "复指",
+      "examples": [
+        "Peut-être Paul viendra-t-il avec nous. / Peut-être le ministre a-t-il mal évalué la situation."
+      ],
+      "wrong": [
+        "Peut-être viendra Paul avec nous."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être viendra Paul avec nous."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R12",
+        "A-66"
+      ],
+      "cross": {
+        "topic": "noun-complex-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-noun-complex"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-compound-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adv-compound-aux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-compound-inversion",
+      "claim": "复合时态倒装助动词，过去分词仍在后面。",
+      "cue": "过去分词留在后面",
+      "examples": [
+        "{k:Aussi} les résultats {v:ont-ils} dépassé les attentes."
+      ],
+      "drills": [
+        {
+          "s": "Aussi les résultats ont-ils dépassé toutes les attentes."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R13"
+      ],
+      "cross": {
+        "topic": "compound-tense-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-compound-neg"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-compound-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adv-t-euphonic",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-t-euphonique",
+      "claim": "补音 t 两侧用连字符；词尾 t 或 d 后不再补 t。",
+      "cue": "两侧用连字符",
+      "examples": [
+        "{k:Peut-être} {v:arrivera-t-elle} en retard à cause des grèves."
+      ],
+      "wrong": [
+        "Sans doute cette décision sera-elle contestée."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être viendra-il avec sa sœur."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R14"
+      ],
+      "cross": {
+        "topic": "t-euphonique",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-t-euphonique"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-t-euphonique"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adv-t-no-apostrophe",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-t-euphonique",
+      "claim": "补音 t 不用撇号与 il 相连。",
+      "cue": "不写撇号",
+      "examples": [
+        "{k:Peut-être} {v:arrivera-t-elle} en retard à cause des grèves."
+      ],
+      "wrong": [
+        "a-t'il"
+      ],
+      "drills": [
+        {
+          "s": "Sans doute a-t-il raison sur ce point."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R14"
+      ]
+    },
+    {
+      "id": "adv-inv-neg-clitics",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-inv-neg-clitics",
+      "claim": "否定与弱代词围绕倒装动词时，ne 在前、pas 在倒装主语后。",
+      "cue": "弱宾语代词",
+      "examples": [
+        "Peut-être ne l'a-t-il pas vu."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être ne l'a-t-il pas vu."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R15",
+        "A-73"
+      ],
+      "cross": {
+        "topic": "inversion-neg-clitics",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-compound-neg"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-inv-neg-clitics"
+          }
+        ]
+      }
+    },
+    {
+      "id": "adv-inv-pronominal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-inv-neg-clitics",
+      "claim": "代动词的自反代词留在倒装助动词之前。",
+      "cue": "自反代词",
+      "examples": [
+        "Sans doute s'est-elle trompée."
+      ],
+      "drills": [
+        {
+          "s": "Sans doute s'est-elle trompée de train."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R15",
+        "A-74"
+      ]
+    },
+    {
+      "id": "a-peine-inversion",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-a-peine-que",
+      "claim": "à peine 引出倒装分句，que 引出紧随的事件。",
+      "cue": "紧接着发生",
+      "examples": [
+        "{k:À peine} {v:était-il} arrivé {k:que} le téléphone a sonné."
+      ],
+      "drills": [
+        {
+          "s": "À peine était-il arrivé que le téléphone a sonné."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R17",
+        "A-69"
+      ]
+    },
+    {
+      "id": "a-peine-tenses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-a-peine-que",
+      "claim": "愈过去时可标记先完成的动作。",
+      "cue": "先时性",
+      "examples": [
+        "{k:À peine} les invités {v:étaient-ils} partis {k:que} l'orage a éclaté."
+      ],
+      "drills": [
+        {
+          "s": "À peine les invités étaient-ils partis que l'orage éclata."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R18"
+      ]
+    },
+    {
+      "id": "a-peine-no-inv",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-a-peine-que",
+      "claim": "也可以保留陈述语序，把 à peine 放回助动词后。",
+      "cue": "放回助动词",
+      "examples": [
+        "Elle était à peine arrivée que le téléphone a sonné."
+      ],
+      "drills": [
+        {
+          "s": "À peine était-il arrivé que l'orage a éclaté."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R19"
+      ]
+    },
+    {
+      "id": "a-peine-participle",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-a-peine-que",
+      "claim": "à peine 加过去分词可省去重复的主语，分词与主句主语配合。",
+      "cue": "施事相同",
+      "examples": [
+        "À peine arrivée, Léa a ouvert son courrier."
+      ],
+      "drills": [
+        {
+          "s": "À peine arrivée, Léa a appelé sa mère."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R19",
+        "A-86"
+      ]
+    },
+    {
+      "id": "a-peine-degree",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ri-a-peine-que",
+      "claim": "à peine 修饰动作的程度时不必引出 que 从句。",
+      "cue": "表程度",
+      "examples": [
+        "Elle a à peine dormi."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R20",
+        "A-69"
+      ]
+    },
+    {
+      "id": "encore-faut-il",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-toujours-encore",
+      "claim": "encore faut-il 可接不定式或 que 加虚拟式表示必要前提。",
+      "cue": "前提",
+      "examples": [
+        "Ce plan semble solide ; {k:encore faut-il que} les élus l'{v:approuvent}."
+      ],
+      "drills": [
+        {
+          "s": "Ce plan semble solide ; encore faut-il que les élus l'approuvent."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R21",
+        "A-70"
+      ]
+    },
+    {
+      "id": "toujours-est-il",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-toujours-encore",
+      "claim": "toujours est-il que 接直陈式，回到可确认的事实。",
+      "cue": "确定事实",
+      "examples": [
+        "Les causes restent floues ; {k:toujours est-il que} le financement {v:reste} incertain."
+      ],
+      "drills": [
+        {
+          "s": "Le projet a été validé. Toujours est-il que le financement reste incertain."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R22",
+        "A-70"
+      ]
+    },
+    {
+      "id": "essay-openers",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-toujours-encore",
+      "claim": "Force est de constater 引出事实，Reste à savoir si 提出待解问题。",
+      "cue": "不得不承认",
+      "examples": [
+        "Force est de constater que les prix montent. / Reste à savoir si la hausse durera."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R47",
+        "A-98"
+      ]
+    },
+    {
+      "id": "optional-inv",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-optional-inv-adverbs",
+      "claim": "ainsi、du moins 等后可以倒装，也可用普通语序。",
+      "cue": "书面感",
+      "examples": [
+        "Ainsi, on a pu réduire les coûts."
+      ],
+      "drills": [
+        {
+          "s": "Ainsi, on a pu réduire les coûts de moitié."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R23",
+        "A-71"
+      ]
+    },
+    {
+      "id": "ainsi-simple-inv",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-optional-inv-adverbs",
+      "claim": "Ainsi 后可见短不及物动词配后置名词主语。",
+      "cue": "简单名词倒装",
+      "examples": [
+        "{k:Ainsi} {v:s'achève} cette première phase de travaux."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R24",
+        "A-72"
+      ]
+    },
+    {
+      "id": "incise-inversion",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-incise-inversion",
+      "claim": "引语后用代词标明说话人时，书面插入句作倒装。",
+      "cue": "书面引语",
+      "examples": [
+        "« Je viendrai demain », a-t-il dit."
+      ],
+      "wrong": [
+        "« Je viendrai demain », il a dit."
+      ],
+      "drills": [
+        {
+          "s": "« Je viendrai demain », il a dit."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "引语插入句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：引语插入句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R26",
+        "A-78"
+      ]
+    },
+    {
+      "id": "incise-noun-simple",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-incise-inversion",
+      "claim": "名词说话人放在整个引语动词组之后。",
+      "cue": "名词点明说话人",
+      "examples": [
+        "« Nous ouvrirons lundi », a déclaré le maire."
+      ],
+      "drills": [
+        {
+          "s": "« La mairie ouvrira lundi », a déclaré le maire."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "引语插入句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：引语插入句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R26",
+        "A-78"
+      ]
+    },
+    {
+      "id": "quote-after-main",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ri-incise-inversion",
+      "claim": "先说明说话人再用冒号引出引语时，主句保持正序。",
+      "cue": "冒号",
+      "examples": [
+        "Léa dit : « Entrez ! »"
+      ],
+      "drills": [
+        {
+          "s": "Léa dit : « Entrez ! »"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "引语插入句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：引语插入句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "A-79"
+      ]
+    },
+    {
+      "id": "comme-le-montre",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-comme-inversion",
+      "claim": "说明图表时可用 comme le montre 加名词，也可用主语在前的语序。",
+      "cue": "引证图表",
+      "examples": [
+        "Comme le montre ce tableau, les ventes progressent. / Comme ce tableau l'indique, les ventes progressent."
+      ],
+      "drills": [
+        {
+          "s": "Comme ce tableau l'indique, les ventes progressent."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R27",
+        "A-80"
+      ]
+    },
+    {
+      "id": "register-levels",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "按关系与场合区分 familier、courant、soutenu。",
+      "cue": "三个语体层级",
+      "examples": [
+        "Du coup, ça ne marche pas. / Par conséquent, cela ne fonctionne pas."
+      ],
+      "drills": [
+        {
+          "s": "Monsieur le Directeur, ça serait super si vous pouviez m'accorder un entretien."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R32"
+      ],
+      "cross": {
+        "topic": "register-levels",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-register-upgrade"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-three-registers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "register-no-mixing",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "正式书信应避免同一句混用不协调的语体。",
+      "cue": "语体混杂",
+      "examples": [
+        "Du coup, ça ne marche pas. / Par conséquent, cela ne fonctionne pas."
+      ],
+      "wrong": [
+        "Monsieur le Directeur, ça serait super si vous pouviez m'accorder un entretien."
+      ],
+      "drills": [
+        {
+          "s": "Monsieur le Directeur, ça serait super si vous pouviez m'accorder un entretien."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R32",
+        "A-97"
+      ]
+    },
+    {
+      "id": "formal-question",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "正式询问可改用 quelle est 或间接询问。",
+      "cue": "正式疑问",
+      "examples": [
+        "Quel est le montant des frais ? / Je souhaiterais connaître le montant des frais."
+      ],
+      "drills": [
+        {
+          "s": "Pourriez-vous m'indiquer c'est quoi la procédure à suivre ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R31"
+      ],
+      "cross": {
+        "topic": "question-registers",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-three-registers"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-register-upgrade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "register-keep-ne",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "正式写作保留否定结构中的 ne。",
+      "cue": "否定补全",
+      "examples": [
+        "Par ailleurs, {c:cela} {k:ne} me semble {k:pas} pertinent."
+      ],
+      "drills": [
+        {
+          "s": "Ça me paraît pas utile."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R33",
+        "A-88"
+      ],
+      "cross": {
+        "topic": "register-keep-ne",
+        "owner": {
+          "point": "negation-nuances",
+          "rule": "nn-register-ne"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-register-upgrade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "register-cela",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "正式书面常用 cela 表示口头的 ça。",
+      "cue": "正式指示",
+      "examples": [
+        "Du coup, ça ne marche pas. / Par conséquent, cela ne fonctionne pas."
+      ],
+      "drills": [
+        {
+          "s": "Ça me paraît pas utile."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R34",
+        "A-89"
+      ]
+    },
+    {
+      "id": "register-connectors",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "正式论述可用 par conséquent、par ailleurs 等明确逻辑关系。",
+      "cue": "连接词",
+      "examples": [
+        "Du coup, ça ne marche pas. / Par conséquent, cela ne fonctionne pas."
+      ],
+      "drills": [
+        {
+          "s": "Dans une dissertation : Par ailleurs, il faut reconnaître que cette loi a eu des effets positifs."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R37",
+        "A-90"
+      ]
+    },
+    {
+      "id": "polite-conditional",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "正式请求可用条件式，reconnaissant 随写信人配合。",
+      "cue": "礼貌条件式",
+      "examples": [
+        "Je vous saurais gré de bien vouloir me répondre. / Je vous serais reconnaissante de me répondre."
+      ],
+      "drills": [
+        {
+          "s": "Je vous serais reconnaissante de me répondre."
+        },
+        {
+          "s": "Madame, je souhaiterais vous rencontrer. Pourriez-vous me recevoir la semaine prochaine ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R40",
+        "A-91",
+        "A-92"
+      ],
+      "cross": {
+        "topic": "polite-conditional",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-register-upgrade"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-three-registers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tu-vous-consistency",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "书信中的称呼和 tu、vous 须前后一致。",
+      "cue": "统一使用",
+      "examples": [
+        "Nous vous {v:serions} reconnaissants de bien vouloir nous transmettre ce document."
+      ],
+      "drills": [
+        {
+          "s": "Madame, je souhaiterais vous rencontrer. Pourriez-vous me recevoir la semaine prochaine ?"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R41",
+        "A-93"
+      ]
+    },
+    {
+      "id": "soutenu-markers",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ri-register-upgrade",
+      "claim": "文学时态、ne … guère 或不表否定的 ne 可提示较郑重的语体。",
+      "cue": "文学从句",
+      "examples": [
+        "Avant qu'il ne parte, elle lui remit la lettre."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R42",
+        "O-10",
+        "A-99"
+      ]
+    },
+    {
+      "id": "il-est-adj-de",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ri-register-upgrade",
+      "claim": "在正式陈述中可用 Il est 加形容词、de 和不定式。",
+      "cue": "正式书面推荐",
+      "examples": [
+        "Il est essentiel de préciser les délais. / Pourriez-vous préciser les délais ?"
+      ],
+      "drills": [
+        {
+          "s": "Il est essentiel de préciser la date."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-09"
+      ],
+      "cross": {
+        "topic": "il-est-adj-de",
+        "owner": {
+          "point": "impersonnel",
+          "rule": "imp-il-est-adj-de"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-register-upgrade"
+          }
+        ]
+      }
+    },
+    {
+      "id": "savoir-gre",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ri-register-upgrade",
+      "claim": "表示如蒙感激用 savoir gré，条件式是 saurais。",
+      "cue": "动词是 savoir",
+      "examples": [
+        "Je vous saurais gré de bien vouloir me répondre. / Je vous serais reconnaissante de me répondre."
+      ],
+      "wrong": [
+        "Je vous serais gré de bien vouloir me répondre."
+      ],
+      "drills": [
+        {
+          "s": "Je vous serais gré de bien vouloir me répondre."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "academie",
+          "title": "Dictionnaire de l’Académie française",
+          "topic": "savoir gré",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R43",
+        "A-95"
+      ]
+    },
+    {
+      "id": "on-nous-vs-generic",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-on-nous-impersonal",
+      "claim": "on 指含说话人在内的人群时可改 nous，泛指 on 可用于书面语。",
+      "cue": "泛指",
+      "examples": [
+        "On est allés au musée. / Nous sommes allés au musée.",
+        "On peut se demander si cette mesure suffira."
+      ],
+      "drills": [
+        {
+          "s": "On peut se demander si cette mesure suffira."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R35",
+        "A-87"
+      ]
+    },
+    {
+      "id": "impersonal-openers",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ri-on-nous-impersonal",
+      "claim": "il importe de 等表达可不点明施事。",
+      "cue": "无人称",
+      "examples": [
+        "Il importe de vérifier ces chiffres."
+      ],
+      "drills": [
+        {
+          "s": "Dans ce rapport, il importe de vérifier les chiffres."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R36"
+      ]
+    },
+    {
+      "id": "lexical-register",
+      "kind": "register",
+      "strength": "must",
+      "rule": "ri-lexical-register",
+      "claim": "正式文字按实际所指选用 domaine、sujet 等具体词。",
+      "cue": "口头泛称",
+      "examples": [
+        "Ce domaine de recherche évolue rapidement."
+      ],
+      "drills": [
+        {
+          "s": "Ce domaine de recherche évolue rapidement."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R38",
+        "A-89"
+      ]
+    },
+    {
+      "id": "spoken-contractions",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ri-lexical-register",
+      "claim": "转写口语时可见 y a 等省略形式。",
+      "cue": "口语缩略",
+      "examples": [
+        "Y a plein de trucs à étudier. / Il reste de nombreux sujets à étudier."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "cecr",
+          "title": "Cadre européen commun de référence pour les langues",
+          "topic": "B2 社会语言能力与语体适切性",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R39"
+      ]
+    },
+    {
+      "id": "je-inv-adverb-forms",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-je-inversion",
+      "claim": "句首副词后可见少数常用的 je 倒装。",
+      "cue": "高频单音节",
+      "examples": [
+        "Sans doute suis-je trop sévère avec eux. / Peut-être que je me suis trompé de salle."
+      ],
+      "drills": [
+        {
+          "s": "Sans doute suis-je trop sévère avec eux."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R16"
+      ],
+      "cross": {
+        "topic": "je-inversion",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-je-puis"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-je-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "je-inv-alternative",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-je-inversion",
+      "claim": "普通叙述可用 peut-être que je 避免直接倒装。",
+      "cue": "普通叙述推荐",
+      "examples": [
+        "Sans doute suis-je trop sévère avec eux. / Peut-être que je me suis trompé de salle."
+      ],
+      "drills": [
+        {
+          "s": "Peut-être que je me suis trompé de salle."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R16"
+      ]
+    },
+    {
+      "id": "a-peine-passe-anterieur",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-literary-tense-a-peine",
+      "claim": "文学叙事可用 à peine 加先过去时倒装搭配简单过去时。",
+      "cue": "先过去时",
+      "examples": [
+        "{k:À peine} {v:eut-elle} fini son discours {k:que} la salle se {v:leva}."
+      ],
+      "drills": [
+        {
+          "s": "À peine eut-elle fini son discours que la salle se leva."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R18",
+        "A-77"
+      ],
+      "cross": {
+        "topic": "a-peine-passe-anterieur",
+        "owner": {
+          "point": "passe-simple",
+          "rule": "ps-passe-anterieur"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-literary-tense-a-peine"
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter-saurions-gre",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "公函可用 Nous vous saurions gré de 委婉请求。",
+      "cue": "委婉致谢请求",
+      "examples": [
+        "Nous vous {v:saurions} gré de bien vouloir nous répondre rapidement."
+      ],
+      "drills": [
+        {
+          "s": "Nous vous saurions gré de bien vouloir nous répondre rapidement."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R43",
+        "A-95"
+      ]
+    },
+    {
+      "id": "letter-salutation-consistency",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "结尾敬语的称呼推荐呼应开头。",
+      "cue": "称呼与开头一致",
+      "examples": [
+        "Je vous {v:prie} d'agréer, Madame, mes salutations distinguées."
+      ],
+      "drills": [
+        {
+          "s": "Lettre commençant par « Madame la Directrice, » : Je vous prie d'agréer, Madame la Directrice, mes salutations distinguées."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R44",
+        "A-94"
+      ]
+    },
+    {
+      "id": "ci-joint",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "公函中可见 trouver ci-joint 引出附件。",
+      "cue": "附寄材料",
+      "examples": [
+        "Madame, je vous {v:prie} de bien vouloir trouver ci-joint mon curriculum vitae."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R45",
+        "A-96"
+      ]
+    },
+    {
+      "id": "closing-formulas",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "agréer 可直接接 mes salutations；expression de 可接 considération。",
+      "cue": "信末敬语",
+      "examples": [
+        "Je vous {v:prie} d'agréer, Madame, mes salutations distinguées.",
+        "Veuillez agréer, Monsieur, l'expression de ma considération distinguée."
+      ],
+      "drills": [
+        {
+          "s": "Dans une lettre formelle : Je vous prie d'agréer, Madame, mes salutations distinguées."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Formules de salutation dans la lettre",
+          "topic": "语体与公函",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22101/la-redaction-et-la-communication/redaction-administrative-et-commerciale/correspondance/lettre/formules-de-salutation-dans-la-lettre"
+        }
+      ],
+      "from": [
+        "F-R46"
+      ]
+    },
+    {
+      "id": "attribut-fronting",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-attribut-fronting",
+      "claim": "前置表语与后置名词主语性数一致。",
+      "cue": "表语放在句首",
+      "examples": [
+        "Telles sont nos conclusions.",
+        "Rares sont les villes qui offrent ce service."
+      ],
+      "drills": [
+        {
+          "s": "Telles sont nos conclusions."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R28",
+        "A-81"
+      ]
+    },
+    {
+      "id": "locative-fronting",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-fronted-adverbial-inversion",
+      "claim": "处所状语可前置，再用不及物动词引出名词主语。",
+      "cue": "先交代处所",
+      "examples": [
+        "Ici repose le fondateur du village."
+      ],
+      "drills": [
+        {
+          "s": "Ici repose le fondateur du village."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R29",
+        "A-82"
+      ]
+    },
+    {
+      "id": "passive-fronting",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-fronted-adverbial-inversion",
+      "claim": "被动谓语前置时，助动词、分词仍随名词主语配合。",
+      "cue": "被动谓语",
+      "examples": [
+        "Sont admises les personnes inscrites avant le 1er mars."
+      ],
+      "drills": [
+        {
+          "s": "Sont admises les personnes inscrites avant le 1er mars."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R29",
+        "A-83"
+      ]
+    },
+    {
+      "id": "optative-puisse",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-concessive-hypothetical-inv",
+      "claim": "Puisse-t-il 加不定式表达祝愿。",
+      "cue": "用虚拟式表达祝愿",
+      "examples": [
+        "Puisse-t-il réussir !"
+      ],
+      "drills": [
+        {
+          "s": "Puisse-t-il réussir !"
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R30",
+        "A-84"
+      ]
+    },
+    {
+      "id": "concessive-inversion",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-concessive-hypothetical-inv",
+      "claim": "让步倒装和 ne serait-ce que 可表示假设或退一步的限定。",
+      "cue": "让步假设",
+      "examples": [
+        "Fût-il seul, il continuerait.",
+        "Je voudrais revenir, ne serait-ce que pour quelques jours."
+      ],
+      "drills": [
+        {
+          "s": "Je voudrais revenir, ne serait-ce que pour quelques jours."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R30",
+        "A-85"
+      ]
+    },
+    {
+      "id": "more-inversion-adverbs",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-more-adverbs",
+      "claim": "en vain 等较少见的副词在分句开头可引出倒装。",
+      "cue": "书面分句",
+      "examples": [
+        "En vain a-t-il insisté."
+      ],
+      "drills": [
+        {
+          "s": "En vain a-t-il insisté."
+        }
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "主语倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        }
+      ],
+      "from": [
+        "F-R25",
+        "A-76"
+      ]
+    },
+    {
+      "id": "inversion-after-insertion",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-more-adverbs",
+      "claim": "在副词与倒装谓语之间有插入成分时，仍可倒装。",
+      "cue": "插入地点状语",
+      "examples": [
+        "À tout le moins, dans cette équipe, chacun peut-il s'exprimer."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "主语倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        }
+      ],
+      "from": [
+        "F-R07",
+        "A-75"
+      ]
+    },
+    {
+      "id": "ci-joint-agreement",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "ci-joint 在句首或名词前通常不变，在名词后随名词配合。",
+      "cue": "放在名词后随名词配合",
+      "examples": [
+        "Ci-joint les documents demandés. / Veuillez consulter les pièces ci-jointes."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "语体与公函",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：语体与公函",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R45"
+      ]
+    },
+    {
+      "id": "relative-noun-postposition",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ri-comme-inversion",
+      "claim": "关系从句里名词主语也常后置，主讲在关系代词点。",
+      "cue": "关系从句里名词主语也常后置",
+      "examples": [
+        "Voici les mesures qu'a annoncées le gouvernement."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R48"
+      ],
+      "cross": {
+        "topic": "relative-noun-subject-postposition",
+        "owner": {
+          "point": "relatifs",
+          "rule": "rel-inversion"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-comme-inversion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "incise-comment",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ri-incise-inversion",
+      "claim": "semble-t-il、paraît-il 作评注插入句时倒装。",
+      "cue": "评注插入句",
+      "examples": [
+        "Le projet est, semble-t-il, abandonné. / Il a, paraît-il, démissionné."
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R49"
+      ]
+    },
+    {
+      "id": "letter-attente-subject",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ri-formal-letter-formulas",
+      "claim": "Dans l'attente de… 之后推荐用 je vous prie…，主语与写信人一致；veuillez agréer 也会读到，写作规范不建议。",
+      "cue": "主句主语与等待回复的写信人一致",
+      "examples": [
+        "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées."
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Vitrine linguistique",
+          "topic": "公函结尾与等待回复的主语",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-R50"
+      ],
+      "drills": [
+        {
+          "s": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées."
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "A-65",
+      "by": "astra",
+      "text": "书面副词倒装与 que 形式"
+    },
+    {
+      "id": "A-66",
+      "by": "astra",
+      "text": "名词复指"
+    },
+    {
+      "id": "A-67",
+      "by": "astra",
+      "text": "aussi 的因果与追加信息"
+    },
+    {
+      "id": "A-68",
+      "by": "astra",
+      "text": "倒装陈述的句号"
+    },
+    {
+      "id": "A-69",
+      "by": "astra",
+      "text": "à peine 表先后或程度"
+    },
+    {
+      "id": "A-70",
+      "by": "astra",
+      "text": "固定衔接词组的语式"
+    },
+    {
+      "id": "A-71",
+      "by": "astra",
+      "text": "可选倒装"
+    },
+    {
+      "id": "A-72",
+      "by": "astra",
+      "text": "Ainsi 引出后置主语"
+    },
+    {
+      "id": "A-73",
+      "by": "astra",
+      "text": "否定与弱代词"
+    },
+    {
+      "id": "A-74",
+      "by": "astra",
+      "text": "代动词倒装"
+    },
+    {
+      "id": "A-75",
+      "by": "astra",
+      "text": "插入状语之后仍可倒装"
+    },
+    {
+      "id": "A-76",
+      "by": "astra",
+      "text": "低频句首副词"
+    },
+    {
+      "id": "A-77",
+      "by": "astra",
+      "text": "文学时态"
+    },
+    {
+      "id": "A-78",
+      "by": "astra",
+      "text": "引语后的插入句"
+    },
+    {
+      "id": "A-79",
+      "by": "astra",
+      "text": "引语前的主句"
+    },
+    {
+      "id": "A-80",
+      "by": "astra",
+      "text": "comme 引证"
+    },
+    {
+      "id": "A-81",
+      "by": "astra",
+      "text": "前置表语"
+    },
+    {
+      "id": "A-82",
+      "by": "astra",
+      "text": "处所前置"
+    },
+    {
+      "id": "A-83",
+      "by": "astra",
+      "text": "被动谓语前置"
+    },
+    {
+      "id": "A-84",
+      "by": "astra",
+      "text": "祝愿倒装"
+    },
+    {
+      "id": "A-85",
+      "by": "astra",
+      "text": "让步假设"
+    },
+    {
+      "id": "A-86",
+      "by": "astra",
+      "text": "省略分词结构"
+    },
+    {
+      "id": "A-87",
+      "by": "astra",
+      "text": "集体 on 与泛指 on"
+    },
+    {
+      "id": "A-88",
+      "by": "astra",
+      "text": "书面否定保留 ne"
+    },
+    {
+      "id": "A-89",
+      "by": "astra",
+      "text": "指示词、词汇选择"
+    },
+    {
+      "id": "A-90",
+      "by": "astra",
+      "text": "书面连接词"
+    },
+    {
+      "id": "A-91",
+      "by": "astra",
+      "text": "委婉条件式"
+    },
+    {
+      "id": "A-92",
+      "by": "astra",
+      "text": "形容词随写信人配合"
+    },
+    {
+      "id": "A-93",
+      "by": "astra",
+      "text": "书信人称一致"
+    },
+    {
+      "id": "A-94",
+      "by": "astra",
+      "text": "称呼和结尾呼应"
+    },
+    {
+      "id": "A-95",
+      "by": "astra",
+      "text": "savoir gré"
+    },
+    {
+      "id": "A-96",
+      "by": "astra",
+      "text": "ci-joint"
+    },
+    {
+      "id": "A-97",
+      "by": "astra",
+      "text": "语体统一"
+    },
+    {
+      "id": "A-98",
+      "by": "astra",
+      "text": "议论文程式"
+    },
+    {
+      "id": "A-99",
+      "by": "astra",
+      "text": "文学语体标志"
+    },
+    {
+      "id": "F-R01",
+      "by": "fable",
+      "text": "Peut-être / Sans doute 句首不带 que → 书面倒装"
+    },
+    {
+      "id": "F-R02",
+      "by": "fable",
+      "text": "不倒装的两种写法：que + 陈述语序；副词放动词后"
+    },
+    {
+      "id": "F-R03",
+      "by": "fable",
+      "text": "que 与倒装不叠用"
+    },
+    {
+      "id": "F-R04",
+      "by": "fable",
+      "text": "Peut-être il… 不倒装属随意口语"
+    },
+    {
+      "id": "F-R05",
+      "by": "fable",
+      "text": "Peut-être que + 直陈式 / 条件式（*qu'il vienne）"
+    },
+    {
+      "id": "F-R06",
+      "by": "fable",
+      "text": "sans doute（大概）≠ sans aucun doute"
+    },
+    {
+      "id": "F-R07",
+      "by": "fable",
+      "text": "触发条件：副词在分句首且紧接动词组；有逗号或在句中不倒装"
+    },
+    {
+      "id": "F-R08",
+      "by": "fable",
+      "text": "ce / on / 无人称 il 的倒装"
+    },
+    {
+      "id": "F-R09",
+      "by": "fable",
+      "text": "分句首 Aussi = 因此 + 倒装"
+    },
+    {
+      "id": "F-R10",
+      "by": "fable",
+      "text": "想说「此外 / 也」不用句首 Aussi"
+    },
+    {
+      "id": "F-R11",
+      "by": "fable",
+      "text": "Aussi 加逗号不倒装（报刊）"
+    },
+    {
+      "id": "F-R12",
+      "by": "fable",
+      "text": "名词主语用复合倒装（*Peut-être viendra Paul）"
+    },
+    {
+      "id": "F-R13",
+      "by": "fable",
+      "text": "复合时态只倒助动词"
+    },
+    {
+      "id": "F-R14",
+      "by": "fable",
+      "text": "补音 -t- 与连字符"
+    },
+    {
+      "id": "F-R15",
+      "by": "fable",
+      "text": "倒装里的否定、宾语代词、代动词"
+    },
+    {
+      "id": "F-R16",
+      "by": "fable",
+      "text": "je：ai-je / suis-je / dois-je / puis-je…"
+    },
+    {
+      "id": "F-R17",
+      "by": "fable",
+      "text": "À peine + 倒装 + que"
+    },
+    {
+      "id": "F-R18",
+      "by": "fable",
+      "text": "时态：愈过去时 + 复合过去时"
+    },
+    {
+      "id": "F-R19",
+      "by": "fable",
+      "text": "不倒装的写法：Il était à peine arrivé que…"
+    },
+    {
+      "id": "F-R20",
+      "by": "fable",
+      "text": "à peine 作程度（Il sait à peine lire）不触发倒装"
+    },
+    {
+      "id": "F-R21",
+      "by": "fable",
+      "text": "Encore faut-il + 不定式 / que + 虚拟式"
+    },
+    {
+      "id": "F-R22",
+      "by": "fable",
+      "text": "Toujours est-il que + 直陈式"
+    },
+    {
+      "id": "F-R23",
+      "by": "fable",
+      "text": "Ainsi / Du moins / Tout au plus 可倒可不倒"
+    },
+    {
+      "id": "F-R24",
+      "by": "fable",
+      "text": "Ainsi + 不及物动词的名词简单倒装（Ainsi s'achève…）"
+    },
+    {
+      "id": "F-R25",
+      "by": "fable",
+      "text": "其他可引发倒装的副词"
+    },
+    {
+      "id": "F-R26",
+      "by": "fable",
+      "text": "引语插入句倒装；名词主语简单倒装、不复指"
+    },
+    {
+      "id": "F-R27",
+      "by": "fable",
+      "text": "comme 等引证结构中的名词后置"
+    },
+    {
+      "id": "F-R28",
+      "by": "fable",
+      "text": "表语前置：Tel est… / Rares sont… / Nombreux…"
+    },
+    {
+      "id": "F-R29",
+      "by": "fable",
+      "text": "句首状语 + 不及物动词"
+    },
+    {
+      "id": "F-R30",
+      "by": "fable",
+      "text": "让步、假设、祈愿里的倒装套语"
+    },
+    {
+      "id": "F-R31",
+      "by": "fable",
+      "text": "正式提问用倒装（主讲 interrogation）"
+    },
+    {
+      "id": "F-R32",
+      "by": "fable",
+      "text": "三语体与不混用"
+    },
+    {
+      "id": "F-R33",
+      "by": "fable",
+      "text": "书面保留 ne（主讲 negation-nuances）"
+    },
+    {
+      "id": "F-R34",
+      "by": "fable",
+      "text": "ça → cela"
+    },
+    {
+      "id": "F-R35",
+      "by": "fable",
+      "text": "on = nous 属口语；泛指 on 在议论文里规范"
+    },
+    {
+      "id": "F-R36",
+      "by": "fable",
+      "text": "无人称开头 Il convient de / Il importe de"
+    },
+    {
+      "id": "F-R37",
+      "by": "fable",
+      "text": "连接词升级（主讲 connecteurs）"
+    },
+    {
+      "id": "F-R38",
+      "by": "fable",
+      "text": "词汇语体对照"
+    },
+    {
+      "id": "F-R39",
+      "by": "fable",
+      "text": "口语缩略（y a、t'es、j'sais pas）能认不写"
+    },
+    {
+      "id": "F-R40",
+      "by": "fable",
+      "text": "礼貌条件式；reconnaissant(e) 的配合"
+    },
+    {
+      "id": "F-R41",
+      "by": "fable",
+      "text": "全篇 tu / vous 一致"
+    },
+    {
+      "id": "F-R42",
+      "by": "fable",
+      "text": "soutenu 的阅读标志（ne … guère 等）"
+    },
+    {
+      "id": "F-R43",
+      "by": "fable",
+      "text": "Je vous saurais gré de…"
+    },
+    {
+      "id": "F-R44",
+      "by": "fable",
+      "text": "称呼与结尾敬语一致"
+    },
+    {
+      "id": "F-R45",
+      "by": "fable",
+      "text": "ci-joint 的位置与配合"
+    },
+    {
+      "id": "F-R46",
+      "by": "fable",
+      "text": "结尾敬语的变体"
+    },
+    {
+      "id": "F-R47",
+      "by": "fable",
+      "text": "议论文中引事实与待解问题的固定套语"
+    },
+    {
+      "id": "O-09",
+      "by": "opus",
+      "text": "Il est 加形容词与不定式"
+    },
+    {
+      "id": "O-10",
+      "by": "opus",
+      "text": "文学时态与赘词 ne"
+    },
+    {
+      "id": "O-11",
+      "by": "opus",
+      "text": "sans doute que 的口语色彩"
+    },
+    {
+      "id": "O-12",
+      "by": "opus",
+      "text": "aussi 的比较结构"
+    },
+    {
+      "id": "F-R48",
+      "by": "fable",
+      "text": "关系从句里名词主语也常后置，主讲在关系代词点。"
+    },
+    {
+      "id": "F-R49",
+      "by": "fable",
+      "text": "semble-t-il、paraît-il 作评注插入句时倒装。"
+    },
+    {
+      "id": "F-R50",
+      "by": "fable",
+      "text": "Dans l'attente de 后主句主语与写信人一致"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D11",
+      "topic": "adv-head-position",
+      "positions": {
+        "fable": "触发条件：副词在分句首且紧接动词组；有逗号或在句中不倒装",
+        "astra": "不用逗号单独判断，说明插入成分的边界。"
+      },
+      "ruling": "R07「有逗号就不倒装」被 OQLF 23472 的反例（À tout le moins, chez Véronique, … sont-ils）推翻（T1 已核），改为位置条件 + recognize。",
+      "reason": "OQLF 23472 提供中间插有地点状语仍倒装的例子。",
+      "items": [
+        "adv-head-position",
+        "inversion-after-insertion"
+      ],
+      "candidates": [
+        "F-R07",
+        "A-75"
+      ]
+    },
+    {
+      "id": "D12",
+      "topic": "more-inversion-adverbs",
+      "positions": {
+        "fable": "其他可引发倒装的副词",
+        "opus": "建议把初稿副词列在阅读层并标未核对。"
+      },
+      "ruling": "R25 只收 OQLF 列出的副词；rarement、de même 没有可核依据，不写入讲义（候选仍映射到 more-inversion-adverbs，原因记入 decision）。",
+      "reason": "OQLF 23472 可确认 en vain 等；rarement 和 de même 此次缺少足够依据。",
+      "items": [
+        "more-inversion-adverbs"
+      ],
+      "candidates": [
+        "F-R25",
+        "A-76"
+      ]
+    },
+    {
+      "id": "D13",
+      "topic": "closing-formulas",
+      "positions": {
+        "fable": "结尾敬语的变体",
+        "opus": "保留原搭配并介绍其他变体。"
+      },
+      "ruling": "R46：OQLF 22101（2022）明确 l'expression de 后不接 salutations → 改范句和原题源；原搭配降为读到能认。不采纳 Opus「保留原句」的意见。",
+      "reason": "OQLF 22101 明列该搭配为不建议用法；范句和正确答案要同步。",
+      "items": [
+        "closing-formulas"
+      ],
+      "candidates": [
+        "F-R46"
+      ]
+    },
+    {
+      "id": "D14",
+      "topic": "savoir-gre",
+      "positions": {
+        "fable": "Je vous saurais gré de…",
+        "opus": "错误须标 must，固定套语的选择标 preferred。"
+      },
+      "ruling": "serais gré / saurais gré 拆开：错误为 M，放 r10；套语用法为 P，放 detail。",
+      "reason": "拼错动词与选择公函套语是两个不同的学习任务。",
+      "items": [
+        "savoir-gre",
+        "letter-saurions-gre"
+      ],
+      "candidates": [
+        "F-R43",
+        "A-95"
+      ]
+    },
+    {
+      "id": "D15",
+      "topic": "aussi-therefore",
+      "positions": {
+        "fable": "分句首 Aussi = 因此 + 倒装",
+        "astra": "不能仅按句首位置判错。"
+      },
+      "ruling": "R10 不把句首 Aussi 的位置本身标为错误，只教如何分别表达「因此 / 也」。",
+      "reason": "位置需结合语义；用因果和追加信息的对照示范。",
+      "items": [
+        "aussi-therefore",
+        "aussi-also-position"
+      ],
+      "candidates": [
+        "F-R09",
+        "A-67",
+        "F-R10"
+      ]
+    },
+    {
+      "id": "D16",
+      "topic": "on-nous-vs-generic",
+      "positions": {
+        "fable": "on = nous 属口语；泛指 on 在议论文里规范",
+        "astra": "区分集体 on 与书面语合法的泛指 on。"
+      },
+      "ruling": "on：区分 on=nous（日常）与泛指 on（书面规范）。",
+      "reason": "改写前先确定 on 指特定的人还是泛指，才能保留原意。",
+      "items": [
+        "on-nous-vs-generic"
+      ],
+      "candidates": [
+        "F-R35",
+        "A-87"
+      ]
+    },
+    {
+      "id": "D21",
+      "topic": "ci-joint-agreement",
+      "positions": {
+        "fable": "F-R45 含位置与配合，F-R42 含 ne … guère",
+        "astra": "首轮只保留附件用法和部分书面语体标志"
+      },
+      "ruling": "补 ci-joint 位置与配合、ne … guère",
+      "reason": "候选内容不得在合并时删减",
+      "items": [
+        "ci-joint-agreement",
+        "soutenu-markers"
+      ],
+      "candidates": [
+        "F-R45",
+        "F-R42"
+      ]
+    },
+    {
+      "id": "D23",
+      "topic": "peut-etre-que-mood",
+      "positions": {
+        "fable": "收录语式、表语前置、关系从句、评注插入句与公函主语。",
+        "opus": "关系从句已有主讲点，应保留边界并互链。"
+      },
+      "ruling": "关系从句链接至 relatifs，其余在本点补例。",
+      "reason": "候选内容不得在合并时删减。「全库无此规则」不成立，relatifs#rel-inversion 已主讲，本点只做互链。",
+      "items": [
+        "peut-etre-que-mood",
+        "attribut-fronting",
+        "relative-noun-postposition",
+        "incise-comment",
+        "letter-attente-subject"
+      ],
+      "candidates": [
+        "F-R05",
+        "F-R28",
+        "F-R48",
+        "F-R49",
+        "F-R50"
+      ]
+    },
+    {
+      "id": "D25",
+      "topic": "letter-attente-subject",
+      "positions": {
+        "opus": "preferred 考点的题不得把合法变体当错项。",
+        "fable": "同意：核对出处，换掉该干扰项。"
+      },
+      "ruling": "保持 preferred：推荐 je vous prie…；veuillez agréer 列为读到能认，题目不判错。",
+      "reason": "写作规范要求主语一致，但该写法在实际信函中大量存在，按 D13 先例处理。",
+      "items": [
+        "letter-attente-subject"
+      ],
+      "candidates": [
+        "F-R50"
+      ]
+    }
+  ]
+}

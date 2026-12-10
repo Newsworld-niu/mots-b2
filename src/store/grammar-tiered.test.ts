@@ -1242,7 +1242,7 @@ test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 over
     negation: 5,
     "cest-ilest": 2,
     passif: 3,
-    interrogation: 4,
+    interrogation: 5,
     restriction: 1,
     "passif-autres": 0,
     "negation-nuances": 2,
@@ -1419,7 +1419,7 @@ test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 over
     nominalisation: 6,
     impersonnel: 2,
     causatif: 2,
-    "registre-inversion": 5,
+    "registre-inversion": 16,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;

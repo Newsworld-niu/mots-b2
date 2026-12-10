@@ -1,0 +1,1608 @@
+{
+  "drills": {
+    "interrogation": [
+      {
+        "k": "f",
+        "s": "{Est-ce que il} vient ce soir ?",
+        "r": [
+          "Est-ce qu'il"
+        ],
+        "z": "他今晚来吗？",
+        "y": "que 在 il 前必须省音。",
+        "g": "int-three-registers"
+      },
+      {
+        "s": "[Pourriez-vous] répéter la question ?",
+        "x": [
+          [
+            "Pourriez vous",
+            "主谓倒装用连字符。"
+          ],
+          [
+            "Pourriez-vous de",
+            "pouvoir 直接接不定式。"
+          ]
+        ],
+        "z": "您能重复一遍问题吗？",
+        "y": "礼貌请求可用条件式倒装，连字符连接主谓。",
+        "g": "int-three-registers",
+        "h": "请工作人员重复"
+      },
+      {
+        "s": "[Pardon], pourriez-vous répéter ?",
+        "x": [
+          [
+            "Au revoir",
+            "告别时说，不用来请求重复。"
+          ],
+          [
+            "Bienvenue",
+            "欢迎对方时说，不表示没听清。"
+          ]
+        ],
+        "z": "抱歉，您能重复一遍吗？",
+        "y": "没听清时可用 Pardon 引出请求。",
+        "g": "int-three-registers",
+        "h": "请对方重复，不是道别或欢迎"
+      },
+      {
+        "s": "Tu viens en train [ou] en bus ?",
+        "x": [
+          [
+            "où",
+            "où 表地点。"
+          ],
+          [
+            "dont",
+            "dont 引出关系从句。"
+          ]
+        ],
+        "z": "你坐火车还是公交来？",
+        "y": "选择问用连词 ou 连接备选项。",
+        "g": "int-three-registers"
+      },
+      {
+        "s": "Tu connais déjà Léa, [n'est-ce pas] ?",
+        "x": [
+          [
+            "n'est pas-ce",
+            "est-ce 须相连。"
+          ],
+          [
+            "ne-ce pas",
+            "缺少变位动词 est。"
+          ]
+        ],
+        "z": "你已经认识莱娅了，对吧？",
+        "y": "句尾 n'est-ce pas 请对方确认。",
+        "g": "int-three-registers"
+      },
+      {
+        "s": "Tu ne viens pas ? — [Si], je viens !",
+        "x": [
+          [
+            "Non",
+            "non 会确认否定，与后句不符。"
+          ],
+          [
+            "Jamais",
+            "jamais 表示从不，与后句矛盾。"
+          ]
+        ],
+        "z": "你不来吗？——不，我来！",
+        "y": "si 反驳否定，后句明确表示要来。",
+        "g": "int-neg-question-si"
+      },
+      {
+        "k": "x",
+        "q": "Tu n'as pas faim ?",
+        "a": [
+          "Si, j'ai faim."
+        ],
+        "h": "用 si 和完整分句回答说你饿",
+        "z": "你不饿吗？——我饿。",
+        "y": "si 引出与原否定相反的肯定陈述。",
+        "g": "int-neg-question-si"
+      },
+      {
+        "s": "Va-t-il venir ? — [Va-t'en] sans lui !",
+        "x": [
+          [
+            "Va-t-en",
+            "t' 是命令式 te 的省音。"
+          ],
+          [
+            "Va-t'il",
+            "命令式不用 il。"
+          ]
+        ],
+        "z": "他会来吗？——别等他了，你走吧！",
+        "y": "命令式 t' 是 te 的省音，区别于问句补音。",
+        "g": "int-inv-t-euphonique"
+      },
+      {
+        "s": "[Qui] a appelé la directrice ?",
+        "x": [
+          [
+            "Que",
+            "que 不问人的主语。"
+          ],
+          [
+            "À quoi",
+            "à quoi 是介词补语。"
+          ]
+        ],
+        "z": "谁给主任打了电话？",
+        "y": "问人的主语用 qui。",
+        "g": "int-qui-que-quoi",
+        "h": "询问来电者"
+      },
+      {
+        "k": "f",
+        "s": "{Que tu fais} ce soir ?",
+        "r": [
+          "Que fais-tu",
+          "Qu'est-ce que tu fais",
+          "Tu fais quoi"
+        ],
+        "z": "你今晚做什么？",
+        "y": "句首 que 要与倒装搭配，也可改用 qu'est-ce que。",
+        "g": "int-qui-que-quoi"
+      },
+      {
+        "s": "Que [lui as-tu] dit ?",
+        "x": [
+          [
+            "as-lui-tu",
+            "lui 在助动词前。"
+          ],
+          [
+            "tu lui as-tu",
+            "已有倒装 tu，不重复主语。"
+          ]
+        ],
+        "z": "你对他说了什么？",
+        "y": "宾语代词在倒装助动词之前。",
+        "g": "int-qui-que-quoi"
+      },
+      {
+        "k": "f",
+        "s": "{Qui est-ce que tu parles avec} ?",
+        "r": [
+          "Avec qui est-ce que tu parles",
+          "Tu parles avec qui",
+          "Avec qui parles-tu",
+          "Avec qui tu parles"
+        ],
+        "z": "你在跟谁说话？",
+        "y": "avec 与 qui 可以一起前置或一起留在后面。",
+        "g": "int-prep-and-quoi"
+      },
+      {
+        "s": "Quoi [de] neuf cette semaine ?",
+        "x": [
+          [
+            "du",
+            "de 后不加冠词。"
+          ],
+          [
+            "au",
+            "不用 à 引出形容词。"
+          ]
+        ],
+        "z": "这周有什么新鲜事？",
+        "y": "quoi de 后接阳性单数形容词。",
+        "g": "int-prep-and-quoi"
+      },
+      {
+        "s": "[Quelle] est ton adresse ?",
+        "x": [
+          [
+            "Lequelle",
+            "没有 lequelle 这一拼法。"
+          ],
+          [
+            "Quelles",
+            "adresse 是单数。"
+          ]
+        ],
+        "z": "你的地址是什么？",
+        "y": "表语 quelle 与阴性单数 adresse 配合。",
+        "g": "int-quel-lequel"
+      },
+      {
+        "s": "[Dans quel] quartier habitez-vous ?",
+        "x": [
+          [
+            "Dans lequel",
+            "lequel 是代词，不能再限定 quartier。"
+          ],
+          [
+            "Dans quelle",
+            "quartier 是阳性名词。"
+          ]
+        ],
+        "z": "您住在哪个街区？",
+        "y": "介词后保留限定词，quel 随 quartier 配合。",
+        "g": "int-quel-lequel"
+      },
+      {
+        "s": "Quels livres as-tu [lus] ?",
+        "x": [
+          [
+            "lu",
+            "前置直宾是复数，不能用单数。"
+          ],
+          [
+            "lues",
+            "livres 是阳性复数。"
+          ]
+        ],
+        "z": "你读过哪些书？",
+        "y": "前置直宾 livres 为阳性复数，avoir 的过去分词配合。",
+        "g": "int-quel-lequel"
+      },
+      {
+        "s": "[Quels] amis arrivent demain ?",
+        "x": [
+          [
+            "Quel",
+            "amis 是复数。"
+          ],
+          [
+            "Quelle",
+            "quelle 是阴性单数。"
+          ]
+        ],
+        "z": "哪些朋友明天来？",
+        "y": "复数 quels amis 有联诵，朗读时听见连接的 z 音。",
+        "g": "int-quel-lequel"
+      },
+      {
+        "s": "[Qui est-ce] ? — C'est notre guide.",
+        "x": [
+          [
+            "Qui est-il-ce",
+            "ce 已作主语，不叠加 il。"
+          ],
+          [
+            "Que qui est",
+            "不能叠加 que 和 qui 来辨认人物。"
+          ]
+        ],
+        "z": "这是谁？——是我们的导游。",
+        "y": "辨认眼前这个人的身份用 Qui est-ce。",
+        "g": "int-identity-questions"
+      },
+      {
+        "s": "[À qui] est ce vélo ? — À Paul.",
+        "x": [
+          [
+            "De quoi",
+            "de quoi 问事物，不问归属。"
+          ],
+          [
+            "D'où",
+            "d'où 询问来源。"
+          ]
+        ],
+        "z": "这辆车是谁的？——保罗的。",
+        "y": "询问物主用 à qui。",
+        "g": "int-identity-questions"
+      },
+      {
+        "s": "[Qu'est-ce qu'un] algorithme ?",
+        "x": [
+          [
+            "Qu'est-ce qui un",
+            "qui 标主语且不能直接接 un algorithme 来问定义。"
+          ],
+          [
+            "Qui est qu'un",
+            "qui 类问人身份，这里问概念定义。"
+          ]
+        ],
+        "z": "什么是算法？",
+        "y": "询问定义，que 在 un 前省音。",
+        "g": "int-identity-questions"
+      },
+      {
+        "s": "[D'où] vient ce train ? — De Dijon.",
+        "x": [
+          [
+            "Depuis quand",
+            "答句是来源，不是时间。"
+          ],
+          [
+            "Combien de",
+            "combien de 问数量，后面还需名词。"
+          ]
+        ],
+        "z": "这趟车从哪里来？——第戎。",
+        "y": "出发地用 d'où，与 de Dijon 对应。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "s": "[Depuis quand] habites-tu ici ? — Depuis mars.",
+        "x": [
+          [
+            "D'où",
+            "答句是起始时间，不是来源地。"
+          ],
+          [
+            "De combien",
+            "de combien 问数量差额。"
+          ]
+        ],
+        "z": "你什么时候起住在这里？——从三月起。",
+        "y": "问持续状态的起点用 depuis quand。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "Combien {des} frères as-tu ?",
+        "r": [
+          "de"
+        ],
+        "z": "你有几个兄弟？",
+        "y": "这里泛问数量，没有限定为某个已知集合。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "s": "Des places ? Combien [en] veux-tu ?",
+        "x": [
+          [
+            "y",
+            "y 不回指被计数的名词。"
+          ],
+          [
+            "les en",
+            "les 和 en 在这里重复代指 places。"
+          ]
+        ],
+        "z": "座位？你要几个？",
+        "y": "en 回指可计数的事物，放在 veux 前。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "s": "Combien [de ces] billets sont valables ?",
+        "x": [
+          [
+            "de les",
+            "de 和 les 须缩合，且未表达指示。"
+          ],
+          [
+            "des ces",
+            "des 不能叠在 ces 前。"
+          ]
+        ],
+        "z": "这些票里有几张有效？",
+        "y": "限定集合用 de ces，不叠加冠词。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "Je me demande s'il {vienne} demain.",
+        "r": [
+          "viendra",
+          "vient"
+        ],
+        "z": "我想知道他明天会不会来。",
+        "y": "si 引出间接问句，表达将来可用直陈式将来时。",
+        "g": "int-indirect-q"
+      },
+      {
+        "s": "Je me demande [s'il viendra] demain.",
+        "x": [
+          [
+            "si viendra-t-il",
+            "间接问句不使用代词倒装。"
+          ],
+          [
+            "si il viendra",
+            "si 在 il 前省音。"
+          ]
+        ],
+        "z": "我想知道他明天会不会来。",
+        "y": "si 在 il 前省音，间接问句可接将来时。",
+        "g": "int-indirect-q"
+      },
+      {
+        "k": "x",
+        "q": "Léa a demandé : « Viendra-t-il ? »",
+        "a": [
+          "Léa a demandé s'il viendrait."
+        ],
+        "h": "改成间接引语，保持相对时间",
+        "z": "莱娅问过他会不会来。",
+        "y": "从过去看将来用条件式，si 引出间接是非问。",
+        "g": "int-indirect-q"
+      },
+      {
+        "k": "x",
+        "q": "Où habite Léa ?",
+        "a": [
+          "Je sais où habite Léa.",
+          "Je sais où Léa habite."
+        ],
+        "h": "用 Je sais 转述，注意句末标点",
+        "z": "我知道莱娅住在哪儿。",
+        "y": "陈述主句用句号结束，嵌入的疑问词保留。",
+        "g": "int-indirect-q"
+      },
+      {
+        "k": "f",
+        "s": "{Vient Paul} ?",
+        "r": [
+          "Paul vient-il",
+          "Est-ce que Paul vient",
+          "Paul vient"
+        ],
+        "z": "保罗来吗？",
+        "y": "是非问采用倒装时，名词留前，由代词复指。",
+        "g": "int-inv-noun-complex"
+      },
+      {
+        "k": "f",
+        "s": "Où {a acheté Marie} ce livre ?",
+        "r": [
+          "Marie a-t-elle acheté",
+          "est-ce que Marie a acheté"
+        ],
+        "z": "玛丽在哪里买的这本书？",
+        "y": "ce livre 是保留在动词后的直宾名词。",
+        "g": "int-inv-noun-complex"
+      },
+      {
+        "k": "f",
+        "s": "Pourquoi {part votre frère} ?",
+        "r": [
+          "votre frère part-il",
+          "est-ce que votre frère part"
+        ],
+        "z": "您哥哥为什么走？",
+        "y": "当代标准提问中，pourquoi 后的名词主语用复合倒装。",
+        "g": "int-inv-noun-complex",
+        "h": "当代标准法语"
+      },
+      {
+        "s": "Quand [ce musée sera-t-il] ouvert au public ?",
+        "x": [
+          [
+            "ce musée sera-il",
+            "sera 与 il 之间缺少补音 t。"
+          ],
+          [
+            "ce musée sera-t-elle",
+            "musée 是阳性，用 il 复指。"
+          ]
+        ],
+        "z": "这座博物馆什么时候对公众开放？",
+        "y": "有描述状态的成分时，推荐复合倒装，musée 对应 il。",
+        "g": "int-inv-noun-complex",
+        "h": "正式询问开放时间"
+      },
+      {
+        "s": "Où [est-ce que] ton frère habite ?",
+        "x": [
+          [
+            "est-ce qui",
+            "qui 会占主语位置，本句已有 ton frère。"
+          ],
+          [
+            "est que ce",
+            "固定语序是 est-ce que。"
+          ]
+        ],
+        "z": "你哥哥住在哪儿？",
+        "y": "拿不准如何倒装时，用 est-ce que 保留陈述语序。",
+        "g": "int-inv-noun-complex"
+      },
+      {
+        "k": "f",
+        "s": "Où {est Paul allé} ?",
+        "r": [
+          "est allé Paul",
+          "Paul est-il allé",
+          "est-ce que Paul est allé"
+        ],
+        "z": "保罗去了哪里？",
+        "y": "名词后置时放在助动词和过去分词之后。",
+        "g": "int-inv-noun-simple"
+      },
+      {
+        "k": "f",
+        "s": "Où {ton frère habite-t-il} ?",
+        "r": [],
+        "z": "你哥哥住在哪儿？",
+        "y": "复合倒装正确；短问句也常用 Où habite ton frère。",
+        "g": "int-inv-noun-simple"
+      },
+      {
+        "s": "Avec qui [le directeur de l'agence partira-t-il] pour les États-Unis ?",
+        "x": [
+          [
+            "le directeur de l'agence partira-il",
+            "partira 后接 il 时须补 t。"
+          ],
+          [
+            "le directeur de l'agence partira-t-elle",
+            "directeur 是阳性，用 il 复指。"
+          ]
+        ],
+        "z": "这家机构的主任将和谁一起去美国？",
+        "y": "有后续状语时，复合倒装让名词短语的边界更清楚。",
+        "g": "int-inv-noun-simple",
+        "h": "正式询问主任的行程"
+      },
+      {
+        "k": "f",
+        "s": "Quel train {prend Léa} ?",
+        "r": [],
+        "z": "莱娅坐哪趟车？",
+        "y": "quel train 是前置宾语，名词主语 Léa 可后置。",
+        "g": "int-inv-noun-simple"
+      },
+      {
+        "k": "f",
+        "s": "Qui {cet homme est-il} ?",
+        "r": [
+          "est cet homme"
+        ],
+        "z": "这个男人是谁？",
+        "y": "qui 作表语，名词主语放在动词后。",
+        "g": "int-que-vs-qui-noun-inv"
+      },
+      {
+        "s": "Qui [sont] ces gens ?",
+        "x": [
+          [
+            "est",
+            "动词随真正的主语 ces gens 用复数，不用单数 est。"
+          ],
+          [
+            "sont-ils",
+            "qui 作表语时不用复指代词。"
+          ]
+        ],
+        "z": "这些人是谁？",
+        "y": "动词随真正的主语 ces gens 用复数，避免再加复指代词。",
+        "g": "int-que-vs-qui-noun-inv"
+      },
+      {
+        "s": "[Qui est-ce que ton père] cherche ?",
+        "x": [
+          [
+            "Qui est-ce qui ton père",
+            "qui 标记主语，这里父亲才是寻找者。"
+          ],
+          [
+            "Qui que ton père",
+            "不能省略 est-ce 再叠加 qui que。"
+          ]
+        ],
+        "z": "你父亲在找谁？",
+        "y": "问宾语用 qui est-ce que，可以明确施事是父亲。",
+        "g": "int-que-vs-qui-noun-inv",
+        "h": "明确问寻找的对象"
+      },
+      {
+        "k": "o",
+        "s": "Quel train dessert Lyon ?",
+        "t": [
+          "quel",
+          "train",
+          "dessert",
+          "Lyon"
+        ],
+        "p": " ?",
+        "z": "哪趟车到里昂？",
+        "y": "quel train 本身是主语，直接接谓语。",
+        "g": "int-wh-subject-order"
+      },
+      {
+        "s": "Qui [vient] au rendez-vous ?",
+        "x": [
+          [
+            "est-ce que vient",
+            "问主语用 qui est-ce qui。"
+          ],
+          [
+            "vient-t-il",
+            "qui 已作主语，vient 后也不补 t。"
+          ]
+        ],
+        "z": "谁来赴约？",
+        "y": "qui 本身作主语，不另加倒装代词。",
+        "g": "int-wh-subject-order"
+      },
+      {
+        "s": "Cela vous [convient-il] ?",
+        "x": [
+          [
+            "convient-t-il",
+            "convient 的词尾已有 t。"
+          ],
+          [
+            "convient il",
+            "倒装动词与主语代词间需要连字符。"
+          ]
+        ],
+        "z": "这样您方便吗？",
+        "y": "cela 留在动词前，il 复指，convient 已有 t。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "s": "[Y a-t-il] un arrêt près d'ici ?",
+        "x": [
+          [
+            "Y a-il",
+            "a 和 il 之间需要 t。"
+          ],
+          [
+            "Y a-t'il",
+            "补音 t 后不用撇号。"
+          ]
+        ],
+        "z": "附近有车站吗？",
+        "y": "无人称 il 与 a 倒装，补音 t 两侧用连字符。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "s": "Quelqu'un [a-t-il] vu le dossier ?",
+        "x": [
+          [
+            "a-il",
+            "a 和 il 之间需要 t。"
+          ],
+          [
+            "a-t'elle",
+            "quelqu'un 用 il 复指，补音 t 后不写撇号。"
+          ]
+        ],
+        "z": "有人见过这份材料吗？",
+        "y": "quelqu'un 留在动词前，用 il 复指。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "s": "[Peut-on] entrer ?",
+        "x": [
+          [
+            "Peut-t-on",
+            "peut 的词尾已有 t。"
+          ],
+          [
+            "Peut on",
+            "peut 与 on 倒装时须加连字符。"
+          ]
+        ],
+        "z": "可以进去吗？",
+        "y": "on 与 peut 倒装，词尾已有 t。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "s": "[Cela change-t-il] quelque chose ?",
+        "x": [
+          [
+            "Change-ce",
+            "ce 一般只与 être 倒装，其他动词用 cela 加 il 复指。"
+          ],
+          [
+            "Cela change-il",
+            "change 以元音结尾，与 il 之间要补 -t-。"
+          ]
+        ],
+        "z": "这会改变什么吗？",
+        "y": "ce 只与 être 倒装（Est-ce… ?）；其他动词让 cela 留在动词前，再用 il 复指。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "k": "o",
+        "s": "Vous êtes-vous déjà inscrits ?",
+        "t": [
+          "vous",
+          "êtes-vous",
+          "déjà",
+          "inscrits"
+        ],
+        "p": " ?",
+        "z": "你们已经报名了吗？",
+        "y": "自反代词在助动词前，主语 vous 在助动词后。",
+        "g": "int-inv-compound-neg"
+      },
+      {
+        "s": "Peux-tu [me le] montrer ?",
+        "x": [
+          [
+            "le me",
+            "me 在 le 前。"
+          ],
+          [
+            "me lui le",
+            "这里没有第三个间宾代词 lui。"
+          ]
+        ],
+        "z": "你能给我看看它吗？",
+        "y": "两个宾语代词都由 montrer 支配，顺序是 me le。",
+        "g": "int-inv-compound-neg"
+      },
+      {
+        "s": "[Pourrais-je] vous accompagner ?",
+        "x": [
+          [
+            "Pourrai-je de",
+            "pouvoir 后不用 de 引出不定式。"
+          ],
+          [
+            "Pourrais je",
+            "倒装动词和 je 间需要连字符。"
+          ]
+        ],
+        "z": "我能陪您一起去吗？",
+        "y": "礼貌条件式可与 je 倒装，两词间加连字符。",
+        "g": "int-inv-je-puis"
+      },
+      {
+        "s": "Que [dois-je] préparer ?",
+        "x": [
+          [
+            "je dois-je",
+            "倒装主语 je 不应重复。"
+          ],
+          [
+            "dois je",
+            "倒装动词和 je 间需要连字符。"
+          ]
+        ],
+        "z": "我该准备什么？",
+        "y": "devoir 的高频现在时形式可直接与 je 倒装。",
+        "g": "int-inv-je-puis"
+      },
+      {
+        "k": "x",
+        "q": "Je cours trop vite ?",
+        "a": [
+          "Est-ce que je cours trop vite ?"
+        ],
+        "h": "用 est-ce que 改写",
+        "z": "我跑得太快了吗？",
+        "y": "现代常用 est-ce que 避开不自然的现在时 je 倒装。",
+        "g": "int-inv-je-puis"
+      },
+      {
+        "s": "[Lequel d'entre] vous veut commencer ?",
+        "x": [
+          [
+            "Lequel des entre",
+            "entre 前不用 des。"
+          ],
+          [
+            "Lequel du entre",
+            "entre 前不用冠词，de 在元音前要省音。"
+          ]
+        ],
+        "z": "你们当中谁想开始？",
+        "y": "在限定人群中选一位用 lequel d'entre vous。",
+        "g": "int-lequel-contract"
+      },
+      {
+        "s": "Je ne sais pas [quoi] faire.",
+        "x": [
+          [
+            "qu'est-ce que",
+            "直接疑问标记不能引出嵌入的不定式。"
+          ],
+          [
+            "ce qui",
+            "ce qui 引出有变位谓语的从句，不作 faire 的宾语。"
+          ]
+        ],
+        "z": "我不知道该做什么。",
+        "y": "不定式前表示做什么，用重读形式 quoi。",
+        "g": "int-infinitive-q"
+      },
+      {
+        "s": "[Où] aller après la fermeture ? — À la gare.",
+        "x": [
+          [
+            "Qui est-ce qui",
+            "问目的地不用 qui est-ce qui。"
+          ],
+          [
+            "Que le",
+            "不能叠用 que 与 le 来问地点。"
+          ]
+        ],
+        "z": "关门后去哪儿？——车站。",
+        "y": "独立疑问可以直接用疑问词加不定式。",
+        "g": "int-infinitive-q"
+      },
+      {
+        "k": "x",
+        "q": "Et si nous prenions le train ?",
+        "a": [
+          "Pourquoi ne pas prendre le train ?"
+        ],
+        "h": "用 Pourquoi ne pas 保留建议的意思",
+        "z": "不如坐火车？",
+        "y": "Pourquoi ne pas 加不定式可提出建议。",
+        "g": "int-infinitive-q"
+      },
+      {
+        "k": "f",
+        "s": "Je me demande où {Paul habite-t-il}.",
+        "r": [
+          "Paul habite",
+          "habite Paul"
+        ],
+        "z": "我想知道保罗住在哪里。",
+        "y": "间接问句可有名词后置，但不能再用代词复指倒装。",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Je me demande si {est venue sa sœur}.",
+        "r": [
+          "sa sœur est venue"
+        ],
+        "z": "我想知道他姐姐来了没有。",
+        "y": "si 引出的嵌入问句保留主语在谓语前的顺序。",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Savez-vous à quelle heure {ouvre la bibliothèque} ?",
+        "r": [],
+        "z": "您知道图书馆几点开门吗？",
+        "y": "后面没有直宾名词，这里的简单倒装合乎规范。",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Je sais où {Marie a acheté} ce livre.",
+        "r": [],
+        "z": "我知道玛丽在哪里买的这本书。",
+        "y": "动词后有直宾名词 ce livre，主语留在动词前。",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Je sais pourquoi {le guide part} demain.",
+        "r": [],
+        "z": "我知道导游为什么明天走。",
+        "y": "嵌入的原因问句通常让名词主语在动词前。",
+        "g": "int-indirect-noun-inv"
+      },
+      {
+        "k": "f",
+        "s": "Comme {grand il est} !",
+        "r": [
+          "il est grand"
+        ],
+        "z": "他真高啊！",
+        "y": "comme 引出主语加谓语，形容词留在系词后。",
+        "g": "int-exclam-basic"
+      },
+      {
+        "s": "Elle chante [si] bien !",
+        "x": [
+          [
+            "de si",
+            "si 修饰 bien，前面不需要 de。"
+          ],
+          [
+            "si de",
+            "si 和 bien 之间不加 de。"
+          ]
+        ],
+        "z": "她唱得真好！",
+        "y": "程度副词 si 直接修饰 bien。",
+        "g": "int-exclam-basic"
+      },
+      {
+        "s": "— [Est-il] distrait !",
+        "x": [
+          [
+            "Est-t-il",
+            "est 已有词尾 t。"
+          ],
+          [
+            "Est il",
+            "倒装中须加连字符。"
+          ]
+        ],
+        "z": "他可真粗心！",
+        "y": "感叹号和上下文提示文学性的感叹倒装。",
+        "g": "int-exclam-que-de",
+        "h": "辨认感叹用法"
+      },
+      {
+        "s": "[Parlé-je] trop vite ?",
+        "x": [
+          [
+            "Parle-t-je",
+            "je 前不使用第三人称补音 t。"
+          ],
+          [
+            "Parlé je",
+            "文学倒装也要加连字符。"
+          ]
+        ],
+        "z": "我说得太快了吗？",
+        "y": "传统文学拼法用 é，1990 年拼法也允许 parlè-je。",
+        "g": "int-literary-je-accent",
+        "h": "辨认传统拼法"
+      },
+      {
+        "s": "[Était-ce] vraiment nécessaire ?",
+        "x": [
+          [
+            "Était-t-ce",
+            "ce 前不加补音 t。"
+          ],
+          [
+            "Était ce",
+            "était 和 ce 倒装时用连字符。"
+          ]
+        ],
+        "z": "这真的有必要吗？",
+        "y": "叙事回顾中可见 être 与 ce 的倒装。",
+        "g": "int-literary-fixed-questions"
+      },
+      {
+        "s": "À quoi [bon] continuer ?",
+        "x": [
+          [
+            "bonne de",
+            "固定用 bon，后接不定式时不用 de。"
+          ],
+          [
+            "bons à",
+            "这里不作复数配合，也不加 à。"
+          ]
+        ],
+        "z": "继续下去有什么用？",
+        "y": "À quoi bon 直接引出不定式，是省略式反问。",
+        "g": "int-literary-fixed-questions"
+      },
+      {
+        "k": "f",
+        "s": "{Vous avez réservé} pour ce soir ?",
+        "r": [],
+        "z": "您预订今晚的位子了吗？",
+        "y": "在接待客人的情境中，vous 配普通陈述语序提问自然得体。",
+        "g": "int-three-registers"
+      },
+      {
+        "s": "[Qu']as-tu décidé ?",
+        "x": [
+          [
+            "Que",
+            "que 在 as 前要省音。"
+          ],
+          [
+            "Qui est-ce qui",
+            "qui est-ce qui 用于问主语，句中已有 tu。"
+          ]
+        ],
+        "z": "你作了什么决定？",
+        "y": "句首 que 在元音前省音。",
+        "g": "int-qui-que-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Dis-moi {de qui} elle parle.",
+        "r": [],
+        "z": "告诉我她说的是谁。",
+        "y": "parler de 的介词与疑问词一起保留。",
+        "g": "int-indirect-q"
+      },
+      {
+        "s": "Qui [veut] encore du café ? — Nous deux.",
+        "x": [
+          [
+            "veulent",
+            "qui 作主语时动词用第三人称单数，即使答案是多人。"
+          ],
+          [
+            "voulons",
+            "主语是 qui，不是 nous。"
+          ]
+        ],
+        "z": "谁还要咖啡？——我们俩。",
+        "y": "qui 作主语，动词用第三人称单数。",
+        "g": "int-qui-que-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Combien {coûte ce billet} ?",
+        "r": [],
+        "z": "这张票多少钱？",
+        "y": "combien 后动词没有直宾名词，名词主语可直接放在动词后；也可说 Combien ce billet coûte-t-il ?。",
+        "g": "int-inv-noun-simple"
+      },
+      {
+        "s": "Tout [est-il] prêt ?",
+        "x": [
+          [
+            "est-t-il",
+            "est 的词尾已有 t。"
+          ],
+          [
+            "est-elle",
+            "tout 作主语时用 il 复指。"
+          ]
+        ],
+        "z": "一切都准备好了吗？",
+        "y": "tout 留在动词前，用 il 复指。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "k": "x",
+        "q": "Quand pars-tu ?",
+        "a": [
+          "Tu pars quand ?"
+        ],
+        "h": "改成熟人间的口语问法（疑问词放句末）",
+        "z": "你什么时候走？",
+        "y": "熟人交谈时常把疑问词留在句末，配升调。",
+        "g": "int-three-registers"
+      },
+      {
+        "s": "[Quand] pars-tu ? — Demain matin.",
+        "x": [
+          [
+            "Où",
+            "答句是时间，不是地点。"
+          ],
+          [
+            "Comment",
+            "答句是时间，不是方式。"
+          ]
+        ],
+        "z": "你什么时候走？——明天早上。",
+        "y": "答句是时间，用 quand 提问。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "s": "[Que] faire en cas de retard ?",
+        "x": [
+          [
+            "Qu'est-ce que",
+            "qu'est-ce que 后接带主语的变位动词，不直接接不定式。"
+          ],
+          [
+            "Ce que",
+            "ce que 用于间接问句，不能开启直接问句。"
+          ]
+        ],
+        "z": "如果迟到了该怎么办？",
+        "y": "直接问句问做什么，用 que 加不定式。",
+        "g": "int-infinitive-q"
+      }
+    ],
+    "registre-inversion": [
+      {
+        "k": "f",
+        "s": "Peut-être qu'il {vienne} demain.",
+        "r": [
+          "viendra",
+          "vient",
+          "viendrait"
+        ],
+        "z": "他也许明天来。",
+        "y": "peut-être que 后接直陈式或条件式，不用虚拟式。",
+        "g": "ri-adverb-inv-basic"
+      },
+      {
+        "s": "Peut-être [est-ce] une erreur.",
+        "x": [
+          [
+            "est-t-ce",
+            "ce 前不补 t。"
+          ],
+          [
+            "est ce",
+            "动词与 ce 倒装要加连字符。"
+          ]
+        ],
+        "z": "这也许是一处错误。",
+        "y": "句首副词之后，主语 ce 与 être 倒装。",
+        "g": "ri-adverb-inv-basic"
+      },
+      {
+        "k": "x",
+        "q": "Peut-être le train arrivera-t-il à midi.",
+        "a": [
+          "Le train arrivera peut-être à midi."
+        ],
+        "h": "将副词移到动词后",
+        "z": "火车也许中午到。",
+        "y": "将副词放回动词后，可以保留普通陈述语序。",
+        "g": "ri-adverb-inv-basic"
+      },
+      {
+        "s": "Il a [sans doute] raison.",
+        "x": [
+          [
+            "sans douter de",
+            "douter de 要带补语。"
+          ],
+          [
+            "sans doute que",
+            "sans doute que 应引出完整分句。"
+          ]
+        ],
+        "z": "他大概是对的。",
+        "y": "副词放在变位动词后，不引起倒装。",
+        "g": "ri-adverb-inv-basic",
+        "h": "表达推测"
+      },
+      {
+        "k": "f",
+        "s": "Sans aucun doute, {il a} raison.",
+        "r": [],
+        "z": "他无疑是对的。",
+        "y": "sans aucun doute 表确信，通常保持陈述语序。",
+        "g": "ri-adverb-inv-basic"
+      },
+      {
+        "s": "Il parle [aussi] espagnol.",
+        "x": [
+          [
+            "aussi que",
+            "追加信息时 aussi 不带比较标记 que。"
+          ],
+          [
+            "aussi de",
+            "这里不以 de 引出语言名称。"
+          ]
+        ],
+        "z": "他也讲西班牙语。",
+        "y": "表示追加信息时，aussi 可放在动词后。",
+        "g": "ri-aussi-therefore"
+      },
+      {
+        "k": "f",
+        "s": "Peut-être {viendra Paul} avec nous.",
+        "r": [
+          "Paul viendra-t-il",
+          "que Paul viendra"
+        ],
+        "z": "保罗也许会跟我们来。",
+        "y": "在规范书面语中用名词加复指代词，或用 peut-être que。",
+        "g": "ri-compound-inversion",
+        "h": "规范书面语"
+      },
+      {
+        "k": "o",
+        "s": "Peut-être ne l'a-t-il pas vu.",
+        "t": [
+          "Peut-être",
+          "ne",
+          "l'a-t-il",
+          "pas",
+          "vu"
+        ],
+        "p": ".",
+        "z": "他也许没有看见它。",
+        "y": "宾语代词在助动词前，pas 在倒装主语后。",
+        "g": "ri-inv-neg-clitics"
+      },
+      {
+        "s": "Sans doute [s'est-elle] trompée de train.",
+        "x": [
+          [
+            "est-elle se",
+            "自反代词应在助动词前。"
+          ],
+          [
+            "s'est-t-elle",
+            "est 已有 t。"
+          ]
+        ],
+        "z": "她大概上错了火车。",
+        "y": "自反代词在助动词前，elle 在助动词后。",
+        "g": "ri-inv-neg-clitics"
+      },
+      {
+        "s": "À peine [arrivée], Léa a appelé sa mère.",
+        "x": [
+          [
+            "arrivé-t-elle",
+            "这里是分词结构，没有变位动词可倒装。"
+          ],
+          [
+            "arrivées",
+            "Léa 是单数。"
+          ]
+        ],
+        "z": "莱娅刚到就给母亲打了电话。",
+        "y": "过去分词的施事是 Léa，须作阴性单数配合。",
+        "g": "ri-a-peine-que"
+      },
+      {
+        "k": "x",
+        "q": "À peine était-il arrivé que l'orage a éclaté.",
+        "a": [
+          "Il était à peine arrivé que l'orage a éclaté."
+        ],
+        "h": "用 Il 开头保留原意",
+        "z": "他刚到，雷雨就来了。",
+        "y": "保留两个紧接的动作，把 à peine 放回助动词之后。",
+        "g": "ri-a-peine-que"
+      },
+      {
+        "k": "f",
+        "s": "Ainsi, {on a pu} réduire les coûts de moitié.",
+        "r": [],
+        "z": "这样一来，大家把成本减半了。",
+        "y": "ainsi 后既可用倒装，也可用逗号接陈述语序。",
+        "g": "ri-optional-inv-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "« Je viendrai demain », {il a dit}.",
+        "r": [
+          "a-t-il dit",
+          "dit-il"
+        ],
+        "z": "“我明天来，”他说。",
+        "y": "直接引语后作为书面插入句，倒装助动词和代词。",
+        "g": "ri-incise-inversion"
+      },
+      {
+        "s": "« La mairie ouvrira lundi », [a déclaré le maire].",
+        "x": [
+          [
+            "a le maire déclaré",
+            "名词主语须放在完整动词组后。"
+          ],
+          [
+            "a déclaré-t-il le maire",
+            "倒装发生在助动词上，此处有后置名词主语。"
+          ]
+        ],
+        "z": "“市政厅周一开放，”市长宣布。",
+        "y": "名词主语放在完整动词组后面。",
+        "g": "ri-incise-inversion"
+      },
+      {
+        "s": "Léa [dit] : « Entrez ! »",
+        "x": [
+          [
+            "dit-elle Léa",
+            "前置的 Léa 不应重复。"
+          ],
+          [
+            "elle dit-elle",
+            "冒号前的句子不需要再作引语插入句倒装。"
+          ]
+        ],
+        "z": "莱娅说：“请进！”",
+        "y": "冒号前是独立的主句，保留陈述语序。",
+        "g": "ri-incise-inversion"
+      },
+      {
+        "s": "Comme [le montre] ce tableau, les ventes progressent.",
+        "x": [
+          [
+            "montre-le",
+            "montre-le 是命令式语序。"
+          ],
+          [
+            "le montre-t-il",
+            "简单倒装已有名词主语，不用 il 复指。"
+          ]
+        ],
+        "z": "如这张表所示，销量在增长。",
+        "y": "le 代表图表所说明的事实，ce tableau 是动词主语。",
+        "g": "ri-comme-inversion",
+        "h": "用后置名词主语引证"
+      },
+      {
+        "k": "f",
+        "s": "Comme {ce tableau l'indique}, les ventes progressent.",
+        "r": [],
+        "z": "如这张表所示，销量在增长。",
+        "y": "名词主语也可前置，l' 是 indique 的宾语。",
+        "g": "ri-comme-inversion"
+      },
+      {
+        "k": "f",
+        "s": "Je vous {serais} gré de bien vouloir me répondre.",
+        "r": [
+          "saurais"
+        ],
+        "z": "如蒙回复，不胜感激。",
+        "y": "savoir gré 的条件式是 saurais。",
+        "g": "ri-register-upgrade"
+      },
+      {
+        "s": "Je vous serais [reconnaissante] de me répondre.",
+        "x": [
+          [
+            "reconnaissantes",
+            "写信人用 je，是单数。"
+          ],
+          [
+            "reconnaître",
+            "être 后需要形容词表语。"
+          ]
+        ],
+        "z": "如蒙回复，我将不胜感激。",
+        "y": "être 后的形容词随女性单数写信人配合。",
+        "g": "ri-register-upgrade",
+        "h": "一位女士写信"
+      },
+      {
+        "s": "[Il est] essentiel de préciser la date.",
+        "x": [
+          [
+            "Il a",
+            "形容词 essentiel 配系词 être。"
+          ],
+          [
+            "Il s'est de",
+            "此处不用自反结构。"
+          ]
+        ],
+        "z": "有必要明确日期。",
+        "y": "无人称 Il est 加形容词和 de 引出的不定式。",
+        "g": "ri-register-upgrade"
+      },
+      {
+        "k": "f",
+        "s": "{On peut se demander} si cette mesure suffira.",
+        "r": [],
+        "z": "人们可以思考这项措施是否足够。",
+        "y": "泛指 on 可用于正式书面论述。",
+        "g": "ri-on-nous-impersonal"
+      },
+      {
+        "k": "x",
+        "q": "On est allés au musée.",
+        "a": [
+          "Nous sommes allés au musée."
+        ],
+        "h": "同一群人，用 nous 改写",
+        "z": "我们去了博物馆。",
+        "y": "这里 on 指说话人一行，用 nous 时助动词也随之改变。",
+        "g": "ri-on-nous-impersonal"
+      },
+      {
+        "s": "Dans ce rapport, [il importe de] vérifier les chiffres.",
+        "x": [
+          [
+            "il importe que de",
+            "不定式由 de 引出，不再加 que。"
+          ],
+          [
+            "il importe du",
+            "du 含冠词，不能直接接动词。"
+          ]
+        ],
+        "z": "在这份报告中，有必要核实数字。",
+        "y": "无人称 il importe de 后接不定式。",
+        "g": "ri-on-nous-impersonal"
+      },
+      {
+        "s": "Ce [domaine] de recherche évolue rapidement.",
+        "x": [
+          [
+            "truc",
+            "truc 是口头泛称，正式文字要用具体名词。"
+          ],
+          [
+            "machin",
+            "machin 同样是口头泛称，不用于正式文字。"
+          ]
+        ],
+        "z": "这个研究领域发展很快。",
+        "y": "准确指出研究领域时用 domaine。",
+        "g": "ri-lexical-register",
+        "h": "正式介绍一个研究领域"
+      },
+      {
+        "k": "x",
+        "q": "Y a plein de trucs à étudier.",
+        "a": [
+          "Il reste de nombreux sujets à étudier.",
+          "Il y a de nombreux sujets à étudier."
+        ],
+        "h": "改写为正式书面法语，用 de nombreux sujets",
+        "z": "有许多课题有待研究。",
+        "y": "书面论述补全谓语，用 sujets 明确 trucs 的所指。",
+        "g": "ri-lexical-register"
+      },
+      {
+        "s": "Sans doute [suis-je] trop sévère avec eux.",
+        "x": [
+          [
+            "suis-t-je",
+            "je 前不补 t。"
+          ],
+          [
+            "suis je",
+            "倒装须有连字符。"
+          ]
+        ],
+        "z": "我大概对他们太严厉了。",
+        "y": "书面语中可见 suis-je，直接用连字符。",
+        "g": "ri-je-inversion"
+      },
+      {
+        "k": "f",
+        "s": "{Peut-être que je} me suis trompé de salle.",
+        "r": [],
+        "z": "我可能走错教室了。",
+        "y": "peut-être que 之后保留陈述语序。",
+        "g": "ri-je-inversion"
+      },
+      {
+        "s": "[Telles] sont nos conclusions.",
+        "x": [
+          [
+            "Tel",
+            "conclusions 是阴性复数。"
+          ],
+          [
+            "Tels",
+            "tels 是阳性复数。"
+          ]
+        ],
+        "z": "这就是我们的结论。",
+        "y": "前置表语与阴性复数 conclusions 配合。",
+        "g": "ri-attribut-fronting"
+      },
+      {
+        "s": "[Nombreux] sont les étudiants qui travaillent l'été.",
+        "x": [
+          [
+            "Nombreuse",
+            "étudiants 是阳性复数。"
+          ],
+          [
+            "Nombreuses",
+            "nombreuses 是阴性复数。"
+          ]
+        ],
+        "z": "有很多学生在夏天打工。",
+        "y": "前置表语随阳性复数 étudiants 配合。",
+        "g": "ri-attribut-fronting"
+      },
+      {
+        "s": "Ici [repose] le fondateur du village.",
+        "x": [
+          [
+            "est reposer",
+            "reposer 在此处直接变位。"
+          ],
+          [
+            "repose-t",
+            "后接名词主语时不加补音 t。"
+          ]
+        ],
+        "z": "这座村庄的创立者长眠于此。",
+        "y": "碑铭用处所前置，名词主语跟在动词后。",
+        "g": "ri-fronted-adverbial-inversion"
+      },
+      {
+        "s": "Sont [admises] les personnes inscrites avant le 1er mars.",
+        "x": [
+          [
+            "admis",
+            "personnes 是阴性复数，分词要有阴性词尾。"
+          ],
+          [
+            "admettre",
+            "被动谓语需要过去分词。"
+          ]
+        ],
+        "z": "3 月 1 日前登记的人士可获准入场。",
+        "y": "被动分词随阴性复数主语 personnes 配合。",
+        "g": "ri-fronted-adverbial-inversion"
+      },
+      {
+        "s": "[Puisse-t-il] réussir !",
+        "x": [
+          [
+            "Puisse-il",
+            "puisse 和 il 之间要加 t。"
+          ],
+          [
+            "Puisse-t'il",
+            "补音 t 后不用撇号。"
+          ]
+        ],
+        "z": "愿他成功！",
+        "y": "虚拟式 puisse 配合倒装主语，表示祝愿。",
+        "g": "ri-concessive-hypothetical-inv"
+      },
+      {
+        "s": "Je voudrais revenir, [ne serait-ce que] pour quelques jours.",
+        "x": [
+          [
+            "ne serait que ce",
+            "应先将 serait 与 ce 倒装，再接 que。"
+          ],
+          [
+            "ne serait-ce qui",
+            "固定表达以 que 结尾。"
+          ]
+        ],
+        "z": "我想回来，哪怕只待几天。",
+        "y": "ne serait-ce que 表示退一步的限定。",
+        "g": "ri-concessive-hypothetical-inv"
+      },
+      {
+        "s": "En vain [a-t-il] insisté.",
+        "x": [
+          [
+            "a-il",
+            "a 与 il 之间要补 t。"
+          ],
+          [
+            "a-t'il",
+            "补音 t 的两侧用连字符。"
+          ]
+        ],
+        "z": "他一再坚持，却无济于事。",
+        "y": "en vain 句首可引出助动词与主语的倒装。",
+        "g": "ri-more-adverbs"
+      },
+      {
+        "k": "x",
+        "q": "Ça me paraît pas utile.",
+        "a": [
+          "Cela ne me paraît pas utile."
+        ],
+        "h": "改成正式书面语：补全否定并用 cela",
+        "z": "我觉得这没有用处。",
+        "y": "正式书面语补全 ne，并用 cela 替换口头的 ça。",
+        "g": "ri-register-upgrade"
+      },
+      {
+        "s": "Lettre commençant par « Madame la Directrice, » : Je vous prie d'agréer, [Madame la Directrice], mes salutations distinguées.",
+        "x": [
+          [
+            "Monsieur",
+            "结尾称呼与开头不一致。"
+          ],
+          [
+            "chère amie",
+            "正式公函不用朋友间的称呼，也与开头不一致。"
+          ]
+        ],
+        "z": "以“尊敬的主任女士”开头的信，在结尾沿用相同称呼并致敬。",
+        "y": "结尾敬语里的称呼照抄开头的称呼。",
+        "g": "ri-formal-letter-formulas"
+      },
+      {
+        "s": "Peut-être [viendront-ils demain.]",
+        "x": [
+          [
+            "viendront-ils demain ?",
+            "这是陈述句，句首副词引起的倒装不表示提问，句末用句号。"
+          ],
+          [
+            "qu'ils viendront-ils demain.",
+            "que 与倒装只能二选一，不可叠用。"
+          ]
+        ],
+        "h": "陈述一个推测，不是提问",
+        "z": "他们也许明天来。",
+        "y": "Peut-être 后的倒装是书面陈述句，用句号收尾。",
+        "g": "ri-adverb-inv-basic"
+      },
+      {
+        "k": "f",
+        "s": "Dans l'attente de votre réponse, {je vous prie d'agréer}, Madame, mes salutations distinguées.",
+        "r": [],
+        "z": "静候回复，顺致崇高敬意。",
+        "y": "原句正确：等待回复的是写信人，主句用 je 作主语，正是写作规范推荐的接法。",
+        "g": "ri-formal-letter-formulas"
+      }
+    ]
+  }
+}
