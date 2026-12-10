@@ -386,6 +386,10 @@
           [
             "personne rencontré",
             "personne 作 rencontré 的宾语时放在分词后"
+          ],
+          [
+            "personne rencontrer",
+            "复合过去时需要过去分词，宾语 personne 在分词后"
           ]
         ]
       },
@@ -416,6 +420,10 @@
           [
             "que rendu la clé rouge",
             "这里要限定归还的对象，que 应紧靠 la clé rouge"
+          ],
+          [
+            "rendu la clé que rouge",
+            "限定的是整个名词短语，que 不能插在 clé 和 rouge 之间"
           ]
         ]
       },
@@ -3015,6 +3023,10 @@
           [
             "vais à partir",
             "表示将要做时，aller 直接接不定式"
+          ],
+          [
+            "vais de partir",
+            "de 用在 venir de 表示刚做完的结构中，不能放在表示将来的 aller 后"
           ]
         ],
         "z": "我的出租车到了，我马上就走。",
