@@ -303,7 +303,7 @@
       ],
       "drills": [
         {
-          "s": "Vous partez quand en stage ?"
+          "s": "Quand pars-tu ?"
         }
       ],
       "refs": [
@@ -879,6 +879,9 @@
       "drills": [
         {
           "s": "Que tu fais ce soir ?"
+        },
+        {
+          "s": "Que lui as-tu dit ?"
         }
       ],
       "refs": [
@@ -1022,7 +1025,8 @@
       "claim": "quoi de 后接阳性单数形容词。",
       "cue": "阳性单数形容词",
       "examples": [
-        "{c:Quoi} de neuf depuis la semaine dernière ?"
+        "{c:Quoi} de neuf depuis la semaine dernière ?",
+        "Quoi d'autre ?"
       ],
       "drills": [
         {
@@ -1424,7 +1428,7 @@
       ],
       "drills": [
         {
-          "s": "D'où vient ce train ? — De Dijon."
+          "s": "Quand pars-tu ? — Demain matin."
         }
       ],
       "refs": [
@@ -2268,10 +2272,11 @@
       "kind": "condition",
       "strength": "preferred",
       "rule": "int-inv-noun-simple",
-      "claim": "间宾或状语可能造成修饰歧义，推荐复合倒装。",
-      "cue": "歧义",
+      "claim": "动词后有间宾或状语时推荐复合倒装；简单倒装不算错但别扭，可能造成修饰歧义。",
+      "cue": "简单倒装不算错",
       "examples": [
-        "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ? / Avec qui partira le directeur de l'agence pour les États-Unis ?"
+        "Avec qui le directeur de l'agence partira-t-il pour les États-Unis ? / Avec qui partira le directeur de l'agence pour les États-Unis ?",
+        "Quand le directeur {v:parlera-t-il} aux employés ?"
       ],
       "drills": [
         {
@@ -2675,14 +2680,18 @@
       "kind": "condition",
       "strength": "must",
       "rule": "int-inv-other-subjects",
-      "claim": "cela、quelqu'un 留在动词前，用 il 复指。",
+      "claim": "cela、quelqu'un、tout 等留在动词前，用 il 复指。",
       "cue": "用 il 复指",
       "examples": [
-        "Cela vous convient-il ? / Quelqu'un a-t-il appelé ?"
+        "Cela vous convient-il ? / Quelqu'un a-t-il appelé ?",
+        "Tout est-il prêt ?"
       ],
       "drills": [
         {
           "s": "Cela vous convient-il ?"
+        },
+        {
+          "s": "Tout est-il prêt ?"
         }
       ],
       "refs": [
@@ -3935,6 +3944,109 @@
       "from": [
         "F-I05"
       ]
+    },
+    {
+      "id": "noun-simple-combien",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "int-inv-noun-simple",
+      "claim": "combien 后动词没有补足成分时，名词主语可简单倒装，也可复合倒装。",
+      "cue": "comment、combien 开头",
+      "examples": [
+        "Combien {v:coûte} ce billet ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "other",
+          "title": "Université de Neuchâtel · G. Zumwald",
+          "topic": "部分疑问句中名词主语后置的条件",
+          "status": "unchecked",
+          "url": "https://libra.unine.ch/server/api/core/bitstreams/bdf967b4-45f9-49ae-8d69-d22f24aeb34e/content"
+        }
+      ],
+      "from": [
+        "F-I76",
+        "O-13"
+      ],
+      "drills": [
+        {
+          "s": "Combien coûte ce billet ?"
+        }
+      ]
+    },
+    {
+      "id": "que-infinitive-direct",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "int-infinitive-q",
+      "claim": "直接问句问「做什么」用 que 加不定式：Que faire ?",
+      "cue": "que 加不定式",
+      "examples": [
+        "Que faire ? / Que dire de plus ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "O-14",
+        "F-I77"
+      ],
+      "drills": [
+        {
+          "s": "Que faire en cas de retard ?"
+        }
+      ]
+    },
+    {
+      "id": "comment-se-fait-il",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "int-inv-other-subjects",
+      "claim": "Comment se fait-il que 询问原因，从句通常用虚拟式。",
+      "cue": "从句通常用虚拟式",
+      "examples": [
+        "Comment se fait-il que le train soit en retard ?"
+      ],
+      "refs": [
+        {
+          "source": "grevisse",
+          "title": "Le Bon Usage",
+          "topic": "疑问句中的主语倒装",
+          "status": "unchecked"
+        },
+        {
+          "source": "riegel",
+          "title": "Grammaire méthodique du français",
+          "topic": "句类与语序：疑问句中的主语倒装",
+          "status": "unchecked"
+        }
+      ],
+      "from": [
+        "F-I78"
+      ]
     }
   ],
   "candidates": [
@@ -4672,6 +4784,31 @@
       "id": "O-08",
       "by": "opus",
       "text": "间接与条件 si 的时态区别"
+    },
+    {
+      "id": "F-I76",
+      "by": "fable",
+      "text": "名词主语简单倒装：Combien coûte ce billet ?"
+    },
+    {
+      "id": "O-13",
+      "by": "opus",
+      "text": "名词主语简单倒装：Combien coûte ce billet ?"
+    },
+    {
+      "id": "O-14",
+      "by": "opus",
+      "text": "直接问句 que + 不定式：Que faire ?"
+    },
+    {
+      "id": "F-I77",
+      "by": "fable",
+      "text": "直接问句 que + 不定式：Que faire ?"
+    },
+    {
+      "id": "F-I78",
+      "by": "fable",
+      "text": "Comment se fait-il que 询问原因，从句通常用虚拟式。"
     }
   ],
   "decisions": [
@@ -4908,6 +5045,34 @@
         "F-I37",
         "F-I05",
         "F-I09"
+      ]
+    },
+    {
+      "id": "D22",
+      "topic": "noun-simple-combien",
+      "positions": {
+        "fable": "保留倒装条件、代词主语、quoi 与特殊问法。",
+        "opus": "明确 combien 的倒装选择与 que 加不定式的直接问法。"
+      },
+      "ruling": "补全条件、例句和练习，固定问法列为识读。",
+      "reason": "候选内容不得在合并时删减。combien 后的名词主语简单倒装在基线已有，迁移时丢失。",
+      "items": [
+        "noun-simple-combien",
+        "inv-cela-quelquun",
+        "noun-simple-other-complements",
+        "quoi-de",
+        "que-infinitive-direct",
+        "comment-se-fait-il"
+      ],
+      "candidates": [
+        "F-I76",
+        "O-13",
+        "F-I34",
+        "F-I27",
+        "F-I46",
+        "F-I77",
+        "O-14",
+        "F-I78"
       ]
     }
   ]

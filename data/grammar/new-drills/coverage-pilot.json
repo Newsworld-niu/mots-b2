@@ -142,7 +142,8 @@
         "s": "{Que tu fais} ce soir ?",
         "r": [
           "Que fais-tu",
-          "Qu'est-ce que tu fais"
+          "Qu'est-ce que tu fais",
+          "Tu fais quoi"
         ],
         "z": "你今晚做什么？",
         "y": "句首 que 要与倒装搭配，也可改用 qu'est-ce que。",
@@ -169,7 +170,9 @@
         "s": "{Qui est-ce que tu parles avec} ?",
         "r": [
           "Avec qui est-ce que tu parles",
-          "Tu parles avec qui"
+          "Tu parles avec qui",
+          "Avec qui parles-tu",
+          "Avec qui tu parles"
         ],
         "z": "你在跟谁说话？",
         "y": "avec 与 qui 可以一起前置或一起留在后面。",
@@ -432,7 +435,8 @@
         "s": "{Vient Paul} ?",
         "r": [
           "Paul vient-il",
-          "Est-ce que Paul vient"
+          "Est-ce que Paul vient",
+          "Paul vient"
         ],
         "z": "保罗来吗？",
         "y": "是非问采用倒装时，名词留前，由代词复指。",
@@ -442,7 +446,8 @@
         "k": "f",
         "s": "Où {a acheté Marie} ce livre ?",
         "r": [
-          "Marie a-t-elle acheté"
+          "Marie a-t-elle acheté",
+          "est-ce que Marie a acheté"
         ],
         "z": "玛丽在哪里买的这本书？",
         "y": "ce livre 是保留在动词后的直宾名词。",
@@ -452,12 +457,13 @@
         "k": "f",
         "s": "Pourquoi {part votre frère} ?",
         "r": [
-          "votre frère part-il"
+          "votre frère part-il",
+          "est-ce que votre frère part"
         ],
         "z": "您哥哥为什么走？",
         "y": "当代标准提问中，pourquoi 后的名词主语用复合倒装。",
         "g": "int-inv-noun-complex",
-        "h": "当代标准书面法语"
+        "h": "当代标准法语"
       },
       {
         "s": "Quand [ce musée sera-t-il] ouvert au public ?",
@@ -497,7 +503,8 @@
         "s": "Où {est Paul allé} ?",
         "r": [
           "est allé Paul",
-          "Paul est-il allé"
+          "Paul est-il allé",
+          "est-ce que Paul est allé"
         ],
         "z": "保罗去了哪里？",
         "y": "名词后置时放在助动词和过去分词之后。",
@@ -989,6 +996,73 @@
         "z": "谁还要咖啡？——我们俩。",
         "y": "qui 作主语，动词用第三人称单数。",
         "g": "int-qui-que-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Combien {coûte ce billet} ?",
+        "r": [],
+        "z": "这张票多少钱？",
+        "y": "combien 后动词没有直宾名词，名词主语可直接放在动词后；也可说 Combien ce billet coûte-t-il ?。",
+        "g": "int-inv-noun-simple"
+      },
+      {
+        "s": "Tout [est-il] prêt ?",
+        "x": [
+          [
+            "est-t-il",
+            "est 的词尾已有 t。"
+          ],
+          [
+            "est-elle",
+            "tout 作主语时用 il 复指。"
+          ]
+        ],
+        "z": "一切都准备好了吗？",
+        "y": "tout 留在动词前，用 il 复指。",
+        "g": "int-inv-other-subjects"
+      },
+      {
+        "k": "x",
+        "q": "Quand pars-tu ?",
+        "a": [
+          "Tu pars quand ?"
+        ],
+        "h": "改成熟人间的口语问法（疑问词放句末）",
+        "z": "你什么时候走？",
+        "y": "熟人交谈时常把疑问词留在句末，配升调。",
+        "g": "int-three-registers"
+      },
+      {
+        "s": "[Quand] pars-tu ? — Demain matin.",
+        "x": [
+          [
+            "Où",
+            "答句是时间，不是地点。"
+          ],
+          [
+            "Comment",
+            "答句是时间，不是方式。"
+          ]
+        ],
+        "z": "你什么时候走？——明天早上。",
+        "y": "答句是时间，用 quand 提问。",
+        "g": "int-wh-adverbs"
+      },
+      {
+        "s": "[Que] faire en cas de retard ?",
+        "x": [
+          [
+            "Qu'est-ce que",
+            "qu'est-ce que 后接带主语的变位动词，不直接接不定式。"
+          ],
+          [
+            "Ce que",
+            "ce que 用于间接问句，不能开启直接问句。"
+          ]
+        ],
+        "z": "如果迟到了该怎么办？",
+        "y": "直接问句问做什么，用 que 加不定式。",
+        "g": "int-infinitive-q"
       }
     ],
     "registre-inversion": [
@@ -997,10 +1071,11 @@
         "s": "Peut-être qu'il {vienne} demain.",
         "r": [
           "viendra",
-          "vient"
+          "vient",
+          "viendrait"
         ],
         "z": "他也许明天来。",
-        "y": "peut-être que 表推测，后接直陈式。",
+        "y": "peut-être que 后接直陈式或条件式，不用虚拟式。",
         "g": "ri-adverb-inv-basic"
       },
       {
@@ -1080,7 +1155,8 @@
         ],
         "z": "保罗也许会跟我们来。",
         "y": "在规范书面语中用名词加复指代词，或用 peut-être que。",
-        "g": "ri-compound-inversion"
+        "g": "ri-compound-inversion",
+        "h": "规范书面语"
       },
       {
         "k": "o",
@@ -1152,7 +1228,8 @@
         "k": "f",
         "s": "« Je viendrai demain », {il a dit}.",
         "r": [
-          "a-t-il dit"
+          "a-t-il dit",
+          "dit-il"
         ],
         "z": "“我明天来，”他说。",
         "y": "直接引语后作为书面插入句，倒装助动词和代词。",
@@ -1460,14 +1537,59 @@
       },
       {
         "k": "x",
-        "q": "Ça ne me paraît pas utile.",
+        "q": "Ça me paraît pas utile.",
         "a": [
           "Cela ne me paraît pas utile."
         ],
-        "h": "用 cela 改写，保留否定",
+        "h": "改成正式书面语：补全否定并用 cela",
         "z": "我觉得这没有用处。",
-        "y": "用 cela 替换口头常用的 ça，否定结构保留 ne。",
+        "y": "正式书面语补全 ne，并用 cela 替换口头的 ça。",
         "g": "ri-register-upgrade"
+      },
+      {
+        "s": "Lettre commençant par « Madame la Directrice, » : Je vous prie d'agréer, [Madame la Directrice], mes salutations distinguées.",
+        "x": [
+          [
+            "Monsieur",
+            "结尾称呼与开头不一致。"
+          ],
+          [
+            "chère amie",
+            "正式公函不用朋友间的称呼，也与开头不一致。"
+          ]
+        ],
+        "z": "以“尊敬的主任女士”开头的信，在结尾沿用相同称呼并致敬。",
+        "y": "结尾敬语里的称呼照抄开头的称呼。",
+        "g": "ri-formal-letter-formulas"
+      },
+      {
+        "s": "Peut-être viendront-ils [demain.]",
+        "x": [
+          [
+            "demain ?",
+            "这是陈述句，句首副词引起的倒装不表示提问，句末用句号。"
+          ]
+        ],
+        "h": "陈述一个推测，不是提问",
+        "z": "他们也许明天来。",
+        "y": "Peut-être 后的倒装是书面陈述句，用句号收尾。",
+        "g": "ri-adverb-inv-basic"
+      },
+      {
+        "s": "Dans l'attente de votre réponse, [je vous prie d'agréer], Madame, mes salutations distinguées.",
+        "x": [
+          [
+            "veuillez agréer",
+            "Dans l'attente de 说的是写信人在等，主句推荐以 je 作主语。"
+          ],
+          [
+            "je te prie d'agréer",
+            "正式公函用 vous。"
+          ]
+        ],
+        "z": "静候回复，顺致崇高敬意。",
+        "y": "Dans l'attente de… 之后推荐让主句主语与写信人一致：je vous prie…。",
+        "g": "ri-formal-letter-formulas"
       }
     ]
   }

@@ -14572,7 +14572,7 @@
           "tier": "core",
           "group": "句首副词倒装",
           "h": "句首 Peut-être / Sans doute 倒装 vs Peut-être que 与副词后置",
-          "text": "书面语中，{k:Peut-être}（也许）和 {k:Sans doute}（大概、想必，区别于表「毫无疑问」的 sans aucun doute）放在句首且不带 que 时，主语与动词按常规倒装（Peut-être {v:viendra-t-il}、Sans doute {v:a-t-elle} déjà quitté le bureau）。不想倒装时有两种规范写法：一是把副词移到动词后（Il viendra {k:peut-être}，中性通用），二是接 {k:Peut-être que} + 陈述语序（日常标准；注：sans doute que 偏口语非正式，正式写作宜避开）。注意 que 与倒装只能二选一，不可叠用。这里表达对事实的推测，peut-être que 后用直陈式。sans aucun doute 表确信，句首通常不倒装。句首倒装也可以是陈述句，用句号收尾，ce、on 和无人称 il 都可作倒装主语。读到能认：口头叙述可能保留正序，也可能听到 sans doute que。",
+          "text": "书面语中，{k:Peut-être}（也许）和 {k:Sans doute}（大概、想必，区别于表「毫无疑问」的 sans aucun doute）放在句首且不带 que 时，主语与动词按常规倒装（Peut-être {v:viendra-t-il}、Sans doute {v:a-t-elle} déjà quitté le bureau）。不想倒装时有两种规范写法：一是把副词移到动词后（Il viendra {k:peut-être}，中性通用），二是接 {k:Peut-être que} + 陈述语序（日常标准；注：sans doute que 偏口语非正式，正式写作宜避开）。注意 que 与倒装只能二选一，不可叠用。这里表达对事实的推测，peut-être que 后用直陈式或条件式（Peut-être qu'il faudrait attendre），不用虚拟式。sans aucun doute 表确信，句首通常不倒装。句首倒装也可以是陈述句，用句号收尾，ce、on 和无人称 il 都可作倒装主语。读到能认：口头叙述可能保留正序，也可能听到 sans doute que。",
           "formula": [
             "{k:Peut-être} / {k:Sans doute} + 动词-代词主语（书面常规倒装）",
             "{k:Peut-être que} + 主语 + 动词（日常不倒装）· 主语 + 动词 + {k:peut-être} / {k:sans doute}（中性）"
@@ -14604,6 +14604,10 @@
             [
               "Sans doute qu'il est parti. / Peut-être il est déjà loin.",
               "他大概已经走了。／也许他已经走远了。"
+            ],
+            [
+              "Peut-être qu'il faudrait attendre.",
+              "也许应该再等等。"
             ]
           ]
         },
@@ -14829,7 +14833,7 @@
           "tier": "advanced",
           "group": "其他书面倒装",
           "h": "引语插入句：谁说的？",
-          "text": "书面引语后的插入句中，说话动词与代词主语倒装；复合时态倒装助动词。用名词点明说话人时，可把名词放在动词组后。若先介绍说话人，再用冒号引出话语，前面的主句用陈述语序。",
+          "text": "书面引语后的插入句中，说话动词与代词主语倒装；复合时态倒装助动词。用名词点明说话人时，可把名词放在动词组后。若先介绍说话人，再用冒号引出话语，前面的主句用陈述语序。读到能认：semble-t-il、paraît-il 作评注插入句，同样倒装。",
           "formula": [
             "« 引语 », 动词-主语（{v:a-t-il} dit / {v:précisa} le maire）"
           ],
@@ -14850,6 +14854,10 @@
               "« La réforme entrera en vigueur en janvier », {v:a-t-il} précisé devant la presse.",
               "「这项改革将于一月生效，」他在媒体面前明确表示。",
               "直接引语后的插入句常规主谓倒装"
+            ],
+            [
+              "Le projet est, semble-t-il, abandonné. / Il a, paraît-il, démissionné.",
+              "这个项目似乎已被放弃。／据说他已辞职。"
             ]
           ]
         },
@@ -14858,7 +14866,7 @@
           "tier": "advanced",
           "group": "其他书面倒装",
           "h": "comme 引证：主语前置或后置",
-          "text": "引证图表、数据时，推荐用 Comme le montre ce tableau；le 指代要说明的事实，ce tableau 是 montre 的主语。Comme ce tableau l'indique 也合乎规范，读者可按主语长短选择。",
+          "text": "引证图表、数据时，推荐用 Comme le montre ce tableau；le 指代要说明的事实，ce tableau 是 montre 的主语。Comme ce tableau l'indique 也合乎规范，读者可按主语长短选择。读到能认：关系从句里名词主语也常后置（les mesures qu'a annoncées le gouvernement），主讲见「关系代词 qui、que、dont、où」。",
           "ex": [
             [
               "Comme le montre ce tableau, les ventes progressent. / Comme ce tableau l'indique, les ventes progressent.",
@@ -14867,6 +14875,10 @@
             [
               "Comme l'indiquent ces chiffres, les prix augmentent.",
               "正如这些数字所示，价格在上涨。"
+            ],
+            [
+              "Voici les mesures qu'a annoncées le gouvernement.",
+              "这些是政府宣布的措施。"
             ]
           ]
         },
@@ -15004,7 +15016,7 @@
           "tier": "detail",
           "group": "文学倒装与公函套语",
           "h": "正式公函固定套语：saurions gré、trouver ci-joint 与 salutations distinguées",
-          "text": "法语行政公函、求职信与官方致函有三类高频固定礼貌套语：委婉致谢请求用 « Nous vous {v:saurions} gré de bien vouloir + 不定式 »（savoir gré à qqn de 的条件式）；附寄材料用 « Je vous {v:prie} de bien vouloir trouver ci-joint + 名词 »；信末敬语用 « Je vous {v:prie} d'agréer, Madame, mes salutations distinguées »（呼应开头称呼，不混用口语祝语）。推荐让称呼与开头一致。读到能认：有些公函沿用 l'expression de mes salutations distinguées，OQLF 不建议 l'expression de 后接 salutations。读到能认：ci-joint 在句首或紧接名词前通常不变（Ci-joint les documents demandés），放在名词后随名词配合（les pièces ci-jointes）。",
+          "text": "法语行政公函、求职信与官方致函有三类高频固定礼貌套语：委婉致谢请求用 « Nous vous {v:saurions} gré de bien vouloir + 不定式 »（savoir gré à qqn de 的条件式）；附寄材料用 « Je vous {v:prie} de bien vouloir trouver ci-joint + 名词 »；信末敬语用 « Je vous {v:prie} d'agréer, Madame, mes salutations distinguées »（呼应开头称呼，不混用口语祝语）。推荐让称呼与开头一致。读到能认：有些公函沿用 l'expression de mes salutations distinguées，OQLF 不建议 l'expression de 后接 salutations。读到能认：ci-joint 在句首或紧接名词前通常不变（Ci-joint les documents demandés），放在名词后随名词配合（les pièces ci-jointes）。以 Dans l'attente de votre réponse 开头时，推荐接 je vous prie d'agréer…，让主句主语与等待回复的写信人一致，不接 veuillez。",
           "formula": [
             "Je / Nous vous {v:saurais} / {v:saurions} gré de bien vouloir + 不定式",
             "Je vous {v:prie} de bien vouloir trouver ci-joint …",
@@ -15033,6 +15045,10 @@
             [
               "Ci-joint les documents demandés. / Veuillez consulter les pièces ci-jointes.",
               "随函附上所需文件。／请查阅随附文件。"
+            ],
+            [
+              "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées.",
+              "静候回复，顺致崇高敬意。"
             ]
           ]
         },
@@ -15041,7 +15057,7 @@
           "tier": "detail",
           "group": "文学倒装与公函套语",
           "h": "前置表语与后置主语",
-          "text": "读到能认：正式书面表达有时把表语放在句首。tels、nombreux 等仍与后面的名词主语配合，être 也随该主语变化。",
+          "text": "读到能认：正式书面表达有时把表语放在句首。tels、nombreux、rares 等仍与后面的名词主语配合，être 也随该主语变化。",
           "ex": [
             [
               "Telles sont nos conclusions.",
@@ -15050,6 +15066,10 @@
             [
               "Nombreux sont les étudiants qui travaillent l'été.",
               "有很多学生在夏天打工。"
+            ],
+            [
+              "Rares sont les villes qui offrent ce service.",
+              "提供这项服务的城市很少。"
             ]
           ]
         },
@@ -15303,7 +15323,7 @@
         {
           "wrong": "Peut-être qu'il vienne demain.",
           "right": "{k:Peut-être qu'}il {v:viendra} demain.",
-          "why": "peut-être que 表示推测，后接直陈式。",
+          "why": "peut-être que 后接直陈式或条件式，不用虚拟式。",
           "tag": "ri-adverb-inv-basic"
         },
         {
@@ -15468,7 +15488,10 @@
         {"match": "Puisse-t-il réussir !", "g": "ri-concessive-hypothetical-inv"},
         {"match": "Je voudrais revenir, ne serait-ce que pour quelques jours.", "g": "ri-concessive-hypothetical-inv"},
         {"match": "En vain a-t-il insisté.", "g": "ri-more-adverbs"},
-        {"match": "Ça ne me paraît pas utile.", "g": "ri-register-upgrade"}
+        {"match": "Ça me paraît pas utile.", "g": "ri-register-upgrade"},
+        {"match": "Lettre commençant par « Madame la Directrice, » : Je vous prie d'agréer, Madame la Directrice, mes salutations distinguées.", "g": "ri-formal-letter-formulas"},
+        {"match": "Peut-être viendront-ils demain.", "g": "ri-adverb-inv-basic"},
+        {"match": "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées.", "g": "ri-formal-letter-formulas"}
       ],
       "related": [
         "connecteurs",
@@ -15477,7 +15500,8 @@
         "impersonnel",
         "modaux",
         "negation-nuances",
-        "passe-simple"
+        "passe-simple",
+        "relatifs"
       ]
     },
     "hypothese-systeme": {

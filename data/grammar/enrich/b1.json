@@ -6007,7 +6007,7 @@
       "decide": [
         "是间接问句还是感叹句？ → 间接问句不用 est-ce que 也不作代词连字符倒装，一般疑问用 si，问「什么」作主 / 宾改用 ce qui / ce que（代词主语保持陈述语序；名词主语在 où / quand / comment / ce que 等后、动词不带直宾时常见简单倒装；si 后不倒装，间接问句不用复合倒装）；常见感叹句用陈述语序；直接问句 → 下一步",
         "选定语体与基本语序 → 口语用陈述语序配升调（疑问词常放句末，que 改用 quoi）；标准用 (疑问词 +) est-ce que + 陈述语序（不叠加代词倒装）；正式用主谓倒装（复合时态只倒装助动词）",
-        "正式问句先看疑问成分：疑问词作主语不倒装；名词主语的是非问、pourquoi 问句或动词带直宾名词时必须复合倒装；que 作宾语或疑问词作表语时只能简单倒装；où 等后没有补足成分时两种都对；仍有间宾、状语或表语时推荐复合倒装。拿不准用 est-ce que 加陈述语序。",
+        "正式问句先看疑问成分：疑问词作主语不倒装；名词主语的是非问、pourquoi 问句或动词带直宾名词时必须复合倒装；que 作宾语或疑问词作表语时只能简单倒装；où / quand / comment / combien 或作宾语的 quel + 名词之后，没有补足成分时两种都对；仍有间宾、状语或表语时推荐复合倒装。拿不准用 est-ce que 加陈述语序。",
         "正式倒装还要看动词词尾拼写与主语 je → 词尾 -e / -a / -c + il / elle / on 中间加 -t-，-t / -d 不加；je + pouvoir 直陈式现在时改用 Puis-je，其他不自然的 je 现在时倒装改用 est-ce que",
         "问人还是问物，在句中作什么成分？ → 介词后：问人用 qui，泛问物用 quoi（已知范围选一用 auquel / duquel 等）；作主语：问人用 qui / qui est-ce qui，问物常用 qu'est-ce qui（正式无人称也可用 Que se passe-t-il ?）；作直宾：问人用 qui / qui est-ce que，问物用 que（句首倒装）/ qu'est-ce que / quoi（动词后）",
         "修饰名词还是代替名词选「哪一个」？ → 接名词或 être + 名词用 quel(le)(s)；代替「quel + 名词」在已知范围里挑用 lequel(le)(s)，遇 à / de 缩合为 auquel、duquel、auxquels、desquels 等（阴性单数 à laquelle / de laquelle 不缩合）"
@@ -6214,6 +6214,10 @@
             [
               "Avec qui est-ce que tu parles ? / Tu parles avec qui ?",
               "你在跟谁说话？"
+            ],
+            [
+              "Quoi d'autre ?",
+              "还有别的吗？"
             ]
           ]
         },
@@ -6418,10 +6422,20 @@
             [
               "Qu'est-ce que dit le professeur ?",
               "老师说什么？"
+            ],
+            [
+              "Combien {v:coûte} ce billet ?",
+              "这张票多少钱？",
+              "combien 后动词无直宾名词 → 简单倒装"
+            ],
+            [
+              "Quand le directeur {v:parlera-t-il} aux employés ?",
+              "主任什么时候对员工讲话？",
+              "动词后有间宾 → 推荐复合倒装"
             ]
           ],
           "h": "简单倒装：名词放在哪里？",
-          "text": "où、quand、comment 等开头，动词没有后续补足语时，两种都对，短问句用简单倒装通常更自然。名词放在整个动词组之后，包括过去分词，不说 *Où est Paul allé ?。有间接宾语或状语时推荐复合倒装，因为简单倒装可能产生修饰歧义：Avec qui partira le directeur de l'agence pour les États-Unis ? 末尾地点也可能被理解成修饰 l'agence。作宾语的 quel + 名词也可引出简单倒装。读到能认：est-ce que 后有时也能看到名词主语后置。"
+          "text": "où、quand、comment、combien 开头，动词没有后续补足语时，两种都对，短问句用简单倒装通常更自然。名词放在整个动词组之后，包括过去分词，不说 *Où est Paul allé ?。动词后还有间接宾语或状语时推荐复合倒装（Quand le directeur parlera-t-il aux employés ?）；简单倒装不算错，但读起来别扭，还可能产生修饰歧义，读到能认：Avec qui partira le directeur de l'agence pour les États-Unis ? 末尾地点也可能被理解成修饰 l'agence。作宾语的 quel + 名词也可引出简单倒装。读到能认：est-ce que 后有时也能看到名词主语后置。"
         },
         {
           "id": "int-que-vs-qui-noun-inv",
@@ -6492,10 +6506,18 @@
             [
               "Y a-t-il une gare ici ? / N'y a-t-il pas de bus ?",
               "这里有车站吗？／没有公交吗？"
+            ],
+            [
+              "Tout est-il prêt ?",
+              "一切都准备好了吗？"
+            ],
+            [
+              "Comment se fait-il que le train soit en retard ?",
+              "火车怎么会晚点呢？"
             ]
           ],
           "h": "ce、on、cela 与无人称 il",
-          "text": "ce、on 可直接与动词倒装；cela 或 quelqu'un 留在动词前，用 il 复指。问物作主语：日常用 Qu'est-ce qui se passe ?；正式书面推荐无人称倒装 Que se passe-t-il ?、Que reste-t-il ?（il 是形式主语，不指代某个人）。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。"
+          "text": "ce、on 可直接与动词倒装；cela、quelqu'un、tout 等 留在动词前，用 il 复指。问物作主语：日常用 Qu'est-ce qui se passe ?；正式书面推荐无人称倒装 Que se passe-t-il ?、Que reste-t-il ?（il 是形式主语，不指代某个人）。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。读到能认：Comment se fait-il que 询问原因并带惊讶语气，从句通常用虚拟式。"
         },
         {
           "id": "int-inv-compound-neg",
@@ -6598,7 +6620,7 @@
           "tier": "advanced",
           "group": "疑问词进阶",
           "h": "不定式疑问与提出建议",
-          "text": "说话人思量怎么办时，可以用疑问词加不定式。间接问句的行动者能由上下文确定时，问「做什么」推荐用 quoi faire；展开后写 ce que je dois faire。Pourquoi ne pas + 不定式常用来提出建议。",
+          "text": "说话人思量怎么办时，可以用疑问词加不定式。直接问句问「做什么」用 que 加不定式：Que faire ?间接问句的行动者能由上下文确定时，问「做什么」推荐用 quoi faire；展开后写 ce que je dois faire。Pourquoi ne pas + 不定式常用来提出建议。",
           "ex": [
             [
               "Où aller maintenant ?",
@@ -6611,6 +6633,10 @@
             [
               "Pourquoi ne pas prendre le train ?",
               "为什么不坐火车呢？"
+            ],
+            [
+              "Que faire ? / Que dire de plus ?",
+              "怎么办？／还能说什么呢？"
             ]
           ]
         },
@@ -7264,7 +7290,12 @@
         {"match": "À quoi bon continuer ?", "g": "int-literary-fixed-questions"},
         {"match": "Vous avez réservé pour ce soir ?", "g": "int-three-registers"},
         {"match": "Qu'as-tu décidé ?", "g": "int-qui-que-quoi"},
-        {"match": "Dis-moi de qui elle parle.", "g": "int-indirect-q"}
+        {"match": "Dis-moi de qui elle parle.", "g": "int-indirect-q"},
+        {"match": "Combien coûte ce billet ?", "g": "int-inv-noun-simple"},
+        {"match": "Tout est-il prêt ?", "g": "int-inv-other-subjects"},
+        {"match": "Quand pars-tu ?", "g": "int-three-registers"},
+        {"match": "Quand pars-tu ? — Demain matin.", "g": "int-wh-adverbs"},
+        {"match": "Que faire en cas de retard ?", "g": "int-infinitive-q"}
       ],
       "related": [
         "relatifs",

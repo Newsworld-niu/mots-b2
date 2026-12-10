@@ -1419,7 +1419,7 @@ test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 over
     nominalisation: 6,
     impersonnel: 2,
     causatif: 2,
-    "registre-inversion": 14,
+    "registre-inversion": 16,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {
     const pt = grammar.points.find((p) => p.id === id)!;

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { checkTyped } from "../../src/lib/grammar.ts";
 import {
   checkCoverage,
   normCoverageText,
@@ -29,11 +30,11 @@ test("each pilot has a complete coverage contract", () => {
   for (const [name, expected] of [
     [
       "interrogation",
-      [...ids("F-I", 1, 75), ...ids("A-", 1, 64), ...ids("O-", 1, 8)],
+      [...ids("F-I", 1, 78), ...ids("A-", 1, 64), ...ids("O-", 1, 8), ...ids("O-", 13, 14)],
     ],
     [
       "registre-inversion",
-      [...ids("F-R", 1, 47), ...ids("A-", 65, 99), ...ids("O-", 9, 12)],
+      [...ids("F-R", 1, 50), ...ids("A-", 65, 99), ...ids("O-", 9, 12)],
     ],
   ] as const) {
     const contract = JSON.parse(
@@ -410,6 +411,8 @@ test("pilot tiers, grouping and learner-facing evidence", () => {
   int.rules.find((r) => r.id === "int-que-vs-qui-noun-inv")!.tier = "detail";
   const complex = int.rules.find((r) => r.id === "int-inv-noun-complex")!;
   complex.text = complex.text.replaceAll("表语", "");
+  const simple = int.rules.find((r) => r.id === "int-inv-noun-simple")!;
+  simple.text = simple.text.replaceAll("combien", "");
   const problems = checkCoverage(
     { points: data.points.map((p) => changed.find((c) => c.id === p.id) ?? p) },
     readCoverageDir("data/grammar/coverage"),
@@ -420,4 +423,25 @@ test("pilot tiers, grouping and learner-facing evidence", () => {
     ),
   );
   assert.ok(problems.some((s) => s.includes("noun-inv-attribute cue:")));
+  assert.ok(problems.some((s) => s.includes("noun-simple-combien cue:")));
+});
+
+test("reviewed corrections accept every valid answer in context", () => {
+  const cases: [string, string[]][] = [
+    ["Qui est-ce que tu parles avec ?",["Avec qui est-ce que tu parles","Tu parles avec qui","Avec qui parles-tu","Avec qui tu parles"]],
+    ["Où a acheté Marie ce livre ?",["Marie a-t-elle acheté","est-ce que Marie a acheté"]],
+    ["Pourquoi part votre frère ?",["votre frère part-il","est-ce que votre frère part"]],
+    ["Où est Paul allé ?",["est allé Paul","Paul est-il allé","est-ce que Paul est allé"]],
+    ["Vient Paul ?",["Paul vient-il","Est-ce que Paul vient","Paul vient"]],
+    ["Que tu fais ce soir ?",["Que fais-tu","Qu'est-ce que tu fais","Tu fais quoi"]],
+    ["« Je viendrai demain », il a dit.",["a-t-il dit","dit-il"]],
+  ];
+  const drills = data.points.flatMap((point) => point.drills);
+  for (const [sentence, answers] of cases) {
+    const drill = drills.find((d) => d.k === "f" && d.s === sentence);
+    assert.ok(drill?.k === "f", sentence);
+    const context = { before: sentence.slice(0, drill.b[0]), after: sentence.slice(drill.b[1]) };
+    for (const answer of answers)
+      assert.equal(checkTyped(answer, drill.r, context), "right", sentence + " / " + answer);
+  }
 });

@@ -5110,7 +5110,7 @@ test("syntax-2 quality guards: zero absolute wording, no ** or ①-⑩ or litera
     ri.drills.find((d) => d.s === "Madame, je vous prie de bien vouloir trouver ci-joint mon curriculum vitae.")?.g,
     "ri-formal-letter-formulas",
   );
-  assert.equal(ri.drills.filter((d) => d.g === "ri-formal-letter-formulas").length, 4);
+  assert.equal(ri.drills.filter((d) => d.g === "ri-formal-letter-formulas").length, 6);
   assert.equal(ri.drills.filter((d) => d.g === "ri-literary-tense-a-peine").length, 1);
 
   // Verify ALL 34 Batch 7 tag references in grammar-discourse.ts (25) and grammar-sprint.ts (9)
