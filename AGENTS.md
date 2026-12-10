@@ -2,24 +2,45 @@
 
 `mots-b2` 是法语 B2 学习应用（合并 `main` 自动部署至 Cloudflare Workers）。所有在本仓库工作的代理（含上下文压缩后续跑阶段）必须严格遵守以下规范。
 
-## 1. 强制多模型分层协作规则
+## 1. 多模型分层协作规则
 
-常规开发、重构与界面优化任务必须严格执行三层模型分工（首次调用 `delegate_task` 前先调用一次 `orchestrator_capabilities` 确认当前主机可用 Provider ID）：
+开发、重构与界面优化任务走 t123 Playbook（`start_playbook("t123", …)`）。**模型分工以 `.paseo/plugins/playbooks/t123.yaml`（及其引用的 `roles/*/role.yaml`、`defaults/main.yaml`）为准；本节与 yaml 不一致时以 yaml 为准。** 下表为与 yaml 核对后的摘要：
 
-1. **Tier 1（方案 / 设计）**
-   - 由主线程 `gemini-4-carbon` 草拟方案，并通过 `delegate_task` 委派 `codex / gpt-6.2-astra`（`options: { reasoningEffort: "high" }`，`role: "review"`，只读不改文件）独立评估或提出替代方案，由主线程比对融合定稿后再动工。
-2. **Tier 2（代码实现）**
-   - **必须委派给 Claude Opus 5.5 实现**：优先使用 `claudeAgent / claude-opus-5-5`（`options: { effort: "high" }`，`role: "implementation"`）；若额度受限可改用 `antigravity_0722 / claude-opus-5-5`（`options: { thought_level: "high" }`，`role: "implementation"`）。
-   - **主线程不得直接编写业务实现代码**（含审查后的代码修复，同样须委派给 Claude Opus 5.5）。
-   - 若委派 Claude Opus 5.5 失败，**必须如实报告报错并停止**，严禁静默改为由主线程或其他模型直接手写代码。
-   - **严禁**使用 `cursor` 或 `antigravity_0914`（及 `antigravity`）调用 Claude 模型。
-3. **Tier 3（双模型独立审查）**
-   - 代码实现与自测通过后，并行委派两路只读审查（`role: "review"`）：
-     - `codex / gpt-6.2-astra`（`options: { reasoningEffort: "high" }`）
-     - `antigravity_0722 / gemini-4-neon`（`options: { thought_level: "xhigh" }`）
-   - 汇总并合入有效审查意见后，重新跑通全量质量门禁，再创建 PR。
-4. **可追溯证据汇报**
-   - 最终任务汇报必须逐层列出 Tier 1、Tier 2、Tier 3 实际执行的模型名称及对应的子线程链接（原样保留 `link`），作为执行证据。
+模型档位（`defaults/main.yaml`）：
+
+| 简称 | provider / model | 档位 |
+| --- | --- | --- |
+| Fable | `claude / claude-fable-5-2`（thinking: high）；额度用完时由 `claude / claude-opus-5-5`（thinking: xhigh）顶上 | `fable_high` |
+| Opus 5.5 | `claude / claude-opus-5-5`（thinking: high） | `opus_high` |
+| Astra | `codex / gpt-6.2-astra`（thinking: high） | `codex_high` |
+| Neon | `antigravity / gemini-4-neon`（thinking: xhigh） | `neon_xhigh` |
+
+**Tier 1（方案，均只读）**
+
+| 步骤 | 模型 |
+| --- | --- |
+| `t1_draft` 草拟方案与根因分析 | Fable |
+| `t1_critique_codex` 独立评估（后端可行性） | Astra |
+| `t1_critique_opus` 独立评估（前端与交互） | Opus 5.5 |
+| `t1_finalize_plan` 融合定稿并判定 lane | Fable |
+
+**Tier 2（按 lane 分线实现与返工）与 Tier 3（避开自审的双审）**
+
+| lane | 首次实现 + 第 1–2 轮返工 | 第 3 轮返工起 | T3 审查：首轮及第 1–2 轮返工后 | T3 审查：Fable 接手返工后 |
+| --- | --- | --- | --- | --- |
+| `frontend_hard` | Opus 5.5 | Fable | Astra ∥ Fable | Astra ∥ Neon |
+| `backend_hard` | Astra | Fable | Opus 5.5 ∥ Fable | Opus 5.5 ∥ Neon |
+| `routine` | Neon | Fable | Astra ∥ Fable | Astra ∥ Opus 5.5 |
+| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | —— | Astra ∥ Opus 5.5 | —— |
+
+- 每轮 T3 双审之后由 Fable 分诊（通过 / 返工 / 退回 T1 重新定案）。自动返工最多 4 轮（本线原模型 2 轮 + Fable 2 轮；`complex` 线 Fable 3 轮），再被打回时打开 loop-limit 人工闸门；退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
+- T2 之后由 `t2_shortcut_scan` 脚本机械扫描 diff 里的绕过式写法。
+
+**通用条款**
+
+- **严禁**使用 `cursor`（或经 Antigravity）调用 Claude 模型。
+- **可追溯证据汇报**：最终任务汇报必须逐层列出 Tier 1、Tier 2、Tier 3 实际执行的模型名称及对应的子线程链接（原样保留 `link`），作为执行证据。
+- 不走 Playbook 的手动小任务（纯文档、只读查询、极小单处改动）可直接完成，不另设分工，但须遵守第 2 节。
 
 ## 2. 分支、全量门禁与提交流程
 
