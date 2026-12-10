@@ -377,13 +377,17 @@
         "g": "etre-verbs"
       },
       {
-        "k": "t",
-        "s": "Nous n'avons rencontré [personne] et nous n'avons reçu aucune lettre.",
-        "a": [],
+        "s": "Nous n'avons [rencontré personne] et nous n'avons reçu aucune lettre.",
         "z": "我们没遇见任何人，也没收到任何信。",
-        "h": "补出直接宾语，意思是「谁也没遇到」",
-        "y": "personne 作宾语及带 aucun 的后置宾语可在分词后。",
-        "g": "pc-word-order"
+        "h": "选择能表达「谁也没遇到」的语序。",
+        "y": "personne 是 rencontré 的直接宾语，放在分词后；aucune lettre 也在 reçu 后。",
+        "g": "pc-word-order",
+        "x": [
+          [
+            "personne rencontré",
+            "personne 作 rencontré 的宾语时放在分词后"
+          ]
+        ]
       },
       {
         "s": "[Personne n'a] appelé et je n'ai vu personne.",
@@ -403,13 +407,17 @@
         "g": "pc-word-order"
       },
       {
-        "k": "t",
-        "s": "J'ai gardé les autres clés : je n'ai rendu [que la clé rouge].",
-        "a": [],
+        "s": "J'ai gardé les autres clés : je n'ai [rendu que la clé rouge].",
         "z": "其他钥匙我都留着，我只还了红色钥匙。",
-        "h": "只限定归还的对象，补 que 和 la clé rouge",
-        "y": "在 ne… que 中，que 紧贴受到限制的成分。",
-        "g": "pc-word-order"
+        "h": "说话人归还的钥匙有几把？据此判断限定范围。",
+        "y": "ne… que 限定归还的对象，所以 que 紧贴 la clé rouge，放在 rendu 后。",
+        "g": "pc-word-order",
+        "x": [
+          [
+            "que rendu la clé rouge",
+            "这里要限定归还的对象，que 应紧靠 la clé rouge"
+          ]
+        ]
       },
       {
         "k": "f",
@@ -806,8 +814,8 @@
         "s": "Dès qu'il {a eu terminé} son discours, il est descendu de scène.",
         "r": [],
         "z": "他刚一讲完就下台了。",
-        "h": "地区口语中的超复合形式。",
-        "y": "超复合形式 a eu fini 可突出先于另一过去事件完成。",
+        "h": "辨认时间从句中突出更早完成的超复合形式。",
+        "y": "时间从句中的 a eu terminé 表示演讲已经结束，随后他才下台。",
         "g": "passe-surcompose"
       },
       {
@@ -1130,7 +1138,7 @@
         "g": "past-periphrases"
       },
       {
-        "s": "Hier elle disait : « Je suis malade. » Elle a expliqué qu'elle [était] malade à ce moment-là.",
+        "s": "Hier elle a dit : « Je suis malade. » Elle a expliqué qu'elle [était] malade à ce moment-là.",
         "x": [
           [
             "sera",
@@ -1630,7 +1638,7 @@
         "g": "state-verb-shift"
       },
       {
-        "s": "Quand la grille a ouvert, j'[attendais] depuis une demi-heure.",
+        "s": "Quand la grille s'est ouverte, j'[attendais] depuis une demi-heure.",
         "x": [
           [
             "ai attendu",
@@ -1641,7 +1649,7 @@
             "开门与等待均在过去"
           ]
         ],
-        "z": "开门的时候，我已经等了半小时。",
+        "z": "铁栅门打开时，我已经等了半小时。",
         "h": "attendre",
         "y": "到过去参照点仍在持续的事，可用未完成过去时加 depuis。",
         "g": "depuis-imparfait"
@@ -2294,20 +2302,20 @@
         "g": "finir"
       },
       {
-        "s": "Tu cours, nous [courons] à tes côtés.",
+        "s": "Tu [cours], nous courons à tes côtés.",
         "x": [
           [
-            "cousons",
-            "这是 coudre 的形式"
+            "cous",
+            "删掉了 courir 单数词干中的 r"
           ],
           [
-            "courissons",
-            "courir 不加第二组的 iss"
+            "court",
+            "这是第三人称单数形式"
           ]
         ],
         "z": "你跑步，我们跟你一起跑。",
-        "h": "courir 的现在时",
-        "y": "courir、rire、conclure 不按 partir 的方式缩短单数词干。",
+        "h": "用 courir 的现在时与 tu 配合。",
+        "y": "courir 单数保留词干 cour- 的 r，tu 的词尾是 -s。",
         "g": "partir"
       },
       {
@@ -2983,6 +2991,36 @@
         "h": "选择专指是否学会这项本领的动词",
         "y": "savoir + 不定式表示掌握本领；这里说的是没有学会。",
         "g": "savoir"
+      },
+      {
+        "s": "Pendant les vacances, nous [peignons] les volets.",
+        "x": [
+          [
+            "peindons",
+            "peindre 的复数词干不用 peind-"
+          ],
+          [
+            "peinons",
+            "peinons 来自 peiner，peindre 的复数词干是 peign-"
+          ]
+        ],
+        "z": "假期里我们给百叶窗刷漆。",
+        "h": "把 peindre 变成 nous 的现在时。",
+        "y": "复数词干 peign- 加 -ons，得到 peignons。",
+        "g": "indre-soudre"
+      },
+      {
+        "s": "Mon taxi arrive : je [vais partir].",
+        "x": [
+          [
+            "vais à partir",
+            "表示将要做时，aller 直接接不定式"
+          ]
+        ],
+        "z": "我的出租车到了，我马上就走。",
+        "h": "用近将来说出眼下的打算。",
+        "y": "aller 的变位形式 vais 直接接 partir，中间不加 à。",
+        "g": "periphrases-present"
       }
     ],
     "futur": [
@@ -3508,6 +3546,23 @@
         "h": "听懂课堂指示。",
         "y": "这里的将来时说明对听者的要求。",
         "g": "futur-imperative"
+      },
+      {
+        "s": "Demain, nous [parlerons] au directeur.",
+        "x": [
+          [
+            "parleravons",
+            "nous 只取 -ons，不能加整个 avons"
+          ],
+          [
+            "parlerez",
+            "这是 vous 的形式"
+          ]
+        ],
+        "z": "明天我们会和主任谈谈。",
+        "h": "用 parler 的简单将来时与 nous 配合。",
+        "y": "parler 加 nous 的将来时词尾 -ons，得到 parlerons。",
+        "g": "futur-regular"
       }
     ],
     "imperatif": [

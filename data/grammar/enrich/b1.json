@@ -4594,7 +4594,7 @@
           "text": "把时间轴停在过去的一刻。动作在此刻之前开始，而且此刻还在进行，用未完成过去时加 depuis。也可把累计时长放在句首：Ça faisait vingt minutes que j’attendais、Il y avait vingt minutes que j’attendais。",
           "ex": [
             [
-              "Quand la porte a ouvert, nous attendions depuis une heure.",
+              "Quand la porte s'est ouverte, nous attendions depuis une heure.",
               "门打开时，我们已经等了一个小时。"
             ],
             [
@@ -4606,8 +4606,8 @@
               "公交到的时候，我已经等了二十分钟。"
             ],
             [
-              "Quand la grille a ouvert, j'attendais depuis une demi-heure.",
-              "开门的时候，我已经等了半小时。"
+              "Quand la grille s'est ouverte, j'attendais depuis une demi-heure.",
+              "铁栅门打开时，我已经等了半小时。"
             ],
             [
               "Ça faisait trois ans qu'elle habitait là quand le propriétaire a vendu la maison.",
@@ -5186,7 +5186,7 @@
         { "match": "Il devait rester jusqu'à vendredi, mais hier il a dû rentrer en urgence.", "g": "state-verb-shift" },
         { "match": "Il a été malade pendant exactement trois jours, puis il a repris le travail.", "g": "state-verb-shift" },
         { "match": "Il est absent : il a pu se tromper d'adresse ; appelons-le pour vérifier.", "g": "state-verb-shift" },
-        { "match": "Quand la grille a ouvert, j'attendais depuis une demi-heure.", "g": "depuis-imparfait" },
+        { "match": "Quand la grille s'est ouverte, j'attendais depuis une demi-heure.", "g": "depuis-imparfait" },
         { "match": "Ça faisait trois ans qu'elle habitait là quand le propriétaire a vendu la maison.", "g": "depuis-imparfait" },
         { "match": "À notre arrivée, le dernier car était parti depuis longtemps.", "g": "anterior-pqp" },
         { "match": "La barrière a cédé : cette fois, il est tombé dans le fossé.", "g": "imp-almost" },

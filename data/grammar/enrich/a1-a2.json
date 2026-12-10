@@ -2917,7 +2917,7 @@
         },
         {
           "id": "periphrases-present",
-          "text": "aller 加不定式表达将要做，venir de 加不定式表达刚刚做过，être en train de 加不定式强调动作正在进行。属于不定式的宾语代词紧贴不定式：Je vais le lire。描述稳定状态一般不用 en train de。aller 也可保留移动的意思，如去取某物。",
+          "text": "aller 加不定式表达将要做，中间不加 à；venir de 加不定式表达刚刚做过，être en train de 加不定式强调动作正在进行。属于不定式的宾语代词紧贴不定式：Je vais le lire。描述稳定状态一般不用 en train de。aller 也可保留移动的意思，如去取某物。",
           "ex": [
             [
               "Je viens de recevoir ton message et je vais le lire.",
@@ -3412,6 +3412,8 @@
         }
       ],
       "drillPatches": [
+        { "match": "Mon taxi arrive : je vais partir.", "g": "periphrases-present" },
+        { "match": "Pendant les vacances, nous peignons les volets.", "g": "indre-soudre" },
         { "match": "Tu parles trois langues ? C'est impressionnant !", "g": "er-basic" },
         { "match": "Mes parents habitent à la campagne depuis dix ans.", "g": "er-basic" },
         { "match": "Nous étudions le droit à l'université de Lyon.", "g": "er-basic" },
@@ -9239,7 +9241,7 @@
         },
         {
           "id": "passe-surcompose",
-          "text": "当主句用复合过去时叙述，少数说话者还会用超复合过去时凸显更早一步已经做完。结构如 a eu fini，先把 avoir 本身变成复合过去时，再加主要动词的过去分词。受地区和语体影响，读到能认。对照两个相继完成的动作：Quand il a eu fini, il est sorti。",
+          "text": "当主句用复合过去时叙述，时间从句可用超复合过去时凸显更早一步已经做完。结构如 a eu fini，先把 avoir 本身变成复合过去时，再加主要动词的过去分词。这种时间从句用法较通行，多见于口语。独立句中的超复合过去时带地区色彩，读到能认。对照两个相继完成的动作：Quand il a eu fini, il est sorti。",
           "ex": [
             [
               "Quand il a eu fini sa lettre, il est sorti.",
@@ -10147,7 +10149,7 @@
               "老师提醒大家，地球绕太阳转。"
             ],
             [
-              "Hier elle disait : « Je suis malade. » Elle a expliqué qu'elle était malade à ce moment-là.",
+              "Hier elle a dit : « Je suis malade. » Elle a expliqué qu'elle était malade à ce moment-là.",
               "昨天她说自己当时病了。"
             ],
             [
@@ -10223,7 +10225,7 @@
           "tier": "advanced",
           "group": "不表示过去的用法",
           "h": "si + 未完成过去时：现在非真实假设",
-          "text": "表示与现在事实不符或不太可能实现的假设时，{k:si} 从句用未完成过去时，主句用条件式现在时（与「条件与假设全体系」「条件式现在时」一致）。注意 表假设的 si 从句本身不用条件式。Si seulement 加未完成过去时表达此刻的愿望；回顾过去的遗憾则用愈过去时。讲以前每逢下雨就做什么，si 也能引出真实的反复情形，读到能认。",
+          "text": "表示与现在事实不符或不太可能实现的假设时，{k:si} 从句用未完成过去时，主句用条件式现在时（与「条件与假设全体系」「条件式现在时」一致）。注意，表假设的 si 从句本身不用条件式。Si seulement 加未完成过去时表达此刻的愿望；回顾过去的遗憾则用愈过去时。讲以前每逢下雨就做什么，si 也能引出真实的反复情形，读到能认。",
           "formula": [
             "{k:Si} + 未完成过去时 → 主句条件式现在时（假设的 si 后不用条件式）"
           ],
@@ -10713,7 +10715,7 @@
         { "match": "Dans ces réunions, nous riions souvent de bon cœur.", "g": "ier-yer" },
         { "match": "« Nous étudiions » a la même forme que « que nous étudiions ».", "g": "ier-yer" },
         { "match": "J'allais sortir quand le bébé a pleuré ; finalement je suis restée.", "g": "past-periphrases" },
-        { "match": "Hier elle disait : « Je suis malade. » Elle a expliqué qu'elle était malade à ce moment-là.", "g": "imp-indirect" },
+        { "match": "Hier elle a dit : « Je suis malade. » Elle a expliqué qu'elle était malade à ce moment-là.", "g": "imp-indirect" },
         { "match": "Le guide a précisé que le Rhône se jette dans la Méditerranée.", "g": "imp-indirect" },
         { "match": "À l'accueil, une visiteuse prend la parole : « Bonjour, je voulais vous demander un renseignement. »", "g": "polite-suggest" },
         { "match": "Au restaurant : « Je voudrais une carafe d'eau, s'il vous plaît. »", "g": "polite-suggest" },
@@ -11435,7 +11437,7 @@
             ],
             [
               "条件 {k:si}",
-              "现在时（绝不用将来时）",
+              "现在时（表条件时不用将来时）",
               "{k:Si} tu {v:viens}, on sortira."
             ],
             [
@@ -11663,6 +11665,7 @@
         }
       ],
       "drillPatches": [
+        { "match": "Demain, nous parlerons au directeur.", "g": "futur-regular" },
         { "match": "C'est prévu dans le contrat : les locataires rendront les clés le 30 juin.", "g": "futur-regular" },
         { "match": "Ne t'inquiète pas, tu réussiras facilement cet examen.", "g": "futur-regular" },
         { "match": "L'année prochaine, nous étudierons l'histoire de l'art moderne.", "g": "futur-regular" },

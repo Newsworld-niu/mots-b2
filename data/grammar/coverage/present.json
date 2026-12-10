@@ -2641,15 +2641,12 @@
       "claim": "-indre 的单数词干不留 d，复数词干出现 gn。",
       "cue": "复数词干有 gn",
       "examples": [
-        "Il étein{v:t} la lumière."
+        "Il étein{v:t} la lumière.",
+        "Elle éteint la lampe pendant que nous peignons les murs."
       ],
       "drills": [
         {
-          "s": "Il éteind la lumière.",
-          "b": [
-            3,
-            9
-          ]
+          "s": "Pendant les vacances, nous peignons les volets."
         }
       ],
       "refs": [
@@ -3689,17 +3686,13 @@
       "strength": "must",
       "rule": "periphrases-present",
       "claim": "aller 加不定式构成近将来，中间不加 à。",
-      "cue": "加不定式表达将要做",
+      "cue": "中间不加 à",
       "examples": [
         "Je vais {v:manger} au restaurant ce soir."
       ],
       "drills": [
         {
-          "s": "Je vais mange au restaurant ce soir.",
-          "b": [
-            8,
-            13
-          ]
+          "s": "Mon taxi arrive : je vais partir."
         }
       ],
       "refs": [
