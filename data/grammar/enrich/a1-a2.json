@@ -2042,7 +2042,7 @@
           "tier": "core",
           "group": "主语代词",
           "h": "on 在口语里等于「我们」，动词用第三人称单数",
-          "text": "on 在口语里几乎总是代替 nous，意思是「我们」；也可以泛指「人们、大家」。不管实际指几个人，on 的动词都用第三人称单数，和 il 一样。形式上是单数的集体名词也是这样：tout le monde（大家）、ma famille（我们家）、toute l'équipe（整个团队）都用第三人称单数。表语形容词可以按实际意思用复数：On est contents。正式书面表达明确的「我们」推荐用 nous；日常对话也可用 on。on 明确指多位说话人时，表语按所指配合；泛指时常见阳性单数。",
+          "text": "on 在口语里几乎总是代替 nous，意思是「我们」；也可以泛指「人们、大家」。不管实际指几个人，on 的动词都用第三人称单数，和 il 一样。形式上是单数的集体名词也是这样：tout le monde（大家）、ma famille（我们家）、toute l'équipe（整个团队）都用第三人称单数。表语形容词可以按实际意思用复数：On est contents。正式书面表达明确的「我们」推荐用 nous；日常对话也可用 on。on 明确指多位说话人时，推荐表语按所指配合，阳性单数也可；泛指时常见阳性单数。",
           "formula": [
             "on / tout le monde / ma famille + 第三人称单数：on {v:est}、tout le monde {v:sait}",
             "nous {v:sommes} = on {v:est}（同义，口语多用 on）"
@@ -2128,8 +2128,8 @@
               "我父母在乡下居住已有十年。"
             ],
             [
-              "Vous regardez la carte et vous allez au marché.",
-              "你们看地图，然后去市场。"
+              "Je regarde la carte et je vais au marché.",
+              "我看看地图，然后去市场。"
             ]
           ]
         },
@@ -2562,7 +2562,7 @@
           "tier": "advanced",
           "group": "第三组：词干规律",
           "h": "Puis-je…？：pouvoir 倒装时的 je 形式",
-          "text": "pouvoir 的 je 形式在倒装问句里用 puis：Puis-je entrer ?（我可以进来吗？），不说 *Peux-je。日常提问用 Je peux entrer ? 或 Est-ce que je peux entrer ? 更自然，正式场合也可用 Puis-je entrer ?肯定句 Je puis… 是较正式的变体，读到能认。",
+          "text": "pouvoir 的 je 形式在倒装问句里用 puis：Puis-je entrer ?（我可以进来吗？），不说 *Peux-je。日常提问用 Je peux entrer ? 或 Est-ce que je peux entrer ? 更自然，正式场合也可问「Puis-je entrer ?」。肯定句 Je puis… 是较正式的变体，读到能认。",
           "ex": [
             [
               "{v:Puis}-je vous aider ?",
@@ -2665,7 +2665,7 @@
           "tier": "advanced",
           "group": "第三组：词干规律",
           "h": "voir、croire：ils voient、croient",
-          "text": "voir、croire 单数三个人称是 vois、vois、voit 和 crois、crois、croit（je / tu 以 -s 结尾，il 以 -t 结尾）；nous、vous 把 i 换成 y：nous voyons、vous croyez；ils 形式又回到 i：ils voient、ils croient，不写 *voyent。y 只出现在发音的词尾 -ons、-ez 前。fuir 与 s’enfuir 在 nous、vous 也有 y。这一用法读到能认。",
+          "text": "voir、croire 单数三个人称是 vois、vois、voit 和 crois、crois、croit（je / tu 以 -s 结尾，il 以 -t 结尾）；nous、vous 把 i 换成 y：nous voyons、vous croyez；ils 形式又回到 i：ils voient、ils croient，不写 *voyent。y 只出现在发音的词尾 -ons、-ez 前。fuir 与 s’enfuir 在 nous、vous 也有 y；对这两个动词的 y 词干，读到能认。",
           "formula": [
             "je {v:vois} / il {v:voit} / nous {v:voyons} / ils {v:voient}",
             "je {v:crois} / il {v:croit} / vous {v:croyez} / ils {v:croient}"
@@ -2690,8 +2690,8 @@
               "他们真幸运：从阳台就能看到大海。"
             ],
             [
-              "Le chat avance ; les oiseaux s'enfuient.",
-              "猫走近，鸟儿飞逃。"
+              "Au premier signe de danger, nous nous enfuyons.",
+              "一见危险迹象，我们便逃走。"
             ]
           ]
         },
@@ -3480,6 +3480,8 @@
         { "match": "Elle comprend un peu le lituanien.", "g": "three-stems" },
         { "match": "Je me souviens de mon premier jour d'école.", "g": "three-stems" },
         { "match": "Nous envisageons un déménagement dans une autre ville.", "g": "ger-cer" },
+        { "match": "Je connais ce village et ma sœur le connaît aussi.", "g": "other-irreg-re" },
+        { "match": "Elles traduisent des poèmes en français.", "g": "other-irreg-re" },
         { "match": "On interdit les cultures transgéniques dans ce pays.", "g": "other-irreg-re", "tier": "detail" },
         { "match": "Est-ce que vous voulez du gel ou de la mousse pour que la coiffure tienne bien?", "drop": true },
         { "match": "Maxime n'est pas douillet, il ne se plaint pas, mais il souffre vraiment beaucoup.", "g": "indre-soudre", "tier": "detail" },
@@ -3501,6 +3503,7 @@
         { "match": "Je mets de la crème solaire avant d'aller à la plage.", "g": "dre-mettre" },
         { "match": "Qu'est-ce que vous me conseillez?", "g": "er-basic" },
         { "match": "Est-ce que vous écoutez la radio le matin ?", "g": "er-basic" },
+        { "match": "Elle n’a jamais appris : elle ne sait pas nager.", "g": "savoir" },
         { "match": "Il sait diriger son équipe avec calme et fermeté.", "g": "savoir" },
         { "match": "Elle s'épanouit dans son travail.", "g": "finir", "tier": "detail" },
         { "match": "Il conduit une voiture allemande.", "g": "other-irreg-re" },
@@ -3546,7 +3549,7 @@
         { "match": "À un ami : « T'as pas froid ? »", "g": "subj-pronouns" },
         { "match": "— On rentre ensemble ? — Oui, on prend le même bus.", "g": "on-singular" },
         { "match": "Dans notre rapport, nous présentons les résultats.", "g": "on-singular" },
-        { "match": "Vous regardez la carte et vous allez au marché.", "g": "er-basic" },
+        { "match": "Je regarde la carte et je vais au marché.", "g": "er-basic" },
         { "match": "Paul et Luc ont trente ans : ils ont le même âge.", "g": "etre-avoir-aller-faire" },
         { "match": "Après le sport, j'ai soif.", "g": "etre-avoir-aller-faire" },
         { "match": "En grandissant, les enfants grandissent aussi en autonomie.", "g": "finir" },
@@ -3565,7 +3568,7 @@
         { "match": "Il vend ses tableaux, mais il peint encore chaque matin.", "g": "dre-mettre" },
         { "match": "Il résout seul ce cas ; nous résolvons les autres ensemble.", "g": "indre-soudre" },
         { "match": "Pendant la démonstration, les cristaux se dissolvent dans l'eau.", "g": "indre-soudre" },
-        { "match": "Le chat avance ; les oiseaux s'enfuient.", "g": "voir-croire" },
+        { "match": "Au premier signe de danger, nous nous enfuyons.", "g": "voir-croire" },
         { "match": "« Je suis le guide dans la forêt » peut vouloir dire « je marche derrière lui ».", "g": "other-irreg-re" },
         { "match": "Vous redites souvent qu'il ne faut pas médire.", "g": "dire-compounds" },
         { "match": "Je sais nager, mais avec ce bras cassé je ne peux pas nager aujourd'hui.", "g": "savoir" },
@@ -9600,6 +9603,7 @@
       "drillPatches": [
         { "match": "Pendant deux ans, Claire a été professeure de piano à Nantes.", "g": "pp-core-single" },
         { "match": "Ce matin, les étudiantes ont ouvert toutes les fenêtres avant le cours.", "g": "pp-ert-int" },
+        { "match": "Au terminus, nous avons attendu le dernier bus.", "g": "avoir-basic" },
         { "match": "En septembre, mes cousines ont déménagé dans un quartier plus calme.", "g": "avoir-basic" },
         { "match": "Ma grand-mère a vécu longtemps à Marseille.", "g": "pp-u" },
         { "match": "Pendant la finale, elles ont eu beaucoup de chance.", "g": "pp-core-single" },
@@ -10320,7 +10324,7 @@
           ],
           "tier": "detail",
           "group": "书面与文体用法",
-          "h": "叙事、「差一点"
+          "h": "叙事、「差一点」与亲昵用法"
         }
       ],
       "traps": [],
@@ -11146,7 +11150,7 @@
               "今晚客人到了之后，我们在花园里端出餐前酒。"
             ],
             [
-              "Chaque fois que ma sœur arrive, le chien court à la porte.",
+              "D'habitude, quand ma sœur arrive, le chien court à la porte.",
               "每次姐姐一来，狗就跑到门口。"
             ],
             [
@@ -11684,12 +11688,12 @@
         { "match": "Quand le beau temps reviendra, les enfants fairont un pique-nique dans le parc.", "g": "irreg-stems-core" },
         { "match": "Sans carte d'identité, vous ne pourrez pas monter dans l'avion.", "g": "double-rr" },
         { "match": "Nous irons à la montagne et nous ferons du ski.", "g": "irreg-stems-core" },
-        { "match": "Quand tu seras devant la gare tout à l'heure, envoie-moi un message.", "g": "quand-futur" },
-        { "match": "Je te rendrai ce dossier demain, quand nous aurons un moment calme.", "g": "quand-futur" },
-        { "match": "Quand tu habiteras à Toulouse l'an prochain, je viendrai souvent te voir.", "g": "quand-futur" },
-        { "match": "Quand les invités arriveront ce soir, nous servirons l'apéritif dans le jardin.", "g": "quand-futur" },
+        { "match": "Quand tu seras devant la gare tout à l'heure, envoie-moi un message.", "g": "quand-futur", "h": "être，规范书面语", "y": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。 本句用 seras。", "e": {"es": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。"} },
+        { "match": "Je te rendrai ce dossier demain, quand nous aurons un moment calme.", "g": "quand-futur", "h": "avoir，规范书面语", "y": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。 本句用 aurons。", "e": {"avons": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。"} },
+        { "match": "Quand tu habiteras à Toulouse l'an prochain, je viendrai souvent te voir.", "g": "quand-futur", "h": "habiter，规范书面语", "y": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。 本句用 habiteras。", "e": {"habites": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。"} },
+        { "match": "Quand les invités arriveront ce soir, nous servirons l'apéritif dans le jardin.", "g": "quand-futur", "h": "arriver，规范书面语", "y": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。 本句用 arriveront。", "e": {"arrivent": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。"} },
         { "match": "Quand vous irez à Lyon le mois prochain, n'oubliez pas de visiter la vieille ville.", "g": "quand-futur" },
-        { "match": "Quand le rapport est prêt vendredi, le directeur vous l'enverra.", "g": "quand-futur", "y": "quand 引导将来的事（vendredi），后面规范书面用将来时，不能用现在时 → sera" },
+        { "match": "Quand le rapport est prêt vendredi, le directeur vous l'enverra.", "g": "quand-futur", "y": "vendredi 指将来的星期五。规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。 此处写 sera。", "h": "规范书面语" },
         { "match": "Quand il fera moins chaud ce soir, nous irons marcher au bord du canal.", "g": "quand-futur" },
         { "match": "Demain, quand le magasin ouvrira, les clients entreront aussitôt.", "g": "quand-futur" },
         { "match": "Si tu as besoin d'un coup de main samedi, je viendrai t'aider.", "g": "futur-vs-cond" },
@@ -11702,7 +11706,7 @@
         { "match": "Si j'habitais près de la mer, je nagerai tous les matins.", "g": "futur-vs-cond" },
         { "match": "Tu peux compter sur moi : je ne dirai rien à personne.", "g": "futur-vs-cond" },
         { "match": "S'il faisait beau demain, j'irais à la plage.", "g": "futur-vs-cond" },
-        { "match": "S'il pleut demain après-midi, le concert aura lieu à l'intérieur.", "g": "si-no-futur" },
+        { "match": "S'il pleut demain après-midi, le concert aura lieu à l'intérieur.", "g": "si-no-futur", "e": {"pleuvra": "规范上表示「如果」的 si 后用现在时：pleut。"} },
         { "match": "Nous partirons plus tôt si la circulation est difficile demain matin.", "g": "si-no-futur" },
         { "match": "Je ne sais pas s'il fera beau la semaine prochaine.", "g": "si-no-futur" },
         { "match": "Dis-moi si tu pourras venir à la réunion de vendredi.", "g": "si-no-futur" },
@@ -11782,7 +11786,7 @@
         { "match": "Dans sa lettre, Léa écrit : « Je payerai avant vendredi. »", "g": "er-stems" },
         { "match": "Vous recevrez la confirmation par courrier.", "g": "other-irreg-stems" },
         { "match": "Je m'assiérai au premier rang demain.", "g": "other-irreg-stems" },
-        { "match": "Chaque fois que ma sœur arrive, le chien court à la porte.", "g": "quand-futur" },
+        { "match": "D'habitude, quand ma sœur arrive, le chien court à la porte.", "g": "quand-futur" },
         { "match": "Dès que vous aurez signé, je vous remettrai les clés.", "g": "quand-futur" },
         { "match": "Nous attendrons jusqu'à ce que tu sois prêt.", "g": "quand-futur" },
         { "match": "Hier Léa a promis qu'elle reviendrait le lendemain.", "g": "futur-vs-cond" },
@@ -14410,7 +14414,7 @@
         },
         {
           "id": "imp-negative-basic",
-          "text": "否定命令沿用肯定命令的动词形式。ne 放在动词前，pas、plus、jamais 或 rien 放在动词后；告示若用不定式则把 ne pas 都放在动词前。口语的 Bouge pas ! 省略了 ne，读到能认：Ne fumez pas、Ne pas fumer。",
+          "text": "否定命令沿用肯定命令的动词形式。ne 放在动词前，pas、plus、jamais 或 rien 放在动词后；告示若用不定式则把 ne pas 都放在动词前。对听者说 Ne fumez pas；告示常写 Ne pas fumer。两种形式都要掌握。熟人口语的 Bouge pas ! 省略了 ne，读到能认。",
           "ex": [
             [
               "Ne parle pas si vite !",

@@ -252,7 +252,7 @@ const masteryButton = (label: string) => {
 
 test("细分掌握度: a rule whose drills are all skipped is disabled (no empty round); one left with 细节 drills only waits for the switch", () => {
   const savoir = present.drills.filter((d) => d.g === "savoir");
-  assert.equal(savoir.length, 3, "savoir keeps three drills");
+  assert.equal(savoir.length, 4, "savoir keeps four drills");
   // the non-细节 er-basic drills skipped too: only its 细节 drill is left
   const erPlain = present.drills.filter((d) => d.g === "er-basic" && drillTier(present, d) !== "detail");
   assert.ok(erPlain.length > 0 && present.drills.some((d) => d.g === "er-basic" && drillTier(present, d) === "detail"));

@@ -61,15 +61,11 @@
       "claim": "常见规则过去分词以 -é、-i 或 -u 结尾。",
       "cue": "规则过去分词分三类",
       "examples": [
-        "Il a choisi l'apprentissage pour devenir boulanger."
+        "Elles {v:ont choisi} ce film et {v:ont attendu} leurs amis."
       ],
       "drills": [
         {
-          "s": "Il a choisi l'apprentissage pour devenir boulanger.",
-          "b": [
-            3,
-            11
-          ]
+          "s": "Au terminus, nous avons attendu le dernier bus."
         }
       ],
       "refs": [
@@ -3471,7 +3467,7 @@
     {
       "id": "F-37",
       "by": "fable",
-      "text": "阴性听得出（prise、mise、écrite"
+      "text": "阴性听得出（prise、mise、écrite）"
     },
     {
       "id": "F-38",
@@ -3621,7 +3617,7 @@
     {
       "id": "F-25",
       "by": "fable",
-      "text": "se 是间接宾语不配合（Ils se sont parlé"
+      "text": "se 是间接宾语不配合（Ils se sont parlé）"
     },
     {
       "id": "F-26",

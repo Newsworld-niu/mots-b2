@@ -638,11 +638,11 @@
       "claim": "aller 虽以 -er 结尾，却有自己的变位。",
       "cue": "却是不规则动词",
       "examples": [
-        "Vous regardez la carte et vous allez au marché."
+        "Je regarde la carte et je vais au marché."
       ],
       "drills": [
         {
-          "s": "Vous regardez la carte et vous allez au marché."
+          "s": "Je regarde la carte et je vais au marché."
         }
       ],
       "refs": [
@@ -2884,11 +2884,11 @@
       "claim": "fuir 与 s’enfuir 在 nous、vous 也有 y。",
       "cue": "fuir 与 s’enfuir 在 nous、vous 也有 y",
       "examples": [
-        "Le chat avance ; les oiseaux s'enfuient."
+        "Au premier signe de danger, nous nous enfuyons."
       ],
       "drills": [
         {
-          "s": "Le chat avance ; les oiseaux s'enfuient."
+          "s": "Au premier signe de danger, nous nous enfuyons."
         }
       ],
       "refs": [
@@ -2917,15 +2917,11 @@
       "claim": "dire、lire、écrire 等在复数词干中可见额外的辅音。",
       "cue": "复数在词干后多出一个辅音",
       "examples": [
-        "Elle traduit des romans du roumain vers le français."
+        "Nous li{v:sons} le journal pendant qu'ils condui{v:sent} les enfants à l'école."
       ],
       "drills": [
         {
-          "s": "Elle traduit des romans du roumain vers le français.",
-          "b": [
-            5,
-            12
-          ]
+          "s": "Elles traduisent des poèmes en français."
         }
       ],
       "refs": [
@@ -3000,11 +2996,7 @@
       ],
       "drills": [
         {
-          "s": "Il paraît fatigué ce matin.",
-          "b": [
-            3,
-            9
-          ]
+          "s": "Je connais ce village et ma sœur le connaît aussi."
         }
       ],
       "refs": [
@@ -3231,11 +3223,7 @@
       ],
       "drills": [
         {
-          "s": "Il sait diriger son équipe avec calme et fermeté.",
-          "b": [
-            3,
-            7
-          ]
+          "s": "Elle n’a jamais appris : elle ne sait pas nager."
         }
       ],
       "refs": [

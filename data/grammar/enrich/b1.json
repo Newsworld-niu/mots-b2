@@ -4572,8 +4572,8 @@
               "我们昨晚才得知他辞职了。"
             ],
             [
-              "À l'adolescence, comme Thomas voulait devenir pilote, il passait tous ses week-ends à construire des maquettes d'avions.",
-              "少年时期，由于托马斯一直想当飞行员，他每个周末都在拼飞机模型。"
+              "Le gardien n'a pas voulu ouvrir, mais Léa a pu entrer par une autre porte.",
+              "门卫当场拒绝开门，但莱娅从另一扇门成功进去了。"
             ],
             [
               "Il devait rester jusqu'à vendredi, mais hier il a dû rentrer en urgence.",
@@ -5129,6 +5129,8 @@
         { "match": "Le violoniste jouait doucement sur la place tandis que les passants l'ont écouté en silence.", "g": "sequence-vs-parallel" },
         { "match": "À la terrasse du café, certains clients lisaient le journal et d'autres discutaient à voix basse.", "g": "sequence-vs-parallel" },
         { "match": "Hier, le médecin a examiné le patient, puis il a rédigé une ordonnance.", "g": "sequence-vs-parallel" },
+        { "match": "Après trois essais, Léa a pu ouvrir le coffre : enfin, la porte s’est ouverte.", "g": "state-verb-shift" },
+        { "match": "Hier, le témoin n'a pas voulu signer : il a refusé net.", "g": "state-verb-shift" },
         { "match": "C'est seulement hier soir que nous avons su qu'il avait démissionné.", "g": "state-verb-shift" },
         { "match": "Avant même d'ouvrir la lettre, Claire savait déjà ce qu'elle contenait.", "g": "state-verb-shift" },
         { "match": "Quand le chien a surgi du buisson, l'enfant a eu peur et a reculé.", "g": "state-verb-shift" },

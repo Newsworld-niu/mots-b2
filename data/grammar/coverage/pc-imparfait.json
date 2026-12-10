@@ -1234,15 +1234,21 @@
       "claim": "a voulu 可写决定或尝试，否定可写拒绝；a pu 也可写成功做到。",
       "cue": "a voulu 可写决定或尝试",
       "examples": [
-        "À l'adolescence, comme Thomas voulait devenir pilote, il passait tous ses week-ends à construire des maquettes d'avions."
+        "Le gardien n'a pas voulu ouvrir, mais Léa a pu entrer par une autre porte."
       ],
       "drills": [
         {
-          "s": "À l'adolescence, comme Thomas a voulu devenir pilote, il passait tous ses week-ends à construire des maquettes d'avions.",
+          "s": "En voyant l'averse, j'ai voulu ouvrir mon parapluie, mais il était cassé.",
           "b": [
-            30,
-            37
+            20,
+            30
           ]
+        },
+        {
+          "s": "Hier, le témoin n'a pas voulu signer : il a refusé net."
+        },
+        {
+          "s": "Après trois essais, Léa a pu ouvrir le coffre : enfin, la porte s’est ouverte."
         }
       ],
       "refs": [
@@ -2172,7 +2178,7 @@
     {
       "id": "F-04",
       "by": "fable",
-      "text": "在这个语境里"
+      "text": "puis 连接先后完成的事件：visitions → avons visité"
     },
     {
       "id": "F-05",
@@ -2187,7 +2193,7 @@
     {
       "id": "F-07",
       "by": "fable",
-      "text": "在这个语境里"
+      "text": "往日习惯：je suis allé → j’allais"
     },
     {
       "id": "F-08",
@@ -2302,7 +2308,7 @@
     {
       "id": "F-23",
       "by": "fable",
-      "text": "交代往日习惯的"
+      "text": "d'habitude、autrefois 倾向未完成"
     },
     {
       "id": "F-24",
@@ -2337,7 +2343,7 @@
     {
       "id": "F-29",
       "by": "fable",
-      "text": "在这个语境里"
+      "text": "突发声响：il y avait → il y a eu"
     },
     {
       "id": "F-30",

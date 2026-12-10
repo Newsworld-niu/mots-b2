@@ -189,7 +189,7 @@
           "J'ai"
         ],
         "z": "我通知了父母。",
-        "y": "看到 -venir 就类推 venir → être。prévenir 是及物动词（通知某人），用 avoir；subvenir、contrevenir 同理。convenir 按义分：convenir à qqn 用 avoir，convenir de qqch 规范书面用 être。",
+        "y": "prévenir quelqu’un 直接接宾语，用 avoir。subvenir à 和 contrevenir à 也用 avoir，但 à 引出间接宾语。",
         "g": "venir-compounds"
       },
       {
@@ -346,7 +346,7 @@
           ]
         ],
         "z": "中场休息后舞者们回到了台上。",
-        "h": "revenir，简单将来时",
+        "h": "revenir，复合过去时",
         "y": "若干 aller、venir 等家族的派生词保留主词的助动词。",
         "g": "etre-verbs"
       },
@@ -845,6 +845,23 @@
         "h": "辨认过去叙述中的少见形式。",
         "y": "a eu envoyé 突出寄信先完成。",
         "g": "passe-surcompose"
+      },
+      {
+        "s": "Au terminus, nous avons [attendu] le dernier bus.",
+        "x": [
+          [
+            "attendé",
+            "不能套用规则 -er 动词的 -é"
+          ],
+          [
+            "attendi",
+            "不能套用 finir 的 -i"
+          ]
+        ],
+        "z": "我们在终点站等了末班车。",
+        "h": "attendre 的过去分词",
+        "y": "attendre 的分词以 -u 结尾，写作 attendu。",
+        "g": "avoir-basic"
       }
     ],
     "imparfait": [
@@ -1411,7 +1428,9 @@
         "k": "f",
         "s": "Nous marchions tranquillement quand, soudain, il {pleuvait} très fort.",
         "r": [
-          "a commencé à pleuvoir"
+          "a commencé à pleuvoir",
+          "s'est mis à pleuvoir",
+          "a plu"
         ],
         "z": "我们悠闲地走着，突然下起了大雨。",
         "y": "soudain 引出打断散步的突发事件，需要用复合过去时表示「突然下起了大雨」；单独用未完成过去时 pleuvait 不能表达「突然开始」。",
@@ -1760,6 +1779,40 @@
         "h": "阅读文学叙事的前景事件。",
         "y": "s’ouvrit 是简单过去时，背景 vacillaient 仍用未完成过去时。",
         "g": "recit-passe-simple"
+      },
+      {
+        "s": "Hier, le témoin [n'a pas voulu] signer : il a refusé net.",
+        "x": [
+          [
+            "ne voulait pas",
+            "这描述当时的意愿背景，题目要求报告一次拒绝"
+          ],
+          [
+            "ne veut pas",
+            "这是现在时"
+          ]
+        ],
+        "z": "昨天证人当场拒绝签字。",
+        "h": "叙述证人当场作出的单次决定",
+        "y": "复合过去时 n’a pas voulu 把这次拒绝作为完整事件来叙述。",
+        "g": "state-verb-shift"
+      },
+      {
+        "s": "Après trois essais, Léa [a pu] ouvrir le coffre : enfin, la porte s’est ouverte.",
+        "x": [
+          [
+            "pouvait",
+            "这个形式本身只呈现当时的能力或可能性"
+          ],
+          [
+            "pourra",
+            "这里叙述已经实现的结果"
+          ]
+        ],
+        "z": "试了三次后，莱娅终于打开了保险柜。",
+        "h": "报告这一次取得的结果：柜门确实打开了",
+        "y": "a pu ouvrir 在这里说明成功打开，不只描述当时有能力。",
+        "g": "state-verb-shift"
       }
     ],
     "present": [
@@ -2173,20 +2226,20 @@
         "g": "on-singular"
       },
       {
-        "s": "Vous regardez la carte et vous [allez] au marché.",
+        "s": "Je regarde la carte et je [vais] au marché.",
         "x": [
           [
-            "allez-vous",
-            "普通陈述句不用倒装"
+            "alle",
+            "按普通 -er 动词类推会得到这个错形"
           ],
           [
-            "allezent",
-            "vous 不能加第三人称复数词尾"
+            "va",
+            "va 用于第三人称单数"
           ]
         ],
-        "z": "你们看地图，然后去市场。",
-        "h": "aller 的现在时",
-        "y": "aller 虽以 -er 结尾，却有自己的变位。",
+        "z": "我看看地图，然后去市场。",
+        "h": "aller，现在时",
+        "y": "aller 的 je 形式是 vais。",
         "g": "er-basic"
       },
       {
@@ -2464,12 +2517,20 @@
         "g": "indre-soudre"
       },
       {
-        "k": "f",
-        "s": "Le chat avance ; les oiseaux {s'enfuient}.",
-        "r": [],
-        "z": "猫走近，鸟儿飞逃。",
-        "h": "辨认第三人称复数。",
-        "y": "fuir 与 s’enfuir 在 nous、vous 也有 y。",
+        "s": "Au premier signe de danger, nous nous [enfuyons].",
+        "x": [
+          [
+            "enfuions",
+            "此处直陈式现在时在 -ons 前写 y"
+          ],
+          [
+            "enfuient",
+            "这是第三人称复数形式"
+          ]
+        ],
+        "z": "一见危险迹象，我们便逃走。",
+        "h": "s’enfuir，直陈式现在时",
+        "y": "nous 的形式在 -ons 前写 y。",
         "g": "voir-croire"
       },
       {
@@ -2818,11 +2879,15 @@
           [
             "Puisse-je",
             "puisse 属于虚拟式"
+          ],
+          [
+            "Peux-je",
+            "je 的现在时倒装要用 puis"
           ]
         ],
         "z": "在讲台上：我可以补充说明一点吗？",
         "h": "pouvoir，使用正式倒装",
-        "y": "Peux-je:je 的现在时倒装要用 puis",
+        "y": "正式问句中，pouvoir 的第一人称单数倒装写作 Puis-je。",
         "g": "puis-je"
       },
       {
@@ -2867,6 +2932,57 @@
         "h": "辨认 -ayer 的两种拼法。",
         "y": "这里也可以写 paye。",
         "g": "yer"
+      },
+      {
+        "s": "Elles [traduisent] des poèmes en français.",
+        "x": [
+          [
+            "traduient",
+            "复数词干少了 s"
+          ],
+          [
+            "traduit",
+            "这是单数形式"
+          ]
+        ],
+        "z": "她们把诗译成法语。",
+        "h": "traduire，现在时",
+        "y": "复数词干 traduis- 保留 s，再加 -ent。",
+        "g": "other-irreg-re"
+      },
+      {
+        "s": "Je [connais] ce village et ma sœur le connaît aussi.",
+        "x": [
+          [
+            "connaîs",
+            "s 前不用长音符"
+          ],
+          [
+            "connaît",
+            "这是第三人称单数形式"
+          ]
+        ],
+        "z": "我认识这个村子，我姐姐也认识。",
+        "h": "connaître，传统拼写",
+        "y": "传统拼写在 t 前用 î：elle connaît；je connais 的 s 前用 i。",
+        "g": "other-irreg-re"
+      },
+      {
+        "s": "Elle n’a jamais appris : elle ne [sait] pas nager.",
+        "x": [
+          [
+            "peut",
+            "pouvoir 可说条件是否允许，这里要求点明是否学会"
+          ],
+          [
+            "connaît",
+            "connaître 不能这样直接接 nager"
+          ]
+        ],
+        "z": "她从没学过，所以不会游泳。",
+        "h": "选择专指是否学会这项本领的动词",
+        "y": "savoir + 不定式表示掌握本领；这里说的是没有学会。",
+        "g": "savoir"
       }
     ],
     "futur": [
@@ -3008,7 +3124,7 @@
           "arriveras"
         ],
         "z": "明天你到车站时给我打电话。",
-        "y": "照英语 when you arrive 或中文「明天你到了」用现在时。这里有明确将来语境 demain（不是经常性习惯），quand 从句必须用将来时。口语里也听得到现在时；规范书面和考试用将来时。",
+        "y": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。",
         "g": "quand-futur",
         "h": "规范书面语，指明天的单次事件。"
       },
@@ -3018,8 +3134,8 @@
         "r": [
           "arrivera"
         ],
-        "z": "他下周一到我们就开始。",
-        "y": "只在 quand 后记住了将来时。dès que、lorsque、aussitôt que、tant que 指向明确的将来（la semaine prochaine）时同样要用将来时。口语里也听得到现在时；规范书面和考试用将来时。",
+        "z": "他下周抵达后，我们就立即开始。",
+        "y": "规范书面和考试中，时间从句叙述将来的一次事件时用将来时；口语里也能听到现在时。",
         "g": "quand-futur",
         "h": "规范书面语，指下周的单次事件。"
       },
@@ -3210,7 +3326,7 @@
       },
       {
         "k": "t",
-        "s": "Chaque fois que ma sœur [arrive], le chien court à la porte.",
+        "s": "D'habitude, quand ma sœur [arrive], le chien court à la porte.",
         "a": [],
         "z": "每次姐姐一来，狗就跑到门口。",
         "h": "arriver，叙述现在反复发生的习惯",

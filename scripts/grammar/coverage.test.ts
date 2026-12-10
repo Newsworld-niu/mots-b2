@@ -457,7 +457,20 @@ test("reviewed corrections accept every valid answer in context", () => {
   }
 });
 
+function assertPaired(text: string, open: string, close: string) {
+  let depth = 0;
+  for (const char of text) {
+    if (char === open) depth++;
+    if (char === close) depth--;
+    assert.ok(depth >= 0, text);
+  }
+  assert.equal(depth, 0, text);
+}
+
 test("tense-a batch: complete contracts, locked nomination pools, a drill for every item", () => {
+  const { drills } = JSON.parse(readFileSync("data/grammar/new-drills/coverage-tense-a.json", "utf8")) as {
+    drills: Record<string, { s?: string; x?: unknown[] }[]>;
+  };
   const pools = {
     present: [95, 8, 9],
     "passe-compose": [72, 10, 6],
@@ -471,10 +484,17 @@ test("tense-a batch: complete contracts, locked nomination pools, a drill for ev
     Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
   for (const [id, [f, a, o]] of Object.entries(pools)) {
     const contract = JSON.parse(readFileSync("data/grammar/coverage/" + id + ".json", "utf8")) as {
-      candidates: { id: string }[];
+      candidates: { id: string; text: string }[];
       items: { id: string; drills?: unknown[] }[];
     };
     assert.deepEqual(contract.candidates.map(c => c.id).sort(), [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)]);
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    for (const drill of drills[id]) {
+      if (drill.x) assert.ok(drill.x.length >= 2 && drill.x.length <= 3, drill.s);
+    }
     for (const item of contract.items)
       assert.ok(Array.isArray(item.drills) && item.drills.length > 0, id + "/" + item.id);
   }
@@ -653,6 +673,7 @@ test("tense-a batch: tiers, grouping and titles", () => {
     assert.equal(new Set(groups).size, groups.length, id);
     for (const rule of point.rules) {
       assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
+      assertPaired(rule.h, "「", "」");
       assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
     }
   }
