@@ -17,6 +17,7 @@
  * enough sentences get template drills (city and country prepositions).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { checkCoverage, coverageStats, readCoverageDir } from "./grammar/coverage.ts";
 import { resolve } from "node:path";
 import { startsWithFrenchVowel } from "../src/lib/conjugation.ts";
 import {
@@ -1064,6 +1065,9 @@ const out: GrammarData = {
   }),
   ...(matrices.length ? { matrices } : {}),
 };
+const coverage = readCoverageDir(resolve(ROOT, "data/grammar/coverage"));
+const coverageProblems = checkCoverage(out, coverage);
+if (coverageProblems.length) fail("coverage (GEN-SPEC §10)", "\n  " + coverageProblems.join("\n  "));
 mkdirSync(resolve(ROOT, "public/atlas"), { recursive: true });
 writeFileSync(resolve(ROOT, "public/atlas/grammar.json"), JSON.stringify(out));
 const meta = JSON.stringify({
@@ -1078,6 +1082,7 @@ for (const p of out.points) for (const d of p.drills) kinds.set(d.k, (kinds.get(
 const KIND_ZH: Record<string, string> = { c: "选择", t: "填空", f: "改错", x: "改写", o: "语序" };
 const totalDrills = out.points.reduce((n, p) => n + p.drills.length, 0);
 console.log("\n—— grammar build summary ——");
+for (const line of coverageStats(out, coverage)) console.log(line);
 console.log(`points        ${out.points.length}（categorised ${out.points.filter((p) => p.category).length}, enrichments ${enrichCount}）`);
 console.log(`drills        ${totalDrills}（written ${[...writtenBy.values()].reduce((n, l) => n + l.length, 0)}, from new-drills ${addedWritten}）`);
 console.log(`by kind       ${[...kinds].map(([k, n]) => `${KIND_ZH[k] ?? k} ${n}`).join(" · ")}`);

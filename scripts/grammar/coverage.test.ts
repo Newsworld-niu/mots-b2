@@ -1,0 +1,457 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { checkTyped } from "../../src/lib/grammar.ts";
+import {
+  checkCoverage,
+  normCoverageText,
+  readCoverageDir,
+} from "./coverage.ts";
+import type { GrammarData } from "../../src/lib/grammar.ts";
+import type { GrammarPoint } from "../../src/lib/grammar.ts";
+
+const data: GrammarData = JSON.parse(
+  readFileSync("public/atlas/grammar.json", "utf8"),
+);
+
+test("normalization preserves full sentences", () => {
+  assert.equal(normCoverageText("  {k:Qu’}a-t-il\u202f? "), "Qu'a-t-il ?");
+});
+
+test("each pilot has a complete coverage contract", () => {
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+  // Keep the independently reviewed nomination pool even if an item and its candidate are deleted together.
+  const ids = (prefix: string, start: number, end: number) =>
+    Array.from(
+      { length: end - start + 1 },
+      (_, i) => prefix + String(start + i).padStart(2, "0"),
+    );
+  for (const [name, expected] of [
+    [
+      "interrogation",
+      [...ids("F-I", 1, 78), ...ids("A-", 1, 64), ...ids("O-", 1, 8), ...ids("O-", 13, 15)],
+    ],
+    [
+      "registre-inversion",
+      [...ids("F-R", 1, 50), ...ids("A-", 65, 99), ...ids("O-", 9, 12)],
+    ],
+  ] as const) {
+    const contract = JSON.parse(
+      readFileSync(`data/grammar/coverage/${name}.json`, "utf8"),
+    ) as { candidates: { id: string }[] };
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      expected.sort(),
+    );
+  }
+});
+
+function fixture() {
+  const [french, gloss] = ["Où va Léa ?", "莱娅去哪儿？"];
+  const point: GrammarPoint = {
+    id: "demo",
+    title: "示例",
+    fr: "Questions",
+    level: "B1",
+    intro: "问句",
+    format: "tiered",
+    traps: [],
+    rules: [
+      {
+        id: "where",
+        tier: "advanced",
+        h: "地点",
+        text: "推荐用此句询问地点。读到能认。",
+        ex: [[french, gloss]],
+      },
+    ],
+    drills: [
+      {
+        k: "c",
+        s: french,
+        z: gloss,
+        h: "",
+        y: "询问地点",
+        g: "where",
+        b: [0, 2],
+        o: ["Où", "Qui"],
+      },
+    ],
+  };
+  const candidates = ["fable", "astra", "opus"].map((by, n) => ({
+    by,
+    id: ["F-01", "A-01", "O-01"][n],
+    text: "询问地点",
+  }));
+  const item: Record<string, unknown> = {
+    id: "ask-where",
+    kind: "condition",
+    strength: "must",
+    rule: "where",
+    claim: "询问地点用 où。",
+    cue: "询问地点",
+    examples: [french],
+    drills: [{ s: french, b: [0, 2] }],
+    refs: [
+      {
+        source: "riegel",
+        title: "Grammaire méthodique du français",
+        topic: "句类",
+        status: "unchecked",
+      },
+    ],
+    from: candidates.map((c) => c.id),
+  };
+  const contract = {
+    point: point.id,
+    v: 1,
+    listers: candidates.map((c, i) => ({
+      model: c.by,
+      mode: i === 0 ? "draft-author" : "saw-draft",
+    })),
+    items: [item],
+    candidates,
+    decisions: [],
+  };
+  const points = [point];
+  const sources = [{ file: "demo.json", data: contract }];
+  return {
+    point,
+    points,
+    item,
+    contract,
+    sources,
+    check: () => checkCoverage({ points }, sources, ["demo"]),
+  };
+}
+
+type Fixture = ReturnType<typeof fixture>;
+const badCases: [string, (f: Fixture) => void, string][] = [
+  [
+    "C1 empty items",
+    (f) => {
+      f.contract.items = [];
+    },
+    "items: expected nonempty",
+  ],
+  [
+    "C1 unknown key",
+    (f) => {
+      f.item.exempt = true;
+    },
+    "item.exempt: unknown key",
+  ],
+  [
+    "C2 missing rule",
+    (f) => {
+      f.item.rule = "elsewhere";
+    },
+    "rule: unknown local rule",
+  ],
+  [
+    "C3 substring",
+    (f) => {
+      f.item.examples = ["va Léa"];
+    },
+    "expected complete rule example",
+  ],
+  [
+    "C4 wrong rule",
+    (f) => {
+      Object.assign(f.item, { kind: "error", wrong: ["Autre phrase."] });
+    },
+    "wrong form not in this rule",
+  ],
+  [
+    "C4 preferred error",
+    (f) => {
+      Object.assign(f.item, { kind: "error", strength: "preferred" });
+    },
+    "error requires must",
+  ],
+  [
+    "C5 must in detail",
+    (f) => {
+      f.point.rules[0].tier = "detail";
+    },
+    "must requires non-detail",
+  ],
+  [
+    "C5 wrong blank",
+    (f) => {
+      const first = f.point.drills[0];
+      assert.equal(first.k, "c");
+      f.point.drills.push({ ...first, b: [3, 5], g: "other" });
+      f.item.drills = [{ s: first.s, b: [3, 5] }];
+    },
+    "expected one retained drill on rule",
+  ],
+  [
+    "C5 dropped exercise",
+    (f) => {
+      f.point.drills = [];
+    },
+    "expected one retained drill",
+  ],
+  [
+    "C5 preference marked incorrect",
+    (f) => {
+      f.item.strength = "preferred";
+      f.point.drills[0] = {
+        ...f.point.drills[0],
+        k: "f",
+        b: [0, 2],
+        r: ["Quand"],
+      };
+    },
+    "preference marked incorrect",
+  ],
+  [
+    "C5 preference offered as distractor",
+    (f) => {
+      f.item.strength = "preferred";
+      const first = f.point.drills[0];
+      assert.equal(first.k, "c");
+      f.point.drills[0] = { ...first, e: { Qui: "这里推荐用另一种写法" } };
+    },
+    "preference marked incorrect",
+  ],
+  [
+    "C5 production for recognition",
+    (f) => {
+      f.item.strength = "recognize";
+      f.point.drills[0] = {
+        ...f.point.drills[0],
+        k: "t",
+        b: [0, 2],
+        a: ["Où"],
+      };
+    },
+    "requires recognition drill",
+  ],
+  [
+    "C6 unclaimed pitfall",
+    (f) => {
+      f.point.pitfalls = [
+        {
+          tag: "where",
+          wrong: "Où va elle ?",
+          right: "Où va-t-elle ?",
+          why: "补音",
+        },
+      ];
+    },
+    "unclaimed pitfall",
+  ],
+  [
+    "C6 unclaimed inline error",
+    (f) => {
+      f.point.rules[0].text += "不说 *Où va elle ?。";
+    },
+    "unclaimed inline wrong form",
+  ],
+  [
+    "C7 unchecked locator",
+    (f) => {
+      f.item.refs = [
+        {
+          source: "riegel",
+          title: "GMF",
+          topic: "句类",
+          status: "unchecked",
+          locator: "§2",
+        },
+      ];
+    },
+    "unchecked reference with locator",
+  ],
+  [
+    "C8 unclaimed nomination",
+    (f) => {
+      f.contract.candidates.push({ id: "A-02", by: "astra", text: "新增条件" });
+    },
+    "unclaimed candidate",
+  ],
+  [
+    "C10 missing file",
+    (f) => {
+      f.sources.length = 0;
+    },
+    "demo.json is missing",
+  ],
+  [
+    "C11 missing preference wording",
+    (f) => {
+      f.item.strength = "preferred";
+      f.point.rules[0].text = "询问地点。";
+    },
+    "lacks preference wording",
+  ],
+  [
+    "C12 recognition-only advanced rule",
+    (f) => {
+      f.item.strength = "recognize";
+    },
+    "recognition-only rule requires detail",
+  ],
+  [
+    "C13 absent cue",
+    (f) => {
+      f.item.cue = "时间范围";
+    },
+    "cue missing or absent",
+  ],
+];
+for (const [name, change, expected] of badCases)
+  test(name, () => {
+    const f = fixture();
+    assert.deepEqual(f.check(), []);
+    change(f);
+    assert.ok(
+      f.check().some((s) => s.includes(expected)),
+      f.check().join("\n"),
+    );
+  });
+
+test("C9 shared owner rule, external owner, reciprocal topic and related links", () => {
+  const f = fixture();
+  const peer = { ...f.point, id: "peer", related: ["demo"] };
+  f.points.push(peer);
+  f.point.related = ["peer"];
+  const here = { point: "demo", rule: "where" };
+  const there = { point: "peer", rule: "where" };
+  const cross = { topic: "location", owner: there, peers: [here] };
+  f.item.cross = cross;
+  assert.deepEqual(f.check(), []); // external owner has no checklist yet
+  f.sources.push({
+    file: "peer.json",
+    data: {
+      ...f.contract,
+      point: "peer",
+      items: [
+        { ...f.item, id: "peer-one" },
+        { ...f.item, id: "peer-two" },
+      ],
+    },
+  });
+  assert.deepEqual(f.check(), []);
+  f.sources[1].data.items[0].cross = {
+    topic: "location",
+    owner: here,
+    peers: [there],
+  };
+  assert.ok(f.check().some((e) => e.includes("inconsistent owner")));
+  f.sources[1].data.items.forEach((i) => {
+    delete i.cross;
+  });
+  assert.ok(f.check().some((e) => e.includes("missing reciprocal")));
+  f.point.related = [];
+  assert.ok(f.check().some((e) => e.includes("unrelated point")));
+});
+
+test("pilot tiers, grouping and learner-facing evidence", () => {
+  const pilots = data.points.filter((p) =>
+    ["interrogation", "registre-inversion"].includes(p.id),
+  );
+  const tiers = {
+    core: ["int-neg-question-si", "int-identity-questions", "int-wh-adverbs"],
+    advanced: [
+      "int-inv-noun-simple",
+      "int-que-vs-qui-noun-inv",
+      "int-wh-subject-order",
+      "int-inv-other-subjects",
+      "int-infinitive-q",
+      "int-indirect-noun-inv",
+      "ri-inv-neg-clitics",
+      "ri-incise-inversion",
+      "ri-comme-inversion",
+      "ri-on-nous-impersonal",
+      "ri-lexical-register",
+    ],
+    detail: [
+      "int-literary-fixed-questions",
+      "ri-attribut-fronting",
+      "ri-fronted-adverbial-inversion",
+      "ri-concessive-hypothetical-inv",
+      "ri-more-adverbs",
+    ],
+  };
+  const rules = pilots.flatMap((p) => p.rules);
+  const rule = (id: string) => rules.find((r) => r.id === id)!;
+  for (const [tier, ids] of Object.entries(tiers))
+    for (const id of ids) {
+      assert.equal(rule(id).tier, tier, id);
+      assert.ok([...rule(id).h].length <= 30, id);
+    }
+  for (const p of pilots) {
+    const groups = p.rules
+      .map((r) => r.group)
+      .filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length);
+    for (const r of p.rules) {
+      assert.ok(r.ex.length <= 8, r.id);
+      for (const f of r.formula ?? [])
+        assert.doesNotMatch(normCoverageText(f), /l'expression de mes salutations/i, r.id);
+      for (const [fr] of r.ex)
+        assert.doesNotMatch(
+          normCoverageText(fr),
+          /l'expression de mes salutations/i,
+        );
+    }
+    for (const d of p.drills)
+      assert.doesNotMatch(
+        normCoverageText(d.s),
+        /l'expression de mes salutations/i,
+      );
+  }
+  assert.match(rule("int-inv-noun-complex").text, /表语/);
+  assert.match((rule("ri-register-upgrade").formula ?? []).join(" "), /指「我们」/);
+  assert.match(rule("int-qui-que-quoi").text, /第三人称单数/);
+  assert.match(rule("int-three-registers").text, /ou non/);
+  assert.match(rule("ri-formal-letter-formulas").text, /ci-jointes/);
+  assert.match(rule("ri-register-upgrade").text, /guère/);
+  assert.match(rule("int-inv-noun-complex").text, /直接宾语/);
+  assert.match(rule("int-inv-noun-simple").text, /歧义/);
+  assert.match(rule("int-inv-noun-simple").text, /整个动词组之后/);
+  assert.match(rule("int-indirect-q").text, /où se trouve/);
+  assert.doesNotMatch(rule("ri-register-upgrade").text, /泛指 on 升级为/);
+  const changed = structuredClone(pilots);
+  const int = changed.find((p) => p.id === "interrogation")!;
+  int.rules.find((r) => r.id === "int-que-vs-qui-noun-inv")!.tier = "detail";
+  const complex = int.rules.find((r) => r.id === "int-inv-noun-complex")!;
+  complex.text = complex.text.replaceAll("表语", "");
+  const simple = int.rules.find((r) => r.id === "int-inv-noun-simple")!;
+  simple.text = simple.text.replaceAll("combien", "");
+  const problems = checkCoverage(
+    { points: data.points.map((p) => changed.find((c) => c.id === p.id) ?? p) },
+    readCoverageDir("data/grammar/coverage"),
+  );
+  assert.ok(
+    problems.some((s) =>
+      s.includes("que-object-simple-only strength: must requires non-detail"),
+    ),
+  );
+  assert.ok(problems.some((s) => s.includes("noun-inv-attribute cue:")));
+  assert.ok(problems.some((s) => s.includes("noun-simple-combien cue:")));
+});
+
+test("reviewed corrections accept every valid answer in context", () => {
+  const cases: [string, string[]][] = [
+    ["Qui est-ce que tu parles avec ?",["Avec qui est-ce que tu parles","Tu parles avec qui","Avec qui parles-tu","Avec qui tu parles"]],
+    ["Où a acheté Marie ce livre ?",["Marie a-t-elle acheté","est-ce que Marie a acheté"]],
+    ["Pourquoi part votre frère ?",["votre frère part-il","est-ce que votre frère part"]],
+    ["Où est Paul allé ?",["est allé Paul","Paul est-il allé","est-ce que Paul est allé"]],
+    ["Vient Paul ?",["Paul vient-il","Est-ce que Paul vient","Paul vient"]],
+    ["Que tu fais ce soir ?",["Que fais-tu","Qu'est-ce que tu fais","Tu fais quoi"]],
+    ["« Je viendrai demain », il a dit.",["a-t-il dit","dit-il"]],
+  ];
+  const drills = data.points.flatMap((point) => point.drills);
+  for (const [sentence, answers] of cases) {
+    const drill = drills.find((d) => d.k === "f" && d.s === sentence);
+    assert.ok(drill?.k === "f", sentence);
+    const context = { before: sentence.slice(0, drill.b[0]), after: sentence.slice(drill.b[1]) };
+    for (const answer of answers)
+      assert.equal(checkTyped(answer, drill.r, context), "right", sentence + " / " + answer);
+  }
+});
