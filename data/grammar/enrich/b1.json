@@ -6514,10 +6514,15 @@
             [
               "Comment se fait-il que le train soit en retard ?",
               "火车怎么会晚点呢？"
+            ],
+            [
+              "Était-ce prévu ? / Cela change-t-il quelque chose ?",
+              "这是事先安排好的吗？／这会改变什么吗？",
+              "ce 只与 être 倒装；其他动词用 cela 加 il 复指"
             ]
           ],
           "h": "ce、on、cela 与无人称 il",
-          "text": "ce、on 可直接与动词倒装；cela、quelqu'un、tout 等 留在动词前，用 il 复指。问物作主语：日常用 Qu'est-ce qui se passe ?；正式书面推荐无人称倒装 Que se passe-t-il ?、Que reste-t-il ?（il 是形式主语，不指代某个人）。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。读到能认：Comment se fait-il que 询问原因并带惊讶语气，从句通常用虚拟式。"
+          "text": "on 可直接与动词倒装；ce 一般只与 être 倒装（Est-ce vrai ?、Était-ce prévu ?），其他动词改用 cela。cela、quelqu'un、tout 等留在动词前，用 il 复指。问物作主语：日常用 Qu'est-ce qui se passe ?；正式书面推荐无人称倒装 Que se passe-t-il ?、Que reste-t-il ?（il 是形式主语，不指代某个人）。问有没有用 Y a-t-il… ?，否定时写 N'y a-t-il pas… ?。读到能认：Comment se fait-il que 询问原因并带惊讶语气，从句通常用虚拟式。"
         },
         {
           "id": "int-inv-compound-neg",
@@ -6620,7 +6625,7 @@
           "tier": "advanced",
           "group": "疑问词进阶",
           "h": "不定式疑问与提出建议",
-          "text": "说话人思量怎么办时，可以用疑问词加不定式。直接问句问「做什么」用 que 加不定式：Que faire ?间接问句的行动者能由上下文确定时，问「做什么」推荐用 quoi faire；展开后写 ce que je dois faire。Pourquoi ne pas + 不定式常用来提出建议。",
+          "text": "说话人思量怎么办时，可以用疑问词加不定式。直接问句问「做什么」用 que 加不定式（Que faire ?）。间接问句的行动者能由上下文确定时，问「做什么」推荐用 quoi faire；展开后写 ce que je dois faire。Pourquoi ne pas + 不定式常用来提出建议。",
           "ex": [
             [
               "Où aller maintenant ?",
@@ -7295,7 +7300,8 @@
         {"match": "Tout est-il prêt ?", "g": "int-inv-other-subjects"},
         {"match": "Quand pars-tu ?", "g": "int-three-registers"},
         {"match": "Quand pars-tu ? — Demain matin.", "g": "int-wh-adverbs"},
-        {"match": "Que faire en cas de retard ?", "g": "int-infinitive-q"}
+        {"match": "Que faire en cas de retard ?", "g": "int-infinitive-q"},
+        {"match": "Cela change-t-il quelque chose ?", "g": "int-inv-other-subjects"}
       ],
       "related": [
         "relatifs",

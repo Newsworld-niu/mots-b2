@@ -294,6 +294,12 @@ export function checkCoverage(
         if (i.strength === "preferred" && x.k === "f" && x.r.length)
           issue("drills", "preference marked incorrect", d);
         if (
+          (i.strength === "preferred" || i.strength === "recognize") &&
+          x.k === "c" &&
+          Object.values(x.e ?? {}).some((why) => /推荐|更自然|更稳妥/.test(why))
+        )
+          issue("drills", "preference marked incorrect", d);
+        if (
           i.strength === "recognize" &&
           !(x.k === "c" || (x.k === "f" && !x.r.length))
         )

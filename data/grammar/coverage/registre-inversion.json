@@ -308,7 +308,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ri-adverb-inv-basic",
-      "claim": "ce、on、无人称 il 可在句首副词后与动词倒装。",
+      "claim": "on、无人称 il 可在句首副词后与动词倒装；ce 限与 être 连用（Peut-être est-ce…）。",
       "cue": "无人称",
       "examples": [
         "Peut-être est-ce possible. / Peut-être pourra-t-on venir."
@@ -1176,7 +1176,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "ri-incise-inversion",
-      "claim": "名词说话人可在整个引语动词组之后。",
+      "claim": "名词说话人放在整个引语动词组之后。",
       "cue": "名词点明说话人",
       "examples": [
         "« Nous ouvrirons lundi », a déclaré le maire."
@@ -2525,7 +2525,7 @@
       "kind": "condition",
       "strength": "preferred",
       "rule": "ri-formal-letter-formulas",
-      "claim": "Dans l'attente de… 之后推荐用 je vous prie…，主语与写信人一致。",
+      "claim": "Dans l'attente de… 之后推荐用 je vous prie…，主语与写信人一致；veuillez agréer 也会读到，写作规范不建议。",
       "cue": "主句主语与等待回复的写信人一致",
       "examples": [
         "Dans l'attente de votre réponse, je vous prie d'agréer, Madame, mes salutations distinguées."
@@ -3140,6 +3140,22 @@
         "F-R28",
         "F-R48",
         "F-R49",
+        "F-R50"
+      ]
+    },
+    {
+      "id": "D25",
+      "topic": "letter-attente-subject",
+      "positions": {
+        "opus": "preferred 考点的题不得把合法变体当错项。",
+        "fable": "同意：核对出处，换掉该干扰项。"
+      },
+      "ruling": "保持 preferred：推荐 je vous prie…；veuillez agréer 列为读到能认，题目不判错。",
+      "reason": "写作规范要求主语一致，但该写法在实际信函中大量存在，按 D13 先例处理。",
+      "items": [
+        "letter-attente-subject"
+      ],
+      "candidates": [
         "F-R50"
       ]
     }

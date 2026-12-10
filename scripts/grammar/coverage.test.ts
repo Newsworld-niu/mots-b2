@@ -30,7 +30,7 @@ test("each pilot has a complete coverage contract", () => {
   for (const [name, expected] of [
     [
       "interrogation",
-      [...ids("F-I", 1, 78), ...ids("A-", 1, 64), ...ids("O-", 1, 8), ...ids("O-", 13, 14)],
+      [...ids("F-I", 1, 78), ...ids("A-", 1, 64), ...ids("O-", 1, 8), ...ids("O-", 13, 15)],
     ],
     [
       "registre-inversion",
@@ -204,6 +204,16 @@ const badCases: [string, (f: Fixture) => void, string][] = [
         b: [0, 2],
         r: ["Quand"],
       };
+    },
+    "preference marked incorrect",
+  ],
+  [
+    "C5 preference offered as distractor",
+    (f) => {
+      f.item.strength = "preferred";
+      const first = f.point.drills[0];
+      assert.equal(first.k, "c");
+      f.point.drills[0] = { ...first, e: { Qui: "这里推荐用另一种写法" } };
     },
     "preference marked incorrect",
   ],

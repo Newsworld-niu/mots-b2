@@ -681,6 +681,22 @@
         "g": "int-inv-other-subjects"
       },
       {
+        "s": "[Cela change-t-il] quelque chose ?",
+        "x": [
+          [
+            "Change-ce",
+            "ce 一般只与 être 倒装，其他动词用 cela 加 il 复指。"
+          ],
+          [
+            "Cela change-il",
+            "change 以元音结尾，与 il 之间要补 -t-。"
+          ]
+        ],
+        "z": "这会改变什么吗？",
+        "y": "ce 只与 être 倒装（Est-ce… ?）；其他动词让 cela 留在动词前，再用 il 复指。",
+        "g": "int-inv-other-subjects"
+      },
+      {
         "k": "o",
         "s": "Vous êtes-vous déjà inscrits ?",
         "t": [
@@ -1563,11 +1579,15 @@
         "g": "ri-formal-letter-formulas"
       },
       {
-        "s": "Peut-être viendront-ils [demain.]",
+        "s": "Peut-être [viendront-ils demain.]",
         "x": [
           [
-            "demain ?",
+            "viendront-ils demain ?",
             "这是陈述句，句首副词引起的倒装不表示提问，句末用句号。"
+          ],
+          [
+            "qu'ils viendront-ils demain.",
+            "que 与倒装只能二选一，不可叠用。"
           ]
         ],
         "h": "陈述一个推测，不是提问",
@@ -1576,19 +1596,11 @@
         "g": "ri-adverb-inv-basic"
       },
       {
-        "s": "Dans l'attente de votre réponse, [je vous prie d'agréer], Madame, mes salutations distinguées.",
-        "x": [
-          [
-            "veuillez agréer",
-            "Dans l'attente de 说的是写信人在等，主句推荐以 je 作主语。"
-          ],
-          [
-            "je te prie d'agréer",
-            "正式公函用 vous。"
-          ]
-        ],
+        "k": "f",
+        "s": "Dans l'attente de votre réponse, {je vous prie d'agréer}, Madame, mes salutations distinguées.",
+        "r": [],
         "z": "静候回复，顺致崇高敬意。",
-        "y": "Dans l'attente de… 之后推荐让主句主语与写信人一致：je vous prie…。",
+        "y": "原句正确：等待回复的是写信人，主句用 je 作主语，正是写作规范推荐的接法。",
         "g": "ri-formal-letter-formulas"
       }
     ]
