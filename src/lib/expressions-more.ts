@@ -146,8 +146,8 @@ export const LETTER: [fn: string, RawExpr[]][] = [
   ["结尾", [
     ["dans l'attente de votre réponse", "期待您的回复", "[Dans l'attente de votre réponse], je vous prie d'agréer mes salutations distinguées.", "期待您的回复，此致敬礼。"],
     ["en vous remerciant par avance", "预先感谢", "[En vous remerciant par avance] de votre aide, je vous adresse mes salutations distinguées.", "预先感谢您的帮助，此致敬礼。", { alt: ["en vous remerciant d'avance"] }],
-    ["veuillez agréer", "请接受（结尾敬语）", "[Veuillez agréer], Madame, Monsieur, l'expression de mes salutations distinguées.", "女士/先生，请接受我诚挚的敬意。"],
-    ["l'expression de mes salutations distinguées", "（我的）敬意", "Je vous prie d'agréer, Madame, Monsieur, [l'expression de mes salutations distinguées].", "女士/先生，请接受我诚挚的敬意。", { note: "正式信函结尾的固定写法；正式信函勿用 Cordialement" }],
+    ["veuillez agréer", "请接受（结尾敬语）", "[Veuillez agréer], Madame, Monsieur, mes salutations distinguées.", "女士/先生，请接受我诚挚的敬意。"],
+    ["l'expression de mes salutations distinguées", "不建议的信末搭配（读到能认）", "Certaines lettres se terminent par « Je vous prie d'agréer, Madame, Monsieur, [l'expression de mes salutations distinguées] », mais l'OQLF déconseille cette tournure.", "有些信件以「女士/先生，请接受我致意的表达」结尾，但 OQLF（魁北克法语局）不建议这种说法。", { note: "OQLF 不建议：salutations 本身就是致意，不建议在前面加 l'expression de。自己写用 « Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées. »；想用 l'expression de，可改接 mes sentiments distingués 或 ma considération distinguée。正式信函勿用 Cordialement" }],
   ]],
 ];
 
