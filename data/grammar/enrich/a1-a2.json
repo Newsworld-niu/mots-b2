@@ -1995,7 +1995,7 @@
           "tier": "core",
           "group": "主语代词",
           "h": "主语代词与 tu / vous",
-          "text": "动词跟着主语变，先认清六个人称：je（我）、tu（你）、il / elle（他 / 她）、nous（我们）、vous（你们 / 您）、ils / elles（他们 / 她们）。tu 常用于家人、朋友、孩子和熟悉的同龄人之间；对陌生人、顾客等需要礼貌称呼的人，即使只有一位，也可说 vous（礼貌的「您」），动词照样用 vous 形式。je 在元音或哑音 h 开头的动词前省音成 j'：j'aime、j'habite。ils 指全是男性或男女混合的一群人，elles 只指全是女性的一群人。两个并列动词的主语相同时，第二个动词前可省重复主语。口语里也会听到 tu as 缩成 t’as 或否定时省 ne，读到能认。普通陈述句中，动词随六个人称变位，代词主语通常要写出。",
+          "text": "动词跟着主语变，先认清六个人称：je（我）、tu（你）、il / elle（他 / 她）、nous（我们）、vous（你们 / 您）、ils / elles（他们 / 她们）。tu 常用于家人、朋友、孩子和熟悉的同龄人之间；对陌生人、顾客等需要礼貌称呼的人，即使只有一位，也要说 vous（礼貌的「您」），动词照样用 vous 形式。je 在元音或哑音 h 开头的动词前省音成 j'：j'aime、j'habite。ils 指全是男性或男女混合的一群人，elles 只指全是女性的一群人。两个并列动词的主语相同时，第二个动词前可省重复主语。口语里也会听到 tu as 缩成 t’as 或否定时省 ne，读到能认。普通陈述句中，动词随六个人称变位，代词主语通常要写出。",
           "formula": [
             "tu {v:parles}（熟人）↔ vous {v:parlez}（礼貌，或不止一人）",
             "je + 元音 / 哑音 h → {c:j'}aime、{c:j'}habite"
@@ -9077,7 +9077,7 @@
           "tier": "advanced",
           "group": "配合进阶",
           "h": "on 与尊称 vous 的配合",
-          "text": "用 {v:être} 作助动词时有两个高频配合要点：on 的助动词一律用第三人称单数 est（与「直陈式现在时」一致）；泛指「有人、人们」时分词用阳性单数，口语指「我们」时当所指明确时推荐按实际所指性数配合（On est arrivés / arrivées）。尊称 vous 对单人说「您」时按对方性别配合单数，对多人说「你们」才用复数。若按泛指的语法形式处理，阳性单数也可。",
+          "text": "用 {v:être} 作助动词时有两个高频配合要点：on 的助动词一律用第三人称单数 est（与「直陈式现在时」一致）；泛指「有人、人们」时分词用阳性单数，口语指「我们」且所指明确时推荐按实际所指性数配合（On est arrivés / arrivées）。尊称 vous 对单人说「您」时按对方性别配合单数，对多人说「你们」才用复数。若按泛指的语法形式处理，阳性单数也可。",
           "formula": [
             "on = 有人 → On {v:est} parti；on = 我们 → On {v:est} arriv{a:és} / arriv{a:ées}",
             "vous = 您（单人）→ Vous {v:êtes} venu{a:e}, madame ?"
@@ -9932,7 +9932,7 @@
           "tier": "core",
           "group": "过去的核心用法",
           "h": "描写过去的背景、状态与习惯",
-          "text": "未完成过去时呈现过去「当时的样子」，不强调动作的开始和结束。它用来描写过去的背景、环境、天气、时间、年龄、外貌和心情，也用来讲过去反复发生的习惯（常配 d'habitude、souvent、tous les jours、autrefois、quand j'étais petit）。这里看的是过去那一刻的内部情形，动作后来是否结束，单凭未完成过去时判断不出来。呈现过去某一刻正在进行的动作可用未完成过去时。呈现当时已有的状态可用未完成过去时。",
+          "text": "未完成过去时呈现过去「当时的样子」，不强调动作的开始和结束。它用来描写过去的背景、环境、天气、时间、年龄、外貌和心情，交代当时已有的状态，呈现过去某一刻正在进行的动作，也用来讲过去反复发生的习惯（常配 d'habitude、souvent、tous les jours、autrefois、quand j'étais petit）。这里看的是过去那一刻的内部情形，动作后来是否结束，单凭未完成过去时判断不出来。",
           "formula": [
             "过去背景 / 天气 / 状态 / 年龄 / 外貌 / 心情 / 反复习惯 → 未完成过去时"
           ],
@@ -11124,7 +11124,7 @@
           "tier": "advanced",
           "group": "从句与语式区分",
           "h": "指将来的时间从句也要用将来时",
-          "text": "当 {k:quand}、{k:lorsque}、{k:dès que}、{k:aussitôt que}、{k:tant que}、{k:une fois que} 引出的动作发生在将来（主句是将来时或命令式）时，规范书面和考试中，时间从句用简单将来时（或先将来时）；口语中也能听到现在时。习惯性的 quand 仍可配现在时；avant que、jusqu’à ce que 用虚拟式。若强调将来参照点之前已经做完，用先将来时，读到能认。规范书面语的将来时间从句常在 quand、dès que 等词后用将来时。",
+          "text": "当 {k:quand}、{k:lorsque}、{k:dès que}、{k:aussitôt que}、{k:tant que}、{k:une fois que} 引出的动作发生在将来（主句是将来时或命令式）时，规范书面和考试中，时间从句用简单将来时（或先将来时）；口语中也能听到现在时。习惯性的 quand 仍可配现在时；avant que、jusqu’à ce que 用虚拟式。若强调将来参照点之前已经做完，用先将来时，读到能认。",
           "formula": [
             "{k:quand} / {k:lorsque} / {k:dès que} / {k:tant que} + 将来时 → 主句将来时 / 命令式"
           ],
@@ -14780,7 +14780,7 @@
           "tier": "advanced",
           "group": "补回 -s 与代词进阶",
           "h": "肯定命令式 moi / toi 遇 en 省音",
-          "text": "肯定命令式里，{c:moi} 和 {c:toi} 后面紧跟代词 {c:en} 时必须省音成 {c:m'}、{c:t'} 并用撇号连接（{v:Donne}-{c:m'en} !、{v:Va}-{c:t'en} !、{v:Occupe}-{c:t'en} !，不说 *Donne-moi-en，与「两个宾语代词连用的顺序」一致）。注意 Va-t'en 中间被 t' 隔开，va 后面不是紧跟 en，所以不加 -s。moi / toi 加 y 的组合（m'y、t'y）极少使用。Va-t’en 里的 en 属于 s’en aller，并未紧贴 va，不补 s；复数 Allez-vous-en，否定 Ne t’en va pas。m’y、t’y 少用，读到能认。Donne-m’en 中 en 没有紧跟动词，因此不给 donne 加 s。Va-t’en 的否定式把代词移到前面，写 Ne t’en va pas。",
+          "text": "肯定命令式里，{c:moi} 和 {c:toi} 后面紧跟代词 {c:en} 时必须省音成 {c:m'}、{c:t'} 并用撇号连接（{v:Donne}-{c:m'en} !、{v:Va}-{c:t'en} !、{v:Occupe}-{c:t'en} !，不说 *Donne-moi-en，与「两个宾语代词连用的顺序」一致）。Donne-m’en 中 en 没有紧跟动词，因此不给 donne 加 s。Va-t’en 里的 en 属于 s’en aller，中间被 t’ 隔开、并未紧贴 va，同样不补 s；复数说 Allez-vous-en。Va-t’en 的否定式把代词移到前面，写 Ne t’en va pas。moi / toi 加 y 的组合（m’y、t’y）极少使用，读到能认。",
           "formula": [
             "动词-{c:m'en} / -{c:t'en}：{v:Donne}-{c:m'en} !、{v:Va}-{c:t'en} !、{v:Occupe}-{c:t'en} !"
           ],

@@ -541,7 +541,7 @@
       "strength": "must",
       "rule": "uses-past",
       "claim": "呈现过去某一刻正在进行的动作可用未完成过去时。",
-      "cue": "呈现过去某一刻正在进行的动作可用未完成过去时",
+      "cue": "呈现过去某一刻正在进行的动作",
       "examples": [
         "À dix heures pile, quand tu as appelé, je lisais encore ton dossier."
       ],
@@ -610,7 +610,7 @@
       "strength": "must",
       "rule": "uses-past",
       "claim": "呈现当时已有的状态可用未完成过去时。",
-      "cue": "呈现当时已有的状态可用未完成过去时",
+      "cue": "交代当时已有的状态",
       "examples": [
         "Il était presque minuit lorsque le dernier train est enfin arrivé."
       ],

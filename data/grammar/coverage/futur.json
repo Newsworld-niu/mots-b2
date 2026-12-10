@@ -1676,7 +1676,7 @@
       "strength": "must",
       "rule": "quand-futur",
       "claim": "规范书面语的将来时间从句常在 quand、dès que 等词后用将来时。",
-      "cue": "规范书面语的将来时间从句常在 quand、dès que 等词后用将来时",
+      "cue": "时间从句用简单将来时",
       "examples": [
         "Quand les invités arriveront ce soir, nous servirons l'apéritif dans le jardin."
       ],
