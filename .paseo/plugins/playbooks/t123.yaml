@@ -255,7 +255,7 @@ steps:
         - 本步骤时限 2 小时，到 90 分钟时开始收尾：提交已完成部分，并在汇报里写明未完成项。
         - 全部验证命令通过后，在当前分支执行 `git commit` 提交本轮全部改动（中文提交信息，说明改了什么、为什么），并在 `summary` 里写明提交号；不要推送、不要开 PR（由 bot 收尾）。验证没有全部通过时，同样把已完成部分提交，并在 `summary` 写明未通过的命令与原因。
         - 改动要消除上面的根因，不能只让现象消失；先写能复现问题的测试，确认它在修复前失败。
-        - 若工作区已有之前轮次的改动（`git diff` 非空，例如方案被退回重规划后），先对照新方案处理旧改动，不要在上面叠加。
+        - 若分支上已有之前轮次的改动（`git diff $(git merge-base HEAD origin/main)` 非空，含已提交的，例如方案被退回重规划后），先对照新方案处理旧改动，不要在上面叠加。
         - 若实现中发现根因判断有误（证据与方案矛盾，或按方案改完问题仍在）：不要另找办法绕过去。停止扩大改动，在 `summary` 开头写「根因存疑：」并附证据，交给 Tier 3 分诊决定是否退回 Tier 1。
         - 凡是用到角色说明里「禁止的捷径」的地方，都要在 `summary` 中逐条说明理由。
     inputs: [request, constraints, final_plan, root_cause, fix_type, verification_commands]
@@ -333,8 +333,8 @@ steps:
         硬性要求：
         - 本步骤时限 2 小时，到 90 分钟时开始收尾：提交已完成部分，并在汇报里写明未完成项。
         - 全部验证命令通过后，在当前分支执行 `git commit` 提交本轮全部改动（中文提交信息，说明改了什么、为什么），并在 `summary` 里写明提交号；不要推送、不要开 PR（由 bot 收尾）。验证没有全部通过时，同样把已完成部分提交，并在 `summary` 写明未通过的命令与原因。
-        - 只改清单列出的问题，只看清单涉及的文件和 git diff，不要重新通读仓库，不要顺手重构。
-        - 先自己执行 `git diff`（需要时加 `git status` / `git diff --stat`）查看当前改动，再逐条修复清单。
+        - 只改清单列出的问题，只看清单涉及的文件和相对 merge-base 的 diff（`git diff $(git merge-base HEAD origin/main)`），不要重新通读仓库，不要顺手重构。
+        - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）查看当前改动，再逐条修复清单。
         - 修的是问题本身，不是让审查意见「看起来已处理」：不许为了消掉审查意见而删测试、放宽断言、吞异常或关闭检查。
         - 若某条清单项说明定稿根因有误、需要超出清单的改动才能真正解决：这一条不要硬打补丁，在 `summary` 开头写「根因存疑：」并附证据，交给分诊决定是否退回 Tier 1。
         - 修完后运行清单末尾的验证命令（清单未列出时用上方定稿验证命令）；与改动相关的测试必须重跑，严禁伪造或跳过测试结果。
@@ -409,7 +409,7 @@ steps:
         硬性要求：
         - 本步骤时限 2 小时，到 90 分钟时开始收尾：提交已完成部分，并在汇报里写明未完成项。
         - 全部验证命令通过后，在当前分支执行 `git commit` 提交本轮全部改动（中文提交信息，说明改了什么、为什么），并在 `summary` 里写明提交号；不要推送、不要开 PR（由 bot 收尾）。验证没有全部通过时，同样把已完成部分提交，并在 `summary` 写明未通过的命令与原因。
-        - 先自己执行 `git diff`（需要时加 `git status` / `git diff --stat`）读懂当前全部改动，再逐条处理清单。
+        - 先自己执行 `git diff $(git merge-base HEAD origin/main)`（之前轮次的改动已提交，单用 `git diff` 看不到；需要时加 `git status` / `--stat`）读懂当前全部改动，再逐条处理清单。
         - 对前几轮反复没修好的问题，先找出没修好的原因（漏看了调用路径？测试没覆盖到？根因判断有误？），再动手；不要在旧补丁上再叠补丁。
         - 只改清单列出的问题及其根因需要的改动，不要重新通读仓库，不要顺手重构。
         - 修的是问题本身，不是让审查意见「看起来已处理」：不许为了消掉审查意见而删测试、放宽断言、吞异常或关闭检查。
@@ -495,7 +495,7 @@ steps:
         {{ inputs.scan_report }}
 
         这是第 {{ loop }} 次重新审查（0 表示首次实现后的第一次审查）。
-        审查范围以当前工作区 `git diff` 为准：若之前已有返工轮次（含第 3 轮返工起由 Fable 接手的升级返工），返工内容同样体现在 diff 中，请一并核查。
+        审查范围以相对基线的全部改动为准：`git diff $(git merge-base HEAD origin/main)`（含已提交与未提交），提交记录看 `git log --oneline origin/main..HEAD`；若之前已有返工轮次（含第 3 轮返工起由 Fable 接手的升级返工），返工内容同样体现在 diff 中，请一并核查。
         请只读检查 diff 与相关代码，按你的角色重点审查，输出 `verdict`（approved / changes_requested）与 `findings`。
         评判以是否达到定稿方案（任务书）的目标和验收标准为准：做法和任务书设想不同不算错；达不到目标或违反硬约束才算问题。
         除角色重点外，每位审查官都必须做以下检查，并在 `findings` 中单列「根因检查」一节写出结论：
@@ -512,7 +512,7 @@ steps:
       root_cause: ~
       fix_type: ~
       scan_report: "{{ steps.t2_shortcut_scan.outputs.scan_report }}"
-      t2_report: "（本线审查步骤按返工轮次分组，读不到 Tier 2 的汇报：以当前 git diff 为准，并自行运行上方验证命令核实测试结果）"
+      t2_report: "（本线审查步骤按返工轮次分组，读不到 Tier 2 的汇报：以相对 merge-base 的 diff（git diff $(git merge-base HEAD origin/main)）为准，并自行运行上方验证命令核实测试结果）"
     outputs: &review_outputs
       verdict: { type: enum, values: [approved, changes_requested], description: 审查结论 }
       findings: { type: string, description: 具体问题列表或确认通过说明 }
@@ -702,7 +702,7 @@ steps:
       root_cause: ~
       fix_type: ~
       scan_report: "{{ steps.t2_shortcut_scan.outputs.scan_report }}"
-      t2_report: "摘要：{{ steps.t2_impl_complex.outputs.summary }}\n改动文件：{{ steps.t2_impl_complex.outputs.changed_files }}\n测试报告：{{ steps.t2_impl_complex.outputs.test_report }}\n（以上只代表首次实现；之后的返工同样体现在 git diff 中）"
+      t2_report: "摘要：{{ steps.t2_impl_complex.outputs.summary }}\n改动文件：{{ steps.t2_impl_complex.outputs.changed_files }}\n测试报告：{{ steps.t2_impl_complex.outputs.test_report }}\n（以上只代表首次实现；之后的返工同样体现在相对 merge-base 的 diff（git diff $(git merge-base HEAD origin/main)）中）"
     outputs: *review_outputs
 
   - id: t3_review_complex_opus
@@ -835,7 +835,7 @@ steps:
         【必须执行的验证命令】
         {{ inputs.verification_commands }}
 
-        请核实两份审查意见（只读不改文件，可看 `git diff`）：
+        请核实两份审查意见（只读不改文件，可看 `git diff $(git merge-base HEAD origin/main)`）：
         - 若存在真实 Bug、回归、漏测或未满足约束：选择 outcome `changes_requested`，在 `fix_list` 中给出合并去重后的逐条返工清单（每条含文件位置、问题与修复要求），清单末尾附「验证命令」一节，列出返工后必须执行的命令（以上方验证命令为基础，按需补充）；汇报 `summary` 必须与 `fix_list` 全文一致（它会作为返工步骤唯一的输入）；
         - 审查中的「根因检查」结论要单独核实：只治标且方案没有说明理由，属于阻塞问题，不得当作非阻塞建议剔除，按上一条写进 `fix_list`（写清根因在哪、要求怎样根治）；
         - 若根因本身判断有误（Tier 2 报了「根因存疑」且证据成立，或审查证明方案针对的不是根因），继续返工只会叠补丁：选择 outcome `replan`，在 `fix_list` 中写明新的根因证据和需要重新规划的地方，`summary` 与之一致，流程会退回 Tier 1 重新定案；
