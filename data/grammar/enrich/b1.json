@@ -935,7 +935,7 @@
         { "match": "Je me demandais s'il accepterait de relire mon mémoire.", "g": "si-hypothese" },
         { "match": "Si tu réserves tôt, tu trouveras un tarif plus avantageux.", "g": "si-hypothese" },
         { "match": "Si tu m'avais prévenu hier soir, je serais venu t'aider à déménager.", "g": "si-hypothese" },
-        { "match": "Même si le loyer baissait légèrement, cet appartement resterait trop cher pour nous.", "g": "si-hypothese" },
+        { "match": "Même si le loyer était moins élevé, cet appartement resterait trop cher pour nous.", "g": "si-hypothese" },
         { "match": "J'étudirais la médecine si j'avais de meilleures notes.", "g": "cond-stem-ortho" },
         { "match": "À votre place, j'appellerais d'abord le service après-vente.", "g": "cond-stem-ortho" },
         { "match": "Avec ce budget, nous achèterions un vélo électrique.", "g": "cond-stem-ortho" },
@@ -1254,6 +1254,11 @@
               "Il vaudrait mieux que nous {v:buvions} davantage d'eau en été.",
               "夏天我们最好多喝些水。",
               "boire 在 nous 退回 buv- 词干 → buvions"
+            ],
+            [
+              "Le guide ne veut pas que le feu {v:meure} pendant la nuit ni que nous {v:mourions} de froid.",
+              "向导不希望火在夜里熄灭，也不希望我们冻坏。",
+              "mourir 双词干：单数取 ils 词干 meur-（meure），nous 退回 mour-（mourions）"
             ]
           ]
         },
@@ -2079,7 +2084,7 @@
         { "match": "Le directeur a dit aux employés qu'ils fassent preuve de discrétion.", "g": "subj-triggers-verbs" },
         { "match": "Il est dommage que ce théâtre ferme ses portes dès le mois prochain.", "g": "subj-triggers-emotion" },
         { "match": "Je suis content que tu es là.", "g": "subj-triggers-emotion" },
-        { "match": "Heureusement que vous avez pris un parapluie avant de sortir !", "g": "subj-triggers-emotion" },
+        { "match": "Nous voilà tous les deux sous l'averse : heureusement que tu as pris un parapluie avant de sortir !", "g": "subj-triggers-emotion" },
         { "match": "Je trouve regrettable qu'on ne puisse pas visiter l'atelier le dimanche.", "g": "subj-triggers-emotion" },
         { "match": "Ça m'étonne beaucoup qu'elle sache déjà la réponse.", "g": "subj-triggers-emotion" },
         { "match": "Je veux que je parte tôt.", "g": "subj-same-subject" },
@@ -2089,6 +2094,7 @@
         { "match": "Il vaudrait mieux que nous boivions moins de café.", "g": "subj-two-stems" },
         { "match": "Il faut que nous prennions une décision.", "g": "subj-two-stems" },
         { "match": "Il est préférable que nous voyions ce problème ensemble dès demain.", "g": "subj-two-stems" },
+        { "match": "Le guide ne veut pas que nous mourions de froid pendant cette nuit en montagne.", "g": "subj-two-stems" },
         { "match": "Il faut que tu achètes les billets avant ce soir si tu veux une place assise.", "g": "subj-two-stems" },
         { "match": "Je doute qu'il croie vraiment à cette explication.", "g": "subj-two-stems" },
         { "match": "Il faut que nous étudions ce dossier ensemble.", "g": "subj-ier-yer" },
@@ -2110,7 +2116,7 @@
         { "match": "Je ne pense pas que cette solution soit adaptée à notre budget.", "g": "subj-vs-esperer-penser" },
         { "match": "Après qu'il soit parti, on a fermé la porte.", "g": "subj-apres-que" },
         { "match": "Après avoir relu le contrat, elle l'a signé sans hésiter.", "g": "subj-apres-que" },
-        { "match": "Le guide a expliqué le parcours avant que nous ne prenions le sentier.", "g": "subj-apres-que" },
+        { "match": "Le guide a expliqué le parcours avant que le groupe ne prenne le sentier.", "g": "subj-apres-que" },
         { "match": "Hier soir, le chef a demandé que tout le monde arrive à huit heures ce matin.", "g": "subj-main-past" },
         { "match": "Je voulais qu'il venait avec nous.", "g": "subj-main-past" },
         { "match": "Elle craignait que son train ne parte sans elle l'après-midi même.", "g": "subj-main-past" },
@@ -2121,7 +2127,7 @@
         { "match": "La directrice tient à ce que chaque service transmette son bilan avant vendredi.", "g": "subj-b2-conjs" },
         { "match": "Cette salle est trop petite pour que tous les invités puissent s'asseoir.", "g": "subj-b2-conjs" },
         { "match": "Je crains qu'il ne pleuve pendant la cérémonie en plein air.", "g": "subj-b2-conjs" },
-        { "match": "Où que vous alliez dans cette région, vous trouverez des sentiers balisés.", "g": "subj-b2-conjs" },
+        { "match": "Où que tu ailles dans cette région, tu trouveras des sentiers balisés.", "g": "subj-b2-conjs" },
         { "match": "C'est le meilleur film que j'aie vu cette année.", "g": "subj-relative-superlative" },
         { "match": "Je cherche un interprète qui sache traduire le japonais technique.", "g": "subj-relative-superlative" },
         { "match": "Qu'il entre tout de suite, le jury l'attend !", "g": "subj-independent" },
@@ -3546,7 +3552,13 @@
           }
         },
         { "match": "Elle m'a rendu le livre que je lui avais prêté l'an dernier.", "g": "pqp-formation" },
-        { "match": "Il n'a pas reconnu sa ville natale : tout avait changé depuis son départ.", "g": "pqp-before-past" },
+        {
+          "match": "Il n'a pas reconnu sa ville natale : tout avait changé depuis son départ.",
+          "g": "pqp-before-past",
+          "e": {
+            "a changé": "在过去叙事中交代早于「认不出」的变化（见提示），用愈过去时 avait changé，而非以说话此刻为参照的复合过去时 a changé"
+          }
+        },
         {
           "match": "Si nous avions réservé plus tôt, nous aurions eu de meilleures places.",
           "g": "si-pqp",
@@ -3562,7 +3574,13 @@
             "a vu": "在过去时转述的规范书面语中，原话的复合过去时退格为愈过去时"
           }
         },
-        { "match": "Elle était épuisée parce qu'elle n'avait pas dormi de la nuit.", "g": "pqp-before-past" },
+        {
+          "match": "Elle était épuisée parce qu'elle n'avait pas dormi de la nuit.",
+          "g": "pqp-before-past",
+          "e": {
+            "n'a pas dormi": "主句 était 是过去语境，没睡发生在「累坏」之前，交代早于过去参照点的原因用愈过去时 n'avait pas dormi"
+          }
+        },
         { "match": "Nous sommes rentrés à pied parce que nous avions raté le dernier bus.", "g": "pqp-before-past" },
         { "match": "Elles étaient parties avant mon arrivée.", "g": "pqp-etre-pronom" },
         { "match": "Si tu m'avais prévenu, je serais venu te chercher.", "g": "si-pqp" },
@@ -3623,14 +3641,14 @@
         { "match": "Si tu avais accepté ce poste il y a deux ans, tu habiterais à Lyon aujourd'hui.", "g": "pqp-mixed-regret" },
         { "match": "Si j'avais suivi des cours de piano enfant, j'en jouerais encore aujourd'hui.", "g": "pqp-mixed-regret" },
         { "match": "Si elle avait gardé son ancien billet, elle pourrait demander un remboursement aujourd'hui.", "g": "pqp-mixed-regret" },
-        { "match": "Si seulement nous avions écouté la météo avant de partir en mer !", "g": "pqp-si-seulement" },
+        { "match": "Si seulement nous avions écouté la météo hier avant de partir en mer !", "g": "pqp-si-seulement" },
         { "match": "Si seulement il était arrivé cinq minutes plus tôt hier !", "g": "pqp-si-seulement" },
         { "match": "Si seulement j'ai écouté tes conseils !", "g": "pqp-si-seulement" },
-        { "match": "Si seulement il faisait beau aujourd'hui, nous pourrions pique-niquer !", "g": "pqp-si-seulement" },
+        { "match": "Si seulement il faisait beau en ce moment, nous pourrions pique-niquer !", "g": "pqp-si-seulement" },
         { "match": "Elle a souri comme si rien ne s'était passé la veille.", "g": "pqp-comme-si" },
         { "match": "Il m'a parlé comme s'il avait déjà lu tout le dossier avant moi.", "g": "pqp-comme-si" },
         { "match": "Il me regardait comme s'il a vu un fantôme.", "g": "pqp-comme-si" },
-        { "match": "Ce matin, il agit comme s'il ne connaissait personne dans cette pièce.", "g": "pqp-comme-si" },
+        { "match": "Il nous parle comme s'il était à notre place en ce moment.", "g": "pqp-comme-si" },
         { "match": "Il nous a accueillis comme s'il avait préparé cette fête depuis des semaines.", "g": "pqp-comme-si" },
         { "match": "Chaque été, quand les enfants avaient terminé la sieste, nous allions à la rivière.", "g": "pqp-habit-before" },
         { "match": "Autrefois, dès que le boulanger avait sorti le pain du four, les clients entraient.", "g": "pqp-habit-before" },
@@ -14709,6 +14727,11 @@
               "Les participants {v:sont tenus de} signer le règlement, et le train {v:est censé} partir à huit heures.",
               "参与者须签署规章，火车按理八点发车。",
               "书面义务表达 être tenu de / être censé，读到能认"
+            ],
+            [
+              "Les candidats {v:ont à} remettre un dossier complet avant la clôture des inscriptions.",
+              "考生须在报名截止前提交完整材料。",
+              "书面义务表达 avoir à + 不定式，读到能认"
             ]
           ]
         },
@@ -15723,7 +15746,9 @@
         { "match": "Je te dois trente euros pour les billets de train.", "g": "devoir-obligation-guess" },
         { "match": "Pour entrer dans cette salle, il faut présenter un badge.", "g": "devoir-obligation-guess" },
         { "match": "Dans ce règlement, les locataires sont tenus de déclarer tout changement.", "g": "devoir-obligation-guess" },
-        { "match": "Je n'aurais pas dû accepter cette mission sans lire les délais.", "g": "devoir-cond-past" },
+        { "match": "Dans « Les candidats ont à remplir ce formulaire avant vendredi », la tournure « ont à remplir » indique qu'ils doivent remplir ce formulaire.", "g": "devoir-obligation-guess" },
+        { "match": "Dans « Le train est censé partir à huit heures », la tournure « est censé partir » indique qu'il doit normalement partir à cette heure-là.", "g": "devoir-obligation-guess" },
+        { "match": "Maintenant je suis débordé : je n'aurais pas dû accepter cette mission hier sans lire les délais.", "g": "devoir-cond-past" },
         { "match": "J'aurais dû parti plus tôt.", "g": "devoir-cond-past" },
         { "match": "Hier, le pont était fermé, donc j'ai dû faire un long détour et je suis arrivé en retard au bureau.", "g": "devoir-cond-past" },
         { "match": "Je ne sais pas nager parce que je n'ai jamais appris.", "g": "pouvoir-vs-savoir" },
@@ -15747,12 +15772,12 @@
         { "match": "Dans cette biographie, le jeune peintre ignorait qu'il devait marquer tout son siècle.", "g": "devoir-imparfait" },
         { "match": "Nous devions partir samedi matin et nous avons bien pris la route à l'aube.", "g": "devoir-imparfait" },
         { "match": "Pourriez-vous me transmettre le compte rendu avant midi ?", "g": "pouvoir-cond" },
-        { "match": "Avec ce vent fort, la traversée pourrait prendre plus de temps que prévu.", "g": "pouvoir-cond" },
-        { "match": "Tu aurais pu m'appeler dès ton arrivée à l'aéroport.", "g": "pouvoir-cond" },
+        { "match": "Avec ce vent fort annoncé pour demain matin, la traversée pourrait prendre plus de temps que prévu.", "g": "pouvoir-cond" },
+        { "match": "J'étais inquiet hier soir : tu aurais pu m'appeler dès ton arrivée à l'aéroport au lieu de me laisser sans nouvelles !", "g": "pouvoir-cond" },
         { "match": "J'aurais pu rester chez moi, mais j'aurais dû prévenir les organisateurs.", "g": "pouvoir-cond" },
         { "match": "Tu m'accompagnes à la gare ? — Oui, je veux bien !", "g": "pouvoir-cond" },
         { "match": "Elle aurait pu décrocher ce poste si elle avait envoyé son dossier à temps.", "g": "pouvoir-cond" },
-        { "match": "Grâce à son aide, nous avons pu réparer la fuite avant le soir.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Hier, grâce à son aide, nous avons pu réparer la fuite avant la nuit.", "g": "pouvoir-pc-imparfait" },
         { "match": "Avec ce brouillard épais, l'avion n'a pas pu décoller à l'heure.", "g": "pouvoir-pc-imparfait" },
         { "match": "Dans sa jeunesse, mon grand-père pouvait marcher des heures en montagne.", "g": "pouvoir-pc-imparfait" },
         { "match": "Dans « Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse », « a pu » exprime une supposition sur le passé.", "g": "pouvoir-pc-imparfait" },
@@ -15772,7 +15797,7 @@
         { "match": "Je ne suis pas permis de sortir ce soir.", "g": "permission-ability-phrases" },
         { "match": "Après plusieurs essais, elle a réussi à débloquer la serrure.", "g": "permission-ability-phrases" },
         { "match": "Cette bourse lui a permis de poursuivre ses recherches à Lyon.", "g": "permission-ability-phrases" },
-        { "match": "Il vient chercher ses clés qu'il a laissées ici ce matin.", "g": "periphrases-syntax" },
+        { "match": "Ouvre-lui la porte : il vient chercher ses clés qu'il a laissées ici ce matin.", "g": "periphrases-syntax" },
         { "match": "Paul était dans le couloir : je viens de le croiser.", "g": "periphrases-syntax" },
         { "match": "Je ne vais pas partir avant la fin de la conférence.", "g": "periphrases-syntax" },
         { "match": "Dans un récit au passé, le passé récent s'emploie habituellement à l'imparfait : il venait de sortir.", "g": "periphrases-syntax" },

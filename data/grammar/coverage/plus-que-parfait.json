@@ -945,7 +945,7 @@
         "Si seulement nous avions réservé les billets plus tôt !"
       ],
       "drills": [
-        { "s": "Si seulement nous avions écouté la météo avant de partir en mer !" },
+        { "s": "Si seulement nous avions écouté la météo hier avant de partir en mer !" },
         { "s": "Si seulement il était arrivé cinq minutes plus tôt hier !" }
       ],
       "refs": [
@@ -985,7 +985,7 @@
         "Si seulement il faisait moins froid aujourd'hui !"
       ],
       "drills": [
-        { "s": "Si seulement il faisait beau aujourd'hui, nous pourrions pique-niquer !" }
+        { "s": "Si seulement il faisait beau en ce moment, nous pourrions pique-niquer !" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "Si seulement 与未完成过去时、愈过去时对比", "status": "unchecked" }
@@ -1053,7 +1053,7 @@
         "Il parle comme s'il connaissait toute l'histoire, alors qu'il agit comme s'il l'avait vécue lui-même."
       ],
       "drills": [
-        { "s": "Ce matin, il agit comme s'il ne connaissait personne dans cette pièce." },
+        { "s": "Il nous parle comme s'il était à notre place en ce moment." },
         { "s": "Il nous a accueillis comme s'il avait préparé cette fête depuis des semaines." }
       ],
       "refs": [

@@ -405,7 +405,7 @@
       "claim": "même si 引导非真实条件让步时同样用未完成过去时配条件式。",
       "cue": "未完成过去时",
       "examples": ["{k:Même si} le trajet {v:durait} trois heures, j'{v:irais} te voir."],
-      "drills": [{ "s": "Même si le loyer baissait légèrement, cet appartement resterait trop cher pour nous." }],
+      "drills": [{ "s": "Même si le loyer était moins élevé, cet appartement resterait trop cher pour nous." }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "même si 的假设时态配合", "status": "unchecked" }
       ],

@@ -142,15 +142,15 @@
         "g": "si-hypothese"
       },
       {
-        "s": "Même si le loyer [baissait] légèrement, cet appartement resterait trop cher pour nous.",
+        "s": "Même si le loyer [était] moins élevé, cet appartement resterait trop cher pour nous.",
         "x": [
-          ["baisserait", "même si 引导条件让步从句时，后面不用条件式"],
-          ["baisse", "主句是条件式 resterait，même si 从句要配未完成过去时"],
-          ["baissera", "条件让步连词 même si 后不用简单将来时，且主句是条件式 resterait"]
+          ["serait", "même si 引导条件让步从句时，从句不用条件式"],
+          ["sera", "même si 引导条件让步从句时，从句不用简单将来时"],
+          ["soit", "même si 后不用虚拟式（区分于 bien que）；此处非真实条件让步用未完成过去时 était"]
         ],
-        "h": "baisser",
-        "z": "就算房租稍微降一点，这套公寓对我们来说还是太贵。",
-        "y": "même si 表达非真实假设时同样遵循 si + 未完成过去时 → 主句条件式。",
+        "h": "être",
+        "z": "就算房租没那么高，这套公寓对我们来说还是太贵。",
+        "y": "même si 引导非真实条件让步时同样遵循 si + 未完成过去时 → 主句条件式，从句不用虚拟式、将来时或条件式。",
         "g": "si-hypothese"
       },
       {
@@ -220,9 +220,9 @@
       {
         "s": "Cette réforme [pourrait] attirer davantage de jeunes chercheurs dès l'automne.",
         "x": [
-          ["voudrait", "vouloir 表示主语的意愿，不能用于改革措施带来的客观可能性"],
+          ["voudrait", "vouloir 表示主语的意愿或意图，不表达改革措施带来的客观可能性"],
           ["saurait", "savoir 表示能力或知晓，不表达事件发生的可能性"],
-          ["pouvait", "这是未完成过去时，与 dès l'automne 指向未来的语境不符"]
+          ["pouvoirait", "pouvoir 的条件式词干是不规则的 pourr-，不能直接用不定式拼成 *pouvoirait"]
         ],
         "h": "表示客观可能性",
         "z": "这项改革从秋季起可能会吸引更多年轻研究者。",
@@ -456,9 +456,9 @@
       {
         "s": "On dirait qu'il [va] pleuvoir d'un moment à l'autre.",
         "x": [
-          ["aille", "On dirait que 后面接直陈式，不接虚拟式"],
-          ["irait", "On dirait 本身已是条件式，que 从句接直陈式 va"],
-          ["allait", "这里说的是眼前的天气迹象，不用未完成过去时"]
+          ["aille", "肯定句的 On dirait que 后面接直陈式，不接虚拟式"],
+          ["irait", "最近将来时 aller + 不定式不用条件式，且肯定句 On dirait que 后面接直陈式 va"],
+          ["allait", "这里说的是眼前的天气迹象（d'un moment à l'autre），不用指向过去的未完成过去时"]
         ],
         "h": "aller（根据眼前迹象作直觉判断）",
         "z": "看样子随时都要下雨了。",
@@ -498,7 +498,7 @@
       {
         "s": "Ça te [dirait] d'aller voir ce documentaire ce soir ?",
         "x": [
-          ["disait", "这是未完成过去时，不能用来对今晚发出邀约"],
+          ["disait", "未完成过去时指向过去「当时想不想」，当下轻松邀约用条件式固定句式 ça te dirait de"],
           ["dira", "这是简单将来时，不用于口语邀约固定句式 ça te dirait de"],
           ["dise", "这是虚拟式，不能用于此疑问主句"]
         ],
@@ -739,7 +739,7 @@
         "s": "Selon un journal sportif, l'attaquant [serait] blessé au genou depuis mardi.",
         "x": [
           ["doit être", "il doit être 表示说话人自己根据线索推断，而非转述媒体未证实消息"],
-          ["devait être", "未完成过去时表示过去当时的推断或义务，不符合 depuis mardi 的现状转述"],
+          ["devait être", "devait être 用 devoir 未完成过去时表示过去当时的推断或原定安排，而非转述媒体未证实消息的条件式"],
           ["soit", "虚拟式不能用于独立陈述句"]
         ],
         "h": "转述媒体尚未证实的消息（非个人推断）",
@@ -763,7 +763,7 @@
         "s": "D'après les météorologues, la tempête [pourrait] atteindre la côte bretonne cette nuit.",
         "x": [
           ["puisse", "虚拟式不能用于陈述主句"],
-          ["pouvait", "未完成过去时表示过去，与 cette nuit 的气象预测不符"],
+          ["pouvoirait", "pouvoir 的条件式词干是不规则的 pourr-，不能直接用不定式拼成 *pouvoirait"],
           ["aurait", "avoir 条件式不能直接接不定式 atteindre"]
         ],
         "h": "pouvoir（新闻里的客观可能）",
@@ -988,15 +988,15 @@
         "g": "subj-triggers-emotion"
       },
       {
-        "s": "Heureusement que vous [avez pris] un parapluie avant de sortir !",
+        "s": "Nous voilà tous les deux sous l'averse : heureusement que tu [as pris] un parapluie avant de sortir !",
         "x": [
-          ["ayez pris", "heureusement que 陈述已发生的庆幸事实，接直陈式而非虚拟式"],
-          ["preniez", "此处说的是出门前已经带了伞，且 heureusement que 接直陈式"],
-          ["prendrez", "时间在出门前，不能用简单将来时"]
+          ["aies pris", "虚拟式过去时；heureusement que 陈述既成事实，后接直陈式而非虚拟式"],
+          ["prennes", "虚拟式现在时；heureusement que 后不用虚拟式，且带伞已在出门前完成"],
+          ["prendras", "简单将来时；句首 Nous voilà tous les deux sous l'averse 表明人已在雨中，带伞发生在出门前，不能用将来时"]
         ],
         "h": "prendre",
-        "z": "幸好你们出门前带了伞！",
-        "y": "尽管带有庆幸感情，heureusement que 表示客观已成的事实，后面接直陈式 → avez pris。",
+        "z": "我们俩都淋在大雨里了：幸好你出门前带了伞！",
+        "y": "尽管带有庆幸感情，heureusement que 陈述客观已成的事实，后面接直陈式而非虚拟式 → as pris。",
         "g": "subj-triggers-emotion"
       },
       {
@@ -1081,6 +1081,18 @@
         "h": "voir",
         "z": "我们最好明天一早就一起看看这个问题。",
         "y": "voir 是双词干动词：单数用 voi-（voie），nous / vous 退回 voy- 加 -ions → voyions。",
+        "g": "subj-two-stems"
+      },
+      {
+        "s": "Le guide ne veut pas que nous [mourions] de froid pendant cette nuit en montagne.",
+        "x": [
+          ["meurions", "mourir 是双词干动词：单数和 ils 取 meur-（meure / meurent），nous / vous 须退回现在时 nous mourons 的词干 mour- → mourions"],
+          ["mourrions", "双写 r 的 mourrions 是条件式现在时，不能接在 ne veut pas que 后的虚拟式从句中"],
+          ["mourons", "mourons 是直陈式现在时，ne veut pas que 表达意愿且主语不同，从句须用虚拟式 mourions"]
+        ],
+        "h": "mourir",
+        "z": "向导不希望我们今晚在山上挨冻。",
+        "y": "mourir 是双词干动词：单数和 ils 取 ils 词干 meur-（meure / meurent），nous / vous 退回 nous 词干 mour- 加 -ions → mourions（单写 r）。",
         "g": "subj-two-stems"
       },
       {
@@ -1170,7 +1182,7 @@
         "s": "Il est probable que le train [aura] dix minutes de retard.",
         "x": [
           ["ait", "肯定句的 il est probable que 表示大概率属实，按规范接直陈式"],
-          ["avait", "未完成过去时不符指向将来的晚点预计"],
+          ["avoir", "que 引导完整从句须用变位动词，不能用不定式 avoir"],
           ["eût", "文学虚拟式未完成过去时不用于肯定 il est probable que 后"]
         ],
         "h": "avoir（il est probable que 后的语式，指将来）",
@@ -1243,9 +1255,9 @@
       {
         "s": "Je suis absolument certain qu'elle [réussira] cet entretien sans difficulté.",
         "x": [
-          ["réussisse", "肯定句的 être certain que 表示确信，接直陈式而非虚拟式"],
-          ["réussissait", "未完成过去时不符指向将来的面试结果"],
-          ["réussirait", "主句是现在时且表确信，不用条件式"]
+          ["réussisse", "虚拟式现在时；肯定句的 être certain que 表示确信，接直陈式而非虚拟式"],
+          ["ait réussi", "虚拟式过去时；肯定句的 être certain que 表示确信，接直陈式而非虚拟式"],
+          ["réussir", "que 引导完整从句须用变位动词，不能用不定式 réussir"]
         ],
         "h": "réussir",
         "z": "我完全确信她能毫无困难地通过这场面试。",
@@ -1289,14 +1301,14 @@
         "g": "subj-apres-que"
       },
       {
-        "s": "Le guide a expliqué le parcours [avant que] nous ne prenions le sentier.",
+        "s": "Le guide a expliqué le parcours [avant que] le groupe ne prenne le sentier.",
         "x": [
-          ["après que", "après que 规范接直陈式且时间顺序相反，不配虚拟式 prenions"],
-          ["pendant que", "pendant que 接直陈式，不接虚拟式 prenions"],
-          ["dès que", "dès que 接直陈式，不接虚拟式 prenions"]
+          ["après que", "après que 规范接直陈式且时间顺序相反，不配虚拟式 prenne"],
+          ["pendant que", "pendant que 接直陈式，不接虚拟式 prenne"],
+          ["dès que", "dès que 接直陈式，不接虚拟式 prenne"]
         ],
-        "h": "注意后面从句动词是虚拟式 prenions",
-        "z": "向导在我们踏上小路前讲解了路线。",
+        "h": "选与从句语式和时间顺序匹配的连词",
+        "z": "向导在队伍踏上小路前讲解了路线。",
         "y": "avant que（在……之前）接虚拟式，对比规范接直陈式的 après que（在……之后）。",
         "g": "subj-apres-que"
       },
@@ -1399,15 +1411,15 @@
         "g": "subj-b2-conjs"
       },
       {
-        "s": "[Où que] vous alliez dans cette région, vous trouverez des sentiers balisés.",
+        "s": "[Où que] tu ailles dans cette région, tu trouveras des sentiers balisés.",
         "x": [
-          ["Où", "单独疑问/关系副词 où 接直陈式，不能构成「无论去哪儿」并接虚拟式 alliez"],
-          ["Quand", "quand 引导时间从句接直陈式，不接虚拟式 alliez"],
-          ["Comme", "comme 表原因或比较接直陈式，不接虚拟式 alliez"]
+          ["Où", "单独疑问/关系副词 où 接直陈式，不能构成「无论去哪儿」并接虚拟式 ailles"],
+          ["Quand", "quand 引导时间从句接直陈式，不接虚拟式 ailles"],
+          ["Comme", "comme 表原因或比较接直陈式，不接虚拟式 ailles"]
         ],
         "h": "表示「无论在哪儿……」",
-        "z": "无论您去这个地区的哪里，都能找到有路标的步道。",
-        "y": "quoi que、où que、qui que 表示「无论……」，后接虚拟式 alliez。",
+        "z": "无论你去这个地区的哪里，都能找到有路标的步道。",
+        "y": "quoi que、où que、qui que 表示「无论……」，后接虚拟式 ailles。",
         "g": "subj-b2-conjs"
       },
       {
@@ -1422,8 +1434,8 @@
       {
         "s": "Je cherche un interprète qui [sache] traduire le japonais technique.",
         "x": [
-          ["savait", "未完成过去时不符当前寻找人选的语境"],
-          ["ait su", "虚拟式过去时表示过去已完成，不能用于持续掌握的技能"],
+          ["save", "savoir 的虚拟式全人称用不规则词干 sach- → sache，不能按 ils savent 推成 *save"],
+          ["ait su", "虚拟式过去时表示过去已完成，不表示当下仍需具备的持续技能"],
           ["savoir", "关系从句 qui 后需要变位动词而非不定式"]
         ],
         "h": "savoir（寻找尚未确定的对象）",
@@ -1555,9 +1567,9 @@
         "x": [
           ["était été fermée", "être 的助动词用 avoir（avait été），不用 être"],
           ["avait fermé", "主动语态；道路是「被封闭」，需用被动 avait été fermée"],
-          ["a été fermée", "复合过去时被动；À notre arrivée 标明在过去到达前就已封闭，需用愈过去时"]
+          ["avait été fermé", "被动语态的过去分词须与主语性数配合，la route 为阴性单数，须写作 fermée"]
         ],
-        "h": "fermer（愈过去时被动）",
+        "h": "fermer（表「被封闭」）",
         "z": "我们到达时，这条路因下雪早已封闭。",
         "y": "愈过去时被动由 avait été 加与阴性主语 la route 配合的过去分词 fermée 构成。",
         "g": "pqp-formation"
@@ -1595,7 +1607,7 @@
         "k": "c",
         "s": "Hier, j'ai revu Marc. Il [avait quitté] son poste deux mois auparavant.",
         "x": [
-          ["a quitté", "复合过去时无法体现早于上文「昨天重逢」的先时层次"],
+          ["a quitté", "复合过去时以说话此刻为参照，不搭配指向过去参照点之前的 deux mois auparavant，此处需用愈过去时体现早于「昨天重逢」的先时"],
           ["quittait", "未完成过去时表进行中，不配已完成的时间定位 deux mois auparavant"],
           ["quittera", "将来时与过去语境冲突"]
         ],
@@ -1759,7 +1771,7 @@
         "s": "Même si tu m'[avais appelé] hier soir, je n'aurais pas pu répondre.",
         "x": [
           ["aurais appelé", "même si 引导条件让步时同样不用条件式"],
-          ["as appelé", "复合过去时不配条件式过去时表过去反事实让步"],
+          ["aies appelé", "même si 后不用虚拟式（区分于 bien que）；过去反事实让步用愈过去时 avais appelé"],
           ["appellerais", "条件式现在时不用于 même si 从句"]
         ],
         "h": "appeler（过去反事实让步）",
@@ -1837,7 +1849,7 @@
         "x": [
           ["avaient préparées", "用 avoir 且无前置直接宾语时，过去分词不与阴性复数主语配合"],
           ["étaient préparées", "带直接宾语 un exposé 时用主动语态 avoir，不用 être"],
-          ["ont préparé", "这里要求愈过去时，助动词要用未完成过去时 avaient"]
+          ["avaient préparer", "助动词 avaient 后须接过去分词 préparé，不能接不定式 préparer"]
         ],
         "h": "préparer（直宾在动词后，愈过去时）",
         "z": "女学生们为研讨会早就准备好了非常详尽的报告。",
@@ -1973,14 +1985,14 @@
       },
       {
         "k": "c",
-        "s": "Si seulement nous [avions écouté] la météo avant de partir en mer !",
+        "s": "Si seulement nous [avions écouté] la météo hier avant de partir en mer !",
         "x": [
           ["avons écouté", "复合过去时不用于 Si seulement 感叹遗憾"],
           ["aurions écouté", "Si seulement 后面不用条件式"],
-          ["écoutions", "未完成过去时表达对现在的愿望，不合 avant de partir 的过去遗憾"]
+          ["écoutions", "未完成过去时表达对现在或惯常情况的愿望，不能搭配指向昨天的 hier；对过去未做之事的遗憾用愈过去时"]
         ],
         "h": "écouter（对过去的遗憾）",
-        "z": "要是我们出海前听了天气预报就好了！",
+        "z": "要是我们昨天出海前听了天气预报就好了！",
         "y": "Si seulement 表达对过去未做之事的遗憾，后接愈过去时 avions écouté。",
         "g": "pqp-si-seulement"
       },
@@ -2003,15 +2015,15 @@
       },
       {
         "k": "c",
-        "s": "Si seulement il [faisait] beau aujourd'hui, nous pourrions pique-niquer !",
+        "s": "Si seulement il [faisait] beau en ce moment, nous pourrions pique-niquer !",
         "x": [
-          ["avait fait", "愈过去时表示对过去的遗憾，与 aujourd'hui 不符"],
+          ["avait fait", "愈过去时表示对过去已结束之事的遗憾，不能搭配指向眼下的 en ce moment 及条件式现在时 pourrions"],
           ["ferait", "Si seulement 后不用条件式"],
           ["a fait", "复合过去时不用于 Si seulement 愿望句"]
         ],
         "h": "faire（对眼前天气的愿望）",
-        "z": "要是今天天气好就好了，我们就能去野餐了！",
-        "y": "aujourd'hui 指向现在，对眼前状况的愿望用 Si seulement + 未完成过去时 faisait。",
+        "z": "要是此刻天气好就好了，我们就能去野餐了！",
+        "y": "en ce moment 指向现在，对眼前状况的愿望用 Si seulement + 未完成过去时 faisait。",
         "g": "pqp-si-seulement"
       },
       {
@@ -2046,15 +2058,15 @@
       },
       {
         "k": "c",
-        "s": "Ce matin, il agit comme s'il [ne connaissait] personne dans cette pièce.",
+        "s": "Il nous parle comme s'il [était] à notre place en ce moment.",
         "x": [
-          ["n'avait connu", "愈过去时表示早于主句完成的先时，不是眼下同时的状态"],
-          ["ne connaîtrait", "comme si 后面不用条件式"],
-          ["n'a connu", "comme si 引导比拟假设不用复合过去时"]
+          ["avait été", "愈过去时表示早于主句的先时，不能搭配从句中指向眼下同时的 en ce moment；与主句同时的比拟用未完成过去时 était"],
+          ["serait", "comme si 引导比拟假设后面不用条件式"],
+          ["a été", "comme si 引导比拟假设不用复合过去时"]
         ],
-        "h": "connaître（与现在主句同时的比拟）",
-        "z": "今天早上，他表现得好像屋里谁也不认识似的。",
-        "y": "比拟与主句「现在表现」同时存在的状态，comme si 后用未完成过去时 ne connaissait。",
+        "h": "être（与现在主句同时的比拟）",
+        "z": "他跟我们说话的口气，好像此刻正处在我们位置上似的。",
+        "y": "比拟与主句同时存在的状态（en ce moment），comme si 后用未完成过去时 était。",
         "g": "pqp-comme-si"
       },
       {
@@ -2707,14 +2719,40 @@
       },
       {
         "k": "c",
-        "s": "Je [n'aurais pas dû] accepter cette mission sans lire les délais.",
+        "s": "Dans « Les candidats ont à remplir ce formulaire avant vendredi », la tournure « ont à remplir » indique [qu'ils doivent remplir ce formulaire].",
         "x": [
-          ["ne devrais pas", "条件式现在时用于眼下或将来的建议，不表已发生之事的后悔"],
-          ["n'ai pas dû", "复合过去时否定不表达「本不该做却做了」的后悔义"],
-          ["ne dois pas", "直陈式现在时表示当下禁止，不表过去后悔"]
+          ["qu'ils viennent de remplir ce formulaire", "venir de 表示「刚刚完成」，而 avoir à + 不定式表达「须、有义务做某事」"],
+          ["qu'ils ne sont pas obligés de remplir ce formulaire", "avoir à + 不定式表达必须履行的义务，而非免除义务"],
+          ["qu'ils ont déjà rempli ce formulaire", "avoir à + 不定式指向尚待履行的义务，不表示已经完成"]
+        ],
+        "h": "判断书面短语 avoir à + 不定式在句中的语义",
+        "z": "在「考生须在周五前填写此表」这句话里，ont à remplir 表示「他们必须填写此表」。",
+        "y": "书面语里 avoir à + 不定式表示需要履行的义务或待办事项，语义上相当于 devoir + 不定式。",
+        "g": "devoir-obligation-guess"
+      },
+      {
+        "k": "c",
+        "s": "Dans « Le train est censé partir à huit heures », la tournure « est censé partir » indique [qu'il doit normalement partir à cette heure-là].",
+        "x": [
+          ["qu'il est déjà parti avant huit heures", "être censé + 不定式表示按规定或按理应当如此，不表示已经发车"],
+          ["qu'il est interdit de partir à cette heure-là", "être censé + 不定式表示预期或规定应做之事，而非禁止"],
+          ["qu'il vient tout juste de partir", "「刚刚出发」是最近过去时 vient de partir，而 être censé 表示「应该、按理」"]
+        ],
+        "h": "判断书面短语 être censé + 不定式在句中的语义",
+        "z": "在「火车按理八点发车」这句话里，est censé partir 表示「按理/应该在这个时间发车」。",
+        "y": "être censé + 不定式表示按规定、计划或常理「应该、按理（做某事）」，并不保证实际一定已经发生。",
+        "g": "devoir-obligation-guess"
+      },
+      {
+        "k": "c",
+        "s": "Maintenant je suis débordé : je [n'aurais pas dû] accepter cette mission hier sans lire les délais.",
+        "x": [
+          ["ne devrais pas", "条件式现在时用于眼下或将来的建议，不能搭配指向昨天的 hier"],
+          ["n'ai pas dû", "复合过去时否定意为「没必要/大概没接」，与 Maintenant je suis débordé 的后悔语境矛盾"],
+          ["ne dois pas", "直陈式现在时表示当下禁止，不能搭配指向昨天的 hier"]
         ],
         "h": "devoir（本不该接下，却已经接了）",
-        "z": "我本不该没看清截止期限就接下这项任务。",
+        "z": "现在我忙得不可开交：我昨天本不该没看清截止期限就接下这项任务。",
         "y": "表示过去「本不该做却做了」用条件式过去时否定 n'aurais pas dû + 不定式。",
         "g": "devoir-cond-past"
       },
@@ -2989,27 +3027,27 @@
       },
       {
         "k": "c",
-        "s": "Avec ce vent fort, la traversée [pourrait] prendre plus de temps que prévu.",
+        "s": "Avec ce vent fort annoncé pour demain matin, la traversée [pourrait] prendre plus de temps que prévu.",
         "x": [
-          ["pouvait", "未完成过去时指向过去情况，不合眼下的风况预测"],
-          ["a pu", "复合过去时指向已完成的过去，不指尚未结束的航程"],
-          ["aurait pu", "条件式过去时用于对已发生之事的回溯假设"]
+          ["pouvait", "未完成过去时指向过去情况，与 annoncé pour demain matin 冲突"],
+          ["a pu", "复合过去时指向已发生的过去，不能搭配 demain matin 的未来航程"],
+          ["aurait pu", "条件式过去时用于对已发生之事的回溯假设，与 demain matin 冲突"]
         ],
         "h": "pouvoir（表示眼下或稍后的可能性）",
-        "z": "风这么大，渡海可能需要比预计更长的时间。",
+        "z": "预报明早有大风，渡海可能需要比预计更长的时间。",
         "y": "表示眼下或将来的客观可能性用 pouvoir 条件式现在时 pourrait。",
         "g": "pouvoir-cond"
       },
       {
         "k": "c",
-        "s": "Tu [aurais pu] m'appeler dès ton arrivée à l'aéroport.",
+        "s": "J'étais inquiet hier soir : tu [aurais pu] m'appeler dès ton arrivée à l'aéroport au lieu de me laisser sans nouvelles !",
         "x": [
-          ["as pu", "复合过去时表示你确实打通了电话，与没打的责备语境相反"],
-          ["pourrais", "条件式现在时指现在或将来，不指已抵达机场时的过去"],
-          ["pouvais", "未完成过去时只交代当时有条件，不表达「本可以却没做」"]
+          ["as pu", "复合过去时表示你确实打通了电话，与后半句 au lieu de me laisser sans nouvelles 矛盾"],
+          ["pourrais", "条件式现在时指向现在或将来，不能搭配指向昨晚的 J'étais inquiet hier soir"],
+          ["auras pu", "先将来时（少了条件式的 -s）指向将来，与昨晚已发生的过去责备冲突"]
         ],
         "h": "pouvoir（条件式过去时：过去本可以打，却没打）",
-        "z": "你一到机场本可以给我打个电话的。",
+        "z": "昨晚我很担心：你一到机场本可以给我打个电话的，而不是杳无音信！",
         "y": "表达过去有条件却没做的「本可以」用条件式过去时 aurais pu + 不定式。",
         "g": "pouvoir-cond"
       },
@@ -3045,14 +3083,14 @@
       },
       {
         "k": "c",
-        "s": "Grâce à son aide, nous [avons pu] réparer la fuite avant le soir.",
+        "s": "Hier, grâce à son aide, nous [avons pu] réparer la fuite avant la nuit.",
         "x": [
           ["pouvions", "未完成过去时只说当时具备条件，不交代最终修好没有"],
-          ["pourrions", "条件式现在时表假设，不表已经完成的修缮"],
+          ["pourrions", "条件式现在时表现在或将来的假设，不能搭配指向昨天的 Hier"],
           ["savions", "savoir 表示本来就会，不表达多亏帮忙才成功做到"]
         ],
         "h": "pouvoir（最终成功修好了）",
-        "z": "多亏了他的帮忙，我们在天黑前成功修好了漏水。",
+        "z": "昨天多亏了他的帮忙，我们在天黑前成功修好了漏水。",
         "y": "表达过去一次性最终「做成了」用 pouvoir 复合过去时 avons pu。",
         "g": "pouvoir-pc-imparfait"
       },
@@ -3071,7 +3109,7 @@
         "x": [
           ["a pu", "复合过去时指某一次具体的成功，不合年轻时的长期能力描述"],
           ["pourra", "简单将来时与 Dans sa jeunesse 冲突"],
-          ["aurait pu", "条件式过去时表过去未实现的假设"]
+          ["aurait pu", "条件式过去时表过去未实现的假设（本可以），而本题描述爷爷年轻时实际具备的长期能力，用未完成过去时 pouvait"]
         ],
         "h": "pouvoir（当时具备长期能力与条件，不指某一次）",
         "z": "年轻的时候，我爷爷能在山里连走好几个小时。",
@@ -3117,7 +3155,7 @@
         "s": "Peut-être qu'il [viendra] nous voir dimanche après-midi.",
         "x": [
           ["vienne", "peut-être que 不触发虚拟式（后接直陈式或条件式），虚拟式用于 il se peut que"],
-          ["soit venu", "虚拟式过去时既语式不对，时间也不合 dimanche après-midi"],
+          ["soit venu", "虚拟式过去时；peut-être que 不触发虚拟式，此处说的是即将到来的周日下午，用直陈式简单将来时 viendra"],
           ["vînt", "虚拟式未完成过去时不用于 peut-être que"]
         ],
         "h": "venir（peut-être que 后的语式）",
@@ -3254,14 +3292,14 @@
       },
       {
         "k": "c",
-        "s": "Il [vient] chercher ses clés qu'il a laissées ici ce matin.",
+        "s": "Ouvre-lui la porte : il [vient] chercher ses clés qu'il a laissées ici ce matin.",
         "x": [
-          ["vient de", "venir de + 不定式意为「刚拿完」，与他前来取钥匙的意思不同"],
-          ["vient à", "venir à + 不定式表示「碰巧、万一」，不表前来做某事"],
+          ["vient de", "venir de + 不定式意为「刚找完」，与句首 Ouvre-lui la porte（人刚到门外前来取钥匙）的语境矛盾"],
+          ["vient à", "venir à + 不定式表示「碰巧、万一」，不表前来取钥匙"],
           ["vient en", "venir 表示来做某事时直接接不定式，en 后不能接不定式"]
         ],
-        "h": "区分「来做某事」与「刚做完某事」（venir）",
-        "z": "他是来拿今天早上落在这儿的钥匙的。",
+        "h": "venir",
+        "z": "给他开一下门：他是来拿今天早上落在这儿的钥匙的。",
         "y": "表达「来做某事」直接用 venir + 不定式（不加 de）；venir de + 不定式则表示「刚刚做完」。",
         "g": "periphrases-syntax"
       },

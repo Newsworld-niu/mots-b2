@@ -414,7 +414,7 @@
       "claim": "反例：heureusement que 陈述庆幸的既成事实，后接直陈式而非虚拟式。",
       "cue": "反例：heureusement que 陈述既成事实，接直陈式",
       "examples": ["Je trouve bizarre {k:qu'}il ne {v:soit} pas là, mais heureusement {k:qu'}elle a prévenu."],
-      "drills": [{ "s": "Heureusement que vous avez pris un parapluie avant de sortir !" }],
+      "drills": [{ "s": "Nous voilà tous les deux sous l'averse : heureusement que tu as pris un parapluie avant de sortir !" }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "heureusement que 后接直陈式", "status": "unchecked" }
       ],
@@ -619,8 +619,14 @@
       "rule": "subj-two-stems",
       "claim": "voir / croire（voie / voyions、croie / croyions）与 mourir（meure / mourions）同属双词干。",
       "cue": "另见 voir/croire（voie/voyions）和 mourir",
-      "examples": ["Il faut qu'il {v:croie} à ce projet et que tu {v:achètes} le matériel."],
-      "drills": [{ "s": "Il est préférable que nous voyions ce problème ensemble dès demain." }],
+      "examples": [
+        "Il faut qu'il {v:croie} à ce projet et que tu {v:achètes} le matériel.",
+        "Le guide ne veut pas que le feu {v:meure} pendant la nuit ni que nous {v:mourions} de froid."
+      ],
+      "drills": [
+        { "s": "Il est préférable que nous voyions ce problème ensemble dès demain." },
+        { "s": "Le guide ne veut pas que nous mourions de froid pendant cette nuit en montagne." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "voir、croire、mourir 虚拟式", "status": "unchecked" }
       ],
@@ -1190,7 +1196,7 @@
       "claim": "区分接虚拟式的 avant que 与规范接直陈式的 après que。",
       "cue": "对比接虚拟式的 avant que",
       "examples": ["Ferme les fenêtres {k:avant qu'}il {v:pleuve} ; nous sortirons {k:après que} l'orage {v:sera} passé."],
-      "drills": [{ "s": "Le guide a expliqué le parcours avant que nous ne prenions le sentier." }],
+      "drills": [{ "s": "Le guide a expliqué le parcours avant que le groupe ne prenne le sentier." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avant que 与 après que 语式对比", "status": "unchecked" }
       ],
@@ -1365,7 +1371,7 @@
       "claim": "quoi que、où que、qui que 引导泛指让步从句接虚拟式，读到能认。",
       "cue": "让步不定词 quoi que、où que、qui que",
       "examples": ["Elle tient à ce {k:que} tu {v:viennes}, {k:où que} nous {v:allions}."],
-      "drills": [{ "s": "Où que vous alliez dans cette région, vous trouverez des sentiers balisés." }],
+      "drills": [{ "s": "Où que tu ailles dans cette région, tu trouveras des sentiers balisés." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "泛指让步关联词与虚拟式", "status": "unchecked" }
       ],

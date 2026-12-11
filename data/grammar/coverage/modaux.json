@@ -153,12 +153,15 @@
       "strength": "recognize",
       "rule": "devoir-obligation-guess",
       "claim": "辨认书面语义务表达 avoir à、être censé、être tenu de，读到能认。",
-      "cue": "être censé、être tenu de 表义务",
+      "cue": "avoir à、être censé、être tenu de 表义务",
       "examples": [
-        "Les participants sont tenus de signer le règlement, et le train est censé partir à huit heures."
+        "Les participants sont tenus de signer le règlement, et le train est censé partir à huit heures.",
+        "Les candidats ont à remettre un dossier complet avant la clôture des inscriptions."
       ],
       "drills": [
-        { "s": "Dans ce règlement, les locataires sont tenus de déclarer tout changement." }
+        { "s": "Dans ce règlement, les locataires sont tenus de déclarer tout changement." },
+        { "s": "Dans « Les candidats ont à remplir ce formulaire avant vendredi », la tournure « ont à remplir » indique qu'ils doivent remplir ce formulaire." },
+        { "s": "Dans « Le train est censé partir à huit heures », la tournure « est censé partir » indique qu'il doit normalement partir à cette heure-là." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "书面义务短语", "status": "unchecked" }
@@ -248,7 +251,7 @@
         "Je n'aurais pas dû lui répondre aussi brusquement."
       ],
       "drills": [
-        { "s": "Je n'aurais pas dû accepter cette mission sans lire les délais." }
+        { "s": "Maintenant je suis débordé : je n'aurais pas dû accepter cette mission hier sans lire les délais." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定条件式过去时表后悔", "status": "unchecked" }
@@ -915,7 +918,7 @@
       ],
       "drills": [
         { "s": "Pourriez-vous me transmettre le compte rendu avant midi ?" },
-        { "s": "Avec ce vent fort, la traversée pourrait prendre plus de temps que prévu." }
+        { "s": "Avec ce vent fort annoncé pour demain matin, la traversée pourrait prendre plus de temps que prévu." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pouvoir 条件式现在时", "status": "unchecked" }
@@ -933,7 +936,7 @@
         "Tu aurais pu me prévenir avant : nous aurions dû vérifier l'horaire ensemble."
       ],
       "drills": [
-        { "s": "Tu aurais pu m'appeler dès ton arrivée à l'aéroport." },
+        { "s": "J'étais inquiet hier soir : tu aurais pu m'appeler dès ton arrivée à l'aéroport au lieu de me laisser sans nouvelles !" },
         { "s": "Elle aurait pu décrocher ce poste si elle avait envoyé son dossier à temps." }
       ],
       "refs": [
@@ -996,7 +999,7 @@
         "Malgré la foule, nous avons pu obtenir deux places au premier rang."
       ],
       "drills": [
-        { "s": "Grâce à son aide, nous avons pu réparer la fuite avant le soir." },
+        { "s": "Hier, grâce à son aide, nous avons pu réparer la fuite avant la nuit." },
         { "s": "Avec ce brouillard épais, l'avion n'a pas pu décoller à l'heure." }
       ],
       "refs": [
@@ -1435,7 +1438,7 @@
         "Il vient voir son médecin, alors que son frère vient de sortir de la clinique."
       ],
       "drills": [
-        { "s": "Il vient chercher ses clés qu'il a laissées ici ce matin." }
+        { "s": "Ouvre-lui la porte : il vient chercher ses clés qu'il a laissées ici ce matin." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "venir + 不定式与 venir de + 不定式对比", "status": "unchecked" }
