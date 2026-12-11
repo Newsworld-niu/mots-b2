@@ -6495,4 +6495,12 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Nous partons en vacance demain matin.", "Nous partons en vacance{a:s} demain matin.", "pl-plural-only"],
     ["Mes grand-parents habitent en Bretagne.", "Mes grand{a:s}-parents habitent en Bretagne.", "pl-compound-core"],
   ]);
+  assert.deepEqual(pointOf("adj-place").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Nous avons regardé un américain film hier soir.", "Nous avons regardé un film {a:américain} hier soir.", "adj-after-default"],
+    ["Les premiers deux jours ont été très calmes.", "Les {a:deux premiers} jours ont été très calmes.", "adj-before-bags"],
+    ["J'ai déjà lu les autres deux romans de cet auteur.", "J'ai déjà lu les {a:deux autres} romans de cet auteur.", "adj-before-bags"],
+    ["Je l'ai vu la dernière semaine au marché.", "Je l'ai vu la semaine {a:dernière} au marché.", "adj-dernier-prochain"],
+    ["Il vient d'acheter un neuf téléphone.", "Il vient d'acheter un {a:nouveau} téléphone.", "adj-nouveau-neuf-nuances"],
+    ["C'est un difficile à comprendre texte.", "C'est un texte {a:difficile à comprendre}.", "adj-long-complement-post"],
+  ]);
 });

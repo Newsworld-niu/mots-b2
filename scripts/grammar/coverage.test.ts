@@ -29,6 +29,7 @@ const REQUIRED_ALL = [
   "adj-agree",
   "partitif",
   "pluriel",
+  "adj-place",
   "accord-pp",
   "articles-nuances",
 ];
@@ -706,6 +707,7 @@ test("determiner batch: complete contracts, locked nomination pools, a drill for
     "art-gender": [54, 4, 9],
     "adj-agree": [62, 4, 8],
     pluriel: [60, 4, 7],
+    "adj-place": [51, 4, 6],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -851,6 +853,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       core: ["pl-regular-sxz", "pl-article-sound", "pl-eau-au-eu", "pl-al-aux"],
       advanced: ["pl-fem-adj-regular", "pl-ail-exceptions", "pl-ou-seven-x", "pl-irreg-core", "pl-surnames", "pl-agreement-chain", "pl-count-mismatch", "pl-plural-only", "pl-compound-core"],
       detail: ["pl-ciel-aieul", "pl-compound-nouns", "pl-loanwords"],
+    },
+    "adj-place": {
+      core: ["adj-after-default", "adj-before-bags", "adj-two-around", "adj-meaning-shift"],
+      advanced: ["adj-dernier-prochain", "adj-before-elision", "adj-before-des-to-de", "adj-subjective-front", "adj-differents-divers", "adj-nouveau-neuf-nuances", "adj-long-complement-post"],
+      detail: ["adj-meaning-shift-more", "adj-front-liaison"],
     },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {

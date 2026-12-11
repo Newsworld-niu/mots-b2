@@ -4578,6 +4578,504 @@
         "y": "des sandwichs（亦可见 sandwiches）与 des médias 均按法式规则加 -s，原句正确。",
         "g": "pl-loanwords"
       }
+    ],
+    "adj-place": [
+      {
+        "k": "f",
+        "s": "Nous avons regardé un {américain film} hier soir.",
+        "r": [
+          "film américain"
+        ],
+        "z": "昨晚我们看了一部美国电影。",
+        "y": "国籍形容词默认放在名词后面：un film américain。",
+        "g": "adj-after-default"
+      },
+      {
+        "k": "f",
+        "s": "Les {premiers deux} jours ont été très calmes.",
+        "r": [
+          "deux premiers"
+        ],
+        "z": "头两天非常安静。",
+        "y": "基数词必须放在序数词之前：les deux premiers jours。",
+        "g": "adj-before-bags"
+      },
+      {
+        "s": "Pour faire ses courses de Noël, elle va dans un [grand magasin] du boulevard Haussmann.",
+        "x": [
+          [
+            "magasin grand",
+            "un grand magasin 是表示「百货商场」的固化搭配，grand 须放在名词前"
+          ],
+          [
+            "grands magasin",
+            "不定冠词 un 为单数，形容词 grand 不加复数 -s"
+          ],
+          [
+            "grande magasin",
+            "magasin 为阳性名词，形容词须配阳性 grand"
+          ]
+        ],
+        "z": "为了置办圣诞年货，她去了奥斯曼大道上的一家百货商场。",
+        "y": "un grand magasin、un jeune homme、un petit ami 属于高频固化前置搭配。",
+        "g": "adj-before-bags"
+      },
+      {
+        "s": "J'ai fini ce dossier ; il me reste [les deux autres] dossiers à relire.",
+        "x": [
+          [
+            "les autres deux",
+            "基数词须放在 autres 前面，写作 les deux autres"
+          ],
+          [
+            "les deux autre",
+            "deux 为复数，autres 须加复数词尾 -s"
+          ],
+          [
+            "le deux autres",
+            "复数名词短语定冠词须用复数 les"
+          ]
+        ],
+        "z": "我完成了这份档案；还剩下另外两份档案要重读。",
+        "y": "数词放在 autres 前面：les deux autres。",
+        "g": "adj-before-bags"
+      },
+      {
+        "k": "f",
+        "s": "J'ai déjà lu les {autres deux} romans de cet auteur.",
+        "r": [
+          "deux autres"
+        ],
+        "z": "我早就读过这位作家的另外两部小说。",
+        "y": "基数词须放在 autres 前面：les deux autres romans。",
+        "g": "adj-before-bags"
+      },
+      {
+        "s": "Nous cherchons un appartement [calme et lumineux] près de la rivière.",
+        "x": [
+          [
+            "calme lumineux",
+            "两个同类性质的后置形容词并列时须用连词 et 连接：calme et lumineux"
+          ],
+          [
+            "calme et lumineuse",
+            "appartement 为阳性单数名词，须配阳性 lumineux"
+          ],
+          [
+            "calmes et lumineux",
+            "un appartement 为单数，calme 不加 -s"
+          ]
+        ],
+        "z": "我们在河边找一套安静又明亮的公寓。",
+        "y": "两个同类后置形容词并列时用 et 连接：calme et lumineux。",
+        "g": "adj-two-around"
+      },
+      {
+        "s": "Ils viennent d'acheter une [jolie petite] maison au bord du lac.",
+        "x": [
+          [
+            "maison jolie petite",
+            "两个高频前置短词 jolie、petite 应直接叠放在名词前：une jolie petite maison"
+          ],
+          [
+            "joli petite",
+            "maison 为阴性单数名词，jolie 须配阴性 -e"
+          ],
+          [
+            "jolie petit",
+            "maison 为阴性单数名词，petite 须配阴性 -e"
+          ]
+        ],
+        "z": "他们刚在湖边买了一栋漂亮的小房子。",
+        "y": "两个常用前置短形容词可直接叠放在名词前：une jolie petite maison。",
+        "g": "adj-two-around"
+      },
+      {
+        "k": "f",
+        "s": "Victor Hugo est un {homme grand} de la littérature française.",
+        "r": [
+          "grand homme"
+        ],
+        "z": "维克多·雨果是法国文学界的伟人。",
+        "y": "修饰人表「伟大」时 grand 放名词前（un grand homme）；放名词后指身材高大。",
+        "g": "adj-meaning-shift"
+      },
+      {
+        "s": "Cette famille habite dans une [grande maison] avec un jardin.",
+        "x": [
+          [
+            "grand maison",
+            "maison 为阴性单数名词，grand 须变阴性 grande"
+          ],
+          [
+            "grandes maison",
+            "不定冠词 une 为单数，grande 不加复数 -s"
+          ],
+          [
+            "maison grand",
+            "修饰一般事物表「大」时 grand 默认前置，且 maison 为阴性须用 grande"
+          ]
+        ],
+        "z": "这家人住在一栋带花园的大房子里。",
+        "y": "grand 修饰一般事物时仍前置表「大」：une grande maison。",
+        "g": "adj-meaning-shift"
+      },
+      {
+        "s": "Tous les critiques l'affirment sans le moindre doute : ce film est un [succès certain].",
+        "x": [
+          [
+            "certain succès",
+            "前句写明「毫无疑问」，表「确定的成功」时 certain 须后置；前置 un certain succès 意为「某种程度的成功」"
+          ],
+          [
+            "succès certaine",
+            "succès 为阳性单数名词，须配阳性 certain"
+          ],
+          [
+            "succès certains",
+            "不定冠词 un 为单数，certain 不加复数 -s"
+          ]
+        ],
+        "z": "所有影评人都毫无疑问地断言：这部电影是确凿的成功。",
+        "y": "certain 后置带冠词表「确定的」（un succès certain），前置表「某种、一定的」。",
+        "g": "adj-meaning-shift"
+      },
+      {
+        "s": "Paul et Léa ont passé leur permis [le même jour], le 12 mars.",
+        "x": [
+          [
+            "le jour même",
+            "此处指两人在「同一天」考驾照，前文并无作为参照的先前事件，须用前置 le même jour"
+          ],
+          [
+            "la même jour",
+            "jour 为阳性名词，定冠词须用阳性 le"
+          ],
+          [
+            "le mêmes jour",
+            "le jour 为单数，même 不加复数 -s"
+          ]
+        ],
+        "z": "保罗和莱娅在3月12日同一天考了驾照。",
+        "y": "le même jour 表「同一天」，区别于后置 le jour même（就在当天）。",
+        "g": "adj-meaning-shift"
+      },
+      {
+        "k": "f",
+        "s": "Je l'ai vu la {dernière semaine} au marché.",
+        "r": [
+          "semaine dernière"
+        ],
+        "z": "我上周在集市上见过他。",
+        "y": "相对说话时刻的日历日期「上周」须将 dernière 放名词后：la semaine dernière。",
+        "g": "adj-dernier-prochain"
+      },
+      {
+        "s": "J'espère que nous nous reverrons [la prochaine fois].",
+        "x": [
+          [
+            "la fois prochaine",
+            "搭配 fois 时 dernier / prochain 固定前置：la prochaine fois"
+          ],
+          [
+            "le prochaine fois",
+            "fois 为阴性名词（une fois），定冠词须用阴性 la"
+          ],
+          [
+            "la prochain fois",
+            "fois 为阴性名词，形容词须配阴性 prochaine"
+          ]
+        ],
+        "z": "我希望我们下次还能再见面。",
+        "y": "la dernière fois、la prochaine fois 中形容词固定放在名词前。",
+        "g": "adj-dernier-prochain"
+      },
+      {
+        "s": "Il a beaucoup plu pendant [les trois derniers mois].",
+        "x": [
+          [
+            "les trois mois derniers",
+            "带基数词表「最近几个月」时 dernier 须放在基数词之后、名词之前：les trois derniers mois"
+          ],
+          [
+            "les derniers trois mois",
+            "基数词 trois 必须放在 derniers 之前"
+          ],
+          [
+            "les trois dernier mois",
+            "复数短语中 derniers 须加 -s"
+          ]
+        ],
+        "z": "最近三个月下了很多雨。",
+        "y": "ces dernières années、les trois derniers mois 等带复数限定词或基数词的时段将 dernier 前置。",
+        "g": "adj-dernier-prochain"
+      },
+      {
+        "k": "f",
+        "s": "Ils ont acheté un {beau} appartement dans le centre.",
+        "r": [
+          "bel"
+        ],
+        "z": "他们在市中心买了一套漂亮的公寓。",
+        "y": "元音开头的阳性单数名词 appartement 前，beau 须改写为 bel。",
+        "g": "adj-before-elision"
+      },
+      {
+        "k": "f",
+        "s": "Dans une discussion familière : « On a passé {des bonnes vacances} à la montagne. »",
+        "r": [],
+        "z": "在随意的聊天中：「我们在山里度过了愉快的假期。」",
+        "y": "日常口语里前置复数形容词前保留 des 很常见，句首已注明随意口语语境，原句成立。",
+        "g": "adj-before-des-to-de"
+      },
+      {
+        "s": "À la cantine, les enfants ont mangé [des petits pois] avec du riz.",
+        "x": [
+          [
+            "de petits pois",
+            "petits pois 是已固化的复合名词，保留不定复数 des，不改成 de"
+          ],
+          [
+            "du petits pois",
+            "petits pois 为复数名词，不能用单数部分冠词 du"
+          ],
+          [
+            "des petit pois",
+            "复数名词短语 petits 须加 -s"
+          ]
+        ],
+        "z": "在食堂里，孩子们吃了豌豆配米饭。",
+        "y": "固化复合名词（des petits pois、des jeunes gens）保留 des，不改写为 de。",
+        "g": "adj-before-des-to-de"
+      },
+      {
+        "s": "Le rapport annuel signale une [forte hausse] des températures cet été.",
+        "x": [
+          [
+            "fort hausse",
+            "hausse 为阴性单数名词，形容词须配阴性 forte"
+          ],
+          [
+            "fortes hausse",
+            "不定冠词 une 为单数，forte 不加复数 -s"
+          ],
+          [
+            "forte hausses",
+            "不定冠词 une 为单数，名词 hausse 不加复数 -s"
+          ]
+        ],
+        "z": "年度报告指出今年夏天气温大幅上升。",
+        "y": "报告与新闻语体中 une forte hausse、de graves conséquences 等评价词常前置。",
+        "g": "adj-subjective-front"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce poème du XIXe siècle, l'auteur évoque {de blanches mains} dans la neige.",
+        "r": [],
+        "z": "在这首十九世纪的诗中，作者描绘了雪地里一双白皙的手。",
+        "y": "颜色形容词前置（de blanches mains）属于诗文修辞语体，原句正确。",
+        "g": "adj-subjective-front"
+      },
+      {
+        "s": "Ce festival gratuit accueille chaque été [de nombreux] visiteurs.",
+        "x": [
+          [
+            "nombreux",
+            "nombreux 前置表「许多」时须带 de（de nombreux visiteurs），不能像 différents 那样零冠词"
+          ],
+          [
+            "de nombreuse",
+            "visiteurs 为阳性复数名词，须配阳性复数 nombreux"
+          ],
+          [
+            "des nombreuse",
+            "visiteurs 为阳性复数，且 nombreux 阴阳性与冠词均不成立"
+          ]
+        ],
+        "z": "这个免费艺术节每年夏天接待许多游客。",
+        "y": "de nombreux + 复数名词表示「许多」，注意前面带 de。",
+        "g": "adj-differents-divers"
+      },
+      {
+        "s": "Paul a quatre frères et sœurs : il vient d'une [famille nombreuse].",
+        "x": [
+          [
+            "familles nombreuse",
+            "不定冠词 une 为单数，名词 famille 不加复数 -s"
+          ],
+          [
+            "famille nombreux",
+            "famille 为阴性单数名词，须配阴性 nombreuse"
+          ],
+          [
+            "famille nombreuses",
+            "une famille 为单数，nombreuse 不加复数 -s"
+          ]
+        ],
+        "z": "保罗有四个兄弟姐妹：他来自一个大家庭。",
+        "y": "nombreuse 放在单数集合名词后表示「人数多的」：une famille nombreuse。",
+        "g": "adj-differents-divers"
+      },
+      {
+        "s": "Il a acheté une voiture d'occasion : pour lui, c'est sa [nouvelle] voiture, même si elle n'est pas neuve.",
+        "x": [
+          [
+            "neuve",
+            "前文说明是二手车且后文点明不是全新的，此处须用前置 nouvelle 表「新换的」，不能用表崭新的 neuve"
+          ],
+          [
+            "nouveau",
+            "voiture 为阴性单数名词，须配阴性 nouvelle"
+          ],
+          [
+            "nouvelles",
+            "sa voiture 为单数，nouvelle 不加复数 -s"
+          ]
+        ],
+        "z": "他买了一辆二手车：对他来说这是新换的车，哪怕并不是全新的。",
+        "y": "nouveau 前置表「新换的、新来的」，neuf 后置表「刚出厂、未用过的全新状态」。",
+        "g": "adj-nouveau-neuf-nuances"
+      },
+      {
+        "k": "f",
+        "s": "Il vient d'acheter un {neuf téléphone}.",
+        "r": [
+          "nouveau téléphone"
+        ],
+        "z": "他刚买了一部新手机。",
+        "y": "neuf 不放名词前；表「新换的」用前置 un nouveau téléphone（表崭新则后置 un téléphone neuf）。",
+        "g": "adj-nouveau-neuf-nuances"
+      },
+      {
+        "s": "Le professeur nous a donné un [texte difficile à comprendre].",
+        "x": [
+          [
+            "difficile à comprendre texte",
+            "带补语 à comprendre 的形容词必须放在名词后面：un texte difficile à comprendre"
+          ],
+          [
+            "texte difficiles à comprendre",
+            "un texte 为单数，difficile 不加复数 -s"
+          ],
+          [
+            "difficile texte à comprendre",
+            "形容词及其补语 à comprendre 须整体放在名词后面"
+          ]
+        ],
+        "z": "老师给了我们一篇很难理解的文章。",
+        "y": "带介词或不定式补语的形容词须放在名词后面：un texte difficile à comprendre。",
+        "g": "adj-long-complement-post"
+      },
+      {
+        "k": "f",
+        "s": "C'est un {difficile à comprendre texte}.",
+        "r": [
+          "texte difficile à comprendre"
+        ],
+        "z": "这是一篇很难理解的文章。",
+        "y": "带补语的形容词不能置于名词前，须后置写 un texte difficile à comprendre。",
+        "g": "adj-long-complement-post"
+      },
+      {
+        "s": "Nous avons visité une [très belle ville] au bord du fleuve.",
+        "x": [
+          [
+            "très beau ville",
+            "ville 为阴性单数名词，须配阴性 belle"
+          ],
+          [
+            "très belles ville",
+            "不定冠词 une 为单数，belle 不加复数 -s"
+          ],
+          [
+            "belle très ville",
+            "程度副词 très 必须放在所修饰形容词 belle 的前面"
+          ]
+        ],
+        "z": "我们游览了河畔一座非常美丽的城市。",
+        "y": "短副词 très、trop 修饰前置短形容词时，整体仍留在名词前：une très belle ville。",
+        "g": "adj-long-complement-post"
+      },
+      {
+        "s": "Hier soir, nous avons regardé un [film vraiment intéressant].",
+        "x": [
+          [
+            "film vraiment intéressante",
+            "film 为阳性单数名词，形容词须配阳性 intéressant"
+          ],
+          [
+            "film vraiment intéressants",
+            "不定冠词 un 为单数，intéressant 不加复数 -s"
+          ],
+          [
+            "film intéressant vraiment",
+            "修饰形容词的副词 vraiment 须放在形容词前面：vraiment intéressant"
+          ]
+        ],
+        "z": "昨晚我们看了一部非常有趣的电影。",
+        "y": "较长副词（vraiment、extrêmement 等）修饰形容词时，放在名词后更自然。",
+        "g": "adj-long-complement-post"
+      },
+      {
+        "s": "Cette soupe de légumes est un [plat bon pour la santé].",
+        "x": [
+          [
+            "bon pour la santé plat",
+            "短形容词 bon 带上介词补语 pour la santé 后须移到名词后：un plat bon pour la santé"
+          ],
+          [
+            "plat bonne pour la santé",
+            "plat 为阳性单数名词，须配阳性 bon"
+          ],
+          [
+            "plat bons pour la santé",
+            "不定冠词 un 为单数，bon 不加复数 -s"
+          ]
+        ],
+        "z": "这道蔬菜汤是一道有益健康的菜。",
+        "y": "原本前置的短形容词 bon 一旦带介词补语，移到名词后：un plat bon pour la santé。",
+        "g": "adj-long-complement-post"
+      },
+      {
+        "k": "f",
+        "s": "Dans la salle d'attente, un {jeune homme} discute avec un homme jeune de trente ans.",
+        "r": [],
+        "z": "在候诊室里，一个小伙子正在和一位三十岁的年轻男子聊天。",
+        "y": "un jeune homme 泛指「小伙子、青年男子」，un homme jeune 强调「年纪轻的男人」，原句正确。",
+        "g": "adj-meaning-shift-more"
+      },
+      {
+        "k": "f",
+        "s": "C'est un {brave homme} qui vit d'une façon très simple.",
+        "r": [],
+        "z": "他是一位生活十分简朴的厚道人。",
+        "y": "brave 前置表「厚道善良的」，simple 后置表「简朴的」，原句正确。",
+        "g": "adj-meaning-shift-more"
+      },
+      {
+        "k": "f",
+        "s": "Quelle {drôle d'histoire} ! Pourtant ce n'est pas vraiment une histoire drôle.",
+        "r": [],
+        "z": "真是一件离奇的事！可它其实并不是个好笑的故事。",
+        "y": "une drôle d'histoire 表「离奇古怪的事」，une histoire drôle 表「好笑的故事」，原句正确。",
+        "g": "adj-meaning-shift-more"
+      },
+      {
+        "k": "f",
+        "s": "Au café, elle présente son {petit ami} à un grand écrivain.",
+        "r": [],
+        "z": "在咖啡馆里，她把自己的男朋友介绍给一位大作家。",
+        "y": "前置形容词 petit、grand 与元音开头的名词 ami、écrivain 发生联诵，原句正确。",
+        "g": "adj-front-liaison"
+      },
+      {
+        "k": "f",
+        "s": "Paul est un {bon ami} qui habite près de chez nous.",
+        "r": [],
+        "z": "保罗是住在我们附近的一位好朋友。",
+        "y": "前置形容词 bon 在元音开头名词 ami 前联诵并去鼻音，原句正确。",
+        "g": "adj-front-liaison"
+      }
     ]
   }
 }
