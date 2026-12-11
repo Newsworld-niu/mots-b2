@@ -698,7 +698,7 @@ test("tense-a batch: tiers, grouping and titles", () => {
 
 test("tense-b1 batch: complete contracts, locked nomination pools, a drill for every item", () => {
   const { drills } = JSON.parse(readFileSync("data/grammar/new-drills/coverage-tense-b1.json", "utf8")) as {
-    drills: Record<string, { k?: string; s?: string; x?: unknown[]; r?: unknown[] }[]>;
+    drills: Record<string, { k?: string; s?: string; g?: string; x?: unknown[]; r?: unknown[] }[]>;
   };
   const pools = {
     conditionnel: [62, 5, 5],
@@ -721,9 +721,33 @@ test("tense-b1 batch: complete contracts, locked nomination pools, a drill for e
       assertPaired(candidate.text, "（", "）");
       assertPaired(candidate.text, "「", "」");
     }
+    const point = data.points.find(p => p.id === id);
+    assert.ok(point, id);
     const pointDrills = drills[id];
     for (const drill of pointDrills) {
       if (drill.x) assert.ok(drill.x.length >= 2 && drill.x.length <= 3, drill.s);
+      if ((drill.k ?? "c") === "c") {
+        const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(drill.s ?? "");
+        assert.ok(m, `${id}: bad choice drill s: ${drill.s}`);
+        const plainS = m[1] + m[2] + m[3];
+        const b0 = m[1].length;
+        const b1 = b0 + m[2].length;
+        const built = point.drills.find(
+          (d) =>
+            d.k === "c" &&
+            d.s === plainS &&
+            d.b[0] === b0 &&
+            d.b[1] === b1 &&
+            (!drill.g || d.g === drill.g),
+        );
+        assert.ok(built && built.k === "c", `${id}: missing built choice drill: ${plainS}`);
+        for (const opt of built.o.slice(1)) {
+          assert.ok(
+            typeof built.e?.[opt] === "string" && built.e[opt].trim().length > 0,
+            `${id}: missing distractor explanation for « ${opt} » in « ${plainS} »`,
+          );
+        }
+      }
     }
     const fixDrills = pointDrills.filter(d => d.k === "f");
     const okRatio = fixDrills.filter(d => Array.isArray(d.r) && d.r.length === 0).length / fixDrills.length;

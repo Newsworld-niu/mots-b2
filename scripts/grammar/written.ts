@@ -4,7 +4,7 @@
  * Written drill formats (data/grammar/drills.json, data/grammar/gen/<point>.json):
  *
  *   choice     { "s": "Bien qu'il [soit] malade, …", "x": [["est", "why est is wrong"], …], "y", "z", "h"?, "g"? }
- *              (x may also hold bare strings: old drills without explanations)
+ *              (x may also hold bare strings: old drills without explanations; a separate "e" field is rejected)
  *   type       { "k": "t", "s": "… [viennes] …", "a"?: ["other accepted answers"], "h", "y", "z", "g"? }
  *   fix        { "k": "f", "s": "… {sont parti} …", "r": ["sont partis"] | [], "y", "z", "g"? }
  *              (r empty = the underlined part is right)
@@ -174,6 +174,7 @@ export function parseWritten(
         return;
       }
       const c = ww as WrittenChoice;
+      if ("e" in raw) return bad("a separate e field is not read on a choice drill: write each distractor as [form, why] inside x");
       if (!Array.isArray(c.x) || !c.x.length) return bad("x (distractors) is required");
       const opts: string[] = [];
       const e: Record<string, string> = {};
