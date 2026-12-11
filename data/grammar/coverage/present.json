@@ -1342,7 +1342,20 @@
       ],
       "from": [
         "O-03"
-      ]
+      ],
+      "cross": {
+        "topic": "cest-qui-verb-agreement",
+        "owner": {
+          "point": "mise-en-relief",
+          "rule": "mr-cest-qui"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "subject-agreement"
+          }
+        ]
+      }
     },
     {
       "id": "subject-agreement-qui-error",

@@ -1,0 +1,998 @@
+{
+  "point": "mise-en-relief",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "c'est … qui 强调主语" },
+    { "id": "F-02", "by": "fable", "text": "人称代词换重读形式（*C'est il qui）" },
+    { "id": "F-03", "by": "fable", "text": "qui 后动词随被强调者配合人称" },
+    { "id": "F-04", "by": "fable", "text": "qui 在元音前不省音" },
+    { "id": "F-05", "by": "fable", "text": "C'est nous / vous 用单数 c'est" },
+    { "id": "F-06", "by": "fable", "text": "qui 后自反代词也随人称（me suis trompé）" },
+    { "id": "F-07", "by": "fable", "text": "并列主语含 moi 用 nous 形" },
+    { "id": "F-08", "by": "fable", "text": "否定与疑问分裂句：ce n'est pas … qui" },
+    { "id": "F-09", "by": "fable", "text": "分裂句用于对比、纠正、答问" },
+    { "id": "F-10", "by": "fable", "text": "c'est 多保持现在时，c'était 亦可" },
+    { "id": "F-11", "by": "fable", "text": "c'est … que 强调直宾" },
+    { "id": "F-12", "by": "fable", "text": "que 前置直宾，过去分词配合" },
+    { "id": "F-13", "by": "fable", "text": "强调时间地点状语用 que 不用 où" },
+    { "id": "F-14", "by": "fable", "text": "que 在元音前省作 qu'" },
+    { "id": "F-15", "by": "fable", "text": "C'est là où 口语可闻" },
+    { "id": "F-16", "by": "fable", "text": "介词随成分前移到 c'est 后" },
+    { "id": "F-17", "by": "fable", "text": "介词前移后不再用 dont / à qui" },
+    { "id": "F-18", "by": "fable", "text": "漏介词：*C'est toi que je parle" },
+    { "id": "F-19", "by": "fable", "text": "介词短语前只用 c'est 不用 ce sont" },
+    { "id": "F-20", "by": "fable", "text": "分裂句与普通关系句的边界（où / dont）" },
+    { "id": "F-21", "by": "fable", "text": "ce qui / ce que 按成分选" },
+    { "id": "F-22", "by": "fable", "text": "揭晓部分接不定式或 que 从句" },
+    { "id": "F-23", "by": "fable", "text": "c'est que 从句语式随前半句谓语" },
+    { "id": "F-24", "by": "fable", "text": "ce dont / ce à quoi 按介词选" },
+    { "id": "F-25", "by": "fable", "text": "*Ce que j'ai besoin" },
+    { "id": "F-26", "by": "fable", "text": "光杆名词与不定式前保留 de" },
+    { "id": "F-27", "by": "fable", "text": "带限定词名词重复介词可留可省" },
+    { "id": "F-28", "by": "fable", "text": "左脱位须有代词复指" },
+    { "id": "F-29", "by": "fable", "text": "复指代词按功能选 le / lui / y / en" },
+    { "id": "F-30", "by": "fable", "text": "泛指话题与不定式用 ça 复指" },
+    { "id": "F-31", "by": "fable", "text": "右脱位间接成分保留介词" },
+    { "id": "F-32", "by": "fable", "text": "脱位偏口语，正式写作少用" },
+    { "id": "F-33", "by": "fable", "text": "voilà / ça fait / il y a … que + 现在时" },
+    { "id": "F-34", "by": "fable", "text": "距今已完成或否定用复合过去时" },
+    { "id": "F-35", "by": "fable", "text": "过去参照点：ça faisait … que + 未完成过去时" },
+    { "id": "F-36", "by": "fable", "text": "*Pendant … que；Depuis … que 可认" },
+    { "id": "F-37", "by": "fable", "text": "话题, c'est ce qui / ce que 总结句" },
+    { "id": "F-38", "by": "fable", "text": "ce sont 与 c'est 的语体（第三人称复数）" },
+    { "id": "F-39", "by": "fable", "text": "C'est parce que … que 及其否定式" },
+    { "id": "F-40", "by": "fable", "text": "c'est pourquoi 后不加 que" },
+    { "id": "F-41", "by": "fable", "text": "L'important, c'est de / que" },
+    { "id": "F-42", "by": "fable", "text": "quant à、il n'y a que … qui、-même" },
+    { "id": "F-43", "by": "fable", "text": "C'est ainsi que 与书面倒装" },
+    { "id": "A-01", "by": "astra", "text": "强调主语决定从句动词和反身代词的人称" },
+    { "id": "A-02", "by": "astra", "text": "强调介词宾语须保留动词支配的介词" },
+    { "id": "A-03", "by": "astra", "text": "时间焦点的分裂句与带先行词的关系句" },
+    { "id": "A-04", "by": "astra", "text": "前置直宾的配合须先辨认其句法功能" },
+    { "id": "A-05", "by": "astra", "text": "分裂句否定焦点与否定整件事的区别" },
+    { "id": "A-06", "by": "astra", "text": "左右脱位用复指，分裂句焦点在从句留空位" },
+    { "id": "A-07", "by": "astra", "text": "原因焦点与否定理由推论的区别" },
+    { "id": "A-08", "by": "astra", "text": "持续至今与距上次事件的时长表达" },
+    { "id": "O-01", "by": "opus", "text": "Ce n'est que + 时间 + que：直到……才" },
+    { "id": "O-02", "by": "opus", "text": "Si …, c'est que / c'est parce que 解释原因" },
+    { "id": "O-03", "by": "opus", "text": "C'est à toi de + 不定式（轮到/该由）非分裂句" },
+    { "id": "O-04", "by": "opus", "text": "重读代词左脱位 Moi, je … / Lui, il …" },
+    { "id": "O-05", "by": "opus", "text": "qui 后 être 复合时态分词随被强调者配合" },
+    { "id": "O-06", "by": "opus", "text": "Il y a + 名词 + qui 口语呈现句（读到能认）" },
+    { "id": "O-07", "by": "opus", "text": "L'important… que + 虚拟；le problème… + 直陈" }
+  ],
+  "items": [
+    {
+      "id": "cest-qui-subject",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "强调句子的主语时，使用 c'est + 主语 + qui + 动词结构。",
+      "cue": "把主语放进",
+      "examples": ["{c:C'est} Marie {c:qui} {v:a téléphoné}."],
+      "drills": [{ "s": "C'est ton frère qui m'a prévenu." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句强调主语", "status": "unchecked" }],
+      "from": ["F-01"]
+    },
+    {
+      "id": "tonic-pronoun-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "c'est … qui 强调人称代词主语时必须改用重读形式（moi、toi、lui 等），不能用主语代词 il。",
+      "cue": "重读形式",
+      "examples": ["{c:C'est} moi {c:qui} {v:suis} responsable de ce dossier."],
+      "wrong": ["C'est il qui dirige le service.", "C'est il qui"],
+      "drills": [
+        { "s": "C'est il qui dirige le service des relations internationales depuis cinq ans." },
+        { "s": "Ne cherche pas plus loin : c'est lui qui détient la clé du local technique." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "分裂句中的重读人称代词", "status": "unchecked" }],
+      "from": ["F-02"]
+    },
+    {
+      "id": "qui-verb-person",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "qui 后面的动词须随被强调主语的人称和数配合。",
+      "cue": "随被强调成分配合人称和数",
+      "examples": ["{c:C'est} moi {c:qui} {v:suis} responsable de ce dossier."],
+      "drills": [
+        { "s": "C'est moi qui ai préparé le dîner." },
+        { "s": "C'est toi qui as eu l'idée de créer cette association étudiante." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "分裂句中 qui 后动词的人称配合", "status": "unchecked" }],
+      "from": ["F-03", "A-01"],
+      "cross": {
+        "topic": "cest-qui-verb-agreement",
+        "owner": { "point": "mise-en-relief", "rule": "mr-cest-qui" },
+        "peers": [{ "point": "present", "rule": "subject-agreement" }]
+      }
+    },
+    {
+      "id": "qui-verb-person-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "不能把 qui 当成第三人称单数而写出 C'est moi qui a raison 这类人称失配。",
+      "cue": "把 qui 当成第三人称主语来配动词",
+      "examples": ["{c:C'est} moi {c:qui} {v:suis} responsable de ce dossier."],
+      "wrong": ["C'est moi qui a raison."],
+      "drills": [
+        { "s": "Ne blâme pas tes collègues : c'est moi qui a oublié d'envoyer les pièces jointes." },
+        { "s": "Puisque vous présidez le comité, c'est vous qui doit trancher en dernier ressort." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "c'est … qui 的动词配合", "status": "unchecked" }],
+      "from": ["F-03"]
+    },
+    {
+      "id": "qui-no-elision",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "主语关系代词 qui 在元音或哑音 h 前不省音，不能写成 qu'a。",
+      "cue": "在元音或哑音 h 前不省音",
+      "examples": ["{c:C'est} Marie {c:qui} {v:a téléphoné}."],
+      "wrong": ["C'est Marie qu'a téléphoné."],
+      "drills": [{ "s": "D'après les archives, c'est une architecte suisse qui a conçu les plans du musée." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "主语关系代词 qui 不省音", "status": "unchecked" }],
+      "from": ["F-04"]
+    },
+    {
+      "id": "cest-nous-vous-singular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "强调第一、二人称复数 nous / vous 时，开头仍用单数 C'est，不随 nous / vous 变复数。",
+      "cue": "第一、二人称复数前用单数",
+      "examples": ["{c:C'est} nous {c:qui} {v:organisons} la cérémonie d'ouverture."],
+      "drills": [
+        { "s": "Ce sont nous qui avons rédigé le compte rendu." },
+        { "s": "Nous organisons la cérémonie d'ouverture." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est nous / C'est vous 的单数形式", "status": "unchecked" }],
+      "from": ["F-05"]
+    },
+    {
+      "id": "reflexive-follows-person",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "qui 后接代词式动词时，反身代词与助动词也随被强调主语配合人称，不能保留第三人称 s'est。",
+      "cue": "反身代词都随被强调成分配合",
+      "examples": ["{c:C'est} moi {c:qui} {v:me suis} trompé d'adresse."],
+      "wrong": ["C'est moi qui s'est trompé."],
+      "drills": [
+        { "s": "Ne t'inquiète pas, c'est moi qui s'est trompé de date." },
+        { "s": "C'est toi qui t'es occupé de réserver les billets ?" }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句中代词式动词的人称配合", "status": "unchecked" }],
+      "from": ["F-06", "A-01"]
+    },
+    {
+      "id": "coord-subject-nous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "并列主语含 moi 时 qui 后动词按 nous 配合，含 toi 不含 moi 时按 vous 配合。",
+      "cue": "并列主语含 moi 时动词按 nous 配合",
+      "examples": ["{c:C'est} Paul et moi {c:qui} {v:avons} préparé le dossier."],
+      "drills": [{ "s": "C'est Claire et moi qui avons organisé cette visite." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "并列主语与动词人称配合", "status": "unchecked" }],
+      "from": ["F-07"],
+      "cross": {
+        "topic": "cest-qui-coordinated-subject",
+        "owner": { "point": "mise-en-relief", "rule": "mr-cest-qui" },
+        "peers": [{ "point": "toniques", "rule": "ton-cest-qui-coord" }]
+      }
+    },
+    {
+      "id": "cleft-negative-question",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "否定分裂句 Ce n'est pas X qui… 否定焦点而非整件事；疑问分裂句用 Est-ce X qui… ?。",
+      "cue": "否定分裂句",
+      "examples": [
+        "{c:Ce n'est pas} Lucas {c:qui} {v:a signé} ce contrat, {c:c'est} sa directrice.",
+        "{c:Est-ce} toi {c:qui} {v:as envoyé} ce message ?"
+      ],
+      "drills": [
+        { "s": "Ne reproche rien à Sophie : ce n'est pas elle qui a oublié de fermer la porte." },
+        { "s": "Est-ce toi qui as préparé ce gâteau ?" }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定与疑问分裂句", "status": "unchecked" }],
+      "from": ["F-08", "A-05"]
+    },
+    {
+      "id": "cleft-contrast-use",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "分裂句用于对比、纠正、回答「谁 / 什么」，平实叙述不必每句都用。",
+      "cue": "需要对比、纠正或回答",
+      "examples": ["{c:Ce n'est pas} Lucas {c:qui} {v:a signé} ce contrat, {c:c'est} sa directrice."],
+      "drills": [{ "s": "— Qui a rédigé le rapport ? — C'est moi qui l'ai rédigé." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句的信息焦点功能", "status": "unchecked" }],
+      "from": ["F-09"]
+    },
+    {
+      "id": "cest-tense",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "mr-cest-qui",
+      "claim": "叙述过去事件时分裂句开头保持现在时 c'est 更自然，改用 c'était 也可以。",
+      "cue": "保持现在时",
+      "examples": ["{c:C'est} Marie {c:qui} {v:a téléphoné}."],
+      "drills": [{ "s": "Hier soir, c'est Julie qui a conduit jusqu'à la gare." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "分裂句 c'est 的时态选择", "status": "unchecked" }],
+      "from": ["F-10"]
+    },
+    {
+      "id": "etre-pp-agreement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-qui",
+      "claim": "qui 后使用 être 构成复合时态时，过去分词随被强调主语配合性数。",
+      "cue": "过去分词也随之配合",
+      "examples": ["{c:C'est} elle {c:qui} {v:est} ven{a:ue} la première."],
+      "drills": [{ "s": "Parmi les candidates, c'est elle qui est venue la première." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "être 复合时态过去分词在分裂句中的配合", "status": "unchecked" }],
+      "from": ["O-05"]
+    },
+    {
+      "id": "cest-que-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-que",
+      "claim": "强调直接宾语及各类非主语状语时使用 c'est … que。",
+      "cue": "强调直接宾语",
+      "examples": ["{c:C'est} cette lettre {c:que} j'{v:ai} écrit{a:e} hier."],
+      "drills": [{ "s": "C'est cette proposition que le conseil municipal a retenue à l'unanimité." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "c'est … que 强调直宾与状语", "status": "unchecked" }],
+      "from": ["F-11"]
+    },
+    {
+      "id": "fronted-cod-pp-agreement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-que",
+      "claim": "被强调成分是直接宾语时构成前置直宾、avoir 过去分词须配合；被强调的是状语时不配合。",
+      "cue": "被强调成分是直接宾语时",
+      "examples": ["{c:C'est} cette lettre {c:que} j'{v:ai} écrit{a:e} hier."],
+      "drills": [
+        { "s": "C'est cette lettre que j'ai écrite avant de partir." },
+        { "s": "C'est hier soir que nous avons terminé la traduction." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "分裂句中前置直接宾语的过去分词配合", "status": "unchecked" }],
+      "from": ["F-12", "A-04"]
+    },
+    {
+      "id": "time-place-que-not-ou",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-cest-que",
+      "claim": "规范书面语用 c'est … que 强调时间和地点状语，不用 où 或 quand。",
+      "cue": "强调时间、地点状语不用 où 或 quand",
+      "examples": [
+        "{c:C'est} {p:à} Lyon {c:que} nous nous {v:sommes rencontrés}.",
+        "{c:C'est} demain {c:que} nous {v:partons}."
+      ],
+      "wrong": ["C'est à Lyon où nous nous sommes rencontrés."],
+      "drills": [
+        { "s": "C'est à Lyon que nous nous sommes rencontrés." },
+        { "s": "C'est en Bretagne où cette romancière a puisé l'inspiration de son dernier livre." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "分裂句强调地点和时间状语用 que", "status": "unchecked" }],
+      "from": ["F-13", "A-03"]
+    },
+    {
+      "id": "que-elision",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-que",
+      "claim": "c'est … que 中的 que 在元音或哑音 h 前省音写作 qu'。",
+      "cue": "元音或哑音 h 前省音作",
+      "examples": ["{c:C'est} en 2019 {c:qu'}elle {v:a fondé} son studio."],
+      "drills": [
+        { "s": "C'est en 2019 qu'elle a fondé sa propre maison d'édition à Nantes." },
+        { "s": "C'est ce dossier urgent qu'il faut transmettre au ministère dès ce soir." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "que 的省音规则", "status": "unchecked" }],
+      "from": ["F-14"]
+    },
+    {
+      "id": "cest-la-ou-spoken",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mr-cest-que",
+      "claim": "口语中可闻 C'est là où …，读到能认；规范书面仍用 C'est là que …。",
+      "cue": "口语里 C'est là où",
+      "examples": ["{c:C'est} là {c:où} j'{v:ai} passé mon enfance."],
+      "drills": [{ "s": "Regarde ce vieux café : c'est là où nous avons fêté ton diplôme." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est là que 与口语 C'est là où", "status": "unchecked" }],
+      "from": ["F-15"]
+    },
+    {
+      "id": "cleft-vs-relative-ou",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mr-cest-que",
+      "claim": "带冠词先行词的 C'est le jour où… 是普通关系句用 où，强调时间地点状语的 C'est ce jour-là que… 是分裂句用 que。",
+      "cue": "与普通关系从句的边界",
+      "examples": ["{c:C'est} le jour {c:où} le pont {v:a ouvert}."],
+      "drills": [{ "s": "Je m'en souviens très bien : c'est le jour où nous avons signé le bail." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句与关系从句的区分", "status": "unchecked" }],
+      "from": ["F-20", "A-03"]
+    },
+    {
+      "id": "prep-moves-with-focus",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-prep-fronted",
+      "claim": "强调受介词支配的补语时，介词须连同名词或重读代词一起移到 c'est 后并按规缩合。",
+      "cue": "介词必须跟着名词或重读代词一起移到",
+      "examples": [
+        "{c:C'est} {p:à} toi {c:que} je {v:parle}.",
+        "{c:C'est} {p:du} vote de demain {c:que} {v:dépend} l'avenir du centre."
+      ],
+      "drills": [
+        { "s": "Ne te trompe pas d'interlocuteur : c'est au responsable financier que tu dois soumettre ce devis." },
+        { "s": "Dans cette période difficile, c'est sur ton soutien que toute l'association compte." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词短语的分裂句强调", "status": "unchecked" }],
+      "from": ["F-16", "A-02"]
+    },
+    {
+      "id": "no-dont-after-fronted-prep",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-prep-fronted",
+      "claim": "介词已随成分前移到 c'est 后时，后半句只用 que，不再重复 dont、à qui 或 auquel。",
+      "cue": "不再重复使用 dont",
+      "examples": ["{c:C'est} {p:de} ce projet {c:que} je {v:voulais} te parler."],
+      "wrong": ["C'est de ce problème dont je voulais parler."],
+      "drills": [
+        { "s": "C'est de ce projet que je voulais te parler." },
+        { "s": "C'est de cette clause particulière dont les avocats ont discuté pendant deux heures." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "介词前置后不用 dont", "status": "unchecked" }],
+      "from": ["F-17"]
+    },
+    {
+      "id": "missing-prep-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-prep-fronted",
+      "claim": "强调间接及物动词的补语时不能省略动词支配的介词，不能写成 C'est toi que je parle。",
+      "cue": "不能省略介词",
+      "examples": ["{c:C'est} {p:à} toi {c:que} je {v:parle}."],
+      "wrong": ["C'est toi que je parle."],
+      "drills": [{ "s": "Ne t'inquiète pas, c'est la comptable que j'ai téléphoné pour confirmer le virement." }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "分裂句保留动词支配介词", "status": "unchecked" }],
+      "from": ["F-18", "A-02"]
+    },
+    {
+      "id": "prep-focus-cest-not-ce-sont",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-prep-fronted",
+      "claim": "被强调成分是介词短语时，即使后面的名词或代词是复数，前面也用单数 c'est，不用 ce sont。",
+      "cue": "介词短语前也用单数",
+      "examples": ["{c:C'est} {p:à} eux {c:que} je {v:pense}."],
+      "wrong": ["Ce sont à eux que je pense."],
+      "drills": [
+        { "s": "C'est à mes collègues que j'ai confié les clés." },
+        { "s": "Ce sont de ces archives que l'historienne a parlé durant sa conférence." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "介词短语前恒用 c'est", "status": "unchecked" }],
+      "from": ["F-19"]
+    },
+    {
+      "id": "cleft-vs-relative-dont",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mr-prep-fronted",
+      "claim": "介词未前移的 C'est le livre dont je t'ai parlé 是普通关系句用 dont，介词前移的 C'est de ce livre que… 是分裂句用 que。",
+      "cue": "不把介词前移、直接用名词作先行词时",
+      "examples": ["{c:C'est} le livre {c:dont} je t'{v:ai parlé}."],
+      "drills": [{ "s": "Tiens, c'est le roman dont je t'ai parlé la semaine dernière." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句与 dont 关系句对比", "status": "unchecked" }],
+      "from": ["F-20"]
+    },
+    {
+      "id": "cest-a-toi-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mr-prep-fronted",
+      "claim": "C'est à toi de + 不定式表示「轮到 / 该由某人做」，后面没有 que，不是分裂句。",
+      "cue": "轮到 / 该由某人做",
+      "examples": ["{c:C'est} {p:à} toi {p:de} {v:décider} maintenant."],
+      "drills": [{ "s": "J'ai présenté mes arguments ; maintenant, c'est à toi de trancher." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est à qqn de + 不定式", "status": "unchecked" }],
+      "from": ["O-03"]
+    },
+    {
+      "id": "ce-qui-ce-que-choice",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-ce-qui-que",
+      "claim": "悬念揭晓句按被揭晓成分在前半句的功能选 ce qui（主语）或 ce que（直接宾语）。",
+      "cue": "先看被揭晓成分在前半句里的功能",
+      "examples": [
+        "{c:Ce qui} me {v:plaît} dans cette ville, {c:c'est} son ambiance.",
+        "{c:Ce que} je ne {v:comprends} pas, {c:c'est} pourquoi il est parti."
+      ],
+      "drills": [
+        { "s": "Ce qui me plaît dans cette ville, c'est son ambiance." },
+        { "s": "Ce que je ne comprends pas, c'est pourquoi il est parti." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "伪分裂句 ce qui / ce que …, c'est", "status": "unchecked" }],
+      "from": ["F-21"]
+    },
+    {
+      "id": "reveal-inf-or-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-ce-qui-que",
+      "claim": "悬念揭晓句的揭晓部分除名词外，还可接不定式（c'est de + 不定式）或完整从句（c'est que）。",
+      "cue": "揭晓部分除了接名词，也可以接不定式",
+      "examples": [
+        "{c:Ce que} je {v:souhaite}, {c:c'est} {p:de} {v:partir} tôt.",
+        "{c:Ce que} je {v:sais}, {c:c'est que} le train {v:est} complet."
+      ],
+      "drills": [{ "s": "Ce que je sais avec certitude, c'est que la réunion aura lieu lundi." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "伪分裂句的揭晓成分类型", "status": "unchecked" }],
+      "from": ["F-22"]
+    },
+    {
+      "id": "reveal-que-mood",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-ce-qui-que",
+      "claim": "c'est que 从句的语式随前半句谓语而定：意愿情感类用虚拟式，认知事实类用直陈式。",
+      "cue": "从句语式随前半句谓语而定",
+      "examples": [
+        "{c:Ce que} je {v:veux}, {c:c'est que} tu {v:sois} là.",
+        "{c:Ce que} je {v:sais}, {c:c'est que} le train {v:est} complet."
+      ],
+      "drills": [{ "s": "Ce que nous souhaitons avant tout, c'est que chacun puisse s'exprimer librement." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce que …, c'est que 从句的语式", "status": "unchecked" }],
+      "from": ["F-23"]
+    },
+    {
+      "id": "ce-dont-a-quoi-choice",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-ce-dont-a-quoi",
+      "claim": "前半句动词带 de 用 ce dont，带 à 用 ce à quoi。",
+      "cue": "前半句动词带介词 de",
+      "examples": [
+        "{c:Ce dont} j'ai besoin, {c:c'est} {p:de} repos.",
+        "{c:Ce à quoi} je tiens le plus, {c:c'est} ma liberté."
+      ],
+      "drills": [
+        { "s": "Ce dont j'ai envie, c'est d'une bonne sieste." },
+        { "s": "Ce à quoi je tiens le plus, c'est ma liberté." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带介词中性关系代词 ce dont / ce à quoi", "status": "unchecked" }],
+      "from": ["F-24"],
+      "cross": {
+        "topic": "neutral-ce-relatives",
+        "owner": { "point": "relatifs-composes", "rule": "rc-ce-qui-que-dont" },
+        "peers": [{ "point": "mise-en-relief", "rule": "mr-ce-dont-a-quoi" }]
+      }
+    },
+    {
+      "id": "ce-que-besoin-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-ce-dont-a-quoi",
+      "claim": "avoir besoin de 等带 de 动词不能省去介词而误用 ce que（不说 Ce que j'ai besoin）。",
+      "cue": "不能省去介词改用 ce que",
+      "examples": ["{c:Ce dont} j'ai besoin, {c:c'est} {p:de} repos."],
+      "wrong": ["Ce que j'ai besoin, c'est de calme."],
+      "drills": [{ "s": "Ce que j'ai besoin aujourd'hui, c'est de calme." }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "ce dont 与 ce que 的区分", "status": "unchecked" }],
+      "from": ["F-25"]
+    },
+    {
+      "id": "bare-noun-keeps-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-ce-dont-a-quoi",
+      "claim": "ce dont 揭晓部分接无限定词的光杆名词或不定式时必须保留介词 de。",
+      "cue": "接无限定词的光杆名词",
+      "examples": ["{c:Ce dont} j'ai besoin, {c:c'est} {p:de} repos."],
+      "wrong": ["Ce dont nous manquons le plus, c'est temps."],
+      "drills": [
+        { "s": "Ce dont nous manquons le plus pour mener à bien cette mission, c'est de temps." },
+        { "s": "Ce dont cette équipe manque cruellement cette saison, c'est régularité." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "ce dont …, c'est de + 光杆名词", "status": "unchecked" }],
+      "from": ["F-26"]
+    },
+    {
+      "id": "det-noun-prep-optional",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "mr-ce-dont-a-quoi",
+      "claim": "限 ce dont …, c'est (de) + 带限定词名词这一结构，保留或省略 de 两种都对，读到能认。",
+      "cue": "保留或省略 de 两种都对",
+      "examples": ["{c:Ce dont} les spectateurs se souviennent, {c:c'est} {p:de} la force de sa voix."],
+      "drills": [{ "s": "Ce dont les habitants se souviennent encore, c'est la tempête de 1999." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "ce dont …, c'est (de) + 带限定词名词", "status": "unchecked" }],
+      "from": ["F-27"]
+    },
+    {
+      "id": "left-dislocation-resumptive",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-dislocation",
+      "claim": "左脱位把话题提到句首后，句中必须有对应的复指代词，不能省略。",
+      "cue": "复指代词不可省略",
+      "examples": ["Ce film, je {c:l'}ai déjà vu."],
+      "wrong": ["Ce rapport, j'ai déjà lu avec attention."],
+      "drills": [{ "s": "Ton nouveau rapport sur la transition énergétique, j'ai lu avec beaucoup d'intérêt." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "左脱位与复指代词", "status": "unchecked" }],
+      "from": ["F-28"]
+    },
+    {
+      "id": "resumptive-by-function",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-dislocation",
+      "claim": "脱位句的复指代词须按话题在句中的语法功能选择 le / la / les、lui / leur、y 或 en。",
+      "cue": "按话题在句中的语法功能选代词",
+      "examples": ["Ces chaussures, je {c:les} ai achet{a:ées} en solde."],
+      "drills": [
+        { "s": "Mes voisins du dessus, je leur ai laissé un petit mot dans la boîte aux lettres." },
+        { "s": "Du temps libre, en cette saison, j'en ai vraiment très peu." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "脱位结构的复指代词选择", "status": "unchecked" }],
+      "from": ["F-29"]
+    },
+    {
+      "id": "generic-ca",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-dislocation",
+      "claim": "泛指话题或不定式短语作左脱位主语时，常用中性代词 ça 复指。",
+      "cue": "泛指活动或不定式短语常用",
+      "examples": ["Travailler le dimanche, {c:ça} {v:fatigue} vite."],
+      "drills": [{ "s": "Travailler à distance trois jours par semaine, ça change complètement l'équilibre de vie." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式话题与中性代词 ça 复指", "status": "unchecked" }],
+      "from": ["F-30"]
+    },
+    {
+      "id": "right-dislocation-prep",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-dislocation",
+      "claim": "右脱位把间接成分放在句末点题时保留介词（de / à），读到能认。",
+      "cue": "右脱位引出间接成分时保留介词",
+      "examples": ["Il {c:en} parle souvent, de son voyage."],
+      "drills": [{ "s": "Nous y avons tous participé avec enthousiasme, à cette campagne de reboisement." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "右脱位与介词保留", "status": "unchecked" }],
+      "from": ["F-31"]
+    },
+    {
+      "id": "dislocation-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "mr-dislocation",
+      "claim": "脱位偏口语，口语中很自然，正式写作不脱位更稳妥。",
+      "cue": "正式写作不脱位更稳妥",
+      "examples": ["Ce film, je {c:l'}ai déjà vu."],
+      "drills": [
+        { "s": "Cette réforme, elle suscite encore de nombreux débats." },
+        { "s": "Il est vraiment bien conçu, ce manuel d'économie." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "脱位结构的语体特征", "status": "unchecked" }],
+      "from": ["F-32"]
+    },
+    {
+      "id": "gap-vs-resumptive",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mr-dislocation",
+      "claim": "脱位句里必须有复指代词，而分裂句的 que / qui 从句里留空位、不再放复指代词。",
+      "cue": "分清脱位与分裂句的边界",
+      "examples": [
+        "Ce film, je {c:l'}ai déjà vu.",
+        "{c:C'est} ce film {c:que} j'{v:ai} vu hier."
+      ],
+      "drills": [{ "s": "C'est ce dossier que je l'ai envoyé ce matin." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "脱位复指与分裂句空位对比", "status": "unchecked" }],
+      "from": ["A-06"]
+    },
+    {
+      "id": "tonic-left-dislocation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-dislocation",
+      "claim": "主语人称代词左脱位时用重读代词 Moi, je … / Lui, il …。",
+      "cue": "人称主语提前用重读代词",
+      "examples": ["{c:Moi}, {c:je} {v:préfère} partir tôt."],
+      "drills": [{ "s": "Moi, je préfère prendre le train de huit heures." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "重读代词左脱位加强主语", "status": "unchecked" }],
+      "from": ["O-04"]
+    },
+    {
+      "id": "duree-que-present",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-voila-duree",
+      "claim": "强调动作持续至今的时长用 voilà / ça fait / il y a + 时长 + que + 现在时。",
+      "cue": "动作持续至今用现在时",
+      "examples": [
+        "{k:Voilà} deux ans {k:que} j'{v:habite} ici.",
+        "{k:Ça fait} plus de six mois {k:que} ce chantier {v:bloque} la circulation."
+      ],
+      "drills": [
+        { "s": "Ça fait plus de six mois que ce chantier bloque la circulation dans le centre-ville." },
+        { "s": "Elle travaille dans ce laboratoire depuis huit ans." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "持续时长强调结构", "status": "unchecked" }],
+      "from": ["F-33", "A-08"],
+      "cross": {
+        "topic": "duree-que",
+        "owner": { "point": "temps-expr", "rule": "te-ca-fait-voila-que" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-voila-duree" },
+          { "point": "impersonnel", "rule": "imp-il-y-a-forms" }
+        ]
+      }
+    },
+    {
+      "id": "duree-que-pc-negative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-voila-duree",
+      "claim": "表示距今已完成多久或否定状态持续至今时，voilà / ça fait … que 后配复合过去时。",
+      "cue": "距今已经完成或否定状态持续至今时用复合过去时",
+      "examples": [
+        "{k:Ça fait} deux ans {k:que} je ne l'{v:ai pas vu}.",
+        "{k:Voilà} un an {k:qu'}il {v:est parti}."
+      ],
+      "drills": [{ "s": "Ça fait trois ans que je ne lui ai pas parlé." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "ça fait … que 与否定复合过去时", "status": "unchecked" }],
+      "from": ["F-34", "A-08"]
+    },
+    {
+      "id": "duree-past-imparfait",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-voila-duree",
+      "claim": "以过去某一刻作参照点时，使用 ça faisait / il y avait + 时长 + que + 未完成过去时。",
+      "cue": "以过去某一刻作参照点时",
+      "examples": ["{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train {v:est arrivé}."],
+      "drills": [{ "s": "Ça faisait déjà deux heures que nous attendions quand la neige a cessé." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "过去参照点的时长强调", "status": "unchecked" }],
+      "from": ["F-35"],
+      "cross": {
+        "topic": "duree-que-past-frame",
+        "owner": { "point": "mise-en-relief", "rule": "mr-voila-duree" },
+        "peers": [{ "point": "pc-imparfait", "rule": "depuis-imparfait" }]
+      }
+    },
+    {
+      "id": "pendant-que-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-voila-duree",
+      "claim": "pendant 表封闭时间段，不能用 Pendant + 时长 + que 强调持续至今。",
+      "cue": "不能接 que 强调持续至今",
+      "examples": ["{k:Il y a} dix minutes {k:que} nous {v:attendons} le bus."],
+      "wrong": ["Pendant trois heures que je t'attends !"],
+      "drills": [{ "s": "Pendant deux heures que j'attends devant la gare !" }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "pendant 与时长强调句的区分", "status": "unchecked" }],
+      "from": ["F-36"]
+    },
+    {
+      "id": "depuis-que-recognize",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "mr-voila-duree",
+      "claim": "Depuis + 时长 + que（如 Depuis le temps que…）在感叹句或带后续主句时合法，读到能认。",
+      "cue": "在感叹句或带后续主句时合法",
+      "examples": ["{k:Depuis} le temps {k:que} tu me {v:parles} de ce roman, je dois enfin le lire."],
+      "drills": [{ "s": "Depuis le temps que j'attendais cette exposition, je ne veux surtout pas la manquer !" }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Depuis + 时长 + que 结构", "status": "unchecked" }],
+      "from": ["F-36"]
+    },
+    {
+      "id": "topic-summary",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-topic-cest-ce",
+      "claim": "先抛出话题词，再接 c'est ce qui（主语）或 c'est ce que（直宾）作定义式总结。",
+      "cue": "先抛出核心概念或主题词",
+      "examples": [
+        "La musique, {c:c'est ce qui} me {v:détend} le plus.",
+        "Le manque de logements abordables, {c:c'est ce que} les jeunes {v:dénoncent} le plus."
+      ],
+      "drills": [
+        { "s": "La confiance mutuelle, c'est ce qui permet à une équipe de traverser les crises." },
+        { "s": "Le manque de logements abordables, c'est ce que les jeunes actifs dénoncent le plus souvent." },
+        { "s": "L'accès aux soins en zone rurale, c'est ce qui préoccupe le plus les maires." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "倒置伪分裂总结句", "status": "unchecked" }],
+      "from": ["F-37"]
+    },
+    {
+      "id": "cest-parce-que-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-parce-que",
+      "claim": "用 C'est parce que … que … 强调整个原因从句。",
+      "cue": "强调整个原因从句用",
+      "examples": ["{c:C'est} {k:parce que} les données étaient incomplètes {c:que} l'étude {v:a été reportée}."],
+      "drills": [{ "s": "C'est parce que les données étaient incomplètes que l'étude a dû être reportée." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "原因从句的分裂强调", "status": "unchecked" }],
+      "from": ["F-39", "A-07"]
+    },
+    {
+      "id": "ce-nest-pas-parce-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mr-cest-parce-que",
+      "claim": "Ce n'est pas parce que A que B 否定的是「由 A 推出 B」，两处都用直陈式。",
+      "cue": "否定的是「由 A 推出 B」",
+      "examples": ["{c:Ce n'est pas} {k:parce qu'}il {v:fait} froid {c:qu'}il {v:faut} annuler la marche."],
+      "drills": [{ "s": "Ce n'est pas parce que ce quartier est calme qu'il manque de commerces." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce n'est pas parce que … que 否定因果推论", "status": "unchecked" }],
+      "from": ["F-39", "A-07"]
+    },
+    {
+      "id": "ce-nest-pas-que-subj",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "mr-cest-parce-que",
+      "claim": "Ce n'est pas que + 虚拟式表示「并不是说……」，与 Ce n'est pas parce que 分开，读到能认。",
+      "cue": "并不是说",
+      "examples": ["{c:Ce n'est pas que} ce plan {v:soit} mauvais, mais il coûte trop cher."],
+      "drills": [{ "s": "Ce n'est pas que je veuille te contrarier, mais ce projet reste risqué." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce n'est pas que + 虚拟式", "status": "unchecked" }],
+      "from": ["A-07"]
+    },
+    {
+      "id": "cest-pourquoi-no-que",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mr-cest-parce-que",
+      "claim": "c'est pourquoi 引出结果时直接接主语和动词，后面不能加 que。",
+      "cue": "直接接主语和动词，后面不加 que",
+      "examples": ["Le délai était trop court ; {k:c'est pourquoi} j'{v:ai refusé}."],
+      "wrong": ["C'est pourquoi que j'ai refusé."],
+      "drills": [{ "s": "Les tarifs ont doublé ; c'est pourquoi que nous avons changé de fournisseur." }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "c'est pourquoi 后不加 que", "status": "unchecked" }],
+      "from": ["F-40"],
+      "cross": {
+        "topic": "cest-pourquoi-connector",
+        "owner": { "point": "cause-consequence", "rule": "cc-conseq-basic" },
+        "peers": [{ "point": "mise-en-relief", "rule": "mr-cest-parce-que" }]
+      }
+    },
+    {
+      "id": "cest-pour-cela-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-cest-parce-que",
+      "claim": "c'est pour cela que / c'est pour ça que 引出结果从句时必须带 que。",
+      "cue": "必须带 que",
+      "examples": ["{c:C'est} {p:pour} cela {c:que} nous {v:avons demandé} un délai."],
+      "drills": [{ "s": "Le contrat manquait de garanties : c'est pour cela que nous avons demandé un report." }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "c'est pour cela que 的搭配", "status": "unchecked" }],
+      "from": ["F-40"]
+    },
+    {
+      "id": "si-cest-que",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-cest-parce-que",
+      "claim": "Si …, c'est que / c'est parce que … 用于解释已发生现象的原因，读到能认。",
+      "cue": "常用来解释已发生现象的原因",
+      "examples": ["{k:Si} le musée {v:ferme} tôt, {c:c'est que} les travaux {v:continuent}."],
+      "drills": [{ "s": "Si elle hésite encore, c'est qu'elle attend la réponse de la banque." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "解释性 Si …, c'est que", "status": "unchecked" }],
+      "from": ["O-02"]
+    },
+    {
+      "id": "label-cest-de-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-label-cest",
+      "claim": "评价开头句 L'important / L'essentiel, c'est de + 不定式中的介词 de 不能省略。",
+      "cue": "不能省略",
+      "examples": ["L'essentiel, {c:c'est} {p:de} {v:garder} son calme."],
+      "drills": [
+        { "s": "Face à ce contretemps, l'important, c'est de garder une méthode claire." },
+        { "s": "L'essentiel, c'est de vérifier chaque chiffre avant l'envoi." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "L'important, c'est de + 不定式", "status": "unchecked" }],
+      "from": ["F-41"]
+    },
+    {
+      "id": "label-cest-que-mood",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mr-label-cest",
+      "claim": "评价、意愿类开头（l'important、l'essentiel、le mieux）+ c'est que 用虚拟式；陈述事实类（le problème、la vérité）+ c'est que 用直陈式。",
+      "cue": "语式随开头名词的语义分工",
+      "examples": [
+        "L'important, {c:c'est que} vous {v:soyez} informé.",
+        "Le problème, {c:c'est que} le budget {v:reste} insuffisant."
+      ],
+      "drills": [
+        { "s": "L'essentiel, c'est que toute l'équipe sache comment réagir en cas de panne." },
+        { "s": "Le problème, c'est que le train a déjà vingt minutes de retard." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "评价开头句 c'est que 从句的语式", "status": "unchecked" }],
+      "from": ["F-41", "O-07"]
+    },
+    {
+      "id": "ce-sont-formal",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "mr-ce-sont-register",
+      "claim": "强调第三人称复数名词或 eux / elles 时，正式书面语推荐 ce sont，日常口语也常说 c'est。",
+      "cue": "正式书面语推荐用",
+      "examples": ["{c:Ce sont} mes parents {c:qui} {v:ont financé} ce voyage."],
+      "drills": [
+        { "s": "Ce sont elles qui ont conçu la maquette finale." },
+        { "s": "Ce sont mes voisines qui m'ont aidé à porter ces cartons." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "第三人称复数前 ce sont 与 c'est 的语体选择", "status": "unchecked" }],
+      "from": ["F-38"],
+      "cross": {
+        "topic": "cest-ce-sont-plural",
+        "owner": { "point": "cest-ilest", "rule": "ci-cest-det-noun" },
+        "peers": [{ "point": "mise-en-relief", "rule": "mr-ce-sont-register" }]
+      }
+    },
+    {
+      "id": "reveal-plural-agreement",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mr-ce-sont-register",
+      "claim": "悬念揭晓句后接复数名词时，ce sont 与 c'est 两种都见，读到能认。",
+      "cue": "接复数名词时，ce sont 和 c'est 两种都见",
+      "examples": ["{c:Ce qui} nous {v:préoccupe}, {c:ce sont} les délais de livraison."],
+      "drills": [{ "s": "Ce qui complique le projet, ce sont les autorisations administratives." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "悬念揭晓句后复数表语的单复数", "status": "unchecked" }],
+      "from": ["F-38"]
+    },
+    {
+      "id": "cest-ainsi-que",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-cest-clause-adv",
+      "claim": "C'est ainsi que / C'est alors que / C'est là que 在书面叙述中强调方式或时间转折，读到能认。",
+      "cue": "书面叙述里常用来强调方式或时间转折",
+      "examples": ["{c:C'est} {k:alors} {c:que} le public {v:a compris} la mise en scène."],
+      "drills": [{ "s": "Il a longtemps observé les artisans locaux : c'est ainsi qu'il a appris les techniques traditionnelles." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "C'est ainsi / alors que 状语强调", "status": "unchecked" }],
+      "from": ["F-43"]
+    },
+    {
+      "id": "written-inversion",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mr-cest-clause-adv",
+      "claim": "C'est ainsi que 等后接短不及物动词与名词主语时常见书面倒装，读到能认。",
+      "cue": "常见主谓简单倒装",
+      "examples": ["{c:C'est} {k:ainsi} {c:qu'}{v:est née} cette revue indépendante."],
+      "drills": [{ "s": "C'est ainsi qu'est apparu un nouveau modèle de coopérative agricole." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est ainsi que 后的名词主语倒装", "status": "unchecked" }],
+      "from": ["F-43"]
+    },
+    {
+      "id": "ce-nest-que-que",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-cest-clause-adv",
+      "claim": "Ce n'est que + 时间 + que 表示「直到……才」，读到能认。",
+      "cue": "直到……才",
+      "examples": ["{c:Ce n'est qu'}en avril {c:que} les résultats {v:ont paru}."],
+      "drills": [{ "s": "Ce n'est qu'en fin de soirée que l'accord a été signé." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce n'est que … que 限制强调", "status": "unchecked" }],
+      "from": ["O-01"]
+    },
+    {
+      "id": "quant-a",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-other-focus",
+      "claim": "quant à（至于）用来转换或对比话题，读到能认。",
+      "cue": "转换或对比话题",
+      "examples": ["{k:Quant à} son frère, il {v:vit} désormais à Nantes."],
+      "drills": [{ "s": "Quant à la seconde proposition, le conseil l'examinera en octobre." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "话题转换标记 quant à", "status": "unchecked" }],
+      "from": ["F-42"]
+    },
+    {
+      "id": "il-ny-a-que-qui",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-other-focus",
+      "claim": "il n'y a que … qui 表示「仅……、就……一个」，读到能认。",
+      "cue": "就……一个",
+      "examples": ["{k:Il n'y a que} Marc {c:qui} {v:connaisse} ce code."],
+      "drills": [{ "s": "Il n'y a que cette salle qui puisse accueillir deux cents personnes." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "限制聚焦句 il n'y a que … qui", "status": "unchecked" }],
+      "from": ["F-42"]
+    },
+    {
+      "id": "meme-seul",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "mr-other-focus",
+      "claim": "重读代词加 -même（本人、亲自）或形容词 seul 起聚焦强调作用，读到能认。",
+      "cue": "亲自、本人",
+      "examples": ["La directrice {c:elle-même} {v:a accueilli} les invités."],
+      "drills": [{ "s": "Le maire lui-même a remis les clés aux nouveaux habitants." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词 -même 与形容词 seul 的聚焦功能", "status": "unchecked" }],
+      "from": ["F-42"]
+    },
+    {
+      "id": "il-y-a-qui-presentative",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mr-other-focus",
+      "claim": "口语常用呈现句 Il y a + 名词 + qui 引出新主语，读到能认。",
+      "cue": "口语还常用呈现句",
+      "examples": ["{k:Il y a} quelqu'un {c:qui} {v:demande} à te voir."],
+      "drills": [{ "s": "Tiens, il y a ton voisin qui t'appelle depuis le balcon." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语呈现句 Il y a … qui", "status": "unchecked" }],
+      "from": ["O-06"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-f",
+      "topic": "ce dont …, c'est (de) + 带限定词名词的强度与范围",
+      "positions": {
+        "fable": "定为 recognize，两种都对",
+        "astra": "同意，但范围限定在该结构",
+        "opus": "同意"
+      },
+      "ruling": "定为 recognize，仅限 ce dont …, c'est (de) + 带限定词名词，两种都对",
+      "reason": "光杆名词前仍须保留 de，带限定词名词时重复或省略 de 均见于规范用法，辨认即可。",
+      "candidates": ["F-27"],
+      "items": ["det-noun-prep-optional"]
+    },
+    {
+      "id": "D-g",
+      "topic": "第三人称复数 ce sont 与 c'est 的层级与强度",
+      "positions": {
+        "fable": "放 detail 层、定为 preferred",
+        "astra": "同意",
+        "opus": "同意"
+      },
+      "ruling": "放 detail / preferred",
+      "reason": "书面正式写作推荐 ce sont，日常口语常说 c'est，属于语体偏好而非硬错。",
+      "candidates": ["F-38"],
+      "items": ["ce-sont-formal"]
+    },
+    {
+      "id": "D-tense-a-cross",
+      "topic": "与 tense-a 既有清单的跨点互链范围",
+      "positions": {
+        "fable": "不写 present 回指",
+        "astra": "确属同一现象就同批补齐",
+        "opus": "present 必须写，另建议补 pc-imparfait 等四处"
+      },
+      "ruling": "补齐 present#subject-agreement 与 pc-imparfait#depuis-imparfait 两处回指",
+      "reason": "C'est moi qui suis 与 ça faisait … que 与既有 tense-a 条目讲同一现象，双向互链更完整。",
+      "candidates": ["F-03", "F-35"],
+      "items": ["qui-verb-person", "duree-past-imparfait"]
+    }
+  ]
+}

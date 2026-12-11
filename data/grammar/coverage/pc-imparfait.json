@@ -1518,7 +1518,20 @@
       ],
       "from": [
         "O-02"
-      ]
+      ],
+      "cross": {
+        "topic": "duree-que-past-frame",
+        "owner": {
+          "point": "mise-en-relief",
+          "rule": "mr-voila-duree"
+        },
+        "peers": [
+          {
+            "point": "pc-imparfait",
+            "rule": "depuis-imparfait"
+          }
+        ]
+      }
     },
     {
       "id": "depuis-imparfait-ongoing-reference",
