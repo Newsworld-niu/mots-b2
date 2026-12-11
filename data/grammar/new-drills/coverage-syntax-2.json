@@ -118,11 +118,11 @@
         "s": "Je m'en souviens très bien : c'est le jour [où] nous avons signé le bail.",
         "z": "我记得很清楚：那就是我们签租约的日子。",
         "x": [
-          ["que", "前面是带冠词的时间先行词 le jour，这里构成普通关系从句，须用 où 而非分裂句的 que"],
-          ["qui", "从句已有主语 nous，不需要主语关系代词 qui"],
-          ["dont", "signer le bail 不带介词 de，不用 dont"]
+          ["quand", "quand 不能作关系代词接在时间先行词 le jour 后面，B2 规范写法用关系代词 où"],
+          ["qui", "从句已有主语 nous，不需要主语关系代词 qui；时间先行词 le jour 后 B2 规范写法用 où"],
+          ["dont", "signer le bail 不带介词 de，不用 dont；时间先行词 le jour 后 B2 规范写法用 où"]
         ],
-        "y": "le jour 作先行词引出时间关系从句（不是分裂句），用关系代词 où",
+        "y": "le jour 作带冠词的时间先行词引出普通关系从句（不是分裂句），B2 规范写法用关系代词 où",
         "g": "mr-cest-que"
       },
       {
@@ -552,9 +552,9 @@
         "s": "Le marché des énergies renouvelables croît fortement. → La forte [croissance] de ce marché.",
         "z": "可再生能源市场强劲增长。→ 这一市场的强劲增长。",
         "x": [
-          ["croissement", "不存在该词；croître 派生的阴性名词是 la croissance"],
-          ["croissage", "不存在该词；croître 不用后缀 -age"],
-          ["croiture", "不存在该词；croître 不用后缀 -ure"]
+          ["croissement", "现代法语不用 croissement 表示增长；croître 派生的阴性名词是 la croissance（且 La forte 要求阴性）"],
+          ["croissage", "现代法语不用 croissage 表示增长；croître 不用后缀 -age（且 La forte 要求阴性）"],
+          ["croiture", "现代法语不用 croiture 表示增长；croître 不用后缀 -ure，对应阴性名词是 la croissance"]
         ],
         "y": "动词 croître 加后缀 -ance 构成阴性名词 → croissance",
         "g": "nom-verb-suffixes-more"
@@ -563,9 +563,9 @@
         "s": "Le magasin livre les commandes sous quarante-huit heures. → La [livraison] des commandes sous quarante-huit heures.",
         "z": "商店在四十八小时内送达订单。→ 订单在四十八小时内的配送。",
         "x": [
-          ["livrage", "不存在该词；livrer 派生的阴性名词用后缀 -aison，写作 la livraison"],
-          ["livrement", "不存在该词；livrer 不加 -ment"],
-          ["livration", "不存在该词；livrer 不用 -ation"]
+          ["livrage", "现代标准法语不用 livrage 表示配送；livrer 派生的阴性名词用后缀 -aison，写作 la livraison（且 La 要求阴性）"],
+          ["livrement", "现代标准法语不用 livrement 表示配送；livrer 不加 -ment，对应阴性名词是 la livraison"],
+          ["livration", "现代标准法语不用 livration 表示配送；livrer 不用 -ation，对应阴性名词是 la livraison"]
         ],
         "y": "动词 livrer 加后缀 -aison 构成阴性名词 → livraison",
         "g": "nom-verb-suffixes-more"
@@ -575,8 +575,8 @@
         "z": "在这所学校里，人们通过实践工坊传授知识。",
         "x": [
           ["la savoir", "动词不定式直接转作名词时为阳性，定冠词须用 le"],
-          ["la savance", "不存在该词；savoir 表「知识」直接用阳性不定式名词 le savoir"],
-          ["le savoiement", "不存在该词；savoir 不加 -ment"]
+          ["la savance", "现代标准法语不用 savance；savoir 表「知识」直接用阳性不定式名词 le savoir"],
+          ["le savoiement", "现代标准法语不用 savoiement；savoir 不加 -ment，直接用阳性不定式名词 le savoir"]
         ],
         "y": "不定式 savoir 直接转作名词为阳性 → le savoir",
         "g": "nom-verb-suffixes-more"
@@ -679,8 +679,7 @@
         "a": [
           "Nous regrettons son départ précoce.",
           "Nous regrettons son départ si précoce.",
-          "Nous regrettons son départ prématuré.",
-          "Nous regrettons son départ si tôt."
+          "Nous regrettons son départ prématuré."
         ],
         "z": "我们对他这么早离开感到遗憾。",
         "y": "去连词 que，主语 il 变主有词 son，动词 partir 变名词 départ，副词短语 si tôt 随动词名词化改为形容词 précoce（或 si précoce / prématuré）→ Nous regrettons son départ précoce.",
@@ -1128,9 +1127,9 @@
         "s": "Il a quitté l'entreprise [il y a] cinq ans, et il dirige aujourd'hui son propre atelier.",
         "z": "他五年前离开了公司，如今经营着自己的工作室。",
         "x": [
-          ["il y a que", "表示「五年前」用 il y a + 时长（不带 que），加 que 则变成持续至今"],
-          ["pendant", "pendant cinq ans 表示持续了五年，不能表示动作发生在「五年前」"],
-          ["dans", "dans cinq ans 表示「五年后」，与复合过去时 a quitté 冲突"]
+          ["il y a que", "表示「五年前」用 il y a + 时长（不带 que）；表持续至今的 il y a … que 须把时长放在 il y a 与 que 之间，不能写成 il y a que cinq ans"],
+          ["il y a eu", "il y a + 时长表「多久以前」固定用现在时 il y a，不能随过去动作改成复合过去时 il y a eu"],
+          ["dans", "dans cinq ans 表示「五年后」，与复合过去时 a quitté 及 aujourd'hui 冲突"]
         ],
         "y": "il y a + 时长（不带 que）表示「多久以前」，区别于 il y a … que（持续至今）→ il y a",
         "g": "imp-il-y-a-forms"
@@ -1170,11 +1169,11 @@
         "s": "Regarde ta montre : [il est] déjà huit heures.",
         "z": "看看你的表：已经八点了。",
         "x": [
-          ["c'est", "报钟点固定用无人称 il est + 几点，不用 c'est"],
-          ["il fait", "报钟点用 il est，不用表示天气的 il fait"],
-          ["il a", "报钟点用动词 être（il est），不用 avoir"]
+          ["ils sont", "规范语报钟点用单数无人称主语 il est，即使后面是复数 huit heures 也不改用复数 ils sont"],
+          ["il fait", "规范语报钟点用 il est，不用表示天气或天色的 il fait"],
+          ["il a", "规范语报钟点用动词 être（il est），不用 avoir"]
         ],
-        "y": "报钟点固定用无人称主语 il + être → il est",
+        "y": "规范语报钟点用单数无人称主语 il + être（不随复数 heures 变复数）→ il est",
         "g": "imp-weather-time-ilya"
       },
       {
@@ -1190,10 +1189,10 @@
       },
       {
         "k": "f",
-        "s": "Dépêche-toi, {c'est} déjà midi moins le quart !",
+        "s": "Dépêche-toi, {ils sont} déjà neuf heures moins le quart !",
         "r": ["il est"],
-        "z": "快点，已经十一点四十五了！",
-        "y": "报钟点必须用无人称结构 il est，不能用 c'est → 改为 il est",
+        "z": "快点，已经八点四十五了！",
+        "y": "规范语报钟点用单数无人称结构 il est，不能随复数 heures 改成 ils sont → 改为 il est",
         "g": "imp-weather-time-ilya"
       },
       {
@@ -1217,9 +1216,9 @@
       },
       {
         "k": "f",
-        "s": "Nous savons toutes les démarches qu'il a {fallu} pour obtenir cette subvention.",
+        "s": "Nous connaissons toutes les démarches qu'il a {fallu} pour obtenir cette subvention.",
         "r": [],
-        "z": "我们知道拿到这笔补贴经历了多少手续。",
+        "z": "我们了解拿到这笔补贴经历了多少手续。",
         "y": "关系从句里无人称动词 falloir 的过去分词不随阴性复数 les démarches 配合，保持 fallu，读到能认；原句正确",
         "g": "imp-rel-pp-invar"
       },
@@ -1429,9 +1428,9 @@
       {
         "k": "f",
         "s": "Cette valise ? Je {lui ai vu la} porter jusqu'au taxi.",
-        "r": ["l'ai vu la", "l'ai vue la"],
+        "r": ["l'ai vu la", "l'ai vue la", "la lui ai vu"],
         "z": "这个行李箱？我看见他把它拎到出租车旁。",
-        "y": "宾语代词 la 留在不定式 porter 前时，施事须用直宾 l'，不能写成间接宾语 lui → 改为 l'ai vu la（指代女性可写 l'ai vue la）",
+        "y": "宾语代词 la 留在不定式 porter 前时，施事须用直宾 l'，不能写成间接宾语 lui → 改为 l'ai vu la（指代女性可写 l'ai vue la）；书面语也可将双代词一并前置，写作 la lui ai vu（此时 la 为受事，vu 不配合）",
         "g": "caus-laisser-percep-order"
       },
       {
@@ -1454,7 +1453,7 @@
         "k": "f",
         "s": "Nous les avons vus {qui descendaient} l'escalier quatre à quatre.",
         "r": [],
-        "z": "我们看见他们一步两三级地跑下楼梯。",
+        "z": "我们看见他们飞奔下楼。",
         "y": "感官动词后可直接接 qui 引导的关系从句强调正在进行的动作，读到能认；原句正确",
         "g": "caus-laisser-percep-order"
       },
@@ -1505,7 +1504,7 @@
         "s": "La chaleur étouffante a {fait s'évanouir} un coureur près de l'arrivée.",
         "r": [],
         "z": "闷热的天气让一名跑者在终点附近晕倒了。",
-        "y": "s'évanouir 这类本质代词式动词在 faire 后保留或省略 se 的写法都见，读到能认；原句正确",
+        "y": "s'évanouir、s'enfuir 等本质代词式动词在 faire 后当代规范写法保留 se，自己写时保留；省 se 的写法（如 faire évanouir、faire enfuir）见于较早或文学语体，读到能认（faire souvenir qqn de qqch 属具体动词的较正式/书面习用形式）；原句正确",
         "g": "caus-pronominal-drop-se"
       },
       {

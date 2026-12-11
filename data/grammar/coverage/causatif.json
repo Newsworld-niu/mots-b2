@@ -621,7 +621,7 @@
       "kind": "boundary",
       "strength": "recognize",
       "rule": "caus-pronominal-drop-se",
-      "claim": "s'évanouir、s'enfuir、se souvenir 等本质代词式动词在 faire 后保留或省略 se 的写法都见，读到能认。",
+      "claim": "本质代词式动词（s'évanouir、s'enfuir 等）在 faire 后当代规范写法保留 se，自己写时保留；省 se 的写法（如 faire évanouir、faire enfuir）见于较早或文学语体，读到能认；faire souvenir qqn de qqch 属具体动词的较正式或书面习用形式，读到能认。",
       "cue": "本质代词式动词",
       "examples": ["La chaleur a {v:fait s'évanouir} deux spectateurs."],
       "drills": [{ "s": "La chaleur étouffante a fait s'évanouir un coureur près de l'arrivée." }],
@@ -689,8 +689,8 @@
         "astra": "同意；同时不要把 se souvenir 列为可直接省 se 的例子",
         "opus": "同意"
       },
-      "ruling": "去掉 *faire s'asseoir，省 se 定为 preferred，将 se souvenir 移出省 se 例词并归入本质代词式边界",
-      "reason": "保留 se 在当代法语中可见，不能标为硬错；本质代词式动词留省 se 都见，应与常规搭配分开说明。",
+      "ruling": "去掉 *faire s'asseoir，省 se 定为 preferred；本质代词式动词（s'évanouir、s'enfuir 等）注明当代规范保留 se、省 se 见于较早或文学语体，将 faire souvenir qqn de qqch 单列为具体动词的较正式/书面习用形式",
+      "reason": "保留 se 在当代法语中可见，不能标为硬错；本质代词式动词（s'évanouir、s'enfuir 等）在 faire 后当代规范写法保留 se，省 se 见于较早或文学语体，而 faire souvenir qqn de qqch 属具体动词的较正式或书面习用形式，不应合并为整类泛称留省都见。",
       "candidates": ["F-32", "F-33", "A-06"],
       "items": ["drop-se-preferred", "essential-pronominal-se"]
     },

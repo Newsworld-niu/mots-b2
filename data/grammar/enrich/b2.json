@@ -11395,9 +11395,9 @@
               "il me semble que 变为否定 → 改用虚拟式 puisse"
             ],
             [
-              "{k:Il semble évident que} le marché {v:évolue}, mais {k:il semble nécessaire qu'}on {v:agisse}.",
-              "市场显然在变化，而看来必须采取行动。",
-              "il semble + 形容词 + que 的语式由形容词决定：évident 直陈、nécessaire 虚拟"
+              "{k:Il semble évident que} le marché {v:va évoluer}, mais {k:il semble nécessaire qu'}on {v:agisse}.",
+              "市场显然将会发生变化，而看来必须采取行动。",
+              "il semble + 形容词 + que 的语式由形容词决定：évident 后用直陈式 va évoluer，nécessaire 后用虚拟式 agisse"
             ]
           ]
         },
@@ -11474,9 +11474,9 @@
           ],
           "ex": [
             [
-              "{k:Il y avait} beaucoup de monde devant le théâtre.",
-              "剧院门口当时有很多人。",
-              "后接复数含义或复数名词，动词仍保持三单 avait"
+              "{k:Il y avait} plusieurs spectateurs devant le théâtre.",
+              "剧院门口当时有好几位观众。",
+              "后接复数名词 plusieurs spectateurs，动词仍保持三单 avait"
             ],
             [
               "Demain, {k:il y aura} du vent, et je crains {k:qu'il y ait} un orage.",
@@ -11523,10 +11523,10 @@
           "tier": "advanced",
           "group": "il y a、il arrive 与天气钟点",
           "h": "天气与钟点：il pleut、il est midi",
-          "text": "描述天气和报钟点时，法语固定使用无人称形式主语 {c:il}（不用 c'est，也不用复数）：天气常用无人称动词（il {v:pleut}、il {v:neige}、il {v:gèle}）或 il {v:fait} + 形容词（il fait beau / froid / chaud / frais）；报钟点用 {k:il est} + 几点（il est midi、il est huit heures、il est tard）。",
+          "text": "描述天气和报钟点时，法语规范语使用无人称形式主语 {c:il}（不用复数，也不用天气动词 il fait 报钟点）：天气常用无人称动词（il {v:pleut}、il {v:neige}、il {v:gèle}）或 il {v:fait} + 形容词（il fait beau / froid / chaud / frais）；规范语报钟点用 {k:il est} + 几点（il est midi、il est huit heures、il est tard），口语偶闻 c'est midi，读到能认。",
           "formula": [
             "天气：{k:il} {v:pleut} / {v:neige} / {v:gèle} · {k:il fait} beau / froid / frais",
-            "钟点：{k:il est} midi / minuit / huit heures（不用 c'est）"
+            "钟点：规范语用 {k:il est} midi / minuit / huit heures（口语偶闻 c'est midi，读到能认）"
           ],
           "ex": [
             [
@@ -11537,7 +11537,7 @@
             [
               "Dépêchons-nous, {k:il est} déjà midi et demi.",
               "快点，已经十二点半。",
-              "报钟点用无人称 il est，不用 c'est"
+              "规范语报钟点用无人称 il est；口语偶闻 c'est midi，读到能认"
             ]
           ]
         },
@@ -11946,10 +11946,10 @@
         { "match": "Quand je travaille tard, il m'arrive d'oublier l'heure du dîner.", "g": "imp-il-arrive" },
         { "match": "Regarde ta montre : il est déjà huit heures.", "g": "imp-weather-time-ilya" },
         { "match": "En hiver dans cette vallée, il neige souvent dès novembre.", "g": "imp-weather-time-ilya" },
-        { "match": "Dépêche-toi, c'est déjà midi moins le quart !", "g": "imp-weather-time-ilya" },
+        { "match": "Dépêche-toi, ils sont déjà neuf heures moins le quart !", "g": "imp-weather-time-ilya" },
         { "match": "Personne n'oubliera les efforts qu'il a fallu pour rénover ce théâtre.", "g": "imp-rel-pp-invar" },
         { "match": "Les grandes chaleurs qu'il a fait cet été ont éprouvé les vergers.", "g": "imp-rel-pp-invar" },
-        { "match": "Nous savons toutes les démarches qu'il a fallu pour obtenir cette subvention.", "g": "imp-rel-pp-invar" },
+        { "match": "Nous connaissons toutes les démarches qu'il a fallu pour obtenir cette subvention.", "g": "imp-rel-pp-invar" },
         { "match": "Dans une synthèse formelle, il convient de rappeler les limites de cette enquête.", "g": "imp-formal-essays" },
         { "match": "Rendez-vous jeudi à dix heures : ça me convient très bien.", "g": "imp-formal-essays" },
         { "match": "Il semblerait que la nouvelle ligne de bus soit mise en service dès septembre.", "g": "imp-formal-essays" },
@@ -15280,10 +15280,10 @@
           "tier": "detail",
           "group": "特殊使役与习语",
           "h": "代词式不定式在 faire 后常省 se",
-          "text": "在 {v:faire} 后面，asseoir、taire、lever、coucher 这类常见搭配推荐省去 se（faire asseoir、faire taire、faire lever），保留 se 的写法也见于当代用法，读到能认。\n在 {v:laisser} 后面，代词式不定式常保留 se（laisser les enfants se reposer），读到能认。至于 s'évanouir、s'enfuir、se souvenir 这类本质代词式动词，在 faire 后保留或省略 se 的写法都见，读到能认，自己写时可以换一种说法。",
+          "text": "在 {v:faire} 后面，asseoir、taire、lever、coucher 这类常见搭配推荐省去 se（faire asseoir、faire taire、faire lever），保留 se 的写法也见于当代用法，读到能认。\n在 {v:laisser} 后面，代词式不定式常保留 se（laisser les enfants se reposer），读到能认。本质代词式动词（s'évanouir、s'enfuir 等）在 faire 后当代规范写法保留 se，自己写时保留；省 se 的写法（如 faire évanouir、faire enfuir）见于较早或文学语体，读到能认。另外，faire souvenir qqn de qqch 属具体动词的较正式或书面习用形式（日常多用 rappeler qqch à qqn），读到能认。",
           "formula": [
             "{v:faire} + asseoir / taire / lever / coucher（推荐省 se，保留 se 亦见，读到能认）",
-            "{v:laisser} + 施事 + {c:se} + 不定式（常保留 se）· 本质代词式动词（s'évanouir 等）留省都见"
+            "{v:laisser} + 施事 + {c:se} + 不定式（常保留 se）· 本质代词式动词（s'évanouir、s'enfuir 等）当代规范保留 se（省 se 见较早或文学语体）· faire souvenir qqn de qqch（较正式/书面习用，读到能认）"
           ],
           "ex": [
             [
@@ -15304,7 +15304,7 @@
             [
               "La chaleur a {v:fait s'évanouir} deux spectateurs.",
               "酷热使两名观众晕倒了。",
-              "本质代词式动词 s'évanouir 在 faire 后留省 se 都见，读到能认"
+              "本质代词式动词 s'évanouir 在 faire 后当代规范写法保留 se；省 se 的写法见于较早或文学语体，读到能认"
             ]
           ]
         },

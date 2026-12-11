@@ -807,7 +807,7 @@
       "claim": "il semble + 形容词 + que 的语式看后面的形容词：表确定（évident）接直陈式，表必要或评价（nécessaire）接虚拟式。",
       "cue": "从句语式看后面的形容词",
       "examples": [
-        "{k:Il semble évident que} le marché {v:évolue}, mais {k:il semble nécessaire qu'}on {v:agisse}."
+        "{k:Il semble évident que} le marché {v:va évoluer}, mais {k:il semble nécessaire qu'}on {v:agisse}."
       ],
       "drills": [
         { "s": "Après cet audit, il semble évident que la procédure doit être simplifiée." },
@@ -951,7 +951,7 @@
       "cue": "动词都保持第三人称单数",
       "wrong": ["Il y avaient beaucoup de candidats."],
       "examples": [
-        "{k:Il y avait} beaucoup de monde devant le théâtre."
+        "{k:Il y avait} plusieurs spectateurs devant le théâtre."
       ],
       "drills": [
         { "s": "À l'ouverture du salon, il y avaient déjà plus de trois cents visiteurs." }
@@ -1065,8 +1065,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "imp-weather-time-ilya",
-      "claim": "描述天气和报钟点固定使用无人称主语 il（il pleut、il neige、il fait froid、il est midi），不用 c'est。",
-      "cue": "描述天气和报钟点时，法语固定使用无人称形式主语",
+      "claim": "描述天气使用无人称主语 il（il pleut、il neige、il fait froid）；规范语报钟点用 il est（il est midi、il est huit heures），不用复数或 il fait；口语偶闻 c'est midi，读到能认。",
+      "cue": "描述天气和报钟点时，法语规范语使用无人称形式主语",
       "examples": [
         "{k:Il} {v:pleut} depuis ce matin et {k:il} {v:fait} plutôt frais.",
         "Dépêchons-nous, {k:il est} déjà midi et demi."
@@ -1074,7 +1074,7 @@
       "drills": [
         { "s": "Regarde ta montre : il est déjà huit heures." },
         { "s": "En hiver dans cette vallée, il neige souvent dès novembre." },
-        { "s": "Dépêche-toi, c'est déjà midi moins le quart !" }
+        { "s": "Dépêche-toi, ils sont déjà neuf heures moins le quart !" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "天气与报时的无人称主语 il", "status": "unchecked" }
@@ -1095,7 +1095,7 @@
       "drills": [
         { "s": "Personne n'oubliera les efforts qu'il a fallu pour rénover ce théâtre." },
         { "s": "Les grandes chaleurs qu'il a fait cet été ont éprouvé les vergers." },
-        { "s": "Nous savons toutes les démarches qu'il a fallu pour obtenir cette subvention." }
+        { "s": "Nous connaissons toutes les démarches qu'il a fallu pour obtenir cette subvention." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称动词过去分词遇前置 que 不配合", "status": "unchecked" }
