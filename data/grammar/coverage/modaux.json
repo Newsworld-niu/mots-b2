@@ -1059,7 +1059,7 @@
         "Il n'a pas voulu signer le contrat, alors que sa collègue n'a pas pu venir à temps."
       ],
       "drills": [
-        { "s": "Elle n'a pas voulu accepter l'offre, même si les conditions lui convenaient." },
+        { "s": "Les conditions lui convenaient et rien ne l'empêchait d'accepter l'offre, mais elle n'a pas voulu signer." },
         { "s": "Il n'a pas voulu signer le document parce qu'il contestait cette clause." }
       ],
       "refs": [

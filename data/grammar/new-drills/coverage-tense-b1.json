@@ -146,7 +146,7 @@
         "x": [
           ["baisserait", "même si 引导条件让步从句时，后面不用条件式"],
           ["baisse", "主句是条件式 resterait，même si 从句要配未完成过去时"],
-          ["baissera", "même si 后不用简单将来时，且主句是条件式"]
+          ["baissera", "条件让步连词 même si 后不用简单将来时，且主句是条件式 resterait"]
         ],
         "h": "baisser",
         "z": "就算房租稍微降一点，这套公寓对我们来说还是太贵。",
@@ -283,7 +283,7 @@
         "k": "f",
         "s": "En partant trente minutes plus tôt, nous {éviterions} tous les bouchons.",
         "r": [],
-        "h": "辨认副动词作隐含条件时主句的条件式：划线部分对吗？有错就改正",
+        "h": "副动词作隐含条件，判断主句划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "要是早三十分钟出发，我们就能避开所有堵车。",
         "y": "句首副动词 En partant… 相当于 si nous partions…，是隐含条件，主句用条件式 éviterions，原句正确。",
         "g": "cond-without-si"
@@ -322,7 +322,7 @@
         "k": "f",
         "s": "À l'oral, un ami te dit : « Prends un pull au cas où il {fait} frais ce soir. »",
         "r": [],
-        "h": "在口语语境中辨认该用法：划线部分在口语里可接受吗？有错就改正",
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
         "z": "口语中朋友对你说：带件毛衣吧，万一今晚凉呢。",
         "y": "规范书面语与考试要求 au cas où 后用条件式（ferait），但口语里也听得到直陈式，在口语语境下读到能认即可，原句正确。",
         "g": "cond-au-cas-ou"
@@ -383,15 +383,15 @@
         "g": "si-suggest"
       },
       {
-        "s": "Hier, Paul a annoncé qu'il [partirait] à Montréal le mois suivant.",
+        "s": "En mars 2019, Paul a annoncé qu'il [partirait] à Montréal le mois suivant.",
         "x": [
-          ["partira", "主句是过去时 a annoncé，且时间词已转为 le mois suivant，从句须用过去将来时"],
+          ["partira", "出发时间（2019 年 4 月）在说话此刻早已过去，不能像仍属将来的事件那样保留简单将来时，须用过去将来时 partirait"],
           ["parte", "虚拟式；肯定的 annoncer que 不接虚拟式"],
           ["est parti", "复合过去时表已经离开，与 le mois suivant 的将来视角矛盾"]
         ],
         "h": "partir（过去视角下的将来）",
-        "z": "昨天保罗宣布他下个月会去蒙特利尔。",
-        "y": "主句为过去时，从句表达当时看向之后的将来，用条件式现在时 partirait。",
+        "z": "2019 年 3 月，保罗宣布他次月会去蒙特利尔。",
+        "y": "2019 年 3 月宣布的「次月出发」在说话此刻也已过去，从过去视角看当时之后的将来用条件式现在时 partirait。",
         "g": "cond-future-in-past"
       },
       {
@@ -423,7 +423,7 @@
       {
         "s": "Je pensais vraiment que tu [accepterais] leur proposition dès le lendemain.",
         "x": [
-          ["accepteras", "主句是过去时 je pensais，且 dès le lendemain 属过去视角，不用简单将来时"],
+          ["accepteras", "dès le lendemain 指向过去视角下的次日（非说话此刻之后的将来），主句为过去时 je pensais，从句用条件式现在时 accepterais"],
           ["aies accepté", "虚拟式过去时；肯定的 penser que 不接虚拟式"],
           ["acceptes", "直陈式现在时与主句过去时 pensais 及 le lendemain 不匹配"]
         ],
@@ -460,7 +460,7 @@
           ["irait", "On dirait 本身已是条件式，que 从句接直陈式 va"],
           ["allait", "这里说的是眼前的天气迹象，不用未完成过去时"]
         ],
-        "h": "aller（On dirait que 接直陈式）",
+        "h": "aller（根据眼前迹象作直觉判断）",
         "z": "看样子随时都要下雨了。",
         "y": "固定表达 On dirait que 后面接直陈式 → il va pleuvoir。",
         "g": "cond-on-dirait"
@@ -469,7 +469,7 @@
         "k": "f",
         "s": "Selon un quotidien local, la ligne de tramway {ouvrirait} dès septembre.",
         "r": [],
-        "h": "辨认新闻中表未证实消息的条件式：划线部分对吗？有错就改正",
+        "h": "新闻报道尚未证实的消息，判断划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "据一家当地日报报道，这条有轨电车线路可能从九月起开通。",
         "y": "新闻报道尚未核实的消息时常用条件式现在时 ouvrirait 标示不担保，原句正确。",
         "g": "cond-reading-uses"
@@ -478,7 +478,7 @@
         "k": "f",
         "s": "Dans notre jeu, tu {serais} le capitaine du navire et moi, le navigateur.",
         "r": [],
-        "h": "辨认游戏设定中的条件式：划线部分对吗？有错就改正",
+        "h": "游戏角色设定语境下，判断划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "在我们的游戏里，你当船长，我当领航员。",
         "y": "儿童游戏分配角色常用条件式现在时（Tu serais…）设定假想身份，原句正确。",
         "g": "cond-reading-uses"
@@ -511,7 +511,7 @@
         "k": "f",
         "s": "Tu {pourrais} au moins ranger la table avant de partir !",
         "r": [],
-        "h": "辨认口语表达责备的条件式：划线部分对吗？有错就改正",
+        "h": "口语中带抱怨地责备对方，判断划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "你走之前好歹把桌子收拾一下吧！",
         "y": "Tu pourrais au moins… ! 用条件式委婉或带抱怨地责备对方，原句正确。",
         "g": "cond-reading-uses"
@@ -522,7 +522,7 @@
         "k": "f",
         "s": "Selon la presse, les deux groupes {seraient en train de} négocier une fusion.",
         "r": [],
-        "h": "辨认未证实的正在进行动作：划线部分对吗？有错就改正",
+        "h": "媒体报道尚未证实、正在进行的动态，判断划线部分是否合适：划线部分对吗？有错就改正",
         "z": "据媒体报道，这两家集团据称正在洽谈合并。",
         "y": "serait / seraient en train de + 不定式用来表示「据称正在进行」，原句正确。",
         "g": "incertain-pres"
@@ -530,11 +530,11 @@
       {
         "s": "D'après la police, le suspect, dont l'identité reste à confirmer, [aurait] environ quarante-cinq ans.",
         "x": [
-          ["a", "句中说明身份尚待核实，直陈式会把年龄当作已确认事实"],
-          ["avait", "未完成过去时用于过去背景，不用于当前尚未证实的年龄估计"],
-          ["ait", "虚拟式不能单独用于陈述主句"]
+          ["serait", "法语表达年龄用 avoir（aurait quarante-cinq ans），不用 être（用 être 须加 âgé de）"],
+          ["avoirait", "avoir 的条件式词干是不规则的 aur-，不能直接从不定式拼成 *avoirait"],
+          ["ait", "虚拟式不能单独用于陈述主句；报道未核实年龄估计用条件式现在时 aurait"]
         ],
-        "h": "avoir（尚未核实的年龄估计）",
+        "h": "新闻里尚未核实的年龄估计",
         "z": "据警方称，这名身份尚待核实的嫌疑人大约四十五岁。",
         "y": "新闻里估计尚未核实的年龄或数量时，用条件式现在时 aurait。",
         "g": "incertain-pres"
@@ -697,7 +697,7 @@
         "k": "f",
         "s": "Dans un article de presse : « On dit que la réalisatrice {préparerait} un nouveau film. »",
         "r": [],
-        "h": "在新闻语境下辨认该用法：划线部分可接受吗？有错就改正",
+        "h": "按新闻报道语境判断：划线部分可接受吗？有错就改正",
         "z": "一篇新闻报道中写道：“据说这位女导演正在筹备一部新电影。”",
         "y": "规范写作里肯定 on dit que 常接直陈式，但新闻与口语中也偶见条件式加强保留，读到能认即可，原句正确。",
         "g": "incertain-il-parait"
@@ -718,7 +718,7 @@
         "k": "f",
         "s": "« {Il paraîtrait} que l'exposition sera prolongée d'un mois. »",
         "r": [],
-        "h": "辨认更弱的传闻表达：划线部分对吗？有错就改正",
+        "h": "说话人想表达比 il paraît que 更弱的传闻语气，判断划线部分是否合适：划线部分对吗？有错就改正",
         "z": "“听传闻说，这场展览会延长一个月。”",
         "y": "把主句改为条件式 il paraîtrait que 可表达比 il paraît que 更弱的传闻语气，原句正确。",
         "g": "incertain-il-parait"
@@ -796,7 +796,7 @@
         "k": "f",
         "s": "L'auteur {présumé} du vol a été entendu par les enquêteurs ce matin.",
         "r": [],
-        "h": "辨认新闻中表示尚未定罪或保留的词汇：划线部分对吗？有错就改正",
+        "h": "司法报道中涉案人尚未定罪，判断划线用词是否合适：划线部分对吗？有错就改正",
         "z": "这起盗窃案的嫌疑人今天上午接受了调查人员的问询。",
         "y": "新闻里除条件式外，还常用 présumé、soi-disant、prétendre que 等词汇标示保留态度，原句正确。",
         "g": "incertain-sources"
@@ -817,7 +817,7 @@
         "k": "f",
         "s": "Il y {aurait}, selon moi, une contradiction dans ce raisonnement.",
         "r": [],
-        "h": "辨认议论文中缓和论断的条件式：划线部分对吗？有错就改正",
+        "h": "议论文中想缓和个人论断的语气，判断划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "在我看来，这一推理中或许存在一处矛盾。",
         "y": "议论文常用 Il y aurait, selon moi, … 缓和个人论断，使表达更克制客观，原句正确。",
         "g": "incertain-hedging"
@@ -838,7 +838,7 @@
         "k": "f",
         "s": "Titre de journal : « Le musée du Louvre {préparerait} une exposition inédite. »",
         "r": [],
-        "h": "辨认新闻标题省略来源的条件式：划线部分对吗？有错就改正",
+        "h": "新闻标题未写明消息来源，判断划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "报纸标题：“卢浮宫博物馆据称正在筹备一场前所未有的展览。”",
         "y": "新闻标题常省略 selon / d'après 等来源短语，直接用条件式标示消息尚未证实，原句正确。",
         "g": "incertain-questions-titles"
@@ -847,7 +847,7 @@
         "k": "f",
         "s": "En une du journal : « Le témoin {aurait-il} caché une partie de la vérité ? »",
         "r": [],
-        "h": "辨认报刊里表质疑或推测的条件式倒装问句：划线部分对吗？有错就改正",
+        "h": "报刊头版提出质疑或推测，判断划线问句形式是否合适：划线部分对吗？有错就改正",
         "z": "报纸头版：“证人是否隐瞒了部分真相？”",
         "y": "条件式倒装问句常用于提出质疑或谨慎推测，不一定是在转述他人说法，原句正确。",
         "g": "incertain-questions-titles"
@@ -903,7 +903,7 @@
         "k": "f",
         "s": "« {Soyez} prudents en rentrant, la chaussée est glissante ! »",
         "r": [],
-        "h": "辨认与虚拟式同形的命令式：划线部分对吗？有错就改正",
+        "h": "向听话人发出叮嘱（命令式），判断划线动词的形式是否合适：划线部分对吗？有错就改正",
         "z": "“回去路上小心点，路面很滑！”",
         "y": "être 的命令式 sois / soyons / soyez 与虚拟式同形，独立祈使句里不带 que，原句正确。",
         "g": "subj-etre-avoir"
@@ -962,7 +962,7 @@
         "k": "f",
         "s": "Le directeur a dit aux employés qu'ils {fassent} preuve de discrétion.",
         "r": [],
-        "h": "辨认表命令的 dire que 接虚拟式：划线部分对吗？有错就改正",
+        "h": "此处 dire que 表达命令和要求，判断从句划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "经理吩咐员工们要谨言慎行。",
         "y": "dire que / écrire que 表达命令或要求而非转述事实时，从句接虚拟式 fassent，原句正确。",
         "g": "subj-triggers-verbs"
@@ -1119,7 +1119,7 @@
         "k": "f",
         "s": "Il faut que nous {riions} un peu pour détendre l'atmosphère.",
         "r": [],
-        "h": "辨认 rire 在 nous 上的双 i 拼写：划线部分对吗？有错就改正",
+        "h": "判断动词 rire 在 nous 虚拟式里的划线拼写是否正确：划线部分对吗？有错就改正",
         "z": "我们得笑一笑来缓和气氛。",
         "y": "rire 词干以 i 结尾，虚拟式 nous 形式保留两个 i（que nous riions），原句正确。",
         "g": "subj-ier-yer"
@@ -1140,7 +1140,7 @@
         "k": "f",
         "s": "Je doute que ce voyage {vaille} vraiment un tel détour.",
         "r": [],
-        "h": "辨认 valoir 的虚拟式形式：划线部分对吗？有错就改正",
+        "h": "判断动词 valoir 在 douter que 后的划线形式是否正确：划线部分对吗？有错就改正",
         "z": "我怀疑这趟旅行是否真值得绕这么大个弯。",
         "y": "valoir 的虚拟式为双词干不规则（qu'il vaille / que nous valions），原句正确。",
         "g": "subj-impersonal-irreg"
@@ -1169,11 +1169,11 @@
       {
         "s": "Il est probable que le train [aura] dix minutes de retard.",
         "x": [
-          ["ait", "il est probable que 表示大概率属实，规范接直陈式，不接虚拟式"],
+          ["ait", "肯定句的 il est probable que 表示大概率属实，按规范接直陈式"],
           ["avait", "未完成过去时不符指向将来的晚点预计"],
           ["eût", "文学虚拟式未完成过去时不用于肯定 il est probable que 后"]
         ],
-        "h": "avoir（il est probable que 接直陈式，指将来）",
+        "h": "avoir（il est probable que 后的语式，指将来）",
         "z": "火车很可能会晚点十分钟。",
         "y": "il est probable que 偏向大概率属实，规范接直陈式（此处指将来用 aura），对比接虚拟式的 il est possible que。",
         "g": "subj-triggers-doubt"
@@ -1191,7 +1191,7 @@
         "k": "f",
         "s": "Je me doute bien qu'il {a} déjà pris sa décision.",
         "r": [],
-        "h": "辨认代词式 se douter que 的语式：划线部分对吗？有错就改正",
+        "h": "判断代词式 se douter que 后从句划线动词的语式是否正确：划线部分对吗？有错就改正",
         "z": "我料到他肯定已经做出决定了。",
         "y": "se douter que 意思是「料到、猜到」，与表示怀疑的 douter que 相反，后接直陈式，原句正确。",
         "g": "subj-triggers-doubt"
@@ -1227,7 +1227,7 @@
         "k": "f",
         "s": "Dans un essai formel : « {Bien que} les délais soient courts, le projet reste viable. »",
         "r": [],
-        "h": "辨认书面规范让步连词：划线部分对吗？有错就改正",
+        "h": "正式书面语表达让步，判断划线连词与后文语式是否匹配：划线部分对吗？有错就改正",
         "z": "正式议论文中：“尽管期限紧迫，该项目仍然可行。”",
         "y": "malgré que 在规范书面语中存在争议，正式写作通常使用 bien que + 虚拟式，原句正确。",
         "g": "subj-conjs"
@@ -1256,7 +1256,7 @@
         "k": "f",
         "s": "Dans une lettre : « Espérons que ce malentendu {soit} vite dissipé ! »",
         "r": [],
-        "h": "辨认 Espérons que 后偶见虚拟式的用法：划线部分可接受吗？有错就改正",
+        "h": "祈使句 Espérons que 后出现划线语式，结合语境判断该用法是否可接受：有错就改正",
         "z": "一封信中写道：“但愿这场误会能尽快消除！”",
         "y": "肯定 espérer que 常规接直陈式，但祈使式 Espérons que 后偶见虚拟式，读到能认即可，原句正确。",
         "g": "subj-vs-esperer-penser"
@@ -1342,7 +1342,7 @@
         "k": "f",
         "s": "Dans un roman du XIXe siècle : « Elle souhaitait qu'il {vînt} lui parler. »",
         "r": [],
-        "h": "辨认文学作品里的虚拟式未完成过去时：划线部分对吗？有错就改正",
+        "h": "按十九世纪文学书面语语境判断：划线动词的形式是否成立？有错就改正",
         "z": "十九世纪小说中：“她希望他能来和她说话。”",
         "y": "qu'il vînt 是文学语体里的虚拟式未完成过去时（venir），现代日常写作多用 vienne，读到能认即可，原句正确。",
         "g": "subj-main-past"
@@ -1375,7 +1375,7 @@
         "k": "f",
         "s": "La directrice tient à ce que chaque service {transmette} son bilan avant vendredi.",
         "r": [],
-        "h": "辨认 tenir à ce que 接虚拟式：划线部分对吗？有错就改正",
+        "h": "判断 tenir à ce que 后从句划线动词的语式是否正确：划线部分对吗？有错就改正",
         "z": "主任坚持要求各部门在周五前提交总结。",
         "y": "tenir à ce que、insister pour que、s'attendre à ce que 均接虚拟式，原句正确。",
         "g": "subj-b2-conjs"
@@ -1384,7 +1384,7 @@
         "k": "f",
         "s": "Cette salle est trop petite pour que tous les invités {puissent} s'asseoir.",
         "r": [],
-        "h": "辨认 trop … pour que 接虚拟式：划线部分对吗？有错就改正",
+        "h": "判断 trop … pour que 后从句划线动词的语式是否正确：划线部分对吗？有错就改正",
         "z": "这个厅太小了，没法让所有宾客都坐下。",
         "y": "trop / assez … pour que 引导结果从句接虚拟式 puissent，原句正确。",
         "g": "subj-b2-conjs"
@@ -1393,7 +1393,7 @@
         "k": "f",
         "s": "Je crains qu'il {ne pleuve} pendant la cérémonie en plein air.",
         "r": [],
-        "h": "辨认书面语赘词 ne（不表否定）：划线部分对吗？有错就改正",
+        "h": "书面语中句意为「我担心会下雨」，判断划线部分的写法是否成立：划线部分对吗？有错就改正",
         "z": "我担心露天仪式期间会下雨。",
         "y": "craindre que 后的单独 ne 是书面赘词（ne explétif），不表否定（表否定须写 ne … pas），原句正确。",
         "g": "subj-b2-conjs"
@@ -1414,7 +1414,7 @@
         "k": "f",
         "s": "C'est le meilleur film que j'{aie} vu cette année.",
         "r": [],
-        "h": "辨认最高级后的关系从句虚拟式：划线部分对吗？有错就改正",
+        "h": "最高级 le meilleur film 后的关系从句中，判断划线动词的语式是否合适：划线部分对吗？有错就改正",
         "z": "这是我今年看过的最好看的电影。",
         "y": "最高级（le meilleur）或 le seul / l'unique 后的关系从句常接虚拟式表达主观评价，原句正确。",
         "g": "subj-relative-superlative"
@@ -1435,7 +1435,7 @@
         "k": "f",
         "s": "{Qu'il entre} tout de suite, le jury l'attend !",
         "r": [],
-        "h": "辨认第三人称祈使句 Que + 虚拟式：划线部分对吗？有错就改正",
+        "h": "表达「让他立刻进来」的第三人称命令或允许，判断划线结构是否成立：划线部分对吗？有错就改正",
         "z": "让他马上进来吧，评审团在等他呢！",
         "y": "独立句用 Que + 第三人称 + 虚拟式 ! 表示命令或允许（「让……进来」），原句正确。",
         "g": "subj-independent"
@@ -1444,7 +1444,7 @@
         "k": "f",
         "s": "{Ainsi soit-il} : nous acceptons la décision du comité.",
         "r": [],
-        "h": "辨认独立句虚拟式固定套语：划线部分对吗？有错就改正",
+        "h": "独立句中表达「就这样吧」的固定套语，判断划线写法是否成立：划线部分对吗？有错就改正",
         "z": "就这样吧：我们接受委员会的决定。",
         "y": "Ainsi soit-il、Vive… !、Soit ! 等属于独立句中的虚拟式固定套语，原句正确。",
         "g": "subj-independent"
@@ -1464,16 +1464,16 @@
       {
         "k": "f",
         "s": "Il est en retard : il {ait} sans doute raté son bus.",
-        "r": ["a"],
+        "r": ["a", "aura", "aurait"],
         "z": "他迟到了：他多半是没赶上公交车。",
-        "y": "sans doute 是副词，不触发虚拟式；陈述推测的事实用直陈式复合过去时 a raté。",
+        "y": "sans doute 是副词，不触发虚拟式；最常用直陈式复合过去时 a raté（表推测也可用先将来时 aura raté 或表保留的条件式 aurait raté）。",
         "g": "subj-triggers-doubt"
       },
       {
         "k": "f",
         "s": "Il faut que je {paye} le loyer avant la fin de la semaine.",
         "r": [],
-        "h": "辨认 payer 的两种写法：划线部分对吗？有错就改正",
+        "h": "判断动词 payer 在单数虚拟式里的划线拼写是否成立：划线部分对吗？有错就改正",
         "z": "我得在这周结束前付房租。",
         "y": "payer 的单数虚拟式 paie、paye 两种写法都可以，原句正确。",
         "g": "subj-ier-yer"
@@ -1482,7 +1482,7 @@
         "k": "f",
         "s": "À l'oral, un collègue dit : « On poursuit {malgré qu'il soit} tard. »",
         "r": [],
-        "h": "辨认口语里的 malgré que：划线部分对吗？有错就改正",
+        "h": "按口语转述语境判断：划线让步结构在口语里是否常见可接受？有错就改正",
         "z": "口语里，一位同事说：“尽管不早了，我们接着干。”",
         "y": "口语里听得到 malgré que + 虚拟式，规范上有争议，正式书面语用 bien que；这里是口语转述，原句可以接受。",
         "g": "subj-conjs"
@@ -1665,7 +1665,7 @@
         "k": "f",
         "s": "C'était la première fois que Claire {avait visité} cette vallée isolée.",
         "r": [],
-        "h": "判断划线时态是否合语法（读到能认）；有错就改正",
+        "h": "判断划线时态在 C'était la première fois que 后是否合语法：划线部分对吗？有错就改正",
         "z": "那是克莱尔第一次游览这座偏僻的山谷。",
         "y": "C'était la première fois que 后常用未完成过去时，也见愈过去时，原句正确。",
         "g": "pqp-before-past"
@@ -1820,15 +1820,15 @@
       },
       {
         "k": "c",
-        "s": "Elle m'a rappelé qu'elle [avait déjà visité] Rome avant notre rencontre.",
+        "s": "Claire m'a dit : « J'avais déjà visité Rome avant notre rencontre. » En discours indirect : Claire m'a rappelé qu'elle [avait déjà visité] Rome avant notre rencontre.",
         "x": [
-          ["visite déjà", "现在时不合过去转述和 avant notre rencontre"],
-          ["visitera déjà", "简单将来时指向将来，与过去语境冲突"],
-          ["visiterait déjà", "条件式现在时表示过去中的将来或假设，不表先时经历"]
+          ["visite déjà", "现在时不合过去时转述与原话的愈过去时"],
+          ["aura déjà visité", "先将来时指向将来的先时完成，不用于过去时转述"],
+          ["visiterait déjà", "条件式现在时用于转述原话的简单将来时，不用于原话的愈过去时"]
         ],
-        "h": "辨认原话已是愈过去时的转述时态（visiter）",
-        "z": "她提醒我，在我们认识之前她就已经去过罗马了。",
-        "y": "原话本身已是愈过去时，过去时转述后保持愈过去时 avait déjà visité 不再变。",
+        "h": "根据原话选过去时转述后的从句动词形式（visiter）",
+        "z": "克莱尔跟我说：「在我们认识之前我就已经去过罗马了。」转成间接引语：克莱尔提醒我，在我们认识之前她就已经去过罗马了。",
+        "y": "原话本身已是愈过去时（J'avais déjà visité），过去时转述后保持愈过去时 avait déjà visité 不再变化。",
         "g": "pqp-indirect"
       },
       {
@@ -1864,7 +1864,7 @@
         "k": "f",
         "s": "Des romans policiers, mon frère en {avait lu} plus de vingt cet été-là.",
         "r": [],
-        "h": "判断划线部分是否合标准写法（读到能认）；有错就改正",
+        "h": "句中有前置代词 en，判断划线部分的过去分词配合是否符合标准写法：划线部分对吗？有错就改正",
         "z": "侦探小说，我哥那个夏天读过二十多本。",
         "y": "代词 en 作前置宾语原则上不引起过去分词配合，写 avait lu，原句正确。",
         "g": "pqp-avoir-agree"
@@ -2082,7 +2082,7 @@
         "k": "f",
         "s": "Autrefois, dès que le boulanger {avait sorti} le pain du four, les clients entraient.",
         "r": [],
-        "h": "判断划线时态是否合过去习惯先时用法（读到能认）；有错就改正",
+        "h": "主句表过去反复习惯，判断划线时态是否合乎每次先完成的动作：划线部分对吗？有错就改正",
         "z": "从前，面包师一刚把面包从烤炉里拿出来，顾客们就进店了。",
         "y": "过去习惯（entraient）中每次先完成的动作，dès que 后用愈过去时 avait sorti（带直宾 le pain 用 avoir），原句正确。",
         "g": "pqp-habit-before"
@@ -2095,7 +2095,7 @@
           ["j'étais venir", "助动词后要用过去分词 venu"],
           ["je suis venir", "助动词后要用过去分词，而且这不是愈过去时"]
         ],
-        "h": "venir（愈过去时委婉说明来意）",
+        "h": "venir（礼貌委婉地说明来意）",
         "z": "女士您好，我是来给您送约定好的文件的。",
         "y": "j'étais venu + 不定式用愈过去时缓和语气、委婉说明来意，venir 用 être 作助动词。",
         "g": "pqp-polite"
@@ -2104,7 +2104,7 @@
         "k": "f",
         "s": "Excusez-moi, nous {étions passés} voir si le colis était prêt.",
         "r": [],
-        "h": "辨认愈过去时委婉来意用法：划线部分对吗？有错就改正",
+        "h": "进门礼貌委婉地说明来意，判断划线时态是否合适：划线部分对吗？有错就改正",
         "z": "打扰一下，我们顺路过来看看包裹准备好了没有。",
         "y": "nous étions passés + 不定式用来放软语气、委婉引出此行来意，原句正确。",
         "g": "pqp-polite"
@@ -2117,7 +2117,7 @@
           ["aurait fermé", "条件式过去时表假设，不用于文学叙事既成先时"],
           ["ferme", "现在时不与简单过去时 retomba 搭配"]
         ],
-        "h": "辨认与简单过去时搭配的先过去时（fermer）",
+        "h": "fermer（文学叙事中紧接在简单过去时之前的动作）",
         "z": "在这部十九世纪小说中：「他刚一关上门，四周便重新陷入寂静。」",
         "y": "文学书面语中，主句用简单过去时 retomba，dès que 引出的紧接先时动作配先过去时 eut fermé。",
         "g": "pqp-vs-passe-ant"
@@ -2126,7 +2126,7 @@
         "k": "f",
         "s": "Dans un récit oral : « Dès qu'il {a eu terminé} son discours, toute la salle a applaudi. »",
         "r": [],
-        "h": "判断划线超复合过去时是否合口语用法（读到能认）；有错就改正",
+        "h": "按口语叙事语境判断：划线动词形式用来表示紧接先完成是否可接受？有错就改正",
         "z": "在一段口头叙述中：「他刚一讲完话，全场就鼓起掌来。」",
         "y": "口语与非正式叙述中可用超复合过去时 a eu terminé 标明紧接先于复合过去时完成，原句正确。",
         "g": "pqp-vs-passe-ant"
@@ -2139,7 +2139,7 @@
           ["aura rangé", "先将来时指向将来，与过去主句 est repartie 不符"],
           ["aurait rangé", "条件式过去时表假设，不表已发生的顺序"]
         ],
-        "h": "辨认超复合过去时（ranger）",
+        "h": "ranger（口语中表示紧接先完成）",
         "z": "在一段口述中：「她一收拾完东西就又出发了。」",
         "y": "超复合过去时由 avoir 的复合过去时（a eu）加过去分词（rangé）构成，在口语中表紧接先完成。",
         "g": "pqp-vs-passe-ant"
@@ -2272,7 +2272,7 @@
         "k": "f",
         "s": "Les coureurs ont franchi la ligne d'arrivée {en souriant}.",
         "r": [],
-        "h": "辨认句末副动词位置与形式：划线部分对吗？有错就改正",
+        "h": "判断句末划线结构的位置与形式是否正确：划线部分对吗？有错就改正",
         "z": "选手们微笑着冲过了终点线。",
         "y": "副动词放句末修饰主句动词，nous sourions → en souriant 且不变形，原句正确。",
         "g": "ger-meanings"
@@ -2425,7 +2425,7 @@
           ["le lui en expliquant", "宾语代词须放在 en 之后、分词之前，不能放在 en 前"],
           ["en lui l'expliquant", "双第三人称代词顺序是直宾在前、间宾在后（le lui）"]
         ],
-        "h": "辨认副动词中双代词的语序（expliquer + le + lui）",
+        "h": "expliquer（含间宾 lui 与直宾 le，判断副动词中双代词位置与语序）",
         "z": "你心平气和地向他解释清楚，就能帮到他。",
         "y": "双代词夹在 en 和现在分词之间，双第三人称直宾 le 在间宾 lui 前 → en le lui expliquant。",
         "g": "ger-pronouns"
@@ -2434,7 +2434,7 @@
         "k": "f",
         "s": "Il a retrouvé son chemin {en y réfléchissant} quelques secondes.",
         "r": [],
-        "h": "辨认副动词里代词 y 的位置：划线部分对吗？有错就改正",
+        "h": "判断划线结构中宾语代词的位置与形式是否正确：划线部分对吗？有错就改正",
         "z": "他想了几秒钟就找回了路。",
         "y": "代词 y 夹在 en 与现在分词 réfléchissant 之间，原句正确。",
         "g": "ger-pronouns"
@@ -2498,7 +2498,7 @@
           ["en amusant", "带 en 的副动词修饰动词，不能直接作名词定语并受 très 修饰"],
           ["amusants", "une histoire 是阴性单数，不能用阳性复数"]
         ],
-        "h": "辨认作形容词用的动形容词（amuser）",
+        "h": "amuser（结合 une histoire 与副词 très 判断词形）",
         "z": "她给我们讲了一个非常有趣的故事。",
         "y": "très 修饰说明 amusante 在此作动形容词，须与阴性单数名词 une histoire 配合写 amusante。",
         "g": "ger-vs-ppres"
@@ -2507,7 +2507,7 @@
         "k": "f",
         "s": "{Sachant} la route coupée, les conducteurs ont pris la déviation.",
         "r": [],
-        "h": "辨认句首裸现在分词表原因的书面用法：划线部分对吗？有错就改正",
+        "h": "书面语中句首表原因，判断划线分词形式是否成立：划线部分对吗？有错就改正",
         "z": "因为知道道路封闭，司机们选择了绕行。",
         "y": "正式书面语中句首不带 en 的现在分词 Sachant 可表原因，且不随复数主语配合，原句正确。",
         "g": "ger-vs-ppres"
@@ -2520,7 +2520,7 @@
           ["en fatiguant", "副动词不能作系动词 est 的表语并由 très 修饰"],
           ["fatiguante", "主语 Ce long trajet 为阳性单数，且派生形容词不带 u"]
         ],
-        "h": "辨认派生形容词与现在分词的拼写差异（fatiguer）",
+        "h": "fatiguer（结合系动词 est 与副词 très 判断拼写）",
         "z": "这段长途旅行对乘客来说非常累人。",
         "y": "très 标明此处是派生形容词，去掉 u 写作 fatigant（动词现在分词带宾语时才写 fatiguant）。",
         "g": "ger-vs-ppres"
@@ -2529,7 +2529,7 @@
         "k": "f",
         "s": "Ce travail {fatiguant} les élèves a été raccourci.",
         "r": [],
-        "h": "辨认带宾语的现在分词拼写：划线部分对吗？有错就改正",
+        "h": "结合后面的宾语 les élèves，判断划线词的拼写是否正确：划线部分对吗？有错就改正",
         "z": "这项让学生疲惫的作业被缩短了。",
         "y": "fatiguant 后接直接宾语 les élèves，是动词现在分词，保留 gu 且不变形，原句正确。",
         "g": "ger-vs-ppres"
@@ -2551,7 +2551,7 @@
         "k": "f",
         "s": "{En étant parti} avant l'aube, il a évité la circulation.",
         "r": [],
-        "h": "辨认复合副动词选 être 的用法：划线部分对吗？有错就改正",
+        "h": "表示先于主句完成的动作，判断划线复合结构的助动词与形式是否正确：划线部分对吗？有错就改正",
         "z": "由于天亮前就出发了，他避开了堵车。",
         "y": "partir 用 être 作助动词，复合副动词写作 En étant parti，表示先于主句完成，原句正确。",
         "g": "ger-compound-form"
@@ -2570,12 +2570,16 @@
         "g": "ger-idioms"
       },
       {
-        "k": "f",
-        "s": "Je déposerai ton colis à la poste {en passant} devant la mairie.",
-        "r": [],
-        "h": "辨认固定短语 en passant：划线部分对吗？有错就改正",
-        "z": "我路过市政厅时顺便把你的包裹寄到邮局。",
-        "y": "en passant 是常用固化副动词短语，表示「顺便、路过时」，原句正确。",
+        "k": "c",
+        "s": "Dans « Je te signale en passant que la réunion de vendredi a été déplacée », l'expression « en passant » signifie [de façon incidente, sans insister].",
+        "x": [
+          ["en traversant physiquement devant un lieu", "句中并无空间移动，这里不是字面的「经过某地」，而是固化短语 en passant 的「顺便、顺带一提」义"],
+          ["en attendant une décision officielle", "「在等候期间、暂且」对应另一个固化短语 en attendant，而非 en passant"],
+          ["de façon officielle et solennelle", "en passant 恰恰表示轻描淡写、顺带一提，而非正式郑重地宣布"]
+        ],
+        "h": "判断固化副动词短语在句中的语义",
+        "z": "在「顺便提一句，周五的会议改时间了」这句话里，en passant 表示「顺便、顺带一提」。",
+        "y": "en passant 脱离空间移动后固化为副动词短语，表示「顺便、顺带一提」（亦见 soit dit en passant）。",
         "g": "ger-idioms"
       },
       {
@@ -2612,7 +2616,7 @@
           ["va en amélioré", "过去分词不用于 aller (en) + -ant 渐进结构"],
           ["va s'améliorant en", "介词 en 放在现在分词和自反代词之前"]
         ],
-        "h": "辨认书面渐进表达 aller (en) + 现在分词",
+        "h": "书面语表达状态「逐渐好转」（s'améliorer）",
         "z": "两年来，这个街区的空气质量一直在逐步改善。",
         "y": "书面语用 aller (en) + 现在分词表示状态「逐渐……」，自反代词夹在 en 与分词之间 → va en s'améliorant。",
         "g": "ger-idioms"
@@ -2634,7 +2638,7 @@
         "k": "f",
         "s": "{La nuit tombant} vite en hiver, nous sommes rentrés avant dix-sept heures.",
         "r": [],
-        "h": "辨认书面独立分词从句：划线部分对吗？有错就改正",
+        "h": "书面语中两个分句主语不同，判断句首划线结构是否成立：划线部分对吗？有错就改正",
         "z": "冬天黑得早，我们在五点前就回家了。",
         "y": "La nuit tombant 自带独立主语 la nuit 且不加 en，构成书面独立分词从句表原因，原句正确。",
         "g": "ger-absolute-clause"
@@ -2696,7 +2700,7 @@
         "k": "f",
         "s": "Dans ce règlement, les locataires {sont tenus de} déclarer tout changement.",
         "r": [],
-        "h": "辨认书面义务表达：划线部分对吗？有错就改正",
+        "h": "正式规章文本中表达义务，判断划线结构与配合是否正确：划线部分对吗？有错就改正",
         "z": "根据这项规章，租客有义务申报任何变动。",
         "y": "être tenu de + 不定式是正式书面语里的义务表达，tenus 与复数主语配合，原句正确。",
         "g": "devoir-obligation-guess"
@@ -2726,7 +2730,7 @@
         "k": "c",
         "s": "Hier, le pont était fermé, donc [j'ai dû] faire un long détour et je suis arrivé en retard au bureau.",
         "x": [
-          ["j'aurais dû", "条件式过去时表示本该做而没做，和后面确实迟到了对不上"],
+          ["j'aurais dû", "donc 与并列的 je suis arrivé 叙述的是昨天实际发生的事（且题前提示说明实际上不得不绕路），条件式过去时 j'aurais dû 表示本该做而未做或假设"],
           ["je devrais", "条件式现在时说的是现在的建议，不合昨天已发生的事"],
           ["je dois", "现在时不配 Hier 和 était fermé"]
         ],
@@ -2756,7 +2760,7 @@
           ["peux", "pouvoir 不接名词 ce quartier"],
           ["dois", "devoir 接名词表示「欠」，语义不合"]
         ],
-        "h": "辨认 connaître + 名词 与 savoir + 从句 的分工",
+        "h": "选与地点名词 ce quartier 搭配的动词",
         "z": "我很熟悉这个街区，但我不知道邮局在哪儿。",
         "y": "熟悉某个地方或人（直接接名词 ce quartier）用 connaître，接疑问从句 où… 才用 savoir。",
         "g": "pouvoir-vs-savoir"
@@ -2769,7 +2773,7 @@
           ["savais", "未完成过去时 savais 不构成书面语「无法」的固定表达"],
           ["suis", "être 不直接接不定式 accepter"]
         ],
-        "h": "辨认书面语「无法」的固定表达（savoir）",
+        "h": "正式书面语中委婉表达「无法」",
         "z": "在正式信函中：我无法接受这样的提议。",
         "y": "正式书面语常用 je ne saurais + 不定式（不加 pas）委婉表示「无法」。",
         "g": "pouvoir-vs-savoir"
@@ -2795,11 +2799,16 @@
           "Tu n'es pas obligé de",
           "Tu n'es pas obligée de",
           "Vous n'êtes pas obligé de",
+          "Vous n'êtes pas obligée de",
           "Vous n'êtes pas obligés de",
+          "Vous n'êtes pas obligées de",
+          "Tu n'as pas besoin de",
+          "Vous n'avez pas besoin de",
           "Il n'est pas nécessaire de"
         ],
+        "h": "说话人要免除义务（表示「不必」，来不来由对方决定，而非禁止）：划线部分对吗？有错就改正",
         "z": "明天不必来了，会议取消了。",
-        "y": "il ne faut pas 表示「不许」，会议取消后的「不必」应改用 ce n'est pas la peine de、ne pas être obligé de 或 il n'est pas nécessaire de。",
+        "y": "il ne faut pas 本身合语法，但表示「不许 / 别」（禁止或劝阻），与免除义务的「不必」意思不同；表达「不必来」应改用 ce n'est pas la peine de、ne pas être obligé(e)(s) de、ne pas avoir besoin de 或 il n'est pas nécessaire de。",
         "g": "prohibition-vs-unnecessary"
       },
       {
@@ -2841,7 +2850,7 @@
         "k": "f",
         "s": "Sur la porte de l'atelier, le panneau indique : {Défense d'entrer} sans casque.",
         "r": [],
-        "h": "辨认公共告示禁用短语：划线部分对吗？有错就改正",
+        "h": "车间门口的禁止告示，判断划线短语写法是否成立：划线部分对吗？有错就改正",
         "z": "车间门上的告示牌写着：未戴安全帽禁止入内。",
         "y": "Défense de + 不定式是公共告示中常见的禁止说法，原句正确。",
         "g": "prohibition-vs-unnecessary"
@@ -3084,15 +3093,15 @@
       },
       {
         "k": "c",
-        "s": "Elle [n'a pas voulu] accepter l'offre, même si les conditions lui convenaient.",
+        "s": "Les conditions lui convenaient et rien ne l'empêchait d'accepter l'offre, mais elle [n'a pas voulu] signer.",
         "x": [
-          ["n'a pas pu", "表示客观受阻没能接受，与条件符合的语境不合"],
-          ["n'a pas su", "表示不懂得或没能做到，不表主观拒绝"],
-          ["n'a pas dû", "表示不必或大概没有，不表主观拒绝"]
+          ["n'a pas pu", "n'a pas pu 表示客观受阻没能做成，与句中 rien ne l'empêchait 及题前「主观拒绝」语境矛盾"],
+          ["n'a pas su", "n'a pas su 表示不懂得或没能设法做到，不表主观拒绝"],
+          ["n'a pas dû", "n'a pas dû 多表推测「大概没有」，不表主观拒绝"]
         ],
         "h": "表达主观上不愿、拒绝，而非客观不能",
-        "z": "尽管条件符合她的要求，她还是不愿接受这份邀约。",
-        "y": "条件合适仍拒绝，是主观不愿，用 vouloir 复合过去时否定 n'a pas voulu。",
+        "z": "条件符合她的要求，也没什么阻拦她接受这份邀约，但她不愿签字。",
+        "y": "句中 rien ne l'empêchait 排除了客观障碍，表示主观拒绝用 vouloir 复合过去时否定 n'a pas voulu。",
         "g": "pouvoir-pc-imparfait"
       },
       {
@@ -3107,11 +3116,11 @@
         "k": "c",
         "s": "Peut-être qu'il [viendra] nous voir dimanche après-midi.",
         "x": [
-          ["vienne", "虚拟式用于 il se peut que，peut-être que 后接直陈式"],
+          ["vienne", "peut-être que 不触发虚拟式（后接直陈式或条件式），虚拟式用于 il se peut que"],
           ["soit venu", "虚拟式过去时既语式不对，时间也不合 dimanche après-midi"],
           ["vînt", "虚拟式未完成过去时不用于 peut-être que"]
         ],
-        "h": "venir（peut-être que 接直陈式）",
+        "h": "venir（peut-être que 后的语式）",
         "z": "也许他周日下午会来看我们。",
         "y": "peut-être que 后面接直陈式（这里指周日下午，用简单将来时 viendra），不接虚拟式。",
         "g": "il-se-peut-que"
@@ -3141,7 +3150,7 @@
         "k": "f",
         "s": "{Il se pourrait que} le festival change de lieu l'an prochain.",
         "r": [],
-        "h": "辨认更委婉的可能表达 il se pourrait que：划线部分对吗？有错就改正",
+        "h": "判断划线部分能否用来表达更弱、更委婉的可能性：划线部分对吗？有错就改正",
         "z": "明年音乐节也许会换场地。",
         "y": "il se pourrait que 用条件式表达比 il se peut que 更弱、更委婉的可能性，从句接虚拟式，原句正确。",
         "g": "il-se-peut-que"
@@ -3200,7 +3209,7 @@
           ["Pouvoir-je", "不定式不能直接与主语倒装"],
           ["Pourrai-je", "简单将来时询问将来能否，而非条件式委婉请求"]
         ],
-        "h": "辨认比 Puis-je 更委婉的条件式倒装（pouvoir）",
+        "h": "选比 Puis-je 更委婉的正式请求倒装形式（pouvoir）",
         "z": "请问我能否与主任稍微谈一下？",
         "y": "Pourrais-je … ? 是 pouvoir 条件式现在时的正式倒装，比 Puis-je 语气更委婉客气。",
         "g": "puis-je-detail"
@@ -3286,7 +3295,7 @@
           ["viendra de", "venir de 表近过去时通常不用简单将来时"],
           ["sera venu de", "venir de 表近过去时通常不用先将来时"]
         ],
-        "h": "近过去时通常只用现在时或未完成过去时（venir）",
+        "h": "venir（过去叙事里的近过去时）",
         "z": "在过去叙事里，近过去时通常用未完成过去时：他刚出去。",
         "y": "近过去时（venir de）和近将来时（aller + 不定式）通常只用现在时或未完成过去时，过去叙事用 venait de。",
         "g": "periphrases-syntax"
@@ -3322,7 +3331,7 @@
         "s": "Ne bouge pas, ton colis [vient juste d'arriver] à l'accueil.",
         "x": [
           ["juste vient d'arriver", "juste 不放在主语和变位动词之间"],
-          ["est venu juste d'arriver", "最近过去时的 venir 只用现在时或未完成过去时"],
+          ["est venu juste d'arriver", "最近过去时的 venir 通常只用现在时或未完成过去时，不用复合过去时"],
           ["vient juste arriver", "表示刚刚做完要有 de：venir de + 不定式"]
         ],
         "h": "venir de 加副词 juste 强调「才刚刚」",
@@ -3359,7 +3368,7 @@
         "k": "f",
         "s": "Peu à peu, elle {est en train de devenir} beaucoup plus à l'aise à l'oral.",
         "r": [],
-        "h": "辨认进行式描写「进入某状态的过程」：划线部分对吗？有错就改正",
+        "h": "描写「逐渐进入某种状态的变化过程」，判断划线进行式用法是否成立：划线部分对吗？有错就改正",
         "z": "渐渐地，她在口语表达上正变得越来越自如。",
         "y": "devenir 配合 peu à peu 描写逐步进入新状态的过程，此时使用 être en train de 合法，原句正确。",
         "g": "en-train-de-no-state"
@@ -3415,7 +3424,7 @@
           ["dû", "la facture 是阴性单数，过去分词作定语须配合写 due"],
           ["dus", "la facture 是阴性单数，不能用阳性复数 dus"]
         ],
-        "h": "辨认 devoir 过去分词在阴性单数时的长音符拼写",
+        "h": "结合阴性单数名词 la facture，选正确的过去分词拼写（devoir）",
         "z": "周五前到期的账单已经结清了。",
         "y": "devoir 的过去分词仅阳性单数带长音符 dû；阴性单数去掉长音符写作 due。",
         "g": "devoir-du-ortho"
@@ -3428,7 +3437,7 @@
           ["due", "作情态动词助动词 avoir 的分词不与主语配合，保持阳性单数 dû"],
           ["dus", "此处非复数配合，应写阳性单数 dû"]
         ],
-        "h": "区分过去分词 dû 与部分冠词 du",
+        "h": "选此处应填的 devoir 过去分词（注意与后文部分冠词区分）",
         "z": "他不得不喝很浓的咖啡来保持清醒。",
         "y": "作 devoir 的阳性单数过去分词时带长音符 dû，用来与后面部分冠词 du（du café）区分。",
         "g": "devoir-du-ortho"
@@ -3441,7 +3450,7 @@
           ["dûe aux", "阴性单数 due 去掉长音符，不写 dûe"],
           ["dus aux", "主语 cette annulation 是阴性单数，不能用阳性复数"]
         ],
-        "h": "辨认短语 dû à（由于）的性数配合",
+        "h": "结合主语 cette annulation，选「由于……」的正确配合与拼写",
         "z": "此次取消是由于强阵风造成的。",
         "y": "dû à + 名词表示「由于」，随阴性单数主语 cette annulation 配合且去掉长音符 → due aux。",
         "g": "devoir-du-ortho"
@@ -3450,7 +3459,7 @@
         "k": "f",
         "s": "Les sommes {dues} aux fournisseurs seront virées demain.",
         "r": [],
-        "h": "辨认过去分词 dues 的拼写与配合：划线部分对吗？有错就改正",
+        "h": "结合主语 les sommes（阴性复数）判断划线过去分词的拼写与长音符：划线部分对吗？有错就改正",
         "z": "欠供应商的款项明天会转账。",
         "y": "阴性复数主语 les sommes 配 dues，去掉长音符，原句正确。",
         "g": "devoir-du-ortho"
@@ -3463,7 +3472,7 @@
           ["faillisse", "虚拟式不用于独立陈述句的叙事主句"],
           ["est failli", "faillir 复合时态助动词用 avoir，不用 être"]
         ],
-        "h": "辨认文学叙事中 faillir 的简单过去时",
+        "h": "faillir（文学叙事中的「差点儿」）",
         "z": "在这部小说中，骑手差点跌入峡谷。",
         "y": "书面文学叙事里常用 faillir 的简单过去时 il faillit + 不定式表示「差点儿」。",
         "g": "faillir-tenses"
@@ -3472,7 +3481,7 @@
         "k": "f",
         "s": "En arrivant au guichet, j'ai vu que j'{avais failli} oublier mon passeport.",
         "r": [],
-        "h": "辨认 faillir 的愈过去时用法：划线部分对吗？有错就改正",
+        "h": "表示早于过去参照点的「差点儿」，判断划线部分的时态与助动词是否正确：划线部分对吗？有错就改正",
         "z": "走到柜台时，我发现自己之前差点忘了带护照。",
         "y": "表示早于过去参照点的「差点儿」，用愈过去时 avais failli（助动词 avoir），原句正确。",
         "g": "faillir-tenses"

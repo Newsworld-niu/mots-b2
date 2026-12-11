@@ -681,10 +681,10 @@
       "claim": "原话本身已是愈过去时，过去时转述后保持愈过去时不再变化，读到能认。",
       "cue": "原话本身已是愈过去时则保持不变",
       "examples": [
-        "Elle m'a expliqué qu'elle avait déjà lu ce roman avant le lycée."
+        "« J'avais déjà lu ce roman avant le lycée. » Elle m'a expliqué qu'elle avait déjà lu ce roman avant le lycée."
       ],
       "drills": [
-        { "s": "Elle m'a rappelé qu'elle avait déjà visité Rome avant notre rencontre." }
+        { "s": "Claire m'a dit : « J'avais déjà visité Rome avant notre rencontre. » En discours indirect : Claire m'a rappelé qu'elle avait déjà visité Rome avant notre rencontre." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "原话愈过去时转述不变", "status": "unchecked" }

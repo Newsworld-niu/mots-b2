@@ -168,7 +168,7 @@
       "rule": "subj-etre-avoir",
       "claim": "être 的命令式 sois / soyons / soyez 与虚拟式同形，读到能认。",
       "cue": "sois / soyons / soyez 与命令式同形，读到能认",
-      "examples": ["{v:Sois} prudent sur la route, et {v:soyez} à l'heure demain matin !"],
+      "examples": ["{v:Sois} prudent sur la route, et {v:soyons} à l'heure demain matin !"],
       "drills": [{ "s": "« Soyez prudents en rentrant, la chaussée est glissante ! »" }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 命令式与虚拟式同形", "status": "unchecked" }

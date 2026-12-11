@@ -960,7 +960,7 @@
         { "match": "Demain, pour la réception, je voudrai voir la liste définitive avant dix heures.", "g": "cond-vs-futur" },
         { "match": "Si on va au cinéma ce soir ?", "g": "si-suggest" },
         { "match": "Et si tu viendrais avec nous samedi ?", "g": "si-suggest" },
-        { "match": "Hier, Paul a annoncé qu'il partirait à Montréal le mois suivant.", "g": "cond-future-in-past" },
+        { "match": "En mars 2019, Paul a annoncé qu'il partirait à Montréal le mois suivant.", "g": "cond-future-in-past" },
         { "match": "L'an dernier, la mairie a promis qu'elle rénoverait la bibliothèque.", "g": "cond-future-in-past" },
         { "match": "Il m'a dit la semaine dernière qu'il viendra le lendemain.", "g": "cond-future-in-past" },
         { "match": "Claire m'a écrit : « Je finirai ce dossier vendredi. »", "g": "cond-future-in-past" },
@@ -1062,9 +1062,9 @@
               "avoir 第一人称单数虚拟式 → j'aie"
             ],
             [
-              "{v:Sois} prudent sur la route, et {v:soyez} à l'heure demain matin !",
-              "路上小心点，明早请准时到！",
-              "être 的命令式 sois / soyez 与虚拟式同形，读到能认"
+              "{v:Sois} prudent sur la route, et {v:soyons} à l'heure demain matin !",
+              "路上小心点，明天早上咱们准时到！",
+              "être 的命令式 sois / soyons / soyez 与虚拟式同形，读到能认"
             ]
           ]
         },
@@ -1955,7 +1955,16 @@
         { "match": "Toute l'équipe est ravie que vous veuillez participer au festival cette année.", "g": "subj-core-irreg" },
         { "match": "Mon oncle insiste pour que nous fassions réviser les freins avant de prendre la route.", "g": "subj-core-irreg" },
         { "match": "Tu vas chez ce spécialiste demain. Ta mère le préfère.", "g": "subj-core-irreg" },
-        { "match": "Bien qu'il fasse encore frais le matin, les terrasses des cafés sont déjà pleines.", "g": "subj-conjs" },
+        {
+          "match": "Bien qu'il fasse encore frais le matin, les terrasses des cafés sont déjà pleines.",
+          "g": "subj-conjs",
+          "y": "规范书面语与考试要求连词 bien que（尽管）后接虚拟式 → fasse",
+          "e": {
+            "fait": "直陈式现在时；规范书面语中 bien que 表示让步，后接虚拟式",
+            "fera": "简单将来时；规范书面语中 bien que 后接虚拟式",
+            "faisait": "未完成过去时；规范书面语中 bien que 后接虚拟式，而且主句 sont 说的是现在"
+          }
+        },
         { "match": "Range les coussins du balcon avant qu'il pleuve.", "g": "subj-conjs" },
         { "match": "Je veux bien te prêter mon appareil photo à condition que tu en prennes grand soin.", "g": "subj-conjs" },
         { "match": "Les organisateurs ont peur que le vent violent rende la traversée dangereuse.", "g": "subj-triggers-emotion" },
@@ -1964,13 +1973,32 @@
         { "match": "Je doute que ce vieux radiateur suffise à chauffer tout l'atelier cet hiver.", "g": "subj-triggers-doubt" },
         { "match": "Je suis vraiment content que ton frère revienne vivre à Bordeaux l'an prochain.", "g": "subj-triggers-emotion" },
         { "match": "J'ai laissé un mot sur la porte pour que le livreur sache exactement où sonner.", "g": "subj-conjs" },
-        { "match": "Bien que cette vallée est très fréquentée en été, le sentier du haut reste tranquille.", "g": "subj-conjs" },
+        {
+          "match": "Bien que cette vallée est très fréquentée en été, le sentier du haut reste tranquille.",
+          "g": "subj-conjs",
+          "h": "按规范书面语判断：划线部分对吗？有错就改正",
+          "y": "规范书面语与考试要求 bien que 后接虚拟式：est → soit"
+        },
         { "match": "Nous acceptons de repousser la livraison à condition que le fournisseur fasse un geste commercial.", "g": "subj-conjs" },
         { "match": "J'allume la lampe du couloir. Ainsi, tu vois mieux les marches.", "g": "subj-conjs" },
         { "match": "Ce roman est très long. Pourtant, il se lit d'une traite.", "g": "subj-conjs" },
-        { "match": "J'espère que tu pourras te libérer pour le dîner de samedi.", "g": "subj-vs-esperer-penser" },
+        {
+          "match": "J'espère que tu pourras te libérer pour le dîner de samedi.",
+          "g": "subj-vs-esperer-penser",
+          "y": "肯定陈述句的 espérer que 后面接直陈式，说将来的事常用简单将来时 → pourras",
+          "e": {
+            "puisses": "虚拟式；肯定陈述句的 espérer que 后面接直陈式，不接虚拟式"
+          }
+        },
         { "match": "À l'heure qu'il est, je pense qu'elle sait déjà ce qui s'est passé hier.", "g": "subj-vs-esperer-penser" },
-        { "match": "Nous espérons que vous allez bien depuis votre installation à Nantes.", "g": "subj-vs-esperer-penser" },
+        {
+          "match": "Nous espérons que vous allez bien depuis votre installation à Nantes.",
+          "g": "subj-vs-esperer-penser",
+          "y": "肯定陈述句的 espérer que 后面接直陈式；depuis 指持续到现在的状态 → 现在时 allez",
+          "e": {
+            "alliez": "虚拟式（也同未完成过去时）；肯定陈述句的 espérer que 后接直陈式，且 depuis 指搬家至今的近况，也不用未完成过去时"
+          }
+        },
         { "match": "Tout le monde espère que les négociations aboutiront avant la fin du mois.", "g": "subj-vs-esperer-penser" },
         { "match": "Je pense que mes voisins font des travaux en ce moment : j'entends la perceuse.", "g": "subj-vs-esperer-penser" },
         { "match": "J'espère que votre séjour en Écosse la semaine prochaine soit inoubliable.", "g": "subj-vs-esperer-penser" },
@@ -1986,9 +2014,31 @@
         { "match": "J'ai préparé le petit-déjeuner avant que tu partes au travail.", "g": "subj-same-subject" },
         { "match": "Nous vérifions toujours les pneus. Ensuite, nous prenons l'autoroute.", "g": "subj-same-subject" },
         { "match": "Je mets mon réveil à six heures. Je veux être à l'heure à la gare.", "g": "subj-same-subject" },
-        { "match": "Chaque soir, après que les enfants se sont endormis, nous prenons une tisane au salon.", "g": "subj-apres-que" },
-        { "match": "Le contrat entrera en vigueur après que les deux parties l'auront signé.", "g": "subj-apres-que", "tier": "detail" },
-        { "match": "Après que l'arbitre a sifflé la fin du match, les supporters ont envahi le terrain.", "g": "subj-apres-que" },
+        {
+          "match": "Chaque soir, après que les enfants se sont endormis, nous prenons une tisane au salon.",
+          "g": "subj-apres-que",
+          "y": "规范书面语与考试要求 après que 后接直陈式；配现在时主句表先完成的动作 → 复合过去时 se sont endormis",
+          "e": {
+            "soient": "虚拟式；规范书面语与考试要求 après que 后接直陈式（口语里虽常见虚拟式，书面仍按规范写直陈式）"
+          }
+        },
+        {
+          "match": "Le contrat entrera en vigueur après que les deux parties l'auront signé.",
+          "g": "subj-apres-que",
+          "tier": "detail",
+          "y": "规范书面语与考试要求 après que 后接直陈式；主句是简单将来时，先完成的动作用先将来时 → auront",
+          "e": {
+            "aient": "虚拟式；规范书面语与考试要求 après que 后接直陈式"
+          }
+        },
+        {
+          "match": "Après que l'arbitre a sifflé la fin du match, les supporters ont envahi le terrain.",
+          "g": "subj-apres-que",
+          "y": "规范书面语与考试要求 après que 后接直陈式，过去先发生的动作 → a sifflé",
+          "e": {
+            "ait sifflé": "虚拟式过去时；规范书面语与考试要求 après que 后接直陈式（口语里虽常见虚拟式，书面仍按规范写直陈式）"
+          }
+        },
         { "match": "Tous les matins, après que le facteur est passé, mon grand-père va chercher le journal.", "g": "subj-apres-que" },
         { "match": "Après que le conférencier ait terminé son exposé, le public a posé de nombreuses questions.", "g": "subj-apres-que" },
         { "match": "Nous partirons en randonnée après que le brouillard se sera levé.", "g": "subj-apres-que", "tier": "detail" },
@@ -2834,7 +2884,7 @@
             ],
             [
               "{k:Si} j'{v:avais} le temps aujourd'hui, je viendrais ; {k:si} j'{v:avais eu} le temps hier, je serais venu.",
-              "要是我今天有空，我就来了；要是我昨天有空，我当时就来了。",
+              "要是我今天有空，我就会来；要是我昨天有空，我当时就会来了。",
               "si + 未完成过去时表现在假设，si + 愈过去时表过去反事实"
             ]
           ]
@@ -2870,9 +2920,9 @@
               "转述动词 dit 是现在时，从句不退格"
             ],
             [
-              "Elle m'a expliqué qu'elle {v:avait} déjà {v:lu} ce roman avant le lycée.",
-              "她向我解释说，她上高中之前就已经读过这本小说了。",
-              "原话已是愈过去时，转述后保持不变"
+              "« J'{v:avais} déjà {v:lu} ce roman avant le lycée. » Elle m'a expliqué qu'elle {v:avait} déjà {v:lu} ce roman avant le lycée.",
+              "「我上高中前就读过这本小说了。」她向我解释说，她上高中前就已经读过这本小说了。",
+              "原话本身已是愈过去时（avais déjà lu），过去时转述后保持愈过去时不变"
             ]
           ]
         },
@@ -3346,7 +3396,14 @@
         { "match": "Nous avions réservé ces places un mois avant le concert.", "g": "pqp-avoir-agree", "tier": "detail" },
         { "match": "Elle a retrouvé les clés qu'elle avait perdues la veille.", "g": "pqp-avoir-agree" },
         { "match": "Nous n'avions pas faim parce que nous avions déjà mangé.", "g": "pqp-before-past" },
-        { "match": "Il m'a dit qu'il avait vu ce film l'année précédente.", "g": "pqp-indirect" },
+        {
+          "match": "Il m'a dit qu'il avait vu ce film l'année précédente.",
+          "g": "pqp-indirect",
+          "y": "过去时主句的间接引语中，规范书面语与考试要求原话的复合过去时退格为愈过去时 → avait vu",
+          "e": {
+            "a vu": "复合过去时；主句 a dit 是过去时且时间词是 l'année précédente，规范书面语里原话的复合过去时退格为愈过去时"
+          }
+        },
         { "match": "Hier, elle était fatiguée parce qu'elle avait mal dormi la nuit précédente.", "g": "pqp-adverbs" },
         { "match": "J'ai enfin lu le roman que tu m'avais recommandé.", "g": "pqp-before-past" },
         { "match": "Elle ne voulait rien manger : elle avait trop mangé à midi.", "g": "pqp-adverbs" },
@@ -3377,19 +3434,46 @@
         { "match": "Si vous avez regardé la météo ce matin, vous auriez pris un parapluie.", "g": "si-pqp" },
         { "match": "Tu n'as pas vérifié l'horaire, donc tu as raté le bus.", "g": "si-pqp" },
         { "match": "Elle est partie trop tard, donc elle a manqué le début du spectacle.", "g": "si-pqp" },
-        { "match": "Quand je suis arrivé à la gare, le train était déjà parti.", "g": "pqp-before-past" },
+        {
+          "match": "Quand je suis arrivé à la gare, le train était déjà parti.",
+          "g": "pqp-before-past",
+          "y": "火车开走早在「我到达」之前就已经完成 → 从过去参照点回溯此前已完成的动作要用愈过去时；partir 用 être → était déjà parti",
+          "e": {
+            "est déjà parti": "复合过去时；火车开走早在「我到达」这一过去时刻之前就已完成，回溯此前已完成的动作要用愈过去时"
+          }
+        },
         {
           "match": "Quand le médecin est arrivé, le malade s'était déjà endormi.",
           "g": "pqp-before-past",
+          "y": "睡着早在医生到达之前就已经完成 → 从过去参照点回溯此前已完成的动作要用愈过去时；代词式动词用 être → s'était déjà endormi",
           "e": {
+            "s'est déjà endormi": "复合过去时；病人早在「医生到达」之前就已睡着，回溯此前已完成的动作要用愈过去时",
             "s'avait déjà endormi": "助动词用错了；代词式动词 s'endormir 用 être 作助动词，不用 avoir"
           }
         },
-        { "match": "Quand nous sommes passés devant la boulangerie, le boulanger avait déjà baissé le rideau.", "g": "pqp-before-past" },
-        { "match": "Quand j'ai appelé l'agence immobilière, le propriétaire avait déjà vendu l'appartement.", "g": "pqp-before-past" },
+        {
+          "match": "Quand nous sommes passés devant la boulangerie, le boulanger avait déjà baissé le rideau.",
+          "g": "pqp-before-past",
+          "y": "「拉下卷帘门」早在「我们路过」之前就已经完成 → 回溯此前已完成的动作要用愈过去时 avait déjà baissé",
+          "e": {
+            "a déjà baissé": "复合过去时；拉下卷帘门早在「路过」之前就已完成，回溯此前已完成的动作要用愈过去时"
+          }
+        },
+        {
+          "match": "Quand j'ai appelé l'agence immobilière, le propriétaire avait déjà vendu l'appartement.",
+          "g": "pqp-before-past",
+          "y": "「卖掉公寓」早在「打电话」之前就已经完成 → 回溯此前已完成的动作要用愈过去时 avait déjà vendu",
+          "e": {
+            "a déjà vendu": "复合过去时；卖掉公寓早在「打电话」之前就已完成，回溯此前已完成的动作要用愈过去时"
+          }
+        },
         { "match": "Quand les pompiers sont arrivés, les habitants avaient déjà évacué l'immeuble.", "g": "pqp-before-past" },
         { "match": "Lorsque la police est entrée dans le musée, les voleurs s'étaient déjà enfuis.", "g": "pqp-before-past" },
-        { "match": "Quand j'ai ouvert le réfrigérateur, quelqu'un a déjà mangé toute la tarte.", "g": "pqp-before-past" },
+        {
+          "match": "Quand j'ai ouvert le réfrigérateur, quelqu'un a déjà mangé toute la tarte.",
+          "g": "pqp-before-past",
+          "y": "吃光馅饼早在「打开冰箱」之前就已完成，回溯过去参照点之前已完成的动作要用愈过去时 → avait déjà mangé"
+        },
         { "match": "Quand nous sommes revenus à notre table, nos amis avaient déjà réglé l'addition.", "g": "pqp-before-past" },
         { "match": "D'abord, les invités ont tout mangé. Ensuite, Marc est arrivé.", "g": "pqp-before-past" },
         { "match": "Quand elle m'a parlé de ce peintre, je me suis souvenu que j'avais déjà vu ses tableaux à Lyon quelques années plus tôt.", "g": "pqp-formation" },
@@ -3420,6 +3504,7 @@
         {
           "match": "Si j'avais su que la route était coupée, j'aurais pris le train.",
           "g": "si-no-cond-pqp",
+          "y": "条件从句的 si 后面不用条件式：Si j'avais su…，不说 Si j'aurais su…",
           "e": {
             "j'aurais su": "条件式过去时；si 引导条件从句时不用条件式（Si j'aurais su 是常见错法）"
           }
@@ -3432,8 +3517,16 @@
             "s'avaient entraînées": "助动词用错了；代词式动词 s'entraîner 用 être，不用 avoir"
           }
         },
-        { "match": "Si nous avions pu partir plus tôt, nous aurions évité les embouteillages.", "g": "si-no-cond-pqp" },
-        { "match": "Si Thomas avait eu le temps hier, il serait passé te voir.", "g": "si-no-cond-pqp" },
+        {
+          "match": "Si nous avions pu partir plus tôt, nous aurions évité les embouteillages.",
+          "g": "si-no-cond-pqp",
+          "y": "条件从句的 si 后面不用条件式（aurions pu），与过去事实相反的假设用愈过去时 → avions pu"
+        },
+        {
+          "match": "Si Thomas avait eu le temps hier, il serait passé te voir.",
+          "g": "si-no-cond-pqp",
+          "y": "条件从句的 si 后面不用条件式（aurait eu），与过去事实相反的假设用愈过去时；avoir 的愈过去时是 avait eu"
+        },
         {
           "match": "Si j'aurais su qu'il pleuvait si fort, j'aurais emporté mon imperméable.",
           "g": "si-no-cond-pqp",
@@ -3445,12 +3538,30 @@
           "y": "条件 si 后面不用条件式（serait restée），要改用愈过去时；rester 用 être，与阴性主语配合 → était restée"
         },
         { "match": "Nous aurions gagné beaucoup de temps si nous avions pris l'autoroute.", "g": "si-no-cond-pqp" },
-        { "match": "Quand nous sommes arrivés au cinéma, le film avait déjà commencé.", "g": "pqp-before-past" },
+        {
+          "match": "Quand nous sommes arrivés au cinéma, le film avait déjà commencé.",
+          "g": "pqp-before-past",
+          "e": {
+            "a déjà commencé": "电影早在「我们到达」之前就已开始，从过去参照点回溯此前已完成的动作要用愈过去时"
+          }
+        },
         { "match": "Elle m'a rendu le livre que je lui avais prêté l'an dernier.", "g": "pqp-formation" },
         { "match": "Il n'a pas reconnu sa ville natale : tout avait changé depuis son départ.", "g": "pqp-before-past" },
-        { "match": "Si nous avions réservé plus tôt, nous aurions eu de meilleures places.", "g": "si-pqp" },
+        {
+          "match": "Si nous avions réservé plus tôt, nous aurions eu de meilleures places.",
+          "g": "si-pqp",
+          "e": {
+            "aurions réservé": "条件从句的 si 后面不用条件式"
+          }
+        },
         { "match": "Les invités étaient déjà arrivés quand nous avons fini la décoration.", "g": "pqp-etre-pronom" },
-        { "match": "Le témoin a déclaré qu'il avait vu le suspect la veille.", "g": "pqp-indirect" },
+        {
+          "match": "Le témoin a déclaré qu'il avait vu le suspect la veille.",
+          "g": "pqp-indirect",
+          "e": {
+            "a vu": "在过去时转述的规范书面语中，原话的复合过去时退格为愈过去时"
+          }
+        },
         { "match": "Elle était épuisée parce qu'elle n'avait pas dormi de la nuit.", "g": "pqp-before-past" },
         { "match": "Nous sommes rentrés à pied parce que nous avions raté le dernier bus.", "g": "pqp-before-past" },
         { "match": "Elles étaient parties avant mon arrivée.", "g": "pqp-etre-pronom" },
@@ -3461,7 +3572,11 @@
           "h": "按规范书面语判断：划线部分对吗？有错就改正",
           "y": "规范书面语与考试要求过去时主句的间接引语把原话复合过去时退格为愈过去时 → avait déjà vu，口语里也听得到保留复合过去时的说法"
         },
-        { "match": "Si j'aurais su, je ne serais pas venu.", "g": "si-pqp" },
+        {
+          "match": "Si j'aurais su, je ne serais pas venu.",
+          "g": "si-pqp",
+          "y": "条件从句的 si 后不用条件式：si j'avais su"
+        },
         { "match": "Quand la police est arrivée, les voleurs s'étaient enfuis.", "g": "pqp-etre-pronom" },
         { "match": "D'abord, j'ai perdu mes clés. Ensuite, j'ai appelé un serrurier.", "g": "pqp-before-past" },
         { "match": "Je ne savais pas qu'il a déjà vendu sa maison.", "g": "pqp-formation" },
@@ -3493,7 +3608,7 @@
         { "match": "Mon collègue me dit qu'il a déjà envoyé le rapport ce matin.", "g": "pqp-indirect" },
         { "match": "Léa m'explique qu'elle a pris le train de huit heures.", "g": "pqp-indirect" },
         { "match": "Paul a dit mardi : « J'ai fini hier. » En discours indirect : Paul a dit qu'il avait fini la veille.", "g": "pqp-indirect" },
-        { "match": "Elle m'a rappelé qu'elle avait déjà visité Rome avant notre rencontre.", "g": "pqp-indirect" },
+        { "match": "Claire m'a dit : « J'avais déjà visité Rome avant notre rencontre. » En discours indirect : Claire m'a rappelé qu'elle avait déjà visité Rome avant notre rencontre.", "g": "pqp-indirect" },
         { "match": "Les étudiantes avaient préparé un exposé très complet pour le séminaire.", "g": "pqp-avoir-agree" },
         { "match": "Les filles avaient mangées avant notre arrivée.", "g": "pqp-avoir-agree" },
         { "match": "Il a publié les photos qu'il avait pris en Bretagne.", "g": "pqp-avoir-agree" },
@@ -3911,6 +4026,11 @@
               "La fréquentation du musée {v:va} {k:en} augment{v:ant} depuis l'an dernier.",
               "自去年以来，这家博物馆的客流量一直在稳步上升。",
               "书面表达 aller (en) + 现在分词表「逐渐……」，读到能认"
+            ],
+            [
+              "Je te signale {k:en passant} que la réunion de vendredi a été déplacée.",
+              "顺便提一句，周五的会议改时间了。",
+              "固化短语 en passant 表示「顺便、顺带一提」（无实际路过动作）"
             ]
           ]
         },
@@ -4326,7 +4446,7 @@
         { "match": "En ayant relu attentivement son contrat, elle a repéré deux clauses ambiguës.", "g": "ger-compound-form" },
         { "match": "En étant parti avant l'aube, il a évité la circulation.", "g": "ger-compound-form" },
         { "match": "En attendant le retour du responsable, nous classons les dossiers.", "g": "ger-idioms" },
-        { "match": "Je déposerai ton colis à la poste en passant devant la mairie.", "g": "ger-idioms" },
+        { "match": "Dans « Je te signale en passant que la réunion de vendredi a été déplacée », l'expression « en passant » signifie de façon incidente, sans insister.", "g": "ger-idioms" },
         { "match": "Comme le rappelle le proverbe, c'est en forgeant qu'on devient forgeron.", "g": "ger-idioms" },
         { "match": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom ».", "g": "ger-idioms" },
         { "match": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier.", "g": "ger-idioms" },
@@ -12803,7 +12923,13 @@
         { "match": "Selon nos informations, deux suspects auraient été interpellés hier soir.", "g": "incertain-passive", "e": { "ont été": "题前已说明消息尚未证实，直陈式复合过去时会把它当作已确认的事实；这里需用条件式过去时表保留" } },
         { "match": "D'après l'agence de presse, trois personnes seraient mortes dans l'accident.", "g": "incertain-etre-agree", "e": { "sont mortes": "题前已说明消息尚未证实，直陈式会把它当作已确认的事实；这里需用条件式过去时表保留" } },
         { "match": "Le ministre confirme ce matin que la réforme entrera en vigueur en janvier.", "g": "incertain-vs-ind", "y": "直陈式陈述已确认的事实：la réforme entrera en vigueur；条件式用于表达未证实的保留态度" },
-        { "match": "Selon certaines sources, le chanteur préparerait un nouvel album.", "g": "incertain-vs-ind" },
+        {
+          "match": "Selon certaines sources, le chanteur préparerait un nouvel album.",
+          "g": "incertain-vs-ind",
+          "e": {
+            "Si": "条件连词 si 后不用条件式；且这里不是假设，而是引出消息来源"
+          }
+        },
         { "match": "« Le suspect aurait pris la fuite » : ici, le conditionnel exprime une information non confirmée.", "g": "incertain-vs-other-cond" },
         { "match": "D'après la police, le cambrioleur serait entré par la fenêtre de la cuisine.", "g": "incertain-passe" },
         { "match": "Selon les experts, le prix de l'immobilier baisserait l'an prochain.", "g": "incertain-pres" },
@@ -15443,13 +15569,43 @@
         { "match": "Tu es arrivé en retard à l'entretien : tu devrais vérifier les horaires de bus hier soir.", "g": "devoir-cond-past" },
         { "match": "Le colis a été expédié ce matin : il devrait arriver jeudi au plus tard.", "g": "devoir-cond-past" },
         { "match": "Je sais nager depuis l'âge de cinq ans.", "g": "pouvoir-vs-savoir" },
-        { "match": "— Tu sais faire du vélo ? — Oui, mon grand-père m'a appris quand j'avais six ans.", "g": "pouvoir-vs-savoir" },
+        {
+          "match": "— Tu sais faire du vélo ? — Oui, mon grand-père m'a appris quand j'avais six ans.",
+          "g": "pouvoir-vs-savoir",
+          "e": {
+            "peux": "答句 mon grand-père m'a appris 说明问的是学会的本领，不是此刻客观上能不能骑，这里用 savoir"
+          }
+        },
         { "match": "Je me suis cassé le poignet : je sais jouer du piano, mais en ce moment je ne peux pas jouer.", "g": "pouvoir-vs-savoir" },
         { "match": "Excusez-moi, est-ce que je peux ouvrir la fenêtre ? Il fait très chaud dans cette salle.", "g": "pouvoir-vs-savoir" },
-        { "match": "Il se peut qu'il pleuve cet après-midi, prends un parapluie.", "g": "il-se-peut-que" },
-        { "match": "Il se peut que les résultats soient publiés dès demain matin.", "g": "il-se-peut-que" },
-        { "match": "La circulation est très dense : il se peut que nous ayons un quart d'heure de retard.", "g": "il-se-peut-que" },
-        { "match": "Prends un manteau : il se peut qu'il fait très frais ce soir près de la mer.", "g": "il-se-peut-que" },
+        {
+          "match": "Il se peut qu'il pleuve cet après-midi, prends un parapluie.",
+          "g": "il-se-peut-que",
+          "e": {
+            "pleut": "直陈式现在时；il se peut que 表示可能性，后按规范接虚拟式",
+            "pleuvra": "简单将来时（直陈式）；即使指下午的事，il se peut que 后按规范仍用虚拟式",
+            "pleuvait": "未完成过去时（直陈式）；il se peut que 后按规范接虚拟式，且句中指 cet après-midi"
+          }
+        },
+        {
+          "match": "Il se peut que les résultats soient publiés dès demain matin.",
+          "g": "il-se-peut-que",
+          "e": {
+            "sont": "直陈式现在时；il se peut que 后按规范接虚拟式",
+            "seront": "简单将来时；即使涉及 demain matin，il se peut que 后按规范仍用虚拟式",
+            "seraient": "条件式；il se peut que 后按规范接虚拟式，不接条件式"
+          }
+        },
+        {
+          "match": "La circulation est très dense : il se peut que nous ayons un quart d'heure de retard.",
+          "g": "il-se-peut-que",
+          "y": "il se peut que（有可能）后按规范接虚拟式；avoir 的 nous 虚拟式现在时为 ayons"
+        },
+        {
+          "match": "Prends un manteau : il se peut qu'il fait très frais ce soir près de la mer.",
+          "g": "il-se-peut-que",
+          "y": "il se peut que 表示「有可能」，后按规范接虚拟式，不用直陈式 fait → fasse"
+        },
         { "match": "Nadia sait lire une partition de musique, mais elle a oublié ses lunettes et ne peut rien déchiffrer aujourd'hui.", "g": "pouvoir-vs-savoir" },
         { "match": "Peut-être qu'elle prendra le train de huit heures.", "g": "il-se-peut-que" },
         { "match": "Les enfants n'ont pas le droit de sortir seuls le soir.", "g": "permission-ability-phrases" },
@@ -15475,18 +15631,77 @@
         { "match": "La porte s'est refermée brusquement et je suis failli me coincer les doigts.", "g": "faillir-tenses" },
         { "match": "Quand l'orage a éclaté, les randonneurs étaient sur le point de rejoindre le refuge.", "g": "periphrases-stages" },
         { "match": "J'étais à deux doigts d'oublier mon passeport sur la table.", "g": "periphrases-stages" },
-        { "match": "Tu as manqué Antoine : il est parti il y a dix minutes.", "g": "venir-de-no-time" },
-        { "match": "Le facteur est passé il y a un quart d'heure : voici ton courrier.", "g": "venir-de-no-time" },
-        { "match": "On arrive trop tard : le film a commencé il y a dix minutes.", "g": "venir-de-no-time" },
-        { "match": "Tu l'as raté de peu : le médecin vient de fermer son cabinet il y a cinq minutes.", "g": "venir-de-no-time" },
+        {
+          "match": "Tu as manqué Antoine : il est parti il y a dix minutes.",
+          "g": "venir-de-no-time",
+          "y": "句中有具体过去时间点 il y a dix minutes，venir de 通常不与其连用，改用复合过去时 → est parti",
+          "e": {
+            "vient de partir": "句中带有具体过去时间点 il y a dix minutes，venir de 通常不与之连用，交代具体时间改用复合过去时"
+          }
+        },
+        {
+          "match": "Le facteur est passé il y a un quart d'heure : voici ton courrier.",
+          "g": "venir-de-no-time",
+          "y": "句中有具体过去时间点 il y a un quart d'heure，venir de 通常不与其连用，改用复合过去时 → est passé",
+          "e": {
+            "vient de passer": "venir de 通常不和具体过去时间点 il y a un quart d'heure 连用，出现具体时间改用复合过去时"
+          }
+        },
+        {
+          "match": "On arrive trop tard : le film a commencé il y a dix minutes.",
+          "g": "venir-de-no-time",
+          "y": "句中有具体过去时间点 il y a dix minutes，venir de 通常不与其连用，改用复合过去时 a commencé"
+        },
+        {
+          "match": "Tu l'as raté de peu : le médecin vient de fermer son cabinet il y a cinq minutes.",
+          "g": "venir-de-no-time",
+          "y": "venir de 通常不与具体过去时间点 il y a cinq minutes 连用，保留具体时间时将 vient de fermer 改为复合过去时 a fermé"
+        },
         { "match": "Ne prépare pas de café pour Élodie : elle vient de boire un thé.", "g": "venir-de-no-time" },
-        { "match": "Sophie a terminé son appel il y a quelques secondes.", "g": "venir-de-no-time" },
-        { "match": "Mes parents aiment beaucoup cette petite station balnéaire : ils y retournent chaque été.", "g": "en-train-de-no-state" },
-        { "match": "Aujourd'hui encore, Hélène est très fière du travail accompli par son équipe.", "g": "en-train-de-no-state" },
-        { "match": "Depuis longtemps, nos voisins savent que la rue va devenir piétonne.", "g": "en-train-de-no-state" },
-        { "match": "Regarde les enfants : ils aiment vraiment beaucoup ce spectacle de marionnettes !", "g": "en-train-de-no-state" },
-        { "match": "Ne lui répète pas l'adresse : il est en train de savoir parfaitement où nous habitons.", "g": "en-train-de-no-state" },
-        { "match": "Ce dessert est délicieux : tout le monde est en train d'aimer ta tarte aux framboises !", "g": "en-train-de-no-state" },
+        {
+          "match": "Sophie a terminé son appel il y a quelques secondes.",
+          "g": "venir-de-no-time",
+          "y": "改用 venir de + 不定式表示「刚刚」时，通常不保留具体时间 il y a quelques secondes → Sophie vient de terminer son appel."
+        },
+        {
+          "match": "Mes parents aiment beaucoup cette petite station balnéaire : ils y retournent chaque été.",
+          "g": "en-train-de-no-state",
+          "y": "aimer 在此表示持续感情，通常不用 être en train de，直接用直陈式现在时 → aiment",
+          "e": {
+            "sont en train d'aimer": "aimer 在此表示持续感情，通常不用于 être en train de 结构"
+          }
+        },
+        {
+          "match": "Aujourd'hui encore, Hélène est très fière du travail accompli par son équipe.",
+          "g": "en-train-de-no-state",
+          "y": "être 在此表示持续状态，通常不用 être en train de，直接用直陈式现在时 → est",
+          "e": {
+            "est en train d'être": "être 在此表示持续状态，通常不用于 être en train de 结构"
+          }
+        },
+        {
+          "match": "Depuis longtemps, nos voisins savent que la rue va devenir piétonne.",
+          "g": "en-train-de-no-state",
+          "y": "savoir 在此表示持续状态与认知，通常不用 être en train de，与 depuis longtemps 搭配直接用现在时 → savent",
+          "e": {
+            "sont en train de savoir": "savoir 在此表示持续状态与认知，通常不用于 être en train de 结构"
+          }
+        },
+        {
+          "match": "Regarde les enfants : ils aiment vraiment beaucoup ce spectacle de marionnettes !",
+          "g": "en-train-de-no-state",
+          "y": "aimer 表示感情，通常不用 sont en train d'aimer，直接用直陈式现在时 → aiment"
+        },
+        {
+          "match": "Ne lui répète pas l'adresse : il est en train de savoir parfaitement où nous habitons.",
+          "g": "en-train-de-no-state",
+          "y": "savoir 在此表示持续状态，通常不用于 être en train de，直接改为直陈式现在时 → sait"
+        },
+        {
+          "match": "Ce dessert est délicieux : tout le monde est en train d'aimer ta tarte aux framboises !",
+          "g": "en-train-de-no-state",
+          "y": "aimer 表示感情，通常不用于 être en train de，直接改为直陈式现在时 → aime"
+        },
         { "match": "Ne fais pas de bruit : les techniciens sont en train d'installer la fibre dans le couloir.", "g": "en-train-de-no-state" },
         { "match": "Le dernier métro a été supprimé hier soir, alors nous avons dû rentrer à pied, ce qui nous a pris près d'une heure.", "g": "devoir-pc-ambiguous" },
         { "match": "Les volets sont fermés et la voiture n'est plus dans la cour : nos voisins ont dû partir en vacances.", "g": "devoir-pc-ambiguous" },
@@ -15541,7 +15756,7 @@
         { "match": "Avec ce brouillard épais, l'avion n'a pas pu décoller à l'heure.", "g": "pouvoir-pc-imparfait" },
         { "match": "Dans sa jeunesse, mon grand-père pouvait marcher des heures en montagne.", "g": "pouvoir-pc-imparfait" },
         { "match": "Dans « Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse », « a pu » exprime une supposition sur le passé.", "g": "pouvoir-pc-imparfait" },
-        { "match": "Elle n'a pas voulu accepter l'offre, même si les conditions lui convenaient.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Les conditions lui convenaient et rien ne l'empêchait d'accepter l'offre, mais elle n'a pas voulu signer.", "g": "pouvoir-pc-imparfait" },
         { "match": "Il n'a pas voulu signer le document parce qu'il contestait cette clause.", "g": "pouvoir-pc-imparfait" },
         { "match": "Peut-être qu'il viendra nous voir dimanche après-midi.", "g": "il-se-peut-que" },
         { "match": "Il se peut qu'il vient ce soir.", "g": "il-se-peut-que" },
