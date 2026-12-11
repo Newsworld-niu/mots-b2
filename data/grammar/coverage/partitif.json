@@ -869,7 +869,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
       ],
-      "from": ["F-36"]
+      "from": ["F-36"],
+      "cross": {
+        "topic": "jouer-a-jouer-de",
+        "owner": { "point": "partitif", "rule": "faire-jouer-partitif" },
+        "peers": [{ "point": "contraction", "rule": "contract-fixed-frames" }]
+      }
     },
     {
       "id": "faire-jouer-chores-def",

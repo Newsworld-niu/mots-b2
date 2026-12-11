@@ -292,6 +292,8 @@ const LOCKED_IPA = [
   "art-gender r2 [lezotɛl]",
   "art-gender r4 [le aʁiko]",
   "art-gender r4 [ɑ̃ o]",
+  "contraction r0 [z]",
+  "contraction r0 [o]",
   "adj-agree r0 [pəti]",
   "adj-agree r0 [pətit]",
   "adj-agree r0 [ɡʁɑ̃]",

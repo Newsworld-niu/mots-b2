@@ -6432,4 +6432,24 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Je n'aime pas de café.", "Je n'aime pas {a:le} café.", "preference-def"],
     ["Mon père est un ingénieur.", "Mon père est ingénieur.", "zero-article-fixed"],
   ]);
+  const contractionPf = pointOf("contraction").pitfalls!;
+  assert.deepEqual(contractionPf.slice(0, 5).map((p) => p.wrong), [
+    "Je parle à les étudiants.",
+    "Je commence au comprendre.",
+    "Je viens du voir à la gare.",
+    "J'hésite aux déranger.",
+    "Je ne bois pas du café.",
+  ]);
+  assert.ok(!contractionPf.some((p) => p.wrong.includes("Clézio")), "contraction should no longer have a Clézio pitfall");
+  assert.deepEqual(contractionPf.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Il va au hôpital pour sa visite.", "Il va {p:à} l'hôpital pour sa visite.", "a-contract"],
+    ["Voici le bureau de le directeur.", "Voici le bureau {p:du} directeur.", "de-contract"],
+    ["Le restaurant est en face du hôtel.", "Le restaurant est en face {p:de} l'hôtel.", "de-contract"],
+    ["J'ai trouvé cette rue à l'hasard.", "J'ai trouvé cette rue {p:au} hasard.", "h-aspire-and-adj"],
+    ["Il parle du ancien directeur.", "Il parle {p:de} l'ancien directeur.", "h-aspire-and-adj"],
+    ["Tout le monde a besoin de l'argent pour vivre.", "Tout le monde a besoin {p:d'}argent pour vivre.", "de-absorbs-indef"],
+    ["J'ai très mal à dos depuis hier.", "J'ai très mal {p:au} dos depuis hier.", "contract-fixed-frames"],
+    ["J'ai préparé un gâteau à chocolat.", "J'ai préparé un gâteau {p:au} chocolat.", "a-composition-idiom"],
+    ["Cet automne, nous partons à Japon.", "Cet automne, nous partons {p:au} Japon.", "place-names-contract"],
+  ]);
 });

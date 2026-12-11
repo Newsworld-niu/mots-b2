@@ -1285,6 +1285,597 @@
         "y": "homard 为阳性嘘音 h 名词，部分冠词不省音，用 du homard。",
         "g": "h-aspire-partitif"
       }
+    ],
+    "contraction": [
+      {
+        "k": "f",
+        "s": "Je parle {à les} étudiants après le cours.",
+        "r": [
+          "aux"
+        ],
+        "z": "课后我和学生们交谈。",
+        "y": "介词 à 后接复数定冠词 les 必须缩合为 aux，即使后面的名词以元音开头。",
+        "g": "a-contract"
+      },
+      {
+        "k": "f",
+        "s": "Il va {au hôpital} pour sa visite.",
+        "r": [
+          "à l'hôpital"
+        ],
+        "z": "他去医院就诊。",
+        "y": "hôpital 以哑音 h 开头，单数定冠词先省音为 l'，à 遇 l' 不缩合，写 à l'hôpital。",
+        "g": "a-contract"
+      },
+      {
+        "s": "Grâce [aux] efforts de l'équipe, le projet a réussi.",
+        "x": [
+          [
+            "à les",
+            "复合介词 grâce à 后接定冠词 les 必须缩合为 aux"
+          ],
+          [
+            "au",
+            "efforts 是复数名词，须用 aux 而非单数 au"
+          ],
+          [
+            "à l'",
+            "复数名词即使以元音开头，à + les 也必须缩合为 aux"
+          ]
+        ],
+        "z": "多亏了团队的努力，项目取得了成功。",
+        "y": "复合介词 grâce à 遇复数定冠词 les 照常缩合为 grâce aux。",
+        "g": "a-contract"
+      },
+      {
+        "s": "Voici le dossier [auquel] le directeur a fait allusion.",
+        "x": [
+          [
+            "à lequel",
+            "复合关系代词 lequel 与介词 à 必须缩合为 auquel"
+          ],
+          [
+            "auxquels",
+            "dossier 为阳性单数，须用单数 auquel 而非复数 auxquels"
+          ],
+          [
+            "à laquelle",
+            "dossier 是阳性名词（un dossier），不能用阴性 à laquelle"
+          ]
+        ],
+        "z": "这就是主任提到的那份文件。",
+        "y": "复合关系代词中的定冠词 le 与介词 à 缩合为 auquel，指代阳性单数 dossier。",
+        "g": "a-contract"
+      },
+      {
+        "s": "Le maire souhaite une bonne année [à] tous les habitants.",
+        "x": [
+          [
+            "au",
+            "介词 à 与定冠词 les 之间被 tous 隔开，不能缩合"
+          ],
+          [
+            "aux",
+            "中间有 tous 隔开，à 与 les 不相邻，不缩合为 aux"
+          ],
+          [
+            "du",
+            "souhaiter qqch à qqn 用介词 à，不用 du"
+          ]
+        ],
+        "z": "市长祝全体居民新年快乐。",
+        "y": "介词 à 与定冠词 les 之间有 tout / tous 隔开时不缩合，写 à tous les。",
+        "g": "a-contract"
+      },
+      {
+        "s": "Le chef explique la recette [aux] apprentis qui l'écoutent.",
+        "x": [
+          [
+            "au",
+            "从句动词 l'écoutent 和名词复数 apprentis 表明是复数，虽同音但须写 aux"
+          ],
+          [
+            "à les",
+            "介词 à 与定冠词 les 必须缩合为 aux，不能分开写"
+          ],
+          [
+            "à l'",
+            "apprentis 为复数名词，不省音而须缩合为 aux"
+          ]
+        ],
+        "z": "主厨向听他讲解的学徒们说明菜谱。",
+        "y": "au 与 aux 同音 [o]，此处由复数名词 apprentis 和复数动词 l'écoutent 判断用 aux。",
+        "g": "a-contract"
+      },
+      {
+        "s": "La poste se trouve près [du] musée municipal.",
+        "x": [
+          [
+            "de le",
+            "复合介词 près de 遇阳性单数定冠词 le 必须缩合为 du"
+          ],
+          [
+            "des",
+            "musée municipal 为单数，须用单数 du 而非复数 des"
+          ],
+          [
+            "de la",
+            "musée 是阳性名词（un musée），不用阴性 de la"
+          ]
+        ],
+        "z": "邮局就在市立博物馆附近。",
+        "y": "复合介词 près de 遇阳性单数定冠词 le 照常缩合为 près du。",
+        "g": "de-contract"
+      },
+      {
+        "k": "f",
+        "s": "Voici le bureau {de le} directeur.",
+        "r": [
+          "du"
+        ],
+        "z": "这是主任的办公室。",
+        "y": "directeur 是辅音开头的阳性单数名词，de + le 必须缩合为 du。",
+        "g": "de-contract"
+      },
+      {
+        "k": "f",
+        "s": "Le restaurant est en face {du hôtel}.",
+        "r": [
+          "de l'hôtel"
+        ],
+        "z": "餐馆就在酒店正对面。",
+        "y": "hôtel 以哑音 h 开头，单数定冠词先省音为 l'，de 遇 l' 不缩合，写 de l'hôtel。",
+        "g": "de-contract"
+      },
+      {
+        "s": "C'est un quartier calme au milieu [duquel] se trouve un petit parc.",
+        "x": [
+          [
+            "de lequel",
+            "de + lequel 必须缩合为 duquel，不能分开写"
+          ],
+          [
+            "de laquelle",
+            "quartier 是阳性名词（un quartier），不能用阴性 de laquelle"
+          ],
+          [
+            "desquels",
+            "quartier 为单数，须用单数 duquel 而非复数 desquels"
+          ]
+        ],
+        "z": "这是一个安静的街区，正中央有一座小公园。",
+        "y": "复合关系代词 lequel 与 de 缩合为 duquel，指代阳性单数 un quartier。",
+        "g": "de-contract"
+      },
+      {
+        "s": "Ce roman historique est très apprécié [du] public.",
+        "x": [
+          [
+            "de le",
+            "被动施事介词 de 与定冠词 le 必须缩合为 du"
+          ],
+          [
+            "au",
+            "apprécié 引出施事用介词 de，不用 à 缩合的 au"
+          ],
+          [
+            "des",
+            "public 为单数名词，须用单数 du 而非复数 des"
+          ]
+        ],
+        "z": "这部历史小说深受公众好评。",
+        "y": "被动语态的施事介词 de 遇阳性单数定冠词 le 照常缩合为 du public。",
+        "g": "de-contract"
+      },
+      {
+        "s": "Ce soir, nous parlons [du] concert d'hier.",
+        "x": [
+          [
+            "de le",
+            "parler de 要求介词 de，与定冠词 le 必须缩合为 du"
+          ],
+          [
+            "le",
+            "parler 谈论某事须带介词 de，不能直接接定冠词 le"
+          ],
+          [
+            "de",
+            "特指昨天的那场音乐会须带定冠词并缩合为 du，不能用裸 de"
+          ]
+        ],
+        "h": "可换阴性 pièce 检验：de la pièce",
+        "z": "今晚我们聊昨天的音乐会。",
+        "y": "换成阴性名词 pièce 作 parler de la pièce，可见此处 du 为 de + le 缩合。",
+        "g": "partitif-vs-contract"
+      },
+      {
+        "k": "f",
+        "s": "Ce cours est dense, mais je commence {au} comprendre.",
+        "r": [
+          "à le"
+        ],
+        "z": "这门课内容很密，但我开始听懂它了。",
+        "y": "le 紧跟在动词原形 comprendre 前，是人称代词而非定冠词，à 与 le 分开写、不缩合。",
+        "g": "pronoun-no-contract"
+      },
+      {
+        "k": "f",
+        "s": "Il est tard, j'hésite {aux} déranger maintenant.",
+        "r": [
+          "à les"
+        ],
+        "z": "时间不早了，我犹豫现在要不要打扰他们。",
+        "y": "les 紧跟在动词原形 déranger 前，是宾语代词，不与 à 缩合为 aux。",
+        "g": "pronoun-no-contract"
+      },
+      {
+        "k": "f",
+        "s": "J'ai trouvé cette rue {à l'hasard}.",
+        "r": [
+          "au hasard"
+        ],
+        "z": "我碰巧发现了这条街。",
+        "y": "hasard 以嘘音 h 开头，不省音，阳性单数前 à + le 照常缩合为 au hasard。",
+        "g": "h-aspire-and-adj"
+      },
+      {
+        "s": "Cette lettre vient [de l'ancien] directeur de l'école.",
+        "x": [
+          [
+            "du ancien",
+            "紧邻冠词的 ancien 以元音开头，须先省音为 l'，写作 de l'ancien"
+          ],
+          [
+            "de la ancien",
+            "directeur 为阳性名词，且 ancien 以元音开头须省音为 de l'"
+          ],
+          [
+            "des anciens",
+            "directeur 为单数名词，不能用复数 des anciens"
+          ]
+        ],
+        "z": "这封信来自学校的前任校长。",
+        "y": "省音与缩合看紧邻词首音：ancien 元音开头，先省音为 l'，不缩合。",
+        "g": "h-aspire-and-adj"
+      },
+      {
+        "k": "f",
+        "s": "Il parle {du ancien} directeur.",
+        "r": [
+          "de l'ancien"
+        ],
+        "z": "他在谈论前任主任。",
+        "y": "辅音名词前插入元音开头的形容词 ancien 后，定冠词省音为 l'，写作 de l'ancien。",
+        "g": "h-aspire-and-adj"
+      },
+      {
+        "s": "Après cette semaine chargée, j'ai vraiment besoin [de] repos.",
+        "x": [
+          [
+            "du",
+            "avoir besoin de 后接泛指不可数名词用裸 de，不加部分冠词 du"
+          ],
+          [
+            "des",
+            "repos 为不可数单数，且泛指用裸 de"
+          ],
+          [
+            "le",
+            "avoir besoin 后须带介词 de，不能直接接定冠词 le"
+          ]
+        ],
+        "z": "忙完这周后，我真的需要休息。",
+        "y": "avoir besoin de 后接泛指不可数名词 repos 用裸 de。",
+        "g": "de-absorbs-indef"
+      },
+      {
+        "s": "Pour couper ce tissu, elle a besoin [d'une] paire de ciseaux.",
+        "x": [
+          [
+            "de",
+            "paire 为单数可数名词，avoir besoin de 后须保留不定冠词 d'une"
+          ],
+          [
+            "d'un",
+            "paire 是阴性名词（une paire），须用 d'une 而非 d'un"
+          ],
+          [
+            "des",
+            "paire 为单数名词，不能配复数 des"
+          ]
+        ],
+        "z": "为了裁剪这块布，她需要一把剪刀。",
+        "y": "avoir besoin de 接单数可数名词时保留不定冠词，写成 d'un / d'une。",
+        "g": "de-absorbs-indef"
+      },
+      {
+        "s": "Pour finir l'exercice, j'ai besoin [du] dictionnaire qui est sur ton bureau.",
+        "x": [
+          [
+            "de",
+            "dictionnaire 被关系从句限定为特指的那一本，定冠词回归并缩合为 du"
+          ],
+          [
+            "d'un",
+            "句中特指你桌上的那本词典，不能用泛指不定冠词 d'un"
+          ],
+          [
+            "des",
+            "dictionnaire 为单数名词，须用单数缩合 du"
+          ]
+        ],
+        "z": "做完这道题我需要你桌上的那本词典。",
+        "y": "名词被从句限定成特指对象时，定冠词回归并与 de 缩合为 du。",
+        "g": "de-absorbs-indef"
+      },
+      {
+        "k": "f",
+        "s": "Tout le monde a besoin {de l'argent} pour vivre.",
+        "r": [
+          "d'argent"
+        ],
+        "z": "每个人都需要钱来生活。",
+        "y": "这里泛指生活所需的钱，avoir besoin de 后接泛指不可数名词用裸 d'，不加 l'。",
+        "g": "de-absorbs-indef"
+      },
+      {
+        "s": "Le samedi après-midi, ils jouent [au] tennis au club.",
+        "x": [
+          [
+            "du",
+            "jouer 接球类运动用介词 à（au tennis），不用接乐器的 jouer de"
+          ],
+          [
+            "à le",
+            "介词 à 与阳性单数定冠词 le 必须缩合为 au"
+          ],
+          [
+            "le",
+            "jouer 接球类须带介词 à，不能直接接定冠词 le"
+          ]
+        ],
+        "z": "周六下午他们在俱乐部打网球。",
+        "y": "jouer à + 球类或游戏：tennis 为阳性单数，à + le 缩合为 au。",
+        "g": "contract-fixed-frames"
+      },
+      {
+        "s": "Après cette longue marche, j'ai mal [aux] pieds.",
+        "x": [
+          [
+            "à les",
+            "介词 à 与复数定冠词 les 必须缩合为 aux"
+          ],
+          [
+            "au",
+            "pieds 是复数名词，须用复数 aux 而非单数 au"
+          ],
+          [
+            "à",
+            "avoir mal à 后接身体部位须带定冠词，不能裸用 à"
+          ]
+        ],
+        "z": "走了这么久的路，我脚疼。",
+        "y": "avoir mal à + 身体部位须带定冠词并缩合：à + les pieds → aux pieds。",
+        "g": "contract-fixed-frames"
+      },
+      {
+        "k": "f",
+        "s": "J'ai très mal {à dos} depuis hier.",
+        "r": [
+          "au dos"
+        ],
+        "z": "从昨天起我背疼得厉害。",
+        "y": "avoir mal à + 身体部位须带定冠词，dos 为阳性单数，缩合为 au dos。",
+        "g": "contract-fixed-frames"
+      },
+      {
+        "s": "Le salon du livre se tient [du] 3 au 10 mai.",
+        "x": [
+          [
+            "de le",
+            "日期范围中的 de + le 必须缩合为 du"
+          ],
+          [
+            "de",
+            "日期起止区间固定用 du … au …，不能省去定冠词只写 de"
+          ],
+          [
+            "des",
+            "3 mai 是单数日期，须用单数 du 而非复数 des"
+          ]
+        ],
+        "z": "书展于五月三日至十日举行。",
+        "y": "星期、时段与日期起止区间用固定缩合框架 du … au …。",
+        "g": "contract-fixed-frames"
+      },
+      {
+        "s": "Les hirondelles reviennent [au] printemps et repartent en automne.",
+        "x": [
+          [
+            "en",
+            "春天固定用 au printemps，不用 en（夏、秋、冬才用 en）"
+          ],
+          [
+            "à le",
+            "à + le printemps 必须缩合为 au printemps"
+          ],
+          [
+            "dans le",
+            "表示「在春天」固定用 au printemps，不用 dans le"
+          ]
+        ],
+        "z": "燕子春天飞回来，秋天再飞走。",
+        "y": "四季表达中春天用缩合 au printemps，其余三季用 en。",
+        "g": "contract-fixed-frames"
+      },
+      {
+        "s": "À la boulangerie, j'ai acheté une tarte [aux] pommes.",
+        "x": [
+          [
+            "à les",
+            "介词 à 与复数定冠词 les 必须缩合为 aux"
+          ],
+          [
+            "au",
+            "pommes 为复数名词，须用 aux 而非单数 au"
+          ],
+          [
+            "de",
+            "表示食物配料风味的固定说法是 tarte aux pommes，不用 de"
+          ]
+        ],
+        "z": "我在面包店买了一个苹果派。",
+        "y": "表示食物配料与风味用 à + 定冠词并缩合：une tarte aux pommes。",
+        "g": "a-composition-idiom"
+      },
+      {
+        "s": "Pour le petit déjeuner, elle a servi du jus [d'orange] et de la confiture de fraises.",
+        "x": [
+          [
+            "de l'orange",
+            "jus d'orange 表饮品类别用裸 d'，不加定冠词 l'"
+          ],
+          [
+            "au orange",
+            "orange 以元音开头且果汁类别固定用 jus d'orange，不用 au"
+          ],
+          [
+            "du orange",
+            "果汁类别固定用裸 d'orange，不用缩合 du"
+          ]
+        ],
+        "z": "早餐她端上了橙汁和草莓酱。",
+        "y": "jus d'orange、confiture de fraises 等固定饮品食品类别用裸 de / d'。",
+        "g": "a-composition-idiom"
+      },
+      {
+        "k": "f",
+        "s": "J'ai préparé un gâteau {à chocolat}.",
+        "r": [
+          "au chocolat"
+        ],
+        "z": "我做了一个巧克力蛋糕。",
+        "y": "表示食物的风味配料须在介词 à 后带定冠词并缩合：au chocolat。",
+        "g": "a-composition-idiom"
+      },
+      {
+        "s": "Son frère a vécu trois ans [au] Japon avant de rentrer du Canada.",
+        "x": [
+          [
+            "à le",
+            "辅音开头的阳性国名 le Japon 遇介词 à 必须缩合为 au Japon"
+          ],
+          [
+            "en",
+            "辅音开头的阳性国名用 au，阴性或元音开头国名才用 en"
+          ],
+          [
+            "à",
+            "阳性国名不能裸用 à，须加定冠词缩合为 au"
+          ]
+        ],
+        "z": "他哥哥在从加拿大回国之前曾在日本住了三年。",
+        "y": "辅音开头的阳性国名遇介词 à 缩合为 au（au Japon）。",
+        "g": "place-names-contract"
+      },
+      {
+        "s": "Le ferry relie Portsmouth [au] Havre en quelques heures.",
+        "x": [
+          [
+            "à Le",
+            "城市名 Le Havre 内置的定冠词与介词 à 照常缩合为 au Havre，不同于人姓"
+          ],
+          [
+            "à",
+            "Le Havre 自带定冠词 Le，遇介词 à 须缩合为 au Havre"
+          ],
+          [
+            "aux",
+            "Le Havre 为阳性单数城市名，用 au 不用复数 aux"
+          ]
+        ],
+        "z": "渡轮几小时就能连通朴茨茅斯和勒阿弗尔。",
+        "y": "自带定冠词的城市名 Le Havre 遇 à 照常缩合为 au Havre。",
+        "g": "place-names-contract"
+      },
+      {
+        "k": "f",
+        "s": "Cet automne, nous partons {à Japon}.",
+        "r": [
+          "au Japon"
+        ],
+        "z": "今年秋天我们去日本。",
+        "y": "阳性国名 le Japon 遇介词 à 必须带定冠词并缩合为 au Japon。",
+        "g": "place-names-contract"
+      },
+      {
+        "s": "On connaît Victor Hugo comme l'auteur [des] Misérables.",
+        "x": [
+          [
+            "de Les",
+            "带复数定冠词的作品名 Les Misérables 遇介词 de 照常缩合为 des"
+          ],
+          [
+            "de",
+            "作品名自带复数定冠词 Les，遇 de 缩合为 des，不能省去冠词"
+          ],
+          [
+            "du",
+            "Les Misérables 为复数，缩合为 des 而非单数 du"
+          ]
+        ],
+        "z": "人们熟知维克多·雨果是《悲惨世界》的作者。",
+        "y": "带定冠词的报刊与文学作品名遇 de 照常缩合：des Misérables。",
+        "g": "place-names-contract"
+      },
+      {
+        "s": "Ils passent leurs vacances d'été [en] France.",
+        "x": [
+          [
+            "à la",
+            "阴性国名表「在 / 去」用 en France，不写 à la France"
+          ],
+          [
+            "au",
+            "France 为阴性国名，不用阳性国名介词 au"
+          ],
+          [
+            "dans",
+            "无修饰语的阴性国名表「在某国」用 en，不用 dans"
+          ]
+        ],
+        "z": "他们在法国度暑假。",
+        "y": "阴性国名表「在 / 去」用 en（en France），不写 à la France。",
+        "g": "place-names-contract"
+      },
+      {
+        "k": "f",
+        "s": "À la bibliothèque, j'ai emprunté un roman {de Le Clézio}.",
+        "r": [],
+        "z": "我在图书馆借了一本勒克莱齐奥的小说。",
+        "y": "Le Clézio 中的 Le 是现代姓氏的一部分，保持大写且不与 de 缩合，原句正确。",
+        "g": "surnames-no-contract"
+      },
+      {
+        "s": "Au Louvre, on peut admirer un tableau [du] Caravage.",
+        "x": [
+          [
+            "de",
+            "画家传统绰号 le Caravage 带定冠词，遇 de 缩合为 du，不能裸写 de"
+          ],
+          [
+            "au",
+            "表示「某画家的作品」用介词 de 缩合的 du，不用 au"
+          ],
+          [
+            "des",
+            "Caravage 指单人绰号，用单数 du 而非复数 des"
+          ]
+        ],
+        "z": "在卢浮宫可以欣赏到一幅卡拉瓦乔的画作。",
+        "y": "意大利画家带冠词的传统绰号（le Caravage）遇 de 照常缩合为 du Caravage。",
+        "g": "surnames-no-contract"
+      }
     ]
   }
 }

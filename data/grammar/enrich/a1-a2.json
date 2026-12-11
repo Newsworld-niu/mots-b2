@@ -745,7 +745,7 @@
     "contraction": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "介词 {p:à}、{p:de} 后面紧跟定冠词 le、les 时必须缩合成一个词（{p:au}、{p:aux}、{p:du}、{p:des}），跟 la、l' 时不缩合。核心层先掌握 à、de 与定冠词的缩合规则，并分清 du / des 的几种身份；进阶层攻克动词原形前代词 le / les 不缩合、嘘音 h 与前置形容词的边界、否定句变 de 以及 de 后吸收泛指冠词；细节层补充地名报刊、姓氏 Le / La 与 à 表原料特征的固定短语。",
+      "intro": "介词 {p:à}、{p:de} 后面紧跟定冠词 le、les 时必须缩合成一个词（{p:au}、{p:aux}、{p:du}、{p:des}），跟 la、l' 时不缩合。核心层先掌握 à、de 与定冠词的缩合规则，并分清 du / des 的几种身份；进阶层攻克动词原形前代词 le / les 不缩合、嘘音 h 与前置形容词的边界、否定句变 de、de 后吸收泛指冠词，以及运动疼痛时间区间、食物风味与国名地名里的固定缩合；细节层补充姓氏 Le / La 与画家绰号的区分。",
       "motto": "le / les 作冠词必缩 au / aux / du / des；la、l'、代词与姓氏不缩；否定泛指变 de",
       "decide": [
         "le / les 紧跟在动词原形前（如 à le voir、de les écouter）吗？ → 是宾语代词，不缩合，直接写 à le / à les / de le / de les；不是 → 下一步",
@@ -787,7 +787,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "à + 定冠词的缩合",
-          "text": "介词 {p:à}（去、在、给）后跟定冠词时，à + le 缩合为 {p:au}，à + les 缩合为 {p:aux}（复数名词即使以元音开头也缩合：aux enfants）；à + la 与 à + l'（元音或哑音 h 开头的单数名词先省音成 l'）不缩合。复合介词（jusqu'à、grâce à）和带定冠词的主有代词（penser au sien）遵循同样规律。",
+          "text": "介词 {p:à}（去、在、给）后跟定冠词时，à + le 缩合为 {p:au}，à + les 缩合为 {p:aux}（复数名词即使以元音开头也缩合，并连读出 [z] 音：aux enfants）；à + la 与 à + l'（元音或哑音 h 开头的单数名词先省音成 l'）不缩合。复合介词（jusqu'à、grâce à、face à）遵循同样规律；介词与定冠词中间被 tout 隔开时不缩合（à tous les、de toute la）。读音上 au 与 aux 同音 [o]，靠名词和上下文辨单复数。带定冠词的主有代词与复合关系代词同样缩合（au sien、auquel、auxquels），这类代词缩合读到能认即可。",
           "formula": [
             "{p:à} + le → {p:au}；{p:à} + les → {p:aux}（复数元音前同样缩合）",
             "{p:à} + la → à la；{p:à} + l' → à l'（不缩合）"
@@ -807,6 +807,16 @@
               "Nous avons retrouvé le chien grâce {p:aux} voisins, et Paul a pensé {p:au} sien.",
               "多亏了邻居们我们找回了狗，保罗也想到了他的那只。",
               "grâce à + les → grâce aux；penser à + le sien → au sien"
+            ],
+            [
+              "Il répond {p:à} tous les messages et parle {p:de} toute la classe.",
+              "他回复每一条消息，还谈到整个班级。",
+              "tout 隔开介词与定冠词时不缩合"
+            ],
+            [
+              "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt.",
+              "他和那位顾客交谈，再向顾客们解释方案，他想到的工具已经准备好了。",
+              "au / aux 同音靠上下文分单复数；复合关系代词 auquel 同样缩合"
             ]
           ]
         },
@@ -815,7 +825,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "de + 定冠词的缩合",
-          "text": "介词 {p:de}（……的、从……、关于……）后跟定冠词时，de + le 缩合为 {p:du}，de + les 缩合为 {p:des}（复数名词即使以元音开头也缩合：des examens）；de + la 与 de + l'（元音或哑音 h 开头的单数名词）不缩合。复合介词（à côté de、en face de、autour de、à cause de、près de）中的 de 同样按此缩合。",
+          "text": "介词 {p:de}（……的、从……、关于……）后跟定冠词时，de + le 缩合为 {p:du}，de + les 缩合为 {p:des}（复数名词即使以元音开头也缩合：des examens）；de + la 与 de + l'（元音或哑音 h 开头的单数名词）不缩合。复合介词（à côté de、en face de、autour de、à cause de、près de）中的 de 同样按此缩合。复合关系代词 lequel 与 de 连用时，阳单和复数缩合（duquel、desquels、desquelles），阴单 de laquelle 分写；被动语态里由 de 引出的施事补语同样缩合（être aimé {p:du} public），这两类用法读到能认即可。",
           "formula": [
             "{p:de} + le → {p:du}；{p:de} + les → {p:des}（复数元音前同样缩合）",
             "{p:de} + la → de la；{p:de} + l' → de l'（不缩合）"
@@ -835,6 +845,16 @@
               "Les résultats {p:des} examens sont affichés près {p:des} écoles.",
               "考试成绩张贴在几所学校附近。",
               "复数即使元音开头，de + les 同样缩合为 des"
+            ],
+            [
+              "Voici le livre {p:du} directeur, le sujet {p:duquel} nous parlons et la raison {p:de} laquelle il hésite.",
+              "这是主任的书、我们讨论的话题，以及他犹豫的原因。",
+              "de + le → du；duquel 缩合，de laquelle 分写"
+            ],
+            [
+              "Ce chanteur est très aimé {p:du} public.",
+              "这位歌手深受公众喜爱。",
+              "被动语态里的施事 de 遇 le 同样缩合为 du"
             ]
           ]
         },
@@ -893,10 +913,10 @@
           "tier": "advanced",
           "group": "代词、语音与否定边界",
           "h": "嘘音 h 与前置形容词对缩合的影响",
-          "text": "缩合与省音只看紧挨在冠词后面的第一个词：单数名词以嘘音 h 开头时不省音，因此阳性仍须缩合（au hasard、au héros、du héros）；如果元音或哑音 h 开头的单数名词前插了辅音开头的形容词，冠词也不再省音，阳性随之缩合（à l'étage → {p:au} dernier étage、de l'hôtel → {p:du} grand hôtel），阴性则写 {p:de la} même époque。",
+          "text": "缩合与省音只看紧挨在冠词后面的第一个音：单数名词以嘘音 h 开头时不省音，因此阳性仍须缩合（au hasard、au héros、du héros）；如果元音或哑音 h 开头的单数名词前插了辅音开头的形容词，冠词也不再省音，阳性随之缩合（à l'étage → {p:au} dernier étage、de l'hôtel → {p:du} grand hôtel、de l'enfant → {p:du} jeune enfant），阴性则写 {p:de la} même époque。相反，辅音开头名词前插了元音开头的形容词时，定冠词先省音成 l'、不再缩合（du directeur → {p:de} l'ancien directeur）。",
           "formula": [
             "嘘音 h（阳性单数）→ {p:au} hasard、{p:du} héros（不省音，照常缩合）",
-            "元音名词前插辅音形容词 → {p:au} dernier étage、{p:du} grand hôtel、{p:de la} même époque"
+            "紧邻首音定省缩：{p:au} dernier étage、{p:du} jeune enfant ↔ {p:de} l'ancien directeur"
           ],
           "ex": [
             [
@@ -908,6 +928,11 @@
               "Notre chambre est {p:au} dernier étage, et cette église n'est pas {p:de la} même époque.",
               "我们的房间在顶层，这座教堂不是同一时期的。",
               "dernier、même 紧接在冠词后且为辅音开头 → 分别用 au、de la"
+            ],
+            [
+              "Il parle {p:de} l'ancien directeur, tandis que nous parlons {p:du} jeune enfant.",
+              "他在谈论前任主任，而我们在谈论那个年幼的孩子。",
+              "缩合与省音看紧邻音：ancien 元音用 de l'，jeune 辅音用 du"
             ]
           ]
         },
@@ -938,7 +963,7 @@
           "id": "de-absorbs-indef",
           "tier": "advanced",
           "group": "代词、语音与否定边界",
-          "h": "avoir besoin / envie de 后泛指用裸 de",
+          "h": "avoir besoin / envie de 用裸 de",
           "text": "在 avoir besoin de、avoir envie de 等自带介词 de 的结构后，接泛指不可数名词或复数名词时用裸 {p:de} / {p:d'}（J'ai besoin d'argent、J'ai besoin de conseils），接单数可数名词时仍保留 {p:d'}un / {p:d'}une（J'ai besoin d'un stylo）；名词被限定为具体某一个时，定冠词回归并按需缩合（J'ai besoin {p:du} livre que tu m'as prêté）。详则见 B2「冠词的细节」。",
           "formula": [
             "avoir besoin / envie {p:de} + 泛指不可数 / 复数 → 裸 {p:de} / {p:d'}（单数可数仍用 {p:d'}un / une）",
@@ -958,14 +983,74 @@
           ]
         },
         {
+          "id": "contract-fixed-frames",
+          "tier": "advanced",
+          "group": "专有名词与固定搭配",
+          "h": "运动、疼痛与时间范围里的固定缩合",
+          "text": "几类高频固定搭配常出现 à、de 的缩合：jouer à + 球类或游戏（jouer {p:au} tennis、{p:aux} cartes，对比 jouer de + 乐器）；avoir mal à + 身体部位带定冠词并按需缩合（avoir mal {p:au} dos、{p:à la} tête、{p:aux} dents）；星期、时段或日期的起止范围用 du … au …（{p:du} lundi {p:au} vendredi、{p:du} matin {p:au} soir、{p:du} 3 {p:au} 10 mai）。注意季节的边界：春天用缩合 {p:au} printemps，其余三季用介词 en 不带冠词（en été、en automne、en hiver）。",
+          "formula": [
+            "jouer {p:au} tennis / {p:aux} cartes；avoir mal {p:au} dos / {p:à la} tête / {p:aux} dents",
+            "范围：{p:du} lundi {p:au} vendredi、{p:du} 3 {p:au} 10 mai；季节：{p:au} printemps ↔ en été / en hiver"
+          ],
+          "ex": [
+            [
+              "Le dimanche, il joue {p:au} tennis avec son frère et {p:aux} cartes le soir.",
+              "周日他和哥哥打网球，晚上打牌。",
+              "jouer à + 球类、游戏 → au / aux"
+            ],
+            [
+              "J'ai mal {p:au} dos, elle a mal {p:à la} tête et il a mal {p:aux} dents.",
+              "我背疼，她头疼，他牙疼。",
+              "avoir mal à + 身体部位带定冠词并按需缩合"
+            ],
+            [
+              "La médiathèque est ouverte {p:du} mardi {p:au} samedi, et l'exposition dure {p:du} 3 {p:au} 10 mai.",
+              "多媒体图书馆周二至周六开放，展览从五月三日持续到十日。",
+              "星期与日期区间均用 du … au …"
+            ],
+            [
+              "Les fleurs s'ouvrent {p:au} printemps, mais il fait très chaud {p:en} été et froid {p:en} hiver.",
+              "春天花开，但夏天很热、冬天很冷。",
+              "au printemps 用缩合，其余三季用 en"
+            ]
+          ]
+        },
+        {
+          "id": "a-composition-idiom",
+          "tier": "advanced",
+          "group": "专有名词与固定搭配",
+          "h": "表原料、风味与特征的 au / à la / aux",
+          "text": "表示食物的配料风味或人、物的显著特征时，介词 à 常与定冠词缩合使用：une tarte {p:aux} pommes（苹果派）、un sandwich {p:au} jambon（火腿三明治）、une glace {p:à} la vanille（香草冰淇淋）、la fille {p:aux} yeux bleus（蓝眼睛的女孩）。常见倾向里，au / à la / aux 多表风味或配料，而 de 多表饮品或食品类别（un jus {p:d'}orange、une confiture {p:de} fraises）。",
+          "formula": [
+            "食物配料 / 特征：名词 + {p:au} / {p:à la} / {p:aux} + 特征名词（对比类别 jus {p:d'}orange）"
+          ],
+          "ex": [
+            [
+              "Je prends une tarte {p:aux} pommes et un sandwich {p:au} jambon.",
+              "我要一份苹果派和一个火腿三明治。",
+              "aux pommes、au jambon 表配料风味"
+            ],
+            [
+              "La fille {p:aux} yeux bleus choisit une glace {p:à} la vanille.",
+              "那个蓝眼睛的女孩选一份香草冰淇淋。",
+              "aux yeux bleus 表外貌特征；à la vanille 表口味"
+            ],
+            [
+              "Au goûter, il préfère un gâteau {p:au} chocolat et un jus {p:d'}orange.",
+              "下午茶时他更喜欢巧克力蛋糕和橙汁。",
+              "au chocolat 表风味配料，jus d'orange 表类别"
+            ]
+          ]
+        },
+        {
           "id": "place-names-contract",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "专有名词与固定搭配",
           "h": "地名、国名与报刊名里的冠词缩合",
-          "text": "自带定冠词的城市名、国名和报刊名遇 à、de 时同样缩合：Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，le Japon → {p:au} Japon，les États-Unis → {p:aux} États-Unis / {p:des} États-Unis；报刊名如 le Monde → un article {p:du} Monde，le Figaro → une interview {p:au} Figaro。",
+          "text": "辅音开头的阳性国名和复数国名遇 à、de 时必须缩合：le Japon → {p:au} Japon、le Canada → {p:du} Canada、les États-Unis → {p:aux} États-Unis / {p:des} États-Unis；而阴性国名表「在 / 去」用 en，不写 à la（en France）。此外，自带定冠词的城市名（Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，区别于不缩合的人姓 Le）以及报刊、作品名（le Monde → un article {p:du} Monde、Les Misérables → l'auteur {p:des} Misérables）同样照常缩合，这两类专名读到能认即可。",
           "formula": [
-            "带冠词地名 / 国名：{p:au} Caire、{p:du} Havre、{p:au} Japon、{p:des} États-Unis",
-            "报刊名：un article {p:du} Monde、une interview {p:au} Figaro"
+            "国名：阳性 / 复数缩合（{p:au} Japon、{p:du} Canada、{p:aux} États-Unis）；阴性用 en（en France）",
+            "带冠词城市名与报刊作品：{p:au} Havre、{p:du} Caire、{p:du} Monde、l'auteur {p:des} Misérables"
           ],
           "ex": [
             [
@@ -977,6 +1062,16 @@
               "Je lis un article {p:du} Monde sur la vie {p:au} Havre.",
               "我在读《世界报》上一篇关于勒阿弗尔生活的文章。",
               "le Monde → du Monde；Le Havre → au Havre"
+            ],
+            [
+              "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France.",
+              "她今年冬天去日本工作，而她姐姐留在法国。",
+              "阳性国名缩合为 au Japon，阴性国名用 en France"
+            ],
+            [
+              "Victor Hugo est l'auteur {p:des} Misérables, un roman célèbre dans le monde entier.",
+              "维克多·雨果是《悲惨世界》的作者，这部小说举世闻名。",
+              "带复数冠词的作品名遇 de 同样缩合为 des"
             ]
           ]
         },
@@ -985,7 +1080,7 @@
           "tier": "detail",
           "group": "专有名词与固定搭配",
           "h": "姓氏中的 Le / La 不缩合（对比画家绰号）",
-          "text": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合：un roman {p:de} Le Clézio、les jardins {p:de} Le Nôtre（阴性 La 本来也不缩合：les fables de La Fontaine）。而意大利文艺复兴画家等传统带冠词的绰号则照常缩合：un tableau {p:du} Titien、une toile {p:du} Caravage。",
+          "text": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合：un roman {p:de} Le Clézio、les jardins {p:de} Le Nôtre（阴性 La 本来也不缩合：les fables de La Fontaine）。不要把人姓内置的 Le 与地名内置的 Le（au Havre）混淆：地名和意大利文艺复兴画家等传统带冠词的绰号照常缩合（un tableau {p:du} Titien、une toile {p:du} Caravage）。这类人名专名区分读到能认即可。",
           "formula": [
             "现代姓氏不缩合：{p:de} Le Clézio、{p:de} Le Nôtre、{p:de} La Fontaine",
             "传统带冠词绰号缩合：{p:du} Titien、{p:du} Caravage"
@@ -1000,28 +1095,6 @@
               "Les élèves étudient les fables {p:de} La Fontaine et les jardins {p:de} Le Nôtre.",
               "学生们学习拉封丹的寓言和勒诺特尔的园林。",
               "姓氏中的 La、Le 均保留大写且不缩合"
-            ]
-          ]
-        },
-        {
-          "id": "a-composition-idiom",
-          "tier": "detail",
-          "group": "专有名词与固定搭配",
-          "h": "表原料、风味与特征的 au / à la / aux",
-          "text": "表示食物的配料风味或人、物的显著特征时，介词 à 常与定冠词缩合使用：une tarte {p:aux} pommes（苹果派）、un sandwich {p:au} jambon（火腿三明治）、une glace {p:à} la vanille（香草冰淇淋）、la fille {p:aux} yeux bleus（蓝眼睛的女孩）。",
-          "formula": [
-            "食物配料 / 特征：名词 + {p:au} / {p:à la} / {p:aux} + 特征名词"
-          ],
-          "ex": [
-            [
-              "Je prends une tarte {p:aux} pommes et un sandwich {p:au} jambon.",
-              "我要一份苹果派和一个火腿三明治。",
-              "aux pommes、au jambon 表配料风味"
-            ],
-            [
-              "La fille {p:aux} yeux bleus choisit une glace {p:à} la vanille.",
-              "那个蓝眼睛的女孩选一份香草冰淇淋。",
-              "aux yeux bleus 表外貌特征；à la vanille 表口味"
             ]
           ]
         }
@@ -1177,10 +1250,58 @@
           "tag": "negation-de-vs-contract"
         },
         {
-          "wrong": "J'ai lu un roman du Clézio.",
-          "right": "J'ai lu un roman {p:de} Le Clézio.",
-          "why": "把姓氏里的 Le 当成冠词缩合了。Le Clézio、Le Nôtre 的 Le 是姓氏本身，保持大写、不缩合；地名（au Havre）和画家绰号（du Titien）里的冠词才缩合。",
-          "tag": "surnames-no-contract"
+          "wrong": "Il va au hôpital pour sa visite.",
+          "right": "Il va {p:à} l'hôpital pour sa visite.",
+          "why": "hôpital 以哑音 h 开头，单数定冠词先省音为 l'，à 遇 l' 不缩合，写作 à l'hôpital。",
+          "tag": "a-contract"
+        },
+        {
+          "wrong": "Voici le bureau de le directeur.",
+          "right": "Voici le bureau {p:du} directeur.",
+          "why": "directeur 是辅音开头的阳性单数名词，介词 de 与定冠词 le 必须缩合为 du。",
+          "tag": "de-contract"
+        },
+        {
+          "wrong": "Le restaurant est en face du hôtel.",
+          "right": "Le restaurant est en face {p:de} l'hôtel.",
+          "why": "hôtel 以哑音 h 开头，单数定冠词先省音为 l'，de 遇 l' 不缩合，写作 de l'hôtel。",
+          "tag": "de-contract"
+        },
+        {
+          "wrong": "J'ai trouvé cette rue à l'hasard.",
+          "right": "J'ai trouvé cette rue {p:au} hasard.",
+          "why": "hasard 以嘘音 h 开头，不省音，阳性单数前 à + le 照常缩合为 au hasard。",
+          "tag": "h-aspire-and-adj"
+        },
+        {
+          "wrong": "Il parle du ancien directeur.",
+          "right": "Il parle {p:de} l'ancien directeur.",
+          "why": "省音与缩合看紧邻冠词的词：ancien 以元音开头，先省音为 l'，写作 de l'ancien directeur。",
+          "tag": "h-aspire-and-adj"
+        },
+        {
+          "wrong": "Tout le monde a besoin de l'argent pour vivre.",
+          "right": "Tout le monde a besoin {p:d'}argent pour vivre.",
+          "why": "这里泛指生活所需的钱，avoir besoin de 后接泛指不可数名词用裸 d'，不加定冠词 l'。",
+          "tag": "de-absorbs-indef"
+        },
+        {
+          "wrong": "J'ai très mal à dos depuis hier.",
+          "right": "J'ai très mal {p:au} dos depuis hier.",
+          "why": "avoir mal à + 身体部位须带定冠词，dos 为阳性单数，à + le 缩合为 au dos。",
+          "tag": "contract-fixed-frames"
+        },
+        {
+          "wrong": "J'ai préparé un gâteau à chocolat.",
+          "right": "J'ai préparé un gâteau {p:au} chocolat.",
+          "why": "表示食物的风味配料时，介词 à 后带定冠词并缩合：chocolat 为阳性，写作 au chocolat。",
+          "tag": "a-composition-idiom"
+        },
+        {
+          "wrong": "Cet automne, nous partons à Japon.",
+          "right": "Cet automne, nous partons {p:au} Japon.",
+          "why": "辅音开头的阳性国名 le Japon 遇介词 à 必须缩合为 au Japon，不能省去定冠词。",
+          "tag": "place-names-contract"
         }
       ],
       "pairs": [
@@ -1290,7 +1411,43 @@
         { "match": "L'Afrique est le continent le plus chaud de la planète.", "g": "de-contract" },
         { "match": "Il fait le plein à la station-service près de l'autoroute.", "g": "a-contract" },
         { "match": "Quand il fait beau, on peut s'installer à la terrasse.", "g": "a-contract" },
-        { "match": "Je dépose ma valise à la consigne de la gare.", "g": "a-contract" }
+        { "match": "Je dépose ma valise à la consigne de la gare.", "g": "a-contract" },
+        { "match": "Je parle à les étudiants après le cours.", "g": "a-contract" },
+        { "match": "Il va au hôpital pour sa visite.", "g": "a-contract" },
+        { "match": "Grâce aux efforts de l'équipe, le projet a réussi.", "g": "a-contract" },
+        { "match": "Voici le dossier auquel le directeur a fait allusion.", "g": "a-contract", "tier": "detail" },
+        { "match": "Le maire souhaite une bonne année à tous les habitants.", "g": "a-contract" },
+        { "match": "Le chef explique la recette aux apprentis qui l'écoutent.", "g": "a-contract" },
+        { "match": "La poste se trouve près du musée municipal.", "g": "de-contract" },
+        { "match": "Voici le bureau de le directeur.", "g": "de-contract" },
+        { "match": "Le restaurant est en face du hôtel.", "g": "de-contract" },
+        { "match": "C'est un quartier calme au milieu duquel se trouve un petit parc.", "g": "de-contract", "tier": "detail" },
+        { "match": "Ce roman historique est très apprécié du public.", "g": "de-contract", "tier": "detail" },
+        { "match": "Ce soir, nous parlons du concert d'hier.", "g": "partitif-vs-contract" },
+        { "match": "Ce cours est dense, mais je commence au comprendre.", "g": "pronoun-no-contract" },
+        { "match": "Il est tard, j'hésite aux déranger maintenant.", "g": "pronoun-no-contract" },
+        { "match": "J'ai trouvé cette rue à l'hasard.", "g": "h-aspire-and-adj" },
+        { "match": "Cette lettre vient de l'ancien directeur de l'école.", "g": "h-aspire-and-adj" },
+        { "match": "Il parle du ancien directeur.", "g": "h-aspire-and-adj" },
+        { "match": "Après cette semaine chargée, j'ai vraiment besoin de repos.", "g": "de-absorbs-indef" },
+        { "match": "Pour couper ce tissu, elle a besoin d'une paire de ciseaux.", "g": "de-absorbs-indef" },
+        { "match": "Pour finir l'exercice, j'ai besoin du dictionnaire qui est sur ton bureau.", "g": "de-absorbs-indef" },
+        { "match": "Tout le monde a besoin de l'argent pour vivre.", "g": "de-absorbs-indef" },
+        { "match": "Le samedi après-midi, ils jouent au tennis au club.", "g": "contract-fixed-frames" },
+        { "match": "Après cette longue marche, j'ai mal aux pieds.", "g": "contract-fixed-frames" },
+        { "match": "J'ai très mal à dos depuis hier.", "g": "contract-fixed-frames" },
+        { "match": "Le salon du livre se tient du 3 au 10 mai.", "g": "contract-fixed-frames" },
+        { "match": "Les hirondelles reviennent au printemps et repartent en automne.", "g": "contract-fixed-frames" },
+        { "match": "À la boulangerie, j'ai acheté une tarte aux pommes.", "g": "a-composition-idiom" },
+        { "match": "Pour le petit déjeuner, elle a servi du jus d'orange et de la confiture de fraises.", "g": "a-composition-idiom" },
+        { "match": "J'ai préparé un gâteau à chocolat.", "g": "a-composition-idiom" },
+        { "match": "Son frère a vécu trois ans au Japon avant de rentrer du Canada.", "g": "place-names-contract" },
+        { "match": "Le ferry relie Portsmouth au Havre en quelques heures.", "g": "place-names-contract", "tier": "detail" },
+        { "match": "Cet automne, nous partons à Japon.", "g": "place-names-contract" },
+        { "match": "On connaît Victor Hugo comme l'auteur des Misérables.", "g": "place-names-contract", "tier": "detail" },
+        { "match": "Ils passent leurs vacances d'été en France.", "g": "place-names-contract" },
+        { "match": "À la bibliothèque, j'ai emprunté un roman de Le Clézio.", "g": "surnames-no-contract" },
+        { "match": "Au Louvre, on peut admirer un tableau du Caravage.", "g": "surnames-no-contract" }
       ]
     },
     "adj-agree": {
