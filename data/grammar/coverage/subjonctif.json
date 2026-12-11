@@ -168,7 +168,7 @@
       "rule": "subj-etre-avoir",
       "claim": "être 的命令式 sois / soyons / soyez 与虚拟式同形，读到能认。",
       "cue": "sois / soyons / soyez 与命令式同形，读到能认",
-      "examples": ["Il faut que tu {v:sois} prudent sur cette route verglacée."],
+      "examples": ["{v:Sois} prudent sur la route, et {v:soyez} à l'heure demain matin !"],
       "drills": [{ "s": "« Soyez prudents en rentrant, la chaussée est glissante ! »" }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 命令式与虚拟式同形", "status": "unchecked" }
@@ -220,7 +220,7 @@
       "rule": "subj-core-irreg",
       "claim": "区分命令式 Veuillez… 与虚拟式 que vous vouliez，不在从句中误用 veuillez。",
       "cue": "命令式 Veuillez… 与虚拟式 que vous vouliez 分开",
-      "examples": ["Il faut que nous {v:allions} à la préfecture dès demain matin."],
+      "examples": ["Nous sommes heureux que vous {v:vouliez} participer au projet."],
       "wrong": ["Je suis ravi que vous veuillez venir à notre fête."],
       "drills": [{ "s": "Je suis ravi que vous veuillez venir à notre fête." }],
       "refs": [
@@ -341,7 +341,7 @@
       "rule": "subj-triggers-verbs",
       "claim": "il faut 引导虚拟式从句时不可省略连词 que（不能写 Il faut tu sois…）。",
       "cue": "法语从句不能省略 que，须写全 Il faut que tu sois",
-      "examples": ["Je veux {k:que} tu {v:viennes} dès ce soir."],
+      "examples": ["{k:Il faut que} tu {v:prennes} le train de huit heures."],
       "wrong": ["Il faut tu sois à l'heure demain."],
       "drills": [{ "s": "Il faut tu sois à l'heure demain." }],
       "refs": [
@@ -589,7 +589,7 @@
       "rule": "subj-two-stems",
       "claim": "boire 在 nous / vous 退回 buv- 词干，不能写成 que nous boivions。",
       "cue": "nous / vous 退回现在时 nous buvons 的词干",
-      "examples": ["Il vaut mieux qu'elle {v:boive} beaucoup d'eau pendant la randonnée."],
+      "examples": ["Il vaudrait mieux que nous {v:buvions} davantage d'eau en été."],
       "wrong": ["Il vaudrait mieux que nous boivions moins de café."],
       "drills": [{ "s": "Il vaudrait mieux que nous boivions moins de café." }],
       "refs": [
@@ -707,8 +707,14 @@
       "rule": "subj-ier-yer",
       "claim": "payer 单数 paie / paye 两写均可，rire 在 nous 写作 que nous riions，读到能认。",
       "cue": "payer 单数 paie / paye 两写均可，rire 在 nous 写作",
-      "examples": ["Il faut que nous étud{v:iions} ce dossier et que nous r{v:iions} un peu."],
-      "drills": [{ "s": "Il faut que nous riions un peu pour détendre l'atmosphère." }],
+      "examples": [
+        "Il faut que nous étud{v:iions} ce dossier et que nous r{v:iions} un peu.",
+        "Il faut que je {v:paie} (ou {v:paye}) le loyer avant le cinq."
+      ],
+      "drills": [
+        { "s": "Il faut que nous riions un peu pour détendre l'atmosphère." },
+        { "s": "Il faut que je paye le loyer avant la fin de la semaine." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "payer 双拼与 rire 双 i", "status": "unchecked" }
       ],
@@ -721,8 +727,14 @@
       "rule": "subj-impersonal-irreg",
       "claim": "无人称动词 falloir 和 pleuvoir 的虚拟式为 qu'il faille、qu'il pleuve。",
       "cue": "无人称 falloir 的虚拟式为 qu'il faille",
-      "examples": ["Je crains qu'il ne {v:faille} reporter la réunion à lundi."],
-      "drills": [{ "s": "Je crains qu'il ne faille tout recommencer depuis le début." }],
+      "examples": [
+        "Je crains qu'il ne {v:faille} reporter la réunion à lundi.",
+        "{k:Bien qu'}il {v:pleuve} depuis ce matin, le marché reste ouvert."
+      ],
+      "drills": [
+        { "s": "Je crains qu'il ne faille tout recommencer depuis le début." },
+        { "s": "Je ne crois pas qu'il pleuve demain matin." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "falloir 与 pleuvoir 虚拟式", "status": "unchecked" }
       ],
@@ -778,7 +790,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "subj-triggers-doubt",
-      "claim": "il est possible que / il se peut que 接虚拟式，对比接直陈式的 peut-être que、sans doute。",
+      "claim": "il est possible que / il se peut que 接虚拟式。",
       "cue": "il est possible que、il se peut que + 虚拟式",
       "examples": ["{k:Il se peut qu'}il {v:pleuve}, mais {k:il est probable que} le soleil {v:reviendra}."],
       "drills": [
@@ -788,12 +800,29 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "可能性结构与 peut-être que 语式对比", "status": "unchecked" }
       ],
-      "from": ["F-27", "F-30"],
+      "from": ["F-27"],
       "cross": {
         "topic": "il-se-peut-que-subjonctif",
         "owner": { "point": "modaux", "rule": "il-se-peut-que" },
         "peers": [{ "point": "subjonctif", "rule": "subj-triggers-doubt" }]
       }
+    },
+    {
+      "id": "subj-triggers-doubt-peut-etre-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "subj-triggers-doubt",
+      "claim": "peut-être que、sans doute 虽表示可能，本身不触发虚拟式，后面用直陈式（也可用条件式）。",
+      "cue": "对比副词 peut-être que、sans doute + 直陈式",
+      "examples": ["Elle n'est pas encore là : elle {v:a} {k:sans doute} raté son train, et {k:peut-être qu'}elle {v:prendra} le suivant."],
+      "drills": [
+        { "s": "Peut-être qu'elle fera ce détour demain." },
+        { "s": "Il est en retard : il ait sans doute raté son bus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "peut-être que、sans doute 与直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
     },
     {
       "id": "subj-triggers-doubt-probable",
@@ -926,8 +955,11 @@
       "rule": "subj-conjs",
       "claim": "parce que、pendant que、dès que、même si 均接直陈式，区别于虚拟式连词。",
       "cue": "注意 parce que、pendant que、dès que",
-      "examples": ["{k:Bien qu'}il {v:fasse} encore frais le matin, les terrasses sont pleines."],
-      "drills": [{ "s": "Nous maintenons la sortie scolaire bien que le ciel soit très couvert." }],
+      "examples": ["Elle lit {k:pendant que} les enfants {v:dorment}, {k:parce qu'}elle {v:a} enfin un moment de calme."],
+      "drills": [
+        { "s": "Nous maintenons la sortie scolaire bien que le ciel soit très couvert." },
+        { "s": "Nous restons à l'intérieur parce qu'il pleut très fort." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "直陈式连词与虚拟式连词对照", "status": "unchecked" }
       ],
@@ -940,7 +972,7 @@
       "rule": "subj-conjs",
       "claim": "区分连写的 quoique（尽管）与分写的 quoi que（无论什么），读到能认。",
       "cue": "辨认 quoique（尽管）vs quoi que（无论什么）",
-      "examples": ["Il reste ici {k:sans qu'}on lui {v:dise} rien, {k:quoi que} tu décides."],
+      "examples": ["{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}."],
       "drills": [{ "s": "Quoi que tu décides pour la suite, je respecterai ton choix." }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "quoique 与 quoi que 辨析", "status": "unchecked" }
@@ -954,8 +986,11 @@
       "rule": "subj-conjs",
       "claim": "malgré que 在规范用法中有争议，正式书面改用 bien que，读到能认。",
       "cue": "malgré que 有争议、书面用 bien que，均读到能认",
-      "examples": ["{k:Bien qu'}il {v:fasse} encore frais le matin, les terrasses sont pleines."],
-      "drills": [{ "s": "Dans un essai formel : « Bien que les délais soient courts, le projet reste viable. »" }],
+      "examples": ["On continue la réunion {k:malgré qu'}il {v:soit} tard."],
+      "drills": [
+        { "s": "Dans un essai formel : « Bien que les délais soient courts, le projet reste viable. »" },
+        { "s": "À l'oral, un collègue dit : « On poursuit malgré qu'il soit tard. »" }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "malgré que 的规范争议", "status": "unchecked" }
       ],
@@ -1022,7 +1057,7 @@
       "rule": "subj-vs-esperer-penser",
       "claim": "区分 souhaiter que（虚拟式）与 espérer que（直陈式）。",
       "cue": "对比 souhaiter que + 虚拟式",
-      "examples": ["J'{v:espère} qu'elle {v:pourra} nous rejoindre vendredi soir."],
+      "examples": ["Je {v:souhaite} qu'il {v:vienne}, et j'{v:espère} qu'il {v:pourra} rester dîner."],
       "drills": [{ "s": "Tout le monde espère que les négociations aboutiront avant la fin du mois." }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "espérer 与 souhaiter 语式对比", "status": "unchecked" }
@@ -1154,7 +1189,7 @@
       "rule": "subj-apres-que",
       "claim": "区分接虚拟式的 avant que 与规范接直陈式的 après que。",
       "cue": "对比接虚拟式的 avant que",
-      "examples": ["{k:Après que} l'arbitre {v:a sifflé} la fin du match, le public applaudit."],
+      "examples": ["Ferme les fenêtres {k:avant qu'}il {v:pleuve} ; nous sortirons {k:après que} l'orage {v:sera} passé."],
       "drills": [{ "s": "Le guide a expliqué le parcours avant que nous ne prenions le sentier." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avant que 与 après que 语式对比", "status": "unchecked" }
@@ -1561,14 +1596,14 @@
     },
     {
       "id": "D4",
-      "topic": "peut-être que / sans doute（F-30）并入 F-27",
+      "topic": "peut-être que / sans doute（F-30）单列为本点 item，不挂 cross",
       "positions": {
         "fable": "初稿将 F-30 单独列项。",
         "opus": "指出单列并挂跨点会改动已冻结的 registre-inversion 清单签名，建议并入 F-27。"
       },
-      "ruling": "将 F-30 并入 subj-triggers-doubt-possible，保持 registre-inversion 签名不变。",
-      "reason": "避免扩大非本批冻结清单的改动面，同时仍覆盖 peut-être que 接直陈式的对比。",
-      "items": ["subj-triggers-doubt-possible"],
+      "ruling": "单列 item 但不带 cross，registre-inversion 签名不变。",
+      "reason": "第 1 轮审查指出并入 F-27 后 F-30 没有例句和题目能练到；单列且不挂跨点，既能练到又不改非本批清单。",
+      "items": ["subj-triggers-doubt-possible", "subj-triggers-doubt-peut-etre-que"],
       "candidates": ["F-27", "F-30"]
     },
     {

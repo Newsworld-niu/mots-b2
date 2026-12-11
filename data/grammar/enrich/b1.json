@@ -370,6 +370,11 @@
               "Prends ton manteau {k:au cas où} il {v:ferait} froid.",
               "带上外套吧，万一天冷呢。",
               "规范书面语用条件式 ferait"
+            ],
+            [
+              "Je te laisse mes clés {k:au cas où} tu {v:rentres} avant moi.",
+              "我把钥匙留给你，万一你比我先回来（口语里听得到直陈式，读到能认；规范书面语用条件式）。",
+              "口语 au cas où + 直陈式，读到能认；规范用条件式"
             ]
           ]
         },
@@ -403,6 +408,11 @@
               "Bonjour, je {v:voudrais} un croissant, s'il vous plaît.",
               "您好，我想要一个牛角面包，谢谢。",
               "点单礼貌请求用条件式 je voudrais"
+            ],
+            [
+              "Pour l'ouverture demain matin, je {v:voudrai} relire la version définitive.",
+              "明天早上开幕时，我会需要把终稿再读一遍。",
+              "明天真正将发生的需求用简单将来时 je voudrai"
             ]
           ]
         },
@@ -1050,6 +1060,11 @@
               "Il faut que j'{v:aie} plus de patience.",
               "我必须更有耐心。",
               "avoir 第一人称单数虚拟式 → j'aie"
+            ],
+            [
+              "{v:Sois} prudent sur la route, et {v:soyez} à l'heure demain matin !",
+              "路上小心点，明早请准时到！",
+              "être 的命令式 sois / soyez 与虚拟式同形，读到能认"
             ]
           ]
         },
@@ -1083,6 +1098,11 @@
               "Il vaut mieux que je {c:m'}en {v:aille} avant la nuit.",
               "我最好在天黑前离开。",
               "代词式动词虚拟式：que je m'en aille"
+            ],
+            [
+              "Nous sommes heureux que vous {v:vouliez} participer au projet.",
+              "我们很高兴您愿意参与这个项目。",
+              "vouloir 在 vous 退回规则词干 → vouliez（Veuillez 是命令式）"
             ]
           ]
         },
@@ -1116,6 +1136,11 @@
               "Le directeur a dit aux employés {k:qu'}ils {v:fassent} preuve de discrétion.",
               "经理吩咐员工们要谨言慎行。",
               "dire que 表命令时接虚拟式，读到能认"
+            ],
+            [
+              "{k:Il faut que} tu {v:prennes} le train de huit heures.",
+              "你必须坐八点的火车。",
+              "il faut 引导异主语从句必须带 que"
             ]
           ]
         },
@@ -1224,6 +1249,11 @@
               "Il faut qu'il {v:croie} à ce projet et que tu {v:achètes} le matériel.",
               "他得相信这个项目，而你得把材料买好。",
               "croit / croie 同音异形；acheter 词干交替"
+            ],
+            [
+              "Il vaudrait mieux que nous {v:buvions} davantage d'eau en été.",
+              "夏天我们最好多喝些水。",
+              "boire 在 nous 退回 buv- 词干 → buvions"
             ]
           ]
         },
@@ -1251,6 +1281,11 @@
               "Il faut que nous étud{v:iions} ce dossier et que nous r{v:iions} un peu.",
               "我们既要研究这份材料，也要笑一笑放松一下。",
               "étudier 与 rire 在 nous 上均保留双 i"
+            ],
+            [
+              "Il faut que je {v:paie} (ou {v:paye}) le loyer avant le cinq.",
+              "我得在五号之前付房租。",
+              "payer 单数虚拟式 paie / paye 两写均可，读到能认"
             ]
           ]
         },
@@ -1279,6 +1314,11 @@
               "Je doute que ce projet {v:vaille} un tel détour.",
               "我怀疑这个项目是否值得绕这么大个弯。",
               "valoir 虚拟式 vaille，读到能认"
+            ],
+            [
+              "{k:Bien qu'}il {v:pleuve} depuis ce matin, le marché reste ouvert.",
+              "尽管从早上起一直下雨，集市照常开放。",
+              "pleuvoir 的虚拟式 → qu'il pleuve"
             ]
           ]
         },
@@ -1307,6 +1347,11 @@
               "Je me doute bien {k:qu'}il {v:a} déjà pris sa décision.",
               "我料到他肯定已经做出决定了。",
               "se douter que（料到）接直陈式，读到能认"
+            ],
+            [
+              "Elle n'est pas encore là : elle {v:a} {k:sans doute} raté son train, et {k:peut-être qu'}elle {v:prendra} le suivant.",
+              "她还没到：她多半是没赶上火车，也许会坐下一班。",
+              "sans doute、peut-être que 是副词，不触发虚拟式 → 直陈式 a raté、prendra"
             ]
           ]
         },
@@ -1340,6 +1385,21 @@
               "Il reste ici {k:sans qu'}on lui {v:dise} rien, {k:quoi que} tu décides.",
               "没人对他说什么他就待在这儿，无论你决定什么。",
               "sans que 与 quoi que（无论什么）均接虚拟式"
+            ],
+            [
+              "On continue la réunion {k:malgré qu'}il {v:soit} tard.",
+              "尽管时间不早了，我们还是继续开会（口语里听得到；规范上有争议，正式书面语用 bien que，读到能认）。",
+              "malgré que + 虚拟式，读到能认；书面用 bien que"
+            ],
+            [
+              "Elle lit {k:pendant que} les enfants {v:dorment}, {k:parce qu'}elle {v:a} enfin un moment de calme.",
+              "孩子们睡觉的时候她看书，因为她终于有了片刻清静。",
+              "pendant que、parce que 接直陈式 dorment、a"
+            ],
+            [
+              "{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}.",
+              "尽管他很累，无论别人怎么说，他还是继续工作。",
+              "连写 quoique（尽管）对比分写 quoi que（无论什么），均接虚拟式"
             ]
           ]
         },
@@ -1373,6 +1433,11 @@
               "Espérons que ce malentendu {v:soit} vite dissipé !",
               "但愿这场误会能尽快消除！",
               "Espérons que 后偶见虚拟式，读到能认"
+            ],
+            [
+              "Je {v:souhaite} qu'il {v:vienne}, et j'{v:espère} qu'il {v:pourra} rester dîner.",
+              "我希望他能来，也期待他能留下来吃晚饭。",
+              "souhaiter que 接虚拟式 vienne；espérer que 接直陈式 pourra"
             ]
           ]
         },
@@ -1400,6 +1465,11 @@
               "{p:Après avoir relu} le contrat, elle l'a signé.",
               "重读完合同后，她签了字。",
               "同主语用 après + 不定式过去时更自然"
+            ],
+            [
+              "Ferme les fenêtres {k:avant qu'}il {v:pleuve} ; nous sortirons {k:après que} l'orage {v:sera} passé.",
+              "趁还没下雨把窗户关上；等暴风雨过去后我们再出门。",
+              "avant que 接虚拟式 pleuve；après que 规范接直陈式 sera passé"
             ]
           ]
         },
@@ -2005,7 +2075,13 @@
         { "match": "C'est le meilleur film que j'aie vu cette année.", "g": "subj-relative-superlative" },
         { "match": "Je cherche un interprète qui sache traduire le japonais technique.", "g": "subj-relative-superlative" },
         { "match": "Qu'il entre tout de suite, le jury l'attend !", "g": "subj-independent" },
-        { "match": "Ainsi soit-il : nous acceptons la décision du comité.", "g": "subj-independent" }
+        { "match": "Ainsi soit-il : nous acceptons la décision du comité.", "g": "subj-independent" },
+        { "match": "Peut-être qu'elle fera ce détour demain.", "g": "subj-triggers-doubt" },
+        { "match": "Il est en retard : il ait sans doute raté son bus.", "g": "subj-triggers-doubt" },
+        { "match": "Il faut que je paye le loyer avant la fin de la semaine.", "g": "subj-ier-yer" },
+        { "match": "À l'oral, un collègue dit : « On poursuit malgré qu'il soit tard. »", "g": "subj-conjs" },
+        { "match": "Je ne crois pas qu'il pleuve demain matin.", "g": "subj-impersonal-irreg" },
+        { "match": "Nous restons à l'intérieur parce qu'il pleut très fort.", "g": "subj-conjs" }
       ]
     },
     "relatifs": {
@@ -2633,6 +2709,11 @@
               "À notre arrivée, la route {v:avait été} ferm{a:ée} à cause de la neige.",
               "我们到达时，这条路因下雪早已封闭。",
               "愈过去时被动：avait été + 与主语配合的过去分词"
+            ],
+            [
+              "Il {v:a choisi} ce roman parce qu'il {v:avait aimé} le précédent.",
+              "他选了这本小说，因为他之前很喜欢上一本。",
+              "复合过去时助动词用现在时 a；愈过去时助动词用未完成过去时 avait"
             ]
           ]
         },
@@ -2662,9 +2743,9 @@
               "la veille 标明早于叙事基准日 → avait plu"
             ],
             [
-              "J'ai retrouvé le livre que j'{v:avais acheté} deux ans plus tôt.",
-              "我找回了那本两年前买过的书。",
-              "关系从句交代更早买下 + plus tôt → avais acheté"
+              "J'ai retrouvé le livre que j'{v:avais acheté} deux ans plus tôt, puis je l'{v:ai rangé} dans ma bibliothèque.",
+              "我找回了那本两年前买的书，然后把它放进了书柜。",
+              "关系从句交代更早买下 + plus tôt → avais acheté；找回、放好按先后推进 → 连用复合过去时"
             ],
             [
               "Avant ce voyage, je n'{v:avais jamais vu} un tel paysage.",
@@ -2718,6 +2799,11 @@
               "Avant de se retrouver au café, elles s'{v:étaient} déjà {v:téléphoné} deux fois.",
               "在咖啡馆碰面之前，她们已经通过两次电话了。",
               "téléphoner à qqn 中 se 为间接宾语，过去分词不配合"
+            ],
+            [
+              "Quand tu as téléphoné, elle {v:était} déjà sorti{a:e} de la maison.",
+              "你打电话的时候，她已经出门了。",
+              "不及物 sortir 用 être 未完成过去时，过去分词与阴性主语配合"
             ]
           ]
         },
@@ -2745,6 +2831,11 @@
               "{k:Même si} tu m'{v:avais appelé} plus tôt, je n'aurais pas pu venir.",
               "即使你当时早点打给我，我也来不了。",
               "même si + 愈过去时表示过去反事实让步"
+            ],
+            [
+              "{k:Si} j'{v:avais} le temps aujourd'hui, je viendrais ; {k:si} j'{v:avais eu} le temps hier, je serais venu.",
+              "要是我今天有空，我就来了；要是我昨天有空，我当时就来了。",
+              "si + 未完成过去时表现在假设，si + 愈过去时表过去反事实"
             ]
           ]
         },
@@ -2814,6 +2905,11 @@
               "Des livres sur ce sujet, il {c:en} {v:avait lu} plusieurs avant l'examen.",
               "关于这个主题的书，他考前读了好几本。",
               "代词 en 作前置宾语原则上不引起配合，读到能认"
+            ],
+            [
+              "Les étudiantes {v:avaient préparé} leurs notes avant le séminaire.",
+              "女学生们在研讨会前就准备好了笔记。",
+              "直宾 leurs notes 在动词后，用 avoir 时过去分词不与主语配合"
             ]
           ]
         },
@@ -3530,6 +3626,11 @@
               "{k:Tout en} {v:sachant} la vérité, il préfère garder le silence.",
               "他明明知道真相，却选择保持沉默。",
               "savoir → en sachant"
+            ],
+            [
+              "Les critiques {v:pleuvant} de tous côtés, le ministre a annulé sa visite.",
+              "批评从四面八方涌来，部长取消了访问。",
+              "pleuvoir → pleuvant（书面语，读到能认；falloir 没有现在分词）"
             ]
           ]
         },
@@ -3751,6 +3852,11 @@
               "{v:Sachant} la route coupée, les automobilistes ont pris la déviation.",
               "因为知道道路封闭，驾车者们绕了道。",
               "句首裸现在分词表原因，属正式书面语，读到能认"
+            ],
+            [
+              "{k:En} {v:marchant} dans la rue, j'ai vu des enfants {v:jouant} dans le parc.",
+              "在街上走着的时候，我看见公园里正在玩耍的孩子们。",
+              "en marchant 修饰主句动词 ai vu（主语是「我」）；jouant 修饰名词 des enfants"
             ]
           ]
         },
@@ -12352,6 +12458,16 @@
               "{k:Il paraîtrait que} l'exposition sera prolongée d'un mois.",
               "听传闻说，这场展览会延长一个月。",
               "il paraîtrait que 表示更弱的传闻，读到能认"
+            ],
+            [
+              "{k:Il paraît que} la piscine {v:va fermer} pour travaux le mois prochain.",
+              "听说游泳池下个月要关门施工。",
+              "il paraît que + 最近将来时 va fermer：aller 用直陈式现在时"
+            ],
+            [
+              "{k:On dit que} le maire {v:serait} sur le point de démissionner.",
+              "据说市长即将辞职（新闻、口语里偶见 on dit que + 条件式，读到能认；规范书面语用直陈式）。",
+              "on dit que 后偶见条件式，进一步表保留，读到能认"
             ]
           ]
         },
@@ -12390,6 +12506,11 @@
               "La nouvelle ligne {v:devrait} ouvrir en octobre et {v:pourrait} transporter 20 000 voyageurs par jour.",
               "新线路预计十月开通，日均可能运送两万名乘客。",
               "新闻里 devrait 表预计、pourrait 表客观可能"
+            ],
+            [
+              "{k:Si} la mairie {v:obtenait} ce financement, la piscine {v:rouvrirait} dès l'été.",
+              "要是市政府拿到这笔资金，游泳池夏天就会重新开放。",
+              "有 si 从句（si + 未完成过去时）→ 条件式表假设，不是未证实消息"
             ]
           ]
         },
@@ -14586,6 +14707,11 @@
               "Défense {p:de} fumer dans les couloirs ; interdit {p:de} stationner devant le portail.",
               "走廊内禁止吸烟；大门前禁止停车。",
               "公共告示常用 Défense de… / Interdit de…，读到能认"
+            ],
+            [
+              "Tu n'as {k:pas besoin} {p:de} réserver à l'avance pour cette exposition.",
+              "看这个展览你不需要提前预约。",
+              "不必 → ne pas avoir besoin de + 不定式"
             ]
           ]
         },
@@ -14689,6 +14815,11 @@
               "Enfant, il ignorait qu'il {v:devait} devenir l'un des grands écrivains du siècle.",
               "孩提时代他并不知道，自己日后注定会成为那个世纪的大作家之一。",
               "书面叙事中的「后来注定」，读到能认"
+            ],
+            [
+              "Elle {v:devait} ouvrir la séance à dix heures, et elle a effectivement pris la parole à l'heure.",
+              "她原计划十点宣布开会，也确实准时发了言。",
+              "devait 表原计划，下文交代该计划已实现"
             ]
           ]
         },
@@ -14863,6 +14994,16 @@
               "Il a {v:réussi à} convaincre le jury, ce qui lui a {v:permis de} {v:parvenir à} son objectif.",
               "他成功说服了评审团，这使他得以实现目标。",
               "réussir à / parvenir à 接 à，permettre à qqn de 接 de"
+            ],
+            [
+              "Dans ce jardin public, il est permis {p:de} pique-niquer sur la pelouse.",
+              "在这个公园里，允许在草坪上野餐。",
+              "无人称 il est permis de + 不定式"
+            ],
+            [
+              "J'ai du mal {p:à} suivre quand il parle trop vite.",
+              "他说得太快的时候我很难跟上。",
+              "avoir du mal à + 不定式（介词用 à）"
             ]
           ]
         },
@@ -15022,6 +15163,11 @@
               "Ce retard est {v:dû à} la tempête, et cette coupure est {a:due au} vent fort.",
               "这次延误是由于暴风雨，而这次停电是由于大风。",
               "dû à + 名词表「由于」，随主语性数配合，读到能认"
+            ],
+            [
+              "Il a {v:dû} boire {p:du} thé chaud pour se réchauffer.",
+              "他不得不喝了点热茶暖暖身子。",
+              "阳性单数过去分词 dû 带长音符，区别于部分冠词 du"
             ]
           ]
         },

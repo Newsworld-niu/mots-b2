@@ -94,7 +94,7 @@
       "claim": "区分复合过去时（助动词现在时）与愈过去时（助动词未完成过去时）。",
       "cue": "复合过去时助动词用现在时（ai / est），愈过去时助动词用未完成过去时",
       "examples": [
-        "Ce matin-là, j'avais choisi le train de sept heures."
+        "Il a choisi ce roman parce qu'il avait aimé le précédent."
       ],
       "drills": [
         { "s": "Quand elle m'a parlé de ce peintre, je me suis souvenu que j'avais déjà vu ses tableaux à Lyon quelques années plus tôt." },
@@ -181,7 +181,7 @@
       "claim": "按时间顺序依次叙述两件过去事件时可连用复合过去时，不必强用愈过去时。",
       "cue": "按序推进可连用复合过去时",
       "examples": [
-        "Quand je suis arrivé au cinéma, le film avait déjà commencé."
+        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt, puis je l'ai rangé dans ma bibliothèque."
       ],
       "drills": [
         { "s": "Hier matin, j'ai ouvert la fenêtre puis j'ai préparé mon café." }
@@ -200,7 +200,7 @@
       "cue": "注意 déjà 本身不决定时态，要看是否早于过去参照点",
       "examples": [
         "La veille, il avait plu toute la nuit sur la vallée.",
-        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt."
+        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt, puis je l'ai rangé dans ma bibliothèque."
       ],
       "drills": [
         { "s": "Hier, j'ai revu Marc. Il avait quitté son poste deux mois auparavant." },
@@ -221,7 +221,7 @@
       "cue": "parce que 常交代更早原因，关系从句也常用愈过去时表先时",
       "examples": [
         "Nous n'avions pas faim parce que nous avions déjà dîné.",
-        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt."
+        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt, puis je l'ai rangé dans ma bibliothèque."
       ],
       "drills": [
         { "s": "Nous n'avions pas faim parce que nous avions déjà mangé." },
@@ -399,7 +399,7 @@
         "Quand tu as appelé, j'avais déjà sorti."
       ],
       "examples": [
-        "Quand le journaliste est arrivé, la directrice était partie depuis dix minutes."
+        "Quand tu as téléphoné, elle était déjà sortie de la maison."
       ],
       "drills": [
         { "s": "Quand tu as appelé, j'avais déjà sorti." }
@@ -539,7 +539,7 @@
       "claim": "区分 si + 未完成过去时（现在或将来反事实）与 si + 愈过去时（过去反事实）。",
       "cue": "对比「si + 未完成过去时 → 条件式现在时」（假设现在或将来）",
       "examples": [
-        "Si j'avais su, je serais venu plus tôt."
+        "Si j'avais le temps aujourd'hui, je viendrais ; si j'avais eu le temps hier, je serais venu."
       ],
       "drills": [
         { "s": "Si nous avions acheté cet appartement en 2015, nous l'aurions revendu deux fois plus cher l'an dernier." }
@@ -699,7 +699,7 @@
       "claim": "用 avoir 构成愈过去时，过去分词不与主语性数配合。",
       "cue": "用 avoir 构成愈过去时，过去分词不与主语配合",
       "examples": [
-        "Ils ont vendu la maison que leurs parents avaient construite en 1970."
+        "Les étudiantes avaient préparé leurs notes avant le séminaire."
       ],
       "drills": [
         { "s": "Les étudiantes avaient préparé un exposé très complet pour le séminaire." }
@@ -720,7 +720,7 @@
         "Les filles avaient mangées avant notre arrivée."
       ],
       "examples": [
-        "Ces lettres, je les avais rangées dans le tiroir avant de partir."
+        "Les étudiantes avaient préparé leurs notes avant le séminaire."
       ],
       "drills": [
         { "s": "Les filles avaient mangées avant notre arrivée." }

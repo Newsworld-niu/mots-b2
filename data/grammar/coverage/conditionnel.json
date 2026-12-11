@@ -821,7 +821,7 @@
       "rule": "cond-au-cas-ou",
       "claim": "口语里 au cas où 后也听得到直陈式，读到能认。",
       "cue": "口语里也听得到 au cas où 后接直陈式，读到能认",
-      "examples": ["Prends ton manteau {k:au cas où} il {v:ferait} froid."],
+      "examples": ["Je te laisse mes clés {k:au cas où} tu {v:rentres} avant moi."],
       "drills": [{ "s": "À l'oral, un ami te dit : « Prends un pull au cas où il fait frais ce soir. »" }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "au cas où 后接直陈式的口语现象", "status": "unchecked" }
@@ -889,7 +889,10 @@
       "rule": "cond-vs-futur",
       "claim": "了解 -ai [e] 与 -ais [ɛ] 的标准读音差异及部分地区口语合流，书写靠词尾 -s 区分。",
       "cue": "部分地区口语接近或合流，读到能认词尾 -s 差别",
-      "examples": ["Demain, je {v:passerai} déposer le dossier avant midi."],
+      "examples": [
+        "Demain, je {v:passerai} déposer le dossier avant midi.",
+        "Si j'avais une voiture, je {v:passerais} te chercher à la gare."
+      ],
       "drills": [{ "s": "Si j'étais libre demain, je passerais te voir, mais mardi je passerai sûrement." }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ai 与 -ais 的读音变异", "status": "unchecked" }
@@ -903,7 +906,10 @@
       "rule": "cond-vs-futur",
       "claim": "点单或当下礼貌请求用条件式 je voudrais 更自然，简单将来时 je voudrai 用于真正发生在将来的需求。",
       "cue": "用条件式 je voudrais 更自然",
-      "examples": ["Bonjour, je {v:voudrais} un croissant, s'il vous plaît."],
+      "examples": [
+        "Bonjour, je {v:voudrais} un croissant, s'il vous plaît.",
+        "Pour l'ouverture demain matin, je {v:voudrai} relire la version définitive."
+      ],
       "drills": [{ "s": "Demain, pour la réception, je voudrai voir la liste définitive avant dix heures." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "voudrai 与 voudrais 的语义分工", "status": "unchecked" }

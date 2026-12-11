@@ -1448,6 +1448,65 @@
         "z": "就这样吧：我们接受委员会的决定。",
         "y": "Ainsi soit-il、Vive… !、Soit ! 等属于独立句中的虚拟式固定套语，原句正确。",
         "g": "subj-independent"
+      },
+      {
+        "s": "Peut-être qu'elle [fera] ce détour demain.",
+        "x": [
+          ["fasse", "虚拟式；peut-être que 是副词短语，不触发虚拟式"],
+          ["ait fait", "虚拟式过去时；peut-être que 不触发虚拟式，这里说的也是明天的事"],
+          ["fît", "虚拟式未完成过去时；peut-être que 不触发虚拟式"]
+        ],
+        "h": "faire（peut-être que 后的语式）",
+        "z": "也许她明天会绕这段路。",
+        "y": "peut-être que 虽表示可能，但不触发虚拟式，说明天的事用简单将来时 fera。",
+        "g": "subj-triggers-doubt"
+      },
+      {
+        "k": "f",
+        "s": "Il est en retard : il {ait} sans doute raté son bus.",
+        "r": ["a"],
+        "z": "他迟到了：他多半是没赶上公交车。",
+        "y": "sans doute 是副词，不触发虚拟式；陈述推测的事实用直陈式复合过去时 a raté。",
+        "g": "subj-triggers-doubt"
+      },
+      {
+        "k": "f",
+        "s": "Il faut que je {paye} le loyer avant la fin de la semaine.",
+        "r": [],
+        "h": "辨认 payer 的两种写法：划线部分对吗？有错就改正",
+        "z": "我得在这周结束前付房租。",
+        "y": "payer 的单数虚拟式 paie、paye 两种写法都可以，原句正确。",
+        "g": "subj-ier-yer"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un collègue dit : « On poursuit {malgré qu'il soit} tard. »",
+        "r": [],
+        "h": "辨认口语里的 malgré que：划线部分对吗？有错就改正",
+        "z": "口语里，一位同事说：“尽管不早了，我们接着干。”",
+        "y": "口语里听得到 malgré que + 虚拟式，规范上有争议，正式书面语用 bien que；这里是口语转述，原句可以接受。",
+        "g": "subj-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Je ne crois pas qu'il [pleuve] demain matin.",
+        "a": [],
+        "h": "pleuvoir（虚拟式）",
+        "z": "我不认为明天早上会下雨。",
+        "y": "否定的 croire que 接虚拟式；pleuvoir 的虚拟式是 qu'il pleuve。",
+        "g": "subj-impersonal-irreg"
+      },
+      {
+        "s": "Nous restons à l'intérieur parce qu'il [pleut] très fort.",
+        "x": [
+          ["pleuve", "虚拟式；parce que 接直陈式"],
+          ["ait plu", "虚拟式过去时；parce que 接直陈式"],
+          ["pleuvoir", "连词 parce que 后要用变位动词，不用不定式"]
+        ],
+        "h": "pleuvoir（parce que 后的语式）",
+        "z": "我们待在屋里，因为雨下得很大。",
+        "y": "parce que 引出原因，接直陈式 pleut。",
+        "g": "subj-conjs"
       }
     ],
     "plus-que-parfait": [

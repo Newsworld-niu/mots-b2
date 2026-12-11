@@ -506,7 +506,8 @@
       "claim": "表达「不必」也可用 ne pas avoir besoin de 或 il n'est pas nécessaire de。",
       "cue": "或 il n'est pas nécessaire de",
       "examples": [
-        "Tu ne dois pas conduire si tu es fatigué, et il n'est pas nécessaire de partir ce soir."
+        "Tu ne dois pas conduire si tu es fatigué, et il n'est pas nécessaire de partir ce soir.",
+        "Tu n'as pas besoin de réserver à l'avance pour cette exposition."
       ],
       "drills": [
         { "s": "Il n'est pas nécessaire d'imprimer le billet : la version sur téléphone suffit." },
@@ -853,7 +854,8 @@
       "cue": "一是「原计划、本来预定要」（该计划本身是否实现要看下文交代）",
       "examples": [
         "Il devait venir déjeuner avec nous, mais il a eu un empêchement.",
-        "Nous devions partir dès samedi matin, puis la tempête a tout retardé."
+        "Nous devions partir dès samedi matin, puis la tempête a tout retardé.",
+        "Elle devait ouvrir la séance à dix heures, et elle a effectivement pris la parole à l'heure."
       ],
       "drills": [
         { "s": "Hier soir, Marc devait nous retrouver à la gare, mais son train a été supprimé." },
@@ -1100,6 +1102,7 @@
       "claim": "区分 il se peut que（接虚拟式）与 peut-être que（接直陈式）。",
       "cue": "与 il est probable que 接直陈式",
       "examples": [
+        "Il se peut qu'il pleuve cet après-midi, prends un parapluie.",
         "Il est possible qu'elle vienne, mais il est probable qu'elle restera chez elle ; peut-être qu'elle téléphonera."
       ],
       "drills": [
@@ -1299,7 +1302,8 @@
       "cue": "接 de 的有 avoir le droit de",
       "examples": [
         "Dans ce musée, il est interdit de photographier au flash.",
-        "Les enfants n'ont pas le droit de sortir seuls le soir."
+        "Les enfants n'ont pas le droit de sortir seuls le soir.",
+        "Dans ce jardin public, il est permis de pique-niquer sur la pelouse."
       ],
       "drills": [
         { "s": "Les enfants n'ont pas le droit de sortir seuls le soir." },
@@ -1338,7 +1342,8 @@
       "cue": "接 à 的有 arriver à、avoir du mal à",
       "examples": [
         "Avec tout ce bruit, je n'arrive pas à me concentrer.",
-        "Elle est obligée de partir tôt, mais elle est capable de finir ce projet."
+        "Elle est obligée de partir tôt, mais elle est capable de finir ce projet.",
+        "J'ai du mal à suivre quand il parle trop vite."
       ],
       "drills": [
         { "s": "Sans entraînement régulier, personne n'est capable de courir un marathon." },
@@ -1756,7 +1761,7 @@
       "claim": "区分过去分词 dû 与缩合 / 部分冠词 du（拼写在「复合过去时」主讲，此处回指、读到能认）。",
       "cue": "用于区分缩合 / 部分冠词 du",
       "examples": [
-        "J'ai dû annuler mon rendez-vous au dernier moment."
+        "Il a dû boire du thé chaud pour se réchauffer."
       ],
       "drills": [
         { "s": "Il a dû boire du café très fort pour rester éveillé." }

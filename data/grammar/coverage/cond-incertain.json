@@ -504,7 +504,7 @@
       "rule": "incertain-il-parait",
       "claim": "表示「据说即将」时，最近将来时 aller + 不定式不把 aller 变成条件式（不说 irait fermer）。",
       "cue": "最近将来时不写",
-      "examples": ["{k:Il paraît qu'}il {v:est} en arrêt maladie depuis lundi."],
+      "examples": ["{k:Il paraît que} la piscine {v:va fermer} pour travaux le mois prochain."],
       "wrong": ["irait fermer"],
       "drills": [
         { "s": "Il paraît que le restaurant va fermer." },
@@ -522,7 +522,7 @@
       "rule": "incertain-il-parait",
       "claim": "新闻或口语里肯定 on dit que 后偶见条件式进一步表保留，读到能认。",
       "cue": "新闻 / 口语里 on dit que 后偶见条件式",
-      "examples": ["{k:On dit que} le centre culturel {v:ouvrira} une nouvelle salle l'an prochain."],
+      "examples": ["{k:On dit que} le maire {v:serait} sur le point de démissionner."],
       "drills": [{ "s": "Dans un article de presse : « On dit que la réalisatrice préparerait un nouveau film. »" }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "on dit que 后的条件式用例", "status": "unchecked" }
@@ -583,7 +583,7 @@
       "rule": "incertain-vs-other-cond",
       "claim": "句中有 si 条件从句时条件式表示假设（且 si 从句内不用条件式）。",
       "cue": "有 si 从句是假设",
-      "examples": ["{p:Selon} un quotidien régional, la gare {v:fermerait} en novembre."],
+      "examples": ["{k:Si} la mairie {v:obtenait} ce financement, la piscine {v:rouvrirait} dès l'été."],
       "drills": [
         { "s": "Si le Parlement votait cette réforme cet automne, les tarifs ferroviaires baisseraient dès janvier." },
         { "s": "Si les enquêteurs avaient retrouvé la caméra hier, le dossier aurait déjà été transmis au juge." }
