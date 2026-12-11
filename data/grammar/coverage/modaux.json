@@ -59,10 +59,16 @@
       "claim": "掌握 devoir 直陈式现在时的核心变位：dois / doit / devons / doivent。",
       "cue": "现在时变位为 dois / doit / devons / doivent",
       "examples": [
-        "Les candidats doivent présenter une pièce d'identité, et il faut arriver en avance."
+        "Les candidats doivent présenter une pièce d'identité, et il faut arriver en avance.",
+        "Je {v:dois} rendre ce rapport avant midi.",
+        "Il n'est pas au bureau : il {v:doit} être malade.",
+        "Nous {v:devons} quitter la salle avant dix-huit heures."
       ],
       "drills": [
-        { "s": "Les candidats doivent présenter une pièce d'identité à l'entrée." }
+        { "s": "Les candidats doivent présenter une pièce d'identité à l'entrée." },
+        { "s": "Je dois absolument rendre ce rapport avant midi, sinon mon équipe ne pourra pas avancer." },
+        { "s": "Il n'est pas venu travailler : il doit être malade." },
+        { "s": "Nous devons rendre ce dossier avant vendredi." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "devoir 现在时变位", "status": "unchecked" }
@@ -978,10 +984,12 @@
       "claim": "vouloir bien（Je veux bien / Je voudrais bien）用来客气地表示同意、愿意。",
       "cue": "表达客气地同意或愿意某事时，常用 vouloir bien",
       "examples": [
-        "Tu m'aides à porter cette table ? — Oui, je veux bien !"
+        "Tu m'aides à porter cette table ? — Oui, je veux bien !",
+        "Je {v:voudrais bien} vous aider, mais je n'ai pas la clé du bureau."
       ],
       "drills": [
-        { "s": "Tu m'accompagnes à la gare ? — Oui, je veux bien !" }
+        { "s": "Tu m'accompagnes à la gare ? — Oui, je veux bien !" },
+        { "s": "Je voudrais bien vous aider, mais je dois partir dans cinq minutes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "vouloir bien 礼貌同意", "status": "unchecked" }
@@ -1589,11 +1597,14 @@
       "claim": "être en train de 通常不用于 être、savoir、connaître、aimer 等持续状态或感情动词。",
       "cue": "等持续状态或感情动词",
       "examples": [
-        "Depuis longtemps, nos voisins savent que la rue va devenir piétonne."
+        "Depuis longtemps, nos voisins savent que la rue va devenir piétonne.",
+        "Je {v:connais} ce quartier depuis dix ans, j'y {v:suis} bien et j'{v:aime} toujours son marché."
       ],
       "drills": [
         { "s": "Mes parents aiment beaucoup cette petite station balnéaire : ils y retournent chaque été." },
-        { "s": "Depuis longtemps, nos voisins savent que la rue va devenir piétonne." }
+        { "s": "Depuis longtemps, nos voisins savent que la rue va devenir piétonne." },
+        { "s": "Depuis le temps, je suis en train de connaître très bien ce quartier." },
+        { "s": "Ce matin, il est en train d'être très fatigué." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "进行体与状态动词的限制", "status": "unchecked" }

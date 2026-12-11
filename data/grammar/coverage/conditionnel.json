@@ -62,8 +62,14 @@
       "rule": "cond-regular",
       "claim": "条件式 nous / vous 保留词干的 r，写成 -rions / -riez，区别于未完成过去时的 -ions / -iez。",
       "cue": "词尾保留词干的 r，写成 -rions / -riez",
-      "examples": ["Nous aimer{v:ions} visiter ce musée dimanche."],
-      "drills": [{ "s": "Si nous avions le choix, nous parlerions davantage en français." }],
+      "examples": [
+        "Nous aimer{v:ions} visiter ce musée dimanche.",
+        "Avec un guide, vous visiter{v:iez} la vieille ville en deux heures."
+      ],
+      "drills": [
+        { "s": "Si nous avions le choix, nous parlerions davantage en français." },
+        { "s": "Si vous aviez plus de temps, vous visiteriez aussi le vieux port." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式与未完成过去时形态对比", "status": "unchecked" }
       ],
@@ -96,8 +102,15 @@
       "rule": "cond-irreg-stems",
       "claim": "être、avoir、aller、faire 的条件式词干分别为 ser-、aur-、ir-、fer-。",
       "cue": "常用 être（ser-）、avoir（aur-）",
-      "examples": ["J'{v:irais} volontiers avec vous si j'étais libre."],
-      "drills": [{ "s": "Si j'étais libre dimanche, je serais ravi de venir avec vous." }],
+      "examples": [
+        "J'{v:irais} volontiers avec vous si j'étais libre.",
+        "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien."
+      ],
+      "drills": [
+        { "s": "Si j'étais libre dimanche, je serais ravi de venir avec vous." },
+        { "s": "Si nous gagnions ce concours, nous aurions enfin les moyens d'ouvrir une librairie." },
+        { "s": "S'il avait plus de temps libre, il ferait du sport tous les jours." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "高频不规则条件式变位", "status": "unchecked" }
       ],
@@ -110,10 +123,14 @@
       "rule": "cond-irreg-stems",
       "claim": "pouvoir、vouloir、devoir、savoir 的条件式词干分别为 pourr-、voudr-、devr-、saur-。",
       "cue": "情态 pouvoir（pourr-）、vouloir（voudr-）",
-      "examples": ["Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure."],
+      "examples": [
+        "Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure.",
+        "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien."
+      ],
       "drills": [
         { "s": "Je voudrais changer des euros en dollars." },
-        { "s": "Tu devrais consulter un médecin pour cette toux." }
+        { "s": "Tu devrais consulter un médecin pour cette toux." },
+        { "s": "Cette découverte pourrait libérer l'humanité de sa dépendance énergétique." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "情态动词条件式变位", "status": "unchecked" }
@@ -127,11 +144,15 @@
       "rule": "cond-irreg-stems",
       "claim": "venir / tenir、voir、envoyer、recevoir 的词干为 viendr- / tiendr-、verr-、enverr-、recevr-。",
       "cue": "移动与感知 venir/tenir（viendr-/tiendr-）",
-      "examples": ["Ils {v:viendraient} volontiers dîner avec nous samedi."],
+      "examples": [
+        "Ils {v:viendraient} volontiers dîner avec nous samedi.",
+        "Si le colis partait ce soir, nous le {v:recevrions} demain matin."
+      ],
       "drills": [
         { "s": "Si elle réussissait ce concours, elle obtiendrait aussitôt une bourse d'études." },
         { "s": "Si les nuages se dissipaient enfin, nous verrions clairement le sommet du mont Blanc." },
-        { "s": "À ma place, vous enverriez plutôt un courriel ou une lettre recommandée ?" }
+        { "s": "À ma place, vous enverriez plutôt un courriel ou une lettre recommandée ?" },
+        { "s": "Si l'imprimeur expédiait la commande ce soir, nous la recevrions dès demain matin." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "第三组不规则条件式词干", "status": "unchecked" }
@@ -145,8 +166,14 @@
       "rule": "cond-irreg-stems",
       "claim": "courir 和 mourir 的条件式词干双写 r，写作 courr- 和 mourr-。",
       "cue": "双 r：courir/mourir（courr-/mourr-）",
-      "examples": ["À ce rythme, elle {v:courrait} vite le risque de s'épuiser."],
-      "drills": [{ "s": "Si elle gardait ce rythme, elle courirait vite le risque de s'épuiser." }],
+      "examples": [
+        "À ce rythme, elle {v:courrait} vite le risque de s'épuiser.",
+        "Sans la mousson, il ne {v:pleuvrait} presque jamais ici : les cultures {v:mourraient} et il {v:vaudrait} mieux élever du bétail."
+      ],
+      "drills": [
+        { "s": "Si elle gardait ce rythme, elle courirait vite le risque de s'épuiser." },
+        { "s": "Si on ne les arrosait plus, ces plantes mourraient en quelques jours." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "courir、mourir 双写 r 词干", "status": "unchecked" }
       ],
@@ -157,10 +184,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "cond-irreg-stems",
-      "claim": "无人称动词 falloir、valoir、pleuvoir 的条件式为 il faudrait、il vaudrait、il pleuvrait。",
-      "cue": "及无人称 il faudrait/vaudrait/pleuvrait",
-      "examples": ["Sans votre aide, il {v:faudrait} tout recommencer."],
-      "drills": [{ "s": "Sans ce financement, il faudrait réduire le programme." }],
+      "claim": "falloir 与表天气的 pleuvoir 的无人称用法，以及 valoir 的无人称用法 il vaudrait mieux，条件式分别为 il faudrait、il pleuvrait、il vaudrait。",
+      "cue": "无人称 il faudrait/pleuvrait/vaudrait mieux",
+      "examples": [
+        "Sans votre aide, il {v:faudrait} tout recommencer.",
+        "Sans la mousson, il ne {v:pleuvrait} presque jamais ici : les cultures {v:mourraient} et il {v:vaudrait} mieux élever du bétail."
+      ],
+      "drills": [
+        { "s": "Sans ce financement, il faudrait réduire le programme." },
+        { "s": "Si le vent tournait à l'ouest, il pleuvrait avant la fin de la journée." },
+        { "s": "Si la grève continuait demain, il vaudrait mieux reporter la réunion." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "无人称动词条件式", "status": "unchecked" }
       ],
@@ -204,11 +238,13 @@
       "cue": "可礼貌提出请求",
       "examples": [
         "{v:Pourriez}-vous m'indiquer la sortie du métro ?",
-        "{v:Auriez}-vous l'amabilité de relire ce texte ?"
+        "{v:Auriez}-vous l'amabilité de relire ce texte ?",
+        "Bonjour, je {v:voudrais} réserver une table pour deux personnes."
       ],
       "drills": [
         { "s": "Excusez-moi, pourriez-vous m'indiquer le chemin de la mairie ?" },
-        { "s": "Pouvez-vous me transmettre le devis avant vendredi ?" }
+        { "s": "Pouvez-vous me transmettre le devis avant vendredi ?" },
+        { "s": "Bonjour, je voudrais une baguette bien cuite, s'il vous plaît." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式的礼貌缓冲用法", "status": "unchecked" }
@@ -336,9 +372,15 @@
       "rule": "si-hypothese",
       "claim": "si 在 il / ils 前须省音写成 s'il / s'ils，不能写 Si il。",
       "cue": "si 在 il / ils 前须省音写成 s'il / s'ils",
-      "examples": ["{k:S'il} faisait beau, nous {v:irions} à la plage."],
+      "examples": [
+        "{k:S'il} faisait beau, nous {v:irions} à la plage.",
+        "{k:S'ils} {v:avaient} une voiture, ils {v:viendraient} nous voir plus souvent."
+      ],
       "wrong": ["Si il faisait beau, nous irions à la plage."],
-      "drills": [{ "s": "Si il faisait beau, nous irions à la plage." }],
+      "drills": [
+        { "s": "Si il faisait beau, nous irions à la plage." },
+        { "s": "S'ils avaient plus de temps, ils feraient du sport." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "si 的省音规则", "status": "unchecked" }
       ],
@@ -463,11 +505,14 @@
       "cue": "appeler / jeter 双写辅音，acheter / lever 加 è",
       "examples": [
         "À ta place, j'appe{v:llerais} le médecin dès ce matin.",
-        "À ce prix-là, j'{v:achèterais} plutôt un vélo d'occasion."
+        "À ce prix-là, j'{v:achèterais} plutôt un vélo d'occasion.",
+        "À ta place, je me {v:lèverais} plus tôt, je {v:jetterais} ces vieux journaux et j'{v:essuierais} la table."
       ],
       "drills": [
         { "s": "À votre place, j'appellerais d'abord le service après-vente." },
-        { "s": "Avec ce budget, nous achèterions un vélo électrique." }
+        { "s": "Avec ce budget, nous achèterions un vélo électrique." },
+        { "s": "Si j'étais toi, je jetterais ces vieux journaux." },
+        { "s": "S'il n'avait pas si mal au dos, il se lèverait plus tôt." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-eler / -eter 动词词干变化", "status": "unchecked" }
@@ -486,8 +531,14 @@
       "rule": "cond-stem-ortho",
       "claim": "-oyer / -uyer 动词在条件式词干里把 y 改为 i（如 nettoierions）。",
       "cue": "-oyer / -uyer 变 i",
-      "examples": ["Si nous changions d'adresse, nous netto{v:ierions} tout l'appartement."],
-      "drills": [{ "s": "Si nous déménagions, nous nettoierions les murs avant de rendre les clés." }],
+      "examples": [
+        "Si nous changions d'adresse, nous netto{v:ierions} tout l'appartement.",
+        "À ta place, je me {v:lèverais} plus tôt, je {v:jetterais} ces vieux journaux et j'{v:essuierais} la table."
+      ],
+      "drills": [
+        { "s": "Si nous déménagions, nous nettoierions les murs avant de rendre les clés." },
+        { "s": "Si tu renversais du café, tu essuierais la table tout de suite." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-oyer / -uyer 动词变位", "status": "unchecked" }
       ],
@@ -711,8 +762,14 @@
       "rule": "cond-without-si",
       "claim": "à ta / votre place 可替代条件从句，主句用条件式现在时。",
       "cue": "à ta / votre place（换作我是你 / 您）",
-      "examples": ["{p:À} ta place, je {v:refuserais} cette offre sans hésiter."],
-      "drills": [{ "s": "À ta place, je n'hésiterais pas une seconde à accepter cette mutation." }],
+      "examples": [
+        "{p:À} ta place, je {v:refuserais} cette offre sans hésiter.",
+        "{p:À} votre place, je {v:demanderais} l'avis d'un avocat avant de signer."
+      ],
+      "drills": [
+        { "s": "À ta place, je n'hésiterais pas une seconde à accepter cette mutation." },
+        { "s": "À votre place, je prendrais conseil auprès d'un avocat avant de signer." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无连词假设表达", "status": "unchecked" }
       ],
@@ -1035,8 +1092,14 @@
       "rule": "cond-future-in-past",
       "claim": "je pensais que / je savais que 后接条件式表达当时预想之后发生的事。",
       "cue": "je pensais / je savais que），从句",
-      "examples": ["Je pensais qu'elle {v:arriverait} avant midi."],
-      "drills": [{ "s": "Je pensais vraiment que tu accepterais leur proposition dès le lendemain." }],
+      "examples": [
+        "Je pensais qu'elle {v:arriverait} avant midi.",
+        "Nous savions qu'elle {v:reviendrait} un jour dans sa ville natale."
+      ],
+      "drills": [
+        { "s": "Je pensais vraiment que tu accepterais leur proposition dès le lendemain." },
+        { "s": "Je savais qu'il finirait par accepter notre proposition." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "思维动词过去时后的条件式", "status": "unchecked" }
       ],

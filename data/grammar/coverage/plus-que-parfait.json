@@ -370,11 +370,14 @@
       "claim": "descendre、sortir、monter、rentrer 等带直接宾语时，愈过去时改用 avoir 作助动词。",
       "cue": "带直接宾语时改用 avoir",
       "examples": [
-        "Nathalie avait déjà descendu ses valises avant l'arrivée du taxi."
+        "Nathalie avait déjà descendu ses valises avant l'arrivée du taxi.",
+        "À notre arrivée, le voisin {v:avait} déjà {v:sorti} les poubelles et {v:monté} le courrier."
       ],
       "drills": [
         { "s": "Avant l'orage, Lucas avait rentré tous les vélos dans le garage." },
-        { "s": "Quand le chauffeur est arrivé, Nathalie avait déjà descendu ses valises dans le hall de l'hôtel." }
+        { "s": "Quand le chauffeur est arrivé, Nathalie avait déjà descendu ses valises dans le hall de l'hôtel." },
+        { "s": "Quand la pluie a commencé, le voisin avait sorti sa voiture du garage depuis une heure." },
+        { "s": "Avant l'arrivée des invités, nous avions monté toutes les chaises au premier étage." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "位移动词及物用法改用 avoir", "status": "unchecked" }
@@ -817,11 +820,16 @@
       "claim": "déjà、bien、mal、trop、tout 等短副词夹在助动词与过去分词之间。",
       "cue": "夹在助动词与过去分词之间",
       "examples": [
-        "Hier, elle était épuisée parce qu'elle avait mal dormi la nuit précédente."
+        "Hier, elle était épuisée parce qu'elle avait mal dormi la nuit précédente.",
+        "Ce film, je {c:l'}{v:avais} {k:déjà} {v:vu} avant sa sortie en salle.",
+        "Elle {v:avait} {k:bien} {v:révisé} et {k:tout} {v:relu} avant l'examen."
       ],
       "drills": [
         { "s": "Hier, elle était fatiguée parce qu'elle avait mal dormi la nuit précédente." },
-        { "s": "Elle ne voulait rien manger : elle avait trop mangé à midi." }
+        { "s": "Elle ne voulait rien manger : elle avait trop mangé à midi." },
+        { "s": "Cette lettre, je l'avais déjà lue avant la réunion." },
+        { "s": "Elle a réussi l'examen parce qu'elle avait révisé bien." },
+        { "s": "Quand je suis arrivé, ils avaient mangé tout." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "短副词在复合时态中的位置", "status": "unchecked" }

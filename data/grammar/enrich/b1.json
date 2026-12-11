@@ -54,6 +54,11 @@
               "Nous prend{v:rions} le train de nuit.",
               "我们会坐夜车。",
               "prendre 去 e 得 prendr-，不能留 e"
+            ],
+            [
+              "Avec un guide, vous visiter{v:iez} la vieille ville en deux heures.",
+              "有导游的话，你们两个小时就能逛完老城。",
+              "vous：不定式 visiter + -iez → visiteriez（保留 r，区别于未完成过去时 visitiez）"
             ]
           ]
         },
@@ -62,7 +67,7 @@
           "tier": "core",
           "group": "构成与核心变位",
           "h": "高频不规则词干（同简单将来时）",
-          "text": "条件式现在时的不规则词干与简单将来时相同：常用 être（ser-）、avoir（aur-）、aller（ir-）、faire（fer-）；情态 pouvoir（pourr-）、vouloir（voudr-）、devoir（devr-）、savoir（saur-）；移动与感知 venir/tenir（viendr-/tiendr-）、voir（verr-）、envoyer（enverr-）、recevoir（recevr-）；双 r：courir/mourir（courr-/mourr-）；valoir（vaudr-）及无人称 il faudrait/vaudrait/pleuvrait。注意 serais（être）与 saurais（savoir）不要混淆。",
+          "text": "条件式现在时的不规则词干与简单将来时相同：常用 être（ser-）、avoir（aur-）、aller（ir-）、faire（fer-）；情态 pouvoir（pourr-）、vouloir（voudr-）、devoir（devr-）、savoir（saur-）；移动与感知 venir/tenir（viendr-/tiendr-）、voir（verr-）、envoyer（enverr-）、recevoir（recevr-）；双 r：courir/mourir（courr-/mourr-）；valoir（vaudr-）。无人称 il faudrait/pleuvrait/vaudrait mieux 分别来自 falloir、表天气的 pleuvoir 和 valoir 的无人称用法 il vaut mieux（valoir 本身各人称都能用：ce tableau vaudrait cher）。注意 serais（être）与 saurais（savoir）不要混淆。",
           "formula": [
             "不规则将来时词干 + -{v:ais} / -{v:ais} / -{v:ait} / -{v:ions} / -{v:iez} / -{v:aient}"
           ],
@@ -96,6 +101,16 @@
               "À ce rythme, elle {v:courrait} vite le risque de s'épuiser.",
               "按这个节奏，她很快就会有累垮的风险。",
               "courir 双写 r：courr- + -ait"
+            ],
+            [
+              "Sans la mousson, il ne {v:pleuvrait} presque jamais ici : les cultures {v:mourraient} et il {v:vaudrait} mieux élever du bétail.",
+              "要是没有季风，这里几乎不会下雨：庄稼会枯死，还不如改养牲畜。",
+              "pleuvoir（表天气，只用 il）→ pleuvr-；mourir → mourr-（双写 r）；valoir → vaudr-（无人称用法 il vaudrait mieux）"
+            ],
+            [
+              "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien.",
+              "有人帮一把的话，你今晚就能做完：周末就空出来了，这对你也有好处。",
+              "pouvoir → pourr-，avoir → aur-，faire → fer-"
             ]
           ]
         },
@@ -187,6 +202,11 @@
               "{k:Si} tu m'{v:avais} prévenu hier, je {v:serais venu} plus tôt.",
               "要是你昨天提前告诉我，我就会早点来了。",
               "过去反事实假设：si + 愈过去时 → 条件式过去时"
+            ],
+            [
+              "{k:S'ils} {v:avaient} une voiture, ils {v:viendraient} nous voir plus souvent.",
+              "要是他们有车，就会更常来看我们。",
+              "si 在 ils 前同样省音 → s'ils"
             ]
           ]
         },
@@ -235,6 +255,11 @@
               "Je {v:préférerais} (ou {v:préfèrerais}) partir demain matin.",
               "我更愿意明天早上出发。",
               "传统拼写与 1990 拼写两写并存，读到能认"
+            ],
+            [
+              "À ta place, je me {v:lèverais} plus tôt, je {v:jetterais} ces vieux journaux et j'{v:essuierais} la table.",
+              "我要是你，就早点起床，把这些旧报纸扔掉，再把桌子擦一擦。",
+              "lever → lèver-（改 è）；jeter → jetter-（双写 t）；essuyer → essuier-（y 改 i）"
             ]
           ]
         },
@@ -343,6 +368,11 @@
               "{k:En} partant plus tôt, nous {v:arriverions} avant la pluie.",
               "要是早点出发，我们就能在雨前赶到。",
               "副动词作隐含条件，读到能认"
+            ],
+            [
+              "{p:À} votre place, je {v:demanderais} l'avis d'un avocat avant de signer.",
+              "我要是您，签字前会先征求律师的意见。",
+              "à votre place 同样相当于条件从句，主句用条件式现在时"
             ]
           ]
         },
@@ -477,6 +507,11 @@
               "Elle pensait qu'elle {v:aurait fini} son rapport avant vendredi.",
               "她当时以为自己会在周五前写完报告。",
               "从过去看将来某时已完成用条件式过去时，读到能认"
+            ],
+            [
+              "Nous savions qu'elle {v:reviendrait} un jour dans sa ville natale.",
+              "我们早就知道她总有一天会回到家乡。",
+              "savions que（过去）+ 条件式现在时：当时预想之后会发生的事"
             ]
           ]
         },
@@ -925,6 +960,17 @@
         { "match": "Si nous avions le choix, nous parlerions davantage en français.", "g": "cond-regular" },
         { "match": "Si j'étais libre dimanche, je serais ravi de venir avec vous.", "g": "cond-irreg-stems" },
         { "match": "Sans ce financement, il faudrait réduire le programme.", "g": "cond-irreg-stems" },
+        { "match": "Si le vent tournait à l'ouest, il pleuvrait avant la fin de la journée.", "g": "cond-irreg-stems" },
+        { "match": "Si la grève continuait demain, il vaudrait mieux reporter la réunion.", "g": "cond-irreg-stems" },
+        { "match": "Si vous aviez plus de temps, vous visiteriez aussi le vieux port.", "g": "cond-regular" },
+        { "match": "Si nous gagnions ce concours, nous aurions enfin les moyens d'ouvrir une librairie.", "g": "cond-irreg-stems" },
+        { "match": "S'il avait plus de temps libre, il ferait du sport tous les jours.", "g": "cond-irreg-stems" },
+        { "match": "Si on ne les arrosait plus, ces plantes mourraient en quelques jours.", "g": "cond-irreg-stems" },
+        { "match": "Si j'étais toi, je jetterais ces vieux journaux.", "g": "cond-stem-ortho" },
+        { "match": "S'il n'avait pas si mal au dos, il se lèverait plus tôt.", "g": "cond-stem-ortho" },
+        { "match": "Si tu renversais du café, tu essuierais la table tout de suite.", "g": "cond-stem-ortho" },
+        { "match": "À votre place, je prendrais conseil auprès d'un avocat avant de signer.", "g": "cond-without-si" },
+        { "match": "Je savais qu'il finirait par accepter notre proposition.", "g": "cond-future-in-past" },
         { "match": "J'allerais volontiers avec vous.", "g": "cond-irreg-stems" },
         { "match": "Bonjour, je voudrais une baguette bien cuite, s'il vous plaît.", "g": "cond-polite-wish" },
         { "match": "J'aimerais de visiter ce musée.", "g": "cond-polite-wish" },
@@ -983,7 +1029,7 @@
       "decide": [
         "先判断要不要用虚拟式：主句表意愿、必要、情感、怀疑（il faut que、vouloir que、être content que、avoir peur que、douter que），或连词 bien que、pour que、avant que、à condition que → 进入下一步；肯定的 espérer que、penser que，以及规范书面语与考试里的 après que（表相对先时）→ 接直陈式",
         "再看主从句主语是否相同？ → 主语相同时多改用不定式（Je veux partir、content d'être là、avant de partir、pour réussir）；但 bien que 同主语仍保留从句（书面可省成 bien que + 形容词或分词），jusqu'à ce que 通常也保留从句。主语不同 → 下一步",
-        "从句动词是高频不规则动词吗？ → être（sois / soit / soyons）和 avoir（aie / ait / ayons）词尾也特殊；faire（fass-）、pouvoir（puiss-）、savoir（sach-）全人称同词干；aller（aill- / all-）和 vouloir（veuill- / voul-）在 nous / vous 退回规则词干；另有几个不按 ils / nous 取干的常用动词要单独记：无人称动词 falloir → qu'il faille，valoir → qu'il vaille / que nous valions，没有 ils 形式的无人称动词 pleuvoir → qu'il pleuve（见「无人称与特殊词干：faille、pleuve、vaille」规则，valoir 的完整变位见「高频不规则虚拟式全表」）",
+        "从句动词是高频不规则动词吗？ → être（sois / soit / soyons）和 avoir（aie / ait / ayons）词尾也特殊；faire（fass-）、pouvoir（puiss-）、savoir（sach-）全人称同词干；aller（aill- / all-）和 vouloir（veuill- / voul-）在 nous / vous 退回规则词干；另有几个形式要单独记：无人称动词 falloir → qu'il faille；pleuvoir 表天气时只用无人称 il → qu'il pleuve（比喻义可带复数主语，如 les critiques pleuvent）；valoir 是双词干不规则 → qu'il vaille / que nous valions（见「无人称与特殊词干：faille、pleuve、vaille」规则，valoir 的完整变位见「高频不规则虚拟式全表」）",
         "不是上述不规则或无人称动词、遵循常规 ils / nous 取干规律的动词 → 取现在时 ils 去掉 -ent 作词干（ils choisissent → choisiss-，ils partent → part-，ils prennent → prenn-）；主语是 nous / vous 且该动词现在时 nous 与 ils 词干不同（prendre、venir、boire、devoir、voir 等），退回现在时 nous 去 -ons 的词干",
         "最后加虚拟式词尾：-e、-es、-e、-ions、-iez、-ent；-ier 动词在 nous / vous 保留双 i（étudiions、oubliiez），-yer 与 voir / croire 写 yi（payions、voyiez）"
       ],
@@ -1065,6 +1111,21 @@
               "{v:Sois} prudent sur la route, et {v:soyons} à l'heure demain matin !",
               "路上小心点，明天早上咱们准时到！",
               "être 的命令式 sois / soyons / soyez 与虚拟式同形，读到能认"
+            ],
+            [
+              "Il faut que tout {v:soit} prêt et que vous {v:soyez} là avant huit heures.",
+              "一切都得准备好，你们也得在八点前到。",
+              "être：qu'il soit、que vous soyez"
+            ],
+            [
+              "Je suis ravi que tu {v:aies} un nouveau poste et que nous {v:ayons} enfin l'occasion de fêter ça.",
+              "你有了新职位，我们也终于有机会庆祝一下，我真高兴。",
+              "avoir：que tu aies、que nous ayons"
+            ],
+            [
+              "Je doute qu'ils {v:aient} le temps de passer ce soir.",
+              "我怀疑他们今晚有没有时间过来。",
+              "avoir：qu'ils aient"
             ]
           ]
         },
@@ -1141,6 +1202,21 @@
               "{k:Il faut que} tu {v:prennes} le train de huit heures.",
               "你必须坐八点的火车。",
               "il faut 引导异主语从句必须带 que"
+            ],
+            [
+              "Je souhaite {k:que} tu {v:viennes}, mais ta mère préfère {k:que} tu {v:restes} ici.",
+              "我希望你来，可你妈妈更愿意你留在这儿。",
+              "souhaiter que、préférer que（主语不同）+ 虚拟式"
+            ],
+            [
+              "Le règlement exige {k:que} chacun {v:ait} un badge, et la directrice demande {k:qu'}on le {v:porte} en permanence.",
+              "规定要求每人都有胸牌，主任还要求大家一直戴着。",
+              "exiger que、demander que + 虚拟式"
+            ],
+            [
+              "Il est nécessaire {k:que} tu {v:partes} tôt ; il vaut mieux {k:que} tu {v:prennes} le train, et j'aimerais {k:que} tu m'{v:écrives} en arrivant.",
+              "你必须早点出发；最好坐火车，我还希望你到了给我写个信。",
+              "il est nécessaire que、il vaut mieux que、j'aimerais que + 虚拟式"
             ]
           ]
         },
@@ -1179,6 +1255,21 @@
               "Ça m'étonne {k:qu'}elle {v:sache} déjà tout.",
               "她已经全知道了，这真让我惊讶。",
               "ça m'étonne que + 虚拟式"
+            ],
+            [
+              "J'ai envie {k:que} tu {v:viennes} avec nous samedi.",
+              "我很想让你周六跟我们一起来。",
+              "avoir envie que + 虚拟式（主语不同；主语相同用 avoir envie de + 不定式）"
+            ],
+            [
+              "Je suis désolé {k:que} tu {v:sois} malade, triste {k:que} tu {v:manques} la fête et surpris {k:que} personne ne m'{v:ait} prévenu.",
+              "你生病了我很抱歉，你错过聚会我很难过，没人告诉我又让我很意外。",
+              "être désolé / triste / surpris que + 虚拟式"
+            ],
+            [
+              "Je regrette {k:qu'}il {v:parte} et je crains {k:qu'}il ne {v:revienne} pas, mais il est normal {k:qu'}il {v:veuille} voir le monde.",
+              "他要走我很遗憾，也担心他不再回来，不过他想出去看看世界也很正常。",
+              "regretter que、craindre que、il est normal que + 虚拟式"
             ]
           ]
         },
@@ -1217,6 +1308,21 @@
               "Elle a demandé à Paul {p:de} {v:venir} plus tôt.",
               "她请保罗早点来。",
               "demander à qqn de + 不定式"
+            ],
+            [
+              "Je préfère {v:rester} ici, et je regrette {p:de} ne pas {v:pouvoir} vous accompagner.",
+              "我更想留在这儿，也很遗憾不能陪你们去。",
+              "同主语：préférer + 不定式，regretter de + 不定式"
+            ],
+            [
+              "Le médecin lui a dit {p:de} {v:se reposer} {p:afin de} {v:guérir} plus vite.",
+              "医生叫他多休息，好让自己恢复得更快。",
+              "dire à qqn de + 不定式；同主语的目的用 afin de + 不定式"
+            ],
+            [
+              "Je resterai ici {k:jusqu'à ce que} j'{v:aie} terminé ce rapport.",
+              "我会一直待在这儿，直到写完这份报告。",
+              "jusqu'à ce que 同主语时通常也保留从句（虚拟式）"
             ]
           ]
         },
@@ -1259,6 +1365,16 @@
               "Le guide ne veut pas que le feu {v:meure} pendant la nuit ni que nous {v:mourions} de froid.",
               "向导不希望火在夜里熄灭，也不希望我们冻坏。",
               "mourir 双词干：单数取 ils 词干 meur-（meure），nous 退回 mour-（mourions）"
+            ],
+            [
+              "Il faut qu'elle {v:reçoive} ce courrier, qu'elle {v:voie} le directeur et qu'elle {v:appelle} le client avant midi.",
+              "她得在中午之前收到这封信、见到主任并给客户打电话。",
+              "单数用 ils 词干：reçoiv-、voi-（voie 与直陈式 voit 同音）、appell-"
+            ],
+            [
+              "Il est possible que vous ne me {v:croyiez} pas, mais je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire.",
+              "你们也许不相信我，但我担心他不得不取消，而且宁愿什么都不说。",
+              "vous 退回 croy- 再加 -iez → croyiez；单数 doiv- → doive、préfèr- → préfère"
             ]
           ]
         },
@@ -1291,6 +1407,11 @@
               "Il faut que je {v:paie} (ou {v:paye}) le loyer avant le cinq.",
               "我得在五号之前付房租。",
               "payer 单数虚拟式 paie / paye 两写均可，读到能认"
+            ],
+            [
+              "Le propriétaire veut que nous pay{v:ions} le loyer et que vous nous envoy{v:iez} le reçu.",
+              "房东要我们交房租，并要您把收据寄给我们。",
+              "-yer 动词在 nous / vous 上 y 后加 i：payions、envoyiez"
             ]
           ]
         },
@@ -1299,7 +1420,7 @@
           "tier": "advanced",
           "group": "词干与拼写进阶",
           "h": "无人称与特殊词干：faille、pleuve、vaille",
-          "text": "除七大高频不规则外，还需记住几组特殊形式：无人称 falloir 的虚拟式为 qu'il {v:faille}，pleuvoir 为 qu'il {v:pleuve}；-aindre / -eindre / -oindre 动词（craindre、atteindre、rejoindre）保留 ils 词干的 -gn-（qu'il {v:atteigne}）。valoir 属双词干不规则（{v:vaille} / {v:valions}），读到能认即可。",
+          "text": "除七大高频不规则外，还需记住几组特殊形式：无人称 falloir 的虚拟式为 qu'il {v:faille}，表天气时只用无人称 il 的 pleuvoir 为 qu'il {v:pleuve}；-aindre / -eindre / -oindre 动词（craindre、atteindre、rejoindre）保留 ils 词干的 -gn-（qu'il {v:atteigne}）。valoir 属双词干不规则（{v:vaille} / {v:valions}），读到能认即可。",
           "formula": [
             "falloir → qu'il {v:faille} · pleuvoir → qu'il {v:pleuve} · valoir → {v:vaille} / {v:valions}",
             "-aindre / -eindre / -oindre 保留 -gn-：atteindre → qu'il {v:atteigne}"
@@ -1324,6 +1445,16 @@
               "{k:Bien qu'}il {v:pleuve} depuis ce matin, le marché reste ouvert.",
               "尽管从早上起一直下雨，集市照常开放。",
               "pleuvoir 的虚拟式 → qu'il pleuve"
+            ],
+            [
+              "{k:Bien que} nous {v:valions} mieux que ce classement, nous l'acceptons.",
+              "尽管我们的实力不止这个排名，我们还是接受了。",
+              "valoir 双词干：nous / vous 退回 val-（valions），读到能认"
+            ],
+            [
+              "J'aimerais que tu nous {v:rejoignes} ce soir, bien que tu {v:craignes} le froid.",
+              "我希望你今晚来和我们会合，尽管你怕冷。",
+              "-oindre、-aindre 动词保留 -gn-：rejoignes、craignes"
             ]
           ]
         },
@@ -1405,6 +1536,11 @@
               "{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}.",
               "尽管他很累，无论别人怎么说，他还是继续工作。",
               "连写 quoique（尽管）对比分写 quoi que（无论什么），均接虚拟式"
+            ],
+            [
+              "{k:Dès qu'}il {v:fait} beau, elle ouvre tout {k:afin que} l'air {v:circule}, {k:même s'}il {v:fait} encore frais.",
+              "天一放晴，她就把窗全打开好让空气流通，即使天还有点凉。",
+              "dès que、même si + 直陈式；afin que + 虚拟式"
             ]
           ]
         },
@@ -1443,6 +1579,21 @@
               "Je {v:souhaite} qu'il {v:vienne}, et j'{v:espère} qu'il {v:pourra} rester dîner.",
               "我希望他能来，也期待他能留下来吃晚饭。",
               "souhaiter que 接虚拟式 vienne；espérer que 接直陈式 pourra"
+            ],
+            [
+              "Je {v:crois} qu'il {v:a} raison et je {v:trouve} que son idée {v:est} excellente.",
+              "我认为他是对的，也觉得他的主意非常好。",
+              "肯定句的 croire que、trouver que + 直陈式"
+            ],
+            [
+              "Tout le monde {v:sait} que ce quartier {v:est} bruyant le soir.",
+              "谁都知道这个街区晚上很吵。",
+              "savoir que 陈述确知的事实 + 直陈式"
+            ],
+            [
+              "Je ne crois pas que ce {v:soit} une bonne idée.",
+              "我不认为这是个好主意。",
+              "否定的 croire que 表示说话人不确定，用虚拟式更稳妥"
             ]
           ]
         },
@@ -1545,6 +1696,21 @@
               "Cette salle est trop petite {k:pour que} tous {v:puissent} entrer.",
               "这个厅太小了，没法让所有人都进去。",
               "trop … pour que + 虚拟式"
+            ],
+            [
+              "Nous partirons à l'aube, {k:pourvu qu'}il ne {v:pleuve} pas.",
+              "只要不下雨，我们天一亮就出发。",
+              "pourvu que（只要）+ 虚拟式"
+            ],
+            [
+              "Elle insiste {k:pour que} nous {v:restions} dîner, et je m'attends {k:à ce qu'}elle {v:ait} tout préparé.",
+              "她坚持要我们留下吃晚饭，我估计她已经全都准备好了。",
+              "insister pour que、s'attendre à ce que + 虚拟式"
+            ],
+            [
+              "{k:Quoi que} tu {v:fasses} et {k:qui que} tu {v:sois}, tu seras bien accueilli ici.",
+              "不管你做什么、不管你是谁，在这里都会受到欢迎。",
+              "quoi que、qui que 引导泛指让步从句 + 虚拟式"
             ]
           ]
         },
@@ -1568,6 +1734,16 @@
               "Je cherche quelqu'un {k:qui} {v:sache} traduire ce contrat.",
               "我在找一位会翻译这份合同的人。",
               "待寻找的不确定对象用虚拟式 sache"
+            ],
+            [
+              "C'est le seul guide {k:qui} {v:connaisse} ce sentier.",
+              "他是唯一认识这条小路的向导。",
+              "le seul + 关系从句常用虚拟式，带主观评价"
+            ],
+            [
+              "C'est l'unique témoin {k:qui} {v:ait} vu la scène.",
+              "他是唯一看到现场的目击者。",
+              "l'unique 与 le seul 同义，关系从句同样常用虚拟式"
             ]
           ]
         },
@@ -2087,6 +2263,55 @@
         { "match": "Nous voilà tous les deux sous l'averse : heureusement que tu as pris un parapluie avant de sortir !", "g": "subj-triggers-emotion" },
         { "match": "Je trouve regrettable qu'on ne puisse pas visiter l'atelier le dimanche.", "g": "subj-triggers-emotion" },
         { "match": "Ça m'étonne beaucoup qu'elle sache déjà la réponse.", "g": "subj-triggers-emotion" },
+        { "match": "Ma mère a envie que je fasse des études de médecine.", "g": "subj-triggers-emotion" },
+        { "match": "Il faut que tout soit prêt avant l'arrivée des invités.", "g": "subj-etre-avoir" },
+        { "match": "Je suis ravi que tu aies enfin un peu de temps libre.", "g": "subj-etre-avoir" },
+        { "match": "Bien qu'elle ait peu d'expérience, elle dirige très bien l'équipe.", "g": "subj-etre-avoir" },
+        { "match": "Il est important que nous ayons tous les documents avant lundi.", "g": "subj-etre-avoir" },
+        { "match": "Bien que vous vouliez partir tôt, il faut attendre la fin de la réunion.", "g": "subj-core-irreg" },
+        { "match": "Je souhaite que vous fassiez bon voyage.", "g": "subj-triggers-verbs" },
+        { "match": "Mes parents préfèrent que je prenne le train plutôt que la voiture.", "g": "subj-triggers-verbs" },
+        { "match": "La directrice demande que tout le monde soit présent à neuf heures.", "g": "subj-triggers-verbs" },
+        { "match": "Le règlement exige que chaque visiteur ait un badge.", "g": "subj-triggers-verbs" },
+        { "match": "Il est nécessaire que tu saches nager pour faire ce stage de voile.", "g": "subj-triggers-verbs" },
+        { "match": "J'aimerais que tu viennes me voir plus souvent.", "g": "subj-triggers-verbs" },
+        { "match": "Il vaut mieux qu'il prenne un taxi : il pleut à verse.", "g": "subj-triggers-verbs" },
+        { "match": "Écris-lui qu'il vienne nous rejoindre dès demain.", "g": "subj-triggers-verbs" },
+        { "match": "Je suis triste que tu partes déjà.", "g": "subj-triggers-emotion" },
+        { "match": "Nous sommes surpris qu'il veuille vendre la maison.", "g": "subj-triggers-emotion" },
+        { "match": "Je suis désolé que tu ne puisses pas venir samedi.", "g": "subj-triggers-emotion" },
+        { "match": "Je crains qu'il ne soit trop tard pour réserver.", "g": "subj-triggers-emotion" },
+        { "match": "Il est normal que tu aies le trac avant un entretien.", "g": "subj-triggers-emotion" },
+        { "match": "Il est bizarre qu'elle ne réponde pas à nos messages.", "g": "subj-triggers-emotion" },
+        { "match": "Je préfère que je reste à la maison ce soir.", "g": "subj-same-subject" },
+        { "match": "Je regrette que j'aie refusé cette offre.", "g": "subj-same-subject" },
+        { "match": "Je révise chaque soir afin que je réussisse mon examen.", "g": "subj-same-subject" },
+        { "match": "Je ne crois pas que ce soit une bonne idée de partir sans carte.", "g": "subj-vs-esperer-penser" },
+        { "match": "Je resterai au bureau jusqu'à ce que j'aie fini ce rapport.", "g": "subj-same-subject" },
+        { "match": "Le médecin m'a dit de rester au lit pendant trois jours.", "g": "subj-same-subject" },
+        { "match": "Il est dommage qu'elle doive déjà rentrer.", "g": "subj-two-stems" },
+        { "match": "Il faut que tu reçoives ce colis avant vendredi.", "g": "subj-two-stems" },
+        { "match": "Il faut qu'elle voie un médecin dès aujourd'hui.", "g": "subj-two-stems" },
+        { "match": "Bien que nous croyions à ce projet, les banques hésitent.", "g": "subj-two-stems" },
+        { "match": "Il faut que tu appelles le plombier avant midi.", "g": "subj-two-stems" },
+        { "match": "Je suis étonné qu'il préfère le train à l'avion.", "g": "subj-two-stems" },
+        { "match": "Le professeur veut que nous étudiions ce chapitre pour lundi.", "g": "subj-ier-yer" },
+        { "match": "Le propriétaire exige que nous payions le loyer le premier du mois.", "g": "subj-ier-yer" },
+        { "match": "Je ne veux pas que tu craignes ce chien : il est très doux.", "g": "subj-impersonal-irreg" },
+        { "match": "Quoiqu'il soit très jeune, il dirige déjà l'entreprise familiale.", "g": "subj-conjs" },
+        { "match": "Le guide parle fort afin que tout le monde puisse l'entendre.", "g": "subj-conjs" },
+        { "match": "Dès qu'il fait beau, nous déjeunons sur la terrasse.", "g": "subj-conjs" },
+        { "match": "Même s'il est fatigué, il va courir tous les matins.", "g": "subj-conjs" },
+        { "match": "Je crois qu'il a raison sur ce point.", "g": "subj-vs-esperer-penser" },
+        { "match": "Je trouve que ce film est trop long.", "g": "subj-vs-esperer-penser" },
+        { "match": "Tout le monde sait que la Terre est ronde.", "g": "subj-vs-esperer-penser" },
+        { "match": "Nous partirons à l'aube, pourvu que la météo soit favorable.", "g": "subj-b2-conjs" },
+        { "match": "Mon voisin insiste pour que je vienne à sa fête.", "g": "subj-b2-conjs" },
+        { "match": "Je m'attends à ce qu'il fasse très froid cette nuit.", "g": "subj-b2-conjs" },
+        { "match": "Quoi que tu dises, il ne changera pas d'avis.", "g": "subj-b2-conjs" },
+        { "match": "Qui que vous soyez, vous devez présenter une pièce d'identité.", "g": "subj-b2-conjs" },
+        { "match": "C'est le seul collègue qui sache réparer cette machine.", "g": "subj-relative-superlative" },
+        { "match": "C'est l'unique solution qui soit acceptable pour tout le monde.", "g": "subj-relative-superlative" },
         { "match": "Je veux que je parte tôt.", "g": "subj-same-subject" },
         { "match": "Bien que je sois très occupé cette semaine, je passerai te voir.", "g": "subj-same-subject" },
         { "match": "Pour réussir cet examen, il faut travailler régulièrement.", "g": "subj-same-subject" },
@@ -2101,6 +2326,7 @@
         { "match": "Il faut que nous riions un peu pour détendre l'atmosphère.", "g": "subj-ier-yer" },
         { "match": "Je crains qu'il ne faille tout recommencer depuis le début.", "g": "subj-impersonal-irreg" },
         { "match": "Je doute que ce voyage vaille vraiment un tel détour.", "g": "subj-impersonal-irreg" },
+        { "match": "Bien que nous valions largement nos adversaires, l'entraîneur reste prudent.", "g": "subj-impersonal-irreg" },
         { "match": "Il faut que vous rejoigniez le groupe avant dix heures.", "g": "subj-impersonal-irreg" },
         { "match": "Il se peut que le train ait quinze minutes de retard à cause du vent.", "g": "subj-triggers-doubt" },
         { "match": "Il est probable que le train aura dix minutes de retard.", "g": "subj-triggers-doubt" },
@@ -2860,6 +3086,11 @@
               "Quand tu as téléphoné, elle {v:était} déjà sorti{a:e} de la maison.",
               "你打电话的时候，她已经出门了。",
               "不及物 sortir 用 être 未完成过去时，过去分词与阴性主语配合"
+            ],
+            [
+              "À notre arrivée, le voisin {v:avait} déjà {v:sorti} les poubelles et {v:monté} le courrier.",
+              "我们到的时候，邻居已经把垃圾桶拿出去，还把信件送上了楼。",
+              "sortir、monter 带直接宾语时用助动词 avoir"
             ]
           ]
         },
@@ -2999,6 +3230,11 @@
               "Ce film, je {c:l'}{v:avais} {k:déjà} {v:vu} avant sa sortie en salle.",
               "这部电影在院线上映前我就已经看过了。",
               "宾语代词 l' 放在助动词 avais 前面"
+            ],
+            [
+              "Elle {v:avait} {k:bien} {v:révisé} et {k:tout} {v:relu} avant l'examen.",
+              "考试前她复习得很充分，还把所有内容重读了一遍。",
+              "bien、tout 夹在助动词与过去分词之间"
             ]
           ]
         },
@@ -3606,6 +3842,10 @@
         { "match": "Quand la police est arrivée, le voleur est déjà parti.", "g": "pqp-before-past" },
         { "match": "Hier matin, j'ai ouvert la fenêtre puis j'ai préparé mon café.", "g": "pqp-before-past" },
         { "match": "Hier, j'ai revu Marc. Il avait quitté son poste deux mois auparavant.", "g": "pqp-before-past" },
+        { "match": "Avant l'arrivée des invités, nous avions monté toutes les chaises au premier étage.", "g": "pqp-etre-pronom" },
+        { "match": "Quand la pluie a commencé, le voisin avait sorti sa voiture du garage depuis une heure.", "g": "pqp-etre-pronom" },
+        { "match": "Elle a réussi l'examen parce qu'elle avait révisé bien.", "g": "pqp-adverbs" },
+        { "match": "Quand je suis arrivé, ils avaient mangé tout.", "g": "pqp-adverbs" },
         { "match": "Tu veux goûter ? Merci, j'ai déjà mangé ce midi.", "g": "pqp-before-past" },
         { "match": "Quand le conférencier est entré, le public s'est levé aussitôt pour l'applaudir.", "g": "pqp-before-past" },
         { "match": "Avant ce voyage en Islande, je n'avais jamais vu d'aurore boréale.", "g": "pqp-before-past" },
@@ -3732,6 +3972,11 @@
               "Elle cuisine souvent {k:en} chant{v:ant} et {k:en} écout{v:ant} la radio.",
               "她做饭时常一边唱歌一边听广播。",
               "并列两个副动词时重复 en 更稳妥"
+            ],
+            [
+              "Elle gagne du temps {k:en} pren{v:ant} le métro et {k:en} finiss{v:ant} ses courriels pendant le trajet.",
+              "她坐地铁，并在路上把邮件处理完，这样能省时间。",
+              "nous prenons → prenant；nous finissons → finissant"
             ]
           ]
         },
@@ -3740,7 +3985,7 @@
           "tier": "core",
           "group": "构成与不变性",
           "h": "三个不规则：étant、ayant、sachant",
-          "text": "在有 nous 变位的常用动词里，三个高频动词不按 nous 词干推导：être → {k:en} {v:étant}、avoir → {k:en} {v:ayant}、savoir → {k:en} {v:sachant}（不要按 nous savons 错推成 *en savant）。另外注意两个无人称动词：pleuvoir 的现在分词是 pleuvant，而 falloir 没有现在分词形式，这两条读到能认。",
+          "text": "在有 nous 变位的常用动词里，三个高频动词不按 nous 词干推导：être → {k:en} {v:étant}、avoir → {k:en} {v:ayant}、savoir → {k:en} {v:sachant}（不要按 nous savons 错推成 *en savant）。另外注意：pleuvoir 的现在分词是 pleuvant（表天气时只用无人称 il，比喻义可带主语，如 les critiques pleuvant），而无人称动词 falloir 没有现在分词形式，这两条读到能认。",
           "formula": [
             "être → {k:en} {v:étant} · avoir → {k:en} {v:ayant} · savoir → {k:en} {v:sachant}"
           ],
@@ -4049,6 +4294,11 @@
               "Je te signale {k:en passant} que la réunion de vendredi a été déplacée.",
               "顺便提一句，周五的会议改时间了。",
               "固化短语 en passant 表示「顺便、顺带一提」（无实际路过动作）"
+            ],
+            [
+              "{k:En général}, il arrive {k:en retard}, mais jamais {k:en} cour{v:ant}.",
+              "他一般都迟到，但从来不是跑着来的。",
+              "en général、en retard 是「en + 名词」的固定短语；en courant 才是副动词"
             ]
           ]
         },
@@ -4448,6 +4698,8 @@
         { "match": "Il s'est blessé en mangant trop vite.", "g": "ger-cer-spell" },
         { "match": "Elle s'est trompée en commencant l'exercice.", "g": "ger-cer-spell" },
         { "match": "Les marins ont longé l'île en naviguant près de la côte.", "g": "ger-cer-spell" },
+        { "match": "On gagne du temps en prenant le métro aux heures de pointe.", "g": "ger-formation" },
+        { "match": "En général, les magasins ferment à dix-neuf heures.", "g": "ger-idioms" },
         { "match": "Il s'est cogné en levant se.", "g": "ger-pronouns" },
         { "match": "Je me suis coupé en se rasant.", "g": "ger-pronouns" },
         { "match": "Tu l'aideras en le lui expliquant calmement.", "g": "ger-pronouns" },
@@ -12682,6 +12934,26 @@
               "Le porte-parole {v:affirme} que le site {v:est} sécurisé.",
               "发言人声称该场地已处于安全状态。",
               "affirmer / déclarer que 转述多接直陈式，读到能认"
+            ],
+            [
+              "{p:De source sûre}, le ministre {v:quitterait} le gouvernement avant l'été.",
+              "据可靠消息，部长将在夏天之前离开政府。",
+              "de source sûre 引出尚未正式证实的消息，报刊配条件式"
+            ],
+            [
+              "{p:Selon nos informations}, l'usine {v:fermerait} ses portes en juin.",
+              "据本报获得的消息，工厂将于六月关闭。",
+              "selon nos informations + 条件式：媒体自己得到但未证实的消息"
+            ],
+            [
+              "Ce {k:soi-disant} spécialiste n'a aucun diplôme.",
+              "这位所谓的专家没有任何文凭。",
+              "soi-disant（不变形）用词汇手段表示保留态度，动词仍用直陈式"
+            ],
+            [
+              "Le maire {v:déclare} que le pont {v:rouvrira} lundi.",
+              "市长宣布大桥将于周一重新开放。",
+              "déclarer que 转述明确的声明，接直陈式"
             ]
           ]
         },
@@ -12983,6 +13255,10 @@
         { "match": "D'après le calendrier du ministère, la nouvelle ligne devrait entrer en service en octobre.", "g": "incertain-vs-other-cond" },
         { "match": "D'après les météorologues, la tempête pourrait atteindre la côte bretonne cette nuit.", "g": "incertain-vs-other-cond" },
         { "match": "À en croire nos informations, les négociations reprendraient dès lundi.", "g": "incertain-sources" },
+        { "match": "De source sûre, le ministre présenterait sa démission dès demain.", "g": "incertain-sources" },
+        { "match": "Selon nos informations, les deux groupes seraient sur le point de fusionner.", "g": "incertain-sources" },
+        { "match": "Ce soi-disant expert n'a jamais publié le moindre article.", "g": "incertain-sources" },
+        { "match": "Le ministre déclare que les travaux commenceront en mars.", "g": "incertain-sources" },
         { "match": "Il semblerait que la réunion soit reportée à la semaine prochaine.", "g": "incertain-sources" },
         { "match": "L'auteur présumé du vol a été entendu par les enquêteurs ce matin.", "g": "incertain-sources" },
         { "match": "Le porte-parole affirme que le site est désormais sécurisé.", "g": "incertain-sources" },
@@ -14732,6 +15008,11 @@
               "Les candidats {v:ont à} remettre un dossier complet avant la clôture des inscriptions.",
               "考生须在报名截止前提交完整材料。",
               "书面义务表达 avoir à + 不定式，读到能认"
+            ],
+            [
+              "Nous {v:devons} quitter la salle avant dix-huit heures.",
+              "我们必须在十八点之前离开大厅。",
+              "devoir 现在时 nous 形式退回 dev- 词干 → devons"
             ]
           ]
         },
@@ -15002,6 +15283,11 @@
               "Tu m'aides à porter cette table ? — Oui, je {v:veux bien} !",
               "你帮我搬一下这张桌子好吗？——好啊，我愿意！",
               "vouloir bien 表示爽快同意、愿意"
+            ],
+            [
+              "Je {v:voudrais bien} vous aider, mais je n'ai pas la clé du bureau.",
+              "我很愿意帮您，可我没有办公室的钥匙。",
+              "Je voudrais bien + 不定式：客气地表示愿意"
             ]
           ]
         },
@@ -15252,6 +15538,11 @@
               "À force de pratiquer, il {v:est en train de} comprendre la nuance et de devenir plus à l'aise.",
               "随着不断练习，他正在逐渐领会其中的细微差别，也越来越自如。",
               "描写进入某种状态的过程时可用进行式，读到能认"
+            ],
+            [
+              "Je {v:connais} ce quartier depuis dix ans, j'y {v:suis} bien et j'{v:aime} toujours son marché.",
+              "我熟悉这个街区已经十年了，在这儿住得很舒服，至今仍然喜欢那里的集市。",
+              "connaître、être、aimer 表持续状态或感情，直接用现在时，不用 être en train de"
             ]
           ]
         },
@@ -15755,6 +16046,10 @@
         { "match": "Je connais bien ce quartier, mais je ne sais pas où se trouve la poste.", "g": "pouvoir-vs-savoir" },
         { "match": "Dans une lettre formelle, je ne saurais accepter une telle proposition.", "g": "pouvoir-vs-savoir" },
         { "match": "Clara veut nous accompagner ce soir, mais elle ne peut pas quitter son service.", "g": "pouvoir-vs-savoir" },
+        { "match": "Nous devons rendre ce dossier avant vendredi.", "g": "devoir-obligation-guess" },
+        { "match": "Je voudrais bien vous aider, mais je dois partir dans cinq minutes.", "g": "pouvoir-cond" },
+        { "match": "Depuis le temps, je suis en train de connaître très bien ce quartier.", "g": "en-train-de-no-state" },
+        { "match": "Ce matin, il est en train d'être très fatigué.", "g": "en-train-de-no-state" },
         { "match": "Il ne faut pas venir demain, la réunion est annulée.", "g": "prohibition-vs-unnecessary" },
         { "match": "Tu ne dois pas conduire après avoir pris ce médicament.", "g": "prohibition-vs-unnecessary" },
         { "match": "Il n'est pas nécessaire d'imprimer le billet : la version sur téléphone suffit.", "g": "prohibition-vs-unnecessary" },

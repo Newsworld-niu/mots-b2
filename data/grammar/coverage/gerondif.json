@@ -97,11 +97,13 @@
       "cue": "如 finissant、prenant、buvant、faisant",
       "examples": [
         "Elle a résolu ce problème en réfléchissant calmement.",
-        "Il s'est détendu en buvant un thé et en faisant quelques étirements."
+        "Il s'est détendu en buvant un thé et en faisant quelques étirements.",
+        "Elle gagne du temps {k:en} pren{v:ant} le métro et {k:en} finiss{v:ant} ses courriels pendant le trajet."
       ],
       "drills": [
         { "s": "Il s'est fait mal en finissant le chantier." },
-        { "s": "En buvant davantage d'eau, tu auras moins mal à la tête." }
+        { "s": "En buvant davantage d'eau, tu auras moins mal à la tête." },
+        { "s": "On gagne du temps en prenant le métro aux heures de pointe." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "常见动词现在分词词干", "status": "unchecked" }
@@ -1055,10 +1057,12 @@
       "claim": "区分副动词与 en général、en fait、en retard 等「介词 en + 名词 / 形容词」短语，读到能认。",
       "cue": "en retard 等是「介词 en + 名词 / 形容词」",
       "examples": [
-        "C'est en forgeant qu'on devient forgeron ; en fait, il suffit de pratiquer."
+        "C'est en forgeant qu'on devient forgeron ; en fait, il suffit de pratiquer.",
+        "{k:En général}, il arrive {k:en retard}, mais jamais {k:en} cour{v:ant}."
       ],
       "drills": [
-        { "s": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom »." }
+        { "s": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom »." },
+        { "s": "En général, les magasins ferment à dix-neuf heures." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词 en + 名词短语与副动词区分", "status": "unchecked" }

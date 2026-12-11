@@ -202,8 +202,14 @@
       "rule": "incertain-vs-ind",
       "claim": "selon / d'après + 直陈式同样合法，用于中性转述观点或数据。",
       "cue": "注意 selon / d'après + 直陈式也完全合法",
-      "examples": ["{p:Selon} ce rapport officiel, la consommation {v:a baissé} de 4 %."],
-      "drills": [{ "s": "Selon ce rapport officiel, la consommation d'électricité a baissé de 4 % cette année." }],
+      "examples": [
+        "{p:Selon} ce rapport officiel, la consommation {v:a baissé} de 4 %.",
+        "{p:D'après} plusieurs témoins, la route {v:serait} toujours bloquée."
+      ],
+      "drills": [
+        { "s": "Selon ce rapport officiel, la consommation d'électricité a baissé de 4 % cette année." },
+        { "s": "Le syndicat a confirmé la grève de mardi, mais la direction refuserait pour l'instant toute hausse de salaire, d'après des sources internes non vérifiées." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "selon + 直陈式的中性转述", "status": "unchecked" }
       ],
@@ -678,8 +684,16 @@
       "rule": "incertain-sources",
       "claim": "报刊常用 à en croire、de source sûre、selon nos informations 引出未证实消息来源，读到能认。",
       "cue": "报刊常用 à en croire、de source sûre",
-      "examples": ["{p:À en croire} nos informations, les discussions {v:seraient} sur le point d'aboutir."],
-      "drills": [{ "s": "À en croire nos informations, les négociations reprendraient dès lundi." }],
+      "examples": [
+        "{p:À en croire} nos informations, les discussions {v:seraient} sur le point d'aboutir.",
+        "{p:De source sûre}, le ministre {v:quitterait} le gouvernement avant l'été.",
+        "{p:Selon nos informations}, l'usine {v:fermerait} ses portes en juin."
+      ],
+      "drills": [
+        { "s": "À en croire nos informations, les négociations reprendraient dès lundi." },
+        { "s": "De source sûre, le ministre présenterait sa démission dès demain." },
+        { "s": "Selon nos informations, les deux groupes seraient sur le point de fusionner." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "消息来源介词短语", "status": "unchecked" }
       ],
@@ -706,8 +720,14 @@
       "rule": "incertain-sources",
       "claim": "prétendre que、soi-disant、présumé 等词也在新闻中标示保留态度，读到能认。",
       "cue": "也用 prétendre que、soi-disant、présumé 标示保留",
-      "examples": ["Le suspect {k:présumé} prétend qu'il se trouvait ailleurs ce soir-là."],
-      "drills": [{ "s": "L'auteur présumé du vol a été entendu par les enquêteurs ce matin." }],
+      "examples": [
+        "Le suspect {k:présumé} prétend qu'il se trouvait ailleurs ce soir-là.",
+        "Ce {k:soi-disant} spécialiste n'a aucun diplôme."
+      ],
+      "drills": [
+        { "s": "L'auteur présumé du vol a été entendu par les enquêteurs ce matin." },
+        { "s": "Ce soi-disant expert n'a jamais publié le moindre article." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "言据保留的词汇手段", "status": "unchecked" }
       ],
@@ -720,8 +740,14 @@
       "rule": "incertain-sources",
       "claim": "affirmer / déclarer que 等声明动词转述时多接直陈式，读到能认。",
       "cue": "affirmer / déclarer que 转述多接直陈式",
-      "examples": ["Le porte-parole {v:affirme} que le site {v:est} sécurisé."],
-      "drills": [{ "s": "Le porte-parole affirme que le site est désormais sécurisé." }],
+      "examples": [
+        "Le porte-parole {v:affirme} que le site {v:est} sécurisé.",
+        "Le maire {v:déclare} que le pont {v:rouvrira} lundi."
+      ],
+      "drills": [
+        { "s": "Le porte-parole affirme que le site est désormais sécurisé." },
+        { "s": "Le ministre déclare que les travaux commenceront en mars." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "陈述动词 affirmer / déclarer 的从句语式", "status": "unchecked" }
       ],
