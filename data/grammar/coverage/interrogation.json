@@ -1752,7 +1752,20 @@
       "from": [
         "F-I61",
         "A-54"
-      ]
+      ],
+      "cross": {
+        "topic": "indirect-question-nominalisation",
+        "owner": {
+          "point": "nominalisation",
+          "rule": "nom-indirect-question"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-indirect-q"
+          }
+        ]
+      }
     },
     {
       "id": "indirect-no-est-ce-que",

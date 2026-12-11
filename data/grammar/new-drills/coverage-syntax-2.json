@@ -733,14 +733,14 @@
         "g": "nom-indirect-question"
       },
       {
-        "s": "Pour résumer « La SNCF modernise la ligne Lyon-Grenoble » en titre de presse, on écrit : [Modernisation] de la ligne Lyon-Grenoble.",
-        "z": "要把「法国国家铁路公司正在升级里昂—格勒诺布尔线路」浓缩成新闻标题，写作：里昂—格勒诺布尔线路现代化改造。",
+        "s": "Pour la une du journal, on choisit le titre « Transports : [modernisation] de la ligne Lyon-Grenoble ».",
+        "z": "报纸头版选定了标题《交通：里昂—格勒诺布尔线路现代化改造》。",
         "x": [
-          ["Moderniser", "法语报刊标题常用动作名词短语（Modernisation de…），一般不用裸不定式代替事件名词"],
-          ["Modernise", "单独变位动词 Modernise 缺少主语，不能构成规范名词化标题"],
-          ["Modernisement", "不存在该词；moderniser 对应的阴性名词是 modernisation"]
+          ["moderniser", "法语报刊冒号标题用动作名词短语（modernisation de…）；动词不定式 moderniser 后直接接宾语，不接 de"],
+          ["modernise", "变位动词 modernise 缺少主语且后面不接 de，不能构成名词化标题"],
+          ["modernisement", "不存在该词；moderniser 对应的阴性名词是 modernisation"]
         ],
-        "y": "标题体把核心动词压缩为动作名词短语（省去动词与开头冠词）→ Modernisation",
+        "y": "新闻标题常用「话题：动作名词 + de + 补语」的冒号结构，moderniser 对应的动作名词是 modernisation",
         "g": "nom-headline-style"
       },
       {

@@ -8567,7 +8567,7 @@
         { "match": "J'ignore pourquoi le directeur a démissionné. → J'ignore la raison de sa démission.", "g": "nom-indirect-question" },
         { "match": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent le montant de ce chantier.", "g": "nom-indirect-question" },
         { "match": "Le comité se penche sur la question de savoir si cette aide sera prolongée.", "g": "nom-indirect-question" },
-        { "match": "Pour résumer « La SNCF modernise la ligne Lyon-Grenoble » en titre de presse, on écrit : Modernisation de la ligne Lyon-Grenoble.", "g": "nom-headline-style" },
+        { "match": "Pour la une du journal, on choisit le titre « Transports : modernisation de la ligne Lyon-Grenoble ».", "g": "nom-headline-style" },
         { "match": "Dans un article rédigé, on écrit : « Baisse des températures est attendue dès demain. »", "g": "nom-headline-style" },
         { "match": "Le quartier a été rénové récemment. → La récente rénovation du quartier attire de nouveaux commerces.", "g": "nom-headline-style" },
         { "match": "Les tarifs pourraient augmenter cet hiver. → Une hausse éventuelle des tarifs inquiète les associations.", "g": "nom-headline-style" },
