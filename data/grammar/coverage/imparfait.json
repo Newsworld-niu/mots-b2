@@ -1391,6 +1391,14 @@
           {
             "point": "pc-imparfait",
             "rule": "imp-periphrases"
+          },
+          {
+            "point": "modaux",
+            "rule": "periphrases-stages"
+          },
+          {
+            "point": "discours-indirect",
+            "rule": "di-proche-shift"
           }
         ]
       }

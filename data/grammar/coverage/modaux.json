@@ -710,7 +710,16 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去视角下的近过去、进行与近将来短语", "status": "unchecked" }
       ],
-      "from": ["F-33", "A-07"]
+      "from": ["F-33", "A-07"],
+      "cross": {
+        "topic": "past-periphrases",
+        "owner": { "point": "imparfait", "rule": "past-periphrases" },
+        "peers": [
+          { "point": "pc-imparfait", "rule": "imp-periphrases" },
+          { "point": "modaux", "rule": "periphrases-stages" },
+          { "point": "discours-indirect", "rule": "di-proche-shift" }
+        ]
+      }
     },
     {
       "id": "periphrases-stages-err-vient-partir",
@@ -806,7 +815,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "devait 与 a dû 的体貌对比", "status": "unchecked" }
       ],
-      "from": ["F-42"]
+      "from": ["F-42"],
+      "cross": {
+        "topic": "modal-verbs-pc-vs-imparfait",
+        "owner": { "point": "pc-imparfait", "rule": "state-verb-shift" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-pc-ambiguous" },
+          { "point": "modaux", "rule": "pouvoir-pc-imparfait" }
+        ]
+      }
     },
     {
       "id": "devoir-pc-ambiguous-doit-avoir-pp",
@@ -983,7 +1000,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pouvoir 复合过去时的结果义", "status": "unchecked" }
       ],
-      "from": ["F-65"]
+      "from": ["F-65"],
+      "cross": {
+        "topic": "modal-verbs-pc-vs-imparfait",
+        "owner": { "point": "pc-imparfait", "rule": "state-verb-shift" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-pc-ambiguous" },
+          { "point": "modaux", "rule": "pouvoir-pc-imparfait" }
+        ]
+      }
     },
     {
       "id": "pouvoir-pc-imparfait-pouvait",
@@ -1219,7 +1244,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "pouvoir 第一人称倒装 Puis-je", "status": "unchecked" }
       ],
-      "from": ["F-71"]
+      "from": ["F-71"],
+      "cross": {
+        "topic": "puis-je-form",
+        "owner": { "point": "interrogation", "rule": "int-inv-je-puis" },
+        "peers": [
+          { "point": "present", "rule": "puis-je" },
+          { "point": "modaux", "rule": "puis-je-detail" }
+        ]
+      }
     },
     {
       "id": "puis-je-detail-prefer-est-ce-que",

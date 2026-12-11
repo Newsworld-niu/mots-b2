@@ -2409,6 +2409,10 @@
           {
             "point": "present",
             "rule": "puis-je"
+          },
+          {
+            "point": "modaux",
+            "rule": "puis-je-detail"
           }
         ]
       }

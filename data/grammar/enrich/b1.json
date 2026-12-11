@@ -6339,7 +6339,8 @@
         "anteriorite",
         "passe-simple",
         "discours-indirect",
-        "conditionnel"
+        "conditionnel",
+        "modaux"
       ]
     },
     "temps-expr": {
@@ -8782,7 +8783,8 @@
         "registre-inversion",
         "accord-pp",
         "hypothese-systeme",
-        "cest-ilest"
+        "cest-ilest",
+        "modaux"
       ]
     },
     "restriction": {
@@ -14385,7 +14387,10 @@
         "impersonnel",
         "cond-incertain",
         "registre-inversion",
-        "subj-indicatif"
+        "subj-indicatif",
+        "interrogation",
+        "pc-imparfait",
+        "discours-indirect"
       ],
       "motto": "devoir 兼义务推测，savoir 靠学；il ne faut pas 是不许；刚正将差用短语，时态看首动",
       "decide": [

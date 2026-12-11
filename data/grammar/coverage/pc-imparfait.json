@@ -1267,7 +1267,24 @@
       ],
       "from": [
         "F-28"
-      ]
+      ],
+      "cross": {
+        "topic": "modal-verbs-pc-vs-imparfait",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "state-verb-shift"
+        },
+        "peers": [
+          {
+            "point": "modaux",
+            "rule": "devoir-pc-ambiguous"
+          },
+          {
+            "point": "modaux",
+            "rule": "pouvoir-pc-imparfait"
+          }
+        ]
+      }
     },
     {
       "id": "state-verb-shift-sudden-noise",
@@ -1337,7 +1354,24 @@
       "from": [
         "F-30",
         "O-01"
-      ]
+      ],
+      "cross": {
+        "topic": "modal-verbs-pc-vs-imparfait",
+        "owner": {
+          "point": "pc-imparfait",
+          "rule": "state-verb-shift"
+        },
+        "peers": [
+          {
+            "point": "modaux",
+            "rule": "devoir-pc-ambiguous"
+          },
+          {
+            "point": "modaux",
+            "rule": "pouvoir-pc-imparfait"
+          }
+        ]
+      }
     },
     {
       "id": "state-verb-shift-bounded-state",
@@ -2029,6 +2063,14 @@
           {
             "point": "pc-imparfait",
             "rule": "imp-periphrases"
+          },
+          {
+            "point": "modaux",
+            "rule": "periphrases-stages"
+          },
+          {
+            "point": "discours-indirect",
+            "rule": "di-proche-shift"
           }
         ]
       }
