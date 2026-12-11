@@ -254,9 +254,9 @@
       {
         "k": "f",
         "s": "{Pendant} deux heures que j'attends devant la gare !",
-        "r": ["Voilà", "Ça fait", "Cela fait", "Il y a"],
+        "r": ["Voilà", "Voici", "Ça fait", "Cela fait", "Il y a", "Depuis"],
         "z": "我在火车站门口已经等了两个小时！",
-        "y": "pendant 表示封闭时间段，不能用 pendant + 时长 + que 强调持续至今，须改用 Voilà / Ça fait / Il y a",
+        "y": "pendant 表示封闭时间段，不能接 que 强调持续至今；可改用 Voilà / Voici / Ça fait / Cela fait / Il y a；感叹句里也可用 Depuis（读到能认）",
         "g": "mr-voila-duree"
       },
       {
@@ -300,9 +300,9 @@
       {
         "k": "f",
         "s": "Les tarifs ont doublé ; {c'est pourquoi que} nous avons changé de fournisseur.",
-        "r": ["c'est pourquoi"],
+        "r": ["c'est pourquoi", "c'est pour cela que", "c'est pour ça que", "c'est pour cette raison que", "c'est la raison pour laquelle", "voilà pourquoi"],
         "z": "价格翻了一倍，因此我们换了供应商。",
-        "y": "c'est pourquoi 后面直接接主语和动词，不能再加 que → 改为 c'est pourquoi",
+        "y": "c'est pourquoi 后面直接接主语和动词，不能再加 que → 改为 c'est pourquoi；也可改为 c'est pour cela que / c'est pour ça que（这两种带 que）",
         "g": "mr-cest-parce-que"
       },
       {
