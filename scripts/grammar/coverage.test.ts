@@ -904,6 +904,7 @@ test("tense-b1 batch: tiers, grouping and titles", () => {
       assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
       assertPaired(rule.h, "「", "」");
       assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+      for (const [fr] of rule.ex) assert.ok(!/[\p{Script=Han}↔（）]/u.test(fr), id + "/" + rule.id + ": " + fr);
     }
   }
 });

@@ -631,7 +631,7 @@
       "rule": "incertain-vs-other-cond",
       "claim": "区分 il doit être（说话人自己推断）与 il serait（转述他人未证实消息）。",
       "cue": "分清 il doit être（我推断）vs il serait（别人说）",
-      "examples": ["Il {v:doit être} malade（我推断）↔ Selon ses collègues, il {v:serait} malade（别人说）."],
+      "examples": ["À mon avis, il {v:doit être} malade ; {p:selon} ses collègues, il {v:serait} en congé."],
       "drills": [{ "s": "Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态推测 devoir 与条件式传闻对比", "status": "unchecked" }
