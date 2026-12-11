@@ -1,0 +1,1310 @@
+{
+  "point": "impersonnel",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "il est + 形容词 + de + 不定式" },
+    { "id": "F-02", "by": "fable", "text": "具体主语改用 à + 不定式" },
+    { "id": "F-03", "by": "fable", "text": "*Ce problème est difficile de" },
+    { "id": "F-04", "by": "fable", "text": "*il est difficile à trouver un compromis" },
+    { "id": "F-05", "by": "fable", "text": "C'est facile à dire 指代前文" },
+    { "id": "F-06", "by": "fable", "text": "口语 c'est … de，正式书面推荐 il est" },
+    { "id": "F-07", "by": "fable", "text": "il faut + 不定式或名词，无 de" },
+    { "id": "F-08", "by": "fable", "text": "il me faut + 名词" },
+    { "id": "F-09", "by": "fable", "text": "il ne faut pas 表禁止，不是「不必」" },
+    { "id": "F-10", "by": "fable", "text": "il vaut mieux + 不定式，无 de" },
+    { "id": "F-11", "by": "fable", "text": "il suffit de + 不定式或名词" },
+    { "id": "F-12", "by": "fable", "text": "三者 + que 用虚拟式" },
+    { "id": "F-13", "by": "fable", "text": "falloir 等的时态形式" },
+    { "id": "F-14", "by": "fable", "text": "il s'agit de + 名词或不定式" },
+    { "id": "F-15", "by": "fable", "text": "s'agir 主语只能是 il（*Ce film s'agit）" },
+    { "id": "F-16", "by": "fable", "text": "il s'est agi de；s'agissant de 可认" },
+    { "id": "F-17", "by": "fable", "text": "il est question de 可认" },
+    { "id": "F-18", "by": "fable", "text": "il reste / manque / existe 动词用单数" },
+    { "id": "F-19", "by": "fable", "text": "复合时态过去分词不变" },
+    { "id": "F-20", "by": "fable", "text": "后置名词多为不定指（待核）" },
+    { "id": "F-21", "by": "fable", "text": "il reste à + 不定式；il me manque" },
+    { "id": "F-22", "by": "fable", "text": "il existe 比 il y a 更书面" },
+    { "id": "F-23", "by": "fable", "text": "Qu'est-ce qu'il se passe 与 qui se passe" },
+    { "id": "F-24", "by": "fable", "text": "必要与评价形容词 + que 用虚拟式" },
+    { "id": "F-25", "by": "fable", "text": "确定事实肯定用直陈、否定转虚拟" },
+    { "id": "F-26", "by": "fable", "text": "泛指用 de + 不定式，特指主语用 que" },
+    { "id": "F-27", "by": "fable", "text": "il est temps de / que" },
+    { "id": "F-28", "by": "fable", "text": "probable 直陈，possible 虚拟" },
+    { "id": "F-29", "by": "fable", "text": "peu probable / improbable 虚拟" },
+    { "id": "F-30", "by": "fable", "text": "il se peut que + 虚拟式" },
+    { "id": "F-31", "by": "fable", "text": "il semble que 规范书面用虚拟式" },
+    { "id": "F-32", "by": "fable", "text": "il semble que + 直陈式可认" },
+    { "id": "F-33", "by": "fable", "text": "il me semble que 肯定直陈、否定虚拟" },
+    { "id": "F-34", "by": "fable", "text": "il paraît que + 直陈式" },
+    { "id": "F-35", "by": "fable", "text": "不与 selon 叠用" },
+    { "id": "F-36", "by": "fable", "text": "paraît-il、à ce qu'il paraît 可认" },
+    { "id": "F-37", "by": "fable", "text": "il est interdit / conseillé de" },
+    { "id": "F-38", "by": "fable", "text": "il a été décidé que；过去分词不变" },
+    { "id": "F-39", "by": "fable", "text": "公文用无人称被动，日常用 on" },
+    { "id": "F-40", "by": "fable", "text": "il y a 不随复数变；il y avait / aura / a eu" },
+    { "id": "F-41", "by": "fable", "text": "il doit y avoir、il va y avoir" },
+    { "id": "F-42", "by": "fable", "text": "il y a + 时长与 il y a … que" },
+    { "id": "F-43", "by": "fable", "text": "il arrive que + 虚拟式；il m'arrive de" },
+    { "id": "F-44", "by": "fable", "text": "天气与钟点用 il" },
+    { "id": "F-45", "by": "fable", "text": "关系从句里无人称过去分词不变" },
+    { "id": "F-46", "by": "fable", "text": "il convient de、il importe de" },
+    { "id": "F-47", "by": "fable", "text": "il s'avère、encore faut-il、il semblerait" },
+    { "id": "A-01", "by": "astra", "text": "无指称 il 与回指具体事物的 il" },
+    { "id": "A-02", "by": "astra", "text": "无人称后置复数成分不控制动词配合" },
+    { "id": "A-03", "by": "astra", "text": "无人称过去分词遇前置 que 仍不配合" },
+    { "id": "A-04", "by": "astra", "text": "禁止与没有必要的表达分开" },
+    { "id": "A-05", "by": "astra", "text": "概率、主观印象和确定事实的语式选择" },
+    { "id": "A-06", "by": "astra", "text": "否定作用域会改变说话者的承诺程度" },
+    { "id": "A-07", "by": "astra", "text": "非人称被动与有主语被动的配合对照" },
+    { "id": "A-08", "by": "astra", "text": "il y a 存在、距今时间、持续时长的区分" },
+    { "id": "O-01", "by": "opus", "text": "Il m'est arrivé la même chose：确指名词可后置" },
+    { "id": "O-02", "by": "opus", "text": "il convient de（宜）与 ça me convient（适合）" },
+    { "id": "O-03", "by": "opus", "text": "il est des + 名词（书面 = il y a），读到能认" },
+    { "id": "O-04", "by": "opus", "text": "il en va / il en est de même pour，读到能认" },
+    { "id": "O-05", "by": "opus", "text": "il n'empêche que + 直陈（尽管如此），读到能认" },
+    { "id": "O-06", "by": "opus", "text": "il me faut + 不定式（书面）" }
+  ],
+  "items": [
+    {
+      "id": "il-est-adj-de-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-est-adj-de",
+      "claim": "形式主语 il est + 形容词 + de + 不定式把真正主语移到句尾，不定式可带宾语。",
+      "cue": "把真正的主语（不定式短语）移到句尾",
+      "examples": [
+        "{k:Il est} important {p:de} bien dormir avant un examen.",
+        "{k:Il est} difficile {p:de} traduire ce texte juridique."
+      ],
+      "drills": [
+        { "s": "Il est important de bien dormir." },
+        { "s": "Avant de signer le bail, il est indispensable de relire chaque clause avec attention." },
+        { "s": "Avec un budget aussi limité, il est impossible de financer l'ensemble du projet." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形式主语 il est + 形容词 + de + 不定式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称句与不定式后置主语", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "concrete-subject-a",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-est-adj-de",
+      "claim": "具体名词作主语且不定式后无宾语时，形容词后须用介词 à 接不定式。",
+      "cue": "具体名词提到句首作主语",
+      "examples": [
+        "Ce texte juridique est difficile {p:à} traduire."
+      ],
+      "drills": [
+        { "s": "Ce problème est difficile à résoudre." },
+        { "s": "Sans mode d'emploi détaillé, cette machine reste compliquée à régler." },
+        { "s": "Ces consignes de sécurité sont très faciles à mémoriser." },
+        { "s": "Cette sonate de Ravel est particulièrement délicate à interpréter au piano." },
+        { "s": "Ce texte juridique est difficile à traduire.", "answer": "Il est difficile de traduire ce texte juridique." },
+        { "s": "Il est facile de repérer cette erreur.", "answer": "Cette erreur est facile à repérer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "具体主语 + 形容词 + à + 不定式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词补语 de 与 à 的分工", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "subject-de-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-il-est-adj-de",
+      "claim": "具体名词作主语时误套形式主语的 de（如 *Ce problème est difficile de résoudre）。",
+      "cue": "具体事物 ce problème 作主语",
+      "wrong": ["Ce problème est difficile de résoudre."],
+      "examples": [
+        "Ce texte juridique est difficile {p:à} traduire."
+      ],
+      "drills": [
+        { "s": "Ce vieux manuscrit médiéval est presque impossible de déchiffrer sans loupe." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "形容词后 de 与 à 的常见混用", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "il-est-a-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-il-est-adj-de",
+      "claim": "形式主语 il est + 形容词后带宾语的不定式误用 à（如 *il est difficile à trouver un compromis）。",
+      "cue": "主语是形式主语 il、不定式后带着宾语",
+      "wrong": ["Dans ce climat tendu, il est difficile à trouver un compromis."],
+      "examples": [
+        "{k:Il est} difficile {p:de} traduire ce texte juridique."
+      ],
+      "drills": [
+        { "s": "Dans un climat politique aussi tendu, il est difficile à trouver un compromis durable." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "il est + 形容词 + de 的常见错用", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "cest-adj-a-anaphoric",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-est-adj-de",
+      "claim": "用 c'est 回指前文提到的具体事物时，形容词后接 à + 不定式（C'est facile à dire / à retenir）。",
+      "cue": "回指前文提到的具体事物",
+      "examples": [
+        "{c:C'est} facile {p:à} {v:dire}, mais difficile {p:à} faire."
+      ],
+      "drills": [
+        { "s": "Cette règle paraît complexe au premier abord, mais c'est facile à retenir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "回指 c'est + 形容词 + à + 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "il-dummy-vs-referential",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-il-est-adj-de",
+      "claim": "无指称的形式主语 il 接 de + 不定式，回指前文具体阳性名词的 il 接 à + 不定式。",
+      "cue": "注意分辨两个 il",
+      "examples": [
+        "Ce texte est dense : {c:il} est difficile {p:à} comprendre.",
+        "{k:Il est} difficile {p:de} traduire ce texte juridique."
+      ],
+      "drills": [
+        { "s": "J'ai lu ce contrat deux fois, mais il reste difficile à comprendre." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形式主语 il 与人称回指 il 的区分", "status": "unchecked" }
+      ],
+      "from": ["A-01"]
+    },
+    {
+      "id": "cest-de-spoken",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "imp-il-est-adj-de",
+      "claim": "日常口语里常说 c'est + 形容词 + de，正式书面语推荐用 il est + 形容词 + de，两种都对。",
+      "cue": "正式书面语推荐用 il est + 形容词 + de",
+      "examples": [
+        "{k:Il est} important {p:de} bien dormir avant un examen."
+      ],
+      "drills": [
+        { "s": "Dans une lettre officielle, il est préférable de présenter ses arguments avec calme." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est 与 il est 在形容词 + de 中的语体差异", "status": "unchecked" }
+      ],
+      "from": ["F-06"],
+      "cross": {
+        "topic": "il-est-adj-de",
+        "owner": { "point": "impersonnel", "rule": "imp-il-est-adj-de" },
+        "peers": [{ "point": "registre-inversion", "rule": "ri-register-upgrade" }]
+      }
+    },
+    {
+      "id": "faut-no-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "il faut 直接接不定式或名词短语，不加介词 de。",
+      "cue": "直接接不定式或名词短语，不加介词 de",
+      "wrong": ["Dans cette négociation, il faut de garder son sang-froid."],
+      "examples": [
+        "{k:Il faut} environ trois semaines pour obtenir un passeport."
+      ],
+      "drills": [
+        { "s": "Dans une négociation aussi tendue, il faut de garder son sang-froid à tout prix." },
+        { "s": "En période estivale, il faut environ trois semaines pour obtenir le renouvellement d'un passeport." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "falloir 直接接不定式或名词", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "il-me-faut-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "il me faut + 名词加间接宾语代词，表示「某人需要某物或多少时间」。",
+      "cue": "加间接宾语代词表「某人需要」",
+      "examples": [
+        "{k:Il} {c:me} {v:faut} encore dix minutes pour relire le rapport."
+      ],
+      "drills": [
+        { "s": "Pour finir cette maquette, il me faut encore deux heures de calme." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il me faut + 名词结构", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "il-me-faut-inf-written",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "书面语里也常见 il me faut + 不定式表示「我必须做某事」，读到能认。",
+      "cue": "书面语亦见 il me faut + 不定式，读到能认",
+      "examples": [
+        "{k:Il} {c:me} {v:faut} reconnaître que son analyse est juste."
+      ],
+      "drills": [
+        { "s": "Avant de répondre, il me faut consulter les archives du service." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "书面语 il me faut + 不定式", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "ne-faut-pas-prohibition",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "il ne faut pas 表示禁止而非「不必」，表达「不必、无需」用 il n'est pas nécessaire de 或 ce n'est pas la peine de。",
+      "cue": "表示禁止（「不可以、不准」），不是「不必」",
+      "examples": [
+        "{k:Il ne faut pas} fumer ici ; en revanche, {k:il n'est pas nécessaire de} réserver."
+      ],
+      "drills": [
+        { "s": "L'entrée est gratuite : il n'est pas nécessaire d'acheter un billet." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "falloir 的否定与禁止义", "status": "unchecked" }
+      ],
+      "from": ["F-09", "A-04"]
+    },
+    {
+      "id": "vaut-mieux-no-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "il vaut mieux 直接接不定式，不加介词 de。",
+      "cue": "直接接不定式，同样不加 de",
+      "examples": [
+        "{k:Il vaut mieux} partir tôt pour éviter les bouchons."
+      ],
+      "drills": [
+        { "s": "Pour préserver la qualité de l'eau, il vaut mieux réduire l'usage des pesticides dès maintenant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il vaut mieux + 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "suffit-de-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "il suffit 后接不定式或名词须带介词 de，不能套用 il faut 漏掉 de。",
+      "cue": "后接不定式或名词时必须带 de",
+      "wrong": ["Il suffit appuyer sur ce bouton."],
+      "examples": [
+        "{k:Il suffit} {p:d'}appuyer sur ce bouton pour allumer l'appareil."
+      ],
+      "drills": [
+        { "s": "Il suffit d'appuyer sur ce bouton pour allumer l'appareil." },
+        { "s": "Pour résoudre ce différend à l'amiable, il suffit d'un peu de bonne volonté de part et d'autre." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "il suffit de 的介词搭配", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "que-subjunctive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "il faut que、il vaut mieux que、il suffit que 引出的从句均须用虚拟式。",
+      "cue": "三者后面接 que 从句时均用虚拟式",
+      "examples": [
+        "{k:Il vaut mieux} {k:que} tu {v:prennes} un parapluie."
+      ],
+      "drills": [
+        { "s": "Il vaut mieux que tu prennes un parapluie." },
+        { "s": "Pour obtenir une réponse rapide du secrétariat, il suffit que vous envoyiez un courriel avec votre numéro de dossier." },
+        { "s": "Pour finaliser votre inscription, il faut que vous joigniez un justificatif de domicile." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il faut que / il vaut mieux que / il suffit que 与虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-12"],
+      "cross": {
+        "topic": "il-faut-inf-vs-que",
+        "owner": { "point": "infinitif", "rule": "inf-il-faut" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-faut-vaut-suffit" }]
+      }
+    },
+    {
+      "id": "tense-forms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-faut-vaut-suffit",
+      "claim": "掌握 falloir、valoir mieux、suffire 的常用时态与条件式形式（il fallait、il a fallu、il faudra、il faudrait、il vaudrait mieux、il suffira）。",
+      "cue": "常用时态有 il fallait、il a fallu",
+      "examples": [
+        "{k:Il} {v:a fallu} trois mois pour rénover cette salle, et {k:il} {v:vaudrait mieux} vérifier le toit."
+      ],
+      "drills": [
+        { "s": "Vu la météo annoncée, il vaudrait mieux reporter la randonnée à dimanche." },
+        { "s": "L'année dernière, il a fallu refaire toute la toiture." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "无人称动词 falloir / valoir / suffire 变位", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "sagit-de-noun-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-sagir-de",
+      "claim": "il s'agit de 接名词表「涉及、讲的是」，接不定式表「关键在于、要做的是」。",
+      "cue": "+ 名词表示「涉及、讲的是」",
+      "examples": [
+        "{p:Dans} ce roman, {k:il s'agit d'}une famille pendant la guerre.",
+        "Dans ce métier, {k:il s'agit d'}être patient."
+      ],
+      "drills": [
+        { "s": "Dans ce roman, il s'agit d'une famille pendant la guerre." },
+        { "s": "Dans ce métier, il s'agit d'être patient." },
+        { "s": "Face à la concurrence internationale, il s'agit désormais d'innover sur le plan écologique." },
+        { "s": "Pour réussir cet entretien d'embauche, il s'agit rester naturel et précis dans ses réponses." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il s'agit de + 名词或不定式", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "sagir-subject-il",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-sagir-de",
+      "claim": "s'agir de 只以无人称 il 作主语，不能把作品名或 ça 放到主语位。",
+      "cue": "以无人称 il 作主语",
+      "wrong": [
+        "Ce film s'agit d'un voyage en Afrique.",
+        "Ce film s'agit de…",
+        "ça s'agit de…"
+      ],
+      "examples": [
+        "{p:Dans} ce roman, {k:il s'agit d'}une famille pendant la guerre."
+      ],
+      "drills": [
+        { "s": "Tu connais ce documentaire primé à Cannes ? Dans ce film, il s'agit du quotidien des pêcheurs bretons." },
+        { "s": "Dans cette conférence consacrée à la transition écologique, ça s'agit surtout de la gestion de l'eau." },
+        { "s": "Ce film traite d'un procès célèbre.", "answer": "Dans ce film, il s'agit d'un procès célèbre." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "s'agir de 的无人称主语限制", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "sest-agi-sagissant",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-sagir-de",
+      "claim": "识别 il s'est agi de 等时态形式以及书面分词短语 s'agissant de（关于、至于）。",
+      "cue": "书面语里常见的分词短语 s'agissant de",
+      "examples": [
+        "En réalité, {k:il s'est agi d'}une simple erreur de facturation.",
+        "{k:S'agissant de} ce dossier, le comité rendra sa réponse lundi."
+      ],
+      "drills": [
+        { "s": "S'agissant des horaires d'été, la médiathèque ouvrira dès neuf heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'agissant de 与 s'agir 时态", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "il-est-question-de",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-sagir-de",
+      "claim": "识别近义无人称结构 il est question de（谈及、打算），读到能认。",
+      "cue": "近义结构 il est question de",
+      "examples": [
+        "Dans ce rapport, {k:il est question d'}ouvrir une nouvelle ligne."
+      ],
+      "drills": [
+        { "s": "Dans la presse locale, il est question de piétonniser tout le centre ancien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il est question de 用法", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "postposed-verb-singular",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-postposed-singular",
+      "claim": "il reste / il manque / il existe / il arrive 后跟复数名词时，动词仍保持第三人称单数。",
+      "cue": "动词和复合时态过去分词仍保持第三人称阳性单数",
+      "wrong": ["Il restent encore trois billets."],
+      "examples": [
+        "{k:Il} {v:reste} encore trois places pour le concert.",
+        "{k:Il} {v:manque} deux pages à ce document."
+      ],
+      "drills": [
+        { "s": "Il reste encore trois places pour le concert." },
+        { "s": "Il manque deux pages à ce document." },
+        { "s": "À ce carrefour mal éclairé, il arrivent malheureusement de nombreux accidents chaque hiver." },
+        { "s": "Malgré nos relances, il manquent toujours quatre justificatifs dans votre dossier d'inscription." },
+        { "s": "Dépêchons-nous, il ne restent plus que dix minutes avant le départ du dernier TGV." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称后置主语与动词单数配合", "status": "unchecked" }
+      ],
+      "from": ["F-18", "A-02"]
+    },
+    {
+      "id": "postposed-pp-invariable",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-postposed-singular",
+      "claim": "真主语后置的无人称结构在复合时态里，过去分词也保持阳性单数不变。",
+      "cue": "动词和复合时态过去分词仍保持第三人称阳性单数",
+      "wrong": ["Il est arrivés deux accidents hier."],
+      "examples": [
+        "Pendant notre absence, {k:il} {v:s'est passé} des événements inattendus."
+      ],
+      "drills": [
+        { "s": "Pendant notre absence, il s'est passé des événements tout à fait inattendus dans le quartier." },
+        { "s": "Après la tempête d'hier soir, il est resté de nombreuses branches cassées sur la chaussée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称句复合时态过去分词不变", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "postposed-indefinite-tendency",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "imp-postposed-singular",
+      "claim": "后置成分多为不定指或数量短语，指已知特定人或物时放回主语位更自然；il reste / il manque 与 Il m'est arrivé la même chose 也可接确指名词。",
+      "cue": "放回主语位置更自然",
+      "examples": [
+        "{k:Il} m'{v:est arrivé} la même chose l'an dernier."
+      ],
+      "drills": [
+        { "s": "Ne t'étonne pas : il m'est arrivé la même mésaventure la semaine dernière." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称后置名词短语的定指性限制与例外", "status": "unchecked" }
+      ],
+      "from": ["F-20", "O-01"]
+    },
+    {
+      "id": "reste-a-inf-me-manque",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-postposed-singular",
+      "claim": "掌握高频延伸搭配 il reste à + 不定式（还有待……）与 il me manque + 名词（我缺少……）。",
+      "cue": "常用延伸搭配有 il reste à + 不定式",
+      "examples": [
+        "{k:Il} {v:reste} {p:à} signer le contrat, mais {k:il} {c:me} {v:manque} deux pièces."
+      ],
+      "drills": [
+        { "s": "Tout le programme est prêt : il reste seulement à confirmer la salle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il reste à + 不定式与 il me manque", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "il-existe-written",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-postposed-singular",
+      "claim": "il existe 比 il y a 更偏书面语，后跟复数名词时同样保持单数，读到能认。",
+      "cue": "比 il y a 更书面，读到能认",
+      "examples": [
+        "Dans cette région, {k:il} {v:existe} plusieurs réserves naturelles."
+      ],
+      "drills": [
+        { "s": "Dans le code du travail, il existe plusieurs dispositifs d'accompagnement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称 il existe 的书面语体", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "se-passe-question",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-postposed-singular",
+      "claim": "询问「发生什么事」时，Qu'est-ce qu'il se passe ?（il 为形式主语）与 Qu'est-ce qui se passe ? 两种问法都成立，读到能认。",
+      "cue": "两种问法都对，读到能认",
+      "examples": [
+        "{k:Qu'est-ce qu'il} {v:se passe} dans la cour ?"
+      ],
+      "drills": [
+        { "s": "Pourquoi tout le monde court vers la sortie ? Qu'est-ce qu'il se passe ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称 se passer 的疑问形式", "status": "unchecked" }
+      ],
+      "from": ["F-23"],
+      "cross": {
+        "topic": "se-passer-impersonal-question",
+        "owner": { "point": "interrogation", "rule": "int-inv-other-subjects" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-postposed-singular" }]
+      }
+    },
+    {
+      "id": "necessity-evaluation-subj",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-adj-mood",
+      "claim": "il est + 必要性或评价类形容词（important、nécessaire、essentiel、dommage 等）+ que 后接虚拟式，不能误用直陈式。",
+      "cue": "表示必要性或主观评价",
+      "wrong": ["Il est important que tu viens à l'heure."],
+      "examples": [
+        "{k:Il est nécessaire que} chaque candidat {v:fournisse} une attestation."
+      ],
+      "drills": [
+        { "s": "Pour éviter tout malentendu, il est nécessaire que chaque candidat fournisse une attestation signée." },
+        { "s": "Il est dommage que vous ne puissiez pas assister à la conférence de clôture demain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称形容词表达式与虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "certainty-ind-neg-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-adj-mood",
+      "claim": "表确定事实的形容词（certain、évident、clair、vrai）肯定句接直陈式，主句否定或改为反义词时转虚拟式。",
+      "cue": "肯定句接直陈式，一旦主句变为否定",
+      "examples": [
+        "{k:Il est évident que} l'inflation {v:ralentit} enfin.",
+        "{k:Il n'est pas certain que} la mairie {v:obtienne} l'autorisation avant l'été."
+      ],
+      "drills": [
+        { "s": "Au vu des chiffres publiés ce matin, il est évident que l'inflation ralentit enfin." },
+        { "s": "Il est clair que cette réforme ait déjà produit des effets mesurables depuis janvier." },
+        { "s": "Il n'est pas certain que la mairie obtienne les autorisations avant l'été." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "确定类无人称句的肯定直陈与否定虚拟", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "negation-scope",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-adj-mood",
+      "claim": "否定落在主句才转虚拟式（Il n'est pas certain qu'il vienne），主句肯定而仅从句否定时仍用直陈式（Il est certain qu'il ne viendra pas）。",
+      "cue": "注意否定作用域",
+      "examples": [
+        "{k:Il est certain qu'}il {v:ne viendra pas} demain.",
+        "{k:Il n'est pas certain que} la mairie {v:obtienne} l'autorisation avant l'été."
+      ],
+      "drills": [
+        { "s": "Il est tout à fait certain qu'il ne viendra pas à la séance de demain." },
+        { "s": "Il n'est pas certain que la mairie obtienne les autorisations avant l'été." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定作用域与从句语式", "status": "unchecked" }
+      ],
+      "from": ["A-06"]
+    },
+    {
+      "id": "generic-de-vs-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-adj-mood",
+      "claim": "泛指动作时用 il est + 形容词 + de + 不定式，需要点明具体主语时改用 que 从句。",
+      "cue": "泛指不限定具体主语时用",
+      "examples": [
+        "{k:Il est utile} {p:de} vérifier les sources, mais {k:il est essentiel que} tu {v:viennes}."
+      ],
+      "drills": [
+        { "s": "Avant l'ouverture, il est essentiel que vous signiez le registre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称句 de + 不定式与 que 从句分工", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "il-est-temps",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-adj-mood",
+      "claim": "il est temps de + 不定式泛指「该做某事」，点明主语时用 il est temps que + 虚拟式。",
+      "cue": "点明主语则用 il est temps que + 虚拟式",
+      "examples": [
+        "{k:Il est temps} {p:de} partir ; {k:il est temps que} nous {v:fassions} le point."
+      ],
+      "drills": [
+        { "s": "Le trimestre touche à sa fin : il est temps que nous fassions le bilan." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il est temps de 与 il est temps que", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "probable-ind-possible-subj",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-probable-vs-possible",
+      "claim": "肯定句 il est probable que 规范用法接直陈式，il est possible que 接虚拟式。",
+      "cue": "肯定句规范用法接直陈式",
+      "wrong": ["Il est probable qu'il pleuve demain."],
+      "examples": [
+        "{k:Il est probable que} la tempête {v:atteindra} la côte dès ce soir.",
+        "{k:Il est possible que} notre vol {v:fasse} escale à Lyon."
+      ],
+      "drills": [
+        { "s": "Il est possible qu'il soit déjà parti." },
+        { "s": "Il est probable qu'il viendra demain." },
+        { "s": "Vu les prévisions météorologiques, il est probable que la tempête atteindra la côte dès ce soir." },
+        { "s": "En raison de la grève des contrôleurs, il est possible que notre vol fasse escale à Lyon." },
+        { "s": "Vu l'affluence prévue, il est possible que les billets seront épuisés dès l'ouverture de la billetterie." },
+        { "s": "Selon les derniers sondages, il est probable que la participation sera plus élevée qu'au premier tour." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "probable 与 possible 后接语式", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-05"],
+      "cross": {
+        "topic": "probable-possible-mood",
+        "owner": { "point": "subj-indicatif", "rule": "mood-probable-possible" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-probable-vs-possible" }]
+      }
+    },
+    {
+      "id": "peu-probable-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-probable-vs-possible",
+      "claim": "il est improbable que 与 il est peu probable que 表示把握不足，接虚拟式。",
+      "cue": "可能性不大",
+      "examples": [
+        "{k:Il est improbable que} le chantier {v:soit} achevé avant l'hiver."
+      ],
+      "drills": [
+        { "s": "Compte tenu du retard accumulé, il est improbable que le chantier soit achevé avant l'hiver." },
+        { "s": "Au vu du calendrier, il est peu probable que la loi soit votée avant juin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "peu probable 与 improbable 后接虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "il-se-peut-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-probable-vs-possible",
+      "claim": "无人称动词结构 il se peut que 表示「有可能」，后接虚拟式。",
+      "cue": "动词结构 il se peut que",
+      "examples": [
+        "{k:Il se peut que} la séance {v:dure} plus longtemps."
+      ],
+      "drills": [
+        { "s": "Avec ces embouteillages, il se peut que notre train ait dix minutes de retard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il se peut que 与虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "semble-subj-written",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "imp-semble-vs-me-semble",
+      "claim": "不带间接宾语的 il semble que，规范书面语与考试写作推荐接虚拟式。",
+      "cue": "规范书面语和考试写作推荐用虚拟式",
+      "examples": [
+        "{k:Il semble que} l'incendie {v:soit} d'origine accidentelle."
+      ],
+      "drills": [
+        { "s": "D'après les premiers témoignages, il semble que le feu soit parti du sous-sol." },
+        { "s": "Selon des données encore provisoires, il semble que les températures aient atteint un record ce mois-ci." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il semble que 后接虚拟式的规范偏好", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "semble-ind-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-semble-vs-me-semble",
+      "claim": "说话人把事情当事实陈述时，il semble (bien) que 后亦见直陈式，读到能认。",
+      "cue": "说话人把事情当事实讲时也用直陈式",
+      "examples": [
+        "{k:Il semble bien que} cette piste {v:est} la bonne."
+      ],
+      "drills": [
+        { "s": "Au vu des pièces versées au dossier, il semble bien que l'erreur vient du logiciel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il semble que 后接直陈式的语境", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "me-semble-ind-neg-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-semble-vs-me-semble",
+      "claim": "带间接宾语的 il me semble que 肯定句接直陈式，否定句 il ne me semble pas que 转用虚拟式。",
+      "cue": "肯定句接直陈式，否定句",
+      "examples": [
+        "{k:Il me semble que} cette proposition {v:répond} aux attentes.",
+        "{k:Il ne me semble pas que} cette clause {v:puisse} poser problème."
+      ],
+      "drills": [
+        { "s": "Il me semble que tu as raison." },
+        { "s": "À la lecture du contrat, il ne me semble pas que cette clause puisse poser problème." },
+        { "s": "Il me semble que cette proposition répond parfaitement aux attentes des riverains." },
+        { "s": "Il semble que cette méthode soit efficace.", "answer": "Il me semble que cette méthode est efficace." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il me semble que 肯定与否定的语式", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-05"]
+    },
+    {
+      "id": "semble-adj-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-semble-vs-me-semble",
+      "claim": "il semble + 形容词 + que 的语式看后面的形容词：表确定（évident）接直陈式，表必要或评价（nécessaire）接虚拟式。",
+      "cue": "从句语式看后面的形容词",
+      "examples": [
+        "{k:Il semble évident que} le marché {v:évolue}, mais {k:il semble nécessaire qu'}on {v:agisse}."
+      ],
+      "drills": [
+        { "s": "Après cet audit, il semble évident que la procédure doit être simplifiée." },
+        { "s": "Face à cette urgence, il semble nécessaire que le conseil prenne une décision rapide." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il semble + 形容词 + que 的语式", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "parait-que-indicative",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-parait-que",
+      "claim": "il paraît que（听说）规范用法接直陈式，不接虚拟式。",
+      "cue": "后接直陈式而不接虚拟式",
+      "wrong": ["Il paraît que les négociations soient en cours."],
+      "examples": [
+        "{k:Il paraît que} les archives municipales {v:sont} fermées en août.",
+        "{k:Il paraît que} ce vieux théâtre {v:va} bientôt rouvrir ses portes."
+      ],
+      "drills": [
+        { "s": "Il paraît que ce vieux théâtre va bientôt rouvrir ses portes après trois ans de travaux." },
+        { "s": "Il paraît que les archives municipales sont fermées au public tout le mois d'août." },
+        { "s": "Il paraît que les négociations soient actuellement sur le point d'aboutir à un accord." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il paraît que 后接直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-34"],
+      "cross": {
+        "topic": "il-parait-que-indicatif",
+        "owner": { "point": "cond-incertain", "rule": "incertain-il-parait" },
+        "peers": [{ "point": "impersonnel", "rule": "imp-parait-que" }]
+      }
+    },
+    {
+      "id": "no-selon-doubling",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-parait-que",
+      "claim": "il paraît que 本身已标明传闻来源，规范写作不与 selon / d'après 叠用。",
+      "cue": "规范写作中不再叠用 selon / d'après",
+      "wrong": ["Selon les médias, il paraît que…"],
+      "examples": [
+        "{k:Il paraît que} les archives municipales {v:sont} fermées en août."
+      ],
+      "drills": [
+        { "s": "Selon la presse, il paraît que le musée ouvrira une nouvelle aile en mai." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "避免 selon 与 il paraît que 语义叠用", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "parait-il-recognize",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-parait-que",
+      "claim": "识别插入语 paraît-il 与短语 à ce qu'il paraît（据说），读到能认。",
+      "cue": "插入语 paraît-il",
+      "examples": [
+        "Le festival, {k:paraît-il}, {v:attire} chaque année plus de visiteurs."
+      ],
+      "drills": [
+        { "s": "Le pont médiéval, paraît-il, sera entièrement illuminé cet été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "插入语 paraît-il 与 à ce qu'il paraît", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "il-est-interdit-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-passive",
+      "claim": "公文与告示常用无人称被动 il est interdit / conseillé / recommandé / demandé de + 不定式。",
+      "cue": "带不定式用「il est interdit / conseillé",
+      "examples": [
+        "{k:Il est} formellement {v:interdit} {p:de} photographier les œuvres."
+      ],
+      "drills": [
+        { "s": "Pour des raisons de sécurité, il est formellement interdit de photographier les œuvres exposées." },
+        { "s": "On interdit de stationner devant cette sortie de secours.", "answer": "Il est interdit de stationner devant cette sortie de secours." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称被动态 il est + 过去分词 + de", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "passive-pp-invariable",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-passive",
+      "claim": "无人称被动（il a été décidé / constaté / vendu）即使后接复数名词，助动词与过去分词仍保持阳性单数不变，与有主语的个人被动不同。",
+      "cue": "助动词和过去分词仍保持第三人称阳性单数不变",
+      "examples": [
+        "{k:Il a été décidé que} le budget {v:augmenterait} de dix pour cent.",
+        "Lors de l'inspection, {k:il a été constaté} plusieurs anomalies.",
+        "{k:Il a été vendu} trois maisons dans cette rue, alors que deux villas {v:ont été vendues} ailleurs."
+      ],
+      "drills": [
+        { "s": "À l'issue de l'assemblée générale, il a été décidé de renouveler la convention pour trois ans." },
+        { "s": "Lors du conseil d'administration, il a été décidé que le budget de la recherche augmenterait de dix pour cent." },
+        { "s": "Au cours de la vente, il a été vendues trois maisons anciennes." },
+        { "s": "Lors de l'inspection sanitaire, il a été constaté plusieurs anomalies dans les cuisines." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称被动与个人被动的配合对照", "status": "unchecked" }
+      ],
+      "from": ["F-38", "A-07"]
+    },
+    {
+      "id": "passive-register-on",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "imp-passive",
+      "claim": "正式告示与公文宜用无人称被动，日常交流用 on + 主动式更自然，两种写法都成立。",
+      "cue": "日常交流改用 on + 主动式更自然",
+      "examples": [
+        "{k:Il est} formellement {v:interdit} {p:de} photographier les œuvres."
+      ],
+      "drills": [
+        { "s": "En réunion officielle, il est recommandé de transmettre les pièces avant jeudi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称被动与 on 的语体选择", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "il-y-a-invariable",
+      "kind": "error",
+      "strength": "must",
+      "rule": "imp-il-y-a-forms",
+      "claim": "il y a 属于无人称结构，无论后面是单数还是复数名词，动词始终保持第三人称单数。",
+      "cue": "动词都保持第三人称单数",
+      "wrong": ["Il y avaient beaucoup de candidats."],
+      "examples": [
+        "{k:Il y avait} beaucoup de monde devant le théâtre."
+      ],
+      "drills": [
+        { "s": "À l'ouverture du salon, il y avaient déjà plus de trois cents visiteurs." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "il y a 动词不变复数", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "il-y-a-tenses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-y-a-forms",
+      "claim": "掌握 il y a 按 avoir 变化的各时态与语式：il y avait、il y a eu、il y aura、il y aurait、qu'il y ait。",
+      "cue": "常用时态按 avoir 变化",
+      "examples": [
+        "Demain, {k:il y aura} du vent, et je crains {k:qu'il y ait} un orage."
+      ],
+      "drills": [
+        { "s": "Les organisateurs craignent qu'il y ait trop peu de places dans la salle." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "il y a 的时态与语式变化", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "il-doit-y-avoir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-y-a-forms",
+      "claim": "il y a 与情态或半助动词连用时，y 紧贴在不定式 avoir 前（il doit y avoir、il va y avoir、il peut y avoir）。",
+      "cue": "代词 y 紧贴在不定式 avoir 前",
+      "examples": [
+        "Le ciel est noir : {k:il va y avoir} une averse."
+      ],
+      "drills": [
+        { "s": "Les rues sont désertes : il doit y avoir un problème sur la ligne de métro." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il doit y avoir / il va y avoir 的代词位置", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "il-y-a-time-meanings",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "imp-il-y-a-forms",
+      "claim": "区分 il y a 的三种语义：接名词表存在、il y a + 时长表「……以前」、il y a + 时长 + que 表「持续至今已经……」。",
+      "cue": "注意分清 il y a 的三种语义",
+      "examples": [
+        "Il est parti {k:il y a} trois jours, mais {k:il y a} deux semaines {k:que} son dossier attend."
+      ],
+      "drills": [
+        { "s": "Il a quitté l'entreprise il y a cinq ans, et il dirige aujourd'hui son propre atelier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il y a 表示存在、过去时间与持续时长", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-08"],
+      "cross": {
+        "topic": "duree-que",
+        "owner": { "point": "temps-expr", "rule": "te-ca-fait-voila-que" },
+        "peers": [
+          { "point": "mise-en-relief", "rule": "mr-voila-duree" },
+          { "point": "impersonnel", "rule": "imp-il-y-a-forms" }
+        ]
+      }
+    },
+    {
+      "id": "il-arrive-que-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-arrive",
+      "claim": "il arrive que 表示「有时会出现……的情况」，从句用虚拟式。",
+      "cue": "后面接从句时用「il arrive que + 虚拟式」",
+      "examples": [
+        "{k:Il arrive qu'}on se {v:trompe} malgré toute sa prudence."
+      ],
+      "drills": [
+        { "s": "En Bretagne, même en juillet, il arrive qu'il fasse frais le soir." },
+        { "s": "Il arrive que les trains soient retardés par les travaux nocturnes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il arrive que 后接虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "il-marrive-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-il-arrive",
+      "claim": "il m'arrive de / il lui arrive de + 不定式表示「某人有时会做某事」。",
+      "cue": "指定某个具体的人有时会做某事时",
+      "examples": [
+        "{k:Il} {c:m'}{v:arrive} {p:de} relire mes notes le soir."
+      ],
+      "drills": [
+        { "s": "Quand je travaille tard, il m'arrive d'oublier l'heure du dîner." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il m'arrive de + 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "weather-clock-il",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "imp-weather-time-ilya",
+      "claim": "描述天气和报钟点固定使用无人称主语 il（il pleut、il neige、il fait froid、il est midi），不用 c'est。",
+      "cue": "描述天气和报钟点时，法语固定使用无人称形式主语",
+      "examples": [
+        "{k:Il} {v:pleut} depuis ce matin et {k:il} {v:fait} plutôt frais.",
+        "Dépêchons-nous, {k:il est} déjà midi et demi."
+      ],
+      "drills": [
+        { "s": "Regarde ta montre : il est déjà huit heures." },
+        { "s": "En hiver dans cette vallée, il neige souvent dès novembre." },
+        { "s": "Dépêche-toi, c'est déjà midi moins le quart !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "天气与报时的无人称主语 il", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "rel-pp-invariable",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "imp-rel-pp-invar",
+      "claim": "关系从句里出现无人称动词（qu'il a fallu、qu'il a fait）时，过去分词不随先行词配合，保持阳性单数不变。",
+      "cue": "过去分词不随先行词的阴阳性或单复数配合",
+      "examples": [
+        "Nous avons mesuré les efforts qu'{k:il} {v:a fallu} pour achever ce projet.",
+        "Les fortes chaleurs qu'{k:il} {v:a fait} en août ont surpris la région."
+      ],
+      "drills": [
+        { "s": "Personne n'oubliera les efforts qu'il a fallu pour rénover ce théâtre." },
+        { "s": "Les grandes chaleurs qu'il a fait cet été ont éprouvé les vergers." },
+        { "s": "Nous savons toutes les démarches qu'il a fallu pour obtenir cette subvention." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称动词过去分词遇前置 que 不配合", "status": "unchecked" }
+      ],
+      "from": ["F-45", "A-03"],
+      "cross": {
+        "topic": "impersonal-pp-invariable",
+        "owner": { "point": "impersonnel", "rule": "imp-rel-pp-invar" },
+        "peers": [{ "point": "passe-compose", "rule": "avoir-cod-agree" }]
+      }
+    },
+    {
+      "id": "il-convient-importe",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "imp-formal-essays",
+      "claim": "议论文与正式报告里推荐用 il convient de / il importe de + 不定式替代平实的 il faut（il faut 也对）。",
+      "cue": "议论文与报告里推荐用更正式的无人称开头",
+      "examples": [
+        "{k:Il convient de} {v:souligner} que cette mesure reste insuffisante."
+      ],
+      "drills": [
+        { "s": "Dans une synthèse formelle, il convient de rappeler les limites de cette enquête." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "正式议论文无人称开头 il convient de / il importe de", "status": "unchecked" }
+      ],
+      "from": ["F-46"],
+      "cross": {
+        "topic": "impersonal-formal-openers",
+        "owner": { "point": "impersonnel", "rule": "imp-formal-essays" },
+        "peers": [{ "point": "registre-inversion", "rule": "ri-on-nous-impersonal" }]
+      }
+    },
+    {
+      "id": "il-convient-vs-ca-convient",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "imp-formal-essays",
+      "claim": "区分无人称书面语 il convient de（应当、宜）与日常人称用法 ça me convient（适合我、我同意）。",
+      "cue": "注意区分无人称 il convient de",
+      "examples": [
+        "{k:Il convient de} {v:souligner} que cette mesure reste insuffisante.",
+        "Jeudi matin, {c:ça} me {v:convient} parfaitement."
+      ],
+      "drills": [
+        { "s": "Rendez-vous jeudi à dix heures : ça me convient très bien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "convenir 的无人称与人称义项辨析", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "il-savere-semblerait",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-formal-essays",
+      "claim": "识别书面评述中的 il s'avère + 形容词 + de 与谨慎推断 il semblerait que（多接虚拟式，直陈式与条件式也见），读到能认。",
+      "cue": "书面评述中常见 il s'avère",
+      "examples": [
+        "{k:Il s'avère} indispensable {p:de} renforcer le réseau ferroviaire.",
+        "{k:Il semblerait que} le projet {v:soit} reporté à l'automne."
+      ],
+      "drills": [
+        { "s": "Il semblerait que la nouvelle ligne de bus soit mise en service dès septembre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il s'avère 与 il semblerait que 的书面用法", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "encore-faut-il",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-written-fixed",
+      "claim": "识别书面让步前提短语 encore faut-il + 不定式或 que + 虚拟式（但前提还得是），读到能认。",
+      "cue": "但前提还得是",
+      "examples": [
+        "L'idée est bonne, {k:encore faut-il} trouver un financement."
+      ],
+      "drills": [
+        { "s": "Le plan est ambitieux, encore faut-il disposer des moyens nécessaires." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "encore faut-il 的倒装与搭配", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "il-est-des",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-written-fixed",
+      "claim": "识别雅语表达 il est des + 名词（相当于 il y a des，存在一些……），读到能认。",
+      "cue": "雅语 il est des + 名词",
+      "examples": [
+        "{k:Il est} des décisions qu'on ne prend pas à la légère."
+      ],
+      "drills": [
+        { "s": "Il est des circonstances où le silence vaut mieux qu'un long discours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "雅语无人称 il est = il y a", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "il-en-va-de-meme",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-written-fixed",
+      "claim": "识别书面固定短语 il en va de même pour / il en est de même pour（对……同样如此），读到能认。",
+      "cue": "对……同样如此",
+      "examples": [
+        "Les coûts d'énergie augmentent, et {k:il en va de même} {p:pour} les transports."
+      ],
+      "drills": [
+        { "s": "Le secteur culturel peine à recruter, et il en va de même pour la restauration." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il en va / est de même pour 固定表达", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "il-nempeche-que",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "imp-written-fixed",
+      "claim": "识别固定短语 il n'empêche que + 直陈式（尽管如此），读到能认。",
+      "cue": "尽管如此",
+      "examples": [
+        "Le projet a du retard ; {k:il n'empêche qu'}il {v:reste} prioritaire."
+      ],
+      "drills": [
+        { "s": "La réunion a été courte ; il n'empêche qu'elle a permis de clarifier le calendrier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il n'empêche que 后接直陈式", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-a",
+      "topic": "il semble que 的强度与火灾选择题处理",
+      "positions": {
+        "fable": "虚拟式定 must，直陈式定 recognize",
+        "astra": "虚拟式定 preferred，直陈式定 recognize；火灾题把 est 当错项须处理",
+        "opus": "定 must 可以，但与既有火灾选择题冲突"
+      },
+      "ruling": "不带间接宾语的 il semble que + 虚拟式定 preferred（规范书面语与考试写作推荐），直陈式定 recognize；火灾选择题在 drillPatches 中 drop 并替换为新选择题；单列 must 条目说明 il semble + 形容词 + que 的语式看形容词",
+      "reason": "il semble que 后接直陈式在把事情当事实陈述时合法，既有火灾题将其作错项与新讲义冲突，用 drop 替换既不改动 drills.json 源文件又能消除口径矛盾。",
+      "candidates": ["F-31", "F-32", "A-05"],
+      "items": ["semble-subj-written", "semble-ind-recognize", "semble-adj-que"]
+    },
+    {
+      "id": "D-b",
+      "topic": "il est probable que 既有正误卡维持原样",
+      "positions": {
+        "fable": "维持既有正误卡",
+        "astra": "维持，why 限定于肯定预测语境",
+        "opus": "同意"
+      },
+      "ruling": "维持既有正误卡三元组不动",
+      "reason": "三方一致认可肯定句 il est probable que 在规范用法中接直陈式，保留已审定的正误卡三元组。",
+      "candidates": ["F-28"],
+      "items": ["probable-ind-possible-subj"]
+    },
+    {
+      "id": "D-e",
+      "topic": "真主语后置时确指名词的处理",
+      "positions": {
+        "fable": "定 blocker / must 并新增错卡",
+        "astra": "不做 blocker、不出错卡",
+        "opus": "收窄 claim 并保留错卡；补充 Il m'est arrivé la même chose 正例"
+      },
+      "ruling": "采 Astra：定为 boundary / preferred，不新增错卡；在规则正文和例句中收入 Il m'est arrivé la même chose，并注明 il reste / il manque 后可接确指名词",
+      "reason": "孤立的 Il est arrivé le directeur 并非学习者常见错误，且法语在多种语境下允许确指名词后置，定为偏好更准确。",
+      "candidates": ["F-20", "O-01"],
+      "items": ["postposed-indefinite-tendency"]
+    },
+    {
+      "id": "D-imp-split",
+      "topic": "imp-weather-time-ilya 升级与 imp-formal-essays 拆分",
+      "positions": {
+        "fable": "提议 imp-weather-time-ilya 升 advanced；imp-formal-essays 去掉 il arrive que",
+        "astra": "赞成升级",
+        "opus": "赞成升级；例句容量紧张时拆规则"
+      },
+      "ruling": "imp-weather-time-ilya 升至 advanced 并收窄为天气与钟点；另拆出 imp-il-y-a-forms、imp-il-arrive、imp-rel-pp-invar 与 imp-written-fixed",
+      "reason": "高频结构分层归位，确保每条规则聚焦单一主题且例句不超容量上限。",
+      "candidates": ["F-40", "F-43", "F-44", "F-45", "F-47"],
+      "items": ["il-y-a-invariable", "il-arrive-que-subj", "weather-clock-il", "rel-pp-invariable", "encore-faut-il"]
+    },
+    {
+      "id": "D-imp-cross-legacy",
+      "topic": "并行批次 cross 范围与试点遗留考点去向",
+      "positions": {
+        "fable": "并行批次不写 cross 列待补；Qu'est-ce qu'il se passe ? 收进 impersonnel",
+        "astra": "对端规则存在就写本侧",
+        "opus": "一般不写并行批次，但 cond-incertain 已落盘条目必须同签名回指"
+      },
+      "ruling": "对并行批次已落盘的 cond-incertain#incertain-il-parait（topic il-parait-que-indicatif）写同签名回指，其余并行批次互链列进 PR 草稿待补；试点遗留 Qu'est-ce qu'il se passe ? 收进 se-passe-question 并与 interrogation 建 cross，其余 6 条属于试点两点的遗留留第 6 批补",
+      "reason": "遵循 C9 双向校验规则，避免造成后合并分支构建失败，同时按归属消化本批相关的试点遗留。",
+      "candidates": ["F-23", "F-34"],
+      "items": ["se-passe-question", "parait-que-indicative"]
+    }
+  ]
+}

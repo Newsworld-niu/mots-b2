@@ -2782,7 +2782,20 @@
       "from": [
         "F-I35",
         "A-40"
-      ]
+      ],
+      "cross": {
+        "topic": "se-passer-impersonal-question",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-other-subjects"
+        },
+        "peers": [
+          {
+            "point": "impersonnel",
+            "rule": "imp-postposed-singular"
+          }
+        ]
+      }
     },
     {
       "id": "y-a-t-il",
