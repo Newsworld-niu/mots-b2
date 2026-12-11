@@ -158,8 +158,8 @@
         "z": "我已经陈述了理由；现在该由你拍板了。",
         "x": [
           ["que", "c'est à qqn de + 不定式表示「轮到/该由某人做」，后面接 de + 不定式，不用 que"],
-          ["à", "表示「该由某人做」固定用 c'est à qqn de + 不定式，不再重复 à"],
-          ["pour", "该结构固定用介词 de 引出不定式，不用 pour"]
+          ["en", "en 不能直接引出不定式，这里用 de"],
+          ["pour", "表示「轮到/该由某人做」不用 pour 引出不定式，这里用 de"]
         ],
         "y": "c'est à qqn de + 不定式表示「轮到/该由某人做」，不是分裂句 → de",
         "g": "mr-prep-fronted"
@@ -233,9 +233,9 @@
         "s": "Ça fait cinq ans que je [n'ai pas revu] mon ancien voisin.",
         "z": "我已经五年没再见过我的老邻居了。",
         "x": [
-          ["ne revois pas", "表示从上次以来一直未发生（否定持续至今），须用复合过去时 n'ai pas revu，不用现在时"],
+          ["ne revois pas", "表示「五年来没再见过」（ne … pas），须用复合过去时 n'ai pas revu，不用现在时"],
           ["ne reverrai pas", "说的是五年来一直未见面，不能用简单将来时"],
-          ["ne revoyais pas", "未完成过去时搭配过去参照点 ça faisait，现在参照点 ça fait 须用复合过去时"]
+          ["ne revoyais pas", "现在参照点 ça fait 表「五年来没再见过」须用复合过去时 n'ai pas revu，不用未完成过去时"]
         ],
         "y": "ça fait + 时长 + que 搭配否定表「多久没做某事」，用复合过去时 → n'ai pas revu",
         "g": "mr-voila-duree"
@@ -540,11 +540,12 @@
         "g": "nom-sentence-restructure"
       },
       {
-        "k": "f",
-        "s": "Pour alléger la phrase, {le conseil a choisi de reporter le vote} plutôt que d'empiler trois « de ».",
-        "r": [],
-        "z": "为了让句子更轻快，委员会改用动词结构表达推迟表决，避免连用三个 de。",
-        "y": "名词短语里连续叠用多个 de 较沉重，拆句或改用动词结构更稳妥清晰；原句正确",
+        "k": "x",
+        "q": "La proposition de suppression de la taxe de séjour divise les élus.",
+        "h": "把名词 suppression 改回动词不定式，减少一个 de",
+        "a": ["La proposition de supprimer la taxe de séjour divise les élus."],
+        "z": "取消住宿税的提议在议员中引起分歧。",
+        "y": "连续叠加多个 de 的名词串语法上也可，改回动词不定式 supprimer 更轻快清晰 → La proposition de supprimer la taxe de séjour divise les élus.",
         "g": "nom-sentence-restructure"
       },
       {
@@ -643,7 +644,7 @@
         "x": [
           ["Le refus", "le refus 表示主动拒绝，而单纯没到场应用 l'absence"],
           ["Le non-venir", "法语不用 non- 直接接动词不定式造词，「缺席」用 l'absence"],
-          ["L'absentation", "不存在该词；absent 对应的名词是 l'absence"]
+          ["L'absentation", "现代法语不用它表示缺席（属古旧词）；absent 对应的常用名词是 l'absence"]
         ],
         "y": "否定句「没来」压缩成名词短语用 l'absence de → L'absence",
         "g": "nom-negation-lack"
@@ -666,7 +667,7 @@
         "x": [
           ["L'absence", "l'absence 表示「缺席、不存在」，主动拒绝须用 le refus"],
           ["Le manque", "le manque 表示「短缺、不够」，不表示主动拒绝"],
-          ["La refusion", "不存在该词；refuser 对应的无后缀名词是 le refus"]
+          ["La refusion", "refusion 表示「重熔」，不表示拒绝；refuser 对应的无后缀名词是 le refus"]
         ],
         "y": "主动说不（refuser）名词化为 le refus，区别于单纯缺失的 l'absence / le manque",
         "g": "nom-negation-lack"
@@ -676,11 +677,13 @@
         "q": "Nous regrettons qu'il soit parti si tôt.",
         "h": "把 que 从句压缩为名词短语（保留 Nous regrettons）",
         "a": [
-          "Nous regrettons son départ si tôt.",
-          "Nous regrettons son départ précoce."
+          "Nous regrettons son départ précoce.",
+          "Nous regrettons son départ si précoce.",
+          "Nous regrettons son départ prématuré.",
+          "Nous regrettons son départ si tôt."
         ],
         "z": "我们对他这么早离开感到遗憾。",
-        "y": "去连词 que，主语 il 变主有词 son，动词 partir 变名词 départ → Nous regrettons son départ si tôt.",
+        "y": "去连词 que，主语 il 变主有词 son，动词 partir 变名词 départ，副词短语 si tôt 随动词名词化改为形容词 précoce（或 si précoce / prématuré）→ Nous regrettons son départ précoce.",
         "g": "nom-que-clause"
       },
       {
@@ -718,7 +721,7 @@
         "z": "居民们询问这项工程花费多少。→ 居民们询问这项工程的费用金额。",
         "x": [
           ["la raison de", "la raison de 对应原因 pourquoi，询问金额 combien 须用 le montant de"],
-          ["la manière de", "la manière de 对应方式 comment，不对应金额 combien"],
+          ["la manière de", "la manière de 后面接不定式（表方式 comment），既不能直接接名词短语 ce chantier，也不对应金额 combien"],
           ["combien de", "名词化后用名词短语 le montant de 替代疑问词 combien，不写 combien de ce chantier"]
         ],
         "y": "间接问句中 combien（金额）压缩为 le montant de + 名词短语 → le montant de",
@@ -844,14 +847,14 @@
         "g": "imp-il-est-adj-de"
       },
       {
-        "s": "J'ai lu ce contrat deux fois, mais il reste difficile [à] comprendre.",
-        "z": "这份合同我读了两遍，但还是很难懂。",
+        "s": "Ce rapport est très long : il reste difficile [à] résumer.",
+        "z": "这份报告很长，仍然很难概括。",
         "x": [
-          ["de", "这里的 il 回指前文的阳性名词 ce contrat（非形式主语，不定式后无宾语），须用 à"],
-          ["pour", "形容词 difficile 后引出不定式补语用 à，不用 pour"],
-          ["en", "介词 en 不能直接引出不定式"]
+          ["de", "这里的 il 回指前文的阳性名词 ce rapport，且 résumer 后没有宾语，须用 à，不用 de"],
+          ["pour", "形容词 difficile 后引出不定式补语 résumer 用 à，不用 pour"],
+          ["en", "介词 en 不能直接引出不定式 résumer"]
         ],
-        "y": "il 回指具体事物 ce contrat，不是形式主语，不定式后无宾语 → à",
+        "y": "il 回指具体阳性名词 ce rapport，不是形式主语，且 résumer 后没有宾语 → à",
         "g": "imp-il-est-adj-de"
       },
       {
@@ -1087,8 +1090,8 @@
         "k": "f",
         "s": "En réunion officielle, {il est recommandé de} transmettre les pièces avant jeudi.",
         "r": [],
-        "z": "在正式会议通知里，建议于周四前提交材料。",
-        "y": "公告、公文使用无人称被动 il est recommandé de 正式得体，日常交流改用 on recommande de 更自然；原句正确",
+        "z": "在正式会议上，建议于周四前提交材料。",
+        "y": "正式会议、公文使用无人称被动 il est recommandé de 正式得体，日常交流改用 on recommande de 更自然；原句正确",
         "g": "imp-passive"
       },
       {
@@ -1465,10 +1468,10 @@
       },
       {
         "k": "t",
-        "s": "Ce long trajet m'a [rendu] vraiment fatigué.",
+        "s": "Ce long trajet m'a [rendu] vraiment malade.",
         "a": [],
         "h": "rendre（复合过去时，宾语为阳性单数）",
-        "z": "这趟漫长的路途让我疲惫不堪。",
+        "z": "这趟漫长的路途让我非常难受。",
         "y": "表示「使人变得 + 形容词」用 rendre，不用 faire → rendu",
         "g": "caus-rendre-adj"
       },

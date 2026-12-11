@@ -655,11 +655,12 @@
       "kind": "condition",
       "strength": "must",
       "rule": "mr-voila-duree",
-      "claim": "表示距今已完成多久或否定状态持续至今时，voilà / ça fait … que 后配复合过去时。",
-      "cue": "距今已经完成或否定状态持续至今时用复合过去时",
+      "claim": "距今已完成或表「多久没做过某事」（ne … pas）时，voilà / ça fait … que 后配复合过去时；而 ne … plus 表示的状态至今仍在延续时仍用现在时。",
+      "cue": "ne … plus 表示的状态至今仍在延续时仍用现在时",
       "examples": [
         "{k:Ça fait} deux ans {k:que} je ne l'{v:ai pas vu}.",
-        "{k:Voilà} un an {k:qu'}il {v:est parti}."
+        "{k:Voilà} un an {k:qu'}il {v:est parti}.",
+        "{k:Ça fait} deux ans {k:qu'}il ne {v:fume} plus."
       ],
       "drills": [{ "s": "Ça fait cinq ans que je n'ai pas revu mon ancien voisin." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "ça fait … que 与否定复合过去时", "status": "unchecked" }],
@@ -670,9 +671,12 @@
       "kind": "condition",
       "strength": "must",
       "rule": "mr-voila-duree",
-      "claim": "以过去某一刻作参照点时，使用 ça faisait / il y avait + 时长 + que + 未完成过去时。",
-      "cue": "以过去某一刻作参照点时",
-      "examples": ["{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train {v:est arrivé}."],
+      "claim": "以过去某一刻作参照点时，前半句用 ça faisait / il y avait + 时长 + que，从句中持续动作用未完成过去时，已完成或「多久没做」用愈过去时。",
+      "cue": "持续动作用未完成过去时，已完成或「多久没做」用愈过去时",
+      "examples": [
+        "{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train {v:est arrivé}.",
+        "{k:Ça faisait} deux ans {k:que} je ne l'{v:avais pas vu}."
+      ],
       "drills": [{ "s": "Ça faisait déjà deux heures que nous attendions quand la neige a cessé." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "过去参照点的时长强调", "status": "unchecked" }],
       "from": ["F-35"],

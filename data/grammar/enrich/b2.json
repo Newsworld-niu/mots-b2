@@ -6982,10 +6982,10 @@
           "tier": "advanced",
           "group": "时长强调与话题总结",
           "h": "时长强调：voilà / ça fait … que",
-          "text": "想把时长提到句首突出时，用「{k:Voilà} / {k:Voici} / {k:Ça fait} / {k:Cela fait} / {k:Il y a} + 时长 + {k:que}」：动作持续至今用现在时（Voilà deux ans que j'habite ici）；表示距今已经完成或否定状态持续至今时用复合过去时（Ça fait deux ans que je ne l'ai pas vu、Voilà un an qu'il est parti）；以过去某一刻作参照点时，前半句和从句同步改用未完成过去时（Ça faisait / Il y avait … que + 未完成过去时）。\npendant 表有起止的封闭时段，不能接 que 强调持续至今；而现代法语里的 Depuis + 时长 + que（如 Depuis le temps que…）在感叹句或带后续主句时合法，读到能认。",
+          "text": "想把时长提到句首突出时，用「{k:Voilà} / {k:Voici} / {k:Ça fait} / {k:Cela fait} / {k:Il y a} + 时长 + {k:que}」：动作持续至今用现在时（Voilà deux ans que j'habite ici）；距今已经完成，或表「多久没做过某事」（ne … pas）时用复合过去时（Ça fait deux ans que je ne l'ai pas vu、Voilà un an qu'il est parti），但 ne … plus 表示的状态至今仍在延续时仍用现在时（Ça fait deux ans qu'il ne fume plus）；以过去某一刻作参照点时，前半句改用未完成过去时（Ça faisait / Il y avait … que），从句中持续动作用未完成过去时，已完成或「多久没做」用愈过去时（Ça faisait deux ans que je ne l'avais pas vu）。\npendant 表有起止的封闭时段，不能接 que 强调持续至今；而现代法语里的 Depuis + 时长 + que（如 Depuis le temps que…）在感叹句或带后续主句时合法，读到能认。",
           "formula": [
-            "持续至今：{k:Voilà} / {k:Ça fait} / {k:Il y a} + 时长 + {k:que} + 现在时（否定或已完成用复合过去时）",
-            "过去参照点：{k:Ça faisait} / {k:Il y avait} + 时长 + {k:que} + 未完成过去时"
+            "持续至今：{k:Voilà} / {k:Ça fait} / {k:Il y a} + 时长 + {k:que} + 现在时（含 ne … plus 延续状态）；已完成或「多久没做（ne … pas）」用复合过去时",
+            "过去参照点：{k:Ça faisait} / {k:Il y avait} + 时长 + {k:que} + 未完成过去时（持续）/ 愈过去时（已完成或「多久没做」）"
           ],
           "ex": [
             [
@@ -7006,7 +7006,7 @@
             [
               "{k:Ça fait} deux ans {k:que} je ne l'{v:ai pas vu}.",
               "我已经两年没见到他了。",
-              "否定动作从上次至今一直未发生 → 配复合过去时 ai pas vu"
+              "表「多久没做某事」（ne … pas）→ 配复合过去时 ai pas vu"
             ],
             [
               "{k:Voilà} un an {k:qu'}il {v:est parti}.",
@@ -7014,9 +7014,19 @@
               "表某事已完成至今多久 → 配复合过去时 est parti"
             ],
             [
+              "{k:Ça fait} deux ans {k:qu'}il ne {v:fume} plus.",
+              "他不抽烟已经两年了。",
+              "ne … plus 表示的状态至今仍在延续，从句仍用现在时 fume"
+            ],
+            [
               "{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train {v:est arrivé}.",
               "火车到站时，我们已经等了一个小时。",
-              "过去参照点 → ça faisait … que + 未完成过去时 attendions"
+              "过去参照点搭配持续动作 → ça faisait … que + 未完成过去时 attendions"
+            ],
+            [
+              "{k:Ça faisait} deux ans {k:que} je ne l'{v:avais pas vu}.",
+              "那时我已经两年没见过他了。",
+              "过去参照点搭配「多久没做」→ ça faisait … que + 愈过去时 avais pas vu"
             ],
             [
               "{k:Depuis} le temps {k:que} tu me {v:parles} de ce roman, je dois enfin le lire.",
@@ -7715,10 +7725,10 @@
           "tier": "core",
           "group": "动词与形容词派生",
           "h": "形容词派生后缀：-té、-esse、-eur 等",
-          "text": "形容词变名词的常见后缀多数构成阴性抽象名词：-{a:té} / -{a:ité}（beau → la beauté、libre → la liberté、simple → la simplicité，词干可微调，如 -able → -abilité：fiable → la fiabilité）；-{a:esse}（riche → la richesse、triste → la tristesse、faible → la faiblesse）；-{a:ance} / -{a:ence} 随原形容词 -ant / -ent 拼写（important → l'importance、patient → la patience）；-{a:eur} 表性质与度量（lent → la lenteur、doux → la douceur，不硬套 -esse）；-{a:itude} / -{a:ie} / -{a:ise}（seul → la solitude、jaloux → la jalousie、franc → la franchise）。\n两类常见的阳性形容词名词化：表示主义、思潮或倾向的 -{a:isme}（optimiste → l'optimisme、réaliste → le réalisme），以及形容词直接转用的同形名词（{a:le} calme、{a:le} courage、{a:le} sérieux）。",
+          "text": "形容词变名词的常见后缀多数构成阴性抽象名词：-{a:té} / -{a:ité}（beau → la beauté、libre → la liberté、simple → la simplicité，词干可微调，如 -able → -abilité：fiable → la fiabilité）；-{a:esse}（riche → la richesse、triste → la tristesse、faible → la faiblesse）；-{a:ance} / -{a:ence} 随原形容词 -ant / -ent 拼写（important → l'importance、patient → la patience）；-{a:eur} 表性质与度量（lent → la lenteur、doux → la douceur，不硬套 -esse）；-{a:itude} / -{a:ie} / -{a:ise}（seul → la solitude、jaloux → la jalousie、franc → la franchise）。\n两类常见的阳性形容词名词化：表示主义、思潮或倾向的 -{a:isme}（optimiste → l'optimisme、réaliste → le réalisme），以及形容词直接转用的同形名词（{a:le} calme、{a:le} sérieux、{a:le} froid）。",
           "formula": [
             "形容词 → -{a:té} / -{a:ité}（-able → -abilité）/ -{a:esse} / -{a:ance} / -{a:ence} / -{a:eur} / -{a:itude} / -{a:ie} / -{a:ise}（阴性）",
-            "形容词 → -{a:isme}（阳性）· 同形名词：{a:le} calme · {a:le} courage · {a:le} sérieux（阳性）"
+            "形容词 → -{a:isme}（阳性）· 同形名词：{a:le} calme · {a:le} sérieux · {a:le} froid（阳性）"
           ],
           "ex": [
             [
@@ -7805,9 +7815,9 @@
               "de 补语和主有词可能指向施事或受事，需靠上下文辨别，读到能认"
             ],
             [
-              "Au lieu d'écrire la décision de réduction du budget, la mairie a décidé de réduire le budget.",
-              "与其堆叠多个 de，市政府直接用动词表达「决定削减预算」更清晰。",
-              "连续多个 de 时拆句或改回动词结构更稳妥"
+              "La décision {p:de} réduction {p:du} budget de la ville inquiète les habitants. → La décision de {v:réduire} le budget municipal inquiète les habitants.",
+              "削减市预算的决定令居民担忧。→ 改回动词 réduire 替代连续的 de，表达更轻快。",
+              "连续多个 de 的名词串语法上也可，改回动词不定式 réduire 并用形容词 municipal 更稳妥轻快"
             ]
           ]
         },
@@ -7831,6 +7841,11 @@
               "Le colis est livré demain. → {a:La} livr{a:aison} {p:du} colis a lieu demain.",
               "包裹明天送达。→ 包裹的配送在明天进行。",
               "livrer → la livraison（-aison 阴性）"
+            ],
+            [
+              "Le ministre a été assassiné. → {a:Cet} assassin{a:at} a bouleversé le pays.",
+              "部长遭到暗杀。→ 这起暗杀震惊了全国。",
+              "assassiner → l'assassinat（-at 为阳性，故用阳性元音前指示词 cet）"
             ],
             [
               "Les enfants rient dans la cour. → {a:Le} rire {p:des} enfants résonne dans la cour.",
@@ -8004,9 +8019,9 @@
           "tier": "advanced",
           "group": "语篇压缩与标题体",
           "h": "间接问句压缩成名词短语",
-          "text": "带特殊疑问词的间接问句（对齐「疑问句」）可以压缩为「对应名词 + de + 名词短语」：pourquoi 换 {a:la} raison {p:de}（J'ignore pourquoi il est parti → J'ignore la raison de son départ），quand 换 {a:la} date {p:de} / l'heure de，comment 换 {a:la} manière {p:de}，combien 换 {a:le} nombre {p:de} / {a:le} montant {p:de}。\n注意边界：由 {k:si} 引导的是非间接问句没有通用的对应名词，通常保留原从句，或书面写作 {a:la} question {p:de} savoir {k:si} …，读到能认。",
+          "text": "带特殊疑问词的间接问句（对齐「疑问句」）可以压缩为「对应名词 + de + 名词短语」：pourquoi 换 {a:la} raison {p:de}（J'ignore pourquoi il est parti → J'ignore la raison de son départ），quand 换 {a:la} date {p:de} / l'heure de，comment 接名词时换 {a:les} modalités {p:de}（接不定式用 {a:la} manière {p:de}，接从句用 la manière dont），combien 换 {a:le} nombre {p:de} / {a:le} montant {p:de}。\n注意边界：由 {k:si} 引导的是非间接问句没有通用的对应名词，通常保留原从句，或书面写作 {a:la} question {p:de} savoir {k:si} …，读到能认。",
           "formula": [
-            "pourquoi → {a:la} raison {p:de} · quand → {a:la} date {p:de} · comment → {a:la} manière {p:de} · combien → {a:le} nombre / montant {p:de}",
+            "pourquoi → {a:la} raison {p:de} · quand → {a:la} date {p:de} · comment → {a:les} modalités {p:de} + 名词（la manière de + 不定式 / dont + 从句）· combien → {a:le} nombre / montant {p:de}",
             "边界：{k:si} 引导的间接问句 → 保留从句或用 {a:la} question {p:de} savoir {k:si}（读到能认）"
           ],
           "ex": [
@@ -8021,7 +8036,12 @@
               "间接问句 quand … 压缩为 la date de + 名词短语"
             ],
             [
-              "Nous ignorons {k:si} le vol sera maintenu : {a:la} question {p:de} savoir {k:si} il part reste ouverte.",
+              "Le guide explique comment s'inscrire. → Le guide explique {a:les} modalités {p:d'}inscription.",
+              "指南说明如何报名。→ 指南说明报名的具体办法。",
+              "间接问句 comment … 接名词时改用 les modalités de + 名词短语（接不定式可用 la manière de + 不定式）"
+            ],
+            [
+              "Nous ignorons {k:si} le vol sera maintenu : {a:la} question de savoir {k:s'}il part reste ouverte.",
               "我们不知道航班是否保留：它是否起飞的问题尚未明朗。",
               "si 引导的间接问句没有通用名词对应，保留从句或用 la question de savoir si，读到能认"
             ]
@@ -8548,7 +8568,7 @@
         { "match": "Les citoyens participent activement à la consultation. → La participation active des citoyens à la consultation.", "g": "nom-sentence-restructure" },
         { "match": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes pour l'écologie.", "g": "nom-sentence-restructure" },
         { "match": "Dans cet article, sa critique désigne l'avis sévère que le jury a formulé à son sujet.", "g": "nom-sentence-restructure" },
-        { "match": "Pour alléger la phrase, le conseil a choisi de reporter le vote plutôt que d'empiler trois « de ».", "g": "nom-sentence-restructure" },
+        { "match": "La proposition de suppression de la taxe de séjour divise les élus.", "g": "nom-sentence-restructure" },
         { "match": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché.", "g": "nom-verb-suffixes-more" },
         { "match": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures.", "g": "nom-verb-suffixes-more" },
         { "match": "Dans cette école, on transmet le savoir par des ateliers pratiques.", "g": "nom-verb-suffixes-more" },
@@ -11241,6 +11261,11 @@
               "复合过去时 il s'est passé，过去分词不随复数名词配合"
             ],
             [
+              "{k:Il} {v:est arrivé} trois nouveaux clients ce matin ; {c:la directrice} est arrivée à midi.",
+              "今天早上来了三位新客户；主管中午才到。",
+              "不定数量可后置，特定的人放回主语位更自然"
+            ],
+            [
               "{k:Il} m'{v:est arrivé} la même chose l'an dernier.",
               "去年我也遇到过同样的事。",
               "后置多为不定指或数量短语（特指时放回主语位更自然），但此类确指后置也很常用"
@@ -11345,7 +11370,7 @@
           "h": "il semble 与 il me semble 的语式",
           "text": "不带间接宾语的 {k:il semble que}，规范书面语和考试写作推荐用虚拟式；说话人把事情当事实讲时也用直陈式（常见 il semble bien que + 直陈式），读到能认。\n加上间接宾语构成 {k:il me semble que}（我觉得）时，肯定句接直陈式，否定句（il ne me semble pas que）转为虚拟式。若结构是 {k:il semble} + 形容词 + {k:que}，从句语式看后面的形容词：表确定事实（il semble évident / clair que）用直陈式，表必要或评价（il semble nécessaire / préférable que）用虚拟式。",
           "formula": [
-            "{k:il semble que}（无人称代词）：规范书面推荐虚拟式，当事实讲亦用直陈式（读到能认）",
+            "{k:il semble que}（不带间接宾语）：规范书面推荐虚拟式，当事实讲亦用直陈式（读到能认）",
             "{k:il me semble que}（肯定直陈 / 否定虚拟）· {k:il semble} + 形容词 + {k:que}（语式看形容词）"
           ],
           "ex": [
@@ -11886,7 +11911,7 @@
         { "match": "Pour réussir cet entretien d'embauche, il s'agit rester naturel et précis dans ses réponses.", "g": "imp-sagir-de" },
         { "match": "À ce stade du projet, il ne s'agit plus de réfléchir à de nouvelles pistes : le calendrier est déjà arrêté.", "g": "imp-sagir-de" },
         { "match": "Cette règle paraît complexe au premier abord, mais c'est facile à retenir.", "g": "imp-il-est-adj-de" },
-        { "match": "J'ai lu ce contrat deux fois, mais il reste difficile à comprendre.", "g": "imp-il-est-adj-de" },
+        { "match": "Ce rapport est très long : il reste difficile à résumer.", "g": "imp-il-est-adj-de" },
         { "match": "Dans une lettre officielle, il est préférable de présenter ses arguments avec calme.", "g": "imp-il-est-adj-de" },
         { "match": "Pour finir cette maquette, il me faut deux heures de calme.", "g": "imp-faut-vaut-suffit" },
         { "match": "Avant de répondre, il me faut consulter les archives du service.", "g": "imp-faut-vaut-suffit" },
@@ -15620,7 +15645,7 @@
         { "match": "Je lui ai entendu dire qu'elle préparait un nouveau roman.", "g": "caus-laisser-percep-order" },
         { "match": "Nous les avons vus qui descendaient l'escalier quatre à quatre.", "g": "caus-laisser-percep-order" },
         { "match": "Cette attente interminable nous fait nerveux.", "g": "caus-rendre-adj" },
-        { "match": "Ce long trajet m'a rendu vraiment fatigué.", "g": "caus-rendre-adj" },
+        { "match": "Ce long trajet m'a rendu vraiment malade.", "g": "caus-rendre-adj" },
         { "match": "Ces paroles encourageantes les ont rendues heureuses.", "g": "caus-rendre-adj" },
         { "match": "Le professeur a fait taire toute la classe d'un simple regard.", "g": "caus-pronominal-drop-se" },
         { "match": "Laisse-la se reposer une demi-heure avant le départ.", "g": "caus-pronominal-drop-se" },

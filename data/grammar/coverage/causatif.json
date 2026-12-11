@@ -572,7 +572,7 @@
       "wrong": ["Cette nouvelle l'a fait triste."],
       "drills": [
         { "s": "Cette attente interminable nous fait nerveux." },
-        { "s": "Ce long trajet m'a rendu vraiment fatigué." }
+        { "s": "Ce long trajet m'a rendu vraiment malade." }
       ],
       "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "rendre + 形容词与 faire + 不定式的分工", "status": "unchecked" }],
       "from": ["F-38"]

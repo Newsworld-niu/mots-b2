@@ -267,7 +267,8 @@
       "claim": "后缀 -aison 构成阴性名词（livrer → la livraison、comparer → la comparaison），后缀 -at 构成阳性名词（assassiner → l'assassinat、résulter → le résultat）。",
       "cue": "为阴性（comparer → la comparaison",
       "examples": [
-        "Le colis est livré demain. → {a:La} livr{a:aison} {p:du} colis a lieu demain."
+        "Le colis est livré demain. → {a:La} livr{a:aison} {p:du} colis a lieu demain.",
+        "Le ministre a été assassiné. → {a:Cet} assassin{a:at} a bouleversé le pays."
       ],
       "drills": [
         { "s": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures." }
@@ -524,7 +525,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "nom-adj-suffixes",
-      "claim": "部分形容词可直接转作同形阳性抽象名词（le calme、le courage、le sérieux）。",
+      "claim": "部分形容词可直接转作同形阳性抽象名词（le calme、le sérieux、le froid）。",
       "cue": "形容词直接转用的同形名词",
       "examples": [
         "Ce quartier est calme. → {a:Le} calme {p:de} ce quartier attire les familles."
@@ -569,7 +570,6 @@
       ],
       "drills": [
         { "s": "La découverte de ce vaccin par une équipe lyonnaise a fait la une des journaux." },
-        { "s": "L'approbation unanime du plan climat par le conseil régional ouvre une nouvelle étape." },
         { "s": "Le tribunal a définitivement annulé le contrat.", "answer": "L'annulation définitive du contrat par le tribunal." }
       ],
       "refs": [
@@ -685,10 +685,10 @@
       "claim": "连续堆叠多个 de 的名词短语较沉重，更稳妥的做法是拆句或保留动词结构（写成名词短语语法上也可）。",
       "cue": "更稳妥的做法是拆句或保留动词结构",
       "examples": [
-        "Au lieu d'écrire la décision de réduction du budget, la mairie a décidé de réduire le budget."
+        "La décision {p:de} réduction {p:du} budget de la ville inquiète les habitants. → La décision de {v:réduire} le budget municipal inquiète les habitants."
       ],
       "drills": [
-        { "s": "Pour alléger la phrase, le conseil a choisi de reporter le vote plutôt que d'empiler trois « de »." }
+        { "s": "La proposition de suppression de la taxe de séjour divise les élus.", "answer": "La proposition de supprimer la taxe de séjour divise les élus." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "避免连续叠加多个 de 的语体建议", "status": "unchecked" }
@@ -951,7 +951,7 @@
         "La ville annonce que le pont rouvrira. → La ville annonce {a:la} réouverture {p:du} pont."
       ],
       "drills": [
-        { "s": "Nous regrettons qu'il soit parti si tôt.", "answer": "Nous regrettons son départ si tôt." },
+        { "s": "Nous regrettons qu'il soit parti si tôt.", "answer": "Nous regrettons son départ précoce." },
         { "s": "Les riverains souhaitent que la rue devienne piétonne. → Les riverains souhaitent la piétonnisation de la rue." }
       ],
       "refs": [
@@ -982,11 +982,12 @@
       "kind": "condition",
       "strength": "must",
       "rule": "nom-indirect-question",
-      "claim": "间接问句 J'ignore pourquoi il est parti 可压缩为 J'ignore la raison de son départ；pourquoi → la raison de，quand → la date de，comment → la manière de，combien → le nombre / le montant de。",
+      "claim": "间接问句 J'ignore pourquoi il est parti 可压缩为 J'ignore la raison de son départ；pourquoi → la raison de，quand → la date de，comment → les modalités de + 名词（或 la manière de + 不定式 / la manière dont + 从句），combien → le nombre / le montant de。",
       "cue": "带特殊疑问词的间接问句",
       "examples": [
         "J'ignore pourquoi il est parti. → J'ignore {a:la} raison {p:de} son départ.",
-        "Savez-vous quand le musée rouvre ? → Connaissez-vous {a:la} date {p:de} réouverture {p:du} musée ?"
+        "Savez-vous quand le musée rouvre ? → Connaissez-vous {a:la} date {p:de} réouverture {p:du} musée ?",
+        "Le guide explique comment s'inscrire. → Le guide explique {a:les} modalités {p:d'}inscription."
       ],
       "drills": [
         { "s": "J'ignore pourquoi le directeur a démissionné. → J'ignore la raison de sa démission." },
@@ -1010,7 +1011,7 @@
       "claim": "si 引导的间接问句没有通用的对应名词，通常保留从句或用 la question de savoir si，读到能认。",
       "cue": "没有通用的对应名词",
       "examples": [
-        "Nous ignorons {k:si} le vol sera maintenu : {a:la} question {p:de} savoir {k:si} il part reste ouverte."
+        "Nous ignorons {k:si} le vol sera maintenu : {a:la} question de savoir {k:s'}il part reste ouverte."
       ],
       "drills": [
         { "s": "Le comité se penche sur la question de savoir si cette aide sera prolongée." }
@@ -1223,6 +1224,19 @@
       "reason": "间接问句名词化的主讲点是 nominalisation，本批落地后即可在已有清单 interrogation 上直接建立完整双向回指。",
       "candidates": ["F-41", "A-06"],
       "items": ["indirect-wh-to-noun", "indirect-si-boundary"]
+    },
+    {
+      "id": "D-nom-same-form-courage",
+      "topic": "F-24 同形名词例词 le courage 的准确性",
+      "positions": {
+        "fable": "初稿候选 F-24 将 le courage 与 le calme 并列为形容词同形名词",
+        "astra": "审查指出 courage 本身是名词，对应形容词为 courageux，不属于形容词转用同形名词",
+        "opus": "分诊裁定剔除 le courage，保留 le calme、le sérieux 并补 le froid"
+      },
+      "ruling": "讲义、公式与 same-form-noun 的 claim 中删除 le courage，改用 le calme、le sérieux、le froid",
+      "reason": "courage 经审查剔除：courage 并非形容词，对应形容词是 courageux；保留候选 F-24 原文以维持提名可追溯性。",
+      "candidates": ["F-24"],
+      "items": ["same-form-noun"]
     }
   ]
 }

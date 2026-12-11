@@ -184,7 +184,7 @@
         "{k:Il est} difficile {p:de} traduire ce texte juridique."
       ],
       "drills": [
-        { "s": "J'ai lu ce contrat deux fois, mais il reste difficile à comprendre." }
+        { "s": "Ce rapport est très long : il reste difficile à résumer." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形式主语 il 与人称回指 il 的区分", "status": "unchecked" }
@@ -506,6 +506,7 @@
       "claim": "后置成分多为不定指或数量短语，指已知特定人或物时放回主语位更自然；il reste / il manque 与 Il m'est arrivé la même chose 也可接确指名词。",
       "cue": "放回主语位置更自然",
       "examples": [
+        "{k:Il} {v:est arrivé} trois nouveaux clients ce matin ; {c:la directrice} est arrivée à midi.",
         "{k:Il} m'{v:est arrivé} la même chose l'an dernier."
       ],
       "drills": [
