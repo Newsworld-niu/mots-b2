@@ -5076,6 +5076,632 @@
         "y": "前置形容词 bon 在元音开头名词 ami 前联诵并去鼻音，原句正确。",
         "g": "adj-front-liaison"
       }
+    ],
+    "proportion": [
+      {
+        "s": "Dans cette enquête, 20 % [des] Français déclarent lire au moins un livre par mois.",
+        "x": [
+          [
+            "de",
+            "百分比后接整体名词须用「de + 限定词」（de + les = des），不能只用裸 de"
+          ],
+          [
+            "les",
+            "百分比与参照总体之间须通过介词 de 连接，不能直接接定冠词 les"
+          ],
+          [
+            "du",
+            "Français 在此为复数名词，须用复数缩合冠词 des，不能用阳性单数 du"
+          ]
+        ],
+        "z": "在这项调查中，20% 的法国人称每月至少读一本书。",
+        "y": "分数和百分比后接表示参照总体的名词时须用 de + 限定词：20 % des Français。",
+        "g": "prop-fractions-pct"
+      },
+      {
+        "k": "f",
+        "s": "{Dix pour cents} des répondants ont refusé de répondre à la dernière question.",
+        "r": [
+          "Dix pour cent"
+        ],
+        "z": "百分之十的受访者拒绝回答最后一个问题。",
+        "y": "pour cent 分开写成两个词且不加复数 -s → 改为 Dix pour cent。",
+        "g": "prop-fractions-pct"
+      },
+      {
+        "s": "Le [pourcentage] d'abstention a reculé par rapport au scrutin précédent.",
+        "x": [
+          [
+            "pour cent",
+            "pour cent 用于具体数字之后（如 dix pour cent），不能直接充当名词「百分比」"
+          ],
+          [
+            "pour centage",
+            "pourcentage 须连写为一个词，不能拆开写成两个词"
+          ],
+          [
+            "pourcent",
+            "法语中表示「百分比」的标准名词是 le pourcentage，不写作 pourcent"
+          ]
+        ],
+        "z": "与上一次选举相比，弃权百分比有所下降。",
+        "y": "表达「百分比、百分率」这一名词概念用阳性名词 le pourcentage。",
+        "g": "prop-fractions-pct"
+      },
+      {
+        "s": "Pour préparer ce rapport, elle a travaillé pendant [une demi-heure] avant la réunion.",
+        "x": [
+          [
+            "une moitié heure",
+            "moitié 是名词，须通过 de 连接名词（la moitié d'une heure），不能直接修饰 heure"
+          ],
+          [
+            "la moitié heure",
+            "moitié 不能直接放在 heure 前作前缀，表达「半小时」须用复合词 une demi-heure"
+          ],
+          [
+            "un demi heure",
+            "heure 为阴性名词须配 une，且前缀 demi 与 heure 之间须加连字符"
+          ]
+        ],
+        "z": "为了准备这份报告，她在会前工作了半小时。",
+        "y": "「半小时」用前缀复合词 une demi-heure；名词「……的一半」用 la moitié de。",
+        "g": "prop-fractions-pct"
+      },
+      {
+        "k": "f",
+        "s": "{Plus que} cent personnes ont signé cette pétition en une matinée.",
+        "r": [
+          "Plus de"
+        ],
+        "z": "一上午就有一百多人签署了这份请愿书。",
+        "y": "在数字前表示「多于、超过」固定用 plus de，不能用 plus que → 改为 Plus de。",
+        "g": "prop-approx-words"
+      },
+      {
+        "k": "f",
+        "s": "Pour le dîner, nous avons acheté une {douzaine} d'huîtres et invité une douzaine d'amis.",
+        "r": [],
+        "z": "为了晚餐，我们买了一打生蚝，还请了十来位朋友。",
+        "y": "une douzaine 既可精确表示十二个（一打生蚝），也可泛指大约十来个（十来位朋友），原句正确。",
+        "g": "prop-approx-words"
+      },
+      {
+        "s": "Cet observatoire a été fondé il y a [quelque] quarante ans dans les Alpes.",
+        "h": "书面语表「大约」",
+        "x": [
+          [
+            "quelques",
+            "置于数字前表「大约（= environ）」的 quelque 是不变副词，不加复数 -s"
+          ],
+          [
+            "quelque de",
+            "副词 quelque 直接修饰数字 quarante，后面不加介词 de"
+          ],
+          [
+            "quelques de",
+            "置于数字前表「大约」的 quelque 既不变复数也不加介词 de"
+          ]
+        ],
+        "z": "这座天文台大约四十年前建于阿尔卑斯山区。",
+        "y": "书面语中不变副词 quelque + 数字表示「大约」，等同 environ。",
+        "g": "prop-approx-words"
+      },
+      {
+        "s": "Au cours du trimestre, [plus de la] moitié des demandes ont été traitées en ligne.",
+        "x": [
+          [
+            "plus de",
+            "plus de 后接分数名词 la moitié 时须保留定冠词 la：plus de la moitié"
+          ],
+          [
+            "plus que la",
+            "在数量或分数名词前表「超过」须用 plus de，不用 plus que"
+          ],
+          [
+            "plus la",
+            "plus 与分数名词 la moitié 之间不能省略介词 de"
+          ]
+        ],
+        "z": "本季度内，超过一半的申请已在线处理完毕。",
+        "y": "plus de / moins de / près de 后接分数名词 la moitié 时保留定冠词 la。",
+        "g": "prop-approx-words"
+      },
+      {
+        "k": "f",
+        "s": "Selon les derniers relevés, 10 % des logements {restent} vacants dans le centre ancien.",
+        "r": [],
+        "z": "根据最新统计，老城区仍有 10% 的住房空置。",
+        "y": "百分比 + des + 复数名词作主语时，动词用单数或复数皆可，原句用复数 restent 正确。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "s": "Depuis deux ans, le nombre de candidats inscrits [augmente] régulièrement dans cette filière.",
+        "x": [
+          [
+            "augmentent",
+            "le nombre de + 复数名词的核心主语是单数名词 le nombre，动词须用单数 augmente"
+          ],
+          [
+            "ont augmenté",
+            "核心主语是带定冠词的单数 le nombre，不能配复数助动词 ont"
+          ],
+          [
+            "sont augmentés",
+            "不仅主语 le nombre 为单数，augmenter 表增长也不用被动助动词 être"
+          ]
+        ],
+        "z": "两年来，该专业的报名人数稳步增长。",
+        "y": "le nombre de + 复数名词的语法核心是单数 le nombre，动词配单数 augmente。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "k": "f",
+        "s": "Malgré les aides locales, le nombre de demandeurs d'emploi {augmentent} encore cet hiver.",
+        "r": [
+          "augmente"
+        ],
+        "z": "尽管有地方补贴，今年冬天求职人数仍在上升。",
+        "y": "le nombre de + 复数名词的核心是单数 le nombre，动词须用单数 → 改为 augmente。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "k": "f",
+        "s": "Chaque année, un grand nombre de bénévoles {participent} à la collecte alimentaire.",
+        "r": [],
+        "z": "每年都有大批志愿者参与食品募捐活动。",
+        "y": "带不定冠词的 un grand nombre de / une dizaine de + 复数名词作主语时，动词多用复数，原句正确。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "k": "f",
+        "s": "Dans cette promotion, plus d'un étudiant {a obtenu} une bourse, et moins de deux mois ont suffi pour monter le dossier.",
+        "r": [],
+        "z": "在这一届学生中，不止一人获得了奖学金，而准备材料只用了不到两个月。",
+        "y": "plus d'un + 单数名词常规配单数动词（a obtenu），moins de deux + 复数名词常规配复数动词（ont suffi），原句正确。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "s": "Le rapport annuel constate une baisse [de] 3 points du taux de chômage.",
+        "x": [
+          [
+            "à",
+            "名词 une hausse / une baisse 引出增减幅度须用介词 de，不用表终点的 à"
+          ],
+          [
+            "en",
+            "en 用于趋势短语 être en baisse，不能放在 baisse 后引出具体降幅"
+          ],
+          [
+            "par",
+            "par 用于倍数运算（diviser / multiplier par），不用于引出降幅"
+          ]
+        ],
+        "z": "年度报告显示失业率下降了 3 个百分点。",
+        "y": "与动词 baisser de 相同，名词 une baisse / une hausse 引出增减幅度须用介词 de。",
+        "g": "prop-change-de-a"
+      },
+      {
+        "s": "Après une crise brutale du secteur, les commandes ont [chuté] de 40 % en un seul trimestre.",
+        "h": "表「骤降、暴跌」",
+        "x": [
+          [
+            "stagné",
+            "stagner 表示「停滞不前」，与「下降 40%」的剧烈降幅矛盾且不接 de + 幅度"
+          ],
+          [
+            "bondi",
+            "bondir 表示「大幅跃升、暴涨」，与行业危机及下降语境相反"
+          ],
+          [
+            "grimpé",
+            "grimper 表示「快速攀升」，与提示「骤降、暴跌」相反"
+          ]
+        ],
+        "z": "行业遭遇剧烈危机后，订单在一个季度内骤降了 40%。",
+        "y": "chuter 表示「骤降、暴跌」，与 grimper / bondir（急升）和 stagner（停滞）区分升降强弱。",
+        "g": "prop-change-de-a"
+      },
+      {
+        "k": "f",
+        "s": "À l'issue du concert, la plupart du public {a applaudi} longuement l'orchestre.",
+        "r": [],
+        "z": "音乐会结束时，大多数观众向乐团长时间鼓掌。",
+        "y": "la plupart 接单数集合名词（du public）虽相对少见，但动词配单数 a applaudi，原句正确。",
+        "g": "prop-plupart-det"
+      },
+      {
+        "s": "La plupart du temps, nos clients [préfèrent] recevoir leur facture par courriel.",
+        "x": [
+          [
+            "préfère",
+            "la plupart du temps 是时间状语而非主语，真正的主语是复数 nos clients，须配复数 préfèrent"
+          ],
+          [
+            "préférait",
+            "主语是复数 nos clients，不能配第三人称单数动词 préférait"
+          ],
+          [
+            "préférera",
+            "主语是复数 nos clients，不能配第三人称单数动词 préférera"
+          ]
+        ],
+        "z": "大部分时候，我们的客户希望通过电子邮件接收账单。",
+        "y": "la plupart du temps 作时间状语不决定动词单复数，动词随主语 nos clients 用复数 préfèrent。",
+        "g": "prop-plupart-det"
+      },
+      {
+        "s": "Nous avons sondé quarante habitants ; la plupart [souhaitent] davantage de pistes cyclables.",
+        "x": [
+          [
+            "souhaite",
+            "la plupart 单独作主语时动词须用第三人称复数 souhaitent，不用单数"
+          ],
+          [
+            "souhaitait",
+            "la plupart 单独作主语时动词须用复数，不能配单数 souhaitait"
+          ],
+          [
+            "souhaiterait",
+            "la plupart 单独作主语时动词须用复数，不能配单数 souhaiterait"
+          ]
+        ],
+        "z": "我们调查了四十位居民，大多数希望增加自行车道。",
+        "y": "la plupart 单独作主语时动词用第三人称复数 souhaitent。",
+        "g": "prop-plupart-det"
+      },
+      {
+        "s": "Parmi les candidats reçus, la plupart [d'entre eux] maîtrisent déjà deux langues étrangères.",
+        "x": [
+          [
+            "d'eux",
+            "la plupart 接重读人称代词（nous、vous、eux、elles）时须用 d'entre，不能只写 d'eux"
+          ],
+          [
+            "des eux",
+            "重读代词 eux 前不用缩合冠词 des，须改用 d'entre eux"
+          ],
+          [
+            "entre eux",
+            "la plupart 与重读代词之间不能省去介词 d'，须写 d'entre eux"
+          ]
+        ],
+        "z": "在被录取的候选人中，他们中的大多数已经掌握两门外语。",
+        "y": "la plupart 后接重读人称代词时须用 d'entre：la plupart d'entre eux。",
+        "g": "prop-plupart-det"
+      },
+      {
+        "k": "f",
+        "s": "Sur les vingt invités, la plupart {d'eux} ont déjà confirmé leur présence.",
+        "r": [
+          "d'entre eux"
+        ],
+        "z": "在二十位受邀者中，大多数人已经确认出席。",
+        "y": "la plupart 接重读人称代词须用 d'entre，不能只用 de → 改为 d'entre eux。",
+        "g": "prop-plupart-det"
+      },
+      {
+        "k": "f",
+        "s": "En été, beaucoup d'entre nous {préfèrent} voyager en train plutôt qu'en avion.",
+        "r": [],
+        "z": "夏天，我们中有很多人更倾向于乘火车而不是乘飞机出行。",
+        "y": "beaucoup d'entre nous 作主语时，动词用第三人称复数 préfèrent 更自然（用第一人称复数 préférons 也见得到），原句正确。",
+        "g": "prop-plupart-det"
+      },
+      {
+        "k": "f",
+        "s": "La rénovation de la façade coûtera {deux milles} euros à chaque propriétaire.",
+        "r": [
+          "deux mille",
+          "deux-mille"
+        ],
+        "z": "外立面翻修将花费每位业主两千欧元。",
+        "y": "数词 mille 词尾不加复数 -s → 改为 deux mille（1990 年正字法也作 deux-mille）。",
+        "g": "prop-million-vs-mille"
+      },
+      {
+        "s": "Le recensement dénombre [deux millions cinq cent mille] habitants dans cette métropole.",
+        "x": [
+          [
+            "deux millions de cinq cent mille",
+            "millions 后紧跟其他数词 cinq cent mille 时，中间不加介词 de"
+          ],
+          [
+            "deux million cinq cent mille",
+            "million 是名词，数量大于等于 2 时须加复数 -s（deux millions）"
+          ],
+          [
+            "deux millions cinq cents mille",
+            "cent 后面还跟着数词 mille 时不加复数 -s，须写 cinq cent mille"
+          ]
+        ],
+        "z": "人口普查统计这座大都市有两百五十万居民。",
+        "y": "million / milliard 后紧跟其他数词再接名词时不加 de：deux millions cinq cent mille habitants。",
+        "g": "prop-million-vs-mille"
+      },
+      {
+        "s": "Chaque été, [des milliers de] visiteurs parcourent les sentiers côtiers de Bretagne.",
+        "x": [
+          [
+            "des mille de",
+            "泛指「成千上万」须用约数名词 milliers，数词 mille 不能构成 des mille de"
+          ],
+          [
+            "des millier de",
+            "复数冠词 des 后的约数名词须加复数 -s：des milliers de"
+          ],
+          [
+            "des milliers",
+            "约数名词 des milliers 后接名词须加介词 de，不能漏掉 de"
+          ]
+        ],
+        "z": "每年夏天，成千上万名游客徒步游览布列塔尼的海岸步道。",
+        "y": "泛指「成千上万 / 数以百万计」用约数名词 des milliers de / des millions de + 复数名词。",
+        "g": "prop-million-vs-mille"
+      },
+      {
+        "s": "Le rapport indique que cette ligne transporte [10 000] voyageurs par jour ouvrable.",
+        "x": [
+          [
+            "10,000",
+            "法语中逗号是小数点，10,000 会被读作小数 10.000，千位分隔须用空格"
+          ],
+          [
+            "10.000",
+            "法语标准排版中千位不用圆点分隔，而用空格写作 10 000"
+          ]
+        ],
+        "z": "报告显示这条线路每个工作日运送一万名乘客。",
+        "y": "法语标准数字排版中千位用空格分隔：10 000。",
+        "g": "prop-decimals-format"
+      },
+      {
+        "s": "Le taux de réussite à l'examen [est de] 84 % cette année dans l'académie.",
+        "x": [
+          [
+            "est",
+            "用 être 作系动词报出比例或具体数值时，表语数值前须加介词 de：est de 84 %"
+          ],
+          [
+            "est en",
+            "en 用于趋势短语 être en hausse / en baisse，不用于直接报出具体比率 84 %"
+          ],
+          [
+            "est pour",
+            "表语引出统计数值固定用介词 de，不用 pour"
+          ]
+        ],
+        "z": "今年该学区的考试通过率为 84%。",
+        "y": "用 être 报出具体比例、幅度或数额时须加介词 de：Le taux est de 84 %。",
+        "g": "prop-value-verbs"
+      },
+      {
+        "k": "f",
+        "s": "Selon l'observatoire local, la hausse des loyers {est 5 %} cette année.",
+        "r": [
+          "est de 5 %"
+        ],
+        "z": "根据当地观测站数据，今年房租涨幅为 5%。",
+        "y": "être 作表语引出具体比例或幅度时须加介词 de → 改为 est de 5 %。",
+        "g": "prop-value-verbs"
+      },
+      {
+        "s": "D'après le devis final, le coût total des travaux [s'élève à] quarante mille euros.",
+        "x": [
+          [
+            "s'élève de",
+            "s'élever 表示「总额达到」须配介词 à，不用表示幅度的 de"
+          ],
+          [
+            "s'élève",
+            "s'élever 引出具体总额时为间接及物，不能省略介词 à"
+          ],
+          [
+            "s'élève en",
+            "s'élever 后固定配介词 à，不配 en"
+          ]
+        ],
+        "z": "根据最终报价单，工程总费用达四万欧元。",
+        "y": "表示总额达到某数额用代动词 s'élever à（或 se monter à）+ 数值。",
+        "g": "prop-value-verbs"
+      },
+      {
+        "s": "L'affluence du salon [avoisine] cent mille visiteurs cette année.",
+        "h": "表「接近某数值」",
+        "x": [
+          [
+            "avoisine à",
+            "avoisiner（接近）为直接及物动词，直接接数值，不加介词 à"
+          ],
+          [
+            "avoisine de",
+            "avoisiner 直接接数值宾语，不能加介词 de"
+          ],
+          [
+            "avoisine en",
+            "avoisiner 后不接介词 en，直接带数值宾语"
+          ]
+        ],
+        "z": "今年展会的客流量接近十万人次。",
+        "y": "dépasser、avoisiner、frôler 均直接接数值宾语，不加介词。",
+        "g": "prop-value-verbs"
+      },
+      {
+        "s": "Cette université accueille huit mille étudiants, [dont] mille deux cents étrangers.",
+        "x": [
+          [
+            "que",
+            "从总数中点出其中一部分须用 dont，关系代词 que 不能引出无动词的子集短语"
+          ],
+          [
+            "qui",
+            "qui 在从句中作主语且须接动词，不能用来引出总数中的一部分"
+          ],
+          [
+            "où",
+            "où 表示地点或时间，不能表示「其中包括」"
+          ]
+        ],
+        "z": "这所大学接纳八千名学生，其中包括一千二百名外国学生。",
+        "y": "从总数中引出其中一部分用 dont + 名词短语：dont mille deux cents étrangers。",
+        "g": "prop-value-verbs"
+      },
+      {
+        "k": "f",
+        "s": "Le {chiffre} d'affaires de la coopérative progresse, mais le nombre de commandes reste stable.",
+        "r": [],
+        "z": "合作社的营业额在增长，但订单数量保持稳定。",
+        "y": "le chiffre（统计数字、数额，如 le chiffre d'affaires）与 le nombre（可数事物的数量，如 le nombre de commandes）分工明确，原句正确。",
+        "g": "prop-value-verbs"
+      },
+      {
+        "s": "Ce nouveau train est [deux fois plus] rapide que l'ancien modèle.",
+        "x": [
+          [
+            "deux fois de plus",
+            "deux fois de plus 不能放在形容词 rapide 前构成倍数比较"
+          ],
+          [
+            "deux fois plus de",
+            "rapide 是形容词而非名词，fois plus 后直接接形容词，不加 de"
+          ],
+          [
+            "le deux fois plus",
+            "比较级结构 est … que 中不加定冠词 le"
+          ]
+        ],
+        "z": "这款新列车的速度是旧型号的两倍。",
+        "y": "倍数比较接形容词或副词用「数字 + fois plus / moins + 形容词 / 副词 + que」。",
+        "g": "prop-multiples"
+      },
+      {
+        "s": "En dix ans, la commune a [multiplié par] deux le nombre de bornes de recharge.",
+        "x": [
+          [
+            "multiplié de",
+            "multiplier / diviser 后引出乘数或除数固定用介词 par，不用 de"
+          ],
+          [
+            "multiplié à",
+            "multiplier 后固定配介词 par（乘以），不配 à"
+          ],
+          [
+            "multiplié en",
+            "表示「翻倍、乘以二」须用 multiplier par deux，不用 en"
+          ]
+        ],
+        "z": "十年来，该市镇将充电桩数量增加了一倍。",
+        "y": "multiplier（乘以）和 diviser（除以）后固定配介词 par：multiplier par deux。",
+        "g": "prop-multiples"
+      },
+      {
+        "s": "Cette année, l'association reçoit [trois fois plus de] dossiers que lors de la première édition.",
+        "x": [
+          [
+            "trois fois plus",
+            "dossiers 是名词，fois plus 修饰名词时须加介词 de：trois fois plus de dossiers"
+          ],
+          [
+            "trois fois plus des",
+            "数量比较 plus de 后接光杆名词，不用缩合冠词 des"
+          ],
+          [
+            "trois fois de plus",
+            "比较名词数量须把 de 放在 plus 之后（trois fois plus de），不能写成 fois de plus"
+          ]
+        ],
+        "z": "今年协会收到的申请材料是首届时的三倍。",
+        "y": "fois plus / moins 接形容词不加 de，接名词须加裸 de：trois fois plus de dossiers。",
+        "g": "prop-multiples"
+      },
+      {
+        "s": "Le taux de recyclage est passé de 20 % à 25 % : en écart absolu, il a augmenté de [5 points].",
+        "x": [
+          [
+            "5 %",
+            "从 20 % 升至 25 %，相对增幅为 25 % 而非 5 %；两者直接相减的绝对差值须用 5 points"
+          ],
+          [
+            "25 points",
+            "25 % 减 20 % 的绝对差值为 5 个百分点，不是 25 个百分点"
+          ],
+          [
+            "20 points",
+            "20 % 是起始基数，上升的绝对差值是 25 − 20 = 5 points"
+          ]
+        ],
+        "z": "回收率从 20% 升至 25%：按绝对差值计算，上升了 5 个百分点。",
+        "y": "两个百分率直接相减的绝对差值用 points（25 % − 20 % = 5 points）。",
+        "g": "prop-points-vs-pct"
+      },
+      {
+        "s": "Le taux d'équipement est passé de 20 % à 25 % : rapportée au niveau de départ, la hausse relative est de [25 %].",
+        "x": [
+          [
+            "5 %",
+            "5 是绝对差值（5 points），以起点 20 % 为基数计算的相对增幅为 5 ÷ 20 = 25 %"
+          ],
+          [
+            "25 points",
+            "上升 25 个百分点会从 20 % 升至 45 %，此处所求的是相对增幅 25 %"
+          ],
+          [
+            "5 points",
+            "句中明确问的是以起点为基数的相对增幅（hausse relative），须用 25 % 而非绝对差值 5 points"
+          ]
+        ],
+        "z": "配备率从 20% 升至 25%：按起始水平计算，相对增幅为 25%。",
+        "y": "以起点 20 % 为基数计算相对变化比例：5 ÷ 20 = 25 %（不同于绝对差值 5 points）。",
+        "g": "prop-points-vs-pct"
+      },
+      {
+        "s": "L'association a planté [trois cents] arbres le long du canal.",
+        "x": [
+          [
+            "trois cent",
+            "cent 被前面的 trois 相乘且后面没有紧跟其他数词时，须加复数 -s：trois cents"
+          ],
+          [
+            "trois-cent",
+            "即使按 1990 年正字法加连字符，相乘且居末的 cent 仍须加 -s（trois-cents）"
+          ],
+          [
+            "trois cents de",
+            "cent 是数词而非名词，直接接名词 arbres 时不加介词 de"
+          ]
+        ],
+        "z": "协会沿着运河种植了三百棵树。",
+        "y": "vingt 和 cent 在被前面数词相乘且居末时加复数 -s：trois cents arbres。",
+        "g": "prop-vingt-cent-s"
+      },
+      {
+        "s": "Pour vérifier cette citation, ouvrez le manuel à la page [quatre-vingt].",
+        "x": [
+          [
+            "quatre-vingts",
+            "此处表示序数「第八十页」，vingt 用作序数时不加复数 -s"
+          ],
+          [
+            "quatre-vingt-s",
+            "vingt 词尾不能通过连字符加 -s，且此处作序数不加 -s"
+          ],
+          [
+            "quatre-vingts de",
+            "page 后直接接不加 -s 的序数词 quatre-vingt，既不加 -s 也不加 de"
+          ]
+        ],
+        "z": "要核对这段引文，请把教材翻到第八十页。",
+        "y": "vingt 和 cent 用作序数（页码、年份、编号）时不加复数 -s：page quatre-vingt。",
+        "g": "prop-vingt-cent-s"
+      },
+      {
+        "k": "f",
+        "s": "Selon les rectifications de 1990, le musée conserve {trois-cent-cinquante} gravures anciennes.",
+        "r": [],
+        "z": "按照 1990 年正字法规范，这座博物馆收藏了三百五十幅古版画。",
+        "y": "1990 年正字法允许复合数词各部分之间统一加连字符（trois-cent-cinquante），与传统写法均接受，原句正确。",
+        "g": "prop-vingt-cent-s"
+      }
     ]
   }
 }

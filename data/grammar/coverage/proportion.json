@@ -1,0 +1,1490 @@
+{
+  "point": "proportion",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "la moitié、un tiers、un quart" },
+    { "id": "F-02", "by": "fable", "text": "un cinquième、deux dixièmes：五分之一起用序数词" },
+    { "id": "F-03", "by": "fable", "text": "分数、百分比后接 de + 限定词：20 % des Français" },
+    { "id": "F-04", "by": "fable", "text": "pour cent 分写、不加 -s；数字与 % 间留空格" },
+    { "id": "F-05", "by": "fable", "text": "✗ dix pour cents → dix pour cent" },
+    { "id": "F-06", "by": "fable", "text": "un Français sur trois：… sur … 表比例" },
+    { "id": "F-07", "by": "fable", "text": "名词用 le pourcentage，不说 le pour cent" },
+    { "id": "F-08", "by": "fable", "text": "environ、à peu près、presque + 数字，不加 de" },
+    { "id": "F-09", "by": "fable", "text": "✗ Environ de trente personnes" },
+    { "id": "F-10", "by": "fable", "text": "près de、plus de、moins de + 数字" },
+    { "id": "F-11", "by": "fable", "text": "✗ plus que cent personnes → plus de cent" },
+    { "id": "F-12", "by": "fable", "text": "une dizaine、centaine、millier + de" },
+    { "id": "F-13", "by": "fable", "text": "une douzaine 可精确可约数" },
+    { "id": "F-14", "by": "fable", "text": "quelque + 数字（书面，不变）= environ" },
+    { "id": "F-15", "by": "fable", "text": "la plupart、复数分数、deux … sur … → 复数动词" },
+    { "id": "F-16", "by": "fable", "text": "✗ La plupart des étudiants travaille" },
+    { "id": "F-17", "by": "fable", "text": "un … sur …、单数分数 + 单数名词 → 单数动词" },
+    { "id": "F-18", "by": "fable", "text": "✗ Un Français sur trois partent → part" },
+    { "id": "F-19", "by": "fable", "text": "la moitié / 10 % + des + 复数：单复数皆可" },
+    { "id": "F-20", "by": "fable", "text": "le nombre de + 复数名词 → 单数动词" },
+    { "id": "F-21", "by": "fable", "text": "✗ Le nombre de chômeurs augmentent" },
+    { "id": "F-22", "by": "fable", "text": "une dizaine / un grand nombre de：多复数" },
+    { "id": "F-23", "by": "fable", "text": "plus d'un + 单数动词" },
+    { "id": "F-24", "by": "fable", "text": "幅度用 de：augmenter / baisser de 10 %" },
+    { "id": "F-25", "by": "fable", "text": "✗ a augmenté à 5 %（涨了 5%）→ de 5 %" },
+    { "id": "F-26", "by": "fable", "text": "终点用 à：passer de A à B、monter à" },
+    { "id": "F-27", "by": "fable", "text": "名词同理：une hausse de 5 %、une baisse de" },
+    { "id": "F-28", "by": "fable", "text": "être en hausse / en baisse 表趋势" },
+    { "id": "F-29", "by": "fable", "text": "atteindre、représenter 直接接数值" },
+    { "id": "F-30", "by": "fable", "text": "doubler、tripler 可不带宾语" },
+    { "id": "F-31", "by": "fable", "text": "数值表语用 être de：Le taux est de 7 %" },
+    { "id": "F-32", "by": "fable", "text": "✗ La hausse est 5 % → est de 5 %" },
+    { "id": "F-33", "by": "fable", "text": "s'élever à、se monter à + 数值" },
+    { "id": "F-34", "by": "fable", "text": "dépasser、avoisiner、frôler 直接接数值" },
+    { "id": "F-35", "by": "fable", "text": "deux fois plus (de) … que、trois fois" },
+    { "id": "F-36", "by": "fable", "text": "le double / triple de；multiplier par" },
+    { "id": "F-37", "by": "fable", "text": "la plupart + de + 限定词：des gens" },
+    { "id": "F-38", "by": "fable", "text": "✗ La plupart de gens" },
+    { "id": "F-39", "by": "fable", "text": "la plupart du temps / de la population" },
+    { "id": "F-40", "by": "fable", "text": "la plupart 单用作主语 → 复数动词" },
+    { "id": "F-41", "by": "fable", "text": "代词前用 d'entre：la plupart d'entre eux" },
+    { "id": "F-42", "by": "fable", "text": "✗ la plupart d'eux" },
+    { "id": "F-43", "by": "fable", "text": "beaucoup d'entre nous：动词用第三人称更自然" },
+    { "id": "F-44", "by": "fable", "text": "million、milliard 是名词：加 -s，接名词加 de" },
+    { "id": "F-45", "by": "fable", "text": "✗ deux millions habitants" },
+    { "id": "F-46", "by": "fable", "text": "mille 不变、不加 de" },
+    { "id": "F-47", "by": "fable", "text": "✗ deux milles euros → deux mille euros" },
+    { "id": "F-48", "by": "fable", "text": "后有数词不加 de：deux millions cinq cent" },
+    { "id": "F-49", "by": "fable", "text": "des milliers de、des millions de：约数名词" },
+    { "id": "F-50", "by": "fable", "text": "小数用逗号：1,5 %" },
+    { "id": "F-51", "by": "fable", "text": "✗ 3.5 % → 3,5 %" },
+    { "id": "F-52", "by": "fable", "text": "千位用空格：10 000" },
+    { "id": "F-53", "by": "fable", "text": "小于 2 用单数：1,5 million、1,8 degré" },
+    { "id": "F-54", "by": "fable", "text": "dont / parmi 引出其中一部分：dont 300 étudiants" },
+    { "id": "F-55", "by": "fable", "text": "百分点 points 与百分比 % 的区别" },
+    { "id": "F-56", "by": "fable", "text": "quatre-vingts、trois cents：相乘居末加 -s" },
+    { "id": "F-57", "by": "fable", "text": "后接数词或表序数不加 -s：page quatre-vingt" },
+    { "id": "F-58", "by": "fable", "text": "1990 正字法：复合数词可全加连字符" },
+    { "id": "F-59", "by": "fable", "text": "升降动词轻重：chuter、bondir、grimper" },
+    { "id": "A-01", "by": "astra", "text": "报告比例变化须区分基数与百分点" },
+    { "id": "A-02", "by": "astra", "text": "moins de deux 与 plus d'un 的常规配合不同" },
+    { "id": "A-03", "by": "astra", "text": "la plupart du temps 作状语时不支配动词" },
+    { "id": "A-04", "by": "astra", "text": "百分比的分母须由限定词或语境明确" },
+    { "id": "O-01", "by": "opus", "text": "une demi-heure / la moitié du temps" },
+    { "id": "O-02", "by": "opus", "text": "fois plus + 形容词；fois plus de + 名词" },
+    { "id": "O-03", "by": "opus", "text": "plus de la moitié：de 后保留 la" },
+    { "id": "O-04", "by": "opus", "text": "la majorité de + 复数：动词单复两可" },
+    { "id": "O-05", "by": "opus", "text": "le chiffre（统计数字）/ le nombre（数量）" },
+    { "id": "O-06", "by": "opus", "text": "1,5 million 用单数；单位名词用法有分歧" }
+  ],
+  "items": [
+    {
+      "id": "prop-fractions-pct-common",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "二分之一、三分之一、四分之一、四分之三有专用分数名词：la moitié、un tiers、un quart、les trois quarts。",
+      "cue": "常用分数有专用名词",
+      "examples": [
+        "Les trois quarts {p:du} budget sont consacrés à l'éducation, et un cinquième {p:de} la surface reste libre."
+      ],
+      "drills": [
+        { "s": "Les trois quarts du budget sont consacrés à l'éducation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "prop-fractions-pct-ordinals",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "五分之一及以上用阳性序数词表示分数（un cinquième、deux dixièmes）。",
+      "cue": "五分之一及以上用阳性序数词",
+      "examples": [
+        "Les trois quarts {p:du} budget sont consacrés à l'éducation, et un cinquième {p:de} la surface reste libre."
+      ],
+      "drills": [
+        { "s": "À peine un cinquième de la superficie du parc reste accessible en hiver." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "prop-fractions-pct-de-det",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "分数和百分比后接表示分母的整体名词时须用 de + 限定词（20 % des Français），明确参照总体。",
+      "cue": "分数和百分比后接表示分母的整体名词时须用",
+      "examples": [
+        "Un Français {p:sur} trois part à l'étranger, et vingt {a:pour cent} des commerces représentent 8 % {p:du} PIB."
+      ],
+      "drills": [
+        { "s": "Dans cette enquête, 20 % des Français déclarent lire au moins un livre par mois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-03", "A-04"]
+    },
+    {
+      "id": "prop-fractions-pct-pour-cent",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "百分比写作数字加空格再加 %（10 %），拼写为分开且不加 -s 的两个词 pour cent。",
+      "cue": "百分比写数字加空格再加 %",
+      "examples": [
+        "Un Français {p:sur} trois part à l'étranger, et vingt {a:pour cent} des commerces représentent 8 % {p:du} PIB."
+      ],
+      "drills": [
+        { "s": "Au cours de la dernière décennie, vingt pour cent des commerces de centre-ville ont changé d'activité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "prop-fractions-pct-pour-cents-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "把 pour cent 加上复数 -s（dix pour cents）是错误的，应写作 dix pour cent。",
+      "cue": "pour cent 分开写成两个词且词尾不加 -s",
+      "examples": [
+        "Un Français {p:sur} trois part à l'étranger, et vingt {a:pour cent} des commerces représentent 8 % {p:du} PIB."
+      ],
+      "wrong": [
+        "Dix pour cents des répondants ont refusé de répondre."
+      ],
+      "drills": [
+        { "s": "Dix pour cents des répondants ont refusé de répondre à la dernière question." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "prop-fractions-pct-sur",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "表达「每……中有……」用「un / deux … + 名词 + sur + 数字」（un Français sur trois）。",
+      "cue": "「每……中有……」用 un / deux …",
+      "examples": [
+        "Un Français {p:sur} trois part à l'étranger, et vingt {a:pour cent} des commerces représentent 8 % {p:du} PIB."
+      ],
+      "drills": [
+        { "s": "D'après ce sondage, un Français sur trois déclare faire du sport au moins deux fois par semaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "prop-fractions-pct-pourcentage",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "表达「百分比、百分率」这个名词用 le pourcentage。",
+      "cue": "表达「百分比、百分率」这一名词用阳性名词",
+      "examples": [
+        "Le {a:pourcentage} d'abstention a reculé lors de ce scrutin."
+      ],
+      "drills": [
+        { "s": "Le pourcentage d'abstention a reculé par rapport au scrutin précédent." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "prop-fractions-pct-demi-vs-moitie",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "prop-fractions-pct",
+      "claim": "区分前缀 demi（une demi-heure）与名词 la moitié（la moitié du temps）。",
+      "cue": "注意区分前缀 demi（une demi-heure）与名词 la moitié",
+      "examples": [
+        "Il passe {a:la moitié} du trajet à lire, soit une {a:demi}-heure par matin."
+      ],
+      "drills": [
+        { "s": "Pour préparer ce rapport, elle a travaillé pendant une demi-heure avant la réunion." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分数、百分比与 un … sur …", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分数、百分比与 un … sur …", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "prop-approx-no-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-approx-words",
+      "claim": "environ、à peu près、presque 直接放在数字前，不加 de。",
+      "cue": "environ、à peu près、presque 后不加 de",
+      "examples": [
+        "L'exposition attire environ quatre mille visiteurs, et près {p:de} 80 % des déchets sont recyclés."
+      ],
+      "drills": [
+        { "s": "L'exposition temporaire a attiré environ quatre mille visiteurs dès son premier week-end." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "prop-approx-environ-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-approx-words",
+      "claim": "在 environ 后多加 de（Environ de trente personnes）是错误的，应直接写 Environ trente personnes。",
+      "cue": "environ、à peu près、presque 修饰数字时直接放在数字前",
+      "examples": [
+        "L'exposition attire environ quatre mille visiteurs, et près {p:de} 80 % des déchets sont recyclés."
+      ],
+      "wrong": [
+        "Environ de trente personnes assistent à la conférence."
+      ],
+      "drills": [
+        { "s": "Cette petite maison d'édition publie environ de trente titres par an." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "prop-approx-pres-plus-moins-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-approx-words",
+      "claim": "数字前用 près de、plus de、moins de 表示接近、多于或少于。",
+      "cue": "près de、plus de、moins de 自带介词",
+      "examples": [
+        "L'exposition attire environ quatre mille visiteurs, et près {p:de} 80 % des déchets sont recyclés.",
+        "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures."
+      ],
+      "drills": [
+        { "s": "L'incendie de forêt a détruit plus de trois cents hectares de pins dans le sud du département." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "prop-approx-plus-que-num-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-approx-words",
+      "claim": "在数字前写 plus que（plus que cent personnes）是错误的，应写 plus de cent。",
+      "cue": "数字前表示「多于 / 少于」固定用 plus de / moins de",
+      "examples": [
+        "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures."
+      ],
+      "wrong": [
+        "Plus que cent personnes ont signé cette pétition."
+      ],
+      "drills": [
+        { "s": "Plus que cent personnes ont signé cette pétition en une matinée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "prop-approx-collective-nouns",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-approx-words",
+      "claim": "集合约数名词 une dizaine、une centaine、un millier 后接裸 de + 复数名词。",
+      "cue": "集合约数名词 une dizaine",
+      "examples": [
+        "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures."
+      ],
+      "drills": [
+        { "s": "La rénovation complète de la toiture nécessitera une dizaine de semaines de travaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "prop-approx-douzaine",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "prop-approx-words",
+      "claim": "une douzaine 既可精确指十二个（一打），也可泛指大约十来个。",
+      "cue": "une douzaine 既可精确表示十二个「一打」也可泛指大约十来个",
+      "examples": [
+        "Il a acheté une {a:douzaine} d'œufs au marché, et invité une {a:douzaine} d'amis à dîner."
+      ],
+      "drills": [
+        { "s": "Pour le dîner, nous avons acheté une douzaine d'huîtres et invité une douzaine d'amis." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "prop-approx-quelque-num",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-approx-words",
+      "claim": "书面语里不变副词 quelque + 数字表示「大约」，相当于 environ。",
+      "cue": "书面语还常见不变副词 quelque + 数字表「大约」",
+      "examples": [
+        "Cet immeuble a été rénové il y a {a:quelque} vingt ans."
+      ],
+      "drills": [
+        { "s": "Cet observatoire a été fondé il y a quelque quarante ans dans les Alpes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "prop-approx-plus-de-la-moitie",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-approx-words",
+      "claim": "plus de / moins de / près de 后接分数名词 la moitié 时，de 后保留定冠词 la（plus de la moitié）。",
+      "cue": "后接带定冠词的分数名词时保留定冠词",
+      "examples": [
+        "Plus {p:de la} moitié des inscrits ont déjà confirmé leur venue."
+      ],
+      "drills": [
+        { "s": "Au cours du trimestre, plus de la moitié des demandes ont été traitées en ligne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "约数副词与集合约数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "约数副词与集合约数名词", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "prop-verb-agree-plural-mandatory",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-verb-agree",
+      "claim": "la plupart（单用或接复数名词）、复数分数以及 deux / trois … sur … 作主语时，动词用复数。",
+      "cue": "复数分数（les trois quarts / les deux tiers",
+      "examples": [
+        "Un Français {p:sur} trois {v:part} en vacances, mais deux salariés {p:sur} trois {v:travaillent} le samedi.",
+        "La plupart des étudiants {v:travaillent} l'été, tandis que le nombre de chômeurs {v:diminue}."
+      ],
+      "drills": [
+        { "s": "La plupart des étudiants travaillent pendant l'été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "prop-verb-agree-plupart-sg-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-verb-agree",
+      "claim": "把 la plupart des + 复数名词错配单数动词（La plupart des étudiants travaille）是错误的，应配复数 travaillent。",
+      "cue": "la plupart des + 复数名词作主语时，动词须用第三人称复数",
+      "examples": [
+        "La plupart des étudiants {v:travaillent} l'été, tandis que le nombre de chômeurs {v:diminue}."
+      ],
+      "wrong": [
+        "La plupart des étudiants travaille pendant l'été."
+      ],
+      "drills": [
+        { "s": "Dans cette enquête nationale, la plupart des personnes interrogées pense que le pouvoir d'achat va stagner." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "prop-verb-agree-sg-fraction",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-verb-agree",
+      "claim": "单数分数 + 单数名词（un quart du budget）作主语时，动词用单数。",
+      "cue": "单数分数或 la plupart 接单数不可数 / 集体名词",
+      "examples": [
+        "Un quart du budget {v:est consacré} aux écoles, tandis que les trois quarts du budget {v:sont consacrés} aux transports."
+      ],
+      "drills": [
+        { "s": "Cette année, un quart du budget est consacré à la rénovation énergétique des écoles." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "prop-verb-agree-un-sur-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "prop-verb-agree",
+      "claim": "un … sur … 作主语时动词用单数更稳妥，复数也见。",
+      "cue": "动词用单数更稳妥（复数用法也见得到）",
+      "examples": [
+        "Un Français {p:sur} trois {v:part} en vacances, mais deux salariés {p:sur} trois {v:travaillent} le samedi."
+      ],
+      "drills": [
+        { "s": "D'après cette enquête sur le télétravail, un salarié sur quatre souhaite conserver au moins deux jours à distance par semaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-17", "F-18"]
+    },
+    {
+      "id": "prop-verb-agree-half-pct-flex",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-verb-agree",
+      "claim": "la moitié / 10 % + des + 复数名词作主语时，动词单复数皆可。",
+      "cue": "或百分比（10 %）+ des + 复数名词单复数皆可",
+      "examples": [
+        "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin."
+      ],
+      "drills": [
+        { "s": "Selon les derniers relevés, 10 % des logements restent vacants dans le centre ancien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "prop-verb-agree-le-nombre-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "prop-verb-agree",
+      "claim": "le nombre de + 复数名词的核心是单数 le nombre，动词用单数。",
+      "cue": "带定冠词的 le nombre de + 复数名词",
+      "examples": [
+        "La plupart des étudiants {v:travaillent} l'été, tandis que le nombre de chômeurs {v:diminue}."
+      ],
+      "drills": [
+        { "s": "Depuis deux ans, le nombre de candidats inscrits augmente régulièrement dans cette filière." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "prop-verb-agree-le-nombre-pl-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-verb-agree",
+      "claim": "把 le nombre de + 复数名词误配复数动词（Le nombre de chômeurs augmentent）是错误的，应配单数 augmente。",
+      "cue": "le nombre de + 复数名词的语法核心是带定冠词的单数名词",
+      "examples": [
+        "La plupart des étudiants {v:travaillent} l'été, tandis que le nombre de chômeurs {v:diminue}."
+      ],
+      "wrong": [
+        "Le nombre de chômeurs augmentent depuis trois mois."
+      ],
+      "drills": [
+        { "s": "Malgré les aides locales, le nombre de demandeurs d'emploi augmentent encore cet hiver." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "prop-verb-agree-dizaine-grand-nombre",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-verb-agree",
+      "claim": "une dizaine de、un grand nombre de + 复数名词作主语时，动词多用复数。",
+      "cue": "une dizaine de、un grand nombre de + 复数名词",
+      "examples": [
+        "Une dizaine de chercheurs {v:participent} au séminaire, et un grand nombre de lecteurs {v:soutiennent} la revue."
+      ],
+      "drills": [
+        { "s": "Chaque année, un grand nombre de bénévoles participent à la collecte alimentaire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "prop-verb-agree-plus-dun-moins-deux",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "prop-verb-agree",
+      "claim": "习惯上 plus d'un + 单数名词常规配单数动词，而 moins de deux + 复数名词常规配复数动词。",
+      "cue": "plus d'un + 单数名词常规配单数动词",
+      "examples": [
+        "Plus d'un candidat {v:a réussi} l'épreuve, et moins de deux semaines {v:ont suffi} pour conclure."
+      ],
+      "drills": [
+        { "s": "Dans cette promotion, plus d'un étudiant a obtenu une bourse, et moins de deux mois ont suffi pour monter le dossier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-02"]
+    },
+    {
+      "id": "prop-verb-agree-majorite-flex",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-verb-agree",
+      "claim": "la majorité des + 复数名词作主语时，动词单复数两可。",
+      "cue": "la majorité / 10 % + des + 复数",
+      "examples": [
+        "La majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place."
+      ],
+      "drills": [
+        { "s": "Lors du dernier scrutin, la majorité des électeurs inscrits ont voté dès la matinée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "prop-change-amplitude-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "表示增减幅度（增加了 / 下降了多少）用介词 de（augmenter / baisser de 10 %）。",
+      "cue": "表示增减幅度（增加了 / 下降了多少）用",
+      "examples": [
+        "Le prix est passé {p:de} 1 euro {p:à} 1,20 euro : il a augmenté {p:de} 20 %."
+      ],
+      "drills": [
+        { "s": "En cinq ans, le budget annuel de la médiathèque a augmenté de 20 %, passant de 500 000 à 600 000 euros." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "prop-change-augmenter-a-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "表增幅时写 a augmenté à 5 %（规范法语不用 augmenter à）是错误的，表增幅应用 de 5 %。",
+      "cue": "augmenter 后用 de 引出增幅",
+      "examples": [
+        "Le prix est passé {p:de} 1 euro {p:à} 1,20 euro : il a augmenté {p:de} 20 %."
+      ],
+      "wrong": [
+        "Le loyer a augmenté à 5 % cette année.",
+        "augmenter à"
+      ],
+      "drills": [
+        { "s": "Le loyer mensuel est passé de 800 à 880 euros, ce qui signifie qu'il a augmenté à 10 %." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "prop-change-endpoint-a",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "表示变化后的终点数值用介词 à（passer de A à B、monter à、être porté à）。",
+      "cue": "表示变化后的终点数值用",
+      "examples": [
+        "Le chômage a baissé {p:de} 2 points et est descendu {p:à} 7 %."
+      ],
+      "drills": [
+        { "s": "D'abord fixé à 8 %, ce taux de cotisation a pris 2 points en janvier : il est donc monté à 10 %." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "prop-change-noun-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "增减名词同样用 de 引出幅度：une hausse de 5 %、une baisse de 2 points。",
+      "cue": "名词 une hausse / baisse / augmentation",
+      "examples": [
+        "Le rapport relève une hausse {p:de} 5 % des loyers et une baisse {p:de} 2 points du chômage."
+      ],
+      "drills": [
+        { "s": "Le rapport annuel constate une baisse de 3 points du taux de chômage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "prop-change-en-hausse-baisse",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "用 être en hausse / en baisse 表示上升或下降的趋势状态。",
+      "cue": "表示趋势状态用 être",
+      "examples": [
+        "Les ventes sont {p:en} hausse, le nombre d'abonnés {v:atteint} trois millions et le réseau a {v:triplé}."
+      ],
+      "drills": [
+        { "s": "Ce trimestre, les ventes de véhicules électriques sont en hausse de 18 % par rapport à l'an dernier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "prop-change-atteindre-representer",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "atteindre 和 représenter 为直接及物动词，直接接数值，不加介词。",
+      "cue": "为直接及物动词不加介词",
+      "examples": [
+        "Les ventes sont {p:en} hausse, le nombre d'abonnés {v:atteint} trois millions et le réseau a {v:triplé}."
+      ],
+      "drills": [
+        { "s": "En 2024, le nombre d'abonnés à cette plateforme a atteint trois millions." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "prop-change-doubler-tripler",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-change-de-a",
+      "claim": "doubler、tripler 可作不及物动词单独表示翻倍或增至三倍。",
+      "cue": "doubler / tripler 可作不及物动词",
+      "examples": [
+        "Les ventes sont {p:en} hausse, le nombre d'abonnés {v:atteint} trois millions et le réseau a {v:triplé}."
+      ],
+      "drills": [
+        { "s": "En dix ans, la longueur du réseau cyclable est passée de 100 à 300 kilomètres : elle a exactement triplé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "prop-change-intensity-verbs",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-change-de-a",
+      "claim": "图表和新闻语体常用 stagner、grimper、bondir、chuter 区分升降的强弱轻重。",
+      "cue": "按幅度轻重选用不同动词",
+      "examples": [
+        "Les prix ont {v:grimpé} puis {v:bondi} au printemps, avant de {v:stagner} et de {v:chuter} en automne."
+      ],
+      "drills": [
+        { "s": "Après une crise brutale du secteur, les commandes ont chuté de 40 % en un seul trimestre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "增减幅度用 de，变化终点用 à", "status": "unchecked" }
+      ],
+      "from": ["F-59"]
+    },
+    {
+      "id": "prop-plupart-de-det-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-plupart-det",
+      "claim": "la plupart 后接名词须用「de + 限定词」（la plupart des gens、la plupart de mes amis）。",
+      "cue": "la plupart（大多数）后接名词时必须用",
+      "examples": [
+        "La plupart {p:des} riverains et la plupart {p:de} mes collègues soutiennent ce projet."
+      ],
+      "drills": [
+        { "s": "La plupart des riverains du quartier soutiennent la création de cette zone piétonne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-37"],
+      "cross": {
+        "topic": "plupart-de-det",
+        "owner": { "point": "proportion", "rule": "prop-plupart-det" },
+        "peers": [{ "point": "partitif", "rule": "bien-plupart-keep" }]
+      }
+    },
+    {
+      "id": "prop-plupart-bare-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-plupart-det",
+      "claim": "在 la plupart 后省略限定词直接写 La plupart de gens 是错误的，应写 La plupart des gens。",
+      "cue": "la plupart 后接名词必须用「de + 限定词」",
+      "examples": [
+        "La plupart {p:des} riverains et la plupart {p:de} mes collègues soutiennent ce projet."
+      ],
+      "wrong": [
+        "La plupart de gens préfèrent la mer."
+      ],
+      "drills": [
+        { "s": "Dans cette enquête, la plupart de gens estiment que les transports publics devraient être gratuits." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "prop-plupart-sg-collective",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "prop-plupart-det",
+      "claim": "la plupart de + 单数集合名词相对少见，作主语时动词用单数。",
+      "cue": "la plupart 后接单数集合名词",
+      "examples": [
+        "La plupart {p:du} temps, je déjeune au bureau, et la plupart {p:du} public applaudit."
+      ],
+      "drills": [
+        { "s": "À l'issue du concert, la plupart du public a applaudi longuement l'orchestre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "prop-plupart-du-temps-adverbial",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "prop-plupart-det",
+      "claim": "la plupart du temps 是时间状语，不决定句中动词的单复数。",
+      "cue": "在句中作时间状语（「大部分时候」），不是主语",
+      "examples": [
+        "La plupart {p:du} temps, les trains {v:circulent} à l'heure sur cette ligne."
+      ],
+      "drills": [
+        { "s": "La plupart du temps, nos clients préfèrent recevoir leur facture par courriel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-39", "A-03"]
+    },
+    {
+      "id": "prop-plupart-standalone",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-plupart-det",
+      "claim": "la plupart 单独作主语时，动词用第三人称复数。",
+      "cue": "la plupart 单独作主语时动词也用复数",
+      "examples": [
+        "J'ai interrogé vingt collègues : la plupart {v:soutiennent} cette proposition."
+      ],
+      "drills": [
+        { "s": "Nous avons sondé quarante habitants ; la plupart souhaitent davantage de pistes cyclables." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "prop-plupart-dentre-pron",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-plupart-det",
+      "claim": "la plupart 接重读人称代词（nous、vous、eux、elles）时须用 d'entre（la plupart d'entre eux）。",
+      "cue": "接重读人称代词（nous、vous、eux、elles）时须用",
+      "examples": [
+        "La plupart {p:d'entre} eux habitent près du campus."
+      ],
+      "drills": [
+        { "s": "Parmi les candidats reçus, la plupart d'entre eux maîtrisent déjà deux langues étrangères." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "prop-plupart-deux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-plupart-det",
+      "claim": "写 la plupart d'eux 是错误的，重读人称代词前须用 d'entre（la plupart d'entre eux）。",
+      "cue": "不能只用 de，必须用 d'entre",
+      "examples": [
+        "La plupart {p:d'entre} eux habitent près du campus."
+      ],
+      "wrong": [
+        "La plupart d'eux ont déjà confirmé leur présence."
+      ],
+      "drills": [
+        { "s": "Sur les vingt invités, la plupart d'eux ont déjà confirmé leur présence." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "prop-plupart-dentre-nous-verb",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "prop-plupart-det",
+      "claim": "beaucoup d'entre nous 等作主语时，动词用第三人称复数更自然，第一人称复数也见。",
+      "cue": "动词用第三人称复数更自然（第一人称复数也见得到）",
+      "examples": [
+        "Beaucoup {p:d'entre} nous {v:préfèrent} le train à l'avion pour les trajets courts."
+      ],
+      "drills": [
+        { "s": "En été, beaucoup d'entre nous préfèrent voyager en train plutôt qu'en avion." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart 必接 de + 限定词", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "prop-million-noun-s-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-million-vs-mille",
+      "claim": "million、milliard 是名词，数量大于等于 2 加复数 -s，直接接名词须加 de / d'。",
+      "cue": "million 和 milliard 是阳性名词",
+      "examples": [
+        "Cette agglomération regroupe un million {p:d'}habitants et accueille deux millions {p:de} touristes."
+      ],
+      "drills": [
+        { "s": "Ce pays accueille deux millions de touristes par an." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" }
+      ],
+      "from": ["F-44"],
+      "cross": {
+        "topic": "million-milliard-de",
+        "owner": { "point": "nombres-temps", "rule": "nt-million-milliard" },
+        "peers": [{ "point": "proportion", "rule": "prop-million-vs-mille" }]
+      }
+    },
+    {
+      "id": "prop-million-missing-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-million-vs-mille",
+      "claim": "在 million / milliard 直接接名词时漏掉 de（deux millions habitants）是错误的，应写 deux millions d'habitants。",
+      "cue": "million、milliard 是名词，直接接名词时必须加 de",
+      "examples": [
+        "Cette agglomération regroupe un million {p:d'}habitants et accueille deux millions {p:de} touristes."
+      ],
+      "wrong": [
+        "La ville compte deux millions habitants."
+      ],
+      "drills": [
+        { "s": "Pour rénover le réseau ferroviaire, l'État a débloqué quatre milliards euros sur cinq ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "prop-mille-invar-no-de",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "prop-million-vs-mille",
+      "claim": "数词 mille 词形不变，既不加 -s 也不加 de。",
+      "cue": "数词 mille 既不加 -s 也不加 de",
+      "examples": [
+        "La commune plante deux mille arbres près du stade de cinq mille places."
+      ],
+      "drills": [
+        { "s": "La commune de Saint-Malo a financé la plantation de deux mille arbres le long des boulevards." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "prop-mille-s-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-million-vs-mille",
+      "claim": "给数词 mille 加复数 -s（deux milles euros）是错误的，应写 deux mille euros。",
+      "cue": "mille 作数词时不加复数 -s，也不加介词 de",
+      "examples": [
+        "La commune plante deux mille arbres près du stade de cinq mille places."
+      ],
+      "wrong": [
+        "Cette réparation coûte deux milles euros."
+      ],
+      "drills": [
+        { "s": "La rénovation de la façade coûtera deux milles euros à chaque propriétaire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "prop-million-followed-by-num",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "prop-million-vs-mille",
+      "claim": "million / milliard 后面还紧跟其他数词再接名词时不加 de（deux millions cinq cent mille habitants）。",
+      "cue": "若后面还紧跟其他数词再接名词，则不加 de",
+      "examples": [
+        "Le budget s'élève à deux millions cinq cent mille euros."
+      ],
+      "drills": [
+        { "s": "Le recensement dénombre deux millions cinq cent mille habitants dans cette métropole." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "prop-milliers-millions-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-million-vs-mille",
+      "claim": "泛指「成千上万 / 数以百万计」用约数名词 des milliers de、des millions de + 复数名词。",
+      "cue": "用复数约数名词 des milliers de",
+      "examples": [
+        "Des {a:milliers} {p:de} spectateurs et des {a:millions} {p:de} téléspectateurs suivent la finale."
+      ],
+      "drills": [
+        { "s": "Chaque été, des milliers de visiteurs parcourent les sentiers côtiers de Bretagne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "million 加 de，mille 不变不加 de", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "prop-decimals-comma",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-decimals-format",
+      "claim": "法语小数点写作逗号（1,5 %），不用英文圆点。",
+      "cue": "法语标准排版中小数点写作逗号",
+      "examples": [
+        "La croissance atteint 1,5 % et la plateforme revendique 1,8 million d'auditeurs."
+      ],
+      "drills": [
+        { "s": "Selon les prévisions économiques, la croissance devrait atteindre 1,5 % cette année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "prop-decimals-dot-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-decimals-format",
+      "claim": "按英文习惯把小数点写成圆点（3.5 %）不符合法语标准排版，应写 3,5 %。",
+      "cue": "照英文写了圆点。法语标准排版中小数点写作逗号",
+      "examples": [
+        "La croissance atteint 1,5 % et la plateforme revendique 1,8 million d'auditeurs."
+      ],
+      "wrong": [
+        "Le taux est de 3.5 %."
+      ],
+      "drills": [
+        { "s": "La banque centrale prévoit une inflation ramenée à 2.2 % d'ici la fin de l'exercice." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "prop-decimals-thousands-space",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-decimals-format",
+      "claim": "法语千位用空格分隔（10 000、500 000）。",
+      "cue": "千位用空格分隔",
+      "examples": [
+        "Le prix du ticket passe de 1,70 euro à 1,90 euro pour 500 000 usagers."
+      ],
+      "drills": [
+        { "s": "Le rapport indique que cette ligne transporte 10 000 voyageurs par jour ouvrable." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "prop-decimals-million-sg",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-decimals-format",
+      "claim": "数量小于 2 时，million / milliard 用单数（1,5 million、1,8 million）。",
+      "cue": "小于 2 的小数后 million / milliard 须用单数",
+      "examples": [
+        "La croissance atteint 1,5 % et la plateforme revendique 1,8 million d'auditeurs."
+      ],
+      "drills": [
+        { "s": "Cette région compte 1,5 million d'habitants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" }
+      ],
+      "from": ["F-53", "O-06"]
+    },
+    {
+      "id": "prop-decimals-unit-noun-usage",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "prop-decimals-format",
+      "claim": "单位名词（1,5 litre、1,8 degré、1,90 euro）规范写法用单数，实际使用中复数也常见。",
+      "cue": "规范写法同样用单数，但实际使用中带 -s 的复数也常见",
+      "examples": [
+        "Le prix du ticket passe de 1,70 euro à 1,90 euro pour 500 000 usagers."
+      ],
+      "drills": [
+        { "s": "Le prix du ticket de bus est passé de 1,70 euro à 1,90 euro en début d'année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "小数逗号、千位空格与 1,5 million 的单数", "status": "unchecked" }
+      ],
+      "from": ["F-53", "O-06"]
+    },
+    {
+      "id": "prop-value-verbs-etre-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-value-verbs",
+      "claim": "用 être 作表语引出具体比例或数值时须加介词 de（Le taux est de 7 %）。",
+      "cue": "用 être 作表语引出具体比例或数额时须加介词",
+      "examples": [
+        "Le taux de participation est {p:de} 68 %, et la facture {v:s'élève à} deux mille euros."
+      ],
+      "drills": [
+        { "s": "Le taux de réussite à l'examen est de 84 % cette année dans l'académie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "prop-value-verbs-etre-no-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prop-value-verbs",
+      "claim": "在 être 表语数值前漏掉 de（La hausse est 5 %）是错误的，应写 est de 5 %。",
+      "cue": "表语数值前须加介词 de（être de 5 %），不能漏掉 de",
+      "examples": [
+        "Le taux de participation est {p:de} 68 %, et la facture {v:s'élève à} deux mille euros."
+      ],
+      "wrong": [
+        "La hausse des tarifs est 5 % cette année."
+      ],
+      "drills": [
+        { "s": "Selon l'observatoire local, la hausse des loyers est 5 % cette année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "prop-value-verbs-selever-a",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-value-verbs",
+      "claim": "表示总额达到某数值用 s'élever à 或 se monter à + 数值。",
+      "cue": "表示「总额达到、高达」用代动词",
+      "examples": [
+        "Le taux de participation est {p:de} 68 %, et la facture {v:s'élève à} deux mille euros."
+      ],
+      "drills": [
+        { "s": "D'après le devis final, le coût total des travaux s'élève à quarante mille euros." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "prop-value-verbs-direct-nums",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "prop-value-verbs",
+      "claim": "dépasser、avoisiner、frôler 直接接数值宾语，不加介词。",
+      "cue": "直接接数值的动词",
+      "examples": [
+        "Le budget {v:dépasse} dix millions d'euros, la participation {v:avoisine} les 70 % et le déficit {v:frôle} les 5 %."
+      ],
+      "drills": [
+        { "s": "L'affluence du salon avoisine cent mille visiteurs cette année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "prop-value-verbs-dont-parmi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-value-verbs",
+      "claim": "从总数中点出其中一部分用 dont（dont 300 étudiants）或 parmi。",
+      "cue": "要从总数里进一步点出其中一部分",
+      "examples": [
+        "Le colloque réunit 500 participants, {p:dont} 300 étudiants, et {p:parmi} eux vingt chercheurs étrangers."
+      ],
+      "drills": [
+        { "s": "Cette université accueille huit mille étudiants, dont mille deux cents étrangers." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" }
+      ],
+      "from": ["F-54"]
+    },
+    {
+      "id": "prop-value-verbs-chiffre-nombre",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "prop-value-verbs",
+      "claim": "区分 le chiffre（统计数字、数额）与 le nombre（可数事物的数量）。",
+      "cue": "统计数字、数额，如 le chiffre d'affaires",
+      "examples": [
+        "Le {a:chiffre} d'affaires progresse, tandis que le {a:nombre} de salariés reste stable."
+      ],
+      "drills": [
+        { "s": "Le chiffre d'affaires de la coopérative progresse, mais le nombre de commandes reste stable." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "报数值：être de、s'élever à、dont", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "prop-multiples-fois-plus-moins",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-multiples",
+      "claim": "用 deux fois plus (de) … que、trois fois moins … que 表达倍数比较。",
+      "cue": "用「数字 + fois plus / moins」比较程度或数量时",
+      "examples": [
+        "Ce trajet est deux fois plus {a:rapide} {p:que} l'ancien, et consomme trois fois moins {p:d'}énergie."
+      ],
+      "drills": [
+        { "s": "Ce nouveau train est deux fois plus rapide que l'ancien modèle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "prop-multiples-double-multiplier-par",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-multiples",
+      "claim": "用 le double / le triple de 表示两倍 / 三倍，用 multiplier / diviser par 表示乘以 / 除以。",
+      "cue": "以及运算动词",
+      "examples": [
+        "Le loyer coûte {a:le double} {p:de} celui de 2015, et le nombre d'usagers a été {v:multiplié par} trois."
+      ],
+      "drills": [
+        { "s": "En dix ans, la commune a multiplié par deux le nombre de bornes de recharge." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "prop-multiples-adj-vs-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-multiples",
+      "claim": "fois plus / moins 接形容词或副词直接相连，接名词须加裸 de（fois plus de + 名词）。",
+      "cue": "接形容词或副词直接相连",
+      "examples": [
+        "Nous consacrons deux fois plus {p:de} temps à la lecture {p:que} l'an dernier."
+      ],
+      "drills": [
+        { "s": "Cette année, l'association reçoit trois fois plus de dossiers que lors de la première édition." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "倍数表达（fois plus、le double）", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "prop-points-vs-pct-diff",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-points-vs-pct",
+      "claim": "报告百分率变化时须区分绝对差值（百分点 points）与按起点基数计算的相对变化比例（%）。",
+      "cue": "必须区分绝对差值与相对基数变化",
+      "examples": [
+        "Le taux est passé de 8 % à 10 % : il a augmenté {p:de} 2 {a:points}, soit une hausse relative de 25 %.",
+        "Le taux d'absentéisme a reculé {p:de} 3 {a:points}, passant de 9 % à 6 %."
+      ],
+      "drills": [
+        { "s": "Le taux de recyclage est passé de 20 % à 25 % : en écart absolu, il a augmenté de 5 points." },
+        { "s": "Le taux d'équipement est passé de 20 % à 25 % : rapportée au niveau de départ, la hausse relative est de 25 %." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "百分点（points）与百分比（%）的区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "百分点（points）与百分比（%）的区分", "status": "unchecked" }
+      ],
+      "from": ["F-55", "A-01"]
+    },
+    {
+      "id": "prop-vingt-cent-multiplied-s",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "prop-vingt-cent-s",
+      "claim": "vingt 和 cent 被前数相乘且居末（含 million / milliard 前）时加复数 -s（quatre-vingts、trois cents）。",
+      "cue": "被前面数字相乘且后面没有紧跟其他数词时加",
+      "examples": [
+        "L'incendie a détruit trois cent{a:s} hectares, pour un coût de deux cent{a:s} millions d'euros."
+      ],
+      "drills": [
+        { "s": "L'association a planté trois cents arbres le long du canal." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" }
+      ],
+      "from": ["F-56"],
+      "cross": {
+        "topic": "vingt-cent-plural-s",
+        "owner": { "point": "nombres-temps", "rule": "nt-vingt-cent-mille" },
+        "peers": [{ "point": "proportion", "rule": "prop-vingt-cent-s" }]
+      }
+    },
+    {
+      "id": "prop-vingt-cent-ordinal-no-s",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "prop-vingt-cent-s",
+      "claim": "vingt 和 cent 后接其他数词或用作序数（页码、年份、编号）时不加 -s（page quatre-vingt）。",
+      "cue": "但用作序数（页码、年份、编号）时不加 -s",
+      "examples": [
+        "Ouvrez le livre à la page quatre-vingt : ce texte date de l'an deux cent."
+      ],
+      "drills": [
+        { "s": "Pour vérifier cette citation, ouvrez le manuel à la page quatre-vingt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "prop-vingt-cent-1990-hyphens",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-vingt-cent-s",
+      "claim": "1990 年正字法允许复合数词各部分之间统一加连字符（cinq-mille、trois-cents），传统与新式均接受。",
+      "cue": "1990 年正字法允许复合数词各部分之间统一加连字符",
+      "examples": [
+        "Dans l'édition récente, on rencontre aussi les formes {a:trois-cents} et {a:cinq-mille}."
+      ],
+      "drills": [
+        { "s": "Selon les rectifications de 1990, le musée conserve trois-cent-cinquante gravures anciennes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" },
+        { "source": "academie", "title": "Rectifications de l'orthographe (1990)", "topic": "vingt / cent 加 -s 与 1990 连字符", "status": "unchecked" }
+      ],
+      "from": ["F-58"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "un … sur … 的动词单复数",
+      "positions": {
+        "fable": "单数定 must，复数判错并做正误卡。",
+        "astra": "把握不大的错句不作无语境的绝对错项，复数实际也见。"
+      },
+      "ruling": "改为 preferred，撤去正误卡，并入 F-17(b) 且不将复数作为干扰项。",
+      "reason": "un … sur … 后单数更稳妥但复数用法在真实法语中也常见，不宜判为绝对错误。",
+      "items": ["prop-verb-agree-un-sur-pref"],
+      "candidates": ["F-17", "F-18"]
+    },
+    {
+      "id": "D2",
+      "topic": "小于 2 用单数的适用边界",
+      "positions": {
+        "fable": "小于 2 用单数整体定 must。",
+        "opus": "只对 million / milliard 稳妥，一般单位名词用法有分歧。"
+      },
+      "ruling": "拆成两条：1,5 million / milliard 单数定 cond/must；一般单位名词单数规范但复数也常见，定 bound/recognize（细节题，不设错项）。",
+      "reason": "区分明确规范的大数名词与实际使用存在分歧的度量单位名词。",
+      "items": ["prop-decimals-million-sg", "prop-decimals-unit-noun-usage"],
+      "candidates": ["F-53", "O-06"]
+    },
+    {
+      "id": "D3",
+      "topic": "百分点（points）与百分比（%）的层级与强度",
+      "positions": {
+        "fable": "留在 detail 层并定 recognize。",
+        "astra": "升入 advanced 层并定 must。"
+      },
+      "ruling": "按 astra，将 prop-points-vs-pct 升为 advanced 层，考点定 must。",
+      "reason": "百分点与百分比的混淆是 B2 图表描述的核心语义错误，须纳入默认练习范围。",
+      "items": ["prop-points-vs-pct-diff"],
+      "candidates": ["F-55", "A-01"]
+    },
+    {
+      "id": "D4",
+      "topic": "la plupart du temps 的语法角色",
+      "positions": {
+        "fable": "将 la plupart du temps 作为接单数名词配单数动词的例证。",
+        "astra": "la plupart du temps 作时间状语时不支配动词单复数。"
+      },
+      "ruling": "拆成两条：la plupart 接单数集合名词配单数动词定 bound/recognize；la plupart du temps 作状语不支配动词定 bound/must。",
+      "reason": "避免学习者误把状语 la plupart du temps 当作决定动词单复数的主语。",
+      "items": ["prop-plupart-sg-collective", "prop-plupart-du-temps-adverbial"],
+      "candidates": ["F-39", "A-03"]
+    },
+    {
+      "id": "D5",
+      "topic": "新规则合并",
+      "positions": {
+        "fable": "拆设 5 条新规则。",
+        "opus": "将 d'entre 并入 prop-plupart-det。",
+        "astra": "将升降趋势动词轻重并入 prop-change-de-a。"
+      },
+      "ruling": "缩减为 2 条新规则（prop-value-verbs、prop-multiples），其余内容并入既有规则。",
+      "reason": "控制规则数量同时保证每条规则主题内聚且不超过例句容量上限。",
+      "items": ["prop-plupart-dentre-pron", "prop-value-verbs-dont-parmi", "prop-change-intensity-verbs"],
+      "candidates": ["F-41", "F-54", "F-59"]
+    },
+    {
+      "id": "D6",
+      "topic": "proportion.related 是否追加 articles-nuances",
+      "positions": {
+        "fable": "不加 articles-nuances。",
+        "opus": "不加 articles-nuances。",
+        "astra": "建议追加 articles-nuances。"
+      },
+      "ruling": "不追加 articles-nuances 到 proportion.related。",
+      "reason": "相关冠词边界已通过 partitif 互链覆盖，维持最小 related 改动面。",
+      "items": ["prop-plupart-de-det-core"],
+      "candidates": ["F-37"]
+    },
+    {
+      "id": "D7",
+      "topic": "le pourcentage 的措辞方式",
+      "positions": {
+        "fable": "写成「名词用 le pourcentage，不说 le pour cent」。",
+        "opus": "改为正面表述。"
+      },
+      "ruling": "按 opus，正文与 claim 均采用正面表述「表达『百分比、百分率』这一名词用 le pourcentage」。",
+      "reason": "减少否定式记忆负担，直接给出正确法语名词形式。",
+      "items": ["prop-fractions-pct-pourcentage"],
+      "candidates": ["F-07"]
+    }
+  ]
+}

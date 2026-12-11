@@ -6503,4 +6503,14 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Il vient d'acheter un neuf téléphone.", "Il vient d'acheter un {a:nouveau} téléphone.", "adj-nouveau-neuf-nuances"],
     ["C'est un difficile à comprendre texte.", "C'est un texte {a:difficile à comprendre}.", "adj-long-complement-post"],
   ]);
+  assert.deepEqual(pointOf("proportion").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Dix pour cents des répondants ont refusé de répondre.", "Dix {a:pour cent} des répondants ont refusé de répondre.", "prop-fractions-pct"],
+    ["Environ de trente personnes assistent à la conférence.", "{a:Environ} trente personnes assistent à la conférence.", "prop-approx-words"],
+    ["Plus que cent personnes ont signé cette pétition.", "{a:Plus de} cent personnes ont signé cette pétition.", "prop-approx-words"],
+    ["La plupart des étudiants travaille pendant l'été.", "La plupart des étudiants {v:travaillent} pendant l'été.", "prop-verb-agree"],
+    ["Le nombre de chômeurs augmentent depuis trois mois.", "Le nombre de chômeurs {v:augmente} depuis trois mois.", "prop-verb-agree"],
+    ["La plupart d'eux ont déjà confirmé leur présence.", "La plupart {p:d'entre} eux ont déjà confirmé leur présence.", "prop-plupart-det"],
+    ["Cette réparation coûte deux milles euros.", "Cette réparation coûte {a:deux mille} euros.", "prop-million-vs-mille"],
+    ["La hausse des tarifs est 5 % cette année.", "La hausse des tarifs est {p:de} 5 % cette année.", "prop-value-verbs"],
+  ]);
 });

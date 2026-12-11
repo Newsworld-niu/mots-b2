@@ -11227,12 +11227,12 @@
     "proportion": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "解读图表、引用调查数据时离不开分数、百分比、约数和升降表达。核心层先掌握分数与百分比、约数表达、比例主语动词单复数以及增减幅度 de 与终点 à 的区分；进阶层攻克 la plupart 后接限定词、million / milliard 与 mille 的分工及法语小数逗号规范；细节层补充百分点（points）与百分比（%）的区分，以及 vingt / cent 加 -s 与 1990 复合数词连字符。",
+      "intro": "解读图表、引用调查数据时离不开分数、百分比、约数和升降表达。核心层先掌握分数与百分比、约数表达、比例主语动词单复数以及增减幅度 de 与终点 à 的区分；进阶层攻克 la plupart 后接限定词、million / milliard 与 mille 的分工、法语小数逗号规范、报数值与倍数表达以及百分点（points）与百分比（%）的区分；细节层补充 vingt / cent 加 -s 与 1990 复合数词连字符。",
       "motto": "la plupart 接限定词；million 加 de，mille 不加；幅 de 终 à，小数逗号",
       "decide": [
         "要表达精确比例还是约数？ → 精确比例用分数（la moitié、un tiers、un quart、les trois quarts、un cinquième…）、百分比（10 %，写作 dix pour cent）或「un … sur …」；约数区分直接接数字的副词/短语（environ、à peu près、presque 后不加 de；près de、plus de、moins de 自带 de）和集合约数名词（une dizaine / vingtaine / centaine / un millier + de + 复数名词）",
         "数量词后要不要加 de 或限定词？ → mille 是不变数词，不加 s 也不加 de（deux mille habitants）；million / milliard 和 une dizaine / centaine / un millier 是名词，直接接名词须加裸 de（deux millions d'habitants）；la plupart 接名词必用「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / du public）",
-        "比例短语作主语时，动词用单数还是复数？ → la plupart（单用或接复数名词）、复数分数（les trois quarts…）和「deux / trois … sur …」用复数动词；「un … sur …」及 la plupart / la moitié / un quart + 单数名词（du budget、du public）用单数动词；la moitié / la majorité / une minorité / un tiers / 10 % + des + 复数名词单复数皆可，强调个体多用复数",
+        "比例短语作主语时，动词用单数还是复数？ → la plupart（单用或接复数名词）、复数分数（les trois quarts…）和「deux / trois … sur …」用复数动词；「un … sur …」用单数更稳妥（复数也见），单数分数或 la plupart + 单数名词（du budget、du public）及 le nombre de + 复数名词用单数动词；la moitié / la majorité / une minorité / un tiers / 10 % + des + 复数名词单复数皆可，强调个体多用复数",
         "描述数据变化怎么选介词与动词？ → 增减幅度用 de（augmenter / baisser / diminuer de 10 %）；到达终点用 à（passer de 1 € à 1,20 €、monter / descendre à 10 %、être porté à 80 %，规范法语不用 *augmenter à）；趋势状态用 en（être en hausse / en baisse）；atteindre、représenter 直接接宾语不加介词，doubler / tripler 可作不及物动词",
         "涉及小数和百分比时检查格式：法语小数点写作逗号（1,5 %、1,20 euro），不用圆点；数字与 % 之间留空格，拼写为分开的两个词 pour cent 且永不加 s；数量小于 2 时单位名词仍用单数（1,5 million、1,20 euro）"
       ],
@@ -11268,10 +11268,10 @@
           "tier": "core",
           "group": "比例、约数与数据变化",
           "h": "分数、百分比与 un … sur …",
-          "text": "常用分数有专用名词：la moitié（一半）、un tiers（三分之一，词尾自带 s）、un quart（四分之一）、les trois quarts（四分之三）；五分之一及以上用阳性序数词（un cinquième、deux dixièmes），后接 {p:de} + 限定词 + 名词。百分比写数字加空格再加 %（10 %），拼写为分开的两个词 {a:pour cent} 且永不加 s。「每……中有……」用 un / deux … + 名词 + {p:sur} + 数字（un Français sur trois）。",
+          "text": "常用分数有专用名词：la moitié（一半）、un tiers（三分之一，词尾自带 s）、un quart（四分之一）、les trois quarts（四分之三）；五分之一及以上用阳性序数词（un cinquième、deux dixièmes）。分数和百分比后接表示分母的整体名词时须用 {p:de} + 限定词（20 % des Français、un cinquième de la surface），让参照总体清晰明确。百分比写数字加空格再加 %（10 %），拼写为分开的两个词 {a:pour cent} 且永不加 s；表达「百分比、百分率」这一名词用阳性名词 {a:le pourcentage}。「每……中有……」用 un / deux … + 名词 + {p:sur} + 数字（un Français sur trois）。注意区分前缀 demi（une demi-heure）与名词 la moitié（la moitié du temps）。",
           "formula": [
             "la moitié / un tiers / un quart / les trois quarts / un cinquième + {p:de} + 限定词 + 名词",
-            "数字 + %（写作 {a:pour cent}，永不加 s）；un / deux … + 名词 + {p:sur} + 数字"
+            "数字 + %（写作 {a:pour cent}，永不加 s）；名词用 {a:le pourcentage}；un / deux … + 名词 + {p:sur} + 数字"
           ],
           "ex": [
             [
@@ -11283,6 +11283,16 @@
               "Un Français {p:sur} trois part à l'étranger, et vingt {a:pour cent} des commerces représentent 8 % {p:du} PIB.",
               "每三个法国人中有一人出国，百分之二十的商铺占国内生产总值的 8%。",
               "un … sur …；百分比写 pour cent 且 % 前留空格"
+            ],
+            [
+              "Le {a:pourcentage} d'abstention a reculé lors de ce scrutin.",
+              "本次选举中的弃权百分比有所下降。",
+              "名词「百分比、百分率」用 le pourcentage"
+            ],
+            [
+              "Il passe {a:la moitié} du trajet à lire, soit une {a:demi}-heure par matin.",
+              "他把一半通勤时间用来阅读，也就是每天早上半小时。",
+              "名词用 la moitié du …；半小时用复合词 une demi-heure"
             ]
           ]
         },
@@ -11291,9 +11301,9 @@
           "tier": "core",
           "group": "比例、约数与数据变化",
           "h": "约数副词与集合约数名词",
-          "text": "约数表达分两类：直接放在数字前的副词 environ、à peu près、presque 后不加 de（environ trente titres）；而 près de、plus de、moins de 自带介词 {p:de}（plus de trois cents hectares、moins de deux heures，数字前不用 plus que / moins que）。集合约数名词 une dizaine、une quinzaine、une vingtaine、une centaine（阴性）和 un millier（阳性）表示「大约十来个 / 二十来个 / 一百来个 / 一千来个」，后接裸 {p:de} + 复数名词（une douzaine 既可精确表示十二个「一打」，也常用来泛指大约十来个）。",
+          "text": "约数表达分两类：直接放在数字前的副词 environ、à peu près、presque 后不加 de（environ trente titres）；而 près de、plus de、moins de 自带介词 {p:de}（plus de trois cents hectares、moins de deux heures，数字前不用 plus que / moins que）；后接带定冠词的分数名词时保留定冠词（plus de la moitié、près de la moitié）。集合约数名词 une dizaine、une quinzaine、une vingtaine、une centaine（阴性）和 un millier（阳性）表示「大约十来个 / 二十来个 / 一百来个 / 一千来个」，后接裸 {p:de} + 复数名词。此外，une douzaine 既可精确表示十二个「一打」也可泛指大约十来个，书面语还常见不变副词 quelque + 数字表「大约」（等同 environ），这两处细节读到能认即可。",
           "formula": [
-            "environ / à peu près / presque + 数字；près {p:de} / plus {p:de} / moins {p:de} + 数字",
+            "environ / à peu près / presque + 数字；près {p:de} / plus {p:de} / moins {p:de} + 数字（或 la moitié）",
             "une dizaine / vingtaine / centaine / un millier + {p:de} + 复数名词"
           ],
           "ex": [
@@ -11306,6 +11316,21 @@
               "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures.",
               "这次研讨会汇聚大约一百名研究人员，车程不到两小时。",
               "集合约数名词 une centaine + de；数字前用 moins de"
+            ],
+            [
+              "Il a acheté une {a:douzaine} d'œufs au marché, et invité une {a:douzaine} d'amis à dîner.",
+              "他在集市买了一打鸡蛋，又邀请了十来位朋友吃晚饭。",
+              "une douzaine 既可指精确的十二个，也可泛指约十来个"
+            ],
+            [
+              "Cet immeuble a été rénové il y a {a:quelque} vingt ans.",
+              "这栋大楼大约二十年前翻修过。",
+              "书面语不变副词 quelque + 数字 = environ"
+            ],
+            [
+              "Plus {p:de la} moitié des inscrits ont déjà confirmé leur venue.",
+              "超过一半的报名者已经确认出席。",
+              "plus de 后接分数名词 la moitié 时保留定冠词 la"
             ]
           ]
         },
@@ -11314,17 +11339,17 @@
           "tier": "core",
           "group": "比例、约数与数据变化",
           "h": "比例主语后的动词单复数",
-          "text": "比例短语作主语时先看强制规则：la plupart 单用（La plupart sont d'accord）或接复数名词（la plupart des étudiants）、复数分数（les trois quarts / les deux tiers，即使后接单数名词如 les trois quarts du budget 仍用复数动词 sont consacrés）以及 deux / trois … sur … 后用复数动词；un … sur … 以及单数分数或 la plupart 接单数不可数 / 集体名词（un quart du budget、la plupart du public）时用单数动词。至于单数集合或分数词 la moitié、la majorité、une minorité、une partie、un tiers 或百分比（10 %）+ des + 复数名词，单复数均可，强调整体用单数、强调个体常用复数。",
+          "text": "比例短语作主语时先看强制规则：la plupart 单用（La plupart sont d'accord）或接复数名词（la plupart des étudiants）、复数分数（les trois quarts / les deux tiers，即使后接单数名词如 les trois quarts du budget 仍用复数动词 sont consacrés）以及 deux / trois … sur … 后用复数动词；单数分数或 la plupart 接单数不可数 / 集体名词（un quart du budget、la plupart du public）以及带定冠词的 le nombre de + 复数名词（核心词是单数 nombre，如 Le nombre de chômeurs augmente）用单数动词。主语为 un … sur …（如 un Français sur trois）时，动词用单数更稳妥（复数用法也见得到）。其余几类变化读到能认：la moitié、la majorité、une minorité、une partie、un tiers 或百分比（10 %）+ des + 复数名词单复数皆可；带不定冠词的 une dizaine de、un grand nombre de + 复数名词动词多用复数；习惯上 plus d'un + 单数名词常规配单数动词，而 moins de deux + 复数名词常规配复数动词。",
           "formula": [
             "复数动词：la plupart（单用 / + des 复数）、les trois quarts / deux tiers、deux … sur …",
-            "单数动词：un … sur …、单数分数 / la plupart + 单数名词（un quart du budget、la plupart du public）",
-            "单复皆可：la moitié / la majorité / 10 % + des + 复数名词"
+            "单数动词：单数分数 / la plupart + 单数名词、le nombre de + 复数名词；un … sur … 单数更稳妥（复数也见）",
+            "单复皆可 / 习惯配合：la moitié / la majorité / 10 % + des + 复数；une dizaine de 多用复数；plus d'un 单 / moins de deux 复"
           ],
           "ex": [
             [
               "Un Français {p:sur} trois {v:part} en vacances, mais deux salariés {p:sur} trois {v:travaillent} le samedi.",
               "每三个法国人中有一人去度假，而每三名员工中有两名周六上班。",
-              "un … sur … 配单数；deux … sur … 配复数"
+              "un … sur … 配单数更稳妥；deux … sur … 配复数"
             ],
             [
               "Un quart du budget {v:est consacré} aux écoles, tandis que les trois quarts du budget {v:sont consacrés} aux transports.",
@@ -11335,6 +11360,26 @@
               "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin.",
               "一半选民一大早就投了票。",
               "la moitié des + 复数名词：单复数皆可"
+            ],
+            [
+              "La plupart des étudiants {v:travaillent} l'été, tandis que le nombre de chômeurs {v:diminue}.",
+              "大多数学生暑期打工，而失业人数正在下降。",
+              "la plupart des + 复数用复数；le nombre de 核心是单数 nombre，用单数"
+            ],
+            [
+              "Une dizaine de chercheurs {v:participent} au séminaire, et un grand nombre de lecteurs {v:soutiennent} la revue.",
+              "大约十名研究人员参加研讨会，大批读者支持这本期刊。",
+              "une dizaine de / un grand nombre de + 复数：动词多用复数"
+            ],
+            [
+              "Plus d'un candidat {v:a réussi} l'épreuve, et moins de deux semaines {v:ont suffi} pour conclure.",
+              "不止一名考生通过了考试，不到两周就收尾完成了。",
+              "plus d'un 常规配单数；moins de deux 常规配复数"
+            ],
+            [
+              "La majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place.",
+              "大多数居民赞成广场改造方案。",
+              "la majorité des + 复数名词：动词单复两可"
             ]
           ]
         },
@@ -11343,7 +11388,7 @@
           "tier": "core",
           "group": "比例、约数与数据变化",
           "h": "增减幅度用 de，变化终点用 à",
-          "text": "描述图表升降须分清幅度与终点：表示增减幅度（增加了 / 下降了多少）用 {p:de}（augmenter / baisser / diminuer / progresser / reculer {p:de} 10 %；名词 une hausse / baisse / augmentation {p:de} 5 %）；表示变化后的终点数值用 {p:à}（passer {p:de} A {p:à} B、monter / descendre {p:à} 10 %、être porté {p:à} 80 %；规范法语表「升至某值」用 passer à / monter à / être porté à，不用 *augmenter à）。表示趋势状态用 être {p:en} hausse / en baisse；atteindre（达到）和 représenter（占）为直接及物动词不加介词，doubler / tripler 可作不及物动词。",
+          "text": "描述图表升降须分清幅度与终点：表示增减幅度（增加了 / 下降了多少）用 {p:de}（augmenter / baisser / diminuer / progresser / reculer {p:de} 10 %；名词 une hausse / baisse / augmentation {p:de} 5 %）；表示变化后的终点数值用 {p:à}（passer {p:de} A {p:à} B、monter / descendre {p:à} 10 %、être porté {p:à} 80 %；规范法语表「升至某值」用 passer à / monter à / être porté à，不用 *augmenter à）。表示趋势状态用 être {p:en} hausse / en baisse；atteindre（达到）和 représenter（占）为直接及物动词不加介词，doubler / tripler 可作不及物动词。图表和新闻里还会按幅度轻重选用不同动词：停滞用 stagner，快速上升用 grimper / bondir，骤降暴跌用 chuter，这类强弱差异读到能认。",
           "formula": [
             "变化幅度：augmenter / baisser / diminuer {p:de} + 幅度；une hausse / baisse {p:de} + 幅度",
             "到达终点：passer {p:de} A {p:à} B；monter / descendre / être porté {p:à} + 终点（不用 *augmenter à）",
@@ -11364,6 +11409,16 @@
               "Les ventes sont {p:en} hausse, le nombre d'abonnés {v:atteint} trois millions et le réseau a {v:triplé}.",
               "销量呈上升趋势，订阅用户数达到三百万，网络长度增至三倍。",
               "être en hausse；atteindre 不加介词；tripler 不及物"
+            ],
+            [
+              "Le rapport relève une hausse {p:de} 5 % des loyers et une baisse {p:de} 2 points du chômage.",
+              "报告指出房租上涨 5%，失业率下降 2 个百分点。",
+              "名词 une hausse / une baisse 后引出幅度同样用 de"
+            ],
+            [
+              "Les prix ont {v:grimpé} puis {v:bondi} au printemps, avant de {v:stagner} et de {v:chuter} en automne.",
+              "价格在春季攀升后暴涨，随后停滞并在秋季骤降。",
+              "grimper / bondir / stagner / chuter 区分升降强弱"
             ]
           ]
         },
@@ -11372,10 +11427,10 @@
           "tier": "advanced",
           "group": "高频搭配与格式规范",
           "h": "la plupart 必接 de + 限定词",
-          "text": "la plupart（大多数）后接名词时必须用「{p:de} + 限定词」（定冠词、主有形容词或指示形容词），不能像 beaucoup de 那样直接接光杆名词：最常见的是复数名词（la plupart {p:des} gens、la plupart {p:de} mes amis、la plupart {p:de} ces recherches），动词用复数；也可接单数不可数或集体名词（la plupart {p:du} temps、la plupart {p:du} public、la plupart {p:de} la population），此时动词用单数。la plupart 单独作主语时动词用复数（La plupart sont d'accord）。",
+          "text": "la plupart（大多数）后接名词时必须用「{p:de} + 限定词」（定冠词、主有形容词或指示形容词），不能像 beaucoup de 那样直接接光杆名词：最常见的是复数名词（la plupart {p:des} gens、la plupart {p:de} mes amis、la plupart {p:de} ces recherches），动词用复数；la plupart 单独作主语时动词也用复数（La plupart sont d'accord）。高频短语 la plupart {p:du} temps 在句中作时间状语（「大部分时候」），不是主语，因此不决定句中动词的单复数。la plupart 后接单数集合名词（la plupart {p:du} public、la plupart {p:de} la population）时动词用单数，但这种用法相对少见，读到能认即可。接重读人称代词（nous、vous、eux、elles）时须用 {p:d'entre}（la plupart d'entre eux、beaucoup d'entre nous）；像 beaucoup d'entre nous / la plupart d'entre nous 作主语时，动词用第三人称复数更自然（第一人称复数也见得到）。",
           "formula": [
-            "la plupart + {p:de} + 限定词（复数：des / de mes… + 复数动词；单数不可数 / 集体：du / de la… + 单数动词）",
-            "la plupart 单用作主语 → 复数动词（La plupart {v:sont} d'accord.）"
+            "la plupart + {p:de} + 限定词（复数：des / de mes… + 复数动词）；单用作主语 → 复数动词",
+            "la plupart {p:du} temps 作时间状语不支配动词；接重读代词用 {p:d'entre}（la plupart {p:d'entre} eux）"
           ],
           "ex": [
             [
@@ -11386,7 +11441,27 @@
             [
               "La plupart {p:du} temps, je déjeune au bureau, et la plupart {p:du} public applaudit.",
               "大部分时候我在办公室吃午饭，大多数观众鼓掌。",
-              "接单数不可数 / 集体名词 du temps / du public，动词用单数"
+              "接单数集合名词 du public 时动词用单数"
+            ],
+            [
+              "La plupart {p:du} temps, les trains {v:circulent} à l'heure sur cette ligne.",
+              "大部分时候，这条线路上的火车都准点运行。",
+              "la plupart du temps 作时间状语，动词随主语 les trains 用复数"
+            ],
+            [
+              "J'ai interrogé vingt collègues : la plupart {v:soutiennent} cette proposition.",
+              "我询问了二十位同事：大多数人支持这项提议。",
+              "la plupart 单独作主语配复数动词"
+            ],
+            [
+              "La plupart {p:d'entre} eux habitent près du campus.",
+              "他们中的大多数住在校区附近。",
+              "重读代词前用 d'entre，不用裸 de"
+            ],
+            [
+              "Beaucoup {p:d'entre} nous {v:préfèrent} le train à l'avion pour les trajets courts.",
+              "我们中有很多人短途出行更偏好坐火车而不是飞机。",
+              "beaucoup d'entre nous 作主语用第三人称复数更自然"
             ]
           ]
         },
@@ -11394,11 +11469,11 @@
           "id": "prop-million-vs-mille",
           "tier": "advanced",
           "group": "高频搭配与格式规范",
-          "h": "million / milliard 加 de，mille 不变不加 de",
-          "text": "million 和 milliard 是阳性名词：表示一百万要加 un（un million），数量大于等于 2 时加复数 -s（deux millions、trois milliards），直接接名词时必须加裸 {p:de} / {p:d'}（deux millions d'habitants）；若后面还紧跟其他数词再接名词，则不加 de（deux millions cinq cent mille habitants）。相反，mille 是不变数词，既不加 -s 也不加 de（deux mille habitants、cinq mille spectateurs）。",
+          "h": "million 加 de，mille 不变不加 de",
+          "text": "million 和 milliard 是阳性名词：表示一百万要加 un（un million），数量大于等于 2 时加复数 -s（deux millions、trois milliards），直接接名词时必须加裸 {p:de} / {p:d'}（deux millions d'habitants）；若后面还紧跟其他数词再接名词，则不加 de（deux millions cinq cent mille habitants）。泛指「成千上万 / 数以百万计」用复数约数名词 des milliers de / des millions de / des milliards de + 复数名词（millier 是名词，既加 -s 又加 de）。相反，数词 mille 既不加 -s 也不加 de（deux mille habitants、cinq mille spectateurs）。",
           "formula": [
-            "un million / deux millions / trois milliards + {p:de} / {p:d'} + 名词",
-            "mille：不变数词，不加 -s、不加 de（deux mille habitants）"
+            "un million / deux millions / trois milliards + {p:de} / {p:d'} + 名词（后跟其他数词不加 de）",
+            "mille：不变数词，不加 -s、不加 de（deux mille habitants）；约数名词 des milliers / millions {p:de}"
           ],
           "ex": [
             [
@@ -11410,6 +11485,16 @@
               "La commune plante deux mille arbres près du stade de cinq mille places.",
               "市镇在容纳五千人的体育场附近种植两千棵树。",
               "mille 不加 -s 也不加 de"
+            ],
+            [
+              "Le budget s'élève à deux millions cinq cent mille euros.",
+              "预算达两百五十万欧元。",
+              "million 后紧跟其他数词时中间不加 de"
+            ],
+            [
+              "Des {a:milliers} {p:de} spectateurs et des {a:millions} {p:de} téléspectateurs suivent la finale.",
+              "成千上万名现场观众和数以百万计的电视观众观看决赛。",
+              "约数名词 des milliers / millions 后加 de + 复数名词"
             ]
           ]
         },
@@ -11417,11 +11502,11 @@
           "id": "prop-decimals-format",
           "tier": "advanced",
           "group": "高频搭配与格式规范",
-          "h": "法语小数逗号、空格与小于 2 用单数",
-          "text": "法语标准排版中小数点写作逗号（1,5 %、3,5 %、1,20 euro），不用英文圆点；千位用空格分隔（10 000、500 000）；数字与 % 之间留空格。此外，法语以「大于等于 2」为复数界线，因此 1,5、1,8、1,90 等小于 2 的小数后面的单位名词仍用单数（1,5 million d'habitants、1,8 degré、1,90 euro），达到 2 及以上才变复数（2,5 millions）。",
+          "h": "小数逗号、千位空格与 1,5 million 的单数",
+          "text": "法语标准排版中小数点写作逗号（1,5 %、3,5 %、1,20 euro），不用英文圆点；千位用空格分隔（10 000、500 000）；数字与 % 之间留空格。此外，法语以「大于等于 2」为复数界线，小于 2 的小数后 million / milliard 须用单数（1,5 million d'habitants、1,8 million d'auditeurs），达到 2 及以上才变复数（2,5 millions）。至于一般单位名词（1,5 litre、1,8 degré、1,90 euro），规范写法同样用单数，但实际使用中带 -s 的复数也常见，两种写法读到能认即可。",
           "formula": [
             "小数用逗号（1,5 %）；千位用空格（500 000）；数字与 % 留空格",
-            "数量 < 2 → 单位用单数（1,5 million、1,90 euro）；≥ 2 → 复数（2,5 millions）"
+            "数量 < 2 → million / milliard 用单数（1,5 million）；≥ 2 → 复数（2,5 millions）；单位名词单数规范、复数亦常见"
           ],
           "ex": [
             [
@@ -11432,19 +11517,81 @@
             [
               "Le prix du ticket passe de 1,70 euro à 1,90 euro pour 500 000 usagers.",
               "面向 50 万乘客的车票价格从 1.70 欧元涨至 1.90 欧元。",
-              "小于 2 用单数 euro；千位用空格分隔"
+              "千位用空格分隔；小于 2 时单位名词规范用单数"
+            ]
+          ]
+        },
+        {
+          "id": "prop-value-verbs",
+          "tier": "advanced",
+          "group": "高频搭配与格式规范",
+          "h": "报数值：être de、s'élever à、dont",
+          "text": "报告具体数值和统计构成有几组固定表达：用 être 作表语引出具体比例或数额时须加介词 {p:de}（Le taux est de 7 %、La hausse est de 5 %）；表示「总额达到、高达」用代动词 {v:s'élever à} 或 {v:se monter à} + 数值。要从总数里进一步点出其中一部分，用 {p:dont}（接名词短语，如 500 participants, dont 300 étudiants）或 {p:parmi}（接总体，如 parmi eux）。新闻和报告里还常见直接接数值的动词 {v:dépasser}（超过）、{v:avoisiner}（接近）和 {v:frôler}（逼近），以及区分 {a:le chiffre}（统计数字、数额，如 le chiffre d'affaires）与 {a:le nombre}（可数事物的数量，如 le nombre de salariés），这两组细节读到能认即可。",
+          "formula": [
+            "表语数值：être {p:de} + 数值（Le taux est {p:de} 7 %）；总额：{v:s'élever à} / {v:se monter à} + 数值",
+            "引出部分：{p:dont} + 子集（500 participants, {p:dont} 300 étudiants）；{p:parmi} + 总体",
+            "直及物与词义：{v:dépasser} / {v:avoisiner} / {v:frôler} + 数值；{a:le chiffre}（统计数额）≠ {a:le nombre}（数量）"
+          ],
+          "ex": [
+            [
+              "Le taux de participation est {p:de} 68 %, et la facture {v:s'élève à} deux mille euros.",
+              "投票率为 68%，账单总额达两千欧元。",
+              "être de 报出数值；s'élever à 引出总额"
+            ],
+            [
+              "Le colloque réunit 500 participants, {p:dont} 300 étudiants, et {p:parmi} eux vingt chercheurs étrangers.",
+              "研讨会汇聚 500 名参会者，其中包括 300 名学生，他们当中还有二十位外国研究员。",
+              "dont 引出其中的一部分；parmi 接总体"
+            ],
+            [
+              "Le budget {v:dépasse} dix millions d'euros, la participation {v:avoisine} les 70 % et le déficit {v:frôle} les 5 %.",
+              "预算超过一千万欧元，参与率接近 70%，赤字逼近 5%。",
+              "dépasser、avoisiner、frôler 直接接数值，不加介词"
+            ],
+            [
+              "Le {a:chiffre} d'affaires progresse, tandis que le {a:nombre} de salariés reste stable.",
+              "营业额在增长，而员工数量保持稳定。",
+              "le chiffre 指统计数额；le nombre 指可数数量"
+            ]
+          ]
+        },
+        {
+          "id": "prop-multiples",
+          "tier": "advanced",
+          "group": "高频搭配与格式规范",
+          "h": "倍数表达（fois plus、le double）",
+          "text": "表达倍数对比有两类核心结构：用「数字 + fois plus / moins」比较程度或数量时，接形容词或副词直接相连（deux fois plus rapide、trois fois moins vite），接名词须加介词 {p:de}（deux fois plus {p:de} temps、trois fois moins {p:d'}énergie），引出比较对象用 {p:que}。此外也可用倍数名词 {a:le double de} / {a:le triple de}（两倍、三倍），以及运算动词 {v:multiplier par} / {v:diviser par}（乘以 / 除以，介词用 par，如 multiplier par deux、diviser par trois）。",
+          "formula": [
+            "数字 + fois plus / moins + 形容词 / 副词 + {p:que}；数字 + fois plus / moins {p:de} + 名词 + {p:que}",
+            "{a:le double} / {a:le triple} {p:de} + 名词；{v:multiplier} / {v:diviser} {p:par} + 数字"
+          ],
+          "ex": [
+            [
+              "Ce trajet est deux fois plus {a:rapide} {p:que} l'ancien, et consomme trois fois moins {p:d'}énergie.",
+              "这条路线比旧路线快两倍，能耗却仅为原来的三分之一。",
+              "fois plus 接形容词直接连用，接名词须加 de"
+            ],
+            [
+              "Nous consacrons deux fois plus {p:de} temps à la lecture {p:que} l'an dernier.",
+              "我们今年花在阅读上的时间是去年的两倍。",
+              "名词前用 fois plus de … que"
+            ],
+            [
+              "Le loyer coûte {a:le double} {p:de} celui de 2015, et le nombre d'usagers a été {v:multiplié par} trois.",
+              "房租是 2015 年的两倍，乘客数量增至三倍。",
+              "le double de；multiplier / diviser 后接介词 par"
             ]
           ]
         },
         {
           "id": "prop-points-vs-pct",
-          "tier": "detail",
-          "group": "统计区分与数词正字法",
+          "tier": "advanced",
+          "group": "高频搭配与格式规范",
           "h": "百分点（points）与百分比（%）的区分",
-          "text": "描述本身就是百分率的指标（如失业率、利率、税率）升降时，直接相减的绝对差值用 {a:points}（百分点），相对变化比例才用 %：例如某税率从 8 % 升到 10 %，是上调了 2 个百分点（a augmenté de 2 points），而相对增幅则是 25 %（a augmenté de 25 %）。两者混用是图表写作的常见语义失误。",
+          "text": "描述本身就是百分率的指标（如失业率、利率、税率）升降时，必须区分绝对差值与相对基数变化：直接相减的绝对差值用 {a:points}（百分点），以起点为基数计算的相对变化比例才用 %。例如某税率从 8 % 升到 10 %，是上调了 2 个百分点（a augmenté de 2 points），而以 8 % 为基数的相对增幅则是 25 %（a augmenté de 25 %）。两者混用是图表写作的常见语义失误。",
           "formula": [
             "绝对差值（8 % → 10 %）：+ 2 {a:points}（百分点）",
-            "相对增幅（8 % → 10 %）：+ 25 %（百分比）"
+            "相对增幅（以起点 8 % 为基数）：+ 25 %（百分比）"
           ],
           "ex": [
             [
@@ -11463,11 +11610,11 @@
           "id": "prop-vingt-cent-s",
           "tier": "detail",
           "group": "统计区分与数词正字法",
-          "h": "vingt / cent 的复数 -s 与 1990 复合数词连字符",
-          "text": "vingt 和 cent 在被前面数字相乘且后面没有紧跟其他数词时加 {a:-s}：quatre-vingt{a:s}、trois cent{a:s} hectares（后面还有数词时不加：quatre-vingt-deux、trois cent cinquante）。在名词 million / milliard 前，vingt 和 cent 仍加 -s（deux cent{a:s} millions）；但用作序数（页码、年份、编号）时不加 -s（page quatre-vingt、l'an deux cent）。1990 年正字法允许复合数词各部分之间统一加连字符（cinq-mille、trois-cents），传统与新式拼写均接受。",
+          "h": "vingt / cent 加 -s 与 1990 连字符",
+          "text": "以下数词拼写细节在书面阅读中读到能认即可：vingt 和 cent 在被前面数字相乘且后面没有紧跟其他数词时加 {a:-s}：quatre-vingt{a:s}、trois cent{a:s} hectares（后面还有数词时不加：quatre-vingt-deux、trois cent cinquante）。在名词 million / milliard 前，vingt 和 cent 仍加 -s（deux cent{a:s} millions）；但用作序数（页码、年份、编号）时不加 -s（page quatre-vingt、l'an deux cent）。1990 年正字法允许复合数词各部分之间统一加连字符（cinq-mille、trois-cents），传统与新式拼写均接受。",
           "formula": [
             "相乘且居末（含 million / milliard 前）：quatre-vingt{a:s}、trois cent{a:s}、deux cent{a:s} millions",
-            "后接数词或表序数不加 -s：trois cent dix、page quatre-vingt、l'an deux cent"
+            "后接数词或表序数不加 -s：trois cent dix、page quatre-vingt、l'an deux cent；1990 年正字法可全加连字符"
           ],
           "ex": [
             [
@@ -11479,6 +11626,11 @@
               "Ouvrez le livre à la page quatre-vingt : ce texte date de l'an deux cent.",
               "请翻到第八十页：这段文献写于公元二百年。",
               "用作序数（页码、年份）时 vingt、cent 不加 -s"
+            ],
+            [
+              "Dans l'édition récente, on rencontre aussi les formes {a:trois-cents} et {a:cinq-mille}.",
+              "在近年出版物中，也能见到 trois-cents 和 cinq-mille 这类连字符写法。",
+              "1990 年正字法允许复合数词统一加连字符"
             ]
           ]
         }
@@ -11610,6 +11762,54 @@
           "right": "Le taux est de 3,5 %.",
           "why": "照英文写了圆点。法语标准排版中小数点写作逗号，千位用空格分隔（10 000），数字与 % 之间留空格。",
           "tag": "prop-decimals-format"
+        },
+        {
+          "wrong": "Dix pour cents des répondants ont refusé de répondre.",
+          "right": "Dix {a:pour cent} des répondants ont refusé de répondre.",
+          "why": "pour cent 分开写成两个词且词尾不加 -s，即使前面数字大于 1 也写作 dix pour cent。",
+          "tag": "prop-fractions-pct"
+        },
+        {
+          "wrong": "Environ de trente personnes assistent à la conférence.",
+          "right": "{a:Environ} trente personnes assistent à la conférence.",
+          "why": "environ、à peu près、presque 修饰数字时直接放在数字前，后面不加介词 de；需要加 de 的是 près de、plus de、moins de。",
+          "tag": "prop-approx-words"
+        },
+        {
+          "wrong": "Plus que cent personnes ont signé cette pétition.",
+          "right": "{a:Plus de} cent personnes ont signé cette pétition.",
+          "why": "数字前表示「多于 / 少于」固定用 plus de / moins de，不能用比较连词 plus que / moins que。",
+          "tag": "prop-approx-words"
+        },
+        {
+          "wrong": "La plupart des étudiants travaille pendant l'été.",
+          "right": "La plupart des étudiants {v:travaillent} pendant l'été.",
+          "why": "la plupart des + 复数名词作主语时，动词须用第三人称复数，不能因 la plupart 形式像单数而误配单数动词。",
+          "tag": "prop-verb-agree"
+        },
+        {
+          "wrong": "Le nombre de chômeurs augmentent depuis trois mois.",
+          "right": "Le nombre de chômeurs {v:augmente} depuis trois mois.",
+          "why": "le nombre de + 复数名词的语法核心是带定冠词的单数名词 le nombre，动词须配第三人称单数 augmente，不能受后面的复数名词 chômeurs 干扰。",
+          "tag": "prop-verb-agree"
+        },
+        {
+          "wrong": "La plupart d'eux ont déjà confirmé leur présence.",
+          "right": "La plupart {p:d'entre} eux ont déjà confirmé leur présence.",
+          "why": "la plupart 后接重读人称代词（nous、vous、eux、elles）时不能只用 de，必须用 d'entre → la plupart d'entre eux。",
+          "tag": "prop-plupart-det"
+        },
+        {
+          "wrong": "Cette réparation coûte deux milles euros.",
+          "right": "Cette réparation coûte {a:deux mille} euros.",
+          "why": "mille 作数词时不加复数 -s，也不加介词 de（加 -s 的 milles 指航海「海里」等度量单位，不作数词一千用）。",
+          "tag": "prop-million-vs-mille"
+        },
+        {
+          "wrong": "La hausse des tarifs est 5 % cette année.",
+          "right": "La hausse des tarifs est {p:de} 5 % cette année.",
+          "why": "用 être 作系动词直接报出比例、增长幅度或具体数额时，表语数值前须加介词 de（être de 5 %），不能漏掉 de。",
+          "tag": "prop-value-verbs"
         }
       ],
       "pairs": [
@@ -11660,14 +11860,14 @@
         { "match": "Grâce à la mobilisation des habitants, près de 80 % des déchets de chantier ont été recyclés.", "g": "prop-approx-words" },
         { "match": "Ce colloque international réunit une centaine de chercheurs.", "g": "prop-approx-words", "z": "这次国际研讨会汇聚大约一百名研究人员。" },
         { "match": "D'après cette enquête sur le télétravail, un salarié sur quatre souhaite conserver au moins deux jours à distance par semaine.", "g": "prop-verb-agree" },
-        { "match": "Selon cette étude annuelle, la plupart des consommateurs estiment que les prix des produits alimentaires restent trop élevés.", "g": "prop-verb-agree" },
+        { "match": "Selon cette étude annuelle, la plupart des consommateurs estiment que les prix des produits alimentaires restent trop élevés.", "drop": true },
         { "match": "Cette année, un quart du budget est consacré à la rénovation énergétique des écoles.", "g": "prop-verb-agree" },
         { "match": "La plupart des étudiants travaillent pendant l'été.", "g": "prop-verb-agree" },
-        { "match": "Un Français sur trois part en vacances à l'étranger.", "g": "prop-verb-agree" },
+        { "match": "Un Français sur trois part en vacances à l'étranger.", "g": "prop-verb-agree", "h": "partir（现在时，规范单数）", "y": "un + 单数名词 + sur + 数字作主语时，动词用第三人称单数更稳妥（复数用法也见得到）→ part" },
         { "match": "Près de 60 % des jeunes vivent encore chez leurs parents.", "g": "prop-verb-agree", "y": "百分比 + des + 复数名词（60 % des jeunes）作主语时，动词用单数 vit（强调整体）或复数 vivent（强调个体）都可以，现代法语里复数更常用；本题提示强调个体，填第三人称复数 vivent" },
         { "match": "Dans cette enquête nationale, la plupart des personnes interrogées pense que le pouvoir d'achat va stagner.", "g": "prop-verb-agree" },
-        { "match": "D'après les derniers chiffres, un automobiliste sur cinq renoncent désormais à la voiture pour ses trajets quotidiens.", "g": "prop-verb-agree" },
-        { "match": "Lors du dernier scrutin, la majorité des électeurs inscrits ont voté dès la matinée.", "g": "prop-verb-agree" },
+        { "match": "D'après les derniers chiffres, un automobiliste sur cinq renoncent désormais à la voiture pour ses trajets quotidiens.", "drop": true },
+        { "match": "Lors du dernier scrutin, la majorité des électeurs inscrits ont voté dès la matinée.", "g": "prop-verb-agree", "tier": "detail" },
         { "match": "La plupart des habitants utilisent la bibliothèque municipale.", "g": "prop-verb-agree" },
         { "match": "Le chômage est passé de 9 % à 7 % : il a baissé de 2 points.", "g": "prop-change-de-a" },
         { "match": "Le prix du pain est passé de 1 euro à 1,20 euro.", "g": "prop-change-de-a" },
@@ -11708,14 +11908,53 @@
         { "match": "Passant de 20 à 22 euros, le prix de l'abonnement mensuel a augmenté de 10 %.", "g": "prop-change-de-a" },
         { "match": "Le loyer a augmenté de 70 euros.", "g": "prop-change-de-a" },
         { "match": "Selon les prévisions économiques, la croissance devrait atteindre 1,5 % cette année.", "g": "prop-decimals-format" },
-        { "match": "La plateforme de podcasts revendique désormais 1,8 million d'auditeurs mensuels.", "g": "prop-decimals-format" },
+        { "match": "La plateforme de podcasts revendique désormais 1,8 million d'auditeurs mensuels.", "g": "prop-decimals-format", "y": "法语小数点用逗号，且数量小于 2 时 million 用单数 → 1,8 million" },
         { "match": "Au deuxième trimestre, le taux de chômage s'est stabilisé à 7,4 % de la population active.", "g": "prop-decimals-format" },
         { "match": "D'après l'institut national de la statistique, les prix à la consommation ont augmenté de 2,8 % sur un an.", "g": "prop-decimals-format" },
         { "match": "Ce livret d'épargne réglementé offre actuellement un rendement annuel de 3,5 %.", "g": "prop-decimals-format" },
         { "match": "Selon le rapport météorologique, la température moyenne a augmenté de 1.8 degré en un siècle.", "g": "prop-decimals-format" },
         { "match": "La banque centrale prévoit une inflation ramenée à 2.2 % d'ici la fin de l'exercice.", "g": "prop-decimals-format" },
-        { "match": "Le prix du ticket de bus est passé de 1,70 euro à 1,90 euro en début d'année.", "g": "prop-decimals-format" },
-        { "match": "Cette région compte 1,5 million d'habitants.", "g": "prop-decimals-format" }
+        { "match": "Le prix du ticket de bus est passé de 1,70 euro à 1,90 euro en début d'année.", "g": "prop-decimals-format", "tier": "detail", "y": "法语小数点写作逗号（1,90），小于 2 时单位名词 euro 规范写法用单数（复数也常见），原句正确" },
+        { "match": "Cette région compte 1,5 million d'habitants.", "g": "prop-decimals-format" },
+        { "match": "Dans cette enquête, 20 % des Français déclarent lire au moins un livre par mois.", "g": "prop-fractions-pct" },
+        { "match": "Dix pour cents des répondants ont refusé de répondre à la dernière question.", "g": "prop-fractions-pct" },
+        { "match": "Le pourcentage d'abstention a reculé par rapport au scrutin précédent.", "g": "prop-fractions-pct" },
+        { "match": "Pour préparer ce rapport, elle a travaillé pendant une demi-heure avant la réunion.", "g": "prop-fractions-pct" },
+        { "match": "Plus que cent personnes ont signé cette pétition en une matinée.", "g": "prop-approx-words" },
+        { "match": "Pour le dîner, nous avons acheté une douzaine d'huîtres et invité une douzaine d'amis.", "g": "prop-approx-words", "tier": "detail" },
+        { "match": "Cet observatoire a été fondé il y a quelque quarante ans dans les Alpes.", "g": "prop-approx-words", "tier": "detail" },
+        { "match": "Au cours du trimestre, plus de la moitié des demandes ont été traitées en ligne.", "g": "prop-approx-words" },
+        { "match": "Selon les derniers relevés, 10 % des logements restent vacants dans le centre ancien.", "g": "prop-verb-agree", "tier": "detail" },
+        { "match": "Depuis deux ans, le nombre de candidats inscrits augmente régulièrement dans cette filière.", "g": "prop-verb-agree" },
+        { "match": "Malgré les aides locales, le nombre de demandeurs d'emploi augmentent encore cet hiver.", "g": "prop-verb-agree" },
+        { "match": "Chaque année, un grand nombre de bénévoles participent à la collecte alimentaire.", "g": "prop-verb-agree", "tier": "detail" },
+        { "match": "Dans cette promotion, plus d'un étudiant a obtenu une bourse, et moins de deux mois ont suffi pour monter le dossier.", "g": "prop-verb-agree", "tier": "detail" },
+        { "match": "Le rapport annuel constate une baisse de 3 points du taux de chômage.", "g": "prop-change-de-a" },
+        { "match": "Après une crise brutale du secteur, les commandes ont chuté de 40 % en un seul trimestre.", "g": "prop-change-de-a", "tier": "detail" },
+        { "match": "À l'issue du concert, la plupart du public a applaudi longuement l'orchestre.", "g": "prop-plupart-det", "tier": "detail" },
+        { "match": "La plupart du temps, nos clients préfèrent recevoir leur facture par courriel.", "g": "prop-plupart-det" },
+        { "match": "Nous avons sondé quarante habitants ; la plupart souhaitent davantage de pistes cyclables.", "g": "prop-plupart-det" },
+        { "match": "Parmi les candidats reçus, la plupart d'entre eux maîtrisent déjà deux langues étrangères.", "g": "prop-plupart-det" },
+        { "match": "Sur les vingt invités, la plupart d'eux ont déjà confirmé leur présence.", "g": "prop-plupart-det" },
+        { "match": "En été, beaucoup d'entre nous préfèrent voyager en train plutôt qu'en avion.", "g": "prop-plupart-det" },
+        { "match": "La rénovation de la façade coûtera deux milles euros à chaque propriétaire.", "g": "prop-million-vs-mille" },
+        { "match": "Le recensement dénombre deux millions cinq cent mille habitants dans cette métropole.", "g": "prop-million-vs-mille" },
+        { "match": "Chaque été, des milliers de visiteurs parcourent les sentiers côtiers de Bretagne.", "g": "prop-million-vs-mille" },
+        { "match": "Le rapport indique que cette ligne transporte 10 000 voyageurs par jour ouvrable.", "g": "prop-decimals-format" },
+        { "match": "Le taux de réussite à l'examen est de 84 % cette année dans l'académie.", "g": "prop-value-verbs" },
+        { "match": "Selon l'observatoire local, la hausse des loyers est 5 % cette année.", "g": "prop-value-verbs" },
+        { "match": "D'après le devis final, le coût total des travaux s'élève à quarante mille euros.", "g": "prop-value-verbs" },
+        { "match": "L'affluence du salon avoisine cent mille visiteurs cette année.", "g": "prop-value-verbs", "tier": "detail" },
+        { "match": "Cette université accueille huit mille étudiants, dont mille deux cents étrangers.", "g": "prop-value-verbs" },
+        { "match": "Le chiffre d'affaires de la coopérative progresse, mais le nombre de commandes reste stable.", "g": "prop-value-verbs", "tier": "detail" },
+        { "match": "Ce nouveau train est deux fois plus rapide que l'ancien modèle.", "g": "prop-multiples" },
+        { "match": "En dix ans, la commune a multiplié par deux le nombre de bornes de recharge.", "g": "prop-multiples" },
+        { "match": "Cette année, l'association reçoit trois fois plus de dossiers que lors de la première édition.", "g": "prop-multiples" },
+        { "match": "Le taux de recyclage est passé de 20 % à 25 % : en écart absolu, il a augmenté de 5 points.", "g": "prop-points-vs-pct" },
+        { "match": "Le taux d'équipement est passé de 20 % à 25 % : rapportée au niveau de départ, la hausse relative est de 25 %.", "g": "prop-points-vs-pct" },
+        { "match": "L'association a planté trois cents arbres le long du canal.", "g": "prop-vingt-cent-s", "tier": "detail" },
+        { "match": "Pour vérifier cette citation, ouvrez le manuel à la page quatre-vingt.", "g": "prop-vingt-cent-s", "tier": "detail" },
+        { "match": "Selon les rectifications de 1990, le musée conserve trois-cent-cinquante gravures anciennes.", "g": "prop-vingt-cent-s", "tier": "detail" }
       ]
     },
     "comparaison-nuances": {

@@ -31,6 +31,7 @@ const REQUIRED_ALL = [
   "pluriel",
   "adj-place",
   "accord-pp",
+  "proportion",
   "articles-nuances",
 ];
 
@@ -708,6 +709,7 @@ test("determiner batch: complete contracts, locked nomination pools, a drill for
     "adj-agree": [62, 4, 8],
     pluriel: [60, 4, 7],
     "adj-place": [51, 4, 6],
+    proportion: [59, 4, 6],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -859,6 +861,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       advanced: ["adj-dernier-prochain", "adj-before-elision", "adj-before-des-to-de", "adj-subjective-front", "adj-differents-divers", "adj-nouveau-neuf-nuances", "adj-long-complement-post"],
       detail: ["adj-meaning-shift-more", "adj-front-liaison"],
     },
+    proportion: {
+      core: ["prop-fractions-pct", "prop-approx-words", "prop-verb-agree", "prop-change-de-a"],
+      advanced: ["prop-plupart-det", "prop-million-vs-mille", "prop-decimals-format", "prop-value-verbs", "prop-multiples", "prop-points-vs-pct"],
+      detail: ["prop-vingt-cent-s"],
+    },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
     const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
@@ -919,6 +926,8 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
     "ni-ni-article": ["restriction#rest-ni-ni-article", "articles-nuances#art-zero-structures"],
     "ne-que-keeps-article": ["restriction#rest-ne-que-article", "articles-nuances#art-neg-keep"],
+    "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
+    "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
