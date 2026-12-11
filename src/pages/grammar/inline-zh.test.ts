@@ -215,10 +215,10 @@ const LOCKED_WRONG = [
   "cause-consequence r5 *tellement de faim",
   "opposition-concession r5 *quelque soit",
   "but r4 *de manière de",
-  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
+  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r6 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",
-  "cond-incertain r5 *Selon X, il paraît que…",
-  "cond-incertain r5 *irait fermer",
+  "cond-incertain r6 *Selon X, il paraît que…",
+  "cond-incertain r6 *irait fermer",
   "prepositions r11 *par le kilo",
   "prepositions pf5 *par le kilo",
   "lieu r3 *dessus le lit",

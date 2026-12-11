@@ -25,6 +25,7 @@ const REQUIRED_ALL = [
   "futur",
   "imperatif",
   "conditionnel",
+  "cond-incertain",
 ];
 
 test("normalization preserves full sentences", () => {

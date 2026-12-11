@@ -519,6 +519,342 @@
         "y": "Tu pourrais au moins… ! 用条件式委婉或带抱怨地责备对方，原句正确。",
         "g": "cond-reading-uses"
       }
+    ],
+    "cond-incertain": [
+      {
+        "k": "f",
+        "s": "Selon la presse, les deux groupes {seraient en train de} négocier une fusion.",
+        "r": [],
+        "h": "辨认未证实的正在进行动作：划线部分对吗？有错就改正",
+        "z": "据媒体报道，这两家集团据称正在洽谈合并。",
+        "y": "serait / seraient en train de + 不定式用来表示「据称正在进行」，原句正确。",
+        "g": "incertain-pres"
+      },
+      {
+        "s": "D'après la police, le suspect, dont l'identité reste à confirmer, [aurait] environ quarante-cinq ans.",
+        "x": [
+          ["a", "句中说明身份尚待核实，直陈式会把年龄当作已确认事实"],
+          ["avait", "未完成过去时用于过去背景，不用于当前尚未证实的年龄估计"],
+          ["ait", "虚拟式不能单独用于陈述主句"]
+        ],
+        "h": "avoir（尚未核实的年龄估计）",
+        "z": "据警方称，这名身份尚待核实的嫌疑人大约四十五岁。",
+        "y": "新闻里估计尚未核实的年龄或数量时，用条件式现在时 aurait。",
+        "g": "incertain-pres"
+      },
+      {
+        "k": "f",
+        "s": "Selon la police, le voleur {entrerait} par la fenêtre hier soir.",
+        "r": ["serait entré"],
+        "z": "据警方称，窃贼昨晚可能是从窗户潜入的。",
+        "y": "事件发生在昨晚（hier soir）且尚未证实，要用条件式过去时；entrer 用 être 作助动词 → serait entré。",
+        "g": "incertain-passe"
+      },
+      {
+        "k": "t",
+        "s": "Selon les enquêteurs, le suspect [n'aurait pas agi] seul cette nuit-là.",
+        "a": [],
+        "h": "ne pas agir（未证实的过去事件）",
+        "z": "据调查人员称，嫌疑人当晚可能不是独自作案。",
+        "y": "条件式过去时的否定框住助动词：n'aurait pas + 过去分词 agi。",
+        "g": "incertain-passe"
+      },
+      {
+        "k": "f",
+        "s": "Selon ce rapport officiel, la consommation d'électricité {a baissé} de 4 % cette année.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正（中性转述官方报告数据）",
+        "z": "根据这份官方报告，今年的用电量下降了 4%。",
+        "y": "selon / d'après 后接直陈式完全合法，用来中性转述观点或数据，原句正确。",
+        "g": "incertain-vs-ind"
+      },
+      {
+        "k": "f",
+        "s": "Le ministre l'a confirmé : la réforme {serait adoptée} hier.",
+        "r": ["a été adoptée"],
+        "z": "部长已经证实：这项改革昨天已获通过。",
+        "y": "句首已明确「部长证实了」，已确认的过去被动事件须用直陈式复合过去时被动语态 a été adoptée。",
+        "g": "incertain-vs-ind"
+      },
+      {
+        "k": "f",
+        "s": "Selon la police, deux personnes seraient {entré} dans la banque.",
+        "r": ["entrées"],
+        "z": "据警方称，有两个人可能进入了银行。",
+        "y": "entrer 用 être 作助动词，条件式过去时的过去分词须与阴性复数主语 deux personnes 配合 → entrées。",
+        "g": "incertain-etre-agree"
+      },
+      {
+        "k": "f",
+        "s": "Selon les enquêteurs, les voleurs auraient {emportés} les bijoux.",
+        "r": ["emporté"],
+        "z": "据调查人员称，窃贼可能偷走了这些珠宝。",
+        "y": "emporter 用 avoir 作助动词，直接宾语 les bijoux 在动词后面，过去分词不与主语配合 → emporté。",
+        "g": "incertain-etre-agree"
+      },
+      {
+        "k": "f",
+        "s": "Selon le journal, les mesures qu'il aurait {annoncées} entreraient en vigueur en mai.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正",
+        "z": "据报载，他据称宣布的措施可能于五月生效。",
+        "y": "avoir 助动词在直接宾语 que（指代阴性复数 les mesures）前置时，过去分词与该直宾配合为 annoncées，原句正确。",
+        "g": "incertain-etre-agree"
+      },
+      {
+        "s": "D'après les secours, la skieuse se serait [cassé] la jambe en tombant.",
+        "x": [
+          ["cassée", "后面有直接宾语 la jambe，se 是间接宾语，过去分词不配合"],
+          ["casser", "助动词 serait 后须接过去分词而非不定式"],
+          ["cassés", "la skieuse 为单数且 se 是间接宾语，过去分词不变"]
+        ],
+        "h": "se casser（注意后面有直接宾语 la jambe）",
+        "z": "据救援人员称，这位滑雪者在摔倒时可能摔断了腿。",
+        "y": "se casser la jambe 中 la jambe 是直接宾语，se 是间接宾语，过去分词不与主语配合 → cassé。",
+        "g": "incertain-etre-agree"
+      },
+      {
+        "k": "f",
+        "s": "Selon un témoin, le pont {serait été} fermé vers dix-huit heures.",
+        "r": ["aurait été"],
+        "z": "据一名目击者称，这座桥可能在十八点左右被关闭了。",
+        "y": "être 的复合时态助动词是 avoir，过去被动条件式须用 aurait été，不能写 serait été。",
+        "g": "incertain-passive"
+      },
+      {
+        "k": "f",
+        "s": "D'après les médias, deux otages {auraient} libérés ce matin.",
+        "r": ["auraient été"],
+        "z": "据媒体报道，今早可能有两名人质获释。",
+        "y": "未证实的过去被动事件须保留被动助动词 été：auraient été libérés。",
+        "g": "incertain-passive"
+      },
+      {
+        "s": "Selon la presse, le suspect [serait retenu] en ce moment par la police frontalière.",
+        "x": [
+          ["aurait retenu", "主动语态，意思是「嫌疑人扣留了别人」，与施事短语 par la police 矛盾"],
+          ["serait été retenu", "être 的复合时态不用 être 作助动词，不能写 serait été"],
+          ["soit retenu", "虚拟式不能用于独立陈述句"]
+        ],
+        "h": "retenir（当前未证实的被动状态）",
+        "z": "据媒体报道，嫌疑人目前可能正被边防警察扣留。",
+        "y": "en ce moment 与 par la police 表明是当前被动状态，及物动词 retenir 用 serait retenu。",
+        "g": "incertain-serait-pp"
+      },
+      {
+        "s": "D'après les témoins, le conducteur [serait parti] avant l'arrivée des secours, tandis que le passager serait blessé.",
+        "x": [
+          ["aurait parti", "partir 是用 être 作助动词的不及物动词，不能用 avoir"],
+          ["partirait", "事件发生在救援到达之前（已发生），须用条件式过去时"],
+          ["soit parti", "虚拟式不能单独用于陈述主句"]
+        ],
+        "h": "partir（已发生但未证实）",
+        "z": "据目击者称，司机可能在救援到达前就离开了，而乘客目前可能受了伤。",
+        "y": "partir 主动助动词是 être，serait parti 表已发生的过去事件；对比后半句及物动词 blesser 的 serait blessé（当前状态）。",
+        "g": "incertain-serait-pp"
+      },
+      {
+        "k": "t",
+        "s": "Rien n'est encore officiel, mais la route [serait bloquée] actuellement par des manifestants.",
+        "a": [],
+        "h": "bloquer（当前未证实的被动状态）",
+        "z": "目前尚未正式公布，但这条路现在可能被示威者堵住了。",
+        "y": "actuellement 与施事短语 par des manifestants 指当前被动状态，用 serait + 配合分词 → serait bloquée。",
+        "g": "incertain-serait-pp"
+      },
+      {
+        "k": "f",
+        "s": "Selon une source locale, le musée {serait} cambriolé par deux individus hier soir.",
+        "r": ["aurait été"],
+        "z": "据当地消息源称，博物馆昨晚可能遭两人入室盗窃。",
+        "y": "hier soir 和 par deux individus 表明这是已发生的过去被动事件，须用 aurait été，不用 serait。",
+        "g": "incertain-serait-pp"
+      },
+      {
+        "k": "f",
+        "s": "D'après nos informations, l'accord {serait} toujours examiné par la commission.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正（表示当前正在进行的被动状态）",
+        "z": "据我们了解，这项协议目前可能仍在由委员会审议。",
+        "y": "toujours 与 par la commission 表明是当前被动状态，及物动词 examiner 用 serait examiné，原句正确。",
+        "g": "incertain-serait-pp"
+      },
+      {
+        "k": "f",
+        "s": "Il paraît que le directeur {serait} malade.",
+        "r": ["est"],
+        "h": "按规范书面语判断：划线部分对吗？有错就改正",
+        "z": "听说主任生病了。",
+        "y": "规范书面语与考试要求 il paraît que 后接直陈式（est），避免重复表达保留。",
+        "g": "incertain-il-parait"
+      },
+      {
+        "k": "f",
+        "s": "Selon le journal, {il paraît que le maire aurait démissionné}.",
+        "r": ["le maire aurait démissionné"],
+        "z": "据报载，市长可能已经辞职了。",
+        "y": "selon le journal 与 il paraît que 语义重复，保留一个来源标记即可 → Selon le journal, le maire aurait démissionné。",
+        "g": "incertain-il-parait"
+      },
+      {
+        "k": "f",
+        "s": "Dans un article de presse : « On dit que la réalisatrice {préparerait} un nouveau film. »",
+        "r": [],
+        "h": "在新闻语境下辨认该用法：划线部分可接受吗？有错就改正",
+        "z": "一篇新闻报道中写道：“据说这位女导演正在筹备一部新电影。”",
+        "y": "规范写作里肯定 on dit que 常接直陈式，但新闻与口语中也偶见条件式加强保留，读到能认即可，原句正确。",
+        "g": "incertain-il-parait"
+      },
+      {
+        "s": "Après cette longue journée, il [paraît] très fatigué.",
+        "x": [
+          ["paraîtrait que", "后接形容词 fatigué，不能带连词 que"],
+          ["paraisse", "虚拟式不能单独用于陈述主句"],
+          ["paru", "单独过去分词不能作主句谓语"]
+        ],
+        "h": "paraître + 形容词（看起来……）",
+        "z": "漫长的一天过后，他看起来非常疲惫。",
+        "y": "il paraît + 形容词是人称主语结构，意思是「他看起来……」，区别于无人称 il paraît que。",
+        "g": "incertain-il-parait"
+      },
+      {
+        "k": "f",
+        "s": "« {Il paraîtrait} que l'exposition sera prolongée d'un mois. »",
+        "r": [],
+        "h": "辨认更弱的传闻表达：划线部分对吗？有错就改正",
+        "z": "“听传闻说，这场展览会延长一个月。”",
+        "y": "把主句改为条件式 il paraîtrait que 可表达比 il paraît que 更弱的传闻语气，原句正确。",
+        "g": "incertain-il-parait"
+      },
+      {
+        "s": "Hier, le directeur a annoncé que l'usine [ouvrirait] ses portes en juin.",
+        "x": [
+          ["ouvre", "主句是过去时 a annoncé，表示当时看向之后的将来要用条件式"],
+          ["ouvrait", "未完成过去时表示当时持续状态，不表示六月将要开张"],
+          ["ait ouvert", "虚拟式过去时不能接在肯定 annoncer que 之后"]
+        ],
+        "h": "ouvrir（过去视角下的将来）",
+        "z": "昨天厂长宣布工厂将于六月开业。",
+        "y": "此处条件式出现在过去主句 a annoncé que 之后，表示「过去的将来」，并非未证实消息。",
+        "g": "incertain-vs-other-cond"
+      },
+      {
+        "s": "Selon un journal sportif, l'attaquant [serait] blessé au genou depuis mardi.",
+        "x": [
+          ["doit être", "il doit être 表示说话人自己根据线索推断，而非转述媒体未证实消息"],
+          ["devait être", "未完成过去时表示过去当时的推断或义务，不符合 depuis mardi 的现状转述"],
+          ["soit", "虚拟式不能用于独立陈述句"]
+        ],
+        "h": "转述媒体尚未证实的消息（非个人推断）",
+        "z": "据一家体育报称，这名前锋从周二起可能膝盖受伤了。",
+        "y": "il doit être 表说话人自己的推断，转述他人尚未证实的消息用条件式 il serait。",
+        "g": "incertain-vs-other-cond"
+      },
+      {
+        "s": "D'après le calendrier du ministère, la nouvelle ligne [devrait] entrer en service en octobre.",
+        "x": [
+          ["doive", "虚拟式不能用于陈述主句"],
+          ["devait", "未完成过去时表示过去原计划，不匹配十月投运的当前日程预计"],
+          ["serait", "serait 不能直接接不定式 entrer"]
+        ],
+        "h": "devoir（新闻里的合理预计）",
+        "z": "根据该部门的日程表，新线路预计将于十月投入运营。",
+        "y": "新闻语境里的 devrait + 不定式表示按日程作出的合理预计，而非向人提建议。",
+        "g": "incertain-vs-other-cond"
+      },
+      {
+        "s": "D'après les météorologues, la tempête [pourrait] atteindre la côte bretonne cette nuit.",
+        "x": [
+          ["puisse", "虚拟式不能用于陈述主句"],
+          ["pouvait", "未完成过去时表示过去，与 cette nuit 的气象预测不符"],
+          ["aurait", "avoir 条件式不能直接接不定式 atteindre"]
+        ],
+        "h": "pouvoir（新闻里的客观可能）",
+        "z": "据气象学家预测，风暴今晚可能会抵达布列塔尼海岸。",
+        "y": "新闻里的 pourrait + 不定式表示事件发生的客观可能性，而非礼貌请求。",
+        "g": "incertain-vs-other-cond"
+      },
+      {
+        "s": "[À en croire] nos informations, les négociations reprendraient dès lundi.",
+        "x": [
+          ["Malgré", "malgré 表示「尽管」，不能引出消息来源"],
+          ["Pourvu que", "pourvu que 引导愿望从句且后接虚拟式，不接名词短语"],
+          ["Bien que", "bien que 引导让步从句，不接名词短语"]
+        ],
+        "h": "引出未证实的消息来源",
+        "z": "据我们掌握的消息，谈判可能从周一起重启。",
+        "y": "报刊常用 à en croire / de source sûre / selon nos informations 配合条件式引出消息来源。",
+        "g": "incertain-sources"
+      },
+      {
+        "k": "f",
+        "s": "Il semblerait que la réunion {soit} reportée à la semaine prochaine.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正",
+        "z": "会议似乎被推迟到了下周。",
+        "y": "il semblerait que 表达更强保留，从句多接虚拟式（soit），也见直陈式或条件式，原句正确。",
+        "g": "incertain-sources"
+      },
+      {
+        "k": "f",
+        "s": "L'auteur {présumé} du vol a été entendu par les enquêteurs ce matin.",
+        "r": [],
+        "h": "辨认新闻中表示尚未定罪或保留的词汇：划线部分对吗？有错就改正",
+        "z": "这起盗窃案的嫌疑人今天上午接受了调查人员的问询。",
+        "y": "新闻里除条件式外，还常用 présumé、soi-disant、prétendre que 等词汇标示保留态度，原句正确。",
+        "g": "incertain-sources"
+      },
+      {
+        "s": "Le porte-parole affirme que le site [est] désormais sécurisé.",
+        "x": [
+          ["soit", "肯定句的 affirmer que 转述多接直陈式，不接虚拟式"],
+          ["être", "que 引导完整从句需要变位动词"],
+          ["fût", "文学虚拟式未完成过去时不用于肯定 affirmer que 后"]
+        ],
+        "h": "être（affirmer que 转述）",
+        "z": "发言人声称该场地现已处于安全状态。",
+        "y": "affirmer que、déclarer que 等转述动词在肯定句中多接直陈式 → est。",
+        "g": "incertain-sources"
+      },
+      {
+        "k": "f",
+        "s": "Il y {aurait}, selon moi, une contradiction dans ce raisonnement.",
+        "r": [],
+        "h": "辨认议论文中缓和论断的条件式：划线部分对吗？有错就改正",
+        "z": "在我看来，这一推理中或许存在一处矛盾。",
+        "y": "议论文常用 Il y aurait, selon moi, … 缓和个人论断，使表达更克制客观，原句正确。",
+        "g": "incertain-hedging"
+      },
+      {
+        "s": "D'après les historiens, ce château [aurait été construit] au début du XIVe siècle.",
+        "x": [
+          ["construirait", "主动条件式现在时，既语态不对也与十四世纪的过去年代不符"],
+          ["soit construit", "虚拟式不能单独用于陈述主句"],
+          ["ait construit", "虚拟式过去时且为主动语态，不能用于独立陈述句"]
+        ],
+        "h": "construire（历史考据推测）",
+        "z": "据历史学家考证，这座城堡可能建于十四世纪初。",
+        "y": "历史与文献考据中用条件式过去时表示基于间接证据的推测 → aurait été construit。",
+        "g": "incertain-hedging"
+      },
+      {
+        "k": "f",
+        "s": "Titre de journal : « Le musée du Louvre {préparerait} une exposition inédite. »",
+        "r": [],
+        "h": "辨认新闻标题省略来源的条件式：划线部分对吗？有错就改正",
+        "z": "报纸标题：“卢浮宫博物馆据称正在筹备一场前所未有的展览。”",
+        "y": "新闻标题常省略 selon / d'après 等来源短语，直接用条件式标示消息尚未证实，原句正确。",
+        "g": "incertain-questions-titles"
+      },
+      {
+        "k": "f",
+        "s": "En une du journal : « Le témoin {aurait-il} caché une partie de la vérité ? »",
+        "r": [],
+        "h": "辨认报刊里表质疑或推测的条件式倒装问句：划线部分对吗？有错就改正",
+        "z": "报纸头版：“证人是否隐瞒了部分真相？”",
+        "y": "条件式倒装问句常用于提出质疑或谨慎推测，不一定是在转述他人说法，原句正确。",
+        "g": "incertain-questions-titles"
+      }
     ]
   }
 }

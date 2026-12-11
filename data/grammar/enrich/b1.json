@@ -11261,7 +11261,7 @@
     "cond-incertain": {
       "format": "tiered",
       "category": "tense",
-      "intro": "新闻报道和公开转述里常用条件式交代尚未得到证实的消息，表示说话人不为其真实性担保，中文译文通常加上「据称」「据报道」「可能」。先掌握核心层：按消息涉及的时间选条件式现在时或过去时，以及直陈式与条件式的立场对比；进阶层展开 être 配合、过去被动、il paraît que / on dit que 辨析以及与其他条件式用法的区分；细节层补充新闻来源表达与学术考据保留。",
+      "intro": "新闻报道和公开转述里常用条件式交代尚未得到证实的消息，表示说话人不为其真实性担保，中文译文通常加上「据称」「据报道」「可能」。先掌握核心层：按消息涉及的时间选条件式现在时或过去时，以及直陈式与条件式的立场对比；进阶层展开 être 配合、过去被动、serait + 过去分词辨析、il paraît que / on dit que 语式以及与其他条件式用法的区分；细节层补充新闻来源表达、学术考据保留以及标题与倒装问句里的条件式。",
       "motto": "未证实消息用条件：现在或将来用现在时，过去用过去时；il paraît que 用直陈，être 须配合",
       "decide": [
         "先看句中有没有已确认事实的线索，或带「听说」含义的主句结构？ → 已官方公布、本人证实等确凿事实用直陈式；il paraît que 与肯定 on dit que 本身已表示「听说」，规范写作与考试一般直接用直陈式、避免重复表保留；若说话人对消息真实性有所保留（常配 selon / d'après）→ 进入下一步",
@@ -11269,15 +11269,23 @@
         "这条未证实的消息涉及什么时间？ → 现在的状况或将来的事用条件式现在时（serait、donnerait）；已经发生或完成的事用条件式过去时（avoir / être 的条件式 + 过去分词）",
         "用条件式过去时时，核对助动词与过去分词配合 → 一般动词及被动语态（aurait été + 过去分词）用 avoir；entrer、arriver、partir、tomber 等不及物位移动词和代词式动词用 être，并按规则进行性数配合"
       ],
+      "related": [
+        "cond-passe",
+        "discours-indirect",
+        "subj-indicatif",
+        "accord-pp",
+        "modaux",
+        "impersonnel"
+      ],
       "rules": [
         {
           "id": "incertain-pres",
           "tier": "core",
           "group": "时间定位",
           "h": "现在状况或将来事件尚未证实 → 条件式现在时",
-          "text": "报道或转述还没有得到证实的当前状况、正在酝酿的动向或将来可能发生的事件时，用条件式现在时表达说话人的保留态度。翻译成中文时要加上「据称」「据报道」「据说」或「可能」，以区别于已确认的事实。",
+          "text": "报道或转述尚未证实的当前状况、正在酝酿的动向、将来事件或数量年龄估计（如 aurait 45 ans）时，用条件式现在时表达保留。中文译文加上「据称 / 据说 / 可能」以区别于已确认事实。此外，serait en train de + 不定式表示「据称正在进行」，读到能认即可。",
           "formula": [
-            "主语 + 条件式现在时（据称现在 / 将来……）"
+            "主语 + 条件式现在时（据称现在 / 将来……；数量、年龄估计）"
           ],
           "ex": [
             [
@@ -11294,6 +11302,16 @@
               "{p:Selon} la presse, le ministre {v:quitterait} le gouvernement avant l'été.",
               "据媒体报道，这位部长可能在夏天前离开政府。",
               "selon + 来源 + 条件式现在时"
+            ],
+            [
+              "{p:Selon} la presse, les deux groupes {v:seraient en train de} négocier une fusion.",
+              "据媒体报道，两家集团据称正在洽谈合并。",
+              "serait en train de + 不定式：据称正在，读到能认"
+            ],
+            [
+              "{p:D'après} la police, le suspect {v:aurait} quarante-cinq ans.",
+              "据警方称，嫌疑人大约四十五岁。",
+              "数量与年龄的未核实估计用条件式现在时"
             ]
           ]
         },
@@ -11302,9 +11320,9 @@
           "tier": "core",
           "group": "时间定位",
           "h": "已发生事件尚未证实 → 条件式过去时",
-          "text": "消息涉及已经发生或已经完成的事件，但尚未经官方或调查核实时，用条件式过去时（助动词 {v:avoir} 或 {v:être} 的条件式现在时 + 过去分词）。社会新闻、事故与案件初步报道里非常常见。",
+          "text": "消息涉及已经发生或完成的事件、但尚未经核实时，用条件式过去时（助动词 {v:aurait} / {v:serait} + 过去分词）。判断时把「是否已核实」与「是否已完成」分开看：结合 hier、déjà 等时间线索、宾语与上下文共同定过去时，不靠单个词机械判定。否定框住助动词（n'aurait pas agi seul）。",
           "formula": [
-            "主语 + {v:aurait} / {v:serait}（等条件式助动词）+ 过去分词（据称已经……）"
+            "主语 + {v:aurait} / {v:serait}（等条件式助动词）+ 过去分词（否定：n'aurait pas + 过去分词）"
           ],
           "ex": [
             [
@@ -11316,6 +11334,11 @@
               "Le cambrioleur {v:serait entré} par une fenêtre du rez-de-chaussée.",
               "据称窃贼是从一楼的一扇窗户潜入的。",
               "entrer 用 être → serait entré"
+            ],
+            [
+              "Le suspect n'{v:aurait} pas {v:agi} seul hier soir.",
+              "据称嫌疑人昨晚并非独自作案。",
+              "否定框住助动词：n'aurait pas agi"
             ]
           ]
         },
@@ -11324,10 +11347,10 @@
           "tier": "core",
           "group": "事实与保留",
           "h": "直陈式陈述确凿事实 vs 条件式表示保留",
-          "text": "面对同一条信息，用直陈式表示说话人将其当作已确认的事实来陈述（常见标志如 c'est officiel、le ministre a confirmé、il l'a annoncé lui-même），用条件式则表示信息来自外部渠道、说话人不担保其真实性，新闻中常配 {p:selon}、{p:d'après} + 消息来源。",
+          "text": "面对同一条消息，用直陈式表示当作已确认事实来陈述（确认标志如 c'est officiel、a confirmé、il l'a annoncé lui-même），用条件式则标示说话人不担保其真实性，常配 {p:selon}、{p:d'après} + 来源。注意 selon / d'après + 直陈式也完全合法，用于中性转述观点或数据。",
           "formula": [
-            "直陈式 = 已确认事实；条件式 = 未证实、有所保留",
-            "{p:selon} / {p:d'après} + 消息来源 + 条件式"
+            "直陈式 = 当作事实；条件式 = 不担保、表保留",
+            "{p:selon} / {p:d'après} + 条件式（不担保）或 + 直陈式（中性转述）"
           ],
           "ex": [
             [
@@ -11344,6 +11367,16 @@
               "{p:D'après} plusieurs témoins, la route {v:serait} toujours bloquée.",
               "据多名目击者称，这条路目前可能仍然封着。",
               "d'après + 来源 + 条件式表保留"
+            ],
+            [
+              "{p:Selon} ce rapport officiel, la consommation {v:a baissé} de 4 %.",
+              "根据这份官方报告，用电量下降了 4%。",
+              "selon + 直陈式：中性转述官方数据，完全合法"
+            ],
+            [
+              "Le ministre l'a confirmé : la réforme {v:a été adoptée} hier.",
+              "部长已证实：这项改革昨天已获通过。",
+              "已有确认标志 a confirmé → 用直陈式"
             ]
           ]
         },
@@ -11352,10 +11385,10 @@
           "tier": "advanced",
           "group": "助动词、被动与语境辨析",
           "h": "être 不及物动词与代词式动词的条件式过去时配合",
-          "text": "条件式过去时的助动词选择和过去分词配合与复合过去时相同：用 {v:être} 的不及物位移动词（entrer、partir、arriver、tomber、mourir、rester 等）过去分词须与主语性数配合；代词式动词同样用 {v:être}，本质代词式动词以及自反代词作直接宾语的代词式动词（如 s'effondrer、se percuter）也要相应配合。",
+          "text": "助动词与配合同复合过去时：用 {v:être} 的不及物动词分词与主语配合；代词式动词用 {v:être}，se 是直接宾语时配合（如 s'effondrer、se percuter），se 是间接宾语时不配合（如 se serait cassé la jambe）。avoir 动词直宾在后不配合，仅前置直宾才配合（如 qu'il aurait annoncées），读到能认即可。",
           "formula": [
-            "être 动词：{v:serait} / {v:seraient} + 与主语性数配合的过去分词",
-            "代词式动词：se {v:serait} / se {v:seraient} + 按代动词规则配合的过去分词"
+            "être 动词：{v:serait} / {v:seraient} + 与主语配合的过去分词",
+            "代词式动词：se 为直宾配合，se 为间宾不配合（se serait cassé la jambe）"
           ],
           "ex": [
             [
@@ -11367,6 +11400,21 @@
               "La passerelle se {v:serait} effondr{a:ée} pendant l'orage.",
               "据称这座人行天桥在暴风雨期间坍塌了。",
               "本质代词式动词 s'effondrer 与阴性主语配合"
+            ],
+            [
+              "Les voleurs {v:auraient emporté} les bijoux.",
+              "据称窃贼偷走了这些珠宝。",
+              "avoir 动词直宾在后，过去分词不配合"
+            ],
+            [
+              "Les mesures qu'il {v:aurait annoncées} restent à confirmer.",
+              "他据称宣布的措施尚待核实。",
+              "avoir + 前置直宾 que（les mesures）引起配合，读到能认"
+            ],
+            [
+              "La skieuse se {v:serait cassé} la jambe en tombant.",
+              "据称这位滑雪者摔倒时摔断了腿。",
+              "后有直宾 la jambe，se 是间接宾语，不配合"
             ]
           ]
         },
@@ -11374,8 +11422,8 @@
           "id": "incertain-passive",
           "tier": "advanced",
           "group": "助动词、被动与语境辨析",
-          "h": "未证实过去被动：aurait été / auraient été + 配合分词",
-          "text": "报道尚未证实的过去被动事件时，使用被动语态的条件式过去时：助动词是 {v:avoir} 的条件式（{v:aurait été} / {v:auraient été}），再加与主语性数配合的过去分词。être 的复合时态助动词是 avoir，因此不要误写成 *serait été。",
+          "h": "未证实的过去被动：aurait été + 配合分词",
+          "text": "报道尚未证实的过去被动事件时，使用被动语态的条件式过去时：助动词是 {v:avoir} 的条件式（{v:aurait été} / {v:auraient été}），再加与主语性数配合的过去分词，不能漏掉 été。être 的复合时态助动词是 avoir，因此不要误写成 *serait été。",
           "formula": [
             "主语 + {v:aurait été} / {v:auraient été} + 与主语性数配合的过去分词"
           ],
@@ -11389,6 +11437,39 @@
               "Selon nos informations, deux suspectes {v:auraient été} interpell{a:ées} hier soir.",
               "据我们了解，昨晚可能有两名女性嫌疑人被拘捕。",
               "阴性复数主语 → auraient été interpellées"
+            ],
+            [
+              "D'après les médias, deux otages {v:auraient été} libérés ce matin.",
+              "据媒体报道，今早可能有两名人质获释。",
+              "过去被动不能漏掉 été"
+            ]
+          ]
+        },
+        {
+          "id": "incertain-serait-pp",
+          "tier": "advanced",
+          "group": "助动词、被动与语境辨析",
+          "h": "serait + 过去分词：现在被动还是过去事件",
+          "text": "遇到 serait / seraient + 过去分词，要结合主动助动词、施事短语（par…）和时间锚一起判断，不靠分词外形单独定答案：一般及物动词（retenir、blesser、bloquer 等）用 serait + 分词表示现在被动或当前状态（serait retenu / blessé）；用 être 的不及物动词（partir、entrer 等）则是已发生的过去事件（serait parti）。已发生的过去被动事件用 aurait été，不用 serait + 分词。",
+          "formula": [
+            "及物动词：serait + 分词 = 现在被动 / 状态（过去被动用 aurait été + 分词）",
+            "être 不及物动词：serait + 分词 = 已发生的过去事件（serait parti）"
+          ],
+          "ex": [
+            [
+              "Selon nos informations, le voyageur {v:serait retenu} à l'aéroport depuis ce matin.",
+              "据我们了解，这名旅客从今早起可能正被扣留在机场。",
+              "及物动词 retenir：serait retenu 表现在被动或现状"
+            ],
+            [
+              "Le suspect {v:serait parti} hier soir, mais un témoin {v:serait blessé} actuellement.",
+              "嫌疑人昨晚可能已离开，而一名目击者目前可能受了伤。",
+              "对比 serait parti（过去）与 serait blessé（现状）"
+            ],
+            [
+              "Le musée {v:aurait été} cambriol{a:é} hier soir par deux individus.",
+              "博物馆昨晚可能遭两人入室盗窃。",
+              "已发生的过去被动事件用 aurait été，不用 serait + 分词"
             ]
           ]
         },
@@ -11396,11 +11477,11 @@
           "id": "incertain-il-parait",
           "tier": "advanced",
           "group": "助动词、被动与语境辨析",
-          "h": "il paraît que 与肯定 on dit que 的语式搭配",
-          "text": "{k:il paraît que} 与肯定句的 {k:on dit que} 不接虚拟式。因为主句本身已经表达了「听说、据传」，规范写作与考试一般接直陈式以避免重复表保留，也不要再叠用 selon / d'après（不要写成 *Selon X, il paraît que…）；实务新闻或口语里 on dit que 后偶见条件式进一步加强保留，但规范练习优先直陈式。另外，表示「据说即将」时，最近将来时 aller + 不定式不把助动词 aller 改成条件式（不说 *irait fermer）。",
+          "h": "il paraît que、on dit que 的语式",
+          "text": "{k:il paraît que} 与肯定 {k:on dit que} 不接虚拟式；规范书面语与考试要求接直陈式，且不叠用 selon（不写 *Selon X, il paraît que…）。新闻 / 口语里 on dit que 后偶见条件式，人称结构 il paraît + 形容词表「看起来」，il paraîtrait que 表更弱传闻，均读到能认。最近将来时不写 *irait fermer。",
           "formula": [
-            "{k:Il paraît que} / 肯定 {k:On dit que} + 直陈式（规范写法避免重复表保留）",
-            "来源二选一：{p:Selon} X, … 条件式 / {k:Il paraît que} … 直陈式"
+            "{k:Il paraît que} / 肯定 {k:On dit que} + 直陈式（来源二选一，不叠用）",
+            "il paraît + 形容词（「看起来」）· il paraîtrait que（更弱传闻）"
           ],
           "ex": [
             [
@@ -11412,6 +11493,16 @@
               "{k:On dit que} le centre culturel {v:ouvrira} une nouvelle salle l'an prochain.",
               "听说文化中心明年会新开一间放映厅。",
               "肯定 on dit que + 简单将来时 ouvrira"
+            ],
+            [
+              "Après ce long trajet, il {v:paraît} très fatigué.",
+              "长途跋涉后，他看起来非常疲惫。",
+              "人称主语 il paraît + 形容词表示「看起来」，读到能认"
+            ],
+            [
+              "{k:Il paraîtrait que} l'exposition sera prolongée d'un mois.",
+              "听传闻说，这场展览会延长一个月。",
+              "il paraîtrait que 表示更弱的传闻，读到能认"
             ]
           ]
         },
@@ -11420,9 +11511,10 @@
           "tier": "advanced",
           "group": "助动词、被动与语境辨析",
           "h": "按上下文区分新闻条件式、假设与礼貌请求",
-          "text": "条件式的形态本身相同，必须靠上下文分清它在句中起什么作用：没有 si 从句也没有请求语境、出现在新闻传闻或来源短语之后，才是未证实消息；有 si + 未完成过去时 / 愈过去时引出条件，是假设条件句（si 后不用条件式）；出现在 Bonjour、Excusez-moi、s'il vous plaît 等交际场景里，则是礼貌请求或委婉愿望。",
+          "text": "条件式同形多义，须靠语境区分：无 si、无请求、有来源才是未证实消息；有 si 从句是假设；请求场景是礼貌；过去主句后是过去的将来。另分清 il doit être（我推断）vs il serait（别人说），以及新闻里表预计将的 devrait + 不定式（非建议）和表有可能的 pourrait + 不定式（非请求）。",
           "formula": [
-            "{p:Selon} X / 新闻报道 → 未证实消息；{k:Si} 从句 → 假设；Bonjour / s'il vous plaît → 礼貌"
+            "有来源无 si → 未证实消息；有 si → 假设；请求场景 → 礼貌；过去主句后 → 过去的将来",
+            "il doit être（自推断）vs il serait（转述）；新闻 devrait（预计）/ pourrait（可能）"
           ],
           "ex": [
             [
@@ -11434,6 +11526,21 @@
               "Excusez-moi, {v:pourriez}-vous me confirmer l'horaire du train ?",
               "打扰一下，您能帮我确认一下火车的时刻吗？",
               "对话求助语境 → 礼貌请求，不是未证实消息"
+            ],
+            [
+              "Hier, la direction a annoncé que l'usine {v:ouvrirait} en juin.",
+              "昨天管理层宣布工厂将在六月开业。",
+              "过去主句后的条件式 = 过去的将来"
+            ],
+            [
+              "Il {v:doit être} malade（我推断）↔ Selon ses collègues, il {v:serait} malade（别人说）.",
+              "他一定是病了（推断）↔ 据同事说他可能病了（未证实）。",
+              "区分自我推断与未证实转述"
+            ],
+            [
+              "La nouvelle ligne {v:devrait} ouvrir en octobre et {v:pourrait} transporter 20 000 voyageurs par jour.",
+              "新线路预计十月开通，日均可能运送两万名乘客。",
+              "新闻里 devrait 表预计、pourrait 表客观可能"
             ]
           ]
         },
@@ -11441,11 +11548,11 @@
           "id": "incertain-sources",
           "tier": "detail",
           "group": "新闻与学术保留拓展",
-          "h": "新闻来源表达与 il semblerait que + 虚拟式",
-          "text": "除了 selon 和 d'après，法语报刊还常用 {p:à en croire}（如果相信……的说法）、de source policière / sûre（据警方 / 可靠消息）、selon nos informations（据本报了解）配合条件式。若改用主句 {k:il semblerait que}（似乎、看起来可能）表达更强保留，从句按规范接虚拟式，要注意与接直陈式的 il paraît que 区分。",
+          "h": "新闻来源表达与 il semblerait que",
+          "text": "报刊常用 {p:à en croire}、de source sûre、selon nos informations 配合条件式，也用 prétendre que、soi-disant、présumé 标示保留。{k:il semblerait que} 多接虚拟式，也见直陈式或条件式；affirmer / déclarer que 转述多接直陈式。以上表达均读到能认即可。",
           "formula": [
             "{p:à en croire} / de source sûre / selon nos informations + 条件式",
-            "{k:il semblerait que} + 虚拟式（对比 {k:il paraît que} + 直陈式）"
+            "{k:il semblerait que}（多接虚拟式，也见直陈/条件）；affirmer / déclarer que（多接直陈式）"
           ],
           "ex": [
             [
@@ -11456,7 +11563,17 @@
             [
               "{k:Il semblerait que} le projet {v:soit} reporté au printemps.",
               "这个项目似乎被推迟到了春天。",
-              "il semblerait que 后接虚拟式 soit"
+              "il semblerait que 多接虚拟式，读到能认"
+            ],
+            [
+              "Le suspect {k:présumé} prétend qu'il se trouvait ailleurs ce soir-là.",
+              "这名涉嫌人声称自己当晚身在别处。",
+              "présumé、prétendre que 标示保留，读到能认"
+            ],
+            [
+              "Le porte-parole {v:affirme} que le site {v:est} sécurisé.",
+              "发言人声称该场地已处于安全状态。",
+              "affirmer / déclarer que 转述多接直陈式，读到能认"
             ]
           ]
         },
@@ -11465,7 +11582,7 @@
           "tier": "detail",
           "group": "新闻与学术保留拓展",
           "h": "自我观点缓和与历史 / 学术考据推测",
-          "text": "保留条件式不仅用在新闻里，也常出现在议论文和学术文本中：表达个人看法时，用条件式可以给论断留有余地，使语气更客观克制；在历史、考古与文献考据中，用条件式过去时表示基于间接证据的年代或作者推测。",
+          "text": "保留条件式也常用于议论文和学术文本，读到能认即可：表达个人看法时用 Il y aurait, selon moi, … 缓和论断，使语气更克制；在历史、考古与文献考据中，用条件式过去时（如 aurait écrit vers 1650）表示基于间接证据的年代或作者推测。",
           "formula": [
             "观点缓和：Il y {v:aurait}, selon moi, …",
             "考据推测：L'auteur {v:aurait} + 过去分词（据推测曾……）"
@@ -11480,6 +11597,29 @@
               "L'auteur {v:aurait écrit} ce manuscrit vers 1650.",
               "据考证，作者可能是在 1650 年前后写下这份手稿的。",
               "学术考据中的过去推测 → 条件式过去时"
+            ]
+          ]
+        },
+        {
+          "id": "incertain-questions-titles",
+          "tier": "detail",
+          "group": "新闻与学术保留拓展",
+          "h": "标题与倒装问句里的条件式",
+          "text": "新闻标题常为了简洁而省略 selon / d'après 等来源短语，直接用条件式标示消息尚未证实；报刊与评论也常用条件式倒装问句（如 Aurait-il menti ?）提出质疑或谨慎推测，不一定是在转述他人说法，均读到能认即可。",
+          "formula": [
+            "标题省略来源：Un nouveau tramway {v:relierait} la gare au port.",
+            "质疑/推测倒装问句：{v:Aurait}-il menti ?"
+          ],
+          "ex": [
+            [
+              "Un nouveau tramway {v:relierait} la gare au port dès 2028.",
+              "（标题）一条新有轨电车线路可能自 2028 年起连接车站与港口。",
+              "新闻标题省略来源也用条件式"
+            ],
+            [
+              "{v:Aurait}-il menti lors de sa première audition ?",
+              "他在第一次问询时是否说了谎？",
+              "条件式倒装问句表质疑或推测"
             ]
           ]
         }
@@ -11577,7 +11717,7 @@
         {
           "wrong": "Il paraît que le directeur serait malade.",
           "right": "Il paraît que le directeur {v:est} malade.",
-          "why": "主句 il paraît que 本身已经表示「听说」，再叠用条件式属于重复表达保留，规范写作与考试应避免叠加，一般直接用直陈式 est。",
+          "why": "主句 il paraît que 本身已经表示「听说」，再叠用条件式属于重复表达保留。规范书面语与考试要求接直陈式（est），口语里也听得到条件式。",
           "tag": "incertain-il-parait"
         },
         {
@@ -11585,6 +11725,24 @@
           "right": "{p:Selon} le journal, le maire {v:aurait démissionné}.",
           "why": "想把「据报纸说、听说、可能」全放进一句里，叠用了 selon、il paraît que 和条件式。一个来源标记就够：用 selon + 条件式，或改用 il paraît que + 直陈式。",
           "tag": "incertain-il-parait"
+        },
+        {
+          "wrong": "Selon la police, le voleur entrerait par la fenêtre hier soir.",
+          "right": "Selon la police, le voleur {v:serait entré} par la fenêtre hier soir.",
+          "why": "未区分消息涉及的时间而用了条件式现在时。hier soir 表明动作已发生在过去，未证实的过去事件要用条件式过去时，entrer 用 être 作助动词 → serait entré。",
+          "tag": "incertain-passe"
+        },
+        {
+          "wrong": "Selon les enquêteurs, les voleurs auraient emportés les bijoux.",
+          "right": "Selon les enquêteurs, les voleurs auraient emport{v:é} les bijoux.",
+          "why": "误把 avoir 动词的过去分词与复数主语配合了。emporter 用 avoir 作助动词，直接宾语 les bijoux 在后，过去分词不与主语配合 → emporté。",
+          "tag": "incertain-etre-agree"
+        },
+        {
+          "wrong": "D'après les médias, deux otages auraient libérés ce matin.",
+          "right": "D'après les médias, deux otages {v:auraient été} libérés ce matin.",
+          "why": "漏掉了被动语态的助动词 été。报道未证实的过去被动事件须用 aurait / auraient été + 与主语配合的过去分词。",
+          "tag": "incertain-passive"
         }
       ],
       "pairs": [
@@ -11616,7 +11774,7 @@
       "drillPatches": [
         { "match": "D'après certaines sources, l'entreprise serait en difficulté.", "g": "incertain-pres" },
         { "match": "Le chanteur donnerait un concert à Paris l'an prochain ; rien n'est encore confirmé.", "g": "incertain-pres" },
-        { "match": "Le tableau, volé en 1990, se trouverait aujourd'hui à l'étranger, d'après un journal.", "g": "incertain-pres" },
+        { "match": "Le tableau, volé en 1990, se trouverait aujourd'hui à l'étranger, d'après un journal.", "g": "incertain-pres", "e": { "s'aurait trouvé": "代词式动词复合时态用 être 作助动词，不用 avoir，且这里指现在的状况" } },
         { "match": "Selon les pompiers, il n'y aurait aucun blessé.", "g": "incertain-pres" },
         { "match": "Selon des sources proches du dossier, les deux banques tiendraient une conférence de presse demain matin, mais ni l'une ni l'autre n'a encore confirmé l'information.", "g": "incertain-pres" },
         { "match": "Rien n'est encore officiel, mais la ville de Nantes organiserait le prochain festival de cinéma en octobre.", "g": "incertain-pres" },
@@ -11651,7 +11809,7 @@
         { "match": "On dit que le festival de jazz ait attiré plus de dix mille spectateurs l'été dernier.", "g": "incertain-il-parait" },
         { "match": "Il paraît que les travaux de la médiathèque ont pris deux mois de retard.", "g": "incertain-il-parait" },
         { "match": "D'après la presse sportive, le gardien de but serait blessé à l'épaule.", "g": "incertain-il-parait" },
-        { "match": "Si le Parlement votait cette réforme cet automne, les tarifs ferroviaires baisseraient dès janvier.", "g": "incertain-vs-other-cond" },
+        { "match": "Si le Parlement votait cette réforme cet automne, les tarifs ferroviaires baisseraient dès janvier.", "g": "incertain-vs-other-cond", "e": { "voterait": "这是 si 引导的假设从句，不是报道未证实消息的独立句；条件 si 后面不用条件式" } },
         { "match": "Si les enquêteurs avaient retrouvé la caméra hier, le dossier aurait déjà été transmis au juge.", "g": "incertain-vs-other-cond" },
         { "match": "Bonjour, je voudrais prendre rendez-vous avec le docteur Mercier cette semaine, s'il vous plaît.", "g": "incertain-vs-other-cond" },
         { "match": "Bonjour madame, pourriez-vous me transmettre le compte rendu de la réunion d'hier, s'il vous plaît ?", "g": "incertain-vs-other-cond" },
@@ -11663,18 +11821,18 @@
         { "match": "Selon un témoin, deux personnes seraient entrées dans la banque vers midi.", "g": "incertain-etre-agree" },
         { "match": "Selon les secours en montagne, la skieuse serait tombée dans une crevasse hier après-midi.", "g": "incertain-etre-agree" },
         { "match": "D'après la capitainerie du port, les trois plaisanciers seraient partis sans consulter la météo ce matin.", "g": "incertain-etre-agree" },
-        { "match": "D'après les habitants du quartier, la vieille passerelle se serait effondrée lors des fortes pluies de la nuit dernière.", "g": "incertain-etre-agree" },
+        { "match": "D'après les habitants du quartier, la vieille passerelle se serait effondrée lors des fortes pluies de la nuit dernière.", "g": "incertain-etre-agree", "e": { "s'aurait effondrée": "代词式动词复合时态用 être 作助动词，不用 avoir" } },
         { "match": "Rien n'est encore confirmé, mais les deux délégations seraient arrivées à Genève hier soir pour des discussions discrètes.", "g": "incertain-etre-agree" },
         { "match": "D'après des sources non vérifiées, la lettre originale serait restée introuvable jusqu'en 2020.", "g": "incertain-etre-agree" },
         { "match": "Selon un premier signalement non vérifié, deux randonneuses seraient parti du refuge tôt ce matin malgré le brouillard.", "g": "incertain-etre-agree" },
         { "match": "Selon plusieurs témoins, trois voitures seraient sorties de la route à cause du verglas ce matin, mais le bilan officiel n'est pas encore publié.", "g": "incertain-etre-agree" },
         { "match": "Deux anciennes ministres sont venues assister en secret à la réunion hier.", "g": "incertain-etre-agree" },
-        { "match": "Selon la presse locale, le maire démissionnerait dans les prochains jours.", "g": "incertain-pres" },
-        { "match": "D'après les premiers témoignages, l'incendie aurait été provoqué par un court-circuit.", "g": "incertain-passive" },
+        { "match": "Selon la presse locale, le maire démissionnerait dans les prochains jours.", "g": "incertain-pres", "e": { "démissionne": "题前已说明消息尚未证实，直陈式会把它当作已确认的事实；这里需用条件式表保留" } },
+        { "match": "D'après les premiers témoignages, l'incendie aurait été provoqué par un court-circuit.", "g": "incertain-passive", "e": { "avait été": "题前已说明消息尚未证实，直陈式愈过去时会把它当作已确认的事实；这里需用条件式过去时表保留", "a été": "题前已说明消息尚未证实，直陈式复合过去时会把它当作已确认的事实" } },
         { "match": "Il paraît que le directeur est en arrêt maladie depuis lundi.", "g": "incertain-il-parait" },
-        { "match": "Selon nos informations, deux suspects auraient été interpellés hier soir.", "g": "incertain-passive" },
-        { "match": "D'après l'agence de presse, trois personnes seraient mortes dans l'accident.", "g": "incertain-etre-agree" },
-        { "match": "Le ministre confirme ce matin que la réforme entrera en vigueur en janvier.", "g": "incertain-vs-ind" },
+        { "match": "Selon nos informations, deux suspects auraient été interpellés hier soir.", "g": "incertain-passive", "e": { "ont été": "题前已说明消息尚未证实，直陈式复合过去时会把它当作已确认的事实；这里需用条件式过去时表保留" } },
+        { "match": "D'après l'agence de presse, trois personnes seraient mortes dans l'accident.", "g": "incertain-etre-agree", "e": { "sont mortes": "题前已说明消息尚未证实，直陈式会把它当作已确认的事实；这里需用条件式过去时表保留" } },
+        { "match": "Le ministre confirme ce matin que la réforme entrera en vigueur en janvier.", "g": "incertain-vs-ind", "y": "直陈式陈述已确认的事实：la réforme entrera en vigueur；条件式用于表达未证实的保留态度" },
         { "match": "Selon certaines sources, le chanteur préparerait un nouvel album.", "g": "incertain-vs-ind" },
         { "match": "« Le suspect aurait pris la fuite » : ici, le conditionnel exprime une information non confirmée.", "g": "incertain-vs-other-cond" },
         { "match": "D'après la police, le cambrioleur serait entré par la fenêtre de la cuisine.", "g": "incertain-passe" },
@@ -11683,7 +11841,41 @@
         { "match": "Selon la rumeur, l'actrice aurait épousé un milliardaire en secret.", "g": "incertain-passe" },
         { "match": "Selon l'AFP, deux avions se seraient percuté au-dessus de la Manche.", "g": "incertain-etre-agree", "tier": "detail" },
         { "match": "On n'est pas sûr, mais le Premier ministre va annoncer sa démission.", "g": "incertain-pres" },
-        { "match": "L'accident a fait trois blessés, mais l'information n'est pas confirmée.", "g": "incertain-passe" }
+        { "match": "L'accident a fait trois blessés, mais l'information n'est pas confirmée.", "g": "incertain-passe" },
+        { "match": "Selon la presse, les deux groupes seraient en train de négocier une fusion.", "g": "incertain-pres" },
+        { "match": "D'après la police, le suspect, dont l'identité reste à confirmer, aurait environ quarante-cinq ans.", "g": "incertain-pres" },
+        { "match": "Selon la police, le voleur entrerait par la fenêtre hier soir.", "g": "incertain-passe" },
+        { "match": "Selon les enquêteurs, le suspect n'aurait pas agi seul cette nuit-là.", "g": "incertain-passe" },
+        { "match": "Selon ce rapport officiel, la consommation d'électricité a baissé de 4 % cette année.", "g": "incertain-vs-ind" },
+        { "match": "Le ministre l'a confirmé : la réforme serait adoptée hier.", "g": "incertain-vs-ind" },
+        { "match": "Selon la police, deux personnes seraient entré dans la banque.", "g": "incertain-etre-agree" },
+        { "match": "Selon les enquêteurs, les voleurs auraient emportés les bijoux.", "g": "incertain-etre-agree" },
+        { "match": "Selon le journal, les mesures qu'il aurait annoncées entreraient en vigueur en mai.", "g": "incertain-etre-agree" },
+        { "match": "D'après les secours, la skieuse se serait cassé la jambe en tombant.", "g": "incertain-etre-agree" },
+        { "match": "Selon un témoin, le pont serait été fermé vers dix-huit heures.", "g": "incertain-passive" },
+        { "match": "D'après les médias, deux otages auraient libérés ce matin.", "g": "incertain-passive" },
+        { "match": "Selon la presse, le suspect serait retenu en ce moment par la police frontalière.", "g": "incertain-serait-pp" },
+        { "match": "D'après les témoins, le conducteur serait parti avant l'arrivée des secours, tandis que le passager serait blessé.", "g": "incertain-serait-pp" },
+        { "match": "Rien n'est encore officiel, mais la route serait bloquée actuellement par des manifestants.", "g": "incertain-serait-pp" },
+        { "match": "Selon une source locale, le musée serait cambriolé par deux individus hier soir.", "g": "incertain-serait-pp" },
+        { "match": "D'après nos informations, l'accord serait toujours examiné par la commission.", "g": "incertain-serait-pp" },
+        { "match": "Il paraît que le directeur serait malade.", "g": "incertain-il-parait" },
+        { "match": "Selon le journal, il paraît que le maire aurait démissionné.", "g": "incertain-il-parait" },
+        { "match": "Dans un article de presse : « On dit que la réalisatrice préparerait un nouveau film. »", "g": "incertain-il-parait" },
+        { "match": "Après cette longue journée, il paraît très fatigué.", "g": "incertain-il-parait" },
+        { "match": "« Il paraîtrait que l'exposition sera prolongée d'un mois. »", "g": "incertain-il-parait" },
+        { "match": "Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin.", "g": "incertain-vs-other-cond" },
+        { "match": "Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi.", "g": "incertain-vs-other-cond" },
+        { "match": "D'après le calendrier du ministère, la nouvelle ligne devrait entrer en service en octobre.", "g": "incertain-vs-other-cond" },
+        { "match": "D'après les météorologues, la tempête pourrait atteindre la côte bretonne cette nuit.", "g": "incertain-vs-other-cond" },
+        { "match": "À en croire nos informations, les négociations reprendraient dès lundi.", "g": "incertain-sources" },
+        { "match": "Il semblerait que la réunion soit reportée à la semaine prochaine.", "g": "incertain-sources" },
+        { "match": "L'auteur présumé du vol a été entendu par les enquêteurs ce matin.", "g": "incertain-sources" },
+        { "match": "Le porte-parole affirme que le site est désormais sécurisé.", "g": "incertain-sources" },
+        { "match": "Il y aurait, selon moi, une contradiction dans ce raisonnement.", "g": "incertain-hedging" },
+        { "match": "D'après les historiens, ce château aurait été construit au début du XIVe siècle.", "g": "incertain-hedging" },
+        { "match": "Titre de journal : « Le musée du Louvre préparerait une exposition inédite. »", "g": "incertain-questions-titles" },
+        { "match": "En une du journal : « Le témoin aurait-il caché une partie de la vérité ? »", "g": "incertain-questions-titles" }
       ]
     },
     "adj-place": {
