@@ -28,6 +28,7 @@ const REQUIRED_ALL = [
   "contraction",
   "adj-agree",
   "partitif",
+  "pluriel",
   "accord-pp",
   "articles-nuances",
 ];
@@ -704,6 +705,7 @@ test("determiner batch: complete contracts, locked nomination pools, a drill for
     "articles-nuances": [70, 4, 9],
     "art-gender": [54, 4, 9],
     "adj-agree": [62, 4, 8],
+    pluriel: [60, 4, 7],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -844,6 +846,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       core: ["adj-regular", "adj-mixed-gender", "adj-suffix-families", "adj-bel-nouvel-vieil"],
       advanced: ["adj-et-c-irreg", "adj-plural-al-eau", "adj-color-invar", "adj-demi-nu", "adj-as-adverb", "adj-invariable-words", "adj-attribut-agree"],
       detail: ["adj-agree-edge-cases", "adj-fol-mol-literary", "adj-chic-super-invar", "adj-compound-agree"],
+    },
+    pluriel: {
+      core: ["pl-regular-sxz", "pl-article-sound", "pl-eau-au-eu", "pl-al-aux"],
+      advanced: ["pl-fem-adj-regular", "pl-ail-exceptions", "pl-ou-seven-x", "pl-irreg-core", "pl-surnames", "pl-agreement-chain", "pl-count-mismatch", "pl-plural-only", "pl-compound-core"],
+      detail: ["pl-ciel-aieul", "pl-compound-nouns", "pl-loanwords"],
     },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {

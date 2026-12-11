@@ -3968,6 +3968,616 @@
         "y": "带 -o 构词成分的复合形容词仅后半部分配合（franco-allemandes），原句正确。",
         "g": "adj-compound-agree"
       }
+    ],
+    "pluriel": [
+      {
+        "k": "f",
+        "s": "J'ai deux {frère} qui habitent à Lyon.",
+        "r": [
+          "frères"
+        ],
+        "z": "我有两个住在里昂的兄弟。",
+        "y": "数词 deux 后名词须加复数词尾 -s：deux frères。",
+        "g": "pl-regular-sxz"
+      },
+      {
+        "k": "f",
+        "s": "Les {prixs} ont augmenté cette année.",
+        "r": [
+          "prix"
+        ],
+        "z": "今年价格上涨了。",
+        "y": "prix 原词已以 -x 结尾，复数词形不变，不加 -s。",
+        "g": "pl-regular-sxz"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce code postal, il y a deux {7} et deux a.",
+        "r": [],
+        "z": "这个邮编里有两个 7 和两个字母 a。",
+        "y": "数字和字母用作名词时复数不变（deux 7、deux a），原句正确。",
+        "g": "pl-regular-sxz"
+      },
+      {
+        "s": "À la sortie de l'école, [les amis] de Paul discutent dans la cour.",
+        "x": [
+          [
+            "le amis",
+            "amis 为复数名词，须配复数定冠词 les 并与元音 a 联诵读 [z]"
+          ],
+          [
+            "l'amis",
+            "复数定冠词 les 不能省音成 l'"
+          ],
+          [
+            "la amis",
+            "amis 为阳性复数名词，不能配阴性单数冠词 la"
+          ]
+        ],
+        "z": "放学时，保罗的朋友们在院子里聊天。",
+        "y": "复数定冠词 les 在元音开头名词前联诵读 [z]：les amis。",
+        "g": "pl-article-sound"
+      },
+      {
+        "s": "Dans ces récits anciens, [les héros] traversent souvent des mers dangereuses.",
+        "x": [
+          [
+            "l'héros",
+            "héros 为复数且以嘘音 h 开头，既不省音也不联诵"
+          ],
+          [
+            "le héros",
+            "动词 traversent 为复数，主语须用复数 les héros"
+          ],
+          [
+            "la héros",
+            "héros 为阳性复数名词，不能用阴性单数定冠词 la"
+          ]
+        ],
+        "z": "在这些古老故事里，英雄们常穿越危险的海域。",
+        "y": "héros 以嘘音 h 开头，复数写作 les héros 且不联诵。",
+        "g": "pl-article-sound"
+      },
+      {
+        "k": "f",
+        "s": "J'ai changé les quatre {pneux} avant l'hiver.",
+        "r": [
+          "pneus"
+        ],
+        "z": "入冬前我换了四个轮胎。",
+        "y": "pneu 是 -eu 结尾复数直接加 -s 的常见例外：des pneus。",
+        "g": "pl-eau-au-eu"
+      },
+      {
+        "k": "f",
+        "s": "Elle a acheté deux {journals} ce matin.",
+        "r": [
+          "journaux"
+        ],
+        "z": "她今早买了两份报纸。",
+        "y": "-al 结尾名词复数多数变为 -aux：un journal → deux journaux。",
+        "g": "pl-al-aux"
+      },
+      {
+        "k": "f",
+        "s": "J'adore les {festivaux} d'été en Provence.",
+        "r": [
+          "festivals"
+        ],
+        "z": "我很喜欢普罗旺斯的夏日艺术节。",
+        "y": "festival 属于 -al 结尾复数直接加 -s 的例外：les festivals。",
+        "g": "pl-al-aux"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce film d'aventure, les héros affrontent des vents {glaciaux} et des retards fatals.",
+        "r": [],
+        "z": "在这部冒险电影里，主角们面对刺骨寒风与致命延误。",
+        "y": "glacial 兼有 glaciaux / glacials 两种复数，fatal 为加 -s 例外（fatals），原句正确。",
+        "g": "pl-al-aux"
+      },
+      {
+        "s": "Dans cette vitrine, toutes les bottes sont [marron].",
+        "x": [
+          [
+            "marrons",
+            "marron 源于名词（栗子），属不变颜色形容词，不加复数 -s"
+          ],
+          [
+            "marronnes",
+            "marron 性数不变，没有 marronnes 这种词形"
+          ],
+          [
+            "marrone",
+            "marron 性数不变，不加阴性词尾 -e"
+          ]
+        ],
+        "z": "在这个橱窗里，所有的靴子都是棕色的。",
+        "y": "阴性复数形容词规则加 -s 前，先排除 marron、orange 等不变颜色词。",
+        "g": "pl-fem-adj-regular"
+      },
+      {
+        "k": "f",
+        "s": "Il y a des {travails} dans notre rue.",
+        "r": [
+          "travaux"
+        ],
+        "z": "我们街上正在施工。",
+        "y": "travail 是 -ail 结尾变 -aux 的高频例外：des travaux。",
+        "g": "pl-ail-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Le musée expose des {émaux} médiévaux et des coraux tropicaux.",
+        "r": [],
+        "z": "博物馆展出中世纪珐琅器与热带珊瑚。",
+        "y": "émail → émaux、corail → coraux 属于 -ail 变 -aux 的少数例外，原句正确。",
+        "g": "pl-ail-exceptions"
+      },
+      {
+        "k": "f",
+        "s": "Il a mal aux {genous} après la course.",
+        "r": [
+          "genoux"
+        ],
+        "z": "跑完步后他膝盖疼。",
+        "y": "genou 属于七个 -ou 加 -x 的常用例外词：aux genoux。",
+        "g": "pl-ou-seven-x"
+      },
+      {
+        "k": "f",
+        "s": "Il y a deux {troux} dans ce pull.",
+        "r": [
+          "trous"
+        ],
+        "z": "这件毛衣上有两个洞。",
+        "y": "trou 不在七个 -ou 加 -x 的例外词中，复数直接加 -s：deux trous。",
+        "g": "pl-ou-seven-x"
+      },
+      {
+        "k": "f",
+        "s": "Il a les {œils} bleus comme sa mère.",
+        "r": [
+          "yeux"
+        ],
+        "z": "他像母亲一样有一双蓝眼睛。",
+        "y": "un œil 的不规则复数是 des yeux。",
+        "g": "pl-irreg-core"
+      },
+      {
+        "k": "f",
+        "s": "Pour préparer ce gâteau, il faut quatre {œufs} frais.",
+        "r": [],
+        "z": "做这个蛋糕需要四个新鲜鸡蛋。",
+        "y": "des œufs 复数加 -s 且词尾 f 与 s 均不发音，原句正确。",
+        "g": "pl-irreg-core"
+      },
+      {
+        "k": "f",
+        "s": "Ce centre sportif accueille des {jeunes gens} venus de toute la région.",
+        "r": [],
+        "z": "这座体育中心接待来自全大区的年轻人。",
+        "y": "des jeunes gens 可作 un jeune homme 的复数或泛指青年男女（专指男性用 des jeunes hommes 亦对），原句正确。",
+        "g": "pl-irreg-core"
+      },
+      {
+        "k": "f",
+        "s": "Ce chapitre d'histoire retrace le règne des {Bourbons} en France.",
+        "r": [],
+        "z": "这一历史章节回顾了法国波旁王朝的统治。",
+        "y": "著名历史王朝名（les Bourbons）传统加 -s，区别于普通姓氏不变，原句正确。",
+        "g": "pl-surnames"
+      },
+      {
+        "s": "Pendant le tournoi, [les Italiens] ont encouragé leur équipe avec enthousiasme.",
+        "x": [
+          [
+            "les Italien",
+            "国籍与居民名词照常变复数加 -s：les Italiens"
+          ],
+          [
+            "le Italiens",
+            "Italiens 为复数，定冠词须用复数 les"
+          ],
+          [
+            "les Italienne",
+            "前有复数定冠词 les，名词须加复数词尾 -s"
+          ]
+        ],
+        "z": "比赛期间，意大利人热情地为自己的球队加油。",
+        "y": "普通姓氏表一家人不变，但国籍和居民名词照常变复数加 -s：les Italiens。",
+        "g": "pl-surnames"
+      },
+      {
+        "k": "f",
+        "s": "Cette galerie privée possède deux {Picasso} de la période bleue.",
+        "r": [],
+        "z": "这家私人画廊收藏了两幅毕加索蓝色时期的画作。",
+        "y": "以画家姓氏指代其多幅作品时通常不加 -s（deux Picasso），原句正确。",
+        "g": "pl-surnames"
+      },
+      {
+        "s": "Sur cette étagère, j'ai rangé mes [nouveaux livres verts].",
+        "x": [
+          [
+            "nouveau livres verts",
+            "名词短语中限定词、形容词和名词须保持复数一致：nouveaux"
+          ],
+          [
+            "nouveaux livre verts",
+            "mes 要求复数，中心名词 livre 须加 -s"
+          ],
+          [
+            "nouveaux livres vert",
+            "后置颜色形容词 vert 须随阳性复数 livres 加 -s"
+          ]
+        ],
+        "z": "我把我的几本新绿皮书摆在了这个书架上。",
+        "y": "复数名词短语内部须前后一致：mes nouveaux livres verts。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "s": "Dans cette salle, [chaque] participant reçoit un badge nominatif.",
+        "x": [
+          [
+            "tous les",
+            "名词 participant 与动词 reçoit 均为单数，须配单数限定词 chaque，tous les 接复数"
+          ],
+          [
+            "quelques",
+            "quelques 后须接复数名词，与单数 participant 和 reçoit 冲突"
+          ],
+          [
+            "plusieurs",
+            "plusieurs 后须接复数名词，不能配单数 participant"
+          ]
+        ],
+        "z": "在这个大厅里，每位参与者都会领到一张实名胸牌。",
+        "y": "chaque 后接单数名词配单数动词，对比 tous les 接复数名词。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "k": "f",
+        "s": "Il fait du sport {chaque jours}.",
+        "r": [
+          "chaque jour"
+        ],
+        "z": "他每天都运动。",
+        "y": "chaque 后必须接单数名词（chaque jour），复数说法应写 tous les jours。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "s": "C'est l'un des [meilleurs livres] de la bibliothèque.",
+        "x": [
+          [
+            "meilleur livre",
+            "un des 后必须接复数名词短语：meilleurs livres"
+          ],
+          [
+            "meilleurs livre",
+            "un des 后名词须加复数词尾 -s"
+          ],
+          [
+            "meilleur livres",
+            "前置形容词 meilleur 须随复数 livres 加 -s"
+          ]
+        ],
+        "z": "这是图书馆里最好的书之一。",
+        "y": "un des / une des 表示「……之一」，后接复数名词短语：meilleurs livres。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "k": "f",
+        "s": "C'est une des {meilleure solution} du rapport.",
+        "r": [
+          "meilleures solutions"
+        ],
+        "z": "这是报告里最好的方案之一。",
+        "y": "une des 后接复数名词短语，形容词和名词都要加 -s：meilleures solutions。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "s": "En hiver, il y a beaucoup [de touristes] dans cette station de ski.",
+        "x": [
+          [
+            "de touriste",
+            "touriste 为可数名词，beaucoup de 后须用复数 de touristes"
+          ],
+          [
+            "des touristes",
+            "beaucoup de 后泛指复数名词用裸 de，不加 des"
+          ],
+          [
+            "du touristes",
+            "touristes 为可数复数，不能用单数部分冠词 du"
+          ]
+        ],
+        "z": "冬天这家滑雪场里有很多游客。",
+        "y": "beaucoup de 后接可数名词用复数（de touristes），接不可数名词用单数。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "s": "Ce nouveau logiciel ne pose [aucun problème] aux utilisateurs.",
+        "x": [
+          [
+            "aucuns problèmes",
+            "aucun 后通常接单数名词：aucun problème"
+          ],
+          [
+            "aucun problèmes",
+            "aucun 后名词须保持单数 problème，不加 -s"
+          ],
+          [
+            "aucune problème",
+            "problème 为阳性名词，须配阳性 aucun"
+          ]
+        ],
+        "z": "这款新软件没有给用户造成任何问题。",
+        "y": "aucun 后接单数名词：aucun problème。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "k": "f",
+        "s": "Paul est un des élèves qui {sont venus} aider dès huit heures.",
+        "r": [],
+        "z": "保罗是八点整就来帮忙的学生之一。",
+        "y": "un des + 复数名词后接关系从句时，动词通常随复数名词用复数（sont venus），原句正确。",
+        "g": "pl-agreement-chain"
+      },
+      {
+        "s": "Avant mon départ, ma tante m'a donné de bons [conseils].",
+        "x": [
+          [
+            "conseil",
+            "前有复数限定词 de bons，法语 conseil 可数，须用复数 conseils"
+          ],
+          [
+            "conseilles",
+            "conseil 的复数直接加 -s 写作 conseils，不是 conseilles"
+          ],
+          [
+            "conseiles",
+            "conseil 复数直接加 -s，不加 -es"
+          ]
+        ],
+        "z": "出发前，我姑妈给了我一些好建议。",
+        "y": "conseil、bagage 等在法语里是可数名词，说「一些建议」用复数 conseils。",
+        "g": "pl-count-mismatch"
+      },
+      {
+        "k": "f",
+        "s": "Elle m'a donné beaucoup de {conseil} utiles.",
+        "r": [
+          "conseils"
+        ],
+        "z": "她给了我许多有用的建议。",
+        "y": "conseil 在法语里可数，beaucoup de 后须用复数 conseils。",
+        "g": "pl-count-mismatch"
+      },
+      {
+        "s": "Nous avons acheté de nouveaux [meubles] pour le salon.",
+        "x": [
+          [
+            "meuble",
+            "前有复数 de nouveaux，meuble 在法语里可数，此处须用复数 meubles"
+          ],
+          [
+            "meubls",
+            "meuble 以 -e 结尾，复数直接加 -s 写作 meubles"
+          ],
+          [
+            "meublaux",
+            "meuble 规则加 -s，不变 -aux"
+          ]
+        ],
+        "z": "我们为客厅买了一些新家具。",
+        "y": "meubles、informations、pâtes 在法语中表多件或泛指时常用复数。",
+        "g": "pl-count-mismatch"
+      },
+      {
+        "s": "Cet été, nous passons nos [vacances] au bord de la mer.",
+        "x": [
+          [
+            "vacance",
+            "表示「假期」时法语固定用复数 les / nos vacances，单数 la vacance 指空缺"
+          ],
+          [
+            "vacancs",
+            "vacance 复数直接加 -s 写作 vacances"
+          ],
+          [
+            "vacancaux",
+            "vacance 规则加 -s，不变 -aux"
+          ]
+        ],
+        "z": "今年夏天我们在海边度假。",
+        "y": "表「假期」常用复数 les / nos vacances。",
+        "g": "pl-plural-only"
+      },
+      {
+        "k": "f",
+        "s": "Nous partons en {vacance} demain matin.",
+        "r": [
+          "vacances"
+        ],
+        "z": "我们明天早上出发去度假。",
+        "y": "表「假期」时用复数 en vacances。",
+        "g": "pl-plural-only"
+      },
+      {
+        "s": "Pour l'entretien, il a acheté [un pantalon] gris très élégant.",
+        "x": [
+          [
+            "des pantalons",
+            "后接单数形容词 gris très élégant，法语「一条裤子」用单数 un pantalon"
+          ],
+          [
+            "une pantalon",
+            "pantalon 为阳性名词，须配阳性冠词 un"
+          ],
+          [
+            "un pantalons",
+            "不定冠词 un 为单数，名词不加复数 -s"
+          ]
+        ],
+        "z": "为了面试，他买了一条非常考究的灰色长裤。",
+        "y": "法语里「一条裤子 / 牛仔裤 / 短裤」用单数：un pantalon、un jean、un short。",
+        "g": "pl-plural-only"
+      },
+      {
+        "k": "f",
+        "s": "L'astronome observe les étoiles avec {une lunette} astronomique, sans ses lunettes de vue.",
+        "r": [],
+        "z": "天文学家没戴眼镜，正用天文望远镜观察星星。",
+        "y": "单数 une lunette 指单筒望远镜等单筒器具，复数 les lunettes 指眼镜，原句正确。",
+        "g": "pl-plural-only"
+      },
+      {
+        "k": "f",
+        "s": "La mairie publie {les archives} locales et couvre les frais d'exposition.",
+        "r": [],
+        "z": "市政厅公开地方档案并承担展览费用。",
+        "y": "les archives、les frais、les environs 等词在日常义下常用复数，原句正确。",
+        "g": "pl-plural-only"
+      },
+      {
+        "s": "Les États-Unis [attirent] chaque année des millions de voyageurs.",
+        "x": [
+          [
+            "attire",
+            "les États-Unis 为复数国名，谓语动词须用复数 attirent"
+          ],
+          [
+            "attirer",
+            "主语后需要变位动词，不能直接接动词原形 attirer"
+          ]
+        ],
+        "z": "美国每年吸引数百万游客。",
+        "y": "复数国名 les États-Unis、les Pays-Bas 作主语时动词用复数。",
+        "g": "pl-plural-only"
+      },
+      {
+        "s": "Dans ce petit village, les gens [sont] toujours très accueillants.",
+        "x": [
+          [
+            "est",
+            "les gens 为复数名词，作主语时动词须用复数 sont"
+          ],
+          [
+            "était",
+            "les gens 为复数，单数未完成过去时 était 既不配复数也不合句中常态现在时"
+          ]
+        ],
+        "z": "在这个小村庄里，人们总是非常热情好客。",
+        "y": "les gens 为复数名词，谓语动词须用复数：les gens sont。",
+        "g": "pl-plural-only"
+      },
+      {
+        "s": "Pendant les fêtes, elle rend visite à ses [petits-enfants].",
+        "x": [
+          [
+            "petit-enfants",
+            "形容词 + 名词复合词两部分都要变复数：petits-enfants"
+          ],
+          [
+            "petits-enfant",
+            "两部分都要加复数 -s：petits-enfants"
+          ],
+          [
+            "petit-enfant",
+            "前有复数主有词 ses，两部分均须变复数"
+          ]
+        ],
+        "z": "节日期间，她去看望自己的孙辈。",
+        "y": "des grands-parents、des petits-enfants 等高频复合名词两部分都变复数。",
+        "g": "pl-compound-core"
+      },
+      {
+        "k": "f",
+        "s": "Mes {grand-parents} habitent en Bretagne.",
+        "r": [
+          "grands-parents"
+        ],
+        "z": "我的祖父母住在布列塔尼。",
+        "y": "grands-parents 两部分都要变复数，不能漏写 grands 的 -s。",
+        "g": "pl-compound-core"
+      },
+      {
+        "s": "Sur le marché, j'ai acheté deux [choux-fleurs] bien frais.",
+        "x": [
+          [
+            "chou-fleurs",
+            "两个并列名词组成的复合词两部分都变复数：chou → choux，fleur → fleurs"
+          ],
+          [
+            "choux-fleur",
+            "后半名词 fleur 也要加 -s 写作 choux-fleurs"
+          ],
+          [
+            "chous-fleurs",
+            "chou 属七个 -ou 加 -x 的例外词，写作 choux"
+          ]
+        ],
+        "z": "我在集市上买了两颗很新鲜的花椰菜。",
+        "y": "des choux-fleurs 两部分都变复数，且 chou 加 -x。",
+        "g": "pl-compound-core"
+      },
+      {
+        "k": "f",
+        "s": "Au musée, nous admirons les {ciels} lumineux des peintres impressionnistes.",
+        "r": [],
+        "z": "在博物馆里，我们欣赏印象派画家笔下明亮的天空。",
+        "y": "指画作里的天空时 ciel 的复数用 ciels（诗意或苍穹义用 cieux），原句正确。",
+        "g": "pl-ciel-aieul"
+      },
+      {
+        "k": "f",
+        "s": "Pour le dîner, elle épluche des {pommes de terre} et admire des chefs-d'œuvre de cuisine.",
+        "r": [],
+        "z": "为了晚饭，她给土豆削皮，还欣赏厨艺杰作。",
+        "y": "「名词 + 介词 + 名词」通常只变前词（pommes de terre、chefs-d'œuvre），后词依词义定数，原句正确。",
+        "g": "pl-compound-nouns"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce tiroir, on trouve deux {tire-bouchons} en acier.",
+        "r": [],
+        "z": "这个抽屉里有两把钢制开瓶器。",
+        "y": "动词 + 名词复合词中动词不变，复数作 des tire-bouchons，原句正确。",
+        "g": "pl-compound-nouns"
+      },
+      {
+        "k": "f",
+        "s": "En été, nous passons nos {après-midi} au bord du lac.",
+        "r": [],
+        "z": "夏天我们在湖边度过午后时光。",
+        "y": "des après-midi 与 1990 正字法 des après-midis 两种复数写法皆可，原句正确。",
+        "g": "pl-compound-nouns"
+      },
+      {
+        "s": "Cette saison, notre équipe a gagné dix [matchs] de suite.",
+        "x": [
+          [
+            "match",
+            "前面有数词 dix，须用复数形式 matchs，不能保留单数 match"
+          ],
+          [
+            "matchx",
+            "外来词法式复数规则加 -s，不加 -x"
+          ]
+        ],
+        "z": "本赛季我们队连续赢了十场比赛。",
+        "y": "外来词复数推荐采用法式规则加 -s（des matchs、des scénarios），原语复数也常见。",
+        "g": "pl-loanwords"
+      },
+      {
+        "k": "f",
+        "s": "Pour le pique-nique, ils ont préparé des {sandwichs} et suivi les médias locaux.",
+        "r": [],
+        "z": "为了野餐，他们准备了一些三明治，并关注当地媒体。",
+        "y": "des sandwichs（亦可见 sandwiches）与 des médias 均按法式规则加 -s，原句正确。",
+        "g": "pl-loanwords"
+      }
     ]
   }
 }

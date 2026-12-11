@@ -6482,4 +6482,17 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Je trouve ces exercices très difficile.", "Je trouve ces exercices très difficile{a:s}.", "adj-attribut-agree"],
     ["La mer, c'est belle en été.", "La mer, c'est {a:beau} en été.", "adj-attribut-agree"],
   ]);
+  assert.deepEqual(pointOf("pluriel").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["J'ai deux frère qui habitent à Lyon.", "J'ai deux frère{a:s} qui habitent à Lyon.", "pl-regular-sxz"],
+    ["Les prixs ont augmenté cette année.", "Les prix ont augmenté cette année.", "pl-regular-sxz"],
+    ["Il s'est fait couper les cheveus.", "Il s'est fait couper les cheveu{a:x}.", "pl-eau-au-eu"],
+    ["Elle a acheté deux journals ce matin.", "Elle a acheté deux journ{a:aux} ce matin.", "pl-al-aux"],
+    ["Il y a des travails dans notre rue.", "Il y a des trav{a:aux} dans notre rue.", "pl-ail-exceptions"],
+    ["Il y a deux troux dans ce pull.", "Il y a deux trou{a:s} dans ce pull.", "pl-ou-seven-x"],
+    ["Il fait du sport chaque jours.", "Il fait du sport chaque jour.", "pl-agreement-chain"],
+    ["C'est une des meilleure solution du rapport.", "C'est une des meilleur{a:es} solution{a:s} du rapport.", "pl-agreement-chain"],
+    ["Elle m'a donné beaucoup de conseil utiles.", "Elle m'a donné beaucoup de conseil{a:s} utiles.", "pl-count-mismatch"],
+    ["Nous partons en vacance demain matin.", "Nous partons en vacance{a:s} demain matin.", "pl-plural-only"],
+    ["Mes grand-parents habitent en Bretagne.", "Mes grand{a:s}-parents habitent en Bretagne.", "pl-compound-core"],
+  ]);
 });
