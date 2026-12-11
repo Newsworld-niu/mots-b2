@@ -968,14 +968,24 @@
     "subjonctif": {
       "format": "tiered",
       "category": "tense",
-      "intro": "虚拟式不陈述既成事实，而是表达说话人的意愿、要求、情感、怀疑或设想。它大多出现在 {k:que} 引导的从句里，常见于主从句主语不同时（同主语多改不定式，{k:bien que} 等除外）。先掌握核心层：规则变位、être / avoir 与五大高频不规则、核心触发语境和同主语改不定式；进阶层展开双词干、-ier / -yer、常见连词以及 espérer / penser 和 après que 等反例；细节层补充过去主句配现代虚拟式、B2 拓展连词与独立句虚拟式。",
+      "intro": "虚拟式不陈述既成事实，而是表达说话人的意愿、要求、情感、怀疑或设想。它大多出现在 {k:que} 引导的从句里，常见于主从句主语不同时（同主语多改不定式，{k:bien que} 等除外）。先掌握核心层：规则变位、être / avoir 与五大高频不规则、意愿必要与情感评价触发以及同主语改不定式；进阶层展开双词干、-ier / -yer、怀疑与可能、常见连词、espérer / penser 与 après que 反例以及过去主句配现代虚拟式；细节层补充 B2 拓展连词、关系从句里的虚拟式与独立句虚拟式。",
       "motto": "同主多改不定，异主用虚拟；ils 去 ent 接词尾，高频不规则记牢；espérer、après 用直陈",
       "decide": [
         "先判断要不要用虚拟式：主句表意愿、必要、情感、怀疑（il faut que、vouloir que、être content que、avoir peur que、douter que），或连词 bien que、pour que、avant que、à condition que → 进入下一步；肯定的 espérer que、penser que，以及规范书面语与考试里的 après que（表相对先时）→ 接直陈式",
-        "再看主从句主语是否相同？ → 主语相同时多改用不定式（Je veux partir、content d'être là、avant de partir、pour réussir）；但 bien que 没有对应不定式结构，同主语仍保留从句。主语不同 → 下一步",
-        "从句动词是高频不规则动词吗？ → être（sois / soit / soyons）和 avoir（aie / ait / ayons）词尾也特殊；faire（fass-）、pouvoir（puiss-）、savoir（sach-）全人称同词干；aller（aill- / all-）和 vouloir（veuill- / voul-）在 nous / vous 退回规则词干；另有几个不按 ils / nous 取干的常用动词要单独记：无人称动词 falloir → qu'il faille，valoir → qu'il vaille / que nous valions，没有 ils 形式的无人称动词 pleuvoir → qu'il pleuve（见「常见无人称与特殊词干」规则，valoir 的完整变位见「高频不规则虚拟式全表」）",
+        "再看主从句主语是否相同？ → 主语相同时多改用不定式（Je veux partir、content d'être là、avant de partir、pour réussir）；但 bien que 同主语仍保留从句（书面可省成 bien que + 形容词或分词），jusqu'à ce que 通常也保留从句。主语不同 → 下一步",
+        "从句动词是高频不规则动词吗？ → être（sois / soit / soyons）和 avoir（aie / ait / ayons）词尾也特殊；faire（fass-）、pouvoir（puiss-）、savoir（sach-）全人称同词干；aller（aill- / all-）和 vouloir（veuill- / voul-）在 nous / vous 退回规则词干；另有几个不按 ils / nous 取干的常用动词要单独记：无人称动词 falloir → qu'il faille，valoir → qu'il vaille / que nous valions，没有 ils 形式的无人称动词 pleuvoir → qu'il pleuve（见「无人称与特殊词干：faille、pleuve、vaille」规则，valoir 的完整变位见「高频不规则虚拟式全表」）",
         "不是上述不规则或无人称动词、遵循常规 ils / nous 取干规律的动词 → 取现在时 ils 去掉 -ent 作词干（ils choisissent → choisiss-，ils partent → part-，ils prennent → prenn-）；主语是 nous / vous 且该动词现在时 nous 与 ils 词干不同（prendre、venir、boire、devoir、voir 等），退回现在时 nous 去 -ons 的词干",
         "最后加虚拟式词尾：-e、-es、-e、-ions、-iez、-ent；-ier 动词在 nous / vous 保留双 i（étudiions、oubliiez），-yer 与 voir / croire 写 yi（payions、voyiez）"
+      ],
+      "related": [
+        "subj-indicatif",
+        "subj-passe",
+        "but",
+        "opposition-concession",
+        "anteriorite",
+        "infinitif",
+        "imperatif",
+        "modaux"
       ],
       "rules": [
         {
@@ -983,7 +993,7 @@
           "tier": "core",
           "group": "构成与核心不规则",
           "h": "规则构成：ils 词干 + 虚拟式词尾",
-          "text": "规则动词和单词干第三组动词构成虚拟式现在时，先取直陈式现在时 ils 的形式去掉 -ent 得到词干，再加 -{v:e}、-{v:es}、-{v:e}、-{v:ions}、-{v:iez}、-{v:ent}。第二组动词（如 choisir、réussir、remplir）保留 -iss-，单词干第三组动词（如 dormir、partir、mettre、écrire、rendre、connaître、suffire）在全人称也保持这一个词干；nous、vous 的形式与未完成过去时相同。",
+          "text": "规则动词和单词干第三组动词构成虚拟式现在时，先取直陈式现在时 ils 去 -ent 作词干，加 -{v:e}、-{v:es}、-{v:e}、-{v:ions}、-{v:iez}、-{v:ent}。第二组（choisir、finir）保留 -iss-，单词干第三组（dormir、partir、mettre、écrire）全人称同干；nous / vous 同未完成过去时。-er 动词单数与 ils 同直陈式，须靠主句触发词判断。",
           "formula": [
             "现在时 ils 去 -ent + -{v:e}、-{v:es}、-{v:e}、-{v:ions}、-{v:iez}、-{v:ent}"
           ],
@@ -1002,6 +1012,11 @@
               "Le médecin demande que ce patient dorm{v:e} davantage.",
               "医生要求这位病人多睡一些。",
               "ils dorment → 词干 dorm- + -e"
+            ],
+            [
+              "Il faut que nous finiss{v:ions} ce travail avant qu'elle parl{v:e}.",
+              "我们得在她发言前完成这项工作。",
+              "nous 同未完成过去时；-er 单数 parle 靠主句触发词判断"
             ]
           ]
         },
@@ -1010,7 +1025,7 @@
           "tier": "core",
           "group": "构成与核心不规则",
           "h": "être 与 avoir 的不规则虚拟式",
-          "text": "être 和 avoir 的虚拟式现在时词干与词尾都很特殊，需要整体记熟。特别注意两处易错点：第三人称单数以 -t 结尾（qu'il {v:soit}、qu'il {v:ait}），不要和第一人称混淆；nous、vous 在 y 后面不再加 i（que nous {v:soyons}、que vous {v:soyez}、que nous {v:ayons}、que vous {v:ayez}），不写 *soyions 或 *ayiez。",
+          "text": "être（sois、sois、soit、soyons、soyez、soient）与 avoir（aie、aies、ait、ayons、ayez、aient）的虚拟式须整体记熟。第三人称单数以 -t 结尾（qu'il {v:soit}、qu'il {v:ait}），不与第一人称 j'aie 混淆；nous / vous 在 y 后不再加 i，不写 *soyions 或 *ayiez。另注意 sois / soyons / soyez 与命令式同形，读到能认即可。",
           "formula": [
             "être：{v:sois}、{v:sois}、{v:soit}、{v:soyons}、{v:soyez}、{v:soient}",
             "avoir：{v:aie}、{v:aies}、{v:ait}、{v:ayons}、{v:ayez}、{v:aient}"
@@ -1030,6 +1045,11 @@
               "Il est dommage qu'elle n'{v:ait} pas encore de réponse.",
               "真遗憾，她目前还没有收到回复。",
               "avoir 第三人称单数以 -t 结尾 → ait"
+            ],
+            [
+              "Il faut que j'{v:aie} plus de patience.",
+              "我必须更有耐心。",
+              "avoir 第一人称单数虚拟式 → j'aie"
             ]
           ]
         },
@@ -1037,8 +1057,8 @@
           "id": "subj-core-irreg",
           "tier": "core",
           "group": "构成与核心不规则",
-          "h": "五大高频不规则：faire / pouvoir / savoir 与 aller / vouloir",
-          "text": "除 être 和 avoir 外，最常考的五个不规则动词可以分成两组：单词干组在六个人称里词干不变——faire（{v:fass-}）、pouvoir（{v:puiss-}）、savoir（{v:sach-}）；双词干组在单数和 ils 用不规则词干，到了 nous / vous 退回规则词干——aller（{v:aill-} / {v:all-}）、vouloir（{v:veuill-} / {v:voul-}）。注意区分命令式 Veuillez… 与虚拟式 que vous {v:vouliez}。",
+          "h": "五个高频不规则动词（faire、aller 等）",
+          "text": "五个高频不规则动词分两组：单词干组全人称不变——faire（{v:fass-}）、pouvoir（{v:puiss-}）、savoir（{v:sach-}）；双词干组单数和 ils 用不规则词干，nous / vous 退回规则词干——aller（{v:aill-} / {v:all-}）、vouloir（{v:veuill-} / {v:voul-}）。命令式 Veuillez… 与虚拟式 que vous {v:vouliez} 分开。代词式动词如 que je m'en aille、que tu te lèves 保留自反代词。",
           "formula": [
             "单词干：{v:fasse} / {v:fassions} · {v:puisse} / {v:puissions} · {v:sache} / {v:sachions}",
             "双词干：{v:aille} / {v:allions} · {v:veuille} / {v:voulions}"
@@ -1058,6 +1078,11 @@
               "Je doute qu'il {v:sache} exactement où se trouve la clé.",
               "我怀疑他是否清楚钥匙在哪里。",
               "savoir 全人称词干 sach- → sache"
+            ],
+            [
+              "Il vaut mieux que je {c:m'}en {v:aille} avant la nuit.",
+              "我最好在天黑前离开。",
+              "代词式动词虚拟式：que je m'en aille"
             ]
           ]
         },
@@ -1065,11 +1090,44 @@
           "id": "subj-triggers-verbs",
           "tier": "core",
           "group": "核心触发语境",
-          "h": "主句触发语境：意愿 / 必要、情感 / 评价与怀疑 / 可能",
-          "text": "虚拟式由主句的语义态度触发，最核心的有三大类主句 + {k:que}：意愿、要求与必要（il faut que、vouloir que、souhaiter que、préférer que、demander que、exiger que、il est nécessaire / important / indispensable que）；情感与主观评价（être content / ravi / triste / surpris que、avoir peur que、regretter que、il est dommage / normal que）；怀疑与可能（douter que、il est possible que、il se peut que）。",
+          "h": "主句触发：意愿、要求与必要",
+          "text": "主句表达意愿、要求与必要且主从句主语不同时，用 {k:que}（不可省略）引出虚拟式从句：意愿与要求如 vouloir、souhaiter、préférer、demander、exiger que，以及 j'aimerais que、attendre que、il vaut mieux que；必要如 il faut que、il est nécessaire / important / indispensable que。此外，dire / écrire que 表示命令而非转述时接虚拟式，读到能认即可。",
           "formula": [
-            "意愿 / 要求 / 必要 + {k:que} + 虚拟式",
-            "情感 / 评价 / 怀疑 / 可能 + {k:que} + 虚拟式"
+            "意愿 / 要求：vouloir / souhaiter / préférer / demander / exiger / attendre + {k:que} + 虚拟式",
+            "必要与建议：il faut / il est nécessaire / important / il vaut mieux + {k:que} + 虚拟式"
+          ],
+          "ex": [
+            [
+              "Il est indispensable {k:que} vous {v:puissiez} joindre le responsable.",
+              "您能联系上负责人至关重要。",
+              "必要性表达 il est indispensable que + 虚拟式"
+            ],
+            [
+              "Je veux {k:que} tu {v:viennes} dès ce soir.",
+              "我希望你今晚就来。",
+              "vouloir que 表达意愿 + 虚拟式"
+            ],
+            [
+              "J'attends {k:qu'}il {v:réponde} avant de confirmer la réservation.",
+              "我等他回复后再确认预订。",
+              "attendre que + 虚拟式"
+            ],
+            [
+              "Le directeur a dit aux employés {k:qu'}ils {v:fassent} preuve de discrétion.",
+              "经理吩咐员工们要谨言慎行。",
+              "dire que 表命令时接虚拟式，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "subj-triggers-emotion",
+          "tier": "core",
+          "group": "核心触发语境",
+          "h": "主句触发：情感与主观评价",
+          "text": "主句表达喜怒哀乐、担心遗憾或主观评价且主语不同时，{k:que} 从句用虚拟式：喜怒如 être content / triste / surpris / désolé que；担忧遗憾如 avoir peur / craindre / regretter que；日常口语如 ça m'étonne / avoir envie que；评价如 il est dommage / normal / bizarre que、trouver + 形容词 + que。反例：heureusement que 陈述既成事实，接直陈式。",
+          "formula": [
+            "情感：être content / triste / surpris que · avoir peur / craindre / regretter / ça m'étonne que + 虚拟式",
+            "评价：il est dommage / normal / bizarre que · trouver + 形容词 + que + 虚拟式（反例：heureusement que + 直陈式）"
           ],
           "ex": [
             [
@@ -1083,9 +1141,19 @@
               "avoir peur que + 虚拟式"
             ],
             [
-              "Il est indispensable {k:que} vous {v:puissiez} joindre le responsable.",
-              "您能联系上负责人至关重要。",
-              "必要性表达 il est indispensable que + 虚拟式"
+              "Il est dommage {k:que} ce théâtre {v:ferme} ses portes.",
+              "这座剧院关门真可惜。",
+              "主观评价 il est dommage que + 虚拟式"
+            ],
+            [
+              "Je trouve bizarre {k:qu'}il ne {v:soit} pas là, mais heureusement {k:qu'}elle a prévenu.",
+              "我觉得他不在很奇怪，但幸好她提前通知了。",
+              "trouver + 形容词 + que 用虚拟式；heureusement que 用直陈式"
+            ],
+            [
+              "Ça m'étonne {k:qu'}elle {v:sache} déjà tout.",
+              "她已经全知道了，这真让我惊讶。",
+              "ça m'étonne que + 虚拟式"
             ]
           ]
         },
@@ -1094,11 +1162,10 @@
           "tier": "core",
           "group": "核心触发语境",
           "h": "主从句同主语多改不定式（bien que 等除外）",
-          "text": "主句和从句是同一个主语时，表示意愿、情感、目的、时间前后的结构通常不写 {k:que} + 虚拟式，而直接改用不定式：vouloir / souhaiter / préférer + 不定式，être content de / avoir peur de + 不定式，pour / afin de / avant de / sans + 不定式。注意少数连词（如 {k:bien que}）没有对应的不定式结构，即使主语相同也仍保留从句（或换用介词 malgré + 名词）。",
+          "text": "主从句主语相同时，多改用不定式而不用 {k:que} + 虚拟式：vouloir / souhaiter / préférer + 不定式；content de / peur de / regretter de + 不定式；pour / afin de / avant de / sans + 不定式。但 bien que 同主语仍保留从句（书面可省成 bien que + 形容词或分词），jusqu'à ce que 通常也保留从句。另分清 il faut + 不定式（泛指）vs il faut que（指明谁），及 demander / dire à qqn de + 不定式。",
           "formula": [
-            "同主语（意愿/情感）：vouloir + 不定式 · avoir peur {p:de} + 不定式",
-            "同主语（目的/时间/排除）：{p:pour} / {p:avant de} / {p:sans} + 不定式",
-            "例外：{k:bien que} 无对应不定式，同主语仍用从句"
+            "同主语：vouloir + 不定式 · content de / peur de + 不定式 · pour / avant de / sans + 不定式",
+            "泛指与替代：il faut + 不定式（泛指）· demander / dire à qqn de + 不定式"
           ],
           "ex": [
             [
@@ -1114,7 +1181,17 @@
             [
               "{k:Bien que} je {v:sois} pressé, je prends le temps de vous répondre.",
               "虽然我很赶时间，但还是抽空回复您。",
-              "bien que 无对应不定式，同主语仍用虚拟式"
+              "bien que 同主语仍保留从句"
+            ],
+            [
+              "Je veux {v:partir} tôt, mais il faut {v:vérifier} les horaires d'abord.",
+              "我想早点走，但得先查一下时刻表。",
+              "同主语 vouloir + 不定式；泛指 il faut + 不定式"
+            ],
+            [
+              "Elle a demandé à Paul {p:de} {v:venir} plus tôt.",
+              "她请保罗早点来。",
+              "demander à qqn de + 不定式"
             ]
           ]
         },
@@ -1122,8 +1199,8 @@
           "id": "subj-two-stems",
           "tier": "advanced",
           "group": "词干与拼写进阶",
-          "h": "规则双词干动词：je/tu/il/ils 用 ils 词干，nous/vous 用 nous 词干",
-          "text": "在遵循常规取干规律的动词中（不含本页的核心不规则词干动词），如果该动词现在时的 ils 与 nous 词干不同，虚拟式现在时会出现两个词干：je / tu / il / ils 取 ils 去 -ent 的词干，nous / vous 退回 nous 去 -ons 的词干。高频代表包括 prendre（prenn- / pren-）、venir（vienn- / ven-）、tenir（tienn- / ten-）、boire（boiv- / buv-）、devoir（doiv- / dev-）、recevoir（reçoiv- / recev-）、voir（voi- / voy-）、croire（croi- / croy-）和 mourir（meur- / mour-）。注意 pouvoir（ils peuvent / nous pouvons → 全人称 puiss-）、faire（ils font / nous faisons → 全人称 fass-）以及 être、avoir、aller、vouloir 等不规则动词不适用此规律，请按本页核心不规则规则与「高频不规则虚拟式全表」记忆。",
+          "h": "双词干动词：ils 词干与 nous 词干",
+          "text": "遵循常规取干的动词若现在时 ils 与 nous 词干不同，单数和 ils 取 ils 词干，nous / vous 退回 nous 词干：prendre（prenn-/pren-）、venir（vienn-/ven-）、boire（boiv-/buv-）、devoir（doiv-/dev-）、recevoir（reçoiv-/recev-）；另见 voir/croire（voie/voyions）和 mourir（meure/mourions）。acheter、appeler、préférer 类同现在时词干交替。注意同音异形：voit / voie、croit / croie。",
           "formula": [
             "je / tu / il / ils ← 现在时 ils 词干；nous / vous ← 现在时 nous 词干"
           ],
@@ -1142,6 +1219,11 @@
               "Ma tante serait ravie que nous {v:venions} dîner chez elle samedi.",
               "我姑妈会很高兴我们周六去她家吃晚饭。",
               "venir 在 nous 退回 ven- → venions"
+            ],
+            [
+              "Il faut qu'il {v:croie} à ce projet et que tu {v:achètes} le matériel.",
+              "他得相信这个项目，而你得把材料买好。",
+              "croit / croie 同音异形；acheter 词干交替"
             ]
           ]
         },
@@ -1149,11 +1231,10 @@
           "id": "subj-ier-yer",
           "tier": "advanced",
           "group": "词干与拼写进阶",
-          "h": "-ier 的双 i 与 -yer / voir / croire 的 yi",
-          "text": "虚拟式 nous / vous 词尾自带 i（-{v:ions} / -{v:iez}），因此拼写上要看清词干末尾：以 -ier 结尾的动词（étudier、oublier、vérifier、remercier）词干以 i 收尾，加上词尾后保留两个 i（que nous {v:étudiions}、que vous {v:oubliiez}）；以 -yer 结尾的动词（payer、envoyer）以及 voir、croire 在 nous / vous 词干以 y 收尾，加上词尾后写成 yi（que nous {v:payions}、que vous {v:voyiez}、que nous {v:croyions}）。",
+          "h": "nous / vous 的拼写：ii 与 yi",
+          "text": "虚拟式 nous / vous 词尾自带 i（-{v:ions} / -{v:iez}）：-ier 动词（étudier、oublier、vérifier）词干以 i 收尾，须保留双 i（{v:étudiions}、{v:oubliiez}）；-yer、voir、croire 词干以 y 收尾，写成 yi（{v:payions}、{v:voyiez}）。此外，payer 单数 paie / paye 两写均可，rire 在 nous 写作 que nous riions，读到能认即可。",
           "formula": [
-            "-ier 动词：词干 -i + -{v:ions} / -{v:iez} → -{v:iions} / -{v:iiez}",
-            "-yer 与 voir / croire：词干 -y + -{v:ions} / -{v:iez} → -{v:yions} / -{v:yiez}"
+            "-ier 动词：-{v:iions} / -{v:iiez} · -yer 与 voir / croire：-{v:yions} / -{v:yiez}"
           ],
           "ex": [
             [
@@ -1165,6 +1246,11 @@
               "Je doute que vous voy{v:iez} le sommet aujourd'hui avec ce brouillard.",
               "雾这么大，我怀疑你们今天能不能看见山顶。",
               "voir 词干 voy- + -iez → voyiez"
+            ],
+            [
+              "Il faut que nous étud{v:iions} ce dossier et que nous r{v:iions} un peu.",
+              "我们既要研究这份材料，也要笑一笑放松一下。",
+              "étudier 与 rire 在 nous 上均保留双 i"
             ]
           ]
         },
@@ -1172,11 +1258,11 @@
           "id": "subj-impersonal-irreg",
           "tier": "advanced",
           "group": "词干与拼写进阶",
-          "h": "常见无人称与特殊词干：falloir、pleuvoir、valoir 与 -aindre / -eindre",
-          "text": "除了最核心的七个不规则动词，还有几组常用形式需要单独留意：无人称动词 falloir 的虚拟式是 qu'il {v:faille}，pleuvoir 是 qu'il {v:pleuve}；valoir 属于双词干不规则（qu'il {v:vaille} / que nous {v:valions}）；以 -aindre / -eindre / -oindre 结尾的动词（craindre、atteindre、rejoindre 等）现在时 ils 词干带 -gn-，虚拟式自然保留 -gn-（qu'il {v:atteigne}）。",
+          "h": "无人称与特殊词干：faille、pleuve、vaille",
+          "text": "除七大高频不规则外，还需记住几组特殊形式：无人称 falloir 的虚拟式为 qu'il {v:faille}，pleuvoir 为 qu'il {v:pleuve}；-aindre / -eindre / -oindre 动词（craindre、atteindre、rejoindre）保留 ils 词干的 -gn-（qu'il {v:atteigne}）。valoir 属双词干不规则（{v:vaille} / {v:valions}），读到能认即可。",
           "formula": [
             "falloir → qu'il {v:faille} · pleuvoir → qu'il {v:pleuve} · valoir → {v:vaille} / {v:valions}",
-            "-aindre / -eindre（ils 词干 -gn-）：atteindre → qu'il {v:atteigne}"
+            "-aindre / -eindre / -oindre 保留 -gn-：atteindre → qu'il {v:atteigne}"
           ],
           "ex": [
             [
@@ -1188,15 +1274,48 @@
               "Il prolonge la ligne de métro pour qu'elle {v:atteigne} la banlieue.",
               "他正在推动延长地铁线路，好让它通到郊区。",
               "ils atteignent → 词干 atteign- + -e → atteigne"
+            ],
+            [
+              "Je doute que ce projet {v:vaille} un tel détour.",
+              "我怀疑这个项目是否值得绕这么大个弯。",
+              "valoir 虚拟式 vaille，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "subj-triggers-doubt",
+          "tier": "advanced",
+          "group": "怀疑、连词与反例辨析",
+          "h": "主句触发：怀疑与可能（对比 probable）",
+          "text": "表示怀疑或不确定的主句触发虚拟式：{k:douter que}、{k:il est possible que}、{k:il se peut que} + 虚拟式（对比副词 peut-être que、sans doute + 直陈式）。注意 {k:il est probable que} 偏向大概率属实，规范接直陈式。代词式 se douter que 意思是「料到、猜到」，同样接直陈式，读到能认即可。",
+          "formula": [
+            "怀疑与可能：douter que / il est possible que / il se peut que + 虚拟式",
+            "对比直陈式：il est probable que / peut-être que / sans doute / se douter que + 直陈式"
+          ],
+          "ex": [
+            [
+              "Je doute {k:qu'}il {v:puisse} venir ce soir.",
+              "我怀疑他今晚能不能来。",
+              "douter que + 虚拟式"
+            ],
+            [
+              "{k:Il se peut qu'}il {v:pleuve}, mais {k:il est probable que} le soleil {v:reviendra}.",
+              "可能会下雨，但太阳很可能会再出来。",
+              "il se peut que + 虚拟式；il est probable que + 直陈式"
+            ],
+            [
+              "Je me doute bien {k:qu'}il {v:a} déjà pris sa décision.",
+              "我料到他肯定已经做出决定了。",
+              "se douter que（料到）接直陈式，读到能认"
             ]
           ]
         },
         {
           "id": "subj-conjs",
           "tier": "advanced",
-          "group": "连词与反例辨析",
+          "group": "怀疑、连词与反例辨析",
           "h": "高频虚拟式连词",
-          "text": "一大批表达让步、目的、时间先后、条件与否定的连词固定引导虚拟式从句，高频必背的有：{k:bien que} / {k:quoique}（尽管）、{k:pour que} / {k:afin que}（为了、好让）、{k:avant que}（在……之前）、{k:jusqu'à ce que}（直到……）、{k:à condition que}（只要、条件是）和 {k:sans que}（没有……）。",
+          "text": "高频虚拟式连词按语义分四类：让步 {k:bien que} / {k:quoique}；目的 {k:pour que} / {k:afin que}；时间 {k:avant que}、{k:jusqu'à ce que}；条件 / 排除 {k:à condition que}、{k:sans que}。注意 parce que、pendant que、dès que、même si 接直陈式。另辨认 quoique（尽管）vs quoi que（无论什么），以及 malgré que 有争议、书面用 bien que，均读到能认。",
           "formula": [
             "让步：{k:bien que} / {k:quoique} · 目的：{k:pour que} / {k:afin que} + 虚拟式",
             "时间 / 条件：{k:avant que} / {k:jusqu'à ce que} / {k:à condition que} / {k:sans que} + 虚拟式"
@@ -1216,18 +1335,23 @@
               "Range le linge {k:avant qu'}il {v:pleuve}.",
               "趁还没下雨把衣服收进来。",
               "avant que + 虚拟式 pleuve"
+            ],
+            [
+              "Il reste ici {k:sans qu'}on lui {v:dise} rien, {k:quoi que} tu décides.",
+              "没人对他说什么他就待在这儿，无论你决定什么。",
+              "sans que 与 quoi que（无论什么）均接虚拟式"
             ]
           ]
         },
         {
           "id": "subj-vs-esperer-penser",
           "tier": "advanced",
-          "group": "连词与反例辨析",
-          "h": "espérer que 与肯定 penser que / croire que 接直陈式",
-          "text": "不要单凭中文「希望」「觉得」就套用虚拟式。{k:espérer que} 在肯定句里表达对结果的积极预期，接直陈式（谈将来的事常用简单将来时）；肯定陈述句里的观点动词 {k:penser que}、{k:croire que}、{k:trouver que} 表示说话人认为某事属实，同样接直陈式（它们在否定句或倒装疑问句中转向虚拟式的辨析，详见 B2「虚拟式还是直陈式」）。",
+          "group": "怀疑、连词与反例辨析",
+          "h": "espérer que、penser que 接直陈式",
+          "text": "{k:espérer que} 肯定句接直陈式（多用将来时；对比 souhaiter que + 虚拟式）；肯定 {k:penser} / {k:croire} / {k:trouver que} 以及 être sûr / certain que、savoir que 也接直陈式。否定 penser / croire que 按说话人的事实立场选式，用虚拟式更稳妥（肯定事实立场时也可用直陈式）。祈使式 Espérons que 后偶见虚拟式，读到能认。",
           "formula": [
-            "{k:espérer que} + 直陈式（对比 {k:souhaiter que} + 虚拟式）",
-            "肯定 {k:penser que} / {k:croire que} + 直陈式"
+            "{k:espérer que} / 肯定 {k:penser / croire / trouver que} / être sûr que + 直陈式",
+            "否定 {k:penser / croire que}：表不确定时用虚拟式更稳妥"
           ],
           "ex": [
             [
@@ -1239,17 +1363,27 @@
               "Je {v:pense} que mes voisins {v:font} des travaux en ce moment.",
               "我觉得我的邻居这会儿正在装修。",
               "肯定 penser que + 直陈式现在时 font"
+            ],
+            [
+              "Je suis sûr qu'il {v:réussira}, mais je ne pense pas qu'il {v:vienne} ce soir.",
+              "我确信他会成功，但我不觉得他今晚会来。",
+              "être sûr que 接直陈式；否定 penser que 用虚拟式更稳妥"
+            ],
+            [
+              "Espérons que ce malentendu {v:soit} vite dissipé !",
+              "但愿这场误会能尽快消除！",
+              "Espérons que 后偶见虚拟式，读到能认"
             ]
           ]
         },
         {
           "id": "subj-apres-que",
           "tier": "advanced",
-          "group": "连词与反例辨析",
+          "group": "怀疑、连词与反例辨析",
           "h": "après que 表达相对先时，规范接直陈式",
-          "text": "{k:après que} 表示相对先于主句的动作（主句为现在时或过去时，从句常配复合过去时或愈过去时；主句为将来时，从句配先将来时，事件说话时可以尚未发生）。规范书面语与各类法语考试要求 {k:après que} 接直陈式；当代口语中受 avant que 类推也常见虚拟式，但正式写作与答题应使用直陈式。",
+          "text": "规范书面语与考试要求 {k:après que} 接直陈式（对比接虚拟式的 avant que）：主句现在 / 过去时多配复合过去时或愈过去时，主句将来时配先将来时；口语里也听得到虚拟式。若主从句主语相同，改用 {p:après} + 不定式过去时更自然（用 après que 从句也合法，但不如不定式简洁）。",
           "formula": [
-            "{k:après que} + 直陈式（配现在 / 过去主句多用复合过去时；配将来主句用先将来时）"
+            "{k:après que} + 直陈式（主句将来 → 先将来时）；同主语推荐 {p:après} + 不定式过去时"
           ],
           "ex": [
             [
@@ -1261,17 +1395,22 @@
               "Le contrat entrera en vigueur {k:après que} les deux parties l'{v:auront signé}.",
               "合同将在双方签字之后生效。",
               "主句将来时，从句配直陈式先将来时 auront signé"
+            ],
+            [
+              "{p:Après avoir relu} le contrat, elle l'a signé.",
+              "重读完合同后，她签了字。",
+              "同主语用 après + 不定式过去时更自然"
             ]
           ]
         },
         {
           "id": "subj-main-past",
-          "tier": "detail",
-          "group": "进阶与书面细节",
-          "h": "主句为过去时，现代法语从句仍用虚拟式现在时",
-          "text": "与直陈式间接引语不同，现代法语在日常与 B1–B2 书面语里不再把虚拟式随过去主句退格成文学性的虚拟式未完成过去时（imparfait du subjonctif）：只要从句动作与过去主句同时或在其后发生，仍用虚拟式现在时（先于主句发生则用虚拟式过去时，见 B2「虚拟式过去时」）。",
+          "tier": "advanced",
+          "group": "主句为过去时",
+          "h": "主句为过去时：从句仍用虚拟式现在时",
+          "text": "主句为过去时，现代法语中只要从句动作与主句同时或在其后发生，仍用虚拟式现在时，不退格成未完成过去时；法语也没有虚拟式将来时，虚拟式现在时兼表将来。若从句先于主句完成则用虚拟式过去时（见 B2「虚拟式过去时」），文学作品里的虚拟式未完成过去时（qu'il vînt）均读到能认即可。",
           "formula": [
-            "主句过去时 + 触发语 + {k:que} + 虚拟式现在时（同时或之后）"
+            "主句过去时 + 触发语 + {k:que} + 虚拟式现在时（同时或之后；兼表将来）"
           ],
           "ex": [
             [
@@ -1283,6 +1422,21 @@
               "Je voulais {k:qu'}il {v:sache} la nouvelle avant son départ.",
               "我当时希望他在出发前就知道这个消息。",
               "主句未完成过去时，从句仍用虚拟式现在时 sache"
+            ],
+            [
+              "Je doute {k:qu'}il {v:vienne} demain.",
+              "我怀疑他明天是否会来。",
+              "虚拟式现在时兼表将来，没有虚拟式将来时"
+            ],
+            [
+              "Je regrette aujourd'hui {k:qu'}il {v:ait refusé} cette offre l'an dernier.",
+              "我今天很遗憾他去年拒绝了这个机会。",
+              "先于主句完成 → 虚拟式过去时，读到能认"
+            ],
+            [
+              "Dans ce roman, elle souhaitait {k:qu'}il {v:vînt} lui parler.",
+              "在这部小说里，她希望他来同她交谈。",
+              "文学里的虚拟式未完成过去时，读到能认"
             ]
           ]
         },
@@ -1291,9 +1445,10 @@
           "tier": "detail",
           "group": "进阶与书面细节",
           "h": "B2 拓展触发结构与书面语赘词 ne",
-          "text": "在 B2 议论与报刊文章中，常见的虚拟式拓展触发还包括 {k:en admettant que}（就算、假设）、{k:à moins que}（除非）、{k:tenir à ce que}（坚持要求）、{k:insister pour que}（坚持要）、{k:obtenir que}（争取到）以及 {k:trop … pour que}（太……以致于不能……）。在 avant que、à moins que、craindre que 等结构后的正式书面语中，有时会出现不表否定的赘词 {k:ne}（ne explétif），不影响句子肯定含义。",
+          "text": "B2 议论与报刊常见的虚拟式拓展结构读到能认即可：连词 {k:à moins que}、{k:en admettant que}、{k:pourvu que}；动词搭配 {k:tenir à ce que}、{k:insister pour que}、{k:s'attendre à ce que}；结果 {k:trop / assez … pour que}；让步不定词 {k:quoi que}、{k:où que}、{k:qui que}。正式书面语里的赘词 {k:ne} 不表否定，与 ne … pas 意义不同。",
           "formula": [
-            "{k:en admettant que} / {k:à moins que} / {k:obtenir que} / {k:trop … pour que} + 虚拟式"
+            "{k:à moins que} / {k:en admettant que} / {k:pourvu que} / {k:tenir à ce que} / {k:trop … pour que} + 虚拟式",
+            "{k:quoi que} / {k:où que} / {k:qui que} + 虚拟式 · 书面赘词 {k:ne} 不表否定"
           ],
           "ex": [
             [
@@ -1305,6 +1460,39 @@
               "Nous sortirons demain, {k:à moins qu'}il {k:ne} {v:pleuve} toute la journée.",
               "除非明天下整天雨，否则我们会出门。",
               "à moins que + 书面赘词 ne + 虚拟式 pleuve"
+            ],
+            [
+              "Elle tient à ce {k:que} tu {v:viennes}, {k:où que} nous {v:allions}.",
+              "无论我们去哪儿，她都坚持要你来。",
+              "tenir à ce que 与 où que 均接虚拟式"
+            ],
+            [
+              "Cette salle est trop petite {k:pour que} tous {v:puissent} entrer.",
+              "这个厅太小了，没法让所有人都进去。",
+              "trop … pour que + 虚拟式"
+            ]
+          ]
+        },
+        {
+          "id": "subj-relative-superlative",
+          "tier": "detail",
+          "group": "进阶与书面细节",
+          "h": "关系从句里的虚拟式：最高级与不确定对象",
+          "text": "关系从句里也会出现虚拟式，读到能认即可（详见 B2「虚拟式还是直陈式」）：先行词带最高级或 le seul / l'unique / le premier 时，常接虚拟式表达主观评价；表示寻找尚不确定是否存在的对象（如 Je cherche quelqu'un qui sache…）也用虚拟式，区别于已知具体对象的直陈式。",
+          "formula": [
+            "le meilleur / le seul + 名词 + 关系代词 + 虚拟式",
+            "寻找不确定对象：Je cherche quelqu'un qui {v:sache}…"
+          ],
+          "ex": [
+            [
+              "C'est le meilleur film {k:que} j'{v:aie} vu cette année.",
+              "这是我今年看过的最好看的电影。",
+              "最高级后的关系从句用虚拟式"
+            ],
+            [
+              "Je cherche quelqu'un {k:qui} {v:sache} traduire ce contrat.",
+              "我在找一位会翻译这份合同的人。",
+              "待寻找的不确定对象用虚拟式 sache"
             ]
           ]
         },
@@ -1313,9 +1501,10 @@
           "tier": "detail",
           "group": "进阶与书面细节",
           "h": "独立句中的虚拟式：祝愿、祈使与感叹",
-          "text": "虚拟式偶尔也会脱离主句单独成句，用来表达热烈的祝愿、对第三人称的命令，或以 {k:Pourvu que} 引出的殷切盼望（如 Vive la France !、Ainsi soit-il !、Qu'il entre !、Pourvu qu'il fasse beau !）。这类用法属于固定套语或语气强化结构。",
+          "text": "虚拟式偶尔脱离主句单独成句，读到能认即可：用 {k:Que} + 第三人称 + 虚拟式 ! 表命令或允许；用 {k:Pourvu que} + 虚拟式 ! 表达殷切盼望；以及常见固定套语 Vive… !、Ainsi soit-il、Soit !。",
           "formula": [
-            "{k:Que} + 第三人称 + 虚拟式 !（让……）· {k:Pourvu que} + 虚拟式 !（但愿……）"
+            "{k:Que} + 第三人称 + 虚拟式 !（让……）· {k:Pourvu que} + 虚拟式 !（但愿……）",
+            "套语：Vive… ! · Ainsi soit-il · Soit !"
           ],
           "ex": [
             [
@@ -1565,8 +1754,80 @@
         {
           "wrong": "Après qu'il soit parti, on a fermé la porte.",
           "right": "Après qu'il {v:est} parti, on a fermé la porte.",
-          "why": "受 avant que + 虚拟式类推写成了 soit parti。尽管当代口语里常见虚拟式，规范书面语与考试把 après que 视为相对先时，要求接直陈式（此处用复合过去时 est parti）。",
+          "why": "受 avant que + 虚拟式类推写成了 soit parti。规范书面语与考试要求 après que 后接直陈式（此处用复合过去时 est parti），口语里也听得到虚拟式。",
           "tag": "subj-apres-que"
+        },
+        {
+          "wrong": "Il faut que tu finis ton travail.",
+          "right": "Il faut que tu fin{v:isses} ton travail.",
+          "why": "照直陈式现在时写了 finis。第二组动词虚拟式从现在时复数 ils finissent 取词干，须保留 -iss- 再加词尾：finisses。",
+          "tag": "subj-regular"
+        },
+        {
+          "wrong": "Il faut que j'ai plus de patience.",
+          "right": "Il faut que j'{v:aie} plus de patience.",
+          "why": "用了直陈式现在时 j'ai。avoir 的虚拟式第一人称单数是不规则形式 j'aie，末尾带 e。",
+          "tag": "subj-etre-avoir"
+        },
+        {
+          "wrong": "Je doute qu'il aie raison.",
+          "right": "Je doute qu'il {v:ait} raison.",
+          "why": "混淆了 avoir 虚拟式第一人称与第三人称。aie 是 je 的形式，第三人称单数以 -t 结尾：qu'il ait。",
+          "tag": "subj-etre-avoir"
+        },
+        {
+          "wrong": "Il faut que nous aillions à la mairie.",
+          "right": "Il faut que nous {v:allions} à la mairie.",
+          "why": "把单数与 ils 的不规则词干 aill- 套用到了 nous。aller 是双词干虚拟式，nous / vous 退回规则词干 all-：que nous allions。",
+          "tag": "subj-core-irreg"
+        },
+        {
+          "wrong": "Je veux que tu viens.",
+          "right": "Je veux que tu {v:viennes}.",
+          "why": "意愿主句后沿用了直陈式现在时 viens。主从句主语不同，vouloir que 触发虚拟式：tu viennes。",
+          "tag": "subj-triggers-verbs"
+        },
+        {
+          "wrong": "Il faut tu sois à l'heure demain.",
+          "right": "Il faut {k:que} tu sois à l'heure demain.",
+          "why": "漏掉了引导从句的连词 que。法语从句不能省略 que，须写全 Il faut que tu sois…。",
+          "tag": "subj-triggers-verbs"
+        },
+        {
+          "wrong": "Je suis content que tu es là.",
+          "right": "Je suis content que tu {v:sois} là.",
+          "why": "看到事实已发生就用了直陈式 es。être content que 表达个人情感且主语不同，从句须用虚拟式 sois。",
+          "tag": "subj-triggers-emotion"
+        },
+        {
+          "wrong": "Il faut que nous prennions une décision.",
+          "right": "Il faut que nous {v:prenions} une décision.",
+          "why": "在 nous 上沿用了 ils prennent 的双 n 词干。prendre 在 nous / vous 退回现在时 nous prenons 的单 n 词干：que nous prenions。",
+          "tag": "subj-two-stems"
+        },
+        {
+          "wrong": "Il faut que nous étudions ce dossier ensemble.",
+          "right": "Il faut que nous étud{v:iions} ce dossier ensemble.",
+          "why": "漏掉了虚拟式词尾里的第二个 i。-ier 动词词干以 i 结尾（étudi-），加上 nous 词尾 -ions 须保留双 i：étudiions。",
+          "tag": "subj-ier-yer"
+        },
+        {
+          "wrong": "Bien qu'il est malade, il travaille.",
+          "right": "{k:Bien qu'}il {v:soit} malade, il travaille.",
+          "why": "按事实陈述套用了直陈式 est。规范书面语与考试要求 bien que 后接虚拟式（soit），口语里也听得到直陈式。",
+          "tag": "subj-conjs"
+        },
+        {
+          "wrong": "Je voulais qu'il venait avec nous.",
+          "right": "Je voulais qu'il {v:vienne} avec nous.",
+          "why": "按直陈式间接引语把从句退格成了未完成过去时 venait。主句为过去时，现代法语的虚拟式从句仍用虚拟式现在时 vienne。",
+          "tag": "subj-main-past"
+        },
+        {
+          "wrong": "Je doute qu'il viendra demain.",
+          "right": "Je doute qu'il {v:vienne} demain.",
+          "why": "看到 demain 就改用了简单将来时 viendra。法语没有虚拟式将来时，表达将来的不确定动作仍用虚拟式现在时 vienne。",
+          "tag": "subj-main-past"
         }
       ],
       "pairs": [
@@ -1627,11 +1888,11 @@
         { "match": "Bien qu'il fasse encore frais le matin, les terrasses des cafés sont déjà pleines.", "g": "subj-conjs" },
         { "match": "Range les coussins du balcon avant qu'il pleuve.", "g": "subj-conjs" },
         { "match": "Je veux bien te prêter mon appareil photo à condition que tu en prennes grand soin.", "g": "subj-conjs" },
-        { "match": "Les organisateurs ont peur que le vent violent rende la traversée dangereuse.", "g": "subj-triggers-verbs" },
+        { "match": "Les organisateurs ont peur que le vent violent rende la traversée dangereuse.", "g": "subj-triggers-emotion" },
         { "match": "La mairie a installé des bancs le long du canal pour que les promeneurs puissent se reposer.", "g": "subj-conjs" },
-        { "match": "Nous maintenons la sortie scolaire bien que le ciel soit très couvert.", "g": "subj-conjs" },
-        { "match": "Je doute que ce vieux radiateur suffise à chauffer tout l'atelier cet hiver.", "g": "subj-triggers-verbs" },
-        { "match": "Je suis vraiment content que ton frère revienne vivre à Bordeaux l'an prochain.", "g": "subj-triggers-verbs" },
+        { "match": "Nous maintenons la sortie scolaire bien que le ciel soit très couvert.", "g": "subj-conjs", "y": "从句动词是虚拟式 soit 且全句表让步，四个选项里只有 bien que 接虚拟式表让步" },
+        { "match": "Je doute que ce vieux radiateur suffise à chauffer tout l'atelier cet hiver.", "g": "subj-triggers-doubt" },
+        { "match": "Je suis vraiment content que ton frère revienne vivre à Bordeaux l'an prochain.", "g": "subj-triggers-emotion" },
         { "match": "J'ai laissé un mot sur la porte pour que le livreur sache exactement où sonner.", "g": "subj-conjs" },
         { "match": "Bien que cette vallée est très fréquentée en été, le sentier du haut reste tranquille.", "g": "subj-conjs" },
         { "match": "Nous acceptons de repousser la livraison à condition que le fournisseur fasse un geste commercial.", "g": "subj-conjs" },
@@ -1682,7 +1943,69 @@
         { "match": "Il faut qu'elles aillent chez le médecin.", "g": "subj-triggers-verbs" },
         { "match": "Je voudrais qu'il soit à l'heure.", "g": "subj-triggers-verbs" },
         { "match": "Bien qu'il fasse froid, nous sortons nous promener ensemble.", "g": "subj-core-irreg" },
-        { "match": "Mais Elvire a obtenu qu'ils aient la garde partagée (Léa vit à moitié chez son père, à moitié chez sa mère).", "g": "subj-etre-avoir", "tier": "detail" }
+        { "match": "Mais Elvire a obtenu qu'ils aient la garde partagée (Léa vit à moitié chez son père, à moitié chez sa mère).", "g": "subj-etre-avoir", "tier": "detail" },
+        { "match": "Il faut que tu finis ton travail.", "g": "subj-regular" },
+        { "match": "Il faut qu'elle parle clairement pendant la réunion, puis nous choisirons la suite.", "g": "subj-regular" },
+        { "match": "Il est essentiel que nous finissions ce rapport avant midi.", "g": "subj-regular" },
+        { "match": "Il faut que j'ai plus de patience.", "g": "subj-etre-avoir" },
+        { "match": "Je doute qu'il aie raison.", "g": "subj-etre-avoir" },
+        { "match": "« Soyez prudents en rentrant, la chaussée est glissante ! »", "g": "subj-etre-avoir" },
+        { "match": "Je suis ravi que vous veuillez venir à notre fête.", "g": "subj-core-irreg" },
+        { "match": "Il faut que nous aillions à la mairie.", "g": "subj-core-irreg" },
+        { "match": "Il vaut mieux que je m'en aille avant le début de l'orage.", "g": "subj-core-irreg" },
+        { "match": "Je veux que tu viens.", "g": "subj-triggers-verbs" },
+        { "match": "Il faut tu sois à l'heure demain.", "g": "subj-triggers-verbs" },
+        { "match": "J'attends qu'il réponde à mon message avant de réserver.", "g": "subj-triggers-verbs" },
+        { "match": "Le directeur a dit aux employés qu'ils fassent preuve de discrétion.", "g": "subj-triggers-verbs" },
+        { "match": "Il est dommage que ce théâtre ferme ses portes dès le mois prochain.", "g": "subj-triggers-emotion" },
+        { "match": "Je suis content que tu es là.", "g": "subj-triggers-emotion" },
+        { "match": "Heureusement que vous avez pris un parapluie avant de sortir !", "g": "subj-triggers-emotion" },
+        { "match": "Je trouve regrettable qu'on ne puisse pas visiter l'atelier le dimanche.", "g": "subj-triggers-emotion" },
+        { "match": "Ça m'étonne beaucoup qu'elle sache déjà la réponse.", "g": "subj-triggers-emotion" },
+        { "match": "Je veux que je parte tôt.", "g": "subj-same-subject" },
+        { "match": "Bien que je sois très occupé cette semaine, je passerai te voir.", "g": "subj-same-subject" },
+        { "match": "Pour réussir cet examen, il faut travailler régulièrement.", "g": "subj-same-subject" },
+        { "match": "Le professeur a demandé aux élèves de relire attentivement la consigne.", "g": "subj-same-subject" },
+        { "match": "Il vaudrait mieux que nous boivions moins de café.", "g": "subj-two-stems" },
+        { "match": "Il faut que nous prennions une décision.", "g": "subj-two-stems" },
+        { "match": "Il est préférable que nous voyions ce problème ensemble dès demain.", "g": "subj-two-stems" },
+        { "match": "Il faut que tu achètes les billets avant ce soir si tu veux une place assise.", "g": "subj-two-stems" },
+        { "match": "Je doute qu'il croie vraiment à cette explication.", "g": "subj-two-stems" },
+        { "match": "Il faut que nous étudions ce dossier ensemble.", "g": "subj-ier-yer" },
+        { "match": "Il faut que nous riions un peu pour détendre l'atmosphère.", "g": "subj-ier-yer" },
+        { "match": "Je crains qu'il ne faille tout recommencer depuis le début.", "g": "subj-impersonal-irreg" },
+        { "match": "Je doute que ce voyage vaille vraiment un tel détour.", "g": "subj-impersonal-irreg" },
+        { "match": "Il faut que vous rejoigniez le groupe avant dix heures.", "g": "subj-impersonal-irreg" },
+        { "match": "Il se peut que le train ait quinze minutes de retard à cause du vent.", "g": "subj-triggers-doubt" },
+        { "match": "Il est probable que le train aura dix minutes de retard.", "g": "subj-triggers-doubt" },
+        { "match": "Il est possible que nous devions modifier notre itinéraire demain.", "g": "subj-triggers-doubt" },
+        { "match": "Je me doute bien qu'il a déjà pris sa décision.", "g": "subj-triggers-doubt" },
+        { "match": "Reste ici jusqu'à ce que la pluie cesse complètement.", "g": "subj-conjs" },
+        { "match": "Bien qu'il est malade, il travaille.", "g": "subj-conjs" },
+        { "match": "Quoi que tu décides pour la suite, je respecterai ton choix.", "g": "subj-conjs" },
+        { "match": "Dans un essai formel : « Bien que les délais soient courts, le projet reste viable. »", "g": "subj-conjs" },
+        { "match": "J'espère qu'il vienne demain.", "g": "subj-vs-esperer-penser" },
+        { "match": "Je suis absolument certain qu'elle réussira cet entretien sans difficulté.", "g": "subj-vs-esperer-penser" },
+        { "match": "Dans une lettre : « Espérons que ce malentendu soit vite dissipé ! »", "g": "subj-vs-esperer-penser" },
+        { "match": "Je ne pense pas que cette solution soit adaptée à notre budget.", "g": "subj-vs-esperer-penser" },
+        { "match": "Après qu'il soit parti, on a fermé la porte.", "g": "subj-apres-que" },
+        { "match": "Après avoir relu le contrat, elle l'a signé sans hésiter.", "g": "subj-apres-que" },
+        { "match": "Le guide a expliqué le parcours avant que nous ne prenions le sentier.", "g": "subj-apres-que" },
+        { "match": "Hier soir, le chef a demandé que tout le monde arrive à huit heures ce matin.", "g": "subj-main-past" },
+        { "match": "Je voulais qu'il venait avec nous.", "g": "subj-main-past" },
+        { "match": "Elle craignait que son train ne parte sans elle l'après-midi même.", "g": "subj-main-past" },
+        { "match": "Je doute qu'il viendra demain.", "g": "subj-main-past" },
+        { "match": "Dans un roman du XIXe siècle : « Elle souhaitait qu'il vînt lui parler. »", "g": "subj-main-past" },
+        { "match": "Je regrette aujourd'hui qu'il ait refusé cette offre l'an dernier.", "g": "subj-main-past" },
+        { "match": "Nous maintiendrons le pique-nique, à moins qu'il ne pleuve dès le matin.", "g": "subj-b2-conjs" },
+        { "match": "La directrice tient à ce que chaque service transmette son bilan avant vendredi.", "g": "subj-b2-conjs" },
+        { "match": "Cette salle est trop petite pour que tous les invités puissent s'asseoir.", "g": "subj-b2-conjs" },
+        { "match": "Je crains qu'il ne pleuve pendant la cérémonie en plein air.", "g": "subj-b2-conjs" },
+        { "match": "Où que vous alliez dans cette région, vous trouverez des sentiers balisés.", "g": "subj-b2-conjs" },
+        { "match": "C'est le meilleur film que j'aie vu cette année.", "g": "subj-relative-superlative" },
+        { "match": "Je cherche un interprète qui sache traduire le japonais technique.", "g": "subj-relative-superlative" },
+        { "match": "Qu'il entre tout de suite, le jury l'attend !", "g": "subj-independent" },
+        { "match": "Ainsi soit-il : nous acceptons la décision du comité.", "g": "subj-independent" }
       ]
     },
     "relatifs": {

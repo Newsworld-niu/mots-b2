@@ -134,7 +134,7 @@ test("proof A: every derived rule gives its text back, leaf by leaf, with typogr
   // Coverage pilots add nine interrogation and nine registre-inversion rules.
   // Coverage tense-a batch adds 28 rules.
   // Coverage tense-b1 batch adds 13 rules.
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 848);
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 851);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);
