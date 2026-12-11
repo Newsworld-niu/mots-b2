@@ -10709,6 +10709,19 @@
     "impersonnel": {
       "format": "tiered",
       "category": "syntax",
+      "related": [
+        "subj-indicatif",
+        "subj-passe",
+        "infinitif",
+        "passif-autres",
+        "verbes-prep",
+        "registre-inversion",
+        "interrogation",
+        "cond-incertain",
+        "mise-en-relief",
+        "temps-expr",
+        "passe-compose"
+      ],
       "intro": "无人称结构里的形式主语 {c:il} 不指代任何人或物，动词和过去分词恒保持第三人称阳性单数。除了天气与时间，B2 书面语和议论文还高频使用它来表达必要性、客观评价、存在数量以及正式无人称被动。",
       "motto": "无人称恒单数，虚主de实主à；probable/me semble直陈，possible/semble虚拟",
       "decide": [
@@ -10745,17 +10758,17 @@
           "id": "imp-il-est-adj-de",
           "tier": "core",
           "group": "形式主语与高频核心",
-          "h": "形式主语 il est + 形容词 + de + 不定式 vs 具体主语 + à + 不定式",
-          "text": "形式主语 {k:il est} + 形容词 + {p:de} + 不定式把真正的主语（不定式短语）移到句尾，此时不定式带着自己的宾语（Il est difficile de résoudre ce problème；日常口语里也常说 C'est difficile de résoudre ce problème，属语体差异，对齐「c'est 与 il est」）。一旦把被评价的具体名词提到句首作主语，或用 c'est 指代前文提到的具体事物，不定式后面不再有宾语，介词必须改用 {p:à}（Ce problème est difficile à résoudre、C'est facile à retenir）。",
+          "h": "il est + 形容词 + de 与具体主语 + à",
+          "text": "形式主语 {k:il est} + 形容词 + {p:de} + 不定式把真正的主语（不定式短语）移到句尾，此时不定式带着自己的宾语（Il est difficile de résoudre ce problème）。日常口语里也常说 C'est difficile de résoudre ce problème，正式书面语推荐用 il est + 形容词 + de（两种都可以，对齐「c'est 与 il est」）。\n一旦把被评价的具体名词提到句首作主语，或用 {c:c'est} 回指前文提到的具体事物（C'est facile à dire / à retenir），不定式后面不再有宾语，介词必须改用 {p:à}。注意分辨两个 il：无指称的形式主语用 de（Il est difficile de comprendre ce texte），回指前文具体阳性名词的 il 用 à（Ce texte est dense : il est difficile à comprendre）。",
           "formula": [
-            "形式主语：{k:il est} + 形容词 + {p:de} + 不定式（+ 宾语）",
-            "具体主语：名词 / {c:c'est}（指具体事物）+ être + 形容词 + {p:à} + 不定式（后无宾语）"
+            "形式主语：{k:il est} + 形容词 + {p:de} + 不定式（正式书面推荐 il est，口语亦见 c'est）",
+            "具体主语 / 回指：名词 / {c:c'est} / 回指 {c:il} + être + 形容词 + {p:à} + 不定式（后无宾语）"
           ],
           "ex": [
             [
               "{k:Il est} important {p:de} bien dormir avant un examen.",
               "考前睡好觉很重要。",
-              "il 是形式主语 → 形容词后用 de 引出不定式"
+              "il 是形式主语 → 形容词后用 de 引出不定式；正式书面推荐 il est"
             ],
             [
               "{k:Il est} difficile {p:de} traduire ce texte juridique.",
@@ -10766,6 +10779,16 @@
               "Ce texte juridique est difficile {p:à} traduire.",
               "这份法律文本很难翻译。",
               "具体事物 ce texte juridique 作主语、不定式后无宾语 → 改用 à"
+            ],
+            [
+              "{c:C'est} facile {p:à} {v:dire}, mais difficile {p:à} faire.",
+              "说起来容易，做起来难。",
+              "c'est 回指前文具体事物，不定式后无宾语 → 用 à"
+            ],
+            [
+              "Ce texte est dense : {c:il} est difficile {p:à} comprendre.",
+              "这段文本内容很密：读起来不好懂。",
+              "这里的 il 回指 ce texte（非形式主语）→ 用 à"
             ]
           ]
         },
@@ -10773,11 +10796,11 @@
           "id": "imp-faut-vaut-suffit",
           "tier": "core",
           "group": "形式主语与高频核心",
-          "h": "高频三剑客：il faut、il vaut mieux（无 de）与 il suffit de（有 de）",
-          "text": "三个最常用的无人称动词接不定式和名词时介词截然不同：{k:il faut}（必须、需要）直接接不定式或名词短语，不加介词 de（il faut garder son sang-froid、il faut trois semaines）；{k:il vaut mieux}（最好）直接接不定式，同样不加 de（il vaut mieux réduire…）；{k:il suffit}（只要……就够）后接不定式或名词时必须带 {p:de}（il suffit d'appuyer、il suffit d'un mot）。三者后面接 {k:que} 从句时均用虚拟式（il faut que / il vaut mieux que / il suffit que + 虚拟式）。",
+          "h": "必要、最好与只需：il faut 等三结构",
+          "text": "三个最常用的无人称动词接不定式和名词时介词截然不同：{k:il faut}（必须、需要）直接接不定式或名词短语，不加介词 de（il faut garder son sang-froid、il faut trois semaines），也可以加间接宾语代词表「某人需要」（{k:il me faut} + 名词；书面语亦见 il me faut + 不定式，读到能认）；{k:il vaut mieux}（最好）直接接不定式，同样不加 de；{k:il suffit}（只要……就够）后接不定式或名词时必须带 {p:de}（il suffit d'appuyer、il suffit d'un mot）。\n三者后面接 {k:que} 从句时均用虚拟式（il faut que / il vaut mieux que / il suffit que + 虚拟式），常用时态有 il fallait、il a fallu、il faudra、il faudrait、il vaudrait mieux、il suffira。注意否定语义边界：{k:il ne faut pas} 表示禁止（「不可以、不准」），不是「不必」；表达「不必、无需」要用 il n'est pas nécessaire de 或 ce n'est pas la peine de。",
           "formula": [
-            "{k:il faut} + 不定式 / 名词（无 de）· {k:il vaut mieux} + 不定式（无 de）",
-            "{k:il suffit} {p:de} + 不定式 / 名词（必加 de）· 三者 + {k:que} + 虚拟式"
+            "{k:il faut}（/ il me faut）+ 不定式或名词（无 de）· {k:il vaut mieux} + 不定式（无 de）· {k:il suffit} {p:de} + 不定式或名词",
+            "三者 + {k:que} + 虚拟式 · {k:il ne faut pas}（禁止）vs {k:il n'est pas nécessaire de}（不必）"
           ],
           "ex": [
             [
@@ -10788,12 +10811,37 @@
             [
               "{k:Il vaut mieux} {k:que} tu {v:prennes} un parapluie.",
               "你最好带把伞。",
-              "il vaut mieux que + 虚拟式 prennes；接不定式直接说 il vaut mieux prendre"
+              "il vaut mieux que + 虚拟式 prennes"
             ],
             [
               "{k:Il suffit} {p:d'}appuyer sur ce bouton pour allumer l'appareil.",
               "只要按一下这个按钮就能开机。",
               "il suffit 后接不定式必加 de（元音前作 d'）"
+            ],
+            [
+              "{k:Il} {c:me} {v:faut} encore dix minutes pour relire le rapport.",
+              "我还需要十分钟来重读报告。",
+              "il me faut + 名词表示「我需要……」，不加 de"
+            ],
+            [
+              "{k:Il} {c:me} {v:faut} reconnaître que son analyse est juste.",
+              "我得承认他的分析有道理。",
+              "书面语 il me faut + 不定式表「我必须」，读到能认"
+            ],
+            [
+              "{k:Il ne faut pas} fumer ici ; en revanche, {k:il n'est pas nécessaire de} réserver.",
+              "这里禁止抽烟；不过不必提前预约。",
+              "il ne faut pas 表禁止；「不必」用 il n'est pas nécessaire de"
+            ],
+            [
+              "{k:Il vaut mieux} partir tôt pour éviter les bouchons.",
+              "最好早点出发以避开堵车。",
+              "il vaut mieux 直接接不定式，不加 de"
+            ],
+            [
+              "{k:Il} {v:a fallu} trois mois pour rénover cette salle, et {k:il} {v:vaudrait mieux} vérifier le toit.",
+              "翻修这个厅花了三个月，而且最好再检查一下屋顶。",
+              "falloir / valoir mieux 常用时态：il a fallu、il vaudrait mieux"
             ]
           ]
         },
@@ -10801,17 +10849,17 @@
           "id": "imp-sagir-de",
           "tier": "core",
           "group": "形式主语与高频核心",
-          "h": "il s'agit de + 名词 / 不定式：主语恒为无人称 il",
-          "text": "{k:il s'agit de} + 名词表示「涉及、讲的是」，{k:il s'agit de} + 不定式表示「关键在于、眼下要做的是」。它恒以无人称 {c:il} 作主语，不能把书名、电影或 ça / cela 放到主语位（不说 *Ce film s'agit de… 或 *ça s'agit de…），须把作品放进状语（Dans ce roman, il s'agit de…）。常见时态变形随 agir 变化：现在时 il {v:s'agit}、未完成过去时 il {v:s'agissait}、复合过去时 il {v:s'est agi}、简单将来时 il {v:s'agira}、条件式 il {v:s'agirait}。",
+          "h": "il s'agit de：主语用无人称 il",
+          "text": "{k:il s'agit de} + 名词表示「涉及、讲的是」，{k:il s'agit de} + 不定式表示「关键在于、眼下要做的是」。它以无人称 {c:il} 作主语，不能把书名、电影或 ça / cela 放到主语位（不说 *Ce film s'agit de… 或 *ça s'agit de…），须把作品放进状语（Dans ce roman, il s'agit de…）。\n常见时态变形随 agir 变化：现在时 il {v:s'agit}、未完成过去时 il {v:s'agissait}、复合过去时 il {v:s'est agi}、简单将来时 il {v:s'agira}、条件式 il {v:s'agirait}。书面语里常见的分词短语 {k:s'agissant de}（关于、至于）以及近义结构 {k:il est question de}（谈及、打算），读到能认。",
           "formula": [
-            "({p:Dans} + 作品 ,) {k:il s'agit de} + 名词（讲的是、涉及）",
-            "{k:il s'agit de} + 不定式（关键是要……、眼下要做的是……）"
+            "({p:Dans} + 作品 ,) {k:il s'agit de} + 名词 / 不定式（主语用无人称 il）",
+            "书面延伸：{k:il s'est agi de} · {k:s'agissant de} · {k:il est question de}（读到能认）"
           ],
           "ex": [
             [
               "{p:Dans} ce roman, {k:il s'agit d'}une famille pendant la guerre.",
               "这部小说讲的是战争期间的一个家庭。",
-              "作品放进状语 Dans ce roman，主语恒为无人称 il"
+              "作品放进状语 Dans ce roman，主语用无人称 il"
             ],
             [
               "Dans ce métier, {k:il s'agit d'}être patient.",
@@ -10821,7 +10869,17 @@
             [
               "En réalité, {k:il s'est agi d'}une simple erreur de facturation.",
               "实际上，这只是一起简单的计费错误。",
-              "复合过去时 il s'est agi de，过去分词 agi 保持阳性单数"
+              "复合过去时 il s'est agi de，过去分词 agi 保持阳性单数，读到能认"
+            ],
+            [
+              "{k:S'agissant de} ce dossier, le comité rendra sa réponse lundi.",
+              "关于这份档案，委员会周一会给出答复。",
+              "书面分词短语 s'agissant de 表「关于、至于」，读到能认"
+            ],
+            [
+              "Dans ce rapport, {k:il est question d'}ouvrir une nouvelle ligne.",
+              "这份报告里谈到要开通一条新线路。",
+              "il est question de 表「谈及、提议」，读到能认"
             ]
           ]
         },
@@ -10829,10 +10887,11 @@
           "id": "imp-postposed-singular",
           "tier": "core",
           "group": "形式主语与高频核心",
-          "h": "真主语后置：il reste / manque / existe / arrive / se passe 恒用单数",
-          "text": "在 {k:il reste}（还剩）、{k:il manque}（缺少）、{k:il existe}（存在）、{k:il arrive}（发生）、{k:il se passe}（发生）这类无人称句中，真正指代事物的名词放在动词后面，语法主语是形式主语 {c:il}。哪怕后面紧跟复数名词，动词和复合时态过去分词仍恒保持第三人称阳性单数（il reste trois places、il est resté des branches、il s'est passé des événements，对齐「过去分词配合」）。",
+          "h": "真主语后置：il reste / manque 用单数",
+          "text": "在 {k:il reste}（还剩）、{k:il manque}（缺少）、{k:il existe}（存在，比 il y a 更书面，读到能认）、{k:il arrive}（发生）、{k:il se passe}（发生）这类无人称句中，真正指代事物的名词放在动词后面，语法主语是形式主语 {c:il}。哪怕后面紧跟复数名词，动词和复合时态过去分词仍保持第三人称阳性单数（il reste trois places、il est resté des branches、il s'est passé des événements）。常用延伸搭配有 {k:il reste à} + 不定式（还有待……）与 {k:il me manque} + 名词（我缺少……）。\n后置成分多为不定指或数量短语；指已知的特定人或物时，放回主语位置更自然（Le directeur est arrivé）；il reste / il manque 后可以接确指名词；Il m'est arrivé la même chose 这类说法很常用。另注：问「发生什么事」时，Qu'est-ce qu'il se passe ?（il 为形式主语）与 Qu'est-ce qui se passe ? 两种问法都对，读到能认。",
           "formula": [
-            "{k:il reste} / {k:manque} / {k:existe} / {k:arrive} / {k:se passe} + 单 / 复数名词（动词与过分恒阳性单数）"
+            "{k:il reste} / {k:manque} / {k:existe} / {k:arrive} / {k:se passe} + 单 / 复数名词（动词与过分保持阳性单数）",
+            "{k:il reste} {p:à} + 不定式 · {k:il me manque} + 名词 · {k:Qu'est-ce qu'il} se passe ? / Qu'est-ce qui se passe ?（读到能认）"
           ],
           "ex": [
             [
@@ -10843,12 +10902,32 @@
             [
               "{k:Il} {v:manque} deux pages à ce document.",
               "这份文件缺两页。",
-              "il manque + 复数名词，动词不写作 manquent"
+              "il manque + 复数名词，动词保持三单 manque"
             ],
             [
               "Pendant notre absence, {k:il} {v:s'est passé} des événements inattendus.",
               "我们不在期间，发生了一些出人意料的事。",
               "复合过去时 il s'est passé，过去分词不随复数名词配合"
+            ],
+            [
+              "{k:Il} m'{v:est arrivé} la même chose l'an dernier.",
+              "去年我也遇到过同样的事。",
+              "后置多为不定指或数量短语（特指时放回主语位更自然），但此类确指后置也很常用"
+            ],
+            [
+              "{k:Il} {v:reste} {p:à} signer le contrat, mais {k:il} {c:me} {v:manque} deux pièces.",
+              "合同还有待签署，但我缺两份材料。",
+              "il reste à + 不定式表「尚待」；il me manque 表「我缺」"
+            ],
+            [
+              "Dans cette région, {k:il} {v:existe} plusieurs réserves naturelles.",
+              "这个地区存在多处自然保护区。",
+              "il existe 比 il y a 更书面，动词保持单数，读到能认"
+            ],
+            [
+              "{k:Qu'est-ce qu'il} {v:se passe} dans la cour ?",
+              "院子里在发生什么事？",
+              "il 是形式主语，与 Qu'est-ce qui se passe ? 两种问法都对，读到能认"
             ]
           ]
         },
@@ -10856,11 +10935,11 @@
           "id": "imp-adj-mood",
           "tier": "advanced",
           "group": "无人称从句语式分工",
-          "h": "il est + 形容词 + que：必要评价用虚拟，确定事实肯定直陈、否定转虚拟",
-          "text": "「{k:il est} + 形容词 + {k:que}」后接的语式取决于形容词的语义与肯定 / 否定：表示必要性或主观评价（nécessaire、important、essentiel、indispensable、normal、dommage、rare、utile）时接虚拟式；表示客观确定事实（certain、sûr、évident、clair、vrai）时，肯定句接直陈式，一旦变为否定（il n'est pas certain / évident que）或反义词（il est douteux que），确定性消失，从句转为虚拟式。",
+          "h": "il est + 形容词 + que：虚拟式与直陈式的分工",
+          "text": "「{k:il est} + 形容词 + {k:que}」后接的语式取决于形容词的语义与否定位置：表示必要性或主观评价（nécessaire、important、essentiel、indispensable、normal、dommage、rare、utile）时接虚拟式；表示客观确定事实（certain、sûr、évident、clair、vrai）时，肯定句接直陈式，一旦主句变为否定（il n'est pas certain / évident que）或反义词（il est douteux que），确定性消失，从句转为虚拟式。注意否定作用域：否定落在主句才转虚拟（Il n'est pas certain qu'il vienne），若主句仍肯定、仅从句否定，仍用直陈式（Il est certain qu'il ne viendra pas）。\n泛指不限定具体主语时用 {k:il est} + 形容词 + {p:de} + 不定式，需要点明具体主语时改用 {k:que} + 从句。同样，{k:il est temps de} + 不定式泛指「该做某事」，点明主语则用 {k:il est temps que} + 虚拟式。",
           "formula": [
-            "必要 / 评价：{k:il est} nécessaire / important / dommage {k:que} + 虚拟式",
-            "确定事实：{k:il est} certain / évident / clair {k:que} + 直陈式（否定后转虚拟式）"
+            "必要 / 评价：{k:il est} nécessaire / important / dommage {k:que} + 虚拟式 · {k:il est temps de} / {k:que} + 虚拟式",
+            "确定事实：主句肯定（含从句否定）→ 直陈式 · 主句否定（il n'est pas certain que）→ 虚拟式"
           ],
           "ex": [
             [
@@ -10876,7 +10955,22 @@
             [
               "{k:Il n'est pas certain que} la mairie {v:obtienne} l'autorisation avant l'été.",
               "市政府能否在夏天前拿到批文还不确定。",
-              "certain 被否定后不再确定 → 改用虚拟式 obtienne"
+              "主句 certain 被否定后不再确定 → 改用虚拟式 obtienne"
+            ],
+            [
+              "{k:Il est certain qu'}il {v:ne viendra pas} demain.",
+              "可以肯定，他明天不会来。",
+              "主句肯定、仅从句否定 → 仍用直陈式 viendra"
+            ],
+            [
+              "{k:Il est utile} {p:de} vérifier les sources, mais {k:il est essentiel que} tu {v:viennes}.",
+              "核实来源很有用，但关键是你本人要来。",
+              "泛指用 de + 不定式，特指主语 tu 时改用 que + 虚拟式"
+            ],
+            [
+              "{k:Il est temps} {p:de} partir ; {k:il est temps que} nous {v:fassions} le point.",
+              "现在是出发的时候；我们该盘点一下进展。",
+              "il est temps de + 不定式 / il est temps que + 虚拟式"
             ]
           ]
         },
@@ -10884,11 +10978,11 @@
           "id": "imp-probable-vs-possible",
           "tier": "advanced",
           "group": "无人称从句语式分工",
-          "h": "il est probable que（直陈）vs il est possible / improbable que（虚拟）",
-          "text": "表达可能性高低时，规范语式泾渭分明（对齐「虚拟式与直陈式」）：{k:il est probable que}（很可能）表示把握较高，肯定句规范用法接直陈式（常配将来时）；而 {k:il est possible que}（有可能）、{k:il est improbable que}（不太可能）和 {k:il est peu probable que}（可能性不大）把握不足，均接虚拟式。",
+          "h": "probable（直陈）与 possible（虚拟）",
+          "text": "表达可能性高低时，规范语式分工清晰（对齐「虚拟式与直陈式」）：{k:il est probable que}（很可能）表示把握较高，肯定句规范用法接直陈式（常配将来时）；而 {k:il est possible que}（有可能）、{k:il est improbable que}（不太可能）、{k:il est peu probable que}（可能性不大）以及动词结构 {k:il se peut que}（有可能）把握不足，均接虚拟式。",
           "formula": [
             "{k:il est probable que} + 直陈式（肯定句，规范用法）",
-            "{k:il est possible} / {k:improbable} / {k:peu probable que} + 虚拟式"
+            "{k:il est possible} / {k:improbable} / {k:peu probable que} · {k:il se peut que} + 虚拟式"
           ],
           "ex": [
             [
@@ -10904,7 +10998,12 @@
             [
               "{k:Il est improbable que} le chantier {v:soit} achevé avant l'hiver.",
               "工程不太可能在入冬前完工。",
-              "反义词 improbable → 虚拟式 soit"
+              "反义词 improbable / peu probable → 虚拟式 soit"
+            ],
+            [
+              "{k:Il se peut que} la séance {v:dure} plus longtemps.",
+              "会议可能会持续更长时间。",
+              "il se peut que 表可能性 → 虚拟式 dure"
             ]
           ]
         },
@@ -10912,17 +11011,22 @@
           "id": "imp-semble-vs-me-semble",
           "tier": "advanced",
           "group": "无人称从句语式分工",
-          "h": "il semble que（多虚拟）vs il me semble que（肯定直陈、否定虚拟）",
-          "text": "有无间接宾语人称代词直接改变 {k:sembler} 后的语式（对齐「虚拟式与直陈式」）：不带人称代词的 {k:il semble que}（似乎、看来）表达笼统不确定的印象，规范书面语多用虚拟式（现代法语中也偶见直陈式，考试练习优先虚拟式）；加上间接宾语构成 {k:il me semble que}（我觉得，相当于 je pense que）时，肯定句接直陈式，否定句（il ne me semble pas que）则转为虚拟式。",
+          "h": "il semble 与 il me semble 的语式",
+          "text": "不带间接宾语的 {k:il semble que}，规范书面语和考试写作推荐用虚拟式；说话人把事情当事实讲时也用直陈式（常见 il semble bien que + 直陈式），读到能认。\n加上间接宾语构成 {k:il me semble que}（我觉得）时，肯定句接直陈式，否定句（il ne me semble pas que）转为虚拟式。若结构是 {k:il semble} + 形容词 + {k:que}，从句语式看后面的形容词：表确定事实（il semble évident / clair que）用直陈式，表必要或评价（il semble nécessaire / préférable que）用虚拟式。",
           "formula": [
-            "{k:il semble que}（无人称代词）+ 虚拟式（偶见直陈）",
-            "{k:il me semble que}（肯定）+ 直陈式 · {k:il ne me semble pas que}（否定）+ 虚拟式"
+            "{k:il semble que}（无人称代词）：规范书面推荐虚拟式，当事实讲亦用直陈式（读到能认）",
+            "{k:il me semble que}（肯定直陈 / 否定虚拟）· {k:il semble} + 形容词 + {k:que}（语式看形容词）"
           ],
           "ex": [
             [
               "{k:Il semble que} l'incendie {v:soit} d'origine accidentelle.",
               "这场火灾似乎是意外引起的。",
-              "不带间接宾语的 il semble que → 虚拟式 soit"
+              "不带间接宾语的 il semble que，规范书面语推荐虚拟式 soit"
+            ],
+            [
+              "{k:Il semble bien que} cette piste {v:est} la bonne.",
+              "看来这条思路确实是对的。",
+              "说话人当作事实陈述时 il semble (bien) que 亦用直陈式，读到能认"
             ],
             [
               "{k:Il me semble que} cette proposition {v:répond} aux attentes.",
@@ -10933,6 +11037,11 @@
               "{k:Il ne me semble pas que} cette clause {v:puisse} poser problème.",
               "我觉得这条条款似乎不会造成问题。",
               "il me semble que 变为否定 → 改用虚拟式 puisse"
+            ],
+            [
+              "{k:Il semble évident que} le marché {v:évolue}, mais {k:il semble nécessaire qu'}on {v:agisse}.",
+              "市场显然在变化，而看来必须采取行动。",
+              "il semble + 形容词 + que 的语式由形容词决定：évident 直陈、nécessaire 虚拟"
             ]
           ]
         },
@@ -10940,10 +11049,11 @@
           "id": "imp-parait-que",
           "tier": "advanced",
           "group": "无人称从句语式分工",
-          "h": "il paraît que + 直陈式（听说，不接虚拟式，不与 selon 叠用）",
-          "text": "{k:il paraît que} 意为「听说、据传」，后接直陈式而不接虚拟式。由于主句本身已经标明消息出自传闻，规范写作中不再叠用 selon / d'après 或新闻条件式（不说 *Selon les médias, il paraît que…，口径对齐「新闻条件式」）。",
+          "h": "il paraît que + 直陈式（听说）",
+          "text": "{k:il paraît que} 意为「听说、据传」，后接直陈式而不接虚拟式。由于主句本身已经标明消息出自传闻，规范写作中不再叠用 selon / d'après 或新闻条件式（不说 *Selon les médias, il paraît que…，口径对齐「新闻条件式」）。另外，插入语 {k:paraît-il} 以及短语 {k:à ce qu'il paraît} 也表示「据说」，读到能认。",
           "formula": [
-            "{k:il paraît que} + 直陈式（不接虚拟式，不叠用 selon / 条件式）"
+            "{k:il paraît que} + 直陈式（不接虚拟式，不叠用 selon / 条件式）",
+            "延伸：{k:paraît-il} · {k:à ce qu'il paraît}（据说，读到能认）"
           ],
           "ex": [
             [
@@ -10954,7 +11064,12 @@
             [
               "{k:Il paraît que} ce vieux théâtre {v:va} bientôt rouvrir ses portes.",
               "听说这座老剧院很快就要重新开放。",
-              "il paraît que 后接直陈式最近将来时 va rouvrir"
+              "il paraît que 后接直陈式最近将来时 va rouvrir，不与 selon 叠用"
+            ],
+            [
+              "Le festival, {k:paraît-il}, {v:attire} chaque année plus de visiteurs.",
+              "据说这个艺术节每年吸引的观众越来越多。",
+              "插入语 paraît-il（及 à ce qu'il paraît）表「据说」，读到能认"
             ]
           ]
         },
@@ -10962,11 +11077,11 @@
           "id": "imp-passive",
           "tier": "advanced",
           "group": "书面无人称被动",
-          "h": "书面无人称被动：il est interdit / conseillé de 与 il a été décidé / constaté",
-          "text": "公告、行政公文与会议纪要常用无人称被动来隐去执行者：带不定式用「{k:il est} interdit / conseillé / recommandé / demandé {p:de} + 不定式」；带从句或后置名词用「{k:il a été décidé} / {k:constaté} / {k:convenu} + que（直陈式或过去将来条件式） / 名词」。与主动后置结构一样，哪怕后面跟着复数名词（il a été constaté plusieurs anomalies），助动词和过去分词恒保持第三人称阳性单数（对齐「被动的其他说法」）。",
+          "h": "书面无人称被动：il est interdit de 等",
+          "text": "公告、行政公文与会议纪要常用无人称被动来隐去执行者：带不定式用「{k:il est} interdit / conseillé / recommandé / demandé {p:de} + 不定式」；带从句或后置名词用「{k:il a été décidé} / {k:constaté} / {k:vendu} + que / 名词」。与有主语的个人被动不同，无人称被动哪怕后面跟着复数名词（Il a été vendu trois maisons），助动词和过去分词仍保持第三人称阳性单数不变（对比个人被动 Trois maisons ont été vendues）。\n语体分工：正式告示、公文里用无人称被动很得体，日常交流改用 on + 主动式更自然（两种写法都正确）。",
           "formula": [
-            "{k:il est} interdit / conseillé {p:de} + 不定式",
-            "{k:il a été décidé} / {k:constaté} + {k:que} 从句 / 复数名词（恒阳性单数）"
+            "{k:il est} interdit / conseillé {p:de} + 不定式（公文正式；日常用 on 更自然）",
+            "无人称被动：{k:il a été vendu} trois maisons（不变）vs 个人被动：Trois maisons ont été vendu{a:es}（配合）"
           ],
           "ex": [
             [
@@ -10977,30 +11092,45 @@
             [
               "{k:Il a été décidé que} le budget {v:augmenterait} de dix pour cent.",
               "已经决定将预算提高百分之十。",
-              "主句过去时，从句表后续安排用条件式 augmenterait（过去中的将来）"
+              "正式公文无人称被动；日常表达用 on a décidé 更自然"
             ],
             [
               "Lors de l'inspection, {k:il a été constaté} plusieurs anomalies.",
               "在检查期间，发现了多处异常情况。",
               "后接阴性复数 plusieurs anomalies，constaté 仍保持阳性单数"
+            ],
+            [
+              "{k:Il a été vendu} trois maisons dans cette rue, alors que deux villas {v:ont été vendues} ailleurs.",
+              "这条街售出了三栋房子，而别处售出了两栋别墅。",
+              "对照无人称被动（vendu 不变）与有主语被动（vendues 配合）"
             ]
           ]
         },
         {
-          "id": "imp-weather-time-ilya",
-          "tier": "detail",
-          "group": "天气时间与议论文升级",
-          "h": "天气钟点、il y a 时长分工与关系从句中的无人称过分不变",
-          "text": "日常基础的天气与时间表达同样以无人称 {c:il} 作主语（il pleut、il neige、il fait beau、il est midi）。注意 {k:il y a} 的两组时间义：「il y a + 时长」表示「……以前」（il y a trois ans），「il y a + 时长 + que」表示持续至今（il y a deux ans qu'il habite ici）。另外，当无人称动词出现在关系从句里且前面有 que 时，过去分词仍恒保持阳性单数不变：les efforts qu'il a {v:fallu}、les chaleurs qu'il a {v:fait}（对齐「过去分词配合」）。",
+          "id": "imp-il-y-a-forms",
+          "tier": "advanced",
+          "group": "il y a、il arrive 与天气钟点",
+          "h": "il y a：不随复数变、各时态与时长用法",
+          "text": "{k:il y a} 是纯粹的无人称结构，无论后面的名词是单数还是复数，动词都保持第三人称单数（不能随复数名词写成复数）。常用时态按 avoir 变化：未完成过去时 {k:il y avait}、复合过去时 {k:il y a eu}、简单将来时 {k:il y aura}、条件式 {k:il y aurait}、虚拟式 {k:qu'il y ait}。与情态或半助动词连用时，代词 y 紧贴在不定式 avoir 前：{k:il doit y avoir}、{k:il va y avoir}、{k:il peut y avoir}。\n注意分清 il y a 的三种语义：接名词表「存在」（il y a du vent）；「{k:il y a} + 时长」表「……以前」（il y a trois jours）；「{k:il y a} + 时长 + {k:que}」表「持续至今已经……」（il y a deux semaines que…）。",
           "formula": [
-            "天气 / 钟点：il {v:pleut} · il {v:fait} beau · il {v:est} midi",
-            "关系从句无人称过分不变：les efforts qu'il {v:a fallu} · les chaleurs qu'il {v:a fait}"
+            "单数不变：il y {v:a} / {v:avait} / {v:a eu} / {v:aura} / {v:aurait} / qu'il y {v:ait} · {k:il doit / va y avoir}",
+            "三种意思：存在（il y a + 名词）· 多久以前（il y a + 时长）· 持续至今（il y a + 时长 + que）"
           ],
           "ex": [
             [
-              "Nous avons mesuré les efforts qu'{k:il} {v:a fallu} pour achever ce projet.",
-              "我们衡量了完成这个项目所需的努力。",
-              "qu' 并非直接宾语，无人称过去分词 fallu 保持阳性单数不变"
+              "{k:Il y avait} beaucoup de monde devant le théâtre.",
+              "剧院门口当时有很多人。",
+              "后接复数含义或复数名词，动词仍保持三单 avait"
+            ],
+            [
+              "Demain, {k:il y aura} du vent, et je crains {k:qu'il y ait} un orage.",
+              "明天会起风，我担心会有雷雨。",
+              "il y a 的将来时 il y aura 与虚拟式 qu'il y ait"
+            ],
+            [
+              "Le ciel est noir : {k:il va y avoir} une averse.",
+              "天空乌云密布：马上要下阵雨。",
+              "半助动词 aller + y avoir：y 紧贴在不定式 avoir 前"
             ],
             [
               "Il est parti {k:il y a} trois jours, mais {k:il y a} deux semaines {k:que} son dossier attend.",
@@ -11010,30 +11140,136 @@
           ]
         },
         {
-          "id": "imp-formal-essays",
-          "tier": "detail",
-          "group": "天气时间与议论文升级",
-          "h": "B2 议论文无人称升级：il convient / importe / s'avère / arrive / semblerait",
-          "text": "DELF B2 议论文与报告常借助更正式的无人称结构替代平淡的 on doit 或 il faut：{k:il convient de} + 不定式（应当、宜）、{k:il importe de} + 不定式（重要的是）、{k:il s'avère} + 形容词 + {p:de} + 不定式（事实证明……）、{k:encore faut-il}（+ 不定式 / que + 虚拟式，表「但前提还得是」）、{k:il arrive que} + 虚拟式（有时会出现……的情况）以及表谨慎推断的 {k:il semblerait que} + 虚拟式。",
+          "id": "imp-il-arrive",
+          "tier": "advanced",
+          "group": "il y a、il arrive 与天气钟点",
+          "h": "il arrive que 与 il m'arrive de",
+          "text": "无人称动词 arriver 除了表「发生」，还高频用于表达「有时会出现……的情况」：后面接从句时用「{k:il arrive que} + 虚拟式」（Il arrive qu'on se trompe）；指定某个具体的人有时会做某事时，加间接宾语代词接不定式「{k:il m'arrive de} / il lui arrive de + 不定式」（Il m'arrive de relire mes notes）。",
           "formula": [
-            "{k:il convient de} / {k:il importe de} / {k:il s'avère} indispensable {p:de} + 不定式",
-            "{k:il arrive que} + 虚拟式 · {k:il semblerait que} + 虚拟式 · {k:encore faut-il} + 不定式 / {k:que} + 虚拟式"
+            "{k:il arrive que} + 虚拟式（有时会发生……）",
+            "{k:il} + {c:me / te / lui / nous / vous / leur} + {v:arrive} {p:de} + 不定式（某人有时会……）"
           ],
           "ex": [
-            [
-              "{k:Il convient de} {v:souligner} que cette mesure reste insuffisante.",
-              "应当强调，这项措施仍然不够。",
-              "书面议论文高频结构，优雅替代 on doit souligner"
-            ],
             [
               "{k:Il arrive qu'}on se {v:trompe} malgré toute sa prudence.",
               "尽管万分谨慎，人有时还是会出错。",
               "il arrive que 表「有时会发生」→ 接虚拟式"
             ],
             [
+              "{k:Il} {c:m'}{v:arrive} {p:de} relire mes notes le soir.",
+              "我有时会在晚上重读笔记。",
+              "il m'arrive de + 不定式，不可省略介词 de"
+            ]
+          ]
+        },
+        {
+          "id": "imp-weather-time-ilya",
+          "tier": "advanced",
+          "group": "il y a、il arrive 与天气钟点",
+          "h": "天气与钟点：il pleut、il est midi",
+          "text": "描述天气和报钟点时，法语固定使用无人称形式主语 {c:il}（不用 c'est，也不用复数）：天气常用无人称动词（il {v:pleut}、il {v:neige}、il {v:gèle}）或 il {v:fait} + 形容词（il fait beau / froid / chaud / frais）；报钟点用 {k:il est} + 几点（il est midi、il est huit heures、il est tard）。",
+          "formula": [
+            "天气：{k:il} {v:pleut} / {v:neige} / {v:gèle} · {k:il fait} beau / froid / frais",
+            "钟点：{k:il est} midi / minuit / huit heures（不用 c'est）"
+          ],
+          "ex": [
+            [
+              "{k:Il} {v:pleut} depuis ce matin et {k:il} {v:fait} plutôt frais.",
+              "从今早起一直在下雨，天气偏凉。",
+              "天气表达用无人称 il pleut 与 il fait + 形容词"
+            ],
+            [
+              "Dépêchons-nous, {k:il est} déjà midi et demi.",
+              "快点，已经十二点半。",
+              "报钟点用无人称 il est，不用 c'est"
+            ]
+          ]
+        },
+        {
+          "id": "imp-rel-pp-invar",
+          "tier": "detail",
+          "group": "议论文升级与书面细节",
+          "h": "关系从句里无人称动词的过去分词不变",
+          "text": "当无人称动词（falloir、天气动词 faire 等）出现在关系从句中、前面有关系代词 que 时，前面的先行词在逻辑上并非直接宾语，因此过去分词不随先行词的阴阳性或单复数配合，始终保持阳性单数不变（les efforts qu'il a {v:fallu}、les chaleurs qu'il a {v:fait}），读到能认（对齐「过去分词配合」）。",
+          "formula": [
+            "先行词 + qu'{k:il} {v:a fallu} / qu'{k:il} {v:a fait}（无人称过去分词保持阳性单数不变，读到能认）"
+          ],
+          "ex": [
+            [
+              "Nous avons mesuré les efforts qu'{k:il} {v:a fallu} pour achever ce projet.",
+              "我们衡量了完成这个项目所需的努力。",
+              "关系从句里无人称动词 falloir 的过去分词不随 les efforts 配合，读到能认"
+            ],
+            [
+              "Les fortes chaleurs qu'{k:il} {v:a fait} en août ont surpris la région.",
+              "八月的酷热让整个大区大吃一惊。",
+              "天气动词 faire 构成无人称结构，fait 不随阴性复数 les chaleurs 配合，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "imp-formal-essays",
+          "tier": "detail",
+          "group": "议论文升级与书面细节",
+          "h": "议论文升级：il convient de 等",
+          "text": "DELF B2 议论文与报告里推荐用更正式的无人称开头替代平实的 il faut（平实写作里用 il faut 也对）：{k:il convient de} + 不定式（应当、宜）与 {k:il importe de} + 不定式（重要的是）。注意区分无人称 {k:il convient de}（应当、宜）与日常说法 {c:ça} me {v:convient}（这适合我、我同意），读到能认。\n另外，书面评述中常见 {k:il s'avère} + 形容词 + {p:de} + 不定式（事实证明……）以及谨慎推断 {k:il semblerait que}（多接虚拟式，直陈式和条件式也见），读到能认。",
+          "formula": [
+            "议论文推荐：{k:il convient de} / {k:il importe de} + 不定式（区别于 {c:ça} me {v:convient}）",
+            "书面延伸：{k:il s'avère} + 形容词 + {p:de} + 不定式 · {k:il semblerait que} + 虚拟式 / 直陈式 / 条件式（读到能认）"
+          ],
+          "ex": [
+            [
+              "{k:Il convient de} {v:souligner} que cette mesure reste insuffisante.",
+              "应当强调，这项措施仍然不够。",
+              "议论文推荐用 il convient de 提升语体，平实用 il faut 也对"
+            ],
+            [
+              "Jeudi matin, {c:ça} me {v:convient} parfaitement.",
+              "周四上午我完全方便。",
+              "ça me convient 表示「适合我」，区别于 il convient de（应当），读到能认"
+            ],
+            [
               "{k:Il s'avère} indispensable {p:de} renforcer le réseau ferroviaire.",
               "事实证明，加强铁路网建设不可或缺。",
-              "il s'avère + 形容词 + de + 不定式，提升正式语体"
+              "il s'avère + 形容词 + de + 不定式，读到能认"
+            ],
+            [
+              "{k:Il semblerait que} le projet {v:soit} reporté à l'automne.",
+              "该项目似乎会推迟到秋季。",
+              "il semblerait que 多接虚拟式（直陈式、条件式也见），读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "imp-written-fixed",
+          "tier": "detail",
+          "group": "议论文升级与书面细节",
+          "h": "书面固定短语：il en va de même 等",
+          "text": "报刊、评论与高阶阅读中常遇到四组固定无人称短语，读到能认：{k:encore faut-il} + 不定式或 {k:que} + 虚拟式（但前提还得是）；雅语 {k:il est des} + 名词（相当于 il y a des，存在一些……）；{k:il en va de même pour} / {k:il en est de même pour}（对……同样如此）；以及 {k:il n'empêche que} + 直陈式（尽管如此）。",
+          "formula": [
+            "{k:encore faut-il} + 不定式 / {k:que} + 虚拟式 · {k:il est des} + 名词（= il y a des）",
+            "{k:il en va / est de même pour} … · {k:il n'empêche que} + 直陈式（读到能认）"
+          ],
+          "ex": [
+            [
+              "L'idée est bonne, {k:encore faut-il} trouver un financement.",
+              "想法不错，但前提还得找到资金。",
+              "encore faut-il 表「前提还得是」，读到能认"
+            ],
+            [
+              "{k:Il est} des décisions qu'on ne prend pas à la légère.",
+              "有些决定不可轻率作出。",
+              "书面雅语 il est des = il y a des，读到能认"
+            ],
+            [
+              "Les coûts d'énergie augmentent, et {k:il en va de même} {p:pour} les transports.",
+              "能源成本在上涨，交通费用也是如此。",
+              "il en va de même pour 表「对……同样如此」，读到能认"
+            ],
+            [
+              "Le projet a du retard ; {k:il n'empêche qu'}il {v:reste} prioritaire.",
+              "项目有所延误；尽管如此，它仍是优先事项。",
+              "il n'empêche que 后接直陈式表「尽管如此」，读到能认"
             ]
           ]
         }
@@ -11185,6 +11421,30 @@
           "right": "{k:Il paraît que} les négociations {v:sont} en cours.",
           "why": "因为「听说」带有不确定感就用了虚拟式。il paraît que 规范用法接直陈式，不接虚拟式。",
           "tag": "imp-parait-que"
+        },
+        {
+          "wrong": "Il suffit appuyer sur ce bouton.",
+          "right": "{k:Il suffit} {p:d'}appuyer sur ce bouton.",
+          "why": "想说「只要按一下这个按钮就行」，套用了 il faut 直接接不定式的写法而漏掉了介词。il suffit 后接不定式或名词时必须带介词 de（元音前省音作 d'）。",
+          "tag": "imp-faut-vaut-suffit"
+        },
+        {
+          "wrong": "Il est important que tu viens à l'heure.",
+          "right": "{k:Il est important que} tu {v:viennes} à l'heure.",
+          "why": "想说「你准时到很重要」，顺手用了直陈式现在时 viens。il est important que 表达必要性与评价，后面引出的从句须用虚拟式 viennes。",
+          "tag": "imp-adj-mood"
+        },
+        {
+          "wrong": "Il est arrivés deux accidents hier.",
+          "right": "{k:Il} {v:est arrivé} deux accidents hier.",
+          "why": "想说「昨天发生了两起事故」，看到后面的复数名词 deux accidents 就给过去分词加了 s。真主语后置的无人称结构语法主语是单数 il，动词和过去分词都保持阳性单数 arrivé。",
+          "tag": "imp-postposed-singular"
+        },
+        {
+          "wrong": "Il y avaient beaucoup de candidats.",
+          "right": "{k:Il y} {v:avait} beaucoup de candidats.",
+          "why": "想说「当时有很多候选人」，被复数名词 beaucoup de candidats 吸引而把动词写成了复数。il y a 属于无人称结构，无论后面是单数还是复数名词，动词都保持第三人称单数 avait。",
+          "tag": "imp-il-y-a-forms"
         }
       ],
       "pairs": [
@@ -11241,10 +11501,10 @@
         { "match": "Dans une négociation aussi tendue, il faut de garder son sang-froid à tout prix.", "g": "imp-faut-vaut-suffit" },
         { "match": "Pour obtenir une réponse rapide du secrétariat, il suffit que vous envoyiez un courriel avec votre numéro de dossier.", "g": "imp-faut-vaut-suffit" },
         { "match": "Il me semble que tu as raison.", "g": "imp-semble-vs-me-semble" },
-        { "match": "D'après les premiers témoignages, il semble que l'incendie soit d'origine accidentelle.", "g": "imp-semble-vs-me-semble" },
+        { "match": "D'après les premiers témoignages, il semble que l'incendie soit d'origine accidentelle.", "drop": true },
         { "match": "Il paraît que ce vieux théâtre va bientôt rouvrir ses portes après trois ans de travaux.", "g": "imp-parait-que" },
         { "match": "À la lecture du contrat, il ne me semble pas que cette clause puisse poser problème.", "g": "imp-semble-vs-me-semble" },
-        { "match": "Selon des données encore provisoires, il semble que les températures aient atteint un record ce mois-ci.", "g": "imp-semble-vs-me-semble" },
+        { "match": "Selon des données encore provisoires, il semble que les températures aient atteint un record ce mois-ci.", "g": "imp-semble-vs-me-semble", "h": "avoir（未证实的消息，按规范书面语写）", "y": "不带间接宾语的 il semble que，规范书面语推荐虚拟式；动作已发生，用虚拟式过去时 aient atteint" },
         { "match": "Il paraît que les archives municipales sont fermées au public tout le mois d'août.", "g": "imp-parait-que" },
         { "match": "Il paraît que les négociations soient actuellement sur le point d'aboutir à un accord.", "g": "imp-parait-que" },
         { "match": "Il me semble que cette proposition répond parfaitement aux attentes des riverains.", "g": "imp-semble-vs-me-semble" },
@@ -11293,7 +11553,54 @@
         { "match": "Pour mener à bien cette enquête complexe, il s'agit de vérifier chaque source de manière indépendante.", "g": "imp-sagir-de" },
         { "match": "Dans cette situation d'urgence, il s'agit d'intervenir vite sans céder à la panique.", "g": "imp-sagir-de" },
         { "match": "Pour réussir cet entretien d'embauche, il s'agit rester naturel et précis dans ses réponses.", "g": "imp-sagir-de" },
-        { "match": "À ce stade du projet, il ne s'agit plus de réfléchir à de nouvelles pistes : le calendrier est déjà arrêté.", "g": "imp-sagir-de" }
+        { "match": "À ce stade du projet, il ne s'agit plus de réfléchir à de nouvelles pistes : le calendrier est déjà arrêté.", "g": "imp-sagir-de" },
+        { "match": "Cette règle paraît complexe au premier abord, mais c'est facile à retenir.", "g": "imp-il-est-adj-de" },
+        { "match": "J'ai lu ce contrat deux fois, mais il reste difficile à comprendre.", "g": "imp-il-est-adj-de" },
+        { "match": "Dans une lettre officielle, il est préférable de présenter ses arguments avec calme.", "g": "imp-il-est-adj-de" },
+        { "match": "Pour finir cette maquette, il me faut encore deux heures de calme.", "g": "imp-faut-vaut-suffit" },
+        { "match": "Avant de répondre, il me faut consulter les archives du service.", "g": "imp-faut-vaut-suffit" },
+        { "match": "L'entrée est gratuite : il n'est pas nécessaire d'acheter un billet.", "g": "imp-faut-vaut-suffit" },
+        { "match": "Vu la météo annoncée, il vaudrait mieux reporter la randonnée à dimanche.", "g": "imp-faut-vaut-suffit" },
+        { "match": "L'année dernière, il a fallu refaire toute la toiture.", "g": "imp-faut-vaut-suffit" },
+        { "match": "S'agissant des horaires d'été, la médiathèque ouvrira dès neuf heures.", "g": "imp-sagir-de" },
+        { "match": "Dans la presse locale, il est question de piétonniser tout le centre ancien.", "g": "imp-sagir-de" },
+        { "match": "Ne t'étonne pas : il m'est arrivé la même mésaventure la semaine dernière.", "g": "imp-postposed-singular" },
+        { "match": "Tout le programme est prêt : il reste seulement à confirmer la salle.", "g": "imp-postposed-singular" },
+        { "match": "Dans le code du travail, il existe plusieurs dispositifs d'accompagnement.", "g": "imp-postposed-singular" },
+        { "match": "Pourquoi tout le monde court vers la sortie ? Qu'est-ce qu'il se passe ?", "g": "imp-postposed-singular" },
+        { "match": "Il est tout à fait certain qu'il ne viendra pas à la séance de demain.", "g": "imp-adj-mood" },
+        { "match": "Avant l'ouverture, il est essentiel que vous signiez le registre.", "g": "imp-adj-mood" },
+        { "match": "Le trimestre touche à sa fin : il est temps que nous fassions le bilan.", "g": "imp-adj-mood" },
+        { "match": "Au vu du calendrier, il est peu probable que la loi soit votée avant juin.", "g": "imp-probable-vs-possible" },
+        { "match": "Avec ces embouteillages, il se peut que notre train ait dix minutes de retard.", "g": "imp-probable-vs-possible" },
+        { "match": "D'après les premiers témoignages, il semble que le feu soit parti du sous-sol.", "g": "imp-semble-vs-me-semble" },
+        { "match": "Au vu des pièces versées au dossier, il semble bien que l'erreur vient du logiciel.", "g": "imp-semble-vs-me-semble" },
+        { "match": "Après cet audit, il semble évident que la procédure doit être simplifiée.", "g": "imp-semble-vs-me-semble" },
+        { "match": "Face à cette urgence, il semble nécessaire que le conseil prenne une décision rapide.", "g": "imp-semble-vs-me-semble" },
+        { "match": "Selon la presse, il paraît que le musée ouvrira une nouvelle aile en mai.", "g": "imp-parait-que" },
+        { "match": "Le pont médiéval, paraît-il, sera entièrement illuminé cet été.", "g": "imp-parait-que" },
+        { "match": "Au cours de la vente, il a été vendues trois maisons anciennes.", "g": "imp-passive" },
+        { "match": "En réunion officielle, il est recommandé de transmettre les pièces avant jeudi.", "g": "imp-passive" },
+        { "match": "À l'ouverture du salon, il y avaient déjà plus de trois cents visiteurs.", "g": "imp-il-y-a-forms" },
+        { "match": "Les organisateurs craignent qu'il y ait trop peu de places dans la salle.", "g": "imp-il-y-a-forms" },
+        { "match": "Les rues sont désertes : il doit y avoir un problème sur la ligne de métro.", "g": "imp-il-y-a-forms" },
+        { "match": "Il a quitté l'entreprise il y a cinq ans, et il dirige aujourd'hui son propre atelier.", "g": "imp-il-y-a-forms" },
+        { "match": "En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "g": "imp-il-arrive" },
+        { "match": "Il arrive que les trains soient retardés par les travaux nocturnes.", "g": "imp-il-arrive" },
+        { "match": "Quand je travaille tard, il m'arrive d'oublier l'heure du dîner.", "g": "imp-il-arrive" },
+        { "match": "Regarde ta montre : il est déjà huit heures.", "g": "imp-weather-time-ilya" },
+        { "match": "En hiver dans cette vallée, il neige souvent dès novembre.", "g": "imp-weather-time-ilya" },
+        { "match": "Dépêche-toi, c'est déjà midi moins le quart !", "g": "imp-weather-time-ilya" },
+        { "match": "Personne n'oubliera les efforts qu'il a fallu pour rénover ce théâtre.", "g": "imp-rel-pp-invar" },
+        { "match": "Les grandes chaleurs qu'il a fait cet été ont éprouvé les vergers.", "g": "imp-rel-pp-invar" },
+        { "match": "Nous savons toutes les démarches qu'il a fallu pour obtenir cette subvention.", "g": "imp-rel-pp-invar" },
+        { "match": "Dans une synthèse formelle, il convient de rappeler les limites de cette enquête.", "g": "imp-formal-essays" },
+        { "match": "Rendez-vous jeudi à dix heures : ça me convient très bien.", "g": "imp-formal-essays" },
+        { "match": "Il semblerait que la nouvelle ligne de bus soit mise en service dès septembre.", "g": "imp-formal-essays" },
+        { "match": "Le plan est ambitieux, encore faut-il disposer des moyens nécessaires.", "g": "imp-written-fixed" },
+        { "match": "Il est des circonstances où le silence vaut mieux qu'un long discours.", "g": "imp-written-fixed" },
+        { "match": "Le secteur culturel peine à recruter, et il en va de même pour la restauration.", "g": "imp-written-fixed" },
+        { "match": "La réunion a été courte ; il n'empêche qu'elle a permis de clarifier le calendrier.", "g": "imp-written-fixed" }
       ]
     },
     "proportion": {

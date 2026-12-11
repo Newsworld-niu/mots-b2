@@ -449,7 +449,458 @@
       }
     ],
     "nominalisation": [],
-    "impersonnel": [],
+    "impersonnel": [
+      {
+        "s": "Cette règle paraît complexe au premier abord, mais c'est facile [à] retenir.",
+        "z": "这条规则乍看复杂，其实很容易记住。",
+        "x": [
+          ["de", "这里的 c'est 回指前文提到的具体事物 cette règle（不定式后无宾语），须用 à，不用 de"],
+          ["pour", "形容词 facile 后引出不定式补语用 à，不用 pour"],
+          ["que", "que 后面须接带主语的从句，不能直接接不定式"]
+        ],
+        "y": "c'est 回指前文具体事物且不定式后无宾语 → 形容词 + à + 不定式",
+        "g": "imp-il-est-adj-de"
+      },
+      {
+        "s": "J'ai lu ce contrat deux fois, mais il reste difficile [à] comprendre.",
+        "z": "这份合同我读了两遍，但还是很难懂。",
+        "x": [
+          ["de", "这里的 il 回指前文的阳性名词 ce contrat（非形式主语，不定式后无宾语），须用 à"],
+          ["pour", "形容词 difficile 后引出不定式补语用 à，不用 pour"],
+          ["en", "介词 en 不能直接引出不定式"]
+        ],
+        "y": "il 回指具体事物 ce contrat，不是形式主语，不定式后无宾语 → à",
+        "g": "imp-il-est-adj-de"
+      },
+      {
+        "k": "f",
+        "s": "Dans une lettre officielle, {il est} préférable de présenter ses arguments avec calme.",
+        "r": [],
+        "z": "在正式信函中，最好冷静地陈述自己的论据。",
+        "y": "正式书面语常用 il est + 形容词 + de（日常口语也常说 c'est … de）；原句正确",
+        "g": "imp-il-est-adj-de"
+      },
+      {
+        "s": "Pour finir cette maquette, il [me faut] encore deux heures de calme.",
+        "z": "完成这份样稿，我还需要两小时的安静时间。",
+        "x": [
+          ["m'est faut", "falloir 的现在时是 il faut，不加助动词 est"],
+          ["me faut de", "il me faut 直接接名词短语 deux heures，不加额外介词 de"],
+          ["moi faut", "动词前须用非重读间接宾语代词 me，不能用重读代词 moi"]
+        ],
+        "y": "表达「某人需要某物」用 il me / te / lui faut + 名词（无 de）→ me faut",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "k": "f",
+        "s": "Avant de répondre, {il me faut} consulter les archives du service.",
+        "r": [],
+        "z": "答复之前，我得先查阅部门档案。",
+        "y": "书面语中 il me faut + 不定式表示「我必须 / 得……」，读到能认；原句正确",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "s": "L'entrée est gratuite : [il n'est pas nécessaire] d'acheter un billet.",
+        "z": "入场免费：不必买票。",
+        "x": [
+          ["il ne faut pas", "il ne faut pas 表示「禁止、不准」，而「免费所以不必买票」须用 il n'est pas nécessaire de"],
+          ["il ne suffit pas", "il ne suffit pas de 表示「仅仅……还不够」，与「不必」意思不同"],
+          ["il ne vaut pas mieux", "表示「不必」不用 il ne vaut pas mieux，须用 il n'est pas nécessaire de"]
+        ],
+        "y": "il ne faut pas 表禁止，表「不必、无需」用 il n'est pas nécessaire de → il n'est pas nécessaire",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "s": "Vu la météo annoncée, il [vaudrait] mieux reporter la randonnée à dimanche.",
+        "z": "看天气预报，最好把徒步改到周日。",
+        "x": [
+          ["vaut mieux", "句子后面已有 mieux，不能重复写成 vaut mieux mieux"],
+          ["faudrait", "falloir 不能和 mieux 搭配构成「最好」，须用 valoir 的条件式 vaudrait"],
+          ["suffirait", "suffire 后接 de 且不与 mieux 搭配"]
+        ],
+        "y": "valoir mieux 的条件式现在时是 il vaudrait mieux → vaudrait",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "k": "t",
+        "s": "L'année dernière, il [a fallu] refaire toute la toiture.",
+        "a": [],
+        "h": "falloir（复合过去时）",
+        "z": "去年不得不重修了整个屋顶。",
+        "y": "falloir 的复合过去时是 il a fallu → a fallu",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "k": "f",
+        "s": "{S'agissant des} horaires d'été, la médiathèque ouvrira dès neuf heures.",
+        "r": [],
+        "z": "关于夏季开放时间，多媒体图书馆将从九点开门。",
+        "y": "书面分词短语 s'agissant de 表示「关于、至于」，来自无人称动词 s'agir de，读到能认；原句正确",
+        "g": "imp-sagir-de"
+      },
+      {
+        "k": "f",
+        "s": "Dans la presse locale, {il est question de} piétonniser tout le centre ancien.",
+        "r": [],
+        "z": "当地报刊谈到打算将整个老城区改建为步行区。",
+        "y": "il est question de 表示「谈及、有人提议」，读到能认；原句正确",
+        "g": "imp-sagir-de"
+      },
+      {
+        "k": "f",
+        "s": "Ne t'étonne pas : {il m'est arrivé} la même mésaventure la semaine dernière.",
+        "r": [],
+        "z": "别惊讶：上周我也遇到过同样的倒霉事。",
+        "y": "真主语后置多接不定指或数量短语，但 il m'est arrivé la même chose 这类确指后置也很常用；原句正确",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "s": "Tout le programme est prêt : il reste seulement [à] confirmer la salle.",
+        "z": "整个日程都准备妥当了：眼下就剩确认场地。",
+        "x": [
+          ["de", "il reste à + 不定式表示「还有待做某事」，固定用介词 à，不用 de"],
+          ["pour", "表示「尚待做某事」固定用 il reste à + 不定式，不用 pour"],
+          ["que", "que 后面须接带主语的从句，不能直接接不定式"]
+        ],
+        "y": "il reste à + 不定式表示「还有待……」，固定用介词 à",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "k": "f",
+        "s": "Dans le code du travail, {il existe} plusieurs dispositifs d'accompagnement.",
+        "r": [],
+        "z": "劳动法典中存在多项配套帮扶机制。",
+        "y": "il existe 表示「存在」，比 il y a 更书面，后接复数名词仍用单数，读到能认；原句正确",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "k": "f",
+        "s": "Pourquoi tout le monde court vers la sortie ? {Qu'est-ce qu'il se passe} ?",
+        "r": [],
+        "z": "大家怎么都往出口跑？出什么事了？",
+        "y": "Qu'est-ce qu'il se passe ? 中 il 是形式主语，与 Qu'est-ce qui se passe ? 两种问法都对，读到能认；原句正确",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "s": "Il est tout à fait certain qu'il ne [viendra] pas à la séance de demain.",
+        "z": "可以完全肯定，他明天不会来参加会议。",
+        "x": [
+          ["vienne", "否定落在从句而不是主句，主句 il est certain que 仍是肯定事实，须用直陈式 viendra"],
+          ["venir", "qu'il 后面已有主语，须用变位动词，不能用不定式"],
+          ["venait", "时间是 demain（明天），不能用未完成过去时"]
+        ],
+        "y": "主句 il est certain que 仍为肯定，否定只在从句内 → 直陈式将来时 viendra",
+        "g": "imp-adj-mood"
+      },
+      {
+        "s": "Avant l'ouverture, il est essentiel [que vous signiez] le registre.",
+        "z": "开幕之前，您务必在登记簿上签字。",
+        "x": [
+          ["de signer vous", "de + 不定式不能再带具体主语 vous，指明主语须用 que + 虚拟式"],
+          ["que vous signerez", "il est essentiel que 表示必要性，须接虚拟式 signiez，不用将来时"],
+          ["à vous signer", "il est essentiel 不搭配 à，且带具体主语须用 que 从句"]
+        ],
+        "y": "需要点明具体主语 vous 时，不用 de + 不定式，改用 il est essentiel que + 虚拟式 → que vous signiez",
+        "g": "imp-adj-mood"
+      },
+      {
+        "s": "Le trimestre touche à sa fin : il est temps que nous [fassions] le bilan.",
+        "z": "这个季度快结束了：我们该做个总结了。",
+        "x": [
+          ["faisons", "il est temps que 表示「该是……的时候了」，后面须接虚拟式 fassions"],
+          ["ferons", "il est temps que 后不用直陈式将来时"],
+          ["faire", "que nous 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il est temps que + 虚拟式表示「该是某人做某事的时候」→ fassions",
+        "g": "imp-adj-mood"
+      },
+      {
+        "s": "Au vu du calendrier, il est peu probable que la loi [soit] votée avant juin.",
+        "z": "从日程来看，这项法律不太可能在六月前通过表决。",
+        "x": [
+          ["sera", "peu probable 表示可能性不大，规范接虚拟式 soit，不用直陈式将来时"],
+          ["est", "il est peu probable que 后须接虚拟式，不用直陈式现在时"],
+          ["être", "que la loi 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il est peu probable que（可能性不大）与 improbable 一样接虚拟式 → soit",
+        "g": "imp-probable-vs-possible"
+      },
+      {
+        "s": "Avec ces embouteillages, il se peut que notre train [ait] dix minutes de retard.",
+        "z": "碰上这么堵，我们的列车可能会晚点十分钟。",
+        "x": [
+          ["a", "il se peut que 表示可能性（「有可能」），后面须接虚拟式 ait"],
+          ["aura", "il se peut que 后不用直陈式将来时"],
+          ["avoir", "que notre train 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il se peut que（有可能）固定接虚拟式 → ait",
+        "g": "imp-probable-vs-possible"
+      },
+      {
+        "s": "D'après les premiers témoignages, [il semble que] le feu soit parti du sous-sol.",
+        "z": "据最初的证词，火似乎是从地下室烧起来的。",
+        "x": [
+          ["il paraît que", "il paraît que（听说）后面接直陈式，和虚拟式 soit parti 配不上"],
+          ["il est certain que", "肯定句 il est certain que 表示确定，后面接直陈式，和 soit parti 配不上"],
+          ["il est évident que", "肯定句 il est évident que 表示显而易见，后面接直陈式，和 soit parti 配不上"]
+        ],
+        "y": "后面是虚拟式 soit parti；四个开头里，表示未证实印象、书面语里带虚拟式的是不带间接宾语的 il semble que",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "k": "f",
+        "s": "Au vu des pièces versées au dossier, il semble bien que l'erreur {vient} du logiciel.",
+        "r": [],
+        "z": "从卷宗里的材料看，错误看来确实出自软件。",
+        "y": "当说话人把情况当事实陈述时，il semble (bien) que 后也可以用直陈式 vient，读到能认；原句正确",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "s": "Après cet audit, il semble évident que la procédure [doit] être simplifiée.",
+        "z": "这次审计之后，流程显然需要简化。",
+        "x": [
+          ["doive", "il semble + 形容词 + que 的语式由形容词决定；肯定句 évident 表确定事实，接直陈式 doit"],
+          ["devoir", "que la procédure 后面已有主语，须用变位动词，不能用不定式"],
+          ["devant", "que 引导的从句需要变位动词，不能用现在分词"]
+        ],
+        "y": "il semble + 形容词 + que 的语式看形容词；évident 表示显而易见 → 直陈式 doit",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "s": "Face à cette urgence, il semble nécessaire que le conseil [prenne] une décision rapide.",
+        "z": "面对这一紧急情况，委员会看来有必要迅速作出决定。",
+        "x": [
+          ["prend", "il semble + 形容词 + que 的语式看形容词；nécessaire 表必要性，须接虚拟式 prenne"],
+          ["prendra", "nécessaire 要求虚拟式，不能用直陈式将来时"],
+          ["prendre", "que le conseil 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il semble + 形容词 + que 的语式由形容词决定；nécessaire 表必要 → 虚拟式 prenne",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "k": "f",
+        "s": "{Selon la presse, il paraît que} le musée ouvrira une nouvelle aile en mai.",
+        "r": ["Selon la presse,", "Il paraît que"],
+        "z": "据媒体消息，博物馆五月将开放一个新展区。",
+        "y": "il paraît que 本身已标明消息来自传闻，不再与 selon 叠用，保留其中之一即可",
+        "g": "imp-parait-que"
+      },
+      {
+        "k": "f",
+        "s": "Le pont médiéval, {paraît-il}, sera entièrement illuminé cet été.",
+        "r": [],
+        "z": "据说这座中世纪古桥今年夏天将全面亮灯。",
+        "y": "插入语 paraît-il（以及 à ce qu'il paraît）表示「据说」，读到能认；原句正确",
+        "g": "imp-parait-que"
+      },
+      {
+        "k": "f",
+        "s": "Au cours de la vente, il a été {vendues} trois maisons anciennes.",
+        "r": ["vendu"],
+        "z": "拍卖期间售出了三栋老房子。",
+        "y": "无人称被动 il a été vendu 即使后接阴性复数名词 trois maisons，过去分词仍保持阳性单数不变（有主语被动 Trois maisons ont été vendues 才配合）→ 改为 vendu",
+        "g": "imp-passive"
+      },
+      {
+        "k": "f",
+        "s": "En réunion officielle, {il est recommandé de} transmettre les pièces avant jeudi.",
+        "r": [],
+        "z": "在正式会议通知里，建议于周四前提交材料。",
+        "y": "公告、公文使用无人称被动 il est recommandé de 正式得体，日常交流改用 on recommande de 更自然；原句正确",
+        "g": "imp-passive"
+      },
+      {
+        "k": "f",
+        "s": "À l'ouverture du salon, {il y avaient} déjà plus de trois cents visiteurs.",
+        "r": ["il y avait"],
+        "z": "展会开幕时已有三百多位观众。",
+        "y": "il y a 是无人称结构，不随后面的复数名词变复数，未完成过去时须写作 il y avait → 改为 il y avait",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Les organisateurs craignent qu'il [y ait] trop peu de places dans la salle.",
+        "z": "主办方担心大厅里的座位太少。",
+        "x": [
+          ["y a", "craindre que 后须用虚拟式，il y a 的虚拟式是 il y ait"],
+          ["y aura", "craindre que 要求虚拟式，不能用直陈式将来时"],
+          ["y avait", "craindre que 要求虚拟式，不能用未完成过去时"]
+        ],
+        "y": "craindre que 触发虚拟式，il y a 的虚拟式现在时是 qu'il y ait → y ait",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Les rues sont désertes : il [doit y avoir] un problème sur la ligne de métro.",
+        "z": "街上空荡荡的：地铁线路肯定出了故障。",
+        "x": [
+          ["y doit avoir", "代词 y 须紧贴在不定式 avoir 之前，写作 il doit y avoir"],
+          ["doit avoir y", "代词 y 不能放在不定式 avoir 之后"],
+          ["est doit y avoir", "devoir 直接作变位动词 il doit，不能在前面加 est"]
+        ],
+        "y": "情态动词 + y avoir 时，y 紧跟不定式 avoir 之前 → doit y avoir",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Il a quitté l'entreprise [il y a] cinq ans, et il dirige aujourd'hui son propre atelier.",
+        "z": "他五年前离开了公司，如今经营着自己的工作室。",
+        "x": [
+          ["il y a que", "表示「五年前」用 il y a + 时长（不带 que），加 que 则变成持续至今"],
+          ["pendant", "pendant cinq ans 表示持续了五年，不能表示动作发生在「五年前」"],
+          ["dans", "dans cinq ans 表示「五年后」，与复合过去时 a quitté 冲突"]
+        ],
+        "y": "il y a + 时长（不带 que）表示「多久以前」，区别于 il y a … que（持续至今）→ il y a",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "En Bretagne, même en juillet, il arrive qu'il [fasse] frais le soir.",
+        "z": "在布列塔尼，即使到了七月，晚上有时也会发凉。",
+        "x": [
+          ["fait", "il arrive que 表示「有时会出现……」，后面须接虚拟式 fasse"],
+          ["fera", "il arrive que 要求虚拟式，不能用直陈式将来时"],
+          ["faire", "qu'il 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il arrive que + 虚拟式表示「有时会发生……」→ fasse",
+        "g": "imp-il-arrive"
+      },
+      {
+        "k": "t",
+        "s": "Il arrive que les trains [soient] retardés par les travaux nocturnes.",
+        "a": [],
+        "h": "être（虚拟式现在时）",
+        "z": "列车有时会因夜间施工而晚点。",
+        "y": "il arrive que 后接虚拟式，复数主语 les trains 配 soient",
+        "g": "imp-il-arrive"
+      },
+      {
+        "s": "Quand je travaille tard, il m'arrive [d'oublier] l'heure du dîner.",
+        "z": "我加班到很晚时，有时会忘了吃晚饭的时间。",
+        "x": [
+          ["oublier", "il m'arrive 后接不定式必须带介词 de（元音前省作 d'），不能省略"],
+          ["à oublier", "il m'arrive 固定搭配介词 de，不用 à"],
+          ["que j'oublie", "前面已有间接宾语 m'，接不定式须用 il m'arrive de，不写成 il m'arrive que je"]
+        ],
+        "y": "il m'arrive de + 不定式表示「我有时会……」（元音前作 d'）→ d'oublier",
+        "g": "imp-il-arrive"
+      },
+      {
+        "s": "Regarde ta montre : [il est] déjà huit heures.",
+        "z": "看看你的表：已经八点了。",
+        "x": [
+          ["c'est", "报钟点固定用无人称 il est + 几点，不用 c'est"],
+          ["il fait", "报钟点用 il est，不用表示天气的 il fait"],
+          ["il a", "报钟点用动词 être（il est），不用 avoir"]
+        ],
+        "y": "报钟点固定用无人称主语 il + être → il est",
+        "g": "imp-weather-time-ilya"
+      },
+      {
+        "s": "En hiver dans cette vallée, [il neige] souvent dès novembre.",
+        "z": "这座山谷冬天常常从十一月起就下雪。",
+        "x": [
+          ["c'est neige", "表示下雪用无人称动词 il neige，不能写成 c'est neige"],
+          ["elle neige", "天气动词用无人称阳性单数主语 il，不用 elle"],
+          ["il fait neige", "表示下雪直接用动词 neiger（il neige），不用 il fait + 名词"]
+        ],
+        "y": "描述下雪等天气现象用无人称动词 il neige → il neige",
+        "g": "imp-weather-time-ilya"
+      },
+      {
+        "k": "f",
+        "s": "Dépêche-toi, {c'est} déjà midi moins le quart !",
+        "r": ["il est"],
+        "z": "快点，已经十一点四十五了！",
+        "y": "报钟点必须用无人称结构 il est，不能用 c'est → 改为 il est",
+        "g": "imp-weather-time-ilya"
+      },
+      {
+        "s": "Personne n'oubliera les efforts qu'il a [fallu] pour rénover ce théâtre.",
+        "z": "没有人会忘记翻修这座剧院所付出的努力。",
+        "x": [
+          ["fallus", "falloir 是无人称动词，关系代词 qu' 并非直接宾语，过去分词 fallu 保持阳性单数不变"],
+          ["fallue", "无人称动词过去分词不变阴性，保持 fallu"],
+          ["fallues", "无人称动词过去分词不变阴性复数，保持 fallu"]
+        ],
+        "y": "关系从句里无人称动词 falloir 的过去分词不随前置名词配合，保持阳性单数 → fallu",
+        "g": "imp-rel-pp-invar"
+      },
+      {
+        "k": "f",
+        "s": "Les grandes chaleurs qu'il a {fait} cet été ont éprouvé les vergers.",
+        "r": [],
+        "z": "今年夏天的酷热让果园饱受考验。",
+        "y": "天气动词 faire 构成无人称结构时，关系从句里的过去分词 fait 不随阴性复数 les grandes chaleurs 配合，读到能认；原句正确",
+        "g": "imp-rel-pp-invar"
+      },
+      {
+        "k": "f",
+        "s": "Nous savons toutes les démarches qu'il a {fallu} pour obtenir cette subvention.",
+        "r": [],
+        "z": "我们知道拿到这笔补贴经历了多少手续。",
+        "y": "关系从句里无人称动词 falloir 的过去分词不随阴性复数 les démarches 配合，保持 fallu，读到能认；原句正确",
+        "g": "imp-rel-pp-invar"
+      },
+      {
+        "k": "f",
+        "s": "Dans une synthèse formelle, {il convient de} rappeler les limites de cette enquête.",
+        "r": [],
+        "z": "在正式综述中，应当指出这项调查的局限。",
+        "y": "议论文和正式报告里常用 il convient de / il importe de 提升语体（平实写作里用 il faut 也对）；原句正确",
+        "g": "imp-formal-essays"
+      },
+      {
+        "k": "f",
+        "s": "Rendez-vous jeudi à dix heures : {ça me convient} très bien.",
+        "r": [],
+        "z": "约在周四上午十点：我非常方便。",
+        "y": "ça me convient 表示「（时间、安排）适合我」，区别于书面无人称结构 il convient de（应当、宜），读到能认；原句正确",
+        "g": "imp-formal-essays"
+      },
+      {
+        "k": "f",
+        "s": "{Il semblerait que} la nouvelle ligne de bus soit mise en service dès septembre.",
+        "r": [],
+        "z": "新公交线路似乎将从九月起投入运营。",
+        "y": "il semblerait que 用于谨慎推断，多接虚拟式（直陈式与条件式也见），读到能认；原句正确",
+        "g": "imp-formal-essays"
+      },
+      {
+        "s": "Le plan est ambitieux, [encore faut-il] disposer des moyens nécessaires.",
+        "z": "计划很宏大，但前提还得具备必要的资源。",
+        "x": [
+          ["encore il faut", "句首副词 encore 表「前提还得是」时构成倒装固定短语 encore faut-il"],
+          ["encore faut-il de", "falloir 直接接不定式，不加介词 de"],
+          ["encore vaut-il", "书面固定短语「但前提还得是」用 encore faut-il，不用 encore vaut-il"]
+        ],
+        "y": "书面固定短语 encore faut-il + 不定式表示「但前提还得是」，读到能认 → encore faut-il",
+        "g": "imp-written-fixed"
+      },
+      {
+        "k": "f",
+        "s": "{Il est des} circonstances où le silence vaut mieux qu'un long discours.",
+        "r": [],
+        "z": "在有些情况下，沉默胜过长篇大论。",
+        "y": "书面雅语 il est des + 名词相当于 il y a des（存在一些……），读到能认；原句正确",
+        "g": "imp-written-fixed"
+      },
+      {
+        "s": "Le secteur culturel peine à recruter, et [il en va de même] pour la restauration.",
+        "z": "文化行业招人困难，餐饮业同样如此。",
+        "x": [
+          ["il y va de même", "固定表达「同样如此」用代词 en（il en va de même），不用 y"],
+          ["il en fait de même", "表示「同样如此」的无人称固定短语用 aller 或 être（il en va / est de même），不用 faire"],
+          ["il s'en va de même", "s'en aller 表示「离开」，不是「同样如此」的固定无人称短语"]
+        ],
+        "y": "书面固定短语 il en va de même pour 表示「对……同样如此」，读到能认 → il en va de même",
+        "g": "imp-written-fixed"
+      },
+      {
+        "k": "f",
+        "s": "La réunion a été courte ; {il n'empêche qu'}elle a permis de clarifier le calendrier.",
+        "r": [],
+        "z": "会议很短；尽管如此，它还是理清了日程。",
+        "y": "il n'empêche que 表示「尽管如此」，后接直陈式，读到能认；原句正确",
+        "g": "imp-written-fixed"
+      }
+    ],
     "causatif": [
       {
         "k": "x",
