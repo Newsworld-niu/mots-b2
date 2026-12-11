@@ -6411,3 +6411,56 @@ test("tense-a coverage batch: new pitfall triples appended after the reviewed on
     ["Va-le chercher tout de suite !","Va {c:le} chercher tout de suite !","no-s-before-prep-inf"],
   ]);
 });
+
+test("syntax-2 coverage batch: reviewed pitfall triples kept, new triples appended", () => {
+  assert.deepEqual(pointOf("mise-en-relief").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["C'est moi qui a raison.", "{c:C'est} moi {c:qui} {v:ai} raison.", "mr-cest-qui"],
+    ["C'est il qui dirige le service.", "{c:C'est} {c:lui} {c:qui} {v:dirige} le service.", "mr-cest-qui"],
+    ["C'est à Lyon où nous nous sommes rencontrés.", "{c:C'est} {p:à} Lyon {c:que} nous nous {v:sommes rencontrés}.", "mr-cest-que"],
+    ["C'est de ce problème dont je voulais parler.", "{c:C'est} {p:de} ce problème {c:que} je {v:voulais} parler.", "mr-prep-fronted"],
+    ["Ce dont nous manquons le plus, c'est temps.", "{c:Ce dont} nous manquons le plus, {c:c'est} {p:de} temps.", "mr-ce-dont-a-quoi"],
+    ["Ce rapport, j'ai déjà lu avec attention.", "Ce rapport, je {c:l'}{v:ai} déjà {v:lu} avec attention.", "mr-dislocation"],
+    ["Pendant trois heures que je t'attends !", "{k:Voilà} trois heures {k:que} je t'{v:attends} !", "mr-voila-duree"],
+    ["C'est Marie qu'a téléphoné.", "{c:C'est} Marie {c:qui} a téléphoné.", "mr-cest-qui"],
+    ["C'est moi qui s'est trompé.", "{c:C'est} moi {c:qui} {v:me suis} trompé.", "mr-cest-qui"],
+    ["C'est toi que je parle.", "{c:C'est} {p:à} toi {c:que} je parle.", "mr-prep-fronted"],
+    ["Ce sont à eux que je pense.", "{c:C'est} {p:à} eux {c:que} je pense.", "mr-prep-fronted"],
+    ["Ce que j'ai besoin, c'est de calme.", "{c:Ce dont} j'ai besoin, {c:c'est} {p:de} calme.", "mr-ce-dont-a-quoi"],
+    ["C'est pourquoi que j'ai refusé.", "{k:C'est pourquoi} j'ai refusé.", "mr-cest-parce-que"],
+  ]);
+  assert.deepEqual(pointOf("nominalisation").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Le partement précipité du directeur a surpris l'équipe.", "{a:Le} départ précipité {p:du} directeur a surpris l'équipe.", "nom-verb-irregular"],
+    ["Les voyageurs apprécient la doucesse du climat en automne.", "Les voyageurs apprécient {a:la} douceur {p:du} climat en automne.", "nom-adj-suffixes"],
+    ["L'augmentation rapidement des prix inquiète les ménages.", "L'augmentation {a:rapide} {p:des} prix inquiète les ménages.", "nom-sentence-restructure"],
+    ["Le construction du stade a pris trois ans.", "{a:La} construction {p:du} stade a pris trois ans.", "nom-gender-agreement"],
+    ["Le financement de cette crèche a été assurée par le département.", "{a:Le} financement de cette crèche a été assur{a:é} par le département.", "nom-gender-agreement"],
+    ["Après plusieurs essayages, les chercheurs ont trouvé la solution.", "Après plusieurs essais, les chercheurs ont trouvé la solution.", "nom-same-verb-diff-sense"],
+    ["L'expliquation du professeur était claire.", "L'expli{a:cation} du professeur était claire.", "nom-verb-suffixes"],
+    ["Le payment se fait en ligne.", "Le pa{a:iement} se fait en ligne.", "nom-verb-suffixes"],
+    ["L'arrivée de lui a surpris tout le monde.", "{c:Son} arrivée a surpris tout le monde.", "nom-sentence-restructure"],
+    ["Sa arrivée a été retardée.", "{c:Son} arrivée a été retard{a:ée}.", "nom-gender-agreement"],
+    ["Le match est annulé parce que la pluie.", "Le match est annulé {p:à cause de} la pluie.", "nom-negation-connectors"],
+  ]);
+  assert.deepEqual(pointOf("impersonnel").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Ce problème est difficile de résoudre.", "Ce problème est difficile {p:à} résoudre.", "imp-il-est-adj-de"],
+    ["Dans ce climat tendu, il est difficile à trouver un compromis.", "Dans ce climat tendu, {k:il est} difficile {p:de} trouver un compromis.", "imp-il-est-adj-de"],
+    ["Dans cette négociation, il faut de garder son sang-froid.", "Dans cette négociation, {k:il faut} garder son sang-froid.", "imp-faut-vaut-suffit"],
+    ["Ce film s'agit d'un voyage en Afrique.", "{p:Dans} ce film, {k:il s'agit d'}un voyage en Afrique.", "imp-sagir-de"],
+    ["Il restent encore trois billets.", "{k:Il} {v:reste} encore trois billets.", "imp-postposed-singular"],
+    ["Il est probable qu'il pleuve demain.", "{k:Il est probable qu'}il {v:pleuvra} demain.", "imp-probable-vs-possible"],
+    ["Il paraît que les négociations soient en cours.", "{k:Il paraît que} les négociations {v:sont} en cours.", "imp-parait-que"],
+    ["Il suffit appuyer sur ce bouton.", "{k:Il suffit} {p:d'}appuyer sur ce bouton.", "imp-faut-vaut-suffit"],
+    ["Il est important que tu viens à l'heure.", "{k:Il est important que} tu {v:viennes} à l'heure.", "imp-adj-mood"],
+    ["Il est arrivés deux accidents hier.", "{k:Il} {v:est arrivé} deux accidents hier.", "imp-postposed-singular"],
+    ["Il y avaient beaucoup de candidats.", "{k:Il y} {v:avait} beaucoup de candidats.", "imp-il-y-a-forms"],
+  ]);
+  assert.deepEqual(pointOf("causatif").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["J'ai fait mon fils ranger sa chambre.", "J'ai {v:fait ranger} sa chambre {p:à} mon fils.", "caus-agent-a-par"],
+    ["Mon ordinateur est en panne, je vais faire le réparer.", "Mon ordinateur est en panne, je vais {c:le} {v:faire réparer}.", "caus-pronoun-pos"],
+    ["La maison qu'ils ont faite construire est magnifique.", "La maison qu'ils ont {v:fait} construire est magnifique.", "caus-fait-invar"],
+    ["Après la panne, elle s'est faite dépanner par un collègue.", "Après la panne, elle {c:s'}est {v:fait} dépanner par un collègue.", "caus-fait-invar"],
+    ["Il s'est fait volé son sac dans le métro.", "Il {c:s'}est {v:fait voler} son sac dans le métro.", "caus-se-faire-laisser"],
+    ["Les chansons que j'ai entendues chanter hier soir étaient magnifiques.", "Les chansons que j'ai {v:entendu} chanter hier soir étaient magnifiques.", "caus-perception-pp"],
+    ["Cette nouvelle l'a fait triste.", "Cette nouvelle {c:l'}a {v:rendu} triste.", "caus-rendre-adj"],
+  ]);
+});

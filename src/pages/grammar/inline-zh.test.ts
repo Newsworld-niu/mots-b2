@@ -280,9 +280,8 @@ const LOCKED_WRONG = [
   "negation-nuances r4 *ne propose ni de repas ni de boisson",
   "negation-nuances decide2 *pas ni",
   "negation-nuances decide2 *ni de",
-  // syntax-2 batch (tiered points): causatif r7 caus-laisser-percep-order, r8 caus-pronominal-drop-se; clause batch: hypothese-systeme r0 hyp-si-three; syntax-2 batch: registre-inversion r3 ri-t-euphonique
+  // syntax-2 batch (tiered points): causatif r7 caus-laisser-percep-order; clause batch: hypothese-systeme r0 hyp-si-three; syntax-2 batch: registre-inversion r3 ri-t-euphonique
   "causatif r7 *Je lui ai vu la réparer",
-  "causatif r8 *faire s'asseoir",
   "hypothese-systeme r0 *Si j'aurais su",
   "registre-inversion r3 *a-t'il",
 ];

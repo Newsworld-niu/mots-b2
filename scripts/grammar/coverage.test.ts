@@ -15,6 +15,21 @@ const data: GrammarData = JSON.parse(
   readFileSync("public/atlas/grammar.json", "utf8"),
 );
 
+const REQUIRED_ALL = [
+  "interrogation",
+  "registre-inversion",
+  "present",
+  "passe-compose",
+  "imparfait",
+  "pc-imparfait",
+  "futur",
+  "imperatif",
+  "mise-en-relief",
+  "nominalisation",
+  "impersonnel",
+  "causatif",
+];
+
 test("normalization preserves full sentences", () => {
   assert.equal(normCoverageText("  {k:Qu’}a-t-il\u202f? "), "Qu'a-t-il ?");
 });
@@ -479,7 +494,7 @@ test("tense-a batch: complete contracts, locked nomination pools, a drill for ev
     futur: [49, 8, 6],
     imperatif: [47, 9, 6],
   };
-  assert.deepEqual(COVERAGE_REQUIRED, ["interrogation", "registre-inversion", ...Object.keys(pools)]);
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
   const ids = (prefix: string, count: number) =>
     Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
   for (const [id, [f, a, o]] of Object.entries(pools)) {
@@ -675,6 +690,282 @@ test("tense-a batch: tiers, grouping and titles", () => {
       assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
       assertPaired(rule.h, "「", "」");
       assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+    }
+  }
+});
+
+test("syntax-2 coverage batch: complete contracts, locked nomination pools, a drill for every item", () => {
+  assert.deepEqual(
+    checkCoverage(data, readCoverageDir("data/grammar/coverage")),
+    [],
+  );
+  const { drills } = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-syntax-2.json", "utf8"),
+  ) as {
+    drills: Record<
+      string,
+      {
+        k?: string;
+        s?: string;
+        q?: string;
+        x?: unknown[];
+        e?: unknown;
+        r?: string[];
+        g?: string;
+      }[]
+    >;
+  };
+  const pools = {
+    "mise-en-relief": [43, 8, 7],
+    nominalisation: [47, 8, 4],
+    impersonnel: [47, 8, 6],
+    causatif: [39, 8, 4],
+  } as const;
+  const ids = (prefix: string, count: number) =>
+    Array.from(
+      { length: count },
+      (_, i) => prefix + String(i + 1).padStart(2, "0"),
+    );
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const contract = JSON.parse(
+      readFileSync(`data/grammar/coverage/${id}.json`, "utf8"),
+    ) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; drills?: unknown[] }[];
+    };
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      id,
+    );
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    for (const item of contract.items) {
+      assert.ok(
+        Array.isArray(item.drills) && item.drills.length > 0,
+        `${id}/${item.id}`,
+      );
+    }
+    const point = data.points.find((p) => p.id === id)!;
+    assert.ok(point, id);
+    const srcList = drills[id] ?? [];
+    for (const raw of srcList) {
+      const kind = raw.k ?? "c";
+      if (kind === "c") {
+        assert.ok(
+          Array.isArray(raw.x) && raw.x.length >= 2 && raw.x.length <= 3,
+          `${id}: choice x length: ${raw.s}`,
+        );
+        assert.equal("e" in raw, false, `${id}: choice must not have top-level e: ${raw.s}`);
+        for (const entry of raw.x) {
+          assert.ok(
+            Array.isArray(entry) &&
+              entry.length === 2 &&
+              typeof entry[0] === "string" &&
+              entry[0].trim().length > 0 &&
+              typeof entry[1] === "string" &&
+              entry[1].trim().length > 0,
+            `${id}: choice distractor must be [form, why]: ${raw.s}`,
+          );
+        }
+      }
+      if (kind === "x") {
+        const matches = point.drills.filter(
+          (d) => d.k === "x" && d.q === raw.q && d.g === raw.g,
+        );
+        assert.equal(matches.length, 1, `${id}: transform match for ${raw.q}`);
+      } else {
+        const re = kind === "f" ? /^([^{}]*)\{([^{}]+)\}([^{}]*)$/ : /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/;
+        const m = typeof raw.s === "string" ? re.exec(raw.s) : null;
+        assert.ok(m, `${id}: invalid source brackets: ${raw.s}`);
+        const s = m[1] + m[2] + m[3];
+        const b: [number, number] = [m[1].length, m[1].length + m[2].length];
+        const matches = point.drills.filter(
+          (d) =>
+            d.k === kind &&
+            d.s === s &&
+            "b" in d &&
+            d.b[0] === b[0] &&
+            d.b[1] === b[1] &&
+            d.g === raw.g,
+        );
+        assert.equal(matches.length, 1, `${id}: drill match for ${s}`);
+        if (kind === "c") {
+          const built = matches[0];
+          assert.equal(built.k, "c");
+          const ans = built.s.slice(built.b[0], built.b[1]);
+          const srcWhy = new Map(
+            (raw.x as [string, string][]).map(([form, why]) => [form, why.trim()]),
+          );
+          for (const opt of built.o) {
+            if (opt === ans) continue;
+            const why = built.e?.[opt];
+            assert.ok(
+              typeof why === "string" && why.trim().length > 0,
+              `${id}: missing distractor why for ${opt} in ${built.s}`,
+            );
+            assert.equal(why, srcWhy.get(opt), `${id}: mismatched why for ${opt} in ${built.s}`);
+          }
+        }
+      }
+    }
+    for (const d of point.drills) {
+      if (d.k !== "c") continue;
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        const why = d.e?.[opt];
+        assert.ok(
+          typeof why === "string" && why.trim().length > 0,
+          `${id}: built choice missing e[${opt}] in ${d.s}`,
+        );
+      }
+    }
+    for (const rule of point.rules) {
+      const count = point.drills.filter((d) => d.g === rule.id).length;
+      assert.ok(count >= 3, `${id}/${rule.id}: expected >= 3 drills, got ${count}`);
+    }
+    const newFix = srcList.filter((d) => d.k === "f");
+    assert.ok(newFix.length > 0, `${id}: expected new fix drills`);
+    const emptyFix = newFix.filter((d) => Array.isArray(d.r) && d.r.length === 0).length;
+    assert.ok(
+      emptyFix / newFix.length >= 0.4,
+      `${id}: new fix drills with empty r = ${emptyFix}/${newFix.length} < 0.4`,
+    );
+    if (id === "causatif") {
+      assert.equal(
+        srcList.filter((d) => (d.k ?? "c") === "c").length,
+        0,
+        "causatif must not add new choice drills",
+      );
+      const byOptionSet = new Map<string, Set<string>>();
+      for (const d of point.drills) {
+        if (d.k !== "c") continue;
+        const key = JSON.stringify([...d.o].sort());
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const set = byOptionSet.get(key) ?? new Set<string>();
+        set.add(ans);
+        byOptionSet.set(key, set);
+      }
+      for (const [key, answers] of byOptionSet) {
+        assert.equal(
+          answers.size,
+          1,
+          `causatif choice drills with same option set ${key} have conflicting answers: ${[...answers].join(", ")}`,
+        );
+      }
+    }
+  }
+});
+
+test("syntax-2 coverage batch: tiers, grouping and titles", () => {
+  const tiers = {
+    "mise-en-relief": {
+      core: ["mr-cest-qui", "mr-cest-que", "mr-prep-fronted", "mr-ce-qui-que"],
+      advanced: [
+        "mr-ce-dont-a-quoi",
+        "mr-dislocation",
+        "mr-voila-duree",
+        "mr-topic-cest-ce",
+        "mr-cest-parce-que",
+        "mr-label-cest",
+      ],
+      detail: ["mr-ce-sont-register", "mr-cest-clause-adv", "mr-other-focus"],
+    },
+    nominalisation: {
+      core: [
+        "nom-verb-suffixes",
+        "nom-verb-irregular",
+        "nom-adj-suffixes",
+        "nom-sentence-restructure",
+      ],
+      advanced: [
+        "nom-verb-suffixes-more",
+        "nom-gender-agreement",
+        "nom-same-verb-diff-sense",
+        "nom-negation-connectors",
+        "nom-negation-lack",
+        "nom-que-clause",
+        "nom-indirect-question",
+        "nom-headline-style",
+      ],
+      detail: [
+        "nom-suffix-gender-bounds",
+        "nom-fine-paronyms",
+        "nom-support-verbs",
+      ],
+    },
+    impersonnel: {
+      core: [
+        "imp-il-est-adj-de",
+        "imp-faut-vaut-suffit",
+        "imp-sagir-de",
+        "imp-postposed-singular",
+      ],
+      advanced: [
+        "imp-adj-mood",
+        "imp-probable-vs-possible",
+        "imp-semble-vs-me-semble",
+        "imp-parait-que",
+        "imp-passive",
+        "imp-il-y-a-forms",
+        "imp-il-arrive",
+        "imp-weather-time-ilya",
+      ],
+      detail: [
+        "imp-rel-pp-invar",
+        "imp-formal-essays",
+        "imp-written-fixed",
+      ],
+    },
+    causatif: {
+      core: [
+        "caus-faire-basic",
+        "caus-agent-a-par",
+        "caus-pronoun-pos",
+        "caus-fait-invar",
+      ],
+      advanced: [
+        "caus-se-faire-laisser",
+        "caus-perception-pp",
+        "caus-laisse-pp",
+        "caus-laisser-percep-order",
+        "caus-rendre-adj",
+      ],
+      detail: ["caus-pronominal-drop-se", "caus-faire-faire-idioms"],
+    },
+  } as const;
+  for (const [id, expected] of Object.entries(tiers)) {
+    const point = data.points.find((p) => p.id === id)!;
+    assert.ok(point, id);
+    assert.deepEqual(
+      point.rules.map((r) => r.id),
+      [...expected.core, ...expected.advanced, ...expected.detail],
+      `${id}/order`,
+    );
+    for (const [tier, rules] of Object.entries(expected)) {
+      assert.deepEqual(
+        point.rules.filter((r) => r.tier === tier).map((r) => r.id),
+        rules,
+        `${id}/${tier}`,
+      );
+    }
+    const groups = point.rules
+      .map((r) => r.group)
+      .filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, id);
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}`);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(
+        rule.ex.length >= 2 && rule.ex.length <= 10,
+        `${id}/${rule.id}: ex.length=${rule.ex.length}`,
+      );
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}|↔|[（）]/u, `${id}/${rule.id}: ${fr}`);
+      }
     }
   }
 });
