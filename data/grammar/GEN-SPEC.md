@@ -310,7 +310,7 @@
 
 ## 10 内容完整性：考点清单
 
-`COVERAGE_REQUIRED` 里的每个点各有一份作者清单，位于 `data/grammar/coverage/<point>.json`（现有 interrogation、registre-inversion、present、passe-compose、imparfait、pc-imparfait、futur、imperatif）。新增覆盖点时把点 id 加入 `COVERAGE_REQUIRED`。构建检查最终保留的题目，在写出 atlas 前报告问题。CI 重建并逐字节比较入库产物。
+`COVERAGE_REQUIRED` 里的每个点各有一份作者清单，位于 `data/grammar/coverage/<point>.json`（现有 interrogation、registre-inversion、present、passe-compose、imparfait、pc-imparfait、futur、imperatif、conditionnel、cond-incertain、subjonctif、plus-que-parfait、gerondif、modaux）。新增覆盖点时把点 id 加入 `COVERAGE_REQUIRED`。构建检查最终保留的题目，在写出 atlas 前报告问题。CI 重建并逐字节比较入库产物。
 
 - **C1–C3**　版本 1 的文件包含 `point, v, listers, items, candidates, decisions`。文件名对应一个 tiered 点；拒绝未知字段。每个 item 有点内唯一的 kebab-case id、kind、strength、本点 rule id、中文 claim、可定位讲解的 cue、examples、refs 和 from。kind 取 condition、blocker、exception、register、boundary 或 error。examples 至少一条，必须匹配该规则的完整法语例句（包括并列的 A / B）。比较前剥除语法标注，统一 NFC、撇号和空白，保留词序、重音和标点。
 - **C4–C6**　只有 error 填非空 wrong，并须标 must。错形要与同规则正误卡或正文行内错形对应。反向检查每条规则均有考点与练习，每张正误卡和每个行内错形均有人认领。must 表示主动掌握，规则和至少一道题应在默认层。preferred 表示有合法替代的偏好，至少有一道相应练习，不能用有纠正答案的改错题判罚合法变体。选择题同理：preferred / recognize 考点的合法变体不得作干扰项，干扰项说明出现“推荐”“更自然”“更稳妥”即报错。recognize 表示读到能认，若引用题目，则用选择题或原句正确的判断题。

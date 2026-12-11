@@ -695,3 +695,191 @@ test("tense-a batch: tiers, grouping and titles", () => {
     }
   }
 });
+
+test("tense-b1 batch: complete contracts, locked nomination pools, a drill for every item", () => {
+  const { drills } = JSON.parse(readFileSync("data/grammar/new-drills/coverage-tense-b1.json", "utf8")) as {
+    drills: Record<string, { k?: string; s?: string; x?: unknown[]; r?: unknown[] }[]>;
+  };
+  const pools = {
+    conditionnel: [62, 5, 5],
+    "cond-incertain": [46, 5, 4],
+    subjonctif: [85, 6, 5],
+    "plus-que-parfait": [53, 5, 3],
+    gerondif: [51, 5, 3],
+    modaux: [80, 8, 5],
+  };
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const contract = JSON.parse(readFileSync("data/grammar/coverage/" + id + ".json", "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; drills?: unknown[] }[];
+    };
+    assert.deepEqual(contract.candidates.map(c => c.id).sort(), [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)]);
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    const pointDrills = drills[id];
+    for (const drill of pointDrills) {
+      if (drill.x) assert.ok(drill.x.length >= 2 && drill.x.length <= 3, drill.s);
+    }
+    const fixDrills = pointDrills.filter(d => d.k === "f");
+    const okRatio = fixDrills.filter(d => Array.isArray(d.r) && d.r.length === 0).length / fixDrills.length;
+    assert.ok(okRatio >= 0.4, `${id}: empty-r fix ratio ${okRatio.toFixed(3)} < 0.4`);
+    for (const item of contract.items)
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, id + "/" + item.id);
+  }
+});
+
+test("tense-b1 batch: tiers, grouping and titles", () => {
+  const tiers = {
+    conditionnel: {
+      core: [
+        "cond-regular",
+        "cond-irreg-stems",
+        "cond-polite-wish",
+        "si-hypothese",
+      ],
+      advanced: [
+        "cond-stem-ortho",
+        "cond-advice-expect",
+        "cond-bien",
+        "cond-without-si",
+        "cond-au-cas-ou",
+        "cond-vs-futur",
+        "si-suggest",
+        "cond-future-in-past",
+      ],
+      detail: [
+        "cond-on-dirait",
+        "cond-reading-uses",
+      ],
+    },
+    "cond-incertain": {
+      core: [
+        "incertain-pres",
+        "incertain-passe",
+        "incertain-vs-ind",
+      ],
+      advanced: [
+        "incertain-etre-agree",
+        "incertain-passive",
+        "incertain-serait-pp",
+        "incertain-il-parait",
+        "incertain-vs-other-cond",
+      ],
+      detail: [
+        "incertain-sources",
+        "incertain-hedging",
+        "incertain-questions-titles",
+      ],
+    },
+    subjonctif: {
+      core: [
+        "subj-regular",
+        "subj-etre-avoir",
+        "subj-core-irreg",
+        "subj-triggers-verbs",
+        "subj-triggers-emotion",
+        "subj-same-subject",
+      ],
+      advanced: [
+        "subj-two-stems",
+        "subj-ier-yer",
+        "subj-impersonal-irreg",
+        "subj-triggers-doubt",
+        "subj-conjs",
+        "subj-vs-esperer-penser",
+        "subj-apres-que",
+        "subj-main-past",
+      ],
+      detail: [
+        "subj-b2-conjs",
+        "subj-relative-superlative",
+        "subj-independent",
+      ],
+    },
+    "plus-que-parfait": {
+      core: [
+        "pqp-formation",
+        "pqp-before-past",
+        "pqp-etre-pronom",
+        "si-pqp",
+      ],
+      advanced: [
+        "pqp-indirect",
+        "pqp-avoir-agree",
+        "pqp-adverbs",
+        "pqp-mixed-regret",
+        "pqp-si-seulement",
+        "pqp-comme-si",
+      ],
+      detail: [
+        "pqp-habit-before",
+        "pqp-polite",
+        "pqp-vs-passe-ant",
+      ],
+    },
+    gerondif: {
+      core: [
+        "ger-formation",
+        "ger-irreg-three",
+        "ger-meanings",
+        "ger-same-subject",
+      ],
+      advanced: [
+        "ger-tout-en",
+        "ger-cer-spell",
+        "ger-pronouns",
+        "ger-negation",
+        "ger-vs-ppres",
+      ],
+      detail: [
+        "ger-compound-form",
+        "ger-idioms",
+        "ger-absolute-clause",
+      ],
+    },
+    modaux: {
+      core: [
+        "devoir-obligation-guess",
+        "devoir-cond-past",
+        "pouvoir-vs-savoir",
+        "prohibition-vs-unnecessary",
+        "periphrases-stages",
+      ],
+      advanced: [
+        "devoir-pc-ambiguous",
+        "devoir-imparfait",
+        "pouvoir-cond",
+        "pouvoir-pc-imparfait",
+        "il-se-peut-que",
+        "puis-je-detail",
+        "permission-ability-phrases",
+        "periphrases-syntax",
+        "venir-de-no-time",
+        "en-train-de-no-state",
+        "periphrases-more",
+      ],
+      detail: [
+        "devoir-du-ortho",
+        "faillir-tenses",
+      ],
+    },
+  };
+  for (const [id, expected] of Object.entries(tiers)) {
+    const point = data.points.find(p => p.id === id)!;
+    for (const [tier, rules] of Object.entries(expected)) {
+      assert.deepEqual(point.rules.filter(r => r.tier === tier).map(r => r.id), rules, id + "/" + tier);
+    }
+    const groups = point.rules.map(r => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, id);
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+    }
+  }
+});
