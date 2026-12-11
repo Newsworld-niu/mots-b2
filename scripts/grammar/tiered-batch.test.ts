@@ -6461,4 +6461,15 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Docteur Martin est arrivé ce matin.", "{a:Le} docteur Martin est arrivé ce matin.", "art-titles-names"],
     ["Je n'aime ni thé ni café.", "Je n'aime {k:ni} {a:le} thé {k:ni} {a:le} café.", "art-ni-definite-keep"],
   ]);
+  assert.deepEqual(pointOf("art-gender").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Ma voiture est neuve : il roule très bien.", "Ma voiture est neuve : {c:elle} roule très bien.", "articles-basic"],
+    ["J'ai un chien. Un chien s'appelle Max.", "J'ai un chien. {a:Le} chien s'appelle Max.", "def-vs-indef"],
+    ["Le arbre du jardin est très vieux.", "{a:L'}arbre du jardin est très vieux.", "elision-liaison"],
+    ["Quelle bonheur de te revoir !", "{a:Quel} bonheur de te revoir !", "exc-other-suffixes"],
+    ["J'attends le bus depuis un heure.", "J'attends le bus depuis {a:une} heure.", "hidden-gender-l"],
+    ["La français est une belle langue.", "{a:Le} français est une belle langue.", "gender-by-meaning"],
+    ["J'ai pris un photo devant le musée.", "J'ai pris {a:une} photo devant le musée.", "clipped-word-gender"],
+    ["Sa mère est vendeur dans cette librairie.", "Sa mère est {a:vendeuse} dans cette librairie.", "person-noun-feminine"],
+    ["Paul est un personne très sérieux.", "Paul est {a:une} personne très sérieus{a:e}.", "epicene-fixed-gender"],
+  ]);
 });

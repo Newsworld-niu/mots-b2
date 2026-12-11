@@ -3,7 +3,7 @@
     "art-gender": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "法语每个名词都有阴阳性，冠词、形容词、过去分词和代词都要随之配合。阴阳性大多没有固定道理可循，最好连同不定冠词一起记（{a:une} maison、{a:un} problème）。核心层先掌握基本冠词、定与不定、省音连诵和常见词尾倾向；进阶层攻克嘘音 h、高频词尾例外、同形异义词和 l' 掩盖的阴阳性；细节层补充通性 / 固定性别的人称名词、职业名词阴性化以及少数双性词。",
+      "intro": "法语每个名词都有阴阳性，冠词、形容词、过去分词和代词都要随之配合。阴阳性大多没有固定道理可循，最好连同不定冠词一起记（{a:une} maison、{a:un} problème）。核心层先掌握基本冠词、定与不定、省音连诵和常见词尾倾向；进阶层攻克嘘音 h、高频词尾例外、同形异义词、l' 掩盖的阴阳性、按词义与缩略词判断阴阳性，以及人称名词阴性与通性 / 固定性别名词；细节层补充职业名词阴性化与少数书面双性词。",
       "motto": "名词连 un / une 一起记；l' 藏阴阳，词尾助判断，例外与双义词单独背",
       "decide": [
         "名词是复数吗？ → 复数冠词不区分阴阳性，直接用 des / les；单数 → 下一步",
@@ -40,10 +40,10 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "不定冠词与定冠词的基本形式",
-          "text": "冠词是名词阴阳性最直接的标志：阳性单数用不定冠词 {a:un}、定冠词 {a:le}；阴性单数用 {a:une}、{a:la}；复数不区分阴阳性，不定复数用 des，定冠词复数用 les。背法语名词时，最好连同不定冠词 un / une 一起记，而不要只记光杆名词。",
+          "text": "冠词是名词阴阳性最直接的标志：阳性单数用不定冠词 {a:un}、定冠词 {a:le}；阴性单数用 {a:une}、{a:la}；复数不区分阴阳性，不定复数用 des，定冠词复数用 les。指代前面名词的主语代词 il / elle 也随名词阴阳性变化（Ma voiture est neuve : {c:elle} roule très bien）。口语里多数复数名词尾音不发，单复数全靠冠词元音听辨：{a:le} 读 [lə]，{a:les} 读 [le]（如单复同形的 le prix / les prix）。背法语名词时，最好连同不定冠词 un / une 一起记。",
           "formula": [
-            "阳性单数：{a:un} / {a:le} + 名词；阴性单数：{a:une} / {a:la} + 名词",
-            "复数（不分阴阳）：{a:des} / {a:les} + 复数名词"
+            "阳性单数：{a:un} / {a:le} [lə] + 名词；阴性单数：{a:une} / {a:la} + 名词；复数：{a:des} / {a:les} [le]",
+            "指物主语代词 il / elle 随名词阴阳性配合（la voiture → {c:elle}）"
           ],
           "ex": [
             [
@@ -60,6 +60,16 @@
               "{a:Les} étoiles brillent ce soir.",
               "今晚星星很亮。",
               "复数定冠词不分阴阳，写作 les"
+            ],
+            [
+              "Ma voiture est neuve : {c:elle} roule très bien.",
+              "我的车是新的：它开起来非常顺畅。",
+              "voiture 为阴性名词 → 指物代词须用 elle"
+            ],
+            [
+              "{a:Le} prix augmente cet été, mais {a:les} prix baissent en hiver.",
+              "这个夏天价格上涨，但冬天价格会下降。",
+              "prix 单复同形，靠 le [lə] 与 les [le] 区分单复数"
             ]
           ]
         },
@@ -68,10 +78,10 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "不定冠词与定冠词的分工",
-          "text": "不定冠词 {a:un} / {a:une} / des 引出初次提到的、听话人尚未确定的「某个 / 一些」；定冠词 {a:le} / {a:la} / l' / les 指双方已知的具体对象，或泛指一整类事物（J'aime les chats = 我喜欢猫这一整类动物；详辨见 B2「冠词的细节」）。同一个对象首次出现用 un / une，再次提及就换用 le / la / l'。",
+          "text": "不定冠词 {a:un} / {a:une} / des 引出初次提到的、听话人尚未确定的「某个 / 一些」；定冠词 {a:le} / {a:la} / l' / les 指双方已知的具体对象、自然界独一无二的事物（{a:le} soleil、{a:la} lune），或泛指一整类事物（J'aime les chats = 我喜欢猫这一整类动物；详辨见 B2「冠词的细节」）。同一个对象首次出现用 un / une，再次提及就换用 le / la / l'。",
           "formula": [
             "初次提到 / 未特指 → {a:un} / {a:une} / des",
-            "双方已知的具体对象 / 泛指一整类 → {a:le} / {a:la} / {a:l'} / les"
+            "双方已知 / 独一事物（{a:le} soleil）/ 泛指整类 → {a:le} / {a:la} / {a:l'} / les"
           ],
           "ex": [
             [
@@ -83,6 +93,11 @@
               "J'aime {a:les} chats, mais je n'ai pas de chat.",
               "我喜欢猫，但我没养猫。",
               "喜好动词后的 les 泛指「猫」这一整类"
+            ],
+            [
+              "{a:Le} soleil brille fort, et {a:la} lune apparaît déjà.",
+              "太阳照得很亮，月亮已经出来了。",
+              "双方已知或独一的事物用定冠词"
             ]
           ]
         },
@@ -91,10 +106,10 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "元音与哑音 h 前的省音和连诵",
-          "text": "单数名词以元音（a、e、i、o、u，以及少数发元音的 y；而 le yaourt、le yoga、le yacht 等不省音）或哑音 h（h muet）开头时，定冠词 le、la 省音成 {a:l'}（l'arbre、l'école、l'hôtel），复数 les 与后面的元音或哑音 h 连诵读 [z]：les hôtels [lezotɛl]。不定冠词 un、une 不省音，un 与元音或哑音 h 连诵。",
+          "text": "单数名词以元音（a、e、i、o、u，以及少数发元音的 y；而 {a:le} yaourt、{a:le} yoga、{a:le} yacht 等 y 开头外来词不省音）或哑音 h（h muet）开头时，定冠词 le、la 省音成 {a:l'}（l'arbre、l'école、l'hôtel），注意 l' 后直接接词、不留空格。是否省音看紧跟在冠词后的那个词：比较 {a:l'}ancienne école 与 {a:la} grande école。不定冠词 un、une 不省音；un、les、des 与元音或哑音 h 连诵（连诵读 [z]：les hôtels [lezotɛl]），une 与元音名词自然连读（une amie [y.na.mi]）。",
           "formula": [
-            "元音 / 哑音 h 开头单数：le / la → {a:l'}",
-            "复数：les + 元音 / 哑音 h → 连诵 [z]（les hôtels [lezotɛl]）"
+            "元音 / 哑音 h 开头单数：le / la → {a:l'}（l' 后无空格；看紧邻词：{a:l'}ancienne / {a:la} grande école）",
+            "un / une 不省音；un、les、des 连诵（les hôtels [lezotɛl]）；une amie [y.na.mi]；{a:le} yaourt 不省音"
           ],
           "ex": [
             [
@@ -106,6 +121,16 @@
               "Nous cherchons {a:l'}hôtel ; {a:les} hôtels du centre sont chers.",
               "我们在找那家酒店；市中心的酒店很贵。",
               "hôtel 为哑音 h → 单数省音 l'，复数 les hôtels 连诵 [z]"
+            ],
+            [
+              "Elle rencontre {a:une} amie devant {a:un} arbre, puis achète {a:le} yaourt bio.",
+              "她在树前遇见一位女性朋友，然后买了有机酸奶。",
+              "un / une 不省音并与元音连读；yaourt 不省音"
+            ],
+            [
+              "On répare {a:l'}ancienne école, juste à côté de {a:la} grande école.",
+              "人们正在修缮老校舍，就在那所大校舍旁边。",
+              "省音只看紧邻词的首音：ancienne 省音，grande 不省音"
             ]
           ]
         },
@@ -114,9 +139,9 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "看常见词尾猜阴阳性",
-          "text": "词尾能帮助判断大约八成常用名词的阴阳性：-tion / -sion、-té、-ure、-ette、-ence / -ance、-ie、-ade、-esse、-ée 多数为阴性；-ment、-age、-eau、-isme、-oir（不含 -oire）、-et、-al 以及指事物、概念或仪器的 -phone、-scope 多数为阳性。词尾只是高概率倾向，高频例外见进阶层。",
+          "text": "词尾能帮助判断大约八成常用名词的阴阳性：-tion / -sion / -xion（如 la télévision、la réflexion）、-té、-ure、-ette、-ence / -ance、-ie、-ade、-esse、-ée 以及 -ise（la surprise）多数为阴性；-ment、-age、-eau、-isme（le tourisme，注意与阴性 -ise 区分）、-oir（不含 -oire）、-et、-al 以及指事物、概念或仪器的 -phone、-scope 多数为阳性。词尾只是高概率倾向，高频例外需要单独记（见进阶层）。",
           "formula": [
-            "-tion / -sion / -té / -ure / -ette / -ence / -ance / -ie / -ée → 多为阴性",
+            "-tion / -sion / -xion / -té / -ure / -ette / -ence / -ance / -ie / -ée / -ise → 多为阴性",
             "-ment / -age / -eau / -isme / -oir（不含 -oire）/ -et / -al / -phone / -scope → 多为阳性"
           ],
           "ex": [
@@ -131,9 +156,14 @@
               "-ment、-age、-eau → 阳性倾向"
             ],
             [
-              "{a:Le} téléphone est dans {a:le} couloir, et {a:la} différence reste minime.",
-              "电话在走廊里，而且差别很小。",
-              "-phone、-oir → 阳性；-ence → 阴性"
+              "{a:Le} tourisme dynamise la ville, et {a:la} télévision annonce {a:une} surprise.",
+              "旅游业带动城市活力，电视播报了一个惊喜。",
+              "-isme 阳性，-sion 与 -ise 多为阴性"
+            ],
+            [
+              "{a:Le} téléphone est dans {a:le} couloir, et {a:le} musée reste très calme.",
+              "电话在走廊里，而博物馆依然很安静。",
+              "词尾只是倾向：musée 虽以 -ée 结尾，却属须单记的阳性例外"
             ]
           ]
         },
@@ -142,9 +172,9 @@
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
           "h": "嘘音 h：不省音、不连诵",
-          "text": "法语的 h 本身都不发音，但「嘘音 h」（h aspiré）像辅音一样挡住前面的词：定冠词不省音（le héros、la hausse、le hasard、la honte、le haricot），复数 les 与介词也不连诵（les haricots [le aʁiko]、en haut [ɑ̃ o]）。同一个词族里也可能分属两类：le héros 是嘘音 h，但 l'héroïne 是哑音 h。词典里嘘音 h 的词前常标 * 或 ʼ。",
+          "text": "法语的 h 本身都不发音，但「嘘音 h」（h aspiré）像辅音一样挡住前面的词：定冠词不省音（le héros、la hausse、le hasard、la honte、le haricot），复数 les 与介词也不连诵（les haricots [le aʁiko]、en haut [ɑ̃ o]）。数词 {a:le} onze、{a:le} huit 前同样不省音，延伸序数词如 {a:le} huitième、{a:la} onzième 也阻断省音，这类延伸形式读到能认即可。同一个词族里也可能分属两类：le héros 是嘘音 h，但 l'héroïne 是哑音 h。词典里嘘音 h 的词前常标 * 或 ʼ。",
           "formula": [
-            "嘘音 h：不省音（{a:le} héros、{a:la} hausse、{a:le} hasard）、不连诵（les haricots [le aʁiko]）",
+            "嘘音 h 与数词：不省音（{a:le} héros、{a:le} hasard、{a:le} onze、{a:le} huit）、不连诵（les haricots [le aʁiko]）",
             "同族对比：{a:le} héros（嘘音 h）vs {a:l'}héroïne（哑音 h）"
           ],
           "ex": [
@@ -157,6 +187,11 @@
               "{a:Le} héros du film sauve {a:l'}héroïne sans hésiter.",
               "电影里的男主角毫不犹豫地救出女主角。",
               "héros 为嘘音 h（le），同族词 héroïne 为哑音 h（l'）"
+            ],
+            [
+              "Rendez-vous {a:le} onze mai ou {a:le} huit juin ; nous préparons {a:les} haricots verts pour {a:le} huitième invité.",
+              "约定五月十一日或六月八日；我们正为第八位客人准备四季豆。",
+              "le onze、le huit 与 le huitième 阻断省音；les haricots 不连诵"
             ]
           ]
         },
@@ -165,7 +200,7 @@
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
           "h": "-age 结尾的高频阴性例外",
-          "text": "以 -age 结尾的名词多数为阳性（le voyage、le fromage、le message、le garage），但六个高频常用词是阴性，需要单独背牢：{a:la} plage、{a:la} page、{a:l'}image、la nage、la cage、la rage。",
+          "text": "以 -age 结尾的名词多数为阳性（le voyage、le fromage、le message、le garage），但其中常见的高频阴性例外需要单独背牢，如 {a:la} plage、{a:la} page、{a:l'}image、la nage、la cage、la rage。",
           "formula": [
             "-age 多为阳性；高频阴性例外：{a:la} plage / page / image / nage / cage / rage"
           ],
@@ -186,7 +221,7 @@
           "id": "exc-e-masc",
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
-          "h": "-e / -ée / -ème / -amme / -ence 结尾的阳性例外",
+          "h": "希腊源 -ème 与 -ée / -ence 阳性例外",
           "text": "并非以 -e 结尾就偏向阴性：来自希腊语的 -ème / -amme 名词多为阳性（{a:le} problème、{a:le} système、le thème、le poème、le programme，对比非希腊源的 la crème、la flamme）；-ée 结尾虽多为阴性，但 {a:le} musée、{a:le} lycée、le trophée 是阳性；-ence 结尾中 {a:le} silence 是高频阳性例外；此外 le groupe、le modèle、le rôle 等常用词也是阳性。",
           "formula": [
             "希腊源 -ème / -amme：{a:le} problème、{a:le} système、le thème、le programme",
@@ -209,11 +244,11 @@
           "id": "exc-other-suffixes",
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
-          "h": "-té / -eau / -eur / -ion / -ment 常见例外",
-          "text": "其余词尾也有几组常考例外：-té 多为阴性，但 l'été (m.)、le côté、le comité、le pâté 是阳性；-eau 多为阳性，但 l'eau (f.)、la peau 是阴性；抽象 -eur 多为阴性（la peur、la couleur、la fleur），但 le bonheur、le malheur、l'honneur (m.)、le cœur 是阳性；-tion / -sion 绝大多数为阴性（少数如 un bastion 除外），而仅以 -ion 结尾的 un avion、un camion、un million、un lion 是阳性；-ment 结尾的高频阴性例外主要是 la jument（母马）。",
+          "h": "-té / -eau / -eur / -ion 常见例外",
+          "text": "其余词尾也有几组常考例外：-té 多为阴性，但 l'été (m.)、le côté、le comité、le pâté 是阳性；-eau 多为阳性，但 l'eau (f.)、la peau 是阴性；抽象 -eur 多为阴性（la peur、la couleur、la fleur），但 le bonheur、le malheur、l'honneur (m.)、le cœur 是阳性；-tion / -sion 多为阴性，而 un avion、un camion、un million、un lion 是阳性，须单独记；-ment 结尾的高频阴性例外主要是 la jument（母马）。",
           "formula": [
             "-té 阳：l'été (m.)、le côté、le comité；-eau 阴：l'eau (f.)、la peau",
-            "-eur 阳：le bonheur、le malheur、le cœur；仅 -ion 阳：un avion、un camion、un million"
+            "-eur 阳：le bonheur、le malheur、le cœur；须单记阳性：un avion、un camion、un million"
           ],
           "ex": [
             [
@@ -233,10 +268,10 @@
           "tier": "advanced",
           "group": "同形异义与隐藏的阴阳性",
           "h": "同形异义词：阴阳性决定词义",
-          "text": "少数名词拼写相同，但阴阳性不同、词义截然不同，冠词一换整句意思随之改变。遇到这类词，要先根据句意判断它指什么，再选对应的阴阳性冠词。",
+          "text": "少数名词拼写相同，但阴阳性不同、词义截然不同，冠词一换整句意思随之改变（如 un livre 书 / une livre 磅、un tour 一圈 / une tour 塔、un poste 职位 / la poste 邮局、le mode 方式 / la mode 时尚、le manche 柄 / la manche 袖子）。遇到这类词，要先根据句意判断它指什么，再选对应的阴阳性冠词。",
           "formula": [
             "{a:un} livre（书）/ {a:une} livre（磅）；{a:un} tour（一圈）/ {a:une} tour（塔）",
-            "{a:un} poste（职位）/ {a:la} poste（邮局）；{a:un} mémoire（论文）/ {a:la} mémoire（记忆）"
+            "{a:un} poste（职位）/ {a:la} poste（邮局）；{a:le} mode（方式）/ {a:la} mode（时尚）；{a:le} manche（柄）/ {a:la} manche（袖子）"
           ],
           "ex": [
             [
@@ -248,6 +283,11 @@
               "{a:La} tour Eiffel ? On en fait {a:le} tour en dix minutes.",
               "埃菲尔铁塔？我们十分钟就能绕一圈。",
               "la tour = 塔，le tour = 一圈"
+            ],
+            [
+              "Elle cherche {a:le} mode d'emploi et retrousse {a:la} manche de sa chemise à {a:la} mode.",
+              "她找说明书，并卷起时髦衬衫的袖子。",
+              "le mode = 方式，la mode = 时尚，la manche = 袖子"
             ]
           ]
         },
@@ -256,10 +296,10 @@
           "tier": "advanced",
           "group": "同形异义与隐藏的阴阳性",
           "h": "l' 掩盖的阴阳性：靠 un / une、指示词与形容词确认",
-          "text": "名词以元音或哑音 h 开头时，定冠词省音为 l'，单看冠词分不出阴阳性。记忆时要配 {a:un} / {a:une}（un hôtel、une école、un endroit、une horloge）；在句子中，还可以借助指示形容词 {a:cet}（阳性）/ {a:cette}（阴性）和形容词配合来辨认阴阳性。",
+          "text": "名词以元音或哑音 h 开头时，定冠词省音为 l'，单看冠词分不出阴阳性。记忆时要配 {a:un} / {a:une}（un hôtel、une école、une heure、une idée、une année）；在句子中，还可以借助指示形容词 {a:cet}（阳性）/ {a:cette}（阴性）和形容词配合来辨认阴阳性。还要注意主有词 {a:mon} / {a:ton} / {a:son} 遇元音或哑音 h 开头的阴性名词时（mon amie、son école）只是为了避免元音碰撞，不改变名词本身的阴性。",
           "formula": [
-            "记忆：用 {a:un} / {a:une} 记元音与哑音 h 名词（un hôpital、une idée）",
-            "句中线索：{a:cet}（阳）vs {a:cette}（阴）；形容词配合（l'histoire est {a:vraie}）"
+            "记忆：用 {a:un} / {a:une} 记元音与哑音 h 名词（un hôpital、une heure、une idée、une année）",
+            "句中线索：{a:cet}（阳）vs {a:cette}（阴）；{a:mon} amie 仍为阴性（mon 只防元音碰撞）"
           ],
           "ex": [
             [
@@ -271,29 +311,108 @@
               "{a:L'}histoire qu'il raconte est {a:vraie}, et {a:l'}hiver est {a:doux}.",
               "他讲的故事是真的，而且这个冬天很暖和。",
               "une histoire → vraie；un hiver → doux"
+            ],
+            [
+              "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée.",
+              "我的女性朋友一小时后带着一个好主意到。",
+              "mon amie 仍为阴性；l'heure、l'idée 均为阴性"
+            ]
+          ]
+        },
+        {
+          "id": "gender-by-meaning",
+          "tier": "advanced",
+          "group": "按词义与来源判断阴阳性",
+          "h": "按词义类别判断阴阳性（星期、语言、颜色、国名）",
+          "text": "有几大语义类别可直接判定阴阳性：星期、月份、季节、语言名和用作名词的颜色词都是阳性（le lundi、le printemps、{a:le} français、{a:le} bleu）。国名以 -e 结尾多为阴性（la France、l'Espagne），少数常见例外如 {a:le} Mexique、le Cambodge、le Mozambique、le Zimbabwe 为阳性；国名阴阳性也决定介词搭配（en France ↔ au Japon）。此外，英语等外来词（le week-end、le parking）以及动词或形容词名词化的词（le dîner、le vrai）多为阳性，这类规律读到能认即可。",
+          "formula": [
+            "星期 / 月份 / 季节 / 语言 / 颜色名词 → 阳性（{a:le} lundi、{a:le} français、{a:le} bleu）",
+            "国名：-e 结尾多阴性（{a:la} France → en France），{a:le} Mexique 等例外；阳性国名 → au Japon"
+          ],
+          "ex": [
+            [
+              "{a:Le} français est sa langue préférée, et {a:le} bleu reste sa couleur favorite.",
+              "法语是他最喜欢的语言，蓝色一直是他最喜欢的颜色。",
+              "语言名与颜色名词均为阳性"
+            ],
+            [
+              "Elle visite {a:la} France en mai, puis part vivre {p:au} Japon ou {p:au} Mexique.",
+              "她五月游览法国，然后去日本或墨西哥生活。",
+              "国名 -e 结尾多阴性，le Mexique 为阳性例外；国名阴阳决定 en / au"
+            ],
+            [
+              "{a:Le} week-end dernier, le dîner au bord de la mer était délicieux.",
+              "上周末海边的那顿晚餐非常美味。",
+              "外来词 le week-end 与名词化的 le dîner 多为阳性，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "clipped-word-gender",
+          "tier": "advanced",
+          "group": "按词义与来源判断阴阳性",
+          "h": "缩略词与字母缩写随原词的阴阳性",
+          "text": "口语高频缩略词保留原完整词的阴阳性，不受截断后新词尾的影响：{a:la} photo（← la photographie）、{a:la} moto（← la motocyclette）、{a:la} télé（← la télévision）、la fac（← la faculté）、la météo（← la météorologie）都是阴性，而 le ciné（← le cinéma）、le métro（← le métropolitain）是阳性。首字母缩略词（sigle）的冠词通常跟随全称中心词的阴阳性（{a:la} SNCF ← Société、{a:le} CNRS ← Centre），读到能认即可。",
+          "formula": [
+            "缩略词沿用原词阴阳性：{a:la} photo / moto / télé / fac（阴性）；{a:le} métro / ciné（阳性）",
+            "字母缩写随全称中心词：{a:la} SNCF（Société，阴）、{a:le} CNRS（Centre，阳）"
+          ],
+          "ex": [
+            [
+              "Elle regarde {a:la} télé après avoir garé {a:sa} moto et imprimé {a:une} photo.",
+              "她停好摩托车并打印了一张照片后，在看电视。",
+              "télé、moto、photo 均随原词保留阴性"
+            ],
+            [
+              "{a:La} SNCF et {a:le} CNRS financent ensemble ce laboratoire.",
+              "法国国铁与法国国家科研中心共同资助这家实验室。",
+              "字母缩写随全称中心词定阴阳性，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "person-noun-feminine",
+          "tier": "advanced",
+          "group": "人称、职业与特殊双性词",
+          "h": "人称名词的阴性构成（-euse、-trice、-ère）",
+          "text": "有男女对应形式的人称名词常按词尾构成阴性：-er → -ère（un boulanger → {a:une} boulangère）、-eur → -euse（un vendeur → {a:une} vendeuse）。以 -teur 结尾的词分为两种倾向：能由同根动词词干直接加 -eur 得到的词多作 -teuse（un chanteur → {a:une} chanteuse、un acheteur → une acheteuse），其余 -teur 名词多作 -trice（un acteur → {a:une} actrice、un directeur → une directrice）；少数词如 une inspectrice、une éditrice 须单独记。还有一批高频不规则成对词需直接成对记忆（un homme / {a:une} femme、un roi / {a:une} reine、un garçon / une fille）。",
+          "formula": [
+            "-er → -ère（boulanger / boulangère）；-eur → -euse（vendeur / vendeuse）",
+            "-teur：有同根动词多 -teuse（chanteuse），其余多 -trice（actrice）；不规则成对（roi / reine）"
+          ],
+          "ex": [
+            [
+              "{a:La} boulangère et {a:la} vendeuse discutent avec {a:une} chanteuse et {a:une} actrice.",
+              "女面包师和女售货员正在与一位女歌手和一位女演员聊天。",
+              "-er → -ère、-eur → -euse；-teur 按有无同根动词分 -teuse / -trice"
+            ],
+            [
+              "Dans ce récit, le roi salue {a:la} reine, et cet homme remercie {a:une} femme courageuse.",
+              "在这个故事里，国王向王后致意，这位男子感谢了一位勇敢的女性。",
+              "roi / reine、homme / femme 为不规则成对词"
             ]
           ]
         },
         {
           "id": "epicene-fixed-gender",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "人称、职业与特殊双性词",
           "h": "通性名词与固定性别的人称名词",
-          "text": "许多以 -e 结尾的人称名词男女同形（通性名词，如 un / une collègue、un / une journaliste、un / une francophone），靠冠词和形容词区分性别。另一批人称名词的语法性别固定，不随所指对象的自然性别变化：une personne、une victime、une vedette 指男性时语法上仍为阴性；un témoin、un bébé 指女性时语法上仍为阳性。",
+          "text": "许多以 -e 结尾的人称名词男女同形（通性名词，如 un / une élève、un / une collègue、un / une journaliste），靠冠词和形容词区分性别。另一批人称名词的语法性别固定，不随所指对象的自然性别变化：une personne、une victime、une vedette 指男性时语法上仍为阴性；un témoin、un bébé 指女性时语法上仍为阳性。",
           "formula": [
-            "通性名词：un / une collègue、un / une journaliste（随所指性别选冠词）",
+            "通性名词：un / une élève、un / une collègue（随所指性别选冠词）",
             "固定性别：une personne / victime（恒阴性）；un témoin / bébé（恒阳性）"
           ],
           "ex": [
             [
-              "Paul est {a:une} personne très fiable et {a:un} témoin précieux.",
-              "保罗是个非常可靠的人，也是一位宝贵的目击者。",
+              "Paul est {a:une} personne très sérieuse et Claire est {a:un} témoin précieux.",
+              "保罗是个非常认真可靠的人，克莱尔是一位宝贵的目击者。",
               "personne 语法上固定阴性，témoin 固定阳性"
             ],
             [
-              "Claire est {a:une} collègue brillante, et Marc est {a:un} collègue attentif.",
-              "克莱尔是一位出色的同事，马克是一位细心的同事。",
-              "collègue 为通性名词，随所指对象改变冠词与形容词"
+              "Claire est {a:une} élève brillante, et Marc est {a:un} collègue attentif.",
+              "克莱尔是一位出色的学生，马克是一位细心的同事。",
+              "élève、collègue 为通性名词，随所指对象改变冠词与形容词"
             ]
           ]
         },
@@ -302,21 +421,21 @@
           "tier": "detail",
           "group": "人称、职业与特殊双性词",
           "h": "职业名词的阴性化形式",
-          "text": "职业与头衔名词的阴性多按常规构词规则变化：-e 结尾同形（un / une journaliste、un / une ministre）、-er → -ère（un boulanger / une boulangère）、-eur → -euse（un vendeur / une vendeuse）、-teur → -trice（un acteur / une actrice、un directeur / une directrice）。当代法语广泛使用 une professeure、une ingénieure、une autrice、une médecin、la ministre 等阴性形式。",
+          "text": "当代法语中，以往偏阳性的头衔与职业名词广泛使用阴性形式：如 {a:une} professeure、{a:une} ingénieure、{a:une} autrice、une médecin、la ministre。在公文与新闻中，Madame {a:la} ministre 与传统的 Madame {a:le} ministre 两种写法并存，这类变体读到能认即可。",
           "formula": [
-            "-e 同形；-er → -ère；-eur → -euse；-teur → -trice",
-            "当代常用阴性：une professeure、une ingénieure、une autrice、une médecin、la ministre"
+            "当代阴性职业名：{a:une} professeure、{a:une} ingénieure、{a:une} autrice、{a:une} médecin",
+            "头衔并存：Madame {a:la} ministre 与 Madame {a:le} ministre 皆常见，读到能认"
           ],
           "ex": [
             [
-              "Elle est {a:une} directrice compétente et {a:une} ingénieure reconnue.",
-              "她是一位能干的主管，也是一位备受认可的工程师。",
-              "directeur → directrice；ingénieur → ingénieure"
+              "{a:La} professeure présente {a:une} autrice francophone et {a:une} ingénieure reconnue.",
+              "这位女教授介绍一位法语女作家和一位备受认可的女工程师。",
+              "当代法语广泛使用 la professeure、une autrice、une ingénieure"
             ],
             [
-              "{a:La} professeure présente {a:une} autrice francophone.",
-              "这位女教授介绍一位法语女作家。",
-              "当代法语广泛使用 la professeure、une autrice"
+              "Au Parlement, on entend aussi bien Madame {a:la} ministre que Madame {a:le} ministre.",
+              "在议会里，Madame la ministre 和 Madame le ministre 两种称呼都能听到。",
+              "两种头衔形式当代并存，读到能认"
             ]
           ]
         },
@@ -324,22 +443,27 @@
           "id": "double-gender-special",
           "tier": "detail",
           "group": "人称、职业与特殊双性词",
-          "h": "少数书面双性词（amour、délice、orgue、gens）",
-          "text": "极少数名词在单复数或词序不同时呈现特殊性别配合：amour、délice、orgue 单数时为阳性（un grand amour、un pur délice），在文学和正式书面复数中传统多作阴性（de folles amours、les grandes orgues，现代也偶见阳性）；gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词若阴阳不同形（如 vieilles、bonnes）则用阴性复数（de vieilles gens très gentils）。",
+          "h": "少数书面双性词（amour、orgue、gens）",
+          "text": "极少数名词在单复数、词序或语体上呈现特殊性别配合，读到能认即可：amour、délice、orgue 单数时为阳性（un grand amour），在文学和正式书面复数中传统多作阴性（de folles amours、les grandes orgues）。gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词若阴阳不同形（如 vieilles、bonnes）则用阴性复数（ces vieilles gens gentils）；若紧邻 gens 的形容词本身阴阳同形（如 honnêtes），则其前面的限定词或形容词随之作阳性复数（tous ces honnêtes gens）。此外，{a:un} / {a:une} après-midi 在当代法语中阳阴两性皆可。",
           "formula": [
-            "amour / délice / orgue：单数阳性 → 书面复数传统多作阴性（les grandes orgues）",
-            "gens：前置且阴阳异形的形容词用阴复，后置形容词用阳复（ces {a:vieilles} gens {a:gentils}）"
+            "amour / délice / orgue：单数阳性 → 文学复数多作阴性（les grandes orgues）；{a:un} / {a:une} après-midi 两性皆可",
+            "gens：前紧邻异形词用阴复（ces {a:vieilles} gens），同形词前用阳复（{a:tous} ces honnêtes gens）；后置用阳复"
           ],
           "ex": [
             [
               "C'est {a:un} grand amour, loin des folles amours de jeunesse.",
               "这是一份真挚的爱，不同于年少轻狂的恋情。",
-              "amour 单数阳性，文学复数传统用阴性 folles"
+              "amour 单数阳性，文学复数传统用阴性 folles，读到能认"
             ],
             [
-              "Ces {a:vieilles} gens sont très {a:gentils}.",
-              "这些老人非常友善。",
-              "前置 vieilles 为阴性复数，后置 gentils 为阳性复数"
+              "Ces {a:vieilles} gens sont très {a:gentils}, et {a:tous} ces honnêtes gens s'entraident.",
+              "这些老人非常友善，而这些诚实的人们彼此互助。",
+              "gens 前紧邻异形词 vieilles 用阴复，同形词 honnêtes 前的 tous 用阳复"
+            ],
+            [
+              "Nous avons passé {a:un} bel après-midi, ou {a:une} belle après-midi au parc.",
+              "我们在公园度过了一个美好的下午。",
+              "après-midi 阳阴两性皆可，读到能认"
             ]
           ]
         }
@@ -610,6 +734,60 @@
           "right": "C'est {a:une} école très connue.",
           "why": "只记了 l'école，冠词省音后看不出阴阳性，结果猜错。元音或哑音 h 开头的名词要连同 un / une 一起记。",
           "tag": "hidden-gender-l"
+        },
+        {
+          "wrong": "Ma voiture est neuve : il roule très bien.",
+          "right": "Ma voiture est neuve : {c:elle} roule très bien.",
+          "why": "按「它」统一用阳性 il。法语指物主语代词随名词阴阳性变化，voiture 为阴性，须用 elle。",
+          "tag": "articles-basic"
+        },
+        {
+          "wrong": "J'ai un chien. Un chien s'appelle Max.",
+          "right": "J'ai un chien. {a:Le} chien s'appelle Max.",
+          "why": "第二次提到同一只狗仍沿用不定冠词 un。初次提及用 un / une，再次特指同一事物须换定冠词 le / la / l'。",
+          "tag": "def-vs-indef"
+        },
+        {
+          "wrong": "Le arbre du jardin est très vieux.",
+          "right": "{a:L'}arbre du jardin est très vieux.",
+          "why": "元音开头名词前把定冠词 le 照原样写出来。定冠词 le / la 遇元音或哑音 h 必须省音成 l'，且 l' 后直接接词不留空格。",
+          "tag": "elision-liaison"
+        },
+        {
+          "wrong": "Quelle bonheur de te revoir !",
+          "right": "{a:Quel} bonheur de te revoir !",
+          "why": "按抽象 -eur 多为阴性类推。bonheur、malheur、cœur 是高频阳性例外，搭配阳性感叹词 Quel。",
+          "tag": "exc-other-suffixes"
+        },
+        {
+          "wrong": "J'attends le bus depuis un heure.",
+          "right": "J'attends le bus depuis {a:une} heure.",
+          "why": "平时只记了 l'heure，省音后看不出阴阳性。heure、idée、année 都是阴性名词，不定冠词须用 une。",
+          "tag": "hidden-gender-l"
+        },
+        {
+          "wrong": "La français est une belle langue.",
+          "right": "{a:Le} français est une belle langue.",
+          "why": "误按「语言 la langue」的阴性去配语言名。法语里的语言名（le français、l'anglais）均为阳性。",
+          "tag": "gender-by-meaning"
+        },
+        {
+          "wrong": "J'ai pris un photo devant le musée.",
+          "right": "J'ai pris {a:une} photo devant le musée.",
+          "why": "看到 -o 结尾误判为阳性。photo 是 la photographie 的缩略词，沿用原词阴性，须用 une photo。",
+          "tag": "clipped-word-gender"
+        },
+        {
+          "wrong": "Sa mère est vendeur dans cette librairie.",
+          "right": "Sa mère est {a:vendeuse} dans cette librairie.",
+          "why": "指女性却仍用阳性职业名词。-eur 结尾的人称名词阴性变为 -euse（vendeur → vendeuse）。",
+          "tag": "person-noun-feminine"
+        },
+        {
+          "wrong": "Paul est un personne très sérieux.",
+          "right": "Paul est {a:une} personne très sérieus{a:e}.",
+          "why": "按保罗的男性自然性别配了阳性。personne 是固定阴性名词，无论指男指女都配阴性冠词和阴性形容词。",
+          "tag": "epicene-fixed-gender"
         }
       ],
       "pairs": [
@@ -739,7 +917,56 @@
         { "match": "Elle adore le contact avec les enfants, elle est douce et d'une grande patience.", "g": "articles-basic" },
         { "match": "Le café réchauffé a perdu tout son arôme.", "g": "articles-basic" },
         { "match": "Quelqu'un m'a subtilisé mon portefeuille dans le métro.", "g": "articles-basic", "tier": "detail" },
-        { "match": "Après le marathon, il est épuisé.", "g": "articles-basic" }
+        { "match": "Après le marathon, il est épuisé.", "g": "articles-basic" },
+        { "match": "J'aime beaucoup cette table : elle va très bien dans le salon.", "g": "articles-basic" },
+        { "match": "Ma voiture est neuve : il roule très bien.", "g": "articles-basic" },
+        { "match": "En juillet, les prix augmentent sur toute la côte.", "g": "articles-basic" },
+        { "match": "J'ai adopté un chat hier : le chat dort déjà sur le canapé.", "g": "def-vs-indef" },
+        { "match": "Dans ma famille, tout le monde aime les chats.", "g": "def-vs-indef" },
+        { "match": "En été, le soleil se lève très tôt.", "g": "def-vs-indef" },
+        { "match": "J'ai un chien. Un chien s'appelle Max.", "g": "def-vs-indef" },
+        { "match": "Le arbre du jardin est très vieux.", "g": "elision-liaison" },
+        { "match": "Il a planté un arbre dans son jardin.", "g": "elision-liaison" },
+        { "match": "Demain soir, nous dînons chez une amie de Claire.", "g": "elision-liaison" },
+        { "match": "Après le repas, il mange toujours le yaourt aux fruits.", "g": "elision-liaison" },
+        { "match": "Nous visitons l'ancienne école du village.", "g": "elision-liaison" },
+        { "match": "Ce vieux bâtiment en bois est le musée maritime de la ville.", "g": "suffix-tendencies" },
+        { "match": "Quelle bonne nouvelle : c'est une surprise magnifique !", "g": "suffix-tendencies" },
+        { "match": "Le train partira le onze mai à huit heures.", "g": "h-aspire" },
+        { "match": "À midi, les enfants mangent les haricots verts du potager.", "g": "h-aspire" },
+        { "match": "Dans ce roman, le héros protège l'héroïne jusqu'à la fin.", "g": "h-aspire" },
+        { "match": "L'héros du roman refuse de partir.", "g": "h-aspire" },
+        { "match": "Le huitième chapitre de ce roman est passionnant.", "g": "h-aspire", "tier": "detail" },
+        { "match": "C'est une problème difficile à résoudre.", "g": "exc-e-masc" },
+        { "match": "Pour toute la famille, ce voyage a été un grand bonheur.", "g": "exc-other-suffixes" },
+        { "match": "Sur la route nationale, un camion transporte des fruits.", "g": "exc-other-suffixes" },
+        { "match": "Quelle bonheur de te revoir !", "g": "exc-other-suffixes" },
+        { "match": "J'ai acheté une livre de français pour le cours.", "g": "homonym-gender" },
+        { "match": "Je vais au poste pour envoyer ce colis.", "g": "homonym-gender" },
+        { "match": "C'est un école très connue.", "g": "hidden-gender-l" },
+        { "match": "Mon amie Claire est arrivée tôt à la réunion.", "g": "hidden-gender-l" },
+        { "match": "J'attends le bus depuis un heure.", "g": "hidden-gender-l" },
+        { "match": "Pour cet atelier, le bleu reste sa couleur préférée.", "g": "gender-by-meaning" },
+        { "match": "Malgré sa finale en -e, le Mexique est un pays très vaste.", "g": "gender-by-meaning" },
+        { "match": "Nous partons à la campagne pour le week-end.", "g": "gender-by-meaning", "tier": "detail" },
+        { "match": "La français est une belle langue.", "g": "gender-by-meaning" },
+        { "match": "Cet été, elle part étudier en Espagne et son frère va au Japon.", "g": "gender-by-meaning" },
+        { "match": "Sur la table du salon, la télé est restée allumée.", "g": "clipped-word-gender" },
+        { "match": "J'ai pris un photo devant le musée.", "g": "clipped-word-gender" },
+        { "match": "Pour cette recherche sur les trains, la SNCF collabore avec le CNRS.", "g": "clipped-word-gender", "tier": "detail" },
+        { "match": "À l'entrée du magasin, la boulangère accueille les clients avec le sourire.", "g": "person-noun-feminine" },
+        { "match": "Dans ce conte célèbre, le roi épouse une reine très sage.", "g": "person-noun-feminine" },
+        { "match": "Sa mère est vendeur dans cette librairie.", "g": "person-noun-feminine" },
+        { "match": "Après le spectacle, le public applaudit la chanteuse et l'actrice principale.", "g": "person-noun-feminine" },
+        { "match": "Je te présente Julien : c'est un élève très attentif.", "g": "epicene-fixed-gender" },
+        { "match": "Claire a tout vu de sa fenêtre : c'est un témoin essentiel pour l'enquête.", "g": "epicene-fixed-gender" },
+        { "match": "Paul est un personne très sérieux.", "g": "epicene-fixed-gender" },
+        { "match": "Au salon du livre, nous avons rencontré une autrice québécoise.", "g": "profession-feminisation" },
+        { "match": "Dans la presse, on lit aussi bien Madame la ministre que Madame le ministre.", "g": "profession-feminisation" },
+        { "match": "Dans la cathédrale, les grandes orgues résonnent pendant tout le concert.", "g": "double-gender-special" },
+        { "match": "Ces vieilles gens sont vraiment très gentils.", "g": "double-gender-special" },
+        { "match": "Nous avons passé une belle après-midi au bord du lac.", "g": "double-gender-special" },
+        { "match": "Dans ce village, tous ces honnêtes gens se connaissent depuis longtemps.", "g": "double-gender-special" }
       ]
     },
     "contraction": {

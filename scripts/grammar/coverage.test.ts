@@ -24,6 +24,7 @@ const REQUIRED_ALL = [
   "pc-imparfait",
   "futur",
   "imperatif",
+  "art-gender",
   "contraction",
   "partitif",
   "accord-pp",
@@ -700,6 +701,7 @@ test("determiner batch: complete contracts, locked nomination pools, a drill for
     partitif: [58, 4, 7],
     contraction: [45, 4, 8],
     "articles-nuances": [70, 4, 9],
+    "art-gender": [54, 4, 9],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -831,6 +833,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       advanced: ["art-avec-abstract", "art-neg-keep", "art-besoin-envie-de", "art-adj-plural-de", "art-des-two-origins", "art-body-and-price", "art-weather-and-works", "art-noun-de-inf-definite", "art-titles-names", "art-partitive-modified", "art-body-possessive-adj", "art-ni-definite-keep", "art-sans-modified"],
       detail: ["art-apposition-pairs-zero"],
     },
+    "art-gender": {
+      core: ["articles-basic", "def-vs-indef", "elision-liaison", "suffix-tendencies"],
+      advanced: ["h-aspire", "exc-age-fem", "exc-e-masc", "exc-other-suffixes", "homonym-gender", "hidden-gender-l", "gender-by-meaning", "clipped-word-gender", "person-noun-feminine", "epicene-fixed-gender"],
+      detail: ["profession-feminisation", "double-gender-special"],
+    },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
     const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
@@ -873,6 +880,10 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "plupart-de-det": ["proportion#prop-plupart-det", "partitif#bien-plupart-keep"],
     "h-aspire-article": ["art-gender#h-aspire", "contraction#h-aspire-and-adj"],
     "h-aspire-du-de-la": ["contraction#h-aspire-and-adj", "partitif#h-aspire-partitif"],
+    "h-aspire-no-liaison": ["art-gender#h-aspire", "pluriel#pl-article-sound"],
+    "article-marks-number": ["pluriel#pl-article-sound", "art-gender#articles-basic"],
+    "eur-euse-trice-feminine": ["adj-agree#adj-suffix-families", "art-gender#person-noun-feminine"],
+    "fixed-gender-person-nouns": ["art-gender#epicene-fixed-gender", "adj-agree#adj-regular"],
     "jouer-a-jouer-de": ["partitif#faire-jouer-partitif", "contraction#contract-fixed-frames"],
     "mal-a-body-part": ["articles-nuances#art-body-and-price", "contraction#contract-fixed-frames"],
     "en-replaces-partitive": ["y-en#en-de-partitif-place", "partitif#partitif-en"],

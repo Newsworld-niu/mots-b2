@@ -2548,6 +2548,740 @@
         "y": "两个并列名词同指同一个人时可共用一个限定词（son collègue et ami），原句正确。",
         "g": "art-apposition-pairs-zero"
       }
+    ],
+    "art-gender": [
+      {
+        "s": "J'aime beaucoup cette table : [elle] va très bien dans le salon.",
+        "x": [
+          [
+            "il",
+            "table 是阴性名词（une table），指物主语代词须随名词阴阳性用 elle"
+          ],
+          [
+            "ils",
+            "table 为阴性单数名词，不能用阳性复数代词 ils"
+          ],
+          [
+            "elles",
+            "table 为单数名词且动词 va 为单数，不能用复数 elles"
+          ]
+        ],
+        "z": "我很喜欢这张桌子：放在客厅里非常合适。",
+        "y": "指代名词的主语代词 il / elle 随名词阴阳性配合：la table → elle。",
+        "g": "articles-basic"
+      },
+      {
+        "k": "f",
+        "s": "Ma voiture est neuve : {il} roule très bien.",
+        "r": [
+          "elle"
+        ],
+        "z": "我的车是新的：它开起来非常顺畅。",
+        "y": "voiture 为阴性名词，指代它的主语代词须用 elle。",
+        "g": "articles-basic"
+      },
+      {
+        "s": "En juillet, [les] prix augmentent sur toute la côte.",
+        "x": [
+          [
+            "le",
+            "动词 augmentent 为复数，单复同形名词 prix 须配复数定冠词 les（听辨 le [lə] 与 les [le]）"
+          ],
+          [
+            "la",
+            "prix 为阳性名词且动词为复数，不能用阴性单数冠词 la"
+          ],
+          [
+            "l'",
+            "prix 以辅音 p 开头且为复数，不能省音写作 l'"
+          ]
+        ],
+        "z": "七月里整个沿海地区的价格都会上涨。",
+        "y": "prix 单复数同形，由复数动词 augmentent 判定为复数，须选 les（口语靠 le [lə] / les [le] 区分）。",
+        "g": "articles-basic"
+      },
+      {
+        "s": "J'ai adopté un chat hier : [le] chat dort déjà sur le canapé.",
+        "x": [
+          [
+            "un",
+            "前句已提到 un chat，再次特指同一只猫须改用定冠词 le"
+          ],
+          [
+            "la",
+            "chat 为阳性名词（un chat），不能用阴性定冠词 la"
+          ],
+          [
+            "les",
+            "动词 dort 为单数且仅指前句的一只猫，不能用复数 les"
+          ]
+        ],
+        "z": "我昨天收养了一只猫：这只猫已经在沙发上睡着了。",
+        "y": "初次提及用不定冠词 un，再次指同一对象换用定冠词 le。",
+        "g": "def-vs-indef"
+      },
+      {
+        "s": "Dans ma famille, tout le monde aime [les] chats.",
+        "x": [
+          [
+            "des",
+            "喜好动词 aimer 后泛指一整类动物用定冠词 les，不用表示「一些」的 des"
+          ],
+          [
+            "un",
+            "chats 为复数名词，不能配单数不定冠词 un"
+          ],
+          [
+            "la",
+            "chats 为阳性复数，不能配阴性单数定冠词 la"
+          ]
+        ],
+        "z": "在我家，人人都喜欢猫。",
+        "y": "aimer 等喜好动词后谈论整个类别用定冠词 les。",
+        "g": "def-vs-indef"
+      },
+      {
+        "s": "En été, [le] soleil se lève très tôt.",
+        "x": [
+          [
+            "un",
+            "soleil 属于自然界独一且双方已知的事物，用定冠词 le，不用不定冠词 un"
+          ],
+          [
+            "la",
+            "soleil 为阳性名词（le soleil），不能用阴性定冠词 la"
+          ],
+          [
+            "des",
+            "soleil 为单数且动词 se lève 为单数，不能用复数 des"
+          ]
+        ],
+        "z": "夏天太阳升起得很早。",
+        "y": "双方已知或独一无二的事物（le soleil）使用定冠词。",
+        "g": "def-vs-indef"
+      },
+      {
+        "k": "f",
+        "s": "J'ai un chien. {Un} chien s'appelle Max.",
+        "r": [
+          "Le"
+        ],
+        "z": "我有一条狗。这条狗叫马克斯。",
+        "y": "前句已初次提到 un chien，再提同一条狗须改用定冠词 Le。",
+        "g": "def-vs-indef"
+      },
+      {
+        "k": "f",
+        "s": "{Le arbre} du jardin est très vieux.",
+        "r": [
+          "L'arbre"
+        ],
+        "z": "花园里的树很老了。",
+        "y": "arbre 以元音开头，定冠词 le 必须省音为 L'arbre，且撇号后不留空格。",
+        "g": "elision-liaison"
+      },
+      {
+        "s": "Il a planté [un] arbre dans son jardin.",
+        "x": [
+          [
+            "un'",
+            "不定冠词 un 在元音前从不省音，法语中没有 un' 这种形式"
+          ],
+          [
+            "une",
+            "arbre 为阳性名词（un arbre），不能配阴性不定冠词 une"
+          ],
+          [
+            "des",
+            "arbre 为单数名词，不能配复数不定冠词 des"
+          ]
+        ],
+        "z": "他在自家花园里种了一棵树。",
+        "y": "不定冠词 un、une 在元音或哑音 h 前不省音，直接写 un arbre（读时连诵）。",
+        "g": "elision-liaison"
+      },
+      {
+        "s": "Demain soir, nous dînons chez [une] amie de Claire.",
+        "x": [
+          [
+            "un'",
+            "不定冠词 une 在元音前不省音，没有 un' 这种写法"
+          ],
+          [
+            "un",
+            "amie 为阴性单数名词，须配阴性不定冠词 une"
+          ],
+          [
+            "des",
+            "amie 为单数名词，不能配复数不定冠词 des"
+          ]
+        ],
+        "z": "明晚我们去克莱尔的一位女性朋友家吃晚饭。",
+        "y": "不定冠词 une 不省音，在元音开头的阴性名词前自然连读（une amie [y.na.mi]）。",
+        "g": "elision-liaison"
+      },
+      {
+        "s": "Après le repas, il mange toujours [le] yaourt aux fruits.",
+        "x": [
+          [
+            "l'",
+            "yaourt 属于词首 y 发半元音的外来词，定冠词不省音，写作 le yaourt"
+          ],
+          [
+            "la",
+            "yaourt 为阳性名词（le yaourt），不能用阴性定冠词 la"
+          ],
+          [
+            "les",
+            "yaourt 为单数名词，不能用复数定冠词 les"
+          ]
+        ],
+        "z": "饭后他总会吃那杯水果酸奶。",
+        "y": "le yaourt、le yoga、le yacht 等 y 开头外来词不省音。",
+        "g": "elision-liaison"
+      },
+      {
+        "s": "Nous visitons [l'ancienne] école du village.",
+        "x": [
+          [
+            "la ancienne",
+            "是否省音看紧邻冠词后的词：ancienne 以元音开头，la 必须省音为 l'ancienne"
+          ],
+          [
+            "le ancienne",
+            "école 为阴性且 ancienne 以元音开头，不能写 le ancienne"
+          ],
+          [
+            "les ancienne",
+            "ancienne école 为单数，不能用复数定冠词 les"
+          ]
+        ],
+        "z": "我们在参观村里的旧校舍。",
+        "y": "省音取决于紧跟在冠词后的词：ancienne 以元音开头，因此写作 l'ancienne école。",
+        "g": "elision-liaison"
+      },
+      {
+        "s": "Ce vieux bâtiment en bois est [le] musée maritime de la ville.",
+        "x": [
+          [
+            "la",
+            "词尾只是倾向：musée 虽以 -ée 结尾，但属须单独记的阳性例外，须用 le"
+          ],
+          [
+            "une",
+            "musée 为阳性名词，不能配阴性不定冠词 une"
+          ],
+          [
+            "les",
+            "musée 为单数且主语为单数，不能用复数 les"
+          ]
+        ],
+        "z": "这座古老的木建筑是该市的海事博物馆。",
+        "y": "词尾只能提示高概率倾向，musée 是 -ée 结尾中须单记的阳性例外。",
+        "g": "suffix-tendencies"
+      },
+      {
+        "s": "Quelle bonne nouvelle : c'est [une] surprise magnifique !",
+        "x": [
+          [
+            "un",
+            "-ise 结尾名词（如 surprise）多为阴性，区别于阳性词尾 -isme，须用 une"
+          ],
+          [
+            "le",
+            "surprise 为阴性名词且此处需用不定冠词，不能写 le"
+          ],
+          [
+            "des",
+            "surprise 为单数名词，不能用复数不定冠词 des"
+          ]
+        ],
+        "z": "多好的消息：这真是一个绝妙的惊喜！",
+        "y": "-ise 结尾名词多为阴性（une surprise），注意与多为阳性的 -isme（le tourisme）区分。",
+        "g": "suffix-tendencies"
+      },
+      {
+        "s": "Le train partira [le] onze mai à huit heures.",
+        "x": [
+          [
+            "l'",
+            "数词 onze 前阻断省音，须写 le onze，不能省音为 l'onze"
+          ],
+          [
+            "la",
+            "日期数字前定冠词用阳性 le，不用阴性 la"
+          ],
+          [
+            "les",
+            "指具体某一天日期用单数 le onze，不用复数 les"
+          ]
+        ],
+        "z": "火车将于五月十一日八点出发。",
+        "y": "数词 le onze、le huit 前阻断省音，不写 l'。",
+        "g": "h-aspire"
+      },
+      {
+        "s": "À midi, les enfants mangent [les] haricots verts du potager.",
+        "x": [
+          [
+            "l'",
+            "haricots 为复数且 haricot 以嘘音 h 开头，既不省音也不连诵"
+          ],
+          [
+            "le",
+            "haricots 为复数名词，不能配单数定冠词 le"
+          ],
+          [
+            "la",
+            "haricots 为阳性复数名词，不能配阴性单数 la"
+          ]
+        ],
+        "z": "中午孩子们吃菜园里摘的四季豆。",
+        "y": "haricot 以嘘音 h 开头，复数写作 les haricots，且 les 与 haricots 之间不连诵。",
+        "g": "h-aspire"
+      },
+      {
+        "s": "Dans ce roman, le héros protège [l'héroïne] jusqu'à la fin.",
+        "x": [
+          [
+            "la héroïne",
+            "虽然同族词 le héros 是嘘音 h，但 héroïne 是哑音 h，必须省音为 l'héroïne"
+          ],
+          [
+            "le héroïne",
+            "héroïne 为阴性名词且哑音 h 开头，必须省音写作 l'héroïne"
+          ],
+          [
+            "les héroïne",
+            "héroïne 为单数名词，不能配复数定冠词 les"
+          ]
+        ],
+        "z": "在这部小说里，男主角一直保护着女主角直到最后。",
+        "y": "同族词也可能分属两类：le héros 是嘘音 h 不省音，而 l'héroïne 是哑音 h 须省音。",
+        "g": "h-aspire"
+      },
+      {
+        "k": "f",
+        "s": "{L'héros} du roman refuse de partir.",
+        "r": [
+          "Le héros"
+        ],
+        "z": "小说的主人公拒绝离开。",
+        "y": "héros 以嘘音 h 开头，定冠词不省音，写作 Le héros。",
+        "g": "h-aspire"
+      },
+      {
+        "k": "f",
+        "s": "{Le huitième} chapitre de ce roman est passionnant.",
+        "r": [],
+        "z": "这部小说的第八章扣人心弦。",
+        "y": "由 huit 派生的序数词 huitième 同样阻断省音，写作 Le huitième，原句正确。",
+        "g": "h-aspire"
+      },
+      {
+        "k": "f",
+        "s": "C'est {une} problème difficile à résoudre.",
+        "r": [
+          "un"
+        ],
+        "z": "这是一个很难解决的问题。",
+        "y": "problème 属于希腊源 -ème 结尾阳性名词，不定冠词须用阳性 un。",
+        "g": "exc-e-masc"
+      },
+      {
+        "s": "Pour toute la famille, ce voyage a été [un] grand bonheur.",
+        "x": [
+          [
+            "une",
+            "bonheur 虽以 -eur 结尾，但属高频阳性例外，须配阳性不定冠词 un"
+          ],
+          [
+            "la",
+            "bonheur 为阳性名词且此处需用不定冠词，不能用阴性定冠词 la"
+          ],
+          [
+            "des",
+            "bonheur 为单数抽象名词，不能用复数冠词 des"
+          ]
+        ],
+        "z": "对全家人来说，这次旅行是一份莫大的幸福。",
+        "y": "bonheur、malheur、cœur 为 -eur 结尾的阳性例外，须用 un。",
+        "g": "exc-other-suffixes"
+      },
+      {
+        "s": "Sur la route nationale, [un] camion transporte des fruits.",
+        "x": [
+          [
+            "une",
+            "-tion / -sion 多为阴性，但 camion 为须单独记的阳性名词，须用 un"
+          ],
+          [
+            "la",
+            "camion 为阳性名词，不能配阴性定冠词 la"
+          ],
+          [
+            "des",
+            "camion 为单数且动词 transporte 为单数，不能用复数 des"
+          ]
+        ],
+        "z": "国道上一辆卡车正运送着水果。",
+        "y": "un camion、un avion、un million 均为阳性名词，须单独记忆。",
+        "g": "exc-other-suffixes"
+      },
+      {
+        "k": "f",
+        "s": "{Quelle} bonheur de te revoir !",
+        "r": [
+          "Quel"
+        ],
+        "z": "再见到你真是太幸福了！",
+        "y": "bonheur 是 -eur 结尾的阳性例外，感叹形容词须用阳性单数 Quel。",
+        "g": "exc-other-suffixes"
+      },
+      {
+        "k": "f",
+        "s": "J'ai acheté {une} livre de français pour le cours.",
+        "r": [
+          "un"
+        ],
+        "z": "我为这门课买了一本法语书。",
+        "y": "表示「书」是阳性 un livre，阴性 une livre 表示重量单位「磅」。",
+        "g": "homonym-gender"
+      },
+      {
+        "k": "f",
+        "s": "Je vais {au} poste pour envoyer ce colis.",
+        "r": [
+          "à la"
+        ],
+        "z": "我去邮局寄这个包裹。",
+        "y": "「邮局」是阴性 la poste，应写 à la poste；阳性 le poste 指「职位、岗位」。",
+        "g": "homonym-gender"
+      },
+      {
+        "k": "f",
+        "s": "C'est {un} école très connue.",
+        "r": [
+          "une"
+        ],
+        "z": "这是一所非常知名的学校。",
+        "y": "école 是阴性名词（une école），平时只记 l'école 容易漏掉阴阳性。",
+        "g": "hidden-gender-l"
+      },
+      {
+        "s": "Mon amie Claire est [arrivée] tôt à la réunion.",
+        "x": [
+          [
+            "arrivé",
+            "mon amie 里的 mon 仅防元音碰撞，不改变 amie 的阴性，过去分词须配合写 arrivée"
+          ],
+          [
+            "arrivés",
+            "主语 mon amie Claire 为阴性单数，不能用阳性复数 arrivés"
+          ],
+          [
+            "arrivées",
+            "主语为单数，不能加复数词尾 -s"
+          ]
+        ],
+        "z": "我的女性朋友克莱尔很早就到会场了。",
+        "y": "mon / ton / son 遇元音开头阴性名词只为避免元音碰撞，名词本身仍为阴性，过去分词用 arrivée。",
+        "g": "hidden-gender-l"
+      },
+      {
+        "k": "f",
+        "s": "J'attends le bus depuis {un} heure.",
+        "r": [
+          "une"
+        ],
+        "z": "我等公交车已经一个小时了。",
+        "y": "l'heure 是阴性名词，配不定冠词须写作 une heure。",
+        "g": "hidden-gender-l"
+      },
+      {
+        "s": "Pour cet atelier, [le] bleu reste sa couleur préférée.",
+        "x": [
+          [
+            "la",
+            "用作名词的颜色词在法语中都是阳性（le bleu），不能用阴性 la"
+          ],
+          [
+            "une",
+            "颜色名词为阳性，不能配阴性不定冠词 une"
+          ],
+          [
+            "les",
+            "动词 reste 为单数，不能配复数定冠词 les"
+          ]
+        ],
+        "z": "这次工作坊里，蓝色依然是她最喜欢的颜色。",
+        "y": "星期、月份、季节、语言和颜色用作名词时均为阳性：le bleu。",
+        "g": "gender-by-meaning"
+      },
+      {
+        "s": "Malgré sa finale en -e, [le] Mexique est un pays très vaste.",
+        "x": [
+          [
+            "la",
+            "Mexique 虽以 -e 结尾，却是少数阳性国名例外，须用 le Mexique"
+          ],
+          [
+            "l'",
+            "Mexique 以辅音 M 开头，定冠词不能省音为 l'"
+          ],
+          [
+            "les",
+            "Mexique 为单数国名且动词 est 为单数，不能用复数 les"
+          ]
+        ],
+        "z": "尽管以 -e 结尾，墨西哥却是一个幅员辽阔的国家。",
+        "y": "国名以 -e 结尾多为阴性，但 le Mexique、le Cambodge 等少数国名为阳性例外。",
+        "g": "gender-by-meaning"
+      },
+      {
+        "k": "f",
+        "s": "Nous partons à la campagne pour {le week-end}.",
+        "r": [],
+        "z": "我们去乡下过周末。",
+        "y": "外来词（如 le week-end）在法语中多作阳性，原句正确。",
+        "g": "gender-by-meaning"
+      },
+      {
+        "k": "f",
+        "s": "{La} français est une belle langue.",
+        "r": [
+          "Le"
+        ],
+        "z": "法语是一门优美的语言。",
+        "y": "法语中所有语言名均为阳性，应写作 Le français。",
+        "g": "gender-by-meaning"
+      },
+      {
+        "s": "Cet été, elle part étudier [en] Espagne et son frère va au Japon.",
+        "x": [
+          [
+            "au",
+            "Espagne 为阴性单数国名，表「去某阴性国」用 en，不用阳性介词 au"
+          ],
+          [
+            "à la",
+            "阴性国名表「在 / 去」用 en Espagne，不写 à la Espagne"
+          ],
+          [
+            "aux",
+            "Espagne 为单数国名，不能用复数国名介词 aux"
+          ]
+        ],
+        "z": "今年夏天她去西班牙留学，她哥哥去日本。",
+        "y": "国名阴阳性决定介词：阴性国名 Espagne 用 en，阳性辅音开头国名 Japon 用 au。",
+        "g": "gender-by-meaning"
+      },
+      {
+        "s": "Sur la table du salon, [la] télé est restée allumée.",
+        "x": [
+          [
+            "le",
+            "télé 是阴性词 la télévision 的缩略词，沿用原词阴性 la"
+          ],
+          [
+            "un",
+            "télé 为阴性名词，不能配阳性冠词 un"
+          ],
+          [
+            "les",
+            "动词 est restée 为阴性单数，不能用复数定冠词 les"
+          ]
+        ],
+        "z": "客厅桌上的电视还一直开着。",
+        "y": "缩略词保留原词阴阳性：la télé ← la télévision。",
+        "g": "clipped-word-gender"
+      },
+      {
+        "k": "f",
+        "s": "J'ai pris {un} photo devant le musée.",
+        "r": [
+          "une"
+        ],
+        "z": "我在博物馆前拍了一张照片。",
+        "y": "photo 是 la photographie 的缩略词，沿用原词阴性，须写 une photo。",
+        "g": "clipped-word-gender"
+      },
+      {
+        "k": "f",
+        "s": "Pour cette recherche sur les trains, {la SNCF} collabore avec le CNRS.",
+        "r": [],
+        "z": "在这项列车研究项目中，法国国铁与法国国家科研中心开展合作。",
+        "y": "首字母缩略词 SNCF 的中心词是阴性 Société，因此带阴性定冠词 la，原句正确。",
+        "g": "clipped-word-gender"
+      },
+      {
+        "s": "À l'entrée du magasin, [la boulangère] accueille les clients avec le sourire.",
+        "x": [
+          [
+            "la boulanger",
+            "阴性定冠词 la 后，-er 结尾的人称名词须变阴性 -ère：la boulangère"
+          ],
+          [
+            "le boulangère",
+            "boulangère 为阴性形式，不能搭配阳性定冠词 le"
+          ],
+          [
+            "la boulangere",
+            "-er 变阴性须加抑音符写作 -ère（boulangère），不能漏掉 è"
+          ]
+        ],
+        "z": "在店门口，女面包师微笑着迎接顾客。",
+        "y": "-er 结尾的人称名词阴性变为 -ère：un boulanger → une / la boulangère。",
+        "g": "person-noun-feminine"
+      },
+      {
+        "s": "Dans ce conte célèbre, le roi épouse [une reine] très sage.",
+        "x": [
+          [
+            "une roi",
+            "roi 的阴性是不规则成对词 reine，不能直接写 une roi"
+          ],
+          [
+            "un reine",
+            "reine 为阴性名词，不定冠词须配阴性 une"
+          ],
+          [
+            "une roie",
+            "roi 的阴性不是规则加 -e，而是不规则成对词 une reine"
+          ]
+        ],
+        "z": "在这个著名的童话里，国王娶了一位非常贤明的王后。",
+        "y": "un roi / une reine 属于须成对记忆的不规则人称名词。",
+        "g": "person-noun-feminine"
+      },
+      {
+        "k": "f",
+        "s": "Sa mère est {vendeur} dans cette librairie.",
+        "r": [
+          "vendeuse"
+        ],
+        "z": "她妈妈在这家书店当售货员。",
+        "y": "指女性时，-eur 结尾人称名词须改为阴性 -euse：vendeuse。",
+        "g": "person-noun-feminine"
+      },
+      {
+        "s": "Après le spectacle, le public applaudit [la chanteuse] et l'actrice principale.",
+        "x": [
+          [
+            "la chantrice",
+            "chanteur 由动词 chanter 词干加 -eur 构成，阴性多作 -teuse（chanteuse），不作 chantrice"
+          ],
+          [
+            "la chanteur",
+            "阴性定冠词 la 后须用阴性形式 chanteuse"
+          ],
+          [
+            "le chanteuse",
+            "chanteuse 为阴性名词，定冠词须配阴性 la"
+          ]
+        ],
+        "z": "演出结束后，观众为女歌手和女主角鼓掌。",
+        "y": "-teur 结尾能由同根动词直接加 -eur 得到的词多作 -teuse（chanteuse），其余多作 -trice（actrice）。",
+        "g": "person-noun-feminine"
+      },
+      {
+        "s": "Je te présente Julien : c'est [un] élève très attentif.",
+        "x": [
+          [
+            "une",
+            "Julien 为男性且后接阳性形容词 attentif，通性名词 élève 须配阳性冠词 un"
+          ],
+          [
+            "des",
+            "élève 为单数名词，不能配复数不定冠词 des"
+          ],
+          [
+            "la",
+            "élève 以元音开头且指代男性，既不能不省音也不能用阴性 la"
+          ]
+        ],
+        "z": "我向你介绍朱利安：他是个非常专心的学生。",
+        "y": "élève 是男女同形的通性名词，靠冠词 un / une 区分性别。",
+        "g": "epicene-fixed-gender"
+      },
+      {
+        "s": "Claire a tout vu de sa fenêtre : c'est [un] témoin essentiel pour l'enquête.",
+        "x": [
+          [
+            "une",
+            "témoin 属于固定阳性名词，即便指代女性 Claire，语法上仍保持阳性 un"
+          ],
+          [
+            "la",
+            "témoin 为固定阳性名词且此处介绍身份用不定冠词 un，不能用 la"
+          ],
+          [
+            "des",
+            "témoin 为单数名词，不能配复数不定冠词 des"
+          ]
+        ],
+        "z": "克莱尔从窗户看到了一切：她是这项调查的关键目击者。",
+        "y": "un témoin 属于语法性别固定的人称名词，指女性时依然用阳性冠词 un 和阳性形容词。",
+        "g": "epicene-fixed-gender"
+      },
+      {
+        "k": "f",
+        "s": "Paul est {un personne très sérieux}.",
+        "r": [
+          "une personne très sérieuse"
+        ],
+        "z": "保罗是个非常认真可靠的人。",
+        "y": "personne 语法上固定为阴性，即便指代男性保罗也须配阴性冠词与阴性形容词：une personne très sérieuse。",
+        "g": "epicene-fixed-gender"
+      },
+      {
+        "k": "f",
+        "s": "Au salon du livre, nous avons rencontré {une autrice} québécoise.",
+        "r": [],
+        "z": "在书展上，我们遇到了一位魁北克女作家。",
+        "y": "当代法语广泛使用 une autrice、une professeure 等阴性职业名词，原句正确。",
+        "g": "profession-feminisation"
+      },
+      {
+        "k": "f",
+        "s": "Dans la presse, on lit aussi bien {Madame la ministre} que Madame le ministre.",
+        "r": [],
+        "z": "在媒体报道中，Madame la ministre 和 Madame le ministre 两种写法都常见。",
+        "y": "当代法语里 Madame la ministre 与传统的 Madame le ministre 并存，原句正确。",
+        "g": "profession-feminisation"
+      },
+      {
+        "k": "f",
+        "s": "Dans la cathédrale, {les grandes orgues} résonnent pendant tout le concert.",
+        "r": [],
+        "z": "大教堂里，大管风琴的乐声响彻整场音乐会。",
+        "y": "orgue 单数阳性，在正式书面与文学复数中传统作阴性（les grandes orgues），原句正确。",
+        "g": "double-gender-special"
+      },
+      {
+        "k": "f",
+        "s": "Ces {vieilles gens} sont vraiment très gentils.",
+        "r": [],
+        "z": "这些老人真是非常友善。",
+        "y": "紧靠在 gens 前的阴阳异形形容词用阴性复数（vieilles），后置形容词用阳性复数（gentils），原句正确。",
+        "g": "double-gender-special"
+      },
+      {
+        "k": "f",
+        "s": "Nous avons passé {une belle après-midi} au bord du lac.",
+        "r": [],
+        "z": "我们在湖边度过了一个美好的下午。",
+        "y": "après-midi 在当代法语中阳阴两性皆可（un bel après-midi / une belle après-midi），原句正确。",
+        "g": "double-gender-special"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce village, {tous ces honnêtes gens} se connaissent depuis longtemps.",
+        "r": [],
+        "z": "在这个村子里，这些诚实的人们早就彼此熟识。",
+        "y": "紧邻 gens 的形容词 honnêtes 本身阴阳同形，其前的 tous 随之用阳性复数，原句正确。",
+        "g": "double-gender-special"
+      }
     ]
   }
 }
