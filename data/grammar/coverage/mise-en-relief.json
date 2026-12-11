@@ -661,7 +661,7 @@
         "{k:Ça fait} deux ans {k:que} je ne l'{v:ai pas vu}.",
         "{k:Voilà} un an {k:qu'}il {v:est parti}."
       ],
-      "drills": [{ "s": "Ça fait trois ans que je ne lui ai pas parlé." }],
+      "drills": [{ "s": "Ça fait cinq ans que je n'ai pas revu mon ancien voisin." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "ça fait … que 与否定复合过去时", "status": "unchecked" }],
       "from": ["F-34", "A-08"]
     },
@@ -746,7 +746,7 @@
       "claim": "Ce n'est pas parce que A que B 否定的是「由 A 推出 B」，两处都用直陈式。",
       "cue": "否定的是「由 A 推出 B」",
       "examples": ["{c:Ce n'est pas} {k:parce qu'}il {v:fait} froid {c:qu'}il {v:faut} annuler la marche."],
-      "drills": [{ "s": "Ce n'est pas parce que ce quartier est calme qu'il manque de commerces." }],
+      "drills": [{ "s": "Ce n'est pas parce que ce quartier est calme que les commerces y manquent." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce n'est pas parce que … que 否定因果推论", "status": "unchecked" }],
       "from": ["F-39", "A-07"]
     },
@@ -901,7 +901,7 @@
       "claim": "Ce n'est que + 时间 + que 表示「直到……才」，读到能认。",
       "cue": "直到……才",
       "examples": ["{c:Ce n'est qu'}en avril {c:que} les résultats {v:ont paru}."],
-      "drills": [{ "s": "Ce n'est qu'en fin de soirée que l'accord a été signé." }],
+      "drills": [{ "s": "Ce n'est que tard dans la soirée que l'accord a été signé." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce n'est que … que 限制强调", "status": "unchecked" }],
       "from": ["O-01"]
     },

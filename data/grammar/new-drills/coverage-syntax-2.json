@@ -230,14 +230,14 @@
         "g": "mr-dislocation"
       },
       {
-        "s": "Ça fait trois ans que je ne lui [ai pas parlé].",
-        "z": "我已经三年没跟他说过话了。",
+        "s": "Ça fait cinq ans que je [n'ai pas revu] mon ancien voisin.",
+        "z": "我已经五年没再见过我的老邻居了。",
         "x": [
-          ["parle pas", "表示从上次以来一直未发生（否定持续至今），须用复合过去时 ai pas parlé，不用现在时"],
-          ["parlerai pas", "说的是三年来一直未联系，不能用简单将来时"],
-          ["parlais pas", "未完成过去时搭配过去参照点 ça faisait，现在参照点 ça fait 须用复合过去时"]
+          ["ne revois pas", "表示从上次以来一直未发生（否定持续至今），须用复合过去时 n'ai pas revu，不用现在时"],
+          ["ne reverrai pas", "说的是五年来一直未见面，不能用简单将来时"],
+          ["ne revoyais pas", "未完成过去时搭配过去参照点 ça faisait，现在参照点 ça fait 须用复合过去时"]
         ],
-        "y": "ça fait + 时长 + que 搭配否定表「多久没做某事」，用复合过去时 → ai pas parlé",
+        "y": "ça fait + 时长 + que 搭配否定表「多久没做某事」，用复合过去时 → n'ai pas revu",
         "g": "mr-voila-duree"
       },
       {
@@ -279,14 +279,14 @@
         "g": "mr-topic-cest-ce"
       },
       {
-        "s": "Ce n'est pas parce que ce quartier est calme [qu'il] manque de commerces.",
-        "z": "不能因为这个街区安静，就说它缺少商铺。",
+        "s": "Ce n'est pas parce que ce quartier est calme [que] les commerces y manquent.",
+        "z": "不能因为这个街区安静，就说那里缺少商铺。",
         "x": [
-          ["qui", "Ce n'est pas parce que A que B 的后半句由 que（元音前作 qu'）引出，不用 qui"],
+          ["qui", "Ce n'est pas parce que A que B 的后半句已有主语 les commerces，固定由 que 引出，不用 qui"],
           ["dont", "该否定推论框架后半句固定用 que，不用 dont"],
           ["pourquoi", "不能把 pourquoi 放进 Ce n'est pas parce que … que 结构中"]
         ],
-        "y": "Ce n'est pas parce que A que B 否定由 A 推出 B，后半句由 que（在 il 前省作 qu'）引出，两处用直陈式",
+        "y": "Ce n'est pas parce que A que B 否定由 A 推出 B，后半句由 que 引出，两处均用直陈式",
         "g": "mr-cest-parce-que"
       },
       {
@@ -402,14 +402,14 @@
         "g": "mr-cest-clause-adv"
       },
       {
-        "s": "[Ce n'est qu']en fin de soirée que l'accord a été signé.",
+        "s": "[Ce n'est que] tard dans la soirée que l'accord a été signé.",
         "z": "直到深夜，协议才签署下来。",
         "x": [
-          ["Ce n'est pas qu'", "表示「直到……才」用限制强调框架 Ce n'est que … que，不用 Ce n'est pas que"],
-          ["Ce n'est qui", "时间状语 en fin de soirée 前须用 Ce n'est qu'，不能用 qui"],
-          ["Il n'est qu'", "强调「直到……才」的分裂句用 Ce n'est que … que，不用 Il n'est que"]
+          ["Ce n'est pas que", "表示「直到……才」用限制强调框架 Ce n'est que … que，不用 Ce n'est pas que"],
+          ["Ce n'est qui", "时间状语 tard dans la soirée 前须用 Ce n'est que，不能用 qui"],
+          ["Il n'est que", "强调「直到……才」的分裂句用 Ce n'est que … que，不用 Il n'est que"]
         ],
-        "y": "Ce n'est que + 时间 + que 表示「直到……才」，读到能认 → Ce n'est qu'",
+        "y": "Ce n'est que + 时间 + que 表示「直到……才」，读到能认 → Ce n'est que",
         "g": "mr-cest-clause-adv"
       },
       {
@@ -499,8 +499,8 @@
         "g": "nom-adj-suffixes"
       },
       {
-        "s": "Il a répondu rapidement. → [Sa réponse] rapide a débloqué la situation.",
-        "z": "他迅速作出了回复。→ 他的迅速回复打开了局面。",
+        "s": "Il a répondu sans délai. → [Sa réponse] a débloqué la situation.",
+        "z": "他毫不拖延地作出了回复。→ 他的回复打开了局面。",
         "x": [
           ["La réponse de lui", "人称代词主语名词化须改用主有词，不说 la réponse de lui"],
           ["Son réponse", "réponse 是辅音开头的阴性单数名词，主有词随名词变阴性用 Sa"],
@@ -714,14 +714,14 @@
         "g": "nom-indirect-question"
       },
       {
-        "s": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent [le montant] de ce chantier.",
+        "s": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent [le montant de] ce chantier.",
         "z": "居民们询问这项工程花费多少。→ 居民们询问这项工程的费用金额。",
         "x": [
-          ["la raison", "la raison 对应原因 pourquoi，询问金额 combien 须用 le montant 或 le coût"],
-          ["la manière", "la manière 对应方式 comment，不对应金额 combien"],
-          ["combien de", "名词化后用名词 le montant 替代疑问词 combien，不写 combien de"]
+          ["la raison de", "la raison de 对应原因 pourquoi，询问金额 combien 须用 le montant de"],
+          ["la manière de", "la manière de 对应方式 comment，不对应金额 combien"],
+          ["combien de", "名词化后用名词短语 le montant de 替代疑问词 combien，不写 combien de ce chantier"]
         ],
-        "y": "间接问句中 combien（金额）压缩为 le montant de + 名词短语 → le montant",
+        "y": "间接问句中 combien（金额）压缩为 le montant de + 名词短语 → le montant de",
         "g": "nom-indirect-question"
       },
       {
@@ -863,8 +863,8 @@
         "g": "imp-il-est-adj-de"
       },
       {
-        "s": "Pour finir cette maquette, il [me faut] encore deux heures de calme.",
-        "z": "完成这份样稿，我还需要两小时的安静时间。",
+        "s": "Pour finir cette maquette, il [me faut] deux heures de calme.",
+        "z": "完成这份样稿，我需要两小时的安静时间。",
         "x": [
           ["m'est faut", "falloir 的现在时是 il faut，不加助动词 est"],
           ["me faut de", "il me faut 直接接名词短语 deux heures，不加额外介词 de"],
@@ -882,21 +882,21 @@
         "g": "imp-faut-vaut-suffit"
       },
       {
-        "s": "L'entrée est gratuite : [il n'est pas nécessaire] d'acheter un billet.",
+        "s": "L'entrée est gratuite : [il n'est pas nécessaire d'acheter] un billet.",
         "z": "入场免费：不必买票。",
         "x": [
-          ["il ne faut pas", "il ne faut pas 表示「禁止、不准」，而「免费所以不必买票」须用 il n'est pas nécessaire de"],
-          ["il ne suffit pas", "il ne suffit pas de 表示「仅仅……还不够」，与「不必」意思不同"],
-          ["il ne vaut pas mieux", "表示「不必」不用 il ne vaut pas mieux，须用 il n'est pas nécessaire de"]
+          ["il ne faut pas acheter", "il ne faut pas 表示「禁止、不准」，而「免费所以不必买票」须用 il n'est pas nécessaire de"],
+          ["il ne suffit pas d'acheter", "il ne suffit pas de 表示「仅仅……还不够」，与「不必」意思不同"],
+          ["il ne vaut pas mieux acheter", "表示「不必」不用 il ne vaut pas mieux，须用 il n'est pas nécessaire de"]
         ],
-        "y": "il ne faut pas 表禁止，表「不必、无需」用 il n'est pas nécessaire de → il n'est pas nécessaire",
+        "y": "il ne faut pas 表禁止，表「不必、无需」用 il n'est pas nécessaire de → il n'est pas nécessaire d'acheter",
         "g": "imp-faut-vaut-suffit"
       },
       {
         "s": "Vu la météo annoncée, il [vaudrait] mieux reporter la randonnée à dimanche.",
         "z": "看天气预报，最好把徒步改到周日。",
         "x": [
-          ["vaut mieux", "句子后面已有 mieux，不能重复写成 vaut mieux mieux"],
+          ["valerait", "valoir 的条件式词干是不规则的 vaudr-（vaudrait），不是规则化的 valerait"],
           ["faudrait", "falloir 不能和 mieux 搭配构成「最好」，须用 valoir 的条件式 vaudrait"],
           ["suffirait", "suffire 后接 de 且不与 mieux 搭配"]
         ],
@@ -1417,7 +1417,7 @@
       {
         "k": "t",
         "s": "Ce gâteau ? Je [l'ai vu le] préparer de mes propres yeux.",
-        "a": [],
+        "a": ["l'ai vue le"],
         "h": "施事直宾 l' + ai vu + 直宾 le（voir，复合过去时）",
         "z": "这个蛋糕？我亲眼看见他做的。",
         "y": "宾语代词 le 留在不定式 préparer 前时，感官动词的施事须用直宾 l'，不可套用 faire 的规则 → l'ai vu le",
