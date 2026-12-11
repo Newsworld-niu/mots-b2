@@ -1452,6 +1452,670 @@
         "y": "Ainsi soit-il、Vive… !、Soit ! 等属于独立句中的虚拟式固定套语，原句正确。",
         "g": "subj-independent"
       }
+    ],
+    "plus-que-parfait": [
+      {
+        "k": "f",
+        "s": "Je ne savais pas qu'il {a déjà vendu} sa maison.",
+        "r": ["avait déjà vendu"],
+        "h": "按规范书面语判断：划线部分对吗？有错就改正",
+        "z": "我当时不知道他已经把房子卖了。",
+        "y": "规范书面语与考试要求过去主句后的先时动作把助动词变为未完成过去时（avait déjà vendu），口语里也听得到保留复合过去时的说法。",
+        "g": "pqp-formation"
+      },
+      {
+        "k": "c",
+        "s": "Avant ce voyage, Paul n'[avait jamais été] en Bretagne et n'avait eu aucune occasion d'y aller.",
+        "x": ["était jamais été", "a jamais été", "avait jamais eu"],
+        "h": "être（愈过去时）",
+        "z": "在这次旅行之前，保罗从未去过布列塔尼，也没机会去。",
+        "y": "être 的愈过去时用 avoir 的未完成过去时加 été → avait jamais été。",
+        "e": {
+          "était jamais été": "être 自身作实义动词时助动词用 avoir，不用 être",
+          "a jamais été": "复合过去时；Avant ce voyage 标明在过去参照点之前，要用愈过去时",
+          "avait jamais eu": "动词用成了 avoir，这里表示「去过/在某地」要用 être 的分词 été"
+        },
+        "g": "pqp-formation"
+      },
+      {
+        "k": "t",
+        "s": "Avant de déménager, nous [avions eu] plusieurs chats dans cette maison.",
+        "a": ["avions eu"],
+        "h": "avoir（愈过去时）",
+        "z": "搬家之前，我们在这栋房子里养过好几只猫。",
+        "y": "avoir 自身的愈过去时为 avoir 的未完成过去时加过去分词 eu → avions eu。",
+        "g": "pqp-formation"
+      },
+      {
+        "k": "f",
+        "s": "Avant l'ouverture du magasin, nous {avions préparé} toutes les vitrines.",
+        "r": [],
+        "z": "商店开业前，我们就布置好了所有橱窗。",
+        "y": "过去参照点之前完成，助动词用未完成过去时 avions + 过去分词 préparé，原句正确。",
+        "g": "pqp-formation"
+      },
+      {
+        "k": "c",
+        "s": "À notre arrivée, la route [avait été fermée] à cause de la neige.",
+        "x": ["était été fermée", "avait fermé", "a été fermée"],
+        "h": "fermer（愈过去时被动）",
+        "z": "我们到达时，这条路因下雪早已封闭。",
+        "y": "愈过去时被动由 avait été 加与阴性主语 la route 配合的过去分词 fermée 构成。",
+        "e": {
+          "était été fermée": "être 的助动词用 avoir（avait été），不用 être",
+          "avait fermé": "主动语态；道路是「被封闭」，需用被动 avait été fermée",
+          "a été fermée": "复合过去时被动；À notre arrivée 标明在过去到达前就已封闭，需用愈过去时"
+        },
+        "g": "pqp-formation"
+      },
+      {
+        "k": "f",
+        "s": "Avant le procès, la lettre {avait été envoyée} au juge.",
+        "r": [],
+        "z": "开庭之前，这封信就已经寄给法官了。",
+        "y": "愈过去时被动用 avait été 加与阴性主语 la lettre 配合的分词 envoyée，原句正确。",
+        "g": "pqp-formation"
+      },
+      {
+        "k": "f",
+        "s": "Quand la police est arrivée, le voleur {est déjà parti}.",
+        "r": ["était déjà parti"],
+        "z": "警察赶到时，小偷已经溜走了。",
+        "y": "小偷离开发生在警察到达之前，从过去参照点回看更早完成的动作要用愈过去时 était déjà parti。",
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "Hier matin, j'ai ouvert la fenêtre puis j'[ai préparé] mon café.",
+        "x": ["avais préparé", "préparais", "préparerai"],
+        "h": "按时间先后依次叙述两件事（préparer）",
+        "z": "昨天早上，我打开窗户，接着泡了咖啡。",
+        "y": "puis 按时间顺序依次推进两件过去完成的动作，连用复合过去时 ai préparé。",
+        "e": {
+          "avais préparé": "愈过去时表示更早完成，与 puis 引出的后续动作方向相反",
+          "préparais": "未完成过去时表背景或持续，这里是有界限的连续动作",
+          "préparerai": "将来时与 Hier matin 冲突"
+        },
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "Hier, j'ai revu Marc. Il [avait quitté] son poste deux mois auparavant.",
+        "x": ["a quitté", "quittait", "quittera"],
+        "h": "quitter（早于上文的过去重逢）",
+        "z": "昨天我又见到了马克。他在那两个月前就已经离职了。",
+        "y": "上文 Hier, j'ai revu Marc 提供过去参照点，deux mois auparavant 指向更早完成 → avait quitté。",
+        "e": {
+          "a quitté": "复合过去时无法体现早于上文「昨天重逢」的先时层次",
+          "quittait": "未完成过去时表进行中，不配已完成的时间定位 deux mois auparavant",
+          "quittera": "将来时与过去语境冲突"
+        },
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "f",
+        "s": "Tu veux goûter ? Merci, j'{ai déjà mangé} ce midi.",
+        "r": [],
+        "h": "没有更晚的过去参照点，划线部分对吗？有错就改正",
+        "z": "你要尝点吗？谢谢，我中午已经吃过了。",
+        "y": "déjà 并不单独决定用愈过去时；这里以现在为参照点，用复合过去时 ai déjà mangé，原句正确。",
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "Quand le conférencier est entré, le public s'[est levé] aussitôt pour l'applaudir.",
+        "x": ["était levé", "levait", "lèvera"],
+        "h": "先进入，紧接着起立（se lever）",
+        "z": "演讲者一走进来，观众立刻起身鼓掌。",
+        "y": "aussitôt 标明「起立」发生在「进入」之后而非之前，两件事紧接推进用复合过去时 s'est levé。",
+        "e": {
+          "était levé": "愈过去时会变成「演讲者进来前观众早已站着」，与 aussitôt 矛盾",
+          "levait": "未完成过去时不表达紧接完成的瞬间动作，且漏了自反代词的正确配位",
+          "lèvera": "将来时与过去从句 est entré 冲突"
+        },
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "t",
+        "s": "Avant ce voyage en Islande, je n'[avais jamais vu] d'aurore boréale.",
+        "a": ["avais jamais vu"],
+        "h": "voir（与 jamais 连用，表此前从未见过）",
+        "z": "去冰岛旅行之前，我从未见过极光。",
+        "y": "在过去某个时间点之前从未有过的经历用否定愈过去时 → avais jamais vu。",
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "Quand nous sommes arrivés à midi, le premier train [était parti] depuis deux heures, tandis que le second venait de quitter le quai.",
+        "x": ["venait de partir", "est parti", "partait"],
+        "h": "partir（两个小时前就已开走）",
+        "z": "我们中午到达时，第一班火车早已开走两小时了，而第二班才刚驶离站台。",
+        "y": "depuis deux heures 标明比到达早得多，用愈过去时 était parti，与后半句刚发生的 venait de 形成对照。",
+        "e": {
+          "venait de partir": "近过去时表示「刚刚开走」，与 depuis deux heures 冲突",
+          "est parti": "复合过去时不能从过去到达点回看更早已离开的状态",
+          "partait": "未完成过去时表示当时正在出发，不符合早已离开两小时的语境"
+        },
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "Quand Sophie m'a écrit en mai, nous ne nous [étions pas vus] depuis quatre ans.",
+        "x": ["sommes pas vus", "serons pas vus", "serions pas vus"],
+        "h": "se voir（到五月写信前整整四年一直没见面）",
+        "z": "索菲五月给我写信时，我们已经四年没见了。",
+        "y": "到过去参照点（五月写信）为止一直未发生的状态，用否定愈过去时加 depuis → étions pas vus。",
+        "e": {
+          "sommes pas vus": "复合过去时以现在为参照点，不合过去参照点 m'a écrit",
+          "serons pas vus": "先将来时指向将来，与过去时间点冲突",
+          "serions pas vus": "条件式过去时表假设，这里叙述过去事实"
+        },
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "f",
+        "s": "C'était la première fois que Claire {avait visité} cette vallée isolée.",
+        "r": [],
+        "h": "判断划线时态是否合语法（读到能认）；有错就改正",
+        "z": "那是克莱尔第一次游览这座偏僻的山谷。",
+        "y": "C'était la première fois que 后常用未完成过去时，也见愈过去时，原句正确。",
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "C'était la première fois que nous [découvrions] cette ville de nuit.",
+        "x": ["découvrons", "découvrirons", "découvririons"],
+        "h": "选合语法且符合过去语境的时态（découvrir）",
+        "z": "那是我们第一次在夜里探索这座城市。",
+        "y": "C'était la première fois que 引导过去语境，常用未完成过去时 découvrions。",
+        "e": {
+          "découvrons": "现在时不配过去主句 C'était",
+          "découvrirons": "将来时不配过去主句 C'était",
+          "découvririons": "条件式现在时表示假设，不表已发生的初次体验"
+        },
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "c",
+        "s": "Avant l'orage, Lucas [avait rentré] tous les vélos dans le garage.",
+        "x": ["était rentré", "a rentré", "avait rentrés"],
+        "h": "rentrer（带直接宾语 tous les vélos）",
+        "z": "暴风雨来临前，卢卡斯就把所有自行车搬进了车库。",
+        "y": "rentrer 带直接宾语 tous les vélos 时助动词改用 avoir，直宾在后不配合 → avait rentré。",
+        "e": {
+          "était rentré": "带直接宾语的 rentrer 改用 avoir 作助动词，不用 être",
+          "a rentré": "复合过去时；Avant l'orage 标明先于过去暴风雨完成，用愈过去时",
+          "avait rentrés": "直接宾语 tous les vélos 在动词之后，用 avoir 时过去分词不配合"
+        },
+        "g": "pqp-etre-pronom"
+      },
+      {
+        "k": "f",
+        "s": "Quand tu as appelé, j'{avais déjà sorti}.",
+        "r": ["étais déjà sorti", "étais déjà sortie"],
+        "z": "你打电话的时候，我已经出门了。",
+        "y": "sortir 不带直接宾语时用 être 作助动词，愈过去时改用 étais déjà sorti(e)。",
+        "g": "pqp-etre-pronom"
+      },
+      {
+        "k": "f",
+        "s": "Marie {était déjà parti} quand nous sommes arrivés.",
+        "r": ["était déjà partie"],
+        "z": "我们到达时，玛丽已经走了。",
+        "y": "partir 用 être 作助动词，过去分词要与阴性单数主语 Marie 配合写成 était déjà partie。",
+        "g": "pqp-etre-pronom"
+      },
+      {
+        "k": "c",
+        "s": "Avant la réunion, les deux directrices s'[étaient téléphoné] pour accorder leurs positions.",
+        "x": ["étaient téléphonées", "avaient téléphoné", "sont téléphoné"],
+        "h": "se téléphoner（愈过去时）",
+        "z": "开会前，两位女主任已经通过电话协调好立场。",
+        "y": "se téléphoner 用 être，但 téléphoner à qqn 中 se 为间接宾语，过去分词不配合 → étaient téléphoné。",
+        "e": {
+          "étaient téléphonées": "se 在此是间接宾语（téléphoner à qqn），不与主语配合",
+          "avaient téléphoné": "代词式动词用 être 作助动词，不用 avoir",
+          "sont téléphoné": "复合过去时；Avant la réunion 标明早于过去会议，用愈过去时"
+        },
+        "g": "pqp-etre-pronom"
+      },
+      {
+        "k": "f",
+        "s": "Avant de se quitter, elles s'{étaient parlé} longuement.",
+        "r": [],
+        "z": "道别之前，她们长谈了许久。",
+        "y": "se parler 中 se 是间接宾语（parler à qqn），过去分词不配合，原句正确。",
+        "g": "pqp-etre-pronom"
+      },
+      {
+        "k": "f",
+        "s": "Si tu m'{as prévenu} hier, je serais venu t'aider.",
+        "r": ["avais prévenu"],
+        "z": "要是你昨天通知了我，我就会来帮你的。",
+        "y": "主句是条件式过去时 serais venu，表示与过去事实相反的条件，si 从句要用愈过去时 avais prévenu。",
+        "g": "si-pqp"
+      },
+      {
+        "k": "c",
+        "s": "Si nous [avions acheté] cet appartement en 2015, nous l'aurions revendu deux fois plus cher l'an dernier.",
+        "x": ["achetions", "aurions acheté", "avons acheté"],
+        "h": "acheter（过去反事实，结果也在过去）",
+        "z": "要是我们 2015 年买了这套公寓，去年就能以两倍价钱转手了。",
+        "y": "条件和结果都在过去（en 2015 / l'an dernier），si 后用愈过去时 avions acheté，区别于现在反事实的未完成过去时。",
+        "e": {
+          "achetions": "未完成过去时配条件式现在时表示现在/将来假设，不合过去时间锚 en 2015",
+          "aurions acheté": "条件 si 从句中不用条件式",
+          "avons acheté": "复合过去时不用于与过去事实相反的假设"
+        },
+        "g": "si-pqp"
+      },
+      {
+        "k": "c",
+        "s": "Même si tu m'[avais appelé] hier soir, je n'aurais pas pu répondre.",
+        "x": ["aurais appelé", "as appelé", "appellerais"],
+        "h": "appeler（过去反事实让步）",
+        "z": "即使你昨晚打给我，我也接不了。",
+        "y": "même si 引出过去反事实让步时同样用愈过去时 avais appelé 配主句条件式过去时。",
+        "e": {
+          "aurais appelé": "même si 引导条件让步时同样不用条件式",
+          "as appelé": "复合过去时不配条件式过去时表过去反事实让步",
+          "appellerais": "条件式现在时不用于 même si 从句"
+        },
+        "g": "si-pqp"
+      },
+      {
+        "k": "f",
+        "s": "Même si elle {était arrivée} à l'heure, la salle aurait déjà été pleine.",
+        "r": [],
+        "z": "即使她当时准点到了，大厅也早就坐满了。",
+        "y": "même si + 愈过去时 était arrivée 配主句条件式过去时，原句正确。",
+        "g": "si-pqp"
+      },
+      {
+        "k": "f",
+        "s": "Elle m'a dit qu'elle {a perdu} ses clés la veille.",
+        "r": ["avait perdu"],
+        "h": "按规范书面语判断：划线部分对吗？有错就改正",
+        "z": "她跟我说她前一天把钥匙弄丢了。",
+        "y": "规范书面语与考试要求过去时转述动词后的复合过去时退格为愈过去时 avait perdu，口语里也听得到保留复合过去时的说法。",
+        "g": "pqp-indirect"
+      },
+      {
+        "k": "c",
+        "s": "Mon collègue me dit qu'il [a déjà envoyé] le rapport ce matin.",
+        "x": ["avait déjà envoyé", "aurait déjà envoyé", "envoyait déjà"],
+        "h": "envoyer（转述动词 dit 是现在时）",
+        "z": "我的同事跟我说他今天早上已经把报告发了。",
+        "y": "转述动词 dit 为现在时，间接引语不退格，保留复合过去时 a déjà envoyé。",
+        "e": {
+          "avait déjà envoyé": "转述动词是现在时，没有更早的过去参照点，不退成愈过去时",
+          "aurait déjà envoyé": "条件式过去时表假设或未证实，这里陈述同事已发出的事实",
+          "envoyait déjà": "未完成过去时不表达今早已完成的动作"
+        },
+        "g": "pqp-indirect"
+      },
+      {
+        "k": "f",
+        "s": "Léa m'explique qu'elle {a pris} le train de huit heures.",
+        "r": [],
+        "z": "莱娅向我解释说她坐了八点的火车。",
+        "y": "转述动词 explique 为现在时，从句不退格，保留复合过去时 a pris，原句正确。",
+        "g": "pqp-indirect"
+      },
+      {
+        "k": "c",
+        "s": "Paul a dit mardi : « J'ai fini hier. » En discours indirect : Paul a dit qu'il avait fini [la veille].",
+        "x": ["le lendemain", "ce matin", "la semaine prochaine"],
+        "h": "辨认时间词的转述对应",
+        "z": "保罗周二说：「我昨天完成了。」转成间接引语：保罗说他前一天完成了。",
+        "y": "过去时转述时，时间词 hier 同步转换为 la veille（前一天）。",
+        "e": {
+          "le lendemain": "le lendemain 对应 demain（第二天），不是 hier",
+          "ce matin": "ce matin 指今天早上，不对应昨天",
+          "la semaine prochaine": "指向将来，与过去转述的 hier 方向相反"
+        },
+        "g": "pqp-indirect"
+      },
+      {
+        "k": "c",
+        "s": "Elle m'a rappelé qu'elle [avait déjà visité] Rome avant notre rencontre.",
+        "x": ["visite déjà", "visitera déjà", "visiterait déjà"],
+        "h": "辨认原话已是愈过去时的转述时态（visiter）",
+        "z": "她提醒我，在我们认识之前她就已经去过罗马了。",
+        "y": "原话本身已是愈过去时，过去时转述后保持愈过去时 avait déjà visité 不再变。",
+        "e": {
+          "visite déjà": "现在时不合过去转述和 avant notre rencontre",
+          "visitera déjà": "简单将来时指向将来，与过去语境冲突",
+          "visiterait déjà": "条件式现在时表示过去中的将来或假设，不表先时经历"
+        },
+        "g": "pqp-indirect"
+      },
+      {
+        "k": "c",
+        "s": "Les étudiantes [avaient préparé] un exposé très complet pour le séminaire.",
+        "x": ["avaient préparées", "étaient préparées", "ont préparé"],
+        "h": "préparer（直宾在动词后，愈过去时）",
+        "z": "女学生们为研讨会早就准备好了非常详尽的报告。",
+        "y": "préparer 用 avoir，直接宾语 un exposé 位于动词之后，过去分词不与主语配合 → avaient préparé。",
+        "e": {
+          "avaient préparées": "用 avoir 且无前置直接宾语时，过去分词不与阴性复数主语配合",
+          "étaient préparées": "带直接宾语 un exposé 时用主动语态 avoir，不用 être",
+          "ont préparé": "这里要求愈过去时，助动词要用未完成过去时 avaient"
+        },
+        "g": "pqp-avoir-agree"
+      },
+      {
+        "k": "f",
+        "s": "Les filles avaient {mangées} avant notre arrivée.",
+        "r": ["mangé"],
+        "z": "女孩们在我们到达之前就已经吃过了。",
+        "y": "manger 用 avoir 且没有前置直接宾语，过去分词不与主语配合，应写 mangé。",
+        "g": "pqp-avoir-agree"
+      },
+      {
+        "k": "f",
+        "s": "Il a publié les photos qu'il avait {pris} en Bretagne.",
+        "r": ["prises"],
+        "z": "他发表了自己在布列塔尼拍的照片。",
+        "y": "关系代词 qu' 指代前置阴性复数直宾 les photos，过去分词要配合写成 prises。",
+        "g": "pqp-avoir-agree"
+      },
+      {
+        "k": "f",
+        "s": "Des romans policiers, mon frère en {avait lu} plus de vingt cet été-là.",
+        "r": [],
+        "h": "判断划线部分是否合标准写法（读到能认）；有错就改正",
+        "z": "侦探小说，我哥那个夏天读过二十多本。",
+        "y": "代词 en 作前置宾语原则上不引起过去分词配合，写 avait lu，原句正确。",
+        "g": "pqp-avoir-agree"
+      },
+      {
+        "k": "t",
+        "s": "À vingt ans, il n'[avait rien oublié] de son enfance.",
+        "a": ["avait rien oublié"],
+        "h": "oublier（配否定词 rien，愈过去时）",
+        "z": "二十岁时，他童年的一切都还没忘。",
+        "y": "否定词 ne … rien 框住助动词，rien 放在助动词与过去分词之间 → avait rien oublié。",
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "Avant ce voyage, je n'{avais vu jamais} la mer.",
+        "r": ["avais jamais vu"],
+        "z": "这次旅行之前，我从未见过大海。",
+        "y": "ne … jamais 框住助动词，jamais 放在助动词与过去分词之间 → avais jamais vu。",
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "c",
+        "s": "En sortant du bureau tard le soir, je n'[avais croisé personne] dans l'escalier.",
+        "x": ["avais personne croisé", "ai personne croisé", "avais pas croisé personne"],
+        "h": "croiser + personne（愈过去时）",
+        "z": "深夜离开办公室时，我在楼梯里一个人都没碰见。",
+        "y": "否定代词 personne 放在过去分词之后，不与 pas 连用 → avais croisé personne。",
+        "e": {
+          "avais personne croisé": "personne 不像 jamais / rien 夹在中间，而是放在过去分词之后",
+          "ai personne croisé": "既错用了复合过去时助动词，也错放了 personne 的位置",
+          "avais pas croisé personne": "ne … personne 本身已表否定，不能再加 pas"
+        },
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "Avant l'annonce, elle n'{avait prévenu personne} de son départ.",
+        "r": [],
+        "z": "在宣布之前，她没有把离开的事告诉任何人。",
+        "y": "personne 位于过去分词 prévenu 之后，助动词用未完成过去时 avait，原句正确。",
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "c",
+        "s": "Cette lettre, je [l'avais déjà lue] avant la réunion.",
+        "x": ["avais déjà la lue", "avais la déjà lue", "l'avais déjà lu"],
+        "h": "lire（直宾代词 l' + déjà，愈过去时）",
+        "z": "这封信，我在开会前就已经读过了。",
+        "y": "直宾代词 l' 放在助动词 avais 前，déjà 夹在中间，且与阴性前置直宾 cette lettre 配合写 lue。",
+        "e": {
+          "avais déjà la lue": "宾语代词必须放在助动词之前，不能放在过去分词前",
+          "avais la déjà lue": "宾语代词应位于助动词 avais 之前，而不是后面",
+          "l'avais déjà lu": "前置直宾 l' 指代阴性单数 cette lettre，过去分词要配合写 lue"
+        },
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "Ces documents, nous {les avions déjà classés} hier matin.",
+        "r": [],
+        "z": "这些文件，我们昨天早上就已经归档了。",
+        "y": "宾语代词 les 在助动词 avions 前，déjà 夹在中间，过去分词与阳性复数 les 配合，原句正确。",
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "c",
+        "s": "Si nous [avions pris] le premier vol, nous serions déjà à la maison maintenant.",
+        "x": ["aurions pris", "prenions", "avons pris"],
+        "h": "prendre（过去条件 → 现在结果）",
+        "z": "要是我们坐了第一班飞机，现在早就到家了。",
+        "y": "过去未发生的条件带来现在的结果（serions ... maintenant），si 后用愈过去时 avions pris。",
+        "e": {
+          "aurions pris": "条件 si 从句不用条件式",
+          "prenions": "未完成过去时表示现在的假设条件，不是过去已错过的航班",
+          "avons pris": "复合过去时不用于反事实假设"
+        },
+        "g": "pqp-mixed-regret"
+      },
+      {
+        "k": "t",
+        "s": "Si tu [avais accepté] ce poste il y a deux ans, tu habiterais à Lyon aujourd'hui.",
+        "a": ["avais accepté"],
+        "h": "accepter（混合假设：过去条件，现在结果）",
+        "z": "要是你两年前接受了这个职位，今天就会住在里昂了。",
+        "y": "il y a deux ans 标明过去条件，主句 habiterais ... aujourd'hui 是现在结果 → si 后用愈过去时 avais accepté。",
+        "g": "pqp-mixed-regret"
+      },
+      {
+        "k": "c",
+        "s": "Si j'avais suivi des cours de piano enfant, j'[en jouerais] encore aujourd'hui.",
+        "x": ["en aurais joué", "en joue", "en jouais"],
+        "h": "jouer（过去条件，后果延续到现在）",
+        "z": "要是我小时候学过钢琴，今天还会继续弹。",
+        "y": "后果落在今天（encore aujourd'hui），主句选用条件式现在时 en jouerais 而非条件式过去时。",
+        "e": {
+          "en aurais joué": "条件式过去时表示落在过去的结果，与 encore aujourd'hui 不符",
+          "en joue": "直陈式现在时把假设写成了既成事实",
+          "en jouais": "未完成过去时不用于主句表达反事实假设结果"
+        },
+        "g": "pqp-mixed-regret"
+      },
+      {
+        "k": "f",
+        "s": "Si elle {avait gardé} son ancien billet, elle pourrait demander un remboursement aujourd'hui.",
+        "r": [],
+        "z": "要是她保留了旧车票，今天就能申请退票了。",
+        "y": "混合假设：si + 愈过去时 avait gardé 配现在结果条件式 pourrait，原句正确。",
+        "g": "pqp-mixed-regret"
+      },
+      {
+        "k": "c",
+        "s": "Si seulement nous [avions écouté] la météo avant de partir en mer !",
+        "x": ["avons écouté", "aurions écouté", "écoutions"],
+        "h": "écouter（对过去的遗憾）",
+        "z": "要是我们出海前听了天气预报就好了！",
+        "y": "Si seulement 表达对过去未做之事的遗憾，后接愈过去时 avions écouté。",
+        "e": {
+          "avons écouté": "复合过去时不用于 Si seulement 感叹遗憾",
+          "aurions écouté": "Si seulement 后面不用条件式",
+          "écoutions": "未完成过去时表达对现在的愿望，不合 avant de partir 的过去遗憾"
+        },
+        "g": "pqp-si-seulement"
+      },
+      {
+        "k": "t",
+        "s": "Si seulement il [était arrivé] cinq minutes plus tôt hier !",
+        "a": ["était arrivé"],
+        "h": "arriver（对昨天的遗憾）",
+        "z": "要是他昨天早到五分钟就好了！",
+        "y": "对过去的遗憾用 Si seulement + 愈过去时，arriver 用 être → était arrivé。",
+        "g": "pqp-si-seulement"
+      },
+      {
+        "k": "f",
+        "s": "Si seulement j'{ai écouté} tes conseils !",
+        "r": ["avais écouté"],
+        "z": "要是当时我听了你的劝告就好了！",
+        "y": "Si seulement 表达对过去的遗憾要用愈过去时，不用复合过去时 → avais écouté。",
+        "g": "pqp-si-seulement"
+      },
+      {
+        "k": "c",
+        "s": "Si seulement il [faisait] beau aujourd'hui, nous pourrions pique-niquer !",
+        "x": ["avait fait", "ferait", "a fait"],
+        "h": "faire（对眼前天气的愿望）",
+        "z": "要是今天天气好就好了，我们就能去野餐了！",
+        "y": "aujourd'hui 指向现在，对眼前状况的愿望用 Si seulement + 未完成过去时 faisait。",
+        "e": {
+          "avait fait": "愈过去时表示对过去的遗憾，与 aujourd'hui 不符",
+          "ferait": "Si seulement 后不用条件式",
+          "a fait": "复合过去时不用于 Si seulement 愿望句"
+        },
+        "g": "pqp-si-seulement"
+      },
+      {
+        "k": "c",
+        "s": "Elle a souri comme si rien ne s'[était passé] la veille.",
+        "x": ["est passé", "serait passé", "passait"],
+        "h": "se passer（仿佛前一天什么也没发生）",
+        "z": "她笑了笑，仿佛前一天什么也没发生过。",
+        "y": "comme si 引出早于主句的先时比拟（la veille），用愈过去时 s'était passé。",
+        "e": {
+          "est passé": "comme si 引导比拟假设时不用复合过去时",
+          "serait passé": "comme si 后面不用条件式",
+          "passait": "未完成过去时表示与主句同时，不合 la veille 的先时关系"
+        },
+        "g": "pqp-comme-si"
+      },
+      {
+        "k": "t",
+        "s": "Il m'a parlé comme s'il [avait déjà lu] tout le dossier avant moi.",
+        "a": ["avait déjà lu"],
+        "h": "lire + déjà（仿佛早已读完）",
+        "z": "他跟我说话的口气，仿佛比我更早就把整份材料读完了。",
+        "y": "comme si 表达早于主句的先时比拟，用愈过去时，déjà 放中间 → avait déjà lu。",
+        "g": "pqp-comme-si"
+      },
+      {
+        "k": "f",
+        "s": "Il me regardait comme s'il {a vu} un fantôme.",
+        "r": ["avait vu"],
+        "z": "他看着我，仿佛刚才见了鬼一样。",
+        "y": "comme si 引出早于主句的比拟假设时用愈过去时，不用复合过去时 → avait vu。",
+        "g": "pqp-comme-si"
+      },
+      {
+        "k": "c",
+        "s": "Ce matin, il agit comme s'il [ne connaissait] personne dans cette pièce.",
+        "x": ["n'avait connu", "ne connaîtrait", "n'a connu"],
+        "h": "connaître（与现在主句同时的比拟）",
+        "z": "今天早上，他表现得好像屋里谁也不认识似的。",
+        "y": "比拟与主句「现在表现」同时存在的状态，comme si 后用未完成过去时 ne connaissait。",
+        "e": {
+          "n'avait connu": "愈过去时表示早于主句完成的先时，不是眼下同时的状态",
+          "ne connaîtrait": "comme si 后面不用条件式",
+          "n'a connu": "comme si 引导比拟假设不用复合过去时"
+        },
+        "g": "pqp-comme-si"
+      },
+      {
+        "k": "f",
+        "s": "Il nous a accueillis comme s'il {avait préparé} cette fête depuis des semaines.",
+        "r": [],
+        "z": "他接待我们的时候，仿佛这场聚会他已经筹备了好几周。",
+        "y": "comme si 引出早于主句的先时比拟，用愈过去时 avait préparé，原句正确。",
+        "g": "pqp-comme-si"
+      },
+      {
+        "k": "c",
+        "s": "Chaque été, quand les enfants [avaient terminé] la sieste, nous allions à la rivière.",
+        "x": ["terminent", "termineront", "auraient terminé"],
+        "h": "terminer（过去习惯中每次先完成的动作）",
+        "z": "每年夏天，每当孩子们睡完午觉，我们就去河边。",
+        "y": "主句 allions 表过去反复习惯，每次习惯前先完成的动作配愈过去时 avaient terminé。",
+        "e": {
+          "terminent": "现在时与过去习惯主句 allions 不符",
+          "termineront": "将来时与过去习惯语境冲突",
+          "auraient terminé": "条件式过去时表假设，不表过去真实习惯"
+        },
+        "g": "pqp-habit-before"
+      },
+      {
+        "k": "f",
+        "s": "Autrefois, dès que le boulanger {avait sorti} le pain du four, les clients entraient.",
+        "r": [],
+        "h": "判断划线时态是否合过去习惯先时用法（读到能认）；有错就改正",
+        "z": "从前，面包师一刚把面包从烤炉里拿出来，顾客们就进店了。",
+        "y": "过去习惯（entraient）中每次先完成的动作，dès que 后用愈过去时 avait sorti（带直宾 le pain 用 avoir），原句正确。",
+        "g": "pqp-habit-before"
+      },
+      {
+        "k": "c",
+        "s": "Bonjour madame, j'[étais venu] vous déposer les documents convenus.",
+        "x": ["avais venu", "viendrai", "serai venu"],
+        "h": "venir（愈过去时委婉说明来意）",
+        "z": "女士您好，我是来给您送约定好的文件的。",
+        "y": "j'étais venu + 不定式用愈过去时缓和语气、委婉说明来意，venir 用 être 作助动词。",
+        "e": {
+          "avais venu": "venir 是 être 动词，不能用 avoir 作助动词",
+          "viendrai": "简单将来时指以后再来，与当面递交文件的委婉来意不符",
+          "serai venu": "先将来时指向将来完成，不用于当面委婉说明来意"
+        },
+        "g": "pqp-polite"
+      },
+      {
+        "k": "f",
+        "s": "Excusez-moi, nous {étions passés} voir si le colis était prêt.",
+        "r": [],
+        "h": "辨认愈过去时委婉来意用法：划线部分对吗？有错就改正",
+        "z": "打扰一下，我们顺路过来看看包裹准备好了没有。",
+        "y": "nous étions passés + 不定式用来放软语气、委婉引出此行来意，原句正确。",
+        "g": "pqp-polite"
+      },
+      {
+        "k": "c",
+        "s": "Dans ce roman du XIXe siècle : « Dès qu'il [eut fermé] la porte, le silence retomba. »",
+        "x": ["fermera", "aurait fermé", "ferme"],
+        "h": "辨认与简单过去时搭配的先过去时（fermer）",
+        "z": "在这部十九世纪小说中：「他刚一关上门，四周便重新陷入寂静。」",
+        "y": "文学书面语中，主句用简单过去时 retomba，dès que 引出的紧接先时动作配先过去时 eut fermé。",
+        "e": {
+          "fermera": "简单将来时与文学过去叙事 retomba 冲突",
+          "aurait fermé": "条件式过去时表假设，不用于文学叙事既成先时",
+          "ferme": "现在时不与简单过去时 retomba 搭配"
+        },
+        "g": "pqp-vs-passe-ant"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit oral : « Dès qu'il {a eu terminé} son discours, toute la salle a applaudi. »",
+        "r": [],
+        "h": "判断划线超复合过去时是否合口语用法（读到能认）；有错就改正",
+        "z": "在一段口头叙述中：「他刚一讲完话，全场就鼓起掌来。」",
+        "y": "口语与非正式叙述中可用超复合过去时 a eu terminé 标明紧接先于复合过去时完成，原句正确。",
+        "g": "pqp-vs-passe-ant"
+      },
+      {
+        "k": "c",
+        "s": "Dans un témoignage oral : « Quand elle [a eu rangé] ses affaires, elle est repartie. »",
+        "x": ["est eu rangé", "aura rangé", "aurait rangé"],
+        "h": "辨认超复合过去时（ranger）",
+        "z": "在一段口述中：「她一收拾完东西就又出发了。」",
+        "y": "超复合过去时由 avoir 的复合过去时（a eu）加过去分词（rangé）构成，在口语中表紧接先完成。",
+        "e": {
+          "est eu rangé": "avoir 自身用 avoir 作助动词（a eu），不用 être",
+          "aura rangé": "先将来时指向将来，与过去主句 est repartie 不符",
+          "aurait rangé": "条件式过去时表假设，不表已发生的顺序"
+        },
+        "g": "pqp-vs-passe-ant"
+      }
     ]
   }
 }

@@ -2558,7 +2558,16 @@
     "plus-que-parfait": {
       "format": "tiered",
       "category": "tense",
-      "intro": "愈过去时表示在过去某个时间点或另一个过去动作之前已经完成的事，也就是从过去参照点回看的「过去的过去」。先掌握核心层：未完成过去时助动词构成、从过去回看更早动作、être 与代词式动词规则，以及 si 过去非真实假设；进阶层展开间接引语退格、avoir 前置直宾配合、否定与短副词位置以及混合假设与遗憾；细节层补充过去习惯先时、委婉礼貌用法与文学先过去时辨认。",
+      "intro": "愈过去时表示在过去某个时间点或另一个过去动作之前已经完成的事，也就是从过去参照点回看的「过去的过去」。先掌握核心层：未完成过去时助动词构成、从过去回看更早动作、être 与代词式动词规则，以及 si 过去非真实假设；进阶层展开间接引语退格、avoir 前置直宾配合、否定与短副词位置，以及混合假设、Si seulement 遗憾与 comme si 比拟；细节层补充过去习惯先时、委婉礼貌用法与文学先过去时、超复合过去时辨认。",
+      "related": [
+        "pc-imparfait",
+        "cond-passe",
+        "discours-indirect",
+        "accord-pp",
+        "futur-anterieur",
+        "conditionnel",
+        "comparaison-nuances"
+      ],
       "motto": "过去回看更早用愈过去；助动词变未完成，配合同复合过去；条件 si 后不用条件式",
       "decide": [
         "先找句子的时间基准：从过去参照点（复合过去时、未完成过去时等）回看发生得更早的动作 → 用愈过去时（若只是按时间顺序依次叙述两个过去事件，可连用复合过去时）",
@@ -2595,7 +2604,7 @@
           "tier": "core",
           "group": "构成与核心用法",
           "h": "构成：avoir / être 的未完成过去时 + 过去分词",
-          "text": "愈过去时由助动词 {v:avoir} 或 {v:être} 的未完成过去时（avais / avais / avait / avions / aviez / avaient 或 étais / étais / était / étions / étiez / étaient）加上动词的过去分词构成。学习者最容易把助动词错写成现在时（ai / est），切记复合过去时助动词用现在时，愈过去时助动词用未完成过去时。",
+          "text": "愈过去时由助动词 {v:avoir} 或 {v:être} 的未完成过去时（avais… / étais…）加过去分词构成，过去分词的构成方式与复合过去时相同。复合过去时助动词用现在时（ai / est），愈过去时助动词用未完成过去时，不要混写。être 与 avoir 自身的愈过去时是 {v:avait été}、{v:avait eu}。被动语态用 {v:avait été} 加与主语配合的过去分词（la route avait été fermée）。",
           "formula": [
             "主语 + {v:avoir} / {v:être}（未完成过去时）+ 过去分词"
           ],
@@ -2614,6 +2623,16 @@
               "Je ne savais pas que vous {v:aviez laissé} vos clés à l'accueil.",
               "我当时不知道您把钥匙留在了前台。",
               "过去参照点 savais + 愈过去时 aviez laissé"
+            ],
+            [
+              "Avant ce séjour, Paul n'{v:avait} jamais {v:été} malade et n'{v:avait eu} aucun souci.",
+              "在这次停留之前，保罗从未生过病，也没遇到过任何麻烦。",
+              "être 与 avoir 自身的愈过去时：avait été、avait eu"
+            ],
+            [
+              "À notre arrivée, la route {v:avait été} ferm{a:ée} à cause de la neige.",
+              "我们到达时，这条路因下雪早已封闭。",
+              "愈过去时被动：avait été + 与主语配合的过去分词"
             ]
           ]
         },
@@ -2622,7 +2641,7 @@
           "tier": "core",
           "group": "构成与核心用法",
           "h": "从过去参照点回看更早完成的动作",
-          "text": "在过去语境（复合过去时或未完成过去时）里回看之前已经完成的动作时，用愈过去时把时间往回拨一格，常配 déjà、la veille、avant、quand、parce que 等线索（相当于「当时已经……」「之前……过」）。注意：叙述两件过去事件的先后关系时，如果只是按时间顺序依次推进（如先开门再进去），可以连用两个复合过去时；在这类两件过去事件的叙述中，需要站在后一个过去时刻回看先前已经完成的动作时，才改用愈过去时。",
+          "text": "从过去参照点（可在本句或上文）回看更早完成的动作，用愈过去时，常与 {k:déjà}、la veille、auparavant、… plus tôt 搭配（注意 déjà 本身不决定时态，要看是否早于过去参照点）。{k:parce que} 常交代更早原因，关系从句也常用愈过去时表先时（le livre que j'avais acheté），{k:n'avais jamais} 表此前经历，否定愈过去时加 {p:depuis} 表「到那时一直没做」。按序推进可连用复合过去时，对比 quand + 复合过去时（到达后发生）与 {v:venait de}（刚刚）。C'était la première fois que 后常用未完成过去时，也见愈过去时，读到能认。",
           "formula": [
             "过去参照点（复合过去时 / 未完成过去时）+ 更早完成的动作（愈过去时）"
           ],
@@ -2641,6 +2660,31 @@
               "La veille, il {v:avait plu} toute la nuit sur la vallée.",
               "前一天夜里，山谷里下了一整夜的雨。",
               "la veille 标明早于叙事基准日 → avait plu"
+            ],
+            [
+              "J'ai retrouvé le livre que j'{v:avais acheté} deux ans plus tôt.",
+              "我找回了那本两年前买过的书。",
+              "关系从句交代更早买下 + plus tôt → avais acheté"
+            ],
+            [
+              "Avant ce voyage, je n'{v:avais jamais vu} un tel paysage.",
+              "在这次旅行之前，我从未见过这样的风景。",
+              "n'avais jamais vu 表达过去某刻之前从未有过的经历"
+            ],
+            [
+              "Quand je suis arrivé, le bus {v:venait de} partir ; le train, lui, {v:était parti} une heure plus tôt.",
+              "我到达时，公交车刚刚开走；而火车一小时前就已经发车了。",
+              "venait de 表刚刚发生，愈过去时表更早已完成"
+            ],
+            [
+              "Quand il m'a téléphoné, nous ne nous {v:étions} pas {v:parlé} depuis trois ans.",
+              "他给我打电话时，我们已经整整三年没说过话了。",
+              "否定愈过去时 + depuis 表到过去参照点为止一直没做"
+            ],
+            [
+              "C'était la première fois qu'elle {v:visitait} (ou {v:avait visité}) cette région.",
+              "那是她第一次游览这个地区。",
+              "C'était la première fois que 后常用未完成过去时，也见愈过去时，读到能认"
             ]
           ]
         },
@@ -2649,7 +2693,7 @@
           "tier": "core",
           "group": "构成与核心用法",
           "h": "être 动词与代词式动词的助动词和配合",
-          "text": "愈过去时的助动词分工与「复合过去时」完全对应：不带直接宾语的位移动词与状态变化动词（aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer 及常用派生词）和代词式动词都用 {v:être} 的未完成过去时，并按相应规则配合过去分词。同样呼应「复合过去时」：descendre / sortir / monter / rentrer / retourner / passer 带直接宾语时改用 {v:avoir}，marcher / courir 等移动方式动词也用 {v:avoir}。",
+          "text": "愈过去时的助动词分工与复合过去时相同：不带直宾的位移与状态变化动词（aller、venir、arriver、partir、entrer、sortir、monter、descendre、naître、mourir、rester、tomber 等）和代词式动词都用 {v:être} 的未完成过去时。être 类动词的过去分词与主语性数配合；代词式动词在自反代词作直接宾语时配合，作间接宾语时不配合（如 elles s'étaient téléphoné）。descendre / sortir / monter / rentrer / retourner / passer 带直接宾语时改用 {v:avoir}。",
           "formula": [
             "être 位移 / 状态动词：{v:était} / {v:étaient} + 与主语配合的过去分词",
             "代词式动词：s'{v:était} / s'{v:étaient} + 过去分词（带直宾的 descendre / sortir 与 marcher 等用 avoir）"
@@ -2669,6 +2713,11 @@
               "Nathalie {v:avait} déjà {v:descendu} ses valises avant l'arrivée du taxi.",
               "出租车到达前，娜塔莉已经把行李箱搬了下来。",
               "descendre 带直宾 ses valises → 改用 avoir，不与主语配合"
+            ],
+            [
+              "Avant de se retrouver au café, elles s'{v:étaient} déjà {v:téléphoné} deux fois.",
+              "在咖啡馆碰面之前，她们已经通过两次电话了。",
+              "téléphoner à qqn 中 se 为间接宾语，过去分词不配合"
             ]
           ]
         },
@@ -2677,7 +2726,7 @@
           "tier": "core",
           "group": "构成与核心用法",
           "h": "si + 愈过去时 → 条件式过去时（与过去事实相反）",
-          "text": "把过去的条件设想为与事实相反（「要是当时……就会……」），而且结果也落在过去时，条件从句用「{k:si} + 愈过去时」，主句用条件式过去时。注意两点：一是表示条件的 si 从句不用条件式（不说 *Si j'aurais su）；二是与过去事实相反的假设不用复合过去时（区别于「复合过去时和未完成过去时怎么搭配」里 si + 复合过去时表示的已完成开放条件）。",
+          "text": "设想与过去事实相反的条件且结果也落在过去，用「{k:si} + 愈过去时 → 主句条件式过去时」，对比「si + 未完成过去时 → 条件式现在时」（假设现在或将来）。注意两点：条件 si 后不用条件式（不说 *Si j'aurais su）；过去反事实假设也不用复合过去时（si + 复合过去时用于已完成的开放条件）。{k:même si} + 愈过去时表示过去反事实让步（「即使当时……也……」）。",
           "formula": [
             "{k:Si} + 愈过去时 , 主句条件式过去时（与过去事实相反的假设）"
           ],
@@ -2691,6 +2740,11 @@
               "Amélie n'aurait pas raté son train {k:si} son vol {v:était arrivé} à l'heure.",
               "要是她的航班准点到了，阿梅莉就不会错过火车了。",
               "si 从句在后，同样用愈过去时 était arrivé"
+            ],
+            [
+              "{k:Même si} tu m'{v:avais appelé} plus tôt, je n'aurais pas pu venir.",
+              "即使你当时早点打给我，我也来不了。",
+              "même si + 愈过去时表示过去反事实让步"
             ]
           ]
         },
@@ -2699,7 +2753,7 @@
           "tier": "advanced",
           "group": "语境拓展与配合进阶",
           "h": "间接引语过去时转述退格（复合过去时 → 愈过去时）",
-          "text": "当转述动词本身处于过去时（如 il m'a dit que、elle a confirmé que、le contrôleur m'a demandé si），原话里已经完成的复合过去时动作在间接引语中退格为愈过去时，同时时间状语也相应转换（如 hier → la veille，详见「间接引语」）。",
+          "text": "转述动词为过去时（il m'a dit que、elle m'a demandé si），规范书面语与考试要求原话的复合过去时退格为愈过去时（口语里也听得到保留复合过去时的说法）。转述动词是现在时则不退格（Il me dit qu'il a fini）。原话本身已是愈过去时则保持不变，时间词常同步转换（hier → la veille、l'an dernier → l'année précédente），这两点读到能认。",
           "formula": [
             "过去时转述动词 + {k:que} / {k:si} + 愈过去时（原话复合过去时退格）"
           ],
@@ -2713,6 +2767,21 @@
               "La secrétaire a confirmé qu'elle {v:avait reçu} le dossier la veille.",
               "秘书确认她前一天收到了材料。",
               "过去时主句 + la veille → 愈过去时 avait reçu"
+            ],
+            [
+              "Il m'a demandé {k:si} j'{v:avais validé} mon billet avant de monter.",
+              "他问我上车前有没有给车票打孔。",
+              "过去时 demander si 引出间接疑问，原话复合过去时退格"
+            ],
+            [
+              "Il me {v:dit} qu'il {v:a} déjà {v:fini} son rapport.",
+              "他跟我说他已经写完报告了。",
+              "转述动词 dit 是现在时，从句不退格"
+            ],
+            [
+              "Elle m'a expliqué qu'elle {v:avait} déjà {v:lu} ce roman avant le lycée.",
+              "她向我解释说，她上高中之前就已经读过这本小说了。",
+              "原话已是愈过去时，转述后保持不变"
             ]
           ]
         },
@@ -2721,7 +2790,7 @@
           "tier": "advanced",
           "group": "语境拓展与配合进阶",
           "h": "avoir 愈过去时的前置直接宾语配合",
-          "text": "用 {v:avoir} 构成愈过去时，过去分词不与主语配合；当普通直接宾语出现在动词之前时——常见于关系代词 {c:que}、直宾代词 {c:le / la / l' / les} 或 quel(le)(s) + 名词等——过去分词与该前置直接宾语做性数配合。注意代词 {c:en} 作前置宾语原则上不引起配合（如 Des erreurs, il en avait commis），无人称动词及 fait + 不定式等其余例外详见「过去分词的配合」。",
+          "text": "用 {v:avoir} 构成愈过去时，过去分词不与主语配合。只有先辨认出真正的直接宾语且它位于动词之前（常见于关系代词 {c:que}、直宾代词 {c:le / la / l' / les} 或 quel(le)(s) + 名词）时，过去分词通常与该前置直宾做性数配合。代词 {c:en} 作前置宾语原则上不配合（Des erreurs, il en avait commis），这类例外读到能认。",
           "formula": [
             "前置直宾（{c:que} / {c:la} / {c:les}）+ {v:avoir} 未完成过去时 + 配合的过去分词"
           ],
@@ -2735,6 +2804,16 @@
               "Le photographe a publié les photos {c:qu'}il {v:avait} pris{a:es} dans les Alpes.",
               "这位摄影师发表了他在阿尔卑斯山拍的照片。",
               "que = les photos（阴性复数）前置 → prises"
+            ],
+            [
+              "Ces lettres, je {c:les} {v:avais} rangé{a:es} dans le tiroir avant de partir.",
+              "这些信，我出发前就把它们收进抽屉里了。",
+              "前置直宾代词 les（= ces lettres）引起阴性复数配合"
+            ],
+            [
+              "Des livres sur ce sujet, il {c:en} {v:avait lu} plusieurs avant l'examen.",
+              "关于这个主题的书，他考前读了好几本。",
+              "代词 en 作前置宾语原则上不引起配合，读到能认"
             ]
           ]
         },
@@ -2743,7 +2822,7 @@
           "tier": "advanced",
           "group": "语境拓展与配合进阶",
           "h": "否定词与短副词夹在助动词与过去分词之间",
-          "text": "愈过去时的语序和复合过去时一致：否定词 {k:ne … pas / jamais / rien / plus} 框住未完成过去时的助动词（以及代词），常见短副词 {k:déjà}、{k:tout}、{k:mal}、{k:trop}、{k:bien} 也放在助动词和过去分词之间。",
+          "text": "愈过去时的语序与复合过去时一致：否定词 {k:ne … pas / jamais / rien / plus} 框住未完成过去时的助动词，但 {k:personne} 放在过去分词之后（je n'avais vu personne）。常见短副词 {k:déjà}、{k:bien}、{k:mal}、{k:trop}、{k:tout} 夹在助动词与过去分词之间。宾语代词（le、la、lui、y、en 等）放在助动词前面（je l'avais déjà vu）。",
           "formula": [
             "否定句：主语 + {k:ne} + 助动词（未完成）+ {k:pas} / {k:jamais} / {k:rien} / {k:plus} + 过去分词",
             "肯定短副词：主语 + 助动词（未完成）+ {k:déjà} / {k:mal} / {k:trop} / {k:bien} / {k:tout} + 过去分词"
@@ -2758,18 +2837,27 @@
               "Hier, elle était épuisée parce qu'elle {v:avait} {k:mal} {v:dormi} la nuit précédente.",
               "昨天她筋疲力尽，因为前一天夜里没睡好。",
               "短副词 mal 放在 avait 和 dormi 之间"
+            ],
+            [
+              "Avant cette réunion, je n'{v:avais vu} {k:personne} dans le couloir.",
+              "开会之前，我在走廊里一个人都没见到。",
+              "personne 放在过去分词 vu 之后"
+            ],
+            [
+              "Ce film, je {c:l'}{v:avais} {k:déjà} {v:vu} avant sa sortie en salle.",
+              "这部电影在院线上映前我就已经看过了。",
+              "宾语代词 l' 放在助动词 avais 前面"
             ]
           ]
         },
         {
           "id": "pqp-mixed-regret",
           "tier": "advanced",
-          "group": "语境拓展与配合进阶",
-          "h": "混合假设（影响现在）与 Si seulement 表达遗憾",
-          "text": "如果与过去事实相反的条件带来的是「现在」的结果，就构成混合假设：「{k:si} + 愈过去时 → 主句条件式现在时」（常带 maintenant、aujourd'hui）。另外，单独用感叹句「{k:Si seulement} + 愈过去时 !」可以强烈表达对过去未发生之事的遗憾（「要是当时……就好了！」）。",
+          "group": "假设、遗憾与比拟",
+          "h": "混合假设：过去的条件，现在的结果",
+          "text": "与过去事实相反的条件带来的是「现在」的结果时，构成混合假设：「{k:si} + 愈过去时 → 主句条件式现在时」（常带 maintenant、aujourd'hui）。同一过去条件，按后果落在过去还是现在来选主句时态：后果在过去用条件式过去时，后果延续到现在用条件式现在时。",
           "formula": [
-            "混合假设：{k:Si} + 愈过去时 , 主句条件式现在时（现在的结果）",
-            "遗憾感叹：{k:Si seulement} + 愈过去时 !"
+            "混合假设：{k:Si} + 愈过去时 , 主句条件式现在时（现在的结果）"
           ],
           "ex": [
             [
@@ -2778,9 +2866,65 @@
               "过去条件（愈过去时）→ 现在结果（条件式现在时）"
             ],
             [
+              "{k:Si} j'{v:avais étudié} le droit, je {v:travaillerais} aujourd'hui dans un cabinet.",
+              "要是我当年学了法律，今天就会在律所工作了。",
+              "后果延续到现在（aujourd'hui）→ 主句用条件式现在时"
+            ]
+          ]
+        },
+        {
+          "id": "pqp-si-seulement",
+          "tier": "advanced",
+          "group": "假设、遗憾与比拟",
+          "h": "Si seulement + 愈过去时：对过去的遗憾",
+          "text": "感叹句「{k:Si seulement} + 愈过去时 !」用来表达对过去未发生或已错过之事的强烈遗憾（「要是当时……就好了！」），不用复合过去时或条件式。对比：「{k:Si seulement} + 未完成过去时 !」表达对现在或眼前状况的愿望（「要是现在……就好了！」）。",
+          "formula": [
+            "{k:Si seulement} + 愈过去时 !（对过去的遗憾）",
+            "{k:Si seulement} + 未完成过去时 !（对现在的愿望）"
+          ],
+          "ex": [
+            [
               "{k:Si seulement} tu m'{v:avais prévenu} avant mon départ !",
               "要是你在我出发前就告诉我该多好！",
-              "Si seulement + 愈过去时表达遗憾"
+              "Si seulement + 愈过去时表达对过去的遗憾"
+            ],
+            [
+              "{k:Si seulement} nous {v:avions réservé} les billets plus tôt !",
+              "要是我们早点订票就好了！",
+              "对已错过之事的遗憾，用愈过去时 avions réservé"
+            ],
+            [
+              "{k:Si seulement} il {v:faisait} moins froid aujourd'hui !",
+              "要是今天没这么冷就好了！",
+              "对眼前状况的愿望，改用未完成过去时 faisait"
+            ]
+          ]
+        },
+        {
+          "id": "pqp-comme-si",
+          "tier": "advanced",
+          "group": "假设、遗憾与比拟",
+          "h": "comme si + 愈过去时：仿佛早已……",
+          "text": "{k:comme si} 引导比拟假设从句时，如果设想的情形早于主句动作完成（「仿佛早已……」「好像刚才……」），用愈过去时，不用复合过去时或条件式。对比：设想的情形与主句同时发生时，{k:comme si} 后用未完成过去时（Il parle comme s'il connaissait tout）。",
+          "formula": [
+            "{k:comme si} + 愈过去时（仿佛早已……，先于主句）",
+            "{k:comme si} + 未完成过去时（仿佛正在……，与主句同时）"
+          ],
+          "ex": [
+            [
+              "Il me regardait {k:comme s'}il {v:avait vu} un fantôme.",
+              "他看着我，仿佛刚才见了鬼一样。",
+              "比拟早于「看着我」发生的事 → comme si + 愈过去时"
+            ],
+            [
+              "Elle a réagi {k:comme si} rien ne s'{v:était passé} la veille.",
+              "她表现得仿佛前一天什么都没发生过。",
+              "la veille 标明先时比拟 → s'était passé"
+            ],
+            [
+              "Il parle {k:comme s'}il {v:connaissait} toute l'histoire, alors qu'il agit {k:comme s'}il l'{v:avait vécue} lui-même.",
+              "他说起话来好像对整件事了如指掌，举止却仿佛自己亲身经历过一样。",
+              "同时比拟用未完成过去时 connaissait，先时比拟用愈过去时 avait vécue"
             ]
           ]
         },
@@ -2789,7 +2933,7 @@
           "tier": "detail",
           "group": "拓展与书面细节",
           "h": "过去习惯中的先时动作",
-          "text": "叙述过去反复发生的习惯（主句用未完成过去时）时，如果每次习惯动作之前总有另一个先完成的动作，这个先完成的动作也用愈过去时（常见于 quand / dès que / une fois que 引出的从句）。",
+          "text": "叙述过去反复发生的习惯（主句用未完成过去时）时，如果每次习惯动作之前总有另一个先完成的动作，这个先完成的动作也用愈过去时（常见于 quand / dès que / une fois que 引出的从句），这一搭配读到能认。",
           "formula": [
             "{k:Quand} / {k:Dès que} + 愈过去时（每次先完成），主句未完成过去时（过去的习惯）"
           ],
@@ -2811,7 +2955,7 @@
           "tier": "detail",
           "group": "拓展与书面细节",
           "h": "委婉礼貌用法：J'étais venu…",
-          "text": "与礼貌未完成过去时（Je voulais vous demander…）类似，把 venir 或 passer 放进愈过去时（J'{v:étais venu} vous demander…），用来放软语气、委婉引出自己此行的来意或请求，给人留出回旋余地。",
+          "text": "与礼貌未完成过去时（Je voulais vous demander…）类似，把 venir 或 passer 放进愈过去时（J'{v:étais venu} vous demander…），用来放软语气、委婉引出自己此行的来意或请求，给人留出回旋余地，读到能认。",
           "formula": [
             "J'{v:étais venu} / Nous {v:étions passés} + 不定式（委婉表达来意）"
           ],
@@ -2833,7 +2977,7 @@
           "tier": "detail",
           "group": "拓展与书面细节",
           "h": "文学叙事中的先过去时（passé antérieur）",
-          "text": "在经典文学与历史书面语中，如果主句使用简单过去时（passé simple），紧接在其前、由 quand / lorsque / dès que / à peine 引出的先时动作常用「先过去时」（passé antérieur = avoir / être 的简单过去时 + 过去分词，如 il {v:eut fini}、elle {v:fut partie}）。B1–B2 阶段只需阅读辨认，日常写作与口语仍用愈过去时。",
+          "text": "在经典文学与历史书面语中，主句用简单过去时时，由 quand / lorsque / dès que / à peine 引出的先时动作常用「先过去时」（{v:eut} / {v:fut} + 过去分词，如 il {v:eut fini}、elle {v:fut partie}）。部分地区口语或非正式叙述里也见超复合过去时（quand il {v:a eu fini}），两者读到能认，日常写作仍用愈过去时。",
           "formula": [
             "书面文学：{k:Quand} / {k:Dès que} + 先过去时（{v:eut} / {v:fut} + 过去分词），主句简单过去时"
           ],
@@ -2847,6 +2991,11 @@
               "{k:Dès qu'}elle {v:fut sortie} de la salle, le silence {v:revint}.",
               "她刚一走出大厅，四周便恢复了寂静。",
               "être 动词先过去时 fut sortie，仅需阅读辨认"
+            ],
+            [
+              "{k:Quand} il {v:a eu fini} son travail, il est rentré chez lui.",
+              "他一干完活就回家了。",
+              "口语超复合过去时 a eu fini 表紧接先完成，读到能认"
             ]
           ]
         }
@@ -2979,7 +3128,7 @@
         {
           "wrong": "Je ne savais pas qu'il a déjà vendu sa maison.",
           "right": "Je ne savais pas qu'il {v:avait} déjà vendu sa maison.",
-          "why": "把助动词写成了现在时 a。愈过去时的助动词必须是 avoir / être 的未完成过去时（avait / était），才能从过去参照点回看更早动作。",
+          "why": "把助动词写成了现在时 a。规范书面语与考试要求过去主句后的先时动作把助动词变为未完成过去时（avait / était），构成愈过去时，口语里也听得到保留复合过去时的说法。",
           "tag": "pqp-formation"
         },
         {
@@ -2995,6 +3144,60 @@
           "right": "{k:Si} j'{v:avais su}, je ne serais pas venu.",
           "why": "受主句条件式过去时影响把条件式放进了 si 从句。表示条件的 si 从句不用条件式；设想与过去事实相反的条件要用愈过去时 avais su。",
           "tag": "si-pqp"
+        },
+        {
+          "wrong": "Quand tu as appelé, j'avais déjà sorti.",
+          "right": "Quand tu as appelé, j'{v:étais} déjà sorti.",
+          "why": "按常见动词套用了 avoir。sortir 不带直接宾语时属于 être 位移动词，愈过去时要用 être 的未完成过去时 étais。",
+          "tag": "pqp-etre-pronom"
+        },
+        {
+          "wrong": "Marie était déjà parti quand nous sommes arrivés.",
+          "right": "Marie était déjà part{a:ie} quand nous sommes arrivés.",
+          "why": "漏了阴性单数配合。partir 用 être 作助动词，过去分词要与阴性主语 Marie 配合写成 partie。",
+          "tag": "pqp-etre-pronom"
+        },
+        {
+          "wrong": "Si tu m'as prévenu hier, je serais venu t'aider.",
+          "right": "{k:Si} tu m'{v:avais} prévenu hier, je serais venu t'aider.",
+          "why": "把过去的反事实条件写成了复合过去时。主句是条件式过去时 serais venu，条件 si 从句要用愈过去时 avais prévenu。",
+          "tag": "si-pqp"
+        },
+        {
+          "wrong": "Elle m'a dit qu'elle a perdu ses clés la veille.",
+          "right": "Elle m'a dit qu'elle {v:avait} perdu ses clés la veille.",
+          "why": "直接沿用了原话的复合过去时。规范书面语与考试要求过去时转述动词后的复合过去时退格为愈过去时 avait perdu，口语里也听得到保留复合过去时的说法。",
+          "tag": "pqp-indirect"
+        },
+        {
+          "wrong": "Les filles avaient mangées avant notre arrivée.",
+          "right": "Les filles avaient mang{v:é} avant notre arrivée.",
+          "why": "误把 avoir 动词的过去分词与主语配合。manger 用 avoir 作助动词且没有前置直接宾语，过去分词保持原型 mangé。",
+          "tag": "pqp-avoir-agree"
+        },
+        {
+          "wrong": "Il a publié les photos qu'il avait pris en Bretagne.",
+          "right": "Il a publié les photos qu'il avait pris{a:es} en Bretagne.",
+          "why": "漏了前置直接宾语配合。关系代词 qu' 指代位于动词前的阴性复数直接宾语 les photos，过去分词要配合写成 prises。",
+          "tag": "pqp-avoir-agree"
+        },
+        {
+          "wrong": "Avant ce voyage, je n'avais vu jamais la mer.",
+          "right": "Avant ce voyage, je n'avais {k:jamais} vu la mer.",
+          "why": "把否定副词 jamais 放到了过去分词后面。愈过去时里 ne … jamais 要框住助动词，写成 n'avais jamais vu。",
+          "tag": "pqp-adverbs"
+        },
+        {
+          "wrong": "Si seulement j'ai écouté tes conseils !",
+          "right": "{k:Si seulement} j'{v:avais} écouté tes conseils !",
+          "why": "误用复合过去时表达对过去的遗憾。感叹句 Si seulement 表达对过去未做之事的遗憾要用愈过去时 avais écouté。",
+          "tag": "pqp-si-seulement"
+        },
+        {
+          "wrong": "Il me regardait comme s'il a vu un fantôme.",
+          "right": "Il me regardait {k:comme s'}il {v:avait} vu un fantôme.",
+          "why": "在 comme si 后用了复合过去时。comme si 引出早于主句的比拟假设时要用愈过去时 avait vu。",
+          "tag": "pqp-comme-si"
         }
       ],
       "pairs": [
@@ -3024,7 +3227,13 @@
         }
       ],
       "drillPatches": [
-        { "match": "Quand nous sommes rentrés, les enfants s'étaient déjà couchés.", "g": "pqp-etre-pronom" },
+        {
+          "match": "Quand nous sommes rentrés, les enfants s'étaient déjà couchés.",
+          "g": "pqp-etre-pronom",
+          "e": {
+            "s'avaient déjà couchés": "助动词用错了；代词式动词 se coucher 用 être 作助动词，不用 avoir"
+          }
+        },
         { "match": "Je ne connaissais pas cette ville : je n'y étais jamais allé.", "g": "pqp-adverbs" },
         { "match": "Ils ont vendu la maison que leurs parents avaient construite en 1970.", "g": "pqp-avoir-agree" },
         { "match": "Le photographe a publié les photos qu'il avait prises dans les Alpes.", "g": "pqp-avoir-agree" },
@@ -3033,7 +3242,11 @@
         { "match": "Lorsque le guide a frappé à leur porte à six heures, les randonneurs s'étaient réveillés une demi-heure plus tôt.", "g": "pqp-etre-pronom" },
         { "match": "Quand le chauffeur est arrivé, Nathalie avait déjà descendu ses valises dans le hall de l'hôtel.", "g": "pqp-etre-pronom", "tier": "detail" },
         { "match": "Dimanche soir, mes cousines avaient mal aux jambes parce qu'elles avaient marché pendant cinq heures dans la montagne.", "g": "pqp-etre-pronom" },
-        { "match": "Quand le réveil a sonné à sept heures, ma sœur s'avait déjà réveillée.", "g": "pqp-etre-pronom" },
+        {
+          "match": "Quand le réveil a sonné à sept heures, ma sœur s'avait déjà réveillée.",
+          "g": "pqp-etre-pronom",
+          "y": "代词式动词 se réveiller 用 être 作助动词，愈过去时要用 était → s'était déjà réveillée"
+        },
         { "match": "Nous avions réservé ces places un mois avant le concert.", "g": "pqp-avoir-agree", "tier": "detail" },
         { "match": "Elle a retrouvé les clés qu'elle avait perdues la veille.", "g": "pqp-avoir-agree" },
         { "match": "Nous n'avions pas faim parce que nous avions déjà mangé.", "g": "pqp-before-past" },
@@ -3044,12 +3257,23 @@
         { "match": "La secrétaire m'a confirmé qu'elle avait reçu mon dossier la veille.", "g": "pqp-indirect" },
         { "match": "Olivier a facilement réussi son entretien parce qu'il avait préparé toutes les questions la veille.", "g": "pqp-before-past" },
         { "match": "Le contrôleur m'a demandé si j'avais validé mon billet avant de monter dans le train.", "g": "pqp-indirect" },
-        { "match": "Le voisin m'a raconté que sa fille est venue lui rendre visite la veille.", "g": "pqp-indirect" },
+        {
+          "match": "Le voisin m'a raconté que sa fille est venue lui rendre visite la veille.",
+          "g": "pqp-indirect",
+          "h": "按规范书面语判断：划线部分对吗？有错就改正",
+          "y": "规范书面语与考试要求过去时主句的间接引语（加上 la veille）把原话复合过去时退成愈过去时 → était venue，口语里也听得到保留复合过去时的说法"
+        },
         { "match": "Lucas m'a dit : « J'ai déjà réservé les billets. »", "g": "pqp-indirect" },
         { "match": "Claire m'a écrit : « Je suis allée au musée d'Orsay. »", "g": "pqp-indirect" },
         { "match": "Si nous avions réservé une table hier matin, nous n'aurions pas attendu une heure au restaurant.", "g": "si-pqp" },
         { "match": "Amélie n'aurait pas raté sa correspondance si son premier vol était arrivé à l'heure.", "g": "si-pqp" },
-        { "match": "Si vous vous étiez renseignés avant de signer, vous auriez évité ces frais cachés.", "g": "si-pqp" },
+        {
+          "match": "Si vous vous étiez renseignés avant de signer, vous auriez évité ces frais cachés.",
+          "g": "si-pqp",
+          "e": {
+            "vous aviez renseignés": "助动词用错了；代词式动词 se renseigner 用 être 作助动词，不用 avoir"
+          }
+        },
         { "match": "Si le conducteur n'avait pas freiné à temps, le cycliste aurait été gravement blessé.", "g": "si-pqp" },
         { "match": "Si nous avions suivi le plan de la ville, nous ne nous serions pas perdus.", "g": "si-pqp" },
         { "match": "Si Pauline était venue avec nous au festival, elle aurait adoré ce groupe.", "g": "si-pqp" },
@@ -3058,7 +3282,13 @@
         { "match": "Tu n'as pas vérifié l'horaire, donc tu as raté le bus.", "g": "si-pqp" },
         { "match": "Elle est partie trop tard, donc elle a manqué le début du spectacle.", "g": "si-pqp" },
         { "match": "Quand je suis arrivé à la gare, le train était déjà parti.", "g": "pqp-before-past" },
-        { "match": "Quand le médecin est arrivé, le malade s'était déjà endormi.", "g": "pqp-before-past" },
+        {
+          "match": "Quand le médecin est arrivé, le malade s'était déjà endormi.",
+          "g": "pqp-before-past",
+          "e": {
+            "s'avait déjà endormi": "助动词用错了；代词式动词 s'endormir 用 être 作助动词，不用 avoir"
+          }
+        },
         { "match": "Quand nous sommes passés devant la boulangerie, le boulanger avait déjà baissé le rideau.", "g": "pqp-before-past" },
         { "match": "Quand j'ai appelé l'agence immobilière, le propriétaire avait déjà vendu l'appartement.", "g": "pqp-before-past" },
         { "match": "Quand les pompiers sont arrivés, les habitants avaient déjà évacué l'immeuble.", "g": "pqp-before-past" },
@@ -3075,14 +3305,49 @@
         { "match": "Ce jour-là, devant la caisse, j'ai paniqué parce que j'ai oublié ma carte bancaire chez moi.", "g": "pqp-formation" },
         { "match": "En arrivant au chalet, nous avons constaté que nos voisins sont partis la veille.", "g": "pqp-formation" },
         { "match": "En ouvrant le colis, j'ai reconnu le vase que ma tante avait choisi la semaine précédente.", "g": "pqp-formation" },
-        { "match": "Si tu avais écouté mes conseils, tu n'aurais pas eu ce problème.", "g": "si-no-cond-pqp" },
-        { "match": "S'il était venu à la réunion hier, il aurait appris la nouvelle directement.", "g": "si-no-cond-pqp" },
-        { "match": "Si j'avais su que la route était coupée, j'aurais pris le train.", "g": "si-no-cond-pqp" },
-        { "match": "Si elles s'étaient entraînées plus régulièrement, elles auraient remporté la finale.", "g": "si-no-cond-pqp" },
+        {
+          "match": "Si tu avais écouté mes conseils, tu n'aurais pas eu ce problème.",
+          "g": "si-no-cond-pqp",
+          "y": "和过去事实相反的假设：si + 愈过去时，主句用条件式过去时；条件 si 后面不用条件式",
+          "e": {
+            "aurais écouté": "条件式过去时；si 引导条件从句时后面不用条件式"
+          }
+        },
+        {
+          "match": "S'il était venu à la réunion hier, il aurait appris la nouvelle directement.",
+          "g": "si-no-cond-pqp",
+          "y": "条件 si 后不用条件式（serait venu），与过去事实相反的假设要用愈过去时；venir 用 être → était venu",
+          "e": {
+            "serait venu": "条件式过去时；si 引导条件从句时后面不用条件式"
+          }
+        },
+        {
+          "match": "Si j'avais su que la route était coupée, j'aurais pris le train.",
+          "g": "si-no-cond-pqp",
+          "e": {
+            "j'aurais su": "条件式过去时；si 引导条件从句时不用条件式（Si j'aurais su 是常见错法）"
+          }
+        },
+        {
+          "match": "Si elles s'étaient entraînées plus régulièrement, elles auraient remporté la finale.",
+          "g": "si-no-cond-pqp",
+          "e": {
+            "se seraient entraînées": "条件式过去时；si 引导条件从句时后面不用条件式",
+            "s'avaient entraînées": "助动词用错了；代词式动词 s'entraîner 用 être，不用 avoir"
+          }
+        },
         { "match": "Si nous avions pu partir plus tôt, nous aurions évité les embouteillages.", "g": "si-no-cond-pqp" },
         { "match": "Si Thomas avait eu le temps hier, il serait passé te voir.", "g": "si-no-cond-pqp" },
-        { "match": "Si j'aurais su qu'il pleuvait si fort, j'aurais emporté mon imperméable.", "g": "si-no-cond-pqp" },
-        { "match": "Si ma mère serait restée cinq minutes de plus, elle aurait croisé son ancienne collègue.", "g": "si-no-cond-pqp" },
+        {
+          "match": "Si j'aurais su qu'il pleuvait si fort, j'aurais emporté mon imperméable.",
+          "g": "si-no-cond-pqp",
+          "y": "si 引导条件从句时不用条件式（aurais su），要改用愈过去时 → avais su"
+        },
+        {
+          "match": "Si ma mère serait restée cinq minutes de plus, elle aurait croisé son ancienne collègue.",
+          "g": "si-no-cond-pqp",
+          "y": "条件 si 后面不用条件式（serait restée），要改用愈过去时；rester 用 être，与阴性主语配合 → était restée"
+        },
         { "match": "Nous aurions gagné beaucoup de temps si nous avions pris l'autoroute.", "g": "si-no-cond-pqp" },
         { "match": "Quand nous sommes arrivés au cinéma, le film avait déjà commencé.", "g": "pqp-before-past" },
         { "match": "Elle m'a rendu le livre que je lui avais prêté l'an dernier.", "g": "pqp-formation" },
@@ -3094,10 +3359,75 @@
         { "match": "Nous sommes rentrés à pied parce que nous avions raté le dernier bus.", "g": "pqp-before-past" },
         { "match": "Elles étaient parties avant mon arrivée.", "g": "pqp-etre-pronom" },
         { "match": "Si tu m'avais prévenu, je serais venu te chercher.", "g": "si-pqp" },
-        { "match": "Il m'a dit qu'il a déjà vu ce film.", "g": "pqp-indirect" },
-        { "match": "Si j'aurais su, je ne serais pas venu.", "g": "si-no-cond-pqp" },
+        {
+          "match": "Il m'a dit qu'il a déjà vu ce film.",
+          "g": "pqp-indirect",
+          "h": "按规范书面语判断：划线部分对吗？有错就改正",
+          "y": "规范书面语与考试要求过去时主句的间接引语把原话复合过去时退格为愈过去时 → avait déjà vu，口语里也听得到保留复合过去时的说法"
+        },
+        { "match": "Si j'aurais su, je ne serais pas venu.", "g": "si-pqp" },
         { "match": "Quand la police est arrivée, les voleurs s'étaient enfuis.", "g": "pqp-etre-pronom" },
-        { "match": "D'abord, j'ai perdu mes clés. Ensuite, j'ai appelé un serrurier.", "g": "pqp-before-past" }
+        { "match": "D'abord, j'ai perdu mes clés. Ensuite, j'ai appelé un serrurier.", "g": "pqp-before-past" },
+        { "match": "Je ne savais pas qu'il a déjà vendu sa maison.", "g": "pqp-formation" },
+        { "match": "Avant ce voyage, Paul n'avait jamais été en Bretagne et n'avait eu aucune occasion d'y aller.", "g": "pqp-formation" },
+        { "match": "Avant de déménager, nous avions eu plusieurs chats dans cette maison.", "g": "pqp-formation" },
+        { "match": "Avant l'ouverture du magasin, nous avions préparé toutes les vitrines.", "g": "pqp-formation" },
+        { "match": "À notre arrivée, la route avait été fermée à cause de la neige.", "g": "pqp-formation" },
+        { "match": "Avant le procès, la lettre avait été envoyée au juge.", "g": "pqp-formation" },
+        { "match": "Quand la police est arrivée, le voleur est déjà parti.", "g": "pqp-before-past" },
+        { "match": "Hier matin, j'ai ouvert la fenêtre puis j'ai préparé mon café.", "g": "pqp-before-past" },
+        { "match": "Hier, j'ai revu Marc. Il avait quitté son poste deux mois auparavant.", "g": "pqp-before-past" },
+        { "match": "Tu veux goûter ? Merci, j'ai déjà mangé ce midi.", "g": "pqp-before-past" },
+        { "match": "Quand le conférencier est entré, le public s'est levé aussitôt pour l'applaudir.", "g": "pqp-before-past" },
+        { "match": "Avant ce voyage en Islande, je n'avais jamais vu d'aurore boréale.", "g": "pqp-before-past" },
+        { "match": "Quand nous sommes arrivés à midi, le premier train était parti depuis deux heures, tandis que le second venait de quitter le quai.", "g": "pqp-before-past" },
+        { "match": "Quand Sophie m'a écrit en mai, nous ne nous étions pas vus depuis quatre ans.", "g": "pqp-before-past" },
+        { "match": "C'était la première fois que Claire avait visité cette vallée isolée.", "g": "pqp-before-past" },
+        { "match": "C'était la première fois que nous découvrions cette ville de nuit.", "g": "pqp-before-past" },
+        { "match": "Avant l'orage, Lucas avait rentré tous les vélos dans le garage.", "g": "pqp-etre-pronom" },
+        { "match": "Quand tu as appelé, j'avais déjà sorti.", "g": "pqp-etre-pronom" },
+        { "match": "Marie était déjà parti quand nous sommes arrivés.", "g": "pqp-etre-pronom" },
+        { "match": "Avant la réunion, les deux directrices s'étaient téléphoné pour accorder leurs positions.", "g": "pqp-etre-pronom" },
+        { "match": "Avant de se quitter, elles s'étaient parlé longuement.", "g": "pqp-etre-pronom" },
+        { "match": "Si tu m'as prévenu hier, je serais venu t'aider.", "g": "si-pqp" },
+        { "match": "Si nous avions acheté cet appartement en 2015, nous l'aurions revendu deux fois plus cher l'an dernier.", "g": "si-pqp" },
+        { "match": "Même si tu m'avais appelé hier soir, je n'aurais pas pu répondre.", "g": "si-pqp" },
+        { "match": "Même si elle était arrivée à l'heure, la salle aurait déjà été pleine.", "g": "si-pqp" },
+        { "match": "Elle m'a dit qu'elle a perdu ses clés la veille.", "g": "pqp-indirect" },
+        { "match": "Mon collègue me dit qu'il a déjà envoyé le rapport ce matin.", "g": "pqp-indirect" },
+        { "match": "Léa m'explique qu'elle a pris le train de huit heures.", "g": "pqp-indirect" },
+        { "match": "Paul a dit mardi : « J'ai fini hier. » En discours indirect : Paul a dit qu'il avait fini la veille.", "g": "pqp-indirect" },
+        { "match": "Elle m'a rappelé qu'elle avait déjà visité Rome avant notre rencontre.", "g": "pqp-indirect" },
+        { "match": "Les étudiantes avaient préparé un exposé très complet pour le séminaire.", "g": "pqp-avoir-agree" },
+        { "match": "Les filles avaient mangées avant notre arrivée.", "g": "pqp-avoir-agree" },
+        { "match": "Il a publié les photos qu'il avait pris en Bretagne.", "g": "pqp-avoir-agree" },
+        { "match": "Des romans policiers, mon frère en avait lu plus de vingt cet été-là.", "g": "pqp-avoir-agree" },
+        { "match": "À vingt ans, il n'avait rien oublié de son enfance.", "g": "pqp-adverbs" },
+        { "match": "Avant ce voyage, je n'avais vu jamais la mer.", "g": "pqp-adverbs" },
+        { "match": "En sortant du bureau tard le soir, je n'avais croisé personne dans l'escalier.", "g": "pqp-adverbs" },
+        { "match": "Avant l'annonce, elle n'avait prévenu personne de son départ.", "g": "pqp-adverbs" },
+        { "match": "Cette lettre, je l'avais déjà lue avant la réunion.", "g": "pqp-adverbs" },
+        { "match": "Ces documents, nous les avions déjà classés hier matin.", "g": "pqp-adverbs" },
+        { "match": "Si nous avions pris le premier vol, nous serions déjà à la maison maintenant.", "g": "pqp-mixed-regret" },
+        { "match": "Si tu avais accepté ce poste il y a deux ans, tu habiterais à Lyon aujourd'hui.", "g": "pqp-mixed-regret" },
+        { "match": "Si j'avais suivi des cours de piano enfant, j'en jouerais encore aujourd'hui.", "g": "pqp-mixed-regret" },
+        { "match": "Si elle avait gardé son ancien billet, elle pourrait demander un remboursement aujourd'hui.", "g": "pqp-mixed-regret" },
+        { "match": "Si seulement nous avions écouté la météo avant de partir en mer !", "g": "pqp-si-seulement" },
+        { "match": "Si seulement il était arrivé cinq minutes plus tôt hier !", "g": "pqp-si-seulement" },
+        { "match": "Si seulement j'ai écouté tes conseils !", "g": "pqp-si-seulement" },
+        { "match": "Si seulement il faisait beau aujourd'hui, nous pourrions pique-niquer !", "g": "pqp-si-seulement" },
+        { "match": "Elle a souri comme si rien ne s'était passé la veille.", "g": "pqp-comme-si" },
+        { "match": "Il m'a parlé comme s'il avait déjà lu tout le dossier avant moi.", "g": "pqp-comme-si" },
+        { "match": "Il me regardait comme s'il a vu un fantôme.", "g": "pqp-comme-si" },
+        { "match": "Ce matin, il agit comme s'il ne connaissait personne dans cette pièce.", "g": "pqp-comme-si" },
+        { "match": "Il nous a accueillis comme s'il avait préparé cette fête depuis des semaines.", "g": "pqp-comme-si" },
+        { "match": "Chaque été, quand les enfants avaient terminé la sieste, nous allions à la rivière.", "g": "pqp-habit-before" },
+        { "match": "Autrefois, dès que le boulanger avait sorti le pain du four, les clients entraient.", "g": "pqp-habit-before" },
+        { "match": "Bonjour madame, j'étais venu vous déposer les documents convenus.", "g": "pqp-polite" },
+        { "match": "Excusez-moi, nous étions passés voir si le colis était prêt.", "g": "pqp-polite" },
+        { "match": "Dans ce roman du XIXe siècle : « Dès qu'il eut fermé la porte, le silence retomba. »", "g": "pqp-vs-passe-ant" },
+        { "match": "Dans un récit oral : « Dès qu'il a eu terminé son discours, toute la salle a applaudi. »", "g": "pqp-vs-passe-ant" },
+        { "match": "Dans un témoignage oral : « Quand elle a eu rangé ses affaires, elle est repartie. »", "g": "pqp-vs-passe-ant" }
       ]
     },
     "gerondif": {

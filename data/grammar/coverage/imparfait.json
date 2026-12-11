@@ -2040,7 +2040,24 @@
       ],
       "from": [
         "A-02"
-      ]
+      ],
+      "cross": {
+        "topic": "comme-si-anterior",
+        "owner": {
+          "point": "comparaison-nuances",
+          "rule": "cn-comme-si"
+        },
+        "peers": [
+          {
+            "point": "imparfait",
+            "rule": "comme-si"
+          },
+          {
+            "point": "plus-que-parfait",
+            "rule": "pqp-comme-si"
+          }
+        ]
+      }
     },
     {
       "id": "imp-stylistic-uses-historic",

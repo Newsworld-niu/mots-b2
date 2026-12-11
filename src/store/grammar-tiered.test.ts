@@ -456,7 +456,7 @@ test("tense-b1 batch: old r/t aliases resolve to rule/pitfall ids and expand the
 test("plus-que-parfait: 细节 drills excluded by default, 课堂补充 t0 alias overlay, and r1+t0 dual-alias fade window", () => {
   const pqp = grammar.points.find((p) => p.id === "plus-que-parfait")!;
   const detailCount = pqp.drills.filter((d) => drillTier(pqp, d) === "detail").length;
-  assert.equal(detailCount, 2, "plus-que-parfait has 2 effective detail drills");
+  assert.equal(detailCount, 9, "plus-que-parfait has 9 effective detail drills");
   assert.equal(countMatchingDrills(pqp, {}, []), pqp.drills.length - detailCount);
   assert.equal(countMatchingDrills(pqp, {}, [], { includeDetail: true }), pqp.drills.length);
   assert.equal(practicableCount(pqp, {}, []), pqp.drills.length - detailCount);

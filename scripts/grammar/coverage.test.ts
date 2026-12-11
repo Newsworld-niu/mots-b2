@@ -27,6 +27,7 @@ const REQUIRED_ALL = [
   "conditionnel",
   "cond-incertain",
   "subjonctif",
+  "plus-que-parfait",
 ];
 
 test("normalization preserves full sentences", () => {
