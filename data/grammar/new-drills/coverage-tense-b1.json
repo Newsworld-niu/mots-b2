@@ -2665,14 +2665,14 @@
       },
       {
         "k": "c",
-        "s": "Hier, le pont était fermé, donc j'[ai dû] faire un long détour.",
+        "s": "Hier, le pont était fermé, donc [j'ai dû] faire un long détour et je suis arrivé en retard au bureau.",
         "x": [
-          ["aurais dû", "条件式过去时表示本该绕路却没绕，与桥已封的既成事实不符"],
-          ["devrais", "条件式现在时表示现在的建议，不合昨天已发生的被迫动作"],
-          ["dois", "现在时不配过去时间锚 Hier 和 était fermé"]
+          ["j'aurais dû", "条件式过去时表示本该做而没做，和后面确实迟到了对不上"],
+          ["je devrais", "条件式现在时说的是现在的建议，不合昨天已发生的事"],
+          ["je dois", "现在时不配 Hier 和 était fermé"]
         ],
         "h": "devoir（昨天实际上不得不绕路）",
-        "z": "昨天桥封了，所以我不得不绕了一大圈。",
+        "z": "昨天桥封了，所以我不得不绕了一大圈，上班迟到了。",
         "y": "昨天确实因封桥被迫绕了路，用复合过去时 j'ai dû（对比未做成的 j'aurais dû）。",
         "g": "devoir-cond-past"
       },
@@ -2758,11 +2758,11 @@
       },
       {
         "k": "c",
-        "s": "[Il n'est pas nécessaire d']imprimer le billet : la version sur téléphone suffit.",
+        "s": "[Il n'est pas nécessaire d'imprimer] le billet : la version sur téléphone suffit.",
         "x": [
-          ["Il ne faut pas", "表示「不许打印」，与电子版够用的「不必」语气不符"],
-          ["Il est interdit d'", "表示明文禁止，语意过重"],
-          ["Défense d'", "告示式严禁，不表示「不必」"]
+          ["Il ne faut pas imprimer", "表示「不许打印」，与电子版够用的「不必」语气不符"],
+          ["Il est interdit d'imprimer", "表示明文禁止，语意过重"],
+          ["Défense d'imprimer", "告示式严禁，不表示「不必」"]
         ],
         "h": "表达「没必要、不必」",
         "z": "不必打印车票：手机上的电子版就够了。",
@@ -2802,10 +2802,10 @@
       },
       {
         "k": "f",
-        "s": "Sur le trottoir glacé, je {suis failli} tomber.",
-        "r": ["ai failli"],
+        "s": "Sur le trottoir glacé, {je suis failli} tomber.",
+        "r": ["j'ai failli"],
         "z": "在结冰的人行道上，我差点摔倒。",
-        "y": "faillir 表示「差点儿」时助动词用 avoir，不用 être → ai failli。",
+        "y": "faillir 表示「差点儿」时助动词用 avoir，不用 être → j'ai failli。",
         "g": "periphrases-stages"
       },
       {
@@ -2865,14 +2865,14 @@
       },
       {
         "k": "c",
-        "s": "Marc [devait] nous retrouver à la gare, mais son train a été supprimé.",
+        "s": "Hier soir, Marc [devait] nous retrouver à la gare, mais son train a été supprimé.",
         "x": [
-          ["a dû", "复合过去时表示实际上被迫见了面，与列车取消矛盾"],
-          ["doit", "现在时不配过去语境 a été supprimé"],
-          ["aurait dû", "条件式过去时表责备「本该」，这里只是客观交代原定行程"]
+          ["a dû", "复合过去时表示实际上做了，与列车取消矛盾"],
+          ["doit", "现在时不配 Hier soir"],
+          ["doive", "虚拟式不能用于陈述主句"]
         ],
         "h": "devoir（表示过去的原计划）",
-        "z": "马克原计划到火车站和我们碰头，但他的列车被取消了。",
+        "z": "昨晚马克原计划到火车站和我们碰头，但他的列车被取消了。",
         "y": "过去原本的计划或安排用 devoir 的未完成过去时 devait。",
         "g": "devoir-imparfait"
       },
@@ -3012,14 +3012,14 @@
       },
       {
         "k": "c",
-        "s": "Le colis n'est pas arrivé : le transporteur [a pu] se tromper d'adresse.",
+        "s": "Dans « Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse », « a pu » exprime [une supposition sur le passé].",
         "x": [
-          ["pouvait", "未完成过去时表示当时有能力，不用于对包裹未到的实时推测"],
-          ["pourra", "简单将来时指向将来，不推测已经发生的寄送失误"],
-          ["savait", "savoir 表示懂得，不表示推测"]
+          ["une permission accordée", "没有人准许快递员送错地址，这里不是许可义"],
+          ["une action réussie", "a pu 常表示最终做成了，但这里是在猜包裹没到的原因"],
+          ["une obligation", "表示不得不要用 devoir"]
         ],
-        "h": "辨认 a pu 表示过去推测「有可能曾……」（pouvoir）",
-        "z": "包裹没送到：快递员可能是送错地址了。",
+        "h": "判断 a pu 在这句话里的意思",
+        "z": "在“包裹没送到：快递员可能是送错地址了”这句话里，a pu 表示对过去的推测。",
         "y": "a pu 在推测语境里可表示「有可能曾发生……」，后接不定式 se tromper。",
         "g": "pouvoir-pc-imparfait"
       },
@@ -3067,15 +3067,15 @@
       },
       {
         "k": "c",
-        "s": "Il est possible qu'elle soit déjà partie, mais il est probable qu'elle [arrivera] bientôt.",
+        "s": "Il est possible qu'elle vienne en voiture, mais il est probable qu'elle [prendra] le train.",
         "x": [
-          ["arrive", "此处与 bientôt 搭配指很快将到达，用将来时 arrivera 最明确，且避免与虚拟式同形"],
-          ["soit arrivée", "虚拟式过去时既语式不合 il est probable que，也与 bientôt 矛盾"],
-          ["arrivât", "虚拟式未完成过去时不用于肯定句 il est probable que"]
+          ["prenne", "虚拟式现在时；肯定句 il est probable que 按规范接直陈式"],
+          ["ait pris", "虚拟式过去时；肯定句 il est probable que 按规范接直陈式，这里说的也是之后的事"],
+          ["prît", "虚拟式未完成过去时，同样不合肯定句 il est probable que 后的直陈式"]
         ],
-        "h": "arriver（il est probable que 接直陈式，指很快将到）",
-        "z": "她可能已经出发了，但很可能很快就会到。",
-        "y": "il est possible que 接虚拟式，但肯定句 il est probable que 接直陈式，配 bientôt 用简单将来时 arrivera。",
+        "h": "prendre（il est probable que 后的语式，指之后的事）",
+        "z": "她可能开车来，但很可能会坐火车。",
+        "y": "il est possible que 接虚拟式（vienne）；肯定句 il est probable que 按规范接直陈式，说之后的事用简单将来时 prendra。",
         "g": "il-se-peut-que"
       },
       {
@@ -3092,7 +3092,7 @@
         "s": "— Tu crois qu'il pleuvra demain ? — [Ça se peut.]",
         "x": [
           ["Ça peut.", "漏了自反代词 se，习惯简答为 Ça se peut."],
-          ["Il se peut.", "il se peut 通常要接 que 从句，单独简答说 Ça se peut."],
+          ["Ça est possible.", "ça 在 est 前要说成 c'：C'est possible."],
           ["Ça peut-être.", "peut-être 是副词，单独回答只说 Peut-être.，不加 ça"]
         ],
         "h": "辨认口语中回应「有可能」的习惯简答",
@@ -3157,22 +3157,22 @@
       {
         "k": "f",
         "s": "{Je ne suis pas permis de} sortir ce soir.",
-        "r": ["Je n'ai pas le droit de", "Il ne m'est pas permis de"],
+        "r": ["Je n'ai pas le droit de", "Il ne m'est pas permis de", "Je ne suis pas autorisé à", "Je ne suis pas autorisée à"],
         "z": "我今晚不许出门。",
         "y": "il est permis de 是无人称结构，人作主语表达「被允许 / 不许」用 avoir le droit de（或无人称 il ne m'est pas permis de）。",
         "g": "permission-ability-phrases"
       },
       {
         "k": "c",
-        "s": "Après plusieurs essais, elle a [réussi à] ouvrir la serrure bloquée.",
+        "s": "Après plusieurs essais, elle a [réussi à] débloquer la serrure.",
         "x": [
           ["réussi de", "réussir 接不定式用介词 à，不用 de"],
           ["réussi pour", "réussir 接不定式用介词 à，不用 pour"],
           ["réussi", "réussir 接动词不定式不能省略介词 à"]
         ],
         "h": "réussir + 介词 + 不定式",
-        "z": "试了好几次之后，她终于打开了卡住的锁。",
-        "y": "réussir 和 parvenir 接不定式都用介词 à → a réussi à ouvrir。",
+        "z": "试了好几次之后，她终于把锁弄开了。",
+        "y": "réussir 和 parvenir 接不定式都用介词 à → a réussi à débloquer。",
         "g": "permission-ability-phrases"
       },
       {
@@ -3190,7 +3190,7 @@
         "x": [
           ["vient de", "venir de + 不定式意为「刚拿完」，与他前来取钥匙的意思不同"],
           ["vient à", "venir à + 不定式表示「碰巧、万一」，不表前来做某事"],
-          ["vient pour", "venir 直接接不定式表示来做某事，此处不需要加 pour"]
+          ["vient en", "venir 表示来做某事时直接接不定式，en 后不能接不定式"]
         ],
         "h": "区分「来做某事」与「刚做完某事」（venir）",
         "z": "他是来拿今天早上落在这儿的钥匙的。",
@@ -3260,15 +3260,15 @@
       },
       {
         "k": "c",
-        "s": "Ne bouge pas, ton colis [vient juste d']arriver à l'accueil.",
+        "s": "Ne bouge pas, ton colis [vient juste d'arriver] à l'accueil.",
         "x": [
-          ["vient d'juste", "juste 要放在介词 de 之前，且 d' 后接元音或哑音 h"],
-          ["juste vient d'", "副词 juste 不能放在主语和变位动词 vient 之间"],
-          ["est venu juste d'", "近过去时通常只用现在时或未完成过去时，不用复合过去时"]
+          ["juste vient d'arriver", "juste 不放在主语和变位动词之间"],
+          ["est venu juste d'arriver", "最近过去时的 venir 只用现在时或未完成过去时"],
+          ["vient juste arriver", "表示刚刚做完要有 de：venir de + 不定式"]
         ],
         "h": "venir de 加副词 juste 强调「才刚刚」",
         "z": "别动，你的包裹才刚刚送到前台。",
-        "y": "强调「才刚刚」时，副词 juste 放在 venir 和 de 之间 → vient juste d'。",
+        "y": "强调「才刚刚」时，副词 juste 放在 venir 和 de 之间 → vient juste d'arriver。",
         "g": "venir-de-no-time"
       },
       {
@@ -3329,14 +3329,14 @@
       },
       {
         "k": "c",
-        "s": "Après des semaines d'hésitation, il a [fini par] accepter ce poste.",
+        "s": "Après des semaines d'hésitation, il a [fini par] signer ce contrat.",
         "x": [
-          ["fini de", "finir de 表示「做完」，不表示犹豫之后「终于接受」"],
+          ["fini de", "finir de 表示做完，不表示犹豫之后终于签了"],
           ["fini à", "finir 接不定式不用介词 à"],
           ["mis à", "se mettre à 须用代词式（s'est mis à）且意为「开始」，不是「终于」"]
         ],
         "h": "表达一番波折后「终于、最终」",
-        "z": "犹豫了好几周后，他终于接受了这个职位。",
+        "z": "犹豫了好几周后，他终于签了这份合同。",
         "y": "finir par + 不定式表示经过一段时间或波折后「终于、最终做了某事」。",
         "g": "periphrases-more"
       },
@@ -3420,11 +3420,11 @@
       },
       {
         "k": "c",
-        "s": "En apprenant la nouvelle, j'[ai failli] m'évanouir de surprise.",
+        "s": "En apprenant la nouvelle, [j'ai failli] m'évanouir de surprise.",
         "x": [
-          ["me suis failli", "自反代词属于后面的 évanouir，不前置到 faillir 前，且 faillir 不用 être"],
-          ["suis failli", "faillir 复合过去时助动词用 avoir，不用 être"],
-          ["m'ai failli", "自反代词 m' 应留在不定式 évanouir 前，不移到 faillir 前"]
+          ["je me suis failli", "自反代词属于后面的 évanouir，不前置到 faillir 前，且 faillir 不用 être"],
+          ["je suis failli", "faillir 复合过去时助动词用 avoir，不用 être"],
+          ["je m'ai failli", "自反代词 m' 应留在不定式 évanouir 前，不移到 faillir 前"]
         ],
         "h": "辨认后接代词式不定式时 faillir 的助动词",
         "z": "听到这个消息，我惊讶得差点晕过去。",

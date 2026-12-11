@@ -287,7 +287,7 @@
         "Hier j'ai dû rentrer à pied, mais j'aurais dû vérifier l'horaire du dernier bus."
       ],
       "drills": [
-        { "s": "Hier, le pont était fermé, donc j'ai dû faire un long détour." }
+        { "s": "Hier, le pont était fermé, donc j'ai dû faire un long détour et je suis arrivé en retard au bureau." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ai dû 与 aurais dû 对比", "status": "unchecked" }
@@ -856,7 +856,7 @@
         "Nous devions partir dès samedi matin, puis la tempête a tout retardé."
       ],
       "drills": [
-        { "s": "Marc devait nous retrouver à la gare, mais son train a été supprimé." },
+        { "s": "Hier soir, Marc devait nous retrouver à la gare, mais son train a été supprimé." },
         { "s": "Nous devions partir samedi matin et nous avons bien pris la route à l'aube." }
       ],
       "refs": [
@@ -1039,7 +1039,7 @@
         "Le dossier n'est plus sur le bureau : quelqu'un a pu le déplacer par erreur."
       ],
       "drills": [
-        { "s": "Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse." }
+        { "s": "Dans « Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse », « a pu » exprime une supposition sur le passé." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "a pu 的认识情态推测义", "status": "unchecked" }
@@ -1151,7 +1151,7 @@
         "Il est possible qu'elle vienne, mais il est probable qu'elle restera chez elle ; peut-être qu'elle téléphonera."
       ],
       "drills": [
-        { "s": "Il est possible qu'elle soit déjà partie, mais il est probable qu'elle arrivera bientôt." }
+        { "s": "Il est possible qu'elle vienne en voiture, mais il est probable qu'elle prendra le train." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "possible 与 probable 后的语式", "status": "unchecked" }
@@ -1404,7 +1404,7 @@
         "Il a réussi à convaincre le jury, ce qui lui a permis de parvenir à son objectif."
       ],
       "drills": [
-        { "s": "Après plusieurs essais, elle a réussi à ouvrir la serrure bloquée." },
+        { "s": "Après plusieurs essais, elle a réussi à débloquer la serrure." },
         { "s": "Cette bourse lui a permis de poursuivre ses recherches à Lyon." }
       ],
       "refs": [
@@ -1714,7 +1714,7 @@
         "Après trois heures de discussion, ils ont fini par trouver un compromis."
       ],
       "drills": [
-        { "s": "Après des semaines d'hésitation, il a fini par accepter ce poste." }
+        { "s": "Après des semaines d'hésitation, il a fini par signer ce contrat." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "finir par + 不定式结果义", "status": "unchecked" }
