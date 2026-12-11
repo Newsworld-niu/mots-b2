@@ -14265,6 +14265,12 @@
     "causatif": {
       "format": "tiered",
       "category": "syntax",
+      "related": [
+        "passif-autres",
+        "infinitif",
+        "passif",
+        "imperatif"
+      ],
       "intro": "{v:faire} + 不定式表示「让 / 请某人做某事」，{v:laisser} + 不定式表示「允许、听任」，voir、entendre、regarder、écouter、sentir + 不定式表示「看见 / 听见某人做某事」。掌握施事者与介词 {p:à} / {p:par} 的分工、宾语代词位置以及 {v:fait} / {v:laissé} / 感官动词的过去分词配合，就能准确驾驭 B2 书面与口语使役句。",
       "motto": "faire 与不定式紧连：施事后置，直宾已有换 à/par，代词放前，fait 恒不变",
       "decide": [
@@ -14301,27 +14307,37 @@
           "id": "caus-faire-basic",
           "tier": "core",
           "group": "faire + 不定式核心结构",
-          "h": "faire + 不定式基本语序：紧密相连，施事后置，省施事表「请人做」",
-          "text": "{v:faire} + 动词不定式构成使役整体，中间不插入名词施事者或介词。不定式本身不带直接宾语时（如 rire、travailler、venir），施事者直接放在不定式后面作直接宾语（Le prof fait travailler ses élèves）；如果不说出施事者、只接不定式的直接宾语，结构表示「请人 / 找人做某事」（Elle fait réparer sa voiture）。",
+          "h": "faire + 不定式：紧连、施事后置",
+          "text": "{v:faire} + 动词不定式构成使役整体，中间不插入名词施事者或介词。不定式本身不带直接宾语时（如 rire、travailler、venir），施事者直接放在不定式后面作直接宾语（Le prof fait travailler ses élèves）；如果不说出施事者、只接不定式的直接宾语，结构表示「请人 / 找人做某事」，靠语境识别实际执行动作的人（Elle fait réparer sa voiture）。\n注意两点边界：{v:faire} 表示致使、促使某人去做，{v:laisser} 表示允许、听任某人去做；另外，复合时态里使役结构的助动词用 {v:avoir}（avoir fait），哪怕后面的不定式是 venir、partir 这类运动动词，也写 Elle a fait venir le médecin，不用 être。",
           "formula": [
-            "主语 + {v:faire} + 不定式 + 施事者（不定式无直宾）",
-            "主语 + {v:faire} + 不定式 + 直接宾语（不提施事者 = 请人做）"
+            "主语 + {v:faire} + 不定式 + 施事者（无直宾）/ + 直接宾语（省施事 = 请人做）",
+            "复合时态助动词：{v:avoir fait} + 不定式（含 venir / partir 等运动动词）"
           ],
           "ex": [
             [
               "Le professeur {v:fait travailler} ses élèves avant l'examen.",
               "老师考前让学生们用功。",
-              "travailler 无直宾 → 施事者 ses élèves 紧跟不定式后"
+              "travailler 无直宾 → 施事者 ses élèves 紧跟不定式后作直宾"
             ],
             [
               "Elle {v:fait réparer} sa voiture chez un garagiste.",
               "她请修车师傅修车。",
-              "不写施事者 → faire réparer 表示「找人修」"
+              "省去施事者 → faire réparer 表示「找人修」，靠语境识别修车者"
             ],
             [
               "Son imitation a {v:fait rire} toute la classe.",
               "他的模仿逗得全班大笑。",
               "faire 与不定式 rire 紧连，中间不插介词或名词"
+            ],
+            [
+              "Elle {v:laisse} son fils {v:choisir} son livre.",
+              "她允许儿子自己挑书。",
+              "laisser 表允许，区别于 faire 表致使"
+            ],
+            [
+              "Elle {v:a fait venir} le médecin dès le matin.",
+              "她一早就请来了医生。",
+              "即使不定式是 venir，使役复合时态助动词仍是 avoir"
             ]
           ]
         },
@@ -14329,17 +14345,17 @@
           "id": "caus-agent-a-par",
           "tier": "core",
           "group": "faire + 不定式核心结构",
-          "h": "不定式已有直宾时：施事者用 à（代词 lui / leur）或 par（消歧）",
-          "text": "当 faire 后面的不定式本身已经带有直接宾语（如 lire ce roman、rédiger le rapport）时，一句话不能出现两个直接宾语，真正执行动作的施事者须改由 {p:à}（名词前按规缩合为 au / aux，代词换间接宾语 {c:lui} / {c:leur}）或 {p:par}（代词用重读形式 {p:par} lui / elle / eux）引出。当 « à + 人 » 容易产生「给某人……」还是「让某人……」的歧义时，优先用 {p:par} 明确施事者。",
+          "h": "不定式已有直宾：施事用 à 或 par",
+          "text": "当 faire 后面的不定式本身已经带有直接宾语（如 lire ce roman、rédiger le rapport）时，一句话不能出现两个直接宾语，施事者不能插在 faire 和不定式之间，须放到不定式后由 {p:à}（缩合为 au / aux，代词换间接宾语 {c:lui} / {c:leur}）或 {p:par}（代词用重读形式 {p:par} lui / elle / eux）引出。当 « à + 人 » 容易产生「给某人……」还是「让某人……」的歧义时，推荐用 {p:par} 明确施事者（用 à 在语境明确时也可以）。\n不定式带间接宾语（如 penser à、renoncer à）时，施事作直宾更稳妥（Cela le fait penser à…）；用间接宾语的写法（Ça lui fait penser à…）也很常见，读到能认。",
           "formula": [
-            "主语 + {v:faire} + 不定式 + 直接宾语 + {p:à} / {p:par} + 施事者",
-            "代词化：{p:à} + 人 → 间宾 {c:lui} / {c:leur} · {p:par} + 人 → {p:par} + 重读代词"
+            "主语 + {v:faire} + 不定式 + 直接宾语 + {p:à} / {p:par} + 施事者（有歧义时推荐 {p:par}）",
+            "代词化：{p:à} + 人 → {c:lui} / {c:leur} · {p:par} + 人 → {p:par} + 重读代词 · penser à 类：施事作直宾更稳妥"
           ],
           "ex": [
             [
               "J'ai {v:fait lire} ce texte {p:à} mes étudiants.",
               "我让学生们读了这篇文章。",
-              "lire 已有直宾 ce texte → 施事者用 à 引出"
+              "lire 已有直宾 ce texte → 施事者用 à 引出，不插在 faire 与不定式间"
             ],
             [
               "Le professeur {c:leur} a {v:fait recopier} tout le chapitre.",
@@ -14349,7 +14365,22 @@
             [
               "Il a {v:fait rédiger} la lettre {p:par} son avocat.",
               "他让律师起草了这封信。",
-              "用 par 避免 à son avocat 产生「写给律师」的歧义"
+              "à 有歧义时推荐用 par 明确施事者"
+            ],
+            [
+              "Ce dossier, je l'ai {v:fait vérifier} {p:par} {c:lui}.",
+              "这份档案我让他核查过了。",
+              "par 引出的施事代词化为 par + 重读代词 lui"
+            ],
+            [
+              "Cette musique {c:le} {v:fait penser} {p:à} son enfance.",
+              "这段音乐让他想起自己的童年。",
+              "penser à 不带直宾，施事作直宾 le 更稳妥"
+            ],
+            [
+              "Ce parfum {c:lui} {v:fait penser} {p:à} sa grand-mère.",
+              "这种香气让他想起自己的祖母。",
+              "lui fait penser à 在当代法语中很常见，读到能认"
             ]
           ]
         },
@@ -14358,7 +14389,7 @@
           "tier": "core",
           "group": "faire + 不定式核心结构",
           "h": "代词位置：faire + 不定式前置，肯定命令式后置连字符",
-          "text": "在 {v:faire} + 不定式结构里，直宾代词与间宾施事代词都提到 faire（复合时态即助动词，情态动词后即不定式 faire）之前，不插在 faire 和不定式之间（Je {c:le lui} ai fait lire、Je vais {c:la} faire installer、Ne {c:les} fais pas attendre）。双代词按常规顺位排列（me / te / nous / vous 在 le / la / les 前；le / la / les 在 lui / leur 前）。肯定命令式中代词用连字符接在 faire 后（{v:Fais}-{c:le-lui} lire），否定命令式回到动词前。laisser 和感官动词的施事代词同样置于其前（Je {c:les} entends chanter、Ne {c:la} laisse pas sortir）。",
+          "text": "在 {v:faire} + 不定式结构里，直宾代词与间宾施事代词都提到 faire（复合时态即助动词，情态动词后即不定式 faire）之前，不插在 faire 和不定式之间（Je {c:le lui} ai fait lire、Je vais {c:la} faire installer）。双代词按常规顺位排列（me / te / nous / vous 在 le / la / les 前；le / la / les 在 lui / leur 前）。\n否定结构 {k:ne} … {k:pas} 围住变位动词 faire 或助动词，宾语代词留在 ne 后面（Je ne le fais pas réparer）。肯定命令式中代词用连字符接在 faire 后（{v:Fais}-{c:le-lui} lire）；否定命令式代词回到 faire 前面（{k:Ne} {c:me} {v:fais} {k:pas} attendre）。laisser 和感官动词的施事代词同样置于其前（Je {c:les} entends chanter、Ne {c:la} laisse pas sortir）。",
           "formula": [
             "陈述 / 否定 / 助动词：主语 + ({k:ne}) + 代词 + {v:faire}（或助动词 + {v:fait}）+ 不定式 (+ {k:pas})",
             "情态 + faire：主语 + devoir / aller + 代词 + {v:faire} + 不定式",
@@ -14368,7 +14399,7 @@
             [
               "Je {c:le lui} ai {v:fait} lire avant la réunion.",
               "会前我让他读过这份材料。",
-              "直宾 le 与施事间宾 lui 一并放在助动词 ai 前"
+              "直宾 le 与施事间宾 lui 一并放在助动词 ai 前，顺位 le lui"
             ],
             [
               "Ces contrats, je vais {c:les} {v:faire signer} demain.",
@@ -14379,6 +14410,16 @@
               "{v:Fais}-{c:le-lui} lire dès ce soir !",
               "今晚就让他读吧！",
               "肯定命令式：代词用连字符接在 faire 后，直宾 le 在间宾 lui 前"
+            ],
+            [
+              "Je {k:ne} {c:le} {v:fais} {k:pas} réparer aujourd'hui.",
+              "我今天不拿它去修。",
+              "否定 ne … pas 围住代词与变位动词 faire"
+            ],
+            [
+              "{k:Ne} {c:me} {v:fais} {k:pas} attendre trop longtemps !",
+              "别让我等太久！",
+              "否定命令式：代词 me 回到 faire 前，不后置"
             ]
           ]
         },
@@ -14386,11 +14427,11 @@
           "id": "caus-fait-invar",
           "tier": "core",
           "group": "faire + 不定式核心结构",
-          "h": "过去分词 fait + 不定式恒不变（含 avoir 与 se faire）",
-          "text": "只要 {v:fait} 后面紧跟动词不定式，无论是助动词 avoir（la maison qu'ils ont {v:fait} construire、les étudiantes que le jury a {v:fait} patienter）还是代词式 se faire（elle s'est {v:fait} dépanner、les deux sœurs se sont {v:fait} opérer），过去分词 {v:fait} 恒保持阳性单数不变（对齐「过去分词配合」与「被动的其他说法」）。对比：单独使用 faire 且不带不定式时，仍按前置直宾正常配合（la tarte qu'elle a fait{a:e}）。",
+          "h": "过去分词 fait + 不定式不变（含 se faire）",
+          "text": "只要 {v:fait} 后面紧跟动词不定式，无论是助动词 avoir（la maison qu'ils ont {v:fait} construire、les étudiantes que le jury a {v:fait} patienter）还是代词式 se faire（elle s'est {v:fait} dépanner、les deux sœurs se sont {v:fait} opérer），过去分词 {v:fait} 保持阳性单数不变（对齐「过去分词配合」与「被动的其他说法」）。对比：单独使用 faire 且不带不定式时，仍按前置直宾正常配合（la tarte qu'elle a fait{a:e}）。",
           "formula": [
-            "前置阴性 / 复数宾语 + avoir / s'être（se faire）+ {v:fait}（恒不变）+ 不定式",
-            "对比单独 faire（无不定式）：la robe qu'elle a fait{a:e}（正常配合）"
+            "前置阴性 / 复数宾语 + avoir / s'être（se faire）+ {v:fait}（不变）+ 不定式",
+            "对比单独 faire（无不定式）：la tarte qu'elle a fait{a:e}（正常配合）"
           ],
           "ex": [
             [
@@ -14401,12 +14442,17 @@
             [
               "Les deux sœurs {c:se} sont {v:fait} opérer le même jour.",
               "两姐妹在同一天做了手术。",
-              "se faire + 不定式助动词为 être，fait 仍恒不变"
+              "se faire + 不定式助动词为 être，fait 仍不变"
             ],
             [
               "Les témoins que le juge a {v:fait} comparaître ont confirmé les faits.",
               "法官传唤出庭的证人证实了事实。",
               "前置阳性复数直宾 que 后接 a fait comparaître → fait 不加 s"
+            ],
+            [
+              "La tarte qu'elle a fait{a:e} hier est délicieuse.",
+              "她昨天做的那个派非常美味。",
+              "后面没有不定式，单独 faire 按前置直宾正常配合 → faite"
             ]
           ]
         },
@@ -14414,8 +14460,8 @@
           "id": "caus-se-faire-laisser",
           "tier": "advanced",
           "group": "代词式使役与感官配合",
-          "h": "se faire（请人做 / 遭遇）与 se laisser / laisser + 主动不定式",
-          "text": "主语既是动作的承受者或受益者时，用代词式使役结构，后面接主动不定式而非过去分词：{c:se} {v:faire} + 不定式表示请人为自己做某事（se faire couper les cheveux）或遭遇不快之事（se faire voler son portefeuille、se faire huer）；{c:se} {v:laisser} + 不定式表示听任、经不住（se laisser convaincre、ne pas se laisser impressionner）；非代词 {v:laisser} + 人 + 不定式表示允许或放任某人做某事（Laisse-moi finir）。",
+          "h": "se faire 与 se laisser + 不定式",
+          "text": "主语既是动作的承受者或受益者时，用代词式使役结构，后面接主动不定式而非过去分词：{c:se} {v:faire} + 不定式表示请人为自己做某事（se faire couper les cheveux）或遭遇不快之事（se faire voler son portefeuille、se faire huer），是否自愿由语境决定；{c:se} {v:laisser} + 不定式表示听任、经不住（se laisser convaincre、ne pas se laisser impressionner）；非代词 {v:laisser} + 人 + 不定式表示允许或放任某人做某事（Laisse-moi finir）。",
           "formula": [
             "主语 + {c:se} {v:faire} + 主动不定式（请人为自己做 / 遭遇不幸）",
             "主语 + {c:se} {v:laisser} + 主动不定式（听任自己被……）· {v:laisser} + 人 + 不定式（允许）"
@@ -14427,6 +14473,11 @@
               "se faire + 主动不定式 voler（不用过去分词 volé）表遭遇"
             ],
             [
+              "Il {c:s'}est {v:fait couper} les cheveux avant l'entretien.",
+              "面试前他找理发师剪了头发。",
+              "se faire + 不定式在服务语境下表主动安排请人为自己做"
+            ],
+            [
               "Il {c:s'}est {v:laissé convaincre} par les arguments du vendeur.",
               "他被售货员的说法说动了。",
               "se laisser + 主动不定式 convaincre，含听任、未加抵抗的意味"
@@ -14435,6 +14486,11 @@
               "Ne {c:te} {v:laisse} pas impressionner par ses menaces.",
               "别被他的威胁吓住。",
               "否定命令式 ne te laisse pas + 主动不定式 impressionner"
+            ],
+            [
+              "{v:Laisse}-{c:moi} finir cette phrase !",
+              "让我把这句话说完！",
+              "非代词 laisser + 人 + 不定式表示允许、放任"
             ]
           ]
         },
@@ -14470,17 +14526,17 @@
           "id": "caus-laisse-pp",
           "tier": "advanced",
           "group": "代词式使役与感官配合",
-          "h": "laissé + 不定式（1990 推荐不变，传统两可）vs 单独 laisser 正常配合",
-          "text": "{v:laissé} 后面接不定式时，1990 年正字法修订建议比照 fait 保持不变（Les enfants que tu as {v:laissé} jouer），传统语法则按感官动词规则、前置直宾为施事时配合（laissés），现代标准法语与考试对两种写法均接受（对齐「过去分词配合」）。注意区分不带不定式的单独 laisser（「放着、留下」）：此时没有使役不定式，遇前置直宾必须按常规 avoir 规则配合（Ces vieilles chaises, nous les avons laiss{a:ées} dehors）。",
+          "h": "laissé + 不定式的配合与单独 laisser 的配合",
+          "text": "{v:laissé} 后面接不定式时，1990 年正字法修订推荐比照 fait 保持不变（Les enfants que tu as {v:laissé} jouer），传统语法按感官动词规则在施事配合（laissés）也对，现代标准法语与考试对两种写法均接受（对齐「过去分词配合」）。注意区分不带不定式的单独 laisser（「放着、留下」）：此时没有使役不定式，遇前置直宾必须按常规 avoir 规则配合（Ces vieilles chaises, nous les avons laiss{a:ées} dehors）。",
           "formula": [
-            "{v:laissé} + 不定式 → 1990 正字法推荐不变（传统按施事配合亦可）",
+            "{v:laissé} + 不定式 → 1990 正字法推荐不变（传统按施事配合也对）",
             "单独 {v:laisser}（无不定式）+ 前置直宾 → 按常规 avoir 规则配合"
           ],
           "ex": [
             [
               "Les enfants que tu as {v:laissé} jouer dans le jardin sont rentrés.",
               "你放在花园里玩的孩子们回来了。",
-              "laissé + 不定式：1990 推荐不变（传统写法 laissés 同样成立）"
+              "laissé + 不定式：1990 推荐不变（传统写法 laissés 也对）"
             ],
             [
               "Ces vieilles chaises, nous les avons laiss{a:ées} dehors tout l'hiver.",
@@ -14494,27 +14550,65 @@
           "tier": "advanced",
           "group": "代词式使役与感官配合",
           "h": "laisser 与感官动词的施事位置及双宾语代词格位",
-          "text": "与 faire 不同，{v:laisser} 和感官动词后面的名词施事者既可放在不定式前，也可放在不定式后（J'entends les oiseaux chanter / J'entends chanter les oiseaux）。当不定式另带一个宾语代词时，现代法语常见「施事作直宾留前 + 宾语代词紧贴不定式前」（Je {c:l'}ai vu {c:la} réparer，这里 l' 是 voir 的直接宾语）；书面语也见把双代词一并提前、同时让施事退为间接宾语的写法（Je {c:la lui} ai laissé lire）。留意施事代词格位随结构变化：直接放不定式前时施事必须是直宾，不可混写成 *Je lui ai vu la réparer。",
+          "text": "与 faire 不同，{v:laisser} 和感官动词后的不定式不带直宾时，名词施事者既可放在不定式前，也可放在不定式后（J'entends les oiseaux chanter / J'entends chanter les oiseaux）；不定式另带直接宾语时，名词施事者通常放在不定式前（J'ai vu mon frère réparer cette bicyclette）。\n宾语代词留在不定式前时，施事用直宾（Je {c:l'}ai vu {c:la} réparer，这里 l' 是 voir 的直接宾语，不可把 faire 的规则混套成 *Je lui ai vu la réparer）；两个代词一起提前时施事才变成 lui（Je {c:la lui} ai vu réparer、Je {c:la lui} ai laissé lire，书面，读到能认）。另外，Je {c:lui} ai entendu dire que… 是正确用法，读到能认；Je {c:l'}entends {c:qui} chante 这种感官动词 + 关系从句的说法也常见，读到能认。",
           "formula": [
-            "名词施事：感官 / laisser + 施事 + 不定式 或 + 不定式 + 施事（均可）",
+            "名词施事：无直宾可前可后；有直宾时施事通常在不定式前",
             "现代常见：主语 + 施事直宾（{c:le/la/les}）+ 感官 / laisser + 宾语代词 + 不定式",
-            "书面双前置：主语 + 宾语直宾 + 施事间宾（{c:lui/leur}）+ 感官 / laisser + 不定式"
+            "书面双前置：Je {c:la lui} ai laissé lire · Je {c:lui} ai entendu dire que… · Je {c:l'}entends {c:qui} chante（读到能认）"
           ],
           "ex": [
             [
               "J'entends les oiseaux {v:chanter} dès l'aube.",
               "天一亮我就听见鸟儿歌唱。",
-              "感官动词后名词施事 les oiseaux 可置于不定式 chanter 之前"
+              "感官动词后不定式无直宾时，名词施事 les oiseaux 可在不定式前或后"
+            ],
+            [
+              "J'ai {v:vu} mon frère {v:réparer} cette bicyclette.",
+              "我看见哥哥修了这辆自行车。",
+              "不定式另带直接宾语 cette bicyclette → 名词施事 mon frère 放在不定式前"
             ],
             [
               "Cette bicyclette ? Je {c:l'}ai vu {c:la} réparer hier matin.",
               "这辆自行车？我昨天早上看见他在修它。",
-              "现代常见：l' 作 voir 的直宾施事，la 放在不定式 réparer 前"
+              "宾语代词 la 留在不定式前时，施事须用直宾 l'，不能用 lui"
             ],
             [
               "Cette lettre ? Je {c:la lui} ai {v:laissé} lire avant de l'envoyer.",
               "这封信？寄出前我让他读过了。",
-              "书面双代词前置：la 为直宾，施事退为间宾 lui"
+              "书面双代词前置：la 为直宾，施事退为间宾 lui，读到能认"
+            ],
+            [
+              "Je {c:lui} ai {v:entendu dire} qu'il quitterait la ville en juin.",
+              "我听他说过他六月会离开这座城市。",
+              "Je lui ai entendu dire que… 是正确用法，读到能认"
+            ],
+            [
+              "Je {c:l'}entends {c:qui} {v:chante} dans le couloir.",
+              "我听见他在走廊里唱歌。",
+              "感官动词 + 关系从句 qui chante 突出正在进行，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "caus-rendre-adj",
+          "tier": "advanced",
+          "group": "使役的边界",
+          "h": "「使……变得」+ 形容词：用 rendre，不用 faire",
+          "text": "{v:faire} 后面接动词不定式；想表达「使某人或某物变得 + 形容词」（如使人难过、使工作更轻松）时，必须用 {v:rendre} + 宾语 + 形容词，不能用 faire。形容词须随宾语配合性数；在复合时态里如果直接宾语提前，过去分词 rendu 也要一并随宾语配合（Cette nouvelle les a rendues tristes）。",
+          "formula": [
+            "主语 + {v:rendre} + 宾语 + 形容词（形容词随宾语配合性数）",
+            "前置直宾复合时态：les a rend{a:ues} trist{a:es}（rendu 与形容词都随宾语配合）"
+          ],
+          "ex": [
+            [
+              "Cette nouvelle {c:l'}a {v:rendu} {a:triste}.",
+              "这个消息让他很难过。",
+              "「使……变得 + 形容词」用 rendre，不用 faire"
+            ],
+            [
+              "Cette nouvelle {c:les} a rend{a:ues} trist{a:es}.",
+              "这个消息让她们很难过。",
+              "前置阴性复数直宾 les → 过去分词 rendues 与形容词 tristes 同步配合"
             ]
           ]
         },
@@ -14522,27 +14616,32 @@
           "id": "caus-pronominal-drop-se",
           "tier": "detail",
           "group": "特殊使役与习语",
-          "h": "代词式不定式在 faire 后省去 se（laisser 后常见保留）",
-          "text": "当本身是代词式的动词（s'asseoir、se taire、se lever、se souvenir 等）紧跟在 {v:faire} 后面构成使役时，反身代词 se 通常省略，直接写 faire asseoir、faire taire、faire lever（不说 *faire s'asseoir）。而在 {v:laisser} 后面，代词式不定式则常见保留 se（laisser les invités se reposer），部分高频词亦可省略（laisser reposer）。",
+          "h": "代词式不定式在 faire 后常省 se",
+          "text": "在 {v:faire} 后面，asseoir、taire、lever、coucher 这类常见搭配推荐省去 se（faire asseoir、faire taire、faire lever），保留 se 的写法也见于当代用法，读到能认。\n在 {v:laisser} 后面，代词式不定式常保留 se（laisser les enfants se reposer），读到能认。至于 s'évanouir、s'enfuir、se souvenir 这类本质代词式动词，在 faire 后保留或省略 se 的写法都见，读到能认，自己写时可以换一种说法。",
           "formula": [
-            "{v:faire} + 去掉 se 的动词不定式：faire asseoir · faire taire · faire lever",
-            "{v:laisser} + 施事 + {c:se} + 不定式（常见保留 se）"
+            "{v:faire} + asseoir / taire / lever / coucher（推荐省 se，保留 se 亦见，读到能认）",
+            "{v:laisser} + 施事 + {c:se} + 不定式（常保留 se）· 本质代词式动词（s'évanouir 等）留省都见"
           ],
           "ex": [
             [
               "L'hôtesse a {v:fait asseoir} les invités dans le salon.",
               "女主人请客人们在客厅就座。",
-              "s'asseoir 在 faire 后省去 se → fait asseoir"
+              "faire 后接 asseoir 推荐省去 se，保留 se 也见于当代用法"
             ],
             [
               "Fais-{c:le} {v:taire}, nous n'entendons plus le conférencier !",
               "让他安静点，我们再也听不清演讲人说话！",
-              "se taire 在 faire 后省去 se → Fais-le taire"
+              "se taire 在 faire 后推荐省去 se → Fais-le taire"
             ],
             [
               "Laisse les enfants {c:se} {v:reposer} après cette longue marche.",
               "长途步行之后，让孩子们休息一下吧。",
-              "laisser 后代词式不定式常保留 se"
+              "laisser 后代词式不定式常保留 se，读到能认"
+            ],
+            [
+              "La chaleur a {v:fait s'évanouir} deux spectateurs.",
+              "酷热使两名观众晕倒了。",
+              "本质代词式动词 s'évanouir 在 faire 后留省 se 都见，读到能认"
             ]
           ]
         },
@@ -14551,26 +14650,36 @@
           "tier": "detail",
           "group": "特殊使役与习语",
           "h": "双重使役 faire faire 与高频使役搭配",
-          "text": "faire 可以直接带自己的不定式构成 {v:faire faire}（请人制作 / 定做，如 faire faire un costume sur mesure；主语为自己定做用 se faire faire，复合时态里第一个 fait 仍恒不变）。此外，B2 报刊与口语中有一批常用固定使役表达：{v:faire venir}（请来、叫来）、{v:faire savoir}（通知、告知）、{v:faire remarquer}（指出）、{v:faire attendre}（让人等）、{v:laisser tomber}（放弃、不管）、{c:se} {v:faire comprendre}（让人听懂自己）、{c:se} {v:faire avoir}（上当受骗）。",
+          "text": "B2 报刊与口语里常见以下使役延伸搭配，读到能认：双重使役 {v:faire faire}（请人制作 / 定做；为自己定做用 se faire faire，复合时态第一个 fait 不变）；高频固定搭配 {v:faire venir}（请来）、{v:faire savoir}（通知、告知）、{v:faire remarquer}（指出）、{v:faire attendre}（让人等）、{v:laisser tomber}（放弃、不管）、{c:se} {v:faire comprendre}（让人听懂）；感官惯用搭配 {v:entendre dire que}（听说某消息）与 {v:entendre parler de}（听说过某人/某事）。\n施事关系较复杂或用 faire 容易产生歧义时，常见替代说法有 {v:demander} {p:à} qqn {p:de}、prier qqn de、charger qqn de + 不定式，读到能认。",
           "formula": [
-            "({c:se}) {v:faire faire} qqch = 请人（为自己）定做某物",
-            "高频搭配：faire venir / savoir / remarquer / attendre · laisser tomber · se faire comprendre / avoir"
+            "({c:se}) {v:faire faire} qqch · faire venir / savoir / remarquer / attendre · laisser tomber",
+            "{v:entendre dire que} / {v:entendre parler de} · 替代：{v:demander} {p:à} qqn {p:de} + 不定式（读到能认）"
           ],
           "ex": [
             [
               "La robe qu'elle {c:s'}est {v:fait faire} pour le mariage était superbe.",
               "她为婚礼定做的那条裙子非常漂亮。",
-              "se faire faire = 请人为自己定做，第一个 fait 保持不变"
+              "se faire faire = 请人为自己定做，第一个 fait 保持不变，读到能认"
             ],
             [
               "Le patron a {v:fait venir} un plombier dès l'ouverture.",
               "老板一开门就叫来了一名水管工。",
-              "faire venir = 请来、叫来"
+              "faire venir = 请来、叫来，高频使役搭配，读到能认"
             ],
             [
               "Il a tenu à {v:faire remarquer} que les délais restaient trop courts.",
               "他特意指出期限仍然太短。",
-              "faire remarquer = 指出、提请留意"
+              "faire remarquer = 指出、提请留意，读到能认"
+            ],
+            [
+              "J'ai {v:entendu parler} {p:de} ce festival, mais je n'ai pas {v:entendu dire} qu'il était complet.",
+              "我听说过这个艺术节，但没听说已经满员。",
+              "entendre parler de（听说过）对比 entendre dire que（听说某事），读到能认"
+            ],
+            [
+              "La directrice a {v:demandé} {p:à} son équipe {p:de} vérifier les comptes.",
+              "主管请团队核对账目。",
+              "施事较复杂时可用 demander à qqn de 等替代使役结构，读到能认"
             ]
           ]
         }
@@ -14752,6 +14861,12 @@
           "right": "Les chansons que j'ai {v:entendu} chanter hier soir étaient magnifiques.",
           "why": "见到前置阴性复数 que 就顺手配合。感官动词 + 不定式要看前置直宾是不是动作发出者：歌曲是被唱的受事，故 entendu 不配合。",
           "tag": "caus-perception-pp"
+        },
+        {
+          "wrong": "Cette nouvelle l'a fait triste.",
+          "right": "Cette nouvelle {c:l'}a {v:rendu} triste.",
+          "why": "想说「这个消息让他很难过」（l' 指代一位男性，所以 rendu 不加 e），套用了 faire + 不定式的思路。法语里 faire 后面接动词不定式；后面是形容词时须用 rendre，并让形容词随宾语配合。",
+          "tag": "caus-rendre-adj"
         }
       ],
       "pairs": [
@@ -14845,7 +14960,37 @@
         { "match": "Faites-les entrer tout de suite.", "g": "caus-pronoun-pos" },
         { "match": "Ne la laisse pas sortir seule le soir.", "g": "caus-pronoun-pos" },
         { "match": "La lettre qu'il a fait traduire est arrivée.", "g": "caus-fait-invar" },
-        { "match": "Je les ai vus partir vers la gare.", "g": "caus-perception-pp" }
+        { "match": "Je les ai vus partir vers la gare.", "g": "caus-perception-pp" },
+        { "match": "Un plombier répare notre chaudière.", "g": "caus-faire-basic" },
+        { "match": "Ce professeur est très souple : il laisse les élèves choisir leur sujet d'exposé.", "g": "caus-faire-basic" },
+        { "match": "Il est fait venir un serrurier en urgence.", "g": "caus-faire-basic" },
+        { "match": "J'ai fait mon voisin arroser les plantes pendant mon absence.", "g": "caus-agent-a-par" },
+        { "match": "Ce contrat est complexe : nous l'avons fait relire par elle.", "g": "caus-agent-a-par" },
+        { "match": "Le directeur a fait relire le discours par sa conseillère pour éviter toute ambiguïté.", "g": "caus-agent-a-par" },
+        { "match": "Ce paysage la fait penser à ses vacances en Bretagne.", "g": "caus-agent-a-par" },
+        { "match": "Cette chanson lui fait penser à son premier voyage à Lisbonne.", "g": "caus-agent-a-par" },
+        { "match": "Il ne fait pas les entrer avant neuf heures.", "g": "caus-pronoun-pos" },
+        { "match": "Ne me fais pas attendre devant l'entrée !", "g": "caus-pronoun-pos" },
+        { "match": "La tarte aux pommes que ma tante a faite ce matin était excellente.", "g": "caus-fait-invar" },
+        { "match": "Laisse les enfants de jouer dans la cour encore dix minutes.", "g": "caus-se-faire-laisser" },
+        { "match": "Les étudiantes que nous avons laissé sortir plus tôt avaient fini leur devoir.", "g": "caus-laisse-pp" },
+        { "match": "J'entends chanter les oiseaux dans le parc.", "g": "caus-laisser-percep-order" },
+        { "match": "Nous avons regardé les ouvriers installer la nouvelle verrière.", "g": "caus-laisser-percep-order" },
+        { "match": "Ce gâteau ? Je l'ai vu le préparer de mes propres yeux.", "g": "caus-laisser-percep-order" },
+        { "match": "Cette valise ? Je lui ai vu la porter jusqu'au taxi.", "g": "caus-laisser-percep-order" },
+        { "match": "Ce document confidentiel, je le lui ai laissé consulter sur place.", "g": "caus-laisser-percep-order" },
+        { "match": "Je lui ai entendu dire qu'elle préparait un nouveau roman.", "g": "caus-laisser-percep-order" },
+        { "match": "Nous les avons vus qui descendaient l'escalier quatre à quatre.", "g": "caus-laisser-percep-order" },
+        { "match": "Cette attente interminable nous fait nerveux.", "g": "caus-rendre-adj" },
+        { "match": "Ce long trajet m'a rendu vraiment fatigué.", "g": "caus-rendre-adj" },
+        { "match": "Ces paroles encourageantes les ont rendues heureuses.", "g": "caus-rendre-adj" },
+        { "match": "Le professeur a fait taire toute la classe d'un simple regard.", "g": "caus-pronominal-drop-se" },
+        { "match": "Laisse-la se reposer une demi-heure avant le départ.", "g": "caus-pronominal-drop-se" },
+        { "match": "La chaleur étouffante a fait s'évanouir un coureur près de l'arrivée.", "g": "caus-pronominal-drop-se" },
+        { "match": "Il s'est fait faire un costume sur mesure pour la cérémonie.", "g": "caus-faire-faire-idioms" },
+        { "match": "Merci de nous faire savoir si vous pourrez assister à la séance.", "g": "caus-faire-faire-idioms" },
+        { "match": "Avez-vous déjà entendu parler de cette petite librairie de quartier ?", "g": "caus-faire-faire-idioms" },
+        { "match": "Le comité a chargé un expert d'examiner l'ensemble des devis.", "g": "caus-faire-faire-idioms" }
       ]
     },
     "registre-inversion": {
