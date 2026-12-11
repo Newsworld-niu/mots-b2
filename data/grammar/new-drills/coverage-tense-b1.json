@@ -2116,6 +2116,523 @@
         },
         "g": "pqp-vs-passe-ant"
       }
+    ],
+    "gerondif": [
+      {
+        "k": "f",
+        "s": "Il a appris l'anglais {en regarder} des films.",
+        "r": ["en regardant"],
+        "z": "他通过看电影学会了英语。",
+        "y": "构成副动词时 en 后接现在分词，不接不定式 → en regardant。",
+        "g": "ger-formation"
+      },
+      {
+        "k": "f",
+        "s": "Elles sont rentrées {en chantants}.",
+        "r": ["en chantant"],
+        "z": "她们一路唱着歌回来了。",
+        "y": "副动词不随主语的性数配合，复数主语后也不加 -s → en chantant。",
+        "g": "ger-formation"
+      },
+      {
+        "k": "f",
+        "s": "Il s'est brûlé {en boivant} son thé.",
+        "r": ["en buvant"],
+        "z": "他喝茶时烫到了自己。",
+        "y": "boire 的现在时 nous 为 buvons，取词干 buv- 加 -ant → en buvant。",
+        "g": "ger-formation"
+      },
+      {
+        "k": "c",
+        "s": "Dans « en faisant », les lettres « ai » se prononcent [comme le « e » de « faisons »].",
+        "x": ["comme le « ai » de « faire »", "comme le « a » de « chat »", "comme le « é » de « parler »"],
+        "h": "辨认 en faisant 中 ai 的标准读音",
+        "z": "在 en faisant 中，字母 ai 的读音和 faisons 里的 e 一样（读 [ə]）。",
+        "y": "faisant 与 nous faisons 一样，词干里的 ai 读作央元音 [ə]（整词读 [fəzɑ̃]）。",
+        "e": {
+          "comme le « ai » de « faire »": "faisant 虽拼作 ai，但不按 faire 的 [ɛ] 发音",
+          "comme le « a » de « chat »": "faisant 里的 ai 不发 [a]",
+          "comme le « é » de « parler »": "faisant 里的 ai 不发 [e]，而是发 [ə]"
+        },
+        "g": "ger-formation"
+      },
+      {
+        "k": "f",
+        "s": "Il prépare son exposé {en lisant et en résumant} plusieurs articles.",
+        "r": [],
+        "z": "他通过阅读并总结几篇文章来准备报告。",
+        "y": "并列两个副动词时重复 en，结构清晰、原句正确。",
+        "g": "ger-formation"
+      },
+      {
+        "k": "c",
+        "s": "Elle se détend [en marchant et en respirant] lentement.",
+        "x": ["en marcher et en respirer", "en marchants et en respirants", "marcher et respirant"],
+        "h": "marcher、respirer（并列副动词）",
+        "z": "她通过慢慢散步和深呼吸来放松。",
+        "y": "并列两个副动词时重复 en 加现在分词 → en marchant et en respirant。",
+        "e": {
+          "en marcher et en respirer": "en 后要接现在分词，不能接不定式",
+          "en marchants et en respirants": "副动词不变形，末尾不加 -s",
+          "marcher et respirant": "不定式与裸分词并列不能构成副动词结构"
+        },
+        "g": "ger-formation"
+      },
+      {
+        "k": "c",
+        "s": "Les félicitations [pleuvant] de toutes parts, la lauréate a souri.",
+        "x": ["pluvant", "pleuvrant", "pleuvoirant"],
+        "h": "辨认 pleuvoir 的现在分词",
+        "z": "祝贺声从四面八方涌来，获奖者露出了微笑。",
+        "y": "pleuvoir 的现在分词是 pleuvant。",
+        "e": {
+          "pluvant": "词干缺 e，pleuvoir 的现在分词写作 pleuvant",
+          "pleuvrant": "不能直接从不定式 pleuvoir 去 -oi 加 -ant",
+          "pleuvoirant": "现在分词不直接在完整不定式后加 -ant"
+        },
+        "g": "ger-irreg-three"
+      },
+      {
+        "k": "c",
+        "s": "Parmi les verbes courants, [falloir] n'a pas de participe présent en français.",
+        "x": ["pleuvoir", "savoir", "avoir"],
+        "h": "辨认没有现在分词的残缺动词",
+        "z": "在常用动词里，falloir 在法语中没有现在分词形式。",
+        "y": "falloir 是残缺无人称动词，没有现在分词；pleuvoir（pleuvant）、savoir（sachant）、avoir（ayant）均有现在分词。",
+        "e": {
+          "pleuvoir": "pleuvoir 有现在分词 pleuvant",
+          "savoir": "savoir 有不规则现在分词 sachant",
+          "avoir": "avoir 有不规则现在分词 ayant"
+        },
+        "g": "ger-irreg-three"
+      },
+      {
+        "k": "c",
+        "s": "[En voyant] la neige tomber, les enfants ont couru à la fenêtre.",
+        "x": ["En voir", "En vu", "En voyants"],
+        "h": "voir（表原因：因为看到）",
+        "z": "因为看到下雪了，孩子们跑到窗边。",
+        "y": "副动词可表示原因（≈ comme ils ont vu），voir 的 nous 词干 voy- 加 -ant → En voyant。",
+        "e": {
+          "En voir": "en 后接现在分词，不接不定式",
+          "En vu": "vu 是过去分词，不用于构成副动词",
+          "En voyants": "副动词不变形，不随复数主语加 -s"
+        },
+        "g": "ger-meanings"
+      },
+      {
+        "k": "f",
+        "s": "Elle a perdu du poids {par faire} du sport tous les jours.",
+        "r": ["en faisant"],
+        "z": "她靠每天做运动瘦了下来。",
+        "y": "这句表示减肥的方式与手段，用副动词 en faisant，不用 par + 不定式。",
+        "g": "ger-meanings"
+      },
+      {
+        "k": "t",
+        "s": "[En partant] tôt demain matin, nous éviterons les embouteillages.",
+        "a": ["En partant"],
+        "h": "partir（副动词表条件，时间随将来主句）",
+        "z": "如果明天一早出发，我们就能避开堵车。",
+        "y": "副动词本身不标时态，时间随主句将来时 éviterons 定，nous partons → En partant。",
+        "g": "ger-meanings"
+      },
+      {
+        "k": "f",
+        "s": "{En arrivant} hier soir, elle a trouvé la maison silencieuse.",
+        "r": [],
+        "z": "昨天傍晚到家时，她发现屋里一片安静。",
+        "y": "副动词放句首加逗号，时间随过去主句 a trouvé 定，且主语一致，原句正确。",
+        "g": "ger-meanings"
+      },
+      {
+        "k": "f",
+        "s": "Les coureurs ont franchi la ligne d'arrivée {en souriant}.",
+        "r": [],
+        "h": "辨认句末副动词位置与形式：划线部分对吗？有错就改正",
+        "z": "选手们微笑着冲过了终点线。",
+        "y": "副动词放句末修饰主句动词，nous sourions → en souriant 且不变形，原句正确。",
+        "g": "ger-meanings"
+      },
+      {
+        "k": "c",
+        "s": "L'enfant a traversé la cour [en courant] pour rejoindre sa mère.",
+        "x": ["en courir", "par courir", "en couru"],
+        "h": "courir（表示移动方式）",
+        "z": "孩子跑着穿过院子去找妈妈。",
+        "y": "表示移动方式（跑着穿过 / 跑着出去）用 traverser / sortir en courant。",
+        "e": {
+          "en courir": "en 后接现在分词 courant，不接不定式",
+          "par courir": "表达移动方式不用 par + 不定式，用副动词 en courant",
+          "en couru": "couru 是过去分词，不构成副动词"
+        },
+        "g": "ger-meanings"
+      },
+      {
+        "k": "c",
+        "s": "Il passe deux heures par jour [à réviser] ses cours d'histoire.",
+        "x": ["de réviser", "pour réviser", "réviser"],
+        "h": "选 passer + 时间 后的常规介词搭配",
+        "z": "他每天花两小时复习历史课。",
+        "y": "表示「花时间做某事」的常规搭配是 passer + 时间 + à + 不定式 → à réviser。",
+        "e": {
+          "de réviser": "passer + 时间 后常规搭配介词 à，不用 de",
+          "pour réviser": "passer + 时间 表示花时间做某事时用 à + 不定式，不用 pour",
+          "réviser": "passer + 时间 后接不定式需加介词 à"
+        },
+        "g": "ger-meanings"
+      },
+      {
+        "k": "f",
+        "s": "{En sortant du métro}, la pluie a commencé.",
+        "r": [
+          "Quand je suis sorti du métro",
+          "Quand je suis sortie du métro",
+          "Comme je sortais du métro",
+          "Lorsque je suis sorti du métro",
+          "Lorsque je suis sortie du métro"
+        ],
+        "z": "我出地铁的时候，雨下起来了。",
+        "y": "主句主语是 la pluie，出地铁的是「我」，主语不同不能用副动词，应改用 quand / lorsque / comme 从句。",
+        "g": "ger-same-subject"
+      },
+      {
+        "k": "c",
+        "s": "Ferme la fenêtre [en sortant] de la cuisine !",
+        "x": ["en sortir", "en sortis", "en sorti"],
+        "h": "sortir（主句是命令式，逻辑主语为听话人）",
+        "z": "离开厨房时把窗户关上！",
+        "y": "主句是命令式 Ferme，省去的听话人 tu 就是副动词的逻辑主语，主语一致可用 en sortant。",
+        "e": {
+          "en sortir": "en 后接现在分词 sortant，不接不定式",
+          "en sortis": "sortis 是过去分词复数或简单过去时，副动词用现在分词 sortant",
+          "en sorti": "sorti 是过去分词，不用于副动词"
+        },
+        "g": "ger-same-subject"
+      },
+      {
+        "k": "f",
+        "s": "Vérifiez bien vos bagages {en descendant} du train.",
+        "r": [],
+        "z": "下火车时请检查好您的行李。",
+        "y": "命令式主句 Vérifiez 的隐含主语 vous 与副动词 en descendant 一致，原句正确。",
+        "g": "ger-same-subject"
+      },
+      {
+        "k": "c",
+        "s": "Le proverbe « L'appétit vient en mangeant » illustre [une exception figée au principe du même sujet].",
+        "x": ["un gérondif qui s'accorde avec le sujet", "une faute moderne à corriger dans le proverbe", "une proposition participiale sans « en »"],
+        "h": "辨认传统谚语中的副动词主语例外",
+        "z": "谚语 « L'appétit vient en mangeant » 是同主语原则下的固定例外。",
+        "y": "少数流传下来的传统谚语保留了松散主语（胃口不是吃东西的人），属固定例外，读到能认，写作中不仿写。",
+        "e": {
+          "un gérondif qui s'accorde avec le sujet": "副动词本身不变形，这里特殊的是主语松散而非性数配合",
+          "une faute moderne à corriger dans le proverbe": "这是历史流传下来的固定谚语例外，不必改写谚语本身",
+          "une proposition participiale sans « en »": "句中带有 en（en mangeant），是副动词而非无 en 的独立分词从句"
+        },
+        "g": "ger-same-subject"
+      },
+      {
+        "k": "f",
+        "s": "{Tout en vivant} loin de sa famille, il reste très proche d'elle.",
+        "r": [],
+        "z": "虽然住得离家人很远，他跟家人依然非常亲近。",
+        "y": "主句「住得远」与「关系亲近」形成转折，tout en + 现在分词表达让步，tout 不变形，原句正确。",
+        "g": "ger-tout-en"
+      },
+      {
+        "k": "c",
+        "s": "L'équivalent le plus proche du sens concessif de « Tout en étant fatiguée, elle continue » est [« Bien qu'elle soit fatiguée, elle continue »].",
+        "x": ["« Parce qu'elle est fatiguée, elle continue »", "« Avant qu'elle soit fatiguée, elle continue »", "« Pour qu'elle soit fatiguée, elle continue »"],
+        "h": "辨认 tout en 让步义的等价改写",
+        "z": "与 « Tout en étant fatiguée, elle continue » 让步义最接近的是 « Bien qu'elle soit fatiguée, elle continue »。",
+        "y": "tout en 表让步（「虽然……却……」）时，意思相当于 bien que + 虚拟式。",
+        "e": {
+          "« Parce qu'elle est fatiguée, elle continue »": "parce que 表示原因，不是让步转折",
+          "« Avant qu'elle soit fatiguée, elle continue »": "avant que 表示时间在先，不是让步",
+          "« Pour qu'elle soit fatiguée, elle continue »": "pour que 表示目的，与让步语义相反"
+        },
+        "g": "ger-tout-en"
+      },
+      {
+        "k": "f",
+        "s": "Il s'est blessé {en mangant} trop vite.",
+        "r": ["en mangeant"],
+        "z": "他吃得太急结果弄伤了自己。",
+        "y": "-ger 动词 manger 按 nous mangeons 的词干保留 e 以保持软音 → en mangeant。",
+        "g": "ger-cer-spell"
+      },
+      {
+        "k": "f",
+        "s": "Elle s'est trompée {en commencant} l'exercice.",
+        "r": ["en commençant"],
+        "z": "她开始做这道练习时弄错了。",
+        "y": "-cer 动词 commencer 在 a 前要把 c 写成 ç 以保持软音 → en commençant。",
+        "g": "ger-cer-spell"
+      },
+      {
+        "k": "c",
+        "s": "Les marins ont longé l'île [en naviguant] près de la côte.",
+        "x": ["en navigant", "en naviguer", "en naviguants"],
+        "h": "辨认 -guer 动词的现在分词拼写（naviguer）",
+        "z": "水手们贴着海岸航行，绕过了这座岛。",
+        "y": "-guer 动词的现在分词保留 gu（与 nous naviguons 一致），写作 en naviguant（派生形容词才写 navigant）。",
+        "e": {
+          "en navigant": "navigant 是派生形容词拼写；动词现在分词保留 gu 写 naviguant",
+          "en naviguer": "en 后要接现在分词，不接不定式",
+          "en naviguants": "副动词不随复数主语加 -s"
+        },
+        "g": "ger-cer-spell"
+      },
+      {
+        "k": "f",
+        "s": "Il s'est cogné {en levant se}.",
+        "r": ["en se levant"],
+        "z": "他起身时撞到了头。",
+        "y": "自反代词夹在 en 和现在分词之间，不放分词后面 → en se levant。",
+        "g": "ger-pronouns"
+      },
+      {
+        "k": "f",
+        "s": "Je me suis coupé {en se rasant}.",
+        "r": ["en me rasant"],
+        "z": "我刮胡子的时候割伤了自己。",
+        "y": "主句主语是 je，副动词里的自反代词须随主语变成 me → en me rasant。",
+        "g": "ger-pronouns"
+      },
+      {
+        "k": "c",
+        "s": "Tu l'aideras [en le lui expliquant] calmement.",
+        "x": ["en expliquant le lui", "le lui en expliquant", "en lui le expliquant"],
+        "h": "辨认副动词中双代词的语序（expliquer + le + lui）",
+        "z": "你心平气和地向他解释清楚，就能帮到他。",
+        "y": "双代词夹在 en 和现在分词之间，双第三人称直宾 le 在间宾 lui 前 → en le lui expliquant。",
+        "e": {
+          "en expliquant le lui": "宾语代词须夹在 en 和现在分词之间，不能放在分词后",
+          "le lui en expliquant": "宾语代词须放在 en 之后、分词之前，不能放在 en 前",
+          "en lui le expliquant": "双第三人称代词顺序是直宾在前、间宾在后（le lui）"
+        },
+        "g": "ger-pronouns"
+      },
+      {
+        "k": "f",
+        "s": "Il a retrouvé son chemin {en y réfléchissant} quelques secondes.",
+        "r": [],
+        "h": "辨认副动词里代词 y 的位置：划线部分对吗？有错就改正",
+        "z": "他想了几秒钟就找回了路。",
+        "y": "代词 y 夹在 en 与现在分词 réfléchissant 之间，原句正确。",
+        "g": "ger-pronouns"
+      },
+      {
+        "k": "c",
+        "s": "Il a quitté la réunion [sans dire] un mot.",
+        "x": ["sans disant", "en sans dire", "sans dit"],
+        "h": "dire（表达「没说一句话就离开」）",
+        "z": "他一言不发地离开了会场。",
+        "y": "表达伴随的「没做某事就……」用 sans + 不定式 → sans dire。",
+        "e": {
+          "sans disant": "介词 sans 后接不定式，不接现在分词",
+          "en sans dire": "sans 与副动词的 en 不能叠加连用",
+          "sans dit": "dit 是过去分词或现在时变位，sans 后要接不定式 dire"
+        },
+        "g": "ger-negation"
+      },
+      {
+        "k": "f",
+        "s": "Elle est sortie {sans disant} au revoir.",
+        "r": ["sans dire"],
+        "z": "她没说再见就出去了。",
+        "y": "介词 sans 后面接不定式，不接现在分词 → sans dire。",
+        "g": "ger-negation"
+      },
+      {
+        "k": "f",
+        "s": "Elle a fini son repas {sans regarder} son téléphone.",
+        "r": [],
+        "z": "她没看手机就把饭吃完了。",
+        "y": "表达伴随的「没做某事」，用 sans + 不定式 regarder，原句正确。",
+        "g": "ger-negation"
+      },
+      {
+        "k": "c",
+        "s": "Ils ont équilibré leur budget [en ne dépensant pas] inutilement.",
+        "x": ["ne en dépensant pas", "en dépensant ne pas", "en pas dépensant"],
+        "h": "dépenser（靠不乱花钱平衡预算）",
+        "z": "他们靠不乱花钱实现了预算平衡。",
+        "y": "强调「靠不做某事达到结果」用否定副动词，语序为 en + ne + 现在分词 + pas → en ne dépensant pas。",
+        "e": {
+          "ne en dépensant pas": "否定词 ne 放在 en 之后、现在分词之前",
+          "en dépensant ne pas": "ne 与 pas 要框住现在分词，不能一起放在分词后面",
+          "en pas dépensant": "标准否定副动词语序是 en ne + 分词 + pas，不把 pas 放在分词前"
+        },
+        "g": "ger-negation"
+      },
+      {
+        "k": "t",
+        "s": "Elle a suivi tout le débat [en ne disant rien].",
+        "a": ["en ne disant rien"],
+        "h": "dire（用否定副动词 + rien）",
+        "z": "她一言不发地听完了整场辩论。",
+        "y": "否定副动词语序为 en + ne + 现在分词 + rien → en ne disant rien。",
+        "g": "ger-negation"
+      },
+      {
+        "k": "c",
+        "s": "Elle nous a raconté une histoire très [amusante].",
+        "x": ["amusant", "en amusant", "amusants"],
+        "h": "辨认作形容词用的动形容词（amuser）",
+        "z": "她给我们讲了一个非常有趣的故事。",
+        "y": "très 修饰说明 amusante 在此作动形容词，须与阴性单数名词 une histoire 配合写 amusante。",
+        "e": {
+          "amusant": "动形容词须与阴性单数名词 une histoire 性数配合，加 -e",
+          "en amusant": "带 en 的副动词修饰动词，不能直接作名词定语并受 très 修饰",
+          "amusants": "une histoire 是阴性单数，不能用阳性复数"
+        },
+        "g": "ger-vs-ppres"
+      },
+      {
+        "k": "f",
+        "s": "{Sachant} la route coupée, les conducteurs ont pris la déviation.",
+        "r": [],
+        "h": "辨认句首裸现在分词表原因的书面用法：划线部分对吗？有错就改正",
+        "z": "因为知道道路封闭，司机们选择了绕行。",
+        "y": "正式书面语中句首不带 en 的现在分词 Sachant 可表原因，且不随复数主语配合，原句正确。",
+        "g": "ger-vs-ppres"
+      },
+      {
+        "k": "c",
+        "s": "Ce long trajet est très [fatigant] pour les passagers.",
+        "x": ["fatiguant", "en fatiguant", "fatiguante"],
+        "h": "辨认派生形容词与现在分词的拼写差异（fatiguer）",
+        "z": "这段长途旅行对乘客来说非常累人。",
+        "y": "très 标明此处是派生形容词，去掉 u 写作 fatigant（动词现在分词带宾语时才写 fatiguant）。",
+        "e": {
+          "fatiguant": "fatiguant 是动词现在分词拼写，带直接宾语时使用；派生形容词写作 fatigant",
+          "en fatiguant": "副动词不能作系动词 est 的表语并由 très 修饰",
+          "fatiguante": "主语 Ce long trajet 为阳性单数，且派生形容词不带 u"
+        },
+        "g": "ger-vs-ppres"
+      },
+      {
+        "k": "f",
+        "s": "Ce travail {fatiguant} les élèves a été raccourci.",
+        "r": [],
+        "h": "辨认带宾语的现在分词拼写：划线部分对吗？有错就改正",
+        "z": "这项让学生疲惫的作业被缩短了。",
+        "y": "fatiguant 后接直接宾语 les élèves，是动词现在分词，保留 gu 且不变形，原句正确。",
+        "g": "ger-vs-ppres"
+      },
+      {
+        "k": "c",
+        "s": "[En ayant relu] attentivement son contrat, elle a repéré deux clauses ambiguës.",
+        "x": ["En étant relu", "En avoir relu", "En ayant relue"],
+        "h": "辨认复合副动词（relire，先完成）",
+        "z": "仔细重读完合同之后，她发现了两条含糊的条款。",
+        "y": "复合副动词用 en ayant / en étant + 过去分词表示先于主句完成，relire 用 avoir，直宾在后不配合 → En ayant relu。",
+        "e": {
+          "En étant relu": "relire 主动语态用 avoir 作助动词，不用 être",
+          "En avoir relu": "en 后接现在分词 ayant，不接不定式 avoir",
+          "En ayant relue": "直接宾语 son contrat 在动词之后，过去分词不配合"
+        },
+        "g": "ger-compound-form"
+      },
+      {
+        "k": "f",
+        "s": "{En étant parti} avant l'aube, il a évité la circulation.",
+        "r": [],
+        "h": "辨认复合副动词选 être 的用法：划线部分对吗？有错就改正",
+        "z": "由于天亮前就出发了，他避开了堵车。",
+        "y": "partir 用 être 作助动词，复合副动词写作 En étant parti，表示先于主句完成，原句正确。",
+        "g": "ger-compound-form"
+      },
+      {
+        "k": "c",
+        "s": "[En attendant] le retour du responsable, nous classons les dossiers.",
+        "x": ["En attendre", "En attendu", "Attendant en"],
+        "h": "辨认固定短语（等候期间 / 暂且）",
+        "z": "在等待负责人回来期间，我们先把档案归好类。",
+        "y": "en attendant 是固化的副动词短语，表示「在等待……期间 / 暂且」。",
+        "e": {
+          "En attendre": "en 后接现在分词 attendant，不接不定式",
+          "En attendu": "attendu 是过去分词，不构成 en attendant",
+          "Attendant en": "介词 en 位于现在分词之前"
+        },
+        "g": "ger-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Je déposerai ton colis à la poste {en passant} devant la mairie.",
+        "r": [],
+        "h": "辨认固定短语 en passant：划线部分对吗？有错就改正",
+        "z": "我路过市政厅时顺便把你的包裹寄到邮局。",
+        "y": "en passant 是常用固化副动词短语，表示「顺便、路过时」，原句正确。",
+        "g": "ger-idioms"
+      },
+      {
+        "k": "c",
+        "s": "Comme le rappelle le proverbe, c'est [en forgeant] qu'on devient forgeron.",
+        "x": ["en forger", "en forgant", "en forgé"],
+        "h": "辨认常见法语谚语中的副动词（forger）",
+        "z": "正如谚语所说，熟能生巧。",
+        "y": "谚语 C'est en forgeant qu'on devient forgeron 固化了 -ger 动词的副动词 en forgeant。",
+        "e": {
+          "en forger": "en 后接现在分词，不接不定式",
+          "en forgant": "forger 是 -ger 动词，在 a 前保留 e 写 forgeant",
+          "en forgé": "forgé 是过去分词，不构成副动词"
+        },
+        "g": "ger-idioms"
+      },
+      {
+        "k": "c",
+        "s": "Parmi les locutions en « en », [en retard] n'est pas un gérondif mais « en + nom ».",
+        "x": ["en attendant", "en passant", "en lisant"],
+        "h": "区分 en + 名词短语与副动词",
+        "z": "在以 en 开头的短语里，en retard 不是副动词，而是「en + 名词」。",
+        "y": "en retard、en fait、en général 由介词 en 加名词或形容词构成，不是副动词。",
+        "e": {
+          "en attendant": "en attendant 来自 attendre 的现在分词，属副动词短语",
+          "en passant": "en passant 来自 passer 的现在分词，属副动词短语",
+          "en lisant": "en lisant 来自 lire 的现在分词，是副动词"
+        },
+        "g": "ger-idioms"
+      },
+      {
+        "k": "c",
+        "s": "Depuis deux ans, la qualité de l'air [va en s'améliorant] dans ce quartier.",
+        "x": ["va en s'améliorer", "va en amélioré", "va s'améliorant en"],
+        "h": "辨认书面渐进表达 aller (en) + 现在分词",
+        "z": "两年来，这个街区的空气质量一直在逐步改善。",
+        "y": "书面语用 aller (en) + 现在分词表示状态「逐渐……」，自反代词夹在 en 与分词之间 → va en s'améliorant。",
+        "e": {
+          "va en s'améliorer": "en 后接现在分词，不接不定式",
+          "va en amélioré": "过去分词不用于 aller (en) + -ant 渐进结构",
+          "va s'améliorant en": "介词 en 放在现在分词和自反代词之前"
+        },
+        "g": "ger-idioms"
+      },
+      {
+        "k": "c",
+        "s": "[Le train ayant] vingt minutes de retard, les voyageurs ont patienté sur le quai.",
+        "x": ["En le train ayant", "Le train en ayant", "Le train avoir"],
+        "h": "辨认自带主语的书面独立分词从句（avoir）",
+        "z": "由于火车晚点二十分钟，旅客们只好在站台上等候。",
+        "y": "独立分词从句自带主语 le train（不同于主句主语 les voyageurs），前面不加 en → Le train ayant。",
+        "e": {
+          "En le train ayant": "独立分词从句前面不加 en",
+          "Le train en ayant": "自带不同主语的独立分词从句不用副动词的 en",
+          "Le train avoir": "独立分词从句用现在分词 ayant，不用不定式"
+        },
+        "g": "ger-absolute-clause"
+      },
+      {
+        "k": "f",
+        "s": "{La nuit tombant} vite en hiver, nous sommes rentrés avant dix-sept heures.",
+        "r": [],
+        "h": "辨认书面独立分词从句：划线部分对吗？有错就改正",
+        "z": "冬天黑得早，我们在五点前就回家了。",
+        "y": "La nuit tombant 自带独立主语 la nuit 且不加 en，构成书面独立分词从句表原因，原句正确。",
+        "g": "ger-absolute-clause"
+      }
     ]
   }
 }

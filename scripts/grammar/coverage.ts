@@ -4,7 +4,7 @@ import { drillTier, type GrammarData } from "../../src/lib/grammar.ts";
 import { stripGrammarMarks } from "../../src/lib/grammar-marks.ts";
 import { inlineTokens } from "../../src/pages/grammar/inline-zh.ts";
 
-export const COVERAGE_REQUIRED = ["interrogation", "registre-inversion", "present", "passe-compose", "imparfait", "pc-imparfait", "futur", "imperatif", "conditionnel", "cond-incertain", "subjonctif", "plus-que-parfait"];
+export const COVERAGE_REQUIRED = ["interrogation", "registre-inversion", "present", "passe-compose", "imparfait", "pc-imparfait", "futur", "imperatif", "conditionnel", "cond-incertain", "subjonctif", "plus-que-parfait", "gerondif"];
 type Source = { file: string; data?: unknown; error?: string };
 type Dict = Record<string, unknown>;
 const isObject = (x: unknown): x is Dict =>

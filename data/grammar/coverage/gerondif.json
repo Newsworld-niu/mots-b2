@@ -1,0 +1,1237 @@
+{
+  "point": "gerondif",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "items": [
+    {
+      "id": "ger-formation-nous-stem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-formation",
+      "claim": "副动词由 en 加直陈式现在时 nous 词干（去 -ons）加 -ant 构成。",
+      "cue": "取直陈式现在时 nous 词干（去 -ons）加 -ant",
+      "examples": [
+        "J'ai appris cette nouvelle en lisant le journal du matin."
+      ],
+      "drills": [
+        { "s": "J'ai appris la nouvelle en lisant le journal." },
+        { "s": "Elle s'est endormie en lisant un roman." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词的构成", "status": "unchecked" },
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "现在分词与副动词构成", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "ger-formation-err-infinitive",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-formation",
+      "claim": "en 后接现在分词，不能接不定式（如 en regarder des films）。",
+      "cue": "en 后要接现在分词",
+      "wrong": [
+        "Il a appris l'anglais en regarder des films."
+      ],
+      "examples": [
+        "J'ai appris cette nouvelle en lisant le journal du matin."
+      ],
+      "drills": [
+        { "s": "Il a appris l'anglais en regarder des films." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词结构 en + 现在分词", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "ger-formation-invariable",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-formation",
+      "claim": "副动词本身不随主语的性数变化，末尾不加 -e 或 -s。",
+      "cue": "也不随主语性数变化",
+      "examples": [
+        "Les enfants rentrent de l'école en chantant."
+      ],
+      "drills": [
+        { "s": "Elle s'est blessée en faisant du ski." },
+        { "s": "Les enfants sont revenus de l'école en chantants à tue-tête." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词的不变性", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "ger-formation-err-plural-s",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-formation",
+      "claim": "避免给副动词加复数词尾 -s（如 Elles sont rentrées en chantants）。",
+      "cue": "把副动词当成形容词随复数主语加了 -s",
+      "wrong": [
+        "Elles sont rentrées en chantants."
+      ],
+      "examples": [
+        "Les enfants rentrent de l'école en chantant."
+      ],
+      "drills": [
+        { "s": "Elles sont rentrées en chantants." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "副动词不配合", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "ger-formation-common-stems",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-formation",
+      "claim": "掌握第二组与常见第三组动词的 nous 词干：finissant、prenant、buvant、faisant。",
+      "cue": "如 finissant、prenant、buvant、faisant",
+      "examples": [
+        "Elle a résolu ce problème en réfléchissant calmement.",
+        "Il s'est détendu en buvant un thé et en faisant quelques étirements."
+      ],
+      "drills": [
+        { "s": "Il s'est fait mal en finissant le chantier." },
+        { "s": "En buvant davantage d'eau, tu auras moins mal à la tête." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "常见动词现在分词词干", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "ger-formation-err-boivant",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-formation",
+      "claim": "boire 的副动词取 nous buvons 词干写 en buvant，不写成 en boivant。",
+      "cue": "副动词取现在时 nous buvons 的词干 buv- 加 -ant",
+      "wrong": [
+        "Il s'est brûlé en boivant son thé."
+      ],
+      "examples": [
+        "Il s'est détendu en buvant un thé et en faisant quelques étirements."
+      ],
+      "drills": [
+        { "s": "Il s'est brûlé en boivant son thé." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "boire 变位", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "ger-formation-faisant-pron",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-formation",
+      "claim": "faisant 中的 ai 读作 [ə]（整词读 [fəzɑ̃]），读到能认。",
+      "cue": "注意 faisant 里的 ai 读作 [fəzɑ̃]",
+      "examples": [
+        "Il s'est détendu en buvant un thé et en faisant quelques étirements."
+      ],
+      "drills": [
+        { "s": "Dans « en faisant », les lettres « ai » se prononcent comme le « e » de « faisons »." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire 词干 ai 的读音", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "ger-formation-repeat-en",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "ger-formation",
+      "claim": "并列两个副动词时重复 en 更稳妥（口语或紧密并列时也见省略第二个 en）。",
+      "cue": "并列两个副动词时重复 en 更稳妥",
+      "examples": [
+        "Elle cuisine souvent en chantant et en écoutant la radio."
+      ],
+      "drills": [
+        { "s": "Il prépare son exposé en lisant et en résumant plusieurs articles." },
+        { "s": "Elle se détend en marchant et en respirant lentement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列副动词重复介词 en", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "ger-irreg-three-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-irreg-three",
+      "claim": "掌握三个不规则现在分词：être → étant、avoir → ayant、savoir → sachant。",
+      "cue": "三个高频动词不按 nous 词干推导",
+      "examples": [
+        "En étant plus attentif, tu éviterais cette erreur.",
+        "On gagne du temps en ayant un plan clair dès le départ.",
+        "Tout en sachant la vérité, il préfère garder le silence."
+      ],
+      "drills": [
+        { "s": "Tout en sachant la vérité, il n'a rien dit." },
+        { "s": "C'est en ayant de la patience qu'on y arrive." },
+        { "s": "En étant plus attentif, tu ferais moins d'erreurs." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "三个不规则现在分词", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "ger-irreg-three-err-savant",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-irreg-three",
+      "claim": "savoir 的副动词是不规则的 en sachant，不能按 nous savons 错推成 en savant。",
+      "cue": "不要按 nous savons 错推成 *en savant",
+      "wrong": [
+        "en savant"
+      ],
+      "examples": [
+        "Tout en sachant la vérité, il préfère garder le silence."
+      ],
+      "drills": [
+        { "s": "Tout en savant les risques, les alpinistes ont poursuivi l'ascension." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sachant 与形容词 savant 区分", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "ger-irreg-three-impersonal",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ger-irreg-three",
+      "claim": "pleuvoir 的现在分词为 pleuvant，而 falloir 没有现在分词形式，读到能认。",
+      "cue": "pleuvoir 的现在分词是 pleuvant",
+      "examples": [
+        "En étant plus attentif, tu éviterais cette erreur."
+      ],
+      "drills": [
+        { "s": "Les félicitations pleuvant de toutes parts, la lauréate a souri." },
+        { "s": "Parmi les verbes courants, falloir n'a pas de participe présent en français." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "pleuvoir 与残缺动词 falloir", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "ger-meanings-simultaneity",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "副动词可表示与主句动作同时进行（「一边……一边……」）。",
+      "cue": "同时（一边……一边）",
+      "examples": [
+        "Il travaille souvent en écoutant de la musique classique."
+      ],
+      "drills": [
+        { "s": "Il écoute la radio en conduisant." },
+        { "s": "Elle écoute de la musique en travaillant." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词表同时性", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "ger-meanings-manner-means",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "副动词可表示方式或手段，用来回答 comment ?。",
+      "cue": "方式或手段（回答 comment ?",
+      "examples": [
+        "On progresse vite en lisant un peu chaque soir."
+      ],
+      "drills": [
+        { "s": "En choisissant le train de nuit, nous arriverons tôt demain matin." },
+        { "s": "Il s'est blessé au genou en faisant du ski." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词表方式与手段", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "ger-meanings-condition",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "副动词可充当隐含条件（≈ si…），常搭配主句将来时或条件式。",
+      "cue": "条件（≈ si…）",
+      "examples": [
+        "En partant maintenant, tu arriveras avant la fermeture."
+      ],
+      "drills": [
+        { "s": "En prenant le métro, tu arriveras plus vite." },
+        { "s": "Si tu réserves tes billets à l'avance, tu obtiendras un meilleur tarif." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词表条件", "status": "unchecked" }
+      ],
+      "from": ["F-14"],
+      "cross": {
+        "topic": "gerondif-condition",
+        "owner": { "point": "gerondif", "rule": "ger-meanings" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-without-si" }
+        ]
+      }
+    },
+    {
+      "id": "ger-meanings-cause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "副动词可表示原因（≈ comme / parce que）。",
+      "cue": "和原因（≈ comme / parce que）",
+      "examples": [
+        "En voyant son erreur, il a immédiatement corrigé le rapport."
+      ],
+      "drills": [
+        { "s": "En voyant la neige tomber, les enfants ont couru à la fenêtre." },
+        { "s": "Il s'est tordu la cheville en descendant l'escalier trop vite." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词表原因", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "ger-meanings-err-par-faire",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "表达这句里的手段义时用副动词 en faisant，不用 par + 不定式（par faire du sport）。",
+      "cue": "这句里表示达成结果的手段与方式，法语用副动词 en faisant",
+      "wrong": [
+        "Elle a perdu du poids par faire du sport tous les jours."
+      ],
+      "examples": [
+        "On progresse vite en lisant un peu chaque soir."
+      ],
+      "drills": [
+        { "s": "Elle a perdu du poids par faire du sport tous les jours." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "手段义副动词结构", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "ger-meanings-tense-from-main",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "副动词本身不标时态，其时间定位随主句动词的时态而定。",
+      "cue": "副动词本身不标时态，时间随主句动词定",
+      "examples": [
+        "En voyant son erreur, il a immédiatement corrigé le rapport."
+      ],
+      "drills": [
+        { "s": "En partant tôt demain matin, nous éviterons les embouteillages." },
+        { "s": "En arrivant hier soir, elle a trouvé la maison silencieuse." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词的时间依附性", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "ger-meanings-position",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-meanings",
+      "claim": "副动词通常置于句首加逗号或置于句末，位置习惯读到能认。",
+      "cue": "它常放句首加逗号或放句末，位置习惯读到能认",
+      "examples": [
+        "En voyant son erreur, il a immédiatement corrigé le rapport."
+      ],
+      "drills": [
+        { "s": "En arrivant hier soir, elle a trouvé la maison silencieuse." },
+        { "s": "Les coureurs ont franchi la ligne d'arrivée en souriant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词在句中的位置", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "ger-meanings-motion-manner",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "表达移动方式时常用位移动词加副动词（如 sortir / traverser en courant）。",
+      "cue": "如移动方式 sortir / traverser en courant",
+      "examples": [
+        "Elle a traversé la rue en courant pour ne pas rater le bus."
+      ],
+      "drills": [
+        { "s": "L'enfant a traversé la cour en courant pour rejoindre sa mère." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "位移动词配方式副动词", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "ger-meanings-passer-temps-a",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ger-meanings",
+      "claim": "表达「花时间做某事」的常规搭配是 passer + 时间 + à + 不定式。",
+      "cue": "常规搭配是 passer + 时间 + à + 不定式",
+      "examples": [
+        "Il passe une heure par soir à réviser son vocabulaire."
+      ],
+      "drills": [
+        { "s": "Il passe deux heures par jour à réviser ses cours d'histoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "passer son temps à + 不定式", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "ger-same-subject-rule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-same-subject",
+      "claim": "规范用法要求副动词的逻辑主语与主句主语一致。",
+      "cue": "规范用法要求副动词的逻辑主语等于主句主语",
+      "examples": [
+        "En montant dans le bus, Marc a fait tomber son portefeuille."
+      ],
+      "drills": [
+        { "s": "En montant dans le bus, Marc a fait tomber son portefeuille." },
+        { "s": "En arrivant à la gare, j'ai constaté que le train était parti." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词的同主语原则", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词逻辑主语指向", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "ger-same-subject-err-dangling",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-same-subject",
+      "claim": "避免主语不一致的悬垂副动词（如 En sortant du métro, la pluie a commencé）。",
+      "cue": "主语不同应改用 quand 从句",
+      "wrong": [
+        "En sortant du métro, la pluie a commencé."
+      ],
+      "examples": [
+        "Le téléphone a sonné pendant que je prenais ma douche."
+      ],
+      "drills": [
+        { "s": "En sortant du métro, la pluie a commencé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "悬垂副动词规避", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "ger-same-subject-clause-alt",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-same-subject",
+      "claim": "两个动作主语不同时，改用 quand、pendant que 或 si 引导的从句。",
+      "cue": "如果两个动作的主语不同，改用 quand、pendant que 或 si 从句",
+      "examples": [
+        "Le téléphone a sonné pendant que je prenais ma douche."
+      ],
+      "drills": [
+        { "s": "Le téléphone a sonné pendant que je prenais ma douche." },
+        { "s": "Quand nous sommes arrivés au sommet, une pluie glaciale s'est mise à tomber." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "主语不同时的从句替代", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "ger-same-subject-je-en-sortant",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ger-same-subject",
+      "claim": "在 J'ai vu Paul en sortant 中，带 en 的副动词主语是主句主语「我」，不是宾语保罗。",
+      "cue": "说 J'ai vu Paul en sortant，出来的是「我」，不是保罗",
+      "examples": [
+        "J'ai vu Paul en sortant du théâtre."
+      ],
+      "drills": [
+        { "s": "J'ai croisé Thomas en sortant de la bibliothèque." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词锁定主句主语", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "ger-same-subject-imperative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-same-subject",
+      "claim": "主句为命令式时，省略的听话人即副动词的逻辑主语，主语一致可用副动词。",
+      "cue": "主句是命令式时，省去的听话人",
+      "examples": [
+        "Éteins la lumière en quittant la pièce !"
+      ],
+      "drills": [
+        { "s": "Ferme la fenêtre en sortant de la cuisine !" },
+        { "s": "Vérifiez bien vos bagages en descendant du train." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "命令式主句配副动词", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-02"]
+    },
+    {
+      "id": "ger-same-subject-proverb-exception",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "ger-same-subject",
+      "claim": "极少数传统谚语（如 L'appétit vient en mangeant）保留松散主语，读到能认。",
+      "cue": "极少数传统谚语保留了松散主语",
+      "examples": [
+        "L'appétit vient en mangeant."
+      ],
+      "drills": [
+        { "s": "Le proverbe « L'appétit vient en mangeant » illustre une exception figée au principe du même sujet." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定谚语中的松散主语副动词", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "ger-tout-en-simultaneity",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-tout-en",
+      "claim": "tout en + 现在分词可强调两个动作同时兼顾。",
+      "cue": "既可强调两件事同时兼顾",
+      "examples": [
+        "Elle réussit à travailler tout en élevant trois enfants."
+      ],
+      "drills": [
+        { "s": "Elle réussit à travailler tout en élevant trois enfants." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "tout en 强调同时性", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "ger-tout-en-concession",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-tout-en",
+      "claim": "tout en + 现在分词常表让步转折，同时与让步由它和主句的语义关系判断。",
+      "cue": "具体是同时还是让步要结合主句语义关系判断",
+      "examples": [
+        "Tout en reconnaissant ses erreurs, le directeur refuse de changer de cap."
+      ],
+      "drills": [
+        { "s": "Tout en reconnaissant ses qualités, je ne partage pas son avis." },
+        { "s": "Tout en vivant loin de sa famille, il reste très proche d'elle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout en 表让步", "status": "unchecked" }
+      ],
+      "from": ["F-26", "A-05"]
+    },
+    {
+      "id": "ger-tout-en-err-toute",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-tout-en",
+      "claim": "tout en 里的 tout 是副词不变形，不能随阴性主语写成 toute en。",
+      "cue": "这里的 tout 是副词，不随主语性数变化，不要误写成 *toute en",
+      "wrong": [
+        "toute en"
+      ],
+      "examples": [
+        "Elle réussit à travailler tout en élevant trois enfants."
+      ],
+      "drills": [
+        { "s": "Toute en doutant du résultat, la chercheuse a poursuivi l'expérience." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout en 中 tout 的不变性", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "ger-tout-en-vs-bien-que",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ger-tout-en",
+      "claim": "tout en 的让步义可改写为 bien que + 虚拟式，读到能认。",
+      "cue": "表让步时与 bien que + 虚拟式意思相近，这一等价改写读到能认",
+      "examples": [
+        "Tout en reconnaissant ses erreurs, le directeur refuse de changer de cap."
+      ],
+      "drills": [
+        { "s": "L'équivalent le plus proche du sens concessif de « Tout en étant fatiguée, elle continue » est « Bien qu'elle soit fatiguée, elle continue »." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "tout en 与 bien que 让步等价", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "ger-cer-spell-ger-keep-e",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-cer-spell",
+      "claim": "-ger 动词构成副动词时在 -ant 前保留字母 e（如 en mangeant）。",
+      "cue": "-ger 动词保留字母 e（en mangeant",
+      "examples": [
+        "Ne parle pas en mangeant !"
+      ],
+      "drills": [
+        { "s": "Ne parle pas en mangeant !" },
+        { "s": "On découvre d'autres cultures en voyageant seul." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-ger 动词现在分词拼写", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "ger-cer-spell-cer-cedilla",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-cer-spell",
+      "claim": "-cer 动词构成副动词时把 c 写成 ç 以保软音（如 en commençant）。",
+      "cue": "-cer 动词把 c 写成 ç（en commençant",
+      "examples": [
+        "En commençant tôt, vous terminerez avant midi."
+      ],
+      "drills": [
+        { "s": "En commençant par les exercices les plus simples, vous gagnerez en confiance." },
+        { "s": "Elle a fait rire toute la classe en prononçant mal ce mot." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-cer 动词现在分词拼写", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "ger-cer-spell-err-mangant",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-cer-spell",
+      "claim": "-ger 动词在 a 前不能漏掉 e（如 en mangant 应写 en mangeant）。",
+      "cue": "直接去掉 -er 加 -ant 漏掉了字母 e",
+      "wrong": [
+        "Il s'est blessé en mangant trop vite."
+      ],
+      "examples": [
+        "Ne parle pas en mangeant !"
+      ],
+      "drills": [
+        { "s": "Il s'est blessé en mangant trop vite." },
+        { "s": "En mangant trop vite, on digère mal." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "manger 软音拼写", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "ger-cer-spell-err-commencant",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-cer-spell",
+      "claim": "-cer 动词在 a 前不能漏写软音符 ç（如 en commencant 应写 en commençant）。",
+      "cue": "在字母 a 前漏了软音符 ç",
+      "wrong": [
+        "Elle s'est trompée en commencant l'exercice."
+      ],
+      "examples": [
+        "En commençant tôt, vous terminerez avant midi."
+      ],
+      "drills": [
+        { "s": "Elle s'est trompée en commencant l'exercice." },
+        { "s": "Nous avons trouvé une solution en remplacant la pièce cassée." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "commencer 软音符拼写", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "ger-cer-spell-guer-quer",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-cer-spell",
+      "claim": "-guer / -quer 动词的现在分词保留 gu / qu（如 en naviguant），读到能认。",
+      "cue": "-guer / -quer 动词的现在分词保留 gu / qu",
+      "examples": [
+        "Ils ont longé la côte en naviguant à la voile."
+      ],
+      "drills": [
+        { "s": "Les marins ont longé l'île en naviguant près de la côte." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-guer / -quer 现在分词与派生形容词拼写", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "ger-pronouns-object-middle",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-pronouns",
+      "claim": "副动词的宾语代词夹在 en 和现在分词之间。",
+      "cue": "代词夹在 en 和现在分词之间，不放 en 前，也不放分词后",
+      "examples": [
+        "Marie a tout de suite souri en le voyant entrer."
+      ],
+      "drills": [
+        { "s": "Marie a tout de suite souri en le voyant entrer dans la salle." },
+        { "s": "Lucas a calmé sa sœur en lui parlant doucement." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词中宾语代词位置", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "ger-pronouns-reflexive-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-pronouns",
+      "claim": "副动词中的自反代词须随主句主语人称变化（me / te / se / nous / vous）。",
+      "cue": "自反代词须随主句主语人称变化",
+      "examples": [
+        "J'ai oublié mon parapluie en me dépêchant de sortir.",
+        "Nous avons découvert ce café en nous promenant au bord du canal."
+      ],
+      "drills": [
+        { "s": "J'ai oublié mon parapluie en me dépêchant de sortir." },
+        { "s": "En vous organisant mieux, vous finirez ce dossier avant vendredi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词副动词的自反代词人称", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "ger-pronouns-err-order",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-pronouns",
+      "claim": "不能把自反代词放在现在分词后面（如 en levant se 应写 en se levant）。",
+      "cue": "把自反代词放到了分词后面",
+      "wrong": [
+        "Il s'est cogné en levant se."
+      ],
+      "examples": [
+        "J'ai oublié mon parapluie en me dépêchant de sortir."
+      ],
+      "drills": [
+        { "s": "Il s'est cogné en levant se." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词代词前置语序", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "ger-pronouns-err-se-person",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-pronouns",
+      "claim": "主句主语为 je 时自反代词须写 me，不能保留 se（如 Je me suis coupé en se rasant）。",
+      "cue": "保留了原型自反代词 se",
+      "wrong": [
+        "Je me suis coupé en se rasant."
+      ],
+      "examples": [
+        "J'ai oublié mon parapluie en me dépêchant de sortir."
+      ],
+      "drills": [
+        { "s": "Je me suis coupé en se rasant." },
+        { "s": "Nous avons découvert ce petit café en se promenant le long du canal." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "自反代词与主句主语一致", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "ger-pronouns-double-y-en",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-pronouns",
+      "claim": "双代词及 y / en 在副动词中同样夹在 en 与分词之间（en le lui disant、en y allant），读到能认。",
+      "cue": "双代词以及 y / en 也夹在中间",
+      "examples": [
+        "Tu l'aideras en le lui disant franchement et en y allant avec lui."
+      ],
+      "drills": [
+        { "s": "Tu l'aideras en le lui expliquant calmement." },
+        { "s": "Il a retrouvé son chemin en y réfléchissant quelques secondes." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词中的双代词与 y / en", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "ger-negation-sans-inf",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ger-negation",
+      "claim": "表达「没做某事就……」用 sans + 不定式，不接现在分词。",
+      "cue": "注意 sans 后接不定式，不接现在分词",
+      "examples": [
+        "Il est parti sans fermer la porte à clé."
+      ],
+      "drills": [
+        { "s": "Il a quitté la réunion sans dire un mot." },
+        { "s": "Elle a fini son repas sans regarder son téléphone." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans + 不定式表否定伴随", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "ger-negation-err-sans-ant",
+      "kind": "error",
+      "strength": "must",
+      "rule": "ger-negation",
+      "claim": "介词 sans 后接不定式，不能接现在分词（如 sans disant au revoir）。",
+      "cue": "受副动词影响在 sans 后接了现在分词",
+      "wrong": [
+        "Elle est sortie sans disant au revoir."
+      ],
+      "examples": [
+        "Il est parti sans fermer la porte à clé."
+      ],
+      "drills": [
+        { "s": "Elle est sortie sans disant au revoir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sans 后接不定式", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "ger-negation-prefer-sans",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "ger-negation",
+      "claim": "表达伴随状态的「没做某事」时否定副动词合语法，但用 sans + 不定式更自然。",
+      "cue": "否定副动词虽合语法，但用 sans + 不定式更自然",
+      "examples": [
+        "Il est parti sans fermer la porte à clé."
+      ],
+      "drills": [
+        { "s": "Il a quitté la réunion sans dire un mot." },
+        { "s": "Elle a fini son repas sans regarder son téléphone." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定副动词与 sans + 不定式的语用对比", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "ger-negation-negative-gerondif",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-negation",
+      "claim": "强调「靠不做某事达到某种结果」时使用否定副动词，语序为 en ne + 现在分词 + pas / rien。",
+      "cue": "强调「靠不做某事来达到某种结果」时，用否定副动词",
+      "examples": [
+        "Il a écouté toute la réunion en ne disant rien.",
+        "Elle a économisé beaucoup d'argent en ne prenant pas la voiture."
+      ],
+      "drills": [
+        { "s": "Ils ont équilibré leur budget en ne dépensant pas inutilement." },
+        { "s": "Elle a suivi tout le débat en ne disant rien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定副动词的语序与手段语义", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定副动词结构", "status": "unchecked" }
+      ],
+      "from": ["A-01", "F-45"]
+    },
+    {
+      "id": "ger-vs-ppres-en-vs-bare",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "ger-vs-ppres",
+      "claim": "带 en 的副动词修饰主句动词，不带 en 的现在分词修饰名词（≈ qui 从句）。",
+      "cue": "带 en 的副动词修饰主句动词",
+      "examples": [
+        "J'ai photographié Nadia sortant du musée avec ses amis.",
+        "Les voyageurs souhaitant modifier leur billet passent au guichet."
+      ],
+      "drills": [
+        { "s": "J'ai photographié Nadia sortant du musée avec ses amis." },
+        { "s": "Ce magasin vend des produits en provenant de fermes locales." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词与现在分词的区别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词与现在分词句法分工", "status": "unchecked" }
+      ],
+      "from": ["F-38"],
+      "cross": {
+        "topic": "gerondif-vs-participe-present",
+        "owner": { "point": "gerondif", "rule": "ger-vs-ppres" },
+        "peers": [
+          { "point": "participe-present", "rule": "ppres-vs-gerondif" }
+        ]
+      }
+    },
+    {
+      "id": "ger-vs-ppres-invariable",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "ger-vs-ppres",
+      "claim": "作动词用的现在分词不随所修饰的名词做性数配合。",
+      "cue": "且不随名词配合",
+      "examples": [
+        "Les voyageurs souhaitant modifier leur billet passent au guichet."
+      ],
+      "drills": [
+        { "s": "Les voyageurs souhaitant modifier leur billet doivent se présenter au guichet." },
+        { "s": "Cette offre d'emploi s'adresse aux candidats connaissant bien le secteur scientifique." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现在分词的不变性", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "ger-vs-ppres-verbal-adj-agree",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ger-vs-ppres",
+      "claim": "作形容词用的动形容词（如 une histoire amusante）随名词性数配合，读到能认。",
+      "cue": "作形容词用的动形容词则随名词性数配合",
+      "examples": [
+        "C'est une histoire amusante, mais ce travail fatiguant les élèves reste un emploi fatigant."
+      ],
+      "drills": [
+        { "s": "Elle nous a raconté une histoire très amusante." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动形容词与现在分词区分", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "ger-vs-ppres-initial-cause-formal",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ger-vs-ppres",
+      "claim": "句首裸现在分词表原因多见于正式书面语，读到能认。",
+      "cue": "句首裸现在分词表原因多见于正式书面语",
+      "examples": [
+        "Sachant la route coupée, les automobilistes ont pris la déviation."
+      ],
+      "drills": [
+        { "s": "Sachant la route coupée, les conducteurs ont pris la déviation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "书面语中句首现在分词表原因", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "ger-vs-ppres-spell-pairs",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ger-vs-ppres",
+      "claim": "部分动词的现在分词与派生形容词拼写不同（如 fatiguant / fatigant），读到能认。",
+      "cue": "部分动词的现在分词与派生形容词拼写不同",
+      "examples": [
+        "C'est une histoire amusante, mais ce travail fatiguant les élèves reste un emploi fatigant."
+      ],
+      "drills": [
+        { "s": "Ce long trajet est très fatigant pour les passagers." },
+        { "s": "Ce travail fatiguant les élèves a été raccourci." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现在分词与动形容词拼写分化", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "ger-compound-form-anterior",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-compound-form",
+      "claim": "复合副动词 en ayant / en étant + 过去分词表示先于主句完成，按动词选助动词，读到能认。",
+      "cue": "助动词按动词本身选用 avoir 或 être",
+      "examples": [
+        "En n'ayant pas compris la consigne, il a recommencé l'exercice.",
+        "En étant arrivé en avance, il a pu relire ses notes tranquillement."
+      ],
+      "drills": [
+        { "s": "En ayant relu attentivement son contrat, elle a repéré deux clauses ambiguës." },
+        { "s": "En étant parti avant l'aube, il a évité la circulation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合副动词与复合现在分词", "status": "unchecked" }
+      ],
+      "from": ["F-46", "A-03"],
+      "cross": {
+        "topic": "participe-compose",
+        "owner": { "point": "participe-present", "rule": "ppres-comp-form" },
+        "peers": [
+          { "point": "gerondif", "rule": "ger-compound-form" }
+        ]
+      }
+    },
+    {
+      "id": "ger-idioms-attendant-passant",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-idioms",
+      "claim": "辨认高频固化副动词短语 en attendant（暂且 / 等候期间）与 en passant（顺便）。",
+      "cue": "如 en attendant（暂且 / 等候期间）、en passant（顺便）",
+      "examples": [
+        "En attendant la réponse officielle, nous préparons deux scénarios.",
+        "Je t'ai laissé le dossier à l'accueil en passant devant ton immeuble."
+      ],
+      "drills": [
+        { "s": "En attendant le retour du responsable, nous classons les dossiers." },
+        { "s": "Je déposerai ton colis à la poste en passant devant la mairie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固化副动词短语", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "ger-idioms-forgeant-proverb",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "ger-idioms",
+      "claim": "辨认谚语 C'est en forgeant qu'on devient forgeron 中的固化副动词用法。",
+      "cue": "forgeron（熟能生巧）",
+      "examples": [
+        "C'est en forgeant qu'on devient forgeron ; en fait, il suffit de pratiquer."
+      ],
+      "drills": [
+        { "s": "Comme le rappelle le proverbe, c'est en forgeant qu'on devient forgeron." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "谚语中的副动词", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "ger-idioms-en-plus-noun",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "ger-idioms",
+      "claim": "区分副动词与 en général、en fait、en retard 等「介词 en + 名词 / 形容词」短语，读到能认。",
+      "cue": "en retard 等是「介词 en + 名词 / 形容词」",
+      "examples": [
+        "C'est en forgeant qu'on devient forgeron ; en fait, il suffit de pratiquer."
+      ],
+      "drills": [
+        { "s": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom »." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词 en + 名词短语与副动词区分", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "ger-idioms-aller-en-ant",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ger-idioms",
+      "claim": "书面渐进表达 aller (en) + 现在分词表示「逐渐……」，读到能认。",
+      "cue": "书面语还见 aller (en) + 现在分词表示「逐渐……」",
+      "examples": [
+        "La fréquentation du musée va en augmentant depuis l'an dernier."
+      ],
+      "drills": [
+        { "s": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aller (en) + 现在分词表渐进体", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "ger-absolute-clause-participiale",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "ger-absolute-clause",
+      "claim": "书面独立分词从句自带主语且不加 en，读到能认。",
+      "cue": "构成「独立分词从句」",
+      "examples": [
+        "Le soleil se levant, nous sommes partis vers les crêtes.",
+        "La nuit tombant vite en novembre, les randonneurs ont regagné le refuge."
+      ],
+      "drills": [
+        { "s": "Le train ayant vingt minutes de retard, les voyageurs ont patienté sur le quai." },
+        { "s": "La nuit tombant vite en hiver, nous sommes rentrés avant dix-sept heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "独立分词从句", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "独立分词从句的书面功能", "status": "unchecked" }
+      ],
+      "from": ["F-51"],
+      "cross": {
+        "topic": "participiale-clause",
+        "owner": { "point": "participe-present", "rule": "ppres-clause" },
+        "peers": [
+          { "point": "gerondif", "rule": "ger-absolute-clause" }
+        ]
+      }
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "en + nous 词干 + -ant" },
+    { "id": "F-02", "by": "fable", "text": "误用：en regarder des films" },
+    { "id": "F-03", "by": "fable", "text": "不随性数变化" },
+    { "id": "F-04", "by": "fable", "text": "误用：Elles sont rentrées en chantants." },
+    { "id": "F-05", "by": "fable", "text": "finissant、prenant、buvant、faisant" },
+    { "id": "F-06", "by": "fable", "text": "误用：en boivant son thé" },
+    { "id": "F-07", "by": "fable", "text": "faisant 读 [fəzɑ̃]" },
+    { "id": "F-08", "by": "fable", "text": "并列两个副动词时重复 en 更稳妥" },
+    { "id": "F-09", "by": "fable", "text": "étant、ayant、sachant" },
+    { "id": "F-10", "by": "fable", "text": "误用：*en savant" },
+    { "id": "F-11", "by": "fable", "text": "pleuvant；falloir 无现在分词" },
+    { "id": "F-12", "by": "fable", "text": "同时：一边……一边" },
+    { "id": "F-13", "by": "fable", "text": "方式 / 手段：回答 comment ?" },
+    { "id": "F-14", "by": "fable", "text": "条件：≈ si…" },
+    { "id": "F-15", "by": "fable", "text": "原因：≈ comme / parce que" },
+    { "id": "F-16", "by": "fable", "text": "误用：par faire du sport（手段）" },
+    { "id": "F-17", "by": "fable", "text": "副动词不标时态，时间随主句" },
+    { "id": "F-18", "by": "fable", "text": "位置：句首加逗号或句末" },
+    { "id": "F-19", "by": "fable", "text": "逻辑主语 = 主句主语" },
+    { "id": "F-20", "by": "fable", "text": "误用：En sortant du métro, la pluie…" },
+    { "id": "F-21", "by": "fable", "text": "不同主语改 quand / pendant que / si 从句" },
+    { "id": "F-22", "by": "fable", "text": "J'ai vu Paul en sortant：出来的是「我」" },
+    { "id": "F-23", "by": "fable", "text": "主句是命令式：主语是听话人" },
+    { "id": "F-24", "by": "fable", "text": "谚语里的松散主语：L'appétit vient en…" },
+    { "id": "F-25", "by": "fable", "text": "tout en + 现在分词：强调同时" },
+    { "id": "F-26", "by": "fable", "text": "tout en 表让步" },
+    { "id": "F-27", "by": "fable", "text": "误用：*toute en" },
+    { "id": "F-28", "by": "fable", "text": "让步义可换 bien que + 虚拟式" },
+    { "id": "F-29", "by": "fable", "text": "-ger 保留 e：mangeant" },
+    { "id": "F-30", "by": "fable", "text": "-cer 写 ç：commençant" },
+    { "id": "F-31", "by": "fable", "text": "误用：en mangant trop vite" },
+    { "id": "F-32", "by": "fable", "text": "误用：en commencant l'exercice" },
+    { "id": "F-33", "by": "fable", "text": "宾语代词夹在 en 与分词之间" },
+    { "id": "F-34", "by": "fable", "text": "自反代词随主句主语变" },
+    { "id": "F-35", "by": "fable", "text": "误用：en levant se" },
+    { "id": "F-36", "by": "fable", "text": "误用：Je me suis coupé en se rasant." },
+    { "id": "F-37", "by": "fable", "text": "双代词与 y / en：en le lui disant…" },
+    { "id": "F-38", "by": "fable", "text": "带 en 修饰动词；不带 en 修饰名词 ≈ qui" },
+    { "id": "F-39", "by": "fable", "text": "现在分词不随名词配合" },
+    { "id": "F-40", "by": "fable", "text": "形容词性 -ant 要配合：une histoire amusante" },
+    { "id": "F-41", "by": "fable", "text": "句首现在分词表原因属书面" },
+    { "id": "F-42", "by": "fable", "text": "没做某事就……：sans + 不定式" },
+    { "id": "F-43", "by": "fable", "text": "误用：sans disant au revoir" },
+    { "id": "F-44", "by": "fable", "text": "否定副动词合法，sans + 不定式更自然" },
+    { "id": "F-45", "by": "fable", "text": "否定副动词语序：en ne disant rien" },
+    { "id": "F-46", "by": "fable", "text": "en ayant / en étant + 过去分词：先完成" },
+    { "id": "F-47", "by": "fable", "text": "en attendant、en passant" },
+    { "id": "F-48", "by": "fable", "text": "C'est en forgeant qu'on devient forgeron" },
+    { "id": "F-49", "by": "fable", "text": "en général、en fait、en retard 不是副动词" },
+    { "id": "F-50", "by": "fable", "text": "aller (en) + -ant：逐渐（书面）" },
+    { "id": "F-51", "by": "fable", "text": "独立分词从句：自带主语、不加 en" },
+    { "id": "A-01", "by": "astra", "text": "否定副动词：靠不做某事达到结果" },
+    { "id": "A-02", "by": "astra", "text": "命令句里听话人是副动词的主语" },
+    { "id": "A-03", "by": "astra", "text": "复合副动词按动词选助动词" },
+    { "id": "A-04", "by": "astra", "text": "现在分词与派生形容词拼写不同：fatiguant / fatigant" },
+    { "id": "A-05", "by": "astra", "text": "tout en 的同时与让步由主句关系判断" },
+    { "id": "O-01", "by": "opus", "text": "移动方式：sortir / traverser en courant" },
+    { "id": "O-02", "by": "opus", "text": "passer du temps à + 不定式，不用副动词" },
+    { "id": "O-03", "by": "opus", "text": "-guer / -quer 保留 gu / qu：naviguant" }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "否定副动词与 sans + 不定式（F-44 / F-45 / A-01）的分工",
+      "positions": {
+        "fable": "初稿将否定副动词整体视为语体变体，偏推荐 sans + 不定式",
+        "astra": "指出两者语义不同：靠不做某事达到结果需用否定副动词，不能简单归为语体偏好"
+      },
+      "ruling": "sans + 不定式「更自然」（preferred）仅限伴随义「没做某事就……」；靠不做某事达到结果（A-01 并 F-45）裁为 must，配专项练习",
+      "reason": "区分伴随否定与手段否定，既不误导学习者回避否定副动词，也避免在日常伴随义里写出僵硬句子。",
+      "items": ["ger-negation-prefer-sans", "ger-negation-negative-gerondif"],
+      "candidates": ["F-44", "F-45", "A-01"]
+    },
+    {
+      "id": "D2",
+      "topic": "passer + 时间 + à + 不定式（O-02）的措辞与出题边界",
+      "positions": {
+        "opus": "提名 passer du temps à + 不定式并初拟「不用副动词」，强度 must",
+        "fable": "定稿保留 must，但改写为「常规搭配」，并要求题目不得把副动词作为错误选项或错误答案"
+      },
+      "ruling": "保留 must，讲义强调 passer + 时间 + à + 不定式是常规搭配，题目仅对比错误介词而不将副动词判错",
+      "reason": "不能证实 passer + 时间 后接副动词一律不合法，避免过度简化。",
+      "items": ["ger-meanings-passer-temps-a"],
+      "candidates": ["O-02"]
+    },
+    {
+      "id": "D3",
+      "topic": "par faire du sport（F-16）错卡的解释边界",
+      "positions": {
+        "fable": "收为手段义错卡",
+        "astra": "同意保留，要求 why 限定在本句手段义，不牵连 finir par + 不定式等合法搭配",
+        "opus": "同意保留并限定范围"
+      },
+      "ruling": "保留错卡，卡片 why 只针对这句的手段义说明改用副动词 en faisant，不作泛化禁用",
+      "reason": "法语中存在 finir par / commencer par + 不定式，限定语境可避免误伤合法结构。",
+      "items": ["ger-meanings-err-par-faire"],
+      "candidates": ["F-16"]
+    },
+    {
+      "id": "D4",
+      "topic": "既有错卡 en levant se（F-35）的保留决定",
+      "positions": {
+        "opus": "确认既有审定错卡不应改动 wrong / right / tag 与顺序",
+        "astra": "同意原样保留既有卡并由 F-35 认领"
+      },
+      "ruling": "既有卡 Il s'est cogné en levant se. 原样保留，新卡追加在后面",
+      "reason": "遵守既定三元组冻结契约，同时补充人称一致新卡 Je me suis coupé en se rasant.。",
+      "items": ["ger-pronouns-err-order"],
+      "candidates": ["F-35"]
+    },
+    {
+      "id": "D5",
+      "topic": "ger-negation 移位与新增 detail 规则 ger-compound-form",
+      "positions": {
+        "fable": "提出将 ger-negation 移到 ger-vs-ppres 之前以保持同组连续，并将复合形式独立拆入 detail 规则 ger-compound-form",
+        "opus": "同意移位与拆分，使分组连续且 detail 层与 participe-present 清晰互链"
+      },
+      "ruling": "ger-negation 移入「形态与语义进阶」末尾连续位置；新增 detail 规则 ger-compound-form，将原复合形式例句移入并跨点关联 participe-present#ppres-comp-form",
+      "reason": "消除分组断裂，把少见的复合副动词分层归入 detail 读到能认。",
+      "items": ["ger-negation-negative-gerondif", "ger-compound-form-anterior"],
+      "candidates": ["F-45", "F-46", "A-03"]
+    }
+  ]
+}

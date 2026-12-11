@@ -344,6 +344,7 @@ const LOCKED_IPA = [
   "conditionnel r9 [ɛ]",
   "conditionnel pf2 [ɛ]",
   "conditionnel pf2 [e]",
+  "gerondif r0 [fəzɑ̃]",
   // syntax-1 batch (tiered point): interrogation r1 int-inv-t-euphonique, r4 int-quel-lequel, r13 int-literary-je-accent, pf1
   "interrogation r2 [l]",
   "interrogation r2 [pʁɑ̃.tɛl]",
