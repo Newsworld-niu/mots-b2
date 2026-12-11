@@ -448,7 +448,389 @@
         "g": "mr-other-focus"
       }
     ],
-    "nominalisation": [],
+    "nominalisation": [
+      {
+        "k": "f",
+        "s": "L'{expliquation} du guide sur l'histoire du château était passionnante.",
+        "r": ["explication"],
+        "z": "导游关于城堡历史的讲解十分精彩。",
+        "y": "-quer 动词派生 -cation 时，qu 要改为 c，写作 explication → 改为 explication",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "s": "Le centre-ville connaît un net [ralentissement] des ventes depuis janvier.",
+        "z": "自一月以来，市中心的销售额明显放缓。",
+        "x": [
+          ["ralentition", "不存在该词；ralentir 对应的阳性派生名词是 le ralentissement"],
+          ["ralentissage", "不存在该词；ralentir 的名词化用后缀 -issement，不用 -age"],
+          ["ralenture", "不存在该词；ralentir 不用后缀 -ure"]
+        ],
+        "y": "部分 -ir 动词加后缀 -issement 构成阳性名词：ralentir → le ralentissement",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "k": "f",
+        "s": "Le {payment} par carte bancaire est accepté dans tous les bus.",
+        "r": ["paiement", "payement"],
+        "z": "所有公交车都接受银行卡支付。",
+        "y": "不可照英语写成 payment；法语 payer 的名词写作 le paiement（并存写法 payement 亦可）",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "s": "Son discours est réaliste. → [Le réalisme] de son discours a convaincu le jury.",
+        "z": "他的发言务实。→ 他发言的务实打动了评委。",
+        "x": [
+          ["La réalisme", "-isme 结尾的名词为阳性，定冠词须用 Le"],
+          ["La réalisté", "不存在该词；réaliste 对应的抽象名词用 -isme，写作 le réalisme"],
+          ["Le réalistement", "不存在该词；réaliste 不加 -ment"]
+        ],
+        "y": "形容词 réaliste 派生抽象名词用阳性后缀 -isme → Le réalisme",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "Les habitants apprécient [le calme] de cette petite rue piétonne.",
+        "z": "居民们喜欢这条小步行街的宁静。",
+        "x": [
+          ["la calmité", "不存在该词；形容词 calme 直接转作阳性同形名词 le calme"],
+          ["le calmement", "calmement 是副词，不是名词"],
+          ["la calmesse", "不存在该词；calme 不加 -esse，直接作阳性名词 le calme"]
+        ],
+        "y": "calme 等形容词可直接转为阳性同形名词 → le calme",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "Il a répondu rapidement. → [Sa réponse] rapide a débloqué la situation.",
+        "z": "他迅速作出了回复。→ 他的迅速回复打开了局面。",
+        "x": [
+          ["La réponse de lui", "人称代词主语名词化须改用主有词，不说 la réponse de lui"],
+          ["Son réponse", "réponse 是辅音开头的阴性单数名词，主有词随名词变阴性用 Sa"],
+          ["Leur réponse", "原句主语是单数 Il，第三人称单数拥有者对应 Sa，不是复数 Leur"]
+        ],
+        "y": "人称代词主语 il 名词化改用主有词，并随阴性名词 réponse 配合 → Sa réponse",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Les citoyens participent activement à la consultation. → La participation active des citoyens [à] la consultation.",
+        "z": "市民积极参与咨询。→ 市民对咨询的积极参与。",
+        "x": [
+          ["de", "participer à 的介词补语名词化后仍保留介词 à（participation à），不用 de"],
+          ["par", "la consultation 是参与的对象而不是施事者，不能用 par"],
+          ["pour", "participation 固定保留原动词介词 à，不用 pour"]
+        ],
+        "y": "participer à 名词化为 la participation 后保留原介词 à",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes [pour] l'écologie.",
+        "z": "年轻人对生态议题兴趣浓厚。→ 年轻人对生态议题的浓厚兴趣。",
+        "x": [
+          ["à", "s'intéresser 搭配介词 à，但名词化为 l'intérêt 后改用介词 pour"],
+          ["par", "l'écologie 不是施事者，l'intérêt 不搭配 par"],
+          ["sur", "表示「对……的兴趣」用 l'intérêt pour，不用 sur"]
+        ],
+        "y": "s'intéresser à 名词化为 l'intérêt 后介词改为 pour",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "k": "f",
+        "s": "Dans cet article, {sa critique} désigne l'avis sévère que le jury a formulé à son sujet.",
+        "r": [],
+        "z": "在这篇文章中，「sa critique」指的是评委对他作出的严厉批评。",
+        "y": "主有词与 de 补语既可指施事也可指受事，具体所指需结合上下文辨别，读到能认；原句正确",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "k": "f",
+        "s": "Pour alléger la phrase, {le conseil a choisi de reporter le vote} plutôt que d'empiler trois « de ».",
+        "r": [],
+        "z": "为了让句子更轻快，委员会改用动词结构表达推迟表决，避免连用三个 de。",
+        "y": "名词短语里连续叠用多个 de 较沉重，拆句或改用动词结构更稳妥清晰；原句正确",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Le marché des énergies renouvelables croît fortement. → La forte [croissance] de ce marché.",
+        "z": "可再生能源市场强劲增长。→ 这一市场的强劲增长。",
+        "x": [
+          ["croissement", "不存在该词；croître 派生的阴性名词是 la croissance"],
+          ["croissage", "不存在该词；croître 不用后缀 -age"],
+          ["croiture", "不存在该词；croître 不用后缀 -ure"]
+        ],
+        "y": "动词 croître 加后缀 -ance 构成阴性名词 → croissance",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Le magasin livre les commandes sous quarante-huit heures. → La [livraison] des commandes sous quarante-huit heures.",
+        "z": "商店在四十八小时内送达订单。→ 订单在四十八小时内的配送。",
+        "x": [
+          ["livrage", "不存在该词；livrer 派生的阴性名词用后缀 -aison，写作 la livraison"],
+          ["livrement", "不存在该词；livrer 不加 -ment"],
+          ["livration", "不存在该词；livrer 不用 -ation"]
+        ],
+        "y": "动词 livrer 加后缀 -aison 构成阴性名词 → livraison",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Dans cette école, on transmet [le savoir] par des ateliers pratiques.",
+        "z": "在这所学校里，人们通过实践工坊传授知识。",
+        "x": [
+          ["la savoir", "动词不定式直接转作名词时为阳性，定冠词须用 le"],
+          ["la savance", "不存在该词；savoir 表「知识」直接用阳性不定式名词 le savoir"],
+          ["le savoiement", "不存在该词；savoir 不加 -ment"]
+        ],
+        "y": "不定式 savoir 直接转作名词为阳性 → le savoir",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "k": "f",
+        "s": "{Sa arrivée} à la conférence a été retardée par la grève.",
+        "r": ["Son arrivée"],
+        "z": "她抵达会场的时间因罢工而推迟。",
+        "y": "arrivée 是以元音开头的阴性单数名词，前面须用 son 代替 sa（后面的过去分词仍按阴性配合 retardée）→ 改为 Son arrivée",
+        "g": "nom-gender-agreement"
+      },
+      {
+        "s": "Chaque fin de mois, les salariés consultent leur fiche de [paie].",
+        "z": "每逢月底，员工都会查看自己的工资单。",
+        "x": [
+          ["paiement", "「工资单」固定写作 fiche de paie（la paie 指薪水），不用 fiche de paiement"],
+          ["payage", "不存在该词（过路费是 péage），表工资用 paie"],
+          ["paison", "不存在该词；表工资用 paie"]
+        ],
+        "y": "payer 派生两个异义名词：la paie（工资、薪水）与 le paiement（付款行为）；工资单为 fiche de paie",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "L'[organisation] de ce colloque international a nécessité six mois de préparation.",
+        "z": "这场国际研讨会的组织工作需要六个月筹备。",
+        "x": [
+          ["organisateur", "l'organisateur 指施事人「组织者」，这里需要表示「组织工作」的动作名词 l'organisation"],
+          ["organisatrice", "l'organisatrice 指女性组织者，不是动作名词"],
+          ["organisement", "不存在该词；organiser 的动作名词是 l'organisation"]
+        ],
+        "y": "区分动作名词（l'organisation 组织工作）与施事名词（l'organisateur 组织者）→ organisation",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "k": "f",
+        "s": "Dans cette phrase, {la traduction} désigne le texte traduit déjà publié, et non l'acte de traduire.",
+        "r": [],
+        "z": "在这句话里，「la traduction」指的是已经出版的译文，而不是翻译动作本身。",
+        "y": "la traduction、la construction 等派生名词既可指过程义，也可指结果义，须由上下文判断，读到能认；原句正确",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "k": "f",
+        "s": "Le concert en plein air a été reporté {parce que l'orage}.",
+        "r": ["à cause de l'orage", "en raison de l'orage"],
+        "z": "露天音乐会因雷雨而推迟。",
+        "y": "parce que 是连词，后面须接带动词的从句；直接接名词短语 l'orage 须改用介词短语 à cause de 或 en raison de",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "[En cas de] retard important, la compagnie propose un remboursement intégral.",
+        "z": "若遇严重晚点，公司提供全额退款。",
+        "x": [
+          ["Si", "si 是连词，后面须接带变位动词的从句，不能直接接名词短语 retard important"],
+          ["Bien que", "bien que 是连词，后面须接虚拟式从句，不能直接接名词短语"],
+          ["Quand", "quand 是连词，后面须接完整从句，不能直接接名词短语"]
+        ],
+        "y": "条件从句压缩为名词短语时用介词短语 en cas de + 名词 → En cas de",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "Cet employé n'est pas venu à la réunion. → [L'absence] de cet employé a retardé la décision.",
+        "z": "这名员工没来开会。→ 这名员工的缺席推迟了决定。",
+        "x": [
+          ["Le refus", "le refus 表示主动拒绝，而单纯没到场应用 l'absence"],
+          ["Le non-venir", "法语不用 non- 直接接动词不定式造词，「缺席」用 l'absence"],
+          ["L'absentation", "不存在该词；absent 对应的名词是 l'absence"]
+        ],
+        "y": "否定句「没来」压缩成名词短语用 l'absence de → L'absence",
+        "g": "nom-negation-lack"
+      },
+      {
+        "k": "x",
+        "q": "Plusieurs entreprises ne respectent pas la norme.",
+        "h": "用前缀 non- 压缩成名词短语（保留原宾语和施事）",
+        "a": [
+          "Le non-respect de la norme par plusieurs entreprises.",
+          "Le non-respect de la norme par plusieurs entreprises"
+        ],
+        "z": "多家企业未遵守标准。",
+        "y": "ne pas respecter 用前缀 non- 名词化为 le non-respect，宾语用 de 引出，施事用 par 引出",
+        "g": "nom-negation-lack"
+      },
+      {
+        "s": "Le syndicat a clairement dit non à cette proposition. → [Le refus] du syndicat a surpris la direction.",
+        "z": "工会明确拒绝了这项提议。→ 工会的拒绝令管理层感到意外。",
+        "x": [
+          ["L'absence", "l'absence 表示「缺席、不存在」，主动拒绝须用 le refus"],
+          ["Le manque", "le manque 表示「短缺、不够」，不表示主动拒绝"],
+          ["La refusion", "不存在该词；refuser 对应的无后缀名词是 le refus"]
+        ],
+        "y": "主动说不（refuser）名词化为 le refus，区别于单纯缺失的 l'absence / le manque",
+        "g": "nom-negation-lack"
+      },
+      {
+        "k": "x",
+        "q": "Nous regrettons qu'il soit parti si tôt.",
+        "h": "把 que 从句压缩为名词短语（保留 Nous regrettons）",
+        "a": [
+          "Nous regrettons son départ si tôt.",
+          "Nous regrettons son départ précoce."
+        ],
+        "z": "我们对他这么早离开感到遗憾。",
+        "y": "去连词 que，主语 il 变主有词 son，动词 partir 变名词 départ → Nous regrettons son départ si tôt.",
+        "g": "nom-que-clause"
+      },
+      {
+        "s": "Les riverains souhaitent que la rue devienne piétonne. → Les riverains souhaitent [la piétonnisation] de la rue.",
+        "z": "周边居民希望这条街改造成步行街。→ 周边居民希望这条街实现步行化改造。",
+        "x": [
+          ["que la piétonnisation", "压缩成名词短语后直接作 souhaiter 的宾语，不再保留连词 que"],
+          ["de la piétonnisation", "souhaiter 是直接及物动词，接名词短语不加介词 de"],
+          ["le piétonnement", "不存在该词；表示「步行化改造」用阴性名词 la piétonnisation"]
+        ],
+        "y": "que 宾语从句压缩为名词短语时去掉 que，直接作主句动词宾语 → la piétonnisation",
+        "g": "nom-que-clause"
+      },
+      {
+        "k": "f",
+        "s": "{Le fait que} le rapport soit encore incomplet retarde la publication.",
+        "r": [],
+        "z": "报告尚不完整这一事实推迟了发布。",
+        "y": "没有合适派生名词时，可用 le fait que（虚拟式或直陈式）将整条从句名词化作主语，读到能认；原句正确",
+        "g": "nom-que-clause"
+      },
+      {
+        "s": "J'ignore pourquoi le directeur a démissionné. → J'ignore [la raison de] sa démission.",
+        "z": "我不知道主管为什么辞职。→ 我不知道他辞职的原因。",
+        "x": [
+          ["pourquoi de", "间接问句名词化时须把疑问词 pourquoi 换作名词 la raison de"],
+          ["la date de", "la date de 对应询问时间的 quand，询问原因 pourquoi 须用 la raison de"],
+          ["le montant de", "le montant de 对应询问金额的 combien，询问原因须用 la raison de"]
+        ],
+        "y": "间接问句中 pourquoi 压缩为 la raison de + 名词短语 → la raison de",
+        "g": "nom-indirect-question"
+      },
+      {
+        "s": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent [le montant] de ce chantier.",
+        "z": "居民们询问这项工程花费多少。→ 居民们询问这项工程的费用金额。",
+        "x": [
+          ["la raison", "la raison 对应原因 pourquoi，询问金额 combien 须用 le montant 或 le coût"],
+          ["la manière", "la manière 对应方式 comment，不对应金额 combien"],
+          ["combien de", "名词化后用名词 le montant 替代疑问词 combien，不写 combien de"]
+        ],
+        "y": "间接问句中 combien（金额）压缩为 le montant de + 名词短语 → le montant",
+        "g": "nom-indirect-question"
+      },
+      {
+        "k": "f",
+        "s": "Le comité se penche sur {la question de savoir si} cette aide sera prolongée.",
+        "r": [],
+        "z": "委员会正在研究这项补助是否会延期的问题。",
+        "y": "si 引导的是非间接问句没有通用的对应名词，常保留从句或用 la question de savoir si，读到能认；原句正确",
+        "g": "nom-indirect-question"
+      },
+      {
+        "s": "Pour résumer « La SNCF modernise la ligne Lyon-Grenoble » en titre de presse, on écrit : [Modernisation] de la ligne Lyon-Grenoble.",
+        "z": "要把「法国国家铁路公司正在升级里昂—格勒诺布尔线路」浓缩成新闻标题，写作：里昂—格勒诺布尔线路现代化改造。",
+        "x": [
+          ["Moderniser", "法语报刊标题常用动作名词短语（Modernisation de…），一般不用裸不定式代替事件名词"],
+          ["Modernise", "单独变位动词 Modernise 缺少主语，不能构成规范名词化标题"],
+          ["Modernisement", "不存在该词；moderniser 对应的阴性名词是 modernisation"]
+        ],
+        "y": "标题体把核心动词压缩为动作名词短语（省去动词与开头冠词）→ Modernisation",
+        "g": "nom-headline-style"
+      },
+      {
+        "k": "f",
+        "s": "Dans un article rédigé, on écrit : « {Baisse des températures} est attendue dès demain. »",
+        "r": ["Une baisse des températures", "La baisse des températures"],
+        "z": "在写进正文的句子里，不能照搬省冠词的标题：「预计明天起气温下降。」",
+        "y": "标题体里可以省略冠词，但写进完整正文句作主语时必须补回冠词 → Une / La baisse des températures",
+        "g": "nom-headline-style"
+      },
+      {
+        "s": "Le quartier a été rénové récemment. → La [récente] rénovation du quartier attire de nouveaux commerces.",
+        "z": "街区近期翻修完毕。→ 街区近期的翻修吸引了新商铺。",
+        "x": [
+          ["récemment", "名词化后副词 récemment 不能直接修饰名词 rénovation，须改为形容词 récente"],
+          ["prochaine", "原句是过去已完成（a été rénové récemment），prochaine 表将来，时间不符"],
+          ["récent", "rénovation 是阴性单数，形容词须配合阴性写成 récente"]
+        ],
+        "y": "用形容词 récente 保留原句的时间信息，并与阴性名词 rénovation 配合 → récente",
+        "g": "nom-headline-style"
+      },
+      {
+        "s": "Les tarifs pourraient augmenter cet hiver. → Une hausse [éventuelle] des tarifs inquiète les associations.",
+        "z": "今冬资费可能会上调。→ 资费可能的上涨令各协会担忧。",
+        "x": [
+          ["éventuellement", "名词化后不能用副词 éventuellement 修饰名词 hausse，须改为形容词 éventuelle"],
+          ["éventuel", "la hausse 是阴性单数，形容词须配合阴性写成 éventuelle"],
+          ["définitive", "原句用条件式 pourraient 表可能性，définitive（最终确定的）改变了原句的可能性含义"]
+        ],
+        "y": "用形容词 éventuelle 保留原句的可能性信息，并与阴性名词 hausse 配合 → éventuelle",
+        "g": "nom-headline-style"
+      },
+      {
+        "s": "Le projet a été approuvé par [le comité] dès le début de l'été.",
+        "z": "该项目在夏初就获委员会批准。",
+        "x": [
+          ["la comité", "comité 虽以 -té 结尾却是非派生阳性例外，定冠词须用 le"],
+          ["une comité", "comité 为阳性名词，不能配阴性不定冠词 une"],
+          ["cette comité", "comité 为阳性，不能配阴性指示词 cette"]
+        ],
+        "y": "le comité（以及 l'été、le côté、le pâté）以 -té 结尾却是阳性例外，读到能认 → le comité",
+        "g": "nom-suffix-gender-bounds"
+      },
+      {
+        "s": "À l'entrée de la salle, on entend [un léger murmure] dans le public.",
+        "z": "大厅入口处，能听到观众席传来轻微的窃窃私语。",
+        "x": [
+          ["une légère murmure", "murmure 虽以 -ure 结尾却是阳性例外，须用 un léger murmure"],
+          ["la légère murmure", "murmure 为阳性名词，不能配阴性冠词与阴性形容词"],
+          ["cette murmure", "murmure 为阳性，不能配阴性指示词 cette"]
+        ],
+        "y": "un murmure 以 -ure 结尾却是阳性例外，读到能认 → un léger murmure",
+        "g": "nom-suffix-gender-bounds"
+      },
+      {
+        "k": "f",
+        "s": "Malgré sa terminaison en -age, {la plage} de cette station reste très fréquentée en septembre.",
+        "r": [],
+        "z": "尽管以 -age 结尾，这座度假地点的海滩在九月依然游人如织。",
+        "y": "la plage 属于六个高频 -age 阴性词例外之一（plage、page、cage、image、rage、nage），读到能认；原句正确",
+        "g": "nom-suffix-gender-bounds"
+      },
+      {
+        "s": "Après plusieurs semaines de réflexion, le jury a [pris] une décision unanime.",
+        "z": "经过数周考虑，评委会作出了一致决定。",
+        "x": [
+          ["fait", "「作出决定」固定搭配轻动词 prendre（prendre une décision），不用 faire"],
+          ["donné", "表示「作出决定」用 prendre une décision，不用 donner"],
+          ["mis", "prendre une décision 是固定轻动词搭配，不用 mettre"]
+        ],
+        "y": "固定轻动词搭配 prendre une décision（作出决定），读到能认 → pris",
+        "g": "nom-support-verbs"
+      },
+      {
+        "k": "f",
+        "s": "La préfecture a {procédé à une vérification} complète des dossiers.",
+        "r": [],
+        "z": "省政府对材料进行了全面核验。",
+        "y": "procéder à + 动作名词是正式书面轻动词搭配，读到能认；原句正确",
+        "g": "nom-support-verbs"
+      },
+      {
+        "k": "f",
+        "s": "L'association a déposé {une demande de subvention} auprès du conseil régional.",
+        "r": [],
+        "z": "该协会向大区议会提交了一份补贴申请。",
+        "y": "搭配轻动词时，动作名词 demande 保留限定词 une 以及自身补语 de subvention，读到能认；原句正确",
+        "g": "nom-support-verbs"
+      }
+    ],
     "impersonnel": [
       {
         "s": "Cette règle paraît complexe au premier abord, mais c'est facile [à] retenir.",

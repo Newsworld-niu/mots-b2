@@ -7569,6 +7569,15 @@
     "nominalisation": {
       "format": "tiered",
       "category": "syntax",
+      "related": [
+        "adj-place",
+        "passif",
+        "prepositions",
+        "connecteurs",
+        "articles-nuances",
+        "interrogation",
+        "cause-consequence"
+      ],
       "intro": "新闻标题、内容提要和正式议论文常把整句压缩成名词短语：Les prix augmentent → L'augmentation des prix。掌握动词与形容词的派生后缀、高频不规则名词、阴阳性与配合、同源异义辨析以及整句重组规则，就能写出地道凝练的 B2 书面表达。",
       "motto": "先查词义勿硬套，-tion/-té阴-ment/-age阳；主宾用de，施动用par，副词改形容词",
       "decide": [
@@ -7609,11 +7618,11 @@
           "id": "nom-verb-suffixes",
           "tier": "core",
           "group": "动词与形容词派生",
-          "h": "动词高频派生后缀：-tion / -sion、-ade、-ure（多阴）与 -ment、-age（阳）",
-          "text": "由动词派生名词最常见的五组后缀直接提示阴阳性：-{a:tion} / -{a:sion}（construire → la construction、décider → la décision、supprimer → la suppression）、-{a:ade}（se promener → la promenade、glisser → la glissade）与 -{a:ure}（ouvrir → l'ouverture、fermer → la fermeture，多为阴性，偶见阳性如 un murmure）；-{a:ment}（changer → le changement；注意 -ger 动词保留字母 e，如 déménager → le déménagement）与加后缀 -{a:age} 派生的动词名词（nettoyer → le nettoyage、chauffer → le chauffage）为阳性。",
+          "h": "动词高频后缀：-tion、-ment、-age 等",
+          "text": "由动词派生名词最常见的后缀直接提示阴阳性：-{a:tion} / -{a:sion} / -{a:ation} 为阴性，词干常微调（-uire → -uction 如 construire → la construction、réduire → la réduction；-cevoir → -ception；-quer 动词派生 -cation 时 qu 改为 c，如 expliquer → l'explication）；-{a:ade} 表动作或短暂过程，为阴性（se promener → la promenade、glisser → la glissade）；-{a:ure} 多为阴性（ouvrir → l'ouverture、fermer → la fermeture，偶见阳性如 un murmure）。\n阳性派生后缀有 -{a:ment}（changer → le changement；-ger 动词保留字母 e，如 déménager → le déménagement；部分 -ir 动词加 -issement，如 ralentir → le ralentissement，须逐词核对，如 finir → la fin / la finition、partir → le départ；-yer 动词常见 -iement，如 payer → le paiement，payement 是并存的写法，不能照英语写成 payment）以及加后缀 -{a:age} 派生的动词名词（nettoyer → le nettoyage、chauffer → le chauffage）。",
           "formula": [
-            "动词 → -{a:tion} / -{a:sion} / -{a:ade} / -{a:ure}（多为阴性）",
-            "动词 → -{a:ment}（-ger → -gement 保 e）/ -{a:age} 派生名词（阳性）"
+            "动词 → -{a:tion} / -{a:sion}（-uire → -uction、-quer → -cation）/ -{a:ade} / -{a:ure}（多为阴性）",
+            "动词 → -{a:ment}（-ger 保 e、部分 -ir → -issement、-yer → -iement）/ -{a:age} 派生名词（阳性）"
           ],
           "ex": [
             [
@@ -7635,6 +7644,31 @@
               "Les bénévoles ont nettoyé la plage. → {a:Le} nettoyage {p:de} la plage.",
               "志愿者清理了海滩。→ 海滩的清理。",
               "nettoyer → le nettoyage（加后缀 -age 派生，阳性）"
+            ],
+            [
+              "On a réduit les délais. → {a:La} réduction {p:des} délais.",
+              "缩短了期限。→ 期限的缩短。",
+              "-uire → -uction 词干变化：réduire → la réduction"
+            ],
+            [
+              "Le professeur a expliqué la méthode. → L'expli{a:cation} {p:du} professeur.",
+              "老师讲解了方法。→ 老师的讲解。",
+              "-quer 动词派生 -cation 时 qu 改为 c：expliquer → explication"
+            ],
+            [
+              "Le trafic a ralenti. → {a:Le} ralent{a:issement} {p:du} trafic.",
+              "交通放缓了。→ 交通的放缓。",
+              "部分 -ir 动词派生 -issement（阳性），须逐词核对"
+            ],
+            [
+              "On paie en ligne. → {a:Le} pa{a:iement} en ligne.",
+              "在线支付。→ 在线支付。",
+              "-yer 动词派生 -iement（payement 也是并存写法，不照英语拼）"
+            ],
+            [
+              "Nous nous sommes promenés au bord du lac. → {a:La} promen{a:ade} au bord du lac.",
+              "我们在湖边散了步。→ 湖边散步。",
+              "se promener → la promenade（-ade 表动作，阴性）"
             ]
           ]
         },
@@ -7643,10 +7677,10 @@
           "tier": "core",
           "group": "动词与形容词派生",
           "h": "无后缀、阴性过去分词与变词干动词名词（须逐词记忆）",
-          "text": "许多高频动词并不靠常见后缀变名词，不能硬套 -ment 或 -tion：无后缀或特殊形式有 baisser → {a:la} baisse、partir → {a:le} départ、choisir → {a:le} choix、acheter → l'achat（阳）、vendre → {a:la} vente、perdre → {a:la} perte、réussir → {a:la} réussite、répondre → {a:la} réponse、promettre → {a:la} promesse；阴性过去分词直接作名词有 arriver → l'arrivée、entrer → l'entrée、sortir → {a:la} sortie、prendre → {a:la} prise、découvrir → {a:la} découverte、craindre → {a:la} crainte、se plaindre → {a:la} plainte；变词干名词有 naître → {a:la} naissance、mourir → {a:la} mort、revenir → {a:le} retour。另外，augmenter 本身有规则的 -tion 派生 l'augmentation，但报刊标题常改用同义的无后缀名词 {a:la} hausse 来替代（与 la baisse 相对）。",
+          "text": "许多高频动词并不靠常见后缀变名词，不能硬套 -ment 或 -tion：无后缀或特殊形式有 baisser → {a:la} baisse、partir → {a:le} départ、choisir → {a:le} choix、acheter → l'achat（阳）、vendre → {a:la} vente、perdre → {a:la} perte、réussir → {a:la} réussite、répondre → {a:la} réponse、promettre → {a:la} promesse；阴性过去分词直接作名词有 arriver → l'arrivée、entrer → l'entrée、sortir → {a:la} sortie、prendre → {a:la} prise、découvrir → {a:la} découverte、craindre → {a:la} crainte、se plaindre → {a:la} plainte；变词干名词有 naître → {a:la} naissance、mourir → {a:la} mort、revenir → {a:le} retour。\n另外，augmenter 本身有规则的 -tion 派生 l'augmentation，但报刊标题常改用同义的无后缀名词 {a:la} hausse 来替代（与 la baisse 相对）。",
           "formula": [
-            "无后缀 / 特殊形式：partir → {a:le} départ · choisir → {a:le} choix · réussir → {a:la} réussite",
-            "阴性过去分词作名词：arriver → l'arrivée · découvrir → {a:la} découverte · prendre → {a:la} prise"
+            "无后缀 / 特殊形式：partir → {a:le} départ · choisir → {a:le} choix · augmenter → {a:la} hausse（报刊同义词）",
+            "阴性过去分词作名词：arriver → l'arrivée · découvrir → {a:la} découverte · 变词干：naître → {a:la} naissance"
           ],
           "ex": [
             [
@@ -7657,12 +7691,22 @@
             [
               "Le train part à 8 heures. → {a:Le} départ {p:du} train à 8 heures.",
               "火车八点发车。→ 火车八点的发车。",
-              "partir → le départ（不造假词 *partement）"
+              "partir → le départ（不硬套后缀）"
             ],
             [
               "On a découvert un vaccin. → {a:La} découverte {p:d'}un vaccin.",
               "发现了一种疫苗。→ 一种疫苗的发现。",
               "découvrir → 阴性过去分词 la découverte 直接作名词"
+            ],
+            [
+              "L'auteur est né à Lyon. → {a:La} naissance {p:de} l'auteur à Lyon.",
+              "作者生于里昂。→ 作者在里昂的诞生。",
+              "naître → la naissance（变词干名词，须逐词记忆）"
+            ],
+            [
+              "Les loyers augmentent. → {a:La} hausse {p:des} loyers.",
+              "房租在上涨。→ 房租的上涨。",
+              "报刊常用无后缀同义词 la hausse 替代 l'augmentation"
             ]
           ]
         },
@@ -7670,11 +7714,11 @@
           "id": "nom-adj-suffixes",
           "tier": "core",
           "group": "动词与形容词派生",
-          "h": "形容词派生后缀：-té / -ité、-esse、-ance / -ence、-eur、-itude、-ie 与 -isme",
-          "text": "形容词变名词的常见后缀多数构成阴性抽象名词：-{a:té} / -{a:ité}（beau → la beauté、libre → la liberté、efficace → l'efficacité、simple → la simplicité）、-{a:esse}（riche → la richesse、triste → la tristesse）、-{a:ance} / -{a:ence}（important → l'importance、patient → la patience）、表性质的 -{a:eur}（lent → la lenteur、doux → la douceur）、-{a:itude}（seul → la solitude、certain → la certitude）和 -{a:ie}（jaloux → la jalousie）；表示主义、思潮或倾向的 -{a:isme} 为阳性（optimiste → l'optimisme、réaliste → le réalisme）。",
+          "h": "形容词派生后缀：-té、-esse、-eur 等",
+          "text": "形容词变名词的常见后缀多数构成阴性抽象名词：-{a:té} / -{a:ité}（beau → la beauté、libre → la liberté、simple → la simplicité，词干可微调，如 -able → -abilité：fiable → la fiabilité）；-{a:esse}（riche → la richesse、triste → la tristesse、faible → la faiblesse）；-{a:ance} / -{a:ence} 随原形容词 -ant / -ent 拼写（important → l'importance、patient → la patience）；-{a:eur} 表性质与度量（lent → la lenteur、doux → la douceur，不硬套 -esse）；-{a:itude} / -{a:ie} / -{a:ise}（seul → la solitude、jaloux → la jalousie、franc → la franchise）。\n两类常见的阳性形容词名词化：表示主义、思潮或倾向的 -{a:isme}（optimiste → l'optimisme、réaliste → le réalisme），以及形容词直接转用的同形名词（{a:le} calme、{a:le} courage、{a:le} sérieux）。",
           "formula": [
-            "形容词 → -{a:té} / -{a:ité} / -{a:esse} / -{a:ance} / -{a:ence} / -{a:eur} / -{a:itude} / -{a:ie}（阴性）",
-            "形容词 → -{a:isme}（阳性）"
+            "形容词 → -{a:té} / -{a:ité}（-able → -abilité）/ -{a:esse} / -{a:ance} / -{a:ence} / -{a:eur} / -{a:itude} / -{a:ie} / -{a:ise}（阴性）",
+            "形容词 → -{a:isme}（阳性）· 同形名词：{a:le} calme · {a:le} courage · {a:le} sérieux（阳性）"
           ],
           "ex": [
             [
@@ -7685,12 +7729,32 @@
             [
               "Les démarches sont très lentes. → {a:La} lenteur {p:des} démarches.",
               "手续非常缓慢。→ 手续的缓慢。",
-              "lent → la lenteur（表性质的 -eur 为阴性）"
+              "lent → la lenteur（表性质与度量的 -eur 为阴性）"
             ],
             [
               "La nouvelle direction reste optimiste. → L'optimisme {p:de} la nouvelle direction.",
               "新管理层保持乐观。→ 新管理层的乐观态度。",
               "optimiste → l'optimisme（-isme 为阳性）"
+            ],
+            [
+              "Ce service est fiable. → {a:La} fiabil{a:ité} {p:de} ce service.",
+              "这项服务可靠。→ 这项服务的可靠性。",
+              "-able → -abilité：fiable → la fiabilité"
+            ],
+            [
+              "Cette région est riche. → {a:La} rich{a:esse} {p:de} cette région.",
+              "这个地区很富裕。→ 这个地区的富裕。",
+              "riche → la richesse（-esse 阴性）"
+            ],
+            [
+              "Son propos est franc. → {a:Sa} franch{a:ise} rassure l'équipe.",
+              "他的话很坦率。→ 他的坦率让团队安心。",
+              "franc → la franchise（-ise 阴性）"
+            ],
+            [
+              "Ce quartier est calme. → {a:Le} calme {p:de} ce quartier attire les familles.",
+              "这个街区很安静。→ 这个街区的宁静吸引着家庭。",
+              "形容词直接作同形阳性名词：le calme"
             ]
           ]
         },
@@ -7698,12 +7762,11 @@
           "id": "nom-sentence-restructure",
           "tier": "core",
           "group": "整句名词化重组",
-          "h": "整句重组：主宾用 de、双现施动用 par、副词转形容词并配合",
-          "text": "把整句压缩为名词短语时，周边成分按三条规则同步改写：原句只保留主语或只保留直接宾语时，用 {p:de} 引出并按冠词缩合（du / de la / de l' / des）；原主语和直接宾语同时保留时，直接宾语用 {p:de} 引出，施动者改用 {p:par} 引出，避免连用两个 de 产生歧义；修饰原动词的副词必须改作形容词，并与新名词配合性数（augmenter rapidement → l'augmentation rapide）。",
+          "h": "整句重组：主宾用 de、施事用 par、副词转形容词",
+          "text": "把整句压缩为名词短语时，周边成分同步改写：只保留原主语或原直接宾语之一时，用 {p:de} 引出并按冠词缩合（du / de la / de l' / des）；原主语和直接宾语同时保留时，宾语用 {p:de} 引出，施事者改用 {p:par} 引出，消除两个 de 的歧义。原主语是人称代词时，不能写成 de lui / d'elle，须改为主有词（son arrivée、sa réponse；注意 son / sa / ses 随后面的名词变化，不表示那个人的性别）。修饰动词的副词须改成形容词并与中心名词配合性数（augmenter rapidement → l'augmentation rapide）。\n原动词带介词补语时，多数名词保留原介词（participer à → la participation à），但部分派生名词会改变介词，须逐词核对（如 s'intéresser à → l'intérêt {p:pour}）。注意边界：单个 de 补语或主有词（如 la critique de ce réalisateur、sa critique）既可指施事也可指受事，需结合上下文辨别，读到能认。另外，连续堆叠多个 de 读起来较沉重，更稳妥的做法是拆句或保留动词结构（写成一串名词短语语法上也可以）。",
           "formula": [
-            "单留主语或宾语：名词化中心词 + {p:de} / {p:du} / {p:des} + 名词",
-            "主宾同现：名词化中心词 + {p:de} + 宾语 + {p:par} + 施动者",
-            "副词 → 形容词（与中心名词配合性数）"
+            "单留用 {p:de} · 主宾同现：宾语 {p:de} + 施事 {p:par} · 人称代词 → 主有词 · 副词 → 形容词",
+            "介词补语：多保留（participation {p:à}），部分改变（s'intéresser à → intérêt {p:pour}）"
           ],
           "ex": [
             [
@@ -7714,12 +7777,65 @@
             [
               "Le tribunal a définitivement annulé le contrat. → L'annulation {a:définitive} {p:du} contrat {p:par} le tribunal.",
               "法院最终撤销了合同。→ 法院对合同的最终撤销。",
-              "宾语用 du 引出，施动者用 par 引出，définitivement → 阴性 définitive"
+              "主宾同现：宾语 du contrat + 施事 par le tribunal，副词转阴性形容词 définitive"
             ],
             [
               "Une équipe lyonnaise a découvert ce vaccin. → {a:La} découverte {p:de} ce vaccin {p:par} une équipe lyonnaise.",
               "一支里昂团队发现了这种疫苗。→ 一支里昂团队对这种疫苗的发现。",
-              "主宾同现：宾语 de ce vaccin + 施动者 par une équipe lyonnaise"
+              "主宾同现：宾语 de ce vaccin + 施事 par une équipe lyonnaise"
+            ],
+            [
+              "Elle est arrivée en avance. → {a:Son} arrivée en avance a rassuré le groupe.",
+              "她提前到达。→ 她的提前到达让大家安下心。",
+              "人称代词主语改主有词：son 随后面的阴性元音开头名词 arrivée 变化，不表示拥有者性别"
+            ],
+            [
+              "Les élèves participent au débat. → {a:La} participation {p:des} élèves {p:au} débat.",
+              "学生们参与辩论。→ 学生们对辩论的参与。",
+              "participer à 名词化后保留介词 à → participation au débat"
+            ],
+            [
+              "Le public s'intéresse à cette exposition. → L'intérêt {p:du} public {p:pour} cette exposition.",
+              "公众对这次展览感兴趣。→ 公众对这次展览的兴趣。",
+              "s'intéresser à 变为名词 l'intérêt 后，介词改为 pour"
+            ],
+            [
+              "{a:La} critique {p:de} ce réalisateur divise la presse.",
+              "这位导演的评论（或对这位导演的评论）令媒体意见分歧。",
+              "de 补语和主有词可能指向施事或受事，需靠上下文辨别，读到能认"
+            ],
+            [
+              "Au lieu d'écrire la décision de réduction du budget, la mairie a décidé de réduire le budget.",
+              "与其堆叠多个 de，市政府直接用动词表达「决定削减预算」更清晰。",
+              "连续多个 de 时拆句或改回动词结构更稳妥"
+            ]
+          ]
+        },
+        {
+          "id": "nom-verb-suffixes-more",
+          "tier": "advanced",
+          "group": "更多派生方式",
+          "h": "更多派生：-ance、-aison、-at 与不定式作名词",
+          "text": "除了最常见的五组后缀，动词名词化还有三类高频派生方式：-{a:ance} / -{a:ence} 为阴性（croître → la croissance、préférer → la préférence、exister → l'existence）；-{a:aison} 为阴性（comparer → la comparaison、livrer → la livraison），-{a:at} 为阳性（assassiner → l'assassinat、résulter → le résultat）；此外，一批动词不定式可以直接转作阳性名词（{a:le} rire、{a:le} sourire、{a:le} savoir、{a:le} pouvoir、{a:le} dîner）。",
+          "formula": [
+            "动词 → -{a:ance} / -{a:ence}（阴）· -{a:aison}（阴）· -{a:at}（阳）",
+            "不定式转名词（阳性）：{a:le} rire · {a:le} sourire · {a:le} savoir · {a:le} pouvoir"
+          ],
+          "ex": [
+            [
+              "L'économie croît vite. → {a:La} croiss{a:ance} rapide {p:de} l'économie.",
+              "经济增长很快。→ 经济的快速增长。",
+              "croître → la croissance（动词派生 -ance，阴性）"
+            ],
+            [
+              "Le colis est livré demain. → {a:La} livr{a:aison} {p:du} colis a lieu demain.",
+              "包裹明天送达。→ 包裹的配送在明天进行。",
+              "livrer → la livraison（-aison 阴性）"
+            ],
+            [
+              "Les enfants rient dans la cour. → {a:Le} rire {p:des} enfants résonne dans la cour.",
+              "孩子们在院子里大笑。→ 孩子们的笑声在院子里回荡。",
+              "不定式直接作名词为阳性：le rire"
             ]
           ]
         },
@@ -7727,10 +7843,10 @@
           "id": "nom-gender-agreement",
           "tier": "advanced",
           "group": "阴阳性配合与同源辨义",
-          "h": "阴阳性配合：警惕 l' / son 隐身与 de + 补语干扰",
-          "text": "名词化中心词决定整条短语的冠词、主有词、形容词和被动过去分词配合。两处高频盲点要特别留意：元音或哑音 h 开头的阴性单数名词（l'ouverture、l'authenticité、l'arrivée、l'entrée）前，定冠词缩成 {a:l'}、主有词换成 {a:son}，但形容词和过去分词仍按阴性配合（l'ouverture est prévue、son arrivée tardive）；中心词后接 {p:de} + 补语名词时，动词与过去分词跟着中心词走，不被后面的 de 补语吸引（Le financement de cette crèche a été assuré）。",
+          "h": "阴阳性配合：l' / son 与 de 补语的干扰",
+          "text": "名词化中心词决定整条短语的冠词、主有词、形容词和被动过去分词配合。三处高频盲点要留意：-tion / -sion 派生的名词为阴性，不能配阳性冠词（{a:la} construction）；元音或哑音 h 开头的阴性单数名词（l'ouverture、l'authenticité、l'arrivée、l'entrée）前，定冠词缩成 {a:l'}、主有词换成 {a:son}（不写 sa），但形容词和过去分词仍按阴性配合（l'ouverture est prévue、son arrivée tardive）；中心词后接 {p:de} + 补语名词时，谓语与过去分词跟着中心词走，不被后面的 de 补语吸引（Le financement de cette crèche a été assuré）。",
           "formula": [
-            "元音开头阴性词：{a:l'} / {a:son} + 阴性名词 + 阴性形容词 / 过去分词（l'ouverture est prév{a:ue}）",
+            "元音开头阴性词：{a:l'} / {a:son} + 阴性名词 + 阴性形容词 / 过去分词（son arrivée est retard{a:ée}）",
             "中心词 + {p:de} + 补语 → 谓语与过去分词随中心词配合，不随补语"
           ],
           "ex": [
@@ -7742,12 +7858,17 @@
             [
               "{a:Son} arrivée tardiv{a:e} a surpris ses collègues.",
               "他的迟到令同事们感到意外。",
-              "元音前用 son，但 arrivée 为阴性 → 形容词配合 tardive"
+              "元音前用 son（不用 sa），arrivée 为阴性 → 形容词配合 tardive"
             ],
             [
               "{a:Le} financement de cette crèche a été assur{a:é} par le département.",
               "这家托儿所的资金由省政府承担。",
               "中心词是阳性 le financement，不受阴性补语 crèche 吸引 → assuré"
+            ],
+            [
+              "{a:La} construction {p:du} stade a pris trois ans.",
+              "这座体育场的建造耗时三年。",
+              "-tion 派生名词为阴性 → 配阴性冠词 La"
             ]
           ]
         },
@@ -7756,10 +7877,10 @@
           "tier": "advanced",
           "group": "阴阳性配合与同源辨义",
           "h": "高频同源异义名词辨析：同一动词派生出不同意思",
-          "text": "法语中许多动词会派生出两个甚至多个词义截然不同的名词，选词看语境而非词根表面：changer → le changement（变化、变更）/ le change（外币兑换）；essayer → l'essai（尝试、试验）/ l'essayage（试穿衣物）；arrêter → l'arrêt（停止、站点）/ l'arrestation（警方逮捕）；arriver → l'arrivée（到达）/ l'arrivage（新货到货）；exposer → l'exposé（口头报告）/ l'exposition（展览、暴露）；monter → la montée（上升、加剧）/ le montage（组装、剪辑）。",
+          "text": "许多动词会派生出词义不同的名词，选词看语境先判断中心名词指事件、结果还是施事：changer → le changement（变化）/ le change（外币兑换）；essayer → l'essai（尝试、试验）/ l'essayage（试穿衣物）；arrêter → l'arrêt（停止、站点）/ l'arrestation（逮捕）；arriver → l'arrivée（到达）/ l'arrivage（到货）；exposer → l'exposé（口头报告）/ l'exposition（展览、暴露）；monter → la montée（上升、加剧）/ le montage（组装、剪辑）；lever → le lever（升起、起床）/ la levée（取消、解除、取信）；payer → la paie（工资、薪水）/ le paiement（付款、支付）。\n同时分清动作名词与施事名词（l'organisation 组织工作 / l'organisateur 组织者；la direction 领导 / le directeur 主管）。另外，不少派生名词兼有过程义与结果义（如 la construction 既指建造过程，也指建筑物本身；la traduction 既指翻译行为，也指译文），须靠上下文辨别，读到能认。",
           "formula": [
-            "changer：changement（变化）vs change（兑换）· essayer：essai（试验）vs essayage（试穿）",
-            "arrêter：arrêt（停止）vs arrestation（逮捕）· arriver：arrivée（到达）vs arrivage（到货）"
+            "changer：changement vs change · essayer：essai vs essayage · payer：paie（工资）vs paiement（支付）",
+            "动作 vs 施事：organisation vs organisateur · 过程 vs 结果：la construction（建造 / 建筑物，读到能认）"
           ],
           "ex": [
             [
@@ -7776,6 +7897,21 @@
               "Les cabines d'{a:essayage} se trouvent au fond de la boutique.",
               "试衣间在商店最里面。",
               "试穿衣物用 l'essayage；临床试验用 un essai clinique"
+            ],
+            [
+              "On annonce {a:la} levée {p:des} sanctions dès le mois prochain.",
+              "各方宣布下个月起解除制裁。",
+              "la levée 表「解除、取信」，区别于 le lever（日出、起床）"
+            ],
+            [
+              "L'{a:organisation} {p:du} festival repose sur une dizaine d'organisateurs.",
+              "艺术节的组织工作依托十来位组织者。",
+              "区分动作名词 l'organisation 与施事名词 organisateur"
+            ],
+            [
+              "{a:La} construction {p:de} ce musée date de 1920, et cette construction résiste au temps.",
+              "这座博物馆建于 1920 年，而且这栋建筑经受住岁月考验。",
+              "同一个名词 la construction 兼有过程义与结果义，读到能认"
             ]
           ]
         },
@@ -7783,11 +7919,39 @@
           "id": "nom-negation-connectors",
           "tier": "advanced",
           "group": "语篇压缩与标题体",
-          "h": "否定名词化与介词短语压缩从句",
-          "text": "议论文常将否定句和状语从句一并压成名词短语：否定或缺失借助 {a:le} manque {p:de}（缺乏）、l'absence {p:de}（缺席、不存在）、{a:le} refus {p:de}（拒绝）或前缀 {k:non-}（la non-participation、le non-respect）；原因从句 parce que / comme + 句子改由介词短语 {p:en raison de}（中性书面）、{p:à cause de}（负面原因）或 {p:grâce à}（积极原因）+ 名词短语衔接，句式更紧凑。",
+          "h": "状语从句压缩：介词 + 名词短语",
+          "text": "议论文和新闻摘要常把状语从句压缩为「介词短语 + 名词短语」，让句子更紧凑：原因从句（parce que / comme + 句子）改用 {p:en raison de}（中性书面）、{p:à cause de}（负面原因）或 {p:grâce à}（积极原因）+ 名词短语；注意 parce que 是连词，后面不能直接接名词短语。同理，让步从句（bien que）改用 {p:malgré}、时间从句（quand / pendant que）改用 {p:lors de} / {p:pendant} / {p:avant}、条件从句（si）改用 {p:en cas de} + 名词短语。",
           "formula": [
-            "否定 / 缺失：le manque {p:de} · l'absence {p:de} · le refus {p:de} · 前缀 {k:non-}",
-            "parce que + 句子 → {p:en raison de} / {p:à cause de} / {p:grâce à} + 名词短语"
+            "原因：parce que + 从句 → {p:en raison de} / {p:à cause de} / {p:grâce à} + 名词短语（parce que 不接名词）",
+            "让步 / 时间 / 条件：bien que → {p:malgré} · quand → {p:lors de} · si → {p:en cas de} + 名词短语"
+          ],
+          "ex": [
+            [
+              "La circulation est perturbée {p:en raison de} la manifestation {p:des} cheminots.",
+              "由于铁路员工游行，交通受到干扰。",
+              "parce que les cheminots manifestent → en raison de + 名词短语"
+            ],
+            [
+              "Le match est annulé {p:à cause de} la pluie.",
+              "比赛因下雨取消。",
+              "直接接名词短语 la pluie 须用介词短语 à cause de，不用连词 parce que"
+            ],
+            [
+              "{p:Malgré} la hausse {p:des} coûts, le projet continue {p:lors de} cette seconde phase.",
+              "尽管成本上升，项目在第二阶段期间仍继续推进。",
+              "让步从句压成 malgré + 名词，时间从句压成 lors de + 名词"
+            ]
+          ]
+        },
+        {
+          "id": "nom-negation-lack",
+          "tier": "advanced",
+          "group": "语篇压缩与标题体",
+          "h": "否定与缺失：manque、absence、non-",
+          "text": "把否定句或缺失义压缩为名词短语时，须选准对应的否定名词来保留原句否定信息：表示缺少或不够用 {a:le} manque {p:de}（On manque de médecins → le manque de médecins）；表示缺席或不存在用 l'absence {p:de}；表示未做到、未遵守常加前缀 {k:non-}（le non-respect、la non-participation）。\n注意语义边界：{a:le} refus {p:de} 对应动词 refuser，表示明确的主动拒绝（Le gouvernement a refusé de négocier → le refus du gouvernement de négocier），不能拿来替代单纯的「没有做」或「没到场」。",
+          "formula": [
+            "否定 / 缺失：ne … pas → l'absence {p:de} · le manque {p:de} · 前缀 {k:non-}",
+            "边界：{a:le} refus {p:de} = 主动拒绝（refuser），不等同于单纯未发生"
           ],
           "ex": [
             [
@@ -7796,14 +7960,70 @@
               "manquer de → le manque de + 无冠词复数名词"
             ],
             [
-              "La circulation est perturbée {p:en raison de} la manifestation {p:des} cheminots.",
-              "由于铁路员工游行，交通受到干扰。",
-              "parce que les cheminots manifestent → en raison de + 名词短语"
-            ],
-            [
               "Le gouvernement a refusé de négocier. → {a:Le} refus {p:du} gouvernement {p:de} négocier.",
               "政府拒绝了谈判。→ 政府拒绝谈判之举。",
-              "refuser de → le refus de + 不定式"
+              "le refus 对应主动拒绝 refuser，区别于 l'absence / le manque"
+            ],
+            [
+              "Il n'a pas respecté le délai. → {a:Le} {k:non-}respect {p:du} délai entraîne une pénalité.",
+              "他没有遵守期限。→ 未遵守期限会带来罚款。",
+              "用前缀 non- 保留原句否定含义 → le non-respect"
+            ]
+          ]
+        },
+        {
+          "id": "nom-que-clause",
+          "tier": "advanced",
+          "group": "语篇压缩与标题体",
+          "h": "que 从句压缩成名词短语",
+          "text": "动词后面的 que 宾语从句（regretter que、annoncer que、souhaiter que、craindre que 等）常可直接压缩成名词短语作宾语，同时去掉连词 que（Nous regrettons qu'il parte → Nous regrettons son départ）。\n当从句没有合适的派生名词、或需要保留完整动作细节时，可用 {a:le} fait {k:que}（后接虚拟式或直陈式）或 le fait de + 不定式把整件事封装成名词短语作主语或宾语，读到能认。",
+          "formula": [
+            "动词 + {k:que} 从句 → 动词 + 名词短语（去 que，主语变主有词或 de 补语）",
+            "无合适名词时：{a:le} fait {k:que} + 虚拟式 / 直陈式（读到能认）"
+          ],
+          "ex": [
+            [
+              "Nous regrettons qu'il parte. → Nous regrettons {a:son} départ.",
+              "我们对他离开感到遗憾。→ 我们对他的离开感到遗憾。",
+              "que 宾语从句压缩为名词短语 son départ，省去连词 que"
+            ],
+            [
+              "La ville annonce que le pont rouvrira. → La ville annonce {a:la} réouverture {p:du} pont.",
+              "市政府宣布大桥将重新开放。→ 市政府宣布大桥重新开放。",
+              "annoncer que + 从句 → annoncer + 名词短语 la réouverture du pont"
+            ],
+            [
+              "{a:Le} fait qu'il {v:soit} absent complique la discussion.",
+              "他缺席这一事实让讨论变得复杂。",
+              "无合适名词时用 le fait que 将整个从句名词化，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "nom-indirect-question",
+          "tier": "advanced",
+          "group": "语篇压缩与标题体",
+          "h": "间接问句压缩成名词短语",
+          "text": "带特殊疑问词的间接问句（对齐「疑问句」）可以压缩为「对应名词 + de + 名词短语」：pourquoi 换 {a:la} raison {p:de}（J'ignore pourquoi il est parti → J'ignore la raison de son départ），quand 换 {a:la} date {p:de} / l'heure de，comment 换 {a:la} manière {p:de}，combien 换 {a:le} nombre {p:de} / {a:le} montant {p:de}。\n注意边界：由 {k:si} 引导的是非间接问句没有通用的对应名词，通常保留原从句，或书面写作 {a:la} question {p:de} savoir {k:si} …，读到能认。",
+          "formula": [
+            "pourquoi → {a:la} raison {p:de} · quand → {a:la} date {p:de} · comment → {a:la} manière {p:de} · combien → {a:le} nombre / montant {p:de}",
+            "边界：{k:si} 引导的间接问句 → 保留从句或用 {a:la} question {p:de} savoir {k:si}（读到能认）"
+          ],
+          "ex": [
+            [
+              "J'ignore pourquoi il est parti. → J'ignore {a:la} raison {p:de} son départ.",
+              "我不知道他为什么离开。→ 我不知道他离开的原因。",
+              "间接问句 pourquoi … 压缩为 la raison de + 名词短语"
+            ],
+            [
+              "Savez-vous quand le musée rouvre ? → Connaissez-vous {a:la} date {p:de} réouverture {p:du} musée ?",
+              "您知道博物馆何时重开吗？→ 您知道博物馆的重开日期吗？",
+              "间接问句 quand … 压缩为 la date de + 名词短语"
+            ],
+            [
+              "Nous ignorons {k:si} le vol sera maintenu : {a:la} question {p:de} savoir {k:si} il part reste ouverte.",
+              "我们不知道航班是否保留：它是否起飞的问题尚未明朗。",
+              "si 引导的间接问句没有通用名词对应，保留从句或用 la question de savoir si，读到能认"
             ]
           ]
         },
@@ -7811,17 +8031,22 @@
           "id": "nom-headline-style",
           "tier": "advanced",
           "group": "语篇压缩与标题体",
-          "h": "标题体冒号结构与程度形容词前置",
-          "text": "法语新闻标题和报告提纲常省去动词，用「话题名词短语 + 冒号 + 事件名词短语」浓缩整条消息（如 Réforme des retraites : manifestation à Paris），有时标题开头还可省略冠词。表达程度或突发变化时，副词 fortement、nettement、brusquement 转成的形容词常前置在名词前，构成报刊常见搭配：une {a:forte} augmentation、un {a:net} ralentissement、une {a:brusque} démission。",
+          "h": "标题体：冒号结构与用形容词保留信息",
+          "text": "法语新闻标题和报告提纲常省去动词，用「话题名词短语 + 冒号 + 事件名词短语」浓缩整条消息（Réforme des retraites : manifestation à Paris）。标题开头为了紧凑可以省略冠词，但把同一短语写进完整正文作主语或宾语时，必须补回冠词。\n名词化会省去动词变位，因此需要靠形容词保留原句的程度、时间与可能性信息：程度或突发副词（fortement、nettement、brusquement）转为前置形容词（une {a:forte} augmentation、un {a:net} ralentissement、une {a:brusque} démission）；时间信息靠 {a:prochain}、{a:récent}、actuel、futur 等形容词体现；可能性信息靠 {a:éventuel}、possible、probable 等形容词保留。",
           "formula": [
-            "标题体：主题名词短语 : 事件名词短语（省去动词）",
-            "程度 / 突发副词 → 前置形容词：{a:forte} augmentation · {a:net} ralentissement · {a:brusque} démission"
+            "标题体：主题名词短语 : 事件名词短语（标题可省冠词，写进正文须补回）",
+            "保留信息：程度（forte / net）· 时间（prochain / récent）· 可能性（éventuel / probable）"
           ],
           "ex": [
             [
               "Réforme des retraites : manifestation dans plusieurs grandes villes.",
               "退休制度改革：多个大城市爆发游行。",
               "法语报刊标题典型冒号名词短语结构，省略动词"
+            ],
+            [
+              "Grève des transports : perturbations en centre-ville. → {a:La} grève {p:des} transports provoque {a:des} perturbations.",
+              "交通罢工：市中心运行受阻。→ 交通罢工引发运行受阻。",
+              "标题里省冠词，还原进完整正文句须补回冠词"
             ],
             [
               "Les prix ont fortement augmenté. → {a:La} {a:forte} augmentation {p:des} prix.",
@@ -7832,6 +8057,16 @@
               "Les exportations ont nettement ralenti. → {a:Le} {a:net} ralentissement {p:des} exportations.",
               "出口明显放缓。→ 出口的明显放缓。",
               "副词 nettement → 阳性形容词 net 前置修饰 ralentissement"
+            ],
+            [
+              "Le musée ouvrira bientôt. → L'ouverture {a:prochaine} {p:du} musée ravit la ville.",
+              "博物馆即将开放。→ 博物馆即将到来的开放令全城欣喜。",
+              "用形容词 prochaine 保留原句将来时间信息"
+            ],
+            [
+              "La ligne pourrait fermer. → Une fermeture {a:éventuelle} {p:de} la ligne inquiète les usagers.",
+              "这条线路可能会关闭。→ 这条线路可能的关闭令乘客担忧。",
+              "用形容词 éventuelle 保留原句条件式的可能性信息"
             ]
           ]
         },
@@ -7840,26 +8075,26 @@
           "tier": "detail",
           "group": "词尾边界与高阶同源辨析",
           "h": "词尾阴阳性边界与非派生例外（对齐「冠词与名词阴阳性」）",
-          "text": "用后缀判断阴阳性时要分清「派生后缀」与「偶合词尾」（口径对齐「冠词与名词阴阳性」）：加后缀 -age 派生的名词为阳性，但六个高频 -age 结尾常用词是阴性——{a:la} plage、{a:la} page、{a:la} cage、{a:l'}image、{a:la} rage、{a:la} nage（其中 la nage 由动词 nager 词干直接加 -e 构成，并非加 -age 后缀派生）；-eur 表抽象性质多为阴性，但指人或机器的名词（le chanteur、le moteur）以及 le bonheur、le malheur、l'honneur (m.)、le cœur 为阳性；-ment 含阴性词 {a:la} jument；-té 含阳性高频非派生例外 l'été (m.)、le côté、le comité、le pâté；-tion 偶见非派生阳性如 un bastion；-ure 偶见阳性如 un murmure、un parjure。",
+          "text": "用后缀判断阴阳性时要分清「派生后缀」与「偶合词尾」（口径对齐「冠词与名词阴阳性」），以下常见例外读到能认：加后缀 -age 派生的名词为阳性，但六个高频 -age 结尾常用词是阴性——{a:la} plage、{a:la} page、{a:la} cage、{a:l'}image、{a:la} rage、{a:la} nage（其中 la nage 由动词 nager 词干直接加 -e 构成，并非加 -age 后缀派生）；-eur 表抽象性质多为阴性，但指人或机器的名词（le chanteur、le moteur）以及 le bonheur、le malheur、l'honneur (m.)、le cœur 为阳性；-ment 含阴性词 {a:la} jument；-té 含阳性高频非派生例外 l'été (m.)、le côté、le comité、le pâté；-tion 偶见非派生阳性如 un bastion；-ure 偶见阳性如 un murmure、un parjure。",
           "formula": [
             "-age 六个高频阴性词：{a:la} plage · {a:la} page · {a:la} cage · {a:l'}image · {a:la} rage · {a:la} nage",
-            "-té 阳性例外：l'été · le côté · le comité · le pâté · -ure 阳性：un murmure · un parjure"
+            "-té 阳性例外：l'été · le côté · le comité · le pâté · -ure 阳性：un murmure · un parjure（读到能认）"
           ],
           "ex": [
             [
               "Le chauffage est en panne, mais {a:la} plage reste agréable en automne.",
               "暖气处于故障状态，但秋天的海滩依然宜人。",
-              "le chauffage 为动词加 -age 派生（阳）；la plage 为高频阴性词"
+              "le chauffage 为动词加 -age 派生（阳）；la plage 为高频阴性词，读到能认"
             ],
             [
               "Le comité a validé le projet dès le début de l'été {a:dernier}.",
               "委员会在去年夏初就批准了这个项目。",
-              "le comité、l'été 虽以 -té 结尾却是阳性（dernier 阳性配合）"
+              "le comité、l'été 虽以 -té 结尾却是阳性（dernier 阳性配合），读到能认"
             ],
             [
               "On entend un léger murmure dans la salle avant l'ouverture {p:du} rideau.",
               "大幕拉开前，大厅里传来轻微的窃窃私语。",
-              "un murmure 以 -ure 结尾却是阳性，区别于阴性派生词 l'ouverture"
+              "un murmure 以 -ure 结尾却是阳性，区别于阴性派生词 l'ouverture，读到能认"
             ]
           ]
         },
@@ -7867,27 +8102,55 @@
           "id": "nom-fine-paronyms",
           "tier": "detail",
           "group": "词尾边界与高阶同源辨析",
-          "h": "高阶同源辨析：blanchiment / doublement / réglage / fonte / fermeture",
-          "text": "B2 以上报刊与专业语境常考五组高阶同源词：blanchir → le {a:blanchiment}（洗钱、漂白）/ le {a:blanchissage}（洗烫衣物）；doubler → le {a:doublement}（数量翻倍）/ le {a:doublage}（影视配音）/ la {a:doublure}（衣服里衬、替身）；régler → le {a:réglage}（设备调试校准）/ le {a:règlement}（规章制度、付款结算）；fondre vs fonder → la {a:fonte}（融化、冰川消融）/ la {a:fondation}（地基、创立、基金会）/ le {a:fondement}（理论依据）；fermer vs ferme → la {a:fermeture}（关闭、停业）/ la {a:fermeté}（坚定态度）。",
+          "h": "高阶同源辨析：blanchiment、réglage 等",
+          "text": "B2 以上报刊与专业语境常考五组高阶同源词，读到能认：blanchir → le {a:blanchiment}（洗钱、漂白）/ le {a:blanchissage}（洗烫衣物）；doubler → le {a:doublement}（数量翻倍）/ le {a:doublage}（影视配音）/ la {a:doublure}（衣服里衬、替身）；régler → le {a:réglage}（设备调试校准）/ le {a:règlement}（规章制度、付款结算）；fondre vs fonder → la {a:fonte}（融化、冰川消融）/ la {a:fondation}（地基、创立、基金会）/ le {a:fondement}（理论依据）；fermer vs ferme → la {a:fermeture}（关闭、停业）/ la {a:fermeté}（坚定态度）。",
           "formula": [
             "blanchiment（洗钱）vs blanchissage（洗衣）· doublement（翻倍）vs doublage（配音）vs doublure（里衬）",
-            "réglage（调试）vs règlement（规章/结算）· fonte（消融）vs fondation（创立）vs fondement（依据）"
+            "réglage（调试）vs règlement（规章/结算）· fonte（消融）vs fondation（创立）vs fondement（依据）（读到能认）"
           ],
           "ex": [
             [
               "La justice poursuit plusieurs dirigeants pour {a:blanchiment} d'argent.",
               "司法部门正以洗钱罪起诉多名高管。",
-              "金融洗钱用 le blanchiment；家用织物清洗用 le blanchissage"
+              "金融洗钱用 le blanchiment；家用织物清洗用 le blanchissage，读到能认"
             ],
             [
               "Cet acteur assure le {a:doublage} en français de nombreux films d'animation.",
               "这位演员为许多动画电影担任法语配音。",
-              "影视配音用 le doublage；费用翻倍用 le doublement"
+              "影视配音用 le doublage；费用翻倍用 le doublement，读到能认"
             ],
             [
               "La {a:fonte} progressive des glaciers alpins inquiète les scientifiques.",
               "阿尔卑斯山冰川的逐渐消融令科学家担忧。",
-              "fondre → la fonte（融化），区别于 fonder → la fondation / le fondement"
+              "fondre → la fonte（融化），区别于 fonder → la fondation / le fondement，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "nom-support-verbs",
+          "tier": "detail",
+          "group": "轻动词搭配",
+          "h": "轻动词搭配：prendre une décision 等",
+          "text": "书面语和新闻写作常用「轻动词 + 动作名词」替代单个动词，读到能认：常见固定搭配有 {v:prendre} une décision（作出决定）、{v:faire} une demande（提出申请）、{v:effectuer} un contrôle（开展核查）、{v:procéder} {p:à} une vérification（进行查验）、{v:porter} plainte（提起控告）。搭配轻动词时，动作名词常保留限定词（冠词或指示词）以及自身的名词补语（如 faire une demande de subvention、prendre la décision de partir），读到能认。",
+          "formula": [
+            "{v:prendre} une décision · {v:faire} une demande · {v:effectuer} un contrôle · {v:procéder} {p:à} une vérification（读到能认）",
+            "保留限定词与名词补语：{v:faire} {a:une} demande {p:de} subvention"
+          ],
+          "ex": [
+            [
+              "Le conseil a {v:pris} une décision rapide après le vote.",
+              "委员会在表决后迅速作出决定。",
+              "prendre une décision 为固定轻动词搭配，读到能认"
+            ],
+            [
+              "Les inspecteurs ont {v:effectué} un contrôle approfondi.",
+              "检查人员开展了深入核查。",
+              "effectuer un contrôle 替代单个动词 contrôler，读到能认"
+            ],
+            [
+              "L'association a {v:fait} {a:une} demande {p:de} subvention auprès de la région.",
+              "该协会向大区提交了一份补贴申请。",
+              "搭配轻动词时保留不定冠词 une 以及补语 de subvention，读到能认"
             ]
           ]
         }
@@ -8110,6 +8373,36 @@
           "right": "Après plusieurs essais, les chercheurs ont trouvé la solution.",
           "why": "混淆同一个动词派生的两个异义名词：l'essayage 专指服装试穿，科研试验或尝试须用 l'essai。",
           "tag": "nom-same-verb-diff-sense"
+        },
+        {
+          "wrong": "L'expliquation du professeur était claire.",
+          "right": "L'expli{a:cation} du professeur était claire.",
+          "why": "想说「老师的讲解很清楚」，直接保留了动词 expliquer 里的 qu。-quer 结尾的动词派生 -cation 时，qu 要改成 c，写作 explication。",
+          "tag": "nom-verb-suffixes"
+        },
+        {
+          "wrong": "Le payment se fait en ligne.",
+          "right": "Le pa{a:iement} se fait en ligne.",
+          "why": "想说「在线支付」，照英语拼写写成了 payment。法语里 payer 对应的派生名词是 le paiement（并存写法 payement 也可以）。",
+          "tag": "nom-verb-suffixes"
+        },
+        {
+          "wrong": "L'arrivée de lui a surpris tout le monde.",
+          "right": "{c:Son} arrivée a surpris tout le monde.",
+          "why": "想说「他的到来令大家意外」，把「人称代词主语」套进了 de + 名词的模板。原句主语是人称代词时，名词化须改用主有词 son（且 son / sa / ses 随后面的名词变，不表示拥有者性别）。",
+          "tag": "nom-sentence-restructure"
+        },
+        {
+          "wrong": "Sa arrivée a été retardée.",
+          "right": "{c:Son} arrivée a été retard{a:ée}.",
+          "why": "想说「他的到达推迟了」，看到 arrivée 是阴性就写了 sa。法语里元音或哑音 h 开头的阴性单数名词前须用 son 代替 sa，但后面的过去分词仍按阴性配合 retardée。",
+          "tag": "nom-gender-agreement"
+        },
+        {
+          "wrong": "Le match est annulé parce que la pluie.",
+          "right": "Le match est annulé {p:à cause de} la pluie.",
+          "why": "想说「比赛因下雨取消」，把连接从句的 parce que 直接放到了名词 la pluie 前。parce que 后面须接带动词的从句，直接接名词短语须改用介词短语 à cause de（或 en raison de）。",
+          "tag": "nom-negation-connectors"
         }
       ],
       "pairs": [
@@ -8245,7 +8538,45 @@
         { "match": "La disparition du témoin reste inexpliquée.", "g": "nom-verb-suffixes" },
         { "match": "Le musée ouvrira en juin.", "g": "nom-sentence-restructure" },
         { "match": "Les prix ont fortement augmenté.", "g": "nom-headline-style" },
-        { "match": "Le ministre a démissionné brusquement.", "g": "nom-headline-style" }
+        { "match": "Le ministre a démissionné brusquement.", "g": "nom-headline-style" },
+        { "match": "L'expliquation du guide sur l'histoire du château était passionnante.", "g": "nom-verb-suffixes" },
+        { "match": "Le centre-ville connaît un net ralentissement des ventes depuis janvier.", "g": "nom-verb-suffixes" },
+        { "match": "Le payment par carte bancaire est accepté dans tous les bus.", "g": "nom-verb-suffixes" },
+        { "match": "Son discours est réaliste. → Le réalisme de son discours a convaincu le jury.", "g": "nom-adj-suffixes" },
+        { "match": "Les habitants apprécient le calme de cette petite rue piétonne.", "g": "nom-adj-suffixes" },
+        { "match": "Il a répondu rapidement. → Sa réponse rapide a débloqué la situation.", "g": "nom-sentence-restructure" },
+        { "match": "Les citoyens participent activement à la consultation. → La participation active des citoyens à la consultation.", "g": "nom-sentence-restructure" },
+        { "match": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes pour l'écologie.", "g": "nom-sentence-restructure" },
+        { "match": "Dans cet article, sa critique désigne l'avis sévère que le jury a formulé à son sujet.", "g": "nom-sentence-restructure" },
+        { "match": "Pour alléger la phrase, le conseil a choisi de reporter le vote plutôt que d'empiler trois « de ».", "g": "nom-sentence-restructure" },
+        { "match": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché.", "g": "nom-verb-suffixes-more" },
+        { "match": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures.", "g": "nom-verb-suffixes-more" },
+        { "match": "Dans cette école, on transmet le savoir par des ateliers pratiques.", "g": "nom-verb-suffixes-more" },
+        { "match": "Sa arrivée à la conférence a été retardée par la grève.", "g": "nom-gender-agreement" },
+        { "match": "Chaque fin de mois, les salariés consultent leur fiche de paie.", "g": "nom-same-verb-diff-sense" },
+        { "match": "L'organisation de ce colloque international a nécessité six mois de préparation.", "g": "nom-same-verb-diff-sense" },
+        { "match": "Dans cette phrase, la traduction désigne le texte traduit déjà publié, et non l'acte de traduire.", "g": "nom-same-verb-diff-sense" },
+        { "match": "Le concert en plein air a été reporté parce que l'orage.", "g": "nom-negation-connectors" },
+        { "match": "En cas de retard important, la compagnie propose un remboursement intégral.", "g": "nom-negation-connectors" },
+        { "match": "Cet employé n'est pas venu à la réunion. → L'absence de cet employé a retardé la décision.", "g": "nom-negation-lack" },
+        { "match": "Plusieurs entreprises ne respectent pas la norme.", "g": "nom-negation-lack" },
+        { "match": "Le syndicat a clairement dit non à cette proposition. → Le refus du syndicat a surpris la direction.", "g": "nom-negation-lack" },
+        { "match": "Nous regrettons qu'il soit parti si tôt.", "g": "nom-que-clause" },
+        { "match": "Les riverains souhaitent que la rue devienne piétonne. → Les riverains souhaitent la piétonnisation de la rue.", "g": "nom-que-clause" },
+        { "match": "Le fait que le rapport soit encore incomplet retarde la publication.", "g": "nom-que-clause" },
+        { "match": "J'ignore pourquoi le directeur a démissionné. → J'ignore la raison de sa démission.", "g": "nom-indirect-question" },
+        { "match": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent le montant de ce chantier.", "g": "nom-indirect-question" },
+        { "match": "Le comité se penche sur la question de savoir si cette aide sera prolongée.", "g": "nom-indirect-question" },
+        { "match": "Pour résumer « La SNCF modernise la ligne Lyon-Grenoble » en titre de presse, on écrit : Modernisation de la ligne Lyon-Grenoble.", "g": "nom-headline-style" },
+        { "match": "Dans un article rédigé, on écrit : « Baisse des températures est attendue dès demain. »", "g": "nom-headline-style" },
+        { "match": "Le quartier a été rénové récemment. → La récente rénovation du quartier attire de nouveaux commerces.", "g": "nom-headline-style" },
+        { "match": "Les tarifs pourraient augmenter cet hiver. → Une hausse éventuelle des tarifs inquiète les associations.", "g": "nom-headline-style" },
+        { "match": "Le projet a été approuvé par le comité dès le début de l'été.", "g": "nom-suffix-gender-bounds" },
+        { "match": "À l'entrée de la salle, on entend un léger murmure dans le public.", "g": "nom-suffix-gender-bounds" },
+        { "match": "Malgré sa terminaison en -age, la plage de cette station reste très fréquentée en septembre.", "g": "nom-suffix-gender-bounds" },
+        { "match": "Après plusieurs semaines de réflexion, le jury a pris une décision unanime.", "g": "nom-support-verbs" },
+        { "match": "La préfecture a procédé à une vérification complète des dossiers.", "g": "nom-support-verbs" },
+        { "match": "L'association a déposé une demande de subvention auprès du conseil régional.", "g": "nom-support-verbs" }
       ]
     },
     "infinitif": {
