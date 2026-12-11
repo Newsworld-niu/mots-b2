@@ -6411,3 +6411,16 @@ test("tense-a coverage batch: new pitfall triples appended after the reviewed on
     ["Va-le chercher tout de suite !","Va {c:le} chercher tout de suite !","no-s-before-prep-inf"],
   ]);
 });
+
+test("determiner coverage batch: new pitfall triples appended after the reviewed ones", () => {
+  assert.deepEqual(pointOf("accord-pp").pitfalls!.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Mes sœurs sont déjà rentré de voyage.", "Mes sœurs sont déjà rentr{a:ées} de voyage.", "pp-etre-passive"],
+    ["Les lois ont étées votées par l'Assemblée.", "Les lois ont {v:été} vot{a:ées} par l'Assemblée.", "pp-etre-passive"],
+    ["Nous avons visités trois musées ce week-end.", "Nous avons {v:visité} trois musées ce week-end.", "pp-avoir-cod"],
+    ["La lettre que j'ai reçu hier vient de Nantes.", "La lettre {c:que} j'ai reç{a:ue} hier vient de Nantes.", "pp-avoir-cod"],
+    ["Elles se sont téléphonées après le spectacle.", "Elles se sont {v:téléphoné} après le spectacle.", "pp-pronominal-cod-coi"],
+    ["Elles se sont souvenu de notre rendez-vous.", "Elles se sont souven{a:ues} de notre rendez-vous.", "pp-pronominal-essential"],
+    ["La décision qu'il a pris a surpris l'équipe.", "La décision {c:qu'}il a pris{a:e} a surpris l'équipe.", "pp-audible-fem"],
+    ["Les orages qu'il y a eus cette nuit ont inondé la rue.", "Les orages qu'il y a {v:eu} cette nuit ont inondé la rue.", "pp-impersonal-invar"],
+  ]);
+});

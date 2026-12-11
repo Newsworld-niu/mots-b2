@@ -15,6 +15,18 @@ const data: GrammarData = JSON.parse(
   readFileSync("public/atlas/grammar.json", "utf8"),
 );
 
+const REQUIRED_ALL = [
+  "interrogation",
+  "registre-inversion",
+  "present",
+  "passe-compose",
+  "imparfait",
+  "pc-imparfait",
+  "futur",
+  "imperatif",
+  "accord-pp",
+];
+
 test("normalization preserves full sentences", () => {
   assert.equal(normCoverageText("  {k:Qu’}a-t-il\u202f? "), "Qu'a-t-il ?");
 });
@@ -479,7 +491,7 @@ test("tense-a batch: complete contracts, locked nomination pools, a drill for ev
     futur: [49, 8, 6],
     imperatif: [47, 9, 6],
   };
-  assert.deepEqual(COVERAGE_REQUIRED, ["interrogation", "registre-inversion", ...Object.keys(pools)]);
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
   const ids = (prefix: string, count: number) =>
     Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
   for (const [id, [f, a, o]] of Object.entries(pools)) {
@@ -677,4 +689,176 @@ test("tense-a batch: tiers, grouping and titles", () => {
       assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
     }
   }
+});
+
+test("determiner batch: complete contracts, locked nomination pools, a drill for every item, every distractor explained", () => {
+  const pools: Record<string, readonly [number, number, number]> = {
+    "accord-pp": [56, 4, 6],
+  };
+  const files = readCoverageDir("data/grammar/coverage");
+  const allProblems = checkCoverage(data, files);
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const filePrefix = `data/grammar/coverage/${id}.json`;
+    const ptProblems = allProblems.filter((msg) => msg.startsWith(filePrefix));
+    assert.deepEqual(ptProblems, [], id);
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED missing ${id}`);
+    const contract = JSON.parse(readFileSync(filePrefix, "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; drills?: unknown[] }[];
+    };
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      id,
+    );
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, id + "/" + item.id);
+    }
+  }
+
+  function validateSourceChoices(
+    drillMap: Record<string, Record<string, unknown>[]>,
+  ): { count: number; problems: string[] } {
+    const problems: string[] = [];
+    let count = 0;
+    for (const [ptId, list] of Object.entries(drillMap)) {
+      for (const drill of list) {
+        if ((drill.k ?? "c") !== "c") continue;
+        count++;
+        const ctx = `${ptId}: ${String(drill.s ?? "")}`;
+        if ("e" in drill) problems.push(`${ctx}: unexpected standalone e field`);
+        const s = typeof drill.s === "string" ? drill.s : "";
+        const brackets = [...s.matchAll(/\[[^\[\]]+\]/g)];
+        if (brackets.length !== 1) problems.push(`${ctx}: expected exactly one [answer] bracket`);
+        if (!Array.isArray(drill.x) || drill.x.length < 2 || drill.x.length > 3) {
+          problems.push(`${ctx}: x must be an array of 2-3 distractors`);
+        } else {
+          for (const entry of drill.x) {
+            if (
+              !Array.isArray(entry) ||
+              entry.length !== 2 ||
+              typeof entry[0] !== "string" ||
+              !entry[0].trim() ||
+              typeof entry[1] !== "string" ||
+              !entry[1].trim()
+            ) {
+              problems.push(`${ctx}: each x entry must be [nonempty form, nonempty why]`);
+            }
+          }
+        }
+      }
+    }
+    return { count, problems };
+  }
+
+  // Canary: ensure bare-string x + standalone e fails validation
+  const canary = validateSourceChoices({
+    canary: [
+      {
+        s: "Il a [pris] le train.",
+        x: ["prise", "prit"],
+        e: { prise: "阴性", prit: "简单过去时" },
+        z: "他乘了火车。",
+        y: "test",
+        g: "pp-audible-fem",
+      },
+    ],
+  });
+  assert.ok(canary.problems.length > 0, "canary check must reject bare-string x + standalone e");
+
+  const { drills: newDrills } = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-determiner.json", "utf8"),
+  ) as { drills: Record<string, Record<string, unknown>[]> };
+  const srcCheck = validateSourceChoices(newDrills);
+  assert.ok(srcCheck.count > 0, "expected choice drills in coverage-determiner.json");
+  assert.deepEqual(srcCheck.problems, []);
+
+  // Artifact regression guard: every choice distractor in all determiner points has nonempty explanation
+  let totalChoice = 0;
+  for (const id of Object.keys(pools)) {
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, `missing point ${id}`);
+    for (const d of point.drills) {
+      if (d.k !== "c") continue;
+      totalChoice++;
+      const answer = d.s.slice(d.b[0], d.b[1]);
+      assert.ok(d.o.includes(answer), `${id}: options missing answer « ${answer} » in « ${d.s} »`);
+      for (const opt of d.o) {
+        if (opt === answer) continue;
+        const why = d.e?.[opt];
+        assert.ok(
+          typeof why === "string" && why.trim().length > 0,
+          `${id}: missing distractor explanation for « ${opt} » in « ${d.s} »`,
+        );
+      }
+    }
+  }
+  assert.ok(totalChoice > 0);
+});
+
+test("determiner batch: tiers, grouping, titles and cross topics", () => {
+  const tiers: Record<string, { core: string[]; advanced: string[]; detail: string[] }> = {
+    "accord-pp": {
+      core: ["pp-etre-passive", "pp-avoir-cod", "pp-coi-no-agree", "pp-pronominal-cod-coi"],
+      advanced: ["pp-en-invar", "pp-fait-inf-invar", "pp-pronominal-essential", "pp-audible-fem", "pp-impersonal-invar"],
+      detail: ["pp-measure-literal-fig", "pp-laisse-perception", "pp-elliptic-prep", "pp-antecedent-edge-cases"],
+    },
+  };
+  const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
+    const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, ctx);
+  };
+  for (const [id, expected] of Object.entries(tiers)) {
+    const point = data.points.find((p) => p.id === id)!;
+    for (const [tier, ruleIds] of Object.entries(expected)) {
+      const tierRules = point.rules.filter((r) => r.tier === tier);
+      assert.deepEqual(tierRules.map((r) => r.id), ruleIds, id + "/" + tier);
+      checkContiguousGroups(tierRules, id + "/" + tier + " groups");
+    }
+    checkContiguousGroups(point.rules, id + " groups");
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}/u, `${id}/${rule.id} ex has Han: ${fr}`);
+        assert.ok(!fr.includes("↔"), `${id}/${rule.id} ex has ↔: ${fr}`);
+        assert.doesNotMatch(fr, /[（）]/, `${id}/${rule.id} ex has fullwidth parens: ${fr}`);
+      }
+    }
+  }
+
+  const expectedCross: Record<string, [string, ...string[]]> = {
+    "pp-agreement-fronted-cod": ["accord-pp#pp-avoir-cod", "interrogation#int-quel-lequel", "passe-compose#avoir-cod-agree"],
+    "pp-audible-feminine": ["accord-pp#pp-audible-fem", "passe-compose#pp-is-it"],
+    "pp-en-invariable": ["accord-pp#pp-en-invar", "passe-compose#avoir-cod-agree"],
+    "cod-coi-agreement-bridge": ["accord-pp#pp-coi-no-agree", "pronoms-objet#obj-cod-agree-bridge"],
+    "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],
+  };
+  const actualCross: Record<string, [string, ...string[]]> = {};
+  for (const id of Object.keys(tiers)) {
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      items: { cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] } }[];
+    };
+    for (const item of contract.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+      ];
+      if (actualCross[item.cross.topic]) {
+        assert.deepEqual(actualCross[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+      } else {
+        actualCross[item.cross.topic] = sig;
+      }
+    }
+  }
+  assert.deepEqual(actualCross, expectedCross);
 });

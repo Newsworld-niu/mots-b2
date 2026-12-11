@@ -1,0 +1,636 @@
+{
+  "drills": {
+    "accord-pp": [
+      {
+        "k": "f",
+        "s": "Mes sœurs sont déjà {rentré} de voyage.",
+        "r": [
+          "rentrées"
+        ],
+        "z": "我姐妹们已经旅行回来了。",
+        "y": "rentrer 表主语自行回来用 être，过去分词须与阴性复数主语 mes sœurs 配合，写 rentrées。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "s": "Les nouvelles mesures ont [été] votées à une large majorité.",
+        "x": [
+          [
+            "étées",
+            "被动复合时态里的 été 是助动词成分，不随主语加 -es"
+          ],
+          [
+            "étés",
+            "été 在被动复合时态中保持不变，不加复数 -s"
+          ],
+          [
+            "étée",
+            "被动复合时态里的 été 保持阳性单数不变，不加阴性词尾 -e"
+          ]
+        ],
+        "z": "新措施已获绝大多数票通过。",
+        "y": "被动复合时态 ont été + 过去分词里，été 保持不变，后面的 votées 才与主语配合。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "k": "f",
+        "s": "Les lois ont {étées} votées par l'Assemblée.",
+        "r": [
+          "été"
+        ],
+        "z": "这些法律已由国民议会表决通过。",
+        "y": "被动复合时态中的 été 是助动词成分，保持不变，不与主语 les lois 配合。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "s": "Les dossiers [déposés] après vendredi ne seront pas retenus.",
+        "x": [
+          [
+            "déposé",
+            "无助动词作定语的过去分词须随阳性复数名词 les dossiers 加 -s"
+          ],
+          [
+            "déposées",
+            "dossier 是阳性名词（un dossier），不能加阴性词尾 -e"
+          ],
+          [
+            "déposer",
+            "此处修饰名词 les dossiers 作定语，需要过去分词而非动词原形"
+          ]
+        ],
+        "z": "周五之后递交的申请材料将不予采纳。",
+        "y": "无助动词作定语的过去分词像形容词一样随所修饰名词 les dossiers（阳复）配合，写 déposés。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "s": "Avant de fermer, la serveuse a [sorti] les chaises sur la terrasse.",
+        "x": [
+          [
+            "sortie",
+            "sortir 带直接宾语 les chaises 时改用 avoir，直宾在动词后不配合"
+          ],
+          [
+            "sorties",
+            "直接宾语 les chaises 位于动词后，不触发过去分词配合"
+          ],
+          [
+            "sortis",
+            "用 avoir 且直宾在动词后时，过去分词保持阳性单数不变"
+          ]
+        ],
+        "z": "打烊前，女服务员把椅子搬到了露台上。",
+        "y": "sortir 带直接宾语 les chaises 时改用 avoir，且直宾位于动词后，过去分词不配合，写 sorti。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "s": "Madame, vous êtes [arrivée] juste avant le début de la séance.",
+        "x": [
+          [
+            "arrivés",
+            "vous 这里礼貌称呼一位女士（Madame），只配阴性单数，不加复数 -s"
+          ],
+          [
+            "arrivées",
+            "虽用尊称 vous，但实际只指 Madame 一人，分词用单数而非复数"
+          ],
+          [
+            "arrivé",
+            "主语 vous 指代女性 Madame，être 复合时态分词须加阴性词尾 -e"
+          ]
+        ],
+        "z": "夫人，您正好在会议开始前赶到了。",
+        "y": "vous 指代单人时按实际性别配合：称呼一位女士 Madame，写阴性单数 arrivée。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "s": "Mes amis et moi, on est [allés] voir cette exposition dimanche.",
+        "x": [
+          [
+            "allées",
+            "指代对象包含 mes amis（阳性复数），不能配阴性复数"
+          ],
+          [
+            "allée",
+            "主语指代多人且含男性成员，不能用阴性单数"
+          ],
+          [
+            "aller",
+            "助动词 est 后须接过去分词，不能接动词原形"
+          ]
+        ],
+        "z": "周日我和朋友们一起去看了那个展览。",
+        "y": "on 明确指代「我们（mes amis et moi）」时，过去分词可按所指配阳性复数 allés。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "s": "Marc dit à sa collègue : « Claire et moi, nous sommes [partis] dès l'aube. »",
+        "x": [
+          [
+            "parties",
+            "Marc 与 Claire 为男女混合，复数配合取阳性复数而非阴性复数"
+          ],
+          [
+            "parti",
+            "主语 nous 指代两人，être 复合时态分词须加复数 -s"
+          ],
+          [
+            "partie",
+            "主语为男女两人，不能用阴性单数"
+          ]
+        ],
+        "z": "马克对女同事说：「克莱尔和我天一亮就出发了。」",
+        "y": "nous 指代男女混合时，过去分词与主语配合取阳性复数 partis。",
+        "g": "pp-etre-passive"
+      },
+      {
+        "k": "f",
+        "s": "Nous avons {visités} trois musées ce week-end.",
+        "r": [
+          "visité"
+        ],
+        "z": "这个周末我们参观了三座博物馆。",
+        "y": "助动词是 avoir 且直接宾语 trois musées 在动词后面，过去分词不随主语配合，写 visité。",
+        "g": "pp-avoir-cod"
+      },
+      {
+        "k": "f",
+        "s": "La lettre que j'ai {reçu} hier vient de Nantes.",
+        "r": [
+          "reçue"
+        ],
+        "z": "我昨天收到的那封信是从南特寄来的。",
+        "y": "关系代词 que 指代阴性单数 la lettre 且位于动词前，过去分词须配合写 reçue。",
+        "g": "pp-avoir-cod"
+      },
+      {
+        "s": "Sophie dit à sa sœur : « Le directeur nous a [félicitées] pour ce rapport. »",
+        "x": [
+          [
+            "félicité",
+            "前置直宾 nous 指代两位女性（Sophie 和她姐姐），过去分词须配阴性复数"
+          ],
+          [
+            "félicités",
+            "nous 指代的是两位女性，应配阴性复数 -ées 而非阳性复数"
+          ],
+          [
+            "félicitée",
+            "nous 指代两人，过去分词须加复数 -s"
+          ]
+        ],
+        "z": "索菲对她姐姐说：「主任因为这份报告表扬了我们。」",
+        "y": "féliciter qqn 接直接宾语，前置的 nous 指两位女性，因此分词配阴性复数 félicitées。",
+        "g": "pp-avoir-cod"
+      },
+      {
+        "s": "Tu as aimé ce que nous avons [préparé] pour la fête ?",
+        "x": [
+          [
+            "préparée",
+            "ce que 的先行词 ce 视为阳性单数，不配阴性"
+          ],
+          [
+            "préparés",
+            "先行词 ce 视为阳性单数，过去分词不加复数 -s"
+          ],
+          [
+            "préparées",
+            "ce 视为阳性单数，不加阴性复数词尾"
+          ]
+        ],
+        "z": "你喜欢我们为聚会准备的东西吗？",
+        "y": "关系结构 ce que 的先行词 ce 视为阳性单数，因此过去分词写 préparé。",
+        "g": "pp-avoir-cod"
+      },
+      {
+        "k": "f",
+        "s": "Mes cousines ? Je leur ai {téléphonées} hier.",
+        "r": [
+          "téléphoné"
+        ],
+        "z": "我表姐妹？我昨天给她们打了电话。",
+        "y": "téléphoner à qqn 接间接宾语，前置代词 leur 是间宾，不引起过去分词配合。",
+        "g": "pp-coi-no-agree"
+      },
+      {
+        "s": "Nos voisines nous ont [parlé] de leur voyage en Grèce.",
+        "x": [
+          [
+            "parlées",
+            "parler à qqn 只接间接宾语，前置 nous 是间宾，分词不配合"
+          ],
+          [
+            "parlés",
+            "nous 在这里充当间接宾语（parler à nous），不引起配合"
+          ],
+          [
+            "parlée",
+            "助动词是 avoir 且 nous 为间接宾语，过去分词保持不变"
+          ]
+        ],
+        "z": "我们的女邻居们跟我们聊了她们的希腊之行。",
+        "y": "parler à qqn，前置的 nous 是间接宾语而非直接宾语，因此 parlé 保持不变。",
+        "g": "pp-coi-no-agree"
+      },
+      {
+        "k": "f",
+        "s": "Claire s'est {rendue} compte de son oubli en arrivant à la gare.",
+        "r": [
+          "rendu"
+        ],
+        "z": "克莱尔到达车站时意识到自己忘带东西了。",
+        "y": "se rendre compte 中 compte 是动词后的直接宾语，s' 是间接宾语，因此 rendu 不配合。",
+        "g": "pp-pronominal-cod-coi"
+      },
+      {
+        "k": "f",
+        "s": "Les deux reines qui se sont {succédées} ont réformé la justice.",
+        "r": [
+          "succédé"
+        ],
+        "z": "相继即位的两位女王改革了司法制度。",
+        "y": "succéder à qqn 只接间接宾语、不带直接宾语，因此 se sont succédé 中的分词不配合。",
+        "g": "pp-pronominal-cod-coi"
+      },
+      {
+        "k": "f",
+        "s": "Elles se sont {téléphonées} après le spectacle.",
+        "r": [
+          "téléphoné"
+        ],
+        "z": "演出结束后她们互相通了电话。",
+        "y": "téléphoner à qqn 只接间接宾语，没有直接宾语，因此 se sont téléphoné 中的分词不变。",
+        "g": "pp-pronominal-cod-coi"
+      },
+      {
+        "s": "Les voyageuses se sont [demandé] si le train allait repartir.",
+        "x": [
+          [
+            "demandées",
+            "se demander 后接宾语从句 si le train...，se 是间宾，分词不配合"
+          ],
+          [
+            "demandés",
+            "动词后有宾语从句作直接宾语，se 为间宾，过去分词不加 -s"
+          ],
+          [
+            "demandée",
+            "后接宾语从句时 se demander 的过去分词不与主语配合"
+          ]
+        ],
+        "z": "女旅客们纳闷火车还会不会重新发车。",
+        "y": "se demander 后接直接宾语从句时，se 充当间接宾语，过去分词 demandé 保持不变。",
+        "g": "pp-pronominal-cod-coi"
+      },
+      {
+        "k": "f",
+        "s": "Dans un texte littéraire : « Combien d'erreurs n'en a-t-il pas {commises} ! »",
+        "r": [],
+        "z": "文学语体中：「他曾犯过多少这样的错误啊！」",
+        "y": "现代标准法语中 en 不引起配合，但文学语体遇前置数量副词 combien 等偶见配合，读到能认即可，原句在该语境成立。",
+        "g": "pp-en-invar"
+      },
+      {
+        "s": "Cette étude est riche : les conclusions que nous en avons [tirées] sont précieuses.",
+        "x": [
+          [
+            "tiré",
+            "这里 en 仅表来源（de cette étude），真正的前置直宾是 que（= les conclusions），分词须配合"
+          ],
+          [
+            "tirée",
+            "先行词 les conclusions 是复数，须加复数 -s"
+          ],
+          [
+            "tirés",
+            "conclusion 为阴性名词（une conclusion），须配阴性复数 -ées"
+          ]
+        ],
+        "z": "这项研究内容丰富：我们从中得出的结论十分宝贵。",
+        "y": "en 仅作来源补语时，另一个前置直接宾语 que（= les conclusions）仍触发过去分词配合，写 tirées。",
+        "g": "pp-en-invar"
+      },
+      {
+        "s": "Les démarches qu'elle a [faites] auprès de la mairie ont abouti.",
+        "x": [
+          [
+            "fait",
+            "这里 faire 单独使用、不接不定式，须与前置阴性复数直宾 que（= les démarches）配合"
+          ],
+          [
+            "faite",
+            "les démarches 是复数，过去分词须加 -s"
+          ],
+          [
+            "faits",
+            "démarche 为阴性名词（une démarche），不能配阳性复数"
+          ]
+        ],
+        "z": "她在市政厅办理的手续有了结果。",
+        "y": "单独使用 faire 不接不定式时，照常与前置直接宾语 que（les démarches，阴复）配合，写 faites。",
+        "g": "pp-fait-inf-invar"
+      },
+      {
+        "k": "f",
+        "s": "Elles se sont {souvenu} de notre rendez-vous.",
+        "r": [
+          "souvenues"
+        ],
+        "z": "她们记起了我们的约定。",
+        "y": "se souvenir 是固有代动词，过去分词直接与阴性复数主语 elles 配合，写 souvenues。",
+        "g": "pp-pronominal-essential"
+      },
+      {
+        "s": "Les organisatrices se sont vite [aperçues] de l'erreur de date.",
+        "x": [
+          [
+            "aperçu",
+            "s'apercevoir de 是变义代动词，过去分词直接与阴性复数主语配合"
+          ],
+          [
+            "aperçus",
+            "主语 les organisatrices 为阴性复数，须加阴性 -e"
+          ],
+          [
+            "aperçue",
+            "主语为复数，过去分词须加复数 -s"
+          ]
+        ],
+        "z": "女组织者们很快察觉了日期错误。",
+        "y": "s'apercevoir de 是变义代动词，过去分词直接随主语 les organisatrices（阴复）配合，写 aperçues。",
+        "g": "pp-pronominal-essential"
+      },
+      {
+        "s": "Face aux critiques, les deux sœurs se sont [ri] des rumeurs.",
+        "x": [
+          [
+            "ries",
+            "se rire de 是固有代动词里的不变特例，过去分词保持 ri"
+          ],
+          [
+            "ris",
+            "se rire de 的过去分词不变，不加复数 -s"
+          ],
+          [
+            "rie",
+            "se rire de 保持不变，不加阴性词尾 -e"
+          ]
+        ],
+        "z": "面对批评，两姐妹对传言一笑置之。",
+        "y": "se rire de 是固有代动词中的特例，过去分词保持 ri 不变。",
+        "g": "pp-pronominal-essential"
+      },
+      {
+        "s": "Ces nouvelles places de concert se sont [vendues] en une heure.",
+        "x": [
+          [
+            "vendu",
+            "被动义代动词 se vendre 的过去分词随阴性复数主语 ces nouvelles places 配合"
+          ],
+          [
+            "vendus",
+            "place 为阴性名词（une place），须配阴性复数"
+          ],
+          [
+            "vendue",
+            "主语 ces nouvelles places 为复数，须加 -s"
+          ]
+        ],
+        "z": "这些新放出的音乐会门票在一小时内就售罄了。",
+        "y": "被动义代动词的过去分词与主语配合：主语 places 为阴性复数，写 vendues。",
+        "g": "pp-pronominal-essential"
+      },
+      {
+        "k": "f",
+        "s": "La décision qu'il a {pris} a surpris l'équipe.",
+        "r": [
+          "prise"
+        ],
+        "z": "他作出的决定让团队感到意外。",
+        "y": "que 指代阴性单数 la décision 且在动词前，pris 须配合写 prise，词尾 s 读 /z/。",
+        "g": "pp-audible-fem"
+      },
+      {
+        "s": "Elle a [invité] ses voisins avant de préparer le dîner.",
+        "x": [
+          [
+            "inviter",
+            "助动词 a 后需要过去分词（换 vendu 成立），不能接不定式 inviter"
+          ],
+          [
+            "invitée",
+            "直接宾语 ses voisins 在动词后面，avoir 过去分词不配合"
+          ],
+          [
+            "invités",
+            "直接宾语在动词后面，不触发过去分词配合"
+          ]
+        ],
+        "z": "她在准备晚餐前邀请了邻居们。",
+        "y": "助动词 a 后接过去分词（可换 vendu 检验），且直宾 ses voisins 在后不配合，写 invité。",
+        "g": "pp-audible-fem"
+      },
+      {
+        "s": "Les sommes qu'il a [fallu] réunir dépassent le budget prévu.",
+        "x": [
+          [
+            "fallues",
+            "il a fallu 是无人称动词，que 并非真正直宾，分词保持不变"
+          ],
+          [
+            "fallus",
+            "无人称动词 falloir 的过去分词不加复数 -s"
+          ],
+          [
+            "fallue",
+            "无人称动词过去分词保持阳性单数不变"
+          ]
+        ],
+        "z": "需要筹集的资金超出了原定预算。",
+        "y": "il a fallu 是无人称结构，que 不触发配合，过去分词写 fallu。",
+        "g": "pp-impersonal-invar"
+      },
+      {
+        "k": "f",
+        "s": "Les orages qu'il y a {eus} cette nuit ont inondé la rue.",
+        "r": [
+          "eu"
+        ],
+        "z": "昨晚的雷雨淹了街道。",
+        "y": "il y a 是无人称结构，que 不是真正直接宾语，过去分词 eu 保持不变。",
+        "g": "pp-impersonal-invar"
+      },
+      {
+        "s": "Les valises que le douanier a [pesées] étaient trop lourdes.",
+        "x": [
+          [
+            "pesé",
+            "这里 peser 用作及物动词表「称重」，que（= les valises）是前置直宾，须配阴性复数"
+          ],
+          [
+            "pesés",
+            "valise 是阴性名词（une valise），须配阴性复数"
+          ],
+          [
+            "pesée",
+            "les valises 为复数，过去分词须加 -s"
+          ]
+        ],
+        "z": "海关人员称过重的那些行李箱太沉了。",
+        "y": "peser 用作及物动词「称重」时，前置 que（les valises，阴复）是真正直宾，配合写 pesées。",
+        "g": "pp-measure-literal-fig"
+      },
+      {
+        "k": "f",
+        "s": "Elles voulaient rentrer tôt : je les ai {laissé} partir.",
+        "r": [],
+        "z": "她们想早点回去：我就让她们走了。",
+        "y": "1990 年正字法建议 laissé + 不定式保持不变；传统写法按施事写作 laissées 也可，两种均接受，原句正确。",
+        "g": "pp-laisse-perception"
+      },
+      {
+        "s": "Les musiciennes que nous avons [entendues] jouer étaient remarquables.",
+        "x": [
+          [
+            "entendu",
+            "这里 musiciennes 是 jouer 的动作执行者（施事），感官动词过去分词应配阴性复数"
+          ],
+          [
+            "entendus",
+            "musiciennes 为阴性复数，不能配阳性复数"
+          ],
+          [
+            "entendue",
+            "先行词 les musiciennes 为复数，须加 -s"
+          ]
+        ],
+        "z": "我们听过她们演奏的那些女乐手非常出色。",
+        "y": "感官动词 + 不定式中，前置宾语 les musiciennes 是 jouer 的施事，分词配阴性复数 entendues。",
+        "g": "pp-laisse-perception"
+      },
+      {
+        "s": "Faute de justificatif, la candidate s'est [vu] refuser l'inscription.",
+        "x": [
+          [
+            "vue",
+            "se voir + 不定式中，candidate 是 refuser 的承受者而非执行者，vu 不配合"
+          ],
+          [
+            "vues",
+            "主语为单数且是受事，vu 保持不变"
+          ],
+          [
+            "vus",
+            "se voir + 不定式作受事义时，vu 保持阳性单数不变"
+          ]
+        ],
+        "z": "由于缺少证明材料，这位女申请人的报名遭到拒绝。",
+        "y": "se voir + 不定式中，主语 la candidate 承受「被拒绝」这一动作，过去分词 vu 不配合。",
+        "g": "pp-laisse-perception"
+      },
+      {
+        "s": "[Excepté] ces deux erreurs, votre rédaction est très solide.",
+        "x": [
+          [
+            "Exceptées",
+            "excepté 放在名词前相当于介词，保持不变"
+          ],
+          [
+            "Exceptés",
+            "位于名词前作介词时不随名词加 -s"
+          ],
+          [
+            "Exceptée",
+            "放在名词前不变，不随阴性名词加 -e"
+          ]
+        ],
+        "z": "除了这两处错误外，你的作文写得非常扎实。",
+        "y": "excepté 位于名词前相当于介词，保持不变，写 Excepté。",
+        "g": "pp-elliptic-prep"
+      },
+      {
+        "s": "Veuillez trouver les factures [ci-jointes] pour le remboursement.",
+        "x": [
+          [
+            "ci-joint",
+            "ci-joint 放在名词 les factures 后面作定语，恢复形容词配合写 ci-jointes"
+          ],
+          [
+            "ci-joints",
+            "facture 为阴性名词（une facture），须配阴性复数"
+          ],
+          [
+            "ci-jointe",
+            "les factures 为复数，须加复数 -s"
+          ]
+        ],
+        "z": "请查收随附的报销发票。",
+        "y": "ci-joint 放在名词 les factures 后面时恢复形容词性质，配阴性复数 ci-jointes。",
+        "g": "pp-elliptic-prep"
+      },
+      {
+        "s": "Elle a fait tous les efforts qu'elle a [pu] pour réussir.",
+        "x": [
+          [
+            "pus",
+            "pu 后省略了不定式 faire，前面 que 实为省略不定式的宾语，pu 保持不变"
+          ],
+          [
+            "pue",
+            "dû / pu / voulu 后省略不定式时分词不变，不配阴性"
+          ],
+          [
+            "pues",
+            "省略不定式时过去分词保持阳性单数不变"
+          ]
+        ],
+        "z": "为了成功，她尽了自己所能付出的一切努力。",
+        "y": "pu 后省略了不定式（faire），que 不是 pu 的直接宾语，因此 pu 保持不变。",
+        "g": "pp-antecedent-edge-cases"
+      },
+      {
+        "s": "La tâche s'est révélée plus complexe que nous ne l'avions [imaginé].",
+        "x": [
+          [
+            "imaginée",
+            "这里的 l' 是中性代词，指代整句话的意思而非 la tâche，分词不变"
+          ],
+          [
+            "imaginées",
+            "中性 l' 不指代复数名词，过去分词保持阳性单数不变"
+          ],
+          [
+            "imaginés",
+            "中性 l' 指整句内容，过去分词不随名词配合"
+          ]
+        ],
+        "z": "这项任务比我们原先设想的更加复杂。",
+        "y": "中性代词 l' 指代整句命题内容而非阴性名词 la tâche，过去分词保持不变，写 imaginé。",
+        "g": "pp-antecedent-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "La foule de spectateurs que nous avons {vue} sortir remplissait la place.",
+        "r": [],
+        "z": "我们看到走出来的那群观众挤满了广场。",
+        "y": "集合名词加补语作先行词时可按语义侧重配合：此处侧重整体 la foule（阴单），写 vue 成立，读到能认即可。",
+        "g": "pp-antecedent-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "Les démarches que nous avons {eu} à accomplir ont pris trois semaines.",
+        "r": [],
+        "z": "我们需要办理的手续花了三周时间。",
+        "y": "eu à + 不定式结构中 que 语义上属不定式宾语，eu 一般保持不变，原句正确，读到能认即可。",
+        "g": "pp-antecedent-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "Le peu de confiance qu'elle m'a {montrée} m'a permis de continuer.",
+        "r": [],
+        "z": "她对我表现出的一点信任让我得以继续下去。",
+        "y": "le peu de 表「虽少但有」时，过去分词可与补语名词 confiance（阴单）配合写 montrée；原句正确，读到能认即可。",
+        "g": "pp-antecedent-edge-cases"
+      }
+    ]
+  }
+}
