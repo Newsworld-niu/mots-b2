@@ -1,0 +1,455 @@
+{
+  "drills": {
+    "mise-en-relief": [
+      {
+        "k": "f",
+        "s": "{Ce sont} nous qui avons rédigé le compte rendu.",
+        "r": ["C'est"],
+        "z": "起草会议纪要的是我们。",
+        "y": "第一人称复数 nous（以及 vous）前面须用单数 C'est，不能写 Ce sont → 改为 C'est",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "f",
+        "s": "Ne t'inquiète pas, c'est moi qui {s'est} trompé de date.",
+        "r": ["me suis"],
+        "z": "别担心，是我搞错了日期。",
+        "y": "qui 后的反身代词和助动词都随被强调的 moi（第一人称单数）配合 → 改为 me suis",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "t",
+        "s": "C'est toi qui [t'es] occupé de réserver les billets ?",
+        "a": [],
+        "h": "s'occuper 的反身代词 + 助动词（复合过去时，配合 toi）",
+        "z": "是你负责订票的吗？",
+        "y": "被强调主语是第二人称单数 toi，反身代词与助动词须同步配合 → t'es",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "t",
+        "s": "C'est Claire et moi qui [avons] organisé cette visite.",
+        "a": [],
+        "h": "avoir（构成复合过去时，并列主语含 moi）",
+        "z": "组织这次参观的是克莱尔和我。",
+        "y": "并列主语 Claire et moi 含第一人称 moi，qui 后动词按 nous 配合 → avons",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "Ne reproche rien à Sophie : [ce n'est pas] elle qui a oublié de fermer la porte.",
+        "z": "别怪索菲：忘了关门的不是她。",
+        "x": [
+          ["il n'est pas", "否定分裂句框架固定用 ce n'est pas … qui，不能用 il n'est pas"],
+          ["ce n'a pas", "分裂句用系动词 être（ce n'est pas），不能换成 avoir"],
+          ["elle n'est pas", "分裂句开头须用中性代词 ce，不能重复人称代词 elle"]
+        ],
+        "y": "否定分裂句的焦点用 ce n'est pas + 被强调主语 + qui → ce n'est pas",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "[Est-ce] toi qui as préparé ce gâteau ?",
+        "z": "这个蛋糕是你做的吗？",
+        "x": [
+          ["Est-il", "疑问分裂句固定用 Est-ce … qui，不能用 Est-il"],
+          ["Sont-ce", "被强调主语 toi 是单数，疑问分裂句须用单数 Est-ce"],
+          ["Es-tu", "不能写成 Es-tu toi qui，须用疑问分裂框架 Est-ce toi qui"]
+        ],
+        "y": "疑问分裂句用 Est-ce + 被强调主语 + qui → Est-ce",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "— Qui a rédigé le rapport ? — [C'est moi] qui l'ai rédigé.",
+        "z": "——报告是谁写的？——是我写的。",
+        "x": [
+          ["C'est je", "c'est 后面不能用主语代词 je，须改用重读代词 moi"],
+          ["Il est moi", "回答「谁做的」并强调主语用 c'est … qui，不用 il est"],
+          ["Je", "直接用主语代词 Je 后面不能再接 qui l'ai rédigé，须用完整分裂句 C'est moi qui"]
+        ],
+        "y": "回答「谁」并突出对比主语时用分裂句 C'est moi qui → C'est moi",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "f",
+        "s": "Hier soir, {c'est} Julie qui a conduit jusqu'à la gare.",
+        "r": [],
+        "z": "昨晚是朱莉开车送去火车站的。",
+        "y": "叙述过去事件时，分裂句开头保持现在时 c'est 很自然，改用 c'était 也可以；原句正确",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "Parmi les candidates, c'est elle qui est [venue] la première.",
+        "z": "在候选人里，第一个来的是她。",
+        "x": [
+          ["venu", "被强调主语 elle 为阴性单数，être 复合时态过去分词须配合写成 venue"],
+          ["venues", "elle 是单数，过去分词不能加复数词尾 -s"],
+          ["venir", "助动词 est 后面需要过去分词，不能接不定式"]
+        ],
+        "y": "qui 后的 être 复合时态过去分词随被强调主语 elle 配合阴性单数 → venue",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "C'est cette lettre que j'ai [écrite] avant de partir.",
+        "z": "我临走前写的正是这封信。",
+        "x": [
+          ["écrit", "cette lettre 是前置阴性单数直接宾语，avoir 的过去分词须配合写成 écrite"],
+          ["écrits", "cette lettre 为阴性单数，不能配阳性复数词尾"],
+          ["écrire", "助动词 ai 后面须接过去分词，不能用不定式"]
+        ],
+        "y": "c'est … que 把阴性单数直宾 cette lettre 提前，avoir 的过去分词与之配合 → écrite",
+        "g": "mr-cest-que"
+      },
+      {
+        "k": "f",
+        "s": "C'est hier soir que nous avons {terminé} la traduction.",
+        "r": [],
+        "z": "我们是昨晚完成翻译的。",
+        "y": "被强调的 hier soir 是时间状语，直接宾语 la traduction 在动词之后，因此 terminé 不配合；原句正确",
+        "g": "mr-cest-que"
+      },
+      {
+        "k": "f",
+        "s": "Regarde ce vieux café : {c'est là où} nous avons fêté ton diplôme.",
+        "r": [],
+        "z": "看那家老咖啡馆：我们当年就是在那儿庆祝你毕业的。",
+        "y": "口语中可闻 c'est là où，读到能认，不判错；规范书面写作多用 c'est là que；原句在口语中可接受",
+        "g": "mr-cest-que"
+      },
+      {
+        "s": "Je m'en souviens très bien : c'est le jour [où] nous avons signé le bail.",
+        "z": "我记得很清楚：那就是我们签租约的日子。",
+        "x": [
+          ["que", "前面是带冠词的时间先行词 le jour，这里构成普通关系从句，须用 où 而非分裂句的 que"],
+          ["qui", "从句已有主语 nous，不需要主语关系代词 qui"],
+          ["dont", "signer le bail 不带介词 de，不用 dont"]
+        ],
+        "y": "le jour 作先行词引出时间关系从句（不是分裂句），用关系代词 où",
+        "g": "mr-cest-que"
+      },
+      {
+        "k": "t",
+        "s": "[C'est] à mes collègues que j'ai confié les clés.",
+        "a": [],
+        "h": "c'est / ce sont（强调介词短语）",
+        "z": "我把钥匙托付给了同事们。",
+        "y": "被强调的是介词短语 à mes collègues，即使名词为复数，前面仍用单数 C'est",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "k": "f",
+        "s": "{Ce sont} de ces archives que l'historienne a parlé durant sa conférence.",
+        "r": ["C'est"],
+        "z": "这位历史学家在讲座中谈到的正是这些档案。",
+        "y": "被强调的 de ces archives 是介词短语，前面须用单数 C'est，不能用 Ce sont → 改为 C'est",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "s": "Tiens, c'est le roman [dont] je t'ai parlé la semaine dernière.",
+        "z": "喏，这就是我上周跟你说过的那本小说。",
+        "x": [
+          ["que", "介词 de 没有前移，le roman 是先行词，parler de 须用关系代词 dont 引出普通关系从句"],
+          ["qui", "从句已有主语 je，不能用主语关系代词 qui"],
+          ["où", "le roman 不是时间或地点，不能用 où"]
+        ],
+        "y": "前面没有前置介词 de，le roman 作先行词配 parler de → 普通关系从句用 dont",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "s": "J'ai présenté mes arguments ; maintenant, c'est à toi [de] trancher.",
+        "z": "我已经陈述了理由；现在该由你拍板了。",
+        "x": [
+          ["que", "c'est à qqn de + 不定式表示「轮到/该由某人做」，后面接 de + 不定式，不用 que"],
+          ["à", "表示「该由某人做」固定用 c'est à qqn de + 不定式，不再重复 à"],
+          ["pour", "该结构固定用介词 de 引出不定式，不用 pour"]
+        ],
+        "y": "c'est à qqn de + 不定式表示「轮到/该由某人做」，不是分裂句 → de",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "s": "Ce que je sais avec certitude, [c'est que] la réunion aura lieu lundi.",
+        "z": "我确切知道的是会议将在周一举行。",
+        "x": [
+          ["c'est de", "后面是带主语 la réunion 的完整从句，须用 c'est que 引出，不能用 c'est de"],
+          ["que c'est", "揭晓完整从句用 c'est que，不能颠倒语序写成 que c'est"],
+          ["il est que", "悬念揭晓句固定用 c'est que，不能用 il est que"]
+        ],
+        "y": "悬念揭晓句后接完整从句用 c'est que；前半句 savoir 表认知，后接直陈式 aura lieu",
+        "g": "mr-ce-qui-que"
+      },
+      {
+        "s": "Ce que nous souhaitons avant tout, c'est que chacun [puisse] s'exprimer librement.",
+        "z": "我们最希望的是每个人都能自由表达。",
+        "x": [
+          ["peut", "前半句谓语 souhaiter 表示意愿，c'est que 后的从句须用虚拟式 puisse"],
+          ["pourra", "souhaiter 要求虚拟式，不能用直陈式将来时 pourra"],
+          ["pouvoir", "que chacun 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "前半句 souhaiter 表意愿，c'est que 引导的从句用虚拟式 → puisse",
+        "g": "mr-ce-qui-que"
+      },
+      {
+        "k": "f",
+        "s": "{Ce que} j'ai besoin aujourd'hui, c'est de calme.",
+        "r": ["Ce dont"],
+        "z": "我今天需要的是安静。",
+        "y": "avoir besoin de 搭配介词 de，引出带 de 的悬念补语须用 Ce dont，不能用 Ce que → 改为 Ce dont",
+        "g": "mr-ce-dont-a-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Ce dont les habitants se souviennent encore, {c'est la tempête} de 1999.",
+        "r": [],
+        "z": "居民们至今还记得的是 1999 年那场风暴。",
+        "y": "在 ce dont …, c'est (de) + 带限定词名词结构里，la tempête 带定冠词，省略或保留 de（c'est de la tempête）都对，读到能认；原句正确",
+        "g": "mr-ce-dont-a-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Cette réforme, {elle suscite} encore de nombreux débats.",
+        "r": [],
+        "z": "这项改革眼下依然引发诸多讨论。",
+        "y": "左脱位配合复指代词 elle 在口语和访谈中很自然，正式议论文里不脱位更稳妥；原句语法正确",
+        "g": "mr-dislocation"
+      },
+      {
+        "k": "f",
+        "s": "C'est ce dossier que {je l'ai envoyé} ce matin.",
+        "r": ["j'ai envoyé"],
+        "z": "我今天早上寄出的正是这份文件。",
+        "y": "分裂句 c'est … que 的从句里留空位，不能再放复指代词 l'（脱位句 Ce dossier, je l'ai envoyé 才用复指代词）→ 改为 j'ai envoyé",
+        "g": "mr-dislocation"
+      },
+      {
+        "s": "[Moi], je préfère prendre le train de huit heures.",
+        "z": "我的话，我宁愿坐八点的火车。",
+        "x": [
+          ["Je", "左脱位放在逗号前作话题须用重读代词 Moi，不能重复主语代词 Je"],
+          ["Me", "me 是非重读宾语代词，不能放在句首逗号前作话题"],
+          ["Mon", "mon 是主有限定词，后面须接名词，不能单独作话题"]
+        ],
+        "y": "人称代词主语左脱位用重读代词 Moi 搭配主语代词 je → Moi",
+        "g": "mr-dislocation"
+      },
+      {
+        "s": "Ça fait trois ans que je ne lui [ai pas parlé].",
+        "z": "我已经三年没跟他说过话了。",
+        "x": [
+          ["parle pas", "表示从上次以来一直未发生（否定持续至今），须用复合过去时 ai pas parlé，不用现在时"],
+          ["parlerai pas", "说的是三年来一直未联系，不能用简单将来时"],
+          ["parlais pas", "未完成过去时搭配过去参照点 ça faisait，现在参照点 ça fait 须用复合过去时"]
+        ],
+        "y": "ça fait + 时长 + que 搭配否定表「多久没做某事」，用复合过去时 → ai pas parlé",
+        "g": "mr-voila-duree"
+      },
+      {
+        "s": "Ça faisait déjà deux heures que nous [attendions] quand la neige a cessé.",
+        "z": "雪停的时候，我们已经等了两个小时。",
+        "x": [
+          ["attendons", "开头是未完成过去时 Ça faisait（过去参照点），从句须用未完成过去时 attendions，不用现在时"],
+          ["avons attendu", "肯定句中动作在过去参照点前一直持续未断，ça faisait … que 后用未完成过去时，不用复合过去时"],
+          ["attendrons", "整句发生在过去（a cessé），不能用简单将来时"]
+        ],
+        "y": "过去参照点 ça faisait + 时长 + que 搭配持续动作，从句用未完成过去时 → attendions",
+        "g": "mr-voila-duree"
+      },
+      {
+        "k": "f",
+        "s": "{Pendant} deux heures que j'attends devant la gare !",
+        "r": ["Voilà", "Ça fait", "Cela fait", "Il y a"],
+        "z": "我在火车站门口已经等了两个小时！",
+        "y": "pendant 表示封闭时间段，不能用 pendant + 时长 + que 强调持续至今，须改用 Voilà / Ça fait / Il y a",
+        "g": "mr-voila-duree"
+      },
+      {
+        "k": "f",
+        "s": "{Depuis le temps que} j'attendais cette exposition, je ne veux surtout pas la manquer !",
+        "r": [],
+        "z": "这场展览我盼了这么久，可千万不想错过！",
+        "y": "Depuis le temps que… 引出感叹或带后续主句属于合法用法，读到能认；原句正确",
+        "g": "mr-voila-duree"
+      },
+      {
+        "s": "L'accès aux soins en zone rurale, [c'est ce qui] préoccupe le plus les maires.",
+        "z": "农村地区的就医问题，正是市长们最担忧的事。",
+        "x": [
+          ["c'est ce que", "从句动词 préoccupe 缺少主语，须用 c'est ce qui，不用直接宾语 c'est ce que"],
+          ["c'est ce dont", "préoccuper 是直接及物动词，不带介词 de，不用 ce dont"],
+          ["c'est qui", "总结抽象话题须用中性结构 c'est ce qui，不能省去 ce"]
+        ],
+        "y": "先报话题，后接话题总结句；话题在从句中作 préoccupe 的主语 → c'est ce qui",
+        "g": "mr-topic-cest-ce"
+      },
+      {
+        "s": "Ce n'est pas parce que ce quartier est calme [qu'il] manque de commerces.",
+        "z": "不能因为这个街区安静，就说它缺少商铺。",
+        "x": [
+          ["qui", "Ce n'est pas parce que A que B 的后半句由 que（元音前作 qu'）引出，不用 qui"],
+          ["dont", "该否定推论框架后半句固定用 que，不用 dont"],
+          ["pourquoi", "不能把 pourquoi 放进 Ce n'est pas parce que … que 结构中"]
+        ],
+        "y": "Ce n'est pas parce que A que B 否定由 A 推出 B，后半句由 que（在 il 前省作 qu'）引出，两处用直陈式",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "k": "f",
+        "s": "Ce n'est pas que je {veuille} te contrarier, mais ce projet reste risqué.",
+        "r": [],
+        "z": "并不是说我想跟你作对，而是这个项目风险依然很大。",
+        "y": "Ce n'est pas que 表示「并不是说……」，书面语接虚拟式 veuille，读到能认；原句正确",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "k": "f",
+        "s": "Les tarifs ont doublé ; {c'est pourquoi que} nous avons changé de fournisseur.",
+        "r": ["c'est pourquoi"],
+        "z": "价格翻了一倍，因此我们换了供应商。",
+        "y": "c'est pourquoi 后面直接接主语和动词，不能再加 que → 改为 c'est pourquoi",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "s": "Le contrat manquait de garanties : c'est [pour cela que] nous avons demandé un report.",
+        "z": "合同缺少保障，正是为此我们申请了延期。",
+        "x": [
+          ["pourquoi que", "c'est pourquoi 后直接接主语和动词，不能加 que"],
+          ["pour cela", "c'est pour cela 后面接从句时须带引导词 que，不能省略"],
+          ["parce que", "这里引出的是后果「因此」，须用 c'est pour cela que，不用引出原因的 parce que"]
+        ],
+        "y": "强调「正是为此」并接结果从句用 c'est pour cela que（必须带 que）→ pour cela que",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "k": "f",
+        "s": "Si elle hésite encore, {c'est qu'}elle attend la réponse de la banque.",
+        "r": [],
+        "z": "她之所以还在犹豫，是因为在等银行的答复。",
+        "y": "Si …, c'est que … 用来解释前文现象的原因，读到能认；原句正确",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "s": "Face à ce contretemps, l'important, c'est [de garder] une méthode claire.",
+        "z": "面对这次意外，重要的是保持清晰的办法。",
+        "x": [
+          ["garder", "评价开头句 L'important, c'est 后接不定式时须保留介词 de"],
+          ["à garder", "该结构固定用 c'est de + 不定式，不用 à"],
+          ["que garder", "que 后面须接带主语的从句，不能直接接不定式"]
+        ],
+        "y": "L'important, c'est de + 不定式，介词 de 不能省略 → de garder",
+        "g": "mr-label-cest"
+      },
+      {
+        "k": "t",
+        "s": "L'essentiel, c'est [de] vérifier chaque chiffre avant l'envoi.",
+        "a": [],
+        "h": "介词",
+        "z": "最要紧的是寄出前核对每一个数字。",
+        "y": "L'essentiel, c'est de + 不定式，须保留介词 de → de",
+        "g": "mr-label-cest"
+      },
+      {
+        "s": "L'essentiel, c'est que toute l'équipe [sache] comment réagir en cas de panne.",
+        "z": "关键是整个团队都知道出故障时该如何应对。",
+        "x": [
+          ["sait", "l'essentiel 表示重要评价，c'est que 后的从句须用虚拟式 sache"],
+          ["saura", "评价开头句 l'essentiel, c'est que 后不用直陈式将来时"],
+          ["savoir", "que toute l'équipe 已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "l'essentiel 表评价与要求，c'est que 后的从句用虚拟式 → sache",
+        "g": "mr-label-cest"
+      },
+      {
+        "s": "Le problème, c'est que le train [a] déjà vingt minutes de retard.",
+        "z": "问题是火车已经晚点了二十分钟。",
+        "x": [
+          ["ait", "le problème 陈述客观事实，c'est que 后的从句用直陈式 a，不用虚拟式"],
+          ["avoir", "que le train 已有主语，须用变位动词，不能用不定式"],
+          ["ayant", "从句需要变位动词，不能用现在分词"]
+        ],
+        "y": "le problème 陈述事实，c'est que 后的从句用直陈式 → a",
+        "g": "mr-label-cest"
+      },
+      {
+        "k": "f",
+        "s": "{Ce sont} elles qui ont conçu la maquette finale.",
+        "r": [],
+        "z": "设计最终样稿的是她们。",
+        "y": "强调第三人称复数 elles 时，正式书面语用 ce sont（口语也见 c'est）；原句正确",
+        "g": "mr-ce-sont-register"
+      },
+      {
+        "s": "[Ce sont] mes voisines qui m'ont aidé à porter ces cartons.",
+        "z": "帮我搬这些纸箱的是我的女邻居们。",
+        "x": [
+          ["Ils sont", "分裂句开头须用中性代词 ce，不能用人称代词主语 Ils sont"],
+          ["Elles sont", "分裂句不用人称代词主语 Elles sont 开头，须用 Ce sont（口语也见 C'est）"],
+          ["Elles ont", "分裂句系动词是 être，不能用 Elles ont 开头"]
+        ],
+        "y": "强调第三人称复数名词 mes voisines 时，正式书面语用 Ce sont … qui → Ce sont",
+        "g": "mr-ce-sont-register"
+      },
+      {
+        "k": "f",
+        "s": "Ce qui complique le projet, {ce sont} les autorisations administratives.",
+        "r": [],
+        "z": "让项目变复杂的是行政审批手续。",
+        "y": "悬念揭晓句后接复数名词时，ce sont 与 c'est 两种都见，读到能认；原句正确",
+        "g": "mr-ce-sont-register"
+      },
+      {
+        "k": "f",
+        "s": "C'est ainsi qu'{est apparu} un nouveau modèle de coopérative agricole.",
+        "r": [],
+        "z": "一种新型农业合作社模式正是这样出现的。",
+        "y": "书面语里 c'est ainsi que 后接短不及物动词与名词主语时常见主谓简单倒装，读到能认；原句正确",
+        "g": "mr-cest-clause-adv"
+      },
+      {
+        "s": "[Ce n'est qu']en fin de soirée que l'accord a été signé.",
+        "z": "直到深夜，协议才签署下来。",
+        "x": [
+          ["Ce n'est pas qu'", "表示「直到……才」用限制强调框架 Ce n'est que … que，不用 Ce n'est pas que"],
+          ["Ce n'est qui", "时间状语 en fin de soirée 前须用 Ce n'est qu'，不能用 qui"],
+          ["Il n'est qu'", "强调「直到……才」的分裂句用 Ce n'est que … que，不用 Il n'est que"]
+        ],
+        "y": "Ce n'est que + 时间 + que 表示「直到……才」，读到能认 → Ce n'est qu'",
+        "g": "mr-cest-clause-adv"
+      },
+      {
+        "s": "[Quant à] la seconde proposition, le conseil l'examinera en octobre.",
+        "z": "至于第二项提议，委员会将在十月审议。",
+        "x": [
+          ["Quand à", "表示「至于」写作 quant à（带 t），不能写成表示时间的 quand"],
+          ["Malgré à", "malgré 直接接名词，不加介词 à，且语义为「尽管」而非「至于」"],
+          ["Pour à", "转换话题「至于」固定用 quant à，不能说 pour à"]
+        ],
+        "y": "quant à 用于转换或对比话题（「至于」），读到能认 → Quant à",
+        "g": "mr-other-focus"
+      },
+      {
+        "k": "f",
+        "s": "Il n'y a que cette salle {qui puisse} accueillir deux cents personnes.",
+        "r": [],
+        "z": "仅这个厅能容纳两百人。",
+        "y": "il n'y a que … qui 表示「仅……」，从句常接虚拟式（直陈式也见），读到能认；原句正确",
+        "g": "mr-other-focus"
+      },
+      {
+        "k": "f",
+        "s": "Le maire {lui-même} a remis les clés aux nouveaux habitants.",
+        "r": [],
+        "z": "市长亲自把钥匙交给了新住户。",
+        "y": "重读代词加 -même（lui-même）紧跟名词后表「亲自、本人」，起到聚焦作用，读到能认；原句正确",
+        "g": "mr-other-focus"
+      },
+      {
+        "k": "f",
+        "s": "Tiens, {il y a ton voisin qui} t'appelle depuis le balcon.",
+        "r": [],
+        "z": "瞧，你邻居正从阳台上喊你呢。",
+        "y": "口语常用呈现句 il y a + 名词 + qui 把新话题主语引出来，读到能认；原句正确",
+        "g": "mr-other-focus"
+      }
+    ],
+    "nominalisation": [],
+    "impersonnel": [],
+    "causatif": []
+  }
+}
