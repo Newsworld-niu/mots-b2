@@ -287,7 +287,7 @@ const LOCKED_WRONG = [
   "registre-inversion r3 *a-t'il",
 ];
 const LOCKED_IPA = [
-  // determiner batch (tiered points): art-gender r0 articles-basic, r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r9 adj-fol-mol-literary
+  // determiner batch (tiered points): art-gender r0 articles-basic, r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r12 adj-fol-mol-literary
   "art-gender r0 [lə]",
   "art-gender r0 [le]",
   "art-gender r2 [z]",
@@ -302,7 +302,7 @@ const LOCKED_IPA = [
   "adj-agree r0 [ɡʁɑ̃]",
   "adj-agree r0 [ɡʁɑ̃d]",
   "adj-agree r0 [ɡʁiz]",
-  "adj-agree r9 [y]",
+  "adj-agree r12 [y]",
   "present r3 [ilzɔ̃]",
   "present r3 [z]",
   "present r3 [ilsɔ̃]",

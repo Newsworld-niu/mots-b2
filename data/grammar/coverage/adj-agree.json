@@ -1,0 +1,1529 @@
+{
+  "point": "adj-agree",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "阴性加 -e，复数加 -s，阴复加 -es" },
+    { "id": "F-02", "by": "fable", "text": "-e 结尾阴阳同形：rouge、jeune" },
+    { "id": "F-03", "by": "fable", "text": "-é → -ée：fatiguée" },
+    { "id": "F-04", "by": "fable", "text": "-s / -x 结尾阳性复数不变：gris、heureux" },
+    { "id": "F-05", "by": "fable", "text": "加 -e 后词尾辅音读出：petit / petite" },
+    { "id": "F-06", "by": "fable", "text": "表语形容词随主语配合：Elle est contente" },
+    { "id": "F-07", "by": "fable", "text": "✗ Ma voisine est très content → contente" },
+    { "id": "F-08", "by": "fable", "text": "并列里有一个阳性 → 阳性复数" },
+    { "id": "F-09", "by": "fable", "text": "并列全为阴性 → 阴性复数" },
+    { "id": "F-10", "by": "fable", "text": "✗ Paul et Marie sont très gentilles" },
+    { "id": "F-11", "by": "fable", "text": "阳性名词靠近形容词更自然" },
+    { "id": "F-12", "by": "fable", "text": "-eux → -euse、-if → -ive、-er → -ère" },
+    { "id": "F-13", "by": "fable", "text": "-el、-eil、-en、-on 双写辅音加 -e" },
+    { "id": "F-14", "by": "fable", "text": "-eur 三分：menteuse、créatrice、meilleure" },
+    { "id": "F-15", "by": "fable", "text": "✗ une femme très heureux → heureuse" },
+    { "id": "F-16", "by": "fable", "text": "元音阳单前 bel、nouvel、vieil" },
+    { "id": "F-17", "by": "fable", "text": "✗ un vieux ami → un vieil ami" },
+    { "id": "F-18", "by": "fable", "text": "✗ un bel héros → un beau héros" },
+    { "id": "F-19", "by": "fable", "text": "复数、阴性、后置、表语用普通形式：de beaux arbres" },
+    { "id": "F-20", "by": "fable", "text": "-et：muette 双写，complète、discrète 加重音" },
+    { "id": "F-21", "by": "fable", "text": "✗ complette → complète" },
+    { "id": "F-22", "by": "fable", "text": "-c：blanche、sèche、publique、grecque" },
+    { "id": "F-23", "by": "fable", "text": "高频不规则：longue、douce、fausse、grosse" },
+    { "id": "F-24", "by": "fable", "text": "✗ une chemise blance → blanche" },
+    { "id": "F-25", "by": "fable", "text": "阳性复数 -al → -aux：nationaux" },
+    { "id": "F-26", "by": "fable", "text": "-al 例外：banals、fatals、natals、navals" },
+    { "id": "F-27", "by": "fable", "text": "final、idéal、glacial 两种复数并存" },
+    { "id": "F-28", "by": "fable", "text": "-eau → -eaux：beaux、nouveaux" },
+    { "id": "F-29", "by": "fable", "text": "✗ des problèmes sociales → sociaux" },
+    { "id": "F-30", "by": "fable", "text": "阴性复数 nationales 不受 -aux 影响" },
+    { "id": "F-31", "by": "fable", "text": "普通颜色词正常配合：des robes vertes" },
+    { "id": "F-32", "by": "fable", "text": "名词来源颜色词不变：marron、orange" },
+    { "id": "F-33", "by": "fable", "text": "✗ des chaussures marrons → marron" },
+    { "id": "F-34", "by": "fable", "text": "rose、mauve 已当普通形容词，要配合" },
+    { "id": "F-35", "by": "fable", "text": "复合颜色不变：vert clair、bleu marine" },
+    { "id": "F-36", "by": "fable", "text": "✗ les yeux verts clairs → vert clair" },
+    { "id": "F-37", "by": "fable", "text": "每件兼具两色时不变：des drapeaux bleu et blanc" },
+    { "id": "F-38", "by": "fable", "text": "demi 前置不变加连字符：une demi-heure" },
+    { "id": "F-39", "by": "fable", "text": "后置 demie 只配阴阳：deux heures et demie" },
+    { "id": "F-40", "by": "fable", "text": "✗ deux heures et demies → demie" },
+    { "id": "F-41", "by": "fable", "text": "nu-pieds / pieds nus；mi-、semi- 前置不变" },
+    { "id": "F-42", "by": "fable", "text": "作副词不变：coûter cher、parler fort、sentir bon" },
+    { "id": "F-43", "by": "fable", "text": "表语要配合（sont chères），修饰动词不变（coûtent cher）" },
+    { "id": "F-44", "by": "fable", "text": "✗ Ces chaussures coûtent chères → cher" },
+    { "id": "F-45", "by": "fable", "text": "debout、ensemble、bien 是副词，不加 -s / -e" },
+    { "id": "F-46", "by": "fable", "text": "✗ Nous sommes restés ensembles" },
+    { "id": "F-47", "by": "fable", "text": "✗ Les spectateurs sont restés debouts" },
+    { "id": "F-48", "by": "fable", "text": "bon marché 不变：des vêtements bon marché" },
+    { "id": "F-49", "by": "fable", "text": "vous 指一位女士：Vous êtes prête, Madame ?" },
+    { "id": "F-50", "by": "fable", "text": "宾语表语随直宾配合：Je les trouve intéressants" },
+    { "id": "F-51", "by": "fable", "text": "✗ Je trouve ces exercices très difficile" },
+    { "id": "F-52", "by": "fable", "text": "c'est 后形容词用阳性单数：La mer, c'est beau" },
+    { "id": "F-53", "by": "fable", "text": "✗ La mer, c'est belle → c'est beau" },
+    { "id": "F-54", "by": "fable", "text": "on 指「我们」时形容词常配复数：On est prêts" },
+    { "id": "F-55", "by": "fable", "text": "avoir l'air + 形容词：多随主语配合" },
+    { "id": "F-56", "by": "fable", "text": "ou / ni 连接的并列名词：按意义配合" },
+    { "id": "F-57", "by": "fable", "text": "des plus + 复数形容词；le plus … possible 不变" },
+    { "id": "F-58", "by": "fable", "text": "书面 fol、mol：un fol espoir" },
+    { "id": "F-59", "by": "fable", "text": "-gu 阴性：aiguë / aigüe 两种拼写" },
+    { "id": "F-60", "by": "fable", "text": "super、sympa、cool、chic：不变或只加复数 -s" },
+    { "id": "F-61", "by": "fable", "text": "复合形容词 sourds-muets：两部分都配合" },
+    { "id": "F-62", "by": "fable", "text": "franco-allemandes、nouveau-nés：只有后半配合" },
+    { "id": "A-01", "by": "astra", "text": "vous 单指一位与复指多位时数不同" },
+    { "id": "A-02", "by": "astra", "text": "颜色并列须区分逐件多色与分别单色" },
+    { "id": "A-03", "by": "astra", "text": "tout 作副词在特定阴性形容词前仍配合" },
+    { "id": "A-04", "by": "astra", "text": "on 的指称决定表语的性数" },
+    { "id": "O-01", "by": "opus", "text": "une grand-mère：grand 不加 -e" },
+    { "id": "O-02", "by": "opus", "text": "nul → nulle：-ul 结尾双写 l" },
+    { "id": "O-03", "by": "opus", "text": "frais → fraîche、malin → maligne" },
+    { "id": "O-04", "by": "opus", "text": "favori → favorite、rigolo → rigolote" },
+    { "id": "O-05", "by": "opus", "text": "chanter faux、voir clair：作副词不变" },
+    { "id": "O-06", "by": "opus", "text": "les langues française et anglaise：各取单数" },
+    { "id": "O-07", "by": "opus", "text": "阳性名词放在形容词旁：une jupe et un pull noirs" },
+    { "id": "O-08", "by": "opus", "text": "personne 指男性也配阴性：une personne gentille" }
+  ],
+  "items": [
+    {
+      "id": "adj-regular-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "规则形容词阴性加 -e，复数加 -s，阴性复数加 -es。",
+      "cue": "形容词阴性在阳性单数后加 -e，复数加 -s，阴性复数加 -es",
+      "examples": [
+        "Un petit chat noir, une petit{a:e} maison noir{a:e}."
+      ],
+      "drills": [
+        { "s": "L'entrée du musée est gratuite le premier dimanche du mois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词规则性数配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词规则性数配合", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "adj-regular-e-same",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "阳性以不带重音的 -e 结尾的形容词（rouge、jeune、calme）阴阳同形。",
+      "cue": "阳性本来以不带重音的 -e 结尾时阴阳同形",
+      "examples": [
+        "Ces nuages sont très gris, mais la soirée reste calme."
+      ],
+      "drills": [
+        { "s": "Nous avons passé une soirée très calme au bord du lac." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-e 结尾形容词阴阳同形", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-e 结尾形容词阴阳同形", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "adj-regular-accent-e",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "以带闭音符的 -é 结尾的形容词变阴性须加 -e（fatigué → fatiguée）。",
+      "cue": "以 -é 结尾的形容词变阴性同样要加 -e",
+      "examples": [
+        "Elle est fatigu{a:ée} mais content{a:e}."
+      ],
+      "drills": [
+        { "s": "Ma sœur est très fatiguée après cette longue journée de travail." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-é 结尾形容词变阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-é 结尾形容词变阴性", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "adj-regular-sx-invar",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "阳性以 -s 或 -x 结尾的形容词阳性复数不变（gris、mauvais、heureux）。",
+      "cue": "阳性以 -s、-x 结尾时阳性复数不变",
+      "examples": [
+        "Ces nuages sont très gris, mais la soirée reste calme."
+      ],
+      "drills": [
+        { "s": "Ces nuages sont vraiment très gris ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-s / -x 结尾形容词复数不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-s / -x 结尾形容词复数不变", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "adj-regular-final-consonant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "许多形容词加阴性 -e 后原本不发音的词尾辅音会读出（petit / petite、grand / grande）。",
+      "cue": "许多形容词加 -e 后词尾辅音会读出来",
+      "examples": [
+        "Un petit chat noir, une petit{a:e} maison noir{a:e}."
+      ],
+      "drills": [
+        { "s": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词阴性词尾辅音读音变化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词阴性词尾辅音读音变化", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "adj-regular-predicate",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "作表语的形容词同样随主语的性数配合（Elle est contente）。",
+      "cue": "作表语时同样随主语配合",
+      "examples": [
+        "Elle est fatigu{a:ée} mais content{a:e}."
+      ],
+      "drills": [
+        { "s": "La porte du garage reste fermée toute la journée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "表语形容词与主语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "表语形容词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "adj-regular-content-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "阴性主语后的表语形容词漏加 -e（Ma voisine est très content）是错误的。",
+      "cue": "漏掉了表语形容词的阴性配合",
+      "examples": [
+        "Elle est fatigu{a:ée} mais content{a:e}."
+      ],
+      "wrong": [
+        "Ma voisine est très content de son voyage."
+      ],
+      "drills": [
+        { "s": "Ma voisine est très content de son voyage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "表语形容词阴性配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "表语形容词阴性配合", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "adj-regular-personne-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-regular",
+      "claim": "une personne 等固定阴性名词即便指代男性，形容词也须配阴性（une personne gentille）。",
+      "cue": "注意 une personne 这类固定阴性名词即使指男性",
+      "examples": [
+        "Paul est une personne très gentill{a:e}."
+      ],
+      "drills": [
+        { "s": "Julien est vraiment une personne très gentille." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定阴性名词的形容词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固定阴性名词的形容词配合", "status": "unchecked" }
+      ],
+      "from": ["O-08"],
+      "cross": {
+        "topic": "fixed-gender-person-nouns",
+        "owner": { "point": "art-gender", "rule": "epicene-fixed-gender" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-regular" }]
+      }
+    },
+    {
+      "id": "adj-mixed-masc-plural",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-mixed-gender",
+      "claim": "并列名词中只要含有一个阳性名词，修饰它们的形容词即用阳性复数。",
+      "cue": "只要并列名词中至少有一个阳性，形容词就用阳性复数",
+      "examples": [
+        "Un garçon et une fille très gentil{a:s} travaillent ensemble."
+      ],
+      "drills": [
+        { "s": "Son fils et sa fille sont très sportifs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴阳并列名词的形容词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "阴阳并列名词的形容词配合", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "adj-mixed-all-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-mixed-gender",
+      "claim": "并列名词全为阴性时，形容词用阴性复数。",
+      "cue": "名词全为阴性时用阴性复数",
+      "examples": [
+        "Sa mère et sa sœur sont très patient{a:es}."
+      ],
+      "drills": [
+        { "s": "Julie et sa cousine sont toujours attentives en cours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "纯阴性并列名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "纯阴性并列名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "adj-mixed-gentilles-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-mixed-gender",
+      "claim": "阴阳名词并列时按就近阴性名词配阴性复数（Paul et Marie sont très gentilles）是错误的。",
+      "cue": "看到最近的 Marie 就用了阴性复数",
+      "examples": [
+        "Un garçon et une fille très gentil{a:s} travaillent ensemble."
+      ],
+      "wrong": [
+        "Paul et Marie sont très gentilles."
+      ],
+      "drills": [
+        { "s": "Le roman et la pièce de théâtre de cet auteur sont excellentes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴阳并列名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "阴阳并列名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "adj-mixed-masc-proximity",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adj-mixed-gender",
+      "claim": "阴阳并列名词共带后置形容词时，书面语推荐把阳性名词放在靠近形容词的位置（une jupe et un pull noirs），听感更自然。",
+      "cue": "书面写作中推荐把阳性名词放在更靠近形容词的位置",
+      "examples": [
+        "Elle achète une jupe et un pull noir{a:s}."
+      ],
+      "drills": [
+        { "s": "Pour la cérémonie, elle a choisi une jupe et un pull noirs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列名词与形容词的就近语序偏好", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "并列名词与形容词的就近语序偏好", "status": "unchecked" }
+      ],
+      "from": ["F-11", "O-07"]
+    },
+    {
+      "id": "adj-suffix-eux-if-er",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-suffix-families",
+      "claim": "高频词尾阴性规律：-eux → -euse、-if → -ive、-er → -ère。",
+      "cue": "大批常用形容词按词尾成组变阴性",
+      "examples": [
+        "C'est une femme très heur{a:euse} et sport{a:ive}."
+      ],
+      "drills": [
+        { "s": "Cette route de montagne est très dangereuse en hiver." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词常见阴性词尾族", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词常见阴性词尾族", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "adj-suffix-double-cons",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-suffix-families",
+      "claim": "-el、-eil、-en、-on 结尾形容词变阴性双写末尾辅音加 -e。",
+      "cue": "双写辅音加 -e",
+      "examples": [
+        "La cuisine itali{a:enne} reste la meilleur{a:e} de la région."
+      ],
+      "drills": [
+        { "s": "La cuisine italienne est appréciée dans le monde entier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-el / -eil / -en / -on 双写辅音变阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-el / -eil / -en / -on 双写辅音变阴性", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "adj-suffix-eur-three",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-suffix-families",
+      "claim": "-eur 结尾形容词阴性分三类：多数 -euse（menteuse），许多 -teur 变 -trice（créatrice），-érieur 及 meilleur 等直接加 -e（meilleure）。",
+      "cue": "-eur 分三类",
+      "examples": [
+        "Cette veste est très lég{a:ère}, cette équipe est créat{a:rice}, mais cette copie est nu{a:lle}."
+      ],
+      "drills": [
+        { "s": "Pour ce poste, on recherche une candidate très créatrice et organisée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eur 形容词阴性三分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-eur 形容词阴性三分", "status": "unchecked" }
+      ],
+      "from": ["F-14"],
+      "cross": {
+        "topic": "eur-euse-trice-feminine",
+        "owner": { "point": "adj-agree", "rule": "adj-suffix-families" },
+        "peers": [{ "point": "art-gender", "rule": "person-noun-feminine" }]
+      }
+    },
+    {
+      "id": "adj-suffix-heureux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-suffix-families",
+      "claim": "修饰阴性名词时把 -eux 形容词保留阳性原形（une femme très heureux）是错误的，须写 heureuse。",
+      "cue": "-eux 结尾的形容词阴性变成 -euse",
+      "examples": [
+        "C'est une femme très heur{a:euse} et sport{a:ive}."
+      ],
+      "wrong": [
+        "C'est une femme très heureux."
+      ],
+      "drills": [
+        { "s": "C'est une femme très heureux dans son métier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eux → -euse 阴性变化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-eux → -euse 阴性变化", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "adj-suffix-nul-nulle",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-suffix-families",
+      "claim": "-ul 结尾的 nul 变阴性双写 l 加 -e（nul → nulle）。",
+      "cue": "以及 -ul（nul → nulle）双写辅音加 -e",
+      "examples": [
+        "Cette veste est très lég{a:ère}, cette équipe est créat{a:rice}, mais cette copie est nu{a:lle}."
+      ],
+      "drills": [
+        { "s": "Sa première tentative a été complètement nulle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "nul → nulle 阴性双写", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "nul → nulle 阴性双写", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "adj-bel-nouvel-vieil-rule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-bel-nouvel-vieil",
+      "claim": "beau、nouveau、vieux 紧贴在元音或哑音 h 开头的阳性单数名词前改写为 bel、nouvel、vieil。",
+      "cue": "紧贴在以元音或哑音 h 开头的阳性单数名词前时",
+      "examples": [
+        "Ils habitent dans un {a:bel} appartement et un {a:nouvel} immeuble."
+      ],
+      "drills": [
+        { "s": "La ville a inauguré un nouvel hôpital près de la gare." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bel / nouvel / vieil 特殊阳性形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bel / nouvel / vieil 特殊阳性形式", "status": "unchecked" }
+      ],
+      "from": ["F-16"],
+      "cross": {
+        "topic": "bel-nouvel-vieil",
+        "owner": { "point": "adj-agree", "rule": "adj-bel-nouvel-vieil" },
+        "peers": [{ "point": "adj-place", "rule": "adj-before-elision" }]
+      }
+    },
+    {
+      "id": "adj-bel-vieux-ami-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-bel-nouvel-vieil",
+      "claim": "在元音开头的阳性单数名词前仍写 vieux / beau（un vieux ami）是错误的，须写 un vieil ami。",
+      "cue": "它在元音或哑音 h 开头的阳性单数名词前要换成 vieil",
+      "examples": [
+        "C'est un {a:vieil} ami, mais cet homme est très {a:vieux}."
+      ],
+      "wrong": [
+        "C'est un vieux ami de mon père."
+      ],
+      "drills": [
+        { "s": "Ses cousins habitent dans un beau immeuble du centre-ville." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un vieil ami / un bel immeuble", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un vieil ami / un bel immeuble", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "adj-bel-heros-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-bel-nouvel-vieil",
+      "claim": "在嘘音 h 开头名词 héros 前误用 bel（un bel héros）是错误的，须写 un beau héros。",
+      "cue": "或遇嘘音 h（un beau héros，不说",
+      "examples": [
+        "C'est un {a:bel} arbre, mais un {a:beau} héros, et voici de {a:beaux} jardins."
+      ],
+      "wrong": [
+        "un bel héros"
+      ],
+      "drills": [
+        { "s": "Dans ce film d'aventure, c'est un bel héros très courageux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 前不改 bel", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 前不改 bel", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "adj-bel-plural-pred-normal",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-bel-nouvel-vieil",
+      "claim": "复数、阴性、中间隔着辅音词、后置或作表语时不用 bel / nouvel / vieil，照常写普通形式。",
+      "cue": "后置或作表语（Cet arbre est beau）也用普通形式",
+      "examples": [
+        "C'est un {a:vieil} ami, mais cet homme est très {a:vieux}."
+      ],
+      "drills": [
+        { "s": "Cet endroit est vraiment bel au coucher du soleil." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bel / nouvel / vieil 的适用边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bel / nouvel / vieil 的适用边界", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "adj-et-muette-complete",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-et-c-irreg",
+      "claim": "-et 形容词多数双写 t 加 -e（muette），但 complet、concret、discret、inquiet、secret 等加重音变 -ète。",
+      "cue": "-et 结尾的形容词多数双写 t 加 -e",
+      "examples": [
+        "Ma liste est compl{a:ète}, mais ma grand-mère reste inqui{a:ète}."
+      ],
+      "drills": [
+        { "s": "Sa réponse est très discrète, mais sa liste est complète." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-et 形容词阴性 -ette 与 -ète", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-et 形容词阴性 -ette 与 -ète", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "adj-et-complette-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-et-c-irreg",
+      "claim": "把 complet 阴性双写 t 写作 complette 是错误的，应写作 complète。",
+      "cue": "按 muet → muette 类推双写 t",
+      "examples": [
+        "Ma liste est compl{a:ète}, mais ma grand-mère reste inqui{a:ète}."
+      ],
+      "wrong": [
+        "Ma réponse est complette."
+      ],
+      "drills": [
+        { "s": "Ma réponse est complette." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "complète 不双写 t", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "complète 不双写 t", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "adj-c-irreg",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-et-c-irreg",
+      "claim": "-c 结尾形容词阴性呈不规则变化：blanche、franche、sèche、publique、grecque、turque。",
+      "cue": "另有一批高频不规则阴性须整体记忆",
+      "examples": [
+        "Cette rue publi{a:que} mène à une boulangerie qui sert une salade gre{a:cque}."
+      ],
+      "drills": [
+        { "s": "L'école publique du quartier organise une exposition demain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-c 结尾形容词不规则阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-c 结尾形容词不规则阴性", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "adj-highfreq-irreg",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-et-c-irreg",
+      "claim": "longue、douce、fausse、grosse、gentille 等高频不规则阴性须整体记忆。",
+      "cue": "高频不规则：blanche、sèche",
+      "examples": [
+        "Cette longue histoire est dou{a:ce}, et cette robe est blan{a:che}."
+      ],
+      "drills": [
+        { "s": "Après cette longue marche, nous buvons une tisane douce." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "高频不规则阴性形容词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "高频不规则阴性形容词", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "adj-blance-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-et-c-irreg",
+      "claim": "把 blanc 阴性直接加 -e 写作 blance 是错误的，应写作 blanche。",
+      "cue": "-c 结尾的 blanc、franc 阴性变为 -che",
+      "examples": [
+        "Cette longue histoire est dou{a:ce}, et cette robe est blan{a:che}."
+      ],
+      "wrong": [
+        "Elle porte une chemise blance aujourd'hui."
+      ],
+      "drills": [
+        { "s": "Elle porte une chemise blance aujourd'hui." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "blanc → blanche", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "blanc → blanche", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "adj-grand-mere",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-et-c-irreg",
+      "claim": "固化复合词 une grand-mère 单数形式中 grand 不加阴性 -e。",
+      "cue": "固化复合词 une grand-mère 中 grand 不加 -e",
+      "examples": [
+        "Ma liste est compl{a:ète}, mais ma grand-mère reste inqui{a:ète}."
+      ],
+      "drills": [
+        { "s": "Chaque dimanche, nous déjeunons chez ma grand-mère." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "grand-mère 中的不变 grand", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "grand-mère 中的不变 grand", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "adj-frais-malin",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adj-et-c-irreg",
+      "claim": "frais → fraîche、malin → maligne 属不规则阴性，读到能认即可。",
+      "cue": "另有几组低频不规则阴性如 frais",
+      "examples": [
+        "Cette eau est fra{a:îche}, sa sœur est mal{a:igne}, et c'est sa chanson favor{a:ite} et rigol{a:ote}."
+      ],
+      "drills": [
+        { "s": "Cette petite fille est très maligne, et l'eau de la source est fraîche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "frais / malin 不规则阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "frais / malin 不规则阴性", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "adj-favori-rigolo",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adj-et-c-irreg",
+      "claim": "favori → favorite、rigolo → rigolote 属不规则阴性，读到能认即可。",
+      "cue": "读到能认即可",
+      "examples": [
+        "Cette eau est fra{a:îche}, sa sœur est mal{a:igne}, et c'est sa chanson favor{a:ite} et rigol{a:ote}."
+      ],
+      "drills": [
+        { "s": "C'est sa chanson favorite, et il a raconté une histoire rigolote." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "favori / rigolo 不规则阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "favori / rigolo 不规则阴性", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "adj-plural-al-aux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-plural-al-eau",
+      "claim": "多数 -al 结尾形容词的阳性复数变为 -aux（national → nationaux、local → locaux）。",
+      "cue": "阳性复数中，多数 -al 形容词变为 -aux",
+      "examples": [
+        "Ce sont des parcs nation{a:aux}, mais des fêtes nation{a:ales}."
+      ],
+      "drills": [
+        { "s": "Nous achetons souvent des produits locaux au marché du samedi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-al 形容词阳性复数 -aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-al 形容词阳性复数 -aux", "status": "unchecked" }
+      ],
+      "from": ["F-25"],
+      "cross": {
+        "topic": "al-aux-plural",
+        "owner": { "point": "pluriel", "rule": "pl-al-aux" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-plural-al-eau" }]
+      }
+    },
+    {
+      "id": "adj-plural-al-exc-s",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adj-plural-al-eau",
+      "claim": "banals、fatals、natals、navals 等少数 -al 形容词阳性复数直接加 -s，读到能认即可。",
+      "cue": "少数较低频例外直接加 -s",
+      "examples": [
+        "Ces chantiers naval{a:s} lancent de beau{a:x} navires et de nouveau{a:x} projets."
+      ],
+      "drills": [
+        { "s": "Ces chantiers navals emploient des ingénieurs venus de toute l'Europe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-al 形容词加 -s 例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-al 形容词加 -s 例外", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "adj-plural-al-dual",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-plural-al-eau",
+      "claim": "final、idéal、glacial 两种阳性复数（-als / -aux）并存，读到能认即可。",
+      "cue": "而 final、idéal、glacial 两种复数并存",
+      "examples": [
+        "Ces chantiers naval{a:s} lancent de beau{a:x} navires et de nouveau{a:x} projets."
+      ],
+      "drills": [
+        { "s": "En hiver, des vents glacials soufflent sur le plateau." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "final / idéal / glacial 双复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "final / idéal / glacial 双复数", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "adj-plural-eau-eaux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-plural-al-eau",
+      "claim": "-eau 结尾形容词阳性复数加 -x（beau → beaux、nouveau → nouveaux）。",
+      "cue": "-eau 结尾阳性复数加 -x",
+      "examples": [
+        "Ces chantiers naval{a:s} lancent de beau{a:x} navires et de nouveau{a:x} projets."
+      ],
+      "drills": [
+        { "s": "Le cinéma du quartier projette de nouveaux films chaque mercredi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eau 形容词复数加 -x", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-eau 形容词复数加 -x", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "adj-plural-sociales-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-plural-al-eau",
+      "claim": "阳性复数名词 problèmes 后误用阴性复数 sociales（des problèmes sociales）是错误的，须写 sociaux。",
+      "cue": "problème 为阳性名词",
+      "examples": [
+        "Ce sont des parcs nation{a:aux}, mais des fêtes nation{a:ales}."
+      ],
+      "wrong": [
+        "Ce rapport évoque des problèmes sociales."
+      ],
+      "drills": [
+        { "s": "Ce rapport évoque des problèmes sociales." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-al 阳性复数 sociaux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-al 阳性复数 sociaux", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "adj-plural-fem-regular",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-plural-al-eau",
+      "claim": "可变形容词阴性复数一律由阴性单数规则加 -s（nationales），不受 -aux 影响。",
+      "cue": "至于阴性复数，可变形容词均由阴性单数规则加 -s",
+      "examples": [
+        "Ce sont des parcs nation{a:aux}, mais des fêtes nation{a:ales}."
+      ],
+      "drills": [
+        { "s": "Ces coutumes régionales disparaissent peu à peu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴性复数形容词规则加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "阴性复数形容词规则加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-30"],
+      "cross": {
+        "topic": "fem-plural-regular",
+        "owner": { "point": "pluriel", "rule": "pl-fem-adj-regular" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-plural-al-eau" }]
+      }
+    },
+    {
+      "id": "adj-color-regular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-color-invar",
+      "claim": "普通单字颜色形容词照常随名词性数配合（des robes vertes、des fleurs blanches）。",
+      "cue": "普通单字颜色形容词正常配合",
+      "examples": [
+        "Elle porte des chaussures marron et des robes rose{a:s}."
+      ],
+      "drills": [
+        { "s": "Les fleurs blanches du cerisier commencent déjà à tomber." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "普通颜色形容词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "普通颜色形容词配合", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "adj-color-noun-invar",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-color-invar",
+      "claim": "来自事物名称的颜色词（marron、orange、chocolat、noisette、kaki 等）性数不变。",
+      "cue": "来自事物名称的颜色词通常性数不变",
+      "examples": [
+        "Elle porte des chaussures marron et des robes rose{a:s}."
+      ],
+      "drills": [
+        { "s": "Elle a mis ses bottes marron parce qu'il pleut dehors." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词来源颜色词不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词来源颜色词不变", "status": "unchecked" }
+      ],
+      "from": ["F-32"],
+      "cross": {
+        "topic": "invariable-colour-adjectives",
+        "owner": { "point": "adj-agree", "rule": "adj-color-invar" },
+        "peers": [{ "point": "pluriel", "rule": "pl-fem-adj-regular" }]
+      }
+    },
+    {
+      "id": "adj-color-marrons-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-color-invar",
+      "claim": "给名词来源的颜色词 marron 加复数 -s（des chaussures marrons）是错误的。",
+      "cue": "marron 原本是名词（栗子），作颜色词时性数不变",
+      "examples": [
+        "Elle porte des chaussures marron et des robes rose{a:s}."
+      ],
+      "wrong": [
+        "Elle porte des chaussures marrons."
+      ],
+      "drills": [
+        { "s": "Elle porte des chaussures marrons." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "marron 不加复数 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "marron 不加复数 -s", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "adj-color-rose-mauve",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-color-invar",
+      "claim": "rose、mauve、pourpre、écarlate、fauve 虽源于名词，但已视作普通形容词，须正常配合。",
+      "cue": "已视作普通形容词，须正常配合",
+      "examples": [
+        "Elle porte des chaussures marron et des robes rose{a:s}."
+      ],
+      "drills": [
+        { "s": "Pour la fête, elles portent des robes roses très légères." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "rose / mauve 等例外配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "rose / mauve 等例外配合", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "adj-color-compound-invar",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-color-invar",
+      "claim": "两个词组成的复合颜色（vert clair、bleu marine）作为整体性数不变。",
+      "cue": "两个词组成的复合颜色不变",
+      "examples": [
+        "Il a les yeux vert clair et une chemise bleu marine."
+      ],
+      "drills": [
+        { "s": "Il a acheté deux chemises bleu marine pour son travail." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合颜色形容词不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合颜色形容词不变", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "adj-color-verts-clairs-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-color-invar",
+      "claim": "把复合颜色 vert clair 分别加复数 -s（les yeux verts clairs）是错误的。",
+      "cue": "复合颜色（vert clair、bleu marine）作为整体不变",
+      "examples": [
+        "Il a les yeux vert clair et une chemise bleu marine."
+      ],
+      "wrong": [
+        "Elle a les yeux verts clairs."
+      ],
+      "drills": [
+        { "s": "Elle a les yeux verts clairs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vert clair 不变形", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vert clair 不变形", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "adj-color-dual-each",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adj-color-invar",
+      "claim": "两种颜色并列须区分每件兼具两色（不变：des drapeaux bleu et blanc）与分别单色（配合：bleus et blancs），读到能认即可。",
+      "cue": "两种颜色并列时要看含义：每件兼具两色时不变",
+      "examples": [
+        "Des drapeaux bleu et blanc flottent devant des chaises orange."
+      ],
+      "drills": [
+        { "s": "Devant la mairie flottent des drapeaux bleu et blanc." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列双色形容词的配合区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "并列双色形容词的配合区分", "status": "unchecked" }
+      ],
+      "from": ["F-37", "A-02"]
+    },
+    {
+      "id": "adj-demi-before-invar",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-demi-nu",
+      "claim": "demi 放在名词前时不变形并用连字符连接（une demi-heure）。",
+      "cue": "demi 放在名词前时不变形并用连字符连接",
+      "examples": [
+        "J'attends une demi-heure, puis deux heures et demi{a:e}."
+      ],
+      "drills": [
+        { "s": "Le train arrive dans une demi-heure." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置 demi- 不变加连字符", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置 demi- 不变加连字符", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "adj-demi-after-gender",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-demi-nu",
+      "claim": "demi 放在名词后时只随名词配合阴阳性，不加复数 -s（deux heures et demie）。",
+      "cue": "demi 只随名词配合阴阳性、不加复数 -s",
+      "examples": [
+        "J'attends une demi-heure, puis deux heures et demi{a:e}."
+      ],
+      "drills": [
+        { "s": "La réunion a duré deux heures et demie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "后置 demie 只配阴性不加复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "后置 demie 只配阴性不加复数", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "adj-demi-demies-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-demi-nu",
+      "claim": "在 deux heures et demie 中给 demie 误加复数 -s（demies）是错误的。",
+      "cue": "后置的 demie 只随 heure 变阴性，不加复数 -s",
+      "examples": [
+        "J'attends une demi-heure, puis deux heures et demi{a:e}."
+      ],
+      "wrong": [
+        "J'ai attendu deux heures et demies."
+      ],
+      "drills": [
+        { "s": "J'ai attendu deux heures et demies." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "et demie 不加复数 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "et demie 不加复数 -s", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "adj-nu-mi-semi",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-demi-nu",
+      "claim": "nu 前置不变加连字符（nu-pieds）、后置正常配合（pieds nus），mi- / semi- 前置不变，读到能认即可。",
+      "cue": "nu 前置不变加连字符（nu-pieds、nu-tête）",
+      "examples": [
+        "Les enfants courent nu-pieds dans le jardin, les jambes n{a:ues}."
+      ],
+      "drills": [
+        { "s": "Sur la plage, les enfants courent nu-pieds jusqu'à l'eau." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "nu / mi- / semi- 的配合规则", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "nu / mi- / semi- 的配合规则", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "adj-as-adverb-invar",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "adj-as-adverb",
+      "claim": "短形容词直接修饰动词作副词时（coûter cher、parler fort、sentir bon、chanter faux、voir clair）性数不变。",
+      "cue": "少数短形容词直接修饰动词、充当副词时性数不变",
+      "examples": [
+        "Ces fleurs sentent bon, et ces robes coûtent cher."
+      ],
+      "drills": [
+        { "s": "Ces fleurs du jardin sentent vraiment bon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词作副词不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词作副词不变", "status": "unchecked" }
+      ],
+      "from": ["F-42", "O-05"]
+    },
+    {
+      "id": "adj-as-adverb-vs-pred",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-as-adverb",
+      "claim": "须区分形容词作表语（修饰名词要配合：sont chères / lourdes）与作副词（修饰动词不变：coûtent cher / pèse lourd）。",
+      "cue": "要注意区分作表语（修饰名词，须配合",
+      "examples": [
+        "Ces robes sont chèr{a:es}, mais ces étudiantes travaillent dur pour les acheter."
+      ],
+      "drills": [
+        { "s": "Ces valises sont lourdes, même si ce sac ne pèse pas lourd." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词表语用法与副词用法的边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词表语用法与副词用法的边界", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "adj-as-adverb-cheres-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-as-adverb",
+      "claim": "在 coûter cher 中把 cher 随主语配阴性复数（Ces chaussures coûtent chères）是错误的。",
+      "cue": "coûter cher 中的 cher 作副词修饰动词，性数不变",
+      "examples": [
+        "Ces fleurs sentent bon, et ces robes coûtent cher."
+      ],
+      "wrong": [
+        "Ces chaussures coûtent chères."
+      ],
+      "drills": [
+        { "s": "Ces chaussures coûtent chères." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "coûter cher 不变形", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "coûter cher 不变形", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "adj-invar-debout-ensemble-bien",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "adj-invariable-words",
+      "claim": "debout、ensemble 与表状态好的 bien 是副词，作表语时不加 -e 或 -s。",
+      "cue": "词性是副词，即使放在 être、rester 等系动词后作表语也不变形",
+      "examples": [
+        "Nous sommes restés ensemble, les spectateurs sont restés debout, et elles sont bien ici."
+      ],
+      "drills": [
+        { "s": "Après ce voyage, mes cousines sont très bien à Bordeaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "debout / ensemble / bien 副词不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "debout / ensemble / bien 副词不变", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "adj-invar-ensembles-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-invariable-words",
+      "claim": "给副词 ensemble 加复数 -s（Nous sommes restés ensembles）是错误的。",
+      "cue": "ensemble 是副词，不随主语性数变化",
+      "examples": [
+        "Nous sommes restés ensemble, les spectateurs sont restés debout, et elles sont bien ici."
+      ],
+      "wrong": [
+        "Nous sommes restés ensembles toute la soirée."
+      ],
+      "drills": [
+        { "s": "Nous sommes restés ensembles toute la soirée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ensemble 不加复数 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ensemble 不加复数 -s", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "adj-invar-debouts-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-invariable-words",
+      "claim": "给副词 debout 加复数 -s（sont restés debouts）是错误的。",
+      "cue": "debout 是副词，性数始终不变",
+      "examples": [
+        "Nous sommes restés ensemble, les spectateurs sont restés debout, et elles sont bien ici."
+      ],
+      "wrong": [
+        "Les spectateurs sont restés debouts jusqu'à la fin."
+      ],
+      "drills": [
+        { "s": "Les spectateurs sont restés debouts jusqu'à la fin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "debout 不加复数 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "debout 不加复数 -s", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "adj-invar-bon-marche",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-invariable-words",
+      "claim": "形容词短语 bon marché 性数始终不变（des vêtements bon marché）。",
+      "cue": "由名词构成的形容词短语 bon marché（便宜的）性数也始终不变",
+      "examples": [
+        "Dans ce quartier, on trouve des vêtements bon marché et des repas bon marché."
+      ],
+      "drills": [
+        { "s": "Dans ce magasin, on trouve des vêtements bon marché de bonne qualité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon marché 不变形", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bon marché 不变形", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "adj-attribut-vous-singular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-attribut-agree",
+      "claim": "尊称 vous 的表语按实际所指人数与性别配合：单指一位女士用阴性单数（Vous êtes prête, Madame ?），复指多位用复数。",
+      "cue": "尊称 vous 的表语按实际所指人数的性数配合",
+      "examples": [
+        "Vous êtes prêt{a:e}, Madame ? Et vous, les enfants, vous êtes prêt{a:s} ?"
+      ],
+      "drills": [
+        { "s": "Madame Dupont, vous êtes déjà prête pour l'entretien ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "尊称 vous 的表语性数配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "尊称 vous 的表语性数配合", "status": "unchecked" }
+      ],
+      "from": ["F-49", "A-01"]
+    },
+    {
+      "id": "adj-attribut-obj-cod",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-attribut-agree",
+      "claim": "trouver、rendre、croire 等动词后的宾语表语随直接宾语配合（Je les trouve intéressants）。",
+      "cue": "等动词后的宾语表语随直接宾语配合",
+      "examples": [
+        "J'ai essayé ces exercices et je les trouve très intéressant{a:s}."
+      ],
+      "drills": [
+        { "s": "J'ai lu ses deux romans et je les trouve vraiment intéressants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "宾语表语与直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "宾语表语与直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "adj-attribut-obj-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-attribut-agree",
+      "claim": "trouver 后的宾语表语漏加复数词尾（Je trouve ces exercices très difficile）是错误的。",
+      "cue": "漏掉了宾语表语的复数配合",
+      "examples": [
+        "J'ai essayé ces exercices et je les trouve très intéressant{a:s}."
+      ],
+      "wrong": [
+        "Je trouve ces exercices très difficile."
+      ],
+      "drills": [
+        { "s": "Je trouve ces exercices très difficile." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "宾语表语复数配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "宾语表语复数配合", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "adj-attribut-cest-masc",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-attribut-agree",
+      "claim": "c'est 后形容词作中性概括评价，固定用阳性单数（La mer, c'est beau）。",
+      "cue": "c'est 后的形容词作中性概括评价，固定用阳性单数",
+      "examples": [
+        "La mer, c'est {a:beau} en été, et mes amis et moi, on est déjà prêt{a:s}."
+      ],
+      "drills": [
+        { "s": "La musique classique, c'est vraiment apaisant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est + 阳性单数形容词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "c'est + 阳性单数形容词", "status": "unchecked" }
+      ],
+      "from": ["F-52"],
+      "cross": {
+        "topic": "cest-masc-sg-adjective",
+        "owner": { "point": "cest-ilest", "rule": "ci-cest-comment" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-attribut-agree" }]
+      }
+    },
+    {
+      "id": "adj-attribut-cest-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-attribut-agree",
+      "claim": "在 La mer, c'est … 中把形容词随 la mer 写成阴性（c'est belle）是错误的，应写 c'est beau。",
+      "cue": "c'est 后的形容词作中性概括评价，须用阳性单数 beau",
+      "examples": [
+        "La mer, c'est {a:beau} en été, et mes amis et moi, on est déjà prêt{a:s}."
+      ],
+      "wrong": [
+        "La mer, c'est belle en été."
+      ],
+      "drills": [
+        { "s": "La mer, c'est belle en été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est beau 阳性单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "c'est beau 阳性单数", "status": "unchecked" }
+      ],
+      "from": ["F-53"]
+    },
+    {
+      "id": "adj-attribut-on-plural",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adj-attribut-agree",
+      "claim": "on 指「我们」时表语推荐按实际所指配合性数（On est prêts），泛指时用阳性单数（阳性单数也合语法）。",
+      "cue": "on 在口语中指代「我们」时推荐按实际所指配合性数",
+      "examples": [
+        "La mer, c'est {a:beau} en été, et mes amis et moi, on est déjà prêt{a:s}."
+      ],
+      "drills": [
+        { "s": "Mes amis et moi, on est vraiment contents de ce voyage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "泛指代词 on 的表语性数配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "泛指代词 on 的表语性数配合", "status": "unchecked" }
+      ],
+      "from": ["F-54", "A-04"]
+    },
+    {
+      "id": "adj-edge-avoir-lair",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-agree-edge-cases",
+      "claim": "avoir l'air + 形容词在现代法语中多直接随主语配合（Elle a l'air contente），读到能认即可。",
+      "cue": "avoir l'air + 形容词在现代法语中多直接随主语配合",
+      "examples": [
+        "Elle a l'air content{a:e}, mais ni la pluie ni le vent ne semblent trop fort{a:s}."
+      ],
+      "drills": [
+        { "s": "Après cette promenade, cette petite fille a l'air très contente." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir l'air + 形容词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir l'air + 形容词配合", "status": "unchecked" }
+      ],
+      "from": ["F-55"]
+    },
+    {
+      "id": "adj-edge-ou-ni",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-agree-edge-cases",
+      "claim": "ou / ni 连接的并列名词按语义选择单数或复数配合，读到能认即可。",
+      "cue": "ou / ni 连接的并列名词按语义选择单数或复数配合",
+      "examples": [
+        "Elle a l'air content{a:e}, mais ni la pluie ni le vent ne semblent trop fort{a:s}."
+      ],
+      "drills": [
+        { "s": "Ni la pluie ni le vent ne semblent assez forts pour arrêter la course." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ou / ni 并列主语与形容词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ou / ni 并列主语与形容词配合", "status": "unchecked" }
+      ],
+      "from": ["F-56"]
+    },
+    {
+      "id": "adj-edge-des-plus-possible",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-agree-edge-cases",
+      "claim": "des plus 后形容词常用复数，le plus … possible 中的 possible 不变，读到能认即可。",
+      "cue": "des plus + 形容词通常用复数",
+      "examples": [
+        "Elle étudie les langues français{a:e} et anglais{a:e}, le plus sérieusement possible, dans des cours des plus stimulant{a:s}."
+      ],
+      "drills": [
+        { "s": "Elle a posé les questions les plus précises possible." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "des plus 与 le plus … possible", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "des plus 与 le plus … possible", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "adj-edge-langues-sing",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-agree-edge-cases",
+      "claim": "并列修饰同一复数类别名词且各自指其中一项时，形容词各取单数（les langues française et anglaise），读到能认即可。",
+      "cue": "并列单数修饰同一复数类别名词时各取单数",
+      "examples": [
+        "Elle étudie les langues français{a:e} et anglais{a:e}, le plus sérieusement possible, dans des cours des plus stimulant{a:s}."
+      ],
+      "drills": [
+        { "s": "Dans ce lycée, on enseigne les langues française et anglaise." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "les langues française et anglaise 各取单数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "les langues française et anglaise 各取单数", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "adj-edge-tout-adverb",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adj-agree-edge-cases",
+      "claim": "副词 tout 在辅音或嘘音 h 开头的阴性形容词前配合（toute petite），遇元音或哑音 h 开头不变（tout étonnée），读到能认即可。",
+      "cue": "副词 tout 虽一般不变，但在辅音或嘘音 h 开头的阴性形容词前仍配合",
+      "examples": [
+        "Elle était tout{a:e} petite quand elle est arrivée, et tout étonnée devant la mer."
+      ],
+      "drills": [
+        { "s": "En ouvrant le paquet, elle était toute contente et tout étonnée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 tout 在阴性形容词前的配合例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词 tout 在阴性形容词前的配合例外", "status": "unchecked" }
+      ],
+      "from": ["A-03"]
+    },
+    {
+      "id": "adj-fol-mol-rule",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-fol-mol-literary",
+      "claim": "书面语中 fou / mou 在元音或哑音 h 开头的阳性单数名词前写作 fol / mol（un fol espoir），读到能认即可。",
+      "cue": "fou 和 mou 在元音或哑音 h 开头的阳性单数名词前有书面特殊形式",
+      "examples": [
+        "Il garde un {a:fol} espoir malgré un {a:mol} accueil."
+      ],
+      "drills": [
+        { "s": "Malgré les obstacles, il gardait un fol espoir de réussir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "书面语 fol / mol 形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "书面语 fol / mol 形式", "status": "unchecked" }
+      ],
+      "from": ["F-58"]
+    },
+    {
+      "id": "adj-gu-trema",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-fol-mol-literary",
+      "claim": "-gu 结尾形容词变阴性须加分音符，传统 aiguë 与 1990 正字法 aigüe 均被接受，读到能认即可。",
+      "cue": "以 -gu 结尾的形容词",
+      "examples": [
+        "C'est une douleur aig{a:uë} et une réponse ambig{a:uë}."
+      ],
+      "drills": [
+        { "s": "Le médecin a vite diagnostiqué une douleur aiguë." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-gu 形容词阴性分音符", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-gu 形容词阴性分音符", "status": "unchecked" }
+      ],
+      "from": ["F-59"]
+    },
+    {
+      "id": "adj-chic-super-rule",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-chic-super-invar",
+      "claim": "super 通常性数不变，chic、sympa 阴性不变而复数常加 -s，读到能认即可。",
+      "cue": "super 通常性数均不变",
+      "examples": [
+        "Elle porte une robe chic et des chaussures chic{a:s}.",
+        "Nous avons des voisins sympa{a:s} et des idées super."
+      ],
+      "drills": [
+        { "s": "Nous avons rencontré des voisins très sympas et vu des films super." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "chic / super / sympa 配合习惯", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "chic / super / sympa 配合习惯", "status": "unchecked" }
+      ],
+      "from": ["F-60"]
+    },
+    {
+      "id": "adj-compound-both",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-compound-agree",
+      "claim": "两个并列形容词组成的复合形容词（sourds-muets）两部分同时配合，读到能认即可。",
+      "cue": "由两个形容词并列构成、共同修饰名词的复合形容词，两部分通常同时配合",
+      "examples": [
+        "Cette école accueille des enfants sourd{a:s}-muet{a:s} et une fillette nouveau-né{a:e}."
+      ],
+      "drills": [
+        { "s": "Ce centre accompagne des enfants sourds-muets depuis vingt ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合形容词两部分配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合形容词两部分配合", "status": "unchecked" }
+      ],
+      "from": ["F-61"]
+    },
+    {
+      "id": "adj-compound-second-only",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-compound-agree",
+      "claim": "前半为副词或 -o / -i 构词成分的复合形容词（franco-allemandes、nouveau-née）仅后半配合，读到能认即可。",
+      "cue": "第一部分不变，仅第二部分配合",
+      "examples": [
+        "Les relations franco-allemand{a:es} restent étroites, et ces pièces tragi-comique{a:s} plaisent au public."
+      ],
+      "drills": [
+        { "s": "Le sommet célèbre les relations franco-allemandes et les projets culturels communs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合形容词仅后半配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合形容词仅后半配合", "status": "unchecked" }
+      ],
+      "from": ["F-62"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "泛指代词 on 作主语时表语形容词的配合强度",
+      "positions": {
+        "fable": "定为 recognize，放在 detail 层",
+        "astra": "定为 must"
+      },
+      "ruling": "定为 preferred（挂 advanced 规则 adj-attribut-agree），正文写明推荐按所指配合、泛指用阳性单数，且阳性单数不作干扰项",
+      "reason": "与 present、passe-compose 既有的 on-agreement 裁决保持一致，兼顾口语自然配合与泛指单数规范。",
+      "items": ["adj-attribut-on-plural"],
+      "candidates": ["F-54", "A-04"]
+    },
+    {
+      "id": "D2",
+      "topic": "-al 结尾例外形容词（banals、fatals、natals、navals）的强度",
+      "positions": {
+        "astra": "低频词定为 recognize",
+        "opus": "定为 recognize"
+      },
+      "ruling": "定为 recognize（题标 detail）",
+      "reason": "四词在 A2 阶段属较低频例外，归识别层可突出核心 -al → -aux 规律。",
+      "items": ["adj-plural-al-exc-s"],
+      "candidates": ["F-26"]
+    },
+    {
+      "id": "D3",
+      "topic": "-eur / -trice 跨点 cross 的归属与挂点",
+      "positions": {
+        "fable": "owner 设在 art-gender",
+        "astra": "只挂两侧同一 claim 的条目"
+      },
+      "ruling": "建立 cross（eur-euse-trice-feminine），owner 改为 adj-agree#adj-suffix-families，peer 挂 art-gender#person-noun-feminine",
+      "reason": "adj-suffix-families 完整阐述 -eur 三分规则，作主讲更契合。",
+      "items": ["adj-suffix-eur-three"],
+      "candidates": ["F-14"]
+    }
+  ]
+}

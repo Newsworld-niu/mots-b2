@@ -26,6 +26,7 @@ const REQUIRED_ALL = [
   "imperatif",
   "art-gender",
   "contraction",
+  "adj-agree",
   "partitif",
   "accord-pp",
   "articles-nuances",
@@ -702,6 +703,7 @@ test("determiner batch: complete contracts, locked nomination pools, a drill for
     contraction: [45, 4, 8],
     "articles-nuances": [70, 4, 9],
     "art-gender": [54, 4, 9],
+    "adj-agree": [62, 4, 8],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -838,6 +840,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       advanced: ["h-aspire", "exc-age-fem", "exc-e-masc", "exc-other-suffixes", "homonym-gender", "hidden-gender-l", "gender-by-meaning", "clipped-word-gender", "person-noun-feminine", "epicene-fixed-gender"],
       detail: ["profession-feminisation", "double-gender-special"],
     },
+    "adj-agree": {
+      core: ["adj-regular", "adj-mixed-gender", "adj-suffix-families", "adj-bel-nouvel-vieil"],
+      advanced: ["adj-et-c-irreg", "adj-plural-al-eau", "adj-color-invar", "adj-demi-nu", "adj-as-adverb", "adj-invariable-words", "adj-attribut-agree"],
+      detail: ["adj-agree-edge-cases", "adj-fol-mol-literary", "adj-chic-super-invar", "adj-compound-agree"],
+    },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
     const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
@@ -878,6 +885,10 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "zero-article-structures": ["articles-nuances#art-zero-structures", "partitif#zero-article-fixed"],
     "avec-abstract-noun": ["articles-nuances#art-avec-abstract", "partitif#avec-abstract-noun"],
     "plupart-de-det": ["proportion#prop-plupart-det", "partitif#bien-plupart-keep"],
+    "bel-nouvel-vieil": ["adj-agree#adj-bel-nouvel-vieil", "adj-place#adj-before-elision"],
+    "al-aux-plural": ["pluriel#pl-al-aux", "adj-agree#adj-plural-al-eau"],
+    "fem-plural-regular": ["pluriel#pl-fem-adj-regular", "adj-agree#adj-plural-al-eau"],
+    "invariable-colour-adjectives": ["adj-agree#adj-color-invar", "pluriel#pl-fem-adj-regular"],
     "h-aspire-article": ["art-gender#h-aspire", "contraction#h-aspire-and-adj"],
     "h-aspire-du-de-la": ["contraction#h-aspire-and-adj", "partitif#h-aspire-partitif"],
     "h-aspire-no-liaison": ["art-gender#h-aspire", "pluriel#pl-article-sound"],
@@ -887,6 +898,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "jouer-a-jouer-de": ["partitif#faire-jouer-partitif", "contraction#contract-fixed-frames"],
     "mal-a-body-part": ["articles-nuances#art-body-and-price", "contraction#contract-fixed-frames"],
     "en-replaces-partitive": ["y-en#en-de-partitif-place", "partitif#partitif-en"],
+    "cest-masc-sg-adjective": ["cest-ilest#ci-cest-comment", "adj-agree#adj-attribut-agree"],
     "cod-coi-agreement-bridge": ["accord-pp#pp-coi-no-agree", "pronoms-objet#obj-cod-agree-bridge"],
     "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],
     "neg-article-de-negation": ["partitif#negation-de", "negation#neg-article-de"],

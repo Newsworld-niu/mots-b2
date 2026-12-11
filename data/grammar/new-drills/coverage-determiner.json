@@ -3282,6 +3282,692 @@
         "y": "紧邻 gens 的形容词 honnêtes 本身阴阳同形，其前的 tous 随之用阳性复数，原句正确。",
         "g": "double-gender-special"
       }
+    ],
+    "adj-agree": [
+      {
+        "s": "Sur cette photo, ma [petite] sœur sourit à côté de notre grand frère.",
+        "x": [
+          [
+            "petit",
+            "sœur 为阴性单数名词，形容词须加阴性词尾 -e（petite，且尾音 t 读出）"
+          ],
+          [
+            "petits",
+            "ma sœur 为阴性单数，不能用阳性复数 petits"
+          ],
+          [
+            "petites",
+            "ma sœur 为单数，不能加复数词尾 -s"
+          ]
+        ],
+        "z": "在这张照片里，我妹妹微笑着站在哥哥旁边。",
+        "y": "规则阴性在阳性单数后加 -e，petite 词尾辅音 t 随之读出。",
+        "g": "adj-regular"
+      },
+      {
+        "k": "f",
+        "s": "Ma voisine est très {content} de son voyage.",
+        "r": [
+          "contente"
+        ],
+        "z": "我的女邻居对这次旅行非常满意。",
+        "y": "表语形容词须随阴性单数主语 ma voisine 配合，写 contente。",
+        "g": "adj-regular"
+      },
+      {
+        "s": "Julien est vraiment une personne très [gentille].",
+        "x": [
+          [
+            "gentil",
+            "personne 为固定阴性名词，即便指代男性 Julien，形容词也须配合阴性 gentille"
+          ],
+          [
+            "gentils",
+            "une personne 为阴性单数，不能配阳性复数 gentils"
+          ],
+          [
+            "gentilles",
+            "une personne 为单数，不能加复数 -s"
+          ]
+        ],
+        "z": "朱利安真是一个非常友善的人。",
+        "y": "une personne 语法上固定阴性，指代男性时形容词也须配合阴性（gentille）。",
+        "g": "adj-regular"
+      },
+      {
+        "s": "Pour la cérémonie, elle a choisi une jupe et un pull [noirs].",
+        "x": [
+          [
+            "noires",
+            "并列名词中含阳性 un pull，整体须用阳性复数 noirs，不能用阴性复数"
+          ],
+          [
+            "noir",
+            "修饰两个并列名词须用复数 noirs，不能用单数"
+          ],
+          [
+            "noire",
+            "并列含阳性名词且为复数，不能用阴性单数 noire"
+          ]
+        ],
+        "z": "为了这场典礼，她选了一条黑裙子和一件黑毛衣。",
+        "y": "阴阳名词并列用阳性复数 noirs，把阳性名词 pull 放在靠近形容词的位置听感更自然。",
+        "g": "adj-mixed-gender"
+      },
+      {
+        "s": "Pour ce poste, on recherche une candidate très [créatrice] et organisée.",
+        "x": [
+          [
+            "créateur",
+            "candidate 为阴性单数，-teur 结尾形容词 créateur 的阴性形式是 créatrice"
+          ],
+          [
+            "créateuse",
+            "créateur 属于 -teur → -trice 一类，阴性不作 créateuse"
+          ],
+          [
+            "créatrices",
+            "une candidate 为单数，不能加复数词尾 -s"
+          ]
+        ],
+        "z": "这个岗位正在寻找一位富有创造力且有条理的女性候选人。",
+        "y": "-eur 词尾分三类：créateur 等 -teur 形容词阴性变 -trice（créatrice）。",
+        "g": "adj-suffix-families"
+      },
+      {
+        "k": "f",
+        "s": "C'est une femme très {heureux} dans son métier.",
+        "r": [
+          "heureuse"
+        ],
+        "z": "她是一位在自己职业中非常幸福的女性。",
+        "y": "-eux 结尾形容词阴性变为 -euse：heureux → heureuse。",
+        "g": "adj-suffix-families"
+      },
+      {
+        "s": "Sa première tentative a été complètement [nulle].",
+        "x": [
+          [
+            "nule",
+            "-ul 结尾的 nul 变阴性须双写 l 加 -e，写作 nulle"
+          ],
+          [
+            "nul",
+            "tentative 为阴性名词（une tentative），须配阴性形式 nulle"
+          ],
+          [
+            "nulles",
+            "sa première tentative 为单数，不能加复数 -s"
+          ]
+        ],
+        "z": "她的第一次尝试彻底失败了。",
+        "y": "-ul 结尾的 nul 变阴性双写 l 加 -e：nul → nulle。",
+        "g": "adj-suffix-families"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce film d'aventure, c'est un {bel} héros très courageux.",
+        "r": [
+          "beau"
+        ],
+        "z": "在这部冒险电影里，他是一位非常勇敢的英俊英雄。",
+        "y": "héros 以嘘音 h 开头，阻断连读，不用 bel，写作 un beau héros。",
+        "g": "adj-bel-nouvel-vieil"
+      },
+      {
+        "s": "Sa réponse est très [discrète], mais sa liste est complète.",
+        "x": [
+          [
+            "discrette",
+            "discret 属 -et → -ète 例外组，不双写 t，写作 discrète"
+          ],
+          [
+            "discret",
+            "réponse 为阴性单数名词，须配合阴性 discrète"
+          ],
+          [
+            "discrètes",
+            "sa réponse 为单数，不能加复数 -s"
+          ]
+        ],
+        "z": "她的回答非常谨慎低调，但清单很完整。",
+        "y": "complet、concret、discret、inquiet、secret 等 -et 形容词阴性不双写 t，改加重音写 -ète。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "k": "f",
+        "s": "Ma réponse est {complette}.",
+        "r": [
+          "complète"
+        ],
+        "z": "我的回答很完整。",
+        "y": "complet 属 -et → -ète 例外组，阴性写作 complète，不双写 t。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "s": "L'école [publique] du quartier organise une exposition demain.",
+        "x": [
+          [
+            "public",
+            "école 为阴性单数名词，public 变阴性写作 publique"
+          ],
+          [
+            "publice",
+            "public 的阴性形式是 publique，不能直接加 -e 写 publice"
+          ],
+          [
+            "publiques",
+            "l'école 为单数，不能加复数 -s"
+          ]
+        ],
+        "z": "街区的公立学校明天举办一场展览。",
+        "y": "-c 结尾不规则阴性：public → publique（另如 blanc → blanche、grec → grecque）。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "s": "Après cette [longue] marche, nous buvons une tisane douce.",
+        "x": [
+          [
+            "long",
+            "marche 为阴性单数名词，long 变阴性须写作 longue"
+          ],
+          [
+            "longe",
+            "long 变阴性须加 -ue（longue）以保留硬音 /ɡ/"
+          ],
+          [
+            "longues",
+            "cette marche 为单数，不能加复数 -s"
+          ]
+        ],
+        "z": "长途步行之后，我们喝了一杯清甜的花草茶。",
+        "y": "long → longue、doux → douce 属于高频不规则阴性。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "k": "f",
+        "s": "Elle porte une chemise {blance} aujourd'hui.",
+        "r": [
+          "blanche"
+        ],
+        "z": "她今天穿着一件白衬衫。",
+        "y": "blanc 的阴性是不规则的 blanche，不能直接加 -e。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "s": "Chaque dimanche, nous déjeunons chez ma [grand-mère].",
+        "x": [
+          [
+            "grande-mère",
+            "固化复合词 grand-mère 中 grand 不加阴性 -e，写作 grand-mère"
+          ],
+          [
+            "grands-mère",
+            "ma 指单数，且 grand-mère 单数不加 -s"
+          ],
+          [
+            "grandes-mère",
+            "grand-mère 中 grand 不加 -e，且此处为单数"
+          ]
+        ],
+        "z": "每个周日我们都在奶奶家吃午饭。",
+        "y": "固化复合词 une grand-mère 中 grand 不加 -e。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "k": "f",
+        "s": "Cette petite fille est très {maligne}, et l'eau de la source est fraîche.",
+        "r": [],
+        "z": "这个小女孩非常机灵，泉水也很清凉。",
+        "y": "malin → maligne、frais → fraîche 为不规则阴性形式，原句正确。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "k": "f",
+        "s": "C'est sa chanson {favorite}, et il a raconté une histoire rigolote.",
+        "r": [],
+        "z": "这是她最喜欢的歌，他还讲了一个风趣的故事。",
+        "y": "favori → favorite、rigolo → rigolote 为不规则阴性形式，原句正确。",
+        "g": "adj-et-c-irreg"
+      },
+      {
+        "k": "f",
+        "s": "Ces chantiers {navals} emploient des ingénieurs venus de toute l'Europe.",
+        "r": [],
+        "z": "这些造船厂雇佣了来自欧洲各地的工程师。",
+        "y": "naval 属于 -al 复数直接加 -s 的例外（banals、fatals、natals、navals），原句正确。",
+        "g": "adj-plural-al-eau"
+      },
+      {
+        "k": "f",
+        "s": "En hiver, des vents {glacials} soufflent sur le plateau.",
+        "r": [],
+        "z": "冬天高原上吹着刺骨的寒风。",
+        "y": "glacial、final、idéal 两种阳性复数（-als / -aux）均存在，原句正确。",
+        "g": "adj-plural-al-eau"
+      },
+      {
+        "k": "f",
+        "s": "Ce rapport évoque des problèmes {sociales}.",
+        "r": [
+          "sociaux"
+        ],
+        "z": "这份报告提及了一些社会问题。",
+        "y": "problème 是阳性名词，-al 结尾形容词 social 的阳性复数变为 sociaux。",
+        "g": "adj-plural-al-eau"
+      },
+      {
+        "k": "f",
+        "s": "Elle porte des chaussures {marrons}.",
+        "r": [
+          "marron"
+        ],
+        "z": "她穿着一双棕色鞋子。",
+        "y": "marron 源于名词（栗子），作颜色形容词时性数不变，不加 -s。",
+        "g": "adj-color-invar"
+      },
+      {
+        "s": "Pour la fête, elles portent des robes [roses] très légères.",
+        "x": [
+          [
+            "rose",
+            "rose 已视作普通颜色形容词，修饰阴性复数 robes 须加 -s 写 roses"
+          ],
+          [
+            "vert",
+            "robes 为阴性复数，普通颜色词不能用阳性单数 vert"
+          ],
+          [
+            "bleu",
+            "robes 为阴性复数，不能用阳性单数 bleu"
+          ]
+        ],
+        "z": "参加派对时，她们穿着非常轻盈的粉色裙子。",
+        "y": "rose、mauve、pourpre、écarlate、fauve 例外视作普通颜色形容词，须正常配合：des robes roses。",
+        "g": "adj-color-invar"
+      },
+      {
+        "s": "Il a acheté deux chemises [bleu marine] pour son travail.",
+        "x": [
+          [
+            "bleues marines",
+            "两个词组成的复合颜色 bleu marine 作为整体性数不变"
+          ],
+          [
+            "bleus marine",
+            "复合颜色整体不变，bleu 不能加 -s"
+          ],
+          [
+            "bleu marines",
+            "复合颜色两个词都不变形，marine 不能加 -s"
+          ]
+        ],
+        "z": "他为工作买了两件藏青色衬衫。",
+        "y": "两个词组成的复合颜色形容词（bleu marine、vert clair）作为整体不变。",
+        "g": "adj-color-invar"
+      },
+      {
+        "k": "f",
+        "s": "Elle a les yeux {verts clairs}.",
+        "r": [
+          "vert clair"
+        ],
+        "z": "她有一双浅绿色的眼睛。",
+        "y": "复合颜色形容词 vert clair 整体性数不变，两个词都不加 -s。",
+        "g": "adj-color-invar"
+      },
+      {
+        "k": "f",
+        "s": "Devant la mairie flottent des drapeaux {bleu et blanc}.",
+        "r": [],
+        "z": "市政厅前飘扬着蓝白双色旗帜。",
+        "y": "每面旗帜同时兼具蓝白两色时，并列颜色词保持不变（bleu et blanc），原句正确。",
+        "g": "adj-color-invar"
+      },
+      {
+        "s": "Le train arrive dans une [demi-heure].",
+        "x": [
+          [
+            "demie-heure",
+            "demi 放在名词前时不变形并用连字符连接，写 demi-heure"
+          ],
+          [
+            "demis-heure",
+            "前置 demi- 既不加 -e 也不加 -s"
+          ],
+          [
+            "demies-heure",
+            "前置 demi- 不随阴性或复数变形，始终写 demi-"
+          ]
+        ],
+        "z": "火车半小时后到达。",
+        "y": "demi 位于名词前时不变形并加连字符：une demi-heure。",
+        "g": "adj-demi-nu"
+      },
+      {
+        "s": "La réunion a duré deux heures et [demie].",
+        "x": [
+          [
+            "demies",
+            "后置 demie 表示「半个」小时，只随 heure 配阴性，不加复数 -s"
+          ],
+          [
+            "demi",
+            "heure 为阴性名词，后置须配合阴性写 demie"
+          ],
+          [
+            "demis",
+            "heure 为阴性且后置 demie 不加复数 -s"
+          ]
+        ],
+        "z": "会议持续了两个半小时。",
+        "y": "demi 放在名词后时只随名词配合阴阳性，不加复数 -s：deux heures et demie。",
+        "g": "adj-demi-nu"
+      },
+      {
+        "k": "f",
+        "s": "J'ai attendu deux heures et {demies}.",
+        "r": [
+          "demie"
+        ],
+        "z": "我等了两个半小时。",
+        "y": "后置的 demie 指「半个」小时，只配合阴性 heure，不加复数 -s。",
+        "g": "adj-demi-nu"
+      },
+      {
+        "k": "f",
+        "s": "Sur la plage, les enfants courent {nu-pieds} jusqu'à l'eau.",
+        "r": [],
+        "z": "在海滩上，孩子们光着脚跑向水边。",
+        "y": "nu 前置不变并加连字符（nu-pieds），后置才配合（pieds nus），原句正确。",
+        "g": "adj-demi-nu"
+      },
+      {
+        "s": "Ces fleurs du jardin sentent vraiment [bon].",
+        "x": [
+          [
+            "bonnes",
+            "bon 在此直接修饰动词 sentir 作副词，性数不变，不随 fleurs 配合"
+          ],
+          [
+            "bonne",
+            "作副词修饰动词时不变形，不加阴性 -e"
+          ],
+          [
+            "bons",
+            "作副词修饰动词时不变形，不加复数 -s"
+          ]
+        ],
+        "z": "花园里的这些花闻起来真香。",
+        "y": "sentir bon、coûter cher、parler fort 中形容词作副词修饰动词，性数不变。",
+        "g": "adj-as-adverb"
+      },
+      {
+        "s": "Ces valises sont [lourdes], même si ce sac ne pèse pas lourd.",
+        "x": [
+          [
+            "lourd",
+            "接在系动词 sont 后作表语须随阴性复数主语 ces valises 配合，写 lourdes"
+          ],
+          [
+            "lourde",
+            "主语 ces valises 为复数，表语须加复数 -s"
+          ],
+          [
+            "lourds",
+            "valise 为阴性名词，表语须用阴性复数 lourdes"
+          ]
+        ],
+        "z": "这些行李箱很重，尽管这个包不重。",
+        "y": "区分表语（sont lourdes 随主语配合）与副词用法（pèse lourd 修饰动词不变）。",
+        "g": "adj-as-adverb"
+      },
+      {
+        "k": "f",
+        "s": "Ces chaussures coûtent {chères}.",
+        "r": [
+          "cher"
+        ],
+        "z": "这双鞋很贵。",
+        "y": "coûter cher 中的 cher 修饰动词 coûter 作副词，性数不变。",
+        "g": "adj-as-adverb"
+      },
+      {
+        "s": "Après ce voyage, mes cousines sont très [bien] à Bordeaux.",
+        "x": [
+          [
+            "biennes",
+            "bien 是副词，作表语表示状态好时也不加阴性或复数词尾"
+          ],
+          [
+            "biens",
+            "bien 表示「舒适、状态好」时不加复数 -s"
+          ],
+          [
+            "bienne",
+            "bien 为副词，不随阴性变形"
+          ]
+        ],
+        "z": "这次旅行之后，我表姐妹在波尔多过得很自在。",
+        "y": "debout、ensemble、bien 词性是副词，作表语时也不变形。",
+        "g": "adj-invariable-words"
+      },
+      {
+        "k": "f",
+        "s": "Nous sommes restés {ensembles} toute la soirée.",
+        "r": [
+          "ensemble"
+        ],
+        "z": "整个晚上我们都待在一起。",
+        "y": "ensemble 是副词，不加复数 -s。",
+        "g": "adj-invariable-words"
+      },
+      {
+        "k": "f",
+        "s": "Les spectateurs sont restés {debouts} jusqu'à la fin.",
+        "r": [
+          "debout"
+        ],
+        "z": "观众们一直站到演出结束。",
+        "y": "debout 是副词，性数始终不变，不加 -s。",
+        "g": "adj-invariable-words"
+      },
+      {
+        "s": "Dans ce magasin, on trouve des vêtements [bon marché] de bonne qualité.",
+        "x": [
+          [
+            "bons marchés",
+            "形容词短语 bon marché 性数始终不变，不加复数 -s"
+          ],
+          [
+            "bons marché",
+            "bon marché 作为整体不变，bon 不加 -s"
+          ],
+          [
+            "bon marchés",
+            "bon marché 作为整体不变，marché 不加 -s"
+          ]
+        ],
+        "z": "在这家店里能买到物美价廉的衣服。",
+        "y": "形容词短语 bon marché 性数不变：des vêtements bon marché。",
+        "g": "adj-invariable-words"
+      },
+      {
+        "s": "Madame Dupont, vous êtes déjà [prête] pour l'entretien ?",
+        "x": [
+          [
+            "prêts",
+            "句首点明尊称对象为一位女士（Madame Dupont），表语用阴性单数 prête，不用复数"
+          ],
+          [
+            "prêtes",
+            "虽使用尊称 vous，但仅指一位女士，表语用单数 prête"
+          ],
+          [
+            "prêt",
+            "所指为女性，表语须加阴性词尾 -e 写 prête"
+          ]
+        ],
+        "z": "杜邦夫人，您已经准备好参加面试了吗？",
+        "y": "尊称 vous 的表语按实际所指人数与性别配合：一位女士用阴性单数 prête。",
+        "g": "adj-attribut-agree"
+      },
+      {
+        "s": "J'ai lu ses deux romans et je les trouve vraiment [intéressants].",
+        "x": [
+          [
+            "intéressant",
+            "宾语表语须随直接宾语 les（= ses deux romans，阳复）配合，加 -s 写 intéressants"
+          ],
+          [
+            "intéressante",
+            "roman 为阳性复数，不能配阴性单数 intéressante"
+          ],
+          [
+            "intéressantes",
+            "roman 为阳性名词，不能配阴性复数 intéressantes"
+          ]
+        ],
+        "z": "我读了他的两部小说，觉得非常有趣。",
+        "y": "trouver 后的宾语表语随直接宾语配合：les = ses deux romans（阳复）→ intéressants。",
+        "g": "adj-attribut-agree"
+      },
+      {
+        "k": "f",
+        "s": "Je trouve ces exercices très {difficile}.",
+        "r": [
+          "difficiles"
+        ],
+        "z": "我觉得这些练习非常难。",
+        "y": "宾语表语随直接宾语 ces exercices 配合，加 -s 写作 difficiles。",
+        "g": "adj-attribut-agree"
+      },
+      {
+        "s": "La musique classique, c'est vraiment [apaisant].",
+        "x": [
+          [
+            "apaisante",
+            "c'est 后形容词作中性概括评价，固定用阳性单数 apaisant，不随前面的 la musique 变阴性"
+          ],
+          [
+            "apaisants",
+            "c'est 后形容词用阳性单数，不加复数 -s"
+          ],
+          [
+            "apaisantes",
+            "c'est 后形容词固定用阳性单数 apaisant"
+          ]
+        ],
+        "z": "古典音乐真是令人平静。",
+        "y": "c'est 后接形容词作概括评价时用阳性单数：c'est apaisant。",
+        "g": "adj-attribut-agree"
+      },
+      {
+        "k": "f",
+        "s": "La mer, c'est {belle} en été.",
+        "r": [
+          "beau"
+        ],
+        "z": "夏天的大海真美。",
+        "y": "c'est 后的形容词作中性评价，须用阳性单数 beau。",
+        "g": "adj-attribut-agree"
+      },
+      {
+        "s": "Mes amis et moi, on est vraiment [contents] de ce voyage.",
+        "x": [
+          [
+            "contente",
+            "句首已点明所指是「我和朋友们」多人，不能用阴性单数 contente"
+          ],
+          [
+            "contentes",
+            "mes amis 为阳性复数，不能用阴性复数 contentes"
+          ]
+        ],
+        "z": "我和朋友们对这次旅行非常满意。",
+        "y": "on 指「我们」时，表语推荐按实际所指配合性数（contents）。",
+        "g": "adj-attribut-agree"
+      },
+      {
+        "k": "f",
+        "s": "Après cette promenade, cette petite fille a l'air très {contente}.",
+        "r": [],
+        "z": "散完步后，这个小女孩看起来非常开心。",
+        "y": "avoir l'air 后接形容词多随主语配合（contente），原句正确。",
+        "g": "adj-agree-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "Ni la pluie ni le vent ne semblent {assez forts} pour arrêter la course.",
+        "r": [],
+        "z": "无论是雨还是风，似乎都不足以让比赛停下来。",
+        "y": "ni … ni 并列主语含阳性名词 le vent 且语义合指两者，表语用阳性复数 forts，原句正确。",
+        "g": "adj-agree-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "Elle a posé les questions {les plus précises possible}.",
+        "r": [],
+        "z": "她提出了尽可能准确的问题。",
+        "y": "le / les plus … possible 结构中 possible 保持不变，原句正确。",
+        "g": "adj-agree-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce lycée, on enseigne les langues {française et anglaise}.",
+        "r": [],
+        "z": "这所高中教授法语和英语。",
+        "y": "两个形容词分别对应复数类别名词 les langues 中的每一种语言，各取单数，原句正确。",
+        "g": "adj-agree-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "En ouvrant le paquet, elle était {toute contente} et tout étonnée.",
+        "r": [],
+        "z": "打开包裹时，她开心极了，也十分惊讶。",
+        "y": "副词 tout 在辅音开头的阴性形容词前配合（toute contente），在元音开头词前不变（tout étonnée），原句正确。",
+        "g": "adj-agree-edge-cases"
+      },
+      {
+        "k": "f",
+        "s": "Malgré les obstacles, il gardait un {fol espoir} de réussir.",
+        "r": [],
+        "z": "尽管障碍重重，他依然抱着一线痴心的希望能够成功。",
+        "y": "书面语中 fou 在元音开头阳性单数名词前写作 fol（un fol espoir），原句正确。",
+        "g": "adj-fol-mol-literary"
+      },
+      {
+        "k": "f",
+        "s": "Le médecin a vite diagnostiqué une douleur {aiguë}.",
+        "r": [],
+        "z": "医生很快诊断出这是一阵剧痛。",
+        "y": "-gu 结尾形容词阴性加分音符写作 aiguë（1990 正字法 aigüe 亦对），原句正确。",
+        "g": "adj-fol-mol-literary"
+      },
+      {
+        "k": "f",
+        "s": "Nous avons rencontré des voisins très {sympas} et vu des films super.",
+        "r": [],
+        "z": "我们遇到了一些很友善的邻居，还看了几部很棒的电影。",
+        "y": "sympa 复数常加 -s（sympas），super 性数不变，原句正确。",
+        "g": "adj-chic-super-invar"
+      },
+      {
+        "k": "f",
+        "s": "Ce centre accompagne des enfants {sourds-muets} depuis vingt ans.",
+        "r": [],
+        "z": "这家中心二十年来一直在帮扶聋哑儿童。",
+        "y": "两个形容词并列构成的复合形容词 sourds-muets 两部分同时配合，原句正确。",
+        "g": "adj-compound-agree"
+      },
+      {
+        "k": "f",
+        "s": "Le sommet célèbre les relations {franco-allemandes} et les projets culturels communs.",
+        "r": [],
+        "z": "峰会赞扬了法德关系及共同的文化项目。",
+        "y": "带 -o 构词成分的复合形容词仅后半部分配合（franco-allemandes），原句正确。",
+        "g": "adj-compound-agree"
+      }
     ]
   }
 }

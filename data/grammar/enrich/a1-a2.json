@@ -1680,7 +1680,7 @@
     "adj-agree": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu 以及作副词不变的情形；细节层补充书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
+      "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu、作副词不变、debout / ensemble / bon marché 以及表语与宾语表语配合；细节层补充边缘配合情形、书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
       "motto": "先排不变再定性数；阴阳并列作阳复，元音阳单用 bel / nouvel / vieil",
       "decide": [
         "先排除不变情形：作副词修饰动词（parler fort、coûter cher）、名词来源颜色词（marron、orange、noisette、chocolat 等——注意 rose、mauve、pourpre、écarlate、fauve 仍须配合）、复合颜色（bleu marine）、前置 demi- / nu-，或 super → 不变形；其余 → 下一步",
@@ -1717,10 +1717,10 @@
           "tier": "core",
           "group": "规则配合与高频形态",
           "h": "规则阴性与复数配合",
-          "text": "一般情况下，形容词阴性在阳性单数后加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；以 -é 结尾的形容词变阴性同样要加 -e（fatigué → fatiguée）。阳性本来以不带重音的 -e 结尾时阴阳同形（rouge、jeune、facile、calme）；阳性以 -s、-x 结尾时阳性复数不变（gris、mauvais、heureux）。许多形容词加 -e 后词尾辅音会读出来：petit [pəti] → petite [pətit]，grand [ɡʁɑ̃] → grande [ɡʁɑ̃d]，gris → grise [ɡʁiz]。",
+          "text": "一般情况下，形容词阴性在阳性单数后加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；作表语时同样随主语配合（Elle est content{a:e}）；以 -é 结尾的形容词变阴性同样要加 -e（fatigué → fatiguée）。阳性本来以不带重音的 -e 结尾时阴阳同形（rouge、jeune、facile、calme）；阳性以 -s、-x 结尾时阳性复数不变（gris、mauvais、heureux）。注意 une personne 这类固定阴性名词即使指男性，修饰它的形容词也配阴性（une personne gentille）。许多形容词加 -e 后词尾辅音会读出来：petit [pəti] → petite [pətit]，grand [ɡʁɑ̃] → grande [ɡʁɑ̃d]，gris → grise [ɡʁiz]。",
           "formula": [
-            "规则变化：阴性 + {a:e}；复数 + {a:s}；阴性复数 + {a:es}（-é → -ée）",
-            "不带重音的 -e 结尾阴阳同形；-s / -x 结尾阳性复数不变"
+            "规则变化：阴性 + {a:e}；复数 + {a:s}；阴性复数 + {a:es}（-é → -ée）；表语随主语配合",
+            "不带重音的 -e 结尾阴阳同形；-s / -x 结尾阳性复数不变；une personne 恒配阴性"
           ],
           "ex": [
             [
@@ -1731,12 +1731,17 @@
             [
               "Elle est fatigu{a:ée} mais content{a:e}.",
               "她很累，但很开心。",
-              "-é 结尾变阴性须加 -e；content → contente"
+              "-é 结尾变阴性须加 -e；表语 contente 随主语 elle 配合"
             ],
             [
               "Ces nuages sont très gris, mais la soirée reste calme.",
               "这些云非常灰暗，但夜晚依然安静。",
               "gris 以 -s 结尾阳性复数不变；calme 以 -e 结尾阴阳同形"
+            ],
+            [
+              "Paul est une personne très gentill{a:e}.",
+              "保罗是个非常友善的人。",
+              "personne 语法上固定阴性，指男性也配阴性形容词"
             ]
           ]
         },
@@ -1745,9 +1750,9 @@
           "tier": "core",
           "group": "规则配合与高频形态",
           "h": "并列名词的性数配合",
-          "text": "形容词同时修饰多个并列名词时用复数：名词全为阴性时用阴性复数；只要并列名词中至少有一个阳性，形容词就用阳性复数。书面写作中通常把阳性名词放在更靠近形容词的位置（des chemises et des pantalons blancs），听感更自然。",
+          "text": "形容词同时修饰多个并列名词时用复数：名词全为阴性时用阴性复数；只要并列名词中至少有一个阳性，形容词就用阳性复数。书面写作中推荐把阳性名词放在更靠近形容词的位置（une jupe et un pull noirs），听感更自然，放阴性名词在旁也合语法。",
           "formula": [
-            "全为阴性并列 → 阴性复数；至少含一个阳性并列 → 阳性复数"
+            "全为阴性并列 → 阴性复数；至少含一个阳性并列 → 阳性复数（阳性名词靠近形容词更自然）"
           ],
           "ex": [
             [
@@ -1759,6 +1764,11 @@
               "Un garçon et une fille très gentil{a:s} travaillent ensemble.",
               "一个很乖的男孩和一个很乖的女孩一起学习。",
               "阴阳名词并列 → 阳性复数 gentils"
+            ],
+            [
+              "Elle achète une jupe et un pull noir{a:s}.",
+              "她买了一条裙子和一件黑色的毛衣。",
+              "阳性名词 pull 靠形容词更近，听感更自然"
             ]
           ]
         },
@@ -1767,9 +1777,9 @@
           "tier": "core",
           "group": "规则配合与高频形态",
           "h": "常见词尾族的阴性变化",
-          "text": "大批常用形容词按词尾成组变阴性：-eux → -{a:euse}（heureux → heureuse；特例 vieux → vieille）；-if → -{a:ive}（sportif → sportive）；-er → -{a:ère}（cher → chère、léger → légère）；-el / -eil / -en / -on 双写辅音加 -e（cruel → cruelle、pareil → pareille、ancien → ancienne、bon → bonne）；-eur 分三类：多数变 -{a:euse}（menteur → menteuse），许多 -teur 变 -{a:trice}（créateur → créatrice），而 -érieur 及 meilleur、majeur、mineur 直接加 -e（meilleure、supérieure、inférieure）。",
+          "text": "大批常用形容词按词尾成组变阴性：-eux → -{a:euse}（heureux → heureuse；特例 vieux → vieille）；-if → -{a:ive}（sportif → sportive）；-er → -{a:ère}（cher → chère、léger → légère）；-el / -eil / -en / -on 以及 -ul（nul → nulle）双写辅音加 -e（cruel → cruelle、pareil → pareille、ancien → ancienne、bon → bonne）；-eur 分三类：多数变 -{a:euse}（menteur → menteuse），许多 -teur 变 -{a:trice}（créateur → créatrice），而 -érieur 及 meilleur、majeur、mineur 直接加 -e（meilleure、supérieure、inférieure）。",
           "formula": [
-            "-eux → -{a:euse}；-if → -{a:ive}；-er → -{a:ère}；-el / -eil / -en / -on → 双写辅音 + e",
+            "-eux → -{a:euse}；-if → -{a:ive}；-er → -{a:ère}；-el / -eil / -en / -on / -ul → 双写辅音 + e",
             "-eur 三分：多数 -{a:euse}；许多 -teur → -{a:trice}；-érieur / meilleur / majeur / mineur → + e"
           ],
           "ex": [
@@ -1784,9 +1794,9 @@
               "-en → -enne；meilleur 直接加 -e"
             ],
             [
-              "Cette veste est très lég{a:ère}, et cette équipe est très créat{a:rice}.",
-              "这件外套非常轻便，而且这支团队很有创造力。",
-              "-er → -ère；-teur → -trice"
+              "Cette veste est très lég{a:ère}, cette équipe est créat{a:rice}, mais cette copie est nu{a:lle}.",
+              "这件外套很轻便，这支团队很有创造力，但这张答卷得零分。",
+              "-er → -ère；-teur → -trice；-ul → -ulle"
             ]
           ]
         },
@@ -1823,16 +1833,16 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "-et、-c 与高频不规则阴性",
-          "text": "-et 结尾的形容词多数双写 t 加 -e（muet → muette、net → nette），但 complet、incomplet、concret、discret、inquiet、secret 等常见词不双写，改加重音 -{a:ète}（complète、concrète、discrète、inquiète、secrète）。另有一批高频不规则阴性须整体记忆：blanc → blanche、franc → franche、sec → sèche、frais → fraîche、public → publique、grec → grecque、turc → turque、long → longue、doux → douce、faux → fausse、roux → rousse、gros → grosse、favori → favorite、beau → belle、nouveau → nouvelle。",
+          "text": "-et 结尾的形容词多数双写 t 加 -e（muet → muette、net → nette），但 complet、incomplet、concret、discret、inquiet、secret 等常见词不双写，改加重音 -{a:ète}（complète、concrète、discrète、inquiète、secrète）。另有一批高频不规则阴性须整体记忆：blanc → blanche、franc → franche、sec → sèche、public → publique、grec → grecque、turc → turque、long → longue、doux → douce、faux → fausse、gros → grosse、gentil → gentille、beau → belle、nouveau → nouvelle；固化复合词 une grand-mère 中 grand 不加 -e。另有几组低频不规则阴性如 frais → fraîche、malin → maligne、favori → favorite、rigolo → rigolote，读到能认即可。",
           "formula": [
-            "-et：多数 -{a:ette}（muette、nette）；complet / concret / discret / inquiet / secret 等 → -{a:ète}",
-            "-c / 高频不规则：blanche、sèche、fraîche、publique、grecque、longue、douce、fausse、grosse、favorite"
+            "-et：多数 -{a:ette}（muette、nette）；complet / concret / discret / inquiet / secret → -{a:ète}",
+            "-c / 高频不规则：blanche、sèche、publique、grecque、longue、douce、fausse、grosse、gentille；une grand-mère"
           ],
           "ex": [
             [
-              "Ma liste est compl{a:ète}, mais ma fille reste inqui{a:ète}.",
-              "我的清单很完整，但女儿依然很担心。",
-              "complet、inquiet → -ète，不双写 t"
+              "Ma liste est compl{a:ète}, mais ma grand-mère reste inqui{a:ète}.",
+              "我的清单很完整，但我祖母依然很担心。",
+              "complet、inquiet → -ète；grand-mère 中 grand 不加 -e"
             ],
             [
               "Cette rue publi{a:que} mène à une boulangerie qui sert une salade gre{a:cque}.",
@@ -1840,9 +1850,14 @@
               "public → publique；grec → grecque"
             ],
             [
-              "Cette eau est fra{a:îche} et cette robe est blan{a:che}.",
-              "这水很凉爽，这条裙子是白色的。",
-              "frais → fraîche；blanc → blanche"
+              "Cette longue histoire est dou{a:ce}, et cette robe est blan{a:che}.",
+              "这个长故事很温柔，这条裙子是白色的。",
+              "long → longue、doux → douce、blanc → blanche"
+            ],
+            [
+              "Cette eau est fra{a:îche}, sa sœur est mal{a:igne}, et c'est sa chanson favor{a:ite} et rigol{a:ote}.",
+              "这水很凉爽，她妹妹很机灵，这是她最喜欢的风趣歌曲。",
+              "fraîche、maligne、favorite、rigolote 读到能认"
             ]
           ]
         },
@@ -1851,7 +1866,7 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "-al 与 -eau 形容词的复数",
-          "text": "阳性复数中，多数 -al 形容词变为 -{a:aux}（national → nationaux、local → locaux、original → originaux），少数常用例外直接加 -s：banals、fatals、natals、navals；final、idéal、glacial 两种复数均存在（finals / finaux、idéals / idéaux、glacials / glaciaux）。-eau 结尾阳性复数加 -{a:x}（beau → beaux、nouveau → nouveaux）。至于阴性复数，可变形容词均由阴性单数规则加 -s（nationales、belles，详见「名词和形容词的复数」）。",
+          "text": "阳性复数中，多数 -al 形容词变为 -{a:aux}（national → nationaux、local → locaux、original → originaux），少数较低频例外直接加 -s（banals、fatals、natals、navals），而 final、idéal、glacial 两种复数并存（finals / finaux、idéals / idéaux、glacials / glaciaux），这两组细节读到能认即可。-eau 结尾阳性复数加 -{a:x}（beau → beaux、nouveau → nouveaux）。至于阴性复数，可变形容词均由阴性单数规则加 -s（nationales、belles，详见「名词和形容词的复数」）。",
           "formula": [
             "阳性复数：多数 -al → -{a:aux}（例外 banals / fatals / natals / navals；final / idéal / glacial 双复数）；-eau → -{a:eaux}",
             "可变形容词阴性复数：阴性单数 + {a:s}（nationales、belles）"
@@ -1874,7 +1889,7 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "颜色形容词：配合还是不变",
-          "text": "普通单字颜色形容词正常配合（des robes vertes、des yeux bleus、des fleurs blanches）。来自事物名称的颜色词通常性数不变：marron、orange、chocolat、noisette、kaki、crème、turquoise、cerise（des chaussures marron）；但 rose、mauve、pourpre、écarlate、fauve 已视作普通形容词，须正常配合（des robes roses）。两个词组成的复合颜色不变（des yeux vert clair、des chemises bleu marine）；两种颜色并列修饰每件兼具两色的物品时也不变（des drapeaux bleu et blanc）。",
+          "text": "普通单字颜色形容词正常配合（des robes vertes、des yeux bleus、des fleurs blanches）。来自事物名称的颜色词通常性数不变：marron、orange、chocolat、noisette、kaki、crème、turquoise、cerise（des chaussures marron）；但 rose、mauve、pourpre、écarlate、fauve 已视作普通形容词，须正常配合（des robes roses）。两个词组成的复合颜色不变（des yeux vert clair、des chemises bleu marine）。两种颜色并列时要看含义：每件兼具两色时不变（des drapeaux bleu et blanc），若是分别单色（一部分蓝旗、一部分白旗）则照常配合（des drapeaux bleus et blancs），这一细辨读到能认即可。",
           "formula": [
             "普通颜色词 + rose / mauve / pourpre / écarlate / fauve → 正常配合",
             "名词来源颜色词（marron、orange、chocolat…）/ 复合颜色（vert clair）/ 每件兼具两色 → 不变"
@@ -1902,7 +1917,7 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "demi 与 nu：前置不变、后置配合",
-          "text": "demi、nu 放在名词前时不变形，并用连字符连接：une demi-heure、nu-pieds、nu-tête。放在名词后时，demi 只随名词配合阴阳性、不加复数 -s（une heure et demie、deux heures et demie，因为它表示「半个」单位）；nu 放在名词后则正常性数配合（pieds nus、jambes nues）。mi-、semi- 同样前置不变加连字符（à mi-chemin）。",
+          "text": "demi 放在名词前时不变形并用连字符连接（une demi-heure）；放在名词后时，demi 只随名词配合阴阳性、不加复数 -s（une heure et demie、deux heures et demie，因为它表示「半个」单位）。同类构词里，nu 前置不变加连字符（nu-pieds、nu-tête）、后置正常性数配合（pieds nus、jambes nues），mi-、semi- 同样前置不变加连字符（à mi-chemin），这类延伸写法读到能认即可。",
           "formula": [
             "前置不变加连字符：une demi-heure、nu-pieds",
             "后置：deux heures et demi{a:e}（只配阴阳，不加 -s）；pieds n{a:us}（正常配合）"
@@ -1925,9 +1940,9 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "形容词作副词修饰动词时不变",
-          "text": "少数短形容词直接修饰动词、充当副词时性数不变，常见搭配有 parler fort / bas、coûter cher、sentir bon、travailler dur、voir clair、peser lourd。要注意区分作表语（修饰名词，须配合：Ces robes sont chères）与作副词（修饰动词，不变：Ces robes coûtent cher）。",
+          "text": "少数短形容词直接修饰动词、充当副词时性数不变，常见搭配有 parler fort / bas、coûter cher、sentir bon、travailler dur、chanter faux、voir clair、peser lourd。要注意区分作表语（修饰名词，须配合：Ces robes sont chères）与作副词（修饰动词，不变：Ces robes coûtent cher）。",
           "formula": [
-            "动词 + fort / bas / cher / bon / dur / clair / lourd（作副词）→ 性数不变"
+            "动词 + fort / bas / cher / bon / dur / faux / clair / lourd（作副词）→ 性数不变"
           ],
           "ex": [
             [
@@ -1943,11 +1958,90 @@
           ]
         },
         {
+          "id": "adj-invariable-words",
+          "tier": "advanced",
+          "group": "不规则变化与不变情形",
+          "h": "副词 debout、ensemble 与不变词组",
+          "text": "debout（站着）、ensemble（一起）和表示「状态好」的 bien（Elles sont bien ici）词性是副词，即使放在 être、rester 等系动词后作表语也不变形，不能加 -e 或 -s。此外，由名词构成的形容词短语 bon marché（便宜的）性数也始终不变（des vêtements bon marché）。",
+          "formula": [
+            "debout / ensemble / bien（作表语的副词）→ 始终不变，不加 -e / -s",
+            "bon marché（不变形容词短语）→ des vêtements bon marché"
+          ],
+          "ex": [
+            [
+              "Nous sommes restés ensemble, les spectateurs sont restés debout, et elles sont bien ici.",
+              "我们一直待在一起，观众们一直站着，她们在这里很自在。",
+              "ensemble、debout、bien 均为副词，不加 -s 或 -e"
+            ],
+            [
+              "Dans ce quartier, on trouve des vêtements bon marché et des repas bon marché.",
+              "在这个街区能买到便宜的衣服和实惠的餐食。",
+              "形容词短语 bon marché 性数不变"
+            ]
+          ]
+        },
+        {
+          "id": "adj-attribut-agree",
+          "tier": "advanced",
+          "group": "表语与特殊结构的配合",
+          "h": "表语与宾语表语的配合（vous、on、c'est）",
+          "text": "尊称 vous 的表语按实际所指人数的性数配合：只指一位女士或一位男士时用单数（Vous êtes prêt{a:e}, Madame ?），复指多位听话人时才用复数（Vous êtes prêt{a:s}, messieurs ?）。trouver、rendre、croire 等动词后的宾语表语随直接宾语配合（Je les trouve intéressant{a:s}）。c'est 后的形容词作中性概括评价，固定用阳性单数（La mer, c'est {a:beau}）。泛指代词 on 在口语中指代「我们」时推荐按实际所指配合性数（On est prêt{a:s}），表示一般泛指时则用阳性单数（阳性单数也合语法）。",
+          "formula": [
+            "尊称 vous：单指一人用单数（Vous êtes prêt{a:e}, Madame ?）；宾语表语随直宾（Je les trouve intéressant{a:s}）",
+            "c'est + 阳性单数（La mer, c'est {a:beau}）；on 指「我们」推荐按所指配合（On est prêt{a:s}），泛指用阳性单数"
+          ],
+          "ex": [
+            [
+              "Vous êtes prêt{a:e}, Madame ? Et vous, les enfants, vous êtes prêt{a:s} ?",
+              "夫人，您准备好了吗？孩子们，你们准备好了吗？",
+              "vous 单指一位女士用阴性单数，复指多人用复数"
+            ],
+            [
+              "J'ai essayé ces exercices et je les trouve très intéressant{a:s}.",
+              "我试做了这些练习，觉得它们很有意思。",
+              "宾语表语随直接宾语 les（ces exercices，阳复）配合"
+            ],
+            [
+              "La mer, c'est {a:beau} en été, et mes amis et moi, on est déjà prêt{a:s}.",
+              "夏天的大海真美，我和朋友们已经准备好了。",
+              "c'est 后用阳性单数 beau；on 指「我们」推荐按所指配复数 prêts"
+            ]
+          ]
+        },
+        {
+          "id": "adj-agree-edge-cases",
+          "tier": "detail",
+          "group": "表语与特殊结构的配合",
+          "h": "配合的边缘情形（avoir l'air、tout 等）",
+          "text": "五类较细的配合现象读到能认即可：avoir l'air + 形容词在现代法语中多直接随主语配合（Elle a l'air contente）；ou / ni 连接的并列名词按语义选择单数或复数配合；des plus + 形容词通常用复数（des plus intéressants），而 le plus … possible 中的 possible 不变；并列单数修饰同一复数类别名词时各取单数（les langues française et anglaise）；副词 tout 虽一般不变，但在辅音或嘘音 h 开头的阴性形容词前仍配合阴阳性与单复数（toute petite、toutes contentes），遇元音或哑音 h 开头则保持不变（tout étonnée）。",
+          "formula": [
+            "avoir l'air 多随主语；ou / ni 按语义；des plus + 复数 / le plus … possible 不变",
+            "les langues française et anglaise 各取单数；副词 tout：toute petite ↔ tout étonnée"
+          ],
+          "ex": [
+            [
+              "Elle a l'air content{a:e}, mais ni la pluie ni le vent ne semblent trop fort{a:s}.",
+              "她看起来很开心，但雨和风似乎都不算太猛。",
+              "avoir l'air 多随主语配合；ou / ni 按意义配合，读到能认"
+            ],
+            [
+              "Elle étudie les langues français{a:e} et anglais{a:e}, le plus sérieusement possible, dans des cours des plus stimulant{a:s}.",
+              "她尽可能认真地学习法语和英语，课程非常富有启发。",
+              "各取单数；possible 不变；des plus 后用复数"
+            ],
+            [
+              "Elle était tout{a:e} petite quand elle est arrivée, et tout étonnée devant la mer.",
+              "她来的时候还很小，面对大海惊叹不已。",
+              "副词 tout 在辅音开头阴性词前配合 toute，元音前不变 tout"
+            ]
+          ]
+        },
+        {
           "id": "adj-fol-mol-literary",
           "tier": "detail",
           "group": "书面形态、不变词与复合形容词",
           "h": "书面语 fol / mol 与 -gu 的分音符",
-          "text": "fou 和 mou 在元音或哑音 h 开头的阳性单数名词前有书面特殊形式 {a:fol}、{a:mol}（un fol espoir、un mol oreiller；阴性为 folle、molle）。以 -gu 结尾的形容词（aigu、ambigu、contigu）变阴性时须加分音符以保留 [y] 的读音：传统拼法将分音符加在 e 上（aiguë、ambiguë），1990 年正字法改加在 u 上（aigüe、ambigüe），两种拼写均被接受。",
+          "text": "这两组书面形态与正字法细节读到能认即可：fou 和 mou 在元音或哑音 h 开头的阳性单数名词前有书面特殊形式 {a:fol}、{a:mol}（un fol espoir、un mol oreiller；阴性为 folle、molle）。以 -gu 结尾的形容词（aigu、ambigu、contigu）变阴性时须加分音符以保留 [y] 的读音：传统拼法将分音符加在 e 上（aiguë、ambiguë），1990 年正字法改加在 u 上（aigüe、ambigüe），两种拼写均被接受。",
           "formula": [
             "书面元音阳单前：fou → {a:fol}、mou → {a:mol}",
             "-gu 阴性：传统 aiguë / ambiguë = 1990 正字法 aigüe / ambigüe"
@@ -1970,7 +2064,7 @@
           "tier": "detail",
           "group": "书面形态、不变词与复合形容词",
           "h": "chic、super、cool 等不变或部分不变形容词",
-          "text": "口语与日常高频外来或缩略形容词中，super、sympa、cool、snob、sexy 等通常不随阴性变词尾；super 通常性数均不变（des idées super、des films super），chic 阴性不变、复数一般加 -s（une robe chic、des robes chics），sympa 日常书面与口语复数常加 -s（des amis sympas）。",
+          "text": "口语与日常高频外来或缩略形容词的配合习惯读到能认即可：super、sympa、cool、snob、sexy 等通常不随阴性变词尾；super 通常性数均不变（des idées super、des films super），chic 阴性不变、复数一般加 -s（une robe chic、des robes chics），sympa 日常书面与口语复数常加 -s（des amis sympas）。",
           "formula": [
             "super（通常性数不变）；chic → 阴性不变、复数 chic{a:s}；sympa → 阴性不变、复数 sympa{a:s}"
           ],
@@ -1992,7 +2086,7 @@
           "tier": "detail",
           "group": "书面形态、不变词与复合形容词",
           "h": "复合形容词的配合规律",
-          "text": "由两个形容词并列构成、共同修饰名词的复合形容词，两部分通常同时配合（des enfants sourds-muets）。若第一部分作副词用（une fillette nouveau-née 中 nouveau 意为「刚刚」）、或为介词及带 -o / -i 的构词成分（franco-、socio-、tragi-），第一部分不变，仅第二部分配合（des relations franco-allemandes、une pièce tragi-comique、les avant-dernières pages）。",
+          "text": "复合形容词的配合规律在书面阅读中读到能认即可：由两个形容词并列构成、共同修饰名词的复合形容词，两部分通常同时配合（des enfants sourds-muets）。若第一部分作副词用（une fillette nouveau-née 中 nouveau 意为「刚刚」）、或为介词及带 -o / -i 的构词成分（franco-、socio-、tragi-），第一部分不变，仅第二部分配合（des relations franco-allemandes、une pièce tragi-comique、les avant-dernières pages）。",
           "formula": [
             "形容词 + 形容词：两部分均配合（sourd{a:s}-muet{a:s}）",
             "副词 / -o / -i 构词成分 + 形容词：仅第二部分配合（franco-allemand{a:es}、nouveau-né{a:e}）"
@@ -2225,6 +2319,54 @@
           "right": "J'ai attendu deux heures et demi{a:e}.",
           "why": "以为 deux heures 是复数，demie 也要加 -s。后置的 demie 只随 heure 变阴性，不加复数 -s（指「半个」小时）。",
           "tag": "adj-demi-nu"
+        },
+        {
+          "wrong": "Ma voisine est très content de son voyage.",
+          "right": "Ma voisine est très content{a:e} de son voyage.",
+          "why": "漏掉了表语形容词的阴性配合。主语 ma voisine 是阴性单数，表语须随主语加 -e 写作 contente。",
+          "tag": "adj-regular"
+        },
+        {
+          "wrong": "Elle porte une chemise blance aujourd'hui.",
+          "right": "Elle porte une chemise blan{a:che} aujourd'hui.",
+          "why": "直接按规则在 blanc 后加 -e。-c 结尾的 blanc、franc 阴性变为 -che（blanche、franche）。",
+          "tag": "adj-et-c-irreg"
+        },
+        {
+          "wrong": "Ce rapport évoque des problèmes sociales.",
+          "right": "Ce rapport évoque des problèmes soci{a:aux}.",
+          "why": "误以为 problème 是阴性而配了阴性复数 sociales。problème 为阳性名词，-al 结尾的 social 阳性复数变 sociaux。",
+          "tag": "adj-plural-al-eau"
+        },
+        {
+          "wrong": "Ces chaussures coûtent chères.",
+          "right": "Ces chaussures coûtent cher.",
+          "why": "把修饰动词的 cher 当成了表语去配合 chaussures。coûter cher 中的 cher 作副词修饰动词，性数不变。",
+          "tag": "adj-as-adverb"
+        },
+        {
+          "wrong": "Nous sommes restés ensembles toute la soirée.",
+          "right": "Nous sommes restés ensemble toute la soirée.",
+          "why": "看到复数主语 nous 就给 ensemble 加了 -s。ensemble 是副词，不随主语性数变化。",
+          "tag": "adj-invariable-words"
+        },
+        {
+          "wrong": "Les spectateurs sont restés debouts jusqu'à la fin.",
+          "right": "Les spectateurs sont restés debout jusqu'à la fin.",
+          "why": "把 debout 当成普通形容词加了复数 -s。debout 是副词，性数始终不变。",
+          "tag": "adj-invariable-words"
+        },
+        {
+          "wrong": "Je trouve ces exercices très difficile.",
+          "right": "Je trouve ces exercices très difficile{a:s}.",
+          "why": "漏掉了宾语表语的复数配合。trouver 后的宾语表语须随直接宾语 ces exercices 配合，加 -s 写作 difficiles。",
+          "tag": "adj-attribut-agree"
+        },
+        {
+          "wrong": "La mer, c'est belle en été.",
+          "right": "La mer, c'est {a:beau} en été.",
+          "why": "顺着前面的阴性名词 la mer 配了阴性 belle。c'est 后的形容词作中性概括评价，须用阳性单数 beau。",
+          "tag": "adj-attribut-agree"
         }
       ],
       "pairs": [
@@ -2336,7 +2478,58 @@
         { "match": "Tous les élèves ont réussi leur examen sans exception.", "drop": true },
         { "match": "Ne sois pas trouillard, saute dans l'eau!", "drop": true },
         { "match": "Son mari, au contraire, est mal habillé, négligé et mal coiffé.", "g": "adj-regular" },
-        { "match": "Son visage épanoui rayonnait de pure joie.", "g": "adj-regular", "tier": "detail" }
+        { "match": "Son visage épanoui rayonnait de pure joie.", "g": "adj-regular", "tier": "detail" },
+        { "match": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère.", "g": "adj-regular" },
+        { "match": "Ma voisine est très content de son voyage.", "g": "adj-regular" },
+        { "match": "Julien est vraiment une personne très gentille.", "g": "adj-regular" },
+        { "match": "Pour la cérémonie, elle a choisi une jupe et un pull noirs.", "g": "adj-mixed-gender" },
+        { "match": "Pour ce poste, on recherche une candidate très créatrice et organisée.", "g": "adj-suffix-families" },
+        { "match": "C'est une femme très heureux dans son métier.", "g": "adj-suffix-families" },
+        { "match": "Sa première tentative a été complètement nulle.", "g": "adj-suffix-families" },
+        { "match": "Dans ce film d'aventure, c'est un bel héros très courageux.", "g": "adj-bel-nouvel-vieil" },
+        { "match": "Sa réponse est très discrète, mais sa liste est complète.", "g": "adj-et-c-irreg" },
+        { "match": "Ma réponse est complette.", "g": "adj-et-c-irreg" },
+        { "match": "L'école publique du quartier organise une exposition demain.", "g": "adj-et-c-irreg" },
+        { "match": "Après cette longue marche, nous buvons une tisane douce.", "g": "adj-et-c-irreg" },
+        { "match": "Elle porte une chemise blance aujourd'hui.", "g": "adj-et-c-irreg" },
+        { "match": "Chaque dimanche, nous déjeunons chez ma grand-mère.", "g": "adj-et-c-irreg" },
+        { "match": "Cette petite fille est très maligne, et l'eau de la source est fraîche.", "g": "adj-et-c-irreg", "tier": "detail" },
+        { "match": "C'est sa chanson favorite, et il a raconté une histoire rigolote.", "g": "adj-et-c-irreg", "tier": "detail" },
+        { "match": "Ces chantiers navals emploient des ingénieurs venus de toute l'Europe.", "g": "adj-plural-al-eau", "tier": "detail" },
+        { "match": "En hiver, des vents glacials soufflent sur le plateau.", "g": "adj-plural-al-eau", "tier": "detail" },
+        { "match": "Ce rapport évoque des problèmes sociales.", "g": "adj-plural-al-eau" },
+        { "match": "Elle porte des chaussures marrons.", "g": "adj-color-invar" },
+        { "match": "Pour la fête, elles portent des robes roses très légères.", "g": "adj-color-invar" },
+        { "match": "Il a acheté deux chemises bleu marine pour son travail.", "g": "adj-color-invar" },
+        { "match": "Elle a les yeux verts clairs.", "g": "adj-color-invar" },
+        { "match": "Devant la mairie flottent des drapeaux bleu et blanc.", "g": "adj-color-invar", "tier": "detail" },
+        { "match": "Le train arrive dans une demi-heure.", "g": "adj-demi-nu" },
+        { "match": "La réunion a duré deux heures et demie.", "g": "adj-demi-nu" },
+        { "match": "J'ai attendu deux heures et demies.", "g": "adj-demi-nu" },
+        { "match": "Sur la plage, les enfants courent nu-pieds jusqu'à l'eau.", "g": "adj-demi-nu", "tier": "detail" },
+        { "match": "Ces fleurs du jardin sentent vraiment bon.", "g": "adj-as-adverb" },
+        { "match": "Ces valises sont lourdes, même si ce sac ne pèse pas lourd.", "g": "adj-as-adverb" },
+        { "match": "Ces chaussures coûtent chères.", "g": "adj-as-adverb" },
+        { "match": "Après ce voyage, mes cousines sont très bien à Bordeaux.", "g": "adj-invariable-words" },
+        { "match": "Nous sommes restés ensembles toute la soirée.", "g": "adj-invariable-words" },
+        { "match": "Les spectateurs sont restés debouts jusqu'à la fin.", "g": "adj-invariable-words" },
+        { "match": "Dans ce magasin, on trouve des vêtements bon marché de bonne qualité.", "g": "adj-invariable-words" },
+        { "match": "Madame Dupont, vous êtes déjà prête pour l'entretien ?", "g": "adj-attribut-agree" },
+        { "match": "J'ai lu ses deux romans et je les trouve vraiment intéressants.", "g": "adj-attribut-agree" },
+        { "match": "Je trouve ces exercices très difficile.", "g": "adj-attribut-agree" },
+        { "match": "La musique classique, c'est vraiment apaisant.", "g": "adj-attribut-agree" },
+        { "match": "La mer, c'est belle en été.", "g": "adj-attribut-agree" },
+        { "match": "Mes amis et moi, on est vraiment contents de ce voyage.", "g": "adj-attribut-agree" },
+        { "match": "Après cette promenade, cette petite fille a l'air très contente.", "g": "adj-agree-edge-cases" },
+        { "match": "Ni la pluie ni le vent ne semblent assez forts pour arrêter la course.", "g": "adj-agree-edge-cases" },
+        { "match": "Elle a posé les questions les plus précises possible.", "g": "adj-agree-edge-cases" },
+        { "match": "Dans ce lycée, on enseigne les langues française et anglaise.", "g": "adj-agree-edge-cases" },
+        { "match": "En ouvrant le paquet, elle était toute contente et tout étonnée.", "g": "adj-agree-edge-cases" },
+        { "match": "Malgré les obstacles, il gardait un fol espoir de réussir.", "g": "adj-fol-mol-literary" },
+        { "match": "Le médecin a vite diagnostiqué une douleur aiguë.", "g": "adj-fol-mol-literary" },
+        { "match": "Nous avons rencontré des voisins très sympas et vu des films super.", "g": "adj-chic-super-invar" },
+        { "match": "Ce centre accompagne des enfants sourds-muets depuis vingt ans.", "g": "adj-compound-agree" },
+        { "match": "Le sommet célèbre les relations franco-allemandes et les projets culturels communs.", "g": "adj-compound-agree" }
       ]
     },
     "present": {

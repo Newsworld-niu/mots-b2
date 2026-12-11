@@ -6472,4 +6472,14 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Sa mère est vendeur dans cette librairie.", "Sa mère est {a:vendeuse} dans cette librairie.", "person-noun-feminine"],
     ["Paul est un personne très sérieux.", "Paul est {a:une} personne très sérieus{a:e}.", "epicene-fixed-gender"],
   ]);
+  assert.deepEqual(pointOf("adj-agree").pitfalls!.slice(7).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Ma voisine est très content de son voyage.", "Ma voisine est très content{a:e} de son voyage.", "adj-regular"],
+    ["Elle porte une chemise blance aujourd'hui.", "Elle porte une chemise blan{a:che} aujourd'hui.", "adj-et-c-irreg"],
+    ["Ce rapport évoque des problèmes sociales.", "Ce rapport évoque des problèmes soci{a:aux}.", "adj-plural-al-eau"],
+    ["Ces chaussures coûtent chères.", "Ces chaussures coûtent cher.", "adj-as-adverb"],
+    ["Nous sommes restés ensembles toute la soirée.", "Nous sommes restés ensemble toute la soirée.", "adj-invariable-words"],
+    ["Les spectateurs sont restés debouts jusqu'à la fin.", "Les spectateurs sont restés debout jusqu'à la fin.", "adj-invariable-words"],
+    ["Je trouve ces exercices très difficile.", "Je trouve ces exercices très difficile{a:s}.", "adj-attribut-agree"],
+    ["La mer, c'est belle en été.", "La mer, c'est {a:beau} en été.", "adj-attribut-agree"],
+  ]);
 });
