@@ -1521,11 +1521,11 @@
       },
       {
         "k": "c",
-        "s": "Hier matin, j'ai ouvert la fenêtre puis j'[ai préparé] mon café.",
+        "s": "Hier matin, j'ai ouvert la fenêtre puis [j'ai préparé] mon café.",
         "x": [
-          ["avais préparé", "愈过去时表示更早完成，与 puis 引出的后续动作方向相反"],
-          ["préparais", "未完成过去时表背景或持续，这里是有界限的连续动作"],
-          ["préparerai", "将来时与 Hier matin 冲突"]
+          ["j'avais préparé", "愈过去时表示更早完成，与 puis 引出的后续动作方向相反"],
+          ["je préparais", "未完成过去时表背景或持续，这里是有界限的连续动作"],
+          ["je préparerai", "将来时与 Hier matin 冲突"]
         ],
         "h": "按时间先后依次叙述两件事（préparer）",
         "z": "昨天早上，我打开窗户，接着泡了咖啡。",
@@ -1556,11 +1556,11 @@
       },
       {
         "k": "c",
-        "s": "Quand le conférencier est entré, le public s'[est levé] aussitôt pour l'applaudir.",
+        "s": "Quand le conférencier est entré, le public [s'est levé] aussitôt pour l'applaudir.",
         "x": [
-          ["était levé", "愈过去时会变成「演讲者进来前观众早已站着」，与 aussitôt 矛盾"],
-          ["levait", "未完成过去时不表达紧接完成的瞬间动作，且漏了自反代词的正确配位"],
-          ["lèvera", "将来时与过去从句 est entré 冲突"]
+          ["s'était levé", "愈过去时会变成「演讲者进来前观众早已站着」，与 aussitôt 矛盾"],
+          ["se levait", "未完成过去时表背景或持续，不表达紧接着完成的一次性动作"],
+          ["se lèvera", "将来时与过去从句 est entré 冲突"]
         ],
         "h": "先进入，紧接着起立（se lever）",
         "z": "演讲者一走进来，观众立刻起身鼓掌。",
@@ -1629,7 +1629,7 @@
         "s": "Avant l'orage, Lucas [avait rentré] tous les vélos dans le garage.",
         "x": [
           ["était rentré", "带直接宾语的 rentrer 改用 avoir 作助动词，不用 être"],
-          ["a rentré", "复合过去时；Avant l'orage 标明先于过去暴风雨完成，用愈过去时"],
+          ["avait rentrer", "助动词后要用过去分词 rentré，不用不定式"],
           ["avait rentrés", "直接宾语 tous les vélos 在动词之后，用 avoir 时过去分词不配合"]
         ],
         "h": "rentrer（带直接宾语 tous les vélos）",
@@ -1655,15 +1655,15 @@
       },
       {
         "k": "c",
-        "s": "Avant la réunion, les deux directrices s'[étaient téléphoné] pour accorder leurs positions.",
+        "s": "Avant la réunion, les deux directrices [s'étaient téléphoné] pour accorder leurs positions.",
         "x": [
-          ["étaient téléphonées", "se 在此是间接宾语（téléphoner à qqn），不与主语配合"],
-          ["avaient téléphoné", "代词式动词用 être 作助动词，不用 avoir"],
-          ["sont téléphoné", "复合过去时；Avant la réunion 标明早于过去会议，用愈过去时"]
+          ["s'étaient téléphonées", "se 是间接宾语，过去分词不配合"],
+          ["s'avaient téléphoné", "代词式动词用 être 作助动词"],
+          ["se sont téléphonées", "se 是间接宾语，过去分词不配合；而且这是复合过去时，题目要求愈过去时"]
         ],
         "h": "se téléphoner（愈过去时）",
         "z": "开会前，两位女主任已经通过电话协调好立场。",
-        "y": "se téléphoner 用 être，但 téléphoner à qqn 中 se 为间接宾语，过去分词不配合 → étaient téléphoné。",
+        "y": "se téléphoner 用 être，但 téléphoner à qqn 中 se 为间接宾语，过去分词不配合 → s'étaient téléphoné。",
         "g": "pqp-etre-pronom"
       },
       {
@@ -1850,11 +1850,11 @@
       },
       {
         "k": "c",
-        "s": "Cette lettre, je [l'avais déjà lue] avant la réunion.",
+        "s": "Cette lettre, [je l'avais déjà lue] avant la réunion.",
         "x": [
-          ["avais déjà la lue", "宾语代词必须放在助动词之前，不能放在过去分词前"],
-          ["avais la déjà lue", "宾语代词应位于助动词 avais 之前，而不是后面"],
-          ["l'avais déjà lu", "前置直宾 l' 指代阴性单数 cette lettre，过去分词要配合写 lue"]
+          ["j'avais déjà la lue", "宾语代词必须放在助动词之前，不能放在过去分词前"],
+          ["j'avais la déjà lue", "宾语代词应位于助动词 avais 之前，而不是后面"],
+          ["je l'avais déjà lu", "前置直宾 l' 指代阴性单数 cette lettre，过去分词要配合写 lue"]
         ],
         "h": "lire（直宾代词 l' + déjà，愈过去时）",
         "z": "这封信，我在开会前就已经读过了。",
@@ -1957,11 +1957,11 @@
       },
       {
         "k": "c",
-        "s": "Elle a souri comme si rien ne s'[était passé] la veille.",
+        "s": "Elle a souri comme si rien ne [s'était passé] la veille.",
         "x": [
-          ["est passé", "comme si 引导比拟假设时不用复合过去时"],
-          ["serait passé", "comme si 后面不用条件式"],
-          ["passait", "未完成过去时表示与主句同时，不合 la veille 的先时关系"]
+          ["s'est passé", "comme si 引导比拟假设时不用复合过去时"],
+          ["se serait passé", "comme si 后面不用条件式"],
+          ["se passait", "未完成过去时表示与主句同时，不合 la veille 的先时关系"]
         ],
         "h": "se passer（仿佛前一天什么也没发生）",
         "z": "她笑了笑，仿佛前一天什么也没发生过。",
@@ -2030,11 +2030,11 @@
       },
       {
         "k": "c",
-        "s": "Bonjour madame, j'[étais venu] vous déposer les documents convenus.",
+        "s": "Bonjour madame, [j'étais venu] vous déposer les documents convenus.",
         "x": [
-          ["avais venu", "venir 是 être 动词，不能用 avoir 作助动词"],
-          ["viendrai", "简单将来时指以后再来，与当面递交文件的委婉来意不符"],
-          ["serai venu", "先将来时指向将来完成，不用于当面委婉说明来意"]
+          ["j'avais venu", "venir 用 être 作助动词"],
+          ["j'étais venir", "助动词后要用过去分词 venu"],
+          ["je suis venir", "助动词后要用过去分词，而且这不是愈过去时"]
         ],
         "h": "venir（愈过去时委婉说明来意）",
         "z": "女士您好，我是来给您送约定好的文件的。",
@@ -2113,15 +2113,15 @@
       },
       {
         "k": "c",
-        "s": "Dans « en faisant », les lettres « ai » se prononcent [comme le « e » de « faisons »].",
+        "s": "Dans « en faisant », les lettres « ai » se prononcent [comme le « e » de « le »].",
         "x": [
           ["comme le « ai » de « faire »", "faisant 虽拼作 ai，但不按 faire 的 [ɛ] 发音"],
           ["comme le « a » de « chat »", "faisant 里的 ai 不发 [a]"],
-          ["comme le « é » de « parler »", "faisant 里的 ai 不发 [e]，而是发 [ə]"]
+          ["comme le « er » de « parler »", "faisant 里的 ai 不发 [e]，而是发 [ə]"]
         ],
         "h": "辨认 en faisant 中 ai 的标准读音",
-        "z": "在 en faisant 中，字母 ai 的读音和 faisons 里的 e 一样（读 [ə]）。",
-        "y": "faisant 与 nous faisons 一样，词干里的 ai 读作央元音 [ə]（整词读 [fəzɑ̃]）。",
+        "z": "在 en faisant 中，字母 ai 的读音和 le 里的 e 一样（读 [ə]）。",
+        "y": "faisant 与 nous faisons 一样，ai 读作 [ə]（整词读 [fəzɑ̃]）。",
         "g": "ger-formation"
       },
       {
@@ -2338,7 +2338,7 @@
           ["en naviguants", "副动词不随复数主语加 -s"]
         ],
         "h": "辨认 -guer 动词的现在分词拼写（naviguer）",
-        "z": "水手们贴着海岸航行，绕过了这座岛。",
+        "z": "水手们贴着海岸，沿着这座岛航行。",
         "y": "-guer 动词的现在分词保留 gu（与 nous naviguons 一致），写作 en naviguant（派生形容词才写 navigant）。",
         "g": "ger-cer-spell"
       },

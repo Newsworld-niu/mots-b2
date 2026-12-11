@@ -4183,7 +4183,7 @@
         { "match": "Il a appris l'anglais en regarder des films.", "g": "ger-formation" },
         { "match": "Elles sont rentrées en chantants.", "g": "ger-formation" },
         { "match": "Il s'est brûlé en boivant son thé.", "g": "ger-formation" },
-        { "match": "Dans « en faisant », les lettres « ai » se prononcent comme le « e » de « faisons ».", "g": "ger-formation" },
+        { "match": "Dans « en faisant », les lettres « ai » se prononcent comme le « e » de « le ».", "g": "ger-formation" },
         { "match": "Il prépare son exposé en lisant et en résumant plusieurs articles.", "g": "ger-formation" },
         { "match": "Elle se détend en marchant et en respirant lentement.", "g": "ger-formation" },
         { "match": "Les félicitations pleuvant de toutes parts, la lauréate a souri.", "g": "ger-irreg-three" },
