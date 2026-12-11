@@ -225,8 +225,8 @@ const LOCKED_WRONG = [
   "lieu r3 *dedans la boîte",
   "lieu r4 *devant de",
   "lieu r10 *à travers de",
-  "modaux r12 *Peux-je",
-  "modaux r13 *je suis failli",
+  "modaux r4 *je suis failli",
+  "modaux r10 *Peux-je",
   // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r7 sp-passive, r8 sp-same-subject-inf; participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
   "cond-passe r0 *serait été",
   "cond-passe r1 *Si j'aurais su",

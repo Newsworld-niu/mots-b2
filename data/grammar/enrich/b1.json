@@ -14376,14 +14376,24 @@
     "modaux": {
       "format": "tiered",
       "category": "tense",
-      "intro": "法语用情态动词（{v:devoir}、{v:pouvoir}、{v:savoir}）表达义务、推测、建议、本领与许可，并用五个半助动词短语精准标出动作的阶段：刚刚做完、正在进行、马上就要、将要以及差一点发生。先掌握核心层：devoir 现在时与条件式、pouvoir 与 savoir、「不许」与「不必」和五大动作阶段；进阶层展开 a dû 的两义、il se peut que、许可 / 能力短语的介词以及 venir de / être en train de 的使用限制；细节层补充 devait 原计划、dû 长音符正字法、Puis-je 与 faillir 的时态细节。",
+      "intro": "法语用情态动词（{v:devoir}、{v:pouvoir}、{v:savoir}、{v:vouloir}）表达义务、推测、建议、本领与许可，并用动作阶段短语精准标出动作的阶段。先掌握核心层：devoir 现在时与条件式、pouvoir 与 savoir、「不许」与「不必」和五大动作阶段；进阶层展开 a dû、devait、pouvoir 条件式与过去时、il se peut que、Puis-je、许可与能力短语、阶段短语语序限制及 se mettre à / finir par；细节层补充 dû 长音符回指与 faillir 的时态细节。",
+      "related": [
+        "mots-confondus",
+        "cond-passe",
+        "temps-expr",
+        "verbes-prep",
+        "impersonnel",
+        "cond-incertain",
+        "registre-inversion",
+        "subj-indicatif"
+      ],
       "motto": "devoir 兼义务推测，savoir 靠学；il ne faut pas 是不许；刚正将差用短语，时态看首动",
       "decide": [
         "先分清这句话要表达「动作的阶段」还是「义务、推测、能力或许可」？ → 动作阶段看时间点：刚刚用 venir de（通常不与 il y a + 具体时间等具体过去时间点连用）、正在用 être en train de（通常不用于 être、aimer、savoir 等持续状态或感情动词）、马上要用 être sur le point de、将要用 aller + 不定式、差一点用 avoir failli + 不定式（助动词用 avoir），时态由第一个动词体现；情态含义 → 下一步",
         "表达「必须 / 禁止 / 不必」吗？ → 肯定「必须」用 devoir、il faut 或 être obligé de；否定时分清「不许」和「不必」：「不许、禁止」用 il ne faut pas、il est interdit de 或 ne pas avoir le droit de；表达「不必、没必要」时，不要用表禁止的 il ne faut pas，而改用 ce n'est pas la peine de 或 ne pas être obligé de",
         "表达「推测、建议、预计」还是「后悔本该」？ → 靠 devoir 的时态和语式区分：对现在的推测用 doit；对过去的推测用 a dû（在上下文里也可能表示过去被迫「不得不」，需结合语境判断）；提建议或表预计用条件式现在时（devrais / devrait）；后悔或责备过去「本该做却没做」用条件式过去时（aurais dû）",
         "分不清 savoir、pouvoir 还是 il se peut que？ → 学会的本领（游泳、开车、弹琴等）接不定式用 savoir；当下的客观条件、得到许可或有可能用 pouvoir；用无人称结构 il se peut que 表示「有可能」时，从句接虚拟式",
-        "用短语表达许可、禁止或能力强弱时，核对主语和介词 → il est permis de / il est interdit de 是无人称结构，以人作主语时「允许」改用 avoir le droit de、「禁止」改用 ne pas avoir le droit de；être obligé de、être capable de 接 de，arriver à（做得到）和 avoir du mal à（很难做到）接 à"
+        "用短语表达许可、禁止或能力强弱时，核对主语和介词 → il est permis de / il est interdit de 是无人称结构，以人作主语表达「被允许 / 不被允许」常用 avoir le droit de / ne pas avoir le droit de（不说 je suis permis de）；être obligé de、être capable de 接 de，arriver à（做得到）和 avoir du mal à（很难做到）接 à"
       ],
       "walk": {
         "s": "J'étais en train de préparer le dîner quand Lucas est rentré sans ses clés : il a dû les oublier au bureau, mais ce n'est pas la peine d'y retourner ce soir, il vient d'appeler un collègue et il devrait les récupérer demain matin.",
@@ -14417,7 +14427,7 @@
           "tier": "core",
           "group": "情态动词",
           "h": "devoir 现在时：义务与当前推测",
-          "text": "{v:devoir} + 不定式在直陈式现在时里有两种核心含义：既可以表示明确的义务和需要（「必须、应该」，如 Je dois rendre ce rapport），也可以凭眼下迹象对当前情况作合理推测（「大概是、想必是」，如 Il doit être malade）。具体是哪一种含义，要结合上下文判断。",
+          "text": "{v:devoir} 直接接不定式（不加 de），现在时变位为 dois / doit / devons / doivent，表当下义务（「必须」）或凭迹象作当前推测（「大概是」）。对比：泛指需要用无人称 {k:il faut}，指明谁该做用有主语的 devoir；{v:devoir} 直接接名词则表示「欠（钱、人情）」（je lui dois dix euros）。书面语还见 avoir à、être censé、être tenu de 表义务，读到能认。",
           "formula": [
             "现在义务：主语 + {v:dois} / {v:doit} / {v:devons} / {v:doivent} + 不定式",
             "当前推测：Il {v:doit} être …（大概、想必是……）"
@@ -14432,6 +14442,21 @@
               "Il n'est pas au bureau : il {v:doit} être malade.",
               "他不在办公室：大概是病了。",
               "凭迹象推测当前状况 → devoir 现在时"
+            ],
+            [
+              "Les candidats {v:doivent} présenter une pièce d'identité, et il faut arriver en avance.",
+              "考生必须出示身份证件，而且需要提前到场。",
+              "doivent 有明确主语，il faut 泛指需要"
+            ],
+            [
+              "Je te {v:dois} vingt euros pour les billets de concert.",
+              "音乐会门票我还欠你二十欧元。",
+              "devoir + 名词表示「欠」"
+            ],
+            [
+              "Les participants {v:sont tenus de} signer le règlement, et le train {v:est censé} partir à huit heures.",
+              "参与者须签署规章，火车按理八点发车。",
+              "书面义务表达 être tenu de / être censé，读到能认"
             ]
           ]
         },
@@ -14439,11 +14464,11 @@
           "id": "devoir-cond-past",
           "tier": "core",
           "group": "情态动词",
-          "h": "devoir 条件式：建议 / 预计与过去遗憾（aurais dû）",
-          "text": "把 {v:devoir} 放进条件式，语气立刻变得柔和或转向对过去的反思：条件式现在时（{v:devrais} / {v:devrait} / {v:devriez}）用来温和提建议（「你应该、最好」）或表示合理预计（「按理会、预计将」）；条件式过去时（{v:aurais dû} / {v:aurait dû}）则表示过去「本该做却没做」，常带遗憾或责备。",
+          "h": "devoir 条件式：建议、预计与 aurais dû",
+          "text": "{v:devoir} 的条件式现在时（{v:devrais} / {v:devrait} / {v:devriez}）用于温和提建议或表达合理预计。条件式过去时（{v:aurais dû} + 不定式）表示过去「本该做却没做」，否定式 {v:n'aurais pas dû} 表示「本不该做却做了」，注意 dû 后接不定式而非过去分词。对比：复合过去时 j'{v:ai dû} 表示过去确实「不得不」做了某事，j'{v:aurais dû} 表示没做成而后悔。",
           "formula": [
             "建议 / 预计：tu {v:devrais} / il {v:devrait} + 不定式",
-            "后悔 / 责备：j'{v:aurais dû} / tu {v:aurais dû} + 不定式（本该……）"
+            "后悔 / 责备：j'{v:aurais dû} / je n'{v:aurais pas dû} + 不定式（本该 / 本不该……）"
           ],
           "ex": [
             [
@@ -14460,6 +14485,16 @@
               "J'{v:aurais dû} t'écouter avant de signer ce contrat.",
               "签这份合同前我本该听你的。",
               "条件式过去时 aurais dû → 对过去的遗憾"
+            ],
+            [
+              "Je n'{v:aurais pas dû} lui répondre aussi brusquement.",
+              "我本不该这么生硬地回复他。",
+              "n'aurais pas dû 表示本不该做却做了"
+            ],
+            [
+              "Hier j'{v:ai dû} rentrer à pied, mais j'{v:aurais dû} vérifier l'horaire du dernier bus.",
+              "昨天我不得不走回家，但我本该查一下末班车时刻表的。",
+              "j'ai dû（过去不得不）vs j'aurais dû（过去本该）"
             ]
           ]
         },
@@ -14467,8 +14502,8 @@
           "id": "pouvoir-vs-savoir",
           "tier": "core",
           "group": "情态动词",
-          "h": "pouvoir（条件 / 许可 / 可能）vs savoir + 不定式（学会的本领）",
-          "text": "{v:pouvoir} 和 {v:savoir} 都可以接动词不定式，但分工清楚：{v:savoir} + 不定式指通过学习掌握的技能或本领（会游泳、会开车、会弹琴、会看乐谱）；{v:pouvoir} 指此刻客观条件允许、获得许可或存在某种可能性。「会游泳但今天因为受伤游不了」，正好把这两个动词放在同一句里区分。",
+          "h": "pouvoir（条件允许）vs savoir（学会的本领）",
+          "text": "{v:savoir} + 不定式指通过学习掌握的技能（游泳、开车、弹琴），{v:pouvoir} 指眼下客观条件允许、获得许可或可能，结合上下文区分「学会的本领」与「此刻做得到」。{v:vouloir} 表达意愿，与表许可或能力的 pouvoir 分工不同。另外，savoir 常接从句或不定式而 connaître 接名词，书面语 je ne saurais + 不定式表示「无法」，这两条读到能认。",
           "formula": [
             "{v:savoir} + 不定式 = 学会的本领",
             "{v:pouvoir} + 不定式 = 客观条件允许 / 获得许可 / 可能"
@@ -14483,6 +14518,21 @@
               "Excusez-moi, est-ce que je {v:peux} ouvrir la fenêtre ?",
               "打扰一下，我可以开一下窗吗？",
               "pouvoir 请求许可"
+            ],
+            [
+              "Il {v:veut} venir avec nous, mais il ne {v:peut} pas quitter le bureau.",
+              "他想跟我们一起来，但离不开办公室。",
+              "vouloir 表意愿，pouvoir 表客观能力或许可"
+            ],
+            [
+              "Je {v:sais} qu'il habite ici, mais je ne {v:connais} pas son adresse exacte.",
+              "我知道他住在这儿，但不清楚他的具体地址。",
+              "savoir + 从句 vs connaître + 名词，读到能认"
+            ],
+            [
+              "Je ne {v:saurais} vous répondre sans consulter le dossier.",
+              "没看过材料前我无法给您答复。",
+              "书面语 je ne saurais + 不定式表「无法」，读到能认"
             ]
           ]
         },
@@ -14491,9 +14541,9 @@
           "tier": "core",
           "group": "情态动词",
           "h": "「不许 / 禁止」vs「不必 / 没必要」",
-          "text": "法语否定「必须」时，把「禁止去做」和「没必要做」分得很清：表达「不许、不要、禁止」用 {k:il ne faut pas}、{v:ne pas devoir}、il est interdit de 或 ne pas avoir le droit de；表达「不必、不用、没必要」时，不要用表禁止的 il ne faut pas，而改用 {k:ce n'est pas la peine de}、{v:ne pas être obligé de}、il n'est pas nécessaire de 或 ne pas avoir besoin de。",
+          "text": "否定「必须」要分清禁止与不必：「不许、不该」用 {k:il ne faut pas}、{v:tu ne dois pas}；「不必、没必要」用 {k:ce n'est pas la peine de}、{v:ne pas être obligé de}、ne pas avoir besoin de 或 il n'est pas nécessaire de。falloir 过去用 {v:il a fallu}（不得不），缓和建议用 {v:il faudrait}（最好）。注意否定作用范围：Tu peux ne pas venir（可以不来）≠ Tu ne peux pas venir（不能来）。告示 Défense de… / Interdit de… 读到能认。",
           "formula": [
-            "不许 / 禁止：{k:il ne faut pas} / il est interdit {p:de} / ne pas avoir le droit {p:de} + 不定式",
+            "不许 / 禁止：{k:il ne faut pas} / {v:tu ne dois pas} / il est interdit {p:de} + 不定式",
             "不必 / 没必要：{k:ce n'est pas la peine de} / ne pas être obligé {p:de} / ne pas avoir besoin {p:de} + 不定式"
           ],
           "ex": [
@@ -14511,6 +14561,26 @@
               "Tu n'{v:es} pas obligé {p:de} venir si tu es occupé.",
               "你要是忙，不必过来。",
               "不必 → ne pas être obligé de + 不定式"
+            ],
+            [
+              "Tu ne {v:dois} pas conduire si tu es fatigué, et il n'est pas nécessaire {p:de} partir ce soir.",
+              "累了就不该开车，而且也没必要今晚动身。",
+              "tu ne dois pas（不该）对比 il n'est pas nécessaire de（不必）"
+            ],
+            [
+              "Hier, il {v:a fallu} refaire tout le calcul ; il {v:faudrait} vérifier les chiffres plus tôt.",
+              "昨天不得不把计算全重做了一遍；最好早点核对数字。",
+              "il a fallu（不得不）与 il faudrait（最好）"
+            ],
+            [
+              "Tu {v:peux} ne pas venir à la fête, mais tu ne {v:peux} pas manquer l'examen.",
+              "你可以不来聚会，但不能缺席考试。",
+              "否定不定式（可不来）与否定情态（不能来）作用范围不同"
+            ],
+            [
+              "Défense {p:de} fumer dans les couloirs ; interdit {p:de} stationner devant le portail.",
+              "走廊内禁止吸烟；大门前禁止停车。",
+              "公共告示常用 Défense de… / Interdit de…，读到能认"
             ]
           ]
         },
@@ -14519,7 +14589,7 @@
           "tier": "core",
           "group": "动作的阶段",
           "h": "五大动作阶段短语（时态由首动词体现）",
-          "text": "法语常用五个半助动词短语标明动作所处的阶段：{v:venir de} + 不定式（刚刚完成）、{v:être en train de} + 不定式（正在进行）、{v:être sur le point de} + 不定式（马上就要开始）、{v:aller} + 不定式（将要发生）以及 {v:avoir failli} + 不定式（差一点发生但最终没发生）。这些短语的时态全由第一个动词体现：讲过去背景时，前四个用未完成过去时（il venait de、j'étais en train de、il allait），而 faillir 助动词用 {v:avoir}（j'ai failli）。",
+          "text": "五个半助动词短语标明动作阶段：{v:venir de} + 不定式（刚刚，注意保留介词 de）、{v:être en train de} + 不定式（正在）、{v:être sur le point de} + 不定式（马上）、{v:aller} + 不定式（将要）和 {v:avoir failli} + 不定式（差点儿，助动词用 avoir，不说 *je suis failli）。叙述过去视角时，首动词用未完成过去时（venait de、allait、était en train de），如 allait 标示从当时看即将发生的事。",
           "formula": [
             "{v:venir de}（刚）/ {v:être en train de}（正在）/ {v:être sur le point de}（马上）/ {v:aller}（将要）+ 不定式",
             "{v:avoir failli} + 不定式（差一点，助动词用 avoir）"
@@ -14544,6 +14614,11 @@
               "J'ai glissé sur la glace et j'{v:ai failli} tomber.",
               "我在冰上滑了一下，差点摔倒。",
               "avoir failli + 不定式 = 差点儿"
+            ],
+            [
+              "Regarde ces nuages : il {v:va} pleuvoir ; hier aussi, il {v:allait} sortir quand son collègue {v:venait d'}arriver.",
+              "看这些云：快下雨了；昨天也是，同事刚到，他正准备出门。",
+              "aller + 不定式表将要；过去视角用 allait / venait de"
             ]
           ]
         },
@@ -14552,10 +14627,10 @@
           "tier": "advanced",
           "group": "情态进阶与短语搭配",
           "h": "a dû 的两义：过去「不得不」vs「想必是」",
-          "text": "{v:devoir} 的复合过去时（a dû / avons dû 等）在语境里有两种常见解释：一是前面或后文给出了客观迫使原因，表示过去被迫「不得不」（此时往往可换用 a été obligé de）；二是根据现有线索推测过去发生了什么，表示「想必是、准是」（表推测时不能换用 être obligé de）。",
+          "text": "{v:devoir} 的复合过去时（a dû）有两种常见意思：有客观迫使原因时表示过去一次性被迫「不得不」（可换 a été obligé de），区别于未完成过去时 devait 表示的「当时原定安排」；凭现存线索推测过去时表示「想必是」，此时不能换 a été obligé de。现在对过去作推断还常用 {v:doit avoir} / {v:doit être} + 过去分词（Il doit avoir oublié）。",
           "formula": [
             "客观被迫：{v:a dû} + 不定式（≈ a été obligé de，「不得不」）",
-            "过去推测：{v:a dû} + 不定式（不可换 être obligé de，「想必是、准是」）"
+            "过去推测：{v:a dû} + 不定式 / {v:doit avoir} + 分词（不可换 être obligé de，「想必是」）"
           ],
           "ex": [
             [
@@ -14567,6 +14642,114 @@
               "Elle ne répond pas depuis deux heures : elle {v:a dû} s'endormir.",
               "她两个小时没回消息：想必是睡着了。",
               "根据线索推测过去原因 → 「想必是」"
+            ],
+            [
+              "Il {v:devait} partir à midi, mais à cause de la grève il {v:a dû} reporter son vol.",
+              "他原本安排中午出发，但因罢工不得不改签航班。",
+              "devait 表当时的安排，a dû 表一次性被迫不得不"
+            ],
+            [
+              "La lumière est éteinte : nos voisins {v:doivent être} déjà partis et ils {v:doivent avoir} fermé les volets.",
+              "灯灭着：邻居想必已经出发了，应该也把百叶窗关上了。",
+              "doit avoir / être + 过去分词表现在对过去的推断"
+            ]
+          ]
+        },
+        {
+          "id": "devoir-imparfait",
+          "tier": "advanced",
+          "group": "情态进阶与短语搭配",
+          "h": "devoir 未完成过去时：原计划与当时的义务",
+          "text": "{v:devoir} 的未完成过去时（devais / devait / devions）在过去语境中常表两层意思：一是「原计划、本来预定要」（该计划本身是否实现要看下文交代）；二是过去某个时期的惯常义务（「那时每天都得……」）。此外，书面传记与历史叙事里可见「后来注定……」的用法（il devait mourir en 1920），读到能认。",
+          "formula": [
+            "主语 + {v:devais} / {v:devait} / {v:devions} + 不定式（原计划 / 当时的惯常义务）"
+          ],
+          "ex": [
+            [
+              "Il {v:devait} venir déjeuner avec nous, mais il a eu un empêchement.",
+              "他本来计划来和我们一起吃午饭，但临时有事。",
+              "未完成过去时 devait 表原定安排"
+            ],
+            [
+              "Nous {v:devions} partir dès samedi matin, puis la tempête a tout retardé.",
+              "我们原本打算周六一早就出发，结果暴风雨把一切都耽搁了。",
+              "devions + 不定式引出原定计划，下文交代未成行"
+            ],
+            [
+              "À cette époque, je {v:devais} prendre le train de six heures tous les matins.",
+              "那段时间，我每天早上都得赶六点的火车。",
+              "devais 表当时的惯常义务"
+            ],
+            [
+              "Enfant, il ignorait qu'il {v:devait} devenir l'un des grands écrivains du siècle.",
+              "孩提时代他并不知道，自己日后注定会成为那个世纪的大作家之一。",
+              "书面叙事中的「后来注定」，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "pouvoir-cond",
+          "tier": "advanced",
+          "group": "情态进阶与短语搭配",
+          "h": "pouvoir 条件式：请求、可能与 aurais pu",
+          "text": "{v:pouvoir} 的条件式现在时用于委婉请求（{v:Pourriez-vous} m'aider ?）或表示可能性（Cela {v:pourrait} marcher）。条件式过去时 {v:aurais pu} + 不定式表示过去「本可以做（有条件但没做）」，对比 {v:aurais dû} 表示「本该做（有义务却没做）」。表达客气地同意或愿意某事时，常用 {v:vouloir bien}（Je veux bien / Je voudrais bien）。",
+          "formula": [
+            "请求 / 可能：{v:Pourriez-vous} … ? · Cela {v:pourrait} + 不定式",
+            "本可以 vs 本该：j'{v:aurais pu} + 不定式 ↔ j'{v:aurais dû} + 不定式"
+          ],
+          "ex": [
+            [
+              "{v:Pourriez-vous} m'indiquer le chemin de la gare ?",
+              "请问您能指一下去火车站的路吗？",
+              "Pourriez-vous 委婉客气请求"
+            ],
+            [
+              "Cette proposition {v:pourrait} résoudre le problème d'ici vendredi.",
+              "这项提议有可能在周五前解决问题。",
+              "pourrait 表示客观可能性"
+            ],
+            [
+              "Tu {v:aurais pu} me prévenir avant : nous {v:aurions dû} vérifier l'horaire ensemble.",
+              "你本可以提前告诉我的：我们本该一起核对时刻表的。",
+              "aurais pu（本可以）对比 aurions dû（本该）"
+            ],
+            [
+              "Tu m'aides à porter cette table ? — Oui, je {v:veux bien} !",
+              "你帮我搬一下这张桌子好吗？——好啊，我愿意！",
+              "vouloir bien 表示爽快同意、愿意"
+            ]
+          ]
+        },
+        {
+          "id": "pouvoir-pc-imparfait",
+          "tier": "advanced",
+          "group": "情态进阶与短语搭配",
+          "h": "pouvoir、vouloir：复合过去时与未完成过去时",
+          "text": "在过去叙事中，{v:pouvoir} 用复合过去时时，{v:a pu} 多表示最终做成了（在推测语境里也可表示「有可能曾……」，如 Il a pu se tromper，读到能认），{v:n'a pas pu} 表示客观受阻没能做成；而未完成过去时 {v:pouvait} 只交代当时具备条件，不说明最后成没成。同样注意区分 {v:n'a pas voulu}（主观不愿、拒绝）与 {v:n'a pas pu}（客观不能、没做成）。",
+          "formula": [
+            "{v:a pu}（多表做成了）/ {v:n'a pas pu}（客观没能）↔ {v:pouvait}（当时有条件）",
+            "{v:n'a pas voulu}（主观拒绝）↔ {v:n'a pas pu}（客观受阻）"
+          ],
+          "ex": [
+            [
+              "Malgré la foule, nous {v:avons pu} obtenir deux places au premier rang.",
+              "尽管人山人海，我们还是成功拿到了两张前排票。",
+              "avons pu 表示最终做成了"
+            ],
+            [
+              "À vingt ans, il {v:pouvait} courir dix kilomètres sans s'arrêter.",
+              "二十岁时，他有能力一口气跑十公里。",
+              "pouvait 描述当时具备的条件，不交代某次具体结果"
+            ],
+            [
+              "Le dossier n'est plus sur le bureau : quelqu'un {v:a pu} le déplacer par erreur.",
+              "文件夹不在桌上了：可能是有人误拿走了。",
+              "a pu 在推测语境中也可表「有可能曾……」，读到能认"
+            ],
+            [
+              "Il {v:n'a pas voulu} signer le contrat, alors que sa collègue {v:n'a pas pu} venir à temps.",
+              "他不愿签这份合同，而他的同事则是没能及时赶到。",
+              "n'a pas voulu（主观拒绝）对比 n'a pas pu（客观没能）"
             ]
           ]
         },
@@ -14574,11 +14757,11 @@
           "id": "il-se-peut-que",
           "tier": "advanced",
           "group": "情态进阶与短语搭配",
-          "h": "il se peut que + 虚拟式（对比 peut-être que + 直陈式）",
-          "text": "除了用 pouvoir，法语还常用无人称结构 {k:il se peut que} 表示「有可能、也许」，从句动词按规范接虚拟式。注意和 {k:peut-être que} 区分：peut-être que 后面接直陈式。",
+          "h": "il se peut que + 虚拟式",
+          "text": "无人称结构 {k:il se peut que} 和 {k:il est possible que} 表示「有可能」，从句按规范接虚拟式；对比 {k:peut-être que} 与 {k:il est probable que} 接直陈式。注意拼写区分：带连字符的 peut-être 是副词（Il est peut-être malade），不能当动词用；动词短语写 peut être（Il peut être malade）。更弱的可能用 il se pourrait que，口语简答 Ça se peut.，这两点读到能认。",
           "formula": [
-            "{k:il se peut que} + 虚拟式（「有可能」）",
-            "对比：{k:peut-être que} + 直陈式"
+            "{k:il se peut que} / {k:il est possible que} + 虚拟式",
+            "对比：{k:peut-être que} / {k:il est probable que} + 直陈式"
           ],
           "ex": [
             [
@@ -14590,6 +14773,53 @@
               "{k:Il se peut que} les résultats {v:soient} publiés dès demain matin.",
               "结果可能明天上午就会公布。",
               "il se peut que + 虚拟式 soient"
+            ],
+            [
+              "{k:Il est possible qu'}elle {v:vienne}, mais {k:il est probable qu'}elle {v:restera} chez elle ; {k:peut-être qu'}elle téléphonera.",
+              "她可能会来，但很可能留在家里；也许她会打电话来。",
+              "possible 接虚拟式，probable 与 peut-être que 接直陈式"
+            ],
+            [
+              "Il est {k:peut-être} malade, ou il {v:peut être} simplement fatigué.",
+              "他也许病了，或者可能只是累了。",
+              "副词 peut-être（须配动词 est）对比动词短语 peut être"
+            ],
+            [
+              "{k:Il se pourrait que} la réunion soit reportée. — {k:Ça se peut.}",
+              "会议也许会被推迟。——有可能。",
+              "il se pourrait que 更委婉，口语答句 Ça se peut.，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "puis-je-detail",
+          "tier": "advanced",
+          "group": "情态进阶与短语搭配",
+          "h": "pouvoir 的正式礼貌倒装：Puis-je… ?",
+          "text": "在正式、书面或非常礼貌的倒装疑问句中，pouvoir 第一人称单数使用特殊倒装形式 {v:Puis-je} … ?，不说 *Peux-je。不过日常口语里用 {k:Est-ce que je peux} … ? 更自然，两种问法都完全合法。更委婉的条件式倒装 {v:Pourrais-je} … ? 也常用于正式场合，读到能认。",
+          "formula": [
+            "正式倒装：{v:Puis-je} + 不定式 … ?（日常用 {k:Est-ce que je peux} … ? 更自然）"
+          ],
+          "ex": [
+            [
+              "{v:Puis-je} vous aider à porter cette valise ?",
+              "我能帮您提这个行李箱吗？",
+              "礼貌倒装用 Puis-je"
+            ],
+            [
+              "{v:Puis-je} emprunter ce stylo un instant ?",
+              "我可以借用一下这支笔吗？",
+              "倒装语序用 Puis-je"
+            ],
+            [
+              "{k:Est-ce que je peux} m'asseoir ici ?",
+              "我可以坐在这里吗？",
+              "日常口语用 Est-ce que je peux 更自然"
+            ],
+            [
+              "{v:Pourrais-je} parler à madame Moreau, s'il vous plaît ?",
+              "请问我可以找莫罗女士通话吗？",
+              "条件式倒装 Pourrais-je 更委婉，读到能认"
             ]
           ]
         },
@@ -14598,10 +14828,10 @@
           "tier": "advanced",
           "group": "情态进阶与短语搭配",
           "h": "许可、禁止与能力短语的主语和介词",
-          "text": "表达许可、禁止、被迫与能力强弱的高频短语要注意主语和介词搭配：以人作主语用 {v:avoir} le droit {p:de}（有权 / 被允许）、{v:être} obligé {p:de}（被迫，obligé 随主语配合）、{v:être} capable {p:de}（有能力），以及接介词 à 的 {v:arriver} {p:à}（做得到）和 {v:avoir} du mal {p:à}（很难做到）；而 {k:il est permis de} 与 {k:il est interdit de} 是无人称结构，形式主语用 il，后面同样接介词 de。",
+          "text": "高频许可与能力短语要注意主语和介词：接 {p:de} 的有 {v:avoir} le droit {p:de}（人作主语表被允许，不说 je suis permis de）、{v:être} obligé {p:de}（obligé 随主语配合）、{v:être} capable {p:de}、无人称 {k:il est permis / interdit de} 及 {v:permettre à} qqn {p:de}；接 {p:à} 的有 {v:arriver à}、{v:avoir} du mal {p:à}、{v:réussir à} 和 {v:parvenir à}。",
           "formula": [
-            "接 {p:de}：avoir le droit {p:de} · être obligé {p:de} · être capable {p:de} · il est permis / interdit {p:de}",
-            "接 {p:à}：arriver {p:à}（做得到）· avoir du mal {p:à}（很难做到）"
+            "接 {p:de}：avoir le droit {p:de} · être obligé {p:de} · être capable {p:de} · il est permis / interdit {p:de} · permettre à qqn {p:de}",
+            "接 {p:à}：arriver {p:à} · avoir du mal {p:à} · réussir {p:à} · parvenir {p:à}"
           ],
           "ex": [
             [
@@ -14618,17 +14848,60 @@
               "Avec tout ce bruit, je n'{v:arrive} pas {p:à} me concentrer.",
               "这么吵，我根本没法集中注意力。",
               "arriver à + 不定式（介词用 à）"
+            ],
+            [
+              "Elle {v:est obligée} {p:de} partir tôt, mais elle {v:est capable} {p:de} finir ce projet.",
+              "她不得不早走，但有能力完成这个项目。",
+              "obligée 与阴性主语配合，后接介词 de"
+            ],
+            [
+              "Il a {v:réussi à} convaincre le jury, ce qui lui a {v:permis de} {v:parvenir à} son objectif.",
+              "他成功说服了评审团，这使他得以实现目标。",
+              "réussir à / parvenir à 接 à，permettre à qqn de 接 de"
+            ]
+          ]
+        },
+        {
+          "id": "periphrases-syntax",
+          "tier": "advanced",
+          "group": "动作阶段的限制与拓展",
+          "h": "情态与阶段短语：代词、否定与时态限制",
+          "text": "使用情态动词与动作阶段短语时注意四条句法规则：一、区分 {v:venir} + 不定式（来做某事）与 {v:venir de} + 不定式（刚做完）。二、现代法语里宾语代词放在不定式之前（Je viens de {c:le} voir、Je dois {c:le} faire）。三、否定词框住第一个变位动词（Je ne vais pas partir）。四、近过去时（venir de）和近将来时（aller + 不定式）通常只用现在时或未完成过去时。",
+          "formula": [
+            "代词位置：首动词 +（介词）+ {c:宾语代词} + 不定式（现代法语）",
+            "否定位置：{k:ne} + 首动词 + {k:pas} +（介词）+ 不定式"
+          ],
+          "ex": [
+            [
+              "Il {v:vient} voir son médecin, alors que son frère {v:vient de} sortir de la clinique.",
+              "他是来看医生的，而他哥哥刚从诊所出来。",
+              "venir + 不定式（来做）对比 venir de + 不定式（刚做）"
+            ],
+            [
+              "Je viens de {c:le} voir dans la cour, et je dois {c:lui} parler ce soir.",
+              "我刚在院子里看见他，今晚得跟他谈谈。",
+              "现代法语中宾语代词 le / lui 放在不定式之前"
+            ],
+            [
+              "Je {k:ne} {v:vais} {k:pas} partir sans te prévenir.",
+              "我不会不告诉你一声就走的。",
+              "否定词 ne … pas 框住首动词 vais"
+            ],
+            [
+              "En ce moment il {v:va} pleuvoir ; hier soir aussi, il {v:allait} pleuvoir quand nous {v:venions de} rentrer.",
+              "眼下快下雨了；昨晚我们刚到家时也眼看要下雨。",
+              "近将来与近过去通常只用现在时或未完成过去时"
             ]
           ]
         },
         {
           "id": "venir-de-no-time",
           "tier": "advanced",
-          "group": "动作阶段的限制",
+          "group": "动作阶段的限制与拓展",
           "h": "venir de 通常不与具体过去时间点连用",
-          "text": "表示「刚刚做完某事」的 {v:venir de} + 不定式本身已经自带「就在刚才」的时间含义，通常不与 il y a dix minutes、à huit heures 等具体过去时间点连用。一旦句中明确给出了具体时间，就改用复合过去时（或删去具体时间保留 venir de）。",
+          "text": "表示「刚刚做完某事」的 {v:venir de} + 不定式本身已自带「就在刚才」的时间含义，通常不与 il y a dix minutes、à huit heures 等具体过去时间点连用；若要交代具体时间，改用复合过去时。需要强调「才刚刚」时，可以在动词与 de 之间加 {k:juste}（Il vient juste de partir）。",
           "formula": [
-            "无具体时间点：{v:venir de} + 不定式（刚刚……）",
+            "无具体时间点：{v:venir (juste) de} + 不定式（才刚刚……）",
             "带 il y a + 具体时间：改用复合过去时"
           ],
           "ex": [
@@ -14641,17 +14914,22 @@
               "Ne prépare pas de thé : Sophie {v:vient de} boire un café.",
               "别泡茶了：索菲刚喝完一杯咖啡。",
               "无具体时间点 → venir de + 不定式"
+            ],
+            [
+              "Attends une seconde, le train {v:vient juste d'}entrer en gare.",
+              "稍等一下，火车才刚刚进站。",
+              "加 juste 强调「才刚刚」"
             ]
           ]
         },
         {
           "id": "en-train-de-no-state",
           "tier": "advanced",
-          "group": "动作阶段的限制",
-          "h": "être en train de 通常不用于持续状态或感情动词",
-          "text": "{v:être en train de} + 不定式强调一个具体动作此刻正在进行中，通常不用于表示持续状态、拥有或固有感情的动词（如 être、savoir、connaître、aimer、avoir 表拥有等）。表达这类持续状态或感情时，直接用直陈式现在时（过去用未完成过去时）。",
+          "group": "动作阶段的限制与拓展",
+          "h": "être en train de 通常不用于持续状态",
+          "text": "{v:être en train de} + 不定式强调具体动作此刻正在进行，通常不用于 être、savoir、connaître、aimer 等持续状态或感情动词；讲过去进行中的背景时用 {v:était en train de}。若不需要特意强调「正忙着」，直接用直陈式现在时更自然（两种都合法）。另外，描写逐步进入或变成某种状态的过程时（如 être en train de comprendre / de devenir），也可使用进行结构，读到能认。",
           "formula": [
-            "动作动词 → {v:être en train de} + 不定式",
+            "动作动词 → {v:être en train de} + 不定式（不强调时用现在时更自然）",
             "状态 / 感情动词（être / savoir / connaître / aimer）→ 直接用现在时 / 未完成过去时"
           ],
           "ex": [
@@ -14664,28 +14942,49 @@
               "Depuis longtemps, nos voisins {v:savent} que la rue va devenir piétonne.",
               "我们的邻居早就知道这条街要改成步行街。",
               "savoir 是状态动词 → 直接用现在时 savent"
+            ],
+            [
+              "Il {v:prépare} le repas pendant que nous discutons au salon.",
+              "我们在客厅聊天时，他在做饭。",
+              "不强调「正忙着」时直接用现在时更自然"
+            ],
+            [
+              "Quand la pluie a commencé, nous {v:étions en train de} traverser le pont.",
+              "开始下雨时，我们当时正在过桥。",
+              "过去进行背景 → étions en train de"
+            ],
+            [
+              "À force de pratiquer, il {v:est en train de} comprendre la nuance et de devenir plus à l'aise.",
+              "随着不断练习，他正在逐渐领会其中的细微差别，也越来越自如。",
+              "描写进入某种状态的过程时可用进行式，读到能认"
             ]
           ]
         },
         {
-          "id": "devoir-imparfait",
-          "tier": "detail",
-          "group": "细微语感与正字法",
-          "h": "devoir 未完成过去时：原计划要……（常暗示未成行）",
-          "text": "把 {v:devoir} 放进未完成过去时（je devais、il devait、nous devions），常用来表达过去「原计划要、本来预定要」做某事；放在上下文里往往紧接 mais…，暗示原定计划后来改了或没能实现。",
+          "id": "periphrases-more",
+          "tier": "advanced",
+          "group": "动作阶段的限制与拓展",
+          "h": "更多阶段短语：se mettre à、finir par",
+          "text": "除五大核心阶段短语外，日常还高频使用表示开始、持续与收尾的动词短语：{v:se mettre à} + 不定式（开始着手做）、{v:continuer à}（或 de）+ 不定式（继续做）、{v:finir de} + 不定式（做完某事），以及 {v:finir par} + 不定式表示经过一番波折后「终于、最终……」（Il a fini par accepter）。",
           "formula": [
-            "主语 + {v:devais} / {v:devait} / {v:devions} + 不定式（原计划要……，常暗示未成行）"
+            "开始 / 继续 / 做完：{v:se mettre à} · {v:continuer à} · {v:finir de} + 不定式",
+            "最终 / 终于：{v:finir par} + 不定式"
           ],
           "ex": [
             [
-              "Il {v:devait} venir déjeuner avec nous, mais il a eu un empêchement.",
-              "他本来计划来和我们一起吃午饭，但临时有事。",
-              "未完成过去时 devait 表原定安排"
+              "Dès que le calme est revenu, elle s'{v:est mise à} travailler et a {v:continué à} lire jusqu'au soir.",
+              "一安静下来，她就开始干活，并一直读到了晚上。",
+              "se mettre à（开始）与 continuer à（继续）"
             ],
             [
-              "Nous {v:devions} partir dès samedi matin, puis la tempête a tout retardé.",
-              "我们原本打算周六一早就出发，结果暴风雨把一切都耽搁了。",
-              "devions + 不定式引出未能兑现的原计划"
+              "Quand tu auras {v:fini de} ranger la cuisine, viens nous rejoindre.",
+              "等你收拾完厨房，就过来找我们吧。",
+              "finir de + 不定式表示做完某事"
+            ],
+            [
+              "Après trois heures de discussion, ils ont {v:fini par} trouver un compromis.",
+              "讨论了三个小时后，他们终于达成了妥协。",
+              "finir par + 不定式表示「终于、最终」"
             ]
           ]
         },
@@ -14694,7 +14993,7 @@
           "tier": "detail",
           "group": "细微语感与正字法",
           "h": "过去分词 dû 的长音符正字法",
-          "text": "devoir 的过去分词只有阳性单数保留长音符（{v:dû}，用于与部分冠词 du 区分），例如作情态动词时的 J'ai dû partir。一旦在及物义（「欠款、应得」）或被动结构中出现阴性或复数配合，长音符就去掉：une somme {a:due}、les montants {a:dus}、les réponses {a:dues}（与「复合过去时」一致）。",
+          "text": "devoir 的过去分词只有阳性单数带长音符（{v:dû}，用于区分缩合 / 部分冠词 du），阴性与复数去掉长音符（{a:due}、{a:dus}、{a:dues}），这一正字法在「复合过去时」主讲，此处回指、读到能认。另外，固定短语 {v:dû à} + 名词表示「由于……」，同样随名词性数配合（un retard dû à la neige、une panne due au vent），读到能认。",
           "formula": [
             "阳性单数：{v:dû}（保留 ^）· 阴性 / 复数：{a:due}、{a:dus}、{a:dues}（不加 ^）"
           ],
@@ -14713,28 +15012,11 @@
               "Les montants {a:dus} ont enfin été réglés hier.",
               "欠付的款项昨天终于结清了。",
               "阳性复数 dus 去掉长音符"
-            ]
-          ]
-        },
-        {
-          "id": "puis-je-detail",
-          "tier": "detail",
-          "group": "细微语感与正字法",
-          "h": "pouvoir 的正式礼貌倒装：Puis-je… ?",
-          "text": "日常问句里可以用 Est-ce que je peux… ?，但在正式、书面或非常礼貌的倒装疑问句中，pouvoir 第一人称单数使用特殊倒装形式 {v:Puis-je} … ?，不说 *Peux-je（与「直陈式现在时」「疑问句」一致）。",
-          "formula": [
-            "正式倒装：{v:Puis-je} + 不定式 … ?（日常可用 Est-ce que je peux … ?）"
-          ],
-          "ex": [
-            [
-              "{v:Puis-je} vous aider à porter cette valise ?",
-              "我能帮您提这个行李箱吗？",
-              "礼貌倒装用 Puis-je"
             ],
             [
-              "{v:Puis-je} emprunter ce stylo un instant ?",
-              "我可以借用一下这支笔吗？",
-              "倒装语序用 Puis-je"
+              "Ce retard est {v:dû à} la tempête, et cette coupure est {a:due au} vent fort.",
+              "这次延误是由于暴风雨，而这次停电是由于大风。",
+              "dû à + 名词表「由于」，随主语性数配合，读到能认"
             ]
           ]
         },
@@ -14743,7 +15025,7 @@
           "tier": "detail",
           "group": "细微语感与正字法",
           "h": "faillir 的助动词（avoir）与时态拓展",
-          "text": "表示「差点儿……」的 {v:faillir} 日常多用复合过去时，助动词固定用 {v:avoir}。即便后面紧跟代词式不定式（如 me coincer、s'évanouir），自反代词属于后面的不定式，faillir 的助动词依然是 {v:avoir}（写 j'{v:ai failli} me coincer，不写成 *je suis failli）。书面文学叙事里也常见简单过去时（il {v:faillit} tomber）以及表示更早「差点儿」的愈过去时（j'{v:avais failli} oublier）。",
+          "text": "表示「差点儿……」的 {v:faillir} 日常多用复合过去时，助动词固定用 {v:avoir}。即便后面紧跟代词式不定式（如 me coincer、s'évanouir），自反代词属于后面的不定式，faillir 的助动词依然是 {v:avoir}（j'{v:ai failli} me coincer）。书面叙事里也常见简单过去时（il {v:faillit} tomber）和表示更早「差点儿」的愈过去时（j'{v:avais failli} oublier），这些拓展形式读到能认。",
           "formula": [
             "日常：j'{v:ai failli} +（自反代词 +）不定式（助动词用 avoir）",
             "书面 / 更早：il {v:faillit} + 不定式 · j'{v:avais failli} + 不定式"
@@ -14915,6 +15197,60 @@
           "right": "Je {v:sais} la réponse.",
           "why": "按「正在」给状态动词加上了 être en train de。être、savoir、connaître、aimer 等持续状态或感情动词通常不用进行结构，直接用直陈式现在时即可。",
           "tag": "en-train-de-no-state"
+        },
+        {
+          "wrong": "Les élèves devent rendre leur copie avant midi.",
+          "right": "Les élèves {v:doivent} rendre leur copie avant midi.",
+          "why": "按 nous devons 错推了第三人称复数词干。devoir 在直陈式现在时 ils / elles 人称变位为 doivent。",
+          "tag": "devoir-obligation-guess"
+        },
+        {
+          "wrong": "Je dois de partir avant midi.",
+          "right": "Je {v:dois partir} avant midi.",
+          "why": "误在情态动词后多加了介词 de。devoir 直接接动词不定式，不加介词。",
+          "tag": "devoir-obligation-guess"
+        },
+        {
+          "wrong": "J'aurais dû parti plus tôt.",
+          "right": "J'aurais dû {v:partir} plus tôt.",
+          "why": "受助动词 aurais dû 影响把后面的动词也写成了过去分词。情态动词复合时态后面仍接动词不定式 partir。",
+          "tag": "devoir-cond-past"
+        },
+        {
+          "wrong": "Le train vient partir : nous l'avons raté.",
+          "right": "Le train vient {p:de} partir : nous l'avons raté.",
+          "why": "漏掉了近过去时必需的介词 de。表示「刚刚」用 venir de + 不定式；不加 de 的 venir + 不定式意为「来做某事」。",
+          "tag": "periphrases-stages"
+        },
+        {
+          "wrong": "Je le dois faire avant ce soir.",
+          "right": "Je dois {c:le} faire avant ce soir.",
+          "why": "把宾语代词放到了情态动词前面。现代法语里，情态动词接不定式时宾语代词放在不定式之前（Je dois le faire）。",
+          "tag": "periphrases-syntax"
+        },
+        {
+          "wrong": "Il se peut qu'il vient ce soir.",
+          "right": "{k:Il se peut qu'}il {v:vienne} ce soir.",
+          "why": "在 il se peut que 后用了直陈式 vient。表示可能的无人称结构 il se peut que 按规范接虚拟式 vienne。",
+          "tag": "il-se-peut-que"
+        },
+        {
+          "wrong": "Il peut-être malade.",
+          "right": "Il {v:est} peut-être malade.",
+          "why": "把副词 peut-être 当成了动词使用。用副词 peut-être 须补系动词 est（Il est peut-être malade），也可改用动词短语写成 Il peut être malade。",
+          "tag": "il-se-peut-que"
+        },
+        {
+          "wrong": "Je n'arrive pas de dormir avec ce bruit.",
+          "right": "Je n'arrive pas {p:à} dormir avec ce bruit.",
+          "why": "把介词 à 错写成了 de。表示「做得到 / 没法做到」的 arriver 后接不定式固定用介词 à。",
+          "tag": "permission-ability-phrases"
+        },
+        {
+          "wrong": "Je ne suis pas permis de sortir ce soir.",
+          "right": "Je n'ai pas {k:le droit de} sortir ce soir.",
+          "why": "照英文直译把 permis 用在了人作主语的被动句里。法语里 il est permis de 是无人称结构，以人作主语表达「被允许 / 不许」用 avoir le droit de。",
+          "tag": "permission-ability-phrases"
         }
       ],
       "pairs": [
@@ -15014,7 +15350,85 @@
         { "match": "La table est déjà réservée : ce n'est pas la peine de téléphoner au restaurant.", "g": "prohibition-vs-unnecessary" },
         { "match": "Maxime peut apporter un plat maison s'il en a envie, mais il ne faut pas cuisiner : j'ai déjà préparé tout le dîner.", "g": "prohibition-vs-unnecessary" },
         { "match": "Dans une bibliothèque, il ne faut pas parler à voix haute afin de ne pas gêner les autres lecteurs.", "g": "prohibition-vs-unnecessary" },
-        { "match": "Il n'est pas nécessaire que Romain vienne dès huit heures.", "g": "prohibition-vs-unnecessary" }
+        { "match": "Il n'est pas nécessaire que Romain vienne dès huit heures.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Les candidats doivent présenter une pièce d'identité à l'entrée.", "g": "devoir-obligation-guess" },
+        { "match": "Les élèves devent rendre leur copie avant midi.", "g": "devoir-obligation-guess" },
+        { "match": "Je dois de partir avant midi.", "g": "devoir-obligation-guess" },
+        { "match": "Je te dois trente euros pour les billets de train.", "g": "devoir-obligation-guess" },
+        { "match": "Pour entrer dans cette salle, il faut présenter un badge.", "g": "devoir-obligation-guess" },
+        { "match": "Dans ce règlement, les locataires sont tenus de déclarer tout changement.", "g": "devoir-obligation-guess" },
+        { "match": "Je n'aurais pas dû accepter cette mission sans lire les délais.", "g": "devoir-cond-past" },
+        { "match": "J'aurais dû parti plus tôt.", "g": "devoir-cond-past" },
+        { "match": "Hier, le pont était fermé, donc j'ai dû faire un long détour.", "g": "devoir-cond-past" },
+        { "match": "Je ne sais pas nager parce que je n'ai jamais appris.", "g": "pouvoir-vs-savoir" },
+        { "match": "Je connais bien ce quartier, mais je ne sais pas où se trouve la poste.", "g": "pouvoir-vs-savoir" },
+        { "match": "Dans une lettre formelle, je ne saurais accepter une telle proposition.", "g": "pouvoir-vs-savoir" },
+        { "match": "Clara veut nous accompagner ce soir, mais elle ne peut pas quitter son service.", "g": "pouvoir-vs-savoir" },
+        { "match": "Il ne faut pas venir demain, la réunion est annulée.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Tu ne dois pas conduire après avoir pris ce médicament.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Il n'est pas nécessaire d'imprimer le billet : la version sur téléphone suffit.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Hier soir, il a fallu appeler un serrurier pour ouvrir la porte.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Sur la porte de l'atelier, le panneau indique : Défense d'entrer sans casque.", "g": "prohibition-vs-unnecessary" },
+        { "match": "La séance est facultative : tu peux ne pas venir si tu es débordé.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Sur le trottoir glacé, je suis failli tomber.", "g": "periphrases-stages" },
+        { "match": "Hier soir, il allait fermer la boutique quand un dernier client est entré.", "g": "periphrases-stages" },
+        { "match": "Le train vient partir : nous l'avons raté.", "g": "periphrases-stages" },
+        { "match": "Il devait prendre le train de neuf heures, mais une grève a annulé le départ et il a dû louer une voiture.", "g": "devoir-pc-ambiguous" },
+        { "match": "La maison est silencieuse : ils doivent avoir déjà quitté le village.", "g": "devoir-pc-ambiguous" },
+        { "match": "Ils doivent être arrivés à Marseille depuis une heure.", "g": "devoir-pc-ambiguous" },
+        { "match": "Marc devait nous retrouver à la gare, mais son train a été supprimé.", "g": "devoir-imparfait" },
+        { "match": "À cette époque, je devais traverser toute la ville à vélo chaque matin.", "g": "devoir-imparfait" },
+        { "match": "Dans cette biographie, le jeune peintre ignorait qu'il devait marquer tout son siècle.", "g": "devoir-imparfait" },
+        { "match": "Nous devions partir samedi matin et nous avons bien pris la route à l'aube.", "g": "devoir-imparfait" },
+        { "match": "Pourriez-vous me transmettre le compte rendu avant midi ?", "g": "pouvoir-cond" },
+        { "match": "Avec ce vent fort, la traversée pourrait prendre plus de temps que prévu.", "g": "pouvoir-cond" },
+        { "match": "Tu aurais pu m'appeler dès ton arrivée à l'aéroport.", "g": "pouvoir-cond" },
+        { "match": "J'aurais pu rester chez moi, mais j'aurais dû prévenir les organisateurs.", "g": "pouvoir-cond" },
+        { "match": "Tu m'accompagnes à la gare ? — Oui, je veux bien !", "g": "pouvoir-cond" },
+        { "match": "Elle aurait pu décrocher ce poste si elle avait envoyé son dossier à temps.", "g": "pouvoir-cond" },
+        { "match": "Grâce à son aide, nous avons pu réparer la fuite avant le soir.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Avec ce brouillard épais, l'avion n'a pas pu décoller à l'heure.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Dans sa jeunesse, mon grand-père pouvait marcher des heures en montagne.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Elle n'a pas voulu accepter l'offre, même si les conditions lui convenaient.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Il n'a pas voulu signer le document parce qu'il contestait cette clause.", "g": "pouvoir-pc-imparfait" },
+        { "match": "Peut-être qu'il viendra nous voir dimanche après-midi.", "g": "il-se-peut-que" },
+        { "match": "Il se peut qu'il vient ce soir.", "g": "il-se-peut-que" },
+        { "match": "Il est possible qu'elle soit déjà partie, mais il est probable qu'elle arrivera bientôt.", "g": "il-se-peut-que" },
+        { "match": "Il se pourrait que le festival change de lieu l'an prochain.", "g": "il-se-peut-que" },
+        { "match": "— Tu crois qu'il pleuvra demain ? — Ça se peut.", "g": "il-se-peut-que" },
+        { "match": "Il peut-être malade.", "g": "il-se-peut-que" },
+        { "match": "Peux-je consulter ce dossier quelques minutes ?", "g": "puis-je-detail" },
+        { "match": "Monsieur, puis-je vous poser une question sur ce règlement ?", "g": "puis-je-detail" },
+        { "match": "Est-ce que je peux emprunter votre stylo un instant ?", "g": "puis-je-detail" },
+        { "match": "Pourrais-je m'entretenir un moment avec la directrice ?", "g": "puis-je-detail" },
+        { "match": "Je n'arrive pas de dormir avec ce bruit.", "g": "permission-ability-phrases" },
+        { "match": "Je ne suis pas permis de sortir ce soir.", "g": "permission-ability-phrases" },
+        { "match": "Après plusieurs essais, elle a réussi à ouvrir la serrure bloquée.", "g": "permission-ability-phrases" },
+        { "match": "Cette bourse lui a permis de poursuivre ses recherches à Lyon.", "g": "permission-ability-phrases" },
+        { "match": "Il vient chercher ses clés qu'il a laissées ici ce matin.", "g": "periphrases-syntax" },
+        { "match": "Paul était dans le couloir : je viens de le croiser.", "g": "periphrases-syntax" },
+        { "match": "Je ne vais pas partir avant la fin de la conférence.", "g": "periphrases-syntax" },
+        { "match": "Dans un récit au passé, le passé récent s'emploie habituellement à l'imparfait : il venait de sortir.", "g": "periphrases-syntax" },
+        { "match": "Je le dois faire avant ce soir.", "g": "periphrases-syntax" },
+        { "match": "Je vais lui écrire ce soir pour confirmer notre rendez-vous.", "g": "periphrases-syntax" },
+        { "match": "Il vient de partir il y a dix minutes.", "g": "venir-de-no-time" },
+        { "match": "Ne bouge pas, ton colis vient juste d'arriver à l'accueil.", "g": "venir-de-no-time" },
+        { "match": "Je suis en train de savoir la réponse.", "g": "en-train-de-no-state" },
+        { "match": "D'habitude, Paul prépare le dîner pendant que nous mettons la table.", "g": "en-train-de-no-state" },
+        { "match": "Hier soir, nous étions en train de ranger le salon quand nos voisins ont frappé.", "g": "en-train-de-no-state" },
+        { "match": "Peu à peu, elle est en train de devenir beaucoup plus à l'aise à l'oral.", "g": "en-train-de-no-state" },
+        { "match": "Dès que la pluie a cessé, les jardiniers se sont mis à tailler les haies.", "g": "periphrases-more" },
+        { "match": "Quand tu auras fini de relire ton texte, envoie-le-moi.", "g": "periphrases-more" },
+        { "match": "Après des semaines d'hésitation, il a fini par accepter ce poste.", "g": "periphrases-more" },
+        { "match": "Malgré la fatigue, elle a continué à s'entraîner pour le concert.", "g": "periphrases-more" },
+        { "match": "La facture due avant vendredi a bien été réglée.", "g": "devoir-du-ortho" },
+        { "match": "Il a dû boire du café très fort pour rester éveillé.", "g": "devoir-du-ortho" },
+        { "match": "Cette annulation est due aux fortes rafales de vent.", "g": "devoir-du-ortho" },
+        { "match": "Les sommes dues aux fournisseurs seront virées demain.", "g": "devoir-du-ortho" },
+        { "match": "Dans ce roman, le cavalier faillit tomber dans le ravin.", "g": "faillir-tenses" },
+        { "match": "En arrivant au guichet, j'ai vu que j'avais failli oublier mon passeport.", "g": "faillir-tenses" },
+        { "match": "En apprenant la nouvelle, j'ai failli m'évanouir de surprise.", "g": "faillir-tenses" }
       ]
     }
   }

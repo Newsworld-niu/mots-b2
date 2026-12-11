@@ -1,0 +1,2065 @@
+{
+  "point": "modaux",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "items": [
+    {
+      "id": "devoir-obligation-guess-obligation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "devoir 现在时直接接不定式表示当下的义务与必须。",
+      "cue": "表当下义务（「必须」）",
+      "examples": [
+        "Je dois rendre ce rapport avant midi."
+      ],
+      "drills": [
+        { "s": "Je dois absolument rendre ce rapport avant midi, sinon mon équipe ne pourra pas avancer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "情态动词 devoir 表义务", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "devoir-obligation-guess-conjecture",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "devoir 现在时（doit + 不定式）可凭眼下迹象对当前情况作合理推测。",
+      "cue": "或凭迹象作当前推测（「大概是」）",
+      "examples": [
+        "Il n'est pas au bureau : il doit être malade."
+      ],
+      "drills": [
+        { "s": "Il n'est pas venu travailler : il doit être malade." },
+        { "s": "Ce n'est pas grave : ça doit être une angine." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 的认识情态推测义", "status": "unchecked" }
+      ],
+      "from": ["F-02"],
+      "cross": {
+        "topic": "devoir-conjecture-vs-reported",
+        "owner": { "point": "modaux", "rule": "devoir-obligation-guess" },
+        "peers": [
+          { "point": "cond-incertain", "rule": "incertain-vs-other-cond" }
+        ]
+      }
+    },
+    {
+      "id": "devoir-obligation-guess-conjugation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "掌握 devoir 直陈式现在时的核心变位：dois / doit / devons / doivent。",
+      "cue": "现在时变位为 dois / doit / devons / doivent",
+      "examples": [
+        "Les candidats doivent présenter une pièce d'identité, et il faut arriver en avance."
+      ],
+      "drills": [
+        { "s": "Les candidats doivent présenter une pièce d'identité à l'entrée." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "devoir 现在时变位", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "devoir-obligation-guess-err-devent",
+      "kind": "error",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "devoir 第三人称复数现在时写 doivent，不按 nous 词干错写成 devent。",
+      "cue": "devoir 在直陈式现在时 ils / elles 人称变位为 doivent",
+      "wrong": [
+        "Les élèves devent rendre leur copie avant midi."
+      ],
+      "examples": [
+        "Les candidats doivent présenter une pièce d'identité, et il faut arriver en avance."
+      ],
+      "drills": [
+        { "s": "Les élèves devent rendre leur copie avant midi." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "devoir 词干交替", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "devoir-obligation-guess-err-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "devoir 直接接动词不定式，不加介词 de（如 Je dois de partir）。",
+      "cue": "devoir 直接接不定式（不加 de）",
+      "wrong": [
+        "Je dois de partir avant midi."
+      ],
+      "examples": [
+        "Je dois rendre ce rapport avant midi."
+      ],
+      "drills": [
+        { "s": "Je dois de partir avant midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "半助动词直接接不定式", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "devoir-obligation-guess-owe-noun",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "devoir 直接接名词时意为「欠（钱、人情）」，与情态义区分。",
+      "cue": "devoir 直接接名词则表示「欠（钱、人情）」",
+      "examples": [
+        "Je te dois vingt euros pour les billets de concert."
+      ],
+      "drills": [
+        { "s": "Je te dois trente euros pour les billets de train." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "devoir 及物义", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "devoir-obligation-guess-il-faut-vs-devoir",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "devoir-obligation-guess",
+      "claim": "区分泛指需要的无人称 il faut 与有明确主语的 devoir。",
+      "cue": "泛指需要用无人称 il faut，指明谁该做用有主语的 devoir",
+      "examples": [
+        "Les candidats doivent présenter une pièce d'identité, et il faut arriver en avance."
+      ],
+      "drills": [
+        { "s": "Pour entrer dans cette salle, il faut présenter un badge." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il faut 与 devoir 对比", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "devoir-obligation-guess-formal-phrases",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "devoir-obligation-guess",
+      "claim": "辨认书面语义务表达 avoir à、être censé、être tenu de，读到能认。",
+      "cue": "être censé、être tenu de 表义务",
+      "examples": [
+        "Les participants sont tenus de signer le règlement, et le train est censé partir à huit heures."
+      ],
+      "drills": [
+        { "s": "Dans ce règlement, les locataires sont tenus de déclarer tout changement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "书面义务短语", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "devoir-cond-past-advice",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-cond-past",
+      "claim": "devoir 条件式现在时（devrais / devrait / devriez）用来温和提建议。",
+      "cue": "用于温和提建议或表达合理预计",
+      "examples": [
+        "Vous devriez rester au chaud pendant deux ou trois jours."
+      ],
+      "drills": [
+        { "s": "Tu devrais te reposer, tu as l'air fatigué." },
+        { "s": "Vous devriez rester au chaud pendant deux ou trois jours." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 条件式提建议", "status": "unchecked" }
+      ],
+      "from": ["F-09"],
+      "cross": {
+        "topic": "devoir-conditionnel-advice",
+        "owner": { "point": "modaux", "rule": "devoir-cond-past" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-advice-expect" }
+        ]
+      }
+    },
+    {
+      "id": "devoir-cond-past-expectation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-cond-past",
+      "claim": "devrait + 不定式用来表示按理应发生的合理预计。",
+      "cue": "用于温和提建议或表达合理预计",
+      "examples": [
+        "Le train devrait arriver à Lyon dans vingt minutes."
+      ],
+      "drills": [
+        { "s": "D'après les dernières estimations, le train devrait arriver à Lyon dans vingt minutes." },
+        { "s": "Le colis a été expédié ce matin : il devrait arriver jeudi au plus tard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "devrait 表合理预计", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "devoir-cond-past-aurais-du",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-cond-past",
+      "claim": "aurais dû + 不定式表示过去「本该做却没做」，带遗憾或责备。",
+      "cue": "表示过去「本该做却没做」",
+      "examples": [
+        "J'aurais dû t'écouter avant de signer ce contrat."
+      ],
+      "drills": [
+        { "s": "J'aurais dû t'écouter : maintenant, c'est trop tard." },
+        { "s": "Tu as raté le début du film : tu aurais dû partir dix minutes plus tôt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aurais dû 表过去未履行的义务", "status": "unchecked" }
+      ],
+      "from": ["F-11"],
+      "cross": {
+        "topic": "aurais-du-aurais-pu",
+        "owner": { "point": "cond-passe", "rule": "cp-regret-reproach" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-cond-past" },
+          { "point": "modaux", "rule": "pouvoir-cond" }
+        ]
+      }
+    },
+    {
+      "id": "devoir-cond-past-neg-regret",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-cond-past",
+      "claim": "否定式 n'aurais pas dû + 不定式表示过去「本不该做却做了」。",
+      "cue": "否定式 n'aurais pas dû 表示「本不该做却做了」",
+      "examples": [
+        "Je n'aurais pas dû lui répondre aussi brusquement."
+      ],
+      "drills": [
+        { "s": "Je n'aurais pas dû accepter cette mission sans lire les délais." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定条件式过去时表后悔", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "devoir-cond-past-err-pp",
+      "kind": "error",
+      "strength": "must",
+      "rule": "devoir-cond-past",
+      "claim": "aurais dû 后接动词不定式，不能接过去分词（如 J'aurais dû parti）。",
+      "cue": "注意 dû 后接不定式而非过去分词",
+      "wrong": [
+        "J'aurais dû parti plus tôt."
+      ],
+      "examples": [
+        "J'aurais dû t'écouter avant de signer ce contrat."
+      ],
+      "drills": [
+        { "s": "J'aurais dû parti plus tôt." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "情态动词复合时态后接不定式", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "devoir-cond-past-ai-du-vs-aurais-du",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "devoir-cond-past",
+      "claim": "区分 j'ai dû（过去实际不得不做了）与 j'aurais dû（过去本该做却没做）。",
+      "cue": "复合过去时 j'ai dû 表示过去确实「不得不」做了某事",
+      "examples": [
+        "Hier j'ai dû rentrer à pied, mais j'aurais dû vérifier l'horaire du dernier bus."
+      ],
+      "drills": [
+        { "s": "Hier, le pont était fermé, donc j'ai dû faire un long détour." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ai dû 与 aurais dû 对比", "status": "unchecked" }
+      ],
+      "from": ["F-14"],
+      "cross": {
+        "topic": "ai-du-vs-aurais-du",
+        "owner": { "point": "cond-passe", "rule": "cp-aurais-du-vs-ai-du" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-cond-past" }
+        ]
+      }
+    },
+    {
+      "id": "pouvoir-vs-savoir-skill",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pouvoir-vs-savoir",
+      "claim": "savoir + 不定式表示通过学习掌握的技能或本领。",
+      "cue": "savoir + 不定式指通过学习掌握的技能",
+      "examples": [
+        "Je sais nager, mais je ne peux pas nager aujourd'hui."
+      ],
+      "drills": [
+        { "s": "Je sais nager depuis l'âge de cinq ans." },
+        { "s": "— Tu sais faire du vélo ? — Oui, mon grand-père m'a appris quand j'avais six ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "savoir + 不定式表习得技能", "status": "unchecked" }
+      ],
+      "from": ["F-15"],
+      "cross": {
+        "topic": "savoir-vs-pouvoir",
+        "owner": { "point": "modaux", "rule": "pouvoir-vs-savoir" },
+        "peers": [
+          { "point": "mots-confondus", "rule": "mc-savoir-vs-pouvoir" }
+        ]
+      }
+    },
+    {
+      "id": "pouvoir-vs-savoir-permission-condition",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pouvoir-vs-savoir",
+      "claim": "pouvoir + 不定式表示客观条件允许、获得许可或存在可能性。",
+      "cue": "pouvoir 指眼下客观条件允许、获得许可或可能",
+      "examples": [
+        "Excusez-moi, est-ce que je peux ouvrir la fenêtre ?"
+      ],
+      "drills": [
+        { "s": "Excusez-moi, est-ce que je peux ouvrir la fenêtre ? Il fait très chaud dans cette salle." },
+        { "s": "Je me suis cassé le poignet : je sais jouer du piano, mais en ce moment je ne peux pas jouer." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pouvoir 情态含义", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "pouvoir-vs-savoir-context-choice",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pouvoir-vs-savoir",
+      "claim": "结合上下文区分此刻客观上做得到（pouvoir）与学过的本领（savoir），标明未学过技能时优先用 savoir。",
+      "cue": "结合上下文区分「学会的本领」与「此刻做得到」",
+      "examples": [
+        "Je sais nager, mais je ne peux pas nager aujourd'hui."
+      ],
+      "drills": [
+        { "s": "Je ne sais pas nager parce que je n'ai jamais appris." },
+        { "s": "Nadia sait lire une partition de musique, mais elle a oublié ses lunettes et ne peut rien déchiffrer aujourd'hui." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "savoir 与 pouvoir 语境分辨", "status": "unchecked" }
+      ],
+      "from": ["F-17", "A-02"]
+    },
+    {
+      "id": "pouvoir-vs-savoir-connaitre",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pouvoir-vs-savoir",
+      "claim": "区分 savoir（接从句或不定式）与 connaître（接人或地点等名词），读到能认。",
+      "cue": "savoir 常接从句或不定式而 connaître 接名词",
+      "examples": [
+        "Je sais qu'il habite ici, mais je ne connais pas son adresse exacte."
+      ],
+      "drills": [
+        { "s": "Je connais bien ce quartier, mais je ne sais pas où se trouve la poste." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "savoir 与 connaître 句法区分", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "pouvoir-vs-savoir-ne-saurais",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pouvoir-vs-savoir",
+      "claim": "书面语 je ne saurais + 不定式委婉表示「无法」，读到能认。",
+      "cue": "书面语 je ne saurais + 不定式表示「无法」",
+      "examples": [
+        "Je ne saurais vous répondre sans consulter le dossier."
+      ],
+      "drills": [
+        { "s": "Dans une lettre formelle, je ne saurais accepter une telle proposition." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "je ne saurais 书面情态用法", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "pouvoir-vs-savoir-vouloir-contrast",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pouvoir-vs-savoir",
+      "claim": "区分 vouloir（主观意愿）与 pouvoir（客观能力或许可）。",
+      "cue": "vouloir 表达意愿，与表许可或能力的 pouvoir 分工不同",
+      "examples": [
+        "Il veut venir avec nous, mais il ne peut pas quitter le bureau."
+      ],
+      "drills": [
+        { "s": "Clara veut nous accompagner ce soir, mais elle ne peut pas quitter son service." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vouloir 与 pouvoir 情态分工", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-il-ne-faut-pas",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "il ne faut pas + 不定式表示禁止或告诫（「不许、不要」）。",
+      "cue": "「不许、不该」用 il ne faut pas、tu ne dois pas",
+      "examples": [
+        "Dans ce laboratoire, il ne faut pas toucher aux produits sans gants."
+      ],
+      "drills": [
+        { "s": "Dans ce laboratoire, il ne faut pas toucher aux produits chimiques sans gants : c'est très dangereux." },
+        { "s": "Dans une bibliothèque, il ne faut pas parler à voix haute afin de ne pas gêner les autres lecteurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il ne faut pas 表禁止", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-not-obliged",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "表达「不必、没必要」用 ce n'est pas la peine de 或 ne pas être obligé de。",
+      "cue": "「不必、没必要」用 ce n'est pas la peine de",
+      "examples": [
+        "La table est déjà réservée : ce n'est pas la peine de téléphoner au restaurant.",
+        "Tu n'es pas obligé de venir si tu es occupé."
+      ],
+      "drills": [
+        { "s": "Tu peux venir à la réunion si le sujet t'intéresse, mais tu n'es pas obligé de venir : ta présence est facultative." },
+        { "s": "La table est déjà réservée : ce n'est pas la peine de téléphoner au restaurant." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "禁止与不必的表达区分", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-err-il-ne-faut-pas",
+      "kind": "error",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "表达「不必来」不能直译成表禁止的 il ne faut pas（如 Il ne faut pas venir demain…）。",
+      "cue": "把「不需要」直译成了 il ne faut pas",
+      "wrong": [
+        "Il ne faut pas venir demain, la réunion est annulée."
+      ],
+      "examples": [
+        "La table est déjà réservée : ce n'est pas la peine de téléphoner au restaurant."
+      ],
+      "drills": [
+        { "s": "Il ne faut pas venir demain, la réunion est annulée." },
+        { "s": "Maxime peut apporter un plat maison s'il en a envie, mais il ne faut pas cuisiner : j'ai déjà préparé tout le dîner." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il ne faut pas 误用为不必", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-ne-dois-pas",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "tu ne dois pas + 不定式用来劝阻或禁止（「不许、不该」）。",
+      "cue": "「不许、不该」用 il ne faut pas、tu ne dois pas",
+      "examples": [
+        "Tu ne dois pas conduire si tu es fatigué, et il n'est pas nécessaire de partir ce soir."
+      ],
+      "drills": [
+        { "s": "Tu ne dois pas conduire après avoir pris ce médicament." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne pas devoir 表禁止或劝阻", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-pas-besoin-necessaire",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "表达「不必」也可用 ne pas avoir besoin de 或 il n'est pas nécessaire de。",
+      "cue": "或 il n'est pas nécessaire de",
+      "examples": [
+        "Tu ne dois pas conduire si tu es fatigué, et il n'est pas nécessaire de partir ce soir."
+      ],
+      "drills": [
+        { "s": "Il n'est pas nécessaire d'imprimer le billet : la version sur téléphone suffit." },
+        { "s": "Il n'est pas nécessaire que Romain vienne dès huit heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "非必要情态短语", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-falloir-tenses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "掌握 falloir 的常用时态：il a fallu（过去不得不）与 il faudrait（最好）。",
+      "cue": "falloir 过去用 il a fallu",
+      "examples": [
+        "Hier, il a fallu refaire tout le calcul ; il faudrait vérifier les chiffres plus tôt."
+      ],
+      "drills": [
+        { "s": "Hier soir, il a fallu appeler un serrurier pour ouvrir la porte." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "falloir 时态变位", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-notices",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "辨认公共告示用语 Défense de… 与 Interdit de…，读到能认。",
+      "cue": "告示 Défense de… / Interdit de… 读到能认",
+      "examples": [
+        "Défense de fumer dans les couloirs ; interdit de stationner devant le portail."
+      ],
+      "drills": [
+        { "s": "Sur la porte de l'atelier, le panneau indique : Défense d'entrer sans casque." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无动词禁止告示结构", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "prohibition-vs-unnecessary-neg-scope",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "prohibition-vs-unnecessary",
+      "claim": "区分否定不定式（Tu peux ne pas venir 可以不来）与否定情态动词（Tu ne peux pas venir 不能来）的作用范围。",
+      "cue": "Tu peux ne pas venir（可以不来）",
+      "examples": [
+        "Tu peux ne pas venir à la fête, mais tu ne peux pas manquer l'examen."
+      ],
+      "drills": [
+        { "s": "La séance est facultative : tu peux ne pas venir si tu es débordé." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态动词与不定式的否定辖域", "status": "unchecked" }
+      ],
+      "from": ["A-01", "O-03"]
+    },
+    {
+      "id": "periphrases-stages-venir-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "venir de + 不定式表示动作刚刚完成。",
+      "cue": "venir de + 不定式（刚刚，注意保留介词 de）",
+      "examples": [
+        "Paul n'est pas là : il vient de sortir."
+      ],
+      "drills": [
+        { "s": "Paul n'est pas là, il vient de sortir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "近过去时 venir de", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "periphrases-stages-en-train-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "être en train de + 不定式表示动作正在进行。",
+      "cue": "être en train de + 不定式（正在）",
+      "examples": [
+        "J'étais en train de lire quand le téléphone a sonné."
+      ],
+      "drills": [
+        { "s": "Ne le dérange pas, il est en train de travailler." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "进行体短语 être en train de", "status": "unchecked" }
+      ],
+      "from": ["F-28"],
+      "cross": {
+        "topic": "periphrases-stages",
+        "owner": { "point": "modaux", "rule": "periphrases-stages" },
+        "peers": [
+          { "point": "present", "rule": "periphrases-present" }
+        ]
+      }
+    },
+    {
+      "id": "periphrases-stages-sur-le-point-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "être sur le point de + 不定式表示动作马上就要开始。",
+      "cue": "être sur le point de + 不定式（马上）",
+      "examples": [
+        "Dépêche-toi, le train est sur le point de partir !"
+      ],
+      "drills": [
+        { "s": "Dépêche-toi, le train est sur le point de partir !" },
+        { "s": "Quand l'orage a éclaté, les randonneurs étaient sur le point de rejoindre le refuge." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "紧迫将行短语 être sur le point de", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "periphrases-stages-aller-futur-proche",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "aller + 不定式表示动作将要发生。",
+      "cue": "aller + 不定式（将要）",
+      "examples": [
+        "Regarde ces nuages : il va pleuvoir ; hier aussi, il allait sortir quand son collègue venait d'arriver."
+      ],
+      "drills": [
+        { "s": "Regarde ces nuages noirs : il va pleuvoir d'un moment à l'autre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "近将来时 aller + 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "periphrases-stages-avoir-failli",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "avoir failli + 不定式表示差一点发生但最终没发生。",
+      "cue": "和 avoir failli + 不定式（差点儿，助动词用 avoir",
+      "examples": [
+        "J'ai glissé sur la glace et j'ai failli tomber."
+      ],
+      "drills": [
+        { "s": "J'ai glissé sur la glace et j'ai failli tomber." },
+        { "s": "Mon réveil n'a pas sonné ce matin : j'ai failli manquer mon train." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "半助动词 faillir", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "periphrases-stages-err-suis-failli",
+      "kind": "error",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "faillir 复合过去时助动词用 avoir，不能错写成 je suis failli。",
+      "cue": "助动词用 avoir，不说 *je suis failli",
+      "wrong": [
+        "je suis failli"
+      ],
+      "examples": [
+        "J'ai glissé sur la glace et j'ai failli tomber."
+      ],
+      "drills": [
+        { "s": "Sur le trottoir glacé, je suis failli tomber." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "faillir 助动词选择", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "periphrases-stages-past-perspective",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "叙述过去视角时，首动词用未完成过去时（venait de、allait、était en train de），allait 标示过去当时的即将发生。",
+      "cue": "叙述过去视角时，首动词用未完成过去时",
+      "examples": [
+        "J'étais en train de lire quand le téléphone a sonné.",
+        "Regarde ces nuages : il va pleuvoir ; hier aussi, il allait sortir quand son collègue venait d'arriver."
+      ],
+      "drills": [
+        { "s": "Hier soir, nous étions en train de dîner quand la panne d'électricité s'est produite." },
+        { "s": "Hier matin, quand je suis arrivé au bureau, ma collègue venait de quitter la salle de réunion." },
+        { "s": "Hier soir, il allait fermer la boutique quand un dernier client est entré." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去视角下的近过去、进行与近将来短语", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-07"]
+    },
+    {
+      "id": "periphrases-stages-err-vient-partir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "periphrases-stages",
+      "claim": "近过去时 venir de 不能漏掉介词 de（如 Le train vient partir）。",
+      "cue": "漏掉了近过去时必需的介词 de",
+      "wrong": [
+        "Le train vient partir : nous l'avons raté."
+      ],
+      "examples": [
+        "Paul n'est pas là : il vient de sortir."
+      ],
+      "drills": [
+        { "s": "Le train vient partir : nous l'avons raté." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "venir de 与 venir + 不定式区分", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "devoir-pc-ambiguous-forced",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-pc-ambiguous",
+      "claim": "有客观迫使原因时，a dû + 不定式表示过去一次性「不得不」。",
+      "cue": "有客观迫使原因时表示过去一次性被迫「不得不」",
+      "examples": [
+        "Le dernier métro a été supprimé, alors nous avons dû rentrer à pied."
+      ],
+      "drills": [
+        { "s": "Le dernier métro a été supprimé hier soir, alors nous avons dû rentrer à pied, ce qui nous a pris près d'une heure." },
+        { "s": "Il y a eu une fuite d'eau dans la cuisine hier soir : nous avons dû appeler un plombier en urgence." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 复合过去时表被迫", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "devoir-pc-ambiguous-guess-past",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-pc-ambiguous",
+      "claim": "凭现存线索推测过去原因时，a dû + 不定式表示「想必是、准是」。",
+      "cue": "凭现存线索推测过去时表示「想必是」",
+      "examples": [
+        "Elle ne répond pas depuis deux heures : elle a dû s'endormir."
+      ],
+      "drills": [
+        { "s": "Elle n'a pas répondu à mon message : elle a dû oublier." },
+        { "s": "Les volets sont fermés et la voiture n'est plus dans la cour : nos voisins ont dû partir en vacances." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "a dû 表过去推测", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "devoir-pc-ambiguous-no-oblige-for-guess",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "devoir-pc-ambiguous",
+      "claim": "表过去推测的 a dû 不能替换成只表客观被迫的 a été obligé de。",
+      "cue": "此时不能换 a été obligé de",
+      "examples": [
+        "Elle ne répond pas depuis deux heures : elle a dû s'endormir."
+      ],
+      "drills": [
+        { "s": "Le sol est encore tout mouillé ce matin : il a été obligé de pleuvoir pendant la nuit." },
+        { "s": "J'essaie de joindre Inès depuis deux heures, mais elle ne répond pas : elle a dû s'endormir devant la télévision." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "a dû 与 être obligé de 的语义边界", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "devoir-pc-ambiguous-vs-devait",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "devoir-pc-ambiguous",
+      "claim": "区分 devait（当时原定安排）与 a dû（一次性实际不得不）。",
+      "cue": "区别于未完成过去时 devait 表示的「当时原定安排」",
+      "examples": [
+        "Il devait partir à midi, mais à cause de la grève il a dû reporter son vol."
+      ],
+      "drills": [
+        { "s": "Il devait prendre le train de neuf heures, mais une grève a annulé le départ et il a dû louer une voiture." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "devait 与 a dû 的体貌对比", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "devoir-pc-ambiguous-doit-avoir-pp",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-pc-ambiguous",
+      "claim": "现在对过去作推断可用 doit avoir / doit être + 过去分词。",
+      "cue": "还常用 doit avoir / doit être + 过去分词",
+      "examples": [
+        "La lumière est éteinte : nos voisins doivent être déjà partis et ils doivent avoir fermé les volets."
+      ],
+      "drills": [
+        { "s": "La maison est silencieuse : ils doivent avoir déjà quitté le village." },
+        { "s": "Ils doivent être arrivés à Marseille depuis une heure." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "devoir 现在时 + 不定式过去时表推测", "status": "unchecked" }
+      ],
+      "from": ["A-04", "O-04"]
+    },
+    {
+      "id": "devoir-imparfait-plan",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-imparfait",
+      "claim": "devait + 不定式表示过去的原计划或安排，是否实现要看下文交代。",
+      "cue": "一是「原计划、本来预定要」（该计划本身是否实现要看下文交代）",
+      "examples": [
+        "Il devait venir déjeuner avec nous, mais il a eu un empêchement.",
+        "Nous devions partir dès samedi matin, puis la tempête a tout retardé."
+      ],
+      "drills": [
+        { "s": "Marc devait nous retrouver à la gare, mais son train a été supprimé." },
+        { "s": "Nous devions partir samedi matin et nous avons bien pris la route à l'aube." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 未完成过去时表原定安排", "status": "unchecked" }
+      ],
+      "from": ["F-68", "A-03"]
+    },
+    {
+      "id": "devoir-imparfait-habitual-duty",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "devoir-imparfait",
+      "claim": "devait + 不定式也可表示过去某一时期的惯常义务。",
+      "cue": "二是过去某个时期的惯常义务",
+      "examples": [
+        "À cette époque, je devais prendre le train de six heures tous les matins."
+      ],
+      "drills": [
+        { "s": "À cette époque, je devais traverser toute la ville à vélo chaque matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "devoir 未完成过去时表惯常义务", "status": "unchecked" }
+      ],
+      "from": ["F-69"]
+    },
+    {
+      "id": "devoir-imparfait-destiny",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "devoir-imparfait",
+      "claim": "书面传记与历史叙事里 devait + 不定式可表「后来注定……」，读到能认。",
+      "cue": "书面传记与历史叙事里可见「后来注定……」的用法",
+      "examples": [
+        "Enfant, il ignorait qu'il devait devenir l'un des grands écrivains du siècle."
+      ],
+      "drills": [
+        { "s": "Dans cette biographie, le jeune peintre ignorait qu'il devait marquer tout son siècle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "历史叙事中的 devait", "status": "unchecked" }
+      ],
+      "from": ["F-70"]
+    },
+    {
+      "id": "pouvoir-cond-request-possibility",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pouvoir-cond",
+      "claim": "pouvoir 条件式现在时用于委婉请求（Pourriez-vous）或表示可能性（pourrait）。",
+      "cue": "用于委婉请求（Pourriez-vous m'aider ?）或表示可能性",
+      "examples": [
+        "Pourriez-vous m'indiquer le chemin de la gare ?",
+        "Cette proposition pourrait résoudre le problème d'ici vendredi."
+      ],
+      "drills": [
+        { "s": "Pourriez-vous me transmettre le compte rendu avant midi ?" },
+        { "s": "Avec ce vent fort, la traversée pourrait prendre plus de temps que prévu." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pouvoir 条件式现在时", "status": "unchecked" }
+      ],
+      "from": ["F-62"]
+    },
+    {
+      "id": "pouvoir-cond-aurais-pu",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pouvoir-cond",
+      "claim": "aurais pu + 不定式表示过去有条件但未实现的「本可以」。",
+      "cue": "表示过去「本可以做（有条件但没做）」",
+      "examples": [
+        "Tu aurais pu me prévenir avant : nous aurions dû vérifier l'horaire ensemble."
+      ],
+      "drills": [
+        { "s": "Tu aurais pu m'appeler dès ton arrivée à l'aéroport." },
+        { "s": "Elle aurait pu décrocher ce poste si elle avait envoyé son dossier à temps." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aurais pu 表过去可能性", "status": "unchecked" }
+      ],
+      "from": ["F-63"],
+      "cross": {
+        "topic": "aurais-du-aurais-pu",
+        "owner": { "point": "cond-passe", "rule": "cp-regret-reproach" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-cond-past" },
+          { "point": "modaux", "rule": "pouvoir-cond" }
+        ]
+      }
+    },
+    {
+      "id": "pouvoir-cond-pu-vs-du",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pouvoir-cond",
+      "claim": "区分 aurais pu（本可以，强调条件）与 aurais dû（本该，强调义务）。",
+      "cue": "对比 aurais dû 表示「本该做（有义务却没做）」",
+      "examples": [
+        "Tu aurais pu me prévenir avant : nous aurions dû vérifier l'horaire ensemble."
+      ],
+      "drills": [
+        { "s": "J'aurais pu rester chez moi, mais j'aurais dû prévenir les organisateurs." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "aurais pu 与 aurais dû 语义区分", "status": "unchecked" }
+      ],
+      "from": ["F-64"]
+    },
+    {
+      "id": "pouvoir-cond-vouloir-bien",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pouvoir-cond",
+      "claim": "vouloir bien（Je veux bien / Je voudrais bien）用来客气地表示同意、愿意。",
+      "cue": "表达客气地同意或愿意某事时，常用 vouloir bien",
+      "examples": [
+        "Tu m'aides à porter cette table ? — Oui, je veux bien !"
+      ],
+      "drills": [
+        { "s": "Tu m'accompagnes à la gare ? — Oui, je veux bien !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vouloir bien 礼貌同意", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "pouvoir-pc-imparfait-a-pu",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pouvoir-pc-imparfait",
+      "claim": "过去叙事里 a pu 多表示做成了（也可表推测），n'a pas pu 表示客观受阻没能做成。",
+      "cue": "a pu 多表示最终做成了",
+      "examples": [
+        "Malgré la foule, nous avons pu obtenir deux places au premier rang."
+      ],
+      "drills": [
+        { "s": "Grâce à son aide, nous avons pu réparer la fuite avant le soir." },
+        { "s": "Avec ce brouillard épais, l'avion n'a pas pu décoller à l'heure." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pouvoir 复合过去时的结果义", "status": "unchecked" }
+      ],
+      "from": ["F-65"]
+    },
+    {
+      "id": "pouvoir-pc-imparfait-pouvait",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pouvoir-pc-imparfait",
+      "claim": "未完成过去时 pouvait 只交代当时具备条件或能力，不说明最后成没成。",
+      "cue": "未完成过去时 pouvait 只交代当时具备条件，不说明最后成没成",
+      "examples": [
+        "À vingt ans, il pouvait courir dix kilomètres sans s'arrêter."
+      ],
+      "drills": [
+        { "s": "Dans sa jeunesse, mon grand-père pouvait marcher des heures en montagne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pouvait 与 a pu 的体貌对比", "status": "unchecked" }
+      ],
+      "from": ["F-66"]
+    },
+    {
+      "id": "pouvoir-pc-imparfait-a-pu-guess",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pouvoir-pc-imparfait",
+      "claim": "a pu 在推测语境里也可表示「有可能曾……」（Il a pu se tromper），读到能认。",
+      "cue": "在推测语境里也可表示「有可能曾……」",
+      "examples": [
+        "Le dossier n'est plus sur le bureau : quelqu'un a pu le déplacer par erreur."
+      ],
+      "drills": [
+        { "s": "Le colis n'est pas arrivé : le transporteur a pu se tromper d'adresse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "a pu 的认识情态推测义", "status": "unchecked" }
+      ],
+      "from": ["F-67"]
+    },
+    {
+      "id": "pouvoir-pc-imparfait-voulu-vs-pu",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pouvoir-pc-imparfait",
+      "claim": "区分 n'a pas voulu（主观拒绝、不愿）与 n'a pas pu（客观受阻、没能）。",
+      "cue": "区分 n'a pas voulu（主观不愿、拒绝）与 n'a pas pu",
+      "examples": [
+        "Il n'a pas voulu signer le contrat, alors que sa collègue n'a pas pu venir à temps."
+      ],
+      "drills": [
+        { "s": "Elle n'a pas voulu accepter l'offre, même si les conditions lui convenaient." },
+        { "s": "Il n'a pas voulu signer le document parce qu'il contestait cette clause." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vouloir 与 pouvoir 在过去否定中的语义分化", "status": "unchecked" }
+      ],
+      "from": ["A-06"]
+    },
+    {
+      "id": "il-se-peut-que-subjonctif",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "il-se-peut-que",
+      "claim": "无人称结构 il se peut que 表示「有可能」，从句按规范接虚拟式。",
+      "cue": "从句按规范接虚拟式",
+      "examples": [
+        "Il se peut qu'il pleuve cet après-midi, prends un parapluie.",
+        "Il se peut que les résultats soient publiés dès demain matin."
+      ],
+      "drills": [
+        { "s": "Il se peut qu'il pleuve cet après-midi, prends un parapluie." },
+        { "s": "La circulation est très dense : il se peut que nous ayons un quart d'heure de retard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il se peut que + 虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-43"],
+      "cross": {
+        "topic": "il-se-peut-que-subjonctif",
+        "owner": { "point": "modaux", "rule": "il-se-peut-que" },
+        "peers": [
+          { "point": "subjonctif", "rule": "subj-triggers-doubt" }
+        ]
+      }
+    },
+    {
+      "id": "il-se-peut-que-vs-peut-etre-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "il-se-peut-que",
+      "claim": "区分 il se peut que（接虚拟式）与 peut-être que（接直陈式）。",
+      "cue": "与 il est probable que 接直陈式",
+      "examples": [
+        "Il est possible qu'elle vienne, mais il est probable qu'elle restera chez elle ; peut-être qu'elle téléphonera."
+      ],
+      "drills": [
+        { "s": "Peut-être qu'il viendra nous voir dimanche après-midi." },
+        { "s": "Peut-être qu'elle prendra le train de huit heures." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "peut-être que 后接直陈式", "status": "unchecked" }
+      ],
+      "from": ["F-44"],
+      "cross": {
+        "topic": "peut-etre-que-mood",
+        "owner": { "point": "modaux", "rule": "il-se-peut-que" },
+        "peers": [
+          { "point": "registre-inversion", "rule": "ri-adverb-inv-basic" }
+        ]
+      }
+    },
+    {
+      "id": "il-se-peut-que-err-indicatif",
+      "kind": "error",
+      "strength": "must",
+      "rule": "il-se-peut-que",
+      "claim": "il se peut que 后接虚拟式，不能用直陈式（如 Il se peut qu'il vient ce soir）。",
+      "cue": "在 il se peut que 后用了直陈式 vient",
+      "wrong": [
+        "Il se peut qu'il vient ce soir."
+      ],
+      "examples": [
+        "Il se peut qu'il pleuve cet après-midi, prends un parapluie."
+      ],
+      "drills": [
+        { "s": "Il se peut qu'il vient ce soir." },
+        { "s": "Prends un manteau : il se peut qu'il fait très frais ce soir près de la mer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il se peut que 从句语式", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "il-se-peut-que-possible-vs-probable",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "il-se-peut-que",
+      "claim": "区分 il est possible que（虚拟式）与肯定句 il est probable que（直陈式）。",
+      "cue": "与 il est probable que 接直陈式",
+      "examples": [
+        "Il est possible qu'elle vienne, mais il est probable qu'elle restera chez elle ; peut-être qu'elle téléphonera."
+      ],
+      "drills": [
+        { "s": "Il est possible qu'elle soit déjà partie, mais il est probable qu'elle arrivera bientôt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "possible 与 probable 后的语式", "status": "unchecked" }
+      ],
+      "from": ["F-46"],
+      "cross": {
+        "topic": "probable-possible",
+        "owner": { "point": "subj-indicatif", "rule": "mood-probable-possible" },
+        "peers": [
+          { "point": "subjonctif", "rule": "subj-triggers-doubt" },
+          { "point": "modaux", "rule": "il-se-peut-que" }
+        ]
+      }
+    },
+    {
+      "id": "il-se-peut-que-pourrait-weaker",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "il-se-peut-que",
+      "claim": "il se pourrait que 用条件式表达比 il se peut que 更弱的可能，读到能认。",
+      "cue": "更弱的可能用 il se pourrait que",
+      "examples": [
+        "Il se pourrait que la réunion soit reportée. — Ça se peut."
+      ],
+      "drills": [
+        { "s": "Il se pourrait que le festival change de lieu l'an prochain." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il se pourrait que 委婉推测", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "il-se-peut-que-ca-se-peut",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "il-se-peut-que",
+      "claim": "辨认口语常用简短答句 Ça se peut.（有可能），读到能认。",
+      "cue": "口语简答 Ça se peut.",
+      "examples": [
+        "Il se pourrait que la réunion soit reportée. — Ça se peut."
+      ],
+      "drills": [
+        { "s": "— Tu crois qu'il pleuvra demain ? — Ça se peut." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语答句 ça se peut", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "il-se-peut-que-err-peut-etre-verb",
+      "kind": "error",
+      "strength": "must",
+      "rule": "il-se-peut-que",
+      "claim": "带连字符的 peut-être 是副词，不能当动词写成 Il peut-être malade（应写 Il est peut-être 或 Il peut être）。",
+      "cue": "带连字符的 peut-être 是副词",
+      "wrong": [
+        "Il peut-être malade."
+      ],
+      "examples": [
+        "Il est peut-être malade, ou il peut être simplement fatigué."
+      ],
+      "drills": [
+        { "s": "Il peut-être malade." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 peut-être 与动词短语 peut être 区分", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "puis-je-detail-err-peux-je",
+      "kind": "error",
+      "strength": "must",
+      "rule": "puis-je-detail",
+      "claim": "pouvoir 第一人称单数倒装用 Puis-je，不能写成 Peux-je。",
+      "cue": "使用特殊倒装形式 Puis-je … ?，不说 *Peux-je",
+      "wrong": [
+        "Peux-je"
+      ],
+      "examples": [
+        "Puis-je vous aider à porter cette valise ?",
+        "Puis-je emprunter ce stylo un instant ?"
+      ],
+      "drills": [
+        { "s": "Peux-je consulter ce dossier quelques minutes ?" },
+        { "s": "Monsieur, puis-je vous poser une question sur ce règlement ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pouvoir 第一人称倒装 Puis-je", "status": "unchecked" }
+      ],
+      "from": ["F-71"]
+    },
+    {
+      "id": "puis-je-detail-prefer-est-ce-que",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "puis-je-detail",
+      "claim": "日常口语里问许可，用 Est-ce que je peux… ? 比正式倒装 Puis-je… ? 更自然。",
+      "cue": "日常口语里用 Est-ce que je peux … ? 更自然",
+      "examples": [
+        "Est-ce que je peux m'asseoir ici ?"
+      ],
+      "drills": [
+        { "s": "Est-ce que je peux emprunter votre stylo un instant ?" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "日常疑问与正式倒装语体选择", "status": "unchecked" }
+      ],
+      "from": ["F-72"]
+    },
+    {
+      "id": "puis-je-detail-pourrais-je",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "puis-je-detail",
+      "claim": "条件式倒装 Pourrais-je… ? 用于正式场合更委婉地请求，读到能认。",
+      "cue": "更委婉的条件式倒装 Pourrais-je … ? 也常用于正式场合",
+      "examples": [
+        "Pourrais-je parler à madame Moreau, s'il vous plaît ?"
+      ],
+      "drills": [
+        { "s": "Pourrais-je m'entretenir un moment avec la directrice ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式礼貌倒装 Pourrais-je", "status": "unchecked" }
+      ],
+      "from": ["F-73"]
+    },
+    {
+      "id": "permission-ability-phrases-droit-permis",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "permission-ability-phrases",
+      "claim": "掌握许可与禁止高频短语：avoir le droit de、il est permis / interdit de。",
+      "cue": "接 de 的有 avoir le droit de",
+      "examples": [
+        "Dans ce musée, il est interdit de photographier au flash.",
+        "Les enfants n'ont pas le droit de sortir seuls le soir."
+      ],
+      "drills": [
+        { "s": "Les enfants n'ont pas le droit de sortir seuls le soir." },
+        { "s": "Dans cette salle d'exposition, il est strictement interdit de photographier les œuvres au flash." },
+        { "s": "Dans ce parc municipal, il est permis de pique-niquer sur la grande pelouse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "许可与禁止短语介词搭配", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "permission-ability-phrases-oblige-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "permission-ability-phrases",
+      "claim": "être obligé de + 不定式表示被迫，过去分词 obligé 须随主语性数配合。",
+      "cue": "être obligé de（obligé 随主语配合）",
+      "examples": [
+        "Elle est obligée de partir tôt, mais elle est capable de finir ce projet."
+      ],
+      "drills": [
+        { "s": "La voiture de Claire est au garage cette semaine : chaque matin, elle est obligée de prendre le bus pour aller au travail." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être obligé de 的配合与介词", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "permission-ability-phrases-capable-arriver-mal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "permission-ability-phrases",
+      "claim": "区分能力短语介词：être capable de 接 de，arriver à 与 avoir du mal à 接 à。",
+      "cue": "接 à 的有 arriver à、avoir du mal à",
+      "examples": [
+        "Avec tout ce bruit, je n'arrive pas à me concentrer.",
+        "Elle est obligée de partir tôt, mais elle est capable de finir ce projet."
+      ],
+      "drills": [
+        { "s": "Sans entraînement régulier, personne n'est capable de courir un marathon." },
+        { "s": "Avec tout ce bruit dans la rue, je n'arrive pas à dormir." },
+        { "s": "J'ai du mal à comprendre son accent." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "能力短语介词 de 与 à", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "permission-ability-phrases-err-arriver-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "permission-ability-phrases",
+      "claim": "arriver 表示做得到时固定接介词 à，不能错写成 de（如 Je n'arrive pas de dormir）。",
+      "cue": "把介词 à 错写成了 de",
+      "wrong": [
+        "Je n'arrive pas de dormir avec ce bruit."
+      ],
+      "examples": [
+        "Avec tout ce bruit, je n'arrive pas à me concentrer."
+      ],
+      "drills": [
+        { "s": "Je n'arrive pas de dormir avec ce bruit." },
+        { "s": "Depuis que j'ai changé de lunettes, j'arrive de lire les petits caractères sans effort." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "arriver à + 不定式", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "permission-ability-phrases-err-suis-permis",
+      "kind": "error",
+      "strength": "must",
+      "rule": "permission-ability-phrases",
+      "claim": "il est permis de 是无人称结构，人作主语不说 Je ne suis pas permis de，改用 avoir le droit de。",
+      "cue": "人作主语表被允许，不说 je suis permis de",
+      "wrong": [
+        "Je ne suis pas permis de sortir ce soir."
+      ],
+      "examples": [
+        "Les enfants n'ont pas le droit de sortir seuls le soir."
+      ],
+      "drills": [
+        { "s": "Je ne suis pas permis de sortir ce soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il est permis de 无人称限制", "status": "unchecked" }
+      ],
+      "from": ["F-53"]
+    },
+    {
+      "id": "permission-ability-phrases-reussir-permettre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "permission-ability-phrases",
+      "claim": "掌握 réussir à、parvenir à 接 à，permettre à qqn de 接 de。",
+      "cue": "permettre à qqn de；接 à 的有 arriver à",
+      "examples": [
+        "Il a réussi à convaincre le jury, ce qui lui a permis de parvenir à son objectif."
+      ],
+      "drills": [
+        { "s": "Après plusieurs essais, elle a réussi à ouvrir la serrure bloquée." },
+        { "s": "Cette bourse lui a permis de poursuivre ses recherches à Lyon." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "réussir à、parvenir à 与 permettre de", "status": "unchecked" }
+      ],
+      "from": ["F-54"],
+      "cross": {
+        "topic": "verb-a-infinitive",
+        "owner": { "point": "verbes-prep", "rule": "vp-verb-a-inf" },
+        "peers": [
+          { "point": "modaux", "rule": "permission-ability-phrases" }
+        ]
+      }
+    },
+    {
+      "id": "periphrases-syntax-venir-vs-venir-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "periphrases-syntax",
+      "claim": "区分 venir + 不定式（前来做某事）与 venir de + 不定式（刚刚做完某事）。",
+      "cue": "区分 venir + 不定式（来做某事）与 venir de + 不定式",
+      "examples": [
+        "Il vient voir son médecin, alors que son frère vient de sortir de la clinique."
+      ],
+      "drills": [
+        { "s": "Il vient chercher ses clés qu'il a laissées ici ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "venir + 不定式与 venir de + 不定式对比", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "periphrases-syntax-pronoun-before-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-syntax",
+      "claim": "现代法语里，情态动词与阶段短语中的宾语代词放在不定式之前（Je viens de le voir）。",
+      "cue": "现代法语里宾语代词放在不定式之前",
+      "examples": [
+        "Je viens de le voir dans la cour, et je dois lui parler ce soir."
+      ],
+      "drills": [
+        { "s": "Paul était dans le couloir : je viens de le croiser." },
+        { "s": "Je vais lui écrire ce soir pour confirmer notre rendez-vous." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "半助动词结构中的代词位置", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "periphrases-syntax-neg-first-verb",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-syntax",
+      "claim": "动作阶段短语否定时，否定词 ne … pas 框住第一个变位动词（Je ne vais pas partir）。",
+      "cue": "否定词框住第一个变位动词",
+      "examples": [
+        "Je ne vais pas partir sans te prévenir."
+      ],
+      "drills": [
+        { "s": "Je ne vais pas partir avant la fin de la conférence." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词短语的否定位置", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "periphrases-syntax-tense-restriction",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "periphrases-syntax",
+      "claim": "近过去时（venir de）和近将来时（aller + 不定式）通常只用现在时或未完成过去时。",
+      "cue": "通常只用现在时或未完成过去时",
+      "examples": [
+        "En ce moment il va pleuvoir ; hier soir aussi, il allait pleuvoir quand nous venions de rentrer."
+      ],
+      "drills": [
+        { "s": "Dans un récit au passé, le passé récent s'emploie habituellement à l'imparfait : il venait de sortir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "近过去与近将来半助动词的时态限制", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "periphrases-syntax-err-pronoun-before-modal",
+      "kind": "error",
+      "strength": "must",
+      "rule": "periphrases-syntax",
+      "claim": "现代法语中宾语代词放在不定式前，不放到情态动词前（如 Je le dois faire）。",
+      "cue": "现代法语里，情态动词接不定式时宾语代词放在不定式之前",
+      "wrong": [
+        "Je le dois faire avant ce soir."
+      ],
+      "examples": [
+        "Je viens de le voir dans la cour, et je dois lui parler ce soir."
+      ],
+      "drills": [
+        { "s": "Je le dois faire avant ce soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现代法语代词附着于不定式", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "venir-de-no-time-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "venir-de-no-time",
+      "claim": "venir de 通常不与具体过去时间点（如 il y a dix minutes）连用，有具体时间时改用复合过去时。",
+      "cue": "通常不与 il y a dix minutes",
+      "examples": [
+        "Tu as manqué Antoine : il est parti il y a dix minutes.",
+        "Ne prépare pas de thé : Sophie vient de boire un café."
+      ],
+      "drills": [
+        { "s": "Tu as manqué Antoine : il est parti il y a dix minutes." },
+        { "s": "On arrive trop tard : le film a commencé il y a dix minutes." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "venir de 与具体过去时间状语的限制", "status": "unchecked" }
+      ],
+      "from": ["F-55"]
+    },
+    {
+      "id": "venir-de-no-time-err-il-y-a",
+      "kind": "error",
+      "strength": "must",
+      "rule": "venir-de-no-time",
+      "claim": "保留具体过去时间点 il y a dix minutes 时，不宜并用 venir de（应改用复合过去时）。",
+      "cue": "通常不与具体过去时间点连用",
+      "wrong": [
+        "Il vient de partir il y a dix minutes."
+      ],
+      "examples": [
+        "Tu as manqué Antoine : il est parti il y a dix minutes."
+      ],
+      "drills": [
+        { "s": "Il vient de partir il y a dix minutes." },
+        { "s": "Tu l'as raté de peu : le médecin vient de fermer son cabinet il y a cinq minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "venir de 与 il y a 搭配禁忌", "status": "unchecked" }
+      ],
+      "from": ["F-56"]
+    },
+    {
+      "id": "venir-de-no-time-juste",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "venir-de-no-time",
+      "claim": "强调「才刚刚」时可在 venir 与 de 之间插入 juste（Il vient juste de partir）。",
+      "cue": "可以在动词与 de 之间加 juste",
+      "examples": [
+        "Attends une seconde, le train vient juste d'entrer en gare."
+      ],
+      "drills": [
+        { "s": "Ne bouge pas, ton colis vient juste d'arriver à l'accueil." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "venir juste de 强调用法", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "en-train-de-no-state-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "en-train-de-no-state",
+      "claim": "être en train de 通常不用于 être、savoir、connaître、aimer 等持续状态或感情动词。",
+      "cue": "等持续状态或感情动词",
+      "examples": [
+        "Depuis longtemps, nos voisins savent que la rue va devenir piétonne."
+      ],
+      "drills": [
+        { "s": "Mes parents aiment beaucoup cette petite station balnéaire : ils y retournent chaque été." },
+        { "s": "Depuis longtemps, nos voisins savent que la rue va devenir piétonne." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "进行体与状态动词的限制", "status": "unchecked" }
+      ],
+      "from": ["F-58"],
+      "cross": {
+        "topic": "en-train-de-stative",
+        "owner": { "point": "modaux", "rule": "en-train-de-no-state" },
+        "peers": [
+          { "point": "present", "rule": "periphrases-present" }
+        ]
+      }
+    },
+    {
+      "id": "en-train-de-no-state-err-savoir",
+      "kind": "error",
+      "strength": "must",
+      "rule": "en-train-de-no-state",
+      "claim": "持续状态动词 savoir 不用 être en train de（如 Je suis en train de savoir la réponse）。",
+      "cue": "持续状态或感情动词通常不用进行结构",
+      "wrong": [
+        "Je suis en train de savoir la réponse."
+      ],
+      "examples": [
+        "Depuis longtemps, nos voisins savent que la rue va devenir piétonne."
+      ],
+      "drills": [
+        { "s": "Je suis en train de savoir la réponse." },
+        { "s": "Ne lui répète pas l'adresse : il est en train de savoir parfaitement où nous habitons." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "状态动词不用进行短语", "status": "unchecked" }
+      ],
+      "from": ["F-59"]
+    },
+    {
+      "id": "en-train-de-no-state-prefer-present",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "en-train-de-no-state",
+      "claim": "不需要特意强调动作正进行时，直接用直陈式现在时比 être en train de 更自然。",
+      "cue": "直接用直陈式现在时更自然",
+      "examples": [
+        "Il prépare le repas pendant que nous discutons au salon."
+      ],
+      "drills": [
+        { "s": "D'habitude, Paul prépare le dîner pendant que nous mettons la table." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在时与进行体的语用选择", "status": "unchecked" }
+      ],
+      "from": ["F-60"]
+    },
+    {
+      "id": "en-train-de-no-state-past-background",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-train-de-no-state",
+      "claim": "描述过去正在进行的背景动作时用 était en train de + 不定式。",
+      "cue": "讲过去进行中的背景时用 était en train de",
+      "examples": [
+        "Quand la pluie a commencé, nous étions en train de traverser le pont."
+      ],
+      "drills": [
+        { "s": "Hier soir, nous étions en train de ranger le salon quand nos voisins ont frappé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "未完成过去时配进行短语", "status": "unchecked" }
+      ],
+      "from": ["F-61"]
+    },
+    {
+      "id": "en-train-de-no-state-entering-process",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "en-train-de-no-state",
+      "claim": "描写逐步进入某状态的过程（如 être en train de comprendre / de devenir）时可用进行式，读到能认。",
+      "cue": "描写逐步进入或变成某种状态的过程时",
+      "examples": [
+        "À force de pratiquer, il est en train de comprendre la nuance et de devenir plus à l'aise."
+      ],
+      "drills": [
+        { "s": "Peu à peu, elle est en train de devenir beaucoup plus à l'aise à l'oral." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "状态变化过程中的进行体", "status": "unchecked" }
+      ],
+      "from": ["A-08"]
+    },
+    {
+      "id": "periphrases-more-start-continue-finish",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-more",
+      "claim": "掌握高频阶段短语及介词：se mettre à（开始）、continuer à（继续）、finir de（做完）。",
+      "cue": "se mettre à + 不定式（开始着手做）",
+      "examples": [
+        "Dès que le calme est revenu, elle s'est mise à travailler et a continué à lire jusqu'au soir.",
+        "Quand tu auras fini de ranger la cuisine, viens nous rejoindre."
+      ],
+      "drills": [
+        { "s": "Dès que la pluie a cessé, les jardiniers se sont mis à tailler les haies." },
+        { "s": "Quand tu auras fini de relire ton texte, envoie-le-moi." },
+        { "s": "Malgré la fatigue, elle a continué à s'entraîner pour le concert." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "开始、持续与终结动词短语介词", "status": "unchecked" }
+      ],
+      "from": ["F-79"],
+      "cross": {
+        "topic": "commencer-finir-prepositions",
+        "owner": { "point": "verbes-prep", "rule": "vp-commencer-finir-decider" },
+        "peers": [
+          { "point": "modaux", "rule": "periphrases-more" }
+        ]
+      }
+    },
+    {
+      "id": "periphrases-more-finir-par",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "periphrases-more",
+      "claim": "finir par + 不定式表示经过一番波折后「终于、最终……」。",
+      "cue": "finir par + 不定式表示经过一番波折后「终于、最终……」",
+      "examples": [
+        "Après trois heures de discussion, ils ont fini par trouver un compromis."
+      ],
+      "drills": [
+        { "s": "Après des semaines d'hésitation, il a fini par accepter ce poste." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "finir par + 不定式结果义", "status": "unchecked" }
+      ],
+      "from": ["F-80"]
+    },
+    {
+      "id": "devoir-du-ortho-circumflex",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "devoir-du-ortho",
+      "claim": "devoir 过去分词仅阳性单数带长音符 dû（拼写在「复合过去时」主讲，此处回指、读到能认）。",
+      "cue": "这一正字法在「复合过去时」主讲，此处回指、读到能认",
+      "examples": [
+        "J'ai dû annuler mon rendez-vous au dernier moment.",
+        "La somme due sera versée avant la fin du mois."
+      ],
+      "drills": [
+        { "s": "La facture due avant vendredi a bien été réglée." },
+        { "s": "Les sommes dues aux fournisseurs seront virées demain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "过去分词 dû 的长音符规则", "status": "unchecked" }
+      ],
+      "from": ["F-74"],
+      "cross": {
+        "topic": "du-circumflex-spelling",
+        "owner": { "point": "passe-compose", "rule": "du-circumflex" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-du-ortho" }
+        ]
+      }
+    },
+    {
+      "id": "devoir-du-ortho-vs-article-du",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "devoir-du-ortho",
+      "claim": "区分过去分词 dû 与缩合 / 部分冠词 du（拼写在「复合过去时」主讲，此处回指、读到能认）。",
+      "cue": "用于区分缩合 / 部分冠词 du",
+      "examples": [
+        "J'ai dû annuler mon rendez-vous au dernier moment."
+      ],
+      "drills": [
+        { "s": "Il a dû boire du café très fort pour rester éveillé." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "dû 与 du 区分", "status": "unchecked" }
+      ],
+      "from": ["F-75"]
+    },
+    {
+      "id": "devoir-du-ortho-du-a-noun",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "devoir-du-ortho",
+      "claim": "短语 dû à + 名词表示「由于……」且随名词性数配合（拼写在「复合过去时」主讲，此处回指、读到能认）。",
+      "cue": "固定短语 dû à + 名词表示「由于……」，同样随名词性数配合",
+      "examples": [
+        "Ce retard est dû à la tempête, et cette coupure est due au vent fort."
+      ],
+      "drills": [
+        { "s": "Cette annulation est due aux fortes rafales de vent." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dû à 配合与长音符", "status": "unchecked" }
+      ],
+      "from": ["F-76"]
+    },
+    {
+      "id": "faillir-tenses-literary-pqp",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "faillir-tenses",
+      "claim": "辨认 faillir 在书面叙事中的简单过去时（il faillit）与愈过去时（j'avais failli），读到能认。",
+      "cue": "书面叙事里也常见简单过去时（il faillit tomber）",
+      "examples": [
+        "Il faillit glisser sur les marches humides du quai.",
+        "À l'aéroport, j'ai réalisé que j'avais failli oublier mon passeport."
+      ],
+      "drills": [
+        { "s": "Dans ce roman, le cavalier faillit tomber dans le ravin." },
+        { "s": "En arrivant au guichet, j'ai vu que j'avais failli oublier mon passeport." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faillir 的简单过去时与愈过去时", "status": "unchecked" }
+      ],
+      "from": ["F-77"]
+    },
+    {
+      "id": "faillir-tenses-reflexive-inf",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "faillir-tenses",
+      "claim": "faillir 后接代词式不定式时，自反代词属于后面的不定式，faillir 助动词仍用 avoir，读到能认。",
+      "cue": "自反代词属于后面的不定式，faillir 的助动词依然是 avoir",
+      "examples": [
+        "La porte s'est refermée et j'ai failli me coincer les doigts."
+      ],
+      "drills": [
+        { "s": "En apprenant la nouvelle, j'ai failli m'évanouir de surprise." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faillir 后接代词式不定式", "status": "unchecked" }
+      ],
+      "from": ["F-78"]
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "devoir + 不定式：义务" },
+    { "id": "F-02", "by": "fable", "text": "doit + 不定式：对现在的推测" },
+    { "id": "F-03", "by": "fable", "text": "dois / doit / devons / doivent" },
+    { "id": "F-04", "by": "fable", "text": "误用：Les élèves devent rendre…" },
+    { "id": "F-05", "by": "fable", "text": "误用：Je dois de partir avant midi." },
+    { "id": "F-06", "by": "fable", "text": "devoir + 名词 = 欠" },
+    { "id": "F-07", "by": "fable", "text": "il faut（泛指）vs devoir（有主语）" },
+    { "id": "F-08", "by": "fable", "text": "avoir à、être censé、être tenu de" },
+    { "id": "F-09", "by": "fable", "text": "devrais / devrait：建议" },
+    { "id": "F-10", "by": "fable", "text": "devrait：合理预计" },
+    { "id": "F-11", "by": "fable", "text": "aurais dû + 不定式：本该" },
+    { "id": "F-12", "by": "fable", "text": "n'aurais pas dû：不该（却做了）" },
+    { "id": "F-13", "by": "fable", "text": "误用：J'aurais dû parti plus tôt." },
+    { "id": "F-14", "by": "fable", "text": "j'ai dû（不得不）vs j'aurais dû（本该）" },
+    { "id": "F-15", "by": "fable", "text": "savoir + 不定式：学会的本领" },
+    { "id": "F-16", "by": "fable", "text": "pouvoir：条件允许 / 许可 / 可能" },
+    { "id": "F-17", "by": "fable", "text": "误用：Je ne peux pas nager : je n'ai…" },
+    { "id": "F-18", "by": "fable", "text": "savoir + 从句 vs connaître + 名词" },
+    { "id": "F-19", "by": "fable", "text": "je ne saurais + 不定式：书面的「无法」" },
+    { "id": "F-20", "by": "fable", "text": "il ne faut pas：不许 / 不要" },
+    { "id": "F-21", "by": "fable", "text": "不必：ce n'est pas la peine de…" },
+    { "id": "F-22", "by": "fable", "text": "误用：Il ne faut pas venir demain…" },
+    { "id": "F-23", "by": "fable", "text": "tu ne dois pas：不许 / 不该" },
+    { "id": "F-24", "by": "fable", "text": "ne pas avoir besoin de / pas nécessaire" },
+    { "id": "F-25", "by": "fable", "text": "il a fallu（不得不）、il faudrait（最好）" },
+    { "id": "F-26", "by": "fable", "text": "告示：Défense de…、Interdit de…" },
+    { "id": "F-27", "by": "fable", "text": "venir de + 不定式：刚刚" },
+    { "id": "F-28", "by": "fable", "text": "être en train de：正在" },
+    { "id": "F-29", "by": "fable", "text": "être sur le point de：马上" },
+    { "id": "F-30", "by": "fable", "text": "aller + 不定式：将要" },
+    { "id": "F-31", "by": "fable", "text": "avoir failli + 不定式：差点" },
+    { "id": "F-32", "by": "fable", "text": "误用：*je suis failli" },
+    { "id": "F-33", "by": "fable", "text": "过去：venait de / allait / était en…" },
+    { "id": "F-34", "by": "fable", "text": "误用：Le train vient partir…" },
+    { "id": "F-35", "by": "fable", "text": "venir + 不定式（来做）vs venir de（刚做）" },
+    { "id": "F-36", "by": "fable", "text": "代词放在不定式前：Je viens de le voir" },
+    { "id": "F-37", "by": "fable", "text": "否定框住首动词：Je ne vais pas partir" },
+    { "id": "F-38", "by": "fable", "text": "近过去 / 近将来只用现在时或未完成过去时" },
+    { "id": "F-39", "by": "fable", "text": "a dû：不得不（有客观原因）" },
+    { "id": "F-40", "by": "fable", "text": "a dû：想必是（推测过去）" },
+    { "id": "F-41", "by": "fable", "text": "推测义不能换 a été obligé de" },
+    { "id": "F-42", "by": "fable", "text": "devait（当时的安排）vs a dû（一次性不得不）" },
+    { "id": "F-43", "by": "fable", "text": "il se peut que + 虚拟式" },
+    { "id": "F-44", "by": "fable", "text": "peut-être que + 直陈式" },
+    { "id": "F-45", "by": "fable", "text": "误用：Il se peut qu'il vient ce soir." },
+    { "id": "F-46", "by": "fable", "text": "il est possible / probable que" },
+    { "id": "F-47", "by": "fable", "text": "il se pourrait que：更弱的可能" },
+    { "id": "F-48", "by": "fable", "text": "答句：Ça se peut." },
+    { "id": "F-49", "by": "fable", "text": "avoir le droit de；permis / interdit" },
+    { "id": "F-50", "by": "fable", "text": "être obligé de（obligé 配合）" },
+    { "id": "F-51", "by": "fable", "text": "être capable de；arriver à；avoir du mal à" },
+    { "id": "F-52", "by": "fable", "text": "误用：Je n'arrive pas de dormir…" },
+    { "id": "F-53", "by": "fable", "text": "误用：Je suis interdit de sortir ce soir." },
+    { "id": "F-54", "by": "fable", "text": "réussir à、parvenir à；permettre à qqn de" },
+    { "id": "F-55", "by": "fable", "text": "venir de 不与具体过去时间点连用" },
+    { "id": "F-56", "by": "fable", "text": "误用：Il vient de partir il y a dix…" },
+    { "id": "F-57", "by": "fable", "text": "可加 juste：Il vient juste de partir" },
+    { "id": "F-58", "by": "fable", "text": "en train de 不用于状态 / 感情动词" },
+    { "id": "F-59", "by": "fable", "text": "误用：Je suis en train de savoir…" },
+    { "id": "F-60", "by": "fable", "text": "不强调时直接用现在时更自然" },
+    { "id": "F-61", "by": "fable", "text": "était en train de：过去进行的背景" },
+    { "id": "F-62", "by": "fable", "text": "pourriez-vous：客气请求；pourrait：可能" },
+    { "id": "F-63", "by": "fable", "text": "aurais pu + 不定式：本可以" },
+    { "id": "F-64", "by": "fable", "text": "aurais pu（本可以）vs aurais dû（本该）" },
+    { "id": "F-65", "by": "fable", "text": "a pu：做成了；n'a pas pu：没能" },
+    { "id": "F-66", "by": "fable", "text": "pouvait：当时有条件（成没成不交代）" },
+    { "id": "F-67", "by": "fable", "text": "a pu 也可表推测：Il a pu se tromper" },
+    { "id": "F-68", "by": "fable", "text": "devait + 不定式：原计划（常未实现）" },
+    { "id": "F-69", "by": "fable", "text": "devait：当时的惯常义务" },
+    { "id": "F-70", "by": "fable", "text": "叙事里的「后来注定」：il devait mourir…" },
+    { "id": "F-71", "by": "fable", "text": "误用：*Peux-je" },
+    { "id": "F-72", "by": "fable", "text": "日常用 Est-ce que je peux… ? 更自然" },
+    { "id": "F-73", "by": "fable", "text": "Pourrais-je… ?：更委婉" },
+    { "id": "F-74", "by": "fable", "text": "dû 仅阳性单数带长音符" },
+    { "id": "F-75", "by": "fable", "text": "dû（分词）vs du（de + le）" },
+    { "id": "F-76", "by": "fable", "text": "dû à + 名词：由于（要配合）" },
+    { "id": "F-77", "by": "fable", "text": "il faillit、j'avais failli" },
+    { "id": "F-78", "by": "fable", "text": "自反代词属于后面的不定式" },
+    { "id": "F-79", "by": "fable", "text": "se mettre à、finir de、continuer à" },
+    { "id": "F-80", "by": "fable", "text": "finir par + 不定式：终于" },
+    { "id": "A-01", "by": "astra", "text": "否定情态与否定不定式的作用范围" },
+    { "id": "A-02", "by": "astra", "text": "用上下文区分做得到与学会的技能" },
+    { "id": "A-03", "by": "astra", "text": "计划义 devait 本身不交代实现与否" },
+    { "id": "A-04", "by": "astra", "text": "doit avoir + 分词：现在对过去的推断" },
+    { "id": "A-05", "by": "astra", "text": "vouloir 表意愿，pouvoir 表许可或能力" },
+    { "id": "A-06", "by": "astra", "text": "ne veut pas（不愿）与 ne peut pas（不能）分开" },
+    { "id": "A-07", "by": "astra", "text": "过去的近将来标示过去当时的视角" },
+    { "id": "A-08", "by": "astra", "text": "进行式可描写进入某状态的过程" },
+    { "id": "O-01", "by": "opus", "text": "误用：Il peut-être malade." },
+    { "id": "O-02", "by": "opus", "text": "误用：Je le dois faire." },
+    { "id": "O-03", "by": "opus", "text": "Tu peux ne pas venir ≠ ne peux pas" },
+    { "id": "O-04", "by": "opus", "text": "doit avoir / être + 分词：推测过去" },
+    { "id": "O-05", "by": "opus", "text": "vouloir bien：同意、愿意" }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "非本批点的 3 条 related 边（interrogation、imparfait、pc-imparfait）",
+      "positions": {
+        "fable": "接受为完成 Puis-je 与近过去/近将来同 topic 互链而给 3 个非本批点追加 related 边",
+        "opus": "接受，指出 C9 强制要求端点所在点列进 related / prereq",
+        "astra": "提醒跨出本批边界须明确交由用户授权"
+      },
+      "ruling": "在独立提交（步骤 7）里追加这 3 条 related 边与对应 cross 互链，并在 PR 草稿置顶单列请用户确认、提供一键回滚方式",
+      "reason": "既落实任务书点名的同 topic 双向回指要求，又不放松 C9 检查，且便于用户按单提交审核或回滚。",
+      "items": [
+        "puis-je-detail-err-peux-je",
+        "periphrases-stages-past-perspective",
+        "devoir-pc-ambiguous-vs-devait",
+        "pouvoir-pc-imparfait-a-pu"
+      ],
+      "candidates": ["F-71", "F-33", "F-42", "F-65"]
+    },
+    {
+      "id": "D2",
+      "topic": "Je ne peux pas nager（F-17 / A-02）不做错卡",
+      "positions": {
+        "fable": "初稿拟作错卡",
+        "astra": "指出 Je ne peux pas nager 本身合语法，不能判为语法错误，应靠上下文区分"
+      },
+      "ruling": "改为 boundary 考点并与 A-02 合并，不建错卡；出带「没学过」线索的选择题（h 注明选最贴切的说法）",
+      "reason": "避免把合法法语句子错教成语法错误。",
+      "items": ["pouvoir-vs-savoir-context-choice"],
+      "candidates": ["F-17", "A-02"]
+    },
+    {
+      "id": "D3",
+      "topic": "F-53 错卡替换（Je ne suis pas permis de sortir ce soir.）",
+      "positions": {
+        "fable": "初稿用 Je suis interdit de sortir ce soir.",
+        "astra": "主张保留并与 Il m'est interdit de 对照",
+        "opus": "主张替换，因为 être interdit de 以人作主语在现代法语中存在实际用例"
+      },
+      "ruling": "替换为 Je ne suis pas permis de sortir ce soir.，并在规则正文与 decide 中去掉任何把「être interdit de + 人作主语」说成错误的句子",
+      "reason": "être permis de 以人作主语才属明确错误，替换后法语规范无争议。",
+      "items": ["permission-ability-phrases-err-suis-permis"],
+      "candidates": ["F-53"]
+    },
+    {
+      "id": "D4",
+      "topic": "vouloir 相关考点的收录范围与挂靠位置",
+      "positions": {
+        "fable": "初稿未单列 vouloir",
+        "astra": "提名 A-05 与 A-06",
+        "opus": "建议只收最关键的几条，不另立新规则也不重复变位表"
+      },
+      "ruling": "收入 A-05（pouvoir-vs-savoir）、A-06（pouvoir-pc-imparfait，裁为 must 以与 pc-imparfait 清单一致）和 O-05（pouvoir-cond），不单开规则",
+      "reason": "补齐 vouloir 与 pouvoir 易混的意愿/拒绝/礼貌同意三条高频考点，同时保持结构紧凑。",
+      "items": [
+        "pouvoir-vs-savoir-vouloir-contrast",
+        "pouvoir-pc-imparfait-voulu-vs-pu",
+        "pouvoir-cond-vouloir-bien"
+      ],
+      "candidates": ["A-05", "A-06", "O-05"]
+    },
+    {
+      "id": "D5",
+      "topic": "modaux 规则换层与 devoir-du-ortho 定位",
+      "positions": {
+        "fable": "提议将 devoir-imparfait、puis-je-detail 升入 advanced，新增 periphrases-more 放 advanced",
+        "opus": "同意上述三条进 advanced；devoir-du-ortho 留在 detail 且强度定为 recognize"
+      },
+      "ruling": "devoir-imparfait、puis-je-detail、periphrases-more 进入 advanced；devoir-du-ortho 留 detail 且全部 recognize，claim 写明拼写主讲在复合过去时",
+      "reason": "原计划 devait、Puis-je 倒装与 se mettre à / finir par 属 B1 常用核心进阶，而 dû 长音符拼写已在 passe-compose 承担 must 主讲。",
+      "items": [
+        "devoir-imparfait-plan",
+        "puis-je-detail-err-peux-je",
+        "periphrases-more-start-continue-finish",
+        "devoir-du-ortho-circumflex"
+      ],
+      "candidates": ["F-68", "F-71", "F-79", "F-74"]
+    },
+    {
+      "id": "D6",
+      "topic": "从 periphrases-stages 拆出 periphrases-syntax",
+      "positions": {
+        "opus": "主张将代词位置、否定位置、venir vs venir de 及近过去/近将来时态限制独立成新规则 periphrases-syntax",
+        "fable": "同意拆分，避免 periphrases-stages 规则过载"
+      },
+      "ruling": "新增 advanced 规则 periphrases-syntax 承接 F-35 至 F-38 与 O-02",
+      "reason": "将阶段短语的语义介绍与句法约束分离，每条规则职责单一、不超过 10 条考点。",
+      "items": [
+        "periphrases-syntax-venir-vs-venir-de",
+        "periphrases-syntax-pronoun-before-inf",
+        "periphrases-syntax-err-pronoun-before-modal"
+      ],
+      "candidates": ["F-35", "F-36", "O-02"]
+    },
+    {
+      "id": "D7",
+      "topic": "doit avoir / être + 分词（A-04 / O-04）的合并与挂靠规则",
+      "positions": {
+        "astra": "提名 A-04，原拟挂在 devoir-obligation-guess",
+        "opus": "提名 O-04 补充 être 助动词并建议合并后挂在 devoir-pc-ambiguous"
+      },
+      "ruling": "A-04 与 O-04 合并，挂入 devoir-pc-ambiguous",
+      "reason": "语义上同属对过去情况的推断，与 a dû 推测义放在同一规则便于对比。",
+      "items": ["devoir-pc-ambiguous-doit-avoir-pp"],
+      "candidates": ["A-04", "O-04"]
+    },
+    {
+      "id": "D8",
+      "topic": "F-25、F-46、F-54、F-79、F-80 升为 must",
+      "positions": {
+        "fable": "初稿部分归入偏低强度",
+        "opus": "主张全部升为 must，属于 B1 主动产出的高频情态与阶段表达"
+      },
+      "ruling": "F-25、F-46、F-54、F-79、F-80 全部裁定为 must",
+      "reason": "il a fallu / il faudrait、probable vs possible、réussir à / permettre de、se mettre à / finir par 均为 B1 高频核心结构。",
+      "items": [
+        "prohibition-vs-unnecessary-falloir-tenses",
+        "il-se-peut-que-possible-vs-probable",
+        "permission-ability-phrases-reussir-permettre",
+        "periphrases-more-start-continue-finish",
+        "periphrases-more-finir-par"
+      ],
+      "candidates": ["F-25", "F-46", "F-54", "F-79", "F-80"]
+    },
+    {
+      "id": "D9",
+      "topic": "F-38、F-65、F-68 的精确措辞裁决",
+      "positions": {
+        "fable": "初稿写「只用现在时或未完成」「a pu 做成了」「devait 常未实现」",
+        "astra": "指出三处均偏绝对，要求分别改写为「通常只用」「多表示做成了，也可表推测」「是否实现看下文」"
+      },
+      "ruling": "全部采纳 Astra 措辞修订，同步写入规则正文、claim 与例句练习",
+      "reason": "避免把常见倾向写成绝对规律，保持法语事实准确。",
+      "items": [
+        "periphrases-syntax-tense-restriction",
+        "pouvoir-pc-imparfait-a-pu",
+        "devoir-imparfait-plan"
+      ],
+      "candidates": ["F-38", "F-65", "F-68", "A-03"]
+    },
+    {
+      "id": "D10",
+      "topic": "aurais dû / aurais pu 跨点主讲归属",
+      "positions": {
+        "fable": "初稿拟由 modaux 主讲",
+        "opus": "建议 aurais pu 由 cond-passe 主讲"
+      },
+      "ruling": "统一由 cond-passe#cp-regret-reproach 主讲 topic aurais-du-aurais-pu，modaux#devoir-cond-past 与 modaux#pouvoir-cond 共同回指",
+      "reason": "条件式过去时的遗憾与责备在 cond-passe 集中系统展开，统一主讲避免两处分散。",
+      "items": ["devoir-cond-past-aurais-du", "pouvoir-cond-aurais-pu"],
+      "candidates": ["F-11", "F-63"]
+    },
+    {
+      "id": "D11",
+      "topic": "il-se-peut-que 跨点主讲与不接 interrogation",
+      "positions": {
+        "fable": "评估 PR #43 遗留的 modaux#il-se-peut-que 跨点归属",
+        "opus": "确认主讲定在 modaux，互链 registre-inversion（peut-etre-que-mood）与 subjonctif（il-se-peut-que-subjonctif）；interrogation 不讲该语式现象，不硬接"
+      },
+      "ruling": "modaux#il-se-peut-que 作为两个 topic 的主讲点，分别与 registre-inversion 和 subjonctif 互链，不接 interrogation",
+      "reason": "精准对应各点实际讲解范围，不制造无实质关系的跨点边。",
+      "items": ["il-se-peut-que-subjonctif", "il-se-peut-que-vs-peut-etre-que"],
+      "candidates": ["F-43", "F-44"]
+    },
+    {
+      "id": "D12",
+      "topic": "past-periphrases 预先纳入 discours-indirect#di-proche-shift",
+      "positions": {
+        "astra": "建议在步骤 7 扩展 past-periphrases 时预先写入 discours-indirect#di-proche-shift",
+        "fable": "同意预先写入签名，使第 9 批只需回指而无需再改已有清单"
+      },
+      "ruling": "步骤 7 在 past-periphrases 的 peers 中一并纳入 modaux#periphrases-stages 与 discours-indirect#di-proche-shift",
+      "reason": "避免后批重复修改 imparfait、pc-imparfait 和 modaux 的已有 cross 签名。",
+      "items": ["periphrases-stages-past-perspective"],
+      "candidates": ["F-33", "A-07"]
+    }
+  ]
+}

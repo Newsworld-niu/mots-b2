@@ -29,6 +29,7 @@ const REQUIRED_ALL = [
   "subjonctif",
   "plus-que-parfait",
   "gerondif",
+  "modaux",
 ];
 
 test("normalization preserves full sentences", () => {

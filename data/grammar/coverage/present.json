@@ -3911,7 +3911,20 @@
       ],
       "from": [
         "O-06"
-      ]
+      ],
+      "cross": {
+        "topic": "en-train-de-stative",
+        "owner": {
+          "point": "modaux",
+          "rule": "en-train-de-no-state"
+        },
+        "peers": [
+          {
+            "point": "present",
+            "rule": "periphrases-present"
+          }
+        ]
+      }
     },
     {
       "id": "periphrases-present-literal-motion",
