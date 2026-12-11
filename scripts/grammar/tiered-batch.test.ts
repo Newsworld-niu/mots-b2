@@ -6452,4 +6452,13 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["J'ai préparé un gâteau à chocolat.", "J'ai préparé un gâteau {p:au} chocolat.", "a-composition-idiom"],
     ["Cet automne, nous partons à Japon.", "Cet automne, nous partons {p:au} Japon.", "place-names-contract"],
   ]);
+  assert.deepEqual(pointOf("articles-nuances").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["La rue est pleine des voitures.", "La rue est pleine {p:de} voitures.", "art-de-bare-vs-def"],
+    ["Je voudrais un billet du train pour Lyon.", "Je voudrais un billet {p:de} train pour Lyon.", "art-noun-de-noun"],
+    ["Liberté est un droit fondamental.", "{a:La} liberté est un droit fondamental.", "art-generic-choice"],
+    ["Elle a répondu avec une patience.", "Elle a répondu {p:avec} patience.", "art-avec-abstract"],
+    ["J'ai mal à ma tête depuis ce matin.", "J'ai mal {p:à la} tête depuis ce matin.", "art-body-and-price"],
+    ["Docteur Martin est arrivé ce matin.", "{a:Le} docteur Martin est arrivé ce matin.", "art-titles-names"],
+    ["Je n'aime ni thé ni café.", "Je n'aime {k:ni} {a:le} thé {k:ni} {a:le} café.", "art-ni-definite-keep"],
+  ]);
 });

@@ -1876,6 +1876,678 @@
         "y": "意大利画家带冠词的传统绰号（le Caravage）遇 de 照常缩合为 du Caravage。",
         "g": "surnames-no-contract"
       }
+    ],
+    "articles-nuances": [
+      {
+        "k": "f",
+        "s": "La rue est pleine {des} voitures.",
+        "r": [
+          "de"
+        ],
+        "z": "街上满是汽车。",
+        "y": "plein de 后接泛指复数名词用裸 de，不保留不定复数 des。",
+        "g": "art-de-bare-vs-def"
+      },
+      {
+        "s": "Avant le départ, il a décidé de changer [de] train.",
+        "x": [
+          [
+            "du",
+            "changer de 后泛指换乘类别不加定冠词，不能缩合为 du"
+          ],
+          [
+            "d'un",
+            "changer de 后直接接零冠词类别名词，不加不定冠词 un"
+          ],
+          [
+            "au",
+            "changer 接换乘对象搭配介词 de，不用 au"
+          ]
+        ],
+        "z": "出发前他决定改乘另一趟火车。",
+        "y": "changer de 后接零冠词名词表更换类别或对象（changer de train / d'avis）。",
+        "g": "art-de-bare-vs-def"
+      },
+      {
+        "s": "Quel genre [de] roman lis-tu pendant tes vacances ?",
+        "x": [
+          [
+            "du",
+            "quel genre de 后接零冠词类别名词，不加定冠词"
+          ],
+          [
+            "d'un",
+            "quel genre de 后直接接裸名词，不加不定冠词 un"
+          ],
+          [
+            "des",
+            "roman 为单数且 quel genre de 后零冠词，不能写 des"
+          ]
+        ],
+        "z": "你假期里读哪种类型的小说？",
+        "y": "quel genre de / quel type de 后直接接零冠词类别名词，用裸 de。",
+        "g": "art-noun-de-noun"
+      },
+      {
+        "s": "Il fait froid : monte vite [dans la] voiture de Claire !",
+        "x": [
+          [
+            "en",
+            "voiture 带有具体限定 de Claire，不能用零冠词的 en，须改用 dans + 冠词"
+          ],
+          [
+            "en la",
+            "介词 en 后通常不直接接定冠词 la，名词受限定时应改用 dans la"
+          ],
+          [
+            "à la",
+            "表示进入具体车内须用 dans la voiture，不用 à la voiture"
+          ]
+        ],
+        "z": "天很冷：快上克莱尔的车吧！",
+        "y": "泛指交通方式用 en voiture，但名词带有具体限定（de Claire）时须改用 dans la voiture。",
+        "g": "art-zero-structures"
+      },
+      {
+        "k": "f",
+        "s": "Sur la porte du hall, une affiche annonce : « {Entrée} libre toute la journée. »",
+        "r": [],
+        "z": "大厅门上的告示写着：「全天免费入场。」",
+        "y": "告示、招牌与标题常省略冠词，原句正确。",
+        "g": "art-zero-structures"
+      },
+      {
+        "s": "Ce train régional circule trois fois [par] jour.",
+        "x": [
+          [
+            "par le",
+            "表频率的 par 后直接接零冠词时间名词，不加定冠词 le"
+          ],
+          [
+            "par un",
+            "频率结构 par + 时间名词零冠词，不能写 par un jour"
+          ],
+          [
+            "du",
+            "表示「每天几次」用介词 par 零冠词，不用 du"
+          ]
+        ],
+        "z": "这趟区间列车每天运行三班。",
+        "y": "表示频率「每……几次」用 par + 零冠词名词（trois fois par jour）。",
+        "g": "art-zero-structures"
+      },
+      {
+        "s": "À la remise des prix, le père et [la mère] étaient très fiers.",
+        "x": [
+          [
+            "mère",
+            "并列名词各自指不同的人时通常各自保留冠词，不能省去 la"
+          ],
+          [
+            "le mère",
+            "mère 为阴性单数名词，定冠词须用阴性 la"
+          ],
+          [
+            "les mère",
+            "mère 为单数名词，不能配复数定冠词 les"
+          ]
+        ],
+        "z": "颁奖典礼上，父亲和母亲都非常自豪。",
+        "y": "法语并列名词一般各自带冠词：le père et la mère。",
+        "g": "art-zero-structures"
+      },
+      {
+        "k": "f",
+        "s": "{Liberté} est un droit fondamental.",
+        "r": [
+          "La liberté"
+        ],
+        "z": "自由是一项基本权利。",
+        "y": "法语里作主语的抽象概念必须带定冠词：La liberté est un droit fondamental。",
+        "g": "art-generic-choice"
+      },
+      {
+        "s": "Depuis des millénaires, [le cheval] a transformé les déplacements humains.",
+        "x": [
+          [
+            "cheval",
+            "法语作主语泛指物种不能省略冠词，须带定冠词 le"
+          ],
+          [
+            "des cheval",
+            "cheval 是单数，不能配复数不定冠词 des，且泛指物种用定冠词"
+          ],
+          [
+            "du cheval",
+            "此处泛指马这一物种，不用表示不可数部分量的 du"
+          ]
+        ],
+        "z": "几千年来，马改变了人类的出行方式。",
+        "y": "单数定冠词可泛指整个物种：le cheval。",
+        "g": "art-generic-choice"
+      },
+      {
+        "s": "Chaque semaine, le musée municipal est fermé [le lundi].",
+        "x": [
+          [
+            "lundi",
+            "前面有 chaque semaine 表示每周周期性闭馆，须加定冠词 le lundi，裸 lundi 只指具体这个周一"
+          ],
+          [
+            "au lundi",
+            "表示每周星期几直接用 le + 星期，不加介词 à 缩合为 au"
+          ],
+          [
+            "en lundi",
+            "星期前不用介词 en，每周重复直接用 le lundi"
+          ]
+        ],
+        "z": "市立博物馆每周一闭馆。",
+        "y": "星期前加定冠词 le 表示周期重复（le lundi），无冠词 lundi 指具体的某一个周一。",
+        "g": "art-generic-choice"
+      },
+      {
+        "k": "f",
+        "s": "J'accepte votre invitation {avec grand plaisir}.",
+        "r": [],
+        "z": "我非常乐意接受您的邀请。",
+        "y": "avec grand plaisir 属少数虽带修饰语仍常零冠词的固定套语，原句正确。",
+        "g": "art-avec-abstract"
+      },
+      {
+        "s": "Pour rester concentré, il ne boit que [du] thé vert.",
+        "x": [
+          [
+            "de",
+            "ne … que 表示「只」，属于限制而非绝对否定，部分冠词 du 保留不变"
+          ],
+          [
+            "des",
+            "thé vert 为不可数单数名词，不能用复数 des"
+          ],
+          [
+            "la",
+            "thé 为阳性不可数名词，不能用阴性定冠词 la"
+          ]
+        ],
+        "z": "为了保持专注，他只喝绿茶。",
+        "y": "ne … que 不触发否定变 de，部分冠词 du 照常保留。",
+        "g": "art-neg-keep"
+      },
+      {
+        "s": "Malgré le bruit, elle n'a pas fait [une] seule faute dans sa dictée.",
+        "x": [
+          [
+            "de",
+            "pas une seule 强调「连一个也没有」，seule 前须保留不定冠词 une，不能改用 de"
+          ],
+          [
+            "un",
+            "faute 为阴性名词（une faute），须用阴性不定冠词 une"
+          ],
+          [
+            "des",
+            "seule faute 为单数，不能用复数不定冠词 des"
+          ]
+        ],
+        "z": "尽管周围很吵，她听写里连一个错也没犯。",
+        "y": "pas un(e) seul(e) 强调「连一个也没有」时保留不定冠词 un / une。",
+        "g": "art-neg-keep"
+      },
+      {
+        "s": "Pour traduire ce texte, j'ai besoin [d'un] bon dictionnaire.",
+        "x": [
+          [
+            "de",
+            "dictionnaire 为单数可数名词，avoir besoin de 后须保留不定冠词 d'un，不能省去冠词"
+          ],
+          [
+            "de un",
+            "de 遇元音开头的 un 必须省音为 d'un，不能分写 de un"
+          ],
+          [
+            "d'une",
+            "dictionnaire 为阳性名词（un dictionnaire），须用阳性 d'un"
+          ]
+        ],
+        "z": "为了翻译这篇文章，我需要一本好词典。",
+        "y": "avoir besoin de 后接单数可数名词保留不定冠词：d'un / d'une。",
+        "g": "art-besoin-envie-de"
+      },
+      {
+        "k": "f",
+        "s": "Dans une conversation familière : « Ils ont trouvé {des bons billets} pour le concert. »",
+        "r": [],
+        "z": "在随意的口语对话中：「他们找到了很不错的音乐会门票。」",
+        "y": "日常口语里前置复数形容词前保留 des 很常见，句首已标明随意口语语境，原句成立。",
+        "g": "art-adj-plural-de"
+      },
+      {
+        "k": "f",
+        "s": "Le professeur parle {de des} étudiants étrangers.",
+        "r": [
+          "des"
+        ],
+        "z": "老师在谈论外国留学生。",
+        "y": "parler de + les étudiants 缩合为 des，不能叠写成 de des。",
+        "g": "art-des-two-origins"
+      },
+      {
+        "s": "Avant de cuisiner, elle se lave toujours [les] mains.",
+        "x": [
+          [
+            "ses",
+            "代词式动词 se laver 已明确归属且无描绘性修饰语，法语用定冠词 les mains，不用主有词 ses"
+          ],
+          [
+            "des",
+            "身体部位归属明确时用定冠词 les，不用不定复数 des"
+          ],
+          [
+            "la",
+            "mains 为复数名词，不能用单数定冠词 la"
+          ]
+        ],
+        "z": "做饭前她总是先洗手。",
+        "y": "代词式动词 + 身体部位归属明确，用定冠词 les mains。",
+        "g": "art-body-and-price"
+      },
+      {
+        "s": "Ce matin, il y a [un] vent glacial sur le port.",
+        "x": [
+          [
+            "de",
+            "肯定句 il y a 后不能用裸 de 替代冠词"
+          ],
+          [
+            "des",
+            "vent glacial 为单数名词，不能用复数冠词 des"
+          ],
+          [
+            "une",
+            "vent 为阳性名词（un vent），不能配阴性不定冠词 une"
+          ]
+        ],
+        "z": "今天早上港口刮着刺骨的寒风。",
+        "y": "天气名词带评价性形容词修饰时用不定冠词 un vent glacial 更自然。",
+        "g": "art-weather-and-works"
+      },
+      {
+        "k": "f",
+        "s": "Le dimanche matin, il lit souvent {du Proust} dans le jardin.",
+        "r": [],
+        "z": "周日早晨他常在花园里读普鲁斯特的作品。",
+        "y": "用部分冠词 du + 作者姓氏表示该作家的作品，原句正确。",
+        "g": "art-weather-and-works"
+      },
+      {
+        "s": "Malgré son emploi du temps chargé, elle trouve [le] temps de lire chaque soir.",
+        "x": [
+          [
+            "du",
+            "后接 de + 不定式（de lire）限定具体用途时用定冠词 le temps de，不用部分冠词 du"
+          ],
+          [
+            "un",
+            "固定搭配 trouver / avoir le temps de + 不定式用定冠词 le，不用不定冠词 un"
+          ],
+          [
+            "de",
+            "肯定句中 trouver 后不能裸写 de temps de lire"
+          ]
+        ],
+        "z": "尽管日程很满，她每天晚上还是挤出时间读书。",
+        "y": "avoir / trouver le temps de + 不定式因有后置限定，使用定冠词 le。",
+        "g": "art-noun-de-inf-definite"
+      },
+      {
+        "s": "Reste encore un peu : aujourd'hui, j'ai [du] temps devant moi.",
+        "x": [
+          [
+            "de",
+            "肯定句中 avoir 后接不可数名词 temps 表「有些时间」须用部分冠词 du，不用裸 de"
+          ],
+          [
+            "des",
+            "temps 在此为不可数单数，不能用复数冠词 des"
+          ],
+          [
+            "de la",
+            "temps 为阳性名词（le temps），部分冠词须用阳性 du"
+          ]
+        ],
+        "z": "再多待一会儿吧：今天我还有些富余时间。",
+        "y": "不带 de + 不定式补语、泛指「有些时间」时用部分冠词 du temps（对比 j'ai le temps de lire）。",
+        "g": "art-noun-de-inf-definite"
+      },
+      {
+        "s": "Pendant l'été, Lucas travaille en tant que [guide] au musée.",
+        "x": [
+          [
+            "un guide",
+            "en tant que 后接身份或职业名词必须零冠词，不加不定冠词 un"
+          ],
+          [
+            "le guide",
+            "en tant que 表担任某种身份或职务时零冠词，不加定冠词 le"
+          ],
+          [
+            "du guide",
+            "guide 为可数职业名词且 en tant que 后零冠词，不能用 du"
+          ]
+        ],
+        "z": "夏天里，卢卡斯以讲解员的身份在博物馆工作。",
+        "y": "comme / en tant que 后接身份或职业名词零冠词。",
+        "g": "art-titles-names"
+      },
+      {
+        "s": "Je te présente Claire : c'est [une ingénieure] très expérimentée.",
+        "x": [
+          [
+            "ingénieure",
+            "c'est 后接带修饰语的职业名词须带不定冠词，不能省略冠词"
+          ],
+          [
+            "un ingénieure",
+            "ingénieure 为阴性形式，不定冠词须配阴性 une"
+          ],
+          [
+            "des ingénieure",
+            "ingénieure 为单数，不能配复数不定冠词 des"
+          ]
+        ],
+        "z": "我向你介绍克莱尔：她是一位经验非常丰富的工程师。",
+        "y": "职业名词带修饰语时通常用 c'est un / une + 职业名词 + 修饰语。",
+        "g": "art-titles-names"
+      },
+      {
+        "s": "[Le professeur] Laurent a présenté ses travaux à la conférence.",
+        "x": [
+          [
+            "Professeur",
+            "叙述中提到「称谓 + 姓氏」必须带定冠词 Le，当面直接称呼才省冠词"
+          ],
+          [
+            "Du professeur",
+            "此处作句子主语，不能用缩合或部分冠词 Du"
+          ],
+          [
+            "Les professeur",
+            "professeur 为单数名词，不能配复数定冠词 Les"
+          ]
+        ],
+        "z": "洛朗教授在会议上展示了他的研究成果。",
+        "y": "叙述句里「称谓 + 姓氏」前须带定冠词（Le professeur Laurent）。",
+        "g": "art-titles-names"
+      },
+      {
+        "k": "f",
+        "s": "{Docteur} Martin est arrivé ce matin.",
+        "r": [
+          "Le docteur"
+        ],
+        "z": "马丁医生今早到了。",
+        "y": "叙述中提到带称谓的姓名须加定冠词 Le docteur Martin；当面直接称呼时才零冠词。",
+        "g": "art-titles-names"
+      },
+      {
+        "s": "— Bonjour, [docteur] ! Merci de me recevoir aujourd'hui.",
+        "x": [
+          [
+            "le docteur",
+            "当面直接称呼对方时称谓前不加冠词，不能写 Bonjour, le docteur !"
+          ],
+          [
+            "un docteur",
+            "直接称呼面前的人用零冠词称谓，不加不定冠词 un"
+          ],
+          [
+            "du docteur",
+            "直接称呼不用缩合或部分冠词 du"
+          ]
+        ],
+        "z": "——您好，医生！谢谢您今天接诊我。",
+        "y": "当面直接称呼对方时，称谓前不加冠词（Bonjour, docteur !）。",
+        "g": "art-titles-names"
+      },
+      {
+        "s": "Depuis son enfance, elle admire [la] Grèce et son histoire.",
+        "x": [
+          [
+            "en",
+            "国名作及物动词 admirer 的直接宾语时须带定冠词 la Grèce，不能用地点介词 en"
+          ],
+          [
+            "de",
+            "admirer 直接接带定冠词的国名宾语，不加介词 de"
+          ],
+          [
+            "le",
+            "Grèce 为阴性国名（la Grèce），定冠词须用阴性 la"
+          ]
+        ],
+        "z": "从小她就钦佩希腊及其历史。",
+        "y": "国名作主语或直接宾语须带定冠词（la Grèce），区别于表地点「在 / 去」的 en Grèce。",
+        "g": "art-titles-names"
+      },
+      {
+        "k": "f",
+        "s": "Depuis son séjour à Québec, il parle couramment {le français}.",
+        "r": [],
+        "z": "自从去魁北克待过以后，他法语说得很流利。",
+        "y": "parler 后接语言名带或不带定冠词（parler français / parler le français）都正确，原句成立。",
+        "g": "art-titles-names"
+      },
+      {
+        "s": "Dans cette épreuve, le jeune médecin a montré [un] courage exceptionnel.",
+        "x": [
+          [
+            "de",
+            "肯定句中 montrer 后不能用裸 de 替代冠词"
+          ],
+          [
+            "une",
+            "courage 为阳性名词（le courage），不能配阴性不定冠词 une"
+          ],
+          [
+            "des",
+            "courage 为单数抽象名词，不能用复数冠词 des"
+          ]
+        ],
+        "z": "在这场考验中，这位年轻医生展现出非凡的勇气。",
+        "y": "抽象不可数名词带评价性形容词修饰时，用不定冠词 un courage exceptionnel 更自然。",
+        "g": "art-partitive-modified"
+      },
+      {
+        "s": "À la boulangerie du coin, j'achète [du] pain frais tous les matins.",
+        "x": [
+          [
+            "de",
+            "肯定句中具体不可数名词 pain frais 须用部分冠词 du，不能用裸 de"
+          ],
+          [
+            "des",
+            "pain frais 为不可数单数物质名词，不能用复数 des"
+          ],
+          [
+            "de la",
+            "pain 为阳性名词（le pain），部分冠词须用阳性 du"
+          ]
+        ],
+        "z": "每天早上我都在街角面包店买新鲜面包。",
+        "y": "具体物质名词加上性状修饰（pain frais）时仍保留部分冠词 du。",
+        "g": "art-partitive-modified"
+      },
+      {
+        "s": "Elle regarde le public avec [ses] grands yeux curieux.",
+        "x": [
+          [
+            "son",
+            "yeux 为复数名词，主有形容词须用复数 ses，不能用单数 son"
+          ],
+          [
+            "sa",
+            "yeux 为阳性复数名词，不能用阴性单数主有词 sa"
+          ],
+          [
+            "leur",
+            "主语是单数 elle 且 yeux 为复数，不能用表示复数拥有者的单数主有词 leur"
+          ]
+        ],
+        "z": "她用那双好奇的大眼睛看着观众。",
+        "y": "身体部位带描绘性形容词修饰时，改用主有形容词 ses grands yeux curieux 更自然。",
+        "g": "art-body-possessive-adj"
+      },
+      {
+        "s": "[Ses] mains tremblaient légèrement avant le discours.",
+        "x": [
+          [
+            "Les",
+            "身体部位作主语且句中没有间接代词明示归属时，须用主有词 Ses，不能单用定冠词 Les"
+          ],
+          [
+            "Sa",
+            "mains 为复数名词，主有形容词须用复数 Ses"
+          ],
+          [
+            "Son",
+            "mains 为阴性复数，不能用单数主有词 Son"
+          ]
+        ],
+        "z": "演讲前她的双手微微颤抖。",
+        "y": "身体部位作主语且句内没有间接代词标明归属时，须用主有形容词 Ses mains。",
+        "g": "art-body-possessive-adj"
+      },
+      {
+        "s": "Ce petit garçon a [les] yeux bleus comme sa mère.",
+        "x": [
+          [
+            "ses",
+            "用 avoir 描述外貌特征固定用「avoir + 定冠词 + 身体部位 + 形容词」，不用主有词 ses"
+          ],
+          [
+            "le",
+            "yeux 为复数名词，定冠词须用复数 les"
+          ],
+          [
+            "aux",
+            "avoir 是直接及物动词，直接接定冠词 les，不加介词 à 缩合为 aux"
+          ]
+        ],
+        "z": "这个小男孩像他妈妈一样长着蓝眼睛。",
+        "y": "用 avoir 描述外貌特征常用定冠词：avoir les yeux bleus。",
+        "g": "art-body-possessive-adj"
+      },
+      {
+        "s": "J'ai trop travaillé devant l'écran : [la] tête me tourne.",
+        "x": [
+          [
+            "une",
+            "句中已有间接代词 me 标明归属，身体部位作主语用定冠词 la tête，不用不定冠词 une"
+          ],
+          [
+            "le",
+            "tête 为阴性名词（la tête），定冠词须用阴性 la"
+          ],
+          [
+            "de la",
+            "tête 作句子主语不能用部分冠词 de la"
+          ]
+        ],
+        "z": "我在屏幕前工作太久了：头有点晕。",
+        "y": "身体部位作主语但句中已有间接代词 me 明示归属时，可用定冠词 la tête。",
+        "g": "art-body-possessive-adj"
+      },
+      {
+        "k": "f",
+        "s": "Sur cette photo, elle a {de longs cheveux} bouclés.",
+        "r": [],
+        "z": "在这张照片里，她留着一头卷曲的长发。",
+        "y": "形容词前置修饰身体部位复数名词时，也常见 de longs cheveux 这一写法，原句正确。",
+        "g": "art-body-possessive-adj"
+      },
+      {
+        "s": "Il ne connaît ni [mon frère] ni ma sœur.",
+        "x": [
+          [
+            "frère",
+            "这里表示明确归属且与 ma sœur 并列，ni … ni 后不能省略主有词 mon"
+          ],
+          [
+            "de frère",
+            "ni … ni 后既不能把主有词改写为 de，也不额外加否定 de"
+          ],
+          [
+            "ma frère",
+            "frère 为阳性单数名词，主有词须用阳性 mon"
+          ]
+        ],
+        "z": "我哥哥和我妹妹他都不认识。",
+        "y": "ni … ni 后原有主有形容词或定冠词时必须保留：ni mon frère ni ma sœur。",
+        "g": "art-ni-definite-keep"
+      },
+      {
+        "k": "f",
+        "s": "Je n'aime {ni thé ni café}.",
+        "r": [
+          "ni le thé ni le café"
+        ],
+        "z": "茶和咖啡我都不喜欢。",
+        "y": "喜好动词 aimer 后接定冠词谈整个类别，在 ni … ni 中定冠词须保留（对比 Je ne bois ni thé ni café 取代部分冠词时零冠词成立）。",
+        "g": "art-ni-definite-keep"
+      },
+      {
+        "s": "Ce projet n'aurait jamais abouti sans [le] soutien de toute l'équipe.",
+        "x": [
+          [
+            "du",
+            "sans 后不接部分冠词 du，名词受 de toute l'équipe 限定成特指时用定冠词 le"
+          ],
+          [
+            "de",
+            "sans 后名词受特指限定时补回定冠词 le，不能写 sans de soutien"
+          ],
+          [
+            "la",
+            "soutien 为阳性名词（le soutien），定冠词须用阳性 le"
+          ]
+        ],
+        "z": "没有整个团队的支持，这个项目绝不可能成功。",
+        "y": "sans 后的名词带限定补语成为特指对象时，定冠词回归：sans le soutien de toute l'équipe。",
+        "g": "art-sans-modified"
+      },
+      {
+        "k": "f",
+        "s": "Elle a traversé tout le couloir {sans un mot}.",
+        "r": [],
+        "z": "她一言不发地走过了整条走廊。",
+        "y": "sans 后强调「连一个也没有」时不定冠词 un 回归（sans un mot），原句正确。",
+        "g": "art-sans-modified"
+      },
+      {
+        "k": "f",
+        "s": "Marseille, {deuxième ville} de France, possède un grand port méditerranéen.",
+        "r": [],
+        "z": "马赛是法国第二大城市，拥有一座地中海大港。",
+        "y": "说明城市地位或属性的同位语常省略冠词，原句正确。",
+        "g": "art-apposition-pairs-zero"
+      },
+      {
+        "k": "f",
+        "s": "Les équipes ont travaillé {jour et nuit} pour rétablir le courant.",
+        "r": [],
+        "z": "各支队伍日以继夜地抢修以恢复供电。",
+        "y": "成对出现的固定名词短语（jour et nuit）零冠词，原句正确。",
+        "g": "art-apposition-pairs-zero"
+      },
+      {
+        "k": "f",
+        "s": "Lors de la cérémonie, il a remercié {son collègue et ami} de longue date.",
+        "r": [],
+        "z": "在仪式上，他感谢了自己相识多年的同事兼好友。",
+        "y": "两个并列名词同指同一个人时可共用一个限定词（son collègue et ami），原句正确。",
+        "g": "art-apposition-pairs-zero"
+      }
     ]
   }
 }

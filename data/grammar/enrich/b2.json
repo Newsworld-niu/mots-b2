@@ -12921,7 +12921,7 @@
     "articles-nuances": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价及天气 / 作品；细节层补充身体部位遇修饰词改主有、ni … ni 保留定冠词与 sans 遇限定修饰回归冠词。",
+      "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价、天气 / 作品、avoir le temps de、身份称谓国名语言、修饰语与冠词回归以及 ni … ni / sans 边界；细节层补充同位语、成对名词与谚语里的书面零冠词。",
       "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
       "decide": [
         "是零冠词结构吗（sans + 泛指名词、ni … ni 取代不定或部分冠词、avec + 无修饰抽象名词、en + 名词、avoir faim / faire attention 等固定短语，或标题、招牌、列举）？ → 不加冠词（但 avec 后的抽象名词加上修饰语后冠词回来；sans / ni … ni 遇特指或修饰时见细节层）",
@@ -12929,7 +12929,7 @@
         "遇到否定句时先排除不变 de 的情形：动词是 être（ce n'est pas / ce ne sont pas）、限制结构 ne … que、更正或数量对比（pas une moto, un scooter / pas un, trois），以及动词自带介词 de + 定冠词（parler des、se souvenir des）→ 原冠词保留；其余否定直接宾语的不定 / 部分冠词改用 de / d'",
         "复数名词前紧跟形容词（书面语不定复数）→ 先排固化复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots）和 de + les（如 être fier des bons résultats），其余将 des 改用 de / d'",
         "要泛指整个类别或抽象概念吗？ → 用定冠词（Les chats…、L'argent…）或单数不定冠词（Un enfant…），泛指通常不用复数 des；la plupart / la moitié / la majorité 后接 de + 限定词",
-        "检查高频固定搭配：归属明确且无描绘性修饰时，身体部位用定冠词（avoir mal à la tête、se cogner le front）；单价用定冠词（4 € le kilo）；天气无形容词用部分冠词（du vent），带形容词换不定冠词（un vent terrible）；作者作品用部分冠词（jouer du Mozart）"
+        "检查高频固定搭配：归属明确且无描绘性修饰时，身体部位用定冠词（avoir mal à la tête、se cogner le front）；单价用定冠词（4 € le kilo）；天气无形容词用部分冠词（du vent），带评价性形容词用不定冠词更自然（un vent terrible）；作者作品用部分冠词（jouer du Mozart）"
       ],
       "walk": {
         "s": "La plupart des riverains réclament de nouvelles lignes de bus : ce ne sont pas des caprices, car la commune manque de transports et beaucoup doivent encore aller au travail en voiture.",
@@ -12963,9 +12963,9 @@
           "tier": "core",
           "group": "裸 de、零冠词与泛指核心",
           "h": "介词 de 后：泛指用裸 de，特指冠词回归",
-          "text": "在四类带介词 de 的结构后面，接泛指不可数或复数名词时用裸 {p:de} / {p:d'}、不加冠词：数量词后（trop peu de médecins）；自带 de 的动词短语（manquer de recul、se passer de commentaires）；表充满或环绕的形容词（couvert de neige、plein de fruits、rempli de fumée、entouré d'arbres）；表原因的固定搭配（mourir de faim、pleurer de joie）。一旦名词带了限定修饰成为具体对象（或为单数可数名词，如 couverte d'une nappe blanche），冠词立即回来（du / de la / des / d'un / d'une）。",
+          "text": "在多类带介词 de 的结构后面，接泛指不可数或复数名词时用裸 {p:de} / {p:d'}、不加冠词：数量词后（trop peu de médecins）；自带 de 的动词短语（manquer de recul、se passer de commentaires、changer d'avis / de train）；表充满或环绕的形容词（couvert de neige、plein de fruits、rempli de fumée、entouré d'arbres）；表原因的固定搭配（mourir de faim、pleurer de joie）。一旦名词带了限定修饰成为具体对象（或为单数可数名词，如 couverte d'une nappe blanche），冠词立即回来（du / de la / des / d'un / d'une）。",
           "formula": [
-            "数量词 / manquer de / plein de / couvert de / 原因 de + 泛指不可数或复数 → 裸 {p:de} / {p:d'}",
+            "数量词 / manquer de / changer de / plein de / couvert de / 原因 de + 泛指 → 裸 {p:de} / {p:d'}",
             "名词被限定成具体对象或单数可数名词 → 冠词回归（{p:du} / {p:de la} / {p:des} / {p:d'}un / {p:d'}une）"
           ],
           "ex": [
@@ -12978,6 +12978,16 @@
               "La table est couverte {p:d'}une nappe blanche, et la serre est entourée {p:du} jardin botanique inauguré en 1920.",
               "桌上铺着一块白桌布，温室被 1920 年揭幕的植物园环绕。",
               "单数可数名词用 d'une；限定特指植物园用 du（= de + le）"
+            ],
+            [
+              "Après une longue marche, ils meurent {p:de} faim, puis ils pleurent {p:de} joie.",
+              "长途步行后他们饿坏了，后来又喜极而泣。",
+              "表原因的固定搭配用裸 de"
+            ],
+            [
+              "Au dernier moment, elle change {p:d'}avis et change {p:de} train à Lyon.",
+              "最后关头她改变了主意，并在里昂换了火车。",
+              "changer de 后接零冠词名词"
             ]
           ]
         },
@@ -12986,9 +12996,9 @@
           "tier": "core",
           "group": "裸 de、零冠词与泛指核心",
           "h": "名词 + de + 名词：表类别用裸 de，特指加冠词",
-          "text": "「名词 + de + 名词」结构中，第二个名词用来说明事物的类别、用途或属性时，不加冠词，只用裸 {p:de} / {p:d'}（un billet de train、une agence de presse、un chef d'entreprise、une table de jardin）。如果第二个名词指具体的那一个事物，则须加上定冠词并按需缩合（le billet {p:du} train de 8 h、le radiateur {p:du} salon、la lumière {p:de la} salle de conférence）。",
+          "text": "「名词 + de + 名词」结构中，第二个名词用来说明事物的类别、用途或属性时，不加冠词，只用裸 {p:de} / {p:d'}（un billet de train、une agence de presse、un chef d'entreprise、une table de jardin；同理 quel genre de / quel type de 后也接零冠词名词）。如果第二个名词指具体的那一个事物，则须加上定冠词并按需缩合（le billet {p:du} train de 8 h、le radiateur {p:du} salon、la lumière {p:de la} salle de conférence）。",
           "formula": [
-            "说明类别 / 用途：名词 + {p:de} / {p:d'} + 无冠词名词（un billet {p:de} train）",
+            "说明类别 / 用途：名词 + {p:de} / {p:d'} + 无冠词名词（un billet {p:de} train、quel genre {p:de} film）",
             "指具体那一个：名词 + {p:du} / {p:de la} / {p:de l'} / {p:des} + 名词（le radiateur {p:du} salon）"
           ],
           "ex": [
@@ -13001,6 +13011,11 @@
               "Le guichetier rembourse le billet {p:du} train supprimé ce matin, et le radiateur {p:du} salon ne chauffe pas.",
               "售票员退掉今早取消的那趟火车票，客厅的暖气片不热。",
               "特指具体的列车与客厅 → de + le 缩合为 du"
+            ],
+            [
+              "Quel genre {p:de} musique écoutes-tu, et quel type {p:de} film préfères-tu ?",
+              "你听哪种类型的音乐，又更喜欢什么类型的电影？",
+              "quel genre de / quel type de 后接零冠词名词"
             ]
           ]
         },
@@ -13008,11 +13023,11 @@
           "id": "art-zero-structures",
           "tier": "core",
           "group": "裸 de、零冠词与泛指核心",
-          "h": "零冠词结构：sans、ni … ni、en、固定短语与标题列举",
-          "text": "多类高频结构中名词前不用冠词：{p:sans} + 泛指名词（sans hésitation、sans parapluie）；{k:ni} … {k:ni} 取代不定冠词或部分冠词时（ni pluie ni neige、ni emploi ni logement，连同否定 de 一并省去）；{p:en} + 名词（en détail、en voiture、en colère）；固定动词短语（avoir faim、faire attention、prendre rendez-vous、rendre service）；以及标题、警示牌与并列列举（Accès réservé；Hommes, femmes, enfants : tous sont là）。",
+          "h": "零冠词结构：sans、ni … ni、en 与固定短语",
+          "text": "多类高频结构中名词前不用冠词：{p:sans} + 泛指名词（sans hésitation、sans parapluie）；{k:ni} … {k:ni} 取代不定冠词或部分冠词时（ni pluie ni neige、ni emploi ni logement，连同否定 de 一并省去）；{p:en} + 名词（en détail、en voiture、en colère；但名词带限定修饰时须改用 dans + 冠词：dans la voiture de Paul）；固定动词短语（avoir faim、faire attention、prendre rendez-vous、rendre service）；以及表示频率的 par + 零冠词（deux fois par semaine）。相反，并列名词通常各自保留冠词（le père et la mère）。标题、招牌与并列列举省冠词（Accès réservé）在阅读里读到能认即可。",
           "formula": [
-            "{p:sans} / {k:ni} … {k:ni} / {p:en} + 无冠词名词（sans hésitation、ni piscine ni parking、en détail）",
-            "固定短语（faire attention、avoir faim）与标题 / 招牌 / 列举 → 零冠词"
+            "{p:sans} / {k:ni} … {k:ni} / {p:en} + 无冠词名词（en voiture ↔ dans la voiture de Paul）",
+            "固定短语、频率 par + 零冠词（deux fois par semaine）与标题列举；并列名词通常各带冠词"
           ],
           "ex": [
             [
@@ -13024,6 +13039,16 @@
               "Cet hôtel n'a {k:ni} piscine {k:ni} parking ; chercheurs, médecins, étudiants doivent faire attention.",
               "这家酒店既无泳池也无停车场；研究人员、医生、学生都须小心。",
               "ni … ni 省冠词与 de；并列列举与 faire attention 零冠词"
+            ],
+            [
+              "Il va au travail {p:en} voiture, mais aujourd'hui il voyage {p:dans} la voiture de Paul.",
+              "他开车去上班，但今天坐保罗的车。",
+              "泛指用 en + 零冠词；名词带限定改用 dans + 冠词"
+            ],
+            [
+              "Elle court deux fois {p:par} semaine, et {a:le} père et {a:la} mère l'encouragent.",
+              "她每周跑两次步，父亲和母亲都鼓励她。",
+              "频率用 par + 零冠词；并列名词各自带冠词"
             ]
           ]
         },
@@ -13031,11 +13056,11 @@
           "id": "art-generic-choice",
           "tier": "core",
           "group": "裸 de、零冠词与泛指核心",
-          "h": "泛指冠词的选择与 la plupart / la moitié",
-          "text": "谈论整个类别或抽象概念时用定冠词（Les chats aiment dormir au soleil；La confiance se gagne lentement）；单数不定冠词 un / une 也可泛指「任何一个典型的……」（Un journaliste rigoureux vérifie ses sources）。复数不定冠词 des 通常只表示「有一些」，一般不用于泛指整个物种或大类。此外，la plupart、la moitié、la majorité 后接名词须用「de + 限定词」（la plupart des gens、la moitié du budget，详则见「比例和数量」）。",
+          "h": "泛指冠词与 la plupart / moitié",
+          "text": "谈论整个类别或抽象概念时用定冠词（Les chats aiment dormir au soleil；La confiance se gagne lentement；单数定冠词也可泛指整个物种：Le chien est fidèle）；单数不定冠词 un / une 也可泛指「任何一个典型的……」（Un journaliste rigoureux vérifie ses sources）。复数不定冠词 des 通常只表示「有一些」，一般不用来泛指整类。星期前加 le 表示每周重复（le lundi），不加冠词指具体的这个星期几（lundi）。此外，la plupart、la moitié、la majorité 后接名词须用「de + 限定词」（la plupart des gens、la moitié du budget，详则见「比例和数量」）。",
           "formula": [
-            "泛指整类 / 抽象概念：le / la / les + 名词；典型代表：un / une + 名词（泛指通常不用 des）",
-            "la plupart / la moitié / la majorité + {p:de} + 限定词"
+            "泛指整类 / 物种 / 抽象概念：le / la / les；典型代表：un / une（一般不用 des 泛指整类）",
+            "le lundi（每周一）↔ lundi（这周一）；la plupart / la moitié / la majorité + {p:de} + 限定词"
           ],
           "ex": [
             [
@@ -13052,6 +13077,16 @@
               "La moitié {p:du} budget et la majorité {p:des} électeurs soutiennent ce plan.",
               "一半的预算和大多数选民支持这项方案。",
               "la moitié / la majorité 后接 de + 限定词"
+            ],
+            [
+              "{a:Le} chien est un animal fidèle, et {a:la} liberté est un droit fondamental.",
+              "狗是忠诚的动物，而自由是一项基本权利。",
+              "单数定冠词泛指物种；抽象概念作主语带定冠词"
+            ],
+            [
+              "Le club ferme {a:le} lundi, mais cette semaine il ouvre exceptionnellement lundi.",
+              "俱乐部每周一闭馆，但这周破例在这个周一开放。",
+              "le lundi 表周期重复，无冠词 lundi 指具体某一天"
             ]
           ]
         },
@@ -13060,7 +13095,7 @@
           "tier": "advanced",
           "group": "高频难点与固定搭配",
           "h": "avec + 抽象名词：无修饰省冠词，带修饰冠词回",
-          "text": "{p:avec} 后接无修饰语的抽象名词表示方式或态度时，不加冠词（avec plaisir、avec patience、avec calme）。但抽象名词一旦带有形容词、补语或从句修饰，须补回不定冠词（avec un sang-froid remarquable、avec un calme olympien、avec un plaisir immense；唯 avec grand plaisir 等极少数固定套语仍常不加）。",
+          "text": "{p:avec} 后接无修饰语的抽象名词表示方式或态度时，不加冠词（avec plaisir、avec patience、avec calme）。但抽象名词一旦带有形容词、补语或从句修饰，须补回不定冠词（avec un sang-froid remarquable、avec un calme olympien、avec un plaisir immense）；仅 avec grand plaisir 等极少数固定套语仍常不加冠词，读到能认即可。",
           "formula": [
             "{p:avec} + 无修饰抽象名词 → 零冠词（avec patience）",
             "{p:avec} + 带修饰抽象名词 → 不定冠词回归（{p:avec} {a:un} sang-froid remarquable）"
@@ -13075,6 +13110,11 @@
               "L'équipe gère la crise {p:avec} {a:un} sang-froid remarquable.",
               "团队以非凡的冷静妥善处理这场危机。",
               "加上修饰语 remarquable → 不定冠词 un 回归"
+            ],
+            [
+              "Je viens {p:avec} grand plaisir à votre concert de samedi.",
+              "我非常乐意来参加你们周六的音乐会。",
+              "avec grand plaisir 属少数不加冠词的套语，读到能认"
             ]
           ]
         },
@@ -13082,11 +13122,11 @@
           "id": "art-neg-keep",
           "tier": "advanced",
           "group": "高频难点与固定搭配",
-          "h": "否定句保留冠词的边界（être、更正对比与 de + 定冠词）",
-          "text": "并非否定句一概把冠词改成 de：动词是 {v:être}（ce n'est pas / ce ne sont pas）时原冠词保留；语义重在更正对方说法或数量对比（Je n'ai pas {a:une} moto, j'ai un scooter；Nous n'avons pas {a:une} fille, nous en avons trois）时不定冠词保留；ne … que 限制与动词自带介词 de + 定冠词的结构同样不变（绝对否定基础规则见「部分冠词」）。",
+          "h": "否定句保留冠词：être、更正对比与 de + 定冠词",
+          "text": "并非否定句一概把冠词改成 de：动词是 {v:être}（ce n'est pas / ce ne sont pas）时原冠词保留；语义重在更正对方说法或数量对比（Je n'ai pas {a:une} moto, j'ai un scooter；Nous n'avons pas {a:une} fille, nous en avons trois）时不定冠词保留；强调「连一个也没有」（pas {a:un} seul、pas {a:un} mot）时 un / une 同样保留；ne … que 限制与动词自带介词 de + 定冠词的结构同样不变（绝对否定基础规则见「部分冠词」）。",
           "formula": [
             "ce n'est pas / ce ne sont pas + 原冠词保留（un / une / des / du / de la）",
-            "更正或数量对比（pas {a:une} moto, un scooter / pas {a:une} fille, trois）→ 原冠词保留"
+            "更正对比（pas {a:une} moto, un scooter）、强调 pas {a:un} seul、ne … que、de + 定冠词 → 原冠词保留"
           ],
           "ex": [
             [
@@ -13098,6 +13138,16 @@
               "Non, nous n'avons pas {a:une} fille, nous en avons trois !",
               "不，我们不是有一个女儿，我们有三个！",
               "数量对比更正 → 不定冠词 une 保留"
+            ],
+            [
+              "Il ne boit {k:que} {p:du} café, et il ne parle pas {p:des} difficultés passées.",
+              "他只喝咖啡，而且不谈过去的困难。",
+              "ne … que 与动词自带 de + 定冠词否定后均不变"
+            ],
+            [
+              "Il n'a pas fait {a:une} seule erreur, et il n'a pas dit {a:un} mot.",
+              "他连一个错都没犯，也没说一个字。",
+              "pas un seul / pas un mot 强调数量时保留 un / une"
             ]
           ]
         },
@@ -13105,7 +13155,7 @@
           "id": "art-besoin-envie-de",
           "tier": "advanced",
           "group": "高频难点与固定搭配",
-          "h": "avoir besoin / envie de：泛指裸 de 与特指回归",
+          "h": "besoin / envie de：泛指裸 de 与特指",
           "text": "avoir besoin de、avoir envie de 后接泛指不可数名词或复数名词时用裸 {p:de} / {p:d'}（avoir besoin de vacances、avoir envie de calme）；接单数可数名词时仍保留 d'un / d'une（avoir besoin d'un guide）。当名词被从句或补语限定为具体某一个时，定冠词回归并按需缩合（avoir envie {p:du} gâteau que ta mère sort du four、avoir besoin {p:des} données du recensement）。",
           "formula": [
             "avoir besoin / envie {p:de} + 泛指不可数或复数 → 裸 {p:de} / {p:d'}（单数可数用 {p:d'}un / une）",
@@ -13121,6 +13171,11 @@
               "La chercheuse a besoin {p:des} données du recensement, et j'ai envie {p:du} gâteau que ta mère prépare.",
               "研究员需要普查的数据，而我想吃你妈妈做的那个蛋糕。",
               "名词受限定成特指 → 定冠词回归并缩合"
+            ],
+            [
+              "Pour ce voyage, elle a besoin {p:d'}un passeport valide.",
+              "这次旅行她需要一本有效护照。",
+              "单数可数名词保留 d'un / d'une"
             ]
           ]
         },
@@ -13129,9 +13184,9 @@
           "tier": "advanced",
           "group": "高频难点与固定搭配",
           "h": "前置复数形容词 des → de 与复合名词例外",
-          "text": "规范书面语中，形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de solides arguments、de nombreux chercheurs、d'autres solutions；口语中 des 也常见）。两类情形保留 des：一是已固化为整体的复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots）；二是来自介词 de + les 的缩合（见下一条）。",
+          "text": "正式书面语中，形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de solides arguments、de nombreux chercheurs）；其中 d'autres（「另一些」）无论书面还是口语均用 d'，区别于缩合 des autres（de + les autres）。日常口语里 des + 前置形容词也常见，读到能认即可。两类情形保留 des：一是已固化为整体的复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots）；二是来自介词 de + les 的缩合（见下一条）。",
           "formula": [
-            "书面语：{p:de} / {p:d'} + 前置复数形容词 + 复数名词（{p:de} solides arguments、{p:d'}autres solutions）",
+            "正式书面语：{p:de} / {p:d'} + 前置复数形容词 + 复数名词（d'autres ≠ des autres）",
             "固化复合名词保留 des：{a:des} jeunes gens、{a:des} petits pois、{a:des} grands-parents、{a:des} petits fours"
           ],
           "ex": [
@@ -13144,6 +13199,11 @@
               "Le chef cuisine {a:des} petits pois et sert {a:des} petits fours à {a:des} jeunes gens.",
               "主厨烹制鲜豌豆，并为年轻人端上开胃小点心。",
               "petits pois、petits fours、jeunes gens 为固化复合名词，保留 des"
+            ],
+            [
+              "À l'oral, on entend souvent {a:des} bonnes nouvelles en fin de semaine.",
+              "口语里周末常能听到 des bonnes nouvelles 这样的说法。",
+              "口语里前置形容词前保留 des 很常见，读到能认"
             ]
           ]
         },
@@ -13177,7 +13237,7 @@
           "h": "身体部位与单价用定冠词",
           "text": "当身体部位的归属已由主语或代词明确、且无描绘性形容词修饰时，法语用定冠词而不用主有形容词：avoir mal {p:à la} tête、se laver {a:les} mains、se cogner {a:le} front、fermer {a:les} yeux。表示商品单价（每公斤、每打、每米）同样用定冠词：quatre euros {a:le} kilo、quatre euros {a:la} douzaine。",
           "formula": [
-            "归属明确且无修饰的身体部位：avoir mal {p:à la} tête、se cogner {a:le} front",
+            "归属明确且无修饰的身体部位：avoir mal {p:à la} tête、se laver {a:les} mains",
             "商品单价：价格 + {a:le} / {a:la} + 单位（quatre euros {a:le} kilo、{a:la} douzaine）"
           ],
           "ex": [
@@ -13190,6 +13250,11 @@
               "Les fraises coûtent quatre euros {a:le} kilo et les œufs quatre euros {a:la} douzaine.",
               "草莓四欧元一公斤，鸡蛋四欧元一打。",
               "单价用定冠词 le kilo、la douzaine"
+            ],
+            [
+              "Avant de passer à table, les enfants se lavent {a:les} mains.",
+              "上桌吃饭前，孩子们把手洗干净。",
+              "代词式动词 + 身体部位用定冠词"
             ]
           ]
         },
@@ -13198,32 +13263,126 @@
           "tier": "advanced",
           "group": "高频难点与固定搭配",
           "h": "天气现象与作家 / 作曲家作品的冠词",
-          "text": "il y a 引出无形容词修饰的天气名词用部分冠词（il y a {p:du} vent、il y a {p:du} brouillard、il y a {p:du} soleil）；一旦加上形容词修饰，改用不定冠词（il y a {a:un} vent terrible、il y a {a:un} vent glacial）。指代某位作曲家、作家或画家的作品时用部分冠词（écouter {p:du} Debussy、jouer {p:du} Chopin、lire {p:du} Proust）。",
+          "text": "il y a 引出无形容词修饰的天气名词用部分冠词（il y a {p:du} vent、il y a {p:du} brouillard、il y a {p:du} soleil）；带评价性形容词修饰时用不定冠词更自然（il y a {a:un} vent glacial、il y a {a:un} vent terrible），少数分类性修饰也仍可见部分冠词。指代某位作曲家、作家或画家的作品与风格时用部分冠词（écouter {p:du} Debussy、jouer {p:du} Chopin、lire {p:du} Proust、admirer {p:du} Picasso），对比 {a:un} Picasso 指「一幅毕加索的画」，这类用法读到能认即可。",
           "formula": [
-            "天气：il y a {p:du} vent / brouillard → 带形容词换不定冠词：il y a {a:un} vent terrible",
-            "作者作品：jouer / écouter / lire + {p:du} + 作者姓氏"
+            "天气：il y a {p:du} vent / brouillard → 带评价性形容词用不定冠词更自然：il y a {a:un} vent glacial",
+            "作者作品：jouer / écouter / lire + {p:du} + 作者姓氏（对比 {a:un} Picasso「一幅画」）"
           ],
           "ex": [
             [
               "Il y a {p:du} brouillard dans la vallée et {a:un} vent glacial sur la côte.",
               "山谷里有雾，沿海刮着刺骨的寒风。",
-              "无修饰用部分冠词 du；带形容词 glacial 改用不定冠词 un"
+              "无修饰用部分冠词 du；带评价性形容词用不定冠词更自然"
             ],
             [
               "Le soir, elle écoute {p:du} Debussy et son fils joue {p:du} Chopin.",
               "晚上她听德彪西的作品，她儿子弹肖邦的作品。",
               "表示作曲家的作品用部分冠词 du"
+            ],
+            [
+              "Dans cette galerie, on admire {p:du} Picasso et un collectionneur a acheté {a:un} Picasso.",
+              "在这家画廊人们欣赏毕加索的作品，一位藏家买下了一幅毕加索的画。",
+              "du Picasso 表作品风格，un Picasso 指具体一幅画"
+            ]
+          ]
+        },
+        {
+          "id": "art-noun-de-inf-definite",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "avoir le temps de + 不定式用定冠词",
+          "text": "avoir le temps / l'occasion / le droit / l'habitude / la chance de + 动词不定式时，因后面有 de + 不定式限定具体内容，名词前使用定冠词（J'ai {a:le} temps de lire、Elle a {a:l'}occasion de voyager）。对比不带不定式补语、泛指「有些时间」时则用部分冠词（J'ai {p:du} temps）。",
+          "formula": [
+            "avoir {a:le} temps / {a:l'}occasion / {a:le} droit de + 不定式 ↔ 泛指：avoir {p:du} temps"
+          ],
+          "ex": [
+            [
+              "Cette semaine, j'ai {a:le} temps de lire, et elle a {a:le} droit de voter.",
+              "这周我有时间读书，她也有投票权。",
+              "后接 de + 不定式限定时用定冠词 le"
+            ],
+            [
+              "Aujourd'hui j'ai {p:du} temps, donc j'ai {a:le} temps de passer te voir.",
+              "今天我有些空，所以有时间顺路来看你。",
+              "泛指用部分冠词 du；后接 de + 不定式改用定冠词 le"
+            ]
+          ]
+        },
+        {
+          "id": "art-titles-names",
+          "tier": "advanced",
+          "group": "高频难点与固定搭配",
+          "h": "身份、称谓、国名与语言名前的冠词",
+          "text": "身份与职业：comme 与 en tant que 后接身份或职能名词零冠词（travailler comme guide、en tant que conseillère）；职业名词带修饰语时通常改用 c'est un / une（C'est {a:un} médecin réputé）。\n称谓与姓名：叙述中提到「称谓 + 姓氏」须带定冠词（{a:le} docteur Martin、{a:le} professeur Laurent）；当面直接称呼对方时不加冠词（Bonjour, docteur !）。\n国名与语言名：国名作主语或直接宾语带定冠词（J'aime {a:la} France），表「在 / 去阴性国名」则用 en 不加冠词（en France）。语言名与 apprendre 连用带定冠词（apprendre {a:le} français），而 parler 后加或不加定冠词（parler français 与 parler le français）都正确，读到能认即可。",
+          "formula": [
+            "comme / en tant que + 零冠词身份；带修饰职业通常用 c'est un / une",
+            "叙述：{a:le} docteur Martin ↔ 当面称呼：Bonjour, docteur !；J'aime {a:la} France ↔ en France"
+          ],
+          "ex": [
+            [
+              "Elle travaille comme architecte et intervient en tant que conseillère.",
+              "她从事建筑师工作，并以顾问身份发言。",
+              "comme / en tant que 后接身份名词零冠词"
+            ],
+            [
+              "Paul est médecin ; c'est {a:un} médecin réputé dans toute la région.",
+              "保罗是医生；他是全大区知名的医生。",
+              "职业名词带修饰语时通常改用 c'est un…"
+            ],
+            [
+              "{a:Le} docteur Martin reçoit ses patients dès huit heures.",
+              "马丁医生八点就开始接诊。",
+              "叙述中提到称谓 + 姓名须带定冠词"
+            ],
+            [
+              "Bonjour, docteur ! Pouvez-vous regarder cette ordonnance ?",
+              "您好，医生！您能看一下这张处方吗？",
+              "当面直接称呼时不加冠词"
+            ],
+            [
+              "J'aime {a:la} France et je pars vivre {p:en} France en septembre.",
+              "我喜欢法国，九月我要去法国生活。",
+              "国名作宾语带定冠词 la；en France 零冠词"
+            ],
+            [
+              "Elle apprend {a:le} français à Lyon et parle couramment français.",
+              "她在里昂学法语，法语说得很流利。",
+              "apprendre 后带定冠词；parler (le) français 都正确"
+            ]
+          ]
+        },
+        {
+          "id": "art-partitive-modified",
+          "tier": "advanced",
+          "group": "修饰语触发冠词回归的细节",
+          "h": "带修饰语的不可数名词：un 还是 du",
+          "text": "抽象不可数名词带评价性形容词修饰时，改用不定冠词比部分冠词更自然（Il a montré {a:un} courage exceptionnel、{a:une} patience rare），部分冠词在部分语境中也可见。但具体物质名词或饮品加上分类性、性状修饰语时仍保留部分冠词（{p:du} pain frais、{p:de l'}eau minérale），并非出现形容词就改用 un / une。",
+          "formula": [
+            "抽象名词 + 评价性形容词 → 不定冠词更自然（{a:un} courage exceptionnel）",
+            "具体不可数名词 + 性状 / 分类修饰 → 仍用部分冠词（{p:du} pain frais、{p:de l'}eau minérale）"
+          ],
+          "ex": [
+            [
+              "Face au danger, elle a montré {a:un} courage exceptionnel et {a:une} patience rare.",
+              "面对危险，她展现出非凡的勇气和罕见的耐心。",
+              "抽象名词带评价性形容词用不定冠词更自然"
+            ],
+            [
+              "Chaque matin, il achète {p:du} pain frais et boit {p:de l'}eau minérale.",
+              "每天早上他都买新鲜面包，并喝矿泉水。",
+              "具体不可数名词带性状分类修饰仍保留部分冠词"
             ]
           ]
         },
         {
           "id": "art-body-possessive-adj",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "修饰语触发冠词回归的细节",
           "h": "身体部位带描绘性修饰或作主语时改用主有词",
-          "text": "身体部位并非在每种句法里都用定冠词：一旦加上描绘性形容词（elle baisse {a:ses} grands yeux noirs、il montre {a:sa} main blessée），或身体部位本身充当主语且前面没有代词标明归属（{a:Ma} tête me fait mal、{a:Ses} mains tremblent），就须改用主有形容词；用 avoir 描述外貌特征时则可用不定冠词（Il a {a:un} nez aquilin）。",
+          "text": "身体部位并非在每种句法里都用定冠词：加上描绘性形容词时改用主有形容词更自然（elle baisse {a:ses} grands yeux noirs、il montre {a:sa} main blessée），而 droite / gauche 这类区分左右的分类词仍用定冠词（lever la main droite）。身体部位作主语且前面没有间接代词标明归属时须用主有形容词（{a:Ses} mains tremblent）；若句中已有间接代词标明归属，则可用定冠词（{a:La} tête me tourne）。用 avoir 描述外貌特征常用「avoir + 定冠词 + 部位 + 形容词」（Elle a {a:les} yeux bleus、les cheveux longs），形容词前置时也可见 de longs cheveux，读到能认即可。",
           "formula": [
-            "身体部位 + 描绘性修饰 / 作句首主语 → 主有形容词（{a:ses} grands yeux、{a:sa} main blessée）"
+            "描绘性修饰（更自然）/ 作无代词主语 → 主有词（{a:ses} grands yeux、{a:Ses} mains tremblent）",
+            "有间接代词作主语（{a:La} tête me tourne）或 avoir 描述外貌（avoir {a:les} yeux bleus）→ 定冠词"
           ],
           "ex": [
             [
@@ -13234,16 +13393,26 @@
             [
               "Elle lève {a:ses} grands yeux curieux vers la scène.",
               "她抬起那双好奇的大眼睛望向舞台。",
-              "带有描绘性修饰语 grands / curieux → 用主有形容词 ses"
+              "带有描绘性修饰语 grands / curieux → 用主有形容词更自然"
+            ],
+            [
+              "Elle a {a:les} yeux bleus et {a:les} cheveux longs, comme sa sœur qui a {p:de} longs cheveux.",
+              "她有着蓝眼睛和长发，就像留着长发的姐姐一样。",
+              "avoir + 定冠词 + 部位 + 形容词；前置形容词可见 de longs cheveux"
+            ],
+            [
+              "En sortant du bateau, {a:la} tête me tourne un peu.",
+              "刚下船时我有点头晕。",
+              "身体部位作主语但句中有间接代词 me 明示归属，可用定冠词"
             ]
           ]
         },
         {
           "id": "art-ni-definite-keep",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "修饰语触发冠词回归的细节",
           "h": "ni … ni 保留定冠词与主有词",
-          "text": "ni … ni 只在取代不定冠词或部分冠词时省略冠词（Cet hôtel n'a ni piscine ni parking）。如果动词要求的是表整体类别或特指的定冠词（如喜好动词 aimer、détester）或主有形容词，则在 ni … ni 后必须保留定冠词或主有词（Je n'aime ni {a:le} thé ni {a:le} café；Il ne connaît ni {a:mon} frère ni {a:ma} sœur）。",
+          "text": "ni … ni 只在取代不定冠词或部分冠词时省略冠词（Cet hôtel n'a ni piscine ni parking；Je ne bois ni thé ni café 是正确的）。如果动词要求的是表整体类别或特指的定冠词（如喜好动词 aimer、détester）或主有形容词，则在 ni … ni 后必须保留定冠词或主有词（Je n'aime ni {a:le} thé ni {a:le} café；Il ne connaît ni {a:mon} frère ni {a:ma} sœur）。",
           "formula": [
             "取代不定 / 部分冠词 → {k:ni} + 裸名词；保留定冠词 / 主有词 → {k:ni} {a:le} A {k:ni} {a:le} B"
           ],
@@ -13262,23 +13431,51 @@
         },
         {
           "id": "art-sans-modified",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "修饰语触发冠词回归的细节",
           "h": "sans 后名词带限定修饰时冠词回归",
-          "text": "{p:sans} 后接泛指名词时不加冠词（sans hésitation、sans sucre）。但如果名词带有特定形容词、从句修饰，或强调「连一个也没有」，不定冠词 un / une（以及特指定冠词或主有词）会重新出现：sans {a:un} mot、sans {a:une} seule erreur、sans {a:le} soutien de son équipe。",
+          "text": "{p:sans} 后接泛指名词时不加冠词（sans hésitation、sans sucre）。但如果名词带有特定补语或从句限定成特指对象，定冠词或主有词回归（sans {a:le} soutien de son équipe）；若强调「连一个也没有」，不定冠词 un / une 也会重新出现（sans {a:un} mot、sans {a:une} seule faute），这类强调写法读到能认即可。",
           "formula": [
-            "{p:sans} + 泛指名词 → 零冠词；{p:sans} + 强调「连一个」或特指修饰 → 冠词回归"
+            "{p:sans} + 泛指名词 → 零冠词；{p:sans} + 特指限定或强调「连一个」→ 冠词回归"
           ],
           "ex": [
             [
               "Il part {p:sans} {a:un} mot et réussit l'épreuve {p:sans} {a:une} seule faute.",
               "他一言不发地离开，而且一错未犯地通过测试。",
-              "强调「连一个也不」→ 不定冠词 un / une 回归"
+              "强调「连一个也不」→ 不定冠词 un / une 回归，读到能认"
             ],
             [
               "Nous ne pouvons rien décider {p:sans} {a:le} consentement du conseil.",
               "没有委员会的同意，我们什么也不能决定。",
               "带限定补语 du conseil 成特指 → 定冠词 le 回归"
+            ]
+          ]
+        },
+        {
+          "id": "art-apposition-pairs-zero",
+          "tier": "detail",
+          "group": "书面零冠词细节",
+          "h": "同位语、成对名词与谚语里的零冠词",
+          "text": "三类偏书面的零冠词与共用限定词现象读到能认即可：说明身份或地理属性的同位语常省略冠词（Paris, capitale de la France）；成对出现的固定名词短语和传统谚语常零冠词（jour et nuit、Noblesse oblige）；此外，两个并列名词同指同一个人或同一对象时可共用一个限定词（mon collègue et ami）。",
+          "formula": [
+            "同位语（Paris, capitale de la France）、成对名词与谚语（jour et nuit、Noblesse oblige）→ 零冠词",
+            "并列名词同指一人 → 可共用限定词（{a:mon} collègue et ami）"
+          ],
+          "ex": [
+            [
+              "Lyon, capitale gastronomique de la France, attire de nombreux visiteurs.",
+              "里昂，法国的美食之都，吸引着众多游客。",
+              "同位语常省略冠词，读到能认"
+            ],
+            [
+              "Il travaille jour et nuit ; comme dit le proverbe, noblesse oblige.",
+              "他日以继夜地工作；正如谚语所说，位高责重。",
+              "成对名词与传统谚语零冠词，读到能认"
+            ],
+            [
+              "Je vous présente {a:mon} collègue et ami, qui dirige ce laboratoire.",
+              "我向您介绍我的同事兼好友，他负责这家实验室。",
+              "并列名词同指一人时可共用一个限定词"
             ]
           ]
         }
@@ -13419,6 +13616,48 @@
           "right": "Le professeur parle {p:des} étudiants étrangers.",
           "why": "parler de + les étudiants 缩合成 des，不能叠写成 *de des。",
           "tag": "art-des-two-origins"
+        },
+        {
+          "wrong": "La rue est pleine des voitures.",
+          "right": "La rue est pleine {p:de} voitures.",
+          "why": "plein de 后接泛指复数名词用裸 de，不保留不定冠词复数 des。",
+          "tag": "art-de-bare-vs-def"
+        },
+        {
+          "wrong": "Je voudrais un billet du train pour Lyon.",
+          "right": "Je voudrais un billet {p:de} train pour Lyon.",
+          "why": "这里 train 说明车票的类别（「火车票」），「名词 + de + 类别名词」用裸 de，不加定冠词。",
+          "tag": "art-noun-de-noun"
+        },
+        {
+          "wrong": "Liberté est un droit fondamental.",
+          "right": "{a:La} liberté est un droit fondamental.",
+          "why": "法语里作主语的抽象概念必须带定冠词（La liberté），不能裸用名词。",
+          "tag": "art-generic-choice"
+        },
+        {
+          "wrong": "Elle a répondu avec une patience.",
+          "right": "Elle a répondu {p:avec} patience.",
+          "why": "avec 后接无修饰语的抽象名词表方式态度时不加冠词；加上形容词修饰后才用不定冠词 une。",
+          "tag": "art-avec-abstract"
+        },
+        {
+          "wrong": "J'ai mal à ma tête depuis ce matin.",
+          "right": "J'ai mal {p:à la} tête depuis ce matin.",
+          "why": "主语已明确身体部位的归属且无描绘性修饰语，法语用定冠词 à la tête，不用主有词 ma。",
+          "tag": "art-body-and-price"
+        },
+        {
+          "wrong": "Docteur Martin est arrivé ce matin.",
+          "right": "{a:Le} docteur Martin est arrivé ce matin.",
+          "why": "叙述提到带称谓的姓名须加定冠词（Le docteur Martin）；当面直接称呼时才不加冠词（Bonjour, docteur !）。",
+          "tag": "art-titles-names"
+        },
+        {
+          "wrong": "Je n'aime ni thé ni café.",
+          "right": "Je n'aime {k:ni} {a:le} thé {k:ni} {a:le} café.",
+          "why": "喜好动词 aimer 后接定冠词谈整个类别，在 ni … ni 中定冠词须保留；对比 Je ne bois ni thé ni café 取代部分冠词时零冠词是成立的。",
+          "tag": "art-ni-definite-keep"
         }
       ],
       "pairs": [
@@ -13487,7 +13726,7 @@
         { "match": "Les enfants ont besoin de sommeil pour bien grandir.", "g": "art-generic-choice" },
         { "match": "J'ai mal à la tête depuis ce matin.", "g": "art-body-and-price" },
         { "match": "Les fraises coûtent quatre euros le kilo.", "g": "art-body-and-price" },
-        { "match": "Il y a un vent terrible aujourd'hui.", "g": "art-weather-and-works" },
+        { "match": "Il y a un vent terrible aujourd'hui.", "drop": true },
         { "match": "Le soir, pour se détendre après ses consultations, elle écoute souvent du Debussy.", "g": "art-weather-and-works" },
         { "match": "Prudence sur l'autoroute ce matin : il y a du brouillard dans toute la vallée.", "g": "art-weather-and-works" },
         { "match": "Au concours du conservatoire, le jeune pianiste a choisi de jouer du Chopin.", "g": "art-weather-and-works" },
@@ -13510,13 +13749,13 @@
         { "match": "Pour signer cet acte notarié, vous aurez besoin de la procuration que votre père vous a envoyée la semaine dernière.", "g": "art-besoin-envie-de" },
         { "match": "En rentrant de randonnée, nous avions tous envie du repos.", "g": "art-besoin-envie-de" },
         { "match": "Avant de partir en déplacement, l'ingénieur a besoin du dossier technique que le client a validé hier.", "g": "art-besoin-envie-de" },
-        { "match": "Dans son éditorial, la rédactrice en chef avance de solides arguments en faveur de la transition énergétique.", "g": "art-adj-plural-de", "z": "在社论中，主编提出支持能源转型的有力论据。" },
+        { "match": "Dans son éditorial, la rédactrice en chef avance de solides arguments en faveur de la transition énergétique.", "g": "art-adj-plural-de", "h": "正式书面语", "z": "在社论中，主编提出支持能源转型的有力论据。" },
         { "match": "Comme cette première piste semble trop coûteuse, le comité étudie déjà d'autres solutions à moyen terme.", "g": "art-adj-plural-de" },
         { "match": "Pour accompagner le rôti, le chef a cuisiné des petits pois frais à la menthe.", "g": "art-adj-plural-de" },
         { "match": "Chaque été, cette ferme biologique accueille des jeunes gens venus apprendre le maraîchage.", "g": "art-adj-plural-de" },
         { "match": "Ce colloque international a réuni de nombreux chercheurs spécialisés dans le climat.", "g": "art-adj-plural-de" },
         { "match": "Pour le cocktail d'inauguration, le traiteur a servi des petits fours variés.", "g": "art-adj-plural-de" },
-        { "match": "Selon le rapport annuel, il subsiste des graves lacunes dans le dispositif de contrôle.", "g": "art-adj-plural-de" },
+        { "match": "Selon le rapport annuel, il subsiste des graves lacunes dans le dispositif de contrôle.", "g": "art-adj-plural-de", "h": "按正式书面语规范" },
         { "match": "En entendant son petit frère répéter des gros mots appris dans la cour de récréation, elle a éclaté de rire.", "g": "art-adj-plural-de" },
         { "match": "Cette étudiante a formulé d'excellentes remarques.", "g": "art-adj-plural-de" },
         { "match": "Dans ses mémoires, l'ancienne athlète ne parle presque jamais des Jeux olympiques de Londres.", "g": "art-des-two-origins" },
@@ -13527,7 +13766,49 @@
         { "match": "Pour concevoir cet immeuble écologique, l'architecte s'est inspiré des anciennes fermes en pierre de la région.", "g": "art-des-two-origins" },
         { "match": "Ce guide touristique ne parle même pas de principaux musées de la capitale.", "g": "art-des-two-origins" },
         { "match": "Par souci de neutralité, le cabinet d'audit ne se mêle jamais des querelles internes de l'entreprise.", "g": "art-des-two-origins" },
-        { "match": "Ce service ne s'occupe pas des demandes de bourse.", "g": "art-des-two-origins" }
+        { "match": "Ce service ne s'occupe pas des demandes de bourse.", "g": "art-des-two-origins" },
+        { "match": "La rue est pleine des voitures.", "g": "art-de-bare-vs-def" },
+        { "match": "Avant le départ, il a décidé de changer de train.", "g": "art-de-bare-vs-def" },
+        { "match": "Quel genre de roman lis-tu pendant tes vacances ?", "g": "art-noun-de-noun" },
+        { "match": "Il fait froid : monte vite dans la voiture de Claire !", "g": "art-zero-structures" },
+        { "match": "Sur la porte du hall, une affiche annonce : « Entrée libre toute la journée. »", "g": "art-zero-structures", "tier": "detail" },
+        { "match": "Ce train régional circule trois fois par jour.", "g": "art-zero-structures" },
+        { "match": "À la remise des prix, le père et la mère étaient très fiers.", "g": "art-zero-structures" },
+        { "match": "Liberté est un droit fondamental.", "g": "art-generic-choice" },
+        { "match": "Depuis des millénaires, le cheval a transformé les déplacements humains.", "g": "art-generic-choice" },
+        { "match": "Chaque semaine, le musée municipal est fermé le lundi.", "g": "art-generic-choice" },
+        { "match": "J'accepte votre invitation avec grand plaisir.", "g": "art-avec-abstract", "tier": "detail" },
+        { "match": "Pour rester concentré, il ne boit que du thé vert.", "g": "art-neg-keep" },
+        { "match": "Malgré le bruit, elle n'a pas fait une seule faute dans sa dictée.", "g": "art-neg-keep" },
+        { "match": "Pour traduire ce texte, j'ai besoin d'un bon dictionnaire.", "g": "art-besoin-envie-de" },
+        { "match": "Dans une conversation familière : « Ils ont trouvé des bons billets pour le concert. »", "g": "art-adj-plural-de", "tier": "detail" },
+        { "match": "Le professeur parle de des étudiants étrangers.", "g": "art-des-two-origins" },
+        { "match": "Avant de cuisiner, elle se lave toujours les mains.", "g": "art-body-and-price" },
+        { "match": "Ce matin, il y a un vent glacial sur le port.", "g": "art-weather-and-works" },
+        { "match": "Le dimanche matin, il lit souvent du Proust dans le jardin.", "g": "art-weather-and-works", "tier": "detail" },
+        { "match": "Malgré son emploi du temps chargé, elle trouve le temps de lire chaque soir.", "g": "art-noun-de-inf-definite" },
+        { "match": "Reste encore un peu : aujourd'hui, j'ai du temps devant moi.", "g": "art-noun-de-inf-definite" },
+        { "match": "Pendant l'été, Lucas travaille en tant que guide au musée.", "g": "art-titles-names" },
+        { "match": "Je te présente Claire : c'est une ingénieure très expérimentée.", "g": "art-titles-names" },
+        { "match": "Le professeur Laurent a présenté ses travaux à la conférence.", "g": "art-titles-names" },
+        { "match": "Docteur Martin est arrivé ce matin.", "g": "art-titles-names" },
+        { "match": "— Bonjour, docteur ! Merci de me recevoir aujourd'hui.", "g": "art-titles-names" },
+        { "match": "Depuis son enfance, elle admire la Grèce et son histoire.", "g": "art-titles-names" },
+        { "match": "Depuis son séjour à Québec, il parle couramment le français.", "g": "art-titles-names", "tier": "detail" },
+        { "match": "Dans cette épreuve, le jeune médecin a montré un courage exceptionnel.", "g": "art-partitive-modified" },
+        { "match": "À la boulangerie du coin, j'achète du pain frais tous les matins.", "g": "art-partitive-modified" },
+        { "match": "Elle regarde le public avec ses grands yeux curieux.", "g": "art-body-possessive-adj" },
+        { "match": "Ses mains tremblaient légèrement avant le discours.", "g": "art-body-possessive-adj" },
+        { "match": "Ce petit garçon a les yeux bleus comme sa mère.", "g": "art-body-possessive-adj" },
+        { "match": "J'ai trop travaillé devant l'écran : la tête me tourne.", "g": "art-body-possessive-adj" },
+        { "match": "Sur cette photo, elle a de longs cheveux bouclés.", "g": "art-body-possessive-adj", "tier": "detail" },
+        { "match": "Il ne connaît ni mon frère ni ma sœur.", "g": "art-ni-definite-keep" },
+        { "match": "Je n'aime ni thé ni café.", "g": "art-ni-definite-keep" },
+        { "match": "Ce projet n'aurait jamais abouti sans le soutien de toute l'équipe.", "g": "art-sans-modified" },
+        { "match": "Elle a traversé tout le couloir sans un mot.", "g": "art-sans-modified", "tier": "detail" },
+        { "match": "Marseille, deuxième ville de France, possède un grand port méditerranéen.", "g": "art-apposition-pairs-zero" },
+        { "match": "Les équipes ont travaillé jour et nuit pour rétablir le courant.", "g": "art-apposition-pairs-zero" },
+        { "match": "Lors de la cérémonie, il a remercié son collègue et ami de longue date.", "g": "art-apposition-pairs-zero" }
       ]
     },
     "negation-nuances": {

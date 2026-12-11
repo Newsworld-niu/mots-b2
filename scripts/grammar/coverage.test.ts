@@ -27,6 +27,7 @@ const REQUIRED_ALL = [
   "contraction",
   "partitif",
   "accord-pp",
+  "articles-nuances",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -698,6 +699,7 @@ test("determiner batch: complete contracts, locked nomination pools, a drill for
     "accord-pp": [56, 4, 6],
     partitif: [58, 4, 7],
     contraction: [45, 4, 8],
+    "articles-nuances": [70, 4, 9],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -824,6 +826,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       advanced: ["pronoun-no-contract", "h-aspire-and-adj", "negation-de-vs-contract", "de-absorbs-indef", "contract-fixed-frames", "a-composition-idiom", "place-names-contract"],
       detail: ["surnames-no-contract"],
     },
+    "articles-nuances": {
+      core: ["art-de-bare-vs-def", "art-noun-de-noun", "art-zero-structures", "art-generic-choice"],
+      advanced: ["art-avec-abstract", "art-neg-keep", "art-besoin-envie-de", "art-adj-plural-de", "art-des-two-origins", "art-body-and-price", "art-weather-and-works", "art-noun-de-inf-definite", "art-titles-names", "art-partitive-modified", "art-body-possessive-adj", "art-ni-definite-keep", "art-sans-modified"],
+      detail: ["art-apposition-pairs-zero"],
+    },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
     const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
@@ -859,6 +866,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "neg-emphatic-un": ["articles-nuances#art-neg-keep", "partitif#negation-de"],
     "besoin-envie-de": ["articles-nuances#art-besoin-envie-de", "contraction#de-absorbs-indef", "partitif#besoin-envie-de"],
     "des-de-before-adjective": ["articles-nuances#art-adj-plural-de", "partitif#adj-before-plural-de"],
+    "des-kept-fixed-compounds": ["articles-nuances#art-adj-plural-de", "adj-place#adj-before-des-to-de"],
     "du-des-identity": ["contraction#partitif-vs-contract", "articles-nuances#art-des-two-origins"],
     "zero-article-structures": ["articles-nuances#art-zero-structures", "partitif#zero-article-fixed"],
     "avec-abstract-noun": ["articles-nuances#art-avec-abstract", "partitif#avec-abstract-noun"],
@@ -872,6 +880,8 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],
     "neg-article-de-negation": ["partitif#negation-de", "negation#neg-article-de"],
     "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
+    "ni-ni-article": ["restriction#rest-ni-ni-article", "articles-nuances#art-zero-structures"],
+    "ne-que-keeps-article": ["restriction#rest-ne-que-article", "articles-nuances#art-neg-keep"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
