@@ -122,7 +122,7 @@
         "x": [
           ["trouverais", "从句是 si + 现在时（réserves），表可能实现的条件，主句用简单将来时"],
           ["trouvais", "这是未完成过去时，不与 si + 现在时的将来条件搭配"],
-          ["trouves", "此处对应提前预订后的将来结果，用简单将来时更贴切"]
+          ["as trouvé", "复合过去时表示已经发生的事，不能作将来条件的结果"]
         ],
         "h": "trouver（可能实现的条件）",
         "z": "如果你早点预订，就能找到更划算的票价。",
@@ -130,11 +130,11 @@
         "g": "si-hypothese"
       },
       {
-        "s": "Si tu m'[avais prévenu] hier soir, je serais venu t'aider à déménager.",
+        "s": "Si tu [m'avais prévenu] hier soir, je serais venu t'aider à déménager.",
         "x": [
-          ["prévenais", "这是未完成过去时，用于现在或将来的假设，而非昨晚已过去的事"],
-          ["préviendrais", "条件 si 后面不用条件式"],
-          ["as prévenu", "与主句条件式过去时搭配表达过去反事实假设时，si 从句用愈过去时"]
+          ["me prévenais", "这是未完成过去时，用于现在或将来的假设，而非昨晚已过去的事"],
+          ["me préviendrais", "条件 si 后面不用条件式"],
+          ["m'as prévenu", "与主句条件式过去时搭配表达过去反事实假设时，si 从句用愈过去时"]
         ],
         "h": "prévenir",
         "z": "要是你昨晚提前告诉我，我就会来帮你搬家了。",
@@ -175,7 +175,7 @@
         "x": [
           ["acheterions", "acheter 的将来/条件式词干须把 e 改为 è：achèter-"],
           ["achètrions", "词干中不能省略 -er- 里的 e，应为 achèterions"],
-          ["achetions", "这是未完成过去时，少了条件式的词干 r"]
+          ["achetterions", "acheter 不双写 t，词干写 achèter-"]
         ],
         "h": "acheter",
         "z": "有这笔预算的话，我们会买一辆电动自行车。",
@@ -280,15 +280,12 @@
         "g": "cond-bien"
       },
       {
-        "s": "En partant trente minutes plus tôt, nous [éviterions] tous les bouchons.",
-        "x": [
-          ["évitions", "这是未完成过去时，不与副动词引出的假想条件结果搭配"],
-          ["évitons", "这是直陈式现在时，不能表达假想条件的结果"],
-          ["avons évité", "这是复合过去时，表示已发生的事实而非设想"]
-        ],
-        "h": "éviter（副动词引出隐含条件）",
+        "k": "f",
+        "s": "En partant trente minutes plus tôt, nous {éviterions} tous les bouchons.",
+        "r": [],
+        "h": "辨认副动词作隐含条件时主句的条件式：划线部分对吗？有错就改正",
         "z": "要是早三十分钟出发，我们就能避开所有堵车。",
-        "y": "句首副动词 En partant... 相当于 si nous partions...，主句用条件式 éviterions。",
+        "y": "句首副动词 En partant… 相当于 si nous partions…，是隐含条件，主句用条件式 éviterions，原句正确。",
         "g": "cond-without-si"
       },
       {
@@ -389,7 +386,7 @@
         "s": "Hier, Paul a annoncé qu'il [partirait] à Montréal le mois suivant.",
         "x": [
           ["partira", "主句是过去时 a annoncé，且时间词已转为 le mois suivant，从句须用过去将来时"],
-          ["partait", "未完成过去时表当时正在或持续，不能对应原话的简单将来时"],
+          ["parte", "虚拟式；肯定的 annoncer que 不接虚拟式"],
           ["est parti", "复合过去时表已经离开，与 le mois suivant 的将来视角矛盾"]
         ],
         "h": "partir（过去视角下的将来）",
@@ -427,7 +424,7 @@
         "s": "Je pensais vraiment que tu [accepterais] leur proposition dès le lendemain.",
         "x": [
           ["accepteras", "主句是过去时 je pensais，且 dès le lendemain 属过去视角，不用简单将来时"],
-          ["acceptais", "未完成过去时不能表达从当时看向次日的将来"],
+          ["aies accepté", "虚拟式过去时；肯定的 penser que 不接虚拟式"],
           ["acceptes", "直陈式现在时与主句过去时 pensais 及 le lendemain 不匹配"]
         ],
         "h": "accepter",
@@ -727,14 +724,14 @@
         "g": "incertain-il-parait"
       },
       {
-        "s": "Hier, le directeur a annoncé que l'usine [ouvrirait] ses portes en juin.",
+        "s": "Dans « Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin », le conditionnel exprime [un futur vu du passé].",
         "x": [
-          ["ouvre", "主句是过去时 a annoncé，表示当时看向之后的将来要用条件式"],
-          ["ouvrait", "未完成过去时表示当时持续状态，不表示六月将要开张"],
-          ["ait ouvert", "虚拟式过去时不能接在肯定 annoncer que 之后"]
+          ["une information non confirmée", "消息出自厂长本人的宣布，条件式来自过去主句 a annoncé que 之后的时态配合，原话是 l'usine ouvrira，不是对消息存疑"],
+          ["une demande polie", "句中没有向谁提出请求"],
+          ["un regret sur le passé", "表示遗憾要用条件式过去时，这里也没有未实现的事"]
         ],
-        "h": "ouvrir（过去视角下的将来）",
-        "z": "昨天厂长宣布工厂将于六月开业。",
+        "h": "判断这句话里条件式的作用",
+        "z": "在“昨天厂长宣布工厂将于六月开业”这句话里，条件式表示从过去看的将来。",
         "y": "此处条件式出现在过去主句 a annoncé que 之后，表示「过去的将来」，并非未证实消息。",
         "g": "incertain-vs-other-cond"
       },
@@ -754,7 +751,7 @@
         "s": "D'après le calendrier du ministère, la nouvelle ligne [devrait] entrer en service en octobre.",
         "x": [
           ["doive", "虚拟式不能用于陈述主句"],
-          ["devait", "未完成过去时表示过去原计划，不匹配十月投运的当前日程预计"],
+          ["ait dû", "虚拟式过去时不能用于陈述主句"],
           ["serait", "serait 不能直接接不定式 entrer"]
         ],
         "h": "devoir（新闻里的合理预计）",

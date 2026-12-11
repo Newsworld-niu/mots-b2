@@ -618,7 +618,7 @@
       "claim": "过去主句后的条件式表示「过去的将来」，不表示未证实消息。",
       "cue": "过去主句后是过去的将来",
       "examples": ["Hier, la direction a annoncé que l'usine {v:ouvrirait} en juin."],
-      "drills": [{ "s": "Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin." }],
+      "drills": [{ "s": "Dans « Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin », le conditionnel exprime un futur vu du passé." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去将来时与新闻条件式辨析", "status": "unchecked" }
       ],

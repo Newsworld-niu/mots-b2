@@ -12713,7 +12713,7 @@
         { "match": "Dans un article de presse : « On dit que la réalisatrice préparerait un nouveau film. »", "g": "incertain-il-parait" },
         { "match": "Après cette longue journée, il paraît très fatigué.", "g": "incertain-il-parait" },
         { "match": "« Il paraîtrait que l'exposition sera prolongée d'un mois. »", "g": "incertain-il-parait" },
-        { "match": "Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin.", "g": "incertain-vs-other-cond" },
+        { "match": "Dans « Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin », le conditionnel exprime un futur vu du passé.", "g": "incertain-vs-other-cond" },
         { "match": "Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi.", "g": "incertain-vs-other-cond" },
         { "match": "D'après le calendrier du ministère, la nouvelle ligne devrait entrer en service en octobre.", "g": "incertain-vs-other-cond" },
         { "match": "D'après les météorologues, la tempête pourrait atteindre la côte bretonne cette nuit.", "g": "incertain-vs-other-cond" },
