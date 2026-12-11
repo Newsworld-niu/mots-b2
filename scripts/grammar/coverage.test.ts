@@ -24,6 +24,7 @@ const REQUIRED_ALL = [
   "pc-imparfait",
   "futur",
   "imperatif",
+  "partitif",
   "accord-pp",
 ];
 
@@ -694,6 +695,7 @@ test("tense-a batch: tiers, grouping and titles", () => {
 test("determiner batch: complete contracts, locked nomination pools, a drill for every item, every distractor explained", () => {
   const pools: Record<string, readonly [number, number, number]> = {
     "accord-pp": [56, 4, 6],
+    partitif: [58, 4, 7],
   };
   const files = readCoverageDir("data/grammar/coverage");
   const allProblems = checkCoverage(data, files);
@@ -810,6 +812,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
       advanced: ["pp-en-invar", "pp-fait-inf-invar", "pp-pronominal-essential", "pp-audible-fem", "pp-impersonal-invar"],
       detail: ["pp-measure-literal-fig", "pp-laisse-perception", "pp-elliptic-prep", "pp-antecedent-edge-cases"],
     },
+    partitif: {
+      core: ["partitif-forms", "negation-de", "quantity-de", "preference-def", "count-vs-mass"],
+      advanced: ["etre-neg-keep", "faire-jouer-partitif", "zero-article-fixed", "besoin-envie-de", "adj-before-plural-de", "partitif-en"],
+      detail: ["bien-plupart-keep", "avec-abstract-noun", "h-aspire-partitif"],
+    },
   };
   const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
     const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
@@ -839,8 +846,20 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "pp-agreement-fronted-cod": ["accord-pp#pp-avoir-cod", "interrogation#int-quel-lequel", "passe-compose#avoir-cod-agree"],
     "pp-audible-feminine": ["accord-pp#pp-audible-fem", "passe-compose#pp-is-it"],
     "pp-en-invariable": ["accord-pp#pp-en-invar", "passe-compose#avoir-cod-agree"],
+    "neg-article-de": ["partitif#negation-de", "contraction#negation-de-vs-contract"],
+    "etre-neg-keeps-article": ["partitif#etre-neg-keep", "articles-nuances#art-neg-keep", "contraction#negation-de-vs-contract"],
+    "neg-contrast-keeps-article": ["articles-nuances#art-neg-keep", "partitif#negation-de"],
+    "neg-emphatic-un": ["articles-nuances#art-neg-keep", "partitif#negation-de"],
+    "besoin-envie-de": ["articles-nuances#art-besoin-envie-de", "contraction#de-absorbs-indef", "partitif#besoin-envie-de"],
+    "des-de-before-adjective": ["articles-nuances#art-adj-plural-de", "partitif#adj-before-plural-de"],
+    "zero-article-structures": ["articles-nuances#art-zero-structures", "partitif#zero-article-fixed"],
+    "avec-abstract-noun": ["articles-nuances#art-avec-abstract", "partitif#avec-abstract-noun"],
+    "plupart-de-det": ["proportion#prop-plupart-det", "partitif#bien-plupart-keep"],
+    "h-aspire-du-de-la": ["contraction#h-aspire-and-adj", "partitif#h-aspire-partitif"],
+    "en-replaces-partitive": ["y-en#en-de-partitif-place", "partitif#partitif-en"],
     "cod-coi-agreement-bridge": ["accord-pp#pp-coi-no-agree", "pronoms-objet#obj-cod-agree-bridge"],
     "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],
+    "neg-article-de-negation": ["partitif#negation-de", "negation#neg-article-de"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {

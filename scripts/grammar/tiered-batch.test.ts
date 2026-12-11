@@ -6423,4 +6423,13 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["La décision qu'il a pris a surpris l'équipe.", "La décision {c:qu'}il a pris{a:e} a surpris l'équipe.", "pp-audible-fem"],
     ["Les orages qu'il y a eus cette nuit ont inondé la rue.", "Les orages qu'il y a {v:eu} cette nuit ont inondé la rue.", "pp-impersonal-invar"],
   ]);
+  assert.deepEqual(pointOf("partitif").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Je bois de la eau fraîche.", "Je bois {p:de l'}eau fraîche.", "partitif-forms"],
+    ["Le matin, je bois café.", "Le matin, je bois {p:du} café.", "partitif-forms"],
+    ["Je ne bois pas du lait.", "Je ne bois pas {p:de} lait.", "negation-de"],
+    ["Il n'a pas des frères.", "Il n'a pas {p:de} frères.", "negation-de"],
+    ["J'ai quelques de questions à poser.", "J'ai {a:quelques} questions à poser.", "quantity-de"],
+    ["Je n'aime pas de café.", "Je n'aime pas {a:le} café.", "preference-def"],
+    ["Mon père est un ingénieur.", "Mon père est ingénieur.", "zero-article-fixed"],
+  ]);
 });

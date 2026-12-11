@@ -4973,7 +4973,7 @@
     "partitif": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "说不可数事物（咖啡、水、耐心、运动）的「一些」时，法语用部分冠词 {p:du} / {p:de la} / {p:de l'}。核心层先掌握基本形式、绝对否定变 de、数量词后用 de 以及喜好动词用定冠词；进阶层理清 être 否定保留冠词、faire / jouer + 活动或乐器、常用零冠词搭配、avoir besoin / envie de 与前置复数形容词；细节层补充 bien / la plupart 保留冠词、avec + 抽象名词和嘘音 h 前的部分冠词。",
+      "intro": "说不可数事物（咖啡、水、耐心、运动）的「一些」时，法语用部分冠词 {p:du} / {p:de la} / {p:de l'}。核心层先掌握基本形式、绝对否定变 de、数量词后用 de、喜好动词用定冠词以及可数与不可数的切换；进阶层理清 être 否定保留冠词、faire / jouer + 活动或乐器、常用零冠词搭配、avoir besoin / envie de、前置复数形容词与代词 en 替代；细节层补充 bien / la plupart 与数量词特例、avec + 抽象名词和嘘音 h 前的部分冠词。",
       "motto": "不可数用 du / de la / de l'，否定与数量变 de；喜好用定冠，être 否定不变",
       "decide": [
         "是常见零冠词结构吗（être + 无修饰职业、avoir faim / soif / peur / sommeil、sans + 名词、en + 交通工具）？ → 不加冠词",
@@ -5010,7 +5010,7 @@
           "tier": "core",
           "group": "部分冠词与核心变化",
           "h": "部分冠词的基本形式",
-          "text": "部分冠词放在不可数名词前，表示「一些、一定量的」：食物饮料（du pain、de l'eau）、物质（du bois）、抽象概念（du courage、de la patience）。阳性辅音开头用 {p:du}，阴性辅音开头用 {p:de la}，元音或哑音 h 开头不分阴阳用 {p:de l'}；可数名词复数用 des。注意和不定冠词的区别：du pain 是「一些面包」，un pain 是「一整条面包」。",
+          "text": "部分冠词放在不可数名词前，表示「一些、一定量的」：食物饮料（du pain、de l'eau）、物质（du bois）、抽象概念（du courage、de la patience）。阳性辅音开头用 {p:du}，阴性辅音开头用 {p:de la}，元音或哑音 h 开头不分阴阳用 {p:de l'}；可数名词复数用 des。若特指眼前或语境中明确的那一份，则改用定冠词（Passe-moi {a:le} sel）。注意和不定冠词的区别：du pain 是「一些面包」，un pain 是「一整条面包」。",
           "formula": [
             "不可数名词：{p:du}（阳）/ {p:de la}（阴）/ {p:de l'}（元音或哑音 h）",
             "可数名词：复数 → {p:des}；单数 → un / une"
@@ -5030,6 +5030,11 @@
               "Elle achète {p:des} pommes et {p:du} fromage.",
               "她买些苹果和奶酪。",
               "可数复数 → des；不可数 → du"
+            ],
+            [
+              "Passe-moi {a:le} sel qui est près de toi.",
+              "把你旁边的盐递给我。",
+              "特指具体那一份用定冠词 le，不用部分冠词"
             ]
           ]
         },
@@ -5038,7 +5043,7 @@
           "tier": "core",
           "group": "部分冠词与核心变化",
           "h": "绝对否定里部分冠词与不定冠词变 de",
-          "text": "在绝对否定（ne … pas / plus / jamais 等）中，直接宾语位置上的部分冠词（du / de la / de l'）和不定冠词（un / une / des）改用裸 {p:de}（元音或哑音 h 前写 {p:d'}），表示数量归零。但如果否定的是特指对象（定冠词本就不表数量）、限制结构 {k:ne} … {k:que}（「只」），或更正对比 pas … mais（「不是 A，而是 B」），原冠词保持不变。",
+          "text": "在绝对否定（ne … pas / plus / jamais 等，含 il n'y a pas de 与不定式否定 ne pas boire d'alcool）中，直接宾语位置上的部分冠词（du / de la / de l'）和不定冠词（un / une / des）改用裸 {p:de}（元音或哑音 h 前写 {p:d'}），表示数量归零。但如果否定的是特指对象（定冠词本就不表数量）或限制结构 {k:ne} … {k:que}（「只」），原冠词保持不变。更正对比 pas … mais（「不是 A，而是 B」）或强调只否定数量（pas un seul）时也可保留原冠词，这两种边界读到能认即可（详辨见 B2「冠词的细节」）。",
           "formula": [
             "绝对否定（数量归零）：{k:ne} … {k:pas} / {k:plus} / {k:jamais} + {p:de} / {p:d'} + 名词",
             "保留冠词：否定特指对象（le / la）、{k:ne} … {k:que}、pas … mais、être 的否定"
@@ -5063,6 +5068,21 @@
               "Je ne bois pas {p:du} thé, mais {p:du} café.",
               "我喝的不是茶，而是咖啡。",
               "pas … mais（更正对比）不归零 → du 保留"
+            ],
+            [
+              "Il n'y a pas {p:de} lait dans le frigo, et il n'a pas {p:de} frères.",
+              "冰箱里没有牛奶，而且他没有兄弟。",
+              "il n'y a pas de、绝对否定下 du / des 均变 de"
+            ],
+            [
+              "Le médecin lui conseille de ne pas boire {p:d'}alcool.",
+              "医生建议他不要喝酒。",
+              "不定式否定同样触发 de / d'"
+            ],
+            [
+              "Il n'a pas {a:un} seul ami dans cette ville.",
+              "他在这座城市里连一个朋友都没有。",
+              "只否定数量「一个也没有」时保留 un，读到能认"
             ]
           ]
         },
@@ -5071,7 +5091,7 @@
           "tier": "core",
           "group": "部分冠词与核心变化",
           "h": "数量词与容器单位后用 de",
-          "text": "数量副词（beaucoup、trop、peu、un peu、assez、plus、moins、tant）以及计量容器名词（un kilo、une bouteille、un verre、une tasse）后接泛指名词时，直接用裸 {p:de} / {p:d'}，不再加部分冠词或复数冠词 des。注意区分 un peu de（一点儿，偏肯定）与 peu de（很少，几乎没有）。",
+          "text": "数量副词（beaucoup、trop、peu、un peu、assez、plus、moins、tant）以及计量容器名词（un kilo、une bouteille、un verre、une tasse）后接泛指名词时，直接用裸 {p:de} / {p:d'}，不再加部分冠词或复数冠词 des。注意区分 un peu de（一点儿，偏肯定，用于不可数名词）与 peu de（很少，几乎没有）；说「几个」接可数复数名词用 quelques（quelques amis）。此外，quelques、plusieurs 和数词本身已是限定词，后面直接接名词，不加 de（quelques questions、trois livres）。",
           "formula": [
             "数量副词（beaucoup / trop / peu / assez / un peu…）+ {p:de} / {p:d'} + 名词",
             "容器 / 单位名词（un kilo / une bouteille / une tasse…）+ {p:de} / {p:d'} + 名词"
@@ -5091,6 +5111,16 @@
               "Il met un peu {p:de} sel, mais il reste peu {p:d'}huile.",
               "他放一点儿盐，但油剩得很少。",
               "un peu de（一点儿）对比 peu de（很少）"
+            ],
+            [
+              "Il lui reste un peu {p:de} temps, et elle a invité {a:quelques} amis.",
+              "她还剩一点儿时间，并邀请了几个朋友。",
+              "un peu de 用于不可数，可数复数「几个」用 quelques"
+            ],
+            [
+              "Nous avons {a:quelques} questions et {a:plusieurs} idées à partager.",
+              "我们有几个问题和好几个想法要分享。",
+              "quelques、plusieurs 和数词后直接接名词，不加 de"
             ]
           ]
         },
@@ -5123,6 +5153,34 @@
           ]
         },
         {
+          "id": "count-vs-mass",
+          "tier": "core",
+          "group": "部分冠词与核心变化",
+          "h": "可数与不可数：du pain / un pain",
+          "text": "同一个食物或物质名词，说不计个数的「一些」用部分冠词（{p:du} pain、{p:du} poulet），按整条、整只、杯数或品种重新计数时转用不定冠词单数（{a:un} pain「一整条面包」、{a:un} poulet「一整只鸡」、{a:un} café「一杯咖啡」、{a:un} vin léger「一款清淡的酒」）。可数名词数量不定时，单数用 {a:un} / {a:une}，复数用 {a:des}。",
+          "formula": [
+            "不可数「一些」：{p:du} pain / {p:du} poulet ↔ 按个体或份数计数：{a:un} pain / {a:un} poulet / {a:un} café",
+            "可数名词：单数 {a:un} / {a:une}；复数 {a:des}"
+          ],
+          "ex": [
+            [
+              "À table, on mange {p:du} pain, mais à la boulangerie, j'achète {a:un} pain complet.",
+              "吃饭时大家吃点面包，但在面包店我买一整条全麦面包。",
+              "du pain 表「一些」，un pain 表「一整条」"
+            ],
+            [
+              "Je prends {a:un} café et {p:du} poulet, alors qu'il prépare {a:un} poulet rôti.",
+              "我点一杯咖啡和一些鸡肉，而他在做一整只烤鸡。",
+              "按杯数或整只个体计数改用 un"
+            ],
+            [
+              "Dans mon sac, il y a {a:une} pomme et {a:des} biscuits.",
+              "我包里有一个苹果和一些饼干。",
+              "可数单数用 un / une，可数复数用 des"
+            ]
+          ]
+        },
+        {
           "id": "etre-neg-keep",
           "tier": "advanced",
           "group": "常见例外与高频搭配",
@@ -5149,10 +5207,10 @@
           "tier": "advanced",
           "group": "常见例外与高频搭配",
           "h": "faire + 活动与 jouer de + 乐器",
-          "text": "faire + 运动或活动（faire du sport、faire de la natation、faire de l'équitation）里的 du / de la / de l' 是部分冠词，绝对否定必变 {p:de} / {p:d'}（Je ne fais pas de sport）。jouer de + 乐器（jouer du piano、jouer de la guitare）里的 de 本身属于介词搭配，规范法语否定可保留 du / de la（Il ne joue plus du violon），日常口语与教材中也常见改为 de（Il ne joue plus de violon），两种均被接受。",
+          "text": "faire + 运动或活动（faire du sport、faire de la natation、faire de l'équitation）里的 du / de la / de l' 是部分冠词，绝对否定必变 {p:de} / {p:d'}（Je ne fais pas de sport）。jouer de + 乐器（jouer du piano、jouer de la guitare）对比 jouer à + 球类或游戏（jouer {p:au} foot）；乐器否定保留 du / de la（Il ne joue plus du violon）或改写为 de（Il ne joue plus de violon）都见得到，读到能认即可。faire du piano 表示「学钢琴或弹钢琴」，同样读到能认。此外，faire la vaisselle / la cuisine / les courses 是固定家务说法（faire des courses、faire de la cuisine 也正确）；运动与出行须区分 faire {p:du} vélo（运动）与 aller {p:à} vélo（出行）。",
           "formula": [
             "faire + 活动：肯定 {p:du} / {p:de la} / {p:de l'} → 绝对否定 {p:de} / {p:d'}",
-            "jouer de + 乐器：肯定 {p:du} / {p:de la} / {p:de l'}；否定保留 {p:du} / {p:de la} 或改 {p:de} 均可"
+            "jouer de + 乐器（否定 du / de 均可）对比 jouer à + 球类；faire la vaisselle / les courses"
           ],
           "ex": [
             [
@@ -5169,6 +5227,21 @@
               "Depuis son accident, elle ne fait plus {p:d'}équitation.",
               "自从那次意外后，她不再骑马了。",
               "faire de l'équitation 否定后变 d'"
+            ],
+            [
+              "Il joue {p:au} tennis le mardi, tandis que sa sœur joue {p:du} violon et ne joue plus {p:de} flûte.",
+              "他周二打网球，而他妹妹拉小提琴，不再吹长笛了。",
+              "jouer à + 球类对比 jouer de + 乐器；乐器否定用 de 或 du 均可"
+            ],
+            [
+              "Le dimanche, je fais {a:la} cuisine et {a:les} courses, puis il fait {a:la} vaisselle.",
+              "周日我做饭、采购，然后他洗碗。",
+              "固定家务表达用定冠词（faire des courses / de la cuisine 也正确）"
+            ],
+            [
+              "Il va au lycée {p:à} vélo, mais le week-end il fait {p:du} vélo et {p:du} piano.",
+              "他骑自行车去高中，周末则骑车锻炼、弹钢琴。",
+              "aller à vélo 表出行，faire du vélo / du piano 表活动与学习"
             ]
           ]
         },
@@ -5177,10 +5250,10 @@
           "tier": "advanced",
           "group": "常见例外与高频搭配",
           "h": "A1 高频零冠词固定结构",
-          "text": "几类入门高频结构里名词前不加冠词：être / devenir 后接无修饰语的职业、身份或国籍（Elle est médecin）；固定动词短语 avoir faim / soif / peur / sommeil / raison / besoin；介词 {p:sans} + 泛指名词（sans sucre、sans manteau）；{p:en} + 交通工具、材料或状态（en métro、en bois、en colère）；以及「名词 + de + 类别名词」（un professeur de musique）。完整零冠词边界见 B2「冠词的细节」。",
+          "text": "几类入门高频结构里名词前不加冠词：être / devenir 后接无修饰语的职业、身份或国籍（Elle est médecin）；固定动词短语 avoir faim / soif / peur / sommeil / raison / besoin；介词 {p:sans} + 泛指名词（sans sucre、sans manteau，对比 avec 后接具体食材须带部分冠词：avec du lait）；{p:en} + 交通工具、材料或状态（en métro、en bois、en colère）；以及「名词 + de + 类别名词」（un professeur de musique）。完整零冠词边界见 B2「冠词的细节」。",
           "formula": [
             "être / devenir + 无修饰职业；avoir faim / soif / peur / sommeil",
-            "{p:sans} / {p:en} + 泛指无冠词名词；名词 + {p:de} + 类别名词"
+            "{p:sans} / {p:en} + 泛指无冠词名词（对比 avec du lait）；名词 + {p:de} + 类别名词"
           ],
           "ex": [
             [
@@ -5192,6 +5265,16 @@
               "Je prends mon café {p:sans} sucre, et les enfants ont faim.",
               "我喝咖啡不加糖，孩子们很饿。",
               "sans + 泛指名词、avoir faim 均不用冠词"
+            ],
+            [
+              "Je bois mon thé {p:avec} {p:du} lait, mais elle le prend {p:sans} lait.",
+              "我喝茶加牛奶，而她不加牛奶。",
+              "avec 后具体食材带部分冠词，sans 后泛指零冠词"
+            ],
+            [
+              "Son cousin est un professeur {p:de} musique très apprécié.",
+              "他表哥是一位很受欢迎的音乐老师。",
+              "名词 + de + 类别名词不加冠词"
             ]
           ]
         },
@@ -5214,6 +5297,11 @@
               "En hiver, on a souvent envie {p:de} soupe chaude et {p:de} soleil.",
               "冬天人们常常想喝点热汤，也盼着出太阳。",
               "avoir envie de 后接泛指名词用裸 de"
+            ],
+            [
+              "J'ai besoin {p:d'}un dictionnaire et j'ai besoin {p:du} dossier que tu as préparé.",
+              "我需要一本词典，也需要你准备好的那份文件。",
+              "单数可数保留 d'un；特指对象定冠词回归并缩合"
             ]
           ]
         },
@@ -5222,9 +5310,10 @@
           "tier": "advanced",
           "group": "常见例外与高频搭配",
           "h": "前置复数形容词前 des → de",
-          "text": "规范书面语中，当形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de beaux parcs、de bonnes idées、d'autres questions）；若形容词在名词后面（des musées intéressants）、属于固化复合名词（des petits pois、des jeunes gens）或是 de + les，则保留 des（详则见 B2「冠词的细节」）。",
+          "text": "正式书面语中，当形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de beaux parcs、de bonnes idées）；其中 d'autres + 复数名词表「另一些」，区别于缩合 des autres（de + les autres）。日常口语里 des + 前置形容词也常见，读到能认即可。若形容词在名词后面（des musées intéressants）或属于固化复合名词（des petits pois、des jeunes gens），则保留 des（详则见 B2「冠词的细节」）。",
           "formula": [
-            "书面语：{p:de} / {p:d'} + 复数形容词 + 复数名词（名词 + 形容词仍用 des）"
+            "正式书面语：{p:de} / {p:d'} + 复数形容词 + 复数名词（d'autres ≠ des autres）",
+            "固化搭配（des petits pois、des jeunes gens）与后置形容词保留 des"
           ],
           "ex": [
             [
@@ -5236,6 +5325,44 @@
               "Elle a {p:de} bonnes idées et visite {a:des} musées intéressants.",
               "她有好主意，也参观有趣的博物馆。",
               "前置形容词用 de；后置形容词保留 des"
+            ],
+            [
+              "À l'oral, on entend aussi {a:des} jolies fleurs au marché.",
+              "口语里也常听到 des jolies fleurs 这样的说法。",
+              "口语里 des + 前置形容词常见，读到能认"
+            ],
+            [
+              "Il achète {a:des} petits pois et salue {a:des} jeunes gens dans la rue.",
+              "他买了些豌豆，在街上向几位年轻人打招呼。",
+              "固化复合名词保留 des，不变 de"
+            ]
+          ]
+        },
+        {
+          "id": "partitif-en",
+          "tier": "advanced",
+          "group": "常见例外与高频搭配",
+          "h": "用 en 代替带部分冠词或数量的名词",
+          "text": "动词前放代词 {c:en} 可以代替带部分冠词或不定冠词的名词，避免重复（Du café ? J'{c:en} veux）。否定时 ne … pas 包住 en 和动词（Je n'{c:en} ai pas）；原句带有数词、数量副词或单位名词时，en 代替名词本身，数词或数量词留在原位（J'{c:en} ai beaucoup、J'{c:en} veux un kilo、J'{c:en} ai trois，详则见 A2「副代词 y 和 en」）。",
+          "formula": [
+            "du / de la / de l' / des + 名词 → 动词前 {c:en}（J'{c:en} veux / Je n'{c:en} ai pas）",
+            "带数量替代：{c:en} 放动词前，数词或数量词留原位（J'{c:en} ai trois / J'{c:en} veux un kilo）"
+          ],
+          "ex": [
+            [
+              "Tu veux {p:du} fromage ? — Oui, j'{c:en} veux bien.",
+              "你要奶酪吗？——要的，给我来一点。",
+              "en 代替带部分冠词的名词 du fromage"
+            ],
+            [
+              "Il reste {p:du} sucre ? — Non, je n'{c:en} ai pas, mais lui il {c:en} a beaucoup.",
+              "还有糖吗？——没有，我没有，但他有很多。",
+              "否定与数量副词结构里均用 en 替代"
+            ],
+            [
+              "Des pommes ? J'{c:en} prends un kilo, et pour les poires, j'{c:en} achète trois.",
+              "苹果吗？我买一公斤；梨的话我买三个。",
+              "en 代替名词，单位 un kilo 与数词 trois 留在原位"
             ]
           ]
         },
@@ -5243,11 +5370,11 @@
           "id": "bien-plupart-keep",
           "tier": "detail",
           "group": "数量特例与搭配细节",
-          "h": "bien 与 la plupart 保留冠词",
-          "text": "多数数量副词后接裸 de，但表示「许多、很」的 {p:bien} 后接名词时通常保留冠词（bien du courage、bien de la patience、bien des gens，常见例外是固定搭配 bien d'autres）。la plupart 后接名词同样必带「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / de la population，详则见 B2「比例和数量」）。",
+          "h": "bien、la plupart 与数量词特例",
+          "text": "多数数量副词后接裸 de，但表示「许多、很」的 {p:bien} 后接名词时通常保留冠词（bien du courage、bien de la patience、bien des gens，常见例外是固定搭配 bien d'autres）。la plupart 后接名词同样必带「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / de la population，详则见 B2「比例和数量」）。beaucoup 等数量词后如果接特指名词或代词，则由 de + 限定词构成（beaucoup {p:des} livres que j'ai lus、beaucoup {p:des} miens）。此外，口语里常见数量词 pas mal de、plein de（plein de monde）。这些数量词特例读到能认即可。",
           "formula": [
             "bien + {p:du} / {p:de la} / {p:des}（例外：bien {p:d'}autres）",
-            "la plupart + {p:de} + 限定词（{p:des} / {p:du} / {p:de la} / {p:de} mes…）"
+            "la plupart + {p:de} + 限定词；beaucoup + {p:des} + 特指名词；口语 pas mal de / plein de"
           ],
           "ex": [
             [
@@ -5259,6 +5386,16 @@
               "{p:La plupart des} étudiants ont {p:bien des} projets.",
               "大多数学生都有不少计划。",
               "la plupart des 与 bien des 均保留冠词"
+            ],
+            [
+              "Beaucoup {p:des} invités que tu connais sont venus, ainsi que beaucoup {p:des} miens.",
+              "你认识的许多客人都来了，我的不少亲友也来了。",
+              "beaucoup 接特指对象或代词时用 de + les → des"
+            ],
+            [
+              "En été, il y a pas mal {p:de} monde et plein {p:de} concerts sur la place.",
+              "夏天广场上人不少，还有好多音乐会。",
+              "口语数量词 pas mal de、plein de 接裸 de"
             ]
           ]
         },
@@ -5267,7 +5404,7 @@
           "tier": "detail",
           "group": "数量特例与搭配细节",
           "h": "avec + 抽象名词：零冠词与修饰后回归",
-          "text": "{p:avec} 后接无修饰语的抽象名词表方式态度时相当于副词，不加冠词（avec plaisir、avec patience、avec soin）；抽象名词加上形容词修饰后一般恢复不定冠词（avec une grande patience、avec un grand courage，仅 avec grand plaisir 等极少数固定套语仍常不加；详则见 B2「冠词的细节」）。",
+          "text": "{p:avec} 后接无修饰语的抽象名词表方式态度时相当于副词，不加冠词（avec plaisir、avec patience、avec soin）；抽象名词加上形容词修饰后一般恢复不定冠词（avec une grande patience、avec un grand courage，仅 avec grand plaisir 等极少数固定套语仍常不加；详则见 B2「冠词的细节」）。这类搭配在阅读里读到能认即可。",
           "formula": [
             "{p:avec} + 无修饰抽象名词 → 无冠词；带形容词修饰 → {p:avec} {a:un} / {a:une} + 抽象名词"
           ],
@@ -5289,7 +5426,7 @@
           "tier": "detail",
           "group": "数量特例与搭配细节",
           "h": "嘘音 h 名词前的部分冠词",
-          "text": "部分冠词遇到以嘘音 h（h aspiré）开头的不可数名词时不省音成 de l'，仍按阴阳性写 {p:du} 或 {p:de la}：如 du hasard、du homard、de la haine、de la honte（对比哑音 h 省音：de l'huile、de l'humour、de l'herbe）。",
+          "text": "部分冠词遇到以嘘音 h（h aspiré）开头的不可数名词时不省音成 de l'，仍按阴阳性写 {p:du} 或 {p:de la}：如 du hasard、du homard、de la haine、de la honte（对比哑音 h 省音：de l'huile、de l'humour、de l'herbe）。这类嘘音 h 词读到能认即可。",
           "formula": [
             "嘘音 h 不可数名词：{p:du} hasard / homard、{p:de la} haine / honte（不省音）"
           ],
@@ -5506,6 +5643,48 @@
           "right": "J'ai envie {p:de} chocolat.",
           "why": "想说「想吃（一些）巧克力」，按肯定句 du chocolat 照搬。avoir envie de 的 de 后面泛指时不再加部分冠词。",
           "tag": "besoin-envie-de"
+        },
+        {
+          "wrong": "Je bois de la eau fraîche.",
+          "right": "Je bois {p:de l'}eau fraîche.",
+          "why": "eau 以元音开头，部分冠词不分阴阳都省音为 de l'，不写 de la。",
+          "tag": "partitif-forms"
+        },
+        {
+          "wrong": "Le matin, je bois café.",
+          "right": "Le matin, je bois {p:du} café.",
+          "why": "法语里表达「喝些咖啡」不能省去冠词，不可数阳性名词前须加部分冠词 du。",
+          "tag": "partitif-forms"
+        },
+        {
+          "wrong": "Je ne bois pas du lait.",
+          "right": "Je ne bois pas {p:de} lait.",
+          "why": "绝对否定里数量归零，部分冠词 du 须改为裸 de。",
+          "tag": "negation-de"
+        },
+        {
+          "wrong": "Il n'a pas des frères.",
+          "right": "Il n'a pas {p:de} frères.",
+          "why": "绝对否定里不定冠词复数 des 同样改为裸 de。",
+          "tag": "negation-de"
+        },
+        {
+          "wrong": "J'ai quelques de questions à poser.",
+          "right": "J'ai {a:quelques} questions à poser.",
+          "why": "quelques、plusieurs 和数词本身已是限定词，后面直接接名词，不加 de。",
+          "tag": "quantity-de"
+        },
+        {
+          "wrong": "Je n'aime pas de café.",
+          "right": "Je n'aime pas {a:le} café.",
+          "why": "喜好动词 aimer 后接定冠词谈整个类别，否定句里定冠词保持不变，不改写为 de。",
+          "tag": "preference-def"
+        },
+        {
+          "wrong": "Mon père est un ingénieur.",
+          "right": "Mon père est ingénieur.",
+          "why": "职业名词不带修饰语时，être 后面直接接职业名，不加冠词；带修饰语或用 c'est 时才加冠词。",
+          "tag": "zero-article-fixed"
         }
       ],
       "pairs": [
@@ -5608,7 +5787,46 @@
         { "match": "Ce n'est pas du café, c'est de la chicorée.", "g": "etre-neg-keep" },
         { "match": "Je ne bois que du thé vert.", "g": "negation-de" },
         { "match": "Je ne bois pas le café que tu as préparé : il est froid.", "g": "negation-de" },
-        { "match": "Il y a beaucoup de monde ce soir.", "g": "quantity-de" }
+        { "match": "Il y a beaucoup de monde ce soir.", "g": "quantity-de" },
+        { "match": "Je bois de la eau fraîche.", "g": "partitif-forms" },
+        { "match": "Chaque matin, je bois café avant de partir.", "g": "partitif-forms" },
+        { "match": "Tu peux me passer le sel qui est devant toi ?", "g": "partitif-forms" },
+        { "match": "Je ne bois pas du lait le matin.", "g": "negation-de" },
+        { "match": "Il n'a pas des frères, il est fils unique.", "g": "negation-de" },
+        { "match": "Le matin, je ne bois que de café.", "g": "negation-de" },
+        { "match": "Je ne bois pas du thé, mais du café.", "g": "negation-de", "tier": "detail" },
+        { "match": "Pour bien dormir, il vaut mieux ne pas boire de café le soir.", "g": "negation-de" },
+        { "match": "Dans ce village isolé, il n'a pas un seul voisin.", "g": "negation-de", "tier": "detail" },
+        { "match": "Il y a beaucoup des touristes en été.", "g": "quantity-de" },
+        { "match": "Il reste encore un peu de temps : nous ne sommes pas en retard.", "g": "quantity-de" },
+        { "match": "Pour ce week-end, j'ai invité quelques amis à la maison.", "g": "quantity-de" },
+        { "match": "Cet auteur a écrit plusieurs romans sur l'histoire de Lyon.", "g": "quantity-de" },
+        { "match": "J'ai quelques de questions à poser.", "g": "quantity-de" },
+        { "match": "En hiver, j'aime du chocolat chaud.", "g": "preference-def" },
+        { "match": "À la boulangerie, j'achète toujours du pain pour le dîner.", "g": "preference-def" },
+        { "match": "Pour le pique-nique, achète un pain entier à la boulangerie.", "g": "count-vs-mass" },
+        { "match": "Au comptoir, le client commande un café allongé.", "g": "count-vs-mass" },
+        { "match": "Elle a mis des oranges et une banane dans la corbeille.", "g": "count-vs-mass" },
+        { "match": "Depuis son déménagement, Claire ne joue plus du piano.", "g": "faire-jouer-partitif", "tier": "detail" },
+        { "match": "Après les cours, les enfants jouent au foot dans la cour.", "g": "faire-jouer-partitif" },
+        { "match": "Après le repas, c'est toi qui fais la vaisselle ce soir.", "g": "faire-jouer-partitif" },
+        { "match": "Chaque matin, Paul va au travail à vélo.", "g": "faire-jouer-partitif" },
+        { "match": "Depuis l'âge de six ans, Léa fait du piano au conservatoire.", "g": "faire-jouer-partitif", "tier": "detail" },
+        { "match": "Le matin, je mange mes tartines avec du beurre et de la confiture.", "g": "zero-article-fixed" },
+        { "match": "Elle suit des cours avec une professeure de violon.", "g": "zero-article-fixed" },
+        { "match": "Pour noter son numéro, j'ai besoin d'un stylo.", "g": "besoin-envie-de" },
+        { "match": "À l'oral : « On a vu des beaux films pendant le festival ! »", "g": "adj-before-plural-de", "tier": "detail" },
+        { "match": "Pour accompagner le rôti, j'ai préparé des petits pois.", "g": "adj-before-plural-de" },
+        { "match": "— Tu bois du thé le matin ? — Oui, j'en bois tous les jours.", "g": "partitif-en" },
+        { "match": "— Il y a encore du pain ? — Non, il n'y en a plus.", "g": "partitif-en" },
+        { "match": "— Tu as combien de frères ? — J'en ai deux.", "g": "partitif-en" },
+        { "match": "Pour mener ce projet, il faudra bien du courage.", "g": "bien-plupart-keep" },
+        { "match": "La plupart des voyageurs préfèrent réserver leur billet en ligne.", "g": "bien-plupart-keep" },
+        { "match": "Beaucoup des films que ce réalisateur a tournés ont été primés.", "g": "bien-plupart-keep" },
+        { "match": "À l'oral : « Ce soir, il y a plein de monde devant le cinéma ! »", "g": "bien-plupart-keep" },
+        { "match": "Elle a accepté notre invitation avec plaisir.", "g": "avec-abstract-noun" },
+        { "match": "Le professeur a relu nos copies avec une grande attention.", "g": "avec-abstract-noun" },
+        { "match": "Pour le réveillon, ils ont préparé du homard.", "g": "h-aspire-partitif" }
       ]
     },
     "poss-dem": {

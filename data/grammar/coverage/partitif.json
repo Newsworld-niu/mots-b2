@@ -1,0 +1,1505 @@
+{
+  "point": "partitif",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "不可数「一些」：du / de la / de l'" },
+    { "id": "F-02", "by": "fable", "text": "元音、哑音 h 前用 de l'，不分阴阳" },
+    { "id": "F-03", "by": "fable", "text": "✗ de la eau → de l'eau" },
+    { "id": "F-04", "by": "fable", "text": "抽象名词也用部分冠词：du courage、de la chance" },
+    { "id": "F-05", "by": "fable", "text": "✗ Le matin, je bois café" },
+    { "id": "F-06", "by": "fable", "text": "特指那一份用定冠词：Passe-moi le sel" },
+    { "id": "F-07", "by": "fable", "text": "du pain（一些）/ un pain（一整条）" },
+    { "id": "F-08", "by": "fable", "text": "un café（一杯）；du poulet（鸡肉）/ un poulet（一只）" },
+    { "id": "F-09", "by": "fable", "text": "可数复数用 des，单数用 un / une" },
+    { "id": "F-10", "by": "fable", "text": "绝对否定：du / de la / des / un / une → de" },
+    { "id": "F-11", "by": "fable", "text": "元音前写 d'：pas d'eau、plus d'œufs" },
+    { "id": "F-12", "by": "fable", "text": "✗ pas du lait → pas de lait" },
+    { "id": "F-13", "by": "fable", "text": "✗ pas des frères → pas de frères" },
+    { "id": "F-14", "by": "fable", "text": "否定特指对象，定冠词不变" },
+    { "id": "F-15", "by": "fable", "text": "ne … que 不算否定，冠词保留" },
+    { "id": "F-16", "by": "fable", "text": "✗ ne bois que de café → que du café" },
+    { "id": "F-17", "by": "fable", "text": "pas … mais 更正对比时常保留原冠词" },
+    { "id": "F-18", "by": "fable", "text": "数量副词 + de：beaucoup de、trop de、assez de" },
+    { "id": "F-19", "by": "fable", "text": "✗ beaucoup des touristes" },
+    { "id": "F-20", "by": "fable", "text": "容器与单位 + de：un kilo de" },
+    { "id": "F-21", "by": "fable", "text": "un peu de（有一点）≠ peu de（几乎没有）" },
+    { "id": "F-22", "by": "fable", "text": "un peu de 只接不可数，可数用 quelques" },
+    { "id": "F-23", "by": "fable", "text": "✗ un peu d'amis → quelques amis" },
+    { "id": "F-24", "by": "fable", "text": "quelques、plusieurs、数词后不加 de" },
+    { "id": "F-25", "by": "fable", "text": "✗ quelques de questions" },
+    { "id": "F-26", "by": "fable", "text": "喜好动词 + 定冠词：J'aime le café" },
+    { "id": "F-27", "by": "fable", "text": "✗ J'aime du chocolat → le chocolat" },
+    { "id": "F-28", "by": "fable", "text": "喜好动词否定不变 de：Je n'aime pas le café" },
+    { "id": "F-29", "by": "fable", "text": "✗ Je n'aime pas de café → pas le café" },
+    { "id": "F-30", "by": "fable", "text": "manger、boire、acheter 取「一些」用部分冠词" },
+    { "id": "F-31", "by": "fable", "text": "être 的否定保留冠词：Ce n'est pas du vin" },
+    { "id": "F-32", "by": "fable", "text": "✗ Ce n'est pas de vin → pas du vin" },
+    { "id": "F-33", "by": "fable", "text": "faire du / de la + 运动活动，否定变 de" },
+    { "id": "F-34", "by": "fable", "text": "✗ Je ne fais pas du sport → pas de sport" },
+    { "id": "F-35", "by": "fable", "text": "jouer de + 乐器；否定 du / de 两种都见" },
+    { "id": "F-36", "by": "fable", "text": "jouer à + 运动（au foot）对比 jouer de + 乐器" },
+    { "id": "F-37", "by": "fable", "text": "faire la cuisine、la vaisselle 用定冠词" },
+    { "id": "F-38", "by": "fable", "text": "être + 职业不加冠词：Elle est médecin" },
+    { "id": "F-39", "by": "fable", "text": "✗ Mon père est un ingénieur" },
+    { "id": "F-40", "by": "fable", "text": "avoir faim / soif / peur / sommeil" },
+    { "id": "F-41", "by": "fable", "text": "sans sucre、en métro：sans / en 后零冠词" },
+    { "id": "F-42", "by": "fable", "text": "avec du lait / sans lait：avec 后具体食材带部分冠词" },
+    { "id": "F-43", "by": "fable", "text": "名词 + de + 类别名词：un professeur de musique" },
+    { "id": "F-44", "by": "fable", "text": "avoir besoin / envie de + 泛指：裸 de" },
+    { "id": "F-45", "by": "fable", "text": "✗ J'ai envie du chocolat → de chocolat" },
+    { "id": "F-46", "by": "fable", "text": "besoin d'un / d'une；特指时冠词回归" },
+    { "id": "F-47", "by": "fable", "text": "书面语：前置复数形容词前 des → de" },
+    { "id": "F-48", "by": "fable", "text": "口语里 des + 形容词也常见" },
+    { "id": "F-49", "by": "fable", "text": "des petits pois、des jeunes gens 固化搭配" },
+    { "id": "F-50", "by": "fable", "text": "部分冠词名词用 en 代替：J'en veux" },
+    { "id": "F-51", "by": "fable", "text": "否定与数量：Je n'en ai pas、J'en ai beaucoup" },
+    { "id": "F-52", "by": "fable", "text": "bien du / bien des 保留冠词；bien d'autres 例外" },
+    { "id": "F-53", "by": "fable", "text": "la plupart des / du：de + 限定词" },
+    { "id": "F-54", "by": "fable", "text": "beaucoup des + 特指名词（de + les）" },
+    { "id": "F-55", "by": "fable", "text": "口语数量词 pas mal de、plein de" },
+    { "id": "F-56", "by": "fable", "text": "avec plaisir、avec patience：零冠词" },
+    { "id": "F-57", "by": "fable", "text": "带形容词后冠词回归：avec une grande patience" },
+    { "id": "F-58", "by": "fable", "text": "嘘音 h 前不省音：du homard、de la honte" },
+    { "id": "A-01", "by": "astra", "text": "物质名可按份数或品种重新计数" },
+    { "id": "A-02", "by": "astra", "text": "定指部分与泛指数量对比：beaucoup des miens" },
+    { "id": "A-03", "by": "astra", "text": "en 代名词，数词或数量词留在原位" },
+    { "id": "A-04", "by": "astra", "text": "否定可只否定数量，仍保留 un" },
+    { "id": "O-01", "by": "opus", "text": "ne … jamais / plus 也触发 de：plus de pain" },
+    { "id": "O-02", "by": "opus", "text": "il n'y a pas de + 名词" },
+    { "id": "O-03", "by": "opus", "text": "不定式否定同样变 de：ne pas boire d'alcool" },
+    { "id": "O-04", "by": "opus", "text": "faire du vélo（运动）/ aller à vélo（出行）" },
+    { "id": "O-05", "by": "opus", "text": "faire du piano = 学或弹钢琴" },
+    { "id": "O-06", "by": "opus", "text": "en 保留数量：J'en veux un kilo、J'en ai trois" },
+    { "id": "O-07", "by": "opus", "text": "faire des courses / de la cuisine 也正确" }
+  ],
+  "items": [
+    {
+      "id": "partitif-forms-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-forms",
+      "claim": "不可数名词表「一些」时，阳性辅音用 du、阴性辅音用 de la、元音或哑音 h 用 de l'。",
+      "cue": "阳性辅音开头用 du",
+      "examples": [
+        "Je bois {p:du} café et {p:de l'}eau, et elle mange {p:de la} salade."
+      ],
+      "drills": [
+        { "s": "Le matin, je bois du café." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "部分冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "partitif-forms-elision",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-forms",
+      "claim": "元音或哑音 h 开头的不可数名词前不分阴阳都用 de l'。",
+      "cue": "元音或哑音 h 开头不分阴阳用 de l'",
+      "examples": [
+        "Je bois {p:du} café et {p:de l'}eau, et elle mange {p:de la} salade."
+      ],
+      "drills": [
+        { "s": "Tu veux de l'eau ou du jus d'orange ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "部分冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "partitif-forms-elision-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "partitif-forms",
+      "claim": "在元音开头的阴性名词 eau 前写 de la eau 而不省音为 de l'eau 是错误的。",
+      "cue": "部分冠词不分阴阳都省音为 de l'",
+      "examples": [
+        "Je bois {p:du} café et {p:de l'}eau, et elle mange {p:de la} salade."
+      ],
+      "wrong": [
+        "Je bois de la eau fraîche."
+      ],
+      "drills": [
+        { "s": "Je bois de la eau fraîche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "部分冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "partitif-forms-abstract",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-forms",
+      "claim": "不可数的抽象概念（du courage、de la patience）同样使用部分冠词。",
+      "cue": "抽象概念（du courage、de la patience）",
+      "examples": [
+        "Il faut {p:du} courage et {p:de la} patience."
+      ],
+      "drills": [
+        { "s": "Il faut de la patience pour apprendre une langue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "部分冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "partitif-forms-missing-article-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "partitif-forms",
+      "claim": "表示喝、吃「一些」不可数物时省去部分冠词（je bois café）是错误的。",
+      "cue": "不可数阳性名词前须加部分冠词 du",
+      "examples": [
+        "Je bois {p:du} café et {p:de l'}eau, et elle mange {p:de la} salade."
+      ],
+      "wrong": [
+        "Le matin, je bois café."
+      ],
+      "drills": [
+        { "s": "Chaque matin, je bois café avant de partir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "部分冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "partitif-forms-specific-definite",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "partitif-forms",
+      "claim": "特指具体那一份物品时改用定冠词（Passe-moi le sel），不用部分冠词。",
+      "cue": "特指眼前或语境中明确的那一份",
+      "examples": [
+        "Passe-moi {a:le} sel qui est près de toi."
+      ],
+      "drills": [
+        { "s": "Tu peux me passer le sel qui est devant toi ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "部分冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "negation-de-absolute",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "绝对否定（含 il n'y a pas de）中，直接宾语位置的部分冠词和不定冠词改用裸 de。",
+      "cue": "部分冠词（du / de la / de l'）和不定冠词",
+      "examples": [
+        "Il n'y a pas {p:de} lait dans le frigo, et il n'a pas {p:de} frères."
+      ],
+      "drills": [
+        { "s": "Elle ne mange pas de viande." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-10", "O-02"],
+      "cross": {
+        "topic": "neg-article-de",
+        "owner": { "point": "partitif", "rule": "negation-de" },
+        "peers": [{ "point": "contraction", "rule": "negation-de-vs-contract" }]
+      }
+    },
+    {
+      "id": "negation-de-elision",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "绝对否定里，元音或哑音 h 开头名词前的裸 de 省音为 d'（pas d'eau、plus d'œufs）。",
+      "cue": "元音或哑音 h 前写 d'",
+      "examples": [
+        "Je ne bois pas {p:de} café et il n'y a plus {p:d'}œufs."
+      ],
+      "drills": [
+        { "s": "Nous buvons de l'eau pendant le repas." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "negation-de-du-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "绝对否定句里保留部分冠词 du（pas du lait）是错误的。",
+      "cue": "部分冠词 du 须改为裸 de",
+      "examples": [
+        "Il n'y a pas {p:de} lait dans le frigo, et il n'a pas {p:de} frères."
+      ],
+      "wrong": [
+        "Je ne bois pas du lait."
+      ],
+      "drills": [
+        { "s": "Je ne bois pas du lait le matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "negation-de-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "绝对否定句里保留不定冠词复数 des（pas des frères）是错误的。",
+      "cue": "不定冠词复数 des 同样改为裸 de",
+      "examples": [
+        "Il n'y a pas {p:de} lait dans le frigo, et il n'a pas {p:de} frères."
+      ],
+      "wrong": [
+        "Il n'a pas des frères."
+      ],
+      "drills": [
+        { "s": "Il n'a pas des frères, il est fils unique." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "negation-de-definite-kept",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "否定特指对象时，定冠词 le / la / les 保持不变。",
+      "cue": "否定的是特指对象",
+      "examples": [
+        "Je ne bois pas {a:le} café que tu as préparé."
+      ],
+      "drills": [
+        { "s": "Je ne bois pas le café que tu as préparé : il est froid." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "negation-de-ne-que-keep",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "ne … que 表示限制「只」，不使数量归零，后面的部分冠词和不定冠词保留不变。",
+      "cue": "限制结构 ne … que（「只」）",
+      "examples": [
+        "Je ne bois {k:que} {p:du} thé vert."
+      ],
+      "drills": [
+        { "s": "Je ne bois que du thé vert." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "negation-de-ne-que-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "把 ne … que 当作绝对否定而将 du 改写成 de（ne bois que de café）是错误的。",
+      "cue": "ne … que 表示「只」，并没有把数量归零",
+      "examples": [
+        "Je ne bois {k:que} {p:du} thé vert."
+      ],
+      "wrong": [
+        "Je ne bois que de café."
+      ],
+      "drills": [
+        { "s": "Le matin, je ne bois que de café." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "negation-de-contrast-mais",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "negation-de",
+      "claim": "更正对比结构 pas … mais 中常保留原冠词，读到能认即可。",
+      "cue": "更正对比 pas … mais",
+      "examples": [
+        "Je ne bois pas {p:du} thé, mais {p:du} café."
+      ],
+      "drills": [
+        { "s": "Je ne bois pas du thé, mais du café." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["F-17"],
+      "cross": {
+        "topic": "neg-contrast-keeps-article",
+        "owner": { "point": "articles-nuances", "rule": "art-neg-keep" },
+        "peers": [{ "point": "partitif", "rule": "negation-de" }]
+      }
+    },
+    {
+      "id": "negation-de-jamais-plus",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "ne … plus、ne … jamais 等绝对否定副词同样使冠词改用 de / d'。",
+      "cue": "在绝对否定（ne … pas / plus / jamais 等",
+      "examples": [
+        "Je ne bois pas {p:de} café et il n'y a plus {p:d'}œufs."
+      ],
+      "drills": [
+        { "s": "Il n'y a plus d'œufs dans le réfrigérateur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["O-01"],
+      "cross": {
+        "topic": "neg-article-de-negation",
+        "owner": { "point": "partitif", "rule": "negation-de" },
+        "peers": [{ "point": "negation", "rule": "neg-article-de" }]
+      }
+    },
+    {
+      "id": "negation-de-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "negation-de",
+      "claim": "不定式否定（ne pas + 动词原形）同样触发部分冠词和不定冠词变 de / d'。",
+      "cue": "不定式否定 ne pas boire d'alcool",
+      "examples": [
+        "Le médecin lui conseille de ne pas boire {p:d'}alcool."
+      ],
+      "drills": [
+        { "s": "Pour bien dormir, il vaut mieux ne pas boire de café le soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "negation-de-emphatic-un",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "negation-de",
+      "claim": "强调只否定数量「一个也没有」（pas un seul）时可保留 un，读到能认即可。",
+      "cue": "强调只否定数量（pas un seul）",
+      "examples": [
+        "Il n'a pas {a:un} seul ami dans cette ville."
+      ],
+      "drills": [
+        { "s": "Dans ce village isolé, il n'a pas un seul voisin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "绝对否定里部分冠词与不定冠词变 de", "status": "unchecked" }
+      ],
+      "from": ["A-04"],
+      "cross": {
+        "topic": "neg-emphatic-un",
+        "owner": { "point": "articles-nuances", "rule": "art-neg-keep" },
+        "peers": [{ "point": "partitif", "rule": "negation-de" }]
+      }
+    },
+    {
+      "id": "quantity-de-adverbs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "beaucoup、trop、assez 等数量副词后接泛指名词直接用裸 de / d'。",
+      "cue": "数量副词（beaucoup、trop、peu",
+      "examples": [
+        "Il y a beaucoup {p:de} monde et trop {p:de} travail."
+      ],
+      "drills": [
+        { "s": "Il y a beaucoup de monde dans le métro." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "quantity-de-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "在 beaucoup 后接泛指复数名词时保留 des（beaucoup des touristes）是错误的。",
+      "cue": "数量词 beaucoup 后面接泛指名词只用 de",
+      "examples": [
+        "Il y a beaucoup {p:de} monde et trop {p:de} travail."
+      ],
+      "wrong": [
+        "Il y a beaucoup des touristes en été."
+      ],
+      "drills": [
+        { "s": "Il y a beaucoup des touristes en été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "quantity-de-containers",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "un kilo、une bouteille、une tasse 等计量容器名词后接泛指名词用裸 de / d'。",
+      "cue": "以及计量容器名词",
+      "examples": [
+        "Achète un kilo {p:de} pommes et une bouteille {p:d'}eau."
+      ],
+      "drills": [
+        { "s": "Je voudrais un kilo de tomates." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "quantity-de-un-peu-vs-peu",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "un peu de 表示肯定意味的「有一点儿」，不同于表示「几乎没有」的 peu de。",
+      "cue": "注意区分 un peu de（一点儿，偏肯定",
+      "examples": [
+        "Il met un peu {p:de} sel, mais il reste peu {p:d'}huile."
+      ],
+      "drills": [
+        { "s": "Il reste encore un peu de temps : nous ne sommes pas en retard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "quantity-de-quelques-vs-un-peu",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "说「几个」用 quelques + 可数复数，un peu de 用于不可数名词。",
+      "cue": "说「几个」接可数复数名词用 quelques",
+      "examples": [
+        "Il lui reste un peu {p:de} temps, et elle a invité {a:quelques} amis."
+      ],
+      "drills": [
+        { "s": "Pour ce week-end, j'ai invité quelques amis à la maison." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-22", "F-23"]
+    },
+    {
+      "id": "quantity-de-determiners-no-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "quelques、plusieurs 和数词本身是限定词，后面直接接名词，不加 de。",
+      "cue": "quelques、plusieurs 和数词本身已是限定词",
+      "examples": [
+        "Nous avons {a:quelques} questions et {a:plusieurs} idées à partager."
+      ],
+      "drills": [
+        { "s": "Cet auteur a écrit plusieurs romans sur l'histoire de Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "quantity-de-quelques-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "quantity-de",
+      "claim": "在 quelques 后多加一个 de（quelques de questions）是错误的。",
+      "cue": "后面直接接名词，不加 de",
+      "examples": [
+        "Nous avons {a:quelques} questions et {a:plusieurs} idées à partager."
+      ],
+      "wrong": [
+        "J'ai quelques de questions à poser."
+      ],
+      "drills": [
+        { "s": "J'ai quelques de questions à poser." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "preference-def-verbs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "preference-def",
+      "claim": "aimer、adorer、préférer、détester 等喜好动词后接定冠词谈论整个类别。",
+      "cue": "表示对整个类别的态度，后面用定冠词",
+      "examples": [
+        "J'aime {a:le} café, mais le matin je bois {p:du} thé."
+      ],
+      "drills": [
+        { "s": "J'adore le chocolat." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "preference-def-partitive-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "preference-def",
+      "claim": "在 aimer 等喜好动词后误用部分冠词（J'aime du chocolat）是错误的。",
+      "cue": "aimer 表达对整个类别的态度，用定冠词",
+      "examples": [
+        "J'aime {a:le} café, mais le matin je bois {p:du} thé."
+      ],
+      "wrong": [
+        "J'aime du chocolat."
+      ],
+      "drills": [
+        { "s": "En hiver, j'aime du chocolat chaud." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "preference-def-neg-keep",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "preference-def",
+      "claim": "喜好动词用于否定时，后面的定冠词保持不变，不改写为 de。",
+      "cue": "否定时定冠词也不变 de",
+      "examples": [
+        "Je {k:n'}aime {k:pas} {a:le} poisson et il déteste {a:les} épinards."
+      ],
+      "drills": [
+        { "s": "Je n'aime pas l'ail dans mes plats." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "preference-def-neg-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "preference-def",
+      "claim": "喜好动词否定时把定冠词改成 de（Je n'aime pas de café）是错误的。",
+      "cue": "否定句里定冠词保持不变，不改写为 de",
+      "examples": [
+        "Je {k:n'}aime {k:pas} {a:le} poisson et il déteste {a:les} épinards."
+      ],
+      "wrong": [
+        "Je n'aime pas de café."
+      ],
+      "drills": [
+        { "s": "Elle n'aime pas de fromage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "preference-def-action-partitive",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "preference-def",
+      "claim": "manger、boire、acheter 等具体动作动词表获取「一些」时用部分冠词。",
+      "cue": "表示具体摄取或获取「一些」",
+      "examples": [
+        "Elle adore {a:la} musique et écoute {p:de la} musique chaque soir."
+      ],
+      "drills": [
+        { "s": "À la boulangerie, j'achète toujours du pain pour le dîner." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "count-vs-mass-whole-item",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "count-vs-mass",
+      "claim": "物质名词表「一些」用 du（du pain），表整条、整个个体时改用 un / une（un pain）。",
+      "cue": "按整条、整只、杯数或品种重新计数时",
+      "examples": [
+        "À table, on mange {p:du} pain, mais à la boulangerie, j'achète {a:un} pain complet."
+      ],
+      "drills": [
+        { "s": "Pour le pique-nique, achète un pain entier à la boulangerie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "count-vs-mass-portion-type",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "count-vs-mass",
+      "claim": "饮品与物质名词可按杯数、份数或品种重新计数（un café、un poulet、un vin léger）。",
+      "cue": "un café「一杯咖啡」",
+      "examples": [
+        "Je prends {a:un} café et {p:du} poulet, alors qu'il prépare {a:un} poulet rôti."
+      ],
+      "drills": [
+        { "s": "Au comptoir, le client commande un café allongé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-01"]
+    },
+    {
+      "id": "count-vs-mass-countable-plural",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "count-vs-mass",
+      "claim": "可数名词数量不定时，单数用 un / une，复数用 des。",
+      "cue": "可数名词数量不定时",
+      "examples": [
+        "Dans mon sac, il y a {a:une} pomme et {a:des} biscuits."
+      ],
+      "drills": [
+        { "s": "Elle a mis des oranges et une banane dans la corbeille." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "etre-neg-keep-rule",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "etre-neg-keep",
+      "claim": "être（尤其是 ce n'est pas / ce ne sont pas）的否定句保留原部分冠词或不定冠词。",
+      "cue": "后面的部分冠词和不定冠词保持不变",
+      "examples": [
+        "Ce n'est pas {p:du} vin, c'est {p:du} jus de raisin.",
+        "Ce ne sont pas {a:des} champignons comestibles !"
+      ],
+      "drills": [
+        { "s": "Ce n'est pas du vin, c'est du jus de raisin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 的否定句保留原冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 的否定句保留原冠词", "status": "unchecked" }
+      ],
+      "from": ["F-31"],
+      "cross": {
+        "topic": "etre-neg-keeps-article",
+        "owner": { "point": "partitif", "rule": "etre-neg-keep" },
+        "peers": [
+          { "point": "articles-nuances", "rule": "art-neg-keep" },
+          { "point": "contraction", "rule": "negation-de-vs-contract" }
+        ]
+      }
+    },
+    {
+      "id": "etre-neg-keep-de-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "etre-neg-keep",
+      "claim": "在 ce n'est pas 后把部分冠词改成裸 de（Ce n'est pas de vin）是错误的。",
+      "cue": "être 的否定说的是「不是这一类」，冠词保持不变",
+      "examples": [
+        "Ce n'est pas {p:du} vin, c'est {p:du} jus de raisin."
+      ],
+      "wrong": [
+        "Ce n'est pas de vin, c'est du jus de raisin."
+      ],
+      "drills": [
+        { "s": "Attention, ce n'est pas de beurre, c'est de la margarine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 的否定句保留原冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 的否定句保留原冠词", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "faire-jouer-faire-sport",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "faire-jouer-partitif",
+      "claim": "faire du / de la / de l' + 运动活动中的冠词是部分冠词，绝对否定时变 de / d'。",
+      "cue": "绝对否定必变 de / d'",
+      "examples": [
+        "Le samedi, nous faisons {p:du} sport, mais il ne fait jamais {p:de} sport le soir."
+      ],
+      "drills": [
+        { "s": "Nous faisons du sport tous les samedis." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "faire-jouer-neg-du-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "faire-jouer-partitif",
+      "claim": "在 faire + 活动的否定句里保留 du / de la（Je ne fais pas du sport）是错误的。",
+      "cue": "这里的 du 是部分冠词，绝对否定后要变成 de",
+      "examples": [
+        "Le samedi, nous faisons {p:du} sport, mais il ne fait jamais {p:de} sport le soir."
+      ],
+      "wrong": [
+        "Je ne fais pas du sport."
+      ],
+      "drills": [
+        { "s": "Cet hiver, je ne fais pas de la natation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "faire-jouer-instrument-neg",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "faire-jouer-partitif",
+      "claim": "jouer de + 乐器在否定句里保留 du / de la 或改用 de 两种写法都见得到，读到能认即可。",
+      "cue": "乐器否定保留 du / de la",
+      "examples": [
+        "Il joue {p:au} tennis le mardi, tandis que sa sœur joue {p:du} violon et ne joue plus {p:de} flûte."
+      ],
+      "drills": [
+        { "s": "Depuis son déménagement, Claire ne joue plus du piano." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "faire-jouer-a-vs-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "faire-jouer-partitif",
+      "claim": "jouer à 接球类或游戏（jouer au foot），区别于 jouer de 接乐器（jouer du piano）。",
+      "cue": "对比 jouer à + 球类或游戏",
+      "examples": [
+        "Il joue {p:au} tennis le mardi, tandis que sa sœur joue {p:du} violon et ne joue plus {p:de} flûte."
+      ],
+      "drills": [
+        { "s": "Après les cours, les enfants jouent au foot dans la cour." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "faire-jouer-chores-def",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "faire-jouer-partitif",
+      "claim": "faire la vaisselle / la cuisine / les courses 是固定家务说法；faire des courses、faire de la cuisine 也正确。",
+      "cue": "是固定家务说法",
+      "examples": [
+        "Le dimanche, je fais {a:la} cuisine et {a:les} courses, puis il fait {a:la} vaisselle."
+      ],
+      "drills": [
+        { "s": "Après le repas, c'est toi qui fais la vaisselle ce soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["F-37", "O-07"]
+    },
+    {
+      "id": "faire-jouer-velo-contrast",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "faire-jouer-partitif",
+      "claim": "faire du vélo 表示骑车运动，aller à vélo 表示骑车出行。",
+      "cue": "区分 faire du vélo（运动）与 aller à vélo（出行）",
+      "examples": [
+        "Il va au lycée {p:à} vélo, mais le week-end il fait {p:du} vélo et {p:du} piano."
+      ],
+      "drills": [
+        { "s": "Chaque matin, Paul va au travail à vélo." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "faire-jouer-faire-piano",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "faire-jouer-partitif",
+      "claim": "faire du piano 表示「学钢琴或弹钢琴」，读到能认即可。",
+      "cue": "faire du piano 表示「学钢琴或弹钢琴」",
+      "examples": [
+        "Il va au lycée {p:à} vélo, mais le week-end il fait {p:du} vélo et {p:du} piano."
+      ],
+      "drills": [
+        { "s": "Depuis l'âge de six ans, Léa fait du piano au conservatoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "faire + 活动与 jouer de + 乐器", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "zero-article-profession",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "zero-article-fixed",
+      "claim": "être / devenir 后接无修饰语的职业或身份名词时不加冠词（Elle est médecin）。",
+      "cue": "être / devenir 后接无修饰语的职业",
+      "examples": [
+        "Ma sœur est médecin et va au bureau {p:en} métro."
+      ],
+      "drills": [
+        { "s": "Ma sœur est médecin à Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "zero-article-profession-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "zero-article-fixed",
+      "claim": "职业名词不带修饰语时在 être 后加 un / une（Mon père est un ingénieur）是错误的。",
+      "cue": "职业名词不带修饰语时，être 后面直接接职业名",
+      "examples": [
+        "Ma sœur est médecin et va au bureau {p:en} métro."
+      ],
+      "wrong": [
+        "Mon père est un ingénieur."
+      ],
+      "drills": [
+        { "s": "Son oncle est un architecte à Marseille." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "zero-article-avoir-idioms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "zero-article-fixed",
+      "claim": "固定动词短语 avoir faim / soif / peur / sommeil / raison 不加冠词。",
+      "cue": "固定动词短语 avoir faim / soif / peur",
+      "examples": [
+        "Je prends mon café {p:sans} sucre, et les enfants ont faim."
+      ],
+      "drills": [
+        { "s": "Après cette longue promenade, les enfants ont faim." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "zero-article-sans-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "zero-article-fixed",
+      "claim": "介词 sans 接泛指名词、en 接交通工具或材料时零冠词（sans sucre、en métro、en bois）。",
+      "cue": "介词 sans + 泛指名词",
+      "examples": [
+        "Ma sœur est médecin et va au bureau {p:en} métro.",
+        "Je prends mon café {p:sans} sucre, et les enfants ont faim."
+      ],
+      "drills": [
+        { "s": "Tous les matins, je vais au bureau en métro." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
+      ],
+      "from": ["F-41"],
+      "cross": {
+        "topic": "zero-article-structures",
+        "owner": { "point": "articles-nuances", "rule": "art-zero-structures" },
+        "peers": [{ "point": "partitif", "rule": "zero-article-fixed" }]
+      }
+    },
+    {
+      "id": "zero-article-avec-ingredient",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "zero-article-fixed",
+      "claim": "sans 后泛指食材零冠词（sans lait），而 avec 后具体食材须带部分冠词（avec du lait）。",
+      "cue": "avec 后接具体食材须带部分冠词",
+      "examples": [
+        "Je bois mon thé {p:avec} {p:du} lait, mais elle le prend {p:sans} lait."
+      ],
+      "drills": [
+        { "s": "Le matin, je mange mes tartines avec du beurre et de la confiture." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "zero-article-noun-de-category",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "zero-article-fixed",
+      "claim": "「名词 + de + 类别名词」（un professeur de musique）中间用裸 de，不加冠词。",
+      "cue": "名词 + de + 类别名词",
+      "examples": [
+        "Son cousin est un professeur {p:de} musique très apprécié."
+      ],
+      "drills": [
+        { "s": "Elle suit des cours avec une professeure de violon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "A1 高频零冠词固定结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "A1 高频零冠词固定结构", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "besoin-envie-de-bare",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "besoin-envie-de",
+      "claim": "avoir besoin / envie de 后接泛指不可数或复数名词时用裸 de / d'。",
+      "cue": "后接泛指不可数名词或复数名词时",
+      "examples": [
+        "J'ai besoin {p:d'}aide et nous avons besoin {p:de} repos."
+      ],
+      "drills": [
+        { "s": "J'ai besoin d'aide pour porter cette valise." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 后用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 后用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-44"],
+      "cross": {
+        "topic": "besoin-envie-de",
+        "owner": { "point": "articles-nuances", "rule": "art-besoin-envie-de" },
+        "peers": [
+          { "point": "contraction", "rule": "de-absorbs-indef" },
+          { "point": "partitif", "rule": "besoin-envie-de" }
+        ]
+      }
+    },
+    {
+      "id": "besoin-envie-de-partitive-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "besoin-envie-de",
+      "claim": "在 avoir envie / besoin de 后接泛指不可数名词时加部分冠词（envie du chocolat）是错误的。",
+      "cue": "avoir envie de 的 de 后面泛指时不再加部分冠词",
+      "examples": [
+        "En hiver, on a souvent envie {p:de} soupe chaude et {p:de} soleil."
+      ],
+      "wrong": [
+        "J'ai envie du chocolat."
+      ],
+      "drills": [
+        { "s": "J'ai vraiment besoin de l'air frais : ouvrons la fenêtre !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 后用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 后用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "besoin-envie-de-singular-specific",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "besoin-envie-de",
+      "claim": "avoir besoin de 接单数可数名词保留 d'un / d'une；接特指名词时定冠词回归并缩合。",
+      "cue": "接单数可数名词时仍用 d'un / d'une",
+      "examples": [
+        "J'ai besoin {p:d'}un dictionnaire et j'ai besoin {p:du} dossier que tu as préparé."
+      ],
+      "drills": [
+        { "s": "Pour noter son numéro, j'ai besoin d'un stylo." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 后用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 后用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "adj-before-plural-de-formal",
+      "kind": "register",
+      "strength": "must",
+      "rule": "adj-before-plural-de",
+      "claim": "正式书面语里，前置复数形容词前的不定冠词 des 改为 de（de beaux / de bonnes + 复数名词）。",
+      "cue": "正式书面语中，当形容词紧放在复数名词前面时",
+      "examples": [
+        "Cette ville possède {p:de} beaux parcs, et nous avons {p:d'}autres questions."
+      ],
+      "drills": [
+        { "s": "Cette ville possède de beaux parcs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置复数形容词前 des → de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置复数形容词前 des → de", "status": "unchecked" }
+      ],
+      "from": ["F-47"],
+      "cross": {
+        "topic": "des-de-before-adjective",
+        "owner": { "point": "articles-nuances", "rule": "art-adj-plural-de" },
+        "peers": [{ "point": "partitif", "rule": "adj-before-plural-de" }]
+      }
+    },
+    {
+      "id": "adj-before-plural-dautres",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-plural-de",
+      "claim": "d'autres + 复数名词表示「另一些」，区别于缩合 des autres（de + les autres）。",
+      "cue": "d'autres + 复数名词表「另一些」",
+      "examples": [
+        "Cette ville possède {p:de} beaux parcs, et nous avons {p:d'}autres questions."
+      ],
+      "drills": [
+        { "s": "Nous avons d'autres questions à vous poser." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置复数形容词前 des → de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置复数形容词前 des → de", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "adj-before-plural-oral-des",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-before-plural-de",
+      "claim": "日常口语中前置形容词前保留 des（des beaux films）也较常见，读到能认即可。",
+      "cue": "日常口语里 des + 前置形容词也常见",
+      "examples": [
+        "À l'oral, on entend aussi {a:des} jolies fleurs au marché."
+      ],
+      "drills": [
+        { "s": "À l'oral : « On a vu des beaux films pendant le festival ! »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置复数形容词前 des → de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置复数形容词前 des → de", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "adj-before-plural-fixed-compounds",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-before-plural-de",
+      "claim": "des petits pois、des jeunes gens 等固化复合名词保留 des，不变 de。",
+      "cue": "固化复合名词（des petits pois、des jeunes gens）",
+      "examples": [
+        "Il achète {a:des} petits pois et salue {a:des} jeunes gens dans la rue."
+      ],
+      "drills": [
+        { "s": "Pour accompagner le rôti, j'ai préparé des petits pois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置复数形容词前 des → de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置复数形容词前 des → de", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "partitif-en-replace",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-en",
+      "claim": "动词前用代词 en 代替带部分冠词或不定冠词的名词（J'en veux）。",
+      "cue": "可以代替带部分冠词或不定冠词的名词",
+      "examples": [
+        "Tu veux {p:du} fromage ? — Oui, j'{c:en} veux bien."
+      ],
+      "drills": [
+        { "s": "— Tu bois du thé le matin ? — Oui, j'en bois tous les jours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "用 en 代替带部分冠词或数量的名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "用 en 代替带部分冠词或数量的名词", "status": "unchecked" }
+      ],
+      "from": ["F-50"],
+      "cross": {
+        "topic": "en-replaces-partitive",
+        "owner": { "point": "y-en", "rule": "en-de-partitif-place" },
+        "peers": [{ "point": "partitif", "rule": "partitif-en" }]
+      }
+    },
+    {
+      "id": "partitif-en-neg-qty",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-en",
+      "claim": "否定句和数量副词句中同样用动词前代词 en 替代（Je n'en ai pas、J'en ai beaucoup）。",
+      "cue": "否定时 ne … pas 包住 en 和动词",
+      "examples": [
+        "Il reste {p:du} sucre ? — Non, je n'{c:en} ai pas, mais lui il {c:en} a beaucoup."
+      ],
+      "drills": [
+        { "s": "— Il y a encore du pain ? — Non, il n'y en a plus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "用 en 代替带部分冠词或数量的名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "用 en 代替带部分冠词或数量的名词", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "partitif-en-keep-number",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-en",
+      "claim": "用 en 代替名词时，数词、单位名词或数量词留在动词后的原位（J'en veux un kilo、J'en ai trois）。",
+      "cue": "en 代替名词本身，数词或数量词留在原位",
+      "examples": [
+        "Des pommes ? J'{c:en} prends un kilo, et pour les poires, j'{c:en} achète trois."
+      ],
+      "drills": [
+        { "s": "— Tu as combien de frères ? — J'en ai deux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "用 en 代替带部分冠词或数量的名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "用 en 代替带部分冠词或数量的名词", "status": "unchecked" }
+      ],
+      "from": ["O-06", "A-03"]
+    },
+    {
+      "id": "bien-plupart-keep-bien",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "bien-plupart-keep",
+      "claim": "数量副词 bien 后通常保留冠词（bien du / de la / des），bien d'autres 为常见例外。",
+      "cue": "表示「许多、很」的 bien 后接名词时通常保留冠词",
+      "examples": [
+        "Il faut {p:bien du} courage et {p:bien de la} patience, mais {p:bien d'}autres réussissent aussi."
+      ],
+      "drills": [
+        { "s": "Pour mener ce projet, il faudra bien du courage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "bien-plupart-keep-plupart",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "bien-plupart-keep",
+      "claim": "la plupart 后接名词必带「de + 限定词」（la plupart des / du）。",
+      "cue": "la plupart 后接名词同样必带「de + 限定词」",
+      "examples": [
+        "{p:La plupart des} étudiants ont {p:bien des} projets."
+      ],
+      "drills": [
+        { "s": "La plupart des voyageurs préfèrent réserver leur billet en ligne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" }
+      ],
+      "from": ["F-53"],
+      "cross": {
+        "topic": "plupart-de-det",
+        "owner": { "point": "proportion", "rule": "prop-plupart-det" },
+        "peers": [{ "point": "partitif", "rule": "bien-plupart-keep" }]
+      }
+    },
+    {
+      "id": "bien-plupart-keep-specific-beaucoup",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "bien-plupart-keep",
+      "claim": "beaucoup 后接特指名词或代词时用 de + les → des（beaucoup des livres que…、beaucoup des miens）。",
+      "cue": "beaucoup 等数量词后如果接特指名词或代词",
+      "examples": [
+        "Beaucoup {p:des} invités que tu connais sont venus, ainsi que beaucoup {p:des} miens."
+      ],
+      "drills": [
+        { "s": "Beaucoup des films que ce réalisateur a tournés ont été primés." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" }
+      ],
+      "from": ["F-54", "A-02"]
+    },
+    {
+      "id": "bien-plupart-keep-oral-qty",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "bien-plupart-keep",
+      "claim": "口语常用数量词 pas mal de、plein de 后接泛指名词用裸 de，读到能认即可。",
+      "cue": "口语里常见数量词 pas mal de、plein de",
+      "examples": [
+        "En été, il y a pas mal {p:de} monde et plein {p:de} concerts sur la place."
+      ],
+      "drills": [
+        { "s": "À l'oral : « Ce soir, il y a plein de monde devant le cinéma ! »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" }
+      ],
+      "from": ["F-55"]
+    },
+    {
+      "id": "avec-abstract-zero",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "avec-abstract-noun",
+      "claim": "avec 后接无修饰语的抽象名词表方式态度时零冠词（avec plaisir、avec patience）。",
+      "cue": "avec 后接无修饰语的抽象名词表方式态度时",
+      "examples": [
+        "Il répond {p:avec} plaisir et travaille {p:avec} soin."
+      ],
+      "drills": [
+        { "s": "Elle a accepté notre invitation avec plaisir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec + 抽象名词：零冠词与修饰后回归", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec + 抽象名词：零冠词与修饰后回归", "status": "unchecked" }
+      ],
+      "from": ["F-56"],
+      "cross": {
+        "topic": "avec-abstract-noun",
+        "owner": { "point": "articles-nuances", "rule": "art-avec-abstract" },
+        "peers": [{ "point": "partitif", "rule": "avec-abstract-noun" }]
+      }
+    },
+    {
+      "id": "avec-abstract-modified",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "avec-abstract-noun",
+      "claim": "avec 后的抽象名词带形容词修饰时一般恢复不定冠词（avec une grande patience）。",
+      "cue": "抽象名词加上形容词修饰后一般恢复不定冠词",
+      "examples": [
+        "Il écoute {p:avec} {a:une} grande patience."
+      ],
+      "drills": [
+        { "s": "Le professeur a relu nos copies avec une grande attention." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec + 抽象名词：零冠词与修饰后回归", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec + 抽象名词：零冠词与修饰后回归", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "h-aspire-partitif-no-elision",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "h-aspire-partitif",
+      "claim": "嘘音 h 开头的不可数名词前部分冠词不省音，写作 du homard、de la honte。",
+      "cue": "遇到以嘘音 h（h aspiré）开头的不可数名词时不省音",
+      "examples": [
+        "Ce plat contient {p:du} homard et {p:de l'}huile d'olive.",
+        "Il y a {p:de la} honte dans sa voix, mais aussi {p:de l'}humour dans ses mots."
+      ],
+      "drills": [
+        { "s": "Pour le réveillon, ils ont préparé du homard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 名词前的部分冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 名词前的部分冠词", "status": "unchecked" }
+      ],
+      "from": ["F-58"],
+      "cross": {
+        "topic": "h-aspire-du-de-la",
+        "owner": { "point": "contraction", "rule": "h-aspire-and-adj" },
+        "peers": [{ "point": "partitif", "rule": "h-aspire-partitif" }]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "un peu d'amis 是否设正误卡",
+      "positions": {
+        "fable": "定为 err/must 并做正误卡",
+        "astra": "不设普遍禁式，仅以正面边界说明"
+      },
+      "ruling": "撤卡，并入 F-22，题里不拿 un peu de 作可数名词的干扰项",
+      "reason": "用正面分工（quelques + 可数复数 / un peu de + 不可数）更准确，避免过度绝对化。",
+      "items": ["quantity-de-quelques-vs-un-peu"],
+      "candidates": ["F-22", "F-23"]
+    },
+    {
+      "id": "D2",
+      "topic": "Mon père est un ingénieur 错卡的适用条件",
+      "positions": {
+        "fable": "定为 err/must 设卡",
+        "astra": "不能一概判错，带修饰或特定强调可加冠词"
+      },
+      "ruling": "保留错卡，在 why 中限定「职业名词不带修饰语时」",
+      "reason": "明确零修饰前提后，既保留 A1 高频母语负迁移提醒，又符合法语语法边界。",
+      "items": ["zero-article-profession-err"],
+      "candidates": ["F-39"]
+    },
+    {
+      "id": "D3",
+      "topic": "faire la vaisselle / la cuisine / les courses 的变体边界",
+      "positions": {
+        "fable": "定冠词 bound/must",
+        "opus": "faire des courses、faire de la cuisine 也正确，不得作干扰项",
+        "astra": "固定家务义与部分量表达不同"
+      },
+      "ruling": "按 Opus 方案：在讲义中写明变体也正确，选择题干扰项不用 des courses / de la cuisine / de la vaisselle",
+      "reason": "防止将真实存在的合法法语搭配误判为错项。",
+      "items": ["faire-jouer-chores-def"],
+      "candidates": ["F-37", "O-07"]
+    },
+    {
+      "id": "D4",
+      "topic": "pas … mais 在 partitif 中的强度与层级",
+      "positions": {
+        "fable": "定为 recognize",
+        "astra": "定为 boundary/must",
+        "opus": "本点定 recognize 且题标 detail，主讲留在 articles-nuances"
+      },
+      "ruling": "按 Opus 方案，本点定为 recognize（题标 detail），cross 指向 articles-nuances 主讲",
+      "reason": "partitif 定位为 A1-A2，对比否定细节主讲放在 B2 的 articles-nuances 更合梯度。",
+      "items": ["negation-de-contrast-mais"],
+      "candidates": ["F-17"]
+    },
+    {
+      "id": "D5",
+      "topic": "否定只否数量保留 un（pas un seul）在两点的强度分工",
+      "positions": {
+        "astra": "定为 must",
+        "fable": "在 articles-nuances F-33 定 recognize"
+      },
+      "ruling": "partitif 侧定为 recognize（题标 detail），articles-nuances 侧定为 must",
+      "reason": "A2 阶段以识别为主，B2 阶段要求主动掌握强调数量否定的边界。",
+      "items": ["negation-de-emphatic-un"],
+      "candidates": ["A-04"]
+    },
+    {
+      "id": "D6",
+      "topic": "前置复数形容词前 des → de 的拆条方式",
+      "positions": {
+        "fable": "拆成 register/must 与口语 recognize",
+        "astra": "应定为带条件的 must",
+        "opus": "d'autres 等属于条件而非纯语体差异"
+      },
+      "ruling": "拆成三条：正式书面语 de + 形容词（register/must）、d'autres 对比 des autres（condition/must）、口语保留 des（register/recognize）",
+      "reason": "把语体规范与 d'autres 的稳定语法条件区分清楚，并避免在口语语境误罚 des。",
+      "items": ["adj-before-plural-de-formal", "adj-before-plural-dautres", "adj-before-plural-oral-des"],
+      "candidates": ["F-47", "F-48"]
+    },
+    {
+      "id": "D7",
+      "topic": "neg-article-de 跨点 topic 的端点拆分",
+      "positions": {
+        "fable": "四端共用一个 topic",
+        "astra": "negation 缺到 contraction、articles-nuances 的 related 边",
+        "opus": "同意拆开以满足 C9 related 可达约束"
+      },
+      "ruling": "拆成二端 topic（neg-article-de 与 neg-article-de-negation）",
+      "reason": "确保每条 cross 边两端均在对方 related / prereq 中互相可达，避免 C9 冲突。",
+      "items": ["negation-de-absolute", "negation-de-jamais-plus"],
+      "candidates": ["F-10"]
+    }
+  ]
+}
