@@ -1,0 +1,1327 @@
+{
+  "point": "conditionnel",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "items": [
+    {
+      "id": "cond-regular-formation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-regular",
+      "claim": "条件式现在时由简单将来时词干加未完成过去时六个人称词尾构成。",
+      "cue": "取该动词的简单将来时词干，加未完成过去时的六个词尾",
+      "examples": ["À ce tarif, je choisir{v:ais} plutôt le train de nuit."],
+      "drills": [{ "s": "J'accepterais volontiers un bon verre de vin frais." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式现在时的构成", "status": "unchecked" },
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "条件式现在时变位", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "cond-regular-re-drop-e",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-regular",
+      "claim": "第三组 -re 动词构成条件式词干时要先去掉词尾的 e（如 prendr-、répondr-）。",
+      "cue": "第三组 -re 动词先去掉词尾的 e",
+      "examples": ["Sans ces bouchons, ils prendr{v:aient} la route dès sept heures."],
+      "drills": [
+        { "s": "Sans ces embouteillages, nous prendrions la route plus tôt." },
+        { "s": "Si l'équipe avait davantage de temps, elle réponderait à chaque demande individuellement." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "第三组 -re 动词条件式词干", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式词干构成", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "cond-regular-err-prenderions",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-regular",
+      "claim": "prendre 等 -re 动词的条件式词干须去 e，不能写成 prenderions。",
+      "cue": "第三组 -re 动词构成将来时和条件式词干时要先去 e",
+      "examples": ["Nous prend{v:rions} le train de nuit."],
+      "wrong": ["Nous prenderions le train de nuit."],
+      "drills": [{ "s": "Nous prenderions le train de nuit." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "prendre 条件式变位", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "cond-regular-nous-vous-r",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-regular",
+      "claim": "条件式 nous / vous 保留词干的 r，写成 -rions / -riez，区别于未完成过去时的 -ions / -iez。",
+      "cue": "词尾保留词干的 r，写成 -rions / -riez",
+      "examples": ["Nous aimer{v:ions} visiter ce musée dimanche."],
+      "drills": [{ "s": "Si nous avions le choix, nous parlerions davantage en français." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式与未完成过去时形态对比", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "cond-irreg-stems-shared",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "条件式现在时的不规则词干与简单将来时完全相同。",
+      "cue": "条件式现在时的不规则词干与简单将来时相同",
+      "examples": ["Si le colis partait ce soir, nous le {v:recevrions} demain matin."],
+      "drills": [{ "s": "Si l'imprimeur expédiait la commande ce soir, nous la recevrions dès demain matin." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式不规则词干", "status": "unchecked" },
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "条件式词干", "status": "unchecked" }
+      ],
+      "from": ["F-05"],
+      "cross": {
+        "topic": "futur-cond-stems",
+        "owner": { "point": "futur", "rule": "irreg-stems-core" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-irreg-stems" }]
+      }
+    },
+    {
+      "id": "cond-irreg-stems-core-four",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "être、avoir、aller、faire 的条件式词干分别为 ser-、aur-、ir-、fer-。",
+      "cue": "常用 être（ser-）、avoir（aur-）",
+      "examples": ["J'{v:irais} volontiers avec vous si j'étais libre."],
+      "drills": [{ "s": "Si j'étais libre dimanche, je serais ravi de venir avec vous." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "高频不规则条件式变位", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "cond-irreg-stems-modals",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "pouvoir、vouloir、devoir、savoir 的条件式词干分别为 pourr-、voudr-、devr-、saur-。",
+      "cue": "情态 pouvoir（pourr-）、vouloir（voudr-）",
+      "examples": ["Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure."],
+      "drills": [
+        { "s": "Je voudrais changer des euros en dollars." },
+        { "s": "Tu devrais consulter un médecin pour cette toux." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "情态动词条件式变位", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "cond-irreg-stems-viendr-verr",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "venir / tenir、voir、envoyer、recevoir 的词干为 viendr- / tiendr-、verr-、enverr-、recevr-。",
+      "cue": "移动与感知 venir/tenir（viendr-/tiendr-）",
+      "examples": ["Ils {v:viendraient} volontiers dîner avec nous samedi."],
+      "drills": [
+        { "s": "Si elle réussissait ce concours, elle obtiendrait aussitôt une bourse d'études." },
+        { "s": "Si les nuages se dissipaient enfin, nous verrions clairement le sommet du mont Blanc." },
+        { "s": "À ma place, vous enverriez plutôt un courriel ou une lettre recommandée ?" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "第三组不规则条件式词干", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "cond-irreg-stems-double-r",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "courir 和 mourir 的条件式词干双写 r，写作 courr- 和 mourr-。",
+      "cue": "双 r：courir/mourir（courr-/mourr-）",
+      "examples": ["À ce rythme, elle {v:courrait} vite le risque de s'épuiser."],
+      "drills": [{ "s": "Si elle gardait ce rythme, elle courirait vite le risque de s'épuiser." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "courir、mourir 双写 r 词干", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "cond-irreg-stems-impersonal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "无人称动词 falloir、valoir、pleuvoir 的条件式为 il faudrait、il vaudrait、il pleuvrait。",
+      "cue": "及无人称 il faudrait/vaudrait/pleuvrait",
+      "examples": ["Sans votre aide, il {v:faudrait} tout recommencer."],
+      "drills": [{ "s": "Sans ce financement, il faudrait réduire le programme." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "无人称动词条件式", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "cond-irreg-stems-err-allerais",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "aller 的条件式词干为 ir-，不能按规则写成 allerais。",
+      "cue": "aller 的条件式词干同简单将来时，是不规则的 ir-",
+      "examples": ["J'{v:irais} volontiers avec vous si j'étais libre."],
+      "wrong": ["J'allerais volontiers avec vous."],
+      "drills": [{ "s": "J'allerais volontiers avec vous." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "aller 条件式变位", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "cond-irreg-stems-serais-vs-saurais",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-irreg-stems",
+      "claim": "区分 être 的 serais 与 savoir 的 saurais，不要拼混。",
+      "cue": "注意 serais（être）与 saurais（savoir）不要混淆",
+      "examples": ["Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure."],
+      "drills": [{ "s": "Si le jury me posait cette question demain, je ne saurais vraiment pas quoi répondre." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "être 与 savoir 词干辨析", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "cond-polite-wish-request",
+      "kind": "register",
+      "strength": "must",
+      "rule": "cond-polite-wish",
+      "claim": "用 je voudrais、pourriez-vous、auriez-vous 构成礼貌请求。",
+      "cue": "可礼貌提出请求",
+      "examples": [
+        "{v:Pourriez}-vous m'indiquer la sortie du métro ?",
+        "{v:Auriez}-vous l'amabilité de relire ce texte ?"
+      ],
+      "drills": [
+        { "s": "Excusez-moi, pourriez-vous m'indiquer le chemin de la mairie ?" },
+        { "s": "Pouvez-vous me transmettre le devis avant vendredi ?" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式的礼貌缓冲用法", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "cond-polite-wish-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-polite-wish",
+      "claim": "用 j'aimerais、je préférerais 直接接不定式表达委婉愿望。",
+      "cue": "表达委婉愿望用",
+      "examples": ["J'{v:aimerais} visiter ce musée et je {v:préférerais} partir tôt."],
+      "drills": [{ "s": "Bonjour, j'aimerais prendre rendez-vous avec le docteur Moreau la semaine prochaine." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式表达愿望", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "cond-polite-wish-voudrais-preferred",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "cond-polite-wish",
+      "claim": "日常请求时用 je voudrais 比直陈式 je veux 更自然（后者合语法但语气较直接）。",
+      "cue": "请求时用 je voudrais 比直陈式 je veux 更自然",
+      "examples": ["Bonjour, je {v:voudrais} réserver une table pour deux personnes."],
+      "drills": [{ "s": "Bonjour, je voudrais une baguette bien cuite, s'il vous plaît." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式与礼貌语体", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "cond-polite-wish-err-aimerais-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-polite-wish",
+      "claim": "j'aimerais 后直接接不定式，不加介词 de。",
+      "cue": "直接接不定式（不加 de）",
+      "examples": ["J'{v:aimerais} visiter ce musée et je {v:préférerais} partir tôt."],
+      "wrong": ["J'aimerais de visiter ce musée."],
+      "drills": [{ "s": "J'aimerais de visiter ce musée." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aimer 的不定式补语", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "cond-polite-wish-aimerais-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-polite-wish",
+      "claim": "主从句主语不同时，用 j'aimerais que + 虚拟式。",
+      "cue": "主语不同时用 j'aimerais",
+      "examples": ["J'{v:aimerais} {k:que} tu {v:viennes} avec nous samedi."],
+      "drills": [{ "s": "J'aimerais que tu viennes au concert avec moi samedi." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "意愿动词的从句语式", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "cond-polite-wish-polite-need",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-polite-wish",
+      "claim": "客气表达需求可用 il me faudrait 或 j'aurais besoin de。",
+      "cue": "客气说明需要常用 il me",
+      "examples": ["Il me {v:faudrait} un justificatif, et j'{v:aurais} besoin d'une copie."],
+      "drills": [{ "s": "Bonjour, il me faudrait une attestation de domicile pour ce dossier." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式缓和需求表达", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "si-hypothese-pattern",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "设想与现在相反或不太可能的假设，用 si + 未完成过去时，主句用条件式现在时。",
+      "cue": "主句用条件式现在时",
+      "examples": ["{k:Si} j'{v:avais} plus de temps libre, je {v:voyagerais} en train."],
+      "drills": [
+        { "s": "Si la mairie aménageait une piste cyclable ici, davantage d'habitants prendraient le vélo." },
+        { "s": "Si tu habitais plus près de la gare, tu gagnerais une heure chaque matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "假设体系 si + 未完成过去时", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件句时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-18"],
+      "cross": {
+        "topic": "si-imparfait-conditionnel",
+        "owner": { "point": "conditionnel", "rule": "si-hypothese" },
+        "peers": [{ "point": "imparfait", "rule": "si-hypothese" }]
+      }
+    },
+    {
+      "id": "si-hypothese-err-si-aurais",
+      "kind": "error",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "表示条件的 si 从句不用条件式（不能写 Si j'aurais…）。",
+      "cue": "表示条件的 si 从句不用条件式",
+      "examples": ["{k:Si} j'{v:avais} plus de temps libre, je {v:voyagerais} en train."],
+      "wrong": ["Si j'aurais de l'argent, j'achèterais une maison."],
+      "drills": [{ "s": "Si j'aurais de l'argent, j'achèterais une maison." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件连词 si 后的时态限制", "status": "unchecked" }
+      ],
+      "from": ["F-19"],
+      "cross": {
+        "topic": "si-no-conditionnel",
+        "owner": { "point": "conditionnel", "rule": "si-hypothese" },
+        "peers": [{ "point": "plus-que-parfait", "rule": "si-pqp" }]
+      }
+    },
+    {
+      "id": "si-hypothese-err-si-il",
+      "kind": "error",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "si 在 il / ils 前须省音写成 s'il / s'ils，不能写 Si il。",
+      "cue": "si 在 il / ils 前须省音写成 s'il / s'ils",
+      "examples": ["{k:S'il} faisait beau, nous {v:irions} à la plage."],
+      "wrong": ["Si il faisait beau, nous irions à la plage."],
+      "drills": [{ "s": "Si il faisait beau, nous irions à la plage." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "si 的省音规则", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "si-hypothese-indirect-si",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "按句意区分条件 si（「如果」，不用条件式）与间接疑问 si（「是否」，后可用条件式）。",
+      "cue": "条件 si（「如果」）与间接疑问 si（「是否」，后可用条件式）按意思区分",
+      "examples": ["Je me demandais {k:s'}il {v:accepterait} cette proposition."],
+      "drills": [{ "s": "Je me demandais s'il accepterait de relire mon mémoire." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "间接疑问连词 si 与条件连词 si", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-01"]
+    },
+    {
+      "id": "si-hypothese-real-future",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "可能实现的条件用 si + 现在时配主句简单将来时，区别于非真实假设。",
+      "cue": "可能实现的条件用 si + 现在时 → 将来时",
+      "examples": ["{k:Si} le train a du retard, nous {v:prendrons} le bus."],
+      "drills": [
+        { "s": "Si tu réserves tôt, tu trouveras un tarif plus avantageux." },
+        { "s": "S'il fait beau samedi, nous irons marcher au bord du lac." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现实条件与潜在条件对比", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "si-hypothese-past-counterfactual",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "针对过去的反事实假设改用 si + 愈过去时配条件式过去时。",
+      "cue": "过去反事实改用 si + 愈过去时 → 条件式过去时",
+      "examples": ["{k:Si} tu m'{v:avais} prévenu hier, je {v:serais venu} plus tôt."],
+      "drills": [{ "s": "Si tu m'avais prévenu hier soir, je serais venu t'aider à déménager." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "过去非真实假设", "status": "unchecked" }
+      ],
+      "from": ["F-23"],
+      "cross": {
+        "topic": "si-pqp-conditionnel-passe",
+        "owner": { "point": "plus-que-parfait", "rule": "si-pqp" },
+        "peers": [
+          { "point": "conditionnel", "rule": "si-hypothese" },
+          { "point": "cond-passe", "rule": "cp-si-past" }
+        ]
+      }
+    },
+    {
+      "id": "si-hypothese-meme-si",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "même si 引导非真实条件让步时同样用未完成过去时配条件式。",
+      "cue": "未完成过去时",
+      "examples": ["{k:Même si} le trajet {v:durait} trois heures, j'{v:irais} te voir."],
+      "drills": [{ "s": "Même si le loyer baissait légèrement, cet appartement resterait trop cher pour nous." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "même si 的假设时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "si-hypothese-clause-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-hypothese",
+      "claim": "条件式主句也可放在 si 从句之前，时态搭配不变。",
+      "cue": "主句也可放在 si 从句之前",
+      "examples": ["Nous {v:irions} habiter à la campagne {k:si} le télétravail {v:était} possible toute la semaine."],
+      "drills": [{ "s": "Nous nous installerions volontiers en province dès l'an prochain si le télétravail était autorisé toute la semaine." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件从句的位置", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "cond-stem-ortho-ier",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-stem-ortho",
+      "claim": "-ier 结尾的动词在条件式词干里保留不发音的 e（如 j'étudierais）。",
+      "cue": "-ier 动词保留不发音的 e",
+      "examples": ["Si j'avais un an devant moi, j'{v:étudierais} la gravure à Rome."],
+      "drills": [{ "s": "Si j'avais une année sabbatique, j'étudierais la restauration d'œuvres d'art à Florence." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-ier 动词将来与条件式拼写", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "cond-stem-ortho-err-etudirais",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-stem-ortho",
+      "claim": "étudier 的条件式须写出不发音的 e，不能误写为 J'étudirais。",
+      "cue": "须写出哑音 e：étudierais",
+      "examples": ["Si j'avais un an devant moi, j'{v:étudierais} la gravure à Rome."],
+      "wrong": ["J'étudirais la médecine si j'avais de meilleures notes."],
+      "drills": [{ "s": "J'étudirais la médecine si j'avais de meilleures notes." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "étudier 变位", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "cond-stem-ortho-eler-eter",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-stem-ortho",
+      "claim": "appeler / jeter 的条件式词干双写辅音，acheter / lever 改加 è（同简单将来时）。",
+      "cue": "appeler / jeter 双写辅音，acheter / lever 加 è",
+      "examples": [
+        "À ta place, j'appe{v:llerais} le médecin dès ce matin.",
+        "À ce prix-là, j'{v:achèterais} plutôt un vélo d'occasion."
+      ],
+      "drills": [
+        { "s": "À votre place, j'appellerais d'abord le service après-vente." },
+        { "s": "Avec ce budget, nous achèterions un vélo électrique." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-eler / -eter 动词词干变化", "status": "unchecked" }
+      ],
+      "from": ["F-51"],
+      "cross": {
+        "topic": "futur-cond-er-stem-spelling",
+        "owner": { "point": "futur", "rule": "er-stems" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-stem-ortho" }]
+      }
+    },
+    {
+      "id": "cond-stem-ortho-oyer-uyer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-stem-ortho",
+      "claim": "-oyer / -uyer 动词在条件式词干里把 y 改为 i（如 nettoierions）。",
+      "cue": "-oyer / -uyer 变 i",
+      "examples": ["Si nous changions d'adresse, nous netto{v:ierions} tout l'appartement."],
+      "drills": [{ "s": "Si nous déménagions, nous nettoierions les murs avant de rendre les clés." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-oyer / -uyer 动词变位", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "cond-stem-ortho-ayer-variants",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "cond-stem-ortho",
+      "claim": "-ayer 动词条件式改 i 或留 y 两写均可（paierais / payerais），读到能认。",
+      "cue": "-ayer 两写均可（paierais / payerais）",
+      "examples": ["À ce prix, je {v:paierais} (ou {v:payerais}) en deux fois."],
+      "drills": [{ "s": "À ta place, je payerais directement par virement bancaire." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-ayer 动词双拼写", "status": "unchecked" }
+      ],
+      "from": ["F-53"]
+    },
+    {
+      "id": "cond-stem-ortho-cueillir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-stem-ortho",
+      "claim": "cueillir / accueillir 类条件式词干以 -er- 构成（如 accueillerais）。",
+      "cue": "cueillir / accueillir 类用 -er-",
+      "examples": ["Avec une salle plus vaste, ils {v:accueilleraient} deux fois plus de lecteurs."],
+      "drills": [{ "s": "Si cette salle d'exposition était plus grande, les organisateurs accueilleraient davantage de visiteurs la semaine prochaine." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "cueillir 家族词干", "status": "unchecked" }
+      ],
+      "from": ["F-54"],
+      "cross": {
+        "topic": "futur-cond-cueillir-stem",
+        "owner": { "point": "futur", "rule": "cueillir-er-stem" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-stem-ortho" }]
+      }
+    },
+    {
+      "id": "cond-stem-ortho-preferer-variants",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "cond-stem-ortho",
+      "claim": "préférerais 与 1990 正字法 préfèrerais 两写并存，读到能认。",
+      "cue": "1990 拼写也两写并存，读到能认",
+      "examples": ["Je {v:préférerais} (ou {v:préfèrerais}) partir demain matin."],
+      "drills": [{ "s": "Je préfèrerais attendre l'avis du comité avant de décider." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "1990 年正字法与 -é- 动词将来/条件式", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "cond-advice-expect-devrais-pourrais",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "用 tu devrais / pourrais + 不定式温和提出建议。",
+      "cue": "温和提建议用 tu",
+      "examples": ["Tu {v:devrais} consulter un médecin ; il {v:faudrait} aussi te reposer."],
+      "drills": [{ "s": "Pour être plus serein demain, tu devrais vérifier tes chiffres dès ce soir." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式表达建议", "status": "unchecked" }
+      ],
+      "from": ["F-25"],
+      "cross": {
+        "topic": "devoir-conditionnel-advice",
+        "owner": { "point": "modaux", "rule": "devoir-cond-past" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-advice-expect" }]
+      }
+    },
+    {
+      "id": "cond-advice-expect-ferais-mieux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "用 tu ferais mieux de + 不定式提建议，不漏介词 de。",
+      "cue": "tu ferais mieux de + 不定式",
+      "examples": ["Tu {v:ferais} mieux {p:de} partir maintenant pour éviter les embouteillages."],
+      "drills": [
+        { "s": "Tu as l'air épuisé : tu ferais mieux de rentrer te reposer." },
+        { "s": "Je te conseille d'appeler la banque dès ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire mieux de 结构", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "cond-advice-expect-err-vaudrait-de",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "il vaudrait mieux 直接接不定式，不加介词 de。",
+      "cue": "il vaudrait mieux 直接接不定式，不加 de",
+      "examples": ["La route est verglacée : il {v:vaudrait mieux} reporter notre départ."],
+      "wrong": ["La route est verglacée : il vaudrait mieux de reporter notre départ."],
+      "drills": [
+        { "s": "La route est verglacée : il vaudrait mieux de reporter notre départ." },
+        { "s": "Vu la circulation à cette heure-ci, il vaudrait mieux prendre le métro." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "valoir mieux 后接不定式", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "cond-advice-expect-vaudrait-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "il vaudrait mieux que 指明主语时接虚拟式。",
+      "cue": "指明由谁来做时接 que + 虚拟式",
+      "examples": ["Il {v:vaudrait} mieux {k:que} tu {v:fasses} une pause."],
+      "drills": [
+        { "s": "L'examen approche : il vaudrait mieux que tu fasses un plan de révision dès cette semaine." },
+        { "s": "Le dossier est urgent : il vaudrait mieux qu'elle vienne signer dès ce matin." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il vaut mieux que + 虚拟式", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "cond-advice-expect-devrait-pourrait",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "devrait 表示合理预计，pourrait 表示客观可能性。",
+      "cue": "devrait 表合理预计，pourrait 表客观可能",
+      "examples": [
+        "Le train {v:devrait} arriver à huit heures malgré le brouillard.",
+        "Cette mesure {v:pourrait} réduire les dépenses publiques dès l'an prochain."
+      ],
+      "drills": [
+        { "s": "D'après la météo, la pluie devrait cesser en fin d'après-midi." },
+        { "s": "Cette réforme pourrait attirer davantage de jeunes chercheurs dès l'automne." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态条件式的预计与可能义", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "cond-advice-expect-il-faudrait",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "il faudrait + 不定式用来缓和地表达必要性。",
+      "cue": "缓和表达必要用 il faudrait + 不定式",
+      "examples": ["Tu {v:devrais} consulter un médecin ; il {v:faudrait} aussi te reposer."],
+      "drills": [{ "s": "Pour finir à temps, il faudrait vérifier les dernières annexes ce soir." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "falloir 条件式的缓和语气", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "cond-advice-expect-dois-vs-devrais",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "区分表义务的 tu dois 与表温和建议的 tu devrais。",
+      "cue": "对比表义务的 tu dois",
+      "examples": ["Tu {v:dois} signer aujourd'hui, mais tu {v:devrais} relire le contrat d'abord."],
+      "drills": [{ "s": "Ce n'est pas obligatoire, mais tu devrais tout de même sauvegarder tes fichiers." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 直陈式与条件式语义对比", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "cond-advice-expect-faudrait-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-advice-expect",
+      "claim": "il faudrait que + 虚拟式用于指明由谁来做某事。",
+      "cue": "指明谁来做则用 il faudrait que + 虚拟式",
+      "examples": ["Il {v:faudrait} {k:que} nous {v:finissions} ce dossier ce soir."],
+      "drills": [{ "s": "Il faudrait que vous envoyiez le formulaire signé avant jeudi." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il faudrait que + 虚拟式", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "cond-bien-wish",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-bien",
+      "claim": "条件式现在时加 bien 用来自然地表达此刻很想做某事。",
+      "cue": "表达此刻「真想、很想做某事」",
+      "examples": ["Je {v:boirais} {k:bien} un café bien chaud après cette marche."],
+      "drills": [{ "s": "Je prendrais bien quelques jours de congé, mais j'ai trop de dossiers en cours." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式与副词 bien 的愿望义", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "cond-bien-position",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-bien",
+      "claim": "副词 bien 紧跟在条件式变位动词之后。",
+      "cue": "在条件式现在时动词后面紧跟副词 bien",
+      "examples": ["Nous {v:prendrions} {k:bien} quelques jours de repos au bord de la mer."],
+      "drills": [
+        { "s": "Après cette longue marche, je boirais bien une tisane chaude." },
+        { "s": "Nous irions bien faire un tour au marché ce matin." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词 bien 的句法位置", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "cond-without-si-a-ta-place",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-without-si",
+      "claim": "à ta / votre place 可替代条件从句，主句用条件式现在时。",
+      "cue": "à ta / votre place（换作我是你 / 您）",
+      "examples": ["{p:À} ta place, je {v:refuserais} cette offre sans hésiter."],
+      "drills": [{ "s": "À ta place, je n'hésiterais pas une seconde à accepter cette mutation." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无连词假设表达", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "cond-without-si-sans-avec",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-without-si",
+      "claim": "sans / avec + 名词或代词可替代 si 从句，主句用条件式。",
+      "cue": "sans + 名词 / 代词（要是没有……）或 avec + 名词",
+      "examples": [
+        "{p:Sans} son soutien, notre atelier ne {v:tiendrait} pas six mois.",
+        "{p:Avec} un peu plus de recul, tu {v:verrais} la situation autrement."
+      ],
+      "drills": [
+        { "s": "Grâce à son soutien, le projet avance bien ; sans lui, nous serions complètement bloqués aujourd'hui." },
+        { "s": "Avec un peu plus de recul, tu verrais la situation autrement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词短语表达假设条件", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "cond-without-si-gerondif",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "cond-without-si",
+      "claim": "句首副动词可作隐含条件引出条件式主句，读到能认。",
+      "cue": "句首副动词（en + 现在分词）也可作隐含条件，读到能认",
+      "examples": ["{k:En} partant plus tôt, nous {v:arriverions} avant la pluie."],
+      "drills": [{ "s": "En partant trente minutes plus tôt, nous éviterions tous les bouchons." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词的条件语义", "status": "unchecked" }
+      ],
+      "from": ["F-36"],
+      "cross": {
+        "topic": "gerondif-condition",
+        "owner": { "point": "gerondif", "rule": "ger-meanings" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-without-si" }]
+      }
+    },
+    {
+      "id": "cond-au-cas-ou-cond",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-au-cas-ou",
+      "claim": "au cas où（「万一……、以防……」）按规范接条件式。",
+      "cue": "规范书面语与考试要求 au cas où 后接条件式",
+      "examples": [
+        "Prends un parapluie {k:au cas où} il {v:pleuvrait} cet après-midi.",
+        "{k:Au cas où} vous {v:auriez} besoin d'aide, voici mon numéro direct."
+      ],
+      "drills": [
+        { "s": "Au cas où il pleuvrait, nous reporterions la fête à demain.", "b": [13, 22] },
+        { "s": "Garde mon numéro au cas où tu aurais un imprévu sur la route." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "au cas où 的语式", "status": "unchecked" }
+      ],
+      "from": ["F-55"],
+      "cross": {
+        "topic": "au-cas-ou-conditionnel",
+        "owner": { "point": "hypothese-systeme", "rule": "hyp-conjs-cond" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-au-cas-ou" },
+          { "point": "cond-passe", "rule": "cp-au-cas-ou" }
+        ]
+      }
+    },
+    {
+      "id": "cond-au-cas-ou-err-fera",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-au-cas-ou",
+      "claim": "规范书面语与考试要求 au cas où 后接条件式，不能接将来时（如 il fera froid）。",
+      "cue": "规范书面语与考试要求 au cas où 后接条件式（ferait）",
+      "examples": ["Prends ton manteau {k:au cas où} il {v:ferait} froid."],
+      "wrong": ["Prends ton manteau au cas où il fera froid."],
+      "drills": [{ "s": "Prends ton manteau au cas où il fera froid." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "au cas où 后的规范语式", "status": "unchecked" }
+      ],
+      "from": ["F-56"]
+    },
+    {
+      "id": "cond-au-cas-ou-vs-si",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-au-cas-ou",
+      "claim": "区分条件 si（不接条件式）与 au cas où（接条件式）。",
+      "cue": "与不接条件式的条件 si 相反",
+      "examples": ["Prends un parapluie {k:au cas où} il {v:pleuvrait} cet après-midi."],
+      "drills": [{ "s": "Emporte une lampe de poche au cas où l'électricité serait coupée." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "假设连词与语式选择", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "cond-au-cas-ou-oral",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cond-au-cas-ou",
+      "claim": "口语里 au cas où 后也听得到直陈式，读到能认。",
+      "cue": "口语里也听得到 au cas où 后接直陈式，读到能认",
+      "examples": ["Prends ton manteau {k:au cas où} il {v:ferait} froid."],
+      "drills": [{ "s": "À l'oral, un ami te dit : « Prends un pull au cas où il fait frais ce soir. »" }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "au cas où 后接直陈式的口语现象", "status": "unchecked" }
+      ],
+      "from": ["F-58"]
+    },
+    {
+      "id": "cond-vs-futur-je-endings",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-vs-futur",
+      "claim": "区分第一人称单数 je 的简单将来时 -rai 与条件式 -rais。",
+      "cue": "je 上简单将来时以 -ai 结尾，条件式以 -ais 结尾",
+      "examples": [
+        "Demain, je {v:passerai} déposer le dossier avant midi.",
+        "Si j'avais une voiture, je {v:passerais} te chercher à la gare."
+      ],
+      "drills": [
+        { "s": "À votre place, je ne signerais pas ce contrat sans l'avis d'un avocat." },
+        { "s": "Dès que le rapport sera prêt, je vous l'enverrai immédiatement." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "简单将来时与条件式词尾辨析", "status": "unchecked" }
+      ],
+      "from": ["F-37"],
+      "cross": {
+        "topic": "futur-vs-conditionnel-endings",
+        "owner": { "point": "futur", "rule": "futur-vs-cond" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-vs-futur" }]
+      }
+    },
+    {
+      "id": "cond-vs-futur-nous-endings",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-vs-futur",
+      "claim": "区分 nous 上的简单将来时 -rons 与条件式 -rions。",
+      "cue": "nous 上则是 -ons 对比 -ions",
+      "examples": ["Nous partir{v:ons} demain matin, mais nous partir{v:ions} volontiers plus tôt."],
+      "drills": [{ "s": "S'il y avait moins de bruit, nous travaillerions beaucoup mieux." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "将来时与条件式复数词尾", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "cond-vs-futur-err-voudrai",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-vs-futur",
+      "claim": "当下点单请求不能漏写词尾 -s 写成将来时 je voudrai。",
+      "cue": "点餐的礼貌请求要用条件式 je voudrais，末尾多一个 s",
+      "examples": ["Bonjour, je {v:voudrais} un croissant, s'il vous plaît."],
+      "wrong": ["Bonjour, je voudrai un croissant, s'il vous plaît."],
+      "drills": [{ "s": "Bonjour, je voudrai un croissant, s'il vous plaît." }],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "voudrai 与 voudrais 辨析", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "cond-vs-futur-pronunciation",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cond-vs-futur",
+      "claim": "了解 -ai [e] 与 -ais [ɛ] 的标准读音差异及部分地区口语合流，书写靠词尾 -s 区分。",
+      "cue": "部分地区口语接近或合流，读到能认词尾 -s 差别",
+      "examples": ["Demain, je {v:passerai} déposer le dossier avant midi."],
+      "drills": [{ "s": "Si j'étais libre demain, je passerais te voir, mais mardi je passerai sûrement." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ai 与 -ais 的读音变异", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "cond-vs-futur-order-vs-future",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "cond-vs-futur",
+      "claim": "点单或当下礼貌请求用条件式 je voudrais 更自然，简单将来时 je voudrai 用于真正发生在将来的需求。",
+      "cue": "用条件式 je voudrais 更自然",
+      "examples": ["Bonjour, je {v:voudrais} un croissant, s'il vous plaît."],
+      "drills": [{ "s": "Demain, pour la réception, je voudrai voir la liste définitive avant dix heures." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "voudrai 与 voudrais 的语义分工", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "si-suggest-imparfait",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "si-suggest",
+      "claim": "用 Si on / Et si + 未完成过去时 ? 提出委婉建议。",
+      "cue": "规范的提议句式用未完成过去时",
+      "examples": [
+        "{k:Si} on {v:allait} déjeuner sur la terrasse aujourd'hui ?",
+        "{k:Et si} tu {v:venais} avec nous à l'exposition ce week-end ?"
+      ],
+      "drills": [
+        { "s": "Il fait enfin beau ce dimanche : si on prenait nos vélos pour longer le canal ?" },
+        { "s": "On tourne en rond depuis vingt minutes : et si on demandait notre chemin à quelqu'un ?" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "独立 si + 未完成过去时提议句", "status": "unchecked" }
+      ],
+      "from": ["F-41"],
+      "cross": {
+        "topic": "et-si-imparfait-suggestion",
+        "owner": { "point": "imparfait", "rule": "et-si-imparfait" },
+        "peers": [
+          { "point": "pc-imparfait", "rule": "et-si-suggest" },
+          { "point": "conditionnel", "rule": "si-suggest" }
+        ]
+      }
+    },
+    {
+      "id": "si-suggest-err-present",
+      "kind": "error",
+      "strength": "must",
+      "rule": "si-suggest",
+      "claim": "规范书面语与考试要求 Si on … ? 提议句用未完成过去时（口语里也听得到现在时）。",
+      "cue": "规范书面语与考试要求用未完成过去时",
+      "examples": ["{k:Si} on {v:allait} au cinéma ce soir ?"],
+      "wrong": ["Si on va au cinéma ce soir ?"],
+      "drills": [{ "s": "Si on va au cinéma ce soir ?" }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Si on 提议句的规范时态与口语现在时", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "si-suggest-err-cond",
+      "kind": "error",
+      "strength": "must",
+      "rule": "si-suggest",
+      "claim": "用 Et si … ? 提建议时不接条件式，要改用未完成过去时。",
+      "cue": "条件式不合 si 从句的规范用法",
+      "examples": ["{k:Et si} tu {v:venais} avec nous à l'exposition ce week-end ?"],
+      "wrong": ["Et si tu viendrais avec nous samedi ?"],
+      "drills": [
+        { "s": "Et si tu viendrais avec nous samedi ?" },
+        { "s": "Il reste encore du temps avant le train : si on prendrait un café en face de la gare ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "si 提议句不接条件式", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "cond-future-in-past-basic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-future-in-past",
+      "claim": "过去时主句后的 que 从句表示当时的将来，要用条件式现在时。",
+      "cue": "从句表达相对于那个过去时刻「当时将要发生」的动作，用条件式现在时",
+      "examples": ["Il m'a promis qu'il {v:viendrait} avant la fin de la semaine."],
+      "drills": [
+        { "s": "Hier, Paul a annoncé qu'il partirait à Montréal le mois suivant." },
+        { "s": "L'an dernier, la mairie a promis qu'elle rénoverait la bibliothèque." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去将来时（条件式时间值）", "status": "unchecked" }
+      ],
+      "from": ["F-44"],
+      "cross": {
+        "topic": "futur-in-the-past",
+        "owner": { "point": "conditionnel", "rule": "cond-future-in-past" },
+        "peers": [{ "point": "futur", "rule": "futur-vs-cond" }]
+      }
+    },
+    {
+      "id": "cond-future-in-past-err-viendra",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cond-future-in-past",
+      "claim": "过去参照点下转述次日将发生的事，不能照搬简单将来时 viendra。",
+      "cue": "从句里相对于当时的将来要用条件式现在时 viendrait",
+      "examples": ["Il m'a promis qu'il {v:viendrait} avant la fin de la semaine."],
+      "wrong": ["Il m'a dit la semaine dernière qu'il viendra le lendemain."],
+      "drills": [{ "s": "Il m'a dit la semaine dernière qu'il viendra le lendemain." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接引语时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "cond-future-in-past-no-si",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cond-future-in-past",
+      "claim": "过去视角下的将来条件式只表时间先后，不表假设、不需要 si。",
+      "cue": "这种条件式不表假设，不需要 si",
+      "examples": ["La directrice a annoncé que le nouveau service {v:ouvrirait} en octobre."],
+      "drills": [{ "s": "Claire m'a écrit : « Je finirai ce dossier vendredi. »" }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式的时间值与情态值之别", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "cond-future-in-past-pensais-savais",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cond-future-in-past",
+      "claim": "je pensais que / je savais que 后接条件式表达当时预想之后发生的事。",
+      "cue": "je pensais / je savais que），从句",
+      "examples": ["Je pensais qu'elle {v:arriverait} avant midi."],
+      "drills": [{ "s": "Je pensais vraiment que tu accepterais leur proposition dès le lendemain." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "思维动词过去时后的条件式", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "cond-future-in-past-still-future",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "cond-future-in-past",
+      "claim": "转述时事件在说话此刻仍属将来的，按时间视角也可保留简单将来时，读到能认。",
+      "cue": "若事件在说话时仍属将来，从句也可保留简单将来时",
+      "examples": ["Il m'a dit hier qu'il {v:viendra} demain."],
+      "drills": [{ "s": "Il m'a confirmé hier matin qu'il viendra à notre réunion de demain." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接引语保留简单将来时的视角条件", "status": "unchecked" }
+      ],
+      "from": ["F-48", "A-02"]
+    },
+    {
+      "id": "cond-future-in-past-past-cond",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cond-future-in-past",
+      "claim": "从过去视角看将来某时已完成的动作可用条件式过去时，读到能认。",
+      "cue": "从过去看将来已完成则用条件式过去时，均读到能认",
+      "examples": ["Elle pensait qu'elle {v:aurait fini} son rapport avant vendredi."],
+      "drills": [{ "s": "Elle savait en mars qu'elle aurait terminé sa thèse avant la fin de l'année." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去先将来时（条件式过去时）", "status": "unchecked" }
+      ],
+      "from": ["A-03"]
+    },
+    {
+      "id": "cond-on-dirait-pattern",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cond-on-dirait",
+      "claim": "固定表达 On dirait + 名词或 On dirait que + 直陈式表示「看起来像」，读到能认。",
+      "cue": "On dirait + 名词，或 On dirait que + 直陈式",
+      "examples": [
+        "{k:On dirait} un décor de cinéma dans cette vieille ruelle.",
+        "{k:On dirait qu'}il va neiger avant la tombée de la nuit."
+      ],
+      "drills": [
+        { "s": "On dirait une scène de film d'angoisse." },
+        { "s": "On dirait qu'il va pleuvoir d'un moment à l'autre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定表达 on dirait", "status": "unchecked" }
+      ],
+      "from": ["F-59"],
+      "cross": {
+        "topic": "on-dirait",
+        "owner": { "point": "comparaison-nuances", "rule": "cn-appear-on-dirait" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-on-dirait" }]
+      }
+    },
+    {
+      "id": "cond-reading-uses-unconfirmed",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cond-reading-uses",
+      "claim": "条件式可用于新闻报道未经证实的消息，读到能认。",
+      "cue": "用于报道未经证实的消息",
+      "examples": ["Selon la presse, le festival {v:changerait} de lieu l'an prochain."],
+      "drills": [{ "s": "Selon un quotidien local, la ligne de tramway ouvrirait dès septembre." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式表示未证实信息", "status": "unchecked" }
+      ],
+      "from": ["F-60"],
+      "cross": {
+        "topic": "conditionnel-values",
+        "owner": { "point": "cond-incertain", "rule": "incertain-vs-other-cond" },
+        "peers": [{ "point": "conditionnel", "rule": "cond-reading-uses" }]
+      }
+    },
+    {
+      "id": "cond-reading-uses-game",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cond-reading-uses",
+      "claim": "儿童游戏分配角色常用条件式（Tu serais le roi…），读到能认。",
+      "cue": "儿童游戏分配角色（Tu serais le roi…）",
+      "examples": ["On joue ? Tu {v:serais} le roi et moi, je {v:serais} le chevalier."],
+      "drills": [{ "s": "Dans notre jeu, tu serais le capitaine du navire et moi, le navigateur." }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式的游戏假想用法", "status": "unchecked" }
+      ],
+      "from": ["F-61"]
+    },
+    {
+      "id": "cond-reading-uses-hedge",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cond-reading-uses",
+      "claim": "用 je dirais que… 缓和个人断言，读到能认。",
+      "cue": "用 je dirais que… 缓和断言",
+      "examples": ["Je {v:dirais} que ce film mérite d'être vu une seconde fois."],
+      "drills": [{ "s": "Personnellement, je dirais que cette exposition vaut vraiment le détour." }],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式的断言缓和", "status": "unchecked" }
+      ],
+      "from": ["F-62"]
+    },
+    {
+      "id": "cond-reading-uses-invite",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cond-reading-uses",
+      "claim": "口语用 ça te dirait de + 不定式 ? 发出轻松邀约，读到能认。",
+      "cue": "口语用 ça te dirait de + 不定式 ? 发出轻松邀约",
+      "examples": ["Ça te {v:dirait} {p:de} venir dîner chez nous samedi ?"],
+      "drills": [{ "s": "Ça te dirait d'aller voir ce documentaire ce soir ?" }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语邀约句式 ça te dirait de", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "cond-reading-uses-reproach",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cond-reading-uses",
+      "claim": "用 Tu pourrais au moins… ! 表达责备或不满，读到能认。",
+      "cue": "用 Tu pourrais au moins… ! 表达责备或不满",
+      "examples": ["Tu {v:pourrais} au moins prévenir quand tu rentres tard !"],
+      "drills": [{ "s": "Tu pourrais au moins ranger la table avant de partir !" }],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pouvoir 条件式的责备语气", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "将来时词干 + 未完成过去时六词尾" },
+    { "id": "F-02", "by": "fable", "text": "-re 动词去 e：prendr-、répondr-" },
+    { "id": "F-03", "by": "fable", "text": "误用：Nous prenderions le train de nuit." },
+    { "id": "F-04", "by": "fable", "text": "nous / vous：-rions / -riez 不同于未完成…" },
+    { "id": "F-05", "by": "fable", "text": "不规则词干与简单将来时相同" },
+    { "id": "F-06", "by": "fable", "text": "ser- / aur- / ir- / fer-" },
+    { "id": "F-07", "by": "fable", "text": "pourr- / voudr- / devr- / saur-" },
+    { "id": "F-08", "by": "fable", "text": "viendr- / tiendr- / verr- / enverr-…" },
+    { "id": "F-09", "by": "fable", "text": "courr- / mourr- 双 r" },
+    { "id": "F-10", "by": "fable", "text": "无人称 il faudrait / vaudrait / pleuvrait" },
+    { "id": "F-11", "by": "fable", "text": "误用：J'allerais volontiers avec vous." },
+    { "id": "F-12", "by": "fable", "text": "serais（être）与 saurais（savoir）不混" },
+    { "id": "F-13", "by": "fable", "text": "礼貌请求：je voudrais / pourriez-vous…" },
+    { "id": "F-14", "by": "fable", "text": "委婉愿望：j'aimerais / je préférerais + 不定式" },
+    { "id": "F-15", "by": "fable", "text": "请求时 je voudrais 比 je veux 更自然" },
+    { "id": "F-16", "by": "fable", "text": "误用：J'aimerais de visiter ce musée." },
+    { "id": "F-17", "by": "fable", "text": "主语不同：j'aimerais que + 虚拟式" },
+    { "id": "F-18", "by": "fable", "text": "si + 未完成过去时 → 主句条件式现在时" },
+    { "id": "F-19", "by": "fable", "text": "误用：Si j'aurais de l'argent…" },
+    { "id": "F-20", "by": "fable", "text": "误用：Si il faisait beau…（应 s'il）" },
+    { "id": "F-21", "by": "fable", "text": "间接疑问 si（是否）后可用条件式" },
+    { "id": "F-22", "by": "fable", "text": "可能实现：si + 现在时 → 将来时" },
+    { "id": "F-23", "by": "fable", "text": "过去反事实改用 si + 愈过去时" },
+    { "id": "F-24", "by": "fable", "text": "même si + 未完成过去时 → 条件式" },
+    { "id": "F-25", "by": "fable", "text": "建议：tu devrais / pourrais + 不定式" },
+    { "id": "F-26", "by": "fable", "text": "tu ferais mieux de + 不定式" },
+    { "id": "F-27", "by": "fable", "text": "误用：il vaudrait mieux de reporter…" },
+    { "id": "F-28", "by": "fable", "text": "il vaudrait mieux que + 虚拟式" },
+    { "id": "F-29", "by": "fable", "text": "devrait 合理预计；pourrait 客观可能" },
+    { "id": "F-30", "by": "fable", "text": "il faudrait + 不定式：缓和的必要" },
+    { "id": "F-31", "by": "fable", "text": "tu dois（义务）vs tu devrais（建议）" },
+    { "id": "F-32", "by": "fable", "text": "条件式 + bien：很想做某事" },
+    { "id": "F-33", "by": "fable", "text": "bien 紧跟变位动词" },
+    { "id": "F-34", "by": "fable", "text": "à ta place / à votre place + 条件式" },
+    { "id": "F-35", "by": "fable", "text": "sans / avec + 名词代替 si 从句" },
+    { "id": "F-36", "by": "fable", "text": "副动词作隐含条件" },
+    { "id": "F-37", "by": "fable", "text": "je -rai（将来）vs je -rais（条件）" },
+    { "id": "F-38", "by": "fable", "text": "nous -rons vs nous -rions" },
+    { "id": "F-39", "by": "fable", "text": "误用：je voudrai un croissant" },
+    { "id": "F-40", "by": "fable", "text": "[e] / [ɛ] 的标准读音与地区合流" },
+    { "id": "F-41", "by": "fable", "text": "Si on / Et si + 未完成过去时 ? 提建议" },
+    { "id": "F-42", "by": "fable", "text": "误用：Si on va au cinéma ce soir ?" },
+    { "id": "F-43", "by": "fable", "text": "误用：Et si tu viendrais avec nous samedi ?" },
+    { "id": "F-44", "by": "fable", "text": "过去主句 + que + 条件式 = 过去的将来" },
+    { "id": "F-45", "by": "fable", "text": "误用：… qu'il viendra le lendemain." },
+    { "id": "F-46", "by": "fable", "text": "这种条件式不表假设，不需要 si" },
+    { "id": "F-47", "by": "fable", "text": "je pensais / je savais que + 条件式" },
+    { "id": "F-48", "by": "fable", "text": "说话时仍属将来的事可保留简单将来时" },
+    { "id": "F-49", "by": "fable", "text": "-ier 保留哑音 e：j'étudierais" },
+    { "id": "F-50", "by": "fable", "text": "误用：J'étudirais la médecine…" },
+    { "id": "F-51", "by": "fable", "text": "appeler / jeter 双写；acheter / lever 加 è" },
+    { "id": "F-52", "by": "fable", "text": "-oyer / -uyer 变 i" },
+    { "id": "F-53", "by": "fable", "text": "-ayer 两写均可：paierais / payerais" },
+    { "id": "F-54", "by": "fable", "text": "cueillir 类用 -er-：accueillerais" },
+    { "id": "F-55", "by": "fable", "text": "au cas où + 条件式：万一" },
+    { "id": "F-56", "by": "fable", "text": "误用：au cas où il fera froid" },
+    { "id": "F-57", "by": "fable", "text": "si 不接条件式，au cas où 接条件式" },
+    { "id": "F-58", "by": "fable", "text": "口语里 au cas où 后也见直陈式" },
+    { "id": "F-59", "by": "fable", "text": "On dirait + 名词 / que + 直陈式" },
+    { "id": "F-60", "by": "fable", "text": "报道未证实的消息" },
+    { "id": "F-61", "by": "fable", "text": "游戏设定：Tu serais le roi…" },
+    { "id": "F-62", "by": "fable", "text": "je dirais que…：缓和断言" },
+    { "id": "A-01", "by": "astra", "text": "间接疑问 si 与条件 si 按意思区分" },
+    { "id": "A-02", "by": "astra", "text": "时间视角决定过去转述能否保留将来时" },
+    { "id": "A-03", "by": "astra", "text": "过去看将来已完成：条件式过去时" },
+    { "id": "A-04", "by": "astra", "text": "点单区分礼貌请求与真正的将来需求" },
+    { "id": "A-05", "by": "astra", "text": "条件式主句也可放在 si 从句之前" },
+    { "id": "O-01", "by": "opus", "text": "邀约：ça te dirait de + 不定式 ?" },
+    { "id": "O-02", "by": "opus", "text": "客气说需要：il me faudrait、j'aurais besoin de" },
+    { "id": "O-03", "by": "opus", "text": "责备：Tu pourrais au moins… !" },
+    { "id": "O-04", "by": "opus", "text": "il faudrait que + 虚拟式：指明谁来做" },
+    { "id": "O-05", "by": "opus", "text": "两写并存：préférerais / préfèrerais" }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "cond-stem-ortho 与 cond-au-cas-ou 升入 advanced",
+      "positions": {
+        "fable": "提议将 cond-stem-ortho 和 cond-au-cas-ou 从 detail 升入 advanced，承载主动掌握的词干拼写和 au cas où 用法。",
+        "astra": "同意升层。",
+        "opus": "同意升层并细化分组。"
+      },
+      "ruling": "两条规则升入 advanced。",
+      "reason": "规则内包含多项须主动掌握的 must 考点，按分层契约不能留在 detail 层。",
+      "items": ["cond-stem-ortho-ier", "cond-au-cas-ou-cond"],
+      "candidates": ["F-49", "F-55"]
+    },
+    {
+      "id": "D2",
+      "topic": "过去转述仍属将来保留简单将来时的强度（F-48 与 A-02）",
+      "positions": {
+        "fable": "定为 recognize（R）。",
+        "astra": "主张定为 must（M），强调按时间视角判断。"
+      },
+      "ruling": "合并 F-48 与 A-02，强度裁为 recognize。",
+      "reason": "仍属将来的事用条件式或简单将来时都合法，主动掌握部分由 F-44、F-45 靠过去时间锚来考，保留将来时作为辨认考点更稳妥。",
+      "items": ["cond-future-in-past-still-future"],
+      "candidates": ["F-48", "A-02"]
+    },
+    {
+      "id": "D3",
+      "topic": "si-suggest 口语现在时处理（F-42）",
+      "positions": {
+        "fable": "仅修改正误卡 why 说明口语也见现在时。",
+        "opus": "要求规则正文、decide、解析同步修改并给改错题补充规范书面语提示。",
+        "astra": "反对在无语境提示下做二选一判错。"
+      },
+      "ruling": "全部采纳：正文、decide、卡片 why 与既有题解析同步软化，改错题带语境提示。",
+      "reason": "避免把口语常见用法说成绝对错误，同时明确规范书面语与考试要求。",
+      "items": ["si-suggest-err-present"],
+      "candidates": ["F-42"]
+    },
+    {
+      "id": "D4",
+      "topic": "新正误卡数量定为 7 张",
+      "positions": {
+        "fable": "初稿留出第 8 张卡槽待三方提名。",
+        "opus": "现有 7 张已覆盖本批新增典型错形，不必勉强补第 8 张。"
+      },
+      "ruling": "裁定新增 7 张卡，不补第 8 张。",
+      "reason": "每张新增正误卡都对应高频真实失误，不为了凑数而增加低价值错句。",
+      "items": [
+        "cond-regular-err-prenderions",
+        "cond-irreg-stems-err-allerais",
+        "cond-polite-wish-err-aimerais-de",
+        "si-hypothese-err-si-il",
+        "si-suggest-err-cond",
+        "cond-stem-ortho-err-etudirais",
+        "cond-au-cas-ou-err-fera"
+      ],
+      "candidates": ["F-03", "F-11", "F-16", "F-20", "F-43", "F-50", "F-56"]
+    },
+    {
+      "id": "D5",
+      "topic": "词干拼写与 futur 清单的跨点互链",
+      "positions": {
+        "fable": "初稿将拼写词干互链留给后批。",
+        "astra": "要求本批直接接 futur#er-stems，避免同一规则两处分讲无链。"
+      },
+      "ruling": "本批同时接入 futur-cond-er-stem-spelling 与 futur-cond-cueillir-stem 两条跨点互链。",
+      "reason": "futur 已在 prereq 中且已有清单，本批互链无需新增非本批 related 边。",
+      "items": ["cond-stem-ortho-eler-eter", "cond-stem-ortho-cueillir"],
+      "candidates": ["F-51", "F-54"]
+    },
+    {
+      "id": "D6",
+      "topic": "Et si 提议句与 hypothese-systeme 的互链时机",
+      "positions": {
+        "astra": "要求评估本批是否顺带接上 hypothese-systeme#hyp-si-variants。",
+        "fable": "主张留到后批处理。",
+        "opus": "同意留给后批。"
+      },
+      "ruling": "本批不接 hypothese-systeme 端，留给第 9 批。",
+      "reason": "接入须额外给 imparfait 与 pc-imparfait 两个非本批点增加 related 边，超出本批必要范围。",
+      "items": ["si-suggest-imparfait"],
+      "candidates": ["F-41"]
+    }
+  ]
+}

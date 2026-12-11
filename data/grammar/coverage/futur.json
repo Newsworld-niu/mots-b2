@@ -1247,7 +1247,20 @@
       ],
       "from": [
         "F-25"
-      ]
+      ],
+      "cross": {
+        "topic": "futur-cond-er-stem-spelling",
+        "owner": {
+          "point": "futur",
+          "rule": "er-stems"
+        },
+        "peers": [
+          {
+            "point": "conditionnel",
+            "rule": "cond-stem-ortho"
+          }
+        ]
+      }
     },
     {
       "id": "er-stems-appeler",
@@ -1626,7 +1639,20 @@
       ],
       "from": [
         "F-43"
-      ]
+      ],
+      "cross": {
+        "topic": "futur-cond-cueillir-stem",
+        "owner": {
+          "point": "futur",
+          "rule": "cueillir-er-stem"
+        },
+        "peers": [
+          {
+            "point": "conditionnel",
+            "rule": "cond-stem-ortho"
+          }
+        ]
+      }
     },
     {
       "id": "cueillir-er-stem-accueillir",

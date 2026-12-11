@@ -339,9 +339,9 @@ const LOCKED_IPA = [
   // imperatif is a tiered point (rules by id): r6 tu-keep-s-y-en
   "imperatif r6 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",
-  // conditionnel is a tiered point (rules by id): r7 cond-vs-futur, pf2 cond-vs-futur
-  "conditionnel r7 [e]",
-  "conditionnel r7 [ɛ]",
+  // conditionnel is a tiered point (rules by id): r9 cond-vs-futur, pf2 cond-vs-futur
+  "conditionnel r9 [e]",
+  "conditionnel r9 [ɛ]",
   "conditionnel pf2 [ɛ]",
   "conditionnel pf2 [e]",
   // syntax-1 batch (tiered point): interrogation r1 int-inv-t-euphonique, r4 int-quel-lequel, r13 int-literary-je-accent, pf1

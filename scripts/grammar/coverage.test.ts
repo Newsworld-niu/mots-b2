@@ -15,6 +15,18 @@ const data: GrammarData = JSON.parse(
   readFileSync("public/atlas/grammar.json", "utf8"),
 );
 
+const REQUIRED_ALL = [
+  "interrogation",
+  "registre-inversion",
+  "present",
+  "passe-compose",
+  "imparfait",
+  "pc-imparfait",
+  "futur",
+  "imperatif",
+  "conditionnel",
+];
+
 test("normalization preserves full sentences", () => {
   assert.equal(normCoverageText("  {k:Qu’}a-t-il\u202f? "), "Qu'a-t-il ?");
 });
@@ -479,7 +491,7 @@ test("tense-a batch: complete contracts, locked nomination pools, a drill for ev
     futur: [49, 8, 6],
     imperatif: [47, 9, 6],
   };
-  assert.deepEqual(COVERAGE_REQUIRED, ["interrogation", "registre-inversion", ...Object.keys(pools)]);
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
   const ids = (prefix: string, count: number) =>
     Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
   for (const [id, [f, a, o]] of Object.entries(pools)) {

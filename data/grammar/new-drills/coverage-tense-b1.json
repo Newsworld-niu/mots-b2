@@ -1,0 +1,524 @@
+{
+  "drills": {
+    "conditionnel": [
+      {
+        "k": "t",
+        "s": "Sans ces embouteillages, nous [prendrions] la route plus tôt.",
+        "a": [],
+        "h": "prendre（-re 动词条件式）",
+        "z": "要是不堵车，我们就会早点出发。",
+        "y": "-re 动词先去掉词尾的 e 得 prendr-，nous 加条件式词尾 -ions → prendrions。",
+        "g": "cond-regular"
+      },
+      {
+        "k": "f",
+        "s": "Nous {prenderions} le train de nuit.",
+        "r": ["prendrions"],
+        "z": "我们会坐夜车。",
+        "y": "-re 动词构成将来与条件式词干时先去 e，不能在 d 与 r 之间留 e：prendr- + -ions → prendrions。",
+        "g": "cond-regular"
+      },
+      {
+        "s": "Si nous avions le choix, nous [parlerions] davantage en français.",
+        "x": [
+          ["parlions", "这是未完成过去时，少了将来时词干的 r"],
+          ["parlerons", "这是简单将来时；从句是 si + 未完成过去时，主句用条件式"],
+          ["parlons", "这是直陈式现在时，不与 si + 未完成过去时搭配"]
+        ],
+        "h": "parler",
+        "z": "如果我们有得选，我们会更多地说法语。",
+        "y": "条件式 nous 词尾含词干的 r，写成 -rions（parlerions），区别于未完成过去时的 parlions。",
+        "g": "cond-regular"
+      },
+      {
+        "k": "t",
+        "s": "Si j'étais libre dimanche, je [serais] ravi de venir avec vous.",
+        "a": [],
+        "h": "être",
+        "z": "如果我周日有空，我会很乐意和你们一起来。",
+        "y": "être 的不规则条件式词干是 ser-，je 词尾加 -ais → serais。",
+        "g": "cond-irreg-stems"
+      },
+      {
+        "k": "t",
+        "s": "Sans ce financement, il [faudrait] réduire le programme.",
+        "a": [],
+        "h": "falloir",
+        "z": "如果没有这笔资金，就得缩减项目了。",
+        "y": "无人称动词 falloir 的不规则词干是 faudr-，il 词尾加 -ait → faudrait。",
+        "g": "cond-irreg-stems"
+      },
+      {
+        "k": "f",
+        "s": "J'{allerais} volontiers avec vous.",
+        "r": ["irais"],
+        "z": "我会很乐意和你们一起去。",
+        "y": "aller 的条件式词干是不规则的 ir-，不能直接拿不定式加词尾 → irais。",
+        "g": "cond-irreg-stems"
+      },
+      {
+        "k": "f",
+        "s": "Bonjour, je {voudrais} une baguette bien cuite, s'il vous plaît.",
+        "r": [],
+        "z": "您好，我想要一根烤得焦一点的法棍，谢谢。",
+        "y": "日常点单和求助时用条件式 je voudrais 委婉礼貌，原句正确。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "k": "f",
+        "s": "J'aimerais {de visiter} ce musée.",
+        "r": ["visiter"],
+        "z": "我很想参观这座博物馆。",
+        "y": "aimer 的条件式 j'aimerais 直接接不定式，中间不加介词 de → visiter。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "s": "J'aimerais que tu [viennes] au concert avec moi samedi.",
+        "x": [
+          ["viendrais", "主句是 j'aimerais que，从句要用虚拟式而非条件式"],
+          ["viens", "这是直陈式现在时，j'aimerais que 后要用虚拟式"],
+          ["viendras", "这是简单将来时，j'aimerais que 后要用虚拟式"]
+        ],
+        "h": "venir",
+        "z": "我希望你周六能和我一起去听音乐会。",
+        "y": "主从句主语不同时，j'aimerais que 后面接虚拟式 → viennes。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "k": "t",
+        "s": "Bonjour, il me [faudrait] une attestation de domicile pour ce dossier.",
+        "a": [],
+        "h": "falloir（客气说明需要）",
+        "z": "您好，这份材料我需要一份居住证明。",
+        "y": "办事时用 il me faudrait 客气委婉地表达「我需要……」。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "k": "f",
+        "s": "Si j'{aurais} de l'argent, j'achèterais une maison.",
+        "r": ["avais"],
+        "z": "如果我有钱，我就会买一栋房子。",
+        "y": "条件从句的 si 后面不用条件式，这里与现在事实相反，要用未完成过去时 avais。",
+        "g": "si-hypothese"
+      },
+      {
+        "k": "f",
+        "s": "{Si il} faisait beau, nous irions à la plage.",
+        "r": ["S'il"],
+        "z": "如果天气好，我们就去海边。",
+        "y": "si 在 il / ils 前须省音写成 s'il / s'ils。",
+        "g": "si-hypothese"
+      },
+      {
+        "k": "f",
+        "s": "Je me demandais {s'il accepterait} de relire mon mémoire.",
+        "r": [],
+        "z": "我当时在想他是否会同意审阅我的论文。",
+        "y": "这里的 si 引导间接疑问句，意思是「是否」，不是条件从句，后面可以用条件式，原句正确。",
+        "g": "si-hypothese"
+      },
+      {
+        "s": "Si tu réserves tôt, tu [trouveras] un tarif plus avantageux.",
+        "x": [
+          ["trouverais", "从句是 si + 现在时（réserves），表可能实现的条件，主句用简单将来时"],
+          ["trouvais", "这是未完成过去时，不与 si + 现在时的将来条件搭配"],
+          ["trouves", "此处对应提前预订后的将来结果，用简单将来时更贴切"]
+        ],
+        "h": "trouver（可能实现的条件）",
+        "z": "如果你早点预订，就能找到更划算的票价。",
+        "y": "可能实现的将来条件用 si + 现在时 → 主句简单将来时 trouveras。",
+        "g": "si-hypothese"
+      },
+      {
+        "s": "Si tu m'[avais prévenu] hier soir, je serais venu t'aider à déménager.",
+        "x": [
+          ["prévenais", "这是未完成过去时，用于现在或将来的假设，而非昨晚已过去的事"],
+          ["préviendrais", "条件 si 后面不用条件式"],
+          ["as prévenu", "与主句条件式过去时搭配表达过去反事实假设时，si 从句用愈过去时"]
+        ],
+        "h": "prévenir",
+        "z": "要是你昨晚提前告诉我，我就会来帮你搬家了。",
+        "y": "针对过去的反事实假设，si 从句用愈过去时 avais prévenu，主句用条件式过去时。",
+        "g": "si-hypothese"
+      },
+      {
+        "s": "Même si le loyer [baissait] légèrement, cet appartement resterait trop cher pour nous.",
+        "x": [
+          ["baisserait", "même si 引导条件让步从句时，后面不用条件式"],
+          ["baisse", "主句是条件式 resterait，même si 从句要配未完成过去时"],
+          ["baissera", "même si 后不用简单将来时，且主句是条件式"]
+        ],
+        "h": "baisser",
+        "z": "就算房租稍微降一点，这套公寓对我们来说还是太贵。",
+        "y": "même si 表达非真实假设时同样遵循 si + 未完成过去时 → 主句条件式。",
+        "g": "si-hypothese"
+      },
+      {
+        "k": "f",
+        "s": "J'{étudirais} la médecine si j'avais de meilleures notes.",
+        "r": ["étudierais"],
+        "z": "要是我成绩更好些，我就会学医。",
+        "y": "以 -ier 结尾的动词在条件式词干里保留不发音的 e：étudier + -ais → étudierais。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "t",
+        "s": "À votre place, j'[appellerais] d'abord le service après-vente.",
+        "a": [],
+        "h": "appeler",
+        "z": "换作我是您，我会先给售后服务打电话。",
+        "y": "appeler 的条件式同简单将来时，词干双写 l：appeller- + -ais → appellerais。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "s": "Avec ce budget, nous [achèterions] un vélo électrique.",
+        "x": [
+          ["acheterions", "acheter 的将来/条件式词干须把 e 改为 è：achèter-"],
+          ["achètrions", "词干中不能省略 -er- 里的 e，应为 achèterions"],
+          ["achetions", "这是未完成过去时，少了条件式的词干 r"]
+        ],
+        "h": "acheter",
+        "z": "有这笔预算的话，我们会买一辆电动自行车。",
+        "y": "acheter 的条件式词干加开音符 è（同简单将来时）：achèter- + -ions → achèterions。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "t",
+        "s": "Si nous déménagions, nous [nettoierions] les murs avant de rendre les clés.",
+        "a": [],
+        "h": "nettoyer",
+        "z": "如果我们搬家，会在交钥匙前把墙擦干净。",
+        "y": "-oyer 动词在条件式词干里把 y 改为 i：nettoier- + -ions → nettoierions。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "f",
+        "s": "À ta place, je {payerais} directement par virement bancaire.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正",
+        "z": "换作我是你，我会直接通过银行转账付款。",
+        "y": "-ayer 动词在条件式里保留 y（payerais）与改 i（paierais）两种拼写均合法，原句正确。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "f",
+        "s": "Je {préfèrerais} attendre l'avis du comité avant de décider.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正",
+        "z": "我更愿意等委员会的意见出来后再做决定。",
+        "y": "préférer 的条件式传统拼写 préférerais 与 1990 年正字法 préfèrerais 并存，均合法，原句正确。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "f",
+        "s": "La route est verglacée : il vaudrait mieux {de reporter} notre départ.",
+        "r": ["reporter"],
+        "z": "路面结冰了：最好推迟我们的出发时间。",
+        "y": "il vaudrait mieux 直接接不定式，不加介词 de → reporter。",
+        "g": "cond-advice-expect"
+      },
+      {
+        "s": "Cette réforme [pourrait] attirer davantage de jeunes chercheurs dès l'automne.",
+        "x": [
+          ["voudrait", "vouloir 表示主语的意愿，不能用于改革措施带来的客观可能性"],
+          ["saurait", "savoir 表示能力或知晓，不表达事件发生的可能性"],
+          ["pouvait", "这是未完成过去时，与 dès l'automne 指向未来的语境不符"]
+        ],
+        "h": "表示客观可能性",
+        "z": "这项改革从秋季起可能会吸引更多年轻研究者。",
+        "y": "pouvoir 的条件式 pourrait 表示根据情况作出的客观可能性判断。",
+        "g": "cond-advice-expect"
+      },
+      {
+        "s": "Pour finir à temps, il [faudrait] vérifier les dernières annexes ce soir.",
+        "x": [
+          ["fallait", "这是未完成过去时，用于过去语境，不用于当下缓和提出需求"],
+          ["faudra", "这是简单将来时，语气直接肯定，此处要求条件式缓和语气"],
+          ["fasse", "这是虚拟式，不能用于陈述主句"]
+        ],
+        "h": "falloir（缓和地提出需要）",
+        "z": "为了按时完成，今晚最好核对一下最后的附件。",
+        "y": "il faudrait + 不定式用来比 il faut 更缓和、商量地表达必要性。",
+        "g": "cond-advice-expect"
+      },
+      {
+        "s": "Ce n'est pas obligatoire, mais tu [devrais] tout de même sauvegarder tes fichiers.",
+        "x": [
+          ["dois", "直陈式 dois 表示强制义务，与前文 Ce n'est pas obligatoire 语气冲突"],
+          ["devais", "这是未完成过去时，表示过去的安排或义务"],
+          ["doives", "这是虚拟式，不能单独用于陈述主句"]
+        ],
+        "h": "devoir（提出温和建议）",
+        "z": "这并非强制要求，但你最好还是把文件备份一下。",
+        "y": "tu dois 表示必须履行的义务，tu devrais 把语气放缓为温和建议。",
+        "g": "cond-advice-expect"
+      },
+      {
+        "k": "t",
+        "s": "Il faudrait que vous [envoyiez] le formulaire signé avant jeudi.",
+        "a": [],
+        "h": "envoyer",
+        "z": "最好请您在周四前寄出签好字的表格。",
+        "y": "il faudrait que 指明由谁来做，后接虚拟式；envoyer 的 vous 虚拟式为 envoyiez。",
+        "g": "cond-advice-expect"
+      },
+      {
+        "k": "t",
+        "s": "Après cette longue marche, je [boirais bien] une tisane chaude.",
+        "a": [],
+        "h": "boire + bien",
+        "z": "走了这么久的路，我真想喝杯热草本茶。",
+        "y": "「条件式 + bien」表达很想做某事，副词 bien 紧跟在变位动词 boirais 后面。",
+        "g": "cond-bien"
+      },
+      {
+        "k": "f",
+        "s": "Nous {irions bien} faire un tour au marché ce matin.",
+        "r": [],
+        "z": "今天上午我们真想去集市逛逛。",
+        "y": "条件式 irions 后紧跟 bien 表示轻松的愿望，语序和形态均无误，原句正确。",
+        "g": "cond-bien"
+      },
+      {
+        "s": "En partant trente minutes plus tôt, nous [éviterions] tous les bouchons.",
+        "x": [
+          ["évitions", "这是未完成过去时，不与副动词引出的假想条件结果搭配"],
+          ["évitons", "这是直陈式现在时，不能表达假想条件的结果"],
+          ["avons évité", "这是复合过去时，表示已发生的事实而非设想"]
+        ],
+        "h": "éviter（副动词引出隐含条件）",
+        "z": "要是早三十分钟出发，我们就能避开所有堵车。",
+        "y": "句首副动词 En partant... 相当于 si nous partions...，主句用条件式 éviterions。",
+        "g": "cond-without-si"
+      },
+      {
+        "k": "t",
+        "s": "Garde mon numéro au cas où tu [aurais] un imprévu sur la route.",
+        "a": [],
+        "h": "avoir",
+        "z": "留着我的号码，万一你在路上遇到突发情况呢。",
+        "y": "au cas où 按规范接条件式，avoir 的 tu 条件式为 aurais。",
+        "g": "cond-au-cas-ou"
+      },
+      {
+        "k": "f",
+        "s": "Prends ton manteau au cas où il {fera} froid.",
+        "r": ["ferait"],
+        "h": "按规范书面语判断：划线部分对吗？有错就改正",
+        "z": "带上你的外套，万一天冷呢。",
+        "y": "规范书面语与考试要求 au cas où 后接条件式（ferait），不用简单将来时 fera。",
+        "g": "cond-au-cas-ou"
+      },
+      {
+        "s": "Emporte une lampe de poche [au cas où] l'électricité serait coupée.",
+        "x": [
+          ["si", "条件 si 后面不用条件式 serait"],
+          ["quand", "quand 引导时间从句，后面不用条件式 serait"],
+          ["lorsque", "lorsque 引导时间从句，后面不用条件式 serait"]
+        ],
+        "h": "注意后面动词是条件式 serait",
+        "z": "带上手电筒吧，万一停电了呢。",
+        "y": "条件 si 不接条件式，而 au cas où（万一）按规范接条件式 serait。",
+        "g": "cond-au-cas-ou"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un ami te dit : « Prends un pull au cas où il {fait} frais ce soir. »",
+        "r": [],
+        "h": "在口语语境中辨认该用法：划线部分在口语里可接受吗？有错就改正",
+        "z": "口语中朋友对你说：带件毛衣吧，万一今晚凉呢。",
+        "y": "规范书面语与考试要求 au cas où 后用条件式（ferait），但口语里也听得到直陈式，在口语语境下读到能认即可，原句正确。",
+        "g": "cond-au-cas-ou"
+      },
+      {
+        "s": "S'il y avait moins de bruit, nous [travaillerions] beaucoup mieux.",
+        "x": [
+          ["travaillerons", "这是简单将来时；从句是 si + 未完成过去时，主句要用条件式 -rions"],
+          ["travaillions", "这是未完成过去时，少了条件式词干的 r"],
+          ["travaillons", "这是直陈式现在时，不与非真实假设搭配"]
+        ],
+        "h": "travailler",
+        "z": "要是噪音小一点，我们会工作得好得多。",
+        "y": "nous 上简单将来时是 -rons，条件式现在时是 -rions → travaillerions。",
+        "g": "cond-vs-futur"
+      },
+      {
+        "k": "f",
+        "s": "Bonjour, je {voudrai} un croissant, s'il vous plaît.",
+        "r": ["voudrais"],
+        "z": "您好，我想要一个牛角面包，谢谢。",
+        "y": "je voudrai 是简单将来时，点单礼貌请求须用条件式 je voudrais（末尾有 -s）。",
+        "g": "cond-vs-futur"
+      },
+      {
+        "k": "f",
+        "s": "Si j'étais libre demain, je {passerais} te voir, mais mardi je passerai sûrement.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正",
+        "z": "如果我明天有空，我会过来看你，但周二我肯定会过去。",
+        "y": "前半句表假设用条件式 passerais（标准读 [ɛ]），后半句表确定安排用将来时 passerai（标准读 [e]）；两音在部分地区接近，书写靠 -s 区分，原句正确。",
+        "g": "cond-vs-futur"
+      },
+      {
+        "k": "f",
+        "s": "Demain, pour la réception, je {voudrai} voir la liste définitive avant dix heures.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正（说明明天真正发生的需求）",
+        "z": "明天为了接待会，我十点前会需要看到最终名单。",
+        "y": "这里说明的是明天真正将发生的需求，用简单将来时 je voudrai 成立（当下点单或礼貌请求才用条件式 je voudrais），原句正确。",
+        "g": "cond-vs-futur"
+      },
+      {
+        "k": "f",
+        "s": "Si on {va} au cinéma ce soir ?",
+        "r": ["allait"],
+        "h": "按规范书面语判断：划线部分对吗？有错就改正",
+        "z": "要不咱们今晚去看电影吧？",
+        "y": "规范书面语与考试要求 Si on … ? 提议句式用未完成过去时 allait（口语里也听得到现在时）。",
+        "g": "si-suggest"
+      },
+      {
+        "k": "f",
+        "s": "Et si tu {viendrais} avec nous samedi ?",
+        "r": ["venais"],
+        "z": "要不你周六跟我们一起去怎么样？",
+        "y": "用 Et si … ? 提建议时，条件式不合 si 从句的规范用法，要改用未完成过去时 venais。",
+        "g": "si-suggest"
+      },
+      {
+        "s": "Hier, Paul a annoncé qu'il [partirait] à Montréal le mois suivant.",
+        "x": [
+          ["partira", "主句是过去时 a annoncé，且时间词已转为 le mois suivant，从句须用过去将来时"],
+          ["partait", "未完成过去时表当时正在或持续，不能对应原话的简单将来时"],
+          ["est parti", "复合过去时表已经离开，与 le mois suivant 的将来视角矛盾"]
+        ],
+        "h": "partir（过去视角下的将来）",
+        "z": "昨天保罗宣布他下个月会去蒙特利尔。",
+        "y": "主句为过去时，从句表达当时看向之后的将来，用条件式现在时 partirait。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "k": "t",
+        "s": "L'an dernier, la mairie a promis qu'elle [rénoverait] la bibliothèque.",
+        "a": [],
+        "h": "rénover",
+        "z": "去年市政府承诺会翻修图书馆。",
+        "y": "过去主句 a promis que 后的将来动作转为条件式现在时 rénoverait。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "k": "f",
+        "s": "Il m'a dit la semaine dernière qu'il {viendra} le lendemain.",
+        "r": ["viendrait"],
+        "z": "他上周告诉我他第二天会来。",
+        "y": "主句是过去时且 le lendemain 指向过去视角下的次日，从句须用条件式现在时 viendrait。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "k": "x",
+        "q": "Claire m'a écrit : « Je finirai ce dossier vendredi. »",
+        "h": "改成间接引语：Claire m'a écrit qu'elle…",
+        "a": ["Claire m'a écrit qu'elle finirait ce dossier vendredi."],
+        "z": "克莱尔写信告诉我她周五会完成这份材料。",
+        "y": "主句为过去时，原话简单将来时 finirai 转为条件式现在时 finirait；此处不表假设，不需要 si。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "s": "Je pensais vraiment que tu [accepterais] leur proposition dès le lendemain.",
+        "x": [
+          ["accepteras", "主句是过去时 je pensais，且 dès le lendemain 属过去视角，不用简单将来时"],
+          ["acceptais", "未完成过去时不能表达从当时看向次日的将来"],
+          ["acceptes", "直陈式现在时与主句过去时 pensais 及 le lendemain 不匹配"]
+        ],
+        "h": "accepter",
+        "z": "我当时真以为你第二天就会接受他们的提议。",
+        "y": "je pensais que + 条件式现在时表达当时预想之后会发生的事 → accepterais。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "k": "f",
+        "s": "Il m'a confirmé hier matin qu'il {viendra} à notre réunion de demain.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正（事件在说话此刻仍属将来）",
+        "z": "他昨天上午向我确认他明天会来参加我们的会议。",
+        "y": "明天的会议在说话时仍属将来，从句既可用条件式 viendrait，也可保留简单将来时 viendra，原句正确。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "s": "Elle savait en mars qu'elle [aurait terminé] sa thèse avant la fin de l'année.",
+        "x": [
+          ["avait terminé", "愈过去时表示在三月之前就已完成，与年底期限前完成的将来视角不符"],
+          ["a terminé", "复合过去时不能从过去视角表现将来期限前的完成"],
+          ["terminait", "未完成过去时表持续进行，不能表现期限前已经完成"]
+        ],
+        "h": "terminer（从过去看在将来期限前已完成）",
+        "z": "她在三月就知道自己会在年底前写完论文。",
+        "y": "从过去视角看将来某一期限前已完成的动作，用条件式过去时 aurait terminé。",
+        "g": "cond-future-in-past"
+      },
+      {
+        "s": "On dirait qu'il [va] pleuvoir d'un moment à l'autre.",
+        "x": [
+          ["aille", "On dirait que 后面接直陈式，不接虚拟式"],
+          ["irait", "On dirait 本身已是条件式，que 从句接直陈式 va"],
+          ["allait", "这里说的是眼前的天气迹象，不用未完成过去时"]
+        ],
+        "h": "aller（On dirait que 接直陈式）",
+        "z": "看样子随时都要下雨了。",
+        "y": "固定表达 On dirait que 后面接直陈式 → il va pleuvoir。",
+        "g": "cond-on-dirait"
+      },
+      {
+        "k": "f",
+        "s": "Selon un quotidien local, la ligne de tramway {ouvrirait} dès septembre.",
+        "r": [],
+        "h": "辨认新闻中表未证实消息的条件式：划线部分对吗？有错就改正",
+        "z": "据一家当地日报报道，这条有轨电车线路可能从九月起开通。",
+        "y": "新闻报道尚未核实的消息时常用条件式现在时 ouvrirait 标示不担保，原句正确。",
+        "g": "cond-reading-uses"
+      },
+      {
+        "k": "f",
+        "s": "Dans notre jeu, tu {serais} le capitaine du navire et moi, le navigateur.",
+        "r": [],
+        "h": "辨认游戏设定中的条件式：划线部分对吗？有错就改正",
+        "z": "在我们的游戏里，你当船长，我当领航员。",
+        "y": "儿童游戏分配角色常用条件式现在时（Tu serais…）设定假想身份，原句正确。",
+        "g": "cond-reading-uses"
+      },
+      {
+        "s": "Personnellement, je [dirais] que cette exposition vaut vraiment le détour.",
+        "x": [
+          ["disais", "这是未完成过去时，指过去说的话，不是当下缓和发表看法"],
+          ["dirai", "这是简单将来时，不构成缓和断言的固定说法 je dirais que"],
+          ["dise", "这是虚拟式，不能单独用于陈述主句"]
+        ],
+        "h": "dire（缓和个人判断）",
+        "z": "就我个人而言，我觉得这场展览真的很值得一看。",
+        "y": "je dirais que… 用条件式缓和个人看法，使语气不过于武断。",
+        "g": "cond-reading-uses"
+      },
+      {
+        "s": "Ça te [dirait] d'aller voir ce documentaire ce soir ?",
+        "x": [
+          ["disait", "这是未完成过去时，不能用来对今晚发出邀约"],
+          ["dira", "这是简单将来时，不用于口语邀约固定句式 ça te dirait de"],
+          ["dise", "这是虚拟式，不能用于此疑问主句"]
+        ],
+        "h": "dire（口语轻松邀约）",
+        "z": "今晚去看那部纪录片，你觉得怎么样？",
+        "y": "口语用 ça te dirait de + 不定式 ? 轻松邀约对方。",
+        "g": "cond-reading-uses"
+      },
+      {
+        "k": "f",
+        "s": "Tu {pourrais} au moins ranger la table avant de partir !",
+        "r": [],
+        "h": "辨认口语表达责备的条件式：划线部分对吗？有错就改正",
+        "z": "你走之前好歹把桌子收拾一下吧！",
+        "y": "Tu pourrais au moins… ! 用条件式委婉或带抱怨地责备对方，原句正确。",
+        "g": "cond-reading-uses"
+      }
+    ]
+  }
+}

@@ -7,10 +7,21 @@
       "motto": "将来词干接未完词尾；条件 si 后不用条件式，Si on 提议用未完；-ai 将来，-ais 条件",
       "decide": [
         "句中是表示条件的 si（如果）引导从句吗？ → 表示条件的 si（如果）从句不用条件式（表「是否」的间接疑问 si 除外）：与现在不符或不太可能的假设用「si + 未完成过去时」，主句才用条件式；可能实现的将来条件用「si + 现在时」，主句用简单将来时",
-        "是用「Si on / Et si / Si tu … ?」提建议的问句吗？ → 动词用未完成过去时（Si on allait… ?），不用现在时或条件式",
+        "是用「Si on / Et si / Si tu … ?」提建议的问句吗？ → 规范的提议句式用未完成过去时（Si on allait… ?）；口语里也听得到现在时（Si on va… ?），条件式不合 si 从句的规范用法",
         "说的是确定的事实和计划，还是礼貌请求、愿望、建议、预计、客观可能，或由 sans / avec / à ta place 引出的假设？ → 确定的将来计划用简单将来时（je 词尾 -ai）；礼貌、愿望、建议、预计、推测与假设结果用条件式现在时（je 词尾 -ais）",
         "需要用建议、愿望或预计的常见句型吗？ → 建议用 tu devrais / pourrais + 不定式、tu ferais mieux de + 不定式、il vaudrait mieux + 不定式（指明主语时接 que + 虚拟式）；很想做用「条件式 + bien」；合理预计用 devoir 条件式，客观可能用 pouvoir 条件式",
         "确定用条件式现在时后，怎么变位？ → 取简单将来时词干（-re 去 e；不规则词干如 ser- / aur- / ir- / fer- / pourr- / voudr- / devr- / saur- / verr- / viendr- / vaudr- / enverr- / courr-），再加未完成过去时词尾（-ais、-ais、-ait、-ions、-iez、-aient）"
+      ],
+      "related": [
+        "cond-passe",
+        "cond-incertain",
+        "discours-indirect",
+        "modaux",
+        "pc-imparfait",
+        "plus-que-parfait",
+        "gerondif",
+        "hypothese-systeme",
+        "comparaison-nuances"
       ],
       "rules": [
         {
@@ -18,16 +29,16 @@
           "tier": "core",
           "group": "构成与核心变位",
           "h": "规则构成：将来时词干 + 未完成过去时词尾",
-          "text": "条件式现在时的构成非常整齐：取该动词的简单将来时词干，再加未完成过去时的六个人称词尾 -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}。规则第一组（-er）和第二组（-ir）直接保留完整不定式作词干，第三组 -re 动词先去掉词尾的 e 再加词尾（prendre → prendr-、répondre → répondr-）。",
+          "text": "条件式现在时的构成很整齐：取该动词的简单将来时词干，加未完成过去时的六个词尾 -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}。规则第一组（-er）和第二组（-ir）保留完整不定式作词干，第三组 -re 动词先去掉词尾的 e（prendre → prendr-、répondre → répondr-）。注意 nous / vous 词尾保留词干的 r，写成 -rions / -riez，区别于未完成过去时的 -ions / -iez。",
           "formula": [
             "将来时词干（-re 去 e）+ -{v:ais}、-{v:ais}、-{v:ait}、-{v:ions}、-{v:iez}、-{v:aient}",
-            "je parler{v:ai}（将来）→ je parler{v:ais}（条件）"
+            "je parler{v:ai}（将来）→ je parler{v:ais}（条件）；nous parlions（未完成）≠ nous parler{v:ions}（条件）"
           ],
           "ex": [
             [
               "Nous aimer{v:ions} visiter ce musée dimanche.",
               "我们很想周日参观这座博物馆。",
-              "aimer 词干 + nous 词尾 -ions"
+              "aimer 词干 + nous 词尾 -ions（-rions 区别于未完成过去时 aimions）"
             ],
             [
               "À ce tarif, je choisir{v:ais} plutôt le train de nuit.",
@@ -38,6 +49,11 @@
               "Sans ces bouchons, ils prendr{v:aient} la route dès sept heures.",
               "要是不堵车，他们七点就会动身上路。",
               "-re 动词 prendre 去 e 得 prendr- + -aient"
+            ],
+            [
+              "Nous prend{v:rions} le train de nuit.",
+              "我们会坐夜车。",
+              "prendre 去 e 得 prendr-，不能留 e"
             ]
           ]
         },
@@ -46,7 +62,7 @@
           "tier": "core",
           "group": "构成与核心变位",
           "h": "高频不规则词干（同简单将来时）",
-          "text": "条件式现在时的不规则词干与简单将来时完全相同，记住词干后照样接统一的未完成过去时词尾。最常用的高频动词包括 être（ser-）、avoir（aur-）、aller（ir-）、faire（fer-）、pouvoir（pourr-）、vouloir（voudr-）、devoir（devr-）、savoir（saur-）、venir / tenir（viendr- / tiendr-）、voir（verr-）、envoyer（enverr-）、recevoir（recevr-）、courir（courr-）、mourir（mourr-）、valoir（vaudr-），以及无人称动词 falloir（faudr-）和 pleuvoir（pleuvr-）。",
+          "text": "条件式现在时的不规则词干与简单将来时相同：常用 être（ser-）、avoir（aur-）、aller（ir-）、faire（fer-）；情态 pouvoir（pourr-）、vouloir（voudr-）、devoir（devr-）、savoir（saur-）；移动与感知 venir/tenir（viendr-/tiendr-）、voir（verr-）、envoyer（enverr-）、recevoir（recevr-）；双 r：courir/mourir（courr-/mourr-）；valoir（vaudr-）及无人称 il faudrait/vaudrait/pleuvrait。注意 serais（être）与 saurais（savoir）不要混淆。",
           "formula": [
             "不规则将来时词干 + -{v:ais} / -{v:ais} / -{v:ait} / -{v:ions} / -{v:iez} / -{v:aient}"
           ],
@@ -65,6 +81,21 @@
               "Sans votre aide, il {v:faudrait} tout recommencer.",
               "要是没有您的帮助，一切都得重来。",
               "无人称动词 falloir → 词干 faudr- + -ait"
+            ],
+            [
+              "J'{v:irais} volontiers avec vous si j'étais libre.",
+              "如果我有空，我会很乐意和你们一起去。",
+              "aller 不规则词干 ir- + -ais"
+            ],
+            [
+              "Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure.",
+              "我会很乐意来，但我不知道几点能到。",
+              "区分 serais（être）与 saurais（savoir）"
+            ],
+            [
+              "À ce rythme, elle {v:courrait} vite le risque de s'épuiser.",
+              "按这个节奏，她很快就会有累垮的风险。",
+              "courir 双写 r：courr- + -ait"
             ]
           ]
         },
@@ -73,10 +104,10 @@
           "tier": "core",
           "group": "核心用法",
           "h": "礼貌请求与委婉愿望",
-          "text": "把 vouloir、pouvoir、aimer、préférer、avoir 放进条件式现在时，可以让请求、询问和愿望听起来更客气委婉，避免直陈式 Je veux…、Pouvez-vous… ? 或 Avez-vous… ? 显得生硬。日常点餐、预约、求助与正式书信里都非常常用。",
+          "text": "把 vouloir、pouvoir、avoir 放进条件式（je {v:voudrais}、{v:pourriez}-vous、{v:auriez}-vous），可礼貌提出请求；请求时用 je voudrais 比直陈式 je veux 更自然（后者合语法但语气较直接）。表达委婉愿望用 j'{v:aimerais} / je {v:préférerais} 直接接不定式（不加 de）；主语不同时用 j'aimerais {k:que} + 虚拟式。客气说明需要常用 il me {v:faudrait}、j'{v:aurais} besoin de。",
           "formula": [
-            "Je {v:voudrais} / J'{v:aimerais} / Je {v:préférerais} + 名词或不定式",
-            "{v:Pourriez}-vous / {v:Auriez}-vous … ?"
+            "Je {v:voudrais} / J'{v:aimerais} / Je {v:préférerais} + 名词或不定式（主语不同：j'aimerais {k:que} + 虚拟式）",
+            "{v:Pourriez}-vous / {v:Auriez}-vous … ? · il me {v:faudrait} / j'{v:aurais} besoin de"
           ],
           "ex": [
             [
@@ -93,6 +124,21 @@
               "{v:Auriez}-vous l'amabilité de relire ce texte ?",
               "能劳驾您审阅一下这段文字吗？",
               "avoir 条件式用于正式礼貌请求"
+            ],
+            [
+              "J'{v:aimerais} visiter ce musée et je {v:préférerais} partir tôt.",
+              "我很想参观这座博物馆，而且我更倾向早点出发。",
+              "j'aimerais / je préférerais 直接接不定式"
+            ],
+            [
+              "J'{v:aimerais} {k:que} tu {v:viennes} avec nous samedi.",
+              "我希望你周六和我们一起来。",
+              "主从句主语不同：j'aimerais que + 虚拟式"
+            ],
+            [
+              "Il me {v:faudrait} un justificatif, et j'{v:aurais} besoin d'une copie.",
+              "我需要一份证明，还需要一份复印件。",
+              "il me faudrait、j'aurais besoin de 客气表达需要"
             ]
           ]
         },
@@ -101,9 +147,9 @@
           "tier": "core",
           "group": "核心用法",
           "h": "si + 未完成过去时 → 主句条件式现在时",
-          "text": "设想与现在事实相反，或眼下不太可能实现的情况时，条件从句用「{k:si} + 未完成过去时」，主句用条件式现在时（无论 si 从句在前还是在后都一样）。注意：表示「如果」的条件连词 si 后面不用条件式；但若 si 引导间接疑问句、意思是「是否」（如 Je me demandais s'il viendrait），后面可以用条件式（口径与「简单将来时」一致）。",
+          "text": "设想与现在事实相反或不太可能的情况时，用「{k:si} / {k:même si} + 未完成过去时」，主句用条件式现在时（主句也可放在 si 从句之前）。si 在 il / ils 前须省音写成 s'il / s'ils。条件 si（「如果」）与间接疑问 si（「是否」，后可用条件式）按意思区分。可能实现的条件用 si + 现在时 → 将来时；过去反事实改用 si + 愈过去时 → 条件式过去时。",
           "formula": [
-            "{k:Si} + 未完成过去时 , 主句条件式现在时",
+            "{k:Si} / {k:Même si} + 未完成过去时 , 主句条件式现在时（前后可互换）",
             "条件 {k:si}（如果）后不用条件式；间接疑问 {k:si}（是否）可以"
           ],
           "ex": [
@@ -115,12 +161,80 @@
             [
               "Nous {v:irions} habiter à la campagne {k:si} le télétravail {v:était} possible toute la semaine.",
               "如果全周都能远程办公，我们就会搬到乡下去住。",
-              "si 从句放在后面，同样用未完成过去时 était"
+              "条件式主句放在 si 从句之前，从句同样用未完成过去时"
             ],
             [
               "Je me demandais {k:s'}il {v:accepterait} cette proposition.",
               "我当时在想他是否会接受这个提议。",
               "此处 si 表「是否」（间接疑问），可以用条件式"
+            ],
+            [
+              "{k:S'il} faisait beau, nous {v:irions} à la plage.",
+              "如果天气好，我们就去海边。",
+              "si 在 il 前省音为 s'il"
+            ],
+            [
+              "{k:Même si} le trajet {v:durait} trois heures, j'{v:irais} te voir.",
+              "就算路程要花三个小时，我也会去看你。",
+              "même si + 未完成过去时 → 条件式"
+            ],
+            [
+              "{k:Si} le train a du retard, nous {v:prendrons} le bus.",
+              "如果火车晚点，我们就坐公交车。",
+              "可能实现的条件：si + 现在时 → 简单将来时"
+            ],
+            [
+              "{k:Si} tu m'{v:avais} prévenu hier, je {v:serais venu} plus tôt.",
+              "要是你昨天提前告诉我，我就会早点来了。",
+              "过去反事实假设：si + 愈过去时 → 条件式过去时"
+            ]
+          ]
+        },
+        {
+          "id": "cond-stem-ortho",
+          "tier": "advanced",
+          "group": "词干拼写",
+          "h": "特殊词干拼写（同简单将来时）",
+          "text": "条件式完全继承简单将来时的拼写词干：-ier 动词保留不发音的 e（j'{v:étudierais}）；appeler / jeter 双写辅音，acheter / lever 加 è；-oyer / -uyer 变 i（nettoierions）；cueillir / accueillir 类用 -er-（accueillerais）。-ayer 两写均可（paierais / payerais），préférerais / préfèrerais 等 1990 拼写也两写并存，读到能认即可。",
+          "formula": [
+            "-ier 保留哑音 e：étudi{v:erais} · cueillir 类用 -er-：accueill{v:eraient}",
+            "appeler / jeter 双写；acheter / lever 加 è；-oyer / -uyer 变 i"
+          ],
+          "ex": [
+            [
+              "Si j'avais un an devant moi, j'{v:étudierais} la gravure à Rome.",
+              "如果我有一年时间，我就会去罗马学版画。",
+              "-ier 动词保留不发音的 e：étudierais"
+            ],
+            [
+              "Avec une salle plus vaste, ils {v:accueilleraient} deux fois plus de lecteurs.",
+              "如果房间更宽敞，他们就能接待两倍的读者。",
+              "accueillir 词干为 accueiller-，不保留 i"
+            ],
+            [
+              "À ce prix-là, j'{v:achèterais} plutôt un vélo d'occasion.",
+              "按那个价钱，我宁愿买辆二手自行车。",
+              "acheter 词干变 è：achèter- + -ais"
+            ],
+            [
+              "À ta place, j'appe{v:llerais} le médecin dès ce matin.",
+              "换作我是你，我今天一早就给医生打电话。",
+              "appeler 词干双写 l：appeller-"
+            ],
+            [
+              "Si nous changions d'adresse, nous netto{v:ierions} tout l'appartement.",
+              "如果我们搬家，我们会把整套公寓打扫干净。",
+              "-oyer 动词 y 变 i：nettoier-"
+            ],
+            [
+              "À ce prix, je {v:paierais} (ou {v:payerais}) en deux fois.",
+              "按这个价钱，我会分两次付。",
+              "-ayer 动词两写均可，读到能认"
+            ],
+            [
+              "Je {v:préférerais} (ou {v:préfèrerais}) partir demain matin.",
+              "我更愿意明天早上出发。",
+              "传统拼写与 1990 拼写两写并存，读到能认"
             ]
           ]
         },
@@ -129,11 +243,11 @@
           "tier": "advanced",
           "group": "建议、预计与假设扩展",
           "h": "提建议、合理预计与客观可能",
-          "text": "条件式现在时常用来温和提建议，或根据现有线索作合理预计与可能性推测。提建议常用 tu {v:devrais} / {v:pourrais} + 不定式、tu {v:ferais} mieux de + 不定式，以及无人称的 il {v:vaudrait} mieux + 不定式（直接接不定式，不加 de；指明由谁来做时接 {k:que} + 虚拟式）。此外，devoir 条件式（{v:devrait}）表示按理会发生的合理预计，pouvoir 条件式（{v:pourrait}）表示某种客观可能性。",
+          "text": "温和提建议用 tu {v:devrais} / {v:pourrais} + 不定式（对比表义务的 tu dois）、tu {v:ferais} mieux de + 不定式、il {v:vaudrait} mieux + 不定式（不加 de；指明由谁来做时接 {k:que} + 虚拟式）。缓和表达必要用 il {v:faudrait} + 不定式，指明谁来做则用 il faudrait {k:que} + 虚拟式。此外，{v:devrait} 表合理预计，{v:pourrait} 表客观可能。",
           "formula": [
             "建议：tu {v:devrais} / {v:pourrais} + 不定式 · tu {v:ferais} mieux {p:de} + 不定式",
-            "建议：il {v:vaudrait} mieux + 不定式（不加 de）· il {v:vaudrait} mieux {k:que} + 虚拟式",
-            "预计与可能：{v:devrait}（预计应该会）· {v:pourrait}（可能会）"
+            "建议与必要：il {v:vaudrait} mieux / il {v:faudrait} + 不定式（或 + {k:que} + 虚拟式）",
+            "预计与可能：{v:devrait}（合理预计）· {v:pourrait}（客观可能）"
           ],
           "ex": [
             [
@@ -150,6 +264,31 @@
               "Cette mesure {v:pourrait} réduire les dépenses publiques dès l'an prochain.",
               "这项措施明年起可能会降低公共开支。",
               "pouvoir 条件式 pourrait 表示客观可能性"
+            ],
+            [
+              "Tu {v:devrais} consulter un médecin ; il {v:faudrait} aussi te reposer.",
+              "你应该去看看医生；最好也休息一下。",
+              "tu devrais 温和建议，il faudrait 缓和表达必要"
+            ],
+            [
+              "Il {v:vaudrait} mieux {k:que} tu {v:fasses} une pause.",
+              "你最好休息一下。",
+              "il vaudrait mieux que + 虚拟式"
+            ],
+            [
+              "Il {v:faudrait} {k:que} nous {v:finissions} ce dossier ce soir.",
+              "我们今晚最好把这份材料做完。",
+              "il faudrait que + 虚拟式，指明由谁来做"
+            ],
+            [
+              "Tu {v:dois} signer aujourd'hui, mais tu {v:devrais} relire le contrat d'abord.",
+              "你今天必须签字，但最好先重读一遍合同。",
+              "tu dois（义务）对比 tu devrais（建议）"
+            ],
+            [
+              "La route est verglacée : il {v:vaudrait mieux} reporter notre départ.",
+              "路面结冰了：最好推迟我们的出发时间。",
+              "il vaudrait mieux 直接接不定式，不加 de"
             ]
           ]
         },
@@ -180,7 +319,7 @@
           "tier": "advanced",
           "group": "建议、预计与假设扩展",
           "h": "不用 si 的假设：à ta place、sans、avec",
-          "text": "并非只有 si 从句才能引出假设。法语常用短语 {p:à} ta / votre place（换作我是你 / 您）、{p:sans} + 名词 / 代词（要是没有……）或 {p:avec} + 名词（要是有……）替代条件从句，主句依然用条件式现在时表达相应的结果。",
+          "text": "并非只有 si 从句才能引出假设。法语常用短语 {p:à} ta / votre place（换作我是你 / 您）、{p:sans} + 名词 / 代词（要是没有……）或 {p:avec} + 名词（要是有……）替代条件从句，主句仍用条件式现在时。此外，句首副动词（en + 现在分词）也可作隐含条件，读到能认即可。",
           "formula": [
             "{p:À} ta place / {p:Sans} + 名词或代词 / {p:Avec} + 名词 , 主句条件式现在时"
           ],
@@ -199,6 +338,38 @@
               "{p:Avec} un peu plus de recul, tu {v:verrais} la situation autrement.",
               "只要稍微退一步看，你就会换个角度看待这件事。",
               "avec + 名词引出假设条件"
+            ],
+            [
+              "{k:En} partant plus tôt, nous {v:arriverions} avant la pluie.",
+              "要是早点出发，我们就能在雨前赶到。",
+              "副动词作隐含条件，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "cond-au-cas-ou",
+          "tier": "advanced",
+          "group": "建议、预计与假设扩展",
+          "h": "au cas où + 条件式：「万一……」",
+          "text": "连词短语 {k:au cas où}（书面也见 dans le cas où）表示「万一……、以防……」。与不接条件式的条件 si 相反，规范书面语与考试要求 {k:au cas où} 后接条件式；主句可用现在时、命令式、将来时或条件式。口语里也听得到 au cas où 后接直陈式，读到能认即可。",
+          "formula": [
+            "{k:au cas où} + 条件式现在时（「万一……、以防……」，与条件 si 相反）"
+          ],
+          "ex": [
+            [
+              "Prends un parapluie {k:au cas où} il {v:pleuvrait} cet après-midi.",
+              "带把伞吧，万一下午下雨呢。",
+              "au cas où 后接条件式 pleuvrait"
+            ],
+            [
+              "{k:Au cas où} vous {v:auriez} besoin d'aide, voici mon numéro direct.",
+              "万一您需要帮忙，这是我的直拨电话。",
+              "au cas où + avoir 条件式 auriez"
+            ],
+            [
+              "Prends ton manteau {k:au cas où} il {v:ferait} froid.",
+              "带上外套吧，万一天冷呢。",
+              "规范书面语用条件式 ferait"
             ]
           ]
         },
@@ -207,7 +378,7 @@
           "tier": "advanced",
           "group": "易混区分",
           "h": "条件式 -rais 与简单将来时 -rai",
-          "text": "第一人称单数 je 上，简单将来时以 -{v:ai} 结尾，条件式现在时以 -{v:ais} 结尾（nous 上则是 -{v:ons} 对比 -{v:ions}）。标准法语多把 -ai 读作闭音 [e]、-ais 读作开音 [ɛ]，但在不少地区的日常口语里两者读音接近甚至合流，因此听写和阅读都要结合语境与词尾 -s 判断：确定安排、si + 现在时与 dès que 计划用简单将来时，礼貌请求、愿望与假设用条件式（与「简单将来时」一致）。",
+          "text": "je 上简单将来时以 -{v:ai} 结尾，条件式以 -{v:ais} 结尾；nous 上则是 -{v:ons} 对比 -{v:ions}。标准法语多把 -ai 读作 [e]、-ais 读作 [ɛ]，部分地区口语接近或合流，读到能认词尾 -s 差别。确定安排用简单将来时；点单或提出当下礼貌请求时用条件式 je voudrais 更自然（将来时 je voudrai 用于真正发生在将来的需求）。",
           "formula": [
             "确定计划 / {k:si} + 现在时 → 简单将来时（je -{v:ai}，nous -{v:ons}）",
             "委婉礼貌 / 假设结果 → 条件式现在时（je -{v:ais}，nous -{v:ions}）"
@@ -222,6 +393,16 @@
               "Si j'avais une voiture, je {v:passerais} te chercher à la gare.",
               "要是我有车，我就会去火车站接你。",
               "假设结果 → 条件式现在时 passerais（带 -s）"
+            ],
+            [
+              "Nous partir{v:ons} demain matin, mais nous partir{v:ions} volontiers plus tôt.",
+              "我们明天早上出发，但我们很乐意更早动身。",
+              "对比 nous -rons（将来）与 nous -rions（条件）"
+            ],
+            [
+              "Bonjour, je {v:voudrais} un croissant, s'il vous plaît.",
+              "您好，我想要一个牛角面包，谢谢。",
+              "点单礼貌请求用条件式 je voudrais"
             ]
           ]
         },
@@ -230,7 +411,7 @@
           "tier": "advanced",
           "group": "易混区分",
           "h": "Si on / Et si + 未完成过去时 ? 提建议",
-          "text": "日常口语里常用疑问句「{k:Si} on + 未完成过去时 ?」或「{k:Et si} + 主语 + 未完成过去时 ?」来轻松委婉地提建议（「要不咱们……怎么样？」）。这类句子虽然带有商量和假设意味，但动词遵循 si 从句的规律，只用未完成过去时，不用现在时或条件式（与「未完成过去时」「复合过去时和未完成过去时怎么搭配」口径一致）。",
+          "text": "常用疑问句「{k:Si} on + 未完成过去时 ?」或「{k:Et si} + 主语 + 未完成过去时 ?」来轻松委婉地提建议（「要不咱们……怎么样？」）。规范的提议句式用未完成过去时；口语里也听得到现在时（Si on va… ?）；条件式不合 si 从句的规范用法（与「未完成过去时」「复合过去时和未完成过去时怎么搭配」口径一致）。",
           "formula": [
             "{k:Si} on / {k:Et si} + 主语 + 未完成过去时 … ?"
           ],
@@ -244,6 +425,11 @@
               "{k:Et si} tu {v:venais} avec nous à l'exposition ce week-end ?",
               "要不你这周末跟我们一起去看展览怎么样？",
               "et si tu + 未完成过去时 venais 提议邀请"
+            ],
+            [
+              "{k:Si} on {v:allait} au cinéma ce soir ?",
+              "要不咱们今晚去看电影怎么样？",
+              "规范提议句式用未完成过去时 allait"
             ]
           ]
         },
@@ -252,7 +438,7 @@
           "tier": "advanced",
           "group": "过去中的将来",
           "h": "过去视角下的将来（间接引语）",
-          "text": "当主句动词是过去时（如 il a dit que、elle m'a promis que、je pensais que），从句里表达相对于那个过去时刻「当时将要发生」的动作，要用条件式现在时（即过去将来时）。这种用法本身不表示假设，也不需要 si，只是把原话里的简单将来时放进过去视角（详见「间接引语」）。",
+          "text": "主句动词为过去时（il a dit que、elle m'a promis que、je pensais / je savais que），从句表达相对于那个过去时刻「当时将要发生」的动作，用条件式现在时。这种条件式不表假设，不需要 si。若事件在说话时仍属将来，从句也可保留简单将来时；从过去看将来已完成则用条件式过去时，均读到能认即可。",
           "formula": [
             "主句过去时 + {k:que} + 条件式现在时（对应原话的简单将来时）"
           ],
@@ -266,65 +452,30 @@
               "La directrice a annoncé que le nouveau service {v:ouvrirait} en octobre.",
               "主任宣布新部门将在十月开放。",
               "从过去时刻看向之后的将来，无假设含义"
-            ]
-          ]
-        },
-        {
-          "id": "cond-stem-ortho",
-          "tier": "detail",
-          "group": "拼写与拓展表达",
-          "h": "特殊词干拼写：-ier、cueillir 与 -yer / -eler / -eter",
-          "text": "几类规则或半规则动词的将来时词干有拼写细节，条件式现在时完全继承这些词干：以 -ier 结尾的动词在词干里保留不发音的 e（étudier → j'{v:étudierais}、oublier → j'oublierais）；cueillir / accueillir 类改以 -er- 作词干（accueillir → ils {v:accueilleraient}）；-yer（-oyer / -uyer 变 i，-ayer 两种均可）及 -eler / -eter（appeler / jeter 双写辅音，acheter 等加 è）均遵循简单将来时词干规律。",
-          "formula": [
-            "-ier 保留哑音 e：étudi{v:erais} · cueillir 类用 -er-：accueill{v:eraient}",
-            "-yer / -eler / -eter 同简单将来时词干 + 条件式词尾"
-          ],
-          "ex": [
-            [
-              "Si j'avais un an devant moi, j'{v:étudierais} la gravure à Rome.",
-              "如果我有一年时间，我就会去罗马学版画。",
-              "-ier 动词保留不发音的 e：étudierais"
             ],
             [
-              "Avec une salle plus vaste, ils {v:accueilleraient} deux fois plus de lecteurs.",
-              "如果房间更宽敞，他们就能接待两倍的读者。",
-              "accueillir 词干为 accueiller-，不保留 i"
+              "Je pensais qu'elle {v:arriverait} avant midi.",
+              "我当时以为她会在中午前到。",
+              "je pensais que + 条件式现在时"
             ],
             [
-              "À ce prix-là, j'{v:achèterais} plutôt un vélo d'occasion.",
-              "按那个价钱，我宁愿买辆二手自行车。",
-              "acheter 词干变 è：achèter- + -ais"
-            ]
-          ]
-        },
-        {
-          "id": "cond-au-cas-ou",
-          "tier": "detail",
-          "group": "拼写与拓展表达",
-          "h": "au cas où + 条件式：「万一……」",
-          "text": "连词短语 {k:au cas où}（以及书面语 dans le cas où）表示「万一……、以防……」，与条件 si 相反，它后面按规范接条件式（表示对现在或将来的防备时用条件式现在时），主句可根据需要用现在时、命令式、将来时或条件式（完整假设体系详见「条件与假设全体系」）。",
-          "formula": [
-            "{k:au cas où} + 条件式现在时（「万一……、以防……」）"
-          ],
-          "ex": [
-            [
-              "Prends un parapluie {k:au cas où} il {v:pleuvrait} cet après-midi.",
-              "带把伞吧，万一下午下雨呢。",
-              "au cas où 后接条件式 pleuvrait"
+              "Il m'a dit hier qu'il {v:viendra} demain.",
+              "他昨天告诉我他明天会来。",
+              "说话时仍属将来，保留简单将来时也合法，读到能认"
             ],
             [
-              "{k:Au cas où} vous {v:auriez} besoin d'aide, voici mon numéro direct.",
-              "万一您需要帮忙，这是我的直拨电话。",
-              "au cas où + avoir 条件式 auriez"
+              "Elle pensait qu'elle {v:aurait fini} son rapport avant vendredi.",
+              "她当时以为自己会在周五前写完报告。",
+              "从过去看将来某时已完成用条件式过去时，读到能认"
             ]
           ]
         },
         {
           "id": "cond-on-dirait",
           "tier": "detail",
-          "group": "拼写与拓展表达",
+          "group": "拓展表达",
           "h": "固定表达 On dirait：「看起来像……」",
-          "text": "dire 的条件式第三人称单数常构成固定表达 {k:On dirait} + 名词，或 {k:On dirait que} + 直陈式，意思是「看起来像……、简直像……、好像……」，用于形象比喻或凭眼前迹象作直觉判断。",
+          "text": "dire 的条件式第三人称单数常构成固定表达 {k:On dirait} + 名词，或 {k:On dirait que} + 直陈式，意思是「看起来像……、简直像……、好像……」，用于形象比喻或凭眼前迹象作直觉判断，读到能认即可。",
           "formula": [
             "{k:On dirait} + 名词 / {k:On dirait que} + 直陈式（「看起来像……、好像……」）"
           ],
@@ -338,6 +489,44 @@
               "{k:On dirait qu'}il va neiger avant la tombée de la nuit.",
               "看样子天黑前好像要下雪。",
               "On dirait que 后接直陈式"
+            ]
+          ]
+        },
+        {
+          "id": "cond-reading-uses",
+          "tier": "detail",
+          "group": "拓展表达",
+          "h": "拓展用法：传闻、游戏设定、邀约与责备",
+          "text": "条件式现在时还有几类拓展用法，读到能认即可：用于报道未经证实的消息（详见「条件式表示未经证实的消息」）；儿童游戏分配角色（Tu serais le roi…）；用 je dirais que… 缓和断言；口语用 ça te dirait de + 不定式 ? 发出轻松邀约；用 Tu pourrais au moins… ! 表达责备或不满。",
+          "formula": [
+            "传闻：Le projet {v:serait} reporté · 游戏：Tu {v:serais} le roi…",
+            "缓和：Je {v:dirais} que… · 邀约：Ça te {v:dirait} de + 不定式 ? · 责备：Tu {v:pourrais} au moins… !"
+          ],
+          "ex": [
+            [
+              "Selon la presse, le festival {v:changerait} de lieu l'an prochain.",
+              "据媒体报道，这个艺术节明年可能更换场地。",
+              "新闻报道未证实消息"
+            ],
+            [
+              "On joue ? Tu {v:serais} le roi et moi, je {v:serais} le chevalier.",
+              "咱们玩游戏吧？你当国王，我当骑士。",
+              "游戏设定角色用条件式"
+            ],
+            [
+              "Je {v:dirais} que ce film mérite d'être vu une seconde fois.",
+              "我觉得这部电影值得再看一遍。",
+              "je dirais que… 缓和个人判断"
+            ],
+            [
+              "Ça te {v:dirait} {p:de} venir dîner chez nous samedi ?",
+              "你周六想来我们家吃晚饭吗？",
+              "ça te dirait de + 不定式 ? 轻松邀约"
+            ],
+            [
+              "Tu {v:pourrais} au moins prévenir quand tu rentres tard !",
+              "你晚回来的时候好歹提前说一声吧！",
+              "Tu pourrais au moins… ! 表达责备"
             ]
           ]
         }
@@ -562,7 +751,7 @@
         {
           "wrong": "Si on va au cinéma ce soir ?",
           "right": "{k:Si} on {v:allait} au cinéma ce soir ?",
-          "why": "按直觉套用现在时提议，但用 Si on / Et si … ? 提建议时，动词要用未完成过去时，不用现在时或条件式。",
+          "why": "按直觉套用现在时提议。规范书面语与考试要求用未完成过去时（Si on allait… ?），口语里也听得到现在时；条件式不合 si 从句的规范用法。",
           "tag": "si-suggest"
         },
         {
@@ -570,6 +759,48 @@
           "right": "Il m'a dit la semaine dernière qu'il {v:viendrait} le lendemain.",
           "why": "转述过去的话时照搬了原话的简单将来时 viendra。主句已是过去参照点（m'a dit la semaine dernière），从句里相对于当时的将来要用条件式现在时 viendrait。",
           "tag": "cond-future-in-past"
+        },
+        {
+          "wrong": "Nous prenderions le train de nuit.",
+          "right": "Nous prend{v:rions} le train de nuit.",
+          "why": "保留了 -re 动词不定式末尾的 e。第三组 -re 动词构成将来时和条件式词干时要先去 e（prendre → prendr-），再加 -ions 得 prendrions。",
+          "tag": "cond-regular"
+        },
+        {
+          "wrong": "J'allerais volontiers avec vous.",
+          "right": "J'{v:irais} volontiers avec vous.",
+          "why": "把 aller 当作规则 -er 动词直接保留不定式作词干。aller 的条件式词干同简单将来时，是不规则的 ir-，je 加 -ais 得 irais。",
+          "tag": "cond-irreg-stems"
+        },
+        {
+          "wrong": "J'aimerais de visiter ce musée.",
+          "right": "J'{v:aimerais} visiter ce musée.",
+          "why": "套用其他动词带介词 de 的结构。aimer 的条件式 j'aimerais 直接接不定式，中间不加 de；主语不同时才改用 j'aimerais que + 虚拟式。",
+          "tag": "cond-polite-wish"
+        },
+        {
+          "wrong": "Si il faisait beau, nous irions à la plage.",
+          "right": "{k:S'il} faisait beau, nous irions à la plage.",
+          "why": "忽略了 si 的省音规则。连词 si 在代词 il、ils 前须省音合并写成 s'il、s'ils（在 elle、on 前不省音）。",
+          "tag": "si-hypothese"
+        },
+        {
+          "wrong": "Et si tu viendrais avec nous samedi ?",
+          "right": "{k:Et si} tu {v:venais} avec nous samedi ?",
+          "why": "因提议带假设意味而在 Et si 后用了条件式。条件式不合 si 从句的规范用法，规范的提议句式用未完成过去时（Et si tu venais… ?）。",
+          "tag": "si-suggest"
+        },
+        {
+          "wrong": "J'étudirais la médecine si j'avais de meilleures notes.",
+          "right": "J'étudi{v:erais} la médecine si j'avais de meilleures notes.",
+          "why": "按读音漏写了不发音的 e。以 -ier 结尾的第一组动词在将来时与条件式词干里保留完整的 -ier-，须写出哑音 e：étudierais。",
+          "tag": "cond-stem-ortho"
+        },
+        {
+          "wrong": "Prends ton manteau au cas où il fera froid.",
+          "right": "Prends ton manteau {k:au cas où} il {v:ferait} froid.",
+          "why": "把 au cas où 当作普通将来时间从句接了将来时。规范书面语与考试要求 au cas où 后接条件式（ferait），口语里也听得到接直陈式。",
+          "tag": "cond-au-cas-ou"
         }
       ],
       "pairs": [
@@ -628,11 +859,11 @@
         { "match": "La route est verglacée : il vaudrait mieux de reporter notre départ à demain.", "g": "cond-advice-expect" },
         { "match": "Avec un peu plus de recul, tu verrais la situation autrement.", "g": "cond-without-si" },
         { "match": "Je te conseille d'appeler la banque dès ce matin.", "g": "cond-advice-expect" },
-        { "match": "Si nous avions une voiture plus grande, nous emporterions tout le matériel.", "g": "si-no-cond" },
-        { "match": "Je changerais volontiers de quartier si les loyers étaient moins élevés dans le centre.", "g": "si-no-cond" },
-        { "match": "Si elle savait parler japonais, elle enverrait aussitôt sa candidature à Tokyo.", "g": "si-no-cond" },
+        { "match": "Si nous avions une voiture plus grande, nous emporterions tout le matériel.", "g": "si-no-cond", "e": { "aurions": "这是条件式；条件从句的 si 后面不用条件式，要改用未完成过去时" } },
+        { "match": "Je changerais volontiers de quartier si les loyers étaient moins élevés dans le centre.", "g": "si-no-cond", "e": { "seraient": "这是条件式；即使 si 从句放在句末，条件 si 后面也不用条件式" } },
+        { "match": "Si elle savait parler japonais, elle enverrait aussitôt sa candidature à Tokyo.", "g": "si-no-cond", "e": { "saurait": "这是条件式；条件 si 后面不用条件式，要改用未完成过去时 savait" } },
         { "match": "Nous partirions dès demain si nous pouvions poser deux jours de congé.", "g": "si-no-cond" },
-        { "match": "Si tu pourrais dormir huit heures par nuit, tu te sentirais beaucoup moins fatigué.", "g": "si-no-cond" },
+        { "match": "Si tu pourrais dormir huit heures par nuit, tu te sentirais beaucoup moins fatigué.", "g": "si-no-cond", "y": "条件从句 si 后面不用条件式，要改用未完成过去时：pourrais → pouvais" },
         { "match": "Cette application serait beaucoup plus pratique s'il y aurait un mode hors ligne.", "g": "si-no-cond" },
         { "match": "S'il fallait recommencer toute l'expérience, l'équipe manquerait de temps.", "g": "si-no-cond" },
         { "match": "À votre place, je ne signerais pas ce contrat sans l'avis d'un avocat.", "g": "cond-vs-futur" },
@@ -642,11 +873,11 @@
         { "match": "Je voudrai bien t'accompagner au concert ce soir, mais je dois finir ce dossier.", "g": "cond-vs-futur" },
         { "match": "L'année prochaine, dès que j'aurai mon permis, j'achèterais une petite voiture d'occasion.", "g": "cond-vs-futur" },
         { "match": "Si ce poste était basé à Bordeaux, je serais ravi de rejoindre votre équipe.", "g": "cond-vs-futur" },
-        { "match": "Il fait enfin beau ce dimanche : si on prenait nos vélos pour longer le canal ?", "g": "si-suggest" },
-        { "match": "On n'a pas envie de cuisiner ce soir : et si on se faisait livrer des sushis ?", "g": "si-suggest" },
-        { "match": "Tu n'as rien de prévu vendredi ? Et si tu venais dîner à la maison ?", "g": "si-suggest" },
+        { "match": "Il fait enfin beau ce dimanche : si on prenait nos vélos pour longer le canal ?", "g": "si-suggest", "e": { "prendrait": "这是条件式；规范的提议句式用未完成过去时，条件式不合 si 从句的规范用法" } },
+        { "match": "On n'a pas envie de cuisiner ce soir : et si on se faisait livrer des sushis ?", "g": "si-suggest", "e": { "ferait": "这是条件式；规范的提议句式用未完成过去时，条件式不合 si 从句的规范用法" } },
+        { "match": "Tu n'as rien de prévu vendredi ? Et si tu venais dîner à la maison ?", "g": "si-suggest", "e": { "viendrais": "这是条件式；规范的提议句式用未完成过去时，条件式不合 si 从句的规范用法" } },
         { "match": "On tourne en rond depuis vingt minutes : et si on demandait notre chemin à quelqu'un ?", "g": "si-suggest" },
-        { "match": "Il reste encore du temps avant le train : si on prendrait un café en face de la gare ?", "g": "si-suggest" },
+        { "match": "Il reste encore du temps avant le train : si on prendrait un café en face de la gare ?", "g": "si-suggest", "y": "规范的提议句式用未完成过去时（口语里也听得到现在时），条件式不合 si 从句的规范用法：prendrait → prenait" },
         { "match": "La météo annonce de la pluie pour demain : et si on partait plutôt ce soir ?", "g": "si-suggest" },
         { "match": "Allons voir le dernier film de ce réalisateur ce soir.", "g": "si-suggest" },
         { "match": "Si tu avais plus de temps, tu ferais du sport.", "g": "si-hypothese" },
@@ -678,7 +909,60 @@
         { "match": "Si nous avions plus de temps, nous ferions du sport.", "g": "si-hypothese" },
         { "match": "Si nous avions plus de temps, nous apprendrions le piano.", "g": "si-hypothese" },
         { "match": "Si tu avais plus de temps, tu apprendrais le piano.", "g": "si-hypothese" },
-        { "match": "Au contraire il vaudrait mieux...", "drop": true }
+        { "match": "Au contraire il vaudrait mieux...", "drop": true },
+        { "match": "Sans ces embouteillages, nous prendrions la route plus tôt.", "g": "cond-regular" },
+        { "match": "Nous prenderions le train de nuit.", "g": "cond-regular" },
+        { "match": "Si nous avions le choix, nous parlerions davantage en français.", "g": "cond-regular" },
+        { "match": "Si j'étais libre dimanche, je serais ravi de venir avec vous.", "g": "cond-irreg-stems" },
+        { "match": "Sans ce financement, il faudrait réduire le programme.", "g": "cond-irreg-stems" },
+        { "match": "J'allerais volontiers avec vous.", "g": "cond-irreg-stems" },
+        { "match": "Bonjour, je voudrais une baguette bien cuite, s'il vous plaît.", "g": "cond-polite-wish" },
+        { "match": "J'aimerais de visiter ce musée.", "g": "cond-polite-wish" },
+        { "match": "J'aimerais que tu viennes au concert avec moi samedi.", "g": "cond-polite-wish" },
+        { "match": "Bonjour, il me faudrait une attestation de domicile pour ce dossier.", "g": "cond-polite-wish" },
+        { "match": "Si j'aurais de l'argent, j'achèterais une maison.", "g": "si-hypothese" },
+        { "match": "Si il faisait beau, nous irions à la plage.", "g": "si-hypothese" },
+        { "match": "Je me demandais s'il accepterait de relire mon mémoire.", "g": "si-hypothese" },
+        { "match": "Si tu réserves tôt, tu trouveras un tarif plus avantageux.", "g": "si-hypothese" },
+        { "match": "Si tu m'avais prévenu hier soir, je serais venu t'aider à déménager.", "g": "si-hypothese" },
+        { "match": "Même si le loyer baissait légèrement, cet appartement resterait trop cher pour nous.", "g": "si-hypothese" },
+        { "match": "J'étudirais la médecine si j'avais de meilleures notes.", "g": "cond-stem-ortho" },
+        { "match": "À votre place, j'appellerais d'abord le service après-vente.", "g": "cond-stem-ortho" },
+        { "match": "Avec ce budget, nous achèterions un vélo électrique.", "g": "cond-stem-ortho" },
+        { "match": "Si nous déménagions, nous nettoierions les murs avant de rendre les clés.", "g": "cond-stem-ortho" },
+        { "match": "À ta place, je payerais directement par virement bancaire.", "g": "cond-stem-ortho" },
+        { "match": "Je préfèrerais attendre l'avis du comité avant de décider.", "g": "cond-stem-ortho" },
+        { "match": "La route est verglacée : il vaudrait mieux de reporter notre départ.", "g": "cond-advice-expect" },
+        { "match": "Cette réforme pourrait attirer davantage de jeunes chercheurs dès l'automne.", "g": "cond-advice-expect" },
+        { "match": "Pour finir à temps, il faudrait vérifier les dernières annexes ce soir.", "g": "cond-advice-expect" },
+        { "match": "Ce n'est pas obligatoire, mais tu devrais tout de même sauvegarder tes fichiers.", "g": "cond-advice-expect" },
+        { "match": "Il faudrait que vous envoyiez le formulaire signé avant jeudi.", "g": "cond-advice-expect" },
+        { "match": "Après cette longue marche, je boirais bien une tisane chaude.", "g": "cond-bien" },
+        { "match": "Nous irions bien faire un tour au marché ce matin.", "g": "cond-bien" },
+        { "match": "En partant trente minutes plus tôt, nous éviterions tous les bouchons.", "g": "cond-without-si" },
+        { "match": "Garde mon numéro au cas où tu aurais un imprévu sur la route.", "g": "cond-au-cas-ou" },
+        { "match": "Prends ton manteau au cas où il fera froid.", "g": "cond-au-cas-ou" },
+        { "match": "Emporte une lampe de poche au cas où l'électricité serait coupée.", "g": "cond-au-cas-ou" },
+        { "match": "À l'oral, un ami te dit : « Prends un pull au cas où il fait frais ce soir. »", "g": "cond-au-cas-ou" },
+        { "match": "S'il y avait moins de bruit, nous travaillerions beaucoup mieux.", "g": "cond-vs-futur" },
+        { "match": "Bonjour, je voudrai un croissant, s'il vous plaît.", "g": "cond-vs-futur" },
+        { "match": "Si j'étais libre demain, je passerais te voir, mais mardi je passerai sûrement.", "g": "cond-vs-futur" },
+        { "match": "Demain, pour la réception, je voudrai voir la liste définitive avant dix heures.", "g": "cond-vs-futur" },
+        { "match": "Si on va au cinéma ce soir ?", "g": "si-suggest" },
+        { "match": "Et si tu viendrais avec nous samedi ?", "g": "si-suggest" },
+        { "match": "Hier, Paul a annoncé qu'il partirait à Montréal le mois suivant.", "g": "cond-future-in-past" },
+        { "match": "L'an dernier, la mairie a promis qu'elle rénoverait la bibliothèque.", "g": "cond-future-in-past" },
+        { "match": "Il m'a dit la semaine dernière qu'il viendra le lendemain.", "g": "cond-future-in-past" },
+        { "match": "Claire m'a écrit : « Je finirai ce dossier vendredi. »", "g": "cond-future-in-past" },
+        { "match": "Je pensais vraiment que tu accepterais leur proposition dès le lendemain.", "g": "cond-future-in-past" },
+        { "match": "Il m'a confirmé hier matin qu'il viendra à notre réunion de demain.", "g": "cond-future-in-past" },
+        { "match": "Elle savait en mars qu'elle aurait terminé sa thèse avant la fin de l'année.", "g": "cond-future-in-past" },
+        { "match": "On dirait qu'il va pleuvoir d'un moment à l'autre.", "g": "cond-on-dirait" },
+        { "match": "Selon un quotidien local, la ligne de tramway ouvrirait dès septembre.", "g": "cond-reading-uses" },
+        { "match": "Dans notre jeu, tu serais le capitaine du navire et moi, le navigateur.", "g": "cond-reading-uses" },
+        { "match": "Personnellement, je dirais que cette exposition vaut vraiment le détour.", "g": "cond-reading-uses" },
+        { "match": "Ça te dirait d'aller voir ce documentaire ce soir ?", "g": "cond-reading-uses" },
+        { "match": "Tu pourrais au moins ranger la table avant de partir !", "g": "cond-reading-uses" }
       ]
     },
     "subjonctif": {
