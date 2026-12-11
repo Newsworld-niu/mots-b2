@@ -2423,7 +2423,7 @@
         "x": [
           ["en expliquant le lui", "宾语代词须夹在 en 和现在分词之间，不能放在分词后"],
           ["le lui en expliquant", "宾语代词须放在 en 之后、分词之前，不能放在 en 前"],
-          ["en lui le expliquant", "双第三人称代词顺序是直宾在前、间宾在后（le lui）"]
+          ["en lui l'expliquant", "双第三人称代词顺序是直宾在前、间宾在后（le lui）"]
         ],
         "h": "辨认副动词中双代词的语序（expliquer + le + lui）",
         "z": "你心平气和地向他解释清楚，就能帮到他。",
@@ -2472,7 +2472,7 @@
         "k": "c",
         "s": "Ils ont équilibré leur budget [en ne dépensant pas] inutilement.",
         "x": [
-          ["ne en dépensant pas", "否定词 ne 放在 en 之后、现在分词之前"],
+          ["en ne pas dépensant", "否定词 ne … pas 要框住现在分词（en ne dépensant pas），不能把 ne pas 一起放在分词前"],
           ["en dépensant ne pas", "ne 与 pas 要框住现在分词，不能一起放在分词后面"],
           ["en pas dépensant", "标准否定副动词语序是 en ne + 分词 + pas，不把 pas 放在分词前"]
         ],
