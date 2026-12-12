@@ -34,7 +34,7 @@
         "k": "t",
         "s": "Si j'étais libre dimanche, je [serais] ravi de venir avec vous.",
         "a": [],
-        "h": "être",
+        "h": "être（条件式）",
         "z": "如果我周日有空，我会很乐意和你们一起来。",
         "y": "être 的不规则条件式词干是 ser-，je 词尾加 -ais → serais。",
         "g": "cond-irreg-stems"
@@ -52,7 +52,7 @@
         "k": "t",
         "s": "Si le vent tournait à l'ouest, il [pleuvrait] avant la fin de la journée.",
         "a": [],
-        "h": "pleuvoir",
+        "h": "pleuvoir（条件式）",
         "z": "要是风转成西风，天黑之前就会下雨。",
         "y": "pleuvoir 表天气时只用无人称 il，条件式词干是不规则的 pleuvr-，加 -ait → pleuvrait。",
         "g": "cond-irreg-stems"
@@ -61,7 +61,7 @@
         "k": "t",
         "s": "Si la grève continuait demain, il [vaudrait] mieux reporter la réunion.",
         "a": [],
-        "h": "valoir",
+        "h": "valoir（条件式）",
         "z": "如果明天罢工还在继续，最好把会议推迟。",
         "y": "valoir 的条件式词干是不规则的 vaudr-，无人称用法 il vaut mieux 的条件式为 il vaudrait mieux。",
         "g": "cond-irreg-stems"
@@ -204,7 +204,7 @@
         "k": "t",
         "s": "Si nous déménagions, nous [nettoierions] les murs avant de rendre les clés.",
         "a": [],
-        "h": "nettoyer",
+        "h": "nettoyer（条件式）",
         "z": "如果我们搬家，会在交钥匙前把墙擦干净。",
         "y": "-oyer 动词在条件式词干里把 y 改为 i：nettoier- + -ions → nettoierions。",
         "g": "cond-stem-ortho"
@@ -538,7 +538,7 @@
         "k": "t",
         "s": "Si vous aviez plus de temps, vous [visiteriez] aussi le vieux port.",
         "a": [],
-        "h": "visiter",
+        "h": "visiter（条件式）",
         "z": "如果你们时间更充裕，你们也会去逛逛老港。",
         "y": "规则动词用不定式作词干，vous 加条件式词尾 -iez → visiteriez（保留词干的 r，区别于未完成过去时 visitiez）。",
         "g": "cond-regular"
@@ -547,7 +547,7 @@
         "k": "t",
         "s": "Si nous gagnions ce concours, nous [aurions] enfin les moyens d'ouvrir une librairie.",
         "a": [],
-        "h": "avoir",
+        "h": "avoir（条件式）",
         "z": "要是我们赢了这场比赛，我们就终于有钱开一家书店了。",
         "y": "avoir 的条件式词干是不规则的 aur-，nous 加 -ions → aurions。",
         "g": "cond-irreg-stems"
@@ -556,7 +556,7 @@
         "k": "t",
         "s": "S'il avait plus de temps libre, il [ferait] du sport tous les jours.",
         "a": [],
-        "h": "faire",
+        "h": "faire（条件式）",
         "z": "如果他空闲时间多一些，他会每天运动。",
         "y": "faire 的条件式词干是不规则的 fer-，il 加 -ait → ferait。",
         "g": "cond-irreg-stems"
@@ -565,7 +565,7 @@
         "k": "t",
         "s": "Si on ne les arrosait plus, ces plantes [mourraient] en quelques jours.",
         "a": [],
-        "h": "mourir",
+        "h": "mourir（条件式）",
         "z": "要是不再给它们浇水，这些植物几天之内就会死掉。",
         "y": "mourir 的条件式词干双写 r：mourr-，ils / elles 加 -aient → mourraient。",
         "g": "cond-irreg-stems"
@@ -574,7 +574,7 @@
         "k": "t",
         "s": "Si j'étais toi, je [jetterais] ces vieux journaux.",
         "a": [],
-        "h": "jeter",
+        "h": "jeter（条件式）",
         "z": "我要是你，就把这些旧报纸扔了。",
         "y": "jeter 的将来时与条件式词干双写 t：jetter-，je 加 -ais → jetterais。",
         "g": "cond-stem-ortho"
@@ -583,7 +583,7 @@
         "k": "t",
         "s": "S'il n'avait pas si mal au dos, il se [lèverait] plus tôt.",
         "a": [],
-        "h": "lever",
+        "h": "lever（条件式）",
         "z": "要不是背这么疼，他会起得更早。",
         "y": "lever 的将来时与条件式词干把 e 改成 è：lèver-，il 加 -ait → lèverait。",
         "g": "cond-stem-ortho"
@@ -592,7 +592,7 @@
         "k": "t",
         "s": "Si tu renversais du café, tu [essuierais] la table tout de suite.",
         "a": [],
-        "h": "essuyer",
+        "h": "essuyer（条件式）",
         "z": "要是你把咖啡打翻了，你会马上擦桌子。",
         "y": "-uyer 动词在将来时与条件式词干里把 y 改为 i：essuier-，tu 加 -ais → essuierais。",
         "g": "cond-stem-ortho"
@@ -663,7 +663,7 @@
         "k": "t",
         "s": "Si les cerises étaient mûres, nous les [cueillerions] dès ce week-end.",
         "a": [],
-        "h": "cueillir",
+        "h": "cueillir（条件式）",
         "z": "要是樱桃熟了，我们这个周末就去摘。",
         "y": "cueillir 的将来时与条件式词干以 -er- 构成：cueiller-，nous 加 -ions → cueillerions。",
         "g": "cond-stem-ortho"
@@ -688,7 +688,7 @@
         "k": "t",
         "s": "Si tu les invitais, ils [viendraient] sûrement à ta fête.",
         "a": [],
-        "h": "venir",
+        "h": "venir（条件式）",
         "z": "你要是邀请他们，他们肯定会来参加你的聚会。",
         "y": "venir 的条件式词干是不规则的 viendr-，ils 加 -aient → viendraient。",
         "g": "cond-irreg-stems"
@@ -3609,6 +3609,19 @@
       },
       {
         "k": "c",
+        "s": "Dans « Depuis le début de la crise, les tensions entre les deux pays vont croissant », la tournure « vont croissant » signifie que les tensions [augmentent peu à peu].",
+        "x": [
+          ["vont augmenter bientôt", "aller 后接的是现在分词 croissant 而非不定式，这不是近将来时；Depuis 也表明增长早已开始，aller + 现在分词表示持续渐进"],
+          ["se déplacent d'un endroit à un autre", "aller 在此不表示空间移动，aller (en) + 现在分词表示「逐渐……」"],
+          ["diminuent peu à peu", "croissant 来自 croître（增长），方向与「逐渐减少」相反"]
+        ],
+        "h": "判断省去 en 的 aller + 现在分词在句中的语义",
+        "z": "在「自危机开始以来，两国之间的紧张局势不断加剧」这句话里，vont croissant 表示紧张局势在逐渐加剧。",
+        "y": "书面语 aller + 现在分词可省去 en（vont croissant 即 vont en croissant），同样表示「逐渐……」，这里指紧张局势逐步上升。",
+        "g": "ger-idioms"
+      },
+      {
+        "k": "c",
         "s": "[Le train ayant] vingt minutes de retard, les voyageurs ont patienté sur le quai.",
         "x": [
           ["En le train ayant", "独立分词从句前面不加 en"],
@@ -3834,7 +3847,7 @@
         "k": "c",
         "s": "Je ne [sais] pas nager parce que je n'ai jamais appris.",
         "x": [
-          ["peux", "pouvoir 指眼下的条件或身体状况能否做到；句中给出的原因是从没学过（n'ai jamais appris），通过学习掌握的本领规范上用 savoir"],
+          ["peux", "pouvoir 侧重客观上能否做到，即眼下的条件或身体状况是否允许（如受了伤、泳池关门）；句中给出的原因是从没学过（n'ai jamais appris），表达通过学习掌握的本领规范上用 savoir"],
           ["connais", "connaître 后不接动词不定式"],
           ["dois", "devoir 表示义务或推测，与没学过游泳无关"]
         ],

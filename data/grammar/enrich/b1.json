@@ -4378,7 +4378,7 @@
           "tier": "detail",
           "group": "固定表达与书面拓展",
           "h": "固定表达与谚语（区分 en + 名词短语）",
-          "text": "一些高频固定表达和谚语固化了副动词用法，如 {k:en attendant}（暂且 / 等候期间）、{k:en passant}（顺便）、C'est {k:en} forge{v:ant} qu'on devient forgeron（熟能生巧）。书面语还见 aller (en) + 现在分词表示「逐渐……」（la situation va en s'améliorant）。注意 en général、en fait、en retard 等是「介词 en + 名词 / 形容词」，并非副动词，以上读到能认。",
+          "text": "一些高频固定表达和谚语固化了副动词用法，如 {k:en attendant}（暂且 / 等候期间）、{k:en passant}（顺便）、C'est {k:en} forge{v:ant} qu'on devient forgeron（熟能生巧）。书面语还见 aller (en) + 现在分词表示「逐渐……」（la situation va en s'améliorant；en 可省，如 les inquiétudes vont croissant）。注意 en général、en fait、en retard 等是「介词 en + 名词 / 形容词」，并非副动词，以上读到能认。",
           "formula": [
             "{k:en attendant}（暂且）· {k:en passant}（顺便）· C'est {k:en} forge{v:ant} qu'on devient forgeron"
           ],
@@ -4412,6 +4412,11 @@
               "{k:En général}, il arrive {k:en retard}, mais jamais {k:en} cour{v:ant}.",
               "他一般都迟到，但从来不是跑着来的。",
               "en général、en retard 是「en + 名词」的固定短语；en courant 才是副动词"
+            ],
+            [
+              "Depuis la fermeture de l'usine, les inquiétudes des habitants {v:vont} croiss{v:ant}.",
+              "自工厂关闭以来，居民们的担忧与日俱增。",
+              "书面语也可省去 en：aller + 现在分词（vont croissant），同样表示「逐渐……」，读到能认"
             ]
           ]
         },
@@ -4833,6 +4838,7 @@
         { "match": "Comme le rappelle le proverbe, c'est en forgeant qu'on devient forgeron.", "g": "ger-idioms" },
         { "match": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom ».", "g": "ger-idioms" },
         { "match": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier.", "g": "ger-idioms" },
+        { "match": "Dans « Depuis le début de la crise, les tensions entre les deux pays vont croissant », la tournure « vont croissant » signifie que les tensions augmentent peu à peu.", "g": "ger-idioms" },
         { "match": "Le train ayant vingt minutes de retard, les voyageurs ont patienté sur le quai.", "g": "ger-absolute-clause" },
         { "match": "La nuit tombant vite en hiver, nous sommes rentrés avant dix-sept heures.", "g": "ger-absolute-clause" },
         { "match": "Les enfants restent chez leur grand-mère. Si tu pars maintenant, ils ne te verront pas avant demain.", "g": "ger-same-subject" },

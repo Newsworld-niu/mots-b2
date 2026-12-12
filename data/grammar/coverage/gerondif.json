@@ -1088,13 +1088,15 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "ger-idioms",
-      "claim": "书面渐进表达 aller (en) + 现在分词表示「逐渐……」，读到能认。",
+      "claim": "书面渐进表达 aller (en) + 现在分词表示「逐渐……」，带 en（va en augmentant）或省去 en（vont croissant）都读到能认。",
       "cue": "书面语还见 aller (en) + 现在分词表示「逐渐……」",
       "examples": [
-        "La fréquentation du musée va en augmentant depuis l'an dernier."
+        "La fréquentation du musée va en augmentant depuis l'an dernier.",
+        "Depuis la fermeture de l'usine, les inquiétudes des habitants vont croissant."
       ],
       "drills": [
-        { "s": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier." }
+        { "s": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier." },
+        { "s": "Dans « Depuis le début de la crise, les tensions entre les deux pays vont croissant », la tournure « vont croissant » signifie que les tensions augmentent peu à peu." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "aller (en) + 现在分词表渐进体", "status": "unchecked" }
