@@ -63,7 +63,7 @@
     { "id": "F-45", "by": "fable", "text": "不规则成对：un homme / une femme" },
     { "id": "F-46", "by": "fable", "text": "✗ Sa mère est vendeur → vendeuse" },
     { "id": "F-47", "by": "fable", "text": "通性名词 un / une élève、collègue：靠冠词表性别" },
-    { "id": "F-48", "by": "fable", "text": "固定性别：une personne、un témoin" },
+    { "id": "F-48", "by": "fable", "text": "固定阴性的 une personne 与传统上用阳性的 un témoin" },
     { "id": "F-49", "by": "fable", "text": "✗ un personne très sérieux" },
     { "id": "F-50", "by": "fable", "text": "当代阴性职业名：une professeure、une autrice" },
     { "id": "F-51", "by": "fable", "text": "Madame le / la ministre 并存" },
@@ -1242,7 +1242,7 @@
       "kind": "exception",
       "strength": "must",
       "rule": "epicene-fixed-gender",
-      "claim": "une personne、une victime 语法上恒为阴性，un témoin、un bébé 恒为阳性，不随所指对象的自然性别变化。",
+      "claim": "une personne、une victime 语法上恒为阴性，un bébé 恒为阳性，不随所指对象的自然性别变化。指女性时，传统用法仍用 un témoin，当代也可见 une témoin。",
       "cue": "另一批人称名词的语法性别固定，不随所指对象的自然性别变化",
       "examples": [
         "Paul est {a:une} personne très sérieuse et Claire est {a:un} témoin précieux."

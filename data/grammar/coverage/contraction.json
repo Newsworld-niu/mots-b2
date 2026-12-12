@@ -29,7 +29,7 @@
     { "id": "F-11", "by": "fable", "text": "✗ de le directeur → du directeur" },
     { "id": "F-12", "by": "fable", "text": "✗ du hôtel → de l'hôtel" },
     { "id": "F-13", "by": "fable", "text": "du / des 三种身份：部分冠词、不定复数、缩合" },
-    { "id": "F-14", "by": "fable", "text": "换成阴性或单数名词检验身份" },
+    { "id": "F-14", "by": "fable", "text": "看前面的结构是否要求 de，再用指示限定词检验" },
     { "id": "F-15", "by": "fable", "text": "不定式前的 le / les 是代词，不缩合" },
     { "id": "F-16", "by": "fable", "text": "✗ du voir → de le voir" },
     { "id": "F-17", "by": "fable", "text": "✗ au comprendre → à le comprendre" },
@@ -427,10 +427,13 @@
       "kind": "condition",
       "strength": "must",
       "rule": "partitif-vs-contract",
-      "claim": "把名词替换成阴性或单数名词即可检验 du / des 是部分冠词、不定复数还是缩合冠词。",
-      "cue": "把名词换成阴性或单数即可检验",
+      "claim": "先看前面的结构是否要求介词 de，再改用指示限定词。保留 de 说明原来是 de + le / les 的缩合；不带 de 时，du 表部分，des 表不定复数。",
+      "cue": "先看前面的结构是否要求介词 de",
       "examples": [
-        "Il boit {p:du} vin, puis il parle {p:du} vin."
+        "Il boit {p:du} vin, puis il parle {p:du} vin.",
+        "Il boit {a:ce} vin, puis il parle {p:de} {a:ce} vin.",
+        "Elle achète {a:des} livres, puis elle parle {p:des} livres.",
+        "Elle achète {a:ces} livres, puis elle parle {p:de} {a:ces} livres."
       ],
       "drills": [
         { "s": "Ce soir, nous parlons du concert d'hier." }

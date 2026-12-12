@@ -408,16 +408,17 @@
           "tier": "advanced",
           "group": "人称、职业与特殊双性词",
           "h": "通性名词与固定性别的人称名词",
-          "text": "许多以 -e 结尾的人称名词男女同形（通性名词，如 un / une élève、un / une collègue、un / une journaliste），靠冠词和形容词区分性别。另一批人称名词的语法性别固定，不随所指对象的自然性别变化：une personne、une victime、une vedette 指男性时语法上仍为阴性；un témoin、un bébé 指女性时语法上仍为阳性。",
+          "text": "许多以 -e 结尾的人称名词男女同形（通性名词，如 un / une élève、un / une collègue、un / une journaliste），靠冠词和形容词区分性别。另一批人称名词的语法性别固定，不随所指对象的自然性别变化。une personne、une victime、une vedette 指男性时语法上仍为阴性，un bébé 指女婴时仍为阳性。指女性证人时，传统上用 un témoin，当代也可见 une témoin。形容词随之配合，写 un témoin essentiel 或 une témoin essentielle。",
           "formula": [
             "通性名词：un / une élève、un / une collègue（随所指性别选冠词）",
-            "固定性别：une personne / victime（恒阴性）；un témoin / bébé（恒阳性）"
+            "固定性别：une personne / victime（恒阴性），un bébé（恒阳性）",
+            "女性证人：传统用 un témoin，当代也可见 une témoin"
           ],
           "ex": [
             [
               "Paul est {a:une} personne très sérieuse et Claire est {a:un} témoin précieux.",
               "保罗是个非常认真可靠的人，克莱尔是一位宝贵的目击者。",
-              "personne 语法上固定阴性，témoin 固定阳性"
+              "personne 固定用阴性，故用 sérieuse。这里沿用传统阳性 un témoin，故用 précieux；当代也可见 une témoin précieuse。"
             ],
             [
               "Claire est {a:une} élève brillante, et Marc est {a:un} collègue attentif.",
@@ -1103,7 +1104,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "du / des 的几种身份区分",
-          "text": "形式同为 {p:du} 或 {p:des}，语法身份却不同：部分冠词 du / de la / de l' 用在不可数名词前表「一些」（Je bois du café），不定冠词复数 des 用在可数复数名词前表「一些」（J'ai des amis）；缩合冠词 du（= de + le）与 des（= de + les）前面则一定有要求介词 de 的词（parler de、le livre de、près de）。把名词换成阴性或单数即可检验：Je mange du pain → de la soupe（部分冠词），On parle du film → de la pièce（de + 定冠词）。",
+          "text": "形式同为 {p:du} 或 {p:des}，语法身份却不同。先看前面的结构是否要求介词 de，再保持原句结构，把名词前的冠词换成指示限定词 ce、cet、cette 或 ces。parler de 要保留 de（Il parle de ce vin），所以 Il parle du vin 里的 du 是 de + le 的缩合，Il parle des livres 里的 des 是 de + les 的缩合。boire 和 acheter 在这里直接接宾语（Il boit ce vin，Elle achète ces livres），不带 de，所以 Il boit du vin 中的 du 是部分冠词，表示一定量的酒，Elle achète des livres 中的 des 是复数不定冠词，表示一些书。",
           "formula": [
             "部分冠词：{p:du} / {p:de la} / {p:de l'}（不可数「一些」）；不定复数：{a:des}（可数「一些」）",
             "缩合冠词：带 de 的词 + le / les → {p:du} / {p:des}"
@@ -1118,6 +1119,21 @@
               "Il boit {p:du} vin, puis il parle {p:du} vin.",
               "他喝点葡萄酒，然后聊起这款酒。",
               "前一个 du 是部分冠词；后一个是 parler de + le vin 缩合"
+            ],
+            [
+              "Il boit {a:ce} vin, puis il parle {p:de} {a:ce} vin.",
+              "他喝这款酒，然后谈起这款酒。",
+              "改用 ce 后，boire 直接接 ce vin，parler de 则保留 de。"
+            ],
+            [
+              "Elle achète {a:des} livres, puis elle parle {p:des} livres.",
+              "她买了些书，然后谈起这些书。",
+              "第一个 des 表不定复数，第二个 des 是 de + les 的缩合。"
+            ],
+            [
+              "Elle achète {a:ces} livres, puis elle parle {p:de} {a:ces} livres.",
+              "她买了这些书，然后谈起这些书。",
+              "改用 ces 后，acheter 直接接 ces livres，parler de 则保留 de。"
             ],
             [
               "J'ai {a:des} amis à Lyon, et je lis le livre {p:des} étudiants.",
@@ -1385,37 +1401,37 @@
             "形式",
             "身份",
             "前面有没有要求 de 的词",
-            "换成阴性 / 单数",
-            "例"
+            "改用 ce / ces 后看 de 是否保留",
+            "原句"
           ],
           "rows": [
             [
               "{p:du}",
               "部分冠词",
               "没有",
-              "de la",
+              "Je mange {a:ce} pain.",
               "Je mange {p:du} pain."
             ],
             [
               "{p:du}",
               "de + le",
               "有（parler de）",
-              "de la",
+              "On parle {p:de} {a:ce} film.",
               "On parle {p:du} film."
             ],
             [
               "{a:des}",
               "不定冠词复数",
               "没有",
-              "un / une",
-              "J'ai {a:des} amis à Lyon."
+              "Je vois {a:ces} amis à Lyon.",
+              "Je vois {a:des} amis à Lyon."
             ],
             [
               "{p:des}",
               "de + les",
               "有（le livre de）",
-              "du / de la",
-              "le livre {p:des} étudiants"
+              "Je lis le livre {p:de} {a:ces} étudiants.",
+              "Je lis le livre {p:des} étudiants."
             ]
           ]
         },

@@ -1543,9 +1543,9 @@
             "特指昨天的那场音乐会须带定冠词并缩合为 du，不能用裸 de"
           ]
         ],
-        "h": "可换阴性 pièce 检验：de la pièce",
+        "h": "谈论昨天那场音乐会。试用 ce concert d'hier，想想 parler 后是否还要保留 de。",
         "z": "今晚我们聊昨天的音乐会。",
-        "y": "换成阴性名词 pièce 作 parler de la pièce，可见此处 du 为 de + le 缩合。",
+        "y": "改用 ce 后是 Ce soir, nous parlons de ce concert d'hier. 谈论某事用 parler de，介词 de 仍在。原句特指昨天那场音乐会，de 与 le 缩合成 du。",
         "g": "partitif-vs-contract"
       },
       {
@@ -3294,11 +3294,11 @@
         "x": [
           [
             "une",
-            "témoin 属于固定阳性名词，即便指代女性 Claire，语法上仍保持阳性 un"
+            "题中的 essentiel 是阳性，符合传统用法 un témoin essentiel。当代也可见 une témoin，但形容词须配合成 essentielle。"
           ],
           [
             "la",
-            "témoin 为固定阳性名词且此处介绍身份用不定冠词 un，不能用 la"
+            "阴性定冠词 la 与题中的阳性形容词 essentiel 不配合。这里用不定冠词 un 介绍 Claire 的身份。"
           ],
           [
             "des",
@@ -3306,7 +3306,7 @@
           ]
         ],
         "z": "克莱尔从窗户看到了一切：她是这项调查的关键目击者。",
-        "y": "un témoin 属于语法性别固定的人称名词，指女性时依然用阳性冠词 un 和阳性形容词。",
+        "y": "指女性证人时，传统上用 un témoin，当代也可见 une témoin。本句的 essentiel 是阳性，故选 un。若用 une，则写 une témoin essentielle。",
         "g": "epicene-fixed-gender"
       },
       {
