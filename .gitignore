@@ -51,3 +51,7 @@ data/lexdb/session/
 .wrangler/
 .dev.vars
 .dev.vars.*
+
+# Local MCP settings and backups
+/.mcp.json
+/.mcp.json.bak-*

@@ -4,7 +4,7 @@
  * Written drill formats (data/grammar/drills.json, data/grammar/gen/<point>.json):
  *
  *   choice     { "s": "Bien qu'il [soit] malade, …", "x": [["est", "why est is wrong"], …], "y", "z", "h"?, "g"? }
- *              (x may also hold bare strings: old drills without explanations; a separate "e" field is rejected)
+ *              (each option needs a reason grounded in the visible question; a separate "e" field is rejected)
  *   type       { "k": "t", "s": "… [viennes] …", "a"?: ["other accepted answers"], "h", "y", "z", "g"? }
  *   fix        { "k": "f", "s": "… {sont parti} …", "r": ["sont partis"] | [], "y", "z", "g"? }
  *              (r empty = the underlined part is right)
@@ -24,7 +24,7 @@ const ROOT = resolve(import.meta.dirname, "../..");
 export interface WrittenChoice {
   k?: "c";
   s: string;
-  x: (string | [string, string])[];
+  x: [string, string][];
   y: string;
   z: string;
   h?: string;
@@ -179,10 +179,11 @@ export function parseWritten(
       const opts: string[] = [];
       const e: Record<string, string> = {};
       for (const x of c.x) {
-        const [form, why] = typeof x === "string" ? [x, ""] : Array.isArray(x) ? [x[0], x[1]] : ["", ""];
-        if (!str(form)) return bad("empty distractor");
+        if (!Array.isArray(x) || x.length !== 2 || !str(x[0]) || !str(x[1]))
+          return bad("each distractor must be [form, why] with a non-empty why");
+        const [form, why] = x;
         opts.push(form);
-        if (str(why)) e[form] = why.trim();
+        e[form] = why.trim();
       }
       const all = [answer, ...opts];
       if (new Set(all.map((o) => o.toLowerCase().trim())).size !== all.length) return bad("an option repeats (or equals the answer)");
@@ -191,7 +192,7 @@ export function parseWritten(
           const leak = personLeak(answer, o);
           if (leak) bad(`distractor « ${o} » is another person of the same verb (${leak}): the subject alone rules it out`);
         }
-      out.push({ k: "c", s, z: w.z, b, o: all, h: c.h ?? "", y: w.y, ...(Object.keys(e).length ? { e } : {}), ...g });
+      out.push({ k: "c", s, z: w.z, b, o: all, h: c.h ?? "", y: w.y, e, ...g });
       return;
     }
     if (kind === "f") {

@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseWritten, type Problem } from "./written.ts";
+
+test("written choices reject missing or malformed explanations", () => {
+  for (const x of [["va"], [["va", " "]], [["va"]], [[" ", "主语是 je"]], [["va", "why", "extra"]]]) {
+    const problems: Problem[] = [];
+    parseWritten(
+      "present",
+      [{ s: "Je [vais].", x, z: "我去。", y: "主语是 je" }],
+      { rules: 0, traps: 0 },
+      problems,
+    );
+    assert.match(problems[0]?.msg ?? "", /each distractor must be/);
+  }
+});
+
+import { readFileSync } from "node:fs";
+import type { ChoiceDrill, GrammarData, Drill } from "../../src/lib/grammar.ts";
+import { buildConjIndex, checkChangedClues, checkDistractors, hasVisibleClue, keywords } from "./distractors.ts";
+
+const idx = buildConjIndex(JSON.parse(readFileSync("public/atlas/conj.json", "utf8")));
+const atlas: GrammarData = JSON.parse(readFileSync("public/atlas/grammar.json", "utf8"));
+const data = (...drills: Drill[]): GrammarData => ({ v: 1, points: [{ ...atlas.points[0], drills }] });
+const choice: ChoiceDrill = {
+  k: "c",
+  s: "Je vais au parc.",
+  b: [3, 7],
+  o: ["va", "vais"],
+  h: "aller",
+  z: "中文",
+  y: "答案",
+  e: { va: "这是 il 的形式，主语是 je。" },
+};
+
+test("final option checks distinguish errors, alternate readings, and hints", () => {
+  for (const [reason, code] of [
+    [" ", "E1"],
+    ["语法错误。", "E2"],
+    ["VA", "E3"],
+    ["按照译文来看", "E4"],
+    ["这是 il / elle 的形式。", "E5"],
+    ["未完成过去时或虚拟式形式", "E5"],
+    ["这是 tu 的形式，主语是 je。", "E6"],
+    ["这是简单将来时，主语是 je。", "E6"],
+    ["也可以这样说", "H2"],
+    ["无法判断", "H1"],
+  ]) {
+    assert.ok(
+      checkDistractors(data({ ...choice, e: { va: reason } }), idx).some((i) => i.code === code),
+      reason,
+    );
+  }
+  assert.deepEqual(checkDistractors(data(choice), idx), []);
+  assert.ok(idx.legal.get("protègerai")?.has("fut:0"));
+  const fake = { ...choice, k: "t" as const, a: ["vais", "protégons"] };
+  assert.ok(checkDistractors(data(fake), idx).some((i) => i.code === "A1"));
+});
+
+test("only visible whole words count, not the answer, option or post-answer fields", () => {
+  const d = { ...choice, h: "l’école", z: "samedi", y: "voiture" };
+  for (const text of ["samedi voiture", "jeter parcs", "vais va", "条件式"])
+    assert.equal(hasVisibleClue(d, "va", text, keywords), false);
+  for (const text of ["JE", "école", "主语不符"]) assert.equal(hasVisibleClue(d, "va", text, keywords), true);
+});
+
+test("new choices and any option or explanation change require clues across the question", () => {
+  const old = { ...choice, o: ["va", "vas", "vais"], e: { va: "第三人称不能用", vas: "主语不符" } };
+  const base = data(old);
+  assert.equal(checkChangedClues(base, base, keywords).length, 0);
+  for (const cur of [old, { ...old, o: [...old.o].reverse() }, { ...old, e: { ...old.e, vas: "主语是 je" } }]) {
+    const issues = checkChangedClues(cur === old ? data() : base, data(cur), keywords);
+    assert.deepEqual(
+      issues.map((i) => [i.code, i.option]),
+      [["C1", "va"]],
+    );
+  }
+});
+
+test("a known function word is not a fake conjugation in an article slot", () => {
+  const article: ChoiceDrill = {
+    ...choice,
+    s: "Je bois du café.",
+    b: [8, 10],
+    o: ["du", "des"],
+    e: { des: "café 是单数" },
+  };
+  assert.deepEqual(checkDistractors(data(article), idx), []);
+  const participle: ChoiceDrill = {
+    ...choice,
+    s: "Il a du venir.",
+    b: [5, 7],
+    o: ["du", "dû"],
+    e: { dû: "主语测试" },
+  };
+  assert.ok(checkDistractors(data(participle), idx).some((i) => i.code === "A1"));
+});

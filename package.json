@@ -21,6 +21,8 @@
     "lexicon:forms": "python3 scripts/build-forms.py",
     "lexicon:audio": "python3 -I scripts/build-audio.py",
     "lexicon:build": "tsx scripts/build-atlas.ts",
+    "gate:review": "tsx scripts/grammar/review-gate.ts",
+    "ui:shot": "node scripts/ui-shot.mjs",
     "lexicon:grammar": "tsx scripts/build-grammar.ts",
     "lexicon:check": "tsx scripts/check-lexicon.ts",
     "lexicon:enrich-b2": "tsx scripts/enrich-b2-core.ts",

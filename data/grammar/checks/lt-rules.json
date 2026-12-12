@@ -1,0 +1,7 @@
+{
+  "blockCategories": ["CAT_GRAMMAIRE", "AGREEMENT", "TYPOS", "CAT_HOMONYMES_PARONYMES", "CAT_ELISION"],
+  "blockRules": [],
+  "hintRules": {
+    "P_V_PAS": "口语省略 ne 属于语域问题，不是配合、变位或拼写错误"
+  }
+}
