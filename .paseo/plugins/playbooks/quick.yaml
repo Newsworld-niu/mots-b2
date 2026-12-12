@@ -87,7 +87,7 @@ steps:
       use_t123: { end: use_t123 }
 
   # ------------------------------------------------------------------ 编码（Neon）
-  # 会改文件的步骤用 needs 串成一条链：impl → fix → scan → review。
+  # 会改文件的步骤用 needs 串成一条链：impl → fix → scan → review_gate → review。
   - id: q2_impl
     title: quick · Neon 编码与自测
     needs: [q1_plan]

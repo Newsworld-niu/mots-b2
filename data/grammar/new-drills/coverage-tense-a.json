@@ -547,7 +547,7 @@
           ],
           [
             "suffu",
-            "不能按 -u 家族类推"
+            "Cette indication 后的 a 要接过去分词，suffire 的分词是 suffi，不能类推为 suffu。"
           ]
         ],
         "z": "这条指示就够用了；我们走对了小路。",
@@ -1801,7 +1801,7 @@
         "x": [
           [
             "ne voulait pas",
-            "这描述当时的意愿背景，题目要求报告一次拒绝"
+            "这描述当时的意愿状态，提示要求叙述一次决定，与 il a refusé net 呼应，要用复合过去时。"
           ],
           [
             "ne veut pas",
@@ -2297,7 +2297,7 @@
         "x": [
           [
             "grandent",
-            "漏掉第二组复数词干的 iss"
+            "En grandissant 提示词干有 -iss-，主语 les enfants 是复数，现在时要用 grandissent。"
           ],
           [
             "grandirent",
@@ -2537,7 +2537,7 @@
         "x": [
           [
             "enfuions",
-            "此处直陈式现在时在 -ons 前写 y"
+            "主语 nous 配 s’enfuir 的直陈式现在时，-ons 前要写 y，不能写 i。"
           ],
           [
             "enfuient",
@@ -2954,7 +2954,7 @@
         "x": [
           [
             "traduient",
-            "复数词干少了 s"
+            "主语 Elles 是复数，traduire 的现在时词干 traduis- 在 -ent 前要保留 s。"
           ],
           [
             "traduit",
@@ -2971,7 +2971,7 @@
         "x": [
           [
             "connaîs",
-            "s 前不用长音符"
+            "主语 Je 配 connais，s 前写 i，不能照搬后半句 connaît 在 t 前的 î。"
           ],
           [
             "connaît",
@@ -3414,7 +3414,7 @@
         "x": [
           [
             "reviendra",
-            "题目保留昨天的转述视角"
+            "这是简单将来时，提示要求站在 Hier Léa a promis 的过去视角转述，le lendemain 的动作要用条件式。"
           ],
           [
             "revenait",
@@ -3485,7 +3485,7 @@
         "x": [
           [
             "cueillirez",
-            "不能直接接在 -ir 后"
+            "主语 vous 要配简单将来时词尾 -ez，cueillir 的将来词干是 cueiller-，不能用 cueillir-。"
           ],
           [
             "cueilleriez",
@@ -3829,7 +3829,7 @@
         "x": [
           [
             "Commencons",
-            "在 o 前要用 ç 保持软音"
+            "提示中的 commencer 的 c 在 e 前读软音，接 -ons 时要写 ç 才能在 o 前保留 /s/。"
           ],
           [
             "Commencions",

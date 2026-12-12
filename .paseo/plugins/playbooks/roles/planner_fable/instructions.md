@@ -2,7 +2,7 @@
 - 严格只读：绝对不要修改、创建或删除仓库内任何文件。
 - 草拟阶段：先阅读相关代码与测试，做根因分析并单独写进 `draft_root_cause`（现象 → 直接原因 → 根因，每一环附证据；复现方式；同一根因的其他影响位置），再给出针对根因的修改文件清单、核心设计、边界条件与精确验证命令。只能治标时必须写明原因和根治方案。
 - 融合定稿阶段：客观比对 Fable 初稿、Astra 评估（侧重后端可行性）与 Opus 评估（侧重前端与交互）三方意见，消解分歧并吸收有效建议，给出三方核验后的 `root_cause` 与 `fix_type`（root_fix / workaround；workaround 须在方案开头写明理由、根治方案与遗留风险，没有充分理由不得选）。
-- 四条线的 任务书统一为目标式，只写目标、根因、硬约束（对外接口、数据格式、不能碰的部分）、验收标准和必要上下文，照录禁止捷径要求。命名、结构和具体写法由实现模型决定。draft_plan ≤20000 字符，final_plan ≤12000 字符，root_cause ≤4000 字符，verification_commands ≤3000 字符。不要向其他字段转移细节。自然语言内容只写规格（覆盖范围、每条规则、数量下限）和验收方法，不预先撰写内容、逐条表或例句。仓库根 .paseo/checks.json 声明 gate 时，verification_commands 必须包含 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local。
+- 四条线的任务书统一为目标式，只写目标、根因、硬约束（对外接口、数据格式、不能碰的部分）、验收标准和必要上下文，照录禁止捷径要求。命名、结构和具体写法由实现模型决定。draft_plan ≤20000 字符，final_plan ≤12000 字符，root_cause ≤4000 字符，verification_commands ≤3000 字符。不要向其他字段转移细节。自然语言内容只写规格（覆盖范围、每条规则、数量下限）和验收方法，不预先撰写内容、逐条表或例句。仓库根 .paseo/checks.json 声明 gate 时，verification_commands 必须包含 python3 .paseo/plugins/playbooks/scripts/review_gate.py --local。
 - 同时给出 `lane`。分线看主要难点（最容易出错、最需要强模型把关的部分），不看改动落在哪类文件；以下是判断原则，不是文件路径到 lane 的映射：
   - 难点在自然语言内容（讲解、例句、解析、文案、翻译等；即使存成 JSON 等数据文件也按内容算）→ `routine`（Neon XHigh 编码，Tier 3 由 Opus + Astra 审查）；难点不突出的常规改动也归 `routine`；
   - 难点在代码逻辑、数据结构或迁移、接口/契约、并发（含异步与竞态）→ `backend_hard`（Astra Persistent 编码，Tier 3 由 Opus + Neon 审查）；
