@@ -637,7 +637,7 @@ test("tense-b2 batch: old r/t aliases resolve to rule/pitfall ids and expand the
 test("futur-anterieur: 细节 drills excluded by default, 课堂补充 t0/r1 overlay mapping, r1+t0 dual-alias 19→20 fade window, and canonical sprint write", () => {
   const fa = grammar.points.find((p) => p.id === "futur-anterieur")!;
   const detailCount = fa.drills.filter((d) => drillTier(fa, d) === "detail").length;
-  assert.equal(detailCount, 2, "futur-anterieur has 2 effective detail drills");
+  assert.equal(detailCount, 10, "futur-anterieur has 10 effective detail drills");
   assert.equal(countMatchingDrills(fa, {}, []), fa.drills.length - detailCount);
   assert.equal(countMatchingDrills(fa, {}, [], { includeDetail: true }), fa.drills.length);
   assert.equal(practicableCount(fa, {}, []), fa.drills.length - detailCount);
@@ -1913,7 +1913,7 @@ test("clause batch (Batch 9) tiered points: all 94 tagAliases, sectionForTag, ta
 test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overlay mapping, dual-alias 20-answer fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
     comparatif: 1,
-    anteriorite: 5,
+    anteriorite: 13,
     "cause-consequence": 5,
     "opposition-concession": 7,
     but: 4,

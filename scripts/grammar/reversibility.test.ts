@@ -136,7 +136,8 @@ test("proof A: every derived rule gives its text back, leaf by leaf, with typogr
   // Coverage tense-b1 batch adds 13 rules.
   // Coverage determiner batch adds 22 rules (845 + 13 + 22 = 880).
   // Coverage syntax-2 batch adds 13 rules (880 + 13 = 893).
-  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 893);
+  // Coverage 3a batch adds 4 rules (cond-passe +2, futur-anterieur +1, anteriorite +1 → 893 + 4 = 897).
+  assert.equal(data.points.reduce((n, p) => n + p.rules.length, 0), 897);
   assert.ok(derived.length >= 200, `${derived.length} derived`);
   for (const { id, r } of derived) {
     const s = structureRuleTextWithSpans(r.text);

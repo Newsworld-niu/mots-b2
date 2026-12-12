@@ -3267,6 +3267,10 @@
           {
             "point": "plus-que-parfait",
             "rule": "pqp-vs-passe-ant"
+          },
+          {
+            "point": "anteriorite",
+            "rule": "ant-passe-anterieur-idioms"
           }
         ]
       }
