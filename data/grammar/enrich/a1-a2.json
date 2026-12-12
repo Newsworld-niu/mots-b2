@@ -16521,7 +16521,7 @@
         "说年龄、饿 / 渴 / 冷 / 热 / 怕 / 困 / 对错，还是说天气或存在？ → 人的年龄与生理心理状态用 avoir（无冠词），常用 très、vraiment、si 等加强；天气用 il fait，存在用 il y a，物体冷热用 être",
         "分不清 savoir、connaître 还是 pouvoir？ → 接不定式或 que / si / 疑问词从句用 savoir；接人、地方、作品等名词用 connaître；当下条件或被允许用 pouvoir",
         "选移动、离开、相遇还是「带」？ → 看立足点选 aller / venir / revenir / retourner / rentrer；quitter 接直宾，partir / sortir 不带离去地点直宾；rencontrer 偏初识或会面，retrouver 偏重逢约见；带人、动物或可引导物用 amener / emmener，带物用 apporter / emporter",
-        "在说参观 / 看望、提问、学习还是花费？ → 参观地方用 visiter，法国当代日常看望亲友用 aller voir / rendre visite à；提问用 poser une question；教人用 apprendre qqch à qqn 或 enseigner；花时间用 passer，花钱用 dépenser",
+        "在说参观 / 看望、提问、学习还是花费？ → 参观地方用 visiter，法国当代日常看望亲友用 aller voir / rendre visite à；提问用 poser une question；教人用 apprendre qqch à qqn 或 enseigner；度过或花时间用 passer，花钱或消耗资源用 dépenser",
         "修饰名词、动词还是比较级？做评价或表达喜欢吗？ → 名词用 bon / mauvais / rapide，动词用 bien / mal / vite；原级形副用 très，动词与比较级用 beaucoup；味道或「够啦」用 C'est bon，行为评价用 C'est bien；对人 aimer bien 弱于 aimer",
         "分不清 neuf / nouveau、an / année 还是看 / 听？ → nouveau 前置表新换，neuf 后置表全新或创新；年龄用 ans，计数常用短形，强调整段过程或带形容词用长形；无意结果用 voir / entendre，主动专注用 regarder / écouter"
       ],
@@ -16535,7 +16535,7 @@
           ],
           [
             "为什么说 mon nouveau voisin，不用 neuf？",
-            "nouveau 放在名词前表示新来的、新换的；neuf 多放名词后表全新或创新，不形容人"
+            "nouveau 放在名词前表示「新来的、新换的」（如新邻居、新同事）；neuf 后置主要表全新未用或创新，不用于表示「新来的」这一义"
           ],
           [
             "为什么是 il a vingt ans，不用 est 或 années？",
@@ -16714,6 +16714,11 @@
               "Nos voisins sont des gens {a:bien}, et je me sens {a:bien} dans ce quartier.",
               "我们的邻居都是正派人，我在这个街区感到很舒心。",
               "bien 作不变形表语 / 修饰语表品行好或状态舒适"
+            ],
+            [
+              "Nous sommes {a:bien} dans cet appartement lumineux, et l'équipe a tenu {a:bon} malgré la pluie.",
+              "我们在这套明亮的公寓里住得很舒心，团队顶着雨也坚持了下来。",
+              "être bien 中 bien 作不变形表语；tenir bon 中 bon 作不变形副词"
             ]
           ]
         },
@@ -16747,6 +16752,11 @@
               "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent.",
               "这间教室实在太吵，但我们小组里的许多学生仍在这里学习。",
               "trop 前用 beaucoup；限定集合前用 beaucoup des"
+            ],
+            [
+              "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue.",
+              "第二版好得多，而且短得多。",
+              "比较级 meilleure / moins 前可用 bien 或 beaucoup 加强"
             ]
           ]
         },
@@ -16775,6 +16785,11 @@
               "Ce soir j'{v:ai} {k:vraiment} faim : j'ai une {a:grande} faim après ce voyage.",
               "今晚我真饿：这趟旅行后我饿得厉害。",
               "vraiment 也可加强，名词带冠词时可加形容词修饰"
+            ],
+            [
+              "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie de partir en mer.",
+              "我冷得发抖，而她非常想去海边。",
+              "除了 très 与 vraiment，也可用 si、tellement 加强感受短语"
             ]
           ]
         },
@@ -16810,7 +16825,7 @@
           "tier": "advanced",
           "group": "高频语义与搭配辨析",
           "h": "味道 / 结束信号 C'est bon vs 行为评价 C'est bien",
-          "text": "用 C'est 作泛指评价时（表语保持阳性单数）：{a:C'est bon} 用于评价食物饮品味道好吃、身体感受舒适，也在日常对话中表示「行了、够了、可以、搞定」（如倒茶时示意停下说 C'est bon, merci !）；{a:C'est bien} 用于评价行为、习惯、作品、成绩或做法值得赞许（Lire chaque soir, c'est vraiment bien）。某些健康或结果语境下两者会有轻微重叠，按侧重感受还是价值评价选用更自然。",
+          "text": "用 C'est 作泛指评价时（表语保持阳性单数）：{a:C'est bon} 用于评价食物饮品味道好吃、身体感受舒适或有益处（c'est bon pour la santé），也在日常对话中表示「行了、够了、可以、搞定」（如倒茶时示意停下说 C'est bon, merci !）；{a:C'est bien} 用于评价行为、习惯、作品、成绩或做法值得赞许（Lire chaque soir, c'est vraiment bien）。在谈论有益健康、放松或结果令人满意等语境下，两者存在重叠读法（如 Dormir huit heures, c'est bon pour la santé 侧重对身体有益，c'est bien 侧重做法值得肯定），按侧重感受 / 益处还是行为评价选用更自然，不把两可语境判硬错。",
           "formula": [
             "味道 / 身体感受 /「行啦、够啦」→ C'est {a:bon}",
             "行为 / 习惯 / 作品评价 → C'est {a:bien}"
@@ -16830,6 +16845,11 @@
               "Tu veux encore un peu de café ? — Non, c'est {a:bon}, merci !",
               "你还要一点咖啡吗？——不用，足够，谢谢！",
               "日常对话中 C'est bon 表示「够、行、可以」"
+            ],
+            [
+              "Marcher trente minutes par jour, c'est {a:bon} pour la santé ; le faire régulièrement, c'est {a:bien} !",
+              "每天走三十分钟对健康有益；坚持这样做很值得肯定！",
+              "有益健康语境下 c'est bon（益处）与 c'est bien（习惯评价）存在重叠，侧重不同"
             ]
           ]
         },
@@ -16866,7 +16886,7 @@
           "tier": "advanced",
           "group": "时间、新旧、携带与感官",
           "h": "短形 an / jour vs 长形 année / journée",
-          "text": "表达年龄只用短形 {a:ans}（不说 *Il a vingt années），单纯计数与频率也常用阳性短形 an、jour、matin、soir（trois jours、tous les matins、deux fois par an）。强调整段持续过程，或带 tout、序数词、描述性形容词、quelques / plusieurs 时用阴性长形 {a:année}、{a:journée}、matinée、soirée（toute la journée、une belle soirée，不说 *toute la jour）。注意边界：数词后强调漫长时长或带形容词时，用 années / journées 同样合法（trois longues années、dix années de travail），只是纯计数推荐短形；chaque 与 dernier / prochain 并不固定绑定长短形（chaque jour 与 chaque année、l'an dernier 与 l'année dernière 均常见）。书面语的 tout le jour 见细节层。",
+          "text": "表达年龄只用短形 {a:ans}（不说 *Il a vingt années），单纯计数与频率也常用阳性短形 an、jour、matin、soir（trois jours、tous les matins、deux fois par an）。强调整段持续过程，或带 tout、序数词、描述性形容词时用阴性长形 {a:année}、{a:journée}、matinée、soirée（toute la journée、une belle soirée，不说 *toute la jour）；带 quelques / plusieurs 时按搭配区分（如 quelques jours、plusieurs jours 常用短形，而 quelques années、plusieurs années 常用长形）。注意边界：数词后强调漫长时长或带形容词时，用 années / journées 同样合法（trois longues années、dix années de travail），只是纯计数推荐短形；chaque 与 dernier / prochain 并不固定绑定长短形（chaque jour 与 chaque année、l'an dernier 与 l'année dernière 均常见）。书面语的 tout le jour 见细节层。",
           "formula": [
             "年龄只用 {a:ans}（*Il a vingt années）；纯计数 / tous les / par 推荐短形 an、jour、matin、soir",
             "toute la / 形容词 / 序数词 → 阴性长形（*toute la jour）；数词 + 过程 / 形容词可用 années"
@@ -16899,10 +16919,10 @@
           "tier": "advanced",
           "group": "时间、新旧、携带与感官",
           "h": "nouveau（新换、前置）vs neuf（全新 / 创新、后置）",
-          "text": "{a:nouveau}（阴性 nouvelle，元音 / 哑音 h 开头阳性单数名词前用 nouvel）通常前置，表示「新换的、新来的、另一个、新款」，既可修饰人也可修饰物（mon nouveau collègue、ma nouvelle voiture——刚换的车可以是二手的；详讲见 B1「形容词的位置」）。{a:neuf}（阴性 neuve）后置，除指刚造出来、未曾用过的全新物品（une voiture neuve）外，也常修饰抽象名词表示「崭新的、有新意的」（une idée neuve、un regard neuf，表达创新义更自然），不用于形容人。固定问候 Quoi de neuf ? 见细节层。",
+          "text": "{a:nouveau}（阴性 nouvelle，元音 / 哑音 h 开头阳性单数名词前用 nouvel）通常前置，表示「新换的、新来的、另一个、新款」，既可修饰人也可修饰物（mon nouveau collègue、ma nouvelle voiture——刚换的车可以是二手的；详讲见 B1「形容词的位置」）。{a:neuf}（阴性 neuve）后置，除指刚造出来、未曾用过的全新物品（une voiture neuve）外，也常修饰抽象名词表示「崭新的、有新意的」（une idée neuve、un regard neuf，表达创新义更自然）；表达「新来的同事 / 老师」这一义时须用前置 nouveau，neuf 不表此义（书面里 un homme neuf 另有「新人 / 毫无经验或焕然一新之人」义）。固定问候 Quoi de neuf ? 见细节层。",
           "formula": [
             "{a:nouveau} / nouvel / nouvelle + 名词（新换的、新来的，前置）",
-            "名词 + {a:neuf} / neuve（全新未用或抽象创新义，后置，不形容人）"
+            "名词 + {a:neuf} / neuve（全新未用或抽象创新义，后置；「新来的」义用前置 nouveau）"
           ],
           "ex": [
             [
@@ -16947,6 +16967,11 @@
               "Demain matin, j'{v:amène} ma voiture au garage, puis j'{v:apporte} le dossier au bureau.",
               "明早我把车开去修理厂，然后把文件带到办公室。",
               "可驾驶的车辆可用 amener，手拿文件推荐 apporter"
+            ],
+            [
+              "À l'oral on entend « J'{v:amène} le gâteau », mais à l'écrit soigné on préfère « J'{v:apporte} le gâteau ».",
+              "口语里常听到「我带蛋糕来」用 amener，但在正式书面语里推荐改用 apporter。",
+              "口语 amener + 随身物 vs 正式写作推荐 apporter"
             ]
           ]
         },
@@ -17095,10 +17120,10 @@
           "tier": "advanced",
           "group": "离开、相遇、学习与常用搭配",
           "h": "花时间 passer vs 花钱 dépenser",
-          "text": "中文都说「花」，法语按宾语严格区分动词：度过或花费时间用 {v:passer}（passer du temps avec sa famille、passer deux heures à réviser、passer ses vacances en Bretagne），不能用 dépenser；花费金钱、预算或消耗精力资源用 {v:dépenser}（dépenser de l'argent、dépenser cinquante euros、dépenser beaucoup d'énergie）。",
+          "text": "中文都说「花」，法语按词义与宾语区分动词：中性地「度过、陪伴、花时间做某事」用 {v:passer}（passer du temps avec sa famille、passer deux heures à réviser、passer ses vacances en Bretagne）；{v:dépenser} 主要用于花费金钱、预算或消耗精力资源（dépenser de l'argent、dépenser cinquante euros、dépenser beaucoup d'énergie），词典中也收 dépenser son temps / du temps 表「耗费、消耗时间」（偏消耗或浪费义），日常说中性度过或陪伴时间不混用 dépenser。",
           "formula": [
-            "花时间 / 度过：{v:passer} + 时间（du temps、deux heures à + 不定式）",
-            "花钱 / 消耗精力：{v:dépenser} + 金钱或资源（de l'argent、cinquante euros）"
+            "中性度过 / 陪伴 / 花时间做某事：{v:passer} + 时间（du temps、deux heures à + 不定式）",
+            "花钱 / 耗费消耗资源：{v:dépenser} + 金钱、精力（引申义亦见耗费时间）"
           ],
           "ex": [
             [
@@ -17143,6 +17168,16 @@
               "Dans ce récit classique, le voyageur marche {a:tout le jour} et finit par avoir {a:grand-faim}.",
               "在这篇古典叙事里，旅人走上一整天，最终饥肠辘辘。",
               "文学书面语 tout le jour 与 avoir grand-faim，读到能认"
+            ],
+            [
+              "Après cette longue traversée du désert, ils avaient {a:grand-soif} et {a:grand-peur} de se perdre.",
+              "横穿漫长沙漠后，他们渴极了，也非常害怕迷路。",
+              "书面语固定表达 avoir grand-soif / grand-peur，读到能认"
+            ],
+            [
+              "Au Québec ou en Belgique, on entend naturellement : « Dimanche, je vais {v:visiter} mes parents. »",
+              "在魁北克或比利时，常能自然听到用 visiter 表看望父母。",
+              "比 / 瑞 / 加法语地域用法，读到能认"
             ]
           ]
         },
@@ -17171,6 +17206,11 @@
               "Après les travaux, l'atelier est remis à {a:neuf} ; j'{v:entends} bien garder ce style sobre.",
               "施工之后，工作室焕然一新；我确实打算保留这种简约风格。",
               "remettre à neuf 与 entendre 表「打算、明白」，读到能认"
+            ],
+            [
+              "Au premier abord, ce directeur {v:est} assez {a:froid}, mais il reste très juste.",
+              "初见时这位主任显得颇为冷淡，但他处事很公道。",
+              "人作主语时 être froid 表「态度冷淡」，区别于感觉冷的 avoir froid"
             ]
           ]
         }
@@ -17444,7 +17484,7 @@
         {
           "wrong": "Nous avons dépensé deux heures au musée.",
           "right": "Nous avons {v:passé} deux heures au musée.",
-          "why": "受英语 spend time 影响把花时间说成 dépenser。花费时间用 passer，dépenser 用于花钱或消耗精力。",
+          "why": "受英语 spend time 影响把在博物馆度过两小时说成 dépenser。中性表达「度过、停留」时间用 passer；dépenser 表花钱，用于时间时偏「耗费、消耗」义，与逛博物馆的度过义不符。",
           "tag": "mc-passer-depenser"
         },
         {
@@ -17500,7 +17540,7 @@
         {
           "a": "Il passe beaucoup de temps à cuisiner.",
           "b": "Il dépense beaucoup d'argent en livres.",
-          "d": "花费时间用 passer；花费金钱用 dépenser",
+          "d": "中性度过或花时间做某事用 passer；花钱或消耗资源用 dépenser",
           "tag": "mc-passer-depenser"
         }
       ],
@@ -17688,16 +17728,7 @@
           "y": "avoir soif 加强程度常用 très（也可用 vraiment 等）；原句正确"
         },
         { "match": "J'ai mal à la tête.", "g": "mc-avoir-tres-etats" },
-        {
-          "match": "Ce n'est pas un ami intime, loin de là, mais c'est un voisin sympa : je l'aime bien.",
-          "g": "mc-aimer-degres",
-          "y": "对人表示友善的好感用 aimer bien（弱于不加副词的 aimer）",
-          "e": {
-            "aime": "前文 pas un ami intime 说明只是泛泛好感，不能用表深爱的 aimer",
-            "aime beaucoup": "前文 pas un ami intime, loin de là 表明交情很浅，与表达深厚情谊的 aime beaucoup 矛盾",
-            "aime bon": "前文语境需修饰动词，bon 是形容词，不能修饰动词 aimer"
-          }
-        },
+        { "match": "Ce n'est pas un ami intime, loin de là, mais c'est un voisin sympa : je l'aime bien.", "drop": true },
         {
           "match": "Julien a demandé Claire en mariage en lui disant : « Je t'aime ! »",
           "g": "mc-aimer-degres",
@@ -17708,16 +17739,7 @@
             "aime très": "后文引语 « Je t'aime ! » 需动词表达，très 不能单独修饰动词 aimer"
           }
         },
-        {
-          "match": "Je ne suis pas amoureux d'elle, mais c'est ma meilleure amie depuis dix ans et elle compte énormément pour moi : je l'aime beaucoup.",
-          "g": "mc-aimer-degres",
-          "y": "前文排除爱情且强调十年挚友的深厚情谊，用 aimer beaucoup",
-          "e": {
-            "aime": "前文 pas amoureux d'elle 排除了爱情表白，不加副词的 aime 与语境矛盾",
-            "aime bien": "前文 meilleure amie depuis dix ans 与 compte énormément 强调深厚情谊，aimer bien 语气过轻",
-            "aime très": "后文修饰动词 aimer 表对 meilleure amie 的情谊时，très 不能单独修饰动词"
-          }
-        },
+        { "match": "Je ne suis pas amoureux d'elle, mais c'est ma meilleure amie depuis dix ans et elle compte énormément pour moi : je l'aime beaucoup.", "drop": true },
         { "match": "Chloé n'est pas encore une amie proche, mais c'est une camarade de classe sympa : je l'aime bien.", "g": "mc-aimer-degres" },
         {
           "match": "La nouvelle comptable est très aimable, même si je la connais à peine : je l'aime.",
@@ -17728,9 +17750,9 @@
         {
           "match": "Je te présente mon nouveau collègue, il est arrivé lundi.",
           "g": "mc-neuf-nouveau",
-          "y": "形容新来的同事（人）且前置用 nouveau（neuf 后置指全新物品或抽象创新义，不形容人）",
+          "y": "形容「新来的」同事且前置用 nouveau（neuf 后置表全新未用或创新，不表「新来的」这一义）",
           "e": {
-            "neuf": "宾语 collègue 指人，neuf 后置用于全新物品或抽象创新义，不形容人",
+            "neuf": "后半句 il est arrivé lundi 表明是「新来的」同事且空格前置，须用 nouveau；neuf 后置不表「新来的」这一义",
             "nouvel": "nouvel 用于元音或哑音 h 开头的阳性单数名词前；collègue 以辅音 c 开头，须用 nouveau",
             "nouvelle": "前文 mon 与后半句 il 表明 collègue 为阳性，不能用阴性 nouvelle"
           }
@@ -17749,7 +17771,7 @@
         {
           "match": "J'ai rencontré mon neuf professeur de français ce matin.",
           "g": "mc-neuf-nouveau",
-          "y": "形容新来的老师（人）且前置须用 nouveau；neuf 后置用于全新物品或抽象创新义，不形容人 → nouveau"
+          "y": "形容「新来的」老师且放在名词前须用 nouveau；neuf 后置表全新或创新，不表「新来的」这一义 → nouveau"
         },
         { "match": "Passe un bon jour au bord de la mer !", "g": "mc-an-jour-duree" },
         { "match": "Elle a acheté un vélo neuf dans un magasin de sport.", "g": "mc-neuf-nouveau" },
@@ -17796,7 +17818,7 @@
         { "match": "Demain matin, je dois amener ma voiture au garage pour la révision.", "g": "mc-amener-apporter" },
         { "match": "Chaque matin, j'apporte mes deux enfants à l'école avant d'aller au bureau.", "g": "mc-amener-apporter" },
         { "match": "L'été prochain, mes parents emmènent mon petit frère en colonie de vacances.", "g": "mc-amener-apporter" },
-        { "match": "Dans la forêt silencieuse, j'entends un oiseau chanter au loin.", "g": "mc-voir-entendre-sens" },
+        { "match": "Malgré ses écouteurs, Paul entend encore le bruit des travaux dans la rue.", "g": "mc-voir-entendre-sens" },
         { "match": "Ne parle pas si fort : j'écoute les informations à la radio.", "g": "mc-voir-entendre-sens" },
         { "match": "Regarde bien cette affiche : tu vois le numéro de téléphone en bas ?", "g": "mc-voir-entendre-sens" },
         { "match": "Vendredi soir, nous allons voir un film au cinéma du quartier.", "g": "mc-voir-entendre-sens" },
@@ -17831,7 +17853,25 @@
         { "match": "Fais attention à la poêle, il faut retourner la crêpe avant qu'elle ne brûle.", "g": "mc-verb-secondary-senses" },
         { "match": "Salut Théo, ça fait longtemps ! Quoi de neuf depuis l'été dernier ?", "g": "mc-verb-secondary-senses" },
         { "match": "Dans un registre soutenu, on peut répondre : « J'entends bien vos réserves, mais le délai reste fixe. »", "g": "mc-verb-secondary-senses" },
-        { "match": "Entre amis, on entend souvent : « On va au concert ce soir, tu es chaud ? »", "g": "mc-verb-secondary-senses" }
+        { "match": "Entre amis, on entend souvent : « On va au concert ce soir, tu es chaud ? »", "g": "mc-verb-secondary-senses" },
+        { "match": "Ce n'est qu'un collègue rencontré le mois dernier, pas un amour : je l'aime bien, sans plus.", "g": "mc-aimer-degres" },
+        { "match": "Je ne suis pas amoureux de Clara, mais c'est ma meilleure amie depuis dix ans : je l'aime beaucoup.", "g": "mc-aimer-degres" },
+        { "match": "Le festival de cinéma a lieu chaque année en mai à Cannes.", "g": "mc-avoir-etats" },
+        { "match": "Depuis notre déménagement dans cette maison calme, nous sommes bien ici.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Quand on entre dans la boulangerie le matin, les croissants chauds sentent bon.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Avec ce nouvel itinéraire, la route est bien meilleure qu'avant.", "g": "mc-tres-beaucoup" },
+        { "match": "Après trois heures dans le vent, j'ai si froid que mes mains tremblent.", "g": "mc-avoir-tres-etats" },
+        { "match": "J'ai tellement envie de dormir après ce voyage de nuit !", "g": "mc-avoir-tres-etats" },
+        { "match": "Dormir huit heures par nuit, c'est bon pour la santé et pour la mémoire.", "g": "mc-cest-bon-bien" },
+        { "match": "L'année dernière, notre école a ouvert une nouvelle médiathèque.", "g": "mc-an-jour-duree" },
+        { "match": "Dans une conversation familière entre amis, on entend souvent : « Tu amènes le dessert ce soir ? »", "g": "mc-amener-apporter" },
+        { "match": "Ne dérange pas Lucas maintenant : il regarde un documentaire passionnant à la télévision.", "g": "mc-voir-entendre-sens" },
+        { "match": "À dix-huit heures, les employés sortent du bâtiment par la porte principale.", "g": "mc-partir-sortir-quitter" },
+        { "match": "À Montréal, il est tout à fait usuel de dire : « Dimanche, je vais visiter ma grand-mère. »", "g": "mc-visiter-savoir-variants" },
+        { "match": "Dans ce récit d'aventure, les marins avaient grand-soif après trois jours en mer.", "g": "mc-visiter-savoir-variants" },
+        { "match": "Dans cette nouvelle classique, la voyageuse eut grand-peur en entendant le tonnerre.", "g": "mc-visiter-savoir-variants" },
+        { "match": "Lors de l'entretien, le recruteur était très froid, sans sourire une seule fois.", "g": "mc-verb-secondary-senses" },
+        { "match": "Après six mois de chantier, cet ancien théâtre a été remis à neuf.", "g": "mc-verb-secondary-senses" }
       ]
     },
     "nombres-temps": {

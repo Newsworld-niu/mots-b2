@@ -181,7 +181,8 @@
         { "s": "Ma sœur a dix-huit ans." },
         { "s": "Ferme la fenêtre, s'il te plaît, j'ai froid." },
         { "s": "Tu as raison, j'aurais dû t'écouter." },
-        { "s": "Je pense que tu as tort de refuser cette proposition." }
+        { "s": "Je pense que tu as tort de refuser cette proposition." },
+        { "s": "Le festival de cinéma a lieu chaque année en mai à Cannes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir + 无冠词名词短语", "status": "unchecked" },
@@ -507,6 +508,7 @@
       "drills": [
         { "s": "Elle chante très bien." },
         { "s": "Nous avons mangé un très bon gâteau au chocolat." },
+        { "s": "C'est un mauvais moment pour lui parler de ce problème." },
         { "s": "Nous avons pris un train rapide pour arriver avant midi." },
         { "s": "Tu parles trop vite, je n'arrive pas à tout noter." },
         { "s": "J'ai mal dormi à cause des travaux dans la rue." }
@@ -554,10 +556,13 @@
       "cue": "bon 作不变形副词，使用更自然",
       "examples": [
         "Il fait {a:bon} sur la terrasse et ces fleurs sentent {a:bon}.",
-        "Nos voisins sont des gens {a:bien}, et je me sens {a:bien} dans ce quartier."
+        "Nos voisins sont des gens {a:bien}, et je me sens {a:bien} dans ce quartier.",
+        "Nous sommes {a:bien} dans cet appartement lumineux, et l'équipe a tenu {a:bon} malgré la pluie."
       ],
       "drills": [
         { "s": "En mai, il fait bon sur la terrasse et le jasmin sent très bon." },
+        { "s": "Quand on entre dans la boulangerie le matin, les croissants chauds sentent bon." },
+        { "s": "Depuis notre déménagement dans cette maison calme, nous sommes bien ici." },
         { "s": "Ce quartier est calme : nos voisins sont des gens bien." },
         { "s": "Malgré le froid, l'équipe a tenu bon jusqu'à la fin de la course." }
       ],
@@ -631,10 +636,12 @@
       "cue": "或修饰比较级与 trop",
       "examples": [
         "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
-        "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent."
+        "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent.",
+        "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue."
       ],
       "drills": [
         { "s": "Ce livre est beaucoup plus court que le roman précédent." },
+        { "s": "Avec ce nouvel itinéraire, la route est bien meilleure qu'avant." },
         { "s": "Ce sac à dos est beaucoup trop lourd pour un enfant de six ans." }
       ],
       "refs": [
@@ -697,13 +704,17 @@
       "cue": "加强程度最常用 très，也可用 vraiment、si、tellement",
       "examples": [
         "Après deux heures de marche, j'{v:ai} {k:très} soif et {k:très} faim.",
-        "Ce soir j'{v:ai} {k:vraiment} faim : j'ai une {a:grande} faim après ce voyage."
+        "Ce soir j'{v:ai} {k:vraiment} faim : j'ai une {a:grande} faim après ce voyage.",
+        "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie de partir en mer."
       ],
       "drills": [
         { "s": "J'ai très faim." },
         { "s": "En hiver, sans chauffage, nous avons très froid dans cette maison." },
         { "s": "Ma petite nièce a très peur des chiens dans la rue." },
-        { "s": "Après six heures de route sans pause, j'ai une grande faim." }
+        { "s": "Romain a très sommeil parce qu'il s'est couché à deux heures du matin." },
+        { "s": "Après six heures de route sans pause, j'ai une grande faim." },
+        { "s": "Après trois heures dans le vent, j'ai si froid que mes mains tremblent." },
+        { "s": "J'ai tellement envie de dormir après ce voyage de nuit !" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir + 无冠词感受名词的程度修饰", "status": "unchecked" },
@@ -810,6 +821,25 @@
       "from": ["F-34", "A-25", "O-35"]
     },
     {
+      "id": "mc-cest-bon-bien-overlap",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-cest-bon-bien",
+      "claim": "在有益健康、放松或结果令人满意等语境下，c'est bon（侧重身体益处与感受）与 c'est bien（侧重行为习惯评价）存在重叠读法，按侧重选用更自然。",
+      "cue": "两者存在重叠读法",
+      "examples": [
+        "Marcher trente minutes par jour, c'est {a:bon} pour la santé ; le faire régulièrement, c'est {a:bien} !"
+      ],
+      "drills": [
+        { "s": "Dormir huit heures par nuit, c'est bon pour la santé et pour la mémoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est bon 与 c'est bien 的重叠评价语境", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性表语 bon 与 bien 边界", "status": "unchecked" }
+      ],
+      "from": ["A-26"]
+    },
+    {
       "id": "mc-aimer-people-nuance",
       "kind": "condition",
       "strength": "must",
@@ -821,9 +851,9 @@
         "Antoine est mon meilleur ami, je l'{v:aime beaucoup}."
       ],
       "drills": [
-        { "s": "Ce n'est pas un ami intime, loin de là, mais c'est un voisin sympa : je l'aime bien." },
+        { "s": "Ce n'est qu'un collègue rencontré le mois dernier, pas un amour : je l'aime bien, sans plus." },
         { "s": "Julien a demandé Claire en mariage en lui disant : « Je t'aime ! »" },
-        { "s": "Je ne suis pas amoureux d'elle, mais c'est ma meilleure amie depuis dix ans et elle compte énormément pour moi : je l'aime beaucoup." },
+        { "s": "Je ne suis pas amoureux de Clara, mais c'est ma meilleure amie depuis dix ans : je l'aime beaucoup." },
         { "s": "La nouvelle comptable est très aimable, même si je la connais à peine : je l'aime." }
       ],
       "refs": [
@@ -915,6 +945,7 @@
       "drills": [
         { "s": "Il a travaillé sur ce dictionnaire pendant dix longues années." },
         { "s": "L'an dernier, notre club a organisé un tournoi très réussi." },
+        { "s": "L'année dernière, notre école a ouvert une nouvelle médiathèque." },
         { "s": "Chaque année, notre village organise une fête de la musique." }
       ],
       "refs": [
@@ -928,7 +959,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "mc-neuf-nouveau",
-      "claim": "nouveau / nouvel / nouvelle 前置表「新换的、新来的」（可修饰人与物），neuf / neuve 后置表全新未用且不形容人（主讲 adj-place#adj-nouveau-neuf-nuances）。",
+      "claim": "nouveau / nouvel / nouvelle 前置表「新换的、新来的」（如新同事、新老师），neuf / neuve 后置表全新未用，不表「新来的」义（主讲 adj-place#adj-nouveau-neuf-nuances）。",
       "cue": "nouveau（阴性 nouvelle",
       "examples": [
         "Elle a une {a:nouvelle} voiture, mais elle n'est pas {a:neuve}.",
@@ -1036,10 +1067,12 @@
       "claim": "日常口语里常听见用 amener 搭配随身物品，但标准正式写作里带物品推荐用 apporter / emporter。",
       "cue": "标准正式写作里带物品推荐用 apporter / emporter",
       "examples": [
-        "Demain matin, j'{v:amène} ma voiture au garage, puis j'{v:apporte} le dossier au bureau."
+        "À l'oral on entend « J'{v:amène} le gâteau », mais à l'écrit soigné on préfère « J'{v:apporte} le gâteau »."
       ],
       "drills": [
-        { "s": "Merci pour l'invitation : je vous apporte un bouquet de fleurs." }
+        { "s": "Dans une conversation familière entre amis, on entend souvent : « Tu amènes le dessert ce soir ? »" },
+        { "s": "Merci pour l'invitation : je vous apporte un bouquet de fleurs." },
+        { "s": "Au restaurant, quand on est pressé, on commande des plats à emporter." }
       ],
       "refs": [
         {
@@ -1065,9 +1098,10 @@
         "Regarde bien ce tableau : tu {v:vois} la signature en bas à droite ?"
       ],
       "drills": [
-        { "s": "Dans la forêt silencieuse, j'entends un oiseau chanter au loin." },
+        { "s": "Malgré ses écouteurs, Paul entend encore le bruit des travaux dans la rue." },
         { "s": "Ne parle pas si fort : j'écoute les informations à la radio." },
-        { "s": "Regarde bien cette affiche : tu vois le numéro de téléphone en bas ?" }
+        { "s": "Regarde bien cette affiche : tu vois le numéro de téléphone en bas ?" },
+        { "s": "Ne dérange pas Lucas maintenant : il regarde un documentaire passionnant à la télévision." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "感官动词结果与主动动作区分", "status": "unchecked" },
@@ -1154,7 +1188,8 @@
         "Vendredi soir, nous {v:sortons} avec des collègues dans le centre."
       ],
       "drills": [
-        { "s": "Vendredi soir, nous sortons avec des amis dans un petit bistrot." }
+        { "s": "Vendredi soir, nous sortons avec des amis dans un petit bistrot." },
+        { "s": "À dix-huit heures, les employés sortent du bâtiment par la porte principale." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "sortir 与 partir 的语义边界", "status": "unchecked" },
@@ -1243,8 +1278,8 @@
       "kind": "error",
       "strength": "must",
       "rule": "mc-passer-depenser",
-      "claim": "花费或度过时间用 passer，花费金钱或资源用 dépenser；避免受英语 spend time 影响写成 *dépenser deux heures。",
-      "cue": "度过或花费时间用 passer",
+      "claim": "中性「度过、陪伴、花时间做某事」用 passer，花费金钱或消耗资源用 dépenser（dépenser du temps 偏「耗费、消耗」义）；日常度过时间不混用 dépenser（如 *Nous avons dépensé deux heures au musée）。",
+      "cue": "中性地「度过、陪伴、花时间做某事」用 passer",
       "wrong": ["Nous avons dépensé deux heures au musée."],
       "examples": [
         "Nous {v:passons} deux heures par semaine à lire des articles en français.",
@@ -1271,10 +1306,12 @@
       "claim": "医生巡诊、慈善 / 宗教探视及比利时、瑞士、加拿大法语中 visiter + 人属合法语域或地域用法，读到能认。",
       "cue": "职业、慈善或宗教探视",
       "examples": [
-        "Chaque matin, le médecin {v:visite} ses patients dans le service de cardiologie."
+        "Chaque matin, le médecin {v:visite} ses patients dans le service de cardiologie.",
+        "Au Québec ou en Belgique, on entend naturellement : « Dimanche, je vais {v:visiter} mes parents. »"
       ],
       "drills": [
-        { "s": "À l'hôpital, le médecin visite ses patients chaque matin dès huit heures." }
+        { "s": "À l'hôpital, le médecin visite ses patients chaque matin dès huit heures." },
+        { "s": "À Montréal, il est tout à fait usuel de dire : « Dimanche, je vais visiter ma grand-mère. »" }
       ],
       "refs": [
         {
@@ -1315,10 +1352,13 @@
       "claim": "书面语加强表达 avoir grand-faim / grand-soif / grand-peur，读到能认。",
       "cue": "书面语见 avoir grand-faim",
       "examples": [
-        "Dans ce récit classique, le voyageur marche {a:tout le jour} et finit par avoir {a:grand-faim}."
+        "Dans ce récit classique, le voyageur marche {a:tout le jour} et finit par avoir {a:grand-faim}.",
+        "Après cette longue traversée du désert, ils avaient {a:grand-soif} et {a:grand-peur} de se perdre."
       ],
       "drills": [
-        { "s": "Dans ce récit littéraire, après une longue marche dans la neige, le voyageur a grand-faim." }
+        { "s": "Dans ce récit littéraire, après une longue marche dans la neige, le voyageur a grand-faim." },
+        { "s": "Dans ce récit d'aventure, les marins avaient grand-soif après trois jours en mer." },
+        { "s": "Dans cette nouvelle classique, la voyageuse eut grand-peur en entendant le tonnerre." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "grand- 复合无冠词短语", "status": "unchecked" },
@@ -1379,10 +1419,12 @@
       "claim": "人作主语时 être chaud 口语表「跃跃欲试」，être froid 表「性格冷淡」，与 avoir chaud / froid 语义不同，读到能认。",
       "cue": "人作主语时 être chaud 口语表「对某事跃跃欲试」",
       "examples": [
-        "On organise une randonnée dimanche, tu {v:es} {a:chaud} ? — Salut, quoi de {a:neuf} ?"
+        "On organise une randonnée dimanche, tu {v:es} {a:chaud} ? — Salut, quoi de {a:neuf} ?",
+        "Au premier abord, ce directeur {v:est} assez {a:froid}, mais il reste très juste."
       ],
       "drills": [
-        { "s": "Entre amis, on entend souvent : « On va au concert ce soir, tu es chaud ? »" }
+        { "s": "Entre amis, on entend souvent : « On va au concert ce soir, tu es chaud ? »" },
+        { "s": "Lors de l'entretien, le recruteur était très froid, sans sourire une seule fois." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "être chaud / froid 的语义分化", "status": "unchecked" },
@@ -1403,6 +1445,7 @@
       ],
       "drills": [
         { "s": "Salut Théo, ça fait longtemps ! Quoi de neuf depuis l'été dernier ?" },
+        { "s": "Après six mois de chantier, cet ancien théâtre a été remis à neuf." },
         { "s": "Dans un registre soutenu, on peut répondre : « J'entends bien vos réserves, mais le délai reste fixe. »" }
       ],
       "refs": [

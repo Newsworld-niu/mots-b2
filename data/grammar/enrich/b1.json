@@ -10567,6 +10567,11 @@
               "Cet exercice se résout facile{a:ment} si l'on lit la consigne.",
               "只要读清要求，这道练习很容易解开。",
               "阴阳同形的 -e 结尾形容词 facile 直接加 -ment"
+            ],
+            [
+              "Il faut absolu{a:ment} vérifier ce détail avant d'envoyer le colis.",
+              "寄出包裹前务必核对这个细节。",
+              "元音 -u 结尾形容词 absolu 直接加 -ment"
             ]
           ]
         },
@@ -10623,6 +10628,11 @@
               "Ce train roule {a:vite} et rejoint rapidement le centre-ville.",
               "这趟列车开得很快，能迅速抵达市中心。",
               "rapide 对应副词 vite 或 rapidement"
+            ],
+            [
+              "Dans ce conte ancien, le courrier partit {a:vitement} porter la nouvelle.",
+              "在这个古老故事里，信使疾步前去报信。",
+              "旧式词形 vitement 在古典文本中读到能认，当代改用 vite / rapidement"
             ]
           ]
         },
@@ -10656,6 +10666,16 @@
               "Elle a {a:déjà} rendu son rapport, et elle a {a:beaucoup} lu cet été.",
               "她已经交了报告，这个夏天读了不少书。",
               "déjà、beaucoup 中性语序居中更常见"
+            ],
+            [
+              "Il a {a:mal} dormi hier, et il n'a pas {a:encore} fini son devoir.",
+              "他昨晚没睡好，而且还没写完作业。",
+              "复合时态里 mal 与否定中的 encore 常放在助动词与分词之间"
+            ],
+            [
+              "Nous avons {a:toujours} aimé ce quartier ; cet été, nous y sommes venus {a:souvent}.",
+              "我们一直很喜欢这个街区；今年夏天我们经常来这儿。",
+              "toujours 中性语序居中；souvent 置于过去分词后表强调也合法"
             ]
           ]
         },
@@ -10684,6 +10704,21 @@
               "Je le regrette sincèr{a:ement}, mais il suit cette consigne aveugl{a:ément}.",
               "我由衷感到抱歉，不过他正盲目听从这条指令。",
               "sincèrement 保留 è；aveuglément 为次常见 -ément 词"
+            ],
+            [
+              "Il vit intens{a:ément} chaque projet, et ce principe est commun{a:ément} admis.",
+              "他全身心投入每个项目，而且这项原则被普遍认可。",
+              "intense → intensément；commun → communément"
+            ],
+            [
+              "Cet outil se range commod{a:ément} dans le tiroir ; le jury a réagi sévèr{a:ement}.",
+              "这件工具能方便地收进抽屉；评委会反应很严厉。",
+              "commode → commodément；sévère 保留开口 è → sévèrement"
+            ],
+            [
+              "Elle s'en souvient confus{a:ément}, et il poursuit obscur{a:ément} ses recherches.",
+              "她对此印象模糊，而他默默地继续着自己的研究。",
+              "次常见 -ément 词：confusément 与 obscurément，读到能认"
             ]
           ]
         },
@@ -10740,6 +10775,21 @@
               "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors.",
               "我们昨天见到了邻居，还在户外吃了午饭。",
               "时间定位副词 hier 与地点副词 dehors 放在过去分词之后"
+            ],
+            [
+              "Dans ce poème, le narrateur avoue qu'il l'{v:a} {a:partout} {v:cherchée}.",
+              "在这首诗里，叙述者坦言自己曾到处寻觅过她。",
+              "书面文学语境中偶见 partout 夹在助动词与分词之间，读到能认"
+            ],
+            [
+              "Elle {v:est partie} tôt aujourd'hui, et son collègue {v:aura fini} ce rapport demain.",
+              "她今天早早就出发了，她同事明天就会写完这份报告。",
+              "时间定位副词 tôt、aujourd'hui、demain 在复合时态中置于过去分词之后"
+            ],
+            [
+              "Nous {v:sommes venus} ici l'été dernier, et nous {v:avons laissé} nos valises là.",
+              "去年夏天我们来过这里，还把行李放在了那边。",
+              "地点副词 ici、là 常规放在过去分词之后"
             ]
           ]
         },
@@ -10773,6 +10823,16 @@
               "Elle préfère ne {a:rien} dire et {a:tout} vérifier avant d'envoyer le courriel.",
               "她宁可什么也不说，发邮件前把一切核对一遍。",
               "tout、rien 放不定式前作宾语代词，区别于方式副词"
+            ],
+            [
+              "Pour {a:mieux} dormir, il vaut mieux ne pas {a:trop} manger ni {a:mal} digérer le soir.",
+              "想睡得更好，晚上最好不要吃太多，也别消化不良。",
+              "短副词 mieux、trop、mal 修饰不定式时推荐前置"
+            ],
+            [
+              "Il préfère {v:parler} lentement et {v:partir} demain ; il veut {a:bien} rester ici.",
+              "他宁愿慢慢讲、明天动身；他也乐意留在这里。",
+              "长方式与地时副词多置于不定式后；bien 随所修饰动词改变位置"
             ]
           ]
         },
@@ -10806,6 +10866,11 @@
               "Elle laisse les fenêtres {a:grandes} ouvertes et pose des roses {a:fraîches} cueillies sur la table.",
               "她把窗户大大敞开，把刚摘下的玫瑰放在桌上。",
               "grand ouvert、frais cueilli 书面习惯配合，读到能认"
+            ],
+            [
+              "Ces choristes ne chantent jamais {a:faux}, même sans accompagnement.",
+              "这些合唱团员即使无伴奏也从不跑调。",
+              "chanter faux 中 faux 直接作副词不变形"
             ]
           ]
         },
@@ -10839,6 +10904,11 @@
               "C'est une {a:tout} autre histoire ; nous acceptons {a:toute} autre proposition.",
               "那是截然不同的另一回事；其他任何建议我们都接受。",
               "tout autre（全然不同）vs toute autre（任何别的），读到能认"
+            ],
+            [
+              "Elle est {a:tout} heureuse de te revoir.",
+              "她再见到你非常高兴。",
+              "heureuse 以哑音 h 开头，副词 tout 保持不变"
             ]
           ]
         },
@@ -10867,6 +10937,11 @@
               "Votre conférence était {k:fort} intéressante ; nous sommes {k:bien} satisfaits du résultat.",
               "您的讲座非常精彩；我们对结果相当满意。",
               "fort 偏书面正式，bien 语气较温和"
+            ],
+            [
+              "Claire est {k:très} curieuse et elle lit {k:beaucoup} le soir.",
+              "克莱尔非常好学，晚上读很多书。",
+              "原级形容词前用 très，修饰动词用 beaucoup（详讲见 A2「易混词」）"
             ]
           ]
         },
@@ -10905,6 +10980,11 @@
               "Il a {k:à peine} dix minutes avant son train, et il a {k:aussi} un sac à récupérer.",
               "他离火车发车仅仅剩十分钟，而且还得去取一个包。",
               "à peine 接数词表「仅仅」；句中 aussi 表「也」"
+            ],
+            [
+              "Ce train est {k:aussi} rapide que l'avion, et il est {k:aussi} plus silencieux.",
+              "这趟火车和飞机一样快，而且也更安静。",
+              "aussi + 形容词 + que 表同级比较；动词后 aussi 表「也」"
             ]
           ]
         },
@@ -10941,7 +11021,7 @@
           "tier": "advanced",
           "group": "易混副词拼写辨别",
           "h": "同音辨别：plutôt / plus tôt、quelquefois、bientôt、davantage",
-          "text": "四组读音相同或相近的副词靠词义与结构区分：{a:plutôt}（连写，表「宁可、相当」）vs {a:plus tôt}（分写，时间比较级「更早」，反义 plus tard）；{a:quelquefois}（连写，副词「有时」）vs {a:quelques fois}（分写，限定词 quelques + 名词 fois「几次」，着重次数）；{a:bientôt}（连写，副词「很快、不久」）vs {a:bien tôt}（分写，程度副词 bien + tôt「很早、太早」）；{a:davantage}（连写，副词「更多」，与动词连用，不接 que 比较；分写的 d'avantage 仅在名词「好处」义中使用，如 aucun avantage）。",
+          "text": "四组读音相同或相近的副词靠词义与结构区分：{a:plutôt}（连写，表「宁可、相当」）vs {a:plus tôt}（分写，时间比较级「更早」，反义 plus tard）；{a:quelquefois}（连写，副词「有时」）vs {a:quelques fois}（分写，限定词 quelques + 名词 fois「几次」，着重次数）；{a:bientôt}（连写，副词「很快、不久」）vs {a:bien tôt}（分写，程度副词 bien + tôt「很早、太早」）；{a:davantage}（连写，副词「更多」，修饰动词，也可接 que 构成比较，偏书面；分写的 d'avantage 仅在名词「好处」义中使用，如 aucun avantage）。",
           "formula": [
             "{a:plutôt}（宁可 / 相当）↔ {a:plus tôt}（更早）· {a:bientôt}（不久）↔ {a:bien tôt}（太早）",
             "{a:quelquefois}（有时）↔ {a:quelques fois}（几次）· 动词 + {a:davantage}（更多）"
@@ -11050,6 +11130,11 @@
               "Il n'a pas gagné, mais {k:du moins} {v:a-t-il} essayé jusqu'au bout.",
               "他没有获胜，但至少坚持尝试到底。",
               "书面句首 du moins 触发可选倒装，读到能认"
+            ],
+            [
+              "{k:En vain} {v:a-t-il} cherché la clé dans toute la maison.",
+              "他徒劳地在全屋找遍了钥匙。",
+              "书面句首 en vain 可触发可选倒装，读到能认"
             ]
           ]
         }
@@ -11175,7 +11260,7 @@
             [
               "{a:davantage}（更多，修饰动词）",
               "d'avantage（介词 + 名词「好处」）",
-              "修饰动词表「更多」连写，不接 que"
+              "修饰动词表「更多」连写（可接 que 比较，偏书面）"
             ]
           ]
         }
@@ -11491,7 +11576,28 @@
         { "match": "Mon frère habite actuellement à Strasbourg, mais il reviendra à Lyon l'an prochain.", "g": "adv-sense-shifts" },
         { "match": "Si la salle principale est complète, nous pourrons éventuellement réserver l'annexe.", "g": "adv-sense-shifts" },
         { "match": "Ainsi s'achève ce colloque consacré aux énergies renouvelables.", "g": "adv-sense-shifts" },
-        { "match": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat.", "g": "adv-sense-shifts" }
+        { "match": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat.", "g": "adv-sense-shifts" },
+        { "match": "Cet été, nous sommes venus souvent pique-niquer au bord du lac.", "g": "adv-position-basic" },
+        { "match": "Tu n'as pas encore envoyé le rapport au directeur ?", "g": "adv-position-basic" },
+        { "match": "Pendant toute la semaine, l'équipe a travaillé intensément pour livrer le prototype.", "g": "adv-ement-accent" },
+        { "match": "Cette règle grammaticale est communément admise dans les manuels.", "g": "adv-ement-accent" },
+        { "match": "Ce petit bureau pliable se range commodement derrière la porte.", "g": "adv-ement-accent" },
+        { "match": "Je vous remercie sincèrement pour votre accueil chaleureux.", "g": "adv-ement-accent" },
+        { "match": "Dans ce roman policier, le témoin ressent obscurément qu'on lui cache la vérité.", "g": "adv-ement-accent", "tier": "detail" },
+        { "match": "Le facteur avait du retard hier, mais il est passé aujourd'hui avant neuf heures.", "g": "adv-position-long-place-time" },
+        { "match": "Ne t'inquiète pas : l'architecte aura demain terminé et pourra nous appeler.", "g": "adv-position-long-place-time" },
+        { "match": "Ne cherche plus ton manteau : Paul l'a laissé là, près de l'entrée.", "g": "adv-position-long-place-time" },
+        { "match": "Ce manuel aide les débutants à mieux comprendre la phonétique.", "g": "adv-position-inf-neg" },
+        { "match": "Attention à ne pas mal interpréter cette clause du contrat.", "g": "adv-position-inf-neg" },
+        { "match": "Nous devons partir demain pour arriver avant l'ouverture du salon.", "g": "adv-position-inf-neg" },
+        { "match": "Pour se faire comprendre de tous, il faut parler lentement devant ce public.", "g": "adv-position-inf-neg" },
+        { "match": "Par prudence, l'avocat lui conseille de ne rien signer avant demain.", "g": "adv-position-inf-neg" },
+        { "match": "Après cette courte sieste, il n'est pas vraiment reposé.", "g": "adv-position-inf-neg" },
+        { "match": "Après cette longue journée de marche, les randonneurs sont bien fatigués.", "g": "adv-degree-intensifiers" },
+        { "match": "Paul aime beaucoup Lyon et il y travaille aussi depuis trois ans.", "g": "adv-front-inversion" },
+        { "match": "Ce nouveau train est aussi silencieux que le métro moderne.", "g": "adv-front-inversion" },
+        { "match": "Prends place dans la salle : le concert va bientôt commencer.", "g": "adv-plutot-quelquefois" },
+        { "match": "En vain a-t-il tenté de joindre le service client avant la fermeture.", "g": "adv-sense-shifts" }
       ]
     },
     "cause-consequence": {

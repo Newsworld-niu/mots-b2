@@ -177,8 +177,10 @@
       "claim": "阳性以元音（-e、-i、-u、-é，含阴阳同形词）结尾的形容词直接在阳性词形后加 -ment。",
       "cue": "直接在阳性词形后加 -ment",
       "examples": [
+        "Il a répondu poli{a:ment} et l'équipe a participé active{a:ment}.",
         "Grâce à cette carte, les touristes trouvent ais{a:ément} leur chemin.",
-        "Cet exercice se résout facile{a:ment} si l'on lit la consigne."
+        "Cet exercice se résout facile{a:ment} si l'on lit la consigne.",
+        "Il faut absolu{a:ment} vérifier ce détail avant d'envoyer le colis."
       ],
       "drills": [
         { "s": "Il a répondu poliment à toutes les questions." },
@@ -335,7 +337,8 @@
       "claim": "vitement 在词典中标为旧式用法（非杜撰词），当代法语用 vite 或 rapidement，旧文本读到能认。",
       "cue": "vitement 标为旧式用法（读到能认",
       "examples": [
-        "Ce train roule {a:vite} et rejoint rapidement le centre-ville."
+        "Ce train roule {a:vite} et rejoint rapidement le centre-ville.",
+        "Dans ce conte ancien, le courrier partit {a:vitement} porter la nouvelle."
       ],
       "drills": [
         { "s": "Dans ce roman du XVIIe siècle, le messager part vitement prévenir le gouverneur." }
@@ -448,13 +451,19 @@
       "cue": "中性语序中更推荐夹在助动词和过去分词之间",
       "examples": [
         "Nous {v:avons} bien {v:compris} ce texte et vous {v:avez} trop {v:travaillé}.",
-        "Elle a {a:déjà} rendu son rapport, et elle a {a:beaucoup} lu cet été."
+        "Elle a {a:déjà} rendu son rapport, et elle a {a:beaucoup} lu cet été.",
+        "Il a {a:mal} dormi hier, et il n'a pas {a:encore} fini son devoir.",
+        "Nous avons {a:toujours} aimé ce quartier ; cet été, nous y sommes venus {a:souvent}."
       ],
       "drills": [
         { "s": "Nous avons bien compris ce texte dès la première lecture." },
         { "s": "Tu as déjà réservé nos billets de train pour Marseille ?" },
         { "s": "Pour le bilan du musée, j'ai beaucoup aimé cette exposition sur l'architecture." },
-        { "s": "L'hiver dernier, nous avons travaillé beaucoup pour préparer ce concours." }
+        { "s": "L'hiver dernier, nous avons travaillé beaucoup pour préparer ce concours." },
+        { "s": "Il a mal compris la consigne." },
+        { "s": "Vous avez trop travaillé cette semaine, prenez un peu de repos." },
+        { "s": "Cet été, nous sommes venus souvent pique-niquer au bord du lac." },
+        { "s": "Tu n'as pas encore envoyé le rapport au directeur ?" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态短副词位置", "status": "unchecked" },
@@ -479,13 +488,20 @@
       "cue": "将阴性词尾的 -e 改为闭音 -é 再加 -ment",
       "examples": [
         "Je vous remercie énorm{a:ément} pour votre aide.",
-        "Ce documentaire m'a profond{a:ément} marqué ; explique-moi précis{a:ément} la fin."
+        "Ce documentaire m'a profond{a:ément} marqué ; explique-moi précis{a:ément} la fin.",
+        "Je le regrette sincèr{a:ement}, mais il suit cette consigne aveugl{a:ément}.",
+        "Il vit intens{a:ément} chaque projet, et ce principe est commun{a:ément} admis.",
+        "Cet outil se range commod{a:ément} dans le tiroir ; le jury a réagi sévèr{a:ement}."
       ],
       "drills": [
         { "s": "Il m'a énormément aidé." },
         { "s": "Ce documentaire m'a profondément marqué." },
         { "s": "Explique-moi précisément ce qui s'est passé hier." },
-        { "s": "Le proviseur a parlé sévèrement aux élèves après cet incident." }
+        { "s": "Le proviseur a parlé sévèrement aux élèves après cet incident." },
+        { "s": "Pendant toute la semaine, l'équipe a travaillé intensément pour livrer le prototype." },
+        { "s": "Cette règle grammaticale est communément admise dans les manuels." },
+        { "s": "Ce petit bureau pliable se range commodement derrière la porte." },
+        { "s": "Je vous remercie sincèrement pour votre accueil chaleureux." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ément 副词组", "status": "unchecked" },
@@ -501,11 +517,13 @@
       "claim": "次常见 -ément 词（aveuglément、confusément、obscurément）读到能认。",
       "cue": "次常见词如 aveugle → aveuglément",
       "examples": [
-        "Je le regrette sincèr{a:ement}, mais il suit cette consigne aveugl{a:ément}."
+        "Je le regrette sincèr{a:ement}, mais il suit cette consigne aveugl{a:ément}.",
+        "Elle s'en souvient confus{a:ément}, et il poursuit obscur{a:ément} ses recherches."
       ],
       "drills": [
         { "s": "Il suit ce règlement aveuglément, sans jamais poser de questions." },
-        { "s": "Je me souviens confusément de cette rue que j'ai traversée enfant." }
+        { "s": "Je me souviens confusément de cette rue que j'ai traversée enfant." },
+        { "s": "Dans ce roman policier, le témoin ressent obscurément qu'on lui cache la vérité." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ément 副词词表", "status": "unchecked" },
@@ -563,12 +581,15 @@
       "cue": "时间定位副词（hier、demain、aujourd'hui",
       "examples": [
         "Je l'{v:ai cherché} partout et mon train {v:est arrivé} tard.",
-        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors."
+        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors.",
+        "Elle {v:est partie} tôt aujourd'hui, et son collègue {v:aura fini} ce rapport demain."
       ],
       "drills": [
         { "s": "Hier soir, mon train est arrivé tard à cause d'un incident technique." },
         { "s": "Le technicien est venu hier réparer la chaudière." },
-        { "s": "Les invités sont partis." }
+        { "s": "Les invités sont partis." },
+        { "s": "Le facteur avait du retard hier, mais il est passé aujourd'hui avant neuf heures." },
+        { "s": "Ne t'inquiète pas : l'architecte aura demain terminé et pourra nous appeler." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态时间副词位置", "status": "unchecked" },
@@ -592,7 +613,8 @@
       ],
       "drills": [
         { "s": "Paul l'a hier appelé dès son arrivée à Nice." },
-        { "s": "Ce matin, Paul s'est tôt réveillé pour aller courir au parc." }
+        { "s": "Ce matin, Paul s'est tôt réveillé pour aller courir au parc." },
+        { "s": "Ne t'inquiète pas : l'architecte aura demain terminé et pourra nous appeler." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态时间副词位置", "status": "unchecked" },
@@ -609,12 +631,14 @@
       "cue": "地点副词（ici、là、dehors、partout）常规同样放在过去分词之后",
       "examples": [
         "Je l'{v:ai cherché} partout et mon train {v:est arrivé} tard.",
-        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors."
+        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors.",
+        "Nous {v:sommes venus} ici l'été dernier, et nous {v:avons laissé} nos valises là."
       ],
       "drills": [
         { "s": "Comme il faisait doux, les enfants ont joué dehors toute l'après-midi." },
         { "s": "Nous sommes revenus ici trois ans après notre premier voyage." },
-        { "s": "Je l'ai cherché partout dans la maison." }
+        { "s": "Je l'ai cherché partout dans la maison." },
+        { "s": "Ne cherche plus ton manteau : Paul l'a laissé là, près de l'entrée." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "地点副词在复合时态中的位置", "status": "unchecked" },
@@ -630,7 +654,7 @@
       "claim": "文学或书面语中偶见 partout 夹在助动词与分词之间（Je l'ai partout cherchée），属少见文体移位，读到能认。",
       "cue": "书面语中偶见 partout 居中",
       "examples": [
-        "Je l'{v:ai cherché} partout et mon train {v:est arrivé} tard."
+        "Dans ce poème, le narrateur avoue qu'il l'{v:a} {a:partout} {v:cherchée}."
       ],
       "drills": [
         { "s": "Dans ce roman classique, le narrateur avoue qu'il l'a partout cherchée sans jamais la revoir." }
@@ -669,10 +693,17 @@
       "claim": "修饰不定式时，bien、mal、trop、mieux 等短副词推荐放在不定式前面，长副词或地时副词多放后面，并随所修饰动作改变位置。",
       "cue": "推荐放在不定式前面",
       "examples": [
-        "Relis ce paragraphe pour {a:bien} comprendre, puis réponds lentement."
+        "Relis ce paragraphe pour {a:bien} comprendre, puis réponds lentement.",
+        "Pour {a:mieux} dormir, il vaut mieux ne pas {a:trop} manger ni {a:mal} digérer le soir.",
+        "Il préfère {v:parler} lentement et {v:partir} demain ; il veut {a:bien} rester ici."
       ],
       "drills": [
-        { "s": "Elle promet de ne pas trop travailler ce week-end pour se reposer." }
+        { "s": "Elle promet de ne pas trop travailler ce week-end pour se reposer." },
+        { "s": "J'ai peur de ne pas bien dormir dans cet hôtel près de la gare." },
+        { "s": "Ce manuel aide les débutants à mieux comprendre la phonétique." },
+        { "s": "Attention à ne pas mal interpréter cette clause du contrat." },
+        { "s": "Nous devons partir demain pour arriver avant l'ouverture du salon." },
+        { "s": "Pour se faire comprendre de tous, il faut parler lentement devant ce public." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式前后的副词位置", "status": "unchecked" },
@@ -691,7 +722,8 @@
         "Elle préfère ne {a:rien} dire et {a:tout} vérifier avant d'envoyer le courriel."
       ],
       "drills": [
-        { "s": "Avant de signer le contrat, je dois vérifier tout." }
+        { "s": "Avant de signer le contrat, je dois vérifier tout." },
+        { "s": "Par prudence, l'avocat lui conseille de ne rien signer avant demain." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式前 tout 与 rien 的代词身份", "status": "unchecked" },
@@ -710,7 +742,8 @@
         "Il ne sort {k:pas} souvent le soir, mais il n'est {k:pas} vraiment fatigué."
       ],
       "drills": [
-        { "s": "En hiver, il ne sort pas souvent le soir parce qu'il fait nuit très tôt." }
+        { "s": "En hiver, il ne sort pas souvent le soir parce qu'il fait nuit très tôt." },
+        { "s": "Après cette courte sieste, il n'est pas vraiment reposé." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句中的副词位置与作用域", "status": "unchecked" },
@@ -752,11 +785,13 @@
       "examples": [
         "Ces chaussures coûtent {a:cher} et ces fraises sentent {a:bon}.",
         "Parle plus {a:fort} : ces étudiantes travaillent {a:dur} chaque soir.",
-        "Sans ses lunettes, elle ne voit pas {a:clair}, mais elle chante toujours {a:juste}."
+        "Sans ses lunettes, elle ne voit pas {a:clair}, mais elle chante toujours {a:juste}.",
+        "Ces choristes ne chantent jamais {a:faux}, même sans accompagnement."
       ],
       "drills": [
         { "s": "Cette voiture coûte cher." },
         { "s": "Parle plus fort, je ne t'entends pas." },
+        { "s": "Ces fraises du jardin sentent vraiment bon." },
         { "s": "Sans ses lunettes, ma grand-mère ne voit plus très clair." },
         { "s": "Ces choristes ne chantent jamais faux pendant les répétitions." },
         { "s": "Pour préparer l'examen, ces deux étudiantes travaillent dur chaque soir." }
@@ -821,7 +856,8 @@
       "cue": "在阳性形容词（无论单复数）前不变",
       "examples": [
         "Elle est restée {a:tout} étonnée, mais sa sœur était {a:toute} contente.",
-        "La marque lance de {a:tout} nouveaux vélos ; après cette gaffe, elles étaient {a:toutes} honteuses."
+        "La marque lance de {a:tout} nouveaux vélos ; après cette gaffe, elles étaient {a:toutes} honteuses.",
+        "Elle est {a:tout} heureuse de te revoir."
       ],
       "drills": [
         { "s": "La marque lance de tout nouveaux modèles de vélos cet automne." },
@@ -960,7 +996,7 @@
       "claim": "修饰原级形容词 / 副词用 très，修饰动词用 beaucoup（不单独用 très 修饰动词）；主讲在 mots-confondus。",
       "cue": "修饰原级形容词或副词用 très、修饰动词用 beaucoup",
       "examples": [
-        "Ce trajet est {k:beaucoup} plus rapide et ce train est {k:bien} mieux équipé."
+        "Claire est {k:très} curieuse et elle lit {k:beaucoup} le soir."
       ],
       "drills": [
         { "s": "Ce spectacle m'a beaucoup plu." },
@@ -1015,7 +1051,8 @@
         "Votre conférence était {k:fort} intéressante ; nous sommes {k:bien} satisfaits du résultat."
       ],
       "drills": [
-        { "s": "Dans son discours académique, l'historien a présenté une analyse fort pertinente." }
+        { "s": "Dans son discours académique, l'historien a présenté une analyse fort pertinente." },
+        { "s": "Après cette longue journée de marche, les randonneurs sont bien fatigués." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "强化副词 bien 与 fort", "status": "unchecked" },
@@ -1085,10 +1122,13 @@
       "cue": "aussi 放动词后表「也」",
       "examples": [
         "Le musée était fermé ; {k:aussi} {v:avons-nous} décidé de longer le fleuve.",
-        "Il a {k:à peine} dix minutes avant son train, et il a {k:aussi} un sac à récupérer."
+        "Il a {k:à peine} dix minutes avant son train, et il a {k:aussi} un sac à récupérer.",
+        "Ce train est {k:aussi} rapide que l'avion, et il est {k:aussi} plus silencieux."
       ],
       "drills": [
-        { "s": "Le musée était fermé ; aussi avons-nous décidé de longer le fleuve." }
+        { "s": "Le musée était fermé ; aussi avons-nous décidé de longer le fleuve." },
+        { "s": "Paul aime beaucoup Lyon et il y travaille aussi depuis trois ans." },
+        { "s": "Ce nouveau train est aussi silencieux que le métro moderne." }
       ],
       "refs": [
         {
@@ -1199,7 +1239,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "adv-plutot-quelquefois",
-      "claim": "区分 quelquefois（有时）/ quelques fois（几次）、bientôt（很快）/ bien tôt（太早），以及连写副词 davantage（不写成 d'avantage 修饰动词）。",
+      "claim": "区分 quelquefois（有时）/ quelques fois（几次）、bientôt（很快）/ bien tôt（太早），以及连写副词 davantage（修饰动词，可接 que 比较、偏书面；不写成 d'avantage）。",
       "cue": "quelquefois（连写，副词「有时」）",
       "wrong": ["Il faut travailler d'avantage pour réussir."],
       "examples": [
@@ -1210,6 +1250,7 @@
       "drills": [
         { "s": "Depuis son déménagement, elle vient quelquefois nous voir le dimanche." },
         { "s": "Cette semaine, j'ai croisé notre voisin quelques fois devant la boulangerie." },
+        { "s": "Prends place dans la salle : le concert va bientôt commencer." },
         { "s": "Il est cinq heures du matin : il est bien tôt pour appeler tes parents." },
         { "s": "Si vous voulez réussir cet examen, il faut pratiquer d'avantage à l'oral." }
       ],
@@ -1249,7 +1290,8 @@
       "claim": "assidûment / assidument、crûment / crument 等传统与 1990 年正字法拼写并行接受，读到能认。",
       "cue": "1990 年正字法允许省去长音符",
       "examples": [
-        "Il suit ce cours assid{a:ûment} depuis septembre et il est nouvel{a:lement} inscrit au club."
+        "Il suit ce cours assid{a:ûment} depuis septembre et il est nouvel{a:lement} inscrit au club.",
+        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}."
       ],
       "drills": [
         { "s": "Cet élève suit le séminaire assidûment depuis le début du semestre." },
@@ -1314,11 +1356,13 @@
       "cue": "ainsi（如此、因此）、du moins（至少）",
       "examples": [
         "{k:Ainsi} {v:s'achève} cette exposition consacrée à l'architecture.",
-        "Il n'a pas gagné, mais {k:du moins} {v:a-t-il} essayé jusqu'au bout."
+        "Il n'a pas gagné, mais {k:du moins} {v:a-t-il} essayé jusqu'au bout.",
+        "{k:En vain} {v:a-t-il} cherché la clé dans toute la maison."
       ],
       "drills": [
         { "s": "Ainsi s'achève ce colloque consacré aux énergies renouvelables." },
-        { "s": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat." }
+        { "s": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat." },
+        { "s": "En vain a-t-il tenté de joindre le service client avant la fermeture." }
       ],
       "refs": [
         {
