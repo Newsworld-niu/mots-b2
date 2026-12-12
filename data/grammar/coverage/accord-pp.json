@@ -776,7 +776,10 @@
       "cross": {
         "topic": "pp-en-invariable",
         "owner": { "point": "accord-pp", "rule": "pp-en-invar" },
-        "peers": [{ "point": "passe-compose", "rule": "avoir-cod-agree" }]
+        "peers": [
+          { "point": "passe-compose", "rule": "avoir-cod-agree" },
+          { "point": "y-en", "rule": "en-no-pp-agree" }
+        ]
       }
     },
     {

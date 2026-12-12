@@ -2607,6 +2607,10 @@
           {
             "point": "passe-compose",
             "rule": "avoir-cod-agree"
+          },
+          {
+            "point": "y-en",
+            "rule": "en-no-pp-agree"
           }
         ]
       }

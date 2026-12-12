@@ -46,6 +46,9 @@ const REQUIRED_ALL = [
   "nominalisation",
   "impersonnel",
   "causatif",
+  "pronoms-objet",
+  "y-en",
+  "double-pronoms",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1120,7 +1123,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
   const expectedCross: Record<string, [string, ...string[]]> = {
     "pp-agreement-fronted-cod": ["accord-pp#pp-avoir-cod", "interrogation#int-quel-lequel", "passe-compose#avoir-cod-agree"],
     "pp-audible-feminine": ["accord-pp#pp-audible-fem", "passe-compose#pp-is-it"],
-    "pp-en-invariable": ["accord-pp#pp-en-invar", "passe-compose#avoir-cod-agree"],
+    "pp-en-invariable": ["accord-pp#pp-en-invar", "passe-compose#avoir-cod-agree", "y-en#en-no-pp-agree"],
     "neg-article-de": ["partitif#negation-de", "contraction#negation-de-vs-contract"],
     "etre-neg-keeps-article": ["partitif#etre-neg-keep", "articles-nuances#art-neg-keep", "contraction#negation-de-vs-contract"],
     "neg-contrast-keeps-article": ["articles-nuances#art-neg-keep", "partitif#negation-de"],
@@ -1154,6 +1157,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "ne-que-keeps-article": ["restriction#rest-ne-que-article", "articles-nuances#art-neg-keep"],
     "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
     "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
+    "pronoun-no-contract-inf": ["contraction#pronoun-no-contract", "pronoms-objet#obj-place-inf"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -1716,4 +1720,279 @@ test("syntax-2 coverage batch: the parce que + noun correction accepts every cau
     assert.equal(checkTyped(answer, d.r, context), "wrong", answer);
   // The explanation gives examples instead of presenting two phrases as the only choices.
   assert.match(d.y, /如 à cause de l'orage、en raison de l'orage、du fait de l'orage/u);
+});
+
+test("pronoun-5a coverage batch: complete contracts, locked nomination pools, drills, distractors, tiers, cross, legal variants, ABS_RE and pitfall guards", () => {
+  const BATCH_5A = ["pronoms-objet", "y-en", "double-pronoms"] as const;
+  const files = readCoverageDir("data/grammar/coverage");
+  for (const id of BATCH_5A) {
+    assert.ok(files.some((f) => f.file.endsWith(`${id}.json`)), `missing coverage file for ${id}`);
+  }
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 1. Locked three-party candidate pools & every item cites at least one retained drill
+  const pools: Record<(typeof BATCH_5A)[number], [number, number, number]> = {
+    "pronoms-objet": [44, 12, 8],
+    "y-en": [45, 12, 6],
+    "double-pronoms": [33, 12, 6],
+  };
+  const ids = (prefix: string, n: number) =>
+    Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+  const minItems: Record<(typeof BATCH_5A)[number], number> = {
+    "pronoms-objet": 40,
+    "y-en": 40,
+    "double-pronoms": 32,
+  };
+  const contracts = new Map<string, {
+    candidates: { id: string; by: string; text: string }[];
+    decisions: { id: string }[];
+    items: {
+      id: string;
+      kind: string;
+      strength: string;
+      rule: string;
+      drills?: { s: string }[];
+      cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+    }[];
+  }>();
+  for (const id of BATCH_5A) {
+    const c = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8"));
+    contracts.set(id, c);
+    const [fn, an, on] = pools[id];
+    assert.deepEqual(
+      c.candidates.map((x: { id: string }) => x.id),
+      [...ids("F-", fn), ...ids("A-", an), ...ids("O-", on)],
+      `${id}: candidate pool ids drifted`,
+    );
+    assert.ok(c.items.length >= minItems[id], `${id}: items ${c.items.length} < ${minItems[id]}`);
+    const kinds = new Set(c.items.map((it: { kind: string }) => it.kind));
+    for (const k of ["condition", "blocker", "exception", "register", "boundary", "error"]) {
+      assert.ok(kinds.has(k), `${id}: missing kind ${k}`);
+    }
+    const byStr = { must: 0, preferred: 0, recognize: 0 };
+    for (const it of c.items) {
+      byStr[it.strength as keyof typeof byStr]++;
+      assert.ok((it.drills?.length ?? 0) >= 1, `${id}/${it.id}: every item (including recognize) must cite >= 1 drill`);
+    }
+    assert.ok(byStr.must > c.items.length / 2, `${id}: must should be majority (${byStr.must}/${c.items.length})`);
+    assert.ok(byStr.preferred >= 2, `${id}: preferred ${byStr.preferred} < 2`);
+    assert.ok(byStr.recognize >= 6, `${id}: recognize ${byStr.recognize} < 6`);
+  }
+
+  // 2. Source new drills use [form, reason] tuples; built distractors all explained; personLeak check; ABS_RE check
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+  const rawNew = JSON.parse(readFileSync("data/grammar/new-drills/coverage-pronoun-5a.json", "utf8")).drills as Record<
+    string,
+    { k?: string; s: string; x?: unknown[]; y?: string; h?: string; z?: string }[]
+  >;
+  const newCount = BATCH_5A.reduce((n, id) => n + (rawNew[id]?.length ?? 0), 0);
+  assert.ok(newCount >= 100 && newCount <= 150, `batch 5a new drills ${newCount} not in 100..150`);
+  // Imperative tu -s boundary drills intentionally contrast va / vas without any subject pronoun giving away person.
+  const IMPERATIVE_VA_VAS = new Set([
+    "Cette ruelle est mal éclairée la nuit : n'y va pas seul !",
+    "Tu veux découvrir l'Alsace tranquillement ? Va en train jusqu'à Strasbourg !",
+    "Il n'y a plus de lait au frais : va en acheter à l'épicerie du coin !",
+  ]);
+  let personChecked = 0;
+  for (const id of BATCH_5A) {
+    const pt = data.points.find((p) => p.id === id)!;
+    for (const r of pt.rules) {
+      const ruleDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(ruleDrills.length >= 3, `${id}/${r.id}: only ${ruleDrills.length} drills (< 3)`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex length ${r.ex.length}`);
+      for (const [fr] of r.ex) assert.doesNotMatch(fr, /[（）]/, `${id}/${r.id}: fullwidth parens in ${fr}`);
+    }
+    for (const d of rawNew[id] ?? []) {
+      for (const f of ["y", "h", "z"] as const) {
+        if (d[f]) assert.doesNotMatch(d[f]!, ABS_RE, `${id} new drill ${f} contains ABS_RE: ${d[f]}`);
+      }
+      if (d.x) {
+        assert.ok(d.x.length >= 2, `${id}: choice drill needs >= 2 distractors: ${d.s}`);
+        for (const pair of d.x) {
+          assert.ok(
+            Array.isArray(pair) && pair.length === 2 && typeof pair[0] === "string" && typeof pair[1] === "string" && pair[1].trim().length > 0,
+            `${id}: distractor must be [form, reason] tuple in ${d.s}`,
+          );
+          assert.doesNotMatch(pair[1], ABS_RE, `${id}: distractor reason contains ABS_RE: ${pair[1]}`);
+        }
+        const plain = d.s.replace(/[[\]{}]/g, "");
+        const built = pt.drills.find((x) => x.k === "c" && x.s === plain);
+        assert.ok(built && built.k === "c", `${id}: missing built choice drill for ${plain}`);
+        const ans = built.s.slice(built.b[0], built.b[1]);
+        for (const opt of built.o) {
+          if (opt === ans) continue;
+          assert.ok(built.e?.[opt]?.trim(), `${id}: built distractor ${opt} missing explanation in ${built.s}`);
+          if (!IMPERATIVE_VA_VAS.has(built.s)) {
+            assert.equal(personLeak(ans, opt), null, `${id}: person-only distractor ${opt} in ${built.s}`);
+            personChecked++;
+          }
+        }
+      }
+    }
+  }
+  assert.ok(personChecked >= 150, `batch 5a person-leak check ran on ${personChecked} distractors`);
+
+  // Also check ABS_RE on all modified old drills (drillPatches carrying y/e/h/z)
+  const a12 = JSON.parse(readFileSync("data/grammar/enrich/a1-a2.json", "utf8")).points;
+  const b1 = JSON.parse(readFileSync("data/grammar/enrich/b1.json", "utf8")).points;
+  for (const [id, rawPt] of [["pronoms-objet", a12["pronoms-objet"]], ["y-en", a12["y-en"]], ["double-pronoms", b1["double-pronoms"]]] as const) {
+    for (const pa of rawPt.drillPatches ?? []) {
+      for (const f of ["y", "h", "z"] as const) {
+        if (pa[f]) assert.doesNotMatch(pa[f], ABS_RE, `${id} drillPatch ${f} contains ABS_RE: ${pa[f]}`);
+      }
+      for (const v of Object.values((pa.e ?? {}) as Record<string, string>)) {
+        assert.doesNotMatch(v, ABS_RE, `${id} drillPatch e contains ABS_RE: ${v}`);
+      }
+    }
+  }
+
+  // 3. Exact tiers & groups
+  const expectedTiers: Record<(typeof BATCH_5A)[number], { core: string[]; advanced: string[]; detail: string[] }> = {
+    "pronoms-objet": {
+      core: ["obj-cod-basic", "obj-coi-basic", "obj-place-simple-compound", "obj-place-inf", "obj-place-imp"],
+      advanced: ["obj-cod-traps", "obj-coi-special-verbs", "obj-penser-a-tonic", "obj-generic-ca", "obj-cod-agree-bridge", "obj-neutral-le-preview", "obj-special-constructions", "obj-place-multi-verb", "obj-faire-laisser-place"],
+      detail: ["obj-literary-classical", "obj-ellipsis-and-predicates"],
+    },
+    "y-en": {
+      core: ["y-place-and-a-thing", "en-de-partitif-place", "en-quantity-un", "yen-position-neg"],
+      advanced: ["y-no-person", "en-person-boundary", "en-quantity-adj-nuances", "yen-imperatif-s", "yen-imp-no-s-boundary", "yen-il-y-en-a", "yen-clause-neutral", "yen-idioms", "en-no-pp-agree", "y-aller-fut-cond"],
+      detail: ["yen-register-variants", "en-literary-and-boundaries"],
+    },
+    "double-pronoms": {
+      core: ["dp-before-12-and-3", "dp-before-3-and-3", "dp-imperatif-aff", "dp-imperatif-neg", "dp-compound-inf"],
+      advanced: ["dp-imp-men-ten", "dp-y-en-order", "dp-forbidden-combo", "dp-reflexive-y-en", "dp-spoken-drop-cod", "dp-imp-my-ty-rare", "dp-causatif-faire"],
+      detail: ["dp-spoken-variants", "dp-rare-and-ambiguous"],
+    },
+  };
+  for (const id of BATCH_5A) {
+    const pt = data.points.find((p) => p.id === id)!;
+    for (const tier of ["core", "advanced", "detail"] as const) {
+      assert.deepEqual(
+        pt.rules.filter((r) => r.tier === tier).map((r) => r.id),
+        expectedTiers[id][tier],
+        `${id} ${tier} rule ids drifted`,
+      );
+    }
+  }
+
+  // 4. Exact cross-topic signatures across all 3 points
+  const expectedCross5a: Record<string, [string, ...string[]]> = {
+    "a-person-no-y-tonic": ["pronoms-objet#obj-penser-a-tonic", "y-en#y-no-person"],
+    "a-thing-y-vs-coi": ["y-en#y-place-and-a-thing", "pronoms-objet#obj-coi-basic"],
+    "causative-clitic-placement": ["causatif#caus-pronoun-pos", "double-pronoms#dp-causatif-faire", "pronoms-objet#obj-faire-laisser-place"],
+    "chez-person-as-place": ["lieu#lieu-maison-chez", "y-en#y-place-and-a-thing"],
+    "clitic-cod-pp-agree": ["pronoms-objet#obj-cod-agree-bridge", "double-pronoms#dp-compound-inf"],
+    "clitic-compound-neg-order": ["pronoms-objet#obj-place-simple-compound", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
+    "clitic-infinitive-placement": ["pronoms-objet#obj-place-inf", "double-pronoms#dp-compound-inf", "y-en#yen-position-neg"],
+    "cod-coi-agreement-bridge": ["accord-pp#pp-coi-no-agree", "pronoms-objet#obj-cod-agree-bridge"],
+    "cod-transitivity-traps": ["pronoms-objet#obj-cod-traps", "verbes-prep#vp-direct-noun-traps"],
+    "de-person-tonic-vs-en": ["y-en#en-person-boundary", "toniques#ton-after-prep"],
+    "definite-le-vs-partitive-en": ["y-en#en-de-partitif-place", "pronoms-objet#obj-cod-basic"],
+    "en-replaces-partitive": ["y-en#en-de-partitif-place", "partitif#partitif-en"],
+    "forbidden-double-pron-tonic-a": ["double-pronoms#dp-forbidden-combo", "toniques#ton-after-prep"],
+    "il-y-en-a-order": ["double-pronoms#dp-y-en-order", "y-en#yen-il-y-en-a"],
+    "imperatif-double-pronoun-order": ["double-pronoms#dp-imperatif-aff", "imperatif#aff-double-pronouns"],
+    "imperatif-men-ten": ["double-pronoms#dp-imp-men-ten", "imperatif#moi-toi-en"],
+    "imperatif-neg-pronouns": ["imperatif#neg-pronoun", "double-pronoms#dp-imperatif-neg", "negation#neg-imperative"],
+    "imperatif-no-s-boundary": ["imperatif#no-s-before-prep-inf", "y-en#yen-imp-no-s-boundary"],
+    "imperatif-single-pronoun": ["imperatif#aff-pronoun", "pronoms-objet#obj-place-imp"],
+    "imperatif-y-en-s": ["imperatif#tu-keep-s-y-en", "y-en#yen-imperatif-s"],
+    "manquer-a-inversion": ["pronoms-objet#obj-coi-special-verbs", "verbes-prep#vp-manquer-pairs"],
+    "negation-clitic-order": ["negation#neg-pronoun-order", "pronoms-objet#obj-place-simple-compound", "y-en#yen-position-neg"],
+    "neutral-le-en-y": ["y-en#yen-clause-neutral", "pronoms-objet#obj-neutral-le-preview"],
+    "penser-a-tonic-person": ["pronoms-objet#obj-penser-a-tonic", "toniques#ton-penser-a", "verbes-prep#vp-coi-person-pronoun"],
+    "pp-en-invariable": ["accord-pp#pp-en-invar", "passe-compose#avoir-cod-agree", "y-en#en-no-pp-agree"],
+    "pronominal-body-part-double-pron": ["pronominaux#pron-body-def", "double-pronoms#dp-reflexive-y-en"],
+    "pronominal-se-faire-double-pron": ["pronominaux#pron-se-faire-invar", "double-pronoms#dp-causatif-faire"],
+    "pronominal-sen-aller-imp": ["double-pronoms#dp-imp-men-ten", "pronominaux#pron-sen-aller-imp"],
+    "pronoun-leur-vs-possessive-leurs": ["pronoms-objet#obj-coi-basic", "poss-dem#poss-adj-leur"],
+    "pronoun-no-contract-inf": ["contraction#pronoun-no-contract", "pronoms-objet#obj-place-inf"],
+    "y-aller-futur": ["y-en#y-aller-fut-cond", "futur#irreg-stems-core"],
+  };
+  const actualCross5a: Record<string, [string, ...string[]]> = {};
+  for (const id of BATCH_5A) {
+    for (const item of contracts.get(id)!.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+      ];
+      if (actualCross5a[item.cross.topic]) {
+        assert.deepEqual(actualCross5a[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+      } else {
+        actualCross5a[item.cross.topic] = sig;
+      }
+    }
+  }
+  assert.deepEqual(actualCross5a, expectedCross5a);
+
+  // 5. Legal variants (preferred / recognize) are never distractors or penalized as grammatical errors
+  const poPt = data.points.find((p) => p.id === "pronoms-objet")!;
+  const yenPt = data.points.find((p) => p.id === "y-en")!;
+  const dpPt = data.points.find((p) => p.id === "double-pronoms")!;
+  for (const d of poPt.drills) {
+    if (d.g === "obj-generic-ca" && d.k === "c") {
+      for (const forbidden of ["je l'aime", "les détestent", "l'adorons"]) {
+        assert.ok(!d.o.includes(forbidden), `pronoms-objet legal variant ${forbidden} must not be distractor in ${d.s}`);
+      }
+    }
+  }
+  for (const d of yenPt.drills) {
+    if (d.k === "c") {
+      for (const forbidden of ["j'y irai", "j'y irais", "j'en ai rêvé"]) {
+        assert.ok(!d.o.includes(forbidden), `y-en legal variant ${forbidden} must not be distractor in ${d.s}`);
+      }
+      if (d.o.includes("j'y en achète")) {
+        assert.ok(
+          d.s.slice(d.b[1]).includes("là-bas") && (d.e?.["j'y en achète"] ?? "").includes("là-bas"),
+          `j'y en achète distractor must rely on visible sentence-internal redundancy (là-bas) in ${d.s}`,
+        );
+      }
+    }
+    if (d.k === "f" && d.r.length > 0) {
+      assert.doesNotMatch(d.s.slice(d.b[0], d.b[1]), /j'y irai/i, `j'y irai must not be a fix-drill error: ${d.s}`);
+    }
+  }
+  for (const d of dpPt.drills) {
+    if (d.g === "dp-spoken-variants") {
+      assert.ok(d.k === "c" || (d.k === "f" && d.r.length === 0), `dp-spoken-variants drill must be recognition-only: ${d.s}`);
+    }
+  }
+
+  // 6. Pitfall triad guard (3 intentional removals per Rulings 1/3/5: « Oui, je l'aime », « Oui, j'y irai », « j'en ai rêvé »; all remaining vetted pitfalls retained verbatim)
+  const expectedPitfalls: Record<(typeof BATCH_5A)[number], string[]> = {
+    "pronoms-objet": [
+      "Je leurs ai envoyé un message.",
+      "Je lui vais téléphoner ce soir.",
+      "Je lui aide à faire ses devoirs.",
+      "J'attends pour toi depuis une heure.",
+      "Je manque toi beaucoup.",
+      "Je lui pense souvent.",
+    ],
+    "y-en": [
+      "Tu as parlé à Paul ? — Oui, j'y ai parlé.",
+      "Va-y, tu vas y arriver !",
+      "Tu as une voiture ? — Oui, j'en ai.",
+      "Il en y a encore deux dans la boîte.",
+      "Il va pleuvoir ? Je le doutais.",
+    ],
+    "double-pronoms": [
+      "Ce livre ? Je lui le prête demain.",
+      "Apporte-moi-les avant de partir !",
+      "Donne-moi-en un peu, s'il te plaît.",
+      "Le professeur nous a les rendues tout à l'heure.",
+      "Il en y a encore dans le frigo.",
+      "Il me lui a présenté hier.",
+    ],
+  };
+  for (const id of BATCH_5A) {
+    const pt = data.points.find((p) => p.id === id)!;
+    assert.deepEqual(
+      (pt.pitfalls ?? []).map((pf) => pf.wrong),
+      expectedPitfalls[id],
+      `${id}: pitfalls drifted`,
+    );
+  }
+  assert.equal(poPt.pitfalls!.some((pf) => pf.wrong.includes("je l'aime")), false);
+  assert.equal(yenPt.pitfalls!.some((pf) => pf.wrong.includes("j'y irai") || pf.wrong.includes("rêvé")), false);
 });

@@ -1,0 +1,1367 @@
+{
+  "point": "y-en",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "y 代替各类介词引导的地点状语" },
+    { "id": "F-02", "by": "fable", "text": "y 代替动词引出的 à + 事物" },
+    { "id": "F-03", "by": "fable", "text": "y 代替 à + 不定式或从句" },
+    { "id": "F-04", "by": "fable", "text": "en 代替 de + 地点表示来源" },
+    { "id": "F-05", "by": "fable", "text": "en 代替动词引出的 de + 事物" },
+    { "id": "F-06", "by": "fable", "text": "en 代替部分冠词与不定冠词名词" },
+    { "id": "F-07", "by": "fable", "text": "en 代替否定句中变成 de 的名词" },
+    { "id": "F-08", "by": "fable", "text": "en 代替数量名词且数量词留在动词后" },
+    { "id": "F-09", "by": "fable", "text": "en 搭配 un / une：肯定留、否定去" },
+    { "id": "F-10", "by": "fable", "text": "普通否定误留 un 与对比否定留数词" },
+    { "id": "F-11", "by": "fable", "text": "en 搭配 aucun / pas un seul 强调零数量" },
+    { "id": "F-12", "by": "fable", "text": "en 搭配前置形容词加 de 残留" },
+    { "id": "F-13", "by": "fable", "text": "en 搭配 quelques-uns / plusieurs 等不定代词" },
+    { "id": "F-14", "by": "fable", "text": "定指名词用 le / la / les，不定用 en" },
+    { "id": "F-15", "by": "fable", "text": "简单时态与复合时态中 y / en 的位置" },
+    { "id": "F-16", "by": "fable", "text": "半助动词 + 不定式：y / en 放不定式前" },
+    { "id": "F-17", "by": "fable", "text": "否定句中误把 ne 放在 y / en 之后" },
+    { "id": "F-18", "by": "fable", "text": "主谓倒装疑问句中 y / en 的位置" },
+    { "id": "F-19", "by": "fable", "text": "非将来与条件时态的 aller 不可省 y" },
+    { "id": "F-20", "by": "fable", "text": "普通 à + 人动词误用 y 指人" },
+    { "id": "F-21", "by": "fable", "text": "penser à + 人用重读代词及口语 y 指人" },
+    { "id": "F-22", "by": "fable", "text": "de + 具体个体的人规范用重读代词" },
+    { "id": "F-23", "by": "fable", "text": "en 用于数量或非个体化人群指称" },
+    { "id": "F-24", "by": "fable", "text": "rêver de 换用 en 改变所指对象" },
+    { "id": "F-25", "by": "fable", "text": "肯定命令式 y / en 后置加连字符" },
+    { "id": "F-26", "by": "fable", "text": "去 -s 的 tu 命令式遇 y / en 漏补 -s" },
+    { "id": "F-27", "by": "fable", "text": "否定命令式前置 y / en 且不补 -s" },
+    { "id": "F-28", "by": "fable", "text": "肯定命令式不补 -s 的边界条件" },
+    { "id": "F-29", "by": "fable", "text": "存在句 il y en a 的时态与否定" },
+    { "id": "F-30", "by": "fable", "text": "误将 il y en a 排成 *il en y a" },
+    { "id": "F-31", "by": "fable", "text": "普通动词前避免 y + en 连用" },
+    { "id": "F-32", "by": "fable", "text": "现代标准误让前置 en 引起分词配合" },
+    { "id": "F-33", "by": "fable", "text": "传统文学中 en 与 combien 的分词配合" },
+    { "id": "F-34", "by": "fable", "text": "规范书面 aller 将来与条件式省 y" },
+    { "id": "F-35", "by": "fable", "text": "口语与部分文献中保留 j'y irai" },
+    { "id": "F-36", "by": "fable", "text": "中性不变 le 代替直接从句或形容词表语" },
+    { "id": "F-37", "by": "fable", "text": "带 de 的从句或不定式结构用中性 en" },
+    { "id": "F-38", "by": "fable", "text": "带 à 的从句或不定式结构用中性 y" },
+    { "id": "F-39", "by": "fable", "text": "中性 le / en / y 依据动词搭配选错" },
+    { "id": "F-40", "by": "fable", "text": "定指身份表语可用 la / les 配合" },
+    { "id": "F-41", "by": "fable", "text": "简短答句中中性 le 的合法省略" },
+    { "id": "F-42", "by": "fable", "text": "书面语中 en 作名词补语代替 de + 事物" },
+    { "id": "F-43", "by": "fable", "text": "高频带 en 的固化惯用语" },
+    { "id": "F-44", "by": "fable", "text": "高频带 y 的固化惯用语" },
+    { "id": "F-45", "by": "fable", "text": "y / en 固化惯用语的口语与正式语体差异" },
+    { "id": "A-01", "by": "astra", "text": "同句来源地点 en 与目的地点 y 并现" },
+    { "id": "A-02", "by": "astra", "text": "chez + 人整体看作地点用 y" },
+    { "id": "A-03", "by": "astra", "text": "介词 en 与代词 en 的句法区分与并存" },
+    { "id": "A-04", "by": "astra", "text": "不定数量与复数集合部分比例提取" },
+    { "id": "A-05", "by": "astra", "text": "否定数量归零与对比数词留存的区分" },
+    { "id": "A-06", "by": "astra", "text": "数量词后形容词残留及介词 de" },
+    { "id": "A-07", "by": "astra", "text": "人作数量集合与具体个体特指回指" },
+    { "id": "A-08", "by": "astra", "text": "en 作名词补语且另有前置直宾时的配合" },
+    { "id": "A-09", "by": "astra", "text": "下层不定式的 y 与 aller 将来词干之别" },
+    { "id": "A-10", "by": "astra", "text": "命令式补 -s 取决于词类与所依附动词" },
+    { "id": "A-11", "by": "astra", "text": "存在句固定 y 与处所回指 y 的区分" },
+    { "id": "A-12", "by": "astra", "text": "固化惯用语不可逐词还原先行词" },
+    { "id": "O-01", "by": "opus", "text": "penser de 用 en 对比 penser à 用 y" },
+    { "id": "O-02", "by": "opus", "text": "数量副词与量词短语在 en 后保留且去 de" },
+    { "id": "O-03", "by": "opus", "text": "形容词补语 de 用 en、à 用 y" },
+    { "id": "O-04", "by": "opus", "text": "区分代词 en、介词 en 与副动词 en" },
+    { "id": "O-05", "by": "opus", "text": "Combien en as-tu lu(s) 配合摇摆" },
+    { "id": "O-06", "by": "opus", "text": "肯定命令式补 -s 发浊音 [z] 联诵读音" }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "aller 将来 / 条件式省 y 与 j'y irai 语体定级",
+      "positions": {
+        "fable": "规范书面语产出 j'irai 为 must，将 y-aller-fut-cond 移出 detail；保留 y 的 j'y irai 真实存在，改作 detail 层 recognize，删去把 *J'y irai 判为语法错误的正误卡与错形。",
+        "astra": "与 futur 清单 irreg-stems-core-omit-y 的「规范书面语中通常省去」对齐，must 题必须带可见书面语境锚点，不将 j'y irai 作干扰项或改错纠正对象。",
+        "opus": "同意拆除 detail 层上的错误卡，并单独补出下层不定式 y（j'irai y travailler）必须保留的边界题。"
+      },
+      "ruling": "y-aller-fut-cond 移至 advanced 层承载 must 考点（含书面省 y 与下层不定式保留 y）；j'y irai 移入 detail 层 yen-register-variants 定为 recognize；原 *J'y irai 正误卡改为 pairs 对比说明，inline-zh 锁同步更新。",
+      "reason": "消除与 futur 清单的口径冲突，同时避免把真实法语口语/文献变体判为不可接受的语法错误。",
+      "items": ["y-aller-fut-cond-normative-omit", "y-aller-fut-subordinate-inf-y", "y-aller-fut-oral-jy-irai"],
+      "candidates": ["F-34", "F-35", "A-09"]
+    },
+    {
+      "id": "D2",
+      "topic": "前置 en 与过去分词配合的现代规范、文学变体与名词补语边界",
+      "positions": {
+        "fable": "现代标准不配合定为 must error 并加「现代标准」限定；文学 combien 配合用例放 detail 定为 recognize，与 accord-pp 保持一致。",
+        "astra": "必须将 en 作名词补语且句中另有前置直宾（les routes que j'en ai parcourues）单独拆出考点，不可与 en 作直宾混淆。",
+        "opus": "补充疑问句 Combien en as-tu lu(s) ? 的用法摇摆，一并放在 detail 层作 recognize。"
+      },
+      "ruling": "en-no-pp-agree（advanced）主讲现代标准不配合并回指既有 topic pp-en-invariable；文学配合、Combien 摇摆及名词补语另有前置直宾配合均置于 detail 层 en-literary-and-boundaries 定为 recognize。",
+      "reason": "既守住现代标准法语高频易错点，又完整呈现书面与文学阅读中的合法现象，并与 accord-pp 和 passe-compose 的跨点口径完全统一。",
+      "items": ["en-pp-invariable-standard", "en-pp-literary-combien", "en-noun-complement-fronted-cod-agree"],
+      "candidates": ["F-32", "F-33", "A-08", "O-05"]
+    },
+    {
+      "id": "D3",
+      "topic": "y / en 指人时的规范边界与口语变体处理",
+      "positions": {
+        "fable": "普通间接宾语动词（parler à 等）用 y 指人为 error；penser à 类与 de + 具体的人规范用重读代词（must）；数量或非个体化人群用 en 合法；口语用 y / en 指具体熟人放 detail 定为 recognize。",
+        "astra": "rêver de 换 en 往往改变所指但口语仍可指人，须拆掉把 j'en ai rêvé 判错的旧正误卡并审计旧题 #36/38/41/42/44。",
+        "opus": "旧题中把 j'en ai besoin / j'y pense / en dépend / j'en ai rêvé 等合法读法当错项的题目应 drop 或用清晰语境新题替代。"
+      },
+      "ruling": "保留 y-no-person（error 仅针对 parler à 类用 y）与 en-person-boundary（规范 de + 重读代词、数量/非个体人群用 en、rêver de 辨义）于 advanced 层；口语 y / en 指具体熟人归入 detail 层 yen-register-variants（recognize）；drop 旧题 #36/#38/#41/#42/#44 并把 rêver 卡改为 pairs，新题补足语境锚点。",
+      "reason": "区分绝对语法错误（parler à → *j'y ai parlé）与语体/语义边界，杜绝把合法法语读法判作错项。",
+      "items": ["y-person-coi-error", "y-person-penser-tonic", "en-person-specific-tonic", "en-person-quantity-nonindividual", "en-person-rever-meaning-shift", "yen-oral-specific-person"],
+      "candidates": ["F-20", "F-21", "F-22", "F-23", "F-24", "A-07"]
+    },
+    {
+      "id": "D4",
+      "topic": "普通动词前避免 y + en 连用的强度定级与旧题 #63 处理",
+      "positions": {
+        "fable": "普通动词前 y + en 连用属于避免/罕用而非绝对语法错误，应定为 preferred（推荐 en + là-bas），文学用例 il y en trouva 放 detail 作 recognize。",
+        "astra": "旧题 #63 若以 j'y en achète 为错误项需要改写干扰项理由或替换，避免把罕用写成不合语法。",
+        "opus": "drop 旧题 #63，新增在题干中已有清晰语境锚点且以缺失代词/错序/错用 y 作干扰项的选择题，并保留 j'en achète là-bas 的原句正确判断题。"
+      },
+      "ruling": "普通动词改用 en + là-bas 定为 preferred（yen-il-y-en-a）；文学 il y en trouva 归 detail 层（recognize）；drop 旧题 #63 并以可见句内矛盾的新题替代。",
+      "reason": "严格区分固定错序 *il en y a（must error）与普通动词避用 y + en 的语用偏好（preferred）。",
+      "items": ["il-y-en-a-wrong-order-error", "il-y-en-a-ordinary-avoid-y-en", "y-en-literary-ordinary-verb"],
+      "candidates": ["F-30", "F-31"]
+    },
+    {
+      "id": "D5",
+      "topic": "普通否定去 un / une 与对比否定留数词、aucun 拆分立项",
+      "positions": {
+        "fable": "普通归零否定必须去掉 un / une，误留 *Je n'en ai pas une 为 error；对比否定保留数词（pas une, deux）与 aucun 强调零数量应另立考点以免互相打架。",
+        "astra": "同意拆分，讲义中须明确「普通否定」限定，并在进阶层专条呈现对比否定、aucun 以及数量词后形容词残留。"
+      },
+      "ruling": "en-quantity-un（core）主讲肯定保留数量与普通否定去 un / une（含 error）；新增 en-quantity-adj-nuances（advanced）专讲对比否定、aucun、de + 形容词残留及不定数量代词。",
+      "reason": "防止学习者把对比否定合法句式误判为普通否定错误，同时给形容词残留与数量代词提供清晰落点。",
+      "items": ["en-un-negation-drop-error", "en-contrastive-negation-keep-num", "en-zero-emphasis-aucun"],
+      "candidates": ["F-09", "F-10", "F-11", "A-05"]
+    },
+    {
+      "id": "D6",
+      "topic": "中性 le / en / y 辨义与定指表语 la / les、省略边界的层级分工",
+      "positions": {
+        "fable": "中性 le / en / y 的基本三分为 must（yen-clause-neutral）；定指表语 la / les 与简短答句省略中性 le 均合语法，不可作错项，放 detail 作 recognize。",
+        "opus": "同意，确保定指身份表语（Es-tu la présidente ? — Oui, je la suis）与形容词表语（Es-tu prête ? — Oui, je le suis）在讲义与题目里清晰分开。"
+      },
+      "ruling": "yen-clause-neutral（advanced）覆盖中性 le / en / y 三分与选错 error；定指表语 la / les 与中性 le 省略置于 detail 层 en-literary-and-boundaries 定为 recognize，不作干扰项。",
+      "reason": "避免将高阶合法表语配合或自然省略误判为中性 le 错误。",
+      "items": ["neutral-le-clause-predicate", "neutral-en-de-structure", "neutral-y-a-structure", "neutral-pronoun-choice-error", "neutral-definite-predicate-la-les", "neutral-le-omission-short-reply"],
+      "candidates": ["F-36", "F-37", "F-38", "F-39", "F-40", "F-41"]
+    },
+    {
+      "id": "D7",
+      "topic": "yen-imp-no-s-boundary 移出 detail 及跨点强度独立判定",
+      "positions": {
+        "fable": "yen-imp-no-s-boundary 原位于 detail，但其三种不补 -s 边界（介词 en、不定式 en / y、隔开代词）均为高频 must 考点，须移至 advanced 层。",
+        "astra": "同一 cross topic 签名下不强制两端强度一致，按各点主讲/复习角色各自定级，凡含 must 考点的规则必须离开 detail 层。"
+      },
+      "ruling": "将 yen-imp-no-s-boundary 调至 advanced 层并配齐 4 道非 detail 题，同时按相同签名回指 imperatif-no-s-boundary。",
+      "reason": "满足契约 must 不得落于 detail 的约束，并消除原有零题缺口。",
+      "items": ["imp-no-s-prep-en-and-inf", "imp-no-s-intervening-clitic"],
+      "candidates": ["F-28", "A-10"]
+    },
+    {
+      "id": "D8",
+      "topic": "en-no-pp-agree 并入 pp-en-invariable 及 passe-compose.related 补边",
+      "positions": {
+        "fable": "按任务书要求将 y-en#en-no-pp-agree 并入既有 topic pp-en-invariable（owner accord-pp#pp-en-invar）。",
+        "astra": "检查发现同一签名下另一端点 passe-compose 的 related 尚未包含 y-en，会触发 C9 校验失败，须在 passe-compose.related 末尾追加 y-en 并在 PR 说明。"
+      },
+      "ruling": "accord-pp.json、passe-compose.json 与 y-en.json 共用 pp-en-invariable 三端点签名，并在 enrich/a1-a2.json 的 passe-compose.related 末尾仅追加 y-en。",
+      "reason": "不另开重复 topic、不放宽 C9，确保跨点互链机械契约零告警通过。",
+      "items": ["en-pp-invariable-standard"],
+      "candidates": ["F-32"]
+    }
+  ],
+  "items": [
+    {
+      "id": "y-place-prepositions",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "y 代替 à / dans / sur / sous / en 等引导的地点状语。",
+      "cue": "一是地点状语，不管原来的介词是 à、dans、sur、sous、en",
+      "examples": [
+        "Mes lunettes sont sur la table ? — Oui, elles {c:y} sont encore."
+      ],
+      "drills": [
+        { "s": "Nous adorons la Bretagne et nous y restons trois semaines chaque été." },
+        { "s": "Mes lunettes sont toujours sur la table basse ? — Oui, elles y sont encore." },
+        { "s": "L'été prochain, nous partons en Italie et nous en resterons deux semaines." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词 y 替代处所与方位补语", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "y-chez-person-as-place",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "chez + 人整体表示「在 / 去某人家」这一地点时，用 y 代替。",
+      "cue": "把「chez + 人」整体看作地点「在 / 去某人家」",
+      "examples": [
+        "Tu passes souvent chez tes grands-parents ? — Oui, j'{c:y} déjeune le dimanche."
+      ],
+      "drills": [
+        { "s": "Tu passes souvent chez tes grands-parents ? — Oui, j'y déjeune tous les dimanches." }
+      ],
+      "cross": {
+        "topic": "chez-person-as-place",
+        "owner": { "point": "lieu", "rule": "lieu-maison-chez" },
+        "peers": [{ "point": "y-en", "rule": "y-place-and-a-thing" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "chez + 人作处所状语与 y 的替代", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    },
+    {
+      "id": "y-verb-a-thing",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "y 代替动词引出的「à + 事物 / 抽象概念」（如 penser à、s'intéresser à、participer à、répondre à）。",
+      "cue": "二是动词或形容词引出的「à + 事物 / 抽象概念」",
+      "examples": [
+        "Le concours a lieu en mai, et Camille va {c:y} participer."
+      ],
+      "drills": [
+        { "s": "Je pense souvent à mon avenir. J'y pense tous les jours." },
+        { "s": "Le concours de piano a lieu en mai, et Camille va y participer." },
+        { "s": "Je vais répondre à cette annonce dès aujourd'hui." }
+      ],
+      "cross": {
+        "topic": "a-thing-y-vs-coi",
+        "owner": { "point": "y-en", "rule": "y-place-and-a-thing" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-coi-basic" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "y 替代非人 à 补语", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "y-adj-a-complement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "形容词后带「à + 事物」（如 habitué à、sensible à）同样用 y 代替。",
+      "cue": "动词 / 形容词 + à + 事物 / 不定式",
+      "examples": [
+        "Ce climat est humide, mais les habitants {c:y} sont habitués depuis longtemps."
+      ],
+      "drills": [
+        { "s": "Ce climat est très humide, mais les habitants y sont habitués depuis longtemps." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词补语的 y 替代", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "y-a-infinitive-clause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "y 可代替「à + 不定式或从句」（如 penser à réserver → j'y pense）。",
+      "cue": "三是「à + 不定式或从句」",
+      "examples": [
+        "Tu penses à réserver nos billets ? — Oui, j'{c:y} pense !"
+      ],
+      "drills": [
+        { "s": "Tu penses à réserver nos billets ce matin ? — Oui, j'y pense !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "y 替代 à 引导的不定式短语", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "y-aller-non-future-keep-y",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "在现在时、复合过去时、最近将来时等非将来 / 条件时态中，aller 不可省去地点代词 y。",
+      "cue": "aller 不可省去 y",
+      "examples": [
+        "Tu vas au marché ce matin ? — Oui, j'{c:y} vais tout de suite."
+      ],
+      "drills": [
+        { "s": "Tu vas à la bibliothèque ? — Oui, j'y vais cet après-midi." },
+        { "s": "Ce restaurant est excellent, allons-y ce soir !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "aller 在非将来时态中必带地点代词 y", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "y-en-source-vs-destination",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "y-place-and-a-thing",
+      "claim": "同句兼有来源地点（de）与目的地点（à）时，来源用 en、去向或所在用 y。",
+      "cue": "同句兼有来源地点（de）与目的地点（à）时，表来源用 en、表去向或所在用 y",
+      "examples": [
+        "Elle revient de Nice et {c:y} repart vendredi."
+      ],
+      "drills": [
+        { "s": "Elle revient de Nice et y repart vendredi." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "来源 en 与去向 y 的处所对立", "status": "unchecked" }
+      ],
+      "from": ["A-01"]
+    },
+    {
+      "id": "en-verb-de-thing-and-penser",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-de-partitif-place",
+      "claim": "en 代替动词引出的「de + 事物」（parler de、avoir besoin de、penser de），注意 penser de（用 en）与 penser à（用 y）之别。",
+      "cue": "penser de 问看法用 en",
+      "examples": [
+        "Il a besoin de ce dossier ? — Oui, il {c:en} a besoin pour demain.",
+        "Que penses-tu de cette exposition ? — J'{c:en} pense beaucoup de bien."
+      ],
+      "drills": [
+        { "s": "Il a besoin de ce dossier ? — Oui, il en a besoin pour demain." },
+        { "s": "Que penses-tu de cette exposition ? — J'en pense beaucoup de bien." },
+        { "s": "Nous avons besoin de cette carte pour le trajet." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 替代动词 de 补语及 penser de / à 辨析", "status": "unchecked" }
+      ],
+      "from": ["F-05", "O-01"]
+    },
+    {
+      "id": "en-adj-de-complement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-de-partitif-place",
+      "claim": "形容词后带「de + 事物」（如 être fier de qqch）用 en 代替。",
+      "cue": "动词 / 形容词 + de + 事物",
+      "examples": [
+        "Votre fille a gagné ce prix : vous devez {c:en} être très fiers !"
+      ],
+      "drills": [
+        { "s": "Votre fille a remporté ce prix prestigieux : vous devez en être très fiers !" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词 de 补语的 en 替代", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "en-partitive-indefinite-vs-le",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "en-de-partitif-place",
+      "claim": "部分冠词与不定冠词名词（du / de la / des）用 en 代替，与定指名词用 le / la / les 相对。",
+      "cue": "部分冠词和不定冠词引出的名词",
+      "examples": [
+        "Tu veux du thé ? — Oui, j'{c:en} veux bien."
+      ],
+      "drills": [
+        { "s": "Tu veux du café ? — Non merci, je n'en veux plus." }
+      ],
+      "cross": {
+        "topic": "en-replaces-partitive",
+        "owner": { "point": "y-en", "rule": "en-de-partitif-place" },
+        "peers": [{ "point": "partitif", "rule": "partitif-en" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 替代部分冠词与不定冠词名词", "status": "unchecked" }
+      ],
+      "from": ["F-06", "F-14"]
+    },
+    {
+      "id": "en-definite-le-cross-bridge",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "en-de-partitif-place",
+      "claim": "否定句中变成 de 的名词短语（pas / plus de + 名词）仍用 en 代替，并与定指直宾 le / la / les 划分边界。",
+      "cue": "三是否定句里变成 de 的名词",
+      "examples": [
+        "Il n'y a plus de farine : tu peux {c:en} rapporter du magasin ?"
+      ],
+      "drills": [
+        { "s": "Je n'ai plus de pain. Tu peux en prendre en rentrant ?" }
+      ],
+      "cross": {
+        "topic": "definite-le-vs-partitive-en",
+        "owner": { "point": "y-en", "rule": "en-de-partitif-place" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-cod-basic" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定 de 名词与 en 的替代边界", "status": "unchecked" }
+      ],
+      "from": ["F-07", "F-14"]
+    },
+    {
+      "id": "en-de-place-origin",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-de-partitif-place",
+      "claim": "「de + 地点」表示来源（如 revenir de Lyon）用 en 代替。",
+      "cue": "四是「de + 地点」表示「从那里来」",
+      "examples": [
+        "Elle revient de Lyon ? — Oui, elle {c:en} revient ce soir."
+      ],
+      "drills": [
+        { "s": "Elle revient de Lyon ? — Oui, elle en revient ce soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 替代来源地点补语", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "en-pronoun-vs-prep-gerund",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "en-de-partitif-place",
+      "claim": "区分前置代词 en、介词 en（en vacances）与副动词 en（en parlant），同句中介词 en 与代词 en 可并存。",
+      "cue": "须分清代词 en",
+      "examples": [
+        "Nous partons en vacances demain et nous {c:en} parlons depuis un mois."
+      ],
+      "drills": [
+        { "s": "Nous partons en vacances demain et nous en parlons depuis un mois." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词 en 与介词及副动词标记 en 的同形区分", "status": "unchecked" }
+      ],
+      "from": ["A-03", "O-04"]
+    },
+    {
+      "id": "en-quantity-numeral-measure-retain",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-quantity-un",
+      "claim": "代替带数词、数量副词、量词短语或部分比例的名词时用 en，数量词与量词留在动词后且不再留 de。",
+      "cue": "在肯定句的动词后面保留数量词、量词或 un / une（不再留介词 de）",
+      "examples": [
+        "Des pommes ? Elle {c:en} achète un kilo au marché.",
+        "Parmi ces romans policiers, j'{c:en} ai lu la moitié cet été."
+      ],
+      "drills": [
+        { "s": "— Elle achète des fraises au marché ? — Oui, elle en prend deux barquettes." },
+        { "s": "Parmi tous ces romans policiers, j'en ai lu la moitié pendant l'été." },
+        { "s": "Ces cerises sont bien sucrées : la cliente en achète deux kilos." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 替代数量名词时的量化成分留位", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-04", "O-02"]
+    },
+    {
+      "id": "en-un-affirmative-retain",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-quantity-un",
+      "claim": "代替带不定冠词 un / une 的名词时，肯定句用 en 并在动词后保留 un / une。",
+      "cue": "肯定：en + 动词 + un / une",
+      "examples": [
+        "— Vous avez une voiture ? — Oui, j'{c:en} ai une. / Non, je {k:n'}{c:en} ai {k:pas}."
+      ],
+      "drills": [
+        { "s": "— Vous avez une voiture ? — Oui, j'en ai une." },
+        { "s": "— Il a un dictionnaire ? — Oui, il en a un sur son bureau." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "en 与不定冠词 un / une 的肯定保留", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "en-un-negation-drop-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "en-quantity-un",
+      "claim": "肯定回答不可漏掉 un / une，普通归零否定句中须去掉 un / une 与数词（不说 *Je n'en ai pas une）。",
+      "cue": "普通否定句表示「没有」时，去掉 un / une 与数词",
+      "wrong": [
+        "Tu as une voiture ? — Oui, j'en ai.",
+        "Je n'en ai pas une"
+      ],
+      "examples": [
+        "— Vous avez une voiture ? — Oui, j'{c:en} ai une. / Non, je {k:n'}{c:en} ai {k:pas}."
+      ],
+      "drills": [
+        { "s": "— Vous avez une imprimante chez vous ? — Non, je n'en ai pas, j'imprime tout au bureau." },
+        { "s": "— Elle a une carte d'abonnement ? — Non, elle n'en a pas." },
+        { "s": "— Tu as une guitare ? — Oui, j'ai une, je joue un peu le soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 搭配 un / une 在普通否定中的省略", "status": "unchecked" }
+      ],
+      "from": ["F-09", "F-10", "A-05"]
+    },
+    {
+      "id": "en-quantity-people-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-quantity-un",
+      "claim": "带数量词回指人（如 enfants、frères）时，同样使用 en 并在动词后保留数词。",
+      "cue": "带数量词时，指人也同样用 en",
+      "examples": [
+        "— Combien de frères as-tu ? — J'{c:en} ai trois."
+      ],
+      "drills": [
+        { "s": "Vous avez des enfants ? — Oui, nous en avons deux." },
+        { "s": "Combien de frères as-tu ? — J'en ai trois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 用于带数量词的人类指称", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-07"]
+    },
+    {
+      "id": "yen-simple-compound-position",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-position-neg",
+      "claim": "简单时态中 y / en 放在变位动词前，复合时态中放在助动词前。",
+      "cue": "简单时态放在变位动词前（J'y vais），复合时态放在助动词前",
+      "examples": [
+        "Tu es déjà allé en Corse ? — Non, je {k:n'}{c:y} suis {k:jamais} allé."
+      ],
+      "drills": [
+        { "s": "Je n'y suis jamais allé." },
+        { "s": "Nous y allons demain." }
+      ],
+      "cross": {
+        "topic": "clitic-compound-neg-order",
+        "owner": { "point": "pronoms-objet", "rule": "obj-place-simple-compound" },
+        "peers": [
+          { "point": "y-en", "rule": "yen-position-neg" },
+          { "point": "double-pronoms", "rule": "dp-compound-inf" }
+        ]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "y 与 en 在简单及复合时态中的位置", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "yen-semi-aux-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-position-neg",
+      "claim": "半助动词 + 不定式结构中，y / en 放在所依附的不定式之前。",
+      "cue": "半助动词 + 不定式放在不定式前（Tu peux en prendre）",
+      "examples": [
+        "Je n'ai plus de pain : tu peux {c:en} acheter en rentrant ?"
+      ],
+      "drills": [
+        { "s": "Je n'en ai pas besoin." },
+        { "s": "Tu prends encore du sucre dans ton thé ? — Non, je n'en prends plus." }
+      ],
+      "cross": {
+        "topic": "clitic-infinitive-placement",
+        "owner": { "point": "pronoms-objet", "rule": "obj-place-inf" },
+        "peers": [
+          { "point": "y-en", "rule": "yen-position-neg" },
+          { "point": "double-pronoms", "rule": "dp-compound-inf" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式短语中 y / en 的前置位置", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "yen-negation-ne-order-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "yen-position-neg",
+      "claim": "否定句中 ne（n'）须放在 y / en 之前、pas / plus / jamais 在动词或助动词后，不可写成 *J'y ne vais plus。",
+      "cue": "ne（n'）放在 y / en 前面",
+      "wrong": [
+        "J'y ne vais plus"
+      ],
+      "examples": [
+        "Je {k:n'}{c:y} vais {k:plus} le week-end."
+      ],
+      "drills": [
+        { "s": "Ce quartier est trop bruyant : j'y ne vais plus le week-end." },
+        { "s": "Tu vas encore à cette salle de sport ? — Non, je n'y vais plus." },
+        { "s": "— Vous mangez de la viande ? — Non, nous n'en mangeons pas." }
+      ],
+      "cross": {
+        "topic": "negation-clitic-order",
+        "owner": { "point": "negation", "rule": "neg-pronoun-order" },
+        "peers": [
+          { "point": "pronoms-objet", "rule": "obj-place-simple-compound" },
+          { "point": "y-en", "rule": "yen-position-neg" }
+        ]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定结构中 ne 与 y / en 的顺位", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "yen-inversion-position",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-position-neg",
+      "claim": "主谓倒装疑问句（含否定与复合时态倒装）中，y / en 留在变位动词或助动词前，倒装主语居后。",
+      "cue": "y / en 仍留在变位动词或助动词前",
+      "examples": [
+        "Ce musée ouvre à neuf heures : {c:y} vas-tu avec ton frère ?"
+      ],
+      "drills": [
+        { "s": "Ce nouveau musée ouvre dès neuf heures : y vas-tu avec ton frère ?" },
+        { "s": "N'en avez-vous pas encore parlé ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "倒装疑问句中的 y / en 位置", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "y-person-coi-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "y-no-person",
+      "claim": "parler à / téléphoner à / écrire à / répondre à 等普通间接宾语动词接人时须用 lui / leur，不能用 y 指人。",
+      "cue": "普通间接宾语动词",
+      "wrong": [
+        "Tu as parlé à Paul ? — Oui, j'y ai parlé."
+      ],
+      "examples": [
+        "Sa mère habite seule : Marc {c:lui} téléphone chaque soir."
+      ],
+      "drills": [
+        { "s": "Sa mère habite seule, alors Marc lui téléphone chaque soir." },
+        { "s": "Tu as croisé ta professeure hier ? — Oui, j'y ai parlé après le cours." },
+        { "s": "Je parle à ma voisine chaque matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "普通间接宾语动词指人须用 lui / leur 而非 y", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "y-person-penser-tonic",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "y-no-person",
+      "claim": "penser à / tenir à / s'intéresser à / faire attention à 等动词接人时，规范法语用动词后的 à + 重读代词。",
+      "cue": "在规范法语里用动词后的 {p:à} + 重读代词",
+      "examples": [
+        "Julien a déménagé, mais je pense chaque semaine {p:à} {c:lui}."
+      ],
+      "drills": [
+        { "s": "Nos grands-parents comptent beaucoup pour nous : nous tenons vraiment à eux." },
+        { "s": "Ma tante vit loin de chez nous, mais nous pensons souvent à elle." },
+        { "s": "Je pense à lui tous les jours." }
+      ],
+      "cross": {
+        "topic": "a-person-no-y-tonic",
+        "owner": { "point": "pronoms-objet", "rule": "obj-penser-a-tonic" },
+        "peers": [{ "point": "y-en", "rule": "y-no-person" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "penser à 类动词指人用 à + 重读代词", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "en-person-specific-tonic",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "en-person-boundary",
+      "claim": "代替「de + 具体个体的人」（parler de、dépendre de、être fier de、prendre soin de）时，规范书面语用 de + 重读代词。",
+      "cue": "规范书面语用 de + 重读代词",
+      "examples": [
+        "Karim et Sarah ont réussi : leurs parents sont fiers {p:d'}{c:eux}."
+      ],
+      "drills": [
+        { "s": "Karim et Sarah ont réussi leur concours : leurs parents sont très fiers d'eux." },
+        { "s": "Son grand-père est fatigué ces jours-ci, alors toute la famille prend soin de lui." },
+        { "s": "Mon frère vit à Berlin depuis cinq ans : je parle souvent de lui à mes collègues." }
+      ],
+      "cross": {
+        "topic": "de-person-tonic-vs-en",
+        "owner": { "point": "y-en", "rule": "en-person-boundary" },
+        "peers": [{ "point": "toniques", "rule": "ton-after-prep" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 具体个体的人规范用 de + 重读代词", "status": "unchecked" }
+      ],
+      "from": ["F-22", "A-07"]
+    },
+    {
+      "id": "en-person-quantity-nonindividual",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-person-boundary",
+      "claim": "指代带数量词的人或非个体化泛指人群（如 des pédiatres disponibles）时，用 en 完全合法自然。",
+      "cue": "当指代带数量词的人或非个体化泛指人群时，用 {c:en} 完全合法自然",
+      "examples": [
+        "Des pédiatres disponibles le dimanche, on {c:en} trouve rarement dans ce secteur."
+      ],
+      "drills": [
+        { "s": "Des pédiatres disponibles le dimanche, on en trouve rarement dans ce secteur." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "en 用于非个体化人类泛指集合", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-07"]
+    },
+    {
+      "id": "en-person-rever-meaning-shift",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "en-person-boundary",
+      "claim": "对 rêver de 等动词，用 d'elle 明确回指其人，换用 en 常转指一直向往某件事（口语亦偶指人）。",
+      "cue": "从 d'elle 换成 en 往往改变所指对象",
+      "examples": [
+        "Ma grand-mère me manque : cette nuit encore, j'ai rêvé {p:d'}{c:elle}."
+      ],
+      "drills": [
+        { "s": "Mon grand-père me manque beaucoup : cette nuit encore, j'ai rêvé de lui." },
+        { "s": "Je parle de ma cousine tous les jours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "rêver de 用重读代词与 en 的所指差异", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "en-contrastive-negation-keep-num",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "en-quantity-adj-nuances",
+      "claim": "构成数量对比否定时（不是一个，而是两个），保留被对比的数词（Je n'en ai pas une, j'en ai deux）。",
+      "cue": "若构成数量对比（不是一个，而是两个），则保留数词",
+      "examples": [
+        "— Tu as une seule valise ? — Non, je {k:n'}{c:en} ai {k:pas} une, j'{c:en} ai deux !"
+      ],
+      "drills": [
+        { "s": "— Tu as une seule valise pour ce voyage ? — Non, je n'en ai pas une, j'en ai deux !" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "en 搭配对比否定的数词留存", "status": "unchecked" }
+      ],
+      "from": ["F-10", "A-05"]
+    },
+    {
+      "id": "en-zero-emphasis-aucun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-quantity-adj-nuances",
+      "claim": "强调数量归零「一个也没有」时，en 与 aucun(e) 或 pas un(e) seul(e) 搭配并保留在动词后。",
+      "cue": "强调「一个也没有」时保留 aucun(e)",
+      "examples": [
+        "— As-tu gardé des tickets de bus ? — Non, je {k:n'}{c:en} ai plus aucun."
+      ],
+      "drills": [
+        { "s": "— As-tu gardé des tickets de bus ? — Non, je n'en ai plus aucun." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 与 aucun / pas un seul 的搭配", "status": "unchecked" }
+      ],
+      "from": ["F-11", "A-05"]
+    },
+    {
+      "id": "en-plural-preposed-adj-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-quantity-adj-nuances",
+      "claim": "en 代替复数不定名词且句末残留前置形容词时，形容词前加介词 de（en vend de très belles）。",
+      "cue": "en 代替复数不定名词且后面残留前置形容词时，形容词前加介词 de",
+      "examples": [
+        "Tu cherches des chemises en lin ? Cette boutique {c:en} vend {p:de} très belles."
+      ],
+      "drills": [
+        { "s": "Tu cherches des chemises en lin ? Cette boutique en vend de très belles." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 后残留复数前置形容词加 de", "status": "unchecked" }
+      ],
+      "from": ["F-12", "A-06"]
+    },
+    {
+      "id": "en-numeral-de-adj-preferred",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "en-quantity-adj-nuances",
+      "claim": "en 后接数词再接后置形容词时，规范语更推荐在形容词前加 de（deux de libres），日常不加 de 也可以。",
+      "cue": "规范语更推荐在形容词前加 de",
+      "examples": [
+        "Parmi les chambres, il y {c:en} a deux {p:de} libres pour samedi soir."
+      ],
+      "drills": [
+        { "s": "Parmi les chambres de l'hôtel, il y en a deux de libres pour samedi soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数词后形容词补语前 de 的规范偏好", "status": "unchecked" }
+      ],
+      "from": ["F-12", "A-06"]
+    },
+    {
+      "id": "en-indefinite-pronouns-retain",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "en-quantity-adj-nuances",
+      "claim": "en 与 quelques-uns / plusieurs / certains 等不定数量代词搭配时，不定代词保留在动词后。",
+      "cue": "不定数量代词搭配，代词留在动词后",
+      "examples": [
+        "Ces exercices sont utiles : nous {c:en} faisons plusieurs chaque matin."
+      ],
+      "drills": [
+        { "s": "Ces exercices de prononciation sont utiles : nous en faisons plusieurs chaque matin." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "en 与不定数量代词的搭配留位", "status": "unchecked" }
+      ],
+      "from": ["F-13", "A-04"]
+    },
+    {
+      "id": "imp-aff-postposition-and-s-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "yen-imperatif-s",
+      "claim": "肯定命令式 y / en 后置加连字符；去 -s 的 tu 命令式紧接所支配的 y / en 须补回 -s（不可写 Va-y）。",
+      "cue": "紧跟着所支配的代词 y 或 en 时要补回 -s 以便发浊音 [z] 联诵",
+      "wrong": [
+        "Va-y, tu vas y arriver !"
+      ],
+      "examples": [
+        "Le musée est gratuit aujourd'hui : {v:vas}-{c:y} cet après-midi !",
+        "C'est une occasion rare : {v:penses}-{c:y} sérieusement !"
+      ],
+      "drills": [
+        { "s": "Le musée est gratuit aujourd'hui : vas-y cet après-midi !" },
+        { "s": "Cette exposition ferme dimanche : va-y dès samedi matin !" },
+        { "s": "J'ai préparé des crêpes : manges-en tant que c'est chaud !" }
+      ],
+      "cross": {
+        "topic": "imperatif-y-en-s",
+        "owner": { "point": "imperatif", "rule": "tu-keep-s-y-en" },
+        "peers": [{ "point": "y-en", "rule": "yen-imperatif-s" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "肯定命令式 tu 式遇 y / en 补 -s 与联诵", "status": "unchecked" }
+      ],
+      "from": ["F-25", "F-26"]
+    },
+    {
+      "id": "imp-aff-linking-s-pronunciation",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-imperatif-s",
+      "claim": "肯定命令式补回的 -s 与后面的 y / en 发生浊音 [z] 联诵（如 Vas-y [vazi]、Manges-en [mɑ̃ʒzɑ̃]）。",
+      "cue": "补回 -s 以便发浊音 [z] 联诵",
+      "examples": [
+        "Le musée est gratuit aujourd'hui : {v:vas}-{c:y} cet après-midi !"
+      ],
+      "drills": [
+        { "s": "Dans « Manges-en avant qu'elles refroidissent ! », « Manges-en » se prononce /mɑ̃ʒ.zɑ̃/." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "命令式补 -s 的 [z] 联诵读音", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "imp-neg-preposed-no-s",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "yen-imperatif-s",
+      "claim": "否定命令式中 y / en 回到动词前、去掉连字符，且去 -s 的 tu 命令式不补 -s（N'y va pas !）。",
+      "cue": "否定命令式里代词回到动词前面，不加连字符，也不补 -s",
+      "examples": [
+        "Cette ruelle est sombre : {k:n'}{c:y} va {k:pas} seul !"
+      ],
+      "drills": [
+        { "s": "Cette ruelle est mal éclairée la nuit : n'y va pas seul !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定命令式前置 y / en 不补 -s", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "imp-no-s-prep-en-and-inf",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "yen-imp-no-s-boundary",
+      "claim": "后接介词 en（Va en France / en train）或 y / en 属于下层不定式（Va en chercher / Ose y aller）时，前面命令式动词不补 -s。",
+      "cue": "后面跟的是介词 en 而不是代词 en",
+      "examples": [
+        "{v:Va} en chercher au magasin, il n'y a plus de lait !",
+        "Tu veux découvrir l'Alsace ? {v:Va} en train jusqu'à Strasbourg !"
+      ],
+      "drills": [
+        { "s": "Tu veux découvrir l'Alsace tranquillement ? Va en train jusqu'à Strasbourg !" },
+        { "s": "Il n'y a plus de lait au frais : va en acheter à l'épicerie du coin !" },
+        { "s": "Si tu aimes les plages du sud, vas en Espagne dès le mois de mai !" },
+        { "s": "Va en chercher au magasin maintenant !" }
+      ],
+      "cross": {
+        "topic": "imperatif-no-s-boundary",
+        "owner": { "point": "imperatif", "rule": "no-s-before-prep-inf" },
+        "peers": [{ "point": "y-en", "rule": "yen-imp-no-s-boundary" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "命令式不补 -s 的词类与从属边界", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-10"]
+    },
+    {
+      "id": "imp-no-s-intervening-clitic",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "yen-imp-no-s-boundary",
+      "claim": "命令式动词与 en 之间被 t' / m' 等代词隔开时（Va-t'en !、Donne-m'en !），不补 -s。",
+      "cue": "命令式动词和 en 之间被代词 t' / m' 隔开",
+      "examples": [
+        "{v:Va}-{c:t'en} tout de suite, et {v:va} en France l'an prochain !"
+      ],
+      "drills": [
+        { "s": "Il commence à pleuvoir fort : vas-t'en vite avant l'averse !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "中间代词阻断命令式补 -s", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-10"]
+    },
+    {
+      "id": "il-y-en-a-tense-negation-and-locative-y",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-il-y-en-a",
+      "claim": "存在句 il y en a 及其否定 il n'y en a pas / plus 中 y 与 en 固定连用，并须区分存在句固定 y 与处所回指 y。",
+      "cue": "日常最常见的连用是存在句 {c:il y en a}（这里有若干……）",
+      "examples": [
+        "— Il y a des boulangeries dans cette rue ? — Oui, il {c:y en} a deux.",
+        "Dans ce village, il {c:y} a une boulangerie et les habitants {c:y} passent chaque matin."
+      ],
+      "drills": [
+        { "s": "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux." },
+        { "s": "— Est-ce qu'il y a encore du lait dans la bouteille ? — Non, il n'y en a plus." },
+        { "s": "Dans ce village paisible, il y a une petite boulangerie et les habitants y passent chaque matin." }
+      ],
+      "cross": {
+        "topic": "il-y-en-a-order",
+        "owner": { "point": "double-pronoms", "rule": "dp-y-en-order" },
+        "peers": [{ "point": "y-en", "rule": "yen-il-y-en-a" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "存在句 il y en a 的用法与否定", "status": "unchecked" }
+      ],
+      "from": ["F-29", "A-11"]
+    },
+    {
+      "id": "il-y-en-a-wrong-order-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "yen-il-y-en-a",
+      "claim": "y 与 en 同现时顺序固定为 y 在 en 前，不可排成 *il en y a。",
+      "cue": "顺序固定是 {c:y} 在 {c:en} 前、不说 *il en y a",
+      "wrong": [
+        "Il en y a encore deux dans la boîte.",
+        "il en y a"
+      ],
+      "examples": [
+        "— Il y a des boulangeries dans cette rue ? — Oui, il {c:y en} a deux."
+      ],
+      "drills": [
+        { "s": "Tu cherches des timbres ? Regarde dans ce tiroir, il en y a encore trois." },
+        { "s": "— Il y a encore des œufs dans la boîte ? — Oui, il y en a six." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "y 在 en 前的固定顺序", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "il-y-en-a-ordinary-avoid-y-en",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "yen-il-y-en-a",
+      "claim": "普通动词前推荐避免把 y 和 en 连用，改用 en 搭配地点副词 là-bas 更自然（文学中偶见 y + en）。",
+      "cue": "普通动词前推荐避免把 y 和 en 连用在一起",
+      "examples": [
+        "— Tu achètes des légumes au marché ? — Oui, j'{c:en} achète là-bas chaque samedi."
+      ],
+      "drills": [
+        { "s": "— Tu achètes souvent des fruits dans cette boutique ? — Oui, j'en achète là-bas chaque samedi." },
+        { "s": "— Vous achetez du miel à la ferme ? — Oui, nous en achetons là-bas chaque automne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "普通动词前避用 y + en 连用的表达习惯", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "neutral-le-clause-predicate",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-clause-neutral",
+      "claim": "直接宾语从句（savoir / croire / dire que…）或 être 后的形容词表语用不变的中性 le 代替。",
+      "cue": "形容词表语用不变的 le",
+      "examples": [
+        "— Tu es prête pour le départ ? — Oui, je {c:le} suis !"
+      ],
+      "drills": [
+        { "s": "— Vous êtes prêts ? — Pas encore, mais nous le serons dans cinq minutes." },
+        { "s": "Le musée ferme à dix-sept heures aujourd'hui : nous le savons déjà." }
+      ],
+      "cross": {
+        "topic": "neutral-le-en-y",
+        "owner": { "point": "y-en", "rule": "yen-clause-neutral" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-neutral-le-preview" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "中性不变代词 le 替代从句与表语", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "neutral-en-de-structure",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-clause-neutral",
+      "claim": "带 de 的动词或形容词结构（se douter de、se réjouir de、être sûr / content de）代替整句或不定式时用 en。",
+      "cue": "带 de 的结构",
+      "examples": [
+        "Thomas acceptera cette offre ? — Oui, nous {c:en} sommes certains."
+      ],
+      "drills": [
+        { "s": "Vous pensez que Thomas acceptera cette offre ? — Oui, nous en sommes certains." },
+        { "s": "Paul vient d'obtenir sa mutation à Lyon : toute sa famille s'en réjouit." },
+        { "s": "Il est très content de venir avec nous." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性代词 en 替代 de 引导的命题补语", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "neutral-y-a-structure",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "yen-clause-neutral",
+      "claim": "带 à 的动词结构（penser à、tenir à、s'attendre à）代替整句或不定式时用 y。",
+      "cue": "带 à 的结构（penser à、tenir à",
+      "examples": [
+        "Amélie veut obtenir cette bourse ; elle {c:y} tient beaucoup."
+      ],
+      "drills": [
+        { "s": "Amélie veut vraiment obtenir cette bourse ; elle y tient beaucoup." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性代词 y 替代 à 引导的命题补语", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "neutral-pronoun-choice-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "yen-clause-neutral",
+      "claim": "代替从句或表语时须按原结构搭配选用中性 le / en / y，不可混淆（如 se douter de 误用 le 或形容词表语误用 la）。",
+      "cue": "se douter de qqch 是带 de 的代词式动词，代替从句用 en",
+      "wrong": [
+        "Il va pleuvoir ? Je le doutais."
+      ],
+      "examples": [
+        "— Tu es prête pour le départ ? — Oui, je {c:le} suis !"
+      ],
+      "drills": [
+        { "s": "— Tu es prête pour le départ ? — Oui, je la suis !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "中性 le / en / y 辨析与常见误用", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "yen-idioms-en-fixed",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "yen-idioms",
+      "claim": "s'en aller、en vouloir à qqn、ne pas s'en faire、s'en sortir 中的 en 已固化，不可逐词还原先行词。",
+      "cue": "带 en 的有 s'en aller（离开）",
+      "examples": [
+        "Ne t'{c:en} fais pas, je ne t'{c:en} veux pas du tout."
+      ],
+      "drills": [
+        { "s": "Tu as oublié mon livre ? Ne t'inquiète pas, je ne t'en veux pas." },
+        { "s": "L'examen se passera bien, ne t'en fais pas !" },
+        { "s": "L'épreuve était difficile, mais Thomas s'en est sorti avec mention." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带 en 的固化动词惯用语", "status": "unchecked" }
+      ],
+      "from": ["F-43", "A-12"]
+    },
+    {
+      "id": "yen-idioms-y-fixed",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "yen-idioms",
+      "claim": "ça y est、n'y être pour rien、s'y connaître en 中的 y 已固化，须整体记忆并辨别于自由代词。",
+      "cue": "带 y 的有 n'y être pour rien",
+      "examples": [
+        "Ne te fâche pas contre Hugo : il n'{c:y} est pour rien.",
+        "Nadia répare des vélos depuis dix ans : elle s'{c:y} connaît en mécanique."
+      ],
+      "drills": [
+        { "s": "Ne te fâche pas contre Hugo : il n'y est pour rien." },
+        { "s": "— Vous avez terminé les préparatifs ? — Oui, ça y est, tout est prêt !" },
+        { "s": "Nadia répare des vélos depuis dix ans : elle s'y connaît vraiment en mécanique." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带 y 的固化动词惯用语", "status": "unchecked" }
+      ],
+      "from": ["F-44", "A-12"]
+    },
+    {
+      "id": "en-pp-invariable-standard",
+      "kind": "error",
+      "strength": "must",
+      "rule": "en-no-pp-agree",
+      "claim": "现代标准法语复合时态中，前置代词 en 不引起过去分词配合（现代标准不写 *achetées）。",
+      "cue": "过去分词也不与 en 配合",
+      "wrong": [
+        "achetées"
+      ],
+      "examples": [
+        "Des pommes ? J'{c:en} ai mang{v:é} trois kilos cette semaine.",
+        "Des lettres ? Il {c:en} a écr{v:it} plusieurs avant son départ."
+      ],
+      "drills": [
+        { "s": "Tu as cueilli des cerises dans le verger ? — Oui, j'en ai cueilli deux paniers ce matin." },
+        { "s": "Des lettres de recommandation ? Elle en a écrit trois cette semaine." },
+        { "s": "Des oranges bio ? J'en ai achetées deux kilos au marché ce matin." }
+      ],
+      "cross": {
+        "topic": "pp-en-invariable",
+        "owner": { "point": "accord-pp", "rule": "pp-en-invar" },
+        "peers": [
+          { "point": "passe-compose", "rule": "avoir-cod-agree" },
+          { "point": "y-en", "rule": "en-no-pp-agree" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现代标准法语中代词 en 与过去分词的不配合规则", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "y-aller-fut-cond-normative-omit",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "y-aller-fut-cond",
+      "claim": "规范书面语中，aller 的简单将来时与条件式前通常省去附属于 aller 的 y（j'irai / j'irais）。",
+      "cue": "规范书面语通常省去附属于 aller 的 y",
+      "examples": [
+        "— Tu iras à Rome cet été ? — Oui, j'{v:irai} en juillet.",
+        "— Vous allez au concert ? — Si j'avais le temps, j'{v:irais} volontiers avec vous."
+      ],
+      "drills": [
+        { "s": "Dans une lettre formelle : « Vous allez à Lyon mardi ? — Oui, j'irai dès lundi soir. »" },
+        { "s": "Dans un courrier officiel : « Vous irez à ce colloque ? — Si j'étais libre, j'irais volontiers. »" }
+      ],
+      "cross": {
+        "topic": "y-aller-futur",
+        "owner": { "point": "y-en", "rule": "y-aller-fut-cond" },
+        "peers": [{ "point": "futur", "rule": "irreg-stems-core" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aller 将来与条件式前因谐音通常省去 y", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "y-aller-fut-subordinate-inf-y",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "y-aller-fut-cond",
+      "claim": "当 y 属于 aller 将来时后面的下层不定式（如 j'irai y travailler）而非 aller 自身时，y 必须保留在不定式前。",
+      "cue": "若 y 属于后面的不定式",
+      "examples": [
+        "Tu connais cette médiathèque ? — Demain, j'{v:irai} {c:y} travailler toute la matinée."
+      ],
+      "drills": [
+        { "s": "Tu connais cette nouvelle médiathèque ? — Demain, j'irai y travailler toute la matinée." },
+        { "s": "Demain, j'irai y déposer mon dossier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aller 将来时后接带 y 不定式的保留规则", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    },
+    {
+      "id": "y-aller-fut-oral-jy-irai",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "yen-register-variants",
+      "claim": "口语与部分文献中仍可听到或见到保留 y 的 j'y irai / j'y irais，读到能认即可。",
+      "cue": "仍可听到或见到保留 y 的 j'y irai",
+      "examples": [
+        "À l'oral familier : « Tu iras à la piscine ? — Oui, j'{c:y} irai demain. »"
+      ],
+      "drills": [
+        { "s": "À l'oral familier : « Tu iras à la piscine demain ? — Oui, j'y irai après le travail. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "j'y irai 在口语与文献中的保留用例", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "yen-oral-specific-person",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "yen-register-variants",
+      "claim": "日常口语中常见用 y / en 回指熟悉的具体的人（j'en parle / j'y pense），读到能认即可。",
+      "cue": "日常口语中常见用 y / en 回指熟悉的人",
+      "examples": [
+        "À l'oral familier : « Mon ancien voisin ? J'{c:en} parle parfois avec ma mère. »"
+      ],
+      "drills": [
+        { "s": "À l'oral familier : « Tu revois encore ton ancien voisin ? — Non, mais j'en parle parfois avec ma mère. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语中 y / en 回指具体人物的语体现象", "status": "unchecked" }
+      ],
+      "from": ["F-21", "F-22"]
+    },
+    {
+      "id": "y-en-literary-ordinary-verb",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "yen-register-variants",
+      "claim": "普通动词前连用 y + en（如 Il y en trouva plusieurs）在文学叙事中偶有出现，读到能认即可。",
+      "cue": "普通动词前连用 y + en 在现代日常极罕用，但文学叙事中偶有出现",
+      "examples": [
+        "Dans un récit littéraire : « Il ouvrit le coffre et {c:y en} trouva plusieurs. »"
+      ],
+      "drills": [
+        { "s": "Dans un récit littéraire : « Il ouvrit le coffre ancien et y en trouva plusieurs. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学文本中普通动词前的 y en 连用", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "yen-idioms-register-contrast",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "yen-register-variants",
+      "claim": "y / en 固化惯用语具有语体分化：口语如 ça y est / il s'en fiche，正式报刊如 il y va de / s'en tenir à / en venir à，读到能认。",
+      "cue": "报刊与正式书面语常见 il y va de",
+      "examples": [
+        "Les discussions sont tendues, car il {c:y} va de l'avenir du secteur."
+      ],
+      "drills": [
+        { "s": "Dans un article de presse : « Les discussions sont délicates, car il y va de l'avenir du secteur. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "y / en 固化短语的语体分层", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "en-pp-literary-combien",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "en-literary-and-boundaries",
+      "claim": "传统文学中 combien 等前置数量词与 en 同现时偶见过去分词配合，疑问句 Combien en as-tu lu(s) ? 亦偶见摇摆，读到能认。",
+      "cue": "传统文学遇 combien 等前置数量词与 en 同现时偶见配合",
+      "examples": [
+        "Dans un texte littéraire : « Des promesses, combien n'{c:en} a-t-il pas faites ! »"
+      ],
+      "drills": [
+        { "s": "Dans un texte littéraire : « Des promesses, combien n'en a-t-il pas faites ! »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学及 combien 疑问句中 en 的过去分词配合摇摆", "status": "unchecked" }
+      ],
+      "from": ["F-33", "O-05"]
+    },
+    {
+      "id": "en-noun-complement-formal",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "en-literary-and-boundaries",
+      "claim": "书面典雅语体中 en 可作名词补语代替「de + 事物」（如 J'aime cette ville : j'en connais chaque ruelle），读到能认。",
+      "cue": "书面典雅语体中，en 还可作名词补语代替「de + 事物」",
+      "examples": [
+        "J'aime cette vieille ville : j'{c:en} connais chaque ruelle."
+      ],
+      "drills": [
+        { "s": "J'aime beaucoup cette vieille ville : j'en connais chaque ruelle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 作名词定语补语的书面用法", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "en-noun-complement-fronted-cod-agree",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "en-literary-and-boundaries",
+      "claim": "en 作名词补语而句中另有前置直接宾语（如关系代词 que）时，过去分词与该前置直宾配合而不受 en 阻断，读到能认。",
+      "cue": "过去分词须与该直宾配合而非受 en 阻断",
+      "examples": [
+        "Cette région est superbe : les routes que j'{c:en} ai parcour{a:ues} restent inoubliables."
+      ],
+      "drills": [
+        { "s": "Cette région est superbe : les routes que j'en ai parcourues restent inoubliables." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 作名词补语时另有前置直宾的过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["A-08"]
+    },
+    {
+      "id": "neutral-definite-predicate-la-les",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "en-literary-and-boundaries",
+      "claim": "代替带定冠词的特指身份表语（如 la présidente）时，书面语可按性数用 la / les（Oui, je la suis），读到能认。",
+      "cue": "带定冠词的特指身份表语（la présidente）",
+      "examples": [
+        "— Es-tu la présidente ? — Oui, je {c:la} suis. / — Sera-t-il annulé ? — Non, je ne crois pas."
+      ],
+      "drills": [
+        { "s": "— Es-tu la présidente de cette association ? — Oui, je la suis depuis deux ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定指表语用 la / les 配合的书面规则", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "neutral-le-omission-short-reply",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "en-literary-and-boundaries",
+      "claim": "简短答句（如 Non, je ne crois pas）中中性 le 可以省略，读到能认即可。",
+      "cue": "简短回答中的中性 le 有时可以省略（Non, je ne crois pas）",
+      "examples": [
+        "— Es-tu la présidente ? — Oui, je {c:la} suis. / — Sera-t-il annulé ? — Non, je ne crois pas."
+      ],
+      "drills": [
+        { "s": "— Penses-tu que la réunion sera reportée ? — Non, je ne crois pas." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "简短答句中中性代词 le 的省略", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    }
+  ]
+}

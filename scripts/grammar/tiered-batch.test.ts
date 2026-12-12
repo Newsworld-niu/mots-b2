@@ -6102,22 +6102,27 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
     assert.ok(findDrill("interrogation", "Qu'est-ce qui t'inquiète autant ?").y.includes("日常用"));
   }
 
-  // 6. y-en: rule yen-il-y-en-a + explicit #63 (y, j'y en achète, j'en y achète) + 5 siblings
+  // 6. y-en: rule yen-il-y-en-a (preferred: avoid y+en with ordinary verbs) + old #63 dropped & replaced + 5 siblings
   {
     const yenPt = pointOf("y-en");
     const r7 = yenPt.rules.find((r) => r.id === "yen-il-y-en-a");
     assert.ok(r7, "y-en: missing rule yen-il-y-en-a");
     assert.ok(r7.text.includes("罕用拗口") && r7.text.includes("一般不说"));
     assert.doesNotMatch(r7.text, /\*J'y en achète/);
-    assert.ok(r7.formula?.[1]?.includes("一般不连用"));
+    assert.ok(r7.formula?.[1]?.includes("推荐不连用"));
     assert.ok(r7.ex[1]?.[2]?.includes("罕用拗口") && r7.ex[1]?.[2]?.includes("一般不说"));
     assert.doesNotMatch(r7.ex[1]?.[2] ?? "", /\*j'y en achète/);
     assert.equal(r7.sections?.length, 2, "yen-il-y-en-a should still derive 2 unnumbered sections");
 
-    const s63 = "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.";
-    assert.ok(findDrill("y-en", s63).y.includes("罕用拗口") && findDrill("y-en", s63).y.includes("一般不说"));
-    assert.ok(choiceE("y-en", s63, "j'y en achète").includes("罕用拗口") && choiceE("y-en", s63, "j'y en achète").includes("一般不说"));
-    assert.ok(choiceE("y-en", s63, "j'en y achète").includes("罕用拗口") && choiceE("y-en", s63, "j'en y achète").includes("一般不说"));
+    // Batch 5a Ruling 9: old #63 rejected j'y en achète merely as rare; dropped and replaced by a drill with visible sentence-internal redundancy (là-bas).
+    const oldS63 = "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.";
+    assert.equal(yenPt.drills.some((d) => d.s === oldS63), false, "old y-en #63 must be dropped");
+    const newS63 = "— Tu achètes souvent des fruits dans cette boutique ? — Oui, j'en achète là-bas chaque samedi.";
+    const dNew63 = findDrill("y-en", newS63);
+    assert.ok(dNew63.k === "c" && dNew63.s.slice(dNew63.b[1]).includes("là-bas"));
+    assert.ok(choiceE("y-en", newS63, "j'y en achète").includes("后文已有地点副词 là-bas"));
+    assert.ok(!choiceE("y-en", newS63, "j'y en achète").includes("罕用拗口"));
+    assert.ok(dNew63.y.includes("避免普通动词前连用 y + en"));
 
     assert.ok(findDrill("y-en", "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux.").y.includes("日常最常见"));
     assert.ok(findDrill("y-en", "— Il y a des places libres dans cette salle ? — Oui, il y en a encore quatre.").y.includes("日常最常见"));
@@ -6126,28 +6131,26 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
     assert.ok(findDrill("y-en", "Il y en a beaucoup dans cette région.").y.includes("日常最常见"));
   }
 
-  // 7. pronoms-objet: explicit #58 (demoted to detail) + 6 obj-generic-ca siblings
+  // 7. pronoms-objet: Batch 5a Ruling 5 (generic ça = preferred; old drills penalizing legal je l'aime / les détestent / l'adorons dropped; kept drills carry objective visible hints)
   {
-    const d58 = findDrill("pronoms-objet", "— Tu aimes la cuisine épicée ? — Oui, je l'aime.");
-    assert.equal(d58.tier, "detail", "pronoms-objet #58 must be demoted to detail");
-    assert.ok(d58.y.includes("合语法但不地道"));
-    assert.doesNotMatch(d58.y, /不能用 je l'aime/);
+    const poPt = pointOf("pronoms-objet");
+    for (const droppedStem of [
+      "— Tu aimes la cuisine épicée ? — Oui, je l'aime.",
+      "— Tu aimes le fromage ? — Oui, j'aime ça.",
+      "— Tes enfants mangent des épinards ? — Non, ils détestent ça.",
+      "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.",
+    ]) {
+      assert.equal(poPt.drills.some((d) => d.s === droppedStem), false, `pronoms-objet legal-variant drill must be dropped: ${droppedStem}`);
+    }
 
-    const s54 = "— Tu aimes le fromage ? — Oui, j'aime ça.";
-    assert.ok(findDrill("pronoms-objet", s54).y.includes("合语法但不地道"));
-    assert.ok(choiceE("pronoms-objet", s54, "je l'aime").includes("合语法但不地道"));
-
-    const s55 = "— Tes enfants mangent des épinards ? — Non, ils détestent ça.";
-    assert.ok(findDrill("pronoms-objet", s55).y.includes("合语法"));
-    assert.ok(choiceE("pronoms-objet", s55, "les détestent").includes("合语法但不够地道"));
-
-    const s56 = "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.";
-    assert.ok(findDrill("pronoms-objet", s56).y.includes("合语法"));
-    assert.ok(choiceE("pronoms-objet", s56, "l'adorons").includes("合语法但不够地道"));
-
-    assert.ok(findDrill("pronoms-objet", "— Tu veux du café ? — Non, merci, je n'aime pas ça.").y.includes("合语法但不地道"));
-    assert.ok(findDrill("pronoms-objet", "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.").y.includes("更自然地道"));
-    assert.ok(findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.").y.includes("合语法但不地道"));
+    const d57 = findDrill("pronoms-objet", "— Tu veux du café ? — Non, merci, je n'aime pas ça.");
+    assert.ok(d57.h?.includes("中性指示代词") && d57.y.includes("更自然") && !d57.y.includes("合语法但不地道"));
+    const d59 = findDrill("pronoms-objet", "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.");
+    assert.ok(d59.y.includes("更自然") && !d59.y.includes("合语法但不地道"));
+    const d60 = findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.");
+    assert.ok(d60.h?.includes("中性指示代词") && d60.y.includes("更自然") && !d60.y.includes("合语法但不地道"));
+    const dNewCa = findDrill("pronoms-objet", "— Tu aimes le fromage de chèvre ? — Oui, j'aime ça depuis l'enfance.");
+    assert.ok(dNewCa.k === "c" && !dNewCa.o.includes("je l'aime") && dNewCa.y.includes("更自然"));
   }
 
   // 8. proportion: #25 keeps a=["vivent"]. Its y used to be softened to « vit 或 vivent 都可以，复数更常用 »;
@@ -6274,9 +6277,9 @@ test("Task B (Batch 1-9 residual fixes #2-#21): semantic regression locks across
     assert.ok(serialized.includes("{p:à} {c:elle}"));
   }
 
-  // #15 y-en[78] re-tagged to en-de-partitif-place
+  // #15 y-en order drill re-tagged to en-de-partitif-place (index shifted 78 → 124 in Batch 5a: -6 drops +52 new drills inserted before order-drills.json)
   {
-    const d = pointOf("y-en").drills[78];
+    const d = pointOf("y-en").drills[124];
     assert.equal(d.s, "Je m'en souviens très bien.");
     assert.equal(d.g, "en-de-partitif-place");
   }
