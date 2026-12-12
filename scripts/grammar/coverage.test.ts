@@ -46,6 +46,8 @@ const REQUIRED_ALL = [
   "nominalisation",
   "impersonnel",
   "causatif",
+  "adverbes",
+  "mots-confondus",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1154,6 +1156,10 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "ne-que-keeps-article": ["restriction#rest-ne-que-article", "articles-nuances#art-neg-keep"],
     "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
     "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
+    "quantity-de-beaucoup": ["partitif#quantity-de", "mots-confondus#mc-tres-beaucoup"],
+    "adj-as-adverb-invariable": ["adverbes#adv-adj-invariable", "adj-agree#adj-as-adverb"],
+    "tout-adverb-agreement": ["adverbes#adv-tout-agree", "adj-agree#adj-agree-edge-cases"],
+    "nouveau-vs-neuf": ["adj-place#adj-nouveau-neuf-nuances", "mots-confondus#mc-neuf-nouveau"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -1716,4 +1722,146 @@ test("syntax-2 coverage batch: the parce que + noun correction accepts every cau
     assert.equal(checkTyped(answer, d.r, context), "wrong", answer);
   // The explanation gives examples instead of presenting two phrases as the only choices.
   assert.match(d.y, /如 à cause de l'orage、en raison de l'orage、du fait de l'orage/u);
+});
+
+test("preposition-8d coverage batch (adverbes, mots-confondus): contracts, locked pools, drills, distractors, legal variants, and related whitelist", () => {
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+  assert.ok(COVERAGE_REQUIRED.includes("adverbes"));
+  assert.ok(COVERAGE_REQUIRED.includes("mots-confondus"));
+
+  const { drills } = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-preposition-8d.json", "utf8"),
+  ) as {
+    drills: Record<
+      string,
+      {
+        k?: string;
+        s?: string;
+        q?: string;
+        x?: unknown[];
+        e?: unknown;
+        r?: string[];
+        g?: string;
+      }[]
+    >;
+  };
+  const pools = {
+    adverbes: [41, 36, 52],
+    "mots-confondus": [51, 38, 59],
+  } as const;
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  const allCrossEndpoints = new Set<string>();
+  const pointById = (id: string): GrammarPoint => {
+    const pt = data.points.find((p) => p.id === id);
+    assert.ok(pt, `missing point ${id}`);
+    return pt;
+  };
+
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: {
+        id: string;
+        strength: string;
+        drills?: unknown[];
+        cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+      }[];
+    };
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      id,
+    );
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    const mustCount = contract.items.filter((i) => i.strength === "must").length;
+    const prefCount = contract.items.filter((i) => i.strength === "preferred").length;
+    const recCount = contract.items.filter((i) => i.strength === "recognize").length;
+    assert.ok(mustCount > prefCount + recCount, `${id}: must should be majority`);
+    assert.ok(prefCount >= 4, `${id}: preferred >= 4`);
+    assert.ok(recCount >= 3, `${id}: recognize >= 3`);
+
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id} needs >= 1 drill`);
+      if (item.cross) {
+        for (const ep of [item.cross.owner, ...item.cross.peers]) {
+          allCrossEndpoints.add(`${id}->${ep.point}`);
+          allCrossEndpoints.add(`${ep.point}->${id}`);
+        }
+      }
+    }
+
+    const point = pointById(id);
+    const srcList = drills[id] ?? [];
+    for (const raw of srcList) {
+      const kind = raw.k ?? "c";
+      if (kind === "c") {
+        assert.ok(Array.isArray(raw.x) && raw.x.length >= 2 && raw.x.length <= 3, `${id}: choice x length: ${raw.s}`);
+        assert.equal("e" in raw, false, `${id}: choice must not have top-level e: ${raw.s}`);
+        for (const entry of raw.x) {
+          assert.ok(
+            Array.isArray(entry) &&
+              entry.length === 2 &&
+              typeof entry[0] === "string" &&
+              entry[0].trim().length > 0 &&
+              typeof entry[1] === "string" &&
+              entry[1].trim().length > 0,
+            `${id}: choice distractor must be [form, why]: ${raw.s}`,
+          );
+        }
+      }
+    }
+
+    // Every distractor of every choice drill in the built artifact has a non-empty explanation.
+    for (const d of point.drills) {
+      if (d.k !== "c") continue;
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        assert.ok(typeof d.e?.[opt] === "string" && d.e[opt].trim().length > 0, `${id}: missing distractor explanation for ${d.s} / ${opt}`);
+      }
+    }
+  }
+
+  // Legal variants (dated, literary, spoken, emphatic) are never distractors in Batch 8d points.
+  const advChoices = pointById("adverbes").drills.filter((d) => d.k === "c");
+  for (const d of advChoices) {
+    const ans = d.s.slice(d.b[0], d.b[1]);
+    const distractors = d.o.filter((opt) => opt !== ans);
+    for (const forbidden of ["vitement", "l'ai partout cherché", "ai aimé beaucoup"]) {
+      assert.ok(!distractors.includes(forbidden), `adverbes: legal variant ${forbidden} used as distractor in ${d.s}`);
+    }
+    if (d.s.startsWith("Peut-être")) {
+      assert.ok(!distractors.some((opt) => /^il\s+viendra$/i.test(opt)), `adverbes: spoken Peut-être il viendra used as distractor in ${d.s}`);
+    }
+  }
+  const mcChoices = pointById("mots-confondus").drills.filter((d) => d.k === "c");
+  for (const d of mcChoices) {
+    const ans = d.s.slice(d.b[0], d.b[1]);
+    const distractors = d.o.filter((opt) => opt !== ans);
+    assert.ok(!distractors.includes("tout le jour"), `mots-confondus: attested tout le jour used as distractor in ${d.s}`);
+  }
+
+  // Related whitelist: exact tail-appends and every appended partner is actually used by a cross topic.
+  const appended: Record<string, readonly string[]> = {
+    adverbes: ["registre-inversion", "cause-consequence", "modaux", "plus-que-parfait"],
+    "mots-confondus": ["partitif"],
+    "adj-agree": ["adverbes"],
+    "passe-compose": ["adverbes"],
+    "plus-que-parfait": ["adverbes"],
+    modaux: ["adverbes"],
+    partitif: ["mots-confondus"],
+  };
+  for (const [pid, extras] of Object.entries(appended)) {
+    const rel = pointById(pid).related ?? [];
+    assert.deepEqual(rel.slice(rel.length - extras.length), extras, `${pid}: related tail-append mismatch`);
+    for (const target of extras) {
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused related append ${target}`);
+    }
+  }
 });

@@ -462,7 +462,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量词与容器单位后用 de", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量词与容器单位后用 de", "status": "unchecked" }
       ],
-      "from": ["F-18"]
+      "from": ["F-18"],
+      "cross": {
+        "topic": "quantity-de-beaucoup",
+        "owner": { "point": "partitif", "rule": "quantity-de" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-tres-beaucoup" }]
+      }
     },
     {
       "id": "quantity-de-des-err",

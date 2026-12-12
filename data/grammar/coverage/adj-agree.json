@@ -1047,7 +1047,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词作副词不变", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词作副词不变", "status": "unchecked" }
       ],
-      "from": ["F-42", "O-05"]
+      "from": ["F-42", "O-05"],
+      "cross": {
+        "topic": "adj-as-adverb-invariable",
+        "owner": { "point": "adverbes", "rule": "adv-adj-invariable" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-as-adverb" }]
+      }
     },
     {
       "id": "adj-as-adverb-vs-pred",
@@ -1390,7 +1395,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 tout 在阴性形容词前的配合例外", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词 tout 在阴性形容词前的配合例外", "status": "unchecked" }
       ],
-      "from": ["A-03"]
+      "from": ["A-03"],
+      "cross": {
+        "topic": "tout-adverb-agreement",
+        "owner": { "point": "adverbes", "rule": "adv-tout-agree" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-agree-edge-cases" }]
+      }
     },
     {
       "id": "adj-fol-mol-rule",
