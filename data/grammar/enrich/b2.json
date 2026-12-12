@@ -6777,9 +6777,9 @@
           "tier": "core",
           "group": "c'est … qui / que 基本分裂句",
           "h": "强调直宾与状语：c'est … que",
-          "text": "强调直接宾语，或者强调时间（demain、en 2019）、地点（à Lyon、dans cet amphithéâtre）、目的（pour te voir）、原因（à cause de cette grève）等非主语成分时，规范书面语用 {c:c'est} … {c:que}（元音或哑音 h 前省音作 {c:qu'}）。被强调成分是直接宾语时，它提前到动词之前，复合时态里 avoir 的过去分词要随之配合（C'est cette lettre que j'ai écrite）；被强调成分若是时间或地点状语，则不是直接宾语，过去分词不配合。\n规范书面语强调时间、地点状语不用 où 或 quand（口语里 C'est là où … 可闻，读到能认）。注意与普通关系从句的边界：前面是带冠词的先行词（C'est le jour où…）属于关系从句，用 où；把时间或地点状语直接拎出来强调（C'est ce jour-là que…、C'est à Lyon que…）才是分裂句，用 que。",
+          "text": "强调直接宾语，或者强调时间（demain、en 2019）、地点（à Lyon、dans cet amphithéâtre）、目的（pour te voir）、原因（à cause de cette grève）等非主语成分时，规范书面语用 {c:c'est} … {c:que}（元音或哑音 h 前省音作 {c:qu'}）。被强调成分是直接宾语时，按前置直宾规则处理。C'est cette lettre que j'ai écrite 中，écrite 与前置的阴性单数直宾 cette lettre 配合。被强调的时间、地点等状语不充当直接宾语，不触发与它的配合。句中其他配合照原句处理，包括用 être 时的主语配合、代词式动词的配合和前置直宾代词引起的配合。C'est à Lyon que nous nous sommes rencontrés 中，rencontrés 与作直接宾语的第二个 nous 配合，和 à Lyon 无关。\n规范书面语强调时间、地点状语不用 où 或 quand（口语里 C'est là où … 可闻，读到能认）。注意与普通关系从句的边界：前面是带冠词的先行词（C'est le jour où…）属于关系从句，用 où；把时间或地点状语直接拎出来强调（C'est ce jour-là que…、C'est à Lyon que…）才是分裂句，用 que。",
           "formula": [
-            "{c:C'est} + 直接宾语（前置直宾配合）/ 状语（不配合）+ {c:que} / {c:qu'} + 主语 + 动词",
+            "{c:C'est} + 直接宾语（按前置直宾规则配合）/ 状语（不与状语配合，其他配合照旧）+ {c:que} / {c:qu'} + 主语 + 动词",
             "边界：{c:C'est} le jour {c:où} …（关系句）vs {c:C'est} ce jour-là {c:que} …（分裂句）"
           ],
           "ex": [
@@ -7538,6 +7538,7 @@
         { "match": "Parmi les candidates, c'est elle qui est venue la première.", "g": "mr-cest-qui" },
         { "match": "C'est cette lettre que j'ai écrite avant de partir.", "g": "mr-cest-que" },
         { "match": "C'est hier soir que nous avons terminé la traduction.", "g": "mr-cest-que" },
+        { "match": "Cette lettre, c'est hier que je l'ai reçue.", "g": "mr-cest-que" },
         { "match": "Regarde ce vieux café : c'est là où nous avons fêté ton diplôme.", "g": "mr-cest-que" },
         { "match": "Je m'en souviens très bien : c'est le jour où nous avons signé le bail.", "g": "mr-cest-que" },
         { "match": "C'est à mes collègues que j'ai confié les clés.", "g": "mr-prep-fronted" },
@@ -7773,7 +7774,7 @@
           "tier": "core",
           "group": "整句名词化重组",
           "h": "整句重组：主宾用 de、施事用 par、副词转形容词",
-          "text": "把整句压缩为名词短语时，周边成分同步改写：只保留原主语或原直接宾语之一时，用 {p:de} 引出并按冠词缩合（du / de la / de l' / des）；原主语和直接宾语同时保留时，宾语用 {p:de} 引出，施事者改用 {p:par} 引出，消除两个 de 的歧义。原主语是人称代词时，不能写成 de lui / d'elle，须改为主有词（son arrivée、sa réponse；注意 son / sa / ses 随后面的名词变化，不表示那个人的性别）。修饰动词的副词须改成形容词并与中心名词配合性数（augmenter rapidement → l'augmentation rapide）。\n原动词带介词补语时，多数名词保留原介词（participer à → la participation à），但部分派生名词会改变介词，须逐词核对（如 s'intéresser à → l'intérêt {p:pour}）。注意边界：单个 de 补语或主有词（如 la critique de ce réalisateur、sa critique）既可指施事也可指受事，需结合上下文辨别，读到能认。另外，连续堆叠多个 de 读起来较沉重，更稳妥的做法是拆句或保留动词结构（写成一串名词短语语法上也可以）。",
+          "text": "把整句压缩为名词短语时，周边成分同步改写：只保留原主语或原直接宾语之一时，通常用 {p:de} 引出。de + le 缩合为 du，de + les 缩合为 des。de la 分写，de l' 中的定冠词省音为 l'，这两种形式都不缩合。原主语和直接宾语同时保留时，宾语用 {p:de} 引出，施事者改用 {p:par} 引出，消除两个 de 的歧义。原主语是人称代词时，不能写成 de lui / d'elle，须改为主有词（son arrivée、sa réponse；注意 son / sa / ses 随后面的名词变化，不表示那个人的性别）。修饰动词的副词须改成形容词并与中心名词配合性数（augmenter rapidement → l'augmentation rapide）。\n原动词带介词补语时，多数名词保留原介词（participer à → la participation à），但部分派生名词会改变介词，须逐词核对（如 s'intéresser à → l'intérêt {p:pour}）。注意边界：单个 de 补语或主有词（如 la critique de ce réalisateur、sa critique）既可指施事也可指受事，需结合上下文辨别，读到能认。另外，连续堆叠多个 de 读起来较沉重，更稳妥的做法是拆句或保留动词结构（写成一串名词短语语法上也可以）。",
           "formula": [
             "单留用 {p:de} · 主宾同现：宾语 {p:de} + 施事 {p:par} · 人称代词 → 主有词 · 副词 → 形容词",
             "介词补语：多保留（participation {p:à}），部分改变（s'intéresser à → intérêt {p:pour}）"
@@ -7783,6 +7784,11 @@
               "Le chômage augmente rapidement. → L'augmentation {a:rapide} {p:du} chômage.",
               "失业率迅速上升。→ 失业率的迅速上升。",
               "主语 le chômage → du chômage；副词 rapidement → 形容词 rapide"
+            ],
+            [
+              "Le musée, la gare et l'école ferment. → La fermeture {p:du} musée, {p:de la} gare et {p:de l'}école.",
+              "博物馆、火车站和学校关闭。→ 博物馆、火车站和学校的关闭。",
+              "du musée 中 de 与 le 缩合，de la gare 中 de 和 la 分写，de l'école 中 la 在元音前省音为 l'"
             ],
             [
               "Le tribunal a définitivement annulé le contrat. → L'annulation {a:définitive} {p:du} contrat {p:par} le tribunal.",
@@ -8580,6 +8586,7 @@
         { "match": "Le payment par carte bancaire est accepté dans tous les bus.", "g": "nom-verb-suffixes" },
         { "match": "Son discours est réaliste. → Le réalisme de son discours a convaincu le jury.", "g": "nom-adj-suffixes" },
         { "match": "Les habitants apprécient le calme de cette petite rue piétonne.", "g": "nom-adj-suffixes" },
+        { "match": "La gare et l'école ferment. → La fermeture de la gare et de l'école inquiète les habitants.", "g": "nom-sentence-restructure" },
         { "match": "Il a répondu sans délai. → Sa réponse a débloqué la situation.", "g": "nom-sentence-restructure" },
         { "match": "Les citoyens participent activement à la consultation. → La participation active des citoyens à la consultation.", "g": "nom-sentence-restructure" },
         { "match": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes pour l'écologie.", "g": "nom-sentence-restructure" },

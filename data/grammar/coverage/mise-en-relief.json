@@ -263,12 +263,16 @@
       "kind": "condition",
       "strength": "must",
       "rule": "mr-cest-que",
-      "claim": "被强调成分是直接宾语时构成前置直宾、avoir 过去分词须配合；被强调的是状语时不配合。",
+      "claim": "被强调成分是直接宾语时，按 avoir 的前置直宾配合规则处理。被强调的状语不充当直接宾语，不触发与它的配合，句中其他配合照原句处理。",
       "cue": "被强调成分是直接宾语时",
-      "examples": ["{c:C'est} cette lettre {c:que} j'ai écrit{a:e} hier."],
+      "examples": [
+        "{c:C'est} cette lettre {c:que} j'ai écrit{a:e} hier.",
+        "{c:C'est} {p:à} Lyon {c:que} nous nous {v:sommes rencontrés}."
+      ],
       "drills": [
         { "s": "C'est cette lettre que j'ai écrite avant de partir." },
-        { "s": "C'est hier soir que nous avons terminé la traduction." }
+        { "s": "C'est hier soir que nous avons terminé la traduction." },
+        { "s": "Cette lettre, c'est hier que je l'ai reçue." }
       ],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "分裂句中前置直接宾语的过去分词配合", "status": "unchecked" }],
       "from": ["F-12", "A-04"]

@@ -31,7 +31,7 @@
     { "id": "F-22", "by": "fable", "text": "-itude、-ie、-ise" },
     { "id": "F-23", "by": "fable", "text": "-isme 阳性" },
     { "id": "F-24", "by": "fable", "text": "同形名词：le calme、le courage" },
-    { "id": "F-25", "by": "fable", "text": "单留主语或宾语用 de 并缩合" },
+    { "id": "F-25", "by": "fable", "text": "单留主语或宾语时 de 与定冠词的缩合、分写和省音" },
     { "id": "F-26", "by": "fable", "text": "主宾同现：宾语 de、施事 par" },
     { "id": "F-27", "by": "fable", "text": "代词主语改主有词（son arrivée）" },
     { "id": "F-28", "by": "fable", "text": "副词改形容词并配合" },
@@ -548,17 +548,19 @@
       "kind": "condition",
       "strength": "must",
       "rule": "nom-sentence-restructure",
-      "claim": "整句名词化后只保留原主语或原直接宾语之一时，用介词 de 引出并与定冠词缩合（du / de la / de l' / des）。",
+      "claim": "整句名词化后只保留原主语或原直接宾语之一时，通常用介词 de 引出。de + le 缩合为 du，de + les 缩合为 des。de la 分写，de l' 中的定冠词省音为 l'，这两种形式都不缩合。",
       "cue": "只保留原主语或原直接宾语之一时",
       "examples": [
-        "Le chômage augmente rapidement. → L'augmentation {a:rapide} {p:du} chômage."
+        "Le chômage augmente rapidement. → L'augmentation {a:rapide} {p:du} chômage.",
+        "Le musée, la gare et l'école ferment. → La fermeture {p:du} musée, {p:de la} gare et {p:de l'}école."
       ],
       "drills": [
         { "s": "Le trafic ferroviaire a repris ce matin. → La reprise du trafic ferroviaire a soulagé les voyageurs." },
-        { "s": "Le musée ouvrira en juin.", "answer": "L'ouverture du musée aura lieu en juin." }
+        { "s": "Le musée ouvrira en juin.", "answer": "L'ouverture du musée aura lieu en juin." },
+        { "s": "La gare et l'école ferment. → La fermeture de la gare et de l'école inquiète les habitants." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词化补语 de 与冠词缩合", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词化补语 de 后的定冠词形式（缩合、分写与省音）", "status": "unchecked" }
       ],
       "from": ["F-25"]
     },

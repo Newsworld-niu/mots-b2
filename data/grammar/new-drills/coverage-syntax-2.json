@@ -107,6 +107,16 @@
         "g": "mr-cest-que"
       },
       {
+        "s": "Cette lettre, c'est hier que je l'ai [reçue].",
+        "z": "这封信，我是昨天收到的。",
+        "x": [
+          ["reçu", "强调时间状语 hier 不影响前置直宾 l' 引起的配合。l' 指阴性单数 cette lettre，词尾要加 -e。"],
+          ["reçues", "l' 指一封信，阴性单数用 reçue，不加复数词尾 -s。"]
+        ],
+        "y": "hier 说明收到信的时间。决定过去分词形式的是前置直宾 l'，它指代 cette lettre，所以写 reçue。",
+        "g": "mr-cest-que"
+      },
+      {
         "k": "f",
         "s": "Regarde ce vieux café : {c'est là où} nous avons fêté ton diplôme.",
         "r": [],
@@ -552,6 +562,16 @@
         ],
         "y": "calme 等形容词可直接转为阳性同形名词 → le calme",
         "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "La gare et l'école ferment. → La fermeture [de la gare et de l'école] inquiète les habitants.",
+        "z": "火车站和学校关闭。→ 火车站和学校的关闭让居民担忧。",
+        "x": [
+          ["du gare et de l'école", "gare 是辅音开头的阴性单数名词，de la 分写。du 是 de 和 le 的缩合形式。"],
+          ["de la gare et du école", "école 以元音开头，定冠词省音为 l'，写 de l'école，不能用 du。"]
+        ],
+        "y": "名词化后用 de 引出原主语的两个并列成分。de la gare 保留 la，de l'école 中 la 省音为 l'，两处都没有缩合。",
+        "g": "nom-sentence-restructure"
       },
       {
         "s": "Il a répondu sans délai. → [Sa réponse] a débloqué la situation.",
