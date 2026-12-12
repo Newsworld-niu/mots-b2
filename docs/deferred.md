@@ -30,3 +30,4 @@
 | run_dc406c-R8 | open | quick | .paseo/plugins/playbooks/scripts/review_gate.py:124-127；scripts/grammar/review-gate.ts | 多命令日志拼接无命令名标题；聚合门禁尾部截断可能吞掉中段失败。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
 | run_dc406c-R9 | open | quick | futur 旧题干扰项 revenait | 转述语境下可能合法（既有内容）。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
 | run_dc406c-R10 | open | quick | coverage-tense-a.json:3488 cueillirez 错因 | 前半句「vous 要配 -ez」多余，排除点是将来词干 cueiller-。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
+| run_dc406c-R11 | open | quick | .github/workflows/deploy.yml | CI 尚未接入 npm run gate:review，需令牌 workflow 权限后推送 ci/review-gate-step（本地分支，基于 f6f9c1c8，+2 行）。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
