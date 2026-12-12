@@ -373,3 +373,31 @@ test("parseWritten: a tiered point takes its rule / pitfall ids and its old inde
     ["r1"],
   );
 });
+
+test("parseWritten: a choice drill with a separate e field is rejected", () => {
+  const counts = { rules: 1, traps: 0 };
+  const badProblems: Problem[] = [];
+  const badDrills = parseWritten(
+    "demo",
+    [{ s: "Bien qu'il [soit] malade, il travaille.", x: ["est", "sera"], e: { est: "直陈式", sera: "将来时" }, y: "y", z: "z" }],
+    counts,
+    badProblems,
+  );
+  assert.equal(badDrills.length, 0);
+  assert.ok(
+    badProblems.some((p) => /separate e field/.test(p.msg)),
+    `expected separate e field problem, got: ${JSON.stringify(badProblems)}`,
+  );
+
+  const okProblems: Problem[] = [];
+  const okDrills = parseWritten(
+    "demo",
+    [{ s: "Bien qu'il [soit] malade, il travaille.", x: [["est", "直陈式"], ["sera", "将来时"]], y: "y", z: "z" }],
+    counts,
+    okProblems,
+  );
+  assert.deepEqual(okProblems, []);
+  assert.equal(okDrills.length, 1);
+  assert.equal(okDrills[0].k, "c");
+  assert.deepEqual(okDrills[0].e, { est: "直陈式", sera: "将来时" });
+});

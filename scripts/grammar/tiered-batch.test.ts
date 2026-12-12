@@ -6411,3 +6411,64 @@ test("tense-a coverage batch: new pitfall triples appended after the reviewed on
     ["Va-le chercher tout de suite !","Va {c:le} chercher tout de suite !","no-s-before-prep-inf"],
   ]);
 });
+
+test("tense-b1 coverage batch: new pitfall triples appended after the reviewed ones", () => {
+  assert.deepEqual(pointOf("conditionnel").pitfalls!.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Nous prenderions le train de nuit.", "Nous prend{v:rions} le train de nuit.", "cond-regular"],
+    ["J'allerais volontiers avec vous.", "J'{v:irais} volontiers avec vous.", "cond-irreg-stems"],
+    ["J'aimerais de visiter ce musée.", "J'{v:aimerais} visiter ce musée.", "cond-polite-wish"],
+    ["Si il faisait beau, nous irions à la plage.", "{k:S'il} faisait beau, nous irions à la plage.", "si-hypothese"],
+    ["Et si tu viendrais avec nous samedi ?", "{k:Et si} tu {v:venais} avec nous samedi ?", "si-suggest"],
+    ["J'étudirais la médecine si j'avais de meilleures notes.", "J'étudi{v:erais} la médecine si j'avais de meilleures notes.", "cond-stem-ortho"],
+    ["Prends ton manteau au cas où il fera froid.", "Prends ton manteau {k:au cas où} il {v:ferait} froid.", "cond-au-cas-ou"],
+  ]);
+  assert.deepEqual(pointOf("cond-incertain").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Selon la police, le voleur entrerait par la fenêtre hier soir.", "Selon la police, le voleur {v:serait entré} par la fenêtre hier soir.", "incertain-passe"],
+    ["Selon les enquêteurs, les voleurs auraient emportés les bijoux.", "Selon les enquêteurs, les voleurs auraient emport{v:é} les bijoux.", "incertain-etre-agree"],
+    ["D'après les médias, deux otages auraient libérés ce matin.", "D'après les médias, deux otages {v:auraient été} libérés ce matin.", "incertain-passive"],
+  ]);
+  assert.deepEqual(pointOf("subjonctif").pitfalls!.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Il faut que tu finis ton travail.", "Il faut que tu fin{v:isses} ton travail.", "subj-regular"],
+    ["Il faut que j'ai plus de patience.", "Il faut que j'{v:aie} plus de patience.", "subj-etre-avoir"],
+    ["Je doute qu'il aie raison.", "Je doute qu'il {v:ait} raison.", "subj-etre-avoir"],
+    ["Il faut que nous aillions à la mairie.", "Il faut que nous {v:allions} à la mairie.", "subj-core-irreg"],
+    ["Je veux que tu viens.", "Je veux que tu {v:viennes}.", "subj-triggers-verbs"],
+    ["Il faut tu sois à l'heure demain.", "Il faut {k:que} tu sois à l'heure demain.", "subj-triggers-verbs"],
+    ["Je suis content que tu es là.", "Je suis content que tu {v:sois} là.", "subj-triggers-emotion"],
+    ["Il faut que nous prennions une décision.", "Il faut que nous {v:prenions} une décision.", "subj-two-stems"],
+    ["Il faut que nous étudions ce dossier ensemble.", "Il faut que nous étud{v:iions} ce dossier ensemble.", "subj-ier-yer"],
+    ["Bien qu'il est malade, il travaille.", "{k:Bien qu'}il {v:soit} malade, il travaille.", "subj-conjs"],
+    ["Je voulais qu'il venait avec nous.", "Je voulais qu'il {v:vienne} avec nous.", "subj-main-past"],
+    ["Je doute qu'il viendra demain.", "Je doute qu'il {v:vienne} demain.", "subj-main-past"],
+  ]);
+  assert.deepEqual(pointOf("plus-que-parfait").pitfalls!.slice(3).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Quand tu as appelé, j'avais déjà sorti.", "Quand tu as appelé, j'{v:étais} déjà sorti.", "pqp-etre-pronom"],
+    ["Marie était déjà parti quand nous sommes arrivés.", "Marie était déjà part{a:ie} quand nous sommes arrivés.", "pqp-etre-pronom"],
+    ["Si tu m'as prévenu hier, je serais venu t'aider.", "{k:Si} tu m'{v:avais} prévenu hier, je serais venu t'aider.", "si-pqp"],
+    ["Elle m'a dit qu'elle a perdu ses clés la veille.", "Elle m'a dit qu'elle {v:avait} perdu ses clés la veille.", "pqp-indirect"],
+    ["Les filles avaient mangées avant notre arrivée.", "Les filles avaient mang{v:é} avant notre arrivée.", "pqp-avoir-agree"],
+    ["Il a publié les photos qu'il avait pris en Bretagne.", "Il a publié les photos qu'il avait pris{a:es} en Bretagne.", "pqp-avoir-agree"],
+    ["Avant ce voyage, je n'avais vu jamais la mer.", "Avant ce voyage, je n'avais {k:jamais} vu la mer.", "pqp-adverbs"],
+    ["Si seulement j'ai écouté tes conseils !", "{k:Si seulement} j'{v:avais} écouté tes conseils !", "pqp-si-seulement"],
+    ["Il me regardait comme s'il a vu un fantôme.", "Il me regardait {k:comme s'}il {v:avait} vu un fantôme.", "pqp-comme-si"],
+  ]);
+  assert.deepEqual(pointOf("gerondif").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Elles sont rentrées en chantants.", "Elles sont rentrées {k:en} chant{v:ant}.", "ger-formation"],
+    ["Il s'est brûlé en boivant son thé.", "Il s'est brûlé {k:en} {v:buvant} son thé.", "ger-formation"],
+    ["Elle a perdu du poids par faire du sport tous les jours.", "Elle a perdu du poids {k:en} {v:faisant} du sport tous les jours.", "ger-meanings"],
+    ["Elle s'est trompée en commencant l'exercice.", "Elle s'est trompée {k:en} commen{v:çant} l'exercice.", "ger-cer-spell"],
+    ["Je me suis coupé en se rasant.", "Je me suis coupé {k:en} {c:me} rasant.", "ger-pronouns"],
+    ["Elle est sortie sans disant au revoir.", "Elle est sortie {p:sans} {v:dire} au revoir.", "ger-negation"],
+  ]);
+  assert.deepEqual(pointOf("modaux").pitfalls!.slice(3).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Les élèves devent rendre leur copie avant midi.", "Les élèves {v:doivent} rendre leur copie avant midi.", "devoir-obligation-guess"],
+    ["Je dois de partir avant midi.", "Je {v:dois partir} avant midi.", "devoir-obligation-guess"],
+    ["J'aurais dû parti plus tôt.", "J'aurais dû {v:partir} plus tôt.", "devoir-cond-past"],
+    ["Le train vient partir : nous l'avons raté.", "Le train vient {p:de} partir : nous l'avons raté.", "periphrases-stages"],
+    ["Je le dois faire avant ce soir.", "Je dois {c:le} faire avant ce soir.", "periphrases-syntax"],
+    ["Il se peut qu'il vient ce soir.", "{k:Il se peut qu'}il {v:vienne} ce soir.", "il-se-peut-que"],
+    ["Il peut-être malade.", "Il {v:est} peut-être malade.", "il-se-peut-que"],
+    ["Je n'arrive pas de dormir avec ce bruit.", "Je n'arrive pas {p:à} dormir avec ce bruit.", "permission-ability-phrases"],
+    ["Je ne suis pas permis de sortir ce soir.", "Je n'ai pas {k:le droit de} sortir ce soir.", "permission-ability-phrases"],
+  ]);
+});
