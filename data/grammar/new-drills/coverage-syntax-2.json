@@ -765,9 +765,9 @@
       {
         "k": "f",
         "s": "Le concert en plein air a été reporté {parce que l'orage}.",
-        "r": ["à cause de l'orage", "en raison de l'orage"],
+        "r": ["à cause de l'orage", "en raison de l'orage", "du fait de l'orage", "pour cause d'orage", "à la suite de l'orage", "compte tenu de l'orage", "étant donné l'orage", "vu l'orage", "parce qu'il y avait un orage", "parce qu'il y a eu un orage"],
         "z": "露天音乐会因雷雨而推迟。",
-        "y": "parce que 是连词，后面须接带动词的从句；直接接名词短语 l'orage 须改用介词短语 à cause de 或 en raison de",
+        "y": "parce que 是连词，后面接带动词的从句（如 parce qu'il y avait un orage）；后面只有名词短语 l'orage 时，改用表原因的介词短语，如 à cause de l'orage、en raison de l'orage、du fait de l'orage（固定说法 pour cause d'orage 不带冠词）",
         "g": "nom-negation-connectors"
       },
       {
@@ -1325,11 +1325,10 @@
         "s": "En Bretagne, même en juillet, il arrive qu'il [fasse] frais le soir.",
         "z": "在布列塔尼，即使到了七月，晚上有时也会发凉。",
         "x": [
-          ["fassent", "从句主语是无人称的 il（单数），动词不用复数形式 fassent"],
           ["faisant", "qu'il 后面已有主语，须用变位动词，不能用现在分词"],
           ["faire", "qu'il 后面已有主语，须用变位动词，不能用不定式"]
         ],
-        "y": "il arrive que 表示「有时会发生……」，现代通行用虚拟式；主语 il 为单数 → fasse",
+        "y": "il arrive que 表示「有时会发生……」，现代通行用法是从句用虚拟式；qu'il 后面要接变位动词 → faire 的虚拟式 fasse",
         "g": "imp-il-arrive"
       },
       {

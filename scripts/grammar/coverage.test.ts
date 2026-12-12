@@ -10,6 +10,7 @@ import {
   normCoverageText,
   readCoverageDir,
 } from "./coverage.ts";
+import { personLeak } from "./written.ts";
 import type { GrammarData } from "../../src/lib/grammar.ts";
 import type { GrammarPoint } from "../../src/lib/grammar.ts";
 
@@ -1207,6 +1208,9 @@ test("syntax-2 coverage batch: complete contracts, locked nomination pools, a dr
       { length: count },
       (_, i) => prefix + String(i + 1).padStart(2, "0"),
     );
+  let personChecked = 0;
+  const subjectInBlank: string[] = [];
+  const SUBJECTS = new Set(["je", "j'", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles"]);
   for (const [id, [f, a, o]] of Object.entries(pools)) {
     const contract = JSON.parse(
       readFileSync(`data/grammar/coverage/${id}.json`, "utf8"),
@@ -1288,6 +1292,17 @@ test("syntax-2 coverage batch: complete contracts, locked nomination pools, a dr
               `${id}: missing distractor why for ${opt} in ${built.s}`,
             );
             assert.equal(why, srcWhy.get(opt), `${id}: mismatched why for ${opt} in ${built.s}`);
+            // GEN-SPEC, drill format: a distractor that differs from the answer only in person can be ruled out at a glance.
+            // When the blank itself holds the subject pronoun and the distractor changes it (« [il est] » / « ils sont »),
+            // the stem gives no person away: the drill tests the subject, so it is listed below instead.
+            const subj = (form: string) => form.toLowerCase().split(/\s+/u)[0];
+            const leak = personLeak(ans, opt);
+            if (leak && SUBJECTS.has(subj(ans)) && SUBJECTS.has(subj(opt)) && subj(ans) !== subj(opt)) {
+              subjectInBlank.push(`${built.s} | ${opt}`);
+              continue;
+            }
+            assert.equal(leak, null, `${id}: person-only distractor ${opt} in ${built.s}`);
+            personChecked++;
           }
         }
       }
@@ -1339,6 +1354,10 @@ test("syntax-2 coverage batch: complete contracts, locked nomination pools, a dr
       }
     }
   }
+  // Every distractor of the batch's new choice drills went through the person-leak check above.
+  assert.ok(personChecked >= 150, `person-leak check ran on ${personChecked} distractors`);
+  // The impersonal il of clock time stays singular before a plural « huit heures »: here il vs ils is what is tested.
+  assert.deepEqual(subjectInBlank, ["Regarde ta montre : il est déjà huit heures. | ils sont"]);
 });
 
 test("syntax-2 coverage batch: tiers, grouping and titles", () => {
@@ -1474,11 +1493,12 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
   const brittany = arrive.filter((d) => d.s === "En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.");
   assert.equal(brittany.length, 1, "reviewed il arrive que drill");
   assert.equal(brittany[0].ans, "fasse");
-  assert.deepEqual([...brittany[0].o].sort(), ["faire", "faisant", "fasse", "fassent"]);
+  assert.deepEqual([...brittany[0].o].sort(), ["faire", "faisant", "fasse"]);
   // General property, for every il arrive que choice drill of the rule whose blank is the verb of the que-clause
   // (the answer contains a subjunctive form): the indicative form that agrees with the same subject is the legal
-  // variant in the simple and compound tenses checked below. A form of another person stays a fair distractor, because
-  // it is wrong by agreement (like the reviewed « fassent »). No distractor may be rejected on the grounds of mood.
+  // variant in the simple and compound tenses checked below. No distractor may be rejected on the grounds of mood.
+  // A form that differs from the answer only in person is not a fair distractor either (GEN-SPEC, drill format: it can be ruled
+  // out at a glance); the person-leak assertion in the batch's contract test covers that.
   const INDICATIVE: Tense[] = ["pres", "imp", "fut"];
   const PERSONS = [0, 1, 2, 3, 4, 5];
   const taught = Object.values(
@@ -1665,4 +1685,35 @@ test("syntax-2 coverage batch: past events allow both singular cleft tenses", ()
     assert.ok(d && d.k === "f", stem);
     for (const answer of ["C'est", "C'était"]) assert.ok(d.r.includes(answer), `${stem}: ${answer}`);
   }
+});
+
+test("syntax-2 coverage batch: the parce que + noun correction accepts every causal phrase that fits the sentence", () => {
+  const point = data.points.find((p) => p.id === "nominalisation")!;
+  const stem = "Le concert en plein air a été reporté parce que l'orage.";
+  const drills = point.drills.filter((d) => d.s === stem);
+  assert.equal(drills.length, 1, stem);
+  const d = drills[0];
+  assert.ok(d.k === "f" && d.g === "nom-negation-connectors", stem);
+  assert.equal(d.s.slice(d.b[0], d.b[1]), "parce que l'orage");
+  const context = { before: d.s.slice(0, d.b[0]), after: d.s.slice(d.b[1]) };
+  // Graded the way the page grades it: the built accepted answers, inside the sentence.
+  for (const answer of [
+    "à cause de l'orage",
+    "en raison de l'orage",
+    "du fait de l'orage",
+    "pour cause d'orage",
+    "à la suite de l'orage",
+    "compte tenu de l'orage",
+    "étant donné l'orage",
+    "vu l'orage",
+    "parce qu'il y avait un orage",
+    "parce qu'il y a eu un orage",
+  ])
+    assert.equal(checkTyped(answer, d.r, context), "right", answer);
+  // The error itself, and phrases that do not hold here: « pour cause de » takes a bare noun, « grâce à » is for a
+  // welcome cause.
+  for (const answer of ["parce que l'orage", "pour cause de l'orage", "grâce à l'orage"])
+    assert.equal(checkTyped(answer, d.r, context), "wrong", answer);
+  // The explanation gives examples instead of presenting two phrases as the only choices.
+  assert.match(d.y, /如 à cause de l'orage、en raison de l'orage、du fait de l'orage/u);
 });
