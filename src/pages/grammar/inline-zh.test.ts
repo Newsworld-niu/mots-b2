@@ -215,18 +215,18 @@ const LOCKED_WRONG = [
   "cause-consequence r5 *tellement de faim",
   "opposition-concession r5 *quelque soit",
   "but r4 *de manière de",
-  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
+  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r6 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",
-  "cond-incertain r5 *Selon X, il paraît que…",
-  "cond-incertain r5 *irait fermer",
+  "cond-incertain r6 *Selon X, il paraît que…",
+  "cond-incertain r6 *irait fermer",
   "prepositions r11 *par le kilo",
   "prepositions pf5 *par le kilo",
   "lieu r3 *dessus le lit",
   "lieu r3 *dedans la boîte",
   "lieu r4 *devant de",
   "lieu r10 *à travers de",
-  "modaux r12 *Peux-je",
-  "modaux r13 *je suis failli",
+  "modaux r4 *je suis failli",
+  "modaux r10 *Peux-je",
   // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r7 sp-passive, r8 sp-same-subject-inf; participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
   "cond-passe r0 *serait été",
   "cond-passe r1 *Si j'aurais su",
@@ -286,17 +286,23 @@ const LOCKED_WRONG = [
   "registre-inversion r3 *a-t'il",
 ];
 const LOCKED_IPA = [
-  // determiner batch (tiered points): art-gender r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r9 adj-fol-mol-literary
+  // determiner batch (tiered points): art-gender r0 articles-basic, r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r12 adj-fol-mol-literary
+  "art-gender r0 [lə]",
+  "art-gender r0 [le]",
   "art-gender r2 [z]",
   "art-gender r2 [lezotɛl]",
+  "art-gender r2 [y.na.mi]",
   "art-gender r4 [le aʁiko]",
   "art-gender r4 [ɑ̃ o]",
+  "contraction r0 [z]",
+  "contraction r0 [o]",
+  "contraction r0 [oz]",
   "adj-agree r0 [pəti]",
   "adj-agree r0 [pətit]",
   "adj-agree r0 [ɡʁɑ̃]",
   "adj-agree r0 [ɡʁɑ̃d]",
   "adj-agree r0 [ɡʁiz]",
-  "adj-agree r9 [y]",
+  "adj-agree r12 [y]",
   "present r3 [ilzɔ̃]",
   "present r3 [z]",
   "present r3 [ilsɔ̃]",
@@ -314,6 +320,11 @@ const LOCKED_IPA = [
   "pluriel r1 [lə]",
   "pluriel r1 [le]",
   "pluriel r1 [z]",
+  // pluriel r7 pl-irreg-core
+  "pluriel r7 [œf]",
+  "pluriel r7 [dø.zø]",
+  "pluriel r7 [œf]",
+  "pluriel r7 [z]",
   "pluriel decide5 [z]",
   "passe-compose r5 [y]",
   // imparfait and futur are tiered points (rules by id): imparfait r0 imp-stem-endings, r5 ger-cer; futur r0 futur-regular, r4 double-rr
@@ -338,11 +349,12 @@ const LOCKED_IPA = [
   // imperatif is a tiered point (rules by id): r6 tu-keep-s-y-en
   "imperatif r6 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",
-  // conditionnel is a tiered point (rules by id): r7 cond-vs-futur, pf2 cond-vs-futur
-  "conditionnel r7 [e]",
-  "conditionnel r7 [ɛ]",
+  // conditionnel is a tiered point (rules by id): r9 cond-vs-futur, pf2 cond-vs-futur
+  "conditionnel r9 [e]",
+  "conditionnel r9 [ɛ]",
   "conditionnel pf2 [ɛ]",
   "conditionnel pf2 [e]",
+  "gerondif r0 [fəzɑ̃]",
   // syntax-1 batch (tiered point): interrogation r1 int-inv-t-euphonique, r4 int-quel-lequel, r13 int-literary-je-accent, pf1
   "interrogation r2 [l]",
   "interrogation r2 [pʁɑ̃.tɛl]",

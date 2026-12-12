@@ -1,0 +1,1818 @@
+{
+  "point": "articles-nuances",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "数量词、manquer de、plein de 后泛指：裸 de" },
+    { "id": "F-02", "by": "fable", "text": "couvert de、entouré de、rempli de + 泛指" },
+    { "id": "F-03", "by": "fable", "text": "mourir de faim、pleurer de joie：原因 de 零冠词" },
+    { "id": "F-04", "by": "fable", "text": "名词被限定成具体对象时冠词回归" },
+    { "id": "F-05", "by": "fable", "text": "单数可数名词保留 d'un / d'une" },
+    { "id": "F-06", "by": "fable", "text": "✗ pleine des voitures" },
+    { "id": "F-07", "by": "fable", "text": "changer de + 零冠词名词：changer d'avis" },
+    { "id": "F-08", "by": "fable", "text": "类别用裸 de：un billet de train" },
+    { "id": "F-09", "by": "fable", "text": "具体那一个加冠词：le billet du train de 8 h" },
+    { "id": "F-10", "by": "fable", "text": "✗ un billet du train" },
+    { "id": "F-11", "by": "fable", "text": "sans + 泛指名词零冠词" },
+    { "id": "F-12", "by": "fable", "text": "ni … ni 取代不定、部分冠词时零冠词" },
+    { "id": "F-13", "by": "fable", "text": "en + 名词零冠词：en détail、en voiture" },
+    { "id": "F-14", "by": "fable", "text": "名词带限定时改 dans + 冠词" },
+    { "id": "F-15", "by": "fable", "text": "固定动词短语：avoir faim、faire attention" },
+    { "id": "F-16", "by": "fable", "text": "comme / en tant que + 身份名词零冠词" },
+    { "id": "F-17", "by": "fable", "text": "职业带修饰改 c'est un…" },
+    { "id": "F-18", "by": "fable", "text": "标题、招牌、并列列举零冠词" },
+    { "id": "F-19", "by": "fable", "text": "泛指整类用定冠词：Les chats aiment dormir" },
+    { "id": "F-20", "by": "fable", "text": "抽象概念带定冠词：La confiance se gagne" },
+    { "id": "F-21", "by": "fable", "text": "✗ Liberté est un droit" },
+    { "id": "F-22", "by": "fable", "text": "单数 un / une 表典型代表" },
+    { "id": "F-23", "by": "fable", "text": "复数 des 只表「有一些」，不泛指整类" },
+    { "id": "F-24", "by": "fable", "text": "la plupart / la moitié + de + 限定词" },
+    { "id": "F-25", "by": "fable", "text": "avec + 无修饰抽象名词零冠词" },
+    { "id": "F-26", "by": "fable", "text": "带修饰时不定冠词回归：avec un calme olympien" },
+    { "id": "F-27", "by": "fable", "text": "✗ avec une patience（无修饰）→ avec patience" },
+    { "id": "F-28", "by": "fable", "text": "avec grand plaisir 等套语仍常不加" },
+    { "id": "F-29", "by": "fable", "text": "être 的否定保留冠词" },
+    { "id": "F-30", "by": "fable", "text": "✗ Ce n'est pas de problème" },
+    { "id": "F-31", "by": "fable", "text": "更正与数量对比保留不定冠词：pas une moto, un scooter" },
+    { "id": "F-32", "by": "fable", "text": "ne … que 与 de + 定冠词结构不变" },
+    { "id": "F-33", "by": "fable", "text": "pas un seul、pas un mot：强调时保留 un" },
+    { "id": "F-34", "by": "fable", "text": "besoin / envie de + 泛指：裸 de" },
+    { "id": "F-35", "by": "fable", "text": "✗ j'ai besoin des conseils（泛指）" },
+    { "id": "F-36", "by": "fable", "text": "单数可数用 d'un / d'une" },
+    { "id": "F-37", "by": "fable", "text": "特指时定冠词回归并缩合" },
+    { "id": "F-38", "by": "fable", "text": "书面语：前置复数形容词前 des → de" },
+    { "id": "F-39", "by": "fable", "text": "✗ des bonnes notes（正式写作）" },
+    { "id": "F-40", "by": "fable", "text": "口语里 des + 形容词常见" },
+    { "id": "F-41", "by": "fable", "text": "固化复合名词保留 des：des petits pois" },
+    { "id": "F-42", "by": "fable", "text": "不定复数 des：否定与前置形容词前变 de" },
+    { "id": "F-43", "by": "fable", "text": "缩合 des（de + les）不变" },
+    { "id": "F-44", "by": "fable", "text": "✗ parle de des étudiants" },
+    { "id": "F-45", "by": "fable", "text": "归属明确的身体部位用定冠词：avoir mal à la tête" },
+    { "id": "F-46", "by": "fable", "text": "✗ J'ai mal à ma tête → à la tête" },
+    { "id": "F-47", "by": "fable", "text": "se laver les mains：代动词 + 定冠词" },
+    { "id": "F-48", "by": "fable", "text": "单价用定冠词：4 € le kilo" },
+    { "id": "F-49", "by": "fable", "text": "天气名词无修饰用部分冠词：il y a du vent" },
+    { "id": "F-50", "by": "fable", "text": "带形容词改不定冠词：un vent glacial" },
+    { "id": "F-51", "by": "fable", "text": "✗ du vent terrible → un vent terrible" },
+    { "id": "F-52", "by": "fable", "text": "作者作品：écouter du Mozart、lire du Proust" },
+    { "id": "F-53", "by": "fable", "text": "部分冠词名词带形容词改不定冠词：un courage exceptionnel" },
+    { "id": "F-54", "by": "fable", "text": "✗ du courage exceptionnel" },
+    { "id": "F-55", "by": "fable", "text": "avoir le temps / l'occasion de + 不定式" },
+    { "id": "F-56", "by": "fable", "text": "J'ai du temps / J'ai le temps de lire" },
+    { "id": "F-57", "by": "fable", "text": "称谓 + 姓名带定冠词：le docteur Martin" },
+    { "id": "F-58", "by": "fable", "text": "✗ Docteur Martin est arrivé" },
+    { "id": "F-59", "by": "fable", "text": "当面称呼不加冠词：Bonjour, docteur !" },
+    { "id": "F-60", "by": "fable", "text": "国名带定冠词：J'aime la France；en France 例外" },
+    { "id": "F-61", "by": "fable", "text": "parler français / apprendre le français" },
+    { "id": "F-62", "by": "fable", "text": "身体部位带描绘性形容词改主有词" },
+    { "id": "F-63", "by": "fable", "text": "身体部位作主语用主有词：Ses mains tremblent" },
+    { "id": "F-64", "by": "fable", "text": "avoir + 定冠词 + 部位 + 形容词" },
+    { "id": "F-65", "by": "fable", "text": "ni le … ni le：定冠词与主有词保留" },
+    { "id": "F-66", "by": "fable", "text": "✗ Je n'aime ni thé ni café" },
+    { "id": "F-67", "by": "fable", "text": "sans + 特指名词：sans le soutien de…" },
+    { "id": "F-68", "by": "fable", "text": "sans un mot、sans une seule faute：强调" },
+    { "id": "F-69", "by": "fable", "text": "同位语常省冠词：Paris, capitale de la France" },
+    { "id": "F-70", "by": "fable", "text": "成对名词与谚语零冠词：jour et nuit、Noblesse oblige" },
+    { "id": "A-01", "by": "astra", "text": "修饰不可数名词仍能保留部分冠词" },
+    { "id": "A-02", "by": "astra", "text": "身体部位主语有间接代词时可用定冠词" },
+    { "id": "A-03", "by": "astra", "text": "并列名词同指一人可共用限定词" },
+    { "id": "A-04", "by": "astra", "text": "日期当日与周期重复的星期冠词不同" },
+    { "id": "O-01", "by": "opus", "text": "单数定冠词泛指物种：Le chien est fidèle" },
+    { "id": "O-02", "by": "opus", "text": "le lundi（每周一）/ lundi（这周一）" },
+    { "id": "O-03", "by": "opus", "text": "频率用 par + 零冠词：deux fois par semaine" },
+    { "id": "O-04", "by": "opus", "text": "quel genre de / type de + 零冠词名词" },
+    { "id": "O-05", "by": "opus", "text": "并列名词各带冠词：le père et la mère" },
+    { "id": "O-06", "by": "opus", "text": "du Picasso（风格）/ un Picasso（一幅画）" },
+    { "id": "O-07", "by": "opus", "text": "les cheveux longs / de longs cheveux" },
+    { "id": "O-08", "by": "opus", "text": "des 一般不用来泛指整类" },
+    { "id": "O-09", "by": "opus", "text": "parler (le) français 都正确，不作干扰项" }
+  ],
+  "items": [
+    {
+      "id": "art-de-bare-qty-verbs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "数量词（trop peu de）及自带 de 的动词短语（manquer de、se passer de）后接泛指名词用裸 de / d'。",
+      "cue": "数量词后（trop peu de médecins）；自带 de 的动词短语",
+      "examples": [
+        "Le panier est plein {p:de} fruits, et ce candidat manque encore {p:de} recul."
+      ],
+      "drills": [
+        { "s": "Malgré son expérience, ce jeune candidat manque encore de recul." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词 de 后冠词省略", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词 de 后冠词省略", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "art-de-bare-adj-fill",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "plein de、couvert de、entouré de、rempli de 后接泛指复数或不可数名词用裸 de。",
+      "cue": "表充满或环绕的形容词",
+      "examples": [
+        "Le panier est plein {p:de} fruits, et ce candidat manque encore {p:de} recul."
+      ],
+      "drills": [
+        { "s": "Le panier est plein de fruits." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词 de 后冠词省略", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词 de 后冠词省略", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "art-de-bare-cause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "表原因的固定搭配（mourir de faim、pleurer de joie）中 de 后接零冠词名词。",
+      "cue": "表原因的固定搭配（mourir de faim、pleurer de joie）",
+      "examples": [
+        "Après une longue marche, ils meurent {p:de} faim, puis ils pleurent {p:de} joie."
+      ],
+      "drills": [
+        { "s": "En découvrant son nom sur la liste des admis, elle a pleuré de joie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "表原因的 de + 零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "表原因的 de + 零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "art-de-bare-specific-return",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "介词 de 后的名词带限定修饰成为具体特指对象时，定冠词回归并按需缩合。",
+      "cue": "一旦名词带了限定修饰成为具体对象",
+      "examples": [
+        "La table est couverte {p:d'}une nappe blanche, et la serre est entourée {p:du} jardin botanique inauguré en 1920."
+      ],
+      "drills": [
+        { "s": "La serre tropicale est entourée du jardin botanique que la ville a inauguré en 1920." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de 后特指名词恢复定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de 后特指名词恢复定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "art-de-bare-sing-countable",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "couvert de 等结构后接单数可数名词时，保留不定冠词 d'un / d'une。",
+      "cue": "或为单数可数名词，如 couverte d'une nappe blanche",
+      "examples": [
+        "La table est couverte {p:d'}une nappe blanche, et la serre est entourée {p:du} jardin botanique inauguré en 1920."
+      ],
+      "drills": [
+        { "s": "La table était couverte d'une nappe blanche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de 后接单数可数名词保留不定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de 后接单数可数名词保留不定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "art-de-bare-pleine-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "plein de 后接泛指复数名词误加 des（pleine des voitures）是错误的，须用裸 de。",
+      "cue": "plein de 后接泛指复数名词用裸 de",
+      "examples": [
+        "Le panier est plein {p:de} fruits, et ce candidat manque encore {p:de} recul."
+      ],
+      "wrong": [
+        "La rue est pleine des voitures."
+      ],
+      "drills": [
+        { "s": "La rue est pleine des voitures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "plein de 后泛指用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "plein de 后泛指用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "art-de-bare-changer-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-de-bare-vs-def",
+      "claim": "changer de 后接零冠词名词表示更换类别或对象（changer d'avis、changer de train）。",
+      "cue": "数量词 / manquer de / changer de",
+      "examples": [
+        "Au dernier moment, elle change {p:d'}avis et change {p:de} train à Lyon."
+      ],
+      "drills": [
+        { "s": "Avant le départ, il a décidé de changer de train." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "changer de + 零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "changer de + 零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "art-noun-de-noun-category",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-noun-de-noun",
+      "claim": "「名词 + de + 名词」中第二个名词表示类别、用途或属性时用裸 de / d'，不加冠词。",
+      "cue": "第二个名词用来说明事物的类别、用途或属性时",
+      "examples": [
+        "Elle dirige une agence {p:de} presse et commande une table {p:de} jardin."
+      ],
+      "drills": [
+        { "s": "Je voudrais un billet de train pour Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词补语 de + 无冠词表类别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词补语 de + 无冠词表类别", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "art-noun-de-noun-specific",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-noun-de-noun",
+      "claim": "「名词 + de + 名词」中第二个名词指具体那一个事物时须加定冠词并缩合（le billet du train de 8 h）。",
+      "cue": "如果第二个名词指具体的那一个事物",
+      "examples": [
+        "Le guichetier rembourse le billet {p:du} train supprimé ce matin, et le radiateur {p:du} salon ne chauffe pas."
+      ],
+      "drills": [
+        { "s": "Le guichetier m'a remboursé le billet du train qui a été supprimé ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词补语特指恢复冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词补语特指恢复冠词", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "art-noun-de-noun-billet-du-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-noun-de-noun",
+      "claim": "表类别的名词补语误加定冠词（un billet du train）是错误的，应写作 un billet de train。",
+      "cue": "这里 train 说明车票的类别",
+      "examples": [
+        "Elle dirige une agence {p:de} presse et commande une table {p:de} jardin."
+      ],
+      "wrong": [
+        "Je voudrais un billet du train pour Lyon."
+      ],
+      "drills": [
+        { "s": "Pour aménager sa terrasse, elle a commandé une table du jardin en bois recyclé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词补语类别零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词补语类别零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "art-noun-de-noun-genre-type",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-noun-de-noun",
+      "claim": "quel genre de、quel type de 后接零冠词类别名词。",
+      "cue": "同理 quel genre de / quel type de 后也接零冠词名词",
+      "examples": [
+        "Quel genre {p:de} musique écoutes-tu, et quel type {p:de} film préfères-tu ?"
+      ],
+      "drills": [
+        { "s": "Quel genre de roman lis-tu pendant tes vacances ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "genre de / type de 后零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "genre de / type de 后零冠词", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "art-zero-sans",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "介词 sans 后接泛指名词时不加冠词（sans hésitation、sans parapluie）。",
+      "cue": "sans + 泛指名词",
+      "examples": [
+        "Elle accepte {p:sans} hésitation et examine chaque clause {p:en} détail."
+      ],
+      "drills": [
+        { "s": "Elle a accepté cette mission délicate sans hésitation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans 后零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sans 后零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-11"],
+      "cross": {
+        "topic": "zero-article-structures",
+        "owner": { "point": "articles-nuances", "rule": "art-zero-structures" },
+        "peers": [{ "point": "partitif", "rule": "zero-article-fixed" }]
+      }
+    },
+    {
+      "id": "art-zero-ni-ni",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "ni … ni 取代不定冠词或部分冠词时零冠词且不加否定 de。",
+      "cue": "ni … ni 取代不定冠词或部分冠词时",
+      "examples": [
+        "Cet hôtel n'a {k:ni} piscine {k:ni} parking ; chercheurs, médecins, étudiants doivent faire attention."
+      ],
+      "drills": [
+        { "s": "Dans cette région aride, il n'y a eu ni pluie ni neige depuis trois mois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ni … ni 省略不定冠词与部分冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ni … ni 省略不定冠词与部分冠词", "status": "unchecked" }
+      ],
+      "from": ["F-12"],
+      "cross": {
+        "topic": "ni-ni-article",
+        "owner": { "point": "restriction", "rule": "rest-ni-ni-article" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-zero-structures" }]
+      }
+    },
+    {
+      "id": "art-zero-en",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "介词 en 后接无限定名词（方式、交通、状态等）时零冠词（en détail、en voiture）。",
+      "cue": "en + 名词（en détail、en voiture、en colère",
+      "examples": [
+        "Elle accepte {p:sans} hésitation et examine chaque clause {p:en} détail.",
+        "Il va au travail {p:en} voiture, mais aujourd'hui il voyage {p:dans} la voiture de Paul."
+      ],
+      "drills": [
+        { "s": "La commission a examiné chaque clause du projet de loi en détail." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en + 零冠词名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "en + 零冠词名词", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "art-zero-en-vs-dans",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "名词带有具体限定修饰时不能继续用 en + 零冠词，须改用 dans + 冠词（dans la voiture de Paul）。",
+      "cue": "但名词带限定修饰时须改用 dans + 冠词",
+      "examples": [
+        "Il va au travail {p:en} voiture, mais aujourd'hui il voyage {p:dans} la voiture de Paul."
+      ],
+      "drills": [
+        { "s": "Il fait froid : monte vite dans la voiture de Claire !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 与 dans + 冠词的分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "en 与 dans + 冠词的分工", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "art-zero-verb-idioms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "avoir faim、faire attention、prendre rendez-vous、rendre service 等固定动词短语零冠词。",
+      "cue": "固定动词短语（avoir faim、faire attention",
+      "examples": [
+        "Cet hôtel n'a {k:ni} piscine {k:ni} parking ; chercheurs, médecins, étudiants doivent faire attention."
+      ],
+      "drills": [
+        { "s": "Sur cette route verglacée, les automobilistes doivent faire attention dans les virages." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定动词短语零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固定动词短语零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "art-zero-signs-lists",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "art-zero-structures",
+      "claim": "标题、招牌与并列列举中的零冠词现象在阅读里读到能认即可。",
+      "cue": "标题、招牌与并列列举省冠词",
+      "examples": [
+        "Cet hôtel n'a {k:ni} piscine {k:ni} parking ; chercheurs, médecins, étudiants doivent faire attention."
+      ],
+      "drills": [
+        { "s": "Sur la porte du hall, une affiche annonce : « Entrée libre toute la journée. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "标题与列举中的冠词省略", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "标题与列举中的冠词省略", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "art-zero-par-freq",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "表示频率时用 par + 零冠词时间名词（deux fois par semaine）。",
+      "cue": "表示频率的 par + 零冠词",
+      "examples": [
+        "Elle court deux fois {p:par} semaine, et {a:le} père et {a:la} mère l'encouragent."
+      ],
+      "drills": [
+        { "s": "Ce train régional circule trois fois par jour." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "频率表达 par + 零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "频率表达 par + 零冠词", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "art-zero-coord-repeat",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-zero-structures",
+      "claim": "法语并列名词指不同个体时通常各自保留冠词（le père et la mère）。",
+      "cue": "并列名词通常各自保留冠词",
+      "examples": [
+        "Elle court deux fois {p:par} semaine, et {a:le} père et {a:la} mère l'encouragent."
+      ],
+      "drills": [
+        { "s": "À la remise des prix, le père et la mère étaient très fiers." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列名词重复冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "并列名词重复冠词", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "art-generic-def-class",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "泛指整个类别时使用定冠词（Les chats aiment dormir au soleil）。",
+      "cue": "谈论整个类别或抽象概念时用定冠词",
+      "examples": [
+        "{a:Les} baleines sont des mammifères marins, et {a:la} confiance se gagne lentement."
+      ],
+      "drills": [
+        { "s": "Les chats aiment dormir au soleil." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定冠词泛指用法", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定冠词泛指用法", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "art-generic-abstract-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "抽象概念作主语或泛指谈论时须带定冠词（La confiance se gagne lentement）。",
+      "cue": "抽象概念时用定冠词",
+      "examples": [
+        "{a:Les} baleines sont des mammifères marins, et {a:la} confiance se gagne lentement."
+      ],
+      "drills": [
+        { "s": "Comme le rappelle ce vieux proverbe, la confiance se gagne lentement et se perd en un instant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "抽象名词的定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "抽象名词的定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "art-generic-bare-abstract-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "作主语的抽象概念省略定冠词（Liberté est un droit fondamental）是错误的。",
+      "cue": "法语里作主语的抽象概念必须带定冠词",
+      "examples": [
+        "{a:Le} chien est un animal fidèle, et {a:la} liberté est un droit fondamental."
+      ],
+      "wrong": [
+        "Liberté est un droit fondamental."
+      ],
+      "drills": [
+        { "s": "Liberté est un droit fondamental." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "抽象名词作主语带定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "抽象名词作主语带定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "art-generic-un-typical",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "单数不定冠词 un / une 可泛指类别中的典型代表（Un journaliste rigoureux…）。",
+      "cue": "单数不定冠词 un / une 也可泛指",
+      "examples": [
+        "{a:Un} journaliste rigoureux vérifie ses sources, tandis que {a:des} enfants jouent dans la cour."
+      ],
+      "drills": [
+        { "s": "Un journaliste rigoureux vérifie toujours ses sources avant de publier une enquête." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定冠词泛指典型个体", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定冠词泛指典型个体", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "art-generic-des-not-generic",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "复数不定冠词 des 通常只表「有一些」，一般不用 des 泛指整类。",
+      "cue": "复数不定冠词 des 通常只表示「有一些」，一般不用来泛指整类",
+      "examples": [
+        "{a:Un} journaliste rigoureux vérifie ses sources, tandis que {a:des} enfants jouent dans la cour."
+      ],
+      "drills": [
+        { "s": "Des baleines sont des mammifères marins qui doivent remonter à la surface pour respirer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "des 的非泛指性边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "des 的非泛指性边界", "status": "unchecked" }
+      ],
+      "from": ["F-23", "O-08"]
+    },
+    {
+      "id": "art-generic-plupart-moitie",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "la plupart、la moitié、la majorité 后接名词须用「de + 限定词」（la plupart des gens、la moitié du budget）。",
+      "cue": "la plupart、la moitié、la majorité 后接名词须用",
+      "examples": [
+        "La moitié {p:du} budget et la majorité {p:des} électeurs soutiennent ce plan."
+      ],
+      "drills": [
+        { "s": "La plupart des gens pensent le contraire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la plupart / la moitié / la majorité 后接限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la plupart / la moitié / la majorité 后接限定词", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "art-generic-def-sing-species",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "单数定冠词可泛指整个物种或类别（Le chien est un animal fidèle）。",
+      "cue": "单数定冠词也可泛指整个物种",
+      "examples": [
+        "{a:Le} chien est un animal fidèle, et {a:la} liberté est un droit fondamental."
+      ],
+      "drills": [
+        { "s": "Depuis des millénaires, le cheval a transformé les déplacements humains." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "单数定冠词泛指物种", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "单数定冠词泛指物种", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "art-generic-weekday-recurring",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-generic-choice",
+      "claim": "星期前加定冠词 le 表示每周周期重复（le lundi），不加冠词指具体的这个星期几（lundi）。",
+      "cue": "星期前加 le 表示每周重复",
+      "examples": [
+        "Le club ferme {a:le} lundi, mais cette semaine il ouvre exceptionnellement lundi."
+      ],
+      "drills": [
+        { "s": "Chaque semaine, le musée municipal est fermé le lundi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "星期前的定冠词与零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "星期前的定冠词与零冠词", "status": "unchecked" }
+      ],
+      "from": ["O-02", "A-04"]
+    },
+    {
+      "id": "art-avec-abstract-zero",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-avec-abstract",
+      "claim": "avec 后接无修饰语的抽象名词表方式或态度时零冠词（avec plaisir、avec patience）。",
+      "cue": "avec 后接无修饰语的抽象名词表示方式或态度时",
+      "examples": [
+        "Elle répond {p:avec} patience et accepte {p:avec} plaisir."
+      ],
+      "drills": [
+        { "s": "— Tu viens dîner samedi ? — Avec plaisir !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec + 抽象名词零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec + 抽象名词零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-25"],
+      "cross": {
+        "topic": "avec-abstract-noun",
+        "owner": { "point": "articles-nuances", "rule": "art-avec-abstract" },
+        "peers": [{ "point": "partitif", "rule": "avec-abstract-noun" }]
+      }
+    },
+    {
+      "id": "art-avec-abstract-modified",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-avec-abstract",
+      "claim": "avec 后的抽象名词带形容词、补语或从句修饰时通常补回不定冠词（avec un calme olympien）。",
+      "cue": "抽象名词一旦带有形容词、补语或从句修饰，通常补回不定冠词",
+      "examples": [
+        "L'équipe gère la crise {p:avec} {a:un} sang-froid remarquable."
+      ],
+      "drills": [
+        { "s": "L'équipe médicale a géré cette situation d'urgence avec un sang-froid remarquable." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec + 带修饰抽象名词恢复冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec + 带修饰抽象名词恢复冠词", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "art-avec-abstract-une-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-avec-abstract",
+      "claim": "avec 后接无修饰语抽象名词表方式时误加冠词（avec une patience）是错误的。",
+      "cue": "avec 后接无修饰语的抽象名词表方式态度时不加冠词",
+      "examples": [
+        "Elle répond {p:avec} patience et accepte {p:avec} plaisir."
+      ],
+      "wrong": [
+        "Elle a répondu avec une patience."
+      ],
+      "drills": [
+        { "s": "Malgré les provocations répétées, la porte-parole a répondu avec de la patience." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec + 抽象名词零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec + 抽象名词零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "art-avec-abstract-grand-plaisir",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "art-avec-abstract",
+      "claim": "grand / grande 等前置形容词构成的 avec grand soin、avec grande attention、avec grand plaisir 常见零冠词，带冠词的写法（avec une grande attention）同样成立，读到能认即可。",
+      "cue": "等前置形容词构成的 avec grand soin",
+      "examples": [
+        "Je viens {p:avec} grand plaisir à votre concert de samedi."
+      ],
+      "drills": [
+        { "s": "J'accepte votre invitation avec grand plaisir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec grand + 抽象名词零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec grand + 抽象名词零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "art-neg-keep-etre",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "art-neg-keep",
+      "claim": "动词 être 的否定（ce n'est pas / ce ne sont pas）保留原不定冠词和部分冠词不变。",
+      "cue": "并非否定句一概把冠词改成 de：动词是 être",
+      "examples": [
+        "Ce n'est pas {a:un} défaut, et ce ne sont pas {a:des} chiffres définitifs."
+      ],
+      "drills": [
+        { "s": "Rassurez-vous, ce n'est pas un défaut de fabrication, mais une simple rayure superficielle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 否定句保留冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 否定句保留冠词", "status": "unchecked" }
+      ],
+      "from": ["F-29"],
+      "cross": {
+        "topic": "etre-neg-keeps-article",
+        "owner": { "point": "partitif", "rule": "etre-neg-keep" },
+        "peers": [
+          { "point": "articles-nuances", "rule": "art-neg-keep" },
+          { "point": "contraction", "rule": "negation-de-vs-contract" }
+        ]
+      }
+    },
+    {
+      "id": "art-neg-keep-etre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-neg-keep",
+      "claim": "把否定变 de 误套用到 être 句型上（Ce n'est pas de problème）是错误的。",
+      "cue": "être 的否定是在纠正身份归类，不定冠词和部分冠词保持不变",
+      "examples": [
+        "Ce n'est pas {a:un} défaut, et ce ne sont pas {a:des} chiffres définitifs."
+      ],
+      "wrong": [
+        "Ce n'est pas de problème."
+      ],
+      "drills": [
+        { "s": "À mon avis, ce n'est pas d'excuse valable pour annuler la séance au dernier moment." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 否定句保留冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 否定句保留冠词", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "art-neg-keep-contrast",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-neg-keep",
+      "claim": "否定重在更正对方说法或作数量对比（pas une moto, un scooter / pas une fille, trois）时可保留不定冠词。",
+      "cue": "语义重在更正对方说法或数量对比",
+      "examples": [
+        "Non, nous n'avons pas {a:une} fille, nous en avons trois !"
+      ],
+      "drills": [
+        { "s": "— Tu es venu avec ta moto ? — Mais non, je n'ai pas une moto, j'ai un scooter !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "对比与更正否定保留冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "对比与更正否定保留冠词", "status": "unchecked" }
+      ],
+      "from": ["F-31"],
+      "cross": {
+        "topic": "neg-contrast-keeps-article",
+        "owner": { "point": "articles-nuances", "rule": "art-neg-keep" },
+        "peers": [{ "point": "partitif", "rule": "negation-de" }]
+      }
+    },
+    {
+      "id": "art-neg-keep-ne-que",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-neg-keep",
+      "claim": "限制结构 ne … que 与动词自带 de + 定冠词结构均不触发否定变 de，原冠词不变。",
+      "cue": "ne … que 限制与动词自带介词 de + 定冠词的结构同样不变",
+      "examples": [
+        "Il ne boit {k:que} {p:du} café, et il ne parle pas {p:des} difficultés passées."
+      ],
+      "drills": [
+        { "s": "Pour rester concentré, il ne boit que du thé vert." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ne … que 保留冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne … que 保留冠词", "status": "unchecked" }
+      ],
+      "from": ["F-32"],
+      "cross": {
+        "topic": "ne-que-keeps-article",
+        "owner": { "point": "restriction", "rule": "rest-ne-que-article" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-neg-keep" }]
+      }
+    },
+    {
+      "id": "art-neg-keep-emphatic-un",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "art-neg-keep",
+      "claim": "强调「连一个也没有」（pas un seul、pas un mot）时保留不定冠词 un / une。",
+      "cue": "强调「连一个也没有」（pas un seul、pas un mot）时",
+      "examples": [
+        "Il n'a pas fait {a:une} seule erreur, et il n'a pas dit {a:un} mot."
+      ],
+      "drills": [
+        { "s": "Malgré le bruit, elle n'a pas fait une seule faute dans sa dictée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "强调数量否定 pas un seul", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "强调数量否定 pas un seul", "status": "unchecked" }
+      ],
+      "from": ["F-33"],
+      "cross": {
+        "topic": "neg-emphatic-un",
+        "owner": { "point": "articles-nuances", "rule": "art-neg-keep" },
+        "peers": [{ "point": "partitif", "rule": "negation-de" }]
+      }
+    },
+    {
+      "id": "art-besoin-envie-bare-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-besoin-envie-de",
+      "claim": "avoir besoin de、avoir envie de 后接泛指不可数或复数名词用裸 de / d'。",
+      "cue": "后接泛指不可数名词或复数名词时用裸 de",
+      "examples": [
+        "Toute l'équipe a besoin {p:de} vacances et envie {p:de} calme."
+      ],
+      "drills": [
+        { "s": "J'ai besoin de vacances." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de + 裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de + 裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-34"],
+      "cross": {
+        "topic": "besoin-envie-de",
+        "owner": { "point": "articles-nuances", "rule": "art-besoin-envie-de" },
+        "peers": [
+          { "point": "contraction", "rule": "de-absorbs-indef" },
+          { "point": "partitif", "rule": "besoin-envie-de" }
+        ]
+      }
+    },
+    {
+      "id": "art-besoin-envie-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-besoin-envie-de",
+      "claim": "avoir besoin / envie de 后接泛指复数或不可数名词误写 des / du 是错误的。",
+      "cue": "avoir besoin de 本身带 de，泛指复数名词前用裸 de",
+      "examples": [
+        "Toute l'équipe a besoin {p:de} vacances et envie {p:de} calme."
+      ],
+      "wrong": [
+        "Pour réussir, j'ai besoin des conseils."
+      ],
+      "drills": [
+        { "s": "En rentrant de randonnée, nous avions tous envie du repos." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin de 泛指不加 des", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin de 泛指不加 des", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "art-besoin-envie-sing-countable",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-besoin-envie-de",
+      "claim": "avoir besoin / envie de 后接单数可数名词时保留不定冠词 d'un / d'une。",
+      "cue": "接单数可数名词时仍保留 d'un / d'une",
+      "examples": [
+        "Pour ce voyage, elle a besoin {p:d'}un passeport valide."
+      ],
+      "drills": [
+        { "s": "Pour traduire ce texte, j'ai besoin d'un bon dictionnaire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin d'un / d'une", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin d'un / d'une", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "art-besoin-envie-specific",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-besoin-envie-de",
+      "claim": "avoir besoin / envie de 后的名词带从句或补语限定成特指时，定冠词回归并缩合。",
+      "cue": "当名词被从句或补语限定为具体某一个时，定冠词回归并按需缩合",
+      "examples": [
+        "La chercheuse a besoin {p:des} données du recensement, et j'ai envie {p:du} gâteau que ta mère prépare."
+      ],
+      "drills": [
+        { "s": "Pour finaliser son rapport avant vendredi, la chercheuse a besoin des données complètes du dernier recensement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin de + 特指恢复定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin de + 特指恢复定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "art-adj-plural-de-formal",
+      "kind": "register",
+      "strength": "must",
+      "rule": "art-adj-plural-de",
+      "claim": "正式书面语中，形容词前置修饰复数名词时不定冠词复数 des 改用 de / d'。",
+      "cue": "正式书面语中，形容词紧放在复数名词前面时",
+      "examples": [
+        "La rédactrice avance {p:de} solides arguments et étudie {p:d'}autres solutions."
+      ],
+      "drills": [
+        { "s": "Dans son éditorial, la rédactrice en chef avance de solides arguments en faveur de la transition énergétique." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置复数形容词前 des → de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置复数形容词前 des → de", "status": "unchecked" }
+      ],
+      "from": ["F-38"],
+      "cross": {
+        "topic": "des-de-before-adjective",
+        "owner": { "point": "articles-nuances", "rule": "art-adj-plural-de" },
+        "peers": [{ "point": "partitif", "rule": "adj-before-plural-de" }]
+      }
+    },
+    {
+      "id": "art-adj-plural-dautres",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-adj-plural-de",
+      "claim": "表示「另一些」的 d'autres 无论书面还是口语均用 d'，区别于缩合 des autres（de + les autres）。",
+      "cue": "其中 d'autres（「另一些」）无论书面还是口语均用 d'",
+      "examples": [
+        "La rédactrice avance {p:de} solides arguments et étudie {p:d'}autres solutions."
+      ],
+      "drills": [
+        { "s": "Comme cette première piste semble trop coûteuse, le comité étudie déjà d'autres solutions à moyen terme." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'autres 与 des autres", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "d'autres 与 des autres", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "art-adj-plural-formal-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-adj-plural-de",
+      "claim": "正式写作中在前置复数形容词前用 des（des bonnes notes）不合书面规范，应改写为 de。",
+      "cue": "规范书面语里，复数形容词放在名词前时不定复数 des 改用 de",
+      "examples": [
+        "La rédactrice avance {p:de} solides arguments et étudie {p:d'}autres solutions."
+      ],
+      "wrong": [
+        "Elle a eu des bonnes notes ce trimestre."
+      ],
+      "drills": [
+        { "s": "Selon le rapport annuel, il subsiste des graves lacunes dans le dispositif de contrôle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置复数形容词前书面规范 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置复数形容词前书面规范 de", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "art-adj-plural-oral-des",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "art-adj-plural-de",
+      "claim": "日常口语里前置复数形容词前保留 des（des bonnes nouvelles）常见，读到能认即可。",
+      "cue": "日常口语里 des + 前置形容词也常见",
+      "examples": [
+        "À l'oral, on entend souvent {a:des} bonnes nouvelles en fin de semaine."
+      ],
+      "drills": [
+        { "s": "Dans une conversation familière : « Ils ont trouvé des bons billets pour le concert. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语中 des + 前置复数形容词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语中 des + 前置复数形容词", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "art-adj-plural-fixed-compounds",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "art-adj-plural-de",
+      "claim": "固化为整体的复合名词（des petits pois、des jeunes gens、des petits fours）保留 des，不改 de。",
+      "cue": "一是已固化为整体的复合名词",
+      "examples": [
+        "Le chef cuisine {a:des} petits pois et sert {a:des} petits fours à {a:des} jeunes gens."
+      ],
+      "drills": [
+        { "s": "Pour accompagner le rôti, le chef a cuisiné des petits pois frais à la menthe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固化复合名词保留 des", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固化复合名词保留 des", "status": "unchecked" }
+      ],
+      "from": ["F-41"],
+      "cross": {
+        "topic": "des-kept-fixed-compounds",
+        "owner": { "point": "articles-nuances", "rule": "art-adj-plural-de" },
+        "peers": [{ "point": "adj-place", "rule": "adj-before-des-to-de" }]
+      }
+    },
+    {
+      "id": "art-des-two-origins-indef",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-des-two-origins",
+      "claim": "来自不定冠词复数的 des 在绝对否定与书面语前置形容词前变为 de。",
+      "cue": "来自不定冠词复数的 des",
+      "examples": [
+        "La bibliothèque n'achète plus {p:de} revues, mais elle ne parle jamais {p:des} anciens numéros."
+      ],
+      "drills": [
+        { "s": "En raison des coupes budgétaires, la bibliothèque n'achète plus de revues étrangères cette année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定复数 des 与缩合 des 的区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定复数 des 与缩合 des 的区分", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "art-des-two-origins-contract",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "art-des-two-origins",
+      "claim": "来自介词 de + 定冠词 les 的缩合 des 在否定句和前置形容词前均保留 des，不变 de。",
+      "cue": "来自介词 de + 定冠词 les 的 des",
+      "examples": [
+        "L'architecte s'inspire {p:des} anciennes fermes et se démarque {p:des} autres."
+      ],
+      "drills": [
+        { "s": "Tout le quartier se réjouit des derniers aménagements que la mairie a inaugurés samedi dernier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "缩合 des（de + les）不变形", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "缩合 des（de + les）不变形", "status": "unchecked" }
+      ],
+      "from": ["F-43"],
+      "cross": {
+        "topic": "du-des-identity",
+        "owner": { "point": "contraction", "rule": "partitif-vs-contract" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-des-two-origins" }]
+      }
+    },
+    {
+      "id": "art-des-two-origins-de-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-des-two-origins",
+      "claim": "在自带介词 de 的动词后叠写 de des（parle de des étudiants）是错误的，按语义改：特指时 de + les 缩合为 des，泛指、数量不定时 de + 不定复数 des 合并后写 de / d'。",
+      "cue": "介词 de 后面不叠写 *de des，按语义分两种写法",
+      "examples": [
+        "Le professeur parle {p:des} étudiants étrangers de sa classe, alors que le journal parle {p:d'}étudiants étrangers en difficulté."
+      ],
+      "wrong": [
+        "Le professeur parle de des étudiants étrangers.",
+        "de des"
+      ],
+      "drills": [
+        { "s": "Le professeur parle de des étudiants étrangers." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "避免 de des 叠写", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "避免 de des 叠写", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "art-body-definite",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-body-and-price",
+      "claim": "归属已由主语或代词明确且无描绘性修饰的身体部位用定冠词（avoir mal à la tête）。",
+      "cue": "当身体部位的归属已由主语或代词明确、且无描绘性形容词修饰时",
+      "examples": [
+        "J'ai mal {p:à la} tête et il se cogne {a:le} front contre la poutre."
+      ],
+      "drills": [
+        { "s": "J'ai mal à la tête depuis ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位的定冠词用法", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "身体部位的定冠词用法", "status": "unchecked" }
+      ],
+      "from": ["F-45"],
+      "cross": {
+        "topic": "mal-a-body-part",
+        "owner": { "point": "articles-nuances", "rule": "art-body-and-price" },
+        "peers": [{ "point": "contraction", "rule": "contract-fixed-frames" }]
+      }
+    },
+    {
+      "id": "art-body-poss-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-body-and-price",
+      "claim": "归属明确且无描绘性修饰的身体部位误用主有形容词（mal à ma tête）是不地道的错误写法。",
+      "cue": "主语已明确身体部位的归属且无描绘性修饰语，法语用定冠词",
+      "examples": [
+        "J'ai mal {p:à la} tête et il se cogne {a:le} front contre la poutre."
+      ],
+      "wrong": [
+        "J'ai mal à ma tête depuis ce matin."
+      ],
+      "drills": [
+        { "s": "En se relevant brusquement sous l'escalier, le plombier s'est cogné son front contre la poutre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位定冠词替代主有词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "身体部位定冠词替代主有词", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "art-body-pronominal-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-body-and-price",
+      "claim": "代词式动词搭配身体部位时用定冠词（se laver les mains、se cogner le front）。",
+      "cue": "身体部位：avoir mal à la tête、se laver",
+      "examples": [
+        "Avant de passer à table, les enfants se lavent {a:les} mains."
+      ],
+      "drills": [
+        { "s": "Avant de cuisiner, elle se lave toujours les mains." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词与身体部位定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代动词与身体部位定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "art-price-unit-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-body-and-price",
+      "claim": "表示商品单价（每公斤、每打等）使用定冠词（quatre euros le kilo / la douzaine）。",
+      "cue": "表示商品单价（每公斤、每打、每米）同样用定冠词",
+      "examples": [
+        "Les fraises coûtent quatre euros {a:le} kilo et les œufs quatre euros {a:la} douzaine."
+      ],
+      "drills": [
+        { "s": "Les fraises coûtent quatre euros le kilo." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "单价计量单位的定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "单价计量单位的定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "art-weather-bare-partitif",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-weather-and-works",
+      "claim": "il y a 后接无形容词修饰的天气名词用部分冠词（il y a du vent / du brouillard）。",
+      "cue": "il y a 引出无形容词修饰的天气名词用部分冠词",
+      "examples": [
+        "Il y a {p:du} brouillard dans la vallée et {a:un} vent glacial sur la côte."
+      ],
+      "drills": [
+        { "s": "Prudence sur l'autoroute ce matin : il y a du brouillard dans toute la vallée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "天气表达的冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "天气表达的冠词", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "art-weather-adj-indef",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "art-weather-and-works",
+      "claim": "天气名词带评价性形容词修饰时用不定冠词更自然（il y a un vent glacial），少数分类性修饰也可见部分冠词。",
+      "cue": "带评价性形容词修饰时用不定冠词更自然",
+      "examples": [
+        "Il y a {p:du} brouillard dans la vallée et {a:un} vent glacial sur la côte."
+      ],
+      "drills": [
+        { "s": "Ce matin, il y a un vent glacial sur le port." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带形容词修饰的天气名词冠词倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带形容词修饰的天气名词冠词倾向", "status": "unchecked" }
+      ],
+      "from": ["F-50", "F-51"]
+    },
+    {
+      "id": "art-works-author-du",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "art-weather-and-works",
+      "claim": "指代作家、作曲家或画家的作品风格时用部分冠词（du Debussy、du Picasso），对比 un Picasso 指一幅画，读到能认即可。",
+      "cue": "指代某位作曲家、作家或画家的作品与风格时用部分冠词",
+      "examples": [
+        "Le soir, elle écoute {p:du} Debussy et son fils joue {p:du} Chopin.",
+        "Dans cette galerie, on admire {p:du} Picasso et un collectionneur a acheté {a:un} Picasso."
+      ],
+      "drills": [
+        { "s": "Le dimanche matin, il lit souvent du Proust dans le jardin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "人名专名表作品时的部分冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "人名专名表作品时的部分冠词", "status": "unchecked" }
+      ],
+      "from": ["F-52", "O-06"]
+    },
+    {
+      "id": "art-noun-de-inf-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-noun-de-inf-definite",
+      "claim": "avoir le temps / l'occasion / le droit de + 不定式因有后置限定，名词前用定冠词。",
+      "cue": "因后面有 de + 不定式限定具体内容，名词前使用定冠词",
+      "examples": [
+        "Cette semaine, j'ai {a:le} temps de lire, et elle a {a:le} droit de voter."
+      ],
+      "drills": [
+        { "s": "Malgré son emploi du temps chargé, elle trouve le temps de lire chaque soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir le temps de + 不定式的定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir le temps de + 不定式的定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-55"]
+    },
+    {
+      "id": "art-noun-de-inf-vs-du-temps",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-noun-de-inf-definite",
+      "claim": "不带 de + 不定式补语、泛指「有些时间」时用部分冠词（J'ai du temps），区别于 J'ai le temps de lire。",
+      "cue": "对比不带不定式补语、泛指「有些时间」时则用部分冠词",
+      "examples": [
+        "Aujourd'hui j'ai {p:du} temps, donc j'ai {a:le} temps de passer te voir."
+      ],
+      "drills": [
+        { "s": "Reste encore un peu : aujourd'hui, j'ai du temps devant moi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir du temps 与 avoir le temps de 的对比", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir du temps 与 avoir le temps de 的对比", "status": "unchecked" }
+      ],
+      "from": ["F-56"]
+    },
+    {
+      "id": "art-titles-comme-en-tant-que",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-titles-names",
+      "claim": "comme 与 en tant que 后接表示职业、身份或职能的名词时零冠词。",
+      "cue": "comme 与 en tant que 后接身份或职能名词零冠词",
+      "examples": [
+        "Elle travaille comme architecte et intervient en tant que conseillère."
+      ],
+      "drills": [
+        { "s": "Pendant l'été, Lucas travaille en tant que guide au musée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "comme / en tant que 后零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "comme / en tant que 后零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "art-titles-job-modified",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-titles-names",
+      "claim": "职业名词带有修饰语时通常改用 c'est un / une（C'est un médecin réputé）。",
+      "cue": "职业名词带修饰语时通常改用 c'est un / une",
+      "examples": [
+        "Paul est médecin ; c'est {a:un} médecin réputé dans toute la région."
+      ],
+      "drills": [
+        { "s": "Je te présente Claire : c'est une ingénieure très expérimentée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带修饰职业表语的冠词回归", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带修饰职业表语的冠词回归", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "art-titles-narrative-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-titles-names",
+      "claim": "叙述中提到「称谓 + 姓氏」时须带定冠词（le docteur Martin、le professeur Laurent）。",
+      "cue": "叙述中提到「称谓 + 姓氏」须带定冠词",
+      "examples": [
+        "{a:Le} docteur Martin reçoit ses patients dès huit heures."
+      ],
+      "drills": [
+        { "s": "Le professeur Laurent a présenté ses travaux à la conférence." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "称谓加姓氏的定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "称谓加姓氏的定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "art-titles-narrative-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-titles-names",
+      "claim": "叙述句中提到「称谓 + 姓氏」省略定冠词（Docteur Martin est arrivé）是错误的。",
+      "cue": "叙述提到带称谓的姓名须加定冠词",
+      "examples": [
+        "{a:Le} docteur Martin reçoit ses patients dès huit heures."
+      ],
+      "wrong": [
+        "Docteur Martin est arrivé ce matin."
+      ],
+      "drills": [
+        { "s": "Docteur Martin est arrivé ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "称谓加姓氏的定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "称谓加姓氏的定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-58"]
+    },
+    {
+      "id": "art-titles-vocative-zero",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-titles-names",
+      "claim": "当面直接称呼对方时称谓前不加冠词（Bonjour, docteur !）。",
+      "cue": "当面直接称呼对方时不加冠词",
+      "examples": [
+        "Bonjour, docteur ! Pouvez-vous regarder cette ordonnance ?"
+      ],
+      "drills": [
+        { "s": "— Bonjour, docteur ! Merci de me recevoir aujourd'hui." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "呼语称谓零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "呼语称谓零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-59"]
+    },
+    {
+      "id": "art-titles-country-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-titles-names",
+      "claim": "多数国名带定冠词，作主语或直接宾语时保留定冠词（J'aime la France）；无冠词国名如 Cuba 则直接使用（Cuba est une île）。表「在 / 去」时，带冠词的阴性国名一般用 en（en France）。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。",
+      "cue": "表「在 / 去」时，带冠词的阴性国名一般用 en",
+      "examples": [
+        "J'aime {a:la} France et je pars vivre {p:en} France en septembre."
+      ],
+      "drills": [
+        { "s": "Depuis son enfance, elle admire la Grèce et son histoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "国名前的冠词与介词 en", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国名前的冠词与介词 en", "status": "unchecked" }
+      ],
+      "from": ["F-60"]
+    },
+    {
+      "id": "art-titles-languages",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "art-titles-names",
+      "claim": "语言名在 apprendre 后带定冠词，而 parler français 与 parler le français 都正确，读到能认即可。",
+      "cue": "而 parler 后加或不加定冠词",
+      "examples": [
+        "Elle apprend {a:le} français à Lyon et parle couramment français."
+      ],
+      "drills": [
+        { "s": "Depuis son séjour à Québec, il parle couramment le français." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "语言名前的冠词（parler / apprendre）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "语言名前的冠词（parler / apprendre）", "status": "unchecked" }
+      ],
+      "from": ["F-61", "O-09"]
+    },
+    {
+      "id": "art-partitive-abstract-adj-indef",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "art-partitive-modified",
+      "claim": "抽象不可数名词带评价性形容词修饰时用不定冠词更自然（un courage exceptionnel），部分冠词在部分语境也可见。",
+      "cue": "抽象不可数名词带评价性形容词修饰时，改用不定冠词比部分冠词更自然",
+      "examples": [
+        "Face au danger, elle a montré {a:un} courage exceptionnel et {a:une} patience rare."
+      ],
+      "drills": [
+        { "s": "Dans cette épreuve, le jeune médecin a montré un courage exceptionnel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带评价性修饰的抽象名词冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带评价性修饰的抽象名词冠词", "status": "unchecked" }
+      ],
+      "from": ["F-53", "F-54"]
+    },
+    {
+      "id": "art-partitive-concrete-adj-keep",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-partitive-modified",
+      "claim": "具体物质名词或饮品带性状、分类修饰语时仍保留部分冠词（du pain frais、de l'eau minérale）。",
+      "cue": "但具体物质名词或饮品加上分类性、性状修饰语时仍保留部分冠词",
+      "examples": [
+        "Chaque matin, il achète {p:du} pain frais et boit {p:de l'}eau minérale."
+      ],
+      "drills": [
+        { "s": "À la boulangerie du coin, j'achète du pain frais tous les matins." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带分类修饰的不可数名词保留部分冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带分类修饰的不可数名词保留部分冠词", "status": "unchecked" }
+      ],
+      "from": ["A-01"]
+    },
+    {
+      "id": "art-body-descriptive-adj-poss",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "art-body-possessive-adj",
+      "claim": "身体部位带描绘性形容词修饰时改用主有形容词更自然（ses grands yeux），区分左右的 droite / gauche 仍用定冠词。",
+      "cue": "加上描绘性形容词时改用主有形容词更自然",
+      "examples": [
+        "Elle lève {a:ses} grands yeux curieux vers la scène."
+      ],
+      "drills": [
+        { "s": "En entendant son nom, la fillette a levé ses grands yeux étonnés vers la maîtresse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位带形容词修饰改主有词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "身体部位带形容词修饰改主有词", "status": "unchecked" }
+      ],
+      "from": ["F-62"]
+    },
+    {
+      "id": "art-body-subject-poss",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-body-possessive-adj",
+      "claim": "身体部位作主语且句内没有间接代词标明归属时通常用主有形容词（Ses mains tremblent；上下文已明确所指时偶见定冠词）。",
+      "cue": "身体部位作主语且前面没有间接代词标明归属时通常用主有形容词",
+      "examples": [
+        "{a:Ses} mains tremblent, et il montre {a:sa} main blessée au médecin."
+      ],
+      "drills": [
+        { "s": "Ses mains tremblaient légèrement avant le discours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位作主语用主有词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "身体部位作主语用主有词", "status": "unchecked" }
+      ],
+      "from": ["F-63"]
+    },
+    {
+      "id": "art-body-avoir-features",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "art-body-possessive-adj",
+      "claim": "用 avoir 描述外貌特征常用「avoir + 定冠词 + 身体部位 + 形容词」（Elle a les yeux bleus）。",
+      "cue": "用 avoir 描述外貌特征常用",
+      "examples": [
+        "Elle a {a:les} yeux bleus et {a:les} cheveux longs, comme sa sœur qui a {p:de} longs cheveux."
+      ],
+      "drills": [
+        { "s": "Ce petit garçon a les yeux bleus comme sa mère." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir + 定冠词描述外貌特征", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir + 定冠词描述外貌特征", "status": "unchecked" }
+      ],
+      "from": ["F-64"]
+    },
+    {
+      "id": "art-body-subject-coi-def",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-body-possessive-adj",
+      "claim": "身体部位作主语但句中已有间接代词标明归属时可用定冠词（La tête me tourne）。",
+      "cue": "若句中已有间接代词标明归属，则可用定冠词",
+      "examples": [
+        "En sortant du bateau, {a:la} tête me tourne un peu."
+      ],
+      "drills": [
+        { "s": "J'ai trop travaillé devant l'écran : la tête me tourne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接代词明示归属时主语身体部位用定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "间接代词明示归属时主语身体部位用定冠词", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    },
+    {
+      "id": "art-body-de-longs-cheveux",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "art-body-possessive-adj",
+      "claim": "形容词前置修饰身体部位复数名词时也可见 de longs cheveux，读到能认即可。",
+      "cue": "形容词前置时也可见 de longs cheveux",
+      "examples": [
+        "Elle a {a:les} yeux bleus et {a:les} cheveux longs, comme sa sœur qui a {p:de} longs cheveux."
+      ],
+      "drills": [
+        { "s": "Sur cette photo, elle a de longs cheveux bouclés." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir de longs cheveux 变体", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir de longs cheveux 变体", "status": "unchecked" }
+      ],
+      "from": ["O-07"]
+    },
+    {
+      "id": "art-ni-definite-poss-keep",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-ni-definite-keep",
+      "claim": "动词要求定冠词（喜好、特指）或名词带主有形容词时，ni … ni 后必须保留定冠词或主有词。",
+      "cue": "则在 ni … ni 后必须保留定冠词或主有词",
+      "examples": [
+        "Je n'aime {k:ni} {a:le} thé {k:ni} {a:le} café."
+      ],
+      "drills": [
+        { "s": "Il ne connaît ni mon frère ni ma sœur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ni … ni 保留定冠词与主有词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ni … ni 保留定冠词与主有词", "status": "unchecked" }
+      ],
+      "from": ["F-65"]
+    },
+    {
+      "id": "art-ni-aimer-zero-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "art-ni-definite-keep",
+      "claim": "喜好动词 aimer 后在 ni … ni 中省略定冠词（Je n'aime ni thé ni café）是错误的，对比 Je ne bois ni thé ni café 则成立。",
+      "cue": "喜好动词 aimer 后接定冠词谈整个类别，在 ni … ni 中定冠词须保留",
+      "examples": [
+        "Elle ne craint {k:ni} {a:la} pluie {k:ni} {a:le} vent, mais n'a {k:ni} parapluie {k:ni} manteau."
+      ],
+      "wrong": [
+        "Je n'aime ni thé ni café."
+      ],
+      "drills": [
+        { "s": "Je n'aime ni thé ni café." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aimer + ni le … ni le", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "aimer + ni le … ni le", "status": "unchecked" }
+      ],
+      "from": ["F-66"]
+    },
+    {
+      "id": "art-sans-specific-def",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "art-sans-modified",
+      "claim": "sans 后的名词带有特定补语或从句限定成特指对象时，定冠词或主有词回归（sans le soutien de…）。",
+      "cue": "但如果名词带有特定补语或从句限定成特指对象，定冠词或主有词回归",
+      "examples": [
+        "Nous ne pouvons rien décider {p:sans} {a:le} consentement du conseil."
+      ],
+      "drills": [
+        { "s": "Ce projet n'aurait jamais abouti sans le soutien de toute l'équipe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans 后特指名词恢复冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sans 后特指名词恢复冠词", "status": "unchecked" }
+      ],
+      "from": ["F-67"]
+    },
+    {
+      "id": "art-sans-emphatic-un",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "art-sans-modified",
+      "claim": "sans 后强调「连一个也没有」时不定冠词 un / une 回归（sans un mot、sans une seule faute），读到能认即可。",
+      "cue": "若强调「连一个也没有」，不定冠词 un / une 也会重新出现",
+      "examples": [
+        "Il part {p:sans} {a:un} mot et réussit l'épreuve {p:sans} {a:une} seule faute."
+      ],
+      "drills": [
+        { "s": "Elle a traversé tout le couloir sans un mot." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans un mot 强调回归不定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sans un mot 强调回归不定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-68"]
+    },
+    {
+      "id": "art-apposition-zero",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "art-apposition-pairs-zero",
+      "claim": "说明身份或地理属性的同位语常省略冠词（Paris, capitale de la France），读到能认即可。",
+      "cue": "说明身份或地理属性的同位语常省略冠词",
+      "examples": [
+        "Lyon, capitale gastronomique de la France, attire de nombreux visiteurs."
+      ],
+      "drills": [
+        { "s": "Marseille, deuxième ville de France, possède un grand port méditerranéen." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同位语零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同位语零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-69"]
+    },
+    {
+      "id": "art-pairs-proverbs-zero",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "art-apposition-pairs-zero",
+      "claim": "成对固定名词短语和传统谚语常零冠词（jour et nuit、Noblesse oblige），读到能认即可。",
+      "cue": "成对出现的固定名词短语和传统谚语常零冠词",
+      "examples": [
+        "Il travaille jour et nuit ; comme dit le proverbe, noblesse oblige."
+      ],
+      "drills": [
+        { "s": "Les équipes ont travaillé jour et nuit pour rétablir le courant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "成对短语与谚语零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "成对短语与谚语零冠词", "status": "unchecked" }
+      ],
+      "from": ["F-70"]
+    },
+    {
+      "id": "art-shared-det-same-person",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "art-apposition-pairs-zero",
+      "claim": "两个并列名词同指同一个人或同一对象时可共用一个限定词（mon collègue et ami），读到能认即可。",
+      "cue": "两个并列名词同指同一个人或同一对象时可共用一个限定词",
+      "examples": [
+        "Je vous présente {a:mon} collègue et ami, qui dirige ce laboratoire."
+      ],
+      "drills": [
+        { "s": "Lors de la cérémonie, il a remercié son collègue et ami de longue date." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列名词同指一人共用限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "并列名词同指一人共用限定词", "status": "unchecked" }
+      ],
+      "from": ["A-03"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "复数不定冠词 des 能否泛指整类的表述尺度",
+      "positions": {
+        "fable": "写成「复数 des 不泛指整类」",
+        "opus": "绝对否定太绝对，应改为更稳妥的倾向表述"
+      },
+      "ruling": "写成「一般不用 des 泛指整类」",
+      "reason": "保留对常见误用的明确提示，同时避免把泛指边界表述得过于绝对。",
+      "items": ["art-generic-des-not-generic"],
+      "candidates": ["F-23", "O-08"]
+    },
+    {
+      "id": "D2",
+      "topic": "parler (le) français 是否可把任一写法当干扰项",
+      "positions": {
+        "fable": "定为 bound/recognize",
+        "opus": "parler français 与 parler le français 都正确，均不得作干扰项"
+      },
+      "ruling": "按 Opus 方案：正文与 claim 写明两种说法都正确，只出原句正确的判断题，不设干扰项",
+      "reason": "避免把语法上成立的变体判成错误选项。",
+      "items": ["art-titles-languages"],
+      "candidates": ["F-61", "O-09"]
+    },
+    {
+      "id": "D3",
+      "topic": "带形容词修饰的天气名词与抽象不可数名词的强度与错卡",
+      "positions": {
+        "fable": "定为 must，并设 du vent terrible 与 du courage exceptionnel 两张错卡",
+        "astra": "形容词本身不能强制换冠词，具体不可数名词如 du pain frais 仍保留部分冠词"
+      },
+      "ruling": "F-50 与 F-53 改为 preferred 并撤掉两张错卡（F-51 并入 F-50，F-54 并入 F-53）；A-01 定为 must",
+      "reason": "区分评价性修饰时的自然倾向（preferred）与具体物质名词保留部分冠词的边界（must），不判罚合法部分冠词。",
+      "items": ["art-weather-adj-indef", "art-partitive-abstract-adj-indef", "art-partitive-concrete-adj-keep"],
+      "candidates": ["F-50", "F-51", "F-53", "F-54", "A-01"]
+    },
+    {
+      "id": "D4",
+      "topic": "前置复数形容词前 des → de 的拆条方式",
+      "positions": {
+        "fable": "拆成 register/must 与口语 recognize",
+        "astra": "应定为带条件的 must",
+        "opus": "d'autres、de nombreux 属于条件而非纯语体差异"
+      },
+      "ruling": "同 partitif 裁决：拆成正式书面语 register/must、d'autres 对比 des autres（condition/must）、口语保留 des（register/recognize）",
+      "reason": "与 partitif 保持一致，避免语体规范与稳定语法条件混淆。",
+      "items": ["art-adj-plural-de-formal", "art-adj-plural-dautres", "art-adj-plural-oral-des"],
+      "candidates": ["F-38", "F-40"]
+    },
+    {
+      "id": "D5",
+      "topic": "pas un seul 在 articles-nuances 中的掌握强度",
+      "positions": {
+        "fable": "定为 recognize",
+        "astra": "定为 must"
+      },
+      "ruling": "articles-nuances 侧定为 must（partitif 侧保持 recognize）",
+      "reason": "作为 B2 冠词细节主讲点，强调数量否定保留 un / une 应纳入主动掌握。",
+      "items": ["art-neg-keep-emphatic-un"],
+      "candidates": ["F-33"]
+    },
+    {
+      "id": "D6",
+      "topic": "ni thé ni café 正误卡的动词选择",
+      "positions": {
+        "fable": "设 err 正误卡",
+        "opus": "错句必须用 aimer 并对照 Je ne bois ni thé ni café 是正确的"
+      },
+      "ruling": "按 Opus 方案：错句用 Je n'aime ni thé ni café，并在正文、错卡与例句中明确对照 boire 的零冠词用法",
+      "reason": "只有要求定冠词的动词（如 aimer）在 ni … ni 后省冠词才确属错误，明确对照可防止误伤合法零冠词。",
+      "items": ["art-ni-aimer-zero-err"],
+      "candidates": ["F-66"]
+    },
+    {
+      "id": "D7",
+      "topic": "职业名词带修饰语（F-17）是否与 cest-ilest 建立 cross",
+      "positions": {
+        "fable": "新建指向 cest-ilest 的 cross",
+        "opus": "本点 related 无 cest-ilest，按 C9 会报错"
+      },
+      "ruling": "本批不建 cross，列入 PR 草稿「待补 cross」",
+      "reason": "避免改动非本批点的跨点边，待第 6 批处理 cest-ilest 时补齐互链。",
+      "items": ["art-titles-job-modified"],
+      "candidates": ["F-17"]
+    },
+    {
+      "id": "D8",
+      "topic": "身体部位带描绘性形容词或作主语时的冠词强度",
+      "positions": {
+        "fable": "全部定为 must",
+        "astra": "须看归属是否由句内其他成分（如间接代词）给出"
+      },
+      "ruling": "带描绘性形容词改主有词（F-62）定为 preferred；无间接代词作主语（F-63）与有间接代词作主语（A-02）均定为 must",
+      "reason": "区分描绘修饰的自然偏好与作主语时归属是否明示的句法条件。",
+      "items": ["art-body-descriptive-adj-poss", "art-body-subject-poss", "art-body-subject-coi-def"],
+      "candidates": ["F-62", "F-63", "A-02"]
+    },
+    {
+      "id": "D9",
+      "topic": "Docteur Martin 错卡的取舍",
+      "positions": {
+        "fable": "设 err 正误卡",
+        "astra": "称呼与叙述分开出题",
+        "opus": "可保留错卡"
+      },
+      "ruling": "保留错卡，在 why 中写明当面直接称呼时不加冠词，并将称呼与叙述分开出题",
+      "reason": "既拦截叙述句漏冠词的高频错误，又避免误判当面称呼的零冠词。",
+      "items": ["art-titles-narrative-err", "art-titles-vocative-zero"],
+      "candidates": ["F-58"]
+    },
+    {
+      "id": "D10",
+      "topic": "articles-nuances 新增规则数量与合并",
+      "positions": {
+        "fable": "新增 5 条规则",
+        "astra": "精简规则数量",
+        "opus": "art-titles-names 需拆段或改清晰标题"
+      },
+      "ruling": "定为新增 4 条规则（art-noun-de-inf-definite、art-titles-names、art-partitive-modified、art-apposition-pairs-zero），art-titles-names 正文分三段并命名清晰标题",
+      "reason": "在控制规则总数的同时保证各主题边界清晰、可读性良好。",
+      "items": [
+        "art-titles-comme-en-tant-que",
+        "art-apposition-zero",
+        "art-pairs-proverbs-zero"
+      ],
+      "candidates": ["F-16", "F-69", "F-70"]
+    }
+  ]
+}

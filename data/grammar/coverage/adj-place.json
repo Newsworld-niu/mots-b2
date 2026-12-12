@@ -1,0 +1,1268 @@
+{
+  "point": "adj-place",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "默认放名词后" },
+    { "id": "F-02", "by": "fable", "text": "颜色、形状、国籍后置" },
+    { "id": "F-03", "by": "fable", "text": "✗ un américain film → un film américain" },
+    { "id": "F-04", "by": "fable", "text": "分词形容词后置：une porte ouverte" },
+    { "id": "F-05", "by": "fable", "text": "学科类别词只能后置：une conférence scientifique" },
+    { "id": "F-06", "by": "fable", "text": "BAGS 短形容词前置：beau、bon、petit、grand…" },
+    { "id": "F-07", "by": "fable", "text": "✗ un restaurant bon → un bon restaurant" },
+    { "id": "F-08", "by": "fable", "text": "autre、même、数词、序数词前置" },
+    { "id": "F-09", "by": "fable", "text": "基数词在序数词前：les deux premières semaines" },
+    { "id": "F-10", "by": "fable", "text": "✗ Les premiers deux jours" },
+    { "id": "F-11", "by": "fable", "text": "一前一后：une jolie robe rouge" },
+    { "id": "F-12", "by": "fable", "text": "✗ une rouge jolie robe" },
+    { "id": "F-13", "by": "fable", "text": "双后置：类别词紧贴名词，评价词在外" },
+    { "id": "F-14", "by": "fable", "text": "同类后置形容词用 et 连接" },
+    { "id": "F-15", "by": "fable", "text": "两个前置短词直接叠用：une jolie petite maison" },
+    { "id": "F-16", "by": "fable", "text": "前置偏引申、后置偏本义" },
+    { "id": "F-17", "by": "fable", "text": "un grand homme / un homme grand" },
+    { "id": "F-18", "by": "fable", "text": "✗ un homme grand de la littérature" },
+    { "id": "F-19", "by": "fable", "text": "grand 修饰事物仍前置表「大」" },
+    { "id": "F-20", "by": "fable", "text": "ancien、propre、pauvre、cher 的两种意思" },
+    { "id": "F-21", "by": "fable", "text": "seul、curieux、certain、même 的两种意思" },
+    { "id": "F-22", "by": "fable", "text": "日期后置：la semaine dernière" },
+    { "id": "F-23", "by": "fable", "text": "序列前置：le dernier métro" },
+    { "id": "F-24", "by": "fable", "text": "✗ Je l'ai vu la dernière semaine" },
+    { "id": "F-25", "by": "fable", "text": "la dernière fois、la prochaine fois 前置" },
+    { "id": "F-26", "by": "fable", "text": "时间范围前置：ces dernières années" },
+    { "id": "F-27", "by": "fable", "text": "前置时 bel、nouvel、vieil" },
+    { "id": "F-28", "by": "fable", "text": "✗ un beau appartement" },
+    { "id": "F-29", "by": "fable", "text": "书面语：前置复数形容词前 des → de" },
+    { "id": "F-30", "by": "fable", "text": "口语里 des + 形容词也常见" },
+    { "id": "F-31", "by": "fable", "text": "固化搭配与 de + les 保留 des" },
+    { "id": "F-32", "by": "fable", "text": "主观评价词可前置加强语气" },
+    { "id": "F-33", "by": "fable", "text": "客观分类词仍留在名词后" },
+    { "id": "F-34", "by": "fable", "text": "报告语体常前置：une forte hausse" },
+    { "id": "F-35", "by": "fable", "text": "différents、divers 前置无冠词 = 若干" },
+    { "id": "F-36", "by": "fable", "text": "✗ Des différentes personnes" },
+    { "id": "F-37", "by": "fable", "text": "后置带冠词 = 彼此不同" },
+    { "id": "F-38", "by": "fable", "text": "de nombreux + 名词 = 许多" },
+    { "id": "F-39", "by": "fable", "text": "une famille nombreuse：后置表人数多" },
+    { "id": "F-40", "by": "fable", "text": "固化搭配：un jeune homme、un petit ami" },
+    { "id": "F-41", "by": "fable", "text": "un jeune homme / un homme jeune" },
+    { "id": "F-42", "by": "fable", "text": "nouveau 前置（新换的）/ neuf 后置（全新的）" },
+    { "id": "F-43", "by": "fable", "text": "✗ un neuf téléphone" },
+    { "id": "F-44", "by": "fable", "text": "带补语的形容词后置：texte difficile à comprendre" },
+    { "id": "F-45", "by": "fable", "text": "✗ un difficile à comprendre texte" },
+    { "id": "F-46", "by": "fable", "text": "très / trop + 前置短词仍前置" },
+    { "id": "F-47", "by": "fable", "text": "长副词修饰时后置更自然：film vraiment intéressant" },
+    { "id": "F-48", "by": "fable", "text": "更多双义词：brave、simple、sale、drôle、vrai" },
+    { "id": "F-49", "by": "fable", "text": "une drôle d'histoire / histoire drôle" },
+    { "id": "F-50", "by": "fable", "text": "前置形容词与元音名词联诵：un petit ami、un grand homme" },
+    { "id": "F-51", "by": "fable", "text": "bon 联诵时去鼻音：un bon ami" },
+    { "id": "A-01", "by": "astra", "text": "le même jour 与 le jour même 区分" },
+    { "id": "A-02", "by": "astra", "text": "ma propre chambre 与 chambre propre" },
+    { "id": "A-03", "by": "astra", "text": "dernier 的参照可为说话时间或序列" },
+    { "id": "A-04", "by": "astra", "text": "名词后带补语的 bon 可后置" },
+    { "id": "O-01", "by": "opus", "text": "数词在 autres 前：les deux autres" },
+    { "id": "O-02", "by": "opus", "text": "✗ les autres deux → les deux autres" },
+    { "id": "O-03", "by": "opus", "text": "颜色词前置属诗文语体：de blanches mains" },
+    { "id": "O-04", "by": "opus", "text": "双义形容词：凭上下文决定位置" },
+    { "id": "O-05", "by": "opus", "text": "un ancien élève / une maison ancienne" },
+    { "id": "O-06", "by": "opus", "text": "certain 后置带冠词 = 确定：un succès certain" }
+  ],
+  "items": [
+    {
+      "id": "adj-after-default-rule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-after-default",
+      "claim": "法语形容词默认放在名词后面，尤其是客观描写与较长形容词。",
+      "cue": "法语形容词默认放在名词后面",
+      "examples": [
+        "J'assiste à une conférence {a:scientifique} sur la littérature {a:contemporaine}."
+      ],
+      "drills": [
+        { "s": "Cette librairie possède un rayon consacré à la littérature contemporaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词默认后置原则", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词默认后置原则", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "adj-after-color-shape-nat",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-after-default",
+      "claim": "颜色、形状、国籍和地域形容词放名词后（une robe rouge、un film japonais）。",
+      "cue": "颜色（rouge、blanc）、形状（rond）、国籍和地域",
+      "examples": [
+        "Elle porte une robe {a:rouge} et choisit une table {a:ronde}.",
+        "Ce festival projette des films {a:japonais} dans une usine {a:abandonnée}."
+      ],
+      "drills": [
+        { "s": "Ce festival projette surtout des films japonais en version originale." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "颜色形状国籍形容词后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "颜色形状国籍形容词后置", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "adj-after-nat-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-after-default",
+      "claim": "把国籍形容词放在名词前（un américain film）是错误的，应写 un film américain。",
+      "cue": "国籍、颜色、形状和类别词在法语中默认放在名词后",
+      "examples": [
+        "Ce festival projette des films {a:japonais} dans une usine {a:abandonnée}."
+      ],
+      "wrong": [
+        "Nous avons regardé un américain film hier soir."
+      ],
+      "drills": [
+        { "s": "Nous avons regardé un américain film hier soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "国籍形容词后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国籍形容词后置", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "adj-after-participle",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-after-default",
+      "claim": "作形容词用的过去分词和现在分词放在名词后（une porte ouverte、une usine abandonnée）。",
+      "cue": "以及作形容词用的过去分词和现在分词",
+      "examples": [
+        "Ce festival projette des films {a:japonais} dans une usine {a:abandonnée}."
+      ],
+      "drills": [
+        { "s": "La mairie souhaite transformer des bâtiments abandonnés en logements sociaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "分词形容词后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分词形容词后置", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "adj-after-domain-block",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "adj-after-default",
+      "claim": "技术与学科类别词（électrique、médical、scientifique）只能放名词后，不能提前。",
+      "cue": "只能放名词后，不能提前",
+      "examples": [
+        "J'assiste à une conférence {a:scientifique} sur la littérature {a:contemporaine}."
+      ],
+      "drills": [
+        { "s": "Au salon du livre, j'ai assisté à une scientifique conférence sur le climat." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "关系分类形容词强制后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "关系分类形容词强制后置", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "adj-before-bags-short",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "高频 BAGS 短形容词（beau、joli、bon、mauvais、petit、grand、gros、jeune、vieux、nouveau 等）通常放在名词前。",
+      "cue": "一小批高频短形容词通常放在名词前，可借 BAGS 记忆",
+      "examples": [
+        "Mes amis ouvrent une {a:jolie} librairie près d'un {a:grand} magasin."
+      ],
+      "drills": [
+        { "s": "Mes amis viennent d'ouvrir une jolie librairie dans le centre-ville." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "常用前置短形容词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "常用前置短形容词", "status": "unchecked" }
+      ],
+      "from": ["F-06", "F-07"]
+    },
+    {
+      "id": "adj-before-autre-meme-num",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "autre、表「同一个」的 même 以及基数词、序数词放在名词前。",
+      "cue": "autre、même（表「同一个」）、tel 以及基数词、序数词也放在名词前",
+      "examples": [
+        "Mes deux sœurs sont nées le {a:même} jour."
+      ],
+      "drills": [
+        { "s": "Mes deux sœurs sont nées le même jour, à trois ans d'intervalle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "autre / même / 数词前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "autre / même / 数词前置", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "adj-before-cardinal-ordinal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "基数词与序数词连用时，基数词放在序数词之前（les deux premières semaines）。",
+      "cue": "基数词须放在序数词和 autres 之前",
+      "examples": [
+        "Pendant les {a:deux premières} semaines, elle relit les {a:deux autres} dossiers."
+      ],
+      "drills": [
+        { "s": "Pendant les deux premières semaines de son stage, Nadia a surtout observé l'équipe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "基数词与序数词的语序", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "基数词与序数词的语序", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "adj-before-cardinal-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "把序数词放在基数词前面（Les premiers deux jours）是错误的，应写 Les deux premiers jours。",
+      "cue": "法语里基数词在序数词前",
+      "examples": [
+        "Pendant les {a:deux premières} semaines, elle relit les {a:deux autres} dossiers."
+      ],
+      "wrong": [
+        "Les premiers deux jours ont été très calmes."
+      ],
+      "drills": [
+        { "s": "Les premiers deux jours ont été très calmes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "les deux premiers 语序", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "les deux premiers 语序", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "adj-before-fixed-pairs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "un jeune homme、un petit ami、un grand magasin 属于高频固化前置搭配。",
+      "cue": "不少高频词已与名词固化为常见搭配",
+      "examples": [
+        "Mes amis ouvrent une {a:jolie} librairie près d'un {a:grand} magasin."
+      ],
+      "drills": [
+        { "s": "Pour faire ses courses de Noël, elle va dans un grand magasin du boulevard Haussmann." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固化前置形容词搭配", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固化前置形容词搭配", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "adj-before-num-autres",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "基数词与 autres 连用时基数词在 autres 前（les deux autres）。",
+      "cue": "基数词 + 序数词 / autres + 名词",
+      "examples": [
+        "Pendant les {a:deux premières} semaines, elle relit les {a:deux autres} dossiers."
+      ],
+      "drills": [
+        { "s": "J'ai fini ce dossier ; il me reste les deux autres dossiers à relire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "les deux autres 语序", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "les deux autres 语序", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "adj-before-autres-deux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-before-bags",
+      "claim": "把 autres 放在基数词前面（les autres deux romans）是错误的，应写 les deux autres romans。",
+      "cue": "法语基数词放在 autres 前面",
+      "examples": [
+        "Pendant les {a:deux premières} semaines, elle relit les {a:deux autres} dossiers."
+      ],
+      "wrong": [
+        "J'ai déjà lu les autres deux romans de cet auteur."
+      ],
+      "drills": [
+        { "s": "J'ai déjà lu les autres deux romans de cet auteur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "避免 les autres deux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "避免 les autres deux", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "adj-two-around-wrap",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-two-around",
+      "claim": "一个前置短词和一个后置客观词同饰一名词时，一前一后夹住名词（une jolie robe rouge）。",
+      "cue": "就一前一后夹住名词",
+      "examples": [
+        "Elle porte une {a:jolie} robe {a:rouge} et une {a:belle} montre {a:suisse}."
+      ],
+      "drills": [
+        { "s": "Pour son anniversaire, ses parents lui ont offert une belle montre suisse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双形容词一前一后排布", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双形容词一前一后排布", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "adj-two-around-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-two-around",
+      "claim": "把颜色词和前置短词一并堆在名词前（une rouge jolie robe）是错误的。",
+      "cue": "BAGS 类的 jolie 在前，颜色 rouge 在后，一前一后夹住名词",
+      "examples": [
+        "Elle porte une {a:jolie} robe {a:rouge} et une {a:belle} montre {a:suisse}."
+      ],
+      "wrong": [
+        "Elle porte une rouge jolie robe."
+      ],
+      "drills": [
+        { "s": "Elle porte une rouge jolie robe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双形容词正确排布", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双形容词正确排布", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "adj-two-after-class-eval",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-two-around",
+      "claim": "双后置形容词中，表示客观分类的词紧贴名词，评价词放在外侧（un roman policier passionnant）。",
+      "cue": "表示客观分类的词紧贴名词，表示评价或性质的词放更外侧",
+      "examples": [
+        "Je lis un roman {a:policier} {a:passionnant}."
+      ],
+      "drills": [
+        { "s": "J'ai lu un roman policier passionnant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双后置形容词先分类后评价", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双后置形容词先分类后评价", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "adj-two-after-et",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-two-around",
+      "claim": "性质相近的两个后置形容词并列时用连词 et 连接（un appartement calme et lumineux）。",
+      "cue": "性质相近的同类后置形容词则用 et 连接",
+      "examples": [
+        "Ils achètent une {a:jolie petite} maison, calme et lumineuse, près du canal."
+      ],
+      "drills": [
+        { "s": "Nous cherchons un appartement calme et lumineux près de la rivière." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列同类后置形容词用 et", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "并列同类后置形容词用 et", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "adj-two-before-stack",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-two-around",
+      "claim": "两个高频前置短形容词可直接叠放在名词前（une jolie petite maison）。",
+      "cue": "两个前置高频短词则可直接叠放在名词前",
+      "examples": [
+        "Ils achètent une {a:jolie petite} maison, calme et lumineuse, près du canal."
+      ],
+      "drills": [
+        { "s": "Ils viennent d'acheter une jolie petite maison au bord du lac." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双前置短形容词叠用", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双前置短形容词叠用", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "adj-shift-principle",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "双义形容词需凭上下文决定位置：通常前置偏引申或主观义，后置偏本义或客观义。",
+      "cue": "要凭上下文决定位置，大致倾向是前置偏引申或主观义",
+      "examples": [
+        "Victor Hugo est un {a:grand} écrivain, son cousin est un homme {a:grand}, et ils habitent une {a:grande} maison."
+      ],
+      "drills": [
+        { "s": "Mon cousin mesure un mètre quatre-vingt-quinze : c'est un grand homme qui doit toujours se baisser pour passer les portes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双义形容词位置与语义倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双义形容词位置与语义倾向", "status": "unchecked" }
+      ],
+      "from": ["F-16", "O-04"]
+    },
+    {
+      "id": "adj-shift-grand-person",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "grand 修饰人时前置表「伟大」（un grand homme），后置表「身材高大」（un homme grand）。",
+      "cue": "注意 grand 修饰人时区分引申义",
+      "examples": [
+        "Victor Hugo est un {a:grand} écrivain, son cousin est un homme {a:grand}, et ils habitent une {a:grande} maison."
+      ],
+      "drills": [
+        { "s": "Victor Hugo est un grand écrivain du XIXe siècle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un grand homme / un homme grand", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un grand homme / un homme grand", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "adj-shift-grand-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "表示「文学伟人」却把 grand 后置（un homme grand de la littérature）是错误的，须写 un grand homme。",
+      "cue": "修饰人表「伟大」时要把 grand 放在名词前",
+      "examples": [
+        "Victor Hugo est un {a:grand} écrivain, son cousin est un homme {a:grand}, et ils habitent une {a:grande} maison."
+      ],
+      "wrong": [
+        "Victor Hugo est un homme grand de la littérature française."
+      ],
+      "drills": [
+        { "s": "Victor Hugo est un homme grand de la littérature française." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un grand homme 语序", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un grand homme 语序", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "adj-shift-grand-thing",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "grand 修饰一般无生命事物时仍默认前置表示「大」（une grande maison）。",
+      "cue": "而修饰一般事物时仍默认前置表「大」",
+      "examples": [
+        "Victor Hugo est un {a:grand} écrivain, son cousin est un homme {a:grand}, et ils habitent une {a:grande} maison."
+      ],
+      "drills": [
+        { "s": "Cette famille habite dans une grande maison avec un jardin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "grand 修饰事物前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "grand 修饰事物前置", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "adj-shift-ancien",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "ancien 前置表「以前的」（un ancien élève），后置表「古老的」（une maison ancienne）。",
+      "cue": "ancien（前以前 / 后古老）",
+      "examples": [
+        "C'est un {a:ancien} élève qui restaure une maison {a:ancienne}."
+      ],
+      "drills": [
+        { "s": "C'est mon ancien professeur : j'étais son élève il y a dix ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ancien 前后位置义差", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ancien 前后位置义差", "status": "unchecked" }
+      ],
+      "from": ["F-20", "O-05"]
+    },
+    {
+      "id": "adj-shift-propre",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "propre 前置表「自己的」（ma propre chambre），后置表「干净的」（une chambre propre）。",
+      "cue": "propre（前自己 / 后干净）",
+      "examples": [
+        "J'ai ma {a:propre} chambre, et je veux une chambre {a:propre}."
+      ],
+      "drills": [
+        { "s": "Je l'ai vu de mes propres yeux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "propre 前后位置义差", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "propre 前后位置义差", "status": "unchecked" }
+      ],
+      "from": ["F-20", "A-02"]
+    },
+    {
+      "id": "adj-shift-certain",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "certain 前置表「某一个、一定的」（un certain temps），后置带冠词表「确定的」（un succès certain）。",
+      "cue": "certain（前某一个 / 后带冠词表「确定的」",
+      "examples": [
+        "Après un {a:certain} temps, la pièce a connu un succès {a:certain}."
+      ],
+      "drills": [
+        { "s": "Tous les critiques l'affirment sans le moindre doute : ce film est un succès certain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "certain 前后位置义差", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "certain 前后位置义差", "status": "unchecked" }
+      ],
+      "from": ["F-21", "O-06"]
+    },
+    {
+      "id": "adj-shift-meme",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "même 前置表「同一个」（le même jour），后置表「就在当天 / 本身」（le jour même）。",
+      "cue": "même（前同一：le même jour / 后就在当天",
+      "examples": [
+        "Ils sont arrivés le {a:même} jour, et nous avons signé le contrat le jour {a:même}."
+      ],
+      "drills": [
+        { "s": "Paul et Léa ont passé leur permis le même jour, le 12 mars." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "même 前后位置义差", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "même 前后位置义差", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-01"]
+    },
+    {
+      "id": "adj-shift-pauvre-cher-seul-curieux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-meaning-shift",
+      "claim": "pauvre、cher、seul、curieux 放名词前取主观引申义（可怜、亲爱、唯一、奇怪），放名词后取客观本义。",
+      "cue": "以及 pauvre、cher、seul、curieux",
+      "examples": [
+        "Ce {a:pauvre} homme, mon {a:cher} ami, cherche la {a:seule} solution à cette {a:curieuse} affaire."
+      ],
+      "drills": [
+        { "s": "Le pauvre homme a tout perdu dans l'incendie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pauvre / cher / seul / curieux 位置义差", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pauvre / cher / seul / curieux 位置义差", "status": "unchecked" }
+      ],
+      "from": ["F-20", "F-21"]
+    },
+    {
+      "id": "adj-dernier-date-after",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-dernier-prochain",
+      "claim": "表示相对说话时刻的日历日期（la semaine dernière、l'année prochaine）时，dernier / prochain 放名词后。",
+      "cue": "表示相对说话时刻的日历日期",
+      "examples": [
+        "Nous nous sommes vus la semaine {a:dernière}, et je pars lundi {a:prochain}."
+      ],
+      "drills": [
+        { "s": "Nous nous sommes vus la semaine dernière." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dernier / prochain 表日期后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "dernier / prochain 表日期后置", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "adj-dernier-seq-before",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-dernier-prochain",
+      "claim": "dernier / prochain 以序列为参照表示「最后一个 / 下一个」（le dernier métro、la prochaine station）时放名词前。",
+      "cue": "表示某个序列中的「最后一个 / 下一个」时则放在名词前",
+      "examples": [
+        "Dépêche-toi, c'est le {a:dernier} métro ! Descendez à la {a:prochaine} station."
+      ],
+      "drills": [
+        { "s": "Dépêche-toi, c'est le dernier métro !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dernier / prochain 表序列前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "dernier / prochain 表序列前置", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-03"]
+    },
+    {
+      "id": "adj-dernier-date-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-dernier-prochain",
+      "claim": "说「上周」时把 dernière 前置写作 la dernière semaine 是错误的，须写 la semaine dernière。",
+      "cue": "相对说话时刻的日期须放名词后",
+      "examples": [
+        "Nous nous sommes vus la semaine {a:dernière}, et je pars lundi {a:prochain}."
+      ],
+      "wrong": [
+        "Je l'ai vu la dernière semaine au marché."
+      ],
+      "drills": [
+        { "s": "Je l'ai vu la dernière semaine au marché." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la semaine dernière 语序", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la semaine dernière 语序", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "adj-dernier-fois-before",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-dernier-prochain",
+      "claim": "la dernière fois、la prochaine fois 中形容词通常前置（la fois prochaine 亦见）。",
+      "cue": "搭配 fois 时通常放在名词前",
+      "examples": [
+        "La {a:dernière} fois, nous avons pris le train, mais nous viendrons en voiture la {a:prochaine} fois."
+      ],
+      "drills": [
+        { "s": "J'espère que nous nous reverrons la prochaine fois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "la dernière / prochaine fois 前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "la dernière / prochaine fois 前置", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "adj-dernier-num-before",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-dernier-prochain",
+      "claim": "带复数指示词或基数词表近期时段（ces dernières années、les trois derniers mois）时 dernier 前置。",
+      "cue": "带复数指示词或基数词的时段",
+      "examples": [
+        "Il a beaucoup plu ces {a:dernières} années, surtout pendant les trois {a:derniers} mois."
+      ],
+      "drills": [
+        { "s": "Il a beaucoup plu pendant les trois derniers mois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ces dernières années / les trois derniers mois", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ces dernières années / les trois derniers mois", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "adj-before-elision-rule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-elision",
+      "claim": "前置的 beau、nouveau、vieux 在元音或哑音 h 开头的阳性单数名词前改写为 bel、nouvel、vieil。",
+      "cue": "放在以元音或哑音 h 开头的阳性单数名词前时，必须改写为",
+      "examples": [
+        "Ils habitent dans un {a:bel} appartement près d'un {a:nouvel} hôpital."
+      ],
+      "drills": [
+        { "s": "Ils habitent dans un bel appartement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置形容词 bel / nouvel / vieil", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置形容词 bel / nouvel / vieil", "status": "unchecked" }
+      ],
+      "from": ["F-27"],
+      "cross": {
+        "topic": "bel-nouvel-vieil",
+        "owner": { "point": "adj-agree", "rule": "adj-bel-nouvel-vieil" },
+        "peers": [{ "point": "adj-place", "rule": "adj-before-elision" }]
+      }
+    },
+    {
+      "id": "adj-before-elision-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-before-elision",
+      "claim": "在元音开头的阳性单数名词前写 un beau appartement 是错误的，须写 un bel appartement。",
+      "cue": "元音开头的阳性单数名词前，beau 要改写为 bel",
+      "examples": [
+        "Ils habitent dans un {a:bel} appartement près d'un {a:nouvel} hôpital."
+      ],
+      "wrong": [
+        "Ils ont acheté un beau appartement."
+      ],
+      "drills": [
+        { "s": "Ils ont acheté un beau appartement dans le centre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un bel appartement", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un bel appartement", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "adj-before-des-formal",
+      "kind": "register",
+      "strength": "must",
+      "rule": "adj-before-des-to-de",
+      "claim": "正式书面语中，前置复数形容词前的不定复数 des 改用 de / d'（de beaux villages）。",
+      "cue": "正式书面语中，复数形容词放在名词前时",
+      "examples": [
+        "Ce guide présente {p:de} beaux villages, et nous étudions {p:d'}autres solutions."
+      ],
+      "drills": [
+        { "s": "Ce guide touristique présente de beaux villages perchés au sommet des collines." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "正式书面语前置复数形容词前 des → de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "正式书面语前置复数形容词前 des → de", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "adj-before-des-dautres",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-before-des-to-de",
+      "claim": "d'autres + 复数名词表示「另一些」，无论书面还是口语均用 d'。",
+      "cue": "其中表示「另一些」的 d'autres 无论书面还是口语均用 d'",
+      "examples": [
+        "Ce guide présente {p:de} beaux villages, et nous étudions {p:d'}autres solutions."
+      ],
+      "drills": [
+        { "s": "Après cette première réunion, nous avons envisagé d'autres solutions plus réalistes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'autres + 复数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "d'autres + 复数名词", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "adj-before-des-oral",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-before-des-to-de",
+      "claim": "日常口语里前置复数形容词前保留 des 也常见，读到能认即可。",
+      "cue": "日常口语里 des + 前置复数形容词也常见",
+      "examples": [
+        "À l'oral, on dit souvent qu'on a passé {a:des} bonnes vacances."
+      ],
+      "drills": [
+        { "s": "Dans une discussion familière : « On a passé des bonnes vacances à la montagne. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语保留 des + 前置复数形容词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语保留 des + 前置复数形容词", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "adj-before-des-fixed-compounds",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adj-before-des-to-de",
+      "claim": "固化复合名词（des petits pois、des jeunes gens）及来自 de + les 的 des 保留 des，不改写为 de。",
+      "cue": "已固化成复合名词（des jeunes gens、des petits pois",
+      "examples": [
+        "Ce professeur donne {p:de} bons conseils à {a:des} jeunes gens et cuisine {a:des} petits pois."
+      ],
+      "drills": [
+        { "s": "À la cantine, les enfants ont mangé des petits pois avec du riz." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固化复合名词保留 des", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固化复合名词保留 des", "status": "unchecked" }
+      ],
+      "from": ["F-31"],
+      "cross": {
+        "topic": "des-kept-fixed-compounds",
+        "owner": { "point": "articles-nuances", "rule": "art-adj-plural-de" },
+        "peers": [{ "point": "adj-place", "rule": "adj-before-des-to-de" }]
+      }
+    },
+    {
+      "id": "adj-subj-front-emphasis",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adj-subjective-front",
+      "claim": "表达强烈赞叹或主观评价时，推荐将 excellent、magnifique 等评价形容词前置加强语气更自然（后置也成立）。",
+      "cue": "推荐提到名词前使用更自然",
+      "examples": [
+        "C'est une {a:excellente} nouvelle et un {a:magnifique} spectacle."
+      ],
+      "drills": [
+        { "s": "C'est vraiment une excellente nouvelle pour l'ensemble des chercheurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "主观评价形容词前置加强语气", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "主观评价形容词前置加强语气", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "adj-subj-obj-stays-after",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-subjective-front",
+      "claim": "即便句中有前置主观评价词，客观分类或地域词仍留在名词后（un délicieux fromage normand）。",
+      "cue": "客观分类词或地域词仍留在名词后",
+      "examples": [
+        "Nous goûtons un {a:délicieux} fromage {a:normand} chez un producteur local."
+      ],
+      "drills": [
+        { "s": "Nous avons goûté un délicieux fromage normand chez un producteur local." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "客观分类词固定后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "客观分类词固定后置", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "adj-subj-report-style",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adj-subjective-front",
+      "claim": "新闻和报告语体中 une forte hausse、de graves conséquences 等评价词常前置更自然（后置亦可）。",
+      "cue": "在新闻和报告语体中，une forte hausse",
+      "examples": [
+        "Le rapport signale une {a:forte} hausse des prix et de {a:graves} conséquences pour les ménages."
+      ],
+      "drills": [
+        { "s": "Le rapport annuel signale une forte hausse des températures cet été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "新闻报告语体形容词前置倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "新闻报告语体形容词前置倾向", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "adj-subj-poetic-color",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adj-subjective-front",
+      "claim": "颜色形容词前置（de blanches mains）属于诗文修辞语体，读到能认即可。",
+      "cue": "颜色形容词前置（de blanches mains）属于诗文修辞语体",
+      "examples": [
+        "Dans ce recueil poétique, l'auteur décrit de {a:blanches} mains et de {a:vertes} prairies."
+      ],
+      "drills": [
+        { "s": "Dans ce poème du XIXe siècle, l'auteur évoque de blanches mains dans la neige." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "诗文语体颜色形容词前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "诗文语体颜色形容词前置", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "adj-diff-before-no-art",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-differents-divers",
+      "claim": "différents、divers 放复数名词前不带冠词，意为「若干、各种」。",
+      "cue": "放在复数名词前时充当不定限定词，不加冠词",
+      "examples": [
+        "{a:Différentes} personnes et {a:divers} commerces animent ce quartier."
+      ],
+      "drills": [
+        { "s": "Avant de choisir cet itinéraire, nous avons comparé différentes options sur la carte." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "différents / divers 前置作限定词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "différents / divers 前置作限定词", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "adj-diff-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-differents-divers",
+      "claim": "在前置的 différentes / diverses 前再加 des（Des différentes personnes）是错误的。",
+      "cue": "本身起限定词作用，不再加 des",
+      "examples": [
+        "{a:Différentes} personnes et {a:divers} commerces animent ce quartier."
+      ],
+      "wrong": [
+        "Des différentes personnes m'ont posé la question."
+      ],
+      "drills": [
+        { "s": "Le maire a déjà évoqué ce projet de tramway à des diverses reprises." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "différents 前置不加 des", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "différents 前置不加 des", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "adj-diff-after-distinct",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-differents-divers",
+      "claim": "différents 放名词后且保留冠词，意为「彼此不同的、各异的」（des caractères différents）。",
+      "cue": "放在名词后时仍是普通形容词，名词前保留冠词",
+      "examples": [
+        "Ces jumeaux ont des caractères {a:différents}."
+      ],
+      "drills": [
+        { "s": "Mes deux frères jumeaux se ressemblent beaucoup, mais ils ont des caractères différents." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "différents 后置表各异", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "différents 后置表各异", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "adj-diff-de-nombreux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-differents-divers",
+      "claim": "de nombreux + 复数名词表示「许多」，前置时须带 de。",
+      "cue": "同类表示数量的 nombreux 放在复数名词前须带 de",
+      "examples": [
+        "{p:De} nombreux touristes visitent cette ville où vit une famille {a:nombreuse}."
+      ],
+      "drills": [
+        { "s": "Ce festival gratuit accueille chaque été de nombreux visiteurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de nombreux + 复数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de nombreux + 复数名词", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "adj-diff-famille-nombreuse",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-differents-divers",
+      "claim": "nombreuse 放在单数集合名词后表示「人数多的」（une famille nombreuse）。",
+      "cue": "放在单数集合名词后则表示「人数多的」",
+      "examples": [
+        "{p:De} nombreux touristes visitent cette ville où vit une famille {a:nombreuse}."
+      ],
+      "drills": [
+        { "s": "Paul a quatre frères et sœurs : il vient d'une famille nombreuse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "une famille nombreuse 后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "une famille nombreuse 后置", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "adj-nouveau-vs-neuf",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-nouveau-neuf-nuances",
+      "claim": "nouveau 前置表「新换的、另一个」，neuf 后置表「刚出厂、未用过的全新状态」。",
+      "cue": "nouveau 通常放在名词前，表示「新换的、新来的、另一个」",
+      "examples": [
+        "Il conduit une {a:nouvelle} voiture, mais ce n'est pas une voiture {a:neuve}."
+      ],
+      "drills": [
+        { "s": "Il a acheté une voiture d'occasion : pour lui, c'est sa nouvelle voiture, même si elle n'est pas neuve." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "nouveau 与 neuf 的语义和位置分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "nouveau 与 neuf 的语义和位置分工", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "adj-neuf-front-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-nouveau-neuf-nuances",
+      "claim": "把 neuf 放在名词前（un neuf téléphone）是错误的，应写前置 un nouveau téléphone（或后置 un téléphone neuf）。",
+      "cue": "表「新换的」用前置 nouveau，表「崭新的」用后置 neuf",
+      "examples": [
+        "Nous cherchons un {a:nouvel} appartement dans un immeuble {a:neuf}."
+      ],
+      "wrong": [
+        "Il vient d'acheter un neuf téléphone."
+      ],
+      "drills": [
+        { "s": "Il vient d'acheter un neuf téléphone." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "neuf 不前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "neuf 不前置", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "adj-long-complement-after",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-long-complement-post",
+      "claim": "带介词或不定式补语的形容词须放在名词后（un texte difficile à comprendre）。",
+      "cue": "一旦后面带有介词补语或不定式补语",
+      "examples": [
+        "C'est un texte {a:difficile à comprendre}, mais un plat {a:bon pour la santé}."
+      ],
+      "drills": [
+        { "s": "Le professeur nous a donné un texte difficile à comprendre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带补语形容词后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带补语形容词后置", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "adj-long-complement-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adj-long-complement-post",
+      "claim": "把带补语的形容词短语前置（un difficile à comprendre texte）是错误的。",
+      "cue": "带介词或不定式补语的形容词须放在名词后面",
+      "examples": [
+        "C'est un texte {a:difficile à comprendre}, mais un plat {a:bon pour la santé}."
+      ],
+      "wrong": [
+        "C'est un difficile à comprendre texte."
+      ],
+      "drills": [
+        { "s": "C'est un difficile à comprendre texte." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带补语形容词不能前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带补语形容词不能前置", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "adj-long-short-adv-stays-front",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adj-long-complement-post",
+      "claim": "très、trop 等短副词修饰前置短形容词时仍留在名词前（une très belle ville）。",
+      "cue": "被短副词 très、trop 修饰的常用短词仍留在名词前",
+      "examples": [
+        "Nous visitons une {a:très belle} ville et regardons un film {a:vraiment intéressant}."
+      ],
+      "drills": [
+        { "s": "Nous avons visité une très belle ville au bord du fleuve." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "短副词修饰前置形容词仍前置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "短副词修饰前置形容词仍前置", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "adj-long-adv-post-preferred",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adj-long-complement-post",
+      "claim": "带较长副词修饰形容词时放在名词后更自然（un film vraiment intéressant），前置在强调语境中也偶见。",
+      "cue": "而带较长副词修饰时放在名词后更自然",
+      "examples": [
+        "Nous visitons une {a:très belle} ville et regardons un film {a:vraiment intéressant}."
+      ],
+      "drills": [
+        { "s": "Hier soir, nous avons regardé un film vraiment intéressant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "长副词修饰形容词后置倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "长副词修饰形容词后置倾向", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "adj-long-bon-complement-post",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adj-long-complement-post",
+      "claim": "原本常前置的短形容词 bon 一旦带介词补语，也须移到名词后（un plat bon pour la santé）。",
+      "cue": "即便原本属于常前置的短形容词（如 bon、grand",
+      "examples": [
+        "C'est un texte {a:difficile à comprendre}, mais un plat {a:bon pour la santé}."
+      ],
+      "drills": [
+        { "s": "Cette soupe de légumes est un plat bon pour la santé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "带补语的 bon 后置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带补语的 bon 后置", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "adj-shift-more-jeune",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "adj-meaning-shift-more",
+      "claim": "un jeune homme 指「小伙子」，un homme jeune 强调「年轻的男人」，读到能认即可。",
+      "cue": "un jeune homme 指「小伙子、青年男子」",
+      "examples": [
+        "Un {a:jeune} homme salue un {a:brave} voisin qui mène une vie {a:simple}."
+      ],
+      "drills": [
+        { "s": "Dans la salle d'attente, un jeune homme discute avec un homme jeune de trente ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un jeune homme / un homme jeune", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un jeune homme / un homme jeune", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "adj-shift-more-brave-simple",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-meaning-shift-more",
+      "claim": "brave、simple、sale、vrai 等词放名词前偏引申义、放名词后偏本义，读到能认即可。",
+      "cue": "另一批位置不同导致词义偏移的形容词在阅读中读到能认即可",
+      "examples": [
+        "Un {a:jeune} homme salue un {a:brave} voisin qui mène une vie {a:simple}."
+      ],
+      "drills": [
+        { "s": "C'est un brave homme qui vit d'une façon très simple." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "brave / simple / sale / vrai 位置义差", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "brave / simple / sale / vrai 位置义差", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "adj-shift-more-drole",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-meaning-shift-more",
+      "claim": "une drôle d'histoire 意为「离奇古怪的事」，une histoire drôle 意为「好笑的故事」，读到能认即可。",
+      "cue": "尤其注意 une drôle d'histoire",
+      "examples": [
+        "Quelle {a:drôle d'}histoire ! Ce n'est pourtant pas une histoire {a:drôle}."
+      ],
+      "drills": [
+        { "s": "Quelle drôle d'histoire ! Pourtant ce n'est pas vraiment une histoire drôle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "drôle de + 名词与名词 + drôle", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "drôle de + 名词与名词 + drôle", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "adj-front-liaison-general",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-front-liaison",
+      "claim": "前置形容词与元音或哑音 h 开头名词通常发生联诵（un petit ami、un grand homme、de beaux arbres），读到能认即可。",
+      "cue": "前置形容词紧接以元音或哑音 h 开头的名词时通常会发生联诵",
+      "examples": [
+        "Son {a:petit} ami discute avec un {a:grand} homme dans de {a:beaux} endroits."
+      ],
+      "drills": [
+        { "s": "Au café, elle présente son petit ami à un grand écrivain." },
+        { "s": "Dans « C'est un grand homme », « grand homme » se prononce /ɡʁɑ̃.tɔm/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置形容词与名词间的强制联诵", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置形容词与名词间的强制联诵", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "adj-front-liaison-bon",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "adj-front-liaison",
+      "claim": "前置形容词 bon 在元音开头名词前联诵时常见去鼻音（un bon ami），读到能认即可。",
+      "cue": "鼻元音结尾的 bon 在元音前联诵时常见去鼻化",
+      "examples": [
+        "Paul est un {a:bon} ami qui m'a donné un {a:bon} avis."
+      ],
+      "drills": [
+        { "s": "Paul est un bon ami qui habite près de chez nous." },
+        { "s": "Dans « Paul est un bon ami », « bon ami » se prononce /bɔ.na.mi/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon 联诵去鼻化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bon 联诵去鼻化", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "un restaurant bon 错卡的取舍",
+      "positions": {
+        "fable": "定为 err 并建正误卡",
+        "opus": "不宜作绝对错卡，改用 les autres deux 设卡",
+        "astra": "不设裸词序绝对错"
+      },
+      "ruling": "撤掉 un restaurant bon 正误卡（F-07 并入 F-06），改用 O-02（les autres deux → les deux autres）建卡",
+      "reason": "un restaurant bon et pas cher 等语境中 bon 可后置，不宜把裸词序判为绝对错误；les autres deux 才是确凿的语序错误。",
+      "items": ["adj-before-bags-short", "adj-before-autres-deux-err"],
+      "candidates": ["F-07", "O-02"]
+    },
+    {
+      "id": "D2",
+      "topic": "nombreux 与固化搭配是否单设新规则",
+      "positions": {
+        "fable": "单设 adj-nombreux 与 adj-lexicalized-front 两条新规则",
+        "astra": "精简规则数量，并入已有规则"
+      },
+      "ruling": "按 Astra 方案：nombreux 并入 adj-differents-divers（并改标题），固化搭配并入 adj-before-bags",
+      "reason": "两类考点分别与限定词位置及 BAGS 前置紧密相关，合并后结构更紧凑。",
+      "items": ["adj-diff-de-nombreux", "adj-diff-famille-nombreuse", "adj-before-fixed-pairs"],
+      "candidates": ["F-38", "F-40"]
+    },
+    {
+      "id": "D3",
+      "topic": "前置复数形容词前 des → de 的拆条方式",
+      "positions": {
+        "fable": "拆成 register/must 与口语 recognize",
+        "astra": "定为带条件的 must",
+        "opus": "d'autres 属于条件而非纯语体差异"
+      },
+      "ruling": "同 partitif 与 articles-nuances 裁决：拆成正式书面语（register/must）、d'autres（condition/must）和口语保留 des（register/recognize）",
+      "reason": "全批三点保持一致的语体与条件切分标准。",
+      "items": ["adj-before-des-formal", "adj-before-des-dautres", "adj-before-des-oral"],
+      "candidates": ["F-29", "F-30"]
+    }
+  ]
+}

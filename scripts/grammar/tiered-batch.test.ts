@@ -6150,13 +6150,21 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
     assert.ok(findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.").y.includes("合语法但不地道"));
   }
 
-  // 8. proportion: #25 keeps a=["vivent"] and softens y
+  // 8. proportion: #25 keeps a=["vivent"]. Its y used to be softened to « vit 或 vivent 都可以，复数更常用 »;
+  // the determiner coverage review (Tier 3, round 3) ruled that wrong: with « 60 % des jeunes » both the
+  // percentage and the complement are plural, so « vit » does not hold. The lock now pins the corrected
+  // wording exactly (agreement with the complement) instead of the withdrawn « 都可以 » wording.
   {
     const d25 = findDrill("proportion", "Près de 60 % des jeunes vivent encore chez leurs parents.");
     assert.equal(d25.k, "t");
     assert.deepEqual(d25.a, ["vivent"]);
     assert.doesNotMatch(d25.y, /百分比大于等于 2/);
-    assert.ok(d25.y.includes("vit") && d25.y.includes("更常用"));
+    assert.equal(d25.h, "vivre（现在时）");
+    assert.equal(
+      d25.y,
+      "百分比作主语时动词通常与补语配合：补语 jeunes 为复数，60 % 本身也是复数数值 → 动词用第三人称复数 vivent",
+    );
+    assert.doesNotMatch(d25.y, /都可以|皆可|vit/);
   }
 
   // Exact zero-false-positive phrase scans across drills (h / y / e) of the affected points
@@ -6462,5 +6470,169 @@ test("syntax-2 coverage batch: reviewed pitfall triples kept, new triples append
     ["Il s'est fait volé son sac dans le métro.", "Il {c:s'}est {v:fait voler} son sac dans le métro.", "caus-se-faire-laisser"],
     ["Les chansons que j'ai entendues chanter hier soir étaient magnifiques.", "Les chansons que j'ai {v:entendu} chanter hier soir étaient magnifiques.", "caus-perception-pp"],
     ["Cette nouvelle l'a fait triste.", "Cette nouvelle {c:l'}a {v:rendu} triste.", "caus-rendre-adj"],
+  ]);
+});
+
+test("tense-b1 coverage batch: new pitfall triples appended after the reviewed ones", () => {
+  assert.deepEqual(pointOf("conditionnel").pitfalls!.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Nous prenderions le train de nuit.", "Nous prend{v:rions} le train de nuit.", "cond-regular"],
+    ["J'allerais volontiers avec vous.", "J'{v:irais} volontiers avec vous.", "cond-irreg-stems"],
+    ["J'aimerais de visiter ce musée.", "J'{v:aimerais} visiter ce musée.", "cond-polite-wish"],
+    ["Si il faisait beau, nous irions à la plage.", "{k:S'il} faisait beau, nous irions à la plage.", "si-hypothese"],
+    ["Et si tu viendrais avec nous samedi ?", "{k:Et si} tu {v:venais} avec nous samedi ?", "si-suggest"],
+    ["J'étudirais la médecine si j'avais de meilleures notes.", "J'étudi{v:erais} la médecine si j'avais de meilleures notes.", "cond-stem-ortho"],
+    ["Prends ton manteau au cas où il fera froid.", "Prends ton manteau {k:au cas où} il {v:ferait} froid.", "cond-au-cas-ou"],
+  ]);
+  assert.deepEqual(pointOf("cond-incertain").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Selon la police, le voleur entrerait par la fenêtre hier soir.", "Selon la police, le voleur {v:serait entré} par la fenêtre hier soir.", "incertain-passe"],
+    ["Selon les enquêteurs, les voleurs auraient emportés les bijoux.", "Selon les enquêteurs, les voleurs auraient emport{v:é} les bijoux.", "incertain-etre-agree"],
+    ["D'après les médias, deux otages auraient libérés ce matin.", "D'après les médias, deux otages {v:auraient été} libérés ce matin.", "incertain-passive"],
+  ]);
+  assert.deepEqual(pointOf("subjonctif").pitfalls!.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Il faut que tu finis ton travail.", "Il faut que tu fin{v:isses} ton travail.", "subj-regular"],
+    ["Il faut que j'ai plus de patience.", "Il faut que j'{v:aie} plus de patience.", "subj-etre-avoir"],
+    ["Je doute qu'il aie raison.", "Je doute qu'il {v:ait} raison.", "subj-etre-avoir"],
+    ["Il faut que nous aillions à la mairie.", "Il faut que nous {v:allions} à la mairie.", "subj-core-irreg"],
+    ["Je veux que tu viens.", "Je veux que tu {v:viennes}.", "subj-triggers-verbs"],
+    ["Il faut tu sois à l'heure demain.", "Il faut {k:que} tu sois à l'heure demain.", "subj-triggers-verbs"],
+    ["Je suis content que tu es là.", "Je suis content que tu {v:sois} là.", "subj-triggers-emotion"],
+    ["Il faut que nous prennions une décision.", "Il faut que nous {v:prenions} une décision.", "subj-two-stems"],
+    ["Il faut que nous étudions ce dossier ensemble.", "Il faut que nous étud{v:iions} ce dossier ensemble.", "subj-ier-yer"],
+    ["Bien qu'il est malade, il travaille.", "{k:Bien qu'}il {v:soit} malade, il travaille.", "subj-conjs"],
+    ["Je voulais qu'il venait avec nous.", "Je voulais qu'il {v:vienne} avec nous.", "subj-main-past"],
+    ["Je doute qu'il viendra demain.", "Je doute qu'il {v:vienne} demain.", "subj-main-past"],
+  ]);
+  assert.deepEqual(pointOf("plus-que-parfait").pitfalls!.slice(3).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Quand tu as appelé, j'avais déjà sorti.", "Quand tu as appelé, j'{v:étais} déjà sorti.", "pqp-etre-pronom"],
+    ["Marie était déjà parti quand nous sommes arrivés.", "Marie était déjà part{a:ie} quand nous sommes arrivés.", "pqp-etre-pronom"],
+    ["Si tu m'as prévenu hier, je serais venu t'aider.", "{k:Si} tu m'{v:avais} prévenu hier, je serais venu t'aider.", "si-pqp"],
+    ["Elle m'a dit qu'elle a perdu ses clés la veille.", "Elle m'a dit qu'elle {v:avait} perdu ses clés la veille.", "pqp-indirect"],
+    ["Les filles avaient mangées avant notre arrivée.", "Les filles avaient mang{v:é} avant notre arrivée.", "pqp-avoir-agree"],
+    ["Il a publié les photos qu'il avait pris en Bretagne.", "Il a publié les photos qu'il avait pris{a:es} en Bretagne.", "pqp-avoir-agree"],
+    ["Avant ce voyage, je n'avais vu jamais la mer.", "Avant ce voyage, je n'avais {k:jamais} vu la mer.", "pqp-adverbs"],
+    ["Si seulement j'ai écouté tes conseils !", "{k:Si seulement} j'{v:avais} écouté tes conseils !", "pqp-si-seulement"],
+    ["Il me regardait comme s'il a vu un fantôme.", "Il me regardait {k:comme s'}il {v:avait} vu un fantôme.", "pqp-comme-si"],
+  ]);
+  assert.deepEqual(pointOf("gerondif").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Elles sont rentrées en chantants.", "Elles sont rentrées {k:en} chant{v:ant}.", "ger-formation"],
+    ["Il s'est brûlé en boivant son thé.", "Il s'est brûlé {k:en} {v:buvant} son thé.", "ger-formation"],
+    ["Elle a perdu du poids par faire du sport tous les jours.", "Elle a perdu du poids {k:en} {v:faisant} du sport tous les jours.", "ger-meanings"],
+    ["Elle s'est trompée en commencant l'exercice.", "Elle s'est trompée {k:en} commen{v:çant} l'exercice.", "ger-cer-spell"],
+    ["Je me suis coupé en se rasant.", "Je me suis coupé {k:en} {c:me} rasant.", "ger-pronouns"],
+    ["Elle est sortie sans disant au revoir.", "Elle est sortie {p:sans} {v:dire} au revoir.", "ger-negation"],
+  ]);
+  assert.deepEqual(pointOf("modaux").pitfalls!.slice(3).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Les élèves devent rendre leur copie avant midi.", "Les élèves {v:doivent} rendre leur copie avant midi.", "devoir-obligation-guess"],
+    ["Je dois de partir avant midi.", "Je {v:dois partir} avant midi.", "devoir-obligation-guess"],
+    ["J'aurais dû parti plus tôt.", "J'aurais dû {v:partir} plus tôt.", "devoir-cond-past"],
+    ["Le train vient partir : nous l'avons raté.", "Le train vient {p:de} partir : nous l'avons raté.", "periphrases-stages"],
+    ["Je le dois faire avant ce soir.", "Je dois {c:le} faire avant ce soir.", "periphrases-syntax"],
+    ["Il se peut qu'il vient ce soir.", "{k:Il se peut qu'}il {v:vienne} ce soir.", "il-se-peut-que"],
+    ["Il peut-être malade.", "Il {v:est} peut-être malade.", "il-se-peut-que"],
+    ["Je n'arrive pas de dormir avec ce bruit.", "Je n'arrive pas {p:à} dormir avec ce bruit.", "permission-ability-phrases"],
+    ["Je ne suis pas permis de sortir ce soir.", "Je n'ai pas {k:le droit de} sortir ce soir.", "permission-ability-phrases"],
+  ]);
+});
+
+test("determiner coverage batch: new pitfall triples appended after the reviewed ones", () => {
+  assert.deepEqual(pointOf("accord-pp").pitfalls!.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Mes sœurs sont déjà rentré de voyage.", "Mes sœurs sont déjà rentr{a:ées} de voyage.", "pp-etre-passive"],
+    ["Les lois ont étées votées par l'Assemblée.", "Les lois ont {v:été} vot{a:ées} par l'Assemblée.", "pp-etre-passive"],
+    ["Nous avons visités trois musées ce week-end.", "Nous avons {v:visité} trois musées ce week-end.", "pp-avoir-cod"],
+    ["La lettre que j'ai reçu hier vient de Nantes.", "La lettre {c:que} j'ai reç{a:ue} hier vient de Nantes.", "pp-avoir-cod"],
+    ["Elles se sont téléphonées après le spectacle.", "Elles se sont {v:téléphoné} après le spectacle.", "pp-pronominal-cod-coi"],
+    ["Elles se sont souvenu de notre rendez-vous.", "Elles se sont souven{a:ues} de notre rendez-vous.", "pp-pronominal-essential"],
+    ["La décision qu'il a pris a surpris l'équipe.", "La décision {c:qu'}il a pris{a:e} a surpris l'équipe.", "pp-audible-fem"],
+    ["Les orages qu'il y a eus cette nuit ont inondé la rue.", "Les orages qu'il y a {v:eu} cette nuit ont inondé la rue.", "pp-impersonal-invar"],
+  ]);
+  assert.deepEqual(pointOf("partitif").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Je bois de la eau fraîche.", "Je bois {p:de l'}eau fraîche.", "partitif-forms"],
+    ["Le matin, je bois café.", "Le matin, je bois {p:du} café.", "partitif-forms"],
+    ["Je ne bois pas du lait.", "Je ne bois pas {p:de} lait.", "negation-de"],
+    ["Il n'a pas des frères.", "Il n'a pas {p:de} frères.", "negation-de"],
+    ["J'ai quelques de questions à poser.", "J'ai {a:quelques} questions à poser.", "quantity-de"],
+    ["Je n'aime pas de café.", "Je n'aime pas {a:le} café.", "preference-def"],
+    ["Mon père est un ingénieur.", "Mon père est ingénieur.", "zero-article-fixed"],
+  ]);
+  const contractionPf = pointOf("contraction").pitfalls!;
+  assert.deepEqual(contractionPf.slice(0, 5).map((p) => p.wrong), [
+    "Je parle à les étudiants.",
+    "Je commence au comprendre.",
+    "Je viens du voir à la gare.",
+    "J'hésite aux déranger.",
+    "Je ne bois pas du café.",
+  ]);
+  assert.ok(!contractionPf.some((p) => p.wrong.includes("Clézio")), "contraction should no longer have a Clézio pitfall");
+  assert.deepEqual(contractionPf.slice(5).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Il va au hôpital pour sa visite.", "Il va {p:à} l'hôpital pour sa visite.", "a-contract"],
+    ["Voici le bureau de le directeur.", "Voici le bureau {p:du} directeur.", "de-contract"],
+    ["Le restaurant est en face du hôtel.", "Le restaurant est en face {p:de} l'hôtel.", "de-contract"],
+    ["J'ai trouvé cette rue à l'hasard.", "J'ai trouvé cette rue {p:au} hasard.", "h-aspire-and-adj"],
+    ["Il parle du ancien directeur.", "Il parle {p:de} l'ancien directeur.", "h-aspire-and-adj"],
+    ["Tout le monde a besoin de l'argent pour vivre.", "Tout le monde a besoin {p:d'}argent pour vivre.", "de-absorbs-indef"],
+    ["J'ai très mal à dos depuis hier.", "J'ai très mal {p:au} dos depuis hier.", "contract-fixed-frames"],
+    ["J'ai préparé un gâteau à chocolat.", "J'ai préparé un gâteau {p:au} chocolat.", "a-composition-idiom"],
+    ["Cet automne, nous partons à Japon.", "Cet automne, nous partons {p:au} Japon.", "place-names-contract"],
+  ]);
+  assert.deepEqual(pointOf("articles-nuances").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["La rue est pleine des voitures.", "La rue est pleine {p:de} voitures.", "art-de-bare-vs-def"],
+    ["Je voudrais un billet du train pour Lyon.", "Je voudrais un billet {p:de} train pour Lyon.", "art-noun-de-noun"],
+    ["Liberté est un droit fondamental.", "{a:La} liberté est un droit fondamental.", "art-generic-choice"],
+    ["Elle a répondu avec une patience.", "Elle a répondu {p:avec} patience.", "art-avec-abstract"],
+    ["J'ai mal à ma tête depuis ce matin.", "J'ai mal {p:à la} tête depuis ce matin.", "art-body-and-price"],
+    ["Docteur Martin est arrivé ce matin.", "{a:Le} docteur Martin est arrivé ce matin.", "art-titles-names"],
+    ["Je n'aime ni thé ni café.", "Je n'aime {k:ni} {a:le} thé {k:ni} {a:le} café.", "art-ni-definite-keep"],
+  ]);
+  assert.deepEqual(pointOf("art-gender").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Ma voiture est neuve : il roule très bien.", "Ma voiture est neuve : {c:elle} roule très bien.", "articles-basic"],
+    ["J'ai un chien. Un chien s'appelle Max.", "J'ai un chien. {a:Le} chien s'appelle Max.", "def-vs-indef"],
+    ["Le arbre du jardin est très vieux.", "{a:L'}arbre du jardin est très vieux.", "elision-liaison"],
+    ["Quelle bonheur de te revoir !", "{a:Quel} bonheur de te revoir !", "exc-other-suffixes"],
+    ["J'attends le bus depuis un heure.", "J'attends le bus depuis {a:une} heure.", "hidden-gender-l"],
+    ["La français est une belle langue.", "{a:Le} français est une belle langue.", "gender-by-meaning"],
+    ["J'ai pris un photo devant le musée.", "J'ai pris {a:une} photo devant le musée.", "clipped-word-gender"],
+    ["Sa mère est vendeur dans cette librairie.", "Sa mère est {a:vendeuse} dans cette librairie.", "person-noun-feminine"],
+    ["Paul est un personne très sérieux.", "Paul est {a:une} personne très sérieus{a:e}.", "epicene-fixed-gender"],
+  ]);
+  assert.deepEqual(pointOf("adj-agree").pitfalls!.slice(7).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Ma voisine est très content de son voyage.", "Ma voisine est très content{a:e} de son voyage.", "adj-regular"],
+    ["Elle porte une chemise blance aujourd'hui.", "Elle porte une chemise blan{a:che} aujourd'hui.", "adj-et-c-irreg"],
+    ["Ce rapport évoque des problèmes sociales.", "Ce rapport évoque des problèmes soci{a:aux}.", "adj-plural-al-eau"],
+    ["Ces chaussures coûtent chères.", "Ces chaussures coûtent cher.", "adj-as-adverb"],
+    ["Nous sommes restés ensembles toute la soirée.", "Nous sommes restés ensemble toute la soirée.", "adj-invariable-words"],
+    ["Les spectateurs sont restés debouts jusqu'à la fin.", "Les spectateurs sont restés debout jusqu'à la fin.", "adj-invariable-words"],
+    ["Je trouve ces exercices très difficile.", "Je trouve ces exercices très difficile{a:s}.", "adj-attribut-agree"],
+    ["La mer, c'est belle en été.", "La mer, c'est {a:beau} en été.", "adj-attribut-agree"],
+  ]);
+  assert.deepEqual(pointOf("pluriel").pitfalls!.slice(6).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["J'ai deux frère qui habitent à Lyon.", "J'ai deux frère{a:s} qui habitent à Lyon.", "pl-regular-sxz"],
+    ["Les prixs ont augmenté cette année.", "Les prix ont augmenté cette année.", "pl-regular-sxz"],
+    ["Il s'est fait couper les cheveus.", "Il s'est fait couper les cheveu{a:x}.", "pl-eau-au-eu"],
+    ["Elle a acheté deux journals ce matin.", "Elle a acheté deux journ{a:aux} ce matin.", "pl-al-aux"],
+    ["Il y a des travails dans notre rue.", "Il y a des trav{a:aux} dans notre rue.", "pl-ail-exceptions"],
+    ["Il y a deux troux dans ce pull.", "Il y a deux trou{a:s} dans ce pull.", "pl-ou-seven-x"],
+    ["Il fait du sport chaque jours.", "Il fait du sport chaque jour.", "pl-agreement-chain"],
+    ["C'est une des meilleure solution du rapport.", "C'est une des meilleur{a:es} solution{a:s} du rapport.", "pl-agreement-chain"],
+    ["Elle m'a donné beaucoup de conseil utiles.", "Elle m'a donné beaucoup de conseil{a:s} utiles.", "pl-count-mismatch"],
+    ["Nous partons en vacance demain matin.", "Nous partons en vacance{a:s} demain matin.", "pl-plural-only"],
+    ["Mes grand-parents habitent en Bretagne.", "Mes grand{a:s}-parents habitent en Bretagne.", "pl-compound-core"],
+  ]);
+  assert.deepEqual(pointOf("adj-place").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Nous avons regardé un américain film hier soir.", "Nous avons regardé un film {a:américain} hier soir.", "adj-after-default"],
+    ["Les premiers deux jours ont été très calmes.", "Les {a:deux premiers} jours ont été très calmes.", "adj-before-bags"],
+    ["J'ai déjà lu les autres deux romans de cet auteur.", "J'ai déjà lu les {a:deux autres} romans de cet auteur.", "adj-before-bags"],
+    ["Je l'ai vu la dernière semaine au marché.", "Je l'ai vu la semaine {a:dernière} au marché.", "adj-dernier-prochain"],
+    ["Il vient d'acheter un neuf téléphone.", "Il vient d'acheter un {a:nouveau} téléphone.", "adj-nouveau-neuf-nuances"],
+    ["C'est un difficile à comprendre texte.", "C'est un texte {a:difficile à comprendre}.", "adj-long-complement-post"],
+  ]);
+  assert.deepEqual(pointOf("proportion").pitfalls!.slice(4).map(({ wrong, right, tag }) => [wrong, right, tag]), [
+    ["Dix pour cents des répondants ont refusé de répondre.", "Dix {a:pour cent} des répondants ont refusé de répondre.", "prop-fractions-pct"],
+    ["Environ de trente personnes assistent à la conférence.", "{a:Environ} trente personnes assistent à la conférence.", "prop-approx-words"],
+    ["Plus que cent personnes ont signé cette pétition.", "{a:Plus de} cent personnes ont signé cette pétition.", "prop-approx-words"],
+    ["La plupart des étudiants travaille pendant l'été.", "La plupart des étudiants {v:travaillent} pendant l'été.", "prop-verb-agree"],
+    ["Le nombre de chômeurs augmentent depuis trois mois.", "Le nombre de chômeurs {v:augmente} depuis trois mois.", "prop-verb-agree"],
+    ["La plupart d'eux ont déjà confirmé leur présence.", "La plupart {p:d'entre} eux ont déjà confirmé leur présence.", "prop-plupart-det"],
+    ["Cette réparation coûte deux milles euros.", "Cette réparation coûte {a:deux mille} euros.", "prop-million-vs-mille"],
+    ["La hausse des tarifs est 5 % cette année.", "La hausse des tarifs est {p:de} 5 % cette année.", "prop-value-verbs"],
   ]);
 });

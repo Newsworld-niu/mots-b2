@@ -456,7 +456,7 @@ test("tense-b1 batch: old r/t aliases resolve to rule/pitfall ids and expand the
 test("plus-que-parfait: 细节 drills excluded by default, 课堂补充 t0 alias overlay, and r1+t0 dual-alias fade window", () => {
   const pqp = grammar.points.find((p) => p.id === "plus-que-parfait")!;
   const detailCount = pqp.drills.filter((d) => drillTier(pqp, d) === "detail").length;
-  assert.equal(detailCount, 2, "plus-que-parfait has 2 effective detail drills");
+  assert.equal(detailCount, 10, "plus-que-parfait has 10 effective detail drills");
   assert.equal(countMatchingDrills(pqp, {}, []), pqp.drills.length - detailCount);
   assert.equal(countMatchingDrills(pqp, {}, [], { includeDetail: true }), pqp.drills.length);
   assert.equal(practicableCount(pqp, {}, []), pqp.drills.length - detailCount);
@@ -851,7 +851,7 @@ test("determiner batch (Batch 4): old r/t aliases resolve to rule or pitfall ids
 test("determiner batch runtime: accord-pp 细节 exclusion & named pitfall overlay mapping, proportion dual-alias r3+t2 convergence", () => {
   const app = grammar.points.find((p) => p.id === "accord-pp")!;
   const detailCount = app.drills.filter((d) => drillTier(app, d) === "detail").length;
-  assert.equal(detailCount, 2, "accord-pp has 2 inherited detail drills under pp-measure-literal-fig");
+  assert.equal(detailCount, 17, "accord-pp has 17 detail drills (2 inherited + 15 coverage detail drills)");
   assert.equal(countMatchingDrills(app, {}, []), app.drills.length - detailCount);
   assert.equal(countMatchingDrills(app, {}, [], { includeDetail: true }), app.drills.length);
   for (let seed = 1; seed <= 40; seed++) {

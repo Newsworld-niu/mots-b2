@@ -26,6 +26,21 @@ const REQUIRED_ALL = [
   "pc-imparfait",
   "futur",
   "imperatif",
+  "conditionnel",
+  "cond-incertain",
+  "subjonctif",
+  "plus-que-parfait",
+  "gerondif",
+  "modaux",
+  "art-gender",
+  "contraction",
+  "adj-agree",
+  "partitif",
+  "pluriel",
+  "adj-place",
+  "accord-pp",
+  "proportion",
+  "articles-nuances",
   "mise-en-relief",
   "nominalisation",
   "impersonnel",
@@ -694,6 +709,470 @@ test("tense-a batch: tiers, grouping and titles", () => {
       assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
     }
   }
+});
+
+test("tense-b1 batch: complete contracts, locked nomination pools, a drill for every item", () => {
+  const { drills } = JSON.parse(readFileSync("data/grammar/new-drills/coverage-tense-b1.json", "utf8")) as {
+    drills: Record<string, { k?: string; s?: string; g?: string; x?: unknown[]; r?: unknown[] }[]>;
+  };
+  const pools = {
+    conditionnel: [62, 5, 5],
+    "cond-incertain": [46, 5, 4],
+    subjonctif: [85, 6, 5],
+    "plus-que-parfait": [53, 5, 3],
+    gerondif: [51, 5, 3],
+    modaux: [80, 8, 5],
+  };
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const contract = JSON.parse(readFileSync("data/grammar/coverage/" + id + ".json", "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; drills?: unknown[] }[];
+    };
+    assert.deepEqual(contract.candidates.map(c => c.id).sort(), [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)]);
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    const point = data.points.find(p => p.id === id);
+    assert.ok(point, id);
+    const pointDrills = drills[id];
+    for (const drill of pointDrills) {
+      if (drill.x) assert.ok(drill.x.length >= 2 && drill.x.length <= 3, drill.s);
+      if ((drill.k ?? "c") === "c") {
+        const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(drill.s ?? "");
+        assert.ok(m, `${id}: bad choice drill s: ${drill.s}`);
+        const plainS = m[1] + m[2] + m[3];
+        const b0 = m[1].length;
+        const b1 = b0 + m[2].length;
+        const built = point.drills.find(
+          (d) =>
+            d.k === "c" &&
+            d.s === plainS &&
+            d.b[0] === b0 &&
+            d.b[1] === b1 &&
+            (!drill.g || d.g === drill.g),
+        );
+        assert.ok(built && built.k === "c", `${id}: missing built choice drill: ${plainS}`);
+        for (const opt of built.o.slice(1)) {
+          assert.ok(
+            typeof built.e?.[opt] === "string" && built.e[opt].trim().length > 0,
+            `${id}: missing distractor explanation for « ${opt} » in « ${plainS} »`,
+          );
+        }
+      }
+    }
+    const fixDrills = pointDrills.filter(d => d.k === "f");
+    const okRatio = fixDrills.filter(d => Array.isArray(d.r) && d.r.length === 0).length / fixDrills.length;
+    assert.ok(okRatio >= 0.4, `${id}: empty-r fix ratio ${okRatio.toFixed(3)} < 0.4`);
+    for (const item of contract.items)
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, id + "/" + item.id);
+  }
+});
+
+test("tense-b1 batch: tiers, grouping and titles", () => {
+  const tiers = {
+    conditionnel: {
+      core: [
+        "cond-regular",
+        "cond-irreg-stems",
+        "cond-polite-wish",
+        "si-hypothese",
+      ],
+      advanced: [
+        "cond-stem-ortho",
+        "cond-advice-expect",
+        "cond-bien",
+        "cond-without-si",
+        "cond-au-cas-ou",
+        "cond-vs-futur",
+        "si-suggest",
+        "cond-future-in-past",
+      ],
+      detail: [
+        "cond-on-dirait",
+        "cond-reading-uses",
+      ],
+    },
+    "cond-incertain": {
+      core: [
+        "incertain-pres",
+        "incertain-passe",
+        "incertain-vs-ind",
+      ],
+      advanced: [
+        "incertain-etre-agree",
+        "incertain-passive",
+        "incertain-serait-pp",
+        "incertain-il-parait",
+        "incertain-vs-other-cond",
+      ],
+      detail: [
+        "incertain-sources",
+        "incertain-hedging",
+        "incertain-questions-titles",
+      ],
+    },
+    subjonctif: {
+      core: [
+        "subj-regular",
+        "subj-etre-avoir",
+        "subj-core-irreg",
+        "subj-triggers-verbs",
+        "subj-triggers-emotion",
+        "subj-same-subject",
+      ],
+      advanced: [
+        "subj-two-stems",
+        "subj-ier-yer",
+        "subj-impersonal-irreg",
+        "subj-triggers-doubt",
+        "subj-conjs",
+        "subj-vs-esperer-penser",
+        "subj-apres-que",
+        "subj-main-past",
+      ],
+      detail: [
+        "subj-b2-conjs",
+        "subj-relative-superlative",
+        "subj-independent",
+      ],
+    },
+    "plus-que-parfait": {
+      core: [
+        "pqp-formation",
+        "pqp-before-past",
+        "pqp-etre-pronom",
+        "si-pqp",
+      ],
+      advanced: [
+        "pqp-indirect",
+        "pqp-avoir-agree",
+        "pqp-adverbs",
+        "pqp-mixed-regret",
+        "pqp-si-seulement",
+        "pqp-comme-si",
+      ],
+      detail: [
+        "pqp-habit-before",
+        "pqp-polite",
+        "pqp-vs-passe-ant",
+      ],
+    },
+    gerondif: {
+      core: [
+        "ger-formation",
+        "ger-irreg-three",
+        "ger-meanings",
+        "ger-same-subject",
+      ],
+      advanced: [
+        "ger-tout-en",
+        "ger-cer-spell",
+        "ger-pronouns",
+        "ger-negation",
+        "ger-vs-ppres",
+      ],
+      detail: [
+        "ger-compound-form",
+        "ger-idioms",
+        "ger-absolute-clause",
+      ],
+    },
+    modaux: {
+      core: [
+        "devoir-obligation-guess",
+        "devoir-cond-past",
+        "pouvoir-vs-savoir",
+        "prohibition-vs-unnecessary",
+        "periphrases-stages",
+      ],
+      advanced: [
+        "devoir-pc-ambiguous",
+        "devoir-imparfait",
+        "pouvoir-cond",
+        "pouvoir-pc-imparfait",
+        "il-se-peut-que",
+        "puis-je-detail",
+        "permission-ability-phrases",
+        "periphrases-syntax",
+        "venir-de-no-time",
+        "en-train-de-no-state",
+        "periphrases-more",
+      ],
+      detail: [
+        "devoir-du-ortho",
+        "faillir-tenses",
+      ],
+    },
+  };
+  for (const [id, expected] of Object.entries(tiers)) {
+    const point = data.points.find(p => p.id === id)!;
+    for (const [tier, rules] of Object.entries(expected)) {
+      assert.deepEqual(point.rules.filter(r => r.tier === tier).map(r => r.id), rules, id + "/" + tier);
+    }
+    const groups = point.rules.map(r => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, id);
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+      for (const [fr] of rule.ex) assert.ok(!/[\p{Script=Han}↔（）]/u.test(fr), id + "/" + rule.id + ": " + fr);
+    }
+  }
+});
+
+test("determiner batch: complete contracts, locked nomination pools, a drill for every item, every distractor explained", () => {
+  const pools: Record<string, readonly [number, number, number]> = {
+    "accord-pp": [56, 4, 6],
+    partitif: [58, 4, 7],
+    contraction: [45, 4, 8],
+    "articles-nuances": [70, 4, 9],
+    "art-gender": [54, 4, 9],
+    "adj-agree": [62, 4, 8],
+    pluriel: [60, 4, 7],
+    "adj-place": [51, 4, 6],
+    proportion: [59, 4, 6],
+  };
+  const files = readCoverageDir("data/grammar/coverage");
+  const allProblems = checkCoverage(data, files);
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  for (const [id, [f, a, o]] of Object.entries(pools)) {
+    const filePrefix = `data/grammar/coverage/${id}.json`;
+    const ptProblems = allProblems.filter((msg) => msg.startsWith(filePrefix));
+    assert.deepEqual(ptProblems, [], id);
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED missing ${id}`);
+    const contract = JSON.parse(readFileSync(filePrefix, "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; drills?: unknown[] }[];
+    };
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      id,
+    );
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, id + "/" + item.id);
+    }
+  }
+
+  function validateSourceChoices(
+    drillMap: Record<string, Record<string, unknown>[]>,
+  ): { count: number; problems: string[] } {
+    const problems: string[] = [];
+    let count = 0;
+    for (const [ptId, list] of Object.entries(drillMap)) {
+      for (const drill of list) {
+        if ((drill.k ?? "c") !== "c") continue;
+        count++;
+        const ctx = `${ptId}: ${String(drill.s ?? "")}`;
+        if ("e" in drill) problems.push(`${ctx}: unexpected standalone e field`);
+        const s = typeof drill.s === "string" ? drill.s : "";
+        const brackets = [...s.matchAll(/\[[^\[\]]+\]/g)];
+        if (brackets.length !== 1) problems.push(`${ctx}: expected exactly one [answer] bracket`);
+        if (!Array.isArray(drill.x) || drill.x.length < 2 || drill.x.length > 3) {
+          problems.push(`${ctx}: x must be an array of 2-3 distractors`);
+        } else {
+          for (const entry of drill.x) {
+            if (
+              !Array.isArray(entry) ||
+              entry.length !== 2 ||
+              typeof entry[0] !== "string" ||
+              !entry[0].trim() ||
+              typeof entry[1] !== "string" ||
+              !entry[1].trim()
+            ) {
+              problems.push(`${ctx}: each x entry must be [nonempty form, nonempty why]`);
+            }
+          }
+        }
+      }
+    }
+    return { count, problems };
+  }
+
+  // Canary: ensure bare-string x + standalone e fails validation
+  const canary = validateSourceChoices({
+    canary: [
+      {
+        s: "Il a [pris] le train.",
+        x: ["prise", "prit"],
+        e: { prise: "阴性", prit: "简单过去时" },
+        z: "他乘了火车。",
+        y: "test",
+        g: "pp-audible-fem",
+      },
+    ],
+  });
+  assert.ok(canary.problems.length > 0, "canary check must reject bare-string x + standalone e");
+
+  const { drills: newDrills } = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-determiner.json", "utf8"),
+  ) as { drills: Record<string, Record<string, unknown>[]> };
+  const srcCheck = validateSourceChoices(newDrills);
+  assert.ok(srcCheck.count > 0, "expected choice drills in coverage-determiner.json");
+  assert.deepEqual(srcCheck.problems, []);
+
+  // Artifact regression guard: every choice distractor in all determiner points has nonempty explanation
+  let totalChoice = 0;
+  for (const id of Object.keys(pools)) {
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, `missing point ${id}`);
+    for (const d of point.drills) {
+      if (d.k !== "c") continue;
+      totalChoice++;
+      const answer = d.s.slice(d.b[0], d.b[1]);
+      assert.ok(d.o.includes(answer), `${id}: options missing answer « ${answer} » in « ${d.s} »`);
+      for (const opt of d.o) {
+        if (opt === answer) continue;
+        const why = d.e?.[opt];
+        assert.ok(
+          typeof why === "string" && why.trim().length > 0,
+          `${id}: missing distractor explanation for « ${opt} » in « ${d.s} »`,
+        );
+      }
+    }
+  }
+  assert.ok(totalChoice > 0);
+});
+
+test("determiner batch: tiers, grouping, titles and cross topics", () => {
+  const tiers: Record<string, { core: string[]; advanced: string[]; detail: string[] }> = {
+    "accord-pp": {
+      core: ["pp-etre-passive", "pp-avoir-cod", "pp-coi-no-agree", "pp-pronominal-cod-coi"],
+      advanced: ["pp-en-invar", "pp-fait-inf-invar", "pp-pronominal-essential", "pp-audible-fem", "pp-impersonal-invar"],
+      detail: ["pp-measure-literal-fig", "pp-laisse-perception", "pp-elliptic-prep", "pp-antecedent-edge-cases"],
+    },
+    partitif: {
+      core: ["partitif-forms", "negation-de", "quantity-de", "preference-def", "count-vs-mass"],
+      advanced: ["etre-neg-keep", "faire-jouer-partitif", "zero-article-fixed", "besoin-envie-de", "adj-before-plural-de", "partitif-en"],
+      detail: ["bien-plupart-keep", "avec-abstract-noun", "h-aspire-partitif"],
+    },
+    contraction: {
+      core: ["a-contract", "de-contract", "partitif-vs-contract"],
+      advanced: ["pronoun-no-contract", "h-aspire-and-adj", "negation-de-vs-contract", "de-absorbs-indef", "contract-fixed-frames", "a-composition-idiom", "place-names-contract"],
+      detail: ["surnames-no-contract"],
+    },
+    "articles-nuances": {
+      core: ["art-de-bare-vs-def", "art-noun-de-noun", "art-zero-structures", "art-generic-choice"],
+      advanced: ["art-avec-abstract", "art-neg-keep", "art-besoin-envie-de", "art-adj-plural-de", "art-des-two-origins", "art-body-and-price", "art-weather-and-works", "art-noun-de-inf-definite", "art-titles-names", "art-partitive-modified", "art-body-possessive-adj", "art-ni-definite-keep", "art-sans-modified"],
+      detail: ["art-apposition-pairs-zero"],
+    },
+    "art-gender": {
+      core: ["articles-basic", "def-vs-indef", "elision-liaison", "suffix-tendencies"],
+      advanced: ["h-aspire", "exc-age-fem", "exc-e-masc", "exc-other-suffixes", "homonym-gender", "hidden-gender-l", "gender-by-meaning", "clipped-word-gender", "person-noun-feminine", "epicene-fixed-gender"],
+      detail: ["profession-feminisation", "double-gender-special"],
+    },
+    "adj-agree": {
+      core: ["adj-regular", "adj-mixed-gender", "adj-suffix-families", "adj-bel-nouvel-vieil"],
+      advanced: ["adj-et-c-irreg", "adj-plural-al-eau", "adj-color-invar", "adj-demi-nu", "adj-as-adverb", "adj-invariable-words", "adj-attribut-agree"],
+      detail: ["adj-agree-edge-cases", "adj-fol-mol-literary", "adj-chic-super-invar", "adj-compound-agree"],
+    },
+    pluriel: {
+      core: ["pl-regular-sxz", "pl-article-sound", "pl-eau-au-eu", "pl-al-aux"],
+      advanced: ["pl-fem-adj-regular", "pl-ail-exceptions", "pl-ou-seven-x", "pl-irreg-core", "pl-surnames", "pl-agreement-chain", "pl-count-mismatch", "pl-plural-only", "pl-compound-core"],
+      detail: ["pl-ciel-aieul", "pl-compound-nouns", "pl-loanwords"],
+    },
+    "adj-place": {
+      core: ["adj-after-default", "adj-before-bags", "adj-two-around", "adj-meaning-shift"],
+      advanced: ["adj-dernier-prochain", "adj-before-elision", "adj-before-des-to-de", "adj-subjective-front", "adj-differents-divers", "adj-nouveau-neuf-nuances", "adj-long-complement-post"],
+      detail: ["adj-meaning-shift-more", "adj-front-liaison"],
+    },
+    proportion: {
+      core: ["prop-fractions-pct", "prop-approx-words", "prop-verb-agree", "prop-change-de-a"],
+      advanced: ["prop-plupart-det", "prop-million-vs-mille", "prop-decimals-format", "prop-value-verbs", "prop-multiples", "prop-points-vs-pct"],
+      detail: ["prop-vingt-cent-s"],
+    },
+  };
+  const checkContiguousGroups = (rules: { group?: string }[], ctx: string) => {
+    const groups = rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, ctx);
+  };
+  for (const [id, expected] of Object.entries(tiers)) {
+    const point = data.points.find((p) => p.id === id)!;
+    for (const [tier, ruleIds] of Object.entries(expected)) {
+      const tierRules = point.rules.filter((r) => r.tier === tier);
+      assert.deepEqual(tierRules.map((r) => r.id), ruleIds, id + "/" + tier);
+      checkContiguousGroups(tierRules, id + "/" + tier + " groups");
+    }
+    checkContiguousGroups(point.rules, id + " groups");
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, id + "/" + rule.id);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(rule.ex.length <= 8, id + "/" + rule.id);
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}/u, `${id}/${rule.id} ex has Han: ${fr}`);
+        assert.ok(!fr.includes("↔"), `${id}/${rule.id} ex has ↔: ${fr}`);
+        assert.doesNotMatch(fr, /[（）]/, `${id}/${rule.id} ex has fullwidth parens: ${fr}`);
+      }
+    }
+  }
+
+  const expectedCross: Record<string, [string, ...string[]]> = {
+    "pp-agreement-fronted-cod": ["accord-pp#pp-avoir-cod", "interrogation#int-quel-lequel", "passe-compose#avoir-cod-agree"],
+    "pp-audible-feminine": ["accord-pp#pp-audible-fem", "passe-compose#pp-is-it"],
+    "pp-en-invariable": ["accord-pp#pp-en-invar", "passe-compose#avoir-cod-agree"],
+    "neg-article-de": ["partitif#negation-de", "contraction#negation-de-vs-contract"],
+    "etre-neg-keeps-article": ["partitif#etre-neg-keep", "articles-nuances#art-neg-keep", "contraction#negation-de-vs-contract"],
+    "neg-contrast-keeps-article": ["articles-nuances#art-neg-keep", "partitif#negation-de"],
+    "neg-emphatic-un": ["articles-nuances#art-neg-keep", "partitif#negation-de"],
+    "besoin-envie-de": ["articles-nuances#art-besoin-envie-de", "contraction#de-absorbs-indef", "partitif#besoin-envie-de"],
+    "des-de-before-adjective": ["articles-nuances#art-adj-plural-de", "partitif#adj-before-plural-de"],
+    "des-kept-fixed-compounds": ["articles-nuances#art-adj-plural-de", "adj-place#adj-before-des-to-de"],
+    "du-des-identity": ["contraction#partitif-vs-contract", "articles-nuances#art-des-two-origins"],
+    "zero-article-structures": ["articles-nuances#art-zero-structures", "partitif#zero-article-fixed"],
+    "avec-abstract-noun": ["articles-nuances#art-avec-abstract", "partitif#avec-abstract-noun"],
+    "plupart-de-det": ["proportion#prop-plupart-det", "partitif#bien-plupart-keep"],
+    "bel-nouvel-vieil": ["adj-agree#adj-bel-nouvel-vieil", "adj-place#adj-before-elision"],
+    "al-aux-plural": ["pluriel#pl-al-aux", "adj-agree#adj-plural-al-eau"],
+    "fem-plural-regular": ["pluriel#pl-fem-adj-regular", "adj-agree#adj-plural-al-eau"],
+    "invariable-colour-adjectives": ["adj-agree#adj-color-invar", "pluriel#pl-fem-adj-regular"],
+    "h-aspire-article": ["art-gender#h-aspire", "contraction#h-aspire-and-adj"],
+    "h-aspire-du-de-la": ["contraction#h-aspire-and-adj", "partitif#h-aspire-partitif"],
+    "h-aspire-no-liaison": ["art-gender#h-aspire", "pluriel#pl-article-sound"],
+    "article-marks-number": ["pluriel#pl-article-sound", "art-gender#articles-basic"],
+    "eur-euse-trice-feminine": ["adj-agree#adj-suffix-families", "art-gender#person-noun-feminine"],
+    "fixed-gender-person-nouns": ["art-gender#epicene-fixed-gender", "adj-agree#adj-regular"],
+    "jouer-a-jouer-de": ["partitif#faire-jouer-partitif", "contraction#contract-fixed-frames"],
+    "mal-a-body-part": ["articles-nuances#art-body-and-price", "contraction#contract-fixed-frames"],
+    "en-replaces-partitive": ["y-en#en-de-partitif-place", "partitif#partitif-en"],
+    "cest-masc-sg-adjective": ["cest-ilest#ci-cest-comment", "adj-agree#adj-attribut-agree"],
+    "cod-coi-agreement-bridge": ["accord-pp#pp-coi-no-agree", "pronoms-objet#obj-cod-agree-bridge"],
+    "passive-ete-invariable": ["passif#passif-pc-a-ete", "accord-pp#pp-etre-passive"],
+    "neg-article-de-negation": ["partitif#negation-de", "negation#neg-article-de"],
+    "country-prepositions": ["place-prep#pp-country-masc", "contraction#place-names-contract"],
+    "ni-ni-article": ["restriction#rest-ni-ni-article", "articles-nuances#art-zero-structures"],
+    "ne-que-keeps-article": ["restriction#rest-ne-que-article", "articles-nuances#art-neg-keep"],
+    "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
+    "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
+  };
+  const actualCross: Record<string, [string, ...string[]]> = {};
+  for (const id of Object.keys(tiers)) {
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      items: { cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] } }[];
+    };
+    for (const item of contract.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+      ];
+      if (actualCross[item.cross.topic]) {
+        assert.deepEqual(actualCross[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+      } else {
+        actualCross[item.cross.topic] = sig;
+      }
+    }
+  }
+  assert.deepEqual(actualCross, expectedCross);
 });
 
 test("syntax-2 coverage batch: complete contracts, locked nomination pools, a drill for every item", () => {

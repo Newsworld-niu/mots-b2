@@ -3,7 +3,7 @@
     "art-gender": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "法语每个名词都有阴阳性，冠词、形容词、过去分词和代词都要随之配合。阴阳性大多没有固定道理可循，最好连同不定冠词一起记（{a:une} maison、{a:un} problème）。核心层先掌握基本冠词、定与不定、省音连诵和常见词尾倾向；进阶层攻克嘘音 h、高频词尾例外、同形异义词和 l' 掩盖的阴阳性；细节层补充通性 / 固定性别的人称名词、职业名词阴性化以及少数双性词。",
+      "intro": "法语每个名词都有阴阳性，冠词、形容词、过去分词和代词都要随之配合。阴阳性大多没有固定道理可循，最好连同不定冠词一起记（{a:une} maison、{a:un} problème）。核心层先掌握基本冠词、定与不定、省音连诵和常见词尾倾向；进阶层攻克嘘音 h、高频词尾例外、同形异义词、l' 掩盖的阴阳性、按词义与缩略词判断阴阳性，以及人称名词阴性与通性 / 固定性别名词；细节层补充职业名词阴性化与少数书面双性词。",
       "motto": "名词连 un / une 一起记；l' 藏阴阳，词尾助判断，例外与双义词单独背",
       "decide": [
         "名词是复数吗？ → 复数冠词不区分阴阳性，直接用 des / les；单数 → 下一步",
@@ -40,10 +40,10 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "不定冠词与定冠词的基本形式",
-          "text": "冠词是名词阴阳性最直接的标志：阳性单数用不定冠词 {a:un}、定冠词 {a:le}；阴性单数用 {a:une}、{a:la}；复数不区分阴阳性，不定复数用 des，定冠词复数用 les。背法语名词时，最好连同不定冠词 un / une 一起记，而不要只记光杆名词。",
+          "text": "冠词是名词阴阳性最直接的标志：阳性单数用不定冠词 {a:un}、定冠词 {a:le}；阴性单数用 {a:une}、{a:la}；复数不区分阴阳性，不定复数用 des，定冠词复数用 les。指代前面名词的主语代词 il / elle 也随名词阴阳性变化（Ma voiture est neuve : {c:elle} roule très bien）。口语里多数复数名词尾音不发，单复数全靠冠词元音听辨：{a:le} 读 [lə]，{a:les} 读 [le]（如单复同形的 le prix / les prix）。背法语名词时，最好连同不定冠词 un / une 一起记。",
           "formula": [
-            "阳性单数：{a:un} / {a:le} + 名词；阴性单数：{a:une} / {a:la} + 名词",
-            "复数（不分阴阳）：{a:des} / {a:les} + 复数名词"
+            "阳性单数：{a:un} / {a:le} [lə] + 名词；阴性单数：{a:une} / {a:la} + 名词；复数：{a:des} / {a:les} [le]",
+            "指物主语代词 il / elle 随名词阴阳性配合（la voiture → {c:elle}）"
           ],
           "ex": [
             [
@@ -60,6 +60,16 @@
               "{a:Les} étoiles brillent ce soir.",
               "今晚星星很亮。",
               "复数定冠词不分阴阳，写作 les"
+            ],
+            [
+              "Ma voiture est neuve : {c:elle} roule très bien.",
+              "我的车是新的：它开起来非常顺畅。",
+              "voiture 为阴性名词 → 指物代词须用 elle"
+            ],
+            [
+              "{a:Le} prix augmente cet été, mais {a:les} prix baissent en hiver.",
+              "这个夏天价格上涨，但冬天价格会下降。",
+              "prix 单复同形，靠 le [lə] 与 les [le] 区分单复数"
             ]
           ]
         },
@@ -68,10 +78,10 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "不定冠词与定冠词的分工",
-          "text": "不定冠词 {a:un} / {a:une} / des 引出初次提到的、听话人尚未确定的「某个 / 一些」；定冠词 {a:le} / {a:la} / l' / les 指双方已知的具体对象，或泛指一整类事物（J'aime les chats = 我喜欢猫这一整类动物；详辨见 B2「冠词的细节」）。同一个对象首次出现用 un / une，再次提及就换用 le / la / l'。",
+          "text": "不定冠词 {a:un} / {a:une} / des 引出初次提到的、听话人尚未确定的「某个 / 一些」；定冠词 {a:le} / {a:la} / l' / les 指双方已知的具体对象、自然界独一无二的事物（{a:le} soleil、{a:la} lune），或泛指一整类事物（J'aime les chats = 我喜欢猫这一整类动物；详辨见 B2「冠词的细节」）。同一个对象首次出现用 un / une，再次提及就换用 le / la / l'。",
           "formula": [
             "初次提到 / 未特指 → {a:un} / {a:une} / des",
-            "双方已知的具体对象 / 泛指一整类 → {a:le} / {a:la} / {a:l'} / les"
+            "双方已知 / 独一事物（{a:le} soleil）/ 泛指整类 → {a:le} / {a:la} / {a:l'} / les"
           ],
           "ex": [
             [
@@ -83,6 +93,11 @@
               "J'aime {a:les} chats, mais je n'ai pas de chat.",
               "我喜欢猫，但我没养猫。",
               "喜好动词后的 les 泛指「猫」这一整类"
+            ],
+            [
+              "{a:Le} soleil brille fort, et {a:la} lune apparaît déjà.",
+              "太阳照得很亮，月亮已经出来了。",
+              "双方已知或独一的事物用定冠词"
             ]
           ]
         },
@@ -91,10 +106,10 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "元音与哑音 h 前的省音和连诵",
-          "text": "单数名词以元音（a、e、i、o、u，以及少数发元音的 y；而 le yaourt、le yoga、le yacht 等不省音）或哑音 h（h muet）开头时，定冠词 le、la 省音成 {a:l'}（l'arbre、l'école、l'hôtel），复数 les 与后面的元音或哑音 h 连诵读 [z]：les hôtels [lezotɛl]。不定冠词 un、une 不省音，un 与元音或哑音 h 连诵。",
+          "text": "单数名词以元音（a、e、i、o、u，以及少数发元音的 y；而 {a:le} yaourt、{a:le} yoga、{a:le} yacht 等 y 开头外来词不省音）或哑音 h（h muet）开头时，定冠词 le、la 省音成 {a:l'}（l'arbre、l'école、l'hôtel），注意 l' 后直接接词、不留空格。是否省音看紧跟在冠词后的那个词：比较 {a:l'}ancienne école 与 {a:la} grande école。不定冠词 un、une 不省音；un、les、des 与元音或哑音 h 连诵（连诵读 [z]：les hôtels [lezotɛl]），une 与元音名词自然连读（une amie [y.na.mi]）。",
           "formula": [
-            "元音 / 哑音 h 开头单数：le / la → {a:l'}",
-            "复数：les + 元音 / 哑音 h → 连诵 [z]（les hôtels [lezotɛl]）"
+            "元音 / 哑音 h 开头单数：le / la → {a:l'}（l' 后无空格；看紧邻词：{a:l'}ancienne / {a:la} grande école）",
+            "un / une 不省音；un、les、des 连诵（les hôtels [lezotɛl]）；une amie [y.na.mi]；{a:le} yaourt 不省音"
           ],
           "ex": [
             [
@@ -106,6 +121,16 @@
               "Nous cherchons {a:l'}hôtel ; {a:les} hôtels du centre sont chers.",
               "我们在找那家酒店；市中心的酒店很贵。",
               "hôtel 为哑音 h → 单数省音 l'，复数 les hôtels 连诵 [z]"
+            ],
+            [
+              "Elle rencontre {a:une} amie devant {a:un} arbre, puis achète {a:le} yaourt bio.",
+              "她在树前遇见一位女性朋友，然后买了有机酸奶。",
+              "un / une 不省音并与元音连读；yaourt 不省音"
+            ],
+            [
+              "On répare {a:l'}ancienne école, juste à côté de {a:la} grande école.",
+              "人们正在修缮老校舍，就在那所大校舍旁边。",
+              "省音只看紧邻词的首音：ancienne 省音，grande 不省音"
             ]
           ]
         },
@@ -114,9 +139,9 @@
           "tier": "core",
           "group": "基本冠词与词尾线索",
           "h": "看常见词尾猜阴阳性",
-          "text": "词尾能帮助判断大约八成常用名词的阴阳性：-tion / -sion、-té、-ure、-ette、-ence / -ance、-ie、-ade、-esse、-ée 多数为阴性；-ment、-age、-eau、-isme、-oir（不含 -oire）、-et、-al 以及指事物、概念或仪器的 -phone、-scope 多数为阳性。词尾只是高概率倾向，高频例外见进阶层。",
+          "text": "词尾能帮助判断大约八成常用名词的阴阳性：-tion / -sion / -xion（如 la télévision、la réflexion）、-té、-ure、-ette、-ence / -ance、-ie、-ade、-esse、-ée 以及 -ise（la surprise）多数为阴性；-ment、-age、-eau、-isme（le tourisme，注意与阴性 -ise 区分）、-oir（不含 -oire）、-et、-al 以及指事物、概念或仪器的 -phone、-scope 多数为阳性。词尾只是高概率倾向，高频例外需要单独记（见进阶层）。",
           "formula": [
-            "-tion / -sion / -té / -ure / -ette / -ence / -ance / -ie / -ée → 多为阴性",
+            "-tion / -sion / -xion / -té / -ure / -ette / -ence / -ance / -ie / -ée / -ise → 多为阴性",
             "-ment / -age / -eau / -isme / -oir（不含 -oire）/ -et / -al / -phone / -scope → 多为阳性"
           ],
           "ex": [
@@ -131,9 +156,14 @@
               "-ment、-age、-eau → 阳性倾向"
             ],
             [
-              "{a:Le} téléphone est dans {a:le} couloir, et {a:la} différence reste minime.",
-              "电话在走廊里，而且差别很小。",
-              "-phone、-oir → 阳性；-ence → 阴性"
+              "{a:Le} tourisme dynamise la ville, et {a:la} télévision annonce {a:une} surprise.",
+              "旅游业带动城市活力，电视播报了一个惊喜。",
+              "-isme 阳性，-sion 与 -ise 多为阴性"
+            ],
+            [
+              "{a:Le} téléphone est dans {a:le} couloir, et {a:le} musée reste très calme.",
+              "电话在走廊里，而博物馆依然很安静。",
+              "词尾只是倾向：musée 虽以 -ée 结尾，却属须单记的阳性例外"
             ]
           ]
         },
@@ -142,9 +172,9 @@
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
           "h": "嘘音 h：不省音、不连诵",
-          "text": "法语的 h 本身都不发音，但「嘘音 h」（h aspiré）像辅音一样挡住前面的词：定冠词不省音（le héros、la hausse、le hasard、la honte、le haricot），复数 les 与介词也不连诵（les haricots [le aʁiko]、en haut [ɑ̃ o]）。同一个词族里也可能分属两类：le héros 是嘘音 h，但 l'héroïne 是哑音 h。词典里嘘音 h 的词前常标 * 或 ʼ。",
+          "text": "法语的 h 本身都不发音，但「嘘音 h」（h aspiré）像辅音一样挡住前面的词：定冠词不省音（le héros、la hausse、le hasard、la honte、le haricot），复数 les 与介词也不连诵（les haricots [le aʁiko]、en haut [ɑ̃ o]）。数词 {a:le} onze、{a:le} huit 前同样不省音，延伸序数词如 {a:le} huitième、{a:la} onzième 也阻断省音，这类延伸形式读到能认即可。同一个词族里也可能分属两类：le héros 是嘘音 h，但 l'héroïne 是哑音 h。词典里嘘音 h 的词前常标 * 或 ʼ。",
           "formula": [
-            "嘘音 h：不省音（{a:le} héros、{a:la} hausse、{a:le} hasard）、不连诵（les haricots [le aʁiko]）",
+            "嘘音 h 与数词：不省音（{a:le} héros、{a:le} hasard、{a:le} onze、{a:le} huit）、不连诵（les haricots [le aʁiko]）",
             "同族对比：{a:le} héros（嘘音 h）vs {a:l'}héroïne（哑音 h）"
           ],
           "ex": [
@@ -157,6 +187,11 @@
               "{a:Le} héros du film sauve {a:l'}héroïne sans hésiter.",
               "电影里的男主角毫不犹豫地救出女主角。",
               "héros 为嘘音 h（le），同族词 héroïne 为哑音 h（l'）"
+            ],
+            [
+              "Rendez-vous {a:le} onze mai ou {a:le} huit juin ; nous préparons {a:les} haricots verts pour {a:le} huitième invité.",
+              "约定五月十一日或六月八日；我们正为第八位客人准备四季豆。",
+              "le onze、le huit 与 le huitième 阻断省音；les haricots 不连诵"
             ]
           ]
         },
@@ -165,7 +200,7 @@
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
           "h": "-age 结尾的高频阴性例外",
-          "text": "以 -age 结尾的名词多数为阳性（le voyage、le fromage、le message、le garage），但六个高频常用词是阴性，需要单独背牢：{a:la} plage、{a:la} page、{a:l'}image、la nage、la cage、la rage。",
+          "text": "以 -age 结尾的名词多数为阳性（le voyage、le fromage、le message、le garage），但其中常见的高频阴性例外需要单独背牢，如 {a:la} plage、{a:la} page、{a:l'}image、la nage、la cage、la rage。",
           "formula": [
             "-age 多为阳性；高频阴性例外：{a:la} plage / page / image / nage / cage / rage"
           ],
@@ -186,7 +221,7 @@
           "id": "exc-e-masc",
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
-          "h": "-e / -ée / -ème / -amme / -ence 结尾的阳性例外",
+          "h": "希腊源 -ème 与 -ée / -ence 阳性例外",
           "text": "并非以 -e 结尾就偏向阴性：来自希腊语的 -ème / -amme 名词多为阳性（{a:le} problème、{a:le} système、le thème、le poème、le programme，对比非希腊源的 la crème、la flamme）；-ée 结尾虽多为阴性，但 {a:le} musée、{a:le} lycée、le trophée 是阳性；-ence 结尾中 {a:le} silence 是高频阳性例外；此外 le groupe、le modèle、le rôle 等常用词也是阳性。",
           "formula": [
             "希腊源 -ème / -amme：{a:le} problème、{a:le} système、le thème、le programme",
@@ -209,11 +244,11 @@
           "id": "exc-other-suffixes",
           "tier": "advanced",
           "group": "嘘音 h 与高频词尾例外",
-          "h": "-té / -eau / -eur / -ion / -ment 常见例外",
-          "text": "其余词尾也有几组常考例外：-té 多为阴性，但 l'été (m.)、le côté、le comité、le pâté 是阳性；-eau 多为阳性，但 l'eau (f.)、la peau 是阴性；抽象 -eur 多为阴性（la peur、la couleur、la fleur），但 le bonheur、le malheur、l'honneur (m.)、le cœur 是阳性；-tion / -sion 绝大多数为阴性（少数如 un bastion 除外），而仅以 -ion 结尾的 un avion、un camion、un million、un lion 是阳性；-ment 结尾的高频阴性例外主要是 la jument（母马）。",
+          "h": "-té / -eau / -eur / -ion 常见例外",
+          "text": "其余词尾也有几组常考例外：-té 多为阴性，但 l'été (m.)、le côté、le comité、le pâté 是阳性；-eau 多为阳性，但 l'eau (f.)、la peau 是阴性；抽象 -eur 多为阴性（la peur、la couleur、la fleur），但 le bonheur、le malheur、l'honneur (m.)、le cœur 是阳性；-tion / -sion 多为阴性，而 un avion、un camion、un million、un lion 是阳性，须单独记；-ment 结尾的高频阴性例外主要是 la jument（母马）。",
           "formula": [
             "-té 阳：l'été (m.)、le côté、le comité；-eau 阴：l'eau (f.)、la peau",
-            "-eur 阳：le bonheur、le malheur、le cœur；仅 -ion 阳：un avion、un camion、un million"
+            "-eur 阳：le bonheur、le malheur、le cœur；须单记阳性：un avion、un camion、un million"
           ],
           "ex": [
             [
@@ -233,10 +268,10 @@
           "tier": "advanced",
           "group": "同形异义与隐藏的阴阳性",
           "h": "同形异义词：阴阳性决定词义",
-          "text": "少数名词拼写相同，但阴阳性不同、词义截然不同，冠词一换整句意思随之改变。遇到这类词，要先根据句意判断它指什么，再选对应的阴阳性冠词。",
+          "text": "少数名词拼写相同，但阴阳性不同、词义截然不同，冠词一换整句意思随之改变（如 un livre 书 / une livre 磅、un tour 一圈 / une tour 塔、un poste 职位 / la poste 邮局、le mode 方式 / la mode 时尚、le manche 柄 / la manche 袖子）。遇到这类词，要先根据句意判断它指什么，再选对应的阴阳性冠词。",
           "formula": [
             "{a:un} livre（书）/ {a:une} livre（磅）；{a:un} tour（一圈）/ {a:une} tour（塔）",
-            "{a:un} poste（职位）/ {a:la} poste（邮局）；{a:un} mémoire（论文）/ {a:la} mémoire（记忆）"
+            "{a:un} poste（职位）/ {a:la} poste（邮局）；{a:le} mode（方式）/ {a:la} mode（时尚）；{a:le} manche（柄）/ {a:la} manche（袖子）"
           ],
           "ex": [
             [
@@ -248,6 +283,16 @@
               "{a:La} tour Eiffel ? On en fait {a:le} tour en dix minutes.",
               "埃菲尔铁塔？我们十分钟就能绕一圈。",
               "la tour = 塔，le tour = 一圈"
+            ],
+            [
+              "Elle cherche {a:le} mode d'emploi et retrousse {a:la} manche de sa chemise à {a:la} mode.",
+              "她找说明书，并卷起时髦衬衫的袖子。",
+              "le mode = 方式，la mode = 时尚，la manche = 袖子"
+            ],
+            [
+              "Je vais à {a:la} poste pour envoyer ce colis.",
+              "我去邮局寄这个包裹。",
+              "la poste = 邮局（阴性），le poste = 职位（阳性）"
             ]
           ]
         },
@@ -256,10 +301,10 @@
           "tier": "advanced",
           "group": "同形异义与隐藏的阴阳性",
           "h": "l' 掩盖的阴阳性：靠 un / une、指示词与形容词确认",
-          "text": "名词以元音或哑音 h 开头时，定冠词省音为 l'，单看冠词分不出阴阳性。记忆时要配 {a:un} / {a:une}（un hôtel、une école、un endroit、une horloge）；在句子中，还可以借助指示形容词 {a:cet}（阳性）/ {a:cette}（阴性）和形容词配合来辨认阴阳性。",
+          "text": "名词以元音或哑音 h 开头时，定冠词省音为 l'，单看冠词分不出阴阳性。记忆时要配 {a:un} / {a:une}（un hôtel、une école、une heure、une idée、une année）；在句子中，还可以借助指示形容词 {a:cet}（阳性）/ {a:cette}（阴性）和形容词配合来辨认阴阳性。还要注意主有词 {a:mon} / {a:ton} / {a:son} 遇元音或哑音 h 开头的阴性名词时（mon amie、son école）只是为了避免元音碰撞，不改变名词本身的阴性。",
           "formula": [
-            "记忆：用 {a:un} / {a:une} 记元音与哑音 h 名词（un hôpital、une idée）",
-            "句中线索：{a:cet}（阳）vs {a:cette}（阴）；形容词配合（l'histoire est {a:vraie}）"
+            "记忆：用 {a:un} / {a:une} 记元音与哑音 h 名词（un hôpital、une heure、une idée、une année）",
+            "句中线索：{a:cet}（阳）vs {a:cette}（阴）；{a:mon} amie 仍为阴性（mon 只防元音碰撞）"
           ],
           "ex": [
             [
@@ -271,29 +316,114 @@
               "{a:L'}histoire qu'il raconte est {a:vraie}, et {a:l'}hiver est {a:doux}.",
               "他讲的故事是真的，而且这个冬天很暖和。",
               "une histoire → vraie；un hiver → doux"
+            ],
+            [
+              "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée.",
+              "我的女性朋友一小时后带着一个好主意到。",
+              "mon amie 仍为阴性；l'heure、l'idée 均为阴性"
+            ],
+            [
+              "{a:L'}hôpital du quartier est {a:un} hôpital public, et {a:l'}école voisine est {a:une} école réputée.",
+              "街区的医院是一所公立医院，隔壁的学校是一所知名学校。",
+              "l'hôpital → un hôpital（阳性）；l'école → une école（阴性），记词时配 un / une"
+            ]
+          ]
+        },
+        {
+          "id": "gender-by-meaning",
+          "tier": "advanced",
+          "group": "按词义与来源判断阴阳性",
+          "h": "按词义类别判断阴阳性（星期、语言、颜色、国名）",
+          "text": "有几大语义类别可直接判定阴阳性：星期、月份、季节、语言名和用作名词的颜色词都是阳性（le lundi、le printemps、{a:le} français、{a:le} bleu）。国名以 -e 结尾多为阴性（la France、l'Espagne），少数常见例外如 {a:le} Mexique、le Cambodge、le Mozambique、le Zimbabwe 为阳性；表「在 / 去」时，带冠词的阴性国名一般用 en（en France），带冠词且以辅音开头的阳性单数国名用 au（au Japon），以元音开头的阳性单数国名用 en（en Iran）。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。此外，英语等外来词（le week-end、le parking）以及动词或形容词名词化的词（le dîner、le vrai）多为阳性，这类规律读到能认即可。",
+          "formula": [
+            "星期 / 月份 / 季节 / 语言 / 颜色名词 → 阳性（{a:le} lundi、{a:le} français、{a:le} bleu）",
+            "国名：-e 结尾多阴性，{a:le} Mexique 等例外；带冠词的阴性国名一般用 en（{a:la} France → en France）；带冠词且以辅音开头的阳性单数国名 → au Japon"
+          ],
+          "ex": [
+            [
+              "{a:Le} français est sa langue préférée, et {a:le} bleu reste sa couleur favorite.",
+              "法语是他最喜欢的语言，蓝色一直是他最喜欢的颜色。",
+              "语言名与颜色名词均为阳性"
+            ],
+            [
+              "Elle visite {a:la} France en mai, puis part vivre {p:au} Japon ou {p:au} Mexique.",
+              "她五月游览法国，然后去日本或墨西哥生活。",
+              "国名 -e 结尾多阴性，le Mexique 为阳性例外；表地点一般还要看国名的性、数和首音，如 en France、au Japon"
+            ],
+            [
+              "{a:Le} week-end dernier, le dîner au bord de la mer était délicieux.",
+              "上周末海边的那顿晚餐非常美味。",
+              "外来词 le week-end 与名词化的 le dîner 多为阳性，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "clipped-word-gender",
+          "tier": "advanced",
+          "group": "按词义与来源判断阴阳性",
+          "h": "缩略词与字母缩写随原词的阴阳性",
+          "text": "口语高频缩略词保留原完整词的阴阳性，不受截断后新词尾的影响：{a:la} photo（← la photographie）、{a:la} moto（← la motocyclette）、{a:la} télé（← la télévision）、la fac（← la faculté）、la météo（← la météorologie）都是阴性，而 le ciné（← le cinéma）、le métro（← le métropolitain）是阳性。首字母缩略词（sigle）的冠词通常跟随全称中心词的阴阳性（{a:la} SNCF ← Société、{a:le} CNRS ← Centre），读到能认即可。",
+          "formula": [
+            "缩略词沿用原词阴阳性：{a:la} photo / moto / télé / fac（阴性）；{a:le} métro / ciné（阳性）",
+            "字母缩写随全称中心词：{a:la} SNCF（Société，阴）、{a:le} CNRS（Centre，阳）"
+          ],
+          "ex": [
+            [
+              "Elle regarde {a:la} télé après avoir garé {a:sa} moto et imprimé {a:une} photo.",
+              "她停好摩托车并打印了一张照片后，在看电视。",
+              "télé、moto、photo 均随原词保留阴性"
+            ],
+            [
+              "{a:La} SNCF et {a:le} CNRS financent ensemble ce laboratoire.",
+              "法国国铁与法国国家科研中心共同资助这家实验室。",
+              "字母缩写随全称中心词定阴阳性，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "person-noun-feminine",
+          "tier": "advanced",
+          "group": "人称、职业与特殊双性词",
+          "h": "人称名词的阴性构成（-euse、-trice、-ère）",
+          "text": "有男女对应形式的人称名词常按词尾构成阴性：-er → -ère（un boulanger → {a:une} boulangère）、-eur → -euse（un vendeur → {a:une} vendeuse）。以 -teur 结尾的词分为两种倾向：能由同根动词词干直接加 -eur 得到的词多作 -teuse（un chanteur → {a:une} chanteuse、un acheteur → une acheteuse），其余 -teur 名词多作 -trice（un acteur → {a:une} actrice、un directeur → une directrice）；少数词如 une inspectrice、une éditrice 须单独记。还有一批高频不规则成对词需直接成对记忆（un homme / {a:une} femme、un roi / {a:une} reine、un garçon / une fille）。",
+          "formula": [
+            "-er → -ère（boulanger / boulangère）；-eur → -euse（vendeur / vendeuse）",
+            "-teur：有同根动词多 -teuse（chanteuse），其余多 -trice（actrice）；不规则成对（roi / reine）"
+          ],
+          "ex": [
+            [
+              "{a:La} boulangère et {a:la} vendeuse discutent avec {a:une} chanteuse et {a:une} actrice.",
+              "女面包师和女售货员正在与一位女歌手和一位女演员聊天。",
+              "-er → -ère、-eur → -euse；-teur 按有无同根动词分 -teuse / -trice"
+            ],
+            [
+              "Dans ce récit, le roi salue {a:la} reine, et cet homme remercie {a:une} femme courageuse.",
+              "在这个故事里，国王向王后致意，这位男子感谢了一位勇敢的女性。",
+              "roi / reine、homme / femme 为不规则成对词"
             ]
           ]
         },
         {
           "id": "epicene-fixed-gender",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "人称、职业与特殊双性词",
           "h": "通性名词与固定性别的人称名词",
-          "text": "许多以 -e 结尾的人称名词男女同形（通性名词，如 un / une collègue、un / une journaliste、un / une francophone），靠冠词和形容词区分性别。另一批人称名词的语法性别固定，不随所指对象的自然性别变化：une personne、une victime、une vedette 指男性时语法上仍为阴性；un témoin、un bébé 指女性时语法上仍为阳性。",
+          "text": "许多以 -e 结尾的人称名词男女同形（通性名词，如 un / une élève、un / une collègue、un / une journaliste），靠冠词和形容词区分性别。另一批人称名词的语法性别固定，不随所指对象的自然性别变化。une personne、une victime、une vedette 指男性时语法上仍为阴性，un bébé 指女婴时仍为阳性。指女性证人时，传统上用 un témoin，当代也可见 une témoin。形容词随之配合，写 un témoin essentiel 或 une témoin essentielle。",
           "formula": [
-            "通性名词：un / une collègue、un / une journaliste（随所指性别选冠词）",
-            "固定性别：une personne / victime（恒阴性）；un témoin / bébé（恒阳性）"
+            "通性名词：un / une élève、un / une collègue（随所指性别选冠词）",
+            "固定性别：une personne / victime（恒阴性），un bébé（恒阳性）",
+            "女性证人：传统用 un témoin，当代也可见 une témoin"
           ],
           "ex": [
             [
-              "Paul est {a:une} personne très fiable et {a:un} témoin précieux.",
-              "保罗是个非常可靠的人，也是一位宝贵的目击者。",
-              "personne 语法上固定阴性，témoin 固定阳性"
+              "Paul est {a:une} personne très sérieuse et Claire est {a:un} témoin précieux.",
+              "保罗是个非常认真可靠的人，克莱尔是一位宝贵的目击者。",
+              "personne 固定用阴性，故用 sérieuse。这里沿用传统阳性 un témoin，故用 précieux；当代也可见 une témoin précieuse。"
             ],
             [
-              "Claire est {a:une} collègue brillante, et Marc est {a:un} collègue attentif.",
-              "克莱尔是一位出色的同事，马克是一位细心的同事。",
-              "collègue 为通性名词，随所指对象改变冠词与形容词"
+              "Claire est {a:une} élève brillante, et Marc est {a:un} collègue attentif.",
+              "克莱尔是一位出色的学生，马克是一位细心的同事。",
+              "élève、collègue 为通性名词，随所指对象改变冠词与形容词"
             ]
           ]
         },
@@ -302,21 +432,21 @@
           "tier": "detail",
           "group": "人称、职业与特殊双性词",
           "h": "职业名词的阴性化形式",
-          "text": "职业与头衔名词的阴性多按常规构词规则变化：-e 结尾同形（un / une journaliste、un / une ministre）、-er → -ère（un boulanger / une boulangère）、-eur → -euse（un vendeur / une vendeuse）、-teur → -trice（un acteur / une actrice、un directeur / une directrice）。当代法语广泛使用 une professeure、une ingénieure、une autrice、une médecin、la ministre 等阴性形式。",
+          "text": "当代法语中，以往偏阳性的头衔与职业名词广泛使用阴性形式：如 {a:une} professeure、{a:une} ingénieure、{a:une} autrice、une médecin、la ministre。在公文与新闻中，Madame {a:la} ministre 与传统的 Madame {a:le} ministre 两种写法并存，这类变体读到能认即可。",
           "formula": [
-            "-e 同形；-er → -ère；-eur → -euse；-teur → -trice",
-            "当代常用阴性：une professeure、une ingénieure、une autrice、une médecin、la ministre"
+            "当代阴性职业名：{a:une} professeure、{a:une} ingénieure、{a:une} autrice、{a:une} médecin",
+            "头衔并存：Madame {a:la} ministre 与 Madame {a:le} ministre 皆常见，读到能认"
           ],
           "ex": [
             [
-              "Elle est {a:une} directrice compétente et {a:une} ingénieure reconnue.",
-              "她是一位能干的主管，也是一位备受认可的工程师。",
-              "directeur → directrice；ingénieur → ingénieure"
+              "{a:La} professeure présente {a:une} autrice francophone et {a:une} ingénieure reconnue.",
+              "这位女教授介绍一位法语女作家和一位备受认可的女工程师。",
+              "当代法语广泛使用 la professeure、une autrice、une ingénieure"
             ],
             [
-              "{a:La} professeure présente {a:une} autrice francophone.",
-              "这位女教授介绍一位法语女作家。",
-              "当代法语广泛使用 la professeure、une autrice"
+              "Au Parlement, on entend aussi bien Madame {a:la} ministre que Madame {a:le} ministre.",
+              "在议会里，Madame la ministre 和 Madame le ministre 两种称呼都能听到。",
+              "两种头衔形式当代并存，读到能认"
             ]
           ]
         },
@@ -324,22 +454,27 @@
           "id": "double-gender-special",
           "tier": "detail",
           "group": "人称、职业与特殊双性词",
-          "h": "少数书面双性词（amour、délice、orgue、gens）",
-          "text": "极少数名词在单复数或词序不同时呈现特殊性别配合：amour、délice、orgue 单数时为阳性（un grand amour、un pur délice），在文学和正式书面复数中传统多作阴性（de folles amours、les grandes orgues，现代也偶见阳性）；gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词若阴阳不同形（如 vieilles、bonnes）则用阴性复数（de vieilles gens très gentils）。",
+          "h": "少数名词的特殊性别配合（amour、orgue、gens）",
+          "text": "极少数名词在单复数、词序或语体上呈现特殊性别配合，读到能认即可：amour、délice、orgue 单数时为阳性（un grand amour）。复数时，amours 在文学语体中可用阴性（de folles amours），délices 通常用阴性（des délices infinies）。orgues 指同一架大型管风琴时用阴性复数（les grandes orgues），指几架不同的管风琴时用阳性复数（deux orgues anciens）。gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词若阴阳不同形（如 vieilles、bonnes）则用阴性复数（ces vieilles gens gentils）；若紧邻 gens 的形容词本身阴阳同形（如 honnêtes），则其前面的限定词或形容词随之作阳性复数（tous ces honnêtes gens）。此外，{a:un} / {a:une} après-midi 在当代法语中阳阴两性皆可。",
           "formula": [
-            "amour / délice / orgue：单数阳性 → 书面复数传统多作阴性（les grandes orgues）",
-            "gens：前置且阴阳异形的形容词用阴复，后置形容词用阳复（ces {a:vieilles} gens {a:gentils}）"
+            "amour / délice / orgue：单数阳性。复数 amours 文学用法可为阴性，délices 通常为阴性，orgues 指同一架大型管风琴用阴性、指多架用阳性；{a:un} / {a:une} après-midi 两性皆可",
+            "gens：前紧邻异形词用阴复（ces {a:vieilles} gens），同形词前用阳复（{a:tous} ces honnêtes gens）；后置用阳复"
           ],
           "ex": [
             [
               "C'est {a:un} grand amour, loin des folles amours de jeunesse.",
               "这是一份真挚的爱，不同于年少轻狂的恋情。",
-              "amour 单数阳性，文学复数传统用阴性 folles"
+              "amour 单数阳性，文学复数传统用阴性 folles，读到能认"
             ],
             [
-              "Ces {a:vieilles} gens sont très {a:gentils}.",
-              "这些老人非常友善。",
-              "前置 vieilles 为阴性复数，后置 gentils 为阳性复数"
+              "Ces {a:vieilles} gens sont très {a:gentils}, et {a:tous} ces honnêtes gens s'entraident.",
+              "这些老人非常友善，而这些诚实的人们彼此互助。",
+              "gens 前紧邻异形词 vieilles 用阴复，同形词 honnêtes 前的 tous 用阳复"
+            ],
+            [
+              "Nous avons passé {a:un} bel après-midi, ou {a:une} belle après-midi au parc.",
+              "我们在公园度过了一个美好的下午。",
+              "après-midi 阳阴两性皆可，读到能认"
             ]
           ]
         }
@@ -610,6 +745,60 @@
           "right": "C'est {a:une} école très connue.",
           "why": "只记了 l'école，冠词省音后看不出阴阳性，结果猜错。元音或哑音 h 开头的名词要连同 un / une 一起记。",
           "tag": "hidden-gender-l"
+        },
+        {
+          "wrong": "Ma voiture est neuve : il roule très bien.",
+          "right": "Ma voiture est neuve : {c:elle} roule très bien.",
+          "why": "按「它」统一用阳性 il。法语指物主语代词随名词阴阳性变化，voiture 为阴性，须用 elle。",
+          "tag": "articles-basic"
+        },
+        {
+          "wrong": "J'ai un chien. Un chien s'appelle Max.",
+          "right": "J'ai un chien. {a:Le} chien s'appelle Max.",
+          "why": "第二次提到同一只狗仍沿用不定冠词 un。初次提及用 un / une，再次特指同一事物须换定冠词 le / la / l'。",
+          "tag": "def-vs-indef"
+        },
+        {
+          "wrong": "Le arbre du jardin est très vieux.",
+          "right": "{a:L'}arbre du jardin est très vieux.",
+          "why": "元音开头名词前把定冠词 le 照原样写出来。定冠词 le / la 遇元音或哑音 h 必须省音成 l'，且 l' 后直接接词不留空格。",
+          "tag": "elision-liaison"
+        },
+        {
+          "wrong": "Quelle bonheur de te revoir !",
+          "right": "{a:Quel} bonheur de te revoir !",
+          "why": "按抽象 -eur 多为阴性类推。bonheur、malheur、cœur 是高频阳性例外，搭配阳性感叹词 Quel。",
+          "tag": "exc-other-suffixes"
+        },
+        {
+          "wrong": "J'attends le bus depuis un heure.",
+          "right": "J'attends le bus depuis {a:une} heure.",
+          "why": "平时只记了 l'heure，省音后看不出阴阳性。heure、idée、année 都是阴性名词，不定冠词须用 une。",
+          "tag": "hidden-gender-l"
+        },
+        {
+          "wrong": "La français est une belle langue.",
+          "right": "{a:Le} français est une belle langue.",
+          "why": "误按「语言 la langue」的阴性去配语言名。法语里的语言名（le français、l'anglais）均为阳性。",
+          "tag": "gender-by-meaning"
+        },
+        {
+          "wrong": "J'ai pris un photo devant le musée.",
+          "right": "J'ai pris {a:une} photo devant le musée.",
+          "why": "看到 -o 结尾误判为阳性。photo 是 la photographie 的缩略词，沿用原词阴性，须用 une photo。",
+          "tag": "clipped-word-gender"
+        },
+        {
+          "wrong": "Sa mère est vendeur dans cette librairie.",
+          "right": "Sa mère est {a:vendeuse} dans cette librairie.",
+          "why": "指女性却仍用阳性职业名词。-eur 结尾的人称名词阴性变为 -euse（vendeur → vendeuse）。",
+          "tag": "person-noun-feminine"
+        },
+        {
+          "wrong": "Paul est un personne très sérieux.",
+          "right": "Paul est {a:une} personne très sérieus{a:e}.",
+          "why": "按保罗的男性自然性别配了阳性。personne 是固定阴性名词，无论指男指女都配阴性冠词和阴性形容词。",
+          "tag": "epicene-fixed-gender"
         }
       ],
       "pairs": [
@@ -739,13 +928,65 @@
         { "match": "Elle adore le contact avec les enfants, elle est douce et d'une grande patience.", "g": "articles-basic" },
         { "match": "Le café réchauffé a perdu tout son arôme.", "g": "articles-basic" },
         { "match": "Quelqu'un m'a subtilisé mon portefeuille dans le métro.", "g": "articles-basic", "tier": "detail" },
-        { "match": "Après le marathon, il est épuisé.", "g": "articles-basic" }
+        { "match": "Après le marathon, il est épuisé.", "g": "articles-basic" },
+        { "match": "J'aime beaucoup cette table : elle va très bien dans le salon.", "g": "articles-basic" },
+        { "match": "Ma voiture est neuve : il roule très bien.", "g": "articles-basic" },
+        { "match": "En juillet, les prix augmentent sur toute la côte.", "g": "articles-basic" },
+        { "match": "Dans « Les prix baissent en hiver », « Les » se prononce /le/.", "g": "articles-basic" },
+        { "match": "J'ai adopté un chat hier : le chat dort déjà sur le canapé.", "g": "def-vs-indef" },
+        { "match": "Dans ma famille, tout le monde aime les chats.", "g": "def-vs-indef" },
+        { "match": "En été, le soleil se lève très tôt.", "g": "def-vs-indef" },
+        { "match": "J'ai un chien. Un chien s'appelle Max.", "g": "def-vs-indef" },
+        { "match": "Le arbre du jardin est très vieux.", "g": "elision-liaison" },
+        { "match": "Il a planté un arbre dans son jardin.", "g": "elision-liaison" },
+        { "match": "Demain soir, nous dînons chez une amie de Claire.", "g": "elision-liaison" },
+        { "match": "Dans « Les hôtels du centre sont chers », « Les hôtels » se prononce /le.zo.tɛl/.", "g": "elision-liaison" },
+        { "match": "Après le repas, il mange toujours le yaourt aux fruits.", "g": "elision-liaison" },
+        { "match": "Nous visitons l'ancienne école du village.", "g": "elision-liaison" },
+        { "match": "Ce vieux bâtiment en bois est le musée maritime de la ville.", "g": "suffix-tendencies" },
+        { "match": "Quelle bonne nouvelle : c'est une surprise magnifique !", "g": "suffix-tendencies" },
+        { "match": "Le train partira le onze mai à huit heures.", "g": "h-aspire" },
+        { "match": "À midi, les enfants mangent les haricots verts du potager.", "g": "h-aspire" },
+        { "match": "Dans « Nous préparons les haricots verts », « les haricots » se prononce /le.a.ʁi.ko/.", "g": "h-aspire" },
+        { "match": "Dans ce roman, le héros protège l'héroïne jusqu'à la fin.", "g": "h-aspire" },
+        { "match": "L'héros du roman refuse de partir.", "g": "h-aspire" },
+        { "match": "Le huitième chapitre de ce roman est passionnant.", "g": "h-aspire", "tier": "detail" },
+        { "match": "C'est une problème difficile à résoudre.", "g": "exc-e-masc" },
+        { "match": "Pour toute la famille, ce voyage a été un grand bonheur.", "g": "exc-other-suffixes" },
+        { "match": "Sur la route nationale, un camion transporte des fruits.", "g": "exc-other-suffixes" },
+        { "match": "Quelle bonheur de te revoir !", "g": "exc-other-suffixes" },
+        { "match": "J'ai acheté une livre de français pour le cours.", "g": "homonym-gender" },
+        { "match": "Je vais au poste pour envoyer ce colis.", "g": "homonym-gender" },
+        { "match": "C'est un école très connue.", "g": "hidden-gender-l" },
+        { "match": "Mon amie Claire est arrivée tôt à la réunion.", "g": "hidden-gender-l" },
+        { "match": "J'attends le bus depuis un heure.", "g": "hidden-gender-l" },
+        { "match": "Pour cet atelier, le bleu reste sa couleur préférée.", "g": "gender-by-meaning" },
+        { "match": "Malgré sa finale en -e, le Mexique est un pays très vaste.", "g": "gender-by-meaning" },
+        { "match": "Nous partons à la campagne pour le week-end.", "g": "gender-by-meaning", "tier": "detail" },
+        { "match": "La français est une belle langue.", "g": "gender-by-meaning" },
+        { "match": "Cet été, elle part étudier en Espagne et son frère va au Japon.", "g": "gender-by-meaning" },
+        { "match": "Sur la table du salon, la télé est restée allumée.", "g": "clipped-word-gender" },
+        { "match": "J'ai pris un photo devant le musée.", "g": "clipped-word-gender" },
+        { "match": "Pour cette recherche sur les trains, la SNCF collabore avec le CNRS.", "g": "clipped-word-gender", "tier": "detail" },
+        { "match": "À l'entrée du magasin, la boulangère accueille les clients avec le sourire.", "g": "person-noun-feminine" },
+        { "match": "Dans ce conte célèbre, le roi épouse une reine très sage.", "g": "person-noun-feminine" },
+        { "match": "Sa mère est vendeur dans cette librairie.", "g": "person-noun-feminine" },
+        { "match": "Après le spectacle, le public applaudit la chanteuse et l'actrice principale.", "g": "person-noun-feminine" },
+        { "match": "Je te présente Julien : c'est un élève très attentif.", "g": "epicene-fixed-gender" },
+        { "match": "Claire a tout vu de sa fenêtre : c'est un témoin essentiel pour l'enquête.", "g": "epicene-fixed-gender" },
+        { "match": "Paul est un personne très sérieux.", "g": "epicene-fixed-gender" },
+        { "match": "Au salon du livre, nous avons rencontré une autrice québécoise.", "g": "profession-feminisation" },
+        { "match": "Dans la presse, on lit aussi bien Madame la ministre que Madame le ministre.", "g": "profession-feminisation" },
+        { "match": "Dans la cathédrale, les grandes orgues résonnent pendant tout le concert.", "g": "double-gender-special" },
+        { "match": "Ces vieilles gens sont vraiment très gentils.", "g": "double-gender-special" },
+        { "match": "Nous avons passé une belle après-midi au bord du lac.", "g": "double-gender-special" },
+        { "match": "Dans ce village, tous ces honnêtes gens se connaissent depuis longtemps.", "g": "double-gender-special" }
       ]
     },
     "contraction": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "介词 {p:à}、{p:de} 后面紧跟定冠词 le、les 时必须缩合成一个词（{p:au}、{p:aux}、{p:du}、{p:des}），跟 la、l' 时不缩合。核心层先掌握 à、de 与定冠词的缩合规则，并分清 du / des 的几种身份；进阶层攻克动词原形前代词 le / les 不缩合、嘘音 h 与前置形容词的边界、否定句变 de 以及 de 后吸收泛指冠词；细节层补充地名报刊、姓氏 Le / La 与 à 表原料特征的固定短语。",
+      "intro": "介词 {p:à}、{p:de} 后面紧跟定冠词 le、les 时必须缩合成一个词（{p:au}、{p:aux}、{p:du}、{p:des}），跟 la、l' 时不缩合。核心层先掌握 à、de 与定冠词的缩合规则，并分清 du / des 的几种身份；进阶层攻克动词原形前代词 le / les 不缩合、嘘音 h 与前置形容词的边界、否定句变 de、de 后吸收泛指冠词，以及运动疼痛时间区间、食物风味与国名地名里的固定缩合；细节层补充姓氏 Le / La 与画家绰号的区分。",
       "motto": "le / les 作冠词必缩 au / aux / du / des；la、l'、代词与姓氏不缩；否定泛指变 de",
       "decide": [
         "le / les 紧跟在动词原形前（如 à le voir、de les écouter）吗？ → 是宾语代词，不缩合，直接写 à le / à les / de le / de les；不是 → 下一步",
@@ -787,7 +1028,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "à + 定冠词的缩合",
-          "text": "介词 {p:à}（去、在、给）后跟定冠词时，à + le 缩合为 {p:au}，à + les 缩合为 {p:aux}（复数名词即使以元音开头也缩合：aux enfants）；à + la 与 à + l'（元音或哑音 h 开头的单数名词先省音成 l'）不缩合。复合介词（jusqu'à、grâce à）和带定冠词的主有代词（penser au sien）遵循同样规律。",
+          "text": "介词 {p:à}（去、在、给）后跟定冠词时，à + le 缩合为 {p:au}，à + les 缩合为 {p:aux}（复数名词即使以元音开头也缩合，并连读出 [z] 音：aux enfants）；à + la 与 à + l'（元音或哑音 h 开头的单数名词先省音成 l'）不缩合。复合介词（jusqu'à、grâce à、face à）遵循同样规律；介词与定冠词中间被 tout 隔开时不缩合（à tous les、de toute la）。辅音开头名词前 au / aux 同音 [o]；元音前 aux 联诵 [oz]，写作时须靠名词和上下文辨单复数。带定冠词的主有代词与复合关系代词同样缩合（au sien、auquel、auxquels），这类代词缩合读到能认即可。",
           "formula": [
             "{p:à} + le → {p:au}；{p:à} + les → {p:aux}（复数元音前同样缩合）",
             "{p:à} + la → à la；{p:à} + l' → à l'（不缩合）"
@@ -807,6 +1048,16 @@
               "Nous avons retrouvé le chien grâce {p:aux} voisins, et Paul a pensé {p:au} sien.",
               "多亏了邻居们我们找回了狗，保罗也想到了他的那只。",
               "grâce à + les → grâce aux；penser à + le sien → au sien"
+            ],
+            [
+              "Il répond {p:à} tous les messages et parle {p:de} toute la classe.",
+              "他回复每一条消息，还谈到整个班级。",
+              "tout 隔开介词与定冠词时不缩合"
+            ],
+            [
+              "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt.",
+              "他和那位顾客交谈，再向顾客们解释方案，他想到的工具已经准备好了。",
+              "辅音前 au / aux 同音靠上下文分单复数；复合关系代词 auquel 同样缩合"
             ]
           ]
         },
@@ -815,7 +1066,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "de + 定冠词的缩合",
-          "text": "介词 {p:de}（……的、从……、关于……）后跟定冠词时，de + le 缩合为 {p:du}，de + les 缩合为 {p:des}（复数名词即使以元音开头也缩合：des examens）；de + la 与 de + l'（元音或哑音 h 开头的单数名词）不缩合。复合介词（à côté de、en face de、autour de、à cause de、près de）中的 de 同样按此缩合。",
+          "text": "介词 {p:de}（……的、从……、关于……）后跟定冠词时，de + le 缩合为 {p:du}，de + les 缩合为 {p:des}（复数名词即使以元音开头也缩合：des examens）；de + la 与 de + l'（元音或哑音 h 开头的单数名词）不缩合。复合介词（à côté de、en face de、autour de、à cause de、près de）中的 de 同样按此缩合。复合关系代词 lequel 与 de 连用时，阳单和复数缩合（duquel、desquels、desquelles），阴单 de laquelle 分写；被动语态里由 de 引出的施事补语同样缩合（être aimé {p:du} public），这两类用法读到能认即可。",
           "formula": [
             "{p:de} + le → {p:du}；{p:de} + les → {p:des}（复数元音前同样缩合）",
             "{p:de} + la → de la；{p:de} + l' → de l'（不缩合）"
@@ -835,6 +1086,16 @@
               "Les résultats {p:des} examens sont affichés près {p:des} écoles.",
               "考试成绩张贴在几所学校附近。",
               "复数即使元音开头，de + les 同样缩合为 des"
+            ],
+            [
+              "Voici le livre {p:du} directeur, le parc au milieu {p:duquel} nous marchons et la maison près {p:de} laquelle il habite.",
+              "这是主任的书、我们在其中央散步的公园，以及他住在其附近的房子。",
+              "de + le → du；au milieu duquel 缩合，près de laquelle 分写"
+            ],
+            [
+              "Ce chanteur est très aimé {p:du} public.",
+              "这位歌手深受公众喜爱。",
+              "被动语态里的施事 de 遇 le 同样缩合为 du"
             ]
           ]
         },
@@ -843,7 +1104,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "du / des 的几种身份区分",
-          "text": "形式同为 {p:du} 或 {p:des}，语法身份却不同：部分冠词 du / de la / de l' 用在不可数名词前表「一些」（Je bois du café），不定冠词复数 des 用在可数复数名词前表「一些」（J'ai des amis）；缩合冠词 du（= de + le）与 des（= de + les）前面则一定有要求介词 de 的词（parler de、le livre de、près de）。把名词换成阴性或单数即可检验：Je mange du pain → de la soupe（部分冠词），On parle du film → de la pièce（de + 定冠词）。",
+          "text": "形式同为 {p:du} 或 {p:des}，语法身份却不同。先看前面的结构是否要求介词 de，再保持原句结构，把名词前的冠词换成指示限定词 ce、cet、cette 或 ces。parler de 要保留 de（Il parle de ce vin），所以 Il parle du vin 里的 du 是 de + le 的缩合，Il parle des livres 里的 des 是 de + les 的缩合。boire 和 acheter 在这里直接接宾语（Il boit ce vin，Elle achète ces livres），不带 de，所以 Il boit du vin 中的 du 是部分冠词，表示一定量的酒，Elle achète des livres 中的 des 是复数不定冠词，表示一些书。",
           "formula": [
             "部分冠词：{p:du} / {p:de la} / {p:de l'}（不可数「一些」）；不定复数：{a:des}（可数「一些」）",
             "缩合冠词：带 de 的词 + le / les → {p:du} / {p:des}"
@@ -858,6 +1119,21 @@
               "Il boit {p:du} vin, puis il parle {p:du} vin.",
               "他喝点葡萄酒，然后聊起这款酒。",
               "前一个 du 是部分冠词；后一个是 parler de + le vin 缩合"
+            ],
+            [
+              "Il boit {a:ce} vin, puis il parle {p:de} {a:ce} vin.",
+              "他喝这款酒，然后谈起这款酒。",
+              "改用 ce 后，boire 直接接 ce vin，parler de 则保留 de。"
+            ],
+            [
+              "Elle achète {a:des} livres, puis elle parle {p:des} livres.",
+              "她买了些书，然后谈起这些书。",
+              "第一个 des 表不定复数，第二个 des 是 de + les 的缩合。"
+            ],
+            [
+              "Elle achète {a:ces} livres, puis elle parle {p:de} {a:ces} livres.",
+              "她买了这些书，然后谈起这些书。",
+              "改用 ces 后，acheter 直接接 ces livres，parler de 则保留 de。"
             ],
             [
               "J'ai {a:des} amis à Lyon, et je lis le livre {p:des} étudiants.",
@@ -893,10 +1169,10 @@
           "tier": "advanced",
           "group": "代词、语音与否定边界",
           "h": "嘘音 h 与前置形容词对缩合的影响",
-          "text": "缩合与省音只看紧挨在冠词后面的第一个词：单数名词以嘘音 h 开头时不省音，因此阳性仍须缩合（au hasard、au héros、du héros）；如果元音或哑音 h 开头的单数名词前插了辅音开头的形容词，冠词也不再省音，阳性随之缩合（à l'étage → {p:au} dernier étage、de l'hôtel → {p:du} grand hôtel），阴性则写 {p:de la} même époque。",
+          "text": "缩合与省音只看紧挨在冠词后面的第一个音：单数名词以嘘音 h 开头时不省音，因此阳性仍须缩合（au hasard、au héros、du héros）；如果元音或哑音 h 开头的单数名词前插了辅音开头的形容词，冠词也不再省音，阳性随之缩合（à l'étage → {p:au} dernier étage、de l'hôtel → {p:du} grand hôtel、de l'enfant → {p:du} jeune enfant），阴性则写 {p:de la} même époque。相反，辅音开头名词前插了元音开头的形容词时，定冠词先省音成 l'、不再缩合（du directeur → {p:de} l'ancien directeur）。",
           "formula": [
             "嘘音 h（阳性单数）→ {p:au} hasard、{p:du} héros（不省音，照常缩合）",
-            "元音名词前插辅音形容词 → {p:au} dernier étage、{p:du} grand hôtel、{p:de la} même époque"
+            "紧邻首音定省缩：{p:au} dernier étage、{p:du} jeune enfant ↔ {p:de} l'ancien directeur"
           ],
           "ex": [
             [
@@ -908,6 +1184,11 @@
               "Notre chambre est {p:au} dernier étage, et cette église n'est pas {p:de la} même époque.",
               "我们的房间在顶层，这座教堂不是同一时期的。",
               "dernier、même 紧接在冠词后且为辅音开头 → 分别用 au、de la"
+            ],
+            [
+              "Il parle {p:de} l'ancien directeur, tandis que nous parlons {p:du} jeune enfant.",
+              "他在谈论前任主任，而我们在谈论那个年幼的孩子。",
+              "缩合与省音看紧邻音：ancien 元音用 de l'，jeune 辅音用 du"
             ]
           ]
         },
@@ -938,7 +1219,7 @@
           "id": "de-absorbs-indef",
           "tier": "advanced",
           "group": "代词、语音与否定边界",
-          "h": "avoir besoin / envie de 后泛指用裸 de",
+          "h": "avoir besoin / envie de 用裸 de",
           "text": "在 avoir besoin de、avoir envie de 等自带介词 de 的结构后，接泛指不可数名词或复数名词时用裸 {p:de} / {p:d'}（J'ai besoin d'argent、J'ai besoin de conseils），接单数可数名词时仍保留 {p:d'}un / {p:d'}une（J'ai besoin d'un stylo）；名词被限定为具体某一个时，定冠词回归并按需缩合（J'ai besoin {p:du} livre que tu m'as prêté）。详则见 B2「冠词的细节」。",
           "formula": [
             "avoir besoin / envie {p:de} + 泛指不可数 / 复数 → 裸 {p:de} / {p:d'}（单数可数仍用 {p:d'}un / une）",
@@ -958,59 +1239,46 @@
           ]
         },
         {
-          "id": "place-names-contract",
-          "tier": "detail",
+          "id": "contract-fixed-frames",
+          "tier": "advanced",
           "group": "专有名词与固定搭配",
-          "h": "地名、国名与报刊名里的冠词缩合",
-          "text": "自带定冠词的城市名、国名和报刊名遇 à、de 时同样缩合：Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，le Japon → {p:au} Japon，les États-Unis → {p:aux} États-Unis / {p:des} États-Unis；报刊名如 le Monde → un article {p:du} Monde，le Figaro → une interview {p:au} Figaro。",
+          "h": "运动、疼痛与时间范围里的固定缩合",
+          "text": "几类高频固定搭配常出现 à、de 的缩合：jouer à + 球类或游戏（jouer {p:au} tennis、{p:aux} cartes，对比 jouer de + 乐器）；avoir mal à + 身体部位带定冠词并按需缩合（avoir mal {p:au} dos、{p:à la} tête、{p:aux} dents）；星期、时段或日期的起止范围用 du … au …（{p:du} lundi {p:au} vendredi、{p:du} matin {p:au} soir、{p:du} 3 {p:au} 10 mai）。注意季节的边界：春天用缩合 {p:au} printemps，其余三季用介词 en 不带冠词（en été、en automne、en hiver）。",
           "formula": [
-            "带冠词地名 / 国名：{p:au} Caire、{p:du} Havre、{p:au} Japon、{p:des} États-Unis",
-            "报刊名：un article {p:du} Monde、une interview {p:au} Figaro"
+            "jouer {p:au} tennis / {p:aux} cartes；avoir mal {p:au} dos / {p:à la} tête / {p:aux} dents",
+            "范围：{p:du} lundi {p:au} vendredi、{p:du} 3 {p:au} 10 mai；季节：{p:au} printemps ↔ en été / en hiver"
           ],
           "ex": [
             [
-              "Nous allons {p:au} Caire, puis elle rentre {p:des} États-Unis.",
-              "我们先去开罗，随后她从美国回来。",
-              "Le Caire → au Caire；les États-Unis → des États-Unis"
+              "Le dimanche, il joue {p:au} tennis avec son frère et {p:aux} cartes le soir.",
+              "周日他和哥哥打网球，晚上打牌。",
+              "jouer à + 球类、游戏 → au / aux"
             ],
             [
-              "Je lis un article {p:du} Monde sur la vie {p:au} Havre.",
-              "我在读《世界报》上一篇关于勒阿弗尔生活的文章。",
-              "le Monde → du Monde；Le Havre → au Havre"
-            ]
-          ]
-        },
-        {
-          "id": "surnames-no-contract",
-          "tier": "detail",
-          "group": "专有名词与固定搭配",
-          "h": "姓氏中的 Le / La 不缩合（对比画家绰号）",
-          "text": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合：un roman {p:de} Le Clézio、les jardins {p:de} Le Nôtre（阴性 La 本来也不缩合：les fables de La Fontaine）。而意大利文艺复兴画家等传统带冠词的绰号则照常缩合：un tableau {p:du} Titien、une toile {p:du} Caravage。",
-          "formula": [
-            "现代姓氏不缩合：{p:de} Le Clézio、{p:de} Le Nôtre、{p:de} La Fontaine",
-            "传统带冠词绰号缩合：{p:du} Titien、{p:du} Caravage"
-          ],
-          "ex": [
-            [
-              "C'est un tableau {p:du} Titien, pas un roman {p:de} Le Clézio.",
-              "这是提香的一幅画，不是勒克莱齐奥的小说。",
-              "le Titien 为绰号缩合为 du；Le Clézio 为姓氏不缩合"
+              "J'ai mal {p:au} dos, elle a mal {p:à la} tête et il a mal {p:aux} dents.",
+              "我背疼，她头疼，他牙疼。",
+              "avoir mal à + 身体部位带定冠词并按需缩合"
             ],
             [
-              "Les élèves étudient les fables {p:de} La Fontaine et les jardins {p:de} Le Nôtre.",
-              "学生们学习拉封丹的寓言和勒诺特尔的园林。",
-              "姓氏中的 La、Le 均保留大写且不缩合"
+              "La médiathèque est ouverte {p:du} mardi {p:au} samedi, et l'exposition dure {p:du} 3 {p:au} 10 mai.",
+              "多媒体图书馆周二至周六开放，展览从五月三日持续到十日。",
+              "星期与日期区间均用 du … au …"
+            ],
+            [
+              "Les fleurs s'ouvrent {p:au} printemps, mais il fait très chaud {p:en} été et froid {p:en} hiver.",
+              "春天花开，但夏天很热、冬天很冷。",
+              "au printemps 用缩合，其余三季用 en"
             ]
           ]
         },
         {
           "id": "a-composition-idiom",
-          "tier": "detail",
+          "tier": "advanced",
           "group": "专有名词与固定搭配",
           "h": "表原料、风味与特征的 au / à la / aux",
-          "text": "表示食物的配料风味或人、物的显著特征时，介词 à 常与定冠词缩合使用：une tarte {p:aux} pommes（苹果派）、un sandwich {p:au} jambon（火腿三明治）、une glace {p:à} la vanille（香草冰淇淋）、la fille {p:aux} yeux bleus（蓝眼睛的女孩）。",
+          "text": "表示食物的配料风味或人、物的显著特征时，介词 à 常与定冠词缩合使用：une tarte {p:aux} pommes（苹果派）、un sandwich {p:au} jambon（火腿三明治）、une glace {p:à} la vanille（香草冰淇淋）、la fille {p:aux} yeux bleus（蓝眼睛的女孩）。常见倾向里，au / à la / aux 多表风味或配料，而 de 多表饮品或食品类别（un jus {p:d'}orange、une confiture {p:de} fraises）。",
           "formula": [
-            "食物配料 / 特征：名词 + {p:au} / {p:à la} / {p:aux} + 特征名词"
+            "食物配料 / 特征：名词 + {p:au} / {p:à la} / {p:aux} + 特征名词（对比类别 jus {p:d'}orange）"
           ],
           "ex": [
             [
@@ -1022,6 +1290,67 @@
               "La fille {p:aux} yeux bleus choisit une glace {p:à} la vanille.",
               "那个蓝眼睛的女孩选一份香草冰淇淋。",
               "aux yeux bleus 表外貌特征；à la vanille 表口味"
+            ],
+            [
+              "Au goûter, il préfère un gâteau {p:au} chocolat et un jus {p:d'}orange.",
+              "下午茶时他更喜欢巧克力蛋糕和橙汁。",
+              "au chocolat 表风味配料，jus d'orange 表类别"
+            ]
+          ]
+        },
+        {
+          "id": "place-names-contract",
+          "tier": "advanced",
+          "group": "专有名词与固定搭配",
+          "h": "地名、国名与报刊名里的冠词缩合",
+          "text": "辅音开头的阳性单数国名前的 le、复数国名前的 les 遇 à、de 时必须缩合：le Japon → {p:au} Japon、le Canada → {p:du} Canada、les États-Unis → {p:aux} États-Unis / {p:des} États-Unis。表「在 / 去」时，带冠词的阴性国名一般用 en（en France），不写 à la France。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。Cuba、Malte 这类不带冠词的海岛国名用 à（à Cuba、à Malte）。此外，自带定冠词的城市名（Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，区别于不缩合的人姓 Le）以及报刊、作品名（le Monde → un article {p:du} Monde、Les Misérables → l'auteur {p:des} Misérables）同样照常缩合，这两类专名读到能认即可。",
+          "formula": [
+            "带冠词的国名：辅音开头的阳性单数 / 复数缩合（{p:au} Japon、{p:du} Canada、{p:aux} États-Unis）；带冠词的阴性国名一般用 en（en France）",
+            "带冠词城市名与报刊作品：{p:au} Havre、{p:du} Caire、{p:du} Monde、l'auteur {p:des} Misérables"
+          ],
+          "ex": [
+            [
+              "Nous allons {p:au} Caire, puis elle rentre {p:des} États-Unis.",
+              "我们先去开罗，随后她从美国回来。",
+              "Le Caire → au Caire；les États-Unis → des États-Unis"
+            ],
+            [
+              "Je lis un article {p:du} Monde sur la vie {p:au} Havre.",
+              "我在读《世界报》上一篇关于勒阿弗尔生活的文章。",
+              "le Monde → du Monde；Le Havre → au Havre"
+            ],
+            [
+              "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France.",
+              "她今年冬天去日本工作，而她姐姐留在法国。",
+              "le Japon 是辅音开头的阳性国名，à + le 缩合为 au；带冠词的阴性国名一般用 en，如 en France"
+            ],
+            [
+              "Victor Hugo est l'auteur {p:des} Misérables, un roman célèbre dans le monde entier.",
+              "维克多·雨果是《悲惨世界》的作者，这部小说举世闻名。",
+              "带复数冠词的作品名遇 de 同样缩合为 des"
+            ]
+          ]
+        },
+        {
+          "id": "surnames-no-contract",
+          "tier": "detail",
+          "group": "专有名词与固定搭配",
+          "h": "姓氏中的 Le / La 不缩合（对比画家绰号）",
+          "text": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合：un roman {p:de} Le Clézio、les jardins {p:de} Le Nôtre（阴性 La 本来也不缩合：les fables de La Fontaine）。不要把人姓内置的 Le 与地名内置的 Le（au Havre）混淆：地名照常缩合，意大利文艺复兴画家等传统绰号保留传统冠词时照常缩合（un tableau {p:du} Titien、une toile {p:du} Caravage）；现代也常不带冠词（de Caravage）。这类人名专名区分读到能认即可。",
+          "formula": [
+            "现代姓氏不缩合：{p:de} Le Clézio、{p:de} Le Nôtre、{p:de} La Fontaine",
+            "画家传统绰号保留冠词时缩合：{p:du} Titien、{p:du} Caravage（现代也常不带冠词：de Caravage）"
+          ],
+          "ex": [
+            [
+              "C'est un tableau {p:du} Titien, pas un roman {p:de} Le Clézio.",
+              "这是提香的一幅画，不是勒克莱齐奥的小说。",
+              "le Titien 为绰号缩合为 du；Le Clézio 为姓氏不缩合"
+            ],
+            [
+              "Les élèves étudient les fables {p:de} La Fontaine et les jardins {p:de} Le Nôtre.",
+              "学生们学习拉封丹的寓言和勒诺特尔的园林。",
+              "姓氏中的 La、Le 均保留大写且不缩合"
             ]
           ]
         }
@@ -1072,37 +1401,37 @@
             "形式",
             "身份",
             "前面有没有要求 de 的词",
-            "换成阴性 / 单数",
-            "例"
+            "改用 ce / ces 后看 de 是否保留",
+            "原句"
           ],
           "rows": [
             [
               "{p:du}",
               "部分冠词",
               "没有",
-              "de la",
+              "Je mange {a:ce} pain.",
               "Je mange {p:du} pain."
             ],
             [
               "{p:du}",
               "de + le",
               "有（parler de）",
-              "de la",
+              "On parle {p:de} {a:ce} film.",
               "On parle {p:du} film."
             ],
             [
               "{a:des}",
               "不定冠词复数",
               "没有",
-              "un / une",
-              "J'ai {a:des} amis à Lyon."
+              "Je vois {a:ces} amis à Lyon.",
+              "Je vois {a:des} amis à Lyon."
             ],
             [
               "{p:des}",
               "de + les",
               "有（le livre de）",
-              "du / de la",
-              "le livre {p:des} étudiants"
+              "Je lis le livre {p:de} {a:ces} étudiants.",
+              "Je lis le livre {p:des} étudiants."
             ]
           ]
         },
@@ -1177,10 +1506,58 @@
           "tag": "negation-de-vs-contract"
         },
         {
-          "wrong": "J'ai lu un roman du Clézio.",
-          "right": "J'ai lu un roman {p:de} Le Clézio.",
-          "why": "把姓氏里的 Le 当成冠词缩合了。Le Clézio、Le Nôtre 的 Le 是姓氏本身，保持大写、不缩合；地名（au Havre）和画家绰号（du Titien）里的冠词才缩合。",
-          "tag": "surnames-no-contract"
+          "wrong": "Il va au hôpital pour sa visite.",
+          "right": "Il va {p:à} l'hôpital pour sa visite.",
+          "why": "hôpital 以哑音 h 开头，单数定冠词先省音为 l'，à 遇 l' 不缩合，写作 à l'hôpital。",
+          "tag": "a-contract"
+        },
+        {
+          "wrong": "Voici le bureau de le directeur.",
+          "right": "Voici le bureau {p:du} directeur.",
+          "why": "directeur 是辅音开头的阳性单数名词，介词 de 与定冠词 le 必须缩合为 du。",
+          "tag": "de-contract"
+        },
+        {
+          "wrong": "Le restaurant est en face du hôtel.",
+          "right": "Le restaurant est en face {p:de} l'hôtel.",
+          "why": "hôtel 以哑音 h 开头，单数定冠词先省音为 l'，de 遇 l' 不缩合，写作 de l'hôtel。",
+          "tag": "de-contract"
+        },
+        {
+          "wrong": "J'ai trouvé cette rue à l'hasard.",
+          "right": "J'ai trouvé cette rue {p:au} hasard.",
+          "why": "hasard 以嘘音 h 开头，不省音，阳性单数前 à + le 照常缩合为 au hasard。",
+          "tag": "h-aspire-and-adj"
+        },
+        {
+          "wrong": "Il parle du ancien directeur.",
+          "right": "Il parle {p:de} l'ancien directeur.",
+          "why": "省音与缩合看紧邻冠词的词：ancien 以元音开头，先省音为 l'，写作 de l'ancien directeur。",
+          "tag": "h-aspire-and-adj"
+        },
+        {
+          "wrong": "Tout le monde a besoin de l'argent pour vivre.",
+          "right": "Tout le monde a besoin {p:d'}argent pour vivre.",
+          "why": "这里泛指生活所需的钱，avoir besoin de 后接泛指不可数名词用裸 d'，不加定冠词 l'。",
+          "tag": "de-absorbs-indef"
+        },
+        {
+          "wrong": "J'ai très mal à dos depuis hier.",
+          "right": "J'ai très mal {p:au} dos depuis hier.",
+          "why": "avoir mal à + 身体部位须带定冠词，dos 为阳性单数，à + le 缩合为 au dos。",
+          "tag": "contract-fixed-frames"
+        },
+        {
+          "wrong": "J'ai préparé un gâteau à chocolat.",
+          "right": "J'ai préparé un gâteau {p:au} chocolat.",
+          "why": "表示食物的风味配料时，介词 à 后带定冠词并缩合：chocolat 为阳性，写作 au chocolat。",
+          "tag": "a-composition-idiom"
+        },
+        {
+          "wrong": "Cet automne, nous partons à Japon.",
+          "right": "Cet automne, nous partons {p:au} Japon.",
+          "why": "辅音开头的阳性国名 le Japon 遇介词 à 必须缩合为 au Japon，不能省去定冠词。",
+          "tag": "place-names-contract"
         }
       ],
       "pairs": [
@@ -1290,13 +1667,52 @@
         { "match": "L'Afrique est le continent le plus chaud de la planète.", "g": "de-contract" },
         { "match": "Il fait le plein à la station-service près de l'autoroute.", "g": "a-contract" },
         { "match": "Quand il fait beau, on peut s'installer à la terrasse.", "g": "a-contract" },
-        { "match": "Je dépose ma valise à la consigne de la gare.", "g": "a-contract" }
+        { "match": "Je dépose ma valise à la consigne de la gare.", "g": "a-contract" },
+        { "match": "Je parle à les étudiants après le cours.", "g": "a-contract" },
+        { "match": "Il va au hôpital pour sa visite.", "g": "a-contract" },
+        { "match": "Grâce aux efforts de l'équipe, le projet a réussi.", "g": "a-contract" },
+        { "match": "Voici le dossier auquel le directeur a fait allusion.", "g": "a-contract", "tier": "detail" },
+        { "match": "Je tiens beaucoup à mon vieux vélo, et ma sœur tient autant au sien.", "g": "a-contract", "tier": "detail" },
+        { "match": "Le maire souhaite une bonne année à tous les habitants.", "g": "a-contract" },
+        { "match": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin.", "g": "a-contract" },
+        { "match": "Dans « Le serveur répond aux clients », « aux » se prononce /o/.", "g": "a-contract" },
+        { "match": "Dans « Elle écrit aux amis de Paul », « aux amis » se prononce /o.za.mi/.", "g": "a-contract" },
+        { "match": "La poste se trouve près du musée municipal.", "g": "de-contract" },
+        { "match": "Voici le bureau de le directeur.", "g": "de-contract" },
+        { "match": "Le restaurant est en face du hôtel.", "g": "de-contract" },
+        { "match": "C'est un quartier calme au milieu duquel se trouve un petit parc.", "g": "de-contract", "tier": "detail" },
+        { "match": "Ce roman historique est très apprécié du public.", "g": "de-contract", "tier": "detail" },
+        { "match": "Ce soir, nous parlons du concert d'hier.", "g": "partitif-vs-contract" },
+        { "match": "Ce cours est dense, mais je commence au comprendre.", "g": "pronoun-no-contract" },
+        { "match": "Il est tard, j'hésite aux déranger maintenant.", "g": "pronoun-no-contract" },
+        { "match": "J'ai trouvé cette rue à l'hasard.", "g": "h-aspire-and-adj" },
+        { "match": "Cette lettre vient de l'ancien directeur de l'école.", "g": "h-aspire-and-adj" },
+        { "match": "Il parle du ancien directeur.", "g": "h-aspire-and-adj" },
+        { "match": "Après cette semaine chargée, j'ai vraiment besoin de repos.", "g": "de-absorbs-indef" },
+        { "match": "Pour couper ce tissu, elle a besoin d'une paire de ciseaux.", "g": "de-absorbs-indef" },
+        { "match": "Pour ouvrir le coffre, j'ai besoin du code que tu as noté ce matin.", "g": "de-absorbs-indef" },
+        { "match": "Tout le monde a besoin de l'argent pour vivre.", "g": "de-absorbs-indef" },
+        { "match": "Le samedi après-midi, ils jouent au tennis au club.", "g": "contract-fixed-frames" },
+        { "match": "Après cette longue marche, j'ai mal aux pieds.", "g": "contract-fixed-frames" },
+        { "match": "J'ai très mal à dos depuis hier.", "g": "contract-fixed-frames" },
+        { "match": "Le salon du livre se tient du 3 au 10 mai.", "g": "contract-fixed-frames" },
+        { "match": "Les hirondelles reviennent au printemps et repartent en automne.", "g": "contract-fixed-frames" },
+        { "match": "À la boulangerie, j'ai acheté une tarte aux pommes.", "g": "a-composition-idiom" },
+        { "match": "Pour le petit déjeuner, elle a servi du jus d'orange et de la confiture de fraises.", "g": "a-composition-idiom" },
+        { "match": "J'ai préparé un gâteau à chocolat.", "g": "a-composition-idiom" },
+        { "match": "Son frère a vécu trois ans au Japon avant de rentrer du Canada.", "g": "place-names-contract" },
+        { "match": "Le ferry relie Portsmouth au Havre en quelques heures.", "g": "place-names-contract", "tier": "detail" },
+        { "match": "Cet automne, nous partons à Japon.", "g": "place-names-contract" },
+        { "match": "On connaît Victor Hugo comme l'auteur des Misérables.", "g": "place-names-contract", "tier": "detail" },
+        { "match": "Ils passent leurs vacances d'été en France.", "g": "place-names-contract" },
+        { "match": "À la bibliothèque, j'ai emprunté un roman de Le Clézio.", "g": "surnames-no-contract" },
+        { "match": "Au Louvre, on peut admirer un tableau du Caravage.", "g": "surnames-no-contract" }
       ]
     },
     "adj-agree": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu 以及作副词不变的情形；细节层补充书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
+      "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu、作副词不变、debout / ensemble / bon marché 以及表语与宾语表语配合；细节层补充边缘配合情形、书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
       "motto": "先排不变再定性数；阴阳并列作阳复，元音阳单用 bel / nouvel / vieil",
       "decide": [
         "先排除不变情形：作副词修饰动词（parler fort、coûter cher）、名词来源颜色词（marron、orange、noisette、chocolat 等——注意 rose、mauve、pourpre、écarlate、fauve 仍须配合）、复合颜色（bleu marine）、前置 demi- / nu-，或 super → 不变形；其余 → 下一步",
@@ -1333,10 +1749,10 @@
           "tier": "core",
           "group": "规则配合与高频形态",
           "h": "规则阴性与复数配合",
-          "text": "一般情况下，形容词阴性在阳性单数后加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；以 -é 结尾的形容词变阴性同样要加 -e（fatigué → fatiguée）。阳性本来以不带重音的 -e 结尾时阴阳同形（rouge、jeune、facile、calme）；阳性以 -s、-x 结尾时阳性复数不变（gris、mauvais、heureux）。许多形容词加 -e 后词尾辅音会读出来：petit [pəti] → petite [pətit]，grand [ɡʁɑ̃] → grande [ɡʁɑ̃d]，gris → grise [ɡʁiz]。",
+          "text": "一般情况下，形容词阴性在阳性单数后加 {a:-e}，复数加 {a:-s}，阴性复数加 {a:-es}；作表语时同样随主语配合（Elle est content{a:e}）；以 -é 结尾的形容词变阴性同样要加 -e（fatigué → fatiguée）。阳性本来以不带重音的 -e 结尾时阴阳同形（rouge、jeune、facile、calme）；阳性以 -s、-x 结尾时阳性复数不变（gris、mauvais、heureux）。注意 une personne 这类固定阴性名词即使指男性，修饰它的形容词也配阴性（une personne gentille）。许多形容词加 -e 后词尾辅音会读出来：petit [pəti] → petite [pətit]，grand [ɡʁɑ̃] → grande [ɡʁɑ̃d]，gris → grise [ɡʁiz]。",
           "formula": [
-            "规则变化：阴性 + {a:e}；复数 + {a:s}；阴性复数 + {a:es}（-é → -ée）",
-            "不带重音的 -e 结尾阴阳同形；-s / -x 结尾阳性复数不变"
+            "规则变化：阴性 + {a:e}；复数 + {a:s}；阴性复数 + {a:es}（-é → -ée）；表语随主语配合",
+            "不带重音的 -e 结尾阴阳同形；-s / -x 结尾阳性复数不变；une personne 恒配阴性"
           ],
           "ex": [
             [
@@ -1347,12 +1763,17 @@
             [
               "Elle est fatigu{a:ée} mais content{a:e}.",
               "她很累，但很开心。",
-              "-é 结尾变阴性须加 -e；content → contente"
+              "-é 结尾变阴性须加 -e；表语 contente 随主语 elle 配合"
             ],
             [
               "Ces nuages sont très gris, mais la soirée reste calme.",
               "这些云非常灰暗，但夜晚依然安静。",
               "gris 以 -s 结尾阳性复数不变；calme 以 -e 结尾阴阳同形"
+            ],
+            [
+              "Paul est une personne très gentill{a:e}.",
+              "保罗是个非常友善的人。",
+              "personne 语法上固定阴性，指男性也配阴性形容词"
             ]
           ]
         },
@@ -1361,9 +1782,9 @@
           "tier": "core",
           "group": "规则配合与高频形态",
           "h": "并列名词的性数配合",
-          "text": "形容词同时修饰多个并列名词时用复数：名词全为阴性时用阴性复数；只要并列名词中至少有一个阳性，形容词就用阳性复数。书面写作中通常把阳性名词放在更靠近形容词的位置（des chemises et des pantalons blancs），听感更自然。",
+          "text": "形容词同时修饰多个并列名词时用复数：名词全为阴性时用阴性复数；只要并列名词中至少有一个阳性，形容词就用阳性复数。书面写作中推荐把阳性名词放在更靠近形容词的位置（une jupe et un pull noirs），听感更自然，放阴性名词在旁也合语法。",
           "formula": [
-            "全为阴性并列 → 阴性复数；至少含一个阳性并列 → 阳性复数"
+            "全为阴性并列 → 阴性复数；至少含一个阳性并列 → 阳性复数（阳性名词靠近形容词更自然）"
           ],
           "ex": [
             [
@@ -1375,6 +1796,11 @@
               "Un garçon et une fille très gentil{a:s} travaillent ensemble.",
               "一个很乖的男孩和一个很乖的女孩一起学习。",
               "阴阳名词并列 → 阳性复数 gentils"
+            ],
+            [
+              "Elle achète une jupe et un pull noir{a:s}.",
+              "她买了一条裙子和一件黑色的毛衣。",
+              "阳性名词 pull 靠形容词更近，听感更自然"
             ]
           ]
         },
@@ -1383,9 +1809,9 @@
           "tier": "core",
           "group": "规则配合与高频形态",
           "h": "常见词尾族的阴性变化",
-          "text": "大批常用形容词按词尾成组变阴性：-eux → -{a:euse}（heureux → heureuse；特例 vieux → vieille）；-if → -{a:ive}（sportif → sportive）；-er → -{a:ère}（cher → chère、léger → légère）；-el / -eil / -en / -on 双写辅音加 -e（cruel → cruelle、pareil → pareille、ancien → ancienne、bon → bonne）；-eur 分三类：多数变 -{a:euse}（menteur → menteuse），许多 -teur 变 -{a:trice}（créateur → créatrice），而 -érieur 及 meilleur、majeur、mineur 直接加 -e（meilleure、supérieure、inférieure）。",
+          "text": "大批常用形容词按词尾成组变阴性：-eux → -{a:euse}（heureux → heureuse；特例 vieux → vieille）；-if → -{a:ive}（sportif → sportive）；-er → -{a:ère}（cher → chère、léger → légère）；-el / -eil / -en / -on 以及 -ul（nul → nulle）双写辅音加 -e（cruel → cruelle、pareil → pareille、ancien → ancienne、bon → bonne）；-eur 分三类：多数变 -{a:euse}（menteur → menteuse），许多 -teur 变 -{a:trice}（créateur → créatrice），而 -érieur 及 meilleur、majeur、mineur 直接加 -e（meilleure、supérieure、inférieure）。",
           "formula": [
-            "-eux → -{a:euse}；-if → -{a:ive}；-er → -{a:ère}；-el / -eil / -en / -on → 双写辅音 + e",
+            "-eux → -{a:euse}；-if → -{a:ive}；-er → -{a:ère}；-el / -eil / -en / -on / -ul → 双写辅音 + e",
             "-eur 三分：多数 -{a:euse}；许多 -teur → -{a:trice}；-érieur / meilleur / majeur / mineur → + e"
           ],
           "ex": [
@@ -1400,9 +1826,9 @@
               "-en → -enne；meilleur 直接加 -e"
             ],
             [
-              "Cette veste est très lég{a:ère}, et cette équipe est très créat{a:rice}.",
-              "这件外套非常轻便，而且这支团队很有创造力。",
-              "-er → -ère；-teur → -trice"
+              "Cette veste est très lég{a:ère}, cette équipe est créat{a:rice}, mais cette copie est nu{a:lle}.",
+              "这件外套很轻便，这支团队很有创造力，但这张答卷得零分。",
+              "-er → -ère；-teur → -trice；-ul → -ulle"
             ]
           ]
         },
@@ -1439,16 +1865,16 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "-et、-c 与高频不规则阴性",
-          "text": "-et 结尾的形容词多数双写 t 加 -e（muet → muette、net → nette），但 complet、incomplet、concret、discret、inquiet、secret 等常见词不双写，改加重音 -{a:ète}（complète、concrète、discrète、inquiète、secrète）。另有一批高频不规则阴性须整体记忆：blanc → blanche、franc → franche、sec → sèche、frais → fraîche、public → publique、grec → grecque、turc → turque、long → longue、doux → douce、faux → fausse、roux → rousse、gros → grosse、favori → favorite、beau → belle、nouveau → nouvelle。",
+          "text": "-et 结尾的形容词多数双写 t 加 -e（muet → muette、net → nette），但 complet、incomplet、concret、discret、inquiet、secret 等常见词不双写，改加重音 -{a:ète}（complète、concrète、discrète、inquiète、secrète）。另有一批高频不规则阴性须整体记忆：blanc → blanche、franc → franche、sec → sèche、public → publique、grec → grecque、turc → turque、long → longue、doux → douce、faux → fausse、gros → grosse、gentil → gentille、beau → belle、nouveau → nouvelle；固化复合词 une grand-mère 中 grand 不加 -e。另有几组低频不规则阴性如 frais → fraîche、malin → maligne、favori → favorite、rigolo → rigolote，读到能认即可。",
           "formula": [
-            "-et：多数 -{a:ette}（muette、nette）；complet / concret / discret / inquiet / secret 等 → -{a:ète}",
-            "-c / 高频不规则：blanche、sèche、fraîche、publique、grecque、longue、douce、fausse、grosse、favorite"
+            "-et：多数 -{a:ette}（muette、nette）；complet / concret / discret / inquiet / secret → -{a:ète}",
+            "-c / 高频不规则：blanche、sèche、publique、grecque、longue、douce、fausse、grosse、gentille；une grand-mère"
           ],
           "ex": [
             [
-              "Ma liste est compl{a:ète}, mais ma fille reste inqui{a:ète}.",
-              "我的清单很完整，但女儿依然很担心。",
-              "complet、inquiet → -ète，不双写 t"
+              "Ma liste est compl{a:ète}, mais ma grand-mère reste inqui{a:ète}.",
+              "我的清单很完整，但我祖母依然很担心。",
+              "complet、inquiet → -ète；grand-mère 中 grand 不加 -e"
             ],
             [
               "Cette rue publi{a:que} mène à une boulangerie qui sert une salade gre{a:cque}.",
@@ -1456,9 +1882,14 @@
               "public → publique；grec → grecque"
             ],
             [
-              "Cette eau est fra{a:îche} et cette robe est blan{a:che}.",
-              "这水很凉爽，这条裙子是白色的。",
-              "frais → fraîche；blanc → blanche"
+              "Cette longue histoire est dou{a:ce}, et cette robe est blan{a:che}.",
+              "这个长故事很温柔，这条裙子是白色的。",
+              "long → longue、doux → douce、blanc → blanche"
+            ],
+            [
+              "Cette eau est fra{a:îche}, sa sœur est mal{a:igne}, et c'est sa chanson favor{a:ite} et rigol{a:ote}.",
+              "这水很凉爽，她妹妹很机灵，这是她最喜欢的风趣歌曲。",
+              "fraîche、maligne、favorite、rigolote 读到能认"
             ]
           ]
         },
@@ -1467,7 +1898,7 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "-al 与 -eau 形容词的复数",
-          "text": "阳性复数中，多数 -al 形容词变为 -{a:aux}（national → nationaux、local → locaux、original → originaux），少数常用例外直接加 -s：banals、fatals、natals、navals；final、idéal、glacial 两种复数均存在（finals / finaux、idéals / idéaux、glacials / glaciaux）。-eau 结尾阳性复数加 -{a:x}（beau → beaux、nouveau → nouveaux）。至于阴性复数，可变形容词均由阴性单数规则加 -s（nationales、belles，详见「名词和形容词的复数」）。",
+          "text": "阳性复数中，多数 -al 形容词变为 -{a:aux}（national → nationaux、local → locaux、original → originaux），少数较低频例外直接加 -s（banals、fatals、natals、navals），而 final、idéal、glacial 两种复数并存（finals / finaux、idéals / idéaux、glacials / glaciaux），这两组细节读到能认即可。-eau 结尾阳性复数加 -{a:x}（beau → beaux、nouveau → nouveaux）。至于阴性复数，可变形容词均由阴性单数规则加 -s（nationales、belles，详见「名词和形容词的复数」）。",
           "formula": [
             "阳性复数：多数 -al → -{a:aux}（例外 banals / fatals / natals / navals；final / idéal / glacial 双复数）；-eau → -{a:eaux}",
             "可变形容词阴性复数：阴性单数 + {a:s}（nationales、belles）"
@@ -1482,6 +1913,11 @@
               "Ces chantiers naval{a:s} lancent de beau{a:x} navires et de nouveau{a:x} projets.",
               "这些造船厂下水漂亮的船只并启动新项目。",
               "naval 为加 -s 例外；beau / nouveau 阳性复数加 -x"
+            ],
+            [
+              "En hiver, des vents glacial{a:s} (ou glaci{a:aux}) soufflent avant les examens final{a:s} (ou fin{a:aux}).",
+              "冬天，期末考试前刮着刺骨的寒风。",
+              "glacial、final、idéal 两种阳性复数（-als / -aux）并存，读到能认"
             ]
           ]
         },
@@ -1490,7 +1926,7 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "颜色形容词：配合还是不变",
-          "text": "普通单字颜色形容词正常配合（des robes vertes、des yeux bleus、des fleurs blanches）。来自事物名称的颜色词通常性数不变：marron、orange、chocolat、noisette、kaki、crème、turquoise、cerise（des chaussures marron）；但 rose、mauve、pourpre、écarlate、fauve 已视作普通形容词，须正常配合（des robes roses）。两个词组成的复合颜色不变（des yeux vert clair、des chemises bleu marine）；两种颜色并列修饰每件兼具两色的物品时也不变（des drapeaux bleu et blanc）。",
+          "text": "普通单字颜色形容词正常配合（des robes vertes、des yeux bleus、des fleurs blanches）。来自事物名称的颜色词通常性数不变：marron、orange、chocolat、noisette、kaki、crème、turquoise、cerise（des chaussures marron）；但 rose、mauve、pourpre、écarlate、fauve 已视作普通形容词，须正常配合（des robes roses）。两个词组成的复合颜色不变（des yeux vert clair、des chemises bleu marine）。两种颜色并列时要看含义：每件兼具两色时不变（des drapeaux bleu et blanc），若是分别单色（一部分蓝旗、一部分白旗）则照常配合（des drapeaux bleus et blancs），这一细辨读到能认即可。",
           "formula": [
             "普通颜色词 + rose / mauve / pourpre / écarlate / fauve → 正常配合",
             "名词来源颜色词（marron、orange、chocolat…）/ 复合颜色（vert clair）/ 每件兼具两色 → 不变"
@@ -1518,7 +1954,7 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "demi 与 nu：前置不变、后置配合",
-          "text": "demi、nu 放在名词前时不变形，并用连字符连接：une demi-heure、nu-pieds、nu-tête。放在名词后时，demi 只随名词配合阴阳性、不加复数 -s（une heure et demie、deux heures et demie，因为它表示「半个」单位）；nu 放在名词后则正常性数配合（pieds nus、jambes nues）。mi-、semi- 同样前置不变加连字符（à mi-chemin）。",
+          "text": "demi 放在名词前时不变形并用连字符连接（une demi-heure）；放在名词后时，demi 只随名词配合阴阳性、不加复数 -s（une heure et demie、deux heures et demie，因为它表示「半个」单位）。同类构词里，nu 前置不变加连字符（nu-pieds、nu-tête）、后置正常性数配合（pieds nus、jambes nues），mi-、semi- 同样前置不变加连字符（à mi-chemin），这类延伸写法读到能认即可。",
           "formula": [
             "前置不变加连字符：une demi-heure、nu-pieds",
             "后置：deux heures et demi{a:e}（只配阴阳，不加 -s）；pieds n{a:us}（正常配合）"
@@ -1541,9 +1977,9 @@
           "tier": "advanced",
           "group": "不规则变化与不变情形",
           "h": "形容词作副词修饰动词时不变",
-          "text": "少数短形容词直接修饰动词、充当副词时性数不变，常见搭配有 parler fort / bas、coûter cher、sentir bon、travailler dur、voir clair、peser lourd。要注意区分作表语（修饰名词，须配合：Ces robes sont chères）与作副词（修饰动词，不变：Ces robes coûtent cher）。",
+          "text": "少数短形容词直接修饰动词、充当副词时性数不变，常见搭配有 parler fort / bas、coûter cher、sentir bon、travailler dur、chanter faux、voir clair、peser lourd。要注意区分作表语（修饰名词，须配合：Ces robes sont chères）与作副词（修饰动词，不变：Ces robes coûtent cher）。",
           "formula": [
-            "动词 + fort / bas / cher / bon / dur / clair / lourd（作副词）→ 性数不变"
+            "动词 + fort / bas / cher / bon / dur / faux / clair / lourd（作副词）→ 性数不变"
           ],
           "ex": [
             [
@@ -1559,11 +1995,90 @@
           ]
         },
         {
+          "id": "adj-invariable-words",
+          "tier": "advanced",
+          "group": "不规则变化与不变情形",
+          "h": "副词 debout、ensemble 与不变词组",
+          "text": "debout（站着）、ensemble（一起）和表示「状态好」的 bien（Elles sont bien ici）词性是副词，即使放在 être、rester 等系动词后作表语也不变形，不能加 -e 或 -s。此外，由名词构成的形容词短语 bon marché（便宜的）性数也始终不变（des vêtements bon marché）。",
+          "formula": [
+            "debout / ensemble / bien（作表语的副词）→ 始终不变，不加 -e / -s",
+            "bon marché（不变形容词短语）→ des vêtements bon marché"
+          ],
+          "ex": [
+            [
+              "Nous sommes restés ensemble, les spectateurs sont restés debout, et elles sont bien ici.",
+              "我们一直待在一起，观众们一直站着，她们在这里很自在。",
+              "ensemble、debout、bien 均为副词，不加 -s 或 -e"
+            ],
+            [
+              "Dans ce quartier, on trouve des vêtements bon marché et des repas bon marché.",
+              "在这个街区能买到便宜的衣服和实惠的餐食。",
+              "形容词短语 bon marché 性数不变"
+            ]
+          ]
+        },
+        {
+          "id": "adj-attribut-agree",
+          "tier": "advanced",
+          "group": "表语与特殊结构的配合",
+          "h": "表语与宾语表语的配合（vous、on、c'est）",
+          "text": "尊称 vous 的表语按实际所指人数的性数配合：只指一位女士或一位男士时用单数（Vous êtes prêt{a:e}, Madame ?），复指多位听话人时才用复数（Vous êtes prêt{a:s}, messieurs ?）。trouver、rendre、croire 等动词后的宾语表语随直接宾语配合（Je les trouve intéressant{a:s}）。c'est 后的形容词作中性概括评价，固定用阳性单数（La mer, c'est {a:beau}）。泛指代词 on 在口语中指代「我们」时推荐按实际所指配合性数（On est prêt{a:s}），表示一般泛指时则用阳性单数（阳性单数也合语法）。",
+          "formula": [
+            "尊称 vous：单指一人用单数（Vous êtes prêt{a:e}, Madame ?）；宾语表语随直宾（Je les trouve intéressant{a:s}）",
+            "c'est + 阳性单数（La mer, c'est {a:beau}）；on 指「我们」推荐按所指配合（On est prêt{a:s}），泛指用阳性单数"
+          ],
+          "ex": [
+            [
+              "Vous êtes prêt{a:e}, Madame ? Et vous, les enfants, vous êtes prêt{a:s} ?",
+              "夫人，您准备好了吗？孩子们，你们准备好了吗？",
+              "vous 单指一位女士用阴性单数，复指多人用复数"
+            ],
+            [
+              "J'ai essayé ces exercices et je les trouve très intéressant{a:s}.",
+              "我试做了这些练习，觉得它们很有意思。",
+              "宾语表语随直接宾语 les（ces exercices，阳复）配合"
+            ],
+            [
+              "La mer, c'est {a:beau} en été, et mes amis et moi, on est déjà prêt{a:s}.",
+              "夏天的大海真美，我和朋友们已经准备好了。",
+              "c'est 后用阳性单数 beau；on 指「我们」推荐按所指配复数 prêts"
+            ]
+          ]
+        },
+        {
+          "id": "adj-agree-edge-cases",
+          "tier": "detail",
+          "group": "表语与特殊结构的配合",
+          "h": "配合的边缘情形（avoir l'air、tout 等）",
+          "text": "五类较细的配合现象读到能认即可：avoir l'air + 形容词在现代法语中多直接随主语配合（Elle a l'air contente）；ou / ni 连接的并列名词按语义选择单数或复数配合；des plus + 形容词通常用复数（des plus intéressants），而 le plus … possible 中的 possible 不变；并列单数修饰同一复数类别名词时各取单数（les langues française et anglaise）；副词 tout 虽一般不变，但在辅音或嘘音 h 开头的阴性形容词前仍配合阴阳性与单复数（toute petite、toutes contentes），遇元音或哑音 h 开头则保持不变（tout étonnée）。",
+          "formula": [
+            "avoir l'air 多随主语；ou / ni 按语义；des plus + 复数 / le plus … possible 不变",
+            "les langues française et anglaise 各取单数；副词 tout：toute petite ↔ tout étonnée"
+          ],
+          "ex": [
+            [
+              "Elle a l'air content{a:e}, mais ni la pluie ni le vent ne semblent trop fort{a:s}.",
+              "她看起来很开心，但雨和风似乎都不算太猛。",
+              "avoir l'air 多随主语配合；ou / ni 按意义配合，读到能认"
+            ],
+            [
+              "Elle étudie les langues français{a:e} et anglais{a:e}, le plus sérieusement possible, dans des cours des plus stimulant{a:s}.",
+              "她尽可能认真地学习法语和英语，课程非常富有启发。",
+              "各取单数；possible 不变；des plus 后用复数"
+            ],
+            [
+              "Elle était tout{a:e} petite quand elle est arrivée, et tout étonnée devant la mer.",
+              "她来的时候还很小，面对大海惊叹不已。",
+              "副词 tout 在辅音开头阴性词前配合 toute，元音前不变 tout"
+            ]
+          ]
+        },
+        {
           "id": "adj-fol-mol-literary",
           "tier": "detail",
           "group": "书面形态、不变词与复合形容词",
           "h": "书面语 fol / mol 与 -gu 的分音符",
-          "text": "fou 和 mou 在元音或哑音 h 开头的阳性单数名词前有书面特殊形式 {a:fol}、{a:mol}（un fol espoir、un mol oreiller；阴性为 folle、molle）。以 -gu 结尾的形容词（aigu、ambigu、contigu）变阴性时须加分音符以保留 [y] 的读音：传统拼法将分音符加在 e 上（aiguë、ambiguë），1990 年正字法改加在 u 上（aigüe、ambigüe），两种拼写均被接受。",
+          "text": "这两组书面形态与正字法细节读到能认即可：fou 和 mou 在元音或哑音 h 开头的阳性单数名词前有书面特殊形式 {a:fol}、{a:mol}（un fol espoir、un mol oreiller；阴性为 folle、molle）。以 -gu 结尾的形容词（aigu、ambigu、contigu）变阴性时须加分音符以保留 [y] 的读音：传统拼法将分音符加在 e 上（aiguë、ambiguë），1990 年正字法改加在 u 上（aigüe、ambigüe），两种拼写均被接受。",
           "formula": [
             "书面元音阳单前：fou → {a:fol}、mou → {a:mol}",
             "-gu 阴性：传统 aiguë / ambiguë = 1990 正字法 aigüe / ambigüe"
@@ -1586,7 +2101,7 @@
           "tier": "detail",
           "group": "书面形态、不变词与复合形容词",
           "h": "chic、super、cool 等不变或部分不变形容词",
-          "text": "口语与日常高频外来或缩略形容词中，super、sympa、cool、snob、sexy 等通常不随阴性变词尾；super 通常性数均不变（des idées super、des films super），chic 阴性不变、复数一般加 -s（une robe chic、des robes chics），sympa 日常书面与口语复数常加 -s（des amis sympas）。",
+          "text": "口语与日常高频外来或缩略形容词的配合习惯读到能认即可：super、sympa、cool、snob、sexy 等通常不随阴性变词尾；super 通常性数均不变（des idées super、des films super），chic 阴性不变、复数一般加 -s（une robe chic、des robes chics），sympa 日常书面与口语复数常加 -s（des amis sympas）。",
           "formula": [
             "super（通常性数不变）；chic → 阴性不变、复数 chic{a:s}；sympa → 阴性不变、复数 sympa{a:s}"
           ],
@@ -1608,7 +2123,7 @@
           "tier": "detail",
           "group": "书面形态、不变词与复合形容词",
           "h": "复合形容词的配合规律",
-          "text": "由两个形容词并列构成、共同修饰名词的复合形容词，两部分通常同时配合（des enfants sourds-muets）。若第一部分作副词用（une fillette nouveau-née 中 nouveau 意为「刚刚」）、或为介词及带 -o / -i 的构词成分（franco-、socio-、tragi-），第一部分不变，仅第二部分配合（des relations franco-allemandes、une pièce tragi-comique、les avant-dernières pages）。",
+          "text": "复合形容词的配合规律在书面阅读中读到能认即可：由两个形容词并列构成、共同修饰名词的复合形容词，两部分通常同时配合（des enfants sourds-muets）。若第一部分作副词用（une fillette nouveau-née 中 nouveau 意为「刚刚」）、或为介词及带 -o / -i 的构词成分（franco-、socio-、tragi-），第一部分不变，仅第二部分配合（des relations franco-allemandes、une pièce tragi-comique、les avant-dernières pages）。",
           "formula": [
             "形容词 + 形容词：两部分均配合（sourd{a:s}-muet{a:s}）",
             "副词 / -o / -i 构词成分 + 形容词：仅第二部分配合（franco-allemand{a:es}、nouveau-né{a:e}）"
@@ -1841,6 +2356,54 @@
           "right": "J'ai attendu deux heures et demi{a:e}.",
           "why": "以为 deux heures 是复数，demie 也要加 -s。后置的 demie 只随 heure 变阴性，不加复数 -s（指「半个」小时）。",
           "tag": "adj-demi-nu"
+        },
+        {
+          "wrong": "Ma voisine est très content de son voyage.",
+          "right": "Ma voisine est très content{a:e} de son voyage.",
+          "why": "漏掉了表语形容词的阴性配合。主语 ma voisine 是阴性单数，表语须随主语加 -e 写作 contente。",
+          "tag": "adj-regular"
+        },
+        {
+          "wrong": "Elle porte une chemise blance aujourd'hui.",
+          "right": "Elle porte une chemise blan{a:che} aujourd'hui.",
+          "why": "直接按规则在 blanc 后加 -e。-c 结尾的 blanc、franc 阴性变为 -che（blanche、franche）。",
+          "tag": "adj-et-c-irreg"
+        },
+        {
+          "wrong": "Ce rapport évoque des problèmes sociales.",
+          "right": "Ce rapport évoque des problèmes soci{a:aux}.",
+          "why": "误以为 problème 是阴性而配了阴性复数 sociales。problème 为阳性名词，-al 结尾的 social 阳性复数变 sociaux。",
+          "tag": "adj-plural-al-eau"
+        },
+        {
+          "wrong": "Ces chaussures coûtent chères.",
+          "right": "Ces chaussures coûtent cher.",
+          "why": "把修饰动词的 cher 当成了表语去配合 chaussures。coûter cher 中的 cher 作副词修饰动词，性数不变。",
+          "tag": "adj-as-adverb"
+        },
+        {
+          "wrong": "Nous sommes restés ensembles toute la soirée.",
+          "right": "Nous sommes restés ensemble toute la soirée.",
+          "why": "看到复数主语 nous 就给 ensemble 加了 -s。ensemble 是副词，不随主语性数变化。",
+          "tag": "adj-invariable-words"
+        },
+        {
+          "wrong": "Les spectateurs sont restés debouts jusqu'à la fin.",
+          "right": "Les spectateurs sont restés debout jusqu'à la fin.",
+          "why": "把 debout 当成普通形容词加了复数 -s。debout 是副词，性数始终不变。",
+          "tag": "adj-invariable-words"
+        },
+        {
+          "wrong": "Je trouve ces exercices très difficile.",
+          "right": "Je trouve ces exercices très difficile{a:s}.",
+          "why": "漏掉了宾语表语的复数配合。trouver 后的宾语表语须随直接宾语 ces exercices 配合，加 -s 写作 difficiles。",
+          "tag": "adj-attribut-agree"
+        },
+        {
+          "wrong": "La mer, c'est belle en été.",
+          "right": "La mer, c'est {a:beau} en été.",
+          "why": "顺着前面的阴性名词 la mer 配了阴性 belle。c'est 后的形容词作中性概括评价，须用阳性单数 beau。",
+          "tag": "adj-attribut-agree"
         }
       ],
       "pairs": [
@@ -1952,7 +2515,60 @@
         { "match": "Tous les élèves ont réussi leur examen sans exception.", "drop": true },
         { "match": "Ne sois pas trouillard, saute dans l'eau!", "drop": true },
         { "match": "Son mari, au contraire, est mal habillé, négligé et mal coiffé.", "g": "adj-regular" },
-        { "match": "Son visage épanoui rayonnait de pure joie.", "g": "adj-regular", "tier": "detail" }
+        { "match": "Son visage épanoui rayonnait de pure joie.", "g": "adj-regular", "tier": "detail" },
+        { "match": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère.", "g": "adj-regular" },
+        { "match": "Dans « Ma petite sœur dort déjà », « petite » se prononce /pətit/.", "g": "adj-regular" },
+        { "match": "Ma voisine est très content de son voyage.", "g": "adj-regular" },
+        { "match": "Julien est vraiment une personne très gentille.", "g": "adj-regular" },
+        { "match": "Pour la cérémonie, la jupe et le pull sont tous les deux noirs.", "g": "adj-mixed-gender" },
+        { "match": "Pour le printemps, elle a acheté un pull et une jupe verts.", "g": "adj-mixed-gender" },
+        { "match": "La musique reste une force créatrice pour ces jeunes artistes.", "g": "adj-suffix-families" },
+        { "match": "C'est une femme très heureux dans son métier.", "g": "adj-suffix-families" },
+        { "match": "Sa première tentative a été complètement nulle.", "g": "adj-suffix-families" },
+        { "match": "Dans ce film d'aventure, c'est un bel héros très courageux.", "g": "adj-bel-nouvel-vieil" },
+        { "match": "Sa réponse est très discrète, mais sa liste est complète.", "g": "adj-et-c-irreg" },
+        { "match": "Ma réponse est complette.", "g": "adj-et-c-irreg" },
+        { "match": "L'école publique du quartier organise une exposition demain.", "g": "adj-et-c-irreg" },
+        { "match": "Après cette longue marche, nous buvons une tisane douce.", "g": "adj-et-c-irreg" },
+        { "match": "Elle porte une chemise blance aujourd'hui.", "g": "adj-et-c-irreg" },
+        { "match": "Chaque dimanche, nous déjeunons chez ma grand-mère.", "g": "adj-et-c-irreg" },
+        { "match": "Cette petite fille est très maligne, et l'eau de la source est fraîche.", "g": "adj-et-c-irreg", "tier": "detail" },
+        { "match": "C'est sa chanson favorite, et il a raconté une histoire rigolote.", "g": "adj-et-c-irreg", "tier": "detail" },
+        { "match": "Ces chantiers navals emploient des ingénieurs venus de toute l'Europe.", "g": "adj-plural-al-eau", "tier": "detail" },
+        { "match": "En hiver, des vents glacials soufflent sur le plateau.", "g": "adj-plural-al-eau", "tier": "detail" },
+        { "match": "Ce rapport évoque des problèmes sociales.", "g": "adj-plural-al-eau" },
+        { "match": "Elle porte des chaussures marrons.", "g": "adj-color-invar" },
+        { "match": "Pour la fête, elles portent des robes roses très légères.", "g": "adj-color-invar" },
+        { "match": "Il a acheté deux chemises bleu marine pour son travail.", "g": "adj-color-invar" },
+        { "match": "Elle a les yeux verts clairs.", "g": "adj-color-invar" },
+        { "match": "Devant la mairie flottent des drapeaux bleu et blanc.", "g": "adj-color-invar", "tier": "detail" },
+        { "match": "Le train arrive dans une demi-heure.", "g": "adj-demi-nu" },
+        { "match": "La réunion a duré deux heures et demie.", "g": "adj-demi-nu" },
+        { "match": "J'ai attendu deux heures et demies.", "g": "adj-demi-nu" },
+        { "match": "Sur la plage, les enfants courent nu-pieds jusqu'à l'eau.", "g": "adj-demi-nu", "tier": "detail" },
+        { "match": "Ces fleurs du jardin sentent vraiment bon.", "g": "adj-as-adverb" },
+        { "match": "Ces valises sont lourdes, même si ce sac ne pèse pas lourd.", "g": "adj-as-adverb" },
+        { "match": "Ces chaussures coûtent chères.", "g": "adj-as-adverb" },
+        { "match": "Après ce voyage, mes cousines sont très bien à Bordeaux.", "g": "adj-invariable-words" },
+        { "match": "Nous sommes restés ensembles toute la soirée.", "g": "adj-invariable-words" },
+        { "match": "Les spectateurs sont restés debouts jusqu'à la fin.", "g": "adj-invariable-words" },
+        { "match": "Dans ce magasin, on trouve des vêtements bon marché de bonne qualité.", "g": "adj-invariable-words" },
+        { "match": "Madame Dupont, vous êtes déjà prête pour l'entretien ?", "g": "adj-attribut-agree" },
+        { "match": "J'ai lu ses deux romans et je les trouve vraiment intéressants.", "g": "adj-attribut-agree" },
+        { "match": "Je trouve ces exercices très difficile.", "g": "adj-attribut-agree" },
+        { "match": "La musique classique, c'est vraiment apaisant.", "g": "adj-attribut-agree" },
+        { "match": "La mer, c'est belle en été.", "g": "adj-attribut-agree" },
+        { "match": "Mes amis et moi, on est vraiment contents de ce voyage.", "g": "adj-attribut-agree" },
+        { "match": "Après cette promenade, cette petite fille a l'air très contente.", "g": "adj-agree-edge-cases" },
+        { "match": "Ni la pluie ni le vent ne semblent assez forts pour arrêter la course.", "g": "adj-agree-edge-cases" },
+        { "match": "Elle a posé les questions les plus précises possible.", "g": "adj-agree-edge-cases" },
+        { "match": "Dans ce lycée, on enseigne les langues française et anglaise.", "g": "adj-agree-edge-cases" },
+        { "match": "En ouvrant le paquet, elle était toute contente et tout étonnée.", "g": "adj-agree-edge-cases" },
+        { "match": "Malgré les obstacles, il gardait un fol espoir de réussir.", "g": "adj-fol-mol-literary" },
+        { "match": "Le médecin a vite diagnostiqué une douleur aiguë.", "g": "adj-fol-mol-literary" },
+        { "match": "Nous avons rencontré des voisins très sympas et vu des films super.", "g": "adj-chic-super-invar" },
+        { "match": "Ce centre accompagne des enfants sourds-muets depuis vingt ans.", "g": "adj-compound-agree" },
+        { "match": "Le sommet célèbre les relations franco-allemandes et les projets culturels communs.", "g": "adj-compound-agree" }
       ]
     },
     "present": {
@@ -4974,7 +5590,7 @@
     "partitif": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "说不可数事物（咖啡、水、耐心、运动）的「一些」时，法语用部分冠词 {p:du} / {p:de la} / {p:de l'}。核心层先掌握基本形式、绝对否定变 de、数量词后用 de 以及喜好动词用定冠词；进阶层理清 être 否定保留冠词、faire / jouer + 活动或乐器、常用零冠词搭配、avoir besoin / envie de 与前置复数形容词；细节层补充 bien / la plupart 保留冠词、avec + 抽象名词和嘘音 h 前的部分冠词。",
+      "intro": "说不可数事物（咖啡、水、耐心、运动）的「一些」时，法语用部分冠词 {p:du} / {p:de la} / {p:de l'}。核心层先掌握基本形式、绝对否定变 de、数量词后用 de、喜好动词用定冠词以及可数与不可数的切换；进阶层理清 être 否定保留冠词、faire / jouer + 活动或乐器、常用零冠词搭配、avoir besoin / envie de、前置复数形容词与代词 en 替代；细节层补充 bien / la plupart 与数量词特例、avec + 抽象名词和嘘音 h 前的部分冠词。",
       "motto": "不可数用 du / de la / de l'，否定与数量变 de；喜好用定冠，être 否定不变",
       "decide": [
         "是常见零冠词结构吗（être + 无修饰职业、avoir faim / soif / peur / sommeil、sans + 名词、en + 交通工具）？ → 不加冠词",
@@ -5011,7 +5627,7 @@
           "tier": "core",
           "group": "部分冠词与核心变化",
           "h": "部分冠词的基本形式",
-          "text": "部分冠词放在不可数名词前，表示「一些、一定量的」：食物饮料（du pain、de l'eau）、物质（du bois）、抽象概念（du courage、de la patience）。阳性辅音开头用 {p:du}，阴性辅音开头用 {p:de la}，元音或哑音 h 开头不分阴阳用 {p:de l'}；可数名词复数用 des。注意和不定冠词的区别：du pain 是「一些面包」，un pain 是「一整条面包」。",
+          "text": "部分冠词放在不可数名词前，表示「一些、一定量的」：食物饮料（du pain、de l'eau）、物质（du bois）、抽象概念（du courage、de la patience）。阳性辅音开头用 {p:du}，阴性辅音开头用 {p:de la}，元音或哑音 h 开头不分阴阳用 {p:de l'}；可数名词复数用 des。若特指眼前或语境中明确的那一份，则改用定冠词（Passe-moi {a:le} sel）。注意和不定冠词的区别：du pain 是「一些面包」，un pain 是「一整条面包」。",
           "formula": [
             "不可数名词：{p:du}（阳）/ {p:de la}（阴）/ {p:de l'}（元音或哑音 h）",
             "可数名词：复数 → {p:des}；单数 → un / une"
@@ -5031,6 +5647,11 @@
               "Elle achète {p:des} pommes et {p:du} fromage.",
               "她买些苹果和奶酪。",
               "可数复数 → des；不可数 → du"
+            ],
+            [
+              "Passe-moi {a:le} sel qui est près de toi.",
+              "把你旁边的盐递给我。",
+              "特指具体那一份用定冠词 le，不用部分冠词"
             ]
           ]
         },
@@ -5039,7 +5660,7 @@
           "tier": "core",
           "group": "部分冠词与核心变化",
           "h": "绝对否定里部分冠词与不定冠词变 de",
-          "text": "在绝对否定（ne … pas / plus / jamais 等）中，直接宾语位置上的部分冠词（du / de la / de l'）和不定冠词（un / une / des）改用裸 {p:de}（元音或哑音 h 前写 {p:d'}），表示数量归零。但如果否定的是特指对象（定冠词本就不表数量）、限制结构 {k:ne} … {k:que}（「只」），或更正对比 pas … mais（「不是 A，而是 B」），原冠词保持不变。",
+          "text": "在绝对否定（ne … pas / plus / jamais 等，含 il n'y a pas de 与不定式否定 ne pas boire d'alcool）中，直接宾语位置上的部分冠词（du / de la / de l'）和不定冠词（un / une / des）改用裸 {p:de}（元音或哑音 h 前写 {p:d'}），表示数量归零。但如果否定的是特指对象（定冠词本就不表数量）或限制结构 {k:ne} … {k:que}（「只」），原冠词保持不变。更正对比 pas … mais（「不是 A，而是 B」）或强调只否定数量（pas un seul）时也可保留原冠词，这两种边界读到能认即可（详辨见 B2「冠词的细节」）。",
           "formula": [
             "绝对否定（数量归零）：{k:ne} … {k:pas} / {k:plus} / {k:jamais} + {p:de} / {p:d'} + 名词",
             "保留冠词：否定特指对象（le / la）、{k:ne} … {k:que}、pas … mais、être 的否定"
@@ -5064,6 +5685,21 @@
               "Je ne bois pas {p:du} thé, mais {p:du} café.",
               "我喝的不是茶，而是咖啡。",
               "pas … mais（更正对比）不归零 → du 保留"
+            ],
+            [
+              "Il n'y a pas {p:de} lait dans le frigo, et il n'a pas {p:de} frères.",
+              "冰箱里没有牛奶，而且他没有兄弟。",
+              "il n'y a pas de、绝对否定下 du / des 均变 de"
+            ],
+            [
+              "Le médecin lui conseille de ne pas boire {p:d'}alcool.",
+              "医生建议他不要喝酒。",
+              "不定式否定同样触发 de / d'"
+            ],
+            [
+              "Il n'a pas {a:un} seul ami dans cette ville.",
+              "他在这座城市里连一个朋友都没有。",
+              "只否定数量「一个也没有」时保留 un，读到能认"
             ]
           ]
         },
@@ -5072,7 +5708,7 @@
           "tier": "core",
           "group": "部分冠词与核心变化",
           "h": "数量词与容器单位后用 de",
-          "text": "数量副词（beaucoup、trop、peu、un peu、assez、plus、moins、tant）以及计量容器名词（un kilo、une bouteille、un verre、une tasse）后接泛指名词时，直接用裸 {p:de} / {p:d'}，不再加部分冠词或复数冠词 des。注意区分 un peu de（一点儿，偏肯定）与 peu de（很少，几乎没有）。",
+          "text": "数量副词（beaucoup、trop、peu、un peu、assez、plus、moins、tant）以及计量容器名词（un kilo、une bouteille、un verre、une tasse）后接泛指名词时，直接用裸 {p:de} / {p:d'}，不再加部分冠词或复数冠词 des。注意区分 un peu de（一点儿，偏肯定，用于不可数名词）与 peu de（很少，几乎没有）；说「几个」接可数复数名词用 quelques（quelques amis）。此外，quelques、plusieurs 和数词本身已是限定词，后面直接接名词，不加 de（quelques questions、trois livres）。",
           "formula": [
             "数量副词（beaucoup / trop / peu / assez / un peu…）+ {p:de} / {p:d'} + 名词",
             "容器 / 单位名词（un kilo / une bouteille / une tasse…）+ {p:de} / {p:d'} + 名词"
@@ -5092,6 +5728,16 @@
               "Il met un peu {p:de} sel, mais il reste peu {p:d'}huile.",
               "他放一点儿盐，但油剩得很少。",
               "un peu de（一点儿）对比 peu de（很少）"
+            ],
+            [
+              "Il lui reste un peu {p:de} temps, et elle a invité {a:quelques} amis.",
+              "她还剩一点儿时间，并邀请了几个朋友。",
+              "un peu de 用于不可数，可数复数「几个」用 quelques"
+            ],
+            [
+              "Nous avons {a:quelques} questions et {a:plusieurs} idées à partager.",
+              "我们有几个问题和好几个想法要分享。",
+              "quelques、plusieurs 和数词后直接接名词，不加 de"
             ]
           ]
         },
@@ -5124,6 +5770,34 @@
           ]
         },
         {
+          "id": "count-vs-mass",
+          "tier": "core",
+          "group": "部分冠词与核心变化",
+          "h": "可数与不可数：du pain / un pain",
+          "text": "同一个食物或物质名词，说不计个数的「一些」用部分冠词（{p:du} pain、{p:du} poulet），按整条、整只、杯数或品种重新计数时转用不定冠词单数（{a:un} pain「一整条面包」、{a:un} poulet「一整只鸡」、{a:un} café「一杯咖啡」、{a:un} vin léger「一款清淡的酒」）。可数名词数量不定时，单数用 {a:un} / {a:une}，复数用 {a:des}。",
+          "formula": [
+            "不可数「一些」：{p:du} pain / {p:du} poulet ↔ 按个体或份数计数：{a:un} pain / {a:un} poulet / {a:un} café",
+            "可数名词：单数 {a:un} / {a:une}；复数 {a:des}"
+          ],
+          "ex": [
+            [
+              "À table, on mange {p:du} pain, mais à la boulangerie, j'achète {a:un} pain complet.",
+              "吃饭时大家吃点面包，但在面包店我买一整条全麦面包。",
+              "du pain 表「一些」，un pain 表「一整条」"
+            ],
+            [
+              "Je prends {a:un} café et {p:du} poulet, alors qu'il prépare {a:un} poulet rôti.",
+              "我点一杯咖啡和一些鸡肉，而他在做一整只烤鸡。",
+              "按杯数或整只个体计数改用 un"
+            ],
+            [
+              "Dans mon sac, il y a {a:une} pomme et {a:des} biscuits.",
+              "我包里有一个苹果和一些饼干。",
+              "可数单数用 un / une，可数复数用 des"
+            ]
+          ]
+        },
+        {
           "id": "etre-neg-keep",
           "tier": "advanced",
           "group": "常见例外与高频搭配",
@@ -5150,10 +5824,10 @@
           "tier": "advanced",
           "group": "常见例外与高频搭配",
           "h": "faire + 活动与 jouer de + 乐器",
-          "text": "faire + 运动或活动（faire du sport、faire de la natation、faire de l'équitation）里的 du / de la / de l' 是部分冠词，绝对否定必变 {p:de} / {p:d'}（Je ne fais pas de sport）。jouer de + 乐器（jouer du piano、jouer de la guitare）里的 de 本身属于介词搭配，规范法语否定可保留 du / de la（Il ne joue plus du violon），日常口语与教材中也常见改为 de（Il ne joue plus de violon），两种均被接受。",
+          "text": "faire + 运动或活动（faire du sport、faire de la natation、faire de l'équitation）里的 du / de la / de l' 是部分冠词，绝对否定必变 {p:de} / {p:d'}（Je ne fais pas de sport）。jouer de + 乐器（jouer du piano、jouer de la guitare）对比 jouer à + 球类或游戏（jouer {p:au} foot）；乐器否定保留 du / de la（Il ne joue plus du violon）或改写为 de（Il ne joue plus de violon）都见得到，读到能认即可。faire du piano 表示「学钢琴或弹钢琴」，同样读到能认。此外，faire la vaisselle / la cuisine / les courses 是固定家务说法（faire des courses、faire de la cuisine 也正确）；运动与出行须区分 faire {p:du} vélo（运动）与 aller {p:à} vélo（出行）。",
           "formula": [
             "faire + 活动：肯定 {p:du} / {p:de la} / {p:de l'} → 绝对否定 {p:de} / {p:d'}",
-            "jouer de + 乐器：肯定 {p:du} / {p:de la} / {p:de l'}；否定保留 {p:du} / {p:de la} 或改 {p:de} 均可"
+            "jouer de + 乐器（否定 du / de 均可）对比 jouer à + 球类；faire la vaisselle / les courses"
           ],
           "ex": [
             [
@@ -5170,6 +5844,21 @@
               "Depuis son accident, elle ne fait plus {p:d'}équitation.",
               "自从那次意外后，她不再骑马了。",
               "faire de l'équitation 否定后变 d'"
+            ],
+            [
+              "Il joue {p:au} tennis le mardi, tandis que sa sœur joue {p:du} violon et ne joue plus {p:de} flûte.",
+              "他周二打网球，而他妹妹拉小提琴，不再吹长笛了。",
+              "jouer à + 球类对比 jouer de + 乐器；乐器否定用 de 或 du 均可"
+            ],
+            [
+              "Le dimanche, je fais {a:la} cuisine et {a:les} courses, puis il fait {a:la} vaisselle.",
+              "周日我做饭、采购，然后他洗碗。",
+              "固定家务表达用定冠词（faire des courses / de la cuisine 也正确）"
+            ],
+            [
+              "Il va au lycée {p:à} vélo, mais le week-end il fait {p:du} vélo et {p:du} piano.",
+              "他骑自行车去高中，周末则骑车锻炼、弹钢琴。",
+              "aller à vélo 表出行，faire du vélo / du piano 表活动与学习"
             ]
           ]
         },
@@ -5178,10 +5867,10 @@
           "tier": "advanced",
           "group": "常见例外与高频搭配",
           "h": "A1 高频零冠词固定结构",
-          "text": "几类入门高频结构里名词前不加冠词：être / devenir 后接无修饰语的职业、身份或国籍（Elle est médecin）；固定动词短语 avoir faim / soif / peur / sommeil / raison / besoin；介词 {p:sans} + 泛指名词（sans sucre、sans manteau）；{p:en} + 交通工具、材料或状态（en métro、en bois、en colère）；以及「名词 + de + 类别名词」（un professeur de musique）。完整零冠词边界见 B2「冠词的细节」。",
+          "text": "几类入门高频结构里名词前不加冠词：être / devenir 后接无修饰语的职业、身份或国籍（Elle est médecin）；固定动词短语 avoir faim / soif / peur / sommeil / raison / besoin；介词 {p:sans} + 泛指名词（sans sucre、sans manteau，对比 avec 后接具体食材须带部分冠词：avec du lait）；{p:en} + 交通工具、材料或状态（en métro、en bois、en colère）；以及「名词 + de + 类别名词」（un professeur de musique）。完整零冠词边界见 B2「冠词的细节」。",
           "formula": [
             "être / devenir + 无修饰职业；avoir faim / soif / peur / sommeil",
-            "{p:sans} / {p:en} + 泛指无冠词名词；名词 + {p:de} + 类别名词"
+            "{p:sans} / {p:en} + 泛指无冠词名词（对比 avec du lait）；名词 + {p:de} + 类别名词"
           ],
           "ex": [
             [
@@ -5193,6 +5882,16 @@
               "Je prends mon café {p:sans} sucre, et les enfants ont faim.",
               "我喝咖啡不加糖，孩子们很饿。",
               "sans + 泛指名词、avoir faim 均不用冠词"
+            ],
+            [
+              "Je bois mon thé {p:avec} {p:du} lait, mais elle le prend {p:sans} lait.",
+              "我喝茶加牛奶，而她不加牛奶。",
+              "avec 后具体食材带部分冠词，sans 后泛指零冠词"
+            ],
+            [
+              "Son cousin est un professeur {p:de} musique très apprécié.",
+              "他表哥是一位很受欢迎的音乐老师。",
+              "名词 + de + 类别名词不加冠词"
             ]
           ]
         },
@@ -5215,6 +5914,11 @@
               "En hiver, on a souvent envie {p:de} soupe chaude et {p:de} soleil.",
               "冬天人们常常想喝点热汤，也盼着出太阳。",
               "avoir envie de 后接泛指名词用裸 de"
+            ],
+            [
+              "J'ai besoin {p:d'}un dictionnaire et j'ai besoin {p:du} dossier que tu as préparé.",
+              "我需要一本词典，也需要你准备好的那份文件。",
+              "单数可数保留 d'un；特指对象定冠词回归并缩合"
             ]
           ]
         },
@@ -5223,9 +5927,10 @@
           "tier": "advanced",
           "group": "常见例外与高频搭配",
           "h": "前置复数形容词前 des → de",
-          "text": "规范书面语中，当形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de beaux parcs、de bonnes idées、d'autres questions）；若形容词在名词后面（des musées intéressants）、属于固化复合名词（des petits pois、des jeunes gens）或是 de + les，则保留 des（详则见 B2「冠词的细节」）。",
+          "text": "正式书面语中，当形容词紧放在复数名词前面时，不定冠词复数 des 改用 {p:de} / {p:d'}（de beaux parcs、de bonnes idées）；其中 d'autres + 复数名词表「另一些」，区别于缩合 des autres（de + les autres）。日常口语里 des + 前置形容词也常见，读到能认即可。若形容词在名词后面（des musées intéressants）或属于固化复合名词（des petits pois、des jeunes gens），则保留 des（详则见 B2「冠词的细节」）。",
           "formula": [
-            "书面语：{p:de} / {p:d'} + 复数形容词 + 复数名词（名词 + 形容词仍用 des）"
+            "正式书面语：{p:de} / {p:d'} + 复数形容词 + 复数名词（d'autres ≠ des autres）",
+            "固化搭配（des petits pois、des jeunes gens）与后置形容词保留 des"
           ],
           "ex": [
             [
@@ -5237,6 +5942,44 @@
               "Elle a {p:de} bonnes idées et visite {a:des} musées intéressants.",
               "她有好主意，也参观有趣的博物馆。",
               "前置形容词用 de；后置形容词保留 des"
+            ],
+            [
+              "Au marché, j'ai entendu une cliente dire : « J'ai acheté {a:des} jolies fleurs. »",
+              "在市场上，我听到一位女顾客说：「我买了些漂亮的花。」",
+              "顾客的原话是日常口语：des + 前置形容词常见，读到能认"
+            ],
+            [
+              "Il achète {a:des} petits pois et salue {a:des} jeunes gens dans la rue.",
+              "他买了些豌豆，在街上向几位年轻人打招呼。",
+              "固化复合名词保留 des，不变 de"
+            ]
+          ]
+        },
+        {
+          "id": "partitif-en",
+          "tier": "advanced",
+          "group": "常见例外与高频搭配",
+          "h": "用 en 代替带部分冠词或数量的名词",
+          "text": "动词前放代词 {c:en} 可以代替带部分冠词或不定冠词的名词，避免重复（Du café ? J'{c:en} veux）。否定时 ne … pas 包住 en 和动词（Je n'{c:en} ai pas）；原句带有数词、数量副词或单位名词时，en 代替名词本身，数词或数量词留在原位（J'{c:en} ai beaucoup、J'{c:en} veux un kilo、J'{c:en} ai trois，详则见 A2「副代词 y 和 en」）。",
+          "formula": [
+            "du / de la / de l' / des + 名词 → 动词前 {c:en}（J'{c:en} veux / Je n'{c:en} ai pas）",
+            "带数量替代：{c:en} 放动词前，数词或数量词留原位（J'{c:en} ai trois / J'{c:en} veux un kilo）"
+          ],
+          "ex": [
+            [
+              "Tu veux {p:du} fromage ? — Oui, j'{c:en} veux bien.",
+              "你要奶酪吗？——要的，给我来一点。",
+              "en 代替带部分冠词的名词 du fromage"
+            ],
+            [
+              "Il reste {p:du} sucre ? — Non, je n'{c:en} ai pas, mais lui il {c:en} a beaucoup.",
+              "还有糖吗？——没有，我没有，但他有很多。",
+              "否定与数量副词结构里均用 en 替代"
+            ],
+            [
+              "Des pommes ? J'{c:en} prends un kilo, et pour les poires, j'{c:en} achète trois.",
+              "苹果吗？我买一公斤；梨的话我买三个。",
+              "en 代替名词，单位 un kilo 与数词 trois 留在原位"
             ]
           ]
         },
@@ -5244,11 +5987,11 @@
           "id": "bien-plupart-keep",
           "tier": "detail",
           "group": "数量特例与搭配细节",
-          "h": "bien 与 la plupart 保留冠词",
-          "text": "多数数量副词后接裸 de，但表示「许多、很」的 {p:bien} 后接名词时通常保留冠词（bien du courage、bien de la patience、bien des gens，常见例外是固定搭配 bien d'autres）。la plupart 后接名词同样必带「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / de la population，详则见 B2「比例和数量」）。",
+          "h": "bien、la plupart 与数量词特例",
+          "text": "多数数量副词后接裸 de，但表示「许多、很」的 {p:bien} 后接名词时通常保留冠词（bien du courage、bien de la patience、bien des gens，常见例外是固定搭配 bien d'autres）。la plupart 后接名词同样必带「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / de la population，详则见 B2「比例和数量」）。beaucoup 等数量词后如果接特指名词或代词，则由 de + 限定词构成（beaucoup {p:des} livres que j'ai lus、beaucoup {p:des} miens）。此外，口语里常见数量词 pas mal de、plein de（plein de monde）。这些数量词特例读到能认即可。",
           "formula": [
             "bien + {p:du} / {p:de la} / {p:des}（例外：bien {p:d'}autres）",
-            "la plupart + {p:de} + 限定词（{p:des} / {p:du} / {p:de la} / {p:de} mes…）"
+            "la plupart + {p:de} + 限定词；beaucoup + {p:des} + 特指名词；口语 pas mal de / plein de"
           ],
           "ex": [
             [
@@ -5260,6 +6003,16 @@
               "{p:La plupart des} étudiants ont {p:bien des} projets.",
               "大多数学生都有不少计划。",
               "la plupart des 与 bien des 均保留冠词"
+            ],
+            [
+              "Beaucoup {p:des} invités que tu connais sont venus, ainsi que beaucoup {p:des} miens.",
+              "你认识的许多客人都来了，我的不少亲友也来了。",
+              "beaucoup 接特指对象或代词时用 de + les → des"
+            ],
+            [
+              "En été, il y a pas mal {p:de} monde et plein {p:de} concerts sur la place.",
+              "夏天广场上人不少，还有好多音乐会。",
+              "口语数量词 pas mal de、plein de 接裸 de"
             ]
           ]
         },
@@ -5268,9 +6021,9 @@
           "tier": "detail",
           "group": "数量特例与搭配细节",
           "h": "avec + 抽象名词：零冠词与修饰后回归",
-          "text": "{p:avec} 后接无修饰语的抽象名词表方式态度时相当于副词，不加冠词（avec plaisir、avec patience、avec soin）；抽象名词加上形容词修饰后一般恢复不定冠词（avec une grande patience、avec un grand courage，仅 avec grand plaisir 等极少数固定套语仍常不加；详则见 B2「冠词的细节」）。",
+          "text": "{p:avec} 后接无修饰语的抽象名词表方式态度时相当于副词，不加冠词（avec plaisir、avec patience、avec soin）；抽象名词加上形容词修饰后一般恢复不定冠词（avec une patience remarquable、avec une grande patience）；不过 grand / grande 等前置形容词构成的 avec grand soin、avec grande attention、avec grand plaisir 也常见零冠词（详则见 B2「冠词的细节」）。这类搭配在阅读里读到能认即可。",
           "formula": [
-            "{p:avec} + 无修饰抽象名词 → 无冠词；带形容词修饰 → {p:avec} {a:un} / {a:une} + 抽象名词"
+            "{p:avec} + 无修饰抽象名词 → 无冠词；带形容词修饰 → 一般用 {p:avec} {a:un} / {a:une} + 抽象名词（avec grand soin 等常见零冠词）"
           ],
           "ex": [
             [
@@ -5281,7 +6034,7 @@
             [
               "Il écoute {p:avec} {a:une} grande patience.",
               "他非常耐心地倾听。",
-              "抽象名词带形容词修饰 → 不定冠词 une 回归"
+              "抽象名词带形容词修饰 → 一般用不定冠词 une"
             ]
           ]
         },
@@ -5290,7 +6043,7 @@
           "tier": "detail",
           "group": "数量特例与搭配细节",
           "h": "嘘音 h 名词前的部分冠词",
-          "text": "部分冠词遇到以嘘音 h（h aspiré）开头的不可数名词时不省音成 de l'，仍按阴阳性写 {p:du} 或 {p:de la}：如 du hasard、du homard、de la haine、de la honte（对比哑音 h 省音：de l'huile、de l'humour、de l'herbe）。",
+          "text": "部分冠词遇到以嘘音 h（h aspiré）开头的不可数名词时不省音成 de l'，仍按阴阳性写 {p:du} 或 {p:de la}：如 du hasard、du homard、de la haine、de la honte（对比哑音 h 省音：de l'huile、de l'humour、de l'herbe）。这类嘘音 h 词读到能认即可。",
           "formula": [
             "嘘音 h 不可数名词：{p:du} hasard / homard、{p:de la} haine / honte（不省音）"
           ],
@@ -5507,6 +6260,48 @@
           "right": "J'ai envie {p:de} chocolat.",
           "why": "想说「想吃（一些）巧克力」，按肯定句 du chocolat 照搬。avoir envie de 的 de 后面泛指时不再加部分冠词。",
           "tag": "besoin-envie-de"
+        },
+        {
+          "wrong": "Je bois de la eau fraîche.",
+          "right": "Je bois {p:de l'}eau fraîche.",
+          "why": "eau 以元音开头，部分冠词不分阴阳都省音为 de l'，不写 de la。",
+          "tag": "partitif-forms"
+        },
+        {
+          "wrong": "Le matin, je bois café.",
+          "right": "Le matin, je bois {p:du} café.",
+          "why": "法语里表达「喝些咖啡」不能省去冠词，不可数阳性名词前须加部分冠词 du。",
+          "tag": "partitif-forms"
+        },
+        {
+          "wrong": "Je ne bois pas du lait.",
+          "right": "Je ne bois pas {p:de} lait.",
+          "why": "绝对否定里数量归零，部分冠词 du 须改为裸 de。",
+          "tag": "negation-de"
+        },
+        {
+          "wrong": "Il n'a pas des frères.",
+          "right": "Il n'a pas {p:de} frères.",
+          "why": "绝对否定里不定冠词复数 des 同样改为裸 de。",
+          "tag": "negation-de"
+        },
+        {
+          "wrong": "J'ai quelques de questions à poser.",
+          "right": "J'ai {a:quelques} questions à poser.",
+          "why": "quelques、plusieurs 和数词本身已是限定词，后面直接接名词，不加 de。",
+          "tag": "quantity-de"
+        },
+        {
+          "wrong": "Je n'aime pas de café.",
+          "right": "Je n'aime pas {a:le} café.",
+          "why": "喜好动词 aimer 后接定冠词谈整个类别，否定句里定冠词保持不变，不改写为 de。",
+          "tag": "preference-def"
+        },
+        {
+          "wrong": "Mon père est un ingénieur.",
+          "right": "Mon père est ingénieur.",
+          "why": "职业名词不带修饰语时，être 后面直接接职业名，不加冠词；带修饰语或用 c'est 时才加冠词。",
+          "tag": "zero-article-fixed"
         }
       ],
       "pairs": [
@@ -5609,7 +6404,46 @@
         { "match": "Ce n'est pas du café, c'est de la chicorée.", "g": "etre-neg-keep" },
         { "match": "Je ne bois que du thé vert.", "g": "negation-de" },
         { "match": "Je ne bois pas le café que tu as préparé : il est froid.", "g": "negation-de" },
-        { "match": "Il y a beaucoup de monde ce soir.", "g": "quantity-de" }
+        { "match": "Il y a beaucoup de monde ce soir.", "g": "quantity-de" },
+        { "match": "Je bois de la eau fraîche.", "g": "partitif-forms" },
+        { "match": "Chaque matin, je bois café avant de partir.", "g": "partitif-forms" },
+        { "match": "Tu peux me passer le sel qui est devant toi ?", "g": "partitif-forms" },
+        { "match": "Je ne bois pas du lait le matin.", "g": "negation-de" },
+        { "match": "Il n'a pas des frères, il est fils unique.", "g": "negation-de" },
+        { "match": "Le matin, je ne bois que de café.", "g": "negation-de" },
+        { "match": "Je ne bois pas du thé, mais du café.", "g": "negation-de", "tier": "detail" },
+        { "match": "Pour bien dormir, il vaut mieux ne pas boire de café le soir.", "g": "negation-de" },
+        { "match": "Dans ce village isolé, il n'a pas un seul voisin.", "g": "negation-de", "tier": "detail" },
+        { "match": "Il y a beaucoup des touristes en été.", "g": "quantity-de" },
+        { "match": "Il reste encore un peu de temps : nous ne sommes pas en retard.", "g": "quantity-de" },
+        { "match": "Pour ce week-end, j'ai invité quelques amis à la maison.", "g": "quantity-de" },
+        { "match": "Cet auteur a écrit plusieurs romans sur l'histoire de Lyon.", "g": "quantity-de" },
+        { "match": "J'ai quelques de questions à poser.", "g": "quantity-de" },
+        { "match": "En hiver, j'aime du chocolat chaud.", "g": "preference-def" },
+        { "match": "Quand j'ai faim dans l'après-midi, je mange du fromage et des fruits.", "g": "preference-def" },
+        { "match": "Pour le pique-nique, achète un pain entier à la boulangerie.", "g": "count-vs-mass" },
+        { "match": "Au comptoir, le client commande un deuxième café allongé.", "g": "count-vs-mass" },
+        { "match": "Elle a mis des oranges et une banane dans la corbeille.", "g": "count-vs-mass" },
+        { "match": "Depuis son déménagement, Claire ne joue plus du piano.", "g": "faire-jouer-partitif", "tier": "detail" },
+        { "match": "Après les cours, les enfants jouent au foot dans la cour.", "g": "faire-jouer-partitif" },
+        { "match": "Après le repas, c'est toi qui fais la vaisselle ce soir.", "g": "faire-jouer-partitif" },
+        { "match": "Chaque matin, Paul va au travail à vélo.", "g": "faire-jouer-partitif" },
+        { "match": "Depuis l'âge de six ans, Léa fait du piano au conservatoire.", "g": "faire-jouer-partitif", "tier": "detail" },
+        { "match": "Le matin, je mange mes tartines avec du beurre et de la confiture.", "g": "zero-article-fixed" },
+        { "match": "Elle suit des cours avec une professeure de violon.", "g": "zero-article-fixed" },
+        { "match": "Pour noter son numéro, j'ai besoin d'un stylo.", "g": "besoin-envie-de" },
+        { "match": "À l'oral : « On a vu des beaux films pendant le festival ! »", "g": "adj-before-plural-de", "tier": "detail" },
+        { "match": "Pour accompagner le rôti, j'ai préparé des petits pois.", "g": "adj-before-plural-de" },
+        { "match": "— Tu bois du thé le matin ? — Oui, j'en bois tous les jours.", "g": "partitif-en" },
+        { "match": "— Il y a encore du pain ? — Non, il n'y en a plus.", "g": "partitif-en" },
+        { "match": "— Tu as combien de frères ? — J'en ai deux.", "g": "partitif-en" },
+        { "match": "Pour mener ce projet, il faudra bien du courage.", "g": "bien-plupart-keep" },
+        { "match": "La plupart des voyageurs préfèrent réserver leur billet en ligne.", "g": "bien-plupart-keep" },
+        { "match": "Parmi les invités à la cérémonie, il y avait beaucoup des miens.", "g": "bien-plupart-keep" },
+        { "match": "À l'oral : « Ce soir, il y a plein de monde devant le cinéma ! »", "g": "bien-plupart-keep" },
+        { "match": "Elle a accepté notre invitation avec plaisir.", "g": "avec-abstract-noun" },
+        { "match": "Le professeur a relu nos copies avec une grande attention.", "g": "avec-abstract-noun" },
+        { "match": "Pour le réveillon, ils ont préparé du homard.", "g": "h-aspire-partitif" }
       ]
     },
     "poss-dem": {
@@ -7803,7 +8637,7 @@
     "pluriel": {
       "format": "tiered",
       "category": "determiner",
-      "intro": "法语名词与形容词的复数多数加不发音的 {a:-s}，听觉上靠冠词区分，以 -s、-x、-z 结尾的词不变。核心层先掌握一般加 -s、冠词发音信号、-eau / -au / -eu 加 -x 以及 -al 变 -aux；进阶层攻克可变形容词阴性复数、-ail 与 -ou 七词例外、高频不规则复数与普通姓氏不变；细节层补充 ciel / aïeul 双复数、复合名词及常用复数名词。",
+      "intro": "法语名词与形容词的复数多数加不发音的 {a:-s}，听觉上靠冠词区分，以 -s、-x、-z 结尾的词不变。核心层先掌握一般加 -s、冠词发音信号、-eau / -au / -eu 加 -x 以及 -al 变 -aux；进阶层攻克可变形容词阴性复数、-ail 与 -ou 七词例外、高频不规则复数、普通姓氏不变、名词短语数的一致、常用复数名词及高频复合名词；细节层补充 ciel / aïeul 双复数、复合名词细则及外来词复数。",
       "motto": "一般加 s，s/x/z 不变；eau/au/eu 加 x，al 多变 aux，ou 七词加 x；可变形容词阴复加 s",
       "decide": [
         "先看是不是姓氏或可变形容词的阴性复数？ → 普通姓氏表一家人时通常不变（les Martin、les Moreau）；先排除不变形容词（如 marron、orange、super），其余可变形容词的阴性复数规则加 -s（nationales、belles），不受 -al / -eau 变化影响",
@@ -7845,10 +8679,10 @@
           "tier": "core",
           "group": "复数基本规律与词尾变体",
           "h": "一般加 -s 与 -s / -x / -z 不变",
-          "text": "法语名词和形容词的复数多数直接在单数词尾加 {a:-s}（un livre → des livres、une valise → des valises）。原词本身以 -s、-x、-z 结尾时复数词形不变：un pays → des pays、un prix → des prix、un nez → des nez、un fils → des fils、un mois → trois mois；阳性形容词 gris、heureux、mauvais 同样不变。",
+          "text": "法语名词和形容词的复数多数直接在单数词尾加 {a:-s}（un livre → des livres、une valise → des valises）。原词本身以 -s、-x、-z 结尾时复数词形不变：un pays → des pays、un prix → des prix、un nez → des nez、un fils → des fils、un mois → trois mois；阳性形容词 gris、heureux、mauvais 同样不变。此外，字母和数字用作名词时复数不变（trois 7、deux a），这类用法读到能认即可。",
           "formula": [
             "一般名词 / 形容词 + {a:s}（un livre → des livre{a:s}）",
-            "-s / -x / -z 结尾：复数不变（des pays、des prix、des nez、des chats gris）"
+            "-s / -x / -z 结尾及字母数字作名词：复数不变（des pays、des prix、trois 7）"
           ],
           "ex": [
             [
@@ -7862,9 +8696,9 @@
               "pays、prix、mois 原词以 -s / -x 结尾，复数不变"
             ],
             [
-              "Ces petit{a:s} chat{a:s} gris ont des nez roses.",
-              "这些灰色的小猫有着粉红的鼻子。",
-              "petit / chat 加 -s；gris、nez 以 -s / -z 结尾不变"
+              "Ces petit{a:s} chat{a:s} gris ont des nez roses, et son numéro contient trois 7 et deux a.",
+              "这些灰色的小猫有着粉红的鼻子，他的号码里包含三个 7 和两个字母 a。",
+              "petit / chat 加 -s；gris、nez 及数字字母作名词不变"
             ]
           ]
         },
@@ -7873,10 +8707,10 @@
           "tier": "core",
           "group": "复数基本规律与词尾变体",
           "h": "复数词尾不发音，靠冠词和联诵区分",
-          "text": "复数词尾 -s 和 -x 在词末通常不发音（train 与 trains、bateau 与 bateaux 同音），口语里主要靠前面的冠词和限定词区分单复数：le livre [lə] / les livres [le]、un ami / des amis。只有在元音或哑音 h 开头词前发生联诵时，复数冠词或前置形容词末尾的 -s / -x 才读出 [z]（les amis、des avions、de beaux arbres）。书写时即使听不出来，也必须补写词尾。",
+          "text": "复数词尾 -s 和 -x 在词末通常不发音（train 与 trains、bateau 与 bateaux 同音），口语里主要靠前面的冠词和限定词区分单复数：le livre [lə] / les livres [le]、un ami / des amis。要注意把名词词尾不发音与复数限定词的联诵区分开：只有在元音或哑音 h 开头词前发生联诵时，复数限定词或前置形容词末尾的 -s / -x 才读出 [z]（les amis、des avions、de beaux arbres）；遇到嘘音 h 开头词时 les 不联诵（les héros、les haricots）。书写时即使听不出来，也必须补写词尾。",
           "formula": [
-            "口语区分：le [lə] vs les [le]、un vs des（词尾 -s / -x 通常不发音）",
-            "联诵读 [z]：les ami{a:s}、des avion{a:s}、de beau{a:x} arbres"
+            "口语区分：le [lə] vs les [le]、un vs des（词尾 -s / -x 通常不发音，书写仍须写出）",
+            "元音 / 哑音 h 前联诵读 [z]（les ami{a:s}、des avion{a:s}）；嘘音 h 前不联诵（les héros）"
           ],
           "ex": [
             [
@@ -7888,6 +8722,11 @@
               "{a:Des} ami{a:s} arrivent, et {a:les} garçon{a:s} ferment {a:les} rideau{a:x}.",
               "一些朋友到来，男孩们拉上窗帘。",
               "des amis 联诵读 [z]；rideaux 词尾 -x 不发音但须拼写"
+            ],
+            [
+              "{a:Les} héros du récit saluent {a:les} amis venus de loin.",
+              "故事里的英雄们向远道而来的朋友们致意。",
+              "héros 为嘘音 h 不联诵；amis 以元音开头联诵读 [z]"
             ]
           ]
         },
@@ -7916,6 +8755,11 @@
               "Elle porte de beau{a:x} manteau{a:x} bleu{a:s}.",
               "她穿着漂亮的蓝色大衣。",
               "beau / manteau 加 -x；形容词 bleu 例外加 -s"
+            ],
+            [
+              "Mes neveu{a:x} ont les cheveu{a:x} bouclés et adorent les jeu{a:x} de société.",
+              "我的侄子们留着卷发，而且很喜欢桌游。",
+              "neveu、cheveu、jeu 等 -eu 结尾名词复数按规则加 -x"
             ]
           ]
         },
@@ -7924,7 +8768,7 @@
           "tier": "core",
           "group": "复数基本规律与词尾变体",
           "h": "-al 多数变 -aux（及加 -s 例外）",
-          "text": "以 -al 结尾的名词和阳性形容词复数多数把 -al 改为 {a:-aux}：un journal → des journaux、un animal → des animaux、un cheval → des chevaux、national → nationaux。常见加 -s 例外名词有 bals、festivals、carnavals、récitals、chacals、régals；常见加 -s 例外形容词有 banals、fatals、natals、navals（另有 final / idéal / glacial 兼有 -als 与 -aux 两种复数）。",
+          "text": "以 -al 结尾的名词和阳性形容词复数多数把 -al 改为 {a:-aux}：un journal → des journaux、un animal → des animaux、un cheval → des chevaux、national → nationaux。常见加 -s 例外名词有 bals、festivals、carnavals、récitals、chacals、régals；另有少量低频例外形容词直接加 -s（banals、fatals、natals、navals）及 final / idéal / glacial 双复数，这两组形容词细则读到能认即可。",
           "formula": [
             "-al → 多数 -{a:aux}（journ{a:aux}、anim{a:aux}、nation{a:aux}）",
             "常见例外 + {a:s}：bals、festivals、carnavals、récitals、chacals、régals；banals、fatals、natals、navals"
@@ -7966,6 +8810,11 @@
               "Elle prend de bell{a:es} photos et goûte des spécialités région{a:ales}.",
               "她拍漂亮的照片，品尝地方特产。",
               "belle → belles，régionale → régionales，规则加 -s"
+            ],
+            [
+              "Dans cette boutique, elle essaie des bottes marron et des robes orange.",
+              "在这家店里，她试穿了几双棕色靴子和几条橙色裙子。",
+              "marron、orange 为名词来源的不变颜色词，修饰阴性复数名词仍不变"
             ]
           ]
         },
@@ -7974,7 +8823,7 @@
           "tier": "advanced",
           "group": "阴性复数、特殊词尾与常见不规则",
           "h": "-ail 多数加 -s，少数高频词变 -aux",
-          "text": "与 -al 相反，以 -ail 结尾的名词多数直接加 {a:-s}：un détail → des détails、un éventail → des éventails、un portail → des portails。但几个高频词复数变为 {a:-aux}：travail → travaux、vitrail → vitraux、bail → baux、corail → coraux、émail → émaux。",
+          "text": "与 -al 相反，以 -ail 结尾的名词多数直接加 {a:-s}：un détail → des détails、un éventail → des éventails、un portail → des portails。常见高频例外复数变为 {a:-aux}：travail → travaux、vitrail → vitraux；更低频的 bail → baux、corail → coraux、émail → émaux 读到能认即可。",
           "formula": [
             "-ail → 多数 + {a:s}（détail{a:s}、éventail{a:s}、portail{a:s}）",
             "高频例外 -{a:aux}：trav{a:aux}、vitr{a:aux}、b{a:aux}、cor{a:aux}、ém{a:aux}"
@@ -8019,11 +8868,11 @@
           "id": "pl-irreg-core",
           "tier": "advanced",
           "group": "阴性复数、特殊词尾与常见不规则",
-          "h": "高频完全不规则复数（yeux、messieurs、mesdames）",
-          "text": "几个日常高频词的复数完全不规则，须整体记忆：un œil → des {a:yeux}；称呼词里的 mon / ma 与后面的名词一并变复数：monsieur → {a:messieurs}、madame → {a:mesdames}、mademoiselle → {a:mesdemoiselles}。",
+          "h": "高频不规则复数（yeux、messieurs 等）",
+          "text": "几个日常高频词的复数完全不规则，须整体记忆：un œil → des {a:yeux}；称呼词里的 mon / ma 与后面的名词一并变复数：monsieur → {a:messieurs}、madame → {a:mesdames}、mademoiselle → {a:mesdemoiselles}。另外两类细节读到能认即可：规范读音中，des œufs、des bœufs、des os 的词尾辅音不发音。比如 un œuf 中 œuf 读 [œf]，deux œufs 连读为 [dø.zø]。口语里复数 œufs 也能听到 [œf]，尤其在没有 [z] 联诵时（如 quatre œufs）；des jeunes gens 常作 un jeune homme 的复数，也可泛指青年男女，而专指男性时用 des jeunes hommes 同样正确。",
           "formula": [
-            "un œil → des {a:yeux}",
-            "monsieur / madame / mademoiselle → {a:messieurs} / {a:mesdames} / {a:mesdemoiselles}"
+            "un œil → des {a:yeux}；monsieur / madame / mademoiselle → {a:messieurs} / {a:mesdames} / {a:mesdemoiselles}",
+            "读音变化：des œufs / des bœufs / des os；des jeunes gens（泛指或复数）与 des jeunes hommes（专指男性）皆对"
           ],
           "ex": [
             [
@@ -8035,6 +8884,11 @@
               "{a:Mesdames}, {a:mesdemoiselles} et {a:messieurs}, bonsoir !",
               "女士们、小姐们、先生们，晚上好！",
               "mon / ma 变 mes，词尾同时加 -s"
+            ],
+            [
+              "Au marché, des jeunes gens achètent six œuf{a:s} frais et un peu de bœuf.",
+              "在市场上，一些年轻人买六个新鲜鸡蛋和一点牛肉。",
+              "规范读音中，six œufs 里的 œufs 读 [ø]；des jeunes gens 可作复数或泛指，读到能认"
             ]
           ]
         },
@@ -8043,9 +8897,10 @@
           "tier": "advanced",
           "group": "阴性复数、特殊词尾与常见不规则",
           "h": "普通姓氏表示一家人时通常不变",
-          "text": "普通法语姓氏前加复数定冠词 les 表示「……一家人」时，姓氏本身通常不加 -s 或 -x：les Martin、les Dupont、les Moreau、les Bernard（即使以 -eau 结尾也不加 -x；仅少数著名历史王室或王朝名如 les Bourbons 偶见传统复数拼法）。",
+          "text": "普通法语姓氏前加复数定冠词 les 表示「……一家人」时，姓氏本身通常不加 -s 或 -x：les Martin、les Dupont、les Moreau、les Bernard（即使以 -eau 结尾也不加 -x）。注意区分国籍或居民名词：les Italiens、les Parisiens 照常变复数加 -s。此外，著名历史王朝名（les Bourbons）传统加 -s，而以画家或作家姓氏指代其作品（deux Picasso）通常不加 -s，这两类用法读到能认即可。",
           "formula": [
-            "普通姓氏表一家人：les + 原形姓氏（les Martin、les Moreau，不加 -s / -x）"
+            "普通姓氏表一家人不变：les Martin、les Moreau；国籍居民名词照常加 -s：les Italien{a:s}",
+            "延伸细节：王朝名 les Bourbon{a:s}；作品指称 deux Picasso（不加 -s）"
           ],
           "ex": [
             [
@@ -8054,18 +8909,120 @@
               "普通姓氏不变，只靠冠词 les 表示复数"
             ],
             [
-              "Les Durand partent en vacances en Corse au mois d'août.",
-              "杜朗一家八月份去科西嘉岛度假。",
-              "les Durand 动词用复数，姓氏本身不加 -s"
+              "Les Italien{a:s} et les Durand admirent deux Picasso et l'histoire des Bourbon{a:s}.",
+              "意大利人和杜朗一家欣赏两幅毕加索画作和波旁王朝的历史。",
+              "国籍名词加 -s；普通姓氏与作品指称不变；王朝名传统加 -s"
+            ]
+          ]
+        },
+        {
+          "id": "pl-agreement-chain",
+          "tier": "advanced",
+          "group": "数的一致与常用复数名词",
+          "h": "名词短语的数要前后一致（chaque、un des）",
+          "text": "法语名词短语内部的限定词、名词和形容词必须保持数的一致（mes nouveau{a:x} livre{a:s} vert{a:s}）。要分清几个高频限定词对单复数的要求：chaque 与 aucun 后接单数名词（chaque jour、aucun problème），tous les 与 un des / une des 后接复数名词（tous les jours、une des meilleur{a:es} solution{a:s}）；beaucoup de 后接可数名词用复数（beaucoup de touristes）、接不可数名词用单数（beaucoup d'eau）。另外，在 un des élèves qui sont venus 这类关系从句中，动词通常随前面的复数名词用复数，读到能认即可。",
+          "formula": [
+            "短语内部一致：限定词 + 形容词 + 名词同单或同复；chaque / aucun + 单数 ↔ tous les / un(e) des + 复数",
+            "beaucoup de + 可数复数 / 不可数单数；un des + 复数名词 + qui + 复数动词"
+          ],
+          "ex": [
+            [
+              "Chaque jour, il range ses nouveau{a:x} livre{a:s} vert{a:s} sans aucun problème.",
+              "每天他都把自己的新绿皮书整理好，毫无问题。",
+              "chaque / aucun 接单数；复数短语内部前后一致"
+            ],
+            [
+              "C'est une des meilleur{a:es} solution{a:s}, et beaucoup de touriste{a:s} apprécient ce parc.",
+              "这是最好的方案之一，而且很多游客喜欢这座公园。",
+              "une des 后接复数；beaucoup de + 可数名词用复数"
+            ],
+            [
+              "Paul est un des élève{a:s} qui sont venu{a:s} nous aider tôt le matin.",
+              "保罗是一大早来帮我们的学生之一。",
+              "un des + 复数名词后的关系从句动词常用复数，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "pl-count-mismatch",
+          "tier": "advanced",
+          "group": "数的一致与常用复数名词",
+          "h": "常以复数出现的可数名词（conseils 等）",
+          "text": "不少在英语或汉语里常按不可数理解的词，在法语中是可数名词，表达「一些……」时通常用复数：les cheveu{a:x}、des conseil{a:s}、des bagage{a:s}、des information{a:s}、des meuble{a:s}、les pâte{a:s}。它们的单复数随具体语境决定：指「一条建议、一件行李、一条信息」时，单数 un conseil、un bagage、une information 同样完全成立；而在 beaucoup de 后泛指多条建议、多件行李时须用复数（beaucoup de conseils）。",
+          "formula": [
+            "法语可数、表「一些」常用复数：des conseil{a:s}、des bagage{a:s}、des information{a:s}、des meuble{a:s}、les cheveu{a:x}、les pâte{a:s}",
+            "单复数由语境决定：un conseil（一条建议）↔ beaucoup de conseil{a:s}（许多建议）"
+          ],
+          "ex": [
+            [
+              "Avant le départ, elle a préparé ses bagage{a:s}, attaché ses cheveu{a:x} et suivi nos conseil{a:s}.",
+              "出发前，她收拾了行李、扎好头发，并采纳了我们的建议。",
+              "bagage、cheveu、conseil 在法语中可数，表「一些」用复数"
+            ],
+            [
+              "Nous avons reçu des information{a:s} utiles, acheté de nouveaux meuble{a:s} et préparé des pâte{a:s}.",
+              "我们收到了一些有用的信息，买了新家具，还煮了意面。",
+              "informations、meubles、pâtes 按语境常用复数"
+            ]
+          ]
+        },
+        {
+          "id": "pl-plural-only",
+          "tier": "advanced",
+          "group": "数的一致与常用复数名词",
+          "h": "特定词义下通常只用复数的名词",
+          "text": "一批高频名词在日常主要词义下通常用复数，且作主语时动词用复数：les vacances（假期）、les gens（人们：Les gens sont gentils）、les lunettes（眼镜），以及复数国名 les États-Unis、les Pays-Bas（Les États-Unis attirent…）。相反，un pantalon、un jean、un short 在法语里指「一条」时用单数。注意单复数异义与低频复数词（la vacance 职位空缺 / les vacances 假期；une lunette 单筒器具 / les lunettes 眼镜；les fiançailles、les environs、les frais、les archives），这类细辨读到能认即可。",
+          "formula": [
+            "常用复数（配复数动词）：les vacances、les gens、les lunettes、les États-Unis、les Pays-Bas",
+            "一条衣裤用单数：un pantalon / un jean / un short；异义与延伸词：la vacance、les archives"
+          ],
+          "ex": [
+            [
+              "Les vacances d'été approchent : les gens sont ravis, et les États-Unis attirent les voyageurs.",
+              "暑假临近：人们很开心，美国吸引着大批游客。",
+              "les vacances、les gens、les États-Unis 均作复数，配复数动词"
+            ],
+            [
+              "Il achète un pantalon neuf et met ses lunette{a:s} pour lire.",
+              "他买了一条新裤子，并戴上眼镜阅读。",
+              "一条裤子用单数 un pantalon；眼镜常用复数 les lunettes"
+            ],
+            [
+              "Dans les environs, on consulte les archives sans frais et on observe les étoiles avec une lunette.",
+              "在周边地区可以免费查阅档案，并用单筒望远镜观星。",
+              "environs、archives、frais 常用复数；une lunette 指单筒器具，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "pl-compound-core",
+          "tier": "advanced",
+          "group": "复合名词、双复数与外来词",
+          "h": "高频复合名词的复数（grands-parents）",
+          "text": "日常最高频的一批「形容词 + 名词」与「名词 + 名词」复合名词，复数时两部分同时变形：des grand{a:s}-parent{a:s}、des petit{a:s}-enfant{a:s}、des chou{a:x}-fleur{a:s}；而借入后作为整体看待的 week-end 仅在末尾加 -s（des week-end{a:s}）。记住不要漏掉前半部分的 -s（如 grands-parents）。",
+          "formula": [
+            "高频双变：des grand{a:s}-parent{a:s}、des petit{a:s}-enfant{a:s}、des chou{a:x}-fleur{a:s}",
+            "整体末尾加 -s：des week-end{a:s}"
+          ],
+          "ex": [
+            [
+              "Mes grand{a:s}-parent{a:s} accueillent leurs petit{a:s}-enfant{a:s} pendant les vacances.",
+              "我的祖父母在假期里接待他们的孙辈。",
+              "grands-parents、petits-enfants 两部分都变复数"
+            ],
+            [
+              "Pendant les week-end{a:s}, il cuisine souvent des chou{a:x}-fleur{a:s} rôtis.",
+              "周末他经常做烤花椰菜。",
+              "week-ends 末尾加 -s；choux-fleurs 两部分都变复数"
             ]
           ]
         },
         {
           "id": "pl-ciel-aieul",
           "tier": "detail",
-          "group": "双复数、复合名词与常用复数词",
+          "group": "复合名词、双复数与外来词",
           "h": "按词义区分的双复数（ciel、aïeul）",
-          "text": "少数名词因词义不同有两种复数形式：le ciel 在宗教、诗意或泛指苍穹时复数作 les {a:cieux}，而指画作里的天空、气候或床顶时作 les {a:ciels}（les ciels de Turner）；un aïeul 指「祖先、先辈」时复数作 des {a:aïeux}，指「（外）祖父母」时作 des {a:aïeuls}。",
+          "text": "少数名词因词义不同有两种复数形式，读到能认即可：le ciel 在宗教、诗意或泛指苍穹时复数作 les {a:cieux}，而指画作里的天空、气候或床顶时作 les {a:ciels}（les ciels de Turner）；un aïeul 指「祖先、先辈」时复数作 des {a:aïeux}，指「（外）祖父母」时作 des {a:aïeuls}。",
           "formula": [
             "le ciel → les {a:cieux}（苍穹 / 诗意）vs les {a:ciels}（画作 / 气候）",
             "un aïeul → des {a:aïeux}（祖先）vs des {a:aïeuls}（祖父母）"
@@ -8086,45 +9043,46 @@
         {
           "id": "pl-compound-nouns",
           "tier": "detail",
-          "group": "双复数、复合名词与常用复数词",
+          "group": "复合名词、双复数与外来词",
           "h": "复合名词的复数（传统与 1990 正字法）",
-          "text": "复合名词的复数看组成部分与语义：名词和形容词通常按意义变复数（des grands-pères、des choux-fleurs）；「名词 + 介词 + 名词」一般只变第一个名词（des chefs-d'œuvre、des arcs-en-ciel）；「动词 / 介词 / 副词 + 名词」中动词、介词和副词不变，名词在传统写法里按语义定单复数（如 des timbres-poste、des gratte-ciel 传统不变），而 1990 年正字法倾向将「动词 + 名词」与「介词 + 名词」的第二个词在复数统一加 -s（如 des tire-bouchons、des après-midis）。",
+          "text": "较复杂的复合名词复数细则读到能认即可：「名词 + 介词 + 名词」一般只变第一个名词，后面 de 补语的数取决于词义（des chef{a:s}-d'œuvre、des pomme{a:s} de terre、des arcs-en-ciel）；「动词 / 介词 / 副词 + 名词」中动词、介词和副词不变，名词在传统写法里按语义定单复数，而 1990 年正字法倾向将「动词 + 名词」与「介词 + 名词」的第二个词在复数统一加 -s（如 des tire-bouchon{a:s}、des après-midi 与 des après-midis 两种写法均被接受）。",
           "formula": [
-            "形容词 / 名词 + 名词：按义变化（des grand{a:s}-père{a:s}、des chou{a:x}-fleur{a:s}）",
-            "名词 + de + 名词：多只变前词（des chef{a:s}-d'œuvre）；动词 + 名词：动词不变（des tire-bouchon{a:s}）"
+            "名词 + 介词 + 名词：多只变前词（des chef{a:s}-d'œuvre、des pomme{a:s} de terre）",
+            "动词 / 介词 + 名词：des tire-bouchon{a:s}；des après-midi / des après-midis 两写皆可"
           ],
           "ex": [
             [
-              "Ce musée expose des chef{a:s}-d'œuvre, et nos grand{a:s}-père{a:s} y vont souvent.",
-              "这座博物馆展出不少杰作，我们的祖父们常去那里。",
-              "chefs-d'œuvre 只变第一词；grands-pères 两部分都变"
+              "Ce musée expose des chef{a:s}-d'œuvre, et au marché on vend des pomme{a:s} de terre.",
+              "这座博物馆展出不少杰作，市场上卖土豆。",
+              "chefs-d'œuvre、pommes de terre 只变第一词，补语依词义定数"
             ],
             [
-              "Sur la table, il y a deux tire-bouchon{a:s} et des timbre{a:s}-poste.",
-              "桌上有两个开瓶器和一些邮票。",
-              "动词 tire 不变；timbres-poste 中 poste 说明用途不变"
+              "Sur la table, il y a deux tire-bouchon{a:s}, et nous passons nos après-midi au soleil.",
+              "桌上有两个开瓶器，我们在阳光下度过午后时光。",
+              "tire-bouchons 动词不变；après-midi / après-midis 两种写法皆对"
             ]
           ]
         },
         {
-          "id": "pl-plural-only",
+          "id": "pl-loanwords",
           "tier": "detail",
-          "group": "双复数、复合名词与常用复数词",
-          "h": "特定词义下通常只用复数的名词",
-          "text": "一批高频名词在日常主要词义下通常以复数形式出现：les vacances（表「假期」时用复数；单数 la vacance 指职位或席位「空缺」）、les gens（人们；书面偶见单数 la gent féminine 等固定说法）、les fiançailles（订婚）、les environs（周边地区）、les frais（费用）、les archives（档案）。",
+          "group": "复合名词、双复数与外来词",
+          "h": "外来词的复数：法式 -s 与原语形式",
+          "text": "融入法语的外来名词复数推荐采用法式规则直接加 -s（des match{a:s}、des scénario{a:s}、des sandwich{a:s}），原语复数形式（matches、scénarii、sandwiches）在阅读中也常见，同样可接受；另有 des média{a:s} 等拉丁源外来词已按法式规则加 -s，这类变体读到能认即可。",
           "formula": [
-            "常用复数词：les vacances（假期）、les gens、les fiançailles、les environs、les frais、les archives"
+            "外来词复数推荐法式加 -s：des match{a:s}、des scénario{a:s}（原语形式也常见）",
+            "常见双写与定型：des sandwich{a:s} / sandwiches、des média{a:s}"
           ],
           "ex": [
             [
-              "Les vacances d'été approchent et les environs du lac sont calmes.",
-              "暑假临近，湖泊周边十分安静。",
-              "表「假期」用复数 les vacances；les environs 常用复数"
+              "Cette équipe a gagné trois match{a:s} et écrit deux scénario{a:s} originaux.",
+              "这支队伍赢了三场比赛，还写了两个原创剧本。",
+              "外来词复数推荐法式加 -s，原语复数也常见"
             ],
             [
-              "Les gens règlent les frais avant de consulter les archives.",
-              "人们在查阅档案前先结清费用。",
-              "les gens、les frais、les archives 常用复数"
+              "Pour le voyage, ils préparent des sandwich{a:s} et consultent les média{a:s} locaux.",
+              "为了旅途，他们准备了一些三明治，并查看当地媒体。",
+              "sandwichs / sandwiches 并存，médias 法式加 -s，读到能认"
             ]
           ]
         }
@@ -8342,6 +9300,72 @@
           "right": "Nous dînons chez les Martin.",
           "why": "按普通名词给姓氏加了 -s。普通姓氏表示一家人时通常不变，只靠 les 表示复数。",
           "tag": "pl-surnames"
+        },
+        {
+          "wrong": "J'ai deux frère qui habitent à Lyon.",
+          "right": "J'ai deux frère{a:s} qui habitent à Lyon.",
+          "why": "口语里复数 -s 不发音，书写时漏掉了词尾。数词 deux 后须写复数词尾 -s：deux frères。",
+          "tag": "pl-regular-sxz"
+        },
+        {
+          "wrong": "Les prixs ont augmenté cette année.",
+          "right": "Les prix ont augmenté cette année.",
+          "why": "给已以 -x 结尾的 prix 额外加了 -s。以 -s、-x、-z 结尾的名词复数词形不变。",
+          "tag": "pl-regular-sxz"
+        },
+        {
+          "wrong": "Il s'est fait couper les cheveus.",
+          "right": "Il s'est fait couper les cheveu{a:x}.",
+          "why": "按一般规则给 cheveu 加了 -s。-eu 结尾名词复数多数加 -x（les cheveux）。",
+          "tag": "pl-eau-au-eu"
+        },
+        {
+          "wrong": "Elle a acheté deux journals ce matin.",
+          "right": "Elle a acheté deux journ{a:aux} ce matin.",
+          "why": "直接给 journal 加了 -s。-al 结尾名词复数多数变为 -aux：deux journaux。",
+          "tag": "pl-al-aux"
+        },
+        {
+          "wrong": "Il y a des travails dans notre rue.",
+          "right": "Il y a des trav{a:aux} dans notre rue.",
+          "why": "按 -ail 多数加 -s 的规律写了 travails。travail 是高频例外，复数变为 travaux。",
+          "tag": "pl-ail-exceptions"
+        },
+        {
+          "wrong": "Il y a deux troux dans ce pull.",
+          "right": "Il y a deux trou{a:s} dans ce pull.",
+          "why": "把七个 -ou 加 -x 的例外扩大到了 trou。trou 不在七个例外之列，复数规则加 -s 写作 trous。",
+          "tag": "pl-ou-seven-x"
+        },
+        {
+          "wrong": "Il fait du sport chaque jours.",
+          "right": "Il fait du sport chaque jour.",
+          "why": "按「每天」的复数概念给 jour 加了 -s。chaque 后必须接单数名词（chaque jour），复数说法是 tous les jours。",
+          "tag": "pl-agreement-chain"
+        },
+        {
+          "wrong": "C'est une des meilleure solution du rapport.",
+          "right": "C'est une des meilleur{a:es} solution{a:s} du rapport.",
+          "why": "顺着 une 用了单数。un des / une des 表示「……之一」，后面必须接复数名词短语（meilleures solutions）。",
+          "tag": "pl-agreement-chain"
+        },
+        {
+          "wrong": "Elle m'a donné beaucoup de conseil utiles.",
+          "right": "Elle m'a donné beaucoup de conseil{a:s} utiles.",
+          "why": "把 conseil 当作不可数单数。conseil 在法语里可数，beaucoup de 后泛指许多建议须用复数 conseils。",
+          "tag": "pl-count-mismatch"
+        },
+        {
+          "wrong": "Nous partons en vacance demain matin.",
+          "right": "Nous partons en vacance{a:s} demain matin.",
+          "why": "把「假期」写成了单数。表「假期」在法语里固定用复数 en vacances，单数 la vacance 指空缺。",
+          "tag": "pl-plural-only"
+        },
+        {
+          "wrong": "Mes grand-parents habitent en Bretagne.",
+          "right": "Mes grand{a:s}-parents habitent en Bretagne.",
+          "why": "漏写了前半部分形容词的复数词尾。grands-parents 两部分都要变复数，不能漏掉 grands 的 -s。",
+          "tag": "pl-compound-core"
         }
       ],
       "pairs": [
@@ -8438,7 +9462,58 @@
         { "match": "Dans cette salle, les fenêtres donnent sur un grand parc.", "g": "pl-article-sound" },
         { "match": "Les garçons ferment les rideaux.", "g": "pl-article-sound" },
         { "match": "J'ai changé les quatre pneus de ma voiture.", "g": "pl-eau-au-eu" },
-        { "match": "Elle porte de beaux bijoux.", "g": "pl-ou-seven-x" }
+        { "match": "Elle porte de beaux bijoux.", "g": "pl-ou-seven-x" },
+        { "match": "J'ai deux frère qui habitent à Lyon.", "g": "pl-regular-sxz" },
+        { "match": "Les prixs ont augmenté cette année.", "g": "pl-regular-sxz" },
+        { "match": "Dans ce code postal, il y a deux 7 et deux a.", "g": "pl-regular-sxz", "tier": "detail" },
+        { "match": "À la sortie de l'école, les amis de Paul discutent dans la cour.", "g": "pl-article-sound" },
+        { "match": "Dans ces récits anciens, les héros traversent souvent des mers dangereuses.", "g": "pl-article-sound" },
+        { "match": "Dans « Les trains partent à l'heure », « trains » se prononce /tʁɛ̃/.", "g": "pl-article-sound" },
+        { "match": "Dans « Des amis viennent dîner ce soir », « Des amis » se prononce /de.za.mi/.", "g": "pl-article-sound" },
+        { "match": "Dans « Les héros du film arrivent », « Les héros » se prononce /le.e.ʁo/.", "g": "pl-article-sound" },
+        { "match": "J'ai changé les quatre pneux avant l'hiver.", "g": "pl-eau-au-eu" },
+        { "match": "Elle a acheté deux journals ce matin.", "g": "pl-al-aux" },
+        { "match": "J'adore les festivaux d'été en Provence.", "g": "pl-al-aux" },
+        { "match": "Dans ce film d'aventure, les héros affrontent des vents glaciaux et des retards fatals.", "g": "pl-al-aux", "tier": "detail" },
+        { "match": "Dans cette vitrine, toutes les bottes sont marron.", "g": "pl-fem-adj-regular" },
+        { "match": "Il y a des travails dans notre rue.", "g": "pl-ail-exceptions" },
+        { "match": "Le musée expose des émaux médiévaux et des coraux tropicaux.", "g": "pl-ail-exceptions", "tier": "detail" },
+        { "match": "Il a mal aux genous après la course.", "g": "pl-ou-seven-x" },
+        { "match": "Il y a deux troux dans ce pull.", "g": "pl-ou-seven-x" },
+        { "match": "Il a les œils bleus comme sa mère.", "g": "pl-irreg-core" },
+        { "match": "Pour préparer ce gâteau, il faut quatre œufs frais.", "g": "pl-irreg-core", "tier": "detail" },
+        { "match": "Dans « Il faut deux œufs pour ce gâteau », « œufs » se prononce /ø/.", "g": "pl-irreg-core", "tier": "detail" },
+        { "match": "Ce centre sportif accueille des jeunes gens venus de toute la région.", "g": "pl-irreg-core", "tier": "detail" },
+        { "match": "Ce chapitre d'histoire retrace le règne des Bourbons en France.", "g": "pl-surnames", "tier": "detail" },
+        { "match": "Pendant le tournoi, les Italiens ont encouragé leur équipe avec enthousiasme.", "g": "pl-surnames" },
+        { "match": "Cette galerie privée possède deux Picasso de la période bleue.", "g": "pl-surnames", "tier": "detail" },
+        { "match": "Sur cette étagère, j'ai rangé mes nouveaux livres verts.", "g": "pl-agreement-chain" },
+        { "match": "Dans cette salle, chaque participant reçoit un badge nominatif.", "g": "pl-agreement-chain" },
+        { "match": "Il fait du sport chaque jours.", "g": "pl-agreement-chain" },
+        { "match": "C'est l'un des meilleurs livres de la bibliothèque.", "g": "pl-agreement-chain" },
+        { "match": "C'est une des meilleure solution du rapport.", "g": "pl-agreement-chain" },
+        { "match": "En hiver, il y a beaucoup de touristes dans cette station de ski.", "g": "pl-agreement-chain" },
+        { "match": "Ce nouveau logiciel ne pose aucun problème aux utilisateurs.", "g": "pl-agreement-chain" },
+        { "match": "Paul est un des élèves qui sont venus aider dès huit heures.", "g": "pl-agreement-chain", "tier": "detail" },
+        { "match": "Avant mon départ, ma tante m'a donné de bons conseils.", "g": "pl-count-mismatch" },
+        { "match": "Elle m'a donné beaucoup de conseil utiles.", "g": "pl-count-mismatch" },
+        { "match": "Nous avons acheté de nouveaux meubles pour le salon.", "g": "pl-count-mismatch" },
+        { "match": "Cet été, nous passons nos vacances au bord de la mer.", "g": "pl-plural-only" },
+        { "match": "Nous partons en vacance demain matin.", "g": "pl-plural-only" },
+        { "match": "Pour l'entretien, il a acheté un pantalon gris très élégant.", "g": "pl-plural-only" },
+        { "match": "L'astronome observe les étoiles avec une lunette astronomique, sans ses lunettes de vue.", "g": "pl-plural-only", "tier": "detail" },
+        { "match": "La mairie publie les archives locales et couvre les frais d'exposition.", "g": "pl-plural-only", "tier": "detail" },
+        { "match": "Les États-Unis attirent chaque année des millions de voyageurs.", "g": "pl-plural-only" },
+        { "match": "Dans ce petit village, les gens sont toujours très accueillants.", "g": "pl-plural-only" },
+        { "match": "Pendant les fêtes, elle rend visite à ses petits-enfants.", "g": "pl-compound-core" },
+        { "match": "Mes grand-parents habitent en Bretagne.", "g": "pl-compound-core" },
+        { "match": "Sur le marché, j'ai acheté deux choux-fleurs bien frais.", "g": "pl-compound-core" },
+        { "match": "Au musée, nous admirons les ciels lumineux des peintres impressionnistes.", "g": "pl-ciel-aieul" },
+        { "match": "Pour le dîner, elle épluche des pommes de terre et admire des chefs-d'œuvre de cuisine.", "g": "pl-compound-nouns" },
+        { "match": "Dans ce tiroir, on trouve deux tire-bouchons en acier.", "g": "pl-compound-nouns" },
+        { "match": "En été, nous passons nos après-midi au bord du lac.", "g": "pl-compound-nouns" },
+        { "match": "Cette saison, notre équipe a gagné dix matchs de suite.", "g": "pl-loanwords" },
+        { "match": "Pour le pique-nique, ils ont préparé des sandwichs et suivi les médias locaux.", "g": "pl-loanwords" }
       ]
     },
     "passe-compose": {
@@ -10744,7 +11819,8 @@
         "plus-que-parfait",
         "conditionnel",
         "discours-indirect",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "modaux"
       ]
     },
     "futur": {

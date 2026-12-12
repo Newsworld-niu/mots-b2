@@ -1,0 +1,1486 @@
+{
+  "point": "pluriel",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "一般加 -s：un livre → des livres" },
+    { "id": "F-02", "by": "fable", "text": "✗ J'ai deux frère → deux frères" },
+    { "id": "F-03", "by": "fable", "text": "-s / -x / -z 结尾不变：des pays、des prix" },
+    { "id": "F-04", "by": "fable", "text": "✗ Les prixs ont augmenté → Les prix" },
+    { "id": "F-05", "by": "fable", "text": "形容词同理：des chats gris、heureux" },
+    { "id": "F-06", "by": "fable", "text": "词尾 -s / -x 不发音，听冠词：le / les、un / des" },
+    { "id": "F-07", "by": "fable", "text": "元音前联诵读 [z]：les amis、des avions" },
+    { "id": "F-08", "by": "fable", "text": "听不出也要写出复数词尾" },
+    { "id": "F-09", "by": "fable", "text": "-eau / -au / -eu 加 -x：bateaux、tuyaux" },
+    { "id": "F-10", "by": "fable", "text": "✗ les cheveus → les cheveux" },
+    { "id": "F-11", "by": "fable", "text": "例外加 -s：pneus、bleus、landaus" },
+    { "id": "F-12", "by": "fable", "text": "✗ pneux → pneus" },
+    { "id": "F-13", "by": "fable", "text": "-al → -aux：journaux、animaux、chevaux" },
+    { "id": "F-14", "by": "fable", "text": "✗ deux journals → deux journaux" },
+    { "id": "F-15", "by": "fable", "text": "例外加 -s：bals、festivals、carnavals" },
+    { "id": "F-16", "by": "fable", "text": "✗ festivaux → festivals" },
+    { "id": "F-17", "by": "fable", "text": "形容词 banals、navals；final 等双复数" },
+    { "id": "F-18", "by": "fable", "text": "阴性复数 = 阴性单数 + s：nationales" },
+    { "id": "F-19", "by": "fable", "text": "✗ des routes nationaux → nationales" },
+    { "id": "F-20", "by": "fable", "text": "先排除不变形容词：marron、orange" },
+    { "id": "F-21", "by": "fable", "text": "-ail 多数加 -s：détails、portails" },
+    { "id": "F-22", "by": "fable", "text": "travail → travaux、vitrail → vitraux" },
+    { "id": "F-23", "by": "fable", "text": "✗ des travails → des travaux" },
+    { "id": "F-24", "by": "fable", "text": "baux、coraux、émaux" },
+    { "id": "F-25", "by": "fable", "text": "-ou 多数加 -s：trous、clous" },
+    { "id": "F-26", "by": "fable", "text": "七词加 -x：bijoux、cailloux、choux、genoux…" },
+    { "id": "F-27", "by": "fable", "text": "✗ genous → genoux" },
+    { "id": "F-28", "by": "fable", "text": "✗ deux troux → deux trous" },
+    { "id": "F-29", "by": "fable", "text": "un œil → des yeux" },
+    { "id": "F-30", "by": "fable", "text": "✗ les œils → les yeux" },
+    { "id": "F-31", "by": "fable", "text": "messieurs、mesdames、mesdemoiselles" },
+    { "id": "F-32", "by": "fable", "text": "des œufs、des bœufs、des os：复数读音不同" },
+    { "id": "F-33", "by": "fable", "text": "un jeune homme → des jeunes gens" },
+    { "id": "F-34", "by": "fable", "text": "姓氏表一家人不变：les Martin" },
+    { "id": "F-35", "by": "fable", "text": "✗ chez les Martins → les Martin" },
+    { "id": "F-36", "by": "fable", "text": "王朝名 les Bourbons 传统加 -s" },
+    { "id": "F-37", "by": "fable", "text": "国籍、居民名词照常变复数：les Italiens" },
+    { "id": "F-38", "by": "fable", "text": "限定词、名词、形容词都写复数" },
+    { "id": "F-39", "by": "fable", "text": "chaque + 单数；tous les + 复数" },
+    { "id": "F-40", "by": "fable", "text": "✗ chaque jours → chaque jour" },
+    { "id": "F-41", "by": "fable", "text": "un des / une des + 复数名词" },
+    { "id": "F-42", "by": "fable", "text": "✗ une des meilleure solution" },
+    { "id": "F-43", "by": "fable", "text": "beaucoup de + 可数复数、不可数单数" },
+    { "id": "F-44", "by": "fable", "text": "常用复数：les vacances、les gens、les lunettes" },
+    { "id": "F-45", "by": "fable", "text": "✗ en vacance → en vacances" },
+    { "id": "F-46", "by": "fable", "text": "un pantalon、un jean、un short：一条用单数" },
+    { "id": "F-47", "by": "fable", "text": "单复数异义：la vacance / les vacances" },
+    { "id": "F-48", "by": "fable", "text": "les fiançailles、les environs、les frais" },
+    { "id": "F-49", "by": "fable", "text": "法语用复数：les cheveux、des conseils" },
+    { "id": "F-50", "by": "fable", "text": "✗ beaucoup de conseil" },
+    { "id": "F-51", "by": "fable", "text": "des informations、des meubles、les pâtes" },
+    { "id": "F-52", "by": "fable", "text": "des grands-parents、des petits-enfants" },
+    { "id": "F-53", "by": "fable", "text": "✗ Mes grand-parents → Mes grands-parents" },
+    { "id": "F-54", "by": "fable", "text": "des week-ends、des choux-fleurs" },
+    { "id": "F-55", "by": "fable", "text": "cieux / ciels、aïeux / aïeuls 按词义分" },
+    { "id": "F-56", "by": "fable", "text": "名词 + 介词 + 名词只变前者：des chefs-d'œuvre" },
+    { "id": "F-57", "by": "fable", "text": "动词 + 名词：des tire-bouchons；传统与 1990 两写" },
+    { "id": "F-58", "by": "fable", "text": "des après-midi / des après-midis 两种写法" },
+    { "id": "F-59", "by": "fable", "text": "外来词推荐法式复数：des matchs、des scénarios" },
+    { "id": "F-60", "by": "fable", "text": "des sandwichs / sandwiches、des médias" },
+    { "id": "A-01", "by": "astra", "text": "复合词内部 de 补语的数取决于词义" },
+    { "id": "A-02", "by": "astra", "text": "复数词尾与复数限定词的联诵分开" },
+    { "id": "A-03", "by": "astra", "text": "jeunes hommes 保留男性所指，jeunes gens 可泛指" },
+    { "id": "A-04", "by": "astra", "text": "lunettes 的数须结合眼镜或单筒器具义" },
+    { "id": "O-01", "by": "opus", "text": "嘘音 h 前 les 不联诵：les héros" },
+    { "id": "O-02", "by": "opus", "text": "作品指称：deux Picasso 不加 -s" },
+    { "id": "O-03", "by": "opus", "text": "字母、数字作名词不变：trois 7、deux a" },
+    { "id": "O-04", "by": "opus", "text": "les États-Unis、les Pays-Bas + 复数动词" },
+    { "id": "O-05", "by": "opus", "text": "aucun + 单数名词：aucun problème" },
+    { "id": "O-06", "by": "opus", "text": "un des élèves qui sont venus：动词随复数" },
+    { "id": "O-07", "by": "opus", "text": "les gens + 复数动词：Les gens sont gentils" }
+  ],
+  "items": [
+    {
+      "id": "pl-regular-add-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-regular-sxz",
+      "claim": "多数法语名词和形容词的复数直接在单数词尾加 -s。",
+      "cue": "法语名词和形容词的复数多数直接在单数词尾加 -s",
+      "examples": [
+        "J'achète deux livre{a:s} et deux valise{a:s}."
+      ],
+      "drills": [
+        { "s": "J'ai acheté deux livres d'occasion chez le bouquiniste." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词复数规则加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词复数规则加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "pl-regular-drop-s-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-regular-sxz",
+      "claim": "复数名词漏写词尾 -s（J'ai deux frère）是错误的，须写 deux frères。",
+      "cue": "数词 deux 后须写复数词尾 -s",
+      "examples": [
+        "J'achète deux livre{a:s} et deux valise{a:s}."
+      ],
+      "wrong": [
+        "J'ai deux frère qui habitent à Lyon."
+      ],
+      "drills": [
+        { "s": "J'ai deux frère qui habitent à Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复数词尾 -s 拼写", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复数词尾 -s 拼写", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "pl-regular-sxz-invar",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-regular-sxz",
+      "claim": "原词以 -s、-x、-z 结尾的名词复数不变（des pays、des prix、des nez）。",
+      "cue": "原词本身以 -s、-x、-z 结尾时复数词形不变",
+      "examples": [
+        "Nous visitons plusieurs pays et comparons les prix pendant trois mois."
+      ],
+      "drills": [
+        { "s": "Nous avons visité plusieurs pays cette année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-s / -x / -z 结尾名词复数不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-s / -x / -z 结尾名词复数不变", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "pl-regular-prixs-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-regular-sxz",
+      "claim": "给以 -x 结尾的 prix 额外加 -s（Les prixs）是错误的，应保持 Les prix。",
+      "cue": "以 -s、-x、-z 结尾的名词复数词形不变",
+      "examples": [
+        "Nous visitons plusieurs pays et comparons les prix pendant trois mois."
+      ],
+      "wrong": [
+        "Les prixs ont augmenté cette année."
+      ],
+      "drills": [
+        { "s": "Les prixs ont augmenté cette année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "prix 复数不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "prix 复数不变", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "pl-regular-adj-sxz",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-regular-sxz",
+      "claim": "以 -s 或 -x 结尾的阳性形容词复数同样不变（des chats gris、heureux）。",
+      "cue": "阳性形容词 gris、heureux、mauvais 同样不变",
+      "examples": [
+        "Ces petit{a:s} chat{a:s} gris ont des nez roses, et son numéro contient trois 7 et deux a."
+      ],
+      "drills": [
+        { "s": "Ses deux frères sont très heureux de vivre à Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-s / -x 结尾形容词复数不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-s / -x 结尾形容词复数不变", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "pl-regular-letters-digits",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-regular-sxz",
+      "claim": "字母和数字用作名词时复数不变（trois 7、deux a），读到能认即可。",
+      "cue": "字母和数字用作名词时复数不变",
+      "examples": [
+        "Ces petit{a:s} chat{a:s} gris ont des nez roses, et son numéro contient trois 7 et deux a."
+      ],
+      "drills": [
+        { "s": "Dans ce code postal, il y a deux 7 et deux a." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "字母与数字作名词复数不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "字母与数字作名词复数不变", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "pl-article-sound-silent",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-article-sound",
+      "claim": "复数词尾 -s / -x 词末通常不发音，口语靠冠词 le [lə] / les [le]、un / des 区分单复数。",
+      "cue": "口语里主要靠前面的冠词和限定词区分单复数",
+      "examples": [
+        "Le train part à midi ; {a:les} train{a:s} partent toutes les vingt minutes."
+      ],
+      "drills": [
+        { "s": "Les trains partent de cette gare toutes les vingt minutes." },
+        { "s": "Dans « Les trains partent à l'heure », « trains » se prononce /tʁɛ̃/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "冠词标记口语单复数对立", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "冠词标记口语单复数对立", "status": "unchecked" }
+      ],
+      "from": ["F-06"],
+      "cross": {
+        "topic": "article-marks-number",
+        "owner": { "point": "pluriel", "rule": "pl-article-sound" },
+        "peers": [{ "point": "art-gender", "rule": "articles-basic" }]
+      }
+    },
+    {
+      "id": "pl-article-sound-liaison",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-article-sound",
+      "claim": "要把不发音的名词词尾与复数限定词的联诵分开：复数冠词或前置形容词在元音前联诵读 [z]（les amis、des avions）。",
+      "cue": "要注意把名词词尾不发音与复数限定词的联诵区分开",
+      "examples": [
+        "{a:Des} ami{a:s} arrivent, et {a:les} garçon{a:s} ferment {a:les} rideau{a:x}."
+      ],
+      "drills": [
+        { "s": "À la sortie de l'école, les amis de Paul discutent dans la cour." },
+        { "s": "Dans « Des amis viennent dîner ce soir », « Des amis » se prononce /de.za.mi/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复数限定词在元音前的 [z] 联诵", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复数限定词在元音前的 [z] 联诵", "status": "unchecked" }
+      ],
+      "from": ["F-07", "A-02"]
+    },
+    {
+      "id": "pl-article-sound-write-endings",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-article-sound",
+      "claim": "尽管口语听不出复数词尾，书写时仍必须补写名词和形容词的复数词尾。",
+      "cue": "书写时即使听不出来，也必须补写词尾",
+      "examples": [
+        "{a:Des} ami{a:s} arrivent, et {a:les} garçon{a:s} ferment {a:les} rideau{a:x}."
+      ],
+      "drills": [
+        { "s": "Notre voisine nourrit les chat noirs du quartier tous les matins." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复数词尾书写一致性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复数词尾书写一致性", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "pl-article-sound-h-aspire",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-article-sound",
+      "claim": "遇到嘘音 h 开头名词（les héros、les haricots）时，复数定冠词 les 不联诵。",
+      "cue": "遇到嘘音 h 开头词时 les 不联诵",
+      "examples": [
+        "{a:Les} héros du récit saluent {a:les} amis venus de loin."
+      ],
+      "drills": [
+        { "s": "Dans ces récits anciens, les héros traversent souvent des mers dangereuses." },
+        { "s": "Dans « Les héros du film arrivent », « Les héros » se prononce /le.e.ʁo/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 阻断复数冠词联诵", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 阻断复数冠词联诵", "status": "unchecked" }
+      ],
+      "from": ["O-01"],
+      "cross": {
+        "topic": "h-aspire-no-liaison",
+        "owner": { "point": "art-gender", "rule": "h-aspire" },
+        "peers": [{ "point": "pluriel", "rule": "pl-article-sound" }]
+      }
+    },
+    {
+      "id": "pl-eau-au-eu-x",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-eau-au-eu",
+      "claim": "-eau、-au、-eu 结尾的名词和阳性形容词复数多数加 -x（bateaux、tuyaux、jeux）。",
+      "cue": "以 -eau、-au、-eu 结尾的名词和阳性形容词复数多数加 -x",
+      "examples": [
+        "Ce pâtissier prépare des gâteau{a:x} et des cadeau{a:x}.",
+        "Mes neveu{a:x} ont les cheveu{a:x} bouclés et adorent les jeu{a:x} de société."
+      ],
+      "drills": [
+        { "s": "Les enfants ont reçu des cadeaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eau / -au / -eu 复数加 -x", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-eau / -au / -eu 复数加 -x", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "pl-eau-au-eu-cheveus-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-eau-au-eu",
+      "claim": "给 -eu 结尾名词 cheveu 加 -s（les cheveus）是错误的，应写 les cheveux。",
+      "cue": "-eu 结尾名词复数多数加 -x",
+      "examples": [
+        "Mes neveu{a:x} ont les cheveu{a:x} bouclés et adorent les jeu{a:x} de société."
+      ],
+      "wrong": [
+        "Il s'est fait couper les cheveus."
+      ],
+      "drills": [
+        { "s": "Mon cousin s'est fait couper les cheveus avant l'été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "les cheveux 加 -x", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "les cheveux 加 -x", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "pl-eau-au-eu-exc-s",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-eau-au-eu",
+      "claim": "pneus、bleus、landaus 是 -eu / -au 结尾复数直接加 -s 的常见例外。",
+      "cue": "常见加 -s 例外须单独记住",
+      "examples": [
+        "Il faut changer les quatre pneu{a:s} et vérifier les tuyau{a:x}."
+      ],
+      "drills": [
+        { "s": "Il faut changer les quatre pneus de la voiture." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eu / -au 加 -s 例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-eu / -au 加 -s 例外", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "pl-eau-au-eu-pneux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-eau-au-eu",
+      "claim": "按 -eu 加 -x 类推把 pneus 误写作 pneux 是错误的。",
+      "cue": "pneu、bleu 是常见加 -s 例外",
+      "examples": [
+        "Il faut changer les quatre pneu{a:s} et vérifier les tuyau{a:x}."
+      ],
+      "wrong": [
+        "J'ai changé les quatre pneux."
+      ],
+      "drills": [
+        { "s": "J'ai changé les quatre pneux avant l'hiver." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pneus 不加 -x", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pneus 不加 -x", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "pl-al-aux-rule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-al-aux",
+      "claim": "-al 结尾的名词和阳性形容词复数多数变为 -aux（journaux、animaux、chevaux）。",
+      "cue": "以 -al 结尾的名词和阳性形容词复数多数把 -al 改为 -aux",
+      "examples": [
+        "Elle achète trois journ{a:aux} et observe des anim{a:aux} origin{a:aux}."
+      ],
+      "drills": [
+        { "s": "Elle a acheté trois journaux ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-al 复数变 -aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-al 复数变 -aux", "status": "unchecked" }
+      ],
+      "from": ["F-13"],
+      "cross": {
+        "topic": "al-aux-plural",
+        "owner": { "point": "pluriel", "rule": "pl-al-aux" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-plural-al-eau" }]
+      }
+    },
+    {
+      "id": "pl-al-aux-journals-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-al-aux",
+      "claim": "给 journal 直接加 -s（deux journals）是错误的，须写 deux journaux。",
+      "cue": "-al 结尾名词复数多数变为 -aux",
+      "examples": [
+        "Elle achète trois journ{a:aux} et observe des anim{a:aux} origin{a:aux}."
+      ],
+      "wrong": [
+        "Elle a acheté deux journals ce matin."
+      ],
+      "drills": [
+        { "s": "Elle a acheté deux journals ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "journaux 不写 journals", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "journaux 不写 journals", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "pl-al-aux-exc-s",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-al-aux",
+      "claim": "bals、festivals、carnavals、récitals 等常见 -al 例外名词复数直接加 -s。",
+      "cue": "常见加 -s 例外名词有 bals、festivals",
+      "examples": [
+        "Il y a beaucoup de festival{a:s} et de bal{a:s} en été."
+      ],
+      "drills": [
+        { "s": "Il y a beaucoup de festivals en été." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-al 名词加 -s 例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-al 名词加 -s 例外", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "pl-al-aux-festivaux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-al-aux",
+      "claim": "套用 -al → -aux 把 festivals 误写作 festivaux 是错误的。",
+      "cue": "festival、bal、carnaval 等词是例外，直接加 -s",
+      "examples": [
+        "Il y a beaucoup de festival{a:s} et de bal{a:s} en été."
+      ],
+      "wrong": [
+        "J'adore les festivaux d'été."
+      ],
+      "drills": [
+        { "s": "J'adore les festivaux d'été en Provence." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "festivals 不变 -aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "festivals 不变 -aux", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "pl-al-aux-adj-exc",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-al-aux",
+      "claim": "banals、fatals、natals、navals 加 -s 以及 final / idéal / glacial 双复数属形容词细则，读到能认即可。",
+      "cue": "另有少量低频例外形容词直接加 -s",
+      "examples": [
+        "Ces chantiers naval{a:s} évitent des retards fatal{a:s}."
+      ],
+      "drills": [
+        { "s": "Dans ce film d'aventure, les héros affrontent des vents glaciaux et des retards fatals." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-al 形容词复数例外与双复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-al 形容词复数例外与双复数", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "pl-fem-adj-regular-rule",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-fem-adj-regular",
+      "claim": "可变形容词的阴性复数由阴性单数规则加 -s（nationales、belles），不受 -aux 影响。",
+      "cue": "其余可变形容词的阴性复数均由阴性单数规则加 -s",
+      "examples": [
+        "En France, les routes nation{a:ales} relient les grandes villes."
+      ],
+      "drills": [
+        { "s": "En France, les routes nationales relient les grandes villes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词阴性复数规则加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词阴性复数规则加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-18"],
+      "cross": {
+        "topic": "fem-plural-regular",
+        "owner": { "point": "pluriel", "rule": "pl-fem-adj-regular" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-plural-al-eau" }]
+      }
+    },
+    {
+      "id": "pl-fem-adj-nationaux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-fem-adj-regular",
+      "claim": "修饰阴性复数名词时套用阳性 -aux（des routes nationaux）是错误的，须写 nationales。",
+      "cue": "-aux 只管阳性复数",
+      "examples": [
+        "En France, les routes nation{a:ales} relient les grandes villes."
+      ],
+      "wrong": [
+        "des routes nationaux"
+      ],
+      "drills": [
+        { "s": "Dans ce quartier, les rues principaux sont piétonnes le dimanche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴性复数不用 -aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "阴性复数不用 -aux", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "pl-fem-adj-invar-color",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-fem-adj-regular",
+      "claim": "给阴性形容词加 -s 前须先排除 marron、orange 等不变颜色词和不变形容词。",
+      "cue": "先排除不变形容词（如名词来源颜色词 marron / orange",
+      "examples": [
+        "Dans cette boutique, elle essaie des bottes marron et des robes orange."
+      ],
+      "drills": [
+        { "s": "Dans cette vitrine, toutes les bottes sont marron." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "排除不变颜色形容词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "排除不变颜色形容词", "status": "unchecked" }
+      ],
+      "from": ["F-20"],
+      "cross": {
+        "topic": "invariable-colour-adjectives",
+        "owner": { "point": "adj-agree", "rule": "adj-color-invar" },
+        "peers": [{ "point": "pluriel", "rule": "pl-fem-adj-regular" }]
+      }
+    },
+    {
+      "id": "pl-ail-regular-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-ail-exceptions",
+      "claim": "-ail 结尾名词复数多数直接加 -s（détails、éventails、portails）。",
+      "cue": "以 -ail 结尾的名词多数直接加 -s",
+      "examples": [
+        "Le guide explique tous les détail{a:s} des vitr{a:aux} anciens."
+      ],
+      "drills": [
+        { "s": "Le guide nous a raconté tous les détails de cette histoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ail 复数规则加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-ail 复数规则加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "pl-ail-travaux-vitraux",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-ail-exceptions",
+      "claim": "travail → travaux、vitrail → vitraux 属于 -ail 变 -aux 的高频例外。",
+      "cue": "常见高频例外复数变为 -aux",
+      "examples": [
+        "Il y a des trav{a:aux} dans la rue, et l'agence signe deux b{a:aux}."
+      ],
+      "drills": [
+        { "s": "Il y a des travaux dans notre rue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "travail / vitrail 复数 -aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "travail / vitrail 复数 -aux", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "pl-ail-travails-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-ail-exceptions",
+      "claim": "给 travail 直接加 -s 写作 des travails 是错误的，须写 des travaux。",
+      "cue": "travail 是高频例外，复数变为 travaux",
+      "examples": [
+        "Il y a des trav{a:aux} dans la rue, et l'agence signe deux b{a:aux}."
+      ],
+      "wrong": [
+        "Il y a des travails dans notre rue."
+      ],
+      "drills": [
+        { "s": "Il y a des travails dans notre rue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "des travaux 例外复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "des travaux 例外复数", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "pl-ail-baux-coraux-emaux",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-ail-exceptions",
+      "claim": "bail → baux、corail → coraux、émail → émaux 也属 -ail 变 -aux 的例外，读到能认即可。",
+      "cue": "更低频的 bail → baux、corail",
+      "examples": [
+        "Il y a des trav{a:aux} dans la rue, et l'agence signe deux b{a:aux}."
+      ],
+      "drills": [
+        { "s": "Le musée expose des émaux médiévaux et des coraux tropicaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "baux / coraux / émaux 复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "baux / coraux / émaux 复数", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "pl-ou-regular-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-ou-seven-x",
+      "claim": "-ou 结尾名词复数多数直接加 -s（trous、clous、fous）。",
+      "cue": "以 -ou 结尾的名词多数直接加 -s",
+      "examples": [
+        "Il y a deux trou{a:s} dans ce pull, et des caillou{a:x} près des chou{a:x}."
+      ],
+      "drills": [
+        { "s": "Il y a plusieurs trous dans mon vieux pull en laine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ou 复数规则加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-ou 复数规则加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "pl-ou-seven-x-list",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-ou-seven-x",
+      "claim": "七个常用 -ou 词复数加 -x：bijoux、cailloux、choux、genoux、hiboux、joujoux、poux。",
+      "cue": "但有七个常用词复数加 -x",
+      "examples": [
+        "Elle porte de beaux bijou{a:x} et a mal aux genou{a:x}."
+      ],
+      "drills": [
+        { "s": "Elle porte de très beaux bijoux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "七个 -ou 加 -x 的例外词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "七个 -ou 加 -x 的例外词", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "pl-ou-genous-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-ou-seven-x",
+      "claim": "把 genou 复数误加 -s 写作 genous 是错误的，应写 genoux。",
+      "cue": "genou 属于七个加 -x 的常用例外词之一",
+      "examples": [
+        "Elle porte de beaux bijou{a:x} et a mal aux genou{a:x}."
+      ],
+      "wrong": [
+        "Il a mal aux genous."
+      ],
+      "drills": [
+        { "s": "Il a mal aux genous après la course." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "genoux 加 -x", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "genoux 加 -x", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "pl-ou-troux-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-ou-seven-x",
+      "claim": "把不属于七词例外的 trou 复数误加 -x（deux troux）是错误的，应写 deux trous。",
+      "cue": "trou 不在七个例外之列，复数规则加 -s",
+      "examples": [
+        "Il y a deux trou{a:s} dans ce pull, et des caillou{a:x} près des chou{a:x}."
+      ],
+      "wrong": [
+        "Il y a deux troux dans ce pull."
+      ],
+      "drills": [
+        { "s": "Il y a deux troux dans ce pull." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "trous 规则加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "trous 规则加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "pl-irreg-oeil-yeux",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-irreg-core",
+      "claim": "un œil 的复数为完全不规则的 des yeux。",
+      "cue": "几个日常高频词的复数完全不规则",
+      "examples": [
+        "Elle a les {a:yeux} verts et un grand sourire."
+      ],
+      "drills": [
+        { "s": "Elle a les yeux verts." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "œil → yeux 不规则复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "œil → yeux 不规则复数", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "pl-irreg-oeils-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-irreg-core",
+      "claim": "把 œil 规则加 -s 写作 les œils 是错误的，应写 les yeux。",
+      "cue": "œil 的复数是完全不规则的 yeux",
+      "examples": [
+        "Elle a les {a:yeux} verts et un grand sourire."
+      ],
+      "wrong": [
+        "Il a les œils bleus."
+      ],
+      "drills": [
+        { "s": "Il a les œils bleus comme sa mère." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "les yeux 不写 les œils", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "les yeux 不写 les œils", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "pl-irreg-titles",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-irreg-core",
+      "claim": "称呼词 monsieur、madame、mademoiselle 的复数变为 messieurs、mesdames、mesdemoiselles。",
+      "cue": "称呼词里的 mon / ma 与后面的名词一并变复数",
+      "examples": [
+        "{a:Mesdames}, {a:mesdemoiselles} et {a:messieurs}, bonsoir !"
+      ],
+      "drills": [
+        { "s": "Bonjour messieurs !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "messieurs / mesdames / mesdemoiselles", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "messieurs / mesdames / mesdemoiselles", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "pl-irreg-oeufs-boeufs-os",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-irreg-core",
+      "claim": "规范读音中，des œufs、des bœufs、des os 的词尾辅音不发音，读音与单数不同，读到能认即可。",
+      "cue": "规范读音中，des œufs、des bœufs、des os 的词尾辅音不发音",
+      "examples": [
+        "Au marché, des jeunes gens achètent six œuf{a:s} frais et un peu de bœuf."
+      ],
+      "drills": [
+        { "s": "Pour préparer ce gâteau, il faut quatre œufs frais." },
+        { "s": "Dans « Il faut deux œufs pour ce gâteau », « œufs » se prononce /ø/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "œufs / bœufs / os 单复数读音差异", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "œufs / bœufs / os 单复数读音差异", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "pl-irreg-jeunes-gens",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-irreg-core",
+      "claim": "des jeunes gens 常作 un jeune homme 的复数，也可泛指青年男女；des jeunes hommes 专指男性，同样正确，读到能认即可。",
+      "cue": "des jeunes gens 常作 un jeune homme 的复数",
+      "examples": [
+        "Au marché, des jeunes gens achètent six œuf{a:s} frais et un peu de bœuf."
+      ],
+      "drills": [
+        { "s": "Ce centre sportif accueille des jeunes gens venus de toute la région." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "des jeunes gens 与 des jeunes hommes", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "des jeunes gens 与 des jeunes hommes", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-03"]
+    },
+    {
+      "id": "pl-surnames-invar",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pl-surnames",
+      "claim": "普通法语姓氏前加 les 表示一家人时通常不变（les Martin、les Moreau）。",
+      "cue": "普通法语姓氏前加复数定冠词 les 表示「……一家人」时",
+      "examples": [
+        "Ce soir, nous dînons chez les Martin et les Moreau."
+      ],
+      "drills": [
+        { "s": "Nous sommes invités à dîner chez les Martin samedi soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "姓氏表示一家人不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "姓氏表示一家人不变", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "pl-surnames-martins-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-surnames",
+      "claim": "给表示一家人的普通姓氏加 -s（chez les Martins）是错误的，应写 les Martin。",
+      "cue": "普通姓氏表示一家人时通常不变",
+      "examples": [
+        "Ce soir, nous dînons chez les Martin et les Moreau."
+      ],
+      "wrong": [
+        "Nous dînons chez les Martins."
+      ],
+      "drills": [
+        { "s": "Les Bernards ont vendu leur ancienne maison l'an dernier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "姓氏不加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "姓氏不加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "pl-surnames-dynasties",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-surnames",
+      "claim": "著名历史王朝名（les Bourbons）传统上加 -s，读到能认即可。",
+      "cue": "著名历史王朝名（les Bourbons）传统加 -s",
+      "examples": [
+        "Les Italien{a:s} et les Durand admirent deux Picasso et l'histoire des Bourbon{a:s}."
+      ],
+      "drills": [
+        { "s": "Ce chapitre d'histoire retrace le règne des Bourbons en France." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "王朝名传统加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "王朝名传统加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "pl-surnames-nationalities",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-surnames",
+      "claim": "国籍与居民名词照常变复数加 -s（les Italiens、les Parisiens），区别于姓氏不变。",
+      "cue": "注意区分国籍或居民名词",
+      "examples": [
+        "Les Italien{a:s} et les Durand admirent deux Picasso et l'histoire des Bourbon{a:s}."
+      ],
+      "drills": [
+        { "s": "Pendant le tournoi, les Italiens ont encouragé leur équipe avec enthousiasme." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "国籍与居民名词复数加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国籍与居民名词复数加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "pl-surnames-artworks",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-surnames",
+      "claim": "以画家或作家姓氏指代其作品时（deux Picasso）通常不加 -s，读到能认即可。",
+      "cue": "而以画家或作家姓氏指代其作品",
+      "examples": [
+        "Les Italien{a:s} et les Durand admirent deux Picasso et l'histoire des Bourbon{a:s}."
+      ],
+      "drills": [
+        { "s": "Cette galerie privée possède deux Picasso de la période bleue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "人名指代作品复数不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "人名指代作品复数不变", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "pl-agreement-chain-np",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "复数名词短语内的限定词、名词和形容词必须同步写复数（mes nouveaux livres verts）。",
+      "cue": "法语名词短语内部的限定词、名词和形容词必须保持数的一致",
+      "examples": [
+        "Chaque jour, il range ses nouveau{a:x} livre{a:s} vert{a:s} sans aucun problème."
+      ],
+      "drills": [
+        { "s": "Sur cette étagère, j'ai rangé mes nouveaux livres verts." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词短语内部数的一致", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词短语内部数的一致", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "pl-agreement-chaque-tous",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "chaque 后接单数名词（chaque jour），tous les 后接复数名词（tous les jours）。",
+      "cue": "chaque 与 aucun 后接单数名词",
+      "examples": [
+        "Chaque jour, il range ses nouveau{a:x} livre{a:s} vert{a:s} sans aucun problème."
+      ],
+      "drills": [
+        { "s": "Dans cette salle, chaque participant reçoit un badge nominatif." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "chaque + 单数与 tous les + 复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "chaque + 单数与 tous les + 复数", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "pl-agreement-chaque-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "chaque 后误接复数名词（chaque jours）是错误的，须写 chaque jour。",
+      "cue": "chaque 后必须接单数名词",
+      "examples": [
+        "Chaque jour, il range ses nouveau{a:x} livre{a:s} vert{a:s} sans aucun problème."
+      ],
+      "wrong": [
+        "Il fait du sport chaque jours."
+      ],
+      "drills": [
+        { "s": "Il fait du sport chaque jours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "chaque 后不用复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "chaque 后不用复数", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "pl-agreement-un-des",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "un des / une des 表示「……之一」，后面必须接复数名词短语。",
+      "cue": "tous les 与 un des / une des 后接复数名词",
+      "examples": [
+        "C'est une des meilleur{a:es} solution{a:s}, et beaucoup de touriste{a:s} apprécient ce parc."
+      ],
+      "drills": [
+        { "s": "C'est l'un des meilleurs livres de la bibliothèque." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un des / une des + 复数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un des / une des + 复数名词", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "pl-agreement-un-des-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "在 une des 后误接单数名词短语（une des meilleure solution）是错误的，须写 meilleures solutions。",
+      "cue": "un des / une des 表示「……之一」，后面必须接复数名词短语",
+      "examples": [
+        "C'est une des meilleur{a:es} solution{a:s}, et beaucoup de touriste{a:s} apprécient ce parc."
+      ],
+      "wrong": [
+        "C'est une des meilleure solution du rapport."
+      ],
+      "drills": [
+        { "s": "C'est une des meilleure solution du rapport." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "une des + 复数名词短语", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "une des + 复数名词短语", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "pl-agreement-beaucoup-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "beaucoup de 后接可数名词用复数（beaucoup de touristes），接不可数名词用单数（beaucoup d'eau）。",
+      "cue": "beaucoup de 后接可数名词用复数",
+      "examples": [
+        "C'est une des meilleur{a:es} solution{a:s}, et beaucoup de touriste{a:s} apprécient ce parc."
+      ],
+      "drills": [
+        { "s": "En hiver, il y a beaucoup de touristes dans cette station de ski." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "beaucoup de 后名词的单复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "beaucoup de 后名词的单复数", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "pl-agreement-aucun",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-agreement-chain",
+      "claim": "aucun 后接单数名词（aucun problème）。",
+      "cue": "chaque / aucun + 单数",
+      "examples": [
+        "Chaque jour, il range ses nouveau{a:x} livre{a:s} vert{a:s} sans aucun problème."
+      ],
+      "drills": [
+        { "s": "Ce nouveau logiciel ne pose aucun problème aux utilisateurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aucun + 单数名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "aucun + 单数名词", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "pl-agreement-un-des-qui",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pl-agreement-chain",
+      "claim": "un des + 复数名词 + qui 引导的关系从句，动词通常随复数名词用复数（un des élèves qui sont venus），读到能认即可。",
+      "cue": "动词通常随前面的复数名词用复数",
+      "examples": [
+        "Paul est un des élève{a:s} qui sont venu{a:s} nous aider tôt le matin."
+      ],
+      "drills": [
+        { "s": "Paul est un des élèves qui sont venus aider dès huit heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un des + 复数名词 + qui 的主谓配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un des + 复数名词 + qui 的主谓配合", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "pl-count-mismatch-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-count-mismatch",
+      "claim": "les cheveux、des conseils、des bagages 这些词在法语里可数，说「一些建议 / 行李」时用复数；un conseil、un bagage 单数也成立。",
+      "cue": "在法语中是可数名词，表达「一些……」时通常用复数",
+      "examples": [
+        "Avant le départ, elle a préparé ses bagage{a:s}, attaché ses cheveu{a:x} et suivi nos conseil{a:s}."
+      ],
+      "drills": [
+        { "s": "Avant mon départ, ma tante m'a donné de bons conseils." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "法语可数复数名词 conseils / bagages / cheveux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "法语可数复数名词 conseils / bagages / cheveux", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "pl-count-mismatch-conseil-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-count-mismatch",
+      "claim": "在 beaucoup de 后把可数名词 conseil 写成单数（beaucoup de conseil）是错误的，应写 beaucoup de conseils。",
+      "cue": "conseil 在法语里可数，beaucoup de 后泛指许多建议须用复数",
+      "examples": [
+        "Avant le départ, elle a préparé ses bagage{a:s}, attaché ses cheveu{a:x} et suivi nos conseil{a:s}."
+      ],
+      "wrong": [
+        "Elle m'a donné beaucoup de conseil utiles."
+      ],
+      "drills": [
+        { "s": "Elle m'a donné beaucoup de conseil utiles." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "beaucoup de conseils 复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "beaucoup de conseils 复数", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "pl-count-mismatch-info-meubles",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-count-mismatch",
+      "claim": "des informations、des meubles、les pâtes 单复数由语境决定，表多件或泛指「一些信息 / 家具」及意面时常用复数。",
+      "cue": "它们的单复数随具体语境决定",
+      "examples": [
+        "Nous avons reçu des information{a:s} utiles, acheté de nouveaux meuble{a:s} et préparé des pâte{a:s}."
+      ],
+      "drills": [
+        { "s": "Nous avons acheté de nouveaux meubles pour le salon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "informations / meubles / pâtes 的数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "informations / meubles / pâtes 的数", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "pl-plural-only-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-plural-only",
+      "claim": "les vacances（假期）、les gens（人们）、les lunettes（眼镜）在日常词义下常用复数。",
+      "cue": "一批高频名词在日常主要词义下通常用复数",
+      "examples": [
+        "Les vacances d'été approchent : les gens sont ravis, et les États-Unis attirent les voyageurs."
+      ],
+      "drills": [
+        { "s": "Cet été, nous passons nos vacances au bord de la mer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "常用复数名词 vacances / gens / lunettes", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "常用复数名词 vacances / gens / lunettes", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "pl-plural-only-vacance-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-plural-only",
+      "claim": "表示「去度假」时把 vacances 误作单数（en vacance）是错误的，应写 en vacances。",
+      "cue": "表「假期」在法语里固定用复数 en vacances",
+      "examples": [
+        "Les vacances d'été approchent : les gens sont ravis, et les États-Unis attirent les voyageurs."
+      ],
+      "wrong": [
+        "Nous partons en vacance demain matin."
+      ],
+      "drills": [
+        { "s": "Nous partons en vacance demain matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en vacances 复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "en vacances 复数", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "pl-plural-only-pantalon-sing",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pl-plural-only",
+      "claim": "法语中 un pantalon、un jean、un short 指「一条」衣裤时用单数。",
+      "cue": "指「一条」时用单数",
+      "examples": [
+        "Il achète un pantalon neuf et met ses lunette{a:s} pour lire."
+      ],
+      "drills": [
+        { "s": "Pour l'entretien, il a acheté un pantalon gris très élégant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "pantalon / jean / short 单数用法", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pantalon / jean / short 单数用法", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "pl-plural-only-meaning-shift",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pl-plural-only",
+      "claim": "la vacance（职位空缺）/ les vacances（假期）与 une lunette（单筒器具）/ les lunettes（眼镜）随单复数改变词义，读到能认即可。",
+      "cue": "注意单复数异义与低频复数词",
+      "examples": [
+        "Dans les environs, on consulte les archives sans frais et on observe les étoiles avec une lunette."
+      ],
+      "drills": [
+        { "s": "L'astronome observe les étoiles avec une lunette astronomique, sans ses lunettes de vue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vacance / lunette 单复数异义", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vacance / lunette 单复数异义", "status": "unchecked" }
+      ],
+      "from": ["F-47", "A-04"]
+    },
+    {
+      "id": "pl-plural-only-others",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pl-plural-only",
+      "claim": "les fiançailles、les environs、les frais、les archives 在日常义下常用复数，读到能认即可。",
+      "cue": "异义与延伸词：la vacance、les archives",
+      "examples": [
+        "Dans les environs, on consulte les archives sans frais et on observe les étoiles avec une lunette."
+      ],
+      "drills": [
+        { "s": "La mairie publie les archives locales et couvre les frais d'exposition." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "fiançailles / environs / frais / archives", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "fiançailles / environs / frais / archives", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "pl-plural-only-countries",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-plural-only",
+      "claim": "复数国名 les États-Unis、les Pays-Bas 作主语时配复数动词。",
+      "cue": "以及复数国名 les États-Unis、les Pays-Bas",
+      "examples": [
+        "Les vacances d'été approchent : les gens sont ravis, et les États-Unis attirent les voyageurs."
+      ],
+      "drills": [
+        { "s": "Les États-Unis attirent chaque année des millions de voyageurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复数国名的动词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复数国名的动词配合", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "pl-plural-only-gens-verb",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-plural-only",
+      "claim": "les gens 作主语时谓语动词必须用复数（Les gens sont gentils）。",
+      "cue": "且作主语时动词用复数",
+      "examples": [
+        "Les vacances d'été approchent : les gens sont ravis, et les États-Unis attirent les voyageurs."
+      ],
+      "drills": [
+        { "s": "Dans ce petit village, les gens sont toujours très accueillants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "les gens 配复数动词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "les gens 配复数动词", "status": "unchecked" }
+      ],
+      "from": ["O-07"]
+    },
+    {
+      "id": "pl-compound-core-both",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-compound-core",
+      "claim": "des grands-parents、des petits-enfants 这类高频「形容词 + 名词」复合名词复数时两部分都变。",
+      "cue": "复数时两部分同时变形",
+      "examples": [
+        "Mes grand{a:s}-parent{a:s} accueillent leurs petit{a:s}-enfant{a:s} pendant les vacances."
+      ],
+      "drills": [
+        { "s": "Pendant les fêtes, elle rend visite à ses petits-enfants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "grands-parents / petits-enfants 复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "grands-parents / petits-enfants 复数", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "pl-compound-core-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pl-compound-core",
+      "claim": "漏掉 grands-parents 前半部分复数词尾（Mes grand-parents）是错误的，应写 Mes grands-parents。",
+      "cue": "grands-parents 两部分都要变复数",
+      "examples": [
+        "Mes grand{a:s}-parent{a:s} accueillent leurs petit{a:s}-enfant{a:s} pendant les vacances."
+      ],
+      "wrong": [
+        "Mes grand-parents habitent en Bretagne."
+      ],
+      "drills": [
+        { "s": "Mes grand-parents habitent en Bretagne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "grands-parents 两部分加 -s", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "grands-parents 两部分加 -s", "status": "unchecked" }
+      ],
+      "from": ["F-53"]
+    },
+    {
+      "id": "pl-compound-core-weekends-choux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pl-compound-core",
+      "claim": "des week-ends 末尾加 -s，des choux-fleurs 两部分都变复数。",
+      "cue": "整体末尾加 -s：des week-ends",
+      "examples": [
+        "Pendant les week-end{a:s}, il cuisine souvent des chou{a:x}-fleur{a:s} rôtis."
+      ],
+      "drills": [
+        { "s": "Sur le marché, j'ai acheté deux choux-fleurs bien frais." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "week-ends 与 choux-fleurs 复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "week-ends 与 choux-fleurs 复数", "status": "unchecked" }
+      ],
+      "from": ["F-54"]
+    },
+    {
+      "id": "pl-ciel-aieul-dual",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pl-ciel-aieul",
+      "claim": "ciel（cieux 苍穹 / ciels 画作气候）与 aïeul（aïeux 祖先 / aïeuls 祖父母）按词义分两种复数，读到能认即可。",
+      "cue": "少数名词因词义不同有两种复数形式，读到能认即可",
+      "examples": [
+        "Les {a:ciels} de Turner contrastent avec la voûte des {a:cieux}.",
+        "Nos {a:aïeux} ont bâti ce village, et ses deux {a:aïeuls} y habitent encore."
+      ],
+      "drills": [
+        { "s": "Au musée, nous admirons les ciels lumineux des peintres impressionnistes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ciel 与 aïeul 的双复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ciel 与 aïeul 的双复数", "status": "unchecked" }
+      ],
+      "from": ["F-55"]
+    },
+    {
+      "id": "pl-compound-prep-first",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pl-compound-nouns",
+      "claim": "「名词 + 介词 + 名词」复合词一般只变第一个名词，de 补语的数取决于词义（des chefs-d'œuvre、des pommes de terre），读到能认即可。",
+      "cue": "一般只变第一个名词，后面 de 补语的数取决于词义",
+      "examples": [
+        "Ce musée expose des chef{a:s}-d'œuvre, et au marché on vend des pomme{a:s} de terre."
+      ],
+      "drills": [
+        { "s": "Pour le dîner, elle épluche des pommes de terre et admire des chefs-d'œuvre de cuisine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词 + 介词 + 名词复合词复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词 + 介词 + 名词复合词复数", "status": "unchecked" }
+      ],
+      "from": ["F-56", "A-01"]
+    },
+    {
+      "id": "pl-compound-verb-noun",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pl-compound-nouns",
+      "claim": "「动词 + 名词」复合词中动词不变，传统与 1990 正字法两写并存（des tire-bouchons），读到能认即可。",
+      "cue": "动词、介词和副词不变，名词在传统写法里按语义定单复数",
+      "examples": [
+        "Sur la table, il y a deux tire-bouchon{a:s}, et nous passons nos après-midi au soleil."
+      ],
+      "drills": [
+        { "s": "Dans ce tiroir, on trouve deux tire-bouchons en acier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词 + 名词复合词复数与 1990 正字法", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词 + 名词复合词复数与 1990 正字法", "status": "unchecked" }
+      ],
+      "from": ["F-57"]
+    },
+    {
+      "id": "pl-compound-apres-midi",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pl-compound-nouns",
+      "claim": "des après-midi 与 des après-midis 两种复数写法均被接受，读到能认即可。",
+      "cue": "des après-midi 与 des après-midis",
+      "examples": [
+        "Sur la table, il y a deux tire-bouchon{a:s}, et nous passons nos après-midi au soleil."
+      ],
+      "drills": [
+        { "s": "En été, nous passons nos après-midi au bord du lac." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "après-midi 复数两种写法", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "après-midi 复数两种写法", "status": "unchecked" }
+      ],
+      "from": ["F-58"]
+    },
+    {
+      "id": "pl-loanwords-french-s",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pl-loanwords",
+      "claim": "外来词复数推荐采用法式规则加 -s（des matchs、des scénarios），原语复数形式在阅读中也常见且可接受。",
+      "cue": "融入法语的外来名词复数推荐采用法式规则直接加 -s",
+      "examples": [
+        "Cette équipe a gagné trois match{a:s} et écrit deux scénario{a:s} originaux."
+      ],
+      "drills": [
+        { "s": "Cette saison, notre équipe a gagné dix matchs de suite." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "外来词法式复数规则", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "外来词法式复数规则", "status": "unchecked" }
+      ],
+      "from": ["F-59"]
+    },
+    {
+      "id": "pl-loanwords-variants",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pl-loanwords",
+      "claim": "des sandwichs / sandwiches 双写并存，des médias 按法式加 -s，这类外来词复数变体读到能认即可。",
+      "cue": "常见双写与定型：des sandwichs / sandwiches",
+      "examples": [
+        "Pour le voyage, ils préparent des sandwich{a:s} et consultent les média{a:s} locaux."
+      ],
+      "drills": [
+        { "s": "Pour le pique-nique, ils ont préparé des sandwichs et suivi les médias locaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sandwichs / médias 外来词复数", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sandwichs / médias 外来词复数", "status": "unchecked" }
+      ],
+      "from": ["F-60"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "un jeune homme 与 des jeunes gens 的复数表述",
+      "positions": {
+        "fable": "按不规则复数等式写为 un jeune homme → des jeunes gens",
+        "astra": "不作简单等式，des jeunes hommes 保留男性所指同样正确"
+      },
+      "ruling": "按 Astra 方案，定为 recognize（题标 detail），说明 des jeunes gens 常作复数或泛指青年男女，des jeunes hommes 专指男性同样正确，两者均不作干扰项",
+      "reason": "避免把语法完全成立的 des jeunes hommes 误判为错误写法。",
+      "items": ["pl-irreg-jeunes-gens"],
+      "candidates": ["F-33", "A-03"]
+    },
+    {
+      "id": "D2",
+      "topic": "conseils、meubles 等词的「法语用复数」措辞",
+      "positions": {
+        "fable": "写为「法语用复数」",
+        "astra": "这些词在法语里是可数名词，单复数由语境决定，单数 un conseil / un bagage 同样成立"
+      },
+      "ruling": "按 Astra 措辞，说明它们在法语里可数，表「一些」时用复数，单数依语境同样成立",
+      "reason": "区分真正的复数倾向名词与一般可数名词，避免误导学习者以为单数不成立。",
+      "items": ["pl-count-mismatch-core", "pl-count-mismatch-info-meubles"],
+      "candidates": ["F-49", "F-51"]
+    },
+    {
+      "id": "D3",
+      "topic": "pluriel 新增规则的数量与拆分",
+      "positions": {
+        "fable": "新增 4 条规则（pl-agreement-chain、pl-count-mismatch、pl-compound-core、pl-loanwords）",
+        "astra": "建议将 pl-count-mismatch 并入 pl-plural-only 以精简规则数"
+      },
+      "ruling": "保留 pl-count-mismatch，维持 4 条新规则（同时将 pl-plural-only 升入 advanced）",
+      "reason": "pl-plural-only 本身例句容量已满，且可数单复数对照与复数专属词机制不同，分列更清晰。",
+      "items": ["pl-count-mismatch-core", "pl-plural-only-core"],
+      "candidates": ["F-44", "F-49"]
+    }
+  ]
+}
