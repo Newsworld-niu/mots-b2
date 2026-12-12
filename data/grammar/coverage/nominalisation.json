@@ -672,11 +672,14 @@
       "claim": "单个 de 补语或主有词（如 la critique de ce réalisateur、sa critique）既可指施事也可指受事，需靠上下文辨别，读到能认。",
       "cue": "既可指施事也可指受事，需结合上下文辨别",
       "examples": [
-        "{a:La} critique {p:de} ce réalisateur divise la presse."
+        "{a:La} critique {p:de} ce réalisateur divise la presse.",
+        "Les formateurs évaluent Léa pendant une heure. → {a:Son} évaluation {p:par} les formateurs dure une heure."
       ],
       "drills": [
         { "s": "Ce réalisateur signe une tribune contre une actrice. Dans « la critique de ce réalisateur », le réalisateur est l'auteur de la critique." },
-        { "s": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est la personne critiquée." }
+        { "s": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est la personne critiquée." },
+        { "s": "Camille note les stagiaires. Son évaluation est contestée. Ici, Camille est la personne qui évalue." },
+        { "s": "Les formateurs notent Camille. Son évaluation est contestée. Ici, Camille est la personne évaluée." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词补语 de 与主有词的主观/客观歧义", "status": "unchecked" }

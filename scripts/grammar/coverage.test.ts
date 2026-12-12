@@ -1167,6 +1167,13 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
     )),
     "de-possessive-ambiguity: same options must distinguish the author from the target",
   );
+  const possessiveRoles = roles.filter((d) => d.s.includes("Son évaluation"));
+  assert.ok(
+    possessiveRoles.some((x) => possessiveRoles.some((y) =>
+      optionSet(x) === optionSet(y) && x.ans === "la personne qui évalue" && y.ans === "la personne évaluée",
+    )),
+    "de-possessive-ambiguity: the same possessive must refer to both roles in different contexts",
+  );
 });
 
 test("syntax-2 coverage batch: past events allow both singular cleft tenses", () => {

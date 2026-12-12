@@ -200,7 +200,7 @@
       "claim": "否定分裂句 Ce n'est pas X qui… 否定焦点而非整件事；疑问分裂句用 Est-ce X qui… ?。",
       "cue": "否定分裂句",
       "examples": [
-        "{c:Ce n'est pas} Lucas {c:qui} {v:a signé} ce contrat, {c:c'est} sa directrice.",
+        "{c:Ce n'est pas} Lucas {c:qui} a signé ce contrat, {c:c'est} sa directrice.",
         "{c:Est-ce} toi {c:qui} {v:as envoyé} ce message ?"
       ],
       "drills": [
@@ -217,7 +217,7 @@
       "rule": "mr-cest-qui",
       "claim": "分裂句用于对比、纠正、回答「谁 / 什么」，平实叙述不必每句都用。",
       "cue": "需要对比、纠正或回答",
-      "examples": ["{c:Ce n'est pas} Lucas {c:qui} {v:a signé} ce contrat, {c:c'est} sa directrice."],
+      "examples": ["{c:Ce n'est pas} Lucas {c:qui} a signé ce contrat, {c:c'est} sa directrice."],
       "drills": [{ "s": "— Qui a rédigé le rapport ? — C'est moi qui l'ai rédigé." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分裂句的信息焦点功能", "status": "unchecked" }],
       "from": ["F-09"]
@@ -241,7 +241,7 @@
       "rule": "mr-cest-qui",
       "claim": "qui 后使用 être 构成复合时态时，过去分词随被强调主语配合性数。",
       "cue": "过去分词也随之配合",
-      "examples": ["{c:C'est} elle {c:qui} {v:est} ven{a:ue} la première."],
+      "examples": ["C'est elle {c:qui} {v:est} ven{a:ue} la première."],
       "drills": [{ "s": "Parmi les candidates, c'est elle qui est venue la première." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "être 复合时态过去分词在分裂句中的配合", "status": "unchecked" }],
       "from": ["O-05"]
@@ -253,7 +253,7 @@
       "rule": "mr-cest-que",
       "claim": "强调直接宾语及各类非主语状语时使用 c'est … que。",
       "cue": "强调直接宾语",
-      "examples": ["{c:C'est} cette lettre {c:que} j'{v:ai} écrit{a:e} hier."],
+      "examples": ["{c:C'est} cette lettre {c:que} j'ai écrit{a:e} hier."],
       "drills": [{ "s": "C'est cette proposition que le conseil municipal a retenue à l'unanimité." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "c'est … que 强调直宾与状语", "status": "unchecked" }],
       "from": ["F-11"]
@@ -265,7 +265,7 @@
       "rule": "mr-cest-que",
       "claim": "被强调成分是直接宾语时构成前置直宾、avoir 过去分词须配合；被强调的是状语时不配合。",
       "cue": "被强调成分是直接宾语时",
-      "examples": ["{c:C'est} cette lettre {c:que} j'{v:ai} écrit{a:e} hier."],
+      "examples": ["{c:C'est} cette lettre {c:que} j'ai écrit{a:e} hier."],
       "drills": [
         { "s": "C'est cette lettre que j'ai écrite avant de partir." },
         { "s": "C'est hier soir que nous avons terminé la traduction." }
@@ -385,7 +385,7 @@
       "rule": "mr-prep-fronted",
       "claim": "被强调成分是介词短语时，即使后面的名词或代词是复数，前面也用单数 c'est，不用 ce sont。",
       "cue": "介词短语前也用单数",
-      "examples": ["{c:C'est} {p:à} eux {c:que} je {v:pense}."],
+      "examples": ["{c:C'est} {p:à} eux {c:que} je pense."],
       "wrong": ["Ce sont à eux que je pense."],
       "drills": [
         { "s": "C'est à mes collègues que j'ai confié les clés." },
@@ -413,7 +413,7 @@
       "rule": "mr-prep-fronted",
       "claim": "C'est à toi de + 不定式表示「轮到 / 该由某人做」，后面没有 que，不是分裂句。",
       "cue": "轮到 / 该由某人做",
-      "examples": ["{c:C'est} {p:à} toi {p:de} {v:décider} maintenant."],
+      "examples": ["{c:C'est} {p:à} toi {p:de} décider maintenant."],
       "drills": [{ "s": "J'ai présenté mes arguments ; maintenant, c'est à toi de trancher." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "C'est à qqn de + 不定式", "status": "unchecked" }],
       "from": ["O-03"]
@@ -444,8 +444,8 @@
       "claim": "悬念揭晓句的揭晓部分除名词外，还可接不定式（c'est de + 不定式）或完整从句（c'est que）。",
       "cue": "揭晓部分除了接名词，也可以接不定式",
       "examples": [
-        "{c:Ce que} je {v:souhaite}, {c:c'est} {p:de} {v:partir} tôt.",
-        "{c:Ce que} je {v:sais}, {c:c'est que} le train {v:est} complet."
+        "{c:Ce que} je souhaite, {c:c'est} {p:de} partir tôt.",
+        "{c:Ce que} je sais, {c:c'est que} le train {v:est} complet."
       ],
       "drills": [{ "s": "Ce que je sais avec certitude, c'est que la réunion aura lieu lundi." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "伪分裂句的揭晓成分类型", "status": "unchecked" }],
@@ -459,8 +459,8 @@
       "claim": "c'est que 从句的语式随前半句谓语而定：意愿情感类用虚拟式，认知事实类用直陈式。",
       "cue": "从句语式随前半句谓语而定",
       "examples": [
-        "{c:Ce que} je {v:veux}, {c:c'est que} tu {v:sois} là.",
-        "{c:Ce que} je {v:sais}, {c:c'est que} le train {v:est} complet."
+        "{c:Ce que} je veux, {c:c'est que} tu {v:sois} là.",
+        "{c:Ce que} je sais, {c:c'est que} le train {v:est} complet."
       ],
       "drills": [{ "s": "Ce que nous souhaitons avant tout, c'est que chacun puisse s'exprimer librement." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce que …, c'est que 从句的语式", "status": "unchecked" }],
@@ -674,7 +674,7 @@
       "claim": "以过去某一刻作参照点时，前半句用 ça faisait / il y avait + 时长 + que，从句中持续动作用未完成过去时，已完成或「多久没做」用愈过去时。",
       "cue": "持续动作用未完成过去时，已完成或「多久没做」用愈过去时",
       "examples": [
-        "{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train {v:est arrivé}.",
+        "{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train est arrivé.",
         "{k:Ça faisait} deux ans {k:que} je ne l'{v:avais pas vu}."
       ],
       "drills": [{ "s": "Ça faisait déjà deux heures que nous attendions quand la neige a cessé." }],
@@ -749,7 +749,7 @@
       "rule": "mr-cest-parce-que",
       "claim": "Ce n'est pas parce que A que B 否定的是「由 A 推出 B」，两处都用直陈式。",
       "cue": "否定的是「由 A 推出 B」",
-      "examples": ["{c:Ce n'est pas} {k:parce qu'}il {v:fait} froid {c:qu'}il {v:faut} annuler la marche."],
+      "examples": ["{c:Ce n'est pas} {k:parce qu'}il fait froid {c:qu'}il faut annuler la marche."],
       "drills": [{ "s": "Ce n'est pas parce que ce quartier est calme que les commerces y manquent." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Ce n'est pas parce que … que 否定因果推论", "status": "unchecked" }],
       "from": ["F-39", "A-07"]
@@ -791,7 +791,7 @@
       "rule": "mr-cest-parce-que",
       "claim": "c'est pour cela que / c'est pour ça que 引出结果从句时必须带 que。",
       "cue": "必须带 que",
-      "examples": ["{c:C'est} {p:pour} cela {c:que} nous {v:avons demandé} un délai."],
+      "examples": ["{c:C'est} {p:pour} cela {c:que} nous avons demandé un délai."],
       "drills": [{ "s": "Le contrat manquait de garanties : c'est pour cela que nous avons demandé un report." }],
       "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "c'est pour cela que 的搭配", "status": "unchecked" }],
       "from": ["F-40"]
@@ -803,7 +803,7 @@
       "rule": "mr-cest-parce-que",
       "claim": "Si …, c'est que / c'est parce que … 用于解释已发生现象的原因，读到能认。",
       "cue": "常用来解释已发生现象的原因",
-      "examples": ["{k:Si} le musée {v:ferme} tôt, {c:c'est que} les travaux {v:continuent}."],
+      "examples": ["{k:Si} le musée ferme tôt, {c:c'est que} les travaux {v:continuent}."],
       "drills": [{ "s": "Si elle hésite encore, c'est qu'elle attend la réponse de la banque." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "解释性 Si …, c'est que", "status": "unchecked" }],
       "from": ["O-02"]
@@ -880,7 +880,7 @@
       "rule": "mr-cest-clause-adv",
       "claim": "C'est ainsi que / C'est alors que / C'est là que 在书面叙述中强调方式或时间转折，读到能认。",
       "cue": "书面叙述里常用来强调方式或时间转折",
-      "examples": ["{c:C'est} {k:alors} {c:que} le public {v:a compris} la mise en scène."],
+      "examples": ["{c:C'est} {k:alors} {c:que} le public a compris la mise en scène."],
       "drills": [{ "s": "Il a longtemps observé les artisans locaux : c'est ainsi qu'il a appris les techniques traditionnelles." }],
       "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "C'est ainsi / alors que 状语强调", "status": "unchecked" }],
       "from": ["F-43"]

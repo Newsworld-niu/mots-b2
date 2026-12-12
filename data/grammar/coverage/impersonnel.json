@@ -162,7 +162,7 @@
       "claim": "用 c'est 回指前文提到的具体事物时，形容词后接 à + 不定式（C'est facile à dire / à retenir）。",
       "cue": "回指前文提到的具体事物",
       "examples": [
-        "{c:C'est} facile {p:à} {v:dire}, mais difficile {p:à} faire."
+        "{c:C'est} facile {p:à} dire, mais difficile {p:à} faire."
       ],
       "drills": [
         { "s": "Cette règle paraît complexe au premier abord, mais c'est facile à retenir." }
@@ -359,7 +359,7 @@
       "claim": "掌握 falloir、valoir mieux、suffire 的常用时态与条件式形式（il fallait、il a fallu、il faudra、il faudrait、il vaudrait mieux、il suffira）。",
       "cue": "常用时态有 il fallait、il a fallu",
       "examples": [
-        "{k:Il} {v:a fallu} trois mois pour rénover cette salle, et {k:il} {v:vaudrait mieux} vérifier le toit."
+        "Il {v:a fallu} trois mois pour rénover cette salle, et il {v:vaudrait mieux} vérifier le toit."
       ],
       "drills": [
         { "s": "Vu la météo annoncée, il vaudrait mieux reporter la randonnée à dimanche." },
@@ -525,7 +525,7 @@
       "claim": "掌握高频延伸搭配 il reste à + 不定式（还有待……）与 il me manque + 名词（我缺少……）。",
       "cue": "常用延伸搭配有 il reste à + 不定式",
       "examples": [
-        "{k:Il} {v:reste} {p:à} signer le contrat, mais {k:il} {c:me} {v:manque} deux pièces."
+        "Il {v:reste} {p:à} signer le contrat, mais il me {v:manque} deux pièces."
       ],
       "drills": [
         { "s": "Tout le programme est prêt : il reste seulement à confirmer la salle." }
@@ -645,7 +645,7 @@
       "claim": "泛指动作时用 il est + 形容词 + de + 不定式，需要点明具体主语时改用 que 从句。",
       "cue": "泛指不限定具体主语时用",
       "examples": [
-        "{k:Il est utile} {p:de} vérifier les sources, mais {k:il est essentiel que} tu {v:viennes}."
+        "Il est utile {p:de} vérifier les sources, mais {k:il est essentiel que} tu {v:viennes}."
       ],
       "drills": [
         { "s": "Avant l'ouverture, il est essentiel que vous signiez le registre." }
@@ -663,7 +663,7 @@
       "claim": "il est temps de + 不定式泛指「该做某事」，点明主语时用 il est temps que + 虚拟式。",
       "cue": "点明主语则用 il est temps que + 虚拟式",
       "examples": [
-        "{k:Il est temps} {p:de} partir ; {k:il est temps que} nous {v:fassions} le point."
+        "Il est temps {p:de} partir ; {k:il est temps que} nous {v:fassions} le point."
       ],
       "drills": [
         { "s": "Le trimestre touche à sa fin : il est temps que nous fassions le bilan." }
@@ -807,7 +807,7 @@
       "claim": "il semble + 形容词 + que 的语式看后面的形容词：表确定（évident）接直陈式，表必要或评价（nécessaire）接虚拟式。",
       "cue": "从句语式看后面的形容词",
       "examples": [
-        "{k:Il semble évident que} le marché {v:va évoluer}, mais {k:il semble nécessaire qu'}on {v:agisse}."
+        "{k:Il semble évident que} le marché va évoluer, mais {k:il semble nécessaire qu'}on {v:agisse}."
       ],
       "drills": [
         { "s": "Après cet audit, il semble évident que la procédure doit être simplifiée." },
@@ -1085,7 +1085,7 @@
       "claim": "il m'arrive de / il lui arrive de + 不定式表示「某人有时会做某事」。",
       "cue": "指定某个具体的人有时会做某事时",
       "examples": [
-        "{k:Il} {c:m'}{v:arrive} {p:de} relire mes notes le soir."
+        "Il {c:m'}{v:arrive} {p:de} relire mes notes le soir."
       ],
       "drills": [
         { "s": "Quand je travaille tard, il m'arrive d'oublier l'heure du dîner." }
@@ -1103,7 +1103,7 @@
       "claim": "描述天气使用无人称主语 il（il pleut、il neige、il fait froid）；规范语报钟点用 il est（il est midi、il est huit heures），不用复数或 il fait；口语偶闻 c'est midi，读到能认。",
       "cue": "描述天气和报钟点时，法语规范语使用无人称形式主语",
       "examples": [
-        "{k:Il} {v:pleut} depuis ce matin et {k:il} {v:fait} plutôt frais.",
+        "Il {v:pleut} depuis ce matin et il {v:fait} plutôt frais.",
         "Dépêchons-nous, {k:il est} déjà midi et demi."
       ],
       "drills": [

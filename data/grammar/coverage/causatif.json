@@ -294,7 +294,7 @@
       "rule": "caus-pronoun-pos",
       "claim": "否定结构 ne … pas 围住变位动词 faire 或助动词，宾语代词留在 ne 后面。",
       "cue": "围住变位动词 faire 或助动词",
-      "examples": ["Je {k:ne} {c:le} {v:fais} {k:pas} réparer aujourd'hui."],
+      "examples": ["Je {k:ne} {c:le} fais {k:pas} réparer aujourd'hui."],
       "drills": [{ "s": "Il ne fait pas les entrer avant neuf heures." }],
       "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "使役否定句的代词位置", "status": "unchecked" }],
       "from": ["F-16"]
@@ -306,7 +306,7 @@
       "rule": "caus-pronoun-pos",
       "claim": "否定命令式（Ne me fais pas attendre）中宾语代词回到 faire 前面。",
       "cue": "否定命令式代词回到 faire 前面",
-      "examples": ["{k:Ne} {c:me} {v:fais} {k:pas} attendre trop longtemps !"],
+      "examples": ["{k:Ne} {c:me} fais {k:pas} attendre trop longtemps !"],
       "drills": [
         { "s": "Ne me fais pas attendre devant l'entrée !" },
         { "s": "Ne la laisse pas sortir seule le soir." }

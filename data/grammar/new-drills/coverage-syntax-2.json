@@ -607,6 +607,26 @@
         "g": "nom-sentence-restructure"
       },
       {
+        "s": "Camille note les stagiaires. Son évaluation est contestée. Ici, Camille est [la personne qui évalue].",
+        "z": "卡米耶给实习生打分。卡米耶作出的评估受到质疑。这里，卡米耶是评估者。",
+        "x": [
+          ["la personne évaluée", "接受评分的是 les stagiaires，卡米耶负责打分。"],
+          ["une personne extérieure à l'évaluation", "Camille note 表明卡米耶亲自打分，直接参与评估。"]
+        ],
+        "y": "Camille 是 note 的主语。Son évaluation 指卡米耶作出的评估，主有词指施事。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Les formateurs notent Camille. Son évaluation est contestée. Ici, Camille est [la personne évaluée].",
+        "z": "培训师们给卡米耶打分。卡米耶收到的评估受到质疑。这里，卡米耶是被评估者。",
+        "x": [
+          ["la personne qui évalue", "给分的是 les formateurs，卡米耶接受评分。"],
+          ["une personne extérieure à l'évaluation", "notent Camille 明确指出卡米耶本人接受评分，并非局外人。"]
+        ],
+        "y": "Camille 是 notent 的直接宾语。Son évaluation 指对卡米耶的评估，主有词指受事。",
+        "g": "nom-sentence-restructure"
+      },
+      {
         "k": "x",
         "q": "La proposition de suppression de la taxe de séjour divise les élus.",
         "h": "把名词 suppression 改回动词不定式，减少一个 de",

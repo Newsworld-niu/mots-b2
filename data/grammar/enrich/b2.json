@@ -6756,7 +6756,7 @@
               "并列主语含 moi，qui 后动词按 nous 配合 → avons"
             ],
             [
-              "{c:Ce n'est pas} Lucas {c:qui} {v:a signé} ce contrat, {c:c'est} sa directrice.",
+              "{c:Ce n'est pas} Lucas {c:qui} a signé ce contrat, {c:c'est} sa directrice.",
               "签这份合同的不是吕卡，而是他的主管。",
               "否定分裂句 Ce n'est pas … qui 用来纠正对比焦点，而非否定整件事"
             ],
@@ -6766,7 +6766,7 @@
               "疑问分裂句用 Est-ce … qui … ?"
             ],
             [
-              "{c:C'est} elle {c:qui} {v:est} ven{a:ue} la première.",
+              "C'est elle {c:qui} {v:est} ven{a:ue} la première.",
               "第一个来的是她。",
               "être 复合时态中过去分词随被强调主语 elle 配合 → venue"
             ]
@@ -6799,7 +6799,7 @@
               "强调目的状语 pour te voir → c'est … que"
             ],
             [
-              "{c:C'est} cette lettre {c:que} j'{v:ai} écrit{a:e} hier.",
+              "{c:C'est} cette lettre {c:que} j'ai écrit{a:e} hier.",
               "我昨天写的正是这封信。",
               "强调阴性单数直宾 cette lettre → 前置直宾配合 écrite"
             ],
@@ -6847,7 +6847,7 @@
               "dépendre de + le 缩合为 du 并前置，后面用 que"
             ],
             [
-              "{c:C'est} {p:à} eux {c:que} je {v:pense}.",
+              "{c:C'est} {p:à} eux {c:que} je pense.",
               "我想着的是他们。",
               "被强调的是介词短语 à eux，前面用单数 C'est，不用 Ce sont"
             ],
@@ -6857,7 +6857,7 @@
               "de 没有前移，le livre 作先行词 → 普通关系从句用 dont"
             ],
             [
-              "{c:C'est} {p:à} toi {p:de} {v:décider} maintenant.",
+              "{c:C'est} {p:à} toi {p:de} décider maintenant.",
               "现在该由你决定。",
               "C'est à qqn de + 不定式表「轮到/该由」，没有 que，不是分裂句"
             ]
@@ -6890,17 +6890,17 @@
               "qui 在元音 inquiète 前不省音"
             ],
             [
-              "{c:Ce que} je {v:souhaite}, {c:c'est} {p:de} {v:partir} tôt.",
+              "{c:Ce que} je souhaite, {c:c'est} {p:de} partir tôt.",
               "我希望的是早点出发。",
               "揭晓部分接不定式：c'est de + 不定式"
             ],
             [
-              "{c:Ce que} je {v:sais}, {c:c'est que} le train {v:est} complet.",
+              "{c:Ce que} je sais, {c:c'est que} le train {v:est} complet.",
               "我知道的是这趟火车已满员。",
               "前半句 savoir 表事实认知 → c'est que 后接直陈式 est"
             ],
             [
-              "{c:Ce que} je {v:veux}, {c:c'est que} tu {v:sois} là.",
+              "{c:Ce que} je veux, {c:c'est que} tu {v:sois} là.",
               "我要的是你在场。",
               "前半句 vouloir 表意愿 → c'est que 后接虚拟式 sois"
             ]
@@ -7019,7 +7019,7 @@
               "ne … plus 表示的状态至今仍在延续，从句仍用现在时 fume"
             ],
             [
-              "{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train {v:est arrivé}.",
+              "{k:Ça faisait} une heure {k:que} nous {v:attendions} quand le train est arrivé.",
               "火车到站时，我们已经等了一个小时。",
               "过去参照点搭配持续动作 → ça faisait … que + 未完成过去时 attendions"
             ],
@@ -7075,7 +7075,7 @@
               "强调整个原因从句 → C'est parce que … que …"
             ],
             [
-              "{c:Ce n'est pas} {k:parce qu'}il {v:fait} froid {c:qu'}il {v:faut} annuler la marche.",
+              "{c:Ce n'est pas} {k:parce qu'}il fait froid {c:qu'}il faut annuler la marche.",
               "不能因为天冷就取消徒步。",
               "Ce n'est pas parce que A que B 否定因果推论，两处都用直陈式"
             ],
@@ -7090,12 +7090,12 @@
               "c'est pourquoi 直接接主语和动词，不加 que"
             ],
             [
-              "{c:C'est} {p:pour} cela {c:que} nous {v:avons demandé} un délai.",
+              "{c:C'est} {p:pour} cela {c:que} nous avons demandé un délai.",
               "正是为此我们才申请了延期。",
               "c'est pour cela que / pour ça que 必须带 que"
             ],
             [
-              "{k:Si} le musée {v:ferme} tôt, {c:c'est que} les travaux {v:continuent}.",
+              "{k:Si} le musée ferme tôt, {c:c'est que} les travaux {v:continuent}.",
               "博物馆之所以早早闭馆，是因为施工还在继续。",
               "Si …, c'est que … 用来解释原因，读到能认"
             ]
@@ -7169,7 +7169,7 @@
           ],
           "ex": [
             [
-              "{c:C'est} {k:alors} {c:que} le public {v:a compris} la mise en scène.",
+              "{c:C'est} {k:alors} {c:que} le public a compris la mise en scène.",
               "正是在那时，观众看懂了这出舞台编排。",
               "C'est alors que 强调时间转折，读到能认"
             ],
@@ -7813,6 +7813,11 @@
               "{a:La} critique {p:de} ce réalisateur divise la presse.",
               "这位导演的评论（或对这位导演的评论）令媒体意见分歧。",
               "de 补语和主有词可能指向施事或受事，需靠上下文辨别，读到能认"
+            ],
+            [
+              "Les formateurs évaluent Léa pendant une heure. → {a:Son} évaluation {p:par} les formateurs dure une heure.",
+              "培训师们对莱娅进行一小时的评估。→ 莱娅接受培训师评估的过程持续一小时。",
+              "par les formateurs 指明评估者，Son 对应原句的直接宾语 Léa，指接受评估的受事"
             ],
             [
               "La décision {p:de} réduction {p:du} budget de la ville inquiète les habitants. → La décision de {v:réduire} le budget municipal inquiète les habitants.",
@@ -8580,6 +8585,8 @@
         { "match": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes pour l'écologie.", "g": "nom-sentence-restructure" },
         { "match": "Ce réalisateur signe une tribune contre une actrice. Dans « la critique de ce réalisateur », le réalisateur est l'auteur de la critique.", "g": "nom-sentence-restructure" },
         { "match": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est la personne critiquée.", "g": "nom-sentence-restructure" },
+        { "match": "Camille note les stagiaires. Son évaluation est contestée. Ici, Camille est la personne qui évalue.", "g": "nom-sentence-restructure" },
+        { "match": "Les formateurs notent Camille. Son évaluation est contestée. Ici, Camille est la personne évaluée.", "g": "nom-sentence-restructure" },
         { "match": "La proposition de suppression de la taxe de séjour divise les élus.", "g": "nom-sentence-restructure" },
         { "match": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché.", "g": "nom-verb-suffixes-more" },
         { "match": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures.", "g": "nom-verb-suffixes-more" },
@@ -11154,7 +11161,7 @@
               "具体事物 ce texte juridique 作主语、不定式后无宾语 → 改用 à"
             ],
             [
-              "{c:C'est} facile {p:à} {v:dire}, mais difficile {p:à} faire.",
+              "{c:C'est} facile {p:à} dire, mais difficile {p:à} faire.",
               "说起来容易，做起来难。",
               "c'est 回指前文具体事物，不定式后无宾语 → 用 à"
             ],
@@ -11212,7 +11219,7 @@
               "il vaut mieux 直接接不定式，不加 de"
             ],
             [
-              "{k:Il} {v:a fallu} trois mois pour rénover cette salle, et {k:il} {v:vaudrait mieux} vérifier le toit.",
+              "Il {v:a fallu} trois mois pour rénover cette salle, et il {v:vaudrait mieux} vérifier le toit.",
               "翻修这个厅花了三个月，而且最好再检查一下屋顶。",
               "falloir / valoir mieux 常用时态：il a fallu、il vaudrait mieux"
             ]
@@ -11293,7 +11300,7 @@
               "后置多为不定指或数量短语（特指时放回主语位更自然），但此类确指后置也很常用"
             ],
             [
-              "{k:Il} {v:reste} {p:à} signer le contrat, mais {k:il} {c:me} {v:manque} deux pièces.",
+              "Il {v:reste} {p:à} signer le contrat, mais il me {v:manque} deux pièces.",
               "合同还有待签署，但我缺两份材料。",
               "il reste à + 不定式表「尚待」；il me manque 表「我缺」"
             ],
@@ -11341,12 +11348,12 @@
               "主句肯定、仅从句否定 → 仍用直陈式 viendra"
             ],
             [
-              "{k:Il est utile} {p:de} vérifier les sources, mais {k:il est essentiel que} tu {v:viennes}.",
+              "Il est utile {p:de} vérifier les sources, mais {k:il est essentiel que} tu {v:viennes}.",
               "核实来源很有用，但关键是你本人要来。",
               "泛指用 de + 不定式，特指主语 tu 时改用 que + 虚拟式"
             ],
             [
-              "{k:Il est temps} {p:de} partir ; {k:il est temps que} nous {v:fassions} le point.",
+              "Il est temps {p:de} partir ; {k:il est temps que} nous {v:fassions} le point.",
               "现在是出发的时候；我们该盘点一下进展。",
               "il est temps de + 不定式 / il est temps que + 虚拟式"
             ]
@@ -11417,7 +11424,7 @@
               "il me semble que 变为否定 → 改用虚拟式 puisse"
             ],
             [
-              "{k:Il semble évident que} le marché {v:va évoluer}, mais {k:il semble nécessaire qu'}on {v:agisse}.",
+              "{k:Il semble évident que} le marché va évoluer, mais {k:il semble nécessaire qu'}on {v:agisse}.",
               "市场显然将会发生变化，而看来必须采取行动。",
               "il semble + 形容词 + que 的语式由形容词决定：évident 后用直陈式 va évoluer，nécessaire 后用虚拟式 agisse"
             ]
@@ -11545,7 +11552,7 @@
               "il arrive que 表「有时会发生」→ 现代通行用虚拟式"
             ],
             [
-              "{k:Il} {c:m'}{v:arrive} {p:de} relire mes notes le soir.",
+              "Il {c:m'}{v:arrive} {p:de} relire mes notes le soir.",
               "我有时会在晚上重读笔记。",
               "il m'arrive de + 不定式，不可省略介词 de"
             ],
@@ -11568,7 +11575,7 @@
           ],
           "ex": [
             [
-              "{k:Il} {v:pleut} depuis ce matin et {k:il} {v:fait} plutôt frais.",
+              "Il {v:pleut} depuis ce matin et il {v:fait} plutôt frais.",
               "从今早起一直在下雨，天气偏凉。",
               "天气表达用无人称 il pleut 与 il fait + 形容词"
             ],
@@ -15116,12 +15123,12 @@
               "肯定命令式：代词用连字符接在 faire 后，直宾 le 在间宾 lui 前"
             ],
             [
-              "Je {k:ne} {c:le} {v:fais} {k:pas} réparer aujourd'hui.",
+              "Je {k:ne} {c:le} fais {k:pas} réparer aujourd'hui.",
               "我今天不拿它去修。",
               "否定 ne … pas 围住代词与变位动词 faire"
             ],
             [
-              "{k:Ne} {c:me} {v:fais} {k:pas} attendre trop longtemps !",
+              "{k:Ne} {c:me} fais {k:pas} attendre trop longtemps !",
               "别让我等太久！",
               "否定命令式：代词 me 回到 faire 前，不后置"
             ]
