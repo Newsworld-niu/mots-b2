@@ -22,12 +22,12 @@
 | pr28-protectWhole | open | t123 | src/store/store.ts · protectWhole | 持续读库失败时保留磁盘唯一完整副本，轻字段新写入仅留内存，界面提示保存失败。需评估取舍。 | run 见 PR #28 | 2026-12-07（PR 创建日代记） | — |
 | pr45-pickDrills | open | t123 | src/store/grammar.ts · pickDrills | 按规则标签等权抽题，进阶标签稀释核心占比，present 从 46.2% 降至 30.8%。 | run_6c8c30、PR #45 | 2026-12-10（PR 创建日代记） | — |
 | pr47-fsrs-key | open | t123 | expressions-more.ts:150、expressions.ts:76 | fr 生成的 id 是 Progress.expr 的 FSRS 键。现仅标注 OQLF 不建议，属治标。更换词条需迁移旧键或引入显式 id。 | run_d4bca9、PR #47 | 2026-12-10（PR 创建日代记） | — |
-| run_dc406c-R3 | open | quick | scripts/e2e-ci-gates.mjs:91 | e2e:gates 87/88：首页 grammar-meta 请求晚于采样窗口（networkidle+400ms）。空闲时 main 与本分支均 88/88，负载下 main f6f9c1c8 同样复现，属既有时序问题。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R4 | open | t123 | .github/workflows/deploy.yml；scripts/grammar/distractors.ts checkChangedClues | CI 上 C1 实际不起作用：push main 时 merge-base=HEAD，变更集为空。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R5 | open | quick | scripts/grammar/distractors.ts:20 | hasVisibleClue 用 \p{L}+ 切词，中法文无空格混排时切不出法语词。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R6 | open | quick | scripts/grammar/distractors.ts:156-181 | A1 功能词判断边界：键入题答案为 du 而 h 不含「冠词|介词|限定词」时会误报。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R7 | open | quick | scripts/ui-shot.mjs:32,68 | 配置路径依赖 cwd，路由直接字符串拼接。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R8 | open | quick | .paseo/plugins/playbooks/scripts/review_gate.py:124-127；scripts/grammar/review-gate.ts | 多命令日志拼接无命令名标题；聚合门禁尾部截断可能吞掉中段失败。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R9 | open | quick | futur 旧题干扰项 revenait | 转述语境下可能合法（既有内容）。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R10 | open | quick | coverage-tense-a.json:3488 cueillirez 错因 | 前半句「vous 要配 -ez」多余，排除点是将来词干 cueiller-。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
-| run_dc406c-R11 | open | quick | .github/workflows/deploy.yml | CI 尚未接入 npm run gate:review，需令牌 workflow 权限后推送 ci/review-gate-step（本地分支，基于 f6f9c1c8，+2 行）。 | run_dc406c、PR 待回填 | 2026-12-13 | — |
+| run_dc406c-R3 | open | quick | scripts/e2e-ci-gates.mjs:91 | e2e:gates 87/88：首页 grammar-meta 请求晚于采样窗口（networkidle+400ms）。空闲时 main 与本分支均 88/88，负载下 main f6f9c1c8 同样复现，属既有时序问题。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R4 | open | t123 | .github/workflows/deploy.yml；scripts/grammar/distractors.ts checkChangedClues | CI 上 C1 实际不起作用：push main 时 merge-base=HEAD，变更集为空。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R5 | open | quick | scripts/grammar/distractors.ts:20 | hasVisibleClue 用 \p{L}+ 切词，中法文无空格混排时切不出法语词。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R6 | open | quick | scripts/grammar/distractors.ts:156-181 | A1 功能词判断边界：键入题答案为 du 而 h 不含「冠词|介词|限定词」时会误报。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R7 | open | quick | scripts/ui-shot.mjs:32,68 | 配置路径依赖 cwd，路由直接字符串拼接。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R8 | open | quick | .paseo/plugins/playbooks/scripts/review_gate.py:124-127；scripts/grammar/review-gate.ts | 多命令日志拼接无命令名标题；聚合门禁尾部截断可能吞掉中段失败。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R9 | open | quick | futur 旧题干扰项 revenait | 转述语境下可能合法（既有内容）。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R10 | open | quick | coverage-tense-a.json:3488 cueillirez 错因 | 前半句「vous 要配 -ez」多余，排除点是将来词干 cueiller-。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R11 | open | quick | .github/workflows/deploy.yml | CI 尚未接入 npm run gate:review，需令牌 workflow 权限后推送 ci/review-gate-step（本地分支，基于 f6f9c1c8，+2 行）。 | run_dc406c、PR #55 | 2026-12-13 | — |
