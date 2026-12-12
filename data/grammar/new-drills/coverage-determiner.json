@@ -789,10 +789,11 @@
       },
       {
         "s": "Il reste encore [un peu] de temps : nous ne sommes pas en retard.",
+        "h": "说话人想让大家放心，肯定地说「还有一点时间，不必着急」。",
         "x": [
           [
             "peu",
-            "后文说「我们没迟到」，表肯定「还有一点儿」须用 un peu de，peu de 表「几乎没有」"
+            "peu de temps 强调「时间所剩无几」，与提示中让大家放心的语气不符"
           ],
           [
             "plusieurs",
@@ -1892,7 +1893,7 @@
         "x": [
           [
             "à la",
-            "带冠词的阴性国名表「在 / 去」用 en France，不写 à la France"
+            "这里说 en France。à la 用于少数阴性岛国名，如 à la Barbade"
           ],
           [
             "au",
@@ -1904,7 +1905,7 @@
           ]
         ],
         "z": "他们在法国度暑假。",
-        "y": "带冠词的阴性国名表「在 / 去」用 en（en France），不写 à la France。",
+        "y": "带冠词的阴性国名表「在 / 去」一般用 en（en France），不写 à la France。",
         "g": "place-names-contract"
       },
       {
@@ -3145,11 +3146,11 @@
         "x": [
           [
             "au",
-            "l'Espagne 是带冠词的阴性国名，表「去」用 en，不能用 à + le 缩合成的 au"
+            "去西班牙说 en Espagne，Espagne 是阴性，不能用 à + le 缩合成的 au"
           ],
           [
             "à la",
-            "带冠词的阴性国名 l'Espagne 表地点用 en Espagne；即使在其他语境中，la 在 Espagne 前也要省音为 l'"
+            "这里说 en Espagne。à la Espagne 还漏了省音，la 在 Espagne 前应变成 l'"
           ],
           [
             "aux",
@@ -3157,7 +3158,7 @@
           ]
         ],
         "z": "今年夏天她去西班牙留学，她哥哥去日本。",
-        "y": "表「在 / 去」时，带冠词的阴性国名 l'Espagne 用 en，辅音开头的阳性国名 le Japon 用 au。",
+        "y": "表「在 / 去」时，带冠词的阴性国名一般用 en（en Espagne），带冠词且以辅音开头的阳性单数国名用 au（au Japon）。",
         "g": "gender-by-meaning"
       },
       {
@@ -4314,7 +4315,7 @@
         "s": "Pour préparer ce gâteau, il faut quatre {œufs} frais.",
         "r": [],
         "z": "做这个蛋糕需要四个新鲜鸡蛋。",
-        "y": "des œufs 复数加 -s 且词尾 f 与 s 均不发音，原句正确。",
+        "y": "quatre 后用复数 œufs，拼写加 -s，原句正确。规范读音中 œufs 读 [ø]，口语中 quatre œufs 的 œufs 也可读 [œf]。",
         "g": "pl-irreg-core"
       },
       {
@@ -4799,24 +4800,24 @@
         "g": "pl-article-sound"
       },
       {
-        "s": "Dans « Il faut quatre œufs pour ce gâteau », « œufs » se prononce [/ø/].",
+        "s": "Dans « Il faut deux œufs pour ce gâteau », « œufs » se prononce [/ø/].",
         "x": [
           [
             "/œf/",
-            "[œf] 是单数 un œuf 的读音；复数 œufs 的 f 不再发音，元音也变成 [ø]"
+            "复数的规范读音是 [ø]，[œf] 是单数读音。口语里复数也能听到 [œf]，本题考规范读音"
           ],
           [
             "/øf/",
-            "复数 œufs 的词尾 f 不发音，不读 [øf]"
+            "规范读音中，复数 œufs 的词尾 f 不发音，不读 [øf]"
           ],
           [
             "/œfs/",
-            "复数 œufs 的词尾 f 和 s 都不发音，不读 [œfs]"
+            "规范读音中，复数 œufs 的词尾 f 和 s 都不发音，不读 [œfs]"
           ]
         ],
-        "z": "在「Il faut quatre œufs pour ce gâteau（做这个蛋糕需要四个鸡蛋）」里，œufs 读作 [ø]。",
-        "h": "选出句中 œufs 的读音（/ø/：同 peu 的元音，没有辅音；/œf/：与单数 œuf 同音，同 neuf；/øf/：peu 的元音加 f；/œfs/：单数读音再加 s）",
-        "y": "un œuf 读 [œf]，复数 des œufs 词尾辅音不再发音，读 [ø]",
+        "z": "在「Il faut deux œufs pour ce gâteau（做这个蛋糕需要两个鸡蛋）」里，œufs 的规范读音是 [ø]。",
+        "h": "选出 deux œufs 中 œufs 的规范读音（/ø/：同 peu 的元音，没有辅音；/œf/：与单数 œuf 同音，元音同 neuf；/øf/：peu 的元音加 f；/œfs/：单数读音再加 s）",
+        "y": "规范读音中，单数 œuf 读 [œf]，复数 œufs 读 [ø]。deux œufs 读 [dø.zø]，联诵的 [z] 来自 deux。",
         "g": "pl-irreg-core"
       }
     ],

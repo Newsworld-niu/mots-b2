@@ -321,6 +321,11 @@ const LOCKED_IPA = [
   "pluriel r1 [lə]",
   "pluriel r1 [le]",
   "pluriel r1 [z]",
+  // pluriel r7 pl-irreg-core
+  "pluriel r7 [œf]",
+  "pluriel r7 [dø.zø]",
+  "pluriel r7 [œf]",
+  "pluriel r7 [z]",
   "pluriel decide5 [z]",
   "passe-compose r5 [y]",
   // imparfait and futur are tiered points (rules by id): imparfait r0 imp-stem-endings, r5 ger-cer; futur r0 futur-regular, r4 double-rr

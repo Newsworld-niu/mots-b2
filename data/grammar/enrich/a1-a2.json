@@ -334,10 +334,10 @@
           "tier": "advanced",
           "group": "按词义与来源判断阴阳性",
           "h": "按词义类别判断阴阳性（星期、语言、颜色、国名）",
-          "text": "有几大语义类别可直接判定阴阳性：星期、月份、季节、语言名和用作名词的颜色词都是阳性（le lundi、le printemps、{a:le} français、{a:le} bleu）。国名以 -e 结尾多为阴性（la France、l'Espagne），少数常见例外如 {a:le} Mexique、le Cambodge、le Mozambique、le Zimbabwe 为阳性；表「在 / 去」时，带冠词的阴性国名用 en（en France），带冠词且以辅音开头的阳性单数国名用 au（au Japon），以元音开头的阳性单数国名用 en（en Iran）。此外，英语等外来词（le week-end、le parking）以及动词或形容词名词化的词（le dîner、le vrai）多为阳性，这类规律读到能认即可。",
+          "text": "有几大语义类别可直接判定阴阳性：星期、月份、季节、语言名和用作名词的颜色词都是阳性（le lundi、le printemps、{a:le} français、{a:le} bleu）。国名以 -e 结尾多为阴性（la France、l'Espagne），少数常见例外如 {a:le} Mexique、le Cambodge、le Mozambique、le Zimbabwe 为阳性；表「在 / 去」时，带冠词的阴性国名一般用 en（en France），带冠词且以辅音开头的阳性单数国名用 au（au Japon），以元音开头的阳性单数国名用 en（en Iran）。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。此外，英语等外来词（le week-end、le parking）以及动词或形容词名词化的词（le dîner、le vrai）多为阳性，这类规律读到能认即可。",
           "formula": [
             "星期 / 月份 / 季节 / 语言 / 颜色名词 → 阳性（{a:le} lundi、{a:le} français、{a:le} bleu）",
-            "国名：-e 结尾多阴性（{a:la} France → en France），{a:le} Mexique 等例外；带冠词且以辅音开头的阳性单数国名 → au Japon"
+            "国名：-e 结尾多阴性，{a:le} Mexique 等例外；带冠词的阴性国名一般用 en（{a:la} France → en France）；带冠词且以辅音开头的阳性单数国名 → au Japon"
           ],
           "ex": [
             [
@@ -348,7 +348,7 @@
             [
               "Elle visite {a:la} France en mai, puis part vivre {p:au} Japon ou {p:au} Mexique.",
               "她五月游览法国，然后去日本或墨西哥生活。",
-              "国名 -e 结尾多阴性，le Mexique 为阳性例外；国名阴阳决定 en / au"
+              "国名 -e 结尾多阴性，le Mexique 为阳性例外；表地点一般还要看国名的性、数和首音，如 en France、au Japon"
             ],
             [
               "{a:Le} week-end dernier, le dîner au bord de la mer était délicieux.",
@@ -1287,9 +1287,9 @@
           "tier": "advanced",
           "group": "专有名词与固定搭配",
           "h": "地名、国名与报刊名里的冠词缩合",
-          "text": "辅音开头的阳性单数国名前的 le、复数国名前的 les 遇 à、de 时必须缩合：le Japon → {p:au} Japon、le Canada → {p:du} Canada、les États-Unis → {p:aux} États-Unis / {p:des} États-Unis。表「在 / 去」时，带冠词的阴性国名用 en（en France），不写 à la France。Cuba、Malte 这类不带冠词的海岛国名用 à（à Cuba、à Malte），读到能认即可。此外，自带定冠词的城市名（Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，区别于不缩合的人姓 Le）以及报刊、作品名（le Monde → un article {p:du} Monde、Les Misérables → l'auteur {p:des} Misérables）同样照常缩合，这两类专名读到能认即可。",
+          "text": "辅音开头的阳性单数国名前的 le、复数国名前的 les 遇 à、de 时必须缩合：le Japon → {p:au} Japon、le Canada → {p:du} Canada、les États-Unis → {p:aux} États-Unis / {p:des} États-Unis。表「在 / 去」时，带冠词的阴性国名一般用 en（en France），不写 à la France。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。Cuba、Malte 这类不带冠词的海岛国名用 à（à Cuba、à Malte）。此外，自带定冠词的城市名（Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，区别于不缩合的人姓 Le）以及报刊、作品名（le Monde → un article {p:du} Monde、Les Misérables → l'auteur {p:des} Misérables）同样照常缩合，这两类专名读到能认即可。",
           "formula": [
-            "带冠词的国名：辅音开头的阳性单数 / 复数缩合（{p:au} Japon、{p:du} Canada、{p:aux} États-Unis）；带冠词的阴性国名用 en（en France）",
+            "带冠词的国名：辅音开头的阳性单数 / 复数缩合（{p:au} Japon、{p:du} Canada、{p:aux} États-Unis）；带冠词的阴性国名一般用 en（en France）",
             "带冠词城市名与报刊作品：{p:au} Havre、{p:du} Caire、{p:du} Monde、l'auteur {p:des} Misérables"
           ],
           "ex": [
@@ -1306,7 +1306,7 @@
             [
               "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France.",
               "她今年冬天去日本工作，而她姐姐留在法国。",
-              "le Japon 是辅音开头的阳性国名，à + le 缩合为 au；带冠词的阴性国名 la France 表地点用 en France"
+              "le Japon 是辅音开头的阳性国名，à + le 缩合为 au；带冠词的阴性国名一般用 en，如 en France"
             ],
             [
               "Victor Hugo est l'auteur {p:des} Misérables, un roman célèbre dans le monde entier.",
@@ -8852,7 +8852,7 @@
           "tier": "advanced",
           "group": "阴性复数、特殊词尾与常见不规则",
           "h": "高频不规则复数（yeux、messieurs 等）",
-          "text": "几个日常高频词的复数完全不规则，须整体记忆：un œil → des {a:yeux}；称呼词里的 mon / ma 与后面的名词一并变复数：monsieur → {a:messieurs}、madame → {a:mesdames}、mademoiselle → {a:mesdemoiselles}。另外两类细节读到能认即可：un œuf / un bœuf / un os 变复数后词尾辅音不再发音（des œufs、des bœufs、des os 读音与单数不同）；des jeunes gens 常作 un jeune homme 的复数，也可泛指青年男女，而专指男性时用 des jeunes hommes 同样正确。",
+          "text": "几个日常高频词的复数完全不规则，须整体记忆：un œil → des {a:yeux}；称呼词里的 mon / ma 与后面的名词一并变复数：monsieur → {a:messieurs}、madame → {a:mesdames}、mademoiselle → {a:mesdemoiselles}。另外两类细节读到能认即可：规范读音中，des œufs、des bœufs、des os 的词尾辅音不发音。比如 un œuf 中 œuf 读 [œf]，deux œufs 连读为 [dø.zø]。口语里复数 œufs 也能听到 [œf]，尤其在没有 [z] 联诵时（如 quatre œufs）；des jeunes gens 常作 un jeune homme 的复数，也可泛指青年男女，而专指男性时用 des jeunes hommes 同样正确。",
           "formula": [
             "un œil → des {a:yeux}；monsieur / madame / mademoiselle → {a:messieurs} / {a:mesdames} / {a:mesdemoiselles}",
             "读音变化：des œufs / des bœufs / des os；des jeunes gens（泛指或复数）与 des jeunes hommes（专指男性）皆对"
@@ -8871,7 +8871,7 @@
             [
               "Au marché, des jeunes gens achètent six œuf{a:s} frais et un peu de bœuf.",
               "在市场上，一些年轻人买六个新鲜鸡蛋和一点牛肉。",
-              "des œufs 复数尾音不发；des jeunes gens 可作复数或泛指，读到能认"
+              "规范读音中，six œufs 里的 œufs 读 [ø]；des jeunes gens 可作复数或泛指，读到能认"
             ]
           ]
         },
@@ -9465,7 +9465,7 @@
         { "match": "Il y a deux troux dans ce pull.", "g": "pl-ou-seven-x" },
         { "match": "Il a les œils bleus comme sa mère.", "g": "pl-irreg-core" },
         { "match": "Pour préparer ce gâteau, il faut quatre œufs frais.", "g": "pl-irreg-core", "tier": "detail" },
-        { "match": "Dans « Il faut quatre œufs pour ce gâteau », « œufs » se prononce /ø/.", "g": "pl-irreg-core", "tier": "detail" },
+        { "match": "Dans « Il faut deux œufs pour ce gâteau », « œufs » se prononce /ø/.", "g": "pl-irreg-core", "tier": "detail" },
         { "match": "Ce centre sportif accueille des jeunes gens venus de toute la région.", "g": "pl-irreg-core", "tier": "detail" },
         { "match": "Ce chapitre d'histoire retrace le règne des Bourbons en France.", "g": "pl-surnames", "tier": "detail" },
         { "match": "Pendant le tournoi, les Italiens ont encouragé leur équipe avec enthousiasme.", "g": "pl-surnames" },

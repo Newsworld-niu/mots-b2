@@ -1383,8 +1383,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "art-titles-names",
-      "claim": "多数国名带定冠词，作主语或直接宾语时保留定冠词（J'aime la France）；无冠词国名如 Cuba 则直接使用（Cuba est une île）。表「在 / 去」时，带冠词的阴性国名用 en（en France）。",
-      "cue": "多数国名带定冠词，作主语或直接宾语时保留定冠词",
+      "claim": "多数国名带定冠词，作主语或直接宾语时保留定冠词（J'aime la France）；无冠词国名如 Cuba 则直接使用（Cuba est une île）。表「在 / 去」时，带冠词的阴性国名一般用 en（en France）。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。",
+      "cue": "表「在 / 去」时，带冠词的阴性国名一般用 en",
       "examples": [
         "J'aime {a:la} France et je pars vivre {p:en} France en septembre."
       ],

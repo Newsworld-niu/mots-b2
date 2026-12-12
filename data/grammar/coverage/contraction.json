@@ -70,7 +70,7 @@
     { "id": "O-03", "by": "opus", "text": "de + lequel → duquel、desquels" },
     { "id": "O-04", "by": "opus", "text": "日期区间也缩合：du 3 au 10 mai" },
     { "id": "O-05", "by": "opus", "text": "au printemps，但 en été、en hiver" },
-    { "id": "O-06", "by": "opus", "text": "带冠词的阴性国名用 en，不写 à la France" },
+    { "id": "O-06", "by": "opus", "text": "带冠词的阴性国名一般用 en，不写 à la France" },
     { "id": "O-07", "by": "opus", "text": "施事 de 也缩合：être aimé du public" },
     { "id": "O-08", "by": "opus", "text": "être 否定保留部分冠词，与 parler du film 分开讲" }
   ],
@@ -1119,8 +1119,8 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "place-names-contract",
-      "claim": "带冠词的阴性国名表「在 / 去」用 en（en France），不写成 à la France。",
-      "cue": "表「在 / 去」时，带冠词的阴性国名用 en",
+      "claim": "带冠词的阴性国名表「在 / 去」一般用 en（en France），不写成 à la France。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。",
+      "cue": "表「在 / 去」时，带冠词的阴性国名一般用 en",
       "examples": [
         "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France."
       ],

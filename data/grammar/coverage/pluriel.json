@@ -783,14 +783,14 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "pl-irreg-core",
-      "claim": "des œufs、des bœufs、des os 复数词尾辅音不再发音，读音与单数不同，读到能认即可。",
-      "cue": "变复数后词尾辅音不再发音",
+      "claim": "规范读音中，des œufs、des bœufs、des os 的词尾辅音不发音，读音与单数不同，读到能认即可。",
+      "cue": "规范读音中，des œufs、des bœufs、des os 的词尾辅音不发音",
       "examples": [
         "Au marché, des jeunes gens achètent six œuf{a:s} frais et un peu de bœuf."
       ],
       "drills": [
         { "s": "Pour préparer ce gâteau, il faut quatre œufs frais." },
-        { "s": "Dans « Il faut quatre œufs pour ce gâteau », « œufs » se prononce /ø/." }
+        { "s": "Dans « Il faut deux œufs pour ce gâteau », « œufs » se prononce /ø/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "œufs / bœufs / os 单复数读音差异", "status": "unchecked" },
