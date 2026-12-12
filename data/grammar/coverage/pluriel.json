@@ -537,7 +537,7 @@
       "claim": "给阴性形容词加 -s 前须先排除 marron、orange 等不变颜色词和不变形容词。",
       "cue": "先排除不变形容词（如名词来源颜色词 marron / orange",
       "examples": [
-        "Elle prend de bell{a:es} photos et goûte des spécialités région{a:ales}."
+        "Dans cette boutique, elle essaie des bottes marron et des robes orange."
       ],
       "drills": [
         { "s": "Dans cette vitrine, toutes les bottes sont marron." }
@@ -1076,7 +1076,7 @@
       "claim": "les cheveux、des conseils、des bagages 这些词在法语里可数，说「一些建议 / 行李」时用复数；un conseil、un bagage 单数也成立。",
       "cue": "在法语中是可数名词，表达「一些……」时通常用复数",
       "examples": [
-        "Elle m'a donné de bons conseil{a:s} avant de ranger ses bagage{a:s} et ses cheveu{a:x}."
+        "Avant le départ, elle a préparé ses bagage{a:s}, attaché ses cheveu{a:x} et suivi nos conseil{a:s}."
       ],
       "drills": [
         { "s": "Avant mon départ, ma tante m'a donné de bons conseils." }
@@ -1095,7 +1095,7 @@
       "claim": "在 beaucoup de 后把可数名词 conseil 写成单数（beaucoup de conseil）是错误的，应写 beaucoup de conseils。",
       "cue": "conseil 在法语里可数，beaucoup de 后泛指许多建议须用复数",
       "examples": [
-        "Elle m'a donné de bons conseil{a:s} avant de ranger ses bagage{a:s} et ses cheveu{a:x}."
+        "Avant le départ, elle a préparé ses bagage{a:s}, attaché ses cheveu{a:x} et suivi nos conseil{a:s}."
       ],
       "wrong": [
         "Elle m'a donné beaucoup de conseil utiles."

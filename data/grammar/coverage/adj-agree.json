@@ -323,7 +323,7 @@
         "Elle achète une jupe et un pull noir{a:s}."
       ],
       "drills": [
-        { "s": "Pour la cérémonie, elle a choisi une jupe et un pull noirs." }
+        { "s": "Pour la cérémonie, la jupe et le pull sont tous les deux noirs." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列名词与形容词的就近语序偏好", "status": "unchecked" },
@@ -380,7 +380,7 @@
         "Cette veste est très lég{a:ère}, cette équipe est créat{a:rice}, mais cette copie est nu{a:lle}."
       ],
       "drills": [
-        { "s": "Pour ce poste, on recherche une candidate très créatrice et organisée." }
+        { "s": "La musique reste une force créatrice pour ces jeunes artistes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eur 形容词阴性三分", "status": "unchecked" },
@@ -730,7 +730,7 @@
       "claim": "final、idéal、glacial 两种阳性复数（-als / -aux）并存，读到能认即可。",
       "cue": "而 final、idéal、glacial 两种复数并存",
       "examples": [
-        "Ces chantiers naval{a:s} lancent de beau{a:x} navires et de nouveau{a:x} projets."
+        "En hiver, des vents glacial{a:s} (ou glaci{a:aux}) soufflent avant les examens final{a:s} (ou fin{a:aux})."
       ],
       "drills": [
         { "s": "En hiver, des vents glacials soufflent sur le plateau." }

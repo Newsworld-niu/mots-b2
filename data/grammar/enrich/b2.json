@@ -5492,6 +5492,7 @@
         { "match": "Elles se sont souvenu de notre rendez-vous.", "g": "pp-pronominal-essential" },
         { "match": "Les organisatrices se sont vite aperçues de l'erreur de date.", "g": "pp-pronominal-essential" },
         { "match": "Face aux critiques, les deux sœurs se sont ri des rumeurs.", "g": "pp-pronominal-essential", "tier": "detail" },
+        { "match": "Sans l'accord du conseil, elles se sont arrogé des prérogatives exceptionnelles.", "g": "pp-pronominal-essential", "tier": "detail" },
         { "match": "Ces nouvelles places de concert se sont vendues en une heure.", "g": "pp-pronominal-essential" },
         { "match": "La décision qu'il a pris a surpris l'équipe.", "g": "pp-audible-fem" },
         { "match": "Elle a invité ses voisins avant de préparer le dîner.", "g": "pp-audible-fem" },
@@ -11331,6 +11332,11 @@
               "Plus {p:de la} moitié des inscrits ont déjà confirmé leur venue.",
               "超过一半的报名者已经确认出席。",
               "plus de 后接分数名词 la moitié 时保留定冠词 la"
+            ],
+            [
+              "Plus {p:de} cent personnes ont signé cette pétition dès le premier matin.",
+              "当天上午就有一百多人签署了这份请愿书。",
+              "数字前表示「多于」固定用 plus de，不能写 plus que"
             ]
           ]
         },
@@ -13310,7 +13316,7 @@
             [
               "{a:Un} journaliste rigoureux vérifie ses sources, tandis que {a:des} enfants jouent dans la cour.",
               "严谨的记者总会核实消息来源，而一些孩子在院子里玩耍。",
-              "单数 un 可表典型泛指；des 只表「一些」"
+              "单数 un 可表典型泛指；des 通常只表「一些」，一般不泛指整类"
             ],
             [
               "La moitié {p:du} budget et la majorité {p:des} électeurs soutiennent ce plan.",
@@ -13955,23 +13961,23 @@
         { "match": "À son arrivée dans la ville, ce jeune diplômé n'avait ni d'emploi ni logement.", "g": "art-zero-structures" },
         { "match": "Chercheurs, médecins, étudiants : tous se sont mobilisés pour défendre le budget de la recherche.", "g": "art-zero-structures" },
         { "match": "Cet hôtel n'a ni piscine ni parking.", "g": "art-zero-structures" },
-        { "match": "Les chats aiment dormir au soleil.", "g": "art-generic-choice" },
+        { "match": "Les chats aiment dormir au soleil.", "g": "art-generic-choice", "y": "泛指整个类别用定冠词 les；复数 des 一般不用来泛指整类", "e": { "Des": "复数不定冠词 des 通常只表示「有一些」，一般不用来泛指整个类别" } },
         { "match": "La plupart des gens pensent le contraire.", "g": "art-generic-choice" },
         { "match": "Comme le rappelle ce vieux proverbe, la confiance se gagne lentement et se perd en un instant.", "g": "art-generic-choice" },
         { "match": "Selon l'audit publié mardi, la moitié du budget annuel est consacrée à la maintenance du réseau.", "g": "art-generic-choice" },
         { "match": "À l'issue du référendum, la majorité des électeurs se sont prononcés en faveur de la réforme.", "g": "art-generic-choice" },
-        { "match": "Des baleines sont des mammifères marins qui doivent remonter à la surface pour respirer.", "g": "art-generic-choice" },
+        { "match": "Des baleines sont des mammifères marins qui doivent remonter à la surface pour respirer.", "g": "art-generic-choice", "y": "复数不定冠词 des 通常只表示「有一些」，一般不用来泛指整个物种类别 → 改为定冠词 Les" },
         { "match": "Un journaliste rigoureux vérifie toujours ses sources avant de publier une enquête.", "g": "art-generic-choice" },
-        { "match": "Les enfants ont besoin de sommeil pour bien grandir.", "g": "art-generic-choice" },
+        { "match": "Les enfants ont besoin de sommeil pour bien grandir.", "g": "art-generic-choice", "y": "单数泛指 Un enfant 改成复数泛指时须用定冠词 Les enfants（复数 des 一般不用来泛指整类）" },
         { "match": "J'ai mal à la tête depuis ce matin.", "g": "art-body-and-price" },
         { "match": "Les fraises coûtent quatre euros le kilo.", "g": "art-body-and-price" },
         { "match": "Il y a un vent terrible aujourd'hui.", "drop": true },
         { "match": "Le soir, pour se détendre après ses consultations, elle écoute souvent du Debussy.", "g": "art-weather-and-works" },
-        { "match": "Prudence sur l'autoroute ce matin : il y a du brouillard dans toute la vallée.", "g": "art-weather-and-works" },
+        { "match": "Prudence sur l'autoroute ce matin : il y a du brouillard dans toute la vallée.", "g": "art-weather-and-works", "e": { "un": "brouillard 没有带形容词修饰，客观描述天气时用部分冠词 du，不用不定冠词 un（带评价性形容词如 un brouillard épais 时用不定冠词更自然）" } },
         { "match": "Au concours du conservatoire, le jeune pianiste a choisi de jouer du Chopin.", "g": "art-weather-and-works" },
         { "match": "En se relevant brusquement sous l'escalier, le plombier s'est cogné son front contre la poutre.", "g": "art-body-and-price" },
         { "match": "Chez ce producteur bio, les œufs fermiers se vendent quatre euros la douzaine.", "g": "art-body-and-price" },
-        { "match": "Il y a un vent glacial sur le littoral aujourd'hui.", "g": "art-weather-and-works" },
+        { "match": "Il y a un vent glacial sur le littoral aujourd'hui.", "drop": true },
         { "match": "Rassurez-vous, ce n'est pas un défaut de fabrication, mais une simple rayure superficielle.", "g": "art-neg-keep" },
         { "match": "Contrairement aux rumeurs, ce ne sont pas des chiffres définitifs : l'audit est encore en cours.", "g": "art-neg-keep" },
         { "match": "— On m'a dit que vous aviez une fille. — Non, nous n'avons pas une fille, nous en avons trois !", "g": "art-neg-keep" },

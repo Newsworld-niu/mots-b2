@@ -973,7 +973,8 @@
         "Les prérogatives {c:qu'}elles se sont arrog{a:ées} ont surpris le conseil."
       ],
       "drills": [
-        { "s": "Face aux critiques, les deux sœurs se sont ri des rumeurs." }
+        { "s": "Face aux critiques, les deux sœurs se sont ri des rumeurs." },
+        { "s": "Sans l'accord du conseil, elles se sont arrogé des prérogatives exceptionnelles." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },

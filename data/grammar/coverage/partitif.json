@@ -677,7 +677,7 @@
         "Elle adore {a:la} musique et écoute {p:de la} musique chaque soir."
       ],
       "drills": [
-        { "s": "À la boulangerie, j'achète toujours du pain pour le dîner." }
+        { "s": "Quand j'ai faim dans l'après-midi, je mange du fromage et des fruits." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "喜好动词后用定冠词（否定不变 de）", "status": "unchecked" },
@@ -1321,7 +1321,7 @@
         "Beaucoup {p:des} invités que tu connais sont venus, ainsi que beaucoup {p:des} miens."
       ],
       "drills": [
-        { "s": "Beaucoup des films que ce réalisateur a tournés ont été primés." }
+        { "s": "Parmi les invités à la cérémonie, il y avait beaucoup des miens." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、la plupart 与数量词特例", "status": "unchecked" },

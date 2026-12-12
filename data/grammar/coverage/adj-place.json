@@ -350,7 +350,7 @@
         "Elle porte une rouge jolie robe."
       ],
       "drills": [
-        { "s": "En vacances dans le Lot, nous avons visité un village petit médiéval au bord de la rivière." }
+        { "s": "Elle porte une rouge jolie robe." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "双形容词正确排布", "status": "unchecked" },
@@ -654,10 +654,10 @@
       "kind": "exception",
       "strength": "must",
       "rule": "adj-dernier-prochain",
-      "claim": "la dernière fois、la prochaine fois 中形容词固定前置。",
-      "cue": "此外，搭配 fois（la dernière fois",
+      "claim": "la dernière fois、la prochaine fois 中形容词通常前置（la fois prochaine 亦见）。",
+      "cue": "搭配 fois 时通常放在名词前",
       "examples": [
-        "La {a:dernière} fois, il a beaucoup plu pendant ces {a:dernières} années et les trois {a:derniers} mois."
+        "La {a:dernière} fois, nous avons pris le train, mais nous viendrons en voiture la {a:prochaine} fois."
       ],
       "drills": [
         { "s": "J'espère que nous nous reverrons la prochaine fois." }
@@ -674,9 +674,9 @@
       "strength": "must",
       "rule": "adj-dernier-prochain",
       "claim": "带复数指示词或基数词表近期时段（ces dernières années、les trois derniers mois）时 dernier 前置。",
-      "cue": "以及带复数指示词或基数词的时段",
+      "cue": "带复数指示词或基数词的时段",
       "examples": [
-        "La {a:dernière} fois, il a beaucoup plu pendant ces {a:dernières} années et les trois {a:derniers} mois."
+        "Il a beaucoup plu ces {a:dernières} années, surtout pendant les trois {a:derniers} mois."
       ],
       "drills": [
         { "s": "Il a beaucoup plu pendant les trois derniers mois." }
@@ -860,7 +860,7 @@
       "claim": "新闻和报告语体中 une forte hausse、de graves conséquences 等评价词常前置更自然（后置亦可）。",
       "cue": "在新闻和报告语体中，une forte hausse",
       "examples": [
-        "Le rapport signale une {a:forte} hausse des prix et de {a:graves} conséquences, loin des poèmes aux {a:blanches} mains."
+        "Le rapport signale une {a:forte} hausse des prix et de {a:graves} conséquences pour les ménages."
       ],
       "drills": [
         { "s": "Le rapport annuel signale une forte hausse des températures cet été." }
@@ -879,7 +879,7 @@
       "claim": "颜色形容词前置（de blanches mains）属于诗文修辞语体，读到能认即可。",
       "cue": "颜色形容词前置（de blanches mains）属于诗文修辞语体",
       "examples": [
-        "Le rapport signale une {a:forte} hausse des prix et de {a:graves} conséquences, loin des poèmes aux {a:blanches} mains."
+        "Dans ce recueil poétique, l'auteur décrit de {a:blanches} mains et de {a:vertes} prairies."
       ],
       "drills": [
         { "s": "Dans ce poème du XIXe siècle, l'auteur évoque de blanches mains dans la neige." }

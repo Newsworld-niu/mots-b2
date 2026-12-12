@@ -288,6 +288,11 @@
               "Elle cherche {a:le} mode d'emploi et retrousse {a:la} manche de sa chemise à {a:la} mode.",
               "她找说明书，并卷起时髦衬衫的袖子。",
               "le mode = 方式，la mode = 时尚，la manche = 袖子"
+            ],
+            [
+              "Je vais à {a:la} poste pour envoyer ce colis.",
+              "我去邮局寄这个包裹。",
+              "la poste = 邮局（阴性），le poste = 职位（阳性）"
             ]
           ]
         },
@@ -1074,9 +1079,9 @@
               "复数即使元音开头，de + les 同样缩合为 des"
             ],
             [
-              "Voici le livre {p:du} directeur, le sujet {p:duquel} nous parlons et la raison {p:de} laquelle il hésite.",
-              "这是主任的书、我们讨论的话题，以及他犹豫的原因。",
-              "de + le → du；duquel 缩合，de laquelle 分写"
+              "Voici le livre {p:du} directeur, le parc au milieu {p:duquel} nous marchons et la maison près {p:de} laquelle il habite.",
+              "这是主任的书、我们在其中央散步的公园，以及他住在其附近的房子。",
+              "de + le → du；au milieu duquel 缩合，près de laquelle 分写"
             ],
             [
               "Ce chanteur est très aimé {p:du} public.",
@@ -1658,7 +1663,7 @@
         { "match": "Il parle du ancien directeur.", "g": "h-aspire-and-adj" },
         { "match": "Après cette semaine chargée, j'ai vraiment besoin de repos.", "g": "de-absorbs-indef" },
         { "match": "Pour couper ce tissu, elle a besoin d'une paire de ciseaux.", "g": "de-absorbs-indef" },
-        { "match": "Pour finir l'exercice, j'ai besoin du dictionnaire qui est sur ton bureau.", "g": "de-absorbs-indef" },
+        { "match": "Pour ouvrir le coffre, j'ai besoin du code que tu as noté ce matin.", "g": "de-absorbs-indef" },
         { "match": "Tout le monde a besoin de l'argent pour vivre.", "g": "de-absorbs-indef" },
         { "match": "Le samedi après-midi, ils jouent au tennis au club.", "g": "contract-fixed-frames" },
         { "match": "Après cette longue marche, j'ai mal aux pieds.", "g": "contract-fixed-frames" },
@@ -1881,6 +1886,11 @@
               "Ces chantiers naval{a:s} lancent de beau{a:x} navires et de nouveau{a:x} projets.",
               "这些造船厂下水漂亮的船只并启动新项目。",
               "naval 为加 -s 例外；beau / nouveau 阳性复数加 -x"
+            ],
+            [
+              "En hiver, des vents glacial{a:s} (ou glaci{a:aux}) soufflent avant les examens final{a:s} (ou fin{a:aux}).",
+              "冬天，期末考试前刮着刺骨的寒风。",
+              "glacial、final、idéal 两种阳性复数（-als / -aux）并存，读到能认"
             ]
           ]
         },
@@ -2482,8 +2492,8 @@
         { "match": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère.", "g": "adj-regular" },
         { "match": "Ma voisine est très content de son voyage.", "g": "adj-regular" },
         { "match": "Julien est vraiment une personne très gentille.", "g": "adj-regular" },
-        { "match": "Pour la cérémonie, elle a choisi une jupe et un pull noirs.", "g": "adj-mixed-gender" },
-        { "match": "Pour ce poste, on recherche une candidate très créatrice et organisée.", "g": "adj-suffix-families" },
+        { "match": "Pour la cérémonie, la jupe et le pull sont tous les deux noirs.", "g": "adj-mixed-gender" },
+        { "match": "La musique reste une force créatrice pour ces jeunes artistes.", "g": "adj-suffix-families" },
         { "match": "C'est une femme très heureux dans son métier.", "g": "adj-suffix-families" },
         { "match": "Sa première tentative a été complètement nulle.", "g": "adj-suffix-families" },
         { "match": "Dans ce film d'aventure, c'est un bel héros très courageux.", "g": "adj-bel-nouvel-vieil" },
@@ -6380,7 +6390,7 @@
         { "match": "Cet auteur a écrit plusieurs romans sur l'histoire de Lyon.", "g": "quantity-de" },
         { "match": "J'ai quelques de questions à poser.", "g": "quantity-de" },
         { "match": "En hiver, j'aime du chocolat chaud.", "g": "preference-def" },
-        { "match": "À la boulangerie, j'achète toujours du pain pour le dîner.", "g": "preference-def" },
+        { "match": "Quand j'ai faim dans l'après-midi, je mange du fromage et des fruits.", "g": "preference-def" },
         { "match": "Pour le pique-nique, achète un pain entier à la boulangerie.", "g": "count-vs-mass" },
         { "match": "Au comptoir, le client commande un café allongé.", "g": "count-vs-mass" },
         { "match": "Elle a mis des oranges et une banane dans la corbeille.", "g": "count-vs-mass" },
@@ -6399,7 +6409,7 @@
         { "match": "— Tu as combien de frères ? — J'en ai deux.", "g": "partitif-en" },
         { "match": "Pour mener ce projet, il faudra bien du courage.", "g": "bien-plupart-keep" },
         { "match": "La plupart des voyageurs préfèrent réserver leur billet en ligne.", "g": "bien-plupart-keep" },
-        { "match": "Beaucoup des films que ce réalisateur a tournés ont été primés.", "g": "bien-plupart-keep" },
+        { "match": "Parmi les invités à la cérémonie, il y avait beaucoup des miens.", "g": "bien-plupart-keep" },
         { "match": "À l'oral : « Ce soir, il y a plein de monde devant le cinéma ! »", "g": "bien-plupart-keep" },
         { "match": "Elle a accepté notre invitation avec plaisir.", "g": "avec-abstract-noun" },
         { "match": "Le professeur a relu nos copies avec une grande attention.", "g": "avec-abstract-noun" },
@@ -8765,6 +8775,11 @@
               "Elle prend de bell{a:es} photos et goûte des spécialités région{a:ales}.",
               "她拍漂亮的照片，品尝地方特产。",
               "belle → belles，régionale → régionales，规则加 -s"
+            ],
+            [
+              "Dans cette boutique, elle essaie des bottes marron et des robes orange.",
+              "在这家店里，她试穿了几双棕色靴子和几条橙色裙子。",
+              "marron、orange 为名词来源的不变颜色词，修饰阴性复数名词仍不变"
             ]
           ]
         },
@@ -8905,9 +8920,9 @@
           ],
           "ex": [
             [
-              "Elle m'a donné de bons conseil{a:s} avant de ranger ses bagage{a:s} et ses cheveu{a:x}.",
-              "她在收拾行李和整理头发前给了我一些好建议。",
-              "conseil、bagage、cheveu 在法语中可数，表「一些」用复数"
+              "Avant le départ, elle a préparé ses bagage{a:s}, attaché ses cheveu{a:x} et suivi nos conseil{a:s}.",
+              "出发前，她收拾了行李、扎好头发，并采纳了我们的建议。",
+              "bagage、cheveu、conseil 在法语中可数，表「一些」用复数"
             ],
             [
               "Nous avons reçu des information{a:s} utiles, acheté de nouveaux meuble{a:s} et préparé des pâte{a:s}.",

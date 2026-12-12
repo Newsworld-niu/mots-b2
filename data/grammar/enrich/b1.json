@@ -11572,10 +11572,10 @@
           "tier": "advanced",
           "group": "时间、形态变化与语用前置",
           "h": "dernier 与 prochain：日期放后、序列放前",
-          "text": "表示相对说话时刻的日历日期（星期、周、月、季、年）时，dernier 和 prochain 放在名词后：la semaine {a:dernière}（上周）、l'année {a:prochaine}（明年）、le mois {a:prochain}（下个月）。表示某个序列中的「最后一个 / 下一个」时则放在名词前：le {a:dernier} métro（末班地铁）、la {a:prochaine} station（下一站）、la {a:dernière} semaine du séjour（逗留的最后一周）。此外，搭配 fois（la {a:dernière} fois、la {a:prochaine} fois）以及带复数指示词或基数词的时段（ces {a:dernières} années、les trois {a:derniers} mois）也放在名词前。",
+          "text": "表示相对说话时刻的日历日期（星期、周、月、季、年）时，dernier 和 prochain 放在名词后：la semaine {a:dernière}（上周）、l'année {a:prochaine}（明年）、le mois {a:prochain}（下个月）。表示某个序列中的「最后一个 / 下一个」时则放在名词前：le {a:dernier} métro（末班地铁）、la {a:prochaine} station（下一站）、la {a:dernière} semaine du séjour（逗留的最后一周）。此外，搭配 fois 时通常放在名词前（la {a:dernière} fois、la {a:prochaine} fois，偶见 la fois prochaine）；带复数指示词或基数词的时段（ces {a:dernières} années、les trois {a:derniers} mois）同样放在名词前。",
           "formula": [
             "日历日期（相对现在）：名词 + {a:dernier} / {a:prochain}（la semaine dernière、l'année prochaine）",
-            "序列、fois 与带复数限定词时段前置：le {a:dernier} métro、la {a:prochaine} fois、les trois {a:derniers} mois"
+            "序列与带复数限定词时段前置，搭配 fois 通常前置：le {a:dernier} métro、la {a:prochaine} fois、les trois {a:derniers} mois"
           ],
           "ex": [
             [
@@ -11589,9 +11589,14 @@
               "序列里的末班 / 下一站 → 放名词前"
             ],
             [
-              "La {a:dernière} fois, il a beaucoup plu pendant ces {a:dernières} années et les trois {a:derniers} mois.",
-              "上一次，在这几年和最近三个月里下了很多雨。",
-              "la dernière / prochaine fois 与 ces dernières années、les trois derniers mois 均前置"
+              "La {a:dernière} fois, nous avons pris le train, mais nous viendrons en voiture la {a:prochaine} fois.",
+              "上一次我们坐的火车，但下一次我们开车来。",
+              "搭配 fois 时 dernier / prochain 通常前置"
+            ],
+            [
+              "Il a beaucoup plu ces {a:dernières} années, surtout pendant les trois {a:derniers} mois.",
+              "这几年雨水很多，尤其是最近三个月。",
+              "带复数指示词或基数词的时段，dernier 前置"
             ]
           ]
         },
@@ -11667,9 +11672,14 @@
               "主观评价 délicieux 提前，地域分类 normand 留在名词后"
             ],
             [
-              "Le rapport signale une {a:forte} hausse des prix et de {a:graves} conséquences, loin des poèmes aux {a:blanches} mains.",
-              "报告指出价格大幅上涨及严重后果，与诗文里的白皙双手截然不同。",
-              "报告语体 forte hausse / graves conséquences 常前置更自然；颜色前置属诗文语体，读到能认"
+              "Le rapport signale une {a:forte} hausse des prix et de {a:graves} conséquences pour les ménages.",
+              "报告指出价格大幅上涨，并对家庭造成严重后果。",
+              "报告语体 forte hausse / graves conséquences 常前置更自然"
+            ],
+            [
+              "Dans ce recueil poétique, l'auteur décrit de {a:blanches} mains et de {a:vertes} prairies.",
+              "在这部诗集里，作者描绘了白皙的双手和翠绿的草地。",
+              "颜色形容词前置属诗文修辞语体，读到能认"
             ]
           ]
         },
@@ -12075,6 +12085,7 @@
         { "match": "J'ai déjà lu les autres deux romans de cet auteur.", "g": "adj-before-bags" },
         { "match": "Nous cherchons un appartement calme et lumineux près de la rivière.", "g": "adj-two-around" },
         { "match": "Ils viennent d'acheter une jolie petite maison au bord du lac.", "g": "adj-two-around" },
+        { "match": "Elle porte une rouge jolie robe.", "g": "adj-two-around" },
         { "match": "Victor Hugo est un homme grand de la littérature française.", "g": "adj-meaning-shift" },
         { "match": "Cette famille habite dans une grande maison avec un jardin.", "g": "adj-meaning-shift" },
         { "match": "Tous les critiques l'affirment sans le moindre doute : ce film est un succès certain.", "g": "adj-meaning-shift" },

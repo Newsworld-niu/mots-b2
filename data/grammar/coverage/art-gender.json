@@ -838,7 +838,7 @@
       "claim": "表示「去邮局」误用阳性缩合 au poste 是错误的，邮局是阴性 à la poste。",
       "cue": "邮局是 la poste，职位才是 le poste",
       "examples": [
-        "Il achète {a:une} livre de beurre et {a:un} livre de cuisine."
+        "Je vais à {a:la} poste pour envoyer ce colis."
       ],
       "wrong": [
         "Je vais au poste pour envoyer ce colis."

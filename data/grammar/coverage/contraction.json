@@ -318,7 +318,7 @@
       "claim": "在辅音开头的阳性单数名词前把 de le 分开写（de le directeur）而不缩合为 du 是错误的。",
       "cue": "介词 de 与定冠词 le 必须缩合为 du",
       "examples": [
-        "Voici le livre {p:du} directeur, le sujet {p:duquel} nous parlons et la raison {p:de} laquelle il hésite."
+        "Voici le livre {p:du} directeur, le parc au milieu {p:duquel} nous marchons et la maison près {p:de} laquelle il habite."
       ],
       "wrong": [
         "Voici le bureau de le directeur."
@@ -362,7 +362,7 @@
       "claim": "de 与复合关系代词 lequel 连用时，阳单和复数缩合为 duquel / desquels / desquelles，阴单 de laquelle 分写。",
       "cue": "复合关系代词 lequel 与 de 连用时",
       "examples": [
-        "Voici le livre {p:du} directeur, le sujet {p:duquel} nous parlons et la raison {p:de} laquelle il hésite."
+        "Voici le livre {p:du} directeur, le parc au milieu {p:duquel} nous marchons et la maison près {p:de} laquelle il habite."
       ],
       "drills": [
         { "s": "C'est un quartier calme au milieu duquel se trouve un petit parc." }
@@ -824,7 +824,7 @@
         "J'ai besoin {p:d'}argent et {p:d'}un cahier, pas {p:du} livre que tu m'as prêté."
       ],
       "drills": [
-        { "s": "Pour finir l'exercice, j'ai besoin du dictionnaire qui est sur ton bureau." }
+        { "s": "Pour ouvrir le coffre, j'ai besoin du code que tu as noté ce matin." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" },

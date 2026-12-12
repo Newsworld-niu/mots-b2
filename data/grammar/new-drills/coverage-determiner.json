@@ -380,6 +380,26 @@
         "g": "pp-pronominal-essential"
       },
       {
+        "s": "Sans l'accord du conseil, elles se sont [arrogé] des prérogatives exceptionnelles.",
+        "x": [
+          [
+            "arrogées",
+            "s'arroger 不像一般固有代动词那样配主语 elles，而是按直宾位置判断；直宾 des prérogatives 在动词后，过去分词不变，作 arrogé"
+          ],
+          [
+            "arrogés",
+            "直宾 des prérogatives 在动词后，s'arroger 的过去分词不作任何性数配合，保持不变 arrogé"
+          ],
+          [
+            "arrogée",
+            "直宾在动词后不配合，且主语 elles 为复数，不能作阴性单数 arrogée"
+          ]
+        ],
+        "z": "未经委员会同意，她们擅自揽下了特殊权限。",
+        "y": "s'arroger 虽属固有代动词，但按直宾位置判别配合：直宾 des prérogatives 在动词后，过去分词不变（arrogé）；直宾前置时才配合（les prérogatives qu'elles se sont arrogées）。",
+        "g": "pp-pronominal-essential"
+      },
+      {
         "s": "Ces nouvelles places de concert se sont [vendues] en une heure.",
         "x": [
           [
@@ -830,23 +850,23 @@
         "g": "preference-def"
       },
       {
-        "s": "À la boulangerie, j'achète toujours [du] pain pour le dîner.",
+        "s": "Quand j'ai faim dans l'après-midi, je mange [du] fromage et des fruits.",
         "x": [
           [
             "le",
-            "acheter 表示买「一些」面包而非谈论整类面包，须用部分冠词 du"
+            "manger 表示吃「一些」不可数食物，此处为不定数量，须用部分冠词 du 而非定冠词 le"
           ],
           [
             "de",
-            "肯定句且无数量词，不能用裸 de"
+            "肯定句且无数量词，不能用裸 de 替代部分冠词 du"
           ],
           [
             "des",
-            "pain 作不可数名词用单数部分冠词 du，不用复数 des"
+            "fromage 作不可数物质名词用单数部分冠词 du，不用复数 des"
           ]
         ],
-        "z": "在面包店我总会买些面包当晚餐。",
-        "y": "manger、boire、acheter 表示获取「一些」不可数物，用部分冠词 du。",
+        "z": "下午饿的时候，我会吃些奶酪和水果。",
+        "y": "manger、boire、acheter 等具体动作动词表示获取「一些」不可数物时，用部分冠词 du（对比 aimer le fromage）。",
         "g": "preference-def"
       },
       {
@@ -1086,18 +1106,18 @@
         "g": "adj-before-plural-de"
       },
       {
-        "s": "— Tu bois du thé le matin ? — Oui, j'[en] bois tous les jours.",
+        "s": "— Tu bois du thé le matin ? — Oui, [j'en] bois tous les jours.",
         "x": [
           [
-            "le",
+            "je le",
             "du thé 带部分冠词，替代时须用代词 en 而非定指直宾代词 le"
           ],
           [
-            "y",
+            "j'y",
             "y 代替 à + 地点或事物，带部分冠词的名词用 en 代替"
           ],
           [
-            "du",
+            "je du",
             "部分冠词 du 不能单独作动词前代词，须用 en"
           ]
         ],
@@ -1126,18 +1146,18 @@
         "g": "partitif-en"
       },
       {
-        "s": "— Tu as combien de frères ? — J'[en] ai deux.",
+        "s": "— Tu as combien de frères ? — [J'en] ai deux.",
         "x": [
           [
-            "les",
+            "Je les",
             "带数词的数量替代用 en，数词 deux 留在动词后，不用 les"
           ],
           [
-            "des",
+            "Je des",
             "des 不能放在动词前代替名词，须用 en"
           ],
           [
-            "y",
+            "J'y",
             "替代带数量的名词用 en，不用代词 y"
           ]
         ],
@@ -1186,23 +1206,23 @@
         "g": "bien-plupart-keep"
       },
       {
-        "s": "Beaucoup [des] films que ce réalisateur a tournés ont été primés.",
+        "s": "Parmi les invités à la cérémonie, il y avait beaucoup [des] miens.",
         "x": [
           [
             "de",
-            "films 被关系从句限定为特指的那批电影，须用 de + les → des"
+            "主有代词 les miens 自带定冠词 les，不能省去冠词写成 de miens，须与 de 缩合为 des"
           ],
           [
             "du",
-            "films 为复数名词，不能用阳性单数 du"
+            "miens 为复数主有代词，不能用阳性单数缩合 du"
           ],
           [
             "les",
-            "beaucoup 与限定名词之间须有介词 de，不能直接接 les"
+            "beaucoup 后须经介词 de 连接主有代词 les miens，de + les 缩合为 des，不能直接接 les"
           ]
         ],
-        "z": "这位导演拍过的许多电影都获了奖。",
-        "y": "beaucoup 后接特指复数名词时，de + les 缩合为 des。",
+        "z": "在出席典礼的宾客当中，有许多是我的亲友。",
+        "y": "beaucoup 后接自带定冠词的复数主有代词（les miens）或明确指既定集合的复数名词时，de + les 缩合为 des。",
         "g": "bien-plupart-keep"
       },
       {
@@ -1589,23 +1609,23 @@
         "g": "de-absorbs-indef"
       },
       {
-        "s": "Pour finir l'exercice, j'ai besoin [du] dictionnaire qui est sur ton bureau.",
+        "s": "Pour ouvrir le coffre, j'ai besoin [du] code que tu as noté ce matin.",
         "x": [
           [
             "de",
-            "dictionnaire 被关系从句限定为特指的那一本，定冠词回归并缩合为 du"
+            "这里指你今早记下的那个特定密码（具体特指的单数名词），不能用裸 de，须保留定冠词并与 de 缩合为 du"
           ],
           [
-            "d'un",
-            "句中特指你桌上的那本词典，不能用泛指不定冠词 d'un"
+            "de le",
+            "de 与阳性单数定冠词 le 必须缩合为 du，不能分开写成 de le"
           ],
           [
             "des",
-            "dictionnaire 为单数名词，须用单数缩合 du"
+            "code 为单数名词，须用单数缩合 du 而非复数 des"
           ]
         ],
-        "z": "做完这道题我需要你桌上的那本词典。",
-        "y": "名词被从句限定成特指对象时，定冠词回归并与 de 缩合为 du。",
+        "z": "要打开保险箱，我需要你今天早上记下的那个密码。",
+        "y": "avoir besoin de 后接具体特指的阳性单数名词时，定冠词 le 回归并与 de 缩合为 du。",
         "g": "de-absorbs-indef"
       },
       {
@@ -3335,31 +3355,31 @@
         "g": "adj-regular"
       },
       {
-        "s": "Pour la cérémonie, elle a choisi une jupe et un pull [noirs].",
+        "s": "Pour la cérémonie, la jupe et le pull sont tous les deux [noirs].",
         "x": [
           [
             "noires",
-            "并列名词中含阳性 un pull，整体须用阳性复数 noirs，不能用阴性复数"
+            "并列主语中含阳性名词 le pull，整体须用阳性复数 noirs，不能用阴性复数"
           ],
           [
             "noir",
-            "修饰两个并列名词须用复数 noirs，不能用单数"
+            "主语是 la jupe et le pull 且带有 tous les deux，表语须用复数 noirs，不能用单数"
           ],
           [
             "noire",
             "并列含阳性名词且为复数，不能用阴性单数 noire"
           ]
         ],
-        "z": "为了这场典礼，她选了一条黑裙子和一件黑毛衣。",
+        "z": "为了这场典礼，这条裙子和这件毛衣都是黑色的。",
         "y": "阴阳名词并列用阳性复数 noirs，把阳性名词 pull 放在靠近形容词的位置听感更自然。",
         "g": "adj-mixed-gender"
       },
       {
-        "s": "Pour ce poste, on recherche une candidate très [créatrice] et organisée.",
+        "s": "La musique reste une force [créatrice] pour ces jeunes artistes.",
         "x": [
           [
             "créateur",
-            "candidate 为阴性单数，-teur 结尾形容词 créateur 的阴性形式是 créatrice"
+            "force 为阴性单数名词（une force），-teur 结尾形容词 créateur 的阴性形式是 créatrice"
           ],
           [
             "créateuse",
@@ -3367,11 +3387,11 @@
           ],
           [
             "créatrices",
-            "une candidate 为单数，不能加复数词尾 -s"
+            "une force 为单数，不能加复数词尾 -s"
           ]
         ],
-        "z": "这个岗位正在寻找一位富有创造力且有条理的女性候选人。",
-        "y": "-eur 词尾分三类：créateur 等 -teur 形容词阴性变 -trice（créatrice）。",
+        "z": "音乐对这些年轻艺术家来说始终是一种创造性的力量。",
+        "y": "-eur 词尾分三类：créateur 等 -teur 形容词阴性变 -trice（une force créatrice）。",
         "g": "adj-suffix-families"
       },
       {
@@ -4692,6 +4712,16 @@
       },
       {
         "k": "f",
+        "s": "Elle porte une {rouge jolie robe}.",
+        "r": [
+          "jolie robe rouge"
+        ],
+        "z": "她穿着一条漂亮的红裙子。",
+        "y": "BAGS 类前置短词 jolie 放在名词前，颜色形容词 rouge 放在名词后，一前一后夹住名词：une jolie robe rouge。",
+        "g": "adj-two-around"
+      },
+      {
+        "k": "f",
         "s": "Victor Hugo est un {homme grand} de la littérature française.",
         "r": [
           "grand homme"
@@ -4774,8 +4804,8 @@
         "s": "J'espère que nous nous reverrons [la prochaine fois].",
         "x": [
           [
-            "la fois prochaine",
-            "搭配 fois 时 dernier / prochain 固定前置：la prochaine fois"
+            "la prochaines fois",
+            "fois 为单数名词，形容词 prochaine 不能加复数 -s"
           ],
           [
             "le prochaine fois",
@@ -4787,7 +4817,7 @@
           ]
         ],
         "z": "我希望我们下次还能再见面。",
-        "y": "la dernière fois、la prochaine fois 中形容词固定放在名词前。",
+        "y": "搭配 fois 时 dernier / prochain 通常放在名词前（la dernière fois、la prochaine fois，偶见 la fois prochaine），且须与阴性单数名词 fois 配合。",
         "g": "adj-dernier-prochain"
       },
       {
@@ -4940,7 +4970,8 @@
         "k": "f",
         "s": "Il vient d'acheter un {neuf téléphone}.",
         "r": [
-          "nouveau téléphone"
+          "nouveau téléphone",
+          "téléphone neuf"
         ],
         "z": "他刚买了一部新手机。",
         "y": "neuf 不放名词前；表「新换的」用前置 un nouveau téléphone（表崭新则后置 un téléphone neuf）。",

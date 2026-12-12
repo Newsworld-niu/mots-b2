@@ -292,7 +292,8 @@
       "cue": "près de、plus de、moins de 自带介词",
       "examples": [
         "L'exposition attire environ quatre mille visiteurs, et près {p:de} 80 % des déchets sont recyclés.",
-        "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures."
+        "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures.",
+        "Plus {p:de} cent personnes ont signé cette pétition dès le premier matin."
       ],
       "drills": [
         { "s": "L'incendie de forêt a détruit plus de trois cents hectares de pins dans le sud du département." }
@@ -311,7 +312,7 @@
       "claim": "在数字前写 plus que（plus que cent personnes）是错误的，应写 plus de cent。",
       "cue": "数字前表示「多于 / 少于」固定用 plus de / moins de",
       "examples": [
-        "Ce colloque réunit une centaine {p:de} chercheurs, et le trajet dure moins {p:de} deux heures."
+        "Plus {p:de} cent personnes ont signé cette pétition dès le premier matin."
       ],
       "wrong": [
         "Plus que cent personnes ont signé cette pétition."
