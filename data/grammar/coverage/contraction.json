@@ -1,0 +1,1255 @@
+{
+  "point": "contraction",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "à + le → au" },
+    { "id": "F-02", "by": "fable", "text": "à + les → aux，元音开头的复数也缩合" },
+    { "id": "F-03", "by": "fable", "text": "à la、à l' 不缩合" },
+    { "id": "F-04", "by": "fable", "text": "✗ à les étudiants → aux étudiants" },
+    { "id": "F-05", "by": "fable", "text": "✗ au hôpital → à l'hôpital" },
+    { "id": "F-06", "by": "fable", "text": "jusqu'à、grâce à、face à 同样缩合" },
+    { "id": "F-07", "by": "fable", "text": "au sien、auquel：代词里的 le / les 也缩合" },
+    { "id": "F-08", "by": "fable", "text": "de + le → du；de + les → des" },
+    { "id": "F-09", "by": "fable", "text": "de la、de l' 不缩合" },
+    { "id": "F-10", "by": "fable", "text": "à côté de、près de、en face de 同样缩合" },
+    { "id": "F-11", "by": "fable", "text": "✗ de le directeur → du directeur" },
+    { "id": "F-12", "by": "fable", "text": "✗ du hôtel → de l'hôtel" },
+    { "id": "F-13", "by": "fable", "text": "du / des 三种身份：部分冠词、不定复数、缩合" },
+    { "id": "F-14", "by": "fable", "text": "看前面的结构是否要求 de，再用指示限定词检验" },
+    { "id": "F-15", "by": "fable", "text": "不定式前的 le / les 是代词，不缩合" },
+    { "id": "F-16", "by": "fable", "text": "✗ du voir → de le voir" },
+    { "id": "F-17", "by": "fable", "text": "✗ au comprendre → à le comprendre" },
+    { "id": "F-18", "by": "fable", "text": "✗ aux déranger → à les déranger" },
+    { "id": "F-19", "by": "fable", "text": "✗ des perdre → de les perdre" },
+    { "id": "F-20", "by": "fable", "text": "嘘音 h 阳性照常缩合：au hasard、du héros" },
+    { "id": "F-21", "by": "fable", "text": "✗ à l'hasard → au hasard" },
+    { "id": "F-22", "by": "fable", "text": "元音名词前插辅音形容词：au dernier étage" },
+    { "id": "F-23", "by": "fable", "text": "辅音名词前插元音形容词：de l'ancien directeur" },
+    { "id": "F-24", "by": "fable", "text": "✗ du ancien directeur" },
+    { "id": "F-25", "by": "fable", "text": "绝对否定里部分、不定冠词变 de，与缩合无关" },
+    { "id": "F-26", "by": "fable", "text": "✗ pas du café → pas de café" },
+    { "id": "F-27", "by": "fable", "text": "être 否定与 de + 定冠词：du / des 保留" },
+    { "id": "F-28", "by": "fable", "text": "avoir besoin / envie de + 泛指：裸 de" },
+    { "id": "F-29", "by": "fable", "text": "besoin d'un / d'une：单数可数保留不定冠词" },
+    { "id": "F-30", "by": "fable", "text": "特指时定冠词回归并缩合：besoin du livre que…" },
+    { "id": "F-31", "by": "fable", "text": "✗ besoin de l'argent（泛指）" },
+    { "id": "F-32", "by": "fable", "text": "jouer au tennis、aux cartes：jouer à + 运动" },
+    { "id": "F-33", "by": "fable", "text": "avoir mal au dos、à la tête、aux dents" },
+    { "id": "F-34", "by": "fable", "text": "✗ mal à dos → mal au dos" },
+    { "id": "F-35", "by": "fable", "text": "du lundi au vendredi 表范围" },
+    { "id": "F-36", "by": "fable", "text": "à tous les、de toute la：tout 隔开时不缩合" },
+    { "id": "F-37", "by": "fable", "text": "配料与特征：tarte aux pommes、café au lait" },
+    { "id": "F-38", "by": "fable", "text": "au / aux 表风味配料，de 表类别：jus de pomme" },
+    { "id": "F-39", "by": "fable", "text": "✗ gâteau à chocolat → au chocolat" },
+    { "id": "F-40", "by": "fable", "text": "国名：au Japon、aux États-Unis、du Canada" },
+    { "id": "F-41", "by": "fable", "text": "带冠词城市名：au Havre、du Caire、au Mans" },
+    { "id": "F-42", "by": "fable", "text": "✗ à Japon → au Japon" },
+    { "id": "F-43", "by": "fable", "text": "报刊与作品名：du Monde" },
+    { "id": "F-44", "by": "fable", "text": "姓氏 Le / La 不缩合：de Le Clézio" },
+    { "id": "F-45", "by": "fable", "text": "画家绰号照常缩合：du Titien、du Caravage" },
+    { "id": "A-01", "by": "astra", "text": "de l'enfant 与 du jeune enfant 看紧邻音" },
+    { "id": "A-02", "by": "astra", "text": "duquel、desquelles 缩合，de laquelle 分写" },
+    { "id": "A-03", "by": "astra", "text": "出现 les 不等于缩合，先分冠词和宾语代词" },
+    { "id": "A-04", "by": "astra", "text": "城市名内置 Le 与人姓内置 Le 分开" },
+    { "id": "O-01", "by": "opus", "text": "au / aux 同音 [o]：靠名词和上下文分单复数" },
+    { "id": "O-02", "by": "opus", "text": "aux 在元音前联诵 [z]：aux enfants" },
+    { "id": "O-03", "by": "opus", "text": "de + lequel → duquel、desquels" },
+    { "id": "O-04", "by": "opus", "text": "日期区间也缩合：du 3 au 10 mai" },
+    { "id": "O-05", "by": "opus", "text": "au printemps，但 en été、en hiver" },
+    { "id": "O-06", "by": "opus", "text": "带冠词的阴性国名一般用 en，不写 à la France" },
+    { "id": "O-07", "by": "opus", "text": "施事 de 也缩合：être aimé du public" },
+    { "id": "O-08", "by": "opus", "text": "être 否定保留部分冠词，与 parler du film 分开讲" }
+  ],
+  "items": [
+    {
+      "id": "a-contract-au",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "介词 à 遇阳性单数定冠词 le 必须缩合为 au。",
+      "cue": "à + le 缩合为 au",
+      "examples": [
+        "Je vais {p:au} cinéma et elle est {p:à} la gare."
+      ],
+      "drills": [
+        { "s": "Le médecin l'a déclaré apte au travail." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "a-contract-aux",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "介词 à 遇复数定冠词 les 必须缩合为 aux，元音开头名词前也缩合且联诵 [z]。",
+      "cue": "à + les 缩合为 aux",
+      "examples": [
+        "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
+      ],
+      "drills": [
+        { "s": "Le directeur a envoyé un message aux étudiants de première année." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-02", "O-02"]
+    },
+    {
+      "id": "a-contract-la-elided",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "介词 à 遇阴性定冠词 la 与省音定冠词 l' 时不缩合（à la、à l'）。",
+      "cue": "à + la 与 à + l'",
+      "examples": [
+        "Je vais {p:au} cinéma et elle est {p:à} la gare.",
+        "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
+      ],
+      "drills": [
+        { "s": "Mon oncle travaille à l'hôpital depuis quinze ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "a-contract-a-les-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "在名词定冠词前把 à les 分开写（à les étudiants）而不缩合为 aux 是错误的。",
+      "cue": "à le、à les、de le、de les 不能分开写",
+      "examples": [
+        "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
+      ],
+      "wrong": [
+        "Je parle à les étudiants."
+      ],
+      "drills": [
+        { "s": "Je parle à les étudiants après le cours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "a-contract-au-hopital-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "在哑音 h 或元音开头的阳性单数名词前写成 au hôpital 而不是 à l'hôpital 是错误的。",
+      "cue": "单数定冠词先省音为 l'，à 遇 l' 不缩合",
+      "examples": [
+        "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
+      ],
+      "wrong": [
+        "Il va au hôpital pour sa visite."
+      ],
+      "drills": [
+        { "s": "Il va au hôpital pour sa visite." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "a-contract-compound-preps",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "jusqu'à、grâce à、face à 等复合介词遇定冠词 le / les 同样缩合。",
+      "cue": "复合介词（jusqu'à、grâce à、face à）",
+      "examples": [
+        "Nous avons retrouvé le chien grâce {p:aux} voisins, et Paul a pensé {p:au} sien."
+      ],
+      "drills": [
+        { "s": "Grâce aux efforts de l'équipe, le projet a réussi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "a-contract-pronouns-auquel",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "a-contract",
+      "claim": "带定冠词的主有代词与复合关系代词遇 à 同样缩合（au sien、auquel、auxquels），读到能认即可。",
+      "cue": "带定冠词的主有代词与复合关系代词同样缩合",
+      "examples": [
+        "Nous avons retrouvé le chien grâce {p:aux} voisins, et Paul a pensé {p:au} sien.",
+        "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt."
+      ],
+      "drills": [
+        { "s": "Je tiens beaucoup à mon vieux vélo, et ma sœur tient autant au sien." },
+        { "s": "Voici le dossier auquel le directeur a fait allusion." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "a-contract-tout-intervenes",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "介词与定冠词中间被 tout 隔开时不缩合（à tous les、de toute la）。",
+      "cue": "介词与定冠词中间被 tout 隔开时不缩合",
+      "examples": [
+        "Il répond {p:à} tous les messages et parle {p:de} toute la classe."
+      ],
+      "drills": [
+        { "s": "Le maire souhaite une bonne année à tous les habitants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "a-contract-au-aux-homophone",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "a-contract",
+      "claim": "辅音开头名词前 au / aux 同音 [o]，须靠名词与上下文区分单复数；元音前 aux 联诵 [oz]。",
+      "cue": "辅音开头名词前 au / aux 同音 [o]；元音前 aux 联诵 [oz]",
+      "examples": [
+        "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt.",
+        "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
+      ],
+      "drills": [
+        { "s": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin." },
+        { "s": "Dans « Le serveur répond aux clients », « aux » se prononce /o/." },
+        { "s": "Dans « Elle écrit aux amis de Paul », « aux amis » se prononce /o.za.mi/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "de-contract-du-des",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "de-contract",
+      "claim": "介词 de 遇定冠词 le 缩合为 du，遇 les 缩合为 des（复数元音前同样缩合）。",
+      "cue": "de + le 缩合为 du，de + les 缩合为 des",
+      "examples": [
+        "Les résultats {p:des} examens sont affichés près {p:des} écoles."
+      ],
+      "drills": [
+        { "s": "Les résultats des examens seront affichés vendredi matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "de-contract-la-elided",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "de-contract",
+      "claim": "介词 de 遇阴性定冠词 la 与省音定冠词 l' 时不缩合（de la、de l'）。",
+      "cue": "de + la 与 de + l'",
+      "examples": [
+        "Voici le livre {p:du} professeur et la clé {p:de} la salle."
+      ],
+      "drills": [
+        { "s": "La boulangerie se trouve juste en face de l'hôtel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "de-contract-compound-preps",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "de-contract",
+      "claim": "à côté de、près de、en face de、à cause de 等复合介词中的 de 同样按此缩合。",
+      "cue": "复合介词（à côté de、en face de",
+      "examples": [
+        "La pharmacie est à côté {p:du} supermarché, en face {p:de} l'hôtel."
+      ],
+      "drills": [
+        { "s": "La poste se trouve près du musée municipal." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "de-contract-de-le-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "de-contract",
+      "claim": "在辅音开头的阳性单数名词前把 de le 分开写（de le directeur）而不缩合为 du 是错误的。",
+      "cue": "介词 de 与定冠词 le 必须缩合为 du",
+      "examples": [
+        "Voici le livre {p:du} directeur, le parc au milieu {p:duquel} nous marchons et la maison près {p:de} laquelle il habite."
+      ],
+      "wrong": [
+        "Voici le bureau de le directeur."
+      ],
+      "drills": [
+        { "s": "Voici le bureau de le directeur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "de-contract-du-hotel-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "de-contract",
+      "claim": "在哑音 h 或元音开头的阳性单数名词前写成 du hôtel 而不是 de l'hôtel 是错误的。",
+      "cue": "单数定冠词先省音为 l'，de 遇 l' 不缩合",
+      "examples": [
+        "La pharmacie est à côté {p:du} supermarché, en face {p:de} l'hôtel."
+      ],
+      "wrong": [
+        "Le restaurant est en face du hôtel."
+      ],
+      "drills": [
+        { "s": "Le restaurant est en face du hôtel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "de-contract-duquel",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "de-contract",
+      "claim": "de 与复合关系代词 lequel 连用时，阳单和复数缩合为 duquel / desquels / desquelles，阴单 de laquelle 分写。",
+      "cue": "复合关系代词 lequel 与 de 连用时",
+      "examples": [
+        "Voici le livre {p:du} directeur, le parc au milieu {p:duquel} nous marchons et la maison près {p:de} laquelle il habite."
+      ],
+      "drills": [
+        { "s": "C'est un quartier calme au milieu duquel se trouve un petit parc." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["O-03", "A-02"]
+    },
+    {
+      "id": "de-contract-passive-agent",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "de-contract",
+      "claim": "被动语态中由 de 引出的施事补语遇定冠词 le 同样缩合（être aimé du public），读到能认即可。",
+      "cue": "被动语态里由 de 引出的施事补语同样缩合",
+      "examples": [
+        "Ce chanteur est très aimé {p:du} public."
+      ],
+      "drills": [
+        { "s": "Ce roman historique est très apprécié du public." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de + 定冠词的缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "de + 定冠词的缩合", "status": "unchecked" }
+      ],
+      "from": ["O-07"]
+    },
+    {
+      "id": "partitif-vs-contract-identities",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "partitif-vs-contract",
+      "claim": "du = 部分冠词或 de + le；des = 不定复数或 de + les。",
+      "cue": "形式同为 du 或 des，语法身份却不同",
+      "examples": [
+        "Il boit {p:du} vin, puis il parle {p:du} vin.",
+        "J'ai {a:des} amis à Lyon, et je lis le livre {p:des} étudiants."
+      ],
+      "drills": [
+        { "s": "Conduis prudemment, il y a du brouillard sur la route." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "du / des 的几种身份区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "du / des 的几种身份区分", "status": "unchecked" }
+      ],
+      "from": ["F-13"],
+      "cross": {
+        "topic": "du-des-identity",
+        "owner": { "point": "contraction", "rule": "partitif-vs-contract" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-des-two-origins" }]
+      }
+    },
+    {
+      "id": "partitif-vs-contract-substitution-test",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "partitif-vs-contract",
+      "claim": "先看前面的结构是否要求介词 de，再改用指示限定词。保留 de 说明原来是 de + le / les 的缩合；不带 de 时，du 表部分，des 表不定复数。",
+      "cue": "先看前面的结构是否要求介词 de",
+      "examples": [
+        "Il boit {p:du} vin, puis il parle {p:du} vin.",
+        "Il boit {a:ce} vin, puis il parle {p:de} {a:ce} vin.",
+        "Elle achète {a:des} livres, puis elle parle {p:des} livres.",
+        "Elle achète {a:ces} livres, puis elle parle {p:de} {a:ces} livres."
+      ],
+      "drills": [
+        { "s": "Ce soir, nous parlons du concert d'hier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "du / des 的几种身份区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "du / des 的几种身份区分", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "pronoun-no-contract-rule",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pronoun-no-contract",
+      "claim": "动词不定式前的 le / les 是直接宾语人称代词而非定冠词，与前面的 à、de 不缩合。",
+      "cue": "动词不定式前的 le / les 是直接宾语人称代词",
+      "examples": [
+        "Je viens {p:de} {c:le} voir à la gare, et j'ai peur {p:de} {c:les} perdre."
+      ],
+      "drills": [
+        { "s": "Ces consignes sont importantes : prends le temps de les lire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-15", "A-03"]
+    },
+    {
+      "id": "pronoun-no-contract-du-voir-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pronoun-no-contract",
+      "claim": "把不定式前的 de le 误缩为 du（Je viens du voir）是错误的。",
+      "cue": "venir de + le voir 必须分开写",
+      "examples": [
+        "Je viens {p:de} {c:le} voir à la gare, et j'ai peur {p:de} {c:les} perdre."
+      ],
+      "wrong": [
+        "Je viens du voir à la gare.",
+        "du voir"
+      ],
+      "drills": [
+        { "s": "Ce secret est entre nous : tu me promets du garder ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "pronoun-no-contract-au-comprendre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pronoun-no-contract",
+      "claim": "把不定式前的 à le 误缩为 au（Je commence au comprendre）是错误的。",
+      "cue": "le 在这里是宾语代词（指某件事），不是冠词",
+      "examples": [
+        "J'hésite {p:à} {c:les} déranger, mais tu arrives {p:à} {c:le} comprendre."
+      ],
+      "wrong": [
+        "Je commence au comprendre."
+      ],
+      "drills": [
+        { "s": "Ce cours est dense, mais je commence au comprendre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "pronoun-no-contract-aux-deranger-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pronoun-no-contract",
+      "claim": "把不定式前的 à les 误缩为 aux（J'hésite aux déranger）是错误的。",
+      "cue": "les 后面紧跟动词原形 déranger，是宾语代词",
+      "examples": [
+        "J'hésite {p:à} {c:les} déranger, mais tu arrives {p:à} {c:le} comprendre."
+      ],
+      "wrong": [
+        "J'hésite aux déranger.",
+        "aux déranger"
+      ],
+      "drills": [
+        { "s": "Il est tard, j'hésite aux déranger maintenant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "pronoun-no-contract-des-perdre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pronoun-no-contract",
+      "claim": "把不定式前的 de les 误缩为 des（des perdre）是错误的。",
+      "cue": "看 le / les 后面是否紧跟动词原形",
+      "examples": [
+        "Je viens {p:de} {c:le} voir à la gare, et j'ai peur {p:de} {c:les} perdre."
+      ],
+      "wrong": [
+        "des perdre"
+      ],
+      "drills": [
+        { "s": "Ces vieux meubles prennent trop de place, j'ai décidé des vendre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "h-aspire-and-adj-au",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "h-aspire-and-adj",
+      "claim": "嘘音 h 开头的阳性单数名词前不省音，à + le 照常缩合为 au（au hasard、au héros）。",
+      "cue": "单数名词以嘘音 h 开头时不省音",
+      "examples": [
+        "Il choisit un numéro {p:au} hasard, et ce roman raconte l'enfance {p:du} héros."
+      ],
+      "drills": [
+        { "s": "Je ne connais personne ici, j'ai choisi ce restaurant au hasard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" }
+      ],
+      "from": ["F-20"],
+      "cross": {
+        "topic": "h-aspire-article",
+        "owner": { "point": "art-gender", "rule": "h-aspire" },
+        "peers": [{ "point": "contraction", "rule": "h-aspire-and-adj" }]
+      }
+    },
+    {
+      "id": "h-aspire-and-adj-du",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "h-aspire-and-adj",
+      "claim": "嘘音 h 开头的阳性单数名词前不省音，de + le 照常缩合为 du（du héros）。",
+      "cue": "因此阳性仍须缩合（au hasard、au héros、du héros）",
+      "examples": [
+        "Il choisit un numéro {p:au} hasard, et ce roman raconte l'enfance {p:du} héros."
+      ],
+      "drills": [
+        { "s": "Ce roman raconte l'enfance du héros dans un petit village breton." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" }
+      ],
+      "from": ["F-20"],
+      "cross": {
+        "topic": "h-aspire-du-de-la",
+        "owner": { "point": "contraction", "rule": "h-aspire-and-adj" },
+        "peers": [{ "point": "partitif", "rule": "h-aspire-partitif" }]
+      }
+    },
+    {
+      "id": "h-aspire-and-adj-hasard-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "h-aspire-and-adj",
+      "claim": "在嘘音 h 名词 hasard 前误省音写成 à l'hasard 而不是 au hasard 是错误的。",
+      "cue": "hasard 以嘘音 h 开头，不省音",
+      "examples": [
+        "Il choisit un numéro {p:au} hasard, et ce roman raconte l'enfance {p:du} héros."
+      ],
+      "wrong": [
+        "J'ai trouvé cette rue à l'hasard."
+      ],
+      "drills": [
+        { "s": "J'ai trouvé cette rue à l'hasard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "h-aspire-and-adj-consonant-adj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "h-aspire-and-adj",
+      "claim": "元音或哑音 h 开头名词前插入辅音开头形容词时，定冠词不再省音、阳性缩合（au dernier étage）。",
+      "cue": "前插了辅音开头的形容词，冠词也不再省音",
+      "examples": [
+        "Notre chambre est {p:au} dernier étage, et cette église n'est pas {p:de la} même époque."
+      ],
+      "drills": [
+        { "s": "Notre chambre se trouve au dernier étage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "h-aspire-and-adj-vowel-adj",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "h-aspire-and-adj",
+      "claim": "辅音开头名词前插入元音开头形容词时看紧邻首音，定冠词省音成 l' 不缩合（de l'ancien directeur）。",
+      "cue": "辅音开头名词前插了元音开头的形容词时",
+      "examples": [
+        "Il parle {p:de} l'ancien directeur, tandis que nous parlons {p:du} jeune enfant."
+      ],
+      "drills": [
+        { "s": "Cette lettre vient de l'ancien directeur de l'école." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-01"]
+    },
+    {
+      "id": "h-aspire-and-adj-vowel-adj-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "h-aspire-and-adj",
+      "claim": "在元音开头前置形容词 ancien 前写成 du ancien directeur 而不省音为 de l'ancien 是错误的。",
+      "cue": "ancien 以元音开头，先省音为 l'",
+      "examples": [
+        "Il parle {p:de} l'ancien directeur, tandis que nous parlons {p:du} jeune enfant."
+      ],
+      "wrong": [
+        "Il parle du ancien directeur."
+      ],
+      "drills": [
+        { "s": "Il parle du ancien directeur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 与前置形容词对缩合的影响", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "negation-de-vs-contract-abs",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "negation-de-vs-contract",
+      "claim": "绝对否定中直接宾语位置的部分冠词和不定冠词改用裸 de / d'，与介词缩合无关。",
+      "cue": "直接宾语位置上的部分冠词和不定冠词改用裸 de / d'",
+      "examples": [
+        "Je ne mets jamais {p:de} sel, mais ce n'est pas {p:du} sucre !"
+      ],
+      "drills": [
+        { "s": "Je voulais faire des crêpes, mais je n'ai plus de farine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" }
+      ],
+      "from": ["F-25"],
+      "cross": {
+        "topic": "neg-article-de",
+        "owner": { "point": "partitif", "rule": "negation-de" },
+        "peers": [{ "point": "contraction", "rule": "negation-de-vs-contract" }]
+      }
+    },
+    {
+      "id": "negation-de-vs-contract-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "negation-de-vs-contract",
+      "claim": "在绝对否定句中保留部分冠词 du（Je ne bois pas du café）是错误的。",
+      "cue": "绝对否定句里部分冠词 du / de la 改用 de",
+      "examples": [
+        "Je ne mets jamais {p:de} sel, mais ce n'est pas {p:du} sucre !"
+      ],
+      "wrong": [
+        "Je ne bois pas du café."
+      ],
+      "drills": [
+        { "s": "Mon frère ne fait pas du sport cette année à cause de son genou." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "negation-de-vs-contract-etre",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "negation-de-vs-contract",
+      "claim": "être 的否定句保留部分冠词或不定冠词（Ce n'est pas du sucre）。",
+      "cue": "遇到 être 的否定（Ce n'est pas du sucre）",
+      "examples": [
+        "Je ne mets jamais {p:de} sel, mais ce n'est pas {p:du} sucre !"
+      ],
+      "drills": [
+        { "s": "Goûte avant d'en mettre dans ton café : ce n'est pas du sucre, c'est du sel !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" }
+      ],
+      "from": ["F-27", "O-08"],
+      "cross": {
+        "topic": "etre-neg-keeps-article",
+        "owner": { "point": "partitif", "rule": "etre-neg-keep" },
+        "peers": [
+          { "point": "articles-nuances", "rule": "art-neg-keep" },
+          { "point": "contraction", "rule": "negation-de-vs-contract" }
+        ]
+      }
+    },
+    {
+      "id": "negation-de-vs-contract-verb-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "negation-de-vs-contract",
+      "claim": "动词自带的介词 de 与定冠词缩合而成的 du / des 在否定句中保持不变（Elle ne rentre jamais du bureau）。",
+      "cue": "动词自带介词 de + 定冠词",
+      "examples": [
+        "Elle ne rentre jamais {p:du} bureau avant vingt heures."
+      ],
+      "drills": [
+        { "s": "Le mardi, elle ne rentre jamais du bureau avant vingt heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定句里的 de 与保留缩合的边界", "status": "unchecked" }
+      ],
+      "from": ["F-27", "O-08"]
+    },
+    {
+      "id": "de-absorbs-indef-bare",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "de-absorbs-indef",
+      "claim": "avoir besoin / envie de 后接泛指不可数或复数名词用裸 de / d'。",
+      "cue": "接泛指不可数名词或复数名词时用裸 de / d'",
+      "examples": [
+        "Ils ont envie {p:de} calme, loin {p:du} bruit de la rue."
+      ],
+      "drills": [
+        { "s": "Après cette semaine chargée, j'ai vraiment besoin de repos." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-28"],
+      "cross": {
+        "topic": "besoin-envie-de",
+        "owner": { "point": "articles-nuances", "rule": "art-besoin-envie-de" },
+        "peers": [
+          { "point": "contraction", "rule": "de-absorbs-indef" },
+          { "point": "partitif", "rule": "besoin-envie-de" }
+        ]
+      }
+    },
+    {
+      "id": "de-absorbs-indef-singular",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "de-absorbs-indef",
+      "claim": "avoir besoin / envie de 接单数可数名词时保留不定冠词 d'un / d'une。",
+      "cue": "接单数可数名词时仍保留 d'un / d'une",
+      "examples": [
+        "J'ai besoin {p:d'}argent et {p:d'}un cahier, pas {p:du} livre que tu m'as prêté."
+      ],
+      "drills": [
+        { "s": "Pour couper ce tissu, elle a besoin d'une paire de ciseaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "de-absorbs-indef-specific",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "de-absorbs-indef",
+      "claim": "avoir besoin de 后接被限定的特指名词时，定冠词回归并按需缩合（besoin du livre que…）。",
+      "cue": "名词被限定为具体某一个时，定冠词回归并按需缩合",
+      "examples": [
+        "J'ai besoin {p:d'}argent et {p:d'}un cahier, pas {p:du} livre que tu m'as prêté."
+      ],
+      "drills": [
+        { "s": "Pour ouvrir le coffre, j'ai besoin du code que tu as noté ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "de-absorbs-indef-argent-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "de-absorbs-indef",
+      "claim": "泛指需要钱时把 besoin d'argent 误写成 besoin de l'argent 是错误的。",
+      "cue": "avoir besoin de 后接泛指不可数名词用裸 d'",
+      "examples": [
+        "J'ai besoin {p:d'}argent et {p:d'}un cahier, pas {p:du} livre que tu m'as prêté."
+      ],
+      "wrong": [
+        "Tout le monde a besoin de l'argent pour vivre."
+      ],
+      "drills": [
+        { "s": "Tout le monde a besoin de l'argent pour vivre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir besoin / envie de 用裸 de", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "contract-fixed-frames-jouer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "contract-fixed-frames",
+      "claim": "jouer à 后接球类或游戏时与定冠词缩合（jouer au tennis、aux cartes）。",
+      "cue": "jouer à + 球类或游戏",
+      "examples": [
+        "Le dimanche, il joue {p:au} tennis avec son frère et {p:aux} cartes le soir."
+      ],
+      "drills": [
+        { "s": "Le samedi après-midi, ils jouent au tennis au club." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" }
+      ],
+      "from": ["F-32"],
+      "cross": {
+        "topic": "jouer-a-jouer-de",
+        "owner": { "point": "partitif", "rule": "faire-jouer-partitif" },
+        "peers": [{ "point": "contraction", "rule": "contract-fixed-frames" }]
+      }
+    },
+    {
+      "id": "contract-fixed-frames-mal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "contract-fixed-frames",
+      "claim": "avoir mal à 后接身体部位须带定冠词并按需缩合（au dos、à la tête、aux dents）。",
+      "cue": "avoir mal à + 身体部位带定冠词并按需缩合",
+      "examples": [
+        "J'ai mal {p:au} dos, elle a mal {p:à la} tête et il a mal {p:aux} dents."
+      ],
+      "drills": [
+        { "s": "Après cette longue marche, j'ai mal aux pieds." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" }
+      ],
+      "from": ["F-33"],
+      "cross": {
+        "topic": "mal-a-body-part",
+        "owner": { "point": "articles-nuances", "rule": "art-body-and-price" },
+        "peers": [{ "point": "contraction", "rule": "contract-fixed-frames" }]
+      }
+    },
+    {
+      "id": "contract-fixed-frames-mal-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "contract-fixed-frames",
+      "claim": "在 avoir mal à 后省去定冠词写成 mal à dos 而不是 mal au dos 是错误的。",
+      "cue": "avoir mal à + 身体部位须带定冠词",
+      "examples": [
+        "J'ai mal {p:au} dos, elle a mal {p:à la} tête et il a mal {p:aux} dents."
+      ],
+      "wrong": [
+        "J'ai très mal à dos depuis hier."
+      ],
+      "drills": [
+        { "s": "J'ai très mal à dos depuis hier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "contract-fixed-frames-range",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "contract-fixed-frames",
+      "claim": "表示星期、时段或日期起止范围用 du … au …（du lundi au vendredi、du 3 au 10 mai）。",
+      "cue": "星期、时段或日期的起止范围用 du … au …",
+      "examples": [
+        "La médiathèque est ouverte {p:du} mardi {p:au} samedi, et l'exposition dure {p:du} 3 {p:au} 10 mai."
+      ],
+      "drills": [
+        { "s": "Le salon du livre se tient du 3 au 10 mai." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" }
+      ],
+      "from": ["F-35", "O-04"]
+    },
+    {
+      "id": "contract-fixed-frames-seasons",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "contract-fixed-frames",
+      "claim": "四季中春天用缩合 au printemps，其余三季用 en（en été、en automne、en hiver）。",
+      "cue": "春天用缩合 au printemps，其余三季用介词 en",
+      "examples": [
+        "Les fleurs s'ouvrent {p:au} printemps, mais il fait très chaud {p:en} été et froid {p:en} hiver."
+      ],
+      "drills": [
+        { "s": "Les hirondelles reviennent au printemps et repartent en automne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "运动、疼痛与时间范围里的固定缩合", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "a-composition-idiom-flavor",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "a-composition-idiom",
+      "claim": "表示食物配料风味或显著特征时用 à + 定冠词并缩合（tarte aux pommes、café au lait）。",
+      "cue": "表示食物的配料风味或人、物的显著特征时",
+      "examples": [
+        "Je prends une tarte {p:aux} pommes et un sandwich {p:au} jambon.",
+        "La fille {p:aux} yeux bleus choisit une glace {p:à} la vanille."
+      ],
+      "drills": [
+        { "s": "À la boulangerie, j'ai acheté une tarte aux pommes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "表原料、风味与特征的 au / à la / aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "表原料、风味与特征的 au / à la / aux", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "a-composition-idiom-vs-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "a-composition-idiom",
+      "claim": "常见倾向里 au / à la / aux 表风味配料，de 表饮品或食品类别（jus d'orange、confiture de fraises）。",
+      "cue": "常见倾向里，au / à la / aux 多表风味或配料",
+      "examples": [
+        "Au goûter, il préfère un gâteau {p:au} chocolat et un jus {p:d'}orange."
+      ],
+      "drills": [
+        { "s": "Pour le petit déjeuner, elle a servi du jus d'orange et de la confiture de fraises." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "表原料、风味与特征的 au / à la / aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "表原料、风味与特征的 au / à la / aux", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "a-composition-idiom-chocolat-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "a-composition-idiom",
+      "claim": "在表示食物风味时省去定冠词写成 gâteau à chocolat 而不是 au chocolat 是错误的。",
+      "cue": "表示食物的风味配料时，介词 à 后带定冠词并缩合",
+      "examples": [
+        "Au goûter, il préfère un gâteau {p:au} chocolat et un jus {p:d'}orange."
+      ],
+      "wrong": [
+        "J'ai préparé un gâteau à chocolat."
+      ],
+      "drills": [
+        { "s": "J'ai préparé un gâteau à chocolat." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "表原料、风味与特征的 au / à la / aux", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "表原料、风味与特征的 au / à la / aux", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "place-names-contract-countries",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "place-names-contract",
+      "claim": "辅音开头的阳性单数国名前的 le、复数国名前的 les 遇 à、de 必须缩合（au Japon、aux États-Unis、du Canada）。",
+      "cue": "复数国名前的 les 遇 à、de 时必须缩合",
+      "examples": [
+        "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France."
+      ],
+      "drills": [
+        { "s": "Son frère a vécu trois ans au Japon avant de rentrer du Canada." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
+      ],
+      "from": ["F-40"],
+      "cross": {
+        "topic": "country-prepositions",
+        "owner": { "point": "place-prep", "rule": "pp-country-masc" },
+        "peers": [{ "point": "contraction", "rule": "place-names-contract" }]
+      }
+    },
+    {
+      "id": "place-names-contract-cities",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "place-names-contract",
+      "claim": "自带定冠词的城市名（au Havre、du Caire、au Mans）照常缩合，区别于不缩合的人姓 Le。",
+      "cue": "自带定冠词的城市名",
+      "examples": [
+        "Nous allons {p:au} Caire, puis elle rentre {p:des} États-Unis.",
+        "Je lis un article {p:du} Monde sur la vie {p:au} Havre."
+      ],
+      "drills": [
+        { "s": "Le ferry relie Portsmouth au Havre en quelques heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-04"]
+    },
+    {
+      "id": "place-names-contract-japon-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "place-names-contract",
+      "claim": "在辅音开头的阳性国名前省去定冠词写成 à Japon 而不是 au Japon 是错误的。",
+      "cue": "辅音开头的阳性国名 le Japon 遇介词 à 必须缩合为 au Japon",
+      "examples": [
+        "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France."
+      ],
+      "wrong": [
+        "Cet automne, nous partons à Japon."
+      ],
+      "drills": [
+        { "s": "Cet automne, nous partons à Japon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "place-names-contract-press-works",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "place-names-contract",
+      "claim": "带定冠词的报刊与文学作品名遇 à、de 照常缩合（du Monde、l'auteur des Misérables），读到能认即可。",
+      "cue": "以及报刊、作品名",
+      "examples": [
+        "Je lis un article {p:du} Monde sur la vie {p:au} Havre.",
+        "Victor Hugo est l'auteur {p:des} Misérables, un roman célèbre dans le monde entier."
+      ],
+      "drills": [
+        { "s": "On connaît Victor Hugo comme l'auteur des Misérables." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "place-names-contract-fem-en",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "place-names-contract",
+      "claim": "带冠词的阴性国名表「在 / 去」一般用 en（en France），不写成 à la France。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。",
+      "cue": "表「在 / 去」时，带冠词的阴性国名一般用 en",
+      "examples": [
+        "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France."
+      ],
+      "drills": [
+        { "s": "Ils passent leurs vacances d'été en France." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "地名、国名与报刊名里的冠词缩合", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "surnames-no-contract-le-la",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "surnames-no-contract",
+      "claim": "现代人名姓氏中固化的 Le / La 保持大写且不缩合（de Le Clézio），区别于城市名内置的 Le。",
+      "cue": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合",
+      "examples": [
+        "C'est un tableau {p:du} Titien, pas un roman {p:de} Le Clézio.",
+        "Les élèves étudient les fables {p:de} La Fontaine et les jardins {p:de} Le Nôtre."
+      ],
+      "drills": [
+        { "s": "À la bibliothèque, j'ai emprunté un roman de Le Clézio." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "姓氏中的 Le / La 不缩合（对比画家绰号）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "姓氏中的 Le / La 不缩合（对比画家绰号）", "status": "unchecked" }
+      ],
+      "from": ["F-44", "A-04"]
+    },
+    {
+      "id": "surnames-no-contract-painters",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "surnames-no-contract",
+      "claim": "意大利文艺复兴画家等传统绰号保留传统冠词时照常缩合（du Titien、du Caravage）；现代也常不带冠词（de Caravage）。",
+      "cue": "保留传统冠词时照常缩合",
+      "examples": [
+        "C'est un tableau {p:du} Titien, pas un roman {p:de} Le Clézio."
+      ],
+      "drills": [
+        { "s": "Au Louvre, on peut admirer un tableau du Caravage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "姓氏中的 Le / La 不缩合（对比画家绰号）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "姓氏中的 Le / La 不缩合（对比画家绰号）", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "Clézio 正误卡与 surnames-no-contract 层级处置",
+      "positions": {
+        "fable": "删除 Clézio 错卡，规则留在 detail，定为 recognize",
+        "astra": "保留全部六张卡，将规则升入 advanced 并把姓氏定为 must",
+        "opus": "同意 Fable 方案"
+      },
+      "ruling": "删除 Clézio 正误卡，将其对照说明并入 surnames-no-contract 正文，规则留在 detail、强度定为 recognize",
+      "reason": "按契约 error 必须 must 且 must 不能留在 detail；现代姓氏不缩合在 A1 阶段更适合归入细节识别层。",
+      "items": ["surnames-no-contract-le-la"],
+      "candidates": ["F-44", "A-04"]
+    },
+    {
+      "id": "D2",
+      "topic": "带冠词城市名（au Havre 等）的掌握强度",
+      "positions": {
+        "astra": "作为常规用法定为 must",
+        "opus": "在 A1 点定为 recognize"
+      },
+      "ruling": "定为 recognize（题标 detail）",
+      "reason": "contraction 属 A1 核心点，国名缩合为主动掌握，带冠词城市名设为识别层更稳妥。",
+      "items": ["place-names-contract-cities"],
+      "candidates": ["F-41", "A-04"]
+    },
+    {
+      "id": "D3",
+      "topic": "lequel 缩合（auquel / duquel）在 contraction 中的强度",
+      "positions": {
+        "fable": "定为 must",
+        "astra": "定为 must",
+        "opus": "本点是 A1，复合关系代词主讲在 relatifs-composes，定为 recognize"
+      },
+      "ruling": "定为 recognize（题标 detail）",
+      "reason": "A1 点仅作缩合延伸识别，主动操练留待 B2 的 relatifs-composes。",
+      "items": ["a-contract-pronouns-auquel", "de-contract-duquel"],
+      "candidates": ["F-07", "A-02", "O-03"]
+    },
+    {
+      "id": "D4",
+      "topic": "F-27（être 否定与动词自带 de + 定冠词）是否拆分",
+      "positions": {
+        "fable": "合为一条 item",
+        "opus": "两件事机制不同，拆成两条"
+      },
+      "ruling": "拆成两条 item，共享 from [F-27, O-08]",
+      "reason": "être 否定保留部分冠词与动词介词 de + 定冠词属于两种语法边界，拆分更利于精准对应跨点与练习。",
+      "items": ["negation-de-vs-contract-etre", "negation-de-vs-contract-verb-de"],
+      "candidates": ["F-27", "O-08"]
+    },
+    {
+      "id": "D5",
+      "topic": "pronoun-no-contract 是否与 pronoms-objet 建立 cross",
+      "positions": {
+        "fable": "新建 cross",
+        "opus": "对端 pronoms-objet 的 related 缺少 contraction，会触犯 C9"
+      },
+      "ruling": "本批不建 cross，列入 PR 草稿「待补 cross」",
+      "reason": "避免改动非本批点的 related，待第 5 批处理 pronoms-objet 时补齐边与互链。",
+      "items": ["pronoun-no-contract-rule"],
+      "candidates": ["F-15"]
+    },
+    {
+      "id": "D6",
+      "topic": "报刊作品名缩合是否单设 detail 规则",
+      "positions": {
+        "fable": "新增 detail 规则 titles-contract",
+        "astra": "精简规则数量"
+      },
+      "ruling": "并入 place-names-contract，题标 detail、定为 recognize",
+      "reason": "place-names-contract 例句容量充足，合并后专名缩合集中在一处。",
+      "items": ["place-names-contract-press-works"],
+      "candidates": ["F-43"]
+    }
+  ]
+}

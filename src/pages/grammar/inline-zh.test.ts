@@ -287,17 +287,23 @@ const LOCKED_WRONG = [
   "registre-inversion r3 *a-t'il",
 ];
 const LOCKED_IPA = [
-  // determiner batch (tiered points): art-gender r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r9 adj-fol-mol-literary
+  // determiner batch (tiered points): art-gender r0 articles-basic, r2 elision-liaison, r4 h-aspire; adj-agree r0 adj-regular, r12 adj-fol-mol-literary
+  "art-gender r0 [lə]",
+  "art-gender r0 [le]",
   "art-gender r2 [z]",
   "art-gender r2 [lezotɛl]",
+  "art-gender r2 [y.na.mi]",
   "art-gender r4 [le aʁiko]",
   "art-gender r4 [ɑ̃ o]",
+  "contraction r0 [z]",
+  "contraction r0 [o]",
+  "contraction r0 [oz]",
   "adj-agree r0 [pəti]",
   "adj-agree r0 [pətit]",
   "adj-agree r0 [ɡʁɑ̃]",
   "adj-agree r0 [ɡʁɑ̃d]",
   "adj-agree r0 [ɡʁiz]",
-  "adj-agree r9 [y]",
+  "adj-agree r12 [y]",
   "present r3 [ilzɔ̃]",
   "present r3 [z]",
   "present r3 [ilsɔ̃]",
@@ -315,6 +321,11 @@ const LOCKED_IPA = [
   "pluriel r1 [lə]",
   "pluriel r1 [le]",
   "pluriel r1 [z]",
+  // pluriel r7 pl-irreg-core
+  "pluriel r7 [œf]",
+  "pluriel r7 [dø.zø]",
+  "pluriel r7 [œf]",
+  "pluriel r7 [z]",
   "pluriel decide5 [z]",
   "passe-compose r5 [y]",
   // imparfait and futur are tiered points (rules by id): imparfait r0 imp-stem-endings, r5 ger-cer; futur r0 futur-regular, r4 double-rr

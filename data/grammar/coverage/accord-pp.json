@@ -1,0 +1,1416 @@
+{
+  "point": "accord-pp",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "être 动词分词随主语配合" },
+    { "id": "F-02", "by": "fable", "text": "✗ Mes sœurs sont déjà rentré → rentrées" },
+    { "id": "F-03", "by": "fable", "text": "被动语态分词随主语配合" },
+    { "id": "F-04", "by": "fable", "text": "被动复合时态里 été 不变" },
+    { "id": "F-05", "by": "fable", "text": "✗ Les lois ont étées votées" },
+    { "id": "F-06", "by": "fable", "text": "无助动词作定语或同位的分词随名词配合" },
+    { "id": "F-07", "by": "fable", "text": "sortir、monter 等带直宾改用 avoir，转 avoir 规则" },
+    { "id": "F-08", "by": "fable", "text": "vous 指一人时按所指配合：Madame, vous êtes arrivée" },
+    { "id": "F-09", "by": "fable", "text": "on 指「我们」时推荐配复数：On est allés" },
+    { "id": "F-10", "by": "fable", "text": "avoir：分词不随主语配合" },
+    { "id": "F-11", "by": "fable", "text": "✗ Nous avons visités trois musées" },
+    { "id": "F-12", "by": "fable", "text": "直宾在后不配合：J'ai écrit trois lettres" },
+    { "id": "F-13", "by": "fable", "text": "前置直宾 le / la / les 引起配合" },
+    { "id": "F-14", "by": "fable", "text": "关系代词 que 前置引起配合" },
+    { "id": "F-15", "by": "fable", "text": "✗ La lettre que j'ai reçu → reçue" },
+    { "id": "F-16", "by": "fable", "text": "quel(le)s + 名词、combien de + 名词前置引起配合" },
+    { "id": "F-17", "by": "fable", "text": "l' 指阴性名词时也配合" },
+    { "id": "F-18", "by": "fable", "text": "me / te / nous / vous 作直宾时配合" },
+    { "id": "F-19", "by": "fable", "text": "其他复合时态同样适用：qu'il avait écrites" },
+    { "id": "F-20", "by": "fable", "text": "前置间宾 lui / leur 不引起配合" },
+    { "id": "F-21", "by": "fable", "text": "✗ Je leur ai téléphonées → téléphoné" },
+    { "id": "F-22", "by": "fable", "text": "auxquels、à qui、dont 前置不引起配合" },
+    { "id": "F-23", "by": "fable", "text": "me / te / nous / vous 作间宾时不配合" },
+    { "id": "F-24", "by": "fable", "text": "se 是直宾且后无直宾 → 配主语" },
+    { "id": "F-25", "by": "fable", "text": "后面另有直宾 → 不变：Elle s'est lavé les mains" },
+    { "id": "F-26", "by": "fable", "text": "✗ Elle s'est rendue compte" },
+    { "id": "F-27", "by": "fable", "text": "另一直宾前置 → 配该直宾" },
+    { "id": "F-28", "by": "fable", "text": "只接间宾的动词不变：se parler、se téléphoner" },
+    { "id": "F-29", "by": "fable", "text": "✗ Les rois qui se sont succédés" },
+    { "id": "F-30", "by": "fable", "text": "✗ Elles se sont téléphonées → téléphoné" },
+    { "id": "F-31", "by": "fable", "text": "se demander、se dire + 从句：分词不变" },
+    { "id": "F-32", "by": "fable", "text": "前置 en 不引起配合" },
+    { "id": "F-33", "by": "fable", "text": "✗ J'en ai mangées → mangé" },
+    { "id": "F-34", "by": "fable", "text": "combien … en 等文学用法偶见配合" },
+    { "id": "F-35", "by": "fable", "text": "fait + 不定式不变（含 se faire）" },
+    { "id": "F-36", "by": "fable", "text": "✗ La maison qu'ils ont faite construire" },
+    { "id": "F-37", "by": "fable", "text": "单用 faire 照常配合：la robe qu'elle a faite" },
+    { "id": "F-38", "by": "fable", "text": "固有代动词配主语：s'enfuir、se souvenir、s'évanouir" },
+    { "id": "F-39", "by": "fable", "text": "✗ Elles se sont souvenu → souvenues" },
+    { "id": "F-40", "by": "fable", "text": "变义代动词配主语：s'apercevoir de、se douter de" },
+    { "id": "F-41", "by": "fable", "text": "se rire de 不变；s'arroger 按直宾位置" },
+    { "id": "F-42", "by": "fable", "text": "被动义代动词配主语：Ces livres se sont bien vendus" },
+    { "id": "F-43", "by": "fable", "text": "-t / -s 结尾分词阴性听得出：écrite、prise、mise" },
+    { "id": "F-44", "by": "fable", "text": "✗ La décision qu'il a pris → prise" },
+    { "id": "F-45", "by": "fable", "text": "无人称动词分词不变：qu'il a fallu、qu'il y a eu" },
+    { "id": "F-46", "by": "fable", "text": "✗ Les orages qu'il y a eus" },
+    { "id": "F-47", "by": "fable", "text": "度量本义不配合：les cent euros" },
+    { "id": "F-48", "by": "fable", "text": "转义或及物用法配合：les efforts" },
+    { "id": "F-49", "by": "fable", "text": "laissé + 不定式：不变与配合两种都接受" },
+    { "id": "F-50", "by": "fable", "text": "感官动词 + 不定式：宾语是施事才配合" },
+    { "id": "F-51", "by": "fable", "text": "se voir + 不定式" },
+    { "id": "F-52", "by": "fable", "text": "名词前作介词不变：vu、excepté、y compris、passé" },
+    { "id": "F-53", "by": "fable", "text": "名词后恢复配合：les pièces ci-jointes" },
+    { "id": "F-54", "by": "fable", "text": "dû、pu、voulu 后省略不定式时不变" },
+    { "id": "F-55", "by": "fable", "text": "中性 l' 指整句时不变" },
+    { "id": "F-56", "by": "fable", "text": "集合名词 + 补语作先行词：按意义配合" },
+    { "id": "A-01", "by": "astra", "text": "en 作来源补语时另一个前置直宾仍触发配合" },
+    { "id": "A-02", "by": "astra", "text": "laissé 加不定式须区分施事及正字法传统" },
+    { "id": "A-03", "by": "astra", "text": "身体部位作直宾要看它在分词前后" },
+    { "id": "A-04", "by": "astra", "text": "感官动词后区分直宾做动作与承受动作" },
+    { "id": "O-01", "by": "opus", "text": "ce que j'ai vu：先行词 ce 视为阳单" },
+    { "id": "O-02", "by": "opus", "text": "nous 指男女混合：Nous sommes partis" },
+    { "id": "O-03", "by": "opus", "text": "-é / -er 同音：换 vendu / vendre 检验" },
+    { "id": "O-04", "by": "opus", "text": "eu à + 不定式：分词一般不变" },
+    { "id": "O-05", "by": "opus", "text": "le peu de + 名词作先行词：按意义配合" },
+    { "id": "O-06", "by": "opus", "text": "s'écrire、se plaire：se 是间宾，分词不变" }
+  ],
+  "items": [
+    {
+      "id": "pp-etre-passive-subject-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "普通 être 位移与状态变化动词的过去分词随主语性数配合。",
+      "cue": "位移与状态变化动词的复合时态",
+      "examples": [
+        "Les invitées sont ven{a:ues} hier soir, et une étude par{a:ue} ce matin confirme le bilan."
+      ],
+      "drills": [
+        { "s": "Elles sont arrivées en retard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "pp-etre-passive-missing-agree-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "普通 être 动词漏掉主语性数配合是不成立的。",
+      "cue": "过去分词须与阴性复数主语 mes sœurs 配合",
+      "examples": [
+        "Mes sœurs sont déjà rentr{a:ées} de voyage."
+      ],
+      "wrong": [
+        "Mes sœurs sont déjà rentré de voyage."
+      ],
+      "drills": [
+        { "s": "Mes sœurs sont déjà rentré de voyage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "pp-etre-passive-voice-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "被动语态中的实义过去分词随主语性数配合。",
+      "cue": "以及被动语态",
+      "examples": [
+        "Les nouvelles normes ont {v:été} publi{a:ées} au Journal officiel."
+      ],
+      "drills": [
+        { "s": "Cette réforme fiscale sera examinée par le Sénat la semaine prochaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "pp-etre-passive-ete-invar",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "被动复合时态中的 été 保持不变，不随主语变化。",
+      "cue": "被动复合时态里的 {v:été} 永远不变",
+      "examples": [
+        "Les nouvelles normes ont {v:été} publi{a:ées} au Journal officiel."
+      ],
+      "drills": [
+        { "s": "Les nouvelles mesures ont été votées à une large majorité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-04"],
+      "cross": {
+        "topic": "passive-ete-invariable",
+        "owner": { "point": "passif", "rule": "passif-pc-a-ete" },
+        "peers": [{ "point": "accord-pp", "rule": "pp-etre-passive" }]
+      }
+    },
+    {
+      "id": "pp-etre-passive-etees-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "给被动复合时态里的 été 加性数词尾（étées）是不成立的。",
+      "cue": "被动复合时态里的 été 是助动词成分，本身不变",
+      "examples": [
+        "Les nouvelles normes ont {v:été} publi{a:ées} au Journal officiel."
+      ],
+      "wrong": [
+        "Les lois ont étées votées par l'Assemblée."
+      ],
+      "drills": [
+        { "s": "Les lois ont étées votées par l'Assemblée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "pp-etre-passive-bare-adj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "无助动词单独作定语或同位语的过去分词随所修饰名词配合。",
+      "cue": "无助动词单独作定语或同位语的分词",
+      "examples": [
+        "Les invitées sont ven{a:ues} hier soir, et une étude par{a:ue} ce matin confirme le bilan."
+      ],
+      "drills": [
+        { "s": "Les dossiers déposés après vendredi ne seront pas retenus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "pp-etre-passive-transitive-avoir",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "sortir、monter 等位移词带直接宾语时改用 avoir，随即转按 avoir 规则判断配合。",
+      "cue": "带直接宾语时改用 avoir",
+      "examples": [
+        "Elle {v:a sorti} la poubelle avant de partir."
+      ],
+      "drills": [
+        { "s": "Avant de fermer, la serveuse a sorti les chaises sur la terrasse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "pp-etre-passive-vous-singular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "尊称 vous 指代单人时，过去分词按实际性别配单数。",
+      "cue": "vous 指单个人时只配单数",
+      "examples": [
+        "Madame, vous êtes arriv{a:ée} bien en avance ce matin."
+      ],
+      "drills": [
+        { "s": "Madame, vous êtes arrivée juste avant le début de la séance." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "pp-etre-passive-on-plural",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pp-etre-passive",
+      "claim": "on 指「我们」时推荐按所指配复数，阳性单数也见于日常用法。",
+      "cue": "on 指「我们」时推荐按所指配复数",
+      "examples": [
+        "On est all{a:és} au musée ensemble dimanche dernier."
+      ],
+      "drills": [
+        { "s": "Mes amis et moi, on est allés voir cette exposition dimanche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "pp-etre-passive-nous-mixed",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-etre-passive",
+      "claim": "nous 指代男女混合时，过去分词配阳性复数。",
+      "cue": "nous 指男女混合用阳性复数",
+      "examples": [
+        "Paul et moi, nous sommes part{a:is} tôt pour éviter les bouchons."
+      ],
+      "drills": [
+        { "s": "Marc dit à sa collègue : « Claire et moi, nous sommes partis dès l'aube. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 动词、被动语态与无助动词定语：与主语或名词配合", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "pp-avoir-cod-no-subject-agree",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "用 avoir 作助动词时，过去分词绝不随主语配合。",
+      "cue": "过去分词不与主语配合",
+      "examples": [
+        "Mes cousines ont {v:visité} trois musées pendant leur séjour."
+      ],
+      "drills": [
+        { "s": "Ces chercheuses ont publié une étude remarquable sur la biodiversité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "pp-avoir-cod-subject-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "avoir 且直宾在后时按主语加复数 -s 是错误的。",
+      "cue": "分词不随主语 nous 加 -s",
+      "examples": [
+        "Mes cousines ont {v:visité} trois musées pendant leur séjour."
+      ],
+      "wrong": [
+        "Nous avons visités trois musées ce week-end."
+      ],
+      "drills": [
+        { "s": "Nous avons visités trois musées ce week-end." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "pp-avoir-cod-post-object-invar",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "直接宾语位于动词后面时，avoir 过去分词保持不变。",
+      "cue": "直接宾语位于动词后面时保持不变",
+      "examples": [
+        "Mes cousines ont {v:visité} trois musées pendant leur séjour."
+      ],
+      "drills": [
+        { "s": "J'ai écrit trois lettres ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "pp-avoir-cod-le-la-les",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "直宾代词 le / la / les 前置时，过去分词与该代词所指配合。",
+      "cue": "直宾代词 {c:le} / {c:la} / {c:l'} / {c:les}",
+      "examples": [
+        "Ces photos, nous {c:les} avons pris{a:es} en Bretagne."
+      ],
+      "drills": [
+        { "s": "Les garçons, je les ai emmenés à l'école ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "pp-avoir-cod-que-relative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "关系代词 que 作前置直接宾语时，过去分词与先行词性数配合。",
+      "cue": "关系代词 {c:que}",
+      "examples": [
+        "J'ai {v:écrit} trois lettres, mais les lettres {c:que} j'ai écrit{a:es} sont sur la table."
+      ],
+      "drills": [
+        { "s": "Les lettres que j'ai écrites sont sur la table." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "pp-avoir-cod-que-missing-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "关系代词 que 指代阴性名词时漏掉过去分词阴性配合是错误的。",
+      "cue": "关系代词 que 指代阴性单数 la lettre",
+      "examples": [
+        "J'ai {v:écrit} trois lettres, mais les lettres {c:que} j'ai écrit{a:es} sont sur la table."
+      ],
+      "wrong": [
+        "La lettre que j'ai reçu hier vient de Nantes."
+      ],
+      "drills": [
+        { "s": "La lettre que j'ai reçu hier vient de Nantes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "pp-avoir-cod-quel-combien",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "疑问或感叹短语 quel(le)(s) + 名词、combien de + 名词前置作直宾时引起配合。",
+      "cue": "疑问或感叹短语 quel(le)(s) + 名词",
+      "examples": [
+        "Quelles raisons le comité a-t-il avanc{a:ées}, et combien de pistes a-t-il explor{a:ées} ?"
+      ],
+      "drills": [
+        { "s": "Combien de pistes la police a-t-elle explorées au cours de l'enquête ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-16"],
+      "cross": {
+        "topic": "pp-agreement-fronted-cod",
+        "owner": { "point": "accord-pp", "rule": "pp-avoir-cod" },
+        "peers": [
+          { "point": "interrogation", "rule": "int-quel-lequel" },
+          { "point": "passe-compose", "rule": "avoir-cod-agree" }
+        ]
+      }
+    },
+    {
+      "id": "pp-avoir-cod-elided-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "省音直宾代词 l' 指代阴性名词时，过去分词照常配阴性。",
+      "cue": "{c:l'} 指代阴性名词时照常配阴性",
+      "examples": [
+        "Cette lettre, je {c:l'}ai l{a:ue} deux fois avant de répondre."
+      ],
+      "drills": [
+        { "s": "Marie ? Je l'ai vue hier au marché." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "pp-avoir-cod-person-pron",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "me / te / nous / vous 充当前置直接宾语时，过去分词随所指性数配合。",
+      "cue": "作直宾的 me / te / nous / vous",
+      "examples": [
+        "Il {c:nous} a v{a:us} devant le théâtre hier soir."
+      ],
+      "drills": [
+        { "s": "Sophie dit à sa sœur : « Le directeur nous a félicitées pour ce rapport. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "pp-avoir-cod-other-tenses",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "前置直宾配合规则同样适用于愈过去时、条件式过去时等其他复合时态。",
+      "cue": "同一规则适用于愈过去时",
+      "examples": [
+        "Les notes {c:qu'}il avait écrit{a:es} dans son carnet nous ont beaucoup aidés."
+      ],
+      "drills": [
+        { "s": "Les précautions qu'ils avaient pris n'ont pas suffi à éviter la panne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "pp-avoir-cod-ce-que-masc",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-avoir-cod",
+      "claim": "关系结构 ce que 的先行词 ce 视为阳性单数，过去分词不加阴性或复数词尾。",
+      "cue": "关系结构 ce que 的先行词 ce 视为阳性单数",
+      "examples": [
+        "Je ne comprends pas vraiment ce que j'ai {v:vu} ce soir-là."
+      ],
+      "drills": [
+        { "s": "Tu as aimé ce que nous avons préparé pour la fête ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avoir：仅与前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "pp-coi-no-agree-lui-leur",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-coi-no-agree",
+      "claim": "前置间接宾语代词 lui / leur 不引起过去分词配合。",
+      "cue": "无论前置代词是 {c:lui}、{c:leur}",
+      "examples": [
+        "Mes cousines ? Je {c:leur} ai {v:téléphoné} et je {c:leur} ai {v:répondu} hier."
+      ],
+      "drills": [
+        { "s": "Mes amis m'ont envoyé une invitation et je leur ai répondu dès le lendemain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置间接宾语不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置间接宾语不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-20"],
+      "cross": {
+        "topic": "cod-coi-agreement-bridge",
+        "owner": { "point": "accord-pp", "rule": "pp-coi-no-agree" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-cod-agree-bridge" }]
+      }
+    },
+    {
+      "id": "pp-coi-no-agree-leur-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-coi-no-agree",
+      "claim": "给前置间宾 leur 后的过去分词加阴性复数词尾是错误的。",
+      "cue": "leur 是间接宾语，前置间接宾语不引起配合",
+      "examples": [
+        "Mes cousines ? Je {c:leur} ai {v:téléphoné} et je {c:leur} ai {v:répondu} hier."
+      ],
+      "wrong": [
+        "Mes cousines ? Je leur ai téléphonées hier."
+      ],
+      "drills": [
+        { "s": "Mes cousines ? Je leur ai téléphonées hier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置间接宾语不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置间接宾语不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "pp-coi-no-agree-relatives",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-coi-no-agree",
+      "claim": "关系代词 auxquels / auxquelles、à qui、dont 前置时不引起过去分词配合。",
+      "cue": "关系代词 auxquels / auxquelles",
+      "examples": [
+        "Les personnes {c:auxquelles} nous avons {v:écrit} n'ont pas encore donné suite.",
+        "Les amies {c:à qui} j'ai {v:parlé} et le projet {c:dont} ils ont {v:discuté} restent en suspens."
+      ],
+      "drills": [
+        { "s": "Les personnes auxquelles nous avons écrit n'ont pas encore donné suite." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置间接宾语不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置间接宾语不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "pp-coi-no-agree-person-pron",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-coi-no-agree",
+      "claim": "me / te / nous / vous 作间接宾语时不引起过去分词配合。",
+      "cue": "作间接宾语的 me / te / nous / vous",
+      "examples": [
+        "Elle {c:nous} a {v:parlé} longuement après la réunion."
+      ],
+      "drills": [
+        { "s": "Nos voisines nous ont parlé de leur voyage en Grèce." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置间接宾语不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置间接宾语不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-direct-se",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "代词式动词中 se 本身是直接宾语且后无其他直宾时，分词与主语配合。",
+      "cue": "se 本身是直接宾语且动词后无其他直宾时",
+      "examples": [
+        "Elle s'est lav{a:ée}, puis elle s'est {v:lavé} les mains."
+      ],
+      "drills": [
+        { "s": "Elle s'est lavée à l'eau froide." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-post-object",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "代词式动词后另有直接宾语（如身体部位）时，se 退作间宾，过去分词不变。",
+      "cue": "动词后另有直接宾语或宾语从句时",
+      "examples": [
+        "Elle s'est lav{a:ée}, puis elle s'est {v:lavé} les mains."
+      ],
+      "drills": [
+        { "s": "Elle s'est lavé les mains avant de manger." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-25", "A-03"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-rendre-compte-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "se rendre compte 中 compte 为后置直宾，给 rendu 加阴性词尾是错误的。",
+      "cue": "se rendre compte 中 compte 才是动词后的直接宾语",
+      "examples": [
+        "Elles se sont {v:demandé} pourquoi il était parti, et la directrice s'est {v:rendu} compte de l'erreur."
+      ],
+      "wrong": [
+        "Elle s'est rendue compte de son erreur."
+      ],
+      "drills": [
+        { "s": "Claire s'est rendue compte de son oubli en arrivant à la gare." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-fronted-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "代词式动词的另一直宾前置到动词前时，分词与该前置直宾配合。",
+      "cue": "若该直接宾语前置到动词前",
+      "examples": [
+        "Les objectifs {c:qu'}elle s'est fix{a:és} et les lettres {c:qu'}ils se sont écrit{a:es}."
+      ],
+      "drills": [
+        { "s": "Les lettres qu'ils se sont écrites pendant la guerre ont été publiées." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-27", "A-03"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-indirect-verbs",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "只接间接宾语、不带直宾的代词式动词（se parler、se téléphoner、se succéder、se plaire、se sourire、se ressembler、se nuire、se mentir 等）分词不变；s'écrire / se dire / se demander 的 se 为间宾，无前置直宾时同样不变，有前置直宾时与它配合。",
+      "cue": "若动词本身只接间宾、不带直接宾语",
+      "examples": [
+        "Les rois qui se sont {v:succédé} se sont rarement {v:parlé}.",
+        "Mes sœurs se sont {v:téléphoné} hier et se sont {v:plu} dans ce village."
+      ],
+      "drills": [
+        { "s": "Elles se sont parlé pendant des heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-28", "O-06"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-succede-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "给 se sont succédé 加复数或阴性词尾是错误的。",
+      "cue": "succéder à qqn 只接间接宾语",
+      "examples": [
+        "Les rois qui se sont {v:succédé} se sont rarement {v:parlé}."
+      ],
+      "wrong": [
+        "Les rois qui se sont succédés ont tous agrandi le royaume."
+      ],
+      "drills": [
+        { "s": "Les deux reines qui se sont succédées ont réformé la justice." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-telephone-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "给 Elles se sont téléphoné 加阴性复数词尾是错误的。",
+      "cue": "téléphoner à qqn 只接间接宾语",
+      "examples": [
+        "Mes sœurs se sont {v:téléphoné} hier et se sont {v:plu} dans ce village."
+      ],
+      "wrong": [
+        "Elles se sont téléphonées après le spectacle."
+      ],
+      "drills": [
+        { "s": "Elles se sont téléphonées après le spectacle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "pp-pronominal-cod-coi-clause-object",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-pronominal-cod-coi",
+      "claim": "se demander、se dire 后接宾语从句时，se 为间宾，过去分词不变。",
+      "cue": "直宾或宾语从句在后的 se demander、se dire",
+      "examples": [
+        "Elles se sont {v:demandé} pourquoi il était parti, et la directrice s'est {v:rendu} compte de l'erreur."
+      ],
+      "drills": [
+        { "s": "Les voyageuses se sont demandé si le train allait repartir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "pp-en-invar-standard",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-en-invar",
+      "claim": "现代标准法语中，前置代词 en 不引起过去分词配合。",
+      "cue": "代词 {c:en} 作前置宾语时不引起过去分词配合",
+      "examples": [
+        "Des pommes ? J'{c:en} ai {v:mangé} deux et j'{c:en} ai {v:pris} un kilo."
+      ],
+      "drills": [
+        { "s": "Des pommes ? J'en ai mangé deux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置代词 en 不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置代词 en 不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-32"],
+      "cross": {
+        "topic": "pp-en-invariable",
+        "owner": { "point": "accord-pp", "rule": "pp-en-invar" },
+        "peers": [{ "point": "passe-compose", "rule": "avoir-cod-agree" }]
+      }
+    },
+    {
+      "id": "pp-en-invar-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-en-invar",
+      "claim": "受前面阴性复数名词影响而给 en 后的过去分词加 -es 是错误的。",
+      "cue": "在现代标准法语中，en 表示「一些」，不引起过去分词配合",
+      "examples": [
+        "Des pommes ? J'{c:en} ai {v:mangé} deux et j'{c:en} ai {v:pris} un kilo."
+      ],
+      "wrong": [
+        "Des cerises ? J'en ai mangées tout l'été."
+      ],
+      "drills": [
+        { "s": "Des promesses électorales, les citoyens en ont entendues des dizaines au fil des années." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置代词 en 不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置代词 en 不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "pp-en-invar-literary-combien",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pp-en-invar",
+      "claim": "传统或文学用法中遇前置数量副词（combien … en 等）偶见配合，读到能认即可。",
+      "cue": "传统或文学用法中遇前置数量副词",
+      "examples": [
+        "Combien de promesses n'{c:en} a-t-il pas entend{a:ues} dans sa carrière !"
+      ],
+      "drills": [
+        { "s": "Dans un texte littéraire : « Combien d'erreurs n'en a-t-il pas commises ! »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置代词 en 不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置代词 en 不引起配合", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "pp-en-invar-source-other-cod",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pp-en-invar",
+      "claim": "en 仅作来源补语而句中另有前置直接宾语时，过去分词仍与该前置直宾配合。",
+      "cue": "若 {c:en} 仅充当来源补语",
+      "examples": [
+        "Les réponses {c:que} j'{c:en} ai reç{a:ues} m'ont rassuré."
+      ],
+      "drills": [
+        { "s": "Cette étude est riche : les conclusions que nous en avons tirées sont précieuses." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置代词 en 不引起配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "前置代词 en 不引起配合", "status": "unchecked" },
+        { "source": "oqlf", "title": "Accord du participe passé avec le pronom en", "topic": "前置代词 en 不引起配合", "status": "unchecked" }
+      ],
+      "from": ["A-01"]
+    },
+    {
+      "id": "pp-fait-inf-invar-causative",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-fait-inf-invar",
+      "claim": "使役结构 fait + 不定式（含 se faire）中的 fait 永远不变。",
+      "cue": "过去分词 {v:fait} 永远不变",
+      "examples": [
+        "La maison qu'ils ont {v:fait} construire et les rapports qu'ils ont {v:fait} traduire.",
+        "Elle s'est {v:fait} opérer, et voici la robe qu'elle s'est {v:fait} coudre."
+      ],
+      "drills": [
+        { "s": "La maison qu'ils ont fait construire est immense." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "fait + 不定式（含 se faire）永远不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "fait + 不定式（含 se faire）永远不变", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "pp-fait-inf-invar-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-fait-inf-invar",
+      "claim": "给 fait + 不定式中的 fait 加阴性或复数词尾是错误的。",
+      "cue": "fait 后面一接不定式就构成使役整体，永远不变",
+      "examples": [
+        "La maison qu'ils ont {v:fait} construire et les rapports qu'ils ont {v:fait} traduire."
+      ],
+      "wrong": [
+        "La maison qu'ils ont faite construire est immense."
+      ],
+      "drills": [
+        { "s": "Voici les chaussures que j'ai faites ressemeler la semaine dernière." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "fait + 不定式（含 se faire）永远不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "fait + 不定式（含 se faire）永远不变", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "pp-fait-inf-invar-standalone-faire",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-fait-inf-invar",
+      "claim": "单独使用 faire 不接不定式时，仍按正常规则与前置直宾配合。",
+      "cue": "单独使用 faire 不接不定式时",
+      "examples": [
+        "La robe {c:qu'}elle a fait{a:e} elle-même lui va très bien."
+      ],
+      "drills": [
+        { "s": "Les démarches qu'elle a faites auprès de la mairie ont abouti." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "fait + 不定式（含 se faire）永远不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "fait + 不定式（含 se faire）永远不变", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "pp-pronominal-essential-inherent",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-pronominal-essential",
+      "claim": "固有代动词（s'enfuir、se souvenir、s'évanouir 等）的过去分词直接与主语配合。",
+      "cue": "绝大多数只有代词式形式的固有代动词",
+      "examples": [
+        "Au premier bruit, les biches se sont enfui{a:es} et une spectatrice s'est évanoui{a:e}."
+      ],
+      "drills": [
+        { "s": "Au premier bruit de pas, les biches se sont enfuies dans la forêt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "pp-pronominal-essential-souvenir-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-pronominal-essential",
+      "claim": "固有代动词 se souvenir 漏掉主语性数配合是错误的。",
+      "cue": "se souvenir 是固有代动词",
+      "examples": [
+        "Mes tantes se sont souven{a:ues} de tout, mais elles se sont {v:ri} des rumeurs."
+      ],
+      "wrong": [
+        "Elles se sont souvenu de notre rendez-vous."
+      ],
+      "drills": [
+        { "s": "Elles se sont souvenu de notre rendez-vous." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "pp-pronominal-essential-semantic-shift",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-pronominal-essential",
+      "claim": "变义代动词（s'apercevoir de、se douter de 等）的过去分词直接与主语配合。",
+      "cue": "代动后词义显著变化的动词",
+      "examples": [
+        "Elles se sont aperç{a:ues} de l'oubli et se sont dout{a:ées} du piège."
+      ],
+      "drills": [
+        { "s": "Les organisatrices se sont vite aperçues de l'erreur de date." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "pp-pronominal-essential-rire-arroger",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-pronominal-essential",
+      "claim": "se rire de 永远不变，s'arroger 按直宾位置决定配合，读到能认即可。",
+      "cue": "se rire de 永远不变",
+      "examples": [
+        "Mes tantes se sont souven{a:ues} de tout, mais elles se sont {v:ri} des rumeurs.",
+        "Les prérogatives {c:qu'}elles se sont arrog{a:ées} ont surpris le conseil."
+      ],
+      "drills": [
+        { "s": "Face aux critiques, les deux sœurs se sont ri des rumeurs." },
+        { "s": "Sans l'accord du conseil, elles se sont arrogé des prérogatives exceptionnelles." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "pp-pronominal-essential-passive-sense",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-pronominal-essential",
+      "claim": "表被动意义的代动词（如 se vendre）的过去分词与主语性数配合。",
+      "cue": "表被动意义的代动词",
+      "examples": [
+        "Ces revues se sont bien vend{a:ues} dès le premier mois."
+      ],
+      "drills": [
+        { "s": "Ces nouvelles places de concert se sont vendues en une heure." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "pp-audible-fem-consonant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pp-audible-fem",
+      "claim": "-t / -s 结尾的过去分词配阴性加 -e 后末尾辅音清晰发音（écrite、prise、mise）。",
+      "cue": "以不发音辅音 -t 或 -s 结尾的分词加 -e 变成阴性后",
+      "examples": [
+        "La fenêtre qu'il a ouvert{a:e} a rafraîchi toute la salle.",
+        "La tenue qu'elle a mis{a:e} et la bague qu'on lui a offert{a:e} sont magnifiques."
+      ],
+      "drills": [
+        { "s": "Voici les photos que nous avons prises en Bretagne." },
+        { "s": "Dans « Voici les photos que nous avons prises », « prises » se prononce /pʁiz/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" }
+      ],
+      "from": ["F-43"],
+      "cross": {
+        "topic": "pp-audible-feminine",
+        "owner": { "point": "accord-pp", "rule": "pp-audible-fem" },
+        "peers": [{ "point": "passe-compose", "rule": "pp-is-it" }]
+      }
+    },
+    {
+      "id": "pp-audible-fem-pris-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-audible-fem",
+      "claim": "前置直宾为阴性时把 prise 漏写成 pris 是错误的。",
+      "cue": "pris 须加 -e 变成 prise",
+      "examples": [
+        "La décision {c:qu'}il a pris{a:e} a surpris toute l'équipe."
+      ],
+      "wrong": [
+        "La décision qu'il a pris a surpris l'équipe."
+      ],
+      "drills": [
+        { "s": "La décision qu'il a pris a surpris l'équipe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "pp-audible-fem-e-vs-er-test",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pp-audible-fem",
+      "claim": "第一组动词 -é 与 -er 同音，可替换为 vendu / vendre 检验该写过去分词还是不定式。",
+      "cue": "可换成 vendu / vendre 检验",
+      "examples": [
+        "Il a achet{v:é} ce manteau qu'il voulait essay{v:er} depuis longtemps."
+      ],
+      "drills": [
+        { "s": "Elle a invité ses voisins avant de préparer le dîner." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "pp-impersonal-invar-rule",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pp-impersonal-invar",
+      "claim": "无人称动词及作无人称用法的动词（qu'il a fallu、qu'il y a eu 等）过去分词永远不变。",
+      "cue": "过去分词永远保持阳性单数不变",
+      "examples": [
+        "Les efforts qu'il a {v:fallu} et les obstacles qu'il y a {v:eu} ont retardé le chantier."
+      ],
+      "drills": [
+        { "s": "Les sommes qu'il a fallu réunir dépassent le budget prévu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称动词的过去分词永远不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称动词的过去分词永远不变", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "pp-impersonal-invar-eu-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pp-impersonal-invar",
+      "claim": "给无人称结构 qu'il y a eu 中的 eu 加复数词尾（eus）是错误的。",
+      "cue": "il y a 是无人称结构，前面的 que 并非真正直接宾语",
+      "examples": [
+        "Les orages qu'il y a {v:eu} cette nuit ont inondé plusieurs caves."
+      ],
+      "wrong": [
+        "Les orages qu'il y a eus cette nuit ont inondé la rue."
+      ],
+      "drills": [
+        { "s": "Les orages qu'il y a eus cette nuit ont inondé la rue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称动词的过去分词永远不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称动词的过去分词永远不变", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "pp-measure-literal-invar",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-measure-literal-fig",
+      "claim": "度量动词用本义表价格、时长、重量时 que 为状语，过去分词不配合，读到能认即可。",
+      "cue": "前面的 que 充当数量或时间状语而非直接宾语",
+      "examples": [
+        "Les cent euros que ce livre a {v:coûté} et les trois heures que le trajet a {v:duré}."
+      ],
+      "drills": [
+        { "s": "Les trois heures que le trajet a duré m'ont paru interminables." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "度量动词：不及物度量与及物用法（coûter 等）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "度量动词：不及物度量与及物用法（coûter 等）", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "pp-measure-figurative-agree",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-measure-literal-fig",
+      "claim": "度量动词用于转义或及物用法时 que 为直接宾语，过去分词须配合，读到能认即可。",
+      "cue": "用于转义或及物用法",
+      "examples": [
+        "Les efforts que ce projet m'a coût{a:és} et les valises que j'ai pes{a:ées}."
+      ],
+      "drills": [
+        { "s": "Les valises que le douanier a pesées étaient trop lourdes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "度量动词：不及物度量与及物用法（coûter 等）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "度量动词：不及物度量与及物用法（coûter 等）", "status": "unchecked" }
+      ],
+      "from": ["F-48"]
+    },
+    {
+      "id": "pp-laisse-inf-dual",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pp-laisse-perception",
+      "claim": "laissé + 不定式在 1990 正字法中建议不变；传统写法按宾语是否为不定式的施事配合，两种均接受。",
+      "cue": "1990 年正字法中建议保持不变",
+      "examples": [
+        "Je les ai {v:laissé} partir, et elle s'est {v:vu} refuser ce poste."
+      ],
+      "drills": [
+        { "s": "Elles voulaient rentrer tôt : je les ai laissé partir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" },
+        { "source": "academie", "title": "Rectifications de l'orthographe (1990)", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" }
+      ],
+      "from": ["F-49", "A-02"]
+    },
+    {
+      "id": "pp-laisse-perception-agent",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pp-laisse-perception",
+      "claim": "感官动词 + 不定式按施事与受事区分：前置宾语执行不定式动作时配合，承受动作时不变。",
+      "cue": "按施事与受事区分",
+      "examples": [
+        "Les chanteuses que j'ai entendu{a:es} chanter ont ravi la salle ; les chansons que j'ai {v:entendu} chanter étaient belles."
+      ],
+      "drills": [
+        { "s": "Les musiciennes que nous avons entendues jouer étaient remarquables." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" }
+      ],
+      "from": ["F-50", "A-04"]
+    },
+    {
+      "id": "pp-laisse-se-voir-inf",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pp-laisse-perception",
+      "claim": "se voir + 不定式中主语为不定式动作的受事时，过去分词 vu 不配合。",
+      "cue": "代词式 se voir / s'entendre + 不定式同理",
+      "examples": [
+        "Elle s'est {v:vu} refuser le visa malgré son dossier complet."
+      ],
+      "drills": [
+        { "s": "Faute de justificatif, la candidate s'est vu refuser l'inscription." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "pp-elliptic-prep-before",
+      "kind": "blocker",
+      "strength": "recognize",
+      "rule": "pp-elliptic-prep",
+      "claim": "vu、excepté、y compris、passé 等放在名词前作介词用时保持不变。",
+      "cue": "放在名词前使用时已相当于介词，保持不变",
+      "examples": [
+        "{v:Excepté} ces deux clauses et {v:y compris} les taxes, tout est clair."
+      ],
+      "drills": [
+        { "s": "Excepté ces deux erreurs, votre rédaction est très solide." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词化分词（vu、excepté、ci-joint 等）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词化分词（vu、excepté、ci-joint 等）", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "pp-elliptic-prep-after",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pp-elliptic-prep",
+      "claim": "excepté、ci-joint 等放在名词后作定语或表语时恢复形容词配合。",
+      "cue": "放在名词后作定语或表语时，恢复形容词性质",
+      "examples": [
+        "Veuillez trouver les pièces ci-joint{a:es}, cette erreur except{a:ée}."
+      ],
+      "drills": [
+        { "s": "Veuillez trouver les factures ci-jointes pour le remboursement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词化分词（vu、excepté、ci-joint 等）", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词化分词（vu、excepté、ci-joint 等）", "status": "unchecked" }
+      ],
+      "from": ["F-53"]
+    },
+    {
+      "id": "pp-antecedent-elliptic-inf",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-antecedent-edge-cases",
+      "claim": "dû、pu、voulu 后省略不定式时，过去分词保持不变。",
+      "cue": "dû、pu、voulu 后面省略了不定式时",
+      "examples": [
+        "Il a fait tous les efforts qu'il a {v:pu} et rendu les livres qu'il a {v:dû}."
+      ],
+      "drills": [
+        { "s": "Elle a fait tous les efforts qu'elle a pu pour réussir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" }
+      ],
+      "from": ["F-54"]
+    },
+    {
+      "id": "pp-antecedent-neuter-l",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-antecedent-edge-cases",
+      "claim": "中性代词 l' 指代整句话或形容词内容时，过去分词不变。",
+      "cue": "中性代词 {c:l'} 指代整句话或形容词内容时",
+      "examples": [
+        "Cette épreuve est plus difficile que je ne {c:l'}avais {v:cru}."
+      ],
+      "drills": [
+        { "s": "Les négociations se sont révélées plus longues que nous ne l'avions prévu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" }
+      ],
+      "from": ["F-55"]
+    },
+    {
+      "id": "pp-antecedent-collective",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pp-antecedent-edge-cases",
+      "claim": "集合名词加补语作先行词时，过去分词可按语义侧重配集合名词或补语名词。",
+      "cue": "集合名词加补语",
+      "examples": [
+        "La foule de visiteurs que j'ai vu{a:e} entrer s'est dispersée ; une foule de détails que j'ai not{a:és} comptent."
+      ],
+      "drills": [
+        { "s": "La foule de spectateurs que nous avons vue sortir remplissait la place." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" }
+      ],
+      "from": ["F-56"]
+    },
+    {
+      "id": "pp-antecedent-eu-a-inf",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pp-antecedent-edge-cases",
+      "claim": "eu à + 不定式中的过去分词 eu 一般保持不变。",
+      "cue": "eu à + 不定式中的 eu 一般也不变",
+      "examples": [
+        "Les difficultés que nous avons {v:eu} à surmonter étaient nombreuses."
+      ],
+      "drills": [
+        { "s": "Les démarches que nous avons eu à accomplir ont pris trois semaines." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "pp-antecedent-le-peu-de",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pp-antecedent-edge-cases",
+      "claim": "le peu de + 名词作先行词时按意义配合：表「虽少但有」配补语，表「缺乏」配阳性单数。",
+      "cue": "le peu de + 名词作先行词时",
+      "examples": [
+        "Le peu de confiance qu'elle m'a montr{a:ée} m'a aidé ; le peu de prudence qu'il a montr{a:é} explique cet échec."
+      ],
+      "drills": [
+        { "s": "Le peu de confiance qu'elle m'a montrée m'a permis de continuer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特殊先行词：中性 l'、省略不定式与集合名词", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "laissé + 不定式的措辞与出题规则",
+      "positions": {
+        "fable": "不变与配合两种写法都接受",
+        "astra": "1990 正字法建议不变、传统按施事决定配合，不能把两种写法都当成唯一答案或相互判错"
+      },
+      "ruling": "按 Astra 措辞写明两种传统，强度定为 recognize，题目不判任一合法写法错",
+      "reason": "既说明 1990 改革与传统施事判则的分界，又避免在练习里误罚合法变体。",
+      "items": ["pp-laisse-inf-dual"],
+      "candidates": ["F-49", "A-02"]
+    },
+    {
+      "id": "D2",
+      "topic": "en 作来源补语且另有前置直宾时的强度与归属",
+      "positions": {
+        "astra": "定为 must",
+        "fable": "初稿未列，属少见书面情形"
+      },
+      "ruling": "定为 recognize，挂在 pp-en-invar（题标 detail）",
+      "reason": "en 仅表来源且另有前置直宾属于少见书面边界，归入识别层更符合教学梯度。",
+      "items": ["pp-en-invar-source-other-cod"],
+      "candidates": ["A-01"]
+    },
+    {
+      "id": "D3",
+      "topic": "-é / -er 同音检验的归属点",
+      "positions": {
+        "opus": "挂 pp-audible-fem 或转交 passe-compose",
+        "fable": "留在本点"
+      },
+      "ruling": "留在 accord-pp 的 pp-audible-fem，强度定为 must",
+      "reason": "与同规则里听得出来的阴性配合同属分词读音与拼写辨析，留在本点最便于学习者对照。",
+      "items": ["pp-audible-fem-e-vs-er-test"],
+      "candidates": ["O-03"]
+    },
+    {
+      "id": "D4",
+      "topic": "指向并行第 2、7 批点的 cross 是否写入本批清单",
+      "positions": {
+        "fable": "本批不写，列进 PR 草稿待补",
+        "astra": "先写本侧"
+      },
+      "ruling": "本批不写，统一列入 PR 草稿「待补 cross」",
+      "reason": "C9 对有清单的对端强制双向回指，并行分支合入 main 后仅写单侧会导致构建失败。",
+      "items": ["pp-avoir-cod-other-tenses", "pp-fait-inf-invar-causative"],
+      "candidates": ["F-19", "F-35"]
+    },
+    {
+      "id": "D5",
+      "topic": "特殊先行词细节规则是否拆成两条",
+      "positions": {
+        "fable": "拆成两条新 detail 规则",
+        "astra": "只有超容量或判则不同时才拆分"
+      },
+      "ruling": "合并为一条 detail 规则 pp-antecedent-edge-cases",
+      "reason": "5 条 recognize 考点放进同一条规则未超例句容量且同属书面边缘先行词。",
+      "items": ["pp-antecedent-elliptic-inf", "pp-antecedent-collective"],
+      "candidates": ["F-54", "F-56"]
+    },
+    {
+      "id": "D6",
+      "topic": "代动词过去分词的跨点 cross 安排",
+      "positions": {
+        "fable": "在本批新建 topic",
+        "opus": "须遵守双向回指与全局签名一致"
+      },
+      "ruling": "本批不新建 topic，留到第 5 批并入既有 pronominal-pp-agreement",
+      "reason": "避免改动多份既有清单签名，待第 5 批 pronominaux 落地时统一挂入同一 topic。",
+      "items": ["pp-pronominal-cod-coi-direct-se", "pp-pronominal-essential-inherent"],
+      "candidates": ["F-24", "F-38"]
+    }
+  ]
+}

@@ -1,0 +1,1463 @@
+{
+  "point": "art-gender",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "阳单 un / le，阴单 une / la" },
+    { "id": "F-02", "by": "fable", "text": "复数 des / les 不分阴阳" },
+    { "id": "F-03", "by": "fable", "text": "指物代词 il / elle 随名词阴阳性" },
+    { "id": "F-04", "by": "fable", "text": "✗ Ma voiture : il roule très bien" },
+    { "id": "F-05", "by": "fable", "text": "初次提及用 un / une / des，再提改定冠词" },
+    { "id": "F-06", "by": "fable", "text": "定冠词泛指整类：J'aime les chats" },
+    { "id": "F-07", "by": "fable", "text": "双方已知或独一的事物用定冠词：le soleil" },
+    { "id": "F-08", "by": "fable", "text": "✗ J'ai un chien. Un chien s'appelle Max" },
+    { "id": "F-09", "by": "fable", "text": "le / la 在元音、哑音 h 前省音为 l'" },
+    { "id": "F-10", "by": "fable", "text": "✗ Le arbre → L'arbre" },
+    { "id": "F-11", "by": "fable", "text": "un / une 不省音；un、les、des 与元音连诵" },
+    { "id": "F-12", "by": "fable", "text": "le yaourt、le yoga：y 开头外来词不省音" },
+    { "id": "F-13", "by": "fable", "text": "le onze、le huit 前不省音" },
+    { "id": "F-14", "by": "fable", "text": "嘘音 h 不省音：le héros、la honte" },
+    { "id": "F-15", "by": "fable", "text": "嘘音 h 不连诵：les haricots" },
+    { "id": "F-16", "by": "fable", "text": "同族两类：le héros / l'héroïne" },
+    { "id": "F-17", "by": "fable", "text": "✗ L'héros → Le héros" },
+    { "id": "F-18", "by": "fable", "text": "阴性词尾倾向：-tion、-té、-ure、-ette、-ée" },
+    { "id": "F-19", "by": "fable", "text": "阳性词尾倾向：-ment、-age、-eau、-isme" },
+    { "id": "F-20", "by": "fable", "text": "词尾只是倾向，例外单独记" },
+    { "id": "F-21", "by": "fable", "text": "-age 六个阴性例外：la plage、la page…" },
+    { "id": "F-22", "by": "fable", "text": "✗ Le plage → La plage" },
+    { "id": "F-23", "by": "fable", "text": "希腊源 -ème / -amme 阳性：le problème" },
+    { "id": "F-24", "by": "fable", "text": "✗ une problème → un problème" },
+    { "id": "F-25", "by": "fable", "text": "le musée、le lycée、le silence 阳性" },
+    { "id": "F-26", "by": "fable", "text": "l'été、le côté 阳性；l'eau、la peau 阴性" },
+    { "id": "F-27", "by": "fable", "text": "la peur 阴性；le bonheur、le cœur 阳性" },
+    { "id": "F-28", "by": "fable", "text": "仅 -ion 阳性：un avion、un camion" },
+    { "id": "F-29", "by": "fable", "text": "✗ Quelle bonheur → Quel bonheur" },
+    { "id": "F-30", "by": "fable", "text": "星期、月份、季节、语言、颜色名词为阳性" },
+    { "id": "F-31", "by": "fable", "text": "国名：-e 结尾多阴性，le Mexique 等例外" },
+    { "id": "F-32", "by": "fable", "text": "外来词与名词化的词多为阳性：le week-end" },
+    { "id": "F-33", "by": "fable", "text": "✗ La français est une belle langue" },
+    { "id": "F-34", "by": "fable", "text": "缩略词随原词：la photo、la moto、la télé" },
+    { "id": "F-35", "by": "fable", "text": "✗ un photo → une photo" },
+    { "id": "F-36", "by": "fable", "text": "同形异义：un livre / une livre" },
+    { "id": "F-37", "by": "fable", "text": "✗ une livre de français → un livre" },
+    { "id": "F-38", "by": "fable", "text": "✗ au poste（邮局）→ à la poste" },
+    { "id": "F-39", "by": "fable", "text": "le mode / la mode、le manche 等词对" },
+    { "id": "F-40", "by": "fable", "text": "l' 掩盖阴阳性：连 un / une 一起记" },
+    { "id": "F-41", "by": "fable", "text": "✗ un école → une école" },
+    { "id": "F-42", "by": "fable", "text": "句中线索：cet / cette 与形容词配合" },
+    { "id": "F-43", "by": "fable", "text": "mon amie、son école：mon 不说明阳性" },
+    { "id": "F-44", "by": "fable", "text": "人称名词阴性：-er、-eur、-teur 词尾" },
+    { "id": "F-45", "by": "fable", "text": "不规则成对：un homme / une femme" },
+    { "id": "F-46", "by": "fable", "text": "✗ Sa mère est vendeur → vendeuse" },
+    { "id": "F-47", "by": "fable", "text": "通性名词 un / une élève、collègue：靠冠词表性别" },
+    { "id": "F-48", "by": "fable", "text": "固定阴性的 une personne 与传统上用阳性的 un témoin" },
+    { "id": "F-49", "by": "fable", "text": "✗ un personne très sérieux" },
+    { "id": "F-50", "by": "fable", "text": "当代阴性职业名：une professeure、une autrice" },
+    { "id": "F-51", "by": "fable", "text": "Madame le / la ministre 并存" },
+    { "id": "F-52", "by": "fable", "text": "amour、délice、orgue 复数在文学语体作阴性" },
+    { "id": "F-53", "by": "fable", "text": "gens：前置形容词阴复、后置阳复" },
+    { "id": "F-54", "by": "fable", "text": "un / une après-midi 两性皆可" },
+    { "id": "A-01", "by": "astra", "text": "huit 和 huitième 的词首阻断省音" },
+    { "id": "A-02", "by": "astra", "text": "gens 前紧邻形容词的阴阳同形影响前项配合" },
+    { "id": "A-03", "by": "astra", "text": "主有词 mon 遇阴性元音词不改名词性别" },
+    { "id": "A-04", "by": "astra", "text": "sigle 的冠词常跟全称中心词" },
+    { "id": "O-01", "by": "opus", "text": "听辨 le [lə] / les [le]：单复数靠冠词元音" },
+    { "id": "O-02", "by": "opus", "text": "省音看紧跟的词：l'ancienne / la grande école" },
+    { "id": "O-03", "by": "opus", "text": "l' 后直接接词，不留空格" },
+    { "id": "O-04", "by": "opus", "text": "une 与元音名词连读：une amie [y.na.mi]" },
+    { "id": "O-05", "by": "opus", "text": "l'heure、l'idée、l'année 都是阴性：une heure" },
+    { "id": "O-06", "by": "opus", "text": "-isme 阳、-ise 阴：le tourisme / la surprise" },
+    { "id": "O-07", "by": "opus", "text": "-sion / -xion 同 -tion 为阴性：la télévision" },
+    { "id": "O-08", "by": "opus", "text": "国名的性与介词选择（en France / au Japon）" },
+    { "id": "O-09", "by": "opus", "text": "-teur 阴性分 -trice / -teuse，看有无同根动词" }
+  ],
+  "items": [
+    {
+      "id": "articles-basic-sing",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "articles-basic",
+      "claim": "阳性单数名词配不定冠词 un、定冠词 le；阴性单数名词配 une、la。",
+      "cue": "阳性单数用不定冠词 un、定冠词 le；阴性单数用 une、la",
+      "examples": [
+        "{a:Un} livre et {a:une} lampe sont sur {a:la} table."
+      ],
+      "drills": [
+        { "s": "Ouvre la fenêtre, il fait chaud." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定冠词与不定冠词的基本形式", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定冠词与不定冠词的基本形式", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "articles-basic-plural",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "articles-basic",
+      "claim": "复数冠词 des 与 les 不区分阴阳性。",
+      "cue": "复数不区分阴阳性，不定复数用 des，定冠词复数用 les",
+      "examples": [
+        "{a:Les} étoiles brillent ce soir."
+      ],
+      "drills": [
+        { "s": "Les étoiles brillent ce soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复数冠词不分阴阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复数冠词不分阴阳性", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "articles-basic-pronoun-il-elle",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "articles-basic",
+      "claim": "指代前文事物的主语代词 il / elle 必须随名词的语法阴阳性变化。",
+      "cue": "指代前面名词的主语代词 il / elle 也随名词阴阳性变化",
+      "examples": [
+        "Ma voiture est neuve : {c:elle} roule très bien."
+      ],
+      "drills": [
+        { "s": "J'aime beaucoup cette table : elle va très bien dans le salon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "人称代词 il / elle 随名词阴阳性配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "人称代词 il / elle 随名词阴阳性配合", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "articles-basic-pronoun-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "articles-basic",
+      "claim": "指代阴性名词 voiture 时误用阳性代词 il（il roule très bien）是错误的，须用 elle。",
+      "cue": "法语指物主语代词随名词阴阳性变化，voiture 为阴性",
+      "examples": [
+        "Ma voiture est neuve : {c:elle} roule très bien."
+      ],
+      "wrong": [
+        "Ma voiture est neuve : il roule très bien."
+      ],
+      "drills": [
+        { "s": "Ma voiture est neuve : il roule très bien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "指物代词阴阳性配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "指物代词阴阳性配合", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "articles-basic-le-les-sound",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "articles-basic",
+      "claim": "口语中多数复数名词词尾不发音，单复数靠冠词元音 le [lə] 与 les [le] 区分。",
+      "cue": "单复数全靠冠词元音听辨",
+      "examples": [
+        "{a:Le} prix augmente cet été, mais {a:les} prix baissent en hiver."
+      ],
+      "drills": [
+        { "s": "En juillet, les prix augmentent sur toute la côte." },
+        { "s": "Dans « Les prix baissent en hiver », « Les » se prononce /le/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "冠词标记口语单复数对立", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "冠词标记口语单复数对立", "status": "unchecked" }
+      ],
+      "from": ["O-01"],
+      "cross": {
+        "topic": "article-marks-number",
+        "owner": { "point": "pluriel", "rule": "pl-article-sound" },
+        "peers": [{ "point": "art-gender", "rule": "articles-basic" }]
+      }
+    },
+    {
+      "id": "def-vs-indef-first-then-def",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "def-vs-indef",
+      "claim": "初次提及的对象用不定冠词 un / une / des，再次指同一对象时改用定冠词 le / la / l' / les。",
+      "cue": "同一个对象首次出现用 un / une，再次提及就换用",
+      "examples": [
+        "J'ai {a:un} chien. {a:Le} chien s'appelle Max."
+      ],
+      "drills": [
+        { "s": "J'ai adopté un chat hier : le chat dort déjà sur le canapé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定冠词与不定冠词的回指分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定冠词与不定冠词的回指分工", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "def-vs-indef-generic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "def-vs-indef",
+      "claim": "谈论整个类别（尤其是喜好动词后）用定冠词（J'aime les chats）。",
+      "cue": "泛指一整类事物（J'aime les chats",
+      "examples": [
+        "J'aime {a:les} chats, mais je n'ai pas de chat."
+      ],
+      "drills": [
+        { "s": "Dans ma famille, tout le monde aime les chats." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定冠词泛指整类", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定冠词泛指整类", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "def-vs-indef-unique",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "def-vs-indef",
+      "claim": "双方已知的具体对象或自然界独一无二的事物（le soleil、la lune）用定冠词。",
+      "cue": "指双方已知的具体对象、自然界独一无二的事物",
+      "examples": [
+        "{a:Le} soleil brille fort, et {a:la} lune apparaît déjà."
+      ],
+      "drills": [
+        { "s": "En été, le soleil se lève très tôt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "独一与已知事物的定冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "独一与已知事物的定冠词", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "def-vs-indef-repeat-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "def-vs-indef",
+      "claim": "再次提及前文刚出现的同一对象时继续写不定冠词（Un chien s'appelle Max）是错误的。",
+      "cue": "初次提及用 un / une，再次特指同一事物须换定冠词",
+      "examples": [
+        "J'ai {a:un} chien. {a:Le} chien s'appelle Max."
+      ],
+      "wrong": [
+        "J'ai un chien. Un chien s'appelle Max."
+      ],
+      "drills": [
+        { "s": "J'ai un chien. Un chien s'appelle Max." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定冠词回指", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定冠词回指", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "elision-vowel-h-muet",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "elision-liaison",
+      "claim": "单数定冠词 le、la 在元音或哑音 h 开头词前省音为 l'。",
+      "cue": "定冠词 le、la 省音成 l'",
+      "examples": [
+        "{a:L'}arbre du jardin est vieux, et {a:l'}école est juste en face."
+      ],
+      "drills": [
+        { "s": "L'arbre du jardin a plus de cent ans." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定冠词省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定冠词省音", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "elision-le-arbre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "elision-liaison",
+      "claim": "在元音开头名词前把 le / la 分写不省音（Le arbre）或在 l' 后留空格都是错误的。",
+      "cue": "注意 l' 后直接接词、不留空格",
+      "examples": [
+        "{a:L'}arbre du jardin est vieux, et {a:l'}école est juste en face."
+      ],
+      "wrong": [
+        "Le arbre du jardin est très vieux."
+      ],
+      "drills": [
+        { "s": "Le arbre du jardin est très vieux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "省音书写规范", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "省音书写规范", "status": "unchecked" }
+      ],
+      "from": ["F-10", "O-03"]
+    },
+    {
+      "id": "elision-un-une-no-elision",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "elision-liaison",
+      "claim": "不定冠词 un、une 在元音或哑音 h 前不省音。",
+      "cue": "不定冠词 un、une 不省音",
+      "examples": [
+        "Elle rencontre {a:une} amie devant {a:un} arbre, puis achète {a:le} yaourt bio."
+      ],
+      "drills": [
+        { "s": "Il a planté un arbre dans son jardin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定冠词不省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定冠词不省音", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "elision-liaison-enchainement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "elision-liaison",
+      "claim": "un、les、des 与元音或哑音 h 连诵，une 与元音名词自然连读（une amie [y.na.mi]）。",
+      "cue": "un、les、des 与元音或哑音 h 连诵",
+      "examples": [
+        "Nous cherchons {a:l'}hôtel ; {a:les} hôtels du centre sont chers.",
+        "Elle rencontre {a:une} amie devant {a:un} arbre, puis achète {a:le} yaourt bio."
+      ],
+      "drills": [
+        { "s": "Demain soir, nous dînons chez une amie de Claire." },
+        { "s": "Dans « Les hôtels du centre sont chers », « Les hôtels » se prononce /le.zo.tɛl/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "冠词与元音名词的连诵与连读", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "冠词与元音名词的连诵与连读", "status": "unchecked" }
+      ],
+      "from": ["F-11", "O-04"]
+    },
+    {
+      "id": "elision-y-loanwords",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "elision-liaison",
+      "claim": "le yaourt、le yoga、le yacht 等词首 y 发半元音的外来词前定冠词不省音。",
+      "cue": "le yaourt、le yoga、le yacht 等 y 开头外来词不省音",
+      "examples": [
+        "Elle rencontre {a:une} amie devant {a:un} arbre, puis achète {a:le} yaourt bio."
+      ],
+      "drills": [
+        { "s": "Après le repas, il mange toujours le yaourt aux fruits." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "半元音 y 开头外来词不省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "半元音 y 开头外来词不省音", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "elision-next-word",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "elision-liaison",
+      "claim": "是否省音取决于紧跟在冠词后的词：l'ancienne école 省音，la grande école 不省音。",
+      "cue": "是否省音看紧跟在冠词后的那个词",
+      "examples": [
+        "On répare {a:l'}ancienne école, juste à côté de {a:la} grande école."
+      ],
+      "drills": [
+        { "s": "Nous visitons l'ancienne école du village." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "省音取决于紧邻词首音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "省音取决于紧邻词首音", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "suffix-fem-tendency",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "suffix-tendencies",
+      "claim": "-tion、-té、-ure、-ette、-ence / -ance、-ie、-ée 等常见词尾多数偏向阴性。",
+      "cue": "多数为阴性",
+      "examples": [
+        "{a:Une} nation, {a:une} liberté et {a:une} voiture."
+      ],
+      "drills": [
+        { "s": "La liberté d'expression est un droit fondamental." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词阴性词尾倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词阴性词尾倾向", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "suffix-masc-tendency",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "suffix-tendencies",
+      "claim": "-ment、-age、-eau、-isme、-oir（不含 -oire）等常见词尾多数偏向阳性。",
+      "cue": "多数为阳性",
+      "examples": [
+        "{a:Un} moment, {a:un} fromage et {a:un} bateau."
+      ],
+      "drills": [
+        { "s": "Le gouvernement a annoncé de nouvelles mesures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词阳性词尾倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词阳性词尾倾向", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "suffix-tendency-not-absolute",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "suffix-tendencies",
+      "claim": "词尾只代表高概率倾向而非绝对规律，高频例外须单独记忆。",
+      "cue": "词尾只是高概率倾向，高频例外需要单独记",
+      "examples": [
+        "{a:Le} téléphone est dans {a:le} couloir, et {a:le} musée reste très calme."
+      ],
+      "drills": [
+        { "s": "Ce vieux bâtiment en bois est le musée maritime de la ville." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "词尾倾向与例外边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "词尾倾向与例外边界", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "suffix-isme-vs-ise",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "suffix-tendencies",
+      "claim": "-isme 结尾多为阳性（le tourisme），-ise 结尾多为阴性（la surprise）。",
+      "cue": "注意与阴性 -ise 区分",
+      "examples": [
+        "{a:Le} tourisme dynamise la ville, et {a:la} télévision annonce {a:une} surprise."
+      ],
+      "drills": [
+        { "s": "Quelle bonne nouvelle : c'est une surprise magnifique !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-isme 与 -ise 阴阳性倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-isme 与 -ise 阴阳性倾向", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "suffix-sion-xion-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "suffix-tendencies",
+      "claim": "-sion 与 -xion 结尾同 -tion 一样多为阴性（la télévision、la réflexion）。",
+      "cue": "如 la télévision、la réflexion",
+      "examples": [
+        "{a:Le} tourisme dynamise la ville, et {a:la} télévision annonce {a:une} surprise."
+      ],
+      "drills": [
+        { "s": "J'ai enfin pris une décision." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-sion / -xion 阴性词尾倾向", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-sion / -xion 阴性词尾倾向", "status": "unchecked" }
+      ],
+      "from": ["O-07"]
+    },
+    {
+      "id": "h-aspire-onze-huit",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "h-aspire",
+      "claim": "数词 le onze、le huit 前阻断省音，不写作 l'onze 或 l'huit。",
+      "cue": "数词 le onze、le huit 前同样不省音",
+      "examples": [
+        "Rendez-vous {a:le} onze mai ou {a:le} huit juin ; nous préparons {a:les} haricots verts pour {a:le} huitième invité."
+      ],
+      "drills": [
+        { "s": "Le train partira le onze mai à huit heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "le onze 与 le huit 不省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "le onze 与 le huit 不省音", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "h-aspire-no-elision",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "h-aspire",
+      "claim": "嘘音 h 开头名词阻断省音，定冠词保持 le / la（le héros、la honte、le hasard）。",
+      "cue": "定冠词不省音（le héros、la hausse、le hasard",
+      "examples": [
+        "{a:Le} hasard fait bien les choses."
+      ],
+      "drills": [
+        { "s": "Le hasard fait bien les choses." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 阻断省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 阻断省音", "status": "unchecked" }
+      ],
+      "from": ["F-14"],
+      "cross": {
+        "topic": "h-aspire-article",
+        "owner": { "point": "art-gender", "rule": "h-aspire" },
+        "peers": [{ "point": "contraction", "rule": "h-aspire-and-adj" }]
+      }
+    },
+    {
+      "id": "h-aspire-no-liaison",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "h-aspire",
+      "claim": "嘘音 h 开头名词阻断连诵（les haricots [le aʁiko]、en haut [ɑ̃ o]）。",
+      "cue": "复数 les 与介词也不连诵",
+      "examples": [
+        "Rendez-vous {a:le} onze mai ou {a:le} huit juin ; nous préparons {a:les} haricots verts pour {a:le} huitième invité."
+      ],
+      "drills": [
+        { "s": "À midi, les enfants mangent les haricots verts du potager." },
+        { "s": "Dans « Nous préparons les haricots verts », « les haricots » se prononce /le.a.ʁi.ko/." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 阻断连诵", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 阻断连诵", "status": "unchecked" }
+      ],
+      "from": ["F-15"],
+      "cross": {
+        "topic": "h-aspire-no-liaison",
+        "owner": { "point": "art-gender", "rule": "h-aspire" },
+        "peers": [{ "point": "pluriel", "rule": "pl-article-sound" }]
+      }
+    },
+    {
+      "id": "h-aspire-same-family",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "h-aspire",
+      "claim": "同词族词也可能分属嘘音 h 与哑音 h：le héros 不省音，而 l'héroïne 必须省音。",
+      "cue": "同一个词族里也可能分属两类",
+      "examples": [
+        "{a:Le} héros du film sauve {a:l'}héroïne sans hésiter."
+      ],
+      "drills": [
+        { "s": "Dans ce roman, le héros protège l'héroïne jusqu'à la fin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "héros 与 héroïne 的 h 差异", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "héros 与 héroïne 的 h 差异", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "h-aspire-lheros-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "h-aspire",
+      "claim": "在嘘音 h 词 héros 前误省音写作 L'héros 是错误的，须写 Le héros。",
+      "cue": "héros 是嘘音 h，冠词保持 le，也不连诵",
+      "examples": [
+        "{a:Le} héros du film sauve {a:l'}héroïne sans hésiter."
+      ],
+      "wrong": [
+        "L'héros du film est très jeune."
+      ],
+      "drills": [
+        { "s": "L'héros du roman refuse de partir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 不省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "嘘音 h 不省音", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "h-aspire-huitieme-onzieme",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "h-aspire",
+      "claim": "huit、onze 派生的序数词 le huitième、la onzième 同样阻断省音，这类延伸形式读到能认即可。",
+      "cue": "延伸序数词如 le huitième、la onzième 也阻断省音",
+      "examples": [
+        "Rendez-vous {a:le} onze mai ou {a:le} huit juin ; nous préparons {a:les} haricots verts pour {a:le} huitième invité."
+      ],
+      "drills": [
+        { "s": "Le huitième chapitre de ce roman est passionnant." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "huitième 与 onzième 阻断省音", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "huitième 与 onzième 阻断省音", "status": "unchecked" }
+      ],
+      "from": ["A-01"]
+    },
+    {
+      "id": "exc-age-fem-list",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "exc-age-fem",
+      "claim": "-age 结尾多为阳性，但 la plage、la page、l'image、la nage、la cage、la rage 属于高频阴性例外。",
+      "cue": "其中常见的高频阴性例外需要单独背牢",
+      "examples": [
+        "Tourne {a:la} page et regarde {a:l'}image en bas."
+      ],
+      "drills": [
+        { "s": "On passe l'après-midi sur la plage ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-age 结尾的阴性例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-age 结尾的阴性例外", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "exc-age-fem-plage-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "exc-age-fem",
+      "claim": "按 -age 阳性倾向把 la plage 误写作 Le plage 是错误的。",
+      "cue": "按「-age 结尾多为阳性」类推",
+      "examples": [
+        "Les enfants jouent sur {a:la} plage, près du garage."
+      ],
+      "wrong": [
+        "Le plage est magnifique."
+      ],
+      "drills": [
+        { "s": "Les enfants jouent sur le plage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-age 阴性例外 la plage", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-age 阴性例外 la plage", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "exc-e-masc-greek",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "exc-e-masc",
+      "claim": "希腊语源 -ème / -amme 结尾名词（le problème、le système、le programme）多为阳性。",
+      "cue": "来自希腊语的 -ème / -amme 名词多为阳性",
+      "examples": [
+        "{a:Le} problème, c'est {a:le} système."
+      ],
+      "drills": [
+        { "s": "Il y a un problème avec mon ordinateur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "希腊源 -ème / -amme 阳性名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "希腊源 -ème / -amme 阳性名词", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "exc-e-masc-probleme-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "exc-e-masc",
+      "claim": "把阳性名词 problème 误配阴性冠词（une problème）是错误的。",
+      "cue": "来自希腊语，都是阳性",
+      "examples": [
+        "{a:Le} problème, c'est {a:le} système."
+      ],
+      "wrong": [
+        "C'est une problème difficile."
+      ],
+      "drills": [
+        { "s": "C'est une problème difficile à résoudre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un problème 阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un problème 阳性", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "exc-e-masc-musee-lycee-silence",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "exc-e-masc",
+      "claim": "le musée、le lycée、le trophée（-ée）与 le silence（-ence）是高频阳性例外。",
+      "cue": "le musée、le lycée、le trophée 是阳性",
+      "examples": [
+        "{a:Le} musée et {a:le} lycée sont très calmes : {a:le} silence y règne."
+      ],
+      "drills": [
+        { "s": "Le lycée est à cinq minutes à pied." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ée 与 -ence 的阳性例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-ée 与 -ence 的阳性例外", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "exc-other-te-eau",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "exc-other-suffixes",
+      "claim": "-té 中的 l'été、le côté 为阳性例外；-eau 中的 l'eau、la peau 为阴性例外。",
+      "cue": "-té 多为阴性，但 l'été (m.)、le côté",
+      "examples": [
+        "{a:Un} avion passe au-dessus de {a:l'}eau froide.",
+        "{a:Le} bonheur ne chasse pas {a:la} peur, et le soleil abîme {a:la} peau pendant {a:un} été chaud."
+      ],
+      "drills": [
+        { "s": "Nous avons passé un été inoubliable en Bretagne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-té 与 -eau 的阴阳性例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-té 与 -eau 的阴阳性例外", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "exc-other-eur",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "exc-other-suffixes",
+      "claim": "抽象 -eur 名词多为阴性（la peur、la couleur），但 le bonheur、le malheur、le cœur 为阳性例外。",
+      "cue": "抽象 -eur 多为阴性",
+      "examples": [
+        "{a:Le} bonheur ne chasse pas {a:la} peur, et le soleil abîme {a:la} peau pendant {a:un} été chaud."
+      ],
+      "drills": [
+        { "s": "Pour toute la famille, ce voyage a été un grand bonheur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-eur 抽象名词的阳性例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-eur 抽象名词的阳性例外", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "exc-other-ion-masc",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "exc-other-suffixes",
+      "claim": "-tion / -sion 多为阴性，un avion、un camion、un million、un lion 是阳性，须单独记。",
+      "cue": "-tion / -sion 多为阴性，而 un avion",
+      "examples": [
+        "{a:Un} avion passe au-dessus de {a:l'}eau froide."
+      ],
+      "drills": [
+        { "s": "Sur la route nationale, un camion transporte des fruits." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un avion / un camion 等阳性词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un avion / un camion 等阳性词", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "exc-other-bonheur-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "exc-other-suffixes",
+      "claim": "把阳性例外 bonheur 误配阴性 Quelle（Quelle bonheur）是错误的，须写 Quel bonheur。",
+      "cue": "bonheur、malheur、cœur 是高频阳性例外",
+      "examples": [
+        "{a:Le} bonheur ne chasse pas {a:la} peur, et le soleil abîme {a:la} peau pendant {a:un} été chaud."
+      ],
+      "wrong": [
+        "Quelle bonheur de te revoir !"
+      ],
+      "drills": [
+        { "s": "Quelle bonheur de te revoir !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "le bonheur 阳性例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "le bonheur 阳性例外", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "homonym-livre-tour",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "homonym-gender",
+      "claim": "同形异义词随阴阳性改变词义：un livre（书）/ une livre（磅）、un tour（一圈）/ une tour（塔）。",
+      "cue": "少数名词拼写相同，但阴阳性不同、词义截然不同",
+      "examples": [
+        "Il achète {a:une} livre de beurre et {a:un} livre de cuisine.",
+        "{a:La} tour Eiffel ? On en fait {a:le} tour en dix minutes."
+      ],
+      "drills": [
+        { "s": "La tour Eiffel mesure environ 330 mètres." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同形异义词阴阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同形异义词阴阳性", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "homonym-livre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "homonym-gender",
+      "claim": "表示「法语书」却误用阴性 une livre（une livre de français）是错误的，须写 un livre。",
+      "cue": "le livre 是书，la livre 是磅",
+      "examples": [
+        "Il achète {a:une} livre de beurre et {a:un} livre de cuisine."
+      ],
+      "wrong": [
+        "J'ai acheté une livre de français."
+      ],
+      "drills": [
+        { "s": "J'ai acheté une livre de français pour le cours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "un livre / une livre 辨析", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "un livre / une livre 辨析", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "homonym-poste-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "homonym-gender",
+      "claim": "表示「去邮局」误用阳性缩合 au poste 是错误的，邮局是阴性 à la poste。",
+      "cue": "邮局是 la poste，职位才是 le poste",
+      "examples": [
+        "Je vais à {a:la} poste pour envoyer ce colis."
+      ],
+      "wrong": [
+        "Je vais au poste pour envoyer ce colis."
+      ],
+      "drills": [
+        { "s": "Je vais au poste pour envoyer ce colis." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "le poste / la poste 辨析", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "le poste / la poste 辨析", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "homonym-mode-manche",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "homonym-gender",
+      "claim": "le mode（方式）/ la mode（时尚）、le manche（柄）/ la manche（袖子）等高频同形词对需依句义选阴阳性。",
+      "cue": "le mode 方式 / la mode 时尚、le manche 柄",
+      "examples": [
+        "Elle cherche {a:le} mode d'emploi et retrousse {a:la} manche de sa chemise à {a:la} mode."
+      ],
+      "drills": [
+        { "s": "Ce manteau n'est plus à la mode." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "mode 与 manche 的同形异义", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "mode 与 manche 的同形异义", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "hidden-gender-l-un-une",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "hidden-gender-l",
+      "claim": "元音或哑音 h 开头名词定冠词省音为 l'，记忆时应搭配不定冠词 un / une 一起记。",
+      "cue": "定冠词省音为 l'，单看冠词分不出阴阳性",
+      "examples": [
+        "{a:L'}hôpital du quartier est {a:un} hôpital public, et {a:l'}école voisine est {a:une} école réputée."
+      ],
+      "drills": [
+        { "s": "Il a été transporté dans un hôpital de la région." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "省音名词的阴阳性记忆", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "省音名词的阴阳性记忆", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "hidden-gender-l-ecole-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "hidden-gender-l",
+      "claim": "因只记 l'école 而误配阳性冠词写作 un école 是错误的，须用 une école。",
+      "cue": "只记了 l'école，冠词省音后看不出阴阳性",
+      "examples": [
+        "{a:L'}hôpital du quartier est {a:un} hôpital public, et {a:l'}école voisine est {a:une} école réputée."
+      ],
+      "wrong": [
+        "C'est un école très connue."
+      ],
+      "drills": [
+        { "s": "C'est un école très connue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "une école 阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "une école 阴性", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "hidden-gender-l-cet-cette-adj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "hidden-gender-l",
+      "claim": "句中可通过指示词 cet / cette 与形容词配合辨认 l' 开头名词的阴阳性。",
+      "cue": "还可以借助指示形容词 cet（阳性）/ cette（阴性）和形容词配合",
+      "examples": [
+        "{a:Cet} endroit est calme, mais {a:cette} horloge ne marche plus.",
+        "{a:L'}histoire qu'il raconte est {a:vraie}, et {a:l'}hiver est {a:doux}."
+      ],
+      "drills": [
+        { "s": "Cette horloge ne marche plus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "cet / cette 与形容词配合辨性别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "cet / cette 与形容词配合辨性别", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "hidden-gender-l-mon-amie",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "hidden-gender-l",
+      "claim": "主有词 mon / ton / son 遇元音或哑音 h 开头阴性名词（mon amie、son école）只防元音碰撞，不改变名词的阴性。",
+      "cue": "只是为了避免元音碰撞，不改变名词本身的阴性",
+      "examples": [
+        "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée."
+      ],
+      "drills": [
+        { "s": "Mon amie Claire est arrivée tôt à la réunion." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "mon / ton / son 用于阴性元音开头名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "mon / ton / son 用于阴性元音开头名词", "status": "unchecked" }
+      ],
+      "from": ["F-43", "A-03"]
+    },
+    {
+      "id": "hidden-gender-l-heure-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "hidden-gender-l",
+      "claim": "l'heure、l'idée、l'année 均为阴性，误写作 un heure 是错误的。",
+      "cue": "heure、idée、année 都是阴性名词，不定冠词须用 une",
+      "examples": [
+        "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée."
+      ],
+      "wrong": [
+        "J'attends le bus depuis un heure."
+      ],
+      "drills": [
+        { "s": "J'attends le bus depuis un heure." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "une heure / une idée / une année 阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "une heure / une idée / une année 阴性", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "gender-by-meaning-days-lang-color",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "gender-by-meaning",
+      "claim": "星期、月份、季节、语言名与用作名词的颜色词在法语中均为阳性。",
+      "cue": "星期、月份、季节、语言名和用作名词的颜色词都是阳性",
+      "examples": [
+        "{a:Le} français est sa langue préférée, et {a:le} bleu reste sa couleur favorite."
+      ],
+      "drills": [
+        { "s": "Pour cet atelier, le bleu reste sa couleur préférée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "按语义类别判定阳性名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "按语义类别判定阳性名词", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "gender-by-meaning-countries",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "gender-by-meaning",
+      "claim": "国名以 -e 结尾多为阴性（la France），但 le Mexique、le Cambodge 等少数常见国名为阳性例外。",
+      "cue": "国名以 -e 结尾多为阴性",
+      "examples": [
+        "Elle visite {a:la} France en mai, puis part vivre {p:au} Japon ou {p:au} Mexique."
+      ],
+      "drills": [
+        { "s": "Malgré sa finale en -e, le Mexique est un pays très vaste." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "国名阴阳性与例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国名阴阳性与例外", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "gender-by-meaning-loanwords",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "gender-by-meaning",
+      "claim": "外来词（le week-end）及动词或形容词名词化的词（le dîner、le vrai）多为阳性，读到能认即可。",
+      "cue": "外来词（le week-end、le parking）以及动词或形容词名词化的词",
+      "examples": [
+        "{a:Le} week-end dernier, le dîner au bord de la mer était délicieux."
+      ],
+      "drills": [
+        { "s": "Nous partons à la campagne pour le week-end." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "外来词与名词化词的阴阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "外来词与名词化词的阴阳性", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "gender-by-meaning-lang-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "gender-by-meaning",
+      "claim": "把语言名 français 误作阴性（La français）是错误的，须用阳性 Le français。",
+      "cue": "法语里的语言名（le français、l'anglais）均为阳性",
+      "examples": [
+        "{a:Le} français est sa langue préférée, et {a:le} bleu reste sa couleur favorite."
+      ],
+      "wrong": [
+        "La français est une belle langue."
+      ],
+      "drills": [
+        { "s": "La français est une belle langue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "语言名为阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "语言名为阳性", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "gender-by-meaning-country-prep",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "gender-by-meaning",
+      "claim": "表「在 / 去」时，带冠词的阴性国名一般用 en（en France / en Espagne），带冠词且以辅音开头的阳性单数国名用 au（au Japon）。少数带冠词的阴性岛国名用 à la（à la Barbade、à la Grenade），读到能认即可。",
+      "cue": "带冠词的阴性国名一般用 en（en France）",
+      "examples": [
+        "Elle visite {a:la} France en mai, puis part vivre {p:au} Japon ou {p:au} Mexique."
+      ],
+      "drills": [
+        { "s": "Cet été, elle part étudier en Espagne et son frère va au Japon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "国名阴阳性与介词 en / au", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "国名阴阳性与介词 en / au", "status": "unchecked" }
+      ],
+      "from": ["O-08"]
+    },
+    {
+      "id": "clipped-word-gender-orig",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "clipped-word-gender",
+      "claim": "缩略词保留原完整词的阴阳性：la photo、la moto、la télé、la fac 均为阴性。",
+      "cue": "口语高频缩略词保留原完整词的阴阳性",
+      "examples": [
+        "Elle regarde {a:la} télé après avoir garé {a:sa} moto et imprimé {a:une} photo."
+      ],
+      "drills": [
+        { "s": "Sur la table du salon, la télé est restée allumée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "截断缩略词的阴阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "截断缩略词的阴阳性", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "clipped-word-gender-photo-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "clipped-word-gender",
+      "claim": "把缩略词 photo 误判为阳性（un photo）是错误的，须随原词 la photographie 用 une photo。",
+      "cue": "photo 是 la photographie 的缩略词，沿用原词阴性",
+      "examples": [
+        "Elle regarde {a:la} télé après avoir garé {a:sa} moto et imprimé {a:une} photo."
+      ],
+      "wrong": [
+        "J'ai pris un photo devant le musée."
+      ],
+      "drills": [
+        { "s": "J'ai pris un photo devant le musée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "une photo 阴性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "une photo 阴性", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "clipped-word-gender-sigle",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "clipped-word-gender",
+      "claim": "首字母缩略词（sigle）的冠词通常跟随全称中心词的阴阳性（la SNCF、le CNRS），读到能认即可。",
+      "cue": "首字母缩略词（sigle）的冠词通常跟随全称中心词的阴阳性",
+      "examples": [
+        "{a:La} SNCF et {a:le} CNRS financent ensemble ce laboratoire."
+      ],
+      "drills": [
+        { "s": "Pour cette recherche sur les trains, la SNCF collabore avec le CNRS." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "字母缩略词的阴阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "字母缩略词的阴阳性", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "person-noun-fem-regular",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "person-noun-feminine",
+      "claim": "人称名词常见阴性构词规律为 -er → -ère、-eur → -euse、-teur → -trice / -teuse。",
+      "cue": "有男女对应形式的人称名词常按词尾构成阴性",
+      "examples": [
+        "{a:La} boulangère et {a:la} vendeuse discutent avec {a:une} chanteuse et {a:une} actrice."
+      ],
+      "drills": [
+        { "s": "À l'entrée du magasin, la boulangère accueille les clients avec le sourire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "人称名词阴性词尾变化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "人称名词阴性词尾变化", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "person-noun-fem-irreg",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "person-noun-feminine",
+      "claim": "un homme / une femme、un roi / une reine 等不规则人称名词须成对记忆。",
+      "cue": "还有一批高频不规则成对词需直接成对记忆",
+      "examples": [
+        "Dans ce récit, le roi salue {a:la} reine, et cet homme remercie {a:une} femme courageuse."
+      ],
+      "drills": [
+        { "s": "Dans ce conte célèbre, le roi épouse une reine très sage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不规则阴阳成对名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不规则阴阳成对名词", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "person-noun-fem-vendeur-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "person-noun-feminine",
+      "claim": "指女性售货员仍写阳性 vendeur（Sa mère est vendeur）是错误的，应改用阴性 vendeuse。",
+      "cue": "-eur 结尾的人称名词阴性变为 -euse",
+      "examples": [
+        "{a:La} boulangère et {a:la} vendeuse discutent avec {a:une} chanteuse et {a:une} actrice."
+      ],
+      "wrong": [
+        "Sa mère est vendeur dans cette librairie."
+      ],
+      "drills": [
+        { "s": "Sa mère est vendeur dans cette librairie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vendeur / vendeuse 阴性变化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "vendeur / vendeuse 阴性变化", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "person-noun-teur-split",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "person-noun-feminine",
+      "claim": "-teur 阴性分两种倾向：能由同根动词词干直接加 -eur 得到的词多作 -teuse（chanteur → chanteuse），其余多作 -trice（acteur → actrice），inspectrice、éditrice 等须单记。",
+      "cue": "以 -teur 结尾的词分为两种倾向",
+      "examples": [
+        "{a:La} boulangère et {a:la} vendeuse discutent avec {a:une} chanteuse et {a:une} actrice."
+      ],
+      "drills": [
+        { "s": "Après le spectacle, le public applaudit la chanteuse et l'actrice principale." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-teur 阴性 -teuse 与 -trice 的分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-teur 阴性 -teuse 与 -trice 的分工", "status": "unchecked" }
+      ],
+      "from": ["F-44", "O-09"],
+      "cross": {
+        "topic": "eur-euse-trice-feminine",
+        "owner": { "point": "adj-agree", "rule": "adj-suffix-families" },
+        "peers": [{ "point": "art-gender", "rule": "person-noun-feminine" }]
+      }
+    },
+    {
+      "id": "epicene-noun-article",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "epicene-fixed-gender",
+      "claim": "un / une élève、un / une collègue 等通性名词男女同形，靠冠词和形容词区分性别。",
+      "cue": "许多以 -e 结尾的人称名词男女同形",
+      "examples": [
+        "Claire est {a:une} élève brillante, et Marc est {a:un} collègue attentif."
+      ],
+      "drills": [
+        { "s": "Je te présente Julien : c'est un élève très attentif." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "通性名词的性别标记", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "通性名词的性别标记", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "epicene-fixed-gender-rule",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "epicene-fixed-gender",
+      "claim": "une personne、une victime 语法上恒为阴性，un bébé 恒为阳性，不随所指对象的自然性别变化。指女性时，传统用法仍用 un témoin，当代也可见 une témoin。",
+      "cue": "另一批人称名词的语法性别固定，不随所指对象的自然性别变化",
+      "examples": [
+        "Paul est {a:une} personne très sérieuse et Claire est {a:un} témoin précieux."
+      ],
+      "drills": [
+        { "s": "Claire a tout vu de sa fenêtre : c'est un témoin essentiel pour l'enquête." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固定语法性别的人称名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固定语法性别的人称名词", "status": "unchecked" }
+      ],
+      "from": ["F-48"],
+      "cross": {
+        "topic": "fixed-gender-person-nouns",
+        "owner": { "point": "art-gender", "rule": "epicene-fixed-gender" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-regular" }]
+      }
+    },
+    {
+      "id": "epicene-personne-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "epicene-fixed-gender",
+      "claim": "指代男性时把 personne 误配阳性（un personne très sérieux）是错误的，须写 une personne très sérieuse。",
+      "cue": "personne 是固定阴性名词，无论指男指女都配阴性冠词和阴性形容词",
+      "examples": [
+        "Paul est {a:une} personne très sérieuse et Claire est {a:un} témoin précieux."
+      ],
+      "wrong": [
+        "Paul est un personne très sérieux."
+      ],
+      "drills": [
+        { "s": "Paul est un personne très sérieux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "une personne 固定阴性配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "une personne 固定阴性配合", "status": "unchecked" }
+      ],
+      "from": ["F-49"]
+    },
+    {
+      "id": "profession-fem-modern",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "profession-feminisation",
+      "claim": "当代法语广泛使用 une professeure、une ingénieure、une autrice 等阴性职业名词，读到能认即可。",
+      "cue": "以往偏阳性的头衔与职业名词广泛使用阴性形式",
+      "examples": [
+        "{a:La} professeure présente {a:une} autrice francophone et {a:une} ingénieure reconnue."
+      ],
+      "drills": [
+        { "s": "Au salon du livre, nous avons rencontré une autrice québécoise." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "职业名词的当代阴性化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "职业名词的当代阴性化", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "profession-fem-ministre",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "profession-feminisation",
+      "claim": "公文与新闻中 Madame la ministre 与 Madame le ministre 并存，读到能认即可。",
+      "cue": "Madame la ministre 与传统的",
+      "examples": [
+        "Au Parlement, on entend aussi bien Madame {a:la} ministre que Madame {a:le} ministre."
+      ],
+      "drills": [
+        { "s": "Dans la presse, on lit aussi bien Madame la ministre que Madame le ministre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Madame la / le ministre 并存", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "Madame la / le ministre 并存", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "double-gender-amour-orgue",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "double-gender-special",
+      "claim": "amour、délice、orgue 单数为阳性。复数 amours 在文学语体中可用阴性，délices 通常用阴性，orgues 指同一架大型管风琴时用阴性，指几架不同的管风琴时用阳性。",
+      "cue": "orgues 指同一架大型管风琴时用阴性复数",
+      "examples": [
+        "C'est {a:un} grand amour, loin des folles amours de jeunesse."
+      ],
+      "drills": [
+        { "s": "Dans la cathédrale, les grandes orgues résonnent pendant tout le concert." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "amour / délice / orgue 的单复数阴阳性", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "amour / délice / orgue 的单复数阴阳性", "status": "unchecked" }
+      ],
+      "from": ["F-52"]
+    },
+    {
+      "id": "double-gender-gens-basic",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "double-gender-special",
+      "claim": "gens 后置形容词用阳性复数，紧靠其前的阴阳异形形容词用阴性复数（ces vieilles gens gentils），读到能认即可。",
+      "cue": "gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词",
+      "examples": [
+        "Ces {a:vieilles} gens sont très {a:gentils}, et {a:tous} ces honnêtes gens s'entraident."
+      ],
+      "drills": [
+        { "s": "Ces vieilles gens sont vraiment très gentils." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "gens 前后形容词的性别配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "gens 前后形容词的性别配合", "status": "unchecked" }
+      ],
+      "from": ["F-53"]
+    },
+    {
+      "id": "double-gender-apres-midi",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "double-gender-special",
+      "claim": "après-midi 在当代法语中阳阴两性皆可（un / une après-midi），读到能认即可。",
+      "cue": "un / une après-midi 在当代法语中阳阴两性皆可",
+      "examples": [
+        "Nous avons passé {a:un} bel après-midi, ou {a:une} belle après-midi au parc."
+      ],
+      "drills": [
+        { "s": "Nous avons passé une belle après-midi au bord du lac." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "après-midi 的双性用法", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "après-midi 的双性用法", "status": "unchecked" }
+      ],
+      "from": ["F-54"]
+    },
+    {
+      "id": "double-gender-gens-epicene-adj",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "double-gender-special",
+      "claim": "紧邻 gens 的前置形容词若本身阴阳同形（honnêtes），其前的限定词或形容词随之作阳性复数（tous ces honnêtes gens），读到能认即可。",
+      "cue": "若紧邻 gens 的形容词本身阴阳同形",
+      "examples": [
+        "Ces {a:vieilles} gens sont très {a:gentils}, et {a:tous} ces honnêtes gens s'entraident."
+      ],
+      "drills": [
+        { "s": "Dans ce village, tous ces honnêtes gens se connaissent depuis longtemps." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "gens 前紧邻通性形容词时的配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "gens 前紧邻通性形容词时的配合", "status": "unchecked" }
+      ],
+      "from": ["A-02"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "le onze、le huit 与其序数词延伸形式的掌握强度",
+      "positions": {
+        "astra": "定为 recognize",
+        "opus": "定为 must"
+      },
+      "ruling": "基础数词 le onze、le huit 定为 must；huitième、onzième 等延伸序数词定为 recognize（题标 detail）",
+      "reason": "日期与基数词 le onze、le huit 属高频必会，序数词延伸形式归识别层更符合梯度。",
+      "items": ["h-aspire-onze-huit", "h-aspire-huitieme-onzieme"],
+      "candidates": ["F-13", "A-01"]
+    },
+    {
+      "id": "D2",
+      "topic": "l' 后不留空格是否单设错形",
+      "positions": {
+        "fable": "属排版习惯，不单列独立错形",
+        "opus": "定为 err/must 并写行内错形"
+      },
+      "ruling": "并入省音错形条目（F-10），在正文与错卡解释里写明 l' 后直接接词不留空格，不单设独立错形",
+      "reason": "与省音正误卡合一即可有效提醒作答规范，避免额外引入琐碎行内错形。",
+      "items": ["elision-le-arbre-err"],
+      "candidates": ["F-10", "O-03"]
+    },
+    {
+      "id": "D3",
+      "topic": "-teur 结尾人称名词的阴性构成表述",
+      "positions": {
+        "fable": "简述为 -teur → -trice",
+        "opus": "应区分 -trice 与 -teuse 并说明判断依据"
+      },
+      "ruling": "按 Opus 方案：写成倾向——能由同根动词词干直接加 -eur 得到的词多作 -teuse（chanteur → chanteuse），其余多作 -trice（acteur → actrice），并提示 inspectrice、éditrice 等须单记",
+      "reason": "避免把 chanteuse / acheteuse 等高频词过度简化成例外，同时用倾向表述留出单记词空间。",
+      "items": ["person-noun-teur-split"],
+      "candidates": ["F-44", "O-09"]
+    },
+    {
+      "id": "D4",
+      "topic": "-age 阴性例外与 -ion 阳性词的表述边界",
+      "positions": {
+        "fable": "写为六个阴性例外及「仅 -ion 阳性」",
+        "astra": "不写成穷尽清单，也不把 -ion 说成阳性词尾"
+      },
+      "ruling": "按 Astra 方案：-age 例外改写为「常见高频阴性例外」；-ion 改写为「-tion / -sion 多为阴性，un avion、un camion、un million 等是阳性，须单独记」",
+      "reason": "避免过度绝对或错误归纳词尾规律。",
+      "items": ["exc-age-fem-list", "exc-other-ion-masc"],
+      "candidates": ["F-21", "F-28"]
+    },
+    {
+      "id": "D5",
+      "topic": "gens 规则是否与 pluriel 建立 cross",
+      "positions": {
+        "fable": "与 pluriel 建立 cross",
+        "astra": "两端讲的不是同一条语法命题（一侧讲性别配合，一侧讲复数构成）"
+      },
+      "ruling": "不建 cross",
+      "reason": "跨点互链应严格限于同一语法现象与 claim。",
+      "items": ["double-gender-gens-basic", "double-gender-gens-epicene-adj"],
+      "candidates": ["F-53", "A-02"]
+    }
+  ]
+}
