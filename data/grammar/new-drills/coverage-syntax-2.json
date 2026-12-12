@@ -4,9 +4,9 @@
       {
         "k": "f",
         "s": "{Ce sont} nous qui avons rédigé le compte rendu.",
-        "r": ["C'est"],
+        "r": ["C'est", "C'était"],
         "z": "起草会议纪要的是我们。",
-        "y": "第一人称复数 nous（以及 vous）前面须用单数 C'est，不能写 Ce sont → 改为 C'est",
+        "y": "强调 nous 或 vous 时，前面的 être 用单数。现在指出是谁起草的，用 C'est；回顾当时的情形，也可用 C'était。",
         "g": "mr-cest-qui"
       },
       {
@@ -137,9 +137,9 @@
       {
         "k": "f",
         "s": "{Ce sont} de ces archives que l'historienne a parlé durant sa conférence.",
-        "r": ["C'est"],
+        "r": ["C'est", "C'était"],
         "z": "这位历史学家在讲座中谈到的正是这些档案。",
-        "y": "被强调的 de ces archives 是介词短语，前面须用单数 C'est，不能用 Ce sont → 改为 C'est",
+        "y": "强调的是介词短语 de ces archives，前面的 être 用单数，不随 archives 变复数。现在指出谈话内容用 C'est，回顾当时的情形也可用 C'était。",
         "g": "mr-prep-fronted"
       },
       {
@@ -587,11 +587,23 @@
         "g": "nom-sentence-restructure"
       },
       {
-        "k": "f",
-        "s": "Dans cet article, {sa critique} désigne l'avis sévère que le jury a formulé à son sujet.",
-        "r": [],
-        "z": "在这篇文章中，「sa critique」指的是评委对他作出的严厉批评。",
-        "y": "主有词与 de 补语既可指施事也可指受事，具体所指需结合上下文辨别，读到能认；原句正确",
+        "s": "Ce réalisateur signe une tribune contre une actrice. Dans « la critique de ce réalisateur », le réalisateur est [l'auteur de la critique].",
+        "z": "这位导演署名撰文批评一位女演员。在「la critique de ce réalisateur」中，导演是提出批评的人。",
+        "x": [
+          ["la personne critiquée", "contre une actrice 表明文章针对的是女演员，导演是署名者。"],
+          ["un simple lecteur de la critique", "signe une tribune 说明导演署名发表了这篇文章，并非普通读者。"]
+        ],
+        "y": "看谁署名、文章针对谁。导演撰文批评女演员，所以 de ce réalisateur 指施事，即 l'auteur de la critique。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est [la personne critiquée].",
+        "z": "一位女演员署名撰文批评这位导演。在「la critique de ce réalisateur」中，导演是受到批评的人。",
+        "x": [
+          ["l'auteur de la critique", "署名撰文的是 une actrice，导演是她批评的对象。"],
+          ["un simple lecteur de la critique", "contre ce réalisateur 明确指出文章针对导演，他并非普通读者。"]
+        ],
+        "y": "女演员撰文批评导演，所以同样的 de ce réalisateur 在这里指受事，即 la personne critiquée。主有词 sa（如 sa critique）也要靠语境辨别。",
         "g": "nom-sentence-restructure"
       },
       {

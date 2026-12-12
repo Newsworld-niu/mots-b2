@@ -998,7 +998,7 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
   assert.deepEqual([...brittany[0].o].sort(), ["faire", "faisant", "fasse", "fassent"]);
   // General property, for every il arrive que choice drill of the rule whose blank is the verb of the que-clause
   // (the answer contains a subjunctive form): the indicative form that agrees with the same subject is the legal
-  // variant, in any tense, so it may not be a distractor. A form of another person stays a fair distractor, because
+  // variant in the simple and compound tenses checked below. A form of another person stays a fair distractor, because
   // it is wrong by agreement (like the reviewed « fassent »). No distractor may be rejected on the grounds of mood.
   const INDICATIVE: Tense[] = ["pres", "imp", "fut"];
   const PERSONS = [0, 1, 2, 3, 4, 5];
@@ -1010,6 +1010,11 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
     const at = (t: Tense, p: number) => [c.forms[t][p], ...(c.alt?.[`${t}:${p}`] ?? [])].filter(Boolean);
     return [{ inf: c.inf, pp: new Set(["", "e", "s", "es"].map((end) => c.pp + end)), at }];
   });
+  const auxiliaries = taught.filter((v) => v.inf === "avoir" || v.inf === "être");
+  const auxiliaryForms = new Set(auxiliaries.flatMap((v) => [
+    v.inf,
+    ...PERSONS.flatMap((p) => [...v.at("subj", p), ...INDICATIVE.flatMap((t) => v.at(t, p))]),
+  ]));
   const words = (form: string) => form.toLowerCase().split(/[\s'’-]+/u).filter(Boolean);
   const indicativeDistractors = (d: { s: string; b: [number, number]; ans: string; o: string[] }) => {
     const head = ARRIVE_QUE.exec(d.s);
@@ -1021,13 +1026,19 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
     const verbs = taught.filter(
       (v) => persons.length > 0 && answer.some((w) => v.pp.has(w) || persons.some((p) => v.at("subj", p).includes(w))),
     );
-    const legalIndicative = (w: string) =>
-      verbs.some((v) =>
-        persons.some((p) => !v.at("subj", p).includes(w) && INDICATIVE.some((t) => v.at(t, p).includes(w))),
-      );
+    const isIndicative = (v: (typeof taught)[number], w: string) =>
+      persons.some((p) => !v.at("subj", p).includes(w) && INDICATIVE.some((t) => v.at(t, p).includes(w)));
+    const legalIndicative = (opt: string) => {
+      const tokens = words(opt);
+      // In « ont été », avoir carries the person even though the answer « soient » only names être.
+      // Check the pair together: « fait » in « ont fait » is not a third-person singular present.
+      const aux = tokens.find((w, i) => auxiliaryForms.has(w) && verbs.some((v) => v.pp.has(tokens[i + 1])));
+      if (aux) return auxiliaries.some((v) => isIndicative(v, aux));
+      return tokens.some((w) => verbs.some((v) => isIndicative(v, w)));
+    };
     return {
       verbs: verbs.map((v) => v.inf),
-      bad: d.o.filter((opt) => opt !== d.ans && words(opt).some(legalIndicative)),
+      bad: d.o.filter((opt) => opt !== d.ans && legalIndicative(opt)),
     };
   };
   const probe = (s: string, ans: string, o: string[]) => {
@@ -1042,6 +1053,14 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
   assert.deepEqual(
     probe("Il arrive que les trains soient retardés.", "soient", ["soient", "sont", "seront", "étaient"]).bad,
     ["sont", "seront", "étaient"],
+  );
+  assert.deepEqual(
+    probe("Il arrivait que les trains soient retardés.", "soient", ["soient", "ont été", "avaient été"]).bad,
+    ["ont été", "avaient été"],
+  );
+  assert.deepEqual(
+    probe("Il arrive qu'il fasse froid.", "fasse", ["fasse", "aura fait", "ont fait", "avaient fait", "avoir fait", "ait fait"]).bad,
+    ["aura fait"],
   );
   assert.deepEqual(
     probe("Il arrive que les trains soient retardés.", "soient", ["soient", "soit", "est", "être", "étant"]),
@@ -1112,9 +1131,9 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
   }
 
   // A claim that lists several word pairs needs a choice drill for each word it tells apart.
-  const citedChoices = (itemId: string) => {
+  const citedChoices = (itemId: string, rule = "nom-same-verb-diff-sense") => {
     const item = nom.items.find((i) => i.id === itemId);
-    assert.ok(item && item.rule === "nom-same-verb-diff-sense", itemId);
+    assert.ok(item && item.rule === rule, itemId);
     return item.drills.flatMap((cited) => choices("nominalisation").filter((d) => d.s === cited.s && d.g === item.rule));
   };
   const leverPaie = citedChoices("lever-levee-paie");
@@ -1141,4 +1160,23 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
   }
   // The self-referring sentence that named its own answer is gone.
   assert.ok(!pointOf("nominalisation").drills.some((d) => d.s.startsWith("Dans cette phrase, la traduction")));
+  const roles = citedChoices("de-possessive-ambiguity", "nom-sentence-restructure");
+  assert.ok(
+    roles.some((x) => roles.some((y) =>
+      optionSet(x) === optionSet(y) && x.ans === "l'auteur de la critique" && y.ans === "la personne critiquée",
+    )),
+    "de-possessive-ambiguity: same options must distinguish the author from the target",
+  );
+});
+
+test("syntax-2 coverage batch: past events allow both singular cleft tenses", () => {
+  const point = data.points.find((p) => p.id === "mise-en-relief")!;
+  for (const stem of [
+    "Ce sont nous qui avons rédigé le compte rendu.",
+    "Ce sont de ces archives que l'historienne a parlé durant sa conférence.",
+  ]) {
+    const d = point.drills.find((drill) => drill.s === stem);
+    assert.ok(d && d.k === "f", stem);
+    for (const answer of ["C'est", "C'était"]) assert.ok(d.r.includes(answer), `${stem}: ${answer}`);
+  }
 });

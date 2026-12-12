@@ -675,7 +675,8 @@
         "{a:La} critique {p:de} ce réalisateur divise la presse."
       ],
       "drills": [
-        { "s": "Dans cet article, sa critique désigne l'avis sévère que le jury a formulé à son sujet." }
+        { "s": "Ce réalisateur signe une tribune contre une actrice. Dans « la critique de ce réalisateur », le réalisateur est l'auteur de la critique." },
+        { "s": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est la personne critiquée." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词补语 de 与主有词的主观/客观歧义", "status": "unchecked" }
