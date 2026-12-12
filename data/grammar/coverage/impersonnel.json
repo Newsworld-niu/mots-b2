@@ -1032,8 +1032,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "imp-il-arrive",
-      "claim": "il arrive que 表示「有时会出现……的情况」，从句用虚拟式。",
-      "cue": "后面接从句时用「il arrive que + 虚拟式」",
+      "claim": "il arrive que 表示「有时会出现……的情况」，现代通行用法是从句用虚拟式，写作和考试照此用。",
+      "cue": "现代通行用法是「il arrive que + 虚拟式」",
       "examples": [
         "{k:Il arrive qu'}on se {v:trompe} malgré toute sa prudence."
       ],
@@ -1042,7 +1042,38 @@
         { "s": "Il arrive que les trains soient retardés par les travaux nocturnes." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il arrive que 后接虚拟式", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il arrive que 后接虚拟式", "status": "unchecked" },
+        {
+          "source": "other",
+          "title": "Larousse, Dictionnaire de français · arriver（Difficultés）",
+          "topic": "il arrive que 后接直陈式或虚拟式，虚拟式更通行",
+          "status": "checked",
+          "url": "https://www.larousse.fr/dictionnaires/francais/arriver"
+        }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "il-arrive-que-ind-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "imp-il-arrive",
+      "claim": "il arrive que 后接直陈式也合乎语法，但偏旧、语体很高，在过去时的句子里用得自然些（il arrivait que + 未完成过去时），读到能认。",
+      "cue": "接直陈式也合乎语法",
+      "examples": [
+        "Dans ce village, {k:il arrivait que} la neige {v:bloquait} la route pendant des semaines."
+      ],
+      "drills": [
+        { "s": "Du temps de mes grands-parents, il arrivait que le facteur passait deux fois par jour." }
+      ],
+      "refs": [
+        {
+          "source": "other",
+          "title": "Larousse, Dictionnaire de français · arriver（Difficultés）",
+          "topic": "il arrive que 后接直陈式：偏旧、语体很高，过去时句子除外",
+          "status": "checked",
+          "url": "https://www.larousse.fr/dictionnaires/francais/arriver"
+        }
       ],
       "from": ["F-43"]
     },

@@ -328,11 +328,11 @@
         "s": "Face à ce contretemps, l'important, c'est [de garder] une méthode claire.",
         "z": "面对这次意外，重要的是保持清晰的办法。",
         "x": [
-          ["garder", "评价开头句 L'important, c'est 后接不定式时须保留介词 de"],
-          ["à garder", "该结构固定用 c'est de + 不定式，不用 à"],
+          ["de gardé", "介词 de 后面接动词时用不定式 garder，不用过去分词 gardé"],
+          ["à garder", "该结构用介词 de 引出不定式（c'est de + 不定式），不用 à"],
           ["que garder", "que 后面须接带主语的从句，不能直接接不定式"]
         ],
-        "y": "L'important, c'est de + 不定式，介词 de 不能省略 → de garder",
+        "y": "L'important, c'est de + 不定式：常规写法用介词 de 引出不定式 → de garder",
         "g": "mr-label-cest"
       },
       {
@@ -341,7 +341,7 @@
         "a": [],
         "h": "介词",
         "z": "最要紧的是寄出前核对每一个数字。",
-        "y": "L'essentiel, c'est de + 不定式，须保留介词 de → de",
+        "y": "L'essentiel, c'est de + 不定式：常规写法用介词 de 引出不定式 → de",
         "g": "mr-label-cest"
       },
       {
@@ -449,6 +449,61 @@
       }
     ],
     "nominalisation": [
+      {
+        "s": "Notre chauffage est [tombé] en panne en plein mois de janvier.",
+        "z": "我们的暖气偏偏在一月隆冬时节坏了。",
+        "x": [
+          ["tombée", "chauffage 由动词 chauffer 加后缀 -age 派生，是阳性名词，过去分词不加 e"],
+          ["tombés", "主语 notre chauffage 是单数，过去分词不加 s"],
+          ["tombées", "chauffage 是阳性单数名词，过去分词既不加 e 也不加 s"]
+        ],
+        "y": "chauffer → le chauffage：后缀 -age 派生的名词为阳性（notre 看不出阴阳性，要靠后缀判断）；与 être 连用的过去分词随主语配合 → tombé",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "s": "Depuis qu'elle révise en groupe, ses résultats sont [excellents].",
+        "z": "自从她和同学一起复习以来，她的成绩一直非常出色。",
+        "x": [
+          ["excellentes", "résultat 带后缀 -at，是阳性名词，形容词不用阴性形式；配合看 ses résultats，不看从句主语 elle"],
+          ["excellent", "主语 ses résultats 是复数，形容词要加 s"],
+          ["excellente", "résultats 是阳性复数，形容词不用阴性单数；配合看 ses résultats，不看从句主语 elle"]
+        ],
+        "y": "résulter → le résultat：后缀 -at 构成阳性名词（ses 看不出阴阳性，要靠后缀判断）；表语形容词随 ses résultats 用阳性复数 → excellents",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Les voyageurs ont été interrogés : leur préférence pour les trajets directs est [évidente].",
+        "z": "对旅客做了调查：他们明显偏爱直达行程。",
+        "x": [
+          ["évident", "préférence 由动词 préférer 加后缀 -ence 派生，是阴性名词，形容词要加 e"],
+          ["évidents", "形容词随中心词 préférence（阴性单数）配合，不随后面的阳性复数 trajets directs"],
+          ["évidentes", "leur préférence 是单数，形容词不加 s"]
+        ],
+        "y": "préférer → la préférence：动词派生的 -ence 名词为阴性（leur 看不出阴阳性，要靠后缀判断）；表语形容词随 préférence 用阴性单数 → évidente",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Notre tolérance envers ces comportements est très [limitée].",
+        "z": "我们对这类行为的容忍度很有限。",
+        "x": [
+          ["limité", "tolérance 由形容词 tolérant 派生（-ant → -ance），是阴性名词，表语要加 e"],
+          ["limités", "表语随中心词 tolérance（阴性单数）配合，不随后面的阳性复数 comportements"],
+          ["limitées", "notre tolérance 是单数，表语不加 s"]
+        ],
+        "y": "tolérant → la tolérance：-ant 形容词对应的 -ance 名词为阴性（notre 看不出阴阳性，要靠后缀判断）；表语随 tolérance 用阴性单数 → limitée",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "Votre franchise est [appréciée] de tous vos collègues.",
+        "z": "您的坦率受到各位同事的赞赏。",
+        "x": [
+          ["apprécié", "franchise 由形容词 franc 加后缀 -ise 派生，是阴性名词，过去分词要加 e"],
+          ["appréciés", "过去分词随主语 votre franchise（阴性单数）配合，不随后面的复数 collègues"],
+          ["appréciées", "votre franchise 是单数，过去分词不加 s"]
+        ],
+        "y": "franc → la franchise：形容词派生的 -ise 名词为阴性（votre 看不出阴阳性，要靠后缀判断）；被动句的过去分词随主语用阴性单数 → appréciée",
+        "g": "nom-adj-suffixes"
+      },
       {
         "k": "f",
         "s": "L'{expliquation} du guide sur l'histoire du château était passionnante.",
@@ -1182,11 +1237,11 @@
         "s": "En Bretagne, même en juillet, il arrive qu'il [fasse] frais le soir.",
         "z": "在布列塔尼，即使到了七月，晚上有时也会发凉。",
         "x": [
-          ["fait", "il arrive que 表示「有时会出现……」，后面须接虚拟式 fasse"],
-          ["fera", "il arrive que 要求虚拟式，不能用直陈式将来时"],
+          ["fassent", "从句主语是无人称的 il（单数），动词不用复数形式 fassent"],
+          ["faisant", "qu'il 后面已有主语，须用变位动词，不能用现在分词"],
           ["faire", "qu'il 后面已有主语，须用变位动词，不能用不定式"]
         ],
-        "y": "il arrive que + 虚拟式表示「有时会发生……」→ fasse",
+        "y": "il arrive que 表示「有时会发生……」，现代通行用虚拟式；主语 il 为单数 → fasse",
         "g": "imp-il-arrive"
       },
       {
@@ -1195,14 +1250,22 @@
         "a": [],
         "h": "être（虚拟式现在时）",
         "z": "列车有时会因夜间施工而晚点。",
-        "y": "il arrive que 后接虚拟式，复数主语 les trains 配 soient",
+        "y": "il arrive que 后现代通行用虚拟式，复数主语 les trains 配 soient",
+        "g": "imp-il-arrive"
+      },
+      {
+        "k": "f",
+        "s": "Du temps de mes grands-parents, il arrivait que le facteur {passait} deux fois par jour.",
+        "r": [],
+        "z": "在我祖父母那个年代，邮递员有时一天来两趟。",
+        "y": "il arrive que 后接直陈式也合乎语法，偏旧、语体很高，在过去时句子里用得自然些（这里是未完成过去时 passait），读到能认；自己写作用虚拟式；原句正确",
         "g": "imp-il-arrive"
       },
       {
         "s": "Quand je travaille tard, il m'arrive [d'oublier] l'heure du dîner.",
         "z": "我加班到很晚时，有时会忘了吃晚饭的时间。",
         "x": [
-          ["oublier", "il m'arrive 后接不定式必须带介词 de（元音前省作 d'），不能省略"],
+          ["oublier", "il m'arrive 后接不定式要由介词 de 引出（元音前省作 d'），这里漏了 de"],
           ["à oublier", "il m'arrive 固定搭配介词 de，不用 à"],
           ["que j'oublie", "前面已有间接宾语 m'，接不定式须用 il m'arrive de，不写成 il m'arrive que je"]
         ],

@@ -813,8 +813,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "mr-label-cest",
-      "claim": "评价开头句 L'important / L'essentiel, c'est de + 不定式中的介词 de 不能省略。",
-      "cue": "不能省略",
+      "claim": "评价开头句 L'important / L'essentiel, c'est 后接不定式时，常规写法带介词 de（c'est de + 不定式），写作和考试用 de；口语里也能听到省去 de 的说法。",
+      "cue": "常规写法带介词 de",
       "examples": ["L'essentiel, {c:c'est} {p:de} {v:garder} son calme."],
       "drills": [
         { "s": "Face à ce contretemps, l'important, c'est de garder une méthode claire." },

@@ -7106,16 +7106,16 @@
           "tier": "advanced",
           "group": "原因强调与评价句式",
           "h": "评价开头句：L'important, c'est…",
-          "text": "议论文和口语常把评价或总结词放在句首，再用 {c:c'est} 展开内容：后接不定式时，介词 {p:de} 不能省略（L'important, c'est de…、L'essentiel, c'est de…）；后接 {c:c'est que} 从句时，语式随开头名词的语义分工——评价、必要或意愿类（l'important、l'essentiel、le mieux）接虚拟式，陈述客观事实类（le problème、la vérité、le fait）接直陈式。",
+          "text": "议论文和口语常把评价或总结词放在句首，再用 {c:c'est} 展开内容：后接不定式时，常规写法带介词 {p:de}（L'important, c'est de…、L'essentiel, c'est de…），写作和考试照此用，口语里也能听到省去 de 的说法；后接 {c:c'est que} 从句时，语式随开头名词的语义分工——评价、必要或意愿类（l'important、l'essentiel、le mieux）接虚拟式，陈述客观事实类（le problème、la vérité、le fait）接直陈式。",
           "formula": [
-            "L'important / L'essentiel, {c:c'est} {p:de} + 不定式（de 不省）",
+            "L'important / L'essentiel, {c:c'est} {p:de} + 不定式（常规写法带 de）",
             "评价 / 意愿（l'important / l'essentiel / le mieux）, {c:c'est que} + 虚拟式 · 事实（le problème / la vérité）, {c:c'est que} + 直陈式"
           ],
           "ex": [
             [
               "L'essentiel, {c:c'est} {p:de} {v:garder} son calme.",
               "关键是要保持冷静。",
-              "评价开头句后接不定式须保留 de → c'est de garder"
+              "评价开头句后接不定式，常规写法带 de → c'est de garder"
             ],
             [
               "L'important, {c:c'est que} vous {v:soyez} informé.",
@@ -8583,6 +8583,11 @@
         { "match": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché.", "g": "nom-verb-suffixes-more" },
         { "match": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures.", "g": "nom-verb-suffixes-more" },
         { "match": "Dans cette école, on transmet le savoir par des ateliers pratiques.", "g": "nom-verb-suffixes-more" },
+        { "match": "Notre chauffage est tombé en panne en plein mois de janvier.", "g": "nom-verb-suffixes" },
+        { "match": "Depuis qu'elle révise en groupe, ses résultats sont excellents.", "g": "nom-verb-suffixes-more" },
+        { "match": "Les voyageurs ont été interrogés : leur préférence pour les trajets directs est évidente.", "g": "nom-verb-suffixes-more" },
+        { "match": "Notre tolérance envers ces comportements est très limitée.", "g": "nom-adj-suffixes" },
+        { "match": "Votre franchise est appréciée de tous vos collègues.", "g": "nom-adj-suffixes" },
         { "match": "Sa arrivée à la conférence a été retardée par la grève.", "g": "nom-gender-agreement" },
         { "match": "Chaque fin de mois, les salariés consultent leur fiche de paie.", "g": "nom-same-verb-diff-sense" },
         { "match": "L'organisation de ce colloque international a nécessité six mois de préparation.", "g": "nom-same-verb-diff-sense" },
@@ -11524,21 +11529,26 @@
           "tier": "advanced",
           "group": "il y a、il arrive 与天气钟点",
           "h": "il arrive que 与 il m'arrive de",
-          "text": "无人称动词 arriver 除了表「发生」，还高频用于表达「有时会出现……的情况」：后面接从句时用「{k:il arrive que} + 虚拟式」（Il arrive qu'on se trompe）；指定某个具体的人有时会做某事时，加间接宾语代词接不定式「{k:il m'arrive de} / il lui arrive de + 不定式」（Il m'arrive de relire mes notes）。",
+          "text": "无人称动词 arriver 除了表「发生」，还高频用于表达「有时会出现……的情况」：后面接从句时，现代通行用法是「{k:il arrive que} + 虚拟式」（Il arrive qu'on se trompe），写作和考试照此用；接直陈式也合乎语法，但偏旧、语体很高，在过去时的句子里用得自然些（Il arrivait que la neige bloquait la route），读到能认。指定某个具体的人有时会做某事时，加间接宾语代词接不定式「{k:il m'arrive de} / il lui arrive de + 不定式」（Il m'arrive de relire mes notes）。",
           "formula": [
-            "{k:il arrive que} + 虚拟式（有时会发生……）",
+            "{k:il arrive que} + 虚拟式（有时会发生……；现代通行用法）",
             "{k:il} + {c:me / te / lui / nous / vous / leur} + {v:arrive} {p:de} + 不定式（某人有时会……）"
           ],
           "ex": [
             [
               "{k:Il arrive qu'}on se {v:trompe} malgré toute sa prudence.",
               "尽管万分谨慎，人有时还是会出错。",
-              "il arrive que 表「有时会发生」→ 接虚拟式"
+              "il arrive que 表「有时会发生」→ 现代通行用虚拟式"
             ],
             [
               "{k:Il} {c:m'}{v:arrive} {p:de} relire mes notes le soir.",
               "我有时会在晚上重读笔记。",
               "il m'arrive de + 不定式，不可省略介词 de"
+            ],
+            [
+              "Dans ce village, {k:il arrivait que} la neige {v:bloquait} la route pendant des semaines.",
+              "在这个村子里，从前大雪有时会把路封上好几个星期。",
+              "过去时句子里 il arrivait que 后也接直陈式（未完成过去时 bloquait），读到能认"
             ]
           ]
         },
@@ -11970,6 +11980,7 @@
         { "match": "En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "g": "imp-il-arrive" },
         { "match": "Il arrive que les trains soient retardés par les travaux nocturnes.", "g": "imp-il-arrive" },
         { "match": "Quand je travaille tard, il m'arrive d'oublier l'heure du dîner.", "g": "imp-il-arrive" },
+        { "match": "Du temps de mes grands-parents, il arrivait que le facteur passait deux fois par jour.", "g": "imp-il-arrive" },
         { "match": "Regarde ta montre : il est déjà huit heures.", "g": "imp-weather-time-ilya" },
         { "match": "En hiver dans cette vallée, il neige souvent dès novembre.", "g": "imp-weather-time-ilya" },
         { "match": "Dépêche-toi, ils sont déjà neuf heures moins le quart !", "g": "imp-weather-time-ilya" },

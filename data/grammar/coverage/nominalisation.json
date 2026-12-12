@@ -196,7 +196,8 @@
         "Les bénévoles ont nettoyé la plage. → {a:Le} nettoyage {p:de} la plage."
       ],
       "drills": [
-        { "s": "Les bénévoles ont nettoyé la plage après la tempête. → L'opération de nettoyage de la plage a mobilisé deux cents personnes." }
+        { "s": "Les bénévoles ont nettoyé la plage après la tempête. → L'opération de nettoyage de la plage a mobilisé deux cents personnes." },
+        { "s": "Notre chauffage est tombé en panne en plein mois de janvier." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-age 动词派生阳性名词", "status": "unchecked" }
@@ -252,7 +253,8 @@
         "L'économie croît vite. → {a:La} croiss{a:ance} rapide {p:de} l'économie."
       ],
       "drills": [
-        { "s": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché." }
+        { "s": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché." },
+        { "s": "Les voyageurs ont été interrogés : leur préférence pour les trajets directs est évidente." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词派生 -ance / -ence 后缀", "status": "unchecked" }
@@ -271,7 +273,8 @@
         "Le ministre a été assassiné. → {a:Cet} assassin{a:at} a bouleversé le pays."
       ],
       "drills": [
-        { "s": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures." }
+        { "s": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures." },
+        { "s": "Depuis qu'elle révise en groupe, ses résultats sont excellents." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词派生后缀 -aison 与 -at", "status": "unchecked" }
@@ -454,7 +457,8 @@
       ],
       "drills": [
         { "s": "Elle est très patiente. → Sa patience est remarquable." },
-        { "s": "Ce dossier est très important. → Tout le monde reconnaît l'importance de ce dossier." }
+        { "s": "Ce dossier est très important. → Tout le monde reconnaît l'importance de ce dossier." },
+        { "s": "Notre tolérance envers ces comportements est très limitée." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "-ant/-ent 形容词与 -ance/-ence 名词拼写对应", "status": "unchecked" }
@@ -495,7 +499,8 @@
       "drills": [
         { "s": "Beaucoup de personnes âgées vivent seules. → La solitude des personnes âgées préoccupe les associations." },
         { "s": "Il est jaloux du succès de son frère. → Sa jalousie envers son frère finit par peser sur la famille." },
-        { "s": "Les chercheurs sont certains de leurs résultats. → Leur certitude repose sur trois ans d'observations." }
+        { "s": "Les chercheurs sont certains de leurs résultats. → Leur certitude repose sur trois ans d'observations." },
+        { "s": "Votre franchise est appréciée de tous vos collègues." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词派生 -itude / -ie / -ise 后缀", "status": "unchecked" }

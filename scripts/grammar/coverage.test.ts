@@ -969,3 +969,73 @@ test("syntax-2 coverage batch: tiers, grouping and titles", () => {
     }
   }
 });
+
+test("syntax-2 coverage batch: legal variants are never distractors, suffix-gender items own a gender-dependent drill", () => {
+  const pointOf = (id: string) => {
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, id);
+    return point;
+  };
+  const contractOf = (id: string) =>
+    JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      items: { id: string; strength: string; rule: string; claim: string; drills: { s: string }[] }[];
+    };
+  const choices = (id: string) =>
+    pointOf(id).drills.flatMap((d) =>
+      d.k === "c" ? [{ ...d, ans: d.s.slice(d.b[0], d.b[1]) }] : [],
+    );
+
+  // il arrive que: the indicative is a legal (dated, very formal) variant, so no indicative form may be a distractor.
+  const arrive = choices("impersonnel").filter((d) => /il arrive qu/i.test(d.s) && d.g === "imp-il-arrive");
+  assert.ok(arrive.length > 0, "il arrive que choice drill");
+  for (const d of arrive) {
+    assert.equal(d.ans, "fasse", d.s);
+    assert.deepEqual([...d.o].sort(), ["faire", "faisant", "fasse", "fassent"], d.s);
+  }
+  const imp = contractOf("impersonnel");
+  const indicative = imp.items.find((i) => i.id === "il-arrive-que-ind-recognize");
+  assert.equal(indicative?.strength, "recognize");
+  assert.equal(indicative?.rule, "imp-il-arrive");
+  const kept = pointOf("impersonnel").drills.find((d) => d.s === indicative?.drills[0].s);
+  assert.ok(kept && kept.k === "f", "indicative variant is drilled as a correct sentence");
+  assert.deepEqual(kept.r, []);
+  assert.doesNotMatch(imp.items.find((i) => i.id === "il-arrive-que-subj")!.claim, /须|必须/);
+
+  // L'important, c'est (de) + infinitive: the bare infinitive is heard in speech, so it may not be a distractor.
+  const label = choices("mise-en-relief").filter((d) => d.g === "mr-label-cest" && d.ans === "de garder");
+  assert.equal(label.length, 1);
+  assert.deepEqual([...label[0].o].sort(), ["de garder", "de gardé", "que garder", "à garder"].sort());
+  const labelRule = pointOf("mise-en-relief").rules.find((r) => r.id === "mr-label-cest")!;
+  const labelDrills = pointOf("mise-en-relief").drills.filter((d) => d.g === "mr-label-cest");
+  const labelClaim = contractOf("mise-en-relief").items.find((i) => i.id === "label-cest-de-inf")!.claim;
+  for (const txt of [
+    labelRule.text,
+    ...(labelRule.formula ?? []),
+    ...labelRule.ex.flat(),
+    labelClaim,
+    ...labelDrills.flatMap((d) => [d.y, ...(d.k === "c" ? Object.values(d.e ?? {}) : [])]),
+  ]) {
+    assert.doesNotMatch(txt, /不能省略|不省|须保留/, txt);
+  }
+
+  // A must item that teaches a suffix's gender needs a drill whose answer depends on that gender:
+  // the determiner hides the gender and the four options are the agreement forms of one word.
+  const nom = contractOf("nominalisation");
+  for (const [itemId, rule, s, ans, options] of [
+    ["age-masc", "nom-verb-suffixes", "Notre chauffage est tombé en panne en plein mois de janvier.", "tombé", ["tombé", "tombée", "tombés", "tombées"]],
+    ["aison-at", "nom-verb-suffixes-more", "Depuis qu'elle révise en groupe, ses résultats sont excellents.", "excellents", ["excellent", "excellente", "excellents", "excellentes"]],
+    ["ance-ence-verbal", "nom-verb-suffixes-more", "Les voyageurs ont été interrogés : leur préférence pour les trajets directs est évidente.", "évidente", ["évident", "évidente", "évidents", "évidentes"]],
+    ["ance-ence-adj", "nom-adj-suffixes", "Notre tolérance envers ces comportements est très limitée.", "limitée", ["limité", "limitée", "limités", "limitées"]],
+    ["itude-ie-ise", "nom-adj-suffixes", "Votre franchise est appréciée de tous vos collègues.", "appréciée", ["apprécié", "appréciée", "appréciés", "appréciées"]],
+  ] as const) {
+    const item = nom.items.find((i) => i.id === itemId);
+    assert.ok(item && item.strength === "must" && item.rule === rule, itemId);
+    assert.ok(item.drills.some((d) => d.s === s), `${itemId}: contract cites the gender drill`);
+    const built = choices("nominalisation").filter((d) => d.s === s);
+    assert.equal(built.length, 1, itemId);
+    assert.equal(built[0].g, rule, itemId);
+    assert.equal(built[0].ans, ans, itemId);
+    assert.deepEqual([...built[0].o].sort(), [...options].sort(), itemId);
+    assert.doesNotMatch(s, /\b(le|la|un|une|ce|cet|cette|son|sa|ma|mon|ta|ton)\s+(chauffage|résultats|préférence|tolérance|franchise)\b/i, itemId);
+  }
+});
