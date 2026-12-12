@@ -215,18 +215,18 @@ const LOCKED_WRONG = [
   "cause-consequence r5 *tellement de faim",
   "opposition-concession r5 *quelque soit",
   "but r4 *de manière de",
-  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r5 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
+  // cond-incertain and modaux are tiered points (rules by id): cond-incertain r4 incertain-passive, r6 incertain-il-parait; preposition batch: prepositions, lieu; modaux r12 puis-je-detail, r13 faillir-tenses
   "cond-incertain r4 *serait été",
-  "cond-incertain r5 *Selon X, il paraît que…",
-  "cond-incertain r5 *irait fermer",
+  "cond-incertain r6 *Selon X, il paraît que…",
+  "cond-incertain r6 *irait fermer",
   "prepositions r11 *par le kilo",
   "prepositions pf5 *par le kilo",
   "lieu r3 *dessus le lit",
   "lieu r3 *dedans la boîte",
   "lieu r4 *devant de",
   "lieu r10 *à travers de",
-  "modaux r12 *Peux-je",
-  "modaux r13 *je suis failli",
+  "modaux r4 *je suis failli",
+  "modaux r10 *Peux-je",
   // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r7 sp-passive, r8 sp-same-subject-inf; participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
   "cond-passe r0 *serait été",
   "cond-passe r1 *Si j'aurais su",
@@ -350,11 +350,12 @@ const LOCKED_IPA = [
   // imperatif is a tiered point (rules by id): r6 tu-keep-s-y-en
   "imperatif r6 [z]",
   "imperatif pf2 [mɑ̃ʒzɑ̃]",
-  // conditionnel is a tiered point (rules by id): r7 cond-vs-futur, pf2 cond-vs-futur
-  "conditionnel r7 [e]",
-  "conditionnel r7 [ɛ]",
+  // conditionnel is a tiered point (rules by id): r9 cond-vs-futur, pf2 cond-vs-futur
+  "conditionnel r9 [e]",
+  "conditionnel r9 [ɛ]",
   "conditionnel pf2 [ɛ]",
   "conditionnel pf2 [e]",
+  "gerondif r0 [fəzɑ̃]",
   // syntax-1 batch (tiered point): interrogation r1 int-inv-t-euphonique, r4 int-quel-lequel, r13 int-literary-je-accent, pf1
   "interrogation r2 [l]",
   "interrogation r2 [pʁɑ̃.tɛl]",

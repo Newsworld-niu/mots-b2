@@ -2145,7 +2145,20 @@
       ],
       "from": [
         "F-51"
-      ]
+      ],
+      "cross": {
+        "topic": "trans-avoir-direct-object",
+        "owner": {
+          "point": "passe-compose",
+          "rule": "trans-avoir"
+        },
+        "peers": [
+          {
+            "point": "plus-que-parfait",
+            "rule": "pqp-etre-pronom"
+          }
+        ]
+      }
     },
     {
       "id": "trans-avoir-direct-path",
@@ -3230,7 +3243,20 @@
       ],
       "from": [
         "F-72"
-      ]
+      ],
+      "cross": {
+        "topic": "passe-surcompose",
+        "owner": {
+          "point": "passe-compose",
+          "rule": "passe-surcompose"
+        },
+        "peers": [
+          {
+            "point": "plus-que-parfait",
+            "rule": "pqp-vs-passe-ant"
+          }
+        ]
+      }
     }
   ],
   "candidates": [
