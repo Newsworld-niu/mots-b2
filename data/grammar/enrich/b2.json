@@ -5121,7 +5121,7 @@
             [
               "Cette épreuve est plus difficile que je ne {c:l'}avais {v:cru}.",
               "这场考试比我原先以为的要难。",
-              "中性 l' 指代整句内容而非 épreuve，cru 不变"
+              "l' 作中性代词、指代整句内容时，cru 不变；把 l' 理解为指 cette épreuve 时也可写 crue"
             ],
             [
               "La foule de visiteurs que j'ai vu{a:e} entrer s'est dispersée ; une foule de détails que j'ai not{a:és} comptent.",
@@ -5506,7 +5506,7 @@
         { "match": "Excepté ces deux erreurs, votre rédaction est très solide.", "g": "pp-elliptic-prep" },
         { "match": "Veuillez trouver les factures ci-jointes pour le remboursement.", "g": "pp-elliptic-prep" },
         { "match": "Elle a fait tous les efforts qu'elle a pu pour réussir.", "g": "pp-antecedent-edge-cases" },
-        { "match": "La tâche s'est révélée plus complexe que nous ne l'avions imaginé.", "g": "pp-antecedent-edge-cases" },
+        { "match": "Les négociations se sont révélées plus longues que nous ne l'avions prévu.", "g": "pp-antecedent-edge-cases" },
         { "match": "La foule de spectateurs que nous avons vue sortir remplissait la place.", "g": "pp-antecedent-edge-cases" },
         { "match": "Les démarches que nous avons eu à accomplir ont pris trois semaines.", "g": "pp-antecedent-edge-cases" },
         { "match": "Le peu de confiance qu'elle m'a montrée m'a permis de continuer.", "g": "pp-antecedent-edge-cases" }
@@ -11365,9 +11365,9 @@
               "单数分数 + 单数名词用单数；复数分数用复数"
             ],
             [
-              "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin.",
-              "一半选民一大早就投了票。",
-              "la moitié des + 复数名词：单复数皆可"
+              "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin, et la majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place.",
+              "一半选民一大早就投了票，大多数居民赞成广场改造方案。",
+              "la moitié des / la majorité des + 复数名词：动词单复数皆可"
             ],
             [
               "La plupart des étudiants {v:travaillent} l'été, tandis que le nombre de chômeurs {v:diminue}.",
@@ -11385,14 +11385,14 @@
               "plus d'un 常规配单数；moins de deux 常规配复数"
             ],
             [
-              "La majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place.",
-              "大多数居民赞成广场改造方案。",
-              "la majorité des + 复数名词：动词单复两可"
-            ],
-            [
               "Près de 10 % des logements {v:restent} vacants, alors que 30 % de la population {v:vit} / {v:vivent} en zone rurale.",
               "将近 10% 的住房空置，而 30% 的人口住在农村地区。",
               "百分比随补语：复数补语用复数；单数补语多用单数，复数也见"
+            ],
+            [
+              "D'après le recensement, 1 % des communes {v:compte} / {v:comptent} plus de cent mille habitants.",
+              "根据人口普查，1% 的市镇人口超过十万。",
+              "1 % des + 复数名词：按 1 % 配单数、按复数补语 communes 配复数皆可，读到能认"
             ]
           ]
         },
@@ -13467,10 +13467,11 @@
           "tier": "advanced",
           "group": "高频难点与固定搭配",
           "h": "辨清 des 的两种来源：不定复数 vs de + les",
-          "text": "表面同为 des，来源不同、在否定句和前置形容词前的行为截然不同：来自不定冠词复数的 des（acheter des revues、proposer des mesures）在绝对否定中变 de、在书面语前置形容词前变 de；来自介词 de + 定冠词 les 的 des（parler des Jeux olympiques、se souvenir des noms、se démarquer des autres、s'inspirer des anciennes fermes）则无论否定还是前置形容词前都保留 {p:des}，不改写为 de，也不叠加写成 *de des。",
+          "text": "表面同为 des，来源不同、在否定句和前置形容词前的行为截然不同：来自不定冠词复数的 des（acheter des revues、proposer des mesures）在绝对否定中变 de、在书面语前置形容词前变 de；来自介词 de + 定冠词 les 的 des（parler des Jeux olympiques、se souvenir des noms、se démarquer des autres、s'inspirer des anciennes fermes）则无论否定还是前置形容词前都保留 {p:des}，不改写为 de。介词 de 后面不叠写 *de des，按语义分两种写法：特指时 de + les 缩合成 {p:des}（parler des étudiants étrangers de sa classe，谈论班上那几位外国学生）；泛指、数量不定时 de + 不定复数 des 合并后写 {p:de} / {p:d'}（parler d'étudiants étrangers，谈论一些外国学生）。",
           "formula": [
             "不定复数 des：否定 → {p:de}；前置形容词（书面）→ {p:de}",
-            "缩合 {p:des}（= de + les）：否定与前置形容词前均保留 {p:des}（不写 *de des）"
+            "缩合 {p:des}（= de + les）：否定与前置形容词前均保留 {p:des}（不写 *de des）",
+            "介词 de 之后：特指 de + les → {p:des}；泛指 de + 不定复数 des → {p:de} / {p:d'}"
           ],
           "ex": [
             [
@@ -13482,6 +13483,11 @@
               "L'architecte s'inspire {p:des} anciennes fermes et se démarque {p:des} autres.",
               "建筑师借鉴老农舍，并与其余方案拉开差距。",
               "s'inspirer de / se démarquer de + les → 前置形容词前仍保留 des"
+            ],
+            [
+              "Le professeur parle {p:des} étudiants étrangers de sa classe, alors que le journal parle {p:d'}étudiants étrangers en difficulté.",
+              "老师谈的是他班上那几位外国学生，而报纸谈的是一些陷入困境的外国学生。",
+              "特指 de + les → des；泛指 de + 不定复数 des → d'"
             ]
           ]
         },
@@ -13868,8 +13874,8 @@
         },
         {
           "wrong": "Le professeur parle de des étudiants étrangers.",
-          "right": "Le professeur parle {p:des} étudiants étrangers.",
-          "why": "parler de + les étudiants 缩合成 des，不能叠写成 *de des。",
+          "right": "Le professeur parle {p:des} étudiants étrangers. / Le professeur parle {p:d'}étudiants étrangers.",
+          "why": "介词 de 后面不能再叠一个 des（*de des），按语义改：特指「那些外国学生」时 de + les 缩合成 des；泛指「一些外国学生」时 de + 不定复数 des 合并后写 de，元音前省音成 d'。",
           "tag": "art-des-two-origins"
         },
         {
@@ -14052,7 +14058,7 @@
         { "match": "Depuis son séjour à Québec, il parle couramment le français.", "g": "art-titles-names", "tier": "detail" },
         { "match": "Dans cette épreuve, le jeune médecin a montré un courage exceptionnel.", "g": "art-partitive-modified" },
         { "match": "À la boulangerie du coin, j'achète du pain frais tous les matins.", "g": "art-partitive-modified" },
-        { "match": "Elle regarde le public avec ses grands yeux curieux.", "g": "art-body-possessive-adj" },
+        { "match": "En entendant son nom, la fillette a levé ses grands yeux étonnés vers la maîtresse.", "g": "art-body-possessive-adj" },
         { "match": "Ses mains tremblaient légèrement avant le discours.", "g": "art-body-possessive-adj" },
         { "match": "Ce petit garçon a les yeux bleus comme sa mère.", "g": "art-body-possessive-adj" },
         { "match": "J'ai trop travaillé devant l'écran : la tête me tourne.", "g": "art-body-possessive-adj" },

@@ -1082,10 +1082,10 @@
       "kind": "error",
       "strength": "must",
       "rule": "art-des-two-origins",
-      "claim": "在自带介词 de 的动词后叠写 de des（parle de des étudiants）是错误的，须直接写 des。",
-      "cue": "parler de + les étudiants 缩合成 des，不能叠写成",
+      "claim": "在自带介词 de 的动词后叠写 de des（parle de des étudiants）是错误的，按语义改：特指时 de + les 缩合为 des，泛指、数量不定时 de + 不定复数 des 合并后写 de / d'。",
+      "cue": "介词 de 后面不叠写 *de des，按语义分两种写法",
       "examples": [
-        "L'architecte s'inspire {p:des} anciennes fermes et se démarque {p:des} autres."
+        "Le professeur parle {p:des} étudiants étrangers de sa classe, alors que le journal parle {p:d'}étudiants étrangers en difficulté."
       ],
       "wrong": [
         "Le professeur parle de des étudiants étrangers.",
@@ -1465,7 +1465,7 @@
         "Elle lève {a:ses} grands yeux curieux vers la scène."
       ],
       "drills": [
-        { "s": "Elle regarde le public avec ses grands yeux curieux." }
+        { "s": "En entendant son nom, la fillette a levé ses grands yeux étonnés vers la maîtresse." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位带形容词修饰改主有词", "status": "unchecked" },

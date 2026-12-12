@@ -324,7 +324,7 @@
         "Elle achète une jupe et un pull noir{a:s}."
       ],
       "drills": [
-        { "s": "Pour le printemps, elle a acheté une jupe et un pull verts." }
+        { "s": "Pour le printemps, elle a acheté un pull et une jupe verts." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列名词与形容词的就近语序偏好", "status": "unchecked" },

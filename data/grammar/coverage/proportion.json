@@ -490,7 +490,7 @@
       "claim": "la moitié、une minorité、une partie、un tiers + des + 复数名词作主语时，动词单复数皆可；百分比不在此列。",
       "cue": "une partie、un tiers + des + 复数名词单复数皆可",
       "examples": [
-        "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin."
+        "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin, et la majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place."
       ],
       "drills": [
         { "s": "D'après ce sondage, la moitié des personnes interrogées souhaitent réduire leur temps de travail." }
@@ -549,7 +549,7 @@
       "claim": "1 % des + 复数名词作主语时，动词按 1 % 用单数或按复数补语用复数皆可，读到能认即可。",
       "cue": "1 % des + 复数名词同样单复数皆可",
       "examples": [
-        "Près de 10 % des logements {v:restent} vacants, alors que 30 % de la population {v:vit} / {v:vivent} en zone rurale."
+        "D'après le recensement, 1 % des communes {v:compte} / {v:comptent} plus de cent mille habitants."
       ],
       "drills": [
         { "s": "D'après cette étude, 1 % des spécialistes estime que ce traitement est inefficace." }
@@ -647,7 +647,7 @@
       "claim": "la majorité des + 复数名词作主语时，动词单复数两可。",
       "cue": "la moitié / la majorité + des + 复数",
       "examples": [
-        "La majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place."
+        "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin, et la majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place."
       ],
       "drills": [
         { "s": "Lors du dernier scrutin, la majorité des électeurs inscrits ont voté dès la matinée." }

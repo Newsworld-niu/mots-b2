@@ -204,9 +204,11 @@
       "claim": "带定冠词的主有代词与复合关系代词遇 à 同样缩合（au sien、auquel、auxquels），读到能认即可。",
       "cue": "带定冠词的主有代词与复合关系代词同样缩合",
       "examples": [
+        "Nous avons retrouvé le chien grâce {p:aux} voisins, et Paul a pensé {p:au} sien.",
         "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt."
       ],
       "drills": [
+        { "s": "Je tiens beaucoup à mon vieux vélo, et ma sœur tient autant au sien." },
         { "s": "Voici le dossier auquel le directeur a fait allusion." }
       ],
       "refs": [

@@ -1656,6 +1656,7 @@
         { "match": "Il va au hôpital pour sa visite.", "g": "a-contract" },
         { "match": "Grâce aux efforts de l'équipe, le projet a réussi.", "g": "a-contract" },
         { "match": "Voici le dossier auquel le directeur a fait allusion.", "g": "a-contract", "tier": "detail" },
+        { "match": "Je tiens beaucoup à mon vieux vélo, et ma sœur tient autant au sien.", "g": "a-contract", "tier": "detail" },
         { "match": "Le maire souhaite une bonne année à tous les habitants.", "g": "a-contract" },
         { "match": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin.", "g": "a-contract" },
         { "match": "Dans « Le serveur répond aux clients », « aux » se prononce /o/.", "g": "a-contract" },
@@ -2504,7 +2505,7 @@
         { "match": "Ma voisine est très content de son voyage.", "g": "adj-regular" },
         { "match": "Julien est vraiment une personne très gentille.", "g": "adj-regular" },
         { "match": "Pour la cérémonie, la jupe et le pull sont tous les deux noirs.", "g": "adj-mixed-gender" },
-        { "match": "Pour le printemps, elle a acheté une jupe et un pull verts.", "g": "adj-mixed-gender" },
+        { "match": "Pour le printemps, elle a acheté un pull et une jupe verts.", "g": "adj-mixed-gender" },
         { "match": "La musique reste une force créatrice pour ces jeunes artistes.", "g": "adj-suffix-families" },
         { "match": "C'est une femme très heureux dans son métier.", "g": "adj-suffix-families" },
         { "match": "Sa première tentative a été complètement nulle.", "g": "adj-suffix-families" },
@@ -5926,9 +5927,9 @@
               "前置形容词用 de；后置形容词保留 des"
             ],
             [
-              "À l'oral, on entend aussi {a:des} jolies fleurs au marché.",
-              "口语里也常听到 des jolies fleurs 这样的说法。",
-              "口语里 des + 前置形容词常见，读到能认"
+              "Au marché, j'ai entendu une cliente dire : « J'ai acheté {a:des} jolies fleurs. »",
+              "在市场上，我听到一位女顾客说：「我买了些漂亮的花。」",
+              "顾客的原话是日常口语：des + 前置形容词常见，读到能认"
             ],
             [
               "Il achète {a:des} petits pois et salue {a:des} jeunes gens dans la rue.",

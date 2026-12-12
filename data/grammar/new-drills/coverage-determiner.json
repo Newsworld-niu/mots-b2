@@ -608,23 +608,23 @@
         "g": "pp-antecedent-edge-cases"
       },
       {
-        "s": "La tâche s'est révélée plus complexe que nous ne l'avions [imaginé].",
+        "s": "Les négociations se sont révélées plus longues que nous ne l'avions [prévu].",
         "x": [
           [
-            "imaginée",
-            "这里的 l' 是中性代词，指代整句话的意思而非 la tâche，分词不变"
+            "prévues",
+            "宾语代词是单数 l'，不是复指 les négociations 的 les；l' 作中性代词指整句内容，过去分词不随 négociations 配阴性复数"
           ],
           [
-            "imaginées",
-            "中性 l' 不指代复数名词，过去分词保持阳性单数不变"
+            "prévue",
+            "句中没有阴性单数名词可供 l' 指代；l' 作中性代词指整句内容，过去分词不加 -e"
           ],
           [
-            "imaginés",
-            "中性 l' 指整句内容，过去分词不随名词配合"
+            "prévus",
+            "中性 l' 指整句内容，句中也没有阳性复数先行词，过去分词不加 -s"
           ]
         ],
-        "z": "这项任务比我们原先设想的更加复杂。",
-        "y": "中性代词 l' 指代整句命题内容而非阴性名词 la tâche，过去分词保持不变，写 imaginé。",
+        "z": "谈判比我们原先预计的更加漫长。",
+        "y": "主语 les négociations 是复数，宾语代词却是单数 l'，可见 l' 是中性代词，指代整句内容（= 我们原先预计它们会有多长），过去分词不变，写 prévu。",
         "g": "pp-antecedent-edge-cases"
       },
       {
@@ -1384,6 +1384,26 @@
         ],
         "z": "这就是主任提到的那份文件。",
         "y": "复合关系代词中的定冠词 le 与介词 à 缩合为 auquel，指代阳性单数 dossier。",
+        "g": "a-contract"
+      },
+      {
+        "s": "Je tiens beaucoup à mon vieux vélo, et ma sœur tient autant [au sien].",
+        "x": [
+          [
+            "à le sien",
+            "主有代词 le sien 里的定冠词 le 遇介词 à 同样要缩合，写 au sien"
+          ],
+          [
+            "à sien",
+            "主有代词自带定冠词（le sien），冠词不能省；à + le sien 缩合为 au sien"
+          ],
+          [
+            "à la sienne",
+            "所指的 vélo 是阳性单数名词（un vélo），主有代词用 le sien，不能用阴性 la sienne"
+          ]
+        ],
+        "z": "我很珍惜我那辆旧自行车，我姐姐也同样珍惜她的那辆。",
+        "y": "tenir à + le sien：主有代词里的定冠词 le 与介词 à 缩合为 au sien，指代阳性单数的 vélo。",
         "g": "a-contract"
       },
       {
@@ -2197,12 +2217,13 @@
       },
       {
         "k": "f",
-        "s": "Le professeur parle {de des} étudiants étrangers.",
+        "s": "Le professeur parle {de des étudiants} étrangers.",
         "r": [
-          "des"
+          "des étudiants",
+          "d'étudiants"
         ],
         "z": "老师在谈论外国留学生。",
-        "y": "parler de + les étudiants 缩合为 des，不能叠写成 de des。",
+        "y": "介词 de 后不能叠写 de des，按语义有两种改法：特指「那些外国学生」时 de + les 缩合为 des étudiants；泛指「一些外国学生」时 de + 不定复数 des 合并后写 de，元音前省音成 d'étudiants。两种改法都对。",
         "g": "art-des-two-origins"
       },
       {
@@ -2452,23 +2473,12 @@
         "g": "art-partitive-modified"
       },
       {
-        "s": "Elle regarde le public avec [ses] grands yeux curieux.",
-        "x": [
-          [
-            "son",
-            "yeux 为复数名词，主有形容词须用复数 ses，不能用单数 son"
-          ],
-          [
-            "sa",
-            "yeux 为阳性复数名词，不能用阴性单数主有词 sa"
-          ],
-          [
-            "leur",
-            "主语是单数 elle 且 yeux 为复数，不能用表示复数拥有者的单数主有词 leur"
-          ]
-        ],
-        "z": "她用那双好奇的大眼睛看着观众。",
-        "y": "身体部位带描绘性形容词修饰时，改用主有形容词 ses grands yeux curieux 更自然。",
+        "k": "f",
+        "s": "En entendant son nom, la fillette a levé {ses} grands yeux étonnés vers la maîtresse.",
+        "h": "身体部位：lever les yeux 用定冠词，这里的 ses 对吗？有错就改正（也可能没有错）",
+        "r": [],
+        "z": "听到自己的名字，小女孩抬起那双惊讶的大眼睛望向老师。",
+        "y": "不带修饰语时说 lever les yeux，用定冠词；这里 yeux 带描绘性形容词 grands、étonnés，改用主有形容词 ses 更自然，原句正确。",
         "g": "art-body-possessive-adj"
       },
       {
@@ -3484,24 +3494,12 @@
         "g": "adj-mixed-gender"
       },
       {
-        "s": "Pour le printemps, elle a acheté [une jupe et un pull verts].",
-        "h": "两件都是绿色的",
-        "x": [
-          [
-            "une jupe et un pull vertes",
-            "并列名词中含阳性名词 un pull，后置形容词须用阳性复数 verts，不能用阴性复数 vertes"
-          ],
-          [
-            "un pull et une jupe vertes",
-            "即使阴性名词 une jupe 靠近形容词，并列名词中含阳性名词 un pull 仍须用阳性复数 verts，不能就近写成 vertes"
-          ],
-          [
-            "une jupe et un pull verte",
-            "修饰两个并列名词须用复数，且含阳性名词 un pull，不能用阴性单数 verte"
-          ]
-        ],
-        "z": "为了春天，她买了一条绿裙子和一件绿毛衣。",
-        "y": "阴阳并列名词共带后置形容词须用阳性复数 verts；书面语推荐把阳性名词 un pull 放在靠近形容词的位置（une jupe et un pull verts），听感更自然，un pull et une jupe verts 在语法上也成立。",
+        "k": "f",
+        "s": "Pour le printemps, elle a acheté {un pull et une jupe verts}.",
+        "h": "阴性名词 jupe 紧挨着阳性复数 verts：划线部分对吗？有错就改正（也可能没有错）",
+        "r": [],
+        "z": "为了春天，她买了一件绿毛衣和一条绿裙子。",
+        "y": "阴阳并列名词共带后置形容词时用阳性复数 verts，阴性名词 une jupe 紧挨着 verts 在语法上也成立，原句正确；书面语推荐把阳性名词放在靠近形容词的位置，写成 une jupe et un pull verts，听感更自然。",
         "g": "adj-mixed-gender"
       },
       {
@@ -5103,23 +5101,12 @@
         "g": "adj-before-des-to-de"
       },
       {
-        "s": "Le rapport annuel signale une [forte hausse] des températures cet été.",
-        "x": [
-          [
-            "fort hausse",
-            "hausse 为阴性单数名词，形容词须配阴性 forte"
-          ],
-          [
-            "fortes hausse",
-            "不定冠词 une 为单数，forte 不加复数 -s"
-          ],
-          [
-            "forte hausses",
-            "不定冠词 une 为单数，名词 hausse 不加复数 -s"
-          ]
-        ],
+        "k": "f",
+        "s": "Le rapport annuel signale une {forte hausse} des températures cet été.",
+        "h": "报告语体：划线处把形容词放在名词前，对吗？有错就改正（也可能没有错）",
+        "r": [],
         "z": "年度报告指出今年夏天气温大幅上升。",
-        "y": "报告与新闻语体中 une forte hausse、de graves conséquences 等评价词常前置。",
+        "y": "报告与新闻语体中，forte、grave 这类评价词常放在名词前（une forte hausse、de graves conséquences），读起来更自然，原句正确；后置的 une hausse forte 在语法上也成立。",
         "g": "adj-subjective-front"
       },
       {
