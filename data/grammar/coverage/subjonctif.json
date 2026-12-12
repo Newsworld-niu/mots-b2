@@ -95,13 +95,15 @@
       "examples": [
         "Il faut que tu {v:sois} prudent sur cette route verglacée.",
         "Il faut que tout {v:soit} prêt et que vous {v:soyez} là avant huit heures.",
-        "{v:Sois} prudent sur la route, et {v:soyons} à l'heure demain matin !"
+        "{v:Sois} prudent sur la route ; {v:soyez} patients avec lui, et {v:soyons} tous à l'heure demain matin !",
+        "Je doute qu'ils {v:aient} le temps de passer ce soir et qu'ils {v:soient} à l'heure demain."
       ],
       "drills": [
         { "s": "Bien que ces deux studios soient un peu sombres, leur emplacement est idéal." },
         { "s": "Il faut que tout soit prêt avant l'arrivée des invités." },
         { "s": "Nos amis seraient déçus que nous ne soyons pas présents à leur mariage." },
-        { "s": "« Soyez prudents en rentrant, la chaussée est glissante ! »" }
+        { "s": "« Soyez prudents en rentrant, la chaussée est glissante ! »" },
+        { "s": "Ta mère veut que tu sois poli avec tout le monde." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "être 虚拟式现在时", "status": "unchecked" }
@@ -119,14 +121,16 @@
         "Je suis heureux que vous {v:ayez} enfin votre propre bureau.",
         "Je suis ravi que tu {v:aies} un nouveau poste et que nous {v:ayons} enfin l'occasion de fêter ça.",
         "Il est dommage qu'elle n'{v:ait} pas encore de réponse.",
-        "Je doute qu'ils {v:aient} le temps de passer ce soir."
+        "Je doute qu'ils {v:aient} le temps de passer ce soir et qu'ils {v:soient} à l'heure demain.",
+        "Il faut que j'{v:aie} plus de patience."
       ],
       "drills": [
         { "s": "Il est possible que j'aie un peu de retard ce soir à cause des travaux sur la ligne." },
         { "s": "Je suis ravi que tu aies enfin un peu de temps libre." },
         { "s": "Il est regrettable que cette bibliothèque n'aie pas assez de prises électriques." },
         { "s": "Il est important que nous ayons tous les documents avant lundi." },
-        { "s": "Mais Elvire a obtenu qu'ils aient la garde partagée (Léa vit à moitié chez son père, à moitié chez sa mère)." }
+        { "s": "Mais Elvire a obtenu qu'ils aient la garde partagée (Léa vit à moitié chez son père, à moitié chez sa mère)." },
+        { "s": "Je suis heureux que vous ayez enfin votre propre atelier." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "avoir 虚拟式现在时", "status": "unchecked" }
@@ -188,8 +192,12 @@
       "rule": "subj-etre-avoir",
       "claim": "être 的命令式 sois / soyons / soyez 与虚拟式同形，读到能认。",
       "cue": "sois / soyons / soyez 与命令式同形，读到能认",
-      "examples": ["{v:Sois} prudent sur la route, et {v:soyons} à l'heure demain matin !"],
-      "drills": [{ "s": "« Soyez prudents en rentrant, la chaussée est glissante ! »" }],
+      "examples": ["{v:Sois} prudent sur la route ; {v:soyez} patients avec lui, et {v:soyons} tous à l'heure demain matin !"],
+      "drills": [
+        { "s": "« Soyez prudents en rentrant, la chaussée est glissante ! »" },
+        { "s": "« Sois gentil avec ta petite sœur ! »" },
+        { "s": "« Soyons prudents : la route est verglacée. »" }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 命令式与虚拟式同形", "status": "unchecked" }
       ],
@@ -204,7 +212,8 @@
       "cue": "单词干组全人称不变——faire（fass-）、pouvoir（puiss-）",
       "examples": [
         "Je veux que tu {v:fasses} attention en traversant.",
-        "Je doute qu'il {v:sache} exactement où se trouve la clé."
+        "Je doute qu'il {v:sache} exactement où se trouve la clé.",
+        "Il faut que je {v:puisse} te joindre et que tu {v:veuilles} bien répondre ; je préfère qu'ils {v:aillent} droit au but."
       ],
       "drills": [
         { "s": "Avant la signature du bail, j'aimerais que vous fassiez relire le contrat par un juriste." },
@@ -225,12 +234,15 @@
       "cue": "nous / vous 退回规则词干——aller（aill- / all-）",
       "examples": [
         "Il faut que nous {v:allions} à la préfecture dès demain matin.",
-        "Nous sommes heureux que vous {v:vouliez} participer au projet."
+        "Nous sommes heureux que vous {v:vouliez} participer au projet.",
+        "Il vaut mieux que je {c:m'}en {v:aille} avant la nuit.",
+        "Il faut que je {v:puisse} te joindre et que tu {v:veuilles} bien répondre ; je préfère qu'ils {v:aillent} droit au but."
       ],
       "drills": [
         { "s": "Il vaut mieux qu'elles aillent directement à l'accueil retirer leur badge." },
         { "s": "Je suis surpris qu'elle veuille changer de métier après dix ans." },
-        { "s": "Toute l'équipe est ravie que vous veuillez participer au festival cette année." }
+        { "s": "Toute l'équipe est ravie que vous veuillez participer au festival cette année." },
+        { "s": "Ma sœur aimerait bien que nous allions lui rendre visite cet été." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "aller、vouloir 虚拟式双词干", "status": "unchecked" }
@@ -315,7 +327,8 @@
       "cue": "必要如 il faut que、il est nécessaire",
       "examples": [
         "Il est indispensable {k:que} vous {v:puissiez} joindre le responsable.",
-        "Il est nécessaire {k:que} tu {v:partes} tôt ; il vaut mieux {k:que} tu {v:prennes} le train, et j'aimerais {k:que} tu m'{v:écrives} en arrivant."
+        "Il est nécessaire {k:que} tu {v:partes} tôt ; il vaut mieux {k:que} tu {v:prennes} le train, et j'aimerais {k:que} tu m'{v:écrives} en arrivant.",
+        "{k:Il faut que} tu {v:prennes} le train de huit heures : il est important {k:que} tu {v:sois} à l'heure."
       ],
       "drills": [
         { "s": "Il faut que nous fassions attention." },
@@ -371,7 +384,7 @@
       "claim": "dire / écrire que 表示命令或吩咐而非转述事实时接虚拟式，读到能认。",
       "cue": "dire / écrire que 表示命令而非转述时接虚拟式，读到能认",
       "examples": [
-        "Le directeur a dit aux employés {k:qu'}ils {v:fassent} preuve de discrétion."
+        "Le directeur a dit aux employés {k:qu'}ils {v:fassent} preuve de discrétion, et il leur a écrit {k:qu'}ils {v:gardent} le dossier pour eux."
       ],
       "drills": [
         { "s": "Le directeur a dit aux employés qu'ils fassent preuve de discrétion." },
@@ -389,7 +402,7 @@
       "rule": "subj-triggers-verbs",
       "claim": "il faut 引导虚拟式从句时不可省略连词 que（不能写 Il faut tu sois…）。",
       "cue": "法语从句不能省略 que，须写全 Il faut que tu sois",
-      "examples": ["{k:Il faut que} tu {v:prennes} le train de huit heures."],
+      "examples": ["{k:Il faut que} tu {v:prennes} le train de huit heures : il est important {k:que} tu {v:sois} à l'heure."],
       "wrong": ["Il faut tu sois à l'heure demain."],
       "drills": [{ "s": "Il faut tu sois à l'heure demain." }],
       "refs": [
@@ -433,7 +446,8 @@
       "drills": [
         { "s": "Les organisateurs ont peur que le vent violent rende la traversée dangereuse." },
         { "s": "Je crains qu'il ne soit trop tard pour réserver." },
-        { "s": "Je trouve regrettable qu'on ne puisse pas visiter l'atelier le dimanche." }
+        { "s": "Je trouve regrettable qu'on ne puisse pas visiter l'atelier le dimanche." },
+        { "s": "Nous regrettons que vous ne puissiez pas assister à la cérémonie." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "担忧与遗憾动词后的虚拟式", "status": "unchecked" }
@@ -533,12 +547,13 @@
       "claim": "意愿动词主从句同主语时直接用 vouloir / souhaiter / préférer + 不定式。",
       "cue": "vouloir / souhaiter / préférer + 不定式",
       "examples": [
-        "Je veux {v:partir} tôt, mais il faut {v:vérifier} les horaires d'abord.",
-        "Je préfère {v:rester} ici, et je regrette {p:de} ne pas {v:pouvoir} vous accompagner."
+        "Je veux {v:partir} tôt et je souhaite {v:arriver} avant la nuit, mais il faut {v:vérifier} les horaires d'abord.",
+        "Je préfère {v:rester} ici : je suis content {p:d'}{v:avoir} du temps libre, mais je regrette {p:de} ne pas {v:pouvoir} vous accompagner."
       ],
       "drills": [
         { "s": "Depuis la fin de mon stage, je souhaite que j'ouvre ma propre librairie." },
-        { "s": "Je préfère que je reste à la maison ce soir." }
+        { "s": "Je préfère que je reste à la maison ce soir." },
+        { "s": "Je veux que je parte tôt." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同主语补语改用不定式", "status": "unchecked" }
@@ -560,7 +575,7 @@
       "rule": "subj-same-subject",
       "claim": "同主语时不能用 que 从句重复同一主语（不能写 Je veux que je parte tôt）。",
       "cue": "主语都是 je 时不用 que 从句，直接接不定式 partir",
-      "examples": ["Je veux {v:partir} tôt, mais il faut {v:vérifier} les horaires d'abord."],
+      "examples": ["Je veux {v:partir} tôt et je souhaite {v:arriver} avant la nuit, mais il faut {v:vérifier} les horaires d'abord."],
       "wrong": ["Je veux que je parte tôt."],
       "drills": [{ "s": "Je veux que je parte tôt." }],
       "refs": [
@@ -577,7 +592,7 @@
       "cue": "peur de / regretter de + 不定式",
       "examples": [
         "J'ai peur {p:de} {v:rater} le dernier train ce soir.",
-        "Je préfère {v:rester} ici, et je regrette {p:de} ne pas {v:pouvoir} vous accompagner."
+        "Je préfère {v:rester} ici : je suis content {p:d'}{v:avoir} du temps libre, mais je regrette {p:de} ne pas {v:pouvoir} vous accompagner."
       ],
       "drills": [
         { "s": "J'ai très peur de rater le dernier métro ce soir." },
@@ -597,7 +612,7 @@
       "claim": "目的、先时与排除同主语时改用 pour / afin de、avant de、sans + 不定式。",
       "cue": "pour / afin de / avant de / sans + 不定式",
       "examples": [
-        "Éteignez les lumières {p:avant de} {v:quitter} la salle.",
+        "Éteignez les lumières {p:avant de} {v:quitter} la salle {p:pour} {v:économiser} l'énergie, {p:sans} {v:oublier} le couloir.",
         "Le médecin lui a dit {p:de} {v:se reposer} {p:afin de} {v:guérir} plus vite."
       ],
       "drills": [
@@ -638,7 +653,7 @@
       "rule": "subj-same-subject",
       "claim": "泛指需要用 il faut + 不定式，指明由谁来做才用 il faut que + 虚拟式。",
       "cue": "il faut + 不定式（泛指）vs il faut que（指明谁）",
-      "examples": ["Je veux {v:partir} tôt, mais il faut {v:vérifier} les horaires d'abord."],
+      "examples": ["Je veux {v:partir} tôt et je souhaite {v:arriver} avant la nuit, mais il faut {v:vérifier} les horaires d'abord."],
       "drills": [{ "s": "Pour réussir cet examen, il faut travailler régulièrement." }],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il faut + 不定式与 il faut que 对比", "status": "unchecked" }
@@ -675,14 +690,16 @@
       "examples": [
         "Le directeur souhaite que nous {v:prenions} une décision avant vendredi.",
         "Il vaut mieux qu'elle {v:boive} beaucoup d'eau pendant la randonnée.",
-        "Il est possible que vous ne me {v:croyiez} pas, mais je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire.",
-        "Il faut qu'elle {v:reçoive} ce courrier, qu'elle {v:voie} le directeur et qu'elle {v:appelle} le client avant midi."
+        "Bien que nous {v:croyions} en lui et que nous le {v:voyions} chaque jour, je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire.",
+        "Il faut qu'elle {v:reçoive} ce courrier, qu'elle {v:voie} le directeur et qu'elle {v:appelle} le client avant midi.",
+        "Ma tante serait ravie que nous {v:venions} dîner chez elle samedi."
       ],
       "drills": [
         { "s": "Il est essentiel qu'elle boive beaucoup d'eau pendant la randonnée." },
         { "s": "Ma tante serait ravie que nous venions dîner chez elle samedi." },
         { "s": "Il est dommage qu'elle doive déjà rentrer." },
-        { "s": "Il faut que tu reçoives ce colis avant vendredi." }
+        { "s": "Il faut que tu reçoives ce colis avant vendredi." },
+        { "s": "Le directeur souhaite que nous prenions une décision avant vendredi." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "双词干动词虚拟式", "status": "unchecked" }
@@ -730,13 +747,15 @@
         "Il faut qu'il {v:croie} à ce projet et que tu {v:achètes} le matériel.",
         "Le guide ne veut pas que le feu {v:meure} pendant la nuit ni que nous {v:mourions} de froid.",
         "Il faut qu'elle {v:reçoive} ce courrier, qu'elle {v:voie} le directeur et qu'elle {v:appelle} le client avant midi.",
-        "Il est possible que vous ne me {v:croyiez} pas, mais je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire."
+        "Bien que nous {v:croyions} en lui et que nous le {v:voyions} chaque jour, je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire."
       ],
       "drills": [
         { "s": "Il est préférable que nous voyions ce problème ensemble dès demain." },
         { "s": "Le guide ne veut pas que nous mourions de froid pendant cette nuit en montagne." },
         { "s": "Il faut qu'elle voie un médecin dès aujourd'hui." },
-        { "s": "Bien que nous croyions à ce projet, les banques hésitent." }
+        { "s": "Bien que nous croyions à ce projet, les banques hésitent." },
+        { "s": "Je doute qu'il croie vraiment à cette explication." },
+        { "s": "Arrose bien ces plantes pour qu'aucune ne meure pendant l'été." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "voir、croire、mourir 虚拟式", "status": "unchecked" }
@@ -753,7 +772,7 @@
       "examples": [
         "Il faut qu'il {v:croie} à ce projet et que tu {v:achètes} le matériel.",
         "Il faut qu'elle {v:reçoive} ce courrier, qu'elle {v:voie} le directeur et qu'elle {v:appelle} le client avant midi.",
-        "Il est possible que vous ne me {v:croyiez} pas, mais je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire."
+        "Bien que nous {v:croyions} en lui et que nous le {v:voyions} chaque jour, je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire."
       ],
       "drills": [
         { "s": "Il faut que tu achètes les billets avant ce soir si tu veux une place assise." },
@@ -778,7 +797,8 @@
       ],
       "drills": [
         { "s": "Je doute qu'il croie vraiment à cette explication." },
-        { "s": "Il faut qu'elle voie un médecin dès aujourd'hui." }
+        { "s": "Il faut qu'elle voie un médecin dès aujourd'hui." },
+        { "s": "Bien qu'il voie mal de loin, il refuse de porter des lunettes." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "voit / voie、croit / croie 拼写辨析", "status": "unchecked" }
@@ -794,7 +814,8 @@
       "cue": "-ier 动词（étudier、oublier、vérifier）",
       "examples": [
         "Il est indispensable que vous vérifi{v:iez} votre passeport avant le départ.",
-        "Il faut que nous étud{v:iions} ce dossier et que nous r{v:iions} un peu."
+        "Il faut que nous étud{v:iions} ce dossier et que nous r{v:iions} un peu.",
+        "Je crains que vous n'oubli{v:iez} le rendez-vous de demain."
       ],
       "drills": [
         { "s": "Il est indispensable que vous vérifiiez votre passeport avant le départ." },
@@ -830,11 +851,13 @@
       "cue": "-yer、voir、croire 词干以 y 收尾，写成 yi",
       "examples": [
         "Je doute que vous voy{v:iez} le sommet aujourd'hui avec ce brouillard.",
-        "Le propriétaire veut que nous pay{v:ions} le loyer et que vous nous envoy{v:iez} le reçu."
+        "Le propriétaire veut que nous pay{v:ions} le loyer et que vous nous envoy{v:iez} le reçu.",
+        "Il faut que vous me {v:croyiez} : je doute que nous {v:voyions} le sommet avant midi."
       ],
       "drills": [
         { "s": "Je doute que vous voyiez les sommets aujourd'hui avec tout ce brouillard." },
-        { "s": "Le propriétaire exige que nous payions le loyer le premier du mois." }
+        { "s": "Le propriétaire exige que nous payions le loyer le premier du mois." },
+        { "s": "Je crains que vous ne me croyiez pas sur parole." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-yer / voir / croire 虚拟式 yi 拼写", "status": "unchecked" }
@@ -854,7 +877,8 @@
       ],
       "drills": [
         { "s": "Il faut que nous riions un peu pour détendre l'atmosphère." },
-        { "s": "Il faut que je paye le loyer avant la fin de la semaine." }
+        { "s": "Il faut que je paye le loyer avant la fin de la semaine." },
+        { "s": "Il faut que je paie ma cotisation avant la fin du mois." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "payer 双拼与 rire 双 i", "status": "unchecked" }
@@ -943,7 +967,10 @@
       "rule": "subj-triggers-doubt",
       "claim": "il est possible que / il se peut que 接虚拟式。",
       "cue": "il est possible que、il se peut que + 虚拟式",
-      "examples": ["{k:Il se peut qu'}il {v:pleuve}, mais {k:il est probable que} le soleil {v:reviendra}."],
+      "examples": [
+        "{k:Il se peut qu'}il {v:pleuve}, mais {k:il est probable que} le soleil {v:reviendra}.",
+        "{k:Il est possible que} nous {v:devions} changer d'itinéraire."
+      ],
       "drills": [
         { "s": "Il se peut que le train ait quinze minutes de retard à cause du vent." },
         { "s": "Il est possible que nous devions modifier notre itinéraire demain." }
@@ -1045,7 +1072,7 @@
       "claim": "目的连词 pour que / afin que 后接虚拟式。",
       "cue": "目的 pour que / afin que",
       "examples": [
-        "Je parle lentement {k:pour que} tu {v:comprennes} chaque détail.",
+        "Je parle lentement {k:pour que} tu {v:comprennes} chaque détail, {k:à condition que} tu {v:fasses} l'effort d'écouter.",
         "{k:Dès qu'}il {v:fait} beau, elle ouvre tout {k:afin que} l'air {v:circule}, {k:même s'}il {v:fait} encore frais."
       ],
       "drills": [
@@ -1065,7 +1092,7 @@
       "rule": "subj-conjs",
       "claim": "时间连词 avant que、jusqu'à ce que 后接虚拟式。",
       "cue": "时间 avant que、jusqu'à ce que",
-      "examples": ["Range le linge {k:avant qu'}il {v:pleuve}."],
+      "examples": ["Range le linge {k:avant qu'}il {v:pleuve} et reste à l'abri {k:jusqu'à ce que} l'orage {v:soit} passé."],
       "drills": [
         { "s": "Range les coussins du balcon avant qu'il pleuve." },
         { "s": "Reste ici jusqu'à ce que la pluie cesse complètement." }
@@ -1082,10 +1109,14 @@
       "rule": "subj-conjs",
       "claim": "条件连词 à condition que 与排除连词 sans que 后接虚拟式。",
       "cue": "条件 / 排除 à condition que、sans que",
-      "examples": ["Il reste ici {k:sans qu'}on lui {v:dise} rien, {k:quoi que} tu décides."],
+      "examples": [
+        "Il reste ici {k:sans qu'}on lui {v:dise} rien, {k:quoi que} tu décides.",
+        "Je parle lentement {k:pour que} tu {v:comprennes} chaque détail, {k:à condition que} tu {v:fasses} l'effort d'écouter."
+      ],
       "drills": [
         { "s": "Je veux bien te prêter mon appareil photo à condition que tu en prennes grand soin." },
-        { "s": "Nous acceptons de repousser la livraison à condition que le fournisseur fasse un geste commercial." }
+        { "s": "Nous acceptons de repousser la livraison à condition que le fournisseur fasse un geste commercial." },
+        { "s": "Elle travaille dans le salon sans que le bruit la dérange." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à condition que 与 sans que 的虚拟式", "status": "unchecked" }
@@ -1122,7 +1153,8 @@
         { "s": "Nous maintenons la sortie scolaire bien que le ciel soit très couvert." },
         { "s": "Nous restons à l'intérieur parce qu'il pleut très fort." },
         { "s": "Dès qu'il fait beau, nous déjeunons sur la terrasse." },
-        { "s": "Même s'il est fatigué, il va courir tous les matins." }
+        { "s": "Même s'il est fatigué, il va courir tous les matins." },
+        { "s": "Pendant que tu fais la vaisselle, je range le salon." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "直陈式连词与虚拟式连词对照", "status": "unchecked" }
@@ -1137,7 +1169,10 @@
       "claim": "区分连写的 quoique（尽管）与分写的 quoi que（无论什么），读到能认。",
       "cue": "辨认 quoique（尽管）vs quoi que（无论什么）",
       "examples": ["{k:Quoiqu'}il {v:soit} fatigué, il poursuit son travail, {k:quoi que} les autres {v:disent}."],
-      "drills": [{ "s": "Quoi que tu décides pour la suite, je respecterai ton choix." }],
+      "drills": [
+        { "s": "Quoi que tu décides pour la suite, je respecterai ton choix." },
+        { "s": "Quoiqu'elle habite loin, elle vient nous voir chaque semaine." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "quoique 与 quoi que 辨析", "status": "unchecked" }
       ],
@@ -1241,12 +1276,13 @@
       "claim": "肯定句的 être sûr / certain que 与 savoir que 后接直陈式。",
       "cue": "以及 être sûr / certain que、savoir que",
       "examples": [
-        "Je suis sûr qu'il {v:réussira}, mais je ne pense pas qu'il {v:vienne} ce soir.",
+        "Je suis sûr qu'il {v:réussira} et certain qu'il nous {v:préviendra}, mais je ne pense pas qu'il {v:vienne} ce soir.",
         "Tout le monde {v:sait} que ce quartier {v:est} bruyant le soir."
       ],
       "drills": [
         { "s": "Je suis absolument certain qu'elle réussira cet entretien sans difficulté." },
-        { "s": "Tout le monde sait que la Terre est ronde." }
+        { "s": "Tout le monde sait que la Terre est ronde." },
+        { "s": "Je suis sûr que tu feras bonne impression demain." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "确信类动词接直陈式", "status": "unchecked" }
@@ -1275,7 +1311,7 @@
       "claim": "否定 penser / croire que 按说话人的事实立场选式，表不确定时用虚拟式更稳妥（肯定事实立场也可用直陈式）。",
       "cue": "否定 penser / croire que 按说话人的事实立场选式",
       "examples": [
-        "Je suis sûr qu'il {v:réussira}, mais je ne pense pas qu'il {v:vienne} ce soir.",
+        "Je suis sûr qu'il {v:réussira} et certain qu'il nous {v:préviendra}, mais je ne pense pas qu'il {v:vienne} ce soir.",
         "Je ne crois pas que ce {v:soit} une bonne idée."
       ],
       "drills": [
@@ -1493,7 +1529,8 @@
       ],
       "drills": [
         { "s": "Nous maintiendrons le pique-nique, à moins qu'il ne pleuve dès le matin." },
-        { "s": "Nous partirons à l'aube, pourvu que la météo soit favorable." }
+        { "s": "Nous partirons à l'aube, pourvu que la météo soit favorable." },
+        { "s": "En admettant qu'il dise la vérité, il faudra tout de même vérifier ses comptes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "B2 虚拟式连词短语", "status": "unchecked" }
@@ -1528,8 +1565,14 @@
       "rule": "subj-b2-conjs",
       "claim": "trop / assez … pour que 引导结果从句接虚拟式，读到能认。",
       "cue": "结果 trop / assez … pour que",
-      "examples": ["Cette salle est trop petite {k:pour que} tous {v:puissent} entrer."],
-      "drills": [{ "s": "Cette salle est trop petite pour que tous les invités puissent s'asseoir." }],
+      "examples": [
+        "Cette salle est trop petite {k:pour que} tous {v:puissent} entrer.",
+        "Il fait assez clair {k:pour que} nous {v:puissions} lire dehors."
+      ],
+      "drills": [
+        { "s": "Cette salle est trop petite pour que tous les invités puissent s'asseoir." },
+        { "s": "Il parle assez fort pour que tout le monde l'entende." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "trop / assez … pour que 结果从句", "status": "unchecked" }
       ],
@@ -1651,8 +1694,16 @@
       "rule": "subj-independent",
       "claim": "识别固定虚拟式套语 Vive… !、Ainsi soit-il、Soit !，读到能认。",
       "cue": "固定套语 Vive… !、Ainsi soit-il、Soit !",
-      "examples": ["{v:Vive} les vacances et {v:vive} la liberté !"],
-      "drills": [{ "s": "Ainsi soit-il : nous acceptons la décision du comité." }],
+      "examples": [
+        "{v:Vive} les vacances et {v:vive} la liberté !",
+        "Tu préfères partir demain ? {v:Soit} ! Mais préviens-moi avant.",
+        "Vous refusez toute discussion ? {v:Ainsi soit-il}."
+      ],
+      "drills": [
+        { "s": "Ainsi soit-il : nous acceptons la décision du comité." },
+        { "s": "Dans « — Je préfère partir demain. — Soit ! Mais préviens-moi avant », « Soit ! » signifie « D'accord, je l'accepte »." },
+        { "s": "À la fin du discours, toute la salle a crié : « Vive les mariés ! »" }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "无 que 的固定虚拟式祝愿套语", "status": "unchecked" }
       ],

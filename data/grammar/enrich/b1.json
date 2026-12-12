@@ -59,6 +59,11 @@
               "Avec un guide, vous visiter{v:iez} la vieille ville en deux heures.",
               "有导游的话，你们两个小时就能逛完老城。",
               "vous：不定式 visiter + -iez → visiteriez（保留 r，区别于未完成过去时 visitiez）"
+            ],
+            [
+              "À votre place, je {v:répondrais} à ce courriel dès aujourd'hui.",
+              "我要是您，今天就回这封邮件。",
+              "-re 动词先去掉词尾的 e：répondre → répondr- + -ais"
             ]
           ]
         },
@@ -78,9 +83,9 @@
               "venir → 不规则词干 viendr- + -aient"
             ],
             [
-              "Si le colis partait ce soir, nous le {v:recevrions} demain matin.",
-              "如果包裹今晚发出，我们明天一早就能收到。",
-              "recevoir → 不规则词干 recevr- + -ions"
+              "Si le colis partait ce soir, nous le {v:recevrions} demain : je vous {v:enverrais} un message, vous {v:verriez} qu'il est intact et le vendeur {v:tiendrait} sa promesse.",
+              "要是包裹今晚发出，我们明天就能收到：我会给您发条消息，您会看到它完好无损，卖家也就兑现了承诺。",
+              "recevoir → recevr-，envoyer → enverr-，voir → verr-，tenir → tiendr-"
             ],
             [
               "Sans votre aide, il {v:faudrait} tout recommencer.",
@@ -88,9 +93,9 @@
               "无人称动词 falloir → 词干 faudr- + -ait"
             ],
             [
-              "J'{v:irais} volontiers avec vous si j'étais libre.",
-              "如果我有空，我会很乐意和你们一起去。",
-              "aller 不规则词干 ir- + -ais"
+              "Je {v:voudrais} venir et j'{v:irais} volontiers avec vous si j'étais libre, mais je {v:devrais} d'abord prévenir mon équipe.",
+              "我很想来，要是有空也很乐意跟你们一起去，不过得先跟我的团队说一声。",
+              "vouloir → voudr-，aller → ir-，devoir → devr-"
             ],
             [
               "Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure.",
@@ -227,9 +232,9 @@
               "-ier 动词保留不发音的 e：étudierais"
             ],
             [
-              "Avec une salle plus vaste, ils {v:accueilleraient} deux fois plus de lecteurs.",
-              "如果房间更宽敞，他们就能接待两倍的读者。",
-              "accueillir 词干为 accueiller-，不保留 i"
+              "Avec un verger plus grand, ils {v:cueilleraient} plus de fruits et {v:accueilleraient} davantage de visiteurs.",
+              "果园要是大一些，他们就能摘更多水果，也能接待更多游客。",
+              "cueillir → cueiller-，accueillir → accueiller-：词干以 -er- 构成"
             ],
             [
               "À ce prix-là, j'{v:achèterais} plutôt un vélo d'occasion.",
@@ -291,9 +296,9 @@
               "pouvoir 条件式 pourrait 表示客观可能性"
             ],
             [
-              "Tu {v:devrais} consulter un médecin ; il {v:faudrait} aussi te reposer.",
-              "你应该去看看医生；最好也休息一下。",
-              "tu devrais 温和建议，il faudrait 缓和表达必要"
+              "Tu {v:devrais} consulter un médecin, tu {v:pourrais} aussi demander un second avis ; il {v:faudrait} surtout te reposer.",
+              "你应该去看医生，也可以再听听第二位医生的意见；最要紧的是得多休息。",
+              "tu devrais / tu pourrais + 不定式温和提建议；il faudrait 委婉表达需要"
             ],
             [
               "Il {v:vaudrait} mieux {k:que} tu {v:fasses} une pause.",
@@ -1018,7 +1023,16 @@
         { "match": "Dans notre jeu, tu serais le capitaine du navire et moi, le navigateur.", "g": "cond-reading-uses" },
         { "match": "Personnellement, je dirais que cette exposition vaut vraiment le détour.", "g": "cond-reading-uses" },
         { "match": "Ça te dirait d'aller voir ce documentaire ce soir ?", "g": "cond-reading-uses" },
-        { "match": "Tu pourrais au moins ranger la table avant de partir !", "g": "cond-reading-uses" }
+        { "match": "Tu pourrais au moins ranger la table avant de partir !", "g": "cond-reading-uses" },
+        { "match": "Si tu t'ennuies le dimanche, tu pourrais t'inscrire à un club de randonnée.", "g": "cond-advice-expect" },
+        { "match": "Excusez-moi, auriez-vous un stylo à me prêter ?", "g": "cond-polite-wish" },
+        { "match": "Si cela ne vous dérange pas, je préférerais m'asseoir près de la fenêtre.", "g": "cond-polite-wish" },
+        { "match": "Bonjour, j'aurais besoin d'un renseignement sur les horaires d'ouverture.", "g": "cond-polite-wish" },
+        { "match": "Avec un salaire plus élevé, je paierais mon loyer sans difficulté.", "g": "cond-stem-ortho" },
+        { "match": "Si les cerises étaient mûres, nous les cueillerions dès ce week-end.", "g": "cond-stem-ortho" },
+        { "match": "Par ce froid, je préférerais rester à la maison.", "g": "cond-stem-ortho" },
+        { "match": "Bonjour, je voudrais deux baguettes et une tarte aux pommes, s'il vous plaît.", "g": "cond-vs-futur" },
+        { "match": "Si tu les invitais, ils viendraient sûrement à ta fête.", "g": "cond-irreg-stems" }
       ]
     },
     "subjonctif": {
@@ -1108,9 +1122,9 @@
               "avoir 第一人称单数虚拟式 → j'aie"
             ],
             [
-              "{v:Sois} prudent sur la route, et {v:soyons} à l'heure demain matin !",
-              "路上小心点，明天早上咱们准时到！",
-              "être 的命令式 sois / soyons / soyez 与虚拟式同形，读到能认"
+              "{v:Sois} prudent sur la route ; {v:soyez} patients avec lui, et {v:soyons} tous à l'heure demain matin !",
+              "路上小心；你们对他耐心点，明天早上咱们都准时到！",
+              "être 的命令式 sois / soyez / soyons 与虚拟式同形"
             ],
             [
               "Il faut que tout {v:soit} prêt et que vous {v:soyez} là avant huit heures.",
@@ -1123,9 +1137,9 @@
               "avoir：que tu aies、que nous ayons"
             ],
             [
-              "Je doute qu'ils {v:aient} le temps de passer ce soir.",
-              "我怀疑他们今晚有没有时间过来。",
-              "avoir：qu'ils aient"
+              "Je doute qu'ils {v:aient} le temps de passer ce soir et qu'ils {v:soient} à l'heure demain.",
+              "我怀疑他们今晚有没有时间过来，明天又能不能准时到。",
+              "avoir：qu'ils aient；être：qu'ils soient"
             ]
           ]
         },
@@ -1164,6 +1178,11 @@
               "Nous sommes heureux que vous {v:vouliez} participer au projet.",
               "我们很高兴您愿意参与这个项目。",
               "vouloir 在 vous 退回规则词干 → vouliez（Veuillez 是命令式）"
+            ],
+            [
+              "Il faut que je {v:puisse} te joindre et que tu {v:veuilles} bien répondre ; je préfère qu'ils {v:aillent} droit au but.",
+              "我得能联系上你，你也得愿意接电话；我希望他们直奔主题。",
+              "pouvoir → puiss-；vouloir 单数 veuill-；aller 单数和 ils 用 aill-"
             ]
           ]
         },
@@ -1194,14 +1213,14 @@
               "attendre que + 虚拟式"
             ],
             [
-              "Le directeur a dit aux employés {k:qu'}ils {v:fassent} preuve de discrétion.",
-              "经理吩咐员工们要谨言慎行。",
-              "dire que 表命令时接虚拟式，读到能认"
+              "Le directeur a dit aux employés {k:qu'}ils {v:fassent} preuve de discrétion, et il leur a écrit {k:qu'}ils {v:gardent} le dossier pour eux.",
+              "主任吩咐员工们要谨慎行事，还写信叫他们别把这份材料外传。",
+              "dire / écrire que 表示吩咐（而非转述事实）时接虚拟式"
             ],
             [
-              "{k:Il faut que} tu {v:prennes} le train de huit heures.",
-              "你必须坐八点的火车。",
-              "il faut 引导异主语从句必须带 que"
+              "{k:Il faut que} tu {v:prennes} le train de huit heures : il est important {k:que} tu {v:sois} à l'heure.",
+              "你得坐八点那班火车：准时到很重要。",
+              "il faut que、il est important que + 虚拟式"
             ],
             [
               "Je souhaite {k:que} tu {v:viennes}, mais ta mère préfère {k:que} tu {v:restes} ici.",
@@ -1290,9 +1309,9 @@
               "主从句主语都是 je → avoir peur de + 不定式"
             ],
             [
-              "Éteignez les lumières {p:avant de} {v:quitter} la salle.",
-              "离开房间前请关灯。",
-              "同主语 vous → avant de + 不定式"
+              "Éteignez les lumières {p:avant de} {v:quitter} la salle {p:pour} {v:économiser} l'énergie, {p:sans} {v:oublier} le couloir.",
+              "离开教室前请关灯以节约能源，别忘了走廊的灯。",
+              "同主语：avant de / pour / sans + 不定式"
             ],
             [
               "{k:Bien que} je {v:sois} pressé, je prends le temps de vous répondre.",
@@ -1300,9 +1319,9 @@
               "bien que 同主语仍保留从句"
             ],
             [
-              "Je veux {v:partir} tôt, mais il faut {v:vérifier} les horaires d'abord.",
-              "我想早点走，但得先查一下时刻表。",
-              "同主语 vouloir + 不定式；泛指 il faut + 不定式"
+              "Je veux {v:partir} tôt et je souhaite {v:arriver} avant la nuit, mais il faut {v:vérifier} les horaires d'abord.",
+              "我想早点出发，也希望天黑前到，不过得先查一下时刻表。",
+              "同主语：vouloir / souhaiter + 不定式；泛指需要：il faut + 不定式"
             ],
             [
               "Elle a demandé à Paul {p:de} {v:venir} plus tôt.",
@@ -1310,9 +1329,9 @@
               "demander à qqn de + 不定式"
             ],
             [
-              "Je préfère {v:rester} ici, et je regrette {p:de} ne pas {v:pouvoir} vous accompagner.",
-              "我更想留在这儿，也很遗憾不能陪你们去。",
-              "同主语：préférer + 不定式，regretter de + 不定式"
+              "Je préfère {v:rester} ici : je suis content {p:d'}{v:avoir} du temps libre, mais je regrette {p:de} ne pas {v:pouvoir} vous accompagner.",
+              "我更想留在这儿：有空闲时间我挺高兴，但很遗憾不能陪你们去。",
+              "同主语：préférer + 不定式，être content de / regretter de + 不定式"
             ],
             [
               "Le médecin lui a dit {p:de} {v:se reposer} {p:afin de} {v:guérir} plus vite.",
@@ -1372,9 +1391,9 @@
               "单数用 ils 词干：reçoiv-、voi-（voie 与直陈式 voit 同音）、appell-"
             ],
             [
-              "Il est possible que vous ne me {v:croyiez} pas, mais je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire.",
-              "你们也许不相信我，但我担心他不得不取消，而且宁愿什么都不说。",
-              "vous 退回 croy- 再加 -iez → croyiez；单数 doiv- → doive、préfèr- → préfère"
+              "Bien que nous {v:croyions} en lui et que nous le {v:voyions} chaque jour, je crains qu'il {v:doive} annuler et qu'il {v:préfère} ne rien dire.",
+              "尽管我们信任他，也天天见到他，我还是担心他不得不取消，而且宁愿什么都不说。",
+              "nous 退回 croy- / voy- 再加 -ions → croyions、voyions；单数 doiv- → doive、préfèr- → préfère"
             ]
           ]
         },
@@ -1412,6 +1431,16 @@
               "Le propriétaire veut que nous pay{v:ions} le loyer et que vous nous envoy{v:iez} le reçu.",
               "房东要我们交房租，并要您把收据寄给我们。",
               "-yer 动词在 nous / vous 上 y 后加 i：payions、envoyiez"
+            ],
+            [
+              "Il faut que vous me {v:croyiez} : je doute que nous {v:voyions} le sommet avant midi.",
+              "你们得相信我：我看我们中午之前是见不到山顶了。",
+              "croire、voir 在 nous / vous 上 y 后加 i：croyiez、voyions"
+            ],
+            [
+              "Je crains que vous n'oubli{v:iez} le rendez-vous de demain.",
+              "我担心你们忘了明天的约会。",
+              "-ier 动词 vous：oubli- + -iez → oubliiez（双 i）"
             ]
           ]
         },
@@ -1488,6 +1517,11 @@
               "Elle n'est pas encore là : elle {v:a} {k:sans doute} raté son train, et {k:peut-être qu'}elle {v:prendra} le suivant.",
               "她还没到：她多半是没赶上火车，也许会坐下一班。",
               "sans doute、peut-être que 是副词，不触发虚拟式 → 直陈式 a raté、prendra"
+            ],
+            [
+              "{k:Il est possible que} nous {v:devions} changer d'itinéraire.",
+              "我们可能得改变路线。",
+              "il est possible que + 虚拟式"
             ]
           ]
         },
@@ -1508,14 +1542,14 @@
               "bien que + 虚拟式 fasse"
             ],
             [
-              "Je parle lentement {k:pour que} tu {v:comprennes} chaque détail.",
-              "我说慢一点，好让你听懂每个细节。",
-              "pour que + 虚拟式 comprennes"
+              "Je parle lentement {k:pour que} tu {v:comprennes} chaque détail, {k:à condition que} tu {v:fasses} l'effort d'écouter.",
+              "我说得很慢，好让你听懂每个细节，前提是你肯用心听。",
+              "pour que（目的）、à condition que（条件）+ 虚拟式"
             ],
             [
-              "Range le linge {k:avant qu'}il {v:pleuve}.",
-              "趁还没下雨把衣服收进来。",
-              "avant que + 虚拟式 pleuve"
+              "Range le linge {k:avant qu'}il {v:pleuve} et reste à l'abri {k:jusqu'à ce que} l'orage {v:soit} passé.",
+              "下雨前把衣服收进来，然后待在屋里，直到雷雨过去。",
+              "avant que、jusqu'à ce que + 虚拟式"
             ],
             [
               "Il reste ici {k:sans qu'}on lui {v:dise} rien, {k:quoi que} tu décides.",
@@ -1566,9 +1600,9 @@
               "肯定 penser que + 直陈式现在时 font"
             ],
             [
-              "Je suis sûr qu'il {v:réussira}, mais je ne pense pas qu'il {v:vienne} ce soir.",
-              "我确信他会成功，但我不觉得他今晚会来。",
-              "être sûr que 接直陈式；否定 penser que 用虚拟式更稳妥"
+              "Je suis sûr qu'il {v:réussira} et certain qu'il nous {v:préviendra}, mais je ne pense pas qu'il {v:vienne} ce soir.",
+              "我确信他会成功，也肯定他会通知我们，但我不认为他今晚会来。",
+              "肯定句的 être sûr / certain que + 直陈式；否定的 penser que 多用虚拟式"
             ],
             [
               "Espérons que ce malentendu {v:soit} vite dissipé !",
@@ -1711,6 +1745,11 @@
               "{k:Quoi que} tu {v:fasses} et {k:qui que} tu {v:sois}, tu seras bien accueilli ici.",
               "不管你做什么、不管你是谁，在这里都会受到欢迎。",
               "quoi que、qui que 引导泛指让步从句 + 虚拟式"
+            ],
+            [
+              "Il fait assez clair {k:pour que} nous {v:puissions} lire dehors.",
+              "天色够亮，我们可以在外面看书。",
+              "assez … pour que + 虚拟式（结果）"
             ]
           ]
         },
@@ -1772,6 +1811,16 @@
               "{v:Vive} les vacances et {v:vive} la liberté !",
               "假期万岁，自由万岁！",
               "固定祝愿感叹 Vive… !"
+            ],
+            [
+              "Tu préfères partir demain ? {v:Soit} ! Mais préviens-moi avant.",
+              "你想明天再走？行吧！不过提前告诉我。",
+              "独立成句的 Soit !：让步式同意「行吧」"
+            ],
+            [
+              "Vous refusez toute discussion ? {v:Ainsi soit-il}.",
+              "你们拒绝一切商量？那就这样吧。",
+              "Ainsi soit-il：固定套语「但愿如此、就这样吧」"
             ]
           ]
         }
@@ -2363,7 +2412,23 @@
         { "match": "Il faut que je paye le loyer avant la fin de la semaine.", "g": "subj-ier-yer" },
         { "match": "À l'oral, un collègue dit : « On poursuit malgré qu'il soit tard. »", "g": "subj-conjs" },
         { "match": "Je ne crois pas qu'il pleuve demain matin.", "g": "subj-impersonal-irreg" },
-        { "match": "Nous restons à l'intérieur parce qu'il pleut très fort.", "g": "subj-conjs" }
+        { "match": "Nous restons à l'intérieur parce qu'il pleut très fort.", "g": "subj-conjs" },
+        { "match": "Dans « — Je préfère partir demain. — Soit ! Mais préviens-moi avant », « Soit ! » signifie « D'accord, je l'accepte ».", "g": "subj-independent" },
+        { "match": "À la fin du discours, toute la salle a crié : « Vive les mariés ! »", "g": "subj-independent" },
+        { "match": "Il parle assez fort pour que tout le monde l'entende.", "g": "subj-b2-conjs" },
+        { "match": "En admettant qu'il dise la vérité, il faudra tout de même vérifier ses comptes.", "g": "subj-b2-conjs" },
+        { "match": "Ta mère veut que tu sois poli avec tout le monde.", "g": "subj-etre-avoir" },
+        { "match": "« Sois gentil avec ta petite sœur ! »", "g": "subj-etre-avoir" },
+        { "match": "« Soyons prudents : la route est verglacée. »", "g": "subj-etre-avoir" },
+        { "match": "Nous regrettons que vous ne puissiez pas assister à la cérémonie.", "g": "subj-triggers-emotion" },
+        { "match": "Arrose bien ces plantes pour qu'aucune ne meure pendant l'été.", "g": "subj-two-stems" },
+        { "match": "Bien qu'il voie mal de loin, il refuse de porter des lunettes.", "g": "subj-two-stems" },
+        { "match": "Je crains que vous ne me croyiez pas sur parole.", "g": "subj-ier-yer" },
+        { "match": "Il faut que je paie ma cotisation avant la fin du mois.", "g": "subj-ier-yer" },
+        { "match": "Elle travaille dans le salon sans que le bruit la dérange.", "g": "subj-conjs" },
+        { "match": "Pendant que tu fais la vaisselle, je range le salon.", "g": "subj-conjs" },
+        { "match": "Quoiqu'elle habite loin, elle vient nous voir chaque semaine.", "g": "subj-conjs" },
+        { "match": "Je suis sûr que tu feras bonne impression demain.", "g": "subj-vs-esperer-penser" }
       ]
     },
     "relatifs": {
@@ -2996,6 +3061,11 @@
               "Il {v:a choisi} ce roman parce qu'il {v:avait aimé} le précédent.",
               "他选了这本小说，因为他之前很喜欢上一本。",
               "复合过去时助动词用现在时 a；愈过去时助动词用未完成过去时 avait"
+            ],
+            [
+              "Quand je suis rentré, mes parents {v:étaient} déjà {v:partis}.",
+              "我回到家时，父母已经走了。",
+              "être 类动词：助动词用 être 的未完成过去时 étaient，过去分词与主语配合"
             ]
           ]
         },
@@ -3020,9 +3090,9 @@
               "parce que 交代在「不饿」之前发生的原因 → 愈过去时"
             ],
             [
-              "La veille, il {v:avait plu} toute la nuit sur la vallée.",
-              "前一天夜里，山谷里下了一整夜的雨。",
-              "la veille 标明早于叙事基准日 → avait plu"
+              "La veille, il {v:avait plu} toute la nuit sur la vallée ; deux jours auparavant, il {v:avait} même {v:neigé}.",
+              "前一天山谷里下了一整夜雨；再往前两天甚至还下过雪。",
+              "la veille、auparavant 提示更早发生的事"
             ],
             [
               "J'ai retrouvé le livre que j'{v:avais acheté} deux ans plus tôt, puis je l'{v:ai rangé} dans ma bibliothèque.",
@@ -3091,6 +3161,11 @@
               "À notre arrivée, le voisin {v:avait} déjà {v:sorti} les poubelles et {v:monté} le courrier.",
               "我们到的时候，邻居已经把垃圾桶拿出去，还把信件送上了楼。",
               "sortir、monter 带直接宾语时用助动词 avoir"
+            ],
+            [
+              "Avant la pluie, elle {v:avait rentré} le linge.",
+              "下雨之前，她已经把衣服收进来了。",
+              "rentrer 带直接宾语（le linge）时助动词用 avoir"
             ]
           ]
         },
@@ -3235,6 +3310,16 @@
               "Elle {v:avait} {k:bien} {v:révisé} et {k:tout} {v:relu} avant l'examen.",
               "考试前她复习得很充分，还把所有内容重读了一遍。",
               "bien、tout 夹在助动词与过去分词之间"
+            ],
+            [
+              "Ce jour-là, il n'{v:avait} {k:pas} {v:déjeuné} et n'{v:avait} {k:rien} {v:bu} depuis le matin.",
+              "那天他没吃午饭，从早上起也什么都没喝。",
+              "ne … pas / ne … rien 框住助动词 avait"
+            ],
+            [
+              "Il avait mal au ventre parce qu'il {v:avait} {k:trop} {v:mangé} à midi.",
+              "他肚子疼，因为中午吃得太多了。",
+              "短副词 trop 夹在助动词与过去分词之间"
             ]
           ]
         },
@@ -3792,7 +3877,7 @@
           "match": "Il n'a pas reconnu sa ville natale : tout avait changé depuis son départ.",
           "g": "pqp-before-past",
           "e": {
-            "a changé": "在过去叙事中交代早于「认不出」的变化（见提示），用愈过去时 avait changé，而非以说话此刻为参照的复合过去时 a changé"
+            "a changé": "变化发生在「没认出来」（n'a pas reconnu）之前，而且 depuis son départ 以过去那一刻为终点：过去的过去用愈过去时 avait changé；复合过去时 a changé 以说话此刻为参照"
           }
         },
         {
@@ -3896,7 +3981,10 @@
         { "match": "Excusez-moi, nous étions passés voir si le colis était prêt.", "g": "pqp-polite" },
         { "match": "Dans ce roman du XIXe siècle : « Dès qu'il eut fermé la porte, le silence retomba. »", "g": "pqp-vs-passe-ant" },
         { "match": "Dans un récit oral : « Dès qu'il a eu terminé son discours, toute la salle a applaudi. »", "g": "pqp-vs-passe-ant" },
-        { "match": "Dans un témoignage oral : « Quand elle a eu rangé ses affaires, elle est repartie. »", "g": "pqp-vs-passe-ant" }
+        { "match": "Dans un témoignage oral : « Quand elle a eu rangé ses affaires, elle est repartie. »", "g": "pqp-vs-passe-ant" },
+        { "match": "Il a retrouvé le village où il avait vécu dix ans plus tôt.", "g": "pqp-before-past" },
+        { "match": "Elle était inquiète parce que son fils n'avait pas appelé de la journée.", "g": "pqp-adverbs" },
+        { "match": "Dans un conte : « Lorsque la reine fut sortie du château, les portes se refermèrent. »", "g": "pqp-vs-passe-ant" }
       ]
     },
     "gerondif": {
@@ -4051,6 +4139,11 @@
               "Il passe une heure par soir {p:à} {v:réviser} son vocabulaire.",
               "他每晚花一小时复习词汇。",
               "passer + 时间 + à + 不定式是常规搭配"
+            ],
+            [
+              "Les enfants sont sortis de l'école {k:en} {v:courant}.",
+              "孩子们跑着出了学校。",
+              "位移动词 sortir + 副动词 en courant 表示移动方式"
             ]
           ]
         },
@@ -4088,6 +4181,11 @@
               "L'appétit vient {k:en} {v:mangeant}.",
               "越吃越有胃口。",
               "传统谚语中的松散主语例外，读到能认"
+            ],
+            [
+              "{k:Quand} je suis sorti du métro, la pluie a commencé ; {k:si} tu arrives en retard, le guide ne t'attendra pas.",
+              "我走出地铁时下起了雨；你要是迟到，导游不会等你。",
+              "两个动作主语不同，不能用副动词，改用 quand / si 从句"
             ]
           ]
         },
@@ -4137,6 +4235,11 @@
               "Ils ont longé la côte {k:en} {v:naviguant} à la voile.",
               "他们乘帆船沿着海岸线航行。",
               "-guer 动词保留 gu → en naviguant，读到能认"
+            ],
+            [
+              "Elle a rassuré tout le monde {k:en} {v:expliquant} la situation.",
+              "她把情况解释清楚，让大家都放了心。",
+              "-quer 动词的现在分词保留 qu：expliquant"
             ]
           ]
         },
@@ -4169,6 +4272,16 @@
               "Tu l'aideras {k:en} {c:le lui} {v:disant} franchement et {k:en} {c:y} {v:allant} avec lui.",
               "坦诚告诉他并且陪他去，你就能帮到他。",
               "双代词 le lui 与代词 y 同样夹在 en 与现在分词之间"
+            ],
+            [
+              "Tu te détendras {k:en} {c:te} {v:promenant} ; Léa s'est blessée {k:en} {c:se} {v:coiffant} ; vous gagnerez du temps {k:en} {c:vous} {v:organisant}.",
+              "你散散步就放松了；莱娅梳头时弄伤了自己；你们安排得好一些就能省时间。",
+              "自反代词随主句主语变化：tu → te，elle → se，vous → vous"
+            ],
+            [
+              "On comprend mieux ses problèmes {k:en} {c:en} {v:parlant} à un ami.",
+              "把自己的问题跟朋友聊一聊，就能看得更清楚。",
+              "代词 en 同样夹在介词 en 与现在分词之间：en en parlant"
             ]
           ]
         },
@@ -4721,7 +4834,13 @@
         { "match": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom ».", "g": "ger-idioms" },
         { "match": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier.", "g": "ger-idioms" },
         { "match": "Le train ayant vingt minutes de retard, les voyageurs ont patienté sur le quai.", "g": "ger-absolute-clause" },
-        { "match": "La nuit tombant vite en hiver, nous sommes rentrés avant dix-sept heures.", "g": "ger-absolute-clause" }
+        { "match": "La nuit tombant vite en hiver, nous sommes rentrés avant dix-sept heures.", "g": "ger-absolute-clause" },
+        { "match": "Si tu pars maintenant, tes enfants ne te verront pas avant demain.", "g": "ger-same-subject" },
+        { "match": "Tu gagneras du temps en te préparant la veille.", "g": "ger-pronouns" },
+        { "match": "Ce sujet la gêne, mais elle se sent mieux en en parlant avec sa sœur.", "g": "ger-pronouns" },
+        { "match": "Je croyais ce trajet très long ; en fait, il ne dure que vingt minutes.", "g": "ger-idioms" },
+        { "match": "Dès que la sonnerie a retenti, les élèves sont sortis de la classe en courant.", "g": "ger-meanings" },
+        { "match": "Le guide a rassuré le groupe en expliquant le trajet étape par étape.", "g": "ger-cer-spell" }
       ]
     },
     "double-pronoms": {
@@ -12684,6 +12803,11 @@
               "Le suspect n'{v:aurait} pas {v:agi} seul hier soir.",
               "据称嫌疑人昨晚并非独自作案。",
               "否定框住助动词：n'aurait pas agi"
+            ],
+            [
+              "Selon le club, le joueur {v:aurait} déjà {v:signé} son nouveau contrat.",
+              "据俱乐部方面说，这名球员已经签了新合同。",
+              "déjà 提示动作已完成：未证实的已完成事件用条件式过去时"
             ]
           ]
         },
@@ -12722,6 +12846,16 @@
               "Le ministre l'a confirmé : la réforme {v:a été adoptée} hier.",
               "部长已证实：这项改革昨天已获通过。",
               "已有确认标志 a confirmé → 用直陈式"
+            ],
+            [
+              "{p:Selon} certaines sources, le festival {v:serait} annulé cette année.",
+              "据某些消息来源，今年的艺术节将被取消。",
+              "selon + 来源 + 条件式：说话人不担保消息属实"
+            ],
+            [
+              "C'est officiel : le festival {v:aura} lieu du 3 au 6 juillet.",
+              "官方已经确认：艺术节将于 7 月 3 日至 6 日举行。",
+              "c'est officiel 是确认标志，后面用直陈式"
             ]
           ]
         },
@@ -13207,11 +13341,11 @@
         { "match": "Selon un premier signalement non vérifié, deux randonneuses seraient parti du refuge tôt ce matin malgré le brouillard.", "g": "incertain-etre-agree" },
         { "match": "Selon plusieurs témoins, trois voitures seraient sorties de la route à cause du verglas ce matin, mais le bilan officiel n'est pas encore publié.", "g": "incertain-etre-agree" },
         { "match": "Deux anciennes ministres sont venues assister en secret à la réunion hier.", "g": "incertain-etre-agree" },
-        { "match": "Selon la presse locale, le maire démissionnerait dans les prochains jours.", "g": "incertain-pres", "e": { "démissionne": "题前已说明消息尚未证实，直陈式会把它当作已确认的事实；这里需用条件式表保留" } },
-        { "match": "D'après les premiers témoignages, l'incendie aurait été provoqué par un court-circuit.", "g": "incertain-passive", "e": { "avait été": "题前已说明消息尚未证实，直陈式愈过去时会把它当作已确认的事实；这里需用条件式过去时表保留", "a été": "题前已说明消息尚未证实，直陈式复合过去时会把它当作已确认的事实" } },
+        { "match": "Selon la presse locale, le maire démissionnerait dans les prochains jours.", "g": "incertain-pres", "e": { "démissionne": "selon la presse locale 只是转述报道：直陈式 démissionne 会把这条消息说成已确认的事实；对未经证实的消息持保留态度要用条件式" } },
+        { "match": "D'après les premiers témoignages, l'incendie aurait été provoqué par un court-circuit.", "g": "incertain-passive", "e": { "avait été": "d'après les premiers témoignages 只是转述初步证词：直陈式愈过去时会把起火原因说成已确认的事实；对未经证实的消息持保留态度要用条件式过去时", "a été": "d'après les premiers témoignages 只是转述初步证词：直陈式复合过去时会把起火原因说成已确认的事实" } },
         { "match": "Il paraît que le directeur est en arrêt maladie depuis lundi.", "g": "incertain-il-parait" },
-        { "match": "Selon nos informations, deux suspects auraient été interpellés hier soir.", "g": "incertain-passive", "e": { "ont été": "题前已说明消息尚未证实，直陈式复合过去时会把它当作已确认的事实；这里需用条件式过去时表保留" } },
-        { "match": "D'après l'agence de presse, trois personnes seraient mortes dans l'accident.", "g": "incertain-etre-agree", "e": { "sont mortes": "题前已说明消息尚未证实，直陈式会把它当作已确认的事实；这里需用条件式过去时表保留" } },
+        { "match": "Selon nos informations, deux suspects auraient été interpellés hier soir.", "g": "incertain-passive", "e": { "ont été": "selon nos informations 只是转述媒体掌握的消息：直陈式复合过去时会把拘捕说成已确认的事实；对未经证实的消息持保留态度要用条件式过去时" } },
+        { "match": "D'après l'agence de presse, trois personnes seraient mortes dans l'accident.", "g": "incertain-etre-agree", "e": { "sont mortes": "d'après l'agence de presse 只是转述通讯社的消息：直陈式 sont mortes 会把伤亡说成已确认的事实；对未经证实的消息持保留态度要用条件式过去时" } },
         { "match": "Le ministre confirme ce matin que la réforme entrera en vigueur en janvier.", "g": "incertain-vs-ind", "y": "直陈式陈述已确认的事实：la réforme entrera en vigueur；条件式用于表达未证实的保留态度" },
         {
           "match": "Selon certaines sources, le chanteur préparerait un nouvel album.",
@@ -13251,13 +13385,13 @@
         { "match": "Après cette longue journée, il paraît très fatigué.", "g": "incertain-il-parait" },
         { "match": "« Il paraîtrait que l'exposition sera prolongée d'un mois. »", "g": "incertain-il-parait" },
         { "match": "Dans « Hier, le directeur a annoncé que l'usine ouvrirait ses portes en juin », le conditionnel exprime un futur vu du passé.", "g": "incertain-vs-other-cond" },
-        { "match": "Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi.", "g": "incertain-vs-other-cond" },
+        { "match": "Dans « Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi », le conditionnel « serait » signale que l'information vient du journal et reste à vérifier.", "g": "incertain-vs-other-cond" },
         { "match": "D'après le calendrier du ministère, la nouvelle ligne devrait entrer en service en octobre.", "g": "incertain-vs-other-cond" },
         { "match": "D'après les météorologues, la tempête pourrait atteindre la côte bretonne cette nuit.", "g": "incertain-vs-other-cond" },
         { "match": "À en croire nos informations, les négociations reprendraient dès lundi.", "g": "incertain-sources" },
         { "match": "De source sûre, le ministre présenterait sa démission dès demain.", "g": "incertain-sources" },
         { "match": "Selon nos informations, les deux groupes seraient sur le point de fusionner.", "g": "incertain-sources" },
-        { "match": "Ce soi-disant expert n'a jamais publié le moindre article.", "g": "incertain-sources" },
+        { "match": "Dans « Ce soi-disant expert n'a jamais publié le moindre article », « soi-disant » montre que le locuteur doute que cette personne soit vraiment un expert.", "g": "incertain-sources" },
         { "match": "Le ministre déclare que les travaux commenceront en mars.", "g": "incertain-sources" },
         { "match": "Il semblerait que la réunion soit reportée à la semaine prochaine.", "g": "incertain-sources" },
         { "match": "L'auteur présumé du vol a été entendu par les enquêteurs ce matin.", "g": "incertain-sources" },
@@ -13265,7 +13399,10 @@
         { "match": "Il y aurait, selon moi, une contradiction dans ce raisonnement.", "g": "incertain-hedging" },
         { "match": "D'après les historiens, ce château aurait été construit au début du XIVe siècle.", "g": "incertain-hedging" },
         { "match": "Titre de journal : « Le musée du Louvre préparerait une exposition inédite. »", "g": "incertain-questions-titles" },
-        { "match": "En une du journal : « Le témoin aurait-il caché une partie de la vérité ? »", "g": "incertain-questions-titles" }
+        { "match": "En une du journal : « Le témoin aurait-il caché une partie de la vérité ? »", "g": "incertain-questions-titles" },
+        { "match": "Dans « Le directeur prétend qu'il n'a jamais reçu ce courrier », le verbe « prétend » indique que le locuteur rapporte cette affirmation sans la garantir.", "g": "incertain-sources" },
+        { "match": "Dans « Les volets sont fermés depuis une semaine : il doit être en vacances », « doit être » exprime une déduction que le locuteur tire lui-même d'un indice.", "g": "incertain-vs-other-cond" },
+        { "match": "D'après un proche du dossier, les deux parties auraient déjà signé l'accord, mais rien n'est officiel.", "g": "incertain-passe" }
       ]
     },
     "adj-place": {
@@ -15051,6 +15188,11 @@
               "Hier j'{v:ai dû} rentrer à pied, mais j'{v:aurais dû} vérifier l'horaire du dernier bus.",
               "昨天我不得不走回家，但我本该查一下末班车时刻表的。",
               "j'ai dû（过去不得不）vs j'aurais dû（过去本该）"
+            ],
+            [
+              "Tu {v:devrais} appeler ta sœur, et elle {v:devrait} consulter un spécialiste.",
+              "你该给你姐姐打个电话，她也该去看看专科医生。",
+              "devoir 条件式现在时温和提建议：tu devrais、elle devrait"
             ]
           ]
         },
@@ -15469,8 +15611,8 @@
               "否定词 ne … pas 框住首动词 vais"
             ],
             [
-              "En ce moment il {v:va} pleuvoir ; hier soir aussi, il {v:allait} pleuvoir quand nous {v:venions de} rentrer.",
-              "眼下快下雨了；昨晚我们刚到家时也眼看要下雨。",
+              "Regarde le ciel : il {v:va} pleuvoir. Hier soir aussi, il {v:allait} pleuvoir quand nous {v:venions de} rentrer.",
+              "看天上：要下雨了。昨晚我们刚到家时，也眼看要下雨。",
               "近将来与近过去通常只用现在时或未完成过去时"
             ]
           ]
@@ -16051,7 +16193,7 @@
         { "match": "Depuis le temps, je suis en train de connaître très bien ce quartier.", "g": "en-train-de-no-state" },
         { "match": "Ce matin, il est en train d'être très fatigué.", "g": "en-train-de-no-state" },
         { "match": "Il ne faut pas venir demain, la réunion est annulée.", "g": "prohibition-vs-unnecessary" },
-        { "match": "Tu ne dois pas conduire après avoir pris ce médicament.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Tu ne dois pas conduire après avoir pris ce médicament : la notice l'interdit formellement.", "g": "prohibition-vs-unnecessary" },
         { "match": "Il n'est pas nécessaire d'imprimer le billet : la version sur téléphone suffit.", "g": "prohibition-vs-unnecessary" },
         { "match": "Hier soir, il a fallu appeler un serrurier pour ouvrir la porte.", "g": "prohibition-vs-unnecessary" },
         { "match": "Sur la porte de l'atelier, le panneau indique : Défense d'entrer sans casque.", "g": "prohibition-vs-unnecessary" },
@@ -16095,7 +16237,7 @@
         { "match": "Ouvre-lui la porte : il vient chercher ses clés qu'il a laissées ici ce matin.", "g": "periphrases-syntax" },
         { "match": "Paul était dans le couloir : je viens de le croiser.", "g": "periphrases-syntax" },
         { "match": "Je ne vais pas partir avant la fin de la conférence.", "g": "periphrases-syntax" },
-        { "match": "Dans un récit au passé, le passé récent s'emploie habituellement à l'imparfait : il venait de sortir.", "g": "periphrases-syntax" },
+        { "match": "Hier, quand je suis arrivé chez Paul, il n'était plus là : il venait de sortir.", "g": "periphrases-syntax" },
         { "match": "Je le dois faire avant ce soir.", "g": "periphrases-syntax" },
         { "match": "Je vais lui écrire ce soir pour confirmer notre rendez-vous.", "g": "periphrases-syntax" },
         { "match": "Il vient de partir il y a dix minutes.", "g": "venir-de-no-time" },
@@ -16114,7 +16256,16 @@
         { "match": "Les sommes dues aux fournisseurs seront virées demain.", "g": "devoir-du-ortho" },
         { "match": "Dans ce roman, le cavalier faillit tomber dans le ravin.", "g": "faillir-tenses" },
         { "match": "En arrivant au guichet, j'ai vu que j'avais failli oublier mon passeport.", "g": "faillir-tenses" },
-        { "match": "En apprenant la nouvelle, j'ai failli m'évanouir de surprise.", "g": "faillir-tenses" }
+        { "match": "En apprenant la nouvelle, j'ai failli m'évanouir de surprise.", "g": "faillir-tenses" },
+        { "match": "Le ciel était tout noir : il allait pleuvoir quand nous avons enfin atteint le refuge.", "g": "periphrases-syntax" },
+        { "match": "Chaque visiteur doit présenter un badge à l'entrée.", "g": "devoir-obligation-guess" },
+        { "match": "Ton frère tousse depuis une semaine : il devrait consulter un médecin.", "g": "devoir-cond-past" },
+        { "match": "L'entrée est libre : vous n'avez pas besoin de réserver.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Le toit fuit de plus en plus : il faudrait le faire réparer avant l'hiver.", "g": "prohibition-vs-unnecessary" },
+        { "match": "À l'entrée du parc, un panneau précise : Interdit de marcher sur les pelouses.", "g": "prohibition-vs-unnecessary" },
+        { "match": "Après des heures de négociation, ils sont parvenus à trouver un accord.", "g": "permission-ability-phrases" },
+        { "match": "Grâce à ces exemples, je suis en train de comprendre la différence entre ces deux temps.", "g": "en-train-de-no-state" },
+        { "match": "Ce retard est dû à une panne de signalisation.", "g": "devoir-du-ortho" }
       ]
     }
   }

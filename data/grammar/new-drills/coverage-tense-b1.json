@@ -250,9 +250,9 @@
       {
         "s": "Pour finir à temps, il [faudrait] vérifier les dernières annexes ce soir.",
         "x": [
-          ["fallait", "这是未完成过去时，用于过去语境，不用于当下缓和提出需求"],
-          ["faudra", "这是简单将来时，语气直接肯定，此处要求条件式缓和语气"],
-          ["fasse", "这是虚拟式，不能用于陈述主句"]
+          ["fallerait", "falloir 的条件式词干是不规则的 faudr-，不能按原形拼成 fallerait"],
+          ["faille", "faille 是 falloir 的虚拟式，不能用在独立的陈述主句里"],
+          ["fallu", "fallu 是过去分词，前面没有助动词，不能单独作谓语"]
         ],
         "h": "falloir（缓和地提出需要）",
         "z": "为了按时完成，今晚最好核对一下最后的附件。",
@@ -504,8 +504,8 @@
       {
         "s": "Personnellement, je [dirais] que cette exposition vaut vraiment le détour.",
         "x": [
-          ["disais", "这是未完成过去时，指过去说的话，不是当下缓和发表看法"],
-          ["dirai", "这是简单将来时，不构成缓和断言的固定说法 je dirais que"],
+          ["diserais", "dire 的条件式词干是 dir-（dirais），没有 diserais 这个形式"],
+          ["dire", "不定式不能直接跟在主语 je 后面作谓语"],
           ["dise", "这是虚拟式，不能单独用于陈述主句"]
         ],
         "h": "dire（缓和个人判断）",
@@ -516,8 +516,8 @@
       {
         "s": "Ça te [dirait] d'aller voir ce documentaire ce soir ?",
         "x": [
-          ["disait", "未完成过去时指向过去「当时想不想」，当下轻松邀约用条件式固定句式 ça te dirait de"],
-          ["dira", "这是简单将来时，不用于口语邀约固定句式 ça te dirait de"],
+          ["diserait", "dire 的条件式词干是 dir-（dirait），没有 diserait 这个形式"],
+          ["dire", "不定式不能直接跟在主语 ça 后面作谓语"],
           ["dise", "这是虚拟式，不能用于此疑问主句"]
         ],
         "h": "dire（口语轻松邀约）",
@@ -614,6 +614,84 @@
         "z": "我早就知道他最后会接受我们的提议。",
         "y": "主句 je savais que 在过去，从句说的是当时看来之后才发生的事，用条件式现在时 → finirait。",
         "g": "cond-future-in-past"
+      },
+      {
+        "k": "t",
+        "s": "Si tu t'ennuies le dimanche, tu [pourrais] t'inscrire à un club de randonnée.",
+        "a": [],
+        "h": "pouvoir（条件式：温和地提建议）",
+        "z": "要是你周日觉得无聊，可以去报个徒步俱乐部。",
+        "y": "tu pourrais + 不定式用条件式温和地提出建议，语气比 tu peux 更委婉 → pourrais。",
+        "g": "cond-advice-expect"
+      },
+      {
+        "k": "t",
+        "s": "Excusez-moi, [auriez]-vous un stylo à me prêter ?",
+        "a": [],
+        "h": "avoir（条件式：礼貌请求）",
+        "z": "打扰一下，您有笔可以借我用一下吗？",
+        "y": "auriez-vous … ? 用 avoir 的条件式礼貌地问对方有没有某物 → auriez。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "k": "t",
+        "s": "Si cela ne vous dérange pas, je [préférerais] m'asseoir près de la fenêtre.",
+        "a": ["préfèrerais"],
+        "h": "préférer（条件式：委婉表达偏好）",
+        "z": "如果不麻烦的话，我更想坐在窗边。",
+        "y": "je préférerais + 不定式委婉表达偏好；条件式写 préférerais（1990 年正字法也写 préfèrerais）。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "k": "t",
+        "s": "Bonjour, j'[aurais] besoin d'un renseignement sur les horaires d'ouverture.",
+        "a": [],
+        "h": "avoir（条件式：客气地提出需要）",
+        "z": "您好，我想咨询一下开放时间。",
+        "y": "j'aurais besoin de + 名词或不定式用条件式客气地表达需要 → aurais。",
+        "g": "cond-polite-wish"
+      },
+      {
+        "k": "f",
+        "s": "Avec un salaire plus élevé, je {paierais} mon loyer sans difficulté.",
+        "r": [],
+        "z": "工资要是高一些，我付房租就不成问题了。",
+        "y": "-ayer 动词的条件式词干可以把 y 改成 i（paierais），也可以保留 y（payerais），两种写法都对，原句正确。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "t",
+        "s": "Si les cerises étaient mûres, nous les [cueillerions] dès ce week-end.",
+        "a": [],
+        "h": "cueillir",
+        "z": "要是樱桃熟了，我们这个周末就去摘。",
+        "y": "cueillir 的将来时与条件式词干以 -er- 构成：cueiller-，nous 加 -ions → cueillerions。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "f",
+        "s": "Par ce froid, je {préférerais} rester à la maison.",
+        "r": [],
+        "z": "这么冷的天，我宁愿待在家里。",
+        "y": "préférer 的条件式传统写法是 préférerais，1990 年正字法也接受 préfèrerais，两种写法并存，原句正确。",
+        "g": "cond-stem-ortho"
+      },
+      {
+        "k": "f",
+        "s": "Bonjour, je {voudrais} deux baguettes et une tarte aux pommes, s'il vous plaît.",
+        "r": [],
+        "z": "您好，我想要两根法棍和一个苹果派。",
+        "y": "当下在店里点单用条件式 je voudrais；简单将来时 je voudrai 留给真正发生在将来的需求，原句正确。",
+        "g": "cond-vs-futur"
+      },
+      {
+        "k": "t",
+        "s": "Si tu les invitais, ils [viendraient] sûrement à ta fête.",
+        "a": [],
+        "h": "venir",
+        "z": "你要是邀请他们，他们肯定会来参加你的聚会。",
+        "y": "venir 的条件式词干是不规则的 viendr-，ils 加 -aient → viendraient。",
+        "g": "cond-irreg-stems"
       }
     ],
     "cond-incertain": [
@@ -835,14 +913,14 @@
         "g": "incertain-vs-other-cond"
       },
       {
-        "s": "Selon un journal sportif, l'attaquant [serait] blessé au genou depuis mardi.",
+        "s": "Dans « Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi », le conditionnel « serait » signale que [l'information vient du journal et reste à vérifier].",
         "x": [
-          ["doit être", "il doit être 表示说话人自己根据线索推断，而非转述媒体未证实消息"],
-          ["devait être", "devait être 用 devoir 未完成过去时表示过去当时的推断或原定安排，而非转述媒体未证实消息的条件式"],
-          ["soit", "虚拟式不能用于独立陈述句"]
+          ["le locuteur le déduit lui-même d'un indice", "说话人自己根据线索推断要用 devoir（il doit être blessé）；这里的条件式是转述报纸的消息"],
+          ["la blessure dépend d'une condition non réalisée", "句中没有 si 引导的假设条件；selon un journal 表明这是转述消息来源"],
+          ["le club a confirmé officiellement la blessure", "已经证实的消息用直陈式（il est blessé）；条件式恰恰表示尚未证实"]
         ],
-        "h": "转述媒体尚未证实的消息（非个人推断）",
-        "z": "据一家体育报称，这名前锋从周二起可能膝盖受伤了。",
+        "h": "判断条件式 serait 在这句话里的作用",
+        "z": "在「据一家体育报称，这名前锋从周二起膝盖受伤了」里，条件式 serait 表明消息来自报纸，尚待证实。",
         "y": "il doit être 表说话人自己的推断，转述他人尚未证实的消息用条件式 il serait。",
         "g": "incertain-vs-other-cond"
       },
@@ -968,11 +1046,16 @@
         "g": "incertain-sources"
       },
       {
-        "k": "f",
-        "s": "Ce soi-disant expert {n'a} jamais publié le moindre article.",
-        "r": [],
-        "z": "这位所谓的专家从没发表过一篇文章。",
-        "y": "soi-disant（不变形）表示说话人对这个头衔持保留态度；句子本身用直陈式陈述事实，原句正确。",
+        "k": "c",
+        "s": "Dans « Ce soi-disant expert n'a jamais publié le moindre article », « soi-disant » montre que [le locuteur doute que cette personne soit vraiment un expert].",
+        "x": [
+          ["le locuteur garantit que cette personne est un expert reconnu", "soi-disant 恰恰表示说话人不担保这个头衔，而是持保留态度"],
+          ["cette personne refuse qu'on l'appelle expert", "soi-disant 说的是「自称、所谓的」，不是本人拒绝这个称呼"],
+          ["l'expert parle de lui-même à la troisième personne", "soi-disant 是不变形的固定修饰语，意思是「所谓的」，与用第几人称说话无关"]
+        ],
+        "h": "判断 soi-disant 在这句话里的含义",
+        "z": "在「这位所谓的专家从没发表过一篇文章」里，soi-disant 表明说话人怀疑此人是否真是专家。",
+        "y": "soi-disant（不变形）放在名词前，表示说话人对这个头衔持保留态度：「所谓的、自称的」。",
         "g": "incertain-sources"
       },
       {
@@ -982,6 +1065,41 @@
         "z": "部长宣布工程将于三月开工。",
         "y": "déclarer que 是声明动词，转述明确的声明时接直陈式（这里是简单将来时），原句正确。",
         "g": "incertain-sources"
+      },
+      {
+        "k": "c",
+        "s": "Dans « Le directeur prétend qu'il n'a jamais reçu ce courrier », le verbe « prétend » indique que [le locuteur rapporte cette affirmation sans la garantir].",
+        "x": [
+          ["le locuteur confirme que le courrier n'est jamais arrivé", "prétendre que 恰恰不表示确认：说话人只是转述对方的说法，并不担保属实"],
+          ["le directeur a l'intention de ne pas répondre", "这里不是「打算做某事」：prétendre que + 从句的意思是「声称」"],
+          ["le directeur fait semblant de lire le courrier", "「假装」是 faire semblant de；法语的 prétendre que 是「声称」，不要按英语 pretend 理解"]
+        ],
+        "h": "判断 prétendre que 在这句话里的含义",
+        "z": "在「主任声称自己从没收到过这封信」里，动词 prétend 表明说话人只是转述这一说法，并不担保属实。",
+        "y": "prétendre que（声称）转述别人的说法，同时暗示说话人有所保留，后接直陈式。",
+        "g": "incertain-sources"
+      },
+      {
+        "k": "c",
+        "s": "Dans « Les volets sont fermés depuis une semaine : il doit être en vacances », « doit être » exprime [une déduction que le locuteur tire lui-même d'un indice].",
+        "x": [
+          ["une information rapportée d'après une source non vérifiée", "转述他人未证实的消息用条件式（il serait en vacances）；这里是说话人看到百叶窗关着，自己作出的推断"],
+          ["une obligation imposée par quelqu'un", "这里的 devoir 不是「必须」：没有人规定他去度假，而是根据线索推测「想必」"],
+          ["un projet déjà annoncé officiellement", "句中没有任何正式宣布，只有说话人看到的线索"]
+        ],
+        "h": "判断 doit être 在这句话里的含义",
+        "z": "在「百叶窗关了一个星期了：他想必是去度假了」里，doit être 表示说话人根据线索自己作出的推断。",
+        "y": "il doit être 是说话人自己的推断；转述别人未证实的消息才用条件式 il serait。",
+        "g": "incertain-vs-other-cond"
+      },
+      {
+        "k": "t",
+        "s": "D'après un proche du dossier, les deux parties [auraient] déjà signé l'accord, mais rien n'est officiel.",
+        "a": [],
+        "h": "avoir（未经证实的已完成事件：条件式过去时的助动词）",
+        "z": "据知情人士说，双方已经签署了协议，但还没有任何官方消息。",
+        "y": "déjà 说明动作已经完成，rien n'est officiel 说明消息未经证实：用条件式过去时 auraient signé。",
+        "g": "incertain-passe"
       }
     ],
     "subjonctif": [
@@ -1180,7 +1298,7 @@
       {
         "s": "Pour réussir cet examen, il faut [travailler] régulièrement.",
         "x": [
-          ["qu'il travaille", "泛指一般人都需要努力，不指定特定主语时用 il faut + 不定式"],
+          ["que travailler", "que 后面要有主语和变位动词；泛指的需要直接用 il faut + 不定式"],
           ["travaille", "il faut 后直接接不定式，不能接变位动词"],
           ["de travailler", "il faut 直接接不定式，中间不加 de"]
         ],
@@ -1892,7 +2010,7 @@
         "k": "t",
         "s": "Le médecin m'a dit [de rester] au lit pendant trois jours.",
         "a": [],
-        "h": "rester",
+        "h": "rester（别忘了前面的介词）",
         "z": "医生叫我卧床三天。",
         "y": "吩咐某人做某事可用 dire à qqn de + 不定式 → de rester。",
         "g": "subj-same-subject"
@@ -2026,10 +2144,10 @@
       {
         "k": "t",
         "s": "Je trouve que ce film [est] trop long.",
-        "a": [],
+        "a": ["était"],
         "h": "être",
         "z": "我觉得这部电影太长了。",
-        "y": "肯定句的 trouver que 表达看法，后接直陈式 → est。",
+        "y": "肯定句的 trouver que 表达看法，后接直陈式 → est（评价刚看完的电影时也可以说 était）。",
         "g": "subj-vs-esperer-penser"
       },
       {
@@ -2096,6 +2214,154 @@
         "z": "这是唯一能让所有人都接受的办法。",
         "y": "l'unique 与 le seul 一样，后面的关系从句常用虚拟式 soit 表达主观评价，原句正确。",
         "g": "subj-relative-superlative"
+      },
+      {
+        "k": "c",
+        "s": "Dans « — Je préfère partir demain. — Soit ! Mais préviens-moi avant », « Soit ! » signifie [« D'accord, je l'accepte »].",
+        "x": [
+          ["« Sois prudent »", "Soit ! 不是对 tu 说的命令式 sois，而是 être 的虚拟式第三人称固化成的应答语"],
+          ["« Ou bien »", "成对的 soit … soit … 才表示「或者……或者……」；单独成句的 Soit ! 表示让步式的同意"],
+          ["« Ce n'est pas possible »", "Soit ! 表示接受或让步，不表示拒绝"]
+        ],
+        "h": "判断独立成句的 Soit ! 的意思",
+        "z": "在「——我想明天再走。——行吧！不过提前告诉我一声」里，Soit ! 的意思是「好吧，我接受」。",
+        "y": "独立成句的 Soit !（词尾 t 要读出来）是虚拟式固定套语，表示让步式的同意：「行吧、就这样吧」。",
+        "g": "subj-independent"
+      },
+      {
+        "k": "f",
+        "s": "À la fin du discours, toute la salle a crié : « {Vive} les mariés ! »",
+        "r": [],
+        "h": "欢呼语里的固定写法，判断划线部分是否成立：划线部分对吗？有错就改正",
+        "z": "致辞结束时，全场高呼：「新人万岁！」",
+        "y": "Vive… ! 是来自 vivre 虚拟式的固定欢呼语；现代用法里 vive 通常不随后面的名词变复数，原句正确。",
+        "g": "subj-independent"
+      },
+      {
+        "k": "f",
+        "s": "Il parle assez fort pour que tout le monde l'{entende}.",
+        "r": [],
+        "z": "他说话声音够大，大家都听得见。",
+        "y": "assez … pour que 引导结果从句，和 trop … pour que 一样接虚拟式 → entende，原句正确。",
+        "g": "subj-b2-conjs"
+      },
+      {
+        "k": "f",
+        "s": "En admettant qu'il {dise} la vérité, il faudra tout de même vérifier ses comptes.",
+        "r": [],
+        "z": "就算他说的是真话，也还是得核查他的账目。",
+        "y": "en admettant que（假定、就算）接虚拟式 → dise，原句正确。",
+        "g": "subj-b2-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Ta mère veut que tu [sois] poli avec tout le monde.",
+        "a": [],
+        "h": "être",
+        "z": "你妈妈希望你对所有人都有礼貌。",
+        "y": "être 的虚拟式 tu 形式是 sois。",
+        "g": "subj-etre-avoir"
+      },
+      {
+        "k": "f",
+        "s": "« {Sois} gentil avec ta petite sœur ! »",
+        "r": [],
+        "h": "对 tu 说的命令句，判断划线形式是否成立：划线部分对吗？有错就改正",
+        "z": "「对你妹妹好一点！」",
+        "y": "这里的 sois 是 être 的命令式（对 tu），写法与虚拟式 que tu sois 相同，原句正确。",
+        "g": "subj-etre-avoir"
+      },
+      {
+        "k": "f",
+        "s": "« {Soyons} prudents : la route est verglacée. »",
+        "r": [],
+        "h": "对 nous 说的命令句，判断划线形式是否成立：划线部分对吗？有错就改正",
+        "z": "「咱们小心点：路面结冰了。」",
+        "y": "这里的 soyons 是 être 的命令式（对 nous），写法与虚拟式 que nous soyons 相同，原句正确。",
+        "g": "subj-etre-avoir"
+      },
+      {
+        "k": "t",
+        "s": "Nous regrettons que vous ne [puissiez] pas assister à la cérémonie.",
+        "a": [],
+        "h": "pouvoir",
+        "z": "很遗憾您不能出席典礼。",
+        "y": "regretter que 表达遗憾，从句用虚拟式 → puissiez。",
+        "g": "subj-triggers-emotion"
+      },
+      {
+        "k": "t",
+        "s": "Arrose bien ces plantes pour qu'aucune ne [meure] pendant l'été.",
+        "a": [],
+        "h": "mourir",
+        "z": "把这些植物浇透，免得夏天有哪棵枯死。",
+        "y": "mourir 单数和 ils 取现在时 ils meurent 的词干 meur- → meure。",
+        "g": "subj-two-stems"
+      },
+      {
+        "k": "c",
+        "s": "Bien qu'il [voie] mal de loin, il refuse de porter des lunettes.",
+        "x": [
+          ["voit", "voit 是直陈式，读音与 voie 相同；bien que 后要写虚拟式 voie"],
+          ["verra", "简单将来时；bien que 后接虚拟式"],
+          ["voye", "voir 的单数虚拟式取 ils voient 的词干 voi- → voie；voy- 只用于 nous / vous"]
+        ],
+        "h": "voir（注意同音异形）",
+        "z": "尽管他看远处看不清，他还是不肯戴眼镜。",
+        "y": "voit（直陈式）与 voie（虚拟式）同音；bien que 触发虚拟式，要写 voie。",
+        "g": "subj-two-stems"
+      },
+      {
+        "k": "t",
+        "s": "Je crains que vous ne me [croyiez] pas sur parole.",
+        "a": [],
+        "h": "croire",
+        "z": "我担心你们不会光凭我一句话就相信我。",
+        "y": "croire 在 nous / vous 上用词干 croy-，再加 -iez → croyiez（y 后的 i 不能漏）。",
+        "g": "subj-ier-yer"
+      },
+      {
+        "k": "f",
+        "s": "Il faut que je {paie} ma cotisation avant la fin du mois.",
+        "r": [],
+        "z": "我得在月底前交会费。",
+        "y": "payer 的单数虚拟式 paie 与 paye 两种写法都对，原句正确。",
+        "g": "subj-ier-yer"
+      },
+      {
+        "k": "t",
+        "s": "Elle travaille dans le salon sans que le bruit la [dérange].",
+        "a": [],
+        "h": "déranger",
+        "z": "她在客厅工作，噪音并不打扰她。",
+        "y": "sans que（主语不同）接虚拟式 → dérange。",
+        "g": "subj-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Pendant que tu [fais] la vaisselle, je range le salon.",
+        "a": [],
+        "h": "faire（pendant que 后的语式）",
+        "z": "你洗碗的时候，我收拾客厅。",
+        "y": "pendant que 表示同时，后接直陈式 → fais。",
+        "g": "subj-conjs"
+      },
+      {
+        "k": "f",
+        "s": "{Quoiqu'}elle habite loin, elle vient nous voir chaque semaine.",
+        "r": [],
+        "z": "尽管她住得远，她每周都来看我们。",
+        "y": "连写的 quoique（= bien que，尽管）引导让步从句；分写的 quoi que 才是「无论什么」，原句正确。",
+        "g": "subj-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Je suis sûr que tu [feras] bonne impression demain.",
+        "a": ["vas faire"],
+        "h": "faire（确信的将来事）",
+        "z": "我确信你明天会给人留下好印象。",
+        "y": "肯定句的 être sûr que 表示确信，后接直陈式；将来的事用简单将来时 → feras。",
+        "g": "subj-vs-esperer-penser"
       }
     ],
     "plus-que-parfait": [
@@ -2113,7 +2379,7 @@
         "s": "Avant ce voyage, Paul n'[avait jamais été] en Bretagne et n'avait eu aucune occasion d'y aller.",
         "x": [
           ["était jamais été", "être 自身作实义动词时助动词用 avoir，不用 être"],
-          ["a jamais été", "这是复合过去时，题目要求愈过去时"],
+          ["avait jamais était", "助动词 avait 后面要用过去分词 été，不能再接变位形式 était"],
           ["avait jamais eu", "动词用成了 avoir，这里表示「去过/在某地」要用 être 的分词 été"]
         ],
         "h": "être（愈过去时）",
@@ -2307,7 +2573,7 @@
         "x": [
           ["s'étaient téléphonées", "se 是间接宾语，过去分词不配合"],
           ["s'avaient téléphoné", "代词式动词用 être 作助动词"],
-          ["se sont téléphonées", "se 是间接宾语，过去分词不配合；而且这是复合过去时，题目要求愈过去时"]
+          ["se sont téléphonées", "se 是间接宾语（téléphoner à qqn），过去分词不配合，不能写 téléphonées"]
         ],
         "h": "se téléphoner（愈过去时）",
         "z": "开会前，两位女主任已经通过电话协调好立场。",
@@ -2766,6 +3032,32 @@
         "z": "我到的时候，他们已经全吃光了。",
         "y": "tout 在复合时态里放在助动词与过去分词之间 → avaient tout mangé。",
         "g": "pqp-adverbs"
+      },
+      {
+        "k": "t",
+        "s": "Il a retrouvé le village où il [avait vécu] dix ans plus tôt.",
+        "a": [],
+        "h": "vivre",
+        "z": "他又找到了自己十年前住过的那个村子。",
+        "y": "dix ans plus tôt 表明「住过」发生在「找到」之前，用愈过去时 → avait vécu。",
+        "g": "pqp-before-past"
+      },
+      {
+        "k": "t",
+        "s": "Elle était inquiète parce que son fils [n'avait pas appelé] de la journée.",
+        "a": [],
+        "h": "appeler（愈过去时，否定）",
+        "z": "她很担心，因为儿子一整天都没打电话。",
+        "y": "愈过去时的否定词 ne … pas 框住助动词：n'avait pas appelé。",
+        "g": "pqp-adverbs"
+      },
+      {
+        "k": "f",
+        "s": "Dans un conte : « Lorsque la reine {fut sortie} du château, les portes se refermèrent. »",
+        "r": [],
+        "z": "童话里写道：「王后走出城堡之后，大门又关上了。」",
+        "y": "fut sortie 是先过去时（être 的简单过去时 + 过去分词），在文学叙事里与简单过去时 se refermèrent 搭配，表示紧接在前完成的动作，原句正确。",
+        "g": "pqp-vs-passe-ant"
       }
     ],
     "gerondif": [
@@ -3282,6 +3574,68 @@
         "z": "一般来说，商店晚上七点关门。",
         "y": "en général 是「介词 en + 名词」的固定短语，不是副动词，原句正确。",
         "g": "ger-idioms"
+      },
+      {
+        "k": "c",
+        "s": "[Si tu pars] maintenant, tes enfants ne te verront pas avant demain.",
+        "x": [
+          ["En partant", "主句主语是 tes enfants，用副动词会变成「孩子们现在出发」；出发的人是 tu，主语不同"],
+          ["Tout en partant", "tout en 同样要求副动词与主句同主语，而这里出发的是 tu，不是 tes enfants"],
+          ["Partant", "句首独立的现在分词同样指向主句主语 tes enfants，主语仍不一致"]
+        ],
+        "h": "注意两个动作各自的主语",
+        "z": "你要是现在走，孩子们明天之前就见不到你了。",
+        "y": "条件的主语（tu）与主句主语（tes enfants）不同，不能用副动词，要用 si 从句。",
+        "g": "ger-same-subject"
+      },
+      {
+        "k": "t",
+        "s": "Tu gagneras du temps [en te préparant] la veille.",
+        "a": [],
+        "h": "se préparer",
+        "z": "你前一天准备好就能省时间。",
+        "y": "副动词里的自反代词随主句主语变化：主语是 tu → en te préparant。",
+        "g": "ger-pronouns"
+      },
+      {
+        "k": "f",
+        "s": "Ce sujet la gêne, mais elle se sent mieux {en en parlant} avec sa sœur.",
+        "r": [],
+        "h": "判断副动词里代词 en 的位置：划线部分对吗？有错就改正",
+        "z": "这个话题让她难堪，但跟姐姐聊过之后她好受些。",
+        "y": "代词 en（= de ce sujet）也放在介词 en 和现在分词之间，两个 en 连用是对的：en en parlant，原句正确。",
+        "g": "ger-pronouns"
+      },
+      {
+        "k": "f",
+        "s": "Je croyais ce trajet très long ; {en fait}, il ne dure que vingt minutes.",
+        "r": [],
+        "h": "判断划线短语是否成立（它是不是副动词？）：划线部分对吗？有错就改正",
+        "z": "我原以为这段路很远；其实只要二十分钟。",
+        "y": "en fait（其实）是「介词 en + 名词」的固定短语，不是副动词（副动词是 en + 现在分词，如 en faisant），原句正确。",
+        "g": "ger-idioms"
+      },
+      {
+        "k": "t",
+        "s": "Dès que la sonnerie a retenti, les élèves sont sortis de la classe [en courant].",
+        "a": [],
+        "h": "courir（表示移动方式）",
+        "z": "铃声一响，学生们就跑出了教室。",
+        "y": "法语用位移动词（sortir）加副动词表示移动方式：sortir en courant「跑着出去」。",
+        "g": "ger-meanings"
+      },
+      {
+        "k": "c",
+        "s": "Le guide a rassuré le groupe [en expliquant] le trajet étape par étape.",
+        "x": [
+          ["en explicant", "-quer 动词的现在分词保留 qu，不改成 c：expliquant"],
+          ["en expliquer", "en 后要接现在分词，不接不定式"],
+          ["en expliqué", "expliqué 是过去分词，不构成副动词"]
+        ],
+        "h": "辨认 -quer 动词的现在分词拼写（expliquer）",
+        "z": "导游一段一段地讲解路线，让全团人放了心。",
+        "y": "-quer 动词的现在分词保留 qu：expliquer → expliquant。",
+        "g": "ger-cer-spell"
       }
     ],
     "modaux": [
@@ -3327,7 +3681,7 @@
         "k": "c",
         "s": "Pour entrer dans cette salle, [il faut] présenter un badge.",
         "x": [
-          ["il doit", "devoir 需要明确的人或事物作主语，不用于泛指的无人称规则"],
+          ["il faut de", "il faut 直接接不定式，中间不加 de"],
           ["on faut", "falloir 只用无人称形式主语 il，不配 on"],
           ["tu faut", "falloir 只能用无人称 il faut，不配 tu"]
         ],
@@ -3396,7 +3750,7 @@
         "k": "c",
         "s": "Hier, le pont était fermé, donc [j'ai dû] faire un long détour et je suis arrivé en retard au bureau.",
         "x": [
-          ["j'aurais dû", "donc 与并列的 je suis arrivé 叙述的是昨天实际发生的事（且题前提示说明实际上不得不绕路），条件式过去时 j'aurais dû 表示本该做而未做或假设"],
+          ["j'aurais dû", "donc 与并列的 je suis arrivé 叙述的是昨天实际发生的事，条件式过去时 j'aurais dû 表示本该做而未做或假设"],
           ["je devrais", "条件式现在时说的是现在的建议，不合昨天已发生的事"],
           ["je dois", "现在时不配 Hier 和 était fermé"]
         ],
@@ -3409,11 +3763,11 @@
         "k": "c",
         "s": "Je ne [sais] pas nager parce que je n'ai jamais appris.",
         "x": [
-          ["peux", "pouvoir 侧重当下条件或机会；句中 n'ai jamais appris 指未学过这项本领，用 savoir 最贴切"],
+          ["peux", "pouvoir 说的是有没有条件、是否被允许；句中给出的原因是从没学过（n'ai jamais appris），学会的本领用 savoir"],
           ["connais", "connaître 后不接动词不定式"],
           ["dois", "devoir 表示义务或推测，与没学过游泳无关"]
         ],
-        "h": "选最贴切的说法：指学会的本领",
+        "h": "看句中给出的原因：是没学过，还是条件不允许",
         "z": "我不会游泳，因为从来没学过。",
         "y": "n'ai jamais appris 点明从未学过这项技能，表达学会的本领用 savoir + 不定式 → sais。",
         "g": "pouvoir-vs-savoir"
@@ -3479,15 +3833,15 @@
       },
       {
         "k": "c",
-        "s": "Tu [ne dois pas] conduire après avoir pris ce médicament.",
+        "s": "Tu [ne dois pas] conduire après avoir pris ce médicament : la notice l'interdit formellement.",
         "x": [
-          ["n'es pas obligé de", "表示「不必」，不是吃药后禁止开车的劝阻"],
-          ["n'as pas besoin de", "表示「不需要」，削弱成了可选而非禁止"],
-          ["ne peux ne pas", "双重否定语序累赘，不合此处明确禁止义"]
+          ["n'es pas obligé de", "ne pas être obligé de 表示「不必」（开不开都行），与后半句 la notice l'interdit（说明书明令禁止）矛盾"],
+          ["n'as pas besoin de", "ne pas avoir besoin de 表示「不需要」，同样留有选择余地，与后半句的 interdit 矛盾"],
+          ["ne faut pas", "falloir 只有无人称形式 il ne faut pas，不能用 tu 作主语"]
         ],
-        "h": "表达明确劝阻「不该、不许」",
-        "z": "吃了这种药之后不许开车。",
-        "y": "tu ne dois pas + 不定式表示明确劝阻或禁止「不该、不许」。",
+        "h": "看后半句：是「不许」还是「不必」",
+        "z": "吃了这种药之后不许开车：说明书明令禁止。",
+        "y": "后半句 la notice l'interdit 说明这是禁止：tu ne dois pas + 不定式表示「不该、不许」，不是「不必」。",
         "g": "prohibition-vs-unnecessary"
       },
       {
@@ -3644,13 +3998,13 @@
         "k": "c",
         "s": "[Pourriez-vous] me transmettre le compte rendu avant midi ?",
         "x": [
-          ["Pouvez-vous", "直陈式现在时语气较直接，题目要求用条件式提出委婉请求"],
-          ["Pourrez-vous", "简单将来时询问将来客观上能不能，而非条件式委婉请求"],
-          ["Pouviez-vous", "未完成过去时指向过去能力，不用于当下委婉请求"]
+          ["Pouvriez-vous", "pouvoir 的条件式词干是不规则的 pourr-，没有 pouvriez 这个形式"],
+          ["Pouvoiriez-vous", "条件式不能直接在不定式 pouvoir 后加词尾，词干要换成 pourr-"],
+          ["Puissiez-vous", "虚拟式倒装 Puissiez-vous 只用于书面祝愿（「愿您……」），不能用来提问"]
         ],
-        "h": "pouvoir（用条件式提出客气委婉请求）",
+        "h": "pouvoir（条件式：客气地请求）",
         "z": "请问您能否在中午前把会议纪要发给我？",
-        "y": "pouvoir 条件式现在时倒装 Pourriez-vous 是最常用的委婉礼貌请求方式。",
+        "y": "pouvoir 的条件式词干是 pourr-：Pourriez-vous … ? 是常用的委婉礼貌请求。",
         "g": "pouvoir-cond"
       },
       {
@@ -3713,7 +4067,7 @@
         "k": "c",
         "s": "Hier, grâce à son aide, nous [avons pu] réparer la fuite avant la nuit.",
         "x": [
-          ["pouvions", "未完成过去时只说当时具备条件，不交代最终修好没有"],
+          ["avons pus", "pouvoir 的过去分词 pu 不变形，不随主语 nous 加 s"],
           ["pourrions", "条件式现在时表现在或将来的假设，不能搭配指向昨天的 Hier"],
           ["savions", "savoir 表示本来就会，不表达多亏帮忙才成功做到"]
         ],
@@ -3737,7 +4091,7 @@
         "x": [
           ["a pu", "复合过去时指某一次具体的成功，不合年轻时的长期能力描述"],
           ["pourra", "简单将来时与 Dans sa jeunesse 冲突"],
-          ["aurait pu", "条件式过去时表过去未实现的假设（本可以），而本题描述爷爷年轻时实际具备的长期能力，用未完成过去时 pouvait"]
+          ["aurait pu", "条件式过去时表示「本可以」却没做；句中 Dans sa jeunesse … des heures 说的是他年轻时确实具备的长期能力，用未完成过去时 pouvait"]
         ],
         "h": "pouvoir（当时具备长期能力与条件，不指某一次）",
         "z": "年轻的时候，我爷爷能在山里连走好几个小时。",
@@ -3761,9 +4115,9 @@
         "k": "c",
         "s": "Les conditions lui convenaient et rien ne l'empêchait d'accepter l'offre, mais elle [n'a pas voulu] signer.",
         "x": [
-          ["n'a pas pu", "n'a pas pu 表示客观受阻没能做成，与句中 rien ne l'empêchait 及题前「主观拒绝」语境矛盾"],
-          ["n'a pas su", "n'a pas su 表示不懂得或没能设法做到，不表主观拒绝"],
-          ["n'a pas dû", "n'a pas dû 多表推测「大概没有」，不表主观拒绝"]
+          ["n'a pas pu", "n'a pas pu 表示客观受阻没能做成，与句中 rien ne l'empêchait（没有任何阻碍）矛盾"],
+          ["n'a pas su", "n'a pas su 表示不懂得怎么做或没能设法做到；句中说条件合适、无人阻拦，不签是她自己不愿意"],
+          ["n'a pas voulue", "助动词是 avoir，前面又没有直接宾语，过去分词 voulu 不配合，不能写 voulue"]
         ],
         "h": "表达主观上不愿、拒绝，而非客观不能",
         "z": "条件符合她的要求，也没什么阻拦她接受这份邀约，但她不愿签字。",
@@ -3873,7 +4227,7 @@
         "x": [
           ["Peux-je", "法语中没有 Peux-je 这一倒装形式"],
           ["Pouvoir-je", "不定式不能直接与主语倒装"],
-          ["Pourrai-je", "简单将来时询问将来能否，而非条件式委婉请求"]
+          ["Pourais-je", "pouvoir 的条件式词干是 pourr-，要写两个 r：Pourrais-je"]
         ],
         "h": "选比 Puis-je 更委婉的正式请求倒装形式（pouvoir）",
         "z": "请问我能否与主任稍微谈一下？",
@@ -3955,14 +4309,14 @@
       },
       {
         "k": "c",
-        "s": "Dans un récit au passé, le passé récent s'emploie habituellement à l'imparfait : il [venait de] sortir.",
+        "s": "Hier, quand je suis arrivé chez Paul, il n'était plus là : il [venait de] sortir.",
         "x": [
-          ["est venu de", "venir de 表近过去时通常不用复合过去时"],
-          ["viendra de", "venir de 表近过去时通常不用简单将来时"],
-          ["sera venu de", "venir de 表近过去时通常不用先将来时"]
+          ["est venu de", "表示「刚刚」的 venir de 不用复合过去时；过去叙事里用未完成过去时 venait de"],
+          ["viendra de", "表示「刚刚」的 venir de 不用简单将来时，而且这里叙述的是昨天的事"],
+          ["était venu de", "表示「刚刚」的 venir de 不用愈过去时等复合时态；过去当时的「刚刚」用 venait de"]
         ],
-        "h": "venir（过去叙事里的近过去时）",
-        "z": "在过去叙事里，近过去时通常用未完成过去时：他刚出去。",
+        "h": "venir de（昨天当时的「刚刚」）",
+        "z": "昨天我到保罗家时，他已经不在了：他刚出去。",
         "y": "近过去时（venir de）和近将来时（aller + 不定式）通常只用现在时或未完成过去时，过去叙事用 venait de。",
         "g": "periphrases-syntax"
       },
@@ -4198,6 +4552,97 @@
         "z": "今天早上他很累。",
         "y": "être 表示持续状态，通常不用 être en train de，直接用现在时 → il est très fatigué。",
         "g": "en-train-de-no-state"
+      },
+      {
+        "k": "c",
+        "s": "Le ciel était tout noir : il [allait] pleuvoir quand nous avons enfin atteint le refuge.",
+        "x": [
+          ["est allé", "近将来时的 aller 不用复合过去时（表天气的 il 也不可能「去」下雨）；过去叙事里用未完成过去时 allait"],
+          ["ira", "近将来时的 aller 不用简单将来时，而且这里叙述的是过去的事"],
+          ["était allé", "近将来时的 aller 不用愈过去时等复合时态；过去当时的「眼看要」用 allait"]
+        ],
+        "h": "aller（过去当时的「眼看要」）",
+        "z": "天黑压压的：我们总算赶到山间小屋时，眼看就要下雨了。",
+        "y": "近将来时 aller + 不定式通常只用现在时或未完成过去时；过去叙事里说「当时眼看要」用 allait。",
+        "g": "periphrases-syntax"
+      },
+      {
+        "k": "c",
+        "s": "Chaque visiteur [doit] présenter un badge à l'entrée.",
+        "x": [
+          ["faut", "falloir 只有无人称形式 il faut，不能用 chaque visiteur 作主语"],
+          ["doit de", "devoir 表示义务时直接接不定式，不加 de"],
+          ["devoit", "devoir 的现在时第三人称单数是 doit，没有 devoit 这个形式"]
+        ],
+        "h": "有明确主语时表达义务",
+        "z": "每位访客都必须在入口出示胸牌。",
+        "y": "有明确主语（chaque visiteur）时用 devoir；泛指「需要」才用无人称 il faut。",
+        "g": "devoir-obligation-guess"
+      },
+      {
+        "k": "c",
+        "s": "Ton frère tousse depuis une semaine : il [devrait] consulter un médecin.",
+        "x": [
+          ["devoirait", "devoir 的条件式词干是不规则的 devr-，不能按原形拼成 devoirait"],
+          ["deverait", "devoir 的条件式词干是 devr-，中间没有 e，不写 deverait"],
+          ["saurait", "savoir + 不定式表示学会的本领，不能用来提建议"]
+        ],
+        "h": "devoir",
+        "z": "你弟弟咳了一个星期了：他应该去看医生。",
+        "y": "devoir 的条件式现在时用来温和地提建议，第三人称单数是 devrait。",
+        "g": "devoir-cond-past"
+      },
+      {
+        "k": "t",
+        "s": "L'entrée est libre : vous [n'avez pas besoin de] réserver.",
+        "a": [],
+        "h": "avoir besoin de（否定：不必）",
+        "z": "免费入场：你们不必预订。",
+        "y": "ne pas avoir besoin de + 不定式表示「不必、不需要」→ n'avez pas besoin de。",
+        "g": "prohibition-vs-unnecessary"
+      },
+      {
+        "k": "t",
+        "s": "Le toit fuit de plus en plus : il [faudrait] le faire réparer avant l'hiver.",
+        "a": [],
+        "h": "falloir（条件式：最好……）",
+        "z": "屋顶漏得越来越厉害：最好在入冬前找人修好。",
+        "y": "il faudrait + 不定式用条件式表示「最好、应当」，语气比 il faut 缓和。",
+        "g": "prohibition-vs-unnecessary"
+      },
+      {
+        "k": "f",
+        "s": "À l'entrée du parc, un panneau précise : {Interdit de} marcher sur les pelouses.",
+        "r": [],
+        "h": "判断公共告示的写法是否成立：划线部分对吗？有错就改正",
+        "z": "公园入口的牌子上写着：禁止践踏草坪。",
+        "y": "告示常省略 il est，直接写 Interdit de + 不定式，原句正确。",
+        "g": "prohibition-vs-unnecessary"
+      },
+      {
+        "k": "t",
+        "s": "Après des heures de négociation, ils sont [parvenus à] trouver un accord.",
+        "a": [],
+        "h": "parvenir + 介词（注意配合）",
+        "z": "经过数小时谈判，他们终于达成了协议。",
+        "y": "parvenir à + 不定式表示「终于做到」；助动词用 être，过去分词与主语 ils 配合 → parvenus à。",
+        "g": "permission-ability-phrases"
+      },
+      {
+        "k": "f",
+        "s": "Grâce à ces exemples, je {suis en train de comprendre} la différence entre ces deux temps.",
+        "r": [],
+        "z": "多亏这些例子，我正渐渐弄懂这两个时态的区别。",
+        "y": "comprendre 在这里表示逐步弄懂的过程，而不是静止的状态，可以用 être en train de，原句正确。",
+        "g": "en-train-de-no-state"
+      },
+      {
+        "k": "f",
+        "s": "Ce retard est {dû à} une panne de signalisation.",
+        "r": [],
+        "z": "这次晚点是信号故障造成的。",
+        "y": "dû à 随主语配合：主语 ce retard 是阳性单数，写带长音符的 dû，原句正确。",
+        "g": "devoir-du-ortho"
       }
     ]
   }

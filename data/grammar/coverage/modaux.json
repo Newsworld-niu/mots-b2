@@ -146,7 +146,8 @@
         "Les candidats doivent présenter une pièce d'identité, et il faut arriver en avance."
       ],
       "drills": [
-        { "s": "Pour entrer dans cette salle, il faut présenter un badge." }
+        { "s": "Pour entrer dans cette salle, il faut présenter un badge." },
+        { "s": "Chaque visiteur doit présenter un badge à l'entrée." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il faut 与 devoir 对比", "status": "unchecked" }
@@ -182,11 +183,13 @@
       "claim": "devoir 条件式现在时（devrais / devrait / devriez）用来温和提建议。",
       "cue": "用于温和提建议或表达合理预计",
       "examples": [
-        "Vous devriez rester au chaud pendant deux ou trois jours."
+        "Vous devriez rester au chaud pendant deux ou trois jours.",
+        "Tu {v:devrais} appeler ta sœur, et elle {v:devrait} consulter un spécialiste."
       ],
       "drills": [
         { "s": "Tu devrais te reposer, tu as l'air fatigué." },
-        { "s": "Vous devriez rester au chaud pendant deux ou trois jours." }
+        { "s": "Vous devriez rester au chaud pendant deux ou trois jours." },
+        { "s": "Ton frère tousse depuis une semaine : il devrait consulter un médecin." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 条件式提建议", "status": "unchecked" }
@@ -296,7 +299,8 @@
         "Hier j'ai dû rentrer à pied, mais j'aurais dû vérifier l'horaire du dernier bus."
       ],
       "drills": [
-        { "s": "Hier, le pont était fermé, donc j'ai dû faire un long détour et je suis arrivé en retard au bureau." }
+        { "s": "Hier, le pont était fermé, donc j'ai dû faire un long détour et je suis arrivé en retard au bureau." },
+        { "s": "J'aurais dû t'écouter : maintenant, c'est trop tard." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ai dû 与 aurais dû 对比", "status": "unchecked" }
@@ -500,7 +504,7 @@
         "Tu ne dois pas conduire si tu es fatigué, et il n'est pas nécessaire de partir ce soir."
       ],
       "drills": [
-        { "s": "Tu ne dois pas conduire après avoir pris ce médicament." }
+        { "s": "Tu ne dois pas conduire après avoir pris ce médicament : la notice l'interdit formellement." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne pas devoir 表禁止或劝阻", "status": "unchecked" }
@@ -520,7 +524,8 @@
       ],
       "drills": [
         { "s": "Il n'est pas nécessaire d'imprimer le billet : la version sur téléphone suffit." },
-        { "s": "Il n'est pas nécessaire que Romain vienne dès huit heures." }
+        { "s": "Il n'est pas nécessaire que Romain vienne dès huit heures." },
+        { "s": "L'entrée est libre : vous n'avez pas besoin de réserver." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "非必要情态短语", "status": "unchecked" }
@@ -538,7 +543,8 @@
         "Hier, il a fallu refaire tout le calcul ; il faudrait vérifier les chiffres plus tôt."
       ],
       "drills": [
-        { "s": "Hier soir, il a fallu appeler un serrurier pour ouvrir la porte." }
+        { "s": "Hier soir, il a fallu appeler un serrurier pour ouvrir la porte." },
+        { "s": "Le toit fuit de plus en plus : il faudrait le faire réparer avant l'hiver." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "falloir 时态变位", "status": "unchecked" }
@@ -556,7 +562,8 @@
         "Défense de fumer dans les couloirs ; interdit de stationner devant le portail."
       ],
       "drills": [
-        { "s": "Sur la porte de l'atelier, le panneau indique : Défense d'entrer sans casque." }
+        { "s": "Sur la porte de l'atelier, le panneau indique : Défense d'entrer sans casque." },
+        { "s": "À l'entrée du parc, un panneau précise : Interdit de marcher sur les pelouses." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "无动词禁止告示结构", "status": "unchecked" }
@@ -1004,7 +1011,8 @@
       "claim": "过去叙事里 a pu 多表示做成了（也可表推测），n'a pas pu 表示客观受阻没能做成。",
       "cue": "a pu 多表示最终做成了",
       "examples": [
-        "Malgré la foule, nous avons pu obtenir deux places au premier rang."
+        "Malgré la foule, nous avons pu obtenir deux places au premier rang.",
+        "Il {v:n'a pas voulu} signer le contrat, alors que sa collègue {v:n'a pas pu} venir à temps."
       ],
       "drills": [
         { "s": "Hier, grâce à son aide, nous avons pu réparer la fuite avant la nuit." },
@@ -1421,7 +1429,8 @@
       ],
       "drills": [
         { "s": "Après plusieurs essais, elle a réussi à débloquer la serrure." },
-        { "s": "Cette bourse lui a permis de poursuivre ses recherches à Lyon." }
+        { "s": "Cette bourse lui a permis de poursuivre ses recherches à Lyon." },
+        { "s": "Après des heures de négociation, ils sont parvenus à trouver un accord." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "réussir à、parvenir à 与 permettre de", "status": "unchecked" }
@@ -1498,10 +1507,11 @@
       "claim": "近过去时（venir de）和近将来时（aller + 不定式）通常只用现在时或未完成过去时。",
       "cue": "通常只用现在时或未完成过去时",
       "examples": [
-        "En ce moment il va pleuvoir ; hier soir aussi, il allait pleuvoir quand nous venions de rentrer."
+        "Regarde le ciel : il {v:va} pleuvoir. Hier soir aussi, il {v:allait} pleuvoir quand nous {v:venions de} rentrer."
       ],
       "drills": [
-        { "s": "Dans un récit au passé, le passé récent s'emploie habituellement à l'imparfait : il venait de sortir." }
+        { "s": "Hier, quand je suis arrivé chez Paul, il n'était plus là : il venait de sortir." },
+        { "s": "Le ciel était tout noir : il allait pleuvoir quand nous avons enfin atteint le refuge." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "近过去与近将来半助动词的时态限制", "status": "unchecked" }
@@ -1687,7 +1697,8 @@
         "À force de pratiquer, il est en train de comprendre la nuance et de devenir plus à l'aise."
       ],
       "drills": [
-        { "s": "Peu à peu, elle est en train de devenir beaucoup plus à l'aise à l'oral." }
+        { "s": "Peu à peu, elle est en train de devenir beaucoup plus à l'aise à l'oral." },
+        { "s": "Grâce à ces exemples, je suis en train de comprendre la différence entre ces deux temps." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "状态变化过程中的进行体", "status": "unchecked" }
@@ -1753,7 +1764,8 @@
       ],
       "drills": [
         { "s": "La facture due avant vendredi a bien été réglée." },
-        { "s": "Les sommes dues aux fournisseurs seront virées demain." }
+        { "s": "Les sommes dues aux fournisseurs seront virées demain." },
+        { "s": "Il a dû boire du café très fort pour rester éveillé." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "过去分词 dû 的长音符规则", "status": "unchecked" }
@@ -1796,7 +1808,8 @@
         "Ce retard est dû à la tempête, et cette coupure est due au vent fort."
       ],
       "drills": [
-        { "s": "Cette annulation est due aux fortes rafales de vent." }
+        { "s": "Cette annulation est due aux fortes rafales de vent." },
+        { "s": "Ce retard est dû à une panne de signalisation." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "dû à 配合与长音符", "status": "unchecked" }

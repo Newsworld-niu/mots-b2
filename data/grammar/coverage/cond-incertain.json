@@ -108,7 +108,10 @@
       "rule": "incertain-passe",
       "claim": "条件式过去时由助动词 aurait / serait（等条件式）加过去分词构成。",
       "cue": "助动词 aurait / serait + 过去分词",
-      "examples": ["Le cambrioleur {v:serait entré} par une fenêtre du rez-de-chaussée."],
+      "examples": [
+        "Le cambrioleur {v:serait entré} par une fenêtre du rez-de-chaussée.",
+        "L'accident {v:aurait fait} trois blessés légers."
+      ],
       "drills": [
         { "s": "D'après la police, le cambrioleur serait entré par la fenêtre de la cuisine." },
         { "s": "Rien n'est encore confirmé, mais l'orage d'hier soir aurait causé d'importants dégâts dans les vignobles." }
@@ -140,10 +143,15 @@
       "rule": "incertain-passe",
       "claim": "把「是否已核实」与「是否已完成」分开判断，结合 hier、déjà 等线索与上下文定过去时。",
       "cue": "把「是否已核实」与「是否已完成」分开看",
-      "examples": ["L'accident {v:aurait fait} trois blessés légers."],
+      "examples": [
+        "L'accident {v:aurait fait} trois blessés légers.",
+        "Le suspect n'{v:aurait} pas {v:agi} seul hier soir.",
+        "Selon le club, le joueur {v:aurait} déjà {v:signé} son nouveau contrat."
+      ],
       "drills": [
         { "s": "Selon la police, le suspect aurait quitté le pays hier soir." },
-        { "s": "D'après une information non vérifiée, une équipe d'archéologues aurait découvert une mosaïque romaine sous la place la semaine dernière, mais le ministère de la Culture n'a encore rien confirmé." }
+        { "s": "D'après une information non vérifiée, une équipe d'archéologues aurait découvert une mosaïque romaine sous la place la semaine dernière, mais le ministère de la Culture n'a encore rien confirmé." },
+        { "s": "D'après un proche du dossier, les deux parties auraient déjà signé l'accord, mais rien n'est officiel." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "未证实信息的时间锚定", "status": "unchecked" }
@@ -188,8 +196,14 @@
       "rule": "incertain-vs-ind",
       "claim": "表达不担保时常配合 selon / d'après + 来源与条件式。",
       "cue": "常配 selon、d'après + 来源",
-      "examples": ["{p:D'après} plusieurs témoins, la route {v:serait} toujours bloquée."],
-      "drills": [{ "s": "Selon certaines sources, le chanteur préparerait un nouvel album." }],
+      "examples": [
+        "{p:D'après} plusieurs témoins, la route {v:serait} toujours bloquée.",
+        "{p:Selon} certaines sources, le festival {v:serait} annulé cette année."
+      ],
+      "drills": [
+        { "s": "Selon certaines sources, le chanteur préparerait un nouvel album." },
+        { "s": "Le syndicat a confirmé la grève de mardi, mais la direction refuserait pour l'instant toute hausse de salaire, d'après des sources internes non vérifiées." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "selon / d'après 与条件式", "status": "unchecked" }
       ],
@@ -237,8 +251,14 @@
       "rule": "incertain-vs-ind",
       "claim": "识别 c'est officiel、a confirmé 等确认标志，选用直陈式。",
       "cue": "确认标志如 c'est officiel、a confirmé",
-      "examples": ["Le ministre l'a confirmé : la réforme {v:a été adoptée} hier."],
-      "drills": [{ "s": "C'est officiel, le comité olympique vient de le confirmer : les épreuves de voile auront lieu à Marseille." }],
+      "examples": [
+        "Le ministre l'a confirmé : la réforme {v:a été adoptée} hier.",
+        "C'est officiel : le festival {v:aura} lieu du 3 au 6 juillet."
+      ],
+      "drills": [
+        { "s": "C'est officiel, le comité olympique vient de le confirmer : les épreuves de voile auront lieu à Marseille." },
+        { "s": "Le ministre l'a confirmé : la réforme serait adoptée hier." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "确凿事实语境标志", "status": "unchecked" }
       ],
@@ -638,7 +658,10 @@
       "claim": "区分 il doit être（说话人自己推断）与 il serait（转述他人未证实消息）。",
       "cue": "分清 il doit être（我推断）vs il serait（别人说）",
       "examples": ["À mon avis, il {v:doit être} malade ; {p:selon} ses collègues, il {v:serait} en congé."],
-      "drills": [{ "s": "Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi." }],
+      "drills": [
+        { "s": "Dans « Selon un journal sportif, l'attaquant serait blessé au genou depuis mardi », le conditionnel « serait » signale que l'information vient du journal et reste à vérifier." },
+        { "s": "Dans « Les volets sont fermés depuis une semaine : il doit être en vacances », « doit être » exprime une déduction que le locuteur tire lui-même d'un indice." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态推测 devoir 与条件式传闻对比", "status": "unchecked" }
       ],
@@ -726,7 +749,8 @@
       ],
       "drills": [
         { "s": "L'auteur présumé du vol a été entendu par les enquêteurs ce matin." },
-        { "s": "Ce soi-disant expert n'a jamais publié le moindre article." }
+        { "s": "Dans « Ce soi-disant expert n'a jamais publié le moindre article », « soi-disant » montre que le locuteur doute que cette personne soit vraiment un expert." },
+        { "s": "Dans « Le directeur prétend qu'il n'a jamais reçu ce courrier », le verbe « prétend » indique que le locuteur rapporte cette affirmation sans la garantir." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "言据保留的词汇手段", "status": "unchecked" }

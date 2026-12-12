@@ -103,7 +103,8 @@
       "drills": [
         { "s": "Il s'est fait mal en finissant le chantier." },
         { "s": "En buvant davantage d'eau, tu auras moins mal à la tête." },
-        { "s": "On gagne du temps en prenant le métro aux heures de pointe." }
+        { "s": "On gagne du temps en prenant le métro aux heures de pointe." },
+        { "s": "Elle s'est blessée en faisant du ski." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "常见动词现在分词词干", "status": "unchecked" }
@@ -381,10 +382,12 @@
       "claim": "表达移动方式时常用位移动词加副动词（如 sortir / traverser en courant）。",
       "cue": "如移动方式 sortir / traverser en courant",
       "examples": [
-        "Elle a traversé la rue en courant pour ne pas rater le bus."
+        "Elle a traversé la rue en courant pour ne pas rater le bus.",
+        "Les enfants sont sortis de l'école {k:en} {v:courant}."
       ],
       "drills": [
-        { "s": "L'enfant a traversé la cour en courant pour rejoindre sa mère." }
+        { "s": "L'enfant a traversé la cour en courant pour rejoindre sa mère." },
+        { "s": "Dès que la sonnerie a retenti, les élèves sont sortis de la classe en courant." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "位移动词配方式副动词", "status": "unchecked" }
@@ -458,11 +461,13 @@
       "claim": "两个动作主语不同时，改用 quand、pendant que 或 si 引导的从句。",
       "cue": "如果两个动作的主语不同，改用 quand、pendant que 或 si 从句",
       "examples": [
-        "Le téléphone a sonné pendant que je prenais ma douche."
+        "Le téléphone a sonné pendant que je prenais ma douche.",
+        "{k:Quand} je suis sorti du métro, la pluie a commencé ; {k:si} tu arrives en retard, le guide ne t'attendra pas."
       ],
       "drills": [
         { "s": "Le téléphone a sonné pendant que je prenais ma douche." },
-        { "s": "Quand nous sommes arrivés au sommet, une pluie glaciale s'est mise à tomber." }
+        { "s": "Quand nous sommes arrivés au sommet, une pluie glaciale s'est mise à tomber." },
+        { "s": "Si tu pars maintenant, tes enfants ne te verront pas avant demain." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "主语不同时的从句替代", "status": "unchecked" }
@@ -690,10 +695,12 @@
       "claim": "-guer / -quer 动词的现在分词保留 gu / qu（如 en naviguant），读到能认。",
       "cue": "-guer / -quer 动词的现在分词保留 gu / qu",
       "examples": [
-        "Ils ont longé la côte en naviguant à la voile."
+        "Ils ont longé la côte en naviguant à la voile.",
+        "Elle a rassuré tout le monde {k:en} {v:expliquant} la situation."
       ],
       "drills": [
-        { "s": "Les marins ont longé l'île en naviguant près de la côte." }
+        { "s": "Les marins ont longé l'île en naviguant près de la côte." },
+        { "s": "Le guide a rassuré le groupe en expliquant le trajet étape par étape." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "-guer / -quer 现在分词与派生形容词拼写", "status": "unchecked" }
@@ -728,11 +735,15 @@
       "cue": "自反代词须随主句主语人称变化",
       "examples": [
         "J'ai oublié mon parapluie en me dépêchant de sortir.",
-        "Nous avons découvert ce café en nous promenant au bord du canal."
+        "Nous avons découvert ce café en nous promenant au bord du canal.",
+        "Tu te détendras {k:en} {c:te} {v:promenant} ; Léa s'est blessée {k:en} {c:se} {v:coiffant} ; vous gagnerez du temps {k:en} {c:vous} {v:organisant}."
       ],
       "drills": [
         { "s": "J'ai oublié mon parapluie en me dépêchant de sortir." },
-        { "s": "En vous organisant mieux, vous finirez ce dossier avant vendredi." }
+        { "s": "En vous organisant mieux, vous finirez ce dossier avant vendredi." },
+        { "s": "Il s'est cogné la tête en se levant trop brusquement." },
+        { "s": "Tu gagneras du temps en te préparant la veille." },
+        { "s": "Nous avons découvert ce petit café en se promenant le long du canal." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词副动词的自反代词人称", "status": "unchecked" }
@@ -790,11 +801,13 @@
       "claim": "双代词及 y / en 在副动词中同样夹在 en 与分词之间（en le lui disant、en y allant），读到能认。",
       "cue": "双代词以及 y / en 也夹在中间",
       "examples": [
-        "Tu l'aideras en le lui disant franchement et en y allant avec lui."
+        "Tu l'aideras en le lui disant franchement et en y allant avec lui.",
+        "On comprend mieux ses problèmes {k:en} {c:en} {v:parlant} à un ami."
       ],
       "drills": [
         { "s": "Tu l'aideras en le lui expliquant calmement." },
-        { "s": "Il a retrouvé son chemin en y réfléchissant quelques secondes." }
+        { "s": "Il a retrouvé son chemin en y réfléchissant quelques secondes." },
+        { "s": "Ce sujet la gêne, mais elle se sent mieux en en parlant avec sa sœur." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词中的双代词与 y / en", "status": "unchecked" }
@@ -1062,7 +1075,8 @@
       ],
       "drills": [
         { "s": "Parmi les locutions en « en », en retard n'est pas un gérondif mais « en + nom »." },
-        { "s": "En général, les magasins ferment à dix-neuf heures." }
+        { "s": "En général, les magasins ferment à dix-neuf heures." },
+        { "s": "Je croyais ce trajet très long ; en fait, il ne dure que vingt minutes." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "介词 en + 名词短语与副动词区分", "status": "unchecked" }

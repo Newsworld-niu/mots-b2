@@ -15,7 +15,8 @@
       "claim": "愈过去时由 avoir 或 être 的未完成过去时加过去分词构成。",
       "cue": "未完成过去时（avais… / étais…）加过去分词构成",
       "examples": [
-        "Ce matin-là, j'avais choisi le train de sept heures."
+        "Ce matin-là, j'avais choisi le train de sept heures.",
+        "Quand je suis rentré, mes parents {v:étaient} déjà {v:partis}."
       ],
       "drills": [
         { "s": "Ce matin-là, nous connaissions déjà le chemin parce que nous y étions passés la veille." },
@@ -199,13 +200,16 @@
       "claim": "déjà、la veille、auparavant、… plus tôt 常提示更早动作，但 déjà 不单独决定时态，过去参照点可由上文提供。",
       "cue": "注意 déjà 本身不决定时态，要看是否早于过去参照点",
       "examples": [
-        "La veille, il avait plu toute la nuit sur la vallée.",
-        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt, puis je l'ai rangé dans ma bibliothèque."
+        "La veille, il {v:avait plu} toute la nuit sur la vallée ; deux jours auparavant, il {v:avait} même {v:neigé}.",
+        "J'ai retrouvé le livre que j'avais acheté deux ans plus tôt, puis je l'ai rangé dans ma bibliothèque.",
+        "Quand je suis arrivé au cinéma, le film {v:avait} déjà {v:commencé}."
       ],
       "drills": [
         { "s": "Hier, j'ai revu Marc. Il avait quitté son poste deux mois auparavant." },
         { "s": "Tu veux goûter ? Merci, j'ai déjà mangé ce midi." },
-        { "s": "Il n'a pas reconnu sa ville natale : tout avait changé depuis son départ." }
+        { "s": "Il n'a pas reconnu sa ville natale : tout avait changé depuis son départ." },
+        { "s": "Olivier a facilement réussi son entretien parce qu'il avait préparé toutes les questions la veille." },
+        { "s": "Il a retrouvé le village où il avait vécu dix ans plus tôt." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "愈过去时的语境参照点与时间状语", "status": "unchecked" }
@@ -371,7 +375,8 @@
       "cue": "带直接宾语时改用 avoir",
       "examples": [
         "Nathalie avait déjà descendu ses valises avant l'arrivée du taxi.",
-        "À notre arrivée, le voisin {v:avait} déjà {v:sorti} les poubelles et {v:monté} le courrier."
+        "À notre arrivée, le voisin {v:avait} déjà {v:sorti} les poubelles et {v:monté} le courrier.",
+        "Avant la pluie, elle {v:avait rentré} le linge."
       ],
       "drills": [
         { "s": "Avant l'orage, Lucas avait rentré tous les vélos dans le garage." },
@@ -801,11 +806,13 @@
       "claim": "否定词 ne … pas / jamais / rien 框住未完成过去时的助动词。",
       "cue": "框住未完成过去时的助动词",
       "examples": [
-        "Je ne connaissais pas cette région : je n'y étais jamais allé."
+        "Je ne connaissais pas cette région : je n'y étais jamais allé.",
+        "Ce jour-là, il n'{v:avait} {k:pas} {v:déjeuné} et n'{v:avait} {k:rien} {v:bu} depuis le matin."
       ],
       "drills": [
         { "s": "Je ne connaissais pas cette ville : je n'y étais jamais allé." },
-        { "s": "À vingt ans, il n'avait rien oublié de son enfance." }
+        { "s": "À vingt ans, il n'avait rien oublié de son enfance." },
+        { "s": "Elle était inquiète parce que son fils n'avait pas appelé de la journée." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态中的否定词位置", "status": "unchecked" }
@@ -822,7 +829,8 @@
       "examples": [
         "Hier, elle était épuisée parce qu'elle avait mal dormi la nuit précédente.",
         "Ce film, je {c:l'}{v:avais} {k:déjà} {v:vu} avant sa sortie en salle.",
-        "Elle {v:avait} {k:bien} {v:révisé} et {k:tout} {v:relu} avant l'examen."
+        "Elle {v:avait} {k:bien} {v:révisé} et {k:tout} {v:relu} avant l'examen.",
+        "Il avait mal au ventre parce qu'il {v:avait} {k:trop} {v:mangé} à midi."
       ],
       "drills": [
         { "s": "Hier, elle était fatiguée parce qu'elle avait mal dormi la nuit précédente." },
@@ -1114,14 +1122,15 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "pqp-vs-passe-ant",
-      "claim": "文学叙事中与简单过去时搭配的先过去时（eut fini / fut partie），读到能认。",
+      "claim": "文学叙事中与简单过去时搭配的先过去时（eut / fut + 过去分词，如 fut sortie），读到能认。",
       "cue": "引出的先时动作常用「先过去时」",
       "examples": [
         "Quand il eut fini sa lettre, il partit aussitôt pour la poste.",
         "Dès qu'elle fut sortie de la salle, le silence revint."
       ],
       "drills": [
-        { "s": "Dans ce roman du XIXe siècle : « Dès qu'il eut fermé la porte, le silence retomba. »" }
+        { "s": "Dans ce roman du XIXe siècle : « Dès qu'il eut fermé la porte, le silence retomba. »" },
+        { "s": "Dans un conte : « Lorsque la reine fut sortie du château, les portes se refermèrent. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "先过去时与简单过去时搭配", "status": "unchecked" },

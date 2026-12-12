@@ -29,7 +29,10 @@
       "rule": "cond-regular",
       "claim": "第三组 -re 动词构成条件式词干时要先去掉词尾的 e（如 prendr-、répondr-）。",
       "cue": "第三组 -re 动词先去掉词尾的 e",
-      "examples": ["Sans ces bouchons, ils prendr{v:aient} la route dès sept heures."],
+      "examples": [
+        "Sans ces bouchons, ils prendr{v:aient} la route dès sept heures.",
+        "À votre place, je {v:répondrais} à ce courriel dès aujourd'hui."
+      ],
       "drills": [
         { "s": "Sans ces embouteillages, nous prendrions la route plus tôt." },
         { "s": "Si l'équipe avait davantage de temps, elle réponderait à chaque demande individuellement." }
@@ -82,7 +85,7 @@
       "rule": "cond-irreg-stems",
       "claim": "条件式现在时的不规则词干与简单将来时完全相同。",
       "cue": "条件式现在时的不规则词干与简单将来时相同",
-      "examples": ["Si le colis partait ce soir, nous le {v:recevrions} demain matin."],
+      "examples": ["Si le colis partait ce soir, nous le {v:recevrions} demain : je vous {v:enverrais} un message, vous {v:verriez} qu'il est intact et le vendeur {v:tiendrait} sa promesse."],
       "drills": [{ "s": "Si l'imprimeur expédiait la commande ce soir, nous la recevrions dès demain matin." }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式不规则词干", "status": "unchecked" },
@@ -103,13 +106,15 @@
       "claim": "être、avoir、aller、faire 的条件式词干分别为 ser-、aur-、ir-、fer-。",
       "cue": "常用 être（ser-）、avoir（aur-）",
       "examples": [
-        "J'{v:irais} volontiers avec vous si j'étais libre.",
-        "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien."
+        "Je {v:voudrais} venir et j'{v:irais} volontiers avec vous si j'étais libre, mais je {v:devrais} d'abord prévenir mon équipe.",
+        "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien.",
+        "Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure."
       ],
       "drills": [
         { "s": "Si j'étais libre dimanche, je serais ravi de venir avec vous." },
         { "s": "Si nous gagnions ce concours, nous aurions enfin les moyens d'ouvrir une librairie." },
-        { "s": "S'il avait plus de temps libre, il ferait du sport tous les jours." }
+        { "s": "S'il avait plus de temps libre, il ferait du sport tous les jours." },
+        { "s": "J'allerais volontiers avec vous." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "高频不规则条件式变位", "status": "unchecked" }
@@ -125,12 +130,14 @@
       "cue": "情态 pouvoir（pourr-）、vouloir（voudr-）",
       "examples": [
         "Je {v:serais} ravi de venir, mais je ne {v:saurais} pas à quelle heure.",
-        "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien."
+        "Avec un peu d'aide, tu {v:pourrais} finir ce soir : tu {v:aurais} ton week-end libre et cela te {v:ferait} du bien.",
+        "Je {v:voudrais} venir et j'{v:irais} volontiers avec vous si j'étais libre, mais je {v:devrais} d'abord prévenir mon équipe."
       ],
       "drills": [
         { "s": "Je voudrais changer des euros en dollars." },
         { "s": "Tu devrais consulter un médecin pour cette toux." },
-        { "s": "Cette découverte pourrait libérer l'humanité de sa dépendance énergétique." }
+        { "s": "Cette découverte pourrait libérer l'humanité de sa dépendance énergétique." },
+        { "s": "Si le jury me posait cette question demain, je ne saurais vraiment pas quoi répondre." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "情态动词条件式变位", "status": "unchecked" }
@@ -146,13 +153,14 @@
       "cue": "移动与感知 venir/tenir（viendr-/tiendr-）",
       "examples": [
         "Ils {v:viendraient} volontiers dîner avec nous samedi.",
-        "Si le colis partait ce soir, nous le {v:recevrions} demain matin."
+        "Si le colis partait ce soir, nous le {v:recevrions} demain : je vous {v:enverrais} un message, vous {v:verriez} qu'il est intact et le vendeur {v:tiendrait} sa promesse."
       ],
       "drills": [
         { "s": "Si elle réussissait ce concours, elle obtiendrait aussitôt une bourse d'études." },
         { "s": "Si les nuages se dissipaient enfin, nous verrions clairement le sommet du mont Blanc." },
         { "s": "À ma place, vous enverriez plutôt un courriel ou une lettre recommandée ?" },
-        { "s": "Si l'imprimeur expédiait la commande ce soir, nous la recevrions dès demain matin." }
+        { "s": "Si l'imprimeur expédiait la commande ce soir, nous la recevrions dès demain matin." },
+        { "s": "Si tu les invitais, ils viendraient sûrement à ta fête." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "第三组不规则条件式词干", "status": "unchecked" }
@@ -207,7 +215,7 @@
       "rule": "cond-irreg-stems",
       "claim": "aller 的条件式词干为 ir-，不能按规则写成 allerais。",
       "cue": "aller 的条件式词干同简单将来时，是不规则的 ir-",
-      "examples": ["J'{v:irais} volontiers avec vous si j'étais libre."],
+      "examples": ["Je {v:voudrais} venir et j'{v:irais} volontiers avec vous si j'étais libre, mais je {v:devrais} d'abord prévenir mon équipe."],
       "wrong": ["J'allerais volontiers avec vous."],
       "drills": [{ "s": "J'allerais volontiers avec vous." }],
       "refs": [
@@ -244,7 +252,8 @@
       "drills": [
         { "s": "Excusez-moi, pourriez-vous m'indiquer le chemin de la mairie ?" },
         { "s": "Pouvez-vous me transmettre le devis avant vendredi ?" },
-        { "s": "Bonjour, je voudrais une baguette bien cuite, s'il vous plaît." }
+        { "s": "Bonjour, je voudrais une baguette bien cuite, s'il vous plaît." },
+        { "s": "Excusez-moi, auriez-vous un stylo à me prêter ?" }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式的礼貌缓冲用法", "status": "unchecked" }
@@ -259,7 +268,10 @@
       "claim": "用 j'aimerais、je préférerais 直接接不定式表达委婉愿望。",
       "cue": "表达委婉愿望用",
       "examples": ["J'{v:aimerais} visiter ce musée et je {v:préférerais} partir tôt."],
-      "drills": [{ "s": "Bonjour, j'aimerais prendre rendez-vous avec le docteur Moreau la semaine prochaine." }],
+      "drills": [
+        { "s": "Bonjour, j'aimerais prendre rendez-vous avec le docteur Moreau la semaine prochaine." },
+        { "s": "Si cela ne vous dérange pas, je préférerais m'asseoir près de la fenêtre." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式表达愿望", "status": "unchecked" }
       ],
@@ -316,7 +328,10 @@
       "claim": "客气表达需求可用 il me faudrait 或 j'aurais besoin de。",
       "cue": "客气说明需要常用 il me",
       "examples": ["Il me {v:faudrait} un justificatif, et j'{v:aurais} besoin d'une copie."],
-      "drills": [{ "s": "Bonjour, il me faudrait une attestation de domicile pour ce dossier." }],
+      "drills": [
+        { "s": "Bonjour, il me faudrait une attestation de domicile pour ce dossier." },
+        { "s": "Bonjour, j'aurais besoin d'un renseignement sur les horaires d'ouverture." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式缓和需求表达", "status": "unchecked" }
       ],
@@ -552,7 +567,10 @@
       "claim": "-ayer 动词条件式改 i 或留 y 两写均可（paierais / payerais），读到能认。",
       "cue": "-ayer 两写均可（paierais / payerais）",
       "examples": ["À ce prix, je {v:paierais} (ou {v:payerais}) en deux fois."],
-      "drills": [{ "s": "À ta place, je payerais directement par virement bancaire." }],
+      "drills": [
+        { "s": "À ta place, je payerais directement par virement bancaire." },
+        { "s": "Avec un salaire plus élevé, je paierais mon loyer sans difficulté." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "-ayer 动词双拼写", "status": "unchecked" }
       ],
@@ -565,8 +583,11 @@
       "rule": "cond-stem-ortho",
       "claim": "cueillir / accueillir 类条件式词干以 -er- 构成（如 accueillerais）。",
       "cue": "cueillir / accueillir 类用 -er-",
-      "examples": ["Avec une salle plus vaste, ils {v:accueilleraient} deux fois plus de lecteurs."],
-      "drills": [{ "s": "Si cette salle d'exposition était plus grande, les organisateurs accueilleraient davantage de visiteurs la semaine prochaine." }],
+      "examples": ["Avec un verger plus grand, ils {v:cueilleraient} plus de fruits et {v:accueilleraient} davantage de visiteurs."],
+      "drills": [
+        { "s": "Si cette salle d'exposition était plus grande, les organisateurs accueilleraient davantage de visiteurs la semaine prochaine." },
+        { "s": "Si les cerises étaient mûres, nous les cueillerions dès ce week-end." }
+      ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "cueillir 家族词干", "status": "unchecked" }
       ],
@@ -585,7 +606,10 @@
       "claim": "préférerais 与 1990 正字法 préfèrerais 两写并存，读到能认。",
       "cue": "1990 拼写也两写并存，读到能认",
       "examples": ["Je {v:préférerais} (ou {v:préfèrerais}) partir demain matin."],
-      "drills": [{ "s": "Je préfèrerais attendre l'avis du comité avant de décider." }],
+      "drills": [
+        { "s": "Je préfèrerais attendre l'avis du comité avant de décider." },
+        { "s": "Par ce froid, je préférerais rester à la maison." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "1990 年正字法与 -é- 动词将来/条件式", "status": "unchecked" }
       ],
@@ -598,8 +622,11 @@
       "rule": "cond-advice-expect",
       "claim": "用 tu devrais / pourrais + 不定式温和提出建议。",
       "cue": "温和提建议用 tu",
-      "examples": ["Tu {v:devrais} consulter un médecin ; il {v:faudrait} aussi te reposer."],
-      "drills": [{ "s": "Pour être plus serein demain, tu devrais vérifier tes chiffres dès ce soir." }],
+      "examples": ["Tu {v:devrais} consulter un médecin, tu {v:pourrais} aussi demander un second avis ; il {v:faudrait} surtout te reposer."],
+      "drills": [
+        { "s": "Pour être plus serein demain, tu devrais vérifier tes chiffres dès ce soir." },
+        { "s": "Si tu t'ennuies le dimanche, tu pourrais t'inscrire à un club de randonnée." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式表达建议", "status": "unchecked" }
       ],
@@ -689,7 +716,7 @@
       "rule": "cond-advice-expect",
       "claim": "il faudrait + 不定式用来缓和地表达必要性。",
       "cue": "缓和表达必要用 il faudrait + 不定式",
-      "examples": ["Tu {v:devrais} consulter un médecin ; il {v:faudrait} aussi te reposer."],
+      "examples": ["Tu {v:devrais} consulter un médecin, tu {v:pourrais} aussi demander un second avis ; il {v:faudrait} surtout te reposer."],
       "drills": [{ "s": "Pour finir à temps, il faudrait vérifier les dernières annexes ce soir." }],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "falloir 条件式的缓和语气", "status": "unchecked" }
@@ -967,7 +994,10 @@
         "Bonjour, je {v:voudrais} un croissant, s'il vous plaît.",
         "Pour l'ouverture demain matin, je {v:voudrai} relire la version définitive."
       ],
-      "drills": [{ "s": "Demain, pour la réception, je voudrai voir la liste définitive avant dix heures." }],
+      "drills": [
+        { "s": "Demain, pour la réception, je voudrai voir la liste définitive avant dix heures." },
+        { "s": "Bonjour, je voudrais deux baguettes et une tarte aux pommes, s'il vous plaît." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "voudrai 与 voudrais 的语义分工", "status": "unchecked" }
       ],
