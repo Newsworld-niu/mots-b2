@@ -931,6 +931,7 @@
         { "match": "J'aime beaucoup cette table : elle va très bien dans le salon.", "g": "articles-basic" },
         { "match": "Ma voiture est neuve : il roule très bien.", "g": "articles-basic" },
         { "match": "En juillet, les prix augmentent sur toute la côte.", "g": "articles-basic" },
+        { "match": "Dans « Les prix baissent en hiver », « Les » se prononce /le/.", "g": "articles-basic" },
         { "match": "J'ai adopté un chat hier : le chat dort déjà sur le canapé.", "g": "def-vs-indef" },
         { "match": "Dans ma famille, tout le monde aime les chats.", "g": "def-vs-indef" },
         { "match": "En été, le soleil se lève très tôt.", "g": "def-vs-indef" },
@@ -938,12 +939,14 @@
         { "match": "Le arbre du jardin est très vieux.", "g": "elision-liaison" },
         { "match": "Il a planté un arbre dans son jardin.", "g": "elision-liaison" },
         { "match": "Demain soir, nous dînons chez une amie de Claire.", "g": "elision-liaison" },
+        { "match": "Dans « Les hôtels du centre sont chers », « Les hôtels » se prononce /le.zo.tɛl/.", "g": "elision-liaison" },
         { "match": "Après le repas, il mange toujours le yaourt aux fruits.", "g": "elision-liaison" },
         { "match": "Nous visitons l'ancienne école du village.", "g": "elision-liaison" },
         { "match": "Ce vieux bâtiment en bois est le musée maritime de la ville.", "g": "suffix-tendencies" },
         { "match": "Quelle bonne nouvelle : c'est une surprise magnifique !", "g": "suffix-tendencies" },
         { "match": "Le train partira le onze mai à huit heures.", "g": "h-aspire" },
         { "match": "À midi, les enfants mangent les haricots verts du potager.", "g": "h-aspire" },
+        { "match": "Dans « Nous préparons les haricots verts », « les haricots » se prononce /le.a.ʁi.ko/.", "g": "h-aspire" },
         { "match": "Dans ce roman, le héros protège l'héroïne jusqu'à la fin.", "g": "h-aspire" },
         { "match": "L'héros du roman refuse de partir.", "g": "h-aspire" },
         { "match": "Le huitième chapitre de ce roman est passionnant.", "g": "h-aspire", "tier": "detail" },
@@ -1655,6 +1658,8 @@
         { "match": "Voici le dossier auquel le directeur a fait allusion.", "g": "a-contract", "tier": "detail" },
         { "match": "Le maire souhaite une bonne année à tous les habitants.", "g": "a-contract" },
         { "match": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin.", "g": "a-contract" },
+        { "match": "Dans « Le serveur répond aux clients », « aux » se prononce /o/.", "g": "a-contract" },
+        { "match": "Dans « Elle écrit aux amis de Paul », « aux amis » se prononce /o.za.mi/.", "g": "a-contract" },
         { "match": "La poste se trouve près du musée municipal.", "g": "de-contract" },
         { "match": "Voici le bureau de le directeur.", "g": "de-contract" },
         { "match": "Le restaurant est en face du hôtel.", "g": "de-contract" },
@@ -2495,6 +2500,7 @@
         { "match": "Son mari, au contraire, est mal habillé, négligé et mal coiffé.", "g": "adj-regular" },
         { "match": "Son visage épanoui rayonnait de pure joie.", "g": "adj-regular", "tier": "detail" },
         { "match": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère.", "g": "adj-regular" },
+        { "match": "Dans « Ma petite sœur dort déjà », « petite » se prononce /pətit/.", "g": "adj-regular" },
         { "match": "Ma voisine est très content de son voyage.", "g": "adj-regular" },
         { "match": "Julien est vraiment une personne très gentille.", "g": "adj-regular" },
         { "match": "Pour la cérémonie, la jupe et le pull sont tous les deux noirs.", "g": "adj-mixed-gender" },
@@ -5997,9 +6003,9 @@
           "tier": "detail",
           "group": "数量特例与搭配细节",
           "h": "avec + 抽象名词：零冠词与修饰后回归",
-          "text": "{p:avec} 后接无修饰语的抽象名词表方式态度时相当于副词，不加冠词（avec plaisir、avec patience、avec soin）；抽象名词加上形容词修饰后一般恢复不定冠词（avec une grande patience、avec un grand courage，仅 avec grand plaisir 等极少数固定套语仍常不加；详则见 B2「冠词的细节」）。这类搭配在阅读里读到能认即可。",
+          "text": "{p:avec} 后接无修饰语的抽象名词表方式态度时相当于副词，不加冠词（avec plaisir、avec patience、avec soin）；抽象名词加上形容词修饰后一般恢复不定冠词（avec une patience remarquable、avec une grande patience）；不过 grand / grande 等前置形容词构成的 avec grand soin、avec grande attention、avec grand plaisir 也常见零冠词（详则见 B2「冠词的细节」）。这类搭配在阅读里读到能认即可。",
           "formula": [
-            "{p:avec} + 无修饰抽象名词 → 无冠词；带形容词修饰 → {p:avec} {a:un} / {a:une} + 抽象名词"
+            "{p:avec} + 无修饰抽象名词 → 无冠词；带形容词修饰 → 一般用 {p:avec} {a:un} / {a:une} + 抽象名词（avec grand soin 等常见零冠词）"
           ],
           "ex": [
             [
@@ -6010,7 +6016,7 @@
             [
               "Il écoute {p:avec} {a:une} grande patience.",
               "他非常耐心地倾听。",
-              "抽象名词带形容词修饰 → 不定冠词 une 回归"
+              "抽象名词带形容词修饰 → 一般用不定冠词 une"
             ]
           ]
         },
@@ -6398,7 +6404,7 @@
         { "match": "En hiver, j'aime du chocolat chaud.", "g": "preference-def" },
         { "match": "Quand j'ai faim dans l'après-midi, je mange du fromage et des fruits.", "g": "preference-def" },
         { "match": "Pour le pique-nique, achète un pain entier à la boulangerie.", "g": "count-vs-mass" },
-        { "match": "Au comptoir, le client commande un café allongé.", "g": "count-vs-mass" },
+        { "match": "Au comptoir, le client commande un deuxième café allongé.", "g": "count-vs-mass" },
         { "match": "Elle a mis des oranges et une banane dans la corbeille.", "g": "count-vs-mass" },
         { "match": "Depuis son déménagement, Claire ne joue plus du piano.", "g": "faire-jouer-partitif", "tier": "detail" },
         { "match": "Après les cours, les enfants jouent au foot dans la cour.", "g": "faire-jouer-partitif" },
@@ -9444,6 +9450,9 @@
         { "match": "Dans ce code postal, il y a deux 7 et deux a.", "g": "pl-regular-sxz", "tier": "detail" },
         { "match": "À la sortie de l'école, les amis de Paul discutent dans la cour.", "g": "pl-article-sound" },
         { "match": "Dans ces récits anciens, les héros traversent souvent des mers dangereuses.", "g": "pl-article-sound" },
+        { "match": "Dans « Les trains partent à l'heure », « trains » se prononce /tʁɛ̃/.", "g": "pl-article-sound" },
+        { "match": "Dans « Des amis viennent dîner ce soir », « Des amis » se prononce /de.za.mi/.", "g": "pl-article-sound" },
+        { "match": "Dans « Les héros du film arrivent », « Les héros » se prononce /le.e.ʁo/.", "g": "pl-article-sound" },
         { "match": "J'ai changé les quatre pneux avant l'hiver.", "g": "pl-eau-au-eu" },
         { "match": "Elle a acheté deux journals ce matin.", "g": "pl-al-aux" },
         { "match": "J'adore les festivaux d'été en Provence.", "g": "pl-al-aux" },
@@ -9455,6 +9464,7 @@
         { "match": "Il y a deux troux dans ce pull.", "g": "pl-ou-seven-x" },
         { "match": "Il a les œils bleus comme sa mère.", "g": "pl-irreg-core" },
         { "match": "Pour préparer ce gâteau, il faut quatre œufs frais.", "g": "pl-irreg-core", "tier": "detail" },
+        { "match": "Dans « Il faut quatre œufs pour ce gâteau », « œufs » se prononce /ø/.", "g": "pl-irreg-core", "tier": "detail" },
         { "match": "Ce centre sportif accueille des jeunes gens venus de toute la région.", "g": "pl-irreg-core", "tier": "detail" },
         { "match": "Ce chapitre d'histoire retrace le règne des Bourbons en France.", "g": "pl-surnames", "tier": "detail" },
         { "match": "Pendant le tournoi, les Italiens ont encouragé leur équipe avec enthousiasme.", "g": "pl-surnames" },

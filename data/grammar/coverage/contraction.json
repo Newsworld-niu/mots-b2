@@ -246,7 +246,9 @@
         "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
       ],
       "drills": [
-        { "s": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin." }
+        { "s": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin." },
+        { "s": "Dans « Le serveur répond aux clients », « aux » se prononce /o/." },
+        { "s": "Dans « Elle écrit aux amis de Paul », « aux amis » se prononce /o.za.mi/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },

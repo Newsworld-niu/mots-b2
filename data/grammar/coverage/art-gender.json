@@ -175,7 +175,8 @@
         "{a:Le} prix augmente cet été, mais {a:les} prix baissent en hiver."
       ],
       "drills": [
-        { "s": "En juillet, les prix augmentent sur toute la côte." }
+        { "s": "En juillet, les prix augmentent sur toute la côte." },
+        { "s": "Dans « Les prix baissent en hiver », « Les » se prononce /le/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "冠词标记口语单复数对立", "status": "unchecked" },
@@ -339,7 +340,8 @@
         "Elle rencontre {a:une} amie devant {a:un} arbre, puis achète {a:le} yaourt bio."
       ],
       "drills": [
-        { "s": "Demain soir, nous dînons chez une amie de Claire." }
+        { "s": "Demain soir, nous dînons chez une amie de Claire." },
+        { "s": "Dans « Les hôtels du centre sont chers », « Les hôtels » se prononce /le.zo.tɛl/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "冠词与元音名词的连诵与连读", "status": "unchecked" },
@@ -534,7 +536,8 @@
         "Rendez-vous {a:le} onze mai ou {a:le} huit juin ; nous préparons {a:les} haricots verts pour {a:le} huitième invité."
       ],
       "drills": [
-        { "s": "À midi, les enfants mangent les haricots verts du potager." }
+        { "s": "À midi, les enfants mangent les haricots verts du potager." },
+        { "s": "Dans « Nous préparons les haricots verts », « les haricots » se prononce /le.a.ʁi.ko/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 阻断连诵", "status": "unchecked" },

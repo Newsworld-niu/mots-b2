@@ -12111,7 +12111,9 @@
         { "match": "C'est un brave homme qui vit d'une façon très simple.", "g": "adj-meaning-shift-more" },
         { "match": "Quelle drôle d'histoire ! Pourtant ce n'est pas vraiment une histoire drôle.", "g": "adj-meaning-shift-more" },
         { "match": "Au café, elle présente son petit ami à un grand écrivain.", "g": "adj-front-liaison" },
-        { "match": "Paul est un bon ami qui habite près de chez nous.", "g": "adj-front-liaison" }
+        { "match": "Paul est un bon ami qui habite près de chez nous.", "g": "adj-front-liaison" },
+        { "match": "Dans « C'est un grand homme », « grand homme » se prononce /ɡʁɑ̃.tɔm/.", "g": "adj-front-liaison" },
+        { "match": "Dans « Paul est un bon ami », « bon ami » se prononce /bɔ.na.mi/.", "g": "adj-front-liaison" }
       ]
     },
     "prepositions": {

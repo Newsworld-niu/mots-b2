@@ -1195,7 +1195,8 @@
         "Son {a:petit} ami discute avec un {a:grand} homme dans de {a:beaux} endroits."
       ],
       "drills": [
-        { "s": "Au café, elle présente son petit ami à un grand écrivain." }
+        { "s": "Au café, elle présente son petit ami à un grand écrivain." },
+        { "s": "Dans « C'est un grand homme », « grand homme » se prononce /ɡʁɑ̃.tɔm/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置形容词与名词间的强制联诵", "status": "unchecked" },
@@ -1214,7 +1215,8 @@
         "Paul est un {a:bon} ami qui m'a donné un {a:bon} avis."
       ],
       "drills": [
-        { "s": "Paul est un bon ami qui habite près de chez nous." }
+        { "s": "Paul est un bon ami qui habite près de chez nous." },
+        { "s": "Dans « Paul est un bon ami », « bon ami » se prononce /bɔ.na.mi/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon 联诵去鼻化", "status": "unchecked" },

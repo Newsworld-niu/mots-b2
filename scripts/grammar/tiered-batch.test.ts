@@ -6150,13 +6150,21 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
     assert.ok(findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.").y.includes("合语法但不地道"));
   }
 
-  // 8. proportion: #25 keeps a=["vivent"] and softens y
+  // 8. proportion: #25 keeps a=["vivent"]. Its y used to be softened to « vit 或 vivent 都可以，复数更常用 »;
+  // the determiner coverage review (Tier 3, round 3) ruled that wrong: with « 60 % des jeunes » both the
+  // percentage and the complement are plural, so « vit » does not hold. The lock now pins the corrected
+  // wording exactly (agreement with the complement) instead of the withdrawn « 都可以 » wording.
   {
     const d25 = findDrill("proportion", "Près de 60 % des jeunes vivent encore chez leurs parents.");
     assert.equal(d25.k, "t");
     assert.deepEqual(d25.a, ["vivent"]);
     assert.doesNotMatch(d25.y, /百分比大于等于 2/);
-    assert.ok(d25.y.includes("vit") && d25.y.includes("更常用"));
+    assert.equal(d25.h, "vivre（现在时）");
+    assert.equal(
+      d25.y,
+      "百分比作主语时动词通常与补语配合：补语 jeunes 为复数，60 % 本身也是复数数值 → 动词用第三人称复数 vivent",
+    );
+    assert.doesNotMatch(d25.y, /都可以|皆可|vit/);
   }
 
   // Exact zero-false-positive phrase scans across drills (h / y / e) of the affected points

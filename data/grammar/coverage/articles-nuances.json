@@ -663,8 +663,8 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "art-avec-abstract",
-      "claim": "avec 后的抽象名词带形容词、补语或从句修饰时须补回不定冠词（avec un calme olympien）。",
-      "cue": "抽象名词一旦带有形容词、补语或从句修饰，须补回不定冠词",
+      "claim": "avec 后的抽象名词带形容词、补语或从句修饰时通常补回不定冠词（avec un calme olympien）。",
+      "cue": "抽象名词一旦带有形容词、补语或从句修饰，通常补回不定冠词",
       "examples": [
         "L'équipe gère la crise {p:avec} {a:un} sang-froid remarquable."
       ],
@@ -704,8 +704,8 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "art-avec-abstract",
-      "claim": "avec grand plaisir 等极少数固定套语虽带形容词仍常零冠词，读到能认即可。",
-      "cue": "仅 avec grand plaisir 等极少数固定套语仍常不加冠词",
+      "claim": "grand / grande 等前置形容词构成的 avec grand soin、avec grande attention、avec grand plaisir 常见零冠词，带冠词的写法（avec une grande attention）同样成立，读到能认即可。",
+      "cue": "等前置形容词构成的 avec grand soin",
       "examples": [
         "Je viens {p:avec} grand plaisir à votre concert de samedi."
       ],
@@ -713,8 +713,8 @@
         { "s": "J'accepte votre invitation avec grand plaisir." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec grand plaisir 套语零冠词", "status": "unchecked" },
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec grand plaisir 套语零冠词", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avec grand + 抽象名词零冠词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "avec grand + 抽象名词零冠词", "status": "unchecked" }
       ],
       "from": ["F-28"]
     },

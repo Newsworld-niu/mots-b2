@@ -1013,7 +1013,8 @@
         "La tenue qu'elle a mis{a:e} et la bague qu'on lui a offert{a:e} sont magnifiques."
       ],
       "drills": [
-        { "s": "Voici les photos que nous avons prises en Bretagne." }
+        { "s": "Voici les photos que nous avons prises en Bretagne." },
+        { "s": "Dans « Voici les photos que nous avons prises », « prises » se prononce /pʁiz/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "听得出来的阴性配合（-t / -s 词尾分词）", "status": "unchecked" },

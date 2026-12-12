@@ -650,6 +650,23 @@
         "z": "她对我表现出的一点信任让我得以继续下去。",
         "y": "le peu de 表「虽少但有」时，过去分词可与补语名词 confiance（阴单）配合写 montrée；原句正确，读到能认即可。",
         "g": "pp-antecedent-edge-cases"
+      },
+      {
+        "s": "Dans « Voici les photos que nous avons prises », « prises » se prononce [/pʁiz/].",
+        "x": [
+          [
+            "/pʁi/",
+            "[pʁi] 是阳性 pris 的读音；配阴性加 -e 后，原本不发音的词尾 s 要读出来"
+          ],
+          [
+            "/pʁis/",
+            "两个元音字母之间的 s 读浊音 [z]，prises 不读清音 [pʁis]"
+          ]
+        ],
+        "z": "在「Voici les photos que nous avons prises（这是我们拍的照片）」里，prises 读作 [pʁiz]。",
+        "h": "选出句中 prises 的读音（/pʁi/：与阳性 pris 同音；/pʁiz/：词尾读浊音 z，同 valise 的结尾；/pʁis/：词尾读清音 s，同 tennis 的结尾）",
+        "y": "以不发音的 -s 结尾的分词配阴性加 -e 后，s 读出 [z]：pris [pʁi] → prise [pʁiz]；prises 的复数 -s 不发音，读音不变",
+        "g": "pp-audible-fem"
       }
     ],
     "partitif": [
@@ -678,7 +695,7 @@
         "x": [
           [
             "du",
-            "这里特指你面前的那瓶盐，不是泛指「一些盐」，须用定冠词 le"
+            "du sel 表示不特指的「一些盐」，句子本身说得通，但意思变了；提示要的是对方面前那一瓶盐，特指用定冠词 le"
           ],
           [
             "de",
@@ -689,8 +706,9 @@
             "sel 在此处是不可数调味品，不能用不定冠词 un"
           ]
         ],
-        "z": "你能把你面前的盐递给我吗？",
-        "y": "后有关系从句 qui est devant toi 限定为特指的那一份，用定冠词 le。",
+        "z": "你能把你面前的那瓶盐递给我吗？",
+        "h": "要对方把面前的那瓶盐递过来（特指这一瓶）",
+        "y": "关系从句 qui est devant toi 加上提示，说的是对方面前特定的那一瓶，用定冠词 le；换成 du sel 就成了不特指的「一些盐」。",
         "g": "partitif-forms"
       },
       {
@@ -891,11 +909,11 @@
         "g": "count-vs-mass"
       },
       {
-        "s": "Au comptoir, le client commande [un] café allongé.",
+        "s": "Au comptoir, le client commande [un] deuxième café allongé.",
         "x": [
           [
             "du",
-            "在吧台点「一杯美式咖啡」按杯数计数，须用不定冠词 un"
+            "部分冠词 du 表示不计杯数的「一些咖啡」；这里有序数词 deuxième，说的是第二杯，按杯计数用不定冠词 un"
           ],
           [
             "de",
@@ -903,11 +921,11 @@
           ],
           [
             "des",
-            "café allongé 为单数，不能用复数 des"
+            "deuxième café allongé 为单数，不能用复数 des"
           ]
         ],
-        "z": "在吧台，顾客点了一杯美式咖啡。",
-        "y": "饮品按杯数或份数计数时转为可数用法，用 un café。",
+        "z": "在吧台，顾客又点了第二杯美式咖啡。",
+        "y": "饮品按杯数或份数计数时转为可数用法：deuxième 表明在数杯数，用 un deuxième café；不计杯数、只说喝这种饮料时才用部分冠词（boire du café）。",
         "g": "count-vs-mass"
       },
       {
@@ -1271,7 +1289,7 @@
         "x": [
           [
             "de la",
-            "抽象名词带形容词 grande 修饰时，avec 后回归不定冠词 une，不用部分冠词"
+            "带 grande 修饰的 attention 表方式时不用部分冠词 de la：要么用不定冠词（avec une grande attention），要么不带冠词（avec grande attention）"
           ],
           [
             "des",
@@ -1283,7 +1301,7 @@
           ]
         ],
         "z": "老师非常认真地重读了我们的试卷。",
-        "y": "avec 后的抽象名词加上形容词修饰时，不定冠词 une 回归。",
+        "y": "avec 后的抽象名词带形容词修饰时一般用不定冠词：avec une grande attention。grande 前置时不带冠词的 avec grande attention 也常见，两种写法都成立；本题空格要填一个词，选项里只有 une 成立。",
         "g": "avec-abstract-noun"
       },
       {
@@ -1896,6 +1914,40 @@
         "z": "在卢浮宫可以欣赏到一幅卡拉瓦乔的画作。",
         "y": "意大利画家传统绰号（le Caravage）保留传统冠词时遇 de 照常缩合为 du Caravage；现代也常不带冠词写作 de Caravage。",
         "g": "surnames-no-contract"
+      },
+      {
+        "s": "Dans « Elle écrit aux amis de Paul », « aux amis » se prononce [/o.za.mi/].",
+        "x": [
+          [
+            "/o.a.mi/",
+            "amis 以元音开头，aux 要与它联诵，x 读出 [z]，不能断开读 [o.a.mi]"
+          ],
+          [
+            "/ok.sa.mi/",
+            "aux 的 x 联诵时读 [z]，不读 [ks]"
+          ]
+        ],
+        "z": "在「Elle écrit aux amis de Paul（她给保罗的朋友们写信）」里，aux amis 读作 [o.za.mi]。",
+        "h": "选出句中 aux amis 的读音（/o.a.mi/：aux 与 amis 之间不联诵；/o.za.mi/：联诵读 z，同 les amis 的连接音；/ok.sa.mi/：x 读 ks，同 taxi 的 x）",
+        "y": "元音开头的复数名词前，aux 联诵读 [oz]：aux amis [o.za.mi]",
+        "g": "a-contract"
+      },
+      {
+        "s": "Dans « Le serveur répond aux clients », « aux » se prononce [/o/].",
+        "x": [
+          [
+            "/oz/",
+            "clients 以辅音开头，不发生联诵；只有元音或哑音 h 开头的词前 aux 才读 [oz]"
+          ],
+          [
+            "/oks/",
+            "aux 的 x 在辅音前不发音，不读 [ks]"
+          ]
+        ],
+        "z": "在「Le serveur répond aux clients（服务员回答顾客们）」里，aux 读作 [o]。",
+        "h": "选出句中 aux 的读音（/o/：与单数 au 同音；/oz/：联诵读出 z；/oks/：x 读 ks，同 taxi 的 x）",
+        "y": "辅音开头名词前 aux 与 au 同音，都读 [o]；单复数要靠名词和上下文分辨",
+        "g": "a-contract"
       }
     ],
     "articles-nuances": [
@@ -2072,7 +2124,7 @@
         "s": "J'accepte votre invitation {avec grand plaisir}.",
         "r": [],
         "z": "我非常乐意接受您的邀请。",
-        "y": "avec grand plaisir 属少数虽带修饰语仍常零冠词的固定套语，原句正确。",
+        "y": "grand 前置的 avec grand plaisir 常见零冠词（带冠词的 avec un grand plaisir 也成立），原句正确。",
         "g": "art-avec-abstract"
       },
       {
@@ -3303,6 +3355,61 @@
         "z": "在这个村子里，这些诚实的人们早就彼此熟识。",
         "y": "紧邻 gens 的形容词 honnêtes 本身阴阳同形，其前的 tous 随之用阳性复数，原句正确。",
         "g": "double-gender-special"
+      },
+      {
+        "s": "Dans « Les prix baissent en hiver », « Les » se prononce [/le/].",
+        "x": [
+          [
+            "/lə/",
+            "[lə] 是单数 le 的读音；prix 单复数同形同音，读成 [lə] 听起来就成了单数 le prix"
+          ],
+          [
+            "/les/",
+            "les 末尾的 s 在辅音开头的 prix 前不发音，不读 [les]"
+          ],
+          [
+            "/lez/",
+            "prix 以辅音开头，不发生连诵，不读 [lez]"
+          ]
+        ],
+        "z": "在「Les prix baissent en hiver（冬天价格下降）」里，Les 读作 [le]。",
+        "h": "选出句中 Les 的读音（/le/：元音同 thé；/lə/：与单数 le 同音；/les/：读出清音 s；/lez/：连诵读出 z）",
+        "y": "复数定冠词 les 读 [le]，单数 le 读 [lə]；prix 单复数同音，口语里全靠冠词的元音听出单复数",
+        "g": "articles-basic"
+      },
+      {
+        "s": "Dans « Les hôtels du centre sont chers », « Les hôtels » se prononce [/le.zo.tɛl/].",
+        "x": [
+          [
+            "/le.o.tɛl/",
+            "hôtel 的 h 是哑音 h，les 要与后面的元音连诵读出 [z]，不能断开"
+          ],
+          [
+            "/le.so.tɛl/",
+            "连诵时 les 的 s 读浊音 [z]，不读清音 [s]"
+          ]
+        ],
+        "z": "在「Les hôtels du centre sont chers（市中心的酒店很贵）」里，Les hôtels 读作 [le.zo.tɛl]。",
+        "h": "选出句中 Les hôtels 的读音（/le.o.tɛl/：les 与 hôtels 之间不连诵；/le.zo.tɛl/：连诵读浊音 z，同 zéro 的 z；/le.so.tɛl/：连诵读清音 s，同 sol 的 s）",
+        "y": "hôtel 以哑音 h 开头，复数 les 与它连诵读 [z]：les hôtels [le.zo.tɛl]",
+        "g": "elision-liaison"
+      },
+      {
+        "s": "Dans « Nous préparons les haricots verts », « les haricots » se prononce [/le.a.ʁi.ko/].",
+        "x": [
+          [
+            "/le.za.ʁi.ko/",
+            "haricot 以嘘音 h 开头，挡住连诵，les 后面不读 [z]"
+          ],
+          [
+            "/le.ha.ʁi.ko/",
+            "法语的 h 本身不发音；嘘音 h 只是阻断省音和连诵，并不读出 [h]"
+          ]
+        ],
+        "z": "在「Nous préparons les haricots verts（我们在准备四季豆）」里，les haricots 读作 [le.a.ʁi.ko]。",
+        "h": "选出句中 les haricots 的读音（/le.a.ʁi.ko/：les 与 haricots 之间不连诵；/le.za.ʁi.ko/：连诵读出 z，同 les amis 的连接音；/le.ha.ʁi.ko/：读出送气的 h，同英语 hat 的 h）",
+        "y": "haricot 以嘘音 h 开头，复数 les 不与它连诵：les haricots [le.a.ʁi.ko]",
+        "g": "h-aspire"
       }
     ],
     "adj-agree": [
@@ -4010,6 +4117,23 @@
         "z": "峰会赞扬了法德关系及共同的文化项目。",
         "y": "带 -o 构词成分的复合形容词仅后半部分配合（franco-allemandes），原句正确。",
         "g": "adj-compound-agree"
+      },
+      {
+        "s": "Dans « Ma petite sœur dort déjà », « petite » se prononce [/pətit/].",
+        "x": [
+          [
+            "/pəti/",
+            "[pəti] 是阳性 petit 的读音；阴性加 -e 后，原本不发音的词尾 t 要读出来"
+          ],
+          [
+            "/pətite/",
+            "词尾的 -e 没有重音符号，不读 [e]；它只是让前面的 t 读出来"
+          ]
+        ],
+        "z": "在「Ma petite sœur dort déjà（我妹妹已经睡了）」里，petite 读作 [pətit]。",
+        "h": "选出句中 petite 的读音（/pəti/：与阳性 petit 同音；/pətit/：读出词尾 t，同 vite 的结尾；/pətite/：词尾再加元音 é，同 été 的结尾）",
+        "y": "阴性加 -e 后词尾辅音读出来：petit [pəti] → petite [pətit]",
+        "g": "adj-regular"
       }
     ],
     "pluriel": [
@@ -4620,6 +4744,82 @@
         "z": "为了野餐，他们准备了一些三明治，并关注当地媒体。",
         "y": "des sandwichs（亦可见 sandwiches）与 des médias 均按法式规则加 -s，原句正确。",
         "g": "pl-loanwords"
+      },
+      {
+        "s": "Dans « Les trains partent à l'heure », « trains » se prononce [/tʁɛ̃/].",
+        "x": [
+          [
+            "/tʁɛ̃s/",
+            "复数词尾 -s 不发音，trains 不读 [tʁɛ̃s]"
+          ],
+          [
+            "/tʁɛ̃z/",
+            "后面的 partent 以辅音开头，名词词尾的 -s 不发音，也不读成 [z]"
+          ]
+        ],
+        "z": "在「Les trains partent à l'heure（火车准点发车）」里，trains 读作 [tʁɛ̃]。",
+        "h": "选出句中 trains 的读音（/tʁɛ̃/：与单数 train 同音；/tʁɛ̃s/：读出清音 s；/tʁɛ̃z/：读出浊音 z）",
+        "y": "复数词尾 -s 不发音，trains 与单数 train 同音 [tʁɛ̃]；口语靠前面的 les [le] 听出复数",
+        "g": "pl-article-sound"
+      },
+      {
+        "s": "Dans « Des amis viennent dîner ce soir », « Des amis » se prononce [/de.za.mi/].",
+        "x": [
+          [
+            "/de.a.mi/",
+            "amis 以元音开头，复数冠词 des 要联诵，词尾 s 读出 [z]，不能断开"
+          ],
+          [
+            "/de.za.mis/",
+            "联诵的 [z] 来自冠词 des；名词 amis 自己的复数词尾 -s 仍不发音"
+          ],
+          [
+            "/de.sa.mi/",
+            "联诵时 des 的 s 读浊音 [z]，不读清音 [s]"
+          ]
+        ],
+        "z": "在「Des amis viennent dîner ce soir（今晚有朋友来吃晚饭）」里，Des amis 读作 [de.za.mi]。",
+        "h": "选出句中 Des amis 的读音（/de.a.mi/：des 与 amis 之间不联诵；/de.za.mi/：联诵读浊音 z，同 zéro 的 z；/de.za.mis/：联诵并读出 amis 的词尾 s；/de.sa.mi/：联诵读清音 s，同 sol 的 s）",
+        "y": "复数冠词 des 在元音前联诵读 [z]，名词词尾 -s 不发音：des amis [de.za.mi]",
+        "g": "pl-article-sound"
+      },
+      {
+        "s": "Dans « Les héros du film arrivent », « Les héros » se prononce [/le.e.ʁo/].",
+        "x": [
+          [
+            "/le.ze.ʁo/",
+            "héros 以嘘音 h 开头，les 不联诵；读成 [le.ze.ʁo] 就和 les zéros（那些零）同音了"
+          ],
+          [
+            "/le.he.ʁo/",
+            "法语的 h 本身不发音；嘘音 h 只是阻断联诵，并不读出 [h]"
+          ]
+        ],
+        "z": "在「Les héros du film arrivent（电影里的英雄们来了）」里，Les héros 读作 [le.e.ʁo]。",
+        "h": "选出句中 Les héros 的读音（/le.e.ʁo/：les 与 héros 之间不联诵；/le.ze.ʁo/：联诵读出 z，与 les zéros 同音；/le.he.ʁo/：读出送气的 h，同英语 hat 的 h）",
+        "y": "héros 以嘘音 h 开头，复数 les 不联诵：les héros [le.e.ʁo]",
+        "g": "pl-article-sound"
+      },
+      {
+        "s": "Dans « Il faut quatre œufs pour ce gâteau », « œufs » se prononce [/ø/].",
+        "x": [
+          [
+            "/œf/",
+            "[œf] 是单数 un œuf 的读音；复数 œufs 的 f 不再发音，元音也变成 [ø]"
+          ],
+          [
+            "/øf/",
+            "复数 œufs 的词尾 f 不发音，不读 [øf]"
+          ],
+          [
+            "/œfs/",
+            "复数 œufs 的词尾 f 和 s 都不发音，不读 [œfs]"
+          ]
+        ],
+        "z": "在「Il faut quatre œufs pour ce gâteau（做这个蛋糕需要四个鸡蛋）」里，œufs 读作 [ø]。",
+        "h": "选出句中 œufs 的读音（/ø/：同 peu 的元音，没有辅音；/œf/：与单数 œuf 同音，同 neuf；/øf/：peu 的元音加 f；/œfs/：单数读音再加 s）",
+        "y": "un œuf 读 [œf]，复数 des œufs 词尾辅音不再发音，读 [ø]",
+        "g": "pl-irreg-core"
       }
     ],
     "adj-place": [
@@ -4714,19 +4914,19 @@
         "g": "adj-two-around"
       },
       {
-        "s": "Ils viennent d'acheter une [jolie petite] maison au bord du lac.",
+        "s": "Ils viennent d'acheter une [jolie petite maison] au bord du lac.",
         "x": [
           [
             "maison jolie petite",
-            "两个高频前置短词 jolie、petite 应直接叠放在名词前：une jolie petite maison"
+            "jolie、petite 都是高频前置短形容词，要放在名词前，不能一起后置"
           ],
           [
-            "joli petite",
-            "maison 为阴性单数名词，jolie 须配阴性 -e"
+            "jolie maison petite",
+            "petite 是高频前置短形容词，要和 jolie 一起放在名词前，不放到名词后"
           ],
           [
-            "jolie petit",
-            "maison 为阴性单数名词，petite 须配阴性 -e"
+            "petite maison jolie",
+            "jolie 是高频前置短形容词，这里要和 petite 一起叠放在名词前，不单独后置"
           ]
         ],
         "z": "他们刚在湖边买了一栋漂亮的小房子。",
@@ -5130,6 +5330,40 @@
         "z": "保罗是住在我们附近的一位好朋友。",
         "y": "前置形容词 bon 在元音开头名词 ami 前联诵并去鼻音，原句正确。",
         "g": "adj-front-liaison"
+      },
+      {
+        "s": "Dans « C'est un grand homme », « grand homme » se prononce [/ɡʁɑ̃.tɔm/].",
+        "x": [
+          [
+            "/ɡʁɑ̃.dɔm/",
+            "grand 的词尾 d 联诵时清化，读 [t] 不读 [d]"
+          ],
+          [
+            "/ɡʁɑ̃.ɔm/",
+            "homme 以哑音 h 开头，前置的 grand 通常要与它联诵，不断开读"
+          ]
+        ],
+        "z": "在「C'est un grand homme（他是一位伟人）」里，grand homme 读作 [ɡʁɑ̃.tɔm]。",
+        "h": "选出句中 grand homme 的读音（/ɡʁɑ̃.tɔm/：联诵读 t，同 petit ami 的连接音；/ɡʁɑ̃.dɔm/：联诵读 d，同 grande 的词尾；/ɡʁɑ̃.ɔm/：grand 与 homme 之间不联诵）",
+        "y": "前置形容词 grand 在元音或哑音 h 开头的名词前联诵，词尾 d 清化读 [t]：un grand homme [ɡʁɑ̃.tɔm]",
+        "g": "adj-front-liaison"
+      },
+      {
+        "s": "Dans « Paul est un bon ami », « bon ami » se prononce [/bɔ.na.mi/].",
+        "x": [
+          [
+            "/bɔ̃.a.mi/",
+            "ami 以元音开头，前置的 bon 要联诵读出 [n]，不断开读 [bɔ̃.a.mi]"
+          ],
+          [
+            "/bɔ̃.na.mi/",
+            "标准读音里 bon 联诵时去鼻化，元音读成口元音 [ɔ]，与 bonne amie 同音；保留鼻元音的读法只在部分说话人口中听得到，不是这里要认的标准读音"
+          ]
+        ],
+        "z": "在「Paul est un bon ami（保罗是一位好朋友）」里，bon ami 的标准读音是 [bɔ.na.mi]。",
+        "h": "选出句中 bon ami 的标准读音（/bɔ.na.mi/：与 bonne amie 同音；/bɔ̃.a.mi/：bon 保留鼻元音，不联诵；/bɔ̃.na.mi/：bon 保留鼻元音，再读出 n）",
+        "y": "前置的 bon 在元音开头名词前联诵并去鼻化：un bon ami [bɔ.na.mi]，与 une bonne amie 同音",
+        "g": "adj-front-liaison"
       }
     ],
     "proportion": [
@@ -5267,7 +5501,31 @@
         "s": "Selon les derniers relevés, 10 % des logements {restent} vacants dans le centre ancien.",
         "r": [],
         "z": "根据最新统计，老城区仍有 10% 的住房空置。",
-        "y": "百分比 + des + 复数名词作主语时，动词用单数或复数皆可，原句用复数 restent 正确。",
+        "y": "百分比作主语时动词通常与补语配合：补语 logements 为复数，10 % 本身也是复数数值，动词用复数 restent，原句正确。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "k": "f",
+        "s": "D'après ce sondage, la moitié des personnes interrogées {souhaitent} réduire leur temps de travail.",
+        "r": [],
+        "z": "根据这项调查，半数受访者希望缩短工作时间。",
+        "y": "la moitié des + 复数名词作主语时，动词单复数皆可：复数 souhaitent 着眼于受访者个体，单数 souhaite 着眼于「一半」这个整体，原句正确。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "k": "f",
+        "s": "Selon ce sondage, 30 % de la population {se dit} favorable au projet de tramway.",
+        "r": [],
+        "z": "根据这项调查，30% 的人口表示赞成有轨电车项目。",
+        "y": "百分比的补语 la population 为单数时，动词多与补语配合用单数（se dit favorable）；按百分比配合的复数（se disent favorables）也见得到，原句正确。",
+        "g": "prop-verb-agree"
+      },
+      {
+        "k": "f",
+        "s": "D'après cette étude, 1 % des spécialistes {estime} que ce traitement est inefficace.",
+        "r": [],
+        "z": "根据这项研究，1% 的专家认为这种疗法无效。",
+        "y": "1 % des + 复数名词作主语时，动词可按 1 % 用单数（estime），也可按复数补语 spécialistes 用复数（estiment），原句正确。",
         "g": "prop-verb-agree"
       },
       {

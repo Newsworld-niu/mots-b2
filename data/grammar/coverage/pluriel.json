@@ -220,7 +220,8 @@
         "Le train part à midi ; {a:les} train{a:s} partent toutes les vingt minutes."
       ],
       "drills": [
-        { "s": "Les trains partent de cette gare toutes les vingt minutes." }
+        { "s": "Les trains partent de cette gare toutes les vingt minutes." },
+        { "s": "Dans « Les trains partent à l'heure », « trains » se prononce /tʁɛ̃/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "冠词标记口语单复数对立", "status": "unchecked" },
@@ -244,7 +245,8 @@
         "{a:Des} ami{a:s} arrivent, et {a:les} garçon{a:s} ferment {a:les} rideau{a:x}."
       ],
       "drills": [
-        { "s": "À la sortie de l'école, les amis de Paul discutent dans la cour." }
+        { "s": "À la sortie de l'école, les amis de Paul discutent dans la cour." },
+        { "s": "Dans « Des amis viennent dîner ce soir », « Des amis » se prononce /de.za.mi/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "复数限定词在元音前的 [z] 联诵", "status": "unchecked" },
@@ -282,7 +284,8 @@
         "{a:Les} héros du récit saluent {a:les} amis venus de loin."
       ],
       "drills": [
-        { "s": "Dans ces récits anciens, les héros traversent souvent des mers dangereuses." }
+        { "s": "Dans ces récits anciens, les héros traversent souvent des mers dangereuses." },
+        { "s": "Dans « Les héros du film arrivent », « Les héros » se prononce /le.e.ʁo/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 阻断复数冠词联诵", "status": "unchecked" },
@@ -786,7 +789,8 @@
         "Au marché, des jeunes gens achètent six œuf{a:s} frais et un peu de bœuf."
       ],
       "drills": [
-        { "s": "Pour préparer ce gâteau, il faut quatre œufs frais." }
+        { "s": "Pour préparer ce gâteau, il faut quatre œufs frais." },
+        { "s": "Dans « Il faut quatre œufs pour ce gâteau », « œufs » se prononce /ø/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "œufs / bœufs / os 单复数读音差异", "status": "unchecked" },

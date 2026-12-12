@@ -5428,6 +5428,7 @@
         { "match": "Les étudiantes ont présenté leur projet et le jury leur a souri avec bienveillance.", "g": "pp-coi-no-agree" },
         { "match": "Le directeur leur a répondu après la conférence.", "g": "pp-coi-no-agree" },
         { "match": "Voici les photos que nous avons prises en Bretagne.", "g": "pp-audible-fem" },
+        { "match": "Dans « Voici les photos que nous avons prises », « prises » se prononce /pʁiz/.", "g": "pp-audible-fem" },
         { "match": "La fenêtre qu'il a ouverte a rafraîchi toute la salle.", "g": "pp-audible-fem" },
         { "match": "La bague que son grand-père lui a offerte a plus de cent ans.", "g": "pp-audible-fem" },
         { "match": "La passerelle que les ingénieurs ont construite relie les deux rives du Rhône.", "g": "pp-audible-fem" },
@@ -11233,7 +11234,7 @@
       "decide": [
         "要表达精确比例还是约数？ → 精确比例用分数（la moitié、un tiers、un quart、les trois quarts、un cinquième…）、百分比（10 %，写作 dix pour cent）或「un … sur …」；约数区分直接接数字的副词/短语（environ、à peu près、presque 后不加 de；près de、plus de、moins de 自带 de）和集合约数名词（une dizaine / vingtaine / centaine / un millier + de + 复数名词）",
         "数量词后要不要加 de 或限定词？ → mille 是不变数词，不加 s 也不加 de（deux mille habitants）；million / milliard 和 une dizaine / centaine / un millier 是名词，直接接名词须加裸 de（deux millions d'habitants）；la plupart 接名词必用「de + 限定词」（la plupart des gens、la plupart de mes amis、la plupart du temps / du public）",
-        "比例短语作主语时，动词用单数还是复数？ → la plupart（单用或接复数名词）、复数分数（les trois quarts…）和「deux / trois … sur …」用复数动词；「un … sur …」用单数更稳妥（复数也见），单数分数或 la plupart + 单数名词（du budget、du public）及 le nombre de + 复数名词用单数动词；la moitié / la majorité / une minorité / un tiers / 10 % + des + 复数名词单复数皆可，强调个体多用复数",
+        "比例短语作主语时，动词用单数还是复数？ → la plupart（单用或接复数名词）、复数分数（les trois quarts…）和「deux / trois … sur …」用复数动词；「un … sur …」用单数更稳妥（复数也见），单数分数或 la plupart + 单数名词（du budget、du public）及 le nombre de + 复数名词用单数动词；la moitié / la majorité / une minorité / une partie / un tiers + des + 复数名词单复数皆可，强调个体多用复数；百分比通常随补语配合：10 % des logements restent（复数补语用复数），10 % de la population vote（单数补语多用单数，复数 votent 也见）",
         "描述数据变化怎么选介词与动词？ → 增减幅度用 de（augmenter / baisser / diminuer de 10 %）；到达终点用 à（passer de 1 € à 1,20 €、monter / descendre à 10 %、être porté à 80 %，规范法语不用 *augmenter à）；趋势状态用 en（être en hausse / en baisse）；atteindre、représenter 直接接宾语不加介词，doubler / tripler 可作不及物动词",
         "涉及小数和百分比时检查格式：法语小数点写作逗号（1,5 %、1,20 euro），不用圆点；数字与 % 之间留空格，拼写为分开的两个词 pour cent 且永不加 s；数量小于 2 时单位名词仍用单数（1,5 million、1,20 euro）"
       ],
@@ -11345,11 +11346,12 @@
           "tier": "core",
           "group": "比例、约数与数据变化",
           "h": "比例主语后的动词单复数",
-          "text": "比例短语作主语时先看强制规则：la plupart 单用（La plupart sont d'accord）或接复数名词（la plupart des étudiants）、复数分数（les trois quarts / les deux tiers，即使后接单数名词如 les trois quarts du budget 仍用复数动词 sont consacrés）以及 deux / trois … sur … 后用复数动词；单数分数或 la plupart 接单数不可数 / 集体名词（un quart du budget、la plupart du public）以及带定冠词的 le nombre de + 复数名词（核心词是单数 nombre，如 Le nombre de chômeurs augmente）用单数动词。主语为 un … sur …（如 un Français sur trois）时，动词用单数更稳妥（复数用法也见得到）。其余几类变化读到能认：la moitié、la majorité、une minorité、une partie、un tiers 或百分比（10 %）+ des + 复数名词单复数皆可；带不定冠词的 une dizaine de、un grand nombre de + 复数名词动词多用复数；习惯上 plus d'un + 单数名词常规配单数动词，而 moins de deux + 复数名词常规配复数动词。",
+          "text": "比例短语作主语时先看强制规则：la plupart 单用（La plupart sont d'accord）或接复数名词（la plupart des étudiants）、复数分数（les trois quarts / les deux tiers，即使后接单数名词如 les trois quarts du budget 仍用复数动词 sont consacrés）以及 deux / trois … sur … 后用复数动词；单数分数或 la plupart 接单数不可数 / 集体名词（un quart du budget、la plupart du public）以及带定冠词的 le nombre de + 复数名词（核心词是单数 nombre，如 Le nombre de chômeurs augmente）用单数动词。主语为 un … sur …（如 un Français sur trois）时，动词用单数更稳妥（复数用法也见得到）。百分比作主语时动词通常与补语配合：补语为复数名词且百分比大于等于 2 时用复数动词（10 % des logements restent vacants）。其余几类变化读到能认：la moitié、la majorité、une minorité、une partie、un tiers + des + 复数名词单复数皆可；百分比的补语为单数时动词多用单数，按百分比配合的复数也见得到（10 % de la population vote / votent），1 % des + 复数名词同样单复数皆可；带不定冠词的 une dizaine de、un grand nombre de + 复数名词动词多用复数；习惯上 plus d'un + 单数名词常规配单数动词，而 moins de deux + 复数名词常规配复数动词。",
           "formula": [
             "复数动词：la plupart（单用 / + des 复数）、les trois quarts / deux tiers、deux … sur …",
             "单数动词：单数分数 / la plupart + 单数名词、le nombre de + 复数名词；un … sur … 单数更稳妥（复数也见）",
-            "单复皆可 / 习惯配合：la moitié / la majorité / 10 % + des + 复数；une dizaine de 多用复数；plus d'un 单 / moins de deux 复"
+            "百分比随补语：10 % des + 复数名词 → 复数动词；10 % de la + 单数名词 → 多用单数（复数也见）",
+            "单复皆可 / 习惯配合：la moitié / la majorité + des + 复数；une dizaine de 多用复数；plus d'un 单 / moins de deux 复"
           ],
           "ex": [
             [
@@ -11386,6 +11388,11 @@
               "La majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place.",
               "大多数居民赞成广场改造方案。",
               "la majorité des + 复数名词：动词单复两可"
+            ],
+            [
+              "Près de 10 % des logements {v:restent} vacants, alors que 30 % de la population {v:vit} / {v:vivent} en zone rurale.",
+              "将近 10% 的住房空置，而 30% 的人口住在农村地区。",
+              "百分比随补语：复数补语用复数；单数补语多用单数，复数也见"
             ]
           ]
         },
@@ -11870,7 +11877,7 @@
         { "match": "Cette année, un quart du budget est consacré à la rénovation énergétique des écoles.", "g": "prop-verb-agree" },
         { "match": "La plupart des étudiants travaillent pendant l'été.", "g": "prop-verb-agree" },
         { "match": "Un Français sur trois part en vacances à l'étranger.", "g": "prop-verb-agree", "h": "partir（现在时，规范单数）", "y": "un + 单数名词 + sur + 数字作主语时，动词用第三人称单数更稳妥（复数用法也见得到）→ part" },
-        { "match": "Près de 60 % des jeunes vivent encore chez leurs parents.", "g": "prop-verb-agree", "y": "百分比 + des + 复数名词（60 % des jeunes）作主语时，动词用单数 vit（强调整体）或复数 vivent（强调个体）都可以，现代法语里复数更常用；本题提示强调个体，填第三人称复数 vivent" },
+        { "match": "Près de 60 % des jeunes vivent encore chez leurs parents.", "g": "prop-verb-agree", "h": "vivre（现在时）", "y": "百分比作主语时动词通常与补语配合：补语 jeunes 为复数，60 % 本身也是复数数值 → 动词用第三人称复数 vivent" },
         { "match": "Dans cette enquête nationale, la plupart des personnes interrogées pense que le pouvoir d'achat va stagner.", "g": "prop-verb-agree" },
         { "match": "D'après les derniers chiffres, un automobiliste sur cinq renoncent désormais à la voiture pour ses trajets quotidiens.", "drop": true },
         { "match": "Lors du dernier scrutin, la majorité des électeurs inscrits ont voté dès la matinée.", "g": "prop-verb-agree", "tier": "detail" },
@@ -11930,7 +11937,10 @@
         { "match": "Pour le dîner, nous avons acheté une douzaine d'huîtres et invité une douzaine d'amis.", "g": "prop-approx-words", "tier": "detail" },
         { "match": "Cet observatoire a été fondé il y a quelque quarante ans dans les Alpes.", "g": "prop-approx-words", "tier": "detail" },
         { "match": "Au cours du trimestre, plus de la moitié des demandes ont été traitées en ligne.", "g": "prop-approx-words" },
-        { "match": "Selon les derniers relevés, 10 % des logements restent vacants dans le centre ancien.", "g": "prop-verb-agree", "tier": "detail" },
+        { "match": "Selon les derniers relevés, 10 % des logements restent vacants dans le centre ancien.", "g": "prop-verb-agree" },
+        { "match": "D'après ce sondage, la moitié des personnes interrogées souhaitent réduire leur temps de travail.", "g": "prop-verb-agree", "tier": "detail" },
+        { "match": "Selon ce sondage, 30 % de la population se dit favorable au projet de tramway.", "g": "prop-verb-agree", "tier": "detail" },
+        { "match": "D'après cette étude, 1 % des spécialistes estime que ce traitement est inefficace.", "g": "prop-verb-agree", "tier": "detail" },
         { "match": "Depuis deux ans, le nombre de candidats inscrits augmente régulièrement dans cette filière.", "g": "prop-verb-agree" },
         { "match": "Malgré les aides locales, le nombre de demandeurs d'emploi augmentent encore cet hiver.", "g": "prop-verb-agree" },
         { "match": "Chaque année, un grand nombre de bénévoles participent à la collecte alimentaire.", "g": "prop-verb-agree", "tier": "detail" },
@@ -13169,7 +13179,7 @@
       "intro": "掌握基础部分冠词和否定变 de 只是起点。B2 写作中真正拉开差距的是冠词的省略、回归与精准选择：核心层掌握 de 后裸名词与特指回归、名词 + de + 名词类别区分、常见零冠词结构以及泛指冠词；进阶层拆解 avec + 抽象名词、否定不变的边界、avoir besoin / envie de、前置复数形容词 des → de、des 的两种来源、身体部位 / 单价、天气 / 作品、avoir le temps de、身份称谓国名语言、修饰语与冠词回归以及 ni … ni / sans 边界；细节层补充同位语、成对名词与谚语里的书面零冠词。",
       "motto": "泛类裸 de 特指冠词回；sans / en 零冠；être 与 de+les 否定不变；泛指通常不用 des",
       "decide": [
-        "是零冠词结构吗（sans + 泛指名词、ni … ni 取代不定或部分冠词、avec + 无修饰抽象名词、en + 名词、avoir faim / faire attention 等固定短语，或标题、招牌、列举）？ → 不加冠词（但 avec 后的抽象名词加上修饰语后冠词回来；sans / ni … ni 遇特指或修饰时见细节层）",
+        "是零冠词结构吗（sans + 泛指名词、ni … ni 取代不定或部分冠词、avec + 无修饰抽象名词、en + 名词、avoir faim / faire attention 等固定短语，或标题、招牌、列举）？ → 不加冠词（但 avec 后的抽象名词加上修饰语后通常补回冠词；sans / ni … ni 遇特指或修饰时见细节层）",
         "名词前是介词 de 吗（数量词后；avoir besoin / envie de、manquer de、se passer de；couvert / plein / rempli / entouré de；原因 mourir de faim / pleurer de joie；「名词 + de + 名词」表类别）？ → 泛指不可数或复数名词、及表类别时用裸 de / d'（单数可数名词在 besoin / envie de 后仍用 d'un / d'une）；名词被限定为具体某一个时冠词回归",
         "遇到否定句时先排除不变 de 的情形：动词是 être（ce n'est pas / ce ne sont pas）、限制结构 ne … que、更正或数量对比（pas une moto, un scooter / pas un, trois），以及动词自带介词 de + 定冠词（parler des、se souvenir des）→ 原冠词保留；其余否定直接宾语的不定 / 部分冠词改用 de / d'",
         "复数名词前紧跟形容词（书面语不定复数）→ 先排固化复合名词（des jeunes gens、des petits pois、des grands-parents、des petits fours、des gros mots）和 de + les（如 être fier des bons résultats），其余将 des 改用 de / d'",
@@ -13340,10 +13350,10 @@
           "tier": "advanced",
           "group": "高频难点与固定搭配",
           "h": "avec + 抽象名词：无修饰省冠词，带修饰冠词回",
-          "text": "{p:avec} 后接无修饰语的抽象名词表示方式或态度时，不加冠词（avec plaisir、avec patience、avec calme）。但抽象名词一旦带有形容词、补语或从句修饰，须补回不定冠词（avec un sang-froid remarquable、avec un calme olympien、avec un plaisir immense）；仅 avec grand plaisir 等极少数固定套语仍常不加冠词，读到能认即可。",
+          "text": "{p:avec} 后接无修饰语的抽象名词表示方式或态度时，不加冠词（avec plaisir、avec patience、avec calme）。但抽象名词一旦带有形容词、补语或从句修饰，通常补回不定冠词（avec un sang-froid remarquable、avec un calme olympien、avec un plaisir immense）；不过 grand / grande 等前置形容词构成的 avec grand soin、avec grande attention、avec grand plaisir 常见零冠词（带冠词的 avec une grande attention 同样成立），读到能认即可。",
           "formula": [
             "{p:avec} + 无修饰抽象名词 → 零冠词（avec patience）",
-            "{p:avec} + 带修饰抽象名词 → 不定冠词回归（{p:avec} {a:un} sang-froid remarquable）"
+            "{p:avec} + 带修饰抽象名词 → 通常补回不定冠词（{p:avec} {a:un} sang-froid remarquable）；avec grand soin / avec grand plaisir 常见零冠词"
           ],
           "ex": [
             [
@@ -13354,12 +13364,12 @@
             [
               "L'équipe gère la crise {p:avec} {a:un} sang-froid remarquable.",
               "团队以非凡的冷静妥善处理这场危机。",
-              "加上修饰语 remarquable → 不定冠词 un 回归"
+              "加上后置修饰语 remarquable → 补回不定冠词 un"
             ],
             [
               "Je viens {p:avec} grand plaisir à votre concert de samedi.",
               "我非常乐意来参加你们周六的音乐会。",
-              "avec grand plaisir 属少数不加冠词的套语，读到能认"
+              "grand 前置的 avec grand plaisir 常见零冠词，读到能认"
             ]
           ]
         },
@@ -13883,7 +13893,7 @@
         {
           "wrong": "Elle a répondu avec une patience.",
           "right": "Elle a répondu {p:avec} patience.",
-          "why": "avec 后接无修饰语的抽象名词表方式态度时不加冠词；加上形容词修饰后才用不定冠词 une。",
+          "why": "avec 后接无修饰语的抽象名词表方式态度时不加冠词；带上修饰语后才通常补回不定冠词（avec une patience remarquable）。",
           "tag": "art-avec-abstract"
         },
         {
@@ -13915,7 +13925,7 @@
         {
           "a": "Le médiateur a écouté chaque camp avec calme.",
           "b": "Le médiateur a écouté chaque camp avec un calme olympien.",
-          "d": "avec + 无修饰抽象名词不用冠词（avec calme）；一旦加上形容词修饰，必须补回不定冠词（avec un calme olympien）",
+          "d": "avec + 无修饰抽象名词不用冠词（avec calme）；带上后置形容词 olympien 后补回不定冠词（avec un calme olympien）",
           "tag": "art-avec-abstract"
         },
         {
@@ -13951,7 +13961,7 @@
         { "match": "Pour aménager sa terrasse, elle a commandé une table du jardin en bois recyclé.", "g": "art-noun-de-noun" },
         { "match": "Les architectes ont entièrement restauré la façade du théâtre municipal construit en 1890.", "g": "art-noun-de-noun" },
         { "match": "— Tu viens dîner samedi ? — Avec plaisir !", "g": "art-avec-abstract" },
-        { "match": "L'équipe médicale a géré cette situation d'urgence avec un sang-froid remarquable.", "g": "art-avec-abstract" },
+        { "match": "L'équipe médicale a géré cette situation d'urgence avec un sang-froid remarquable.", "g": "art-avec-abstract", "y": "avec + 抽象名词原本不用冠词，带了后置修饰语 remarquable 后补回不定冠词 → avec un sang-froid remarquable" },
         { "match": "Elle a accepté cette mission délicate sans hésitation.", "g": "art-zero-structures" },
         { "match": "Sur cette route verglacée, les automobilistes doivent faire attention dans les virages.", "g": "art-zero-structures" },
         { "match": "Sur la porte du laboratoire, un panneau indiquait en lettres rouges : « Accès réservé au personnel autorisé. »", "g": "art-zero-structures" },

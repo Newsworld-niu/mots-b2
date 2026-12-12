@@ -179,7 +179,8 @@
         "Un petit chat noir, une petit{a:e} maison noir{a:e}."
       ],
       "drills": [
-        { "s": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère." }
+        { "s": "Sur cette photo, ma petite sœur sourit à côté de notre grand frère." },
+        { "s": "Dans « Ma petite sœur dort déjà », « petite » se prononce /pətit/." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词阴性词尾辅音读音变化", "status": "unchecked" },

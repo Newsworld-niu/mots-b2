@@ -487,17 +487,76 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "prop-verb-agree",
-      "claim": "la moitié / 10 % + des + 复数名词作主语时，动词单复数皆可。",
-      "cue": "或百分比（10 %）+ des + 复数名词单复数皆可",
+      "claim": "la moitié、une minorité、une partie、un tiers + des + 复数名词作主语时，动词单复数皆可；百分比不在此列。",
+      "cue": "une partie、un tiers + des + 复数名词单复数皆可",
       "examples": [
         "La moitié des électeurs {v:a voté} / {v:ont voté} dès le matin."
       ],
       "drills": [
-        { "s": "Selon les derniers relevés, 10 % des logements restent vacants dans le centre ancien." }
+        { "s": "D'après ce sondage, la moitié des personnes interrogées souhaitent réduire leur temps de travail." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "比例主语后的动词单复数", "status": "unchecked" },
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比例主语后的动词单复数", "status": "unchecked" },
+        { "source": "oqlf", "title": "Accord du verbe avec une fraction ou un pourcentage", "topic": "分数主语的动词配合", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "prop-verb-agree-pct-complement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "prop-verb-agree",
+      "claim": "百分比作主语时动词通常与补语配合：补语为复数名词且百分比大于等于 2 时用复数动词（10 % des logements restent）。",
+      "cue": "补语为复数名词且百分比大于等于 2 时用复数动词",
+      "examples": [
+        "Près de 10 % des logements {v:restent} vacants, alors que 30 % de la population {v:vit} / {v:vivent} en zone rurale."
+      ],
+      "drills": [
+        { "s": "Près de 60 % des jeunes vivent encore chez leurs parents." },
+        { "s": "Selon les derniers relevés, 10 % des logements restent vacants dans le centre ancien." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "百分比主语的动词配合", "status": "unchecked" },
+        { "source": "oqlf", "title": "Accord du verbe avec une fraction ou un pourcentage", "topic": "百分比主语的动词配合", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "prop-verb-agree-pct-sg-complement",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "prop-verb-agree",
+      "claim": "百分比的补语为单数时动词多用单数，按百分比配合的复数也见得到（10 % de la population vote / votent），读到能认即可。",
+      "cue": "百分比的补语为单数时动词多用单数",
+      "examples": [
+        "Près de 10 % des logements {v:restent} vacants, alors que 30 % de la population {v:vit} / {v:vivent} en zone rurale."
+      ],
+      "drills": [
+        { "s": "Selon ce sondage, 30 % de la population se dit favorable au projet de tramway." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "百分比主语的动词配合", "status": "unchecked" },
+        { "source": "oqlf", "title": "Accord du verbe avec une fraction ou un pourcentage", "topic": "百分比主语的动词配合", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "prop-verb-agree-pct-one",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "prop-verb-agree",
+      "claim": "1 % des + 复数名词作主语时，动词按 1 % 用单数或按复数补语用复数皆可，读到能认即可。",
+      "cue": "1 % des + 复数名词同样单复数皆可",
+      "examples": [
+        "Près de 10 % des logements {v:restent} vacants, alors que 30 % de la population {v:vit} / {v:vivent} en zone rurale."
+      ],
+      "drills": [
+        { "s": "D'après cette étude, 1 % des spécialistes estime que ce traitement est inefficace." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "百分比主语的动词配合", "status": "unchecked" },
+        { "source": "oqlf", "title": "Accord du verbe avec une fraction ou un pourcentage", "topic": "百分比主语的动词配合", "status": "unchecked" }
       ],
       "from": ["F-19"]
     },
@@ -586,7 +645,7 @@
       "strength": "recognize",
       "rule": "prop-verb-agree",
       "claim": "la majorité des + 复数名词作主语时，动词单复数两可。",
-      "cue": "la majorité / 10 % + des + 复数",
+      "cue": "la moitié / la majorité + des + 复数",
       "examples": [
         "La majorité des habitants {v:approuve} / {v:approuvent} le réaménagement de la place."
       ],
@@ -1486,6 +1545,18 @@
       "reason": "减少否定式记忆负担，直接给出正确法语名词形式。",
       "items": ["prop-fractions-pct-pourcentage"],
       "candidates": ["F-07"]
+    },
+    {
+      "id": "D8",
+      "topic": "百分比主语的动词配合是否并入「单复皆可」",
+      "positions": {
+        "fable": "提名 F-19 把 la moitié 与 10 % 并列：+ des + 复数名词动词单复数皆可。",
+        "opus": "Tier 3 分诊（合并两位审查意见）：10 % des logements 按数值或按补语配合都是复数，reste 不成立；百分比须单独写。"
+      },
+      "ruling": "按 Tier 3 分诊，把 F-19 拆开：「单复皆可」只留给 la moitié / la majorité / une minorité / une partie / un tiers + des + 复数名词；百分比另立三条——通常随补语配合（复数补语且百分比大于等于 2 用复数，must）、单数补语多用单数而复数也见（recognize）、1 % des + 复数名词单复皆可（recognize）。",
+      "reason": "百分比与补语同为复数时两种配合方式得到的都是复数，写成「单复皆可」会让学习者误以为 10 % des logements reste 成立。",
+      "items": ["prop-verb-agree-half-pct-flex", "prop-verb-agree-pct-complement", "prop-verb-agree-pct-sg-complement", "prop-verb-agree-pct-one"],
+      "candidates": ["F-19"]
     }
   ]
 }

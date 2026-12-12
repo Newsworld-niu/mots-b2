@@ -715,7 +715,7 @@
         "Je prends {a:un} café et {p:du} poulet, alors qu'il prépare {a:un} poulet rôti."
       ],
       "drills": [
-        { "s": "Au comptoir, le client commande un café allongé." }
+        { "s": "Au comptoir, le client commande un deuxième café allongé." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "可数与不可数：du pain / un pain", "status": "unchecked" },
