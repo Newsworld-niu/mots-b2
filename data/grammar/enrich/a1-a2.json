@@ -4047,7 +4047,7 @@
         { "match": "Elles choisissent toujours le même dessert.", "g": "finir" },
         { "match": "Ce soir, mes amis vont au cinéma.", "g": "etre-avoir-aller-faire" },
         { "match": "Ils font du vélo tous les dimanches.", "g": "etre-avoir-aller-faire" },
-        { "match": "Je vais chez le dentiste cet après-midi.", "g": "etre-avoir-aller-faire" },
+        { "match": "Je vais chez le dentiste cet après-midi.", "g": "etre-avoir-aller-faire", "e": { "va": "这是 il / elle 的形式，主语 Je 要配 vais。", "vas": "这是 tu 的形式，主语 Je 要配 vais。" } },
         { "match": "Mes voisins ont un grand chien noir.", "g": "etre-avoir-aller-faire", "z": "我的邻居们养着一条大黑狗。" },
         { "match": "Mes cousins sont en Espagne en ce moment.", "g": "etre-avoir-aller-faire" },
         { "match": "Nous faisons les courses le samedi matin, puis nous rentrons déjeuner.", "g": "etre-avoir-aller-faire" },

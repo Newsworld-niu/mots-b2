@@ -1,0 +1,18 @@
+{
+  "schema": "paseo-checks/1",
+  "gate": {
+    "commands": [
+      {
+        "name": "grammar-review-gate",
+        "run": ["npm", "run", "-s", "gate:review"],
+        "timeout_s": 1800,
+        "infra_exit_codes": [3]
+      }
+    ]
+  },
+  "ui": {
+    "shoot": ["node", "scripts/ui-shot.mjs"],
+    "smoke_routes": ["#/", "#/grammar?p=present"],
+    "note": "dev: npm run dev (127.0.0.1:5190); preview: npm run build && npm run preview (5191)；端口被占用 npx vite --host 127.0.0.1 --port <空闲端口> --strictPort，按 PID 关闭"
+  }
+}

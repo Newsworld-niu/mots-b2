@@ -1,3 +1,4 @@
+import { buildConjIndex, checkDistractors, describeIssue } from "./distractors.ts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +14,8 @@ const point = atlas.points.find((p) => p.id === id);
 if (cmd === "check") {
   const sources = readCoverageDir(resolve(root, "data/grammar/coverage"));
   const problems = checkCoverage(atlas, sources);
+  const index = buildConjIndex(JSON.parse(readFileSync(resolve(root, "public/atlas/conj.json"), "utf8")));
+  problems.push(...checkDistractors(atlas, index).filter(i => i.level === "error").map(describeIssue));
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exitCode = 1;

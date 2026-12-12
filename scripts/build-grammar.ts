@@ -18,6 +18,8 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { checkCoverage, coverageStats, readCoverageDir } from "./grammar/coverage.ts";
+import { artifactDiff } from "./grammar/artifacts.ts";
+import { buildConjIndex, checkDistractors, describeIssue, DETERMINERS } from "./grammar/distractors.ts";
 import { resolve } from "node:path";
 import { startsWithFrenchVowel } from "../src/lib/conjugation.ts";
 import {
@@ -42,6 +44,7 @@ import { applyDrillPatches, checkTieredDrills, checkTieredPoint, conjPresentRows
 import { parseWritten, type Problem } from "./grammar/written.ts";
 
 const ROOT = resolve(import.meta.dirname, "..");
+const checkOnly = process.argv.includes("--check");
 const read = (p: string) => JSON.parse(readFileSync(resolve(ROOT, p), "utf8"));
 
 interface LexEntry {
@@ -63,7 +66,8 @@ type Point = Omit<GrammarPoint, "drills">;
 const points: Point[] = read("data/grammar/points.json").points;
 const lexicon: LexEntry[] = read("data/lexicon.json").entries;
 const highlights: Record<string, ([number, number] | null)[]> = read("data/highlights.json").entries;
-const verbs: Record<string, Verb> = read("public/atlas/conj.json").verbs;
+const conjugations = read("public/atlas/conj.json");
+const verbs: Record<string, Verb> = conjugations.verbs;
 const nouns: Record<string, { g: string }> = read("data/nouns.json").entries;
 const forms: Record<string, { fem?: string; pl?: string }> = read("data/forms.json").entries;
 
@@ -122,9 +126,9 @@ const jsonFiles = (dir: string) =>
         .sort()
         .map((f) => `${dir}/${f}`)
     : [];
-const fail = (where: string, msg: string): never => {
+function fail(where: string, msg: string): never {
   throw new Error(`${where}: ${msg}`);
-};
+}
 const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 const isStrList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isStr);
 const LEVEL_SET = new Set(["A1", "A2", "B1", "B2"]);
@@ -500,7 +504,6 @@ function blankWithSubject(toks: Tok[], i: number, s: string): Tok | null {
 /* ---------- verbs: present, imparfait, futur, conditionnel, subjonctif ---------- */
 
 const PERSON_OF: Record<string, number[]> = { je: [0], "j'": [0], tu: [1], il: [2], elle: [2], on: [2], ce: [2], "c'": [2], nous: [3], vous: [4], ils: [5], elles: [5] };
-const DETERMINERS = new Set(["le", "la", "les", "l'", "un", "une", "des", "du", "de", "d'", "au", "aux", "ce", "cet", "cette", "ces", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs", "quel", "quelle", "quels", "quelles", "que", "qu'", "à", "en", "par", "pour", "sans", "avec", "et", "ou"]);
 const CLITICS = new Set(["ne", "n'", "me", "m'", "te", "t'", "se", "s'", "le", "la", "les", "l'", "lui", "leur", "y", "en", "nous", "vous"]);
 const TENSE_POINT: Record<string, string> = { pres: "present", imp: "imparfait", fut: "futur", cond: "conditionnel", subj: "subjonctif" };
 const TENSE_ZH: Record<string, string> = { pres: "现在时", imp: "未完成过去时", fut: "简单将来时", cond: "条件式现在时", subj: "虚拟式现在时" };
@@ -1032,9 +1035,11 @@ for (const p of points)
     longPlain: longPlain.map(({ id, chars, why }) => ({ id, chars, ...(why ? { why } : {}) })),
     perRule: reportRules,
   };
-  mkdirSync(resolve(ROOT, "output"), { recursive: true });
-  writeFileSync(resolve(ROOT, "output/grammar-structure-report.json"), JSON.stringify(report, null, 1));
-  console.log(`structure     ${report.derived} derived · ${report.handWritten} hand-written · ${report.plainText} plain text (${longPlain.length} over 150 chars) → output/grammar-structure-report.json`);
+  if (!checkOnly) {
+    mkdirSync(resolve(ROOT, "output"), { recursive: true });
+    writeFileSync(resolve(ROOT, "output/grammar-structure-report.json"), JSON.stringify(report, null, 1));
+    console.log(`structure     ${report.derived} derived · ${report.handWritten} hand-written · ${report.plainText} plain text (${longPlain.length} over 150 chars) → output/grammar-structure-report.json`);
+  }
 }
 
 /* ---------- output ---------- */
@@ -1068,13 +1073,26 @@ const out: GrammarData = {
 const coverage = readCoverageDir(resolve(ROOT, "data/grammar/coverage"));
 const coverageProblems = checkCoverage(out, coverage);
 if (coverageProblems.length) fail("coverage (GEN-SPEC §10)", "\n  " + coverageProblems.join("\n  "));
-mkdirSync(resolve(ROOT, "public/atlas"), { recursive: true });
-writeFileSync(resolve(ROOT, "public/atlas/grammar.json"), JSON.stringify(out));
+const issues = checkDistractors(out, buildConjIndex(conjugations));
+const errors = issues.filter(i => i.level === "error");
+if (errors.length) fail("distractors (GEN-SPEC 选择题)", "\n  " + errors.map(describeIssue).join("\n  "));
+console.log("distractor hints", issues.length);
 const meta = JSON.stringify({
   v: out.v,
   points: out.points.map(({ id, title, level, fr, category }) => ({ id, title, level, fr, ...(category ? { category } : {}) })),
 });
-writeFileSync(resolve(ROOT, "public/atlas/grammar-meta.json"), meta);
+const artifacts = [
+  { path: resolve(ROOT, "public/atlas/grammar.json"), content: JSON.stringify(out) },
+  { path: resolve(ROOT, "public/atlas/grammar-meta.json"), content: meta },
+];
+if (checkOnly) {
+  const stale = artifactDiff(artifacts, readFileSync);
+  if (stale.length) fail("产物未重建：运行 npm run lexicon:grammar 并提交", stale.join(", "));
+  console.log("构建产物与源数据一致");
+} else {
+  mkdirSync(resolve(ROOT, "public/atlas"), { recursive: true });
+  for (const { path, content } of artifacts) writeFileSync(path, content);
+}
 for (const p of out.points) console.log(`${p.id.padEnd(22)} ${String(writtenBy.get(p.id)?.length ?? 0).padStart(4)} written, ${String(collected.get(p.id)!.drills.length).padStart(5)} found, ${p.drills.length} kept`);
 
 const kinds = new Map<string, number>();
