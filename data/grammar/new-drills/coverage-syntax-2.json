@@ -667,11 +667,47 @@
         "g": "nom-same-verb-diff-sense"
       },
       {
-        "k": "f",
-        "s": "Dans cette phrase, {la traduction} désigne le texte traduit déjà publié, et non l'acte de traduire.",
-        "r": [],
-        "z": "在这句话里，「la traduction」指的是已经出版的译文，而不是翻译动作本身。",
-        "y": "la traduction、la construction 等派生名词既可指过程义，也可指结果义，须由上下文判断，读到能认；原句正确",
+        "s": "Les commerçants du centre-ville réclament [la levée] de l'interdiction de stationner.",
+        "z": "市中心的商户要求解除禁止停车的规定。",
+        "x": [
+          ["le lever", "虽也来自 lever，但 le lever（阳性）指「升起、起床」（le lever du soleil），不表示解除禁令"],
+          ["le levage", "le levage 指用机械吊起重物（un appareil de levage），不表示解除禁令"],
+          ["l'élevage", "l'élevage 来自 élever，指饲养、养殖，与解除禁令无关"]
+        ],
+        "y": "lever 派生两个异义名词：le lever（阳性，升起、起床）与 la levée（阴性，取消、解除、取信）；解除禁令用 la levée → la levée",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "Les randonneurs sont partis avant [le lever] du soleil pour atteindre le sommet à temps.",
+        "z": "徒步者赶在日出前出发，以便按时登顶。",
+        "x": [
+          ["la levée", "虽也来自 lever，但 la levée（阴性）指「取消、解除、取信」（la levée des sanctions、la levée du courrier）；「日出」固定说 le lever du soleil"],
+          ["le levage", "le levage 指用机械吊起重物（un appareil de levage），不指太阳升起"],
+          ["le soulèvement", "le soulèvement 来自 soulever，指抬起、隆起或起义，不指太阳升起"]
+        ],
+        "y": "lever 派生两个异义名词：le lever（阳性，升起、起床）与 la levée（阴性，取消、解除、取信）；「日出」固定说 le lever du soleil → le lever",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "Cette traduction est épuisée en librairie : le mot « traduction » désigne ici [le livre traduit].",
+        "z": "这个译本在书店已经售罄：这里的 traduction 指译成的书。",
+        "x": [
+          ["l'acte de traduire", "épuisée en librairie（在书店售罄）说的是一件能出售的东西，翻译行为本身谈不上售罄；这里是结果义"],
+          ["le texte d'origine", "le texte d'origine 是被翻译的原文；la traduction 指译出来的文本，不指原文"],
+          ["la personne qui traduit", "译者是施事名词 le traducteur / la traductrice；la traduction 不指人"]
+        ],
+        "y": "la traduction 兼有过程义（翻译行为）与结果义（译文、译本），靠上下文辨别：épuisée en librairie 说的是能出售的书，是结果义 → le livre traduit",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "La traduction de ce roman a duré deux ans : le mot « traduction » désigne ici [l'acte de traduire].",
+        "z": "这部小说的翻译历时两年：这里的 traduction 指翻译这一行为。",
+        "x": [
+          ["le livre traduit", "a duré deux ans（历时两年）说的是一段持续的过程，译本这件成品谈不上「历时两年」；这里是过程义"],
+          ["le texte d'origine", "le texte d'origine 是被翻译的原文；la traduction 不指原文"],
+          ["la personne qui traduit", "译者是施事名词 le traducteur / la traductrice；la traduction 不指人"]
+        ],
+        "y": "la traduction 兼有过程义（翻译行为）与结果义（译文、译本），靠上下文辨别：a duré deux ans 说的是一段持续的过程，是过程义 → l'acte de traduire",
         "g": "nom-same-verb-diff-sense"
       },
       {

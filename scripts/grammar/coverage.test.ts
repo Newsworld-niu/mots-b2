@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkTyped } from "../../src/lib/grammar.ts";
+import { conjugate } from "../conjugation/engine.ts";
+import type { Tense } from "../conjugation/engine.ts";
 import {
   COVERAGE_REQUIRED,
   checkCoverage,
@@ -986,11 +988,81 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
     );
 
   // il arrive que: the indicative is a legal (dated, very formal) variant, so no indicative form may be a distractor.
-  const arrive = choices("impersonnel").filter((d) => /il arrive qu/i.test(d.s) && d.g === "imp-il-arrive");
+  const ARRIVE_QUE = /\bil arriv\p{L}* qu(?:e |')/iu;
+  const arrive = choices("impersonnel").filter((d) => ARRIVE_QUE.test(d.s) && d.g === "imp-il-arrive");
   assert.ok(arrive.length > 0, "il arrive que choice drill");
+  // The reviewed Brittany drill keeps its answer and option set; the lock is tied to its exact stem.
+  const brittany = arrive.filter((d) => d.s === "En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.");
+  assert.equal(brittany.length, 1, "reviewed il arrive que drill");
+  assert.equal(brittany[0].ans, "fasse");
+  assert.deepEqual([...brittany[0].o].sort(), ["faire", "faisant", "fasse", "fassent"]);
+  // General property, for every il arrive que choice drill of the rule whose blank is the verb of the que-clause
+  // (the answer contains a subjunctive form): the indicative form that agrees with the same subject is the legal
+  // variant, in any tense, so it may not be a distractor. A form of another person stays a fair distractor, because
+  // it is wrong by agreement (like the reviewed « fassent »). No distractor may be rejected on the grounds of mood.
+  const INDICATIVE: Tense[] = ["pres", "imp", "fut"];
+  const PERSONS = [0, 1, 2, 3, 4, 5];
+  const taught = Object.values(
+    (JSON.parse(readFileSync("data/conjugations.json", "utf8")) as { entries: Record<string, { inf: string }> }).entries,
+  ).flatMap((entry) => {
+    const c = conjugate(entry.inf);
+    if (!c) return [];
+    const at = (t: Tense, p: number) => [c.forms[t][p], ...(c.alt?.[`${t}:${p}`] ?? [])].filter(Boolean);
+    return [{ inf: c.inf, pp: new Set(["", "e", "s", "es"].map((end) => c.pp + end)), at }];
+  });
+  const words = (form: string) => form.toLowerCase().split(/[\s'’-]+/u).filter(Boolean);
+  const indicativeDistractors = (d: { s: string; b: [number, number]; ans: string; o: string[] }) => {
+    const head = ARRIVE_QUE.exec(d.s);
+    if (!head || d.b[0] < head.index + head[0].length) return { verbs: [] as string[], bad: [] as string[] };
+    const answer = words(d.ans);
+    // Persons the answer's subjunctive form stands for, then its verb(s): the conjugated one and, in a compound
+    // form, the verb of the past participle (« ait oublié » → avoir and oublier).
+    const persons = PERSONS.filter((p) => taught.some((v) => answer.some((w) => v.at("subj", p).includes(w))));
+    const verbs = taught.filter(
+      (v) => persons.length > 0 && answer.some((w) => v.pp.has(w) || persons.some((p) => v.at("subj", p).includes(w))),
+    );
+    const legalIndicative = (w: string) =>
+      verbs.some((v) =>
+        persons.some((p) => !v.at("subj", p).includes(w) && INDICATIVE.some((t) => v.at(t, p).includes(w))),
+      );
+    return {
+      verbs: verbs.map((v) => v.inf),
+      bad: d.o.filter((opt) => opt !== d.ans && words(opt).some(legalIndicative)),
+    };
+  };
+  const probe = (s: string, ans: string, o: string[]) => {
+    const at = s.indexOf(ans);
+    return indicativeDistractors({ s, b: [at, at + ans.length], ans, o });
+  };
+  // The check must catch the forms that were once distractors here, and accept legal new drills.
+  assert.deepEqual(
+    probe("En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "fasse", ["fasse", "fait", "fera", "faisait", "a fait", "faire", "font"]).bad,
+    ["fait", "fera", "faisait", "a fait"],
+  );
+  assert.deepEqual(
+    probe("Il arrive que les trains soient retardés.", "soient", ["soient", "sont", "seront", "étaient"]).bad,
+    ["sont", "seront", "étaient"],
+  );
+  assert.deepEqual(
+    probe("Il arrive que les trains soient retardés.", "soient", ["soient", "soit", "est", "être", "étant"]),
+    { verbs: ["être"], bad: [] },
+  );
+  assert.deepEqual(
+    probe("Il arrivait que le directeur ait passé la nuit au bureau.", "ait passé", ["ait passé", "a passé", "avait passé", "passait", "avoir passé", "ont passé"]),
+    { verbs: ["avoir", "passer"], bad: ["a passé", "avait passé", "passait"] },
+  );
+  // A verb whose subjunctive and indicative share a form: the plural is wrong by agreement, not an indicative variant.
+  assert.deepEqual(
+    probe("Parfois, il arrive que le bus passe sans s'arrêter.", "passe", ["passe", "passent", "passer", "passant", "passera"]),
+    { verbs: ["passer"], bad: ["passera"] },
+  );
+  assert.deepEqual(indicativeDistractors(brittany[0]).verbs, ["faire"], "the reviewed drill is covered by the general check");
   for (const d of arrive) {
-    assert.equal(d.ans, "fasse", d.s);
-    assert.deepEqual([...d.o].sort(), ["faire", "faisant", "fasse", "fassent"], d.s);
+    assert.deepEqual(indicativeDistractors(d).bad, [], `indicative form used as a distractor: ${d.s}`);
+    for (const opt of d.o) {
+      if (opt === d.ans) continue;
+      assert.doesNotMatch(d.e?.[opt] ?? "", /直陈式|indicatif|[须应]\p{Script=Han}{0,3}虚拟式/u, `${d.s}: ${opt}`);
+    }
   }
   const imp = contractOf("impersonnel");
   const indicative = imp.items.find((i) => i.id === "il-arrive-que-ind-recognize");
@@ -1038,4 +1110,35 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
     assert.deepEqual([...built[0].o].sort(), [...options].sort(), itemId);
     assert.doesNotMatch(s, /\b(le|la|un|une|ce|cet|cette|son|sa|ma|mon|ta|ton)\s+(chauffage|résultats|préférence|tolérance|franchise)\b/i, itemId);
   }
+
+  // A claim that lists several word pairs needs a choice drill for each word it tells apart.
+  const citedChoices = (itemId: string) => {
+    const item = nom.items.find((i) => i.id === itemId);
+    assert.ok(item && item.rule === "nom-same-verb-diff-sense", itemId);
+    return item.drills.flatMap((cited) => choices("nominalisation").filter((d) => d.s === cited.s && d.g === item.rule));
+  };
+  const leverPaie = citedChoices("lever-levee-paie");
+  for (const [ans, rival] of [["la levée", "le lever"], ["le lever", "la levée"], ["paie", "paiement"]] as const) {
+    assert.ok(
+      leverPaie.some((d) => d.ans === ans && d.o.includes(rival)),
+      `lever-levee-paie: no choice drill answers ${ans} against ${rival}`,
+    );
+  }
+  // Process vs result is read off the context: at least two cited choice drills gloss the same word with the same
+  // options and a different answer, so nothing but the rest of the sentence can decide.
+  const senses = citedChoices("process-vs-result");
+  const optionSet = (d: { o: string[] }) => [...d.o].sort().join(" | ");
+  assert.ok(
+    senses.some((x) => senses.some((y) => optionSet(x) === optionSet(y) && x.ans !== y.ans)),
+    "process-vs-result: no pair of choice drills with one option set and two answers",
+  );
+  // The reviewed pair keeps its answers; the lock is tied to the exact stems.
+  for (const [s, ans] of [
+    ["Cette traduction est épuisée en librairie : le mot « traduction » désigne ici le livre traduit.", "le livre traduit"],
+    ["La traduction de ce roman a duré deux ans : le mot « traduction » désigne ici l'acte de traduire.", "l'acte de traduire"],
+  ] as const) {
+    assert.deepEqual(senses.filter((d) => d.s === s).map((d) => d.ans), [ans], s);
+  }
+  // The self-referring sentence that named its own answer is gone.
+  assert.ok(!pointOf("nominalisation").drills.some((d) => d.s.startsWith("Dans cette phrase, la traduction")));
 });

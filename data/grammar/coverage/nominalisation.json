@@ -802,7 +802,9 @@
         "On annonce {a:la} levée {p:des} sanctions dès le mois prochain."
       ],
       "drills": [
-        { "s": "Chaque fin de mois, les salariés consultent leur fiche de paie." }
+        { "s": "Chaque fin de mois, les salariés consultent leur fiche de paie." },
+        { "s": "Les commerçants du centre-ville réclament la levée de l'interdiction de stationner." },
+        { "s": "Les randonneurs sont partis avant le lever du soleil pour atteindre le sommet à temps." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "lever / levée 与 paie / paiement 辨析", "status": "unchecked" }
@@ -838,7 +840,8 @@
         "{a:La} construction {p:de} ce musée date de 1920, et cette construction résiste au temps."
       ],
       "drills": [
-        { "s": "Dans cette phrase, la traduction désigne le texte traduit déjà publié, et non l'acte de traduire." }
+        { "s": "Cette traduction est épuisée en librairie : le mot « traduction » désigne ici le livre traduit." },
+        { "s": "La traduction de ce roman a duré deux ans : le mot « traduction » désigne ici l'acte de traduire." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "事件名词的过程义与结果义多义性", "status": "unchecked" }
