@@ -1,0 +1,1738 @@
+{
+  "drills": {
+    "mise-en-relief": [
+      {
+        "k": "f",
+        "s": "{Ce sont} nous qui avons rédigé le compte rendu.",
+        "r": ["C'est", "C'était"],
+        "z": "起草会议纪要的是我们。",
+        "y": "强调 nous 或 vous 时，前面的 être 用单数。现在指出是谁起草的，用 C'est；回顾当时的情形，也可用 C'était。",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "f",
+        "s": "Ne t'inquiète pas, c'est moi qui {s'est} trompé de date.",
+        "r": ["me suis"],
+        "z": "别担心，是我搞错了日期。",
+        "y": "qui 后的反身代词和助动词都随被强调的 moi（第一人称单数）配合 → 改为 me suis",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "t",
+        "s": "C'est toi qui [t'es] occupé de réserver les billets ?",
+        "a": [],
+        "h": "s'occuper 的反身代词 + 助动词（复合过去时，配合 toi）",
+        "z": "是你负责订票的吗？",
+        "y": "被强调主语是第二人称单数 toi，反身代词与助动词须同步配合 → t'es",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "t",
+        "s": "C'est Claire et moi qui [avons] organisé cette visite.",
+        "a": [],
+        "h": "avoir（构成复合过去时，并列主语含 moi）",
+        "z": "组织这次参观的是克莱尔和我。",
+        "y": "并列主语 Claire et moi 含第一人称 moi，qui 后动词按 nous 配合 → avons",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "Ne reproche rien à Sophie : [ce n'est pas] elle qui a oublié de fermer la porte.",
+        "z": "别怪索菲：忘了关门的不是她。",
+        "x": [
+          ["il n'est pas", "否定分裂句框架固定用 ce n'est pas … qui，不能用 il n'est pas"],
+          ["ce n'a pas", "分裂句用系动词 être（ce n'est pas），不能换成 avoir"],
+          ["elle n'est pas", "分裂句开头须用中性代词 ce，不能重复人称代词 elle"]
+        ],
+        "y": "否定分裂句的焦点用 ce n'est pas + 被强调主语 + qui → ce n'est pas",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "[Est-ce] toi qui as préparé ce gâteau ?",
+        "z": "这个蛋糕是你做的吗？",
+        "x": [
+          ["Est-il", "疑问分裂句固定用 Est-ce … qui，不能用 Est-il"],
+          ["Sont-ce", "被强调主语 toi 是单数，疑问分裂句须用单数 Est-ce"],
+          ["Es-tu", "不能写成 Es-tu toi qui，须用疑问分裂框架 Est-ce toi qui"]
+        ],
+        "y": "疑问分裂句用 Est-ce + 被强调主语 + qui → Est-ce",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "— Qui a rédigé le rapport ? — [C'est moi] qui l'ai rédigé.",
+        "z": "——报告是谁写的？——是我写的。",
+        "x": [
+          ["C'est je", "c'est 后面不能用主语代词 je，须改用重读代词 moi"],
+          ["Il est moi", "回答「谁做的」并强调主语用 c'est … qui，不用 il est"],
+          ["Je", "直接用主语代词 Je 后面不能再接 qui l'ai rédigé，须用完整分裂句 C'est moi qui"]
+        ],
+        "y": "回答「谁」并突出对比主语时用分裂句 C'est moi qui → C'est moi",
+        "g": "mr-cest-qui"
+      },
+      {
+        "k": "f",
+        "s": "Hier soir, {c'est} Julie qui a conduit jusqu'à la gare.",
+        "r": [],
+        "z": "昨晚是朱莉开车送去火车站的。",
+        "y": "叙述过去事件时，分裂句开头保持现在时 c'est 很自然，改用 c'était 也可以；原句正确",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "Parmi les candidates, c'est elle qui est [venue] la première.",
+        "z": "在候选人里，第一个来的是她。",
+        "x": [
+          ["venu", "被强调主语 elle 为阴性单数，être 复合时态过去分词须配合写成 venue"],
+          ["venues", "elle 是单数，过去分词不能加复数词尾 -s"],
+          ["venir", "助动词 est 后面需要过去分词，不能接不定式"]
+        ],
+        "y": "qui 后的 être 复合时态过去分词随被强调主语 elle 配合阴性单数 → venue",
+        "g": "mr-cest-qui"
+      },
+      {
+        "s": "C'est cette lettre que j'ai [écrite] avant de partir.",
+        "z": "我临走前写的正是这封信。",
+        "x": [
+          ["écrit", "cette lettre 是前置阴性单数直接宾语，avoir 的过去分词须配合写成 écrite"],
+          ["écrits", "cette lettre 为阴性单数，不能配阳性复数词尾"],
+          ["écrire", "助动词 ai 后面须接过去分词，不能用不定式"]
+        ],
+        "y": "c'est … que 把阴性单数直宾 cette lettre 提前，avoir 的过去分词与之配合 → écrite",
+        "g": "mr-cest-que"
+      },
+      {
+        "k": "f",
+        "s": "C'est hier soir que nous avons {terminé} la traduction.",
+        "r": [],
+        "z": "我们是昨晚完成翻译的。",
+        "y": "被强调的 hier soir 是时间状语，直接宾语 la traduction 在动词之后，因此 terminé 不配合；原句正确",
+        "g": "mr-cest-que"
+      },
+      {
+        "s": "Cette lettre, c'est hier que je l'ai [reçue].",
+        "z": "这封信，我是昨天收到的。",
+        "x": [
+          ["reçu", "强调时间状语 hier 不影响前置直宾 l' 引起的配合。l' 指阴性单数 cette lettre，词尾要加 -e。"],
+          ["reçues", "l' 指一封信，阴性单数用 reçue，不加复数词尾 -s。"]
+        ],
+        "y": "hier 说明收到信的时间。决定过去分词形式的是前置直宾 l'，它指代 cette lettre，所以写 reçue。",
+        "g": "mr-cest-que"
+      },
+      {
+        "k": "f",
+        "s": "Regarde ce vieux café : {c'est là où} nous avons fêté ton diplôme.",
+        "r": [],
+        "z": "看那家老咖啡馆：我们当年就是在那儿庆祝你毕业的。",
+        "y": "口语中可闻 c'est là où，读到能认，不判错；规范书面写作多用 c'est là que；原句在口语中可接受",
+        "g": "mr-cest-que"
+      },
+      {
+        "s": "Je m'en souviens très bien : c'est le jour [où] nous avons signé le bail.",
+        "z": "我记得很清楚：那就是我们签租约的日子。",
+        "x": [
+          ["quand", "quand 不能作关系代词接在时间先行词 le jour 后面，B2 规范写法用关系代词 où"],
+          ["qui", "从句已有主语 nous，不需要主语关系代词 qui；时间先行词 le jour 后 B2 规范写法用 où"],
+          ["dont", "signer le bail 不带介词 de，不用 dont；时间先行词 le jour 后 B2 规范写法用 où"]
+        ],
+        "y": "le jour 作带冠词的时间先行词引出普通关系从句（不是分裂句），B2 规范写法用关系代词 où",
+        "g": "mr-cest-que"
+      },
+      {
+        "k": "t",
+        "s": "[C'est] à mes collègues que j'ai confié les clés.",
+        "a": [],
+        "h": "c'est / ce sont（强调介词短语）",
+        "z": "我把钥匙托付给了同事们。",
+        "y": "被强调的是介词短语 à mes collègues，即使名词为复数，前面仍用单数 C'est",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "k": "f",
+        "s": "{Ce sont} de ces archives que l'historienne a parlé durant sa conférence.",
+        "r": ["C'est", "C'était"],
+        "z": "这位历史学家在讲座中谈到的正是这些档案。",
+        "y": "强调的是介词短语 de ces archives，前面的 être 用单数，不随 archives 变复数。现在指出谈话内容用 C'est，回顾当时的情形也可用 C'était。",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "s": "Tiens, c'est le roman [dont] je t'ai parlé la semaine dernière.",
+        "z": "喏，这就是我上周跟你说过的那本小说。",
+        "x": [
+          ["que", "介词 de 没有前移，le roman 是先行词，parler de 须用关系代词 dont 引出普通关系从句"],
+          ["qui", "从句已有主语 je，不能用主语关系代词 qui"],
+          ["où", "le roman 不是时间或地点，不能用 où"]
+        ],
+        "y": "前面没有前置介词 de，le roman 作先行词配 parler de → 普通关系从句用 dont",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "s": "J'ai présenté mes arguments ; maintenant, c'est à toi [de] trancher.",
+        "z": "我已经陈述了理由；现在该由你拍板了。",
+        "x": [
+          ["que", "c'est à qqn de + 不定式表示「轮到/该由某人做」，后面接 de + 不定式，不用 que"],
+          ["en", "en 不能直接引出不定式，这里用 de"],
+          ["pour", "表示「轮到/该由某人做」不用 pour 引出不定式，这里用 de"]
+        ],
+        "y": "c'est à qqn de + 不定式表示「轮到/该由某人做」，不是分裂句 → de",
+        "g": "mr-prep-fronted"
+      },
+      {
+        "s": "Ce que je sais avec certitude, [c'est que] la réunion aura lieu lundi.",
+        "z": "我确切知道的是会议将在周一举行。",
+        "x": [
+          ["c'est de", "后面是带主语 la réunion 的完整从句，须用 c'est que 引出，不能用 c'est de"],
+          ["que c'est", "揭晓完整从句用 c'est que，不能颠倒语序写成 que c'est"],
+          ["il est que", "悬念揭晓句固定用 c'est que，不能用 il est que"]
+        ],
+        "y": "悬念揭晓句后接完整从句用 c'est que；前半句 savoir 表认知，后接直陈式 aura lieu",
+        "g": "mr-ce-qui-que"
+      },
+      {
+        "s": "Ce que nous souhaitons avant tout, c'est que chacun [puisse] s'exprimer librement.",
+        "z": "我们最希望的是每个人都能自由表达。",
+        "x": [
+          ["peut", "前半句谓语 souhaiter 表示意愿，c'est que 后的从句须用虚拟式 puisse"],
+          ["pourra", "souhaiter 要求虚拟式，不能用直陈式将来时 pourra"],
+          ["pouvoir", "que chacun 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "前半句 souhaiter 表意愿，c'est que 引导的从句用虚拟式 → puisse",
+        "g": "mr-ce-qui-que"
+      },
+      {
+        "k": "f",
+        "s": "{Ce que} j'ai besoin aujourd'hui, c'est de calme.",
+        "r": ["Ce dont"],
+        "z": "我今天需要的是安静。",
+        "y": "avoir besoin de 搭配介词 de，引出带 de 的悬念补语须用 Ce dont，不能用 Ce que → 改为 Ce dont",
+        "g": "mr-ce-dont-a-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Ce dont les habitants se souviennent encore, {c'est la tempête} de 1999.",
+        "r": [],
+        "z": "居民们至今还记得的是 1999 年那场风暴。",
+        "y": "在 ce dont …, c'est (de) + 带限定词名词结构里，la tempête 带定冠词，省略或保留 de（c'est de la tempête）都对，读到能认；原句正确",
+        "g": "mr-ce-dont-a-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Cette réforme, {elle suscite} encore de nombreux débats.",
+        "r": [],
+        "z": "这项改革眼下依然引发诸多讨论。",
+        "y": "左脱位配合复指代词 elle 在口语和访谈中很自然，正式议论文里不脱位更稳妥；原句语法正确",
+        "g": "mr-dislocation"
+      },
+      {
+        "k": "f",
+        "s": "C'est ce dossier que {je l'ai envoyé} ce matin.",
+        "r": ["j'ai envoyé"],
+        "z": "我今天早上寄出的正是这份文件。",
+        "y": "分裂句 c'est … que 的从句里留空位，不能再放复指代词 l'（脱位句 Ce dossier, je l'ai envoyé 才用复指代词）→ 改为 j'ai envoyé",
+        "g": "mr-dislocation"
+      },
+      {
+        "s": "[Moi], je préfère prendre le train de huit heures.",
+        "z": "我的话，我宁愿坐八点的火车。",
+        "x": [
+          ["Je", "左脱位放在逗号前作话题须用重读代词 Moi，不能重复主语代词 Je"],
+          ["Me", "me 是非重读宾语代词，不能放在句首逗号前作话题"],
+          ["Mon", "mon 是主有限定词，后面须接名词，不能单独作话题"]
+        ],
+        "y": "人称代词主语左脱位用重读代词 Moi 搭配主语代词 je → Moi",
+        "g": "mr-dislocation"
+      },
+      {
+        "s": "Ça fait cinq ans que je [n'ai pas revu] mon ancien voisin.",
+        "z": "我已经五年没再见过我的老邻居了。",
+        "x": [
+          ["ne revois pas", "表示「五年来没再见过」（ne … pas），须用复合过去时 n'ai pas revu，不用现在时"],
+          ["ne reverrai pas", "说的是五年来一直未见面，不能用简单将来时"],
+          ["ne revoyais pas", "现在参照点 ça fait 表「五年来没再见过」须用复合过去时 n'ai pas revu，不用未完成过去时"]
+        ],
+        "y": "ça fait + 时长 + que 搭配否定表「多久没做某事」，用复合过去时 → n'ai pas revu",
+        "g": "mr-voila-duree"
+      },
+      {
+        "s": "Ça faisait déjà deux heures que nous [attendions] quand la neige a cessé.",
+        "z": "雪停的时候，我们已经等了两个小时。",
+        "x": [
+          ["attendons", "开头是未完成过去时 Ça faisait（过去参照点），从句须用未完成过去时 attendions，不用现在时"],
+          ["avons attendu", "肯定句中动作在过去参照点前一直持续未断，ça faisait … que 后用未完成过去时，不用复合过去时"],
+          ["attendrons", "整句发生在过去（a cessé），不能用简单将来时"]
+        ],
+        "y": "过去参照点 ça faisait + 时长 + que 搭配持续动作，从句用未完成过去时 → attendions",
+        "g": "mr-voila-duree"
+      },
+      {
+        "k": "f",
+        "s": "{Pendant} deux heures que j'attends devant la gare !",
+        "r": ["Voilà", "Voici", "Ça fait", "Cela fait", "Il y a", "Depuis"],
+        "z": "我在火车站门口已经等了两个小时！",
+        "y": "pendant 表示封闭时间段，不能接 que 强调持续至今；可改用 Voilà / Voici / Ça fait / Cela fait / Il y a；感叹句里也可用 Depuis（读到能认）",
+        "g": "mr-voila-duree"
+      },
+      {
+        "k": "f",
+        "s": "{Depuis le temps que} j'attendais cette exposition, je ne veux surtout pas la manquer !",
+        "r": [],
+        "z": "这场展览我盼了这么久，可千万不想错过！",
+        "y": "Depuis le temps que… 引出感叹或带后续主句属于合法用法，读到能认；原句正确",
+        "g": "mr-voila-duree"
+      },
+      {
+        "s": "L'accès aux soins en zone rurale, [c'est ce qui] préoccupe le plus les maires.",
+        "z": "农村地区的就医问题，正是市长们最担忧的事。",
+        "x": [
+          ["c'est ce que", "从句动词 préoccupe 缺少主语，须用 c'est ce qui，不用直接宾语 c'est ce que"],
+          ["c'est ce dont", "préoccuper 是直接及物动词，不带介词 de，不用 ce dont"],
+          ["c'est qui", "总结抽象话题须用中性结构 c'est ce qui，不能省去 ce"]
+        ],
+        "y": "先报话题，后接话题总结句；话题在从句中作 préoccupe 的主语 → c'est ce qui",
+        "g": "mr-topic-cest-ce"
+      },
+      {
+        "s": "Ce n'est pas parce que ce quartier est calme [que] les commerces y manquent.",
+        "z": "不能因为这个街区安静，就说那里缺少商铺。",
+        "x": [
+          ["qui", "Ce n'est pas parce que A que B 的后半句已有主语 les commerces，固定由 que 引出，不用 qui"],
+          ["dont", "该否定推论框架后半句固定用 que，不用 dont"],
+          ["pourquoi", "不能把 pourquoi 放进 Ce n'est pas parce que … que 结构中"]
+        ],
+        "y": "Ce n'est pas parce que A que B 否定由 A 推出 B，后半句由 que 引出，两处均用直陈式",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "k": "f",
+        "s": "Ce n'est pas que je {veuille} te contrarier, mais ce projet reste risqué.",
+        "r": [],
+        "z": "并不是说我想跟你作对，而是这个项目风险依然很大。",
+        "y": "Ce n'est pas que 表示「并不是说……」，书面语接虚拟式 veuille，读到能认；原句正确",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "k": "f",
+        "s": "Les tarifs ont doublé ; {c'est pourquoi que} nous avons changé de fournisseur.",
+        "r": ["c'est pourquoi", "c'est pour cela que", "c'est pour ça que", "c'est pour cette raison que", "c'est la raison pour laquelle", "voilà pourquoi"],
+        "z": "价格翻了一倍，因此我们换了供应商。",
+        "y": "c'est pourquoi 后面直接接主语和动词，不能再加 que → 改为 c'est pourquoi；也可改为 c'est pour cela que / c'est pour ça que（这两种带 que）",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "s": "Le contrat manquait de garanties : c'est [pour cela que] nous avons demandé un report.",
+        "z": "合同缺少保障，正是为此我们申请了延期。",
+        "x": [
+          ["pourquoi que", "c'est pourquoi 后直接接主语和动词，不能加 que"],
+          ["pour cela", "c'est pour cela 后面接从句时须带引导词 que，不能省略"],
+          ["parce que", "这里引出的是后果「因此」，须用 c'est pour cela que，不用引出原因的 parce que"]
+        ],
+        "y": "强调「正是为此」并接结果从句用 c'est pour cela que（必须带 que）→ pour cela que",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "k": "f",
+        "s": "Si elle hésite encore, {c'est qu'}elle attend la réponse de la banque.",
+        "r": [],
+        "z": "她之所以还在犹豫，是因为在等银行的答复。",
+        "y": "Si …, c'est que … 用来解释前文现象的原因，读到能认；原句正确",
+        "g": "mr-cest-parce-que"
+      },
+      {
+        "s": "Face à ce contretemps, l'important, c'est [de garder] une méthode claire.",
+        "z": "面对这次意外，重要的是保持清晰的办法。",
+        "x": [
+          ["de gardé", "介词 de 后面接动词时用不定式 garder，不用过去分词 gardé"],
+          ["à garder", "该结构用介词 de 引出不定式（c'est de + 不定式），不用 à"],
+          ["que garder", "que 后面须接带主语的从句，不能直接接不定式"]
+        ],
+        "y": "L'important, c'est de + 不定式：常规写法用介词 de 引出不定式 → de garder",
+        "g": "mr-label-cest"
+      },
+      {
+        "k": "t",
+        "s": "L'essentiel, c'est [de] vérifier chaque chiffre avant l'envoi.",
+        "a": [],
+        "h": "介词",
+        "z": "最要紧的是寄出前核对每一个数字。",
+        "y": "L'essentiel, c'est de + 不定式：常规写法用介词 de 引出不定式 → de",
+        "g": "mr-label-cest"
+      },
+      {
+        "s": "L'essentiel, c'est que toute l'équipe [sache] comment réagir en cas de panne.",
+        "z": "关键是整个团队都知道出故障时该如何应对。",
+        "x": [
+          ["sait", "l'essentiel 表示重要评价，c'est que 后的从句须用虚拟式 sache"],
+          ["saura", "评价开头句 l'essentiel, c'est que 后不用直陈式将来时"],
+          ["savoir", "que toute l'équipe 已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "l'essentiel 表评价与要求，c'est que 后的从句用虚拟式 → sache",
+        "g": "mr-label-cest"
+      },
+      {
+        "s": "Le problème, c'est que le train [a] déjà vingt minutes de retard.",
+        "z": "问题是火车已经晚点了二十分钟。",
+        "x": [
+          ["ait", "le problème 陈述客观事实，c'est que 后的从句用直陈式 a，不用虚拟式"],
+          ["avoir", "que le train 已有主语，须用变位动词，不能用不定式"],
+          ["ayant", "从句需要变位动词，不能用现在分词"]
+        ],
+        "y": "le problème 陈述事实，c'est que 后的从句用直陈式 → a",
+        "g": "mr-label-cest"
+      },
+      {
+        "k": "f",
+        "s": "{Ce sont} elles qui ont conçu la maquette finale.",
+        "r": [],
+        "z": "设计最终样稿的是她们。",
+        "y": "强调第三人称复数 elles 时，正式书面语用 ce sont（口语也见 c'est）；原句正确",
+        "g": "mr-ce-sont-register"
+      },
+      {
+        "s": "[Ce sont] mes voisines qui m'ont aidé à porter ces cartons.",
+        "z": "帮我搬这些纸箱的是我的女邻居们。",
+        "x": [
+          ["Ils sont", "分裂句开头须用中性代词 ce，不能用人称代词主语 Ils sont"],
+          ["Elles sont", "分裂句不用人称代词主语 Elles sont 开头，须用 Ce sont（口语也见 C'est）"],
+          ["Elles ont", "分裂句系动词是 être，不能用 Elles ont 开头"]
+        ],
+        "y": "强调第三人称复数名词 mes voisines 时，正式书面语用 Ce sont … qui → Ce sont",
+        "g": "mr-ce-sont-register"
+      },
+      {
+        "k": "f",
+        "s": "Ce qui complique le projet, {ce sont} les autorisations administratives.",
+        "r": [],
+        "z": "让项目变复杂的是行政审批手续。",
+        "y": "悬念揭晓句后接复数名词时，ce sont 与 c'est 两种都见，读到能认；原句正确",
+        "g": "mr-ce-sont-register"
+      },
+      {
+        "k": "f",
+        "s": "C'est ainsi qu'{est apparu} un nouveau modèle de coopérative agricole.",
+        "r": [],
+        "z": "一种新型农业合作社模式正是这样出现的。",
+        "y": "书面语里 c'est ainsi que 后接短不及物动词与名词主语时常见主谓简单倒装，读到能认；原句正确",
+        "g": "mr-cest-clause-adv"
+      },
+      {
+        "s": "[Ce n'est que] tard dans la soirée que l'accord a été signé.",
+        "z": "直到深夜，协议才签署下来。",
+        "x": [
+          ["Ce n'est pas que", "表示「直到……才」用限制强调框架 Ce n'est que … que，不用 Ce n'est pas que"],
+          ["Ce n'est qui", "时间状语 tard dans la soirée 前须用 Ce n'est que，不能用 qui"],
+          ["Il n'est que", "强调「直到……才」的分裂句用 Ce n'est que … que，不用 Il n'est que"]
+        ],
+        "y": "Ce n'est que + 时间 + que 表示「直到……才」，读到能认 → Ce n'est que",
+        "g": "mr-cest-clause-adv"
+      },
+      {
+        "s": "[Quant à] la seconde proposition, le conseil l'examinera en octobre.",
+        "z": "至于第二项提议，委员会将在十月审议。",
+        "x": [
+          ["Quand à", "表示「至于」写作 quant à（带 t），不能写成表示时间的 quand"],
+          ["Malgré à", "malgré 直接接名词，不加介词 à，且语义为「尽管」而非「至于」"],
+          ["Pour à", "转换话题「至于」固定用 quant à，不能说 pour à"]
+        ],
+        "y": "quant à 用于转换或对比话题（「至于」），读到能认 → Quant à",
+        "g": "mr-other-focus"
+      },
+      {
+        "k": "f",
+        "s": "Il n'y a que cette salle {qui puisse} accueillir deux cents personnes.",
+        "r": [],
+        "z": "仅这个厅能容纳两百人。",
+        "y": "il n'y a que … qui 表示「仅……」，从句常接虚拟式（直陈式也见），读到能认；原句正确",
+        "g": "mr-other-focus"
+      },
+      {
+        "k": "f",
+        "s": "Le maire {lui-même} a remis les clés aux nouveaux habitants.",
+        "r": [],
+        "z": "市长亲自把钥匙交给了新住户。",
+        "y": "重读代词加 -même（lui-même）紧跟名词后表「亲自、本人」，起到聚焦作用，读到能认；原句正确",
+        "g": "mr-other-focus"
+      },
+      {
+        "k": "f",
+        "s": "Tiens, {il y a ton voisin qui} t'appelle depuis le balcon.",
+        "r": [],
+        "z": "瞧，你邻居正从阳台上喊你呢。",
+        "y": "口语常用呈现句 il y a + 名词 + qui 把新话题主语引出来，读到能认；原句正确",
+        "g": "mr-other-focus"
+      }
+    ],
+    "nominalisation": [
+      {
+        "s": "Notre chauffage est [tombé] en panne en plein mois de janvier.",
+        "z": "我们的暖气偏偏在一月隆冬时节坏了。",
+        "x": [
+          ["tombée", "chauffage 由动词 chauffer 加后缀 -age 派生，是阳性名词，过去分词不加 e"],
+          ["tombés", "主语 notre chauffage 是单数，过去分词不加 s"],
+          ["tombées", "chauffage 是阳性单数名词，过去分词既不加 e 也不加 s"]
+        ],
+        "y": "chauffer → le chauffage：后缀 -age 派生的名词为阳性（notre 看不出阴阳性，要靠后缀判断）；与 être 连用的过去分词随主语配合 → tombé",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "s": "Depuis qu'elle révise en groupe, ses résultats sont [excellents].",
+        "z": "自从她和同学一起复习以来，她的成绩一直非常出色。",
+        "x": [
+          ["excellentes", "résultat 带后缀 -at，是阳性名词，形容词不用阴性形式；配合看 ses résultats，不看从句主语 elle"],
+          ["excellent", "主语 ses résultats 是复数，形容词要加 s"],
+          ["excellente", "résultats 是阳性复数，形容词不用阴性单数；配合看 ses résultats，不看从句主语 elle"]
+        ],
+        "y": "résulter → le résultat：后缀 -at 构成阳性名词（ses 看不出阴阳性，要靠后缀判断）；表语形容词随 ses résultats 用阳性复数 → excellents",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Les voyageurs ont été interrogés : leur préférence pour les trajets directs est [évidente].",
+        "z": "对旅客做了调查：他们明显偏爱直达行程。",
+        "x": [
+          ["évident", "préférence 由动词 préférer 加后缀 -ence 派生，是阴性名词，形容词要加 e"],
+          ["évidents", "形容词随中心词 préférence（阴性单数）配合，不随后面的阳性复数 trajets directs"],
+          ["évidentes", "leur préférence 是单数，形容词不加 s"]
+        ],
+        "y": "préférer → la préférence：动词派生的 -ence 名词为阴性（leur 看不出阴阳性，要靠后缀判断）；表语形容词随 préférence 用阴性单数 → évidente",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Notre tolérance envers ces comportements est très [limitée].",
+        "z": "我们对这类行为的容忍度很有限。",
+        "x": [
+          ["limité", "tolérance 由形容词 tolérant 派生（-ant → -ance），是阴性名词，表语要加 e"],
+          ["limités", "表语随中心词 tolérance（阴性单数）配合，不随后面的阳性复数 comportements"],
+          ["limitées", "notre tolérance 是单数，表语不加 s"]
+        ],
+        "y": "tolérant → la tolérance：-ant 形容词对应的 -ance 名词为阴性（notre 看不出阴阳性，要靠后缀判断）；表语随 tolérance 用阴性单数 → limitée",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "Votre franchise est [appréciée] de tous vos collègues.",
+        "z": "您的坦率受到各位同事的赞赏。",
+        "x": [
+          ["apprécié", "franchise 由形容词 franc 加后缀 -ise 派生，是阴性名词，过去分词要加 e"],
+          ["appréciés", "过去分词随主语 votre franchise（阴性单数）配合，不随后面的复数 collègues"],
+          ["appréciées", "votre franchise 是单数，过去分词不加 s"]
+        ],
+        "y": "franc → la franchise：形容词派生的 -ise 名词为阴性（votre 看不出阴阳性，要靠后缀判断）；被动句的过去分词随主语用阴性单数 → appréciée",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "k": "f",
+        "s": "L'{expliquation} du guide sur l'histoire du château était passionnante.",
+        "r": ["explication"],
+        "z": "导游关于城堡历史的讲解十分精彩。",
+        "y": "-quer 动词派生 -cation 时，qu 要改为 c，写作 explication → 改为 explication",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "s": "Le centre-ville connaît un net [ralentissement] des ventes depuis janvier.",
+        "z": "自一月以来，市中心的销售额明显放缓。",
+        "x": [
+          ["ralentition", "不存在该词；ralentir 对应的阳性派生名词是 le ralentissement"],
+          ["ralentissage", "不存在该词；ralentir 的名词化用后缀 -issement，不用 -age"],
+          ["ralenture", "不存在该词；ralentir 不用后缀 -ure"]
+        ],
+        "y": "部分 -ir 动词加后缀 -issement 构成阳性名词：ralentir → le ralentissement",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "k": "f",
+        "s": "Le {payment} par carte bancaire est accepté dans tous les bus.",
+        "r": ["paiement", "payement"],
+        "z": "所有公交车都接受银行卡支付。",
+        "y": "不可照英语写成 payment；法语 payer 的名词写作 le paiement（并存写法 payement 亦可）",
+        "g": "nom-verb-suffixes"
+      },
+      {
+        "s": "Son discours est réaliste. → [Le réalisme] de son discours a convaincu le jury.",
+        "z": "他的发言务实。→ 他发言的务实打动了评委。",
+        "x": [
+          ["La réalisme", "-isme 结尾的名词为阳性，定冠词须用 Le"],
+          ["La réalisté", "不存在该词；réaliste 对应的抽象名词用 -isme，写作 le réalisme"],
+          ["Le réalistement", "不存在该词；réaliste 不加 -ment"]
+        ],
+        "y": "形容词 réaliste 派生抽象名词用阳性后缀 -isme → Le réalisme",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "Les habitants apprécient [le calme] de cette petite rue piétonne.",
+        "z": "居民们喜欢这条小步行街的宁静。",
+        "x": [
+          ["la calmité", "不存在该词；形容词 calme 直接转作阳性同形名词 le calme"],
+          ["le calmement", "calmement 是副词，不是名词"],
+          ["la calmesse", "不存在该词；calme 不加 -esse，直接作阳性名词 le calme"]
+        ],
+        "y": "calme 等形容词可直接转为阳性同形名词 → le calme",
+        "g": "nom-adj-suffixes"
+      },
+      {
+        "s": "La gare et l'école ferment. → La fermeture [de la gare et de l'école] inquiète les habitants.",
+        "z": "火车站和学校关闭。→ 火车站和学校的关闭让居民担忧。",
+        "x": [
+          ["du gare et de l'école", "gare 是辅音开头的阴性单数名词，de la 分写。du 是 de 和 le 的缩合形式。"],
+          ["de la gare et du école", "école 以元音开头，定冠词省音为 l'，写 de l'école，不能用 du。"]
+        ],
+        "y": "名词化后用 de 引出原主语的两个并列成分。de la gare 保留 la，de l'école 中 la 省音为 l'，两处都没有缩合。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Il a répondu sans délai. → [Sa réponse] a débloqué la situation.",
+        "z": "他毫不拖延地作出了回复。→ 他的回复打开了局面。",
+        "x": [
+          ["La réponse de lui", "人称代词主语名词化须改用主有词，不说 la réponse de lui"],
+          ["Son réponse", "réponse 是辅音开头的阴性单数名词，主有词随名词变阴性用 Sa"],
+          ["Leur réponse", "原句主语是单数 Il，第三人称单数拥有者对应 Sa，不是复数 Leur"]
+        ],
+        "y": "人称代词主语 il 名词化改用主有词，并随阴性名词 réponse 配合 → Sa réponse",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Les citoyens participent activement à la consultation. → La participation active des citoyens [à] la consultation.",
+        "z": "市民积极参与咨询。→ 市民对咨询的积极参与。",
+        "x": [
+          ["de", "participer à 的介词补语名词化后仍保留介词 à（participation à），不用 de"],
+          ["par", "la consultation 是参与的对象而不是施事者，不能用 par"],
+          ["pour", "participation 固定保留原动词介词 à，不用 pour"]
+        ],
+        "y": "participer à 名词化为 la participation 后保留原介词 à",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes [pour] l'écologie.",
+        "z": "年轻人对生态议题兴趣浓厚。→ 年轻人对生态议题的浓厚兴趣。",
+        "x": [
+          ["à", "s'intéresser 搭配介词 à，但名词化为 l'intérêt 后改用介词 pour"],
+          ["par", "l'écologie 不是施事者，l'intérêt 不搭配 par"],
+          ["sur", "表示「对……的兴趣」用 l'intérêt pour，不用 sur"]
+        ],
+        "y": "s'intéresser à 名词化为 l'intérêt 后介词改为 pour",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Ce réalisateur signe une tribune contre une actrice. Dans « la critique de ce réalisateur », le réalisateur est [l'auteur de la critique].",
+        "z": "这位导演署名撰文批评一位女演员。在「la critique de ce réalisateur」中，导演是提出批评的人。",
+        "x": [
+          ["la personne critiquée", "contre une actrice 表明文章针对的是女演员，导演是署名者。"],
+          ["un simple lecteur de la critique", "signe une tribune 说明导演署名发表了这篇文章，并非普通读者。"]
+        ],
+        "y": "看谁署名、文章针对谁。导演撰文批评女演员，所以 de ce réalisateur 指施事，即 l'auteur de la critique。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est [la personne critiquée].",
+        "z": "一位女演员署名撰文批评这位导演。在「la critique de ce réalisateur」中，导演是受到批评的人。",
+        "x": [
+          ["l'auteur de la critique", "署名撰文的是 une actrice，导演是她批评的对象。"],
+          ["un simple lecteur de la critique", "contre ce réalisateur 明确指出文章针对导演，他并非普通读者。"]
+        ],
+        "y": "女演员撰文批评导演，所以同样的 de ce réalisateur 在这里指受事，即 la personne critiquée。主有词 sa（如 sa critique）也要靠语境辨别。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Camille note les stagiaires. Son évaluation est contestée. Ici, Camille est [la personne qui évalue].",
+        "z": "卡米耶给实习生打分。卡米耶作出的评估受到质疑。这里，卡米耶是评估者。",
+        "x": [
+          ["la personne évaluée", "接受评分的是 les stagiaires，卡米耶负责打分。"],
+          ["une personne extérieure à l'évaluation", "Camille note 表明卡米耶亲自打分，直接参与评估。"]
+        ],
+        "y": "Camille 是 note 的主语。Son évaluation 指卡米耶作出的评估，主有词指施事。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Les formateurs notent Camille. Son évaluation est contestée. Ici, Camille est [la personne évaluée].",
+        "z": "培训师们给卡米耶打分。卡米耶收到的评估受到质疑。这里，卡米耶是被评估者。",
+        "x": [
+          ["la personne qui évalue", "给分的是 les formateurs，卡米耶接受评分。"],
+          ["une personne extérieure à l'évaluation", "notent Camille 明确指出卡米耶本人接受评分，并非局外人。"]
+        ],
+        "y": "Camille 是 notent 的直接宾语。Son évaluation 指对卡米耶的评估，主有词指受事。",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "k": "x",
+        "q": "La proposition de suppression de la taxe de séjour divise les élus.",
+        "h": "把名词 suppression 改回动词不定式，减少一个 de",
+        "a": ["La proposition de supprimer la taxe de séjour divise les élus."],
+        "z": "取消住宿税的提议在议员中引起分歧。",
+        "y": "连续叠加多个 de 的名词串语法上也可，改回动词不定式 supprimer 更轻快清晰 → La proposition de supprimer la taxe de séjour divise les élus.",
+        "g": "nom-sentence-restructure"
+      },
+      {
+        "s": "Le marché des énergies renouvelables croît fortement. → La forte [croissance] de ce marché.",
+        "z": "可再生能源市场强劲增长。→ 这一市场的强劲增长。",
+        "x": [
+          ["croissement", "现代法语不用 croissement 表示增长；croître 派生的阴性名词是 la croissance（且 La forte 要求阴性）"],
+          ["croissage", "现代法语不用 croissage 表示增长；croître 不用后缀 -age（且 La forte 要求阴性）"],
+          ["croiture", "现代法语不用 croiture 表示增长；croître 不用后缀 -ure，对应阴性名词是 la croissance"]
+        ],
+        "y": "动词 croître 加后缀 -ance 构成阴性名词 → croissance",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Le magasin livre les commandes sous quarante-huit heures. → La [livraison] des commandes sous quarante-huit heures.",
+        "z": "商店在四十八小时内送达订单。→ 订单在四十八小时内的配送。",
+        "x": [
+          ["livrage", "现代标准法语不用 livrage 表示配送；livrer 派生的阴性名词用后缀 -aison，写作 la livraison（且 La 要求阴性）"],
+          ["livrement", "现代标准法语不用 livrement 表示配送；livrer 不加 -ment，对应阴性名词是 la livraison"],
+          ["livration", "现代标准法语不用 livration 表示配送；livrer 不用 -ation，对应阴性名词是 la livraison"]
+        ],
+        "y": "动词 livrer 加后缀 -aison 构成阴性名词 → livraison",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "s": "Dans cette école, on transmet [le savoir] par des ateliers pratiques.",
+        "z": "在这所学校里，人们通过实践工坊传授知识。",
+        "x": [
+          ["la savoir", "动词不定式直接转作名词时为阳性，定冠词须用 le"],
+          ["la savance", "现代标准法语不用 savance；savoir 表「知识」直接用阳性不定式名词 le savoir"],
+          ["le savoiement", "现代标准法语不用 savoiement；savoir 不加 -ment，直接用阳性不定式名词 le savoir"]
+        ],
+        "y": "不定式 savoir 直接转作名词为阳性 → le savoir",
+        "g": "nom-verb-suffixes-more"
+      },
+      {
+        "k": "f",
+        "s": "{Sa arrivée} à la conférence a été retardée par la grève.",
+        "r": ["Son arrivée"],
+        "z": "她抵达会场的时间因罢工而推迟。",
+        "y": "arrivée 是以元音开头的阴性单数名词，前面须用 son 代替 sa（后面的过去分词仍按阴性配合 retardée）→ 改为 Son arrivée",
+        "g": "nom-gender-agreement"
+      },
+      {
+        "s": "Chaque fin de mois, les salariés consultent leur fiche de [paie].",
+        "z": "每逢月底，员工都会查看自己的工资单。",
+        "x": [
+          ["paiement", "「工资单」固定写作 fiche de paie（la paie 指薪水），不用 fiche de paiement"],
+          ["payage", "不存在该词（过路费是 péage），表工资用 paie"],
+          ["paison", "不存在该词；表工资用 paie"]
+        ],
+        "y": "payer 派生两个异义名词：la paie（工资、薪水）与 le paiement（付款行为）；工资单为 fiche de paie",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "L'[organisation] de ce colloque international a nécessité six mois de préparation.",
+        "z": "这场国际研讨会的组织工作需要六个月筹备。",
+        "x": [
+          ["organisateur", "l'organisateur 指施事人「组织者」，这里需要表示「组织工作」的动作名词 l'organisation"],
+          ["organisatrice", "l'organisatrice 指女性组织者，不是动作名词"],
+          ["organisement", "不存在该词；organiser 的动作名词是 l'organisation"]
+        ],
+        "y": "区分动作名词（l'organisation 组织工作）与施事名词（l'organisateur 组织者）→ organisation",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "Les commerçants du centre-ville réclament [la levée] de l'interdiction de stationner.",
+        "z": "市中心的商户要求解除禁止停车的规定。",
+        "x": [
+          ["le lever", "虽也来自 lever，但 le lever（阳性）指「升起、起床」（le lever du soleil），不表示解除禁令"],
+          ["le levage", "le levage 指用机械吊起重物（un appareil de levage），不表示解除禁令"],
+          ["l'élevage", "l'élevage 来自 élever，指饲养、养殖，与解除禁令无关"]
+        ],
+        "y": "lever 派生两个异义名词：le lever（阳性，升起、起床）与 la levée（阴性，取消、解除、取信）；解除禁令用 la levée → la levée",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "Les randonneurs sont partis avant [le lever] du soleil pour atteindre le sommet à temps.",
+        "z": "徒步者赶在日出前出发，以便按时登顶。",
+        "x": [
+          ["la levée", "虽也来自 lever，但 la levée（阴性）指「取消、解除、取信」（la levée des sanctions、la levée du courrier）；「日出」固定说 le lever du soleil"],
+          ["le levage", "le levage 指用机械吊起重物（un appareil de levage），不指太阳升起"],
+          ["le soulèvement", "le soulèvement 来自 soulever，指抬起、隆起或起义，不指太阳升起"]
+        ],
+        "y": "lever 派生两个异义名词：le lever（阳性，升起、起床）与 la levée（阴性，取消、解除、取信）；「日出」固定说 le lever du soleil → le lever",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "Cette traduction est épuisée en librairie : le mot « traduction » désigne ici [le livre traduit].",
+        "z": "这个译本在书店已经售罄：这里的 traduction 指译成的书。",
+        "x": [
+          ["l'acte de traduire", "épuisée en librairie（在书店售罄）说的是一件能出售的东西，翻译行为本身谈不上售罄；这里是结果义"],
+          ["le texte d'origine", "le texte d'origine 是被翻译的原文；la traduction 指译出来的文本，不指原文"],
+          ["la personne qui traduit", "译者是施事名词 le traducteur / la traductrice；la traduction 不指人"]
+        ],
+        "y": "la traduction 兼有过程义（翻译行为）与结果义（译文、译本），靠上下文辨别：épuisée en librairie 说的是能出售的书，是结果义 → le livre traduit",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "s": "La traduction de ce roman a duré deux ans : le mot « traduction » désigne ici [l'acte de traduire].",
+        "z": "这部小说的翻译历时两年：这里的 traduction 指翻译这一行为。",
+        "x": [
+          ["le livre traduit", "a duré deux ans（历时两年）说的是一段持续的过程，译本这件成品谈不上「历时两年」；这里是过程义"],
+          ["le texte d'origine", "le texte d'origine 是被翻译的原文；la traduction 不指原文"],
+          ["la personne qui traduit", "译者是施事名词 le traducteur / la traductrice；la traduction 不指人"]
+        ],
+        "y": "la traduction 兼有过程义（翻译行为）与结果义（译文、译本），靠上下文辨别：a duré deux ans 说的是一段持续的过程，是过程义 → l'acte de traduire",
+        "g": "nom-same-verb-diff-sense"
+      },
+      {
+        "k": "f",
+        "s": "Le concert en plein air a été reporté {parce que l'orage}.",
+        "r": ["à cause de l'orage", "en raison de l'orage", "du fait de l'orage", "pour cause d'orage", "à la suite de l'orage", "compte tenu de l'orage", "étant donné l'orage", "vu l'orage", "parce qu'il y avait un orage", "parce qu'il y a eu un orage"],
+        "z": "露天音乐会因雷雨而推迟。",
+        "y": "parce que 是连词，后面接带动词的从句（如 parce qu'il y avait un orage）；后面只有名词短语 l'orage 时，改用表原因的介词短语，如 à cause de l'orage、en raison de l'orage、du fait de l'orage（固定说法 pour cause d'orage 不带冠词）",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "[En cas de] retard important, la compagnie propose un remboursement intégral.",
+        "z": "若遇严重晚点，公司提供全额退款。",
+        "x": [
+          ["Si", "si 是连词，后面须接带变位动词的从句，不能直接接名词短语 retard important"],
+          ["Bien que", "bien que 是连词，后面须接虚拟式从句，不能直接接名词短语"],
+          ["Quand", "quand 是连词，后面须接完整从句，不能直接接名词短语"]
+        ],
+        "y": "条件从句压缩为名词短语时用介词短语 en cas de + 名词 → En cas de",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "Pendant que la route était fermée, les camions passaient par le village. → [Pendant] la fermeture de la route, les camions passaient par le village.",
+        "z": "公路封闭的那段时间，卡车改从村里走。→ 公路封闭期间，卡车改从村里走。",
+        "x": [
+          ["Avant", "avant 对应 avant que：说的会变成封路之前的事，把原句「封路期间」的同时关系改掉了"],
+          ["Pendant que", "pendant que 是连词，后面须接带动词的从句，不能直接接名词短语 la fermeture de la route"],
+          ["Quand", "quand 是连词，后面须接带动词的从句，不能直接接名词短语 la fermeture de la route"]
+        ],
+        "y": "时间从句压缩成名词短语要保留原句的时间关系：pendant que（同时）对应介词 pendant + 名词 → Pendant",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "Avant que le directeur arrive, l'équipe a préparé la salle. → [Avant] l'arrivée du directeur, l'équipe a préparé la salle.",
+        "z": "主任到达之前，团队把会议室布置好了。→ 主任到达前，团队把会议室布置好了。",
+        "x": [
+          ["Lors de", "lors de 对应 quand / lorsque：说的会变成主任到达之时才布置，把原句「到达之前」的先后关系改掉了"],
+          ["Après", "après 对应 après que：说的会变成主任到达之后才布置，与原句「到达之前」的先后关系相反"],
+          ["Avant que", "avant que 是连词，后面须接带动词的从句，不能直接接名词短语 l'arrivée du directeur"]
+        ],
+        "y": "时间从句压缩成名词短语要保留原句的时间关系：avant que（在……之前）对应介词 avant + 名词 → Avant",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "Cet employé n'est pas venu à la réunion. → [L'absence] de cet employé a retardé la décision.",
+        "z": "这名员工没来开会。→ 这名员工的缺席推迟了决定。",
+        "x": [
+          ["Le refus", "le refus 表示主动拒绝，而单纯没到场应用 l'absence"],
+          ["Le non-venir", "法语不用 non- 直接接动词不定式造词，「缺席」用 l'absence"],
+          ["L'absentation", "现代法语不用它表示缺席（属古旧词）；absent 对应的常用名词是 l'absence"]
+        ],
+        "y": "否定句「没来」压缩成名词短语用 l'absence de → L'absence",
+        "g": "nom-negation-lack"
+      },
+      {
+        "k": "x",
+        "q": "Plusieurs entreprises ne respectent pas la norme.",
+        "h": "用前缀 non- 压缩成名词短语（保留原宾语和施事）",
+        "a": [
+          "Le non-respect de la norme par plusieurs entreprises.",
+          "Le non-respect de la norme par plusieurs entreprises"
+        ],
+        "z": "多家企业未遵守标准。",
+        "y": "ne pas respecter 用前缀 non- 名词化为 le non-respect，宾语用 de 引出，施事用 par 引出",
+        "g": "nom-negation-lack"
+      },
+      {
+        "s": "Le syndicat a clairement dit non à cette proposition. → [Le refus] du syndicat a surpris la direction.",
+        "z": "工会明确拒绝了这项提议。→ 工会的拒绝令管理层感到意外。",
+        "x": [
+          ["L'absence", "l'absence 表示「缺席、不存在」，主动拒绝须用 le refus"],
+          ["Le manque", "le manque 表示「短缺、不够」，不表示主动拒绝"],
+          ["La refusion", "refusion 表示「重熔」，不表示拒绝；refuser 对应的无后缀名词是 le refus"]
+        ],
+        "y": "主动说不（refuser）名词化为 le refus，区别于单纯缺失的 l'absence / le manque",
+        "g": "nom-negation-lack"
+      },
+      {
+        "k": "x",
+        "q": "Nous regrettons qu'il soit parti si tôt.",
+        "h": "把 que 从句压缩为名词短语（保留 Nous regrettons）",
+        "a": [
+          "Nous regrettons son départ précoce.",
+          "Nous regrettons son départ si précoce.",
+          "Nous regrettons son départ prématuré."
+        ],
+        "z": "我们对他这么早离开感到遗憾。",
+        "y": "去连词 que，主语 il 变主有词 son，动词 partir 变名词 départ，副词短语 si tôt 随动词名词化改为形容词 précoce（或 si précoce / prématuré）→ Nous regrettons son départ précoce.",
+        "g": "nom-que-clause"
+      },
+      {
+        "s": "Les riverains souhaitent que la rue devienne piétonne. → Les riverains souhaitent [la piétonnisation] de la rue.",
+        "z": "周边居民希望这条街改造成步行街。→ 周边居民希望这条街实现步行化改造。",
+        "x": [
+          ["que la piétonnisation", "压缩成名词短语后直接作 souhaiter 的宾语，不再保留连词 que"],
+          ["de la piétonnisation", "souhaiter 是直接及物动词，接名词短语不加介词 de"],
+          ["le piétonnement", "不存在该词；表示「步行化改造」用阴性名词 la piétonnisation"]
+        ],
+        "y": "que 宾语从句压缩为名词短语时去掉 que，直接作主句动词宾语 → la piétonnisation",
+        "g": "nom-que-clause"
+      },
+      {
+        "k": "f",
+        "s": "{Le fait que} le rapport soit encore incomplet retarde la publication.",
+        "r": [],
+        "z": "报告尚不完整这一事实推迟了发布。",
+        "y": "没有合适派生名词时，可用 le fait que（虚拟式或直陈式）将整条从句名词化作主语，读到能认；原句正确",
+        "g": "nom-que-clause"
+      },
+      {
+        "s": "J'ignore pourquoi le directeur a démissionné. → J'ignore [la raison de] sa démission.",
+        "z": "我不知道主管为什么辞职。→ 我不知道他辞职的原因。",
+        "x": [
+          ["pourquoi de", "间接问句名词化时须把疑问词 pourquoi 换作名词 la raison de"],
+          ["la date de", "la date de 对应询问时间的 quand，询问原因 pourquoi 须用 la raison de"],
+          ["le montant de", "le montant de 对应询问金额的 combien，询问原因须用 la raison de"]
+        ],
+        "y": "间接问句中 pourquoi 压缩为 la raison de + 名词短语 → la raison de",
+        "g": "nom-indirect-question"
+      },
+      {
+        "s": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent [le montant de] ce chantier.",
+        "z": "居民们询问这项工程花费多少。→ 居民们询问这项工程的费用金额。",
+        "x": [
+          ["la raison de", "la raison de 对应原因 pourquoi，询问金额 combien 须用 le montant de"],
+          ["la manière de", "la manière de 后面接不定式（表方式 comment），既不能直接接名词短语 ce chantier，也不对应金额 combien"],
+          ["combien de", "名词化后用名词短语 le montant de 替代疑问词 combien，不写 combien de ce chantier"]
+        ],
+        "y": "间接问句中 combien（金额）压缩为 le montant de + 名词短语 → le montant de",
+        "g": "nom-indirect-question"
+      },
+      {
+        "k": "f",
+        "s": "Le comité se penche sur {la question de savoir si} cette aide sera prolongée.",
+        "r": [],
+        "z": "委员会正在研究这项补助是否会延期的问题。",
+        "y": "si 引导的是非间接问句没有通用的对应名词，常保留从句或用 la question de savoir si，读到能认；原句正确",
+        "g": "nom-indirect-question"
+      },
+      {
+        "s": "Pour la une du journal, on choisit le titre « Transports : [modernisation] de la ligne Lyon-Grenoble ».",
+        "z": "报纸头版选定了标题《交通：里昂—格勒诺布尔线路现代化改造》。",
+        "x": [
+          ["moderniser", "法语报刊冒号标题用动作名词短语（modernisation de…）；动词不定式 moderniser 后直接接宾语，不接 de"],
+          ["modernise", "变位动词 modernise 缺少主语且后面不接 de，不能构成名词化标题"],
+          ["modernisement", "不存在该词；moderniser 对应的阴性名词是 modernisation"]
+        ],
+        "y": "新闻标题常用「话题：动作名词 + de + 补语」的冒号结构，moderniser 对应的动作名词是 modernisation",
+        "g": "nom-headline-style"
+      },
+      {
+        "k": "f",
+        "s": "Dans un article rédigé, on écrit : « {Baisse des températures} est attendue dès demain. »",
+        "r": ["Une baisse des températures", "La baisse des températures"],
+        "z": "在写进正文的句子里，不能照搬省冠词的标题：「预计明天起气温下降。」",
+        "y": "标题体里可以省略冠词，但写进完整正文句作主语时必须补回冠词 → Une / La baisse des températures",
+        "g": "nom-headline-style"
+      },
+      {
+        "s": "Le quartier a été rénové récemment. → La [récente] rénovation du quartier attire de nouveaux commerces.",
+        "z": "街区近期翻修完毕。→ 街区近期的翻修吸引了新商铺。",
+        "x": [
+          ["récemment", "名词化后副词 récemment 不能直接修饰名词 rénovation，须改为形容词 récente"],
+          ["prochaine", "原句是过去已完成（a été rénové récemment），prochaine 表将来，时间不符"],
+          ["récent", "rénovation 是阴性单数，形容词须配合阴性写成 récente"]
+        ],
+        "y": "用形容词 récente 保留原句的时间信息，并与阴性名词 rénovation 配合 → récente",
+        "g": "nom-headline-style"
+      },
+      {
+        "s": "Les tarifs pourraient augmenter cet hiver. → Une hausse [éventuelle] des tarifs inquiète les associations.",
+        "z": "今冬资费可能会上调。→ 资费可能的上涨令各协会担忧。",
+        "x": [
+          ["éventuellement", "名词化后不能用副词 éventuellement 修饰名词 hausse，须改为形容词 éventuelle"],
+          ["éventuel", "la hausse 是阴性单数，形容词须配合阴性写成 éventuelle"],
+          ["définitive", "原句用条件式 pourraient 表可能性，définitive（最终确定的）改变了原句的可能性含义"]
+        ],
+        "y": "用形容词 éventuelle 保留原句的可能性信息，并与阴性名词 hausse 配合 → éventuelle",
+        "g": "nom-headline-style"
+      },
+      {
+        "s": "Le projet a été approuvé par [le comité] dès le début de l'été.",
+        "z": "该项目在夏初就获委员会批准。",
+        "x": [
+          ["la comité", "comité 虽以 -té 结尾却是非派生阳性例外，定冠词须用 le"],
+          ["une comité", "comité 为阳性名词，不能配阴性不定冠词 une"],
+          ["cette comité", "comité 为阳性，不能配阴性指示词 cette"]
+        ],
+        "y": "le comité（以及 l'été、le côté、le pâté）以 -té 结尾却是阳性例外，读到能认 → le comité",
+        "g": "nom-suffix-gender-bounds"
+      },
+      {
+        "s": "À l'entrée de la salle, on entend [un léger murmure] dans le public.",
+        "z": "大厅入口处，能听到观众席传来轻微的窃窃私语。",
+        "x": [
+          ["une légère murmure", "murmure 虽以 -ure 结尾却是阳性例外，须用 un léger murmure"],
+          ["la légère murmure", "murmure 为阳性名词，不能配阴性冠词与阴性形容词"],
+          ["cette murmure", "murmure 为阳性，不能配阴性指示词 cette"]
+        ],
+        "y": "un murmure 以 -ure 结尾却是阳性例外，读到能认 → un léger murmure",
+        "g": "nom-suffix-gender-bounds"
+      },
+      {
+        "k": "f",
+        "s": "Malgré sa terminaison en -age, {la plage} de cette station reste très fréquentée en septembre.",
+        "r": [],
+        "z": "尽管以 -age 结尾，这座度假地点的海滩在九月依然游人如织。",
+        "y": "la plage 属于六个高频 -age 阴性词例外之一（plage、page、cage、image、rage、nage），读到能认；原句正确",
+        "g": "nom-suffix-gender-bounds"
+      },
+      {
+        "s": "Après plusieurs semaines de réflexion, le jury a [pris] une décision unanime.",
+        "z": "经过数周考虑，评委会作出了一致决定。",
+        "x": [
+          ["fait", "「作出决定」固定搭配轻动词 prendre（prendre une décision），不用 faire"],
+          ["donné", "表示「作出决定」用 prendre une décision，不用 donner"],
+          ["mis", "prendre une décision 是固定轻动词搭配，不用 mettre"]
+        ],
+        "y": "固定轻动词搭配 prendre une décision（作出决定），读到能认 → pris",
+        "g": "nom-support-verbs"
+      },
+      {
+        "k": "f",
+        "s": "La préfecture a {procédé à une vérification} complète des dossiers.",
+        "r": [],
+        "z": "省政府对材料进行了全面核验。",
+        "y": "procéder à + 动作名词是正式书面轻动词搭配，读到能认；原句正确",
+        "g": "nom-support-verbs"
+      },
+      {
+        "k": "f",
+        "s": "L'association a déposé {une demande de subvention} auprès du conseil régional.",
+        "r": [],
+        "z": "该协会向大区议会提交了一份补贴申请。",
+        "y": "搭配轻动词时，动作名词 demande 保留限定词 une 以及自身补语 de subvention，读到能认；原句正确",
+        "g": "nom-support-verbs"
+      }
+    ],
+    "impersonnel": [
+      {
+        "s": "Cette règle paraît complexe au premier abord, mais c'est facile [à] retenir.",
+        "z": "这条规则乍看复杂，其实很容易记住。",
+        "x": [
+          ["de", "这里的 c'est 回指前文提到的具体事物 cette règle（不定式后无宾语），须用 à，不用 de"],
+          ["pour", "形容词 facile 后引出不定式补语用 à，不用 pour"],
+          ["que", "que 后面须接带主语的从句，不能直接接不定式"]
+        ],
+        "y": "c'est 回指前文具体事物且不定式后无宾语 → 形容词 + à + 不定式",
+        "g": "imp-il-est-adj-de"
+      },
+      {
+        "s": "Ce rapport est très long : il reste difficile [à] résumer.",
+        "z": "这份报告很长，仍然很难概括。",
+        "x": [
+          ["de", "这里的 il 回指前文的阳性名词 ce rapport，且 résumer 后没有宾语，须用 à，不用 de"],
+          ["pour", "形容词 difficile 后引出不定式补语 résumer 用 à，不用 pour"],
+          ["en", "介词 en 不能直接引出不定式 résumer"]
+        ],
+        "y": "il 回指具体阳性名词 ce rapport，不是形式主语，且 résumer 后没有宾语 → à",
+        "g": "imp-il-est-adj-de"
+      },
+      {
+        "k": "f",
+        "s": "Dans une lettre officielle, {il est} préférable de présenter ses arguments avec calme.",
+        "r": [],
+        "z": "在正式信函中，最好冷静地陈述自己的论据。",
+        "y": "正式书面语常用 il est + 形容词 + de（日常口语也常说 c'est … de）；原句正确",
+        "g": "imp-il-est-adj-de"
+      },
+      {
+        "s": "Pour finir cette maquette, il [me faut] deux heures de calme.",
+        "z": "完成这份样稿，我需要两小时的安静时间。",
+        "x": [
+          ["m'est faut", "falloir 的现在时是 il faut，不加助动词 est"],
+          ["me faut de", "il me faut 直接接名词短语 deux heures，不加额外介词 de"],
+          ["moi faut", "动词前须用非重读间接宾语代词 me，不能用重读代词 moi"]
+        ],
+        "y": "表达「某人需要某物」用 il me / te / lui faut + 名词（无 de）→ me faut",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "k": "f",
+        "s": "Avant de répondre, {il me faut} consulter les archives du service.",
+        "r": [],
+        "z": "答复之前，我得先查阅部门档案。",
+        "y": "书面语中 il me faut + 不定式表示「我必须 / 得……」，读到能认；原句正确",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "s": "L'entrée est gratuite : [il n'est pas nécessaire d'acheter] un billet.",
+        "z": "入场免费：不必买票。",
+        "x": [
+          ["il ne faut pas acheter", "il ne faut pas 表示「禁止、不准」，而「免费所以不必买票」须用 il n'est pas nécessaire de"],
+          ["il ne suffit pas d'acheter", "il ne suffit pas de 表示「仅仅……还不够」，与「不必」意思不同"],
+          ["il ne vaut pas mieux acheter", "表示「不必」不用 il ne vaut pas mieux，须用 il n'est pas nécessaire de"]
+        ],
+        "y": "il ne faut pas 表禁止，表「不必、无需」用 il n'est pas nécessaire de → il n'est pas nécessaire d'acheter",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "s": "Vu la météo annoncée, il [vaudrait] mieux reporter la randonnée à dimanche.",
+        "z": "看天气预报，最好把徒步改到周日。",
+        "x": [
+          ["valerait", "valoir 的条件式词干是不规则的 vaudr-（vaudrait），不是规则化的 valerait"],
+          ["faudrait", "falloir 不能和 mieux 搭配构成「最好」，须用 valoir 的条件式 vaudrait"],
+          ["suffirait", "suffire 后接 de 且不与 mieux 搭配"]
+        ],
+        "y": "valoir mieux 的条件式现在时是 il vaudrait mieux → vaudrait",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "k": "t",
+        "s": "L'année dernière, il [a fallu] refaire toute la toiture.",
+        "a": [],
+        "h": "falloir（复合过去时）",
+        "z": "去年不得不重修了整个屋顶。",
+        "y": "falloir 的复合过去时是 il a fallu → a fallu",
+        "g": "imp-faut-vaut-suffit"
+      },
+      {
+        "k": "f",
+        "s": "{S'agissant des} horaires d'été, la médiathèque ouvrira dès neuf heures.",
+        "r": [],
+        "z": "关于夏季开放时间，多媒体图书馆将从九点开门。",
+        "y": "书面分词短语 s'agissant de 表示「关于、至于」，来自无人称动词 s'agir de，读到能认；原句正确",
+        "g": "imp-sagir-de"
+      },
+      {
+        "k": "f",
+        "s": "Dans la presse locale, {il est question de} piétonniser tout le centre ancien.",
+        "r": [],
+        "z": "当地报刊谈到打算将整个老城区改建为步行区。",
+        "y": "il est question de 表示「谈及、有人提议」，读到能认；原句正确",
+        "g": "imp-sagir-de"
+      },
+      {
+        "k": "f",
+        "s": "Ne t'étonne pas : {il m'est arrivé} la même mésaventure la semaine dernière.",
+        "r": [],
+        "z": "别惊讶：上周我也遇到过同样的倒霉事。",
+        "y": "真主语后置多接不定指或数量短语，但 il m'est arrivé la même chose 这类确指后置也很常用；原句正确",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "s": "Tout le programme est prêt : il reste seulement [à] confirmer la salle.",
+        "z": "整个日程都准备妥当了：眼下就剩确认场地。",
+        "x": [
+          ["de", "il reste à + 不定式表示「还有待做某事」，固定用介词 à，不用 de"],
+          ["pour", "表示「尚待做某事」固定用 il reste à + 不定式，不用 pour"],
+          ["que", "que 后面须接带主语的从句，不能直接接不定式"]
+        ],
+        "y": "il reste à + 不定式表示「还有待……」，固定用介词 à",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "k": "f",
+        "s": "Dans le code du travail, {il existe} plusieurs dispositifs d'accompagnement.",
+        "r": [],
+        "z": "劳动法典中存在多项配套帮扶机制。",
+        "y": "il existe 表示「存在」，比 il y a 更书面，后接复数名词仍用单数，读到能认；原句正确",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "k": "f",
+        "s": "Pourquoi tout le monde court vers la sortie ? {Qu'est-ce qu'il se passe} ?",
+        "r": [],
+        "z": "大家怎么都往出口跑？出什么事了？",
+        "y": "Qu'est-ce qu'il se passe ? 中 il 是形式主语，与 Qu'est-ce qui se passe ? 两种问法都对，读到能认；原句正确",
+        "g": "imp-postposed-singular"
+      },
+      {
+        "s": "Il est tout à fait certain qu'il ne [viendra] pas à la séance de demain.",
+        "z": "可以完全肯定，他明天不会来参加会议。",
+        "x": [
+          ["vienne", "否定落在从句而不是主句，主句 il est certain que 仍是肯定事实，须用直陈式 viendra"],
+          ["venir", "qu'il 后面已有主语，须用变位动词，不能用不定式"],
+          ["venait", "时间是 demain（明天），不能用未完成过去时"]
+        ],
+        "y": "主句 il est certain que 仍为肯定，否定只在从句内 → 直陈式将来时 viendra",
+        "g": "imp-adj-mood"
+      },
+      {
+        "s": "Avant l'ouverture, il est essentiel [que vous signiez] le registre.",
+        "z": "开幕之前，您务必在登记簿上签字。",
+        "x": [
+          ["de signer vous", "de + 不定式不能再带具体主语 vous，指明主语须用 que + 虚拟式"],
+          ["que vous signerez", "il est essentiel que 表示必要性，须接虚拟式 signiez，不用将来时"],
+          ["à vous signer", "il est essentiel 不搭配 à，且带具体主语须用 que 从句"]
+        ],
+        "y": "需要点明具体主语 vous 时，不用 de + 不定式，改用 il est essentiel que + 虚拟式 → que vous signiez",
+        "g": "imp-adj-mood"
+      },
+      {
+        "s": "Le trimestre touche à sa fin : il est temps que nous [fassions] le bilan.",
+        "z": "这个季度快结束了：我们该做个总结了。",
+        "x": [
+          ["faisons", "il est temps que 表示「该是……的时候了」，后面须接虚拟式 fassions"],
+          ["ferons", "il est temps que 后不用直陈式将来时"],
+          ["faire", "que nous 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il est temps que + 虚拟式表示「该是某人做某事的时候」→ fassions",
+        "g": "imp-adj-mood"
+      },
+      {
+        "s": "Au vu du calendrier, il est peu probable que la loi [soit] votée avant juin.",
+        "z": "从日程来看，这项法律不太可能在六月前通过表决。",
+        "x": [
+          ["sera", "peu probable 表示可能性不大，规范接虚拟式 soit，不用直陈式将来时"],
+          ["est", "il est peu probable que 后须接虚拟式，不用直陈式现在时"],
+          ["être", "que la loi 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il est peu probable que（可能性不大）与 improbable 一样接虚拟式 → soit",
+        "g": "imp-probable-vs-possible"
+      },
+      {
+        "s": "Avec ces embouteillages, il se peut que notre train [ait] dix minutes de retard.",
+        "z": "碰上这么堵，我们的列车可能会晚点十分钟。",
+        "x": [
+          ["a", "il se peut que 表示可能性（「有可能」），后面须接虚拟式 ait"],
+          ["aura", "il se peut que 后不用直陈式将来时"],
+          ["avoir", "que notre train 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il se peut que（有可能）固定接虚拟式 → ait",
+        "g": "imp-probable-vs-possible"
+      },
+      {
+        "s": "D'après les premiers témoignages, [il semble que] le feu soit parti du sous-sol.",
+        "z": "据最初的证词，火似乎是从地下室烧起来的。",
+        "x": [
+          ["il paraît que", "il paraît que（听说）后面接直陈式，和虚拟式 soit parti 配不上"],
+          ["il est certain que", "肯定句 il est certain que 表示确定，后面接直陈式，和 soit parti 配不上"],
+          ["il est évident que", "肯定句 il est évident que 表示显而易见，后面接直陈式，和 soit parti 配不上"]
+        ],
+        "y": "后面是虚拟式 soit parti；四个开头里，表示未证实印象、书面语里带虚拟式的是不带间接宾语的 il semble que",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "k": "f",
+        "s": "Au vu des pièces versées au dossier, il semble bien que l'erreur {vient} du logiciel.",
+        "r": [],
+        "z": "从卷宗里的材料看，错误看来确实出自软件。",
+        "y": "当说话人把情况当事实陈述时，il semble (bien) que 后也可以用直陈式 vient，读到能认；原句正确",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "s": "Après cet audit, il semble évident que la procédure [doit] être simplifiée.",
+        "z": "这次审计之后，流程显然需要简化。",
+        "x": [
+          ["doive", "il semble + 形容词 + que 的语式由形容词决定；肯定句 évident 表确定事实，接直陈式 doit"],
+          ["devoir", "que la procédure 后面已有主语，须用变位动词，不能用不定式"],
+          ["devant", "que 引导的从句需要变位动词，不能用现在分词"]
+        ],
+        "y": "il semble + 形容词 + que 的语式看形容词；évident 表示显而易见 → 直陈式 doit",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "s": "Face à cette urgence, il semble nécessaire que le conseil [prenne] une décision rapide.",
+        "z": "面对这一紧急情况，委员会看来有必要迅速作出决定。",
+        "x": [
+          ["prend", "il semble + 形容词 + que 的语式看形容词；nécessaire 表必要性，须接虚拟式 prenne"],
+          ["prendra", "nécessaire 要求虚拟式，不能用直陈式将来时"],
+          ["prendre", "que le conseil 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il semble + 形容词 + que 的语式由形容词决定；nécessaire 表必要 → 虚拟式 prenne",
+        "g": "imp-semble-vs-me-semble"
+      },
+      {
+        "k": "f",
+        "s": "{Selon la presse, il paraît que} le musée ouvrira une nouvelle aile en mai.",
+        "r": ["Selon la presse,", "Il paraît que"],
+        "z": "据媒体消息，博物馆五月将开放一个新展区。",
+        "y": "il paraît que 本身已标明消息来自传闻，不再与 selon 叠用，保留其中之一即可",
+        "g": "imp-parait-que"
+      },
+      {
+        "k": "f",
+        "s": "Le pont médiéval, {paraît-il}, sera entièrement illuminé cet été.",
+        "r": [],
+        "z": "据说这座中世纪古桥今年夏天将全面亮灯。",
+        "y": "插入语 paraît-il（以及 à ce qu'il paraît）表示「据说」，读到能认；原句正确",
+        "g": "imp-parait-que"
+      },
+      {
+        "k": "f",
+        "s": "Au cours de la vente, il a été {vendues} trois maisons anciennes.",
+        "r": ["vendu"],
+        "z": "拍卖期间售出了三栋老房子。",
+        "y": "无人称被动 il a été vendu 即使后接阴性复数名词 trois maisons，过去分词仍保持阳性单数不变（有主语被动 Trois maisons ont été vendues 才配合）→ 改为 vendu",
+        "g": "imp-passive"
+      },
+      {
+        "k": "f",
+        "s": "En réunion officielle, {il est recommandé de} transmettre les pièces avant jeudi.",
+        "r": [],
+        "z": "在正式会议上，建议于周四前提交材料。",
+        "y": "正式会议、公文使用无人称被动 il est recommandé de 正式得体，日常交流改用 on recommande de 更自然；原句正确",
+        "g": "imp-passive"
+      },
+      {
+        "k": "f",
+        "s": "À l'ouverture du salon, {il y avaient} déjà plus de trois cents visiteurs.",
+        "r": ["il y avait"],
+        "z": "展会开幕时已有三百多位观众。",
+        "y": "il y a 是无人称结构，不随后面的复数名词变复数，未完成过去时须写作 il y avait → 改为 il y avait",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Les organisateurs craignent qu'il [y ait] trop peu de places dans la salle.",
+        "z": "主办方担心大厅里的座位太少。",
+        "x": [
+          ["y a", "craindre que 后须用虚拟式，il y a 的虚拟式是 il y ait"],
+          ["y aura", "craindre que 要求虚拟式，不能用直陈式将来时"],
+          ["y avait", "craindre que 要求虚拟式，不能用未完成过去时"]
+        ],
+        "y": "craindre que 触发虚拟式，il y a 的虚拟式现在时是 qu'il y ait → y ait",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Les rues sont désertes : il [doit y avoir] un problème sur la ligne de métro.",
+        "z": "街上空荡荡的：地铁线路肯定出了故障。",
+        "x": [
+          ["y doit avoir", "代词 y 须紧贴在不定式 avoir 之前，写作 il doit y avoir"],
+          ["doit avoir y", "代词 y 不能放在不定式 avoir 之后"],
+          ["est doit y avoir", "devoir 直接作变位动词 il doit，不能在前面加 est"]
+        ],
+        "y": "情态动词 + y avoir 时，y 紧跟不定式 avoir 之前 → doit y avoir",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Il a quitté l'entreprise [il y a] cinq ans, et il dirige aujourd'hui son propre atelier.",
+        "z": "他五年前离开了公司，如今经营着自己的工作室。",
+        "x": [
+          ["il y a que", "表示「五年前」用 il y a + 时长（不带 que）；带 que 的结构须把时长放在 il y a 与 que 之间、后面再接从句（il y a cinq ans que…），不能写成 il y a que cinq ans"],
+          ["il y a eu", "il y a + 时长表「多久以前」固定用现在时 il y a，不能随过去动作改成复合过去时 il y a eu"],
+          ["dans", "dans cinq ans 表示「五年后」，与复合过去时 a quitté 及 aujourd'hui 冲突"]
+        ],
+        "y": "il y a + 时长（不带 que）表示「多久以前」，区别于把时长提到句首、后接从句的 il y a + 时长 + que → il y a",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Il y a dix ans que mes parents [habitent] ce village, et ils n'ont aucune envie d'en partir.",
+        "z": "我父母在这个村子已经住了十年，一点也不想搬走。",
+        "x": [
+          ["ont habité", "复合过去时会把「住在这个村子」说成已经结束的事，与后半句（现在仍住着、不想搬走）矛盾；状态持续至今，从句用现在时"],
+          ["habitaient", "未完成过去时要配以过去某一刻为参照的 il y avait … que；这里是现在时 il y a，后半句也说明他们现在仍住着，须用现在时"],
+          ["habiteront", "这个句型从现在往回量时长，从句不用将来时；状态持续至今用现在时"]
+        ],
+        "y": "il y a + 时长 + que + 现在时：状态持续至今（他们现在还住在这个村子）→ habitent",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Il y a trois ans que Claire [a quitté] Lyon, et elle n'y est jamais revenue.",
+        "z": "克莱尔离开里昂已经三年了，她再也没有回来过。",
+        "x": [
+          ["quitte", "现在时表示状态或动作持续至今，而「离开里昂」是三年前一次完成的事（后半句说她再没回来过），须用复合过去时"],
+          ["avait quitté", "愈过去时要配以过去某一刻为参照的 il y avait … que；这里是以现在为参照的 il y a，用复合过去时"],
+          ["quittera", "这个句型从现在往回量时长，从句不用将来时；已经完成的事用复合过去时"]
+        ],
+        "y": "il y a + 时长 + que + 复合过去时：事情（离开里昂）已经完成，说的是发生至今已有三年 → a quitté",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "En Bretagne, même en juillet, il arrive qu'il [fasse] frais le soir.",
+        "z": "在布列塔尼，即使到了七月，晚上有时也会发凉。",
+        "x": [
+          ["faisant", "qu'il 后面已有主语，须用变位动词，不能用现在分词"],
+          ["faire", "qu'il 后面已有主语，须用变位动词，不能用不定式"]
+        ],
+        "y": "il arrive que 表示「有时会发生……」，现代通行用法是从句用虚拟式；qu'il 后面要接变位动词 → faire 的虚拟式 fasse",
+        "g": "imp-il-arrive"
+      },
+      {
+        "k": "t",
+        "s": "Il arrive que les trains [soient] retardés par les travaux nocturnes.",
+        "a": [],
+        "h": "être（虚拟式现在时）",
+        "z": "列车有时会因夜间施工而晚点。",
+        "y": "il arrive que 后现代通行用虚拟式，复数主语 les trains 配 soient",
+        "g": "imp-il-arrive"
+      },
+      {
+        "k": "f",
+        "s": "Du temps de mes grands-parents, il arrivait que le facteur {passait} deux fois par jour.",
+        "r": [],
+        "z": "在我祖父母那个年代，邮递员有时一天来两趟。",
+        "y": "il arrive que 后接直陈式也合乎语法，偏旧、语体很高，在过去时句子里用得自然些（这里是未完成过去时 passait），读到能认；自己写作用虚拟式；原句正确",
+        "g": "imp-il-arrive"
+      },
+      {
+        "s": "Quand je travaille tard, il m'arrive [d'oublier] l'heure du dîner.",
+        "z": "我加班到很晚时，有时会忘了吃晚饭的时间。",
+        "x": [
+          ["oublier", "il m'arrive 后接不定式要由介词 de 引出（元音前省作 d'），这里漏了 de"],
+          ["à oublier", "il m'arrive 固定搭配介词 de，不用 à"],
+          ["que j'oublie", "前面已有间接宾语 m'，接不定式须用 il m'arrive de，不写成 il m'arrive que je"]
+        ],
+        "y": "il m'arrive de + 不定式表示「我有时会……」（元音前作 d'）→ d'oublier",
+        "g": "imp-il-arrive"
+      },
+      {
+        "s": "Regarde ta montre : [il est] déjà huit heures.",
+        "z": "看看你的表：已经八点了。",
+        "x": [
+          ["ils sont", "规范语报钟点用单数无人称主语 il est，即使后面是复数 huit heures 也不改用复数 ils sont"],
+          ["il fait", "规范语报钟点用 il est，不用表示天气或天色的 il fait"],
+          ["il a", "规范语报钟点用动词 être（il est），不用 avoir"]
+        ],
+        "y": "规范语报钟点用单数无人称主语 il + être（不随复数 heures 变复数）→ il est",
+        "g": "imp-weather-time-ilya"
+      },
+      {
+        "s": "En hiver dans cette vallée, [il neige] souvent dès novembre.",
+        "z": "这座山谷冬天常常从十一月起就下雪。",
+        "x": [
+          ["c'est neige", "表示下雪用无人称动词 il neige，不能写成 c'est neige"],
+          ["elle neige", "天气动词用无人称阳性单数主语 il，不用 elle"],
+          ["il fait neige", "表示下雪直接用动词 neiger（il neige），不用 il fait + 名词"]
+        ],
+        "y": "描述下雪等天气现象用无人称动词 il neige → il neige",
+        "g": "imp-weather-time-ilya"
+      },
+      {
+        "k": "f",
+        "s": "Dépêche-toi, {ils sont} déjà neuf heures moins le quart !",
+        "r": ["il est"],
+        "z": "快点，已经八点四十五了！",
+        "y": "规范语报钟点用单数无人称结构 il est，不能随复数 heures 改成 ils sont → 改为 il est",
+        "g": "imp-weather-time-ilya"
+      },
+      {
+        "s": "Personne n'oubliera les efforts qu'il a [fallu] pour rénover ce théâtre.",
+        "z": "没有人会忘记翻修这座剧院所付出的努力。",
+        "x": [
+          ["fallus", "falloir 是无人称动词，关系代词 qu' 并非直接宾语，过去分词 fallu 保持阳性单数不变"],
+          ["fallue", "无人称动词过去分词不变阴性，保持 fallu"],
+          ["fallues", "无人称动词过去分词不变阴性复数，保持 fallu"]
+        ],
+        "y": "关系从句里无人称动词 falloir 的过去分词不随前置名词配合，保持阳性单数 → fallu",
+        "g": "imp-rel-pp-invar"
+      },
+      {
+        "k": "f",
+        "s": "Les grandes chaleurs qu'il a {fait} cet été ont éprouvé les vergers.",
+        "r": [],
+        "z": "今年夏天的酷热让果园饱受考验。",
+        "y": "天气动词 faire 构成无人称结构时，关系从句里的过去分词 fait 不随阴性复数 les grandes chaleurs 配合，读到能认；原句正确",
+        "g": "imp-rel-pp-invar"
+      },
+      {
+        "k": "f",
+        "s": "Nous connaissons toutes les démarches qu'il a {fallu} pour obtenir cette subvention.",
+        "r": [],
+        "z": "我们了解拿到这笔补贴经历了多少手续。",
+        "y": "关系从句里无人称动词 falloir 的过去分词不随阴性复数 les démarches 配合，保持 fallu，读到能认；原句正确",
+        "g": "imp-rel-pp-invar"
+      },
+      {
+        "k": "f",
+        "s": "Dans une synthèse formelle, {il convient de} rappeler les limites de cette enquête.",
+        "r": [],
+        "z": "在正式综述中，应当指出这项调查的局限。",
+        "y": "议论文和正式报告里常用 il convient de / il importe de 提升语体（平实写作里用 il faut 也对）；原句正确",
+        "g": "imp-formal-essays"
+      },
+      {
+        "k": "f",
+        "s": "Rendez-vous jeudi à dix heures : {ça me convient} très bien.",
+        "r": [],
+        "z": "约在周四上午十点：我非常方便。",
+        "y": "ça me convient 表示「（时间、安排）适合我」，区别于书面无人称结构 il convient de（应当、宜），读到能认；原句正确",
+        "g": "imp-formal-essays"
+      },
+      {
+        "k": "f",
+        "s": "{Il semblerait que} la nouvelle ligne de bus soit mise en service dès septembre.",
+        "r": [],
+        "z": "新公交线路似乎将从九月起投入运营。",
+        "y": "il semblerait que 用于谨慎推断，多接虚拟式（直陈式与条件式也见），读到能认；原句正确",
+        "g": "imp-formal-essays"
+      },
+      {
+        "s": "Le plan est ambitieux, [encore faut-il] disposer des moyens nécessaires.",
+        "z": "计划很宏大，但前提还得具备必要的资源。",
+        "x": [
+          ["encore il faut", "句首副词 encore 表「前提还得是」时构成倒装固定短语 encore faut-il"],
+          ["encore faut-il de", "falloir 直接接不定式，不加介词 de"],
+          ["encore vaut-il", "书面固定短语「但前提还得是」用 encore faut-il，不用 encore vaut-il"]
+        ],
+        "y": "书面固定短语 encore faut-il + 不定式表示「但前提还得是」，读到能认 → encore faut-il",
+        "g": "imp-written-fixed"
+      },
+      {
+        "k": "f",
+        "s": "{Il est des} circonstances où le silence vaut mieux qu'un long discours.",
+        "r": [],
+        "z": "在有些情况下，沉默胜过长篇大论。",
+        "y": "书面雅语 il est des + 名词相当于 il y a des（存在一些……），读到能认；原句正确",
+        "g": "imp-written-fixed"
+      },
+      {
+        "s": "Le secteur culturel peine à recruter, et [il en va de même] pour la restauration.",
+        "z": "文化行业招人困难，餐饮业同样如此。",
+        "x": [
+          ["il y va de même", "固定表达「同样如此」用代词 en（il en va de même），不用 y"],
+          ["il en fait de même", "表示「同样如此」的无人称固定短语用 aller 或 être（il en va / est de même），不用 faire"],
+          ["il s'en va de même", "s'en aller 表示「离开」，不是「同样如此」的固定无人称短语"]
+        ],
+        "y": "书面固定短语 il en va de même pour 表示「对……同样如此」，读到能认 → il en va de même",
+        "g": "imp-written-fixed"
+      },
+      {
+        "k": "f",
+        "s": "La réunion a été courte ; {il n'empêche qu'}elle a permis de clarifier le calendrier.",
+        "r": [],
+        "z": "会议很短；尽管如此，它还是理清了日程。",
+        "y": "il n'empêche que 表示「尽管如此」，后接直陈式，读到能认；原句正确",
+        "g": "imp-written-fixed"
+      }
+    ],
+    "causatif": [
+      {
+        "k": "x",
+        "q": "Un plombier répare notre chaudière.",
+        "h": "用 faire + 不定式改写（主语用 Nous，省略施事者）",
+        "a": ["Nous faisons réparer notre chaudière."],
+        "z": "我们请人修我们的锅炉。",
+        "y": "省略施事者、直接接 faire + 不定式 + 直接宾语表示「请人做某事」",
+        "g": "caus-faire-basic"
+      },
+      {
+        "k": "t",
+        "s": "Ce professeur est très souple : il [laisse] les élèves choisir leur sujet d'exposé.",
+        "a": [],
+        "h": "laisser / faire（表示允许，现在时）",
+        "z": "这位老师很灵活：他允许学生自己选报告题目。",
+        "y": "表示「允许、听任」用 laisser，表示「让、促使」才用 faire → laisse",
+        "g": "caus-faire-basic"
+      },
+      {
+        "k": "f",
+        "s": "Il {est fait} venir un serrurier en urgence.",
+        "r": ["a fait"],
+        "z": "他紧急叫来了一名锁匠。",
+        "y": "即使不定式 venir 单独使用时配 être，使役结构 faire + 不定式的助动词仍是 avoir → 改为 a fait",
+        "g": "caus-faire-basic"
+      },
+      {
+        "k": "f",
+        "s": "J'ai {fait mon voisin arroser les plantes} pendant mon absence.",
+        "r": [
+          "fait arroser les plantes à mon voisin",
+          "fait arroser les plantes par mon voisin"
+        ],
+        "z": "我不在期间让邻居帮我浇了花。",
+        "y": "faire 与不定式 arroser 须紧连，且 arroser 已有直宾 les plantes，施事者 mon voisin 须移到后面并由 à 或 par 引出",
+        "g": "caus-agent-a-par"
+      },
+      {
+        "k": "t",
+        "s": "Ce contrat est complexe : nous l'avons fait relire [par elle].",
+        "a": [],
+        "h": "par + 重读代词（指代一名女性律师）",
+        "z": "这份合同很复杂：我们请她重读核查过。",
+        "y": "施事由 par 引出时，代词化须用 par + 重读代词（lui / elle / eux / elles）→ par elle",
+        "g": "caus-agent-a-par"
+      },
+      {
+        "k": "f",
+        "s": "Le directeur a fait relire le discours {par} sa conseillère pour éviter toute ambiguïté.",
+        "r": [],
+        "z": "主管为了避免歧义，让他的女顾问审读了演讲稿。",
+        "y": "当 à 可能引起歧义时，用 par 引出施事更清晰；原句正确",
+        "g": "caus-agent-a-par"
+      },
+      {
+        "k": "f",
+        "s": "Ce paysage {la fait penser} à ses vacances en Bretagne.",
+        "r": [],
+        "z": "这片风景让她想起在布列塔尼的假期。",
+        "y": "penser à 不带直接宾语，施事作直接宾语 la（la fait penser à）更稳妥，口语也见 lui；原句正确",
+        "g": "caus-agent-a-par"
+      },
+      {
+        "k": "f",
+        "s": "Cette chanson {lui fait penser} à son premier voyage à Lisbonne.",
+        "r": [],
+        "z": "这首歌让他想起第一次去里斯本的旅行。",
+        "y": "不定式带间接宾语 penser à 时，施事用间接宾语 lui（lui fait penser à）在当代法语中很常见，读到能认，不判错；原句正确",
+        "g": "caus-agent-a-par"
+      },
+      {
+        "k": "f",
+        "s": "Il {ne fait pas les} entrer avant neuf heures.",
+        "r": ["ne les fait pas"],
+        "z": "九点前他不让他们进来。",
+        "y": "否定结构 ne … pas 围住「宾语代词 + faire」，代词 les 留在 ne 和 fait 之间 → 改为 ne les fait pas",
+        "g": "caus-pronoun-pos"
+      },
+      {
+        "k": "t",
+        "s": "Ne [me fais pas] attendre devant l'entrée !",
+        "a": [],
+        "h": "否定命令式：代词 me + faire（tu）+ pas",
+        "z": "别让我在门口干等！",
+        "y": "否定命令式中宾语代词回到 faire 前面，且不用重读形式 moi → me fais pas",
+        "g": "caus-pronoun-pos"
+      },
+      {
+        "k": "t",
+        "s": "La tarte aux pommes que ma tante a [faite] ce matin était excellente.",
+        "a": [],
+        "h": "faire（后面没有不定式，复合过去时）",
+        "z": "姑妈今早做的苹果派美味极了。",
+        "y": "后面没有不定式，单独 faire 按常规 avoir 前置直宾（la tarte，阴性单数）配合 → faite",
+        "g": "caus-fait-invar"
+      },
+      {
+        "k": "f",
+        "s": "Laisse les enfants {de jouer} dans la cour encore dix minutes.",
+        "r": ["jouer"],
+        "z": "让孩子们在院子里再玩十分钟吧。",
+        "y": "laisser + 人 + 不定式表示允许，中间不加介词 de → 改为 jouer",
+        "g": "caus-se-faire-laisser"
+      },
+      {
+        "k": "f",
+        "s": "Les étudiantes que nous avons {laissé} sortir plus tôt avaient fini leur devoir.",
+        "r": [],
+        "z": "我们放行提前离开的那些女学生已经写完作业。",
+        "y": "laissé 后接不定式 sortir 时，1990 年正字法推荐不变（传统按施事配合写 laissées 也对）；原句正确",
+        "g": "caus-laisse-pp"
+      },
+      {
+        "k": "x",
+        "q": "J'entends chanter les oiseaux dans le parc.",
+        "h": "把名词施事移到不定式前面",
+        "a": ["J'entends les oiseaux chanter dans le parc."],
+        "z": "我听见公园里鸟儿在歌唱。",
+        "y": "感官动词后不定式不带直宾时，名词施事可放在不定式前，也可放在不定式后",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "t",
+        "s": "Nous avons regardé [les ouvriers installer] la nouvelle verrière.",
+        "a": [],
+        "h": "施事 les ouvriers + 不定式 installer（注意语序）",
+        "z": "我们观看了工人们安装新玻璃顶棚。",
+        "y": "感官动词后的不定式另带直接宾语 la nouvelle verrière 时，名词施事通常放在不定式之前 → les ouvriers installer",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "t",
+        "s": "Ce gâteau ? Je [l'ai vu le] préparer de mes propres yeux.",
+        "a": ["l'ai vue le"],
+        "h": "施事直宾 l' + ai vu + 直宾 le（voir，复合过去时）",
+        "z": "这个蛋糕？我亲眼看见他做的。",
+        "y": "宾语代词 le 留在不定式 préparer 前时，感官动词的施事须用直宾 l'，不可套用 faire 的规则 → l'ai vu le",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "f",
+        "s": "Cette valise ? Je {lui ai vu la} porter jusqu'au taxi.",
+        "r": ["l'ai vu la", "l'ai vue la", "la lui ai vu"],
+        "z": "这个行李箱？我看见他把它拎到出租车旁。",
+        "y": "宾语代词 la 留在不定式 porter 前时，施事须用直宾 l'，不能写成间接宾语 lui → 改为 l'ai vu la（指代女性可写 l'ai vue la）；书面语也可将双代词一并前置，写作 la lui ai vu（此时 la 为受事，vu 不配合）",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "f",
+        "s": "Ce document confidentiel, je {le lui ai laissé} consulter sur place.",
+        "r": [],
+        "z": "这份机密文件我让他当场查阅过。",
+        "y": "书面语中可将直宾和施事代词一并提到 laisser / 感官动词前，此时施事作间宾 lui，读到能认；原句正确",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "f",
+        "s": "Je {lui ai entendu dire} qu'elle préparait un nouveau roman.",
+        "r": [],
+        "z": "我听他说过她正在写一本新小说。",
+        "y": "Je lui ai entendu dire que… 是正确用法，说话人作间接宾语 lui，读到能认；原句正确",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "f",
+        "s": "Nous les avons vus {qui descendaient} l'escalier quatre à quatre.",
+        "r": [],
+        "z": "我们看见他们飞奔下楼。",
+        "y": "感官动词后可直接接 qui 引导的关系从句强调正在进行的动作，读到能认；原句正确",
+        "g": "caus-laisser-percep-order"
+      },
+      {
+        "k": "f",
+        "s": "Cette attente interminable nous {fait} nerveux.",
+        "r": ["rend"],
+        "z": "这没完没了的等待让我们心烦意乱。",
+        "y": "「使……变得 + 形容词」须用 rendre，不能用 faire（faire 后接不定式）→ 改为 rend",
+        "g": "caus-rendre-adj"
+      },
+      {
+        "k": "t",
+        "s": "Ce long trajet m'a [rendu] vraiment malade.",
+        "a": [],
+        "h": "rendre（复合过去时，宾语为阳性单数）",
+        "z": "这趟漫长的路途让我非常难受。",
+        "y": "表示「使人变得 + 形容词」用 rendre，不用 faire → rendu",
+        "g": "caus-rendre-adj"
+      },
+      {
+        "k": "t",
+        "s": "Ces paroles encourageantes les ont [rendues heureuses].",
+        "a": [],
+        "h": "rendre（复合过去时）+ heureux（les 指代几位女性）",
+        "z": "这番鼓舞人心的话让她们很开心。",
+        "y": "前置直宾 les 指代女性复数，过去分词 rendues 与形容词 heureuses 同步配合 → rendues heureuses",
+        "g": "caus-rendre-adj"
+      },
+      {
+        "k": "f",
+        "s": "Le professeur a {fait taire} toute la classe d'un simple regard.",
+        "r": [],
+        "z": "老师只看了一眼就让全班安静下来。",
+        "y": "faire 后接 taire、asseoir 等动词时常省去 se（保留 se 的写法也见于当代用法）；原句正确",
+        "g": "caus-pronominal-drop-se"
+      },
+      {
+        "k": "f",
+        "s": "Laisse-la {se reposer} une demi-heure avant le départ.",
+        "r": [],
+        "z": "出发前让她休息半小时吧。",
+        "y": "laisser 后的代词式不定式常保留反身代词 se，读到能认；原句正确",
+        "g": "caus-pronominal-drop-se"
+      },
+      {
+        "k": "f",
+        "s": "La chaleur étouffante a {fait s'évanouir} un coureur près de l'arrivée.",
+        "r": [],
+        "z": "闷热的天气让一名跑者在终点附近晕倒了。",
+        "y": "s'évanouir、s'enfuir 等本质代词式动词在 faire 后当代规范写法保留 se，自己写时保留；省 se 的写法（如 faire évanouir、faire enfuir）见于较早或文学语体，读到能认（faire souvenir qqn de qqch 属具体动词的较正式/书面习用形式）；原句正确",
+        "g": "caus-pronominal-drop-se"
+      },
+      {
+        "k": "f",
+        "s": "Il s'est {fait faire} un costume sur mesure pour la cérémonie.",
+        "r": [],
+        "z": "他为典礼定做了一套合身西装。",
+        "y": "se faire faire 表示「请人为自己定做」，第一个 fait 不配合，读到能认；原句正确",
+        "g": "caus-faire-faire-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Merci de nous {faire savoir} si vous pourrez assister à la séance.",
+        "r": [],
+        "z": "请告知我们您能否出席会议。",
+        "y": "faire savoir 表示「通知、告知」，属于高频使役搭配，读到能认；原句正确",
+        "g": "caus-faire-faire-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Avez-vous déjà {entendu parler de} cette petite librairie de quartier ?",
+        "r": [],
+        "z": "您听说过街区里这家小书店吗？",
+        "y": "entendre parler de 表示「听说过某人/某事」，entendre dire que 表示「听说某消息」，读到能认；原句正确",
+        "g": "caus-faire-faire-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Le comité a {chargé un expert d'}examiner l'ensemble des devis.",
+        "r": [],
+        "z": "委员会委托了一名专家审阅全部报价单。",
+        "y": "施事关系复杂时可用 demander à qqn de / charger qqn de 等替代使役句，读到能认；原句正确",
+        "g": "caus-faire-faire-idioms"
+      }
+    ]
+  }
+}

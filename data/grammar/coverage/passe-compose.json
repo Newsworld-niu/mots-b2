@@ -2709,7 +2709,20 @@
       ],
       "from": [
         "A-08"
-      ]
+      ],
+      "cross": {
+        "topic": "impersonal-pp-invariable",
+        "owner": {
+          "point": "impersonnel",
+          "rule": "imp-rel-pp-invar"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "avoir-cod-agree"
+          }
+        ]
+      }
     },
     {
       "id": "agree-on-vous-on-aux",

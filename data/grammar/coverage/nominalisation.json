@@ -1,0 +1,1260 @@
+{
+  "point": "nominalisation",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "-tion / -sion / -ation 为阴性" },
+    { "id": "F-02", "by": "fable", "text": "词干变化：-uire → -uction 等" },
+    { "id": "F-03", "by": "fable", "text": "-quer → -cation（*expliquation）" },
+    { "id": "F-04", "by": "fable", "text": "-ment 阳性，-ger 保 e" },
+    { "id": "F-05", "by": "fable", "text": "-ir 动词 → -issement" },
+    { "id": "F-06", "by": "fable", "text": "-yer → -iement（*payment）" },
+    { "id": "F-07", "by": "fable", "text": "-age 派生为阳性" },
+    { "id": "F-08", "by": "fable", "text": "-ure 多阴性" },
+    { "id": "F-09", "by": "fable", "text": "-ade 表动作，阴性" },
+    { "id": "F-10", "by": "fable", "text": "-ance / -ence 动词派生" },
+    { "id": "F-11", "by": "fable", "text": "-aison、-at 派生" },
+    { "id": "F-12", "by": "fable", "text": "不定式作名词为阳性（le rire）" },
+    { "id": "F-13", "by": "fable", "text": "无后缀高频名词逐词记" },
+    { "id": "F-14", "by": "fable", "text": "阴性过去分词作名词（l'arrivée）" },
+    { "id": "F-15", "by": "fable", "text": "变词干名词（naissance、mort）" },
+    { "id": "F-16", "by": "fable", "text": "不硬套后缀（*partement）" },
+    { "id": "F-17", "by": "fable", "text": "la hausse 作 augmentation 的报刊同义词" },
+    { "id": "F-18", "by": "fable", "text": "-té / -ité 及词干变化（-able → -abilité）" },
+    { "id": "F-19", "by": "fable", "text": "-esse" },
+    { "id": "F-20", "by": "fable", "text": "-ance / -ence 随形容词拼写" },
+    { "id": "F-21", "by": "fable", "text": "-eur 表性质与度量（*doucesse）" },
+    { "id": "F-22", "by": "fable", "text": "-itude、-ie、-ise" },
+    { "id": "F-23", "by": "fable", "text": "-isme 阳性" },
+    { "id": "F-24", "by": "fable", "text": "同形名词：le calme、le courage" },
+    { "id": "F-25", "by": "fable", "text": "单留主语或宾语时 de 与定冠词的缩合、分写和省音" },
+    { "id": "F-26", "by": "fable", "text": "主宾同现：宾语 de、施事 par" },
+    { "id": "F-27", "by": "fable", "text": "代词主语改主有词（son arrivée）" },
+    { "id": "F-28", "by": "fable", "text": "副词改形容词并配合" },
+    { "id": "F-29", "by": "fable", "text": "介词补语保留介词（participation à）" },
+    { "id": "F-30", "by": "fable", "text": "de 引主语或宾语的歧义" },
+    { "id": "F-31", "by": "fable", "text": "元音开头阴性词用 l' / son，仍按阴性配合" },
+    { "id": "F-32", "by": "fable", "text": "谓语随中心词，不随 de 补语" },
+    { "id": "F-33", "by": "fable", "text": "-tion 误用阳性冠词" },
+    { "id": "F-34", "by": "fable", "text": "同源异义：changement / change 等" },
+    { "id": "F-35", "by": "fable", "text": "lever / levée、paie / paiement" },
+    { "id": "F-36", "by": "fable", "text": "否定与缺失：manque、absence、refus、non-" },
+    { "id": "F-37", "by": "fable", "text": "原因从句 → en raison de、à cause de 等" },
+    { "id": "F-38", "by": "fable", "text": "*parce que + 名词" },
+    { "id": "F-39", "by": "fable", "text": "让步、时间、条件从句 → malgré、lors de 等" },
+    { "id": "F-40", "by": "fable", "text": "que 从句 → 名词短语（regretter son départ）" },
+    { "id": "F-41", "by": "fable", "text": "间接问句 → 名词短语（la raison de son départ）" },
+    { "id": "F-42", "by": "fable", "text": "标题体冒号结构、省冠词、还原成句" },
+    { "id": "F-43", "by": "fable", "text": "程度副词 → 前置形容词；时间信息用 prochain / récent" },
+    { "id": "F-44", "by": "fable", "text": "词尾阴阳性边界" },
+    { "id": "F-45", "by": "fable", "text": "高阶同源词" },
+    { "id": "F-46", "by": "fable", "text": "轻动词搭配" },
+    { "id": "F-47", "by": "fable", "text": "连续多个 de 宜拆句" },
+    { "id": "A-01", "by": "astra", "text": "先判断中心名词指事件、结果还是施事" },
+    { "id": "A-02", "by": "astra", "text": "施事和受事并存时消除两个 de 的歧义" },
+    { "id": "A-03", "by": "astra", "text": "主有词可指施事或受事，需靠上下文辨别" },
+    { "id": "A-04", "by": "astra", "text": "派生名词自身支配的介词需逐词核对" },
+    { "id": "A-05", "by": "astra", "text": "名词化保留否定、时间与可能性信息" },
+    { "id": "A-06", "by": "astra", "text": "原因疑问的名词化与是否疑问的边界" },
+    { "id": "A-07", "by": "astra", "text": "标题省冠词的用法限于相应语体" },
+    { "id": "A-08", "by": "astra", "text": "搭配轻动词时保留限定词及名词补语" },
+    { "id": "O-01", "by": "opus", "text": "名词化后介词可能改变：s'intéresser à → intérêt pour" },
+    { "id": "O-02", "by": "opus", "text": "区分动作名词与施事名词：organisation / organisateur" },
+    { "id": "O-03", "by": "opus", "text": "无合适名词时用 le fait que（虚拟或直陈）" },
+    { "id": "O-04", "by": "opus", "text": "过程义与结果义：la construction（建造 / 建筑物）" }
+  ],
+  "items": [
+    {
+      "id": "tion-feminine",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "动词加后缀 -tion / -sion / -ation 派生的名词为阴性（la construction、la décision、la rénovation）。",
+      "cue": "为阴性",
+      "examples": [
+        "On a construit un pont. → {a:La} construction {p:d'}un pont."
+      ],
+      "drills": [
+        { "s": "On a construit un nouveau pont. → La construction d'un nouveau pont." },
+        { "s": "Le conseil a décidé de maintenir la gratuité des musées. → La décision du conseil a été saluée." },
+        { "s": "La ville rénove l'ancien théâtre. → La rénovation de l'ancien théâtre s'achèvera en juin." },
+        { "s": "Les habitants protestent contre la construction d'une autoroute." },
+        { "s": "Nous attendons la décision du jury." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词派生名词后缀 -tion / -sion 的阴性规律", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "stem-change-uction",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "动词派生 -tion / -sion 时词干常发生规则微调（如 -uire → -uction、-cevoir → -ception、supprimer → suppression）。",
+      "cue": "词干常微调",
+      "examples": [
+        "On a réduit les délais. → {a:La} réduction {p:des} délais."
+      ],
+      "drills": [
+        { "s": "Le gouvernement a annoncé la réduction des impôts." },
+        { "s": "On a supprimé la ligne de bus de nuit.", "answer": "La suppression de la ligne de bus de nuit." },
+        { "s": "La disparition du témoin reste inexpliquée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "派生名词词干变化 -uire → -uction 等", "status": "unchecked" }
+      ],
+      "from": ["F-02"]
+    },
+    {
+      "id": "quer-cation-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "-quer 结尾动词派生 -cation 时须将 qu 改写为 c（expliquer → explication），不能写成 *expliquation。",
+      "cue": "动词派生 -cation 时 qu 改为 c",
+      "wrong": ["L'expliquation du professeur était claire."],
+      "examples": [
+        "Le professeur a expliqué la méthode. → L'expli{a:cation} {p:du} professeur."
+      ],
+      "drills": [
+        { "s": "L'expliquation du guide sur l'histoire du château était passionnante." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "-quer 动词派生 -cation 的拼写规则", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "ment-masc-ger",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "动词加后缀 -ment 派生的名词为阳性，且 -ger 结尾动词保留字母 e（déménager → le déménagement）。",
+      "cue": "动词保留字母 e",
+      "examples": [
+        "L'entreprise a déménagé en banlieue. → {a:Le} déménagement {p:de} l'entreprise."
+      ],
+      "drills": [
+        { "s": "Le gouvernement a changé. → Le changement de gouvernement." },
+        { "s": "L'entreprise a déménagé en banlieue. → Le déménagement de l'entreprise a pris trois semaines." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ment 派生阳性名词与 -ger 保 e", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "ir-issement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "部分 -ir 动词通过加 -issement 构成阳性名词（ralentir → le ralentissement），但须逐词核对，不能当成通用算法（如 finir → la fin / la finition、partir → le départ）。",
+      "cue": "部分 -ir 动词加 -issement",
+      "examples": [
+        "Le trafic a ralenti. → {a:Le} ralent{a:issement} {p:du} trafic."
+      ],
+      "drills": [
+        { "s": "Le centre-ville connaît un net ralentissement des ventes depuis janvier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "部分 -ir 动词的 -issement 派生与例外", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "yer-iement-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "-yer 动词派生 -ment 常见 -iement（payer → le paiement，并存写法 payement 也对），不能照英语拼写成 *payment。",
+      "cue": "照英语拼写写成了 payment",
+      "wrong": ["Le payment se fait en ligne."],
+      "examples": [
+        "On paie en ligne. → {a:Le} pa{a:iement} en ligne."
+      ],
+      "drills": [
+        { "s": "Le payment par carte bancaire est accepté dans tous les bus." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "paiement / payement 的拼写规范", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "age-masc",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "动词加后缀 -age 派生的动作名词为阳性（nettoyer → le nettoyage、chauffer → le chauffage）。",
+      "cue": "派生的动词名词",
+      "examples": [
+        "Les bénévoles ont nettoyé la plage. → {a:Le} nettoyage {p:de} la plage."
+      ],
+      "drills": [
+        { "s": "Les bénévoles ont nettoyé la plage après la tempête. → L'opération de nettoyage de la plage a mobilisé deux cents personnes." },
+        { "s": "Notre chauffage est tombé en panne en plein mois de janvier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-age 动词派生阳性名词", "status": "unchecked" }
+      ],
+      "from": ["F-07"]
+    },
+    {
+      "id": "ure-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "动词加后缀 -ure 派生的名词多为阴性（ouvrir → l'ouverture、fermer → la fermeture）。",
+      "cue": "多为阴性",
+      "examples": [
+        "Le magasin ferme à 19 heures. → {a:La} fermeture {p:du} magasin à 19 heures."
+      ],
+      "drills": [
+        { "s": "Le musée ouvre à 9 heures. → L'ouverture du musée est à 9 heures." },
+        { "s": "Le magasin ferme à 19 heures. → La fermeture du magasin est à 19 heures." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "-ure 动词派生名词阴阳性", "status": "unchecked" }
+      ],
+      "from": ["F-08"]
+    },
+    {
+      "id": "ade-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes",
+      "claim": "后缀 -ade 常构成表示动作或短暂过程的阴性名词（se promener → la promenade、glisser → la glissade）。",
+      "cue": "表动作或短暂过程，为阴性",
+      "examples": [
+        "Nous nous sommes promenés au bord du lac. → {a:La} promen{a:ade} au bord du lac."
+      ],
+      "drills": [
+        { "s": "Nous nous sommes promenés le long du canal. → Cette promenade le long du canal nous a fait le plus grand bien." },
+        { "s": "Sa glissade sur le trottoir gelé lui a valu une entorse à la cheville." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴性动作名词后缀 -ade", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "ance-ence-verbal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes-more",
+      "claim": "部分动词通过后缀 -ance / -ence 派生阴性名词（croître → la croissance、préférer → la préférence、exister → l'existence）。",
+      "cue": "为阴性（croître → la croissance",
+      "examples": [
+        "L'économie croît vite. → {a:La} croiss{a:ance} rapide {p:de} l'économie."
+      ],
+      "drills": [
+        { "s": "Le marché des énergies renouvelables croît fortement. → La forte croissance de ce marché." },
+        { "s": "Les voyageurs ont été interrogés : leur préférence pour les trajets directs est évidente." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词派生 -ance / -ence 后缀", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "aison-at",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes-more",
+      "claim": "后缀 -aison 构成阴性名词（livrer → la livraison、comparer → la comparaison），后缀 -at 构成阳性名词（assassiner → l'assassinat、résulter → le résultat）。",
+      "cue": "为阴性（comparer → la comparaison",
+      "examples": [
+        "Le colis est livré demain. → {a:La} livr{a:aison} {p:du} colis a lieu demain.",
+        "Le ministre a été assassiné. → {a:Cet} assassin{a:at} a bouleversé le pays."
+      ],
+      "drills": [
+        { "s": "Le magasin livre les commandes sous quarante-huit heures. → La livraison des commandes sous quarante-huit heures." },
+        { "s": "Depuis qu'elle révise en groupe, ses résultats sont excellents." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词派生后缀 -aison 与 -at", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "infinitive-as-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-suffixes-more",
+      "claim": "一批高频动词不定式可直接转作阳性名词（le rire、le sourire、le savoir、le pouvoir、le dîner）。",
+      "cue": "直接转作阳性名词",
+      "examples": [
+        "Les enfants rient dans la cour. → {a:Le} rire {p:des} enfants résonne dans la cour."
+      ],
+      "drills": [
+        { "s": "Dans cette école, on transmet le savoir par des ateliers pratiques." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词不定式名词化（均为阳性）", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "zero-suffix",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-irregular",
+      "claim": "无后缀或特殊形式的高频动词名词须逐词记忆（la baisse、le départ、le choix、l'achat、la vente、la perte、la réussite、la réponse、la promesse）。",
+      "cue": "无后缀或特殊形式有",
+      "examples": [
+        "Les prix ont baissé. → {a:La} baisse {p:des} prix.",
+        "Le train part à 8 heures. → {a:Le} départ {p:du} train à 8 heures."
+      ],
+      "drills": [
+        { "s": "Les prix ont baissé. → La baisse des prix." },
+        { "s": "Il a choisi ce métier. → Le choix de ce métier." },
+        { "s": "Il est parti hier. → Son départ a eu lieu hier." },
+        { "s": "Le ministère n'a pas encore répondu à notre courrier. → Nous attendons toujours la réponse du ministère." },
+        { "s": "Le musée a acheté un tableau de Monet.", "answer": "L'achat d'un tableau de Monet par le musée." },
+        { "s": "Le départ du train est prévu à 8 heures." },
+        { "s": "Le choix du lieu sera annoncé demain." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无后缀与不规则动词派生名词", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "fem-pp-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-irregular",
+      "claim": "一批高频动词用阴性过去分词形式作名词（l'arrivée、l'entrée、la sortie、la prise、la découverte、la crainte、la plainte）。",
+      "cue": "阴性过去分词直接作名词有",
+      "examples": [
+        "On a découvert un vaccin. → {a:La} découverte {p:d'}un vaccin."
+      ],
+      "drills": [
+        { "s": "Il est arrivé en retard. → Son arrivée tardive a surpris tout le monde." },
+        { "s": "Il est entré dans la salle. → Son entrée dans la salle a été remarquée." },
+        { "s": "Les archéologues ont découvert une villa romaine. → La découverte d'une villa romaine attire les chercheurs." },
+        { "s": "La directrice a pris la parole devant l'assemblée. → Sa prise de parole devant l'assemblée a été très applaudie." },
+        { "s": "La sortie de son nouveau roman est programmée pour la rentrée littéraire." },
+        { "s": "L'arrivée des secours a été très rapide." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "阴性过去分词名词化", "status": "unchecked" }
+      ],
+      "from": ["F-14"]
+    },
+    {
+      "id": "stem-change-nouns",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-irregular",
+      "claim": "变词干高频动词名词须逐词记住对应形式（naître → la naissance、mourir → la mort、revenir → le retour）。",
+      "cue": "变词干名词有",
+      "examples": [
+        "L'auteur est né à Lyon. → {a:La} naissance {p:de} l'auteur à Lyon."
+      ],
+      "drills": [
+        { "s": "Elle est revenue hier. → Son retour a eu lieu hier." },
+        { "s": "La naissance de ce mouvement citoyen remonte au début des années 2000." },
+        { "s": "L'écrivain est mort à l'âge de quatre-vingt-dix ans. → La mort de l'écrivain a ému tout le monde littéraire." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "不规则变词干派生名词", "status": "unchecked" }
+      ],
+      "from": ["F-15"]
+    },
+    {
+      "id": "no-forced-suffix",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-verb-irregular",
+      "claim": "不能对不规则高频动词硬套 -ment 或 -tion 造词（如 *partement，应写作 le départ）。",
+      "cue": "不能硬套 -ment 或 -tion",
+      "wrong": ["Le partement précipité du directeur a surpris l'équipe."],
+      "examples": [
+        "Le train part à 8 heures. → {a:Le} départ {p:du} train à 8 heures."
+      ],
+      "drills": [
+        { "s": "Le partement précipité du directeur technique a surpris toute l'équipe." },
+        { "s": "Le directeur est parti brusquement.", "answer": "Le départ brusque du directeur." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "避免对不规则动词生造后缀名词", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "hausse-baisse-press",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-verb-irregular",
+      "claim": "报刊标题中常以无后缀同义词 la hausse 替代 l'augmentation（与 la baisse 相对）。",
+      "cue": "报刊标题常改用同义的无后缀名词",
+      "examples": [
+        "Les loyers augmentent. → {a:La} hausse {p:des} loyers."
+      ],
+      "drills": [
+        { "s": "Les tarifs de l'électricité ont augmenté.", "answer": "La hausse des tarifs de l'électricité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报刊常用名词 la hausse / la baisse", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "te-ite",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "形容词加后缀 -té / -ité 构成阴性名词，词干可按规则微调（如 -able → -abilité：fiable → la fiabilité）。",
+      "cue": "词干可微调，如 -able → -abilité",
+      "examples": [
+        "Ce service est fiable. → {a:La} fiabil{a:ité} {p:de} ce service."
+      ],
+      "drills": [
+        { "s": "La ville est belle. → La beauté de la ville." },
+        { "s": "Ce film est original, et cela a séduit le jury.", "answer": "L'originalité de ce film a séduit le jury." },
+        { "s": "Cette explication est simple, ce qui facilite la compréhension.", "answer": "La simplicité de cette explication facilite la compréhension." },
+        { "s": "La beauté de ce paysage est saisissante." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词派生 -té / -ité 名词", "status": "unchecked" }
+      ],
+      "from": ["F-18"]
+    },
+    {
+      "id": "esse",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "部分形容词加后缀 -esse 构成阴性抽象名词（riche → la richesse、triste → la tristesse、faible → la faiblesse）。",
+      "cue": "形容词变名词的常见后缀多数构成阴性抽象名词",
+      "examples": [
+        "Cette région est riche. → {a:La} rich{a:esse} {p:de} cette région."
+      ],
+      "drills": [
+        { "s": "Elle est triste. → Sa tristesse se voit." },
+        { "s": "La richesse d'un pays ne se mesure pas qu'au PIB." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词派生 -esse 后缀", "status": "unchecked" }
+      ],
+      "from": ["F-19"]
+    },
+    {
+      "id": "ance-ence-adj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "-ant / -ent 结尾的形容词分别对应阴性名词后缀 -ance / -ence（important → l'importance、patient → la patience）。",
+      "cue": "随原形容词 -ant / -ent 拼写",
+      "examples": [
+        "Elle est très patiente. → {a:Sa} patience est remarquable."
+      ],
+      "drills": [
+        { "s": "Elle est très patiente. → Sa patience est remarquable." },
+        { "s": "Ce dossier est très important. → Tout le monde reconnaît l'importance de ce dossier." },
+        { "s": "Notre tolérance envers ces comportements est très limitée." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "-ant/-ent 形容词与 -ance/-ence 名词拼写对应", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "eur-quality-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "表示性质与度量的抽象名词常由形容词加 -eur 构成（lent → la lenteur、doux → la douceur），不能硬套 -esse（*doucesse）。",
+      "cue": "表性质与度量",
+      "wrong": ["Les voyageurs apprécient la doucesse du climat en automne."],
+      "examples": [
+        "Les démarches sont très lentes. → {a:La} lenteur {p:des} démarches."
+      ],
+      "drills": [
+        { "s": "Les voyageurs apprécient la doucesse du climat méditerranéen en automne." },
+        { "s": "Les démarches administratives sont très lentes. → La lenteur des démarches administratives décourage les usagers." },
+        { "s": "La lenteur des démarches administratives exaspère les usagers." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "性质与度量阴性名词后缀 -eur", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "itude-ie-ise",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "掌握形容词派生阴性名词后缀 -itude、-ie、-ise（seul → la solitude、certain → la certitude、jaloux → la jalousie、franc → la franchise）。",
+      "cue": "-itude / -ie / -ise（阴性）",
+      "examples": [
+        "Son propos est franc. → {a:Sa} franch{a:ise} rassure l'équipe."
+      ],
+      "drills": [
+        { "s": "Beaucoup de personnes âgées vivent seules. → La solitude des personnes âgées préoccupe les associations." },
+        { "s": "Il est jaloux du succès de son frère. → Sa jalousie envers son frère finit par peser sur la famille." },
+        { "s": "Les chercheurs sont certains de leurs résultats. → Leur certitude repose sur trois ans d'observations." },
+        { "s": "Votre franchise est appréciée de tous vos collègues." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词派生 -itude / -ie / -ise 后缀", "status": "unchecked" }
+      ],
+      "from": ["F-22"]
+    },
+    {
+      "id": "isme-masc",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "表示主义、思潮或倾向的后缀 -isme 构成的派生名词均为阳性（l'optimisme、le réalisme）。",
+      "cue": "表示主义、思潮或倾向的",
+      "examples": [
+        "La nouvelle direction reste optimiste. → L'optimisme {p:de} la nouvelle direction."
+      ],
+      "drills": [
+        { "s": "Son discours est réaliste. → Le réalisme de son discours a convaincu le jury." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "阳性派生后缀 -isme", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "same-form-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-adj-suffixes",
+      "claim": "部分形容词可直接转作同形阳性抽象名词（le calme、le sérieux、le froid）。",
+      "cue": "形容词直接转用的同形名词",
+      "examples": [
+        "Ce quartier est calme. → {a:Le} calme {p:de} ce quartier attire les familles."
+      ],
+      "drills": [
+        { "s": "Les habitants apprécient le calme de cette petite rue piétonne." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词直接名词化", "status": "unchecked" }
+      ],
+      "from": ["F-24"]
+    },
+    {
+      "id": "de-subject-or-object",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-sentence-restructure",
+      "claim": "整句名词化后只保留原主语或原直接宾语之一时，通常用介词 de 引出。de + le 缩合为 du，de + les 缩合为 des。de la 分写，de l' 中的定冠词省音为 l'，这两种形式都不缩合。",
+      "cue": "只保留原主语或原直接宾语之一时",
+      "examples": [
+        "Le chômage augmente rapidement. → L'augmentation {a:rapide} {p:du} chômage.",
+        "Le musée, la gare et l'école ferment. → La fermeture {p:du} musée, {p:de la} gare et {p:de l'}école."
+      ],
+      "drills": [
+        { "s": "Le trafic ferroviaire a repris ce matin. → La reprise du trafic ferroviaire a soulagé les voyageurs." },
+        { "s": "Le musée ouvrira en juin.", "answer": "L'ouverture du musée aura lieu en juin." },
+        { "s": "La gare et l'école ferment. → La fermeture de la gare et de l'école inquiète les habitants." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词化补语 de 后的定冠词形式（缩合、分写与省音）", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "object-de-agent-par",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-sentence-restructure",
+      "claim": "原主语与直接宾语同时保留时，宾语用 de 引出、施事者改用 par 引出，消除两个 de 的歧义。",
+      "cue": "宾语用 de 引出，施事者改用 par 引出",
+      "examples": [
+        "Le tribunal a définitivement annulé le contrat. → L'annulation {a:définitive} {p:du} contrat {p:par} le tribunal.",
+        "Une équipe lyonnaise a découvert ce vaccin. → {a:La} découverte {p:de} ce vaccin {p:par} une équipe lyonnaise."
+      ],
+      "drills": [
+        { "s": "La découverte de ce vaccin par une équipe lyonnaise a fait la une des journaux." },
+        { "s": "Le tribunal a définitivement annulé le contrat.", "answer": "L'annulation définitive du contrat par le tribunal." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词短语中受事 de 与施事 par 的分工", "status": "unchecked" }
+      ],
+      "from": ["F-26", "A-02"],
+      "cross": {
+        "topic": "nominal-agent-par",
+        "owner": { "point": "nominalisation", "rule": "nom-sentence-restructure" },
+        "peers": [{ "point": "passif", "rule": "passif-agent-par" }]
+      }
+    },
+    {
+      "id": "pronoun-to-possessive",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-sentence-restructure",
+      "claim": "原主语是人称代词时，名词化改用主有词（son arrivée、sa réponse），不能写成 *de lui / *d'elle；son / sa / ses 随后面的名词变化。",
+      "cue": "原主语是人称代词时，不能写成 de lui",
+      "wrong": ["L'arrivée de lui a surpris tout le monde."],
+      "examples": [
+        "Elle est arrivée en avance. → {a:Son} arrivée en avance a rassuré le groupe."
+      ],
+      "drills": [
+        { "s": "Il a répondu sans délai. → Sa réponse a débloqué la situation." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代词主语名词化为主有词", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "adverb-to-adjective",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-sentence-restructure",
+      "claim": "修饰原动词的副词在名词化后须改为形容词并与中心名词配合性数（augmenter rapidement → l'augmentation rapide）。",
+      "cue": "修饰动词的副词须改成形容词并与中心名词配合性数",
+      "wrong": ["L'augmentation rapidement des prix inquiète les ménages."],
+      "examples": [
+        "Le chômage augmente rapidement. → L'augmentation {a:rapide} {p:du} chômage."
+      ],
+      "drills": [
+        { "s": "Le chômage augmente rapidement. → L'augmentation rapide du chômage." },
+        { "s": "Les températures ont chuté brutalement cette nuit. → La chute brutale des températures surprend les agriculteurs." },
+        { "s": "Les syndicats dénoncent la baisse progressivement du pouvoir d'achat." },
+        { "s": "La population vieillit rapidement.", "answer": "Le vieillissement rapide de la population." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词化中副词转形容词与性数配合", "status": "unchecked" }
+      ],
+      "from": ["F-28"]
+    },
+    {
+      "id": "prep-kept",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-sentence-restructure",
+      "claim": "原动词带介词补语时，多数派生名词保留原介词（participer à → la participation à）。",
+      "cue": "多数名词保留原介词",
+      "examples": [
+        "Les élèves participent au débat. → {a:La} participation {p:des} élèves {p:au} débat."
+      ],
+      "drills": [
+        { "s": "Les citoyens participent activement à la consultation. → La participation active des citoyens à la consultation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "派生名词保留动词介词补语", "status": "unchecked" }
+      ],
+      "from": ["F-29"]
+    },
+    {
+      "id": "prep-changes",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "nom-sentence-restructure",
+      "claim": "部分派生名词会改变原动词支配的介词（如 s'intéresser à → l'intérêt pour），须逐词核对。",
+      "cue": "部分派生名词会改变介词，须逐词核对",
+      "examples": [
+        "Le public s'intéresse à cette exposition. → L'intérêt {p:du} public {p:pour} cette exposition."
+      ],
+      "drills": [
+        { "s": "Les jeunes s'intéressent vivement à l'écologie. → Le vif intérêt des jeunes pour l'écologie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "派生名词与原动词介词不一致的常见例外", "status": "unchecked" }
+      ],
+      "from": ["O-01", "A-04"]
+    },
+    {
+      "id": "de-possessive-ambiguity",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "nom-sentence-restructure",
+      "claim": "单个 de 补语或主有词（如 la critique de ce réalisateur、sa critique）既可指施事也可指受事，需靠上下文辨别，读到能认。",
+      "cue": "既可指施事也可指受事，需结合上下文辨别",
+      "examples": [
+        "{a:La} critique {p:de} ce réalisateur divise la presse.",
+        "Les formateurs évaluent Léa pendant une heure. → {a:Son} évaluation {p:par} les formateurs dure une heure."
+      ],
+      "drills": [
+        { "s": "Ce réalisateur signe une tribune contre une actrice. Dans « la critique de ce réalisateur », le réalisateur est l'auteur de la critique." },
+        { "s": "Une actrice signe une tribune contre ce réalisateur. Dans « la critique de ce réalisateur », le réalisateur est la personne critiquée." },
+        { "s": "Camille note les stagiaires. Son évaluation est contestée. Ici, Camille est la personne qui évalue." },
+        { "s": "Les formateurs notent Camille. Son évaluation est contestée. Ici, Camille est la personne évaluée." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词补语 de 与主有词的主观/客观歧义", "status": "unchecked" }
+      ],
+      "from": ["F-30", "A-03"]
+    },
+    {
+      "id": "many-de-split",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "nom-sentence-restructure",
+      "claim": "连续堆叠多个 de 的名词短语较沉重，更稳妥的做法是拆句或保留动词结构（写成名词短语语法上也可）。",
+      "cue": "更稳妥的做法是拆句或保留动词结构",
+      "examples": [
+        "La décision {p:de} réduction {p:du} budget de la ville inquiète les habitants. → La décision de {v:réduire} le budget municipal inquiète les habitants."
+      ],
+      "drills": [
+        { "s": "La proposition de suppression de la taxe de séjour divise les élus.", "answer": "La proposition de supprimer la taxe de séjour divise les élus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "避免连续叠加多个 de 的语体建议", "status": "unchecked" }
+      ],
+      "from": ["F-47"]
+    },
+    {
+      "id": "l-son-feminine",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-gender-agreement",
+      "claim": "元音或哑音 h 开头的阴性单数名词前用 l' / son（不用 sa），但形容词和过去分词仍按阴性配合（son arrivée tardive、l'ouverture est prévue）。",
+      "cue": "元音或哑音 h 开头的阴性单数名词",
+      "wrong": ["Sa arrivée a été retardée."],
+      "examples": [
+        "L'ouverture des nouveaux locaux est prév{a:ue} pour septembre.",
+        "{a:Son} arrivée tardiv{a:e} a surpris ses collègues."
+      ],
+      "drills": [
+        { "s": "Sa arrivée à la conférence a été retardée par la grève." },
+        { "s": "L'ouverture des nouveaux locaux est prévue pour le mois de septembre." },
+        { "s": "L'authenticité des produits régionaux est reconnue bien au-delà de nos frontières." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "元音开头阴性名词前用 son 与阴性配合", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "predicate-with-head",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-gender-agreement",
+      "claim": "名词短语作主语时，谓语与过去分词随中心词配合，不受紧跟的 de 补语阴阳性干扰。",
+      "cue": "谓语与过去分词跟着中心词走",
+      "wrong": ["Le financement de cette crèche a été assurée par le département."],
+      "examples": [
+        "{a:Le} financement de cette crèche a été assur{a:é} par le département."
+      ],
+      "drills": [
+        { "s": "Le financement de cette nouvelle crèche a été assurée par le département." },
+        { "s": "L'aménagement de cette place a été achevé avant les fêtes." },
+        { "s": "L'optimisme de la nouvelle direction semble partagé par l'ensemble du personnel." },
+        { "s": "L'éclairage des rues secondaires reste insuffisant dans cette commune." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带 de 补语名词短语的中心词配合", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "tion-masc-article-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-gender-agreement",
+      "claim": "-tion / -sion 派生名词为阴性，不能配阳性冠词（如 *Le construction、*un augmentation）。",
+      "cue": "派生的名词为阴性，不能配阳性冠词",
+      "wrong": ["Le construction du stade a pris trois ans."],
+      "examples": [
+        "{a:La} construction {p:du} stade a pris trois ans."
+      ],
+      "drills": [
+        { "s": "Il y a eu un augmentation rapide du nombre de candidatures cette année." },
+        { "s": "Le augmentation des prix inquiète les consommateurs." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "-tion 阴性名词冠词误配", "status": "unchecked" }
+      ],
+      "from": ["F-33"]
+    },
+    {
+      "id": "same-verb-diff-nouns",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-same-verb-diff-sense",
+      "claim": "同一动词派生的不同名词词义各异，须按语境辨析（changement / change、essai / essayage、arrêt / arrestation、arrivée / arrivage、exposé / exposition、montée / montage）。",
+      "cue": "许多动词会派生出词义不同的名词",
+      "wrong": ["Après plusieurs essayages, les chercheurs ont trouvé la solution."],
+      "examples": [
+        "À la gare, le bureau de {a:change} reste ouvert jusqu'à 21 heures.",
+        "La police a confirmé l'{a:arrestation} de deux suspects.",
+        "Les cabines d'{a:essayage} se trouvent au fond de la boutique."
+      ],
+      "drills": [
+        { "s": "Avant de partir au Japon, vérifie le taux de change entre l'euro et le yen." },
+        { "s": "La police a confirmé l'arrestation de deux suspects à la suite du cambriolage." },
+        { "s": "Cette boutique reçoit chaque vendredi un arrivage de vêtements de seconde main." },
+        { "s": "Pour son examen oral, l'étudiante doit faire un exposé de dix minutes sur la transition écologique." },
+        { "s": "Le change d'horaire de la ligne B entrera en vigueur lundi matin." },
+        { "s": "En cas d'incident, il faut appuyer immédiatement sur le bouton d'arrestation." },
+        { "s": "Ce nouveau vaccin fait l'objet d'un essai clinique dans trois hôpitaux universitaires." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同源异义派生名词辨析", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "lever-levee-paie",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-same-verb-diff-sense",
+      "claim": "区分 le lever（升起、起床）与 la levée（取消、解除）、la paie（工资、薪水）与 le paiement（付款、支付）。",
+      "cue": "取消、解除、取信",
+      "examples": [
+        "On annonce {a:la} levée {p:des} sanctions dès le mois prochain."
+      ],
+      "drills": [
+        { "s": "Chaque fin de mois, les salariés consultent leur fiche de paie." },
+        { "s": "Les commerçants du centre-ville réclament la levée de l'interdiction de stationner." },
+        { "s": "Les randonneurs sont partis avant le lever du soleil pour atteindre le sommet à temps." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "lever / levée 与 paie / paiement 辨析", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "action-vs-agent",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "nom-same-verb-diff-sense",
+      "claim": "区分动作/事件名词与施事名词（l'organisation 组织工作 / l'organisateur 组织者、la direction 领导 / le directeur 主管）。",
+      "cue": "分清动作名词与施事名词",
+      "examples": [
+        "L'{a:organisation} {p:du} festival repose sur une dizaine d'organisateurs."
+      ],
+      "drills": [
+        { "s": "L'organisation de ce colloque international a nécessité six mois de préparation." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动作名词与施事名词的构词区分", "status": "unchecked" }
+      ],
+      "from": ["O-02", "A-01"]
+    },
+    {
+      "id": "process-vs-result",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "nom-same-verb-diff-sense",
+      "claim": "识别许多派生名词兼有过程义与结果义（la construction 建造/建筑物、la traduction 翻译行为/译文），靠上下文辨别，读到能认。",
+      "cue": "兼有过程义与结果义",
+      "examples": [
+        "{a:La} construction {p:de} ce musée date de 1920, et cette construction résiste au temps."
+      ],
+      "drills": [
+        { "s": "Cette traduction est épuisée en librairie : le mot « traduction » désigne ici le livre traduit." },
+        { "s": "La traduction de ce roman a duré deux ans : le mot « traduction » désigne ici l'acte de traduire." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "事件名词的过程义与结果义多义性", "status": "unchecked" }
+      ],
+      "from": ["O-04", "A-01"]
+    },
+    {
+      "id": "cause-clause-to-prep",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-negation-connectors",
+      "claim": "原因状语从句压缩为名词短语时，用介词短语 en raison de（中性书面）、à cause de（负面）或 grâce à（积极）引出。",
+      "cue": "改用 en raison de",
+      "examples": [
+        "La circulation est perturbée {p:en raison de} la manifestation {p:des} cheminots.",
+        "Le match est annulé {p:à cause de} la pluie."
+      ],
+      "drills": [
+        { "s": "La circulation est perturbée parce que les cheminots manifestent.", "answer": "La circulation est perturbée en raison de la manifestation des cheminots." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "原因从句与介词短语 + 名词的对应", "status": "unchecked" }
+      ],
+      "from": ["F-37"],
+      "cross": {
+        "topic": "cause-prep-noun",
+        "owner": { "point": "cause-consequence", "rule": "cc-cause-prep" },
+        "peers": [{ "point": "nominalisation", "rule": "nom-negation-connectors" }]
+      }
+    },
+    {
+      "id": "parce-que-noun-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "nom-negation-connectors",
+      "claim": "parce que 是从属连词，后面不能直接接名词短语（*parce que la pluie），须改用 à cause de / en raison de。",
+      "cue": "parce que 是连词，后面不能直接接名词短语",
+      "wrong": ["Le match est annulé parce que la pluie."],
+      "examples": [
+        "Le match est annulé {p:à cause de} la pluie."
+      ],
+      "drills": [
+        { "s": "Le concert en plein air a été reporté parce que l'orage." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "parce que 后不可直跟名词的常见错用", "status": "unchecked" }
+      ],
+      "from": ["F-38"]
+    },
+    {
+      "id": "other-clauses-to-prep",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-negation-connectors",
+      "claim": "让步从句（bien que）压缩成名词短语用 malgré，条件从句（si）用 en cas de；时间从句按连词逐一对应并保留原句的时间关系：quand / lorsque → lors de（或 à + 名词），pendant que → pendant / durant，avant que → avant，après que → après，dès que → dès。换错介词（如把 pendant que 改成 avant）会改变时间关系。",
+      "cue": "改写后须保留原句的时间关系",
+      "examples": [
+        "{p:Malgré} la hausse {p:des} coûts, le projet continue {p:lors de} cette seconde phase.",
+        "Pendant que le pont était fermé, les bus passaient par le quai. → {p:Pendant} la fermeture {p:du} pont, les bus passaient par le quai.",
+        "Avant que le magasin ouvre, les clients attendaient déjà. → {p:Avant} l'ouverture {p:du} magasin, les clients attendaient déjà."
+      ],
+      "drills": [
+        { "s": "En cas de retard important, la compagnie propose un remboursement intégral." },
+        { "s": "Pendant que la route était fermée, les camions passaient par le village. → Pendant la fermeture de la route, les camions passaient par le village." },
+        { "s": "Avant que le directeur arrive, l'équipe a préparé la salle. → Avant l'arrivée du directeur, l'équipe a préparé la salle." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "让步/时间/条件从句的名词化介词对应", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "negation-nouns",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-negation-lack",
+      "claim": "否定句与缺失义名词化时，用 le manque de（缺少）、l'absence de（缺席/不存在）或前缀 non-（le non-respect）保留否定信息。",
+      "cue": "选准对应的否定名词来保留原句否定信息",
+      "examples": [
+        "On manque de médecins. → {a:Le} manque {p:de} médecins inquiète la région.",
+        "Il n'a pas respecté le délai. → {a:Le} {k:non-}respect {p:du} délai entraîne une pénalité."
+      ],
+      "drills": [
+        { "s": "Cet employé n'est pas venu à la réunion. → L'absence de cet employé a retardé la décision." },
+        { "s": "Plusieurs entreprises ne respectent pas la norme.", "answer": "Le non-respect de la norme par plusieurs entreprises." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定与缺失义的名词化表达", "status": "unchecked" }
+      ],
+      "from": ["F-36", "A-05"]
+    },
+    {
+      "id": "refus-not-plain-negation",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "nom-negation-lack",
+      "claim": "le refus de 对应动词 refuser，表示明确的主动拒绝，不等同于单纯的「没做」或「没到场」。",
+      "cue": "对应动词 refuser，表示明确的主动拒绝",
+      "examples": [
+        "Le gouvernement a refusé de négocier. → {a:Le} refus {p:du} gouvernement {p:de} négocier."
+      ],
+      "drills": [
+        { "s": "Le syndicat a clairement dit non à cette proposition. → Le refus du syndicat a surpris la direction." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "refus 与一般否定名词的语义界限", "status": "unchecked" }
+      ],
+      "from": ["F-36"]
+    },
+    {
+      "id": "que-clause-to-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-que-clause",
+      "claim": "regretter que、annoncer que、souhaiter que 等动词后的 que 从句可压缩为名词短语作宾语并去掉 que。",
+      "cue": "常可直接压缩成名词短语作宾语",
+      "examples": [
+        "Nous regrettons qu'il parte. → Nous regrettons {a:son} départ.",
+        "La ville annonce que le pont rouvrira. → La ville annonce {a:la} réouverture {p:du} pont."
+      ],
+      "drills": [
+        { "s": "Nous regrettons qu'il soit parti si tôt.", "answer": "Nous regrettons son départ précoce." },
+        { "s": "Les riverains souhaitent que la rue devienne piétonne. → Les riverains souhaitent la piétonnisation de la rue." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "que 补语从句压缩为名词短语", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "le-fait-que",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "nom-que-clause",
+      "claim": "无合适派生名词或需保留动作细节时，可用 le fait que（接虚拟式或直陈式）或 le fait de + 不定式封装整件事，读到能认。",
+      "cue": "无合适名词",
+      "examples": [
+        "{a:Le} fait qu'il {v:soit} absent complique la discussion."
+      ],
+      "drills": [
+        { "s": "Le fait que le rapport soit encore incomplet retarde la publication." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "le fait que 与从句名词化", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "indirect-wh-to-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-indirect-question",
+      "claim": "间接问句 J'ignore pourquoi il est parti 可压缩为 J'ignore la raison de son départ；pourquoi → la raison de，quand → la date de，comment → les modalités de + 名词（或 la manière de + 不定式 / la manière dont + 从句），combien → le nombre / le montant de。",
+      "cue": "带特殊疑问词的间接问句",
+      "examples": [
+        "J'ignore pourquoi il est parti. → J'ignore {a:la} raison {p:de} son départ.",
+        "Savez-vous quand le musée rouvre ? → Connaissez-vous {a:la} date {p:de} réouverture {p:du} musée ?",
+        "Le guide explique comment s'inscrire. → Le guide explique {a:les} modalités {p:d'}inscription."
+      ],
+      "drills": [
+        { "s": "J'ignore pourquoi le directeur a démissionné. → J'ignore la raison de sa démission." },
+        { "s": "Les habitants demandent combien coûte ce chantier. → Les habitants demandent le montant de ce chantier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "特殊疑问间接问句的名词化", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-06"],
+      "cross": {
+        "topic": "indirect-question-nominalisation",
+        "owner": { "point": "nominalisation", "rule": "nom-indirect-question" },
+        "peers": [{ "point": "interrogation", "rule": "int-indirect-q" }]
+      }
+    },
+    {
+      "id": "indirect-si-boundary",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "nom-indirect-question",
+      "claim": "si 引导的间接问句没有通用的对应名词，通常保留从句或用 la question de savoir si，读到能认。",
+      "cue": "没有通用的对应名词",
+      "examples": [
+        "Nous ignorons {k:si} le vol sera maintenu : {a:la} question de savoir {k:s'}il part reste ouverte."
+      ],
+      "drills": [
+        { "s": "Le comité se penche sur la question de savoir si cette aide sera prolongée." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "si 是非间接问句与名词化边界", "status": "unchecked" }
+      ],
+      "from": ["A-06"]
+    },
+    {
+      "id": "headline-colon",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-headline-style",
+      "claim": "法语新闻标题常用「话题名词短语 + 冒号 + 事件名词短语」结构省去动词浓缩消息。",
+      "cue": "话题名词短语 + 冒号 + 事件名词短语",
+      "examples": [
+        "Réforme des retraites : manifestation dans plusieurs grandes villes."
+      ],
+      "drills": [
+        { "s": "Pour la une du journal, on choisit le titre « Transports : modernisation de la ligne Lyon-Grenoble »." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "报刊标题体冒号名词短语结构", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "headline-article-restore",
+      "kind": "register",
+      "strength": "must",
+      "rule": "nom-headline-style",
+      "claim": "标题省冠词限于标题和提纲语体，还原写进完整正文作主语或宾语时必须补回冠词。",
+      "cue": "写进完整正文作主语或宾语时，必须补回冠词",
+      "examples": [
+        "Grève des transports : perturbations en centre-ville. → {a:La} grève {p:des} transports provoque {a:des} perturbations."
+      ],
+      "drills": [
+        { "s": "Dans un article rédigé, on écrit : « Baisse des températures est attendue dès demain. »" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "标题省冠词的语体限制与正文还原", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-07"]
+    },
+    {
+      "id": "degree-adverb-to-adjective",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-headline-style",
+      "claim": "程度或突发副词（fortement、nettement、brusquement）名词化后转为前置形容词（une forte augmentation、un net ralentissement、une brusque démission）。",
+      "cue": "程度或突发副词",
+      "examples": [
+        "Les prix ont fortement augmenté. → {a:La} {a:forte} augmentation {p:des} prix.",
+        "Les exportations ont nettement ralenti. → {a:Le} {a:net} ralentissement {p:des} exportations."
+      ],
+      "drills": [
+        { "s": "Les exportations ont nettement ralenti au printemps. → Le net ralentissement des exportations inquiète les analystes." },
+        { "s": "Les prix ont fortement augmenté.", "answer": "La forte augmentation des prix" },
+        { "s": "Le ministre a démissionné brusquement.", "answer": "La brusque démission du ministre" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词名词化为前置形容词", "status": "unchecked" }
+      ],
+      "from": ["F-43"]
+    },
+    {
+      "id": "time-info-adjective",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-headline-style",
+      "claim": "名词化省去动词时态后，靠 prochain、récent、actuel、futur 等形容词保留原句的时间信息。",
+      "cue": "时间信息靠 prochain、récent",
+      "examples": [
+        "Le musée ouvrira bientôt. → L'ouverture {a:prochaine} {p:du} musée ravit la ville."
+      ],
+      "drills": [
+        { "s": "Le quartier a été rénové récemment. → La récente rénovation du quartier attire de nouveaux commerces." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "用时间形容词保留名词化句的时间义", "status": "unchecked" }
+      ],
+      "from": ["F-43", "A-05"]
+    },
+    {
+      "id": "modality-kept",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "nom-headline-style",
+      "claim": "名词化后靠 éventuel、possible、probable 等形容词保留原句的可能性与情态信息。",
+      "cue": "可能性信息靠 éventuel",
+      "examples": [
+        "La ligne pourrait fermer. → Une fermeture {a:éventuelle} {p:de} la ligne inquiète les usagers."
+      ],
+      "drills": [
+        { "s": "Les tarifs pourraient augmenter cet hiver. → Une hausse éventuelle des tarifs inquiète les associations." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "用 éventuel 等形容词保留情态信息", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "suffix-gender-exceptions",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "nom-suffix-gender-bounds",
+      "claim": "区分派生后缀与偶合词尾，识别常见的非派生阴阳性例外（如阴性 la plage/page/cage/image/rage/nage、la jument；阳性 l'été/le côté/le comité/le pâté、un bastion、un murmure），读到能认。",
+      "cue": "分清「派生后缀」与「偶合词尾」",
+      "examples": [
+        "Le chauffage est en panne, mais {a:la} plage reste agréable en automne.",
+        "Le comité a validé le projet dès le début de l'été {a:dernier}.",
+        "On entend un léger murmure dans la salle avant l'ouverture {p:du} rideau."
+      ],
+      "drills": [
+        { "s": "Le projet a été approuvé par le comité dès le début de l'été." },
+        { "s": "À l'entrée de la salle, on entend un léger murmure dans le public." },
+        { "s": "Malgré sa terminaison en -age, la plage de cette station reste très fréquentée en septembre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "名词词尾阴阳性例外清单", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "fine-paronyms",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "nom-fine-paronyms",
+      "claim": "在报刊与专业语境中辨认五组高阶同源异义词（blanchiment / blanchissage、doublement / doublage / doublure、réglage / règlement、fonte / fondation / fondement、fermeture / fermeté），读到能认。",
+      "cue": "高阶同源词，读到能认",
+      "examples": [
+        "La justice poursuit plusieurs dirigeants pour {a:blanchiment} d'argent.",
+        "Cet acteur assure le {a:doublage} en français de nombreux films d'animation.",
+        "La {a:fonte} progressive des glaciers alpins inquiète les scientifiques."
+      ],
+      "drills": [
+        { "s": "La justice poursuit plusieurs dirigeants pour blanchiment d'argent." },
+        { "s": "Dans cette résidence, le loyer comprend le blanchissage du linge de maison." },
+        { "s": "Les habitants dénoncent le doublement des tarifs de stationnement en cinq ans." },
+        { "s": "Le technicien procède au réglage du chauffage avant l'arrivée du froid." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "高阶同源词义辨析", "status": "unchecked" }
+      ],
+      "from": ["F-45"]
+    },
+    {
+      "id": "support-verb-collocations",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "nom-support-verbs",
+      "claim": "识别书面语常见的「轻动词 + 动作名词」搭配（prendre une décision、faire une demande、effectuer un contrôle、procéder à une vérification、porter plainte），读到能认。",
+      "cue": "轻动词 + 动作名词",
+      "examples": [
+        "Le conseil a {v:pris} une décision rapide après le vote.",
+        "Les inspecteurs ont {v:effectué} un contrôle approfondi."
+      ],
+      "drills": [
+        { "s": "Après plusieurs semaines de réflexion, le jury a pris une décision unanime." },
+        { "s": "La préfecture a procédé à une vérification complète des dossiers." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词结构（verbes supports）与动作名词", "status": "unchecked" }
+      ],
+      "from": ["F-46"]
+    },
+    {
+      "id": "support-verb-keeps-complements",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "nom-support-verbs",
+      "claim": "动作名词与轻动词搭配时，常保留限定词（冠词或指示词）及自身的名词补语（如 faire une demande de subvention），读到能认。",
+      "cue": "保留限定词（冠词或指示词）以及自身的名词补语",
+      "examples": [
+        "L'association a {v:fait} {a:une} demande {p:de} subvention auprès de la région."
+      ],
+      "drills": [
+        { "s": "L'association a déposé une demande de subvention auprès du conseil régional." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词结构中名词限定词与补语的保留", "status": "unchecked" }
+      ],
+      "from": ["A-08"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D-nom-support",
+      "topic": "nom-support-verbs（轻动词搭配）的归属与强度",
+      "positions": {
+        "fable": "询问轻动词搭配是否归属 nominalisation 本点",
+        "astra": "归属本点，放 detail 层，定 recognize",
+        "opus": "保留在本点，放 detail 层"
+      },
+      "ruling": "新增 detail 层规则 nom-support-verbs，收列两条 recognize 考点（固定搭配与限定词/补语保留）",
+      "reason": "轻动词加动作名词是法语书面语名词化的高频延伸用法，放在 detail 层作读到能认处理既补全知识面又不增加核心负担。",
+      "candidates": ["F-46", "A-08"],
+      "items": ["support-verb-collocations", "support-verb-keeps-complements"]
+    },
+    {
+      "id": "D-nom-legacy-cross",
+      "topic": "试点遗留「与 nominalisation 的互链」与其余 6 条遗留去向",
+      "positions": {
+        "fable": "本批在 nom-indirect-question 建本侧条目并与 interrogation 回指",
+        "astra": "同意，并补充 si 是非问句不能直接转名词的边界",
+        "opus": "同意，其余 6 条属于试点两点的遗留留第 6 批补"
+      },
+      "ruling": "本批新增 nom-indirect-question 规则与 indirect-wh-to-noun、indirect-si-boundary 两项，按 topic indirect-question-nominalisation 与 interrogation#int-indirect-q 双向互链；试点两点其余 6 条遗留放第 6 批处理",
+      "reason": "间接问句名词化的主讲点是 nominalisation，本批落地后即可在已有清单 interrogation 上直接建立完整双向回指。",
+      "candidates": ["F-41", "A-06"],
+      "items": ["indirect-wh-to-noun", "indirect-si-boundary"]
+    },
+    {
+      "id": "D-nom-same-form-courage",
+      "topic": "F-24 同形名词例词 le courage 的准确性",
+      "positions": {
+        "fable": "初稿候选 F-24 将 le courage 与 le calme 并列为形容词同形名词",
+        "astra": "审查指出 courage 本身是名词，对应形容词为 courageux，不属于形容词转用同形名词",
+        "opus": "分诊裁定剔除 le courage，保留 le calme、le sérieux 并补 le froid"
+      },
+      "ruling": "讲义、公式与 same-form-noun 的 claim 中删除 le courage，改用 le calme、le sérieux、le froid",
+      "reason": "courage 经审查剔除：courage 并非形容词，对应形容词是 courageux；保留候选 F-24 原文以维持提名可追溯性。",
+      "candidates": ["F-24"],
+      "items": ["same-form-noun"]
+    }
+  ]
+}

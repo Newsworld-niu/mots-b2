@@ -1834,7 +1834,20 @@
       ],
       "from": [
         "F-R36"
-      ]
+      ],
+      "cross": {
+        "topic": "impersonal-formal-openers",
+        "owner": {
+          "point": "impersonnel",
+          "rule": "imp-formal-essays"
+        },
+        "peers": [
+          {
+            "point": "registre-inversion",
+            "rule": "ri-on-nous-impersonal"
+          }
+        ]
+      }
     },
     {
       "id": "lexical-register",

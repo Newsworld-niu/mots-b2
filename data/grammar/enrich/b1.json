@@ -6957,6 +6957,7 @@
       "related": [
         "plus-que-parfait",
         "temps-expr",
+        "mise-en-relief",
         "anteriorite",
         "passe-simple",
         "discours-indirect",
@@ -9399,6 +9400,8 @@
         "relatifs",
         "relatifs-composes",
         "discours-indirect",
+        "nominalisation",
+        "impersonnel",
         "verbes-prep",
         "negation",
         "registre-inversion",

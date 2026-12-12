@@ -1752,7 +1752,20 @@
       "from": [
         "F-I61",
         "A-54"
-      ]
+      ],
+      "cross": {
+        "topic": "indirect-question-nominalisation",
+        "owner": {
+          "point": "nominalisation",
+          "rule": "nom-indirect-question"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-indirect-q"
+          }
+        ]
+      }
     },
     {
       "id": "indirect-no-est-ce-que",
@@ -2782,7 +2795,20 @@
       "from": [
         "F-I35",
         "A-40"
-      ]
+      ],
+      "cross": {
+        "topic": "se-passer-impersonal-question",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-inv-other-subjects"
+        },
+        "peers": [
+          {
+            "point": "impersonnel",
+            "rule": "imp-postposed-singular"
+          }
+        ]
+      }
     },
     {
       "id": "y-a-t-il",

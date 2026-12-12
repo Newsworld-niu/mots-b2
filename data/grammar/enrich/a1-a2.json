@@ -4228,6 +4228,7 @@
         "passe-compose",
         "futur",
         "interrogation",
+        "mise-en-relief",
         "temps-expr",
         "modaux",
         "mots-confondus"
@@ -10853,6 +10854,7 @@
         "pc-imparfait",
         "pronominaux",
         "accord-pp",
+        "impersonnel",
         "plus-que-parfait",
         "negation",
         "interrogation",
@@ -16479,6 +16481,7 @@
       "related": [
         "pronominaux",
         "double-pronoms",
+        "causatif",
         "toniques",
         "subjonctif",
         "futur"

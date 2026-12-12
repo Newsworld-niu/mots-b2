@@ -1415,10 +1415,10 @@ test("syntax-2 batch (Batch 7) tiered points: all 42 tagAliases, sectionForTag, 
 
 test("syntax-2 batch runtime: detail exclusion across Batch 7, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
-    "mise-en-relief": 3,
-    nominalisation: 6,
-    impersonnel: 2,
-    causatif: 2,
+    "mise-en-relief": 11,
+    nominalisation: 12,
+    impersonnel: 12,
+    causatif: 9,
     "registre-inversion": 16,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {

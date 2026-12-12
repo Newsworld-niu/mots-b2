@@ -857,7 +857,20 @@
       ],
       "from": [
         "O-03"
-      ]
+      ],
+      "cross": {
+        "topic": "causative-imperative-pronouns",
+        "owner": {
+          "point": "causatif",
+          "rule": "caus-pronoun-pos"
+        },
+        "peers": [
+          {
+            "point": "imperatif",
+            "rule": "aff-pronoun"
+          }
+        ]
+      }
     },
     {
       "id": "imp-spelling-stem-changes",
