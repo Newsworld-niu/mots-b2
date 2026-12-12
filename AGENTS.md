@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Fable | `claude / claude-fable-5-2`（thinking: high）；额度用完时由 `claude / claude-opus-5-5`（thinking: xhigh）顶上 | `fable_high` |
 | Opus 5.5 | `claude / claude-opus-5-5`（thinking: high） | `opus_high` |
-| Astra | `codex / gpt-6.2-astra`（thinking: high） | `codex_high` |
+| Astra | `codex / gpt-6.3-astra`（thinking: persistent） | `codex_persistent` |
 | Neon | `antigravity / gemini-4-neon`（thinking: xhigh） | `neon_xhigh` |
 
 **Tier 1（方案，均只读）**
@@ -25,19 +25,21 @@
 | `t1_finalize_plan` 融合定稿并判定 lane | Fable |
 
 - **任务书按编码模型分写法**：`routine`（Neon）、`backend_hard`（Astra）写细——逐文件改动点、按序步骤、验收命令，设计决定定死；`frontend_hard`（Opus 5.5）、`complex`（Fable）写目标式——只写目标、根因、硬约束、验收标准并保留禁止捷径要求，不规定具体做法。
-- **分线原则（看主要难点，不看文件类型）**：难点在自然语言内容（讲解、例句、解析、文案、翻译；即使存成 JSON 等数据文件）→ `routine`；难点在代码逻辑、数据结构或迁移、接口/契约、并发 → `backend_hard`；前端交互、布局、视觉 → `frontend_hard`；跨前后端、架构级、疑难 bug → `complex`。几样都有时按主要难点判，`final_plan` 开头必须写一句判定理由。`request` 或 `constraints` 可预设 lane，预设了就按预设，明显不合理时写明理由再改。判错线时由第 3 轮起接手返工的 Fable 兜底。
+- **分线原则（看主要难点，不看文件类型）**：难点在自然语言内容（讲解、例句、解析、文案、翻译；即使存成 JSON 等数据文件）→ `routine`；难点在代码逻辑、数据结构或迁移、接口/契约、并发 → `backend_hard`；前端交互、布局、视觉 → `frontend_hard`；跨前后端、架构级、疑难 bug → `complex`。几样都有时按主要难点判，`final_plan` 开头必须写一句判定理由。`request` 或 `constraints` 可预设 lane，预设了就按预设，明显不合理时写明理由再改。判错线时，同一条阻塞问题经本线返工 2 次仍没修好会升级给 Fable 兜底；Tier 3 分诊也可退回 T1 重新定案（`plan_gate` 退回时在意见里写明应走哪条线）。
 
 **Tier 2（按 lane 分线实现与返工）与 Tier 3（避开自审的双审）**
 
-| lane | 首次实现 + 第 1–2 轮返工 | 第 3 轮返工起 | T3 审查（全部轮次） | T3 分诊 |
+| lane | 首次实现 + 返工（`t2_fix_<lane>`） | 升级条目返工（`t2_fix_<lane>_fable`） | T3 审查（全部轮次） | T3 分诊 |
 | --- | --- | --- | --- | --- |
 | `frontend_hard` | Opus 5.5 | Fable | Astra ∥ Neon | Opus 5.5 |
 | `backend_hard` | Astra | Fable | Opus 5.5 ∥ Neon | Opus 5.5 |
 | `routine` | Neon | Fable | Opus 5.5 ∥ Astra | Opus 5.5 |
-| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | —— | Astra ∥ Opus 5.5 | Opus 5.5 |
+| `complex`（跨前后端、架构级、疑难 bug） | Fable（返工全程 Fable） | ——（无升级） | Astra ∥ Opus 5.5 | Opus 5.5 |
 
-- Fable 只负责出方案（`t1_draft`、`t1_finalize_plan`）、`complex` 线编码与返工、以及前三条线第 3 轮起的升级返工，不参与 T3 审查与分诊；Fable 接手返工后审查组合不变。
-- 每轮 T3 双审之后由 Opus 5.5 分诊（通过 / 返工 / 退回 T1 重新定案）。自动返工最多 4 轮（本线原模型 2 轮 + Fable 2 轮；`complex` 线 Fable 3 轮），再被打回时打开 loop-limit 人工闸门；退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
+- **返工路由**：前三条线打回时由本线原模型持续返工；只有同一条阻塞问题经本线返工 2 次仍没修好（次数以执行回执为准），分诊才把这些条目升级给 Fable（报 `escalate`），其余打回报 `changes_requested`。同一轮先由本线处理其余条目，再由 Fable 只处理升级条目；无升级时 Fable 步骤跳过。升级后审查组合不变。
+- Fable 只负责出方案（`t1_draft`、`t1_finalize_plan`）、`complex` 线编码与返工、以及前三条线的升级条目返工，不参与 T3 审查与分诊。
+- **轮数上限**：每轮 T3 双审之后由 Opus 5.5 分诊（`approved` / `changes_requested` / `escalate` / `replan` 退回 T1 重新定案）。前三条线各自自动返工合计最多 4 轮，其中 Fable 升级最多 2 轮；`complex` 线 Fable 返工最多 3 轮；再被打回时打开 loop-limit 人工闸门（批准一次仅按现有派单多跑一轮）。退回 T1 重新定案受各分诊步 `replan` 的 `max_loops: 2` 限制。
+- **审查收口**：第 1 次审查全面审查；第 2 次起只核对上一轮清单（逐条「已修好 / 未修好」）与返工引入的回归，新问题（含回归）只有阻塞类才打回。阻塞类只有三类且须附证据：(a) 结果正确性错误（给出具体反例，依据任务书、权威规范或可运行验证能明确判定）；(b) 验证失败（任务书或返工清单列出的构建、测试、lint、类型检查等命令失败，或相关改动未提交）；(c) 违反硬约束（任务书约束，或根因优先与禁止捷径规则，含 `root_fix` 实际只治标、捷径扫描命中确属掩盖问题）。其余一律非阻塞，拿不准或证据不足按非阻塞处理。非阻塞问题记为遗留（`deferred_issues`），已记遗留的条目无新证据不得重开；遗留须写进最终汇报，并写进 PR 描述的固定小节「## 遗留问题（非阻塞）」（逐条「Rn｜位置｜问题｜首次提出轮次」，没有写「无」）。
 - T2 之后由 `t2_shortcut_scan` 脚本机械扫描 diff 里的绕过式写法。
 - T2 实现与返工每步时限 2 小时（90 分钟起收尾，汇报未完成项）。
 - 审查以是否达到任务书的目标和验收标准为准：做法与任务书设想不同不算错，达不到目标或违反硬约束才算问题。
@@ -49,10 +51,11 @@
 | `q1_plan` 简短方案与适用性判断（只读） | Opus 5.5 |
 | `q2_impl` 编码 / `q2_fix` 定点返工（最多 2 轮） | Neon |
 | `q2_shortcut_scan` 捷径扫描 | 脚本（`scan_shortcuts.py`） |
-| `q3_review` 审查（只读） | Astra |
+| `q3_review` 审查并兼任分诊（只读；仅维护 git 目录内的私有历史与派单） | Astra |
 
 - 适用范围：原因清楚、只动一侧、不改对外接口、数据格式、依赖的小活。`q1_plan` 判断不适用（拿不准、跨两侧、要改接口/格式/依赖）时以 `use_t123` 结束并给出理由；第 2 轮返工后审查仍不过同样以 `use_t123` 结束，建议改走 t123（审查仍打回时由 loop-limit 人工闸门兜底）。
 - 根因优先、禁止捷径与 t123 一致；方案写给 Neon，写细；编码与返工每步时限 2 小时。
+- 审查收口规则与 t123 相同：第 1 次全面审查，第 2 次起只核对上一轮清单与回归，新问题只有上述三类阻塞才打回，非阻塞记为遗留，写进最终汇报和 PR 描述的「## 遗留问题（非阻塞）」。
 
 **通用条款**
 
