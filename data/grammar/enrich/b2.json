@@ -13574,7 +13574,7 @@
           "tier": "advanced",
           "group": "高频难点与固定搭配",
           "h": "身份、称谓、国名与语言名前的冠词",
-          "text": "身份与职业：comme 与 en tant que 后接身份或职能名词零冠词（travailler comme guide、en tant que conseillère）；职业名词带修饰语时通常改用 c'est un / une（C'est {a:un} médecin réputé）。\n称谓与姓名：叙述中提到「称谓 + 姓氏」须带定冠词（{a:le} docteur Martin、{a:le} professeur Laurent）；当面直接称呼对方时不加冠词（Bonjour, docteur !）。\n国名与语言名：国名作主语或直接宾语带定冠词（J'aime {a:la} France），表「在 / 去阴性国名」则用 en 不加冠词（en France）。语言名与 apprendre 连用带定冠词（apprendre {a:le} français），而 parler 后加或不加定冠词（parler français 与 parler le français）都正确，读到能认即可。",
+          "text": "身份与职业：comme 与 en tant que 后接身份或职能名词零冠词（travailler comme guide、en tant que conseillère）；职业名词带修饰语时通常改用 c'est un / une（C'est {a:un} médecin réputé）。\n称谓与姓名：叙述中提到「称谓 + 姓氏」须带定冠词（{a:le} docteur Martin、{a:le} professeur Laurent）；当面直接称呼对方时不加冠词（Bonjour, docteur !）。\n国名与语言名：多数国名带定冠词，作主语或直接宾语时保留定冠词（J'aime {a:la} France）。表「在 / 去」时，带冠词的阴性国名用 en，省去冠词（en France）。也有国名本身不带冠词，如 Cuba est une île.（古巴是一个岛国。）表地点说 à Cuba。语言名与 apprendre 连用带定冠词（apprendre {a:le} français），而 parler 后加或不加定冠词（parler français 与 parler le français）都正确，读到能认即可。",
           "formula": [
             "comme / en tant que + 零冠词身份；带修饰职业通常用 c'est un / une",
             "叙述：{a:le} docteur Martin ↔ 当面称呼：Bonjour, docteur !；J'aime {a:la} France ↔ en France"
@@ -13603,7 +13603,7 @@
             [
               "J'aime {a:la} France et je pars vivre {p:en} France en septembre.",
               "我喜欢法国，九月我要去法国生活。",
-              "国名作宾语带定冠词 la；en France 零冠词"
+              "la France 作宾语保留定冠词 la；表地点用 en France"
             ],
             [
               "Elle apprend {a:le} français à Lyon et parle couramment français.",

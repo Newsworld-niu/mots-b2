@@ -1060,8 +1060,8 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "gender-by-meaning",
-      "claim": "国名阴阳性决定地点介词：阴性国名用 en（en France / en Espagne），阳性辅音开头国名用 au（au Japon）。",
-      "cue": "国名阴阳性也决定介词搭配（en France",
+      "claim": "表「在 / 去」时，带冠词的阴性国名用 en（en France / en Espagne），带冠词且以辅音开头的阳性单数国名用 au（au Japon）。",
+      "cue": "带冠词的阴性国名用 en（en France）",
       "examples": [
         "Elle visite {a:la} France en mai, puis part vivre {p:au} Japon ou {p:au} Mexique."
       ],
@@ -1326,8 +1326,8 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "double-gender-special",
-      "claim": "amour、délice、orgue 单数阳性，在文学与正式书面复数中传统多作阴性（les grandes orgues），读到能认即可。",
-      "cue": "在文学和正式书面复数中传统多作阴性",
+      "claim": "amour、délice、orgue 单数为阳性。复数 amours 在文学语体中可用阴性，délices 通常用阴性，orgues 指同一架大型管风琴时用阴性，指几架不同的管风琴时用阳性。",
+      "cue": "orgues 指同一架大型管风琴时用阴性复数",
       "examples": [
         "C'est {a:un} grand amour, loin des folles amours de jeunesse."
       ],

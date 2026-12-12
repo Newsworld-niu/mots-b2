@@ -334,10 +334,10 @@
           "tier": "advanced",
           "group": "按词义与来源判断阴阳性",
           "h": "按词义类别判断阴阳性（星期、语言、颜色、国名）",
-          "text": "有几大语义类别可直接判定阴阳性：星期、月份、季节、语言名和用作名词的颜色词都是阳性（le lundi、le printemps、{a:le} français、{a:le} bleu）。国名以 -e 结尾多为阴性（la France、l'Espagne），少数常见例外如 {a:le} Mexique、le Cambodge、le Mozambique、le Zimbabwe 为阳性；国名阴阳性也决定介词搭配（en France ↔ au Japon）。此外，英语等外来词（le week-end、le parking）以及动词或形容词名词化的词（le dîner、le vrai）多为阳性，这类规律读到能认即可。",
+          "text": "有几大语义类别可直接判定阴阳性：星期、月份、季节、语言名和用作名词的颜色词都是阳性（le lundi、le printemps、{a:le} français、{a:le} bleu）。国名以 -e 结尾多为阴性（la France、l'Espagne），少数常见例外如 {a:le} Mexique、le Cambodge、le Mozambique、le Zimbabwe 为阳性；表「在 / 去」时，带冠词的阴性国名用 en（en France），带冠词且以辅音开头的阳性单数国名用 au（au Japon），以元音开头的阳性单数国名用 en（en Iran）。此外，英语等外来词（le week-end、le parking）以及动词或形容词名词化的词（le dîner、le vrai）多为阳性，这类规律读到能认即可。",
           "formula": [
             "星期 / 月份 / 季节 / 语言 / 颜色名词 → 阳性（{a:le} lundi、{a:le} français、{a:le} bleu）",
-            "国名：-e 结尾多阴性（{a:la} France → en France），{a:le} Mexique 等例外；阳性国名 → au Japon"
+            "国名：-e 结尾多阴性（{a:la} France → en France），{a:le} Mexique 等例外；带冠词且以辅音开头的阳性单数国名 → au Japon"
           ],
           "ex": [
             [
@@ -453,10 +453,10 @@
           "id": "double-gender-special",
           "tier": "detail",
           "group": "人称、职业与特殊双性词",
-          "h": "少数书面双性词（amour、orgue、gens）",
-          "text": "极少数名词在单复数、词序或语体上呈现特殊性别配合，读到能认即可：amour、délice、orgue 单数时为阳性（un grand amour），在文学和正式书面复数中传统多作阴性（de folles amours、les grandes orgues）。gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词若阴阳不同形（如 vieilles、bonnes）则用阴性复数（ces vieilles gens gentils）；若紧邻 gens 的形容词本身阴阳同形（如 honnêtes），则其前面的限定词或形容词随之作阳性复数（tous ces honnêtes gens）。此外，{a:un} / {a:une} après-midi 在当代法语中阳阴两性皆可。",
+          "h": "少数名词的特殊性别配合（amour、orgue、gens）",
+          "text": "极少数名词在单复数、词序或语体上呈现特殊性别配合，读到能认即可：amour、délice、orgue 单数时为阳性（un grand amour）。复数时，amours 在文学语体中可用阴性（de folles amours），délices 通常用阴性（des délices infinies）。orgues 指同一架大型管风琴时用阴性复数（les grandes orgues），指几架不同的管风琴时用阳性复数（deux orgues anciens）。gens 后面的形容词用阳性复数，紧靠在 gens 前面的形容词若阴阳不同形（如 vieilles、bonnes）则用阴性复数（ces vieilles gens gentils）；若紧邻 gens 的形容词本身阴阳同形（如 honnêtes），则其前面的限定词或形容词随之作阳性复数（tous ces honnêtes gens）。此外，{a:un} / {a:une} après-midi 在当代法语中阳阴两性皆可。",
           "formula": [
-            "amour / délice / orgue：单数阳性 → 文学复数多作阴性（les grandes orgues）；{a:un} / {a:une} après-midi 两性皆可",
+            "amour / délice / orgue：单数阳性。复数 amours 文学用法可为阴性，délices 通常为阴性，orgues 指同一架大型管风琴用阴性、指多架用阳性；{a:un} / {a:une} après-midi 两性皆可",
             "gens：前紧邻异形词用阴复（ces {a:vieilles} gens），同形词前用阳复（{a:tous} ces honnêtes gens）；后置用阳复"
           ],
           "ex": [
@@ -1287,9 +1287,9 @@
           "tier": "advanced",
           "group": "专有名词与固定搭配",
           "h": "地名、国名与报刊名里的冠词缩合",
-          "text": "辅音开头的阳性国名和复数国名遇 à、de 时必须缩合：le Japon → {p:au} Japon、le Canada → {p:du} Canada、les États-Unis → {p:aux} États-Unis / {p:des} États-Unis；而阴性国名表「在 / 去」用 en，不写 à la（en France）。此外，自带定冠词的城市名（Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，区别于不缩合的人姓 Le）以及报刊、作品名（le Monde → un article {p:du} Monde、Les Misérables → l'auteur {p:des} Misérables）同样照常缩合，这两类专名读到能认即可。",
+          "text": "辅音开头的阳性单数国名前的 le、复数国名前的 les 遇 à、de 时必须缩合：le Japon → {p:au} Japon、le Canada → {p:du} Canada、les États-Unis → {p:aux} États-Unis / {p:des} États-Unis。表「在 / 去」时，带冠词的阴性国名用 en（en France），不写 à la France。Cuba、Malte 这类不带冠词的海岛国名用 à（à Cuba、à Malte），读到能认即可。此外，自带定冠词的城市名（Le Caire → {p:au} Caire / {p:du} Caire，Le Havre → {p:au} Havre / {p:du} Havre，Le Mans → {p:au} Mans，区别于不缩合的人姓 Le）以及报刊、作品名（le Monde → un article {p:du} Monde、Les Misérables → l'auteur {p:des} Misérables）同样照常缩合，这两类专名读到能认即可。",
           "formula": [
-            "国名：阳性 / 复数缩合（{p:au} Japon、{p:du} Canada、{p:aux} États-Unis）；阴性用 en（en France）",
+            "带冠词的国名：辅音开头的阳性单数 / 复数缩合（{p:au} Japon、{p:du} Canada、{p:aux} États-Unis）；带冠词的阴性国名用 en（en France）",
             "带冠词城市名与报刊作品：{p:au} Havre、{p:du} Caire、{p:du} Monde、l'auteur {p:des} Misérables"
           ],
           "ex": [
@@ -1306,7 +1306,7 @@
             [
               "Elle part travailler {p:au} Japon cet hiver, mais sa sœur reste {p:en} France.",
               "她今年冬天去日本工作，而她姐姐留在法国。",
-              "阳性国名缩合为 au Japon，阴性国名用 en France"
+              "le Japon 是辅音开头的阳性国名，à + le 缩合为 au；带冠词的阴性国名 la France 表地点用 en France"
             ],
             [
               "Victor Hugo est l'auteur {p:des} Misérables, un roman célèbre dans le monde entier.",

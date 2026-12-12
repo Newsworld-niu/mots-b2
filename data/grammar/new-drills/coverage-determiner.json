@@ -1826,15 +1826,15 @@
           ],
           [
             "en",
-            "辅音开头的阳性国名用 au，阴性或元音开头国名才用 en"
+            "le Japon 是辅音开头的阳性国名，表地点用 au Japon；元音开头的 l'Iran 用 en Iran"
           ],
           [
             "à",
-            "阳性国名不能裸用 à，须加定冠词缩合为 au"
+            "le Japon 是辅音开头的阳性国名，不能省去 le，à + le 缩合为 au"
           ]
         ],
         "z": "他哥哥在从加拿大回国之前曾在日本住了三年。",
-        "y": "辅音开头的阳性国名遇介词 à 缩合为 au（au Japon）。",
+        "y": "le Japon 是辅音开头的阳性国名，à 与 le 缩合为 au（au Japon）。",
         "g": "place-names-contract"
       },
       {
@@ -1864,7 +1864,7 @@
           "au Japon"
         ],
         "z": "今年秋天我们去日本。",
-        "y": "阳性国名 le Japon 遇介词 à 必须带定冠词并缩合为 au Japon。",
+        "y": "辅音开头的阳性国名 le Japon 遇介词 à 必须带定冠词并缩合为 au Japon。",
         "g": "place-names-contract"
       },
       {
@@ -1892,19 +1892,19 @@
         "x": [
           [
             "à la",
-            "阴性国名表「在 / 去」用 en France，不写 à la France"
+            "带冠词的阴性国名表「在 / 去」用 en France，不写 à la France"
           ],
           [
             "au",
-            "France 为阴性国名，不用阳性国名介词 au"
+            "la France 是带冠词的阴性国名，表地点用 en France，au 是 à + le 的缩合形式"
           ],
           [
             "dans",
-            "无修饰语的阴性国名表「在某国」用 en，不用 dans"
+            "带冠词的阴性国名 la France 在这里表地点用 en France，不能直接说 dans France"
           ]
         ],
         "z": "他们在法国度暑假。",
-        "y": "阴性国名表「在 / 去」用 en（en France），不写 à la France。",
+        "y": "带冠词的阴性国名表「在 / 去」用 en（en France），不写 à la France。",
         "g": "place-names-contract"
       },
       {
@@ -2409,11 +2409,11 @@
         "x": [
           [
             "en",
-            "国名作及物动词 admirer 的直接宾语时须带定冠词 la Grèce，不能用地点介词 en"
+            "la Grèce 作 admirer 的直接宾语时保留定冠词 la，这里没有表示地点的 en"
           ],
           [
             "de",
-            "admirer 直接接带定冠词的国名宾语，不加介词 de"
+            "admirer 直接接宾语 la Grèce，前面不加介词 de"
           ],
           [
             "le",
@@ -2421,7 +2421,7 @@
           ]
         ],
         "z": "从小她就钦佩希腊及其历史。",
-        "y": "国名作主语或直接宾语须带定冠词（la Grèce），区别于表地点「在 / 去」的 en Grèce。",
+        "y": "la Grèce 是带冠词的国名，作直接宾语时保留 la；表地点用 en Grèce。对比不带冠词的国名：elle admire Cuba。",
         "g": "art-titles-names"
       },
       {
@@ -3145,11 +3145,11 @@
         "x": [
           [
             "au",
-            "Espagne 为阴性单数国名，表「去某阴性国」用 en，不用阳性介词 au"
+            "l'Espagne 是带冠词的阴性国名，表「去」用 en，不能用 à + le 缩合成的 au"
           ],
           [
             "à la",
-            "阴性国名表「在 / 去」用 en Espagne，不写 à la Espagne"
+            "带冠词的阴性国名 l'Espagne 表地点用 en Espagne；即使在其他语境中，la 在 Espagne 前也要省音为 l'"
           ],
           [
             "aux",
@@ -3157,7 +3157,7 @@
           ]
         ],
         "z": "今年夏天她去西班牙留学，她哥哥去日本。",
-        "y": "国名阴阳性决定介词：阴性国名 Espagne 用 en，阳性辅音开头国名 Japon 用 au。",
+        "y": "表「在 / 去」时，带冠词的阴性国名 l'Espagne 用 en，辅音开头的阳性国名 le Japon 用 au。",
         "g": "gender-by-meaning"
       },
       {
@@ -3339,7 +3339,7 @@
         "s": "Dans la cathédrale, {les grandes orgues} résonnent pendant tout le concert.",
         "r": [],
         "z": "大教堂里，大管风琴的乐声响彻整场音乐会。",
-        "y": "orgue 单数阳性，在正式书面与文学复数中传统作阴性（les grandes orgues），原句正确。",
+        "y": "这里的 orgues 指教堂里的同一架大型管风琴，用阴性复数 les grandes orgues，原句正确。若指几架不同的管风琴，则用阳性复数，如 deux orgues anciens。",
         "g": "double-gender-special"
       },
       {
