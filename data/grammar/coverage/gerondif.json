@@ -467,7 +467,7 @@
       "drills": [
         { "s": "Le téléphone a sonné pendant que je prenais ma douche." },
         { "s": "Quand nous sommes arrivés au sommet, une pluie glaciale s'est mise à tomber." },
-        { "s": "Si tu pars maintenant, tes enfants ne te verront pas avant demain." }
+        { "s": "Les enfants restent chez leur grand-mère. Si tu pars maintenant, ils ne te verront pas avant demain." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "主语不同时的从句替代", "status": "unchecked" }

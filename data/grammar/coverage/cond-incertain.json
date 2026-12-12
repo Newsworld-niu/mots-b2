@@ -47,7 +47,10 @@
       "claim": "翻译报道未证实消息的条件式时应加上「据称 / 据说 / 可能」体现保留。",
       "cue": "中文译文加上「据称 / 据说 / 可能」",
       "examples": ["{p:Selon} la presse, le ministre {v:quitterait} le gouvernement avant l'été."],
-      "drills": [{ "s": "Le groupe ouvrira une nouvelle usine près de Lyon l'an prochain." }],
+      "drills": [
+        { "s": "Le groupe ouvrira une nouvelle usine près de Lyon l'an prochain." },
+        { "s": "Pour bien traduire « D'après plusieurs journaux, la chanteuse annulerait sa tournée d'automne », il faut faire comprendre que l'annulation est rapportée par les journaux, sans être confirmée." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式传闻语义解读", "status": "unchecked" }
       ],
@@ -74,8 +77,14 @@
       "rule": "incertain-pres",
       "claim": "新闻里估计未核实的数量或年龄时用条件式现在时（如 aurait 45 ans）。",
       "cue": "数量年龄估计（如 aurait 45 ans）",
-      "examples": ["{p:D'après} la police, le suspect {v:aurait} quarante-cinq ans."],
-      "drills": [{ "s": "D'après la police, le suspect, dont l'identité reste à confirmer, aurait environ quarante-cinq ans." }],
+      "examples": [
+        "{p:D'après} la police, le suspect {v:aurait} quarante-cinq ans.",
+        "{p:D'après} le syndicat, l'usine {v:compterait} encore près de 800 salariés."
+      ],
+      "drills": [
+        { "s": "D'après la police, le suspect, dont l'identité reste à confirmer, aurait environ quarante-cinq ans." },
+        { "s": "D'après une première estimation, qui reste à confirmer, le cortège rassemblerait environ cinq mille manifestants." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式用于近似估计", "status": "unchecked" }
       ],
@@ -183,7 +192,10 @@
         "Le ministre {v:a démissionné} ce matin.",
         "Le ministre {v:aurait démissionné} ce matin."
       ],
-      "drills": [{ "s": "La police a confirmé le vol, mais les cambrioleurs auraient agi avec un complice interne, ce qui reste à prouver." }],
+      "drills": [
+        { "s": "La police a confirmé le vol, mais les cambrioleurs auraient agi avec un complice interne, ce qui reste à prouver." },
+        { "s": "Le ministre a démissionné ce matin : il l'a annoncé lui-même." }
+      ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "说话人对命题真实性的承诺程度", "status": "unchecked" }
       ],
@@ -218,10 +230,12 @@
       "cue": "注意 selon / d'après + 直陈式也完全合法",
       "examples": [
         "{p:Selon} ce rapport officiel, la consommation {v:a baissé} de 4 %.",
+        "{p:D'après} le dernier recensement, la ville {v:compte} 52 000 habitants.",
         "{p:D'après} plusieurs témoins, la route {v:serait} toujours bloquée."
       ],
       "drills": [
         { "s": "Selon ce rapport officiel, la consommation d'électricité a baissé de 4 % cette année." },
+        { "s": "D'après les chiffres publiés par la mairie, la population a augmenté de 3 % en dix ans." },
         { "s": "Le syndicat a confirmé la grève de mardi, mais la direction refuserait pour l'instant toute hausse de salaire, d'après des sources internes non vérifiées." }
       ],
       "refs": [
@@ -288,8 +302,14 @@
       "rule": "incertain-etre-agree",
       "claim": "代词式动词用 être 作助动词，se 是直接宾语（或本质代动词）时过去分词配合。",
       "cue": "代词式动词用 être，se 是直接宾语时配合",
-      "examples": ["La passerelle se {v:serait} effondr{a:ée} pendant l'orage."],
-      "drills": [{ "s": "D'après les habitants du quartier, la vieille passerelle se serait effondrée lors des fortes pluies de la nuit dernière." }],
+      "examples": [
+        "Selon la police, les deux suspectes se {v:seraient} cach{a:ées} dans une cave après le vol.",
+        "La passerelle se {v:serait} effondr{a:ée} pendant l'orage."
+      ],
+      "drills": [
+        { "s": "Selon un quotidien, les deux dirigeantes se seraient rencontrées en secret la semaine dernière." },
+        { "s": "D'après les habitants du quartier, la vieille passerelle se serait effondrée lors des fortes pluies de la nuit dernière." }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词过去分词配合", "status": "unchecked" }
       ],
@@ -410,10 +430,14 @@
       "rule": "incertain-serait-pp",
       "claim": "一般及物动词用 serait + 过去分词表示现在被动或当前状态（如 serait retenu）。",
       "cue": "用 serait + 分词表示现在被动或当前状态",
-      "examples": ["Selon nos informations, le voyageur {v:serait retenu} à l'aéroport depuis ce matin."],
+      "examples": [
+        "Selon nos informations, le voyageur {v:serait retenu} à l'aéroport depuis ce matin.",
+        "Le suspect {v:serait parti} hier soir, mais un témoin {v:serait blessé} actuellement."
+      ],
       "drills": [
         { "s": "Selon la presse, le suspect serait retenu en ce moment par la police frontalière." },
-        { "s": "D'après nos informations, l'accord serait toujours examiné par la commission." }
+        { "s": "D'après nos informations, l'accord serait toujours examiné par la commission." },
+        { "s": "Selon une information non vérifiée de la radio locale, le pont serait fermé depuis ce matin à cause des inondations." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式现在时被动语态", "status": "unchecked" }
@@ -729,8 +753,15 @@
       "rule": "incertain-sources",
       "claim": "il semblerait que 多接虚拟式，也见直陈式或条件式，读到能认。",
       "cue": "il semblerait que 多接虚拟式，也见直陈式或条件式",
-      "examples": ["{k:Il semblerait que} le projet {v:soit} reporté au printemps."],
-      "drills": [{ "s": "Il semblerait que la réunion soit reportée à la semaine prochaine." }],
+      "examples": [
+        "{k:Il semblerait que} le projet {v:soit} reporté au printemps.",
+        "{k:Il semblerait que} le chantier {v:a pris} du retard ; {k:il semblerait} même que la mairie {v:renoncerait} au projet."
+      ],
+      "drills": [
+        { "s": "Il semblerait que la réunion soit reportée à la semaine prochaine." },
+        { "s": "Lu dans la presse : « Il semblerait que le chantier a pris plusieurs mois de retard. »" },
+        { "s": "Lu dans la presse : « Il semblerait que le maire aurait déjà choisi son successeur. »" }
+      ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "il semblerait que 的语式变化", "status": "unchecked" }
       ],
@@ -764,10 +795,7 @@
       "rule": "incertain-sources",
       "claim": "affirmer / déclarer que 等声明动词转述时多接直陈式，读到能认。",
       "cue": "affirmer / déclarer que 转述多接直陈式",
-      "examples": [
-        "Le porte-parole {v:affirme} que le site {v:est} sécurisé.",
-        "Le maire {v:déclare} que le pont {v:rouvrira} lundi."
-      ],
+      "examples": ["Le porte-parole {v:affirme} que le site {v:est} sécurisé ; le maire {v:déclare} que le pont {v:rouvrira} lundi."],
       "drills": [
         { "s": "Le porte-parole affirme que le site est désormais sécurisé." },
         { "s": "Le ministre déclare que les travaux commenceront en mars." }

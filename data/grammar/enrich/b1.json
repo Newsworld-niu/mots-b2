@@ -4835,7 +4835,7 @@
         { "match": "Depuis deux ans, la qualité de l'air va en s'améliorant dans ce quartier.", "g": "ger-idioms" },
         { "match": "Le train ayant vingt minutes de retard, les voyageurs ont patienté sur le quai.", "g": "ger-absolute-clause" },
         { "match": "La nuit tombant vite en hiver, nous sommes rentrés avant dix-sept heures.", "g": "ger-absolute-clause" },
-        { "match": "Si tu pars maintenant, tes enfants ne te verront pas avant demain.", "g": "ger-same-subject" },
+        { "match": "Les enfants restent chez leur grand-mère. Si tu pars maintenant, ils ne te verront pas avant demain.", "g": "ger-same-subject" },
         { "match": "Tu gagneras du temps en te préparant la veille.", "g": "ger-pronouns" },
         { "match": "Ce sujet la gêne, mais elle se sent mieux en en parlant avec sa sœur.", "g": "ger-pronouns" },
         { "match": "Je croyais ce trajet très long ; en fait, il ne dure que vingt minutes.", "g": "ger-idioms" },
@@ -12776,6 +12776,11 @@
               "{p:D'après} la police, le suspect {v:aurait} quarante-cinq ans.",
               "据警方称，嫌疑人大约四十五岁。",
               "数量与年龄的未核实估计用条件式现在时"
+            ],
+            [
+              "{p:D'après} le syndicat, l'usine {v:compterait} encore près de 800 salariés.",
+              "据工会称，这家工厂可能还有近 800 名员工。",
+              "未核实的数量估计同样用条件式现在时"
             ]
           ]
         },
@@ -12856,6 +12861,11 @@
               "C'est officiel : le festival {v:aura} lieu du 3 au 6 juillet.",
               "官方已经确认：艺术节将于 7 月 3 日至 6 日举行。",
               "c'est officiel 是确认标志，后面用直陈式"
+            ],
+            [
+              "{p:D'après} le dernier recensement, la ville {v:compte} 52 000 habitants.",
+              "根据最新的人口普查，这座城市有 5.2 万居民。",
+              "d'après + 直陈式：中性转述普查数据，同样合法"
             ]
           ]
         },
@@ -12864,7 +12874,7 @@
           "tier": "advanced",
           "group": "助动词、被动与语境辨析",
           "h": "être 不及物动词与代词式动词的条件式过去时配合",
-          "text": "助动词与配合同复合过去时：用 {v:être} 的不及物动词分词与主语配合；代词式动词用 {v:être}，se 是直接宾语时配合（如 s'effondrer、se percuter），se 是间接宾语时不配合（如 se serait cassé la jambe）。avoir 动词直宾在后不配合，仅前置直宾才配合（如 qu'il aurait annoncées），读到能认即可。",
+          "text": "助动词与配合同复合过去时：用 {v:être} 的不及物动词分词与主语配合；代词式动词用 {v:être}，se 是直接宾语时配合（如 se cacher、se percuter），本质代词式动词（如 s'effondrer）同样与主语配合，se 是间接宾语时不配合（如 se serait cassé la jambe）。avoir 动词直宾在后不配合，仅前置直宾才配合（如 qu'il aurait annoncées），读到能认即可。",
           "formula": [
             "être 动词：{v:serait} / {v:seraient} + 与主语配合的过去分词",
             "代词式动词：se 为直宾配合，se 为间宾不配合（se serait cassé la jambe）"
@@ -12879,6 +12889,11 @@
               "La passerelle se {v:serait} effondr{a:ée} pendant l'orage.",
               "据称这座人行天桥在暴风雨期间坍塌了。",
               "本质代词式动词 s'effondrer 与阴性主语配合"
+            ],
+            [
+              "Selon la police, les deux suspectes se {v:seraient} cach{a:ées} dans une cave après le vol.",
+              "据警方称，两名女嫌疑人在盗窃后可能躲进了一个地窖。",
+              "cacher qqn：se 是直接宾语 → 与阴性复数主语配合为 cachées"
             ],
             [
               "Les voleurs {v:auraient emporté} les bijoux.",
@@ -13065,9 +13080,14 @@
               "présumé、prétendre que 标示保留，读到能认"
             ],
             [
-              "Le porte-parole {v:affirme} que le site {v:est} sécurisé.",
-              "发言人声称该场地已处于安全状态。",
-              "affirmer / déclarer que 转述多接直陈式，读到能认"
+              "{k:Il semblerait que} le chantier {v:a pris} du retard ; {k:il semblerait} même que la mairie {v:renoncerait} au projet.",
+              "工地似乎已经延误；市政府甚至似乎可能放弃这个项目。",
+              "il semblerait que 后也见直陈式（a pris）和条件式（renoncerait），读到能认"
+            ],
+            [
+              "Le porte-parole {v:affirme} que le site {v:est} sécurisé ; le maire {v:déclare} que le pont {v:rouvrira} lundi.",
+              "发言人声称该场地已处于安全状态；市长宣布大桥将于周一重新开放。",
+              "affirmer / déclarer que 转述明确的声明，多接直陈式，读到能认"
             ],
             [
               "{p:De source sûre}, le ministre {v:quitterait} le gouvernement avant l'été.",
@@ -13083,11 +13103,6 @@
               "Ce {k:soi-disant} spécialiste n'a aucun diplôme.",
               "这位所谓的专家没有任何文凭。",
               "soi-disant（不变形）用词汇手段表示保留态度，动词仍用直陈式"
-            ],
-            [
-              "Le maire {v:déclare} que le pont {v:rouvrira} lundi.",
-              "市长宣布大桥将于周一重新开放。",
-              "déclarer que 转述明确的声明，接直陈式"
             ]
           ]
         },
@@ -13402,7 +13417,14 @@
         { "match": "En une du journal : « Le témoin aurait-il caché une partie de la vérité ? »", "g": "incertain-questions-titles" },
         { "match": "Dans « Le directeur prétend qu'il n'a jamais reçu ce courrier », le verbe « prétend » indique que le locuteur rapporte cette affirmation sans la garantir.", "g": "incertain-sources" },
         { "match": "Dans « Les volets sont fermés depuis une semaine : il doit être en vacances », « doit être » exprime une déduction que le locuteur tire lui-même d'un indice.", "g": "incertain-vs-other-cond" },
-        { "match": "D'après un proche du dossier, les deux parties auraient déjà signé l'accord, mais rien n'est officiel.", "g": "incertain-passe" }
+        { "match": "D'après un proche du dossier, les deux parties auraient déjà signé l'accord, mais rien n'est officiel.", "g": "incertain-passe" },
+        { "match": "Pour bien traduire « D'après plusieurs journaux, la chanteuse annulerait sa tournée d'automne », il faut faire comprendre que l'annulation est rapportée par les journaux, sans être confirmée.", "g": "incertain-pres" },
+        { "match": "Selon un quotidien, les deux dirigeantes se seraient rencontrées en secret la semaine dernière.", "g": "incertain-etre-agree" },
+        { "match": "D'après une première estimation, qui reste à confirmer, le cortège rassemblerait environ cinq mille manifestants.", "g": "incertain-pres" },
+        { "match": "D'après les chiffres publiés par la mairie, la population a augmenté de 3 % en dix ans.", "g": "incertain-vs-ind" },
+        { "match": "Selon une information non vérifiée de la radio locale, le pont serait fermé depuis ce matin à cause des inondations.", "g": "incertain-serait-pp" },
+        { "match": "Lu dans la presse : « Il semblerait que le chantier a pris plusieurs mois de retard. »", "g": "incertain-sources" },
+        { "match": "Lu dans la presse : « Il semblerait que le maire aurait déjà choisi son successeur. »", "g": "incertain-sources" }
       ]
     },
     "adj-place": {

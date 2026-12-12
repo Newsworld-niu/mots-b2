@@ -238,7 +238,7 @@
       {
         "s": "Cette réforme [pourrait] attirer davantage de jeunes chercheurs dès l'automne.",
         "x": [
-          ["voudrait", "vouloir 表示主语的意愿或意图，不表达改革措施带来的客观可能性"],
+          ["pourrais", "主语 cette réforme 是第三人称单数，条件式词尾是 -ait；pourrais 是 je / tu 的形式"],
           ["saurait", "savoir 表示能力或知晓，不表达事件发生的可能性"],
           ["pouvoirait", "pouvoir 的条件式词干是不规则的 pourr-，不能直接用不定式拼成 pouvoirait"]
         ],
@@ -1100,6 +1100,77 @@
         "z": "据知情人士说，双方已经签署了协议，但还没有任何官方消息。",
         "y": "déjà 说明动作已经完成，rien n'est officiel 说明消息未经证实：用条件式过去时 auraient signé。",
         "g": "incertain-passe"
+      },
+      {
+        "k": "c",
+        "s": "Pour bien traduire « D'après plusieurs journaux, la chanteuse annulerait sa tournée d'automne », il faut faire comprendre que [l'annulation est rapportée par les journaux, sans être confirmée].",
+        "x": [
+          ["l'annulation est un fait établi, déjà annoncé officiellement", "条件式 annulerait 不是在陈述已确认的事实：译成「这位歌手将取消秋季巡演」就丢掉了保留，译文要加上「据称 / 据说 / 可能」"],
+          ["la chanteuse aimerait annuler sa tournée, mais hésite encore", "这里的条件式不表示主语的意愿（「想取消」要说 aimerait / voudrait annuler）；d'après plusieurs journaux 表明是在转述报纸的消息"],
+          ["l'annulation dépend d'une condition qui n'est pas remplie", "句中没有 si 引导的假设条件，不能译成「本来会取消」；d'après plusieurs journaux 引出消息来源，条件式表示消息尚未证实"]
+        ],
+        "h": "判断翻译这句话时必须保留的意思",
+        "z": "要译好「据多家报纸报道，这位女歌手可能取消秋季巡演」这句话，必须让人明白：取消一事是报纸转述的，尚未得到证实。",
+        "y": "报道未证实消息的条件式 annulerait 表示说话人不担保：中文译文要加上「据称 / 据说 / 可能」，不能译成已确认的事实。",
+        "g": "incertain-pres"
+      },
+      {
+        "k": "c",
+        "s": "Selon un quotidien, les deux dirigeantes se seraient [rencontrées] en secret la semaine dernière.",
+        "x": [
+          ["rencontré", "rencontrer qqn：这里的 se 是直接宾语（两人互相见面），过去分词要与主语 les deux dirigeantes 配合，不能不变"],
+          ["rencontrés", "主语 les deux dirigeantes 是阴性复数，过去分词要写成阴性复数，不能用阳性复数"],
+          ["rencontrée", "主语 les deux dirigeantes 是复数，过去分词还要加复数的 s"]
+        ],
+        "h": "se rencontrer（先判断 se 是直接宾语还是间接宾语）",
+        "z": "据一家日报报道，两位女领导人上周可能秘密会过面。",
+        "y": "rencontrer qqn：se 是直接宾语，条件式过去时的过去分词与阴性复数主语配合 → rencontrées；对比 se serait cassé la jambe（直接宾语是 la jambe，se 是间接宾语，不配合）。",
+        "g": "incertain-etre-agree"
+      },
+      {
+        "k": "t",
+        "s": "D'après une première estimation, qui reste à confirmer, le cortège [rassemblerait] environ cinq mille manifestants.",
+        "a": [],
+        "h": "rassembler（尚未核实的人数估计）",
+        "z": "据尚待核实的初步估计，游行队伍可能有五千人左右。",
+        "y": "尚未核实的数量估计和年龄估计一样，用条件式现在时：rassembler → rassemblerait。",
+        "g": "incertain-pres"
+      },
+      {
+        "k": "f",
+        "s": "D'après les chiffres publiés par la mairie, la population {a augmenté} de 3 % en dix ans.",
+        "r": [],
+        "h": "划线部分对吗？有错就改正（中性转述已公布的官方数据）",
+        "z": "根据市政府公布的数字，十年间人口增长了 3%。",
+        "y": "d'après 与 selon 一样可以接直陈式，用来中性转述已公布的数据或观点，原句正确。",
+        "g": "incertain-vs-ind"
+      },
+      {
+        "k": "t",
+        "s": "Selon une information non vérifiée de la radio locale, le pont [serait fermé] depuis ce matin à cause des inondations.",
+        "a": [],
+        "h": "fermer（据称目前所处的状态）",
+        "z": "据当地电台一条未经核实的消息，由于洪水，这座桥从今天早上起可能一直关闭着。",
+        "y": "depuis ce matin 说的是持续到现在的状态，消息又未经核实：及物动词 fermer 用 serait + 过去分词 → serait fermé。",
+        "g": "incertain-serait-pp"
+      },
+      {
+        "k": "f",
+        "s": "Lu dans la presse : « Il semblerait que le chantier {a pris} plusieurs mois de retard. »",
+        "r": [],
+        "h": "按新闻报道语境判断：il semblerait que 后用了直陈式，划线部分可接受吗？有错就改正",
+        "z": "在报上读到：“工地似乎已经延误了好几个月。”",
+        "y": "il semblerait que 多接虚拟式（ait pris），但报刊里也见直陈式，读到能认即可，原句可以接受。",
+        "g": "incertain-sources"
+      },
+      {
+        "k": "f",
+        "s": "Lu dans la presse : « Il semblerait que le maire {aurait} déjà choisi son successeur. »",
+        "r": [],
+        "h": "按新闻报道语境判断：il semblerait que 后用了条件式，划线部分可接受吗？有错就改正",
+        "z": "在报上读到：“市长似乎已经选好了接班人。”",
+        "y": "il semblerait que 多接虚拟式（ait choisi），但报刊里也见条件式，进一步表示保留，读到能认即可，原句可以接受。",
+        "g": "incertain-sources"
       }
     ],
     "subjonctif": [
@@ -3577,15 +3648,15 @@
       },
       {
         "k": "c",
-        "s": "[Si tu pars] maintenant, tes enfants ne te verront pas avant demain.",
+        "s": "Les enfants restent chez leur grand-mère. [Si tu pars] maintenant, ils ne te verront pas avant demain.",
         "x": [
-          ["En partant", "主句主语是 tes enfants，用副动词会变成「孩子们现在出发」；出发的人是 tu，主语不同"],
-          ["Tout en partant", "tout en 同样要求副动词与主句同主语，而这里出发的是 tu，不是 tes enfants"],
-          ["Partant", "句首独立的现在分词同样指向主句主语 tes enfants，主语仍不一致"]
+          ["En partant", "副动词的动作要由主句主语 ils（les enfants）发出，句子会变成「孩子们现在出发」，与前一句 Les enfants restent chez leur grand-mère 矛盾；出发的是 tu，主语不同"],
+          ["Tout en partant", "tout en + 副动词同样要求与主句主语 ils 一致，而前一句说明孩子们留在奶奶家，并没有出发"],
+          ["Partant", "句首的现在分词同样指向主句主语 ils，仍是「孩子们出发」，与前一句 Les enfants restent chez leur grand-mère 矛盾"]
         ],
         "h": "注意两个动作各自的主语",
-        "z": "你要是现在走，孩子们明天之前就见不到你了。",
-        "y": "条件的主语（tu）与主句主语（tes enfants）不同，不能用副动词，要用 si 从句。",
+        "z": "孩子们留在奶奶家。你要是现在走，他们明天之前就见不到你了。",
+        "y": "前一句说明孩子们留在奶奶家，出发的是 tu；条件的主语（tu）与主句主语 ils（les enfants）不同，不能用副动词，要用 si 从句。",
         "g": "ger-same-subject"
       },
       {
@@ -3763,7 +3834,7 @@
         "k": "c",
         "s": "Je ne [sais] pas nager parce que je n'ai jamais appris.",
         "x": [
-          ["peux", "pouvoir 说的是有没有条件、是否被允许；句中给出的原因是从没学过（n'ai jamais appris），学会的本领用 savoir"],
+          ["peux", "pouvoir 指眼下的条件或身体状况能否做到；句中给出的原因是从没学过（n'ai jamais appris），通过学习掌握的本领规范上用 savoir"],
           ["connais", "connaître 后不接动词不定式"],
           ["dois", "devoir 表示义务或推测，与没学过游泳无关"]
         ],
