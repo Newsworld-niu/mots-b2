@@ -19,15 +19,15 @@
         "g": "cond-regular"
       },
       {
-        "s": "Si nous avions le choix, nous [parlerions] davantage en français.",
+        "s": "Si nous avions le choix pour la réunion de demain, nous [parlerions] davantage en français.",
         "x": [
-          ["parlions", "这是未完成过去时，少了将来时词干的 r"],
+          ["parlions", "这是未完成过去时，少了将来时词干的 r；从句说的是明天的会议（demain），是对将来的假设，不能读成「过去每逢有得选就……」的习惯，主句要用条件式"],
           ["parlerons", "这是简单将来时；从句是 si + 未完成过去时，主句用条件式"],
           ["parlons", "这是直陈式现在时，不与 si + 未完成过去时搭配"]
         ],
         "h": "parler",
-        "z": "如果我们有得选，我们会更多地说法语。",
-        "y": "条件式 nous 词尾含词干的 r，写成 -rions（parlerions），区别于未完成过去时的 parlions。",
+        "z": "如果明天的会议我们有得选，我们会更多地说法语。",
+        "y": "si + 未完成过去时带 demain，是对将来的假设而不是过去的习惯，主句用条件式；条件式 nous 词尾含词干的 r，写成 -rions（parlerions），区别于未完成过去时的 parlions。",
         "g": "cond-regular"
       },
       {
@@ -346,15 +346,15 @@
         "g": "cond-au-cas-ou"
       },
       {
-        "s": "S'il y avait moins de bruit, nous [travaillerions] beaucoup mieux.",
+        "s": "S'il y avait moins de bruit pendant l'atelier de demain, nous [travaillerions] beaucoup mieux.",
         "x": [
           ["travaillerons", "这是简单将来时；从句是 si + 未完成过去时，主句要用条件式 -rions"],
-          ["travaillions", "这是未完成过去时，少了条件式词干的 r"],
-          ["travaillons", "这是直陈式现在时，不与非真实假设搭配"]
+          ["travaillions", "这是未完成过去时，少了条件式词干的 r；从句说的是明天的工作坊（demain），是对将来的假设，不能读成过去的习惯，主句要用条件式"],
+          ["travaillons", "这是直陈式现在时，不与 si + 未完成过去时的假设搭配"]
         ],
         "h": "travailler",
-        "z": "要是噪音小一点，我们会工作得好得多。",
-        "y": "nous 上简单将来时是 -rons，条件式现在时是 -rions → travaillerions。",
+        "z": "要是明天工作坊上噪音小一点，我们会工作得好得多。",
+        "y": "si + 未完成过去时带 demain，是对将来的假设，主句用条件式；nous 上简单将来时是 -rons，条件式现在时是 -rions → travaillerions。",
         "g": "cond-vs-futur"
       },
       {
@@ -464,7 +464,7 @@
         "x": [
           ["avait terminé", "愈过去时表示在三月之前就已完成，与年底期限前完成的将来视角不符"],
           ["a terminé", "复合过去时不能从过去视角表现将来期限前的完成"],
-          ["terminait", "未完成过去时表持续进行，不能表现期限前已经完成"]
+          ["ait terminé", "虚拟式过去时；肯定的 savoir que 不接虚拟式"]
         ],
         "h": "terminer（从过去看在将来期限前已完成）",
         "z": "她在三月就知道自己会在年底前写完论文。",

@@ -70,7 +70,7 @@
         "Avec un guide, vous visiter{v:iez} la vieille ville en deux heures."
       ],
       "drills": [
-        { "s": "Si nous avions le choix, nous parlerions davantage en français." },
+        { "s": "Si nous avions le choix pour la réunion de demain, nous parlerions davantage en français." },
         { "s": "Si vous aviez plus de temps, vous visiteriez aussi le vieux port." }
       ],
       "refs": [
@@ -945,7 +945,7 @@
       "claim": "区分 nous 上的简单将来时 -rons 与条件式 -rions。",
       "cue": "nous 上则是 -ons 对比 -ions",
       "examples": ["Nous partir{v:ons} demain matin, mais nous partir{v:ions} volontiers plus tôt."],
-      "drills": [{ "s": "S'il y avait moins de bruit, nous travaillerions beaucoup mieux." }],
+      "drills": [{ "s": "S'il y avait moins de bruit pendant l'atelier de demain, nous travaillerions beaucoup mieux." }],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "将来时与条件式复数词尾", "status": "unchecked" }
       ],
