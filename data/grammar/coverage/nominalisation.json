@@ -888,13 +888,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "nom-negation-connectors",
-      "claim": "让步、时间、条件状语从句压缩成名词短语时，分别换用 malgré、lors de / pendant / avant、en cas de 等介词。",
-      "cue": "条件从句（si）改用 en cas de",
+      "claim": "让步从句（bien que）压缩成名词短语用 malgré，条件从句（si）用 en cas de；时间从句按连词逐一对应并保留原句的时间关系：quand / lorsque → lors de（或 à + 名词），pendant que → pendant / durant，avant que → avant，après que → après，dès que → dès。换错介词（如把 pendant que 改成 avant）会改变时间关系。",
+      "cue": "改写后须保留原句的时间关系",
       "examples": [
-        "{p:Malgré} la hausse {p:des} coûts, le projet continue {p:lors de} cette seconde phase."
+        "{p:Malgré} la hausse {p:des} coûts, le projet continue {p:lors de} cette seconde phase.",
+        "Pendant que le pont était fermé, les bus passaient par le quai. → {p:Pendant} la fermeture {p:du} pont, les bus passaient par le quai.",
+        "Avant que le magasin ouvre, les clients attendaient déjà. → {p:Avant} l'ouverture {p:du} magasin, les clients attendaient déjà."
       ],
       "drills": [
-        { "s": "En cas de retard important, la compagnie propose un remboursement intégral." }
+        { "s": "En cas de retard important, la compagnie propose un remboursement intégral." },
+        { "s": "Pendant que la route était fermée, les camions passaient par le village. → Pendant la fermeture de la route, les camions passaient par le village." },
+        { "s": "Avant que le directeur arrive, l'équipe a préparé la salle. → Avant l'arrivée du directeur, l'équipe a préparé la salle." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "让步/时间/条件从句的名词化介词对应", "status": "unchecked" }

@@ -7935,10 +7935,11 @@
           "tier": "advanced",
           "group": "语篇压缩与标题体",
           "h": "状语从句压缩：介词 + 名词短语",
-          "text": "议论文和新闻摘要常把状语从句压缩为「介词短语 + 名词短语」，让句子更紧凑：原因从句（parce que / comme + 句子）改用 {p:en raison de}（中性书面）、{p:à cause de}（负面原因）或 {p:grâce à}（积极原因）+ 名词短语；注意 parce que 是连词，后面不能直接接名词短语。同理，让步从句（bien que）改用 {p:malgré}、时间从句（quand / pendant que）改用 {p:lors de} / {p:pendant} / {p:avant}、条件从句（si）改用 {p:en cas de} + 名词短语。",
+          "text": "议论文和新闻摘要常把状语从句压缩为「介词短语 + 名词短语」，让句子更紧凑：原因从句（parce que / comme + 句子）改用 {p:en raison de}（中性书面）、{p:à cause de}（负面原因）或 {p:grâce à}（积极原因）+ 名词短语；注意 parce que 是连词，后面不能直接接名词短语。同理，让步从句（bien que）改用 {p:malgré}、条件从句（si）改用 {p:en cas de} + 名词短语。\n时间从句要按连词逐一对应，改写后须保留原句的时间关系：quand / lorsque 改用 {p:lors de}（或 {p:à} + 名词，如 à son arrivée），pendant que 改用 {p:pendant} / {p:durant}，avant que 改用 {p:avant}，après que 改用 {p:après}，dès que 改用 {p:dès}。例如 pendant que le pont était fermé 压缩成 pendant la fermeture du pont；若写成 avant la fermeture du pont，说的就变成封桥之前的事，时间关系被改掉。",
           "formula": [
             "原因：parce que + 从句 → {p:en raison de} / {p:à cause de} / {p:grâce à} + 名词短语（parce que 不接名词）",
-            "让步 / 时间 / 条件：bien que → {p:malgré} · quand → {p:lors de} · si → {p:en cas de} + 名词短语"
+            "让步 / 条件：bien que → {p:malgré} · si → {p:en cas de} + 名词短语",
+            "时间（保留原句的时间关系）：quand / lorsque → {p:lors de} · pendant que → {p:pendant} / {p:durant} · avant que → {p:avant} · après que → {p:après}"
           ],
           "ex": [
             [
@@ -7955,6 +7956,16 @@
               "{p:Malgré} la hausse {p:des} coûts, le projet continue {p:lors de} cette seconde phase.",
               "尽管成本上升，项目在第二阶段期间仍继续推进。",
               "让步从句压成 malgré + 名词，时间从句压成 lors de + 名词"
+            ],
+            [
+              "Pendant que le pont était fermé, les bus passaient par le quai. → {p:Pendant} la fermeture {p:du} pont, les bus passaient par le quai.",
+              "桥封闭的那段时间，公交车改走河滨路。→ 封桥期间，公交车改走河滨路。",
+              "pendant que → pendant：两件事同时进行的关系不变；换成 avant 就成了封桥之前"
+            ],
+            [
+              "Avant que le magasin ouvre, les clients attendaient déjà. → {p:Avant} l'ouverture {p:du} magasin, les clients attendaient déjà.",
+              "商店开门之前，顾客已经在等候。→ 商店开门前，顾客已经在等候。",
+              "avant que → avant：「在……之前」的先后关系不变"
             ]
           ]
         },
@@ -8578,6 +8589,8 @@
         { "match": "Dans cette phrase, la traduction désigne le texte traduit déjà publié, et non l'acte de traduire.", "g": "nom-same-verb-diff-sense" },
         { "match": "Le concert en plein air a été reporté parce que l'orage.", "g": "nom-negation-connectors" },
         { "match": "En cas de retard important, la compagnie propose un remboursement intégral.", "g": "nom-negation-connectors" },
+        { "match": "Pendant que la route était fermée, les camions passaient par le village. → Pendant la fermeture de la route, les camions passaient par le village.", "g": "nom-negation-connectors" },
+        { "match": "Avant que le directeur arrive, l'équipe a préparé la salle. → Avant l'arrivée du directeur, l'équipe a préparé la salle.", "g": "nom-negation-connectors" },
         { "match": "Cet employé n'est pas venu à la réunion. → L'absence de cet employé a retardé la décision.", "g": "nom-negation-lack" },
         { "match": "Plusieurs entreprises ne respectent pas la norme.", "g": "nom-negation-lack" },
         { "match": "Le syndicat a clairement dit non à cette proposition. → Le refus du syndicat a surpris la direction.", "g": "nom-negation-lack" },
@@ -11467,10 +11480,11 @@
           "tier": "advanced",
           "group": "il y a、il arrive 与天气钟点",
           "h": "il y a：不随复数变、各时态与时长用法",
-          "text": "{k:il y a} 是纯粹的无人称结构，无论后面的名词是单数还是复数，动词都保持第三人称单数（不能随复数名词写成复数）。常用时态按 avoir 变化：未完成过去时 {k:il y avait}、复合过去时 {k:il y a eu}、简单将来时 {k:il y aura}、条件式 {k:il y aurait}、虚拟式 {k:qu'il y ait}。与情态或半助动词连用时，代词 y 紧贴在不定式 avoir 前：{k:il doit y avoir}、{k:il va y avoir}、{k:il peut y avoir}。\n注意分清 il y a 的三种语义：接名词表「存在」（il y a du vent）；「{k:il y a} + 时长」表「……以前」（il y a trois jours）；「{k:il y a} + 时长 + {k:que}」表「持续至今已经……」（il y a deux semaines que…）。",
+          "text": "{k:il y a} 是纯粹的无人称结构，无论后面的名词是单数还是复数，动词都保持第三人称单数（不能随复数名词写成复数）。常用时态按 avoir 变化：未完成过去时 {k:il y avait}、复合过去时 {k:il y a eu}、简单将来时 {k:il y aura}、条件式 {k:il y aurait}、虚拟式 {k:qu'il y ait}。与情态或半助动词连用时，代词 y 紧贴在不定式 avoir 前：{k:il doit y avoir}、{k:il va y avoir}、{k:il peut y avoir}。\n注意分清 il y a 的三种语义：接名词表「存在」（il y a du vent）；「{k:il y a} + 时长」表「……以前」（il y a trois jours）；「{k:il y a} + 时长 + {k:que}」把时长提到句首，意思要看从句的时态：从句用现在时，表示状态或动作持续至今（il y a deux ans qu'il habite ici，他现在还住在这里）；从句用复合过去时，表示事情发生至今已有多久（il y a deux ans qu'il est parti，离开是两年前已经完成的事），「多久没做某事」的否定句也归这一类（il y a deux ans que je ne l'ai pas vu）。",
           "formula": [
             "单数不变：il y {v:a} / {v:avait} / {v:a eu} / {v:aura} / {v:aurait} / qu'il y {v:ait} · {k:il doit / va y avoir}",
-            "三种意思：存在（il y a + 名词）· 多久以前（il y a + 时长）· 持续至今（il y a + 时长 + que）"
+            "三种意思：存在（il y a + 名词）· 多久以前（il y a + 时长）· 时长提前（il y a + 时长 + que）",
+            "{k:il y a} + 时长 + {k:que} + 现在时 = 持续至今 · + 复合过去时 = 发生至今已有多久（含 ne … pas「多久没做」）"
           ],
           "ex": [
             [
@@ -11491,7 +11505,17 @@
             [
               "Il est parti {k:il y a} trois jours, mais {k:il y a} deux semaines {k:que} son dossier attend.",
               "他是三天前出发的，但他的材料已经等了两周。",
-              "il y a + 时长 = 以前；il y a + 时长 + que = 持续至今"
+              "il y a + 时长 = 以前；il y a + 时长 + que + 现在时 attend = 持续至今"
+            ],
+            [
+              "{k:Il y a} deux ans {k:qu'}il {v:habite} ici.",
+              "他在这里已经住了两年。",
+              "从句用现在时 habite：状态持续至今，他现在还住在这里"
+            ],
+            [
+              "{k:Il y a} deux ans {k:qu'}il {v:est parti}.",
+              "他离开已经两年了。",
+              "从句用复合过去时 est parti：离开是两年前完成的事，说的是事发至今已有两年"
             ]
           ]
         },
@@ -11941,6 +11965,8 @@
         { "match": "Les organisateurs craignent qu'il y ait trop peu de places dans la salle.", "g": "imp-il-y-a-forms" },
         { "match": "Les rues sont désertes : il doit y avoir un problème sur la ligne de métro.", "g": "imp-il-y-a-forms" },
         { "match": "Il a quitté l'entreprise il y a cinq ans, et il dirige aujourd'hui son propre atelier.", "g": "imp-il-y-a-forms" },
+        { "match": "Il y a dix ans que mes parents habitent ce village, et ils n'ont aucune envie d'en partir.", "g": "imp-il-y-a-forms" },
+        { "match": "Il y a trois ans que Claire a quitté Lyon, et elle n'y est jamais revenue.", "g": "imp-il-y-a-forms" },
         { "match": "En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "g": "imp-il-arrive" },
         { "match": "Il arrive que les trains soient retardés par les travaux nocturnes.", "g": "imp-il-arrive" },
         { "match": "Quand je travaille tard, il m'arrive d'oublier l'heure du dîner.", "g": "imp-il-arrive" },

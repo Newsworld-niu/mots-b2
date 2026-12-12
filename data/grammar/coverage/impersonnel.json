@@ -1002,13 +1002,17 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "imp-il-y-a-forms",
-      "claim": "区分 il y a 的三种语义：接名词表存在、il y a + 时长表「……以前」、il y a + 时长 + que 表「持续至今已经……」。",
+      "claim": "区分 il y a 的三种语义：接名词表存在；il y a + 时长表「……以前」；il y a + 时长 + que 把时长提到句首，意思看从句时态：接现在时表状态或动作持续至今（il y a deux ans qu'il habite ici），接复合过去时表事情发生至今已有多久（il y a deux ans qu'il est parti），「多久没做某事」的否定句（il y a … que je ne l'ai pas vu）也归后一类。",
       "cue": "注意分清 il y a 的三种语义",
       "examples": [
-        "Il est parti {k:il y a} trois jours, mais {k:il y a} deux semaines {k:que} son dossier attend."
+        "Il est parti {k:il y a} trois jours, mais {k:il y a} deux semaines {k:que} son dossier attend.",
+        "{k:Il y a} deux ans {k:qu'}il {v:habite} ici.",
+        "{k:Il y a} deux ans {k:qu'}il {v:est parti}."
       ],
       "drills": [
-        { "s": "Il a quitté l'entreprise il y a cinq ans, et il dirige aujourd'hui son propre atelier." }
+        { "s": "Il a quitté l'entreprise il y a cinq ans, et il dirige aujourd'hui son propre atelier." },
+        { "s": "Il y a dix ans que mes parents habitent ce village, et ils n'ont aucune envie d'en partir." },
+        { "s": "Il y a trois ans que Claire a quitté Lyon, et elle n'y est jamais revenue." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "il y a 表示存在、过去时间与持续时长", "status": "unchecked" }

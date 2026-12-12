@@ -639,6 +639,28 @@
         "g": "nom-negation-connectors"
       },
       {
+        "s": "Pendant que la route était fermée, les camions passaient par le village. → [Pendant] la fermeture de la route, les camions passaient par le village.",
+        "z": "公路封闭的那段时间，卡车改从村里走。→ 公路封闭期间，卡车改从村里走。",
+        "x": [
+          ["Avant", "avant 对应 avant que：说的会变成封路之前的事，把原句「封路期间」的同时关系改掉了"],
+          ["Pendant que", "pendant que 是连词，后面须接带动词的从句，不能直接接名词短语 la fermeture de la route"],
+          ["Quand", "quand 是连词，后面须接带动词的从句，不能直接接名词短语 la fermeture de la route"]
+        ],
+        "y": "时间从句压缩成名词短语要保留原句的时间关系：pendant que（同时）对应介词 pendant + 名词 → Pendant",
+        "g": "nom-negation-connectors"
+      },
+      {
+        "s": "Avant que le directeur arrive, l'équipe a préparé la salle. → [Avant] l'arrivée du directeur, l'équipe a préparé la salle.",
+        "z": "主任到达之前，团队把会议室布置好了。→ 主任到达前，团队把会议室布置好了。",
+        "x": [
+          ["Lors de", "lors de 对应 quand / lorsque：说的会变成主任到达之时才布置，把原句「到达之前」的先后关系改掉了"],
+          ["Après", "après 对应 après que：说的会变成主任到达之后才布置，与原句「到达之前」的先后关系相反"],
+          ["Avant que", "avant que 是连词，后面须接带动词的从句，不能直接接名词短语 l'arrivée du directeur"]
+        ],
+        "y": "时间从句压缩成名词短语要保留原句的时间关系：avant que（在……之前）对应介词 avant + 名词 → Avant",
+        "g": "nom-negation-connectors"
+      },
+      {
         "s": "Cet employé n'est pas venu à la réunion. → [L'absence] de cet employé a retardé la décision.",
         "z": "这名员工没来开会。→ 这名员工的缺席推迟了决定。",
         "x": [
@@ -1127,11 +1149,33 @@
         "s": "Il a quitté l'entreprise [il y a] cinq ans, et il dirige aujourd'hui son propre atelier.",
         "z": "他五年前离开了公司，如今经营着自己的工作室。",
         "x": [
-          ["il y a que", "表示「五年前」用 il y a + 时长（不带 que）；表持续至今的 il y a … que 须把时长放在 il y a 与 que 之间，不能写成 il y a que cinq ans"],
+          ["il y a que", "表示「五年前」用 il y a + 时长（不带 que）；带 que 的结构须把时长放在 il y a 与 que 之间、后面再接从句（il y a cinq ans que…），不能写成 il y a que cinq ans"],
           ["il y a eu", "il y a + 时长表「多久以前」固定用现在时 il y a，不能随过去动作改成复合过去时 il y a eu"],
           ["dans", "dans cinq ans 表示「五年后」，与复合过去时 a quitté 及 aujourd'hui 冲突"]
         ],
-        "y": "il y a + 时长（不带 que）表示「多久以前」，区别于 il y a … que（持续至今）→ il y a",
+        "y": "il y a + 时长（不带 que）表示「多久以前」，区别于把时长提到句首、后接从句的 il y a + 时长 + que → il y a",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Il y a dix ans que mes parents [habitent] ce village, et ils n'ont aucune envie d'en partir.",
+        "z": "我父母在这个村子已经住了十年，一点也不想搬走。",
+        "x": [
+          ["ont habité", "复合过去时会把「住在这个村子」说成已经结束的事，与后半句（现在仍住着、不想搬走）矛盾；状态持续至今，从句用现在时"],
+          ["habitaient", "未完成过去时要配以过去某一刻为参照的 il y avait … que；这里是现在时 il y a，后半句也说明他们现在仍住着，须用现在时"],
+          ["habiteront", "这个句型从现在往回量时长，从句不用将来时；状态持续至今用现在时"]
+        ],
+        "y": "il y a + 时长 + que + 现在时：状态持续至今（他们现在还住在这个村子）→ habitent",
+        "g": "imp-il-y-a-forms"
+      },
+      {
+        "s": "Il y a trois ans que Claire [a quitté] Lyon, et elle n'y est jamais revenue.",
+        "z": "克莱尔离开里昂已经三年了，她再也没有回来过。",
+        "x": [
+          ["quitte", "现在时表示状态或动作持续至今，而「离开里昂」是三年前一次完成的事（后半句说她再没回来过），须用复合过去时"],
+          ["avait quitté", "愈过去时要配以过去某一刻为参照的 il y avait … que；这里是以现在为参照的 il y a，用复合过去时"],
+          ["quittera", "这个句型从现在往回量时长，从句不用将来时；已经完成的事用复合过去时"]
+        ],
+        "y": "il y a + 时长 + que + 复合过去时：事情（离开里昂）已经完成，说的是发生至今已有三年 → a quitté",
         "g": "imp-il-y-a-forms"
       },
       {
