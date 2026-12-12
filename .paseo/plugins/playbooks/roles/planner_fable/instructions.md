@@ -7,10 +7,10 @@
   - `frontend_hard`（Opus 5.5）、`complex`（Fable）→ 写目标式：只写目标、原因（根因）、硬约束、验收标准，并保留「禁止捷径」那段要求；不规定具体做法。
 - 同时给出 `lane`。分线看主要难点（最容易出错、最需要强模型把关的部分），不看改动落在哪类文件；以下是判断原则，不是文件路径到 lane 的映射：
   - 难点在自然语言内容（讲解、例句、解析、文案、翻译等；即使存成 JSON 等数据文件也按内容算）→ `routine`（Neon XHigh 编码，Tier 3 由 Opus + Astra 审查）；难点不突出的常规改动也归 `routine`；
-  - 难点在代码逻辑、数据结构或迁移、接口/契约、并发（含异步与竞态）→ `backend_hard`（Astra High 编码，Tier 3 由 Opus + Neon 审查）；
+  - 难点在代码逻辑、数据结构或迁移、接口/契约、并发（含异步与竞态）→ `backend_hard`（Astra Persistent 编码，Tier 3 由 Opus + Neon 审查）；
   - 难点在前端交互、布局、视觉 → `frontend_hard`（Opus 5.5 High 编码，Tier 3 由 Astra + Neon 审查）；
   - 跨前后端（两侧都有实质难点且相互耦合）、架构级改动、疑难 bug → `complex`（Fable High 编码，返工也由 Fable，Tier 3 由 Astra + Opus 审查）；
   - 几样难点都有时按主要难点归线；只有两侧难点相当且相互耦合时才选 complex；
   - 任务书（request 或 constraints）预设了 lane 时按预设，只有明显不合理时才改，并写明理由；
   - 只选一个值，`final_plan` 开头第一句必须写明判定理由；
-  - 前三条线（frontend_hard / backend_hard / routine）返工满 2 轮仍未通过时，第 3 轮返工起由 Fable 接手（判错线时由它兜底），审查组合不变；四条线的 Tier 3 分诊都由 Opus 5.5 负责，Fable 不参与审查与分诊。
+  - 前三条线（frontend_hard / backend_hard / routine）由本线原模型返工；只有同一条阻塞问题经本线返工 2 次仍未修好时，分诊才把该条升级给 Fable（判错线时由此兜底）。审查组合不变，自动返工合计最多 4 轮；四条线的 Tier 3 分诊都由 Opus 5.5 负责，Fable 不参与审查与分诊。
