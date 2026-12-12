@@ -1913,7 +1913,7 @@ test("clause batch (Batch 9) tiered points: all 94 tagAliases, sectionForTag, ta
 test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overlay mapping, dual-alias 20-answer fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
     comparatif: 1,
-    anteriorite: 13,
+    anteriorite: 14,
     "cause-consequence": 5,
     "opposition-concession": 7,
     but: 4,

@@ -702,9 +702,9 @@
           ],
           "ex": [
             [
-              "Ils {v:auraient préféré} rester chez eux.",
-              "他们本来更想留在家里。",
-              "avoir 条件式 auraient + 过去分词 préféré"
+              "Sans cette entorse hier, il {v:aurait couru} le marathon et elle {v:aurait monté} les cartons seule.",
+              "要不是昨天扭伤了脚，他本来会去跑马拉松，她也会一个人把纸箱搬上楼。",
+              "运动方式动词 courir 与带直宾的双向动词 monter les cartons 均用 avoir"
             ],
             [
               "Elle {v:aurait été} ravie, et nous {v:aurions marché} ensemble.",
@@ -717,9 +717,9 @@
               "venir 用 être，与阴性单数 elle 配合"
             ],
             [
-              "Ces lettres, je {c:les} {v:aurais} écrit{a:es} plus tôt.",
-              "这些信我本来会更早写完的。",
-              "前置直宾 les 指阴性复数 lettres → écrites；j'aurais 带 -s"
+              "Ces lettres, je {c:les} {v:aurais} déjà écrit{a:es} plus tôt.",
+              "这些信我本来早就写完了。",
+              "前置直宾 les 指阴性复数 lettres → écrites；短副词 déjà 夹在助动词与分词间；j'aurais 带 -s"
             ],
             [
               "Nous nous {v:serions} tromp{a:és} de chemin sans cette carte.",
@@ -729,17 +729,17 @@
             [
               "Elles ne {c:se} {v:seraient} pas parlé, mais les lettres qu'elles {c:se} {v:seraient} écrit{a:es} auraient tout éclairci.",
               "她们本来不会互相对话，但她们互写的信原本能把一切说清。",
-              "se parler 间宾不配合；se écrire 另有前置直宾 que → écrites"
+              "se parler 间宾不配合；s'écrire 另有前置直宾 que → écrites"
             ],
             [
-              "Je ne {c:lui} {v:aurais} pas encore répondu sans ton appel.",
-              "要不是你打来电话，我本来还没回复他。",
-              "否定 ne … pas 包围前置代词 lui 与助动词，短副词 encore 置于 pas 与分词之间"
+              "J'{v:aurais} bien {v:aidé} Paul, mais je ne {c:lui} {v:aurais} pas encore répondu sans ton appel.",
+              "我本来很愿意帮保罗，但要不是你打来电话，我本来还没回复他。",
+              "肯定句短副词 bien 夹在助动词与分词间；否定 ne … pas 包围前置代词 lui 与助动词，encore 在 pas 后"
             ],
             [
-              "Il a fait tous les efforts qu'il {v:aurait dû}.",
-              "他付出了他本该付出的一切努力。",
-              "dû 后省略不定式 faire，过去分词不与前置直宾 efforts 配合"
+              "Elle a rendu tous les services qu'elle {v:aurait pu}, tous ceux qu'elle {v:aurait dû} et tous ceux qu'elle {v:aurait voulu}.",
+              "凡是她本能够、本该或本想帮的忙，她全都帮了。",
+              "情态动词 pu、dû、voulu 后省略不定式时，过去分词均不与前置直宾配合"
             ]
           ]
         },
@@ -748,7 +748,7 @@
           "tier": "core",
           "group": "构成与核心假设",
           "h": "si + 愈过去时 → 条件式过去时",
-          "text": "设想与过去事实相反的条件，且假设的结果同样落在过去（「当初要是……就会……」），条件从句用「{k:si} + 愈过去时」，主句用条件式过去时；主句在前、si 从句在后时搭配不变（Nous serions partis plus tôt si…）。表示「如果」的条件 si 从句不用条件式（不说 *Si j'aurais su）。同一搭配也用于过去让步反事实的「{k:même si} + 愈过去时 → 条件式过去时」（就算当初……也还是会……），以及省略主句表达强烈遗憾的「{k:Si seulement} + 愈过去时 !」（当初要是……该多好！）。",
+          "text": "设想与过去事实相反的条件，且假设的结果同样落在过去（「当初要是……就会……」），条件从句用「{k:si} + 愈过去时」，主句用条件式过去时；主句在前、si 从句在后时搭配不变（Nous serions partis plus tôt si…）。表示「如果」的条件 si 从句不用条件式（不说 *Si j'aurais su）；并列条件从句中用 {k:et que} 代替第二个条件 si 时，仍受条件从句限制，后面不可接条件式（并列语式详情见细节层）。同一搭配也用于过去让步反事实的「{k:même si} + 愈过去时 → 条件式过去时」（就算当初……也还是会……），以及省略主句表达强烈遗憾的「{k:Si seulement} + 愈过去时 !」（当初要是……该多好！）。",
           "formula": [
             "{k:Si} / {k:Même si} + 愈过去时 , 主句条件式过去时（两句可换序）",
             "省略主句表遗憾：{k:Si seulement} + 愈过去时 !"
@@ -778,6 +778,11 @@
               "{k:Si seulement} tu m'{v:avais prévenu} avant la réunion !",
               "你要是在开会前提醒我就好了！",
               "Si seulement + 愈过去时省略主句表强烈遗憾"
+            ],
+            [
+              "{k:Si} les travaux avancent bien {k:et que} la salle {v:soit} prête vendredi, nous ouvrirons samedi.",
+              "如果工程进展顺利且场馆周五准备就绪，我们周六就开放。",
+              "代替第二个条件 si 的 et que 仍受条件从句限制，不可接条件式"
             ]
           ]
         },
@@ -811,6 +816,11 @@
               "Elle ignorait {k:si} le colis {v:serait arrivé} avant vendredi.",
               "她当时不知道包裹周五前会不会已经送到。",
               "过去主句下的间接疑问 si，从过去视角看将来完成"
+            ],
+            [
+              "{k:Si} tu {v:avais pris} le train de 8 h hier, tu {v:serais arrivé} à l'heure.",
+              "要是你昨天坐了八点的火车，你本来会准时到达的。",
+              "过去反事实假设：si + 愈过去时配条件式过去时（带过去锚 hier）"
             ]
           ]
         },
@@ -854,6 +864,16 @@
               "Sans ce freinage brusque, on {v:aurait pu} avoir un grave accident.",
               "要不是那脚急刹车，我们差点就出大事故了。",
               "aurait pu 在险情语境下表示「差点发生」"
+            ],
+            [
+              "J'{v:aurais voulu} te voir hier ; j'{v:aurais préféré} partir plus tôt.",
+              "我昨天本想见你；我本来更想早点出发。",
+              "aurais voulu / aurais préféré + 不定式表遗憾"
+            ],
+            [
+              "J'{v:aurais préféré} {k:que} le directeur {v:vienne} lui-même hier.",
+              "我本来更希望主任昨天亲自来。",
+              "异主语：aurais préféré que + 虚拟式（不接条件式）"
             ]
           ]
         },
@@ -1084,6 +1104,16 @@
               "Tu m'{v:aurais appelé}, je {v:serais venu} tout de suite.",
               "你要是给我打个电话，我当时立刻就来了。",
               "两个并列条件式直接代替 si 条件从句"
+            ],
+            [
+              "{p:Avec} un peu plus de temps hier, nous {v:aurions terminé} ce dossier.",
+              "昨天要是再多一点时间，我们本来会做完这份材料的。",
+              "avec + 名词代替肯定 si 从句，配条件式过去时"
+            ],
+            [
+              "La mairie a renforcé la digue en automne ; {k:autrement}, le quai {v:aurait été} inondé.",
+              "市政府秋天加固了堤坝；否则码头早就淹了。",
+              "autrement 与 sinon 同义，引出过去反事实后果"
             ]
           ]
         },
@@ -1544,6 +1574,7 @@
           "match": "Si j'avais su, je serais venu plus tôt.",
           "g": "cp-si-past",
           "e": {
+            "viendrai": "此处条件从句 Si j'avais su 为愈过去时（过去反事实假设），主句须用条件式过去时，不能配简单将来时",
             "suis venu": "复合过去时陈述已经发生的事实，与从句 Si j'avais su 的过去反事实假设矛盾"
           }
         },
@@ -1551,6 +1582,7 @@
           "match": "Si tu m'avais appelé, je t'aurais aidé.",
           "g": "cp-si-past",
           "e": {
+            "aiderai": "此处条件从句 Si tu m'avais appelé 为愈过去时（过去反事实假设），主句须用条件式过去时，不能配简单将来时",
             "ai aidé": "复合过去时陈述实际发生过的事，与从句 Si tu m'avais appelé 的过去反事实假设矛盾"
           }
         },
@@ -1799,11 +1831,17 @@
         },
         {
           "match": "Si les billets d'avion coûtaient moins cher cet été, nous partirions au Japon en août.",
-          "g": "cp-si-three"
+          "g": "cp-si-three",
+          "e": {
+            "partirons": "此处条件从句为 si + 未完成过去时 coûtaient（非现实假设），主句须用条件式现在时，不能配简单将来时"
+          }
         },
         {
           "match": "Si les arbitres avaient consulté la vidéo pendant le match d'hier, ils auraient annulé ce but.",
-          "g": "cp-si-three"
+          "g": "cp-si-three",
+          "e": {
+            "annuleront": "此处条件从句为 si + 愈过去时 avaient consulté 且有时间词 hier（过去反事实假设），主句须用条件式过去时，不能配简单将来时"
+          }
         },
         {
           "match": "Si tu habitais plus près du centre-ville, tu mettrais dix minutes à pied pour aller au travail.",
@@ -1820,8 +1858,9 @@
         {
           "match": "Le dernier métro venait de partir : j'ai dû rentrer à pied sous une pluie battante.",
           "g": "cp-aurais-du-vs-ai-du",
+          "h": "devoir（陈述过去实际被迫如此）",
           "e": {
-            "aurais dû": "前文 venait de partir 陈述过去事实，此处说实际被迫步行，aurais dû 反而表示「本该走却没走」"
+            "aurais dû": "按提示陈述过去实际被迫步行，而条件式过去时 aurais dû 意为「本该走回去却没走」，语义相反"
           }
         },
         {
@@ -1956,6 +1995,18 @@
           "g": "cp-formation"
         },
         {
+          "match": "Sans cette panne d'ascenseur hier, nous aurions monté tous les cartons au troisième étage.",
+          "g": "cp-formation"
+        },
+        {
+          "match": "Sans cet imprévu hier, j'aurais bien visité cette exposition.",
+          "g": "cp-formation"
+        },
+        {
+          "match": "Elle a mené toutes les démarches qu'elle aurait pu ou voulu avant son départ.",
+          "g": "cp-formation"
+        },
+        {
           "match": "Sans cette erreur d'horaire hier, j'aurai pris le train de neuf heures.",
           "g": "cp-formation"
         },
@@ -1968,7 +2019,7 @@
           "g": "cp-si-past"
         },
         {
-          "match": "Même si les ingénieurs avaient renforcé la digue, la crue d'hier aurait inondé le quai.",
+          "match": "Les travaux n'ont pas eu lieu : même si les ingénieurs avaient renforcé la digue, la crue d'hier aurait inondé le quai.",
           "g": "cp-si-past"
         },
         {
@@ -1992,7 +2043,7 @@
           "g": "cp-si-three"
         },
         {
-          "match": "Vu la foule au musée hier, j'aurais préféré visiter l'exposition un mardi matin.",
+          "match": "J'ai pris le train de nuit hier, mais j'aurais préféré partir le matin même.",
           "g": "cp-regret-reproach"
         },
         {
@@ -2005,6 +2056,10 @@
         },
         {
           "match": "Heureusement que tu as ralenti devant le verglas : sans cela, la voiture aurait pu quitter la route.",
+          "g": "cp-regret-reproach"
+        },
+        {
+          "match": "Le freinage a arrêté la voiture à un mètre du mur : heureusement, car nous aurions pu avoir un grave accident.",
           "g": "cp-regret-reproach"
         },
         {
@@ -2101,14 +2156,18 @@
         },
         {
           "match": "Si les travaux avancent bien et que la salle soit prête vendredi, nous ouvrirons dès samedi.",
-          "g": "cp-et-que"
+          "g": "cp-si-past"
         },
         {
           "match": "Si tu passes par Nantes et que tu as une heure libre jeudi, nous déjeunerons ensemble.",
-          "g": "cp-et-que"
+          "g": "cp-si-past"
         },
         {
           "match": "Si le dossier arrive demain et que nous avons le temps de le relire, nous le validerons vendredi.",
+          "g": "cp-et-que"
+        },
+        {
+          "match": "Si tu passes par Lyon et si tu as une heure libre vendredi, nous déjeunerons ensemble.",
           "g": "cp-et-que"
         },
         {
@@ -2159,7 +2218,7 @@
         "句中有 quand、lorsque、dès que、aussitôt que、une fois que、après que、tant que（多用于否定句）引导时间从句，且主句是简单将来时或面向将来的命令式吗？ → 若强调从句动作先于主句完成，规范书面和考试中用先将来时（口语里也听得到复过或现在时；与主句同时、仅述将来事件或状态动词用简单将来时完全合法；主句为现在时表习惯则配复合过去时，为过去时则配愈过去时；avant que 接虚拟式过去时，不接先将来时）",
         "句中有 dans + 时长、d'ici / avant + 将来节点，或是根据眼前线索对已发生之事作推测（「想必是……」）吗？ → 是：用先将来时（单纯陈述将来事件本身仍可用简单将来时；推测过去与 a dû + 不定式同义；区分 dans + 时长「届时」与 en + 时长「耗时」）",
         "需要区分先将来时与条件式过去时吗？ → 将来计划、将来时间从句或对过去的推测用先将来时（aurai / serai，je 无 -s）；与过去事实相反的假设、遗憾或未证实消息用条件式过去时（aurais / serais，je 有 -s）",
-        "确定用先将来时后怎么构成与配合？ → 助动词 avoir / être（分工同复合过去时）变简单将来时 + 过去分词；宾语代词在助动词前，否定 ne … pas 包围前置代词和助动词，déjà、bien、tout 等短副词置于助动词与过去分词之间；être 非代动词与主语配合，avoir 仅遇普通前置直宾才配合，代动词区分自反代词作直宾还是间宾"
+        "确定用先将来时后怎么构成与配合？ → 助动词 avoir / être（分工同复合过去时）变简单将来时 + 过去分词；宾语代词在助动词前，否定 ne … pas 包围前置代词和助动词，déjà、bien 等短副词以及作直宾的不定代词 tout 置于助动词与过去分词之间；être 非代动词与主语配合，avoir 仅遇普通前置直宾才配合，代动词区分自反代词作直宾还是间宾"
       ],
       "walk": {
         "s": "Dès que les deux directrices seront rentrées de Bruxelles, nous signerons l'accord ; si le service juridique a déjà vérifié les clauses, j'aurai envoyé la version finale d'ici vendredi.",
@@ -2189,7 +2248,7 @@
           "tier": "core",
           "group": "构成与核心用法",
           "h": "构成、助动词、否定与代词语序",
-          "text": "先将来时由助动词 {v:avoir} 或 {v:être} 的简单将来时加上动词的过去分词构成，助动词分工与复合过去时一致（如 arriver、partir、venir 及代词式动词用 être，用 être 的非代词式动词过去分词与主语性数配合，不可误用 avoir）。语序上，宾语代词放在助动词之前（je le lui aurai envoyé）；否定词 {k:ne} … {k:pas} 包围前置代词和助动词（je n'aurai pas fini）；déjà、bien、tout、encore 等常用短副词置于助动词与过去分词之间，否定句中放在 pas 之后。",
+          "text": "先将来时由助动词 {v:avoir} 或 {v:être} 的简单将来时加上动词的过去分词构成，助动词分工与复合过去时一致（如 arriver、partir、venir 及代词式动词用 être，用 être 的非代词式动词过去分词与主语性数配合，不可误用 avoir）。语序上，宾语代词放在助动词之前（je le lui aurai envoyé）；否定词 {k:ne} … {k:pas} 包围前置代词和助动词（je n'aurai pas fini）；déjà、bien、encore 等常用短副词以及作直接宾语的不定代词 tout（位置同短副词）置于助动词与过去分词之间，否定句中放在 pas 之后。",
           "formula": [
             "主语 + {v:avoir} / {v:être}（简单将来时）+ 过去分词",
             "语序：主语 + {k:ne} + 前置代词 + 助动词 + {k:pas} + (déjà / bien / tout) + 过去分词"
@@ -2218,7 +2277,12 @@
             [
               "D'ici ce soir, elle {v:aura} tout {v:rangé}.",
               "到今晚之前，她就会把一切都收拾好了。",
-              "短副词 tout 放在助动词 aura 与过去分词 rangé 之间"
+              "不定代词 tout 位置同短副词，放在助动词 aura 与过去分词 rangé 之间"
+            ],
+            [
+              "D'ici demain soir, ils {v:auront} bien {v:compris} la consigne.",
+              "到明晚之前，他们就会充分理解要求了。",
+              "短副词 bien 放在助动词 auront 与过去分词 compris 之间"
             ]
           ]
         },
@@ -2264,9 +2328,14 @@
               "主句未完成过去时表过去习惯 → 先完成动作配愈过去时"
             ],
             [
-              "À l'oral : « {k:Quand} tu {v:as fini} ton café, on partira. »",
-              "口语里会听到：「等你喝完咖啡，我们就走。」",
-              "口语时间从句也听得到复合过去时，读到能认"
+              "À l'oral : « {k:Quand} tu {v:as fini} ton café, on partira ; {k:quand} tu {v:arrives} demain, appelle-moi. »",
+              "口语里会听到：「等你喝完咖啡，我们就走；明天你到了就给我打电话。」",
+              "口语时间从句也听得到复合过去时或现在时，读到能认"
+            ],
+            [
+              "{k:Lorsqu'}elle {v:aura signé} ce texte, nous l'enverrons, et {k:aussitôt qu'}il {v:sera arrivé}, nous commencerons.",
+              "等她签完这份文本我们就寄出，他一到我们就开始。",
+              "lorsque 与 aussitôt que 引导将来先完成时间从句，规范书面用先将来时"
             ]
           ]
         },
@@ -2305,6 +2374,11 @@
               "J'{v:espère} qu'il {v:aura reçu} ma lettre avant vendredi.",
               "我希望他周五前已经收到我的信了。",
               "espérer que 肯定句接直陈式先将来时表期望已完成"
+            ],
+            [
+              "{p:Avant} la fin du mois, nous {v:aurons réglé} toutes ces factures.",
+              "月底之前，我们就会把这些发票全部结清。",
+              "avant + 将来节点配先将来时强调届时已完成"
             ]
           ]
         },
@@ -2332,7 +2406,17 @@
             [
               "D'ici demain soir, elles {c:se} {v:seront} parl{a:é}, mais les lettres qu'elles {c:se} {v:seront} écrit{a:es} resteront privées.",
               "到明晚前她们就已经谈过话了，但她们互写的信仍会保密。",
-              "se parler 间宾不配合；se écrire 另有前置直宾 que → écrites"
+              "se parler 间宾不配合；s'écrire 另有前置直宾 que → écrites"
+            ],
+            [
+              "Dès que Claire {v:sera descendue} du train, nous {v:serons sortis} sur le quai.",
+              "克莱尔一下火车，我们就已经走出站台了。",
+              "双向动词 descendre、sortir 不及物时用 être 并与主语配合"
+            ],
+            [
+              "D'ici midi, elle {v:aura monté} les valises et {v:aura sorti} les chaises sur la terrasse.",
+              "中午前，她就会把箱子搬上去并把椅子搬到露台。",
+              "双向动词 monter、sortir 带直接宾语时改用 avoir"
             ]
           ]
         },
@@ -2422,6 +2506,11 @@
               "Les volets sont fermés : nos voisins {v:seront partis} tôt ce matin.",
               "百叶窗关着：邻居们想必今早就动身了。",
               "être 动词先将来时表过去推测"
+            ],
+            [
+              "{p:Selon} la radio locale, le conducteur {v:aurait oublié} de serrer le frein.",
+              "据当地电台称，司机可能忘了拉手刹。",
+              "有消息来源（selon）的未证实转述用条件式过去时，区别于先将来时个人推测"
             ]
           ]
         },
@@ -2742,11 +2831,15 @@
         },
         {
           "match": "Une fois que les deux candidates se seront inscrites sur la plateforme, elles recevront une confirmation.",
-          "g": "fa-agreement"
+          "g": "fa-agreement",
+          "h": "s'inscrire（规范书面语，强调先完成注册，用先将来时）",
+          "y": "按提示用先将来时强调先完成注册（单纯陈述将来事件时简单将来时 s'inscriront 也可）：代词式动词 s'inscrire 用 être（se seront），se 作直接宾语与阴性复数主语配合，inscrire 的过去分词为 inscrit → se seront inscrites"
         },
         {
           "match": "Voici la brochure : une fois que je l'aurai traduite, le graphiste la mettra en page.",
-          "g": "fa-agreement"
+          "g": "fa-agreement",
+          "h": "traduire（规范书面语，强调先完成翻译，用先将来时）",
+          "y": "按提示用先将来时强调先完成翻译（单纯陈述将来事件时简单将来时 traduirai 也可）：traduire 用 avoir（aurai，无 -s），前置直接宾语 l' 指阴性单数 la brochure，不规则过去分词 traduit 配合写成 traduite → aurai traduite"
         },
         {
           "match": "Une fois que les invités s'auront installés dans la salle, la conférence commencera.",
@@ -2804,13 +2897,14 @@
         {
           "match": "Une fois que vous aurez vérifié les chiffres du bilan demain matin, transmettez-les au service comptable.",
           "g": "fa-time-clause",
-          "h": "vérifier，规范书面语"
+          "h": "vérifier（规范书面语，强调先核对完，用先将来时）",
+          "y": "demain matin 与面向将来的命令式（transmettez-les）指明将来安排，按提示用先将来时强调先核对完（口语里也听得到复合过去时；单纯陈述将来事件时简单将来时 vérifierez 也可）→ aurez vérifié"
         },
         {
           "match": "Après que la déléguée sera revenue de Genève, nous tiendrons une conférence de presse.",
           "g": "fa-apres-tant-que",
-          "h": "revenir，规范书面语（强调先回来再开会）",
-          "y": "规范书面和考试中 après que 接直陈式（口语里也听得到虚拟式）；主句 tiendrons 是将来时，先完成的动作用先将来时；revenir 用 être，与阴性主语 la déléguée 配合 → sera revenue"
+          "h": "revenir（规范书面语，强调先回来，用先将来时）",
+          "y": "规范书面和考试中 après que 接直陈式（口语里也听得到虚拟式）；主句 tiendrons 是将来时，按提示用先将来时强调先回来（单纯陈述将来事件时简单将来时 reviendra 也可）；revenir 用 être，与阴性主语 la déléguée 配合 → sera revenue"
         },
         {
           "match": "Une fois que le conservatoire publiera la liste des admis, les candidats retenus pourront s'inscrire aux cours.",
@@ -2901,14 +2995,14 @@
         {
           "match": "Une fois que tu auras obtenu ton diplôme, tu pourras postuler à ce poste.",
           "g": "fa-time-clause",
-          "h": "obtenir，规范书面语",
-          "y": "主句 pourras 是简单将来时，规范书面和考试中 une fois que 引导先完成的动作用先将来时（口语里也听得到复合过去时）→ auras obtenu"
+          "h": "obtenir（规范书面语，强调先拿到文凭，用先将来时）",
+          "y": "主句 pourras 是简单将来时，按提示用先将来时强调先拿到文凭（口语里也听得到复合过去时；单纯陈述将来事件时简单将来时 obtiendras 也可）→ auras obtenu"
         },
         {
           "match": "Une fois que les candidats ont remis leur dossier, l'équipe de recrutement programmera les entretiens.",
           "g": "fa-time-clause",
-          "h": "按规范书面语判断：划线部分对吗？有错就改正",
-          "y": "主句 programmera 是简单将来时，规范书面和考试中 une fois que 引导先完成的动作须改用先将来时（口语里也听得到复合过去时）→ auront remis"
+          "h": "按规范书面语判断（强调先交齐材料，用先将来时）：划线部分对吗？有错就改正",
+          "y": "主句 programmera 是简单将来时，按提示用先将来时强调先交齐材料（口语里也听得到复合过去时；若仅陈述将来事件本身，简单将来时 remettront 也可）→ auront remis"
         },
         {
           "match": "D'habitude, quand elle a fini ses cours, elle reste travailler à la bibliothèque.",
@@ -2916,7 +3010,9 @@
         },
         {
           "match": "Quand les chercheurs ont analysé les données, ils rédigent la synthèse.",
-          "g": "fa-time-clause"
+          "g": "fa-time-clause",
+          "h": "把这句话从一般习惯改成将来的具体安排（主句用简单将来时，从句用先将来时保留先完成义，保持原句语序）",
+          "y": "主句改成简单将来时（rédigeront），从句按提示保留原句复合过去时的先完成义，相应改为先将来时（auront analysé）"
         },
         {
           "match": "Dès que j'aurai relu les épreuves de l'article, je te les renverrai.",
@@ -2949,7 +3045,9 @@
         },
         {
           "match": "Une fois que j'aurai rassemblé toutes les pièces justificatives, j'enverrai le dossier complet.",
-          "g": "fa-vs-cond-passe"
+          "g": "fa-vs-cond-passe",
+          "h": "rassembler（规范书面语，强调先备齐材料，用先将来时）",
+          "y": "主句 j'enverrai 是简单将来时，按提示用先将来时强调先备齐材料（单纯陈述将来事件时简单将来时 rassemblerai 也可）→ aurai rassemblé（第一人称单数先将来时没有 -s）"
         },
         {
           "match": "Si tu m'avais prévenu plus tôt de ton passage à Lyon hier, j'aurais posé un jour de congé.",
@@ -2957,7 +3055,9 @@
         },
         {
           "match": "Une fois que j'aurais rédigé la note de synthèse, je vous la transmettrai aussitôt.",
-          "g": "fa-vs-cond-passe"
+          "g": "fa-vs-cond-passe",
+          "h": "保留先完成义（改用先将来时）：划线部分对吗？有错就改正",
+          "y": "主句 transmettrai 是简单将来时，按提示保留先完成义，须将条件式过去时 aurais rédigé 改为先将来时（无 -s）→ aurai rédigé"
         },
         {
           "match": "Si nous avions réservé plus tôt, j'aurai trouvé des places beaucoup moins chères.",
@@ -3004,7 +3104,9 @@
         },
         {
           "match": "Si vous avez réglé ce litige, nous reprendrons la collaboration.",
-          "g": "fa-si-boundary"
+          "g": "fa-si-boundary",
+          "h": "把 Si 改成表示时间的 Une fois que，从句改用先将来时保留先完成义",
+          "y": "条件连词 si 后不用将来时，因此用复合过去时（avez réglé）；换成时间连词 une fois que 且主句为将来时，按提示保留先完成义改用先将来时（aurez réglé）"
         },
         {
           "match": "Quand tu auras fini tes devoirs, tu pourras regarder la télévision.",
@@ -3082,8 +3184,8 @@
         {
           "match": "Appelle-moi dès que tu seras rentré à la maison.",
           "g": "fa-time-clause",
-          "h": "rentrer，规范书面语（强调先到家）",
-          "y": "主句 Appelle-moi 面向将来，规范书面和考试中 dès que 先完成动作用先将来时 seras rentré(e)（口语里也听得到复合过去时）"
+          "h": "rentrer（规范书面语，强调先到家，用先将来时）",
+          "y": "主句 Appelle-moi 面向将来，按提示用先将来时强调先到家（口语里也听得到复合过去时；单纯陈述将来事件时简单将来时 rentreras 也可）→ seras rentré(e)"
         },
         {
           "match": "Dans deux heures, nous aurons atteint le sommet.",
@@ -3092,14 +3194,14 @@
         {
           "match": "Lorsque vous aurez reçu votre badge, présentez-vous à l'accueil.",
           "g": "fa-time-clause",
-          "h": "recevoir，规范书面语（强调先拿到）",
-          "y": "主句 présentez-vous 面向将来，规范书面和考试中 lorsque 先完成动作用先将来时 aurez reçu（口语里也听得到复合过去时）"
+          "h": "recevoir（规范书面语，强调先拿到，用先将来时）",
+          "y": "主句 présentez-vous 面向将来，按提示用先将来时强调先拿到（口语里也听得到复合过去时；单纯陈述将来事件时简单将来时 recevrez 也可）→ aurez reçu"
         },
         {
           "match": "Quand tu as fini ce rapport, envoie-le-moi.",
           "g": "fa-time-clause",
-          "h": "按规范书面语判断：划线部分对吗？有错就改正",
-          "y": "主句 envoie-le-moi 是面向将来的命令式；规范书面和考试中，quand 指将来先完成的动作用先将来时 auras fini（口语里也听得到复合过去时）"
+          "h": "按规范书面语判断（强调先写完，用先将来时）：划线部分对吗？有错就改正",
+          "y": "主句 envoie-le-moi 是面向将来的命令式；按提示用先将来时强调先写完（口语里也听得到复合过去时；单纯陈述将来事件时简单将来时 finiras 也可）→ auras fini"
         },
         {
           "match": "Demain à cette heure-ci, j'aurais terminé mes examens.",
@@ -3118,15 +3220,19 @@
           "g": "fa-deadline"
         },
         {
-          "match": "Dès que les voyageurs seront arrivés à la gare demain, la navette partira.",
-          "g": "fa-formation"
-        },
-        {
           "match": "Ne t'inquiète pas : demain matin, je le lui aurai envoyé avant la réunion.",
           "g": "fa-formation"
         },
         {
-          "match": "D'ici midi demain, elle n'aura pas encore fini de corriger toutes les copies.",
+          "match": "À sept heures demain matin, ils ne se seront pas encore levés.",
+          "g": "fa-formation"
+        },
+        {
+          "match": "D'ici demain soir, l'équipe aura déjà tout vérifié avant l'ouverture.",
+          "g": "fa-formation"
+        },
+        {
+          "match": "Ne t'inquiète pas : d'ici demain soir, les élèves auront bien compris cette règle.",
           "g": "fa-formation"
         },
         {
@@ -3143,6 +3249,10 @@
         },
         {
           "match": "À l'oral, un ami te dit : « Quand tu as fini ton café ce matin, on partira. »",
+          "g": "fa-time-clause"
+        },
+        {
+          "match": "À l'oral, un ami te dit : « Quand tu arrives à la gare ce soir, appelle-moi. »",
           "g": "fa-time-clause"
         },
         {
@@ -3182,6 +3292,10 @@
           "g": "fa-agreement"
         },
         {
+          "match": "Dès que les étudiantes seront sorties de l'amphithéâtre demain, le gardien fermera les portes.",
+          "g": "fa-agreement"
+        },
+        {
           "match": "Si la circulation reste fluide cet après-midi, nous serons arrivés avant seize heures.",
           "g": "fa-si-boundary"
         },
@@ -3198,7 +3312,7 @@
           "g": "fa-vs-cond-passe"
         },
         {
-          "match": "Paul ne répond toujours pas à nos appels : il aura oublié son portable au bureau.",
+          "match": "Selon des sources non confirmées, le voyageur aurait oublié sa valise dans le hall hier soir.",
           "g": "fa-past-guess"
         },
         {
@@ -3206,7 +3320,7 @@
           "g": "fa-past-guess"
         },
         {
-          "match": "Hier soir, le dernier métro était supprimé : j'ai dû rentrer à pied sous la pluie.",
+          "match": "Hier soir, le dernier métro était supprimé : j'ai dû rentrer à pied sous la pluie, si bien que mes chaussures étaient trempées.",
           "g": "fa-past-guess"
         },
         {

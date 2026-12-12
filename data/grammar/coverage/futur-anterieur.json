@@ -142,8 +142,7 @@
       ],
       "drills": [
         { "s": "Dès que nous aurons arrivé à la gare demain matin, je t'appellerai." },
-        { "s": "Une fois que les invités s'auront installés dans la salle, la conférence commencera." },
-        { "s": "Dès que les voyageurs seront arrivés à la gare demain, la navette partira." }
+        { "s": "Une fois que les invités s'auront installés dans la salle, la conférence commencera." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "助动词 avoir 与 être 选错的典型偏误", "status": "unchecked" }
@@ -155,14 +154,18 @@
       "kind": "condition",
       "strength": "must",
       "rule": "fa-formation",
-      "claim": "否定词 ne…pas 包围前置代词与助动词，déjà、bien、tout、encore 等短副词置于助动词与过去分词之间（否定句中放 pas 之后）。",
+      "claim": "否定词 ne…pas 包围前置代词与助动词，déjà、bien、encore 等短副词及不定代词 tout 置于助动词与过去分词之间（否定句中放 pas 之后）。",
       "cue": "包围前置代词和助动词",
       "examples": [
         "Ils ne se {v:seront} pas encore {v:levés} à sept heures.",
-        "D'ici ce soir, elle {v:aura} tout {v:rangé}."
+        "Demain matin, je {c:le lui} {v:aurai} déjà {v:envoyé}.",
+        "D'ici ce soir, elle {v:aura} tout {v:rangé}.",
+        "D'ici demain soir, ils {v:auront} bien {v:compris} la consigne."
       ],
       "drills": [
-        { "s": "D'ici midi demain, elle n'aura pas encore fini de corriger toutes les copies." }
+        { "s": "À sept heures demain matin, ils ne se seront pas encore levés." },
+        { "s": "D'ici demain soir, l'équipe aura déjà tout vérifié avant l'ouverture." },
+        { "s": "Ne t'inquiète pas : d'ici demain soir, les élèves auront bien compris cette règle." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态中的否定与短副词位置", "status": "unchecked" }
@@ -195,7 +198,8 @@
       "claim": "quand、lorsque 引导的将来时间从句强调先于将来主句完成时，规范书面和考试中用先将来时。",
       "cue": "强调从句动作先于主句完成，规范书面和考试中从句用先将来时",
       "examples": [
-        "{k:Quand} tu {v:auras fini} tes exercices, nous sortirons."
+        "{k:Quand} tu {v:auras fini} tes exercices, nous sortirons.",
+        "{k:Lorsqu'}elle {v:aura signé} ce texte, nous l'enverrons, et {k:aussitôt qu'}il {v:sera arrivé}, nous commencerons."
       ],
       "drills": [
         { "s": "Quand tu auras fini tes devoirs, tu pourras sortir." },
@@ -220,10 +224,13 @@
       "claim": "dès que、aussitôt que、une fois que 引导的将来先完成时间从句在规范书面和考试中配先将来时。",
       "cue": "规范书面和考试中从句用先将来时",
       "examples": [
-        "{k:Une fois que} vous {v:aurez signé}, le contrat entrera en vigueur."
+        "{k:Dès qu'}il {v:sera arrivé} à la gare, appelle-moi.",
+        "{k:Une fois que} vous {v:aurez signé}, le contrat entrera en vigueur.",
+        "{k:Lorsqu'}elle {v:aura signé} ce texte, nous l'enverrons, et {k:aussitôt qu'}il {v:sera arrivé}, nous commencerons."
       ],
       "drills": [
         { "s": "Dès que nous serons arrivés, nous vous téléphonerons." },
+        { "s": "Aussitôt qu'elle sera rentrée, dis-lui de me rappeler." },
         { "s": "Une fois que vous aurez signé le contrat, nous commencerons les travaux." }
       ],
       "refs": [
@@ -285,10 +292,11 @@
       "claim": "日常口语里将来时间从句也听得到复合过去时或现在时，读到能认即可。",
       "cue": "日常口语里也听得到复合过去时或现在时，读到能认即可",
       "examples": [
-        "À l'oral : « {k:Quand} tu {v:as fini} ton café, on partira. »"
+        "À l'oral : « {k:Quand} tu {v:as fini} ton café, on partira ; {k:quand} tu {v:arrives} demain, appelle-moi. »"
       ],
       "drills": [
-        { "s": "À l'oral, un ami te dit : « Quand tu as fini ton café ce matin, on partira. »" }
+        { "s": "À l'oral, un ami te dit : « Quand tu as fini ton café ce matin, on partira. »" },
+        { "s": "À l'oral, un ami te dit : « Quand tu arrives à la gare ce soir, appelle-moi. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语时间从句的复合过去时变体", "status": "unchecked" }
@@ -399,7 +407,8 @@
       "claim": "d'ici / avant + 将来节点搭配先将来时强调在截止时间前已经完成。",
       "cue": "d'ici + 将来节点、avant + 将来时刻",
       "examples": [
-        "{k:D'ici} vendredi, nous {v:aurons livré} toute la commande."
+        "{k:D'ici} vendredi, nous {v:aurons livré} toute la commande.",
+        "{p:Avant} la fin du mois, nous {v:aurons réglé} toutes ces factures."
       ],
       "drills": [
         { "s": "D'ici la fin du mois, j'aurai terminé ce rapport." },
@@ -473,11 +482,14 @@
       "claim": "sortir、monter、descendre 等双向动词不及物时用 être，带直接宾语时改用 avoir 作助动词。",
       "cue": "双向动词不及物时用 être，一旦带直接宾语就改用 avoir",
       "examples": [
-        "D'ici midi, Claire {v:aura descendu} tous les cartons à la cave."
+        "D'ici midi, Claire {v:aura descendu} tous les cartons à la cave.",
+        "Dès que Claire {v:sera descendue} du train, nous {v:serons sortis} sur le quai.",
+        "D'ici midi, elle {v:aura monté} les valises et {v:aura sorti} les chaises sur la terrasse."
       ],
       "drills": [
         { "s": "D'ici midi, Claire aura déjà descendu tous les cartons à la cave." },
-        { "s": "Dès qu'elle aura monté les valises au deuxième étage, nous pourrons fermer la voiture." }
+        { "s": "Dès qu'elle aura monté les valises au deuxième étage, nous pourrons fermer la voiture." },
+        { "s": "Dès que les étudiantes seront sorties de l'amphithéâtre demain, le gardien fermera les portes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "双向动词及物与不及物的助动词切换", "status": "unchecked" }
@@ -683,7 +695,6 @@
       ],
       "drills": [
         { "s": "Il n'est pas encore là : il aura raté son train." },
-        { "s": "Paul ne répond toujours pas à nos appels : il aura oublié son portable au bureau." },
         { "s": "Tiens, la fenêtre du salon est ouverte : le vent l'aura poussée pendant l'averse." }
       ],
       "refs": [
@@ -718,11 +729,14 @@
       "claim": "区分先将来时个人推测、复合过去时陈述既成事实或被迫义务（j'ai dû rentrer）与条件式过去时未证实转述。",
       "cue": "分辨三类过去表达",
       "examples": [
-        "Le train était annulé hier : j'{v:ai dû} prendre le bus de nuit."
+        "Il est encore en retard : il {v:aura raté} son train.",
+        "Le train était annulé hier : j'{v:ai dû} prendre le bus de nuit.",
+        "{p:Selon} la radio locale, le conducteur {v:aurait oublié} de serrer le frein."
       ],
       "drills": [
-        { "s": "Hier soir, le dernier métro était supprimé : j'ai dû rentrer à pied sous la pluie." },
-        { "s": "Il n'est toujours pas là ? Il aura encore raté son train !" }
+        { "s": "Hier soir, le dernier métro était supprimé : j'ai dû rentrer à pied sous la pluie, si bien que mes chaussures étaient trempées." },
+        { "s": "Il n'est toujours pas là ? Il aura encore raté son train !" },
+        { "s": "Selon des sources non confirmées, le voyageur aurait oublié sa valise dans le hall hier soir." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "先将来时推测、复合过去时义务与条件式传闻边界", "status": "unchecked" }

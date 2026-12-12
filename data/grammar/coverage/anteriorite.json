@@ -374,12 +374,16 @@
       "cue": "这些连词后均接直陈式",
       "examples": [
         "{k:Pendant que} je {v:cuisine}, il met la table.",
-        "Il a téléphoné {k:au moment où} je {v:sortais}."
+        "Il a téléphoné {k:au moment où} je {v:sortais}.",
+        "Nous {v:dînions} tranquillement {k:quand} la lumière {v:s'est éteinte}.",
+        "{k:Le jour où} nous avons déménagé, il pleuvait {k:lorsque} le camion est arrivé."
       ],
       "drills": [
         { "s": "Pendant que les enfants dormaient, elle lisait tranquillement." },
         { "s": "Il a téléphoné au moment où je sortais." },
-        { "s": "Pendant que tu fasses la vaisselle, je range le salon." }
+        { "s": "Pendant que tu fasses la vaisselle, je range le salon." },
+        { "s": "Lorsque je suis entré dans la bibliothèque, tout le monde travaillait en silence." },
+        { "s": "Nous marchions tranquillement dans le parc quand un orage violent a éclaté." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "同时连词后接直陈式", "status": "unchecked" }
@@ -394,13 +398,15 @@
       "claim": "表达时间点「正当……之际 / 在……那天」须用关系副词 où（au moment où / le jour où），不可误写成 *au moment que。",
       "cue": "表示时间点的固定结构须用 où",
       "examples": [
-        "Il a téléphoné {k:au moment où} je {v:sortais}."
+        "Il a téléphoné {k:au moment où} je {v:sortais}.",
+        "{k:Le jour où} nous avons déménagé, il pleuvait {k:lorsque} le camion est arrivé."
       ],
       "wrong": [
         "Il a téléphoné au moment que je sortais."
       ],
       "drills": [
-        { "s": "Il a téléphoné au moment que je fermais la porte." }
+        { "s": "Il a téléphoné au moment que je fermais la porte." },
+        { "s": "Le jour que nous sommes arrivés à Lyon, la ville préparait la fête des Lumières." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Au moment où", "topic": "时间先行词后用关系副词 où", "status": "unchecked" }
@@ -416,11 +422,13 @@
       "cue": "兼表同时进行与前后对比",
       "examples": [
         "Il lit le journal {k:tandis qu'}elle {v:prépare} le café.",
-        "L'aîné préfère la musique, {k:tandis que} le cadet {v:choisit} le sport."
+        "L'aîné préfère la musique, {k:tandis que} le cadet {v:choisit} le sport.",
+        "Elle lit un roman {k:alors que} son voisin écoute la radio ; il préfère le calme, {k:alors qu'}elle aime la musique."
       ],
       "drills": [
         { "s": "Tandis que tu faisais la queue au guichet, je gardais les valises sur le quai." },
-        { "s": "Nadia adore les romans historiques, tandis que son frère préfère les essais scientifiques." }
+        { "s": "Nadia adore les romans historiques, tandis que son frère préfère les essais scientifiques." },
+        { "s": "Mon frère adore le ski alpin, alors que je préfère les randonnées d'été." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "tandis que 与 alors que 的同时义与对比义", "status": "unchecked" }
@@ -473,7 +481,8 @@
       "claim": "表达终点「直到」：接名词用 jusqu'à，接从句用 jusqu'à ce que + 虚拟式。",
       "cue": "接名词用 jusqu'à",
       "examples": [
-        "Reste ici {k:jusqu'à ce que} je {v:revienne}."
+        "Reste ici {k:jusqu'à ce que} je {v:revienne}.",
+        "La bibliothèque reste ouverte {p:jusqu'à} la fermeture du campus."
       ],
       "drills": [
         { "s": "Attends-moi ici jusqu'à ce que je revienne." },
@@ -604,8 +613,7 @@
       "drills": [
         { "s": "Après s'être douchée, Marie est sortie." },
         { "s": "Après s'être parlé pendant une heure, les deux collègues ont réglé le malentendu." },
-        { "s": "Après s'être lavé les mains, Camille a préparé la salade." },
-        { "s": "Après s'être écrit pendant trois ans, Claire et Nadia se sont enfin rencontrées." }
+        { "s": "Après s'être lavé les mains, Camille a préparé la salade." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代动词不定式过去时直宾与间宾配合区分", "status": "unchecked" }
@@ -672,7 +680,8 @@
       ],
       "drills": [
         { "s": "Aussitôt qu'elle a reçu la réponse, elle a prévenu toute l'équipe." },
-        { "s": "Dès que la directrice a validé le budget ce matin, l'équipe a lancé les commandes." }
+        { "s": "Dès que la directrice a validé le budget ce matin, l'équipe a lancé les commandes." },
+        { "s": "Vous signerez le contrat, puis vous recevrez votre badge d'accès.", "answer": "Une fois que vous aurez signé le contrat, vous recevrez votre badge d'accès." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "dès que / aussitôt que / une fois que + 直陈式", "status": "unchecked" }
@@ -758,10 +767,12 @@
       "claim": "日常口语里将来时间从句也听得到现在时或复合过去时，读到能认即可。",
       "cue": "日常口语里也听得到现在时或复合过去时，读到能认即可",
       "examples": [
-        "À l'oral : « {k:Quand} tu {v:finis} ce rapport ce soir, tu pourras rentrer. »"
+        "À l'oral : « {k:Quand} tu {v:finis} ce rapport ce soir, tu pourras rentrer. »",
+        "À l'oral : « {k:Quand} tu {v:as fini} tes courses ce soir, appelle-moi. »"
       ],
       "drills": [
-        { "s": "À l'oral, un ami te dit : « Quand tu finis cet appel ce soir, on dînera ensemble. »" }
+        { "s": "À l'oral, un ami te dit : « Quand tu finis cet appel ce soir, on dînera ensemble. »" },
+        { "s": "À l'oral, un ami te dit : « Quand tu as fini de ranger ce soir, on sortira dîner. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语将来时间从句使用现在时或复合过去时变体", "status": "unchecked" }
@@ -796,7 +807,8 @@
       "claim": "tant que 后接直陈式，肯定句表持续期间（「只要……就一直」），否定句配先将来时表未达终点界限。",
       "cue": "持续期间「只要……就一直」",
       "examples": [
-        "{k:Tant qu'}il {v:pleuvra}, nous resterons ici."
+        "{k:Tant qu'}il {v:pleuvra}, nous resterons ici.",
+        "{k:Tant que} vous n'{v:aurez} pas {v:signé} l'accord, le chantier restera fermé."
       ],
       "drills": [
         { "s": "Tant que tu n'auras pas fini tes devoirs, tu ne sortiras pas." },
@@ -941,10 +953,12 @@
       "claim": "表示期限「到……之前」的 d'ici à ce que / d'ici que 后接虚拟式，读到能认。",
       "cue": "表示期限「到……之前」用 d'ici à ce que",
       "examples": [
-        "{k:D'ici à ce que} le pont {v:soit} réparé, la route reste déviée."
+        "{k:D'ici à ce que} le pont {v:soit} réparé, la route reste déviée.",
+        "{k:D'ici qu'}il {v:revienne} de mission, son adjoint gère les urgences."
       ],
       "drills": [
-        { "s": "D'ici à ce que le nouveau bâtiment soit inauguré, les cours auront lieu dans l'annexe." }
+        { "s": "D'ici à ce que le nouveau bâtiment soit inauguré, les cours auront lieu dans l'annexe." },
+        { "s": "D'ici que le rapport définitif soit publié en juin, le comité maintient les mesures actuelles." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "d'ici (à ce) que + 虚拟式", "status": "unchecked" }
@@ -959,7 +973,7 @@
       "claim": "à peine 置于句首搭配 que 表达「刚一……就……」时，正式书面常触发主谓倒装，读到能认。",
       "cue": "把 à peine 置于句首时书面常触发主谓倒装",
       "examples": [
-        "{k:À peine} {v:eut-il} franchi la porte {k:que} l'orage a éclaté."
+        "{k:À peine} {v:eut-il} franchi la porte {k:que} l'orage {v:éclata}."
       ],
       "drills": [
         { "s": "À peine avait-elle ouvert la fenêtre que la pluie s'est mise à tomber." },

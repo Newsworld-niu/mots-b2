@@ -7675,6 +7675,16 @@
               "Nous {v:dînions} tranquillement {k:quand} la lumière {v:s'est éteinte}.",
               "我们正安静地吃晚饭，突然灯灭了。",
               "持续背景（未完成过去时）+ 突发动作（复合过去时）"
+            ],
+            [
+              "{k:Le jour où} nous avons déménagé, il pleuvait {k:lorsque} le camion est arrivé.",
+              "我们搬家那天，卡车到达时正下着雨。",
+              "le jour où 用关系副词 où；lorsque 表同时接直陈式"
+            ],
+            [
+              "Elle lit un roman {k:alors que} son voisin écoute la radio ; il préfère le calme, {k:alors qu'}elle aime la musique.",
+              "她看小说时邻居在听广播；他喜欢安静，而她爱听音乐。",
+              "alors que 后接直陈式，兼表同时进行与前后对比"
             ]
           ]
         },
@@ -7723,6 +7733,11 @@
               "{k:Depuis qu'}elle {v:a changé} de poste, elle travaille {p:depuis} la maison.",
               "自从换了岗位以来，她在家里办公。",
               "depuis que + 复合过去时（过去起点事件）；接名词用 depuis"
+            ],
+            [
+              "La bibliothèque reste ouverte {p:jusqu'à} la fermeture du campus.",
+              "图书馆一直开放到校园闭园。",
+              "后接名词短语直接用介词 jusqu'à"
             ]
           ]
         },
@@ -7836,6 +7851,11 @@
               "À l'oral : « {k:Quand} tu {v:finis} ce rapport ce soir, tu pourras rentrer. »",
               "口语里也听得到：「今晚你写完报告就可以回去。」",
               "日常口语将来时间从句也听得到现在时，读到能认"
+            ],
+            [
+              "À l'oral : « {k:Quand} tu {v:as fini} tes courses ce soir, appelle-moi. »",
+              "口语里也听得到：「今晚你买完东西就给我打电话。」",
+              "日常口语将来时间从句也听得到复合过去时，读到能认"
             ]
           ]
         },
@@ -7879,6 +7899,11 @@
               "{p:Dès} son arrivée et {p:lors de} la réunion, elle a présenté le projet.",
               "从一抵达起以及在会议期间，她都介绍了这项计划。",
               "接名词用介词 dès / lors de"
+            ],
+            [
+              "{k:Tant que} vous n'{v:aurez} pas {v:signé} l'accord, le chantier restera fermé.",
+              "在您签署协议之前，工地将一直关闭。",
+              "tant que 否定句配先将来时，表未达终点界限"
             ]
           ]
         },
@@ -7946,9 +7971,14 @@
               "d'ici à ce que + 虚拟式"
             ],
             [
-              "{k:À peine} {v:eut-il} franchi la porte {k:que} l'orage a éclaté.",
-              "他刚一迈进门，暴风雨就骤然袭来。",
-              "句首 À peine 引发书面主谓倒装"
+              "{k:À peine} {v:eut-il} franchi la porte {k:que} l'orage {v:éclata}.",
+              "他刚一迈进门，暴风雨便骤然袭来。",
+              "句首 À peine 引发书面主谓倒装，先过去时配简单过去时"
+            ],
+            [
+              "{k:D'ici qu'}il {v:revienne} de mission, son adjoint gère les urgences.",
+              "在他出差回来之前，副手负责处理紧急事务。",
+              "简写形式 d'ici que 同样接虚拟式，读到能认"
             ]
           ]
         },
@@ -8260,8 +8290,9 @@
         {
           "match": "Je lis un peu en attendant que le dîner soit prêt.",
           "g": "ant-jusqua-depuis",
+          "h": "规范书面语（表示「在等待……期间」）",
           "e": {
-            "après que": "规范用法中 après que 后接直陈式，不能接虚拟式 soit"
+            "après que": "按提示的规范书面语要求，après que 后接直陈式，且意思为「在……之后」不表等待期间（仅日常口语偶见虚拟式）"
           }
         },
         { "match": "Depuis qu'elle vit à Bordeaux, elle va souvent à la mer le week-end.", "g": "ant-jusqua-depuis" },
@@ -8292,7 +8323,11 @@
         },
         { "match": "Quand j'habitais à Lyon, dès que j'avais terminé mon cours, je passais à la librairie.", "g": "ant-tense-pairing" },
         { "match": "Chaque été, une fois que nous avons récolté les tomates, ma grand-mère préparait de la sauce.", "g": "ant-tense-pairing" },
-        { "match": "Vous signerez le contrat, puis vous recevrez votre badge d'accès.", "g": "ant-tense-pairing" },
+        {
+          "match": "Vous signerez le contrat, puis vous recevrez votre badge d'accès.",
+          "g": "ant-apres-que-ind",
+          "h": "用 Une fois que 开头合并成一句（从句用先将来时强调先签完）：Une fois que …"
+        },
         { "match": "Tant que tu n'auras pas fini tes devoirs, tu ne sortiras pas.", "g": "ant-other-ind-conjs" },
         {
           "match": "Une fois le dîner terminé, nous sommes sortis.",
@@ -8385,8 +8420,8 @@
         {
           "match": "Une fois que tu finis cet exercice, nous passerons à la suite.",
           "g": "ant-tense-pairing",
-          "h": "按规范书面语与考试要求修改划线处",
-          "y": "主句 passerons 是将来时，规范书面和考试中 une fois que 后先完成动作用先将来时 auras fini（口语里也听得到现在时或复合过去时）"
+          "h": "按规范书面语与考试要求修改划线处（强调先做完，用先将来时）",
+          "y": "主句 passerons 是将来时，按提示用先将来时强调先做完（口语里也听得到现在时或复合过去时；若仅陈述将来事件，简单将来时 finiras 也可）→ auras fini"
         },
         { "match": "Quand le printemps reviendra, nous planterons des fleurs sur le balcon.", "g": "ant-tense-pairing" },
         {
@@ -8419,7 +8454,9 @@
         { "match": "Après avoir ne pas compris la consigne, l'élève a posé une question.", "g": "ant-apres-inf-passe" },
         { "match": "Dans un texte soutenu : « Après n'avoir pas relu son discours, l'orateur a hésité. »", "g": "ant-apres-inf-passe" },
         { "match": "Il a téléphoné au moment que je fermais la porte.", "g": "ant-simultaneite" },
+        { "match": "Le jour que nous sommes arrivés à Lyon, la ville préparait la fête des Lumières.", "g": "ant-simultaneite" },
         { "match": "Nadia adore les romans historiques, tandis que son frère préfère les essais scientifiques.", "g": "ant-simultaneite" },
+        { "match": "Mon frère adore le ski alpin, alors que je préfère les randonnées d'été.", "g": "ant-simultaneite" },
         { "match": "Léo écoute des podcasts en préparant le dîner.", "g": "ant-simultaneite" },
         { "match": "Nous avons gardé un silence complet pendant toute la projection du film.", "g": "ant-simultaneite" },
         { "match": "Nous marchions tranquillement dans le parc quand un orage violent a éclaté.", "g": "ant-simultaneite" },
@@ -8430,7 +8467,6 @@
         { "match": "Nous travaillons sur ce projet depuis le mois de mars.", "g": "ant-jusqua-depuis" },
         { "match": "Après s'être parlé pendant une heure, les deux collègues ont réglé le malentendu.", "g": "ant-apres-pronominal" },
         { "match": "Après s'être lavé les mains, Camille a préparé la salade.", "g": "ant-apres-pronominal" },
-        { "match": "Après s'être écrit pendant trois ans, Claire et Nadia se sont enfin rencontrées.", "g": "ant-apres-pronominal" },
         { "match": "Nous avons quitté la salle après que le président a conclu son discours.", "g": "ant-apres-que-ind" },
         { "match": "Dès que la directrice a validé le budget ce matin, l'équipe a lancé les commandes.", "g": "ant-apres-que-ind" },
         { "match": "À l'oral, on entend parfois : « On est sortis après que la pluie ait cessé. »", "g": "ant-apres-que-ind" },
@@ -8438,6 +8474,7 @@
         { "match": "Hier, quand nous sommes entrés dans la salle, la réunion avait déjà commencé depuis un quart d'heure.", "g": "ant-tense-pairing" },
         { "match": "À l'époque, quand ils avaient terminé la moisson, tout le village organisait une fête.", "g": "ant-tense-pairing" },
         { "match": "À l'oral, un ami te dit : « Quand tu finis cet appel ce soir, on dînera ensemble. »", "g": "ant-tense-pairing" },
+        { "match": "À l'oral, un ami te dit : « Quand tu as fini de ranger ce soir, on sortira dîner. »", "g": "ant-tense-pairing" },
         { "match": "Au fur et à mesure que le brouillard disparaît, la vallée devient visible.", "g": "ant-other-ind-conjs" },
         { "match": "Dès l'ouverture des portes à neuf heures, les visiteurs se sont pressés dans le hall.", "g": "ant-other-ind-conjs" },
         { "match": "Nous avons abordé ce sujet lors de la conférence de mardi dernier.", "g": "ant-other-ind-conjs" },
@@ -8448,6 +8485,7 @@
         { "match": "Une fois rentrées de leur voyage en Bretagne, les deux sœurs ont trié leurs photos.", "g": "ant-une-fois-dici" },
         { "match": "À peine avait-elle ouvert la fenêtre que la pluie s'est mise à tomber.", "g": "ant-une-fois-dici" },
         { "match": "Dans un roman : « À peine eut-il refermé la porte que le téléphone sonna. »", "g": "ant-une-fois-dici" },
+        { "match": "D'ici que le rapport définitif soit publié en juin, le comité maintient les mesures actuelles.", "g": "ant-une-fois-dici" },
         { "match": "Dans un roman : « Aussitôt qu'elle fut sortie du salon, il verrouilla la porte. »", "g": "ant-passe-anterieur-idioms" },
         { "match": "Dès qu'il a eu terminé son discours, toute la salle a applaudi.", "g": "ant-passe-anterieur-idioms" },
         { "match": "Dans un récit au passé composé : « Une fois qu'elle a eu rangé ses affaires, elle est partie. »", "g": "ant-passe-anterieur-idioms" },

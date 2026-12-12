@@ -105,7 +105,6 @@
   {"text":"D'habitude, quand elle a fini ses cours, elle reste travailler à la bibliothèque.","rule":"CONFUSION_IMPA_PSIM","match":"a fini","offset":23,"why":"d'habitude 配主句现在时 reste 表示日常习惯，quand 从句用复合过去时 a fini 表每次先完成。"},
   {"text":"Ne t'en fais pas : avant la tombée de la nuit, je serai rentré au refuge.","rule":"COND_VS_FUTUR","match":"serai","offset":50,"why":"前文 Ne t'en fais pas 与将来节点 avant la tombée de la nuit 表确定将来承诺，须用先将来时 serai rentré。"},
   {"text":"À l'oral : « On est rentrés après qu'il soit parti. »","rule":"SUBJ_LOCU","match":"soit","offset":40,"why":"该例句特意标明 À l'oral 展示当代口语中 après que 后接虚拟式的识读变体。"},
-  {"text":"À peine eut-il franchi la porte que l'orage a éclaté.","rule":"QUE_AVOIR","match":"éclaté","offset":46,"why":"à peine 引出倒装句后的 que 表时间衔接而非关系代词，éclater 不及物，éclaté 无前置直宾。"},
   {"text":"À l'oral, on entend parfois : « On est sortis après que la pluie ait cessé. »","rule":"SUBJ_LOCU","match":"ait","offset":65,"why":"该原句正确识读题以 À l'oral 标明口语语境，专门辨认口语中 après que 接虚拟式的变体。"},
   {"text":"Elles ne se seraient pas parlé, mais les lettres qu'elles se seraient écrites auraient tout éclairci.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":25,"why":"se parler 中自反代词 se 作间接宾语，无前置直接宾语时过去分词 parlé 保持不变。"},
   {"text":"D'habitude, quand elle a fini ses cours, elle reste à la bibliothèque.","rule":"CONFUSION_IMPA_PSIM","match":"a fini","offset":23,"why":"D'habitude 配主句现在时 reste 表日常习惯，quand 从句用复合过去时 a fini 表每次先完成。"},

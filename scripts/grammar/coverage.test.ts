@@ -1979,4 +1979,35 @@ test("3a coverage batch (cond-passe, futur-anterieur, anteriorite): contracts, p
     assert.match(pf.why, /规范|书面|考试/u, `${pt.id} pitfall why must state normative/written/exam scope: ${pf.why}`);
     assert.match(pf.why, /口语/u, `${pt.id} pitfall why must acknowledge spoken usage: ${pf.why}`);
   }
+
+  // 5. Rework regressions (R1/R2 valid alternatives accepted via checkTyped; R6 cp-et-que-no-cond is must on non-detail rule; R9 no PA+PC mix)
+  const typedCases: [GrammarPoint, string, string[]][] = [
+    [fa, "D'ici demain soir, l'équipe aura corrigé toutes les anomalies signalées.", ["aura corrigé", "corrigera"]],
+    [cp, "Si seulement tu m'avais prévenu avant le départ du car hier !", ["avais prévenu", "avais prévenue"]],
+    [ant, "Nous avons abordé ce sujet lors de la conférence de mardi dernier.", ["lors de", "au cours de", "pendant", "durant"]],
+    [cp, "J'aurais préféré que le directeur viendrait lui-même annoncer la décision hier.", ["vienne", "soit venu", "vînt", "fût venu"]],
+  ];
+  for (const [pt, sentence, answers] of typedCases) {
+    const drill = pt.drills.find((d) => (d.k === "t" || d.k === "f") && d.s === sentence);
+    assert.ok(drill && (drill.k === "t" || drill.k === "f"), `${pt.id}: missing drill ${sentence}`);
+    const acc = drill.k === "t" ? drill.a : drill.r;
+    const ctx = { before: drill.s.slice(0, drill.b[0]), after: drill.s.slice(drill.b[1]) };
+    for (const ans of answers) {
+      assert.equal(checkTyped(ans, acc, ctx), "right", `${pt.id}: ${sentence} should accept « ${ans} »`);
+    }
+  }
+  const cpContract = JSON.parse(readFileSync("data/grammar/coverage/cond-passe.json", "utf8")) as {
+    items: { id: string; rule: string; strength: string }[];
+  };
+  const noCondItem = cpContract.items.find((it) => it.id === "cp-et-que-no-cond");
+  assert.ok(noCondItem, "cond-passe: missing cp-et-que-no-cond");
+  assert.equal(noCondItem.strength, "must", "cp-et-que-no-cond must be strength=must");
+  const noCondRule = cp.rules.find((r) => r.id === noCondItem.rule);
+  assert.ok(noCondRule && noCondRule.tier !== "detail", "cp-et-que-no-cond must live on a non-detail rule");
+  const antUneFois = ant.rules.find((r) => r.id === "ant-une-fois-dici");
+  assert.ok(antUneFois, "anteriorite: missing ant-une-fois-dici");
+  assert.ok(
+    !antUneFois.ex.some(([fr]) => /eut-il.*a éclaté/.test(normCoverageText(fr))),
+    "ant-une-fois-dici must not mix passé antérieur with passé composé",
+  );
 });
