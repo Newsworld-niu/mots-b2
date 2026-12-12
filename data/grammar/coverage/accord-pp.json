@@ -677,7 +677,7 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "pp-pronominal-cod-coi",
-      "claim": "只接间接宾语的代词式动词（se parler、se téléphoner、se succéder、s'écrire、se plaire 等）分词不变。",
+      "claim": "只接间接宾语、不带直宾的代词式动词（se parler、se téléphoner、se succéder、se plaire、se sourire、se ressembler、se nuire、se mentir 等）分词不变；s'écrire / se dire / se demander 的 se 为间宾，无前置直宾时同样不变，有前置直宾时与它配合。",
       "cue": "若动词本身只接间宾、不带直接宾语",
       "examples": [
         "Les rois qui se sont {v:succédé} se sont rarement {v:parlé}.",

@@ -1478,8 +1478,8 @@
       "kind": "condition",
       "strength": "must",
       "rule": "art-body-possessive-adj",
-      "claim": "身体部位作主语且句内没有间接代词标明归属时须用主有形容词（Ses mains tremblent）。",
-      "cue": "身体部位作主语且前面没有间接代词标明归属时须用主有形容词",
+      "claim": "身体部位作主语且句内没有间接代词标明归属时通常用主有形容词（Ses mains tremblent；上下文已明确所指时偶见定冠词）。",
+      "cue": "身体部位作主语且前面没有间接代词标明归属时通常用主有形容词",
       "examples": [
         "{a:Ses} mains tremblent, et il montre {a:sa} main blessée au médecin."
       ],

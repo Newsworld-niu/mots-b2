@@ -811,6 +811,7 @@
       },
       {
         "s": "Cet auteur a écrit [plusieurs] romans sur l'histoire de Lyon.",
+        "h": "泛指「好几部」（不指已知的一组）",
         "x": [
           [
             "plusieurs de",
@@ -818,7 +819,7 @@
           ],
           [
             "plusieurs des",
-            "泛指「好几部小说」时 plusieurs 后直接接名词，不加 des"
+            "语法上可表「已知这组小说中的几部」，但此处泛指「好几部」，须直接接名词写作 plusieurs romans"
           ],
           [
             "plusieurs du",
@@ -826,7 +827,7 @@
           ]
         ],
         "z": "这位作家写了好几部关于里昂历史的小说。",
-        "y": "plusieurs、quelques 与数词后直接接名词，不加 de。",
+        "y": "泛指「好几部」时 plusieurs、quelques 与数词后直接接名词，不加 de（plusieurs des 指「已知某组中的几部」）。",
         "g": "quantity-de"
       },
       {
@@ -1388,23 +1389,23 @@
         "g": "a-contract"
       },
       {
-        "s": "Le chef explique la recette [aux] apprentis qui l'écoutent.",
+        "s": "Le guide distribue les billets [aux] visiteurs qui sont arrivés ce matin.",
         "x": [
           [
             "au",
-            "从句动词 l'écoutent 和名词复数 apprentis 表明是复数，虽同音但须写 aux"
+            "辅音开头名词前 au 与 aux 同音 [o]，但此处复数名词 visiteurs 和复数动词 sont 表明是复数，须写 aux"
           ],
           [
             "à les",
-            "介词 à 与定冠词 les 必须缩合为 aux，不能分开写"
+            "介词 à 与复数定冠词 les 必须缩合为 aux，不能分开写"
           ],
           [
-            "à l'",
-            "apprentis 为复数名词，不省音而须缩合为 aux"
+            "à la",
+            "visiteurs 为阳性复数名词，介词 à 与复数定冠词 les 须缩合为 aux，不用阴性单数 à la"
           ]
         ],
-        "z": "主厨向听他讲解的学徒们说明菜谱。",
-        "y": "au 与 aux 同音 [o]，此处由复数名词 apprentis 和复数动词 l'écoutent 判断用 aux。",
+        "z": "导游把门票分发给今早到达的游客们。",
+        "y": "辅音开头名词前 au 与 aux 同音 [o]（元音前 aux 则联诵 [oz]），此处由复数名词 visiteurs 和复数动词 sont 判断用 aux。",
         "g": "a-contract"
       },
       {
@@ -1880,8 +1881,8 @@
         "s": "Au Louvre, on peut admirer un tableau [du] Caravage.",
         "x": [
           [
-            "de",
-            "画家传统绰号 le Caravage 带定冠词，遇 de 缩合为 du，不能裸写 de"
+            "de le",
+            "保留画家传统绰号 le Caravage 的定冠词 le 时，遇 de 必须缩合为 du，不能分写 de le"
           ],
           [
             "au",
@@ -1893,7 +1894,7 @@
           ]
         ],
         "z": "在卢浮宫可以欣赏到一幅卡拉瓦乔的画作。",
-        "y": "意大利画家带冠词的传统绰号（le Caravage）遇 de 照常缩合为 du Caravage。",
+        "y": "意大利画家传统绰号（le Caravage）保留传统冠词时遇 de 照常缩合为 du Caravage；现代也常不带冠词写作 de Caravage。",
         "g": "surnames-no-contract"
       }
     ],
@@ -2420,10 +2421,11 @@
       },
       {
         "s": "[Ses] mains tremblaient légèrement avant le discours.",
+        "h": "表达「她的双手」",
         "x": [
           [
             "Les",
-            "身体部位作主语且句中没有间接代词明示归属时，须用主有词 Ses，不能单用定冠词 Les"
+            "句中没有间接代词明示归属，明确表达「她的双手」通常用主有词 Ses；单用定冠词 Les 仅在上下文已确定所指时偶见"
           ],
           [
             "Sa",
@@ -2435,7 +2437,7 @@
           ]
         ],
         "z": "演讲前她的双手微微颤抖。",
-        "y": "身体部位作主语且句内没有间接代词标明归属时，须用主有形容词 Ses mains。",
+        "y": "身体部位作主语且句内没有间接代词标明归属时，明确表达归属通常用主有形容词 Ses mains。",
         "g": "art-body-possessive-adj"
       },
       {
@@ -3371,7 +3373,28 @@
           ]
         ],
         "z": "为了这场典礼，这条裙子和这件毛衣都是黑色的。",
-        "y": "阴阳名词并列用阳性复数 noirs，把阳性名词 pull 放在靠近形容词的位置听感更自然。",
+        "y": "阴阳名词并列作主语时，表语形容词须用阳性复数 noirs。",
+        "g": "adj-mixed-gender"
+      },
+      {
+        "s": "Pour le printemps, elle a acheté [une jupe et un pull verts].",
+        "h": "两件都是绿色的",
+        "x": [
+          [
+            "une jupe et un pull vertes",
+            "并列名词中含阳性名词 un pull，后置形容词须用阳性复数 verts，不能用阴性复数 vertes"
+          ],
+          [
+            "un pull et une jupe vertes",
+            "即使阴性名词 une jupe 靠近形容词，并列名词中含阳性名词 un pull 仍须用阳性复数 verts，不能就近写成 vertes"
+          ],
+          [
+            "une jupe et un pull verte",
+            "修饰两个并列名词须用复数，且含阳性名词 un pull，不能用阴性单数 verte"
+          ]
+        ],
+        "z": "为了春天，她买了一条绿裙子和一件绿毛衣。",
+        "y": "阴阳并列名词共带后置形容词须用阳性复数 verts；书面语推荐把阳性名词 un pull 放在靠近形容词的位置（une jupe et un pull verts），听感更自然，un pull et une jupe verts 在语法上也成立。",
         "g": "adj-mixed-gender"
       },
       {
@@ -4752,10 +4775,11 @@
       },
       {
         "s": "Tous les critiques l'affirment sans le moindre doute : ce film est un [succès certain].",
+        "h": "确定无疑的成功",
         "x": [
           [
             "certain succès",
-            "前句写明「毫无疑问」，表「确定的成功」时 certain 须后置；前置 un certain succès 意为「某种程度的成功」"
+            "语法上成立，但前置 un certain succès 意为「某种程度的成功 / 一定的成功」；要表达「确定无疑的成功」，须用后置 un succès certain"
           ],
           [
             "succès certaine",

@@ -4662,7 +4662,7 @@
       "motto": "être 配主语，avoir 配前置直宾；间宾、en、fait+不定式与无人称不变；代动词判直宾",
       "decide": [
         "无助动词作定语，或助动词是普通 être（非代动词）及被动语态吗？ → 与所修饰名词或主语性数配合（被动复合时态里的 été 永远不变；6 个双助动词位移词带直宾改用 avoir，转下一步）",
-        "是代词式动词吗？ → 先排固定不变项（se rendre compte、se faire + 不定式，以及 se parler / se succéder / se demander / se dire 等 se = 间宾）；固有代动词（s'enfuir、se souvenir、se méfier、s'évanouir）与主语配合（se rire de 例外不变）；其余按 avoir 办法找直接宾语：se = 直宾且后无直宾 → 配主语，后另有直宾 → 不变，另有直宾前置 → 配该前置直宾",
+        "是代词式动词吗？ → 先排只接间宾、不带直宾的不变项（se parler / se succéder / se téléphoner / se plaire 等）及 se rendre compte、se faire + 不定式；固有代动词（s'enfuir、se souvenir、se méfier、s'évanouir）与主语配合（se rire de 例外不变）；其余（含 s'écrire / se dire / se demander）按 avoir 办法找直接宾语：se = 直宾且后无直宾 → 配主语，se = 间宾且无前置直宾 → 不变，另有直宾前置 → 配该前置直宾",
         "用 avoir（或一般代动词）：直接宾语在哪？ → 没有直宾、直宾在动词后，或前置的是间接宾语（lui、leur、auxquels）→ 不配合",
         "确认有前置成分（le / la / l' / les、que、quel(le)(s) + 名词、combien de + 名词）→ 先排除四大不变特例：前置代词 en、fait + 不定式（含 se faire）、无人称动词（qu'il a fait / fallu / y a eu）、度量动词本义（coûter / valoir / peser / durer）",
         "确定要配合 → 按配合对象的阴阳性与单复数补写 -e / -s / -es；特别留意 écrit / écrite、ouvert / ouverte、pris / prise、mis / mise 等加 -e 后词尾辅音发音的分词"
@@ -4837,11 +4837,11 @@
           "tier": "core",
           "group": "三条核心判定链",
           "h": "代词式动词：判清 se 是直宾还是间宾",
-          "text": "一般代词式动词复合时态用 être，但配合按 avoir 的思路找直接宾语：se 本身是直接宾语且动词后无其他直宾时，与 se（即主语）配合（Elle s'est lav{a:ée}、Ils se sont rencontr{a:és}）；动词后另有直接宾语或宾语从句时，se 退作间接宾语，分词不变（Elle s'est {v:lavé} les mains、Elle s'est {v:rendu} compte，以及直宾或宾语从句在后的 se demander、se dire）；若该直接宾语前置到动词前，则与该前置直宾配合（les mains {c:qu'}elle s'est lav{a:ées}、les objectifs {c:qu'}elle s'est fix{a:és}）；若动词本身只接间宾、不带直接宾语（se parler、se téléphoner、se succéder、s'écrire、se plaire、se déplaire、se sourire、se ressembler、se nuire、se mentir），过去分词不配合。",
+          "text": "一般代词式动词复合时态用 être，但配合按 avoir 的思路找直接宾语：se 本身是直接宾语且动词后无其他直宾时，与 se（即主语）配合（Elle s'est lav{a:ée}、Ils se sont rencontr{a:és}）；动词后另有直接宾语或宾语从句时，se 退作间接宾语，分词不变（Elle s'est {v:lavé} les mains、Elle s'est {v:rendu} compte，以及直宾或宾语从句在后的 se demander、se dire）；对于 s'écrire、se dire、se demander 这类可另带直宾的动词，se 是间宾：无前置直宾时不变（Ils se sont {v:écrit}），若该直接宾语前置到动词前，则与该前置直宾配合（les mains {c:qu'}elle s'est lav{a:ées}、les objectifs {c:qu'}elle s'est fix{a:és}、les lettres {c:qu'}ils se sont écrit{a:es}）；若动词本身只接间宾、不带直接宾语（se parler、se téléphoner、se succéder、se plaire、se déplaire、se sourire、se ressembler、se nuire、se mentir），过去分词不配合。",
           "formula": [
             "se = 直宾且后无直宾 → 配主语（Elle s'est lav{a:ée}.）",
-            "后另有直宾或宾语从句（se rendre compte、se demander）/ 只接间宾（se parler、se succéder）→ 不变",
-            "另有直宾且前置 → 配前置直宾（les objectifs {c:qu'}elle s'est fix{a:és}）"
+            "se = 间宾且无前置直宾（se laver les mains、se rendre compte、s'écrire / se dire / se demander）或只接间宾（se parler、se succéder）→ 不变",
+            "另有直宾且前置 → 配前置直宾（les objectifs {c:qu'}elle s'est fix{a:és}、les lettres {c:qu'}ils se sont écrit{a:es}）"
           ],
           "ex": [
             [
@@ -13624,9 +13624,9 @@
           "tier": "advanced",
           "group": "修饰语触发冠词回归的细节",
           "h": "身体部位带描绘性修饰或作主语时改用主有词",
-          "text": "身体部位并非在每种句法里都用定冠词：加上描绘性形容词时改用主有形容词更自然（elle baisse {a:ses} grands yeux noirs、il montre {a:sa} main blessée），而 droite / gauche 这类区分左右的分类词仍用定冠词（lever la main droite）。身体部位作主语且前面没有间接代词标明归属时须用主有形容词（{a:Ses} mains tremblent）；若句中已有间接代词标明归属，则可用定冠词（{a:La} tête me tourne）。用 avoir 描述外貌特征常用「avoir + 定冠词 + 部位 + 形容词」（Elle a {a:les} yeux bleus、les cheveux longs），形容词前置时也可见 de longs cheveux，读到能认即可。",
+          "text": "身体部位并非在每种句法里都用定冠词：加上描绘性形容词时改用主有形容词更自然（elle baisse {a:ses} grands yeux noirs、il montre {a:sa} main blessée），而 droite / gauche 这类区分左右的分类词仍用定冠词（lever la main droite）。身体部位作主语且前面没有间接代词标明归属时通常用主有形容词（{a:Ses} mains tremblent；仅在上下文已确定所指时偶见定冠词）；若句中已有间接代词标明归属，则可用定冠词（{a:La} tête me tourne）。用 avoir 描述外貌特征常用「avoir + 定冠词 + 部位 + 形容词」（Elle a {a:les} yeux bleus、les cheveux longs），形容词前置时也可见 de longs cheveux，读到能认即可。",
           "formula": [
-            "描绘性修饰（更自然）/ 作无代词主语 → 主有词（{a:ses} grands yeux、{a:Ses} mains tremblent）",
+            "描绘性修饰（更自然）/ 作无代词主语（通常）→ 主有词（{a:ses} grands yeux、{a:Ses} mains tremblent）",
             "有间接代词作主语（{a:La} tête me tourne）或 avoir 描述外貌（avoir {a:les} yeux bleus）→ 定冠词"
           ],
           "ex": [

@@ -303,7 +303,8 @@
       "claim": "-eau、-au、-eu 结尾的名词和阳性形容词复数多数加 -x（bateaux、tuyaux、jeux）。",
       "cue": "以 -eau、-au、-eu 结尾的名词和阳性形容词复数多数加 -x",
       "examples": [
-        "Ce pâtissier prépare des gâteau{a:x} et des cadeau{a:x}."
+        "Ce pâtissier prépare des gâteau{a:x} et des cadeau{a:x}.",
+        "Mes neveu{a:x} ont les cheveu{a:x} bouclés et adorent les jeu{a:x} de société."
       ],
       "drills": [
         { "s": "Les enfants ont reçu des cadeaux." }
@@ -322,7 +323,7 @@
       "claim": "给 -eu 结尾名词 cheveu 加 -s（les cheveus）是错误的，应写 les cheveux。",
       "cue": "-eu 结尾名词复数多数加 -x",
       "examples": [
-        "Ce pâtissier prépare des gâteau{a:x} et des cadeau{a:x}."
+        "Mes neveu{a:x} ont les cheveu{a:x} bouclés et adorent les jeu{a:x} de société."
       ],
       "wrong": [
         "Il s'est fait couper les cheveus."

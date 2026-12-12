@@ -321,6 +321,11 @@
               "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée.",
               "我的女性朋友一小时后带着一个好主意到。",
               "mon amie 仍为阴性；l'heure、l'idée 均为阴性"
+            ],
+            [
+              "{a:L'}hôpital du quartier est {a:un} hôpital public, et {a:l'}école voisine est {a:une} école réputée.",
+              "街区的医院是一所公立医院，隔壁的学校是一所知名学校。",
+              "l'hôpital → un hôpital（阳性）；l'école → une école（阴性），记词时配 un / une"
             ]
           ]
         },
@@ -1019,7 +1024,7 @@
           "tier": "core",
           "group": "基本缩合与身份区分",
           "h": "à + 定冠词的缩合",
-          "text": "介词 {p:à}（去、在、给）后跟定冠词时，à + le 缩合为 {p:au}，à + les 缩合为 {p:aux}（复数名词即使以元音开头也缩合，并连读出 [z] 音：aux enfants）；à + la 与 à + l'（元音或哑音 h 开头的单数名词先省音成 l'）不缩合。复合介词（jusqu'à、grâce à、face à）遵循同样规律；介词与定冠词中间被 tout 隔开时不缩合（à tous les、de toute la）。读音上 au 与 aux 同音 [o]，靠名词和上下文辨单复数。带定冠词的主有代词与复合关系代词同样缩合（au sien、auquel、auxquels），这类代词缩合读到能认即可。",
+          "text": "介词 {p:à}（去、在、给）后跟定冠词时，à + le 缩合为 {p:au}，à + les 缩合为 {p:aux}（复数名词即使以元音开头也缩合，并连读出 [z] 音：aux enfants）；à + la 与 à + l'（元音或哑音 h 开头的单数名词先省音成 l'）不缩合。复合介词（jusqu'à、grâce à、face à）遵循同样规律；介词与定冠词中间被 tout 隔开时不缩合（à tous les、de toute la）。辅音开头名词前 au / aux 同音 [o]；元音前 aux 联诵 [oz]，写作时须靠名词和上下文辨单复数。带定冠词的主有代词与复合关系代词同样缩合（au sien、auquel、auxquels），这类代词缩合读到能认即可。",
           "formula": [
             "{p:à} + le → {p:au}；{p:à} + les → {p:aux}（复数元音前同样缩合）",
             "{p:à} + la → à la；{p:à} + l' → à l'（不缩合）"
@@ -1048,7 +1053,7 @@
             [
               "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt.",
               "他和那位顾客交谈，再向顾客们解释方案，他想到的工具已经准备好了。",
-              "au / aux 同音靠上下文分单复数；复合关系代词 auquel 同样缩合"
+              "辅音前 au / aux 同音靠上下文分单复数；复合关系代词 auquel 同样缩合"
             ]
           ]
         },
@@ -1312,10 +1317,10 @@
           "tier": "detail",
           "group": "专有名词与固定搭配",
           "h": "姓氏中的 Le / La 不缩合（对比画家绰号）",
-          "text": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合：un roman {p:de} Le Clézio、les jardins {p:de} Le Nôtre（阴性 La 本来也不缩合：les fables de La Fontaine）。不要把人姓内置的 Le 与地名内置的 Le（au Havre）混淆：地名和意大利文艺复兴画家等传统带冠词的绰号照常缩合（un tableau {p:du} Titien、une toile {p:du} Caravage）。这类人名专名区分读到能认即可。",
+          "text": "冠词若已固化为现代人名姓氏的一部分，保持大写且不与 à、de 缩合：un roman {p:de} Le Clézio、les jardins {p:de} Le Nôtre（阴性 La 本来也不缩合：les fables de La Fontaine）。不要把人姓内置的 Le 与地名内置的 Le（au Havre）混淆：地名照常缩合，意大利文艺复兴画家等传统绰号保留传统冠词时照常缩合（un tableau {p:du} Titien、une toile {p:du} Caravage）；现代也常不带冠词（de Caravage）。这类人名专名区分读到能认即可。",
           "formula": [
             "现代姓氏不缩合：{p:de} Le Clézio、{p:de} Le Nôtre、{p:de} La Fontaine",
-            "传统带冠词绰号缩合：{p:du} Titien、{p:du} Caravage"
+            "画家传统绰号保留冠词时缩合：{p:du} Titien、{p:du} Caravage（现代也常不带冠词：de Caravage）"
           ],
           "ex": [
             [
@@ -1649,7 +1654,7 @@
         { "match": "Grâce aux efforts de l'équipe, le projet a réussi.", "g": "a-contract" },
         { "match": "Voici le dossier auquel le directeur a fait allusion.", "g": "a-contract", "tier": "detail" },
         { "match": "Le maire souhaite une bonne année à tous les habitants.", "g": "a-contract" },
-        { "match": "Le chef explique la recette aux apprentis qui l'écoutent.", "g": "a-contract" },
+        { "match": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin.", "g": "a-contract" },
         { "match": "La poste se trouve près du musée municipal.", "g": "de-contract" },
         { "match": "Voici le bureau de le directeur.", "g": "de-contract" },
         { "match": "Le restaurant est en face du hôtel.", "g": "de-contract" },
@@ -2493,6 +2498,7 @@
         { "match": "Ma voisine est très content de son voyage.", "g": "adj-regular" },
         { "match": "Julien est vraiment une personne très gentille.", "g": "adj-regular" },
         { "match": "Pour la cérémonie, la jupe et le pull sont tous les deux noirs.", "g": "adj-mixed-gender" },
+        { "match": "Pour le printemps, elle a acheté une jupe et un pull verts.", "g": "adj-mixed-gender" },
         { "match": "La musique reste une force créatrice pour ces jeunes artistes.", "g": "adj-suffix-families" },
         { "match": "C'est une femme très heureux dans son métier.", "g": "adj-suffix-families" },
         { "match": "Sa première tentative a été complètement nulle.", "g": "adj-suffix-families" },
@@ -8725,6 +8731,11 @@
               "Elle porte de beau{a:x} manteau{a:x} bleu{a:s}.",
               "她穿着漂亮的蓝色大衣。",
               "beau / manteau 加 -x；形容词 bleu 例外加 -s"
+            ],
+            [
+              "Mes neveu{a:x} ont les cheveu{a:x} bouclés et adorent les jeu{a:x} de société.",
+              "我的侄子们留着卷发，而且很喜欢桌游。",
+              "neveu、cheveu、jeu 等 -eu 结尾名词复数按规则加 -x"
             ]
           ]
         },

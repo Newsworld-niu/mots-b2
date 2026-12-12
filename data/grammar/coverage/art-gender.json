@@ -879,7 +879,7 @@
       "claim": "元音或哑音 h 开头名词定冠词省音为 l'，记忆时应搭配不定冠词 un / une 一起记。",
       "cue": "定冠词省音为 l'，单看冠词分不出阴阳性",
       "examples": [
-        "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée."
+        "{a:L'}hôpital du quartier est {a:un} hôpital public, et {a:l'}école voisine est {a:une} école réputée."
       ],
       "drills": [
         { "s": "Il a été transporté dans un hôpital de la région." }
@@ -898,7 +898,7 @@
       "claim": "因只记 l'école 而误配阳性冠词写作 un école 是错误的，须用 une école。",
       "cue": "只记了 l'école，冠词省音后看不出阴阳性",
       "examples": [
-        "{a:Mon} amie arrive dans {a:une} heure avec {a:une} bonne idée."
+        "{a:L'}hôpital du quartier est {a:un} hôpital public, et {a:l'}école voisine est {a:une} école réputée."
       ],
       "wrong": [
         "C'est un école très connue."

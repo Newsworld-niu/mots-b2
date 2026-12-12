@@ -239,13 +239,14 @@
       "kind": "condition",
       "strength": "must",
       "rule": "a-contract",
-      "claim": "au 与 aux 读音相同 [o]，须靠名词与上下文区分单复数。",
-      "cue": "读音上 au 与 aux 同音 [o]",
+      "claim": "辅音开头名词前 au / aux 同音 [o]，须靠名词与上下文区分单复数；元音前 aux 联诵 [oz]。",
+      "cue": "辅音开头名词前 au / aux 同音 [o]；元音前 aux 联诵 [oz]",
       "examples": [
-        "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt."
+        "Il parle {p:au} client, puis il explique le plan {p:aux} clients, et l'outil {p:auquel} il pense est prêt.",
+        "Il parle {p:aux} enfants et doit aller {p:à} l'hôpital."
       ],
       "drills": [
-        { "s": "Le chef explique la recette aux apprentis qui l'écoutent." }
+        { "s": "Le guide distribue les billets aux visiteurs qui sont arrivés ce matin." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "à + 定冠词的缩合", "status": "unchecked" },
@@ -1153,8 +1154,8 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "surnames-no-contract",
-      "claim": "意大利文艺复兴画家等传统带冠词的绰号照常缩合（du Titien、du Caravage）。",
-      "cue": "传统带冠词的绰号照常缩合",
+      "claim": "意大利文艺复兴画家等传统绰号保留传统冠词时照常缩合（du Titien、du Caravage）；现代也常不带冠词（de Caravage）。",
+      "cue": "保留传统冠词时照常缩合",
       "examples": [
         "C'est un tableau {p:du} Titien, pas un roman {p:de} Le Clézio."
       ],
