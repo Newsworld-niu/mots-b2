@@ -701,6 +701,7 @@ steps:
         【必须执行的验证命令】
         {{ inputs.verification_commands }}
 
+        脚本 A 只在本次分诊开工时运行一次；看到 COMMIT OK 后不得再运行脚本 A。
         python3 - "$REWORK_DIR" t123 "{{ run.id }}" "{{ inputs.lane }}" "{{ loop }}" <<'PY'
         import json
         import os
@@ -895,7 +896,7 @@ steps:
         【本轮路由】handoff=none 或 handoff=fable（升级条目 Rx、Ry 已另行交给 Fable）；complex 固定 none
         【预算】本线已派返工 k 轮（引擎上限 4，本次为第 k+1 轮）；Fable 升级已执行 b 轮（上限 2）；本 run 跨线累计返工 a 轮、重规划 r 次。complex 写引擎上限 3。
         【遗留】n 条（见 deferred 输出）
-        k/b/a/r 分别取 LANE_ROUNDS/FABLE_ROUNDS/RUN_ROUNDS/REPLANS。三条可升级线上，若 k<4 且（a≥4 或此次有升级且 b≥2），追加「【注意】本 run 累计已达自动返工上限，但本线引擎计数未到，不会自动打开 loop-limit 闸门，请 Manager 先请示用户」。若出现此注意行，分诊须在调用 report_step_result 前通过人工问答取得明确同意，因为结果可能由引擎自动完成。
+        k/b/a/r 分别取 LANE_ROUNDS/FABLE_ROUNDS/RUN_ROUNDS/REPLANS。三条可升级线上，若 k<4 且（a≥4 或此次有升级且 b≥2），追加「【注意】本 run 累计已达自动返工上限，但本线引擎计数未到，不会自动打开 loop-limit 闸门，请 Manager 先请示用户」。
         【本线条目】逐条写 Rn｜位置｜问题｜修复要求，没有填「无」
         【升级条目（仅编号；本线不要处理）】只列编号，没有填「无」
         【验证命令】列出可执行命令。

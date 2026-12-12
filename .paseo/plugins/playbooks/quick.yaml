@@ -230,6 +230,7 @@ steps:
         【捷径扫描结果（脚本自动生成）】
         {{ inputs.scan_report }}
 
+        脚本 A 只在本次审查开工时运行一次；看到 COMMIT OK 后不得再运行脚本 A。
         python3 - "$REWORK_DIR" quick "{{ run.id }}" quick "{{ loop }}" <<'PY'
         import json
         import os
