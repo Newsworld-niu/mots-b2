@@ -796,12 +796,15 @@
         "g": "mood-de-sorte-que"
       },
       {
-        "k": "f",
-        "s": "La neige est tombée toute la nuit, de sorte que les routes {soient} encore bloquées ce matin.",
-        "r": ["sont"],
-        "h": "根据已发生的客观结果判断：划线部分对吗？有错就改正",
-        "z": "雪下了一整夜，结果今天上午道路依然受阻。",
-        "y": "前句 La neige est tombée 与 ce matin 陈述已造成的客观结果，de sorte que 表结果须用直陈式 → sont",
+        "s": "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond [n'a rien entendu] pendant tout le discours.",
+        "z": "昨天上午技术员把话筒没调好，结果后排观众在整个演讲期间什么也没听见。",
+        "x": [
+          ["n'ait rien entendu", "题干 Hier matin 与 a mal réglé 表明这是操作失误造成的已发生客观结果而非追求的目的，de manière que 表结果须接直陈式，不用虚拟式 n'ait rien entendu"],
+          ["n'entende rien", "Hier matin、a mal réglé 与 pendant tout le discours 陈述昨天已经造成的后果，不是祈使或意图目的，不用虚拟式现在时 n'entende rien"],
+          ["n'entendra rien", "时间锚 Hier matin 与主句过去时 a mal réglé 表明事件已在昨天结束，与简单将来时 n'entendra rien 矛盾"]
+        ],
+        "h": "ne rien entendre",
+        "y": "前句 Hier matin 与 a mal réglé 说明这是失误引发的已发生客观结果（非意图目的），de manière que 表结果须接直陈式 → n'a rien entendu",
         "g": "mood-de-sorte-que"
       },
       {
@@ -1099,6 +1102,120 @@
         "h": "辨认固定表达",
         "y": "coûte que coûte（不惜一切代价）是保留古典虚拟式句法的固定表达，读到能认",
         "g": "mood-fixed-register"
+      },
+      {
+        "s": "Du fait que le dossier [est] complet dès aujourd'hui, le service peut traiter votre demande sans délai.",
+        "z": "因为材料从今天起已经齐全，相关部门可以立即受理您的申请。",
+        "x": [
+          ["soit", "Du fait que 表明确原因且主句陈述当前结果 peut traiter，须接直陈式，不套用 le fait que 常见的虚拟式 soit"],
+          ["sera", "题干时间锚 dès aujourd'hui 与主句现在时 peut traiter 表明材料今天已经齐全，不用将来时 sera"],
+          ["était", "时间锚 dès aujourd'hui 与主句现在时 peut traiter 指向当下既成事实，不用未完成过去时 était"]
+        ],
+        "h": "être",
+        "y": "du fait que 表明确原因（与常接虚拟式的 le fait que 区分），须接直陈式；结合 dès aujourd'hui 与主句 peut traiter → est",
+        "g": "mood-clause-syntax"
+      },
+      {
+        "s": "Dans son courriel de ce matin, mon collègue m'écrit qu'il [est] actuellement retenu à Marseille pour une mission.",
+        "z": "在今早的邮件里，我同事写信告诉我他目前因出差滞留在马赛。",
+        "x": [
+          ["soit", "题干 Dans son courriel de ce matin, mon collègue m'écrit que 与 actuellement 是在写信转告事实而非下达命令，须用直陈式，不用虚拟式 soit"],
+          ["était", "ce matin、现在时 m'écrit 与 actuellement 明确指向当下的状态，不用未完成过去时 était"],
+          ["sera", "时间词 actuellement 表示此刻正滞留在马赛，与简单将来时 sera 矛盾"]
+        ],
+        "h": "être",
+        "y": "écrire que 转告事实时接直陈式（区别于转达命令时的虚拟式）；结合 ce matin、m'écrit 与 actuellement 指向当前事实 → est",
+        "g": "mood-dual-meaning"
+      },
+      {
+        "s": "Comparez « Je ne suis pas sûr qu'elle vienne » et « Je ne suis pas sûr qu'elle viendra » : dans la seconde phrase, le locuteur [envisage davantage sa venue comme une possibilité réelle].",
+        "z": "对比两句话：第二句中使用 viendra 时，说话人更偏重把她的到来视为一种现实可能性。",
+        "x": [
+          ["commet une faute de grammaire", "否定 être sûr que 在保留现实视角时直陈式 viendra 同样成立，并非语法错误"],
+          ["affirme avec certitude qu'elle viendra", "主句 Je ne suis pas sûr que 依然表示不确定，并未断言她必然到来"],
+          ["nie totalement qu'elle puisse venir", "使用 viendra 保留了对她到来的现实考量，与完全否认她能来（nie totalement）相矛盾"]
+        ],
+        "h": "对比两句中说话人的态度",
+        "y": "ne pas être sûr que 悬置判断时常用虚拟式（vienne），但说话人保留现实可能性视角时直陈式（viendra）同样成立，并非语法错误",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Luc ne trouve pas que cette erreur {est} grave : pour lui, elle n'a aucune conséquence réelle.",
+        "r": [],
+        "h": "按说话人保留事实判断的语境检查：划线部分对吗？有错就改正",
+        "z": "吕克不认为这个错误很严重：在他看来，它没有任何实际后果。",
+        "y": "否定 trouver que 悬置判断时常用虚拟式，但此处说话人针对既成错误作现实评估（elle n'a aucune conséquence réelle），直陈式 est 同样成立，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Il n'est pas certain que le concert {sera} annulé : la météo annonce déjà une éclaircie pour ce soir.",
+        "r": [],
+        "h": "按说话人保留现实可能性的语境检查：划线部分对吗？有错就改正",
+        "z": "音乐会未必会被取消：天气预报已经说今晚会放晴。",
+        "y": "无人称 il n'est pas certain que 悬置判断时常用虚拟式，但在面向将来现实可能性的语境下（la météo annonce déjà une éclaircie），直陈式将来时 sera 同样成立，原句正确",
+        "g": "mood-neg-inv-opinion"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit soigné : « J'ai peur que cette erreur {ne retarde} la publication du rapport. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "在考究的叙述中可见：「我担心这个错误会推迟报告的发布。」",
+        "y": "肯定主句 avoir peur que 在正式书面语中常在虚拟式动词前加不表否定的赘词 ne（表示担心「推迟」，不是「不推迟」），可省亦可留，读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman classique : « La réunion s'est terminée sans que {rien ne soit} tranché. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "在古典小说语体中可见：「会议结束了，什么也没有定下来。」",
+        "y": "sans que 产出时不加 ne 更稳妥，但在正式书面语中遇 sans que rien ne 也属可见写法（ne 在此为书面赘词），读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "Dans un compte rendu soutenu : « Le projet a été voté sans qu'{aucun détail ne soit} modifié. »",
+        "r": [],
+        "h": "按正式书面语境判断：划线部分对吗？有错就改正",
+        "z": "在正式会议纪要中可见：「方案获得通过，没有任何细节被改动。」",
+        "y": "sans que 产出时不加 ne 更稳妥，但在正式书面语中遇 sans qu'aucun + 名词 + ne 也属可见写法（ne 在此为书面赘词），读到能认，原句正确",
+        "g": "mood-ne-expletif"
+      },
+      {
+        "k": "f",
+        "s": "{Quoique surpris} par cette annonce soudaine, le directeur a répondu avec calme.",
+        "r": [],
+        "h": "判断省略结构中的划线部分对吗？有错就改正",
+        "z": "尽管对这一突如其来的通知感到意外，主任还是冷静地作出了回应。",
+        "y": "quoique 同主语且从句谓语为 être 时，书面可省略主语与 être 直接接形容词或分词（Quoique surpris），读到能认，原句正确",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "Il a traversé toute la salle [sans saluer] ses anciens collègues.",
+        "z": "他径直穿过了整个大厅，没有向以前的老同事打招呼。",
+        "x": [
+          ["sans qu'il salue", "主从句主语同为 Il，按规范书面语要求须改用 sans + 不定式，不重复同主语 que 从句"],
+          ["sans de saluer", "主句 Il a traversé 后表「未做某事」须用介词 sans 直接接不定式，不加介词 de"],
+          ["sans saluant", "主句 Il a traversé 后的介词 sans 须接不定式，不能接现在分词"]
+        ],
+        "h": "按规范书面语选择（主语相同，saluer）",
+        "y": "主从句主语同为 il 时，规范书面语须用 sans + 不定式（不加 de），不重复同主语 que 从句 → sans saluer",
+        "g": "mood-same-subject"
+      },
+      {
+        "s": "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « [bien que cela me déplaise] ».",
+        "z": "在文学固定式「Malgré que j'en aie, je reconnais son mérite」中，这一表达意为「尽管这令我不快（尽管我不情愿）」。",
+        "x": [
+          ["bien que j'aie tout accepté", "文学固定式 Malgré que j'en aie 表示「尽管我心里不情愿」，与主动全盘接受相反"],
+          ["parce que j'en possède beaucoup", "题干中的 formule littéraire Malgré que j'en aie 表让步「纵然不情愿」，并非表示原因或拥有很多"],
+          ["à condition que j'y consente", "题干固定式 Malgré que j'en aie 引导让步而非条件，与 je reconnais son mérite 的让步转折关系不符"]
+        ],
+        "h": "辨认文学固定式含义",
+        "y": "文学固定式 malgré que j'en aie（仅与 avoir 连用）意为「尽管我不情愿 / 尽管令我不快」，读到能认 → bien que cela me déplaise",
+        "g": "mood-fixed-register"
       }
     ],
     "subj-passe": [
@@ -1384,12 +1501,12 @@
         "s": "Il est étonnant qu'il n'[ait lu aucun] chapitre de ce roman avant l'examen.",
         "z": "考试前他竟然连这部小说的一章都没读过，真令人吃惊。",
         "x": [
-          ["ait aucun lu", "限定词 aucun 紧贴作宾语的名词 chapitre 位于过去分词 lu 之后，不插在助动词与过去分词之间"],
+          ["ait aucun lu", "限定词 aucun 位于所限定的宾语名词 chapitre 前，整个宾语 aucun chapitre 放在过去分词 lu 之后，不把 aucun 插在助动词与过去分词之间"],
           ["a lu aucun", "主句 Il est étonnant que 表情感评价，从句须用虚拟式，不用直陈式 a"],
           ["avait lu aucun", "主句 Il est étonnant que 要求虚拟式，不用直陈式愈过去时 avait"]
         ],
         "h": "lire aucun",
-        "y": "ne … aucun 作宾语时，aucun 紧跟被修饰名词置于过去分词之后 → n'ait lu aucun chapitre",
+        "y": "ne … aucun 作宾语时，aucun 位于所限定的名词 chapitre 前，整个宾语 aucun chapitre 放在过去分词 lu 之后 → n'ait lu aucun chapitre",
         "g": "sp-neg-adv-pronoun"
       },
       {
@@ -1790,6 +1907,18 @@
         "h": "辨认文学主句中 eût + 过去分词的语法意义",
         "y": "eût + 过去分词既可是虚拟式愈过去时，也可在假设主句（无 que 触发）充当条件式过去第二形式（= aurait agi）",
         "g": "sp-literary-tenses"
+      },
+      {
+        "s": "Il est regrettable que nous n'[ayons pas reçu] votre dossier avant la clôture d'hier.",
+        "z": "很遗憾我们在昨天截止前没有收到您的材料。",
+        "x": [
+          ["ayions pas reçu", "主语 nous 对应的 avoir 虚拟式现在时为 ayons，y 后不加多余的 i，不写作 *ayions"],
+          ["avons pas reçu", "主句 Il est regrettable que 表达遗憾评价，从句须用虚拟式，不用直陈式 avons"],
+          ["avions pas reçu", "主句 Il est regrettable que 要求从句用虚拟式，不用直陈式未完成过去时 avions"]
+        ],
+        "h": "ne pas recevoir",
+        "y": "avoir 虚拟式现在时的 nous 形式为 ayons（y 后不加多余的 i），否定词 pas 放在助动词与过去分词之间 → n'ayons pas reçu",
+        "g": "sp-formation"
       }
     ]
   }

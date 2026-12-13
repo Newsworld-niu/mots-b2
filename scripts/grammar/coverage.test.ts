@@ -2574,4 +2574,32 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
     assert.equal(checkTyped(good, deadlineDrill.a, deadlineCtx), "right", `R3: must accept « ${good} »`);
   }
   assert.equal(checkTyped("aura terminé", deadlineDrill.a, deadlineCtx), "wrong", "R3: must reject futur antérieur");
+
+  // 9. Round-2 rework regressions: R5 (aucun precedes noun, placed after past participle) & R7 (a–l coverage branches)
+  const aucunDrill = sp.drills.find(
+    (x) => x.k === "c" && x.s === "Il est étonnant qu'il n'ait lu aucun chapitre de ce roman avant l'examen.",
+  );
+  assert.ok(aucunDrill && aucunDrill.k === "c", "R5: missing aucun word-order drill");
+  assert.doesNotMatch(aucunDrill.y ?? "", /aucun\s*紧跟/u, "R5: y must not say aucun follows the noun");
+  assert.match(aucunDrill.y ?? "", /位于所限定的名词.*前.*放在过去分词.*之后/u, "R5: y must state aucun precedes noun after past participle");
+  assert.doesNotMatch(aucunDrill.e?.["ait aucun lu"] ?? "", /aucun\s*紧跟/u, "R5: e must not say aucun follows the noun");
+
+  const r7RequiredDrills: [GrammarPoint, string][] = [
+    [si, "Du fait que le dossier est complet dès aujourd'hui, le service peut traiter votre demande sans délai."],
+    [si, "Dans son courriel de ce matin, mon collègue m'écrit qu'il est actuellement retenu à Marseille pour une mission."],
+    [si, "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond n'a rien entendu pendant tout le discours."],
+    [si, "Comparez « Je ne suis pas sûr qu'elle vienne » et « Je ne suis pas sûr qu'elle viendra » : dans la seconde phrase, le locuteur envisage davantage sa venue comme une possibilité réelle."],
+    [si, "Luc ne trouve pas que cette erreur est grave : pour lui, elle n'a aucune conséquence réelle."],
+    [si, "Il n'est pas certain que le concert sera annulé : la météo annonce déjà une éclaircie pour ce soir."],
+    [si, "Dans un récit soigné : « J'ai peur que cette erreur ne retarde la publication du rapport. »"],
+    [si, "Dans un roman classique : « La réunion s'est terminée sans que rien ne soit tranché. »"],
+    [si, "Dans un compte rendu soutenu : « Le projet a été voté sans qu'aucun détail ne soit modifié. »"],
+    [si, "Quoique surpris par cette annonce soudaine, le directeur a répondu avec calme."],
+    [si, "Il a traversé toute la salle sans saluer ses anciens collègues."],
+    [si, "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « bien que cela me déplaise »."],
+    [sp, "Il est regrettable que nous n'ayons pas reçu votre dossier avant la clôture d'hier."],
+  ];
+  for (const [pt, sentence] of r7RequiredDrills) {
+    assert.ok(pt.drills.some((d) => d.s === sentence), `R7: missing required drill in ${pt.id}: ${sentence}`);
+  }
 });

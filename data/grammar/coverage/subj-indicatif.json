@@ -362,7 +362,8 @@
         { "s": "Elle travaille le soir. Elle veut payer ses études." },
         { "s": "Je voudrais que je parte plus tôt ce soir." },
         { "s": "Il a ouvert la fenêtre pour que nous puissions respirer." },
-        { "s": "Je suis content d'être ici avec vous ce soir." }
+        { "s": "Je suis content d'être ici avec vous ce soir." },
+        { "s": "Il a traversé toute la salle sans saluer ses anciens collègues." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "同主语改用不定式替代虚拟式从句", "status": "unchecked" }
@@ -406,10 +407,12 @@
       "claim": "bien que / quoique 同主语且从句动词为 être 时，书面可省略主语与 être 直接接形容词或分词（bien que fatiguée），读到能认。",
       "cue": "书面亦可省略主语与 être",
       "examples": [
-        "{k:Bien que} très fatiguée, Claire a salué tous ses collègues."
+        "{k:Bien que} très fatiguée, Claire a salué tous ses collègues.",
+        "{k:Quoique} surpris par cette nouvelle, Marc a gardé son calme."
       ],
       "drills": [
-        { "s": "Bien que très fatiguée après ce long trajet, Claire a tenu à saluer tous les invités." }
+        { "s": "Bien que très fatiguée après ce long trajet, Claire a tenu à saluer tous les invités." },
+        { "s": "Quoique surpris par cette annonce soudaine, le directeur a répondu avec calme." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien que 后的省略结构", "status": "unchecked" }
@@ -473,14 +476,17 @@
       "claim": "ne pas être sûr / certain que、否定 trouver que 及无人称 il n'est pas certain que 悬置断言时推荐用虚拟式，保留事实时直陈式也可。",
       "cue": "以及无人称 il n'est pas certain / sûr",
       "examples": [
-        "Je {k:ne} suis {k:pas} sûr qu'elle {v:puisse} venir.",
-        "Je {k:ne} trouve {k:pas} que ce texte {v:soit} clair.",
-        "Il {k:n'}est {k:pas} certain {k:que} la salle {v:puisse} ouvrir demain."
+        "Je {k:ne} suis {k:pas} sûr qu'elle {v:puisse} venir, mais il {k:n'}est {k:pas} sûr qu'elle {v:a} vraiment refusé.",
+        "Je {k:ne} trouve {k:pas} que ce texte {v:soit} clair, mais Paul {k:ne} trouve {k:pas} que l'erreur {v:est} grave.",
+        "Il {k:n'}est {k:pas} certain {k:que} la salle {v:puisse} ouvrir demain, mais il {k:n'}est {k:pas} certain {k:que} le concert {v:sera} annulé."
       ],
       "drills": [
         { "s": "Je ne suis pas certaine que le vol soit maintenu malgré ce brouillard." },
         { "s": "Je ne trouve pas que cette explication soit très convaincante." },
-        { "s": "Il n'est pas certain que la salle puisse accueillir plus de deux cents personnes." }
+        { "s": "Il n'est pas certain que la salle puisse accueillir plus de deux cents personnes." },
+        { "s": "Comparez « Je ne suis pas sûr qu'elle vienne » et « Je ne suis pas sûr qu'elle viendra » : dans la seconde phrase, le locuteur envisage davantage sa venue comme une possibilité réelle." },
+        { "s": "Luc ne trouve pas que cette erreur est grave : pour lui, elle n'a aucune conséquence réelle." },
+        { "s": "Il n'est pas certain que le concert sera annulé : la météo annonce déjà une éclaircie pour ce soir." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "ne pas être sûr / trouver / il n'est pas certain que", "status": "unchecked" }
@@ -896,6 +902,7 @@
         { "s": "Dis-lui qu'il vienne me voir demain matin." },
         { "s": "Hier soir, le médecin nous a dit que le patient avait bien réagi au traitement la veille." },
         { "s": "Écris-lui immédiatement qu'il prenne le train de huit heures, sinon il manquera l'entretien." },
+        { "s": "Dans son courriel de ce matin, mon collègue m'écrit qu'il est actuellement retenu à Marseille pour une mission." },
         { "s": "À travers la cloison, j'entends que nos voisins font encore des travaux ce matin." },
         { "s": "La présidente entend que ce règlement soit appliqué sans exception dès demain." }
       ],
@@ -1068,7 +1075,7 @@
         { "s": "Parlez plus fort au micro de manière que les personnes au fond de la salle puissent vous entendre." },
         { "s": "Range ces câbles le long du mur de sorte que personne ne fasse de faux pas." },
         { "s": "Explique-lui bien le chemin de façon qu'il puisse trouver l'entrée du bâtiment sans se tromper." },
-        { "s": "La neige est tombée toute la nuit, de sorte que les routes soient encore bloquées ce matin." }
+        { "s": "Hier matin, le technicien a mal réglé le micro, de manière que le public du fond n'a rien entendu pendant tout le discours." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : De sorte que, de façon que, de manière que", "topic": "结果直陈与目的虚拟的区分", "status": "unchecked" }
@@ -1128,7 +1135,8 @@
         "{k:Du fait que} les travaux {v:sont} finis et {k:du seul fait que} le contrat {v:a été signé} hors délai, la clause s'applique."
       ],
       "drills": [
-        { "s": "Du seul fait que ce contrat a été signé hors délai, la clause de pénalité s'applique automatiquement." }
+        { "s": "Du seul fait que ce contrat a été signé hors délai, la clause de pénalité s'applique automatiquement." },
+        { "s": "Du fait que le dossier est complet dès aujourd'hui, le service peut traiter votre demande sans délai." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Du fait que", "topic": "du fait que / du seul fait que 接直陈式", "status": "unchecked" }
@@ -1210,14 +1218,15 @@
       "claim": "正式书面语中 avant que / à moins que / de peur que 及肯定恐惧动词（craindre / avoir peur que）后可加可选赘词 ne，省略同样正确，读到能认。",
       "cue": "常加上一个不表否定的赘词",
       "examples": [
-        "Rentre {k:avant qu'}il {k:ne} {v:fasse} nuit.",
+        "Rentre {k:avant qu'}il {k:ne} {v:fasse} nuit : j'{k:ai peur} {k:que} la pluie {k:ne} {v:tombe} en chemin.",
         "Je crains {k:qu'}il {k:n'}{v:ait} oublié notre rendez-vous.",
         "Pars tôt {k:de peur que} la route {k:ne} {v:soit} bloquée, {k:à moins que} tu {k:ne} {v:veuilles} prendre le train."
       ],
       "drills": [
         { "s": "Dans un style soutenu : « Nous préférons rentrer avant que l'orage n'éclate. »" },
         { "s": "Dans un style soutenu : « Nous partons tôt de peur que la route ne soit bloquée, à moins que tu ne veuilles prendre le train. »" },
-        { "s": "Dans « Je crains qu'il ne vienne trop tard », le mot « ne » est explétif : le locuteur craint qu'il vienne effectivement trop tard." }
+        { "s": "Dans « Je crains qu'il ne vienne trop tard », le mot « ne » est explétif : le locuteur craint qu'il vienne effectivement trop tard." },
+        { "s": "Dans un récit soigné : « J'ai peur que cette erreur ne retarde la publication du rapport. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "赘词 ne 的触发环境与可选性", "status": "unchecked" }
@@ -1262,12 +1271,15 @@
       "examples": [
         "Je {k:ne} crains {k:pas} qu'il {v:prenne} une mauvaise décision.",
         "Elle est partie {k:sans que} personne {k:ne} s'en {v:rende} compte.",
-        "On ne peut pas évoquer ce projet {k:sans qu'}il {k:ne} {v:soit} aussitôt débattu."
+        "On ne peut pas évoquer ce projet {k:sans qu'}il {k:ne} {v:soit} aussitôt débattu.",
+        "La séance s'est achevée {k:sans que} rien {k:ne} {v:soit} décidé et {k:sans qu'}aucun témoin {k:ne} {v:prenne} la parole."
       ],
       "drills": [
         { "s": "Je ne crains pas qu'il prenne une mauvaise décision." },
         { "s": "Dans un texte soutenu : « Elle est partie sans que personne ne s'en rende compte. »" },
-        { "s": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il ne soit aussitôt débattu. »" }
+        { "s": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il ne soit aussitôt débattu. »" },
+        { "s": "Dans un roman classique : « La réunion s'est terminée sans que rien ne soit tranché. »" },
+        { "s": "Dans un compte rendu soutenu : « Le projet a été voté sans qu'aucun détail ne soit modifié. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定恐惧主句与 sans que 后的赘词 ne", "status": "unchecked" }
@@ -1371,10 +1383,12 @@
       "claim": "口语中偶见 malgré que + 虚拟式（规范写作改用 bien que），在口语或文学固定式 malgré que j'en aie 中读到能认，不标真错。",
       "cue": "口语中偶见 {k:malgré que} 接虚拟式",
       "examples": [
-        "À l'oral : « Il est venu {k:malgré qu'}il {v:ait} de la fièvre. »"
+        "À l'oral : « Il est venu {k:malgré qu'}il {v:ait} de la fièvre. »",
+        "{k:Malgré que} j'en {v:aie}, je dois reconnaître la justesse de son analyse."
       ],
       "drills": [
-        { "s": "Dans un dialogue familier : « Il est venu malgré qu'il ait encore de la fièvre. »" }
+        { "s": "Dans un dialogue familier : « Il est venu malgré qu'il ait encore de la fièvre. »" },
+        { "s": "Dans la formule littéraire « Malgré que j'en aie, je reconnais son mérite », la tournure signifie « bien que cela me déplaise »." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Malgré que", "topic": "malgré que 语体边界与固定式", "status": "unchecked" }

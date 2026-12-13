@@ -127,13 +127,15 @@
       "cue": "形式在 y 后不加多余的 i",
       "examples": [
         "Je regrette {k:que} vous n'{v:ayez} pas {v:pu} venir.",
-        "{k:Bien que} nous {v:soyons arrivés} en retard, on nous a laissé entrer."
+        "{k:Bien que} nous {v:soyons arrivés} en retard, on nous a laissé entrer.",
+        "Je regrette {k:que} nous n'{v:ayons} pas {v:vu} ce détail, mais je suis ravi {k:que} vous {v:soyez} {v:venus} tous ensemble."
       ],
       "wrong": ["ayiez", "soyions"],
       "drills": [
         { "s": "Je suis désolé que vous soyiez venus pour rien ce matin." },
         { "s": "Je regrette que vous n'ayez pas pu venir." },
-        { "s": "Bien que nous soyons arrivés en retard, on nous a laissés entrer." }
+        { "s": "Bien que nous soyons arrivés en retard, on nous a laissés entrer." },
+        { "s": "Il est regrettable que nous n'ayons pas reçu votre dossier avant la clôture d'hier." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle : La conjugaison pour tous", "topic": "avoir 与 être 虚拟式 nous / vous 拼写", "status": "unchecked" }
@@ -392,7 +394,7 @@
       "cue": "约 17 个特定的不及物位移或状态变化动词",
       "examples": [
         "Je doute {k:qu'}elle {v:ait descendu} les cartons toute seule.",
-        "Je suis surpris {k:qu'}elle {v:soit montée} au cinquième étage à pied.",
+        "Je suis surpris {k:qu'}elle {v:soit montée} au cinquième étage à pied et {k:qu'}elle {v:ait monté} seule toutes ces valises.",
         "Il est rare {k:que} ce visiteur {v:ait passé} moins de deux heures au musée.",
         "Je doute {k:qu'}il {v:ait sorti} le chien et {k:qu'}elle {v:ait rentré} les chaises avant l'orage.",
         "Il est étonnant {k:qu'}ils {v:aient retourné} tout le bureau sans trouver ce contrat.",
@@ -573,6 +575,7 @@
         "Je suis étonné {k:que} Nadia {c:se} {v:soit} inscrit{a:e} au marathon aussi tard.",
         "Je suis surpris {k:que} les deux biches {c:se} {v:soient} enfu{a:ies} dès le premier bruit.",
         "{k:Bien qu'}elles {c:se} {v:soient} {v:téléphoné}, le malentendu persiste.",
+        "{k:Bien qu'}elles {c:se} {v:soient} {v:parlé} longuement, elles restent en désaccord.",
         "Je regrette {k:que} Pauline {c:se} {v:soit} foulé la cheville pendant l'entraînement.",
         "Je regrette {k:que} les participantes {c:se} {v:soient rendu} compte de l'erreur trop tard."
       ],
