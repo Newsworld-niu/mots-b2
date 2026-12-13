@@ -517,7 +517,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "trouver + 形容词 + que 的语式", "status": "unchecked" }
       ],
-      "from": ["O-02"]
+      "from": ["O-02"],
+      "cross": {
+        "topic": "mood-trouver-eval",
+        "owner": { "point": "subj-indicatif", "rule": "mood-trouver-eval" },
+        "peers": [{ "point": "subjonctif", "rule": "subj-triggers-emotion" }]
+      }
     },
     {
       "id": "subj-triggers-emotion-etonne-envie",
@@ -1494,7 +1499,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式未完成过去时的文学用法", "status": "unchecked" }
       ],
-      "from": ["F-74"]
+      "from": ["F-74"],
+      "cross": {
+        "topic": "literary-subjonctif",
+        "owner": { "point": "subj-indicatif", "rule": "mood-literary-imp-subj" },
+        "peers": [
+          { "point": "subjonctif", "rule": "subj-main-past" },
+          { "point": "subj-passe", "rule": "sp-literary-tenses" }
+        ]
+      }
     },
     {
       "id": "subj-main-past-anterior-passe",
@@ -1590,7 +1603,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "赘词 ne（ne explétif）", "status": "unchecked" }
       ],
-      "from": ["F-79", "A-04"]
+      "from": ["F-79", "A-04"],
+      "cross": {
+        "topic": "ne-expletif-subj",
+        "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
+          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+        ]
+      }
     },
     {
       "id": "subj-b2-conjs-concessive-indef",

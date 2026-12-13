@@ -124,5 +124,15 @@
   {"text":"D'habitude, quand elle a fini ses cours, elle reste à la bibliothèque.","rule":"CONFUSION_IMPA_PSIM","match":"a fini","offset":23,"why":"D'habitude 配主句现在时 reste 表日常习惯，quand 从句用复合过去时 a fini 表每次先完成。"},
   {"text":"D'ici demain soir, elles se seront parlé, mais les lettres qu'elles se seront écrites resteront privées.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":35,"why":"se parler 中自反代词 se 作间接宾语，无前置直接宾语时过去分词 parlé 保持不变。"},
   {"text":"À l'oral : « On mangera après qu'il soit rentré. »","rule":"SUBJ_LOCU","match":"soit","offset":36,"why":"该例句特意标明 À l'oral 展示当代口语中 après que 后接虚拟式的识读变体。"},
-  {"text":"À l'oral, on entend parfois : « On mangera ensemble après qu'il soit rentré. »","rule":"SUBJ_LOCU","match":"soit","offset":64,"why":"该原句正确识读题以 À l'oral 标明口语语境，专门辨认口语中 après que 接虚拟式的变体。"}
+  {"text":"À l'oral, on entend parfois : « On mangera ensemble après qu'il soit rentré. »","rule":"SUBJ_LOCU","match":"soit","offset":64,"why":"该原句正确识读题以 À l'oral 标明口语语境，专门辨认口语中 après que 接虚拟式的变体。"},
+  {"text":"Il nie que son équipe ait commis cette faute et conteste que ce bilan soit exact.","rule":"AIT_AIE_AIES_EST","match":"ait","offset":22,"why":"肯定主句 nier que 表达否认，规范法语从句须用虚拟式 ait commis，LT 误建议直陈式。"},
+  {"text":"À l'oral : « On s'est revus après qu'il soit rentré. »","rule":"SUBJ_LOCU","match":"soit","offset":40,"why":"该例句标明 À l'oral，用于展示当代口语中 après que 后接虚拟式的识读变体。"},
+  {"text":"Il est probable qu'elle a déjà reçu ma lettre.","rule":"IL_EST_IMPORTANT_QUE_SUBJ","match":"a","offset":24,"why":"肯定句 il est probable que 表示高概率判断，规范接直陈式 a reçu，LT 误套虚拟式规则。"},
+  {"text":"Le porte-parole nie formellement que son service ait transmis ces documents à la presse.","rule":"AIT_AIE_AIES_EST","match":"ait","offset":49,"why":"肯定主句 nier que 表达否认，规范法语从句须用虚拟式 ait transmis，LT 误建议直陈式。"},
+  {"text":"À l'oral, un collègue dit : « On s'est revus après qu'il soit rentré de Marseille. »","rule":"SUBJ_LOCU","match":"soit","offset":57,"why":"该原句正确识读题以 À l'oral 标明口语语境，专门辨认口语中 après que 接虚拟式的变体。"},
+  {"text":"Il est probable que le train va avoir du retard ce soir.","rule":"IL_EST_IMPORTANT_QUE_SUBJ","match":"va","offset":29,"why":"肯定句 il est probable que 表示高概率判断，规范接直陈式最近将来时 va avoir，LT 误套虚拟式规则。"},
+  {"text":"Il est probable que le train a du retard ce soir.","rule":"IL_EST_IMPORTANT_QUE_SUBJ","match":"a","offset":29,"why":"肯定句 il est probable que 表示高概率判断，规范接直陈式现在时 a，LT 误套虚拟式规则。"},
+  {"text":"Bien qu'elles se soient téléphoné, le malentendu persiste.","rule":"ETRE_VPPA_OU_ADJ","match":"téléphoné","offset":24,"why":"téléphoner à quelqu’un 中相互代词 se 作间接宾语，过去分词 téléphoné 不配合。"},
+  {"text":"Bien qu'elles se soient parlé longuement hier soir, le malentendu persiste.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"},
+  {"text":"Bien qu'elles se soient parlé longuement, elles restent en désaccord.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":24,"why":"parler à quelqu’un 中相互代词 se 作间接宾语，过去分词 parlé 不配合。"}
 ]

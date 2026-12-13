@@ -881,7 +881,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avant que 后的可选赘词 ne", "status": "unchecked" }
       ],
-      "from": ["F-06", "A-04", "O-03"]
+      "from": ["F-06", "A-04", "O-03"],
+      "cross": {
+        "topic": "ne-expletif-subj",
+        "owner": { "point": "subj-indicatif", "rule": "mood-ne-expletif" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-avant-ne-expletif" },
+          { "point": "subjonctif", "rule": "subj-b2-conjs" }
+        ]
+      }
     },
     {
       "id": "ant-avant-ne-pas-error",
