@@ -2534,7 +2534,7 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
   for (const id of BATCH_5B) {
     const pt = data.points.find((p) => p.id === id)!;
     const rawList = rawFile.drills[id] ?? [];
-    assert.ok(rawList.length >= 50 && rawList.length <= 75, `${id}: expected 50-75 new drills, got ${rawList.length}`);
+    assert.ok(rawList.length >= 50 && rawList.length <= 100, `${id}: expected 50-100 new drills, got ${rawList.length}`);
     totalNew += rawList.length;
 
     const byKind = { c: 0, t: 0, f: 0, x: 0, o: 0 };
@@ -2582,8 +2582,9 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
       }
     }
   }
-  assert.equal(totalNew, 145, `batch 5b total new drills=${totalNew}`);
-  assert.ok(personChecked >= 200, `batch 5b person-leak checked ${personChecked} distractors`);
+  // Rework seq 1: R5 split 4 multi-topic rules (each >= 3 drills) + R6 filled 18 parallel-form / discrimination gaps -> 91 + 87 = 178 (<= 200 cap, documented in PR draft)
+  assert.equal(totalNew, 178, `batch 5b total new drills=${totalNew}`);
+  assert.ok(personChecked >= 240, `batch 5b person-leak checked ${personChecked} distractors`);
 
   // 3. Exact [id, tier, group, h] locks, contiguous groups, headings <= 30, paired brackets
   const expectedRules5b: Record<(typeof BATCH_5B)[number], [string, "core" | "advanced" | "detail", string, string][]> = {
@@ -2599,12 +2600,17 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
       ["rel-dont-among", "advanced", "配合、所属与语序", "dont 表「其中」、无动词列举与分工"],
       ["rel-inversion", "advanced", "配合、所属与语序", "que / dont / où 后名词主语倒装"],
       ["rel-fois-que-and-ce-preview", "advanced", "边界与结构辨析", "la première fois que 与时间连词边界"],
-      ["rel-clause-structure", "advanced", "边界与结构辨析", "限定/解释性、并列从句与指代边界"],
+      ["rel-restrictive-position", "advanced", "边界与结构辨析", "限定/解释性从句与先行词紧邻定位"],
+      ["rel-coordinated-clauses", "advanced", "边界与结构辨析", "并列关系从句依成分切换关系词"],
+      ["rel-celui-antecedent", "advanced", "边界与结构辨析", "指示代词 celui / ceux 作先行词"],
       ["rel-dont-prep-phrase", "detail", "细节与衔接", "含 de 的介词短语衔接：duquel 系列"],
       ["rel-ou-compound-preview", "detail", "细节与衔接", "地点来源与路径衔接：d'où 与 par où"],
       ["rel-ce-preview", "detail", "细节与衔接", "无先行词衔接：ce qui / que / dont"],
-      ["rel-literary-and-register", "detail", "细节与衔接", "书面、文学与口语变体辨认"],
-      ["rel-special-mood-inf", "detail", "细节与衔接", "不定式、谚语无先行词 qui 与语式边界"],
+      ["rel-literary-time-que", "detail", "细节与衔接", "文学与旧式叙述中的时间名词 + que"],
+      ["rel-oral-variants", "detail", "细节与衔接", "非正式口语中的关系词简化辨认"],
+      ["rel-que-non-cod", "detail", "细节与衔接", "que 的非直宾功能：表语与度量时长"],
+      ["rel-proverbial-qui", "detail", "细节与衔接", "格言与谚语中无先行词的主语 qui"],
+      ["rel-mood-boundary", "detail", "细节与衔接", "关系从句的语式边界（虚拟式辨认）"],
     ],
     "relatifs-composes": [
       ["rc-prep-lequel", "core", "介词与缩合", "介词 + lequel 四形、前置与性数配合"],
@@ -2620,7 +2626,8 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
       ["rc-indirect-q-quoi", "detail", "细节", "间接疑问介词 + quoi 与 ce qui 边界"],
       ["rc-chez-lequel", "detail", "细节", "chez qui 与书面语 chez lequel"],
       ["rc-lequel-subject-literary", "detail", "细节", "书面公文 lequel 作主语与 auquel cas"],
-      ["rc-literary-and-edge", "detail", "细节", "书面变体：chose que、entre qui 与语式"],
+      ["rc-noun-inversion", "detail", "细节", "复合关系从句中的名词主语倒装"],
+      ["rc-mood-boundary", "detail", "细节", "复合关系从句的语式边界（虚拟式辨认）"],
     ],
   };
   for (const id of BATCH_5B) {
@@ -2674,8 +2681,8 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
   // 5. Data-driven legal-variant guard + ABS_RE scan across ALL drills of both points
   const relPt = data.points.find((p) => p.id === "relatifs")!;
   const rcPt = data.points.find((p) => p.id === "relatifs-composes")!;
-  assert.equal(relPt.drills.length, 165, "relatifs total retained drills = 97 + 74 - 6");
-  assert.equal(rcPt.drills.length, 158, "relatifs-composes total retained drills = 90 + 71 - 3");
+  assert.equal(relPt.drills.length, 182, "relatifs total retained drills = 97 + 91 - 6");
+  assert.equal(rcPt.drills.length, 174, "relatifs-composes total retained drills = 90 + 87 - 3");
 
   for (const pt of [relPt, rcPt]) {
     for (const d of pt.drills) {
@@ -2781,6 +2788,132 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
     for (const ans of accepted) {
       assert.equal(checkTyped(ans, drill.a, ctx), "right", `rc typed drill must accept « ${ans} » in ${sentence}`);
     }
+  }
+
+  // R1 regressions: valid alternative readings must not appear as distractors (or are visibly anchored)
+  {
+    const d1 = relPt.drills.find((d) => d.k === "c" && d.s === "C'est un quartier dont plusieurs rues sont réservées aux piétons.");
+    assert.ok(d1 && d1.k === "c");
+    assert.equal(d1.o.includes("où"), false, "R1: quartier où must not be a distractor");
+
+    const d2 = relPt.drills.find((d) => d.k === "c" && d.s === "C'est le pont par où passe le cortège chaque été.");
+    assert.ok(d2 && d2.k === "c");
+    assert.equal(d2.o.includes("que"), false, "R1: le pont que passe le cortège must not be a distractor");
+
+    const d3 = rcPt.drills.find((d) => d.k === "c" && d.s === "Voici la carte et la clé sans lesquelles vous ne pourrez pas entrer.");
+    assert.ok(d3 && d3.k === "c");
+    assert.equal(d3.o.includes("laquelle"), false, "R1: sans laquelle modifying la clé must not be a distractor");
+
+    const d4 = rcPt.drills.find((d) => d.k === "c" && d.s === "La présidente a signé le procès-verbal, après quoi les membres ont quitté la salle.");
+    assert.ok(d4 && d4.k === "c");
+    assert.equal(d4.o.includes("après que"), false, "R1: après que + indicatif must not be a distractor");
+
+    assert.equal(
+      rcPt.drills.some((d) => d.s === "Regarde sur la carte le refuge jusqu'où ce sentier monte."),
+      false,
+      "R1: unanchored refuge jusqu'où drill must be replaced",
+    );
+    const d5 = rcPt.drills.find(
+      (d) => d.k === "c" && d.s === "Le sentier s'arrête à deux mille mètres : regarde sur la carte le point final jusqu'où il monte.",
+    );
+    assert.ok(d5 && d5.k === "c", "R1: anchored point final jusqu'où drill present");
+    assert.match(d5.e?.["d'où"] ?? "", /s'arrête|point final/, "R1: d'où reason must cite visible endpoint anchor");
+    assert.match(d5.e?.["par où"] ?? "", /s'arrête|point final/, "R1: par où reason must cite visible endpoint anchor");
+
+    const d6 = rcPt.drills.find((d) => d.k === "c" && d.s === "Personne ne sait encore ce qui provoque ces coupures répétées.");
+    assert.ok(d6 && d6.k === "c");
+    assert.equal(d6.o.includes("qui"), false, "R1: human-question qui must not be a distractor");
+    assert.match(d6.e?.["ce que"] ?? "", /provoque.*ces coupures|单数.*复数/, "R1: ce que blocked by singular verb vs plural noun");
+  }
+
+  // R2 regressions: real checkTyped accepts legal variants or visible h explicitly constrains scope
+  {
+    const fSouvenir = rcPt.drills.find((d) => d.k === "f" && d.s === "Dis-moi ce que tu te souviens après cette visite guidée.");
+    assert.ok(fSouvenir && fSouvenir.k === "f");
+    const ctxS = { before: fSouvenir.s.slice(0, fSouvenir.b[0]), after: fSouvenir.s.slice(fSouvenir.b[1]) };
+    assert.equal(checkTyped("ce dont", fSouvenir.r, ctxS), "right", "R2: Dis-moi fix drill accepts ce dont");
+    assert.equal(checkTyped("de quoi", fSouvenir.r, ctxS), "right", "R2: Dis-moi fix drill accepts de quoi");
+
+    const tMoment = relPt.drills.find((d) => d.k === "t" && d.s === "Au moment où le rideau s'est levé, la salle s'est tue.");
+    assert.ok(tMoment && tMoment.k === "t");
+    assert.match(tMoment.h, /现代标准/, "R2: Au moment typed drill must scope to 现代标准");
+    assert.equal(
+      checkTyped("où", tMoment.a, { before: tMoment.s.slice(0, tMoment.b[0]), after: tMoment.s.slice(tMoment.b[1]) }),
+      "right",
+    );
+
+    const tEpoque = relPt.drills.find((d) => d.k === "t" && d.s === "Je me souviens encore de l'époque où personne n'avait de téléphone portable.");
+    assert.ok(tEpoque && tEpoque.k === "t");
+    assert.match(tEpoque.h, /现代标准/, "R2: l'époque typed drill must scope to 现代标准");
+    assert.equal(
+      checkTyped("où", tEpoque.a, { before: tEpoque.s.slice(0, tEpoque.b[0]), after: tEpoque.s.slice(tEpoque.b[1]) }),
+      "right",
+    );
+
+    const fJour = relPt.drills.find((d) => d.k === "f" && d.s === "Je n'oublierai jamais le jour quand j'ai obtenu mon permis de conduire.");
+    assert.ok(fJour && fJour.k === "f");
+    assert.match(fJour.h, /现代标准/, "R2: le jour quand fix drill must scope to 现代标准");
+    assert.equal(
+      checkTyped("où", fJour.r, { before: fJour.s.slice(0, fJour.b[0]), after: fJour.s.slice(fJour.b[1]) }),
+      "right",
+    );
+
+    const xMatin = relPt.drills.find(
+      (d) => d.k === "x" && d.q === "Je me rappelle très bien le matin. Il a neigé pour la première fois ce matin-là.",
+    );
+    assert.ok(xMatin && xMatin.k === "x");
+    assert.match(xMatin.h, /现代标准/, "R2: le matin combine drill must scope to 现代标准");
+    assert.equal(checkTyped("Je me rappelle très bien le matin où il a neigé pour la première fois.", xMatin.a), "right");
+
+    const tRegion = relPt.drills.find((d) => d.k === "t" && d.s === "La région où vivent mes cousins est très montagneuse.");
+    assert.ok(tRegion && tRegion.k === "t");
+    assert.match(tRegion.h, /单个简单关系代词/, "R2: La région typed drill must scope to 单个简单关系代词");
+    assert.equal(
+      checkTyped("où", tRegion.a, { before: tRegion.s.slice(0, tRegion.b[0]), after: tRegion.s.slice(tRegion.b[1]) }),
+      "right",
+    );
+  }
+
+  // R3 regressions: literary noun + quoi must not be a distractor or mandatory fix error, and voilà is not an antecedent
+  {
+    const cBanc = rcPt.drills.find((d) => d.k === "c" && d.s === "Voici le banc sur lequel nous attendons l'autobus.");
+    assert.ok(cBanc && cBanc.k === "c");
+    assert.equal(cBanc.o.includes("quoi"), false, "R3: literary noun + quoi must not be a distractor in le banc drill");
+
+    const tDecision = rcPt.drills.find((d) => d.k === "t" && d.s === "C'est une décision sur laquelle le comité ne reviendra pas.");
+    assert.ok(tDecision && tDecision.k === "t", "R3: une décision drill must be a modern-usage typed drill, not mandatory fix of quoi");
+    assert.match(tDecision.h, /现代通用/, "R3: une décision drill h must scope to 现代通用");
+    assert.equal(
+      checkTyped("laquelle", tDecision.a, { before: tDecision.s.slice(0, tDecision.b[0]), after: tDecision.s.slice(tDecision.b[1]) }),
+      "right",
+    );
+
+    for (const d of rcPt.drills) {
+      if (d.g === "rc-rien-quoi" && d.k === "f" && d.r.length > 0) {
+        assert.notEqual(d.s.slice(d.b[0], d.b[1]), "quoi", `R3: noun + quoi must not be mandatory fix error: ${d.s}`);
+      }
+    }
+
+    const rRienQuoi = rcPt.rules.find((r) => r.id === "rc-rien-quoi")!;
+    assert.match(rRienQuoi.text, /voilà 本身是呈现词而非先行词/, "R3: rc-rien-quoi must clarify voilà is not an antecedent");
+  }
+
+  // R4 regressions: penser pair, naître drill e.dont, and livre drill e.lequel
+  {
+    const penserPair = rcPt.pairs?.find((p) => p.a === "Je sais ce à quoi il pense.");
+    assert.ok(penserPair);
+    assert.doesNotMatch(penserPair.d, /（或 ce dont）/, "R4: penser pair must not endorse *ce dont il pense*");
+    assert.match(penserPair.d, /parler de|avoir besoin de/, "R4: de structure uses de-taking verbs");
+
+    const cVille = relPt.drills.find((d) => d.k === "c" && d.s === "Voici la ville où mes grands-parents sont nés.");
+    assert.ok(cVille && cVille.k === "c");
+    assert.doesNotMatch(cVille.e?.dont ?? "", /naître 不带 de 补语/, "R4: naître de parents is grammatical");
+    assert.match(cVille.e?.dont ?? "", /出生地点/, "R4: explain la ville as birthplace location");
+
+    const cLivre = relPt.drills.find((d) => d.k === "c" && d.s === "C'est un livre qui m'a profondément marqué.");
+    assert.ok(cLivre && cLivre.k === "c");
+    assert.doesNotMatch(cLivre.e?.lequel ?? "", /无介词时不用 lequel/, "R4: must not conflict with rc-lequel-subject-literary");
+    assert.match(cLivre.e?.lequel ?? "", /无逗号.*限定/, "R4: explain restrictive relative clause without comma");
   }
 
   // 6. lt-baseline.json must contain zero relatifs / relatifs-composes entries

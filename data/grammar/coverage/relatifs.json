@@ -89,7 +89,7 @@
         "astra": "核验旧题库发现 4 道选择题与 2 道改错题把时间名词后 que 直接判错，3 题解析写「不用 que」，要求全部 drop 并补无歧义新题；同时修正 rel-fois-que-and-ce-preview 把连词混作关系用法的问题。",
         "opus": "同意按文学辨认定级（recognize），并补充 la dernière fois que、le temps que 属标准固定用法，应单独列为非 detail 考点。"
       },
-      "ruling": "时间名词后文学旧式 que 归入 detail 层 rel-literary-and-register 定为 recognize；drop 6 道以 que 为错项的时间旧题，修正 3 题解析；rel-fois-que-and-ce-preview 移至 advanced 层，专讲 la première/dernière fois que 及 chaque fois que / le temps que / maintenant que / depuis que。",
+      "ruling": "时间名词后文学旧式 que 归入 detail 层独立规则 rel-literary-time-que 定为 recognize；drop 6 道以 que 为错项的时间旧题，修正 3 题解析；rel-fois-que-and-ce-preview 移至 advanced 层，专讲 la première/dernière fois que 及 chaque fois que / toutes les fois que / le temps que / maintenant que / depuis que / dès que。",
       "reason": "尊重法语文学与词典事实，不把文学旧式用法判成语法错误，同时把固定时间连词与关系从句的边界讲透（注：T1 草拟与定稿 F 槽由 Opus 5.5 后备执笔，Astra 与 Opus 评估均已见稿）。",
       "items": ["rel-ou-time-standard", "rel-literary-time-que", "rel-fois-fixed-conj", "rel-maintenant-depuis-conj"],
       "candidates": ["F-32", "F-33", "F-34", "F-35", "O-01", "O-02", "O-03"]
@@ -115,7 +115,7 @@
         "astra": "核验 accord-pp 清单确认 pp-impersonal-invar 为 must、度量本义与下层嵌套为 recognize，要求本点强度与 accord-pp 完全对齐，并先判 que 属哪层动词。",
         "opus": "同意：无人称补语（qu'il a fallu / qu'il y a eu）阻断配合定为 must，fait + 不定式与嵌套从句定为 recognize，表语与度量时长放 detail 层定为 recognize。"
       },
-      "ruling": "rel-que-pp-agree 补足无人称结构阻断配合（must）与不定式/嵌套从句层级判断（recognize）；que 作系动词表语与度量时长补语归入 detail 层 rel-literary-and-register（recognize），与 accord-pp 保持一致并建立 que-relative-pp-agreement 互链。",
+      "ruling": "rel-que-pp-agree 补足无人称结构阻断配合（must）与不定式/嵌套从句层级判断（recognize）；que 作系动词表语与度量时长补语归入 detail 层独立规则 rel-que-non-cod（recognize），与 accord-pp 保持一致并建立 que-relative-pp-agreement 互链。",
       "reason": "彻底消除把 que 简化成直接宾语造成的跨点口径冲突（F 槽为 Opus 5.5 后备执笔，三方见稿合议）。",
       "items": ["rel-que-pp-agree-core", "rel-que-pp-impersonal-blocker", "rel-que-pp-nested-verb-layer", "rel-que-attribute-literary", "rel-que-measure-duration"],
       "candidates": ["F-12", "F-13", "F-14", "F-36", "F-37", "F-38", "F-39", "A-10"]
@@ -128,7 +128,7 @@
         "astra": "要求删除旧题中的「永远/绝不」，保留标准法语 qui 不省音为 must error，并在 detail 层单列口语 qu' 代 qui 与 que 代 dont 作为 recognize 考点。",
         "opus": "同意，且口语变体题采用引用句辨认形式，绝不把非标准形式设成产出正确答案。"
       },
-      "ruling": "rel-qui-subject 保留标准法语 qui 不省音为 must error，改写旧题 #2/#4 删除绝对词；口语 qu' 代 qui 与 que 代 dont 归入 detail 层 rel-literary-and-register 定为 recognize。",
+      "ruling": "rel-qui-subject 保留标准法语 qui 不省音为 must error，改写旧题 #2/#4 删除绝对词；口语 qu' 代 qui 与 que 代 dont 归入 detail 层独立规则 rel-oral-variants 定为 recognize。",
       "reason": "既保证 B1/B2 书面产出不犯高频省音错误，又符合真实法语语体事实。",
       "items": ["rel-qui-no-elision-error", "rel-oral-qu-for-qui", "rel-oral-que-for-dont"],
       "candidates": ["F-03", "F-08", "F-20"]
@@ -165,9 +165,9 @@
       "positions": {
         "fable": "原 rel-dont-prep-phrase 与 rel-fois-que-and-ce-preview 各讲两件事，须拆分并把承载 must 考点的规则移出 detail 层。",
         "astra": "要求保留原 id 不改名、tagAliases 目标不跨层破坏锁，新规则沿用现有分组或新增独立进阶分组且总组数 ≤ 6。",
-        "opus": "确认 rel-fois-que-and-ce-preview 移至 advanced 专讲时间连词与 fois 边界、新增 rel-clause-structure 同组相邻；detail 层保留 rel-dont-prep-phrase（duquel）并新增 rel-ou-compound-preview、rel-ce-preview、rel-literary-and-register、rel-special-mood-inf。"
+        "opus": "确认 rel-fois-que-and-ce-preview 移至 advanced 专讲时间连词与 fois 边界，并把限定/解释性位置、并列从句切换、celui 先行词各拆为单一职责的 advanced 规则；detail 层保留 rel-dont-prep-phrase（duquel）并分设 rel-ou-compound-preview、rel-ce-preview、rel-literary-time-que、rel-oral-variants、rel-que-non-cod、rel-proverbial-qui、rel-mood-boundary；同形疑问代词与 que l'on 归入 rel-que-cod，où + 不定式归入 rel-ou-place。"
       },
-      "ruling": "relatifs 扩展为 17 条规则、4 个连续分组：core 5 条、advanced 7 条（含升层的 rel-fois-que-and-ce-preview 与新增 rel-clause-structure）、detail 5 条（全 recognize、无 *错形）。",
+      "ruling": "relatifs 扩展为 22 条单一职责规则、4 个连续分组：core 5 条、advanced 9 条（含升层的 rel-fois-que-and-ce-preview 与 3 条拆分规则）、detail 8 条（全 recognize、无 *错形）。",
       "reason": "落实「一条规则一件事」和「must 不落 detail、detail 不放错误」契约，同时保持原有 id 与别名稳定。",
       "items": ["rel-premiere-derniere-fois-que", "rel-clause-restrictive-vs-explicative", "rel-preview-duquel-prep-phrase", "rel-preview-dou-par-ou", "rel-preview-ce-relatives", "rel-literary-time-que", "rel-ou-infinitive"],
       "candidates": ["F-34", "F-43", "F-44", "F-45", "F-46", "F-47"]
@@ -195,7 +195,7 @@
       "claim": "选简单关系代词取决于先行词在从句里的缺位成分，与先行词在主句中的角色及是人还是物无关。",
       "cue": "按先行词在从句中的成分决定，不按主句成分",
       "examples": [
-        "C'est un film {c:qui} plaît beaucoup aux enfants."
+        "C'est un des romans {c:qui} {v:ont} le plus marqué cette décennie."
       ],
       "drills": [
         { "s": "Je relis souvent les romans qui racontent l'histoire de cette région." },
@@ -214,7 +214,8 @@
       "claim": "qui 充当从句主语，后接动词（或宾语代词 + 动词），先行词既可以是人也可以是物。",
       "cue": "在从句里充当主语，后面紧跟动词",
       "examples": [
-        "C'est un film {c:qui} plaît beaucoup aux enfants."
+        "Je connais quelqu'un {c:qui} habite en face de la gare.",
+        "C'est un des romans {c:qui} {v:ont} le plus marqué cette décennie."
       ],
       "drills": [
         { "s": "J'ai un ami qui habite au Canada." },
@@ -267,7 +268,7 @@
         "La personne que parle avec Marie est ma tante."
       ],
       "examples": [
-        "C'est un film {c:qui} plaît beaucoup aux enfants."
+        "Je connais quelqu'un {c:qui} habite en face de la gare."
       ],
       "drills": [
         { "s": "Les étudiants qui ont réussi l'examen sont partis fêter ça." },
@@ -301,16 +302,18 @@
       "kind": "condition",
       "strength": "must",
       "rule": "rel-qui-subject",
-      "claim": "qui 接 être 复合时态或表语形容词时，过去分词与表语随先行词性数配合（ma sœur qui est arrivée）。",
+      "claim": "qui 接 être 复合时态或表语形容词时，过去分词与表语随先行词性数配合（ma sœur qui est arrivée、mes nièces qui sont fières）。",
       "cue": "接 être 时表语形容词或过去分词也随先行词性数配合",
       "examples": [
-        "C'est ma sœur {c:qui} est {a:arrivée} la première à la gare."
+        "C'est ma sœur {c:qui} est {a:arrivée} la première à la gare.",
+        "Ce sont mes nièces {c:qui} sont {a:fières} de leur premier récital."
       ],
       "drills": [
-        { "s": "C'est ma sœur qui est arrivée la première à la gare." }
+        { "s": "C'est ma sœur qui est arrivée la première à la gare." },
+        { "s": "Ce sont mes nièces qui sont fières de leur premier récital." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "qui 从句中 être 过去分词配合", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "qui 从句中 être 过去分词与表语形容词配合", "status": "unchecked" }
       ],
       "from": ["O-06"]
     },
@@ -361,7 +364,7 @@
       "claim": "呈现句 il y a / voilà + 名词后常用 qui 引出正在进行的动作（voilà le train qui arrive）。",
       "cue": "呈现句 il y a / voilà + 名词后也常用 qui",
       "examples": [
-        "Il y a un voisin {c:qui} répare sa bicyclette dans la cour."
+        "Sur le quai, il y a des voyageurs {c:qui} attendent et voilà le train {c:qui} arrive."
       ],
       "drills": [
         { "s": "Il y a un voisin qui répare sa bicyclette dans la cour." },
@@ -487,10 +490,10 @@
       "claim": "l'idée / le fait / l'hypothèse que 后接成分完整从句时，que 是同位内容从句连词，而非替代缺位的关系代词。",
       "cue": "que 是引出同位内容从句的连词，并非替代缺位成分的关系代词",
       "examples": [
-        "L'hypothèse {c:qu'}il reviendra avant vendredi rassure l'équipe."
+        "L'idée {c:que} ce projet aboutira rassure le jury."
       ],
       "drills": [
-        { "s": "L'hypothèse qu'il reviendra avant vendredi rassure l'équipe." }
+        { "s": "Dans la phrase « L'idée que ce projet aboutira rassure le jury », la subordonnée « ce projet aboutira » ne manque d'aucun complément : « que » y fonctionne comme une conjonction de subordination." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同位补语从句连词 que 与关系代词 que 的界限", "status": "unchecked" }
@@ -1066,11 +1069,13 @@
       "claim": "简明数量统计或同位列举用 dont 更自然简洁，强调群体内筛选时 parmi lesquels 同样合法，二者互不排斥。",
       "cue": "带简明数量统计或同位列举时，用",
       "examples": [
-        "La commission a retenu dix projets, {c:dont} quatre portent sur les transports."
+        "La commission a retenu dix projets, {c:dont} quatre portent sur les transports.",
+        "Douze candidats se sont présentés, {p:parmi} {c:lesquels} le jury a retenu deux finalistes."
       ],
       "drills": [
         { "s": "La commission a retenu dix projets, dont quatre portent sur les transports." },
-        { "s": "Il a écrit trois romans, dont un a reçu le prix Goncourt." }
+        { "s": "Il a écrit trois romans, dont un a reçu le prix Goncourt." },
+        { "s": "Entre « dix projets, dont quatre portent sur le rail » et « douze candidats, parmi lesquels le jury a retenu deux finalistes », le tour avec « dont » met surtout l'accent sur un décompte bref d'une partie de l'ensemble." }
       ],
       "cross": {
         "topic": "among-dont-vs-parmi-lesquels",
@@ -1143,11 +1148,13 @@
       "claim": "人称代词主语（je / elle / nous 等）不可后置到动词后；动词另带其他直接宾语时通常倾向保持正序。",
       "cue": "人称代词主语（je、tu、il、elle、nous 等）不能后置到动词后面",
       "examples": [
-        "Voici les documents {c:que} nous avons signés hier à la préfecture."
+        "Voici les documents {c:que} nous avons signés hier à la préfecture.",
+        "La salle {c:où} les élèves préparent leur exposé reste ouverte jusqu'à dix-neuf heures."
       ],
       "drills": [
         { "s": "Voici les documents que nous avons signés hier à la préfecture." },
-        { "s": "C'est le livre que lit elle chaque soir avant de dormir." }
+        { "s": "C'est le livre que lit elle chaque soir avant de dormir." },
+        { "s": "La salle où les élèves préparent leur exposé reste ouverte jusqu'à dix-neuf heures." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "关系从句主语倒装的代词阻断与直宾倾向", "status": "unchecked" }
@@ -1183,10 +1190,12 @@
       "cue": "le temps que（后接虚拟式）是固定时间连词短语",
       "examples": [
         "Chaque fois {c:que} le vent tourne au nord, la température chute brutalement.",
+        "Toutes les fois {c:que} j'ouvre cette fenêtre, le courant d'air fait claquer la porte.",
         "Patientez dans le hall le temps {c:que} la secrétaire imprime votre attestation."
       ],
       "drills": [
         { "s": "Chaque fois que le vent tourne au nord, la température chute brutalement." },
+        { "s": "Toutes les fois que j'ouvre cette fenêtre, le courant d'air fait claquer la porte." },
         { "s": "Patientez dans le hall le temps que la secrétaire imprime votre attestation." }
       ],
       "refs": [
@@ -1203,14 +1212,16 @@
       "cue": "由副词或介词与 que 构成的时间连词，前面并没有名词先行词",
       "examples": [
         "Maintenant {c:que} le pont est rouvert, le bus met dix minutes de moins.",
-        "Depuis {c:que} tu habites ici, ce quartier te plaît davantage."
+        "Depuis {c:que} tu habites ici, ce quartier te plaît davantage.",
+        "Dès {c:que} le soleil se couche, la fraîcheur descend sur la vallée."
       ],
       "drills": [
         { "s": "Maintenant que le pont est rouvert, le bus met dix minutes de moins." },
-        { "s": "Depuis que tu habites ici, ce quartier te plaît davantage." }
+        { "s": "Depuis que tu habites ici, ce quartier te plaît davantage." },
+        { "s": "Dès que le soleil se couche, la fraîcheur descend sur la vallée." }
       ],
       "refs": [
-        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间连词 maintenant que / depuis que 与关系从句界限", "status": "unchecked" }
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间连词 maintenant que / depuis que / dès que 与关系从句界限", "status": "unchecked" }
       ],
       "from": ["F-35", "O-03"]
     },
@@ -1218,14 +1229,16 @@
       "id": "rel-clause-restrictive-vs-explicative",
       "kind": "boundary",
       "strength": "must",
-      "rule": "rel-clause-structure",
+      "rule": "rel-restrictive-position",
       "claim": "无逗号的限定性从句缩小先行词范围，逗号隔开的解释性从句则对整个先行词作补充说明，逗号改变指称范围。",
       "cue": "逗号会改变先行词的指称范围",
       "examples": [
+        "Les candidats {c:qui} avaient réussi l'écrit ont été convoqués à l'oral.",
         "Les candidats, {c:qui} avaient réussi l'écrit, ont été convoqués à l'oral."
       ],
       "drills": [
-        { "s": "Dans « Les candidats, qui avaient réussi l'écrit, ont été convoqués », les virgules indiquent que le groupe entier a réussi l'écrit." }
+        { "s": "Dans « Les candidats, qui avaient réussi l'écrit, ont été convoqués », les virgules indiquent que le groupe entier a réussi l'écrit." },
+        { "s": "Dans « Les candidats qui avaient réussi l'écrit ont été convoqués », l'absence de virgules indique que seule une partie des candidats a réussi l'écrit." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "限定性与解释性关系从句的语义与标点差异", "status": "unchecked" }
@@ -1236,7 +1249,7 @@
       "id": "rel-clause-adjacency-preferred",
       "kind": "condition",
       "strength": "preferred",
-      "rule": "rel-clause-structure",
+      "rule": "rel-restrictive-position",
       "claim": "关系从句推荐紧跟所修饰的先行词（更稳妥）以避免指代歧义，短修饰语隔开偶亦可成立。",
       "cue": "关系从句推荐紧跟所修饰的先行词（更稳妥）",
       "examples": [
@@ -1254,16 +1267,18 @@
       "id": "rel-coordinated-clauses-switch",
       "kind": "condition",
       "strength": "must",
-      "rule": "rel-clause-structure",
+      "rule": "rel-coordinated-clauses",
       "claim": "并列两个关系从句修饰同一先行词且功能不同时，第二个从句须按新成分换用对应关系词，不能省去或沿用前词。",
       "cue": "第二个从句不能省去或沿用前一个代词，须按新成分换用对应关系词",
       "examples": [
         "C'est un documentaire {c:qui} m'a beaucoup touché et {c:que} je conseille volontiers.",
-        "Voici un roman {c:que} j'ai lu cet été et {c:dont} je garde un excellent souvenir."
+        "Voici un roman {c:que} j'ai lu cet été et {c:dont} je garde un excellent souvenir.",
+        "C'est une ville {c:où} j'ai étudié deux ans et {c:que} j'aime beaucoup."
       ],
       "drills": [
         { "s": "C'est un documentaire qui m'a beaucoup touché et que je conseille volontiers." },
-        { "s": "Voici un roman que j'ai lu cet été et dont je garde un excellent souvenir." }
+        { "s": "Voici un roman que j'ai lu cet été et dont je garde un excellent souvenir." },
+        { "s": "C'est une ville où j'ai étudié deux ans et où j'aime beaucoup." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列关系从句中关系代词的重复与切换", "status": "unchecked" }
@@ -1274,18 +1289,21 @@
       "id": "rel-celui-qui-antecedent-boundary",
       "kind": "boundary",
       "strength": "must",
-      "rule": "rel-clause-structure",
-      "claim": "避免重复名词时，用指示代词 celui / celle / ceux / celles 作先行词衔接关系从句（celui qui、celui dont）。",
+      "rule": "rel-celui-antecedent",
+      "claim": "避免重复名词时，用指示代词 celui / celle / ceux / celles 作先行词衔接关系从句（celui qui、celui dont、ceux dont）。",
       "cue": "用指示代词 celui / celle / ceux / celles",
       "examples": [
-        "Parmi ces deux trains, prends {c:celui qui} part à huit heures."
+        "Parmi ces deux trains, prends {c:celui qui} part à huit heures.",
+        "Je préfère {c:celui dont} la poignée est en cuir.",
+        "Les candidats retenus sont {c:ceux dont} le dossier répond aux critères."
       ],
       "drills": [
         { "s": "Parmi ces deux trains, prends celui qui part à huit heures." },
-        { "s": "Je ne prends pas ce sac-ci. Je préfère le sac dont la poignée est en cuir.", "answer": "Je préfère celui dont la poignée est en cuir." }
+        { "s": "Je ne prends pas ce sac-ci. Je préfère le sac dont la poignée est en cuir.", "answer": "Je préfère celui dont la poignée est en cuir." },
+        { "s": "Les candidats retenus sont ceux dont le dossier répond aux critères." }
       ],
       "refs": [
-        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "指示代词 celui + 关系从句", "status": "unchecked" }
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "指示代词 celui / ceux + 关系从句", "status": "unchecked" }
       ],
       "from": ["F-51"]
     },
@@ -1293,7 +1311,7 @@
       "id": "rel-interrogative-qui-que-homonymy",
       "kind": "boundary",
       "strength": "must",
-      "rule": "rel-clause-structure",
+      "rule": "rel-que-cod",
       "claim": "疑问代词问人宾语用 Qui（Qui cherches-tu ?），而关系代词只看从句成分，作直宾用 que，二者同形但规则不同。",
       "cue": "区分同形的疑问代词与关系代词",
       "examples": [
@@ -1395,14 +1413,18 @@
       "id": "rel-literary-time-que",
       "kind": "register",
       "strength": "recognize",
-      "rule": "rel-literary-and-register",
-      "claim": "文学与旧式叙述中时间名词后可见 que（le jour que、au moment que），现代标准对应 où，读到能认。",
-      "cue": "文学与旧式叙述中时间名词后可见 que",
+      "rule": "rel-literary-time-que",
+      "claim": "文学与旧式叙述中时间名词后可见 que（le jour que、au moment que、un jour que），现代标准对应 où，读到能认。",
+      "cue": "在文学作品与较旧的书面叙述中，时间名词后可见",
       "examples": [
-        "Je me souviens du jour {c:que} nous quittâmes ce port."
+        "Je me souviens du jour {c:que} nous quittâmes ce port.",
+        "Au moment {c:que} le navire levait l'ancre, le brouillard tomba.",
+        "Un jour {c:que} nous traversions la forêt, un orage éclata."
       ],
       "drills": [
-        { "s": "Dans le récit littéraire « Je me souviens du jour que nous quittâmes ce port », le mot « que » équivaut en français moderne au pronom relatif où." }
+        { "s": "Dans le récit littéraire « Je me souviens du jour que nous quittâmes ce port », le mot « que » équivaut en français moderne au pronom relatif où." },
+        { "s": "Dans le récit classique « Au moment que le navire levait l'ancre, le brouillard tomba », le mot « que » équivaut en français moderne au pronom relatif où." },
+        { "s": "Dans un récit littéraire : « Un jour que nous traversions la forêt, un orage éclata. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "时间名词后文学旧式 que 变体", "status": "unchecked" }
@@ -1413,7 +1435,7 @@
       "id": "rel-oral-qu-for-qui",
       "kind": "register",
       "strength": "recognize",
-      "rule": "rel-literary-and-register",
+      "rule": "rel-oral-variants",
       "claim": "非正式口语中主语 qui 在元音前偶会省音作 qu'（le voisin qu'est passé），听懂能认、书面写作不仿效。",
       "cue": "非正式口语中主语 qui 在元音前偶会省音读作 qu'",
       "examples": [
@@ -1431,14 +1453,16 @@
       "id": "rel-oral-que-for-dont",
       "kind": "register",
       "strength": "recognize",
-      "rule": "rel-literary-and-register",
+      "rule": "rel-oral-variants",
       "claim": "非正式口语中偶见通用 que 代替 dont（le film que je t'ai parlé），听懂能认、标准语仍用 dont。",
       "cue": "有时也会用通用 que 代替 dont",
       "examples": [
-        "À l'oral familier : « C'est le film {c:que} je t'ai parlé hier. »"
+        "À l'oral familier : « C'est le film {c:que} je t'ai parlé hier. »",
+        "À l'oral familier : « Voilà le livre {c:que} j'ai besoin pour le cours. »"
       ],
       "drills": [
-        { "s": "Dans la phrase familière « C'est le film que je t'ai parlé hier », le « que » familier remplace le pronom standard dont." }
+        { "s": "Dans la phrase familière « C'est le film que je t'ai parlé hier », le « que » familier remplace le pronom standard dont." },
+        { "s": "Dans la phrase familière « Voilà le livre que j'ai besoin pour le cours », le « que » familier remplace le pronom standard dont." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "非正式口语通用 que 代 dont", "status": "unchecked" }
@@ -1449,7 +1473,7 @@
       "id": "rel-written-que-lon",
       "kind": "register",
       "strength": "recognize",
-      "rule": "rel-literary-and-register",
+      "rule": "rel-que-cod",
       "claim": "正式书面语在 on 前常写作谐音形式 que l'on 以避免元音碰撞，读到能认。",
       "cue": "正式书面语在 on 前常写谐音形式",
       "examples": [
@@ -1467,7 +1491,7 @@
       "id": "rel-que-attribute-literary",
       "kind": "exception",
       "strength": "recognize",
-      "rule": "rel-literary-and-register",
+      "rule": "rel-que-non-cod",
       "claim": "关系代词 que 可充当系动词 être 的表语（l'homme généreux qu'il était），读到能认。",
       "cue": "还可充当系动词表语",
       "examples": [
@@ -1485,14 +1509,16 @@
       "id": "rel-que-measure-duration",
       "kind": "exception",
       "strength": "recognize",
-      "rule": "rel-literary-and-register",
+      "rule": "rel-que-non-cod",
       "claim": "关系代词 que 可充当 durer / coûter / peser 等动词的度量或时长补语，此时过去分词不配合。",
       "cue": "durer / coûter / peser 等动词的度量时长补语",
       "examples": [
-        "Les trois heures {c:que} cette marche a duré ont semblé passer très vite."
+        "Les trois heures {c:que} cette marche a {v:duré} ont semblé passer très vite.",
+        "Les cinq cents euros {c:que} cette réparation a {v:coûté} dépassent notre budget."
       ],
       "drills": [
-        { "s": "Les trois heures que cette marche a duré ont semblé passer très vite." }
+        { "s": "Les trois heures que cette marche a duré ont semblé passer très vite." },
+        { "s": "Les cinq cents euros que cette réparation a coûté dépassent notre budget." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "que 作度量时长补语及分词不变", "status": "unchecked" }
@@ -1503,7 +1529,7 @@
       "id": "rel-ou-infinitive",
       "kind": "condition",
       "strength": "recognize",
-      "rule": "rel-special-mood-inf",
+      "rule": "rel-ou-place",
       "claim": "地点名词后可接 où + 不定式简明表达「可以做某事的地方」（un endroit calme où dormir），读到能认。",
       "cue": "地点名词后可用",
       "examples": [
@@ -1521,14 +1547,18 @@
       "id": "rel-proverbial-antecedentless-qui",
       "kind": "register",
       "strength": "recognize",
-      "rule": "rel-special-mood-inf",
+      "rule": "rel-proverbial-qui",
       "claim": "格言与谚语中保留无先行词的主语 qui，意为「凡是……的人」（Qui vivra verra），读到能认。",
-      "cue": "格言与谚语中常保留无先行词的主语",
+      "cue": "在格言与谚语中常保留无先行词的主语",
       "examples": [
-        "{c:Qui} vivra verra : attendons la suite avant de conclure."
+        "{c:Qui} vivra verra : attendons la suite avant de conclure.",
+        "{c:Qui} ne dit mot consent : ce proverbe résume bien son silence.",
+        "{c:Qui} m'aime me suive."
       ],
       "drills": [
-        { "s": "Qui vivra verra : attendons la suite avant de conclure." }
+        { "s": "Qui vivra verra : attendons la suite avant de conclure." },
+        { "s": "Qui ne dit mot consent : ce proverbe résume bien son silence." },
+        { "s": "Le proverbe dit : « Qui m'aime me suive. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "谚语中无先行词关系代词 qui", "status": "unchecked" }
@@ -1539,14 +1569,20 @@
       "id": "rel-mood-boundary-preview",
       "kind": "boundary",
       "strength": "recognize",
-      "rule": "rel-special-mood-inf",
+      "rule": "rel-mood-boundary",
       "claim": "先行词为未确定寻求目标、含最高级 / le seul 或否定疑问语境时，关系从句常触及虚拟式，本点读到能认。",
       "cue": "关系从句的语式边界",
       "examples": [
-        "Je cherche un interprète {c:qui} {v:sache} traduire ces actes notariés."
+        "Je cherche un interprète {c:qui} {v:sache} traduire ces actes notariés.",
+        "C'est le meilleur guide {c:qui} {v:puisse} nous accompagner dans ce massif.",
+        "Il n'y a personne ici {c:qui} {v:connaisse} l'ancien code d'accès.",
+        "Connais-tu quelqu'un {c:qui} {v:sache} réparer cette vieille horloge ?"
       ],
       "drills": [
-        { "s": "Je cherche un interprète qui sache traduire ces actes notariés." }
+        { "s": "Je cherche un interprète qui sache traduire ces actes notariés." },
+        { "s": "C'est le meilleur guide qui puisse nous accompagner dans ce massif." },
+        { "s": "Il n'y a personne ici qui connaisse l'ancien code d'accès." },
+        { "s": "Connais-tu quelqu'un qui sache réparer cette vieille horloge ?" }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "关系从句中虚拟式与直陈式选择边界", "status": "unchecked" }

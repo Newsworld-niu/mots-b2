@@ -126,5 +126,6 @@
   {"text":"Voici les lettres que j'ai cru que tu avais déjà postées.","rule":"QUE_AVOIR","match":"cru","offset":27,"why":"que 为嵌套下层从句 avais postées 的直接宾语而非主句 cru 的直宾，cru 保持不变、postées 配合。"},
   {"text":"Les trois heures que cette marche a duré ont semblé passer très vite.","rule":"QUE_AVOIR","match":"duré","offset":36,"why":"durer 为不及物时长动词，que 充当时长补语而非直接宾语，过去分词 duré 保持不变。"},
   {"text":"Les défis face auxquels se trouve cette région demandent un budget durable.","rule":"ACCORD_SUJET_VERBE","match":"trouve","offset":27,"why":"face auxquels 引导的从句中名词主语 cette région 后置倒装，单数动词 se trouve 与 cette région 配合（非与 les défis 配合）。"},
-  {"text":"Ils ont isolé le toit, ce grâce à quoi la facture a baissé.","rule":"D_N_E_OU_E","match":"ce grâce","offset":23,"why":"ce 为逗号后复指前一整句的中性指示代词（搭配介词短语 grâce à quoi），并非修饰阴性名词 grâce 的限定词。"}
+  {"text":"Ils ont isolé le toit, ce grâce à quoi la facture a baissé.","rule":"D_N_E_OU_E","match":"ce grâce","offset":23,"why":"ce 为逗号后复指前一整句的中性指示代词（搭配介词短语 grâce à quoi），并非修饰阴性名词 grâce 的限定词。"},
+  {"text":"Les cinq cents euros que cette réparation a coûté dépassent notre budget.","rule":"QUE_AVOIR","match":"coûté","offset":44,"why":"coûter 表价格度量本义时，que 充当度量补语而非直接宾语，过去分词 coûté 保持不变。"}
 ]
