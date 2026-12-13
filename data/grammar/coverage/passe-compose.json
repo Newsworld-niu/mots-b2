@@ -1277,7 +1277,24 @@
       ],
       "from": [
         "F-46"
-      ]
+      ],
+      "cross": {
+        "topic": "compound-tense-adverb-order",
+        "owner": {
+          "point": "adverbes",
+          "rule": "adv-position-basic"
+        },
+        "peers": [
+          {
+            "point": "passe-compose",
+            "rule": "pc-word-order"
+          },
+          {
+            "point": "plus-que-parfait",
+            "rule": "pqp-adverbs"
+          }
+        ]
+      }
     },
     {
       "id": "pc-word-order-medial-quantifiers",
@@ -2607,6 +2624,10 @@
           {
             "point": "passe-compose",
             "rule": "avoir-cod-agree"
+          },
+          {
+            "point": "y-en",
+            "rule": "en-no-pp-agree"
           }
         ]
       }

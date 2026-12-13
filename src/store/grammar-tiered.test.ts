@@ -1050,9 +1050,10 @@ test("pronoun batch (Batch 5) tiered points: tagAliases, sectionForTag, tagTier,
 
 test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-composes & poss-dem detail exclusion, dual-alias r0+t0 convergence", () => {
   // double-pronoms: r1 deep-link resolves to dp-imperatif-aff; dropped ambiguous gender drill is absent
+  // Coverage pronoun-5a batch adds 45 new drills (90 + 45 = 135).
   const dp = grammar.points.find((p) => p.id === "double-pronoms")!;
   assert.equal(sectionForTag(dp, "r1"), "dp-imperatif-aff");
-  assert.equal(dp.drills.length, 90);
+  assert.equal(dp.drills.length, 135);
   assert.equal(
     dp.drills.some((d) => d.s === "Il me lui a présenté au festival."),
     false,
@@ -1649,10 +1650,10 @@ test("preposition batch (Batch 8) tiered points: all 76 tagAliases, sectionForTa
 test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 overlay mapping, dual-alias fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
     "place-prep": 5,
-    "mots-confondus": 1,
+    "mots-confondus": 15,
     "nombres-temps": 2,
     "temps-expr": 1,
-    adverbes: 4,
+    adverbes: 27,
     prepositions: 3,
     lieu: 3,
     "verbes-prep": 3,

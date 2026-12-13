@@ -1,4 +1,4 @@
-import { ArrowRight, Mic, Square } from "lucide-react";
+import { AlertTriangle, ArrowRight, Mic, Square } from "lucide-react";
 import { useRef } from "react";
 import { play } from "../../lib/audio";
 import { CRITERION_CHECK, CRITERION_LABEL, LEVELS } from "../../lib/essay";
@@ -27,6 +27,8 @@ export interface MockSpeakingProps {
   poAsking: boolean;
   poAskError: string | null;
   poBusy: boolean;
+  poLocked: boolean;
+  poGradeError: string | null;
   poDebateSpeechFailed: boolean;
   poTalkTake: Take | null;
   poTurnTakes: Record<number, Take>;
@@ -41,6 +43,7 @@ export interface MockSpeakingProps {
   onStartPoDebate: () => void;
   onAskNextExaminer: (so: DebateTurn[]) => void;
   onFinishPoDebate: (so: DebateTurn[]) => void;
+  onFallbackOfflinePo: () => void;
   onBeginDebateTurn: (turnIdx: number) => void;
   onStopDebateTurn: (turnIdx: number) => void;
   onConfirmPoScore: () => void;
@@ -60,6 +63,8 @@ export function MockSpeaking({
   poAsking,
   poAskError,
   poBusy,
+  poLocked,
+  poGradeError,
   poDebateSpeechFailed,
   poTalkTake,
   poTurnTakes,
@@ -74,6 +79,7 @@ export function MockSpeaking({
   onStartPoDebate,
   onAskNextExaminer,
   onFinishPoDebate,
+  onFallbackOfflinePo,
   onBeginDebateTurn,
   onStopDebateTurn,
   onConfirmPoScore,
@@ -274,12 +280,24 @@ export function MockSpeaking({
               {poAskError ? `请求失败：${poAskError}。` : "考官暂未接上话。"}
               你可以重试提问，或直接跳过辩论批改独白。
             </p>
+            {poLocked && !poBusy && <p className="warn-text">口语作答已锁卷，请重试 AI 批改或改用离线自评量表。</p>}
+            {poGradeError && (
+              <div className="exam-alert" role="alert">
+                <AlertTriangle size={16} />
+                <span>{poGradeError}</span>
+              </div>
+            )}
             <div className="writing-actions">
-              <button className="btn btn-primary" disabled={poBusy} onClick={() => onAskNextExaminer(m.poTurns)}>
+              <button className="btn btn-primary" disabled={poBusy || poLocked} onClick={() => onAskNextExaminer(m.poTurns)}>
                 重试提问
               </button>
-              <button className="btn btn-ghost" disabled={poBusy} onClick={() => onFinishPoDebate(m.poTurns)}>
-                {poBusy ? "正在批改独白…" : "跳过辩论，直接批改独白"}
+              {poGradeError && hasAi && !poBusy && (
+                <button type="button" className="btn btn-ghost" onClick={onFallbackOfflinePo}>
+                  改用自评量表
+                </button>
+              )}
+              <button className={poGradeError && hasAi ? "btn btn-primary" : "btn btn-ghost"} disabled={poBusy} onClick={() => onFinishPoDebate(m.poTurns)}>
+                {poBusy ? "正在批改独白…" : poGradeError && hasAi ? "重试 AI 批改" : "跳过辩论，直接批改独白"}
               </button>
             </div>
           </div>
@@ -305,11 +323,15 @@ export function MockSpeaking({
                 rows={3}
                 lang="fr"
                 disabled={poTranscribing}
+                readOnly={poBusy || poLocked}
                 value={m.poTurns[turnIdx].a + (poDictating ? poInterim : "")}
-                onChange={(e) => update((cur) => ({ poTurns: cur.poTurns.map((t, k) => (k === cur.poTurns.length - 1 ? { ...t, a: e.target.value } : t)) }))}
+                onChange={(e) => {
+                  if (poBusy || poLocked) return;
+                  update((cur) => ({ poTurns: cur.poTurns.map((t, k) => (k === cur.poTurns.length - 1 ? { ...t, a: e.target.value } : t)) }));
+                }}
                 placeholder={dictation ? "开口回答或补充要点…" : "对着提问口头回答，可在此简记要点…"}
               />
-              {!poTranscribing && (
+              {!poTranscribing && !poBusy && !poLocked && (
                 <AccentKeys
                   input={poDebateRef}
                   value={m.poTurns[turnIdx].a}
@@ -319,6 +341,13 @@ export function MockSpeaking({
               {poTranscribing && <p className="muted small">正在语音转写本轮回答…</p>}
               <TakePlayer take={poTurnTakes[turnIdx]} label="听这一轮录音" />
               {poAskError && <p className="muted small">追问请求失败：{poAskError}（可点击下一个考官追问重试，或直接结束辩论）</p>}
+              {poLocked && !poBusy && <p className="warn-text">口语作答已锁卷，请重试 AI 批改或改用离线自评量表。</p>}
+              {poGradeError && (
+                <div className="exam-alert" role="alert">
+                  <AlertTriangle size={16} />
+                  <span>{poGradeError}</span>
+                </div>
+              )}
               <div className="writing-actions">
                 <button className="link" onClick={() => void play(null, m.poTurns[turnIdx].q)}>
                   再听一遍问题
@@ -335,16 +364,21 @@ export function MockSpeaking({
                   </>
                 ) : (
                   recorder.supported && (
-                    <button className="btn btn-ghost" type="button" disabled={poBusy || poTranscribing} onClick={() => onBeginDebateTurn(turnIdx)}>
+                    <button className="btn btn-ghost" type="button" disabled={poBusy || poTranscribing || poLocked} onClick={() => onBeginDebateTurn(turnIdx)}>
                       <Mic size={16} /> 录音回答本轮
                     </button>
                   )
                 )}
-                <button className="btn btn-primary" disabled={poBusy || poTranscribing} onClick={() => onAskNextExaminer(m.poTurns)}>
+                <button className="btn btn-primary" disabled={poBusy || poTranscribing || poLocked} onClick={() => onAskNextExaminer(m.poTurns)}>
                   下一个考官追问 <ArrowRight size={16} />
                 </button>
-                <button className="btn btn-ghost" disabled={poBusy || poTranscribing} onClick={() => onFinishPoDebate(m.poTurns)}>
-                  {poBusy ? "正在批改独白…" : "结束辩论并进入评分"}
+                {poGradeError && hasAi && !poBusy && (
+                  <button type="button" className="btn btn-ghost" onClick={onFallbackOfflinePo}>
+                    改用自评量表
+                  </button>
+                )}
+                <button className={poGradeError && hasAi ? "btn btn-primary" : "btn btn-ghost"} disabled={poBusy || poTranscribing} onClick={() => onFinishPoDebate(m.poTurns)}>
+                  {poBusy ? "正在批改独白…" : poGradeError && hasAi ? "重试 AI 批改" : "结束辩论并进入评分"}
                 </button>
               </div>
             </div>

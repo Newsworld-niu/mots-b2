@@ -1,0 +1,1403 @@
+{
+  "point": "pronoms-objet",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "le / la / les 按性数选择" },
+    { "id": "F-02", "by": "fable", "text": "元音或哑音 h 前省音" },
+    { "id": "F-03", "by": "fable", "text": "嘘音 h 前不省音" },
+    { "id": "F-04", "by": "fable", "text": "me / te / nous / vous 直间同形" },
+    { "id": "F-05", "by": "fable", "text": "lui / leur 不分阴阳" },
+    { "id": "F-06", "by": "fable", "text": "误用 *leurs 作间接宾语代词" },
+    { "id": "F-07", "by": "fable", "text": "代词 leur 与主有形容词 leurs 辨析" },
+    { "id": "F-08", "by": "fable", "text": "按法语动词搭配判直宾或间宾" },
+    { "id": "F-09", "by": "fable", "text": "误把 aider / écouter / attendre 当间宾" },
+    { "id": "F-10", "by": "fable", "text": "受英语介词迁移误加 pour 等介词" },
+    { "id": "F-11", "by": "fable", "text": "dire / demander 等 à qqn de 用 lui" },
+    { "id": "F-12", "by": "fable", "text": "aider / inviter à、empêcher de 用 le" },
+    { "id": "F-13", "by": "fable", "text": "ressembler / plaire / obéir à 用 lui" },
+    { "id": "F-14", "by": "fable", "text": "manquer à 主宾颠倒" },
+    { "id": "F-15", "by": "fable", "text": "penser à 类动词接人用 à + 重读代词" },
+    { "id": "F-16", "by": "fable", "text": "代词式动词 + à + 人用重读代词" },
+    { "id": "F-17", "by": "fable", "text": "误给 penser à 接人用前置 lui" },
+    { "id": "F-18", "by": "fable", "text": "à + 物默认用 y、与格 lui 可指物" },
+    { "id": "F-19", "by": "fable", "text": "定指用 le / la / les，不定用 en" },
+    { "id": "F-20", "by": "fable", "text": "简单时态宾语代词放变位动词前" },
+    { "id": "F-21", "by": "fable", "text": "复合时态宾语代词放助动词前" },
+    { "id": "F-22", "by": "fable", "text": "否定句中 ne 在代词前、pas 在动词后" },
+    { "id": "F-23", "by": "fable", "text": "倒装疑问句中代词仍在动词前" },
+    { "id": "F-24", "by": "fable", "text": "半助动词 + 不定式：代词放不定式前" },
+    { "id": "F-25", "by": "fable", "text": "现代法语误放半助动词前（*Nous le devons finir）" },
+    { "id": "F-26", "by": "fable", "text": "否定不定式：ne pas + 代词 + 不定式" },
+    { "id": "F-27", "by": "fable", "text": "过去不定式：代词放助动词 avoir / être 前" },
+    { "id": "F-28", "by": "fable", "text": "古典文学代词前移至情态动词前" },
+    { "id": "F-29", "by": "fable", "text": "肯定命令式后置、连字符与 moi / toi" },
+    { "id": "F-30", "by": "fable", "text": "否定命令式回动词前用 me / te" },
+    { "id": "F-31", "by": "fable", "text": "命令式后置 le / la 遇元音不省音" },
+    { "id": "F-32", "by": "fable", "text": "命令式 + 不定式：代词放不定式前" },
+    { "id": "F-33", "by": "fable", "text": "使役 faire + 不定式代词提前到 faire 前" },
+    { "id": "F-34", "by": "fable", "text": "laisser / 感官动词：逻辑主语代词放主句前" },
+    { "id": "F-35", "by": "fable", "text": "laisser / 感官动词：不定式宾语两种合法位置" },
+    { "id": "F-36", "by": "fable", "text": "前置直宾配合、前置间宾不配合" },
+    { "id": "F-37", "by": "fable", "text": "泛指答句推荐用 ça / cela" },
+    { "id": "F-38", "by": "fable", "text": "左移位话题用 le / la / les 复指" },
+    { "id": "F-39", "by": "fable", "text": "法语答句不省略必须出现的宾语代词" },
+    { "id": "F-40", "by": "fable", "text": "中性不变 le 代替从句或表语" },
+    { "id": "F-41", "by": "fable", "text": "voici / voilà 前置直宾代词" },
+    { "id": "F-42", "by": "fable", "text": "与格表示受损者或身体部位归属" },
+    { "id": "F-43", "by": "fable", "text": "不定式前的 le / les 与 à / de 不缩合" },
+    { "id": "F-44", "by": "fable", "text": "il me faut 无人称与格结构" },
+    { "id": "A-01", "by": "astra", "text": "动词义项改变及物结构" },
+    { "id": "A-02", "by": "astra", "text": "一二人称同形按句法判过去分词配合" },
+    { "id": "A-03", "by": "astra", "text": "l' 省音后据上下文还原性数" },
+    { "id": "A-04", "by": "astra", "text": "连续两个不定式按支配动词定位" },
+    { "id": "A-05", "by": "astra", "text": "上层间宾与下层直宾分属两个动词" },
+    { "id": "A-06", "by": "astra", "text": "倒装复合时态宾语与主语分居助动词两侧" },
+    { "id": "A-07", "by": "astra", "text": "绝对用法与语境省略" },
+    { "id": "A-08", "by": "astra", "text": "话题复指与强调结构" },
+    { "id": "A-09", "by": "astra", "text": "身体部位所属与受益与格" },
+    { "id": "A-10", "by": "astra", "text": "非人先行词的与格与重读替代边界" },
+    { "id": "A-11", "by": "astra", "text": "使役下不及物与及物不定式施事标记" },
+    { "id": "A-12", "by": "astra", "text": "古典前移与现代使役提升之别" },
+    { "id": "O-01", "by": "opus", "text": "并列不定式各自重复宾语代词" },
+    { "id": "O-02", "by": "opus", "text": "复合时态并列动词格不同须重复代词" },
+    { "id": "O-03", "by": "opus", "text": "介词 + 不定式中的代词位置" },
+    { "id": "O-04", "by": "opus", "text": "être + 形容词 + à + 人用 lui / leur" },
+    { "id": "O-05", "by": "opus", "text": "ne…que / 强调 / 并列宾语用重读代词" },
+    { "id": "O-06", "by": "opus", "text": "le faire 替代前文动词短语" },
+    { "id": "O-07", "by": "opus", "text": "伦理与格（datif éthique）" },
+    { "id": "O-08", "by": "opus", "text": "croire qqn 与 croire à qqch 的区分" }
+  ],
+  "items": [
+    {
+      "id": "cod-gender-number",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-cod-basic",
+      "claim": "无介词直接接的第三人称宾语按性数选用 le（阳单）、la（阴单）、les（复数）。",
+      "cue": "按被代替名词的性数选",
+      "examples": [
+        "Tu connais Marie ? — Oui, je {c:la} connais bien.",
+        "Ce livre est très bon, je {c:le} lis une deuxième fois, et mes clés, je {c:les} garde ici."
+      ],
+      "drills": [
+        { "s": "Tu connais Marie ? — Oui, je la connais bien." },
+        { "s": "Voici la lettre de la banque : tu le lis maintenant ?" },
+        { "s": "Où sont mes clés ? Je ne les trouve pas." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "直接宾语人称代词的性数形式", "status": "unchecked" }
+      ],
+      "from": ["F-01"]
+    },
+    {
+      "id": "cod-elision-and-recover-gender",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-cod-basic",
+      "claim": "元音或哑音 h 前 me / te / le / la 省音为 m' / t' / l'，省音后的 l' 须依据先行词还原性数。",
+      "cue": "省音后的 l' 掩盖了性数，须结合前文先行词还原性数",
+      "examples": [
+        "Cette fenêtre est fermée, tu peux {c:l'}ouvrir ?",
+        "J'ai déposé ma candidature et le jury {c:l'}a accept{a:ée} ce matin.",
+        "Mon oncle {c:m'}héberge à Lyon ce soir, et moi je {c:t'}entends très bien."
+      ],
+      "drills": [
+        { "s": "Cette fenêtre est fermée, tu peux l'ouvrir, s'il te plaît ?" },
+        { "s": "Tu as vu le dernier film de ce réalisateur ? — Non, je ne l'ai pas encore vu." },
+        { "s": "J'ai déposé ma candidature hier et le jury l'a acceptée ce matin." },
+        { "s": "Mon oncle habite près de la gare : il m'héberge volontiers quand je viens à Lyon." },
+        { "s": "Parle un peu plus fort : avec le vent, je ne t'entends presque plus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "宾语代词的省音规则与隐性性数还原", "status": "unchecked" }
+      ],
+      "from": ["F-02", "A-03"]
+    },
+    {
+      "id": "cod-h-aspire-no-elision",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "obj-cod-basic",
+      "claim": "动词以嘘音 h 开头时，直接宾语代词不省音（如 je le hais）。",
+      "cue": "嘘音 h 开头不省音",
+      "examples": [
+        "Ce mensonge me révolte : je {c:le} hais profondément."
+      ],
+      "drills": [
+        { "s": "Ce mensonge me révolte : je le hais profondément." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "嘘音 h 阻断宾语代词省音", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "cod-coi-1st-2nd-same-form",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-cod-basic",
+      "claim": "第一、二人称 me / te / nous / vous 的直接宾语与间接宾语同形。",
+      "cue": "直宾与间宾同形",
+      "examples": [
+        "Tu {c:me} vois et je {c:te} parle ; Paul {c:nous} attend et je {c:vous} réponds tout de suite !"
+      ],
+      "drills": [
+        { "s": "Tu es déjà à la gare ? Je te vois près de l'entrée !" },
+        { "s": "Je suis au premier étage avec Inès : vous nous trouverez près de l'ascenseur." },
+        { "s": "Mon oncle habite près de la gare : il m'héberge volontiers quand je viens à Lyon." },
+        { "s": "Chers collègues, vous attendez mon retour depuis lundi : je vous réponds dès aujourd'hui." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "一二人称宾语代词的直间同形", "status": "unchecked" }
+      ],
+      "from": ["F-04"]
+    },
+    {
+      "id": "cod-definite-vs-en-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-cod-basic",
+      "claim": "le / la / les 替代带定冠词、主有或指示限定词的定指名词，不定 / 部分冠词与数量名词改用 en。",
+      "cue": "替代带定冠词、主有或指示限定词的定指名词",
+      "examples": [
+        "Tu connais le gâteau de cette pâtisserie ? Je {c:le} trouve délicieux, mais du sucre, je n'{c:en} ajoute pas.",
+        "Ce livre est très bon, je {c:le} lis une deuxième fois, et mes clés, je {c:les} garde ici."
+      ],
+      "drills": [
+        { "s": "Tu connais le gâteau de cette pâtisserie ? — Oui, je le trouve délicieux." },
+        { "s": "Tu connais Marie ? — Oui, je la connais bien." },
+        { "s": "Où sont mes clés ? Je ne les trouve pas." },
+        { "s": "Ces fleurs sont pour toi. Je les ai achetées ce matin." },
+        { "s": "Tu bois parfois du jus d'orange le matin ? — Oui, j'en bois un grand verre." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定指直宾代词 le / la / les 与 en 的分工", "status": "unchecked" }
+      ],
+      "from": ["F-19"],
+      "cross": {
+        "topic": "definite-le-vs-partitive-en",
+        "owner": { "point": "y-en", "rule": "en-de-partitif-place" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-cod-basic" }]
+      }
+    },
+    {
+      "id": "coi-lui-leur-gender-neutral",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-coi-basic",
+      "claim": "通过 à 接人的第三人称间接宾语单数用 lui、复数用 leur，两者均不分阴阳性。",
+      "cue": "第三人称单数用 {c:lui}（不分男女",
+      "examples": [
+        "Claire m'a posé une question et je {c:lui} réponds tout de suite.",
+        "Nous voyons nos voisins et nous {c:leur} parlons du jardin."
+      ],
+      "drills": [
+        { "s": "Paul est malade ; je lui apporte des médicaments." },
+        { "s": "Claire m'a posé une question et je lui réponds tout de suite." },
+        { "s": "Si tu vois Nadia, tu la diras bonjour de ma part." },
+        { "s": "Nous voyons nos voisins tous les jours et nous leur parlons surtout du jardin." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "间接宾语代词 lui / leur 不分阴阳", "status": "unchecked" }
+      ],
+      "from": ["F-05"]
+    },
+    {
+      "id": "coi-leur-no-s-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "obj-coi-basic",
+      "claim": "给动词前的间接宾语代词 leur 误加 -s 写成 *leurs 是错误的。",
+      "cue": "动词前的间接宾语代词 leur 不加 s",
+      "examples": [
+        "Nos amis sont rentrés : je {c:leur} ai rendu leurs clés."
+      ],
+      "wrong": [
+        "Je leurs ai envoyé un message.",
+        "leurs"
+      ],
+      "drills": [
+        { "s": "Les clients attendent depuis vingt minutes : le serveur leurs apporte enfin le menu." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "代词 leur 不变与主有形容词 leurs 的拼写区分", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "coi-leur-vs-possessive-leurs",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-coi-basic",
+      "claim": "动词前不变的间接宾语代词 leur 与复数名词前加 -s 的主有形容词 leurs 必须区分。",
+      "cue": "带 -s 的 leurs 是放在复数名词前的主有形容词",
+      "examples": [
+        "Nos amis sont rentrés : je {c:leur} ai rendu leurs clés."
+      ],
+      "drills": [
+        { "s": "Nos amis sont rentrés de vacances : je leur ai rendu leurs clés." },
+        { "s": "Les élèves attendent les résultats : l'enseignante leur rend leurs copies." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "代词 leur 与主有形容词 leurs 的句法位置", "status": "unchecked" }
+      ],
+      "from": ["F-07"],
+      "cross": {
+        "topic": "pronoun-leur-vs-possessive-leurs",
+        "owner": { "point": "pronoms-objet", "rule": "obj-coi-basic" },
+        "peers": [{ "point": "poss-dem", "rule": "poss-adj-leur" }]
+      }
+    },
+    {
+      "id": "coi-a-thing-default-y",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-coi-basic",
+      "claim": "动词接「à + 事物」默认改用 y，与接「à + 人」的 lui / leur 区分（非人与格 lui 偶见于讲究语体）。",
+      "cue": "如果 à 后面是事物，默认改用 y",
+      "examples": [
+        "J'ai parlé à mes collègues, je {c:leur} réponds vite ; quant à ce courriel, j'{c:y} réponds demain."
+      ],
+      "drills": [
+        { "s": "Cet atelier de photographie a lieu samedi : nous y participons dès le matin." },
+        { "s": "Je téléphone à mes parents. Je leur téléphone chaque dimanche." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "à + 事物用 y 与与格代词 lui / leur 的边界", "status": "unchecked" }
+      ],
+      "from": ["F-18"],
+      "cross": {
+        "topic": "a-thing-y-vs-coi",
+        "owner": { "point": "y-en", "rule": "y-place-and-a-thing" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-coi-basic" }]
+      }
+    },
+    {
+      "id": "place-simple-tense",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-simple-compound",
+      "claim": "陈述句简单时态中，宾语代词放在变位动词前面。",
+      "cue": "简单时态放在变位动词前",
+      "examples": [
+        "Ce manteau me plaît beaucoup : je {c:le} porte presque chaque jour."
+      ],
+      "drills": [
+        { "s": "Tu les connais très bien." },
+        { "s": "Ces chaussures sont neuves, mais je ne les porte pas." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "简单时态中宾语代词的前置位置", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "place-compound-tense",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-simple-compound",
+      "claim": "复合时态中，宾语代词放在助动词前面，过去分词位置不动。",
+      "cue": "复合时态放在助动词前",
+      "examples": [
+        "Tu as reçu mon message ? — Oui, je {c:l'}ai lu ce matin."
+      ],
+      "drills": [
+        { "s": "Tu as reçu mon message ? — Oui, je l'ai lu ce matin." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "复合时态中宾语代词位于助动词前", "status": "unchecked" }
+      ],
+      "from": ["F-21"],
+      "cross": {
+        "topic": "clitic-compound-neg-order",
+        "owner": { "point": "pronoms-objet", "rule": "obj-place-simple-compound" },
+        "peers": [
+          { "point": "y-en", "rule": "yen-position-neg" },
+          { "point": "double-pronoms", "rule": "dp-compound-inf" }
+        ]
+      }
+    },
+    {
+      "id": "place-negation-frame",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-simple-compound",
+      "claim": "否定句中，ne 放在宾语代词前，否定副词（如 pas、plus、jamais）放在变位动词或助动词后。",
+      "cue": "放在代词前面",
+      "examples": [
+        "Lucas m'a écrit, mais je {k:ne} {c:lui} ai {k:pas} encore répondu."
+      ],
+      "drills": [
+        { "s": "Lucas m'a posé une question délicate, mais je ne lui ai pas répondu." },
+        { "s": "Je ne la connais pas bien." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定框架 ne … pas 与前置宾语代词的语序", "status": "unchecked" }
+      ],
+      "from": ["F-22"],
+      "cross": {
+        "topic": "negation-clitic-order",
+        "owner": { "point": "negation", "rule": "neg-pronoun-order" },
+        "peers": [
+          { "point": "pronoms-objet", "rule": "obj-place-simple-compound" },
+          { "point": "y-en", "rule": "yen-position-neg" }
+        ]
+      }
+    },
+    {
+      "id": "place-inversion-simple-and-compound",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-simple-compound",
+      "claim": "主谓倒装（含复合时态倒装）时，宾语代词留在变位动词或助动词前，倒装主语位于其后。",
+      "cue": "宾语代词与倒装主语分居助动词两侧",
+      "examples": [
+        "Cette pièce t'a plu ? {c:La} recommandes-tu à tes collègues ?",
+        "Ton voisin t'a écrit lundi : {c:lui} as-tu déjà répondu ?"
+      ],
+      "drills": [
+        { "s": "Cette pièce de théâtre t'a plu ? La recommandes-tu à tes collègues ?" },
+        { "s": "Ton voisin t'a écrit lundi : lui as-tu déjà répondu ?" },
+        { "s": "Ne l'avez-vous pas encore lu ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "主谓倒装疑问句中宾语代词与主语的位置", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-06"]
+    },
+    {
+      "id": "place-semi-aux-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-inf",
+      "claim": "现代法语中，半助动词加不定式时宾语代词紧贴所支配的不定式前面。",
+      "cue": "代词是后面不定式的宾语，放在不定式前面",
+      "examples": [
+        "Ton frère a besoin d'aide : nous allons {c:lui} prêter notre voiture."
+      ],
+      "drills": [
+        { "s": "Ton frère a besoin d'aide : nous allons lui prêter notre voiture." },
+        { "s": "Ce film passe au cinéma ce soir : nous allons le voir ensemble." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "半助动词加不定式的代词位置", "status": "unchecked" }
+      ],
+      "from": ["F-24"],
+      "cross": {
+        "topic": "clitic-infinitive-placement",
+        "owner": { "point": "pronoms-objet", "rule": "obj-place-inf" },
+        "peers": [
+          { "point": "y-en", "rule": "yen-position-neg" },
+          { "point": "double-pronoms", "rule": "dp-compound-inf" }
+        ]
+      }
+    },
+    {
+      "id": "place-semi-aux-front-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "obj-place-inf",
+      "claim": "现代法语中把不定式的宾语代词提前放到半助动词前（*Nous le devons finir、*Je lui vais téléphoner）是不合规范的。",
+      "cue": "现代法语不说",
+      "examples": [
+        "Ton frère a besoin d'aide : nous allons {c:lui} prêter notre voiture."
+      ],
+      "wrong": [
+        "Je lui vais téléphoner ce soir.",
+        "Nous le devons finir"
+      ],
+      "drills": [
+        { "s": "Ce dossier est urgent, nous le devons finir avant midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "现代法语半助动词结构中代词不提前", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "place-neg-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-inf",
+      "claim": "否定不定式中，ne pas 整体位于「代词 + 不定式」之前。",
+      "cue": "整体放在「代词 + 不定式」前",
+      "examples": [
+        "Le bébé dort : essaie de {k:ne pas} {c:le} réveiller."
+      ],
+      "drills": [
+        { "s": "Le bébé vient de s'endormir : essaie de ne pas le réveiller." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定不定式与宾语代词的语序", "status": "unchecked" }
+      ],
+      "from": ["F-26"]
+    },
+    {
+      "id": "place-past-infinitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-inf",
+      "claim": "过去不定式中，宾语代词置于不定式助动词（avoir / être）之前并按规则省音。",
+      "cue": "代词置于助动词 avoir / être 前",
+      "examples": [
+        "Ce rapport était long : merci de {c:l'}avoir relu avant la réunion."
+      ],
+      "drills": [
+        { "s": "Ce dossier était dense : merci de l'avoir relu avant la séance." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去不定式中代词置于助动词前", "status": "unchecked" }
+      ],
+      "from": ["F-27"]
+    },
+    {
+      "id": "place-prep-inf-and-no-contract",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "obj-place-inf",
+      "claim": "介词（pour、sans、à、de 等）加不定式时，代词紧贴不定式前，且 le / les 与前面的 à / de 不缩合。",
+      "cue": "不定式前的代词 le / les 与前面的 à、de 不缩合",
+      "examples": [
+        "Ton collègue est en réunion : pars sans {c:le} déranger.",
+        "Ces photos sont précieuses : j'ai peur {p:de} {c:les} perdre, mais j'arrive {p:à} {c:le} comprendre."
+      ],
+      "drills": [
+        { "s": "Ton collègue est encore au téléphone : pars sans le déranger." },
+        { "s": "Ce règlement est technique, mais j'arrive au comprendre peu à peu." },
+        { "s": "Ces photos de famille sont précieuses : j'ai peur de les perdre pendant le déménagement." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "介词后不定式前代词 le / les 不缩合", "status": "unchecked" }
+      ],
+      "from": ["F-43", "O-03"],
+      "cross": {
+        "topic": "pronoun-no-contract-inf",
+        "owner": { "point": "contraction", "rule": "pronoun-no-contract" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-place-inf" }]
+      }
+    },
+    {
+      "id": "place-imp-aff-hyphen-moi-toi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-imp",
+      "claim": "肯定命令式中宾语代词后置并用连字符连接，me / te 变为重读形式 moi / toi。",
+      "cue": "搬到动词后面并用连字符连接",
+      "examples": [
+        "{v:Écris}-{c:lui} dès ce soir !",
+        "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !",
+        "Le train part bientôt : {v:dépêche}-{c:toi} de boucler ta valise !"
+      ],
+      "drills": [
+        { "s": "Ton ami attend ta réponse : écris-lui dès ce soir !" },
+        { "s": "Cette valise est trop lourde : aide-moi à la porter, s'il te plaît !" },
+        { "s": "Le train part dans dix minutes : dépêche-toi de boucler ta valise !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "肯定命令式代词后置与 moi / toi 变化", "status": "unchecked" }
+      ],
+      "from": ["F-29"],
+      "cross": {
+        "topic": "imperatif-single-pronoun",
+        "owner": { "point": "imperatif", "rule": "aff-pronoun" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-place-imp" }]
+      }
+    },
+    {
+      "id": "place-imp-neg-preposed",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-imp",
+      "claim": "否定命令式中宾语代词回到动词前面，不加连字符，me / te 保持弱式原形。",
+      "cue": "否定命令式里，代词回到动词前面",
+      "examples": [
+        "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !",
+        "{v:Repose}-{c:toi} un peu, mais {k:ne} {c:te} couche {k:pas} trop tard !"
+      ],
+      "drills": [
+        { "s": "C'est une surprise pour Mehdi : ne lui dis rien avant samedi !" },
+        { "s": "Je travaille sur ce dossier urgent : ne me dérange pas avant midi !" },
+        { "s": "Tu as encore une heure avant le départ : ne te dépêche pas inutilement !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定命令式代词前置", "status": "unchecked" }
+      ],
+      "from": ["F-30"]
+    },
+    {
+      "id": "place-imp-postposed-le-no-elision",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "obj-place-imp",
+      "claim": "肯定命令式动词后置的 le / la 在后面的元音词前不省音（如 remplis-le encore）。",
+      "cue": "后置的 le / la 即使紧接元音开头的词也不省音",
+      "examples": [
+        "Ce verre est vide : {v:remplis}-{c:le} encore une fois !"
+      ],
+      "drills": [
+        { "s": "Ce verre d'eau est presque vide : remplis-le encore une fois !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "肯定命令式后置代词 le / la 不省音", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "place-imp-plus-infinitive",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-place-imp",
+      "claim": "命令式后接不定式时，属于不定式的宾语代词放在不定式前且不与命令式动词加连字符。",
+      "cue": "属于不定式的宾语代词放在不定式前面",
+      "examples": [
+        "Ta grand-mère t'attend : {v:va} {c:l'}embrasser tout de suite !"
+      ],
+      "drills": [
+        { "s": "Ta grand-mère t'attend au salon : va l'embrasser tout de suite !" },
+        { "s": "Viens nous aider dans la cuisine !" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "命令式加不定式中的代词归位", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "cod-french-valency-principle",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-cod-traps",
+      "claim": "判断直接宾语还是间接宾语必须依据法语动词本身的及物搭配，不能照中文或英语直译。",
+      "cue": "按法语动词本身的搭配",
+      "examples": [
+        "Ta mère t'attend : tu devrais {c:l'}appeler tout de suite."
+      ],
+      "drills": [
+        { "s": "Ta mère t'attend. Tu devrais l'appeler tout de suite." },
+        { "s": "Ma sœur habite à Lyon, je l'appelle presque chaque semaine." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "法语动词及物性与宾语代词选择", "status": "unchecked" }
+      ],
+      "from": ["F-08"],
+      "cross": {
+        "topic": "cod-transitivity-traps",
+        "owner": { "point": "pronoms-objet", "rule": "obj-cod-traps" },
+        "peers": [{ "point": "verbes-prep", "rule": "vp-direct-noun-traps" }]
+      }
+    },
+    {
+      "id": "cod-traps-coi-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "obj-cod-traps",
+      "claim": "把 aider、écouter、attendre 等直接及物动词误当间接宾语用 lui / leur 是错误的。",
+      "cue": "按中文「给他帮忙」当成了间接宾语",
+      "examples": [
+        "Ma voisine est âgée, je {c:l'}aide souvent à faire ses courses."
+      ],
+      "wrong": [
+        "Je lui aide à faire ses devoirs."
+      ],
+      "drills": [
+        { "s": "Hélène déménage dimanche : ses amis vont lui aider toute la journée." },
+        { "s": "Le conférencier parle très clairement, toute la salle l'écoute avec attention." },
+        { "s": "Où sont tes collègues ? — Ils arrivent, je les attends devant la gare." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "常见直接及物动词的直宾代词用法", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "cod-english-prep-interference-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "obj-cod-traps",
+      "claim": "受英语 wait for / listen to / look at 迁移而给 attendre 等直接及物动词误加介词是错误的。",
+      "cue": "照英语 wait for you 加了介词 pour",
+      "examples": [
+        "Mes collègues arrivent : je {c:les} attends devant la gare."
+      ],
+      "wrong": [
+        "J'attends pour toi depuis une heure."
+      ],
+      "drills": [
+        { "s": "Où sont tes collègues ? — Ils arrivent, je les attends devant la gare." },
+        { "s": "Nous attendons nos amis devant le théâtre." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "attendre / écouter / regarder 等无介词直接及物结构", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "cod-verb-qqn-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-cod-traps",
+      "claim": "aider qqn à、inviter qqn à、empêcher qqn de 等带不定式补语的动词中，「人」作直接宾语，用 le / la / les。",
+      "cue": "带不定式补语的 aider qqn à",
+      "examples": [
+        "Ma voisine est âgée, je {c:l'}aide souvent à faire ses courses.",
+        "Nos nouveaux voisins viennent d'emménager : nous allons {c:les} inviter à dîner samedi.",
+        "Le bruit empêche les voisins de dormir et {c:les} empêche de travailler."
+      ],
+      "drills": [
+        { "s": "Le vacarme dans la rue empêche les voisins de dormir : il les empêche aussi de travailler." },
+        { "s": "Mon petit frère ne comprend pas son devoir : je vais l'aider après le dîner." },
+        { "s": "Nos nouveaux voisins viennent d'emménager : nous allons les inviter à dîner samedi." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双补语动词中人作直接宾语的结构", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "cod-verb-sense-shift-croire",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-cod-traps",
+      "claim": "同一动词义项变化会改变及物结构，如 croire qqn（相信某人）用 le / la，croire à qqch（相信某事物）用 y。",
+      "cue": "同一个动词义项不同会改变及物结构",
+      "examples": [
+        "Paul est honnête : tout le monde {c:le} croit, mais personne n'{c:y} croit pour cette rumeur."
+      ],
+      "drills": [
+        { "s": "Paul est quelqu'un de très honnête : tout le monde le croit sur parole." },
+        { "s": "Les contes parlent souvent de la magie, mais les scientifiques n'y croient pas." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "croire qqn 与 croire à qqch 的及物性分工", "status": "unchecked" }
+      ],
+      "from": ["A-01", "O-08"]
+    },
+    {
+      "id": "coi-verb-a-qqn-de-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-coi-special-verbs",
+      "claim": "dire / demander / conseiller / interdire 等「à qqn de + 不定式」动词中的「人」是间接宾语，用 lui / leur。",
+      "cue": "interdire à qqn de + 不定式（人作间接宾语",
+      "examples": [
+        "Les stagiaires hésitent : la cheffe {c:leur} conseille de suivre le modèle.",
+        "Le médecin {c:lui} interdit de conduire, mais il {c:lui} permet de marcher chaque matin.",
+        "Mes voisins partent tôt : je {c:leur} ai demandé de laisser les clés et je {c:leur} ai dit de me rappeler."
+      ],
+      "drills": [
+        { "s": "Les stagiaires hésitent encore sur le plan : la cheffe leur conseille de suivre le modèle." },
+        { "s": "Le directeur a convoqué Nadia : il lui a dit de préparer le bilan." },
+        { "s": "Mes voisins partent tôt demain : je les ai demandé de laisser les clés chez le gardien." },
+        { "s": "Nadia a des douleurs au dos : le médecin lui interdit de porter des cartons lourds." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带 à qqn de + 不定式的间接宾语动词", "status": "unchecked" }
+      ],
+      "from": ["F-11"]
+    },
+    {
+      "id": "coi-special-verbs-list",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-coi-special-verbs",
+      "claim": "ressembler / plaire / aller / sourire / obéir / nuire à qqn 等间接及物动词接人用间接宾语代词 lui / leur。",
+      "cue": "常误当直宾的间宾动词",
+      "examples": [
+        "Regarde Clara : cette veste verte {c:lui} va à merveille.",
+        "Ce petit bistro {c:leur} a beaucoup plu.",
+        "Claire {c:lui} ressemble beaucoup et elle {c:leur} sourit chaque matin.",
+        "Ce chien fidèle {c:lui} obéit au premier appel, mais ces rumeurs {c:leur} nuisent gravement."
+      ],
+      "drills": [
+        { "s": "Amélie a acheté un manteau vert : cette couleur lui va très bien." },
+        { "s": "Tu connais ma mère ? Tout le monde dit que je la ressemble beaucoup." },
+        { "s": "Nous avons emmené nos amis dans ce petit bistro : le repas leur a beaucoup plu." },
+        { "s": "Chaque matin, la boulangère voit les petits écoliers et elle leur sourit." },
+        { "s": "Ce jeune chien écoute bien son maître : il lui obéit dès le premier appel." },
+        { "s": "Ces rumeurs injustes visent nos collègues : elles leur nuisent gravement." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "高频间接及物动词与 lui / leur", "status": "unchecked" }
+      ],
+      "from": ["F-13"]
+    },
+    {
+      "id": "coi-manquer-inversion-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "obj-coi-special-verbs",
+      "claim": "manquer à qqn 中被想念者作主语、想念者作间宾；照英语语序写 *Je manque toi 是错误的。",
+      "cue": "照英语 I miss you 把「我」当了主语",
+      "examples": [
+        "Depuis qu'il vit à l'étranger, sa famille {c:lui} manque beaucoup."
+      ],
+      "wrong": [
+        "Je manque toi beaucoup."
+      ],
+      "drills": [
+        { "s": "Depuis que Thomas étudie à l'étranger, sa famille lui manque beaucoup." },
+        { "s": "Mes parents me manquent beaucoup." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "manquer à qqn 的主语与间接宾语对应", "status": "unchecked" }
+      ],
+      "from": ["F-14"],
+      "cross": {
+        "topic": "manquer-a-inversion",
+        "owner": { "point": "pronoms-objet", "rule": "obj-coi-special-verbs" },
+        "peers": [{ "point": "verbes-prep", "rule": "vp-manquer-pairs" }]
+      }
+    },
+    {
+      "id": "penser-a-tonic-person",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "obj-penser-a-tonic",
+      "claim": "penser à 类动词（如 penser / songer / tenir / faire attention à）接人时不前置 lui / leur，须在动词后写 à + 重读代词。",
+      "cue": "须保留介词 à 并放在动词后接重读代词",
+      "examples": [
+        "Mon grand-père nous manque : nous pensons souvent {p:à} {c:lui}.",
+        "Zoé et Julie partent un an : leurs amis penseront beaucoup {p:à} {c:elles}."
+      ],
+      "drills": [
+        { "s": "Ma sœur vit au Canada maintenant, mais je pense à elle chaque jour." },
+        { "s": "Zoé et Julie partent un an au Japon : leurs amis penseront beaucoup à elles." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "penser à 类动词接人保留 à + 重读代词", "status": "unchecked" }
+      ],
+      "from": ["F-15"],
+      "cross": {
+        "topic": "penser-a-tonic-person",
+        "owner": { "point": "pronoms-objet", "rule": "obj-penser-a-tonic" },
+        "peers": [
+          { "point": "toniques", "rule": "ton-penser-a" },
+          { "point": "verbes-prep", "rule": "vp-coi-person-pronoun" }
+        ]
+      }
+    },
+    {
+      "id": "pronominal-a-tonic-person",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "obj-penser-a-tonic",
+      "claim": "代词式动词 + à + 人（如 s'adresser / se fier / s'intéresser à）同样不前置 lui / leur，用 à + 重读代词。",
+      "cue": "代词式动词 s'intéresser à",
+      "examples": [
+        "Je ne me fie pas {p:à} {c:eux}, mais je m'adresse {p:à} {c:vous}."
+      ],
+      "drills": [
+        { "s": "La nouvelle bibliothécaire est très disponible : les lecteurs s'adressent volontiers à elle." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词后接 à + 重读代词", "status": "unchecked" }
+      ],
+      "from": ["F-16"],
+      "cross": {
+        "topic": "a-person-no-y-tonic",
+        "owner": { "point": "pronoms-objet", "rule": "obj-penser-a-tonic" },
+        "peers": [{ "point": "y-en", "rule": "y-no-person" }]
+      }
+    },
+    {
+      "id": "penser-a-lui-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "obj-penser-a-tonic",
+      "claim": "给 penser à + 人误用前置间接宾语代词（*Je lui pense、*je leur pense）是错误的。",
+      "cue": "以为带 à + 人都用 lui",
+      "examples": [
+        "Mon grand-père nous manque : nous pensons souvent {p:à} {c:lui}."
+      ],
+      "wrong": [
+        "Je lui pense souvent.",
+        "Je lui pense"
+      ],
+      "drills": [
+        { "s": "Mes anciens camarades de lycée vivent à l'étranger : je leur pense de temps en temps." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "penser à + 人禁止前置 lui / leur", "status": "unchecked" }
+      ],
+      "from": ["F-17"]
+    },
+    {
+      "id": "generic-ca-preferred",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "obj-generic-ca",
+      "claim": "简短答句泛指一类事物时，aimer / adorer / détester 后更推荐用 ça / cela，单用 le / la / les 也合语法但易偏指具体对象。",
+      "cue": "更自然、更推荐用中性指示代词",
+      "examples": [
+        "— Tu aimes le fromage ? — Oui, j'aime {c:ça}.",
+        "— Tes enfants mangent des épinards ? — Non, ils détestent {c:ça}."
+      ],
+      "drills": [
+        { "s": "— Tu aimes le fromage de chèvre ? — Oui, j'aime ça depuis l'enfance." },
+        { "s": "— Tu veux du café ? — Non, merci, je n'aime pas ça." },
+        { "s": "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "泛指类别宾语优先用中性指示代词 ça / cela", "status": "unchecked" }
+      ],
+      "from": ["F-37"]
+    },
+    {
+      "id": "left-dislocation-topic-reprise",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-generic-ca",
+      "claim": "把名词短语左移位到句首作话题（含强调复指）时，后半句自然用 le / la / l' / les 复指。",
+      "cue": "左移位话题（或搭配强调结构），后半句用 le / la / les 复指非常自然",
+      "examples": [
+        "Le jazz, je {c:l'}adore, mais la musique techno, je n'aime pas {c:ça}."
+      ],
+      "drills": [
+        { "s": "La musique baroque, ma grand-mère l'adore depuis toujours." },
+        { "s": "Le thé vert, je l'apprécie le matin, mais le café fort, je n'aime pas ça." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "左移位话题结构中的宾语代词复指", "status": "unchecked" }
+      ],
+      "from": ["F-38", "A-08"]
+    },
+    {
+      "id": "cod-agrees-coi-invariable",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-cod-agree-bridge",
+      "claim": "avoir 复合时态中，前置直接宾语代词引发过去分词配合，前置间接宾语代词不引起配合。",
+      "cue": "提前到助动词前的直接宾语代词",
+      "examples": [
+        "Ces fleurs sont pour toi : je {c:les} ai achet{a:ées} ce matin.",
+        "Mes amies m'ont écrit et je {c:leur} ai répond{v:u} aussitôt."
+      ],
+      "drills": [
+        { "s": "Ces lettres officielles étaient urgentes : la secrétaire les a postées avant midi." },
+        { "s": "Mes cousines m'ont écrit hier soir et je leur ai répondu dès ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "前置直宾配合与前置间宾不配合", "status": "unchecked" }
+      ],
+      "from": ["F-36"],
+      "cross": {
+        "topic": "cod-coi-agreement-bridge",
+        "owner": { "point": "accord-pp", "rule": "pp-coi-no-agree" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-cod-agree-bridge" }]
+      }
+    },
+    {
+      "id": "cod-coi-1st-2nd-pp-agreement",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-cod-agree-bridge",
+      "claim": "me / te / nous / vous 直宾与间宾同形，是否引发 avoir 过去分词配合取决于动词及物结构。",
+      "cue": "直宾与间宾同形，判断配合先看动词是否直接接人",
+      "examples": [
+        "Sophie et Léa étaient en retard : le chauffeur {c:nous} a attend{a:ues}, puis le guide {c:nous} a parl{v:é}."
+      ],
+      "drills": [
+        { "s": "Moi, Sophie, et ma sœur Léa étions en retard : le chauffeur nous a attendues devant la gare." },
+        { "s": "Moi, Sophie, et ma sœur Léa avions une question : le guide nous a parlées calmement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "一二人称宾语代词的过去分词配合辨别", "status": "unchecked" }
+      ],
+      "from": ["A-02"],
+      "cross": {
+        "topic": "clitic-cod-pp-agree",
+        "owner": { "point": "pronoms-objet", "rule": "obj-cod-agree-bridge" },
+        "peers": [{ "point": "double-pronoms", "rule": "dp-compound-inf" }]
+      }
+    },
+    {
+      "id": "neutral-le-clause-and-predicate",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-neutral-le-preview",
+      "claim": "中性不变 le 可代替整个从句、事实或 être 后的形容词表语，不随性数变化。",
+      "cue": "不随性数变化，用来代替前面一整句话",
+      "examples": [
+        "La réunion est avancée à neuf heures, je {c:le} sais déjà.",
+        "— Tu es fatiguée, Claire ? — Oui, je {c:le} suis un peu."
+      ],
+      "drills": [
+        { "s": "— Sophie, es-tu satisfaite de ton stage ? — Oui, je le suis vraiment !" },
+        { "s": "Elle est partie, je le sais déjà." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性代词 le 替代命题与表语", "status": "unchecked" }
+      ],
+      "from": ["F-40"],
+      "cross": {
+        "topic": "neutral-le-en-y",
+        "owner": { "point": "y-en", "rule": "yen-clause-neutral" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-neutral-le-preview" }]
+      }
+    },
+    {
+      "id": "neutral-le-faire-verb-sub",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-neutral-le-preview",
+      "claim": "短语 le faire 用来整体替代前文提到的动词短语或动作，避免重复原动词。",
+      "cue": "常用来整体替代前面提到的某个动作",
+      "examples": [
+        "Tu dois envoyer ce rapport ? — Oui, je vais {c:le} {v:faire} avant midi."
+      ],
+      "drills": [
+        { "s": "Tu dois envoyer ce dossier aujourd'hui ? — Oui, je vais le faire avant dix-huit heures." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "le faire 替代前文动作", "status": "unchecked" }
+      ],
+      "from": ["O-06"]
+    },
+    {
+      "id": "no-omit-object-in-answer",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "obj-special-constructions",
+      "claim": "及物动词带特指宾语时，法语答句须补出宾语代词，不能像中文那样省略。",
+      "cue": "及物动词的特指宾语一般不能像中文那样省去",
+      "examples": [
+        "— Tu connais ce roman ? — Oui, je {c:le} connais très bien."
+      ],
+      "drills": [
+        { "s": "— Tu connais le dernier roman de cet auteur ? — Oui, je connais très bien." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "法语及物动词答句保留宾语代词", "status": "unchecked" }
+      ],
+      "from": ["F-39"]
+    },
+    {
+      "id": "voici-voila-clitic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-special-constructions",
+      "claim": "与 voici / voilà 连用时，直接宾语代词（me / te / le / la / les）置于 voici / voilà 之前。",
+      "cue": "直接宾语代词放在前面",
+      "examples": [
+        "Tu cherches tes clés ? {c:Les} {k:voilà} sur le bureau !"
+      ],
+      "drills": [
+        { "s": "Tu cherches tes lunettes depuis cinq minutes ? Les voilà sur la table !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "voici / voilà 前置直接宾语代词", "status": "unchecked" }
+      ],
+      "from": ["F-41"]
+    },
+    {
+      "id": "il-me-faut-dative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-special-constructions",
+      "claim": "无人称结构 il + 间接宾语代词 + faut 表示「某人需要……」（如 il me faut）。",
+      "cue": "无人称结构 il + 间宾代词 + faut",
+      "examples": [
+        "Il {c:me} faut encore dix minutes pour arriver à la gare."
+      ],
+      "drills": [
+        { "s": "Je dois attraper le train de midi : il me faut encore dix minutes pour arriver à la gare." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "无人称动词 falloir 与间接宾语代词", "status": "unchecked" }
+      ],
+      "from": ["F-44"]
+    },
+    {
+      "id": "etre-adj-a-person-lui",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-special-constructions",
+      "claim": "être + 形容词 + à + 人（如 utile / cher / indispensable à qqn）常前置间接宾语代词 lui / leur。",
+      "cue": "常前置间宾 lui / leur",
+      "examples": [
+        "Ma voisine prépare son examen : ce dictionnaire {c:lui} est très utile."
+      ],
+      "drills": [
+        { "s": "Ma voisine prépare un concours exigeant : ce dictionnaire lui est très utile." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être + 形容词 + à + 人的前置与格代词", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "dative-body-part-and-affected",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-special-constructions",
+      "claim": "表示身体部位归属或受损 / 受益对象时，名词用定冠词，归属人由动词前的与格间接宾语代词体现。",
+      "cue": "表示身体部位归属或受损 / 受益对象时",
+      "examples": [
+        "Sa mère {c:lui} lave les mains, et hier on {c:lui} a volé son sac."
+      ],
+      "drills": [
+        { "s": "Le petit garçon a les mains pleines de peinture : sa mère lui lave les mains." },
+        { "s": "On lui a volé son sac hier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "所属与格、身体部位与受损受益与格", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-09"]
+    },
+    {
+      "id": "ne-que-coord-tonic-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "obj-special-constructions",
+      "claim": "宾语受 ne … que 限定、需要对比强调或与其他宾语并列时，不能前置弱式代词，须改用重读代词。",
+      "cue": "不能前置弱式代词，须改用重读代词",
+      "examples": [
+        "Dans toute cette salle, je {k:ne} connaissais {k:que} {c:lui}.",
+        "J'ai invité Paul et {c:elle}, mais c'est {c:lui} que le jury a choisi."
+      ],
+      "drills": [
+        { "s": "Paul était seul près de la porte : dans toute la salle, je ne connaissais que lui." },
+        { "s": "Ma sœur vient dîner ce soir : j'ai invité Paul et elle dès lundi." },
+        { "s": "C'est la que le jury a choisie pour ce poste, pas son collègue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "限制、强调与并列阻断弱式宾语代词前置", "status": "unchecked" }
+      ],
+      "from": ["O-05"]
+    },
+    {
+      "id": "two-infinitives-governing-verb",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-place-multi-verb",
+      "claim": "句中连续出现两个不定式时，宾语代词放在真正支配它的那个不定式前。",
+      "cue": "放在真正支配它的那个不定式前",
+      "examples": [
+        "Ce problème est urgent : j'espère pouvoir {c:le} régler avant ce soir."
+      ],
+      "drills": [
+        { "s": "Ce litige est urgent : j'espère pouvoir le régler avant vendredi." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "多重不定式结构中代词依附于支配动词", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "split-upper-coi-lower-cod",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "obj-place-multi-verb",
+      "claim": "上层动词的间接宾语与下层不定式的直接宾语分属两个动词时，各自紧贴所支配的动词，不合并。",
+      "cue": "上层动词的间宾与下层不定式的直宾分属两个动词时",
+      "examples": [
+        "Paul n'a pas lu ce contrat : je {c:lui} demande de {c:le} lire ce soir."
+      ],
+      "drills": [
+        { "s": "Paul n'a pas encore vu ce contrat : je lui demande de le lire ce soir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "主从两动词各自支配其宾语代词", "status": "unchecked" }
+      ],
+      "from": ["A-05"]
+    },
+    {
+      "id": "coord-infinitives-repeat-preferred",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "obj-place-multi-verb",
+      "claim": "并列不定式各带宾语时，推荐在每个不定式前重复宾语代词（紧密并列且同格时偶见省略第二个）。",
+      "cue": "推荐在每个不定式前重复代词",
+      "examples": [
+        "Cet article est long : je vais {c:le} lire et {c:le} résumer cet après-midi."
+      ],
+      "drills": [
+        { "s": "Cet article est passionnant : je vais le lire et le résumer cet après-midi." },
+        { "s": "Je dois téléphoner à ma sœur et inviter Paul ce soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列不定式前宾语代词的重复", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "coord-compound-diff-case-repeat",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "obj-place-multi-verb",
+      "claim": "并列复合时态动词所要求的宾语格位不同（如直宾与间宾）时，必须分别补出各自代词。",
+      "cue": "并列复合时态动词若所带宾语格位不同",
+      "examples": [
+        "J'ai croisé Nadia : je {c:l'}ai saluée et {c:lui} ai parlé dix minutes."
+      ],
+      "drills": [
+        { "s": "J'ai croisé Nadia devant le café : je l'ai saluée et parlé dix minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列动词格位不同必须重复代词", "status": "unchecked" }
+      ],
+      "from": ["O-02"]
+    },
+    {
+      "id": "faire-inf-clitic-before-faire",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-faire-laisser-place",
+      "claim": "使役 faire + 不定式中，宾语代词必须提到 faire（或复合时态助动词）之前，即使 faire 为不定式亦然。",
+      "cue": "宾语代词必须提到 faire 前面",
+      "examples": [
+        "Ma voiture est en panne : je {c:la} fais réparer demain."
+      ],
+      "drills": [
+        { "s": "Ta montre retarde encore : quand vas-tu la faire réparer ?" },
+        { "s": "Mon vélo a un pneu crevé : je vais faire le réparer au magasin demain." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "使役结构 faire + 不定式的代词前置", "status": "unchecked" }
+      ],
+      "from": ["F-33"],
+      "cross": {
+        "topic": "causative-clitic-placement",
+        "owner": { "point": "causatif", "rule": "caus-pronoun-pos" },
+        "peers": [
+          { "point": "pronoms-objet", "rule": "obj-faire-laisser-place" },
+          { "point": "double-pronoms", "rule": "dp-causatif-faire" }
+        ]
+      }
+    },
+    {
+      "id": "faire-agent-case-marking",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-faire-laisser-place",
+      "claim": "使役 faire 后接不及物不定式时施事作直接宾语（le / la / les），接及物不定式时施事作间接宾语。",
+      "cue": "不定式不带直宾时施事作直宾",
+      "examples": [
+        "Les enfants avaient froid : leur père {c:les} a fait rentrer au salon.",
+        "Les stagiaires doivent lire ce texte : le directeur {c:leur} fait lire la charte entière."
+      ],
+      "drills": [
+        { "s": "Les enfants avaient froid dans la cour : leur père les a fait rentrer au salon." },
+        { "s": "Les stagiaires doivent connaître le règlement : le directeur leur fait lire la charte entière." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "使役结构不及物与及物不定式的施事格位", "status": "unchecked" }
+      ],
+      "from": ["A-11"]
+    },
+    {
+      "id": "laisser-perception-logical-subject",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "obj-faire-laisser-place",
+      "claim": "laisser 与感官动词（voir、entendre 等）+ 不定式中，代表不定式逻辑主语的代词放在主句动词前。",
+      "cue": "代表不定式逻辑主语的代词放在主句动词前",
+      "examples": [
+        "Les enfants jouent dans le jardin, je {c:les} entends rire."
+      ],
+      "drills": [
+        { "s": "Je les entends chanter dans le salon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "感官动词与 laisser 逻辑主语代词位置", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "laisser-perception-inf-object-two-pos",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "obj-faire-laisser-place",
+      "claim": "laisser / 感官动词带名词施事与不定式时，不定式宾语代词现代更推荐放不定式前，提前至主句前并在施事前加 à 也合法。",
+      "cue": "不定式的宾语代词现代更自然、推荐放在不定式前",
+      "examples": [
+        "Ma montre était arrêtée : j'ai vu l'horloger {c:la} réparer en dix minutes.",
+        "Cette lettre délicate, le directeur {c:la} laisse relire {p:à} son adjoint avant l'envoi."
+      ],
+      "drills": [
+        { "s": "Ma montre était arrêtée : j'ai vu l'horloger la réparer en dix minutes." },
+        { "s": "Cette lettre délicate, le directeur la laisse relire à son adjoint avant l'envoi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "laisser 与感官动词不定式宾语代词的两种合法位置", "status": "unchecked" }
+      ],
+      "from": ["F-35"]
+    },
+    {
+      "id": "classical-clitic-climbing-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "obj-literary-classical",
+      "claim": "古典文学中允许把不定式宾语代词前移至情态或半助动词前（Je le veux voir），读到能认，与现代使役提升区分。",
+      "cue": "古典文学（十七、十八世纪及部分仿古书面语）中常见",
+      "examples": [
+        "Dans une lettre du XVIIe siècle : « Je {c:le} veux voir avant son départ. »"
+      ],
+      "drills": [
+        { "s": "Dans une lettre du XVIIe siècle : « Je le veux voir avant son départ. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "古典法语代词前移与现代使役提升的演变", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-12"]
+    },
+    {
+      "id": "inanimate-dative-lui-recognize",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "obj-literary-classical",
+      "claim": "讲究语体中与格 lui / leur 可指代非人对象（如 lui redonner son éclat），与默认用 y 形成边界，读到能认。",
+      "cue": "也可指代非人对象",
+      "examples": [
+        "Cette façade ancienne mérite des soins : l'architecte {c:lui} a redonné son éclat."
+      ],
+      "drills": [
+        { "s": "Cette façade ancienne mérite des soins : l'architecte lui a redonné tout son éclat." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "与格代词 lui / leur 用于非人先行词", "status": "unchecked" }
+      ],
+      "from": ["A-10"]
+    },
+    {
+      "id": "ethical-dative-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "obj-literary-classical",
+      "claim": "口语与叙事中的伦理与格（如 Regarde-moi ça !）不充当实际宾语而表语气参与感，读到能认。",
+      "cue": "伦理与格",
+      "examples": [
+        "Regarde-{c:moi} ce magnifique coucher de soleil !"
+      ],
+      "drills": [
+        { "s": "Dans un dialogue familier : « Regarde-moi ce coucher de soleil incroyable ! »" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "伦理与格（datif éthique）的语用功能", "status": "unchecked" }
+      ],
+      "from": ["O-07"]
+    },
+    {
+      "id": "absolute-verb-use-recognize",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "obj-ellipsis-and-predicates",
+      "claim": "部分动词可作绝对用法在语境清楚时不带宾语代词（如 Oui, je comprends），读到能认。",
+      "cue": "作「绝对用法」不带宾语代词",
+      "examples": [
+        "— Tu comprends ce que je veux dire ? — Oui, je comprends parfaitement."
+      ],
+      "drills": [
+        { "s": "— Tu comprends ce que je veux expliquer ? — Oui, je comprends parfaitement." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词绝对用法与语境宾语省略", "status": "unchecked" }
+      ],
+      "from": ["A-07"]
+    },
+    {
+      "id": "definite-predicate-la-les-recognize",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "obj-ellipsis-and-predicates",
+      "claim": "être 后表语为带定冠词的特指身份名词时，书面语可用配合性数的 la / les 替代（Oui, je la suis），读到能认。",
+      "cue": "书面语可按性数配合用",
+      "examples": [
+        "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je {c:la} suis.",
+        "— Êtes-vous les responsables de ce colloque ? — Oui, nous {c:les} sommes."
+      ],
+      "drills": [
+        { "s": "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je la suis." },
+        { "s": "— Êtes-vous les responsables de ce colloque ? — Oui, nous les sommes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "定指名词表语用配合性数的 le / la / les 替代", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "neutral-le-ellipsis-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "obj-ellipsis-and-predicates",
+      "claim": "penser / croire / savoir 构成的简短答句中，中性 le 有时可省略（Oui, je pense），读到能认。",
+      "cue": "中性 le 在日常交流里有时省略",
+      "examples": [
+        "— Tu crois que le train aura du retard ? — Oui, je crois, vu la neige."
+      ],
+      "drills": [
+        { "s": "— Penses-tu que le train aura du retard ? — Oui, je pense, vu la neige." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "简短答句中中性代词 le 的省略", "status": "unchecked" }
+      ],
+      "from": ["F-40", "A-07"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "à + 事物用 y 与与格 lui / leur 指物的边界",
+      "positions": {
+        "fable": "à + 事物默认用 y，同时允许与格 lui / leur 指代非人对象，避免绝对化表述",
+        "astra": "须把非人先行词的与格用法单列边界考点，并与重读替代区分"
+      },
+      "ruling": "obj-coi-basic 改为「默认改用 y」，单列 detail 层 recognize 考点 inanimate-dative-lui-recognize。",
+      "reason": "避免把「à + 物用 y」写成绝对排他规则，同时保证核心层重点清晰。",
+      "items": ["coi-a-thing-default-y", "inanimate-dative-lui-recognize"],
+      "candidates": ["F-18", "A-10"]
+    },
+    {
+      "id": "D2",
+      "topic": "泛指答句 ça / cela 与 le / la / les 的强度及旧题处理",
+      "positions": {
+        "fable": "泛指一类事物时 ça 更自然，但 le / la / les 合语法，应定为 preferred 而非 error",
+        "opus": "旧正误卡与 #54/#55/#56/#58 把合法变体当错项，违反 M1 规则，须删卡改 pairs 并 drop 无法改造的旧题"
+      },
+      "ruling": "generic-ca-preferred 定为 preferred；删去 je l'aime 正误卡改写为 pairs；drop 旧题 #54/#55/#56/#58 并补无歧义新题；#57/#60 补客观任务提示。",
+      "reason": "遵守 GEN-SPEC C5/C6 契约，不把合语法形式判错或设为干扰项。",
+      "items": ["generic-ca-preferred", "left-dislocation-topic-reprise"],
+      "candidates": ["F-37", "F-38"]
+    },
+    {
+      "id": "D3",
+      "topic": "使役 faire 与 laisser / 感官动词的层级和不定式宾语两位置",
+      "positions": {
+        "fable": "faire + 不定式代词前置与 causatif 互链，须移出 detail；laisser / 感官动词不定式宾语两种位置均合法",
+        "astra": "补充使役下不及物与及物不定式的施事格位，不把合法位置当错项"
+      },
+      "ruling": "obj-faire-laisser-place 升至 advanced，faire 前置与逻辑主语定为 must，不定式宾语位置定为 preferred 且不判另一合法位置为错。",
+      "reason": "与 causatif#caus-pronoun-pos 契约对齐，消除 detail 层承载 must 的冲突。",
+      "items": ["faire-inf-clitic-before-faire", "faire-agent-case-marking", "laisser-perception-logical-subject", "laisser-perception-inf-object-two-pos"],
+      "candidates": ["F-33", "F-34", "F-35", "A-11"]
+    },
+    {
+      "id": "D4",
+      "topic": "中性 le 代替表语与定指表语 la / les、省略的强度分工",
+      "positions": {
+        "fable": "中性 le 代从句和形容词表语是基本辨义，定为 must 并移出 detail",
+        "opus": "定指表语用 la / les 与答句省略中性 le 均为合法用法，定为 detail 层 recognize，不当错项"
+      },
+      "ruling": "obj-neutral-le-preview 升至 advanced 承载 must 考点，另在 detail 层单列定指表语与中性 le 省略为 recognize。",
+      "reason": "避免在教学或练习中误伤合法表语配合与日常省略。",
+      "items": ["neutral-le-clause-and-predicate", "definite-predicate-la-les-recognize", "neutral-le-ellipsis-recognize"],
+      "candidates": ["F-40", "A-07"]
+    },
+    {
+      "id": "D5",
+      "topic": "半助动词前移 *Nous le devons finir 与古典文学前移的口径",
+      "positions": {
+        "fable": "现代法语 *Nous le devons finir 保留 must error 并加「现代法语」限定",
+        "astra": "古典前移与现代使役提升来源不同，单列 detail 层 recognize 考点供阅读辨认"
+      },
+      "ruling": "place-semi-aux-front-error 明确标注「现代法语」并保留 must error；另立 classical-clitic-climbing-recognize 放 detail 层。",
+      "reason": "既守住现代法语产出规范，又覆盖古典文献阅读辨认。",
+      "items": ["place-semi-aux-front-error", "classical-clitic-climbing-recognize"],
+      "candidates": ["F-25", "F-28", "A-12"]
+    }
+  ]
+}

@@ -6102,22 +6102,27 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
     assert.ok(findDrill("interrogation", "Qu'est-ce qui t'inquiète autant ?").y.includes("日常用"));
   }
 
-  // 6. y-en: rule yen-il-y-en-a + explicit #63 (y, j'y en achète, j'en y achète) + 5 siblings
+  // 6. y-en: rule yen-il-y-en-a (preferred: avoid y+en with ordinary verbs) + old #63 dropped & replaced + 5 siblings
   {
     const yenPt = pointOf("y-en");
     const r7 = yenPt.rules.find((r) => r.id === "yen-il-y-en-a");
     assert.ok(r7, "y-en: missing rule yen-il-y-en-a");
     assert.ok(r7.text.includes("罕用拗口") && r7.text.includes("一般不说"));
     assert.doesNotMatch(r7.text, /\*J'y en achète/);
-    assert.ok(r7.formula?.[1]?.includes("一般不连用"));
+    assert.ok(r7.formula?.[1]?.includes("推荐不连用"));
     assert.ok(r7.ex[1]?.[2]?.includes("罕用拗口") && r7.ex[1]?.[2]?.includes("一般不说"));
     assert.doesNotMatch(r7.ex[1]?.[2] ?? "", /\*j'y en achète/);
     assert.equal(r7.sections?.length, 2, "yen-il-y-en-a should still derive 2 unnumbered sections");
 
-    const s63 = "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.";
-    assert.ok(findDrill("y-en", s63).y.includes("罕用拗口") && findDrill("y-en", s63).y.includes("一般不说"));
-    assert.ok(choiceE("y-en", s63, "j'y en achète").includes("罕用拗口") && choiceE("y-en", s63, "j'y en achète").includes("一般不说"));
-    assert.ok(choiceE("y-en", s63, "j'en y achète").includes("罕用拗口") && choiceE("y-en", s63, "j'en y achète").includes("一般不说"));
+    // Batch 5a Ruling 9: old #63 rejected j'y en achète merely as rare; dropped and replaced by a drill with visible sentence-internal redundancy (là-bas).
+    const oldS63 = "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.";
+    assert.equal(yenPt.drills.some((d) => d.s === oldS63), false, "old y-en #63 must be dropped");
+    const newS63 = "— Tu achètes souvent des fruits dans cette boutique ? — Oui, j'en achète là-bas chaque samedi.";
+    const dNew63 = findDrill("y-en", newS63);
+    assert.ok(dNew63.k === "c" && dNew63.s.slice(dNew63.b[1]).includes("là-bas"));
+    assert.ok(choiceE("y-en", newS63, "j'y en achète").includes("后文已有地点副词 là-bas"));
+    assert.ok(!choiceE("y-en", newS63, "j'y en achète").includes("罕用拗口"));
+    assert.ok(dNew63.y.includes("避免普通动词前连用 y + en"));
 
     assert.ok(findDrill("y-en", "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux.").y.includes("日常最常见"));
     assert.ok(findDrill("y-en", "— Il y a des places libres dans cette salle ? — Oui, il y en a encore quatre.").y.includes("日常最常见"));
@@ -6126,28 +6131,26 @@ test("drillPatches explanation & hint fixes: 8 grammar points align with softene
     assert.ok(findDrill("y-en", "Il y en a beaucoup dans cette région.").y.includes("日常最常见"));
   }
 
-  // 7. pronoms-objet: explicit #58 (demoted to detail) + 6 obj-generic-ca siblings
+  // 7. pronoms-objet: Batch 5a Ruling 5 (generic ça = preferred; old drills penalizing legal je l'aime / les détestent / l'adorons dropped; kept drills carry objective visible hints)
   {
-    const d58 = findDrill("pronoms-objet", "— Tu aimes la cuisine épicée ? — Oui, je l'aime.");
-    assert.equal(d58.tier, "detail", "pronoms-objet #58 must be demoted to detail");
-    assert.ok(d58.y.includes("合语法但不地道"));
-    assert.doesNotMatch(d58.y, /不能用 je l'aime/);
+    const poPt = pointOf("pronoms-objet");
+    for (const droppedStem of [
+      "— Tu aimes la cuisine épicée ? — Oui, je l'aime.",
+      "— Tu aimes le fromage ? — Oui, j'aime ça.",
+      "— Tes enfants mangent des épinards ? — Non, ils détestent ça.",
+      "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.",
+    ]) {
+      assert.equal(poPt.drills.some((d) => d.s === droppedStem), false, `pronoms-objet legal-variant drill must be dropped: ${droppedStem}`);
+    }
 
-    const s54 = "— Tu aimes le fromage ? — Oui, j'aime ça.";
-    assert.ok(findDrill("pronoms-objet", s54).y.includes("合语法但不地道"));
-    assert.ok(choiceE("pronoms-objet", s54, "je l'aime").includes("合语法但不地道"));
-
-    const s55 = "— Tes enfants mangent des épinards ? — Non, ils détestent ça.";
-    assert.ok(findDrill("pronoms-objet", s55).y.includes("合语法"));
-    assert.ok(choiceE("pronoms-objet", s55, "les détestent").includes("合语法但不够地道"));
-
-    const s56 = "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.";
-    assert.ok(findDrill("pronoms-objet", s56).y.includes("合语法"));
-    assert.ok(choiceE("pronoms-objet", s56, "l'adorons").includes("合语法但不够地道"));
-
-    assert.ok(findDrill("pronoms-objet", "— Tu veux du café ? — Non, merci, je n'aime pas ça.").y.includes("合语法但不地道"));
-    assert.ok(findDrill("pronoms-objet", "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.").y.includes("更自然地道"));
-    assert.ok(findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.").y.includes("合语法但不地道"));
+    const d57 = findDrill("pronoms-objet", "— Tu veux du café ? — Non, merci, je n'aime pas ça.");
+    assert.ok(d57.h?.includes("中性指示代词") && d57.y.includes("更自然") && !d57.y.includes("合语法但不地道"));
+    const d59 = findDrill("pronoms-objet", "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.");
+    assert.ok(d59.y.includes("更自然") && !d59.y.includes("合语法但不地道"));
+    const d60 = findDrill("pronoms-objet", "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.");
+    assert.ok(d60.h?.includes("中性指示代词") && d60.y.includes("更自然") && !d60.y.includes("合语法但不地道"));
+    const dNewCa = findDrill("pronoms-objet", "— Tu aimes le fromage de chèvre ? — Oui, j'aime ça depuis l'enfance.");
+    assert.ok(dNewCa.k === "c" && !dNewCa.o.includes("je l'aime") && dNewCa.y.includes("更自然"));
   }
 
   // 8. proportion: #25 keeps a=["vivent"]. Its y used to be softened to « vit 或 vivent 都可以，复数更常用 »;
@@ -6274,9 +6277,9 @@ test("Task B (Batch 1-9 residual fixes #2-#21): semantic regression locks across
     assert.ok(serialized.includes("{p:à} {c:elle}"));
   }
 
-  // #15 y-en[78] re-tagged to en-de-partitif-place
+  // #15 y-en order drill re-tagged to en-de-partitif-place (index shifted 78 → 137 in Batch 5a: -6 drops +65 new drills inserted before order-drills.json)
   {
-    const d = pointOf("y-en").drills[78];
+    const d = pointOf("y-en").drills[137];
     assert.equal(d.s, "Je m'en souviens très bien.");
     assert.equal(d.g, "en-de-partitif-place");
   }
@@ -6635,4 +6638,101 @@ test("determiner coverage batch: new pitfall triples appended after the reviewed
     ["Cette réparation coûte deux milles euros.", "Cette réparation coûte {a:deux mille} euros.", "prop-million-vs-mille"],
     ["La hausse des tarifs est 5 % cette année.", "La hausse des tarifs est {p:de} 5 % cette année.", "prop-value-verbs"],
   ]);
+});
+
+test("preposition-8d coverage batch (adverbes, mots-confondus): locked pitfalls, <=8 examples, no absolutes, contiguous groups, quickref/walk/decide accuracy", () => {
+  const FORBIDDEN_ABS = /(绝不|永远|一律)/;
+  const newDrills8d = JSON.parse(
+    readFileSync(resolve(ROOT, "data/grammar/new-drills/coverage-preposition-8d.json"), "utf8"),
+  ).drills as Record<string, { y?: string; x?: [string, string][] }[]>;
+
+  assert.deepEqual(
+    pointOf("adverbes").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]),
+    [
+      ["Parle plus lentemment, s'il te plaît.", "Parle plus lent{a:ement}, s'il te plaît.", "adv-ant-ent"],
+      ["Il souvent vient me voir le dimanche.", "Il {v:vient} souvent me voir le dimanche.", "adv-position-basic"],
+      ["Il a hier appelé ses parents.", "Il a {v:appelé} ses parents hier.", "adv-position-long-place-time"],
+      ["Ces chaussures coûtent chères.", "Ces chaussures coûtent {a:cher}.", "adv-adj-invariable"],
+      ["Elles étaient tout honteuses.", "Elles étaient {a:toutes} honteuses.", "adv-tout-agree"],
+      ["Il a répondu aiséement à la question.", "Il a répondu ais{a:ément} à la question.", "adv-ment-basic"],
+      ["Je le bien connais depuis le lycée.", "Je {c:le} {v:connais} bien depuis le lycée.", "adv-position-basic"],
+      ["Il essaie de ne bien pas comprendre.", "Il essaie de {k:ne pas} bien comprendre.", "adv-position-inf-neg"],
+      ["Ce nouveau trajet est très plus court.", "Ce nouveau trajet est {k:beaucoup} plus court.", "adv-degree-intensifiers"],
+      ["Cette erreur peut-être évitée facilement.", "Cette erreur {v:peut être} évitée facilement.", "adv-peut-etre-spelling"],
+      ["Le train est arrivé plutôt que prévu ce matin.", "Le train est arrivé {a:plus tôt} que prévu ce matin.", "adv-plutot-quelquefois"],
+      ["Il faut travailler d'avantage pour réussir.", "Il faut travailler {a:davantage} pour réussir.", "adv-plutot-quelquefois"],
+    ],
+  );
+
+  assert.deepEqual(
+    pointOf("mots-confondus").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]),
+    [
+      ["Je suis faim et je suis vingt ans.", "J'{v:ai} faim et j'{v:ai} vingt ans.", "mc-avoir-etats"],
+      ["Je connais qu'il habite à Lyon.", "Je {v:sais} qu'il habite à Lyon.", "mc-savoir-connaitre"],
+      ["À Lyon, ce week-end, je visite mes grands-parents pour dîner.", "À Lyon, ce week-end, je {v:rends visite} {p:à} mes grands-parents pour dîner.", "mc-visiter-aller-voir"],
+      ["J'ai beaucoup faim.", "J'ai {k:très} faim.", "mc-avoir-tres-etats"],
+      ["Il fait chaud, je suis chaud.", "Il fait chaud, j'{v:ai} chaud.", "mc-avoir-tres-etats"],
+      ["Ce chocolat, c'est très bien !", "Ce chocolat, c'est très {a:bon} !", "mc-cest-bon-bien"],
+      ["J'ai passé toute la jour à la bibliothèque.", "J'ai passé toute la {a:journée} à la bibliothèque.", "mc-an-jour-duree"],
+      ["J'apporte mes enfants à l'école.", "J'{v:emmène} mes enfants à l'école.", "mc-amener-apporter"],
+      ["Dimanche, je vais rendre visite mes parents.", "Dimanche, je vais {v:rendre visite} {p:à} mes parents.", "mc-visiter-aller-voir"],
+      ["Elle conduit rapide sur l'autoroute.", "Elle conduit {a:vite} sur l'autoroute.", "mc-bon-bien-adj-adv"],
+      ["Ce film est très plus long que le premier.", "Ce film est {k:beaucoup} plus long que le premier.", "mc-tres-beaucoup"],
+      ["Mon frère a vingt années.", "Mon frère a vingt {a:ans}.", "mc-an-jour-duree"],
+      ["Je pars la maison à huit heures.", "Je {v:quitte} la maison à huit heures.", "mc-partir-sortir-quitter"],
+      ["Je peux vous demander une question ?", "Je peux vous {v:poser} une question ?", "mc-poser-question"],
+      ["Nous avons dépensé deux heures au musée.", "Nous avons {v:passé} deux heures au musée.", "mc-passer-depenser"],
+      ["J'écoute à la radio tous les matins.", "J'{v:écoute} la radio tous les matins.", "mc-voir-entendre-sens"],
+    ],
+  );
+
+  for (const id of ["adverbes", "mots-confondus"] as const) {
+    const p = pointOf(id);
+    // All 3 tiers non-empty & contiguous groups within each tier
+    for (const tier of GRAMMAR_TIERS) {
+      const tierRules = p.rules.filter((r) => r.tier === tier);
+      assert.ok(tierRules.length > 0, `${id}: tier ${tier} empty`);
+      const seen = new Set<string>();
+      let prev: string | undefined;
+      for (const r of tierRules) {
+        if (r.group !== prev && r.group && seen.has(r.group)) {
+          assert.fail(`${id}: non-contiguous group ${r.group} in tier ${tier}`);
+        }
+        if (r.group) seen.add(r.group);
+        prev = r.group;
+      }
+    }
+    // Single quickref <= 10 rows x <= 4 cols
+    const qrs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(qrs.length, 1, `${id}: expected 1 quickref`);
+    assert.ok(qrs[0].rows.length <= 10, `${id}: quickref rows > 10`);
+    assert.ok(qrs[0].headers.length <= 4, `${id}: quickref cols > 4`);
+
+    // 2..8 examples per rule, no forbidden absolutes in lessons, pitfalls, or new drills
+    for (const r of p.rules) {
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex count ${r.ex.length} out of [2, 8]`);
+      assert.doesNotMatch(r.text, FORBIDDEN_ABS, `${id}/${r.id}: forbidden absolute in text`);
+    }
+    for (const pf of p.pitfalls ?? []) {
+      assert.doesNotMatch(pf.why, FORBIDDEN_ABS, `${id}: forbidden absolute in pitfall why`);
+    }
+    for (const raw of newDrills8d[id] ?? []) {
+      if (raw.y) assert.doesNotMatch(raw.y, FORBIDDEN_ABS, `${id}: forbidden absolute in new drill y`);
+      for (const [, why] of raw.x ?? []) {
+        assert.doesNotMatch(why, FORBIDDEN_ABS, `${id}: forbidden absolute in new drill distractor why`);
+      }
+    }
+  }
+
+  // Overruled unconditional wordings must not persist in quickref / walk / decide
+  const mc = pointOf("mots-confondus");
+  const mcQr = mc.tables!.find((t) => t.role === "quickref")!;
+  const mcSurface = [
+    ...(mc.decide ?? []),
+    ...(mc.walk?.steps ?? []).flat(),
+    ...mcQr.rows.flat(),
+  ].join("\n");
+  assert.doesNotMatch(mcSurface, /aimer bien\s*<\s*aimer beaucoup\s*<\s*aimer/);
+  assert.doesNotMatch(mcSurface, /固定用\s*très|固定加\s*très/);
+  assert.match(mcQr.rows.find((row) => row[0].includes("参观"))?.[3] ?? "", /法国当代日常/);
 });

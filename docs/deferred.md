@@ -11,7 +11,7 @@
 | pr53-R4 | open | quick | contraction#partitif-vs-contract | 未采用 des amis → un ami 的辅助检验。已有 ce / ces 检验，终审判为可选。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R5 | open | quick | src/lib/grammar-sprint.ts、grammar.test.ts | 「阴性国名用 en」缺少「一般」限定及阴性岛国例外。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R6 | open | t123 | art-gender、adj-agree 既有自动题 | la roue: le pneu 和 aux hommes! 缺标点前空格，改句面会改变哈希，需一并迁移学习记录。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
-| pr53-R7 | open | quick | src/store/card-heavy.test.ts | 8,000 words…no long block 计时断言在多工作树高负载时偶发超时，单跑通过。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
+| pr53-R7 | open | quick | src/store/card-heavy.test.ts | 8,000 words…no long block 计时断言在多工作树高负载时偶发超时，单跑通过。 | run_52161d、PR #53；run_549839 也遇到（其 R21，PR #57）；run_9c1a79 也遇到（其 R22，PR #59） | 2026-12-12（PR 创建日代记） | — |
 | pr54-1 | open | quick | caus-pronominal-drop-se | 「当代规范写法保留 se」可改为「当代更常见」。同步规则正文、公式、清单、题目 y 和裁决记录五处，核对 cue。 | run_e836f1、PR #54 | 2026-12-12（PR 创建日代记） | — |
 | pr54-2 | open | quick | Ce gâteau ? Je [l'ai vu le] préparer | 键入题未收 recognize 层 le lui ai vu，需明确提示限定与该层答案接纳原则。 | run_e836f1、PR #54 | 2026-12-12（PR 创建日代记） | — |
 | pr28-P1-1 | open | t123 | src/store/store.ts:1195–1198、652–671 | 多标签页水合时持有 fallback，收到 compact 后读库失败，离线编辑丢失、删除项复活。 | run 见 PR #28 | 2026-12-07（PR 创建日代记） | — |
@@ -22,7 +22,7 @@
 | pr28-protectWhole | open | t123 | src/store/store.ts · protectWhole | 持续读库失败时保留磁盘唯一完整副本，轻字段新写入仅留内存，界面提示保存失败。需评估取舍。 | run 见 PR #28 | 2026-12-07（PR 创建日代记） | — |
 | pr45-pickDrills | open | t123 | src/store/grammar.ts · pickDrills | 按规则标签等权抽题，进阶标签稀释核心占比，present 从 46.2% 降至 30.8%。 | run_6c8c30、PR #45 | 2026-12-10（PR 创建日代记） | — |
 | pr47-fsrs-key | open | t123 | expressions-more.ts:150、expressions.ts:76 | fr 生成的 id 是 Progress.expr 的 FSRS 键。现仅标注 OQLF 不建议，属治标。更换词条需迁移旧键或引入显式 id。 | run_d4bca9、PR #47 | 2026-12-10（PR 创建日代记） | — |
-| run_dc406c-R3 | open | quick | scripts/e2e-ci-gates.mjs:91 | e2e:gates 87/88：首页 grammar-meta 请求晚于采样窗口（networkidle+400ms）。空闲时 main 与本分支均 88/88，负载下 main f6f9c1c8 同样复现，属既有时序问题。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_dc406c-R3 | open | quick | scripts/e2e-ci-gates.mjs:91 | e2e:gates 87/88：首页 grammar-meta 请求晚于采样窗口（networkidle+400ms）。空闲时 main 与本分支均 88/88，负载下 main f6f9c1c8 同样复现，属既有时序问题。 | run_dc406c、PR #55；run_9c1a79 也遇到（其 R22，PR #59） | 2026-12-13 | — |
 | run_dc406c-R4 | open | t123 | .github/workflows/deploy.yml；scripts/grammar/distractors.ts checkChangedClues | CI 上 C1 实际不起作用：push main 时 merge-base=HEAD，变更集为空。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R5 | open | quick | scripts/grammar/distractors.ts:20 | hasVisibleClue 用 \p{L}+ 切词，中法文无空格混排时切不出法语词。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R6 | open | quick | scripts/grammar/distractors.ts:156-181 | A1 功能词判断边界：键入题答案为 du 而 h 不含「冠词|介词|限定词」时会误报。 | run_dc406c、PR #55 | 2026-12-13 | — |
@@ -42,5 +42,34 @@
 | run_3e3b25-R18 | open | t123 | scripts/grammar/coverage.test.ts:1915–1967 | 3a 回归测试只查关键词，抓不到换了措辞的合法干扰项，也抓不到只收一种形式的键入题。 | run_3e3b25、PR #56 | 2026-12-13 | — |
 | run_3e3b25-R19 | open | quick | data/grammar/enrich/b2.json:1801、:1457 | 题面缺未来方向或「未通知」的语境。 | run_3e3b25、PR #56 | 2026-12-13 | — |
 | run_3e3b25-R25 | open | quick | data/grammar/new-drills/coverage-3a.json:280–288（D'après des informations non confirmées, la façade du théâtre [aurait été endommagée]…） | 键入题只收条件式过去时，中性转述 a été endommagée 会被判错；建议按 R20 口径在 h 写明须用动词形式本身表明保留态度。 | run_3e3b25、PR #56 | 2026-12-13 | — |
-| run_3e3b25-R26 | open | quick | src/pages/Essay.tsx:987；src/lib/essay-schema.ts:375；src/store/essays.ts:67,83 | grammar.json 未载入时交稿，批改传入的语法点列表为空，correction 的 point 被清空，再被 harvestNonGrammarNotes 误收进错句本；高负载下 scripts/e2e.mjs:423「存进错句本」按钮因此被禁用而稳定超时（origin/main 306760b0 同样复现）。建议 quick 根治，拿不准时走 t123。 | run_3e3b25 收尾、PR #56 | 2026-12-13 | — |
-| run_3e3b25-R27 | open | quick | src/ui/EntryView.test.tsx:1560；src/ui/capture/StudyCapture.test.tsx:106 | npm run test:ui 高负载下两个不同用例偶发失败（EntryView「no toast for the word before」0 !== 2；StudyCapture 3 photos 0 !== 3），单跑均通过。 | run_3e3b25 收尾、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R26 | fixed | quick | src/pages/Essay.tsx:987；src/lib/essay-schema.ts:375；src/store/essays.ts:67,83 | grammar.json 未载入时交稿，批改传入的语法点列表为空，correction 的 point 被清空，再被 harvestNonGrammarNotes 误收进错句本；高负载下 scripts/e2e.mjs:423「存进错句本」按钮因此被禁用而稳定超时（origin/main 306760b0 同样复现）。建议 quick 根治，拿不准时走 t123。 | run_3e3b25 收尾、PR #56；run_549839 也遇到（其 R9，e2e.mjs:413/423、Essay.tsx:297/987、writing.ts:188，PR #57） | 2026-12-13 | PR #58（run_350b05）修复：4 个 AI 批改任务统一 await loadLinkableGrammarPoints，模考失败可重试（2026-12-13） |
+| run_3e3b25-R27 | open | quick | src/ui/EntryView.test.tsx:1560；src/ui/capture/StudyCapture.test.tsx:106 | npm run test:ui 高负载下两个不同用例偶发失败（EntryView「no toast for the word before」0 !== 2；StudyCapture 3 photos 0 !== 3），单跑均通过。 | run_3e3b25 收尾、PR #56；run_549839 也遇到（其 R24，StudyCapture.test.tsx:106，PR #57） | 2026-12-13 | — |
+| run_549839-R10 | open | quick | data/grammar/enrich/a1-a2.json:13147（pronoms-objet obj-cod-traps） | 例句 personne n'y croit pour cette rumeur 法语别扭。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R11 | open | quick | data/grammar/enrich/a1-a2.json:13263 | Sophie et Léa 例句人称从第三人称突转 nous。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R13 | open | quick | pronoms-objet / y-en / double-pronoms 未改动旧题 e/y（约 20 处）；data/grammar/matrices.json mat-pronoms-ordre | 仍有「永远 / 一律」等绝对措辞，属同类过度简化，不在小批 5a 改动范围。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R17 | open | quick | data/grammar/new-drills/coverage-pronoun-5a.json:981–990 | 排序题 h「时间词放句末」与已收的 alt 语序冲突。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R18 | open | quick | data/grammar/new-drills/coverage-pronoun-5a.json:1133 | Demain, j'y irai déposer mon dossier 被判错，需按 yen-register-variants（recognize）口径复核。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R19 | open | quick | data/grammar/new-drills/coverage-pronoun-5a.json:399 | Nadia 改错题 r 未收 saluée et ai parlé avec elle。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R20 | open | quick | data/grammar/new-drills/coverage-pronoun-5a.json:1245 | 副动词辨析题错因「en remplace du travail」表述不严谨。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R22 | open | quick | data/grammar/new-drills/coverage-pronoun-5a.json:1363；data/grammar/coverage/y-en.json:926 | 改错题 « Cette salle d'étude est libre tout l'après-midi : {vas-y} réviser tes notes ! » 把可辩护的 vas-y（y 作 aller 的去向）判错；建议改用由不定式支配 à 补语的动词（va y réfléchir / va y répondre），或在 h 锚定「在那里复习」。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_549839-R23 | open | quick | data/grammar/new-drills/coverage-pronoun-5a.json:723、:187 | ne toi dépêche pas 错因称「前半句主语 Tu 构成否定命令式」，与句子结构不符；croire 题 ne lui 错因「croire 不接 lui」偏绝对（je lui crois du talent 合法）。 | run_549839、PR #57 | 2026-12-13 | — |
+| run_350b05-R3 | open | quick | scripts/e2e.mjs:430–455 | 语法链接等待失败仅记录在诊断信息中，手动收藏正常时该检查仍可通过。 | run_350b05、PR #58 | 2026-12-13 | — |
+| run_9c1a79-T1-1 | open | quick | data/grammar/matrices.json:1315,1394–1396（mat-verbes-confus） | 速查矩阵 decide 第 5 步仍写「带形容词、tout、chaque、序数词用 année」，与 chaque jour 等短形口径不一致；pitfalls 第 2 条仍把 visiter + 亲友写成无条件错句。小批 8d 硬约束不改 matrices.json。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-T1-2 | open | quick | data/grammar/coverage/passe-compose.json；data/grammar/coverage/plus-que-parfait.json | 共享 topic compound-tense-adverb-order 下，passe-compose（preferred）与 plus-que-parfait（must）对复合时态短副词居中的强度口径不一致；adverbes 已按 D5 分层，未改 pqp 既有强度。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R12 | open | quick | data/grammar/new-drills/coverage-preposition-8d.json:331–338 | carnets tous neufs 可被读成浮动量词 tous [tus]，可加主语或语境锚排除（无权威反例）。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R13 | open | quick | adverbes detail 题 « une tout autre affaire » | une toute autre affaire 的错因偏硬，需核实宽容用法后写稳。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R14 | open | quick | mots-confondus 选择题 « avons besoin de bonnes chaussures » | besoin des bonnes chaussures 的错因混讲，且 g 挂在 mc-avoir-etats，需改错因并复核 g。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R15 | open | quick | data/grammar/new-drills/coverage-preposition-8d.json:86、:200/:211、:473 | 干扰项维度不一或凑数（beaucoup de aimé、考位置却换助动词、peux être 人称泄露），需换成同维度错项。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R16 | open | quick | data/grammar/new-drills/coverage-preposition-8d.json:292、:386、:881、:1061、:1166、:1218、:1258、:1336 | 键入题提示直接给出原形或两个候选答案，可改为不泄答的语义提示。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R17 | open | quick | mots-confondus 旧改错题 « … je ne sais pas entrer dans le bureau. » | savoir 解析未限定「法国标准法语」，需补限定并与比利时用法 recognize 讲义呼应。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R18 | open | quick | data/grammar/coverage/adverbes.json:1420（D-peut-etre-topic）；两份清单 decisions | Opus 立场转述与 t1-nominations 原文有出入；decisions 缺 D8 题量记录。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R19 | open | quick | mots-confondus « j'ai su son mariage hier soir »；adverbes « Je préfère plutôt… » | 例句自然度：前者可改为 la nouvelle de son mariage，后者语义重复。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R21 | open | quick | adverbes 速查表（窄屏） | [amɑ̃] 的组合鼻化符在容器字体下显示为方框，疑为宿主机字体缺字，需在常见设备字体上核实。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R23 | open | t123 | scripts/grammar/coverage.test.ts（preposition-8d 测试块） | 合法变体类断言只查少量精确字串，换了措辞的合法干扰项或只收一种形式的键入题抓不到。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R27 | open | quick | data/grammar/new-drills/coverage-preposition-8d.json:761–770（adv-position-long-place-time） | 干扰项 est aujourd'hui passé 在新闻语体中有争议，可换干扰项或在 claim 注明语体。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R28 | open | quick | data/grammar/enrich/b1.json（il veut bien rester ici 注释） | vouloir bien 是固定表达（乐意），注释「bien 随所修饰动词改变位置」易误导。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R29 | open | quick | mots-confondus 旧改错题（La nouvelle comptable … je l'aime） | r 只收 aime bien，按 D-aimer-scale aime beaucoup 也可能成立，需补 r 或加 h 限定。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R33 | open | quick | adverbes gaîment / gaiment 新例句及两道 1990 正字法辨认题 | recognize 例句与题干偏元语言讲解腔，自然度可再优化。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R34 | open | quick | data/grammar/new-drills/coverage-preposition-8d.json:85,87；data/grammar/enrich/b1.json:11459,11480；data/grammar/enrich/a1-a2.json:17679 | 「très 不能修饰动词，须用 beaucoup」类错因带排他口吻，建议改为「本题用 beaucoup，vraiment、bien 等也可」。 | run_9c1a79、PR #59 | 2026-12-13 | — |
+| run_9c1a79-R20 | fixed | quick | output/pr-draft-8d.md（未入库） | PR 草稿（output/pr-draft-8d.md，未入库）的 drop 描述：第 3 条题型误写、百分比分母未写清。 | run_9c1a79、PR #59 | 2026-12-13 | PR #59 描述已按最终数据修正（2026-12-13） |
+| run_9c1a79-R30 | fixed | quick | output/pr-draft-8d.md（未入库） | PR 草稿截图说明的练习计数仍为首版提交 f16e4873 的数字（124→145、158→168）。 | run_9c1a79、PR #59 | 2026-12-13 | PR #59 描述已按最终数据修正（2026-12-13） |

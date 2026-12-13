@@ -842,7 +842,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "短副词在复合时态中的位置", "status": "unchecked" }
       ],
-      "from": ["F-38"]
+      "from": ["F-38"],
+      "cross": {
+        "topic": "compound-tense-adverb-order",
+        "owner": { "point": "adverbes", "rule": "adv-position-basic" },
+        "peers": [
+          { "point": "passe-compose", "rule": "pc-word-order" },
+          { "point": "plus-que-parfait", "rule": "pqp-adverbs" }
+        ]
+      }
     },
     {
       "id": "pqp-adverbs-err-jamais-after-pp",

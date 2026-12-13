@@ -1712,6 +1712,13 @@
     "adj-agree": {
       "format": "tiered",
       "category": "determiner",
+      "related": [
+        "pluriel",
+        "adj-place",
+        "cest-ilest",
+        "accord-pp",
+        "adverbes"
+      ],
       "intro": "法语形容词须与所修饰名词（或主语）的阴阳性、单复数保持一致：规则阴性加 {a:-e}，规则复数加 {a:-s}。核心层先掌握规则变化、并列名词配合、常见词尾族以及元音阳单前的 {a:bel} / {a:nouvel} / {a:vieil}；进阶层攻克 -et / -c 等不规则阴性、-al / -eau 复数、颜色词、demi / nu、作副词不变、debout / ensemble / bon marché 以及表语与宾语表语配合；细节层补充边缘配合情形、书面语 fol / mol、-gu 分音符正字法、chic / super 等不变词与复合形容词。",
       "motto": "先排不变再定性数；阴阳并列作阳复，元音阳单用 bel / nouvel / vieil",
       "decide": [
@@ -5590,6 +5597,14 @@
     "partitif": {
       "format": "tiered",
       "category": "determiner",
+      "related": [
+        "contraction",
+        "cest-ilest",
+        "y-en",
+        "articles-nuances",
+        "proportion",
+        "mots-confondus"
+      ],
       "intro": "说不可数事物（咖啡、水、耐心、运动）的「一些」时，法语用部分冠词 {p:du} / {p:de la} / {p:de l'}。核心层先掌握基本形式、绝对否定变 de、数量词后用 de、喜好动词用定冠词以及可数与不可数的切换；进阶层理清 être 否定保留冠词、faire / jouer + 活动或乐器、常用零冠词搭配、avoir besoin / envie de、前置复数形容词与代词 en 替代；细节层补充 bien / la plupart 与数量词特例、avec + 抽象名词和嘘音 h 前的部分冠词。",
       "motto": "不可数用 du / de la / de l'，否定与数量变 de；喜好用定冠，être 否定不变",
       "decide": [
@@ -10859,7 +10874,9 @@
         "negation",
         "interrogation",
         "modaux",
-        "anteriorite"
+        "y-en",
+        "anteriorite",
+        "adverbes"
       ]
     },
     "imparfait": {
@@ -12899,14 +12916,14 @@
     "pronoms-objet": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "用宾语代词代替前面提到的人或物，避免重复。先看动词怎么接宾语：不带介词直接接（voir qqn）用直接宾语代词 {c:le} / {c:la} / {c:les}，通过 {p:à} 接人（parler à qqn）用间接宾语代词 {c:lui} / {c:leur}。核心层先掌握 COD、COI 以及简单时态、复合时态、不定式和命令式中的代词位置；进阶层攻克中英错位动词、manquer à、penser à 类动词、泛指 ça 和前置直宾配合；细节层补充使役 faire / laisser 与中性代词 le。",
+      "intro": "用宾语代词代替前面提到的人或物，避免重复。先看动词怎么接宾语：不带介词直接接（voir qqn）用直接宾语代词 {c:le} / {c:la} / {c:les}，通过 {p:à} 接人（parler à qqn）用间接宾语代词 {c:lui} / {c:leur}。核心层先掌握 COD、COI 以及简单时态、复合时态、倒装、不定式和命令式中的代词位置；进阶层攻克中英错位动词、manquer à、penser à 类动词、泛指 ça、前置直宾配合、中性 le、多动词并列结构、特殊句型与使役 / 感官动词位置；细节层辨认古典代词前移、非人与格 lui、伦理与格、绝对用法与定指表语。",
       "motto": "直接接用 le / la / les，à + 人用 lui / leur；代词贴在支配它的动词前",
       "decide": [
         "按法语动词搭配看宾语有没有介词 à：直接接人或物 → COD（me / te / le / la / l' / nous / vous / les）；通过 à 接人 → 进入下一步",
-        "带 à + 人：属于 penser / songer / tenir / s'intéresser / faire attention / s'habituer / se fier / s'adresser / avoir affaire à → 留动词后写 à + 重读代词；其余普通间宾动词 → COI（me / te / lui / nous / vous / leur，leur 不加 s）；如果是 à + 事物 → 改用 y",
-        "短答泛指一类事物（— Tu aimes le fromage ?）→ 在 aimer / adorer / détester 后用 ça / cela（左移位话题如 Le jazz, je l'adore 可用 le / la / les）",
-        "放哪里？肯定命令式 → 放动词后加连字符，me / te 变 moi / toi；否定命令式 → 回动词前用 me / te",
-        "陈述句和否定句：简单时态放变位动词前，复合时态放助动词前，半助动词 + 不定式放不定式前；使役 faire + 不定式放 faire 前，否定 ne 在代词前"
+        "带 à + 人：属于 penser / songer / tenir / s'intéresser / faire attention / s'habituer / se fier / s'adresser / avoir affaire à → 留动词后写 à + 重读代词；其余普通间宾动词 → COI（me / te / lui / nous / vous / leur，leur 不加 s）；如果是 à + 事物 → 默认用 y（讲究语体也偶见与格 lui / leur 指物）",
+        "短答泛指一类事物（— Tu aimes le fromage ?）→ 在 aimer / adorer / détester 后用 ça / cela 更自然（单用 le / la / les 也合语法；左移位话题如 Le jazz, je l'adore 用 le / la / les 很自然）",
+        "放哪里？肯定命令式 → 放动词后加连字符，me / te 变 moi / toi，后置 le / la 遇元音不省音；否定命令式 → 回动词前用 me / te",
+        "陈述句、否定句与倒装：简单时态放变位动词前，复合时态放助动词前，半助动词 / 介词 + 不定式放所支配不定式前（与 à / de 不缩合）；使役 faire + 不定式放 faire 前，否定 ne 在代词前"
       ],
       "walk": {
         "s": "Ma collègue m'a envoyé ce rapport, alors je vais le lire et lui répondre ce soir.",
@@ -12931,10 +12948,11 @@
           "id": "obj-cod-basic",
           "tier": "core",
           "group": "直接宾语与间接宾语",
-          "h": "直接宾语代词（COD）：me / te / le / la / l' / nous / vous / les",
-          "text": "动词后面不经过介词、直接接的宾语是直接宾语（COD），可以指人也可以指物。第三人称按被代替名词的性数选 {c:le}（阳单）、{c:la}（阴单）或 {c:les}（复数）；第一、二人称用 {c:me}、{c:te}、{c:nous}、{c:vous}。紧跟的动词以元音或哑音 h 开头时，me / te / le / la 省音成 m' / t' / l'（Je l'attends、Je t'écoute），嘘音 h 开头不省音。",
+          "h": "直接宾语代词 COD 与省音、定指边界",
+          "text": "动词后面不经过介词、直接接的宾语是直接宾语（COD），可以指人也可以指物。第三人称按被代替名词的性数选 {c:le}（阳单）、{c:la}（阴单）或 {c:les}（复数）；第一、二人称 {c:me}、{c:te}、{c:nous}、{c:vous} 直宾与间宾同形。紧跟的动词以元音或哑音 h 开头时，me / te / le / la 省音成 m' / t' / l'（Je l'attends、Je t'écoute），省音后的 l' 掩盖了性数，须结合前文先行词还原性数（如复合时态过去分词配合）；嘘音 h 开头不省音（Je {c:le} hais）。le / la / les 替代带定冠词、主有或指示限定词的定指名词，带不定冠词、部分冠词或数量词的名词改用 en（见「代词 y 和 en」）。",
           "formula": [
-            "动词 + 直宾（无介词）→ {c:me} / {c:te} / {c:le} / {c:la} / {c:l'} / {c:nous} / {c:vous} / {c:les}"
+            "动词 + 定指直宾（无介词）→ {c:me} / {c:te} / {c:le} / {c:la} / {c:l'} / {c:nous} / {c:vous} / {c:les}",
+            "元音 / 哑音 h 前省音（l' 须据前文还原性数）；嘘音 h 前不省音（je {c:le} hais）"
           ],
           "ex": [
             [
@@ -12943,14 +12961,39 @@
               "connaître qqn 直接接人，阴性单数 → la"
             ],
             [
-              "Ce livre est très bon, je {c:le} lis une deuxième fois.",
-              "这本书很好，我正在读第二遍。",
-              "lire qqch 直接接物，阳性单数 → le"
+              "Ce livre est très bon, je {c:le} lis une deuxième fois, et mes clés, je {c:les} garde ici.",
+              "这本书很好，我正在读第二遍；我的钥匙我就留在这里。",
+              "阳性单数用 le，复数用 les"
             ],
             [
               "Cette fenêtre est fermée, tu peux {c:l'}ouvrir ?",
               "这扇窗户关着，你能打开它吗？",
               "la 在元音开头的 ouvrir 前省音成 l'"
+            ],
+            [
+              "Ce mensonge me révolte : je {c:le} hais profondément.",
+              "这个谎言让我愤怒：我深深厌恶它。",
+              "haïr 以嘘音 h 开头，前面的 le 不省音"
+            ],
+            [
+              "J'ai déposé ma candidature et le jury {c:l'}a accept{a:ée} ce matin.",
+              "我递交了申请，评委会今早就通过了。",
+              "l' 还原前文阴性单数 ma candidature，过去分词配合 acceptée"
+            ],
+            [
+              "Tu connais le gâteau de cette pâtisserie ? Je {c:le} trouve délicieux, mais du sucre, je n'{c:en} ajoute pas.",
+              "你吃过这家糕点店的招牌蛋糕吗？我觉得它很美味，但糖我就不加了。",
+              "定指名词 le gâteau 用 le，部分冠词名词 du sucre 用 en"
+            ],
+            [
+              "Tu {c:me} vois et je {c:te} parle ; Paul {c:nous} attend et je {c:vous} réponds tout de suite !",
+              "你看见我，我跟你说话；保罗在等我们，我马上答复你们！",
+              "一二人称 me / te / nous / vous 直宾与间宾同形"
+            ],
+            [
+              "Mon oncle {c:m'}héberge à Lyon ce soir, et moi je {c:t'}entends très bien.",
+              "我叔叔今晚留我住在里昂，而我听你说话很清楚。",
+              "哑音 h（héberger）与元音（entendre）前 me / te 省音为 m' / t'"
             ]
           ]
         },
@@ -12958,8 +13001,8 @@
           "id": "obj-coi-basic",
           "tier": "core",
           "group": "直接宾语与间接宾语",
-          "h": "间接宾语代词（COI）：lui / leur 代替「à + 人」",
-          "text": "动词通过介词 {p:à} 接人时，这个人是间接宾语（COI）。一、二人称仍用 me / te / nous / vous，第三人称单数用 {c:lui}（不分男女，既可指他也可指她），复数用 {c:leur}（不分男女）。注意：作间接宾语代词的 {c:leur} 后面不加 -s（Je leur parle）；带 -s 的 leurs 是放在复数名词前的主有形容词（leurs enfants）。如果 à 后面是事物，改用 y（见「代词 y 和 en」）。",
+          "h": "间接宾语代词 COI：lui / leur 代替 à + 人",
+          "text": "动词通过介词 {p:à} 接人时，这个人是间接宾语（COI）。一、二人称仍用 me / te / nous / vous，第三人称单数用 {c:lui}（不分男女，既可指他也可指她），复数用 {c:leur}（不分男女）。注意：作间接宾语代词的 {c:leur} 后面不加 -s（Je leur parle，不能写 *leurs 作代词）；带 -s 的 leurs 是放在复数名词前的主有形容词（leurs enfants，详见「主有与指示」）。如果 à 后面是事物，默认改用 y（见「代词 y 和 en」）；讲究语体中偶见与格 lui / leur 指代非人对象，详见细节层。",
           "formula": [
             "动词 + {p:à} + 单数人 → {c:lui}（男女同形）",
             "动词 + {p:à} + 复数人 → {c:leur}（代词不加 s；对比主有形容词 leurs）"
@@ -12979,6 +13022,11 @@
               "Nos amis sont rentrés : je {c:leur} ai rendu leurs clés.",
               "我们的朋友回来了：我把他们的钥匙还给了他们。",
               "动词前间宾代词 leur 不加 s；名词前主有形容词 leurs 加 s"
+            ],
+            [
+              "J'ai parlé à mes collègues, je {c:leur} réponds vite ; quant à ce courriel, j'{c:y} réponds demain.",
+              "我跟同事们谈过了，我很快答复他们；至于这封邮件，我明天回复。",
+              "répondre à + 人用 leur，répondre à + 事物默认用 y"
             ]
           ]
         },
@@ -12986,11 +13034,11 @@
           "id": "obj-place-simple-compound",
           "tier": "core",
           "group": "宾语代词的位置",
-          "h": "简单时态、复合时态与否定句中的位置",
-          "text": "宾语代词在陈述句和否定句里放在动词前面：简单时态放在变位动词前（Je {c:lui} parle），复合时态放在助动词前（Je {c:l'}ai vu、Je {c:leur} ai écrit），过去分词不动。构成否定时，{k:ne} 放在代词前面，{k:pas} / jamais / rien 放在变位动词或助动词后面（Je {k:ne} {c:les} trouve {k:pas}、Je {k:ne} {c:lui} ai {k:pas} répondu）。",
+          "h": "简单时态、复合时态、否定与倒装的位置",
+          "text": "宾语代词在陈述句、否定句和倒装疑问句里放在动词前面：简单时态放在变位动词前（Je {c:lui} parle），复合时态放在助动词前（Je {c:l'}ai vu、Je {c:leur} ai écrit），过去分词不动。构成否定时，{k:ne} 放在代词前面，{k:pas} / jamais / rien 放在变位动词或助动词后面（Je {k:ne} {c:les} trouve {k:pas}、Je {k:ne} {c:lui} ai {k:pas} répondu）。主谓倒装疑问句中，宾语代词仍留在变位动词或助动词前面，倒装主语放在变位动词或助动词后面（{c:La} recommandes-tu ?）；复合时态倒装时，宾语代词与倒装主语分居助动词两侧（{c:Lui} as-tu répondu ?、{k:Ne} {c:l'}avez-vous {k:pas} lu ?）。",
           "formula": [
-            "简单时态：主语 + ({k:ne}) + 代词 + 变位动词 (+ {k:pas})",
-            "复合时态：主语 + ({k:ne}) + 代词 + 助动词 (+ {k:pas}) + 过去分词"
+            "简单 / 复合：主语 + ({k:ne}) + 代词 + 变位动词 / 助动词 (+ {k:pas}) (+ 过去分词)",
+            "倒装疑问：({k:Ne}) + 代词 + 变位动词 / 助动词-主语 (+ {k:pas}) (+ 过去分词)"
           ],
           "ex": [
             [
@@ -13002,6 +13050,21 @@
               "Lucas m'a écrit, mais je {k:ne} {c:lui} ai {k:pas} encore répondu.",
               "吕卡给我写了信，但我还没有回复他。",
               "ne 在 lui 前，pas 在助动词 ai 后"
+            ],
+            [
+              "Cette pièce t'a plu ? {c:La} recommandes-tu à tes collègues ?",
+              "这部话剧你喜欢吗？你会把它推荐给同事吗？",
+              "简单时态倒装：la 留在动词 recommandes 前，tu 放动词后"
+            ],
+            [
+              "Ton voisin t'a écrit lundi : {c:lui} as-tu déjà répondu ?",
+              "你邻居周一给你写了信：你已经回复他了吗？",
+              "复合时态倒装：代词 lui 与倒装主语 tu 分居助动词 as 两侧"
+            ],
+            [
+              "Ce manteau me plaît beaucoup : je {c:le} porte presque chaque jour.",
+              "这件大衣我很喜欢：我几乎每天都穿它。",
+              "简单时态陈述句：直宾代词 le 紧贴变位动词 porte 前"
             ]
           ]
         },
@@ -13009,11 +13072,11 @@
           "id": "obj-place-inf",
           "tier": "core",
           "group": "宾语代词的位置",
-          "h": "半助动词 + 不定式：代词放不定式前",
-          "text": "句中出现半助动词（aller、pouvoir、vouloir、devoir、savoir、venir de 等）加不定式时，代词是后面不定式的宾语，因此放在不定式前面（Je vais {c:lui} parler、Nous devons {c:le} finir），不放到半助动词前面（不说 *Nous le devons finir）。否定时，ne … pas 包住前面的半助动词（Je ne vais pas lui parler）。",
+          "h": "半助动词、介词、否定与过去不定式中的位置",
+          "text": "现代法语中，句中出现半助动词（aller、pouvoir、vouloir、devoir、savoir、venir de 等）加不定式时，代词是后面不定式的宾语，放在不定式前面（Je vais {c:lui} parler、Nous devons {c:le} finir），不放到半助动词前面（现代法语不说 *Nous le devons finir；古典文学前移见细节层）。否定时，ne … pas 包住前面的半助动词（Je ne vais pas lui parler）；若否定的是不定式本身，ne pas 整体放在「代词 + 不定式」前（ne pas {c:le} réveiller）。介词（pour、sans、avant de、à、de 等）加不定式时，代词同样紧贴不定式前（sans {c:le} déranger），且不定式前的代词 le / les 与前面的 à、de 不缩合（de {c:les} perdre、à {c:le} comprendre，见「介词缩合」）。过去不定式中，代词置于助动词 avoir / être 前（après {c:l'}avoir relu）。",
           "formula": [
-            "主语 + 半助动词（aller / pouvoir / vouloir / devoir…）+ 代词 + 不定式",
-            "否定：主语 + {k:ne} + 半助动词 + {k:pas} + 代词 + 不定式"
+            "半助动词 / 介词 + 代词 + 不定式（与 à / de 不缩合：de {c:les} perdre、à {c:le} comprendre）",
+            "否定不定式：{k:ne pas} + 代词 + 不定式；过去不定式：代词 + avoir / être + 过去分词"
           ],
           "ex": [
             [
@@ -13025,6 +13088,26 @@
               "Je {k:ne} veux {k:pas} {c:la} déranger ce soir.",
               "我今晚不想打扰她。",
               "ne … pas 夹住 veux，la 紧贴不定式 déranger"
+            ],
+            [
+              "Le bébé dort : essaie de {k:ne pas} {c:le} réveiller.",
+              "宝宝睡着了：尽量别吵醒他。",
+              "否定不定式：ne pas 在代词 le 之前"
+            ],
+            [
+              "Ce rapport était long : merci de {c:l'}avoir relu avant la réunion.",
+              "这份报告很长：谢谢你在会前重读了一遍。",
+              "过去不定式：l' 放在助动词 avoir 前"
+            ],
+            [
+              "Ton collègue est en réunion : pars sans {c:le} déranger.",
+              "你同事在开会：别打扰他，先走吧。",
+              "介词 sans + 代词 le + 不定式"
+            ],
+            [
+              "Ces photos sont précieuses : j'ai peur {p:de} {c:les} perdre, mais j'arrive {p:à} {c:le} comprendre.",
+              "这些照片很珍贵：我怕弄丢它们，但我能理解这件事。",
+              "不定式前的 le / les 是宾语代词，与 de / à 不缩合"
             ]
           ]
         },
@@ -13032,11 +13115,11 @@
           "id": "obj-place-imp",
           "tier": "core",
           "group": "宾语代词的位置",
-          "h": "命令式中的代词位置与 moi / toi",
-          "text": "肯定命令式里，宾语代词搬到动词后面并用连字符连接，且 me / te 变成重读形式 {c:moi} / {c:toi}（Aide-{c:moi} !、Écris-{c:lui} !、Donne-{c:leur} ce livre !）。否定命令式里，代词回到动词前面，不加连字符，me / te 保持原形（Ne {c:me} regarde pas !、Ne {c:lui} dis rien !）。详情与双代词顺序另见「命令式」。",
+          "h": "命令式中的代词位置、moi / toi 与不定式",
+          "text": "肯定命令式里，宾语代词搬到动词后面并用连字符连接，且 me / te 变成重读形式 {c:moi} / {c:toi}（Aide-{c:moi} !、Écris-{c:lui} !、Donne-{c:leur} ce livre !）。后置的 le / la 即使紧接元音开头的词也不省音（Remplis-{c:le} encore !）。当命令式后面还带着不定式时（如 va voir、viens aider），属于不定式的宾语代词放在不定式前面、不加连字符（Va {c:l'}embrasser !、Viens {c:nous} aider !）。否定命令式里，代词回到动词前面，不加连字符，me / te 保持原形（Ne {c:me} regarde pas !、Ne {c:lui} dis rien !）。详情与双代词顺序另见「命令式」。",
           "formula": [
-            "肯定命令式：动词-代词（me / te → {c:moi} / {c:toi}）",
-            "否定命令式：{k:Ne} + 代词（{c:me} / {c:te}）+ 动词 + {k:pas} / rien"
+            "肯定命令式：动词-代词（me / te → {c:moi} / {c:toi}；后置 le / la 不省音）",
+            "否定命令式：{k:Ne} + 代词（{c:me} / {c:te}）+ 动词 + {k:pas}；命令式 + 不定式：动词 + 代词 + 不定式"
           ],
           "ex": [
             [
@@ -13048,6 +13131,26 @@
               "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !",
               "帮我搬这个纸箱，不过别撞到我！",
               "肯定后置用 moi；否定回动词前用 me"
+            ],
+            [
+              "Ce verre est vide : {v:remplis}-{c:le} encore une fois !",
+              "这杯子空了：再把它倒满一次！",
+              "肯定命令式后置的 le 在元音 encore 前不省音"
+            ],
+            [
+              "Ta grand-mère t'attend : {v:va} {c:l'}embrasser tout de suite !",
+              "你奶奶在等你：快去抱抱她！",
+              "命令式 + 不定式：l' 放在不定式 embrasser 前，不加连字符"
+            ],
+            [
+              "Le train part bientôt : {v:dépêche}-{c:toi} de boucler ta valise !",
+              "火车很快要开了：快把你的行李箱收拾好！",
+              "肯定命令式后置加连字符，te 变为重读形式 toi"
+            ],
+            [
+              "{v:Repose}-{c:toi} un peu, mais {k:ne} {c:te} couche {k:pas} trop tard !",
+              "稍微休息一下，但别睡得太晚！",
+              "肯定命令式用重读 toi；否定命令式回动词前并恢复弱式 te"
             ]
           ]
         },
@@ -13055,16 +13158,17 @@
           "id": "obj-cod-traps",
           "tier": "advanced",
           "group": "容易搞混的动词搭配",
-          "h": "中英错位高频直宾动词：aider、écouter、attendre…",
-          "text": "判断 COD 还是 COI 要按法语动词本身的搭配，不能按中文或英语直译。aider qqn（帮助，对比中文「给他帮忙」）、écouter qqn（听，对比英语 listen to）、attendre qqn（等，wait for）、chercher qqn（找，look for）、regarder qqn（看，look at）、remercier qqn（感谢）、appeler qqn（打电话给）、féliciter qqn（祝贺）、suivre qqn（跟随）、rencontrer qqn（遇见）都直接接人，用 {c:le} / {c:la} / {c:l'} / {c:les}。",
+          "h": "及物性错位与同动词不同义项的搭配",
+          "text": "判断 COD 还是 COI 要按法语动词本身的搭配，不能按中文或英语直译。aider qqn（帮助，对比中文「给他帮忙」）、écouter qqn（听，对比英语 listen to）、attendre qqn（等，wait for）、chercher qqn（找，look for）、regarder qqn（看，look at）、remercier qqn（感谢）、appeler qqn（打电话给）、féliciter qqn（祝贺）、suivre qqn（跟随）、rencontrer qqn（遇见）都直接接人，用 {c:le} / {c:la} / {c:l'} / {c:les}。带不定式补语的 aider qqn à、inviter qqn à、empêcher qqn de、obliger qqn à 中，「人」也是直接宾语（Je {c:les} empêche de partir）。此外，同一个动词义项不同会改变及物结构，如 croire qqn（相信某人的话）用直宾 le / la，而 croire à qqch（相信某事物存在）用 y；assister qqn（协助）用直宾，assister à qqch（出席）用 y。",
           "formula": [
-            "aider / écouter / attendre / chercher / regarder / remercier / appeler / féliciter / suivre + qqn → {c:le} / {c:la} / {c:l'} / {c:les}"
+            "aider / écouter / attendre / chercher / regarder / remercier / appeler / empêcher qqn de + inf → {c:le} / {c:la} / {c:l'} / {c:les}",
+            "义项切换：croire qqn → {c:le} / {c:la}；croire {p:à} qqch → {c:y}"
           ],
           "ex": [
             [
               "Ma voisine est âgée, je {c:l'}aide souvent à faire ses courses.",
               "我的邻居年纪大了，我常帮她买东西。",
-              "aider qqn 直接接人 → l'，不用 lui"
+              "aider qqn à + 不定式直接接人 → l'，不用 lui"
             ],
             [
               "Mes collègues arrivent : je {c:les} attends devant la gare.",
@@ -13075,6 +13179,21 @@
               "Ta mère t'attend : tu devrais {c:l'}appeler tout de suite.",
               "你妈妈在等你：你应该马上给她打电话。",
               "appeler qqn 用 l'（对比 téléphoner à qqn 用 lui）"
+            ],
+            [
+              "Le bruit empêche les voisins de dormir et {c:les} empêche de travailler.",
+              "噪音让邻居睡不着，也妨碍他们工作。",
+              "empêcher qqn de + 不定式直接接人 → les"
+            ],
+            [
+              "Paul est honnête : tout le monde {c:le} croit, mais personne n'{c:y} croit pour cette rumeur.",
+              "保罗很诚实：大家都相信他，但没人相信这个谣言。",
+              "croire qqn 用直宾 le，croire à qqch 用 y"
+            ],
+            [
+              "Nos nouveaux voisins viennent d'emménager : nous allons {c:les} inviter à dîner samedi.",
+              "我们的新邻居刚搬进来：我们打算周六请他们来吃晚饭。",
+              "inviter qqn à + 不定式直接接人 → les"
             ]
           ]
         },
@@ -13083,10 +13202,10 @@
           "tier": "advanced",
           "group": "容易搞混的动词搭配",
           "h": "常用间宾动词与主宾颠倒的 manquer à",
-          "text": "除了 parler à、téléphoner à、répondre à、écrire à、donner / offrir / prêter / montrer / envoyer qqch à qqn 外，还要特别记住一批常误当直宾的间宾动词：ressembler à（像）、plaire à（使喜欢）、aller à（适合某人）、sourire à（对某人微笑）、obéir à（服从）、mentir à（对某人撒谎）、nuire à（损害）、succéder à（接替）。其中 {v:manquer} {p:à} qqn 的主语和宾语和中文相反：被想念的人或物作主语，想念的人作间接宾语（Tu {c:me} manques = 我想你）。",
+          "text": "除了 parler à、téléphoner à、répondre à、écrire à、donner / offrir / prêter / montrer / envoyer qqch à qqn，以及带不定式的 dire / demander / conseiller / permettre / interdire à qqn de + 不定式（人作间接宾语，用 {c:lui} / {c:leur}）外，还要记住一批常误当直宾的间宾动词：ressembler à（像）、plaire à（使喜欢）、aller à（适合某人）、sourire à（对某人微笑）、obéir à（服从）、mentir à（对某人撒谎）、nuire à（损害）、succéder à（接替）。其中 {v:manquer} {p:à} qqn 的主语和宾语和中文相反：被想念的人或物作主语，想念的人作间接宾语（Tu {c:me} manques = 我想你）。",
           "formula": [
-            "ressembler / plaire / aller / sourire / obéir / nuire / succéder {p:à} qqn → {c:lui} / {c:leur}",
-            "被想念的人 / 物 + {v:manquer} {p:à} 想念的人 → Tu {c:me} manques（我想你）"
+            "dire / demander / conseiller / permettre {p:à} qqn de + inf → {c:lui} / {c:leur}",
+            "ressembler / plaire / aller / sourire / obéir / nuire {p:à} qqn → {c:lui} / {c:leur}；被想念者 + {v:manquer} {p:à} 想念者"
           ],
           "ex": [
             [
@@ -13103,6 +13222,31 @@
               "Depuis qu'il vit à l'étranger, sa famille {c:lui} manque beaucoup.",
               "自从他在国外生活以来，他非常想念家人。",
               "被想念的 sa famille 作主语，想念的人作间宾 lui"
+            ],
+            [
+              "Les stagiaires hésitent : la cheffe {c:leur} conseille de suivre le modèle.",
+              "实习生们很犹豫：主管建议他们照着模板做。",
+              "conseiller à qqn de + 不定式的人是间宾 → leur"
+            ],
+            [
+              "Le médecin {c:lui} interdit de conduire, mais il {c:lui} permet de marcher chaque matin.",
+              "医生禁止他开车，但允许他每天早上散步。",
+              "interdire / permettre à qqn de + 不定式的人作间宾 → lui"
+            ],
+            [
+              "Mes voisins partent tôt : je {c:leur} ai demandé de laisser les clés et je {c:leur} ai dit de me rappeler.",
+              "邻居们一早出发：我请他们留下钥匙，并叫他们给我回电。",
+              "demander / dire à qqn de + 不定式的人作间宾 → leur"
+            ],
+            [
+              "Ce chien fidèle {c:lui} obéit au premier appel, mais ces rumeurs {c:leur} nuisent gravement.",
+              "这只忠实的狗一叫就服从他，而这些谣言严重损害了他们。",
+              "obéir à / nuire à 均为间接及物动词，接人用 lui / leur"
+            ],
+            [
+              "Claire {c:lui} ressemble beaucoup et elle {c:leur} sourit chaque matin.",
+              "克莱尔很像她，每天早上还向他们微笑。",
+              "ressembler à / sourire à 接人用 lui / leur"
             ]
           ]
         },
@@ -13110,10 +13254,10 @@
           "id": "obj-penser-a-tonic",
           "tier": "advanced",
           "group": "容易搞混的动词搭配",
-          "h": "penser à 类动词接人用 à + 重读代词（不用 lui / leur）",
-          "text": "并非带 à + 人就都能变成动词前的 lui / leur。以下这组动词后面接人时，要保留介词 à 并放在动词后接重读代词：penser à、songer à、tenir à、s'intéresser à、faire attention à、s'habituer à、se fier à、s'adresser à、avoir affaire à（Je pense à {c:elle}，不说 *Je lui pense）。如果对象是事物，这组动词改用代词 y（J'y pense、Je m'y habitue）。",
+          "h": "penser à 与代词式动词接人用 à + 重读代词",
+          "text": "并非带 à + 人就都能变成动词前的 lui / leur。以下动词接人时，须保留介词 à 并放在动词后接重读代词：penser à、songer à、tenir à、faire attention à、avoir affaire à，以及代词式动词 s'intéresser à、s'habituer à、se fier à、s'adresser à（Je pense à {c:elle}，不说 *Je lui pense）。如果对象是事物，这组动词改用代词 y（J'y pense、Je m'y habitue）。",
           "formula": [
-            "penser / songer / tenir / s'intéresser / faire attention / s'habituer / se fier / s'adresser / avoir affaire {p:à} + 人 → 动词 + {p:à} + 重读代词"
+            "penser / songer / tenir / faire attention / s'intéresser / s'habituer / se fier / s'adresser {p:à} + 人 → 动词 + {p:à} + 重读代词"
           ],
           "ex": [
             [
@@ -13129,7 +13273,7 @@
             [
               "Je ne me fie pas {p:à} {c:eux}, mais je m'adresse {p:à} {c:vous}.",
               "我不信任他们，但我来找您。",
-              "se fier à、s'adresser à 接人都用 à + 重读代词"
+              "代词式动词 se fier à、s'adresser à 接人都用 à + 重读代词"
             ]
           ]
         },
@@ -13137,27 +13281,27 @@
           "id": "obj-generic-ca",
           "tier": "advanced",
           "group": "特殊指代与配合",
-          "h": "答句泛指一类事物时用 ça / cela",
-          "text": "别人问你喜不喜欢某一类事物（le fromage、la cuisine épicée、les films d'horreur）时，简短回答在 aimer、adorer、détester 等好恶动词后面通常用中性指示代词 {c:ça}（书面可用 cela）：— Tu aimes le fromage ? — Oui, j'aime {c:ça}（若单说 Oui, je l'aime 容易听成喜欢某个人，泛指一类事物时不够地道）。注意：把泛指名词放到句首作左移位话题时，用 le / la / les 复指是完全自然的（Le jazz, je {c:l'}adore）。",
+          "h": "泛指答句用 ça / cela 与左移位话题复指",
+          "text": "别人问你喜不喜欢某一类事物（le fromage、la cuisine épicée、les films d'horreur）时，简短回答在 aimer、adorer、détester 等好恶动词后面更自然、更推荐用中性指示代词 {c:ça}（书面可用 cela）：— Tu aimes le fromage ? — Oui, j'aime {c:ça}。单用 le / la / les（如 Oui, je l'aime）在语法上同样成立，只是脱离上下文时容易听成指代某个人或具体某一份。若把泛指名词提前到句首作左移位话题（或搭配强调结构），后半句用 le / la / les 复指非常自然（Le jazz, je {c:l'}adore；Ce roman, je {c:l'}ai déjà fini）。",
           "formula": [
-            "泛指答句：aimer / adorer / détester + {c:ça} / {c:cela}",
-            "左移位话题复指：Le jazz, je {c:l'}adore.（自然合法）"
+            "泛指答句推荐：aimer / adorer / détester + {c:ça} / {c:cela}（单用 le / la / les 也成立，易偏指具体对象）",
+            "左移位话题复指：Le jazz, je {c:l'}adore. / Ce roman, je {c:l'}ai fini."
           ],
           "ex": [
             [
               "— Tu aimes le fromage ? — Oui, j'aime {c:ça}.",
               "——你喜欢奶酪吗？——是的，我喜欢。",
-              "答句泛指一类食物 → j'aime ça"
+              "答句泛指一类食物，用 j'aime ça 更自然"
             ],
             [
               "— Tes enfants mangent des épinards ? — Non, ils détestent {c:ça}.",
               "——你孩子们吃菠菜吗？——不吃，他们讨厌这个。",
-              "泛指一类事物 → détestent ça"
+              "泛指一类事物推荐用 détestent ça"
             ],
             [
               "Le jazz, je {c:l'}adore, mais la musique techno, je n'aime pas {c:ça}.",
               "爵士乐我超爱，但电子乐我不喜欢。",
-              "左移位话题可用 l' 复指；动词后泛指用 ça"
+              "左移位话题自然用 l' 复指；动词后泛指用 ça"
             ]
           ]
         },
@@ -13166,10 +13310,10 @@
           "tier": "advanced",
           "group": "特殊指代与配合",
           "h": "复合时态：前置直宾配合，前置间宾不配合",
-          "text": "在以 avoir 作助动词的复合时态里，提前到助动词前的直接宾语代词（le / la / les / me / te / nous / vous）会引发过去分词的性数配合（Ces photos, je {c:les} ai pris{a:es}）；但提前的间接宾语代词（lui / leur，以及作间宾的 me / te / nous / vous）不引起配合（Je {c:leur} ai parl{v:é}）。完整配合细则见「复合过去时」和「过去分词的配合」。",
+          "text": "在以 avoir 作助动词的复合时态里，提前到助动词前的直接宾语代词（le / la / les，以及作直宾的 me / te / nous / vous）会引发过去分词的性数配合（Ces photos, je {c:les} ai pris{a:es}）；提前的间接宾语代词（lui / leur，以及作间宾的 me / te / nous / vous）不引起配合（Je {c:leur} ai parl{v:é}）。一、二人称 me / te / nous / vous 直宾与间宾同形，判断配合先看动词是否直接接人：attendre qqn 作直宾须配合（Il {c:nous} a attend{a:ues}），parler à qqn 作间宾不配合（Il {c:nous} a parl{v:é}）。完整细则见「复合过去时」和「过去分词的配合」。",
           "formula": [
-            "前置 COD + avoir + 过去分词 → 配合（je {c:les} ai pris{a:es}）",
-            "前置 COI + avoir + 过去分词 → 不配合（je {c:leur} ai parlé）"
+            "前置 COD（含作直宾的 me / te / nous / vous）+ avoir + 过去分词 → 配合",
+            "前置 COI（lui / leur 及作间宾的 me / te / nous / vous）+ avoir + 过去分词 → 不配合"
           ],
           "ex": [
             [
@@ -13181,40 +13325,23 @@
               "Mes amies m'ont écrit et je {c:leur} ai répond{v:u} aussitôt.",
               "我的女性朋友们给我写了信，我立刻回复了她们。",
               "leur 是间接宾语 → répondu 不配合"
-            ]
-          ]
-        },
-        {
-          "id": "obj-faire-laisser-place",
-          "tier": "detail",
-          "group": "细节",
-          "h": "使役 faire、laisser 与感官动词 + 不定式的代词位置",
-          "text": "和一般半助动词不同，使役结构 {v:faire} + 不定式把不定式紧密绑成一个整体，宾语代词要放到 faire 前面（Ma voiture ? Je {c:la} fais réparer）。在 laisser 以及感官动词（voir、entendre、regarder、écouter）+ 不定式里，代表不定式逻辑主语的代词也放在主句动词前（Je {c:les} entends chanter = 我听见他们在唱歌）。",
-          "formula": [
-            "使役：{c:代词} + {v:faire} + 不定式（Je {c:la} fais réparer）",
-            "感官 / laisser：{c:逻辑主语代词} + voir / entendre / laisser + 不定式"
-          ],
-          "ex": [
-            [
-              "Ma voiture est en panne : je {c:la} fais réparer demain.",
-              "我的车坏了：我明天让人去修。",
-              "faire + 不定式：la 放在 faire 前"
             ],
             [
-              "Les enfants jouent dans le jardin, je {c:les} entends rire.",
-              "孩子们在花园里玩，我听见他们在笑。",
-              "les 是 rire 的逻辑主语，放感官动词 entends 前"
+              "Sophie et Léa étaient en retard : le chauffeur {c:nous} a attend{a:ues}, puis le guide {c:nous} a parl{v:é}.",
+              "索菲和莱娅迟到了：司机等了我们，随后导游跟我们说了话。",
+              "同为 nous，attendre 作直宾配合 attendues，parler 作间宾不配合 parlé"
             ]
           ]
         },
         {
           "id": "obj-neutral-le-preview",
-          "tier": "detail",
-          "group": "细节",
-          "h": "中性不变 le 代替整句话或表语",
-          "text": "直接宾语代词 {c:le} 还可以作中性代词，不随性数变化，用来代替前面一整句话、从句（savoir / croire / dire que…）或 être 后面的形容词 / 表语。完整的中性代词 le / en / y 对比见「代词 y 和 en」。",
+          "tier": "advanced",
+          "group": "特殊指代与配合",
+          "h": "中性不变 le 代替整句、表语与 le faire",
+          "text": "直接宾语代词 {c:le} 还可以作中性代词，不随性数变化，用来代替前面一整句话、从句（savoir / croire / dire que…）或 être 后面的形容词 / 身份表语（Je {c:le} sais、Oui, je {c:le} suis）。此外，动词短语 {c:le} {v:faire} 常用来整体替代前面提到的某个动作，避免重复原动词（Tu dois ranger ce dossier ? — Je vais {c:le} {v:faire}）。中性代词 le / en / y 的完整三分对比见「代词 y 和 en」，定指表语用 la / les 与中性 le 的省略见细节层。",
           "formula": [
-            "代替从句 / 整句 / 表语 → 不变的中性 {c:le}（Je {c:le} sais / Elle {c:l'}est）"
+            "代替从句 / 整句 / 形容词表语 → 不变的中性 {c:le}（Je {c:le} sais / Elle {c:l'}est）",
+            "替代整项动作 → {c:le} {v:faire}（Je vais {c:le} faire）"
           ],
           "ex": [
             [
@@ -13226,6 +13353,196 @@
               "— Tu es fatiguée, Claire ? — Oui, je {c:le} suis un peu.",
               "——克莱尔，你累吗？——是的，有一点。",
               "代替表语形容词 fatiguée，用不变的 le，不用 *la"
+            ],
+            [
+              "Tu dois envoyer ce rapport ? — Oui, je vais {c:le} {v:faire} avant midi.",
+              "你得把这份报告发出去吗？——是的，我中午前就去办。",
+              "le faire 整体替代前文动作 envoyer ce rapport"
+            ]
+          ]
+        },
+        {
+          "id": "obj-special-constructions",
+          "tier": "advanced",
+          "group": "特殊指代与配合",
+          "h": "答句不省宾语、voici / voilà、与格与重读代词",
+          "text": "法语答句里，及物动词的特指宾语一般不能像中文那样省去（— Tu connais ce film ? — Oui, je {c:le} connais）。与 {k:voici} / {k:voilà} 连用时，直接宾语代词放在前面（Me {k:voici} !、{c:Les} {k:voilà} !）。表达需要用无人称结构 il + 间宾代词 + faut（Il {c:me} faut dix minutes）。être + 形容词 + à + 人（utile、cher、indispensable à qqn）常前置间宾 lui / leur（Ce guide {c:lui} est utile）。表示身体部位归属或受损 / 受益对象时，部位名词前用定冠词，归属人由动词前的间宾与格代词体现（Je {c:lui} lave les mains、On {c:lui} a volé son sac）。当宾语受 {k:ne} … {k:que} 限定、需要对比强调或与另一宾语并列时，不能前置弱式代词，须改用重读代词（Je {k:ne} connais {k:que} {c:lui}、J'ai invité Paul et {c:elle}）。",
+          "formula": [
+            "{c:me / te / le / la / les} + {k:voici} / {k:voilà}；il + {c:me / lui / leur} + faut",
+            "身体部位 / 受损受益：{c:lui} / {c:leur} + 动词 + 定冠词名词；{k:ne} … {k:que} / 并列宾语 → 重读代词"
+          ],
+          "ex": [
+            [
+              "Tu cherches tes clés ? {c:Les} {k:voilà} sur le bureau !",
+              "你在找钥匙吗？它们就在书桌上！",
+              "voici / voilà 前置直接宾语代词 les"
+            ],
+            [
+              "Il {c:me} faut encore dix minutes pour arriver à la gare.",
+              "我还需要十分钟才能到火车站。",
+              "无人称 il me faut 表示「我需要」"
+            ],
+            [
+              "Ma voisine prépare son examen : ce dictionnaire {c:lui} est très utile.",
+              "我邻居在准备考试：这本词典对她很有用。",
+              "être utile à qqn → 前置间接宾语 lui"
+            ],
+            [
+              "Sa mère {c:lui} lave les mains, et hier on {c:lui} a volé son sac.",
+              "妈妈给他洗手，而且昨天有人偷了他的包。",
+              "身体部位归属与受损者均用与格代词 lui"
+            ],
+            [
+              "Dans toute cette salle, je {k:ne} connaissais {k:que} {c:lui}.",
+              "在整个大厅里，我只认识他。",
+              "受 ne … que 限定的宾语用重读代词 lui"
+            ],
+            [
+              "— Tu connais ce roman ? — Oui, je {c:le} connais très bien.",
+              "——你熟悉这部小说吗？——熟悉，我很了解。",
+              "法语答句保留特指宾语代词 le"
+            ],
+            [
+              "J'ai invité Paul et {c:elle}, mais c'est {c:lui} que le jury a choisi.",
+              "我邀请了保罗和她，但评委会选中的是他。",
+              "并列宾语（Paul et elle）与对比强调（c'est lui que）均须用重读代词"
+            ]
+          ]
+        },
+        {
+          "id": "obj-place-multi-verb",
+          "tier": "advanced",
+          "group": "进阶结构与语序",
+          "h": "多重不定式、分属两动词与并列动词的代词",
+          "text": "句中连续出现两个不定式时（如 pouvoir régler、vouloir voir），宾语代词放在真正支配它的那个不定式前（J'espère pouvoir {c:le} régler）。上层动词的间宾与下层不定式的直宾分属两个动词时，各自紧贴所支配的动词，不合并到一起（Je {c:lui} demande de {c:le} lire）。并列不定式各带宾语时，推荐在每个不定式前重复代词以保清晰（Je vais {c:le} lire et {c:le} résumer；两动词紧密并列且格位完全相同时，偶见省去第二个代词也可理解）。并列复合时态动词若所带宾语格位不同（如直宾 saluer 与间宾 parler à），必须分别补出各自代词（Je {c:l'}ai saluée et {c:lui} ai parlé）。",
+          "formula": [
+            "双不定式：主语 + 动词 + 不定式1 + 代词 + 不定式2；分属两动词：主语 + 间宾 + 动词1 + de + 直宾 + 不定式2",
+            "并列不定式推荐重复代词；并列动词格位不同必须各自补出代词"
+          ],
+          "ex": [
+            [
+              "Ce problème est urgent : j'espère pouvoir {c:le} régler avant ce soir.",
+              "这个问题很紧迫：我希望能今晚前解决它。",
+              "le 由 régler 支配，放在第二个不定式 régler 前"
+            ],
+            [
+              "Paul n'a pas lu ce contrat : je {c:lui} demande de {c:le} lire ce soir.",
+              "保罗没读这份合同：我请他今晚读一读。",
+              "上层间宾 lui 归 demande，下层直宾 le 归 lire"
+            ],
+            [
+              "Cet article est long : je vais {c:le} lire et {c:le} résumer cet après-midi.",
+              "这篇文章很长：我今天下午打算读一遍并做个摘要。",
+              "并列不定式前推荐重复代词 le"
+            ],
+            [
+              "J'ai croisé Nadia : je {c:l'}ai saluée et {c:lui} ai parlé dix minutes.",
+              "我碰到了娜迪亚：我跟她打了招呼，还聊了十分钟。",
+              "saluer（COD l'）与 parler à（COI lui）格位不同，必须各自写出代词"
+            ]
+          ]
+        },
+        {
+          "id": "obj-faire-laisser-place",
+          "tier": "advanced",
+          "group": "进阶结构与语序",
+          "h": "使役 faire、laisser 与感官动词的代词位置",
+          "text": "和一般半助动词不同，使役结构 {v:faire} + 不定式把两个动词紧密绑成一个整体，宾语代词必须提到 faire 前面（Ma voiture ? Je {c:la} fais réparer；半助动词后即 faire 不定式前：Je vais {c:le} faire réparer）。使役句中，不定式不带直宾时施事作直宾（Il {c:les} a fait rentrer），不定式另带直宾时施事作间宾（见「使役结构」）。在 laisser 以及感官动词（voir、entendre、regarder、écouter）+ 不定式里，代表不定式逻辑主语的代词放在主句动词前（Je {c:les} entends chanter）；当施事以名词出现时，不定式的宾语代词现代更自然、推荐放在不定式前（J'ai vu l'horloger {c:la} réparer），书面语也可将它提前并在名词施事前加 à（Je {c:la} laisse réparer à l'horloger），两种位置均合法，配合细节见「过去分词的配合」与「使役结构」。",
+          "formula": [
+            "使役：{c:代词} + {v:faire} + 不定式（Je {c:la} fais réparer / Je vais {c:le} faire réparer）",
+            "感官 / laisser：{c:逻辑主语代词} + voir / entendre / laisser + 不定式；名词施事 + {c:不定式宾语} + 不定式"
+          ],
+          "ex": [
+            [
+              "Ma voiture est en panne : je {c:la} fais réparer demain.",
+              "我的车坏了：我明天让人去修。",
+              "faire + 不定式：la 放在 faire 前"
+            ],
+            [
+              "Les enfants jouent dans le jardin, je {c:les} entends rire.",
+              "孩子们在花园里玩，我听见他们在笑。",
+              "les 是 rire 的逻辑主语，放感官动词 entends 前"
+            ],
+            [
+              "Les enfants avaient froid : leur père {c:les} a fait rentrer au salon.",
+              "孩子们冷了：爸爸叫他们进了客厅。",
+              "不及物不定式 rentrer 的施事 les enfants 作直宾放助动词前"
+            ],
+            [
+              "Ma montre était arrêtée : j'ai vu l'horloger {c:la} réparer en dix minutes.",
+              "我的表停了：我看见修表师傅十分钟就把它修好了。",
+              "感官动词 + 名词施事 + 不定式：不定式直宾 la 放不定式前更自然"
+            ],
+            [
+              "Les stagiaires doivent lire ce texte : le directeur {c:leur} fait lire la charte entière.",
+              "实习生们必须读这份文本：主任让他们通读整份章程。",
+              "不定式 lire 已另带直宾 la charte entière，施事作间接宾语 leur"
+            ],
+            [
+              "Cette lettre délicate, le directeur {c:la} laisse relire {p:à} son adjoint avant l'envoi.",
+              "这封措辞讲究的信，主任寄出前交由副手重读一遍。",
+              "书面语也允许把不定式宾语 la 提前到 laisser 前并在名词施事前加 à"
+            ]
+          ]
+        },
+        {
+          "id": "obj-literary-classical",
+          "tier": "detail",
+          "group": "细节与书面辨认",
+          "h": "古典代词前移、非人与格 lui 与伦理与格",
+          "text": "以下三类用法以阅读理解为主，读到能认即可。古典文学（十七、十八世纪及部分仿古书面语）中常见把不定式的宾语代词提前到情态或半助动词前（Je {c:le} veux voir、Il {c:me} vient dire），这与现代法语中仅保留在使役结构 faire + 不定式的提升不同，现代口书面语写 je veux le voir。在较讲究的法语里，与格代词 {c:lui} / {c:leur} 也可指代非人对象（尤其搭配 donner、trouver、préférer、résister、survivre 等动词，如 Cette façade, l'architecte {c:lui} a redonné son éclat），与默认用于 à + 事物的 y 形成边界。口语与叙事中还可见「伦理与格」（datif éthique），如 Regarde-{c:moi} ça !，其中的 moi / te 不充当实际宾语，只用来表达说话人的情感投入或唤起听者注意。",
+          "formula": [
+            "古典前移（读到能认）：Je {c:le} veux voir（现代：Je veux {c:le} voir）",
+            "非人与格：{c:lui} / {c:leur} 指事物；伦理与格：Regarde-{c:moi} ça !"
+          ],
+          "ex": [
+            [
+              "Dans une lettre du XVIIe siècle : « Je {c:le} veux voir avant son départ. »",
+              "十七世纪书信：「我想在他动身前见他一面。」",
+              "古典代词前移，现代法语写 je veux le voir，读到能认"
+            ],
+            [
+              "Cette façade ancienne mérite des soins : l'architecte {c:lui} a redonné son éclat.",
+              "这座老外立面值得修缮：建筑师让它重焕光彩。",
+              "非人先行词 cette façade 用与格 lui，读到能认"
+            ],
+            [
+              "Regarde-{c:moi} ce magnifique coucher de soleil !",
+              "你瞧瞧这壮丽的日落！",
+              "伦理与格 moi 仅表语气与参与感，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "obj-ellipsis-and-predicates",
+          "tier": "detail",
+          "group": "细节与书面辨认",
+          "h": "绝对用法、定指表语 la / les 与中性 le 省略",
+          "text": "这三类边界用法在真实交流和阅读中常出现，读到能认即可。不少动词既可带宾语也可作「绝对用法」不带宾语代词（如 Tu comprends ? — Oui, je comprends；Il lit beaucoup），不可与必须保留宾语的 connaître 等混为一谈。代替 être 后的表语时，形容词与泛指职业用不变的中性 le，但若表语是带定冠词或指示词的特指身份名词（la nouvelle directrice、les responsables），书面语可按性数配合用 {c:la} / {c:les}（— Êtes-vous la directrice ? — Oui, je {c:la} suis）。此外，在 penser、croire、savoir 构成的简短答句中，中性 le 在日常交流里有时省略（— Il viendra ? — Oui, je pense / Non, je ne crois pas），与保留 le 的说法同属合法表达。",
+          "formula": [
+            "绝对用法：Oui, je comprends.（不补代词）；中性 le 省略：Oui, je pense. / Non, je ne crois pas.",
+            "定指身份表语（读到能认）：Êtes-vous la directrice ? — Oui, je {c:la} suis."
+          ],
+          "ex": [
+            [
+              "— Tu comprends ce que je veux dire ? — Oui, je comprends parfaitement.",
+              "——你明白我的意思吗？——明白，我完全理解。",
+              "comprendre 作绝对用法，可不带宾语代词，读到能认"
+            ],
+            [
+              "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je {c:la} suis.",
+              "——您是这所高中的新校长吗？——是的，我就是。",
+              "定指身份表语 la directrice 可用 la 替代，读到能认"
+            ],
+            [
+              "— Tu crois que le train aura du retard ? — Oui, je crois, vu la neige.",
+              "——你觉得火车会晚点吗？——是的，我觉得会，毕竟下雪了。",
+              "简短答句中中性 le 可省略，与 je le crois 并存，读到能认"
+            ],
+            [
+              "— Êtes-vous les responsables de ce colloque ? — Oui, nous {c:les} sommes.",
+              "——你们是这场研讨会的负责人吗？——是的，我们就是。",
+              "复数定指身份表语 les responsables 书面可用 les 替代，读到能认"
             ]
           ]
         }
@@ -13410,12 +13727,6 @@
           "right": "Je pense souvent {p:à} {c:lui}.",
           "why": "以为带 à + 人都用 lui。penser à 后面的人要留在动词后，用 à + 重读代词。",
           "tag": "obj-penser-a-tonic"
-        },
-        {
-          "wrong": "— Tu aimes la cuisine épicée ? — Oui, je l'aime.",
-          "right": "— Tu aimes la cuisine épicée ? — Oui, j'aime {c:ça}.",
-          "why": "直接把 la cuisine épicée 替换成 l'。答句里泛指一类事物时，aimer 后通常用 ça（单说 je l'aime 听起来像爱某个人）。",
-          "tag": "obj-generic-ca"
         }
       ],
       "pairs": [
@@ -13442,7 +13753,23 @@
           "b": "Je connais leurs parents.",
           "d": "动词前的 leur 是间宾代词，不加 s；名词前的 leurs 是主有形容词，修饰复数名词加 s",
           "tag": "obj-coi-basic"
+        },
+        {
+          "a": "— Tu aimes la cuisine épicée ? — Oui, j'aime ça.",
+          "b": "La cuisine épicée, je l'aime beaucoup.",
+          "d": "答句泛指一类事物时用 ça 更自然（单说 je l'aime 也合语法但易偏指某一份或某人）；左移位话题用 l' 复指很自然",
+          "tag": "obj-generic-ca"
         }
+      ],
+      "related": [
+        "y-en",
+        "imperatif",
+        "double-pronoms",
+        "accord-pp",
+        "verbes-prep",
+        "poss-dem",
+        "causatif",
+        "contraction"
       ],
       "drillPatches": [
         { "match": "Tu connais Marie ? — Oui, je la connais bien.", "g": "obj-cod-basic" },
@@ -13473,7 +13800,7 @@
         { "match": "Ton ami attend ta réponse : écris-lui dès ce soir !", "g": "obj-place-imp" },
         { "match": "Ces chaussures sont neuves, mais je ne les porte pas.", "g": "obj-place-simple-compound" },
         { "match": "Ce film passe au cinéma ce soir : nous allons le voir ensemble.", "g": "obj-place-inf" },
-        { "match": "Ce dossier est urgent, nous le devons finir avant midi.", "g": "obj-place-inf" },
+        { "match": "Ce dossier est urgent, nous le devons finir avant midi.", "g": "obj-place-inf", "h": "按现代标准法语判断划线部分语序", "y": "现代法语中，有不定式 finir 时宾语代词须放在不定式前，不放在半助动词 devons 前 → devons le finir" },
         { "match": "C'est une surprise pour Mehdi : ne lui dis rien avant samedi !", "g": "obj-place-imp" },
         { "match": "Je vais téléphoner à ma tante ce soir.", "g": "obj-place-inf" },
         { "match": "Prête ton dictionnaire à Chloé.", "g": "obj-place-imp" },
@@ -13499,13 +13826,13 @@
         { "match": "Mes anciens camarades de lycée vivent à l'étranger : je leur pense de temps en temps.", "g": "obj-penser-a-tonic" },
         { "match": "Ma tante adorait la peinture impressionniste : au musée, j'ai tout de suite pensé à elle.", "g": "obj-penser-a-tonic" },
         { "match": "Je pense souvent à mon frère.", "g": "obj-penser-a-tonic" },
-        { "match": "— Tu aimes le fromage ? — Oui, j'aime ça.", "g": "obj-generic-ca", "y": "泛指一类食物（le fromage）时，简短答句通常在动词后用 ça（单说 je l'aime 虽合语法但不地道，易听成指某个人或具体一块） → j'aime ça", "e": { "je l'aime": "le / l' 通常指代具体某一个事物或某个人；泛指一类食物（le fromage）时单说 je l'aime 虽合语法但不地道，通常说 j'aime ça" } },
-        { "match": "— Tes enfants mangent des épinards ? — Non, ils détestent ça.", "g": "obj-generic-ca", "y": "泛指一类食物（les épinards）时，简短答句通常在动词后用 ça（单用 les détestent 虽合语法但偏指具体某份，不够地道） → détestent ça", "e": { "les détestent": "les 通常指具体提到的某几份食物；泛指「菠菜」这一类食物时单用 les détestent 虽合语法但不够地道，通常说 détestent ça" } },
-        { "match": "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.", "g": "obj-generic-ca", "y": "泛指古典音乐这一类事物时，简短答句通常在动词后用 ça（单用 l'adorons 虽合语法但偏指具体某一首乐曲，不够地道） → adorons ça", "e": { "l'adorons": "l' 通常指代某一首具体乐曲；泛指古典音乐这一类事物时单用 l'adorons 虽合语法但不够地道，通常说 adorons ça" } },
-        { "match": "— Tu veux du café ? — Non, merci, je n'aime pas ça.", "g": "obj-generic-ca", "y": "泛指一类饮品（le café）时，简短答句通常在动词后用 ça（单用 le / la / les 虽合语法但不地道） → n'aime pas ça" },
-        { "match": "— Tu aimes la cuisine épicée ? — Oui, je l'aime.", "g": "obj-generic-ca", "tier": "detail", "y": "la cuisine épicée 泛指辛辣菜肴这一类食物，简短答句里单说 je l'aime 虽合语法但不地道（容易听成喜欢某个人），更自然的说法是 j'aime ça / cela" },
-        { "match": "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.", "g": "obj-generic-ca", "y": "泛指恐怖片这一类电影时，简短答句通常在动词后用 ça（je n'aime pas ça，比单用 les 更自然地道），原句正确" },
-        { "match": "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.", "g": "obj-generic-ca", "y": "la randonnée 泛指徒步这项活动，简短答句单说 je l'aime 虽合语法但不地道，通常在动词后用 ça → Oui, j'aime ça." },
+        { "match": "— Tu aimes le fromage ? — Oui, j'aime ça.", "drop": true },
+        { "match": "— Tes enfants mangent des épinards ? — Non, ils détestent ça.", "drop": true },
+        { "match": "— Vous écoutez souvent de la musique classique ? — Oui, nous adorons ça.", "drop": true },
+        { "match": "— Tu veux du café ? — Non, merci, je n'aime pas ça.", "g": "obj-generic-ca", "h": "aimer（现在时否定 ne … pas）+ 中性指示代词（口语 / 书面形式均可）", "y": "泛指咖啡这一类饮品时，简短答句在动词后用中性指示代词 ça / cela 更自然（单用 le 也成立，常偏指具体某一杯） → n'aime pas ça" },
+        { "match": "— Tu aimes la cuisine épicée ? — Oui, je l'aime.", "drop": true },
+        { "match": "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça.", "g": "obj-generic-ca", "y": "泛指恐怖片这一类电影时，简短答句在动词后用 ça 更自然，原句正确" },
+        { "match": "— Vous aimez la randonnée ? — Oui, j'aime la randonnée.", "g": "obj-generic-ca", "h": "用中性指示代词替换答句里的 la randonnée（口语 / 书面形式均可），只写答句：Oui, …", "y": "la randonnée 泛指徒步这项活动，简短答句在动词后用中性指示代词 ça / cela 更自然 → Oui, j'aime ça." },
         { "match": "Amélie a acheté un manteau vert : cette couleur lui va très bien.", "g": "obj-coi-special-verbs" },
         { "match": "Tu as déjà vu la fille de Karim ? Elle lui ressemble énormément !", "g": "obj-coi-special-verbs" },
         { "match": "Nous avons emmené nos amis dans ce petit bistro : le repas leur a beaucoup plu.", "g": "obj-coi-special-verbs" },
@@ -13524,21 +13851,94 @@
         { "match": "Elle ne les a jamais écoutés.", "g": "obj-cod-traps" },
         { "match": "Je pense souvent à elle.", "g": "obj-penser-a-tonic" },
         { "match": "Cette veste lui va très bien.", "g": "obj-coi-special-verbs" },
-        { "match": "Mes parents me manquent beaucoup.", "g": "obj-coi-special-verbs" }
+        { "match": "Mes parents me manquent beaucoup.", "g": "obj-coi-special-verbs" },
+        { "match": "Ce mensonge me révolte : je le hais profondément.", "g": "obj-cod-basic" },
+        { "match": "J'ai déposé ma candidature hier et le jury l'a acceptée ce matin.", "g": "obj-cod-basic" },
+        { "match": "Tu connais le gâteau de cette pâtisserie ? — Oui, je le trouve délicieux.", "g": "obj-cod-basic" },
+        { "match": "Cet atelier de photographie a lieu samedi : nous y participons dès le matin.", "g": "obj-coi-basic" },
+        { "match": "Cette pièce de théâtre t'a plu ? La recommandes-tu à tes collègues ?", "g": "obj-place-simple-compound" },
+        { "match": "Ton voisin t'a écrit lundi : lui as-tu déjà répondu ?", "g": "obj-place-simple-compound" },
+        { "match": "Ne l'avez-vous pas encore lu ?", "g": "obj-place-simple-compound" },
+        { "match": "Le bébé vient de s'endormir : essaie de ne pas le réveiller.", "g": "obj-place-inf" },
+        { "match": "Ce dossier était dense : merci de l'avoir relu avant la séance.", "g": "obj-place-inf" },
+        { "match": "Ton collègue est encore au téléphone : pars sans le déranger.", "g": "obj-place-inf" },
+        { "match": "Ce règlement est technique, mais j'arrive au comprendre peu à peu.", "g": "obj-place-inf" },
+        { "match": "Ce verre d'eau est presque vide : remplis-le encore une fois !", "g": "obj-place-imp" },
+        { "match": "Ta grand-mère t'attend au salon : va l'embrasser tout de suite !", "g": "obj-place-imp" },
+        { "match": "Cette valise est trop lourde : aide-moi à la porter, s'il te plaît !", "g": "obj-place-imp" },
+        { "match": "Viens nous aider dans la cuisine !", "g": "obj-place-imp" },
+        { "match": "Le vacarme dans la rue empêche les voisins de dormir : il les empêche aussi de travailler.", "g": "obj-cod-traps" },
+        { "match": "Paul est quelqu'un de très honnête : tout le monde le croit sur parole.", "g": "obj-cod-traps" },
+        { "match": "Les contes parlent souvent de la magie, mais les scientifiques n'y croient pas.", "g": "obj-cod-traps" },
+        { "match": "Les stagiaires hésitent encore sur le plan : la cheffe leur conseille de suivre le modèle.", "g": "obj-coi-special-verbs" },
+        { "match": "La nouvelle bibliothécaire est très disponible : les lecteurs s'adressent volontiers à elle.", "g": "obj-penser-a-tonic" },
+        { "match": "— Tu aimes le fromage de chèvre ? — Oui, j'aime ça depuis l'enfance.", "g": "obj-generic-ca" },
+        { "match": "La musique baroque, ma grand-mère l'adore depuis toujours.", "g": "obj-generic-ca" },
+        { "match": "Le thé vert, je l'apprécie le matin, mais le café fort, je n'aime pas ça.", "g": "obj-generic-ca" },
+        { "match": "Ces lettres officielles étaient urgentes : la secrétaire les a postées avant midi.", "g": "obj-cod-agree-bridge" },
+        { "match": "Mes cousines m'ont écrit hier soir et je leur ai répondu dès ce matin.", "g": "obj-cod-agree-bridge" },
+        { "match": "Moi, Sophie, et ma sœur Léa étions en retard : le chauffeur nous a attendues devant la gare.", "g": "obj-cod-agree-bridge" },
+        { "match": "Moi, Sophie, et ma sœur Léa avions une question : le guide nous a parlées calmement.", "g": "obj-cod-agree-bridge" },
+        { "match": "Ta montre retarde encore : quand vas-tu la faire réparer ?", "g": "obj-faire-laisser-place" },
+        { "match": "Les enfants avaient froid dans la cour : leur père les a fait rentrer au salon.", "g": "obj-faire-laisser-place" },
+        { "match": "Mon vélo a un pneu crevé : je vais faire le réparer au magasin demain.", "g": "obj-faire-laisser-place" },
+        { "match": "Ma montre était arrêtée : j'ai vu l'horloger la réparer en dix minutes.", "g": "obj-faire-laisser-place" },
+        { "match": "Je les entends chanter dans le salon.", "g": "obj-faire-laisser-place" },
+        { "match": "— Sophie, es-tu satisfaite de ton stage ? — Oui, je le suis vraiment !", "g": "obj-neutral-le-preview" },
+        { "match": "Tu dois envoyer ce dossier aujourd'hui ? — Oui, je vais le faire avant dix-huit heures.", "g": "obj-neutral-le-preview" },
+        { "match": "Elle est partie, je le sais déjà.", "g": "obj-neutral-le-preview" },
+        { "match": "Ce litige est urgent : j'espère pouvoir le régler avant vendredi.", "g": "obj-place-multi-verb" },
+        { "match": "Paul n'a pas encore vu ce contrat : je lui demande de le lire ce soir.", "g": "obj-place-multi-verb" },
+        { "match": "Cet article est passionnant : je vais le lire et le résumer cet après-midi.", "g": "obj-place-multi-verb" },
+        { "match": "J'ai croisé Nadia devant le café : je l'ai saluée et parlé dix minutes.", "g": "obj-place-multi-verb" },
+        { "match": "Tu cherches tes lunettes depuis cinq minutes ? Les voilà sur la table !", "g": "obj-special-constructions" },
+        { "match": "Je dois attraper le train de midi : il me faut encore dix minutes pour arriver à la gare.", "g": "obj-special-constructions" },
+        { "match": "Ma voisine prépare un concours exigeant : ce dictionnaire lui est très utile.", "g": "obj-special-constructions" },
+        { "match": "Le petit garçon a les mains pleines de peinture : sa mère lui lave les mains.", "g": "obj-special-constructions" },
+        { "match": "Paul était seul près de la porte : dans toute la salle, je ne connaissais que lui.", "g": "obj-special-constructions" },
+        { "match": "— Tu connais le dernier roman de cet auteur ? — Oui, je connais très bien.", "g": "obj-special-constructions" },
+        { "match": "On lui a volé son sac hier.", "g": "obj-special-constructions" },
+        { "match": "Je dois téléphoner à ma sœur et inviter Paul ce soir.", "g": "obj-place-multi-verb" },
+        { "match": "Dans une lettre du XVIIe siècle : « Je le veux voir avant son départ. »", "g": "obj-literary-classical" },
+        { "match": "Cette façade ancienne mérite des soins : l'architecte lui a redonné tout son éclat.", "g": "obj-literary-classical" },
+        { "match": "Dans un dialogue familier : « Regarde-moi ce coucher de soleil incroyable ! »", "g": "obj-literary-classical" },
+        { "match": "— Tu comprends ce que je veux expliquer ? — Oui, je comprends parfaitement.", "g": "obj-ellipsis-and-predicates" },
+        { "match": "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je la suis.", "g": "obj-ellipsis-and-predicates" },
+        { "match": "— Penses-tu que le train aura du retard ? — Oui, je pense, vu la neige.", "g": "obj-ellipsis-and-predicates" },
+        { "match": "Mon oncle habite près de la gare : il m'héberge volontiers quand je viens à Lyon.", "g": "obj-cod-basic" },
+        { "match": "Parle un peu plus fort : avec le vent, je ne t'entends presque plus.", "g": "obj-cod-basic" },
+        { "match": "Tu bois parfois du jus d'orange le matin ? — Oui, j'en bois un grand verre.", "g": "obj-cod-basic" },
+        { "match": "Chers collègues, vous attendez mon retour depuis lundi : je vous réponds dès aujourd'hui.", "g": "obj-cod-basic" },
+        { "match": "Tu les connais très bien.", "g": "obj-place-simple-compound" },
+        { "match": "Ces photos de famille sont précieuses : j'ai peur de les perdre pendant le déménagement.", "g": "obj-place-inf" },
+        { "match": "Le train part dans dix minutes : dépêche-toi de boucler ta valise !", "g": "obj-place-imp" },
+        { "match": "Je travaille sur ce dossier urgent : ne me dérange pas avant midi !", "g": "obj-place-imp" },
+        { "match": "Nos nouveaux voisins viennent d'emménager : nous allons les inviter à dîner samedi.", "g": "obj-cod-traps" },
+        { "match": "Le directeur a convoqué Nadia : il lui a dit de préparer le bilan.", "g": "obj-coi-special-verbs" },
+        { "match": "Mes voisins partent tôt demain : je les ai demandé de laisser les clés chez le gardien.", "g": "obj-coi-special-verbs" },
+        { "match": "Nadia a des douleurs au dos : le médecin lui interdit de porter des cartons lourds.", "g": "obj-coi-special-verbs" },
+        { "match": "Ce jeune chien écoute bien son maître : il lui obéit dès le premier appel.", "g": "obj-coi-special-verbs" },
+        { "match": "Ces rumeurs injustes visent nos collègues : elles leur nuisent gravement.", "g": "obj-coi-special-verbs" },
+        { "match": "Ma sœur vient dîner ce soir : j'ai invité Paul et elle dès lundi.", "g": "obj-special-constructions" },
+        { "match": "C'est la que le jury a choisie pour ce poste, pas son collègue.", "g": "obj-special-constructions" },
+        { "match": "Les stagiaires doivent connaître le règlement : le directeur leur fait lire la charte entière.", "g": "obj-faire-laisser-place" },
+        { "match": "Cette lettre délicate, le directeur la laisse relire à son adjoint avant l'envoi.", "g": "obj-faire-laisser-place" },
+        { "match": "— Êtes-vous les responsables de ce colloque ? — Oui, nous les sommes.", "g": "obj-ellipsis-and-predicates" },
+        { "match": "Tu as encore une heure avant le départ : ne te dépêche pas inutilement !", "g": "obj-place-imp" }
       ]
     },
     "y-en": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "{c:y} 代替地点和「{p:à} + 事物」，{c:en} 代替「{p:de} + 事物 / 地点」和带数量或部分冠词的名词。核心层先掌握 y、en 的基本替代、en + 数量的肯定保留 / 否定去掉，以及句中与否定位置；进阶层攻克指人边界、肯定命令式补 -s、il y en a、代替整句的 le / en / y、高频惯用语和前置 en 不配合；细节层补充 aller 将来时 / 条件式省 y 以及肯定命令式不补 -s 的边界。",
+      "intro": "{c:y} 代替地点和「{p:à} + 事物」，{c:en} 代替「{p:de} + 事物 / 地点」和带数量或部分冠词的名词。核心层先掌握 y、en 的基本替代、en + 数量的肯定保留 / 否定去掉，以及句中与否定、倒装位置；进阶层攻克指人边界、数量进阶（对比否定、aucun 与形容词残留）、肯定命令式补 -s 与不补 -s 边界、il y en a、代替整句的 le / en / y、高频惯用语、现代标准前置 en 不配合以及 aller 将来 / 条件式省 y；细节层辨认 j'y irai、口语指人、文学 en 配合、名词补语 en 与表语边界。",
       "motto": "à + 事物 / 地点用 y，de + 事物 / 数量用 en；肯定留数否定去，指人先停步",
       "decide": [
-        "被替代的是地点（à / dans / chez / en…）或「à + 事物」吗？ → 先检查动词是不是 aller 的简单将来时 / 条件式（irai / irais）：是则避音省去 y（j'irai）；其余情况用 y",
-        "被替代的是「à + 人」吗？ → 不用 y：普通间宾动词用 lui / leur，penser / tenir / s'intéresser à 等类动词用 à + 重读代词",
-        "被替代的是「de + 事物 / 地点」、部分冠词（du / de la / des）或带数量词 / un / une 的名词吗？ → 用 en；肯定句在动词后保留数量词或 un / une，否定句去掉数词（强调零数量可留 aucun）",
-        "被替代的是「de + 具体的人」且不带数量词吗？ → 标准书面用 de + 重读代词（d'elle / de lui），不用 en",
-        "是肯定命令式吗？ → y / en 放动词后加连字符；去 -s 的 tu 式紧接代词 y / en 时补回 -s（Vas-y !、Manges-en !），但遇介词 en、不定式的 en / y 或 Va-t'en ! 不补 -s；否定命令式与陈述句放在动词前（ne 在 y / en 前）",
-        "代替整句话、不定式或表语：动词直宾 / être 表语 → le；动词 + de → en；动词 + à → y"
+        "被替代的是地点（à / dans / chez / en…）或「à + 事物 / 不定式」吗？ → 先看动词是不是 aller 的简单将来时 / 条件式（irai / irais）：若 y 属于 irai 本身，规范书面语通常省去 y（j'irai），若 y 属于后面的不定式（j'irai y travailler）则保留；其余情况用 y",
+        "被替代的是「à + 人」吗？ → 普通间宾动词用 lui / leur（不能用 y）；penser / tenir / s'intéresser à 等类动词规范用 à + 重读代词",
+        "被替代的是「de + 事物 / 地点」、部分冠词（du / de la / des）或带数量词 / un / une 的名词吗？ → 用 en；肯定句在动词后保留数量词或 un / une，普通否定去掉数词（对比否定或强调零数量可留数词 / aucun）",
+        "被替代的是「de + 具体的人」且不带数量词吗？ → 规范书面语用 de + 重读代词（d'elle / de lui）；带数量词或泛指人群用 en 完全合法",
+        "是肯定命令式吗？ → y / en 放动词后加连字符；去 -s 的 tu 式紧接所支配的代词 y / en 时补回 -s 以便联诵 [z]（Vas-y !、Manges-en !），遇介词 en、不定式的 en / y 或 Va-t'en ! 不补 -s；否定命令式与陈述句放在动词前（ne 在 y / en 前）",
+        "代替整句话、不定式或表语：动词直宾 / être 形容词表语 → le；动词或形容词 + de → en；动词或形容词 + à → y"
       ],
       "walk": {
         "s": "Tu vas souvent chez tes grands-parents ? — Oui, j'y vais le dimanche et j'en rapporte toujours deux pots de confiture.",
@@ -13567,17 +13967,17 @@
           "id": "y-place-and-a-thing",
           "tier": "core",
           "group": "核心替代",
-          "h": "y：代替地点（含 chez + 人）和「à + 事物」",
-          "text": "代词 {c:y} 主要代替两类成分：一是地点状语，不管原来的介词是 à、dans、sur、sous、en 还是表示「在某人家」的 chez + 人（à Paris、en Italie、sur la table、chez mes grands-parents → y）；二是「à + 事物 / 抽象概念」（penser à、s'intéresser à、répondre à、participer à、s'habituer à、tenir à qqch → y）。注意：表「从某地来」的 de + 地点用 en，不用 y。",
+          "h": "y：代替地点、chez + 人与 à + 事物 / 不定式",
+          "text": "代词 {c:y} 主要代替三类成分：一是地点状语，不管原来的介词是 à、dans、sur、sous、en 还是把「chez + 人」整体看作地点「在 / 去某人家」（à Paris、en Italie、sur la table、chez mes grands-parents → y）；二是动词或形容词引出的「à + 事物 / 抽象概念」（penser à、s'intéresser à、répondre à、participer à、habitué à、sensible à qqch → y）；三是「à + 不定式或从句」（penser à réserver → j'y pense）。在非将来 / 条件时态（现在时、复合过去时、最近将来时等），aller 不可省去 y（J'{c:y} vais、J'{c:y} suis allé）。同句兼有来源地点（de）与目的地点（à）时，表来源用 en、表去向或所在用 y（Elle revient de Nice et {c:y} repart vendredi）。",
           "formula": [
-            "{p:à} / {p:dans} / {p:sur} / {p:en} / {p:chez} + 地点 → {c:y}",
-            "动词 + {p:à} + 事物 / 抽象概念 → {c:y}"
+            "{p:à} / {p:dans} / {p:sur} / {p:en} / {p:chez} + 地点 → {c:y}（现在时 / 复合过去时 aller 不省 y）",
+            "动词 / 形容词 + {p:à} + 事物 / 不定式 → {c:y}（来源 de + 地点用 en）"
           ],
           "ex": [
             [
               "Tu passes souvent chez tes grands-parents ? — Oui, j'{c:y} déjeune le dimanche.",
               "你常去祖父母家吗？——是的，我星期天在他们家吃午饭。",
-              "chez + 人作地点 → y"
+              "chez + 人整体作地点 → y"
             ],
             [
               "Le concours a lieu en mai, et Camille va {c:y} participer.",
@@ -13588,6 +13988,26 @@
               "Mes lunettes sont sur la table ? — Oui, elles {c:y} sont encore.",
               "我的眼镜在桌子上吗？——在，还在那儿。",
               "sur la table 表位置 → y"
+            ],
+            [
+              "Tu penses à réserver nos billets ? — Oui, j'{c:y} pense !",
+              "你记得订我们的票吗？——记得，我正想着呢！",
+              "penser à + 不定式 → y"
+            ],
+            [
+              "Ce climat est humide, mais les habitants {c:y} sont habitués depuis longtemps.",
+              "这种气候潮湿，但居民们早就习惯了。",
+              "形容词补语 habitué à + 事物 → y"
+            ],
+            [
+              "Tu connais Lyon ? Marc {c:en} revient ce matin et nous {c:y} retournons vendredi.",
+              "你了解里昂吗？马克今早刚从那儿回来，而我们周五又回那儿去。",
+              "同句兼有来源（en revient）与去向（y retournons）"
+            ],
+            [
+              "Tu vas au marché ce matin ? — Oui, j'{c:y} vais tout de suite.",
+              "你今天早上去市场吗？——是的，我马上就去。",
+              "非将来 / 条件时态中 aller 不可省 y"
             ]
           ]
         },
@@ -13595,11 +14015,11 @@
           "id": "en-de-partitif-place",
           "tier": "core",
           "group": "核心替代",
-          "h": "en：代替「de + 事物」、部分 / 不定冠词和「de + 地点」",
-          "text": "代词 {c:en} 代替带介词 {p:de} 的名词短语，包括三类常见来源：一是动词或形容词引出的「de + 事物」（parler de、avoir besoin de、s'occuper de、être fier de qqch → en）；二是部分冠词和不定冠词引出的名词（du café、de la soupe、des amis），以及否定句里变成 de 的名词；三是「de + 地点」表示「从那里来」（revenir de Lyon → en revenir）。",
+          "h": "en：代替 de + 事物 / 地点与部分、不定名词",
+          "text": "代词 {c:en} 代替带介词 {p:de} 的名词短语，包括四类常见来源：一是动词或形容词引出的「de + 事物」（parler de、avoir besoin de、s'occuper de、penser de、être fier de qqch → en；注意 penser de 问看法用 en，对比 penser à 想念 / 想到用 y）；二是部分冠词和不定冠词引出的名词（du café、de la soupe、des amis），与定指名词用 le / la / les 相对；三是否定句里变成 de 的名词（Je n'ai plus de pain → Tu peux en prendre）；四是「de + 地点」表示「从那里来」（revenir de Lyon → en revenir）。同时须分清代词 en（置于动词前替代名词短语）与介词 en（en France、en vacances）及副动词引导词 en（en parlant）：同一句里两者可以并存（Nous partons en vacances et nous {c:en} parlons）。",
           "formula": [
-            "动词 / 形容词 + {p:de} + 事物 → {c:en}",
-            "{p:du} / {p:de la} / {p:des} + 名词（及否定后的 de + 名词）→ {c:en}；{p:de} + 地点 → {c:en}"
+            "动词 / 形容词 + {p:de} + 事物（含 penser de、fier de）→ {c:en}",
+            "{p:du} / {p:de la} / {p:des} / 否定 {p:de} + 名词 → {c:en}（定指用 le / la / les）；{p:de} + 地点 → {c:en}"
           ],
           "ex": [
             [
@@ -13616,6 +14036,31 @@
               "Tu veux du thé ? — Oui, j'{c:en} veux bien.",
               "你要茶吗？——好，我要点。",
               "部分冠词 du thé → en"
+            ],
+            [
+              "Que penses-tu de cette exposition ? — J'{c:en} pense beaucoup de bien.",
+              "你觉得这场展览怎么样？——我觉得很不错。",
+              "penser de（对……的看法）用 en，区别于 penser à 用 y"
+            ],
+            [
+              "Votre fille a gagné ce prix : vous devez {c:en} être très fiers !",
+              "你们女儿赢得了这项奖：你们一定为此深感自豪！",
+              "形容词补语 fier de + 事物 → en"
+            ],
+            [
+              "Nous partons en vacances demain et nous {c:en} parlons depuis un mois.",
+              "我们明天去度假，这件事我们已经念叨一个月了。",
+              "前一个 en 是介词，后一个 en 是代词（代替 de nos vacances）"
+            ],
+            [
+              "Il n'y a plus de farine : tu peux {c:en} rapporter du magasin ?",
+              "家里没面粉了：你能从店里带一点回来吗？",
+              "否定句中变成 de 的名词（plus de farine）用 en 替代"
+            ],
+            [
+              "En rentrant du travail, elle {c:en} parle souvent à son mari.",
+              "下班回家路上，她常跟丈夫聊起工作的事。",
+              "句首 En rentrant 的 en 引导副动词，parle 前的 en 是代词"
             ]
           ]
         },
@@ -13623,17 +14068,17 @@
           "id": "en-quantity-un",
           "tier": "core",
           "group": "核心替代",
-          "h": "en + 数量词与 un / une：肯定保留，否定去掉",
-          "text": "被代替的名词前面带不定冠词 un / une 或数量词（deux、trois、beaucoup、plusieurs、un kilo、quelques-unes 等）时，用 {c:en} 代替名词，并在肯定句的动词后面保留数量词或 un / une（J'en ai une、Elle en prend deux barquettes）。变成否定句时，一般去掉数词（Je n'en ai pas，不说 *Je n'en ai pas une）；要强调「一个也没有」才保留 aucun(e)（Je n'en veux aucune）。带数量词时，指人也同样用 en（Des enfants ? Nous en avons deux）。",
+          "h": "en + 数量词、量词与 un / une：肯定留否定去",
+          "text": "被代替的名词前面带不定冠词 un / une、数词、数量副词（beaucoup、trop、assez、peu）、量词短语（un kilo、deux barquettes）或从复数集合中提取部分比例（la moitié、une partie）时，用 {c:en} 代替名词，并在肯定句的动词后面保留数量词、量词或 un / une（不再留介词 de）：J'{c:en} ai une、Elle {c:en} achète deux kilos、J'{c:en} ai lu la moitié。变成普通否定句表示「没有」时，去掉 un / une 与数词（Je {k:n'}{c:en} ai {k:pas}，普通否定不说 *Je n'en ai pas une；对比否定与 aucun 见进阶层）。带数量词时，指人也同样用 en（Des enfants ? Nous {c:en} avons deux）。",
           "formula": [
-            "肯定：{c:en} + 动词 + un / une / 数词 / 数量词（J'{c:en} ai une / trois）",
-            "否定：{k:ne} + {c:en} + 动词 + {k:pas}（去数词）；强调零数量留 aucun(e)"
+            "肯定：{c:en} + 动词 + un / une / 数词 / 数量副词 / 量词（不留 de）",
+            "普通否定：{k:ne} + {c:en} + 动词 + {k:pas}（去 un / une 与数词）"
           ],
           "ex": [
             [
               "— Vous avez une voiture ? — Oui, j'{c:en} ai une. / Non, je {k:n'}{c:en} ai {k:pas}.",
               "——您有车吗？——有一辆。/ 没有。",
-              "肯定保留 une；否定去掉 une"
+              "肯定保留 une；普通否定去掉 une"
             ],
             [
               "— Combien de frères as-tu ? — J'{c:en} ai trois.",
@@ -13643,7 +14088,12 @@
             [
               "Des pommes ? Elle {c:en} achète un kilo au marché.",
               "苹果？她在市场买一公斤。",
-              "数量单位 un kilo 留在动词后"
+              "量词短语 un kilo 留在动词后，不留 de"
+            ],
+            [
+              "Parmi ces romans policiers, j'{c:en} ai lu la moitié cet été.",
+              "在这些侦探小说里，我夏天读了一半。",
+              "从集合中提取部分比例（la moitié）用 en"
             ]
           ]
         },
@@ -13651,11 +14101,11 @@
           "id": "yen-position-neg",
           "tier": "core",
           "group": "核心替代",
-          "h": "y 和 en 的句中位置与否定语序",
-          "text": "在陈述句和否定句里，{c:y} 和 {c:en} 的位置和其他宾语代词一致：简单时态放在变位动词前（J'y vais），复合时态放在助动词前（J'en ai acheté），半助动词 + 不定式放在不定式前（Tu peux en prendre）。构成否定时，{k:ne}（n'）放在 y / en 前面，{k:pas} / plus / jamais 放在变位动词或助动词后面：Je {k:n'}{c:y} vais {k:plus}、Nous {k:n'}{c:en} mangeons {k:pas}（不说 *J'y ne vais plus）。",
+          "h": "y 和 en 的句中、否定与倒装语序",
+          "text": "在陈述句、否定句和倒装疑问句里，{c:y} 和 {c:en} 的位置和其他宾语代词一致：简单时态放在变位动词前（J'y vais），复合时态放在助动词前（J'en ai acheté），半助动词 + 不定式放在不定式前（Tu peux en prendre）。构成否定时，{k:ne}（n'）放在 y / en 前面，{k:pas} / plus / jamais 放在变位动词或助动词后面：Je {k:n'}{c:y} vais {k:plus}、Nous {k:n'}{c:en} mangeons {k:pas}（不说 *J'y ne vais plus）。主谓倒装疑问句中，y / en 仍留在变位动词或助动词前，倒装主语放在动词或助动词后（{c:Y} vas-tu ?、{k:N'}{c:en} avez-vous {k:pas} parlé ?）。",
           "formula": [
             "主语 + ({k:ne} / {k:n'}) + {c:y} / {c:en} + 变位动词 / 助动词 (+ {k:pas} / plus / jamais)",
-            "半助动词 + 不定式：主语 + 变位动词 + {c:y} / {c:en} + 不定式"
+            "半助动词 + 不定式：半助动词 + {c:y} / {c:en} + 不定式；倒装：({k:N'}) + {c:y} / {c:en} + 动词-主语"
           ],
           "ex": [
             [
@@ -13672,6 +14122,16 @@
               "Je n'ai plus de pain : tu peux {c:en} acheter en rentrant ?",
               "我没有面包了：你回来时能买点吗？",
               "pouvoir + 不定式：en 放在不定式 acheter 前"
+            ],
+            [
+              "Ce musée ouvre à neuf heures : {c:y} vas-tu avec ton frère ?",
+              "这家博物馆九点开门：你和你哥哥一起去吗？",
+              "倒装疑问：y 留在变位动词 vas 前"
+            ],
+            [
+              "Cette conférence sur le climat est gratuite : nous allons {c:y} assister ensemble.",
+              "这场气候讲座免费：我们打算一起去听。",
+              "半助动词 allons + 不定式 assister：y 紧贴不定式前"
             ]
           ]
         },
@@ -13679,22 +14139,22 @@
           "id": "y-no-person",
           "tier": "advanced",
           "group": "人的边界",
-          "h": "à + 人不用 y（改用 lui / leur 或 à + 重读代词）",
-          "text": "{c:y} 代替地点和事物，不代替「à + 人」。面对「动词 + à + 人」要分两类：普通间接宾语动词（parler à、téléphoner à、écrire à、répondre à）用动词前的 {c:lui} / {c:leur}（Je lui parle）；penser à、tenir à、s'intéresser à、faire attention à、s'habituer à、se fier à 等动词用动词后的 {p:à} + 重读代词（Je pense à elle，完整主清单见「宾语代词」）。",
+          "h": "à + 人不用 y（lui / leur 或 à + 重读代词）",
+          "text": "{c:y} 用于代替地点和事物。面对「动词 + à + 人」要分两类：普通间接宾语动词（parler à、téléphoner à、écrire à、répondre à）必须用动词前的 {c:lui} / {c:leur}（Je {c:lui} parle），用 y 指人属于错误。penser à、tenir à、s'intéresser à、faire attention à、s'habituer à、se fier à 等动词在规范法语里用动词后的 {p:à} + 重读代词（Je pense à {c:elle}，完整主清单见「宾语代词」）；日常口语中偶见用 y 回指熟悉的人，详见细节层。",
           "formula": [
             "普通动词 + {p:à} + 人 → {c:lui} / {c:leur} + 动词（不用 y）",
-            "penser / tenir / s'intéresser {p:à} + 人 → 动词 + {p:à} + 重读代词（不用 y）"
+            "penser / tenir / s'intéresser {p:à} + 人 → 规范用动词 + {p:à} + 重读代词"
           ],
           "ex": [
             [
               "Sa mère habite seule : Marc {c:lui} téléphone chaque soir.",
               "他妈妈一个人住：马克每天晚上给她打电话。",
-              "téléphoner à + 人 → lui，不用 y"
+              "téléphoner à + 人 → lui，不能用 y"
             ],
             [
               "Julien a déménagé, mais je pense chaque semaine {p:à} {c:lui}.",
               "朱利安搬家了，但我每周都会想起他。",
-              "penser à + 人 → à lui，不说 *j'y pense"
+              "penser à + 人规范用 à lui"
             ]
           ]
         },
@@ -13702,21 +14162,80 @@
           "id": "en-person-boundary",
           "tier": "advanced",
           "group": "人的边界",
-          "h": "de + 具体的人：标准用法写 de + 重读代词",
-          "text": "除了带数量词的结构（J'en ai trois）外，代替「de + 具体的人」（parler de、rêver de、dépendre de、être fier de、prendre soin de、avoir besoin de）时，标准书面语用 {p:de} + 重读代词（Je parle d'{c:elle}、Il dépend de {c:lui}、Ils sont fiers d'{c:eux}）。虽然日常口语里偶尔能听到用 en 指人，但有些动词换用 en 会改变意思或听起来不自然（例如 j'ai rêvé d'elle「我梦到她」vs j'en ai rêvé「我一直梦想着某件事」），指具体的人优先用 de + 重读代词。",
+          "h": "de + 具体的人用重读代词 vs 数量与泛指人群用 en",
+          "text": "代替「de + 具体个体的人」（parler de、rêver de、dépendre de、être fier de、prendre soin de、avoir besoin de）时，规范书面语用 {p:de} + 重读代词（Je parle d'{c:elle}、Il dépend de {c:lui}、Ils sont fiers d'{c:eux}）。相反，当指代带数量词的人或非个体化泛指人群时，用 {c:en} 完全合法自然（Des frères ? J'{c:en} ai trois；Des pédiatres disponibles, on {c:en} trouve rarement）。同时要注意，对 rêver de 等动词而言，从 d'elle 换成 en 往往改变所指对象（j'ai rêvé d'elle 明确指梦到她本人，而 j'en ai rêvé 常指一直向往某件事，虽在口语中也可指人）。口语中用 en 指具体的人见细节层。",
           "formula": [
-            "动词 / 形容词 + {p:de} + 具体的人 → {p:de} / {p:d'} + {c:lui} / {c:elle} / {c:eux} / {c:elles}"
+            "规范书面 + {p:de} + 具体的人 → {p:de} / {p:d'} + {c:lui} / {c:elle} / {c:eux} / {c:elles}",
+            "数量词 / 非个体化泛指人群 → {c:en}（J'{c:en} ai trois / On {c:en} trouve rarement）"
           ],
           "ex": [
             [
               "Ma grand-mère me manque : cette nuit encore, j'ai rêvé {p:d'}{c:elle}.",
               "我很想念奶奶：昨晚我又梦到她了。",
-              "rêver de + 具体的人 → d'elle"
+              "rêver de + 具体的人规范用 d'elle，语义明确指她本人"
             ],
             [
               "Karim et Sarah ont réussi : leurs parents sont fiers {p:d'}{c:eux}.",
               "卡里姆和萨拉成功了：他们的父母为他们感到自豪。",
-              "être fier de + 人 → d'eux"
+              "être fier de + 具体的人 → d'eux"
+            ],
+            [
+              "Des pédiatres disponibles le dimanche, on {c:en} trouve rarement dans ce secteur.",
+              "周日出诊的儿科医生，在这一带很少能找到。",
+              "非个体化泛指人群用 en 完全合法"
+            ],
+            [
+              "Quant à son futur voyage à Rome, Claire {c:en} rêve depuis des mois.",
+              "至于即将成行的罗马之旅，克莱尔已经向往好几个月了。",
+              "rêver de + 事物 / 心愿用 en（区别于 rêver d'elle 明确指梦到其人）"
+            ]
+          ]
+        },
+        {
+          "id": "en-quantity-adj-nuances",
+          "tier": "advanced",
+          "group": "数量进阶",
+          "h": "对比否定、aucun、en + 形容词与不定数量代词",
+          "text": "在数量否定中要区分「数量归零」与「对比数量」：普通归零否定去掉数词（Je n'en ai pas），但强调「一个也没有」时保留 {k:aucun(e)} 或 pas un(e) seul(e)（Je {k:n'}{c:en} ai plus {k:aucun}）；若构成数量对比（不是一个，而是两个），则保留数词（Je {k:n'}{c:en} ai {k:pas} une, j'{c:en} ai deux !）。en 代替复数不定名词且后面残留前置形容词时，形容词前加介词 de（Ce magasin {c:en} vend {p:de} très belles）；en 后接数词再接后置形容词（如 libre、disponible、intéressant）时，规范语更推荐在形容词前加 de（Il y {c:en} a deux {p:de} libres），不加 de（deux libres）日常也可以。en 还可与 quelques-uns / plusieurs / certains 等不定数量代词搭配，代词留在动词后（Nous {c:en} faisons plusieurs）。",
+          "formula": [
+            "零数量强调：{k:ne} + {c:en} + 动词 + aucun(e) / pas un(e) seul(e)；对比否定：Je {k:n'}{c:en} ai {k:pas} une, j'{c:en} ai deux",
+            "{c:en} + 动词 + {p:de} + 复数形容词；{c:en} + 动词 + 数词 (+ {p:de}) + 后置形容词；{c:en} + 动词 + plusieurs / quelques-uns"
+          ],
+          "ex": [
+            [
+              "— Tu as une seule valise ? — Non, je {k:n'}{c:en} ai {k:pas} une, j'{c:en} ai deux !",
+              "——你只带了一个箱子吗？——不是一个，我带了两个！",
+              "对比否定保留数词 une"
+            ],
+            [
+              "— As-tu gardé des tickets de bus ? — Non, je {k:n'}{c:en} ai plus aucun.",
+              "——你还留着公交车票吗？——没有，一张也不剩了。",
+              "强调零数量保留 aucun"
+            ],
+            [
+              "Tu cherches des chemises en lin ? Cette boutique {c:en} vend {p:de} très belles.",
+              "你在找亚麻衬衫吗？这家店卖的非常漂亮。",
+              "en 替代复数名词，前置形容词前留 de"
+            ],
+            [
+              "Parmi les chambres, il y {c:en} a deux {p:de} libres pour samedi soir.",
+              "酒店房间里，周六晚上还有两间空房。",
+              "数词 + 后置形容词推荐加 de（deux de libres），不加 de 也可以"
+            ],
+            [
+              "Ces exercices sont utiles : nous {c:en} faisons plusieurs chaque matin.",
+              "这些练习很有用：我们每天早上都做几道。",
+              "不定数量代词 plusieurs 留在动词后"
+            ],
+            [
+              "Tu vois des taxis devant la gare ? — Non, je {k:n'}{c:en} vois {k:pas} un seul.",
+              "你在车站前看见出租车了吗？——没有，一辆也看不见。",
+              "pas un seul 配合 en 强调「一个也没有」"
+            ],
+            [
+              "Parmi ces films, j'{c:en} ai gardé quelques-uns et nous {c:en} avons revu certains.",
+              "这些电影里我留了几部，而且我们重看了其中一些。",
+              "不定数量代词 quelques-uns / certains 均留在动词后"
             ]
           ]
         },
@@ -13724,17 +14243,17 @@
           "id": "yen-imperatif-s",
           "tier": "advanced",
           "group": "命令式与连用",
-          "h": "肯定命令式：去 -s 的 tu 式紧接 y / en 补回 -s",
-          "text": "肯定命令式里，{c:y} 和 {c:en} 放到动词后面加连字符（Prends-{c:en} !、Allons-{c:y} !）。凡是第二人称单数 tu 命令式原本去掉 -s 的动词（-er 动词和 aller、ouvrir 等），紧跟着代词 y 或 en 时要补回 -s 以便联诵：{v:Vas}-{c:y} ! [vazi]、{v:Penses}-{c:y} !、{v:Manges}-{c:en} !、{v:Parles}-{c:en} !。否定命令式代词回到动词前，不补 -s（N'y va pas !）。与「命令式」的补 -s 规则一致。",
+          "h": "肯定命令式补 -s、联诵读音与否定不补 -s",
+          "text": "肯定命令式里，{c:y} 和 {c:en} 放到动词后面加连字符（Prends-{c:en} !、Allons-{c:y} !）。凡是第二人称单数 tu 命令式原本去掉 -s 的动词（-er 动词和 aller、ouvrir 等），紧跟着所支配的代词 y 或 en 时要补回 -s 以便发浊音 [z] 联诵：{v:Vas}-{c:y} ! [vazi]、{v:Penses}-{c:y} !、{v:Manges}-{c:en} ! [mɑ̃ʒzɑ̃]、{v:Parles}-{c:en} !。否定命令式里代词回到动词前面，不加连字符，也不补 -s（{k:N'}{c:y} va {k:pas} !、{k:N'}{c:en} mange {k:pas} !）。与「命令式」的补 -s 及读音规则一致。",
           "formula": [
-            "去 -s 的 tu 肯定命令式 + y / en → 补 -s：{v:Vas}-{c:y} ! / {v:Penses}-{c:y} ! / {v:Manges}-{c:en} !",
+            "去 -s 的 tu 肯定命令式 + y / en → 补 -s 发 [z] 联诵：{v:Vas}-{c:y} ! / {v:Manges}-{c:en} !",
             "否定命令式：{k:N'}{c:y} va {k:pas} ! / {k:N'}{c:en} mange {k:pas} !（不补 -s）"
           ],
           "ex": [
             [
               "Le musée est gratuit aujourd'hui : {v:vas}-{c:y} cet après-midi !",
               "博物馆今天免费：你今天下午去吧！",
-              "va 在代词 y 前补回 -s → vas-y"
+              "va 在代词 y 前补回 -s 并联诵 [z] → vas-y"
             ],
             [
               "C'est une occasion rare : {v:penses}-{c:y} sérieusement !",
@@ -13745,6 +14264,44 @@
               "Ces cerises sont délicieuses : {v:prends}-{c:en} quelques-unes !",
               "这些樱桃真好吃：拿几颗吧！",
               "prendre 的 tu 式本身带 -s，直接连字符后置"
+            ],
+            [
+              "Cette ruelle est sombre : {k:n'}{c:y} va {k:pas} seul !",
+              "这条小巷很暗：别一个人去那儿！",
+              "否定命令式 y 回动词前，va 不补 -s"
+            ]
+          ]
+        },
+        {
+          "id": "yen-imp-no-s-boundary",
+          "tier": "advanced",
+          "group": "命令式与连用",
+          "h": "肯定命令式不补 -s 的三种边界",
+          "text": "去 -s 的 tu 命令式是否补 -s，要看后面的 en / y 的词类和所依附的动词（与「命令式」一致），以下三种情形不补 -s：第一，后面跟的是介词 en 而不是代词 en（{v:Va} en France !、{v:Va} en train !）；第二，后面的 en / y 属于后面的不定式、不是前面命令式动词的宾语（{v:Va} en chercher !、{v:Va} en acheter !、{v:Ose} y aller !）；第三，命令式动词和 en 之间被代词 t' / m' 隔开（{v:Va}-{c:t'en} !、{v:Donne}-{c:m'en} !）。",
+          "formula": [
+            "介词 en：{v:Va} en France ! / {v:Va} en train !（不补 -s）",
+            "不定式的 en / y：{v:Va} en chercher ! / {v:Ose} y aller !；隔开：{v:Va}-{c:t'en} !"
+          ],
+          "ex": [
+            [
+              "{v:Va} en chercher au magasin, il n'y a plus de lait !",
+              "去店里买点吧，没有牛奶了！",
+              "en 是不定式 chercher 的宾语，va 不补 -s"
+            ],
+            [
+              "{v:Va}-{c:t'en} tout de suite, et {v:va} en France l'an prochain !",
+              "马上走开，而且明年去法国吧！",
+              "t' 隔开 en、或介词 en 前都不补 -s"
+            ],
+            [
+              "Tu veux découvrir l'Alsace ? {v:Va} en train jusqu'à Strasbourg !",
+              "你想游览阿尔萨斯吗？坐火车去斯特拉斯堡吧！",
+              "en train 的 en 是介词，va 不补 -s 也不加连字符"
+            ],
+            [
+              "La bibliothèque est très calme ce matin : {v:va} y préparer ton exposé !",
+              "今天早上图书馆很安静：去那里准备你的报告吧！",
+              "y 属于下层不定式 préparer 的补语，不是命令式 va 的宾语，va 不补 -s 也不加连字符"
             ]
           ]
         },
@@ -13752,11 +14309,11 @@
           "id": "yen-il-y-en-a",
           "tier": "advanced",
           "group": "命令式与连用",
-          "h": "y 与 en 少连用：最常见的是 il y en a",
-          "text": "平常句子里一般避免把 y 和 en 连用在一起（例如「我在市场常买菜」通常拆成 J'{c:en} achète là-bas，因为 J'y en achète 罕用拗口、日常一般不说）。日常最常见的连用是存在句 {c:il y en a}（这里有若干……），顺序固定是 {c:y} 在 {c:en} 前，否定写 il n'{c:y en} a pas / plus（与双代词五栏顺位一致）。",
+          "h": "y 与 en 连用：il y en a 与普通动词避免连用",
+          "text": "平常普通动词前推荐避免把 y 和 en 连用在一起，改用 {c:en} 搭配地点副词 là-bas 会更自然（例如「我在市场常买菜」推荐说 J'{c:en} achète là-bas，因为普通动词前 j'y en achète 罕用拗口、日常一般不说，文学偶见用例见细节层）。日常最常见的连用是存在句 {c:il y en a}（这里有若干……），顺序固定是 {c:y} 在 {c:en} 前、不说 *il en y a，否定写 il n'{c:y en} a pas / plus（注意区分存在句固定 y 与后半句指代地点的处所 y，且名词在场时不加 en：Il y a une boulangerie et on y passe）。",
           "formula": [
-            "存在句连用：il {c:y en} a (+ 数量词) / il {k:n'}{c:y en} a {k:pas} / {k:plus}",
-            "普通动词一般不连用 y + en → 用 {c:en} + 地点副词 là-bas"
+            "存在句连用：il {c:y en} a (+ 数量词) / il {k:n'}{c:y en} a {k:pas} / {k:plus}（y 在 en 前）",
+            "普通动词推荐不连用 y + en → 用 {c:en} + 地点副词 là-bas（更自然）"
           ],
           "ex": [
             [
@@ -13767,7 +14324,12 @@
             [
               "— Tu achètes des légumes au marché ? — Oui, j'{c:en} achète là-bas chaque samedi.",
               "——你在市场买蔬菜吗？——是的，我每个星期六都在那儿买。",
-              "j'y en achète 罕用拗口、日常一般不说，地点改用 là-bas 表达"
+              "j'y en achète 罕用拗口、日常一般不说，地点改用 là-bas 表达更自然"
+            ],
+            [
+              "Dans ce village, il {c:y} a une boulangerie et les habitants {c:y} passent chaque matin.",
+              "这个村里有一家面包店，居民们每天早上都去那儿。",
+              "前一个 y 是存在句 il y a 的固定成分，后一个 y 是指代地点的处所代词"
             ]
           ]
         },
@@ -13776,9 +14338,9 @@
           "tier": "advanced",
           "group": "整句、惯用语与配合",
           "h": "le / en / y 代替整句话、不定式或表语",
-          "text": "中性代词可以代替一整句话、不定式或形容词表语，选哪个看动词本来带什么介词：直接接从句（savoir / croire / dire que…）或 être 后的形容词表语用不变的 {c:le}（Je le sais、Oui, je le suis）；带 de 的结构（se douter de、être sûr / content de、avoir envie de）用 {c:en}（J'en suis sûr）；带 à 的结构（penser à、tenir à、s'attendre à）用 {c:y}（J'y tiens）。",
+          "text": "中性代词可以代替一整句话、不定式或形容词表语，选哪个看动词或形容词本来带什么介词：直接接从句（savoir / croire / dire que…）或 être 后的形容词表语用不变的 {c:le}（Je le sais、Oui, je le suis）；带 de 的结构（se douter de、se réjouir de、être sûr / content de、avoir envie de）用 {c:en}（J'en suis sûr）；带 à 的结构（penser à、tenir à、s'attendre à）用 {c:y}（J'y tiens）。定指身份表语用 la / les 与中性 le 的省略见细节层。",
           "formula": [
-            "直接宾语从句 / être + 表语 → 中性不变 {c:le}",
+            "直接宾语从句 / être + 形容词表语 → 中性不变 {c:le}",
             "动词 / 形容词 + {p:de} + 从句 / 不定式 → {c:en}；+ {p:à} → {c:y}"
           ],
           "ex": [
@@ -13804,10 +14366,10 @@
           "tier": "advanced",
           "group": "整句、惯用语与配合",
           "h": "y 和 en 的高频固化惯用语",
-          "text": "有一批常用短语里的 y 和 en 已经固化，不再指前面某个具体名词，需要整体记忆：s'{c:en} aller（离开）、{c:en} vouloir à qqn（责怪 / 怨恨某人）、ne pas s'{c:en} faire（别担心）、s'{c:en} sortir（应付过来、渡过难关）、n'{c:y} être pour rien（与此无关）、ça {c:y} est（好了、搞定了）、s'{c:y} connaître en（在某方面内行）。",
+          "text": "有一批常用短语里的 y 和 en 已经固化，不再能逐词还原成前面某个具体名词或介词短语，需要整体记忆与套用：带 en 的有 s'{c:en} aller（离开）、{c:en} vouloir à qqn（责怪 / 怨恨某人）、ne pas s'{c:en} faire（别担心）、s'{c:en} sortir（应付过来、渡过难关）；带 y 的有 n'{c:y} être pour rien（与此无关）、ça {c:y} est（好了、搞定了）、s'{c:y} connaître en（在某方面内行）。不同语体的偏口语或偏书面惯用语见细节层。",
           "formula": [
-            "带 en：s'{c:en} aller / {c:en} vouloir à qqn / ne pas s'{c:en} faire / s'{c:en} sortir",
-            "带 y：ça {c:y} est / n'{c:y} être pour rien / s'{c:y} connaître en"
+            "带 en（不可逐词还原）：s'{c:en} aller / {c:en} vouloir à qqn / ne pas s'{c:en} faire / s'{c:en} sortir",
+            "带 y（不可逐词还原）：ça {c:y} est / n'{c:y} être pour rien / s'{c:y} connaître en"
           ],
           "ex": [
             [
@@ -13824,6 +14386,16 @@
               "Ça {c:y} est, tout est prêt ! Il est tard, je m'{c:en} vais.",
               "搞定了，一切就绪！很晚了，我先走了。",
               "ça y est + s'en aller"
+            ],
+            [
+              "Nadia répare des vélos depuis dix ans : elle s'{c:y} connaît en mécanique.",
+              "娜迪亚修了十年自行车：她在机械方面很内行。",
+              "s'y connaître en（在某领域内行）固化用 y"
+            ],
+            [
+              "Malgré le manque de temps, Claire s'{c:en} est très bien sortie.",
+              "尽管时间紧张，克莱尔还是应付得非常出色。",
+              "s'en sortir（应付过来、渡过难关）中的 en 已固化"
             ]
           ]
         },
@@ -13831,16 +14403,16 @@
           "id": "en-no-pp-agree",
           "tier": "advanced",
           "group": "整句、惯用语与配合",
-          "h": "前置代词 en 不引起过去分词配合",
-          "text": "复合时态里，即使被 {c:en} 代替的名词是阴性或复数（des pommes、des lettres），过去分词也不与 en 配合，保持阳性单数原型：Des fraises ? J'{c:en} ai achet{v:é} deux barquettes（不说 *achetées）。这和前置直接宾语代词 le / la / les 必须配合不同（详见「过去分词的配合」）。",
+          "h": "现代标准法语：前置代词 en 不引起过去分词配合",
+          "text": "在现代标准法语的复合时态里，即使被 {c:en} 代替的名词是阴性或复数（des pommes、des lettres），过去分词也不与 en 配合，保持阳性单数原型：Des fraises ? J'{c:en} ai achet{v:é} deux barquettes（现代标准不写 *achetées）。这和前置直接宾语代词 le / la / les 必须配合不同（详见「过去分词的配合」）。传统文学中的配合用例与 en 作名词补语另有前置直宾时的配合见细节层。",
           "formula": [
-            "{c:en} + avoir + 过去分词 → 不配合（保持阳性单数原型）"
+            "现代标准：{c:en} + avoir + 过去分词 → 不配合（保持阳性单数原型）"
           ],
           "ex": [
             [
               "Des pommes ? J'{c:en} ai mang{v:é} trois kilos cette semaine.",
               "苹果？我这周吃了三公斤。",
-              "前置代词是 en → mangé 不加 -es"
+              "现代标准前置代词是 en → mangé 不加 -es"
             ],
             [
               "Des lettres ? Il {c:en} a écr{v:it} plusieurs avant son départ.",
@@ -13851,46 +14423,115 @@
         },
         {
           "id": "y-aller-fut-cond",
-          "tier": "detail",
-          "group": "细节",
-          "h": "aller 的简单将来时与条件式避音省去 y",
-          "text": "动词 aller 的简单将来时（irai、iras、ira…）和条件式（irais、irait…）以元音 i 开头，前面再放 y 会形成连串的 [i] 音，因此法语习惯省去 y：— Tu iras à Rome ? — Oui, j'{v:irai} en juillet（不说 *J'y irai、*J'y irais）。其他时态不省：J'y vais、J'y suis allé、Je vais y aller。",
+          "tier": "advanced",
+          "group": "整句、惯用语与配合",
+          "h": "aller 将来 / 条件式省 y 与下层不定式的 y",
+          "text": "动词 aller 的简单将来时（irai、iras、ira…）和条件式（irais、irait…）以元音 i 开头，前面再放 y 会形成连串的 [i] 音，因此规范书面语通常省去附属于 aller 的 y：— Tu iras à Rome ? — Oui, j'{v:irai} en juillet（与「简单将来时」一致；口语或部分文本中保留的 j'y irai 见细节层）。但要注意区分下层不定式的 y：若 y 属于后面的不定式（如 travailler、déposer），而不是 aller 将来词干本身，则必须保留在不定式前面（Demain, j'{v:irai} {c:y} travailler；Je vais {c:y} aller）。",
           "formula": [
-            "aller 简单将来时 / 条件式：省去 y → j'{v:irai} / j'{v:irais}（不说 *j'y irai）"
+            "规范书面语 aller 简单将来时 / 条件式：通常省去 y → j'{v:irai} / j'{v:irais}",
+            "y 属于下层不定式时保留：j'{v:irai} {c:y} travailler / je vais {c:y} aller"
           ],
           "ex": [
             [
               "— Tu iras à Rome cet été ? — Oui, j'{v:irai} en juillet.",
               "——你今年夏天去罗马吗？——去，七月去。",
-              "简单将来时 irai 前省掉 y"
+              "规范书面语在简单将来时 irai 前通常省去 y"
             ],
             [
               "— Vous allez au concert ? — Si j'avais le temps, j'{v:irais} volontiers avec vous.",
               "——你们要去听音乐会吗？——要是我有时间，我很乐意和你们一起去。",
-              "条件式 irais 前省掉代替 au concert 的 y"
+              "条件式 irais 前省去代替 au concert 的 y"
+            ],
+            [
+              "Tu connais cette médiathèque ? — Demain, j'{v:irai} {c:y} travailler toute la matinée.",
+              "你知道这家媒体图书馆吗？——明天我去那儿工作一整个上午。",
+              "y 属于不定式 travailler，不在 irai 词干上，必须保留"
             ]
           ]
         },
         {
-          "id": "yen-imp-no-s-boundary",
+          "id": "yen-register-variants",
           "tier": "detail",
-          "group": "细节",
-          "h": "肯定命令式不补 -s 的三种边界",
-          "text": "去 -s 的 tu 命令式在三种情形下不补 -s（与「命令式」一致）：第一，后面跟的是介词 en 而不是代词 en（{v:Va} en France !）；第二，后面的 en / y 属于后面的不定式、不是前面命令式动词的宾语（{v:Va} en chercher !、{v:Ose} y aller !）；第三，命令式动词和 en 之间被代词 t' 隔开（{v:Va}-{c:t'en} !）。",
+          "group": "细节与语体辨认",
+          "h": "语体变体：j'y irai、口语指人、罕用 y + en 与惯用语语体",
+          "text": "以下四类语体差异在真实对话与阅读中均可遇到，读到能认即可。规范书面语在 aller 将来 / 条件式前通常省去 y（j'irai），但口语及部分文献中仍可听到或见到保留 y 的 j'{c:y} irai / j'{c:y} irais。指具体的人时，规范法语用 à / de + 重读代词，但日常口语中常见用 y / en 回指熟悉的人（Tu vois ton voisin ? — J'{c:en} parle parfois；J'{c:y} pense）。普通动词前连用 y + en 在现代日常极罕用，但文学叙事中偶有出现（Il {c:y en} trouva plusieurs）。固化惯用语也分语体：口语偏随意如 ça y est、ne t'en fais pas、il s'en fiche，而报刊与正式书面语常见 il {c:y} va de（事关……）、s'{c:en} tenir à（坚持限于）、en venir à（发展到）。",
           "formula": [
-            "介词 en：{v:Va} en France !（不补 -s）",
-            "不定式的 en / y：{v:Va} en chercher ! / {v:Ose} y aller !；隔开：{v:Va}-{c:t'en} !"
+            "口语 / 文献变体（读到能认）：j'{c:y} irai · 口语 j'{c:en} parle（指人）· 文学 il {c:y en} trouva",
+            "正式惯用语（读到能认）：il {c:y} va de / s'{c:en} tenir à / {c:en} venir à"
           ],
           "ex": [
             [
-              "{v:Va} en chercher au magasin, il n'y a plus de lait !",
-              "去店里买点吧，没有牛奶了！",
-              "en 是不定式 chercher 的宾语，va 不补 -s"
+              "À l'oral familier : « Tu iras à la piscine ? — Oui, j'{c:y} irai demain. »",
+              "日常口语：「你去游泳池吗？——去，明天去。」",
+              "j'y irai 属口语偶见保留变体，读到能认"
             ],
             [
-              "{v:Va}-{c:t'en} tout de suite, et {v:va} en France l'an prochain !",
-              "马上走开，而且明年去法国吧！",
-              "t' 隔开 en、或介词 en 前都不补 -s"
+              "À l'oral familier : « Mon ancien voisin ? J'{c:en} parle parfois avec ma mère. »",
+              "日常口语：「我以前的老邻居？我有时会和妈妈聊起他。」",
+              "口语中 en 可回指熟悉的人，书面规范写 de lui，读到能认"
+            ],
+            [
+              "Dans un récit littéraire : « Il ouvrit le coffre et {c:y en} trouva plusieurs. »",
+              "文学叙事：「他打开箱子，在里面找到了好几件。」",
+              "普通动词前 y + en 在文学作品偶见，读到能认"
+            ],
+            [
+              "Les discussions sont tendues, car il {c:y} va de l'avenir du secteur.",
+              "谈判很紧张，因为这关系到整个行业的未来。",
+              "il y va de 属报刊与书面正式惯用语，读到能认"
+            ],
+            [
+              "À l'oral familier : « Si j'étais libre samedi, j'{c:y} irais avec plaisir. »",
+              "日常口语：「要是周六有空，我很乐意去。」",
+              "口语中条件式也偶见保留 y 的 j'y irais，读到能认"
+            ],
+            [
+              "À l'oral familier : « Ton ancien camarade ? Oui, j'{c:y} pense parfois. »",
+              "日常口语：「你以前的老同学？嗯，我有时还会想起他。」",
+              "口语中 y 偶见回指熟悉的人，书面规范写 à lui，读到能认"
+            ],
+            [
+              "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'{c:en} fiche complètement ! »",
+              "日常口语：「一整天都在下雨？管它呢，他压根不在乎！」",
+              "s'en ficher 属偏随意口语固化惯用语，与书面 il y va de 形成语体对照，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "en-literary-and-boundaries",
+          "tier": "detail",
+          "group": "细节与语体辨认",
+          "h": "文学 en 配合、名词补语 en 与中性 le 边界",
+          "text": "以下进阶与书面用法在阅读中常会遇到，读到能认即可。现代标准法语中前置 en 不引起过去分词配合，但传统文学遇 combien 等前置数量词与 en 同现时偶见配合（Combien de promesses n'{c:en} a-t-il pas faites !），疑问句 Combien {c:en} as-tu lu(s) ? 在用法上亦偶见摇摆。书面典雅语体中，en 还可作名词补语代替「de + 事物」（J'aime cette ville : j'{c:en} connais chaque ruelle）；此时若句中另有前置直接宾语（如关系代词 que），过去分词须与该直宾配合而非受 en 阻断（Les routes que j'{c:en} ai parcour{a:ues}）。代替表语时，形容词表语用不变的中性 le，而带定冠词的特指身份表语（la présidente）在书面语中可按性数用 {c:la} / {c:les}（Oui, je {c:la} suis）；此外，简短回答中的中性 le 有时可以省略（Non, je ne crois pas）。",
+          "formula": [
+            "文学配合（读到能认）：Combien n'{c:en} a-t-il pas faites ! / Combien {c:en} as-tu lu(s) ?",
+            "名词补语 en：j'{c:en} connais les rues；另有前置 COD 照常配合：les routes que j'{c:en} ai parcour{a:ues}"
+          ],
+          "ex": [
+            [
+              "Dans un texte littéraire : « Des promesses, combien n'{c:en} a-t-il pas faites ! »",
+              "文学文本：「他许下过多少诺言啊！」",
+              "文学感叹式带前置 combien 时偶见与 promesses 配合，读到能认"
+            ],
+            [
+              "J'aime cette vieille ville : j'{c:en} connais chaque ruelle.",
+              "我喜欢这座古城：它的每一条小巷我都熟悉。",
+              "en 作名词补语代替 de cette vieille ville，读到能认"
+            ],
+            [
+              "Cette région est superbe : les routes que j'{c:en} ai parcour{a:ues} restent inoubliables.",
+              "这个地区美极了：我走过的那里的公路令人难忘。",
+              "en 作名词补语，另有前置直宾 que（les routes），故 parcourues 配合，读到能认"
+            ],
+            [
+              "— Es-tu la présidente ? — Oui, je {c:la} suis. / — Sera-t-il annulé ? — Non, je ne crois pas.",
+              "——你是主席吗？——是的，我就是。/ ——会取消吗？——不，我觉得不会。",
+              "定指身份表语可用 la，简短答句中性 le 可省，均读到能认"
+            ],
+            [
+              "— Êtes-vous les auteurs de cette étude ? — Oui, nous {c:les} sommes.",
+              "——你们是这项研究的作者吗？——是的，我们就是。",
+              "复数定指身份表语书面可用 les 配合，读到能认"
             ]
           ]
         }
@@ -14023,14 +14664,8 @@
         {
           "wrong": "Tu as parlé à Paul ? — Oui, j'y ai parlé.",
           "right": "Tu as parlé à Paul ? — Oui, je {c:lui} ai parlé.",
-          "why": "看到介词 à 就直接用了 y。y 代替地点和事物，à + 人要用 lui / leur（或 penser à 类用 à + 重读代词）。",
+          "why": "看到介词 à 就直接用了 y。parler à + 人属于普通间接宾语动词，须用 lui / leur，不能用 y。",
           "tag": "y-no-person"
-        },
-        {
-          "wrong": "Ma grand-mère me manque : j'en ai rêvé cette nuit.",
-          "right": "Ma grand-mère me manque : j'ai rêvé {p:d'}{c:elle} cette nuit.",
-          "why": "rêver de 指梦到具体的人时用 d'elle，换成 en rêver 意为「一直向往某事」；标准法语中 de + 具体的人优先用 de + 重读代词。",
-          "tag": "en-person-boundary"
         },
         {
           "wrong": "Va-y, tu vas y arriver !",
@@ -14045,10 +14680,10 @@
           "tag": "en-quantity-un"
         },
         {
-          "wrong": "— Tu iras à Rome ? — Oui, j'y irai.",
-          "right": "— Tu iras à Rome ? — Oui, j'{v:irai}.",
-          "why": "照搬「去某地用 y」。aller 的简单将来时 irai 以 i 开头，和 y 撞音，习惯省去 y。",
-          "tag": "y-aller-fut-cond"
+          "wrong": "Il en y a encore deux dans la boîte.",
+          "right": "Il {c:y en} a encore deux dans la boîte.",
+          "why": "把 en 放到了 y 前面。存在句连用中顺序固定为 y 在 en 前，写 il y en a。",
+          "tag": "yen-il-y-en-a"
         },
         {
           "wrong": "Il va pleuvoir ? Je le doutais.",
@@ -14067,13 +14702,19 @@
         {
           "a": "Je pense à mon examen → J'y pense.",
           "b": "Je pense à ma sœur → Je pense à elle.",
-          "d": "penser à 接事物用 y；接人不用 y，改用 à + 重读代词",
+          "d": "penser à 接事物用 y；接具体的人在规范法语里用 à + 重读代词",
           "tag": "y-no-person"
+        },
+        {
+          "a": "J'ai rêvé de ma grand-mère → J'ai rêvé d'elle.",
+          "b": "J'ai longtemps rêvé de ce voyage → J'en ai longtemps rêvé.",
+          "d": "rêver de 指具体的人规范用 d'elle（明确指梦到她）；换用 en 常转向「向往某件事」（口语中偶也指人）",
+          "tag": "en-person-boundary"
         },
         {
           "a": "Oui, j'en ai une.",
           "b": "Non, je n'en ai pas.",
-          "d": "肯定回答保留数量词 une；否定回答去掉 une",
+          "d": "肯定回答保留数量词 une；普通否定回答去掉 une（对比否定才保留数词）",
           "tag": "en-quantity-un"
         },
         {
@@ -14081,7 +14722,23 @@
           "b": "Va en chercher au magasin !",
           "d": "y 直接作 va 的宾语时补 -s（vas-y）；en 属于后面的不定式 chercher 时不补 -s（va en chercher）",
           "tag": "yen-imp-no-s-boundary"
+        },
+        {
+          "a": "Tu vas à Rome ? — Oui, j'y vais.",
+          "b": "Tu iras à Rome ? — Oui, j'irai.",
+          "d": "现在时 aller 保留 y（j'y vais）；简单将来时 / 条件式在规范书面语通常省去 y（j'irai，口语偶见 j'y irai）",
+          "tag": "y-aller-fut-cond"
         }
+      ],
+      "related": [
+        "imperatif",
+        "double-pronoms",
+        "verbes-prep",
+        "lieu",
+        "negation",
+        "futur",
+        "accord-pp",
+        "passe-compose"
       ],
       "drillPatches": [
         { "match": "Tu vas à la bibliothèque ? — Oui, j'y vais cet après-midi.", "g": "y-place-and-a-thing" },
@@ -14120,17 +14777,17 @@
         { "match": "Il est déjà tard : je m'en vais, bonne soirée !", "g": "yen-idioms" },
         { "match": "Il est très content de venir avec nous.", "g": "yen-clause-neutral" },
         { "match": "Sa mère habite seule, alors Marc lui téléphone chaque soir.", "g": "y-no-person" },
-        { "match": "Je ne vois pas souvent ma tante, mais je pense à elle tous les jours.", "g": "y-no-person" },
+        { "match": "Je ne vois pas souvent ma tante, mais je pense à elle tous les jours.", "drop": true },
         { "match": "Nos grands-parents comptent beaucoup pour nous : nous tenons vraiment à eux.", "g": "y-no-person" },
-        { "match": "Julien a déménagé l'an dernier, mais j'y pense chaque semaine.", "g": "y-no-person" },
+        { "match": "Julien a déménagé l'an dernier, mais j'y pense chaque semaine.", "drop": true },
         { "match": "Mon frère attend ma réponse : je vais lui écrire ce soir.", "g": "y-no-person" },
         { "match": "Je parle à ma voisine chaque matin.", "g": "y-no-person" },
-        { "match": "Ma grand-mère me manque beaucoup : cette nuit encore, j'ai rêvé d'elle.", "g": "en-person-boundary" },
-        { "match": "Lucas n'a que seize ans ; il vit avec son père et dépend entièrement de lui.", "g": "en-person-boundary" },
+        { "match": "Ma grand-mère me manque beaucoup : cette nuit encore, j'ai rêvé d'elle.", "drop": true },
+        { "match": "Lucas n'a que seize ans ; il vit avec son père et dépend entièrement de lui.", "drop": true },
         { "match": "Karim et Sarah ont réussi leur concours : leurs parents sont très fiers d'eux.", "g": "en-person-boundary" },
-        { "match": "Claire est indispensable ici : nous en avons besoin pour réussir.", "g": "en-person-boundary", "tier": "detail" },
+        { "match": "Claire est indispensable ici : nous en avons besoin pour réussir.", "drop": true },
         { "match": "Son grand-père est fatigué ces jours-ci, alors toute la famille prend soin de lui.", "g": "en-person-boundary" },
-        { "match": "Je parle de ma cousine tous les jours.", "g": "en-person-boundary", "tier": "detail" },
+        { "match": "Je parle de ma cousine tous les jours.", "g": "en-person-boundary", "h": "按规范书面语，用 de + 重读代词替换 de ma cousine", "y": "parler de + 具体的人（ma cousine）规范书面语用 de + 重读代词，元音前省音 → d'elle" },
         { "match": "Tu prends encore du sucre dans ton thé ? — Non, je n'en prends plus.", "g": "yen-position-neg" },
         { "match": "Tu vas encore à cette salle de sport ? — Non, je n'y vais plus.", "g": "yen-position-neg" },
         { "match": "Il fait parfois ses courses dans ce centre commercial ? — Non, il n'y va jamais.", "g": "yen-position-neg" },
@@ -14147,7 +14804,7 @@
         { "match": "Va au cinéma ce soir !", "g": "yen-imperatif-s" },
         { "match": "— Il y a des boulangeries dans cette rue ? — Oui, il y en a deux.", "g": "yen-il-y-en-a", "y": "il y a + 带数量的名词 → 日常最常见的 y 和 en 连用：il y en a，顺序固定为 y 在 en 前" },
         { "match": "— Est-ce qu'il y a encore du lait dans la bouteille ? — Non, il n'y en a plus.", "g": "yen-il-y-en-a" },
-        { "match": "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.", "g": "yen-il-y-en-a", "y": "普通动词前 y 和 en 连用罕用拗口、日常一般不说（常见连用主要是 il y en a）；用 en 代替 des légumes，地点 au marché 改用 là-bas", "e": { "j'y en achète": "普通动词前把 y 和 en 连用（j'y en achète）罕用拗口、日常一般不说；这里保留 en，地点改用 là-bas 等副词", "j'en y achète": "普通动词前 y 和 en 连用罕用拗口、日常一般不说，且 en y 语序也错误" } },
+        { "match": "— Tu achètes souvent des légumes au marché ? — Oui, j'en achète là-bas tous les samedis.", "drop": true },
         { "match": "— Il y a des places libres dans cette salle ? — Oui, il y en a encore quatre.", "g": "yen-il-y-en-a", "y": "il y a 搭配代替 des places libres 的 en → 日常最常见的连用 il y en a，数量词 quatre 留在后面" },
         { "match": "Tu cherches des timbres ? Regarde dans ce tiroir, il en y a encore trois.", "g": "yen-il-y-en-a" },
         { "match": "— Il y a encore des œufs dans la boîte ? — Oui, il y en a six.", "g": "yen-il-y-en-a", "y": "普通动词前 y 和 en 一般不连用，但存在句 il y en a 是日常最常见的固定连用，数量词 six 留在后面，原句正确" },
@@ -14169,7 +14826,72 @@
         { "match": "Prends-en encore un peu.", "g": "yen-imperatif-s" },
         { "match": "Il y en a beaucoup dans cette région.", "g": "yen-il-y-en-a", "y": "y 和 en 日常最常见的连用：il y en a（y 在 en 前）" },
         { "match": "Oui, j'en ai une.", "g": "en-quantity-un" },
-        { "match": "Je pense à lui tous les jours.", "g": "y-no-person" }
+        { "match": "Je pense à lui tous les jours.", "g": "y-no-person" },
+        { "match": "Tu penses à réserver nos billets ce matin ? — Oui, j'y pense !", "g": "y-place-and-a-thing" },
+        { "match": "Ce climat est très humide, mais les habitants y sont habitués depuis longtemps.", "g": "y-place-and-a-thing" },
+        { "match": "Il en revient et nous y allons.", "g": "y-place-and-a-thing" },
+        { "match": "Que penses-tu de cette exposition ? — J'en pense beaucoup de bien.", "g": "en-de-partitif-place" },
+        { "match": "Votre fille a remporté ce prix prestigieux : vous devez en être très fiers !", "g": "en-de-partitif-place" },
+        { "match": "Nous partons en vacances demain et nous en parlons depuis un mois.", "g": "en-de-partitif-place" },
+        { "match": "Parmi tous ces romans policiers, j'en ai lu la moitié pendant l'été.", "g": "en-quantity-un" },
+        { "match": "Ces cerises sont bien sucrées : la cliente en achète deux kilos.", "g": "en-quantity-un" },
+        { "match": "— Tu as une seule valise pour ce voyage ? — Non, je n'en ai pas une, j'en ai deux !", "g": "en-quantity-adj-nuances" },
+        { "match": "— As-tu gardé des tickets de bus ? — Non, je n'en ai plus aucun.", "g": "en-quantity-adj-nuances" },
+        { "match": "Tu cherches des chemises en lin ? Cette boutique en vend de très belles.", "g": "en-quantity-adj-nuances" },
+        { "match": "Parmi les chambres de l'hôtel, il y en a deux de libres pour samedi soir.", "g": "en-quantity-adj-nuances" },
+        { "match": "Ces exercices de prononciation sont utiles : nous en faisons plusieurs chaque matin.", "g": "en-quantity-adj-nuances" },
+        { "match": "Ce nouveau musée ouvre dès neuf heures : y vas-tu avec ton frère ?", "g": "yen-position-neg" },
+        { "match": "N'en avez-vous pas encore parlé ?", "g": "yen-position-neg" },
+        { "match": "Ma tante vit loin de chez nous, mais nous pensons souvent à elle.", "g": "y-no-person" },
+        { "match": "Tu as croisé ta professeure hier ? — Oui, j'y ai parlé après le cours.", "g": "y-no-person" },
+        { "match": "Mon frère vit à Berlin depuis cinq ans : je parle souvent de lui à mes collègues.", "g": "en-person-boundary" },
+        { "match": "Des pédiatres disponibles le dimanche, on en trouve rarement dans ce secteur.", "g": "en-person-boundary" },
+        { "match": "Je suis très fier de ma petite sœur.", "g": "en-person-boundary" },
+        { "match": "Cette ruelle est mal éclairée la nuit : n'y va pas seul !", "g": "yen-imperatif-s" },
+        { "match": "Dans « Manges-en avant qu'elles refroidissent ! », « Manges-en » se prononce /mɑ̃ʒ.zɑ̃/.", "g": "yen-imperatif-s" },
+        { "match": "Tu veux découvrir l'Alsace tranquillement ? Va en train jusqu'à Strasbourg !", "g": "yen-imp-no-s-boundary" },
+        { "match": "Il n'y a plus de lait au frais : va en acheter à l'épicerie du coin !", "g": "yen-imp-no-s-boundary" },
+        { "match": "Si tu aimes les plages du sud, vas en Espagne dès le mois de mai !", "g": "yen-imp-no-s-boundary" },
+        { "match": "Va en chercher au magasin maintenant !", "g": "yen-imp-no-s-boundary" },
+        { "match": "— Tu achètes souvent des fruits dans cette boutique ? — Oui, j'en achète là-bas chaque samedi.", "g": "yen-il-y-en-a" },
+        { "match": "Dans ce village paisible, il y a une petite boulangerie et les habitants y passent chaque matin.", "g": "yen-il-y-en-a" },
+        { "match": "— Vous achetez du miel à la ferme ? — Oui, nous en achetons là-bas chaque automne.", "g": "yen-il-y-en-a" },
+        { "match": "Paul vient d'obtenir sa mutation à Lyon : toute sa famille s'en réjouit.", "g": "yen-clause-neutral" },
+        { "match": "Nadia répare des vélos depuis dix ans : elle s'y connaît vraiment en mécanique.", "g": "yen-idioms" },
+        { "match": "L'épreuve était difficile, mais Thomas s'en est sorti avec mention.", "g": "yen-idioms" },
+        { "match": "Elle s'y connaît très bien en musique.", "g": "yen-idioms" },
+        { "match": "Tu as cueilli des cerises dans le verger ? — Oui, j'en ai cueilli deux paniers ce matin.", "g": "en-no-pp-agree" },
+        { "match": "Des lettres de recommandation ? Elle en a écrit trois cette semaine.", "g": "en-no-pp-agree" },
+        { "match": "Des oranges bio ? J'en ai achetées deux kilos au marché ce matin.", "g": "en-no-pp-agree" },
+        { "match": "Nous en avons lu plusieurs cette année.", "g": "en-no-pp-agree" },
+        { "match": "Dans une lettre formelle : « Vous allez à Lyon mardi ? — Oui, j'irai dès lundi soir. »", "g": "y-aller-fut-cond" },
+        { "match": "Dans un courrier officiel : « Vous irez à ce colloque ? — Si j'étais libre, j'irais volontiers. »", "g": "y-aller-fut-cond" },
+        { "match": "Tu connais cette nouvelle médiathèque ? — Demain, j'irai y travailler toute la matinée.", "g": "y-aller-fut-cond" },
+        { "match": "Demain, j'irai y déposer mon dossier.", "g": "y-aller-fut-cond" },
+        { "match": "À l'oral familier : « Tu iras à la piscine demain ? — Oui, j'y irai après le travail. »", "g": "yen-register-variants" },
+        { "match": "À l'oral familier : « Tu revois encore ton ancien voisin ? — Non, mais j'en parle parfois avec ma mère. »", "g": "yen-register-variants" },
+        { "match": "Dans un récit littéraire : « Il ouvrit le coffre ancien et y en trouva plusieurs. »", "g": "yen-register-variants" },
+        { "match": "Dans un article de presse : « Les discussions sont délicates, car il y va de l'avenir du secteur. »", "g": "yen-register-variants" },
+        { "match": "Dans un texte littéraire : « Des promesses, combien n'en a-t-il pas faites ! »", "g": "en-literary-and-boundaries" },
+        { "match": "J'aime beaucoup cette vieille ville : j'en connais chaque ruelle.", "g": "en-literary-and-boundaries" },
+        { "match": "Cette région est superbe : les routes que j'en ai parcourues restent inoubliables.", "g": "en-literary-and-boundaries" },
+        { "match": "— Es-tu la présidente de cette association ? — Oui, je la suis depuis deux ans.", "g": "en-literary-and-boundaries" },
+        { "match": "— Penses-tu que la réunion sera reportée ? — Non, je ne crois pas.", "g": "en-literary-and-boundaries" },
+        { "match": "Il commence à pleuvoir fort : vas-t'en vite avant l'averse !", "g": "yen-imp-no-s-boundary" },
+        { "match": "Mon grand-père me manque beaucoup : cette nuit encore, j'ai rêvé de lui.", "g": "en-person-boundary" },
+        { "match": "Lyon est une ville superbe : Marc est déjà de retour parmi nous après son séjour ; il en revient à l'instant, tandis que nous y retournons dès vendredi.", "g": "y-place-and-a-thing" },
+        { "match": "Dans la phrase « En rentrant du travail, elle en parle à son mari », « En rentrant » est un gérondif et le second « en » est un pronom qui remplace « du travail ».", "g": "en-de-partitif-place" },
+        { "match": "Cette conférence sur le climat est gratuite : nous allons y assister ensemble.", "g": "yen-position-neg" },
+        { "match": "Vous devez en acheter deux.", "g": "yen-position-neg" },
+        { "match": "Claire a deux sujets en tête : sa grand-mère et son futur voyage à Rome. En français soigné, « elle en rêve depuis des mois » désigne avant tout son futur voyage à Rome.", "g": "en-person-boundary" },
+        { "match": "Tu vois des taxis libres devant la gare ? — Non, je n'en vois pas un seul à cette heure-ci.", "g": "en-quantity-adj-nuances" },
+        { "match": "Ces anciens timbres sont rares : mon oncle en garde quelques-uns dans un album.", "g": "en-quantity-adj-nuances" },
+        { "match": "Parmi ces films classiques, nous en avons revu certains cet hiver.", "g": "en-quantity-adj-nuances" },
+        { "match": "À l'oral familier : « Tu viendrais à cette exposition ? — Si j'étais libre samedi, j'y irais avec plaisir. »", "g": "yen-register-variants" },
+        { "match": "À l'oral familier : « Tu penses encore à ton ancien camarade de classe ? — Oui, j'y pense parfois. »", "g": "yen-register-variants" },
+        { "match": "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'en fiche complètement ! »", "g": "yen-register-variants" },
+        { "match": "— Êtes-vous les auteurs de cette étude ? — Oui, nous les sommes.", "g": "en-literary-and-boundaries" },
+        { "match": "Cette salle d'étude est libre tout l'après-midi : vas-y réviser tes notes !", "g": "yen-imp-no-s-boundary" }
       ]
     },
     "comparatif": {
@@ -16491,15 +17213,24 @@
     "mots-confondus": {
       "format": "tiered",
       "category": "preposition",
-      "intro": "这几组高频词在中文里常常对应同一个说法，法语却按后面接什么成分、修饰谁以及说话人的立足点严格区分。核心层先掌握 avoir 状态短语、savoir 与 connaître、移动方向词、visiter 与看望人、bon / bien 以及 très / beaucoup；进阶层理清 avoir + très 的加强与 être chaud 陷阱、savoir 与 pouvoir、C'est bon / bien、对人的 aimer 程度、长短时间名词、neuf / nouveau 和带人带物；细节层补充感官动作与结果的辨析。",
-      "motto": "年龄冷饿用 avoir，感觉加强用 très；savoir 接动从，connaître 接名；味 bon 评 bien",
+      "related": [
+        "adverbes",
+        "adj-place",
+        "modaux",
+        "comparatif",
+        "temps-expr",
+        "verbes-prep",
+        "partitif"
+      ],
+      "intro": "这几组高频词在中文里常常对应同一个说法，法语却按后面接什么成分、修饰对象以及说话人的立足点严格区分。核心层先掌握 avoir 状态短语、savoir 与 connaître、移动方向词、visiter 与看望亲友、bon / bien 以及 très / beaucoup；进阶层理清 avoir 加强、savoir 与 pouvoir、C'est bon / bien、aimer 程度、长短时间名词、neuf / nouveau、带人带物、感官动词及离开 / 相遇 / 学习 / 提问 / 花费五组辨义；细节层补充地域、书面与次生义辨认。",
+      "motto": "年龄冷饿用 avoir，加强常用 très；savoir 接动从，connaître 接名；味 bon 评 bien",
       "decide": [
-        "说年龄、饿 / 渴 / 冷 / 热 / 怕 / 困 / 对错，还是说天气或存在？ → 人的年龄与生理心理状态用 avoir（无冠词），加强程度用 très；天气用 il fait，某处存在某物用 il y a",
-        "分不清 savoir、connaître 还是 pouvoir？ → 接不定式或 que / si / où 从句用 savoir；直接接人、地方、作品或领域名词用 connaître；当下条件或被允许用 pouvoir",
-        "选移动动词还是「带」？ → 看说话人位置：去别处 aller，来说话人侧或同行 venir，回这里 revenir，再去那里 retourner，回家回国 rentrer；带人 / 动物用 amener / emmener，带物用 apporter / emporter",
-        "「参观 / 看望」后接地方还是人？ → 参观城市、博物馆、房子用 visiter；看望亲友用 aller voir / passer voir / rendre visite à",
-        "修饰名词还是修饰动词？ → 名词用形容词（bon / mauvais / rapide），动词用副词（bien / mal / vite）；修饰形容词 / 副词用 très，修饰动词用 beaucoup；味觉与身体感受用 C'est bon，行为习惯评价用 C'est bien；对人喜欢程度为 aimer bien < aimer beaucoup < aimer",
-        "分不清 neuf / nouveau 或 an / année？ → 全新未用过且后置用 neuf，新换的且前置用 nouveau；计数和年龄用短形 an / jour，强调整段过程或带 tout、序数词、描述性形容词用长形 année / journée"
+        "说年龄、饿 / 渴 / 冷 / 热 / 怕 / 困 / 对错，还是说天气或存在？ → 人的年龄与生理心理状态用 avoir（无冠词），常用 très、vraiment、si 等加强；天气用 il fait，存在用 il y a，物体冷热用 être",
+        "分不清 savoir、connaître 还是 pouvoir？ → 接不定式或 que / si / 疑问词从句用 savoir；接人、地方、作品等名词用 connaître；当下条件或被允许用 pouvoir",
+        "选移动、离开、相遇还是「带」？ → 看立足点选 aller / venir / revenir / retourner / rentrer；quitter 接直宾，partir / sortir 不带离去地点直宾；rencontrer 偏初识或会面，retrouver 偏重逢约见；带人、动物或可引导物用 amener / emmener，带物用 apporter / emporter",
+        "在说参观 / 看望、提问、学习还是花费？ → 参观地方用 visiter，法国当代日常看望亲友用 aller voir / rendre visite à；提问用 poser une question；教人用 apprendre qqch à qqn 或 enseigner；度过或花时间用 passer，花钱或消耗资源用 dépenser",
+        "修饰名词、动词还是比较级？做评价或表达喜欢吗？ → 名词用 bon / mauvais / rapide，动词用 bien / mal / vite；原级形副用 très，动词与比较级用 beaucoup；味道或「够啦」用 C'est bon，行为评价用 C'est bien；对人 aimer bien 弱于 aimer",
+        "分不清 neuf / nouveau、an / année 还是看 / 听？ → nouveau 前置表新换，neuf 后置表全新或创新；年龄用 ans，计数常用短形，强调整段过程或带形容词用长形；无意结果用 voir / entendre，主动专注用 regarder / écouter"
       ],
       "walk": {
         "s": "Samedi, je vais voir mon nouveau voisin : il a vingt ans, il sait bien cuisiner et on va passer une bonne soirée.",
@@ -16507,15 +17238,15 @@
         "steps": [
           [
             "看望邻居为什么用 aller voir，不用 visiter？",
-            "看望亲友用 aller voir（或 rendre visite à）；日常语境下 visiter 用于参观地方"
+            "法国当代日常语境下，看望普通亲友用 aller voir（或 rendre visite à）；visiter 常用于参观地方"
           ],
           [
             "为什么说 mon nouveau voisin，不用 neuf？",
-            "nouveau 放在名词前表示新来的、新换的；neuf 指全新未用过的物品，放名词后，不形容人"
+            "nouveau 放在名词前表示「新来的、新换的」（如新邻居、新同事）；neuf 后置主要表全新未用或创新，不用于表示「新来的」这一义"
           ],
           [
             "为什么是 il a vingt ans，不用 est 或 années？",
-            "表达年龄固定用 avoir；数词 vingt 后单纯计数用 ans，不用 années"
+            "表达年龄用 avoir；年龄与单纯计数用 ans，不用 années"
           ],
           [
             "为什么用 il sait bien cuisiner，不用 connaît 或 bon？",
@@ -16533,10 +17264,10 @@
           "tier": "core",
           "group": "状态、认知与移动",
           "h": "年龄与生理心理状态用 avoir（对比 il fait / il y a）",
-          "text": "表达年龄及饿、渴、冷、热、怕、困、对错等生理心理状态时，法语用 {v:avoir} + 无冠词名词：avoir vingt ans、avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）、avoir raison / tort、avoir envie de、avoir besoin de、avoir l'air、avoir lieu（举行）。不要按中文直译成 être。说天气冷暖晴阴改用无人称 il {v:fait}（il fait froid / beau），说某处存在某物用 il y {v:a}（il y a du vent）；物体本身的温度才用 être（la soupe est chaude）。",
+          "text": "表达年龄及饿、渴、冷、热、怕、困、对错等生理心理状态时，法语用 {v:avoir} + 无冠词名词：avoir vingt ans、avoir faim / soif / chaud / froid / peur / sommeil / honte / mal（à la tête）、avoir raison / tort、avoir lieu（举行）。不要按中文直译成 être。补语边界方面，avoir {p:besoin de}、avoir {p:envie de}、avoir {p:peur de} 后接名词或动词不定式时须保留介词 de（avoir besoin d'aide、avoir envie de dormir）。说天气冷暖晴阴改用无人称 il {v:fait}（il fait froid / beau），说某处存在某物用 il y {v:a}（il y a du vent）；物体本身的温度才用 être（la soupe est chaude）。",
           "formula": [
-            "人：年龄 / 生理心理状态 → {v:avoir} + 无冠词名词（avoir vingt ans / faim / froid / raison）",
-            "天气 → il {v:fait} froid / chaud；存在 → il y {v:a} + 名词；物体本身冷热 → {v:être} chaud / froid"
+            "人：年龄 / 生理心理状态 → {v:avoir} + 无冠词名词（avoir vingt ans / faim / raison）",
+            "补语：avoir besoin / envie / peur {p:de} + 名词或不定式；天气 il {v:fait}；存在 il y {v:a}；物温 {v:être}"
           ],
           "ex": [
             [
@@ -16545,14 +17276,19 @@
               "年龄与饥饿均用 avoir，名词前无冠词"
             ],
             [
-              "J'{v:ai} froid, il {v:fait} très froid dehors.",
-              "我觉得冷，外面天气非常冷。",
-              "人的感觉用 avoir froid；天气用 il fait froid"
+              "J'{v:ai} froid, il {v:fait} très froid dehors, mais le thé {v:est} encore chaud.",
+              "我觉得冷，外面天气非常冷，但茶还是热的。",
+              "人的感觉用 avoir，天气用 il fait，物体温度用 être"
             ],
             [
               "Tu {v:as} raison, mais la réunion {v:a} lieu demain.",
               "你说得对，但会议明天举行。",
               "avoir raison 与 avoir lieu 均用 avoir"
+            ],
+            [
+              "J'{v:ai} besoin {p:de} repos et elle {v:a} envie {p:de} voyager cet été.",
+              "我需要休息，她今年夏天想去旅行。",
+              "avoir besoin de / envie de 可接名词或动词不定式"
             ]
           ]
         },
@@ -16560,11 +17296,11 @@
           "id": "mc-savoir-connaitre",
           "tier": "core",
           "group": "状态、认知与移动",
-          "h": "savoir（不定式 / 从句）vs connaître（只接名词）",
-          "text": "{v:savoir} 接动词不定式表示学会的本领（savoir nager、savoir conduire），接 que / si / où / quand / pourquoi / comment 从句表示知道某件事，也可接少数抽象名词（savoir sa leçon、savoir la vérité）。{v:connaître} 只接名词宾语，表示认识某人、熟悉某地、了解某作品或领域（connaître Marc、connaître ce quartier、connaître ce roman），不接不定式，也不接从句（不说 *Je connais nager、*Je connais qu'il est parti）。",
+          "h": "savoir（不定式 / 从句）vs connaître（接名词）",
+          "text": "{v:savoir} 接动词不定式表示学会的本领（savoir nager、savoir conduire），接 que / si / où / quand / pourquoi / comment 从句表示知道某件事，也可接少数固定名词表熟记或掌握内容（savoir sa leçon、savoir un poème par cœur）。{v:connaître} 接名词宾语，表示认识某人、熟悉某地、了解某作品或领域（connaître Marc、connaître ce quartier），不接不定式，也不接从句（不说 *Je connais nager、*Je connais qu'il est parti）。抽象名词如 la vérité、la réponse、la nouvelle 两者皆可搭配（savoir 偏知晓事实，connaître 偏了解详情），按语境选用更自然。时态上，复合过去时里 connaître 常表「结识」（J'ai connu Paul à Lyon），savoir 常表「得知、获悉」（J'ai su la nouvelle hier），叙事时推荐按此区分。",
           "formula": [
-            "{v:savoir} + 不定式 / 从句（que、si、où、pourquoi…）",
-            "{v:connaître} + 名词宾语（人、地方、作品、领域）——不接不定式或从句"
+            "{v:savoir} + 不定式 / 从句 / sa leçon（PC 常表「得知」）",
+            "{v:connaître} + 人 / 地方 / 作品名词（不接不定式或从句；PC 常表「结识」）"
           ],
           "ex": [
             [
@@ -16576,6 +17312,21 @@
               "Tu {v:connais} ce quartier ? Tu {v:sais} où se trouve la poste ?",
               "你熟悉这个街区吗？你知道邮局在哪儿吗？",
               "接地方名词用 connaître；接 où 从句用 savoir"
+            ],
+            [
+              "Les élèves {v:savent} leur leçon par cœur avant l'interrogation.",
+              "学生们测验前把课文背得滚瓜烂熟。",
+              "掌握背诵内容用 savoir sa leçon / par cœur"
+            ],
+            [
+              "Personne ne {v:sait} la réponse exacte, mais cet historien {v:connaît} bien la vérité sur cette affaire.",
+              "没人知道确切答案，但这位历史学家深知这件事的真相。",
+              "la réponse / la vérité 等抽象名词两者皆可，侧重不同"
+            ],
+            [
+              "J'{v:ai connu} Nadia à Bordeaux, et j'{v:ai su} son mariage hier soir.",
+              "我在波尔多结识了纳迪娅，昨晚才得知她结婚的消息。",
+              "复合过去时：connaître = 结识，savoir = 得知"
             ]
           ]
         },
@@ -16584,9 +17335,9 @@
           "tier": "core",
           "group": "状态、认知与移动",
           "h": "移动方向：aller / venir 与 revenir / retourner / rentrer",
-          "text": "法语移动动词取决于说话人与听话人的立足点：{v:aller} 是离开此处去别处；{v:venir} 是朝说话人或听话人所在处来，因此邀请对方「跟我们一起去」要说 Tu viens avec nous ?。表示「回」分三个词：{v:revenir} 指回到说话人此刻所在的这里；{v:retourner} 指再去一次说话人不在的那个地方（须带地点补语）；{v:rentrer} 指回家、回国或回到常住处（可单用）。",
+          "text": "法语移动动词取决于说话人与听话人的立足点：{v:aller} 是离开此处去别处；{v:venir} 是朝说话人或听话人所在处来，邀请对方同行要说 Tu viens avec nous ?。被人呼唤回应「我马上过来！」时，法语习惯说 {v:J'arrive} !，比直译说 Je vais 更自然。表示「回」分三个词：{v:revenir} 指回到说话人此刻所在的这里；{v:retourner} 指再去一次说话人不在的那个地方（通常带地点补语，仅当上文地点极明确时口语中偶可省略）；{v:rentrer} 指回家、回国或回到常住处（可单用）。",
           "formula": [
-            "{v:aller}（去别处）↔ {v:venir}（来这里 / 跟你、跟我同去）",
+            "{v:aller}（去别处）↔ {v:venir}（来这里 / 同行）；回应呼唤 → {v:J'arrive} !",
             "{v:revenir}（回这里）/ {v:retourner}（再去那里）/ {v:rentrer}（回家、回国）"
           ],
           "ex": [
@@ -16604,6 +17355,11 @@
               "J'ai adoré Rome, j'y {v:retournerai} l'an prochain, mais ce soir je dois {v:rentrer}.",
               "我太喜欢罗马了，明年还要再去，不过今晚我得回家。",
               "再去别处用 retourner；回家用 rentrer"
+            ],
+            [
+              "Paul, le dîner est prêt ! — Oui, j'{v:arrive} tout de suite !",
+              "保罗，晚饭好啦！——好的，我马上过来！",
+              "回应他人呼唤用 J'arrive ! 更自然"
             ]
           ]
         },
@@ -16611,11 +17367,11 @@
           "id": "mc-visiter-aller-voir",
           "tier": "core",
           "group": "状态、认知与移动",
-          "h": "参观地方 visiter vs 看望亲友 aller voir / rendre visite à",
-          "text": "日常表达里，{v:visiter} 接地方、建筑或机构：参观城市、博物馆、古迹或看房（visiter le château、visiter un appartement）。看望亲友要用 {v:aller voir} qqn、{v:passer voir} qqn（顺路看看）或较正式的 {v:rendre visite} {p:à} qqn（注意不可省去 à）。日常说 *Je visite mes amis 容易引起歧义——visiter + 人见于医生巡诊、商业拜访客户等职业语境（Le médecin visite ses patients）。",
+          "h": "参观地方 visiter vs 日常看望亲友 aller voir / rendre visite à",
+          "text": "在法国当代日常用法中，{v:visiter} 接地方、建筑、展览或房产：参观城市、博物馆、古迹或看房（visiter le château、visiter un appartement）。看望普通亲友则用 {v:aller voir} qqn、{v:passer voir} qqn（顺路看看）或较正式的 {v:rendre visite} {p:à} qqn（介词 à 不可省，不说 *rendre visite ses parents）。医生出诊、慈善探视及比利时 / 加拿大法语中 visiter 接人的用法见细节层。",
           "formula": [
             "{v:visiter} + 地方 / 机构（visiter un musée / un appartement）",
-            "看望亲友：{v:aller voir} / {v:passer voir} qqn；{v:rendre visite} {p:à} qqn"
+            "法国当代日常看望亲友：{v:aller voir} / {v:passer voir} qqn；{v:rendre visite} {p:à} qqn"
           ],
           "ex": [
             [
@@ -16626,7 +17382,12 @@
             [
               "Dimanche, je {v:vais voir} mes parents et elle {v:rend visite} {p:à} sa grand-mère.",
               "星期天我去看父母，她去看望外婆。",
-              "看望亲友用 aller voir 或 rendre visite à"
+              "日常看望亲友用 aller voir 或 rendre visite à"
+            ],
+            [
+              "Avant de rentrer, je {v:passe voir} mon oncle quelques minutes.",
+              "回家之前，我顺路去看看我舅舅几分钟。",
+              "顺路探望亲友用 passer voir"
             ]
           ]
         },
@@ -16635,10 +17396,10 @@
           "tier": "core",
           "group": "形容词、副词与程度",
           "h": "形容词 bon / mauvais / rapide vs 副词 bien / mal / vite",
-          "text": "{a:bon}、{a:mauvais}、{a:rapide} 是形容词，修饰名词或作表语，须随名词配合性数（un bon film、une voiture rapide）；{a:bien}、{a:mal}、{a:vite}（或 rapidement）是副词，修饰动词，不变形（elle chante bien、j'ai mal dormi、elle conduit vite，不说 *elle conduit rapide）。",
+          "text": "{a:bon}、{a:mauvais}、{a:rapide} 是形容词，修饰名词或作表语，须随名词配合性数（un bon film、une voiture rapide）；{a:bien}、{a:mal}、{a:vite}（或 rapidement）是副词，修饰动词，不变形（elle chante bien、j'ai mal dormi、elle conduit vite，不说 *elle conduit rapide）。常见词类例外：在 sentir {a:bon}、il fait {a:bon}、tenir {a:bon} 等固定搭配里，bon 作不变形副词，使用更自然；{a:bien} 也可作不变形表语或后置定语，表示人状态舒适或品行端正（être bien、se sentir bien、des gens bien），表达更稳妥。",
           "formula": [
-            "修饰名词（配合）：{a:bon} / {a:mauvais} / {a:rapide} + 名词",
-            "修饰动词（不变）：动词 + {a:bien} / {a:mal} / {a:vite}"
+            "修饰名词（配合）：{a:bon} / {a:mauvais} / {a:rapide} + 名词；修饰动词：{a:bien} / {a:mal} / {a:vite}",
+            "特殊搭配：sentir / il fait / tenir {a:bon}；être {a:bien} / des gens {a:bien}"
           ],
           "ex": [
             [
@@ -16650,6 +17411,21 @@
               "Sa voiture est {a:rapide}, mais elle ne conduit pas {a:vite}.",
               "她的车很快，但她开得不快。",
               "形容词 rapide 修饰车；副词 vite 修饰动词 conduire"
+            ],
+            [
+              "Il fait {a:bon} sur la terrasse et ces fleurs sentent {a:bon}.",
+              "露台上天气宜人，这些花闻起来很香。",
+              "il fait bon 与 sentir bon 中 bon 作不变形副词"
+            ],
+            [
+              "Nos voisins sont des gens {a:bien}, et je me sens {a:bien} dans ce quartier.",
+              "我们的邻居都是正派人，我在这个街区感到很舒心。",
+              "bien 作不变形表语 / 修饰语表品行好或状态舒适"
+            ],
+            [
+              "Nous sommes {a:bien} dans cet appartement lumineux, et l'équipe a tenu {a:bon} malgré la pluie.",
+              "我们在这套明亮的公寓里住得很舒心，团队顶着雨也坚持了下来。",
+              "être bien 中 bien 作不变形表语；tenir bon 中 bon 作不变形副词"
             ]
           ]
         },
@@ -16657,11 +17433,11 @@
           "id": "mc-tres-beaucoup",
           "tier": "core",
           "group": "形容词、副词与程度",
-          "h": "程度副词 très vs beaucoup",
-          "text": "{k:très} 修饰形容词和副词（très intéressant、très vite），不单独修饰动词；{k:beaucoup} 修饰动词（il travaille beaucoup），也可以用 {k:beaucoup de} + 名词表示数量（beaucoup de travail），或修饰比较级与 trop（beaucoup plus intéressant、beaucoup moins cher、beaucoup trop vite）。不能把两者叠用成 *très beaucoup，也不能用 *beaucoup intéressant 直接修饰原级形容词。",
+          "h": "程度副词 très vs beaucoup（含比较级与数量 de）",
+          "text": "{k:très} 修饰原级形容词、副词以及已形容词化的过去分词（très intéressant、très vite、très apprécié、très connu，搭配更自然），不单独修饰动词（不说 *très aimer）；{k:beaucoup} 修饰动词（il travaille beaucoup），也可接 {k:de} + 无冠词名词表示泛指数量（beaucoup de travail，详讲见 A1「部分冠词」；若指代带定冠词的特定集合则用 beaucoup des，如 beaucoup des invités），或修饰比较级与 trop（beaucoup plus intéressant、beaucoup moins cher、beaucoup / bien trop vite，不说 *très plus、*très trop）。不把两者叠用成 *très beaucoup，也不用 *beaucoup intéressant 直接修饰原级形容词。",
           "formula": [
-            "{k:très} + 形容词 / 副词（不说 *beaucoup intéressant）",
-            "动词 + {k:beaucoup}；{k:beaucoup de} + 名词；{k:beaucoup} + plus / moins / trop（不说 *très beaucoup）"
+            "{k:très} + 原级形容词 / 副词 / 形容词性分词（不说 *beaucoup intéressant、*très aimer）",
+            "动词 + {k:beaucoup}；{k:beaucoup de} + 无冠词名词；{k:beaucoup} / {k:bien} + 比较级 / trop（不说 *très beaucoup、*très plus）"
           ],
           "ex": [
             [
@@ -16672,7 +17448,27 @@
             [
               "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
               "他工作很多，但这个项目有意思得多。",
-              "名词前用 beaucoup de；比较级前用 beaucoup"
+              "泛指名词前用 beaucoup de；比较级前用 beaucoup"
+            ],
+            [
+              "Ce professeur est {k:très} apprécié et son livre est {k:très} connu.",
+              "这位老师很受好评，他的书也颇有名气。",
+              "已形容词化的过去分词前用 très 更自然"
+            ],
+            [
+              "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent.",
+              "这间教室实在太吵，但我们小组里的许多学生仍在这里学习。",
+              "trop 前用 beaucoup；限定集合前用 beaucoup des"
+            ],
+            [
+              "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue.",
+              "第二版好得多，而且短得多。",
+              "比较级 meilleure / moins 前可用 bien 或 beaucoup 加强"
+            ],
+            [
+              "Ce manteau est {k:bien} trop cher, mais l'autre modèle te va {k:beaucoup} mieux.",
+              "这件大衣实在太贵，但另一款你穿着好看得多。",
+              "trop 前除 beaucoup 外也可用 bien（bien trop）；比较级 mieux 前用 beaucoup 或 bien"
             ]
           ]
         },
@@ -16681,21 +17477,31 @@
           "tier": "advanced",
           "group": "高频语义与搭配辨析",
           "h": "avoir 状态短语的程度加强与 être chaud 陷阱",
-          "text": "avoir faim / soif / froid / chaud / peur / sommeil / mal / envie de 虽然含名词，但在法语中整体当感受短语用，加强程度固定加 {k:très}（不用 beaucoup，也不加冠词）：J'ai très faim、J'ai très peur、J'ai très mal au dos（书面也见 avoir grand-faim）。切忌把人的冷热说成 être：Je suis chaud 在口语里指「我对某事跃跃欲试」（有时甚至带性暗示），Je suis froid 指「我性格冷漠」，都不表示人觉得热或冷。",
+          "text": "avoir faim / soif / froid / chaud / peur / sommeil / mal / envie de 虽然含名词，但在法语中整体当感受短语用，加强程度最常用 {k:très}，也可用 vraiment、si、tellement 等（J'ai très faim、J'ai vraiment soif），标准法语不用 beaucoup 直接修饰（不说 *J'ai beaucoup faim）；若把名词扩展为带冠词和形容词的名词短语（avoir une grande faim、avoir une peur bleue），则按普通名词短语处理。人作主语表冷热须用 avoir：Je suis chaud / froid 另有别义（详见细节层）。",
           "formula": [
-            "{v:avoir} + {k:très} + faim / soif / froid / chaud / peur / sommeil / mal（不用 beaucoup）",
-            "人觉得热 / 冷 → J'{v:ai} chaud / froid（区别于 Je suis chaud / froid）"
+            "{v:avoir} + {k:très} / vraiment / si + faim / soif / froid / peur / mal（不说 *J'ai beaucoup faim）",
+            "名词扩展：avoir une grande faim；人觉得冷热 → J'{v:ai} froid / chaud"
           ],
           "ex": [
             [
               "Après deux heures de marche, j'{v:ai} {k:très} soif et {k:très} faim.",
               "步行两小时后，我非常渴也非常饿。",
-              "avoir soif / faim 加强程度用 très"
+              "avoir soif / faim 最常用 très 加强"
             ],
             [
               "Je suis tombé dans l'escalier et j'{v:ai} {k:très} mal au genou.",
               "我在楼梯上摔倒了，膝盖非常疼。",
-              "avoir mal 加强程度用 très，不用 beaucoup"
+              "avoir mal 加强程度不用 beaucoup"
+            ],
+            [
+              "Ce soir j'{v:ai} {k:vraiment} faim : j'ai une {a:grande} faim après ce voyage.",
+              "今晚我真饿：这趟旅行后我饿得厉害。",
+              "vraiment 也可加强，名词带冠词时可加形容词修饰"
+            ],
+            [
+              "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie d'aller à la mer.",
+              "我冷得发抖，而她非常想去海边。",
+              "除了 très 与 vraiment，也可用 si、tellement 加强感受短语"
             ]
           ]
         },
@@ -16704,7 +17510,7 @@
           "tier": "advanced",
           "group": "高频语义与搭配辨析",
           "h": "学会的本领 savoir vs 当下条件 pouvoir",
-          "text": "同样接动词不定式，{v:savoir} 指通过学习掌握的技能或本领（会游泳、会开车、会看乐谱），{v:pouvoir} 指此刻客观条件允许、身体状态容许或获得许可（与 B1「情态动词与动词短语」一致）。「会做但今天做不了」最能看出两者的分工。",
+          "text": "同样接动词不定式，{v:savoir} 指通过学习掌握的技能或本领（会游泳、会开车、会看乐谱），{v:pouvoir} 指此刻客观条件允许、身体状态容许或获得许可（与 B1「情态动词与动词短语」一致）。「会做但今天做不了」最能看出两者的分工。比利时等地区口语的 savoir 能力义见细节层。",
           "formula": [
             "{v:savoir} + 不定式（学会的本领）↔ {v:pouvoir} + 不定式（当下条件 / 许可）"
           ],
@@ -16718,6 +17524,11 @@
               "Excusez-moi, est-ce que je {v:peux} ouvrir la fenêtre ?",
               "打扰一下，我可以开一下窗户吗？",
               "请求许可 → pouvoir"
+            ],
+            [
+              "Elle {v:sait} conduire, mais sans permis elle ne {v:peut} pas louer de voiture.",
+              "她会开车，但没有驾照没法租车。",
+              "掌握技能用 savoir，客观条件限制用 pouvoir"
             ]
           ]
         },
@@ -16725,10 +17536,11 @@
           "id": "mc-cest-bon-bien",
           "tier": "advanced",
           "group": "高频语义与搭配辨析",
-          "h": "味道与身体感受 C'est bon vs 行为评价 C'est bien",
-          "text": "用 C'est 作泛指评价时（表语保持阳性单数）：{a:C'est bon} 用于评价食物饮品的味道好吃或身体感受舒适（Ce chocolat, c'est très bon !）；{a:C'est bien} 用于评价行为、习惯、作品、成绩或做法值得赞许（Lire chaque soir, c'est vraiment bien.）。",
+          "h": "味道 / 结束信号 C'est bon vs 行为评价 C'est bien",
+          "text": "用 C'est 作泛指评价时（表语保持阳性单数）：{a:C'est bon} 用于评价食物饮品味道好吃、身体感受舒适或有益处（c'est bon pour la santé），也在日常对话中表示「行了、够了、可以、搞定」（如倒茶时示意停下说 C'est bon, merci !）；{a:C'est bien} 用于评价行为、习惯、作品、成绩或做法值得赞许（Lire chaque soir, c'est vraiment bien）。在谈论有益健康、放松或结果令人满意等语境下，两者存在重叠读法（如 Dormir huit heures, c'est bon pour la santé 侧重对身体有益，c'est bien 侧重做法值得肯定），按侧重感受 / 益处还是行为评价选用更自然，不把两可语境判硬错。",
           "formula": [
-            "味道 / 身体感受 → C'est {a:bon}；行为 / 习惯 / 作品评价 → C'est {a:bien}"
+            "味道 / 身体感受 /「行啦、够啦」→ C'est {a:bon}",
+            "行为 / 习惯 / 作品评价 → C'est {a:bien}"
           ],
           "ex": [
             [
@@ -16740,6 +17552,16 @@
               "Tu viens au bureau à vélo tous les matins ? C'est très {a:bien} !",
               "你每天早上骑车上班？这真好！",
               "赞许某种习惯或做法 → C'est bien"
+            ],
+            [
+              "Tu veux encore un peu de café ? — Non, c'est {a:bon}, merci !",
+              "你还要一点咖啡吗？——不用，足够，谢谢！",
+              "日常对话中 C'est bon 表示「够、行、可以」"
+            ],
+            [
+              "Marcher trente minutes par jour, c'est {a:bon} pour la santé ; le faire régulièrement, c'est {a:bien} !",
+              "每天走三十分钟对健康有益；坚持这样做很值得肯定！",
+              "有益健康语境下 c'est bon（益处）与 c'est bien（习惯评价）存在重叠，侧重不同"
             ]
           ]
         },
@@ -16747,10 +17569,11 @@
           "id": "mc-aimer-degres",
           "tier": "advanced",
           "group": "高频语义与搭配辨析",
-          "h": "对人说「喜欢」的程度递进：aimer bien < aimer beaucoup < aimer",
-          "text": "当 {v:aimer} 的宾语是人时，不加副词反而程度最深：aimer qqn 通常指「爱」（爱情或至亲深爱）；加上 bien 反而冲淡语气，aimer bien qqn 只是友善的「有好感、挺喜欢」；aimer beaucoup qqn 介于两者之间，指对挚友或亲友的「非常喜欢」。对食物或事物则正常递增（j'aime bien / beaucoup le jazz）。",
+          "h": "aimer 加副词对人和事物的语用差别",
+          "text": "当 {v:aimer} 的宾语是人时，不加副词的 aimer qqn 通常表「爱」（爱情或至亲深爱），加上 bien 反而冲淡语气：aimer {a:bien} qqn 弱于 aimer qqn，只表示友善的「有好感、挺喜欢」；aimer {a:beaucoup} qqn 的深浅随关系与语境而定（常用来对挚友、亲人或长辈表达深厚情谊而不涉爱情，并不机械对应固定等级）。对食物、音乐、活动等事物时，aimer、aimer bien、aimer beaucoup 与 adorer 程度差较小，按喜爱程度选用更自然。",
           "formula": [
-            "对人：aimer {a:bien}（有好感）< aimer {a:beaucoup}（很喜欢，偏友情）< {v:aimer}（爱）"
+            "对人：aimer {a:bien} qqn（好感、挺喜欢）弱于 {v:aimer} qqn（爱）；aimer {a:beaucoup} 随关系语境而定",
+            "对事物：aimer / aimer bien / aimer beaucoup / adorer（按喜爱程度自然递进）"
           ],
           "ex": [
             [
@@ -16761,42 +17584,62 @@
             [
               "Antoine est mon meilleur ami, je l'{v:aime beaucoup}.",
               "安托万是我最好的朋友，我很喜欢他。",
-              "对挚友的深厚喜欢而非爱情 → aimer beaucoup"
+              "对挚友的深厚情谊用 aimer beaucoup"
+            ],
+            [
+              "J'{v:aime bien} le jazz, j'{v:aime beaucoup} le théâtre et j'{v:adore} le chocolat noir.",
+              "我挺喜欢爵士乐，很喜欢戏剧，而且酷爱黑巧克力。",
+              "对事物正常表达喜爱程度"
             ]
           ]
         },
         {
           "id": "mc-an-jour-duree",
           "tier": "advanced",
-          "group": "时间、新旧与携带",
-          "h": "时间单位短形（an / jour / matin / soir）vs 过程长形（année / journée / matinée / soirée）",
-          "text": "短形（阳性：an、jour、matin、soir）偏重时间刻度与计数，用于数词后、年龄、频率（vingt ans、trois jours、tous les matins、deux fois par an）。长形（阴性：année、journée、matinée、soirée）强调整段持续的过程与内容，常与 tout、序数词、描述性形容词及 quelques / plusieurs 连用（toute la journée、en deuxième année、une belle soirée、quelques années）。注意 chaque jour 与 chaque année 都很常用，l'an dernier / l'année dernière 与 l'an prochain / l'année prochaine 均可。",
+          "group": "时间、新旧、携带与感官",
+          "h": "短形 an / jour vs 长形 année / journée",
+          "text": "表达年龄只用短形 {a:ans}（不说 *Il a vingt années），单纯计数与频率也常用阳性短形 an、jour、matin、soir（trois jours、tous les matins、deux fois par an）。强调整段持续过程，或带 tout、序数词、描述性形容词时用阴性长形 {a:année}、{a:journée}、matinée、soirée（toute la journée、une belle soirée，不说 *toute la jour）；带 quelques / plusieurs 时按搭配区分（如 quelques jours、plusieurs jours 常用短形，而 quelques années、plusieurs années 常用长形）。注意边界：数词后强调漫长时长或带形容词时，用 années / journées 同样合法（trois longues années、dix années de travail），只是纯计数推荐短形；chaque 与 dernier / prochain 并不固定绑定长短形（chaque jour 与 chaque année、l'an dernier 与 l'année dernière 均常见）。书面语的 tout le jour 见细节层。",
           "formula": [
-            "数词 / 年龄 / tous les / par → an、jour、matin、soir",
-            "toute la / 形容词 / 序数词 / quelques → année、journée、matinée、soirée"
+            "年龄只用 {a:ans}（*Il a vingt années）；纯计数 / tous les / par 推荐短形 an、jour、matin、soir",
+            "toute la / 形容词 / 序数词 → 阴性长形（*toute la jour）；数词 + 过程 / 形容词可用 années"
           ],
           "ex": [
             [
               "Il a vingt {a:ans} et il a passé toute l'{a:année} à Lyon.",
               "他二十岁，整年都在里昂度过。",
-              "年龄计数用 ans；toute l' 强调一整年过程用 année"
+              "年龄用 ans；toute l' 强调一整年过程用 année"
             ],
             [
               "J'ai travaillé toute la {a:journée}, puis nous avons passé une belle {a:soirée}.",
               "我工作了一整天，然后我们度过了一个美好的夜晚。",
               "toute la 与形容词 belle 引出长形 journée / soirée"
+            ],
+            [
+              "Ils ont travaillé ensemble pendant trois longues {a:années}.",
+              "他们一起工作了漫长的三年。",
+              "数词后强调整段时长或带形容词，用 années 合法"
+            ],
+            [
+              "Chaque {a:jour}, il court au parc ; l'{a:an} dernier il a couru dix kilomètres, et l'{a:année} dernière sa sœur l'a accompagné.",
+              "他每天去公园跑步；去年他跑了十公里，去年他妹妹也陪他参加了。",
+              "chaque 与 dernier 两形均常见（l'an dernier / l'année dernière）"
+            ],
+            [
+              "Elle travaille tous les {a:matins} et tous les {a:soirs}, mais dimanche, elle a passé toute la {a:matinée} au marché.",
+              "她每天早上和晚上都要工作，但周日她整个上午都在集市里度过。",
+              "频率用短形 matins / soirs；toute la 强调整段上午过程用阴性长形 matinée"
             ]
           ]
         },
         {
           "id": "mc-neuf-nouveau",
           "tier": "advanced",
-          "group": "时间、新旧与携带",
-          "h": "nouveau（新换的、前置）vs neuf（全新未用、后置）",
-          "text": "{a:nouveau}（阴性 nouvelle，元音 / 哑音 h 开头阳性单数名词前用 nouvel）通常放在名词前，表示「新换的、新来的、另一个、新款」，既可修饰人也可修饰物（mon nouveau collègue、ma nouvelle voiture——刚换的车可以是二手的）；{a:neuf}（阴性 neuve）放在名词后，专指刚造出来、未曾用过的「全新」物品（une voiture neuve），不用于形容人（与 B1「形容词的位置」一致）。固定问候 Quoi de neuf ? 意为「有什么新鲜事？」。",
+          "group": "时间、新旧、携带与感官",
+          "h": "nouveau（新换、前置）vs neuf（全新 / 创新、后置）",
+          "text": "{a:nouveau}（阴性 nouvelle，元音 / 哑音 h 开头阳性单数名词前用 nouvel）通常前置，表示「新换的、新来的、另一个、新款」，既可修饰人也可修饰物（mon nouveau collègue、ma nouvelle voiture——刚换的车可以是二手的；详讲见 B1「形容词的位置」）。{a:neuf}（阴性 neuve）后置，除指刚造出来、未曾用过的全新物品（une voiture neuve）外，也常修饰抽象名词表示「崭新的、有新意的」（une idée neuve、un regard neuf，表达创新义更自然）；表达「新来的同事 / 老师」这一义时须用前置 nouveau，neuf 不表此义（书面里 un homme neuf 另有「新人 / 毫无经验或焕然一新之人」义）。固定问候 Quoi de neuf ? 见细节层。",
           "formula": [
             "{a:nouveau} / nouvel / nouvelle + 名词（新换的、新来的，前置）",
-            "名词 + {a:neuf} / neuve（全新未用过的物品，后置）"
+            "名词 + {a:neuf} / neuve（全新未用或抽象创新义，后置；「新来的」义用前置 nouveau）"
           ],
           "ex": [
             [
@@ -16808,18 +17651,28 @@
               "Je te présente mon {a:nouveau} collègue ; il a acheté un vélo {a:neuf}.",
               "给你介绍我的新同事；他买了一辆全新自行车。",
               "人用前置 nouveau；全新物品用后置 neuf"
+            ],
+            [
+              "Cette jeune chercheuse propose une idée {a:neuve} et un regard {a:neuf} sur le climat.",
+              "这位年轻学者对气候问题提出崭新想法与全新视角。",
+              "neuf 修饰抽象名词表创新、新颖"
+            ],
+            [
+              "Nous avons emménagé dans notre {a:nouvel} appartement ce mois-ci : il n'est pas {a:neuf}, mais il est très lumineux.",
+              "我们这个月搬进了新换的公寓：它不是全新的，但非常明亮。",
+              "阳性单数名词 appartement 以元音开头，前置 nouveau 须改为 nouvel"
             ]
           ]
         },
         {
           "id": "mc-amener-apporter",
           "tier": "advanced",
-          "group": "时间、新旧与携带",
-          "h": "带人 / 动物 amener / emmener vs 带物 apporter / emporter",
-          "text": "中文都说「带」，法语先区分带的是自己会走的「人 / 动物」还是用手拿的「物」，再按前缀区分「带来（a-，朝向目的地或说话人）」与「带走（em-，离开出发地）」：带人来用 {v:amener}，带人走用 {v:emmener}；带物来用 {v:apporter}，带物走用 {v:emporter}（餐厅常见 plats à emporter「外带餐点」）。",
+          "group": "时间、新旧、携带与感官",
+          "h": "带人 / 可引导物 amener / emmener vs 带物 apporter / emporter",
+          "text": "法语「带」先区分对象能否自己走动或被驾驶引导，再按前缀区分「朝向目的地带来（a-）」与「离开出发地带走（em-）」：人、动物，以及可驾驶或牵引移动的对象（如 amener sa voiture au garage）用 {v:amener} / {v:emmener}；用手拿取携带的物品用 {v:apporter} / {v:emporter}（如 plats à emporter）。日常口语中常听见用 amener 搭配随身物品，但在标准正式写作里带物品推荐用 apporter / emporter。",
           "formula": [
-            "带人 / 动物：{v:amener}（带来）↔ {v:emmener}（带走）",
-            "带东西：{v:apporter}（带来）↔ {v:emporter}（带走）"
+            "人、动物、可引导物：{v:amener}（带来）↔ {v:emmener}（带走）",
+            "手拿物品（正式推荐）：{v:apporter}（带来）↔ {v:emporter}（带走）"
           ],
           "ex": [
             [
@@ -16831,29 +17684,255 @@
               "Tu peux {v:amener} ton ami samedi, mais n'oublie pas d'{v:emporter} ton parapluie !",
               "周六你可以带朋友来，但别忘记把雨伞带走！",
               "带人来用 amener；带物走用 emporter"
+            ],
+            [
+              "Demain matin, j'{v:amène} ma voiture au garage, puis j'{v:apporte} le dossier au bureau.",
+              "明早我把车开去修理厂，然后把文件带到办公室。",
+              "可驾驶的车辆可用 amener，手拿文件推荐 apporter"
+            ],
+            [
+              "À l'oral on entend « J'{v:amène} le gâteau », mais à l'écrit soigné on préfère « J'{v:apporte} le gâteau ».",
+              "口语里常听到「我带蛋糕来」用 amener，但在正式书面语里推荐改用 apporter。",
+              "口语 amener + 随身物 vs 正式写作推荐 apporter"
             ]
           ]
         },
         {
           "id": "mc-voir-entendre-sens",
-          "tier": "detail",
-          "group": "感官动词辨析",
-          "h": "无意感官结果 voir / entendre vs 主动动作 regarder / écouter",
-          "text": "视觉和听觉在法语里严格区分「感官自然接收到（结果）」与「有意识地把注意力投过去（动作）」：{v:voir} 是「看见」，{v:regarder} 是「看、注视」；{v:entendre} 是「听见」，{v:écouter} 是「听、倾听」。另外注意这四个动词都直接接宾语，不加介词（见 B2「动词后面接什么介词」）。",
+          "tier": "advanced",
+          "group": "时间、新旧、携带与感官",
+          "h": "感官结果 voir / entendre vs 主动动作 regarder / écouter",
+          "text": "视觉和听觉区分「感官自然接收到（结果）」与「有意识地把注意力投过去（动作）」：{v:voir} 是「看见」，{v:regarder} 是「看、注视」；{v:entendre} 是「听见」，{v:écouter} 是「听、倾听」。四个动词都是直接及物动词，直接接宾语不加介词（如 écouter la radio，不加 à）。常见边界搭配：去影院看电影或看演出习惯说 {v:voir} un film / une pièce（在家看电视屏幕常说 regarder un film à la télé），表示「听说」固定用 {v:entendre parler de}，按习惯搭配选用更自然。",
           "formula": [
-            "自然接收到（结果）：{v:voir}（看见）、{v:entendre}（听见）",
-            "主动专注（动作）：{v:regarder}（看）、{v:écouter}（听）"
+            "自然接收（结果）：{v:voir} / {v:entendre}；主动专注（动作）：{v:regarder} / {v:écouter}（均直连宾语）",
+            "高频搭配：{v:voir} un film au cinéma · {v:entendre parler de} qqch / qqn"
           ],
           "ex": [
             [
               "J'{v:entends} de la musique dans la rue, mais je n'{v:écoute} pas la radio.",
               "我听见街上有音乐声，但我没在听广播。",
-              "无意入耳用 entendre；主动收听用 écouter"
+              "无意入耳用 entendre；主动收听用 écouter（直连宾语）"
             ],
             [
               "Regarde bien ce tableau : tu {v:vois} la signature en bas à droite ?",
               "仔细看这幅画：你看见右下角的签名吗？",
               "主动注视用 regarder；看到结果用 voir"
+            ],
+            [
+              "Ce soir, nous allons {v:voir} un film au cinéma ; tu as déjà {v:entendu parler de} ce réalisateur ?",
+              "今晚我们去影院看电影；你听说过这位导演吗？",
+              "去影院看片用 voir un film；「听说」用 entendre parler de"
+            ]
+          ]
+        },
+        {
+          "id": "mc-partir-sortir-quitter",
+          "tier": "advanced",
+          "group": "离开、相遇、学习与常用搭配",
+          "h": "离开与外出：partir / sortir / quitter",
+          "text": "三者都常译作「离开 / 出去」，句法结构严格不同：{v:quitter} 是直接及物动词，后面必须接离开的地点或人作直接宾语（quitter Paris、quitter la salle、quitter un ami）；{v:partir} 不带离去地点作直接宾语（不说 *Je pars la maison），须加介词 de 表起点（partir de la maison）、加 pour 表目的地（partir pour Lyon）或单用表动身出发；{v:sortir} 强调从室内走到室外、从封闭处出来（sortir de la maison）或外出消遣（sortir avec des amis），按「动身离开」还是「出门外出」区分更自然。",
+          "formula": [
+            "{v:quitter} + 直接宾语（quitter la maison / Paris）",
+            "{v:partir}（单用 / {p:de} 起点 / {p:pour} 目的地，不说 *Je pars la maison）；{v:sortir}（出门 / {p:de} 出来 / 外出玩）"
+          ],
+          "ex": [
+            [
+              "Je {v:quitte} le bureau à dix-huit heures et je {v:pars} pour Lyon demain matin.",
+              "我十八点离开办公室，明天一早动身去里昂。",
+              "quitter 直接接宾语；partir 用 pour 引出目的地"
+            ],
+            [
+              "Il {v:part} de la maison très tôt, puis il {v:sort} du métro devant la gare.",
+              "他一早从家里动身，随后从地铁站出来到火车站前。",
+              "partir de 表出发起点；sortir de 表从封闭空间出来"
+            ],
+            [
+              "Vendredi soir, nous {v:sortons} avec des collègues dans le centre.",
+              "周五晚上我们和同事一起去市中心聚会。",
+              "sortir 表外出消遣更自然"
+            ]
+          ]
+        },
+        {
+          "id": "mc-rencontrer-retrouver",
+          "tier": "advanced",
+          "group": "离开、相遇、学习与常用搭配",
+          "h": "见面与重逢：rencontrer vs retrouver",
+          "text": "{v:rencontrer} 多用于初次结识、路上偶遇（rencontrer un ami par hasard），也可用于正式会晤或按日程会见客户、合作者（rencontrer un client）；{v:retrouver} 强调「再次见到认识的人、按约会合、重逢」或「找回丢失的物品」（retrouver ses amis au café、retrouver ses clés）。两者并非机械等同于「偶遇 vs 约见」，判断关键在于是否突出重逢会合或失而复得。",
+          "formula": [
+            "{v:rencontrer} qqn（初识、偶遇或正式会晤）",
+            "{v:retrouver} qqn / qqch（与熟人约见重逢、会合或找回失物）"
+          ],
+          "ex": [
+            [
+              "J'ai {v:rencontré} ma femme pendant mes études à Toulouse.",
+              "我是在图卢兹求学期间认识我妻子的。",
+              "初次结识 → rencontrer"
+            ],
+            [
+              "Demain matin, la directrice {v:rencontre} deux clients étrangers au siège.",
+              "明早女主任在总部会见两位外国客户。",
+              "正式商务会晤同样可用 rencontrer"
+            ],
+            [
+              "Je {v:retrouve} mes amis devant le cinéma à vingt heures, et j'ai enfin {v:retrouvé} mes clés.",
+              "我二十点在电影院门口和朋友们会合，而且我终于找回了自己的钥匙。",
+              "与熟人会合及找回物品 → retrouver"
+            ]
+          ]
+        },
+        {
+          "id": "mc-apprendre-enseigner",
+          "tier": "advanced",
+          "group": "离开、相遇、学习与常用搭配",
+          "h": "学习与教授：apprendre（学 / 教）vs enseigner",
+          "text": "{v:apprendre} 同时表示「学」和「教」，由句法论元决定词义：{v:apprendre} qqch / apprendre {p:à} + 不定式 = 自己学习（J'apprends le français / à nager）；{v:apprendre} qqch {p:à} qqn / apprendre {p:à} qqn {p:à} + 不定式 = 教某人（Elle apprend le piano à son fils），也可表「得知 / 告知」。{v:enseigner} 只表示「教授、任教」（enseigner l'histoire à des lycéens），偏正式职业或学科教学，说明教师职务或系统授课时用 enseigner 更自然。",
+          "formula": [
+            "学：{v:apprendre} qqch / à + 不定式；教：{v:apprendre} qqch {p:à} qqn",
+            "职业 / 学科任教：{v:enseigner} (qqch) {p:à} qqn"
+          ],
+          "ex": [
+            [
+              "Claire {v:apprend} l'italien depuis un an et elle {v:apprend} à jouer du violoncelle.",
+              "克莱尔学意大利语一年了，同时在学拉大提琴。",
+              "不带间接宾语人 → apprendre = 学习"
+            ],
+            [
+              "Mon grand-père {v:apprend} les échecs {p:à} ma petite sœur chaque dimanche.",
+              "我爷爷每个星期天教我妹妹下国际象棋。",
+              "带 à qqn → apprendre = 教某人"
+            ],
+            [
+              "Monsieur Moreau {v:enseigne} la géographie dans un lycée de Nantes.",
+              "莫罗先生在南特一所高中教授地理。",
+              "职业或学科教学用 enseigner 更自然"
+            ]
+          ]
+        },
+        {
+          "id": "mc-poser-question",
+          "tier": "advanced",
+          "group": "离开、相遇、学习与常用搭配",
+          "h": "提问固定搭配：poser une question vs demander",
+          "text": "法语里表达「提问题」固定用 {v:poser} une question（{p:à} qqn），不能按中文或英语直译成 *demander une question。{v:demander} 后直接接想要获知或请求的具体内容、物或间接疑问从句（demander un renseignement、demander son chemin、demander l'heure、demander si le musée est ouvert）。",
+          "formula": [
+            "提问：{v:poser} une question ({p:à} qqn)（不说 *demander une question）",
+            "询问具体内容 / 请求：{v:demander} + 名词（un renseignement、son chemin）/ si / où 从句"
+          ],
+          "ex": [
+            [
+              "Excusez-moi, je peux vous {v:poser} une question ?",
+              "打扰一下，我可以问您一个问题吗？",
+              "接 question 固定用 poser"
+            ],
+            [
+              "Les touristes {v:demandent} leur chemin au boulanger.",
+              "游客们向面包店老板问路。",
+              "具体问路或要信息用 demander + 名词"
+            ],
+            [
+              "L'étudiante {v:demande} si la bibliothèque reste ouverte le samedi.",
+              "这位女学生询问图书馆周六是否继续开放。",
+              "demander 直接接 si 间接疑问从句"
+            ]
+          ]
+        },
+        {
+          "id": "mc-passer-depenser",
+          "tier": "advanced",
+          "group": "离开、相遇、学习与常用搭配",
+          "h": "花时间 passer vs 花钱 dépenser",
+          "text": "中文都说「花」，法语按词义与宾语区分动词：中性地「度过、陪伴、花时间做某事」用 {v:passer}（passer du temps avec sa famille、passer deux heures à réviser、passer ses vacances en Bretagne）；{v:dépenser} 主要用于花费金钱、预算或消耗精力资源（dépenser de l'argent、dépenser cinquante euros、dépenser beaucoup d'énergie），词典中也收 dépenser son temps / du temps 表「耗费、消耗时间」（偏消耗或浪费义），日常说中性度过或陪伴时间不混用 dépenser。",
+          "formula": [
+            "中性度过 / 陪伴 / 花时间做某事：{v:passer} + 时间（du temps、deux heures à + 不定式）",
+            "花钱 / 耗费消耗资源：{v:dépenser} + 金钱、精力（引申义亦见耗费时间）"
+          ],
+          "ex": [
+            [
+              "Nous {v:passons} deux heures par semaine à lire des articles en français.",
+              "我们每周花两小时读法语文章。",
+              "宾语是时间 deux heures → passer"
+            ],
+            [
+              "Il {v:dépense} trop d'argent en vêtements et peu en livres.",
+              "他在衣服上花钱太多，买书却很少。",
+              "宾语是金钱 de l'argent → dépenser"
+            ],
+            [
+              "J'ai {v:passé} un excellent week-end sans {v:dépenser} beaucoup d'argent.",
+              "我度过了一个很棒的周末，而且没花多少钱。",
+              "同句对照：度过周末用 passer，花钱用 dépenser"
+            ]
+          ]
+        },
+        {
+          "id": "mc-visiter-savoir-variants",
+          "tier": "detail",
+          "group": "地域、书面与次生义辨认",
+          "h": "地域与书面变体：visiter qqn、比利时 savoir、tout le jour",
+          "text": "若干常被误当硬错的表达其实在特定语域或法语区合法，阅读与听力中读到能认即可：在职业、慈善或宗教探视（Le médecin visite ses patients、visiter les malades）以及比利时、瑞士、加拿大法语中，visiter 可接人表拜访；比利时法语口语常用 savoir 代替 pouvoir 表客观能力（Tu sais m'aider ?）；书面语见 avoir grand-faim、avoir grand-soif、avoir grand-peur 加强感受；文学与书面语中 tout le jour（整日）为词典收录用法，并非杜撰错词。",
+          "formula": [
+            "职业 / 地区：{v:visiter} ses patients · 比利时口语 Tu {v:sais} m'aider ?（读到能认）",
+            "书面语：avoir {a:grand-faim} / {a:grand-peur} · {a:tout le jour}（读到能认）"
+          ],
+          "ex": [
+            [
+              "Chaque matin, le médecin {v:visite} ses patients dans le service de cardiologie.",
+              "每天早上，医生在心内科病房巡视病人。",
+              "医疗巡诊语境下 visiter + 人合法，读到能认"
+            ],
+            [
+              "En Belgique, on entend couramment « Tu {v:sais} me passer le sel ? » pour demander si c'est possible.",
+              "在比利时常听见用 savoir 表达「你能把盐递给我吗」。",
+              "比利时法语地域用法，读到能认"
+            ],
+            [
+              "Dans ce récit classique, le voyageur marche {a:tout le jour} et finit par avoir {a:grand-faim}.",
+              "在这篇古典叙事里，旅人走上一整天，最终饥肠辘辘。",
+              "文学书面语 tout le jour 与 avoir grand-faim，读到能认"
+            ],
+            [
+              "Après cette longue traversée du désert, ils avaient {a:grand-soif} et {a:grand-peur} de se perdre.",
+              "横穿漫长沙漠后，他们渴极了，也非常害怕迷路。",
+              "书面语固定表达 avoir grand-soif / grand-peur，读到能认"
+            ],
+            [
+              "Au Québec ou en Belgique, on entend naturellement : « Dimanche, je vais {v:visiter} mes parents. »",
+              "在魁北克或比利时，常能自然听到用 visiter 表看望父母。",
+              "比 / 瑞 / 加法语地域用法，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "mc-verb-secondary-senses",
+          "tier": "detail",
+          "group": "地域、书面与次生义辨认",
+          "h": "次生义与习惯表达：rentrer / retourner、être chaud、Quoi de neuf",
+          "text": "部分本点高频词另有常见次生义或固定表达，读到能认即可：rentrer 作及物动词表「把……拿进屋 / 停进车库」（rentrer la voiture、rentrer le linge），也可表「走进房间」；retourner 作及物动词表「翻面、翻转」（retourner la crêpe）；人作主语时 être chaud 口语表「对某事跃跃欲试」（Je suis chaud pour venir），être froid 表「性格冷淡」；固定问候 Quoi de neuf ? 表「有什么新鲜事？」，remettre à neuf 表「翻新如初」；书面语里 entendre 还可表「理解、打算」（J'entends bien votre argument）。",
+          "formula": [
+            "及物义：{v:rentrer} la voiture（停进车库）· {v:retourner} la crêpe（翻面）",
+            "习惯义：être {a:chaud}（跃跃欲试）· Quoi de {a:neuf} ? · J'{v:entends} bien（我明白）"
+          ],
+          "ex": [
+            [
+              "Il va pleuvoir : je {v:rentre} le linge et je {v:retourne} la crêpe dans la poêle.",
+              "天快下雨：我把衣服收进屋，再把锅里的可丽饼翻面。",
+              "rentrer 与 retourner 的及物次生义，读到能认"
+            ],
+            [
+              "On organise une randonnée dimanche, tu {v:es} {a:chaud} ? — Salut, quoi de {a:neuf} ?",
+              "周日我们组织徒步，你有兴致吗？——嗨，近来有什么新鲜事？",
+              "être chaud（跃跃欲试）与 Quoi de neuf ?，读到能认"
+            ],
+            [
+              "Après les travaux, l'atelier est remis à {a:neuf} ; j'{v:entends} bien garder ce style sobre.",
+              "施工之后，工作室焕然一新；我确实打算保留这种简约风格。",
+              "remettre à neuf 与 entendre 表「打算、明白」，读到能认"
+            ],
+            [
+              "Au premier abord, ce directeur {v:est} assez {a:froid}, mais il reste très juste.",
+              "初见时这位主任显得颇为冷淡，但他处事很公道。",
+              "人作主语时 être froid 表「态度冷淡」，区别于感觉冷的 avoir froid"
             ]
           ]
         }
@@ -16872,51 +17951,63 @@
           "rows": [
             [
               "冷 / 饿 / 年龄",
-              "{v:avoir} + 无冠词名词",
+              "{v:avoir} + 无冠词名词（常用 très）",
               "天气 il {v:fait} / 存在 il y {v:a}",
               "人的感觉 vs 天气 / 存在"
             ],
             [
-              "知道 / 会",
+              "知道 / 会 / 能",
               "{v:savoir} + 不定式 / 从句",
-              "{v:connaître} + 名词",
-              "看后面接什么成分"
-            ],
-            [
-              "会 / 能",
-              "{v:savoir}（学会的本领）",
-              "{v:pouvoir}（当下条件 / 许可）",
-              "长期技能 vs 此刻条件"
+              "{v:connaître} + 名词；{v:pouvoir}（条件）",
+              "补语类型与本领 vs 条件"
             ],
             [
               "去 / 来 / 回",
               "{v:aller} / {v:retourner}（别处）",
-              "{v:venir} / {v:revenir}（说话人侧）/ {v:rentrer}（家）",
+              "{v:venir} / {v:revenir}（这里）/ {v:rentrer}（家）",
               "看说话人立足点"
             ],
             [
-              "带",
-              "带人 {v:amener} / {v:emmener}",
-              "带物 {v:apporter} / {v:emporter}",
-              "先分人物，再分来去"
+              "离开 / 见面",
+              "{v:quitter} + 直宾；{v:retrouver}（重逢约见）",
+              "{v:partir} (de) / {v:sortir}；{v:rencontrer}（初识会面）",
+              "是否带直宾 / 是否重逢"
             ],
             [
-              "看 / 参观",
+              "参观 / 看望",
               "{v:visiter} + 地方",
               "{v:aller voir} / {v:rendre visite} {p:à} + 亲友",
-              "地方 vs 亲友"
+              "法国当代日常：地方 vs 亲友"
+            ],
+            [
+              "带人 / 带物",
+              "人、动物、可引导物 {v:amener} / {v:emmener}",
+              "手拿物品 {v:apporter} / {v:emporter}",
+              "先分对象，再分来去"
             ],
             [
               "好 / 很",
-              "{a:bon}（名）/ {k:très}（形副）",
-              "{a:bien}（动）/ {k:beaucoup}（动、de+名）",
-              "修饰名词还是动词"
+              "{a:bon}（名）/ {k:très}（原级形副）",
+              "{a:bien}（动）/ {k:beaucoup}（动、比较级、de+名）",
+              "修饰对象与是否比较级"
             ],
             [
               "新 / 年与天",
-              "{a:nouveau}（前置新换）/ an、jour（计数）",
-              "{a:neuf}（后置全新）/ année、journée（过程）",
-              "全新与否 / 刻度 vs 过程"
+              "{a:nouveau}（前置新换）/ an、jour（年龄计数）",
+              "{a:neuf}（后置全新或创新）/ année、journée（过程）",
+              "新换 vs 全新 / 刻度 vs 过程"
+            ],
+            [
+              "看与听 / 学与教",
+              "结果 {v:voir} / {v:entendre}；教 {v:enseigner}",
+              "专注 {v:regarder} / {v:écouter}；{v:apprendre} 学 / 教",
+              "结果 vs 专注 / 句法论元"
+            ],
+            [
+              "提问 / 花费",
+              "{v:poser} une question；{v:passer} du temps",
+              "{v:demander} + 内容；{v:dépenser} de l'argent",
+              "固定动词搭配"
             ]
           ]
         },
@@ -16938,13 +18029,13 @@
           "headers": [
             "短语",
             "意思",
-            "程度加强"
+            "程度加强（常用 très / vraiment / si）"
           ],
           "rows": [
             [
               "{v:avoir} faim / soif",
               "饿 / 渴",
-              "avoir {k:très} faim / soif"
+              "avoir {k:très} / vraiment faim"
             ],
             [
               "{v:avoir} chaud / froid",
@@ -16954,7 +18045,7 @@
             [
               "{v:avoir} peur / honte",
               "害怕 / 羞愧",
-              "avoir {k:très} peur"
+              "avoir {k:très} peur / une peur bleue"
             ],
             [
               "{v:avoir} sommeil",
@@ -16977,26 +18068,52 @@
               "avoir {k:très} envie de"
             ]
           ],
-          "note": "Je suis chaud 在口语里指「跃跃欲试」，Je suis froid 指「性格冷漠」，不表示人觉得冷热。"
+          "note": "标准语不用 beaucoup 直接修饰上述感受名词；Je suis chaud / froid 另有口语与性格义（见细节层）。"
         },
         {
           "title": "带人与带物四动词对照",
           "tag": "mc-amener-apporter",
           "headers": [
             "对象",
-            "带来（朝向这里 / 目的地）",
-            "带走（离开这里）"
+            "带来（朝向目的地）",
+            "带走（离开出发地）"
           ],
           "rows": [
             [
-              "人、动物",
-              "{v:amener}：J'amène mon ami.",
+              "人、动物、可引导移动的物",
+              "{v:amener}：J'amène mon ami / ma voiture.",
               "{v:emmener}：J'emmène les enfants à l'école."
             ],
             [
-              "东西",
+              "手拿物品（正式写作推荐）",
               "{v:apporter}：J'apporte le dessert.",
               "{v:emporter}：Plats à emporter."
+            ]
+          ]
+        },
+        {
+          "title": "离开与外出三动词结构对照",
+          "tag": "mc-partir-sortir-quitter",
+          "headers": [
+            "动词",
+            "句法结构",
+            "例"
+          ],
+          "rows": [
+            [
+              "{v:quitter}",
+              "必须带直接宾语（地点或人）",
+              "Il quitte Paris / la salle."
+            ],
+            [
+              "{v:partir}",
+              "单用，或加 de（起点）/ pour（目的地）",
+              "Il part de Lyon pour Nice."
+            ],
+            [
+              "{v:sortir}",
+              "从室内出来（de）或外出消遣",
+              "Elle sort de chez elle / avec des amis."
             ]
           ]
         }
@@ -17011,25 +18128,25 @@
         {
           "wrong": "Je connais qu'il habite à Lyon.",
           "right": "Je {v:sais} qu'il habite à Lyon.",
-          "why": "中文都说「知道」。connaître 只接名词宾语；后面接 que 从句或不定式时用 savoir。",
+          "why": "中文都说「知道」。connaître 接名词宾语；后面接 que 从句或不定式时用 savoir。",
           "tag": "mc-savoir-connaitre"
         },
         {
-          "wrong": "Ce week-end, je visite mes grands-parents.",
-          "right": "Ce week-end, je {v:rends visite} {p:à} mes grands-parents.",
-          "why": "受英语 visit my grandparents 影响用了 visiter。日常看望亲友用 rendre visite à 或 aller voir。",
+          "wrong": "À Lyon, ce week-end, je visite mes grands-parents pour dîner.",
+          "right": "À Lyon, ce week-end, je {v:rends visite} {p:à} mes grands-parents pour dîner.",
+          "why": "法国当代日常语境下，受英语 visit 影响对亲友用了 visiter。日常看望亲友用 rendre visite à 或 aller voir。",
           "tag": "mc-visiter-aller-voir"
         },
         {
           "wrong": "J'ai beaucoup faim.",
           "right": "J'ai {k:très} faim.",
-          "why": "看到 faim 是名词就用了 beaucoup。avoir faim / froid / peur / mal 等状态短语习惯用 très 加强。",
+          "why": "看到 faim 是名词就用了 beaucoup。avoir faim / froid / peur / mal 等状态短语常用 très、vraiment 等加强，标准语不用 beaucoup。",
           "tag": "mc-avoir-tres-etats"
         },
         {
           "wrong": "Il fait chaud, je suis chaud.",
           "right": "Il fait chaud, j'{v:ai} chaud.",
-          "why": "按英语 I am hot 用了 être。人觉得热用 avoir chaud；Je suis chaud 在口语里指「跃跃欲试」，意思完全不同。",
+          "why": "按英语 I am hot 用了 être。人觉得热用 avoir chaud；Je suis chaud 在口语里指「跃跃欲试」，意思不同。",
           "tag": "mc-avoir-tres-etats"
         },
         {
@@ -17047,8 +18164,56 @@
         {
           "wrong": "J'apporte mes enfants à l'école.",
           "right": "J'{v:emmène} mes enfants à l'école.",
-          "why": "中文「带孩子」「带东西」都用「带」。法语带人走用 emmener，apporter / emporter 用于东西。",
+          "why": "中文「带孩子」「带东西」都用「带」。法语带人离开出发地用 emmener，apporter / emporter 用于手拿物品。",
           "tag": "mc-amener-apporter"
+        },
+        {
+          "wrong": "Dimanche, je vais rendre visite mes parents.",
+          "right": "Dimanche, je vais {v:rendre visite} {p:à} mes parents.",
+          "why": "漏掉了固定介词 à。rendre visite 后面必须接 à + 人。",
+          "tag": "mc-visiter-aller-voir"
+        },
+        {
+          "wrong": "Elle conduit rapide sur l'autoroute.",
+          "right": "Elle conduit {a:vite} sur l'autoroute.",
+          "why": "用形容词 rapide 修饰了动词 conduire。修饰动词要用副词 vite 或 rapidement。",
+          "tag": "mc-bon-bien-adj-adv"
+        },
+        {
+          "wrong": "Ce film est très plus long que le premier.",
+          "right": "Ce film est {k:beaucoup} plus long que le premier.",
+          "why": "在比较级 plus 前误用了 très。比较级前不能用 très，常用 beaucoup、bien（以及 nettement 等）加强。",
+          "tag": "mc-tres-beaucoup"
+        },
+        {
+          "wrong": "Mon frère a vingt années.",
+          "right": "Mon frère a vingt {a:ans}.",
+          "why": "表达年龄只用短形 ans，不用长形 années。",
+          "tag": "mc-an-jour-duree"
+        },
+        {
+          "wrong": "Je pars la maison à huit heures.",
+          "right": "Je {v:quitte} la maison à huit heures.",
+          "why": "partir 不直接接离开的地点作宾语。直接接地点用 quitter，用 partir 则须加 de（partir de la maison）。",
+          "tag": "mc-partir-sortir-quitter"
+        },
+        {
+          "wrong": "Je peux vous demander une question ?",
+          "right": "Je peux vous {v:poser} une question ?",
+          "why": "受中文或英语 ask a question 影响误用 demander。法语提问固定搭配 poser une question。",
+          "tag": "mc-poser-question"
+        },
+        {
+          "wrong": "Nous avons dépensé deux heures au musée.",
+          "right": "Nous avons {v:passé} deux heures au musée.",
+          "why": "受英语 spend time 影响把在博物馆度过两小时说成 dépenser。中性表达「度过、停留」时间用 passer；dépenser 表花钱，用于时间时偏「耗费、消耗」义，与逛博物馆的度过义不符。",
+          "tag": "mc-passer-depenser"
+        },
+        {
+          "wrong": "J'écoute à la radio tous les matins.",
+          "right": "J'{v:écoute} la radio tous les matins.",
+          "why": "受英语 listen to 影响多加了介词 à。écouter 是直接及物动词，直接接宾语。",
+          "tag": "mc-voir-entendre-sens"
         }
       ],
       "pairs": [
@@ -17067,7 +18232,7 @@
         {
           "a": "J'aime bien Paul.",
           "b": "J'aime Paul.",
-          "d": "对人用 aimer bien 只是友善的「有好感」；直接用 aimer 反而程度最深，表示「爱」",
+          "d": "对人用 aimer bien 只是友善的好感；不加副词的 aimer 程度更深，通常表爱情或至亲深爱",
           "tag": "mc-aimer-degres"
         },
         {
@@ -17075,6 +18240,30 @@
           "b": "Elle a acheté une voiture neuve.",
           "d": "nouvelle 放名词前，指新换的车（可能是二手）；neuve 放名词后，指全新未用过的车",
           "tag": "mc-neuf-nouveau"
+        },
+        {
+          "a": "Elle quitte Paris demain.",
+          "b": "Elle part de Paris demain.",
+          "d": "quitter 直接接离开的地点作宾语；partir 须通过介词 de 引出起点",
+          "tag": "mc-partir-sortir-quitter"
+        },
+        {
+          "a": "J'ai rencontré un ancien camarade dans le métro.",
+          "b": "Je retrouve mes amis au café à dix-huit heures.",
+          "d": "rencontrer 偏初识、偶遇或会面；retrouver 突出与熟人重逢会合或按约相聚",
+          "tag": "mc-rencontrer-retrouver"
+        },
+        {
+          "a": "Léa apprend le piano.",
+          "b": "Léa apprend le piano à sa petite sœur.",
+          "d": "apprendre qqch 是自己学习；加上间接宾语 à qqn 变为「教某人」",
+          "tag": "mc-apprendre-enseigner"
+        },
+        {
+          "a": "Il passe beaucoup de temps à cuisiner.",
+          "b": "Il dépense beaucoup d'argent en livres.",
+          "d": "中性度过或花时间做某事用 passer；花钱或消耗资源用 dépenser",
+          "tag": "mc-passer-depenser"
         }
       ],
       "tagAliases": {
@@ -17107,7 +18296,15 @@
         { "match": "Notre chat a peur de l'aspirateur et file sous le canapé.", "g": "mc-avoir-etats", "z": "我们的猫害怕吸尘器，一下子就钻到沙发底下。" },
         { "match": "Tu sais conduire ?", "g": "mc-savoir-connaitre" },
         { "match": "Je connais bien ce quartier, j'y ai habité dix ans.", "g": "mc-savoir-connaitre" },
-        { "match": "Est-ce que tu connais le nouveau directeur de l'école ?", "g": "mc-savoir-connaitre" },
+        {
+          "match": "Est-ce que tu connais le nouveau directeur de l'école ?",
+          "g": "mc-savoir-connaitre",
+          "e": {
+            "sais": "接人物宾语 le nouveau directeur 表「认识某人」须用 connaître，不用 savoir",
+            "visites": "在询问是否认识 le nouveau directeur 的语境下须用 connaître，不用 visiter",
+            "peux": "pouvoir 接动词不定式，不能直接接人物宾语 le nouveau directeur"
+          }
+        },
         { "match": "Ma fille sait déjà faire du vélo sans petites roues.", "g": "mc-savoir-connaitre" },
         { "match": "Est-ce que vous connaissez ce roman de Marguerite Duras ?", "g": "mc-savoir-connaitre" },
         { "match": "Nous savons très bien la ville de Strasbourg.", "g": "mc-savoir-connaitre" },
@@ -17125,23 +18322,72 @@
         { "match": "La porte est fermée à clé, je ne sais pas entrer dans le bureau.", "g": "mc-savoir-vs-pouvoir" },
         { "match": "Élodie sait lire les partitions, mais elle a oublié ses lunettes chez elle.", "g": "mc-savoir-vs-pouvoir" },
         { "match": "On va au cinéma ce soir. Tu viens avec nous ?", "g": "mc-aller-venir-retour" },
-        { "match": "Attends-moi ici, je reviens dans cinq minutes.", "g": "mc-aller-venir-retour" },
+        {
+          "match": "Attends-moi ici, je reviens dans cinq minutes.",
+          "g": "mc-aller-venir-retour",
+          "e": {
+            "retourne": "前文 Attends-moi ici 表明要回到说话人此刻所在的这里，retourner 表再去别处，方向不符",
+            "vais": "aller 表去往别处且通常需指明去向，不能与前文 ici 搭配表回到这里",
+            "viens": "前文 Attends-moi ici 表明说话人此刻就在此处，离开后再回到这里须用 revenir"
+          }
+        },
         { "match": "Tu sais ce qui m'est arrivé ce matin ? Il manquait un papier dans mon dossier, donc je dois retourner à la mairie demain.", "g": "mc-aller-venir-retour" },
-        { "match": "Merci pour cette belle soirée, il est presque minuit : je dois rentrer.", "g": "mc-aller-venir-retour" },
+        {
+          "match": "Merci pour cette belle soirée, il est presque minuit : je dois rentrer.",
+          "g": "mc-aller-venir-retour",
+          "e": {
+            "revenir": "前文 Merci pour cette belle soirée 说明准备告辞回家，revenir 是「回到这里」，方向相反",
+            "retourner": "后半句未给出先前去过的别处地点，且告辞回自己家用 rentrer 而非 retourner",
+            "aller": "前文 Merci pour cette belle soirée 说明准备告辞回家，aller 不能不带地点补语单独表示回家，此处须用 rentrer"
+          }
+        },
         { "match": "Demain soir, Thomas va dans un nouveau restaurant du quartier pour la première fois.", "g": "mc-aller-venir-retour" },
         { "match": "Je vais faire des courses au marché, tu veux venir avec moi ?", "g": "mc-aller-venir-retour" },
         { "match": "Je passe à la boulangerie et je retourne ici dans dix minutes.", "g": "mc-aller-venir-retour" },
         { "match": "Après trois ans au Québec, Nadia rentre enfin en France chez ses parents.", "g": "mc-aller-venir-retour", "z": "在魁北克待了三年后，纳迪娅终于回法国父母家。" },
-        { "match": "Dimanche, je vais voir ma grand-mère.", "g": "mc-visiter-aller-voir" },
+        {
+          "match": "Dimanche, je vais voir ma grand-mère.",
+          "g": "mc-visiter-aller-voir",
+          "h": "法国当代日常看望亲友",
+          "y": "法国当代日常语境下，看望亲友用 aller voir（或 rendre visite à），不用 visiter",
+          "e": {
+            "visiter": "提示限定为法国当代日常看望亲友 ma grand-mère，须用 aller voir 而非 visiter",
+            "rendre visite": "接亲友 ma grand-mère 时 rendre visite 后不能省略介词 à",
+            "connaître": "connaître 表示「认识、熟悉」，与 Dimanche 去看望亲友的动作语义不符"
+          }
+        },
         { "match": "Pendant notre voyage en Égypte, nous avons visité cette pyramide avec un guide.", "g": "mc-visiter-aller-voir" },
-        { "match": "Samedi prochain, Camille va rendre visite à son oncle qui habite à Angers.", "g": "mc-visiter-aller-voir" },
+        {
+          "match": "Samedi prochain, Camille va rendre visite à son oncle qui habite à Angers.",
+          "g": "mc-visiter-aller-voir",
+          "h": "法国当代日常看望亲友",
+          "y": "法国当代日常语境下，看望亲友用 rendre visite à（带介词 à）或 aller voir",
+          "e": {
+            "visiter": "提示限定为法国当代日常看望亲友 son oncle，须用 rendre visite à 而非 visiter",
+            "rendre visite": "接人物 son oncle 时 rendre visite 后面不能省略介词 à",
+            "voir à": "aller voir 直接接人物 son oncle，中间不能加介词 à"
+          }
+        },
         { "match": "Cet après-midi, nous allons visiter un appartement près du parc.", "g": "mc-visiter-aller-voir" },
-        { "match": "Samedi, je vais visiter mes grands-parents à Dijon.", "g": "mc-visiter-aller-voir" },
+        {
+          "match": "Samedi, je vais visiter mes grands-parents à Dijon.",
+          "g": "mc-visiter-aller-voir",
+          "h": "法国当代日常看望亲友",
+          "y": "法国当代日常语境下，看望亲友用 aller voir 或 rendre visite à，不用 visiter → voir / aller voir / rendre visite à"
+        },
         { "match": "Demain matin, les touristes vont visiter la cathédrale de Chartres.", "g": "mc-visiter-aller-voir" },
         { "match": "Dimanche, nous allons voir nos cousins à Lille.", "g": "mc-visiter-aller-voir" },
         { "match": "Elle chante très bien.", "g": "mc-bon-bien-adj-adv" },
         { "match": "Nous avons mangé un très bon gâteau au chocolat.", "g": "mc-bon-bien-adj-adv" },
-        { "match": "Elle travaille beaucoup.", "g": "mc-tres-beaucoup" },
+        {
+          "match": "Elle travaille beaucoup.",
+          "g": "mc-tres-beaucoup",
+          "e": {
+            "très": "très 不能单独修饰动词 travaille，修饰动词须用 beaucoup",
+            "bon": "bon 是形容词，不能修饰动词 travaille",
+            "bien de": "修饰动词 travaille 表示「很多」用 beaucoup，不能用 bien de"
+          }
+        },
         { "match": "Nous avons pris un train rapide pour arriver avant midi.", "g": "mc-bon-bien-adj-adv" },
         { "match": "Tu parles trop vite, je n'arrive pas à tout noter.", "g": "mc-bon-bien-adj-adv" },
         { "match": "J'ai mal dormi à cause des travaux dans la rue.", "g": "mc-bon-bien-adj-adv" },
@@ -17158,33 +18404,201 @@
         { "match": "Mmm, cette soupe aux légumes maison, c'est vraiment bien !", "g": "mc-cest-bon-bien" },
         { "match": "Tu as aidé ta voisine à monter ses courses ? C'est très bon !", "g": "mc-cest-bon-bien" },
         { "match": "Ce fromage de chèvre avec du miel, c'est vraiment bon !", "g": "mc-cest-bon-bien" },
-        { "match": "J'ai très faim.", "g": "mc-avoir-tres-etats" },
-        { "match": "En hiver, sans chauffage, nous avons très froid dans cette maison.", "g": "mc-avoir-tres-etats" },
-        { "match": "Ma petite nièce a très peur des chiens dans la rue.", "g": "mc-avoir-tres-etats" },
-        { "match": "Romain a très sommeil parce qu'il s'est couché à deux heures du matin.", "g": "mc-avoir-tres-etats" },
-        { "match": "Je suis tombé dans l'escalier et j'ai beaucoup mal au genou.", "g": "mc-avoir-tres-etats" },
-        { "match": "Après deux heures de marche au soleil, j'ai très soif.", "g": "mc-avoir-tres-etats" },
+        {
+          "match": "J'ai très faim.",
+          "g": "mc-avoir-tres-etats",
+          "y": "avoir faim 加强程度常用 très（也可用 vraiment、si 等，标准语不用 beaucoup）→ j'ai très faim",
+          "e": {
+            "beaucoup": "在感受短语 avoir faim 中加强程度用 très，不用 beaucoup",
+            "beaucoup de": "avoir faim 是无冠词感受短语，中间不加 beaucoup de",
+            "bien de": "avoir faim 中间不能用 bien de，须用 très"
+          }
+        },
+        {
+          "match": "En hiver, sans chauffage, nous avons très froid dans cette maison.",
+          "g": "mc-avoir-tres-etats",
+          "y": "avoir froid 加强程度常用 très（也可用 vraiment 等，标准语不用 beaucoup）→ avons très froid",
+          "e": {
+            "beaucoup": "感受短语 avoir froid 加强程度用 très，不用 beaucoup",
+            "beaucoup de": "avoir froid 中间不接 beaucoup de",
+            "bon": "bon 是形容词，不能用来加强 avoir froid 的程度"
+          }
+        },
+        {
+          "match": "Ma petite nièce a très peur des chiens dans la rue.",
+          "g": "mc-avoir-tres-etats",
+          "y": "avoir peur 加强程度常用 très（也可用 vraiment 等，标准语不用 beaucoup）→ a très peur",
+          "e": {
+            "beaucoup": "感受短语 avoir peur 加强程度用 très，不用 beaucoup",
+            "beaucoup de": "avoir peur 是无冠词感受短语，中间不接 beaucoup de",
+            "très de": "avoir très peur 中间不能加介词 de"
+          }
+        },
+        {
+          "match": "Romain a très sommeil parce qu'il s'est couché à deux heures du matin.",
+          "g": "mc-avoir-tres-etats",
+          "y": "avoir sommeil 加强程度常用 très（也可搭 vraiment 等，标准语不用 beaucoup）→ très"
+        },
+        {
+          "match": "Je suis tombé dans l'escalier et j'ai beaucoup mal au genou.",
+          "g": "mc-avoir-tres-etats",
+          "y": "avoir mal 加强程度常用 très（标准语不用 beaucoup 直接修饰）→ très mal"
+        },
+        {
+          "match": "Après deux heures de marche au soleil, j'ai très soif.",
+          "g": "mc-avoir-tres-etats",
+          "y": "avoir soif 加强程度常用 très（也可用 vraiment 等）；原句正确"
+        },
         { "match": "J'ai mal à la tête.", "g": "mc-avoir-tres-etats" },
-        { "match": "Ce n'est pas un ami intime, loin de là, mais c'est un voisin sympa : je l'aime bien.", "g": "mc-aimer-degres" },
-        { "match": "Julien a demandé Claire en mariage en lui disant : « Je t'aime ! »", "g": "mc-aimer-degres" },
-        { "match": "Je ne suis pas amoureux d'elle, mais c'est ma meilleure amie depuis dix ans et elle compte énormément pour moi : je l'aime beaucoup.", "g": "mc-aimer-degres" },
+        { "match": "Ce n'est pas un ami intime, loin de là, mais c'est un voisin sympa : je l'aime bien.", "drop": true },
+        {
+          "match": "Julien a demandé Claire en mariage en lui disant : « Je t'aime ! »",
+          "g": "mc-aimer-degres",
+          "y": "求婚表白爱情直接用不加副词的 aimer → Je t'aime",
+          "e": {
+            "aime bien": "前文 demandé Claire en mariage 表达求婚爱意，aimer bien 仅表普通好感，与语境相悖",
+            "aime beaucoup": "前文 demandé Claire en mariage 是求婚表白，直接表爱说 Je t'aime 而非 aime beaucoup",
+            "aime très": "后文引语 « Je t'aime ! » 需动词表达，très 不能单独修饰动词 aimer"
+          }
+        },
+        { "match": "Je ne suis pas amoureux d'elle, mais c'est ma meilleure amie depuis dix ans et elle compte énormément pour moi : je l'aime beaucoup.", "drop": true },
         { "match": "Chloé n'est pas encore une amie proche, mais c'est une camarade de classe sympa : je l'aime bien.", "g": "mc-aimer-degres" },
-        { "match": "La nouvelle comptable est très aimable, même si je la connais à peine : je l'aime.", "g": "mc-aimer-degres" },
+        {
+          "match": "La nouvelle comptable est très aimable, même si je la connais à peine : je l'aime.",
+          "g": "mc-aimer-degres",
+          "y": "前文 je la connais à peine 说明几乎不熟，对人表友善好感应用 aime bien（弱于表爱的 aimer）→ aime bien"
+        },
         { "match": "Antoine est mon meilleur ami depuis le lycée, je l'aime beaucoup.", "g": "mc-aimer-degres" },
-        { "match": "Je te présente mon nouveau collègue, il est arrivé lundi.", "g": "mc-neuf-nouveau" },
+        {
+          "match": "Je te présente mon nouveau collègue, il est arrivé lundi.",
+          "g": "mc-neuf-nouveau",
+          "y": "形容「新来的」同事且前置用 nouveau（neuf 后置表全新未用或创新，不表「新来的」这一义）",
+          "e": {
+            "neuf": "后半句 il est arrivé lundi 表明是「新来的」同事且空格前置，须用 nouveau；neuf 后置不表「新来的」这一义",
+            "nouvel": "nouvel 用于元音或哑音 h 开头的阳性单数名词前；collègue 以辅音 c 开头，须用 nouveau",
+            "nouvelle": "前文 mon 与后半句 il 表明 collègue 为阳性，不能用阴性 nouvelle"
+          }
+        },
         { "match": "J'ai passé toute l'année à Lyon.", "g": "mc-an-jour-duree" },
         { "match": "Il a acheté une nouvelle voiture d'occasion : elle est récente, mais elle n'est pas neuve.", "g": "mc-neuf-nouveau", "tier": "detail" },
         { "match": "Mon grand-père fête ses quatre-vingts ans dimanche prochain.", "g": "mc-an-jour-duree" },
-        { "match": "Hier, il a plu sans arrêt toute la journée, nous sommes restés à la maison.", "g": "mc-an-jour-duree" },
+        { "match": "Hier, il a plu sans arrêt toute la journée, nous sommes restés à la maison.", "drop": true },
         { "match": "Nous avons passé une belle soirée au théâtre avec nos amis.", "g": "mc-an-jour-duree" },
         { "match": "Elle change de téléphone : elle veut acheter un nouveau modèle.", "g": "mc-neuf-nouveau" },
-        { "match": "Chaque année, notre village organise une fête de la musique.", "g": "mc-an-jour-duree" },
-        { "match": "J'ai rencontré mon neuf professeur de français ce matin.", "g": "mc-neuf-nouveau" },
+        {
+          "match": "Chaque année, notre village organise une fête de la musique.",
+          "g": "mc-an-jour-duree",
+          "y": "与 chaque 搭配说「每年」用阴性长形 chaque année（不说 chaque an；「每天」则 chaque jour 与 chaque journée 均常见）"
+        },
+        {
+          "match": "J'ai rencontré mon neuf professeur de français ce matin.",
+          "g": "mc-neuf-nouveau",
+          "y": "形容「新来的」老师且放在名词前须用 nouveau；neuf 后置表全新或创新，不表「新来的」这一义 → nouveau"
+        },
         { "match": "Passe un bon jour au bord de la mer !", "g": "mc-an-jour-duree" },
         { "match": "Elle a acheté un vélo neuf dans un magasin de sport.", "g": "mc-neuf-nouveau" },
         { "match": "Elle a acheté une montre neuve.", "g": "mc-neuf-nouveau" },
         { "match": "C'est ma nouvelle voiture, mais je l'ai achetée d'occasion.", "g": "mc-neuf-nouveau" },
-        { "match": "Mon fils a trois ans.", "g": "mc-an-jour-duree" }
+        { "match": "Mon fils a trois ans.", "g": "mc-an-jour-duree" },
+        { "match": "Avant de partir en randonnée, nous avons besoin de bonnes chaussures.", "g": "mc-avoir-etats" },
+        { "match": "Ne touche pas la casserole : la soupe est encore brûlante.", "g": "mc-avoir-etats" },
+        { "match": "Avant l'interrogation, l'élève sait sa leçon sur le bout des doigts.", "g": "mc-savoir-connaitre" },
+        { "match": "Dans ce dossier délicat, seul le témoin connaît la vérité sur cette nuit.", "g": "mc-savoir-connaitre" },
+        { "match": "C'est en 2019, pendant mon année à Montréal, que j'ai connu mon meilleur ami.", "g": "mc-savoir-connaitre" },
+        { "match": "Hier soir, j'ai su qu'elle avait obtenu une bourse pour Lyon.", "g": "mc-savoir-connaitre" },
+        { "match": "— Paul, les invités sont déjà à table ! — Oui, j'arrive tout de suite !", "g": "mc-aller-venir-retour" },
+        { "match": "Tu as oublié ton parapluie à la mairie ? Oui, je dois y retourner cet après-midi.", "g": "mc-aller-venir-retour" },
+        { "match": "Dimanche après-midi, nous allons rendre visite nos grands-parents à Tours.", "g": "mc-visiter-aller-voir" },
+        { "match": "En rentrant du travail, je vais passer voir mon oncle pour lui apporter son courrier.", "g": "mc-visiter-aller-voir" },
+        { "match": "Pendant les vacances, Léa va rendre visite à sa tante qui habite à Bordeaux.", "g": "mc-visiter-aller-voir" },
+        { "match": "En mai, il fait bon sur la terrasse et le jasmin sent très bon.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Ce quartier est calme : nos voisins sont des gens bien.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Malgré le froid, l'équipe a tenu bon jusqu'à la fin de la course.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Mes parents très aiment la musique classique et vont souvent au concert.", "g": "mc-tres-beaucoup" },
+        { "match": "Après cette randonnée, j'ai très beaucoup envie de me reposer.", "g": "mc-tres-beaucoup" },
+        { "match": "Ce livre est beaucoup plus court que le roman précédent.", "g": "mc-tres-beaucoup" },
+        { "match": "Ce professeur est très apprécié de ses étudiants pour sa clarté.", "g": "mc-tres-beaucoup" },
+        { "match": "Ce sac à dos est beaucoup trop lourd pour un enfant de six ans.", "g": "mc-tres-beaucoup" },
+        { "match": "Sur cette avenue calme, il y a beaucoup de librairies indépendantes.", "g": "mc-tres-beaucoup" },
+        { "match": "Parmi les candidats inscrits, beaucoup des étudiants que nous connaissons viennent déjà de cette université.", "g": "mc-tres-beaucoup" },
+        { "match": "Après six heures de route sans pause, j'ai une grande faim.", "g": "mc-avoir-tres-etats" },
+        { "match": "Baisse le chauffage, il fait étouffant dans la pièce et je suis très chaud !", "g": "mc-avoir-tres-etats" },
+        { "match": "Léo sait jouer de la guitare, mais ce soir il a mal aux doigts et ne peut pas jouer.", "g": "mc-savoir-vs-pouvoir" },
+        { "match": "— Je te sers encore un peu de soupe ? — Non, merci, c'est bon, j'ai assez mangé.", "g": "mc-cest-bon-bien" },
+        { "match": "Tu as fini de ranger tes affaires ? — Oui, c'est bon, on peut y aller !", "g": "mc-cest-bon-bien" },
+        { "match": "J'aime bien le thé vert, mais je préfère encore le café le matin.", "g": "mc-aimer-degres" },
+        { "match": "Ma sœur adore la cuisine japonaise : elle en mange presque chaque semaine.", "g": "mc-aimer-degres" },
+        { "match": "Hier, il a plu sans arrêt toute la journée, donc nous sommes restés à la maison.", "g": "mc-an-jour-duree" },
+        { "match": "Mon petit frère fêtera ses dix années samedi prochain.", "g": "mc-an-jour-duree" },
+        { "match": "Il a travaillé sur ce dictionnaire pendant dix longues années.", "g": "mc-an-jour-duree" },
+        { "match": "L'an dernier, notre club a organisé un tournoi très réussi.", "g": "mc-an-jour-duree" },
+        { "match": "Pour relancer ce journal, la rédaction cherche un regard neuf sur l'actualité.", "g": "mc-neuf-nouveau" },
+        { "match": "Cette jeune architecte propose des idées neuves pour économiser l'énergie.", "g": "mc-neuf-nouveau" },
+        { "match": "Tu peux amener ton cousin à notre dîner samedi soir ?", "g": "mc-amener-apporter" },
+        { "match": "Merci pour l'invitation : je vous apporte un bouquet de fleurs.", "g": "mc-amener-apporter" },
+        { "match": "Au restaurant, quand on est pressé, on commande des plats à emporter.", "g": "mc-amener-apporter" },
+        { "match": "Demain matin, je dois amener ma voiture au garage pour la révision.", "g": "mc-amener-apporter" },
+        { "match": "Chaque matin, j'apporte mes deux enfants à l'école avant d'aller au bureau.", "g": "mc-amener-apporter" },
+        { "match": "L'été prochain, mes parents emmènent mon petit frère en colonie de vacances.", "g": "mc-amener-apporter" },
+        { "match": "Malgré ses écouteurs, Paul entend encore le bruit des travaux dans la rue.", "g": "mc-voir-entendre-sens" },
+        { "match": "Ne parle pas si fort : j'écoute les informations à la radio.", "g": "mc-voir-entendre-sens" },
+        { "match": "Regarde bien cette affiche : tu vois le numéro de téléphone en bas ?", "g": "mc-voir-entendre-sens" },
+        { "match": "Vendredi soir, nous allons voir un film au cinéma du quartier.", "g": "mc-voir-entendre-sens" },
+        { "match": "Chaque matin en préparant le café, j'écoute à la radio.", "g": "mc-voir-entendre-sens" },
+        { "match": "Est-ce que tu as déjà entendu parler de cette exposition au Louvre ?", "g": "mc-voir-entendre-sens" },
+        { "match": "À cause d'un nouveau poste, Paul quitte Paris à la fin du mois.", "g": "mc-partir-sortir-quitter" },
+        { "match": "Ma cousine part pour le Canada dimanche matin.", "g": "mc-partir-sortir-quitter" },
+        { "match": "Vendredi soir, nous sortons avec des amis dans un petit bistrot.", "g": "mc-partir-sortir-quitter" },
+        { "match": "Dépêche-toi, je pars la maison dans cinq minutes !", "g": "mc-partir-sortir-quitter" },
+        { "match": "Elle quitte Lyon demain matin.", "g": "mc-partir-sortir-quitter" },
+        { "match": "J'ai rencontré mon meilleur ami pour la première fois en première année de fac.", "g": "mc-rencontrer-retrouver" },
+        { "match": "J'ai enfin retrouvé mes lunettes sous le canapé !", "g": "mc-rencontrer-retrouver" },
+        { "match": "Après cinq ans à l'étranger, je retrouve enfin ma famille à la gare.", "g": "mc-rencontrer-retrouver" },
+        { "match": "Demain matin, le chef de projet rencontre les nouveaux clients au siège.", "g": "mc-rencontrer-retrouver" },
+        { "match": "Mon grand-père apprend à jouer aux échecs à ma petite sœur chaque dimanche.", "g": "mc-apprendre-enseigner" },
+        { "match": "Madame Laurent enseigne les mathématiques au lycée depuis quinze ans.", "g": "mc-apprendre-enseigner" },
+        { "match": "Depuis septembre, Lucas apprend le japonais avec une professeure.", "g": "mc-apprendre-enseigner" },
+        { "match": "Elle apprend la natation à des enfants de six ans tous les mercredis.", "g": "mc-apprendre-enseigner" },
+        { "match": "Excusez-moi, puis-je vous poser une question sur cet horaire ?", "g": "mc-poser-question" },
+        { "match": "Perdus dans le vieux quartier, les touristes demandent leur chemin à un passant.", "g": "mc-poser-question" },
+        { "match": "À la fin de la conférence, le public peut poser des questions à l'auteur.", "g": "mc-poser-question" },
+        { "match": "Pendant le cours, un étudiant a voulu demander une question au professeur.", "g": "mc-poser-question" },
+        { "match": "Pendant les vacances, nous passons beaucoup de temps avec nos grands-parents.", "g": "mc-passer-depenser" },
+        { "match": "Pour rénover la cuisine, ils ont dépensé plus de trois mille euros.", "g": "mc-passer-depenser" },
+        { "match": "Chaque week-end, il passe deux heures à cuisiner pour ses amis.", "g": "mc-passer-depenser" },
+        { "match": "Samedi dernier, nous avons dépensé toute l'après-midi au musée d'Orsay.", "g": "mc-passer-depenser" },
+        { "match": "À l'hôpital, le médecin visite ses patients chaque matin dès huit heures.", "g": "mc-visiter-savoir-variants" },
+        { "match": "À Bruxelles, un collègue belge demande naturellement : « Tu sais m'aider à porter ce carton ? »", "g": "mc-visiter-savoir-variants" },
+        { "match": "Dans ce roman du XIXe siècle, le héros marche tout le jour à travers la forêt.", "g": "mc-visiter-savoir-variants" },
+        { "match": "Dans ce récit littéraire, après une longue marche dans la neige, le voyageur a grand-faim.", "g": "mc-visiter-savoir-variants" },
+        { "match": "L'orage approche : je vais vite rentrer la voiture dans le garage.", "g": "mc-verb-secondary-senses" },
+        { "match": "Fais attention à la poêle, il faut retourner la crêpe avant qu'elle ne brûle.", "g": "mc-verb-secondary-senses" },
+        { "match": "Salut Théo, ça fait longtemps ! Quoi de neuf depuis l'été dernier ?", "g": "mc-verb-secondary-senses" },
+        { "match": "Dans un registre soutenu, on peut répondre : « J'entends bien vos réserves, mais le délai reste fixe. »", "g": "mc-verb-secondary-senses" },
+        { "match": "Entre amis, on entend souvent : « On va au concert ce soir, tu es chaud ? »", "g": "mc-verb-secondary-senses" },
+        { "match": "Ce n'est qu'un collègue rencontré le mois dernier, pas un amour : je l'aime bien, sans plus.", "g": "mc-aimer-degres" },
+        { "match": "Je ne suis pas amoureux de Clara, mais c'est ma meilleure amie depuis dix ans : je l'aime beaucoup.", "g": "mc-aimer-degres" },
+        { "match": "Le festival de cinéma a lieu chaque année en mai à Cannes.", "g": "mc-avoir-etats" },
+        { "match": "Depuis notre déménagement dans cette maison calme, nous sommes bien ici.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Quand on entre dans la boulangerie le matin, les croissants chauds sentent bon.", "g": "mc-bon-bien-adj-adv" },
+        { "match": "Avec ce nouvel itinéraire, la route est bien meilleure qu'avant.", "g": "mc-tres-beaucoup" },
+        { "match": "Après trois heures dans le vent, j'ai si froid que mes mains tremblent.", "g": "mc-avoir-tres-etats" },
+        { "match": "J'ai tellement envie de dormir après ce voyage de nuit !", "g": "mc-avoir-tres-etats" },
+        { "match": "Dormir huit heures par nuit, c'est bon pour la santé et pour la mémoire.", "g": "mc-cest-bon-bien" },
+        { "match": "L'année dernière, notre école a ouvert une nouvelle médiathèque.", "g": "mc-an-jour-duree" },
+        { "match": "Dans une conversation familière entre amis, on entend souvent : « Tu amènes le dessert ce soir ? »", "g": "mc-amener-apporter" },
+        { "match": "Ne dérange pas Lucas maintenant : il regarde un documentaire passionnant à la télévision.", "g": "mc-voir-entendre-sens" },
+        { "match": "À dix-huit heures, les employés sortent du bâtiment par la porte principale.", "g": "mc-partir-sortir-quitter" },
+        { "match": "À Montréal, il est tout à fait usuel de dire : « Dimanche, je vais visiter ma grand-mère. »", "g": "mc-visiter-savoir-variants" },
+        { "match": "Dans ce récit d'aventure, les marins avaient grand-soif après trois jours en mer.", "g": "mc-visiter-savoir-variants" },
+        { "match": "Dans cette nouvelle classique, la voyageuse eut grand-peur en entendant le tonnerre.", "g": "mc-visiter-savoir-variants" },
+        { "match": "Lors de l'entretien, le recruteur était très froid, sans sourire une seule fois.", "g": "mc-verb-secondary-senses" },
+        { "match": "Après six mois de chantier, cet ancien théâtre a été remis à neuf.", "g": "mc-verb-secondary-senses" },
+        { "match": "Il est déjà minuit passé : il est bien trop tard pour l'appeler maintenant.", "g": "mc-tres-beaucoup" },
+        { "match": "Le trajet en train de nuit coûte beaucoup moins cher que le même trajet en avion.", "g": "mc-tres-beaucoup" },
+        { "match": "Depuis qu'il dort huit heures par nuit, il travaille beaucoup mieux en classe.", "g": "mc-tres-beaucoup" },
+        { "match": "Dimanche, il a neigé sans interruption toute la matinée avant l'éclaircie de midi.", "g": "mc-an-jour-duree" },
+        { "match": "Après cinq ans dans son ancien studio, Marc s'installe dans ce nouvel appartement construit en 1980.", "g": "mc-neuf-nouveau" }
       ]
     },
     "nombres-temps": {

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ready, useAiConfig } from "../ai/config";
 import { gradeEssay, makeEssayTask, makeModelEssay } from "../ai/tasks";
 import type { TrackWritingGradeResult } from "../ai/tasks/writing-tracks";
-import { useGrammar } from "../atlas/grammar";
+import { useGrammarMeta } from "../atlas/grammar";
 import {
   B2_GENRES,
   CONNECTORS,
@@ -164,7 +164,7 @@ function TrackEssayStudioBody({
   onExit: () => void;
 }) {
   const ai = useAiConfig();
-  const { data: grammar } = useGrammar();
+  const { data: grammar } = useGrammarMeta();
   const examLog = useStore((s) => s.progress.examLog);
   const notes = useStore((s) => s.progress.essayNotes) ?? [];
   const hasAi = ready.text(ai);
@@ -178,6 +178,7 @@ function TrackEssayStudioBody({
   const [activeIdx, setActiveIdx] = useState(0);
   const [examMode, setExamMode] = useState(false);
   const [grading, setGrading] = useState(false);
+  const [gradeError, setGradeError] = useState<string | null>(null);
   const [gradeRes, setGradeRes] = useState<TrackWritingGradeResult | null>(null);
   const [selfScores, setSelfScores] = useState<Record<string, number>>({});
   const [selfSaved, setSelfSaved] = useState(false);
@@ -201,6 +202,7 @@ function TrackEssayStudioBody({
 
   useEffect(() => {
     setStage("list");
+    setGradeError(null);
     timer.stop();
     ctrlRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -249,6 +251,7 @@ function TrackEssayStudioBody({
     setParts(readTrackDraft(suite.id, 3));
     setActiveIdx(0);
     setGradeRes(null);
+    setGradeError(null);
     setSelfScores({});
     setSelfSaved(false);
     if (examMode) timer.start(suite.durationMinutes * 60);
@@ -262,6 +265,7 @@ function TrackEssayStudioBody({
     setParts(readTrackDraft(suite.id, 2));
     setActiveIdx(0);
     setGradeRes(null);
+    setGradeError(null);
     setSelfScores({});
     setSelfSaved(false);
     if (examMode) timer.start(suite.durationMinutes * 60);
@@ -292,9 +296,10 @@ function TrackEssayStudioBody({
     const c = new AbortController();
     ctrlRef.current = c;
     setGrading(true);
+    setGradeError(null);
     try {
       const { gradeTrackWriting } = await import("../ai/tasks/writing-tracks");
-      const pts = (grammar?.points ?? []).map((p) => ({ id: p.id, title: p.title }));
+      if (c.signal.aborted) return;
       let res: TrackWritingGradeResult;
       if (track === "tcf" && tcfSuite) {
         res = await gradeTrackWriting(
@@ -302,7 +307,6 @@ function TrackEssayStudioBody({
             track: "tcf",
             suite: tcfSuite,
             texts: [parts[0] ?? "", parts[1] ?? "", parts[2] ?? ""],
-            points: pts,
           },
           c.signal,
         );
@@ -327,7 +331,6 @@ function TrackEssayStudioBody({
             suite: tefSuite,
             secAText: parts[0] ?? "",
             secBText: parts[1] ?? "",
-            points: pts,
           },
           c.signal,
         );
@@ -352,9 +355,13 @@ function TrackEssayStudioBody({
       setGradeRes(res);
       setStage("result");
     } catch (err) {
-      if (!c.signal.aborted) toast((err as Error).message || "多任务作文批改失败", "warn");
+      if (!c.signal.aborted) {
+        const msg = (err as Error).message || "多任务作文批改失败";
+        setGradeError(msg);
+        toast(msg, "warn");
+      }
     } finally {
-      setGrading(false);
+      if (ctrlRef.current === c) setGrading(false);
     }
   };
 
@@ -875,6 +882,11 @@ function TrackEssayStudioBody({
             </button>
           )}
         </div>
+        {gradeError && (
+          <p className="warn-text" role="alert">
+            {gradeError}
+          </p>
+        )}
       </section>
     </div>
   );
@@ -913,13 +925,14 @@ function EssayStudioBody({
   const tasks = useMemo(() => [...ESSAY_TASKS, ...(aiRaw ?? [])], [aiRaw]);
   const taskOf = (id: string) => tasks.find((t) => t.id === id);
   const ai = useAiConfig();
-  const { data: grammar } = useGrammar();
+  const { data: grammar } = useGrammarMeta();
   const [view, setView] = useState<View>({ at: "list" });
   const [selfScores, setSelfScores] = useState<Record<string, number>>({});
   const resultEssayId = view.at === "result" ? view.id : "";
   useEffect(() => setSelfScores({}), [resultEssayId]);
   const [text, setText] = useState("");
   const [grading, setGrading] = useState(false);
+  const [gradeError, setGradeError] = useState<string | null>(null);
   const [sampleOpen, setSampleOpen] = useState(false);
   // 让 AI 出新题（默认随机混入材料题；B2 默认排除 mail/recit）
   const [aiGenre, setAiGenre] = useState<Genre | "random">("random");
@@ -944,6 +957,7 @@ function EssayStudioBody({
   useEffect(() => () => ctrl.current?.abort(), []);
   useEffect(() => {
     window.scrollTo({ top: 0 });
+    setGradeError(null);
   }, [view.at]);
 
   useNavGuard(
@@ -983,13 +997,18 @@ function EssayStudioBody({
     const c = new AbortController();
     ctrl.current = c;
     setGrading(true);
+    setGradeError(null);
     try {
-      const fb = await gradeEssay({ task, text, points: (grammar?.points ?? []).map((p) => ({ id: p.id, title: p.title })) }, c.signal);
+      const fb = await gradeEssay({ task, text }, c.signal);
       if (!c.signal.aborted) finish(task, fb);
     } catch (err) {
-      if (!c.signal.aborted) toast((err as Error).message || "批改失败", "warn");
+      if (!c.signal.aborted) {
+        const msg = (err as Error).message || "批改失败";
+        setGradeError(msg);
+        toast(msg, "warn");
+      }
     } finally {
-      setGrading(false);
+      if (ctrl.current === c) setGrading(false);
     }
   };
 
@@ -1023,16 +1042,21 @@ function EssayStudioBody({
     const c = new AbortController();
     ctrl.current = c;
     setGrading(true);
+    setGradeError(null);
     try {
-      const fb = await gradeEssay({ task, text: revised, points: (grammar?.points ?? []).map((p) => ({ id: p.id, title: p.title })) }, c.signal);
+      const fb = await gradeEssay({ task, text: revised }, c.signal);
       if (c.signal.aborted) return;
       patchEssay(essay.id, { rev: { text: revised, at: Date.now(), fb } });
       writeDraft(`rev-${essay.id}`, "");
       setView({ at: "result", task, id: essay.id });
     } catch (err) {
-      if (!c.signal.aborted) toast((err as Error).message || "批改失败", "warn");
+      if (!c.signal.aborted) {
+        const msg = (err as Error).message || "批改失败";
+        setGradeError(msg);
+        toast(msg, "warn");
+      }
     } finally {
-      setGrading(false);
+      if (ctrl.current === c) setGrading(false);
     }
   };
 
@@ -1435,6 +1459,11 @@ function EssayStudioBody({
                 </>
               )}
             </div>
+            {gradeError && (
+              <p className="warn-text" role="alert">
+                {gradeError}
+              </p>
+            )}
           </section>
         </div>
       );
@@ -1878,6 +1907,11 @@ function EssayStudioBody({
             </button>
           )}
         </div>
+        {gradeError && (
+          <p className="warn-text" role="alert">
+            {gradeError}
+          </p>
+        )}
         <p className="muted typing-help">草稿自动保存在这台设备上 · 只是练习，不改动记忆进度</p>
       </section>
     </div>

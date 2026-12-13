@@ -1243,7 +1243,12 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 peut-être 与动词短语 peut être 区分", "status": "unchecked" }
       ],
-      "from": ["O-01"]
+      "from": ["O-01"],
+      "cross": {
+        "topic": "peut-etre-spelling",
+        "owner": { "point": "modaux", "rule": "il-se-peut-que" },
+        "peers": [{ "point": "adverbes", "rule": "adv-peut-etre-spelling" }]
+      }
     },
     {
       "id": "puis-je-detail-err-peux-je",
