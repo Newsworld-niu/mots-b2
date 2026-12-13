@@ -12944,9 +12944,9 @@
               "connaître qqn 直接接人，阴性单数 → la"
             ],
             [
-              "Ce livre est très bon, je {c:le} lis une deuxième fois.",
-              "这本书很好，我正在读第二遍。",
-              "lire qqch 直接接物，阳性单数 → le"
+              "Ce livre est très bon, je {c:le} lis une deuxième fois, et mes clés, je {c:les} garde ici.",
+              "这本书很好，我正在读第二遍；我的钥匙我就留在这里。",
+              "阳性单数用 le，复数用 les"
             ],
             [
               "Cette fenêtre est fermée, tu peux {c:l'}ouvrir ?",
@@ -12964,14 +12964,19 @@
               "l' 还原前文阴性单数 ma candidature，过去分词配合 acceptée"
             ],
             [
-              "Tu connais le gâteau de cette pâtisserie ? — Oui, je {c:le} trouve délicieux.",
-              "你吃过这家糕点店的招牌蛋糕吗？——吃过，我觉得很美味。",
-              "定指名词 le gâteau 用 le（对比不定 / 部分名词用 en）"
+              "Tu connais le gâteau de cette pâtisserie ? Je {c:le} trouve délicieux, mais du sucre, je n'{c:en} ajoute pas.",
+              "你吃过这家糕点店的招牌蛋糕吗？我觉得它很美味，但糖我就不加了。",
+              "定指名词 le gâteau 用 le，部分冠词名词 du sucre 用 en"
             ],
             [
-              "Tu es à la gare ? Je {c:te} vois près du quai et je {c:te} téléphone tout de suite !",
-              "你在火车站了吗？我在站台旁看见你了，我马上给你打电话！",
-              "一二人称 te 直宾（voir）与间宾（téléphoner à）同形"
+              "Tu {c:me} vois et je {c:te} parle ; Paul {c:nous} attend et je {c:vous} réponds tout de suite !",
+              "你看见我，我跟你说话；保罗在等我们，我马上答复你们！",
+              "一二人称 me / te / nous / vous 直宾与间宾同形"
+            ],
+            [
+              "Mon oncle {c:m'}héberge à Lyon ce soir, et moi je {c:t'}entends très bien.",
+              "我叔叔今晚留我住在里昂，而我听你说话很清楚。",
+              "哑音 h（héberger）与元音（entendre）前 me / te 省音为 m' / t'"
             ]
           ]
         },
@@ -13000,6 +13005,11 @@
               "Nos amis sont rentrés : je {c:leur} ai rendu leurs clés.",
               "我们的朋友回来了：我把他们的钥匙还给了他们。",
               "动词前间宾代词 leur 不加 s；名词前主有形容词 leurs 加 s"
+            ],
+            [
+              "J'ai parlé à mes collègues, je {c:leur} réponds vite ; quant à ce courriel, j'{c:y} réponds demain.",
+              "我跟同事们谈过了，我很快答复他们；至于这封邮件，我明天回复。",
+              "répondre à + 人用 leur，répondre à + 事物默认用 y"
             ]
           ]
         },
@@ -13033,6 +13043,11 @@
               "Ton voisin t'a écrit lundi : {c:lui} as-tu déjà répondu ?",
               "你邻居周一给你写了信：你已经回复他了吗？",
               "复合时态倒装：代词 lui 与倒装主语 tu 分居助动词 as 两侧"
+            ],
+            [
+              "Ce manteau me plaît beaucoup : je {c:le} porte presque chaque jour.",
+              "这件大衣我很喜欢：我几乎每天都穿它。",
+              "简单时态陈述句：直宾代词 le 紧贴变位动词 porte 前"
             ]
           ]
         },
@@ -13109,6 +13124,11 @@
               "Ta grand-mère t'attend : {v:va} {c:l'}embrasser tout de suite !",
               "你奶奶在等你：快去抱抱她！",
               "命令式 + 不定式：l' 放在不定式 embrasser 前，不加连字符"
+            ],
+            [
+              "Le train part bientôt : {v:dépêche}-{c:toi} de boucler ta valise !",
+              "火车很快要开了：快把你的行李箱收拾好！",
+              "肯定命令式后置加连字符，te 变为重读形式 toi"
             ]
           ]
         },
@@ -13147,6 +13167,11 @@
               "Paul est honnête : tout le monde {c:le} croit, mais personne n'{c:y} croit pour cette rumeur.",
               "保罗很诚实：大家都相信他，但没人相信这个谣言。",
               "croire qqn 用直宾 le，croire à qqch 用 y"
+            ],
+            [
+              "Nos nouveaux voisins viennent d'emménager : nous allons {c:les} inviter à dîner samedi.",
+              "我们的新邻居刚搬进来：我们打算周六请他们来吃晚饭。",
+              "inviter qqn à + 不定式直接接人 → les"
             ]
           ]
         },
@@ -13180,6 +13205,26 @@
               "Les stagiaires hésitent : la cheffe {c:leur} conseille de suivre le modèle.",
               "实习生们很犹豫：主管建议他们照着模板做。",
               "conseiller à qqn de + 不定式的人是间宾 → leur"
+            ],
+            [
+              "Le médecin {c:lui} interdit de conduire, mais il {c:lui} permet de marcher chaque matin.",
+              "医生禁止他开车，但允许他每天早上散步。",
+              "interdire / permettre à qqn de + 不定式的人作间宾 → lui"
+            ],
+            [
+              "Mes voisins partent tôt : je {c:leur} ai demandé de laisser les clés et je {c:leur} ai dit de me rappeler.",
+              "邻居们一早出发：我请他们留下钥匙，并叫他们给我回电。",
+              "demander / dire à qqn de + 不定式的人作间宾 → leur"
+            ],
+            [
+              "Ce chien fidèle {c:lui} obéit au premier appel, mais ces rumeurs {c:leur} nuisent gravement.",
+              "这只忠实的狗一叫就服从他，而这些谣言严重损害了他们。",
+              "obéir à / nuire à 均为间接及物动词，接人用 lui / leur"
+            ],
+            [
+              "Claire {c:lui} ressemble beaucoup et elle {c:leur} sourit chaque matin.",
+              "克莱尔很像她，每天早上还向他们微笑。",
+              "ressembler à / sourire à 接人用 lui / leur"
             ]
           ]
         },
@@ -13334,6 +13379,11 @@
               "— Tu connais ce roman ? — Oui, je {c:le} connais très bien.",
               "——你熟悉这部小说吗？——熟悉，我很了解。",
               "法语答句保留特指宾语代词 le"
+            ],
+            [
+              "J'ai invité Paul et {c:elle}, mais c'est {c:lui} que le jury a choisi.",
+              "我邀请了保罗和她，但评委会选中的是他。",
+              "并列宾语（Paul et elle）与对比强调（c'est lui que）均须用重读代词"
             ]
           ]
         },
@@ -13400,6 +13450,16 @@
               "Ma montre était arrêtée : j'ai vu l'horloger {c:la} réparer en dix minutes.",
               "我的表停了：我看见修表师傅十分钟就把它修好了。",
               "感官动词 + 名词施事 + 不定式：不定式直宾 la 放不定式前更自然"
+            ],
+            [
+              "Les stagiaires doivent lire ce texte : le directeur {c:leur} fait lire la charte entière.",
+              "实习生们必须读这份文本：主任让他们通读整份章程。",
+              "不定式 lire 已另带直宾 la charte entière，施事作间接宾语 leur"
+            ],
+            [
+              "Cette lettre délicate, le directeur {c:la} laisse relire {p:à} son adjoint avant l'envoi.",
+              "这封措辞讲究的信，主任寄出前交由副手重读一遍。",
+              "书面语也允许把不定式宾语 la 提前到 laisser 前并在名词施事前加 à"
             ]
           ]
         },
@@ -13456,6 +13516,11 @@
               "— Tu crois que le train aura du retard ? — Oui, je crois, vu la neige.",
               "——你觉得火车会晚点吗？——是的，我觉得会，毕竟下雪了。",
               "简短答句中中性 le 可省略，与 je le crois 并存，读到能认"
+            ],
+            [
+              "— Êtes-vous les responsables de ce colloque ? — Oui, nous {c:les} sommes.",
+              "——你们是这场研讨会的负责人吗？——是的，我们就是。",
+              "复数定指身份表语 les responsables 书面可用 les 替代，读到能认"
             ]
           ]
         }
@@ -13768,7 +13833,7 @@
         { "match": "Ce mensonge me révolte : je le hais profondément.", "g": "obj-cod-basic" },
         { "match": "J'ai déposé ma candidature hier et le jury l'a acceptée ce matin.", "g": "obj-cod-basic" },
         { "match": "Tu connais le gâteau de cette pâtisserie ? — Oui, je le trouve délicieux.", "g": "obj-cod-basic" },
-        { "match": "Mes amis arrivent ce soir : je leur prépare leurs chambres.", "g": "obj-coi-basic" },
+        { "match": "Ce courriel de la mairie est urgent : j'y réponds avant midi.", "g": "obj-coi-basic" },
         { "match": "Cette pièce de théâtre t'a plu ? La recommandes-tu à tes collègues ?", "g": "obj-place-simple-compound" },
         { "match": "Ton voisin t'a écrit lundi : lui as-tu déjà répondu ?", "g": "obj-place-simple-compound" },
         { "match": "Ne l'avez-vous pas encore lu ?", "g": "obj-place-simple-compound" },
@@ -13803,7 +13868,7 @@
         { "match": "Ce litige est urgent : j'espère pouvoir le régler avant vendredi.", "g": "obj-place-multi-verb" },
         { "match": "Paul n'a pas encore vu ce contrat : je lui demande de le lire ce soir.", "g": "obj-place-multi-verb" },
         { "match": "Cet article est passionnant : je vais le lire et le résumer cet après-midi.", "g": "obj-place-multi-verb" },
-        { "match": "J'ai croisé Nadia devant le café : je l'ai saluée et ai parlé dix minutes.", "g": "obj-place-multi-verb" },
+        { "match": "J'ai croisé Nadia devant le café : je l'ai saluée et parlé dix minutes.", "g": "obj-place-multi-verb" },
         { "match": "Tu cherches tes lunettes depuis cinq minutes ? Les voilà sur la table !", "g": "obj-special-constructions" },
         { "match": "Je dois attraper le train de midi : il me faut encore dix minutes pour arriver à la gare.", "g": "obj-special-constructions" },
         { "match": "Ma voisine prépare un concours exigeant : ce dictionnaire lui est très utile.", "g": "obj-special-constructions" },
@@ -13817,7 +13882,26 @@
         { "match": "Dans un dialogue familier : « Regarde-moi ce coucher de soleil incroyable ! »", "g": "obj-literary-classical" },
         { "match": "— Tu comprends ce que je veux expliquer ? — Oui, je comprends parfaitement.", "g": "obj-ellipsis-and-predicates" },
         { "match": "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je la suis.", "g": "obj-ellipsis-and-predicates" },
-        { "match": "— Penses-tu que le train aura du retard ? — Oui, je pense, vu la neige.", "g": "obj-ellipsis-and-predicates" }
+        { "match": "— Penses-tu que le train aura du retard ? — Oui, je pense, vu la neige.", "g": "obj-ellipsis-and-predicates" },
+        { "match": "Mon oncle habite près de la gare : il m'héberge volontiers quand je viens à Lyon.", "g": "obj-cod-basic" },
+        { "match": "Parle un peu plus fort : avec le vent, je ne t'entends presque plus.", "g": "obj-cod-basic" },
+        { "match": "Tu bois parfois du jus d'orange le matin ? — Oui, j'en bois un grand verre.", "g": "obj-cod-basic" },
+        { "match": "Chers collègues, vous attendez mon retour depuis lundi : je vous réponds dès aujourd'hui.", "g": "obj-cod-basic" },
+        { "match": "Tu les connais très bien.", "g": "obj-place-simple-compound" },
+        { "match": "Ces photos de famille sont précieuses : j'ai peur de les perdre pendant le déménagement.", "g": "obj-place-inf" },
+        { "match": "Le train part dans dix minutes : dépêche-toi de boucler ta valise !", "g": "obj-place-imp" },
+        { "match": "Je travaille sur ce dossier urgent : ne me dérange pas avant midi !", "g": "obj-place-imp" },
+        { "match": "Nos nouveaux voisins viennent d'emménager : nous allons les inviter à dîner samedi.", "g": "obj-cod-traps" },
+        { "match": "Le directeur a convoqué Nadia : il lui a dit de préparer le bilan.", "g": "obj-coi-special-verbs" },
+        { "match": "Mes voisins partent tôt demain : je les ai demandé de laisser les clés chez le gardien.", "g": "obj-coi-special-verbs" },
+        { "match": "Nadia a des douleurs au dos : le médecin lui interdit de porter des cartons lourds.", "g": "obj-coi-special-verbs" },
+        { "match": "Ce jeune chien écoute bien son maître : il lui obéit dès le premier appel.", "g": "obj-coi-special-verbs" },
+        { "match": "Ces rumeurs injustes visent nos collègues : elles leur nuisent gravement.", "g": "obj-coi-special-verbs" },
+        { "match": "Ma sœur vient dîner ce soir : j'ai invité Paul et elle dès lundi.", "g": "obj-special-constructions" },
+        { "match": "C'est la que le jury a choisie pour ce poste, pas son collègue.", "g": "obj-special-constructions" },
+        { "match": "Les stagiaires doivent connaître le règlement : le directeur leur fait lire la charte entière.", "g": "obj-faire-laisser-place" },
+        { "match": "Cette lettre délicate, le directeur la laisse relire à son adjoint avant l'envoi.", "g": "obj-faire-laisser-place" },
+        { "match": "— Êtes-vous les responsables de ce colloque ? — Oui, nous les sommes.", "g": "obj-ellipsis-and-predicates" }
       ]
     },
     "y-en": {
@@ -13893,9 +13977,9 @@
               "形容词补语 habitué à + 事物 → y"
             ],
             [
-              "Elle revient de Nice et {c:y} repart vendredi.",
-              "她从尼斯回来，周五又回那里去。",
-              "来源用 de Nice，回往目的地用 y"
+              "Tu connais Lyon ? Marc {c:en} revient ce matin et nous {c:y} retournons vendredi.",
+              "你了解里昂吗？马克今早刚从那儿回来，而我们周五又回那儿去。",
+              "同句兼有来源（en revient）与去向（y retournons）"
             ],
             [
               "Tu vas au marché ce matin ? — Oui, j'{c:y} vais tout de suite.",
@@ -13949,6 +14033,11 @@
               "Il n'y a plus de farine : tu peux {c:en} rapporter du magasin ?",
               "家里没面粉了：你能从店里带一点回来吗？",
               "否定句中变成 de 的名词（plus de farine）用 en 替代"
+            ],
+            [
+              "En rentrant du travail, elle {c:en} parle souvent à son mari.",
+              "下班回家路上，她常跟丈夫聊起工作的事。",
+              "句首 En rentrant 的 en 引导副动词，parle 前的 en 是代词"
             ]
           ]
         },
@@ -14015,6 +14104,11 @@
               "Ce musée ouvre à neuf heures : {c:y} vas-tu avec ton frère ?",
               "这家博物馆九点开门：你和你哥哥一起去吗？",
               "倒装疑问：y 留在变位动词 vas 前"
+            ],
+            [
+              "Cette conférence sur le climat est gratuite : nous allons {c:y} assister ensemble.",
+              "这场气候讲座免费：我们打算一起去听。",
+              "半助动词 allons + 不定式 assister：y 紧贴不定式前"
             ]
           ]
         },
@@ -14066,6 +14160,11 @@
               "Des pédiatres disponibles le dimanche, on {c:en} trouve rarement dans ce secteur.",
               "周日出诊的儿科医生，在这一带很少能找到。",
               "非个体化泛指人群用 en 完全合法"
+            ],
+            [
+              "Quant à son futur voyage à Rome, Claire {c:en} rêve depuis des mois.",
+              "至于即将成行的罗马之旅，克莱尔已经向往好几个月了。",
+              "rêver de + 事物 / 心愿用 en（区别于 rêver d'elle 明确指梦到其人）"
             ]
           ]
         },
@@ -14104,6 +14203,16 @@
               "Ces exercices sont utiles : nous {c:en} faisons plusieurs chaque matin.",
               "这些练习很有用：我们每天早上都做几道。",
               "不定数量代词 plusieurs 留在动词后"
+            ],
+            [
+              "Tu vois des taxis devant la gare ? — Non, je {k:n'}{c:en} vois {k:pas} un seul.",
+              "你在车站前看见出租车了吗？——没有，一辆也看不见。",
+              "pas un seul 配合 en 强调「一个也没有」"
+            ],
+            [
+              "Parmi ces films, j'{c:en} ai gardé quelques-uns et nous {c:en} avons revu certains.",
+              "这些电影里我留了几部，而且我们重看了其中一些。",
+              "不定数量代词 quelques-uns / certains 均留在动词后"
             ]
           ]
         },
@@ -14337,6 +14446,21 @@
               "Les discussions sont tendues, car il {c:y} va de l'avenir du secteur.",
               "谈判很紧张，因为这关系到整个行业的未来。",
               "il y va de 属报刊与书面正式惯用语，读到能认"
+            ],
+            [
+              "À l'oral familier : « Si j'étais libre samedi, j'{c:y} irais avec plaisir. »",
+              "日常口语：「要是周六有空，我很乐意去。」",
+              "口语中条件式也偶见保留 y 的 j'y irais，读到能认"
+            ],
+            [
+              "À l'oral familier : « Ton ancien camarade ? Oui, j'{c:y} pense parfois. »",
+              "日常口语：「你以前的老同学？嗯，我有时还会想起他。」",
+              "口语中 y 偶见回指熟悉的人，书面规范写 à lui，读到能认"
+            ],
+            [
+              "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'{c:en} fiche complètement ! »",
+              "日常口语：「一整天都在下雨？管它呢，他压根不在乎！」",
+              "s'en ficher 属偏随意口语固化惯用语，与书面 il y va de 形成语体对照，读到能认"
             ]
           ]
         },
@@ -14370,6 +14494,11 @@
               "— Es-tu la présidente ? — Oui, je {c:la} suis. / — Sera-t-il annulé ? — Non, je ne crois pas.",
               "——你是主席吗？——是的，我就是。/ ——会取消吗？——不，我觉得不会。",
               "定指身份表语可用 la，简短答句中性 le 可省，均读到能认"
+            ],
+            [
+              "— Êtes-vous les auteurs de cette étude ? — Oui, nous {c:les} sommes.",
+              "——你们是这项研究的作者吗？——是的，我们就是。",
+              "复数定指身份表语书面可用 les 配合，读到能认"
             ]
           ]
         }
@@ -14667,7 +14796,7 @@
         { "match": "Je pense à lui tous les jours.", "g": "y-no-person" },
         { "match": "Tu penses à réserver nos billets ce matin ? — Oui, j'y pense !", "g": "y-place-and-a-thing" },
         { "match": "Ce climat est très humide, mais les habitants y sont habitués depuis longtemps.", "g": "y-place-and-a-thing" },
-        { "match": "Elle revient de Nice et y repart vendredi.", "g": "y-place-and-a-thing" },
+        { "match": "Il en revient et nous y allons.", "g": "y-place-and-a-thing" },
         { "match": "Que penses-tu de cette exposition ? — J'en pense beaucoup de bien.", "g": "en-de-partitif-place" },
         { "match": "Votre fille a remporté ce prix prestigieux : vous devez en être très fiers !", "g": "en-de-partitif-place" },
         { "match": "Nous partons en vacances demain et nous en parlons depuis un mois.", "g": "en-de-partitif-place" },
@@ -14716,7 +14845,19 @@
         { "match": "— Es-tu la présidente de cette association ? — Oui, je la suis depuis deux ans.", "g": "en-literary-and-boundaries" },
         { "match": "— Penses-tu que la réunion sera reportée ? — Non, je ne crois pas.", "g": "en-literary-and-boundaries" },
         { "match": "Il commence à pleuvoir fort : vas-t'en vite avant l'averse !", "g": "yen-imp-no-s-boundary" },
-        { "match": "Mon grand-père me manque beaucoup : cette nuit encore, j'ai rêvé de lui.", "g": "en-person-boundary" }
+        { "match": "Mon grand-père me manque beaucoup : cette nuit encore, j'ai rêvé de lui.", "g": "en-person-boundary" },
+        { "match": "Lyon est une ville superbe : Marc en revient à l'instant, tandis que nous y retournons dès vendredi.", "g": "y-place-and-a-thing" },
+        { "match": "Dans la phrase « En rentrant du travail, elle en parle à son mari », « En rentrant » est un gérondif et le second « en » est un pronom qui remplace « du travail ».", "g": "en-de-partitif-place" },
+        { "match": "Cette conférence sur le climat est gratuite : nous allons y assister ensemble.", "g": "yen-position-neg" },
+        { "match": "Vous devez en acheter deux.", "g": "yen-position-neg" },
+        { "match": "Claire a deux sujets en tête : sa grand-mère et son futur voyage à Rome. En français soigné, « elle en rêve depuis des mois » désigne avant tout son futur voyage à Rome.", "g": "en-person-boundary" },
+        { "match": "Tu vois des taxis libres devant la gare ? — Non, je n'en vois pas un seul à cette heure-ci.", "g": "en-quantity-adj-nuances" },
+        { "match": "Ces anciens timbres sont rares : mon oncle en garde quelques-uns dans un album.", "g": "en-quantity-adj-nuances" },
+        { "match": "Parmi ces films classiques, nous en avons revu certains cet hiver.", "g": "en-quantity-adj-nuances" },
+        { "match": "À l'oral familier : « Tu viendrais à cette exposition ? — Si j'étais libre samedi, j'y irais avec plaisir. »", "g": "yen-register-variants" },
+        { "match": "À l'oral familier : « Tu penses encore à ton ancien camarade de classe ? — Oui, j'y pense parfois. »", "g": "yen-register-variants" },
+        { "match": "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'en fiche complètement ! »", "g": "yen-register-variants" },
+        { "match": "— Êtes-vous les auteurs de cette étude ? — Oui, nous les sommes.", "g": "en-literary-and-boundaries" }
       ]
     },
     "comparatif": {

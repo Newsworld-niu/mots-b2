@@ -36,12 +36,14 @@
         "g": "obj-cod-basic"
       },
       {
-        "k": "t",
-        "s": "Mes amis arrivent ce soir : je [leur] prépare leurs chambres.",
-        "a": [],
-        "h": "间接宾语代词（指代 mes amis），注意与后面的主有形容词 leurs 区分",
-        "z": "我朋友们今晚到：我正给他们收拾房间。",
-        "y": "préparer qqch à / pour qqn 中动词前的复数间接宾语代词写 leur（不加 s），名词前的 leurs 才是主有形容词",
+        "s": "Ce courriel de la mairie est urgent : j'[y] réponds avant midi.",
+        "x": [
+          ["lui", "前文 ce courriel de la mairie 是事物而非人，répondre à + 事物默认用 y 而非指人的 lui"],
+          ["le", "répondre 须通过介词 à 引出宾语（répondre à un courriel），不能用直接宾语代词 le"],
+          ["en", "répondre 搭配介词 à 而非 de，不能用替代 de 的 en"]
+        ],
+        "z": "市政府发来的这封邮件很急：我中午前就回复它。",
+        "y": "répondre à + 事物（ce courriel）默认用 y 替代，区别于 répondre à + 人用 lui / leur → y",
         "g": "obj-coi-basic"
       },
       {
@@ -69,7 +71,7 @@
         "s": "Ne l'avez-vous pas encore lu ?",
         "t": ["ne", "l'", "avez", "-vous", "pas", "encore", "lu"],
         "p": " ?",
-        "alts": [],
+        "alts": [["ne", "l'", "avez", "-vous", "pas", "lu", "encore"]],
         "h": "复合时态否定倒装疑问句中宾语代词与主语的位置",
         "z": "您还没有读过它吗？",
         "y": "复合时态否定倒装时，ne 与宾语代词 l' 在助动词 avez 前，倒装主语 -vous 与 pas 在助动词后",
@@ -150,10 +152,10 @@
         "s": "Viens nous aider dans la cuisine !",
         "t": ["viens", "nous", "aider", "dans", "la", "cuisine"],
         "p": " !",
-        "alts": [],
+        "alts": [["viens", "dans", "la", "cuisine", "nous", "aider"]],
         "h": "命令式 + 不定式中代词的位置",
         "z": "来厨房帮帮我们吧！",
-        "y": "nous 是不定式 aider 的宾语，放在不定式前，不挂在命令式 viens 后",
+        "y": "nous 是不定式 aider 的宾语，放在不定式前，不挂在命令式 viens 后（地点状语可置句末或 viens 后）",
         "g": "obj-place-imp"
       },
       {
@@ -323,10 +325,10 @@
         "s": "Je les entends chanter dans le salon.",
         "t": ["je", "les", "entends", "chanter", "dans", "le", "salon"],
         "p": ".",
-        "alts": [],
+        "alts": [["dans", "le", "salon", "je", "les", "entends", "chanter"]],
         "h": "感官动词 + 不定式：逻辑主语代词的位置",
         "z": "我听见他们在客厅里唱歌。",
-        "y": "les 是不定式 chanter 的逻辑主语，放在感官动词 entends 前面",
+        "y": "les 是不定式 chanter 的逻辑主语，放在感官动词 entends 前面（地点状语可放句末或句首）",
         "g": "obj-faire-laisser-place"
       },
       {
@@ -354,21 +356,25 @@
         "s": "Elle est partie, je le sais déjà.",
         "t": ["elle", "est", "partie", ",", "je", "le", "sais", "déjà"],
         "p": ".",
-        "alts": [],
-        "h": "中性 le 代替前面整句话",
+        "alts": [
+          ["elle", "est", "déjà", "partie", ",", "je", "le", "sais"],
+          ["je", "le", "sais", "déjà", ",", "elle", "est", "partie"],
+          ["je", "le", "sais", ",", "elle", "est", "déjà", "partie"]
+        ],
+        "h": "中性 le 代替前面或后面的整句话",
         "z": "她已经走了，我已经知道了。",
         "y": "中性代词 le 代替整件事（qu'elle est partie），置于动词 sais 前",
         "g": "obj-neutral-le-preview"
       },
       {
-        "s": "Ce litige est urgent : j'espère pouvoir [le régler] avant vendredi.",
+        "s": "Ce litige est urgent : j'espère [pouvoir le régler] avant vendredi.",
         "x": [
-          ["le pouvoir régler", "le 是最底层不定式 régler 的宾语，不能提前到上层不定式 pouvoir 前"],
-          ["pouvoir régler le", "不定式的宾语代词须置于所支配的不定式 régler 前，不能后置"],
-          ["lui régler", "régler un litige 直接接宾语，不能用间接宾语代词 lui 替代 ce litige"]
+          ["le pouvoir régler", "le 是最底层不定式 régler 的宾语，须紧贴 régler 前，不能提前到上层不定式 pouvoir 前"],
+          ["pouvoir régler le", "不定式的宾语代词须置于所支配的不定式 régler 前，不能后置在 régler 后"],
+          ["pouvoir lui régler", "régler un litige 直接接宾语，不能用间接宾语代词 lui 替代 ce litige"]
         ],
         "z": "这起纠纷很紧迫：我希望能赶在周五前解决它。",
-        "y": "连续两个不定式（pouvoir régler）时，代词紧贴真正支配它的不定式前 → le régler",
+        "y": "连续两个不定式（pouvoir régler）时，代词紧贴真正支配它的不定式前 → pouvoir le régler",
         "g": "obj-place-multi-verb"
       },
       {
@@ -390,10 +396,11 @@
       },
       {
         "k": "f",
-        "s": "J'ai croisé Nadia devant le café : je l'ai saluée et {ai parlé} dix minutes.",
-        "r": ["lui ai parlé"],
+        "s": "J'ai croisé Nadia devant le café : je l'ai {saluée et parlé} dix minutes.",
+        "r": ["saluée et lui ai parlé", "saluée et je lui ai parlé"],
+        "h": "两个并列动作都回指 Nadia（打招呼并跟她聊了十分钟）：划线部分对吗？有错请改正",
         "z": "我在咖啡馆前碰到了娜迪亚：我和她打了招呼，还聊了十分钟。",
-        "y": "saluer qqn 用直宾 l'，parler à qqn 用间宾 lui，并列复合时态动词格位不同，须补出间接宾语代词 → 改为 lui ai parlé",
+        "y": "saluer qqn 用直宾 l'，parler à qqn 用间宾 lui，并列复合时态动词格位不同，不能共用 l'ai，须补出间接宾语代词与助动词 → 改为 saluée et lui ai parlé（或 saluée et je lui ai parlé）",
         "g": "obj-place-multi-verb"
       },
       {
@@ -458,10 +465,10 @@
         "s": "On lui a volé son sac hier.",
         "t": ["on", "lui", "a", "volé", "son", "sac", "hier"],
         "p": ".",
-        "alts": [],
-        "h": "受损者与格代词的位置（时间词放句末）",
+        "alts": [["hier", "on", "lui", "a", "volé", "son", "sac"]],
+        "h": "受损者与格代词的位置",
         "z": "昨天有人偷了他的包。",
-        "y": "受损者与格 lui（voler qqch à qqn）放在助动词 a 前面",
+        "y": "受损者与格 lui（voler qqch à qqn）放在助动词 a 前面（时间词 hier 可放句末或句首）",
         "g": "obj-special-constructions"
       },
       {
@@ -520,6 +527,195 @@
         "z": "——你觉得火车会晚点吗？——是的，我觉得会，毕竟下雪了。",
         "y": "日常简短回答中，penser / croire / savoir 后的中性 le 有时可省略，与 Oui, je le pense 同为合法表达，原句正确",
         "g": "obj-ellipsis-and-predicates"
+      },
+      {
+        "s": "Mon oncle habite près de la gare : il [m'héberge] volontiers quand je viens à Lyon.",
+        "x": [
+          ["me héberge", "动词 héberger 以哑音 h 开头，前面的直接宾语代词 me 必须省音写 m'héberge"],
+          ["moi héberge", "陈述句变位动词前的宾语用非重读代词 m'，不用重读代词 moi"],
+          ["l'héberge", "后半句主语为 quand je viens à Lyon，被留宿的是「我」，须用第一人称 m' 而非第三人称 l'"]
+        ],
+        "z": "我叔叔住在火车站附近：我来里昂时他很乐意留我住在他家。",
+        "y": "héberger 以哑音 h 开头，第一人称宾语代词 me 须省音写作 m'héberge → m'héberge",
+        "g": "obj-cod-basic"
+      },
+      {
+        "k": "t",
+        "s": "Parle un peu plus fort : avec le vent, je ne [t'entends] presque plus.",
+        "a": [],
+        "h": "宾语代词（指代「你」）+ entendre（现在时），注意省音",
+        "z": "请说大声一点：刮着风，我几乎听不见你了。",
+        "y": "entendre 以元音开头，直接宾语代词 te 省音写作 t'entends → t'entends",
+        "g": "obj-cod-basic"
+      },
+      {
+        "s": "Tu bois parfois du jus d'orange le matin ? — Oui, j'[en] bois un grand verre.",
+        "x": [
+          ["le", "前文 du jus d'orange 带部分冠词且后文保留数量 un grand verre，须用 en 而非定指直宾 le"],
+          ["lui", "boire 直接接饮品名词，不搭配 à + 人，不能用间接宾语代词 lui"],
+          ["y", "boire du jus d'orange 不搭配介词 à，不能用地点/事物代词 y"]
+        ],
+        "z": "你早上有时喝橙汁吗？——喝，我会喝一大杯。",
+        "y": "du jus d'orange 为部分冠词引出的不定数量名词，用 en 替代（区别于定指名词用 le / la / les）→ en",
+        "g": "obj-cod-basic"
+      },
+      {
+        "s": "Chers collègues, vous attendez mon retour depuis lundi : je [vous] réponds dès aujourd'hui.",
+        "x": [
+          ["leur", "前文直接称呼 Chers collègues 并用 vous 作主语，回指「向你们」须用第二人称复数 vous 而非第三人称 leur"],
+          ["les", "前文为第二人称 vous 且 répondre à qqn 接间宾，不能用第三人称直宾 les"],
+          ["y", "前文 Chers collègues 是具体的人，répondre à + 人不能用 y"]
+        ],
+        "z": "各位同事，你们从周一起就在等我回复：我今天就答复你们。",
+        "y": "第一、二人称 me / te / nous / vous 直宾与间宾同形，répondre à + vous 用 vous → vous",
+        "g": "obj-cod-basic"
+      },
+      {
+        "k": "o",
+        "s": "Tu les connais très bien.",
+        "t": ["tu", "les", "connais", "très", "bien"],
+        "p": ".",
+        "alts": [],
+        "h": "简单时态陈述句中直接宾语代词的位置",
+        "z": "你很了解他们。",
+        "y": "陈述句简单时态中，直接宾语代词 les 紧贴变位动词 connais 前面",
+        "g": "obj-place-simple-compound"
+      },
+      {
+        "s": "Ces photos de famille sont précieuses : j'ai peur [de les perdre] pendant le déménagement.",
+        "x": [
+          ["des perdre", "les 是不定式 perdre 的直接宾语代词而非定冠词，与介词 de 不缩合，不能写成 des perdre"],
+          ["de perdre les", "不定式的直接宾语代词 les 须放在不定式 perdre 之前，不能后置"],
+          ["de leur perdre", "perdre qqch 直接接宾语，ces photos 是直宾，不能用间接宾语代词 leur"]
+        ],
+        "z": "这些家庭照片很珍贵：我担心搬家时把它们弄丢。",
+        "y": "不定式前的宾语代词 les 与前面的介词 de 不缩合，且紧贴不定式 perdre 前 → de les perdre",
+        "g": "obj-place-inf"
+      },
+      {
+        "s": "Le train part dans dix minutes : [dépêche-toi] de boucler ta valise !",
+        "x": [
+          ["dépêche-te", "句中 ta valise 与感叹句表明是肯定命令式，后置的 te 须变为重读形式 toi，不能写 dépêche-te"],
+          ["te dépêche", "句中为肯定命令式（boucler ta valise !），代词须放在动词后加连字符，不能前置"],
+          ["dépêche-moi", "后文 ta valise 表明是 tu 命令式自反动作，与主语一致应使用 toi 而非第一人称 moi"]
+        ],
+        "z": "火车十分钟后发车：快点把你的行李箱收拾好！",
+        "y": "肯定命令式中宾语代词后置加连字符，me / te 分别变为重读形式 moi / toi → dépêche-toi",
+        "g": "obj-place-imp"
+      },
+      {
+        "s": "Je travaille sur ce dossier urgent : [ne me dérange pas] avant midi !",
+        "x": [
+          ["ne dérange-moi pas", "后半句 avant midi ! 为否定命令式，宾语代词须回到动词前、去掉连字符，且 moi 变回弱式 me"],
+          ["ne moi dérange pas", "前半句主语为 Je 且后半句 avant midi ! 为否定命令式，代词前置在动词 dérange 前时须恢复弱式 me，不能用重读形式 moi"],
+          ["me ne dérange pas", "后半句 avant midi ! 为否定命令式，否定词 ne 须放在宾语代词 me 之前，不能倒排"]
+        ],
+        "z": "我正在处理这份加急文件：中午前别打扰我！",
+        "y": "否定命令式中宾语代词回到动词前、无连字符，me / te 保持弱式原形 → ne me dérange pas",
+        "g": "obj-place-imp"
+      },
+      {
+        "k": "t",
+        "s": "Nos nouveaux voisins viennent d'emménager : nous allons [les] inviter à dîner samedi.",
+        "a": [],
+        "h": "宾语代词（指代 nos nouveaux voisins，搭配 inviter qqn à）",
+        "z": "我们的新邻居刚搬进来：我们打算周六请他们来吃晚饭。",
+        "y": "inviter qqn à + 不定式中的「人」作直接宾语，复数用 les → les",
+        "g": "obj-cod-traps"
+      },
+      {
+        "k": "t",
+        "s": "Le directeur a convoqué Nadia : il [lui] a dit de préparer le bilan.",
+        "a": [],
+        "h": "宾语代词（指代 Nadia，搭配 dire à qqn de）",
+        "z": "主任叫来了娜迪亚：他让她准备年度总结。",
+        "y": "dire à qqn de + 不定式中的「人」作间接宾语，单数用 lui → lui",
+        "g": "obj-coi-special-verbs"
+      },
+      {
+        "k": "f",
+        "s": "Mes voisins partent tôt demain : je {les ai demandé} de laisser les clés chez le gardien.",
+        "r": ["leur ai demandé"],
+        "z": "我邻居明天一早就走：我请他们把钥匙留在门房那里。",
+        "y": "demander à qqn de + 不定式中的「人」是间接宾语，复数用 leur（且不引起过去分词配合）→ 改为 leur ai demandé",
+        "g": "obj-coi-special-verbs"
+      },
+      {
+        "s": "Nadia a des douleurs au dos : le médecin [lui interdit] de porter des cartons lourds.",
+        "x": [
+          ["l'interdit", "interdire à qqn de + 不定式中的「人」（Nadia）是间接宾语，不能用直接宾语代词 l'"],
+          ["la interdit", "interdire à qqn de 接间接宾语 lui，且 la 在元音 interdit 前也不合法"],
+          ["y interdit", "前文 Nadia 是具体的人而非事物，interdire à qqn de 不能用 y"]
+        ],
+        "z": "娜迪亚背痛：医生禁止她搬重纸箱。",
+        "y": "interdire à qqn de + 不定式中的「人」作间接宾语，单数用 lui → lui interdit",
+        "g": "obj-coi-special-verbs"
+      },
+      {
+        "k": "t",
+        "s": "Ce jeune chien écoute bien son maître : il [lui] obéit dès le premier appel.",
+        "a": [],
+        "h": "宾语代词（指代 son maître，搭配 obéir à）",
+        "z": "这只小狗很听主人的话：一叫它就立刻服从。",
+        "y": "obéir à qqn 是间接及物动词，单数用间接宾语代词 lui → lui",
+        "g": "obj-coi-special-verbs"
+      },
+      {
+        "s": "Ces rumeurs injustes visent nos collègues : elles [leur] nuisent gravement.",
+        "x": [
+          ["les", "nuire à qqn 通过介词 à 接人，nos collègues 是间接宾语，不能用直宾 les"],
+          ["leurs", "动词前的复数间接宾语代词写 leur，不加 -s（leurs 是名词前的主有形容词）"],
+          ["y", "前文 nos collègues 是具体的人而非事物，nuire à + 人不用 y"]
+        ],
+        "z": "这些不实谣言针对我们的同事：它们严重损害了他们。",
+        "y": "nuire à qqn 是间接及物动词，复数用不加 s 的间接宾语代词 leur → leur",
+        "g": "obj-coi-special-verbs"
+      },
+      {
+        "s": "Ma sœur vient dîner ce soir : j'ai invité Paul et [elle] dès lundi.",
+        "x": [
+          ["la", "宾语与 Paul 并列（Paul et …），不能用弱式非重读代词 la，须用重读代词 elle"],
+          ["lui", "前文先行词 Ma sœur 为女性，并列宾语须用阴性重读代词 elle 而非阳性 lui"],
+          ["les", "句中并列项为 Paul et …，后项单指 Ma sœur，须用单数重读代词 elle"]
+        ],
+        "z": "我妹妹今晚来吃晚饭：我周一就邀请了保罗和她。",
+        "y": "宾语与其他宾语并列（Paul et elle）时不能前置弱式代词，须改用重读代词 → elle",
+        "g": "obj-special-constructions"
+      },
+      {
+        "k": "f",
+        "s": "C'est {la} que le jury a choisie pour ce poste, pas son collègue.",
+        "r": ["elle"],
+        "z": "评委会选中担任这个职位的是她，而不是她的同事。",
+        "y": "在对比强调结构 C'est … que 中不能用弱式代词 la，须改用重读代词 → 改为 elle",
+        "g": "obj-special-constructions"
+      },
+      {
+        "s": "Les stagiaires doivent connaître le règlement : le directeur [leur] fait lire la charte entière.",
+        "x": [
+          ["les", "不定式 lire 已另带直接宾语 la charte entière，使役句中的施事 les stagiaires 须作间接宾语 leur，不能再用直宾 les"],
+          ["leurs", "动词前的复数间接宾语代词写 leur，不加 -s"],
+          ["y", "前文 les stagiaires 是执行阅读动作的人，不能用地点/事物代词 y"]
+        ],
+        "z": "实习生们必须熟悉规章：主任让他们通读了整份章程。",
+        "y": "使役 faire 后接另带直宾（la charte entière）的及物不定式时，施事作间接宾语放 faire 前 → leur",
+        "g": "obj-faire-laisser-place"
+      },
+      {
+        "k": "f",
+        "s": "Cette lettre délicate, le directeur {la laisse relire à} son adjoint avant l'envoi.",
+        "r": [],
+        "z": "这封措辞讲究的信，主任在寄出前交给副手重读一遍。",
+        "y": "laisser 带名词施事与不定式时，将不定式宾语代词提前至 laisser 前并在施事前加 à（la laisse relire à son adjoint）与现代分置位置同为合法用法，原句正确",
+        "g": "obj-faire-laisser-place"
+      },
+      {
+        "k": "f",
+        "s": "— Êtes-vous les responsables de ce colloque ? — Oui, {nous les sommes}.",
+        "r": [],
+        "z": "——你们是这场研讨会的负责人吗？——是的，我们就是。",
+        "y": "表语为带定冠词的特指复数身份名词（les responsables）时，书面语可用 les 替代，读到能认，原句正确",
+        "g": "obj-ellipsis-and-predicates"
       }
     ],
     "y-en": [
@@ -545,13 +741,13 @@
       },
       {
         "k": "o",
-        "s": "Elle revient de Nice et y repart vendredi.",
-        "t": ["elle", "revient", "de", "Nice", "et", "y", "repart", "vendredi"],
+        "s": "Il en revient et nous y allons.",
+        "t": ["il", "en", "revient", "et", "nous", "y", "allons"],
         "p": ".",
-        "alts": [],
-        "h": "来源地点与目的地点同句出现（时间词放句末）",
-        "z": "她从尼斯回来，周五又回那里去。",
-        "y": "revenir de Nice 表来源，后半句 repartir à Nice 表目的地，用 y 置于 repart 前",
+        "alts": [["nous", "y", "allons", "et", "il", "en", "revient"]],
+        "h": "同句中来源地点代词与目的地点代词的位置",
+        "z": "他刚从那里回来，而我们正要去那里。",
+        "y": "来源地点用 en（en revient），去向地点用 y（y allons），两分句并列前后可互换",
         "g": "y-place-and-a-thing"
       },
       {
@@ -671,7 +867,7 @@
         "s": "N'en avez-vous pas encore parlé ?",
         "t": ["n'", "en", "avez", "-vous", "pas", "encore", "parlé"],
         "p": " ?",
-        "alts": [],
+        "alts": [["n'", "en", "avez", "-vous", "pas", "parlé", "encore"]],
         "h": "复合时态否定倒装疑问句中 en 的位置",
         "z": "您还没有谈起这件事吗？",
         "y": "复合时态否定倒装时，n' 与 en 置于助动词 avez 前，-vous 与 pas 置于助动词后",
@@ -721,7 +917,7 @@
       {
         "k": "x",
         "q": "Je suis très fier de ma petite sœur.",
-        "h": "按规范书面语，用 de + 重读代词替换 de ma petite sœur",
+        "h": "按规范书面语，用合适的代词结构替换 de ma petite sœur",
         "a": ["Je suis très fier d'elle."],
         "z": "我为我的小妹妹感到非常自豪。",
         "y": "être fier de + 具体的人（ma petite sœur），规范书面语用 de + 重读代词并省音 → d'elle",
@@ -785,10 +981,13 @@
         "s": "Va en chercher au magasin maintenant !",
         "t": ["va", "en", "chercher", "au", "magasin", "maintenant"],
         "p": " !",
-        "alts": [],
-        "h": "en 属于后面的不定式 chercher，不补 -s（时间词放句末）",
+        "alts": [
+          ["va", "au", "magasin", "en", "chercher", "maintenant"],
+          ["va", "en", "chercher", "maintenant", "au", "magasin"]
+        ],
+        "h": "肯定命令式 + 不定式语序（时间词放句末）",
         "z": "现在去店里买点回来吧！",
-        "y": "en 是不定式 chercher 的宾语，放在 chercher 前，前面的 va 不补 -s 也不加连字符",
+        "y": "en 是不定式 chercher 的宾语，放在 chercher 前，前面的 va 不补 -s 也不加连字符（au magasin 可置于 chercher 后或 va 后）",
         "g": "yen-imp-no-s-boundary"
       },
       {
@@ -856,7 +1055,7 @@
         "t": ["elle", "s'", "y", "connaît", "très", "bien", "en", "musique"],
         "p": ".",
         "alts": [],
-        "h": "固化惯用语 s'y connaître en 的语序",
+        "h": "表「在某领域很内行」的固化惯用语语序（领域短语放句末）",
         "z": "她在音乐方面非常内行。",
         "y": "自反代词 s' 在 y 前构成 s'y connaît，后接 en + 领域名词",
         "g": "yen-idioms"
@@ -894,17 +1093,17 @@
         "s": "Nous en avons lu plusieurs cette année.",
         "t": ["nous", "en", "avons", "lu", "plusieurs", "cette", "année"],
         "p": ".",
-        "alts": [],
-        "h": "en + 复合过去时（过去分词不变，时间词放句末）",
+        "alts": [["cette", "année", "nous", "en", "avons", "lu", "plusieurs"]],
+        "h": "复合过去时中 en 与数量代词的位置",
         "z": "今年我们读了好几本。",
-        "y": "en 放在助动词 avons 前，过去分词 lu 保持不变，数量词 plusieurs 留在分词后",
+        "y": "en 放在助动词 avons 前，过去分词 lu 保持不变，数量词 plusieurs 留在分词后（时间词 cette année 可置句末或句首）",
         "g": "en-no-pp-agree"
       },
       {
         "k": "t",
         "s": "Dans une lettre formelle : « Vous allez à Lyon mardi ? — Oui, j'[irai] dès lundi soir. »",
         "a": [],
-        "h": "aller 的简单将来时（主语 je，按规范书面语省略代替 à Lyon 的 y）",
+        "h": "aller 的简单将来时（主语 je，按正式书面语规范回应 à Lyon）",
         "z": "在一封正式信函中：「您周二去里昂吗？——是的，我周一晚上就去。」",
         "y": "规范书面语中，aller 的简单将来时词干 ir- 以 [i] 开头，通常省去前面的 y → irai",
         "g": "y-aller-fut-cond"
@@ -913,7 +1112,7 @@
         "k": "t",
         "s": "Dans un courrier officiel : « Vous irez à ce colloque ? — Si j'étais libre, j'[irais] volontiers. »",
         "a": [],
-        "h": "aller 的条件式现在时（主语 je，按规范书面语省略代替 à ce colloque 的 y）",
+        "h": "aller 的条件式现在时（主语 je，按正式书面语规范回应 à ce colloque）",
         "z": "在一封正式公函中：「您会去参加这场研讨会吗？——要是我有空，我很乐意去。」",
         "y": "规范书面语中，aller 的条件式 irais 前通常省去 y → irais",
         "g": "y-aller-fut-cond"
@@ -934,8 +1133,8 @@
         "s": "Demain, j'irai y déposer mon dossier.",
         "t": ["demain", ",", "j'", "irai", "y", "déposer", "mon", "dossier"],
         "p": ".",
-        "alts": [],
-        "h": "j'irai 后保留属于不定式的 y",
+        "alts": [["j'", "irai", "y", "déposer", "mon", "dossier", ",", "demain"]],
+        "h": "aller 简单将来时 + 不定式：注意地点代词归属",
         "z": "明天我去那里递交我的材料。",
         "y": "y 归属不定式 déposer 而非 irai，保留在 déposer 前：j'irai y déposer",
         "g": "y-aller-fut-cond"
@@ -1030,6 +1229,123 @@
         "z": "我很想念祖父：昨晚我又梦到他了。",
         "y": "rêver de + 具体个体的人（Mon grand-père）用 de + 重读代词明确指人（对比 j'en ai rêvé 常指一直向往某事）→ de lui",
         "g": "en-person-boundary"
+      },
+      {
+        "s": "Lyon est une ville superbe : Marc [en] revient à l'instant, tandis que nous y retournons dès vendredi.",
+        "x": [
+          ["y", "前文 Lyon 是 revenir de 的出发来源地，后半句 y retournons 才表去向，revenir 表「从那儿回来」须用 en"],
+          ["la", "revenir de Lyon 通过介词 de 表地点来源，不能用直接宾语代词 la"],
+          ["lui", "前文 Lyon 是城市地点而非人，不能用间接宾语代词 lui"]
+        ],
+        "z": "里昂是座极美的城市：马克刚从那儿回来，而我们周五就又回那儿去。",
+        "y": "同句兼有来源与去向时，revenir de（来源）用 en，retourner à（去向）用 y → en",
+        "g": "y-place-and-a-thing"
+      },
+      {
+        "s": "Dans la phrase « En rentrant du travail, elle en parle à son mari », « En rentrant » est un gérondif et le second « en » [est un pronom qui remplace « du travail »].",
+        "x": [
+          ["est une préposition de lieu comme dans « en France »", "句中第二个 en 紧贴变位动词 parle 前（不接地点名词），作代词替代 parler du travail，不是地点介词"],
+          ["introduit un deuxième gérondif", "句中第二个 en 后接变位动词 parle 而非现在分词（-ant），不是副动词引导词"],
+          ["est un article partitif", "句中第二个 en 位于动词 parle 前且无后续名词，不是部分冠词"]
+        ],
+        "h": "辨析同句中副动词 en 与代词 en 的句法功能",
+        "z": "在「下班回家路上，她跟丈夫聊起工作的事」一句中，En rentrant 是副动词，第二个 en 是替代 du travail 的代词。",
+        "y": "分清同形的 en：En rentrant 中 en 引导副动词，parle 前的 en 是替代 de + 名词的前置代词",
+        "g": "en-de-partitif-place"
+      },
+      {
+        "s": "Cette conférence sur le climat est gratuite : nous [allons y assister] ensemble.",
+        "x": [
+          ["y allons assister", "句中主语 nous 后的半助动词 allons 接不定式 assister ensemble，现代法语中代词 y 须紧贴不定式 assister 前，不能提到 allons 前"],
+          ["allons assister y", "句中主语 nous 后的不定式 assister ensemble 支配代词 y，y 须放在不定式 assister 前，不能后置"],
+          ["allons en assister", "assister à une conférence 搭配介词 à，替代 à cette conférence 用 y 而非 en"]
+        ],
+        "z": "这场气候讲座免费：我们打算一起去听。",
+        "y": "半助动词 + 不定式结构中，y 紧贴所依附的不定式前面 → allons y assister",
+        "g": "yen-position-neg"
+      },
+      {
+        "k": "o",
+        "s": "Vous devez en acheter deux.",
+        "t": ["vous", "devez", "en", "acheter", "deux"],
+        "p": ".",
+        "alts": [],
+        "h": "半助动词 + 不定式中代词 en 与数词的位置",
+        "z": "你们得买两个。",
+        "y": "半助动词 devez 后接不定式 acheter 时，en 放在不定式 acheter 前，数词 deux 留在不定式后",
+        "g": "yen-position-neg"
+      },
+      {
+        "s": "Claire a deux sujets en tête : sa grand-mère et son futur voyage à Rome. En français soigné, « elle en rêve depuis des mois » désigne avant tout [son futur voyage à Rome].",
+        "x": [
+          ["sa grand-mère uniquement", "在规范书面语（en français soigné）中，明确回指具体的人（sa grand-mère）用 rêver d'elle，换用 en 通常转指一直向往的事物（son futur voyage à Rome）"],
+          ["la ville où habite sa grand-mère", "题干列出的是 sa grand-mère 与 son futur voyage à Rome，并未提及奶奶住处，en 回指后者"],
+          ["les mois qui viennent de passer", "depuis des mois 是时间状语而非 rêver de 的宾语，en 回指前文 son futur voyage à Rome"]
+        ],
+        "h": "辨别规范法语中 rêver d'elle 与 en rêver 的所指差异",
+        "z": "克莱尔心里惦记着两件事：奶奶和即将成行的罗马之旅。在规范法语里，「elle en rêve depuis des mois」主要指她即将成行的罗马之旅。",
+        "y": "规范法语中 rêver d'elle 明确指梦到其人，而 en rêver 常转指一直向往某件事（son futur voyage à Rome）",
+        "g": "en-person-boundary"
+      },
+      {
+        "s": "Tu vois des taxis libres devant la gare ? — Non, je n'[en] vois pas un seul à cette heure-ci.",
+        "x": [
+          ["les", "后文 pas un seul 强调零数量，搭配数量否定须用 en 而非定指复数代词 les"],
+          ["y", "voir des taxis 直接接宾语而非介词 à，不能用 y"],
+          ["leur", "des taxis 是交通工具而非人，且 voir 直接接宾语，不用 leur"]
+        ],
+        "z": "你在车站前面看见空出租车了吗？——没有，这会儿一辆也看不见。",
+        "y": "强调零数量「一个也没有」时，en 与动词后的 pas un(e) seul(e) 搭配 → en",
+        "g": "en-quantity-adj-nuances"
+      },
+      {
+        "k": "t",
+        "s": "Ces anciens timbres sont rares : mon oncle [en] garde quelques-uns dans un album.",
+        "a": [],
+        "h": "代替 ces anciens timbres 的代词（不定代词 quelques-uns 留在动词后）",
+        "z": "这些老邮票很稀有：我叔叔在集邮册里留了几张。",
+        "y": "不定数量代词 quelques-uns 留在动词后，被替代的名词用前置代词 en → en",
+        "g": "en-quantity-adj-nuances"
+      },
+      {
+        "k": "f",
+        "s": "Parmi ces films classiques, nous {en avons revu certains} cet hiver.",
+        "r": [],
+        "z": "在这些经典影片中，我们今年冬天重看了其中几部。",
+        "y": "en 搭配动词后的不定数量代词 certains（且现代标准过去分词 revu 不随 en 配合），原句正确",
+        "g": "en-quantity-adj-nuances"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral familier : « Tu viendrais à cette exposition ? — Si j'étais libre samedi, {j'y irais} avec plaisir. »",
+        "r": [],
+        "z": "日常口语里说道：「你会来逛这场展览吗？——要是周六有空，我很乐意去。」",
+        "y": "规范书面语在条件式 irais 前通常省去 y（j'irais），但口语中也偶见保留 y 的 j'y irais，读到能认即可，原句正确",
+        "g": "yen-register-variants"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral familier : « Tu penses encore à ton ancien camarade de classe ? — Oui, {j'y pense} parfois. »",
+        "r": [],
+        "z": "日常口语里说道：「你还会想起以前的老同学吗？——会啊，有时会想起他。」",
+        "y": "规范书面语用 je pense à lui，但日常口语中常听到用 y 回指熟悉的人，读到能认，原句正确",
+        "g": "yen-register-variants"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral familier : « Il pleut toute la journée ? Tant pis, {il s'en fiche} complètement ! »",
+        "r": [],
+        "z": "日常口语里说道：「一整天都在下雨？管它呢，他压根不在乎！」",
+        "y": "s'en ficher（不在乎）属偏随意的口语固化惯用语，与报刊书面语 il y va de 形成语体对照，读到能认，原句正确",
+        "g": "yen-register-variants"
+      },
+      {
+        "k": "f",
+        "s": "— Êtes-vous les auteurs de cette étude ? — Oui, {nous les sommes}.",
+        "r": [],
+        "z": "——你们是这项研究的作者吗？——是的，我们就是。",
+        "y": "表语为带定冠词的特指复数身份名词（les auteurs）时，书面语可用 les 替代，读到能认，原句正确",
+        "g": "en-literary-and-boundaries"
       }
     ],
     "double-pronoms": [
@@ -1046,11 +1362,11 @@
       },
       {
         "k": "t",
-        "s": "Cette invitation te surprend ? Oui, mon frère [m'en] avait parlé hier.",
+        "s": "Nos stagiaires ont brillamment réussi leur mission : le directeur [les en] félicite aujourd'hui.",
         "a": [],
-        "h": "两个代词（指代「向我」和 de cette invitation，注意省音）",
-        "z": "这份邀请让你意外吗？是的，我哥哥昨天就跟我提过了。",
-        "y": "省音后仍按底层槽位排：第1栏 me 在第5栏 en 前并省音 → m'en",
+        "h": "两个代词（指代 nos stagiaires 和 de leur mission）",
+        "z": "我们的实习生出色完成了任务：主任今天为此表扬了他们。",
+        "y": "féliciter qqn de qqch 中，第2栏直宾 les 排在第5栏 en 前面 → les en",
         "g": "dp-before-12-and-3"
       },
       {
@@ -1128,19 +1444,19 @@
         "t": ["laisse", "-moi", "le", "faire", "tout", "seul"],
         "p": " !",
         "alts": [],
-        "h": "laisse-moi + 代词 + 不定式（区分单动词 Laisse-le-moi）",
+        "h": "肯定命令式 + 不定式：两个代词分属不同动词",
         "z": "让我自己来做这件事！",
         "y": "moi 是 laisse 的宾语后置，le 是不定式 faire 的宾语前置在 faire 前",
         "g": "dp-imperatif-aff"
       },
       {
         "k": "t",
-        "s": "Ce projet reste confidentiel : [ne me le] répète pas devant le groupe.",
+        "s": "L'alarme vient de sonner dans le bâtiment : [allez-vous-en] tout de suite par l'escalier !",
         "a": [],
-        "h": "否定词 ne + 两个代词（指代「向我」和 ce projet，不加连字符）",
-        "z": "这个项目仍然保密：别当着大家面向我重复它。",
-        "y": "否定命令式恢复弱式 me、去掉连字符，并回到动词前五栏顺位 → ne me le",
-        "g": "dp-imperatif-neg"
+        "h": "s'en aller 的 vous 肯定命令式（含连字符）",
+        "z": "大楼里的警报刚响了：快从楼梯离开！",
+        "y": "代词式动词 s'en aller 的 vous 肯定命令式为 allez-vous-en，三词用两个连字符连接 → allez-vous-en",
+        "g": "dp-imp-men-ten"
       },
       {
         "s": "Cette lettre recommandée était urgente : [la lui as-tu] envoyée avant midi ?",
@@ -1157,7 +1473,7 @@
         "k": "t",
         "s": "Ce document est strictement privé : je te prie de [ne pas le lui montrer].",
         "a": [],
-        "h": "否定不定式 ne pas + 两个代词（指代 ce document 和「给他」）+ montrer",
+        "h": "否定不定式（ne … pas）+ montrer + 两个代词（指代 ce document 和「给他」）",
         "z": "这份文件严格保密：请你不要拿给他看。",
         "y": "否定不定式中，ne pas 位于整组双代词前，双代词紧贴不定式前 → ne pas le lui montrer",
         "g": "dp-compound-inf"
@@ -1189,10 +1505,10 @@
         "s": "Après le lui avoir dit, elle est partie.",
         "t": ["après", "le", "lui", "avoir", "dit", ",", "elle", "est", "partie"],
         "p": ".",
-        "alts": [],
+        "alts": [["elle", "est", "partie", ",", "après", "le", "lui", "avoir", "dit"]],
         "h": "过去不定式中双代词的位置",
         "z": "把这件事告诉他之后，她就走了。",
-        "y": "过去不定式中，双代词整组放在助动词 avoir 前，第三人称直宾 le 在 lui 前",
+        "y": "过去不定式中，双代词整组放在助动词 avoir 前，第三人称直宾 le 在 lui 前（从句前后可互换）",
         "g": "dp-compound-inf"
       },
       {
@@ -1201,21 +1517,21 @@
         "t": ["va", "-t'", "en", "avant", "le", "début", "de", "l'", "orage"],
         "p": " !",
         "alts": [],
-        "h": "s'en aller 的 tu 肯定命令式（不补 -s）",
+        "h": "s'en aller 的 tu 肯定命令式（时间状语放句末）",
         "z": "趁暴风雨还没开始快走吧！",
         "y": "s'en aller 的 tu 肯定命令式为 Va-t'en：t' 隔开 va 与 en，va 不补 -s",
         "g": "dp-imp-men-ten"
       },
       {
-        "s": "Tu ne connais pas encore ma sœur ? Mon frère va [te présenter à elle] ce soir.",
+        "s": "Dans une note formelle à son assistant : « Si ce dossier est complet, [laissez-le-moi] sur le bureau avant midi. »",
         "x": [
-          ["te lui présenter", "回指前文 ma sœur 时，第一栏 te 不能与第三栏 lui 连用，须保留直宾 te，把间宾改作 à elle 放动词后"],
-          ["lui te présenter", "句中 Mon frère va 后，第一栏 te 与第三栏 lui 无论先后都不能同放动词前"],
-          ["te présenter à la", "前文 ma sœur 为人称宾语，介词 à 后须接重读代词 elle，不能接非重读代词 la"]
+          ["laissez-moi le", "后文 sur le bureau 不是不定式动词，整句仅含单个动词 laisser，不能拆成两动词结构「laissez-moi + le」，正式书面须写 laissez-le-moi"],
+          ["laissez-me-le", "句中 Si ce dossier est complet 后的肯定命令式里，后置间宾 me 须变重读形式 moi 且直宾 le 排在 moi 前，不能写 laissez-me-le"],
+          ["le laissez-moi", "句中 Si ce dossier est complet 后的肯定命令式里，双代词须整组后置在动词 laissez 后加连字符，不能把 le 前置"]
         ],
-        "z": "你还不认识我妹妹吗？我哥哥今晚把你介绍给她。",
-        "y": "五栏顺位表并非任意两栏都可连用：第一栏（te）与第三栏（lui）禁用，间宾改写 à + 重读代词 → te présenter à elle",
-        "g": "dp-forbidden-combo"
+        "z": "致助理的一份正式便条写道：「如果这份材料齐备，请在中午前把它留在我办公桌上。」",
+        "y": "单动词 laisser 带双宾语（无后续不定式）时，规范书面肯定命令式按直宾在前写 laissez-le-moi（区别于两动词 Laisse-moi le faire）→ laissez-le-moi",
+        "g": "dp-imperatif-aff"
       },
       {
         "k": "f",
@@ -1226,21 +1542,18 @@
         "g": "dp-forbidden-combo"
       },
       {
-        "s": "Le rythme est intense au début, mais on [s'y habitue] assez vite.",
-        "x": [
-          ["y s'habitue", "句中主语 on 后的自反代词 se 属于第一栏，须排在第四栏 y 之前并省音为 s'y"],
-          ["s'en habitue", "s'habituer 固定搭配介词 à（s'habituer à ce rythme），不能用代替 de 的 en"],
-          ["se l'habitue", "s'habituer à 是间接宾语结构，不能用直接宾语代词 l'"]
-        ],
-        "z": "一开始节奏很紧张，但大家很快就适应了。",
-        "y": "代词式动词的自反代词（第1栏）排在 y / en 前并省音 → s'y habitue",
-        "g": "dp-reflexive-y-en"
+        "k": "f",
+        "s": "Dans un récit littéraire : « Cette mission comporte des risques : {prépare-t'y} avec sérieux. »",
+        "r": [],
+        "z": "一部文学叙事中写道：「这项任务伴随风险：请认真为此做好准备。」",
+        "y": "肯定命令式 t'y 现代口语极少用，但在文学叙事对白中合法可见，读到能认，原句正确",
+        "g": "dp-rare-and-ambiguous"
       },
       {
         "s": "Est-il vraiment parti sans prévenir ? Je [me le demande] depuis ce matin.",
         "x": [
           ["le me demande", "主语 Je 后的动词前第一栏自反代词 me 排在第二栏中性 le 前面，不能倒序"],
-          ["m'y demande", "前一句 Est-il vraiment parti 是间接问句，se demander 直接接问句（不带介词 à），用中性 le 而非 y"],
+          ["m'y demande", "前一句 Est-il vraiment parti 是直接问句，se demander 直接带宾语而不搭配介词 à，以中性 le 回指这件事（嵌入 Je me demande s'il… 才是间接问句），不用 y"],
           ["me lui demande", "前一句 Est-il vraiment parti 是整件事而非人称宾语，不用间宾 lui"]
         ],
         "z": "他真的不辞而别了吗？我从今天早上起就一直纳闷。",
@@ -1283,10 +1596,10 @@
         "s": "Elle s'en est très bien sortie.",
         "t": ["elle", "s'", "en", "est", "très", "bien", "sortie"],
         "p": ".",
-        "alts": [],
+        "alts": [["elle", "s'", "en", "est", "sortie", "très", "bien"]],
         "h": "代词式动词 + en 的复合过去时",
         "z": "她非常顺利地应付过来了。",
-        "y": "自反代词 s' 在 en 前，齐放助动词 est 前，副词 très bien 夹在助动词与过去分词之间",
+        "y": "自反代词 s' 在 en 前，齐放助动词 est 前，副词短语 très bien 可置于助动词与分词之间或分词之后",
         "g": "dp-reflexive-y-en"
       },
       {
@@ -1304,7 +1617,7 @@
         "k": "t",
         "s": "Dans un courrier administratif : « Votre attestation est prête ; nous [vous l']enverrons demain. »",
         "a": [],
-        "h": "规范书面语写全两个代词：指代「给您」和 votre attestation（注意省音，紧贴 enverrons）",
+        "h": "两个代词（按正式书面语规范，指代「给您」和 votre attestation，注意省音）",
         "z": "一封行政信函中写道：「您的证明已备好；我们明天寄给您。」",
         "y": "书面语写全两个代词：vous（第1栏）在 la（第2栏）前，la 在元音 enverrons 前省音 → vous l'",
         "g": "dp-spoken-drop-cod"
@@ -1396,13 +1709,13 @@
       },
       {
         "k": "o",
-        "s": "Je le laisse la lire tranquillement.",
-        "t": ["je", "le", "laisse", "la", "lire", "tranquillement"],
+        "s": "Mon chef nous laisse le signer.",
+        "t": ["mon", "chef", "nous", "laisse", "le", "signer"],
         "p": ".",
-        "alts": [],
-        "h": "laisser + 不定式的现代分置双代词位置",
-        "z": "我让他安安静静地读它。",
-        "y": "laisser 的现代常用语序把逻辑主语 le 放 laisse 前，把不定式宾语 la 放 lire 前",
+        "alts": [["mon", "chef", "nous", "le", "laisse", "signer"]],
+        "h": "laisser + 不定式的双代词位置（现代分置与书面整体前置均接受）",
+        "z": "我的主管让我们签了它。",
+        "y": "laisser + 不定式现代更常用分置语序（nous laisse le signer），书面语也允许双代词整体前置（nous le laisse signer），两种合法语序均接受",
         "g": "dp-causatif-faire"
       },
       {

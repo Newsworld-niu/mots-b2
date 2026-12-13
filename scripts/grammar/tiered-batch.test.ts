@@ -6277,9 +6277,9 @@ test("Task B (Batch 1-9 residual fixes #2-#21): semantic regression locks across
     assert.ok(serialized.includes("{p:à} {c:elle}"));
   }
 
-  // #15 y-en order drill re-tagged to en-de-partitif-place (index shifted 78 → 124 in Batch 5a: -6 drops +52 new drills inserted before order-drills.json)
+  // #15 y-en order drill re-tagged to en-de-partitif-place (index shifted 78 → 136 in Batch 5a: -6 drops +64 new drills inserted before order-drills.json)
   {
-    const d = pointOf("y-en").drills[124];
+    const d = pointOf("y-en").drills[136];
     assert.equal(d.s, "Je m'en souviens très bien.");
     assert.equal(d.g, "en-de-partitif-place");
   }

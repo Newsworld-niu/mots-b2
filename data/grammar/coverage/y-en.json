@@ -186,6 +186,7 @@
       ],
       "drills": [
         { "s": "Nous adorons la Bretagne et nous y restons trois semaines chaque été." },
+        { "s": "Nous habitons à Nantes depuis dix ans et nous y sommes très heureux." },
         { "s": "Mes lunettes sont toujours sur la table basse ? — Oui, elles y sont encore." },
         { "s": "L'été prochain, nous partons en Italie et nous en resterons deux semaines." }
       ],
@@ -229,6 +230,7 @@
       ],
       "drills": [
         { "s": "Je pense souvent à mon avenir. J'y pense tous les jours." },
+        { "s": "Tu t'intéresses à la politique ? — Non, je ne m'y intéresse pas du tout." },
         { "s": "Le concours de piano a lieu en mai, et Camille va y participer." },
         { "s": "Je vais répondre à cette annonce dès aujourd'hui." }
       ],
@@ -247,7 +249,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "y-place-and-a-thing",
-      "claim": "形容词后带「à + 事物」（如 habitué à、sensible à）同样用 y 代替。",
+      "claim": "形容词后带「à + 事物」（如 habitué à）同样用 y 代替。",
       "cue": "动词 / 形容词 + à + 事物 / 不定式",
       "examples": [
         "Ce climat est humide, mais les habitants {c:y} sont habitués depuis longtemps."
@@ -283,7 +285,7 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "y-place-and-a-thing",
-      "claim": "在现在时、复合过去时、最近将来时等非将来 / 条件时态中，aller 不可省去地点代词 y。",
+      "claim": "在非简单将来 / 条件时态（如现在时、肯定命令式）中，aller 不可省去地点代词 y。",
       "cue": "aller 不可省去 y",
       "examples": [
         "Tu vas au marché ce matin ? — Oui, j'{c:y} vais tout de suite."
@@ -305,10 +307,11 @@
       "claim": "同句兼有来源地点（de）与目的地点（à）时，来源用 en、去向或所在用 y。",
       "cue": "同句兼有来源地点（de）与目的地点（à）时，表来源用 en、表去向或所在用 y",
       "examples": [
-        "Elle revient de Nice et {c:y} repart vendredi."
+        "Tu connais Lyon ? Marc {c:en} revient ce matin et nous {c:y} retournons vendredi."
       ],
       "drills": [
-        { "s": "Elle revient de Nice et y repart vendredi." }
+        { "s": "Il en revient et nous y allons." },
+        { "s": "Lyon est une ville superbe : Marc en revient à l'instant, tandis que nous y retournons dès vendredi." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "来源 en 与去向 y 的处所对立", "status": "unchecked" }
@@ -328,6 +331,7 @@
       ],
       "drills": [
         { "s": "Il a besoin de ce dossier ? — Oui, il en a besoin pour demain." },
+        { "s": "Il parle beaucoup de son voyage ; il en parle à tout le monde." },
         { "s": "Que penses-tu de cette exposition ? — J'en pense beaucoup de bien." },
         { "s": "Nous avons besoin de cette carte pour le trajet." }
       ],
@@ -426,10 +430,12 @@
       "claim": "区分前置代词 en、介词 en（en vacances）与副动词 en（en parlant），同句中介词 en 与代词 en 可并存。",
       "cue": "须分清代词 en",
       "examples": [
-        "Nous partons en vacances demain et nous {c:en} parlons depuis un mois."
+        "Nous partons en vacances demain et nous {c:en} parlons depuis un mois.",
+        "En rentrant du travail, elle {c:en} parle souvent à son mari."
       ],
       "drills": [
-        { "s": "Nous partons en vacances demain et nous en parlons depuis un mois." }
+        { "s": "Nous partons en vacances demain et nous en parlons depuis un mois." },
+        { "s": "Dans la phrase « En rentrant du travail, elle en parle à son mari », « En rentrant » est un gérondif et le second « en » est un pronom qui remplace « du travail »." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词 en 与介词及副动词标记 en 的同形区分", "status": "unchecked" }
@@ -449,6 +455,8 @@
       ],
       "drills": [
         { "s": "— Elle achète des fraises au marché ? — Oui, elle en prend deux barquettes." },
+        { "s": "— Tu as beaucoup de bandes dessinées ? — Oui, j'ai beaucoup." },
+        { "s": "Elle prépare trois tartes pour samedi." },
         { "s": "Parmi tous ces romans policiers, j'en ai lu la moitié pendant l'été." },
         { "s": "Ces cerises sont bien sucrées : la cliente en achète deux kilos." }
       ],
@@ -554,11 +562,12 @@
       "claim": "半助动词 + 不定式结构中，y / en 放在所依附的不定式之前。",
       "cue": "半助动词 + 不定式放在不定式前（Tu peux en prendre）",
       "examples": [
-        "Je n'ai plus de pain : tu peux {c:en} acheter en rentrant ?"
+        "Je n'ai plus de pain : tu peux {c:en} acheter en rentrant ?",
+        "Cette conférence sur le climat est gratuite : nous allons {c:y} assister ensemble."
       ],
       "drills": [
-        { "s": "Je n'en ai pas besoin." },
-        { "s": "Tu prends encore du sucre dans ton thé ? — Non, je n'en prends plus." }
+        { "s": "Cette conférence sur le climat est gratuite : nous allons y assister ensemble." },
+        { "s": "Vous devez en acheter deux." }
       ],
       "cross": {
         "topic": "clitic-infinitive-placement",
@@ -589,6 +598,7 @@
       "drills": [
         { "s": "Ce quartier est trop bruyant : j'y ne vais plus le week-end." },
         { "s": "Tu vas encore à cette salle de sport ? — Non, je n'y vais plus." },
+        { "s": "Il fait parfois ses courses dans ce centre commercial ? — Non, il n'y va jamais." },
         { "s": "— Vous mangez de la viande ? — Non, nous n'en mangeons pas." }
       ],
       "cross": {
@@ -638,6 +648,7 @@
       ],
       "drills": [
         { "s": "Sa mère habite seule, alors Marc lui téléphone chaque soir." },
+        { "s": "Mon frère attend ma réponse : je vais lui écrire ce soir." },
         { "s": "Tu as croisé ta professeure hier ? — Oui, j'y ai parlé après le cours." },
         { "s": "Je parle à ma voisine chaque matin." }
       ],
@@ -722,11 +733,12 @@
       "claim": "对 rêver de 等动词，用 d'elle 明确回指其人，换用 en 常转指一直向往某件事（口语亦偶指人）。",
       "cue": "从 d'elle 换成 en 往往改变所指对象",
       "examples": [
-        "Ma grand-mère me manque : cette nuit encore, j'ai rêvé {p:d'}{c:elle}."
+        "Ma grand-mère me manque : cette nuit encore, j'ai rêvé {p:d'}{c:elle}.",
+        "Quant à son futur voyage à Rome, Claire {c:en} rêve depuis des mois."
       ],
       "drills": [
         { "s": "Mon grand-père me manque beaucoup : cette nuit encore, j'ai rêvé de lui." },
-        { "s": "Je parle de ma cousine tous les jours." }
+        { "s": "Claire a deux sujets en tête : sa grand-mère et son futur voyage à Rome. En français soigné, « elle en rêve depuis des mois » désigne avant tout son futur voyage à Rome." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "rêver de 用重读代词与 en 的所指差异", "status": "unchecked" }
@@ -759,10 +771,12 @@
       "claim": "强调数量归零「一个也没有」时，en 与 aucun(e) 或 pas un(e) seul(e) 搭配并保留在动词后。",
       "cue": "强调「一个也没有」时保留 aucun(e)",
       "examples": [
-        "— As-tu gardé des tickets de bus ? — Non, je {k:n'}{c:en} ai plus aucun."
+        "— As-tu gardé des tickets de bus ? — Non, je {k:n'}{c:en} ai plus aucun.",
+        "Tu vois des taxis devant la gare ? — Non, je {k:n'}{c:en} vois {k:pas} un seul."
       ],
       "drills": [
-        { "s": "— As-tu gardé des tickets de bus ? — Non, je n'en ai plus aucun." }
+        { "s": "— As-tu gardé des tickets de bus ? — Non, je n'en ai plus aucun." },
+        { "s": "Tu vois des taxis libres devant la gare ? — Non, je n'en vois pas un seul à cette heure-ci." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 与 aucun / pas un seul 的搭配", "status": "unchecked" }
@@ -813,10 +827,13 @@
       "claim": "en 与 quelques-uns / plusieurs / certains 等不定数量代词搭配时，不定代词保留在动词后。",
       "cue": "不定数量代词搭配，代词留在动词后",
       "examples": [
-        "Ces exercices sont utiles : nous {c:en} faisons plusieurs chaque matin."
+        "Ces exercices sont utiles : nous {c:en} faisons plusieurs chaque matin.",
+        "Parmi ces films, j'{c:en} ai gardé quelques-uns et nous {c:en} avons revu certains."
       ],
       "drills": [
-        { "s": "Ces exercices de prononciation sont utiles : nous en faisons plusieurs chaque matin." }
+        { "s": "Ces exercices de prononciation sont utiles : nous en faisons plusieurs chaque matin." },
+        { "s": "Ces anciens timbres sont rares : mon oncle en garde quelques-uns dans un album." },
+        { "s": "Parmi ces films classiques, nous en avons revu certains cet hiver." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "en 与不定数量代词的搭配留位", "status": "unchecked" }
@@ -839,6 +856,7 @@
       ],
       "drills": [
         { "s": "Le musée est gratuit aujourd'hui : vas-y cet après-midi !" },
+        { "s": "C'est une occasion rare pour ton projet : penses-y sérieusement !" },
         { "s": "Cette exposition ferme dimanche : va-y dès samedi matin !" },
         { "s": "J'ai préparé des crêpes : manges-en tant que c'est chaud !" }
       ],
@@ -893,7 +911,7 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "yen-imp-no-s-boundary",
-      "claim": "后接介词 en（Va en France / en train）或 y / en 属于下层不定式（Va en chercher / Ose y aller）时，前面命令式动词不补 -s。",
+      "claim": "后接介词 en（如 Va en train / en Espagne）或 en / y 属于下层不定式（如 Va en chercher）时，前面命令式动词不补 -s。",
       "cue": "后面跟的是介词 en 而不是代词 en",
       "examples": [
         "{v:Va} en chercher au magasin, il n'y a plus de lait !",
@@ -1077,7 +1095,8 @@
         "— Tu es prête pour le départ ? — Oui, je {c:le} suis !"
       ],
       "drills": [
-        { "s": "— Tu es prête pour le départ ? — Oui, je la suis !" }
+        { "s": "— Tu es prête pour le départ ? — Oui, je la suis !" },
+        { "s": "Vous pensez que Thomas acceptera cette offre ? — Oui, nous en sommes certains." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "中性 le / en / y 辨析与常见误用", "status": "unchecked" }
@@ -1097,6 +1116,7 @@
       "drills": [
         { "s": "Tu as oublié mon livre ? Ne t'inquiète pas, je ne t'en veux pas." },
         { "s": "L'examen se passera bien, ne t'en fais pas !" },
+        { "s": "Il est déjà tard : je m'en vais, bonne soirée !" },
         { "s": "L'épreuve était difficile, mais Thomas s'en est sorti avec mention." }
       ],
       "refs": [
@@ -1209,10 +1229,12 @@
       "claim": "口语与部分文献中仍可听到或见到保留 y 的 j'y irai / j'y irais，读到能认即可。",
       "cue": "仍可听到或见到保留 y 的 j'y irai",
       "examples": [
-        "À l'oral familier : « Tu iras à la piscine ? — Oui, j'{c:y} irai demain. »"
+        "À l'oral familier : « Tu iras à la piscine ? — Oui, j'{c:y} irai demain. »",
+        "À l'oral familier : « Si j'étais libre samedi, j'{c:y} irais avec plaisir. »"
       ],
       "drills": [
-        { "s": "À l'oral familier : « Tu iras à la piscine demain ? — Oui, j'y irai après le travail. »" }
+        { "s": "À l'oral familier : « Tu iras à la piscine demain ? — Oui, j'y irai après le travail. »" },
+        { "s": "À l'oral familier : « Tu viendrais à cette exposition ? — Si j'étais libre samedi, j'y irais avec plaisir. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "j'y irai 在口语与文献中的保留用例", "status": "unchecked" }
@@ -1227,10 +1249,12 @@
       "claim": "日常口语中常见用 y / en 回指熟悉的具体的人（j'en parle / j'y pense），读到能认即可。",
       "cue": "日常口语中常见用 y / en 回指熟悉的人",
       "examples": [
-        "À l'oral familier : « Mon ancien voisin ? J'{c:en} parle parfois avec ma mère. »"
+        "À l'oral familier : « Mon ancien voisin ? J'{c:en} parle parfois avec ma mère. »",
+        "À l'oral familier : « Ton ancien camarade ? Oui, j'{c:y} pense parfois. »"
       ],
       "drills": [
-        { "s": "À l'oral familier : « Tu revois encore ton ancien voisin ? — Non, mais j'en parle parfois avec ma mère. »" }
+        { "s": "À l'oral familier : « Tu revois encore ton ancien voisin ? — Non, mais j'en parle parfois avec ma mère. »" },
+        { "s": "À l'oral familier : « Tu penses encore à ton ancien camarade de classe ? — Oui, j'y pense parfois. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语中 y / en 回指具体人物的语体现象", "status": "unchecked" }
@@ -1260,13 +1284,15 @@
       "kind": "register",
       "strength": "recognize",
       "rule": "yen-register-variants",
-      "claim": "y / en 固化惯用语具有语体分化：口语如 ça y est / il s'en fiche，正式报刊如 il y va de / s'en tenir à / en venir à，读到能认。",
+      "claim": "y / en 固化惯用语具有语体分化：偏随意口语如 il s'en fiche，报刊与正式书面语如 il y va de（及 s'en tenir à 等），读到能认。",
       "cue": "报刊与正式书面语常见 il y va de",
       "examples": [
-        "Les discussions sont tendues, car il {c:y} va de l'avenir du secteur."
+        "Les discussions sont tendues, car il {c:y} va de l'avenir du secteur.",
+        "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'{c:en} fiche complètement ! »"
       ],
       "drills": [
-        { "s": "Dans un article de presse : « Les discussions sont délicates, car il y va de l'avenir du secteur. »" }
+        { "s": "Dans un article de presse : « Les discussions sont délicates, car il y va de l'avenir du secteur. »" },
+        { "s": "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'en fiche complètement ! »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "y / en 固化短语的语体分层", "status": "unchecked" }
@@ -1335,10 +1361,12 @@
       "claim": "代替带定冠词的特指身份表语（如 la présidente）时，书面语可按性数用 la / les（Oui, je la suis），读到能认。",
       "cue": "带定冠词的特指身份表语（la présidente）",
       "examples": [
-        "— Es-tu la présidente ? — Oui, je {c:la} suis. / — Sera-t-il annulé ? — Non, je ne crois pas."
+        "— Es-tu la présidente ? — Oui, je {c:la} suis. / — Sera-t-il annulé ? — Non, je ne crois pas.",
+        "— Êtes-vous les auteurs de cette étude ? — Oui, nous {c:les} sommes."
       ],
       "drills": [
-        { "s": "— Es-tu la présidente de cette association ? — Oui, je la suis depuis deux ans." }
+        { "s": "— Es-tu la présidente de cette association ? — Oui, je la suis depuis deux ans." },
+        { "s": "— Êtes-vous les auteurs de cette étude ? — Oui, nous les sommes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "定指表语用 la / les 配合的书面规则", "status": "unchecked" }

@@ -4909,6 +4909,11 @@
               "Ce message était urgent : Paul {c:me l'}a envoyé dès son arrivée.",
               "这条消息很急：保罗一到就发给我了。",
               "元音助动词 a 前，由紧贴助动词的第二个代词 le 省音写成 me l'a"
+            ],
+            [
+              "Nos stagiaires ont réussi leur mission : le directeur {c:les en} félicite aujourd'hui.",
+              "我们的实习生完成了任务：主任今天为此表扬了他们。",
+              "第2栏直宾 les 排在第5栏 en 前面"
             ]
           ]
         },
@@ -4985,6 +4990,11 @@
               "Ces framboises sont mûres : {v:donne}-{c:m'en} une poignée !",
               "这些覆盆子熟了：给我一把吧！",
               "省音处直接用撇号不叠连字符：donne-m'en"
+            ],
+            [
+              "Si ce dossier est complet, {v:laissez}-{c:le-moi} sur le bureau avant midi.",
+              "如果这份材料齐备，请在中午前把它留在我办公桌上。",
+              "单动词 laisser 带双宾语：直宾 le 在前、间宾 moi 在后（对比两动词 Laisse-moi le faire）"
             ]
           ]
         },
@@ -5077,6 +5087,11 @@
               "{v:Va}-{c:t'en} avant le début de l'orage !",
               "趁暴风雨还没开始快走吧！",
               "s'en aller 的 tu 肯定命令式为 Va-t'en，不补 -s"
+            ],
+            [
+              "L'alarme vient de sonner : {v:allez}-{c:vous-en} tout de suite par l'escalier !",
+              "警报刚响：快从楼梯离开！",
+              "s'en aller 的 vous 肯定命令式为 allez-vous-en，三词用两个连字符相连"
             ]
           ]
         },
@@ -5250,9 +5265,9 @@
               "se faire + 不定式 + 双代词，se 在 l' 前且 fait 不变"
             ],
             [
-              "Je {c:le} laisse {c:la} lire tranquillement.",
-              "我让他安安静静地读它。",
-              "laisser + 不定式推荐分置两代词（书面整体前置也可）"
+              "Mon chef {c:nous} laisse {c:le} signer.",
+              "我的主管让我们签了它。",
+              "laisser + 不定式现代推荐分置两代词（书面整体前置 nous le laisse signer 也合法）"
             ],
             [
               "Pour lever toute ambiguïté, je l'ai {v:fait} rédiger par Léa.",
@@ -5324,6 +5339,11 @@
               "Sans contexte, « Je {c:le lui} ai fait écrire » peut désigner l'auteur ou le destinataire.",
               "脱离语境时，「Je le lui ai fait écrire」中的 lui 既可指执笔人也可指收件人。",
               "使役双代词的施事 / 受益双解歧义，读到能认"
+            ],
+            [
+              "Dans un récit littéraire : « Cette mission comporte des risques : prépare-{c:t'y} avec sérieux. »",
+              "文学叙事：「这项任务伴随风险：请认真为此做好准备。」",
+              "肯定命令式 t'y 见于文学语体，读到能认"
             ]
           ]
         }
@@ -5604,7 +5624,7 @@
         { "match": "Ma fiancée ? Il me lui a présenté hier.", "g": "dp-forbidden-combo" },
         { "match": "Tu as des bonbons ? Donne-m'en un, s'il te plaît.", "g": "dp-imp-men-ten" },
         { "match": "Ce message était urgent : Paul me l'a envoyé dès son arrivée.", "g": "dp-before-12-and-3" },
-        { "match": "Cette invitation te surprend ? Oui, mon frère m'en avait parlé hier.", "g": "dp-before-12-and-3" },
+        { "match": "Nos stagiaires ont brillamment réussi leur mission : le directeur les en félicite aujourd'hui.", "g": "dp-before-12-and-3" },
         { "match": "Nos voisins ont vendu leur ancien vélo : celui-ci est le leur, ne le touche pas.", "g": "dp-before-3-and-3" },
         { "match": "Nos voisins attendent ce colis depuis mardi : le facteur le leur apporte ce matin.", "g": "dp-before-3-and-3" },
         { "match": "Mes neveux collectionnent les timbres anciens : je leur en ai rapporté dix de mon voyage.", "g": "dp-before-3-and-3" },
@@ -5613,16 +5633,16 @@
         { "match": "Dans une note officielle au service comptable : « Ces factures sont validées : transmettez-moi-les avant vendredi. »", "g": "dp-imperatif-aff" },
         { "match": "Ces framboises ont l'air délicieuses : donne-m'-en une poignée, s'il te plaît !", "g": "dp-imperatif-aff" },
         { "match": "Laisse-moi le faire tout seul !", "g": "dp-imperatif-aff" },
-        { "match": "Ce projet reste confidentiel : ne me le répète pas devant le groupe.", "g": "dp-imperatif-neg" },
+        { "match": "L'alarme vient de sonner dans le bâtiment : allez-vous-en tout de suite par l'escalier !", "g": "dp-imp-men-ten" },
         { "match": "Cette lettre recommandée était urgente : la lui as-tu envoyée avant midi ?", "g": "dp-compound-inf" },
         { "match": "Ce document est strictement privé : je te prie de ne pas le lui montrer.", "g": "dp-compound-inf" },
         { "match": "Elle a rassuré son petit frère en le lui expliquant calmement.", "g": "dp-compound-inf" },
         { "match": "Paul n'a pas encore lu ce rapport : je lui conseille de le lire avant demain.", "g": "dp-compound-inf" },
         { "match": "Après le lui avoir dit, elle est partie.", "g": "dp-compound-inf" },
         { "match": "Va-t'en avant le début de l'orage !", "g": "dp-imp-men-ten" },
-        { "match": "Tu ne connais pas encore ma sœur ? Mon frère va te présenter à elle ce soir.", "g": "dp-forbidden-combo" },
+        { "match": "Dans une note formelle à son assistant : « Si ce dossier est complet, laissez-le-moi sur le bureau avant midi. »", "g": "dp-imperatif-aff" },
         { "match": "Ne t'inquiète pas pour l'accueil : le coordinateur te nous confiera dès ton arrivée.", "g": "dp-forbidden-combo" },
-        { "match": "Le rythme est intense au début, mais on s'y habitue assez vite.", "g": "dp-reflexive-y-en" },
+        { "match": "Dans un récit littéraire : « Cette mission comporte des risques : prépare-t'y avec sérieux. »", "g": "dp-rare-and-ambiguous" },
         { "match": "Est-il vraiment parti sans prévenir ? Je me le demande depuis ce matin.", "g": "dp-reflexive-y-en" },
         { "match": "Ses mains étaient pleines de farine : elle se les est lavées aussitôt.", "g": "dp-reflexive-y-en" },
         { "match": "Ces vacances en Corse étaient superbes : nous nous en souvenons encore.", "g": "dp-reflexive-y-en" },
@@ -5639,7 +5659,7 @@
         { "match": "Cette règle était obscure : Claire se l'est fait expliquer par sa professeure.", "g": "dp-causatif-faire" },
         { "match": "Ces photos de voyage sont réussies : je vais les lui faire voir ce soir.", "g": "dp-causatif-faire" },
         { "match": "Pour lever toute ambiguïté sur l'auteur, je l'ai fait rédiger par Léa.", "g": "dp-causatif-faire" },
-        { "match": "Je le laisse la lire tranquillement.", "g": "dp-causatif-faire" },
+        { "match": "Mon chef nous laisse le signer.", "g": "dp-causatif-faire" },
         { "match": "Dans un dialogue familier à l'oral : « Ce stylo ? Passe-moi-le une seconde ! »", "g": "dp-spoken-variants" },
         { "match": "À l'oral très familier, on entend parfois « donne-moi-z-en » ; la forme standard écrite correspondante est donne-m'en.", "g": "dp-spoken-variants" },
         { "match": "À l'oral familier : « Tu as annoncé la nouvelle à Paul ? — Oui, je lui ai déjà dit. »", "g": "dp-spoken-variants" },

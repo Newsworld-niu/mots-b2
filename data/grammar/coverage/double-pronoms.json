@@ -68,7 +68,7 @@
         "astra": "分置语序归 dp-causatif-faire 定为 preferred，整体提前归 detail 层 dp-rare-and-ambiguous 定为 recognize；排序题须把另一合法语序写进 alts。",
         "opus": "同意，并同步补充单动词 Laisse-le-moi 与两动词 Laisse-moi le faire 的对立训练。"
       },
-      "ruling": "dp-causatif-faire 推荐现代分置语序（preferred），书面整体提前移入 detail 层 dp-rare-and-ambiguous（recognize）；排序题 Je le laisse la lire tranquillement. 提供合法前置 alts。",
+      "ruling": "dp-causatif-faire 推荐现代分置语序（preferred），书面整体提前移入 detail 层 dp-rare-and-ambiguous（recognize）；排序题 Mon chef nous laisse le signer. 提供合法前置 alts。",
       "reason": "尊重当代法语主流语序偏好，同时不把完全合语法的书面整体前置判为错项。",
       "items": ["dp-causatif-laisser-split-preferred", "dp-literary-laisser-preposed", "dp-imp-aff-single-vs-two-verbs"],
       "candidates": ["F-31", "O-03"]
@@ -136,7 +136,12 @@
       ],
       "drills": [
         { "s": "Ce livre, je te le prête jusqu'à lundi." },
+        { "s": "Je ne trouve plus ton adresse. Tu peux me la redonner ?" },
         { "s": "Les photos ? Je vous les envoie ce soir." },
+        { "s": "C'est une question délicate, et beaucoup de citoyens se la posent." },
+        { "s": "Il y a du gâteau ; je t'en garde un morceau ?" },
+        { "s": "Ce projet de réforme est complexe : la conseillère va nous en parler pendant la réunion." },
+        { "s": "Ce festival de cinéma à Lyon a l'air formidable : notre professeure nous y emmène vendredi prochain." },
         { "s": "J'ai rédigé le compte rendu de la réunion ; je le vous transmets dès que possible." }
       ],
       "refs": [
@@ -152,10 +157,12 @@
       "claim": "第二栏直接宾语 le / la / les 排在第四栏 y 与第五栏 en 前面（如 il les y accompagne）。",
       "cue": "第二栏 le / la / les 也排在 y / en 前面",
       "examples": [
-        "Les enfants adorent la patinoire ; leur oncle {c:les y} accompagne le dimanche."
+        "Les enfants adorent la patinoire ; leur oncle {c:les y} accompagne le dimanche.",
+        "Nos stagiaires ont réussi leur mission : le directeur {c:les en} félicite aujourd'hui."
       ],
       "drills": [
-        { "s": "Les enfants adorent la patinoire ; leur oncle les y accompagne chaque dimanche." }
+        { "s": "Les enfants adorent la patinoire ; leur oncle les y accompagne chaque dimanche." },
+        { "s": "Nos stagiaires ont brillamment réussi leur mission : le directeur les en félicite aujourd'hui." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "直宾代词 le / la / les 位于 y / en 之前", "status": "unchecked" }
@@ -265,6 +272,8 @@
       ],
       "drills": [
         { "s": "Mes clés ! Rends-les-moi tout de suite." },
+        { "s": "Les clients attendent encore le devis : envoyez-le-leur avant midi !" },
+        { "s": "Ce roman policier a l'air captivant : prête-le-nous quand tu l'auras fini !" },
         { "s": "Ces billets de train sont sur ton bureau : apporte-moi-les avant qu'on parte pour la gare !" },
         { "s": "Dans une note officielle au service comptable : « Ces factures sont validées : transmettez-moi-les avant vendredi. »" }
       ],
@@ -322,9 +331,11 @@
       "claim": "区分单动词双代词 Laisse-le-moi（把它留给我）与两动词各带一宾语 Laisse-moi le faire（让我来做它）。",
       "cue": "分清单动词 Laisse-le-moi（把它留给我）",
       "examples": [
+        "Si ce dossier est complet, {v:laissez}-{c:le-moi} sur le bureau avant midi.",
         "Ce carton est trop lourd : {v:laisse}-{c:moi} {c:le} porter jusqu'à la voiture !"
       ],
       "drills": [
+        { "s": "Dans une note formelle à son assistant : « Si ce dossier est complet, laissez-le-moi sur le bureau avant midi. »" },
         { "s": "Ce carton est bien trop lourd pour toi : laisse-moi le porter jusqu'à la voiture !" },
         { "s": "Laisse-moi le faire tout seul !" }
       ],
@@ -523,10 +534,12 @@
       "claim": "代词式动词 s'en aller 的肯定命令式写 Va-t'en ! / Allez-vous-en !，其中 Va 因中间隔着 t' 不补 -s。",
       "cue": "代动词 Va-t'en !",
       "examples": [
-        "{v:Va}-{c:t'en} avant le début de l'orage !"
+        "{v:Va}-{c:t'en} avant le début de l'orage !",
+        "L'alarme vient de sonner : {v:allez}-{c:vous-en} tout de suite par l'escalier !"
       ],
       "drills": [
-        { "s": "Va-t'en avant le début de l'orage !" }
+        { "s": "Va-t'en avant le début de l'orage !" },
+        { "s": "L'alarme vient de sonner dans le bâtiment : allez-vous-en tout de suite par l'escalier !" }
       ],
       "cross": {
         "topic": "pronominal-sen-aller-imp",
@@ -555,6 +568,7 @@
       ],
       "drills": [
         { "s": "Sur cette autoroute, il n'y a pas encore d'embouteillages, mais il va y en avoir dès dix-sept heures." },
+        { "s": "Je dois acheter des enveloppes : dans mon bureau, il n'y en a plus." },
         { "s": "Tu demandes s'il y a eu des problèmes pendant le chantier ? Oui, il en y a eu quelques-uns au début." },
         { "s": "Il y en a encore dans le frigo." }
       ],
@@ -585,6 +599,7 @@
       ],
       "drills": [
         { "s": "Comme sa cousine travaille dans cette maison d'édition, Hugo va me lui recommander pour un entretien." },
+        { "s": "C'est le réalisateur dont je t'ai parlé toute la soirée : présente-moi à lui, s'il te plaît !" },
         { "s": "Ma fiancée ? Il me lui a présenté hier." }
       ],
       "refs": [
@@ -650,7 +665,8 @@
       "drills": [
         { "s": "Le rythme de travail est soutenu dans ce service, mais les nouveaux employés s'y adaptent vite." },
         { "s": "Est-il vraiment parti sans prévenir ? Je me le demande depuis ce matin." },
-        { "s": "Ces vacances en Corse étaient superbes : nous nous en souvenons encore." }
+        { "s": "Ces vacances en Corse étaient superbes : nous nous en souvenons encore." },
+        { "s": "Elle s'en est très bien sortie." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "自反代词与 y / en 及中性 le 的顺位", "status": "unchecked" }
@@ -816,10 +832,10 @@
       "claim": "在 laisser 与感官动词 + 不定式中，现代用法更自然、推荐分置双代词（Je le laisse la lire），书面语也可整体提前。",
       "cue": "现代用法更自然、推荐把逻辑主语放主句动词前、不定式宾语放不定式前",
       "examples": [
-        "Je {c:le} laisse {c:la} lire tranquillement."
+        "Mon chef {c:nous} laisse {c:le} signer."
       ],
       "drills": [
-        { "s": "Je le laisse la lire tranquillement." }
+        { "s": "Mon chef nous laisse le signer." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "laisser 与感官动词双代词的现代分置偏好", "status": "unchecked" }
@@ -942,10 +958,12 @@
       "claim": "文学对白中合法可见肯定命令式 m'y / t'y（如 Conduis-m'y sans tarder），现代日常极少用，读到能认。",
       "cue": "肯定命令式 m'y / t'y",
       "examples": [
-        "Dans un dialogue littéraire : « Si ce sentier mène au sommet, conduis-{c:m'y} sans tarder. »"
+        "Dans un dialogue littéraire : « Si ce sentier mène au sommet, conduis-{c:m'y} sans tarder. »",
+        "Dans un récit littéraire : « Cette mission comporte des risques : prépare-{c:t'y} avec sérieux. »"
       ],
       "drills": [
-        { "s": "Dans un dialogue littéraire : « Si ce sentier mène au sommet, conduis-m'y sans tarder. »" }
+        { "s": "Dans un dialogue littéraire : « Si ce sentier mène au sommet, conduis-m'y sans tarder. »" },
+        { "s": "Dans un récit littéraire : « Cette mission comporte des risques : prépare-t'y avec sérieux. »" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学语体中肯定命令式 m'y / t'y 的用例", "status": "unchecked" }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { checkTyped } from "../../src/lib/grammar.ts";
+import { checkTyped, orderRight } from "../../src/lib/grammar.ts";
 import { conjugate } from "../conjugation/engine.ts";
 import type { Tense } from "../conjugation/engine.ts";
 import {
@@ -1786,7 +1786,24 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     { k?: string; s: string; x?: unknown[]; y?: string; h?: string; z?: string }[]
   >;
   const newCount = BATCH_5A.reduce((n, id) => n + (rawNew[id]?.length ?? 0), 0);
-  assert.ok(newCount >= 100 && newCount <= 150, `batch 5a new drills ${newCount} not in 100..150`);
+  // Expanded from 150 to 181 (<= 200) in R3/R4 rework so every enumerated form and discrimination claim has a dedicated drill.
+  assert.equal(newCount, 181, `batch 5a new drills count drifted: ${newCount}`);
+  assert.ok(newCount >= 100 && newCount <= 200, `batch 5a new drills ${newCount} not in 100..200`);
+  assert.ok((rawNew["pronoms-objet"]?.length ?? 0) >= 35);
+  assert.ok((rawNew["y-en"]?.length ?? 0) >= 35);
+  assert.ok((rawNew["double-pronoms"]?.length ?? 0) >= 30);
+  const allRawNew = BATCH_5A.flatMap((id) => rawNew[id] ?? []);
+  const byKind = { c: 0, t: 0, f: 0, fOk: 0, o: 0, x: 0 };
+  for (const d of allRawNew) {
+    const k = (d.k ?? "c") as "c" | "t" | "f" | "o" | "x";
+    byKind[k]++;
+    if (k === "f" && Array.isArray((d as { r?: string[] }).r) && (d as { r: string[] }).r.length === 0) byKind.fOk++;
+  }
+  assert.ok(byKind.c / newCount >= 0.35, `choice ratio ${byKind.c}/${newCount} < 35%`);
+  assert.ok(byKind.t / newCount >= 0.15, `type ratio ${byKind.t}/${newCount} < 15%`);
+  assert.ok(byKind.f / newCount >= 0.20, `fix ratio ${byKind.f}/${newCount} < 20%`);
+  assert.ok(byKind.fOk * 3 >= byKind.f, `correct fix drills ${byKind.fOk}/${byKind.f} < 1/3`);
+  assert.ok(byKind.o / newCount >= 0.10 && byKind.o / newCount <= 0.15, `order ratio ${byKind.o}/${newCount} not in 10–15%`);
   // Imperative tu -s boundary drills intentionally contrast va / vas without any subject pronoun giving away person.
   const IMPERATIVE_VA_VAS = new Set([
     "Cette ruelle est mal éclairée la nuit : n'y va pas seul !",
@@ -1846,32 +1863,75 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     }
   }
 
-  // 3. Exact tiers & groups
-  const expectedTiers: Record<(typeof BATCH_5A)[number], { core: string[]; advanced: string[]; detail: string[] }> = {
-    "pronoms-objet": {
-      core: ["obj-cod-basic", "obj-coi-basic", "obj-place-simple-compound", "obj-place-inf", "obj-place-imp"],
-      advanced: ["obj-cod-traps", "obj-coi-special-verbs", "obj-penser-a-tonic", "obj-generic-ca", "obj-cod-agree-bridge", "obj-neutral-le-preview", "obj-special-constructions", "obj-place-multi-verb", "obj-faire-laisser-place"],
-      detail: ["obj-literary-classical", "obj-ellipsis-and-predicates"],
-    },
-    "y-en": {
-      core: ["y-place-and-a-thing", "en-de-partitif-place", "en-quantity-un", "yen-position-neg"],
-      advanced: ["y-no-person", "en-person-boundary", "en-quantity-adj-nuances", "yen-imperatif-s", "yen-imp-no-s-boundary", "yen-il-y-en-a", "yen-clause-neutral", "yen-idioms", "en-no-pp-agree", "y-aller-fut-cond"],
-      detail: ["yen-register-variants", "en-literary-and-boundaries"],
-    },
-    "double-pronoms": {
-      core: ["dp-before-12-and-3", "dp-before-3-and-3", "dp-imperatif-aff", "dp-imperatif-neg", "dp-compound-inf"],
-      advanced: ["dp-imp-men-ten", "dp-y-en-order", "dp-forbidden-combo", "dp-reflexive-y-en", "dp-spoken-drop-cod", "dp-imp-my-ty-rare", "dp-causatif-faire"],
-      detail: ["dp-spoken-variants", "dp-rare-and-ambiguous"],
-    },
+  // 3. Exact tiers, groups & headings (locked tuple [id, tier, group, h] + contiguous groups + paired brackets)
+  const expectedRules5a: Record<(typeof BATCH_5A)[number], [string, "core" | "advanced" | "detail", string, string][]> = {
+    "pronoms-objet": [
+      ["obj-cod-basic", "core", "直接宾语与间接宾语", "直接宾语代词 COD 与省音、定指边界"],
+      ["obj-coi-basic", "core", "直接宾语与间接宾语", "间接宾语代词 COI：lui / leur 代替 à + 人"],
+      ["obj-place-simple-compound", "core", "宾语代词的位置", "简单时态、复合时态、否定与倒装的位置"],
+      ["obj-place-inf", "core", "宾语代词的位置", "半助动词、介词、否定与过去不定式中的位置"],
+      ["obj-place-imp", "core", "宾语代词的位置", "命令式中的代词位置、moi / toi 与不定式"],
+      ["obj-cod-traps", "advanced", "容易搞混的动词搭配", "及物性错位与同动词不同义项的搭配"],
+      ["obj-coi-special-verbs", "advanced", "容易搞混的动词搭配", "常用间宾动词与主宾颠倒的 manquer à"],
+      ["obj-penser-a-tonic", "advanced", "容易搞混的动词搭配", "penser à 与代词式动词接人用 à + 重读代词"],
+      ["obj-generic-ca", "advanced", "特殊指代与配合", "泛指答句用 ça / cela 与左移位话题复指"],
+      ["obj-cod-agree-bridge", "advanced", "特殊指代与配合", "复合时态：前置直宾配合，前置间宾不配合"],
+      ["obj-neutral-le-preview", "advanced", "特殊指代与配合", "中性不变 le 代替整句、表语与 le faire"],
+      ["obj-special-constructions", "advanced", "特殊指代与配合", "答句不省宾语、voici / voilà、与格与重读代词"],
+      ["obj-place-multi-verb", "advanced", "进阶结构与语序", "多重不定式、分属两动词与并列动词的代词"],
+      ["obj-faire-laisser-place", "advanced", "进阶结构与语序", "使役 faire、laisser 与感官动词的代词位置"],
+      ["obj-literary-classical", "detail", "细节与书面辨认", "古典代词前移、非人与格 lui 与伦理与格"],
+      ["obj-ellipsis-and-predicates", "detail", "细节与书面辨认", "绝对用法、定指表语 la / les 与中性 le 省略"],
+    ],
+    "y-en": [
+      ["y-place-and-a-thing", "core", "核心替代", "y：代替地点、chez + 人与 à + 事物 / 不定式"],
+      ["en-de-partitif-place", "core", "核心替代", "en：代替 de + 事物 / 地点与部分、不定名词"],
+      ["en-quantity-un", "core", "核心替代", "en + 数量词、量词与 un / une：肯定留否定去"],
+      ["yen-position-neg", "core", "核心替代", "y 和 en 的句中、否定与倒装语序"],
+      ["y-no-person", "advanced", "人的边界", "à + 人不用 y（lui / leur 或 à + 重读代词）"],
+      ["en-person-boundary", "advanced", "人的边界", "de + 具体的人用重读代词 vs 数量与泛指人群用 en"],
+      ["en-quantity-adj-nuances", "advanced", "数量进阶", "对比否定、aucun、en + 形容词与不定数量代词"],
+      ["yen-imperatif-s", "advanced", "命令式与连用", "肯定命令式补 -s、联诵读音与否定不补 -s"],
+      ["yen-imp-no-s-boundary", "advanced", "命令式与连用", "肯定命令式不补 -s 的三种边界"],
+      ["yen-il-y-en-a", "advanced", "命令式与连用", "y 与 en 连用：il y en a 与普通动词避免连用"],
+      ["yen-clause-neutral", "advanced", "整句、惯用语与配合", "le / en / y 代替整句话、不定式或表语"],
+      ["yen-idioms", "advanced", "整句、惯用语与配合", "y 和 en 的高频固化惯用语"],
+      ["en-no-pp-agree", "advanced", "整句、惯用语与配合", "现代标准法语：前置代词 en 不引起过去分词配合"],
+      ["y-aller-fut-cond", "advanced", "整句、惯用语与配合", "aller 将来 / 条件式省 y 与下层不定式的 y"],
+      ["yen-register-variants", "detail", "细节与语体辨认", "语体变体：j'y irai、口语指人、罕用 y + en 与惯用语语体"],
+      ["en-literary-and-boundaries", "detail", "细节与语体辨认", "文学 en 配合、名词补语 en 与中性 le 边界"],
+    ],
+    "double-pronoms": [
+      ["dp-before-12-and-3", "core", "动词前五栏顺位", "动词前五栏顺位：一二人称在前与省音槽位"],
+      ["dp-before-3-and-3", "core", "动词前五栏顺位", "双第三人称直宾在前、lui / leur + en 与 le leur 辨析"],
+      ["dp-imperatif-aff", "core", "命令式与复合结构", "肯定命令式：直宾在前、连字符、补 -s 与分属两动词"],
+      ["dp-imperatif-neg", "core", "命令式与复合结构", "否定命令式：代词回动词前，恢复弱式与五栏顺位"],
+      ["dp-compound-inf", "core", "命令式与复合结构", "复合时态、倒装、否定 / 过去不定式与副动词中的位置"],
+      ["dp-imp-men-ten", "advanced", "特殊连用与限制", "肯定命令式：moi / toi 遇 en 省音成 m'en / t'en"],
+      ["dp-y-en-order", "advanced", "特殊连用与限制", "y 在 en 前：il y en a 的各时态与否定"],
+      ["dp-forbidden-combo", "advanced", "特殊连用与限制", "禁用组合与改述：第一栏不能配第三栏或另一第一栏"],
+      ["dp-reflexive-y-en", "advanced", "特殊连用与限制", "代词式动词 + y / en、中性 le 与身体部位直宾配合"],
+      ["dp-spoken-drop-cod", "advanced", "语体、改述与使役", "书面规范须写全第三人称双代词"],
+      ["dp-imp-my-ty-rare", "advanced", "语体、改述与使役", "罕用组合与多重代词的可读性改述（m'y / t'y、lui y）"],
+      ["dp-causatif-faire", "advanced", "语体、改述与使役", "使役 faire、se faire 与 laisser 的双代词与改述"],
+      ["dp-spoken-variants", "detail", "细节与语体辨认", "口语变体辨认：moi-le、moi-z-en、省直宾与绝对用法"],
+      ["dp-rare-and-ambiguous", "detail", "细节与语体辨认", "书面罕用组合、laisser 前置与使役双代词歧义"],
+    ],
   };
   for (const id of BATCH_5A) {
     const pt = data.points.find((p) => p.id === id)!;
-    for (const tier of ["core", "advanced", "detail"] as const) {
-      assert.deepEqual(
-        pt.rules.filter((r) => r.tier === tier).map((r) => r.id),
-        expectedTiers[id][tier],
-        `${id} ${tier} rule ids drifted`,
-      );
+    assert.deepEqual(
+      pt.rules.map((r) => [r.id, r.tier, r.group, r.h]),
+      expectedRules5a[id],
+      `${id} rules (id / tier / group / h) drifted`,
+    );
+    const groups = pt.rules
+      .map((r) => r.group)
+      .filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    for (const rule of pt.rules) {
+      assertPaired(rule.h, "「", "」");
+      assertPaired(rule.h, "（", "）");
     }
   }
 
@@ -1959,40 +2019,74 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     }
   }
 
-  // 6. Pitfall triad guard (3 intentional removals per Rulings 1/3/5: « Oui, je l'aime », « Oui, j'y irai », « j'en ai rêvé »; all remaining vetted pitfalls retained verbatim)
-  const expectedPitfalls: Record<(typeof BATCH_5A)[number], string[]> = {
+  // 6. Pitfall triad guard: lock exact [wrong, right, tag] triples (3 intentional removals per Rulings 1/3/5:
+  //    « Oui, je l'aime », « Oui, j'y irai », « j'en ai rêvé »; all remaining vetted pitfalls retained verbatim)
+  const expectedPitfalls: Record<(typeof BATCH_5A)[number], [string, string, string][]> = {
     "pronoms-objet": [
-      "Je leurs ai envoyé un message.",
-      "Je lui vais téléphoner ce soir.",
-      "Je lui aide à faire ses devoirs.",
-      "J'attends pour toi depuis une heure.",
-      "Je manque toi beaucoup.",
-      "Je lui pense souvent.",
+      ["Je leurs ai envoyé un message.", "Je {c:leur} ai envoyé un message.", "obj-coi-basic"],
+      ["Je lui vais téléphoner ce soir.", "Je vais {c:lui} téléphoner ce soir.", "obj-place-inf"],
+      ["Je lui aide à faire ses devoirs.", "Je {c:l'}aide à faire ses devoirs.", "obj-cod-traps"],
+      ["J'attends pour toi depuis une heure.", "Je {c:t'}attends depuis une heure.", "obj-cod-traps"],
+      ["Je manque toi beaucoup.", "Tu {c:me} manques beaucoup.", "obj-coi-special-verbs"],
+      ["Je lui pense souvent.", "Je pense souvent {p:à} {c:lui}.", "obj-penser-a-tonic"],
     ],
     "y-en": [
-      "Tu as parlé à Paul ? — Oui, j'y ai parlé.",
-      "Va-y, tu vas y arriver !",
-      "Tu as une voiture ? — Oui, j'en ai.",
-      "Il en y a encore deux dans la boîte.",
-      "Il va pleuvoir ? Je le doutais.",
+      ["Tu as parlé à Paul ? — Oui, j'y ai parlé.", "Tu as parlé à Paul ? — Oui, je {c:lui} ai parlé.", "y-no-person"],
+      ["Va-y, tu vas y arriver !", "{v:Vas}-{c:y}, tu vas y arriver !", "yen-imperatif-s"],
+      ["Tu as une voiture ? — Oui, j'en ai.", "Tu as une voiture ? — Oui, j'{c:en} ai une.", "en-quantity-un"],
+      ["Il en y a encore deux dans la boîte.", "Il {c:y en} a encore deux dans la boîte.", "yen-il-y-en-a"],
+      ["Il va pleuvoir ? Je le doutais.", "Il va pleuvoir ? Je m'{c:en} doutais.", "yen-clause-neutral"],
     ],
     "double-pronoms": [
-      "Ce livre ? Je lui le prête demain.",
-      "Apporte-moi-les avant de partir !",
-      "Donne-moi-en un peu, s'il te plaît.",
-      "Le professeur nous a les rendues tout à l'heure.",
-      "Il en y a encore dans le frigo.",
-      "Il me lui a présenté hier.",
+      ["Ce livre ? Je lui le prête demain.", "Ce livre ? Je {c:le lui} prête demain.", "dp-before-3-and-3"],
+      ["Apporte-moi-les avant de partir !", "{v:Apporte}-{c:les-moi} avant de partir !", "dp-imperatif-aff"],
+      ["Donne-moi-en un peu, s'il te plaît.", "{v:Donne}-{c:m'en} un peu, s'il te plaît.", "dp-imp-men-ten"],
+      ["Le professeur nous a les rendues tout à l'heure.", "Le professeur {c:nous les} a rendues tout à l'heure.", "dp-compound-inf"],
+      ["Il en y a encore dans le frigo.", "Il {c:y en} a encore dans le frigo.", "dp-y-en-order"],
+      ["Il me lui a présenté hier.", "Il {c:m'}a présenté {p:à} lui hier.", "dp-forbidden-combo"],
     ],
   };
   for (const id of BATCH_5A) {
     const pt = data.points.find((p) => p.id === id)!;
     assert.deepEqual(
-      (pt.pitfalls ?? []).map((pf) => pf.wrong),
+      (pt.pitfalls ?? []).map(({ wrong, right, tag }) => [wrong, right, tag]),
       expectedPitfalls[id],
-      `${id}: pitfalls drifted`,
+      `${id}: pitfall [wrong, right, tag] triples drifted`,
     );
   }
   assert.equal(poPt.pitfalls!.some((pf) => pf.wrong.includes("je l'aime")), false);
   assert.equal(yenPt.pitfalls!.some((pf) => pf.wrong.includes("j'y irai") || pf.wrong.includes("rêvé")), false);
+
+  // 7. Order drills (k:o) strict grading & legal alts regression guard (R1)
+  const orderChecks: [string, string, string[][]][] = [
+    ["pronoms-objet", "Viens nous aider dans la cuisine !", [["viens", "dans", "la", "cuisine", "nous", "aider"]]],
+    ["pronoms-objet", "Je les entends chanter dans le salon.", [["dans", "le", "salon", "je", "les", "entends", "chanter"]]],
+    ["pronoms-objet", "Elle est partie, je le sais déjà.", [["elle", "est", "déjà", "partie", ",", "je", "le", "sais"], ["je", "le", "sais", "déjà", ",", "elle", "est", "partie"]]],
+    ["pronoms-objet", "On lui a volé son sac hier.", [["hier", "on", "lui", "a", "volé", "son", "sac"]]],
+    ["y-en", "Il en revient et nous y allons.", [["nous", "y", "allons", "et", "il", "en", "revient"]]],
+    ["y-en", "Va en chercher au magasin maintenant !", [["va", "au", "magasin", "en", "chercher", "maintenant"], ["va", "en", "chercher", "maintenant", "au", "magasin"]]],
+    ["y-en", "Nous en avons lu plusieurs cette année.", [["cette", "année", "nous", "en", "avons", "lu", "plusieurs"]]],
+    ["y-en", "Demain, j'irai y déposer mon dossier.", [["j'", "irai", "y", "déposer", "mon", "dossier", ",", "demain"]]],
+    ["double-pronoms", "Après le lui avoir dit, elle est partie.", [["elle", "est", "partie", ",", "après", "le", "lui", "avoir", "dit"]]],
+    ["double-pronoms", "Elle s'en est très bien sortie.", [["elle", "s'", "en", "est", "sortie", "très", "bien"]]],
+    ["double-pronoms", "Mon chef nous laisse le signer.", [["mon", "chef", "nous", "le", "laisse", "signer"]]],
+  ];
+  for (const id of BATCH_5A) {
+    const pt = data.points.find((p) => p.id === id)!;
+    for (const d of pt.drills) {
+      if (d.k !== "o") continue;
+      assert.equal(orderRight(d, d.t), true, `${id}: t rejected for ${d.s}`);
+      for (const alt of d.alts ?? []) {
+        assert.equal(orderRight(d, alt), true, `${id}: alt rejected for ${d.s}`);
+      }
+    }
+  }
+  for (const [id, stem, alts] of orderChecks) {
+    const pt = data.points.find((p) => p.id === id)!;
+    const d = pt.drills.find((x) => x.k === "o" && x.s === stem);
+    assert.ok(d && d.k === "o", `${id}: missing order drill ${stem}`);
+    for (const alt of alts) {
+      assert.equal(orderRight(d, alt), true, `${id}: legal alt rejected for ${stem}: ${alt.join(" ")}`);
+    }
+  }
 });

@@ -82,11 +82,12 @@
       "cue": "按被代替名词的性数选",
       "examples": [
         "Tu connais Marie ? — Oui, je {c:la} connais bien.",
-        "Ce livre est très bon, je {c:le} lis une deuxième fois."
+        "Ce livre est très bon, je {c:le} lis une deuxième fois, et mes clés, je {c:les} garde ici."
       ],
       "drills": [
         { "s": "Tu connais Marie ? — Oui, je la connais bien." },
-        { "s": "Voici la lettre de la banque : tu le lis maintenant ?" }
+        { "s": "Voici la lettre de la banque : tu le lis maintenant ?" },
+        { "s": "Où sont mes clés ? Je ne les trouve pas." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "直接宾语人称代词的性数形式", "status": "unchecked" }
@@ -102,11 +103,15 @@
       "cue": "省音后的 l' 掩盖了性数，须结合前文先行词还原性数",
       "examples": [
         "Cette fenêtre est fermée, tu peux {c:l'}ouvrir ?",
-        "J'ai déposé ma candidature et le jury {c:l'}a accept{a:ée} ce matin."
+        "J'ai déposé ma candidature et le jury {c:l'}a accept{a:ée} ce matin.",
+        "Mon oncle {c:m'}héberge à Lyon ce soir, et moi je {c:t'}entends très bien."
       ],
       "drills": [
         { "s": "Cette fenêtre est fermée, tu peux l'ouvrir, s'il te plaît ?" },
-        { "s": "J'ai déposé ma candidature hier et le jury l'a acceptée ce matin." }
+        { "s": "Tu as vu le dernier film de ce réalisateur ? — Non, je ne l'ai pas encore vu." },
+        { "s": "J'ai déposé ma candidature hier et le jury l'a acceptée ce matin." },
+        { "s": "Mon oncle habite près de la gare : il m'héberge volontiers quand je viens à Lyon." },
+        { "s": "Parle un peu plus fort : avec le vent, je ne t'entends presque plus." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "宾语代词的省音规则与隐性性数还原", "status": "unchecked" }
@@ -118,7 +123,7 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "obj-cod-basic",
-      "claim": "动词以嘘音 h 开头时，前面的 le / la 不省音（如 je le hais）。",
+      "claim": "动词以嘘音 h 开头时，直接宾语代词不省音（如 je le hais）。",
       "cue": "嘘音 h 开头不省音",
       "examples": [
         "Ce mensonge me révolte : je {c:le} hais profondément."
@@ -139,11 +144,13 @@
       "claim": "第一、二人称 me / te / nous / vous 的直接宾语与间接宾语同形。",
       "cue": "直宾与间宾同形",
       "examples": [
-        "Tu es à la gare ? Je {c:te} vois près du quai et je {c:te} téléphone tout de suite !"
+        "Tu {c:me} vois et je {c:te} parle ; Paul {c:nous} attend et je {c:vous} réponds tout de suite !"
       ],
       "drills": [
         { "s": "Tu es déjà à la gare ? Je te vois près de l'entrée !" },
-        { "s": "Je suis au premier étage avec Inès : vous nous trouverez près de l'ascenseur." }
+        { "s": "Je suis au premier étage avec Inès : vous nous trouverez près de l'ascenseur." },
+        { "s": "Mon oncle habite près de la gare : il m'héberge volontiers quand je viens à Lyon." },
+        { "s": "Chers collègues, vous attendez mon retour depuis lundi : je vous réponds dès aujourd'hui." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "一二人称宾语代词的直间同形", "status": "unchecked" }
@@ -158,10 +165,15 @@
       "claim": "le / la / les 替代带定冠词、主有或指示限定词的定指名词，不定 / 部分冠词与数量名词改用 en。",
       "cue": "替代带定冠词、主有或指示限定词的定指名词",
       "examples": [
-        "Tu connais le gâteau de cette pâtisserie ? — Oui, je {c:le} trouve délicieux."
+        "Tu connais le gâteau de cette pâtisserie ? Je {c:le} trouve délicieux, mais du sucre, je n'{c:en} ajoute pas.",
+        "Ce livre est très bon, je {c:le} lis une deuxième fois, et mes clés, je {c:les} garde ici."
       ],
       "drills": [
-        { "s": "Tu connais le gâteau de cette pâtisserie ? — Oui, je le trouve délicieux." }
+        { "s": "Tu connais le gâteau de cette pâtisserie ? — Oui, je le trouve délicieux." },
+        { "s": "Tu connais Marie ? — Oui, je la connais bien." },
+        { "s": "Où sont mes clés ? Je ne les trouve pas." },
+        { "s": "Ces fleurs sont pour toi. Je les ai achetées ce matin." },
+        { "s": "Tu bois parfois du jus d'orange le matin ? — Oui, j'en bois un grand verre." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "定指直宾代词 le / la / les 与 en 的分工", "status": "unchecked" }
@@ -185,8 +197,10 @@
         "Nous voyons nos voisins et nous {c:leur} parlons du jardin."
       ],
       "drills": [
+        { "s": "Paul est malade ; je lui apporte des médicaments." },
         { "s": "Claire m'a posé une question et je lui réponds tout de suite." },
-        { "s": "Si tu vois Nadia, tu la diras bonjour de ma part." }
+        { "s": "Si tu vois Nadia, tu la diras bonjour de ma part." },
+        { "s": "Nous voyons nos voisins tous les jours et nous leur parlons surtout du jardin." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "间接宾语代词 lui / leur 不分阴阳", "status": "unchecked" }
@@ -226,7 +240,7 @@
         "Nos amis sont rentrés : je {c:leur} ai rendu leurs clés."
       ],
       "drills": [
-        { "s": "Mes amis arrivent ce soir : je leur prépare leurs chambres." },
+        { "s": "Nos amis sont rentrés de vacances : je leur ai rendu leurs clés." },
         { "s": "Les élèves attendent les résultats : l'enseignante leur rend leurs copies." }
       ],
       "refs": [
@@ -247,9 +261,10 @@
       "claim": "动词接「à + 事物」默认改用 y，与接「à + 人」的 lui / leur 区分（非人与格 lui 偶见于讲究语体）。",
       "cue": "如果 à 后面是事物，默认改用 y",
       "examples": [
-        "Nous voyons nos voisins et nous {c:leur} parlons du jardin."
+        "J'ai parlé à mes collègues, je {c:leur} réponds vite ; quant à ce courriel, j'{c:y} réponds demain."
       ],
       "drills": [
+        { "s": "Ce courriel de la mairie est urgent : j'y réponds avant midi." },
         { "s": "Je téléphone à mes parents. Je leur téléphone chaque dimanche." }
       ],
       "refs": [
@@ -270,9 +285,10 @@
       "claim": "陈述句简单时态中，宾语代词放在变位动词前面。",
       "cue": "简单时态放在变位动词前",
       "examples": [
-        "Tu as reçu mon message ? — Oui, je {c:l'}ai lu ce matin."
+        "Ce manteau me plaît beaucoup : je {c:le} porte presque chaque jour."
       ],
       "drills": [
+        { "s": "Tu les connais très bien." },
         { "s": "Ces chaussures sont neuves, mais je ne les porte pas." }
       ],
       "refs": [
@@ -311,7 +327,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "obj-place-simple-compound",
-      "claim": "否定句中，ne 放在宾语代词前，pas / jamais / rien 放在变位动词或助动词后。",
+      "claim": "否定句中，ne 放在宾语代词前，否定副词（如 pas、plus、jamais）放在变位动词或助动词后。",
       "cue": "放在代词前面",
       "examples": [
         "Lucas m'a écrit, mais je {k:ne} {c:lui} ai {k:pas} encore répondu."
@@ -426,7 +442,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "obj-place-inf",
-      "claim": "过去不定式中，宾语代词置于不定式助动词 avoir / être 之前并按规则省音。",
+      "claim": "过去不定式中，宾语代词置于不定式助动词（avoir / être）之前并按规则省音。",
       "cue": "代词置于助动词 avoir / être 前",
       "examples": [
         "Ce rapport était long : merci de {c:l'}avoir relu avant la réunion."
@@ -452,7 +468,8 @@
       ],
       "drills": [
         { "s": "Ton collègue est encore au téléphone : pars sans le déranger." },
-        { "s": "Ce règlement est technique, mais j'arrive au comprendre peu à peu." }
+        { "s": "Ce règlement est technique, mais j'arrive au comprendre peu à peu." },
+        { "s": "Ces photos de famille sont précieuses : j'ai peur de les perdre pendant le déménagement." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique (OQLF)", "topic": "介词后不定式前代词 le / les 不缩合", "status": "unchecked" }
@@ -473,11 +490,13 @@
       "cue": "搬到动词后面并用连字符连接",
       "examples": [
         "{v:Écris}-{c:lui} dès ce soir !",
-        "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !"
+        "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !",
+        "Le train part bientôt : {v:dépêche}-{c:toi} de boucler ta valise !"
       ],
       "drills": [
         { "s": "Ton ami attend ta réponse : écris-lui dès ce soir !" },
-        { "s": "Cette valise est trop lourde : aide-moi à la porter, s'il te plaît !" }
+        { "s": "Cette valise est trop lourde : aide-moi à la porter, s'il te plaît !" },
+        { "s": "Le train part dans dix minutes : dépêche-toi de boucler ta valise !" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "肯定命令式代词后置与 moi / toi 变化", "status": "unchecked" }
@@ -500,7 +519,8 @@
         "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !"
       ],
       "drills": [
-        { "s": "C'est une surprise pour Mehdi : ne lui dis rien avant samedi !" }
+        { "s": "C'est une surprise pour Mehdi : ne lui dis rien avant samedi !" },
+        { "s": "Je travaille sur ce dossier urgent : ne me dérange pas avant midi !" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定命令式代词前置", "status": "unchecked" }
@@ -583,7 +603,8 @@
       ],
       "drills": [
         { "s": "Hélène déménage dimanche : ses amis vont lui aider toute la journée." },
-        { "s": "Le conférencier parle très clairement, toute la salle l'écoute avec attention." }
+        { "s": "Le conférencier parle très clairement, toute la salle l'écoute avec attention." },
+        { "s": "Où sont tes collègues ? — Ils arrivent, je les attends devant la gare." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "常见直接及物动词的直宾代词用法", "status": "unchecked" }
@@ -617,14 +638,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "obj-cod-traps",
-      "claim": "aider qqn à、inviter qqn à、empêcher qqn de、obliger qqn à 中的「人」作直接宾语，用 le / la / les。",
+      "claim": "aider qqn à、inviter qqn à、empêcher qqn de 等带不定式补语的动词中，「人」作直接宾语，用 le / la / les。",
       "cue": "带不定式补语的 aider qqn à",
       "examples": [
+        "Ma voisine est âgée, je {c:l'}aide souvent à faire ses courses.",
+        "Nos nouveaux voisins viennent d'emménager : nous allons {c:les} inviter à dîner samedi.",
         "Le bruit empêche les voisins de dormir et {c:les} empêche de travailler."
       ],
       "drills": [
         { "s": "Le vacarme dans la rue empêche les voisins de dormir : il les empêche aussi de travailler." },
-        { "s": "Mon petit frère ne comprend pas son devoir : je vais l'aider après le dîner." }
+        { "s": "Mon petit frère ne comprend pas son devoir : je vais l'aider après le dîner." },
+        { "s": "Nos nouveaux voisins viennent d'emménager : nous allons les inviter à dîner samedi." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "双补语动词中人作直接宾语的结构", "status": "unchecked" }
@@ -655,13 +679,18 @@
       "kind": "condition",
       "strength": "must",
       "rule": "obj-coi-special-verbs",
-      "claim": "dire / demander / conseiller / permettre / interdire à qqn de + 不定式中的「人」是间接宾语，用 lui / leur。",
+      "claim": "dire / demander / conseiller / interdire 等「à qqn de + 不定式」动词中的「人」是间接宾语，用 lui / leur。",
       "cue": "interdire à qqn de + 不定式（人作间接宾语",
       "examples": [
-        "Les stagiaires hésitent : la cheffe {c:leur} conseille de suivre le modèle."
+        "Les stagiaires hésitent : la cheffe {c:leur} conseille de suivre le modèle.",
+        "Le médecin {c:lui} interdit de conduire, mais il {c:lui} permet de marcher chaque matin.",
+        "Mes voisins partent tôt : je {c:leur} ai demandé de laisser les clés et je {c:leur} ai dit de me rappeler."
       ],
       "drills": [
-        { "s": "Les stagiaires hésitent encore sur le plan : la cheffe leur conseille de suivre le modèle." }
+        { "s": "Les stagiaires hésitent encore sur le plan : la cheffe leur conseille de suivre le modèle." },
+        { "s": "Le directeur a convoqué Nadia : il lui a dit de préparer le bilan." },
+        { "s": "Mes voisins partent tôt demain : je les ai demandé de laisser les clés chez le gardien." },
+        { "s": "Nadia a des douleurs au dos : le médecin lui interdit de porter des cartons lourds." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "带 à qqn de + 不定式的间接宾语动词", "status": "unchecked" }
@@ -673,15 +702,21 @@
       "kind": "condition",
       "strength": "must",
       "rule": "obj-coi-special-verbs",
-      "claim": "ressembler / plaire / aller / sourire / obéir / mentir / nuire / succéder à qqn 接人用间接宾语代词 lui / leur。",
+      "claim": "ressembler / plaire / aller / sourire / obéir / nuire à qqn 等间接及物动词接人用间接宾语代词 lui / leur。",
       "cue": "常误当直宾的间宾动词",
       "examples": [
         "Regarde Clara : cette veste verte {c:lui} va à merveille.",
-        "Ce petit bistro {c:leur} a beaucoup plu."
+        "Ce petit bistro {c:leur} a beaucoup plu.",
+        "Claire {c:lui} ressemble beaucoup et elle {c:leur} sourit chaque matin.",
+        "Ce chien fidèle {c:lui} obéit au premier appel, mais ces rumeurs {c:leur} nuisent gravement."
       ],
       "drills": [
         { "s": "Amélie a acheté un manteau vert : cette couleur lui va très bien." },
-        { "s": "Tu connais ma mère ? Tout le monde dit que je la ressemble beaucoup." }
+        { "s": "Tu connais ma mère ? Tout le monde dit que je la ressemble beaucoup." },
+        { "s": "Nous avons emmené nos amis dans ce petit bistro : le repas leur a beaucoup plu." },
+        { "s": "Chaque matin, la boulangère voit les petits écoliers et elle leur sourit." },
+        { "s": "Ce jeune chien écoute bien son maître : il lui obéit dès le premier appel." },
+        { "s": "Ces rumeurs injustes visent nos collègues : elles leur nuisent gravement." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "高频间接及物动词与 lui / leur", "status": "unchecked" }
@@ -720,7 +755,7 @@
       "kind": "exception",
       "strength": "must",
       "rule": "obj-penser-a-tonic",
-      "claim": "penser / songer / tenir / faire attention / avoir affaire à 接人时不前置 lui / leur，须在动词后写 à + 重读代词。",
+      "claim": "penser à 类动词（如 penser / songer / tenir / faire attention à）接人时不前置 lui / leur，须在动词后写 à + 重读代词。",
       "cue": "须保留介词 à 并放在动词后接重读代词",
       "examples": [
         "Mon grand-père nous manque : nous pensons souvent {p:à} {c:lui}.",
@@ -748,7 +783,7 @@
       "kind": "blocker",
       "strength": "must",
       "rule": "obj-penser-a-tonic",
-      "claim": "代词式动词 + à + 人（s'intéresser / s'habituer / se fier / s'adresser à）同样不前置 lui / leur，用 à + 重读代词。",
+      "claim": "代词式动词 + à + 人（如 s'adresser / se fier / s'intéresser à）同样不前置 lui / leur，用 à + 重读代词。",
       "cue": "代词式动词 s'intéresser à",
       "examples": [
         "Je ne me fie pas {p:à} {c:eux}, mais je m'adresse {p:à} {c:vous}."
@@ -801,6 +836,7 @@
       ],
       "drills": [
         { "s": "— Tu aimes le fromage de chèvre ? — Oui, j'aime ça depuis l'enfance." },
+        { "s": "— Tu veux du café ? — Non, merci, je n'aime pas ça." },
         { "s": "— Tu regardes parfois des films d'horreur ? — Non, je n'aime pas ça." }
       ],
       "refs": [
@@ -1018,10 +1054,13 @@
       "claim": "宾语受 ne … que 限定、需要对比强调或与其他宾语并列时，不能前置弱式代词，须改用重读代词。",
       "cue": "不能前置弱式代词，须改用重读代词",
       "examples": [
-        "Dans toute cette salle, je {k:ne} connaissais {k:que} {c:lui}."
+        "Dans toute cette salle, je {k:ne} connaissais {k:que} {c:lui}.",
+        "J'ai invité Paul et {c:elle}, mais c'est {c:lui} que le jury a choisi."
       ],
       "drills": [
-        { "s": "Paul était seul près de la porte : dans toute la salle, je ne connaissais que lui." }
+        { "s": "Paul était seul près de la porte : dans toute la salle, je ne connaissais que lui." },
+        { "s": "Ma sœur vient dîner ce soir : j'ai invité Paul et elle dès lundi." },
+        { "s": "C'est la que le jury a choisie pour ce poste, pas son collègue." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "限制、强调与并列阻断弱式宾语代词前置", "status": "unchecked" }
@@ -1094,7 +1133,7 @@
         "J'ai croisé Nadia : je {c:l'}ai saluée et {c:lui} ai parlé dix minutes."
       ],
       "drills": [
-        { "s": "J'ai croisé Nadia devant le café : je l'ai saluée et ai parlé dix minutes." }
+        { "s": "J'ai croisé Nadia devant le café : je l'ai saluée et parlé dix minutes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "并列动词格位不同必须重复代词", "status": "unchecked" }
@@ -1136,10 +1175,12 @@
       "claim": "使役 faire 后接不及物不定式时施事作直接宾语（le / la / les），接及物不定式时施事作间接宾语。",
       "cue": "不定式不带直宾时施事作直宾",
       "examples": [
-        "Les enfants avaient froid : leur père {c:les} a fait rentrer au salon."
+        "Les enfants avaient froid : leur père {c:les} a fait rentrer au salon.",
+        "Les stagiaires doivent lire ce texte : le directeur {c:leur} fait lire la charte entière."
       ],
       "drills": [
-        { "s": "Les enfants avaient froid dans la cour : leur père les a fait rentrer au salon." }
+        { "s": "Les enfants avaient froid dans la cour : leur père les a fait rentrer au salon." },
+        { "s": "Les stagiaires doivent connaître le règlement : le directeur leur fait lire la charte entière." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "使役结构不及物与及物不定式的施事格位", "status": "unchecked" }
@@ -1172,10 +1213,12 @@
       "claim": "laisser / 感官动词带名词施事与不定式时，不定式宾语代词现代更推荐放不定式前，提前至主句前并在施事前加 à 也合法。",
       "cue": "不定式的宾语代词现代更自然、推荐放在不定式前",
       "examples": [
-        "Ma montre était arrêtée : j'ai vu l'horloger {c:la} réparer en dix minutes."
+        "Ma montre était arrêtée : j'ai vu l'horloger {c:la} réparer en dix minutes.",
+        "Cette lettre délicate, le directeur {c:la} laisse relire {p:à} son adjoint avant l'envoi."
       ],
       "drills": [
-        { "s": "Ma montre était arrêtée : j'ai vu l'horloger la réparer en dix minutes." }
+        { "s": "Ma montre était arrêtée : j'ai vu l'horloger la réparer en dix minutes." },
+        { "s": "Cette lettre délicate, le directeur la laisse relire à son adjoint avant l'envoi." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "laisser 与感官动词不定式宾语代词的两种合法位置", "status": "unchecked" }
@@ -1262,10 +1305,12 @@
       "claim": "être 后表语为带定冠词的特指身份名词时，书面语可用配合性数的 la / les 替代（Oui, je la suis），读到能认。",
       "cue": "书面语可按性数配合用",
       "examples": [
-        "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je {c:la} suis."
+        "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je {c:la} suis.",
+        "— Êtes-vous les responsables de ce colloque ? — Oui, nous {c:les} sommes."
       ],
       "drills": [
-        { "s": "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je la suis." }
+        { "s": "— Êtes-vous la nouvelle directrice de ce lycée ? — Oui, je la suis." },
+        { "s": "— Êtes-vous les responsables de ce colloque ? — Oui, nous les sommes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "定指名词表语用配合性数的 le / la / les 替代", "status": "unchecked" }
