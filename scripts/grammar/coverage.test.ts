@@ -2010,4 +2010,31 @@ test("3a coverage batch (cond-passe, futur-anterieur, anteriorite): contracts, p
     !antUneFois.ex.some(([fr]) => /eut-il.*a éclaté/.test(normCoverageText(fr))),
     "ant-une-fois-dici must not mix passé antérieur with passé composé",
   );
+  // 6. Round-2 rework regressions (R20 selon + PC reservation clue without mood leak; R21 no se s'étaient)
+  const selonDrill = fa.drills.find(
+    (d) =>
+      d.k === "c" &&
+      d.s === "Selon des sources non confirmées, le voyageur aurait oublié sa valise dans le hall hier soir.",
+  );
+  assert.ok(selonDrill && selonDrill.k === "c", "futur-anterieur: missing selon unconfirmed rumor drill");
+  assert.match(selonDrill.h ?? "", /保留态度/u, "R20: hint must state visible reservation requirement");
+  assert.doesNotMatch(selonDrill.h ?? "", TENSE_LEAK, "R20: hint must not leak tense or mood name");
+  assert.match(
+    selonDrill.e?.["a oublié"] ?? "",
+    /保留|中性转述/u,
+    "R20: a oublié reason must cite the visible reservation clue rather than calling selon+PC ungrammatical",
+  );
+  assert.doesNotMatch(
+    selonDrill.e?.["a oublié"] ?? "",
+    /直接陈述已证实/u,
+    "R20: a oublié reason must not claim passé composé asserts verified fact after selon",
+  );
+  const seParlerDrill = fa.drills.find(
+    (d) => d.k === "c" && d.s === "D'ici demain soir, les deux directrices se seront parlé pour régler ce différend.",
+  );
+  assert.ok(seParlerDrill && seParlerDrill.k === "c", "futur-anterieur: missing se seront parlé drill");
+  assert.ok(
+    !seParlerDrill.o.some((opt) => /^s['’]|^se\s/iu.test(opt)),
+    "R21: distractor after outside « se » must not repeat reflexive pronoun",
+  );
 });

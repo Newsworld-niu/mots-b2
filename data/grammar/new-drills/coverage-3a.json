@@ -205,12 +205,12 @@
         "s": "J'ai pris le train de nuit hier, mais j'[aurais préféré] partir le matin même.",
         "z": "我昨天坐了夜班火车，但我本来更想当天早上出发的。",
         "x": [
-          ["ai préféré", "前文 J'ai pris le train de nuit hier 表明实际坐的是夜班车，mais 后表达未能如愿的遗憾，不能用陈述实际选择的复合过去时"],
-          ["préférerai", "简单将来时指向将来，与时间词 hier 及 le matin même（昨天当天早上）矛盾"],
-          ["préfère", "直陈式现在时不能与前文 hier 及已过去的特定时段 le matin même 搭配表达事后遗憾"]
+          ["ai préféré", "前文 J'ai pris le train de nuit hier 表明实际坐的是夜班车，mais 后且提示要求表达未能如愿的事后遗憾，不能用陈述实际选择的复合过去时"],
+          ["aurai préféré", "先将来时（无 -s）指向将来完成节点，与时间词 hier 及 le matin même（昨天当天）和提示要求的事后遗憾矛盾"],
+          ["aie préféré", "虚拟式过去时不能独立用于 mais 引导的陈述主句"]
         ],
-        "h": "préférer",
-        "y": "回顾昨天未能如愿的选择，用 j'aurais préféré + 不定式表达遗憾 → aurais préféré",
+        "h": "préférer，表达未能如愿的事后遗憾",
+        "y": "回顾昨天未能如愿的选择，用 j'aurais préféré + 不定式表达事后遗憾 → aurais préféré",
         "g": "cp-regret-reproach"
       },
       {
@@ -790,7 +790,7 @@
         "x": [
           ["seront parlées", "parler à quelqu'un 中自反代词 se 作间接宾语，无前置直接宾语时 parlé 不配合"],
           ["auront parlé", "代词式动词 se parler 在复合时态中以 être 作助动词，不用 avoir"],
-          ["s'étaient parlé", "愈过去时与将来截止节点 D'ici demain soir 矛盾"]
+          ["sont parlé", "复合过去时表示已发生的过去事件，与将来截止节点 D'ici demain soir 矛盾"]
         ],
         "h": "se parler",
         "y": "se parler 中 se 为间接宾语，过去分词不与阴性复数主语 les deux directrices 配合 → seront parlé",
@@ -878,12 +878,12 @@
         "s": "Selon des sources non confirmées, le voyageur [aurait oublié] sa valise dans le hall hier soir.",
         "z": "据未经证实的消息称，这名旅客昨晚可能把行李箱落在大厅里了。",
         "x": [
-          ["aura oublié", "先将来时用于说话人据眼前线索作个人推测；前文 Selon des sources non confirmées 标明引述未经证实的外部消息，须用条件式过去时"],
-          ["a oublié", "复合过去时直接陈述已证实的既成事实，与前文 Selon des sources non confirmées（未经证实）矛盾"],
-          ["avait oublié", "愈过去时需依附另一过去参照点，且不能表达前文 Selon des sources non confirmées 的未证实保留态度"]
+          ["aura oublié", "先将来时用于说话人据眼前线索作个人推测；前文 Selon des sources non confirmées 引述未经证实的外部消息，且提示要求用动词形式本身表明保留态度，此处不用先将来时"],
+          ["a oublié", "复合过去时虽可用于 selon 句作中性转述，但动词形式本身不带保留标记，不符合提示要求的「用动词形式本身表明对未证实消息持保留态度」"],
+          ["avait oublié", "愈过去时需依附另一过去参照点表更早动作（句中无另一过去参照动作），且不能满足提示要求的「用动词形式本身表明对未证实消息持保留态度」"]
         ],
-        "h": "oublier",
-        "y": "前文 Selon des sources non confirmées 标明未经证实的外部转述，须用条件式过去时（区别于先将来时个人推测与复合过去时既成事实）→ aurait oublié",
+        "h": "oublier，用动词形式本身表明对未证实消息持保留态度",
+        "y": "前文 Selon des sources non confirmées 引出未经证实的外部消息，且提示要求用动词形式本身表明保留态度，选用条件式过去时（复合过去时仅作中性转述而不带动词保留标记，先将来时用于据眼前线索作个人推测）→ aurait oublié",
         "g": "fa-past-guess"
       },
       {

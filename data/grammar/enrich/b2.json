@@ -2409,9 +2409,9 @@
               "se parler 间宾不配合；s'écrire 另有前置直宾 que → écrites"
             ],
             [
-              "Dès que Claire {v:sera descendue} du train, nous {v:serons sortis} sur le quai.",
-              "克莱尔一下火车，我们就已经走出站台了。",
-              "双向动词 descendre、sortir 不及物时用 être 并与主语配合"
+              "Dès que Claire {v:sera descendue} du train, nous irons l'accueillir ; d'ici midi, nous {v:serons} déjà {v:sortis} de la gare.",
+              "克莱尔一下火车，我们就去接她；到中午前，我们就已经走出车站了。",
+              "双向动词 descendre、sortir 不及物时用 être 并与主语配合；dès que 从句先完成配主句简单将来时"
             ],
             [
               "D'ici midi, elle {v:aura monté} les valises et {v:aura sorti} les chaises sur la terrasse.",
@@ -2481,10 +2481,10 @@
           "tier": "advanced",
           "group": "配合、边界与辨析",
           "h": "先将来时推测过去事件（想必是……）",
-          "text": "先将来时可根据眼前线索推测已经发生的事，语气相当于「想必是……、准是……」。它与「情态动词和动作阶段」里 devoir 的复合过去时（Il {v:a dû} oublier）属于合法近义表达，日常中两者均成立，不用作对错对立，读到能认。须结合语境分辨三类过去表达：先将来时据眼前现象作个人推测（Il aura oublié），复合过去时直接陈述已知事实（Il a oublié）或以 a dû 表客观被迫做了（义务义）及推测义，条件式过去时则用于新闻中未经证实的转述消息（Selon X, il aurait oublié）。",
+          "text": "先将来时可根据眼前线索推测已经发生的事，语气相当于「想必是……、准是……」。它与「情态动词和动作阶段」里 devoir 的复合过去时（Il {v:a dû} oublier）属于合法近义表达，日常中两者均成立，不用作对错对立，读到能认。须结合语境分辨三类过去表达：先将来时据眼前现象作个人推测（Il aura oublié），复合过去时陈述已知事实（Il a oublié）、客观被迫做了（a dû 义务义）或中性转述消息源说法，而新闻中引述未经证实的消息并需用动词形式表明保留态度时，常用条件式过去时（Selon X, il aurait oublié）。",
           "formula": [
             "眼前线索推测：主语 + 先将来时 ≈ 主语 + {v:a dû} + 不定式（均合法）",
-            "已知事实：复合过去时 · 新闻未证实转述：条件式过去时"
+            "已知事实 / 中性转述：复合过去时 · 新闻未证实消息表明保留：常用条件式过去时"
           ],
           "ex": [
             [
@@ -2510,7 +2510,7 @@
             [
               "{p:Selon} la radio locale, le conducteur {v:aurait oublié} de serrer le frein.",
               "据当地电台称，司机可能忘了拉手刹。",
-              "有消息来源（selon）的未证实转述用条件式过去时，区别于先将来时个人推测"
+              "引述消息来源（selon）时常用条件式过去时表明说话人对未证实消息的保留态度，区别于先将来时个人推测"
             ]
           ]
         },

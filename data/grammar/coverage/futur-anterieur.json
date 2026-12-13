@@ -483,7 +483,7 @@
       "cue": "双向动词不及物时用 être，一旦带直接宾语就改用 avoir",
       "examples": [
         "D'ici midi, Claire {v:aura descendu} tous les cartons à la cave.",
-        "Dès que Claire {v:sera descendue} du train, nous {v:serons sortis} sur le quai.",
+        "Dès que Claire {v:sera descendue} du train, nous irons l'accueillir ; d'ici midi, nous {v:serons} déjà {v:sortis} de la gare.",
         "D'ici midi, elle {v:aura monté} les valises et {v:aura sorti} les chaises sur la terrasse."
       ],
       "drills": [
@@ -726,7 +726,7 @@
       "kind": "boundary",
       "strength": "must",
       "rule": "fa-past-guess",
-      "claim": "区分先将来时个人推测、复合过去时陈述既成事实或被迫义务（j'ai dû rentrer）与条件式过去时未证实转述。",
+      "claim": "区分先将来时个人推测、复合过去时陈述既成事实/被迫义务或中性转述，与条件式过去时表明对未证实转述的保留态度。",
       "cue": "分辨三类过去表达",
       "examples": [
         "Il est encore en retard : il {v:aura raté} son train.",
