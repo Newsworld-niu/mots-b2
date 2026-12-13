@@ -704,14 +704,15 @@
         "g": "adv-position-basic"
       },
       {
-        "s": "Tu n'as [pas encore] envoyé le rapport au directeur ?",
+        "s": "Tu [n'as pas encore] envoyé le rapport au directeur ?",
+        "h": "询问「是否尚未发送」（标准语序）",
         "z": "你还没有把报告发给主任吗？",
         "x": [
-          ["encore pas", "后接过去分词 envoyé 构成否定「尚未发送」时，固定词序为 pas encore，副词 encore 须放 pas 之后"],
-          ["ne pas encore", "主语 Tu 后已有否定词 n'，不能再重复写 ne"],
-          ["pas jamais", "前文已有否定词 n'，同一分句里 pas 与 jamais 不能叠用"]
+          ["encore n'as pas", "主语代词 Tu 与否定助动词 n'as 之间不能插入副词 encore；表达「尚未」的标准语序将 pas encore 置于助动词与分词 envoyé 之间"],
+          ["n'encore as pas", "主语 Tu 后否定词 n' 须紧贴变位助动词 as，副词 encore 不能插在 n' 与 as 之间"],
+          ["n'as pas jamais", "主语 Tu 后已有否定词 n'，同一分句里 pas 与 jamais 不能叠用"]
         ],
-        "y": "复合时态否定句中，encore 紧接 pas 后置于助动词与分词之间构成 pas encore → pas encore",
+        "y": "复合时态否定句表「尚未」时，标准语序将 pas encore 置于助动词与过去分词之间，副词不插在主语与助动词之间 → n'as pas encore",
         "g": "adv-position-basic"
       },
       {
@@ -807,13 +808,14 @@
         "g": "adv-position-inf-neg"
       },
       {
-        "s": "Nous devons [partir demain] pour arriver avant l'ouverture du salon.",
+        "s": "Nous [devons partir demain] pour arriver avant l'ouverture du salon.",
         "z": "我们明天得出发，以便在展会开幕前抵达。",
         "x": [
-          ["demain partir", "情态动词 devons 后接不定式时，时间定位副词 demain 放在不定式之后，不置于不定式之前"],
-          ["demain de partir", "情态动词 devons 直接接不定式，不加介词 de，且 demain 置于不定式之后"]
+          ["demain devons partir", "主语代词 Nous 与变位动词 devons 之间不能插入时间副词 demain"],
+          ["devons de partir demain", "前文主语 Nous 配情态动词 devons 直接接不定式 partir，不能加介词 de"],
+          ["devons à partir demain", "前文主语 Nous 配情态动词 devons 直接接不定式 partir，不能加介词 à"]
         ],
-        "y": "时间定位副词 demain 修饰不定式时放在不定式之后 → partir demain",
+        "y": "时间定位副词 demain 修饰不定式时，中性语序推荐放在不定式之后；且副词不能插在主语与动词之间，情态动词 devoir 直接接不定式 → devons partir demain",
         "g": "adv-position-inf-neg"
       },
       {
@@ -902,6 +904,71 @@
         "z": "他在下班前徒劳地试图联系客服。",
         "y": "书面语中 en vain 置于句首可触发可选主谓倒装（En vain a-t-il…），读到能认；原句正确",
         "g": "adv-sense-shifts",
+        "tier": "detail"
+      },
+      {
+        "s": "Ce vieux quartier, mes grands-parents [y ont toujours vécu].",
+        "z": "这个老街区，我的祖父母一直住在那里。",
+        "x": [
+          ["toujours y ont vécu", "主语 mes grands-parents 与代词 y 及助动词 ont 之间不能插入副词 toujours"],
+          ["y toujours ont vécu", "前文主语 mes grands-parents 后，代词 y 与助动词 ont 之间不能插入副词 toujours"]
+        ],
+        "y": "复合时态中短副词 toujours 中性语序推荐夹在助动词与过去分词之间，且不能插在主语与助动词之间或拆开代词 y 与助动词 → y ont toujours vécu",
+        "g": "adv-position-basic"
+      },
+      {
+        "s": "Ce petit bistrot du port, nous [y avons souvent dîné] pendant nos études.",
+        "z": "港口边那家小酒馆，我们读书时经常去那儿吃晚饭。",
+        "x": [
+          ["souvent y avons dîné", "主语代词 nous 与代词 y 及助动词 avons 之间不能插入副词 souvent"],
+          ["y souvent avons dîné", "前文主语 nous 后，代词 y 与助动词 avons 之间不能插入副词 souvent"]
+        ],
+        "y": "复合时态中短副词 souvent 中性语序推荐夹在助动词与过去分词之间（后置表强调亦合法），且不能插在主语与助动词之间或拆开代词与助动词 → y avons souvent dîné",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "t",
+        "s": "Grâce à cette mise à jour, l'application répond plus [rapidement] aux requêtes.",
+        "a": [],
+        "h": "rapide 派生的 -ment 副词",
+        "z": "得益于这次更新，应用程序响应请求更快。",
+        "y": "rapide 除对应不规则副词 vite 外，也按元音 -e 结尾规则直接加 -ment 构成 rapidement → rapidement",
+        "g": "adv-irregular-common"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce roman du XIXe siècle, les villageois dansaient {gaîment} sur la place.",
+        "r": [],
+        "z": "在这部十九世纪小说里，村民们在广场上欢快地跳着舞。",
+        "y": "gai 的副词常见写作 gaiement，旧式或传统版本中也作 gaîment，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'ils avancent {gaiment} sur le sentier.",
+        "r": [],
+        "z": "按照 1990 年正字法改革，可以写成他们欢快地走在小路上。",
+        "y": "1990 年正字法允许将 gaiement / gaîment 省写为 gaiment，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Dans cet entretien, l'historien expose {crûment} les causes de l'échec.",
+        "r": [],
+        "z": "在这次访谈中，历史学家直白地剖析失败的原因。",
+        "y": "cru 对应的副词传统拼写带长音符写作 crûment（1990 年正字法亦接受 crument），读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Selon l'orthographe rectifiée de 1990, le critique décrit {crument} les défauts du film.",
+        "r": [],
+        "z": "按照 1990 年正字法改革，影评人直白地指出这部电影的缺陷。",
+        "y": "1990 年正字法允许省去 crûment 的长音符写作 crument，两种拼写并行接受，读到能认；原句正确",
+        "g": "adv-rare-spelling",
         "tier": "detail"
       }
     ],
@@ -1660,11 +1727,11 @@
         "s": "Je ne suis pas amoureux de Clara, mais c'est ma meilleure amie depuis dix ans : je l'[aime beaucoup].",
         "z": "我并没有爱上克拉拉，但她是我十年的挚友：我很喜欢她。",
         "x": [
-          ["aime", "前文 Je ne suis pas amoureux de Clara 排除了爱情表白，此处不单用表爱情的 aime"],
+          ["aime très beaucoup", "前文 je l' 后修饰动词表达对 meilleure amie 的喜爱程度时，程度副词 très 与 beaucoup 不能叠用"],
           ["aime très", "前文 je l' 后修饰动词表达对 meilleure amie 的情谊时，très 不能单独修饰动词"],
           ["aime beaucoup de", "前文 je l' 后动词位于句末，后无名词，不能加介词 de 写成 beaucoup de"]
         ],
-        "y": "对挚友表达深厚友情而非爱情常用 aimer beaucoup（修饰动词不用 très）→ aime beaucoup",
+        "y": "对挚友表达深厚友情时常用 aimer beaucoup（修饰动词不用 très，不叠用 très beaucoup，句末无名词不加 de）→ aime beaucoup",
         "g": "mc-aimer-degres"
       },
       {
@@ -1819,6 +1886,61 @@
         "y": "固定短语 remettre à neuf 表示「翻新如初」（neuf 保持阳性单数不变），读到能认；原句正确",
         "g": "mc-verb-secondary-senses",
         "tier": "detail"
+      },
+      {
+        "s": "Il est déjà minuit passé : il est [bien] trop tard pour l'appeler maintenant.",
+        "z": "已经过了午夜：现在给他打电话实在太晚了。",
+        "x": [
+          ["très", "后接副词 trop 修饰 tard 时不能用 très，须用 bien 或 beaucoup"],
+          ["bon", "后接副词 trop 修饰 tard 时，形容词 bon 不能修饰副词，须用副词 bien"],
+          ["biens", "后接副词 trop 时副词 bien 保持不变形，不加复数 -s"]
+        ],
+        "y": "加强 trop 时可用 bien（bien trop）或 beaucoup（beaucoup trop），不用 très → bien",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "En prenant le train de nuit, le trajet coûte [beaucoup] moins cher que l'avion.",
+        "z": "坐夜班火车的话，这趟行程比坐飞机便宜得多。",
+        "x": [
+          ["très", "后接比较级 moins cher 不能用 très 修饰，须用 beaucoup 或 bien"],
+          ["beaucoup de", "后接比较级 moins cher 而非名词，不能加介词 de 写成 beaucoup de"],
+          ["très beaucoup", "后接比较级 moins cher 时程度副词 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "修饰比较级 moins（以及 plus / meilleur / mieux）须用 beaucoup 或 bien，不用 très → beaucoup",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Depuis qu'il dort huit heures par nuit, il travaille [beaucoup] mieux en classe.",
+        "z": "自从每晚睡足八小时以来，他在课堂上的表现好得多。",
+        "x": [
+          ["très", "后接副词比较级 mieux 不能用 très 修饰，须用 beaucoup 或 bien"],
+          ["beaucoup de", "后接副词比较级 mieux 而非名词，不能加介词 de 写成 beaucoup de"],
+          ["très beaucoup", "后接副词比较级 mieux 时程度副词 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "修饰副词比较级 mieux 须用 beaucoup 或 bien，不能用 très → beaucoup",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Dimanche, il a neigé sans interruption [toute la matinée] avant l'éclaircie de midi.",
+        "z": "周日整个上午都在不停下雪，直到中午才放晴。",
+        "x": [
+          ["toute la matin", "前文 Dimanche, il a neigé sans interruption 强调整段上午过程，matin 为阳性短形，搭配阴性 toute la 须用长形 matinée"],
+          ["tous les matins", "tous les matins 表示频率「每天早上」，与句首特指单次事件的 Dimanche, il a neigé 矛盾"],
+          ["chaque matin", "chaque matin 表示频率「每天早上」，与句首特指单个周日的 Dimanche, il a neigé 矛盾"]
+        ],
+        "y": "强调整段上午持续过程且配 toute la 时须用阴性长形 matinée（频率才用 tous les matins / chaque matin）→ toute la matinée",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "s": "Après cinq ans dans son ancien studio, Marc s'installe dans ce [nouvel] appartement construit en 1980.",
+        "z": "在旧单间住了五年后，马克搬进这套建于 1980 年的新换公寓。",
+        "x": [
+          ["nouveau", "后接以元音开头的阳性单数名词 appartement，前置时须用 nouvel 而非 nouveau"],
+          ["nouvelle", "前文指示限定词 ce 与后文名词 appartement 均为阳性单数，不能配阴性形式 nouvelle"],
+          ["neuf", "形容词位于名词 appartement 之前且后文 construit en 1980 表明并非全新建造，须用前置 nouvel，neuf 须后置且表全新"]
+        ],
+        "y": "表示「新换的」在以元音或哑音 h 开头的阳性单数名词（如 appartement）前须用前置形式 nouvel → nouvel",
+        "g": "mc-neuf-nouveau"
       }
     ]
   }

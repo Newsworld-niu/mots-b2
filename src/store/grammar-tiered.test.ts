@@ -1652,7 +1652,7 @@ test("preposition batch runtime: detail exclusion across Batch 8, 课堂补充 o
     "mots-confondus": 15,
     "nombres-temps": 2,
     "temps-expr": 1,
-    adverbes: 23,
+    adverbes: 27,
     prepositions: 3,
     lieu: 3,
     "verbes-prep": 3,

@@ -637,12 +637,16 @@
       "examples": [
         "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
         "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent.",
-        "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue."
+        "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue.",
+        "Ce manteau est {k:bien} trop cher, mais l'autre modèle te va {k:beaucoup} mieux."
       ],
       "drills": [
         { "s": "Ce livre est beaucoup plus court que le roman précédent." },
         { "s": "Avec ce nouvel itinéraire, la route est bien meilleure qu'avant." },
-        { "s": "Ce sac à dos est beaucoup trop lourd pour un enfant de six ans." }
+        { "s": "Ce sac à dos est beaucoup trop lourd pour un enfant de six ans." },
+        { "s": "Il est déjà minuit passé : il est bien trop tard pour l'appeler maintenant." },
+        { "s": "En prenant le train de nuit, le trajet coûte beaucoup moins cher que l'avion." },
+        { "s": "Depuis qu'il dort huit heures par nuit, il travaille beaucoup mieux en classe." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级与 trop 的程度加强", "status": "unchecked" },
@@ -705,7 +709,7 @@
       "examples": [
         "Après deux heures de marche, j'{v:ai} {k:très} soif et {k:très} faim.",
         "Ce soir j'{v:ai} {k:vraiment} faim : j'ai une {a:grande} faim après ce voyage.",
-        "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie de partir en mer."
+        "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie d'aller à la mer."
       ],
       "drills": [
         { "s": "J'ai très faim." },
@@ -891,13 +895,15 @@
       "cue": "强调整段持续过程，或带 tout、序数词",
       "examples": [
         "Il a vingt {a:ans} et il a passé toute l'{a:année} à Lyon.",
-        "J'ai travaillé toute la {a:journée}, puis nous avons passé une belle {a:soirée}."
+        "J'ai travaillé toute la {a:journée}, puis nous avons passé une belle {a:soirée}.",
+        "Elle travaille tous les {a:matins} et tous les {a:soirs}, mais dimanche, elle a passé toute la {a:matinée} au marché."
       ],
       "drills": [
         { "s": "J'ai passé toute l'année à Lyon." },
         { "s": "Hier, il a plu sans arrêt toute la journée, donc nous sommes restés à la maison." },
         { "s": "Nous avons passé une belle soirée au théâtre avec nos amis." },
-        { "s": "Mon fils a trois ans." }
+        { "s": "Mon fils a trois ans." },
+        { "s": "Dimanche, il a neigé sans interruption toute la matinée avant l'éclaircie de midi." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "an/année、jour/journée 对比", "status": "unchecked" },
@@ -963,13 +969,15 @@
       "cue": "nouveau（阴性 nouvelle",
       "examples": [
         "Elle a une {a:nouvelle} voiture, mais elle n'est pas {a:neuve}.",
-        "Je te présente mon {a:nouveau} collègue ; il a acheté un vélo {a:neuf}."
+        "Je te présente mon {a:nouveau} collègue ; il a acheté un vélo {a:neuf}.",
+        "Nous avons emménagé dans notre {a:nouvel} appartement ce mois-ci : il n'est pas {a:neuf}, mais il est très lumineux."
       ],
       "drills": [
         { "s": "Je te présente mon nouveau collègue, il est arrivé lundi." },
         { "s": "C'est ma nouvelle voiture, mais je l'ai achetée d'occasion." },
         { "s": "J'ai rencontré mon neuf professeur de français ce matin." },
-        { "s": "Elle a acheté un vélo neuf dans un magasin de sport." }
+        { "s": "Elle a acheté un vélo neuf dans un magasin de sport." },
+        { "s": "Après cinq ans dans son ancien studio, Marc s'installe dans ce nouvel appartement construit en 1980." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "nouveau 与 neuf 的位置与词义", "status": "unchecked" },

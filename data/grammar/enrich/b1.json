@@ -10676,6 +10676,11 @@
               "Nous avons {a:toujours} aimé ce quartier ; cet été, nous y sommes venus {a:souvent}.",
               "我们一直很喜欢这个街区；今年夏天我们经常来这儿。",
               "toujours 中性语序居中；souvent 置于过去分词后表强调也合法"
+            ],
+            [
+              "Nous avons {a:souvent} invité nos voisins à dîner le samedi soir.",
+              "我们经常在周六晚上请邻居来吃晚饭。",
+              "复合时态里 souvent 中性语序推荐夹在助动词与过去分词之间"
             ]
           ]
         },
@@ -11074,6 +11079,16 @@
               "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}.",
               "她极度热爱戏剧，说话有时很直白。",
               "follement 由阴性 folle 派生；crument 为 1990 新拼写"
+            ],
+            [
+              "Dans les éditions anciennes, on lit aussi ga{a:îment}, et l'orthographe de 1990 admet ga{a:iment}.",
+              "在旧版本中也能见到 gaîment，而 1990 年正字法也接受 gaiment。",
+              "gaiement 另有传统拼写 gaîment 与 1990 变体 gaiment，读到能认"
+            ],
+            [
+              "Dans ce témoignage, l'auteur expose cr{a:ûment} les erreurs de sa jeunesse.",
+              "在这份自述里，作者直白地剖析自己年轻时的错误。",
+              "crûment（传统拼写）与 crument（1990 正字法）均被接受，读到能认"
             ]
           ]
         },
@@ -11597,7 +11612,14 @@
         { "match": "Paul aime beaucoup Lyon et il y travaille aussi depuis trois ans.", "g": "adv-front-inversion" },
         { "match": "Ce nouveau train est aussi silencieux que le métro moderne.", "g": "adv-front-inversion" },
         { "match": "Prends place dans la salle : le concert va bientôt commencer.", "g": "adv-plutot-quelquefois" },
-        { "match": "En vain a-t-il tenté de joindre le service client avant la fermeture.", "g": "adv-sense-shifts" }
+        { "match": "En vain a-t-il tenté de joindre le service client avant la fermeture.", "g": "adv-sense-shifts" },
+        { "match": "Ce vieux quartier, mes grands-parents y ont toujours vécu.", "g": "adv-position-basic" },
+        { "match": "Ce petit bistrot du port, nous y avons souvent dîné pendant nos études.", "g": "adv-position-basic" },
+        { "match": "Grâce à cette mise à jour, l'application répond plus rapidement aux requêtes.", "g": "adv-irregular-common" },
+        { "match": "Dans ce roman du XIXe siècle, les villageois dansaient gaîment sur la place.", "g": "adv-rare-spelling" },
+        { "match": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'ils avancent gaiment sur le sentier.", "g": "adv-rare-spelling" },
+        { "match": "Dans cet entretien, l'historien expose crûment les causes de l'échec.", "g": "adv-rare-spelling" },
+        { "match": "Selon l'orthographe rectifiée de 1990, le critique décrit crument les défauts du film.", "g": "adv-rare-spelling" }
       ]
     },
     "cause-consequence": {

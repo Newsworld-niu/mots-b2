@@ -316,7 +316,8 @@
       "drills": [
         { "s": "Malgré le trac, Claire a bien chanté pendant tout le récital." },
         { "s": "Comme le micro grésillait, on a mal entendu ses explications." },
-        { "s": "Dépêche-toi, le bus arrive dans deux minutes, marche plus vite !" }
+        { "s": "Dépêche-toi, le bus arrive dans deux minutes, marche plus vite !" },
+        { "s": "Grâce à cette mise à jour, l'application répond plus rapidement aux requêtes." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、mal 与 vite", "status": "unchecked" },
@@ -453,7 +454,8 @@
         "Nous {v:avons} bien {v:compris} ce texte et vous {v:avez} trop {v:travaillé}.",
         "Elle a {a:déjà} rendu son rapport, et elle a {a:beaucoup} lu cet été.",
         "Il a {a:mal} dormi hier, et il n'a pas {a:encore} fini son devoir.",
-        "Nous avons {a:toujours} aimé ce quartier ; cet été, nous y sommes venus {a:souvent}."
+        "Nous avons {a:toujours} aimé ce quartier ; cet été, nous y sommes venus {a:souvent}.",
+        "Nous avons {a:souvent} invité nos voisins à dîner le samedi soir."
       ],
       "drills": [
         { "s": "Nous avons bien compris ce texte dès la première lecture." },
@@ -463,7 +465,9 @@
         { "s": "Il a mal compris la consigne." },
         { "s": "Vous avez trop travaillé cette semaine, prenez un peu de repos." },
         { "s": "Cet été, nous sommes venus souvent pique-niquer au bord du lac." },
-        { "s": "Tu n'as pas encore envoyé le rapport au directeur ?" }
+        { "s": "Tu n'as pas encore envoyé le rapport au directeur ?" },
+        { "s": "Ce vieux quartier, mes grands-parents y ont toujours vécu." },
+        { "s": "Ce petit bistrot du port, nous y avons souvent dîné pendant nos études." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态短副词位置", "status": "unchecked" },
@@ -1269,12 +1273,15 @@
       "cue": "少数以元音结尾的形容词变副词时拼写特殊",
       "examples": [
         "Les enfants chantaient gai{a:ement} sur le chemin du retour.",
-        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}."
+        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}.",
+        "Dans les éditions anciennes, on lit aussi ga{a:îment}, et l'orthographe de 1990 admet ga{a:iment}."
       ],
       "drills": [
         { "s": "Les enfants chantaient gaiement sur le chemin du retour." },
         { "s": "L'appartement a été nouvellement rénové avant l'arrivée des locataires." },
-        { "s": "Ce pianiste aime follement les sonates de Debussy." }
+        { "s": "Ce pianiste aime follement les sonates de Debussy." },
+        { "s": "Dans ce roman du XIXe siècle, les villageois dansaient gaîment sur la place." },
+        { "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'ils avancent gaiment sur le sentier." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "gaiement、follement 与 nouvellement", "status": "unchecked" },
@@ -1291,11 +1298,14 @@
       "cue": "1990 年正字法允许省去长音符",
       "examples": [
         "Il suit ce cours assid{a:ûment} depuis septembre et il est nouvel{a:lement} inscrit au club.",
-        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}."
+        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}.",
+        "Dans ce témoignage, l'auteur expose cr{a:ûment} les erreurs de sa jeunesse."
       ],
       "drills": [
         { "s": "Cet élève suit le séminaire assidûment depuis le début du semestre." },
-        { "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'il assiste assidument à tous les cours." }
+        { "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'il assiste assidument à tous les cours." },
+        { "s": "Dans cet entretien, l'historien expose crûment les causes de l'échec." },
+        { "s": "Selon l'orthographe rectifiée de 1990, le critique décrit crument les défauts du film." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "1990 年正字法与 -ûment 副词", "status": "unchecked" },

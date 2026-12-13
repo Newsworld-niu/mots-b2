@@ -16757,6 +16757,11 @@
               "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue.",
               "第二版好得多，而且短得多。",
               "比较级 meilleure / moins 前可用 bien 或 beaucoup 加强"
+            ],
+            [
+              "Ce manteau est {k:bien} trop cher, mais l'autre modèle te va {k:beaucoup} mieux.",
+              "这件大衣实在太贵，但另一款你穿着好看得多。",
+              "trop 前除 beaucoup 外也可用 bien（bien trop）；比较级 mieux 前用 beaucoup 或 bien"
             ]
           ]
         },
@@ -16787,7 +16792,7 @@
               "vraiment 也可加强，名词带冠词时可加形容词修饰"
             ],
             [
-              "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie de partir en mer.",
+              "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie d'aller à la mer.",
               "我冷得发抖，而她非常想去海边。",
               "除了 très 与 vraiment，也可用 si、tellement 加强感受短语"
             ]
@@ -16911,6 +16916,11 @@
               "Chaque {a:jour}, il court au parc ; l'{a:an} dernier il a couru dix kilomètres, et l'{a:année} dernière sa sœur l'a accompagné.",
               "他每天去公园跑步；去年他跑了十公里，去年他妹妹也陪他参加了。",
               "chaque 与 dernier 两形均常见（l'an dernier / l'année dernière）"
+            ],
+            [
+              "Elle travaille tous les {a:matins} et tous les {a:soirs}, mais dimanche, elle a passé toute la {a:matinée} au marché.",
+              "她每天早上和晚上都要工作，但周日她整个上午都在集市里度过。",
+              "频率用短形 matins / soirs；toute la 强调整段上午过程用阴性长形 matinée"
             ]
           ]
         },
@@ -16939,6 +16949,11 @@
               "Cette jeune chercheuse propose une idée {a:neuve} et un regard {a:neuf} sur le climat.",
               "这位年轻学者对气候问题提出崭新想法与全新视角。",
               "neuf 修饰抽象名词表创新、新颖"
+            ],
+            [
+              "Nous avons emménagé dans notre {a:nouvel} appartement ce mois-ci : il n'est pas {a:neuf}, mais il est très lumineux.",
+              "我们这个月搬进了新换的公寓：它不是全新的，但非常明亮。",
+              "阳性单数名词 appartement 以元音开头，前置 nouveau 须改为 nouvel"
             ]
           ]
         },
@@ -17871,7 +17886,12 @@
         { "match": "Dans ce récit d'aventure, les marins avaient grand-soif après trois jours en mer.", "g": "mc-visiter-savoir-variants" },
         { "match": "Dans cette nouvelle classique, la voyageuse eut grand-peur en entendant le tonnerre.", "g": "mc-visiter-savoir-variants" },
         { "match": "Lors de l'entretien, le recruteur était très froid, sans sourire une seule fois.", "g": "mc-verb-secondary-senses" },
-        { "match": "Après six mois de chantier, cet ancien théâtre a été remis à neuf.", "g": "mc-verb-secondary-senses" }
+        { "match": "Après six mois de chantier, cet ancien théâtre a été remis à neuf.", "g": "mc-verb-secondary-senses" },
+        { "match": "Il est déjà minuit passé : il est bien trop tard pour l'appeler maintenant.", "g": "mc-tres-beaucoup" },
+        { "match": "En prenant le train de nuit, le trajet coûte beaucoup moins cher que l'avion.", "g": "mc-tres-beaucoup" },
+        { "match": "Depuis qu'il dort huit heures par nuit, il travaille beaucoup mieux en classe.", "g": "mc-tres-beaucoup" },
+        { "match": "Dimanche, il a neigé sans interruption toute la matinée avant l'éclaircie de midi.", "g": "mc-an-jour-duree" },
+        { "match": "Après cinq ans dans son ancien studio, Marc s'installe dans ce nouvel appartement construit en 1980.", "g": "mc-neuf-nouveau" }
       ]
     },
     "nombres-temps": {
