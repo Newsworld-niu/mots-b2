@@ -1,0 +1,922 @@
+{
+  "point": "subj-passe",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "avoir 型六人称" },
+    { "id": "F-02", "by": "fable", "text": "être 型六人称" },
+    { "id": "F-03", "by": "fable", "text": "无多余 i" },
+    { "id": "F-04", "by": "fable", "text": "ait été/ait eu" },
+    { "id": "F-05", "by": "fable", "text": "aie/aies/ait/aient 按人称拼写" },
+    { "id": "F-06", "by": "fable", "text": "虚拟 aie/ait 与直陈 ai/a" },
+    { "id": "F-07", "by": "fable", "text": "只看动作先后" },
+    { "id": "F-08", "by": "fable", "text": "主句现在时+已完成" },
+    { "id": "F-09", "by": "fable", "text": "主句过去时+同时或之后" },
+    { "id": "F-10", "by": "fable", "text": "主句过去时+更早完成" },
+    { "id": "F-11", "by": "fable", "text": "时间锚定先后" },
+    { "id": "F-12", "by": "fable", "text": "que tu sois là / aies été là" },
+    { "id": "F-13", "by": "fable", "text": "il faut que：期限前完成" },
+    { "id": "F-14", "by": "fable", "text": "avant que：将来节点前完成" },
+    { "id": "F-15", "by": "fable", "text": "jusqu'à ce que 类" },
+    { "id": "F-16", "by": "fable", "text": "不用先将来时代替" },
+    { "id": "F-17", "by": "fable", "text": "情感/评价触发" },
+    { "id": "F-18", "by": "fable", "text": "怀疑/可能触发" },
+    { "id": "F-19", "by": "fable", "text": "否定看法动词的语式" },
+    { "id": "F-20", "by": "fable", "text": "让步/排除连词" },
+    { "id": "F-21", "by": "fable", "text": "直陈触发仍用复合过去时" },
+    { "id": "F-22", "by": "fable", "text": "après que 规范接直陈" },
+    { "id": "F-23", "by": "fable", "text": "最高级关系从句" },
+    { "id": "F-24", "by": "fable", "text": "il se peut que：推测过去" },
+    { "id": "F-25", "by": "fable", "text": "位移/状态变化动词用 être" },
+    { "id": "F-26", "by": "fable", "text": "代词式动词复合时态用 être" },
+    { "id": "F-27", "by": "fable", "text": "带直宾改 avoir" },
+    { "id": "F-28", "by": "fable", "text": "*qu'il ait né 类错误" },
+    { "id": "F-29", "by": "fable", "text": "否定夹住助动词" },
+    { "id": "F-30", "by": "fable", "text": "personne/aucun/que 的位置" },
+    { "id": "F-31", "by": "fable", "text": "短副词位置" },
+    { "id": "F-32", "by": "fable", "text": "宾语代词在助动词前" },
+    { "id": "F-33", "by": "fable", "text": "être 非代动词配合" },
+    { "id": "F-34", "by": "fable", "text": "礼貌 vous 与 on 的配合" },
+    { "id": "F-35", "by": "fable", "text": "avoir+前置直宾配合" },
+    { "id": "F-36", "by": "fable", "text": "avoir+后置直宾不配合" },
+    { "id": "F-37", "by": "fable", "text": "se 作直宾配合" },
+    { "id": "F-38", "by": "fable", "text": "se 作间宾不配合" },
+    { "id": "F-39", "by": "fable", "text": "代动词带后置直宾不配合" },
+    { "id": "F-40", "by": "fable", "text": "固有代动词配合" },
+    { "id": "F-41", "by": "fable", "text": "se rendre compte 类" },
+    { "id": "F-42", "by": "fable", "text": "en/fait+不定式/情态分词" },
+    { "id": "F-43", "by": "fable", "text": "被动 ait été+分词" },
+    { "id": "F-44", "by": "fable", "text": "été 不变、实义分词配合" },
+    { "id": "F-45", "by": "fable", "text": "ait été invitée vs soit partie" },
+    { "id": "F-46", "by": "fable", "text": "同主语 de+不定式过去时" },
+    { "id": "F-47", "by": "fable", "text": "介词+avoir+分词" },
+    { "id": "F-48", "by": "fable", "text": "不定式过去时的配合" },
+    { "id": "F-49", "by": "fable", "text": "bien que 同主语仍用从句" },
+    { "id": "F-50", "by": "fable", "text": "文学虚拟未完成过去时辨认" },
+    { "id": "F-51", "by": "fable", "text": "文学虚拟愈过去时辨认" },
+    { "id": "F-52", "by": "fable", "text": "eût+分词与条件式过去第二形式同形" },
+    { "id": "A-01", "by": "astra", "text": "先选语式再判参照时间与完成性" },
+    { "id": "A-02", "by": "astra", "text": "过去主句：同时 vs 更早完成" },
+    { "id": "A-03", "by": "astra", "text": "将来截止前完成 vs 届时开始" },
+    { "id": "A-04", "by": "astra", "text": "等到完成 vs 先将来时" },
+    { "id": "A-05", "by": "astra", "text": "过去推测与否定意见保留事实" },
+    { "id": "A-06", "by": "astra", "text": "两助动词人称拼写与多余 i" },
+    { "id": "A-07", "by": "astra", "text": "être 自身复合形式与被动" },
+    { "id": "A-08", "by": "astra", "text": "移动动词及物性定助动词" },
+    { "id": "A-09", "by": "astra", "text": "否定、宾语代词与助动词的次序" },
+    { "id": "A-10", "by": "astra", "text": "rien/personne 作宾语的位置" },
+    { "id": "A-11", "by": "astra", "text": "限制 que 随被限定成分定位" },
+    { "id": "A-12", "by": "astra", "text": "前置直宾 vs 间宾代词的配合" },
+    { "id": "A-13", "by": "astra", "text": "se 为间宾时另一直宾的前后位置" },
+    { "id": "A-14", "by": "astra", "text": "固有代动词 vs 间接相互动词" },
+    { "id": "A-15", "by": "astra", "text": "尊称单人 vs 未指明所指的 vous" },
+    { "id": "A-16", "by": "astra", "text": "on 泛指 vs 代指特定群体" },
+    { "id": "A-17", "by": "astra", "text": "en 作来源时另有前置直宾" },
+    { "id": "A-18", "by": "astra", "text": "情态分词后省略不定式的配合边界" },
+    { "id": "A-19", "by": "astra", "text": "同主语已完成 vs 保留让步从句" },
+    { "id": "A-20", "by": "astra", "text": "文学愈过去虚拟 vs 条件式第二形式" },
+    { "id": "O-01", "by": "opus", "text": "不定式过去时否定两种语序" },
+    { "id": "O-02", "by": "opus", "text": "*qu'elle s'ait levée" },
+    { "id": "O-03", "by": "opus", "text": "qu'il ait plu / qu'il ait fallu" },
+    { "id": "O-04", "by": "opus", "text": "qu'il ait dû / ait pu partir" },
+    { "id": "O-05", "by": "opus", "text": "vous 指单人性别可见按单数，不可判时多形式都收" }
+  ],
+  "items": [
+    {
+      "id": "sp-form-aux-self-modal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-formation",
+      "claim": "虚拟式过去时由 avoir / être 六人称虚拟式现在时加过去分词构成；être / avoir 自身（ait été / ait eu）、无人称（ait plu / ait fallu）及情态动词（ait dû / ait pu + 不定式）均用 avoir 作助动词。",
+      "cue": "的虚拟式现在时加上过去分词构成",
+      "examples": [
+        "Je regrette {k:que} vous n'{v:ayez} pas {v:pu} venir.",
+        "{k:Bien que} nous {v:soyons arrivés} en retard, on nous a laissé entrer.",
+        "Je doute {k:que} cette démarche {v:ait été} vraiment utile.",
+        "{k:Bien que} le projet {v:ait eu} des débuts difficiles, il a convaincu le jury.",
+        "Je regrette {k:qu'}il {v:ait plu} et {k:qu'}il {v:ait fallu} reporter cette sortie.",
+        "C'est dommage {k:qu'}elle {v:ait dû} quitter la salle avant le débat final."
+      ],
+      "drills": [
+        { "s": "Je regrette que vous n'ayez pas pu venir." },
+        { "s": "C'est dommage qu'il soit parti si tôt." },
+        { "s": "Je suis surpris qu'ils se soient trompés de route." },
+        { "s": "Bien que nous soyons arrivés en retard, on nous a laissés entrer." },
+        { "s": "Je doute que cette démarche ait été vraiment utile." },
+        { "s": "Bien que le projet ait eu des débuts difficiles, il a finalement convaincu le jury." },
+        { "s": "Il est dommage que le comité soit resté silencieux pendant toute la réunion d'hier." },
+        { "s": "Bien qu'il ait plu presque toute la semaine dernière, les randonneurs ont maintenu leur sortie." },
+        { "s": "Je regrette qu'il ait fallu attendre trois mois pour obtenir ce rendez-vous." },
+        { "s": "C'est dommage qu'elle ait dû quitter la conférence avant le débat final hier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式过去时的助动词构成、自身复合与情态无人称", "status": "unchecked" }
+      ],
+      "from": ["F-01", "F-02", "F-04", "A-07", "O-03", "O-04"]
+    },
+    {
+      "id": "sp-form-no-extra-i-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-formation",
+      "claim": "avoir 与 être 虚拟式现在时的 nous / vous 形式为 ayons / ayez / soyons / soyez，在 y 后不加多余的 i（不写 *ayiez、*soyions）。",
+      "cue": "形式在 y 后不加多余的 i",
+      "examples": [
+        "Je regrette {k:que} vous n'{v:ayez} pas {v:pu} venir.",
+        "{k:Bien que} nous {v:soyons arrivés} en retard, on nous a laissé entrer."
+      ],
+      "wrong": ["ayiez", "soyions"],
+      "drills": [
+        { "s": "Je suis désolé que vous soyiez venus pour rien ce matin." },
+        { "s": "Je suis ravi que vous ayez pu visiter cette exposition avant sa fermeture." },
+        { "s": "Bien que nous soyons arrivés en retard, on nous a laissés entrer." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La conjugaison pour tous", "topic": "avoir 与 être 虚拟式 nous / vous 拼写", "status": "unchecked" }
+      ],
+      "from": ["F-03", "A-06"]
+    },
+    {
+      "id": "sp-ant-relative-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-anteriority",
+      "claim": "确认须用虚拟式后，只看从句相对主句参照时间的先后：与主句同时或在后（哪怕主句过去时，含起始动作）用虚拟式现在时，先于主句完成（哪怕主句现在时）用虚拟式过去时，由时间锚定先后（如 sois là vs aies été là）。",
+      "cue": "只看从句动作相对于主句参照时间的先后与完成性",
+      "examples": [
+        "Je suis content {k:que} tu {v:sois venu} hier.",
+        "J'étais ravi {k:qu'}elle {v:ait réussi} dès le premier essai.",
+        "Hier, le médecin a exigé {k:que} le patient {v:prenne} ce traitement dès le lendemain.",
+        "Je suis ravi {k:que} tu {v:sois} là aujourd'hui pour nous aider.",
+        "Je suis ravi {k:que} tu {v:aies été} là hier soir pour accueillir nos invités.",
+        "Nous étions contents {k:que} la salle {v:soit} prête à l'heure prévue."
+      ],
+      "drills": [
+        { "s": "Je suis content que tu sois venu hier." },
+        { "s": "Hier soir, le médecin a exigé que le patient prenne ce traitement dès le lendemain matin." },
+        { "s": "À l'époque, ses parents souhaitaient qu'elle fasse des études de droit après le bac." },
+        { "s": "Le jury était surpris que ce jeune réalisateur ait remporté deux prix l'année précédente." },
+        { "s": "Je suis heureux que vous puissiez assister à notre inauguration samedi prochain." },
+        { "s": "Nous sommes ravis que le festival ait attiré autant de visiteurs l'été dernier." },
+        { "s": "Le metteur en scène voulait que les comédiens aillent répéter sur la grande scène dès le soir même." },
+        { "s": "Le maire a insisté pour que la médiathèque ait proposé des horaires élargis dès la rentrée suivante." },
+        { "s": "Elle était soulagée que son fils ait réussi son concours dès la première tentative." },
+        { "s": "Le chef d'orchestre voulait que les musiciens reprennent le passage depuis le début." },
+        { "s": "Je suis ravi qu'elle participe à ce colloque." },
+        { "s": "Je suis ravi que tu aies réussi ton examen hier." },
+        { "s": "Je suis heureux que tu sois venu hier soir." },
+        { "s": "Je suis ravi que tu aies été là hier soir pour accueillir nos invités." },
+        { "s": "Je suis ravi que tu sois là aujourd'hui pour nous aider à préparer la salle." },
+        { "s": "Bien que le train ait eu une heure de retard hier matin, nous sommes arrivés à temps." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式现在时与过去时的相对先后原则", "status": "unchecked" }
+      ],
+      "from": ["F-07", "F-08", "F-09", "F-10", "F-11", "F-12", "A-01", "A-02"],
+      "cross": {
+        "topic": "subjonctif-present-vs-passe",
+        "owner": { "point": "subj-passe", "rule": "sp-anteriority" },
+        "peers": [{ "point": "subjonctif", "rule": "subj-main-past" }]
+      }
+    },
+    {
+      "id": "sp-ant-present-for-past-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-anteriority",
+      "claim": "从句时间锚（如 hier / samedi dernier）表明动作已在过去完成时，不能停留在虚拟式现在时，须用虚拟式过去时。",
+      "cue": "说明没来已经发生在过去，须用虚拟式过去时",
+      "examples": [
+        "Je suis content {k:que} tu {v:sois venu} hier."
+      ],
+      "wrong": [
+        "Je suis désolé que tu ne viennes pas hier."
+      ],
+      "drills": [
+        { "s": "Je regrette vraiment que ton frère ne vienne pas à notre dîner d'adieu samedi dernier." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去完成动作误用虚拟式现在时", "status": "unchecked" }
+      ],
+      "from": ["F-08", "F-11"]
+    },
+    {
+      "id": "sp-trig-subj-vs-ind-boundary",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-triggers",
+      "claim": "情感评价、怀疑可能、推测过去的 il se peut que 及让步/排除连词（bien que / quoique / sans que）遇已完成动作用虚拟式过去时；直陈触发器（肯定 être sûr que、规范 après que）表过去完成仍用复合过去时。",
+      "cue": "凡是触发虚拟式的结构，遇到已完成的动作就换虚拟式过去时",
+      "examples": [
+        "{k:Bien qu'}il {v:ait plu} toute la nuit, nous sommes sortis.",
+        "L'accord a été signé {k:sans que} le comité {v:ait vérifié} les clauses.",
+        "{k:Il se peut que} les voyageurs {v:aient manqué} leur correspondance hier.",
+        "Je suis sûr {k:que} mon frère {v:a} déjà {v:envoyé} le colis hier matin.",
+        "{k:Après que} les témoins {v:ont signé} le procès-verbal, la séance a été levée.",
+        "Je suis déçu {k:qu'}il {v:ait oublié} ce rendez-vous important."
+      ],
+      "drills": [
+        { "s": "Il est possible qu'elle ait oublié le rendez-vous." },
+        { "s": "Elle a peur que nous ayons manqué le dernier bus." },
+        { "s": "Je doute qu'il ait dit la vérité à la police." },
+        { "s": "L'accord a été signé sans que le service juridique ait vérifié les clauses." },
+        { "s": "Quoique le maire ait promis des travaux rapides au printemps dernier, la rue reste fermée." },
+        { "s": "Il est peu probable que le témoin a vu la plaque d'immatriculation dans le brouillard hier soir." },
+        { "s": "Le public est resté jusqu'au bout bien que la pièce ait duré plus de trois heures." },
+        { "s": "Même s'il a neigé toute la nuit, les trains circulent normalement." },
+        { "s": "Le fournisseur n'a pas respecté le délai." },
+        { "s": "Bien qu'elle soit partie tôt, elle a raté son train." },
+        { "s": "Je doute qu'ils aient compris la consigne." },
+        { "s": "Il est possible qu'elle ait oublié notre rendez-vous." },
+        { "s": "Il a oublié mon anniversaire. Ça me déçoit." },
+        { "s": "Il se peut que les voyageurs aient manqué leur correspondance à cause de la grève d'hier." },
+        { "s": "Je suis sûr que mon frère a déjà envoyé le colis hier matin." },
+        { "s": "Dans un examen écrit, après que les témoins ont signé le procès-verbal, la séance a été levée." },
+        { "s": "Il est possible que notre voisine ait oublié de fermer le portail ce matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式过去时的触发条件与直陈触发边界", "status": "unchecked" }
+      ],
+      "from": ["F-17", "F-18", "F-20", "F-21", "F-22", "F-24", "A-05"]
+    },
+    {
+      "id": "sp-trig-neg-opinion-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "sp-triggers",
+      "claim": "否定看法动词（ne pas penser / croire que）表怀疑或保留立场时推荐用虚拟式过去时，保留事实断言时直陈式复合过去时也可。",
+      "cue": "在表达怀疑或保留立场时推荐用虚拟式过去时",
+      "examples": [
+        "Je ne crois pas {k:qu'}ils {v:aient reçu} notre dernier courriel."
+      ],
+      "drills": [
+        { "s": "Je ne crois pas qu'ils aient reçu notre dernier courriel." },
+        { "s": "Je ne pense pas qu'il ait déjà fini son rapport." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定看法动词与虚拟式过去时", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-05"]
+    },
+    {
+      "id": "sp-trig-superlative-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "sp-triggers",
+      "claim": "最高级关系从句表主观评价后接已完成动作常用虚拟式过去时，读到能认（陈述客观事实时直陈式也可）。",
+      "cue": "最高级关系从句表主观评价后接已完成动作常用虚拟式过去时",
+      "examples": [
+        "À mon avis, c'est le plus beau spectacle {k:que} nous {v:ayons vu} cette saison."
+      ],
+      "drills": [
+        { "s": "À mon avis, c'est le plus beau spectacle que nous ayons vu cette saison." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "最高级关系从句与虚拟式过去时", "status": "unchecked" }
+      ],
+      "from": ["F-23"]
+    },
+    {
+      "id": "sp-spell-aie-person",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-aie-spelling",
+      "claim": "avoir 虚拟式单复数同音形式 aie（je）、aies（tu）、ait（il/elle/on）、aient（ils/elles）均读 [ɛ]，须按主语人称准确拼写。",
+      "cue": "拼写必须按主语人称严格区分",
+      "examples": [
+        "{k:Bien que} j'{v:aie suivi} toutes les étapes, le logiciel bloque.",
+        "Je doute {k:que} les voisins {v:aient entendu} la sonnette.",
+        "{k:Bien que} tu {v:aies préparé} tous les justificatifs, il manque une pièce.",
+        "Il est surprenant {k:qu'}elle {v:ait terminé} ce dossier si vite."
+      ],
+      "drills": [
+        { "s": "Mon collègue est surpris que j'aie trouvé l'origine de la panne hier soir." },
+        { "s": "Je suis content que tu aies pensé à fermer les volets avant l'orage de mardi dernier." },
+        { "s": "Il est impossible que le facteur ait déposé ce colis devant notre porte ce matin : nous étions là." },
+        { "s": "Je doute que les voisins aient entendu la sonnette pendant les travaux d'hier." },
+        { "s": "Je ne pense pas qu'elle aie compris l'enjeu de cette mesure." },
+        { "s": "C'est incroyable que tu aie réussi à obtenir des billets à la dernière minute." },
+        { "s": "Bien que les organisateurs ait prévu une salle de secours, personne n'a été prévenu à temps." },
+        { "s": "Ça l'étonne que j'ait refusé une offre aussi avantageuse." },
+        { "s": "Les enquêteurs doutent que les suspects aient agi seuls cette nuit-là." },
+        { "s": "Les chercheurs ont déjà publié leurs résultats." },
+        { "s": "Attends jusqu'à ce que j'aie fini mon café." },
+        { "s": "Bien que tu aies préparé tous les justificatifs hier, la mairie réclame une pièce supplémentaire." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle : La conjugaison pour tous", "topic": "avoir 虚拟式同音异形词尾辨析", "status": "unchecked" }
+      ],
+      "from": ["F-05", "A-06"]
+    },
+    {
+      "id": "sp-spell-vs-ind-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-aie-spelling",
+      "claim": "虚拟式从句中不能受听感干扰把助动词 j'aie / il ait 误写成直陈式 j'ai / il a。",
+      "cue": "口语听感把直陈式 a 和虚拟式 ait 混了",
+      "examples": [
+        "{k:Bien que} j'{v:aie suivi} toutes les étapes, le logiciel bloque.",
+        "Il est surprenant {k:qu'}elle {v:ait terminé} ce dossier si vite."
+      ],
+      "wrong": [
+        "Bien qu'il a beaucoup travaillé, il a échoué."
+      ],
+      "drills": [
+        { "s": "Bien que j'aie suivi toutes les étapes, l'application refuse toujours de s'ouvrir." },
+        { "s": "Il est étonnant que je n'aie obtenu aucune confirmation depuis deux semaines." },
+        { "s": "Même si j'ai relancé le service client trois fois, je n'ai eu aucune réponse." },
+        { "s": "Je ne pense pas qu'il ai reçu ma lettre." },
+        { "s": "Il est surprenant qu'elle a déjà terminé ce travail difficile." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Avoir au subjonctif", "topic": "j'aie / il ait 与 j'ai / il a 拼写辨析", "status": "unchecked" }
+      ],
+      "from": ["F-06", "A-06"]
+    },
+    {
+      "id": "sp-fut-before-deadline-vs-start",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-future-deadline",
+      "claim": "在 il faut que / avant que / jusqu'à ce que 后强调将来某截止节点前已完成用虚拟式过去时，区别于届时才开始的动作（虚拟式现在时）。",
+      "cue": "到将来某个截止时间之前必须已经完成",
+      "examples": [
+        "{k:Il faut que} tu {v:aies fini} ce dossier avant vendredi.",
+        "Ne publiez aucun communiqué {k:avant que} le conseil {v:ait validé} la version finale.",
+        "Demain à midi, {k:il faut que} l'équipe {v:ait installé} tout le matériel avant le concert.",
+        "À partir de lundi prochain, {k:il faut que} chaque membre {v:remplisse} ce registre."
+      ],
+      "drills": [
+        { "s": "On ne peut pas voter avant que le rapporteur ait présenté ses conclusions." },
+        { "s": "Je ne signerai pas le bail avant que le propriétaire ait réparé le chauffage." },
+        { "s": "Il faut que vous ayez terminé ce dossier avant vendredi." },
+        { "s": "Demain à midi, il faut que les techniciens aient déjà installé tout le matériel, car le concert commence à midi pile." },
+        { "s": "À partir de lundi prochain, il faut que chaque membre remplisse ce registre chaque matin." },
+        { "s": "Ne publiez aucun communiqué avant que le conseil ait validé la version finale." },
+        { "s": "Avant l'ouverture des portes à neuf heures, il faut que l'équipe ait terminé tous les préparatifs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式过去时表将来截止前完成", "status": "unchecked" }
+      ],
+      "from": ["F-13", "F-14", "F-15", "A-03"]
+    },
+    {
+      "id": "sp-fut-no-futur-anterieur",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "sp-future-deadline",
+      "claim": "在 il faut que / avant que / jusqu'à ce que 等虚拟式从句中，表达将来先完成不能用直陈式先将来时（aura + 分词）代替虚拟式过去时。",
+      "cue": "不能用直陈式先将来时",
+      "examples": [
+        "Nous attendrons {k:jusqu'à ce que} le technicien {v:ait réparé} la panne."
+      ],
+      "drills": [
+        { "s": "Nous attendrons jusqu'à ce que tu aies fini." },
+        { "s": "Nous resterons sur place jusqu'à ce que le jury ait proclamé tous les résultats." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "虚拟式从句禁用先将来时代替虚拟式过去时", "status": "unchecked" }
+      ],
+      "from": ["F-16", "A-04"]
+    },
+    {
+      "id": "sp-aux-etre-vs-transitive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-aux-switch",
+      "claim": "表位移或状态变化的不及物动词及所有代词式动词用 être 作助动词；双向动词 sortir / monter / descendre / rentrer / retourner / passer 带直接宾语时改用 avoir。",
+      "cue": "六个双向动词一旦带上直接宾语，就改用",
+      "examples": [
+        "Je doute {k:qu'}elle {v:ait descendu} les cartons toute seule.",
+        "Je suis surpris {k:qu'}elle {v:soit montée} au cinquième étage à pied.",
+        "Il est rare {k:que} ce visiteur {v:ait passé} moins de deux heures au musée."
+      ],
+      "drills": [
+        { "s": "Je doute qu'elle ait descendu les cartons à la cave toute seule." },
+        { "s": "Je suis surpris qu'elle soit montée au cinquième étage à pied malgré sa valise." },
+        { "s": "Je suis surpris qu'elle ait monté toutes ces caisses lourdes jusqu'au grenier toute seule." },
+        { "s": "Il est rare que ce visiteur ait passé moins de deux heures dans ce musée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "位移状态动词与双向及物动词的助动词分工", "status": "unchecked" }
+      ],
+      "from": ["F-25", "F-26", "F-27", "A-08"]
+    },
+    {
+      "id": "sp-aux-etre-errors",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-aux-switch",
+      "claim": "状态变化动词 naître 与代词式动词（如 se lever）在虚拟式过去时须用 être 作助动词，不能套用 avoir 写成 ait né 或 s'ait levée。",
+      "cue": "状态变化的不及物动词",
+      "examples": [
+        "{k:Bien que} cet écrivain {v:soit né} à Marseille, il a vécu à Lyon.",
+        "{k:Bien qu'}elle {c:se} {v:soit levée} avant six heures, elle a raté le train."
+      ],
+      "wrong": [
+        "Bien que cet écrivain ait né à Marseille, il a vécu à Lyon.",
+        "Je doute qu'elle s'ait levée avant six heures."
+      ],
+      "drills": [
+        { "s": "Bien que cet écrivain ait né à Marseille, il a passé presque toute sa vie à Lyon." },
+        { "s": "Je doute qu'elle s'ait levée avant six heures ce matin." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Auxiliaires avoir et être", "topic": "naître 与代词式动词禁用 avoir", "status": "unchecked" }
+      ],
+      "from": ["F-26", "F-28", "O-02"]
+    },
+    {
+      "id": "sp-order-neg-and-adv",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-neg-adv-pronoun",
+      "claim": "常规否定词（ne … pas / rien / jamais）与常用短副词（déjà / beaucoup）夹在虚拟式助动词与过去分词之间；personne、aucun 放在过去分词后，限制结构 ne … que 的 que 紧挨被限定成分。",
+      "cue": "夹在虚拟式助动词与过去分词之间",
+      "examples": [
+        "Ça m'étonne {k:qu'}elle n'{v:ait} {k:rien} {v:dit} pendant la séance.",
+        "La directrice regrette {k:que} nous n'{v:ayons} {k:pas} {v:pris} le temps de relire le contrat.",
+        "Je regrette {k:que} nous n'{v:ayons} {v:rencontré} {k:personne} dans les couloirs.",
+        "C'est dommage {k:qu'}il n'{v:ait} {v:répondu} {k:qu'}à deux questions sur cinq.",
+        "Il est surprenant {k:qu'}ils {v:aient} déjà {v:quitté} la salle avant la conclusion.",
+        "Il est étonnant {k:qu'}il n'{v:ait} {v:lu} {k:aucun} chapitre avant l'examen."
+      ],
+      "drills": [
+        { "s": "La directrice regrette que nous n'ayons pas pris le temps de relire le contrat avant de le signer la semaine dernière." },
+        { "s": "Bien qu'elle ait beaucoup travaillé, elle a raté son examen." },
+        { "s": "Ça m'étonne qu'elle n'ait rien dit." },
+        { "s": "Je regrette que nous n'ayons rencontré personne dans les couloirs ce matin." },
+        { "s": "Il est étonnant qu'il n'ait lu aucun chapitre de ce roman avant l'examen." },
+        { "s": "C'est dommage que cet étudiant n'ait répondu qu'à deux questions sur cinq lors de l'épreuve." },
+        { "s": "Il est surprenant qu'ils aient déjà quitté la salle avant la conclusion." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态中的否定词、限制 ne … que 与短副词位置", "status": "unchecked" }
+      ],
+      "from": ["F-29", "F-30", "F-31", "A-09", "A-10", "A-11"]
+    },
+    {
+      "id": "sp-order-object-pronouns",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-neg-adv-pronoun",
+      "claim": "所有宾语代词与自反代词整体排在虚拟式助动词之前（le lui aies、s'en soit），ne 位于代词之前。",
+      "cue": "所有宾语代词与自反代词整体排在虚拟式助动词之前",
+      "examples": [
+        "Je doute {k:que} tu {c:le lui} {v:aies} déjà {v:expliqué} avant la réunion."
+      ],
+      "drills": [
+        { "s": "Je doute que tu le lui aies déjà expliqué avant la réunion d'hier." },
+        { "s": "Je suis ravi qu'elle s'en soit souvenue malgré toutes ces années." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态中宾语代词位于助动词前", "status": "unchecked" }
+      ],
+      "from": ["F-32", "A-09"]
+    },
+    {
+      "id": "sp-agr-etre-vous-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-agreement",
+      "claim": "être 非代词式动词的过去分词与主语性数配合；尊称 vous 明确指代单人且性别可见时按单数配合，未指明人数与性别时四种形式均收。",
+      "cue": "过去分词须与阴性单数主语 elle 配合",
+      "examples": [
+        "C'est dommage {k:que} les candidates ne {v:soient} pas ven{a:ues}.",
+        "Madame Moreau, je suis ravi {k:que} vous {v:soyez} ven{a:ue} en personne."
+      ],
+      "wrong": [
+        "Je suis heureux qu'elle soit rentré à temps."
+      ],
+      "drills": [
+        { "s": "C'est dommage que les deux candidates ne soient pas venues à l'entretien." },
+        { "s": "Ses amis sont ravis que Sophie soit revenue vivre à Bordeaux le mois dernier." },
+        { "s": "Il est possible que mes cousines soient déjà parti pour l'aéroport." },
+        { "s": "Les invitées sont arrivées en avance." },
+        { "s": "Je suis content que vous soyez venus à la fête." },
+        { "s": "Madame Moreau, je suis ravi que vous soyez venue en personne à cette cérémonie." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Accord avec vous de politesse", "topic": "être 非代动词与尊称 vous 的配合", "status": "unchecked" }
+      ],
+      "from": ["F-33", "F-34", "A-15", "O-05"]
+    },
+    {
+      "id": "sp-agr-on-plural-pref",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "sp-agreement",
+      "claim": "代词 on 泛指时取阳性单数，明确代指 nous 或特定群体时推荐按所指配复数，日常用阳性单数也接受。",
+      "cue": "明确代指 nous / 特定群体",
+      "examples": [
+        "Mes chers amis, je suis heureux {k:qu'}on {v:soit} arriv{a:és} ensemble avant la pluie."
+      ],
+      "drills": [
+        { "s": "Mes chers amis, je suis heureux qu'on soit arrivés ensemble avant la pluie hier soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "on 代指特定群体时的过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-34", "A-16"]
+    },
+    {
+      "id": "sp-agr-avoir-cod",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-agreement",
+      "claim": "avoir 的过去分词在直接宾语位于动词之后或遇间接宾语时不配合；仅在遇到普通前置直接宾语（que / le / la / les）时与前置直宾配合。",
+      "cue": "仅在遇到普通前置直接宾语",
+      "examples": [
+        "Ces consignes, je doute {k:qu'}il {c:les} {v:ait} l{a:ues} attentivement.",
+        "Je doute {k:que} le comité {v:ait approuvé} toutes ces propositions hier soir."
+      ],
+      "drills": [
+        { "s": "Ces consignes sont pourtant claires ; je doute qu'il les ait lues attentivement." },
+        { "s": "C'est la meilleure décision que le conseil ait pris cette année." },
+        { "s": "Je doute que le comité ait approuvé toutes ces propositions hier soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir 前置与后置直接宾语的配合区分", "status": "unchecked" }
+      ],
+      "from": ["F-35", "F-36", "A-12"]
+    },
+    {
+      "id": "sp-agr-pron-cod-vs-coi",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-agreement-pronominal",
+      "claim": "代词式动词中，se 作直接宾语或固有代动词与主语配合；se 作间接宾语（se téléphoner / se parler）、动词后有直宾（se fouler la cheville）或 se rendre compte 均不配合。",
+      "cue": "或固有代词式动词",
+      "examples": [
+        "Je suis étonné {k:que} Nadia {c:se} {v:soit} inscrit{a:e} au marathon aussi tard.",
+        "Je suis surpris {k:que} les deux biches {c:se} {v:soient} enfu{a:ies} dès le premier bruit.",
+        "{k:Bien qu'}elles {c:se} {v:soient} {v:téléphoné}, le malentendu persiste.",
+        "Je regrette {k:que} Pauline {c:se} {v:soit} foulé la cheville pendant l'entraînement.",
+        "Je regrette {k:que} les participantes {c:se} {v:soient rendu} compte de l'erreur trop tard."
+      ],
+      "drills": [
+        { "s": "Je suis étonné que Nadia se soit inscrite au marathon aussi tard." },
+        { "s": "Bien qu'elles se soient téléphoné plusieurs fois, elles n'ont pas trouvé d'accord." },
+        { "s": "Je regrette que Pauline se soit foulé la cheville pendant l'entraînement." },
+        { "s": "Je suis surpris que les randonneuses se soient perdues dimanche dernier sur un sentier aussi bien balisé." },
+        { "s": "Je doute qu'elles se soient écrites des lettres pendant tout l'été." },
+        { "s": "Bien qu'elles se soient parlé longuement hier soir, le malentendu persiste." },
+        { "s": "Bien qu'elles se soient levé tôt, elles sont arrivées en retard." },
+        { "s": "Je regrette que les participantes se soient rendu compte de l'erreur trop tard." },
+        { "s": "Je suis surpris que les deux biches se soient enfuies dès le premier bruit." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Accord du participe passé des verbes pronominaux", "topic": "代词式动词 se = COD / COI / 固有代动词与 se rendre compte", "status": "unchecked" }
+      ],
+      "from": ["F-37", "F-38", "F-39", "F-40", "F-41", "A-14"]
+    },
+    {
+      "id": "sp-agr-pron-coi-fronted-cod",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "sp-agreement-pronominal",
+      "claim": "代词式动词中即使 se 是间接宾语，只要另一直宾前置到动词前（se les soient écrites），过去分词仍须与该前置直宾配合。",
+      "cue": "只要另一直宾前置到动词前",
+      "examples": [
+        "Voici les lettres : je doute {k:qu'}elles se {c:les} {v:soient} écrit{a:es} à la hâte."
+      ],
+      "drills": [
+        { "s": "Voici les lettres de l'été dernier : je doute qu'elles se les soient écrites à la hâte." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se 为间宾且另一直宾前置时的配合", "status": "unchecked" }
+      ],
+      "from": ["A-13"]
+    },
+    {
+      "id": "sp-agr-pron-sans-que-personne-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "sp-agreement-pronominal",
+      "claim": "固有代动词 s'apercevoir 配主语 personne 按阳性单数配合（soit aperçu），sans que personne ne 中的 ne 为书面可选赘词，读到能认。",
+      "cue": "按阳性单数配合，句中的 ne 为书面可选赘词，读到能认",
+      "examples": [
+        "Elle est partie {k:sans que} personne {k:ne} {c:s'en} {v:soit aperçu}."
+      ],
+      "drills": [
+        { "s": "Elle est partie sans que personne ne s'en soit aperçu." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'apercevoir de 与 personne 配合及可选赘词 ne", "status": "unchecked" }
+      ],
+      "from": ["F-40"]
+    },
+    {
+      "id": "sp-agr-exc-en-fait-invar",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "sp-agreement-exceptions",
+      "claim": "现代标准法语中前置代词 en 不引起 avoir 过去分词配合；使役结构 faire + 不定式中，即使有前置直宾，fait 也保持不变。",
+      "cue": "在现代标准法语中不引起 avoir 过去分词配合",
+      "examples": [
+        "Des erreurs pareilles, je doute {k:qu'}il {c:en} {v:ait commis} autant en un jour.",
+        "Ces portes anciennes, je regrette {k:qu'}il {c:les} {v:ait fait} repeindre sans accord."
+      ],
+      "drills": [
+        { "s": "Des erreurs pareilles, je doute qu'il en ait commis autant en une seule journée." },
+        { "s": "Ces portes anciennes, je regrette qu'il les ait faites repeindre sans l'accord de l'architecte." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Participe passé avec en et faire", "topic": "前置 en 与 fait + 不定式不配合", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "sp-agr-exc-en-source-cod-rec",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "sp-agreement-exceptions",
+      "claim": "当 en 仅表来源（de + 地点）而句中另有前置直接宾语（les）时，过去分词与该前置直宾配合，读到能认。",
+      "cue": "只表来源（de + 地点）而句中另有前置直宾",
+      "examples": [
+        "Ces photos de Lisbonne, je doute {k:qu'}elle {c:les en} {v:ait} rapport{a:ées} en un jour."
+      ],
+      "drills": [
+        { "s": "Ces belles photos de Lisbonne, je doute qu'elle les en ait rapportées en une seule journée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "en 作状语且另有前置直宾的配合", "status": "unchecked" }
+      ],
+      "from": ["A-17"]
+    },
+    {
+      "id": "sp-agr-exc-modal-elliptic-rec",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "sp-agreement-exceptions",
+      "claim": "情态动词 dû / pu / voulu 后省略不定式时，前置直宾属于被省略的不定式，情态分词保持不变，读到能认。",
+      "cue": "后省略不定式时，前置直宾属于被省略的不定式",
+      "examples": [
+        "C'est la seule réforme {k:qu'}il {v:ait} vraiment {v:pu} sans l'accord du conseil."
+      ],
+      "drills": [
+        { "s": "Il a accepté toutes les concessions possibles : c'est la seule réforme qu'il ait vraiment pu sans l'accord du conseil." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Participe passé de devoir, pouvoir, vouloir", "topic": "情态动词省略不定式时不配合", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-18"]
+    },
+    {
+      "id": "sp-agr-exc-laisse-inf-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "sp-agreement-exceptions",
+      "claim": "laissé + 不定式按 1990 年正字法可保持不变，传统按施事配合的写法同样接受，读到能认。",
+      "cue": "年正字法可保持不变",
+      "examples": [
+        "Ces étudiantes, je suis ravi {k:que} la directrice {c:les} {v:ait laissé} présenter leur projet."
+      ],
+      "drills": [
+        { "s": "Ces étudiantes méritantes, je suis ravi que la directrice les ait laissé présenter leur projet dès le matin." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Rectifications orthographiques de 1990 : laissé suivi d'un infinitif", "topic": "laissé + 不定式两种正字法", "status": "unchecked" }
+      ],
+      "from": ["F-42"]
+    },
+    {
+      "id": "sp-pass-form-and-active-contrast",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "sp-passive",
+      "claim": "虚拟式过去时被动为 ait été / aient été + 实义过去分词，été 保持不变，实义分词随主语性数配合，并与主动位移完成（soit partie）区分。",
+      "cue": "本身不变，实义过去分词随主语性数配合",
+      "examples": [
+        "Nous regrettons {k:que} la réunion {v:ait été} annul{a:ée} sans préavis.",
+        "{k:Bien que} ces propositions {v:aient été} adopt{a:ées}, le débat continue.",
+        "Je suis ravi {k:que} ma collègue {v:ait été} récompens{a:ée} par le jury hier soir.",
+        "Je regrette {k:qu'}elle {v:ait été} écart{a:ée} du projet et {k:qu'}elle {v:soit} part{a:ie} déçue."
+      ],
+      "drills": [
+        { "s": "Bien que cette réforme ait été très débattue au Parlement, elle vient d'être adoptée." },
+        { "s": "Nous regrettons que la réunion ait été annulée sans préavis." },
+        { "s": "Je doute que toutes les invitations aient été envoyées avant le pont de mai." },
+        { "s": "Je suis ravi que ma collègue ait été récompensée par le jury hier soir." },
+        { "s": "Le comité a reporté la séance d'hier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式过去时被动结构与配合", "status": "unchecked" }
+      ],
+      "from": ["F-43", "F-44", "F-45", "A-07"]
+    },
+    {
+      "id": "sp-pass-soit-ete-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-passive",
+      "claim": "被动虚拟式过去时中 être 自身以 avoir 作助动词（ait été / aient été），不能误写成 *soit été。",
+      "cue": "自身复合时态以 avoir 作助动词",
+      "examples": [
+        "Nous regrettons {k:que} la réunion {v:ait été} annul{a:ée} sans préavis."
+      ],
+      "wrong": ["soit été"],
+      "drills": [
+        { "s": "Il est regrettable que ces dossiers soient été égarés lors du déménagement." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 复合形式不用 *soit été", "status": "unchecked" }
+      ],
+      "from": ["F-43", "A-07"]
+    },
+    {
+      "id": "sp-inf-same-subj-error",
+      "kind": "error",
+      "strength": "must",
+      "rule": "sp-same-subject-inf",
+      "claim": "常规同主语且无对比强调时，情感动词与 avant que / sans que 后先完成的动作改用 de / sans / avant de + 不定式过去时，且过去分词配合规则不变（不说 *Je suis content que je sois venu）。",
+      "cue": "在常规同主语且无对比强调的语境中",
+      "examples": [
+        "Je suis content {p:d'}{v:être venu} te voir hier.",
+        "Elle regrette {p:d'}{v:avoir raté} le début du concert.",
+        "Elle a quitté le bureau {p:sans} {v:avoir prévenu} son responsable.",
+        "Nadia regrette {p:d'}{v:être} part{a:ie} si tôt sans saluer ses collègues."
+      ],
+      "wrong": ["Je suis content que je sois venu"],
+      "drills": [
+        { "s": "Je suis content d'être venu te voir hier soir malgré la pluie." },
+        { "s": "Nadia regrette d'être partie si tôt sans saluer ses collègues." },
+        { "s": "Elle a quitté le bureau sans avoir prévenu son responsable, ce qui a créé un malentendu." },
+        { "s": "Je suis content que je sois venu te féliciter hier." },
+        { "s": "Elle a oublié les clés chez elle. Elle le regrette." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "同主语先完成改用不定式过去时及配合", "status": "unchecked" }
+      ],
+      "from": ["F-46", "F-47", "F-48", "A-19"],
+      "cross": {
+        "topic": "same-subject-inf-passe",
+        "owner": { "point": "infinitif", "rule": "inf-passe" },
+        "peers": [{ "point": "subj-passe", "rule": "sp-same-subject-inf" }]
+      }
+    },
+    {
+      "id": "sp-inf-concession-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "sp-same-subject-inf",
+      "claim": "bien que / quoique 没有对应不定式，jusqu'à ce que 表时间终点亦保留从句，即使同主语仍须用虚拟式过去时从句。",
+      "cue": "没有对应不定式结构",
+      "examples": [
+        "{k:Bien qu'}il {v:ait} déjà {v:présenté} ses excuses, il reste très inquiet."
+      ],
+      "drills": [
+        { "s": "Bien qu'il avoir déjà présenté ses excuses, la tension reste vive." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Bien que", "topic": "bien que 同主语仍保留从句", "status": "unchecked" }
+      ],
+      "from": ["F-49", "A-19"]
+    },
+    {
+      "id": "sp-inf-negation-order-pref",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "sp-same-subject-inf",
+      "claim": "不定式过去时否定式日常推荐 ne pas 放助动词前（de ne pas avoir vérifié），正式书面语把 pas 置助动词后（de n'avoir pas vérifié）同样接受。",
+      "cue": "其否定式日常推荐把 ne pas 放一起",
+      "examples": [
+        "Elle regrette {p:de} {k:ne pas} {v:avoir vérifié} l'horaire du dernier train."
+      ],
+      "drills": [
+        { "s": "Elle regrette de ne pas avoir vérifié l'horaire du dernier train hier soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式过去时否定语序", "status": "unchecked" }
+      ],
+      "from": ["O-01"]
+    },
+    {
+      "id": "sp-lit-imp-subj-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "sp-literary-tenses",
+      "claim": "经典文学过去主句后常见虚拟式未完成过去时（fût / détruisît），当代只需读到能认。",
+      "cue": "经典文学里与过去时主句配合时",
+      "examples": [
+        "Elle craignait {k:que} la tempête ne {v:détruisît} les récoltes."
+      ],
+      "drills": [
+        { "s": "Dans un roman du XIXe siècle : « Elle craignait que la tempête ne détruisît les récoltes. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学虚拟式未完成过去时", "status": "unchecked" }
+      ],
+      "from": ["F-50"]
+    },
+    {
+      "id": "sp-lit-pqp-subj-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "sp-literary-tenses",
+      "claim": "经典文学表更早完成用虚拟式愈过去时（eût / fût + 过去分词，如 eût reçu / fussent partis），读到能认。",
+      "cue": "表更早完成还会用到虚拟式愈过去时",
+      "examples": [
+        "Il doutait {k:qu'}elle {v:eût reçu} sa lettre à temps.",
+        "{k:Bien qu'}ils {v:fussent partis} à l'aube, la nuit les surprit en chemin."
+      ],
+      "drills": [
+        { "s": "Dans un récit classique : « Il s'étonnait qu'elle fût partie avant le lever du jour. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "文学虚拟式愈过去时", "status": "unchecked" }
+      ],
+      "from": ["F-51"],
+      "cross": {
+        "topic": "literary-subjonctif",
+        "owner": { "point": "subj-indicatif", "rule": "mood-literary-imp-subj" },
+        "peers": [
+          { "point": "subjonctif", "rule": "subj-main-past" },
+          { "point": "subj-passe", "rule": "sp-literary-tenses" }
+        ]
+      }
+    },
+    {
+      "id": "sp-lit-pqp-replace-rec",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "sp-literary-tenses",
+      "claim": "文学虚拟式愈过去时（eût + 分词）在当代法语中直接由虚拟式过去时（ait + 分词）替代，读到能认。",
+      "cue": "当代写作直接用虚拟式现在时和虚拟式过去时代替",
+      "examples": [
+        "Il doutait {k:qu'}elle {v:eût reçu} sa lettre à temps."
+      ],
+      "drills": [
+        { "s": "Dans le roman « Il doutait qu'elle eût compris son message », la forme « eût compris » équivaut en français courant à « ait compris »." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "虚拟式愈过去时的当代替代", "status": "unchecked" }
+      ],
+      "from": ["F-51"]
+    },
+    {
+      "id": "sp-lit-cond-second-form-rec",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "sp-literary-tenses",
+      "claim": "在无 que 虚拟式触发器的假设主句中，eût + 过去分词与虚拟式愈过去时同形，实为条件式过去第二形式（= aurait + 分词），读到能认。",
+      "cue": "充当条件式过去第二形式",
+      "examples": [
+        "S'il l'{v:eût su} plus tôt, il {v:eût agi} autrement."
+      ],
+      "drills": [
+        { "s": "Dans la phrase littéraire « S'il l'eût su plus tôt, il eût agi autrement », la forme « il eût agi » dans la principale correspond au sens de « il aurait agi »." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式过去第二形式与虚拟式愈过去时同形辨析", "status": "unchecked" }
+      ],
+      "from": ["F-52", "A-20"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D9",
+      "topic": "礼貌单人 vous 与代指群体的 on 的过去分词配合口径",
+      "positions": {
+        "fable": "尊称 vous 明确指代单人且性别可见时按实际性别配单数（must）；题面看不出人数性别时多形式全收；on 指 nous 推荐复数（preferred），阳性单数也收。",
+        "astra": "支持与 accord-pp#pp-etre-passive-vous-singular 和 pp-etre-passive-on-plural 完全一致，强调 a[0] 放最自然形式。",
+        "opus": "建议补充 Madame Moreau 单人女性可见题，并把旧题 #71（vous soyez venus）迁入 sp-agreement 并在 h 标明人数性别未指明。"
+      },
+      "ruling": "单人性别可见的尊称 vous 定为 must（新增 Madame Moreau 键入题），未指明人数性别的旧题 #71 保留四种答案并移至 sp-agreement；on 指特定群体定为 preferred（a[0]=soit arrivés，同时接受 soit arrivé / soit arrivées）。",
+      "reason": "与已合并的 accord-pp 保持一致，避免在缺乏语境线索时把合法的单复数或性别形式判错。",
+      "items": ["sp-agr-etre-vous-error", "sp-agr-on-plural-pref"],
+      "candidates": ["F-34", "A-15", "A-16", "O-05"]
+    },
+    {
+      "id": "D10",
+      "topic": "subj-passe 配合与 après que 不改动既有跨点多端签名",
+      "positions": {
+        "fable": "subj-passe 的配合与 après que 不加入 accord-pp / passe-compose / pronominaux / apres-que-indicatif 既有多端 topic，避免修改他点既有签名及触发 unrelated point。",
+        "astra": "确认 passe-compose、pronominaux 的 related 不含 subj-passe，且 determiner 批覆盖测试锁定了 accord-pp 的 expectedCross，强行改动会违反硬约束。",
+        "opus": "赞同不改既有多端签名，在 PR 草稿「待补 cross」列出配合与 après que 待补项，仅接本批已满足条件的 subjonctif-present-vs-passe、literary-subjonctif 与 same-subject-inf-passe。"
+      },
+      "ruling": "subj-passe 不加入 accord-pp / passe-compose / pronominaux 既有多端 topic 及 apres-que-indicatif，也不改动 accord-pp.json；仅接 subjonctif-present-vs-passe、literary-subjonctif 及指向 infinitif#inf-passe 的 same-subject-inf-passe，其余列入 PR「待补 cross」。",
+      "reason": "严格遵守「不改他点既有字段与签名、不破坏既有 determiner 测试锁」的硬约束。",
+      "items": ["sp-ant-relative-order", "sp-trig-subj-vs-ind-boundary", "sp-agr-avoir-cod", "sp-agr-pron-cod-vs-coi", "sp-inf-same-subj-error", "sp-lit-pqp-subj-rec"],
+      "candidates": ["F-22", "F-35", "F-37", "F-46", "F-51", "A-12", "A-13"]
+    },
+    {
+      "id": "D11",
+      "topic": "提名修正：ne … que 定位与 en / fait / 情态动词 / laissé 强度拆分",
+      "positions": {
+        "fable": "按 accord-pp 口径拆分 F-42：前置 en 与 fait + 不定式不配合定 must，情态动词省略不定式与 laissé + 不定式定 recognize。",
+        "astra": "修正 F-30 中 ne … que 的位置表述，明确 que 紧挨被限定成分；补充 en 作来源且另有前置直宾（A-17）和情态省略边界（A-18）。",
+        "opus": "赞同把 sp-aux-switch 拆出 sp-neg-adv-pronoun，并将配合高阶例外拆入 sp-agreement-exceptions，保证每条例外既有独立例句又有独立练习。"
+      },
+      "ruling": "新建 sp-neg-adv-pronoun、sp-agreement-pronominal、sp-agreement-exceptions 三条 advanced 规则；ne … que 写明 que 紧挨被限定成分；en 与 fait + 不定式不配合定 must，en 来源 + 直宾、情态省略不定式与 laissé + 不定式定 recognize 并配原句正确改错题。",
+      "reason": "与 accord-pp 完全同口径，确保 laissé + 不定式双写法均不被判错，且每条规则例句数与考点映射清晰。",
+      "items": ["sp-order-neg-and-adv", "sp-agr-exc-en-fait-invar", "sp-agr-exc-en-source-cod-rec", "sp-agr-exc-modal-elliptic-rec", "sp-agr-exc-laisse-inf-rec"],
+      "candidates": ["F-30", "F-42", "A-11", "A-17", "A-18"]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { checkTyped } from "../../src/lib/grammar.ts";
+import { checkTyped, drillId } from "../../src/lib/grammar.ts";
+import { hasVisibleClue, keywords as clueKeywords } from "./distractors.ts";
 import { conjugate } from "../conjugation/engine.ts";
 import type { Tense } from "../conjugation/engine.ts";
 import {
@@ -49,6 +50,8 @@ const REQUIRED_ALL = [
   "cond-passe",
   "futur-anterieur",
   "anteriorite",
+  "subj-indicatif",
+  "subj-passe",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -2037,4 +2040,482 @@ test("3a coverage batch (cond-passe, futur-anterieur, anteriorite): contracts, p
     !seParlerDrill.o.some((opt) => /^s['’]|^se\s/iu.test(opt)),
     "R21: distractor after outside « se » must not repeat reflexive pronoun",
   );
+});
+
+test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new drills, and structural regressions", () => {
+  const batch = ["subj-indicatif", "subj-passe"] as const;
+  const pools: Record<(typeof batch)[number], [number, number, number]> = {
+    "subj-indicatif": [75, 20, 10],
+    "subj-passe": [52, 20, 5],
+  };
+  const itemFloors: Record<(typeof batch)[number], { total: number; preferred: number; recognize: number }> = {
+    "subj-indicatif": { total: 50, preferred: 5, recognize: 6 },
+    "subj-passe": { total: 34, preferred: 2, recognize: 4 },
+  };
+  const newDrillRanges: Record<(typeof batch)[number], [number, number]> = {
+    "subj-indicatif": [60, 85],
+    "subj-passe": [40, 65],
+  };
+  const origRules: Record<(typeof batch)[number], readonly string[]> = {
+    "subj-indicatif": [
+      "mood-ind-certain",
+      "mood-ind-conjs",
+      "mood-subj-triggers",
+      "mood-subj-conjs",
+      "mood-same-subject",
+      "mood-neg-inv-opinion",
+      "mood-esperer-souhaiter",
+      "mood-probable-possible",
+      "mood-apres-avant-que",
+      "mood-trouver-eval",
+      "mood-dual-meaning",
+      "mood-past-main",
+      "mood-relative-subj",
+      "mood-de-sorte-que",
+      "mood-literary-imp-subj",
+      "mood-ne-expletif",
+    ],
+    "subj-passe": [
+      "sp-formation",
+      "sp-anteriority",
+      "sp-triggers",
+      "sp-aie-spelling",
+      "sp-future-deadline",
+      "sp-aux-switch",
+      "sp-agreement",
+      "sp-passive",
+      "sp-same-subject-inf",
+      "sp-literary-tenses",
+    ],
+  };
+  const expectedAliases: Record<(typeof batch)[number], Record<string, string>> = {
+    "subj-indicatif": {
+      r0: "mood-ind-certain",
+      r1: "mood-subj-triggers",
+      r2: "mood-neg-inv-opinion",
+      r3: "mood-dual-meaning",
+      t0: "mood-esperer-souhaiter",
+      t1: "mood-apres-avant-que",
+      t2: "mood-probable-possible",
+      t3: "mood-same-subject",
+      t4: "mood-trouver-eval",
+      t5: "mood-past-main",
+    },
+    "subj-passe": {
+      r0: "sp-formation",
+      r1: "sp-triggers",
+      t0: "sp-anteriority",
+      t1: "sp-agreement",
+      t2: "sp-aie-spelling",
+    },
+  };
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-3b.json", "utf8"),
+  ) as {
+    drills: Record<
+      string,
+      {
+        k?: string;
+        s?: string;
+        q?: string;
+        x?: [string, string][];
+        e?: unknown;
+        r?: string[];
+        a?: string[];
+        h?: string;
+        g?: string;
+      }[]
+    >;
+  };
+  const enrichB2 = JSON.parse(readFileSync("data/grammar/enrich/b2.json", "utf8")) as {
+    points: Record<string, { drillPatches?: { match?: string; b?: [number, number]; drop?: true }[] }>;
+  };
+
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+  const MOOD_TENSE_LEAK = /虚拟式|直陈式|条件式|先将来时|简单将来时|将来时|复合过去时|未完成过去时|愈过去时|现在时|过去时/u;
+
+  let totalNewDrills = 0;
+  let totalChoice = 0;
+  let totalTyped = 0;
+  let totalFix = 0;
+  const seenDecisions = new Set<string>();
+
+  for (const id of batch) {
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; rule: string; strength: string; drills?: unknown[] }[];
+      decisions: { id: string }[];
+    };
+    const [f, a, o] = pools[id];
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      `${id}: locked candidate nomination pool`,
+    );
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    for (const dec of contract.decisions) seenDecisions.add(dec.id);
+
+    const floor = itemFloors[id];
+    assert.ok(contract.items.length >= floor.total, `${id}: expected >= ${floor.total} items, got ${contract.items.length}`);
+    const mustCnt = contract.items.filter((it) => it.strength === "must").length;
+    const prefCnt = contract.items.filter((it) => it.strength === "preferred").length;
+    const recCnt = contract.items.filter((it) => it.strength === "recognize").length;
+    const mustRatio = mustCnt / contract.items.length;
+    assert.ok(mustRatio >= 0.5 && mustRatio <= 0.65, `${id}: must ratio ${(mustRatio * 100).toFixed(1)}% not in 50–65%`);
+    assert.ok(prefCnt >= floor.preferred, `${id}: preferred count ${prefCnt} < ${floor.preferred}`);
+    assert.ok(recCnt >= floor.recognize, `${id}: recognize count ${recCnt} < ${floor.recognize}`);
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id}: missing drills`);
+    }
+
+    const point = data.points.find((p) => p.id === id)!;
+    assert.ok(point, id);
+    assert.deepEqual(point.tagAliases, expectedAliases[id], `${id}: tagAliases must remain unchanged`);
+    for (const origId of origRules[id]) {
+      assert.ok(point.rules.some((r) => r.id === origId), `${id}: missing preserved rule id ${origId}`);
+    }
+    const groups = point.rules
+      .map((r) => r.group)
+      .filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}: title length > 30 (${rule.h})`);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(rule.ex.length >= 2 && rule.ex.length <= 8, `${id}/${rule.id}: ex.length=${rule.ex.length}`);
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}|↔|[（）]/u, `${id}/${rule.id}: non-French in ex[0]: ${fr}`);
+      }
+      const ruleDrills = point.drills.filter((d) => d.g === rule.id);
+      assert.ok(ruleDrills.length >= 3, `${id}/${rule.id}: expected >= 3 drills, got ${ruleDrills.length}`);
+      const ruleItems = contract.items.filter((it) => it.rule === rule.id);
+      assert.ok(ruleItems.length >= 2, `${id}/${rule.id}: expected >= 2 items, got ${ruleItems.length}`);
+    }
+
+    // No duplicate drillIds across retained drills
+    const seenDrillIds = new Set<string>();
+    for (const d of point.drills) {
+      const did = drillId(id, d);
+      assert.ok(!seenDrillIds.has(did), `${id}: duplicate drillId ${did} (${d.s})`);
+      seenDrillIds.add(did);
+    }
+
+    // Every retained choice drill passes visible-clue check
+    for (const d of point.drills) {
+      if (d.k !== "c") continue;
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        const why = d.e?.[opt] ?? "";
+        assert.ok(why.trim().length > 0, `${id}: missing e[${opt}] in ${d.s}`);
+        assert.ok(hasVisibleClue(d, opt, why, clueKeywords), `${id}: missing visible clue for ${opt} in ${d.s} (why=${why})`);
+      }
+    }
+
+    const pointNewDrills = newDrillsFile.drills[id] ?? [];
+    const [minNew, maxNew] = newDrillRanges[id];
+    assert.ok(
+      pointNewDrills.length >= minNew && pointNewDrills.length <= maxNew,
+      `${id}: expected ${minNew}-${maxNew} new drills, got ${pointNewDrills.length}`,
+    );
+    totalNewDrills += pointNewDrills.length;
+
+    const patches = enrichB2.points[id]?.drillPatches ?? [];
+    const seenNewKeys = new Set<string>();
+    for (const drill of pointNewDrills) {
+      const kind = drill.k ?? "c";
+      if (kind === "c") totalChoice++;
+      if (kind === "t") totalTyped++;
+      if (kind === "f") totalFix++;
+      assert.doesNotMatch(drill.h ?? "", MOOD_TENSE_LEAK, `${id}: new drill h leaks mood/tense: ${drill.s ?? drill.q} (h=${drill.h})`);
+
+      let plainS = "";
+      let blank: [number, number] | undefined;
+      if (kind === "c" || kind === "t") {
+        const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(drill.s ?? "");
+        assert.ok(m, `${id}: bad bracketed s: ${drill.s}`);
+        plainS = m[1] + m[2] + m[3];
+        blank = [m[1].length, m[1].length + m[2].length];
+        if (kind === "c") {
+          assert.equal("e" in drill, false, `${id}: new choice drill must not have top-level e: ${plainS}`);
+          assert.ok(
+            Array.isArray(drill.x) && drill.x.length >= 2 && drill.x.length <= 3,
+            `${id}: expected 2-3 distractors in x: ${plainS}`,
+          );
+          for (const tuple of drill.x) {
+            assert.ok(
+              Array.isArray(tuple) &&
+                tuple.length === 2 &&
+                typeof tuple[0] === "string" &&
+                tuple[0].trim().length > 0 &&
+                typeof tuple[1] === "string" &&
+                tuple[1].trim().length > 0,
+              `${id}: bad distractor tuple in ${plainS}`,
+            );
+            assert.equal(personLeak(m[2], tuple[0]), null, `${id}: person leak in ${plainS}: ${tuple[0]}`);
+          }
+          const built = point.drills.find(
+            (d) =>
+              d.k === "c" &&
+              d.s === plainS &&
+              d.b[0] === blank![0] &&
+              d.b[1] === blank![1] &&
+              (!drill.g || d.g === drill.g),
+          );
+          assert.ok(built && built.k === "c", `${id}: missing built choice drill: ${plainS}`);
+          for (const opt of built.o.slice(1)) {
+            assert.ok(
+              typeof built.e?.[opt] === "string" && built.e[opt].trim().length > 0,
+              `${id}: missing built e[${opt}] for ${plainS}`,
+            );
+          }
+        }
+      } else if (kind === "f") {
+        const m = /^([^{}]*)\{([^{}]+)\}([^{}]*)$/.exec(drill.s ?? "");
+        assert.ok(m, `${id}: bad braced s: ${drill.s}`);
+        plainS = m[1] + m[2] + m[3];
+        blank = [m[1].length, m[1].length + m[2].length];
+      } else if (kind === "x") {
+        plainS = drill.q ?? "";
+        assert.ok(plainS.length > 0, `${id}: empty q on transform drill`);
+      }
+
+      const dedupKey = `${kind}\0${plainS}`;
+      assert.ok(!seenNewKeys.has(dedupKey), `${id}: duplicate new drill (kind+surface): ${dedupKey}`);
+      seenNewKeys.add(dedupKey);
+
+      const matchedPatches = patches.filter(
+        (p) =>
+          p.match === plainS &&
+          !p.drop &&
+          (!p.b || (blank && p.b[0] === blank[0] && p.b[1] === blank[1])),
+      );
+      assert.equal(
+        matchedPatches.length,
+        1,
+        `${id}: new drill must hit exactly 1 non-drop drillPatch, got ${matchedPatches.length}: ${plainS}`,
+      );
+    }
+
+    const fixDrills = pointNewDrills.filter((d) => d.k === "f");
+    const okFix = fixDrills.filter((d) => Array.isArray(d.r) && d.r.length === 0).length;
+    assert.ok(okFix >= 2, `${id}: expected >= 2 right-sentence fix drills, got ${okFix}`);
+  }
+
+  for (let i = 1; i <= 12; i++) {
+    assert.ok(seenDecisions.has(`D${i}`), `3b decisions must cover D${i}`);
+  }
+  assert.ok(totalNewDrills >= 100 && totalNewDrills <= 150, `3b total new drills=${totalNewDrills} not in 100..150`);
+  assert.ok(totalChoice / totalNewDrills >= 0.4, `3b choice ratio ${(totalChoice / totalNewDrills).toFixed(3)} < 0.4`);
+  assert.ok(totalTyped / totalNewDrills >= 0.15, `3b typed ratio ${(totalTyped / totalNewDrills).toFixed(3)} < 0.15`);
+  assert.ok(totalFix / totalNewDrills >= 0.15, `3b fix ratio ${(totalFix / totalNewDrills).toFixed(3)} < 0.15`);
+
+  // ---- Structural regressions ----
+  const pointOf = (id: string) => data.points.find((p) => p.id === id)!;
+  const si = pointOf("subj-indicatif");
+  const sp = pointOf("subj-passe");
+
+  // 1. Promoted rules must not live in detail
+  for (const [pt, rid] of [
+    [si, "mood-relative-subj"],
+    [si, "mood-de-sorte-que"],
+    [sp, "sp-same-subject-inf"],
+  ] as const) {
+    const r = pt.rules.find((x) => x.id === rid);
+    assert.ok(r && r.tier !== "detail", `${pt.id}#${rid} must not be in detail tier`);
+  }
+
+  // 2. src-referenced tags keep their key structural words in rule.text
+  for (const [pt, rid, pattern] of [
+    [si, "mood-probable-possible", /il semble[\s\S]*il me semble|il me semble[\s\S]*il semble/i],
+    [si, "mood-probable-possible", /il est probable/i],
+    [si, "mood-relative-subj", /le seul/i],
+    [si, "mood-neg-inv-opinion", /ne pas douter que/i],
+    [si, "mood-esperer-souhaiter", /espérer/i],
+    [si, "mood-apres-avant-que", /après que/i],
+  ] as const) {
+    const r = pt.rules.find((x) => x.id === rid);
+    assert.ok(r && pattern.test(r.text), `${pt.id}#${rid} text must retain key structural wording (${pattern})`);
+  }
+
+  // Build verb mood classifier (same approach as syntax-2)
+  const INDICATIVE_TENSES: Tense[] = ["pres", "imp", "fut"];
+  const PERSONS = [0, 1, 2, 3, 4, 5];
+  const taught = Object.values(
+    (JSON.parse(readFileSync("data/conjugations.json", "utf8")) as { entries: Record<string, { inf: string }> }).entries,
+  ).flatMap((entry) => {
+    const c = conjugate(entry.inf);
+    if (!c) return [];
+    const at = (t: Tense, p: number) => [c.forms[t][p], ...(c.alt?.[`${t}:${p}`] ?? [])].filter(Boolean);
+    return [{ inf: c.inf, pp: new Set(["", "e", "s", "es"].map((end) => c.pp + end)), at }];
+  });
+  const auxiliaries = taught.filter((v) => v.inf === "avoir" || v.inf === "être");
+  const auxiliaryForms = new Set(auxiliaries.flatMap((v) => [
+    v.inf,
+    ...PERSONS.flatMap((p) => [...v.at("subj", p), ...INDICATIVE_TENSES.flatMap((t) => v.at(t, p))]),
+  ]));
+  const splitWords = (form: string) => form.toLowerCase().split(/[\s'’-]+/u).filter(Boolean);
+  const sameVerbIndicative = (subjForm: string, candForm: string): boolean => {
+    const answer = splitWords(subjForm);
+    const persons = PERSONS.filter((p) => taught.some((v) => answer.some((w) => v.at("subj", p).includes(w))));
+    const verbs = taught.filter(
+      (v) => persons.length > 0 && answer.some((w) => v.pp.has(w) || persons.some((p) => v.at("subj", p).includes(w))),
+    );
+    const isIndicative = (v: (typeof taught)[number], w: string) =>
+      persons.some((p) => !v.at("subj", p).includes(w) && INDICATIVE_TENSES.some((t) => v.at(t, p).includes(w)));
+    const tokens = splitWords(candForm);
+    const aux = tokens.find((w, i) => auxiliaryForms.has(w) && verbs.some((v) => v.pp.has(tokens[i + 1])));
+    if (aux) return auxiliaries.some((v) => isIndicative(v, aux));
+    return tokens.some((w) => verbs.some((v) => isIndicative(v, w)));
+  };
+  const isPureSubjunctive = (form: string): boolean => {
+    const tokens = splitWords(form);
+    return tokens.some((w) =>
+      taught.some((v) =>
+        PERSONS.some((p) => v.at("subj", p).includes(w) && !INDICATIVE_TENSES.some((t) => v.at(t, p).includes(w))),
+      ),
+    );
+  };
+
+  // 3. Negative/inverted opinion verbs & bare il semble que: never use same-verb indicative as distractor or penalize it in fix
+  const NEG_INV_OPINION_RE =
+    /\b(?:ne\s+(?:pense|pensons|pensez|pensent|crois|croyons|croyez|croient|trouve|trouvons|trouvez|trouvent|doute|doutons|doutez|doutent|suis|es|est|sommes|êtes|sont)\s+pas(?:\s+(?:sûr|sûre|sûrs|sûres|certain|certaine|certains|certaines|convaincu|convaincue))?|penses-tu|pensez-vous|crois-tu|croyez-vous|trouvez-vous|trouves-tu|es-tu\s+sûr|êtes-vous\s+sûr|il\s+n'est\s+pas\s+(?:certain|sûr))\s+qu(?:e\b|')/iu;
+  const BARE_IL_SEMBLE_RE = /\bil\s+semble(?:\s+bien)?\s+qu(?:e\b|')/iu;
+  for (const pt of [si, sp]) {
+    for (const d of pt.drills) {
+      if (d.k !== "c" && d.k !== "f") continue;
+      const head = NEG_INV_OPINION_RE.exec(d.s) ?? BARE_IL_SEMBLE_RE.exec(d.s);
+      if (!head || d.b[0] < head.index + head[0].length) continue;
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        if (isPureSubjunctive(ans)) {
+          for (const opt of d.o) {
+            if (opt === ans) continue;
+            assert.equal(
+              sameVerbIndicative(ans, opt),
+              false,
+              `${pt.id}: legal indicative distractor « ${opt} » under negative/inverted opinion or bare il semble que: ${d.s}`,
+            );
+          }
+        }
+      } else if (d.k === "f" && d.r.length > 0) {
+        const seg = d.s.slice(d.b[0], d.b[1]);
+        const target = d.r[0];
+        if (isPureSubjunctive(target)) {
+          assert.equal(
+            sameVerbIndicative(target, seg),
+            false,
+            `${pt.id}: fix drill must not penalize legal indicative « ${seg} » under negative/inverted opinion or bare il semble que: ${d.s}`,
+          );
+        }
+      }
+    }
+  }
+
+  // 4. après que penalizing subjunctive must have visible normative clue in stem or h
+  const APRES_QUE_RE = /\baprès\s+qu(?:e\b|')/iu;
+  const NORMATIVE_CLUE_RE = /规范|书面|考试/u;
+  for (const pt of [si, sp]) {
+    for (const d of pt.drills) {
+      if ((d.k !== "c" && d.k !== "f") || !APRES_QUE_RE.test(d.s)) continue;
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        const hasSubjDistractor = d.o.some((opt) => opt !== ans && isPureSubjunctive(opt));
+        if (hasSubjDistractor) {
+          assert.match(
+            `${d.s} ${d.h ?? ""}`,
+            NORMATIVE_CLUE_RE,
+            `${pt.id}: après que choice drill rejecting subjunctive lacks visible normative clue: ${d.s} (h=${d.h})`,
+          );
+        }
+      } else if (d.k === "f" && d.r.length > 0) {
+        const seg = d.s.slice(d.b[0], d.b[1]);
+        if (isPureSubjunctive(seg)) {
+          assert.match(
+            `${d.s} ${d.h ?? ""}`,
+            NORMATIVE_CLUE_RE,
+            `${pt.id}: après que fix drill rejecting subjunctive lacks visible normative clue: ${d.s} (h=${d.h})`,
+          );
+        }
+      }
+    }
+  }
+
+  // 5. sans que ... ne: fix drills have r=[], choice drills do not treat expletive-ne form as wrong
+  const SANS_QUE_NE_RE = /\bsans\s+qu(?:e\b|')[^.,;:!?]*(?:\bne\b|\bn')/iu;
+  for (const pt of [si, sp]) {
+    for (const d of pt.drills) {
+      if (d.k === "f" && SANS_QUE_NE_RE.test(d.s)) {
+        assert.deepEqual(d.r, [], `${pt.id}: sans que ... ne fix drill must have r=[]: ${d.s}`);
+      }
+      if (d.k === "c" && /\bsans\s+qu(?:e\b|')/iu.test(d.s)) {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        for (const opt of d.o) {
+          if (opt === ans) continue;
+          if (/^(?:ne\s+|n')/i.test(opt) && !/\b(?:pas|plus|jamais|rien|personne|aucun)\b/i.test(opt)) {
+            assert.fail(`${pt.id}: sans que choice drill must not treat expletive-ne form « ${opt} » as distractor: ${d.s}`);
+          }
+        }
+      }
+    }
+  }
+
+  // 6. Literary & expletive-ne rules only have choice or right-sentence fix drills
+  for (const [pt, rid] of [
+    [si, "mood-literary-imp-subj"],
+    [si, "mood-ne-expletif"],
+    [sp, "sp-literary-tenses"],
+  ] as const) {
+    const rDrills = pt.drills.filter((d) => d.g === rid);
+    assert.ok(rDrills.length >= 3, `${pt.id}#${rid}: expected >= 3 drills`);
+    for (const d of rDrills) {
+      assert.ok(
+        d.k === "c" || (d.k === "f" && d.r.length === 0),
+        `${pt.id}#${rid}: literary/expletive-ne rule must only use choice or right-sentence fix drills: ${d.s}`,
+      );
+    }
+  }
+
+  // 7. Legal-variant typed/fix drills accept every listed legal variant via checkTyped
+  for (const pt of [si, sp]) {
+    for (const d of pt.drills) {
+      if (d.k === "t" && d.a.length > 1) {
+        const ctx = { before: d.s.slice(0, d.b[0]), after: d.s.slice(d.b[1]) };
+        for (const ans of d.a) {
+          assert.equal(checkTyped(ans, d.a, ctx), "right", `${pt.id}: typed variant « ${ans} » rejected in ${d.s}`);
+        }
+      }
+      if (d.k === "f" && d.r.length > 1) {
+        const ctx = { before: d.s.slice(0, d.b[0]), after: d.s.slice(d.b[1]) };
+        for (const ans of d.r) {
+          assert.equal(checkTyped(ans, d.r, ctx), "right", `${pt.id}: fix variant « ${ans} » rejected in ${d.s}`);
+        }
+      }
+    }
+  }
+  const preservedMultiVariant: [GrammarPoint, string, string[]][] = [
+    [si, "Rentre avant qu'il fasse nuit.", ["fasse", "ne fasse"]],
+    [si, "Il fallait que nous partions avant l'aube.", ["partions", "partissions", "soyons partis"]],
+    [si, "Ses parents avaient peur qu'elle rentrait seule la nuit.", ["rentre", "ne rentre", "rentrât"]],
+    [si, "Elle regrettait que son fils ne lui écrive jamais.", ["écrive", "écrivît"]],
+    [si, "Après que les invités soient partis, nous avons fait la vaisselle.", ["sont", "étaient"]],
+    [sp, "Je suis content que vous soyez venus à la fête.", ["soyez venus", "soyez venues", "soyez venu", "soyez venue"]],
+  ];
+  for (const [pt, sentence, expectedAnswers] of preservedMultiVariant) {
+    const d = pt.drills.find((x) => (x.k === "t" || x.k === "f") && x.s === sentence);
+    assert.ok(d && (d.k === "t" || d.k === "f"), `${pt.id}: missing preserved multi-variant drill ${sentence}`);
+    const acc = d.k === "t" ? d.a : d.r;
+    const ctx = { before: d.s.slice(0, d.b[0]), after: d.s.slice(d.b[1]) };
+    for (const ans of expectedAnswers) {
+      assert.equal(checkTyped(ans, acc, ctx), "right", `${pt.id}: ${sentence} must accept « ${ans} »`);
+    }
+  }
 });

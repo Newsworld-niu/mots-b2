@@ -211,36 +211,6 @@
       "match": "Quoique"
     },
     {
-      "point": "subj-indicatif",
-      "text": "Il est probable qu'elle a déjà reçu ma lettre.",
-      "rule": "IL_EST_IMPORTANT_QUE_SUBJ",
-      "match": "a"
-    },
-    {
-      "point": "subj-indicatif",
-      "text": "Il est probable que le train va avoir du retard ce soir.",
-      "rule": "IL_EST_IMPORTANT_QUE_SUBJ",
-      "match": "va"
-    },
-    {
-      "point": "subj-indicatif",
-      "text": "Il est probable que le train a du retard ce soir.",
-      "rule": "IL_EST_IMPORTANT_QUE_SUBJ",
-      "match": "a"
-    },
-    {
-      "point": "subj-passe",
-      "text": "Bien qu'elles se soient téléphoné, le malentendu persiste.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "téléphoné"
-    },
-    {
-      "point": "subj-passe",
-      "text": "Bien qu'elles se soient parlé longuement hier soir, le malentendu persiste.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "parlé"
-    },
-    {
       "point": "connecteurs",
       "text": "Quoiqu'il pleuve, nous sortirons.",
       "rule": "QUOIQUE_QUOI_QUE",
