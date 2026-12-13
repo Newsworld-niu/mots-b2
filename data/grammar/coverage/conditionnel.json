@@ -800,7 +800,15 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无连词假设表达", "status": "unchecked" }
       ],
-      "from": ["F-34"]
+      "from": ["F-34"],
+      "cross": {
+        "topic": "condition-without-si",
+        "owner": { "point": "hypothese-systeme", "rule": "hyp-no-clause-prep" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-without-si" },
+          { "point": "cond-passe", "rule": "cp-without-clause" }
+        ]
+      }
     },
     {
       "id": "cond-without-si-sans-avec",
@@ -820,7 +828,15 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "介词短语表达假设条件", "status": "unchecked" }
       ],
-      "from": ["F-35"]
+      "from": ["F-35"],
+      "cross": {
+        "topic": "condition-without-si",
+        "owner": { "point": "hypothese-systeme", "rule": "hyp-no-clause-prep" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-without-si" },
+          { "point": "cond-passe", "rule": "cp-without-clause" }
+        ]
+      }
     },
     {
       "id": "cond-without-si-gerondif",

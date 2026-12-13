@@ -107,5 +107,16 @@
   {"text":"Cette nouvelle, nous la leur avons annoncée dès lundi.","rule":"SUJET_AUXILIAIRE","match":"la","offset":21,"why":"nous la leur avons annoncée 为标准双宾语代词复合过去时语序，la 紧接主语 nous 置于助动词前。"},
   {"text":"Cette règle était obscure : Claire se l'est fait expliquer par sa professeure.","rule":"ETRE_VPPA_OU_ADJ","match":"fait","offset":44,"why":"使役结构 se faire 后紧接不定式 expliquer 时，过去分词 fait 保持不变。"},
   {"text":"Nos partenaires découvriront ces documents demain : ne les leur montre pas avant la signature.","rule":"ACCORD_PRONOM_POSSESSIF_LEUR","match":"les leur","offset":55,"why":"les leur 为动词前的双宾语代词（直宾 les + 间宾 leur），不是主有代词 les leurs，leur 不加 s。"},
-  {"text":"Elle se les est brossées avant de sortir.","rule":"ETRE_VPPA_OU_ADJ","match":"brossées","offset":16,"why":"se 为间接宾语，les 回指阴性复数身体部位（如 les dents）作前置直接宾语，brossées 与 les 配合。"}
+  {"text":"Elle se les est brossées avant de sortir.","rule":"ETRE_VPPA_OU_ADJ","match":"brossées","offset":16,"why":"se 为间接宾语，les 回指阴性复数身体部位（如 les dents）作前置直接宾语，brossées 与 les 配合。"},
+  {"text":"Je te prête ma voiture à condition que tu me la rendes avant dimanche soir.","rule":"PRONSUJ_NONVERBE","match":"rendes","offset":48,"why":"à condition que 后接虚拟式，tu me la rendes 中 rendes 为 rendre 的第二人称单数虚拟式变位。"},
+  {"text":"Si tout s'était bien passé, j'aurais terminé avant midi.","rule":"CONFUSION_FUTUR_CON","match":"aurais","offset":30,"why":"si + 愈过去时引导过去反事实假设，主句 j'aurais terminé 为条件式过去时，非先将来时。"},
+  {"text":"D'habitude, quand elle a fini ses cours, elle reste travailler à la bibliothèque.","rule":"CONFUSION_IMPA_PSIM","match":"a fini","offset":23,"why":"d'habitude 配主句现在时 reste 表示日常习惯，quand 从句用复合过去时 a fini 表每次先完成。"},
+  {"text":"Ne t'en fais pas : avant la tombée de la nuit, je serai rentré au refuge.","rule":"COND_VS_FUTUR","match":"serai","offset":50,"why":"前文 Ne t'en fais pas 与将来节点 avant la tombée de la nuit 表确定将来承诺，须用先将来时 serai rentré。"},
+  {"text":"À l'oral : « On est rentrés après qu'il soit parti. »","rule":"SUBJ_LOCU","match":"soit","offset":40,"why":"该例句特意标明 À l'oral 展示当代口语中 après que 后接虚拟式的识读变体。"},
+  {"text":"À l'oral, on entend parfois : « On est sortis après que la pluie ait cessé. »","rule":"SUBJ_LOCU","match":"ait","offset":65,"why":"该原句正确识读题以 À l'oral 标明口语语境，专门辨认口语中 après que 接虚拟式的变体。"},
+  {"text":"Elles ne se seraient pas parlé, mais les lettres qu'elles se seraient écrites auraient tout éclairci.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":25,"why":"se parler 中自反代词 se 作间接宾语，无前置直接宾语时过去分词 parlé 保持不变。"},
+  {"text":"D'habitude, quand elle a fini ses cours, elle reste à la bibliothèque.","rule":"CONFUSION_IMPA_PSIM","match":"a fini","offset":23,"why":"D'habitude 配主句现在时 reste 表日常习惯，quand 从句用复合过去时 a fini 表每次先完成。"},
+  {"text":"D'ici demain soir, elles se seront parlé, mais les lettres qu'elles se seront écrites resteront privées.","rule":"ETRE_VPPA_OU_ADJ","match":"parlé","offset":35,"why":"se parler 中自反代词 se 作间接宾语，无前置直接宾语时过去分词 parlé 保持不变。"},
+  {"text":"À l'oral : « On mangera après qu'il soit rentré. »","rule":"SUBJ_LOCU","match":"soit","offset":36,"why":"该例句特意标明 À l'oral 展示当代口语中 après que 后接虚拟式的识读变体。"},
+  {"text":"À l'oral, on entend parfois : « On mangera ensemble après qu'il soit rentré. »","rule":"SUBJ_LOCU","match":"soit","offset":64,"why":"该原句正确识读题以 À l'oral 标明口语语境，专门辨认口语中 après que 接虚拟式的变体。"}
 ]

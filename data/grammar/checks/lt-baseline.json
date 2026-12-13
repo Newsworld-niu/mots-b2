@@ -193,30 +193,6 @@
       "match": "Quoique"
     },
     {
-      "point": "cond-passe",
-      "text": "Je te prête ma voiture à condition que tu me la rendes avant dimanche soir.",
-      "rule": "PRONSUJ_NONVERBE",
-      "match": "rendes"
-    },
-    {
-      "point": "futur-anterieur",
-      "text": "Si tout s'était bien passé, j'aurais terminé avant midi.",
-      "rule": "CONFUSION_FUTUR_CON",
-      "match": "aurais"
-    },
-    {
-      "point": "futur-anterieur",
-      "text": "D'habitude, quand elle a fini ses cours, elle reste travailler à la bibliothèque.",
-      "rule": "CONFUSION_IMPA_PSIM",
-      "match": "a fini"
-    },
-    {
-      "point": "futur-anterieur",
-      "text": "Ne t'en fais pas : avant la tombée de la nuit, je serai rentré au refuge.",
-      "rule": "COND_VS_FUTUR",
-      "match": "serai"
-    },
-    {
       "point": "subj-indicatif",
       "text": "Il est probable qu'elle a déjà reçu ma lettre.",
       "rule": "IL_EST_IMPORTANT_QUE_SUBJ",

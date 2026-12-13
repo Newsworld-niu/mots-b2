@@ -181,9 +181,8 @@ const LOCKED_WRONG = [
   "temps-expr r9 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
   "temps-expr pf4 *depuis maintenant",
-  // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis, r10 ant-passe-anterieur-idioms
+  // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis (r10 *après finir removed when ant-passe-anterieur-idioms was split in 3a)
   "anteriorite r3 *jusqu'à que",
-  "anteriorite r10 *après finir",
   // syntax-1 batch (tiered points): interrogation & restriction
   "interrogation r3 *Qui viennent ce soir ?",
   "interrogation r3 *Qu'est-ce que se passe ?",
@@ -380,7 +379,9 @@ const LOCKED_IPA = [
   "indefinis decide4 [tus]",
   // preposition batch (tiered point): adverbes r1 adv-ant-ent
   "adverbes r1 [amɑ̃]",
-  // tense-b2 batch (tiered points, rules by id): futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
+  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation; futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
+  "cond-passe r0 [ɛ]",
+  "cond-passe r0 [e]",
   "futur-anterieur r5 [e]",
   "futur-anterieur r5 [ɛ]",
   "subj-passe r3 [ɛ]",

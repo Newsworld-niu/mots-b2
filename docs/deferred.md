@@ -31,3 +31,16 @@
 | run_dc406c-R9 | open | quick | futur 旧题干扰项 revenait | 转述语境下可能合法（既有内容）。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R10 | open | quick | coverage-tense-a.json:3488 cueillirez 错因 | 前半句「vous 要配 -ez」多余，排除点是将来词干 cueiller-。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R11 | open | quick | .github/workflows/deploy.yml | CI 尚未接入 npm run gate:review，需令牌 workflow 权限后推送 ci/review-gate-step（本地分支，基于 f6f9c1c8，+2 行）。 | run_dc406c、PR #55 | 2026-12-13 | — |
+| run_3e3b25-R10 | open | quick | ant[11,31,50,72]、fa[65] 键入/转换题 | 接受不符合题面指令的答案（偏宽，只多收不误判）。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R11 | open | quick | anteriorite#ant-jusqua-depuis ex[6] | depuis la maison 是空间义，不示范时间 depuis + 名词。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R12 | open | quick | cond-passe 文学第二形式例句与新题 | Eût-il su… 的 y 写「相当于 S'il avait su」，中文却译作让步义，口径待统一。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R13 | open | quick | anteriorite#ant-tense-pairing 例句 | 「Quand il avait enfin retrouvé ses clés…」quand 从句也用愈过去时，读起来像背景叙事。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R14 | open | quick | anteriorite 新题（Dès qu'il a eu terminé…、Dès que la directrice a validé…） | h 写出目标时态名，题目退化为变位题。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R15 | open | quick | 三份清单；cond-passe#cp-cond-subj-same-subj | must 占比 75%，高于定稿目标约 60%，PR 未说明理由；cp-cond-subj-same-subj 的强度与正文措辞不一致。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R16 | open | quick | anteriorite / cond-passe 若干例句 | 「Dès son arrivée et lors de la réunion…」「Après n'avoir pas relu sa note…」「…pris la décision vite」语法正确但语义别扭。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R17 | open | quick | e2e:gates Suite A grammar-meta / Suite F4 selectMs | 高负载下计时类用例偶发失败（第 3 次分诊时首跑 87/88，复跑 88/88），与 run_dc406c-R3 同类。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R18 | open | t123 | scripts/grammar/coverage.test.ts:1915–1967 | 3a 回归测试只查关键词，抓不到换了措辞的合法干扰项，也抓不到只收一种形式的键入题。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R19 | open | quick | data/grammar/enrich/b2.json:1801、:1457 | 题面缺未来方向或「未通知」的语境。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R25 | open | quick | data/grammar/new-drills/coverage-3a.json:280–288（D'après des informations non confirmées, la façade du théâtre [aurait été endommagée]…） | 键入题只收条件式过去时，中性转述 a été endommagée 会被判错；建议按 R20 口径在 h 写明须用动词形式本身表明保留态度。 | run_3e3b25、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R26 | open | quick | src/pages/Essay.tsx:987；src/lib/essay-schema.ts:375；src/store/essays.ts:67,83 | grammar.json 未载入时交稿，批改传入的语法点列表为空，correction 的 point 被清空，再被 harvestNonGrammarNotes 误收进错句本；高负载下 scripts/e2e.mjs:423「存进错句本」按钮因此被禁用而稳定超时（origin/main 306760b0 同样复现）。建议 quick 根治，拿不准时走 t123。 | run_3e3b25 收尾、PR #56 | 2026-12-13 | — |
+| run_3e3b25-R27 | open | quick | src/ui/EntryView.test.tsx:1560；src/ui/capture/StudyCapture.test.tsx:106 | npm run test:ui 高负载下两个不同用例偶发失败（EntryView「no toast for the word before」0 !== 2；StudyCapture 3 photos 0 !== 3），单跑均通过。 | run_3e3b25 收尾、PR #56 | 2026-12-13 | — |
