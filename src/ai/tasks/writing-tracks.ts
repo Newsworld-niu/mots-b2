@@ -3,6 +3,7 @@
  * for TCF Expression Écrite (3 tasks, 60m -> 0–20 + CEFR + NCLC) and
  * TEF Expression Écrite post-Dec-2023 (Sec A fait divers + Sec B lettre argumentative, 60m -> 0–699 + NCLC).
  */
+import { resolveLinkableGrammarPoints, type LinkableGrammarPoint } from "../../atlas/grammar";
 import type { EssayCorrection } from "../../lib/essay-schema";
 import { scoreTcfProductive20, scoreTefSection699, type CefrBand } from "../../lib/exam-tracks";
 import { ERROR_TYPES, type ErrorType } from "../../lib/writing";
@@ -26,7 +27,7 @@ export interface TcfWritingGradeInput {
   track: "tcf";
   suite: TcfWritingSuite;
   texts: [string, string, string];
-  points: readonly { id: string; title: string }[];
+  points?: readonly LinkableGrammarPoint[];
 }
 
 export interface TefWritingGradeInput {
@@ -34,7 +35,7 @@ export interface TefWritingGradeInput {
   suite: TefWritingSuite;
   secAText: string;
   secBText: string;
-  points: readonly { id: string; title: string }[];
+  points?: readonly LinkableGrammarPoint[];
 }
 
 export type TrackWritingGradeInput = TcfWritingGradeInput | TefWritingGradeInput;
@@ -158,7 +159,8 @@ export async function gradeTrackWriting(
   input: TrackWritingGradeInput,
   signal?: AbortSignal,
 ): Promise<TrackWritingGradeResult> {
-  const validPoints = new Set(input.points.map((p) => p.id));
+  const points = await resolveLinkableGrammarPoints(input.points, signal);
+  const validPoints = new Set(points.map((p) => p.id));
 
   if (input.track === "tcf") {
     const meters = input.suite.tasks.map((spec, idx) =>
@@ -178,7 +180,7 @@ export async function gradeTrackWriting(
           wordStatus: meters[idx].status,
           learnerText: (input.texts[idx] ?? "").slice(0, 3500),
         })),
-        grammarPoints: input.points,
+        grammarPoints: points,
       }),
       schema: TRACK_WRITING_SCHEMA,
       schemaName: "tcf_writing_grade",
@@ -280,7 +282,7 @@ export async function gradeTrackWriting(
         wordCount: meterB.words,
         learnerLetter: input.secBText.slice(0, 5000),
       },
-      grammarPoints: input.points,
+      grammarPoints: points,
     }),
     schema: TRACK_WRITING_SCHEMA,
     schemaName: "tef_writing_grade",

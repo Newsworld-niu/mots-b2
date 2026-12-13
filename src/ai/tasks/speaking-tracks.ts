@@ -2,6 +2,7 @@
  * AI Interlocutor (`interlocutorReply`, temperature 0.5) & Evidence-First Grader (`gradeTrackSpeaking`, temperature 0)
  * for TCF Expression Orale (T1–T3 -> 0–20 + CEFR + NCLC) and TEF Expression Orale (Sec A `vous` + Sec B `tu` -> 0–699 + NCLC).
  */
+import { resolveLinkableGrammarPoints, type LinkableGrammarPoint } from "../../atlas/grammar";
 import type { EssayCorrection } from "../../lib/essay-schema";
 import { scoreTcfProductive20, scoreTefSection699, type CefrBand } from "../../lib/exam-tracks";
 import type { SpeakingAcoustics } from "../../lib/pronunciation";
@@ -134,7 +135,7 @@ export interface TcfSpeakingGradeInput {
   t2Turns: readonly InterlocutorTurn[];
   t3Transcript: string;
   typed: boolean;
-  points: readonly { id: string; title: string }[];
+  points?: readonly LinkableGrammarPoint[];
   acoustics?: SpeakingAcoustics;
   phonoScore5?: number | null;
 }
@@ -145,7 +146,7 @@ export interface TefSpeakingGradeInput {
   secATurns: readonly InterlocutorTurn[];
   secBTurns: readonly InterlocutorTurn[];
   typed: boolean;
-  points: readonly { id: string; title: string }[];
+  points?: readonly LinkableGrammarPoint[];
   acoustics?: SpeakingAcoustics;
   phonoScore5?: number | null;
 }
@@ -270,7 +271,8 @@ export async function gradeTrackSpeaking(
   input: TrackSpeakingGradeInput,
   signal?: AbortSignal,
 ): Promise<TrackSpeakingGradeResult> {
-  const validPoints = new Set(input.points.map((p) => p.id));
+  const points = await resolveLinkableGrammarPoints(input.points, signal);
+  const validPoints = new Set(points.map((p) => p.id));
 
   if (input.track === "tcf") {
     const t2CandidateTexts = input.t2Turns.filter((t) => t.speaker === "candidate").map((t) => t.text);
@@ -300,7 +302,7 @@ export async function gradeTrackSpeaking(
         tache3Question: input.suite.tache3.questionFr,
         tache3Candidate: input.t3Transcript.slice(0, 4000),
         ...(input.acoustics ? { acoustics: input.acoustics } : {}),
-        grammarPoints: input.points,
+        grammarPoints: points,
       }),
       schema: TRACK_SPEAKING_SCHEMA,
       schemaName: "tcf_speaking_grade",
@@ -414,7 +416,7 @@ export async function gradeTrackSpeaking(
         tuCount: informalCheck.tuCount,
       },
       ...(input.acoustics ? { acoustics: input.acoustics } : {}),
-      grammarPoints: input.points,
+      grammarPoints: points,
     }),
     schema: TRACK_SPEAKING_SCHEMA,
     schemaName: "tef_speaking_grade",
