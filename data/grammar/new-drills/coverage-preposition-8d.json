@@ -1,0 +1,1947 @@
+{
+  "drills": {
+    "adverbes": [
+      {
+        "s": "Elle ferme la porte [doucement] pour ne réveiller personne dans la maison.",
+        "z": "她轻轻地关上门，免得吵醒屋里的人。",
+        "x": [
+          ["douxment", "辅音结尾形容词 doux 须先变阴性 douce 再加 -ment，修饰动词 ferme 不能直接加 -ment"],
+          ["doucemment", "doux 不是 -ant 或 -ent 结尾形容词，不能双写 m，修饰 ferme 写作 doucement"],
+          ["doucément", "doux 不属于改加 -ément 的形容词组，修饰 ferme 保持普通 -ement"]
+        ],
+        "y": "辅音结尾形容词 doux 先变阴性 douce，再加 -ment → doucement",
+        "g": "adv-ment-basic"
+      },
+      {
+        "k": "f",
+        "s": "Grâce à ce schéma, les élèves comprennent {aiséement} la démonstration.",
+        "r": ["aisément"],
+        "z": "借助这张示意图，学生们很轻松地理解了推导过程。",
+        "y": "以 -é 结尾的形容词 aisé 直接在阳性词形后加 -ment，不先变阴性多写 e → aisément",
+        "g": "adv-ment-basic"
+      },
+      {
+        "k": "t",
+        "s": "La directrice se trouve [présentement] en déplacement à Bordeaux.",
+        "a": [],
+        "h": "présent 的副词（-ent 例外，按阴性派生）",
+        "z": "女主任目前正在波尔多出差。",
+        "y": "présent 与 lent 一样是 -ent 例外，先变阴性 présente 再加 -ment → présentement",
+        "g": "adv-ant-ent"
+      },
+      {
+        "k": "f",
+        "s": "Sur cette chaussée glissante, il faut conduire très {prudentement}.",
+        "r": ["prudemment"],
+        "z": "在这条湿滑路面上，必须非常谨慎地驾驶。",
+        "y": "prudent 以 -ent 结尾，按规则改为 -emment（不走阴性 + -ment）→ prudemment",
+        "g": "adv-ant-ent"
+      },
+      {
+        "s": "Dépêche-toi, le bus arrive dans deux minutes, marche plus [vite] !",
+        "z": "快点，公交车两分钟后就到，走快些！",
+        "x": [
+          ["rapide", "rapide 是形容词，修饰动词 marche 须用副词 vite 或 rapidement"],
+          ["vitesse", "vitesse 是名词，不能放在 plus 后直接修饰动词 marche"],
+          ["lentement", "前文 Dépêche-toi 与 arrive dans deux minutes 催促加快步伐，与 lentement 语义矛盾"]
+        ],
+        "y": "修饰动词 marche 表示「快地」，rapide 对应的常用副词是 vite（或 rapidement）",
+        "g": "adv-irregular-common"
+      },
+      {
+        "s": "Comme le micro grésillait, on a [mal] entendu ses explications.",
+        "z": "由于麦克风滋滋作响，大家没听清他的解释。",
+        "x": [
+          ["mauvais", "mauvais 是形容词，修饰过去分词 entendu 须用副词 mal"],
+          ["mauvaise", "mauvaise 是阴性形容词，不能修饰动词 entendu"],
+          ["bien", "前文 Comme le micro grésillait 说明音质干扰听不清，与 bien 语义矛盾"]
+        ],
+        "y": "mauvais 对应的不规则副词是 mal，修饰动词 entendu → mal",
+        "g": "adv-irregular-common"
+      },
+      {
+        "k": "t",
+        "s": "Malgré le trac, Claire a [bien] chanté pendant tout le récital.",
+        "a": [],
+        "h": "bon 对应的副词",
+        "z": "尽管有些紧张，克莱尔在整场独唱会上唱得很好。",
+        "y": "bon 对应的不规则副词是 bien，复合时态中放在助动词与分词之间 → bien",
+        "g": "adv-irregular-common"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce roman du XVIIe siècle, le messager part {vitement} prévenir le gouverneur.",
+        "r": [],
+        "z": "在这部十七世纪小说里，信使疾步前去通知总督。",
+        "y": "vitement 在词典中标为旧式用法，在古典文学语境中合法，读到能认；原句正确",
+        "g": "adv-irregular-common",
+        "tier": "detail"
+      },
+      {
+        "s": "Pour le bilan du musée, j'ai [beaucoup aimé] cette exposition sur l'architecture.",
+        "h": "复合时态中性语序",
+        "z": "就博物馆的总结而言，我非常喜欢这个建筑展览。",
+        "x": [
+          ["très aimé", "前文 j'ai 后为过去分词，très 不能单独修饰动词，修饰 cette exposition 对应的动词须用 beaucoup"],
+          ["beaucoup de aimé", "beaucoup de 后须接名词，此处修饰动词而非名词 cette exposition，不加 de"],
+          ["aimé très", "前文 j'ai 后修饰动词不能用 très，表达程度须用 beaucoup"]
+        ],
+        "y": "复合时态中性语序里，短副词 beaucoup 通常夹在助动词 ai 与过去分词 aimé 之间 → beaucoup aimé",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "f",
+        "s": "Je {le bien connais} depuis le lycée, c'est un ami fidèle.",
+        "r": ["le connais bien"],
+        "z": "我从高中起就跟他很熟，他是一位忠实的朋友。",
+        "y": "宾语弱代词 le 紧贴变位动词 connais，不能在两者之间插入副词 bien → le connais bien",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "t",
+        "s": "Cette route de montagne est [trop] étroite pour deux autocars.",
+        "a": [],
+        "h": "置于形容词 étroite 前的副词（表示「太」）",
+        "z": "这条山路对两辆大巴来说太窄了。",
+        "y": "修饰形容词 étroite 的副词放在形容词前面 → trop",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "f",
+        "s": "L'hiver dernier, nous {avons travaillé beaucoup} pour préparer ce concours.",
+        "r": [],
+        "z": "去年冬天，我们为了备考这次选拔考试努力工作了很久。",
+        "y": "复合时态里 beaucoup 居中更常见，但置于过去分词之后表强调同样合法；原句正确",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "t",
+        "s": "Le proviseur a parlé [sévèrement] aux élèves après cet incident.",
+        "a": [],
+        "h": "sévère 的副词（保留开口 è）",
+        "z": "事件发生后，校长严厉地训斥了学生们。",
+        "y": "sévère 属于普通 -e 结尾形容词，直接加 -ment 并保留开口 è → sévèrement",
+        "g": "adv-ement-accent"
+      },
+      {
+        "s": "Il suit ce règlement [aveuglément], sans jamais poser de questions.",
+        "z": "他盲目地遵守这项规定，从不提出任何疑问。",
+        "x": [
+          ["aveuglement", "aveuglement 是名词「盲目」，修饰动词 suit 须用带闭音的副词 aveuglément"],
+          ["aveuglèment", "修饰动词 suit 的副词 aveuglément 改闭音 é，不写开口 è"],
+          ["aveuglament", "修饰动词 suit 的词源 aveugle 不以 -ant 结尾，不能套用 -amment"]
+        ],
+        "y": "aveugle 属于改加 -ément 的副词组，写作 aveuglément（读到能认）",
+        "g": "adv-ement-accent",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Je me souviens {confusément} de cette rue que j'ai traversée enfant.",
+        "r": [],
+        "z": "我模糊地记得小时候走过的这条街。",
+        "y": "confus 属于 -ément 组，派生副词写作 confusément，读到能认；原句正确",
+        "g": "adv-ement-accent",
+        "tier": "detail"
+      },
+      {
+        "s": "Elle a répondu à mes questions [d'une façon charmante].",
+        "z": "她用一种亲切迷人的方式回答了我的问题。",
+        "x": [
+          ["charmamment", "形容词 charmant 无该派生词，修饰动词 a répondu 须改用介词短语"],
+          ["charmant", "形容词 charmant 不能直接放在宾语 questions 后修饰动词 a répondu"],
+          ["avec charmante", "介词 avec 后须接名词，修饰 a répondu 时不能在 avec 后直接接形容词"]
+        ],
+        "y": "charmant 无常用 -ment 副词，表达方式时改用 d'une façon + 形容词 → d'une façon charmante",
+        "g": "adv-alternatives"
+      },
+      {
+        "s": "Le client mécontent a quitté le bureau [avec colère].",
+        "z": "不满的客户怒气冲冲地离开了办公室。",
+        "x": [
+          ["fâchément", "fâché 没有 -ment 派生副词，修饰动词 a quitté 须用介词短语"],
+          ["colère", "名词 colère 不能不带介词直接修饰动词 a quitté"],
+          ["en colèrement", "修饰动词 a quitté 时不能在名词上加后缀 -ment 生造副词"]
+        ],
+        "y": "形容词缺少常用 -ment 副词时，改用 avec + 抽象名词 → avec colère",
+        "g": "adv-alternatives"
+      },
+      {
+        "k": "t",
+        "s": "Ce conférencier présente ce sujet complexe [d'une manière] très claire.",
+        "a": ["d'une façon"],
+        "h": "介词短语「以一种……的方式」（用 manière 或 façon）",
+        "z": "这位主讲人以一种非常清晰的方式讲解这个复杂主题。",
+        "y": "表达方式时常用 d'une manière / d'une façon + 形容词 → d'une manière",
+        "g": "adv-alternatives"
+      },
+      {
+        "k": "f",
+        "s": "Les spectateurs applaudissent {contentement} à la fin du concert.",
+        "r": ["avec contentement", "avec joie", "joyeusement"],
+        "z": "音乐会结束时，观众们心满意足地鼓掌。",
+        "y": "contentement 是以 -ment 结尾的名词（「满足」），不是副词，修饰动词 applaudissent 须加介词 avec 或改用副词",
+        "g": "adv-alternatives"
+      },
+      {
+        "k": "f",
+        "s": "Paul {l'a hier appelé} dès son arrivée à Nice.",
+        "r": ["l'a appelé hier"],
+        "z": "保罗昨天一到尼斯就给他打了电话。",
+        "y": "时间定位副词 hier 不夹在助动词 a 与过去分词 appelé 之间，应放在过去分词之后 → l'a appelé hier",
+        "g": "adv-position-long-place-time"
+      },
+      {
+        "s": "Le technicien [est venu hier] réparer la chaudière.",
+        "z": "技术员昨天来修过锅炉。",
+        "x": [
+          ["est hier venu", "时间定位副词不夹在助动词与过去分词之间，后接 réparer la chaudière 须写 est venu hier"],
+          ["hier est venu", "副词不能插在主语 Le technicien 与助动词之间"],
+          ["a venu hier", "主语 Le technicien 配移动动词 venir 的复合过去时须用助动词 être，不用 avoir"]
+        ],
+        "y": "复合时态中，时间定位副词 hier 放在过去分词之后 → est venu hier",
+        "g": "adv-position-long-place-time"
+      },
+      {
+        "s": "Comme il faisait doux, les enfants [ont joué dehors] toute l'après-midi.",
+        "z": "因为天气温和，孩子们整个下午都在户外玩耍。",
+        "x": [
+          ["ont dehors joué", "后文 toute l'après-midi 的语境下，地点副词常规不夹在助动词与过去分词之间"],
+          ["dehors ont joué", "副词不能插在主语 les enfants 与助动词之间"],
+          ["sont joué dehors", "主语 les enfants 配动词 jouer 的复合过去时助动词是 avoir，不能用 être"]
+        ],
+        "y": "复合时态中，地点副词 dehors 放在过去分词之后 → ont joué dehors",
+        "g": "adv-position-long-place-time"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce roman classique, le narrateur avoue qu'il {l'a partout cherchée} sans jamais la revoir.",
+        "r": [],
+        "z": "在这部古典小说里，叙述者坦言自己四处寻访过她，却再未相见。",
+        "y": "地点副词 partout 在文学风格中偶可置于助动词与分词之间，属少见文体移位，读到能认；原句正确",
+        "g": "adv-position-long-place-time",
+        "tier": "detail"
+      },
+      {
+        "s": "J'ai peur de [ne pas bien dormir] dans cet hôtel près de la gare.",
+        "z": "我担心在火车站附近这家旅馆睡不好觉。",
+        "x": [
+          ["ne bien pas dormir", "前文 peur de 后接否定不定式，ne pas 须整体前置，不能拆开夹进副词"],
+          ["ne dormir pas bien", "前文 peur de 后的否定不定式 ne pas 须整体前置，不能夹住不定式"],
+          ["pas ne bien dormir", "前文 peur de 后的否定结构顺序固定为 ne pas，不能颠倒成 pas ne"]
+        ],
+        "y": "否定不定式里 ne pas 紧连放在前面，再接短副词 bien 与不定式 → ne pas bien dormir",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "s": "En hiver, il [ne sort pas souvent] le soir parce qu'il fait nuit très tôt.",
+        "h": "否定句，表「不常出门」（否定「经常」，而非「常常不出门」）",
+        "z": "冬天他晚上不常出门，因为天黑得很早。",
+        "x": [
+          ["ne sort souvent pas", "提示要求表达「不常出门」（否定频率），souvent 放在 pas 之前表「常常不出门」，作用域与提示矛盾"],
+          ["ne souvent sort pas", "主语 il 后否定词 ne 与变位动词之间不能插入副词 souvent"],
+          ["sort ne pas souvent", "前文主语 il 后接简单时态否定须用 ne … pas 夹住动词，后接 le soir 不能把 ne pas 整体后置"]
+        ],
+        "y": "否定句中，频率副词 souvent 放在 pas 之后表示「不常」（区别于置于 pas 之前表「常常不」）→ ne sort pas souvent",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "k": "t",
+        "s": "Elle promet de [ne pas trop] travailler ce week-end pour se reposer.",
+        "a": [],
+        "h": "否定不定式 + 副词 trop",
+        "z": "她答应这个周末不要工作过度，好好休息。",
+        "y": "否定不定式 ne pas 整体前置，后接短副词 trop 再接不定式 travailler → ne pas trop",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "k": "f",
+        "s": "Il craint de {ne bien pas dormir} avant l'examen de demain.",
+        "r": ["ne pas bien dormir"],
+        "z": "他担心明天考试前睡不好。",
+        "y": "否定不定式里 ne pas 不能拆开，短副词 bien 放在 ne pas 与不定式 dormir 之间 → ne pas bien dormir",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "k": "x",
+        "q": "Avant de signer le contrat, je dois vérifier tout.",
+        "s": "Avant de signer le contrat, je dois tout vérifier.",
+        "a": [
+          "Avant de signer le contrat, je dois tout vérifier.",
+          "Je dois tout vérifier avant de signer le contrat."
+        ],
+        "h": "把泛指宾语代词 tout 放到不定式前的自然位置",
+        "z": "签合同之前，我得把一切核对一遍。",
+        "y": "泛指宾语代词 tout 修饰不定式时放在不定式之前（注意词类为代词，区别于方式副词）→ Avant de signer le contrat, je dois tout vérifier.",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "s": "Sans ses lunettes, ma grand-mère ne voit plus très [clair].",
+        "z": "不戴眼镜，我奶奶就看不大清楚了。",
+        "x": [
+          ["claire", "在 voir clair 搭配中 clair 作副词修饰动词 voit，不随阴性主语 grand-mère 配合"],
+          ["clairs", "修饰动词 voit 时副词不变形，不加复数词尾 -s"],
+          ["claires", "副词不随主语变化阴阳性与单复数，不能写 claires"]
+        ],
+        "y": "voir clair 里形容词直接作副词修饰动词，保持不变形 → clair",
+        "g": "adv-adj-invariable"
+      },
+      {
+        "k": "t",
+        "s": "Ces choristes ne chantent jamais [faux] pendant les répétitions.",
+        "a": [],
+        "h": "faux 的副词形式（不变形）",
+        "z": "这些合唱团员排练时从不跑调。",
+        "y": "chanter faux 里 faux 直接作副词修饰动词，不随复数主语配合 → faux",
+        "g": "adv-adj-invariable"
+      },
+      {
+        "k": "f",
+        "s": "En été, elle laisse les fenêtres {grandes ouvertes} pour aérer le salon.",
+        "r": [],
+        "z": "夏天她把窗户大大敞开，给客厅通风。",
+        "y": "grand ouvert 属固定配合例外，随阴性复数 fenêtres 配合写作 grandes ouvertes，读到能认；原句正确",
+        "g": "adv-adj-invariable",
+        "tier": "detail"
+      },
+      {
+        "s": "Sur l'étal du marché, on vend des fraises [fraîches cueillies].",
+        "z": "市场摊位上卖着刚采摘的新鲜草莓。",
+        "x": [
+          ["frais cueilli", "fraises 为阴性复数名词，过去分词 cueilli 须配合阴性复数"],
+          ["fraîche cueillie", "fraises 为复数名词，单数形式 fraîche cueillie 数不配合"],
+          ["fraîchement cueilli", "过去分词 cueilli 须与阴性复数名词 fraises 配合写成 cueillies"]
+        ],
+        "y": "frais cueilli 属固定配合例外，随阴性复数名词 fraises 配合 → fraîches cueillies（读到能认）",
+        "g": "adv-adj-invariable",
+        "tier": "detail"
+      },
+      {
+        "s": "À la fin du spectacle, les spectateurs étaient [tous] ravis : aucun n'est parti avant les applaudissements.",
+        "h": "表「全体观众都」，区分副词 tout",
+        "z": "演出结束时，观众们全都欣喜万分：没有一个人提前离场。",
+        "x": [
+          ["tout", "后文 aucun n'est parti 与提示表「全体每一位」，须用指代群体的代词 tous 而非表程度的副词 tout"],
+          ["toute", "主语 les spectateurs 为阳性复数，不能用阴性单数 toute"],
+          ["toutes", "主语 les spectateurs 为阳性复数，不能用阴性复数 toutes"]
+        ],
+        "y": "指代阳性复数全体主语「全都」用代词 tous（读 [tus]），区别于修饰形容词程度的副词 tout → tous",
+        "g": "adv-tout-agree"
+      },
+      {
+        "s": "Pour la rentrée, elle a acheté des carnets [tout] neufs.",
+        "z": "为了开学，她买了一些崭新的笔记本。",
+        "x": [
+          ["tous", "修饰形容词 neufs 表「完全、崭新」的副词 tout 在阳性复数前不变，不能写 tous"],
+          ["toutes", "carnets 为阳性名词，不能配阴性复数 toutes"],
+          ["toute", "carnets 为阳性复数，不能配阴性单数 toute"]
+        ],
+        "y": "副词 tout 在阳性复数形容词 neufs 前保持不变形 → tout",
+        "g": "adv-tout-agree"
+      },
+      {
+        "s": "Ne confonds pas ces deux dossiers : c'est une [tout] autre affaire.",
+        "h": "表「截然不同的另一件事」",
+        "z": "别把这两份档案弄混：这是截然不同的另一回事。",
+        "x": [
+          ["toute", "前文 Ne confonds pas 与提示表「截然不同」，修饰 autre 的副词 tout 在元音开头 autre 前不变"],
+          ["tous", "affaire 为阴性单数名词，不能用阳性复数 tous"],
+          ["toutes", "affaire 为阴性单数名词，不能用阴性复数 toutes"]
+        ],
+        "y": "une tout autre affaire 中 tout 是副词表「全然不同的」，在元音开头 autre 前不变（读到能认）",
+        "g": "adv-tout-agree",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "À défaut de billet de train, nous accepterons {toute autre} solution raisonnable.",
+        "r": [],
+        "z": "如果买不到火车票，我们接受其他任何合理方案。",
+        "y": "toute autre solution 中 toute 是限定词，意为「任何其他的」，随阴性名词 solution 配合，读到能认；原句正确",
+        "g": "adv-tout-agree",
+        "tier": "detail"
+      },
+      {
+        "s": "En TGV, ce voyage est [beaucoup] plus rapide qu'en voiture.",
+        "z": "坐高铁，这段行程比开车快得多。",
+        "x": [
+          ["très", "修饰比较级 plus rapide 不能用 très；本题选 beaucoup，bien、nettement 等也可加强"],
+          ["beaucoup de", "beaucoup de 后须接名词，不能直接修饰比较级 plus rapide"],
+          ["très beaucoup", "修饰比较级 plus rapide 时 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "比较级 plus rapide 前不能用 très；本题选 beaucoup，bien、nettement 等也可加强 → beaucoup",
+        "g": "adv-degree-intensifiers"
+      },
+      {
+        "k": "f",
+        "s": "Votre nouvelle maison est {très plus grande} que votre ancien appartement.",
+        "r": ["beaucoup plus grande", "bien plus grande", "nettement plus grande"],
+        "z": "你们的新房子比以前的公寓大得多。",
+        "y": "比较级 plus grande 前不能用 très，可改用 beaucoup、bien、nettement 等加强 → beaucoup plus grande / bien plus grande / nettement plus grande",
+        "g": "adv-degree-intensifiers"
+      },
+      {
+        "k": "t",
+        "s": "Ce manteau d'hiver est [beaucoup] trop cher pour mon budget.",
+        "a": ["bien"],
+        "h": "加强 trop 的副词（beaucoup 或 bien）",
+        "z": "这件冬装大衣对我的预算来说实在太贵。",
+        "y": "加强 trop 用 beaucoup 或 bien，不用 très → beaucoup / bien",
+        "g": "adv-degree-intensifiers"
+      },
+      {
+        "s": "Dans son discours académique, l'historien a présenté une analyse [fort] pertinente.",
+        "h": "正式文体强化副词",
+        "z": "在学术演讲中，这位历史学家呈现了极为中肯的分析。",
+        "x": [
+          ["beaucoup", "beaucoup 不能直接修饰原级形容词 pertinente"],
+          ["forte", "修饰形容词 pertinente 时 fort 作副词不变形，不随阴性配合"],
+          ["forts", "副词修饰形容词 pertinente 时不变形，不加复数词尾 -s"]
+        ],
+        "y": "fort 可作程度强化副词修饰形容词，保持不变形，语气偏正式 → fort",
+        "g": "adv-degree-intensifiers"
+      },
+      {
+        "s": "L'auteur conclut son essai : « Peut-être [faudra-t-il] revoir tout le calendrier. »",
+        "h": "正式文体，句首 peut-être 倒装",
+        "z": "作者在文章末尾总结道：「也许需要重新审视整个日程。」",
+        "x": [
+          ["faudra-il", "动词 faudra 以元音结尾，与主语代词 il 倒装须在中间加连音 -t-"],
+          ["qu'il faille", "peut-être que 后面用直陈式，不用虚拟式 faille"],
+          ["faut-t-il", "提示要求倒装且动词 faut 以辅音 t 结尾，不加多余的 -t-"]
+        ],
+        "y": "正式文体中句首 peut-être 倒装，元音结尾的 faudra 与 il 之间加 -t- → faudra-t-il",
+        "g": "adv-front-inversion"
+      },
+      {
+        "s": "Les nuages s'accumulent, mais rien n'est certain : il s'agit [sans doute] d'une simple averse.",
+        "h": "表推测「多半、大概」",
+        "z": "乌云越聚越多，但还说不准：多半只是一场阵雨。",
+        "x": [
+          ["sans aucun doute", "前文 rien n'est certain 说明只是推测而非确信，不能用表「毫无疑问」的 sans aucun doute"],
+          ["aussi", "置于动词后表「也」，与前文推测阵雨的语境不符"],
+          ["à peine", "à peine 表「几乎不、仅仅」，与前文推测语境不符"]
+        ],
+        "y": "sans doute 表推测「大概、多半」，不同于表确信的 sans aucun doute → sans doute",
+        "g": "adv-front-inversion"
+      },
+      {
+        "k": "t",
+        "s": "Les preuves sont formelles : ce témoin dit [sans aucun doute] la vérité.",
+        "a": ["sans nul doute"],
+        "h": "表示「毫无疑问、确信无疑」（三词，含 aucun 或 nul）",
+        "z": "证据确凿：这位证人毫无疑问说的是实话。",
+        "y": "表达确信无疑须用 sans aucun doute 或 sans nul doute（不用仅表推测的 sans doute）",
+        "g": "adv-front-inversion"
+      },
+      {
+        "s": "[À peine] avions-nous fermé la porte que le téléphone s'est mis à sonner.",
+        "h": "与后文 que 呼应，表「刚一……就」",
+        "z": "我们刚一关上门，电话就响起来了。",
+        "x": [
+          ["Aussi", "句首 aussi 倒装表「因此」，不能与后文的时间连词 que 搭配"],
+          ["Peut-être", "peut-être 表「也许」，不与后文 que 构成「刚一……就」"],
+          ["Sans doute", "sans doute 表「大概」，不与后文 que 构成「刚一……就」"]
+        ],
+        "y": "句首 À peine 倒装并配 que 表示「刚一……就」→ À peine",
+        "g": "adv-front-inversion"
+      },
+      {
+        "k": "x",
+        "q": "Il était à peine arrivé que la réunion a commencé.",
+        "s": "À peine était-il arrivé que la réunion a commencé.",
+        "a": [
+          "À peine était-il arrivé que la réunion a commencé."
+        ],
+        "h": "把 À peine 移至句首并使用主谓倒装",
+        "z": "他刚一到达，会议就开始了。",
+        "y": "À peine 置于句首时可主谓倒装：était-il（不加多余 -t-）→ À peine était-il arrivé que la réunion a commencé.",
+        "g": "adv-front-inversion"
+      },
+      {
+        "k": "f",
+        "s": "La salle est minuscule : il y a {à peine} vingt places assises.",
+        "r": [],
+        "z": "这间厅很小：仅仅有二十个座位。",
+        "y": "à peine 修饰数词 vingt 表示「仅仅、不到」，不触发倒装；原句正确",
+        "g": "adv-front-inversion"
+      },
+      {
+        "s": "Cette erreur de calcul [peut être] corrigée avant l'impression.",
+        "z": "这处计算错误在印刷前可以修正。",
+        "x": [
+          ["peut-être", "后文 corrigée 为过去分词且全句缺变位动词，须用动词组合 peut être 作谓语"],
+          ["peux être", "主语 Cette erreur 是第三人称单数，pouvoir 须用 peut，不能用 peux"],
+          ["peut-êtres", "主语 Cette erreur 后缺少谓语动词，且副词不变形"]
+        ],
+        "y": "分句需要谓语动词（接过去分词 corrigée 构成被动），用动词组合 peut être",
+        "g": "adv-peut-etre-spelling"
+      },
+      {
+        "s": "Claire n'a pas encore répondu ; elle travaille [peut-être] encore au laboratoire.",
+        "z": "克莱尔还没回复；她也许还在实验室工作。",
+        "x": [
+          ["peut être", "分句已有变位谓语动词 travaille，不能再用动词组合 peut être"],
+          ["peux-être", "副词固定拼写为 peut-être，不随主语或人称改变"],
+          ["peut-êtres", "修饰动词 travaille 的副词不变形，不加复数 -s"]
+        ],
+        "y": "分句中已有变位动词 travaille，表示「也许」须用带连字符的副词 peut-être",
+        "g": "adv-peut-etre-spelling"
+      },
+      {
+        "k": "t",
+        "s": "Ce médicament [peut être] dangereux si l'on dépasse la dose indiquée.",
+        "a": [],
+        "h": "peut-être 或 peut être",
+        "z": "如果超出规定剂量，这种药物可能会有危险。",
+        "y": "主句无其他变位动词，后接表语 dangereux，须用动词组合 peut être",
+        "g": "adv-peut-etre-spelling"
+      },
+      {
+        "k": "f",
+        "s": "Le train de Lyon {peut-être} retardé à cause des travaux sur la voie.",
+        "r": ["peut être"],
+        "z": "由于线路施工，里昂来的列车可能会晚点。",
+        "y": "全句缺少变位谓语动词，不能用副词 peut-être，须改为动词组合 peut être",
+        "g": "adv-peut-etre-spelling"
+      },
+      {
+        "s": "Pour éviter les embouteillages, nous partirons [plus tôt] que d'habitude demain matin.",
+        "z": "为了避开堵车，我们明早会比平时更早出发。",
+        "x": [
+          ["plutôt", "后文 que d'habitude 与 demain matin 表时间比较「更早」，须分写 plus tôt 而非表「宁可」的 plutôt"],
+          ["bientôt", "bientôt 意为「很快」，不能与 que d'habitude 构成比较级"],
+          ["bien tôt", "bien tôt 意为「很早、太早」，不与 que d'habitude 构成比较级"]
+        ],
+        "y": "时间比较「更早」（反义 plus tard）分写为 plus tôt",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "s": "Malgré la fraîcheur, il aime [plutôt] marcher que prendre le bus.",
+        "z": "尽管天气微凉，他宁可步行也不愿坐公交车。",
+        "x": [
+          ["plus tôt", "与后文 que prendre le bus 构成选择偏好「宁可……也不」，非时间比较，须连写 plutôt"],
+          ["quelquefois", "quelquefois 表频率「有时」，不能与 que prendre le bus 构成偏好比较"],
+          ["bientôt", "bientôt 表时间「很快、不久」，不能与 que prendre le bus 构成选择偏好比较"]
+        ],
+        "y": "表达选择偏好「宁可、更愿意」连写为 plutôt",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "s": "Il est cinq heures du matin : il est [bien tôt] pour appeler tes parents.",
+        "z": "现在才早上五点：给父母打电话太早了。",
+        "x": [
+          ["bientôt", "前文 cinq heures du matin 说明时刻过早，须分写 bien tôt 而非表「很快」的 bientôt"],
+          ["plus tôt", "语境中无比较对象，强调五点「太早」而非「更早」"],
+          ["plutôt", "plutôt 表「宁可、相当」，不能单独作 il est 的表语表时刻过早"]
+        ],
+        "y": "表示时刻「太早、很早」分写为 bien tôt，区别于表示「不久」的 bientôt",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "k": "t",
+        "s": "Depuis son déménagement, elle vient [quelquefois] nous voir le dimanche.",
+        "a": [],
+        "h": "表示「有时」（连写一词）",
+        "z": "搬家之后，她周日有时来看我们。",
+        "y": "副词「有时」连写为 quelquefois",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "k": "f",
+        "s": "Cette semaine, j'ai croisé notre voisin {quelques fois} devant la boulangerie.",
+        "r": [],
+        "z": "这周我在面包店门口偶遇过邻居几次。",
+        "y": "quelques fois 分写强调具体次数「几次」（quelques + 名词 fois）；原句正确",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "k": "f",
+        "s": "Si vous voulez réussir cet examen, il faut pratiquer {d'avantage} à l'oral.",
+        "r": ["davantage"],
+        "z": "如果你们想通过这次考试，得多加练习口语。",
+        "y": "修饰动词 pratiquer 表示「更多」时连写副词 davantage；分写 d'avantage 仅指名词「好处」",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "s": "Cet élève suit le séminaire [assidûment] depuis le début du semestre.",
+        "h": "assidu 的副词（传统拼写）",
+        "z": "这位学生从学期初起就勤奋地参加研讨课。",
+        "x": [
+          ["assiduement", "assidu 以元音 -u 结尾，不加阴性 -e"],
+          ["assidamment", "assidu 不以 -ant 结尾，不能套用 -amment"],
+          ["assidément", "assidu 不属于 -ément 派生组"]
+        ],
+        "y": "assidu 的传统副词拼写带长音符写作 assidûment（1990 正字法亦作 assidument，读到能认）",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'il assiste {assidument} à tous les cours.",
+        "r": [],
+        "z": "按 1990 年正字法，可以写作他勤奋地出席每一堂课。",
+        "y": "1990 年正字法允许 -ûment 省去长音符写作 assidument，与传统拼写并行，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "s": "L'appartement a été [nouvellement] rénové avant l'arrivée des locataires.",
+        "z": "公寓在房客入住前刚翻新过。",
+        "x": [
+          ["nouveaument", "修饰过去分词 rénové 的副词由阴性 nouvelle 派生，写作 nouvellement"],
+          ["nouvelment", "修饰 rénové 的副词由阴性 nouvelle 派生，不能省去双 l 与 -e"],
+          ["neuvemment", "修饰 rénové 的副词来自 nouveau，应写 nouvellement"]
+        ],
+        "y": "nouveau 与 fou 相同，由阴性词干派生 → nouvellement / follement（读到能认）",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Ce pianiste aime {follement} les sonates de Debussy.",
+        "r": [],
+        "z": "这位钢琴家极度热爱德彪西的奏鸣曲。",
+        "y": "fou 由阴性 folle 派生副词写作 follement，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "s": "[Heureusement], aucun voyageur n'a été blessé lors de cet arrêt d'urgence.",
+        "h": "句首评注全句，表达庆幸",
+        "z": "幸好这次紧急制动中没有任何乘客受伤。",
+        "x": [
+          ["Heureux", "提示要求句首评注全句，形容词不能放在逗号前作全句评注副词"],
+          ["Heureuse", "提示要求句首评注全句，阴性形容词不能充当全句评注副词"],
+          ["Malheureusement", "后文 aucun voyageur n'a été blessé 说明无人受伤，与表遗憾的 malheureusement 矛盾"]
+        ],
+        "y": "句首加逗号的评注副词 Heureusement 表达说话人对整件事的庆幸态度",
+        "g": "adv-sentence-comment",
+        "tier": "detail"
+      },
+      {
+        "s": "[Franchement], je trouve que ce tarif est excessif pour un simple trajet.",
+        "h": "句首评注全句：「坦白说」",
+        "z": "坦白说，我觉得单程收这个价钱太高了。",
+        "x": [
+          ["Franc", "提示要求句首评注全句，形容词不能放在 je trouve 前作评注副词"],
+          ["Franche", "提示要求句首评注全句，阴性形容词不能充当评注副词"],
+          ["Francment", "提示要求句首评注副词，辅音结尾 franc 先变阴性 franche 再加 -ment"]
+        ],
+        "y": "句首加逗号的 Franchement 表达说话人坦诚表态，修饰整句",
+        "g": "adv-sentence-comment",
+        "tier": "detail"
+      },
+      {
+        "k": "t",
+        "s": "L'architecte a répondu [franchement] aux questions des habitants.",
+        "a": [],
+        "h": "franc 的副词，放动词后表回答方式",
+        "z": "建筑师坦率地回答了居民们的问题。",
+        "y": "置于动词 a répondu 之后时，franchement 修饰回答的方式（坦率地）",
+        "g": "adv-sentence-comment",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "{Naturellement}, nous confirmerons notre présence dès que la date sera fixée.",
+        "r": [],
+        "z": "自然，日期一确定我们就会确认出席。",
+        "y": "句首加逗号的 Naturellement 评注整句态度；原句正确",
+        "g": "adv-sentence-comment",
+        "tier": "detail"
+      },
+      {
+        "s": "Mon frère habite [actuellement] à Strasbourg, mais il reviendra à Lyon l'an prochain.",
+        "h": "表「目前、现在」",
+        "z": "我哥哥目前住在斯特拉斯堡，不过明年会回里昂。",
+        "x": [
+          ["finalement", "后文对比 l'an prochain 强调当前居住状态，finalement 表「最终」与现在时 habite 语义不符"],
+          ["éventuellement", "前文 habite 与提示表当下现状，éventuellement 表「必要时、可能的话」，语义不符"],
+          ["anciennement", "anciennement 表「从前」，与现在时 habite 矛盾"]
+        ],
+        "y": "actuellement 意为「目前、现在」（并非「实际上」），读到能认",
+        "g": "adv-sense-shifts",
+        "tier": "detail"
+      },
+      {
+        "s": "Si la salle principale est complète, nous pourrons [éventuellement] réserver l'annexe.",
+        "h": "表「必要时、可能的话」",
+        "z": "如果主厅满员，必要时我们可以预订附楼会议室。",
+        "x": [
+          ["actuellement", "actuellement 表「目前」，与条件句 Si … nous pourrons 将来可能矛盾"],
+          ["récemment", "récemment 表「最近、不久前」，不能与将来时 pourrons 搭配"],
+          ["hier", "hier 表「昨天」，与将来时 pourrons 矛盾"]
+        ],
+        "y": "éventuellement 意为「必要时、可能的话」（并非「最终」），读到能认",
+        "g": "adv-sense-shifts",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "{Ainsi s'achève} ce colloque consacré aux énergies renouvelables.",
+        "r": [],
+        "z": "这场以可再生能源为主题的研讨会就此落幕。",
+        "y": "句首 ainsi 可选触发主谓倒装（Ainsi s'achève…），阅读正式文本读到能认；原句正确",
+        "g": "adv-sense-shifts",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Le projet n'a pas été retenu, mais {du moins a-t-il} suscité un vrai débat.",
+        "r": [],
+        "z": "这个方案没有入选，但至少引发了一场真正的讨论。",
+        "y": "句首 du moins 可选触发主谓倒装（du moins a-t-il），读到能认；原句正确",
+        "g": "adv-sense-shifts",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Cet été, nous {sommes venus souvent} pique-niquer au bord du lac.",
+        "r": [],
+        "z": "今年夏天，我们经常来湖边野餐。",
+        "y": "复合时态里 souvent 居中更常见，但置于过去分词之后表强调同样合法；原句正确",
+        "g": "adv-position-basic"
+      },
+      {
+        "s": "Tu [n'as pas encore] envoyé le rapport au directeur ?",
+        "h": "询问「是否尚未发送」（标准语序）",
+        "z": "你还没有把报告发给主任吗？",
+        "x": [
+          ["encore n'as pas", "主语代词 Tu 与否定助动词 n'as 之间不能插入副词 encore；表达「尚未」的标准语序将 pas encore 置于助动词与分词 envoyé 之间"],
+          ["n'encore as pas", "主语 Tu 后否定词 n' 须紧贴变位助动词 as，副词 encore 不能插在 n' 与 as 之间"],
+          ["n'as pas jamais", "主语 Tu 后已有否定词 n'，同一分句里 pas 与 jamais 不能叠用"]
+        ],
+        "y": "复合时态否定句表「尚未」时，标准语序将 pas encore 置于助动词与过去分词之间，副词不插在主语与助动词之间 → n'as pas encore",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "t",
+        "s": "Pendant toute la semaine, l'équipe a travaillé [intensément] pour livrer le prototype.",
+        "a": [],
+        "h": "intense 的副词（-ément 组）",
+        "z": "整整一周，团队高强度工作以交付原型。",
+        "y": "intense 属于改加 -ément 的副词组，写作 intensément",
+        "g": "adv-ement-accent"
+      },
+      {
+        "k": "t",
+        "s": "Cette règle grammaticale est [communément] admise dans les manuels.",
+        "a": [],
+        "h": "commun 的副词（-ément 组）",
+        "z": "这条语法规则在教材中被普遍认可。",
+        "y": "commun 属于改加 -ément 的副词组，写作 communément",
+        "g": "adv-ement-accent"
+      },
+      {
+        "k": "f",
+        "s": "Ce petit bureau pliable se range {commodement} derrière la porte.",
+        "r": ["commodément"],
+        "z": "这张小巧的折叠书桌可以方便地收在门后。",
+        "y": "commode 属于改加 -ément 的副词组，阴性尾 -e 改为闭音 -é → commodément",
+        "g": "adv-ement-accent"
+      },
+      {
+        "k": "t",
+        "s": "Je vous remercie [sincèrement] pour votre accueil chaleureux.",
+        "a": [],
+        "h": "sincère 的副词（保留开口 è）",
+        "z": "衷心感谢您的热情款待。",
+        "y": "sincère 按普通 -e 结尾规则直接加 -ment，保留开口 è → sincèrement",
+        "g": "adv-ement-accent"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce roman policier, le témoin ressent {obscurément} qu'on lui cache la vérité.",
+        "r": [],
+        "z": "在这部侦探小说里，证人隐约感到有人向他隐瞒了真相。",
+        "y": "obscur 属于次常见 -ément 副词组，写作 obscurément，读到能认；原句正确",
+        "g": "adv-ement-accent",
+        "tier": "detail"
+      },
+      {
+        "s": "Le facteur avait du retard hier, mais il [est passé aujourd'hui] avant neuf heures.",
+        "z": "邮递员昨天晚点了，但今天九点前就来过了。",
+        "x": [
+          ["est aujourd'hui passé", "后接 avant neuf heures 的复合时态里，时间定位副词 aujourd'hui 放在过去分词之后，不夹在助动词与分词之间"],
+          ["aujourd'hui est passé", "副词 aujourd'hui 不能插在主语代词 il 与助动词 est 之间"]
+        ],
+        "y": "时间定位副词 aujourd'hui 在复合时态里放在过去分词之后 → est passé aujourd'hui",
+        "g": "adv-position-long-place-time"
+      },
+      {
+        "k": "f",
+        "s": "Ne t'inquiète pas : l'architecte {aura demain terminé} et pourra nous appeler.",
+        "r": ["aura terminé demain"],
+        "z": "别担心：建筑师明天就会完成并可以给我们打电话。",
+        "y": "时间定位副词 demain 在复合时态里不夹在助动词与过去分词之间，应放在分词之后 → aura terminé demain",
+        "g": "adv-position-long-place-time"
+      },
+      {
+        "s": "Ne cherche plus ton manteau : Paul [l'a laissé là], près de l'entrée.",
+        "z": "别再找你的大衣了：保罗把它留在入口那边了。",
+        "x": [
+          ["l'a là laissé", "主语 Paul 与后文 près de l'entrée 所示复合时态中，地点副词 là 常规放在过去分词之后，不夹在助动词与分词之间"],
+          ["le là a laissé", "主语 Paul 后副词 là 不能插在宾语代词与助动词之间，且 le 在元音 a 前须省音"],
+          ["là l'a laissé", "副词 là 不能插在主语 Paul 与宾语代词 l' 之间"]
+        ],
+        "y": "地点副词 là 在复合时态中常规放在过去分词之后 → l'a laissé là",
+        "g": "adv-position-long-place-time"
+      },
+      {
+        "s": "Ce manuel aide les débutants [à mieux comprendre] la phonétique.",
+        "z": "这本手册帮助初学者更好地理解语音学。",
+        "x": [
+          ["mieux à comprendre", "前文动词 aide les débutants 后须先接介词 à 再引出短副词与不定式"],
+          ["à meilleur comprendre", "前文 aide les débutants 后接不定式修饰 la phonétique，须用副词 mieux 而非形容词比较级 meilleur"],
+          ["à plus mieux comprendre", "前文 aide les débutants 后修饰不定式时，mieux 本身已是 bien 的比较级，不能前加 plus"]
+        ],
+        "y": "修饰不定式时，短副词 mieux 推荐放在不定式之前 → à mieux comprendre",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "k": "f",
+        "s": "Attention à ne pas {mal interpréter} cette clause du contrat.",
+        "r": [],
+        "z": "注意不要误解合同里的这一条款。",
+        "y": "修饰不定式时，短副词 mal 推荐放在不定式之前（否定不定式为 ne pas mal + 不定式）；原句正确",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "s": "Nous [devons partir demain] pour arriver avant l'ouverture du salon.",
+        "z": "我们明天得出发，以便在展会开幕前抵达。",
+        "x": [
+          ["demain devons partir", "主语代词 Nous 与变位动词 devons 之间不能插入时间副词 demain"],
+          ["devons de partir demain", "前文主语 Nous 配情态动词 devons 直接接不定式 partir，不能加介词 de"],
+          ["devons à partir demain", "前文主语 Nous 配情态动词 devons 直接接不定式 partir，不能加介词 à"]
+        ],
+        "y": "时间定位副词 demain 修饰不定式时，中性语序推荐放在不定式之后；且副词不能插在主语与动词之间，情态动词 devoir 直接接不定式 → devons partir demain",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "k": "f",
+        "s": "Pour se faire comprendre de tous, il faut {parler lentement} devant ce public.",
+        "r": [],
+        "z": "为了让大家都能听懂，在这批听众面前得慢慢讲。",
+        "y": "较长方式副词 lentement 修饰不定式时多置于不定式之后；原句正确",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "s": "Par prudence, l'avocat lui conseille de [ne rien signer] avant demain.",
+        "z": "出于谨慎，律师建议他在明天之前什么都别签。",
+        "x": [
+          ["ne signer rien", "前文 conseille de 后接不定式时，直接宾语代词 rien 须放在不定式之前，写作 ne rien signer"],
+          ["ne pas rien signer", "前文 conseille de 后接否定不定式，rien 本身已含否定意义，不能与 pas 叠用"],
+          ["rien ne signer", "前文 conseille de 后接否定不定式时，ne 须置于 rien 之前"]
+        ],
+        "y": "不定式的直接宾语代词 rien 置于不定式之前，否定写作 ne rien + 不定式 → ne rien signer",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "s": "Après cette courte sieste, il n'est [pas vraiment] reposé.",
+        "h": "表「算不上真的休息好」（否定 vraiment，而非「真的没休息好」）",
+        "z": "短暂午睡之后，他算不上真的休息好了。",
+        "x": [
+          ["vraiment pas", "提示限定表「算不上真的」（pas 否定 vraiment），vraiment pas 置于 pas 前表「真的没休息好」，作用域与提示矛盾"],
+          ["ne pas vraiment", "主语 il 后已有否定词 n'，不能再重复写 ne"],
+          ["pas vrai", "修饰过去分词 reposé 须用副词 vraiment，形容词 vrai 不能修饰分词"]
+        ],
+        "y": "否定句中副词 vraiment 置于 pas 之后受 pas 作用域覆盖，表「算不上真的」→ pas vraiment",
+        "g": "adv-position-inf-neg"
+      },
+      {
+        "s": "Après cette longue journée de marche, les randonneurs sont [bien] fatigués.",
+        "h": "温和中性的强化副词（修饰形容词 fatigués）",
+        "z": "走完漫长的一天后，徒步者们相当疲惫。",
+        "x": [
+          ["beaucoup", "beaucoup 不能直接修饰原级形容词 fatigués"],
+          ["bon", "bon 是形容词，不能修饰形容词 fatigués"],
+          ["biens", "副词 bien 修饰形容词 fatigués 时保持不变形，不加复数 -s"]
+        ],
+        "y": "bien 可作温和中性的程度强化副词修饰形容词且不变形 → bien",
+        "g": "adv-degree-intensifiers"
+      },
+      {
+        "s": "Paul aime beaucoup Lyon et il [y travaille aussi] depuis trois ans.",
+        "h": "表示「也」（动词后不倒装）",
+        "z": "保罗很喜欢里昂，而且三年来他也一直在那儿工作。",
+        "x": [
+          ["aussi y travaille", "副词 aussi 不能插在主语代词 il 与代词 y 及变位动词之间"],
+          ["y aussi travaille", "副词 aussi 不能插在宾语弱代词 y 与变位动词 travaille 之间"],
+          ["y travaille-t-il aussi", "分句前已有主语 il 且此处表「也」，不采用主谓倒装"]
+        ],
+        "y": "aussi 放在变位动词后表示「也」，不触发倒装 → y travaille aussi",
+        "g": "adv-front-inversion"
+      },
+      {
+        "s": "Ce nouveau train est [aussi] silencieux que le métro moderne.",
+        "h": "修饰形容词 silencieux，构成同级比较",
+        "z": "这趟新火车和现代地铁一样安静。",
+        "x": [
+          ["autant", "同级比较修饰形容词 silencieux 须用 aussi，autant 用于修饰动词或接 de + 名词"],
+          ["beaucoup", "beaucoup 不能修饰原级形容词 silencieux，也不能与 que 构成同级比较"],
+          ["très", "très 不能与后文 que le métro moderne 构成同级比较"]
+        ],
+        "y": "aussi 置于形容词或副词前与 que 呼应构成同级比较 → aussi",
+        "g": "adv-front-inversion"
+      },
+      {
+        "s": "Prends place dans la salle : le concert va [bientôt] commencer.",
+        "h": "表「很快、不久」",
+        "z": "进厅就座吧：音乐会很快就要开始了。",
+        "x": [
+          ["bien tôt", "前文 Prends place 与 va … commencer 表即将发生「很快」，须连写 bientôt 而非表时刻过早的 bien tôt"],
+          ["plus tôt", "句中无比较对象且提示表「很快、不久」，不是时间比较「更早」"],
+          ["plutôt", "plutôt 表「宁可、相当」，与前文催促入座及 va … commencer 语义不符"]
+        ],
+        "y": "表示「很快、不久」连写为副词 bientôt（区别于分写表「很早、太早」的 bien tôt）→ bientôt",
+        "g": "adv-plutot-quelquefois"
+      },
+      {
+        "k": "f",
+        "s": "{En vain a-t-il} tenté de joindre le service client avant la fermeture.",
+        "r": [],
+        "z": "他在下班前徒劳地试图联系客服。",
+        "y": "书面语中 en vain 置于句首可触发可选主谓倒装（En vain a-t-il…），读到能认；原句正确",
+        "g": "adv-sense-shifts",
+        "tier": "detail"
+      },
+      {
+        "s": "Ce vieux quartier, mes grands-parents [y ont toujours vécu].",
+        "z": "这个老街区，我的祖父母一直住在那里。",
+        "x": [
+          ["toujours y ont vécu", "主语 mes grands-parents 与代词 y 及助动词 ont 之间不能插入副词 toujours"],
+          ["y toujours ont vécu", "前文主语 mes grands-parents 后，代词 y 与助动词 ont 之间不能插入副词 toujours"]
+        ],
+        "y": "复合时态中短副词 toujours 中性语序推荐夹在助动词与过去分词之间，且不能插在主语与助动词之间或拆开代词 y 与助动词 → y ont toujours vécu",
+        "g": "adv-position-basic"
+      },
+      {
+        "s": "Ce petit bistrot du port, nous [y avons souvent dîné] pendant nos études.",
+        "z": "港口边那家小酒馆，我们读书时经常去那儿吃晚饭。",
+        "x": [
+          ["souvent y avons dîné", "主语代词 nous 与代词 y 及助动词 avons 之间不能插入副词 souvent"],
+          ["y souvent avons dîné", "前文主语 nous 后，代词 y 与助动词 avons 之间不能插入副词 souvent"]
+        ],
+        "y": "复合时态中短副词 souvent 中性语序推荐夹在助动词与过去分词之间（后置表强调亦合法），且不能插在主语与助动词之间或拆开代词与助动词 → y avons souvent dîné",
+        "g": "adv-position-basic"
+      },
+      {
+        "k": "t",
+        "s": "Grâce à cette mise à jour, l'application répond plus [rapidement] aux requêtes.",
+        "a": [],
+        "h": "rapide 派生的 -ment 副词",
+        "z": "得益于这次更新，应用程序响应请求更快。",
+        "y": "rapide 除对应不规则副词 vite 外，也按元音 -e 结尾规则直接加 -ment 构成 rapidement → rapidement",
+        "g": "adv-irregular-common"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce roman du XIXe siècle, les villageois dansaient {gaîment} sur la place.",
+        "r": [],
+        "z": "在这部十九世纪小说里，村民们在广场上欢快地跳着舞。",
+        "y": "gai 的副词常见写作 gaiement，旧式或传统版本中也作 gaîment，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'ils avancent {gaiment} sur le sentier.",
+        "r": [],
+        "z": "按照 1990 年正字法改革，可以写成他们欢快地走在小路上。",
+        "y": "1990 年正字法允许将 gaiement / gaîment 省写为 gaiment，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Dans cet entretien, l'historien expose {crûment} les causes de l'échec.",
+        "r": [],
+        "z": "在这次访谈中，历史学家直白地剖析失败的原因。",
+        "y": "cru 对应的副词传统拼写带长音符写作 crûment（1990 年正字法亦接受 crument），读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Selon l'orthographe rectifiée de 1990, le critique décrit {crument} les défauts du film.",
+        "r": [],
+        "z": "按照 1990 年正字法改革，影评人直白地指出这部电影的缺陷。",
+        "y": "1990 年正字法允许省去 crûment 的长音符写作 crument，两种拼写并行接受，读到能认；原句正确",
+        "g": "adv-rare-spelling",
+        "tier": "detail"
+      }
+    ],
+    "mots-confondus": [
+      {
+        "s": "Avant de partir en randonnée, nous avons besoin [de] bonnes chaussures.",
+        "z": "出发去徒步之前，我们需要一双好鞋。",
+        "x": [
+          ["des", "固定短语 avoir besoin de 接复数形容词前置名词 bonnes chaussures 时用 de，不缩合为 des"],
+          ["à", "固定搭配是 avoir besoin de，不能换成介词 à"],
+          ["un", "bonnes chaussures 为阴性复数，不能配阳性单数冠词 un"]
+        ],
+        "y": "avoir besoin de 接复数形容词前置名词时保留 de → de",
+        "g": "mc-avoir-etats"
+      },
+      {
+        "k": "t",
+        "s": "Ne touche pas la casserole : la soupe [est] encore brûlante.",
+        "a": [],
+        "h": "物体本身温度用 être（现在时）",
+        "z": "别碰那口锅：汤还烫得很。",
+        "y": "说明物体本身冷热用系动词 être，区别于人觉得冷热的 avoir → est",
+        "g": "mc-avoir-etats"
+      },
+      {
+        "s": "Avant l'interrogation, l'élève [sait] sa leçon sur le bout des doigts.",
+        "z": "测验前，这位学生把课文背得滚瓜烂熟。",
+        "x": [
+          ["peut", "pouvoir 后须接动词不定式，不能直接接名词宾语 sa leçon"],
+          ["va", "aller 不能直接接名词 sa leçon 作直接宾语"],
+          ["est", "主语 l'élève 是人，不能说 l'élève est sa leçon"]
+        ],
+        "y": "熟记掌握课文内容固定搭配 savoir sa leçon → sait",
+        "g": "mc-savoir-connaitre"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce dossier délicat, seul le témoin {connaît} la vérité sur cette nuit.",
+        "r": [],
+        "z": "在这桩棘手案子里，唯有这位证人了解那一夜的真相。",
+        "y": "la vérité、la réponse 等抽象名词既可配 savoir 也可配 connaître；原句正确",
+        "g": "mc-savoir-connaitre"
+      },
+      {
+        "s": "C'est en 2019, pendant mon année à Montréal, que j'ai [connu] mon meilleur ami.",
+        "h": "复合过去时表「结识」",
+        "z": "正是在 2019 年蒙特利尔那一年，我结识了我的挚友。",
+        "x": [
+          ["su", "savoir 不能直接接人物宾语 mon meilleur ami"],
+          ["pu", "pouvoir 后接不定式，不能直接接人物宾语 mon meilleur ami"],
+          ["appris", "apprendre 不直接接人物宾语 mon meilleur ami 表结识某人"]
+        ],
+        "y": "connaître 用复合过去时接人表「结识、初次认识」→ connu",
+        "g": "mc-savoir-connaitre"
+      },
+      {
+        "k": "t",
+        "s": "Hier soir, j'ai [su] qu'elle avait obtenu une bourse pour Lyon.",
+        "a": [],
+        "h": "savoir 的复合过去时过去分词（表「得知」）",
+        "z": "昨晚我得知她获得了去里昂的奖学金。",
+        "y": "savoir 在复合过去时中接 que 从句表「得知、获悉」→ su",
+        "g": "mc-savoir-connaitre"
+      },
+      {
+        "s": "— Paul, les invités sont déjà à table ! — Oui, [j'arrive] tout de suite !",
+        "h": "回应他人呼唤",
+        "z": "——保罗，客人们已经入座了！——好的，我马上过来！",
+        "x": [
+          ["je vais", "前文 Paul, les invités sont déjà à table 呼唤回应时，不单用无地点补语的 je vais，须用 j'arrive"],
+          ["je retourne", "retourner 表再去别处，不符合回应呼唤的对话语境"],
+          ["je quitte", "quitter 须带直接宾语，不能单用回应呼唤"]
+        ],
+        "y": "被人叫时回应「我就来 / 马上过来」用 J'arrive ! → j'arrive",
+        "g": "mc-aller-venir-retour"
+      },
+      {
+        "k": "f",
+        "s": "Tu as oublié ton parapluie à la mairie ? Oui, je dois y {retourner} cet après-midi.",
+        "r": [],
+        "z": "你把雨伞忘在市政厅了吗？是的，我今天下午得再去一趟。",
+        "y": "再去说话人此刻不在的别处（由 y 指代 à la mairie）用 retourner；原句正确",
+        "g": "mc-aller-venir-retour"
+      },
+      {
+        "k": "f",
+        "s": "Dimanche après-midi, nous allons {rendre visite nos grands-parents} à Tours.",
+        "r": ["rendre visite à nos grands-parents", "voir nos grands-parents"],
+        "z": "周日下午我们要去图尔看望祖父母。",
+        "y": "rendre visite 后面接人必须带介词 à → rendre visite à nos grands-parents（或直接用 voir nos grands-parents）",
+        "g": "mc-visiter-aller-voir"
+      },
+      {
+        "s": "En rentrant du travail, je vais [passer voir] mon oncle pour lui apporter son courrier.",
+        "z": "下班回家路上，我顺路去看看舅舅，把信带给他。",
+        "x": [
+          ["rendre visite", "rendre visite 接人物 mon oncle 时不能省略介词 à"],
+          ["aller à voir", "后接人物宾语 mon oncle 时 aller voir 直接接人，中间不加介词 à"],
+          ["visiter à", "后接宾语 mon oncle 时 visiter 是直接及物动词，不加介词 à"]
+        ],
+        "y": "日常顺路看望亲友用 passer voir qqn（不加 à）→ passer voir",
+        "g": "mc-visiter-aller-voir"
+      },
+      {
+        "k": "t",
+        "s": "Pendant les vacances, Léa va [rendre visite à] sa tante qui habite à Bordeaux.",
+        "a": [],
+        "h": "较正式的「看望」（rendre visite + 介词）",
+        "z": "假期里，莱娅要去看望住在波尔多的姑姑。",
+        "y": "rendre visite à + 亲友，介词 à 不可省略 → rendre visite à",
+        "g": "mc-visiter-aller-voir"
+      },
+      {
+        "s": "En mai, il fait [bon] sur la terrasse et le jasmin sent très bon.",
+        "z": "五月露台上天气宜人，茉莉花闻起来也很香。",
+        "x": [
+          ["bien", "固定天气表达「天气宜人」用 il fait bon，不用 il fait bien"],
+          ["bonne", "在 il fait bon 中 bon 保持不变形，不变阴性"],
+          ["bons", "固定搭配 il fait bon 不变形，不加复数 -s"]
+        ],
+        "y": "il fait bon 与 sentir bon 中 bon 作不变形副词使用 → bon",
+        "g": "mc-bon-bien-adj-adv"
+      },
+      {
+        "s": "Ce quartier est calme : nos voisins sont des gens [bien].",
+        "h": "表示「正派、人品好」",
+        "z": "这个街区很安静：我们的邻居都是正派人。",
+        "x": [
+          ["biens", "修饰 gens 表品行端正时 bien 不变形，不加复数 -s"],
+          ["bonne", "gens 在此作阳性复数，单数阴性 bonne 性数不符"],
+          ["bonnes", "提示表品行正派用固定搭配 des gens bien，不写 des gens bonnes"]
+        ],
+        "y": "des gens bien 中 bien 作不变形修饰语表品行端正 → bien",
+        "g": "mc-bon-bien-adj-adv"
+      },
+      {
+        "k": "f",
+        "s": "Malgré le froid, l'équipe a {tenu bon} jusqu'à la fin de la course.",
+        "r": [],
+        "z": "尽管天气寒冷，这支队伍一直坚持到比赛结束。",
+        "y": "tenir bon 为固定搭配（「坚持住」），bon 不变形；原句正确",
+        "g": "mc-bon-bien-adj-adv"
+      },
+      {
+        "k": "f",
+        "s": "Mes parents {très aiment} la musique classique et vont souvent au concert.",
+        "r": ["aiment beaucoup"],
+        "z": "我父母非常喜欢古典音乐，经常去听音乐会。",
+        "y": "très 不单独修饰动词 aimer；修饰动词用 beaucoup 并放在变位动词后 → aiment beaucoup",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "k": "f",
+        "s": "Après cette randonnée, j'ai {très beaucoup} envie de me reposer.",
+        "r": ["très", "vraiment", "tellement", "si", "bien"],
+        "z": "徒步之后，我非常想休息一下。",
+        "y": "très 与 beaucoup 不能叠用；avoir envie de 加强程度可用 très、vraiment、tellement 等",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Ce livre est [beaucoup] plus court que le roman précédent.",
+        "z": "这本书比上一本小说短得多。",
+        "x": [
+          ["très", "比较级 plus court 前不能用 très；本题选 beaucoup，bien、nettement 等也可加强"],
+          ["beaucoup de", "beaucoup de 后须接名词，不能修饰比较级 plus court"],
+          ["très beaucoup", "修饰比较级 plus court 时 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "修饰比较级 plus / moins / meilleur / mieux 用 beaucoup 或 bien，不用 très → beaucoup",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Ce professeur est [très] apprécié de ses étudiants pour sa clarté.",
+        "h": "修饰形容词性过去分词",
+        "z": "这位教授讲课清晰，很受学生好评。",
+        "x": [
+          ["beaucoup", "修饰已形容词化的过去分词 apprécié 用 très，不直接用 beaucoup"],
+          ["beaucoup de", "beaucoup de 后须接名词，不能修饰分词 apprécié"],
+          ["très beaucoup", "修饰分词 apprécié 时 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "apprécié 在此处已形容词化，前面用 très 修饰 → très",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "k": "t",
+        "s": "Ce sac à dos est [beaucoup] trop lourd pour un enfant de six ans.",
+        "a": ["bien"],
+        "h": "加强 trop 的副词（beaucoup 或 bien）",
+        "z": "这个背包对一个六岁孩子来说实在太重。",
+        "y": "加强 trop 用 beaucoup 或 bien，不能说 *très trop → beaucoup / bien",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Sur cette avenue calme, il y a [beaucoup de] librairies indépendantes.",
+        "z": "在这条安静的大道上有许多独立书店。",
+        "x": [
+          ["beaucoup des", "泛指数量前用 beaucoup de + 无冠词名词，句中 librairies 并无定冠词限定集合"],
+          ["très de", "后接名词 librairies 表数量时不能用 très 加 de"],
+          ["beaucoup du", "librairies 为复数且表泛指数量，不能用单数缩合 du"]
+        ],
+        "y": "泛指数量用 beaucoup de + 无冠词名词 → beaucoup de",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "k": "f",
+        "s": "Parmi les candidats inscrits, {beaucoup des} étudiants que nous connaissons viennent déjà de cette université.",
+        "r": [],
+        "z": "在已报名的候选人中，我们认识的许多学生原本就来自这所大学。",
+        "y": "后接由定语从句限定出的特定群体（les étudiants que nous connaissons）时，beaucoup de + les 缩合为 beaucoup des 合法；原句正确",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "k": "f",
+        "s": "Après six heures de route sans pause, j'ai {une grande faim}.",
+        "r": [],
+        "z": "连续开车六小时没休息后，我饿得厉害。",
+        "y": "把 faim 扩展为带冠词和形容词的名词短语 une grande faim 同样合法；原句正确",
+        "g": "mc-avoir-tres-etats"
+      },
+      {
+        "k": "f",
+        "s": "Baisse le chauffage, il fait étouffant dans la pièce et {je suis très chaud} !",
+        "r": ["j'ai très chaud"],
+        "z": "把暖气调低吧，屋里闷热得很，我觉得太热了！",
+        "y": "人觉得热用 avoir chaud（je suis chaud 另有口语别义）→ j'ai très chaud",
+        "g": "mc-avoir-tres-etats"
+      },
+      {
+        "k": "t",
+        "s": "Léo [sait] jouer de la guitare, mais ce soir il a mal aux doigts et ne peut pas jouer.",
+        "a": [],
+        "h": "表示学会的技能（现在时）",
+        "z": "莱奥会弹吉他，但今晚手指疼没法弹。",
+        "y": "长期学会的技能用 savoir（当下受身体限制用 pouvoir）→ sait",
+        "g": "mc-savoir-vs-pouvoir"
+      },
+      {
+        "s": "— Je te sers encore un peu de soupe ? — Non, merci, [c'est bon], j'ai assez mangé.",
+        "h": "日常对话表「够啦、行啦」",
+        "z": "——再给你添一点汤吗？——不用，谢谢，够啦，我吃饱了。",
+        "x": [
+          ["c'est bien", "前文问是否添汤且后文 j'ai assez mangé 表示「够、行」，须用 c'est bon 而非评价行为的 c'est bien"],
+          ["c'est bonne", "c'est 后表语保持阳性单数，不随阴性名词 soupe 配合"],
+          ["il est bon", "提示要求日常对话表「够啦、行啦」的固定信号，须用中性 c'est bon"]
+        ],
+        "y": "对话中表示「够啦、行啦、不用再加」用 C'est bon → c'est bon",
+        "g": "mc-cest-bon-bien"
+      },
+      {
+        "k": "f",
+        "s": "Tu as fini de ranger tes affaires ? — Oui, {c'est bon}, on peut y aller !",
+        "r": [],
+        "z": "你收拾好东西了吗？——嗯，搞定啦，我们可以走了！",
+        "y": "C'est bon 在日常口语中常作结束或就绪信号（「行啦、搞定」）；原句正确",
+        "g": "mc-cest-bon-bien"
+      },
+      {
+        "s": "J'aime [bien] le thé vert, mais je préfère encore le café le matin.",
+        "z": "我挺喜欢绿茶，不过早上还是更偏爱咖啡。",
+        "x": [
+          ["bon", "bon 是形容词，不能修饰动词 aime"],
+          ["très", "très 不能单独修饰动词 aime"],
+          ["beaucoup de", "beaucoup de 后须接无冠词名词，不能直接接定冠词 le thé"]
+        ],
+        "y": "对事物表达「挺喜欢」用 aimer bien（修饰动词用副词 bien）→ bien",
+        "g": "mc-aimer-degres"
+      },
+      {
+        "k": "t",
+        "s": "Ma sœur [adore] la cuisine japonaise : elle en mange presque chaque semaine.",
+        "a": [],
+        "h": "对事物表达「酷爱」（adorer 现在时）",
+        "z": "我妹妹酷爱日本料理：她几乎每周都吃。",
+        "y": "对食物等事物表达极度喜爱常用 adorer → adore",
+        "g": "mc-aimer-degres"
+      },
+      {
+        "s": "Hier, il a plu sans arrêt [toute la journée], donc nous sommes restés à la maison.",
+        "z": "昨天雨下了一整天没停，所以我们一直待在家里。",
+        "x": [
+          ["toute la jour", "前文 Hier, il a plu sans arrêt 强调整天过程，jour 为阳性名词，阴性长形须配 journée"],
+          ["tous les jours", "tous les jours 意为「每天」，与句首特指昨天的 Hier 矛盾"],
+          ["chaque jour", "chaque jour 意为「每天」，不能与 Hier 连用表「一整天」"]
+        ],
+        "y": "与 toute la 连用强调整天持续过程，须用阴性长形 journée → toute la journée",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "k": "f",
+        "s": "Mon petit frère fêtera ses {dix années} samedi prochain.",
+        "r": ["dix ans"],
+        "z": "我弟弟下周六要庆祝十岁生日。",
+        "y": "表达年龄只用短形 ans，不用长形 années → dix ans",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "k": "f",
+        "s": "Il a travaillé sur ce dictionnaire pendant {dix longues années}.",
+        "r": [],
+        "z": "他为编纂这部词典工作了漫长的十年。",
+        "y": "数词后带描述性形容词 longues 并强调整段时长时，用长形 années 合法；原句正确",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "k": "f",
+        "s": "L'{an dernier}, notre club a organisé un tournoi très réussi.",
+        "r": [],
+        "z": "去年我们俱乐部举办了一场非常成功的锦标赛。",
+        "y": "l'an dernier 与 l'année dernière 两种说法都常见合法；原句正确",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "s": "Pour relancer ce journal, la rédaction cherche un regard [neuf] sur l'actualité.",
+        "h": "置于名词后，表「有新意的、崭新的」",
+        "z": "为了重振这份报纸，编辑部正在寻找看待时事的新视角。",
+        "x": [
+          ["nouvelle", "前文冠词 un 表明 regard 为阳性单数名词，不能配阴性形式 nouvelle"],
+          ["neuve", "前文冠词 un 表明 regard 为阳性单数名词，不能配阴性形式 neuve"],
+          ["nouvel", "nouvel 仅前置用于元音或哑音 h 开头的阳性单数名词前，不能后置于 regard 之后"]
+        ],
+        "y": "neuf 后置除指全新物品外，也可修饰抽象名词表创新、新颖 → neuf",
+        "g": "mc-neuf-nouveau"
+      },
+      {
+        "k": "t",
+        "s": "Cette jeune architecte propose des idées [neuves] pour économiser l'énergie.",
+        "a": [],
+        "h": "neuf 修饰阴性复数抽象名词 idées（后置）",
+        "z": "这位年轻女建筑师提出了节能的新想法。",
+        "y": "neuf 修饰阴性复数抽象名词 idées 配合写成 neuves → neuves",
+        "g": "mc-neuf-nouveau"
+      },
+      {
+        "s": "Tu peux [amener] ton cousin à notre dîner samedi soir ?",
+        "z": "周六晚上你能带你的表哥来参加我们的晚宴吗？",
+        "x": [
+          ["apporter", "宾语 ton cousin 是人，带人到目的地用 amener，不用带手拿物的 apporter"],
+          ["emporter", "emporter 用于把手拿物带走，与人物 ton cousin 及赴约方向均不符"],
+          ["porter", "宾语 ton cousin 指人，porter 表扛着、抱着，不用于领朋友赴约"]
+        ],
+        "y": "带人前往目的地（赴约、来这里）用 amener → amener",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "s": "Merci pour l'invitation : je vous [apporte] un bouquet de fleurs.",
+        "z": "感谢邀请：我给你们带来一束花。",
+        "x": [
+          ["emmène", "un bouquet de fleurs 是手拿物品，且是带来，不用带人离开的 emmener"],
+          ["emporte", "前文 Merci pour l'invitation 说明登门赠礼，与带走 emporter 方向相反"],
+          ["porte", "宾语 un bouquet de fleurs 配合 Merci pour l'invitation 赠礼语境用 apporter，不用 porter"]
+        ],
+        "y": "把手拿物品带到目的地（主人家）用 apporter → apporte",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "k": "t",
+        "s": "Au restaurant, quand on est pressé, on commande des plats à [emporter].",
+        "a": [],
+        "h": "把餐点「带走」（不定式）",
+        "z": "在餐厅赶时间时，人们会点外带餐。",
+        "y": "把物品带离出发地用 emporter（固定短语 plats à emporter）→ emporter",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "k": "t",
+        "s": "Demain matin, je dois [amener] ma voiture au garage pour la révision.",
+        "a": [],
+        "h": "把可驾驶的车辆开去某处（不定式，amener）",
+        "z": "明天一早我得把车开去修理厂做保养。",
+        "y": "能够驾驶或引导移动的对象（如汽车）可用 amener → amener",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "k": "f",
+        "s": "Chaque matin, j'{apporte} mes deux enfants à l'école avant d'aller au bureau.",
+        "r": ["emmène", "amène"],
+        "z": "每天早上我去上班前先送两个孩子去学校。",
+        "y": "带人去某处不能用带手拿物的 apporter，须用 emmène（或 amène）",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "k": "f",
+        "s": "L'été prochain, mes parents {emmènent} mon petit frère en colonie de vacances.",
+        "r": [],
+        "z": "明年夏天我父母送我弟弟去夏令营。",
+        "y": "带人离开出发地前往别处用 emmener；原句正确",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "s": "Malgré ses écouteurs, Paul [entend] encore le bruit des travaux dans la rue.",
+        "z": "尽管戴着耳机，保罗依然听见街上施工的噪音。",
+        "x": [
+          ["écoute", "前文 Malgré ses écouteurs 表明他戴着耳机并非刻意去听施工噪音，声音被动入耳须用 entendre 而非主动动作 écouter"],
+          ["regarde", "宾语 le bruit des travaux 是听觉噪音，且前文涉及 écouteurs，不能用视觉动词 regarder"],
+          ["voit", "宾语 le bruit des travaux 是听觉噪音，不能用视觉动词 voir"]
+        ],
+        "y": "无意中听见自然入耳的声音用 entendre → entend",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "s": "Ne parle pas si fort : [j'écoute] les informations à la radio.",
+        "z": "别这么大声说话：我正在听广播新闻。",
+        "x": [
+          ["j'entends", "前文 Ne parle pas si fort 表明说话人正在专心收听广播，须用主动动作 écouter"],
+          ["je regarde", "后文 à la radio 是声音广播，不用视觉动词 regarder"],
+          ["je vois", "后文 à la radio 是听觉媒介，不能用 voir"]
+        ],
+        "y": "主动集中注意力听广播用 écouter（直接接宾语）→ j'écoute",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "s": "Regarde bien cette affiche : tu [vois] le numéro de téléphone en bas ?",
+        "z": "仔细看这张海报：你看见底部的电话号码吗？",
+        "x": [
+          ["regardes", "前文 Regarde bien 已让对方去注视，问句询问视觉接收的结果，须用 voir"],
+          ["entends", "affiche 与 numéro de téléphone 是视觉对象，不能用听觉动词 entendre"],
+          ["écoutes", "affiche 是视觉对象，不能用 écouter"]
+        ],
+        "y": "主动注视用 regarder，问是否看见结果用 voir → vois",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "k": "t",
+        "s": "Vendredi soir, nous allons [voir] un film au cinéma du quartier.",
+        "a": [],
+        "h": "去影院看电影的常用动词（不定式）",
+        "z": "周五晚上我们去社区电影院看一部电影。",
+        "y": "去影院看电影或看演出习惯搭配 voir un film → voir",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "k": "f",
+        "s": "Chaque matin en préparant le café, j'{écoute à} la radio.",
+        "r": ["écoute"],
+        "z": "每天早上煮咖啡时我都听广播。",
+        "y": "écouter 是直接及物动词，直接接宾语 la radio，不加介词 à → écoute",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "k": "f",
+        "s": "Est-ce que tu as déjà {entendu parler de} cette exposition au Louvre ?",
+        "r": [],
+        "z": "你听说过卢浮宫的这场展览吗？",
+        "y": "「听说某事 / 某人」固定搭配 entendre parler de；原句正确",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "s": "À cause d'un nouveau poste, Paul [quitte] Paris à la fin du mois.",
+        "z": "因为换了新岗位，保罗月底要离开巴黎。",
+        "x": [
+          ["part", "partir 不能直接接地点宾语 Paris，须加介词 de"],
+          ["sort", "sortir 不能直接接离开的城市 Paris，须加介词 de"],
+          ["va", "aller 不能直接接地点名词 Paris，且与离开语义相反"]
+        ],
+        "y": "直接接离开的地点作直接宾语（无介词）须用 quitter → quitte",
+        "g": "mc-partir-sortir-quitter"
+      },
+      {
+        "s": "Ma cousine [part] pour le Canada dimanche matin.",
+        "z": "我表姐周日早上动身去加拿大。",
+        "x": [
+          ["quitte", "后文有介词 pour 引出目的地 le Canada，quitter 只接离开的直接宾语，不接 pour"],
+          ["sort", "sortir 不接 pour + 目的地国家表动身启程"],
+          ["reste", "rester 表停留在某处，不能接 pour 表启程前往"]
+        ],
+        "y": "partir pour + 目的地表示「动身前往某地」→ part",
+        "g": "mc-partir-sortir-quitter"
+      },
+      {
+        "k": "t",
+        "s": "Vendredi soir, nous [sortons] avec des amis dans un petit bistrot.",
+        "a": [],
+        "h": "表「外出消遣」（sortir 现在时）",
+        "z": "周五晚上我们和朋友一起去一家小酒馆聚会。",
+        "y": "与朋友外出消遣、聚会用 sortir → sortons",
+        "g": "mc-partir-sortir-quitter"
+      },
+      {
+        "k": "f",
+        "s": "Dépêche-toi, je {pars la maison} dans cinq minutes !",
+        "r": ["quitte la maison", "pars de la maison"],
+        "z": "快点，我五分钟后就离开家！",
+        "y": "partir 不直接接离开的地点作宾语，应改用 quitter la maison 或加 de 写成 pars de la maison",
+        "g": "mc-partir-sortir-quitter"
+      },
+      {
+        "k": "x",
+        "q": "Elle quitte Lyon demain matin.",
+        "s": "Elle part de Lyon demain matin.",
+        "a": [
+          "Elle part de Lyon demain matin.",
+          "Demain matin, elle part de Lyon."
+        ],
+        "h": "用 partir 改写，保留起点 Lyon",
+        "z": "她明天一早从里昂出发。",
+        "y": "quitter + 地点改用 partir 时，须加介词 de 引出起点 → Elle part de Lyon demain matin.",
+        "g": "mc-partir-sortir-quitter"
+      },
+      {
+        "s": "J'ai [rencontré] mon meilleur ami pour la première fois en première année de fac.",
+        "z": "我是在大学一年级第一次结识我的挚友的。",
+        "x": [
+          ["retrouvé", "后文 pour la première fois 表明是初次结识，不能用表重逢的 retrouver"],
+          ["su", "savoir 不能直接接人物宾语 mon meilleur ami"],
+          ["quitté", "quitter 表离开，与 pour la première fois 初次结识语境矛盾"]
+        ],
+        "y": "初次结识某人用 rencontrer → rencontré",
+        "g": "mc-rencontrer-retrouver"
+      },
+      {
+        "s": "J'ai enfin [retrouvé] mes lunettes sous le canapé !",
+        "z": "我终于在沙发底下找回我的眼镜了！",
+        "x": [
+          ["rencontré", "找回丢失的物品 mes lunettes 须用 retrouver，不用 rencontrer"],
+          ["visité", "宾语 mes lunettes 是遗失物品，visiter 用于参观地方，不用于找回物品"],
+          ["quitté", "quitter 表离开，与 enfin 找回物品的语义矛盾"]
+        ],
+        "y": "找回丢失的物品（以及与熟人重逢会合）用 retrouver → retrouvé",
+        "g": "mc-rencontrer-retrouver"
+      },
+      {
+        "k": "t",
+        "s": "Après cinq ans à l'étranger, je [retrouve] enfin ma famille à la gare.",
+        "a": [],
+        "h": "表「重逢、再次相聚」（retrouver 现在时）",
+        "z": "在国外待了五年后，我终于在火车站与家人重逢。",
+        "y": "与久别亲友重逢会合用 retrouver → retrouve",
+        "g": "mc-rencontrer-retrouver"
+      },
+      {
+        "k": "f",
+        "s": "Demain matin, le chef de projet {rencontre} les nouveaux clients au siège.",
+        "r": [],
+        "z": "明早项目负责人在总部会见新客户。",
+        "y": "rencontrer 不仅用于偶遇或初识，也常用于正式约见、商务会晤；原句正确",
+        "g": "mc-rencontrer-retrouver"
+      },
+      {
+        "s": "Mon grand-père [apprend] à jouer aux échecs à ma petite sœur chaque dimanche.",
+        "z": "我爷爷每个星期天教我妹妹下国际象棋。",
+        "x": [
+          ["étudie", "étudier 不能接 à jouer 与 à ma petite sœur 表示「教某人」"],
+          ["sait", "savoir 不能接间接宾语 à ma petite sœur 表示「教」"],
+          ["connaît", "connaître 不能接动词不定式 à jouer"]
+        ],
+        "y": "apprendre à + 不定式 + à qqn 表示「教某人做某事」→ apprend",
+        "g": "mc-apprendre-enseigner"
+      },
+      {
+        "s": "Madame Laurent [enseigne] les mathématiques au lycée depuis quinze ans.",
+        "h": "正式职业任教",
+        "z": "洛朗女士在高中教数学十五年了。",
+        "x": [
+          ["sait", "后文 au lycée depuis quinze ans 与提示指在校任教职业，并非个人掌握技能"],
+          ["connaît", "后文 au lycée depuis quinze ans 指在学校任教授课，connaître 只表熟悉了解"],
+          ["comprend", "后文 au lycée depuis quinze ans 指在校任教，comprendre 表理解而非教授学科"]
+        ],
+        "y": "职业或学校里的学科教学用 enseigner → enseigne",
+        "g": "mc-apprendre-enseigner"
+      },
+      {
+        "k": "t",
+        "s": "Depuis septembre, Lucas [apprend] le japonais avec une professeure.",
+        "a": [],
+        "h": "自己学习（apprendre 现在时）",
+        "z": "从九月起，卢卡斯跟着一位女老师学日语。",
+        "y": "不带间接宾语人时，apprendre qqch 表示自己学习 → apprend",
+        "g": "mc-apprendre-enseigner"
+      },
+      {
+        "k": "f",
+        "s": "Elle {apprend} la natation à des enfants de six ans tous les mercredis.",
+        "r": [],
+        "z": "她每周三教六岁的孩子们游泳。",
+        "y": "apprendre qqch à qqn 表示「教某人某事」；原句正确",
+        "g": "mc-apprendre-enseigner"
+      },
+      {
+        "s": "Excusez-moi, puis-je vous [poser] une question sur cet horaire ?",
+        "z": "打扰一下，我可以问您一个关于这个时刻表的问题吗？",
+        "x": [
+          ["demander", "法语里「提问题」固定搭配 poser une question，不能用 demander 搭配 question"],
+          ["faire", "搭配 une question 固定用 poser，不用 faire"],
+          ["dire", "不能用 dire 搭配 une question 表提问"]
+        ],
+        "y": "提问固定搭配 poser une question（à qqn）→ poser",
+        "g": "mc-poser-question"
+      },
+      {
+        "s": "Perdus dans le vieux quartier, les touristes [demandent] leur chemin à un passant.",
+        "z": "游客们在老城区迷路了，于是向一位路人问路。",
+        "x": [
+          ["posent", "poser 用于搭配 une question，询问具体路径 leur chemin 须用 demander"],
+          ["savent", "前文 Perdus 说明游客迷路了，需要询问而非已经知道"],
+          ["visitent", "visiter 用于参观景点，不能接 leur chemin"]
+        ],
+        "y": "直接接具体询问或请求的内容（leur chemin）用 demander → demandent",
+        "g": "mc-poser-question"
+      },
+      {
+        "k": "t",
+        "s": "À la fin de la conférence, le public peut [poser] des questions à l'auteur.",
+        "a": [],
+        "h": "「提问」固定动词（不定式）",
+        "z": "讲座结束时，听众可以向作者提问。",
+        "y": "搭配 des questions 固定用动词 poser → poser",
+        "g": "mc-poser-question"
+      },
+      {
+        "k": "f",
+        "s": "Pendant le cours, un étudiant a voulu {demander une question} au professeur.",
+        "r": ["poser une question"],
+        "z": "上课时，一名学生想向老师提一个问题。",
+        "y": "不能直译成 demander une question，提问固定用 poser une question",
+        "g": "mc-poser-question"
+      },
+      {
+        "s": "Pendant les vacances, nous [passons] beaucoup de temps avec nos grands-parents.",
+        "z": "假期里，我们花很多时间陪伴祖父母。",
+        "x": [
+          ["dépensons", "后文 avec nos grands-parents 表达假期中性陪伴与度过时间，须用 passer；dépenser 接时间偏「耗费、消耗」义，与陪伴亲人的度过义不符"],
+          ["payons", "payer 用于支付款项，不能接 beaucoup de temps"],
+          ["coûtons", "coûter 主语通常是花钱的事物，不用于人度过时间"]
+        ],
+        "y": "中性度过、陪伴时间用 passer（passer du temps）→ passons",
+        "g": "mc-passer-depenser"
+      },
+      {
+        "s": "Pour rénover la cuisine, ils ont [dépensé] plus de trois mille euros.",
+        "z": "为了翻新厨房，他们花了三千多欧元。",
+        "x": [
+          ["passé", "宾语 trois mille euros 是金钱，花钱须用 dépenser 而非花时间的 passer"],
+          ["resté", "rester 是不及物动词，不能接金钱数额作宾语"],
+          ["habité", "habiter 表居住，不能接金钱数额 trois mille euros"]
+        ],
+        "y": "花费金钱或预算用 dépenser → dépensé",
+        "g": "mc-passer-depenser"
+      },
+      {
+        "k": "t",
+        "s": "Chaque week-end, il [passe] deux heures à cuisiner pour ses amis.",
+        "a": [],
+        "h": "花费时间（passer 现在时）",
+        "z": "每个周末他花两小时为朋友们做饭。",
+        "y": "花费时间做某事用 passer + 时间 + à + 不定式 → passe",
+        "g": "mc-passer-depenser"
+      },
+      {
+        "k": "f",
+        "s": "Samedi dernier, nous avons {dépensé} toute l'après-midi au musée d'Orsay.",
+        "r": ["passé"],
+        "z": "上周六我们在奥赛博物馆度过了整个下午。",
+        "y": "在博物馆度过整个下午（toute l'après-midi au musée d'Orsay）表「度过、停留」义，须用 passer；dépenser 接时间偏「耗费、消耗」义，与该语境不符 → passé",
+        "g": "mc-passer-depenser"
+      },
+      {
+        "k": "f",
+        "s": "À l'hôpital, le médecin {visite} ses patients chaque matin dès huit heures.",
+        "r": [],
+        "z": "在医院里，医生每天早上八点起巡视病人。",
+        "y": "医生巡诊、探视等职业语境中 visiter + 人合法，读到能认；原句正确",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "À Bruxelles, un collègue belge demande naturellement : « Tu {sais} m'aider à porter ce carton ? »",
+        "r": [],
+        "z": "在布鲁塞尔，一位比利时同事自然地问：「你能帮我搬一下这个纸箱吗？」",
+        "y": "比利时法语地区用法中 savoir 可表客观条件能力，读到能认；原句正确",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce roman du XIXe siècle, le héros marche {tout le jour} à travers la forêt.",
+        "r": [],
+        "z": "在这部十九世纪小说里，主人公整日穿行在森林中。",
+        "y": "文学表达 tout le jour 为词典收录用法，意为「整日」，读到能认；原句正确",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "s": "Dans ce récit littéraire, après une longue marche dans la neige, le voyageur a [grand-faim].",
+        "h": "无冠词加强表达",
+        "z": "在这篇文学叙事中，在雪地里长途跋涉之后，旅人饥肠辘辘。",
+        "x": [
+          ["beaucoup faim", "前文 le voyageur a 引出感受短语，不能用 beaucoup 直接修饰"],
+          ["grande faim", "提示指无冠词的固定复合表达，须连字符且不加阴性 -e 写作 grand-faim"],
+          ["très beaucoup faim", "前文 le voyageur a 后不能把 très 与 beaucoup 叠用"]
+        ],
+        "y": "avoir grand-faim / grand-peur 为典雅加强表达，读到能认 → grand-faim",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "L'orage approche : je vais vite {rentrer} la voiture dans le garage.",
+        "r": [],
+        "z": "暴风雨快来了：我赶紧把车停进车库。",
+        "y": "rentrer 作及物动词可表「把……拿进屋 / 停进车库」，读到能认；原句正确",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Fais attention à la poêle, il faut {retourner} la crêpe avant qu'elle ne brûle.",
+        "r": [],
+        "z": "留意煎锅，得在可丽饼煎糊前翻面。",
+        "y": "retourner 作及物动词可表「翻转、翻面」，读到能认；原句正确",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "s": "Salut Théo, ça fait longtemps ! [Quoi de neuf] depuis l'été dernier ?",
+        "h": "固定日常问候：「有什么新鲜事？」",
+        "z": "嗨泰奥，好久不见！从去年夏天以来有什么新鲜事？",
+        "x": [
+          ["Quoi de neuve", "提示为固定日常问候，后接 depuis l'été dernier 时保持阳性单数，不变成阴性"],
+          ["Quoi neuf", "提示为固定日常问候，quoi 与形容词之间不能省略介词 de"],
+          ["Qui de neuf", "提示询问新鲜事，须用疑问代词 quoi，不能用指人的 qui"]
+        ],
+        "y": "Quoi de neuf ? 为固定日常问候（「有什么新鲜事」），读到能认 → Quoi de neuf",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Dans un registre soutenu, on peut répondre : « J'{entends bien} vos réserves, mais le délai reste fixe. »",
+        "r": [],
+        "z": "在正式语体里，可以回应道：「我充分理解您的顾虑，但期限保持不变。」",
+        "y": "entendre 在正式语体里可表「理解、明白、打算」，读到能认；原句正确",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Entre amis, on entend souvent : « On va au concert ce soir, tu {es chaud} ? »",
+        "r": [],
+        "z": "朋友之间常能听见：「今晚我们去听音乐会，你有兴致吗？」",
+        "y": "être chaud 以人作主语在熟人对话中表「跃跃欲试、有兴致」，读到能认；原句正确",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "s": "Ce n'est qu'un collègue rencontré le mois dernier, pas un amour : je l'[aime bien], sans plus.",
+        "z": "他只是上个月认识的一位同事，并非恋人：我对他挺有好感，仅此而已。",
+        "x": [
+          ["aime", "前文 pas un amour 与后文 sans plus 排除深爱，对人直接用不加副词的 aimer 程度过强，与语境矛盾"],
+          ["aime bon", "前文 je l' 后修饰动词须用副词 bien，形容词 bon 不能修饰动词"],
+          ["aime très", "前文 je l' 后修饰动词表达对 collègue 的好感时，très 不能单独修饰动词"]
+        ],
+        "y": "对人表达友善但非深爱的「有好感」用 aimer bien（弱于不加副词的 aimer）→ aime bien",
+        "g": "mc-aimer-degres"
+      },
+      {
+        "s": "Je ne suis pas amoureux de Clara, mais c'est ma meilleure amie depuis dix ans : je l'[aime beaucoup].",
+        "z": "我并没有爱上克拉拉，但她是我十年的挚友：我很喜欢她。",
+        "x": [
+          ["aime très beaucoup", "前文 je l' 后修饰动词表达对 meilleure amie 的喜爱程度时，程度副词 très 与 beaucoup 不能叠用"],
+          ["aime très", "前文 je l' 后修饰动词表达对 meilleure amie 的情谊时，très 不能单独修饰动词"],
+          ["aime beaucoup de", "前文 je l' 后动词位于句末，后无名词，不能加介词 de 写成 beaucoup de"]
+        ],
+        "y": "对挚友表达深厚友情时常用 aimer beaucoup（修饰动词不用 très，不叠用 très beaucoup，句末无名词不加 de）→ aime beaucoup",
+        "g": "mc-aimer-degres"
+      },
+      {
+        "s": "Le festival de cinéma [a lieu] chaque année en mai à Cannes.",
+        "z": "戛纳电影节每年五月举行。",
+        "x": [
+          ["est lieu", "主语 Le festival de cinéma 后接 chaque année 表「举行」，固定用轻动词短语 avoir lieu，不用 être"],
+          ["fait lieu", "主语 Le festival de cinéma 表「举行、举办」固定搭配 avoir lieu，不用 faire"],
+          ["va lieu", "主语 Le festival de cinéma 后表「举行」用 avoir lieu，aller 不能接无冠词名词 lieu"]
+        ],
+        "y": "「举行、发生」用无冠词固定短语 avoir lieu → a lieu",
+        "g": "mc-avoir-etats"
+      },
+      {
+        "s": "Depuis notre déménagement dans cette maison calme, nous sommes [bien] ici.",
+        "h": "表达「感到舒适、惬意」",
+        "z": "搬进这栋安静的房子后，我们在这里住得很舒心。",
+        "x": [
+          ["biens", "在 être bien 中 bien 保持不变形，不随复数主语 nous 加 -s"],
+          ["bons", "提示表达居住感受「舒适、惬意」，固定用 être bien，bons 表「善良 / 擅长」与语境不符"],
+          ["bonnes", "提示表达「舒适、惬意」须用不变形的 bien，不能随主语变化为阴性复数 bonnes"]
+        ],
+        "y": "être bien 中 bien 作不变形表语表示人状态舒适惬意 → bien",
+        "g": "mc-bon-bien-adj-adv"
+      },
+      {
+        "s": "Quand on entre dans la boulangerie le matin, les croissants chauds sentent [bon].",
+        "z": "早上走进面包店时，热腾腾的可颂闻起来很香。",
+        "x": [
+          ["bons", "在 sentent 后 bon 作副词修饰动词，不随复数主语 croissants chauds 加 -s"],
+          ["bien", "主语 les croissants chauds 配动词 sentent 表「闻起来很香」，固定搭配 sentir bon，不用 bien"],
+          ["bonne", "主语 les croissants chauds 配动词 sentent 时 bon 作不变形副词，不变成阴性 bonne"]
+        ],
+        "y": "sentir bon 中 bon 作不变形副词修饰动词 sentir → bon",
+        "g": "mc-bon-bien-adj-adv"
+      },
+      {
+        "s": "Avec ce nouvel itinéraire, la route est [bien] meilleure qu'avant.",
+        "z": "换了这条新路线后，路况比以前好得多。",
+        "x": [
+          ["très", "修饰比较级 meilleure 不能用 très；本题选 bien，beaucoup、nettement 等也可加强"],
+          ["bon", "bon 是形容词，不能修饰比较级 meilleure"],
+          ["biens", "副词 bien 修饰比较级 meilleure 时保持不变形，不加复数 -s"]
+        ],
+        "y": "修饰比较级（plus / moins / meilleur / mieux）可用 bien 或 beaucoup，不用 très → bien",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Après trois heures dans le vent, j'ai [si] froid que mes mains tremblent.",
+        "z": "在风里待了三个小时后，我冷得双手发抖。",
+        "x": [
+          ["beaucoup", "感受短语 avoir froid 加强程度标准语不用 beaucoup，且不能与后文 que 从句搭配"],
+          ["très", "后文有结果从句 que mes mains tremblent，表「如此……以致」须用 si（或 tellement），très 不引出 que 从句"],
+          ["beaucoup de", "avoir froid 是无冠词感受短语，中间不能插 beaucoup de"]
+        ],
+        "y": "感受短语 avoir froid 除 très 外，也可用 si / tellement（配 que 结果从句）加强 → si",
+        "g": "mc-avoir-tres-etats"
+      },
+      {
+        "k": "f",
+        "s": "J'ai {tellement} envie de dormir après ce voyage de nuit !",
+        "r": [],
+        "z": "经过这趟夜间旅行，我实在太想睡觉了！",
+        "y": "感受短语 avoir envie de 除 très 外，也可用 tellement 加强程度；原句正确",
+        "g": "mc-avoir-tres-etats"
+      },
+      {
+        "k": "f",
+        "s": "Dormir huit heures par nuit, {c'est bon} pour la santé et pour la mémoire.",
+        "r": [],
+        "z": "每晚睡足八小时对健康和记忆力都有益。",
+        "y": "在表达「对健康有益」的语境下，c'est bon pour la santé 侧重身体益处（与侧重肯定习惯的 c'est bien 存在重叠）；原句正确",
+        "g": "mc-cest-bon-bien"
+      },
+      {
+        "k": "f",
+        "s": "L'{année dernière}, notre école a ouvert une nouvelle médiathèque.",
+        "r": [],
+        "z": "去年，我们学校新开了一座多媒体图书馆。",
+        "y": "表达「去年」时 l'année dernière 与 l'an dernier 均常见合法；原句正确",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "k": "f",
+        "s": "Dans une conversation familière entre amis, on entend souvent : « Tu {amènes} le dessert ce soir ? »",
+        "r": [],
+        "z": "朋友间随意聊天时常能听到：「你今晚带甜点来吗？」",
+        "y": "日常熟人口语中常听见用 amener 搭配随身物品（正式写作仍推荐 apporter）；在明确标出的口语语境下原句正确",
+        "g": "mc-amener-apporter"
+      },
+      {
+        "s": "Ne dérange pas Lucas maintenant : il [regarde] un documentaire passionnant à la télévision.",
+        "z": "现在别打扰卢卡斯：他正在电视上看一部扣人心弦的纪录片。",
+        "x": [
+          ["voit", "前文 Ne dérange pas Lucas maintenant 与 à la télévision 表明他正在专心看电视节目，须用主动动作 regarder 而非被动看见 voir"],
+          ["écoute", "宾语 un documentaire à la télévision 是视觉电视节目，不单纯用听觉动词 écouter"],
+          ["regarde à", "regarder 是直接及物动词，直接接宾语 un documentaire，中间不加介词 à"]
+        ],
+        "y": "有意识地专心观看（尤其是电视或屏幕节目）用直接及物动词 regarder → regarde",
+        "g": "mc-voir-entendre-sens"
+      },
+      {
+        "k": "t",
+        "s": "À dix-huit heures, les employés [sortent] du bâtiment par la porte principale.",
+        "a": [],
+        "h": "表「从室内出来」（sortir 现在时）",
+        "z": "十八点时，员工们从主门走出大楼。",
+        "y": "从封闭空间或室内出来用 sortir de → sortent",
+        "g": "mc-partir-sortir-quitter"
+      },
+      {
+        "k": "f",
+        "s": "À Montréal, il est tout à fait usuel de dire : « Dimanche, je vais {visiter} ma grand-mère. »",
+        "r": [],
+        "z": "在蒙特利尔，这样说十分常见：「星期天我要去看望外婆。」",
+        "y": "在加拿大、比利时、瑞士等法语区，visiter + 亲友属地域合法用法，读到能认；原句正确",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Dans ce récit d'aventure, les marins avaient {grand-soif} après trois jours en mer.",
+        "r": [],
+        "z": "在这部冒险故事里，水手们在海上漂泊三天后干渴难耐。",
+        "y": "书面语固定加强表达 avoir grand-soif（连字符，grand 不加阴性 -e），读到能认；原句正确",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Dans cette nouvelle classique, la voyageuse eut {grand-peur} en entendant le tonnerre.",
+        "r": [],
+        "z": "在这篇古典短篇小说里，女旅人听见雷声时大为惊恐。",
+        "y": "书面语固定加强表达 avoir grand-peur（连字符，grand 不加阴性 -e），读到能认；原句正确",
+        "g": "mc-visiter-savoir-variants",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Lors de l'entretien, le recruteur {était très froid}, sans sourire une seule fois.",
+        "r": [],
+        "z": "面试时，招聘官态度非常冷淡，一次也没笑过。",
+        "y": "人作主语时 être froid 表示性格或态度冷淡（区别于感觉冷的 avoir froid），读到能认；原句正确",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "k": "f",
+        "s": "Après six mois de chantier, cet ancien théâtre a été {remis à neuf}.",
+        "r": [],
+        "z": "经过六个月施工，这座老剧院焕然一新。",
+        "y": "固定短语 remettre à neuf 表示「翻新如初」（neuf 保持阳性单数不变），读到能认；原句正确",
+        "g": "mc-verb-secondary-senses",
+        "tier": "detail"
+      },
+      {
+        "s": "Il est déjà minuit passé : il est [bien] trop tard pour l'appeler maintenant.",
+        "z": "已经过了午夜：现在给他打电话实在太晚了。",
+        "x": [
+          ["très", "后接副词 trop 修饰 tard 时不能用 très；本题选 bien，beaucoup、un peu 等也可修饰 trop"],
+          ["bon", "后接副词 trop 修饰 tard 时，形容词 bon 不能修饰副词，此处应选副词 bien"],
+          ["biens", "后接副词 trop 时副词 bien 保持不变形，不加复数 -s"]
+        ],
+        "y": "加强 trop 时可用 bien（bien trop）或 beaucoup（beaucoup trop），不用 très → bien",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Le trajet en train de nuit coûte [beaucoup] moins cher que le même trajet en avion.",
+        "z": "这趟夜班火车行程比同样路程坐飞机便宜得多。",
+        "x": [
+          ["très", "后接比较级 moins cher 不能用 très 修饰；本题选 beaucoup，bien、nettement 等也可加强"],
+          ["beaucoup de", "后接比较级 moins cher 而非名词，不能加介词 de 写成 beaucoup de"],
+          ["très beaucoup", "后接比较级 moins cher 时程度副词 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "修饰比较级 moins（以及 plus / meilleur / mieux）不能用 très；本题选 beaucoup，bien、nettement 等也可加强 → beaucoup",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Depuis qu'il dort huit heures par nuit, il travaille [beaucoup] mieux en classe.",
+        "z": "自从每晚睡足八小时以来，他在课堂上的表现好得多。",
+        "x": [
+          ["très", "后接副词比较级 mieux 不能用 très 修饰；本题选 beaucoup，bien、nettement 等也可加强"],
+          ["beaucoup de", "后接副词比较级 mieux 而非名词，不能加介词 de 写成 beaucoup de"],
+          ["très beaucoup", "后接副词比较级 mieux 时程度副词 très 与 beaucoup 不能叠用"]
+        ],
+        "y": "修饰副词比较级 mieux 不能用 très；本题选 beaucoup，bien、nettement 等也可加强 → beaucoup",
+        "g": "mc-tres-beaucoup"
+      },
+      {
+        "s": "Dimanche, il a neigé sans interruption [toute la matinée] avant l'éclaircie de midi.",
+        "z": "周日整个上午都在不停下雪，直到中午才放晴。",
+        "x": [
+          ["toute la matin", "前文 Dimanche, il a neigé sans interruption 强调整段上午过程，matin 为阳性短形，搭配阴性 toute la 须用长形 matinée"],
+          ["tous les matins", "tous les matins 表示频率「每天早上」，与句首特指单次事件的 Dimanche, il a neigé 矛盾"],
+          ["chaque matin", "chaque matin 表示频率「每天早上」，与句首特指单个周日的 Dimanche, il a neigé 矛盾"]
+        ],
+        "y": "强调整段上午持续过程且配 toute la 时须用阴性长形 matinée（频率才用 tous les matins / chaque matin）→ toute la matinée",
+        "g": "mc-an-jour-duree"
+      },
+      {
+        "s": "Après cinq ans dans son ancien studio, Marc s'installe dans ce [nouvel] appartement construit en 1980.",
+        "z": "在旧单间住了五年后，马克搬进这套建于 1980 年的新换公寓。",
+        "x": [
+          ["nouveau", "后接以元音开头的阳性单数名词 appartement，前置时须用 nouvel 而非 nouveau"],
+          ["nouvelle", "前文指示限定词 ce 与后文名词 appartement 均为阳性单数，不能配阴性形式 nouvelle"],
+          ["neuf", "形容词位于名词 appartement 之前且后文 construit en 1980 表明并非全新建造，须用前置 nouvel，neuf 须后置且表全新"]
+        ],
+        "y": "表示「新换的」在以元音或哑音 h 开头的阳性单数名词（如 appartement）前须用前置形式 nouvel → nouvel",
+        "g": "mc-neuf-nouveau"
+      }
+    ]
+  }
+}

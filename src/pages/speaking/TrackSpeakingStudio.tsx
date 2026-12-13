@@ -10,7 +10,7 @@ import {
   type InterlocutorTurn,
   type TrackSpeakingGradeResult,
 } from "../../ai/tasks/speaking-tracks";
-import { useGrammar } from "../../atlas/grammar";
+import { useGrammarMeta } from "../../atlas/grammar";
 import { stopAudio } from "../../lib/audio";
 import { clock } from "../../lib/exam";
 import {
@@ -102,7 +102,7 @@ export function TrackSpeakingStudio({
   onExit: () => void;
 }) {
   const ai = useAiConfig();
-  const { data: grammar } = useGrammar();
+  const { data: grammar } = useGrammarMeta();
   const examLog = useStore((s) => s.progress.examLog);
   const keptNotes = useStore((s) => s.progress.essayNotes);
 
@@ -112,10 +112,6 @@ export function TrackSpeakingStudio({
   );
   const pointTitle = useMemo(
     () => new Map((grammar?.points ?? []).map((p) => [p.id, p.title])),
-    [grammar],
-  );
-  const grammarPoints = useMemo(
-    () => (grammar?.points ?? []).map((p) => ({ id: p.id, title: p.title })),
     [grammar],
   );
 
@@ -569,7 +565,6 @@ export function TrackSpeakingStudio({
             t2Turns,
             t3Transcript: t3Text,
             typed: isTyped,
-            points: grammarPoints,
             acoustics,
             phonoScore5,
           },
@@ -605,7 +600,6 @@ export function TrackSpeakingStudio({
             secATurns,
             secBTurns,
             typed: isTyped,
-            points: grammarPoints,
             acoustics,
             phonoScore5,
           },

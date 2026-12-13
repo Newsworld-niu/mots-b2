@@ -449,6 +449,10 @@
           {
             "point": "cause-consequence",
             "rule": "cc-dou-aussi-inv"
+          },
+          {
+            "point": "adverbes",
+            "rule": "adv-front-inversion"
           }
         ]
       }
@@ -843,7 +847,20 @@
       "from": [
         "F-R17",
         "A-69"
-      ]
+      ],
+      "cross": {
+        "topic": "a-peine-fronted-inversion",
+        "owner": {
+          "point": "registre-inversion",
+          "rule": "ri-a-peine-que"
+        },
+        "peers": [
+          {
+            "point": "adverbes",
+            "rule": "adv-front-inversion"
+          }
+        ]
+      }
     },
     {
       "id": "a-peine-tenses",

@@ -133,13 +133,21 @@ const LOCKED_WRONG = [
   // imperatif: r3 imp-irreg, r11 moi-toi-en
   "imperatif r3 *aies",
   "imperatif r11 *Donne-moi-en",
-  // preposition batch (tiered points): mots-confondus r1 mc-savoir-connaitre, r3 mc-visiter-aller-voir, r4 mc-bon-bien-adj-adv, r5 mc-tres-beaucoup; nombres-temps r2 nt-date-weekday, r8 nt-frequency-tous-par
+  // preposition batch (tiered points): mots-confondus r1 mc-savoir-connaitre, r3 mc-visiter-aller-voir, r4 mc-bon-bien-adj-adv, r5 mc-tres-beaucoup, r6 mc-avoir-tres-etats, r10 mc-an-jour-duree, r14 mc-partir-sortir-quitter, r17 mc-poser-question; nombres-temps r2 nt-date-weekday, r8 nt-frequency-tous-par
   "mots-confondus r1 *Je connais nager",
   "mots-confondus r1 *Je connais qu'il est parti",
-  "mots-confondus r3 *Je visite mes amis",
+  "mots-confondus r3 *rendre visite ses parents",
   "mots-confondus r4 *elle conduit rapide",
+  "mots-confondus r5 *très aimer",
+  "mots-confondus r5 *très plus",
+  "mots-confondus r5 *très trop",
   "mots-confondus r5 *très beaucoup",
   "mots-confondus r5 *beaucoup intéressant",
+  "mots-confondus r6 *J'ai beaucoup faim",
+  "mots-confondus r10 *Il a vingt années",
+  "mots-confondus r10 *toute la jour",
+  "mots-confondus r14 *Je pars la maison",
+  "mots-confondus r17 *demander une question",
   "nombres-temps r2 *le deuxième mai",
   "nombres-temps r8 *chaque deux jours",
   "nombres-temps r8 *trois fois dans une semaine",
@@ -209,8 +217,15 @@ const LOCKED_WRONG = [
   "indefinis r3 *plusieurs de guides",
   "indefinis r4 *Je n'ai pas reçu aucun courrier",
   "indefinis r10 *des tels",
-  // preposition batch (tiered point): adverbes r2 adv-irregular-common; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r5 oc-quel-que-soit, but r4 but-maniere-facon-sorte
-  "adverbes r2 *très aimer",
+  // preposition batch (tiered point): adverbes r0 adv-ment-basic, r1 adv-ant-ent, r3 adv-position-basic, r6 adv-position-long-place-time, r7 adv-position-inf-neg, r10 adv-degree-intensifiers; clause batch: cause-consequence r5 cc-degree-avoir-state, opposition-concession r5 oc-quel-que-soit, but r4 but-maniere-facon-sorte
+  "adverbes r0 *aiséement",
+  "adverbes r1 *prudentement",
+  "adverbes r1 *lentemment",
+  "adverbes r3 *Il souvent vient",
+  "adverbes r3 *Je le bien connais",
+  "adverbes r6 *Il a hier appelé ses parents",
+  "adverbes r7 *ne bien pas comprendre",
+  "adverbes r10 *très plus grand",
   "cause-consequence r5 *tellement de faim",
   "opposition-concession r5 *quelque soit",
   "but r4 *de manière de",
@@ -226,13 +241,13 @@ const LOCKED_WRONG = [
   "lieu r10 *à travers de",
   "modaux r4 *je suis failli",
   "modaux r10 *Peux-je",
-  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r7 sp-passive, r8 sp-same-subject-inf; participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
+  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation, r1 cp-si-past; subj-passe r0 sp-formation, r10 sp-passive, r11 sp-same-subject-inf (indices shifted +3 in 3b after adding sp-neg-adv-pronoun, sp-agreement-pronominal, sp-agreement-exceptions); participe-present r0 ppres-formation, r7 ppres-register-oral; passe-simple r8 ps-eut-pron
   "cond-passe r0 *serait été",
   "cond-passe r1 *Si j'aurais su",
   "subj-passe r0 *ayiez",
   "subj-passe r0 *soyions",
-  "subj-passe r7 *soit été",
-  "subj-passe r8 *Je suis content que je sois venu",
+  "subj-passe r10 *soit été",
+  "subj-passe r11 *Je suis content que je sois venu",
   // pronoun batch (tiered point): relatifs-composes
   "relatifs-composes r0 *la chaise que je suis assis sur",
   "relatifs-composes r0 *la valise avec que",
@@ -377,8 +392,10 @@ const LOCKED_IPA = [
   "indefinis r7 [tuz]",
   "indefinis decide4 [tu]",
   "indefinis decide4 [tus]",
-  // preposition batch (tiered point): adverbes r1 adv-ant-ent
+  // preposition batch (tiered point): adverbes r1 adv-ant-ent, r9 adv-tout-agree, decide3
   "adverbes r1 [amɑ̃]",
+  "adverbes r9 [tus]",
+  "adverbes decide3 [tus]",
   // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation; futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
   "cond-passe r0 [ɛ]",
   "cond-passe r0 [e]",

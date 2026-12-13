@@ -22,7 +22,8 @@ export interface MockWrittenProps {
   ceStruck: Record<string, boolean>;
   setCeStruck: Dispatch<SetStateAction<Record<string, boolean>>>;
   toggleCeStrike: (optKey: string) => void;
-  sectionTimerSec: number;
+  peLocked: boolean;
+  peGradeError: string | null;
   poBusy: boolean;
   hasAi: boolean;
   pointTitle: Map<string, string>;
@@ -33,6 +34,7 @@ export interface MockWrittenProps {
   onFinishCo: () => void;
   onFinishCe: () => void;
   onSubmitPe: (fromTimeout?: boolean) => void;
+  onFallbackOfflinePe: () => void;
   onConfirmOfflinePe: (zeroBlank?: boolean) => void;
 }
 
@@ -48,7 +50,8 @@ export function MockWritten({
   ceStruck,
   setCeStruck,
   toggleCeStrike,
-  sectionTimerSec,
+  peLocked,
+  peGradeError,
   poBusy,
   hasAi,
   pointTitle,
@@ -59,6 +62,7 @@ export function MockWritten({
   onFinishCo,
   onFinishCe,
   onSubmitPe,
+  onFallbackOfflinePe,
   onConfirmOfflinePe,
 }: MockWrittenProps) {
   const ceInputs = useRef<Record<string, HTMLInputElement | null>>({});
@@ -341,18 +345,33 @@ export function MockWritten({
           lang="fr"
           rows={14}
           value={m.peText}
-          readOnly={poBusy || (m.strict && sectionTimerSec === 0)}
-          onChange={(ev) => update({ peText: ev.target.value })}
+          readOnly={poBusy || peLocked}
+          onChange={(ev) => {
+            if (poBusy || peLocked) return;
+            update({ peText: ev.target.value });
+          }}
           placeholder="Rédigez votre texte en français (au moins 250 mots)…"
           spellCheck={false}
         />
-        <AccentKeys input={peInput} value={m.peText} onChange={(v) => update({ peText: v })} />
+        {!poBusy && !peLocked && <AccentKeys input={peInput} value={m.peText} onChange={(v) => update({ peText: v })} />}
+        {peLocked && !poBusy && <p className="warn-text">已锁卷（不可继续修改），请直接提交或重试批改。</p>}
+        {peGradeError && (
+          <div className="exam-alert" role="alert">
+            <AlertTriangle size={16} />
+            <span>{peGradeError}</span>
+          </div>
+        )}
         <div className="writing-actions">
           <span className={`essay-count ${countWords(m.peText) < 250 ? "is-short" : "is-ok"}`}>
             {countWords(m.peText)} 词 · 至少 250 词（推荐 250–350）
           </span>
+          {peGradeError && hasAi && !poBusy && (
+            <button type="button" className="btn btn-ghost" onClick={onFallbackOfflinePe}>
+              改用对照范文自评
+            </button>
+          )}
           <button className="btn btn-primary btn-xl" disabled={poBusy || !m.peText.trim()} onClick={() => onSubmitPe(false)}>
-            {poBusy ? "AI 批改中…" : hasAi ? "提交并由 AI 批改" : "提交并对照静态 B2+ 范文自评"} <ArrowRight size={18} />
+            {poBusy ? "AI 批改中…" : hasAi ? (peGradeError ? "重试 AI 批改" : "提交并由 AI 批改") : "提交并对照静态 B2+ 范文自评"} <ArrowRight size={18} />
           </button>
         </div>
       </>
