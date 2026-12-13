@@ -2499,6 +2499,10 @@
         },
         "peers": [
           {
+            "point": "mise-en-relief",
+            "rule": "mr-cest-clause-adv"
+          },
+          {
             "point": "registre-inversion",
             "rule": "ri-comme-inversion"
           }

@@ -1060,12 +1060,15 @@ test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-compos
     "ambiguous gender drill double-pronoms[74] must stay dropped",
   );
 
-  // relatifs-composes: 1 detail drill (rc-indirect-q-quoi) excluded by default, restored with includeDetail
+  // relatifs-composes: 16 detail drills across the 4 detail rules (rc-indirect-q-quoi, rc-chez-lequel, rc-lequel-subject-literary, rc-literary-and-edge) excluded by default, restored with includeDetail
   const rc = grammar.points.find((p) => p.id === "relatifs-composes")!;
   const rcDetail = rc.drills.filter((d) => drillTier(rc, d) === "detail");
-  assert.equal(rcDetail.length, 1);
-  assert.equal(rcDetail[0].g, "rc-indirect-q-quoi");
-  assert.equal(countMatchingDrills(rc, {}, []), rc.drills.length - 1);
+  assert.equal(rcDetail.length, 16);
+  assert.deepEqual(
+    [...new Set(rcDetail.map((d) => d.g))].sort(),
+    ["rc-chez-lequel", "rc-indirect-q-quoi", "rc-lequel-subject-literary", "rc-literary-and-edge"],
+  );
+  assert.equal(countMatchingDrills(rc, {}, []), rc.drills.length - 16);
   assert.equal(countMatchingDrills(rc, {}, [], { includeDetail: true }), rc.drills.length);
   for (let seed = 1; seed <= 40; seed++) {
     for (const d of pickDrills(rc, { cards: {} }, 15, seed)) {

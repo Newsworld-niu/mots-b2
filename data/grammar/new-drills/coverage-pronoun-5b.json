@@ -1,0 +1,1437 @@
+{
+  "drills": {
+    "relatifs": [
+      {
+        "s": "Je relis souvent les romans [qui] racontent l'histoire de cette région.",
+        "x": [
+          ["que", "从句动词 racontent 缺少主语（l'histoire 是直接宾语），不能用宾语关系代词 que"],
+          ["dont", "raconter l'histoire 直接接宾语、不带介词 de，且从句 racontent 缺少主语"],
+          ["où", "先行词 les romans 作 racontent 的主语，不是地点或时间状语"]
+        ],
+        "z": "我常重读那些讲述这一地区历史的小说。",
+        "y": "les romans 在主句中作直宾，但在从句中充当 racontent 的主语 → 选关系代词看从句成分，用 qui",
+        "g": "rel-qui-subject"
+      },
+      {
+        "k": "t",
+        "s": "C'est toi qui [as] rédigé le compte rendu de mardi.",
+        "a": [],
+        "h": "avoir（直陈式现在时，随先行词 toi 配合）",
+        "z": "周二的会议纪要是你起草的。",
+        "y": "qui 后动词随先行词 toi（第二人称单数）配合 → as",
+        "g": "rel-qui-subject"
+      },
+      {
+        "k": "t",
+        "s": "C'est ma sœur qui est [arrivée] la première à la gare.",
+        "a": [],
+        "h": "arriver 的过去分词（随先行词 ma sœur 配合）",
+        "z": "第一个到达火车站的是我姐姐。",
+        "y": "qui + être 复合时态中，过去分词随阴性单数先行词 ma sœur 配合 → arrivée",
+        "g": "rel-qui-subject"
+      },
+      {
+        "s": "C'est un des romans [qui] ont le plus marqué cette décennie.",
+        "x": [
+          ["que", "从句动词 ont marqué 缺少主语（cette décennie 为直接宾语），不能用 que"],
+          ["dont", "marquer cette décennie 直接接宾语，不带介词 de，且从句缺少主语"],
+          ["où", "先行词 un des romans 作 ont marqué 的主语，不是地点或时间状语"]
+        ],
+        "z": "这是这十年里影响最深远的小说之一。",
+        "y": "先行词在从句中作 ont marqué 的主语 → qui；un des + 复数名词后动词通常按复数配合（ont）",
+        "g": "rel-qui-subject"
+      },
+      {
+        "k": "f",
+        "s": "C'est un des rares films qui m'{a} vraiment surpris cette année.",
+        "r": [],
+        "z": "这是今年少有的几部真正令我惊喜的电影之一。",
+        "y": "un des … qui 后动词常规用复数，语境强调单个个体时用单数（a）同样成立，原句正确",
+        "g": "rel-qui-subject"
+      },
+      {
+        "s": "Voici la journaliste [qui l']a invité à son émission.",
+        "x": [
+          ["qu'il", "先行词 la journaliste 为阴性单数，若用 qu'il 作前置直宾，过去分词须配阴性 invitée，与句中阳性 invité 矛盾"],
+          ["que l'", "从句动词 a invité 缺少主语，主语位置不能用直接宾语关系代词 que"],
+          ["dont l'", "inviter qqn à une émission 不带介词 de，且从句缺少主语"]
+        ],
+        "z": "这位就是邀请他参加节目的女记者。",
+        "y": "invité 未配阴性，说明 la journaliste 是主语（qui），l' 是前置阳性直宾代词 → qui l'",
+        "g": "rel-qui-subject"
+      },
+      {
+        "s": "Voici les dossiers [qu'il] a remis à la mairie ce matin.",
+        "x": [
+          ["qui l'", "先行词 les dossiers 为复数，若用 qui 作主语则助动词须用复数 ont，与句中单数 a remis 矛盾"],
+          ["que il", "que 位于元音开头的主语代词 il 前须省音成 qu'，不能分写 que il"],
+          ["dont il", "remettre les dossiers à la mairie 直接接宾语，不带介词 de"]
+        ],
+        "z": "这些就是他今天上午交到市政厅的档案。",
+        "y": "助动词 a remis 为第三人称单数，主语是 il，les dossiers 作直宾 → que 省音成 qu'il",
+        "g": "rel-qui-subject"
+      },
+      {
+        "s": "Il y a un voisin [qui] répare sa bicyclette dans la cour.",
+        "x": [
+          ["que", "从句动词 répare 缺少主语（sa bicyclette 是直接宾语），不能用 que"],
+          ["dont", "réparer sa bicyclette 直接接宾语、不带介词 de，且从句缺少主语"],
+          ["où", "先行词 un voisin 在从句中作 répare 的主语，不是地点状语"]
+        ],
+        "z": "院子里有一位邻居正在修他的自行车。",
+        "y": "呈现句 il y a + 名词后引出动作，un voisin 作 répare 的主语 → qui",
+        "g": "rel-qui-subject"
+      },
+      {
+        "k": "t",
+        "s": "Regarde sur le quai : voilà le train [qui] arrive enfin.",
+        "a": [],
+        "h": "呈现句 voilà 后引出主语从句的简单关系代词",
+        "z": "看站台那边：火车终于进站了。",
+        "y": "voilà + 名词 + qui 引出正在发生的动作，le train 作 arrive 的主语 → qui",
+        "g": "rel-qui-subject"
+      },
+      {
+        "s": "C'est l'article [que j'ai lu] ce matin dans le train.",
+        "x": [
+          ["que je l'ai lu", "关系代词 que 已代替先行词 l'article 作直宾，从句内不能再重复直宾代词 l'"],
+          ["qui j'ai lu", "从句已有主语 j'，先行词 l'article 是 lu 的直接宾语，不能用主语关系代词 qui"],
+          ["dont j'ai lu", "lire un article 直接接宾语，不带介词 de，不用 dont"]
+        ],
+        "z": "这就是我今早在火车上读的那篇文章。",
+        "y": "que 已充当 lire 的直接宾语，从句内不可重复直宾代词 l' → que j'ai lu",
+        "g": "rel-que-cod"
+      },
+      {
+        "k": "f",
+        "s": "C'est un film que {je l'ai vu} deux fois cet hiver.",
+        "r": ["j'ai vu"],
+        "z": "这是我今年冬天看过两遍的一部电影。",
+        "y": "关系代词 que 已代替 un film 作直接宾语，从句内不能重复直宾代词 l' → 改为 j'ai vu",
+        "g": "rel-que-cod"
+      },
+      {
+        "k": "t",
+        "s": "Voici le projet [auquel] notre équipe participe depuis janvier.",
+        "a": [],
+        "h": "复合关系代词（participer à，先行词 le projet 为阳性单数）",
+        "z": "这就是我们团队从一月起参与的项目。",
+        "y": "participer à + 阳性单数事物 le projet 带介词 à，不能用 que，须缩合成 auquel",
+        "g": "rel-que-cod"
+      },
+      {
+        "k": "f",
+        "s": "C'est une conférence {que} j'ai assisté l'an dernier.",
+        "r": ["à laquelle"],
+        "z": "这是我去年参加过的一场研讨会。",
+        "y": "assister à une conférence 带介词 à，不能改用直宾关系词 que；先行词 une conférence 为阴性单数 → 改为 à laquelle",
+        "g": "rel-que-cod"
+      },
+      {
+        "s": "C'est un roman [qui] nous touche par sa sobriété.",
+        "x": [
+          ["que", "动词 touche 为第三人称单数，句中 nous 是前置宾语代词而非主语，从句主语须用 qui"],
+          ["dont", "toucher qqn 直接接宾语、不带介词 de，且单数动词 touche 缺少主语"],
+          ["où", "先行词 un roman 是单数动词 touche 的主语，不是地点或时间状语"]
+        ],
+        "z": "这是一部以克制笔调打动我们的小说。",
+        "y": "动词 touche 为第三人称单数，nous 是插在动词前的宾语代词，先行词 un roman 作主语 → qui",
+        "g": "rel-que-cod"
+      },
+      {
+        "s": "L'hypothèse [qu']il reviendra avant vendredi rassure l'équipe.",
+        "x": [
+          ["qui", "从句已有主语 il 且动词 reviendra 成分完整，此处为同位内容从句，不能用主语关系代词 qui"],
+          ["dont", "revenir avant vendredi 不缺少 de 补语，此处不是 de 补语关系从句"],
+          ["où", "先行词 l'hypothèse 引出具体命题内容，reviendra avant vendredi 不是缺地点状语的从句"]
+        ],
+        "z": "他将在周五前返回的设想让团队松了口气。",
+        "y": "从句 il reviendra avant vendredi 成分完整，补充说明 l'hypothèse 的具体内容 → 同位内容从句连词 qu'",
+        "g": "rel-que-cod"
+      },
+      {
+        "s": "Voici la chanson [que] je me rappelle depuis mon enfance.",
+        "x": [
+          ["dont", "se rappeler qqch 直接接宾语、不带介词 de（区别于 se souvenir de），不用 dont"],
+          ["qui", "从句已有主语 je，先行词 la chanson 作 rappelle 的直接宾语，不能用 qui"],
+          ["où", "先行词 la chanson 是 rappelle 的直接宾语，不是地点或时间状语"]
+        ],
+        "z": "这就是我从小记得的那首歌。",
+        "y": "按动词配价判断：se rappeler 直接接宾语（不带 de）→ que（区别于 se souvenir de 用 dont）",
+        "g": "rel-dont-de"
+      },
+      {
+        "s": "C'est un incident [dont il m'a parlé] dès son retour.",
+        "x": [
+          ["dont il m'en a parlé", "dont 已替代 de cet incident，从句内不能再重复同指的代词 en"],
+          ["qu'il m'a parlé", "parler d'un incident 带介词 de，不能用直接宾语关系代词 qu'"],
+          ["qui m'a parlé", "从句叙述的是他向我提起此事，先行词 un incident 不是 parlé 的主语"]
+        ],
+        "z": "这是他一回来就跟我提起的意外事件。",
+        "y": "parler de 用 dont 替代，且从句内不再重复同指代词 en → dont il m'a parlé",
+        "g": "rel-dont-de"
+      },
+      {
+        "k": "f",
+        "s": "C'est une erreur dont elle {s'en} souvient encore aujourd'hui.",
+        "r": ["se"],
+        "z": "这是一个她至今仍记得的错误。",
+        "y": "dont 已代替 de cette erreur，从句内不能再重复同指的 en → 去掉 en，改为 se",
+        "g": "rel-dont-de"
+      },
+      {
+        "s": "Voici la tour au sommet [de laquelle] flotte un drapeau bleu.",
+        "x": [
+          ["dont", "被替代的补语位于介词短语 au sommet de 中（名词 sommet 受介词 au 支配），不能用 dont"],
+          ["duquel", "先行词 la tour 为阴性单数，须用阴性单数 de laquelle 而非阳性 duquel"],
+          ["que", "介词短语 au sommet de 后面不能接直接宾语关系代词 que"]
+        ],
+        "z": "这就是塔顶飘着蓝色旗帜的那座塔。",
+        "y": "au sommet de 中名词受介词支配，不能用 dont；先行词 la tour 为阴性单数 → de laquelle",
+        "g": "rel-dont-de"
+      },
+      {
+        "k": "t",
+        "s": "C'est une famille modeste [dont] ce peintre est issu.",
+        "a": [],
+        "h": "简单关系代词（être issu de，表出身）",
+        "z": "这位画家出身于一个朴素的家庭。",
+        "y": "être issu de + 家族 / 出身用简单关系代词 dont",
+        "g": "rel-dont-de"
+      },
+      {
+        "k": "f",
+        "s": "Les places sont limitées : voici un ami {dont la sœur en} a réservé deux hier.",
+        "r": [],
+        "z": "名额有限：这位朋友的姐姐昨天订了两张。",
+        "y": "dont 替代 de cet ami（表所属），en 替代前句的 les places（表数量），二者所指不同可合法共存，原句正确",
+        "g": "rel-dont-de"
+      },
+      {
+        "s": "C'est le dossier [dont] la directrice a parlé pendant la séance.",
+        "x": [
+          ["que", "前文为名词先行词 le dossier（未把介词 de 前移构成 de ce dossier），parler de 须用 dont 而非 que"],
+          ["qui", "从句已有主语 la directrice，先行词 le dossier 不作主语，不能用 qui"],
+          ["où", "先行词 le dossier 是 parler de 的补语，不是地点或时间状语"]
+        ],
+        "z": "这就是女主管在会上谈到的那份文件。",
+        "y": "介词未前移时 C'est le dossier dont… 属于普通关系从句（区别于强调句 C'est de ce dossier que…）→ dont",
+        "g": "rel-dont-de"
+      },
+      {
+        "s": "Voici le musée [que] nous avons visité dimanche dernier.",
+        "x": [
+          ["où", "visiter un musée 直接接地点名词作宾语，从句缺少直接宾语而非地点状语，不用 où"],
+          ["dont", "visiter un musée 不带介词 de，不能用 dont"],
+          ["qui", "从句已有主语 nous，先行词 le musée 作 visité 的直接宾语，不能用 qui"]
+        ],
+        "z": "这就是我们上周日参观的博物馆。",
+        "y": "地点名词 le musée 在从句中作 visiter 的直接宾语（visiter ce musée）→ que，不用 où",
+        "g": "rel-ou-place"
+      },
+      {
+        "k": "t",
+        "s": "Prévoyez un parapluie dans le cas [où] la pluie reprendrait.",
+        "a": [],
+        "h": "简单关系代词（用于抽象情境 le cas…）",
+        "z": "带把伞吧，以防雨再下起来。",
+        "y": "抽象情境名词 le cas 后引出情境从句用 où → dans le cas où",
+        "g": "rel-ou-place"
+      },
+      {
+        "k": "f",
+        "s": "Voici le bureau où elle {y travaille} depuis trois ans.",
+        "r": ["travaille"],
+        "z": "这就是她工作了三年的办公室。",
+        "y": "关系代词 où 已替代地点状语 dans ce bureau，从句内不能重复地点代词 y → 改为 travaille",
+        "g": "rel-ou-place"
+      },
+      {
+        "k": "f",
+        "s": "C'est la rue {ou} se trouve la nouvelle librairie.",
+        "r": ["où"],
+        "z": "新书店就在这条街上。",
+        "y": "无重音的 ou 是连词「或者」，代替地点状语的关系代词须带抑音符 → 改为 où",
+        "g": "rel-ou-place"
+      },
+      {
+        "k": "t",
+        "s": "Au moment [où] le rideau s'est levé, la salle s'est tue.",
+        "a": [],
+        "h": "时间名词 le moment 后作时间状语的关系代词",
+        "z": "大幕拉起的那一刻，全场安静了下来。",
+        "y": "时间名词 le moment 后在现代标准法语中作时间状语用 où（不用 quand）→ au moment où",
+        "g": "rel-ou-time"
+      },
+      {
+        "s": "La semaine [que] nous avons passée en Bretagne a filé très vite.",
+        "x": [
+          ["où", "passer 在从句中缺少直接宾语（且过去分词 passée 配合阴性 la semaine），须用 que 而非状语 où"],
+          ["quand", "时间名词 la semaine 后不能接 quand，且从句 passer 缺少直接宾语"],
+          ["dont", "passer une semaine 直接接宾语，不带介词 de，不用 dont"]
+        ],
+        "z": "我们在布列塔尼度过的那一周过得飞快。",
+        "y": "时间名词 la semaine 在从句中作 passer 的直接宾语（passer cette semaine）而非时间状语 → que",
+        "g": "rel-ou-time"
+      },
+      {
+        "k": "t",
+        "s": "Le dimanche [que] nous avons choisi pour le tournoi convient à chacun.",
+        "a": [],
+        "h": "简单关系代词（choisir qqch，时间名词作从句直宾）",
+        "z": "我们为锦标赛选定的那个星期日对大家都合适。",
+        "y": "时间名词 le dimanche 作 choisir 的直接宾语（choisir ce dimanche）→ que",
+        "g": "rel-ou-time"
+      },
+      {
+        "k": "f",
+        "s": "C'est le jour {où} notre association a inauguré ses nouveaux locaux.",
+        "r": [],
+        "z": "这就是我们协会启用新办公场所的那一天。",
+        "y": "带冠词时间先行词 le jour 后接普通关系从句作时间状语用 où（区别于分裂句 C'est ce jour-là que…），原句正确",
+        "g": "rel-ou-time"
+      },
+      {
+        "s": "Les heures qu'il a [fallu] pour restaurer cette fresque impressionnent les visiteurs.",
+        "x": [
+          ["fallues", "il a fallu 为无人称结构，que 不作直接宾语，过去分词不随阴性复数 les heures 配合"],
+          ["fallue", "falloir 为无人称动词，过去分词保持不变，不加阴性词尾 -e"],
+          ["fallus", "falloir 为无人称动词，过去分词保持不变，不加复数词尾 -s"]
+        ],
+        "h": "falloir",
+        "z": "修复这幅壁画所耗费的漫长工时令参观者赞叹不已。",
+        "y": "falloir 是无人称动词，que 不构成直接宾语，过去分词保持不变 → fallu",
+        "g": "rel-que-pp-agree"
+      },
+      {
+        "k": "t",
+        "s": "Les pluies qu'il y a [eu] en avril ont rempli les barrages.",
+        "a": [],
+        "h": "avoir 的过去分词（注意无人称结构 il y a）",
+        "z": "四月下的那些雨把水库蓄满了。",
+        "y": "il y a eu 为无人称存在结构，que 非直接宾语，过去分词 eu 不随 les pluies 配合 → eu",
+        "g": "rel-que-pp-agree"
+      },
+      {
+        "k": "f",
+        "s": "Les fenêtres qu'ils ont {fait} remplacer isolent mieux la maison.",
+        "r": [],
+        "z": "他们让人更换的窗户让房子保温更好了。",
+        "y": "使役结构 faire + 不定式（remplacer）中 que 归属下层不定式，过去分词 fait 保持不变，原句正确",
+        "g": "rel-que-pp-agree"
+      },
+      {
+        "k": "f",
+        "s": "Voici les lettres que j'ai {cru} que tu avais déjà postées.",
+        "r": [],
+        "z": "这些就是我以为你已经寄出的信。",
+        "y": "que 是下层从句 avais postées 的直接宾语而非主句 cru 的直宾，因此 cru 不配合（postées 配合），原句正确",
+        "g": "rel-que-pp-agree"
+      },
+      {
+        "s": "C'est un quartier [dont] plusieurs rues sont réservées aux piétons.",
+        "x": [
+          ["que", "从句主语 plusieurs rues 搭配被动谓语 sont réservées，不缺少直接宾语，不能用 que"],
+          ["qui", "从句已有主语 plusieurs rues，先行词 un quartier 不是主语，不能用 qui"],
+          ["où", "plusieurs rues 表达该街区的所属部分（plusieurs rues de ce quartier），须用表所属的 dont"]
+        ],
+        "z": "这是一个有好几条街道专供行人通行的街区。",
+        "y": "dont 表所属时，所属名词前也可带数量限定词 plusieurs（plusieurs rues de ce quartier）→ dont",
+        "g": "rel-dont-poss"
+      },
+      {
+        "k": "t",
+        "s": "Voici un recueil [dont] un poème figure au programme du lycée.",
+        "a": [],
+        "h": "简单关系代词（表所属，后接不定冠词 un poème）",
+        "z": "这是一本其中有一首诗入选高中大纲的诗集。",
+        "y": "un poème de ce recueil 表所属，名词前带不定冠词 un 时同样用 dont",
+        "g": "rel-dont-poss"
+      },
+      {
+        "k": "o",
+        "s": "Voici un auteur dont chacun connaît le nom.",
+        "t": ["voici", "un", "auteur", "dont", "chacun", "connaît", "le", "nom"],
+        "p": ".",
+        "h": "dont 表所属且所属名词作从句宾语时的正序",
+        "z": "这位作家家喻户晓。",
+        "y": "dont 表所属且所属名词 le nom 作宾语时，从句保持「主语 chacun + 动词 connaît + 宾语 le nom」正序",
+        "g": "rel-dont-poss"
+      },
+      {
+        "s": "La méthode [que] le laboratoire a adoptée réduit les délais de moitié.",
+        "x": [
+          ["dont", "adopter une méthode 直接接宾语，从句已有主语 le laboratoire，先行词作直宾而非方式状语"],
+          ["où", "先行词 la méthode 在从句中作 adoptée 的直接宾语，不是地点或时间状语"],
+          ["qui", "从句已有主语 le laboratoire，先行词 la méthode 不作主语，不能用 qui"]
+        ],
+        "z": "实验室采纳的方法把周期缩短了一半。",
+        "y": "方式名词 la méthode 在从句中作 adopter 的直接宾语（而非方式状语）→ 用 que（且 adoptée 配合）",
+        "g": "rel-facon-dont"
+      },
+      {
+        "k": "t",
+        "s": "La façon [que] tu as choisie pour présenter ce graphique est très lisible.",
+        "a": [],
+        "h": "简单关系代词（choisir une façon，先行词作从句直接宾语）",
+        "z": "你选用来展示这张图表的方式非常清晰易读。",
+        "y": "choisir une façon 直接接宾语，先行词 la façon 作直宾而非方式状语 → que",
+        "g": "rel-facon-dont"
+      },
+      {
+        "k": "t",
+        "s": "Cet appartement comprend quatre pièces, [dont] un grand bureau lumineux.",
+        "a": [],
+        "h": "简单关系代词（表「其中」，后接无动词同位列举）",
+        "z": "这套公寓有四个房间，其中包括一间宽敞明亮的书房。",
+        "y": "dont + 名词可直接作无动词同位列举，表示「其中包括……」→ dont",
+        "g": "rel-dont-among"
+      },
+      {
+        "k": "f",
+        "s": "La commission a retenu dix projets, {dont} quatre portent sur les transports.",
+        "r": [],
+        "z": "委员会选出了十个项目，其中四个涉及交通。",
+        "y": "复数先行词后用 dont + 数词 + 动词表示「其中四个」，简明自然，原句正确",
+        "g": "rel-dont-among"
+      },
+      {
+        "s": "C'est ainsi [qu']a commencé cette amitié entre nos deux villes.",
+        "x": [
+          ["qui", "动词 a commencé 的主语是后置的名词 cette amitié，此处为 C'est ainsi que 强调句型，不能用 qui"],
+          ["dont", "commencer 不带介词 de，且强调方式副词 ainsi 用 C'est ainsi que"],
+          ["où", "ainsi 是方式副词而非地点先行词，C'est ainsi que 须用 que 省音成 qu'"]
+        ],
+        "z": "我们两座城市之间的这段友谊正是这样开始的。",
+        "y": "C'est ainsi que 后接短不及物动词与名词主语 cette amitié 时常采用名词主语后置 → qu'",
+        "g": "rel-inversion"
+      },
+      {
+        "s": "Voici les documents que [nous avons signés] hier à la préfecture.",
+        "x": [
+          ["avons signés nous", "主语 nous 是人称代词，在 que 引导的关系从句中不能倒装到动词后面"],
+          ["signés nous avons", "在 que 引导的从句中，复合过去时助动词 avons 不能置于过去分词 signés 之后"],
+          ["avons nous signés", "陈述性的关系从句中代词主语 nous 不能倒装插在助动词 avons 与分词之间"]
+        ],
+        "z": "这些就是我们昨天在省政府签署的文件。",
+        "y": "关系从句中的主语倒装仅用于名词主语；人称代词主语 nous 须保持正序 → nous avons signés",
+        "g": "rel-inversion"
+      },
+      {
+        "k": "f",
+        "s": "C'est le livre {que lit elle} chaque soir avant de dormir.",
+        "r": ["qu'elle lit"],
+        "z": "这就是她每晚睡前读的那本书。",
+        "y": "主语 elle 是人称代词而非名词，在关系从句中不能倒装到动词后面，且 que 在 elle 前省音 → 改为 qu'elle lit",
+        "g": "rel-inversion"
+      },
+      {
+        "s": "C'est la première fois [que] ce festival accueille une troupe étrangère.",
+        "x": [
+          ["quand", "la première fois 后引出从句不能接 quand，规范搭配用 que"],
+          ["qui", "从句已有主语 ce festival，先行词 la première fois 不作主语，不能用 qui"],
+          ["dont", "accueillir une troupe 直接接宾语，不带介词 de，不用 dont"]
+        ],
+        "z": "这是该艺术节第一次迎来外国剧团。",
+        "y": "la première fois 后引导从句规范推荐用 que（日常也可见 où）→ que",
+        "g": "rel-fois-que-and-ce-preview"
+      },
+      {
+        "k": "f",
+        "s": "La dernière fois {que} j'ai pris ce sentier, le refuge était encore ouvert.",
+        "r": [],
+        "z": "上次我走这条山路时，避难所还开着。",
+        "y": "la dernière fois 后用 que 属于规范标准写法（日常亦可见 où），原句正确",
+        "g": "rel-fois-que-and-ce-preview"
+      },
+      {
+        "s": "Chaque fois [que] le vent tourne au nord, la température chute brutalement.",
+        "x": [
+          ["quand", "chaque fois 后引出时间从句是固定连词短语 chaque fois que，不能用 quand"],
+          ["qui", "从句已有主语 le vent，不能用主语关系代词 qui"],
+          ["dont", "tourner au nord 不带介词 de，固定结构为 chaque fois que"]
+        ],
+        "z": "每次风转向北面，气温就会骤降。",
+        "y": "chaque fois que 为固定时间连词短语 → que",
+        "g": "rel-fois-que-and-ce-preview"
+      },
+      {
+        "k": "t",
+        "s": "Patientez dans le hall le temps [que] la secrétaire imprime votre attestation.",
+        "a": [],
+        "h": "固定时间连词结构 le temps …（引出从句）",
+        "z": "请在大厅稍等，等秘书把您的证明打印出来。",
+        "y": "le temps que 为固定时间连词结构（后接虚拟式）→ que",
+        "g": "rel-fois-que-and-ce-preview"
+      },
+      {
+        "s": "Maintenant [que] le pont est rouvert, le bus met dix minutes de moins.",
+        "x": [
+          ["où", "maintenant que 是固定时间连词而非名词先行词，不能改用 où"],
+          ["quand", "maintenant 后构成时间连词只配 que（maintenant que），不接 quand"],
+          ["dont", "从句 le pont est rouvert 不缺 de 补语，maintenant que 为固定连词"]
+        ],
+        "z": "现在桥重新通车了，公交车少花十分钟。",
+        "y": "maintenant que 是固定时间连词结构 → que",
+        "g": "rel-fois-que-and-ce-preview"
+      },
+      {
+        "k": "o",
+        "s": "Depuis que tu habites ici, ce quartier te plaît davantage.",
+        "t": ["depuis", "que", "tu", "habites", "ici", ",", "ce", "quartier", "te", "plaît", "davantage"],
+        "p": ".",
+        "alts": [
+          ["ce", "quartier", "te", "plaît", "davantage", ",", "depuis", "que", "tu", "habites", "ici"]
+        ],
+        "h": "时间连词 depuis que 引导的复句语序",
+        "z": "自从你住在这里以来，你更喜欢这个街区了。",
+        "y": "depuis que 为固定时间连词结构，引导完整时间从句",
+        "g": "rel-fois-que-and-ce-preview"
+      },
+      {
+        "s": "Dans « Les candidats, qui avaient réussi l'écrit, ont été convoqués », les virgules indiquent que [le groupe entier a réussi l'écrit].",
+        "x": [
+          ["seule une partie a réussi l'écrit", "不加逗号的限定性从句才缩小范围；题干中带 virgules 的解释性从句是对整个先行词作补充说明"],
+          ["aucun candidat n'a réussi l'écrit", "从句 avaient réussi 为肯定形式，且带 virgules 补充说明先行词都具备该情况"],
+          ["la réussite à l'écrit reste incertaine", "从句用直陈式愈过去时 avaient réussi 陈述既成事实，virgules 仅标示解释性补充"]
+        ],
+        "z": "在「Les candidats, qui avaient réussi l'écrit, ont été convoqués」中，逗号表明整批候选人都通过了笔试。",
+        "y": "逗号隔开的解释性关系从句不缩小先行词范围，表示前文所指候选人整体都通过了笔试",
+        "g": "rel-clause-structure"
+      },
+      {
+        "k": "f",
+        "s": "Il a montré à ses invités le tableau {qui} vient d'être restauré.",
+        "r": [],
+        "z": "他向客人们展示了那幅刚修复好的画。",
+        "y": "关系从句紧跟先行词 le tableau（而非隔在 ses invités 后），指代清晰无歧义，原句正确",
+        "g": "rel-clause-structure"
+      },
+      {
+        "s": "C'est un documentaire qui m'a beaucoup touché et [que] je conseille volontiers.",
+        "x": [
+          ["qui", "第二个并列从句已有主语 je，先行词 un documentaire 作 conseille 的直宾，须换用 que"],
+          ["dont", "conseiller un documentaire 直接接宾语，不带介词 de，不用 dont"],
+          ["où", "先行词 un documentaire 作 conseille 的直接宾语，不是地点或时间状语"]
+        ],
+        "z": "这是一部很打动我、我也乐意推荐的纪录片。",
+        "y": "并列两个关系从句时，第一句作主语用 qui，第二句作 conseille 的直宾须换用 que",
+        "g": "rel-clause-structure"
+      },
+      {
+        "k": "t",
+        "s": "Voici un roman que j'ai lu cet été et [dont] je garde un excellent souvenir.",
+        "a": [],
+        "h": "并列第二个关系从句的简单关系代词（garder un souvenir de）",
+        "z": "这是一本我今年夏天读过且留有极好印象的小说。",
+        "y": "并列从句功能改变：第二句 garder un souvenir de 带介词 de，须换用 dont",
+        "g": "rel-clause-structure"
+      },
+      {
+        "k": "t",
+        "s": "Parmi ces deux trains, prends [celui qui] part à huit heures.",
+        "a": [],
+        "h": "指示代词 + 主语关系代词（指代阳性单数 un train）",
+        "z": "在这两趟火车中，坐八点发车的那一趟。",
+        "y": "避免重复名词 un train，用指示代词 celui 接主语关系代词 qui → celui qui",
+        "g": "rel-clause-structure"
+      },
+      {
+        "k": "x",
+        "q": "Je ne prends pas ce sac-ci. Je préfère le sac dont la poignée est en cuir.",
+        "h": "用指示代词 + 关系代词改写第二句避免重复 le sac：Je préfère…",
+        "a": [
+          "Je préfère celui dont la poignée est en cuir."
+        ],
+        "z": "我不拿这个包。我更喜欢那个皮提手的包。",
+        "y": "用指示代词 celui 替代阳性单数名词 le sac 作关系从句先行词 → celui dont",
+        "g": "rel-clause-structure"
+      },
+      {
+        "s": "— Qui cherches-tu ? — Je cherche l'étudiant [que] nous avons rencontré hier.",
+        "x": [
+          ["qui", "答句从句已有主语 nous，先行词 l'étudiant 作 rencontré 的直宾；不同于问句中问人的疑问代词 Qui，关系代词按成分用 que"],
+          ["dont", "rencontrer qqn 直接接宾语，不带介词 de，不用 dont"],
+          ["où", "先行词 l'étudiant 是人且作直宾，不是地点或时间状语"]
+        ],
+        "z": "——你在找谁？——我在找我们昨天遇到的那位学生。",
+        "y": "问句里问人宾语可用疑问代词 Qui，但答句关系从句只看成分：l'étudiant 作直宾 → que",
+        "g": "rel-clause-structure"
+      },
+      {
+        "s": "Le stade près [duquel] nous garons la voiture ouvre à neuf heures.",
+        "x": [
+          ["dont", "près de 是含 de 的复合介词短语，后面不能接简单关系代词 dont"],
+          ["de laquelle", "先行词 le stade 为阳性单数，须用阳性缩合形 duquel 而非阴性 de laquelle"],
+          ["auquel", "près 固定搭配介词 de（près de），不能用含 à 的 auquel"]
+        ],
+        "z": "我们停车旁边的那座体育场九点开门。",
+        "y": "复合介词短语 près de + 阳性单数 le stade 衔接复合关系代词 → duquel（不用 dont）",
+        "g": "rel-dont-prep-phrase"
+      },
+      {
+        "k": "f",
+        "s": "Voici les jardins autour {desquels} courent les enfants du quartier.",
+        "r": [],
+        "z": "这就是街区孩子们围着奔跑的花园。",
+        "y": "复合介词短语 autour de + 阳性复数 les jardins 缩合成 desquels，原句正确",
+        "g": "rel-dont-prep-phrase"
+      },
+      {
+        "s": "Voici le village [d'où] vient cette spécialité fromagère.",
+        "x": [
+          ["par où", "动词 vient（venir de）表示地点来源「从某地来」，不用表示经过路径的 par où"],
+          ["que", "venir 是不及物动词，le village 表示来源地点而非直接宾语，不能用 que"],
+          ["qui", "从句主语是后置名词 cette spécialité fromagère，le village 不是主语"]
+        ],
+        "z": "这就是这种特色奶酪发源的村子。",
+        "y": "venir de + 地点表示来源「从那里来」→ d'où",
+        "g": "rel-ou-compound-preview"
+      },
+      {
+        "s": "C'est le pont [par où] passe le cortège chaque été.",
+        "x": [
+          ["d'où", "动词 passe（passer par）表示经过某处路径，不能用表示出发来源的 d'où"],
+          ["dont", "passer par ce pont 用介词 par，不带介词 de，不用 dont"],
+          ["que", "从句主语是后置的 le cortège，le pont 作路径状语而非直宾，不能用 que"]
+        ],
+        "z": "这就是游行队伍每年夏天经过的那座桥。",
+        "y": "passer par + 地点表示路径「经过那里」→ par où",
+        "g": "rel-ou-compound-preview"
+      },
+      {
+        "k": "f",
+        "s": "On aperçoit la vallée {d'où} monte la brume chaque matin.",
+        "r": [],
+        "z": "可以看到每天清晨升起薄雾的那片山谷。",
+        "y": "monter de la vallée 表示来源方向「从山谷升起」→ d'où，原句正确",
+        "g": "rel-ou-compound-preview"
+      },
+      {
+        "s": "[Ce qui] me plaît dans ce quartier, c'est le calme du matin.",
+        "x": [
+          ["Qui", "句首没有具体名词先行词且指代抽象事物，不能单用 qui，须加中性代词 ce"],
+          ["Ce que", "从句动词 plaît 缺少主语，不能用直接宾语形式 Ce que"],
+          ["Ce dont", "plaire à qqn 不带介词 de，且从句缺少主语"]
+        ],
+        "z": "这个街区让我喜欢的是清晨的宁静。",
+        "y": "无具体名词先行词且作从句动词 plaît 的主语 → Ce qui",
+        "g": "rel-ce-preview"
+      },
+      {
+        "s": "Dis-moi exactement [ce dont] tu as besoin pour ce voyage.",
+        "x": [
+          ["ce que", "avoir besoin de 带介词 de，不能用直接宾语形式 ce que"],
+          ["ce qui", "从句已有主语 tu，不能用主语形式 ce qui"],
+          ["dont", "前面没有具体名词先行词，不能裸用 dont，须加上中性代词 ce"]
+        ],
+        "z": "确切告诉我你这次旅行需要什么。",
+        "y": "无具体名词先行词且 avoir besoin 带介词 de → ce dont",
+        "g": "rel-ce-preview"
+      },
+      {
+        "k": "f",
+        "s": "Je ne sais pas encore {ce que} le jury va annoncer ce soir.",
+        "r": [],
+        "z": "我还不知道评委会今晚要宣布什么。",
+        "y": "无具体名词先行词，作 annoncer 的直接宾语用 ce que，原句正确",
+        "g": "rel-ce-preview"
+      },
+      {
+        "s": "Dans le récit littéraire « Je me souviens du jour que nous quittâmes ce port », le mot « que » équivaut en français moderne au pronom relatif [où].",
+        "x": [
+          ["qui", "引文中从句已有主语 nous，先行词 du jour 作时间状语而非主语，不对应 qui"],
+          ["dont", "引文中 quitter ce port 不缺 de 补语，du jour 表时间状语，不对应 dont"],
+          ["auquel", "时间名词 le jour 后在现代法语中作时间状语不用 auquel，而用 où"]
+        ],
+        "z": "在文学叙述「Je me souviens du jour que nous quittâmes ce port」中，que 在现代法语中相当于 où。",
+        "y": "文学与旧式表达中时间名词后可见 que（le jour que），现代标准对应 où",
+        "g": "rel-literary-and-register"
+      },
+      {
+        "s": "Dans la phrase familière « C'est le voisin qu'est passé ce matin », la forme « qu' » correspond en français standard à [qui].",
+        "x": [
+          ["que", "引文中 est passé 缺少主语（le voisin 为主语），标准形式须用主语关系代词 qui"],
+          ["dont", "引文中 passer ce matin 不带介词 de，且缺少主语"],
+          ["où", "引文中先行词 le voisin 是人且作主语，不对应地点关系词 où"]
+        ],
+        "z": "在非正式说法「C'est le voisin qu'est passé ce matin」中，qu' 在标准法语里对应 qui。",
+        "y": "非正式谈话中主语 qui 在元音前偶会省音作 qu'，读到能认，标准写法仍用 qui",
+        "g": "rel-literary-and-register"
+      },
+      {
+        "s": "Dans la phrase familière « C'est le film que je t'ai parlé hier », le « que » familier remplace le pronom standard [dont].",
+        "x": [
+          ["qui", "引文中从句已有主语 je，先行词 le film 是 parler de 的补语而非主语"],
+          ["où", "引文中 parler de ce film 带介词 de，不是地点状语，不对应 où"],
+          ["lequel", "引文中 parlé（parler de）没有显性介词，简单 de 补语不用裸 lequel"]
+        ],
+        "z": "在非正式说法「C'est le film que je t'ai parlé hier」中，非正式的 que 代替了标准代词 dont。",
+        "y": "非正式用法里偶见通用 que 代替 dont，读到能认，标准法语按 parler de 用 dont",
+        "g": "rel-literary-and-register"
+      },
+      {
+        "s": "Voici la méthode [que l'on] privilégie dans les rapports officiels.",
+        "x": [
+          ["qui l'on", "从句已有主语 on，先行词 la méthode 是 privilégie 的直接宾语，不能用 qui"],
+          ["dont l'on", "privilégier une méthode 直接接宾语，不带介词 de，不用 dont"],
+          ["où l'on", "先行词 la méthode 作 privilégie 的直接宾语，不是地点状语"]
+        ],
+        "z": "这就是官方报告中所偏重的方法。",
+        "y": "privilégier qqch 直接接宾语用 que，在 on 前为避免元音碰撞可写作谐音形式 que l'on",
+        "g": "rel-literary-and-register"
+      },
+      {
+        "k": "f",
+        "s": "Il est resté l'homme généreux {qu'}il était déjà dans sa jeunesse.",
+        "r": [],
+        "z": "他依然保持着年轻时那份慷慨的为人。",
+        "y": "que（省音为 qu'）可充当系动词 être 的表语，回指 l'homme généreux，原句正确",
+        "g": "rel-literary-and-register"
+      },
+      {
+        "s": "Les trois heures [que] cette marche a duré ont semblé passer très vite.",
+        "x": [
+          ["qui", "从句已有主语 cette marche，les trois heures 表示持续时长而非主语，不能用 qui"],
+          ["dont", "durer trois heures 不带介词 de，不能用 dont"],
+          ["auxquelles", "动词 duré（durer）不搭配介词 à，不能用 auxquelles"]
+        ],
+        "z": "这场徒步持续的三个小时仿佛一晃而过。",
+        "y": "que 可充当 durer / coûter / peser 等动词的度量或时长补语（此时过去分词 duré 不配合）→ que",
+        "g": "rel-literary-and-register"
+      },
+      {
+        "s": "Les voyageurs cherchent un endroit calme [où] dormir avant le départ.",
+        "x": [
+          ["que", "dormir 是不及物动词，un endroit calme 表示地点而非直接宾语，不能接 que + 不定式"],
+          ["qui", "不定式 dormir 前不能用主语关系代词 qui 连接地点先行词 un endroit calme"],
+          ["dont", "dormir dans un endroit 用介词 dans，不带 de，不用 dont"]
+        ],
+        "z": "旅客们想找个安静的地方在出发前睡一觉。",
+        "y": "地点名词后可用 où + 不定式简明表达「可以做某事的地方」→ où dormir",
+        "g": "rel-special-mood-inf"
+      },
+      {
+        "s": "[Qui] vivra verra : attendons la suite avant de conclure.",
+        "x": [
+          ["Que", "谚语开头充当动词 vivra 与 verra 的泛指主语「凡是……的人」，不能用宾语形 Que"],
+          ["Dont", "vivre 与 voir 在此都不带介词 de，且缺少主语"],
+          ["Où", "句首充当 vivra 的主语（指人），不是地点或时间状语"]
+        ],
+        "z": "走着瞧吧：我们先看后续再下结论。",
+        "y": "格言与谚语中无先行词的 Qui 表示「凡是……的人」，作主语 → Qui vivra verra",
+        "g": "rel-special-mood-inf"
+      },
+      {
+        "k": "f",
+        "s": "Je cherche un interprète qui {sache} traduire ces actes notariés.",
+        "r": [],
+        "z": "我在找一位能够翻译这些公证文件的译员。",
+        "y": "先行词 un interprète 是尚未确定的寻求对象，关系从句用虚拟式 sache 表示目标条件，原句正确",
+        "g": "rel-special-mood-inf"
+      }
+    ],
+    "relatifs-composes": [
+      {
+        "s": "Voici l'affiche devant [laquelle] les passants s'arrêtent.",
+        "x": [
+          ["lequel", "先行词 une affiche 是阴性单数名词（l' 隐藏性别），须用阴性 laquelle 而非阳性 lequel"],
+          ["lesquelles", "先行词 l'affiche 是单数，不能用复数 lesquelles"],
+          ["que", "介词 devant 后面不能接关系代词 que"]
+        ],
+        "z": "这就是路人们停步观看的那张海报。",
+        "y": "l'affiche 为阴性单数（une affiche），介词 devant 后用复合关系代词 → laquelle",
+        "g": "rc-prep-lequel"
+      },
+      {
+        "s": "Voici la carte et la clé sans [lesquelles] vous ne pourrez pas entrer.",
+        "x": [
+          ["laquelle", "先行词是并列的 la carte et la clé（两项复数），须用复数 lesquelles 而非单数 laquelle"],
+          ["lesquels", "la carte 与 la clé 均为阴性名词，并列后取阴性复数 lesquelles 而非阳性 lesquels"],
+          ["que", "介词 sans 后面不能接关系代词 que"]
+        ],
+        "z": "这就是没有它们您就进不去的那张卡和钥匙。",
+        "y": "两个阴性名词 la carte et la clé 并列作先行词，介词 sans 后取阴性复数 → lesquelles",
+        "g": "rc-prep-lequel"
+      },
+      {
+        "k": "t",
+        "s": "Le roman et la pièce sur [lesquels] porte ton exposé datent du XIXe siècle.",
+        "a": [],
+        "h": "复合关系代词（并列先行词含阳性 le roman 与阴性 la pièce）",
+        "z": "你的报告所围绕的那部小说和剧本都写于十九世纪。",
+        "y": "并列先行词含阳性 le roman 与阴性 la pièce，整体取阳性复数 → lesquels",
+        "g": "rc-prep-lequel"
+      },
+      {
+        "s": "Deux conférences ont lieu ce soir : [à laquelle] comptes-tu assister ?",
+        "x": [
+          ["auquel", "前文选择集 deux conférences 为阴性名词，单数须用不缩合的 à laquelle 而非阳性 auquel"],
+          ["à qui", "前文 deux conférences 指活动而非人，不能用指人的 à qui"],
+          ["où", "assister à une conférence 要求介词 à，问「参加哪一场」须保留 à 构成 à laquelle"]
+        ],
+        "z": "今晚有两场讲座：你打算参加哪一场？",
+        "y": "此处为疑问代词 lequel（在已知范围 deux conférences 中发问「哪一场」），assister à + 阴性单数 → à laquelle",
+        "g": "rc-prep-lequel"
+      },
+      {
+        "s": "Les défis face [auxquels] se trouve cette région demandent un budget durable.",
+        "x": [
+          ["à lesquels", "face à 中的 à 与 lesquels 必须缩合成 auxquels，不能分写 à lesquels"],
+          ["desquels", "face 固定搭配介词 à（face à），不搭配 de，不能用 desquels"],
+          ["auxquelles", "先行词 un défi 为阳性名词，复数须用阳性 auxquels 而非阴性 auxquelles"]
+        ],
+        "z": "该地区所面对的挑战需要可持续的预算。",
+        "y": "face à 以 à 结尾，与阳性复数先行词 les défis 缩合 → face auxquels",
+        "g": "rc-contract-a-de"
+      },
+      {
+        "s": "C'est une règle [à laquelle] ce service obéit depuis sa création.",
+        "x": [
+          ["dont", "obéir à une règle 固定搭配介词 à 而非 de，不能用代替 de 的 dont"],
+          ["que", "obéir à une règle 为间接及物动词，不能用直接宾语关系代词 que"],
+          ["auquel", "先行词 une règle 为阴性单数，须用不缩合的 à laquelle 而非阳性 auquel"]
+        ],
+        "z": "这是该部门自成立以来一直遵守的一条规定。",
+        "y": "按动词配价判断：obéir à + 阴性单数 une règle → à laquelle",
+        "g": "rc-contract-a-de"
+      },
+      {
+        "s": "C'est une assemblée [à laquelle] notre délégué a assisté mardi.",
+        "x": [
+          ["où", "assister à une assemblée 由动词固定搭配介词 à 引出，不能改用地点关系词 où"],
+          ["auquel", "先行词 une assemblée 为阴性单数，不能用阳性缩合形 auquel"],
+          ["dont", "动词 assisté（assister à）搭配介词 à 而非 de，不能用 dont"]
+        ],
+        "z": "这是我们代表周二出席的一场大会。",
+        "y": "assister à 带介词 à（不能换作 où），先行词 une assemblée 为阴性单数 → à laquelle",
+        "g": "rc-contract-a-de"
+      },
+      {
+        "k": "f",
+        "s": "C'est un concours {où} plusieurs élèves de terminale participent cette année.",
+        "r": ["auquel"],
+        "z": "这是今年多名高三学生参加的一项竞赛。",
+        "y": "participer à un concours 要求介词 à，非处所补语不能用 où；un concours 为阳性单数 → 改为 auquel",
+        "g": "rc-contract-a-de"
+      },
+      {
+        "s": "Voici le traité aux termes [duquel] les deux pays coopèrent.",
+        "x": [
+          ["dont", "termes 受介词 aux 支配构成「介词 + 名词 + de」结构，不能改用 dont"],
+          ["de lequel", "aux termes de 中 de + lequel 必须缩合成 duquel，不能分写 de lequel"],
+          ["auquel", "aux termes de 末尾介词是 de 而非 à，不能用 auquel"]
+        ],
+        "z": "这就是两国据此开展合作的那项条约。",
+        "y": "「介词 + 名词 + de」（aux termes de）后须用 duquel 系列，le traité 为阳性单数 → duquel",
+        "g": "rc-prep-phrase-duquel"
+      },
+      {
+        "k": "t",
+        "s": "C'est la maison sur le toit [de laquelle] des panneaux solaires ont été posés.",
+        "a": [],
+        "h": "de + 复合关系代词（sur le toit de + 阴性单数 la maison）",
+        "z": "这就是屋顶上装了太阳能板的那栋房子。",
+        "y": "被介词支配的所属名词短语 sur le toit de 后不能用 dont，阴性单数 la maison → de laquelle",
+        "g": "rc-prep-phrase-duquel"
+      },
+      {
+        "k": "f",
+        "s": "C'est un collègue {dont} nous apprécions beaucoup la rigueur.",
+        "r": [],
+        "z": "这是一位我们十分赞赏其严谨作风的同事。",
+        "y": "简单名词所属补语（la rigueur de ce collègue）用 dont 自然简洁，原句正确",
+        "g": "rc-prep-phrase-duquel"
+      },
+      {
+        "k": "f",
+        "s": "Dis-moi {ce que} tu te souviens après cette visite guidée.",
+        "r": ["ce dont"],
+        "z": "告诉我这次导览参观后你还记得什么。",
+        "y": "se souvenir de qqch 带介词 de，无先行词时不能误用 ce que → 改为 ce dont",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "s": "Elle note avec soin [tout ce dont] l'équipe aura besoin dès lundi.",
+        "x": [
+          ["tout ce que", "avoir besoin de 带介词 de，不能用直接宾语形式 tout ce que"],
+          ["tout ce qui", "从句已有主语 l'équipe，不能用主语形式 tout ce qui"],
+          ["tout dont", "tout 后引导无先行词关系从句不可省去中性代词 ce，不能写 tout dont"]
+        ],
+        "z": "她仔细记下团队周一就需要的一切东西。",
+        "y": "tout + 无先行词关系代词，avoir besoin de 带 de → tout ce dont",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "k": "t",
+        "s": "Voici [ce avec quoi] l'artisan polit ce meuble ancien.",
+        "a": [],
+        "h": "无先行词中性结构（polir avec qqch）",
+        "z": "这就是工匠用来抛光这件古董家具的工具。",
+        "y": "无具体名词先行词且动词搭配介词 avec → ce avec quoi",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "s": "Dis-moi franchement [ce que tu en penses] avant que nous votions.",
+        "x": [
+          ["ce dont tu penses", "penser de 表「对……的看法」须另有直接宾语，不能直接构成 ce dont tu penses"],
+          ["ce à quoi tu en penses", "Dis-moi 后表达对某事的看法须用 penser qqch de qqch（ce que … en），penser à 与代词 en 搭配冲突"],
+          ["ce qui tu en penses", "从句已有主语 tu，关系代词作 penses 的直接宾语而非主语，不能用 ce qui"]
+        ],
+        "z": "在我们投票之前，坦率告诉我你对此怎么看。",
+        "y": "表达对某事的看法用 penser qqch de qqch：直宾为 ce que，de qqch 由 en 替代 → ce que tu en penses",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "s": "Nous achèterons demain [ce qu'il] faut pour repeindre le salon.",
+        "x": [
+          ["ce qui", "falloir 为固有无人称动词，须带形式主语 il，不能用个人式 ce qui faut"],
+          ["ce dont", "动词 faut（falloir）直接接实义补语，不带介词 de，不用 ce dont"],
+          ["ce que", "从句动词 faut 缺少固有无人称主语 il，须写 ce qu'il"]
+        ],
+        "z": "我们明天去买重新粉刷客厅所需的东西。",
+        "y": "falloir 是固有无人称动词，无先行词结构须保留形式主语 il → ce qu'il faut",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "k": "t",
+        "s": "Regarde dans l'armoire [ce qu'il] y a encore comme draps propres.",
+        "a": [],
+        "h": "无先行词中性结构（固有无人称结构 il y a）",
+        "z": "看看衣柜里还剩什么干净床单。",
+        "y": "il y a 为固有无人称结构，须保留形式主语 il → ce qu'il y a",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "s": "Faisons le point sur [ce qui] reste à livrer avant vendredi.",
+        "x": [
+          ["ce dont", "rester à livrer 不带介词 de，不能用 ce dont"],
+          ["ce à quoi", "rester 在此处不接 à + 事物补语（à livrer 修饰剩余事项），不能用 ce à quoi"],
+          ["qui", "介词 sur 后没有具体名词先行词，不能裸用 qui，须加中性代词 ce"]
+        ],
+        "z": "我们盘点一下周五前还剩下哪些东西要交付。",
+        "y": "无具体名词先行词且作 reste 的主语 → ce qui reste（无人称变体 ce qu'il reste 同样合法）",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "k": "f",
+        "s": "Peux-tu m'expliquer {ce qu'il se passe} devant la mairie depuis midi ?",
+        "r": [],
+        "z": "你能跟我解释一下从中午起市政厅门前发生了什么事吗？",
+        "y": "se passer 可个人化也可无人称化，ce qui se passe 与 ce qu'il se passe 两种形式均合法，原句正确",
+        "g": "rc-ce-qui-que-dont"
+      },
+      {
+        "s": "C'est l'insecte contre [lequel] les jardiniers protègent leurs rosiers.",
+        "x": [
+          ["qui", "先行词 l'insecte 是普通非拟人动物，介词 contre 后不用 qui，须用 lequel 系列"],
+          ["laquelle", "un insecte 是阳性单数名词，不能用阴性 laquelle"],
+          ["que", "介词 contre 后面不能接关系代词 que"]
+        ],
+        "z": "这就是园丁们防范以保护玫瑰花的害虫。",
+        "y": "普通动物先行词按物处理，介词 contre 后用 lequel；un insecte 为阳性单数 → lequel",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "k": "t",
+        "s": "Voici le professeur [à qui] j'ai remis mon mémoire ce matin.",
+        "a": ["auquel"],
+        "h": "指人介词 + 关系代词（remettre à + le professeur）",
+        "z": "这就是我今早把论文交给他那位教授。",
+        "y": "先行词 le professeur 指人，介词 à 后用 à qui（更自然）与 auquel 均可接受",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "k": "f",
+        "s": "C'est le chirurgien {auquel} ma famille fait entièrement confiance.",
+        "r": [],
+        "z": "这就是我全家完全信赖的那位外科医生。",
+        "y": "先行词 le chirurgien 指人，faire confiance à 后用 auquel 与 à qui 均合法，原句正确",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "k": "t",
+        "s": "C'est le collègue [de qui] j'ai reçu cette information hier.",
+        "a": ["dont"],
+        "h": "指人简单 de 补语关系代词（recevoir qqch de qqn）",
+        "z": "这就是我昨天从他那里得到这条消息的同事。",
+        "y": "先行词 le collègue 指人且动词带简单 de，用 de qui 与 dont 均可接受",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "k": "t",
+        "s": "C'est la collègue grâce [à qui] notre dossier a été validé.",
+        "a": ["à laquelle"],
+        "h": "指人介词 + 关系代词（grâce à + 阴性单数 la collègue）",
+        "z": "多亏了这位女同事，我们的申请才获批。",
+        "y": "先行词 la collègue 指人，grâce à 后用 à qui 与 à laquelle 均合法",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "s": "Voici le voisin à côté [de qui] j'ai grandi pendant dix ans.",
+        "x": [
+          ["dont", "à côté de 是复合介词短语，后面不能接简单关系代词 dont"],
+          ["à qui", "à côté 固定搭配介词 de（à côté de）而非 à，不能用 à qui"],
+          ["que", "介词短语 à côté de 后不能接关系代词 que"]
+        ],
+        "z": "这就是我从小在旁边住了十年的邻居。",
+        "y": "复合介词短语 à côté de 接指人先行词 le voisin，可用 de qui（也可用 duquel），不能用 dont",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit familier : « C'est mon vieux chien {à qui} je confie mes secrets chaque soir. »",
+        "r": [],
+        "z": "在亲切叙述中：「这就是我每晚向它倾诉心事的老狗。」",
+        "y": "当宠物被拟人化当作倾诉对象时，介词后可用 qui（à qui），读到能认，原句正确",
+        "g": "rc-person-vs-thing"
+      },
+      {
+        "k": "f",
+        "s": "Il a invité trente collègues, parmi {qui} figuraient deux anciens directeurs.",
+        "r": ["lesquels"],
+        "z": "他邀请了三十位同事，其中包括两位前任主管。",
+        "y": "复数先行词 trente collègues（即使指人）在 parmi 后规范用 lesquels，不用 parmi qui → 改为 lesquels",
+        "g": "rc-parmi-entre-lesquels"
+      },
+      {
+        "s": "Beaucoup d'étudiants ont participé, parmi [lesquels] figuraient quatre doctorants.",
+        "x": [
+          ["qui", "复数先行词 beaucoup d'étudiants 在 parmi 后规范须用 lesquels，不用 parmi qui"],
+          ["lequel", "先行词 beaucoup d'étudiants 为复数，不能用单数 lequel"],
+          ["que", "介词 parmi 后面不能接关系代词 que"]
+        ],
+        "z": "许多学生参与了活动，其中包括四名博士生。",
+        "y": "复数先行词 beaucoup d'étudiants 在 parmi 后规范用阳性复数 → lesquels",
+        "g": "rc-parmi-entre-lesquels"
+      },
+      {
+        "s": "Les deux quartiers entre [lesquels] circule cette navette sont très fréquentés.",
+        "x": [
+          ["qui", "先行词 les deux quartiers 是无生命地点，介词 entre 后不能用 qui"],
+          ["lequel", "先行词 les deux quartiers 为复数，entre 后须用复数 lesquels"],
+          ["que", "介词 entre 后面不能接关系代词 que"]
+        ],
+        "z": "这班接驳车往返其间的两个街区人流密集。",
+        "y": "entre + 阳性复数事物 les deux quartiers → lesquels",
+        "g": "rc-parmi-entre-lesquels"
+      },
+      {
+        "k": "t",
+        "s": "Voici les deux propositions entre [lesquelles] le conseil devra trancher.",
+        "a": [],
+        "h": "复合关系代词（与阴性复数 les deux propositions 配合）",
+        "z": "这就是委员会必须从中拍板的两项方案。",
+        "y": "entre 后接阴性复数先行词 les deux propositions → lesquelles",
+        "g": "rc-parmi-entre-lesquels"
+      },
+      {
+        "k": "f",
+        "s": "Cette foule dense, parmi {laquelle} on distinguait quelques banderoles, avançait lentement.",
+        "r": [],
+        "z": "这群密集的人群缓缓前行，其中可以看到几条横幅。",
+        "y": "单数集合名词 cette foule 作先行词且着眼整体时，parmi 后可接阴性单数 laquelle，原句正确",
+        "g": "rc-parmi-entre-lesquels"
+      },
+      {
+        "s": "Douze candidats se sont présentés, [parmi lesquels] le jury a retenu deux finalistes.",
+        "x": [
+          ["parmi qui", "复数先行词 douze candidats 在 parmi 后规范用 lesquels，不用 parmi qui"],
+          ["parmi que", "先行词 douze candidats 后接介词 parmi，介词后不能接关系代词 que"],
+          ["parmi dont", "先行词 douze candidats 后接介词 parmi，不能接已含介词 de 的 dont"]
+        ],
+        "z": "十二名候选人前来应试，评委会从中选出了两名决赛选手。",
+        "y": "强调在复数群体 douze candidats 中筛选成员时用 parmi lesquels",
+        "g": "rc-parmi-entre-lesquels"
+      },
+      {
+        "s": "La présidente a signé le procès-verbal, [après quoi] les membres ont quitté la salle.",
+        "x": [
+          ["après lequel", "此处复指前面整件事而非单个名词 le procès-verbal，须用中性 après quoi"],
+          ["après que", "après que 是引导时间从句的连词，逗号后复指前句事件表「随后」须用 après quoi"],
+          ["après dont", "逗号后承接前一句动作，介词 après 后不能接 dont"]
+        ],
+        "z": "主席签署了会议记录，随后成员们离开了会场。",
+        "y": "逗号后带介词复指前一整件事时，可直接用固定衔接「介词 + quoi」→ après quoi",
+        "g": "rc-clause-antecedent"
+      },
+      {
+        "k": "t",
+        "s": "Envoyez le formulaire avant vendredi, [sans quoi] votre inscription ne sera pas validée.",
+        "a": [],
+        "h": "介词 + 中性关系代词（复指前一句，表「否则」）",
+        "z": "请在周五前寄出表格，否则您的报名将不予确认。",
+        "y": "复指前一整句并由介词 sans 引出后果，固定省去 ce 写 sans quoi",
+        "g": "rc-clause-antecedent"
+      },
+      {
+        "k": "o",
+        "s": "Le train a eu du retard, ce qui nous a ralentis.",
+        "t": ["le", "train", "a", "eu", "du", "retard", ",", "ce", "qui", "nous", "a", "ralentis"],
+        "p": ".",
+        "h": "逗号后用 ce qui 复指整句话的语序",
+        "z": "火车晚点了，这拖慢了我们的行程。",
+        "y": "逗号后复指前一整句话并作主语须用 ce qui，代词宾语 nous 置于助动词 a 前",
+        "g": "rc-clause-antecedent"
+      },
+      {
+        "k": "x",
+        "q": "Ils ont isolé le toit. Grâce à cela, la facture a baissé.",
+        "h": "用逗号和 grâce à + 中性关系代词合并成一句：Ils ont isolé le toit, …",
+        "a": [
+          "Ils ont isolé le toit, grâce à quoi la facture a baissé.",
+          "Ils ont isolé le toit, ce grâce à quoi la facture a baissé."
+        ],
+        "z": "他们给屋顶做了隔热层，正因如此账单降了下来。",
+        "y": "逗号后复指前一句且带介词 grâce à，可直接省 ce 写 grâce à quoi（也可见 ce grâce à quoi）",
+        "g": "rc-clause-antecedent"
+      },
+      {
+        "s": "Voici le banc sur [lequel] nous attendons l'autobus.",
+        "x": [
+          ["quoi", "先行词 le banc 是有明确性数的具体名词而非 quelque chose / rien，不能用中性 quoi"],
+          ["qui", "先行词 le banc 是无生命物，介词 sur 后不能用 qui"],
+          ["que", "介词 sur 后面不能接关系代词 que"]
+        ],
+        "z": "这就是我们等公交车的那张长椅。",
+        "y": "有明确性数的具体名词先行词（le banc，阳性单数）在介词后用 lequel，不能用中性 quoi → lequel",
+        "g": "rc-rien-quoi"
+      },
+      {
+        "k": "f",
+        "s": "C'est une décision sur {quoi} le comité ne reviendra pas.",
+        "r": ["laquelle"],
+        "z": "这是委员会不会推翻的一项决定。",
+        "y": "先行词 une décision 是具体阴性单数名词，介词 sur 后不能用中性 quoi → 改为 laquelle",
+        "g": "rc-rien-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Elle a enfin trouvé quelque chose de solide sur {quoi} appuyer sa démonstration.",
+        "r": [],
+        "z": "她终于找到了可以用来支撑其论证的扎实依据。",
+        "y": "quelque chose 带修饰语 de solide 时，介词后用 quoi 很自然（也可见 lequel），原句正确",
+        "g": "rc-rien-quoi"
+      },
+      {
+        "s": "Grâce à cette prime, ils ont [de quoi] rénover la cuisine.",
+        "x": [
+          ["de que", "介词 de 后接不定式 rénover 表「足够的财力或条件」须用中性 quoi，不能写 de que"],
+          ["dont", "dont 不能直接接不定式 rénover 构成「有足够条件做某事」结构"],
+          ["à quoi", "ont 与不定式 rénover 搭配表示「有足够条件做某事」，固定用 avoir de quoi，不用 à quoi"]
+        ],
+        "z": "靠这笔奖金，他们有足够的钱翻新厨房。",
+        "y": "avoir de quoi + 不定式表示「有足够的钱 / 条件 / 理由去做某事」→ de quoi",
+        "g": "rc-rien-quoi"
+      },
+      {
+        "k": "t",
+        "s": "Ne t'inquiète pas, nous avons largement [de quoi] tenir jusqu'à lundi.",
+        "a": [],
+        "h": "固定结构「足够……去做」（avoir … + 不定式）",
+        "z": "别担心，我们的物资足够撑到周一。",
+        "y": "avoir de quoi + 不定式（tenir）表示「足够应付」→ de quoi",
+        "g": "rc-rien-quoi"
+      },
+      {
+        "s": "Il cherche un ami [à qui] parler en toute confiance.",
+        "x": [
+          ["à que", "介词 à 后面接不定式 parler 时不能用关系代词 que"],
+          ["à quoi", "先行词 un ami 是人而非抽象事物，不能用中性 quoi"],
+          ["dont", "parler à un ami 带介词 à（不带 de），且 dont 不能直接带不定式"]
+        ],
+        "z": "他在找一位可以推心置腹交谈的朋友。",
+        "y": "先行词 un ami 指人，parler à + 不定式构成「介词 + qui + 不定式」→ à qui parler",
+        "g": "rc-rien-quoi"
+      },
+      {
+        "s": "C'est la région [où] ils partent s'installer dès le mois prochain.",
+        "x": [
+          ["d'où", "从句 s'installer 表明 la région 是前往定居的目的地而非出发起点，不能用表来源的 d'où"],
+          ["par où", "从句 s'installer 表明 la région 是定居目的地而非途经路线，不用 par où"],
+          ["dont", "partir s'installer dans une région 不带介词 de，不用 dont"]
+        ],
+        "z": "这就是他们下个月就动身去定居的地区。",
+        "y": "partir 接前往的目的地（s'installer dans cette région）用 où，区别于表起点的 d'où → où",
+        "g": "rc-ou-ext"
+      },
+      {
+        "s": "Regarde sur la carte le refuge [jusqu'où] ce sentier monte.",
+        "x": [
+          ["d'où", "monter 到高处的 le refuge 强调到达的终点上限，不是从 refuge 出发的来源 d'où"],
+          ["par où", "le refuge 是山路延伸到的终点而非中途经过之处，不用 par où"],
+          ["dont", "monter jusqu'au refuge 不带介词 de，不能用 dont"]
+        ],
+        "z": "在地图上看看这条山路一直通到的那座避难所。",
+        "y": "monter jusqu'à + 终点地点（le refuge）用 jusqu'où 表示到达的终点上限",
+        "g": "rc-ou-ext"
+      },
+      {
+        "k": "t",
+        "s": "Je ne sais pas [jusqu'où] ils iront pour défendre ce quartier.",
+        "a": [],
+        "h": "表示到达终点或程度上限的复合关系副词",
+        "z": "我不知道为了保卫这个街区他们会做到哪一步。",
+        "y": "aller jusqu'à（达到某种程度或界限）对应复合关系副词 jusqu'où",
+        "g": "rc-ou-ext"
+      },
+      {
+        "s": "La neige a bloqué les routes, [d'où] l'annulation du match.",
+        "x": [
+          ["par où", "后接无动词名词短语 l'annulation 引出结果须用 d'où，不能用表路径的 par où"],
+          ["où", "单独的 où 不能接无动词名词短语 l'annulation 表示「由此导致」"],
+          ["là où", "là où 须引导带动词的地点从句，不能接无动词名词短语表结果"]
+        ],
+        "z": "大雪封堵了道路，由此导致比赛取消。",
+        "y": "d'où + 名词（无动词）构成边界用法，表示「由此导致……」→ d'où",
+        "g": "rc-ou-ext"
+      },
+      {
+        "k": "o",
+        "s": "Là où passait la route, ils ont planté des arbres.",
+        "t": ["là", "où", "passait", "la", "route", ",", "ils", "ont", "planté", "des", "arbres"],
+        "p": ".",
+        "alts": [
+          ["là", "où", "la", "route", "passait", ",", "ils", "ont", "planté", "des", "arbres"],
+          ["ils", "ont", "planté", "des", "arbres", ",", "là", "où", "passait", "la", "route"],
+          ["ils", "ont", "planté", "des", "arbres", ",", "là", "où", "la", "route", "passait"]
+        ],
+        "h": "là où 引导无先行词地点从句的语序",
+        "z": "在过去马路经过的地方，他们种上了树。",
+        "y": "là où 引导地点状语从句，从句内名词主语 la route 可后置也可正序",
+        "g": "rc-ou-ext"
+      },
+      {
+        "s": "Le tapis [sous lequel] il avait glissé la clé a été roulé.",
+        "x": [
+          ["où", "动词 glissé 配合具体物品先行词 le tapis 表达「塞到地毯下面」（glisser sous），不能省去方位介词改用 où"],
+          ["sous qui", "先行词 le tapis 是无生命物，介词 sous 后不能用 qui"],
+          ["sous que", "先行词 le tapis 后接介词 sous，介词后不能接关系代词 que"]
+        ],
+        "z": "他曾把钥匙塞在下面的那块地毯被卷起来了。",
+        "y": "需明示具体方位「在……下面」（glisser sous le tapis）须保留介词 sous + lequel（le tapis 阳性单数）→ sous lequel",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "k": "t",
+        "s": "Le mur [derrière lequel] s'étend le verger date du siècle dernier.",
+        "a": [],
+        "h": "表示「在……后面」的介词 + 复合关系代词（与阳性单数 le mur 配合）",
+        "z": "后面延伸着果园的那堵墙建于上世纪。",
+        "y": "具体方位「在……后面」须保留介词 derrière + 阳性单数 lequel → derrière lequel",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "k": "f",
+        "s": "La haie {devant que} nous attendons le car borde le stade.",
+        "r": ["devant laquelle"],
+        "z": "我们在其前面等大巴的那排树篱紧挨着体育场。",
+        "y": "具体方位介词 devant 后不能用 que，先行词 la haie 为阴性单数 → 改为 devant laquelle",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "s": "Nous soutiendrons ce plan dans la mesure [où] il respecte l'environnement.",
+        "x": [
+          ["dans laquelle", "dans la mesure où 为固定表达，不能将 où 改换成 dans laquelle"],
+          ["que", "固定表达为 dans la mesure où，不能用 que 代替 où"],
+          ["dont", "dans la mesure où 固化用 où，且从句 respecter l'environnement 不带 de"]
+        ],
+        "z": "只要这项计划尊重环境，我们就会支持它。",
+        "y": "dans la mesure où 属于固定搭配，不改换 dans laquelle → où",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "k": "f",
+        "s": "J'accepte cette condition dans la mesure {dans laquelle} les délais restent raisonnables.",
+        "r": ["où"],
+        "z": "只要期限保持合理，我就接受这个条件。",
+        "y": "固定搭配 dans la mesure où 固化使用 où，不换作 dans laquelle → 改为 où",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "s": "La règle [sur laquelle] s'appuie ce jugement est très ancienne.",
+        "x": [
+          ["où", "s'appuyer sur une règle 有固定介词 sur，不能改用 où 代替"],
+          ["dont", "动词 s'appuie（s'appuyer sur）带介词 sur 而非 de，不能用 dont"],
+          ["sur qui", "先行词 la règle 是抽象事物而非人，介词 sur 后不能用 qui"]
+        ],
+        "z": "这项判决所依据的规则由来已久。",
+        "y": "从句动词 s'appuyer sur 要求固定介词 sur，抽象名词 la règle 为阴性单数 → sur laquelle",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "k": "f",
+        "s": "L'atelier {dans lequel} cet horloger travaille donne sur une cour calme.",
+        "r": [],
+        "z": "这位钟表匠工作的作坊面向一座安静的庭院。",
+        "y": "具体场所内部「在……里面」时 dans lequel 与 où 并存合法，原句正确",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "k": "f",
+        "s": "Le contexte {où} s'inscrit cette réforme reste très sensible.",
+        "r": [],
+        "z": "这项改革所处的背景依然十分敏感。",
+        "y": "抽象场景名词 le contexte 表「在其中」时 où 与 dans lequel 并存合法，原句正确",
+        "g": "rc-ou-vs-dans-lequel"
+      },
+      {
+        "s": "Je me demande vraiment [à quoi] il réfléchit depuis une heure.",
+        "x": [
+          ["à que", "动词 réfléchit（réfléchir à）引出间接疑问，介词 à 后不能用 que，须用中性 quoi"],
+          ["de quoi", "动词 réfléchit（réfléchir à）固定搭配介词 à 而非 de，不能用 de quoi"],
+          ["que", "réfléchir à qqch 带介词 à，不能省去介词用直接宾语 que"]
+        ],
+        "z": "我真想知道他这一小时都在琢磨什么。",
+        "y": "间接疑问中 réfléchir à + 无具体先行词 → 介词 + quoi：à quoi（加 ce 写 ce à quoi 同样合法）",
+        "g": "rc-indirect-q-quoi"
+      },
+      {
+        "k": "f",
+        "s": "Peux-tu me dire {ce à quoi} tu tiens le plus dans ce projet ?",
+        "r": [],
+        "z": "你能告诉我你在这个项目里最看重什么吗？",
+        "y": "dire 后的间接疑问中 tenir à 既可直接用 à quoi，也可用带 ce 的关系结构 ce à quoi，原句正确",
+        "g": "rc-indirect-q-quoi"
+      },
+      {
+        "s": "Dis-moi franchement [de quoi] vous avez discuté après mon départ.",
+        "x": [
+          ["de que", "动词 discuté（discuter de）引出间接疑问，介词 de 后不能接 que，须用 quoi"],
+          ["à quoi", "动词 discuté（discuter de）搭配介词 de 而非 à，不用 à quoi"],
+          ["dont", "前面没有具体名词先行词，不能漏掉 ce 而裸用 dont"]
+        ],
+        "z": "坦率告诉我我离开后你们讨论了什么。",
+        "y": "discuter de 在间接疑问中可直接用 de quoi（偏重「那件事」时 ce dont 同样合法）→ de quoi",
+        "g": "rc-indirect-q-quoi"
+      },
+      {
+        "s": "Personne ne sait encore [ce qui] provoque cette panne répétée.",
+        "x": [
+          ["ce que", "嵌入问句动词 provoque 缺少主语（cette panne répétée 为直宾），不能用 ce que"],
+          ["qui", "问物「什么引发 cette panne」时，provoque 前须用中性 ce qui，单用 qui 仅用于问人"],
+          ["ce dont", "provoquer une panne 直接接宾语、不带介词 de，且缺少主语"]
+        ],
+        "z": "还没有人知道是什么引发了这次反复故障。",
+        "y": "savoir 引出问物的间接疑问句且缺主语，与无先行词关系代词同形 → ce qui",
+        "g": "rc-indirect-q-quoi"
+      },
+      {
+        "s": "Je me demande bien [ce que] ce message énigmatique veut dire.",
+        "x": [
+          ["ce qui", "嵌入问句已有主语 ce message énigmatique，问物作 veut dire 的直接宾语须用 ce que"],
+          ["que", "间接疑问句问物作宾语不能单用 que，须加中性代词 ce 构成 ce que"],
+          ["ce dont", "vouloir dire qqch 直接接宾语，不带介词 de，不用 ce dont"]
+        ],
+        "z": "我真想知道这条神秘的信息是什么意思。",
+        "y": "se demander 引出问物的间接疑问句且缺直接宾语，与无先行词关系代词同形 → ce que",
+        "g": "rc-indirect-q-quoi"
+      },
+      {
+        "s": "C'est l'artisan [chez qui] nous faisons réparer nos vélos.",
+        "x": [
+          ["chez que", "先行词 l'artisan 后接介词 chez，介词后不能接关系代词 que"],
+          ["chez dont", "先行词 l'artisan 后接介词 chez，不能接已含 de 的 dont"],
+          ["chez où", "先行词 l'artisan 后接介词 chez，不能直接接关系副词 où"]
+        ],
+        "z": "我们就是在那位手艺人店里修自行车的。",
+        "y": "介词 chez 指人（l'artisan）时用 chez qui（正式场合亦可用 chez lequel）→ chez qui",
+        "g": "rc-chez-lequel"
+      },
+      {
+        "k": "t",
+        "s": "C'est un peintre [chez qui] la lumière joue un rôle essentiel.",
+        "a": ["chez lequel"],
+        "h": "介词 chez + 关系代词（与阳性单数 un peintre 配合）",
+        "z": "在这位画家的作品中，光线起着核心作用。",
+        "y": "介词 chez 指人时，chez qui 与正式书面语 chez lequel 均合法可接受",
+        "g": "rc-chez-lequel"
+      },
+      {
+        "k": "f",
+        "s": "Voici une autrice {chez laquelle} l'humour masque souvent une grande gravité.",
+        "r": [],
+        "z": "这位女作家笔下的幽默往往掩藏着深沉的凝重。",
+        "y": "文学评论中 chez + 复合关系代词（阴性单数 une autrice → chez laquelle）属于标准正式用法，原句正确",
+        "g": "rc-chez-lequel"
+      },
+      {
+        "s": "La police a interrogé la voisine du commerçant, [laquelle] avait tout observé depuis son balcon.",
+        "x": [
+          ["lequel", "句中想明确回指阴性名词 la voisine 而非阳性 du commerçant，用阳性 lequel 会指向后者"],
+          ["lesquelles", "先行词 la voisine 为单数，不能用复数 lesquelles"],
+          ["dont", "从句 avait observé 缺少主语，不能用 dont"]
+        ],
+        "h": "书面消歧：回指「女邻居」（la voisine）",
+        "z": "警方询问了商人的女邻居，她在阳台上目睹了一切。",
+        "y": "公文书面语中，逗号后解释性从句可用带阴阳性标记的 laquelle 作主语，明确指回阴性名词 la voisine",
+        "g": "rc-lequel-subject-literary"
+      },
+      {
+        "k": "f",
+        "s": "Le contrat a été envoyé au notaire, {lequel} l'examinera dès lundi.",
+        "r": [],
+        "z": "合同已寄给公证人，后者将于周一审阅。",
+        "y": "公文与法律文书中，解释性从句可用 lequel 作主语承接前文阳性单数名词 le notaire，原句正确",
+        "g": "rc-lequel-subject-literary"
+      },
+      {
+        "s": "Le vol risque d'être reporté, [auquel cas] la compagnie fournira une nuit d'hôtel.",
+        "x": [
+          ["duquel cas", "承接前一句构成固定短语 auquel cas（「在这种情况下」），不用 duquel cas"],
+          ["à laquelle cas", "承接前一句构成固定短语 auquel cas，cas 为阳性单数，不能用阴性 à laquelle"],
+          ["dont cas", "承接前一句修饰名词 cas 时，dont 不能作关系形容词"]
+        ],
+        "z": "航班可能延期，在这种情况下航空公司将提供一晚酒店住宿。",
+        "y": "auquel cas 是书面常见关系形容词短语，意为「在这种情况下」→ auquel cas",
+        "g": "rc-lequel-subject-literary"
+      },
+      {
+        "s": "Le maire a retiré sa proposition, [chose que] ses adversaires n'attendaient pas.",
+        "x": [
+          ["chose qui", "从句已有主语 ses adversaires，复指前句作 attendaient 的直宾须用 chose que 而非 chose qui"],
+          ["chose dont", "attendre qqch 直接接宾语，不带介词 de，不用 chose dont"],
+          ["chose où", "复指前句作 attendaient 的直接宾语，不是地点或时间状语"]
+        ],
+        "z": "市长撤回了自己的提议，这是反对派始料未及的。",
+        "y": "文学与正式书面语可用无冠词 chose que 在逗号后复指整句话并作直接宾语 → chose que",
+        "g": "rc-literary-and-edge"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman classique : « Ce sont deux sœurs {entre qui} règne une confiance profonde. »",
+        "r": [],
+        "z": "在古典小说中：「这是一对彼此之间充满深厚信任的姐妹。」",
+        "y": "文学或较旧书面语中 entre 后指人偶见 entre qui（现代常用 entre lesquelles），读到能认，原句正确",
+        "g": "rc-literary-and-edge"
+      },
+      {
+        "s": "Les principes [sur lesquels] s'appuie cette charte restent valables.",
+        "x": [
+          ["sur qui", "先行词 les principes 是抽象事物，介词 sur 后不能用 qui"],
+          ["sur que", "先行词 les principes 后接介词 sur，介词后不能接关系代词 que"],
+          ["dont", "动词 s'appuie（s'appuyer sur）带介词 sur 而非 de，不能用 dont"]
+        ],
+        "z": "这份宪章所依托的各项原则依然有效。",
+        "y": "s'appuyer sur + 阳性复数 les principes → sur lesquels，从句名词主语 cette charte 可倒装在动词后",
+        "g": "rc-literary-and-edge"
+      },
+      {
+        "k": "f",
+        "s": "Voici les contraintes {auxquelles fait face} notre atelier cet hiver.",
+        "r": [],
+        "z": "这些就是我们作坊今冬面临的种种制约。",
+        "y": "faire face à + 阴性复数 les contraintes → auxquelles，名词主语 notre atelier 后置合法，原句正确",
+        "g": "rc-literary-and-edge"
+      },
+      {
+        "k": "f",
+        "s": "Il n'y a rien sur quoi nous {puissions} fonder un tel doute.",
+        "r": [],
+        "z": "没有任何依据能让我们产生这样的怀疑。",
+        "y": "否定先行词 rien 引导的复合关系从句常使用虚拟式（puissions），原句正确",
+        "g": "rc-literary-and-edge"
+      }
+    ]
+  }
+}

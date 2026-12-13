@@ -52,6 +52,8 @@ const REQUIRED_ALL = [
   "pronoms-objet",
   "y-en",
   "double-pronoms",
+  "relatifs",
+  "relatifs-composes",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1161,6 +1163,7 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "million-milliard-de": ["nombres-temps#nt-million-milliard", "proportion#prop-million-vs-mille"],
     "vingt-cent-plural-s": ["nombres-temps#nt-vingt-cent-mille", "proportion#prop-vingt-cent-s"],
     "pronoun-no-contract-inf": ["contraction#pronoun-no-contract", "pronoms-objet#obj-place-inf"],
+    "que-relative-pp-agreement": ["accord-pp#pp-avoir-cod", "relatifs#rel-que-pp-agree"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -2452,5 +2455,339 @@ test("3a coverage batch (cond-passe, futur-anterieur, anteriorite): contracts, p
   assert.ok(
     !seParlerDrill.o.some((opt) => /^s['’]|^se\s/iu.test(opt)),
     "R21: distractor after outside « se » must not repeat reflexive pronoun",
+  );
+});
+
+test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools, drills, tiers, cross, legal variants, ABS_RE and LT baseline", () => {
+  const BATCH_5B = ["relatifs", "relatifs-composes"] as const;
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/u;
+  const ALL_KINDS = ["condition", "blocker", "exception", "register", "boundary", "error"] as const;
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  // 1. Candidate pools, item counts, kinds, strength floors, and per-item retained drills
+  const pools: Record<(typeof BATCH_5B)[number], [number, number, number]> = {
+    relatifs: [52, 10, 10],
+    "relatifs-composes": [47, 10, 11],
+  };
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  type Contract5b = {
+    listers: { model: string; mode: string }[];
+    candidates: { id: string; by: string; text: string }[];
+    decisions: { id: string; topic: string; items: string[]; candidates: string[] }[];
+    items: {
+      id: string;
+      kind: string;
+      strength: "must" | "preferred" | "recognize";
+      rule: string;
+      drills?: { s: string; answer?: string; b?: [number, number] }[];
+      cross?: { topic: string; owner: { point: string; rule: string }; peers: { point: string; rule: string }[] };
+    }[];
+  };
+  const contracts = new Map<string, Contract5b>();
+  for (const id of BATCH_5B) {
+    const c = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as Contract5b;
+    contracts.set(id, c);
+    assert.deepEqual(c.listers, [
+      { model: "fable", mode: "draft-author" },
+      { model: "astra", mode: "saw-draft" },
+      { model: "opus", mode: "saw-draft" },
+    ]);
+    const [f, a, o] = pools[id];
+    assert.deepEqual(
+      c.candidates.map((x) => x.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      `${id}: locked candidate nomination pool`,
+    );
+    for (const cand of c.candidates) {
+      assert.ok([...cand.text].length <= 40, `${id} candidate ${cand.id} > 40 chars: ${cand.text}`);
+      assertPaired(cand.text, "（", "）");
+      assertPaired(cand.text, "「", "」");
+    }
+    assert.ok(c.items.length >= 40, `${id}: expected >= 40 items, got ${c.items.length}`);
+    const kinds = new Set(c.items.map((i) => i.kind));
+    for (const k of ALL_KINDS) assert.ok(kinds.has(k), `${id}: missing kind ${k}`);
+    const mustCount = c.items.filter((i) => i.strength === "must").length;
+    const prefCount = c.items.filter((i) => i.strength === "preferred").length;
+    const recCount = c.items.filter((i) => i.strength === "recognize").length;
+    assert.ok(mustCount > c.items.length / 2, `${id}: must ${mustCount}/${c.items.length} not majority`);
+    assert.ok(prefCount >= 3, `${id}: preferred ${prefCount} < 3`);
+    assert.ok(recCount >= 6, `${id}: recognize ${recCount} < 6`);
+    for (const item of c.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id}: missing drills`);
+    }
+  }
+
+  // 2. New drills count, per-point kind ratios, [form, reason] tuples, personLeak, elision, per-rule drill floor
+  const rawFile = JSON.parse(readFileSync("data/grammar/new-drills/coverage-pronoun-5b.json", "utf8")) as {
+    drills: Record<
+      string,
+      { k?: string; s?: string; q?: string; x?: [string, string][]; r?: string[]; a?: string[]; y?: string; h?: string; z?: string; g?: string }[]
+    >;
+  };
+  let totalNew = 0;
+  let personChecked = 0;
+  for (const id of BATCH_5B) {
+    const pt = data.points.find((p) => p.id === id)!;
+    const rawList = rawFile.drills[id] ?? [];
+    assert.ok(rawList.length >= 50 && rawList.length <= 75, `${id}: expected 50-75 new drills, got ${rawList.length}`);
+    totalNew += rawList.length;
+
+    const byKind = { c: 0, t: 0, f: 0, x: 0, o: 0 };
+    let okFix = 0;
+    for (const d of rawList) {
+      const k = (d.k ?? "c") as keyof typeof byKind;
+      byKind[k]++;
+      if (k === "f" && Array.isArray(d.r) && d.r.length === 0) okFix++;
+      for (const f of ["y", "h", "z"] as const) {
+        if (d[f]) assert.doesNotMatch(d[f]!, ABS_RE, `${id} new drill ${f} has ABS_RE: ${d[f]}`);
+      }
+      if (k === "c") {
+        assert.ok(Array.isArray(d.x) && d.x.length >= 2, `${id}: choice needs >= 2 x tuples: ${d.s}`);
+        for (const pair of d.x) {
+          assert.ok(
+            Array.isArray(pair) && pair.length === 2 && typeof pair[0] === "string" && typeof pair[1] === "string" && pair[1].trim().length > 0,
+            `${id}: bad distractor tuple in ${d.s}`,
+          );
+          assert.doesNotMatch(pair[1], ABS_RE, `${id}: distractor reason has ABS_RE: ${pair[1]}`);
+        }
+        const plain = (d.s ?? "").replace(/[[\]{}]/g, "");
+        const built = pt.drills.find((x) => x.k === "c" && x.s === plain);
+        assert.ok(built && built.k === "c", `${id}: missing built choice drill ${plain}`);
+        const ans = built.s.slice(built.b[0], built.b[1]);
+        for (const opt of built.o) {
+          if (opt === ans) continue;
+          assert.ok(built.e?.[opt]?.trim(), `${id}: built distractor ${opt} missing e in ${built.s}`);
+          assert.equal(personLeak(ans, opt), null, `${id}: person-only distractor ${opt} in ${built.s}`);
+          personChecked++;
+        }
+      }
+    }
+    assert.ok(byKind.c / rawList.length >= 0.4, `${id}: choice ratio ${(byKind.c / rawList.length).toFixed(3)} < 0.4`);
+    assert.ok(byKind.t / rawList.length >= 0.15, `${id}: typed ratio ${(byKind.t / rawList.length).toFixed(3)} < 0.15`);
+    assert.ok(byKind.f / rawList.length >= 0.2, `${id}: fix ratio ${(byKind.f / rawList.length).toFixed(3)} < 0.2`);
+    assert.ok(okFix * 3 >= byKind.f, `${id}: right-sentence fix ${okFix}/${byKind.f} < 1/3`);
+    assert.ok(byKind.x >= 1 && byKind.o >= 1, `${id}: expected both x and o drills`);
+
+    for (const r of pt.rules) {
+      const ruleDrills = pt.drills.filter((d) => d.g === r.id);
+      assert.ok(ruleDrills.length >= 3, `${id}/${r.id}: only ${ruleDrills.length} drills (< 3)`);
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex length ${r.ex.length}`);
+      for (const [fr] of r.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}|↔|[（）]/u, `${id}/${r.id}: non-French in ex: ${fr}`);
+      }
+    }
+  }
+  assert.equal(totalNew, 145, `batch 5b total new drills=${totalNew}`);
+  assert.ok(personChecked >= 200, `batch 5b person-leak checked ${personChecked} distractors`);
+
+  // 3. Exact [id, tier, group, h] locks, contiguous groups, headings <= 30, paired brackets
+  const expectedRules5b: Record<(typeof BATCH_5B)[number], [string, "core" | "advanced" | "detail", string, string][]> = {
+    relatifs: [
+      ["rel-qui-subject", "core", "四大简单关系代词", "qui：主语、配合与不省音"],
+      ["rel-que-cod", "core", "四大简单关系代词", "que：直接宾语、省音与常见误区"],
+      ["rel-dont-de", "core", "四大简单关系代词", "dont：简单 de 补语、配价与边界"],
+      ["rel-ou-place", "core", "四大简单关系代词", "où：地点状语、抽象情境与 ou 辨析"],
+      ["rel-ou-time", "core", "四大简单关系代词", "où：时间名词后作状语（不用 quand）"],
+      ["rel-que-pp-agree", "advanced", "配合、所属与语序", "que 前置直宾与 avoir 分词配合边界"],
+      ["rel-dont-poss", "advanced", "配合、所属与语序", "dont 表所属、限定词与从句正序"],
+      ["rel-facon-dont", "advanced", "配合、所属与语序", "la façon dont 与方式名词的边界"],
+      ["rel-dont-among", "advanced", "配合、所属与语序", "dont 表「其中」、无动词列举与分工"],
+      ["rel-inversion", "advanced", "配合、所属与语序", "que / dont / où 后名词主语倒装"],
+      ["rel-fois-que-and-ce-preview", "advanced", "边界与结构辨析", "la première fois que 与时间连词边界"],
+      ["rel-clause-structure", "advanced", "边界与结构辨析", "限定/解释性、并列从句与指代边界"],
+      ["rel-dont-prep-phrase", "detail", "细节与衔接", "含 de 的介词短语衔接：duquel 系列"],
+      ["rel-ou-compound-preview", "detail", "细节与衔接", "地点来源与路径衔接：d'où 与 par où"],
+      ["rel-ce-preview", "detail", "细节与衔接", "无先行词衔接：ce qui / que / dont"],
+      ["rel-literary-and-register", "detail", "细节与衔接", "书面、文学与口语变体辨认"],
+      ["rel-special-mood-inf", "detail", "细节与衔接", "不定式、谚语无先行词 qui 与语式边界"],
+    ],
+    "relatifs-composes": [
+      ["rc-prep-lequel", "core", "介词与缩合", "介词 + lequel 四形、前置与性数配合"],
+      ["rc-contract-a-de", "core", "介词与缩合", "à / de + lequel 缩合与动词配价"],
+      ["rc-prep-phrase-duquel", "core", "介词与缩合", "复合介词短语与介词+名词+de 用 duquel"],
+      ["rc-ce-qui-que-dont", "core", "无先行词与中性结构", "无先行词：ce qui / que / dont"],
+      ["rc-person-vs-thing", "advanced", "人物分工与进阶用法", "介词后人物分工、指人变体与动物边界"],
+      ["rc-parmi-entre-lesquels", "advanced", "人物分工与进阶用法", "parmi 与 entre 后的人物与集合先行词"],
+      ["rc-clause-antecedent", "advanced", "人物分工与进阶用法", "逗号后复指整句话：ce qui 与介词 + quoi"],
+      ["rc-rien-quoi", "advanced", "人物分工与进阶用法", "quelque chose / rien 与 quoi"],
+      ["rc-ou-ext", "advanced", "人物分工与进阶用法", "d'où、par où、jusqu'où 与 là où"],
+      ["rc-ou-vs-dans-lequel", "advanced", "人物分工与进阶用法", "où 与介词 + lequel 的方位及固定搭配"],
+      ["rc-indirect-q-quoi", "detail", "细节", "间接疑问介词 + quoi 与 ce qui 边界"],
+      ["rc-chez-lequel", "detail", "细节", "chez qui 与书面语 chez lequel"],
+      ["rc-lequel-subject-literary", "detail", "细节", "书面公文 lequel 作主语与 auquel cas"],
+      ["rc-literary-and-edge", "detail", "细节", "书面变体：chose que、entre qui 与语式"],
+    ],
+  };
+  for (const id of BATCH_5B) {
+    const pt = data.points.find((p) => p.id === id)!;
+    assert.deepEqual(
+      pt.rules.map((r) => [r.id, r.tier, r.group, r.h]),
+      expectedRules5b[id],
+      `${id} rules (id / tier / group / h) drifted`,
+    );
+    const groups = pt.rules.map((r) => r.group).filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    assert.ok(groups.length <= 6, `${id}: > 6 groups`);
+    for (const rule of pt.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}: h > 30`);
+      assertPaired(rule.h, "「", "」");
+      assertPaired(rule.h, "（", "）");
+    }
+  }
+
+  // 4. Exact cross-topic signatures across all 11 topics
+  const expectedCross5b: Record<string, [string, ...string[]]> = {
+    "among-dont-vs-parmi-lesquels": ["relatifs-composes#rc-parmi-entre-lesquels", "relatifs#rel-dont-among"],
+    "cleft-vs-relative-dont": ["mise-en-relief#mr-prep-fronted", "relatifs#rel-dont-de"],
+    "cleft-vs-relative-ou": ["mise-en-relief#mr-cest-que", "relatifs#rel-ou-time"],
+    "indirect-question-ce-qui-que": ["interrogation#int-indirect-q", "relatifs-composes#rc-indirect-q-quoi"],
+    "lequel-a-de-contraction": ["relatifs-composes#rc-contract-a-de", "interrogation#int-lequel-contract"],
+    "neutral-ce-relatives": ["relatifs-composes#rc-ce-qui-que-dont", "mise-en-relief#mr-ce-dont-a-quoi", "relatifs#rel-ce-preview"],
+    "ou-source-path": ["relatifs-composes#rc-ou-ext", "relatifs#rel-ou-compound-preview"],
+    "prep-phrase-duquel": ["relatifs-composes#rc-prep-phrase-duquel", "relatifs#rel-dont-prep-phrase"],
+    "que-relative-pp-agreement": ["accord-pp#pp-avoir-cod", "relatifs#rel-que-pp-agree"],
+    "relative-noun-subject-postposition": ["relatifs#rel-inversion", "mise-en-relief#mr-cest-clause-adv", "registre-inversion#ri-comme-inversion"],
+    "relative-qui-no-elision": ["relatifs#rel-qui-subject", "mise-en-relief#mr-cest-qui"],
+  };
+  const actualCross5b: Record<string, [string, ...string[]]> = {};
+  for (const id of BATCH_5B) {
+    for (const item of contracts.get(id)!.items) {
+      if (!item.cross) continue;
+      const sig: [string, ...string[]] = [
+        `${item.cross.owner.point}#${item.cross.owner.rule}`,
+        ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+      ];
+      if (actualCross5b[item.cross.topic]) {
+        assert.deepEqual(actualCross5b[item.cross.topic], sig, `inconsistent cross ${item.cross.topic}`);
+      } else {
+        actualCross5b[item.cross.topic] = sig;
+      }
+    }
+  }
+  assert.deepEqual(actualCross5b, expectedCross5b);
+
+  // 5. Data-driven legal-variant guard + ABS_RE scan across ALL drills of both points
+  const relPt = data.points.find((p) => p.id === "relatifs")!;
+  const rcPt = data.points.find((p) => p.id === "relatifs-composes")!;
+  assert.equal(relPt.drills.length, 165, "relatifs total retained drills = 97 + 74 - 6");
+  assert.equal(rcPt.drills.length, 158, "relatifs-composes total retained drills = 90 + 71 - 3");
+
+  for (const pt of [relPt, rcPt]) {
+    for (const d of pt.drills) {
+      assert.doesNotMatch(d.y ?? "", ABS_RE, `${pt.id} drill y has ABS_RE: ${d.s}`);
+      if (d.k === "c") {
+        for (const [opt, why] of Object.entries(d.e ?? {})) {
+          assert.doesNotMatch(why, ABS_RE, `${pt.id} drill e[${opt}] has ABS_RE: ${d.s}`);
+        }
+      }
+      if (d.k === "o") {
+        assert.equal(orderRight(d, d.t), true, `${pt.id}: order t rejected: ${d.s}`);
+        for (const alt of d.alts ?? []) {
+          assert.equal(orderRight(d, alt), true, `${pt.id}: order alt rejected: ${d.s}`);
+        }
+      }
+    }
+  }
+
+  // Dropped defective old drills stay dropped
+  for (const dropped of [
+    "C'était l'année où nous avons déménagé à Bordeaux.",
+    "Le jour où nous nous sommes rencontrés, il pleuvait.",
+    "Au moment où le train partait, elle est arrivée sur le quai.",
+    "Je me souviens très bien du jour où nous nous sommes rencontrés.",
+    "Le soir que nous sommes arrivés à Nice, un orage a éclaté.",
+    "C'est l'époque que tout a changé.",
+  ]) {
+    assert.equal(relPt.drills.some((d) => d.s === dropped), false, `relatifs dropped drill returned: ${dropped}`);
+  }
+  for (const dropped of [
+    "Il y avait beaucoup d'invités, parmi lesquels plusieurs ministres.",
+    "Je ne sais pas à quoi il pense.",
+    "Il a invité une vingtaine d'amis, parmi qui figuraient plusieurs anciens camarades de lycée.",
+  ]) {
+    assert.equal(rcPt.drills.some((d) => d.s === dropped), false, `rc dropped drill returned: ${dropped}`);
+  }
+
+  // Legal variants never appear as distractors or fix-drill errors
+  for (const d of relPt.drills) {
+    if (d.g === "rel-ou-time") {
+      if (d.k === "c" && d.s.slice(d.b[0], d.b[1]) === "où") {
+        assert.equal(d.o.includes("que"), false, `time noun que must not be distractor: ${d.s}`);
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        assert.notEqual(d.s.slice(d.b[0], d.b[1]), "que", `time noun que must not be fix error: ${d.s}`);
+      }
+      assert.doesNotMatch(d.y ?? "", /不用[^。]*que|不说[^。]*que/u, `time noun y must not ban literary que: ${d.s}`);
+    }
+    if (d.g === "rel-fois-que-and-ce-preview" && /première fois|dernière fois/i.test(d.s)) {
+      if (d.k === "c") assert.equal(d.o.includes("où"), false, `première/dernière fois où must not be distractor: ${d.s}`);
+      if (d.k === "f" && d.r.length > 0) assert.notEqual(d.s.slice(d.b[0], d.b[1]), "où");
+    }
+  }
+  for (const d of rcPt.drills) {
+    if (d.g === "rc-person-vs-thing" && d.k === "c") {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      if (ans === "lesquels" || ans === "laquelle" || ans === "lequel") {
+        if (/les amis|collègue|professeur|voisin|chirurgien/i.test(d.s)) {
+          assert.equal(d.o.includes("qui"), false, `human prep variant qui must not be distractor: ${d.s}`);
+        }
+      }
+      if (ans === "de qui") assert.equal(d.o.includes("duquel"), false, `human à côté duquel must not be distractor: ${d.s}`);
+    }
+    if (d.g === "rc-ce-qui-que-dont" && d.k === "c" && /se passe|reste/.test(d.s)) {
+      assert.equal(d.o.includes("ce qu'il"), false, `ce qu'il se passe/reste must not be distractor: ${d.s}`);
+      assert.equal(d.o.includes("ce qu'il se passe"), false);
+    }
+    if (d.g === "rc-indirect-q-quoi") {
+      if (d.k === "c") {
+        const ans = d.s.slice(d.b[0], d.b[1]);
+        if (ans === "à quoi") assert.equal(d.o.includes("ce à quoi"), false, `indirect q ce à quoi must not be distractor: ${d.s}`);
+        if (ans === "de quoi") assert.equal(d.o.includes("ce dont"), false, `indirect q ce dont must not be distractor: ${d.s}`);
+      }
+    }
+    if (d.g === "rc-chez-lequel" && d.k === "c") {
+      assert.equal(d.o.includes("chez lequel"), false, `chez lequel must not be distractor: ${d.s}`);
+    }
+    if (d.g === "rc-parmi-entre-lesquels") {
+      if (d.k === "c") {
+        assert.equal(d.o.includes("eux"), false, `parmi eux must not be distractor: ${d.s}`);
+        assert.equal(d.o.includes("entre qui"), false, `entre qui must not be distractor: ${d.s}`);
+      }
+      if (d.k === "f" && d.r.length > 0) {
+        assert.notEqual(d.s.slice(d.b[0], d.b[1]), "entre qui", `entre qui must not be fix error: ${d.s}`);
+      }
+    }
+    if (d.g === "rc-ou-vs-dans-lequel" && d.k === "c" && /atelier|contexte|cadre/.test(d.s)) {
+      assert.equal(d.o.includes("où") && d.o.includes("dans lequel"), false, `où / dans lequel must not oppose each other: ${d.s}`);
+    }
+  }
+
+  // Human prep typed drills accept both legal variants
+  const humanTypedCases: [string, string[]][] = [
+    ["Voici le professeur à qui j'ai remis mon mémoire ce matin.", ["à qui", "auquel"]],
+    ["C'est le collègue de qui j'ai reçu cette information hier.", ["de qui", "dont"]],
+    ["C'est la collègue grâce à qui notre dossier a été validé.", ["à qui", "à laquelle"]],
+    ["C'est un peintre chez qui la lumière joue un rôle essentiel.", ["chez qui", "chez lequel"]],
+  ];
+  for (const [sentence, accepted] of humanTypedCases) {
+    const drill = rcPt.drills.find((d) => d.k === "t" && d.s === sentence);
+    assert.ok(drill && drill.k === "t", `rc missing human typed drill: ${sentence}`);
+    const ctx = { before: drill.s.slice(0, drill.b[0]), after: drill.s.slice(drill.b[1]) };
+    for (const ans of accepted) {
+      assert.equal(checkTyped(ans, drill.a, ctx), "right", `rc typed drill must accept « ${ans} » in ${sentence}`);
+    }
+  }
+
+  // 6. lt-baseline.json must contain zero relatifs / relatifs-composes entries
+  const ltBaseline = JSON.parse(readFileSync("data/grammar/checks/lt-baseline.json", "utf8")) as { entries: { point: string }[] };
+  assert.equal(
+    ltBaseline.entries.some((entry) => entry.point === "relatifs" || entry.point === "relatifs-composes"),
+    false,
+    "lt-baseline.json must not contain any relatifs or relatifs-composes entries",
   );
 });

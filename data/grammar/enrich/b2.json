@@ -5083,14 +5083,14 @@
     "relatifs-composes": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "当关系代词前面出现介词（avec、pour、sur、dans、à、de…），或者从句没有具体名词作先行词时，就需要复合关系代词与中性结构。核心层先掌握介词 + lequel 系列、à / de 的强制缩合（auquel / duquel）、含 de 介词短语改用 duquel 而不用 dont，以及无先行词的 ce qui / ce que / ce dont / ce à quoi；进阶层区分人与物的介词搭配、parmi / entre 的例外、逗号后复指整句、quelque chose / rien + 介词 + quoi 与 d'où / par où / là où；细节层补充间接疑问介词 + quoi、où 与 dans lequel 的区分、chez lequel 和书面公文作主语的 lequel。",
+      "intro": "当关系代词前面出现介词（avec、pour、sur、dans、à、de…），或者从句没有具体名词作先行词时，就需要复合关系代词与中性结构。核心层先掌握介词 + lequel 系列（含性数与并列先行词）、à / de 的强制缩合（auquel / duquel）、含 de 介词短语与「介词 + 名词 + de」改用 duquel，以及无先行词的 ce qui / ce que / ce dont / ce + 介词 + quoi；进阶层区分人与物的介词搭配及动物边界、parmi / entre 的复数与集合名词用法、逗号后复指整句（ce qui 与直接介词 + quoi）、quelque chose / rien 与 quoi、d'où / par où / jusqu'où / là où，以及 où 与介词 + lequel 的具体方位和固定搭配；细节层补充间接疑问介词 + quoi 与 ce qui 边界、chez qui / chez lequel、书面公文作主语的 lequel 与 auquel cas，以及 chose que、entre qui、倒装与语式辨认。",
       "motto": "介词 + 物用 lequel，à / de 缩合阴单不变；短语 de 用 duquel，无先行词加 ce",
       "decide": [
-        "先看先行词与介词：无具体名词作先行词（或逗号后复指整句话）→ 看从句缺主语 / 直宾 / de / 其他介词，用 ce qui / ce que / ce dont / ce + 介词 + quoi；有具体名词作先行词但关系代词前不带介词 → 用简单关系代词 qui / que / dont / où（见「简单关系代词」）；有具体名词作先行词且关系代词前带介词 → 进入下一步",
-        "介词是单独的 de 吗？ → 是：用简单关系代词 dont；但若是含 de 的介词短语（près de、à côté de、au cours de、en face de…）或「介词 + 名词 + de」→ 用 duquel / de laquelle / desquels / desquelles，不用 dont",
-        "介词是 à（含 grâce à、face à）吗？ → 缩合成 auquel / auxquels / auxquelles，阴性单数保持 à laquelle",
-        "其他介词（avec / pour / sur / dans / sans / contre / par…）：先行词是物 → 用 lequel 系列，不用 qui；先行词是人 → 可用介词 + qui 或 lequel 系列，但 parmi / entre 后用 lesquels / lesquelles",
-        "先行词是 quelque chose 或 rien，后面带介词 → 用 quoi（quelque chose à quoi、rien sur quoi）；savoir / demander / dire 等引出的间接疑问里，介词后可直接用「介词 + quoi」（Je ne sais pas à quoi il pense），偏重「……的那件事」时也可用关系从句 ce à quoi / ce dont"
+        "先看先行词与介词：无具体名词作先行词（或逗号后复指整句话）→ 看从句缺主语 / 直宾 / de / 其他介词，用 ce qui / ce que / ce dont / ce + 介词 + quoi（逗号后带介词也常省 ce 写 après quoi / sans quoi / grâce à quoi）；有具体名词先行词但关系代词前不带介词 → 用简单关系代词 qui / que / dont / où（见「简单关系代词」）；有具体名词先行词且带介词 → 进入下一步",
+        "介词是单独的 de 吗？ → 是：通常用简单关系代词 dont（指人亦可 de qui）；但若是含 de 的复合介词短语（près de、à côté de、au cours de、en face de…）或「介词 + 名词 + de」（aux termes de、sur le toit de）→ 用 duquel / de laquelle / desquels / desquelles，不用 dont",
+        "介词是 à（含 grâce à、face à）吗？ → 缩合成 auquel / auxquels / auxquelles，阴性单数保持 à laquelle；指人亦可用 à qui",
+        "其他介词（avec / pour / sur / dans / sans / contre / par…）：先行词是物或普通动物 → 用 lequel 系列，不用 qui；先行词是人 → 介词 + qui 与 lequel 系列均合法，但 parmi 后指人规范不用 qui（复数用 lesquels / lesquelles，单数集合名词亦可接 lequel / laquelle），entre 后现代也以 lesquels / lesquelles 为主",
+        "先行词是 quelque chose 或 rien，后面带介词 → 用 quoi（quelque chose à quoi、rien sur quoi，另有 avoir de quoi + 不定式）；具体方位（sous / derrière / devant）或动词固定介词（s'appuyer sur）须保留「介词 + lequel」，固定搭配 dans la mesure où 则不改换"
       ],
       "walk": {
         "s": "C'est le programme grâce auquel la commission a retenu dix projets, parmi lesquels figure celui auquel nous tenons le plus.",
@@ -5102,7 +5102,7 @@
           ],
           [
             "parmi lesquels 为什么用 lesquels 而不用 qui？",
-            "先行词 dix projets 是阳性复数（且即便指人，parmi 后面也不用 qui，而用 lesquels / lesquelles）"
+            "先行词 dix projets 是阳性复数（且即便指人，parmi 后面规范也不用 qui，而用 lesquels / lesquelles）"
           ],
           [
             "celui auquel nous tenons le plus 里为什么用 auquel？",
@@ -5115,10 +5115,11 @@
           "id": "rc-prep-lequel",
           "tier": "core",
           "group": "介词与缩合",
-          "h": "介词 + lequel / laquelle / lesquels / lesquelles",
-          "text": "当从句里的动词通过介词（avec、pour、sur、dans、sans、par、contre 等）连接先行词时，要把介词放到关系从句开头，后面接与先行词性数一致的复合关系代词：{c:lequel}（阳单）、{c:laquelle}（阴单）、{c:lesquels}（阳复）、{c:lesquelles}（阴复）。介词后面不能用 que，也不能像英语那样把介词孤零零留在句末（不说 *la chaise que je suis assis sur、*la valise avec que）。",
+          "h": "介词 + lequel 四形、前置与性数配合",
+          "text": "当从句里的动词通过介词（avec、pour、sur、dans、sans、par、contre、devant 等）连接先行词时，要把介词放到关系从句开头，后面接与先行词性数一致的复合关系代词：{c:lequel}（阳单）、{c:laquelle}（阴单）、{c:lesquels}（阳复）、{c:lesquelles}（阴复）。介词后面不能用 que，也不能像英语那样把介词悬空留在句末（不说 *la chaise que je suis assis sur、*la valise avec que）。遇到 l' 开头的名词（如 l'affiche、l'entreprise）时，先判清词典性别再选 lequel 或 laquelle。并列多个名词作先行词时取复数：全阴性取 lesquelles，含阳性名词时整体取 lesquels。注意与疑问代词 lequel 的边界：疑问 lequel 须依赖上下文或隐含的既定选择集发问「哪一个」（Deux conférences ont lieu : à laquelle comptes-tu assister ?），而关系代词 lequel 连接前面的先行词引导定语从句。",
           "formula": [
-            "先行词 + 介词 + {c:lequel} / {c:laquelle} / {c:lesquels} / {c:lesquelles}（按先行词性数配合）"
+            "先行词 + 介词 + {c:lequel} / {c:laquelle} / {c:lesquels} / {c:lesquelles}（介词前置，不用 que）",
+            "l' 开头名词先判阴阳性；并列先行词取复数（全阴 → lesquelles，含阳 → lesquels）"
           ],
           "ex": [
             [
@@ -5127,14 +5128,29 @@
               "la raison 阴性单数 → pour laquelle"
             ],
             [
-              "Les conditions {p:dans} {c:lesquelles} ces chercheurs travaillent restent précaires.",
-              "这些研究人员的工作条件依然不稳定。",
-              "les conditions 阴性复数 → dans lesquelles"
-            ],
-            [
               "Voici le stylo {p:avec} {c:lequel} j'ai signé le contrat.",
               "这就是我用来签合同的那支笔。",
               "le stylo 阳性单数 → avec lequel"
+            ],
+            [
+              "Voici l'affiche {p:devant} {c:laquelle} les passants s'arrêtent.",
+              "这就是路人们停步观看的那张海报。",
+              "une affiche 为阴性单数（l' 隐藏性别）→ devant laquelle"
+            ],
+            [
+              "Voici la carte et la clé {p:sans} {c:lesquelles} vous ne pourrez pas entrer.",
+              "这就是没有它们您就进不去的那张卡和钥匙。",
+              "两个阴性名词并列 → 阴性复数 sans lesquelles"
+            ],
+            [
+              "Le roman et la pièce {p:sur} {c:lesquels} porte ton exposé datent du XIXe siècle.",
+              "你的报告所围绕的那部小说和剧本都写于十九世纪。",
+              "阳性 le roman 与阴性 la pièce 并列 → 阳性复数 sur lesquels"
+            ],
+            [
+              "Deux conférences ont lieu ce soir : {c:à laquelle} comptes-tu assister ?",
+              "今晚有两场讲座：你打算参加哪一场？",
+              "依托既定选择集 deux conférences 发问，属疑问代词（区别于关系代词）"
             ]
           ]
         },
@@ -5142,11 +5158,11 @@
           "id": "rc-contract-a-de",
           "tier": "core",
           "group": "介词与缩合",
-          "h": "à / de + lequel 的强制缩合（仅阴单不缩合）",
-          "text": "lequel 里的定冠词部分（le / les）遇到介词 {p:à} 和 {p:de} 时强制缩合，规则和定冠词缩合完全相同：à + lequel → {c:auquel}、à + lesquels → {c:auxquels}、à + lesquelles → {c:auxquelles}；de + lequel → {c:duquel}、de + lesquels → {c:desquels}、de + lesquelles → {c:desquelles}。唯独阴性单数不缩合，保持 {c:à laquelle} 和 {c:de laquelle}。以 à 结尾的短语（grâce à、face à）同样缩合：grâce auquel、face auxquelles。",
+          "h": "à / de + lequel 缩合与动词配价",
+          "text": "lequel 里的定冠词部分（le / les）遇到介词 {p:à} 和 {p:de} 时强制缩合，规则与定冠词缩合一致：à + lequel → {c:auquel}、à + lesquels → {c:auxquels}、à + lesquelles → {c:auxquelles}；de + lequel → {c:duquel}、de + lesquels → {c:desquels}、de + lesquelles → {c:desquelles}。唯独阴性单数不缩合，保持 {c:à laquelle} 和 {c:de laquelle}（阻断缩合，与疑问代词 lequel 缩合同源）。以 à 结尾的复合介词短语（grâce à、face à）同样发生缩合（如 grâce auquel、face auxquels）。选 auquel、dont 还是 que 须看动词配价：obéir à、assister à、participer à、s'opposer à 等带介词 à 的动词不能用 que、dont 或地点词 où 代替，必须保留介词 à 构成 auquel 系列。",
           "formula": [
-            "{p:à} + lequel → {c:auquel} / {c:à laquelle} / {c:auxquels} / {c:auxquelles}",
-            "{p:de} + lequel → {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}"
+            "{p:à} + lequel → {c:auquel} / {c:à laquelle} / {c:auxquels} / {c:auxquelles}（grâce à / face à 同）",
+            "{p:de} + lequel → {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}（阴单不缩合）"
           ],
           "ex": [
             [
@@ -5160,9 +5176,34 @@
               "阴性单数 une décision → à laquelle 不缩合"
             ],
             [
+              "Les défis face {c:auxquels} se trouve cette région demandent un budget durable.",
+              "该地区所面对的挑战需要可持续的预算。",
+              "face à + les défis（阳复）→ face auxquels"
+            ],
+            [
+              "C'est une règle {c:à laquelle} ce service obéit depuis sa création.",
+              "这是该部门自成立以来一直遵守的一条规定。",
+              "动词配价 obéir à 要求介词 à，不用 dont 或 que → à laquelle"
+            ],
+            [
+              "C'est une assemblée {c:à laquelle} notre délégué a assisté mardi.",
+              "这是我们代表周二出席的一场大会。",
+              "assister à 带介词 à，不能改用地点关系词 où → à laquelle"
+            ],
+            [
               "C'est le programme grâce {c:auquel} j'ai trouvé ce travail.",
               "正是靠这个项目我找到了这份工作。",
-              "grâce à + le programme → grâce auquel"
+              "grâce à + 阳性单数 le programme → grâce auquel"
+            ],
+            [
+              "Ce sont des questions {c:auxquelles} personne ne peut répondre.",
+              "这些是谁也回答不了的问题。",
+              "répondre à + 阴性复数 des questions → auxquelles"
+            ],
+            [
+              "Le lac près {c:duquel} nous campons est très calme.",
+              "我们露营旁边的那座湖非常平静。",
+              "de + 阳性单数 lequel 缩合为 duquel（près de + le lac）"
             ]
           ]
         },
@@ -5170,11 +5211,11 @@
           "id": "rc-prep-phrase-duquel",
           "tier": "core",
           "group": "介词与缩合",
-          "h": "含 de 的介词短语用 duquel 系列，不用 dont",
-          "text": "单独的介词 de（parler de、avoir besoin de）用简单关系代词 dont；但只要 de 属于复合介词短语（près de、à côté de、en face de、autour de、au bord de、à proximité de、au cours de、à l'issue de、au fond de、à l'ombre de、au pied de）或「介词 + 名词 + de」结构（如 faire référence aux conclusions du rapport → aux conclusions duquel），就不能用 dont，而要用 {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}。",
+          "h": "复合介词短语与介词+名词+de 用 duquel",
+          "text": "当 de 属于复合介词短语（如 près de、à côté de、en face de、autour de、au bord de、à proximité de、au pied de，以及时间类 au cours de、à l'issue de、au terme de）时，不能用 dont，须改用 {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}。同样地，当被替代的所属名词本身受另一个介词支配、构成「介词 + 名词 + de」结构（如 aux termes du traité → aux termes duquel、sur le toit de la maison → sur le toit de laquelle）时，也不能用 dont，须用 duquel 系列。相反，若只是简单动词、形容词或普通所属的单独 de（如 parler de、la rigueur de ce collègue），现代法语推荐用简单关系代词 {c:dont}（更自然简洁），duquel 仅在罕见书面消歧场合偶尔可见，二者有语体与自然度之分。",
           "formula": [
-            "简单 de → {c:dont}（le roman dont je parle）",
-            "复合介词短语 + de / 介词 + 名词 + de → {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}"
+            "复合介词短语（près de / au cours de / à l'issue de）→ {c:duquel} / {c:de laquelle} / {c:desquels} / {c:desquelles}",
+            "介词 + 名词 + de（aux termes de / sur le toit de）→ {c:duquel} 系列；简单 de 推荐用 {c:dont}"
           ],
           "ex": [
             [
@@ -5185,12 +5226,32 @@
             [
               "La conférence au cours {c:de laquelle} l'accord a été annoncé a duré deux heures.",
               "宣布这项协议的那场会议持续了两小时。",
-              "au cours de + la conférence（阴单）→ au cours de laquelle"
+              "时间类复合介词 au cours de + 阴单 la conférence → de laquelle"
+            ],
+            [
+              "Voici le traité aux termes {c:duquel} les deux pays coopèrent.",
+              "这就是两国据此开展合作的那项条约。",
+              "「介词 + 名词 + de」（aux termes de）用 duquel，不用 dont"
+            ],
+            [
+              "C'est la maison sur le toit {c:de laquelle} des panneaux solaires ont été posés.",
+              "这就是屋顶上装了太阳能板的那栋房子。",
+              "所属名词 le toit 受介词 sur 支配 → sur le toit de laquelle"
+            ],
+            [
+              "C'est un collègue {c:dont} nous apprécions beaucoup la rigueur.",
+              "这是一位我们十分赞赏其严谨作风的同事。",
+              "简单 de 补语推荐用 dont（更自然）"
             ],
             [
               "Les négociations à l'issue {c:desquelles} le traité a été signé ont été tendues.",
               "结束后签署了条约的那些谈判十分紧张。",
-              "à l'issue de + les négociations（阴复）→ à l'issue desquelles"
+              "à l'issue de + 阴性复数 les négociations → desquelles"
+            ],
+            [
+              "Les immeubles à côté {c:desquels} on construit le tramway datent du XIXe siècle.",
+              "旁边正在修轻轨的那些楼房建于十九世纪。",
+              "à côté de + 阳性复数 les immeubles → desquels"
             ]
           ]
         },
@@ -5198,17 +5259,17 @@
           "id": "rc-ce-qui-que-dont",
           "tier": "core",
           "group": "无先行词与中性结构",
-          "h": "无具体先行词：ce qui / ce que / ce dont / ce + 介词 + quoi",
-          "text": "当关系从句前面没有具体名词作先行词（相当于「……的事 / 东西」）时，在关系代词前面加上中性指示代词 ce：从句缺主语用 {c:ce qui}，缺直接宾语用 {c:ce que}，缺简单 de 补语用 {c:ce dont}，缺 à 或其他介词补语用 {c:ce à quoi} / {c:ce sur quoi}。前面加 tout 构成 {c:tout ce qui} / {c:tout ce que} / {c:tout ce dont} / {c:tout ce sur quoi}（「……的一切」）。",
+          "h": "无先行词：ce qui / que / dont",
+          "text": "当关系从句前面没有具体名词作先行词（指代「……的事 / 东西」）时，在关系代词前加中性指示代词 ce，按从句成分选择：主语用 {c:ce qui}，直宾用 {c:ce que}，简单 de 补语用 {c:ce dont}（切忌把 se souvenir de / avoir besoin de 误写成 ce que），其他介词用 {c:ce à quoi} / {c:ce sur quoi} / {c:ce avec quoi}。前面加 tout 构成 {c:tout ce qui} / {c:tout ce que} / {c:tout ce dont} / {c:tout ce sur quoi}。注意固定动词辨析：penser qqch de qqch 表「对某事的看法」，因此用 {c:ce que j'en pense}（不用 ce dont je pense）。遇无人称动词时分两类：固有无人称动词（falloir、il y a）必须保留形式主语 il，写 {c:ce qu'il faut} / {c:ce qu'il y a}；可无人称化的动词（se passer、rester、arriver）则个人式（{c:ce qui se passe} / {c:ce qui reste}，较简明推荐）与无人称式（{c:ce qu'il se passe} / {c:ce qu'il reste}）均合法可接受。",
           "formula": [
-            "主语 {c:ce qui} · 直宾 {c:ce que} · de 补语 {c:ce dont} · 其他介词 {c:ce + 介词 + quoi}",
-            "加强范围：{c:tout ce qui} / {c:tout ce que} / {c:tout ce dont} / {c:tout ce sur quoi}"
+            "主语 {c:ce qui} · 直宾 {c:ce que} · de 补语 {c:ce dont} · 其他介词 {c:ce + 介词 + quoi}（可前加 tout）",
+            "固有无人称：{c:ce qu'il faut} / {c:ce qu'il y a}；可无人称化：{c:ce qui} / {c:ce qu'il} se passe（均合法）"
           ],
           "ex": [
             [
               "{c:Ce qui} m'intéresse, c'est l'histoire de l'art.",
               "我感兴趣的是艺术史。",
-              "从句缺主语 → Ce qui"
+              "无具体先行词且作主语 → Ce qui"
             ],
             [
               "Voilà {c:ce dont} j'avais besoin et {c:ce à quoi} nous devons veiller.",
@@ -5216,9 +5277,34 @@
               "avoir besoin de → ce dont；veiller à → ce à quoi"
             ],
             [
-              "Cette décision remet en cause tout {c:ce sur quoi} nous avions bâti notre stratégie.",
-              "这一决定动摇我们构建战略所依托的一切基础。",
-              "bâtir sur qqch → tout ce sur quoi"
+              "Elle note avec soin {c:tout ce dont} l'équipe aura besoin dès lundi.",
+              "她仔细记下团队周一就需要的一切东西。",
+              "tout + avoir besoin de → tout ce dont"
+            ],
+            [
+              "Voici {c:ce avec quoi} l'artisan polit ce meuble ancien.",
+              "这就是工匠用来抛光这件古董家具的工具。",
+              "其他介词 polir avec → ce avec quoi"
+            ],
+            [
+              "Dis-moi franchement {c:ce que} tu {c:en} penses avant que nous votions.",
+              "在我们投票之前，坦率告诉我你对此怎么看。",
+              "penser qqch de qqch → ce que … en，区别于 ce dont"
+            ],
+            [
+              "Nous achèterons demain {c:ce qu'il} faut pour repeindre le salon.",
+              "我们明天去买重新粉刷客厅所需的东西。",
+              "固有无人称动词 falloir 须保留形式主语 il → ce qu'il faut"
+            ],
+            [
+              "Faisons le point sur {c:ce qui} reste à livrer avant vendredi.",
+              "我们盘点一下周五前还剩下哪些东西要交付。",
+              "可无人称化动词 rester：ce qui reste 简洁推荐，ce qu'il reste 同样合法"
+            ],
+            [
+              "Peux-tu m'expliquer {c:ce qu'il} se passe devant la mairie depuis midi ?",
+              "你能跟我解释一下从中午起市政厅门前发生了什么事吗？",
+              "se passer 的无人称变体 ce qu'il se passe 与 ce qui se passe 均合法"
             ]
           ]
         },
@@ -5226,22 +5312,47 @@
           "id": "rc-person-vs-thing",
           "tier": "advanced",
           "group": "人物分工与进阶用法",
-          "h": "介词后指人可用 qui 或 lequel；指物用 lequel 不用 qui",
-          "text": "先行词是人时，一般介词后面既可以用 {c:qui}（较自然常用：la collègue avec qui、les amis avec qui），也可以用 {c:lequel} 系列（les amis avec lesquels）。先行词是物或抽象概念时，介词后面不能用 qui，必须用 lequel 系列（le pont sous lequel、une théorie à laquelle，不说 *sous qui、*à qui）。",
+          "h": "介词后人物分工、指人变体与动物边界",
+          "text": "先行词是无生命物或普通非拟人动物时，介词后面不用 qui，必须用 {c:lequel} 系列（如 le pont sous lequel、l'insecte contre lequel，不说 *sous qui、*à qui）。先行词是人时，规范法语中一般介词后两种形式并存：用 {c:介词 + qui} 通常更自然常用（如 avec qui、à qui、grâce à qui），但用 {c:lequel} 系列（avec lesquels、auquel、grâce à laquelle）也完全合法，互不判错；简单 de 补语指人时 {c:dont}（更自然常用）与 {c:de qui} 并存；含 de 的复合介词短语指人时推荐用 {c:à côté de qui}（亦可用 à côté duquel，但不能用 dont）。另外，当宠物或拟人化对象被当作倾诉与互动的人格化伙伴时，故事或亲切叙述中在介词后偶见 qui（mon vieux chien à qui je confie mes secrets），读到能认。",
           "formula": [
-            "介词 + 人 → 介词 + {c:qui}（常用）或 {c:lequel} 系列（parmi / entre 例外）",
-            "介词 + 物 → 介词 + {c:lequel} / {c:laquelle} / {c:lesquels} / {c:lesquelles}（不用 qui）"
+            "介词 + 物 / 普通动物 → 介词 + {c:lequel} 系列（不用 qui）",
+            "介词 + 人 → 介词 + {c:qui}（推荐更自然）与 {c:lequel} 系列均合法；简单 de 指人 {c:dont} / {c:de qui} 并存"
           ],
           "ex": [
             [
-              "C'est la collègue {p:avec} {c:qui} j'ai préparé tout le dossier.",
-              "这就是和我一起准备整份文件的那位女同事。",
-              "先行词是人 la collègue → avec qui（也可用 avec laquelle）"
-            ],
-            [
               "C'est une maladie {p:contre} {c:laquelle} les chercheurs luttent depuis des décennies.",
               "这是一种研究人员几十年来一直在与之抗争的疾病。",
-              "先行词是物 une maladie → contre laquelle，不用 qui"
+              "无生命事物先行词 → contre laquelle，不用 qui"
+            ],
+            [
+              "C'est l'insecte {p:contre} {c:lequel} les jardiniers protègent leurs rosiers.",
+              "这就是园丁们防范以保护玫瑰花的害虫。",
+              "普通非拟人动物按物处理 → contre lequel"
+            ],
+            [
+              "Voici le professeur {c:à qui} j'ai remis mon mémoire ce matin.",
+              "这就是我今早把论文交给他那位教授。",
+              "指人先行词：à qui（更自然）与 auquel 均合法"
+            ],
+            [
+              "C'est le collègue {c:de qui} j'ai reçu cette information hier.",
+              "这就是我昨天从他那里得到这条消息的同事。",
+              "指人简单 de 补语：de qui 与 dont 并存合法"
+            ],
+            [
+              "C'est la collègue grâce {c:à qui} notre dossier a été validé.",
+              "多亏了这位女同事，我们的申请才获批。",
+              "指人先行词用 grâce à qui（亦可用 grâce à laquelle）；指物则用 grâce auquel"
+            ],
+            [
+              "Voici le voisin à côté {c:de qui} j'ai grandi pendant dix ans.",
+              "这就是我从小在旁边住了十年的邻居。",
+              "复合介词短语 à côté de 指人用 de qui 或 duquel，不用 dont"
+            ],
+            [
+              "C'est mon vieux chien {c:à qui} je confie mes secrets chaque soir.",
+              "这就是我每晚向它倾诉心事的老狗。",
+              "拟人化宠物在亲切语境中介词后可用 qui，读到能认"
             ]
           ]
         },
@@ -5249,21 +5360,37 @@
           "id": "rc-parmi-entre-lesquels",
           "tier": "advanced",
           "group": "人物分工与进阶用法",
-          "h": "例外：parmi 与 entre 后指人也用 lesquels / lesquelles",
-          "text": "虽然一般介词后指人可以用 qui，但介词 {p:parmi}（在……之中）和 {p:entre}（在……之间）是例外：即使先行词指人，规范法语里后面也须用复数 {c:lesquels} / {c:lesquelles}，不用 qui（Dix finalistes, {p:parmi} {c:lesquels}…、Les candidates {p:parmi} {c:lesquelles}…，不说 *parmi qui）。",
+          "h": "parmi 与 entre 后的人物与集合先行词",
+          "text": "介词 {p:parmi}（在……之中）和 {p:entre}（在……之间）与一般介词不同：面对复数先行词（即便指人），规范法语在 parmi 后不用 qui（不说 *parmi qui），须用 {c:lesquels} / {c:lesquelles}；在 entre 后同样使用 {c:entre lesquels} / {c:entre lesquelles}（文学旧式偶见 entre qui，见细节层）。不过 parmi 后并非只能接复数：当先行词是表示群体的单数集合名词（如 cette foule、le public、la population）且着眼整体时，parmi 后可接单数 {c:lequel} / {c:laquelle}，读到能认。关于表「其中」的分工：简明列举部分数量时用 dont 更自然，而在需要凸显「在群体内部筛选成员」或衔接完整谓语时推荐用 {c:parmi lesquels}，二者各有侧重、均合语法（跨点见「简单关系代词」）。",
           "formula": [
-            "人 / 物复数 + {p:parmi} / {p:entre} + {c:lesquels} / {c:lesquelles}（不用 qui）"
+            "复数人 / 物 + {p:parmi} / {p:entre} + {c:lesquels} / {c:lesquelles}（不用 parmi qui）",
+            "单数集合名词（cette foule）+ {p:parmi} + {c:lequel} / {c:laquelle}（读到能认）"
           ],
           "ex": [
             [
               "Dix finalistes ont été retenus, {p:parmi} {c:lesquels} figurent trois jeunes violonistes.",
               "十名决赛选手入选，其中包括三名年轻小提琴手。",
-              "parmi 后指人用 lesquels，不用 qui"
+              "复数指人先行词在 parmi 后规范用 lesquels，不用 parmi qui"
             ],
             [
               "Les candidates {p:parmi} {c:lesquelles} le jury doit choisir ont une solide expérience.",
               "评审团要从中挑选的女候选人们都经验丰富。",
               "阴性复数 les candidates → parmi lesquelles"
+            ],
+            [
+              "Les deux quartiers {p:entre} {c:lesquels} circule cette navette sont très fréquentés.",
+              "这班接驳车往返其间的两个街区人流密集。",
+              "entre + 阳性复数 → entre lesquels"
+            ],
+            [
+              "Cette foule dense, {p:parmi} {c:laquelle} on distinguait quelques banderoles, avançait lentement.",
+              "这群密集的人群缓缓前行，其中可以看到几条横幅。",
+              "单数集合名词 cette foule 后可接阴性单数 parmi laquelle，读到能认"
+            ],
+            [
+              "Douze candidats se sont présentés, {p:parmi} {c:lesquels} le jury a retenu deux finalistes.",
+              "十二名候选人前来应试，评委会从中选出了两名决赛选手。",
+              "强调在群体中筛选成员时用 parmi lesquels 更清晰"
             ]
           ]
         },
@@ -5271,26 +5398,37 @@
           "id": "rc-clause-antecedent",
           "tier": "advanced",
           "group": "人物分工与进阶用法",
-          "h": "逗号后复指整句话：…, ce qui / ce que / ce dont / ce à quoi",
-          "text": "要在逗号后面评论或补充前面一整句话的内容时，关系代词前面必须加中性指示代词 ce，不能直接裸用 qui / que：…, {c:ce qui}（作主语）、…, {c:ce que}（作直宾）、…, {c:ce dont}（作 de 补语）、…, {c:ce à quoi}（作 à 补语）。",
+          "h": "逗号后复指整句话：ce qui 与介词 + quoi",
+          "text": "要在逗号后面评论或承接前面一整句话的内容时，若不带介词，关系代词前面必须加中性指示代词 ce，不能直接裸用 qui / que：…, {c:ce qui}（作主语）、…, {c:ce que}（作直宾）、…, {c:ce dont}（作 de 补语）。但如果逗号后由介词引出对前一整句的衔接（如时间顺承、否定条件或因果依托），法语往往直接省略 ce，使用「介词 + {c:quoi}」的固定形式：…, {c:après quoi}（随后）、…, {c:sans quoi}（否则）、…, {c:grâce à quoi}（正因如此，也可见 ce grâce à quoi）、…, {c:sur quoi}（于是）。",
           "formula": [
-            "完整句子, {c:ce qui} / {c:ce que} / {c:ce dont} / {c:ce à quoi} + 从句（不能漏 ce）"
+            "不带介词复指整句：完整句子, {c:ce qui} / {c:ce que} / {c:ce dont}（不能漏 ce）",
+            "带介词复指整句：完整句子, {c:après quoi} / {c:sans quoi} / {c:grâce à quoi}（常省 ce）"
           ],
           "ex": [
             [
               "Il a réussi son examen, {c:ce qui} a surpris tout le monde.",
               "他考过了，这让大家都很意外。",
-              "复指前面整句并作主语 → ce qui，不说 *, qui"
+              "复指整句作主语 → ce qui，不能裸用 qui"
             ],
             [
               "La réunion a été reportée, {c:ce que} personne n'avait anticipé.",
               "会议被推迟了，这是谁也没有预料到的。",
-              "复指整句并作 anticipé 的直宾 → ce que"
+              "复指整句作直宾 → ce que"
             ],
             [
               "Son laboratoire a obtenu une subvention, {c:ce dont} l'équipe est fière.",
               "他的实验室获得了一笔资助，团队对此很自豪。",
-              "être fier de → ce dont"
+              "être fier de + 复指整句 → ce dont"
+            ],
+            [
+              "La présidente a signé le procès-verbal, {c:après quoi} les membres ont quitté la salle.",
+              "主席签署了会议记录，随后成员们离开了会场。",
+              "逗号后带介词复指前句事件，直接省 ce 写 après quoi"
+            ],
+            [
+              "Envoyez le formulaire avant vendredi, {c:sans quoi} votre inscription ne sera pas validée.",
+              "请在周五前寄出表格，否则您的报名将不予确认。",
+              "表「否则」固定直接用 sans quoi"
             ]
           ]
         },
@@ -5298,21 +5436,42 @@
           "id": "rc-rien-quoi",
           "tier": "advanced",
           "group": "人物分工与进阶用法",
-          "h": "先行词是 quelque chose / rien 时，介词后用 quoi",
-          "text": "当先行词是泛指事物的不定代词 {c:quelque chose} 或 {k:rien}（没有具体阴阳性名词）时，介词后面不用 lequel，而用中性关系代词 {c:quoi}：quelque chose {p:à} {c:quoi} je n'avais pas pensé、rien {p:sur} {c:quoi} nous puissions fonder…、Il n'y a rien {p:à} {c:quoi} je tienne davantage。",
+          "h": "quelque chose / rien 与 quoi",
+          "text": "中性关系代词 {c:quoi} 仅用于介词后面，且先行词须是不带明确词典性数的泛指词（如 {c:quelque chose}、{k:rien}、ce、voilà），不能替代有具体阴阳性名词的先行词（le banc sur lequel / une décision sur laquelle，不能用 quoi）。当 quelque chose 带有形容词修饰语（如 quelque chose de solide）时，介词后用 {c:quoi} 更自然（也可见阳性 lequel）。此外，{c:quoi} 广泛构成两类带不定式的简明短语：一是 {c:avoir de quoi} + 不定式，表示「有足够的财力 / 条件 / 理由去做某事」（如 ils ont de quoi rénover la cuisine）；二是「介词 + {c:qui}（指人）/ {c:quoi}（指物）+ 不定式」（如 un ami à qui parler、de quoi réfléchir）。",
           "formula": [
-            "quelque chose / rien + 介词（à / sur / de / avec…）+ {c:quoi}"
+            "quelque chose / rien + 介词 + {c:quoi}（具体名词先行词须用 lequel 系列）",
+            "不定式短语：avoir {c:de quoi} + 不定式；名词 + 介词 + {c:qui} / {c:quoi} + 不定式"
           ],
           "ex": [
             [
               "C'est quelque chose {p:à} {c:quoi} je n'avais pas pensé.",
               "这是我没想到的事。",
-              "先行词 quelque chose + penser à → à quoi"
+              "泛指先行词 quelque chose + penser à → à quoi"
             ],
             [
               "Ce rapport ne contient rien {p:sur} {c:quoi} nous puissions fonder une accusation.",
               "这份报告里没有任何可供我们提出指控的依据。",
               "先行词 rien + fonder sur → sur quoi"
+            ],
+            [
+              "Elle a enfin trouvé quelque chose de solide {p:sur} {c:quoi} appuyer sa démonstration.",
+              "她终于找到了可以用来支撑其论证的扎实依据。",
+              "带修饰语的 quelque chose de solide 后用 quoi 更自然（亦可见 lequel）"
+            ],
+            [
+              "Grâce à cette prime, ils ont {c:de quoi} rénover la cuisine.",
+              "靠这笔奖金，他们有足够的钱翻新厨房。",
+              "avoir de quoi + 不定式表「有足够条件做某事」"
+            ],
+            [
+              "Il cherche un ami {c:à qui} parler en toute confiance.",
+              "他在找一位可以推心置腹交谈的朋友。",
+              "指人先行词接「介词 + qui + 不定式」→ à qui parler"
+            ],
+            [
+              "Voici le banc {p:sur} {c:lequel} nous attendons l'autobus.",
+              "这就是我们等公交车的那张长椅。",
+              "具体有性数名词 le banc 介词后用 lequel，不能用中性 quoi"
             ]
           ]
         },
@@ -5320,16 +5479,22 @@
           "id": "rc-ou-ext",
           "tier": "advanced",
           "group": "人物分工与进阶用法",
-          "h": "où 的延伸用法：d'où、par où、là où、partout où",
-          "text": "关系副词 où 可以和介词或地点副词组合，精确表达方向与范围：{c:d'où} 表示「从那里（来源 / 因果）」，{c:par où} 表示「经过那里（路径）」，{c:là où} 表示「在……的地方」，{c:partout où} 表示「无论在什么地方」。",
+          "h": "d'où、par où、jusqu'où 与 là où",
+          "text": "关系副词 où 可与介词或地点副词组合，精确区分方向与界限：{c:d'où} 表示出发来源「从那里来」（partir de、venir de），{c:par où} 表示途经路线「经过那里」（passer par），{c:jusqu'où} 表示到达的终点或程度上限（如 monter jusqu'à、aller jusqu'à）。面对出发类动词 partir 时须看先行词角色：指出发起点用 {c:d'où}（le quai d'où part le train pour Lyon），指前往定居的目的地则用 {c:où}（如 la région où ils partent s'installer）。没有具体地点名词先行词时，用 {c:là où}（「在……之处」）和 {c:partout où}（「无论哪里」）。另有一类常见边界用法：{c:d'où} 后面可直接接无动词名词短语表示结果「由此导致……」（如 La neige a bloqué les routes, d'où l'annulation du match）。",
           "formula": [
-            "{c:d'où}（从那里）/ {c:par où}（经过那里）/ {c:là où}（在……之处）/ {c:partout où}（无论哪里）"
+            "来源 {c:d'où} · 路径 {c:par où} · 终点上限 {c:jusqu'où}（partir 起点用 d'où，目的地用 où）",
+            "无先行词：{c:là où} / {c:partout où}；结果边界：…, {c:d'où} + 名词（无动词）"
           ],
           "ex": [
             [
               "Le quai {c:d'où} part le train pour Lyon est au bout du hall.",
               "开往里昂的列车发车的站台在大厅尽头。",
-              "partir de ce quai → d'où"
+              "pour Lyon 已标明目的地，le quai 为出发起点 → d'où"
+            ],
+            [
+              "C'est la région {c:où} ils partent s'installer dès le mois prochain.",
+              "这就是他们下个月就动身去定居的地区。",
+              "la région 是前往定居的目的地而非起点 → où"
             ],
             [
               "Montre-moi le chemin {c:par où} tu es passé.",
@@ -5337,9 +5502,67 @@
               "passer par ce chemin → par où"
             ],
             [
+              "Regarde sur la carte le refuge {c:jusqu'où} ce sentier monte.",
+              "在地图上看看这条山路一直通到的那座避难所。",
+              "monter jusqu'au refuge 表示终点上限 → jusqu'où"
+            ],
+            [
               "{c:Là où} s'élevait une usine, la ville a créé un parc.",
               "在过去矗立着工厂的地方，市政府建起了一座公园。",
-              "là où 引出地点从句"
+              "无具体地点先行词 → là où"
+            ],
+            [
+              "{c:Partout où} cette exposition a été présentée, elle a attiré un public nombreux.",
+              "无论这场展览在何处举办，都吸引了众多观众。",
+              "无具体地点先行词表「无论何处」→ partout où"
+            ],
+            [
+              "La neige a bloqué les routes, {c:d'où} l'annulation du match.",
+              "大雪封堵了道路，由此导致比赛取消。",
+              "d'où + 名词短语表示「由此导致」"
+            ]
+          ]
+        },
+        {
+          "id": "rc-ou-vs-dans-lequel",
+          "tier": "advanced",
+          "group": "人物分工与进阶用法",
+          "h": "où 与介词 + lequel 的方位及固定搭配",
+          "text": "不要简单用「具体用 où、抽象用 lequel」来切分，而要看介词是否需要保留以及是否为固定搭配：第一，表示空间内部「在……里面」（无论是具体场所 l'atelier / le chalet 还是抽象场景 le contexte / la situation / le cadre），{c:où} 与 {c:dans lequel} 常常并存合法（日常简洁推荐 où，正式文体亦常用 dans lequel，二者互不判错）。第二，当句子必须明示「在下面、在后面、在前面、在上面」等具体方位关系（sous、derrière、devant、sur）时，不能用笼统的 où 代替，必须保留「介词 + {c:lequel}」（如 le tapis sous lequel、le mur derrière lequel）。第三，当从句动词本身支配固定介词（如 s'appuyer sur une règle）而非宽泛处所时，须按动词配价保留「介词 + {c:lequel}」（如 la règle sur laquelle s'appuie ce jugement）。第四，固定连词或搭配（{c:dans la mesure où}、au point où、au moment où）固化使用 où，阻断改换成 dans laquelle。",
+          "formula": [
+            "空间 / 抽象内部：{c:où} 与 {c:dans lequel} 并存合法（具体方位 sous / derrière / devant 须用介词 + lequel）",
+            "动词固定介词（s'appuyer sur）→ 介词 + {c:lequel}；固定搭配 {c:dans la mesure où} 不换 dans laquelle"
+          ],
+          "ex": [
+            [
+              "Le tapis {p:sous} {c:lequel} il avait glissé la clé a été roulé.",
+              "他曾把钥匙塞在下面的那块地毯被卷起来了。",
+              "需要明示「在……下面」的具体方位（glisser sous）→ sous lequel，不用 où"
+            ],
+            [
+              "Le mur {p:derrière} {c:lequel} s'étend le verger date du siècle dernier.",
+              "后面延伸着果园的那堵墙建于上世纪。",
+              "具体方位「在……后面」→ derrière lequel"
+            ],
+            [
+              "Nous soutiendrons ce plan dans la mesure {c:où} il respecte l'environnement.",
+              "只要这项计划尊重环境，我们就会支持它。",
+              "固定表达 dans la mesure où 固化用 où，不换 dans laquelle"
+            ],
+            [
+              "La règle {p:sur} {c:laquelle} s'appuie ce jugement est très ancienne.",
+              "这项判决所依据的规则由来已久。",
+              "动词 s'appuyer sur 固定配介词 sur → sur laquelle"
+            ],
+            [
+              "L'atelier {p:dans} {c:lequel} cet horloger travaille donne sur une cour calme.",
+              "这位钟表匠工作的作坊面向一座安静的庭院。",
+              "具体场所内部：dans lequel 与 où 并存合法"
+            ],
+            [
+              "Le contexte {c:où} s'inscrit cette réforme reste très sensible.",
+              "这项改革所处的背景依然十分敏感。",
+              "抽象场景内部：où 与 dans lequel 并存合法"
             ]
           ]
         },
@@ -5347,45 +5570,37 @@
           "id": "rc-indirect-q-quoi",
           "tier": "detail",
           "group": "细节",
-          "h": "间接疑问里的「介词 + quoi」与关系从句「ce + 介词 + quoi / ce dont」",
-          "text": "在 savoir、demander、dire、ignorer 等动词引出的间接疑问里，介词后可直接用「介词 + {c:quoi}」（不必加 ce）：Je ne sais pas {p:à} {c:quoi} il pense、Peux-tu me dire {p:de} {c:quoi} vous avez discuté hier ?。如果语境偏重指代「……的那件事」，用关系从句 {c:ce dont} 或 {c:ce à quoi} 同样合语法（Je sais {c:ce à quoi} il pense、Dis-moi {c:ce dont} tu as besoin），但不能漏掉 ce 而单写裸 dont。",
+          "h": "间接疑问介词 + quoi 与 ce qui 边界",
+          "text": "在 savoir、se demander、dire、ignorer 等动词引出的间接疑问里，若动词带介词且没有具体先行词，直接用「介词 + {c:quoi}」（如 Je me demande à quoi il réfléchit、Dis-moi de quoi vous avez discuté）简洁推荐，而带 ce 的关系结构（{c:ce à quoi}、{c:ce dont}，偏重「……的那件事」）也同样合法，互不判错（但不能漏掉 ce 而裸写 dont）。另外，间接疑问里问物作主语或直接宾语时使用 {c:ce qui} 和 {c:ce que}（Personne ne sait ce qui provoque cette panne、Je me demande ce que ce message veut dire），与无先行词关系代词完全同形，读到能认（跨点见「疑问句」）。",
           "formula": [
-            "间接疑问：savoir / demander / dire + 介词 + {c:quoi}（不必加 ce：à quoi / de quoi）",
-            "表「……的那件事」：也可用关系从句 {c:ce dont} / {c:ce à quoi}（不能漏掉 ce 单写裸 dont）"
+            "间接疑问带介词：savoir / demander + 介词 + {c:quoi}（推荐），{c:ce à quoi} / {c:ce dont} 同样合法",
+            "间接疑问问物同形：savoir / se demander + {c:ce qui}（主语）/ {c:ce que}（直宾）"
           ],
           "ex": [
             [
-              "Je ne sais pas {p:à} {c:quoi} il pense en ce moment.",
-              "我不知道他此刻在想什么。",
-              "间接疑问句可直接用 à quoi（不必加 ce）"
+              "Je me demande vraiment {p:à} {c:quoi} il réfléchit depuis une heure.",
+              "我真想知道他这一小时都在琢磨什么。",
+              "间接疑问可直接用 à quoi（加 ce 写 ce à quoi 同样合法）"
             ],
             [
-              "Peux-tu me dire {p:de} {c:quoi} vous avez discuté hier ?",
-              "你能告诉我你们昨天讨论了什么吗？",
-              "间接疑问可直接用 de quoi；偏重「你们昨天讨论的那件事」时，用 ce dont 同样合法"
-            ]
-          ]
-        },
-        {
-          "id": "rc-ou-vs-dans-lequel",
-          "tier": "detail",
-          "group": "细节",
-          "h": "地点与时间里 où 与 dans lequel / sur lequel 的区分",
-          "text": "表达具体场所（在里面）时，où 和 dans lequel 常常可以互换（le chalet où / dans lequel nous passons l'hiver）。但需要精确区分空间关系（在上面 sur lequel、在下面 sous lequel）或先行词是抽象概念（le cadre dans lequel、la situation dans laquelle）时，标准书面语优先用「介词 + lequel」。",
-          "formula": [
-            "具体空间内部：où ≈ dans lequel",
-            "精确方位（sur / sous）或抽象框架（le cadre dans lequel）→ 介词 + {c:lequel}"
-          ],
-          "ex": [
-            [
-              "Le cadre {p:dans} {c:lequel} cette étude a été menée est très strict.",
-              "开展这项研究的框架非常严格。",
-              "抽象名词 le cadre 书面优选 dans lequel"
+              "Peux-tu me dire {c:ce à quoi} tu tiens le plus dans ce projet ?",
+              "你能告诉我你在这个项目里最看重什么吗？",
+              "带 ce 的关系结构 ce à quoi 在 dire 后同样合法"
             ],
             [
-              "La table {p:sur} {c:laquelle} tu as posé ton café est bancale.",
-              "你放咖啡的那张桌子不稳。",
-              "精确表达「在桌面上」→ sur laquelle"
+              "Dis-moi franchement {p:de} {c:quoi} vous avez discuté après mon départ.",
+              "坦率告诉我我离开后你们讨论了什么。",
+              "discuter de 在间接疑问中用 de quoi（或 ce dont）"
+            ],
+            [
+              "Personne ne sait encore {c:ce qui} provoque cette panne répétée.",
+              "还没有人知道是什么引发了这次反复故障。",
+              "问物间接疑问主语 ce qui 与关系代词同形，读到能认"
+            ],
+            [
+              "Je me demande bien {c:ce que} ce message énigmatique veut dire.",
+              "我真想知道这条神秘的信息是什么意思。",
+              "问物间接疑问直宾 ce que 与关系代词同形，读到能认"
             ]
           ]
         },
@@ -5393,21 +5608,26 @@
           "id": "rc-chez-lequel",
           "tier": "detail",
           "group": "细节",
-          "h": "chez qui 与书面语 chez lequel / laquelle",
-          "text": "介词 chez 后面指人时，日常和一般书面语多用 {p:chez} {c:qui}（l'ami chez qui j'ai logé）；在较正式的书面语里，也可以用 {p:chez} {c:lequel} / {c:laquelle} / {c:lesquels}（les auteurs chez lesquels on retrouve ce thème）。",
+          "h": "chez qui 与书面语 chez lequel",
+          "text": "介词 {p:chez} 后面指人时，日常与一般书面语推荐用 {p:chez} {c:qui}（更自然，如 l'artisan chez qui nous faisons réparer nos vélos）；在正式评论或文学分析中，也常使用 {p:chez} {c:lequel} / {c:laquelle} / {c:lesquels}（如 une autrice chez laquelle l'humour masque une grande gravité），两种写法均合法。",
           "formula": [
-            "日常 / 一般书面：{p:chez} {c:qui}；正式书面亦用 {p:chez} {c:lequel} / {c:laquelle} / {c:lesquels}"
+            "指人：{p:chez} {c:qui}（推荐更自然）；正式书面亦用 {p:chez} {c:lequel} / {c:laquelle} / {c:lesquels}"
           ],
           "ex": [
             [
-              "Voici l'ami {p:chez} {c:qui} j'ai passé la semaine.",
-              "这就是我在他家住了一周的朋友。",
-              "日常自然说法 chez qui"
+              "C'est l'artisan {p:chez} {c:qui} nous faisons réparer nos vélos.",
+              "我们就是在那位手艺人店里修自行车的。",
+              "日常与一般书面推荐 chez qui"
             ],
             [
-              "C'est un romancier {p:chez} {c:lequel} l'ironie occupe une place centrale.",
-              "这是一位讽刺在其作品中居核心地位的小说家。",
-              "书面评论用 chez lequel"
+              "C'est un peintre {p:chez} {c:qui} la lumière joue un rôle essentiel.",
+              "在这位画家的作品中，光线起着核心作用。",
+              "chez qui 与 chez lequel 均合法"
+            ],
+            [
+              "Voici une autrice {p:chez} {c:laquelle} l'humour masque souvent une grande gravité.",
+              "这位女作家笔下的幽默往往掩藏着深沉的凝重。",
+              "正式评论中用阴性单数 chez laquelle"
             ]
           ]
         },
@@ -5415,21 +5635,60 @@
           "id": "rc-lequel-subject-literary",
           "tier": "detail",
           "group": "细节",
-          "h": "书面公文用 lequel / laquelle 作主语消除指代歧义",
-          "text": "日常句子里作主语的关系代词用 qui；但在公文、法律或严谨书面语中，如果前面连续出现两个不同性数的名词，用 qui 可能让人分不清指代哪一个，这时可用带性数标记的 {c:lequel} / {c:laquelle} 作主语来消除歧义（la sœur du directeur, {c:laquelle} habite à Lyon = 明确指阴性的妹妹，而非阳性的主任）。",
+          "h": "书面公文 lequel 作主语与 auquel cas",
+          "text": "公文、法律文本与严谨书面语中有两类高频辨认用法，读到能认即可：第一，在逗号隔开的解释性从句里，可用带性数标记的 {c:lequel} / {c:laquelle} / {c:lesquels} 作主语（不用于无逗号的限定性从句）；当先行词位置连续出现两个性数不同的名词时，lequel 的性数特征还能明确消歧（如 la voisine du commerçant, laquelle… 明确指阴性的女邻居而非阳性的商人）。第二，{c:lequel} 还可作关系形容词修饰紧随其后的名词，最常见的固定短语是 {c:auquel cas}（「在这种情况下」）。",
           "formula": [
-            "双名词防歧义（书面公文）：名词 A + de + 名词 B, {c:lequel} / {c:laquelle} + 动词"
+            "解释性从句作主语（公文消歧）：名词 A + de + 名词 B, {c:lequel} / {c:laquelle} + 动词",
+            "关系形容词固定短语：…, {c:auquel cas} + 主句（「在这种情况下」）"
           ],
           "ex": [
             [
-              "J'ai rencontré la sœur du directeur, {c:laquelle} travaille à Genève.",
-              "我见到了主任的妹妹，她在日内瓦工作。",
-              "阴性 laquelle 明确指回 la sœur，而非 le directeur"
+              "La police a interrogé la voisine du commerçant, {c:laquelle} avait tout observé depuis son balcon.",
+              "警方询问了商人的女邻居，她在阳台上目睹了一切。",
+              "阴性 laquelle 与阳性 du commerçant 区分性数，明确指回 la voisine"
             ],
             [
-              "Le dossier a été transmis au juge, {c:lequel} rendra sa décision vendredi.",
-              "案卷已移交法官，法官将于星期五作出裁决。",
-              "法律公文书面体用 lequel 衔接前文"
+              "Le contrat a été envoyé au notaire, {c:lequel} l'examinera dès lundi.",
+              "合同已寄给公证人，后者将于周一审阅。",
+              "法律公文解释性从句用 lequel 作主语衔接"
+            ],
+            [
+              "Le vol risque d'être reporté, {c:auquel cas} la compagnie fournira une nuit d'hôtel.",
+              "航班可能延期，在这种情况下航空公司将提供一晚酒店住宿。",
+              "关系形容词短语 auquel cas 表示「在这种情况下」"
+            ]
+          ]
+        },
+        {
+          "id": "rc-literary-and-edge",
+          "tier": "detail",
+          "group": "细节",
+          "h": "书面变体：chose que、entre qui 与语式",
+          "text": "阅读高阶报刊、文学与正式文书时，还会遇到四种复合关系从句的边界与变体，都属于读到能认：第一，逗号后复指整句话时，文学与正式书面语除 ce que 外还可用无冠词同位结构 {c:chose que}（如 …, chose que ses adversaires n'attendaient pas）。第二，文学或较旧书面语中，介词 entre 后指人偶见 {c:entre qui}（现代常用 entre lesquels / lesquelles）。第三，与简单关系从句一样，介词 + lequel 或 auquel 引导的从句里，名词主语同样可以后置到动词后面（如 Les principes sur lesquels s'appuie cette charte、les contraintes auxquelles fait face notre atelier）。第四，当先行词是 rien、quelque chose（否定/疑问语境）或带 le seul / 最高级限定词时，复合关系从句常触及虚拟式（如 Il n'y a rien sur quoi nous puissions fonder un tel doute），语式触发条件见「虚拟式与直陈式」。",
+          "formula": [
+            "文学复指整句：…, {c:chose que} …；旧式书面：{p:entre} {c:qui}",
+            "复合关系词后名词主语可倒装；否定 / 排他性先行词（rien / le seul）常配虚拟式"
+          ],
+          "ex": [
+            [
+              "Le maire a retiré sa proposition, {c:chose que} ses adversaires n'attendaient pas.",
+              "市长撤回了自己的提议，这是反对派始料未及的。",
+              "文学正式体用无冠词 chose que 复指整句"
+            ],
+            [
+              "Dans un roman classique : « Ce sont deux sœurs {p:entre} {c:qui} règne une confiance profonde. »",
+              "古典小说：「这是一对彼此之间充满深厚信任的姐妹。」",
+              "文学旧式 entre 后指人偶见 entre qui，读到能认"
+            ],
+            [
+              "Les principes {p:sur} {c:lesquels} s'appuie cette charte restent valables.",
+              "这份宪章所依托的各项原则依然有效。",
+              "复合关系代词后名词主语 cette charte 后置倒装"
+            ],
+            [
+              "Il n'y a rien {p:sur} {c:quoi} nous {v:puissions} fonder un tel doute.",
+              "没有任何依据能让我们产生这样的怀疑。",
+              "否定先行词 rien 后的复合关系从句使用虚拟式 puissions"
             ]
           ]
         }
@@ -5541,9 +5800,21 @@
           "tag": "rc-prep-lequel"
         },
         {
+          "wrong": "C'est la valise avec que je pars en voyage.",
+          "right": "C'est la valise {p:avec} {c:laquelle} je pars en voyage.",
+          "why": "把简单关系代词 que 直接放在介词后面。介词 avec 后不能接 que，阴性单数 la valise 须用 laquelle。",
+          "tag": "rc-prep-lequel"
+        },
+        {
           "wrong": "C'est un problème à lequel je n'ai pas pensé.",
           "right": "C'est un problème {c:auquel} je n'ai pas pensé.",
-          "why": "忘记把 à 和 lequel 缩合。阳性单数缩合成 auquel，仅阴性单数写 à laquelle。",
+          "why": "忘记把 à 和 lequel 缩合。阳性单数缩合成 auquel，仅阴性单数保持 à laquelle。",
+          "tag": "rc-contract-a-de"
+        },
+        {
+          "wrong": "Voici la réunion où j'ai participé hier matin.",
+          "right": "Voici la réunion {c:à laquelle} j'ai participé hier matin.",
+          "why": "把活动名词当成地点直接用了 où。participer 固定搭配介词 à，阴性单数 la réunion 须用 à laquelle。",
           "tag": "rc-contract-a-de"
         },
         {
@@ -5551,6 +5822,12 @@
           "right": "C'est l'immeuble à côté {c:duquel} je travaille.",
           "why": "看见 de 就直接换成了 dont。dont 代替单独的 de，复合介词短语 à côté de 里的 de 要用 duquel 系列。",
           "tag": "rc-prep-phrase-duquel"
+        },
+        {
+          "wrong": "Voilà exactement ce que j'ai besoin aujourd'hui.",
+          "right": "Voilà exactement {c:ce dont} j'ai besoin aujourd'hui.",
+          "why": "漏看 avoir besoin 固定搭配的介词 de。无先行词时带 de 补语须用 ce dont，不能用 ce que。",
+          "tag": "rc-ce-qui-que-dont"
         },
         {
           "wrong": "Le bureau sur qui j'ai posé le dossier est neuf.",
@@ -5561,13 +5838,13 @@
         {
           "wrong": "Il a invité vingt amis, parmi qui figuraient deux collègues.",
           "right": "Il a invité vingt amis, {p:parmi} {c:lesquels} figuraient deux collègues.",
-          "why": "按「人可以用 qui」套进了 parmi 后面。parmi 是例外，指人也用 lesquels / lesquelles。",
+          "why": "按「人可以用 qui」套进了 parmi 后面。规范法语里 parmi 后不用 qui，复数阳性 vingt amis 须用 lesquels。",
           "tag": "rc-parmi-entre-lesquels"
         },
         {
           "wrong": "Les grèves ont duré trois jours, qui a coûté cher.",
           "right": "Les grèves ont duré trois jours, {c:ce qui} a coûté cher.",
-          "why": "受英语 which 影响在逗号后直接写了 qui。复指前面整句话时，关系代词前必须加 ce。",
+          "why": "受英语 which 影响在逗号后直接写了 qui。不带介词复指前面整句话时，关系代词前必须加 ce。",
           "tag": "rc-clause-antecedent"
         }
       ],
@@ -5581,13 +5858,13 @@
         {
           "a": "C'est un collègue sur qui je compte.",
           "b": "C'est un principe sur lequel je m'appuie.",
-          "d": "先行词是人（collègue）介词后可用 qui；先行词是物（principe）用 lequel 系列不用 qui",
+          "d": "先行词是人（collègue）介词后可用 qui（也可用 lequel）；先行词是物（principe）用 lequel 系列不用 qui",
           "tag": "rc-person-vs-thing"
         },
         {
           "a": "Les amis avec qui je voyage sont drôles.",
           "b": "Les amis parmi lesquels je me sens bien sont rares.",
-          "d": "一般介词（avec）指人可用 qui；parmi 是例外，指人也用 lesquels",
+          "d": "一般介词（avec）指人可用 qui；parmi 规范不用 qui，复数指人用 lesquels / lesquelles",
           "tag": "rc-parmi-entre-lesquels"
         },
         {
@@ -5626,8 +5903,16 @@
         { "match": "Il a réussi son examen, ce qui a surpris tout le monde.", "g": "rc-clause-antecedent" },
         { "match": "C'est quelque chose à quoi je n'avais pas pensé.", "g": "rc-rien-quoi" },
         { "match": "Montre-moi le chemin par où tu es passé.", "g": "rc-ou-ext" },
-        { "match": "Je ne sais pas à quoi il pense.", "g": "rc-indirect-q-quoi" },
-        { "match": "Le quai d'où part le train pour Lyon se trouve au bout du hall.", "g": "rc-ou-ext" },
+        { "match": "Je ne sais pas à quoi il pense.", "drop": true },
+        {
+          "match": "Le quai d'où part le train pour Lyon se trouve au bout du hall.",
+          "g": "rc-ou-ext",
+          "e": {
+            "par où": "par où 表示途经路径，而 le quai 配合 part pour Lyon 指列车出发站台，须用表起点的 d'où",
+            "où": "句中 pour Lyon 已标明目的地，le quai 是列车出发点（partir de ce quai），不能用 où",
+            "là où": "前面已有具体名词先行词 le quai，不能再叠用无先行词的 là où"
+          }
+        },
         { "match": "Partout où cette exposition a été présentée, elle a attiré un public nombreux.", "g": "rc-ou-ext" },
         { "match": "La réunion a été reportée au dernier moment, ce que personne n'avait anticipé.", "g": "rc-clause-antecedent" },
         { "match": "Cette décision remet en cause tout ce sur quoi nous avions bâti notre stratégie.", "g": "rc-ce-qui-que-dont", "z": "这一决定动摇我们构建战略所依托的一切基础。" },
@@ -5648,7 +5933,7 @@
         { "match": "Les arbres à l'ombre desquels les promeneurs se reposent sont centenaires.", "g": "rc-prep-phrase-duquel" },
         { "match": "Le règlement auquel tous les membres doivent se conformer a été mis à jour.", "g": "rc-contract-a-de" },
         { "match": "C'est un avantage à lequel les salariés ne veulent pas renoncer.", "g": "rc-contract-a-de" },
-        { "match": "Le monument au pied de lequel nous nous sommes retrouvés date de 1889.", "g": "rc-prep-phrase-duquel" },
+        { "match": "Le monument au pied de lequel nous nous sommes retrouvés date de 1889.", "g": "rc-contract-a-de" },
         { "match": "La réforme à laquelle ce rapport fait référence entrera en vigueur en janvier.", "g": "rc-contract-a-de" },
         { "match": "La chaise sur laquelle tu es assis est cassée.", "g": "rc-prep-lequel" },
         { "match": "Le badge sans lequel vous ne pouvez pas entrer dans le bâtiment est strictement personnel.", "g": "rc-prep-lequel" },
@@ -5663,31 +5948,132 @@
         { "match": "Le pont sous qui passe la rivière a été rénové l'an dernier.", "g": "rc-person-vs-thing" },
         { "match": "C'est une théorie à qui peu de scientifiques adhèrent aujourd'hui.", "g": "rc-person-vs-thing" },
         { "match": "C'est une clé ancienne. On ouvre la porte du grenier avec cette clé.", "g": "rc-person-vs-thing" },
-        { "match": "Dix finalistes ont été retenus, parmi lesquels figurent trois jeunes violonistes.", "g": "rc-parmi-entre-lesquels" },
-        { "match": "Les trente œuvres exposées, parmi lesquelles on compte quatre aquarelles inédites, seront vendues aux enchères.", "g": "rc-parmi-entre-lesquels" },
-        { "match": "Les experts parmi lesquels la commission choisira son rapporteur se réunissent demain.", "g": "rc-parmi-entre-lesquels" },
+        {
+          "match": "Dix finalistes ont été retenus, parmi lesquels figurent trois jeunes violonistes.",
+          "g": "rc-parmi-entre-lesquels",
+          "y": "复数指人先行词 dix finalistes（retenus 为阳性复数）在 parmi 后规范用 lesquels，不用 parmi qui",
+          "e": {
+            "qui": "规范法语中 parmi 后接复数指人先行词 dix finalistes 时用 lesquels，不能写 parmi qui",
+            "lesquelles": "句中 retenus 表明 dix finalistes 为阳性复数，不能用阴性复数 lesquelles",
+            "dont": "介词 parmi 后面不能接已含介词 de 的 dont"
+          }
+        },
+        {
+          "match": "Les trente œuvres exposées, parmi lesquelles on compte quatre aquarelles inédites, seront vendues aux enchères.",
+          "g": "rc-parmi-entre-lesquels",
+          "y": "先行词 les trente œuvres 为阴性复数，parmi 后按性数配合 → lesquelles"
+        },
+        {
+          "match": "Les experts parmi lesquels la commission choisira son rapporteur se réunissent demain.",
+          "g": "rc-parmi-entre-lesquels",
+          "y": "复数指人先行词 les experts 在 parmi 后规范用 lesquels，不用 parmi qui"
+        },
         { "match": "Les candidates parmi lesquelles le jury doit choisir ont toutes une solide expérience.", "g": "rc-parmi-entre-lesquels" },
-        { "match": "Il a invité une vingtaine d'amis, parmi qui figuraient plusieurs anciens camarades de lycée.", "g": "rc-parmi-entre-lesquels" },
-        { "match": "Plusieurs régions françaises, parmi lesquelles la Bretagne et l'Alsace, ont voté cette aide.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "Il a invité une vingtaine d'amis, parmi qui figuraient plusieurs anciens camarades de lycée.", "drop": true },
+        {
+          "match": "Plusieurs régions françaises, parmi lesquelles la Bretagne et l'Alsace, ont voté cette aide.",
+          "g": "rc-parmi-entre-lesquels",
+          "y": "先行词 plusieurs régions 为阴性复数，parmi 后按性数配合写作 parmi lesquelles，原句正确"
+        },
         { "match": "Le club a recruté douze joueurs. L'entraîneur choisira le nouveau capitaine parmi ces joueurs.", "g": "rc-parmi-entre-lesquels" },
-        { "match": "Voici l'ordinateur avec lequel j'ai écrit toute ma thèse.", "g": "rc-prep-lequel" },
-        { "match": "Le projet auquel nous travaillons depuis un an sera bientôt présenté.", "g": "rc-contract-a-de" },
-        { "match": "La maison au fond de laquelle se trouve un grand jardin a été vendue.", "g": "rc-prep-phrase-duquel" },
-        { "match": "Les amis avec qui je pars en vacances sont très sportifs.", "g": "rc-person-vs-thing" },
-        { "match": "Ce à quoi je pense, c'est à ton avenir.", "g": "rc-ce-qui-que-dont" },
-        { "match": "Il ne sait pas vraiment ce dont il a besoin.", "g": "rc-ce-qui-que-dont" },
-        { "match": "La table sur laquelle tu as posé ton café est bancale.", "g": "rc-prep-lequel" },
-        { "match": "Il y avait beaucoup d'invités, parmi lesquels plusieurs ministres.", "g": "rc-parmi-entre-lesquels" },
-        { "match": "Le parc près duquel j'habite est magnifique au printemps.", "g": "rc-prep-phrase-duquel" },
+        { "match": "Voici l'ordinateur avec lequel j'ai écrit toute ma thèse.", "g": "rc-prep-lequel", "h": "按先行词性数与介词选关系代词" },
+        { "match": "Le projet auquel nous travaillons depuis un an sera bientôt présenté.", "g": "rc-contract-a-de", "h": "按动词配价与先行词性数选关系代词" },
+        { "match": "La maison au fond de laquelle se trouve un grand jardin a été vendue.", "g": "rc-prep-phrase-duquel", "h": "按含 de 复合介词短语与先行词性数选词" },
+        { "match": "Les amis avec qui je pars en vacances sont très sportifs.", "g": "rc-person-vs-thing", "h": "按指人先行词与介词选关系代词" },
+        {
+          "match": "Ce à quoi je pense, c'est à ton avenir.",
+          "g": "rc-ce-qui-que-dont",
+          "h": "按无先行词中性结构与动词配价选词",
+          "e": {
+            "que": "句末 c'est à ton avenir 表明动词用 penser à，不能用直接宾语形式 ce que",
+            "dont": "句末 c'est à ton avenir 指向 penser à；penser de 表看法须另有直接宾语，不能构成 Ce dont je pense",
+            "auquel": "句首 Ce 不是具体阳性单数名词，无先行词中性结构须用 à quoi 而非 auquel"
+          }
+        },
+        { "match": "Il ne sait pas vraiment ce dont il a besoin.", "g": "rc-ce-qui-que-dont", "h": "按无先行词中性结构与动词配价选词" },
+        { "match": "La table sur laquelle tu as posé ton café est bancale.", "g": "rc-prep-lequel", "h": "按先行词性数与介词选关系代词" },
+        { "match": "Il y avait beaucoup d'invités, parmi lesquels plusieurs ministres.", "drop": true },
+        { "match": "Le parc près duquel j'habite est magnifique au printemps.", "g": "rc-prep-phrase-duquel", "h": "按含 de 复合介词短语与先行词性数选词" },
         { "match": "Il est parti sans dire au revoir, ce qui m'a beaucoup vexé.", "g": "rc-clause-antecedent" },
-        { "match": "Les questions auxquelles il a répondu étaient difficiles.", "g": "rc-contract-a-de" },
-        { "match": "C'est une question sur laquelle je ne reviendrai pas.", "g": "rc-prep-lequel" },
+        { "match": "Les questions auxquelles il a répondu étaient difficiles.", "g": "rc-contract-a-de", "h": "复合关系代词（répondre à，与阴性复数 les questions 配合）" },
+        { "match": "C'est une question sur laquelle je ne reviendrai pas.", "g": "rc-prep-lequel", "h": "复合关系代词（revenir sur，与阴性单数 une question 配合）" },
         { "match": "Il n'y a rien à quoi je tienne davantage.", "g": "rc-rien-quoi" },
         { "match": "Les raisons pour lesquelles il a démissionné restent floues.", "g": "rc-prep-lequel" },
         { "match": "Le pont à côté dont nous habitons est en travaux.", "g": "rc-prep-phrase-duquel" },
         { "match": "C'est un problème auquel je n'avais pas pensé.", "g": "rc-contract-a-de" },
-        { "match": "Voici la clé. J'ai ouvert le coffre avec cette clé.", "g": "rc-prep-lequel" },
-        { "match": "C'est le programme grâce auquel j'ai trouvé ce travail.", "g": "rc-contract-a-de" }
+        { "match": "Voici la clé. J'ai ouvert le coffre avec cette clé.", "g": "rc-prep-lequel", "h": "用复合关系代词合并成一句：Voici la clé…" },
+        { "match": "C'est le programme grâce auquel j'ai trouvé ce travail.", "g": "rc-contract-a-de" },
+        { "match": "Voici l'affiche devant laquelle les passants s'arrêtent.", "g": "rc-prep-lequel" },
+        { "match": "Voici la carte et la clé sans lesquelles vous ne pourrez pas entrer.", "g": "rc-prep-lequel" },
+        { "match": "Le roman et la pièce sur lesquels porte ton exposé datent du XIXe siècle.", "g": "rc-prep-lequel" },
+        { "match": "Deux conférences ont lieu ce soir : à laquelle comptes-tu assister ?", "g": "rc-prep-lequel" },
+        { "match": "Les défis face auxquels se trouve cette région demandent un budget durable.", "g": "rc-contract-a-de" },
+        { "match": "C'est une règle à laquelle ce service obéit depuis sa création.", "g": "rc-contract-a-de" },
+        { "match": "C'est une assemblée à laquelle notre délégué a assisté mardi.", "g": "rc-contract-a-de" },
+        { "match": "C'est un concours où plusieurs élèves de terminale participent cette année.", "g": "rc-contract-a-de" },
+        { "match": "Voici le traité aux termes duquel les deux pays coopèrent.", "g": "rc-prep-phrase-duquel" },
+        { "match": "C'est la maison sur le toit de laquelle des panneaux solaires ont été posés.", "g": "rc-prep-phrase-duquel" },
+        { "match": "C'est un collègue dont nous apprécions beaucoup la rigueur.", "g": "rc-prep-phrase-duquel" },
+        { "match": "Dis-moi ce que tu te souviens après cette visite guidée.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Elle note avec soin tout ce dont l'équipe aura besoin dès lundi.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Voici ce avec quoi l'artisan polit ce meuble ancien.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Dis-moi franchement ce que tu en penses avant que nous votions.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Nous achèterons demain ce qu'il faut pour repeindre le salon.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Regarde dans l'armoire ce qu'il y a encore comme draps propres.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Faisons le point sur ce qui reste à livrer avant vendredi.", "g": "rc-ce-qui-que-dont" },
+        { "match": "Peux-tu m'expliquer ce qu'il se passe devant la mairie depuis midi ?", "g": "rc-ce-qui-que-dont" },
+        { "match": "C'est l'insecte contre lequel les jardiniers protègent leurs rosiers.", "g": "rc-person-vs-thing" },
+        { "match": "Voici le professeur à qui j'ai remis mon mémoire ce matin.", "g": "rc-person-vs-thing" },
+        { "match": "C'est le chirurgien auquel ma famille fait entièrement confiance.", "g": "rc-person-vs-thing" },
+        { "match": "C'est le collègue de qui j'ai reçu cette information hier.", "g": "rc-person-vs-thing" },
+        { "match": "C'est la collègue grâce à qui notre dossier a été validé.", "g": "rc-person-vs-thing" },
+        { "match": "Voici le voisin à côté de qui j'ai grandi pendant dix ans.", "g": "rc-person-vs-thing" },
+        { "match": "Dans un récit familier : « C'est mon vieux chien à qui je confie mes secrets chaque soir. »", "g": "rc-person-vs-thing" },
+        { "match": "Il a invité trente collègues, parmi qui figuraient deux anciens directeurs.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "Beaucoup d'étudiants ont participé, parmi lesquels figuraient quatre doctorants.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "Les deux quartiers entre lesquels circule cette navette sont très fréquentés.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "Voici les deux propositions entre lesquelles le conseil devra trancher.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "Cette foule dense, parmi laquelle on distinguait quelques banderoles, avançait lentement.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "Douze candidats se sont présentés, parmi lesquels le jury a retenu deux finalistes.", "g": "rc-parmi-entre-lesquels" },
+        { "match": "La présidente a signé le procès-verbal, après quoi les membres ont quitté la salle.", "g": "rc-clause-antecedent" },
+        { "match": "Envoyez le formulaire avant vendredi, sans quoi votre inscription ne sera pas validée.", "g": "rc-clause-antecedent" },
+        { "match": "Le train a eu du retard, ce qui nous a ralentis.", "g": "rc-clause-antecedent" },
+        { "match": "Ils ont isolé le toit. Grâce à cela, la facture a baissé.", "g": "rc-clause-antecedent" },
+        { "match": "Voici le banc sur lequel nous attendons l'autobus.", "g": "rc-rien-quoi" },
+        { "match": "C'est une décision sur quoi le comité ne reviendra pas.", "g": "rc-rien-quoi" },
+        { "match": "Elle a enfin trouvé quelque chose de solide sur quoi appuyer sa démonstration.", "g": "rc-rien-quoi" },
+        { "match": "Grâce à cette prime, ils ont de quoi rénover la cuisine.", "g": "rc-rien-quoi" },
+        { "match": "Ne t'inquiète pas, nous avons largement de quoi tenir jusqu'à lundi.", "g": "rc-rien-quoi" },
+        { "match": "Il cherche un ami à qui parler en toute confiance.", "g": "rc-rien-quoi" },
+        { "match": "C'est la région où ils partent s'installer dès le mois prochain.", "g": "rc-ou-ext" },
+        { "match": "Regarde sur la carte le refuge jusqu'où ce sentier monte.", "g": "rc-ou-ext" },
+        { "match": "Je ne sais pas jusqu'où ils iront pour défendre ce quartier.", "g": "rc-ou-ext" },
+        { "match": "La neige a bloqué les routes, d'où l'annulation du match.", "g": "rc-ou-ext" },
+        { "match": "Là où passait la route, ils ont planté des arbres.", "g": "rc-ou-ext" },
+        { "match": "Le tapis sous lequel il avait glissé la clé a été roulé.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "Le mur derrière lequel s'étend le verger date du siècle dernier.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "La haie devant que nous attendons le car borde le stade.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "Nous soutiendrons ce plan dans la mesure où il respecte l'environnement.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "J'accepte cette condition dans la mesure dans laquelle les délais restent raisonnables.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "La règle sur laquelle s'appuie ce jugement est très ancienne.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "L'atelier dans lequel cet horloger travaille donne sur une cour calme.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "Le contexte où s'inscrit cette réforme reste très sensible.", "g": "rc-ou-vs-dans-lequel" },
+        { "match": "Je me demande vraiment à quoi il réfléchit depuis une heure.", "g": "rc-indirect-q-quoi" },
+        { "match": "Peux-tu me dire ce à quoi tu tiens le plus dans ce projet ?", "g": "rc-indirect-q-quoi" },
+        { "match": "Dis-moi franchement de quoi vous avez discuté après mon départ.", "g": "rc-indirect-q-quoi" },
+        { "match": "Personne ne sait encore ce qui provoque cette panne répétée.", "g": "rc-indirect-q-quoi" },
+        { "match": "Je me demande bien ce que ce message énigmatique veut dire.", "g": "rc-indirect-q-quoi" },
+        { "match": "C'est l'artisan chez qui nous faisons réparer nos vélos.", "g": "rc-chez-lequel" },
+        { "match": "C'est un peintre chez qui la lumière joue un rôle essentiel.", "g": "rc-chez-lequel" },
+        { "match": "Voici une autrice chez laquelle l'humour masque souvent une grande gravité.", "g": "rc-chez-lequel" },
+        { "match": "La police a interrogé la voisine du commerçant, laquelle avait tout observé depuis son balcon.", "g": "rc-lequel-subject-literary" },
+        { "match": "Le contrat a été envoyé au notaire, lequel l'examinera dès lundi.", "g": "rc-lequel-subject-literary" },
+        { "match": "Le vol risque d'être reporté, auquel cas la compagnie fournira une nuit d'hôtel.", "g": "rc-lequel-subject-literary" },
+        { "match": "Le maire a retiré sa proposition, chose que ses adversaires n'attendaient pas.", "g": "rc-literary-and-edge" },
+        { "match": "Dans un roman classique : « Ce sont deux sœurs entre qui règne une confiance profonde. »", "g": "rc-literary-and-edge" },
+        { "match": "Les principes sur lesquels s'appuie cette charte restent valables.", "g": "rc-literary-and-edge" },
+        { "match": "Voici les contraintes auxquelles fait face notre atelier cet hiver.", "g": "rc-literary-and-edge" },
+        { "match": "Il n'y a rien sur quoi nous puissions fonder un tel doute.", "g": "rc-literary-and-edge" }
       ]
     },
     "accord-pp": {
@@ -7974,7 +8360,8 @@
         "cause-consequence",
         "impersonnel",
         "present",
-        "pc-imparfait"
+        "pc-imparfait",
+        "registre-inversion"
       ],
       "intro": "法语不靠重读把某个词说重，而是借助强调句型把目标成分单拎出来。掌握「{c:c'est} … {c:qui} / {c:que}」分裂句、「{c:ce qui} / {c:ce que} / {c:ce dont} / {c:ce à quoi} …, {c:c'est} …」悬念揭晓句、口语脱位复指，以及「{k:voilà} / {k:ça fait} + 时长 + {k:que}」，口头表达和议论文都能准确聚焦重点。",
       "motto": "主语 qui 配人称，其余用 que 不换 où/dont；介词前置，ce dont 后光杆名词保 de",
