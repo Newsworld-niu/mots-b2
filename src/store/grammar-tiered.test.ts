@@ -637,7 +637,7 @@ test("tense-b2 batch: old r/t aliases resolve to rule/pitfall ids and expand the
 test("futur-anterieur: 细节 drills excluded by default, 课堂补充 t0/r1 overlay mapping, r1+t0 dual-alias 19→20 fade window, and canonical sprint write", () => {
   const fa = grammar.points.find((p) => p.id === "futur-anterieur")!;
   const detailCount = fa.drills.filter((d) => drillTier(fa, d) === "detail").length;
-  assert.equal(detailCount, 2, "futur-anterieur has 2 effective detail drills");
+  assert.equal(detailCount, 10, "futur-anterieur has 10 effective detail drills");
   assert.equal(countMatchingDrills(fa, {}, []), fa.drills.length - detailCount);
   assert.equal(countMatchingDrills(fa, {}, [], { includeDetail: true }), fa.drills.length);
   assert.equal(practicableCount(fa, {}, []), fa.drills.length - detailCount);
@@ -1050,9 +1050,10 @@ test("pronoun batch (Batch 5) tiered points: tagAliases, sectionForTag, tagTier,
 
 test("pronoun batch runtime: double-pronoms r1 deep link & drop, relatifs-composes & poss-dem detail exclusion, dual-alias r0+t0 convergence", () => {
   // double-pronoms: r1 deep-link resolves to dp-imperatif-aff; dropped ambiguous gender drill is absent
+  // Coverage pronoun-5a batch adds 45 new drills (90 + 45 = 135).
   const dp = grammar.points.find((p) => p.id === "double-pronoms")!;
   assert.equal(sectionForTag(dp, "r1"), "dp-imperatif-aff");
-  assert.equal(dp.drills.length, 90);
+  assert.equal(dp.drills.length, 135);
   assert.equal(
     dp.drills.some((d) => d.s === "Il me lui a présenté au festival."),
     false,
@@ -1913,7 +1914,7 @@ test("clause batch (Batch 9) tiered points: all 94 tagAliases, sectionForTag, ta
 test("clause batch runtime: detail exclusion across Batch 9, 课堂补充 overlay mapping, dual-alias 20-answer fade window, and canonical sprint write", () => {
   const expectedDetail: Record<string, number> = {
     comparatif: 1,
-    anteriorite: 5,
+    anteriorite: 14,
     "cause-consequence": 5,
     "opposition-concession": 7,
     but: 4,

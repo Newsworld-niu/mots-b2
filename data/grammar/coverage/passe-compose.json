@@ -2624,6 +2624,10 @@
           {
             "point": "passe-compose",
             "rule": "avoir-cod-agree"
+          },
+          {
+            "point": "y-en",
+            "rule": "en-no-pp-agree"
           }
         ]
       }
@@ -3284,6 +3288,10 @@
           {
             "point": "plus-que-parfait",
             "rule": "pqp-vs-passe-ant"
+          },
+          {
+            "point": "anteriorite",
+            "rule": "ant-passe-anterieur-idioms"
           }
         ]
       }

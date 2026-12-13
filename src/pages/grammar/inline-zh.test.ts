@@ -108,13 +108,13 @@ const LOCKED_WRONG = [
   "toniques r0 *avec ils",
   "toniques r3 *Ce sont nous",
   "toniques r5 *moi aussi",
+  "pronoms-objet r1 *leurs",
   "pronoms-objet r3 *Nous le devons finir",
   "pronoms-objet r7 *Je lui pense",
   "y-en r2 *Je n'en ai pas une",
   "y-en r3 *J'y ne vais plus",
-  "y-en r10 *achetées",
-  "y-en r11 *J'y irai",
-  "y-en r11 *J'y irais",
+  "y-en r9 *il en y a",
+  "y-en r12 *achetées",
   // clause batch (tiered point): comparatif r1 comp-noun-verb, r2 comp-meilleur-mieux, r4 comp-mauvais-pire-mal, r5 comp-vaut-mieux, r10 comp-poss-superlatif
   "comparatif r1 *aussi de",
   "comparatif r1 *Il travaille aussi que moi",
@@ -189,9 +189,8 @@ const LOCKED_WRONG = [
   "temps-expr r9 *depuis maintenant",
   "temps-expr decide1 *depuis maintenant",
   "temps-expr pf4 *depuis maintenant",
-  // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis, r10 ant-passe-anterieur-idioms
+  // clause batch (tiered point): anteriorite r3 ant-jusqua-depuis (r10 *après finir removed when ant-passe-anterieur-idioms was split in 3a)
   "anteriorite r3 *jusqu'à que",
-  "anteriorite r10 *après finir",
   // syntax-1 batch (tiered points): interrogation & restriction
   "interrogation r3 *Qui viennent ce soir ?",
   "interrogation r3 *Qu'est-ce que se passe ?",
@@ -350,10 +349,13 @@ const LOCKED_IPA = [
   "futur intro [r]",
   "futur r0 [r]",
   "futur r4 [r]",
-  // pronoun batch (tiered point): y-en r6 yen-imperatif-s, r11 y-aller-fut-cond, pf2
-  "y-en r6 [vazi]",
-  "y-en r11 [i]",
-  "y-en pf2 [vazi]",
+  // pronoun-5a batch (tiered point): y-en r7 yen-imperatif-s, r13 y-aller-fut-cond, decide4, pf1
+  "y-en r7 [z]",
+  "y-en r7 [vazi]",
+  "y-en r7 [mɑ̃ʒzɑ̃]",
+  "y-en r13 [i]",
+  "y-en decide4 [z]",
+  "y-en pf1 [vazi]",
   // clause batch (tiered point): comparatif r8 comp-plus-pron, decide4
   "comparatif r8 [ply]",
   "comparatif r8 [plyz]",
@@ -394,7 +396,9 @@ const LOCKED_IPA = [
   "adverbes r1 [amɑ̃]",
   "adverbes r9 [tus]",
   "adverbes decide3 [tus]",
-  // tense-b2 batch (tiered points, rules by id): futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
+  // tense-b2 batch (tiered points, rules by id): cond-passe r0 cp-formation; futur-anterieur r5 fa-vs-cond-passe; subj-passe r3 sp-aie-spelling; passe-simple r4 ps-cer-ger, r8 ps-eut-pron
+  "cond-passe r0 [ɛ]",
+  "cond-passe r0 [e]",
   "futur-anterieur r5 [e]",
   "futur-anterieur r5 [ɛ]",
   "subj-passe r3 [ɛ]",

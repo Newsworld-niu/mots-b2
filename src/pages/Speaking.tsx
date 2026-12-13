@@ -3,7 +3,7 @@ import { transcribeAudio } from "../ai/clients";
 import { ready, useAiConfig } from "../ai/config";
 import { assessRecording, canAssess, canAssessOrTranscribe, oralCapabilityTier } from "../ai/pronunciation";
 import { debateQuestion, gradeSpeaking, makeSubject } from "../ai/tasks";
-import { useGrammar } from "../atlas/grammar";
+import { useGrammarMeta } from "../atlas/grammar";
 import { stopAudio } from "../lib/audio";
 import { countWords, MAX_SPEAKING_MONOLOGUE_LENGTH, totalScore } from "../lib/essay";
 import { clock, isSpeakingTyped, MAX_EXAM_LOG, PO_STANDARD_CONSIGNE, resolveLockedTranscripts, SPEAK_TIMES, SPEAKING_SUBJECTS, TOPICS, topicOf, type DebateTurn, type SpeakingFeedback, type SpeakingSubject } from "../lib/exam";
@@ -71,7 +71,7 @@ function DelfSpeakingStudio({
   onExit: () => void;
 }) {
   const ai = useAiConfig();
-  const { data: grammar } = useGrammar();
+  const { data: grammar } = useGrammarMeta();
   const log = (useStore((s) => s.progress.examLog) ?? []).filter((r) => r.part === "speak");
   const sessions = useStore((s) => s.progress.speakingSessions) ?? [];
   const [phase, setPhase] = useState<Phase>("pick");
@@ -159,7 +159,6 @@ function DelfSpeakingStudio({
   const [lastSessionId, setLastSessionId] = useState<string | null>(null);
   const [retellBase, setRetellBase] = useState<SpeakingSession | null>(null);
   const pointTitle = useMemo(() => new Map((grammar?.points ?? []).map((p) => [p.id, p.title])), [grammar]);
-  const points = () => (grammar?.points ?? []).map((p) => ({ id: p.id, title: p.title }));
 
   const quiet = () => {
     stopRec.current?.();
@@ -759,7 +758,6 @@ function DelfSpeakingStudio({
         subject,
         transcript: resolved.transcript,
         turns: answered,
-        points: points(),
         monologueWords: spokenWords,
         monologueSec: monoSec,
         debateSec: debate.sec,

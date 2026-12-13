@@ -1,3 +1,4 @@
+import { resolveLinkableGrammarPoints, type LinkableGrammarPoint } from "../../atlas/grammar";
 import { applySpeakingCaps, countWords, MAX_SPEAKING_MONOLOGUE_LENGTH } from "../../lib/essay";
 import { assessDebateEscalation, FORM_SPEC, isValidComprehension, sanitizeExercise, sanitizeSpeakingFeedback, sanitizeSubject, SPEAK_CRITERIA, type CompExercise, type CompForm, type CompKind, type DebateTurn, type SpeakingFeedback, type SpeakingSubject, type Topic } from "../../lib/exam";
 import { qualityIssues } from "../../lib/listening";
@@ -627,7 +628,7 @@ export interface GradeSpeakingInput {
   subject: SpeakingSubject;
   transcript: string;
   turns: DebateTurn[];
-  points: { id: string; title: string }[];
+  points?: readonly LinkableGrammarPoint[];
   /** Measured word count of the monologue (defaults to countWords(transcript)). */
   monologueWords?: number;
   /** Duration of the monologue in seconds, when timed. */
@@ -642,6 +643,7 @@ export interface GradeSpeakingInput {
 
 /** Assess a talk and the debate after it from their transcripts, with the 生成卡片 service. */
 export async function gradeSpeaking(input: GradeSpeakingInput, signal?: AbortSignal): Promise<SpeakingFeedback> {
+  const points = await resolveLinkableGrammarPoints(input.points, signal);
   const answered = input.turns.filter((t) => t.a.trim());
   const monologueWords = input.monologueWords ?? countWords(input.transcript);
   const debateWords = answered.reduce((n, t) => n + countWords(t.a), 0);
@@ -657,7 +659,7 @@ export async function gradeSpeaking(input: GradeSpeakingInput, signal?: AbortSig
       ...(input.debateSec !== undefined ? { debateSec: input.debateSec } : {}),
       ...(input.typed !== undefined ? { typed: input.typed } : {}),
       ...(input.acoustics ? { acoustics: input.acoustics } : {}),
-      grammarPoints: input.points,
+      grammarPoints: points,
       talk: input.transcript.slice(0, MAX_SPEAKING_MONOLOGUE_LENGTH),
       debate: answered.map((t) => ({ examiner: t.q, candidate: t.a.slice(0, 1500) })),
     }),
@@ -667,7 +669,7 @@ export async function gradeSpeaking(input: GradeSpeakingInput, signal?: AbortSig
     maxTokens: 8000,
     temperature: 0,
   });
-  const fb = sanitizeSpeakingFeedback(r, new Set(input.points.map((p) => p.id)));
+  const fb = sanitizeSpeakingFeedback(r, new Set(points.map((p) => p.id)));
   const capOpts = {
     transcript: input.transcript,
     doc: input.subject.doc,

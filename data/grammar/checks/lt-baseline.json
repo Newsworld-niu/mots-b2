@@ -121,24 +121,6 @@
       "match": "était"
     },
     {
-      "point": "double-pronoms",
-      "text": "Mes amis attendaient cette confirmation ; je la leur ai envoyée ce matin.",
-      "rule": "QUE_AVOIR",
-      "match": "envoyée"
-    },
-    {
-      "point": "double-pronoms",
-      "text": "Cette nouvelle, nous la leur avons annoncée dès lundi.",
-      "rule": "SUJET_AUXILIAIRE",
-      "match": "la"
-    },
-    {
-      "point": "double-pronoms",
-      "text": "Nos partenaires découvriront ces documents demain : ne les leur montre pas avant la signature.",
-      "rule": "ACCORD_PRONOM_POSSESSIF_LEUR",
-      "match": "les leur"
-    },
-    {
       "point": "passif",
       "text": "Ces données ne peuvent pas être partagées sans accord écrit.",
       "rule": "ACCORD_SUJET_VERBE",
@@ -203,30 +185,6 @@
       "text": "Quoique nous fassions des économies, le budget de l'association reste serré.",
       "rule": "QUOIQUE_QUOI_QUE",
       "match": "Quoique"
-    },
-    {
-      "point": "cond-passe",
-      "text": "Je te prête ma voiture à condition que tu me la rendes avant dimanche soir.",
-      "rule": "PRONSUJ_NONVERBE",
-      "match": "rendes"
-    },
-    {
-      "point": "futur-anterieur",
-      "text": "Si tout s'était bien passé, j'aurais terminé avant midi.",
-      "rule": "CONFUSION_FUTUR_CON",
-      "match": "aurais"
-    },
-    {
-      "point": "futur-anterieur",
-      "text": "D'habitude, quand elle a fini ses cours, elle reste travailler à la bibliothèque.",
-      "rule": "CONFUSION_IMPA_PSIM",
-      "match": "a fini"
-    },
-    {
-      "point": "futur-anterieur",
-      "text": "Ne t'en fais pas : avant la tombée de la nuit, je serai rentré au refuge.",
-      "rule": "COND_VS_FUTUR",
-      "match": "serai"
     },
     {
       "point": "subj-indicatif",

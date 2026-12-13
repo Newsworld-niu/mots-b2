@@ -1,0 +1,1585 @@
+{
+  "drills": {
+    "cond-passe": [
+      {
+        "s": "Sans cette pluie soudaine hier, nous [aurions marché] jusqu'au lac.",
+        "z": "要不是昨天下了那场突如其来的雨，我们本来会走到湖边的。",
+        "x": [
+          ["serions marchés", "marcher 表示运动方式，复合时态用 avoir 作助动词，不能仅凭位移选 être"],
+          ["avons marché", "复合过去时陈述实际发生了，与前文 Sans cette pluie soudaine hier 引出的过去反事实假设矛盾"],
+          ["aurons marché", "先将来时用于将来节点，与时间词 hier 及假设语境矛盾"]
+        ],
+        "h": "marcher",
+        "y": "marcher 虽然表示行走，但属于以 avoir 作助动词的动词，条件式过去时为 aurions marché",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Voici les lettres que je t'[aurais écrites] si j'avais eu ton adresse.",
+        "z": "如果我当时有你的地址，这些就是我本来会写给你的信。",
+        "x": [
+          ["aurais écrit", "que 指代前置阴性复数直接宾语 les lettres，avoir 的过去分词须配合写成 écrites"],
+          ["aurais écrite", "先行词 les lettres 是阴性复数，过去分词不能只用单数 écrite"],
+          ["aurai écrites", "先将来时（无 -s）不能与从句 si j'avais eu 搭配构成过去反事实假设"]
+        ],
+        "h": "écrire",
+        "y": "si + 愈过去时配条件式过去时；前置直宾 que 指阴性复数 les lettres → aurais écrites",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Après ce malentendu hier, les deux collègues ne se [seraient pas parlé] sans ton intervention.",
+        "z": "昨天发生那次误会后，要不是你出面调解，这两位同事本来不会再互相对话了。",
+        "x": [
+          ["seraient pas parlées", "parler à quelqu'un 中自反代词 se 作间接宾语，无前置直宾时过去分词 parlé 不配合"],
+          ["auraient pas parlé", "代词式动词 se parler 在复合时态中以 être 作助动词，不用 avoir"],
+          ["sont pas parlé", "复合过去时陈述既成事实，与 sans ton intervention 的过去反事实假设矛盾"]
+        ],
+        "h": "se parler",
+        "y": "se parler 中 se 是间接宾语，过去分词不与主语配合 → seraient pas parlé",
+        "g": "cp-formation"
+      },
+      {
+        "k": "t",
+        "s": "Les lettres qu'elles se [seraient écrites] cet été-là auraient dissipé le malentendu.",
+        "a": [],
+        "h": "s'écrire（前置直宾 que = les lettres）",
+        "z": "如果她们那个夏天互通了信件，那些信原本能消除误会。",
+        "y": "se 是间接宾语，但前置关系代词 que 指代阴性复数直接宾语 les lettres，过去分词须配合 → seraient écrites",
+        "g": "cp-formation"
+      },
+      {
+        "k": "t",
+        "s": "Sans ton rappel hier matin, je ne lui [aurais pas répondu] à temps.",
+        "a": [],
+        "h": "répondre（否定，主句含前置代词 lui）",
+        "z": "要不是你昨天早上提醒我，我本来不会及时回复他的。",
+        "y": "否定框架 ne … pas 包围前置宾语代词 lui 与助动词 aurais，pas 位于过去分词 répondu 前 → aurais pas répondu",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Sans ton aide hier soir, je n'[aurais pas déjà fini] ce dossier avant minuit.",
+        "z": "要不是昨晚你帮忙，我本来不可能在午夜前就已经做完这份材料。",
+        "x": [
+          ["aurais déjà pas fini", "前文否定词 n' 构成否定主句，pas 须紧跟助动词 aurais，短副词 déjà 放在 pas 之后、过去分词之前"],
+          ["aurais pas fini déjà", "主句否定结构中短副词 déjà 应放在助动词和过去分词之间（pas 之后），不放到过去分词后"],
+          ["aurai pas déjà fini", "先将来时（无 -s）不能与 Sans ton aide hier soir 搭配表达过去反事实假设"]
+        ],
+        "h": "déjà + finir",
+        "y": "否定 pas 紧跟助动词，短副词 déjà 放在 pas 与过去分词之间 → aurais pas déjà fini",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Il a fait tous les efforts qu'il [aurait dû] pour sauver l'association.",
+        "z": "为了挽救协会，他付出了他本该付出的一切努力。",
+        "x": [
+          ["aurait dus", "情态动词 dû 后省略了不定式 faire，前置直宾 efforts 属于被省略的不定式，dû 不配合"],
+          ["aurait due", "dû 后省略不定式时保持不变，且 efforts 为阳性复数"],
+          ["aurait dues", "dû 后省略不定式 faire，不与先行词 les efforts 配合，不加词尾 -es"]
+        ],
+        "h": "devoir（后省不定式 faire）",
+        "y": "情态动词 dû / pu / voulu 后省略不定式时，过去分词不与前置直接宾语配合 → aurait dû",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Sans cette panne d'ascenseur hier, nous [aurions monté] tous les cartons au troisième étage.",
+        "z": "要不是昨天电梯坏了，我们本来会把所有纸箱搬到三楼的。",
+        "x": [
+          ["serions montés", "monter 后带直接宾语 tous les cartons（「把纸箱搬上去」），复合时态须改用 avoir 作助动词，不能用 être"],
+          ["avons monté", "复合过去时陈述昨天实际搬上去了，与前文 Sans cette panne d'ascenseur hier 的过去反事实假设矛盾"],
+          ["aurons monté", "先将来时用于将来节点，与时间词 hier 及反事实语境矛盾"]
+        ],
+        "h": "monter",
+        "y": "双向动词 monter 带直接宾语 tous les cartons 时改用 avoir 作助动词，过去反事实用条件式过去时 → aurions monté",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Sans cet imprévu hier, j'[aurais bien visité] cette exposition.",
+        "z": "要不是昨天那场意外，我本来很想参观这场展览。",
+        "x": [
+          ["aurais visité bien", "在提示 bien + visiter 的复合时态中，短副词 bien 应置于助动词 aurais 与过去分词 visité 之间，不能插在过去分词和宾语 cette exposition 之间"],
+          ["bien aurais visité", "在提示 bien + visiter 的复合时态中，短副词 bien 应置于助动词 aurais 与过去分词 visité 之间，不能放在助动词之前"],
+          ["aurai bien visité", "先将来时（无 -s）不能与 Sans cet imprévu hier 搭配表达过去反事实遗憾"]
+        ],
+        "h": "bien + visiter",
+        "y": "肯定句中短副词 bien 置于助动词 aurais 与过去分词 visité 之间 → aurais bien visité",
+        "g": "cp-formation"
+      },
+      {
+        "s": "Elle a mené toutes les démarches qu'elle [aurait pu ou voulu] avant son départ.",
+        "z": "出发前，凡是她本能够或本想办的手续，她全都办完了。",
+        "x": [
+          ["aurait pues ou voulues", "情态动词 pu、voulu 后按提示省略了不定式 mener，前置直宾 les démarches 属于被省略的不定式，过去分词不配合"],
+          ["aurait pue ou voulue", "按提示省略不定式 mener 后，pu 与 voulu 不与前置直宾 les démarches 配合，不加阴性词尾 -e"],
+          ["aurait pus ou voulus", "按提示省略不定式 mener 后，pu 与 voulu 不与前置直宾 les démarches 配合，不加复数词尾 -s"]
+        ],
+        "h": "pouvoir / vouloir（后省不定式 mener）",
+        "y": "情态动词 dû、pu、voulu 后省略不定式时，过去分词不与前置直接宾语 les démarches 配合 → aurait pu ou voulu",
+        "g": "cp-formation"
+      },
+      {
+        "k": "f",
+        "s": "Sans cette erreur d'horaire hier, j'{aurai} pris le train de neuf heures.",
+        "r": ["aurais"],
+        "z": "要不是昨天看错了时刻表，我本来会坐上九点的火车。",
+        "y": "Sans cette erreur d'horaire hier 表示与过去事实相反的假设，第一人称单数条件式过去时助动词须带 -s → aurais",
+        "g": "cp-formation"
+      },
+      {
+        "k": "f",
+        "s": "{Si j'aurais su} que la route était coupée, j'aurais pris l'autoroute.",
+        "r": ["Si j'avais su"],
+        "z": "要是我早知道那条路断了，我就会走高速公路了。",
+        "y": "表示「如果」的条件 si 从句不用条件式，与过去事实相反的条件须用愈过去时 → Si j'avais su",
+        "g": "cp-si-past"
+      },
+      {
+        "s": "Nous [serions arrivés] avant l'orage si nous avions quitté le refuge plus tôt.",
+        "z": "要是我们早点离开山间小屋，本来会在暴风雨前到达的。",
+        "x": [
+          ["arriverions", "条件式现在时表示现在或将来的结果，与从句 si nous avions quitté 及过去事件 avant l'orage 不符"],
+          ["sommes arrivés", "复合过去时陈述实际到达，与从句 si nous avions quitté 引出的过去反事实假设矛盾"],
+          ["étions arrivés", "愈过去时用于 si 条件从句，不用于主句表达假设结果"]
+        ],
+        "h": "arriver",
+        "y": "主句在前、si + 愈过去时从句在后时搭配不变，主句用条件式过去时 → serions arrivés",
+        "g": "cp-si-past"
+      },
+      {
+        "s": "Les travaux n'ont pas eu lieu : même si les ingénieurs avaient renforcé la digue, la crue d'hier [aurait inondé] le quai.",
+        "z": "工程没有动工：就算工程师们当初加固了堤坝，昨天的洪水也还是会淹没码头。",
+        "x": [
+          ["a inondé", "前文 Les travaux n'ont pas eu lieu 表明加固并未发生，même si 引导过去反事实假设，主句须用条件式过去时，不能用陈述现实的复合过去时"],
+          ["inondera", "简单将来时指向将来，与时间词 hier 及前文过去语境矛盾"],
+          ["avait inondé", "愈过去时用于从句，不用于前文 Les travaux n'ont pas eu lieu 引出的反事实主句"]
+        ],
+        "h": "inonder",
+        "y": "前文表明加固未发生，même si + 愈过去时表达过去让步反事实条件，主句配条件式过去时 → aurait inondé",
+        "g": "cp-si-past"
+      },
+      {
+        "k": "t",
+        "s": "Si seulement tu m'[avais prévenu] avant le départ du car hier !",
+        "a": ["avais prévenu", "avais prévenue"],
+        "h": "prévenir",
+        "z": "你要是昨天大巴出发前提醒我就好了！",
+        "y": "Si seulement + 愈过去时可省略主句，直接表达对过去未实现之事的遗憾；前置直宾 m' 为阴性时配合写 avais prévenue → avais prévenu(e)",
+        "g": "cp-si-past"
+      },
+      {
+        "k": "f",
+        "s": "Même s'il avait neigé toute la nuit, la cérémonie {aurait eu} lieu dans la cour.",
+        "r": [],
+        "z": "就算下了一整夜雪，仪式本来也还是会在院子里举行。",
+        "y": "même si + 愈过去时（avait neigé）表达过去让步反事实条件，主句用条件式过去时 aurait eu，原句正确",
+        "g": "cp-si-past"
+      },
+      {
+        "s": "En janvier 2024, je me demandais si l'équipe [aurait achevé] les travaux avant l'été 2024.",
+        "z": "2024 年 1 月时，我在想团队能不能在 2024 年夏天前完工。",
+        "x": [
+          ["aura achevé", "先将来时以说话此刻为起点指向未来，与过去时间框架 En janvier 2024 和 avant l'été 2024 矛盾"],
+          ["ait achevé", "se demander si 引导间接疑问句，后接直陈式或条件式，不接虚拟式"],
+          ["achève", "直陈式现在时与过去主句 je me demandais 及 2024 年时间锚矛盾"]
+        ],
+        "h": "achever",
+        "y": "此处 si 表示「是否」（间接疑问句），在过去主句 je me demandais 下表将来完成 → 条件式过去时 aurait achevé",
+        "g": "cp-si-three"
+      },
+      {
+        "k": "t",
+        "s": "En mars 2023, la directrice ignorait si les techniciens [auraient installé] le matériel avant le festival de juin 2023.",
+        "a": [],
+        "h": "installer（过去主句间接疑问，表届时已完成）",
+        "z": "2023 年 3 月时，主任还不知道技术人员能不能在 2023 年 6 月艺术节前装好设备。",
+        "y": "间接疑问句 si（「是否」）不受条件 si 限制；过去主句 ignorait 视角下指向后续节点前完成 → auraient installé",
+        "g": "cp-si-three"
+      },
+      {
+        "k": "f",
+        "s": "La semaine dernière, Paul se demandait si sa sœur {serait rentrée} avant dimanche soir.",
+        "r": [],
+        "z": "上周保罗还在想他姐姐周日晚上前会不会已经回到家。",
+        "y": "se demandait si 里的 si 表示「是否」（间接疑问句），可以接条件式过去时 serait rentrée，原句正确",
+        "g": "cp-si-three"
+      },
+      {
+        "s": "J'ai pris le train de nuit hier, mais j'[aurais préféré] partir le matin même.",
+        "z": "我昨天坐了夜班火车，但我本来更想当天早上出发的。",
+        "x": [
+          ["ai préféré", "前文 J'ai pris le train de nuit hier 表明实际坐的是夜班车，mais 后且提示要求表达未能如愿的事后遗憾，不能用陈述实际选择的复合过去时"],
+          ["aurai préféré", "先将来时（无 -s）指向将来完成节点，与时间词 hier 及 le matin même（昨天当天）和提示要求的事后遗憾矛盾"],
+          ["aie préféré", "虚拟式过去时不能独立用于 mais 引导的陈述主句"]
+        ],
+        "h": "préférer，表达未能如愿的事后遗憾",
+        "y": "回顾昨天未能如愿的选择，用 j'aurais préféré + 不定式表达事后遗憾 → aurais préféré",
+        "g": "cp-regret-reproach"
+      },
+      {
+        "s": "J'aurais aimé que tu [sois] présente à la remise des prix hier soir.",
+        "z": "昨晚颁奖典礼我本希望你也能到场。",
+        "x": [
+          ["serais", "j'aurais aimé que 表达心愿与遗憾，从句须用虚拟式，不能接条件式"],
+          ["es", "直陈式现在时与 hier soir 矛盾，且 j'aurais aimé que 后须接虚拟式"],
+          ["seras", "简单将来时与 hier soir 矛盾，且 j'aurais aimé que 后须接虚拟式"]
+        ],
+        "h": "être",
+        "y": "异主语遗憾句 j'aurais aimé que 后面接虚拟式（不接条件式）→ sois",
+        "g": "cp-regret-reproach"
+      },
+      {
+        "k": "f",
+        "s": "J'aurais préféré que le directeur {viendrait} lui-même annoncer la décision hier.",
+        "r": ["vienne", "soit venu", "vînt", "fût venu"],
+        "z": "我本来更希望主任昨天亲自来宣布这项决定。",
+        "y": "j'aurais préféré que 表达意愿与遗憾，从句须用虚拟式，不接条件式；现代法语常用虚拟式现在时 vienne 或虚拟式过去时 soit venu（文学亦见 vînt / fût venu）→ vienne",
+        "g": "cp-regret-reproach"
+      },
+      {
+        "s": "Heureusement que tu as ralenti devant le verglas : sans cela, la voiture [aurait pu] quitter la route.",
+        "z": "幸亏你在结冰路面减速了：不然车子差点就冲出公路了。",
+        "x": [
+          ["a pu", "复合过去时表示车子实际冲出了公路，与前文 Heureusement que tu as ralenti 矛盾"],
+          ["pourra", "简单将来时指向将来，与已经避开的过去险情 tu as ralenti 矛盾"],
+          ["avait pu", "愈过去时不用于独立主句表示险些发生的过去结果"]
+        ],
+        "h": "pouvoir",
+        "y": "在险情语境下（Heureusement … sans cela），aurait pu + 不定式表示「差点发生却幸免」→ aurait pu",
+        "g": "cp-regret-reproach"
+      },
+      {
+        "s": "Le freinage a arrêté la voiture à un mètre du mur : [heureusement], car nous aurions pu avoir un grave accident.",
+        "z": "刹车让车子在离墙一米处停了下来：幸好如此，不然我们差点就出大事故了。",
+        "x": [
+          ["quel dommage", "quel dommage（真可惜）对应「本可以做却未做」的惋惜；后文 car nous aurions pu avoir un grave accident 在险情下表「差点出事故却幸免」，不是遗憾没出事故"],
+          ["hélas", "hélas（可惜、唉）用于对未实现好事的惋惜；后文 aurions pu avoir un grave accident 表险些酿成事故却幸免，应表庆幸"],
+          ["malheureusement", "malheureusement（不幸的是）与前文刹车及时停住及后文 aurions pu avoir un grave accident 避开险情的庆幸语境相反"]
+        ],
+        "h": "按后文 aurions pu 的语境义选出恰当的评价词",
+        "y": "险情语境下 aurions pu avoir un grave accident 表示「差点发生事故却幸免」（区别于「本可以做却未做」的惋惜），因此前文用表示庆幸的 heureusement → heureusement",
+        "g": "cp-regret-reproach"
+      },
+      {
+        "k": "f",
+        "s": "Nous n'{aurions pas dû} partir sans vérifier la météo en montagne hier.",
+        "r": [],
+        "z": "昨天我们本不该没看山区天气预报就出发。",
+        "y": "否定式 n'aurions pas dû + 不定式表达对过去已做之事的反向遗憾，原句正确",
+        "g": "cp-regret-reproach"
+      },
+      {
+        "s": "Selon plusieurs sources locales, trois tableaux anciens [auraient été volés] au musée la nuit dernière.",
+        "z": "据多位当地消息人士称，博物馆昨晚可能有三幅古画失窃。",
+        "x": [
+          ["seraient été volés", "主句被动结构中 être 自身以 avoir 作助动词，法语中没有 *seraient été"],
+          ["auraient été volé", "被动语态实义过去分词须与阳性复数主语 trois tableaux anciens 配合，应写 volés"],
+          ["auraient été volées", "主语 trois tableaux anciens 为阳性复数，过去分词不能加阴性词尾 -e"]
+        ],
+        "h": "voler（被动）",
+        "y": "未证实的过去被动消息用 aurait / auraient été + 过去分词，volés 随阳性复数 trois tableaux 配合 → auraient été volés",
+        "g": "cp-unconfirmed"
+      },
+      {
+        "k": "t",
+        "s": "D'après des informations non confirmées, la façade du théâtre [aurait été endommagée] par l'orage d'hier.",
+        "a": [],
+        "h": "endommager（未证实过去消息，被动）",
+        "z": "据未经证实的消息称，剧院外墙可能被昨天的暴风雨损坏了。",
+        "y": "被动条件式过去时由 aurait été + 过去分词构成，été 不变，endommagée 与阴性单数主语 la façade 配合",
+        "g": "cp-unconfirmed"
+      },
+      {
+        "s": "La porte de la cave a été fracturée cette nuit : quelqu'un [a dû] forcer la serrure.",
+        "z": "地下室的门昨晚被撬开了：想必是有人强行撬了锁。",
+        "x": [
+          ["aurait dû", "条件式过去时意为「本该撬锁却没撬」，与前文 a été fracturée（门已被撬开）矛盾"],
+          ["devrait", "条件式现在时表示现在或将来的建议与预计，与 cette nuit 已发生的事实矛盾"],
+          ["devra", "简单将来时指向将来，与前文 a été fracturée 的过去事实矛盾"]
+        ],
+        "h": "devoir",
+        "y": "根据门被撬开的既成线索推断过去想必发生了某事，用复合过去时 a dû（非表责备的 aurait dû）→ a dû",
+        "g": "cp-aurais-du-vs-ai-du"
+      },
+      {
+        "s": "Si Claire était plus organisée, elle n'[aurait pas égaré] son passeport avant le vol d'hier.",
+        "z": "要是克莱尔平时更有条理，昨天登机前就不会弄丢护照了。",
+        "x": [
+          ["égarerait pas", "条件式现在时用于现在或一般情况下的结果，与时间词 le vol d'hier 的过去具体事件矛盾"],
+          ["a pas égaré", "复合过去时陈述她昨天没丢护照，与 Si Claire était plus organisée 的假设语境矛盾"],
+          ["égarait pas", "未完成过去时不用于条件句主句表达假设结果"]
+        ],
+        "h": "égarer",
+        "y": "混合假设：一贯性格（si + 未完成过去时）影响昨天的具体后果（vol d'hier）→ 条件式过去时 aurait pas égaré",
+        "g": "cp-mixed-hypothese"
+      },
+      {
+        "k": "f",
+        "s": "Si j'avais accepté ce poste à Genève en 2018, j'{aurais habité} en Suisse aujourd'hui.",
+        "r": ["habiterais"],
+        "z": "要是我 2018 年接受了日内瓦的那份工作，今天我就住在瑞士了。",
+        "y": "条件在过去（2018），但 aujourd'hui 标明结果落在现在，属于混合假设，主句须用条件式现在时 → habiterais",
+        "g": "cp-mixed-hypothese"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un collègue te dit : « Prends un parapluie au cas où il {pleut} ce soir. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语中一位同事对你说：「带把伞吧，万一今晚下雨呢。」",
+        "y": "规范书面语与考试要求 au cas où 后接条件式（pleuvrait），但日常口语里也听得到直陈式，在口语语境下读到能认即可，原句正确",
+        "g": "cp-au-cas-ou"
+      },
+      {
+        "s": "Je laisse un double des clés à l'accueil, au cas où tu [aurais oublié] les tiennes à la maison ce matin.",
+        "z": "我在前台留了一把备用钥匙，以防你今早把自己的钥匙忘在家里了。",
+        "x": [
+          ["oublierais", "条件式现在时指向尚未发生的将来风险，与时间词 ce matin 已然可能发生的遗漏不符"],
+          ["aies oublié", "虚拟式过去时；au cas où 后面不接虚拟式"],
+          ["auras oublié", "先将来时；按提示的规范书面语要求，au cas où 后须接条件式"]
+        ],
+        "h": "oublier，规范书面语",
+        "y": "规范书面语与考试要求 au cas où 后接条件式（口语里也听得到直陈式）；ce matin 指向先前可能已发生的遗漏 → aurais oublié",
+        "g": "cp-au-cas-ou"
+      },
+      {
+        "k": "t",
+        "s": "Nous pourrons organiser le concert en plein air, pourvu que la météo [soit] clémente samedi.",
+        "a": [],
+        "h": "être",
+        "z": "只要周六天气温和，我们就能在露天举办音乐会。",
+        "y": "条件连词 pourvu que（只要）后接虚拟式，主语 la météo → soit",
+        "g": "cp-cond-subjonctif"
+      },
+      {
+        "k": "t",
+        "s": "À supposer que les associés [aient accepté] cette clause hier, le contrat resterait fragile.",
+        "a": [],
+        "h": "accepter（动作先于主句发生）",
+        "z": "假定合伙人们昨天接受了这项条款，这份合同也依然脆弱。",
+        "y": "à supposer que 后接虚拟式，hier 表明动作先于主句发生 → 虚拟式过去时 aient accepté",
+        "g": "cp-suppose-admet"
+      },
+      {
+        "s": "Pour peu que le vent [faiblisse] cet après-midi, la traversée pourra avoir lieu.",
+        "z": "只要今天下午风稍微小一点，渡海就能成行。",
+        "x": [
+          ["faiblira", "简单将来时；正式条件连词 pour peu que 后面须接虚拟式，不接将来时"],
+          ["faiblirait", "条件式现在时；pour peu que 后面须接虚拟式，不接条件式"],
+          ["faiblissait", "未完成过去时与 cet après-midi 矛盾，且 pour peu que 后须接虚拟式"]
+        ],
+        "h": "faiblir",
+        "y": "正式书面条件连词 pour peu que（只要稍微……）后接虚拟式 → faiblisse",
+        "g": "cp-suppose-admet"
+      },
+      {
+        "k": "f",
+        "s": "Si tant est que cette réforme {aboutisse} cette année, ses effets resteront graduels.",
+        "r": [],
+        "z": "就算这项改革今年真的落地，它的影响也将是渐进的。",
+        "y": "正式书面连词 si tant est que（就算真的……）后接虚拟式 aboutisse，读到能认，原句正确",
+        "g": "cp-suppose-admet"
+      },
+      {
+        "s": "La mairie a réparé la digue en automne ; autrement, le quartier [aurait subi] de graves inondations en décembre.",
+        "z": "市政府秋天修好了堤坝；否则这个街区十二月就会遭遇严重洪灾。",
+        "x": [
+          ["a subi", "复合过去时表示街区实际遭遇了洪灾，与前文 a réparé la digue 及 autrement 的反事实逻辑矛盾"],
+          ["subira", "简单将来时与时间词 en décembre 及前文过去叙事矛盾"],
+          ["subissait", "未完成过去时不用于 autrement 引出的过去反事实后果"]
+        ],
+        "h": "subir",
+        "y": "autrement（否则）承接前文事实，引出过去本会发生的反事实后果 → 条件式过去时 aurait subi",
+        "g": "cp-without-clause"
+      },
+      {
+        "s": "Tu m'[aurais appelé] hier soir, je serais venu t'aider à déménager.",
+        "z": "你要是昨晚给我打个电话，我当时就来帮你搬家了。",
+        "x": [
+          ["appellerais", "条件式现在时与时间词 hier soir 及后半句条件式过去时 je serais venu 不匹配"],
+          ["as appelé", "复合过去时陈述昨晚实际打了电话，与后半句条件式过去时 je serais venu 矛盾"],
+          ["appelleras", "简单将来时与时间词 hier soir 矛盾"]
+        ],
+        "h": "appeler",
+        "y": "两个并列条件式过去时可直接替代「si + 愈过去时」表达隐含假设与过去结果 → aurais appelé",
+        "g": "cp-without-clause"
+      },
+      {
+        "s": "Le train de Lyon [aurait dû] arriver à midi quinze, mais il est encore bloqué en gare.",
+        "z": "里昂来的火车按理十二点一刻就该到了，但它现在还停在站里。",
+        "x": [
+          ["a dû", "复合过去时意为「当时不得不到了 / 想必已经到了」，与后半句 encore bloqué en gare 矛盾"],
+          ["devra", "简单将来时指向将来，与 midi quinze 已经落空的原定时刻矛盾"],
+          ["ait dû", "虚拟式过去时不能用于独立主句"]
+        ],
+        "h": "devoir",
+        "y": "aurait dû + 不定式用于时刻或安排，表示「按理当时早该发生却落空」→ aurait dû",
+        "g": "cp-polite-expect-valu"
+      },
+      {
+        "s": "Bonjour madame, j'[aurais voulu] obtenir une attestation de scolarité pour mon fils.",
+        "z": "女士您好，我想给我儿子开一份在读证明。",
+        "x": [
+          ["ai voulu", "复合过去时陈述过去曾经想过，不用于前文 Bonjour madame 引出的当面委婉请求"],
+          ["avais voulu", "愈过去时指向过去更早的念头，与当面问候 Bonjour madame 矛盾"],
+          ["aie voulu", "虚拟式过去时不能用于独立主句"]
+        ],
+        "h": "vouloir（委婉礼貌请求）",
+        "y": "在服务或正式交际中，j'aurais voulu + 不定式可作更柔和的委婉请求 → aurais voulu",
+        "g": "cp-polite-expect-valu"
+      },
+      {
+        "s": "Nous avons signé trop vite et la facture a doublé : il [aurait mieux valu] demander un second devis.",
+        "z": "我们签得太急，账单翻了一倍：当时本该先再要一份报价的。",
+        "x": [
+          ["a mieux valu", "复合过去时表示当时确实先要了第二份报价且更好，与前文 Nous avons signé trop vite 矛盾"],
+          ["vaudra mieux", "简单将来时指向将来，与前文 avons signé 及 a doublé 的过去事实矛盾"],
+          ["ait mieux valu", "虚拟式过去时不能用于独立主句"]
+        ],
+        "h": "mieux valoir",
+        "y": "事后回顾本该采取更佳做法，用无人称条件式过去时 il aurait mieux valu + 不定式 → aurait mieux valu",
+        "g": "cp-polite-expect-valu"
+      },
+      {
+        "k": "t",
+        "s": "Les délais étaient trop courts : il [aurait fallu] que le comité publie l'appel un mois plus tôt.",
+        "a": [],
+        "h": "falloir（表示当时本该需要）",
+        "z": "时间太紧了：委员会本该提前一个月发布征集通知的。",
+        "y": "表达过去本该如此的无人称遗憾，用 il aurait fallu que + 虚拟式 → aurait fallu",
+        "g": "cp-polite-expect-valu"
+      },
+      {
+        "k": "f",
+        "s": "Après cette panne, il {aurait mieux valu} que nous prévenions les clients dès le matin.",
+        "r": [],
+        "z": "发生这次故障后，我们本来一大早就该通知客户的。",
+        "y": "il aurait mieux valu que 后接虚拟式 prévenions，表达事后权衡的遗憾，原句正确",
+        "g": "cp-polite-expect-valu"
+      },
+      {
+        "s": "Quand bien même les négociateurs [auraient prolongé] la séance hier, aucun accord n'aurait été signé.",
+        "z": "哪怕谈判代表们昨天延长了会议，也还是签不成任何协议。",
+        "x": [
+          ["prolongeaient", "未完成过去时不能搭配 hier 的单次完成事件与 quand bien même 条件式结构"],
+          ["prolongeront", "简单将来时与时间词 hier 及主句 n'aurait été signé 矛盾"],
+          ["aient prolongé", "虚拟式过去时；quand bien même 后接条件式，不接虚拟式"]
+        ],
+        "h": "prolonger",
+        "y": "让步假设连词 quand bien même 后接条件式，指过去反事实前提用条件式过去时 → auraient prolongé",
+        "g": "cp-concessive-comme-si"
+      },
+      {
+        "s": "Il décrit cette ville avec tant de précision, comme s'il y [avait vécu] pendant des années.",
+        "z": "他把这座城市描述得如此细致，好像他在那儿住过好几年似的。",
+        "x": [
+          ["aurait vécu", "comme si 与条件 si 一样不接条件式，过去反事实比喻须用愈过去时"],
+          ["vivra", "简单将来时；comme si 表反事实比喻，不接将来时"],
+          ["ait vécu", "虚拟式过去时；comme si 后接直陈式，不接虚拟式"]
+        ],
+        "h": "vivre",
+        "y": "comme si 不接条件式；表达先于主句发生的反事实比喻，用愈过去时 → avait vécu",
+        "g": "cp-concessive-comme-si"
+      },
+      {
+        "k": "t",
+        "s": "Ce matin, elle m'a salué comme si rien ne s'[était passé] lors de notre dispute d'hier.",
+        "a": [],
+        "h": "se passer",
+        "z": "今天早上她跟我打招呼，仿佛昨天我们吵架时什么都没发生过一样。",
+        "y": "comme si 后不接条件式；先于主句 a salué 发生的反事实比喻用愈过去时 → était passé",
+        "g": "cp-concessive-comme-si"
+      },
+      {
+        "k": "f",
+        "s": "Il parle de cette affaire comme s'il {aurait assisté} à la réunion d'hier.",
+        "r": ["avait assisté"],
+        "z": "他谈论这件事时，好像他昨天出席了会议似的。",
+        "y": "comme si 遵循条件 si 的限制，不接条件式；指过去的反事实比喻须改为愈过去时 → avait assisté",
+        "g": "cp-concessive-comme-si"
+      },
+      {
+        "s": "Si les travaux avancent bien et que la salle [soit] prête vendredi, nous ouvrirons dès samedi.",
+        "z": "如果工程进展顺利且场馆周五就能准备就绪，我们周六就开放。",
+        "x": [
+          ["serait", "代替第二个条件 si 的 et que 后不可接条件式"],
+          ["sera", "条件从句中代替 si 的 et que 后不用简单将来时"],
+          ["être", "et que 引导带主语 la salle 的从句，不能接动词不定式"]
+        ],
+        "h": "être",
+        "y": "并列条件从句中第二个改用 et que 代替 si，传统书面可接虚拟式 soit（现代法语中也常见直陈式 est，但不可用条件式）",
+        "g": "cp-si-past"
+      },
+      {
+        "s": "Si tu passes par Nantes et que tu [as] une heure libre jeudi, nous déjeunerons ensemble.",
+        "z": "如果你周四路过南特而且有一小时空闲，我们就一起吃午饭。",
+        "x": [
+          ["aurais", "代替第二个条件 si 的 et que 后不可接条件式"],
+          ["auras", "条件从句中代替 si 的 et que 后不用将来时"],
+          ["avoir", "et que 引导带主语 tu 的从句，不能接动词不定式"]
+        ],
+        "h": "avoir",
+        "y": "现代法语中代替第二个条件 si 的 et que 后接直陈式 as 同样常见（传统书面也用虚拟式 aies，但不可用条件式）",
+        "g": "cp-si-past"
+      },
+      {
+        "k": "f",
+        "s": "Si le dossier arrive demain et que nous {avons} le temps de le relire, nous le validerons vendredi.",
+        "r": [],
+        "z": "如果材料明天寄到而且我们有时间重读一遍，我们周五就会批准它。",
+        "y": "现代法语中代替第二个条件 si 的 et que 后接直陈式 avons 与传统书面虚拟式 ayons 均可，读到能认，原句正确",
+        "g": "cp-et-que"
+      },
+      {
+        "k": "f",
+        "s": "Si tu passes par Lyon et si tu {as} une heure libre vendredi, nous déjeunerons ensemble.",
+        "r": [],
+        "h": "判断重复 si 并列条件从句中的划线动词是否正确；有错就改正",
+        "z": "如果你周五路过里昂而且有一小时空闲，我们就一起吃午饭。",
+        "y": "并列条件从句重复使用两个 si（Si … et si …）时，两个从句均用直陈式（passes、as），读到能认，原句正确",
+        "g": "cp-et-que"
+      },
+      {
+        "s": "Lundi dernier, le chef de chantier a assuré qu'il [aurait terminé] la toiture avant vendredi soir.",
+        "z": "上周一工地负责人保证说，他周五晚上前就会把屋顶完工。",
+        "x": [
+          ["a terminé", "复合过去时表示周一说话前早已完工，与主句 a assuré 及 avant vendredi soir 的将来完成视角矛盾"],
+          ["ait terminé", "肯定主句 a assuré 引导间接陈述从句，后接直陈式或条件式，不接虚拟式"],
+          ["terminait", "未完成过去时表示持续背景，不表示在 avant vendredi soir 之前已完成"]
+        ],
+        "h": "terminer",
+        "y": "过去主句 a assuré 下的间接引语，把原话先将来时退格为条件式过去时，表示过去视角下的将来完成 → aurait terminé",
+        "g": "cp-future-in-past"
+      },
+      {
+        "s": "En arrivant à la gare vers 22 h, elle pensait que les invités [seraient déjà partis] depuis longtemps.",
+        "z": "晚上十点左右到车站时，她以为客人们早就离开了。",
+        "x": [
+          ["soient déjà partis", "肯定句 penser que 后接直陈式或条件式，不接虚拟式"],
+          ["seront déjà partis", "先将来时以说话此刻为参照，与过去转述主句 elle pensait que 矛盾"],
+          ["auraient déjà parti", "partir 以 être 作助动词，不能用 avoir"]
+        ],
+        "h": "déjà + partir",
+        "y": "过去主句 elle pensait que 引出间接引语，表过去视角下的将来完成（非反事实）→ seraient déjà partis",
+        "g": "cp-future-in-past"
+      },
+      {
+        "k": "f",
+        "s": "Le maire a déclaré au printemps que les travaux {auraient pris} fin avant l'automne.",
+        "r": [],
+        "z": "市长春天时宣布，工程在秋天到来前就会结束。",
+        "y": "过去主句 a déclaré 下的间接引语将先将来时退格为条件式过去时 auraient pris，不带反事实义，原句正确",
+        "g": "cp-future-in-past"
+      },
+      {
+        "s": "Dans ce brouillard épais hier soir, on [aurait dit] un décor de film ancien.",
+        "z": "昨晚在那片浓雾里，简直像老电影的布景一样。",
+        "x": [
+          ["dirait", "条件式现在时 on dirait 用于眼前当下的印象，与时间词 hier soir 矛盾"],
+          ["aura dit", "先将来时用于将来节点或推测，与 hier soir 的生动比喻语境矛盾"],
+          ["ait dit", "虚拟式过去时不能用于独立主句"]
+        ],
+        "h": "dire",
+        "y": "过去场景中表达生动比喻（「简直像是……」），用固定说法 On aurait dit + 名词 → aurait dit",
+        "g": "cp-on-aurait-dit"
+      },
+      {
+        "s": "À le voir courir hier soir, on aurait dit qu'il [fuyait] quelqu'un.",
+        "z": "看他昨晚跑成那样，简直像在躲什么人似的。",
+        "x": [
+          ["fuira", "简单将来时与时间词 hier soir 及 on aurait dit 的过去印象语境矛盾"],
+          ["fuie", "on aurait dit que 后接直陈式（常为未完成过去时），不接虚拟式"],
+          ["fuir", "que 后带有主语 il，不能接动词不定式"]
+        ],
+        "h": "fuir",
+        "y": "On aurait dit que 后接直陈式未完成过去时描绘过去场景给人的印象 → fuyait",
+        "g": "cp-on-aurait-dit"
+      },
+      {
+        "k": "f",
+        "s": "Qui l'{aurait cru} il y a dix ans, quand ce quartier était encore désert ?",
+        "r": [],
+        "z": "十年前当这片街区还荒无人烟时，谁会相信呢？",
+        "y": "Qui l'aurait cru 是条件式过去时的常见惊叹反问说法，读到能认，原句正确",
+        "g": "cp-on-aurait-dit"
+      },
+      {
+        "s": "Dans un roman du XIXe siècle : « S'il l'[eût su], il fût venu sans tarder. »",
+        "z": "在一部十九世纪小说里：「他当时若知晓此事，定会毫不迟疑前来。」",
+        "x": [
+          ["saurait", "条件 si 从句后不用条件式现在时"],
+          ["saura", "条件 si 从句后不用简单将来时"],
+          ["sache", "虚拟式现在时与主句 fût venu 的过去反事实时间层矛盾"]
+        ],
+        "h": "savoir（文学语体）",
+        "y": "古典文学中 si 后的 eût su 是虚拟式愈过去时（相当于 s'il l'avait su），配主句条件式过去时第二形式 fût venu → eût su",
+        "g": "cp-literary-second-form"
+      },
+      {
+        "s": "Dans un récit littéraire : « [Eût-il su] la vérité, il n'eût pas agi autrement. »",
+        "z": "在一段文学叙述中：「即便他当时知晓真相，也不会采取别样的做法。」",
+        "x": [
+          ["Saurait-il", "条件式现在时与主句 n'eût pas agi 的过去时间层不匹配"],
+          ["Sait-il", "直陈式现在时不能与文学条件式过去时第二形式 n'eût pas agi 构成过去反事实假设"],
+          ["A-t-il su", "复合过去时构成直接疑问句，不能替代文学倒装条件从句"]
+        ],
+        "h": "savoir（文学倒装）",
+        "y": "文学语体中可用倒装 Eût-il su 省去 si（相当于 S'il avait su），读到能认 → Eût-il su",
+        "g": "cp-literary-second-form"
+      },
+      {
+        "k": "f",
+        "s": "Dans un texte classique : « On {eût dit} une ville endormie depuis des siècles. »",
+        "r": [],
+        "z": "在一段古典文本中：「那简直宛如一座沉睡了数个世纪的城市。」",
+        "y": "文学条件式过去时第二形式 On eût dit 对应现代的 On aurait dit，读到能认，原句正确",
+        "g": "cp-literary-second-form"
+      }
+    ],
+    "futur-anterieur": [
+      {
+        "s": "Ne t'inquiète pas : demain matin, je [le lui aurai envoyé] avant la réunion.",
+        "z": "别担心：明天早上开会前我就会把它寄给他的。",
+        "x": [
+          ["aurai le lui envoyé", "宾语代词 le lui 须放在助动词 aurai 之前，不能插在助动词和过去分词之间"],
+          ["lui le aurai envoyé", "双代词中第三人称直接宾语 le 位于间接宾语 lui 之前，应写 le lui"],
+          ["le lui aurais envoyé", "条件式过去时（多了 -s）；前文 Ne t'inquiète pas 与 demain matin 表确定将来完成，用先将来时"]
+        ],
+        "h": "envoyer（带代词 le、lui）",
+        "y": "宾语代词放在助动词之前且顺序为 le lui，确定将来节点前完成用先将来时 aurai → le lui aurai envoyé",
+        "g": "fa-formation"
+      },
+      {
+        "k": "t",
+        "s": "À sept heures demain matin, ils [ne se seront pas encore levés].",
+        "a": [],
+        "h": "ne … pas encore + se lever（否定与短副词语序，用先将来时）",
+        "z": "明天早上七点时，他们还没起床。",
+        "y": "否定框架 ne … pas 包围前置自反代词 se 与助动词 seront，短副词 encore 置于 pas 与过去分词 levés 之间 → ne se seront pas encore levés",
+        "g": "fa-formation"
+      },
+      {
+        "s": "D'ici demain soir, l'équipe [aura déjà tout vérifié] avant l'ouverture.",
+        "z": "到明天晚上之前，团队在开放前就会把一切都核查完毕。",
+        "x": [
+          ["aura vérifié déjà tout", "主语 l'équipe 后按提示 déjà + tout + vérifier 构成先将来时，déjà 与不定代词 tout 应置于助动词 aura 与过去分词 vérifié 之间，不能放到分词之后"],
+          ["déjà aura tout vérifié", "主语 l'équipe 后按提示 déjà + tout + vérifier 构成先将来时，短副词 déjà 须放在助动词 aura 之后，不能放在助动词之前"],
+          ["aurait déjà tout vérifié", "条件式过去时表假设；句首 D'ici demain soir 无假设条件，表将来节点已完成用先将来时"]
+        ],
+        "h": "déjà + tout + vérifier",
+        "y": "短副词 déjà 与作直接宾语的不定代词 tout 置于助动词 aura 与过去分词 vérifié 之间 → aura déjà tout vérifié",
+        "g": "fa-formation"
+      },
+      {
+        "k": "t",
+        "s": "Ne t'inquiète pas : d'ici demain soir, les élèves [auront bien compris] cette règle.",
+        "a": [],
+        "h": "bien + comprendre（短副词位置，用先将来时）",
+        "z": "别担心：到明天晚上之前，学生们就会充分理解这条规则了。",
+        "y": "短副词 bien 置于先将来时助动词 auront 与过去分词 compris 之间 → auront bien compris",
+        "g": "fa-formation"
+      },
+      {
+        "k": "f",
+        "s": "Dès que nous {aurons arrivé} à la gare demain matin, je t'appellerai.",
+        "r": ["serons arrivés", "serons arrivées"],
+        "h": "修正助动词错误（保留先将来时）：划线部分对吗？有错就改正",
+        "z": "明天早上我们一到车站，我就给你打电话。",
+        "y": "arriver 在复合时态中以 être 作助动词，按提示保留先将来时并与复数主语 nous 配合 → serons arrivés（全为女性时写 serons arrivées）",
+        "g": "fa-formation"
+      },
+      {
+        "s": "Quand tu [seras] prêt demain matin, nous partirons aussitôt.",
+        "z": "明天早上你准备好的时候，我们就立刻出发。",
+        "x": [
+          ["serais", "条件式现在时；主句 partirons 与 demain matin 表确定的将来安排，不用条件式"],
+          ["sois", "虚拟式现在时；quand 引导时间从句接直陈式，不接虚拟式"],
+          ["étais", "未完成过去时与时间词 demain matin 及将来主句 partirons 矛盾"]
+        ],
+        "h": "être",
+        "y": "状态动词 être 在将来时间从句中表示届时的状态，用简单将来时 seras 最自然",
+        "g": "fa-time-clause"
+      },
+      {
+        "k": "f",
+        "s": "Quand le train {arrivera} à Lyon demain matin, nous descendrons ensemble.",
+        "r": [],
+        "z": "明天早上火车抵达里昂时，我们一起下车。",
+        "y": "demain matin 指向将来，从句与主句同时发生或单述将来事件时，quand 后用简单将来时 arrivera 完全合法，原句正确",
+        "g": "fa-time-clause"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un ami te dit : « Quand tu {as fini} ton café ce matin, on partira. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语中一位朋友对你说：「今早等你喝完咖啡，我们就走。」",
+        "y": "规范书面和考试中，将来时间从句先完成动作用先将来时（auras fini），但日常口语里也听得到复合过去时，在口语语境下读到能认即可，原句正确",
+        "g": "fa-time-clause"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un ami te dit : « Quand tu {arrives} à la gare ce soir, appelle-moi. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语中一位朋友对你说：「今晚你到车站就给我打电话。」",
+        "y": "规范书面和考试中，将来时间从句先完成动作用先将来时（seras arrivé），但日常口语里也听得到现在时，在口语语境下读到能认即可，原句正确",
+        "g": "fa-time-clause"
+      },
+      {
+        "k": "f",
+        "s": "Quand j'aurai fini ce dossier demain, je {partirais} plus tôt.",
+        "r": ["partirai"],
+        "z": "明天我做完这份材料后，就会早点走。",
+        "y": "主从句时态失配：quand + 先将来时（demain）表达确定的将来顺序，主句应配简单将来时 partirai，不能混用条件式 partirais",
+        "g": "fa-time-clause"
+      },
+      {
+        "s": "Autrefois, quand il [avait fini] son travail, il rentrait toujours à pied.",
+        "z": "过去他一干完活，就总是步行回家。",
+        "x": [
+          ["aura fini", "先将来时用于将来主句，与时间词 Autrefois 及过去主句 rentrait 矛盾"],
+          ["a fini", "复合过去时配现在时习惯主句；主句 rentrait 为过去习惯的未完成过去时，先完成动作须配愈过去时"],
+          ["ait fini", "虚拟式过去时；quand 引导的时间从句接直陈式，不接虚拟式"]
+        ],
+        "h": "finir",
+        "y": "主句为未完成过去时 rentrait（过去习惯，Autrefois），quand 从句先完成动作配愈过去时 → avait fini",
+        "g": "fa-time-clause"
+      },
+      {
+        "s": "Grâce à ce nouvel outil, l'équipe effectuera ce bilan [en] deux heures seulement au lieu d'une journée entière.",
+        "z": "借助这套新工具，团队只需两小时就能做完这项盘点，不用花上一整天。",
+        "x": [
+          ["dans", "dans deux heures 表示「两小时之后（届时）」，与后文 seulement au lieu d'une journée entière 对比耗时的语境不符"],
+          ["depuis", "depuis + 时长表示从过去持续至今，不能搭配简单将来时 effectuera"],
+          ["il y a", "il y a + 时长指过去某时刻，与简单将来时 effectuera 矛盾"]
+        ],
+        "h": "",
+        "y": "表示完成某件事所需耗时（「用两小时」），用介词 en（对比表「两小时后届时」的 dans）→ en",
+        "g": "fa-deadline"
+      },
+      {
+        "k": "t",
+        "s": "D'ici demain soir, l'équipe [aura corrigé] toutes les anomalies signalées.",
+        "a": ["aura corrigé", "corrigera"],
+        "h": "corriger",
+        "z": "到明天晚上之前，团队就会把所有上报的异常都修复完毕。",
+        "y": "d'ici demain soir 标明将来截止节点：强调届时已完成用先将来时 aura corrigé；单纯陈述将来完成事件本身用简单将来时 corrigera 同样合法",
+        "g": "fa-deadline"
+      },
+      {
+        "s": "J'espère qu'il [aura reçu] ma lettre avant son départ de vendredi.",
+        "z": "我希望他在周五出发前已经收到我的信了。",
+        "x": [
+          ["ait reçu", "肯定主句 J'espère 引导陈述从句，后接直陈式，不接虚拟式"],
+          ["avait reçu", "愈过去时指向过去的过去，与现在时主句 J'espère 及将来节点 vendredi 矛盾"],
+          ["aurait reçu", "条件式过去时表反事实或未证实传闻，与肯定句 J'espère 表达的积极预期不符"]
+        ],
+        "h": "recevoir",
+        "y": "espérer que（肯定句）接直陈式，期望在周五前已完成 → 先将来时 aura reçu",
+        "g": "fa-deadline"
+      },
+      {
+        "k": "f",
+        "s": "Avant vendredi soir, les techniciens {finiront} l'installation du réseau.",
+        "r": [],
+        "z": "周五晚上之前，技术人员将完成网络安装。",
+        "y": "有截止时间 avant vendredi soir 时，单纯陈述将来完成的事件本身用简单将来时 finiront 同样合法，并非只能用先将来时，原句正确",
+        "g": "fa-deadline"
+      },
+      {
+        "s": "D'ici demain soir, les deux directrices se [seront parlé] pour régler ce différend.",
+        "z": "到明天晚上之前，两位女主任就已经谈妥来解决这场分歧了。",
+        "x": [
+          ["seront parlées", "parler à quelqu'un 中自反代词 se 作间接宾语，无前置直接宾语时 parlé 不配合"],
+          ["auront parlé", "代词式动词 se parler 在复合时态中以 être 作助动词，不用 avoir"],
+          ["sont parlé", "复合过去时表示已发生的过去事件，与将来截止节点 D'ici demain soir 矛盾"]
+        ],
+        "h": "se parler",
+        "y": "se parler 中 se 为间接宾语，过去分词不与阴性复数主语 les deux directrices 配合 → seront parlé",
+        "g": "fa-agreement"
+      },
+      {
+        "k": "t",
+        "s": "Voici les lettres qu'elles se [seront écrites] avant la fin du séjour.",
+        "a": [],
+        "h": "s'écrire（先将来时，前置直宾 que = les lettres）",
+        "z": "这些就是她们在逗留结束前会互相写给对方的信。",
+        "y": "se 是间接宾语，但前置关系代词 que 指代阴性复数直接宾语 les lettres，过去分词须配合 → seront écrites",
+        "g": "fa-agreement"
+      },
+      {
+        "s": "Dès qu'elle [aura monté] les valises au deuxième étage, nous pourrons fermer la voiture.",
+        "z": "她一把箱子搬到二楼，我们就能锁车了。",
+        "x": [
+          ["sera montée", "monter 后带直接宾语 les valises（「把箱子搬上去」），助动词须改用 avoir，不能用 être"],
+          ["avait monté", "愈过去时与主句简单将来时 pourrons 矛盾"],
+          ["aurait monté", "条件式过去时；主句 pourrons 表确定将来顺序，不用条件式"]
+        ],
+        "h": "monter，规范书面语",
+        "y": "双向动词 monter 带直接宾语 les valises 时改用 avoir 作助动词，配先将来时 → aura monté",
+        "g": "fa-agreement"
+      },
+      {
+        "s": "Dès que les étudiantes [seront sorties] de l'amphithéâtre demain, le gardien fermera les portes.",
+        "z": "明天女学生们一走出阶梯教室，门卫就会锁门。",
+        "x": [
+          ["auront sorti", "sortir 此处不带直接宾语，不及物用法以 être 作助动词，不能改用 avoir"],
+          ["seront sorti", "être 助动词构成的先将来时，过去分词须与阴性复数主语 les étudiantes 配合写 sorties"],
+          ["seraient sorties", "条件式过去时表假设；主句 fermera 与时间词 demain 表确定将来安排，用先将来时"]
+        ],
+        "h": "sortir，规范书面语",
+        "y": "双向动词 sortir 不带直接宾语时用 être 作助动词，过去分词随阴性复数主语 les étudiantes 配合 → seront sorties",
+        "g": "fa-agreement"
+      },
+      {
+        "s": "Si la circulation reste fluide cet après-midi, nous [serons arrivés] avant seize heures.",
+        "z": "如果今天下午交通一直顺畅，我们四点前就已经到了。",
+        "x": [
+          ["sommes arrivés", "复合过去时指已经到达，与时间词 cet après-midi 及条件从句 Si … reste 矛盾"],
+          ["serions arrivés", "条件式过去时配 si + 愈过去时，不能配从句现在时 reste"],
+          ["soyons arrivés", "虚拟式过去时不能用于条件句主句"]
+        ],
+        "h": "arriver",
+        "y": "条件从句用 si + 现在时（reste），主句强调在将来节点 avant seize heures 前已完成，用先将来时 → serons arrivés",
+        "g": "fa-si-boundary"
+      },
+      {
+        "s": "Ceux qui [auront terminé] l'épreuve avant midi pourront quitter la salle en silence.",
+        "z": "中午前完成考试的人可以安静地离开考场。",
+        "x": [
+          ["auraient terminé", "条件式过去时与主句简单将来时 pourront 不搭配"],
+          ["avaient terminé", "愈过去时指向过去，与主句简单将来时 pourront 矛盾"],
+          ["aient terminé", "此处关系从句指代将来客观完成考试的人，主句 pourront 对应直陈式先将来时，不用虚拟式"]
+        ],
+        "h": "terminer，规范书面语",
+        "y": "主句为简单将来时 pourront，关系从句中先于主句完成的动作用先将来时 → auront terminé",
+        "g": "fa-si-boundary"
+      },
+      {
+        "k": "t",
+        "s": "Les candidats qui [auront validé] cette première étape recevront une convocation en juin.",
+        "a": [],
+        "h": "valider（关系从句，强调先完成，用先将来时）",
+        "z": "通过第一阶段的候选人将在六月收到通知函。",
+        "y": "主句 recevront 是简单将来时，关系从句中先完成的动作配先将来时 → auront validé",
+        "g": "fa-si-boundary"
+      },
+      {
+        "s": "Rassure-toi : dès que je [serai rentré] demain soir, je t'enverrai un message.",
+        "z": "你放心：明天晚上我一回到家，就给你发消息。",
+        "x": [
+          ["serais rentré", "条件式过去时（多了 -s）；前文 Rassure-toi 与主句 t'enverrai 表确定将来安排，用先将来时 serai rentré"],
+          ["suis rentré", "按提示的规范要求，主句将来时 t'enverrai 配 dès que 先完成动作用先将来时，不用复合过去时"],
+          ["sois rentré", "虚拟式过去时；dès que 引导时间从句接直陈式，不接虚拟式"]
+        ],
+        "h": "rentrer，规范书面语",
+        "y": "规范书面和考试中，主句为简单将来时 t'enverrai，dès que 后先完成动作用先将来时 je serai rentré（无 -s；口语里也听得到复合过去时）",
+        "g": "fa-vs-cond-passe"
+      },
+      {
+        "s": "Selon des sources non confirmées, le voyageur [aurait oublié] sa valise dans le hall hier soir.",
+        "z": "据未经证实的消息称，这名旅客昨晚可能把行李箱落在大厅里了。",
+        "x": [
+          ["aura oublié", "先将来时用于说话人据眼前线索作个人推测；前文 Selon des sources non confirmées 引述未经证实的外部消息，且提示要求用动词形式本身表明保留态度，此处不用先将来时"],
+          ["a oublié", "复合过去时虽可用于 selon 句作中性转述，但动词形式本身不带保留标记，不符合提示要求的「用动词形式本身表明对未证实消息持保留态度」"],
+          ["avait oublié", "愈过去时需依附另一过去参照点表更早动作（句中无另一过去参照动作），且不能满足提示要求的「用动词形式本身表明对未证实消息持保留态度」"]
+        ],
+        "h": "oublier，用动词形式本身表明对未证实消息持保留态度",
+        "y": "前文 Selon des sources non confirmées 引出未经证实的外部消息，且提示要求用动词形式本身表明保留态度，选用条件式过去时（复合过去时仅作中性转述而不带动词保留标记，先将来时用于据眼前线索作个人推测）→ aurait oublié",
+        "g": "fa-past-guess"
+      },
+      {
+        "k": "f",
+        "s": "Il n'est pas encore arrivé : il {a dû} rater son bus.",
+        "r": [],
+        "z": "他还没到：他想必没赶上公交车。",
+        "y": "根据眼前线索推测已经发生的事，用 devoir 的复合过去时 a dû + 不定式与先将来时 aura raté 均合法，原句正确",
+        "g": "fa-past-guess"
+      },
+      {
+        "s": "Hier soir, le dernier métro était supprimé : j'[ai dû] rentrer à pied sous la pluie, si bien que mes chaussures étaient trempées.",
+        "z": "昨晚末班地铁停运了：我只好冒雨走回家，结果鞋子全湿透了。",
+        "x": [
+          ["aurai dû", "先将来时不用于前文 Hier soir, le dernier métro était supprimé 与后文 mes chaussures étaient trempées 陈述的过去既成事实"],
+          ["aurais dû", "条件式过去时意为「本该走回去却没走」，与后文 si bien que mes chaussures étaient trempées 表明实际冒雨步行回家矛盾"],
+          ["devrai", "简单将来时与时间词 Hier soir 及后文过去事实 étaient trempées 矛盾"]
+        ],
+        "h": "devoir",
+        "y": "后文 mes chaussures étaient trempées 表明昨晚客观上实际被迫冒雨步行回家（义务义，非眼前线索推测），用复合过去时 ai dû → ai dû",
+        "g": "fa-past-guess"
+      },
+      {
+        "s": "Après que le conseil [aura voté] le budget demain, la maire présentera le bilan en direct.",
+        "z": "明天议会表决完预算后，女市长将现场介绍总结。",
+        "x": [
+          ["ait voté", "按提示的规范要求，après que 后接直陈式，不用虚拟式"],
+          ["avait voté", "愈过去时与时间词 demain 及主句将来时 présentera 矛盾"],
+          ["aurait voté", "条件式过去时；主句 présentera 表既定将来流程，不是假设"]
+        ],
+        "h": "voter，规范书面语",
+        "y": "规范书面和考试中 après que 接直陈式，主句 présentera 在将来，先完成动作用先将来时 aura voté（口语里也听得到虚拟式）",
+        "g": "fa-apres-tant-que"
+      },
+      {
+        "s": "Finis ce rapport demain avant que le directeur n'[ait fermé] le bureau.",
+        "z": "明天在主任锁上办公室之前，把这份报告写完。",
+        "x": [
+          ["aura fermé", "avant que 后面须接虚拟式，不接直陈式先将来时"],
+          ["fermera", "avant que 后面须接虚拟式，不接简单将来时"],
+          ["avait fermé", "avant que 后面须接虚拟式，不接愈过去时"]
+        ],
+        "h": "fermer（强调先完成）",
+        "y": "avant que 不接先将来时；强调在将来某事完成之前，改用虚拟式过去时 → ait fermé",
+        "g": "fa-apres-tant-que"
+      },
+      {
+        "k": "t",
+        "s": "Tant que vous n'[aurez pas signé] ce formulaire, l'accès au bâtiment restera bloqué.",
+        "a": [],
+        "h": "signer（否定，未达终点，用先将来时）",
+        "z": "只要您还没签署这份表格，大楼门禁就会一直锁定。",
+        "y": "tant que 配否定先将来时表示「在……尚未完成之前」，主句为简单将来时 restera → aurez pas signé",
+        "g": "fa-apres-tant-que"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, on entend parfois : « On mangera ensemble après qu'il {soit rentré}. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语里有时会听到：「等他回来以后，我们一起吃饭。」",
+        "y": "规范书面和考试中 après que 后接直陈式（sera rentré），但当代口语受 avant que 类推常听得到虚拟式，在口语语境下读到能认即可，原句正确",
+        "g": "fa-apres-tant-que"
+      },
+      {
+        "s": "Dès que votre demande [aura été validée], vous recevrez un courriel de confirmation.",
+        "z": "您的申请一旦获批，您就会收到一封确认邮件。",
+        "x": [
+          ["aura étée validée", "从句先将来时被动中助动词 été 保持不变，不随阴性主语 votre demande 加词尾 -e"],
+          ["aura été validé", "实义过去分词须与阴性单数主语 votre demande 配合，应写 validée"],
+          ["sera été validée", "从句被动结构中 être 自身以 avoir 作助动词，法语中没有 *sera été"]
+        ],
+        "h": "valider（被动）",
+        "y": "先将来时被动由 aura été + 实义过去分词构成，été 不变，validée 随阴性单数主语 votre demande 配合 → aura été validée",
+        "g": "fa-passive"
+      },
+      {
+        "s": "D'ici lundi matin, tous les dossiers [auront été examinés] par la commission.",
+        "z": "到周一上午之前，所有档案都会由委员会审查完毕。",
+        "x": [
+          ["auront étés examinés", "先将来时被动中的 été 保持不变，不能随复数主语写 étés"],
+          ["auront été examiné", "实义过去分词须与阳性复数主语 tous les dossiers 配合，应写 examinés"],
+          ["avaient été examinés", "愈过去时与将来截止节点 D'ici lundi matin 矛盾"]
+        ],
+        "h": "examiner（被动）",
+        "y": "先将来时被动中 auront été 的 été 不变，examinés 与阳性复数主语 tous les dossiers 配合 → auront été examinés",
+        "g": "fa-passive"
+      },
+      {
+        "k": "f",
+        "s": "Une fois que les salles {auront été nettoyées}, le musée rouvrira ses portes.",
+        "r": [],
+        "z": "展厅全部清扫完毕后，博物馆就会重新开放。",
+        "y": "先将来时被动 aura / auront été + 配合过去分词：été 不变，nettoyées 与阴性复数主语 les salles 配合，原句正确",
+        "g": "fa-passive"
+      },
+      {
+        "s": "Hier, il a promis qu'il [aurait terminé] la traduction avant le samedi suivant.",
+        "z": "昨天他承诺说，他会在接下来的周六前把翻译做完。",
+        "x": [
+          ["aura terminé", "先将来时以说话此刻为参照，与过去转述主句 Hier, il a promis 及 le samedi suivant 矛盾"],
+          ["ait terminé", "肯定主句 a promis 引导间接陈述从句，后接直陈式或条件式，不接虚拟式"],
+          ["terminait", "未完成过去时不表示在截止节点 avant le samedi suivant 前已完成"]
+        ],
+        "h": "terminer",
+        "y": "过去时主句 a promis 引出的间接引语中，原话先将来时退格为条件式过去时 → aurait terminé",
+        "g": "fa-indirect-shift"
+      },
+      {
+        "s": "Aujourd'hui, il promet qu'il [aura terminé] la traduction avant samedi soir.",
+        "z": "今天他承诺说，他周六晚上前会把翻译做完。",
+        "x": [
+          ["aurait terminé", "主句 Aujourd'hui, il promet 为现在时，转述时不退格为条件式过去时"],
+          ["ait terminé", "肯定主句 il promet 引导间接陈述从句，后接直陈式，不接虚拟式"],
+          ["avait terminé", "愈过去时与将来期限 avant samedi soir 及现在时主句 promet 矛盾"]
+        ],
+        "h": "terminer",
+        "y": "转述主句为现在时（Aujourd'hui, il promet），原话先将来时不退格，保留先将来时 → aura terminé",
+        "g": "fa-indirect-shift"
+      },
+      {
+        "k": "f",
+        "s": "Elle a assuré hier qu'elle {serait rentrée} avant la tombée de la nuit.",
+        "r": [],
+        "z": "她昨天保证说天黑前就会回到家。",
+        "y": "过去主句 a assuré 下的间接引语将原话先将来时 je serai rentrée 退格为条件式过去时 serait rentrée，原句正确",
+        "g": "fa-indirect-shift"
+      },
+      {
+        "s": "Après dix ans d'efforts constants, cette équipe [aura réussi] à transformer tout le quartier.",
+        "z": "经过十年坚持不懈的努力，这支团队终究成功改造了整个街区。",
+        "x": [
+          ["ait réussi", "独立主句不用虚拟式过去时"],
+          ["avait réussi", "独立主句无另一后续过去参照点，不能用愈过去时"],
+          ["réussirait", "前文 Après dix ans d'efforts constants 提示回顾总结过去十年成果，不用条件式现在时"]
+        ],
+        "h": "réussir",
+        "y": "先将来时可用于带评价色彩的总结回顾（「终究还是做到了……」），读到能认 → aura réussi",
+        "g": "fa-summary-spoken"
+      },
+      {
+        "s": "Quelle histoire incroyable : décidément, on [aura tout vu] !",
+        "z": "真是一件不可思议的事：真是见怪不怪、什么都见识过了！",
+        "x": [
+          ["ait tout vu", "独立主句感叹句不用虚拟式过去时"],
+          ["avait tout vu", "愈过去时不符合固定惊叹说法 On aura tout vu !"],
+          ["verrait tout", "条件式现在时不构成表达惊叹或愤慨的固定说法 On aura tout vu !"]
+        ],
+        "h": "tout + voir",
+        "y": "On aura tout vu ! 是用先将来时表达惊叹或愤慨的固定说法，读到能认 → aura tout vu",
+        "g": "fa-summary-spoken"
+      },
+      {
+        "k": "f",
+        "s": "J'{aurai tout essayé} pour les convaincre, mais personne ne veut écouter !",
+        "r": [],
+        "z": "为了说服他们我什么办法都试过了，可没人肯听！",
+        "y": "J'aurai tout essayé 是总结回顾与感慨的常见先将来时表达，读到能认，原句正确",
+        "g": "fa-summary-spoken"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un collègue te dit : « Attends cinq minutes, je {vais bientôt avoir fini} ce rapport. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语中一位同事对你说：「等五分钟，我马上就把这份报告写完了。」",
+        "y": "日常口语常用 aller 现在时 + avoir / être + 过去分词（近先将来 vais avoir fini）表示很快就要做完，读到能认，原句正确",
+        "g": "fa-summary-spoken"
+      }
+    ],
+    "anteriorite": [
+      {
+        "k": "f",
+        "s": "Je range mon bureau {avant que je parte} en congé.",
+        "r": ["avant de partir"],
+        "h": "按规范书面语与考试要求修改划线处",
+        "z": "休假之前我把办公桌收拾好。",
+        "y": "前后两个动作主语相同（都是 je），规范书面和考试中应使用 avant de + 不定式，不用 avant que → avant de partir",
+        "g": "ant-avant"
+      },
+      {
+        "s": "Vous ne pouvez pas conduire seul [avant d'avoir obtenu] votre permis définitif.",
+        "z": "在取得正式驾照之前，您不能独自开车。",
+        "x": [
+          ["avant obtenir", "avant 后接提示动词 obtenir（后带名词短语 votre permis）须加介词 de（元音前省音为 d'）并按提示强调先完成用不定式过去时，不能写成 avant obtenir"],
+          ["avant que vous avez obtenu", "主语同为 vous 时按规范用不定式结构，且 avant que 后不接直陈式 avez obtenu"],
+          ["après avoir obtenu", "主句为否定 Vous ne pouvez pas conduire seul，语境表示取得驾照之前不能独自驾车，après 句意相反"]
+        ],
+        "h": "obtenir（强调先完成）",
+        "y": "主语同为 vous，强调先完成某动作之前不可做主句动作，用 avant d'avoir + 过去分词 → avant d'avoir obtenu",
+        "g": "ant-avant"
+      },
+      {
+        "s": "Nous devons vider cette pièce avant que les déménageurs [soient arrivés].",
+        "z": "在搬家工人到达之前，我们必须把这间屋子腾空。",
+        "x": [
+          ["sont arrivés", "直陈式复合过去时；avant que 后须接虚拟式，不接直陈式"],
+          ["seront arrivés", "先将来时；即使指将来的事，avant que 后仍须接虚拟式"],
+          ["être arrivés", "不定式；avant que 后带有异主语 les déménageurs，须接虚拟式变位动词"]
+        ],
+        "h": "arriver（强调先完成）",
+        "y": "主语不同（nous 与 les déménageurs），avant que 后强调先完成用虚拟式过去时 → soient arrivés",
+        "g": "ant-avant"
+      },
+      {
+        "s": "Hier soir, elle a fermé la boutique avant que l'orage [éclate].",
+        "z": "昨晚暴风雨来临之前，她就关了店。",
+        "x": [
+          ["éclatait", "直陈式未完成过去时；即使主句 a fermé 为过去时，avant que 后仍须接虚拟式"],
+          ["éclatera", "直陈式简单将来时；avant que 后须接虚拟式，且 Hier soir 指过去"],
+          ["a éclaté", "直陈式复合过去时；avant que 后须接虚拟式，不接直陈式"]
+        ],
+        "h": "éclater（现代标准法语）",
+        "y": "现代标准法语中，即使主句为过去时（a fermé），avant que 后仍用虚拟式现在时 → éclate",
+        "g": "ant-avant"
+      },
+      {
+        "k": "t",
+        "s": "Relis bien ce message [avant d'envoyer] ta candidature.",
+        "a": [],
+        "h": "avant de + envoyer（注意省音）",
+        "z": "发送求职申请之前仔细重读一遍这条消息。",
+        "y": "主语相同（隐含的 tu），avant de 遇元音开头动词 envoyer 时省音 → avant d'envoyer",
+        "g": "ant-avant"
+      },
+      {
+        "s": "Après avoir relu attentivement le dossier, [le directeur a signé le contrat].",
+        "z": "仔细重读档案之后，主任签署了合同。",
+        "x": [
+          ["le contrat a été signé par le directeur", "不定式过去时 Après avoir relu 的逻辑主语须与主句主语一致，主句主语不能是无生命的 le contrat"],
+          ["une décision rapide a été prise", "不定式过去时 Après avoir relu 的逻辑主语须与主句主语一致，主句主语不能是 une décision rapide"],
+          ["le feu vert a été donné au projet", "不定式过去时 Après avoir relu 的逻辑主语须与主句主语一致，主句主语不能是 le feu vert"]
+        ],
+        "h": "选出与不定式逻辑主语一致的主句",
+        "y": "après + 不定式过去时的逻辑主语必须与主句主语相同（「重读档案」的人即「签合同」的 le directeur），避免悬垂不定式 → le directeur a signé le contrat",
+        "g": "ant-apres-inf-passe"
+      },
+      {
+        "k": "t",
+        "s": "Après [ne pas avoir dormi] pendant le vol, Clara a pris un taxi dès sa sortie de l'aéroport.",
+        "a": ["ne pas avoir dormi", "n'avoir pas dormi"],
+        "h": "ne pas + dormir（不定式过去时）",
+        "z": "在航班上没睡之后，克拉拉一出机场就打了辆出租车。",
+        "y": "不定式过去时的否定通常将 ne pas 置于助动词前（ne pas avoir dormi；正式书面也可见 n'avoir pas dormi）→ ne pas avoir dormi",
+        "g": "ant-apres-inf-passe"
+      },
+      {
+        "k": "f",
+        "s": "Après {avoir ne pas compris} la consigne, l'élève a posé une question.",
+        "r": ["ne pas avoir compris", "n'avoir pas compris"],
+        "h": "检查不定式过去时的否定语序；有错就改正",
+        "z": "没弄懂题目要求之后，这位学生提了个问题。",
+        "y": "不定式过去时否定应将 ne pas 放在助动词 avoir 之前（或正式书面 n'avoir pas），不能拆写在 avoir 之后 → ne pas avoir compris",
+        "g": "ant-apres-inf-passe"
+      },
+      {
+        "k": "f",
+        "s": "Dans un texte soutenu : « Après {n'avoir pas relu} son discours, l'orateur a hésité. »",
+        "r": [],
+        "h": "按正式书面语判断：划线部分正确吗？有错就改正",
+        "z": "在一段正式书面语中：「没有重读讲稿之后，演讲者犹豫了。」",
+        "y": "不定式过去时否定除常见的 ne pas avoir + 过去分词外，正式书面语中也可用 n'avoir pas + 过去分词，读到能认，原句正确",
+        "g": "ant-apres-inf-passe"
+      },
+      {
+        "k": "f",
+        "s": "Il a téléphoné {au moment que} je fermais la porte.",
+        "r": ["au moment où"],
+        "z": "我正关门的时候他打来电话。",
+        "y": "表示时间点「正当……之际」的固定连词是 au moment où（用关系副词 où，不用 que）→ au moment où",
+        "g": "ant-simultaneite"
+      },
+      {
+        "k": "f",
+        "s": "{Le jour que} nous sommes arrivés à Lyon, la ville préparait la fête des Lumières.",
+        "r": ["Le jour où"],
+        "h": "检查时间先行词后的关系词；有错就改正",
+        "z": "我们抵达里昂那天，整座城市正在筹备灯光节。",
+        "y": "表示时间点「在……那天」须用关系副词 où，不能受连词类推写成 que → Le jour où",
+        "g": "ant-simultaneite"
+      },
+      {
+        "s": "Nadia adore les romans historiques, [tandis que] son frère préfère les essais scientifiques.",
+        "z": "纳迪亚酷爱历史小说，而她哥哥更喜欢科学随笔。",
+        "x": [
+          ["avant que", "avant que 表示时间先后（「在……之前」），与提示要求「表达两者对比」不符"],
+          ["jusqu'à ce que", "jusqu'à ce que 表示时间终点（「直到……」），与提示要求「表达两者对比」不符"],
+          ["pendant", "pendant 是介词后接名词，不能引导带主语 son frère 和动词 préfère 的从句"]
+        ],
+        "h": "表达两者对比",
+        "y": "tandis que 除表同时外，也常引导直陈式从句表达前后对比（「而……」）→ tandis que",
+        "g": "ant-simultaneite"
+      },
+      {
+        "s": "Mon frère adore le ski alpin, [alors que] je préfère les randonnées d'été.",
+        "z": "我哥哥酷爱高山滑雪，而我更喜欢夏季徒步。",
+        "x": [
+          ["avant que", "avant que 表示时间先后（「在……之前」），与提示要求「表达两者对比」不符"],
+          ["pendant", "pendant 是介词后接名词，不能引导带主语 je 和动词 préfère 的从句"],
+          ["jusqu'à ce que", "jusqu'à ce que 表示时间终点（「直到……」），与提示要求「表达两者对比」不符"]
+        ],
+        "h": "表达两者对比",
+        "y": "alors que 与 tandis que 一样后接直陈式，既可表同时也可表达前后对比（「而……」）→ alors que",
+        "g": "ant-simultaneite"
+      },
+      {
+        "s": "Léo écoute des podcasts [en préparant] le dîner.",
+        "z": "莱奥一边做晚饭一边听播客。",
+        "x": [
+          ["pendant préparer", "pendant 是介词后接名词，不能搭配提示词 préparer 构成不定式短语"],
+          ["pendant que préparer", "pendant que 须引导带主语和变位动词的从句，不能直接接不定式 préparer"],
+          ["au moment où préparer", "au moment où 须引导带主语和变位动词的从句，不能直接接不定式 préparer"]
+        ],
+        "h": "préparer（同主语表同时）",
+        "y": "前后主语相同且表同时进行，用副动词 en + 现在分词（对应接名词的 pendant 和异主语的 pendant que）→ en préparant",
+        "g": "ant-simultaneite"
+      },
+      {
+        "s": "Nous avons gardé un silence complet [pendant] toute la projection du film.",
+        "z": "电影整场放映期间，我们保持了完全安静。",
+        "x": [
+          ["pendant que", "pendant que 引导带主语和动词的从句，后面 toute la projection du film 是名词短语"],
+          ["tandis que", "tandis que 引导带主语和动词的从句，不能直接接名词短语 toute la projection du film"],
+          ["au moment où", "au moment où 引导带主语和动词的从句，不能直接接名词短语 toute la projection du film"]
+        ],
+        "h": "",
+        "y": "后面是名词短语 toute la projection du film，表「在……期间」直接用介词 pendant → pendant",
+        "g": "ant-simultaneite"
+      },
+      {
+        "k": "t",
+        "s": "Nous [marchions] tranquillement dans le parc quand un orage violent a éclaté.",
+        "a": [],
+        "h": "marcher（持续背景）",
+        "z": "我们正在公园里悠闲散步时，一场猛烈的暴风雨骤然袭来。",
+        "y": "叙述过去时，持续背景动作用未完成过去时（marchions），配突然发生的复合过去时（a éclaté）→ marchions",
+        "g": "ant-simultaneite"
+      },
+      {
+        "s": "Les spectateurs ont patienté jusqu'au moment où le rideau [s'est levé].",
+        "z": "观众们一直耐心等到大幕拉开那一刻。",
+        "x": [
+          ["se soit levé", "虚拟式过去时；jusqu'au moment où（不同于 jusqu'à ce que）引导直陈式从句，不接虚拟式"],
+          ["se lève", "现在时与主句过去时 ont patienté 的过去叙事时间层矛盾"],
+          ["se lèvera", "简单将来时与主句过去时 ont patienté 矛盾"]
+        ],
+        "h": "se lever",
+        "y": "jusqu'au moment où 引导直陈式从句（不同于接虚拟式的 jusqu'à ce que），主句为过去时 ont patienté → s'est levé",
+        "g": "ant-jusqua-depuis"
+      },
+      {
+        "s": "Je relis le programme [en attendant de] rencontrer le jury.",
+        "z": "在等见评审团的工夫，我重读一遍议程。",
+        "x": [
+          ["en attendant que", "en attendant que 引导带主语的虚拟式从句，不能直接接不定式 rencontrer"],
+          ["jusqu'à ce que", "jusqu'à ce que 引导带主语的虚拟式从句，不能直接接不定式 rencontrer"],
+          ["en attendant", "en attendant 直接接名词，接不定式 rencontrer 须加介词 de 写作 en attendant de"]
+        ],
+        "h": "",
+        "y": "前后主语相同且后面是不定式 rencontrer，表示「趁等着……的工夫」用 en attendant de → en attendant de",
+        "g": "ant-jusqua-depuis"
+      },
+      {
+        "k": "t",
+        "s": "Installe-toi au salon le temps que je [fasse] chauffer l'eau.",
+        "a": [],
+        "h": "faire",
+        "z": "趁我烧水的工夫，你先去客厅坐会儿。",
+        "y": "le temps que 表示「趁……这段时间」，后接虚拟式 → fasse",
+        "g": "ant-jusqua-depuis"
+      },
+      {
+        "s": "Depuis qu'elle [a obtenu] son diplôme l'an dernier, elle dirige ce laboratoire.",
+        "z": "自从去年拿到文凭以来，她一直负责这家实验室。",
+        "x": [
+          ["obtienne", "虚拟式现在时；depuis que 后接直陈式，不接虚拟式"],
+          ["obtiendra", "简单将来时与时间词 l'an dernier 矛盾"],
+          ["obtenait", "未完成过去时不用于搭配明确过去节点 l'an dernier 表示一次性起点事件"]
+        ],
+        "h": "obtenir",
+        "y": "depuis que 接直陈式；表示一次性过去起点事件（l'an dernier）用复合过去时（对比持续状态用现在时）→ a obtenu",
+        "g": "ant-jusqua-depuis"
+      },
+      {
+        "k": "t",
+        "s": "Nous travaillons sur ce projet [depuis] le mois de mars.",
+        "a": [],
+        "h": "表示「自从……以来」（后接名词）",
+        "z": "从三月起我们就一直在推进这个项目。",
+        "y": "后面是名词短语 le mois de mars，表时间起点直接用介词 depuis（不用 depuis que）→ depuis",
+        "g": "ant-jusqua-depuis"
+      },
+      {
+        "s": "Après s'être [parlé] pendant une heure, les deux collègues ont réglé le malentendu.",
+        "z": "长谈一小时之后，这两位同事解开了误会。",
+        "x": [
+          ["parlées", "parler à quelqu'un 中自反代词 s' 作间接宾语，过去分词不与主语 les deux collègues 配合"],
+          ["parlés", "parler à quelqu'un 中自反代词 s' 作间接宾语，过去分词保持不变，不加 -s"],
+          ["parler", "après 后须接不定式过去时（助动词 être + 过去分词），不能接不定式现在时 parler"]
+        ],
+        "h": "se parler",
+        "y": "se parler 中自反代词 s' 作间接宾语，无前置直接宾语时过去分词不配合 → parlé",
+        "g": "ant-apres-pronominal"
+      },
+      {
+        "k": "t",
+        "s": "Après s'être [lavé] les mains, Camille a préparé la salade.",
+        "a": [],
+        "h": "se laver（直宾 les mains 在后）",
+        "z": "洗完手之后，卡米耶拌了沙拉。",
+        "y": "se laver les mains 中直接宾语 les mains 在动词后，s' 作间接宾语，过去分词不与主语 Camille 配合 → lavé",
+        "g": "ant-apres-pronominal"
+      },
+      {
+        "s": "Nous avons quitté la salle [après que] le président a conclu son discours.",
+        "z": "主席结束演讲之后，我们离开了会场。",
+        "x": [
+          ["avant que", "avant que 须接虚拟式，不能接直陈式复合过去时 a conclu"],
+          ["jusqu'à ce que", "jusqu'à ce que 须接虚拟式，不能接直陈式复合过去时 a conclu"],
+          ["en attendant que", "en attendant que 须接虚拟式，不能接直陈式复合过去时 a conclu"]
+        ],
+        "h": "规范书面语",
+        "y": "与接虚拟式的 avant que 不同，规范书面和考试中 après que 后接直陈式（a conclu）→ après que",
+        "g": "ant-apres-que-ind"
+      },
+      {
+        "k": "t",
+        "s": "Dès que la directrice [a validé] le budget ce matin, l'équipe a lancé les commandes.",
+        "a": [],
+        "h": "valider（复合过去时）",
+        "z": "今天上午女主任一批准预算，团队就发起了采购订单。",
+        "y": "dès que 接直陈式，叙述今天上午先后紧接的过去事件用复合过去时 → a validé",
+        "g": "ant-apres-que-ind"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, on entend parfois : « On est sortis après que la pluie {ait cessé}. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语里有时会听到：「雨停了以后我们就出去了。」",
+        "y": "规范书面和考试中 après que 接直陈式（a cessé），但当代口语受 avant que 类推常听得到虚拟式，在口语语境下读到能认即可，原句正确",
+        "g": "ant-apres-que-ind"
+      },
+      {
+        "s": "Hier matin, dès que le professeur [est entré] dans la salle, les étudiants se sont tus.",
+        "z": "昨天上午老师一走进教室，学生们就安静下来了。",
+        "x": [
+          ["soit entré", "虚拟式过去时；dès que 后接直陈式，不接虚拟式"],
+          ["sera entré", "先将来时与时间词 Hier matin 及过去主句 se sont tus 矛盾"],
+          ["entre", "现在时与时间词 Hier matin 及过去主句 se sont tus 矛盾"]
+        ],
+        "h": "entrer",
+        "y": "叙述一次性过去事件中紧接发生的先后动作，dès que 从句与主句（se sont tus）均用复合过去时 → est entré",
+        "g": "ant-tense-pairing"
+      },
+      {
+        "s": "Hier, quand nous sommes entrés dans la salle, la réunion [avait déjà commencé] depuis un quart d'heure.",
+        "z": "昨天我们走进会议室时，会议已经开始一刻钟了。",
+        "x": [
+          ["a déjà commencé", "depuis un quart d'heure 与过去参照点 quand nous sommes entrés 标明会议在进入前早已开始，须用愈过去时"],
+          ["aura déjà commencé", "先将来时与时间词 Hier 及过去从句 sommes entrés 矛盾"],
+          ["ait déjà commencé", "虚拟式过去时不能用于独立主句"]
+        ],
+        "h": "déjà + commencer",
+        "y": "与紧接发生的 quand + 复合过去时不同，明确早于另一过去参照点（sommes entrés）的回溯动作须用愈过去时 → avait déjà commencé",
+        "g": "ant-tense-pairing"
+      },
+      {
+        "k": "t",
+        "s": "À l'époque, quand ils [avaient terminé] la moisson, tout le village organisait une fête.",
+        "a": [],
+        "h": "terminer（过去习惯，先完成）",
+        "z": "当年每当他们收割完庄稼，全村就会举办一场庆典。",
+        "y": "主句 organisait 是表示过去习惯的未完成过去时，quand 从句中每次先完成的动作配愈过去时 → avaient terminé",
+        "g": "ant-tense-pairing"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un ami te dit : « Quand tu {finis} cet appel ce soir, on dînera ensemble. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语中一位朋友对你说：「今晚你打完这通电话，我们就一起吃晚饭。」",
+        "y": "规范书面和考试中，将来时间从句先完成动作用先将来时（auras fini），但日常口语里也听得到现在时或复合过去时，在口语语境下读到能认即可，原句正确",
+        "g": "ant-tense-pairing"
+      },
+      {
+        "k": "f",
+        "s": "À l'oral, un ami te dit : « Quand tu {as fini} de ranger ce soir, on sortira dîner. »",
+        "r": [],
+        "h": "按口语语境判断：划线部分在日常口语里可接受吗？有错就改正",
+        "z": "口语中一位朋友对你说：「今晚你收拾完，我们就出去吃晚饭。」",
+        "y": "规范书面和考试中，将来时间从句先完成动作用先将来时（auras fini），但日常口语里也听得到复合过去时，在口语语境下读到能认即可，原句正确",
+        "g": "ant-tense-pairing"
+      },
+      {
+        "s": "Au fur et à mesure que le brouillard [disparaît], la vallée devient visible.",
+        "z": "随着大雾渐渐散去，山谷变得清晰可见。",
+        "x": [
+          ["disparaisse", "虚拟式现在时；au fur et à mesure que 后接直陈式，不接虚拟式"],
+          ["disparaîtrait", "条件式现在时不用于配合现在时主句 devient 描述客观渐进变化"],
+          ["disparaître", "au fur et à mesure que 引导带主语 le brouillard 的从句，不能接不定式"]
+        ],
+        "h": "disparaître",
+        "y": "au fur et à mesure que（随着……逐渐）后接直陈式，与主句现在时 devient 呼应 → disparaît",
+        "g": "ant-other-ind-conjs"
+      },
+      {
+        "s": "[Dès] l'ouverture des portes à neuf heures, les visiteurs se sont pressés dans le hall.",
+        "z": "九点一开门，参观者们就涌进了大厅。",
+        "x": [
+          ["Dès que", "dès que 是连词，须引导带主语和动词的从句，后面 l'ouverture des portes 是名词短语"],
+          ["Après que", "après que 是连词，不能直接接名词短语 l'ouverture des portes"],
+          ["Tant que", "tant que 是连词，不能直接接名词短语 l'ouverture des portes"]
+        ],
+        "h": "",
+        "y": "后面是名词短语 l'ouverture des portes，表示「从……一开始」直接用介词 dès → Dès",
+        "g": "ant-other-ind-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Nous avons abordé ce sujet [lors de] la conférence de mardi dernier.",
+        "a": ["lors de", "au cours de", "pendant", "durant"],
+        "h": "表示「在……之际 / 期间」（后接名词）",
+        "z": "我们在上周二的会议期间谈到了这个话题。",
+        "y": "后接名词短语 la conférence，书面常用的介词短语为 lors de（区别于接从句的 lorsque），也可用 au cours de、pendant 或 durant → lors de",
+        "g": "ant-other-ind-conjs"
+      },
+      {
+        "k": "t",
+        "s": "Tant que vous [suivrez] ce traitement cet hiver, vous devrez éviter les efforts intenses.",
+        "a": [],
+        "h": "suivre（将来持续，主句为将来时）",
+        "z": "今冬只要您还在接受这项治疗，就须避免剧烈运动。",
+        "y": "tant que 接直陈式，主句为简单将来时 devrez，表示将来持续期间用简单将来时 → suivrez",
+        "g": "ant-other-ind-conjs"
+      },
+      {
+        "k": "f",
+        "s": "Rentrons à la maison {avant qu'il fasse} nuit noire.",
+        "r": [],
+        "h": "检查划线部分是否缺少成分；原句正确可直接提交",
+        "z": "趁天还没完全黑透，我们回家吧。",
+        "y": "avant que 后的书面赘词 ne 完全可选，省去不写直接用 avant qu'il fasse + 虚拟式同样正确，原句无误",
+        "g": "ant-avant-ne-expletif"
+      },
+      {
+        "s": "Dépêche-toi de fermer le portail avant que le chien [ne sorte] dans la rue.",
+        "z": "趁狗还没跑到街上去，赶紧把大门关上。",
+        "x": [
+          ["ne sorte pas", "avant que 后的赘词 ne 不表否定，加上 pas 会变成真正的否定（「趁狗还没不出去」），与句意相反"],
+          ["ne sort", "直陈式现在时；avant que 后须接虚拟式，加了赘词 ne 仍须用虚拟式 sorte"],
+          ["ne sortira", "简单将来时；即使指将来的事，avant que 后仍须接虚拟式"]
+        ],
+        "h": "sortir（书面赘词 ne）",
+        "y": "avant que 后可带无否定意义的书面赘词 ne 配虚拟式 sorte，不能补写 pas → ne sorte",
+        "g": "ant-avant-ne-expletif"
+      },
+      {
+        "s": "Aussitôt [arrivée] à la gare de Lyon, Claire a prévenu son équipe.",
+        "z": "一抵达里昂火车站，克莱尔就通知了团队。",
+        "x": [
+          ["arrivé", "过去分词须与主句阴性单数逻辑主语 Claire 配合，应写 arrivée"],
+          ["arriver", "aussitôt + 过去分词压缩结构须用过去分词，不能用不定式"],
+          ["arrivant", "句首 Aussitôt 压缩结构配主句 Claire a prévenu 表示先抵达再通知，须用过去分词而非现在分词"]
+        ],
+        "h": "arriver",
+        "y": "aussitôt + 过去分词压缩结构中，过去分词随主句逻辑主语 Claire（阴性单数）配合，读到能认 → arrivée",
+        "g": "ant-une-fois-dici"
+      },
+      {
+        "s": "Une fois [rentrées] de leur voyage en Bretagne, les deux sœurs ont trié leurs photos.",
+        "z": "从布列塔尼旅行回来之后，两姐妹整理了照片。",
+        "x": [
+          ["rentré", "过去分词须与主句阴性复数逻辑主语 les deux sœurs 配合，应写 rentrées"],
+          ["rentrer", "une fois + 过去分词压缩结构须用过去分词，不能用不定式"],
+          ["rentrant", "句首 Une fois 压缩结构配主句 ont trié 表示旅行归来之后的完成动作，须用过去分词而非现在分词"]
+        ],
+        "h": "rentrer",
+        "y": "une fois + 过去分词压缩结构中，过去分词与主句阴性复数逻辑主语 les deux sœurs 配合，读到能认 → rentrées",
+        "g": "ant-une-fois-dici"
+      },
+      {
+        "s": "À peine [avait-elle] ouvert la fenêtre que la pluie s'est mise à tomber.",
+        "z": "她刚一推开窗户，雨就下了起来。",
+        "x": [
+          ["elle avait", "按提示的书面句首倒装要求，置于 À peine 之后须主谓倒装写 avait-elle（口语偶见不倒装）"],
+          ["ait-elle", "虚拟式过去时；à peine … que 引导直陈式叙事，不接虚拟式"],
+          ["aura-t-elle", "先将来时与后句过去时 s'est mise à tomber 矛盾"]
+        ],
+        "h": "avoir（书面句首倒装）",
+        "y": "À peine 置于句首时书面语常触发主谓倒装（À peine avait-elle… que…），读到能认 → avait-elle",
+        "g": "ant-une-fois-dici"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman : « À peine {eut-il} refermé la porte que le téléphone sonna. »",
+        "r": [],
+        "h": "按文学书面语判断：划线部分正确吗？有错就改正",
+        "z": "在一部小说中：「他刚一重新关上门，电话就响了。」",
+        "y": "文学语体中 À peine 置句首常搭配先过去时主谓倒装 eut-il … que + 简单过去时，读到能认，原句正确",
+        "g": "ant-une-fois-dici"
+      },
+      {
+        "s": "D'ici que le rapport définitif [soit] publié en juin, le comité maintient les mesures actuelles.",
+        "z": "在最终报告于六月发布之前，委员会维持现行措施。",
+        "x": [
+          ["est", "直陈式现在时；表示期限的 d'ici que 引导虚拟式从句，不接直陈式"],
+          ["sera", "简单将来时；即使句中有 en juin，d'ici que 后仍须接虚拟式"],
+          ["serait", "条件式现在时；d'ici que 后须接虚拟式，不接条件式"]
+        ],
+        "h": "être",
+        "y": "d'ici que（d'ici à ce que 的简写形式）表示「到……之前」，后接虚拟式，读到能认 → soit",
+        "g": "ant-une-fois-dici"
+      },
+      {
+        "s": "Dans un roman : « Aussitôt qu'elle [fut sortie] du salon, il verrouilla la porte. »",
+        "z": "在一部小说中：「她一走出客厅，他便锁上了门。」",
+        "x": [
+          ["soit sortie", "虚拟式过去时；aussitôt que 引导直陈式时间从句，不接虚拟式"],
+          ["sera sortie", "先将来时与主句文学简单过去时 verrouilla 的过去叙事矛盾"],
+          ["sortait", "未完成过去时不用于搭配简单过去时 verrouilla 表示紧接其前瞬间完成的动作"]
+        ],
+        "h": "sortir（文学语体）",
+        "y": "文学叙事中主句用简单过去时（verrouilla），aussitôt que 后紧接其前完成的动作配先过去时 fut sortie，读到能认 → fut sortie",
+        "g": "ant-passe-anterieur-idioms"
+      },
+      {
+        "s": "Dès qu'il [a eu terminé] son discours, toute la salle a applaudi.",
+        "z": "他一讲完话，全场便响起了掌声。",
+        "x": [
+          ["ait terminé", "虚拟式过去时；dès que 引导直陈式从句，不接虚拟式"],
+          ["aura terminé", "先将来时与主句复合过去时 a applaudi 的过去时间层矛盾"],
+          ["terminerait", "条件式现在时不用于叙述与主句 a applaudi 相连的既成过去事件"]
+        ],
+        "h": "terminer（超复合过去时）",
+        "y": "主句用复合过去时（a applaudi）时，dès que 从句可用超复合过去时 a eu terminé 强调先一步瞬间完成，读到能认 → a eu terminé",
+        "g": "ant-passe-anterieur-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Dans un récit au passé composé : « Une fois qu'elle {a eu rangé} ses affaires, elle est partie. »",
+        "r": [],
+        "h": "按超复合过去时用法判断：划线部分正确吗？有错就改正",
+        "z": "在一段以复合过去时叙述的话中：「她一收拾好东西，就出发了。」",
+        "y": "主句为复合过去时 est partie 时，une fois que 从句可用超复合过去时 a eu rangé 强调先完成，读到能认，原句正确",
+        "g": "ant-passe-anterieur-idioms"
+      },
+      {
+        "k": "f",
+        "s": "Dans un roman du XIXe siècle : « Il s'était éloigné avant qu'elle ne {revînt}. »",
+        "r": [],
+        "h": "按古典文学语体判断：划线部分正确吗？有错就改正",
+        "z": "在一部十九世纪小说中：「在她回来之前，他便已悄然离去。」",
+        "y": "古典文学中过去主句后的 avant que 可配虚拟式未完成过去时（revînt），现代法语改用虚拟式现在时，读到能认，原句正确",
+        "g": "ant-passe-anterieur-idioms"
+      },
+      {
+        "s": "Chaque soir en été, nous faisons un tour dans le quartier [après dîner].",
+        "z": "夏天每天晚饭后，我们都在街区里转一圈。",
+        "x": [
+          ["après de dîner", "提示要求固定说法，après 后不加介词 de，不能写成 après de dîner"],
+          ["après dîné", "提示要求固定说法，après 后缺少助动词 avoir，不能直接把过去分词 dîné 接在 après 后"],
+          ["après que dîner", "après que 须引导带主语和变位动词的从句，不能直接接不定式 dîner"]
+        ],
+        "h": "固定说法",
+        "y": "après dîner 是少数可保留不定式现在时的固定饮食说法（与 après avoir dîné 均合法）→ après dîner",
+        "g": "ant-apres-fixed-inf"
+      },
+      {
+        "s": "Dans cette campagne de prévention, on rappelle qu'il ne faut pas conduire [après boire].",
+        "z": "在这项预防宣传中，人们提醒饮酒后不要开车。",
+        "x": [
+          ["après de boire", "提示要求固定说法，après 后不加介词 de，不能写成 après de boire"],
+          ["après bu", "提示要求固定说法，après 后缺少助动词 avoir，不能把过去分词 bu 直接接在 après 后"],
+          ["après que boire", "après que 须引导带主语和变位动词的从句，不能直接接不定式 boire"]
+        ],
+        "h": "固定说法",
+        "y": "après boire 是少数保留不定式现在时的固定说法（与 après avoir bu 均合法）→ après boire",
+        "g": "ant-apres-fixed-inf"
+      },
+      {
+        "k": "f",
+        "s": "En vacances, nous prenons volontiers un café sur la terrasse {après manger}.",
+        "r": [],
+        "z": "度假时，饭后我们喜欢在露台上喝杯咖啡。",
+        "y": "après manger 属于少数保留不定式现在时的固定说法，与 après avoir mangé 同样合法，原句正确",
+        "g": "ant-apres-fixed-inf"
+      },
+      {
+        "k": "f",
+        "s": "En rentrant du bureau, Paul s'est reposé {après travailler} toute la journée.",
+        "r": ["après avoir travaillé"],
+        "z": "下班回到家后，保罗工作了一整天便休息了一会儿。",
+        "y": "après manger / dîner / boire 仅限极少数饮食固定说法，普通动词 travailler 不能类推，须用不定式过去时 → après avoir travaillé",
+        "g": "ant-apres-fixed-inf"
+      }
+    ]
+  }
+}

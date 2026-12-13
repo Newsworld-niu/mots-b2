@@ -1,0 +1,1119 @@
+{
+  "point": "cond-passe",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "助动词条件式+过去分词" },
+    { "id": "F-02", "by": "fable", "text": "助动词分工同复合过去时" },
+    { "id": "F-03", "by": "fable", "text": "*serait été（être 用 avoir）" },
+    { "id": "F-04", "by": "fable", "text": "être 助动词与主语配合" },
+    { "id": "F-05", "by": "fable", "text": "avoir 遇前置直宾配合" },
+    { "id": "F-06", "by": "fable", "text": "代动词 se 直宾/间宾配合" },
+    { "id": "F-07", "by": "fable", "text": "否定与短副词夹助动词" },
+    { "id": "F-08", "by": "fable", "text": "宾语代词在助动词前" },
+    { "id": "F-09", "by": "fable", "text": "j'aurais 与 j'aurai 拼写" },
+    { "id": "F-10", "by": "fable", "text": "si+愈过去时→条件式过去时" },
+    { "id": "F-11", "by": "fable", "text": "*Si j'aurais su" },
+    { "id": "F-12", "by": "fable", "text": "主句在前搭配不变" },
+    { "id": "F-13", "by": "fable", "text": "si 三搭配按可能性与时间" },
+    { "id": "F-14", "by": "fable", "text": "间接疑问 si 可接条件式过去时" },
+    { "id": "F-15", "by": "fable", "text": "même si+愈过去时" },
+    { "id": "F-16", "by": "fable", "text": "遗憾 aurais aimé/voulu/préféré" },
+    { "id": "F-17", "by": "fable", "text": "责备 aurais dû/pu" },
+    { "id": "F-18", "by": "fable", "text": "aurait pu 表差点发生" },
+    { "id": "F-19", "by": "fable", "text": "aurait dû 表预期落空" },
+    { "id": "F-20", "by": "fable", "text": "aurais dû vs ai dû" },
+    { "id": "F-21", "by": "fable", "text": "礼貌缓和 j'aurais voulu" },
+    { "id": "F-22", "by": "fable", "text": "il aurait mieux valu" },
+    { "id": "F-23", "by": "fable", "text": "未证实过去消息" },
+    { "id": "F-24", "by": "fable", "text": "selon/d'après 标来源" },
+    { "id": "F-25", "by": "fable", "text": "被动 aurait été+分词" },
+    { "id": "F-26", "by": "fable", "text": "过去因→现在果" },
+    { "id": "F-27", "by": "fable", "text": "一贯特质→过去果" },
+    { "id": "F-28", "by": "fable", "text": "时间锚定结果时段" },
+    { "id": "F-29", "by": "fable", "text": "au cas où+条件式现在/过去" },
+    { "id": "F-30", "by": "fable", "text": "au cas où 规范不接直陈" },
+    { "id": "F-31", "by": "fable", "text": "口语 au cas où+直陈可识读" },
+    { "id": "F-32", "by": "fable", "text": "dans l'hypothèse où" },
+    { "id": "F-33", "by": "fable", "text": "à condition que/pourvu que+虚拟" },
+    { "id": "F-34", "by": "fable", "text": "à moins que (ne)+虚拟" },
+    { "id": "F-35", "by": "fable", "text": "同主语 à condition de/à moins de" },
+    { "id": "F-36", "by": "fable", "text": "en admettant/à supposer que" },
+    { "id": "F-37", "by": "fable", "text": "sans/avec+名词配条件式过去时" },
+    { "id": "F-38", "by": "fable", "text": "à ta place 配条件式过去时" },
+    { "id": "F-39", "by": "fable", "text": "sinon/autrement 引出过去结果" },
+    { "id": "F-40", "by": "fable", "text": "en cas de+名词配直陈/命令" },
+    { "id": "F-41", "by": "fable", "text": "副动词作条件" },
+    { "id": "F-42", "by": "fable", "text": "并列条件式代 si（口语）" },
+    { "id": "F-43", "by": "fable", "text": "et que 代第二个 si 的语式" },
+    { "id": "F-44", "by": "fable", "text": "*et que+条件式" },
+    { "id": "F-45", "by": "fable", "text": "间接引语先将来时退格" },
+    { "id": "F-46", "by": "fable", "text": "On aurait dit+名词/que" },
+    { "id": "F-47", "by": "fable", "text": "文学第二形式 eût/fût" },
+    { "id": "F-48", "by": "fable", "text": "si 后 eût su 是虚拟式愈过去时" },
+    { "id": "F-49", "by": "fable", "text": "Qui l'aurait cru 类反问" },
+    { "id": "F-50", "by": "fable", "text": "quand bien même+条件式过去时" },
+    { "id": "F-51", "by": "fable", "text": "comme si 不接条件式" },
+    { "id": "F-52", "by": "fable", "text": "pour peu que/si tant est que" },
+    { "id": "A-01", "by": "astra", "text": "助动词条件式与être自身" },
+    { "id": "A-02", "by": "astra", "text": "位移动词不能仅凭位移选être" },
+    { "id": "A-03", "by": "astra", "text": "代动词间宾另有前置直宾的配合" },
+    { "id": "A-04", "by": "astra", "text": "否定包围助动词及前置代词" },
+    { "id": "A-05", "by": "astra", "text": "短副词位置与否定位置分开" },
+    { "id": "A-06", "by": "astra", "text": "条件si与是否si的时间视角" },
+    { "id": "A-07", "by": "astra", "text": "两向混合假设按结果时段辨别" },
+    { "id": "A-08", "by": "astra", "text": "sans/avec与换位建议的过去结果" },
+    { "id": "A-09", "by": "astra", "text": "sinon与并列条件式的隐含前提" },
+    { "id": "A-10", "by": "astra", "text": "au cas où已然风险和未来风险" },
+    { "id": "A-11", "by": "astra", "text": "重复si与et que两种语式" },
+    { "id": "A-12", "by": "astra", "text": "n'aurais pas dû反向遗憾" },
+    { "id": "A-13", "by": "astra", "text": "aurait pu未实现可能不等于险些" },
+    { "id": "A-14", "by": "astra", "text": "责备、预计落空与事实推断" },
+    { "id": "A-15", "by": "astra", "text": "礼貌请求与未实现心愿" },
+    { "id": "A-16", "by": "astra", "text": "新闻保留态度与被动配合" },
+    { "id": "A-17", "by": "astra", "text": "过去视角的将来完成不含反事实" },
+    { "id": "A-18", "by": "astra", "text": "on aurait dit印象与转述" },
+    { "id": "A-19", "by": "astra", "text": "文学第二形式主从句身份" },
+    { "id": "A-20", "by": "astra", "text": "让步假设与comme si边界" },
+    { "id": "O-01", "by": "opus", "text": "aurais/serais+过去分词，助动词同复过" },
+    { "id": "O-02", "by": "opus", "text": "*serait été、*s'aurait：助动词选错" },
+    { "id": "O-03", "by": "opus", "text": "être 配主语，avoir 遇前置直宾配合" },
+    { "id": "O-04", "by": "opus", "text": "dû/pu/voulu 后省略不定式时分词不配合" },
+    { "id": "O-05", "by": "opus", "text": "否定与 bien/déjà 夹在助动词与分词间" },
+    { "id": "O-06", "by": "opus", "text": "j'aurais[ɛ] 与 j'aurai[e] 拼写与语境" },
+    { "id": "O-07", "by": "opus", "text": "si+愈过去时→条件式过去时，两句可换序" },
+    { "id": "O-08", "by": "opus", "text": "*Si j'aurais su：条件 si 不接条件式" },
+    { "id": "O-09", "by": "opus", "text": "间接疑问 si 可接条件式过去时" },
+    { "id": "O-10", "by": "opus", "text": "Si seulement+愈过去时：省略主句的遗憾" },
+    { "id": "O-11", "by": "opus", "text": "j'aurais aimé que+虚拟式，不接条件式" },
+    { "id": "O-12", "by": "opus", "text": "责备 tu aurais pu/dû+不定式" },
+    { "id": "O-13", "by": "opus", "text": "aurait pu 表差点发生（on aurait pu se tuer）" },
+    { "id": "O-14", "by": "opus", "text": "aurais dû（没做）vs ai dû（做了/推测）" },
+    { "id": "O-15", "by": "opus", "text": "il aurait fallu/mieux valu+不定式或 que+虚拟" },
+    { "id": "O-16", "by": "opus", "text": "selon X 未证实消息，含被动 aurait été+分词" },
+    { "id": "O-17", "by": "opus", "text": "混合：过去因→现在果，用时间锚判时段" },
+    { "id": "O-18", "by": "opus", "text": "混合：现在特质→过去果（S'il était prudent…）" },
+    { "id": "O-19", "by": "opus", "text": "sans/avec/à ta place/sinon+条件式过去时" },
+    { "id": "O-20", "by": "opus", "text": "au cas où+条件式；口语直陈可识读" },
+    { "id": "O-21", "by": "opus", "text": "à condition que/à moins que+虚拟，非条件式" },
+    { "id": "O-22", "by": "opus", "text": "并列条件式代 si（如 Tu m'aurais appelé…）" },
+    { "id": "O-23", "by": "opus", "text": "et que 代第二个 si：书面虚拟，直陈亦可" },
+    { "id": "O-24", "by": "opus", "text": "文学 eût/fût 与倒装 Eût-il su…，可识读" },
+    { "id": "O-25", "by": "opus", "text": "quand bien même+条件式；comme si+愈过去时" }
+  ],
+  "items": [
+    {
+      "id": "cp-formation-aux-pp",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "条件式过去时由 avoir 或 être 的条件式现在时加过去分词构成，être 自身也以 avoir 作助动词。",
+      "cue": "条件式现在时加上过去分词构成",
+      "examples": [
+        "Elle {v:aurait été} ravie, et nous {v:aurions marché} ensemble.",
+        "Elle {v:serait} ven{a:ue} avec nous si elle avait pu."
+      ],
+      "drills": [
+        { "s": "Le budget manquait : avec un peu plus de moyens, l'exposition de l'an dernier aurait été beaucoup plus ambitieuse." },
+        { "s": "Le brouillard a freiné la progression : avec de meilleures conditions météo hier, l'expédition aurait atteint le sommet avant midi." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La conjugaison pour tous", "topic": "条件式过去时的构成与助动词", "status": "unchecked" }],
+      "from": ["F-01", "A-01", "O-01"]
+    },
+    {
+      "id": "cp-formation-aux-choice",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "助动词分工同复合过去时，不能仅凭「表示位移」就选 être，运动方式动词（如 marcher）及带直宾的双向动词均用 avoir。",
+      "cue": "不能仅凭「表示位移」就选 être",
+      "examples": [
+        "Elle {v:aurait été} ravie, et nous {v:aurions marché} ensemble.",
+        "Sans cette entorse hier, il {v:aurait couru} le marathon et elle {v:aurait monté} les cartons seule."
+      ],
+      "drills": [
+        { "s": "Sans cette pluie soudaine hier, nous aurions marché jusqu'au lac." },
+        { "s": "Sans cette panne d'ascenseur hier, nous aurions monté tous les cartons au troisième étage." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态助动词 avoir 与 être 的分工", "status": "unchecked" }],
+      "from": ["F-02", "A-02"]
+    },
+    {
+      "id": "cp-formation-err-aux",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "être 自身复合时态必须用 avoir（aurait été，不说 *serait été），代词式动词必须用 être（不说 *s'aurait）。",
+      "cue": "不说 *serait été",
+      "examples": [
+        "Elle {v:aurait été} ravie, et nous {v:aurions marché} ensemble.",
+        "Nous nous {v:serions} tromp{a:és} de chemin sans cette carte."
+      ],
+      "wrong": [
+        "serait été",
+        "À notre place, elle s'aurait inquiétée de ce silence."
+      ],
+      "drills": [
+        { "s": "Le budget manquait : avec un peu plus de moyens, l'exposition de l'an dernier aurait été beaucoup plus ambitieuse." },
+        { "s": "À notre place ce soir-là, elle s'aurait inquiétée de ce silence prolongé." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "être 自身与代动词的助动词选择", "status": "unchecked" }],
+      "from": ["F-03", "O-02"]
+    },
+    {
+      "id": "cp-formation-etre-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "以 être 作助动词的非代词式动词，其过去分词须与主语性数配合。",
+      "cue": "être 非代动词与主语配合",
+      "examples": ["Elle {v:serait} ven{a:ue} avec nous si elle avait pu."],
+      "drills": [
+        { "s": "Si la grève avait duré un jour de plus, les déléguées ne seraient pas venues à la conférence." },
+        { "s": "Si le vol avait été annulé, mes sœurs seraient restées une nuit de plus à Lisbonne." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "être 助动词过去分词配合", "status": "unchecked" }],
+      "from": ["F-04", "O-03"]
+    },
+    {
+      "id": "cp-formation-avoir-cod",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "以 avoir 作助动词时，仅在遇到普通前置直接宾语时过去分词与之性数配合。",
+      "cue": "avoir 仅在遇普通前置直宾时配合",
+      "examples": ["Ces lettres, je {c:les} {v:aurais} déjà écrit{a:es} plus tôt."],
+      "drills": [{ "s": "Voici les lettres que je t'aurais écrites si j'avais eu ton adresse." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir 复合时态前置直宾配合", "status": "unchecked" }],
+      "from": ["F-05", "O-03"]
+    },
+    {
+      "id": "cp-formation-pronominal-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "代词式动词区分 se 作直宾或固有代动词（与主语配合）与 se 作间宾（无前置直宾不配合，另有前置直宾时与其配合）。",
+      "cue": "se 作间宾时无前置直宾不配合",
+      "examples": [
+        "Nous nous {v:serions} tromp{a:és} de chemin sans cette carte.",
+        "Elles ne {c:se} {v:seraient} pas parlé, mais les lettres qu'elles {c:se} {v:seraient} écrit{a:es} auraient tout éclairci."
+      ],
+      "drills": [
+        { "s": "Sans GPS lors de cette randonnée, Claire se serait perdue dès le premier sentier." },
+        { "s": "Après ce malentendu hier, les deux collègues ne se seraient pas parlé sans ton intervention." },
+        { "s": "Les lettres qu'elles se seraient écrites cet été-là auraient dissipé le malentendu." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词过去分词配合", "status": "unchecked" }],
+      "from": ["F-06", "A-03"]
+    },
+    {
+      "id": "cp-formation-modal-pp-invar",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "情态动词 dû、pu、voulu 后省略不定式时，过去分词不与前置直接宾语配合。",
+      "cue": "情态动词 dû、pu、voulu 后省略不定式时",
+      "examples": ["Elle a rendu tous les services qu'elle {v:aurait pu}, tous ceux qu'elle {v:aurait dû} et tous ceux qu'elle {v:aurait voulu}."],
+      "drills": [
+        { "s": "Il a fait tous les efforts qu'il aurait dû pour sauver l'association." },
+        { "s": "Elle a mené toutes les démarches qu'elle aurait pu ou voulu avant son départ." }
+      ],
+      "refs": [{ "source": "oqlf", "title": "Banque de dépannage linguistique : Dû, pu, voulu", "topic": "情态动词省略不定式时的过去分词不变", "status": "unchecked" }],
+      "from": ["O-04"]
+    },
+    {
+      "id": "cp-formation-neg-clitics",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "宾语代词位于助动词之前，否定框架 ne … pas 包围前置代词与助动词。",
+      "cue": "包围前置代词和助动词",
+      "examples": ["J'{v:aurais} bien {v:aidé} Paul, mais je ne {c:lui} {v:aurais} pas encore répondu sans ton appel."],
+      "drills": [
+        { "s": "Sans ton rappel hier matin, je ne lui aurais pas répondu à temps." },
+        { "s": "Si la grève avait duré un jour de plus, les déléguées ne seraient pas venues à la conférence." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态的否定与代词语序", "status": "unchecked" }],
+      "from": ["F-07", "F-08", "A-04", "O-05"]
+    },
+    {
+      "id": "cp-formation-short-adv",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "déjà、bien 等短副词置于助动词与过去分词之间，否定句中放在 pas 之后、位置与否定框分开。",
+      "cue": "与否定词位置分开",
+      "examples": [
+        "Ces lettres, je {c:les} {v:aurais} déjà écrit{a:es} plus tôt.",
+        "J'{v:aurais} bien {v:aidé} Paul, mais je ne {c:lui} {v:aurais} pas encore répondu sans ton appel."
+      ],
+      "drills": [
+        { "s": "Sans ton aide hier soir, je n'aurais pas déjà fini ce dossier avant minuit." },
+        { "s": "Sans cet imprévu hier, j'aurais bien visité cette exposition." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态中短副词与否定的语序", "status": "unchecked" }],
+      "from": ["F-07", "A-05", "O-05"]
+    },
+    {
+      "id": "cp-formation-aurais-vs-aurai",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-formation",
+      "claim": "第一人称单数条件式过去时 j'aurais（带 -s，标准读 [ɛ]）与先将来时 j'aurai（无 -s，标准读 [e]）拼写和语境不同。",
+      "cue": "拼写与语境不同",
+      "examples": ["Ces lettres, je {c:les} {v:aurais} déjà écrit{a:es} plus tôt."],
+      "drills": [{ "s": "Sans cette erreur d'horaire hier, j'aurai pris le train de neuf heures." }],
+      "refs": [{ "source": "oqlf", "title": "Banque de dépannage linguistique : Futur simple ou conditionnel présent", "topic": "aurais 与 aurai 的拼写与语义区分", "status": "unchecked" }],
+      "from": ["F-09", "O-06"],
+      "cross": {
+        "topic": "aurai-vs-aurais",
+        "owner": { "point": "futur-anterieur", "rule": "fa-vs-cond-passe" },
+        "peers": [{ "point": "cond-passe", "rule": "cp-formation" }]
+      }
+    },
+    {
+      "id": "cp-si-past-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-si-past",
+      "claim": "与过去事实相反的条件与过去结果，用「si + 愈过去时 → 条件式过去时」搭配。",
+      "cue": "与过去事实相反的条件",
+      "examples": [
+        "{k:Si} j'{v:avais su}, je {v:serais venu} plus tôt.",
+        "{k:Si} tu {v:avais travaillé} régulièrement, tu {v:aurais réussi} cet examen."
+      ],
+      "drills": [
+        { "s": "Si j'avais su, je serais venu plus tôt." },
+        { "s": "Si les organisateurs avaient mieux communiqué, davantage de spectateurs seraient venus à la soirée de samedi dernier." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "过去反事实条件句", "status": "unchecked" }],
+      "from": ["F-10", "O-07"],
+      "cross": {
+        "topic": "si-pqp-conditionnel-passe",
+        "owner": { "point": "plus-que-parfait", "rule": "si-pqp" },
+        "peers": [
+          { "point": "conditionnel", "rule": "si-hypothese" },
+          { "point": "cond-passe", "rule": "cp-si-past" }
+        ]
+      }
+    },
+    {
+      "id": "cp-si-past-err-si-cond",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cp-si-past",
+      "claim": "表示「如果」的条件 si 从句不用条件式（不说 *Si j'aurais su），须用愈过去时。",
+      "cue": "条件 si 从句不用条件式",
+      "examples": ["{k:Si} j'{v:avais su}, je {v:serais venu} plus tôt."],
+      "wrong": [
+        "Si j'aurais su",
+        "Si j'aurais su, je ne serais pas venu."
+      ],
+      "drills": [{ "s": "Si j'aurais su que la route était coupée, j'aurais pris l'autoroute." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "条件 si 从句禁用条件式", "status": "unchecked" }],
+      "from": ["F-11", "O-08"]
+    },
+    {
+      "id": "cp-si-past-clause-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-si-past",
+      "claim": "主句在前、si 从句在后时，愈过去时与条件式过去时的时态搭配不变。",
+      "cue": "主句在前、si 从句在后时搭配不变",
+      "examples": ["Nous {v:serions partis} plus tôt {k:si} le train {v:était arrivé} à l'heure."],
+      "drills": [{ "s": "Nous serions arrivés avant l'orage si nous avions quitté le refuge plus tôt." }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "条件句主从句语序与时态稳定性", "status": "unchecked" }],
+      "from": ["F-12", "O-07"]
+    },
+    {
+      "id": "cp-si-past-meme-si",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-si-past",
+      "claim": "même si + 愈过去时引导过去让步反事实条件，主句配条件式过去时。",
+      "cue": "过去让步反事实",
+      "examples": ["{k:Même si} nous {v:avions réservé} la veille, la salle {v:aurait été} complète."],
+      "drills": [
+        { "s": "Les travaux n'ont pas eu lieu : même si les ingénieurs avaient renforcé la digue, la crue d'hier aurait inondé le quai." },
+        { "s": "Même s'il avait neigé toute la nuit, la cérémonie aurait eu lieu dans la cour." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "même si 引导的让步假设句", "status": "unchecked" }],
+      "from": ["F-15"]
+    },
+    {
+      "id": "cp-si-past-si-seulement",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-si-past",
+      "claim": "Si seulement + 愈过去时可省略主句，直接表达对过去未实现之事的强烈遗憾。",
+      "cue": "省略主句表达强烈遗憾",
+      "examples": ["{k:Si seulement} tu m'{v:avais prévenu} avant la réunion !"],
+      "drills": [{ "s": "Si seulement tu m'avais prévenu avant le départ du car hier !" }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "Si seulement 感叹遗憾句", "status": "unchecked" }],
+      "from": ["O-10"]
+    },
+    {
+      "id": "cp-si-three-overview",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-si-three",
+      "claim": "按现实可能性与时间区分 si 三条标准搭配，并在本点锁定「si + 愈过去时 → 条件式过去时」的过去反事实一支。",
+      "cue": "三条标准搭配按现实可能性与时间划分",
+      "examples": [
+        "{k:Si} le temps {v:reste} clair demain, nous {v:partirons} tôt.",
+        "{k:Si} j'{v:avais} plus de temps, je {v:lancerais} ce projet.",
+        "{k:Si} tu {v:avais pris} le train de 8 h hier, tu {v:serais arrivé} à l'heure."
+      ],
+      "drills": [
+        { "s": "Si les résultats de l'analyse sont satisfaisants demain, le laboratoire publiera son rapport vendredi." },
+        { "s": "Si les billets d'avion coûtaient moins cher cet été, nous partirions au Japon en août." },
+        { "s": "Si les arbitres avaient consulté la vidéo pendant le match d'hier, ils auraient annulé ce but." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "si 条件句三种基本时态搭配", "status": "unchecked" }],
+      "from": ["F-13"]
+    },
+    {
+      "id": "cp-si-three-err-tense-match",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cp-si-three",
+      "claim": "si + 愈过去时且结果明确带有 hier 等过去时间锚时，主句须用条件式过去时，不能误用条件式现在时。",
+      "cue": "结果同样落在过去，主句须用条件式过去时",
+      "examples": ["{k:Si} tu {v:avais pris} le train de 8 h hier, tu {v:serais arrivé} à l'heure."],
+      "wrong": ["Si tu avais pris le train de 8 h, tu arriverais à l'heure hier."],
+      "drills": [{ "s": "Si les arbitres avaient consulté la vidéo pendant le match d'hier, ils auraient annulé ce but." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件句主从句时态对应", "status": "unchecked" }],
+      "from": ["F-13", "F-28"]
+    },
+    {
+      "id": "cp-si-three-indirect-q",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-si-three",
+      "claim": "表示「是否」的间接疑问句 si 不受条件 si 限制，在过去主句中可接条件式过去时表示过去视角下的将来完成。",
+      "cue": "条件 si（「如果」）与间接疑问句 si（「是否」）",
+      "examples": [
+        "Je me demandais {k:s'}il {v:aurait terminé} avant la réunion.",
+        "Elle ignorait {k:si} le colis {v:serait arrivé} avant vendredi."
+      ],
+      "drills": [
+        { "s": "En janvier 2024, je me demandais si l'équipe aurait achevé les travaux avant l'été 2024." },
+        { "s": "En mars 2023, la directrice ignorait si les techniciens auraient installé le matériel avant le festival de juin 2023." },
+        { "s": "La semaine dernière, Paul se demandait si sa sœur serait rentrée avant dimanche soir." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件 si 与间接疑问 si 的区别", "status": "unchecked" }],
+      "from": ["F-14", "A-06", "O-09"]
+    },
+    {
+      "id": "cp-regret-wish-inf",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-regret-reproach",
+      "claim": "无 si 从句时，aurais aimé / voulu / préféré + 不定式表达对过去未能实现心愿的遗憾。",
+      "cue": "表示「本想……却没能做到」",
+      "examples": [
+        "J'{v:aurais aimé} te voir avant ton départ.",
+        "J'{v:aurais voulu} te voir hier ; j'{v:aurais préféré} partir plus tôt."
+      ],
+      "drills": [
+        { "s": "J'aurais aimé être là pour ton anniversaire, mais j'étais à l'étranger." },
+        { "s": "J'ai pris le train de nuit hier, mais j'aurais préféré partir le matin même." },
+        { "s": "J'aurais voulu te présenter mon grand-père, mais il nous a quittés bien avant notre rencontre." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "条件式过去时表达遗憾", "status": "unchecked" }],
+      "from": ["F-16"]
+    },
+    {
+      "id": "cp-regret-que-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-regret-reproach",
+      "claim": "异主语遗憾句 j'aurais aimé que / j'aurais préféré que 后接虚拟式，不接条件式。",
+      "cue": "后接虚拟式，不接条件式",
+      "examples": [
+        "J'{v:aurais aimé} {k:que} tu {v:viennes} avec nous hier soir.",
+        "J'{v:aurais préféré} {k:que} le directeur {v:vienne} lui-même hier."
+      ],
+      "drills": [
+        { "s": "J'aurais aimé que tu sois présente à la remise des prix hier soir." },
+        { "s": "J'aurais préféré que le directeur viendrait lui-même annoncer la décision hier." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "aimer / préférer 条件式后接虚拟式从句", "status": "unchecked" }],
+      "from": ["O-11"]
+    },
+    {
+      "id": "cp-regret-reproach-du-pu",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-regret-reproach",
+      "claim": "aurais dû / aurais pu + 不定式表达过去本该或本可以做却未做的责备，否定 n'aurais pas dû 表达本不该做却做了的反向遗憾。",
+      "cue": "本不该做却做了",
+      "examples": [
+        "Tu {v:aurais dû} me le dire dès hier soir.",
+        "Je n'{v:aurais} pas {v:dû} accepter ce contrat sans relire les clauses.",
+        "Vous {v:auriez pu} nous prévenir du changement d'horaire !"
+      ],
+      "drills": [
+        { "s": "Je t'ai attendu une heure sous la pluie. Tu aurais dû me prévenir de ton retard !" },
+        { "s": "Maintenant vous voilà coincés pour trois ans : vous n'auriez pas dû signer ce bail sans lire toutes les clauses !" },
+        { "s": "Nous n'aurions pas dû partir sans vérifier la météo en montagne hier." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir / pouvoir 条件式过去时的遗憾与责备", "status": "unchecked" }],
+      "from": ["F-17", "A-12", "O-12"],
+      "cross": {
+        "topic": "aurais-du-aurais-pu",
+        "owner": { "point": "cond-passe", "rule": "cp-regret-reproach" },
+        "peers": [
+          { "point": "modaux", "rule": "devoir-cond-past" },
+          { "point": "modaux", "rule": "pouvoir-cond" }
+        ]
+      }
+    },
+    {
+      "id": "cp-regret-aurait-pu-nearmiss",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-regret-reproach",
+      "claim": "区分 aurait pu 表「本有条件做却未做」的未实现可能与险情语境下表「差点发生却幸免」。",
+      "cue": "险情语境下还可表示「差点、险些发生却幸免」",
+      "examples": [
+        "Vous {v:auriez pu} nous prévenir du changement d'horaire !",
+        "Sans ce freinage brusque, on {v:aurait pu} avoir un grave accident."
+      ],
+      "drills": [
+        { "s": "Heureusement que tu as ralenti devant le verglas : sans cela, la voiture aurait pu quitter la route." },
+        { "s": "Le freinage a arrêté la voiture à un mètre du mur : heureusement, car nous aurions pu avoir un grave accident." },
+        { "s": "La salle était presque vide ; tu aurais pu venir avec tes amis." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "pouvoir 条件式过去时的未实现可能与险些义", "status": "unchecked" }],
+      "from": ["F-18", "A-13", "O-13"]
+    },
+    {
+      "id": "cp-unconfirmed-past",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-unconfirmed",
+      "claim": "新闻报道中未经证实的过去事件用条件式过去时表达保留态度，常配合 selon / d'après 标明消息来源。",
+      "cue": "表达保留态度",
+      "examples": [
+        "L'accident {v:aurait fait} trois blessés légers.",
+        "{p:Selon} nos informations, le suspect {v:aurait quitté} la ville avant l'aube."
+      ],
+      "drills": [
+        { "s": "Selon la presse, le ministre aurait démissionné hier soir." },
+        { "s": "D'après plusieurs témoins, les deux randonneurs seraient partis du refuge avant l'aube hier, malgré l'alerte météo." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "新闻报道中的条件式过去时", "status": "unchecked" }],
+      "from": ["F-23", "F-24", "A-16", "O-16"],
+      "cross": {
+        "topic": "conditionnel-passe-unconfirmed",
+        "owner": { "point": "cond-incertain", "rule": "incertain-passe" },
+        "peers": [{ "point": "cond-passe", "rule": "cp-unconfirmed" }]
+      }
+    },
+    {
+      "id": "cp-unconfirmed-passive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-unconfirmed",
+      "claim": "未证实过去消息的被动语态用 aurait / auraient été + 过去分词，été 不变，实义分词随主语配合。",
+      "cue": "été 保持不变，实义过去分词随主语性数配合",
+      "examples": ["{p:D'après} les enquêteurs, trois œuvres {v:auraient été} dérob{a:ées} durant la nuit."],
+      "drills": [
+        { "s": "Selon plusieurs sources locales, trois tableaux anciens auraient été volés au musée la nuit dernière." },
+        { "s": "D'après des informations non confirmées, la façade du théâtre aurait été endommagée par l'orage d'hier." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La conjugaison pour tous", "topic": "条件式过去时被动语态", "status": "unchecked" }],
+      "from": ["F-25", "A-16", "O-16"]
+    },
+    {
+      "id": "cp-aurais-du-vs-ai-du-core",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-aurais-du-vs-ai-du",
+      "claim": "区分 aurais dû（本该做却没做或预期落空）与 ai dû（过去不得不做了，或据线索推断想必做了）。",
+      "cue": "分清责备遗憾、预期落空与既成事实/推断",
+      "examples": [
+        "J'{v:aurais dû} vérifier la date avant d'acheter le billet.",
+        "Le train était annulé : j'{v:ai dû} prendre le bus de nuit.",
+        "Ses clés sont restées sur la table : il {v:a dû} partir très vite."
+      ],
+      "drills": [
+        { "s": "Le dernier métro venait de partir : j'ai dû rentrer à pied sous une pluie battante." },
+        { "s": "Regarde ton bureau, tes lunettes ne sont plus là : tu as dû les laisser dans la salle de réunion." },
+        { "s": "Je regrette vraiment mon silence lors de la séance d'hier : j'aurais dû défendre mon collègue devant les associés." },
+        { "s": "La porte de la cave a été fracturée cette nuit : quelqu'un a dû forcer la serrure." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 复合过去时与条件式过去时的语义对立", "status": "unchecked" }],
+      "from": ["F-20", "A-14", "O-14"],
+      "cross": {
+        "topic": "ai-du-vs-aurais-du",
+        "owner": { "point": "cond-passe", "rule": "cp-aurais-du-vs-ai-du" },
+        "peers": [{ "point": "modaux", "rule": "devoir-cond-past" }]
+      }
+    },
+    {
+      "id": "cp-aurais-du-err-ai-du",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cp-aurais-du-vs-ai-du",
+      "claim": "表达因没做到而愧疚或责备时，须用条件式过去时 aurais dû，不能误用复合过去时 ai dû。",
+      "cue": "表达没做到而愧疚或责备，须用条件式过去时",
+      "examples": ["J'{v:aurais dû} vérifier la date avant d'acheter le billet."],
+      "wrong": ["J'ai dû te prévenir, je suis désolé."],
+      "drills": [{ "s": "Tu as signé sans même lire les conditions de résiliation ; tu as dû vérifier la durée du préavis !" }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "aurais dû 与 ai dû 的常见混淆", "status": "unchecked" }],
+      "from": ["F-20", "O-14"]
+    },
+    {
+      "id": "cp-mixed-past-to-present",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-mixed-hypothese",
+      "claim": "过去因带来现在果（常带 aujourd'hui / maintenant 时间锚），用「si + 愈过去时 → 条件式现在时」。",
+      "cue": "过去没做的事影响到现在",
+      "examples": ["{k:Si} j'{v:avais étudié} le droit, je {v:serais} avocat aujourd'hui."],
+      "drills": [
+        { "s": "Si j'avais fait des études de médecine, je serais médecin aujourd'hui." },
+        { "s": "Si j'avais accepté ce poste à Genève en 2018, j'aurais habité en Suisse aujourd'hui." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "混合假设：过去条件与现在结果", "status": "unchecked" }],
+      "from": ["F-26", "F-28", "A-07", "O-17"],
+      "cross": {
+        "topic": "mixed-hypothesis",
+        "owner": { "point": "cond-passe", "rule": "cp-mixed-hypothese" },
+        "peers": [{ "point": "plus-que-parfait", "rule": "pqp-mixed-regret" }]
+      }
+    },
+    {
+      "id": "cp-mixed-trait-to-past",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-mixed-hypothese",
+      "claim": "现在或一贯特质导致过去某次后果（常带 hier / l'été dernier 时间锚），用「si + 未完成过去时 → 条件式过去时」。",
+      "cue": "某种一贯的性格、状态或能力导致过去那次具体后果",
+      "examples": [
+        "{k:Si} j'{v:étais} moins distrait, je n'{v:aurais} pas {v:oublié} mes clés hier.",
+        "{k:S'}il {v:était} plus prudent, il n'{v:aurait} pas {v:signé} ce document sans avis juridique."
+      ],
+      "drills": [
+        { "s": "Si Romain était moins timide, il aurait osé poser sa question lors de la conférence d'hier." },
+        { "s": "Si Claire était plus organisée, elle n'aurait pas égaré son passeport avant le vol d'hier." },
+        { "s": "Si tu parlais couramment l'allemand, tu aurais obtenu ce poste à Munich l'été dernier." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "混合假设：一贯状态与过去结果", "status": "unchecked" }],
+      "from": ["F-27", "F-28", "A-07", "O-18"]
+    },
+    {
+      "id": "cp-au-cas-ou-norm",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-au-cas-ou",
+      "claim": "规范书面语与考试要求 au cas où 后接条件式：防备未来风险用条件式现在时，防备先前已然风险用条件式过去时。",
+      "cue": "条件式现在时防备未来可能发生的风险",
+      "examples": [
+        "{k:Au cas où} tu {v:aurais} un problème demain, appelle-moi tout de suite.",
+        "Je te renvoie le dossier, {k:au cas où} tu n'{v:aurais} pas {v:reçu} mon premier courriel."
+      ],
+      "drills": [
+        { "s": "Note mon numéro personnel, au cas où le standard ne répondrait pas ce soir." },
+        { "s": "Je laisse un double des clés à l'accueil, au cas où tu aurais oublié les tiennes à la maison ce matin." },
+        { "s": "Je vous résume les nouvelles consignes, au cas où vous auriez manqué la réunion d'hier." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "au cas où 后的语式与时态选择", "status": "unchecked" }],
+      "from": ["F-29", "A-10", "O-20"],
+      "cross": {
+        "topic": "au-cas-ou-conditionnel",
+        "owner": { "point": "hypothese-systeme", "rule": "hyp-conjs-cond" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-au-cas-ou" },
+          { "point": "cond-passe", "rule": "cp-au-cas-ou" }
+        ]
+      }
+    },
+    {
+      "id": "cp-au-cas-ou-err-ind",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cp-au-cas-ou",
+      "claim": "规范书面语与考试中，au cas où 后须接条件式，不能照 si 类推接直陈式现在时或虚拟式。",
+      "cue": "规范书面和考试中，au cas où 后接条件式",
+      "examples": ["{k:Au cas où} tu {v:aurais} un problème demain, appelle-moi tout de suite."],
+      "wrong": ["Au cas où tu as besoin d'aide demain, appelle-moi."],
+      "drills": [{ "s": "Préparez une version imprimée de votre présentation, au cas où le projecteur soit en panne." }],
+      "refs": [{ "source": "oqlf", "title": "Banque de dépannage linguistique : Au cas où", "topic": "au cas où 规范语式与常见误用", "status": "unchecked" }],
+      "from": ["F-30", "O-20"]
+    },
+    {
+      "id": "cp-au-cas-ou-oral",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-au-cas-ou",
+      "claim": "日常口语里也听得到 au cas où 后接直陈式，读到能认即可。",
+      "cue": "日常口语里也听得到 au cas où 后接直陈式",
+      "examples": ["À l'oral : « Garde mon numéro {k:au cas où} tu {v:as} besoin d'aide. »"],
+      "drills": [{ "s": "À l'oral, un collègue te dit : « Prends un parapluie au cas où il pleut ce soir. »" }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "au cas où 口语直陈式变体", "status": "unchecked" }],
+      "from": ["F-31", "O-20"]
+    },
+    {
+      "id": "cp-dans-lhypothese-ou",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-au-cas-ou",
+      "claim": "偏书面的 dans l'hypothèse où 同样接条件式，不接虚拟式。",
+      "cue": "偏书面的 {k:dans l'hypothèse où}",
+      "examples": ["{k:Dans l'hypothèse où} la réunion {v:serait} reportée, nous vous préviendrions."],
+      "drills": [
+        { "s": "Dans l'hypothèse où l'accord serait rejeté par le Parlement, le gouvernement présenterait un nouveau texte." },
+        { "s": "Dans l'hypothèse où la salle soit indisponible demain, nous reporterions le colloque à la semaine suivante." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "dans l'hypothèse où 与条件式", "status": "unchecked" }],
+      "from": ["F-32"]
+    },
+    {
+      "id": "cp-cond-subj-conjs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-cond-subjonctif",
+      "claim": "à condition que、pourvu que 与 à moins que (+ ne) 后均接虚拟式，不接条件式或直陈式。",
+      "cue": "后面均接虚拟式，不接条件式或直陈式",
+      "examples": [
+        "Je viendrai {k:à condition que} tu {v:viennes} aussi.",
+        "Nous partirons demain, {k:pourvu que} la météo {v:soit} favorable.",
+        "Nous sortirons demain, {k:à moins qu'}il ne {v:pleuve}."
+      ],
+      "drills": [
+        { "s": "La banque acceptera le prêt à condition que l'entreprise fournisse des garanties solides." },
+        { "s": "La cérémonie aura lieu dans le jardin, à moins qu'il ne pleuve cet après-midi." },
+        { "s": "Nous pourrons organiser le concert en plein air, pourvu que la météo soit clémente samedi." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件连词与虚拟式", "status": "unchecked" }],
+      "from": ["F-33", "F-34", "O-21"]
+    },
+    {
+      "id": "cp-cond-subj-same-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-cond-subjonctif",
+      "claim": "主从句主语相同时，à condition que 与 à moins que 改用 à condition de / à moins de + 不定式。",
+      "cue": "当主从句主语相同时",
+      "examples": [
+        "Tu réussiras {k:à condition de} {v:travailler} régulièrement.",
+        "Il ne pourra pas s'inscrire, {k:à moins de} {v:présenter} un justificatif."
+      ],
+      "drills": [
+        { "s": "Tu ne pourras pas obtenir ce visa, à moins de fournir une attestation d'hébergement." },
+        { "s": "Je peux accepter cette mission à condition de travailler à distance deux jours par semaine." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "同主语条件不定式短语", "status": "unchecked" }],
+      "from": ["F-35"]
+    },
+    {
+      "id": "cp-suppose-admet-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-suppose-admet",
+      "claim": "议论文中 en admettant que 与 à supposer que 姑且假定前提，后接虚拟式现在时或过去时。",
+      "cue": "姑且假定某个前提再推演后果",
+      "examples": [
+        "{k:En admettant qu'}il {v:ait} raison, la décision reste prématurée.",
+        "{k:À supposer qu'}ils {v:aient accepté} l'offre, le calendrier resterait très serré."
+      ],
+      "drills": [
+        { "s": "En admettant qu'il ait raison, que faisons-nous ?" },
+        { "s": "À supposer que ce scénario se produise, notre équipe dispose déjà d'un plan d'urgence." },
+        { "s": "À supposer que les associés aient accepté cette clause hier, le contrat resterait fragile." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "假设性连词短语与虚拟式", "status": "unchecked" }],
+      "from": ["F-36"]
+    },
+    {
+      "id": "cp-suppose-pour-peu",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-suppose-admet",
+      "claim": "偏正式书面语的 pour peu que 与 si tant est que 均接虚拟式，读到能认即可。",
+      "cue": "同样接虚拟式，读到能认即可",
+      "examples": [
+        "{k:Pour peu que} le temps se {v:maintienne}, la récolte sera bonne.",
+        "{k:Si tant est que} ce projet {v:aboutisse}, il faudra plusieurs années."
+      ],
+      "drills": [
+        { "s": "Pour peu que le vent faiblisse cet après-midi, la traversée pourra avoir lieu." },
+        { "s": "Si tant est que cette réforme aboutisse cette année, ses effets resteront graduels." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "pour peu que 与 si tant est que", "status": "unchecked" }],
+      "from": ["F-52"]
+    },
+    {
+      "id": "cp-without-clause-prep",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-without-clause",
+      "claim": "sans / avec + 名词以及换位表达 à ta place 在过去语境下代替 si 从句，主句配条件式过去时。",
+      "cue": "在过去语境下配合条件式过去时引出假设结果",
+      "examples": [
+        "{p:Sans} ton aide, je n'{v:aurais} pas {v:réussi}.",
+        "{p:Avec} un peu plus de temps hier, nous {v:aurions terminé} ce dossier.",
+        "Hier, {k:à ta place}, je n'{v:aurais} pas {v:accepté} cette offre."
+      ],
+      "drills": [
+        { "s": "Sans ton aide, nous n'aurions jamais réussi." },
+        { "s": "Hier, à ta place, je n'aurais pas accepté cette offre." },
+        { "s": "Nous avons dû nous arrêter au dernier chapitre : avec davantage de temps hier après-midi, nous aurions terminé la relecture de tout le manuscrit." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无 si 从句的条件表达（介词短语）", "status": "unchecked" }],
+      "from": ["F-37", "F-38", "A-08", "O-19"],
+      "cross": {
+        "topic": "condition-without-si",
+        "owner": { "point": "hypothese-systeme", "rule": "hyp-no-clause-prep" },
+        "peers": [
+          { "point": "conditionnel", "rule": "cond-without-si" },
+          { "point": "cond-passe", "rule": "cp-without-clause" }
+        ]
+      }
+    },
+    {
+      "id": "cp-without-clause-sinon",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-without-clause",
+      "claim": "sinon / autrement 承接前文已知事实并隐含相反前提，配条件式过去时引出过去反事实后果。",
+      "cue": "承接前文已知事实、隐含相反前提",
+      "examples": [
+        "Il a freiné à temps, {k:sinon} nous {v:aurions percuté} le mur.",
+        "La mairie a renforcé la digue en automne ; {k:autrement}, le quai {v:aurait été} inondé."
+      ],
+      "drills": [
+        { "s": "Heureusement que le voisin a senti la fumée, sinon l'immeuble entier aurait brûlé." },
+        { "s": "La mairie a réparé la digue en automne ; autrement, le quartier aurait subi de graves inondations en décembre." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "sinon 与 autrement 的隐含假设", "status": "unchecked" }],
+      "from": ["F-39", "A-09", "O-19"]
+    },
+    {
+      "id": "cp-without-clause-en-cas-de",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-without-clause",
+      "claim": "en cas de + 名词多配直陈式或命令式，用于现实应急规定而非过去反事实假设。",
+      "cue": "多配直陈式或命令式",
+      "examples": ["{p:En cas de} panne, contactez le service technique."],
+      "drills": [{ "s": "En cas de retard supérieur à deux heures, les passagers ont droit à un remboursement." }],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "en cas de 与 au cas où 的句法区别", "status": "unchecked" }],
+      "from": ["F-40"]
+    },
+    {
+      "id": "cp-without-clause-gerondif",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-without-clause",
+      "claim": "主语相同时，副动词（en + 现在分词）可替代 si 条件从句，配条件式过去时表达过去反事实。",
+      "cue": "同主语时可用副动词",
+      "examples": ["{k:En} {v:partant} dix minutes plus tôt, nous {v:aurions attrapé} ce train."],
+      "drills": [{ "s": "Si nous étions partis vingt minutes plus tôt, nous aurions évité les embouteillages." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副动词表达条件", "status": "unchecked" }],
+      "from": ["F-41"]
+    },
+    {
+      "id": "cp-without-clause-juxtaposed",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-without-clause",
+      "claim": "两个并列的条件式过去时可直接替代 si 从句构成隐含前提与过去结果，对话与书面语中均可见。",
+      "cue": "两个并列的条件式直接替代 si 从句",
+      "examples": ["Tu m'{v:aurais appelé}, je {v:serais venu} tout de suite."],
+      "drills": [
+        { "s": "Tu m'aurais prévenu la veille, j'aurais libéré ma matinée pour t'accompagner." },
+        { "s": "Tu m'aurais appelé hier soir, je serais venu t'aider à déménager." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "并列条件式表达假设", "status": "unchecked" }],
+      "from": ["F-42", "A-09", "O-22"]
+    },
+    {
+      "id": "cp-expectation-unmet",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-polite-expect-valu",
+      "claim": "aurait dû + 不定式用于时刻或安排时，表示按理早已该发生却落空，区别于对人的责备与 a dû 的事实推断。",
+      "cue": "表示「按理当时早该发生却落空」",
+      "examples": ["Le train {v:aurait dû} arriver à midi, mais il a trente minutes de retard."],
+      "drills": [{ "s": "Le train de Lyon aurait dû arriver à midi quinze, mais il est encore bloqué en gare." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "devoir 条件式过去时表示预期落空", "status": "unchecked" }],
+      "from": ["F-19", "A-14"]
+    },
+    {
+      "id": "cp-polite-request",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "cp-polite-expect-valu",
+      "claim": "在服务或正式交际中，j'aurais voulu 可作更柔和的委婉请求，需结合语境与过去未实现心愿区分。",
+      "cue": "更柔和的委婉请求",
+      "examples": ["Bonjour, j'{v:aurais voulu} un renseignement sur les abonnements annuels."],
+      "drills": [{ "s": "Bonjour madame, j'aurais voulu obtenir une attestation de scolarité pour mon fils." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式过去时的礼貌缓和用法", "status": "unchecked" }],
+      "from": ["F-21", "A-15"]
+    },
+    {
+      "id": "cp-impersonal-fallu-valu",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-polite-expect-valu",
+      "claim": "无人称结构 il aurait fallu / il aurait mieux valu 后接不定式，或接 que + 虚拟式，表达事后权衡的遗憾。",
+      "cue": "后接不定式，或接 {k:que} + 虚拟式",
+      "examples": [
+        "Il {v:aurait mieux valu} réserver les billets dès la semaine dernière.",
+        "Il {v:aurait fallu} {k:que} le comité {v:publie} le calendrier plus tôt."
+      ],
+      "drills": [
+        { "s": "Nous avons signé trop vite et la facture a doublé : il aurait mieux valu demander un second devis." },
+        { "s": "Les délais étaient trop courts : il aurait fallu que le comité publie l'appel un mois plus tôt." },
+        { "s": "Après cette panne, il aurait mieux valu que nous prévenions les clients dès le matin." }
+      ],
+      "refs": [{ "source": "bescherelle", "title": "La grammaire pour tous", "topic": "il aurait fallu / mieux valu 的结构", "status": "unchecked" }],
+      "from": ["F-22", "O-15"]
+    },
+    {
+      "id": "cp-quand-bien-meme",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "cp-concessive-comme-si",
+      "claim": "让步假设连词 quand bien même 偏书面，后接条件式过去时（或现在时），主句也配条件式。",
+      "cue": "后面直接接条件式过去时",
+      "examples": ["{k:Quand bien même} il {v:aurait accepté}, le projet n'aurait pas abouti."],
+      "drills": [{ "s": "Quand bien même les négociateurs auraient prolongé la séance hier, aucun accord n'aurait été signé." }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "quand bien même 与条件式", "status": "unchecked" }],
+      "from": ["F-50", "A-20", "O-25"]
+    },
+    {
+      "id": "cp-comme-si-pqp",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "cp-concessive-comme-si",
+      "claim": "comme si 遵循条件 si 的限制，不接条件式；表达过去反事实比喻时须接愈过去时。",
+      "cue": "像条件 si 一样不接条件式",
+      "examples": [
+        "Il parle de ce pays {k:comme s'}il y {v:avait vécu} dix ans.",
+        "Elle réagit {k:comme si} rien ne s'{v:était passé} hier."
+      ],
+      "drills": [
+        { "s": "Il décrit cette ville avec tant de précision, comme s'il y avait vécu pendant des années." },
+        { "s": "Ce matin, elle m'a salué comme si rien ne s'était passé lors de notre dispute d'hier." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "comme si 的时态限制", "status": "unchecked" }],
+      "from": ["F-51", "A-20", "O-25"]
+    },
+    {
+      "id": "cp-comme-si-err-cond",
+      "kind": "error",
+      "strength": "must",
+      "rule": "cp-concessive-comme-si",
+      "claim": "comme si 后不能套用条件式过去时，须改为愈过去时。",
+      "cue": "像条件 si 一样不接条件式",
+      "examples": ["Il parle de ce pays {k:comme s'}il y {v:avait vécu} dix ans."],
+      "wrong": ["Il parle de cette affaire comme s'il aurait assisté à la réunion."],
+      "drills": [{ "s": "Il parle de cette affaire comme s'il aurait assisté à la réunion d'hier." }],
+      "refs": [{ "source": "oqlf", "title": "Banque de dépannage linguistique : Comme si", "topic": "comme si 误用条件式", "status": "unchecked" }],
+      "from": ["F-51", "O-25"]
+    },
+    {
+      "id": "cp-et-que-mood-variation",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-et-que",
+      "claim": "两个条件 si 并列且第二个改用 et que 时，传统书面接虚拟式、现代法语中也常见直陈式，读到能认即可。",
+      "cue": "传统书面规范在 et que 后接虚拟式，现代法语中也常见直陈式",
+      "examples": [
+        "{k:Si} tu viens {k:et qu'}il {v:fasse} beau, nous irons à la plage.",
+        "{k:Si} le dossier arrive demain {k:et que} nous {v:avons} le temps, nous le validerons."
+      ],
+      "drills": [
+        { "s": "Si le texte est voté ce mois-ci et que le décret vienne préciser ses modalités, la mesure entrera en vigueur en janvier." },
+        { "s": "Si le dossier arrive demain et que nous avons le temps de le relire, nous le validerons vendredi." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "que 替代第二个 si 时的语式分布", "status": "unchecked" }],
+      "from": ["F-43", "O-23"]
+    },
+    {
+      "id": "cp-et-que-repeat-si",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-et-que",
+      "claim": "并列条件从句重复写两个 si（si … et si …）时两半均用直陈式，与改用 et que 形成对照，读到能认。",
+      "cue": "重复写两个 si 后均用直陈式",
+      "examples": [
+        "{k:Si} tu passes par Lyon {k:et si} tu {v:as} une heure libre, appelle-moi."
+      ],
+      "drills": [
+        { "s": "Si tu passes par Lyon et si tu as une heure libre vendredi, nous déjeunerons ensemble." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "重复 si 并列条件从句的直陈式用法", "status": "unchecked" }],
+      "from": ["A-11"]
+    },
+    {
+      "id": "cp-et-que-no-cond",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "cp-si-past",
+      "claim": "代替第二个条件 si 的 et que 仍受条件从句限制，后面不可接条件式。",
+      "cue": "仍受条件从句限制，后面不可接条件式",
+      "examples": [
+        "{k:Si} les travaux avancent bien {k:et que} la salle {v:soit} prête vendredi, nous ouvrirons samedi."
+      ],
+      "drills": [
+        { "s": "Si les travaux avancent bien et que la salle soit prête vendredi, nous ouvrirons dès samedi." },
+        { "s": "Si tu passes par Nantes et que tu as une heure libre jeudi, nous déjeunerons ensemble." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "et que 代替条件 si 不接条件式", "status": "unchecked" }],
+      "from": ["F-44"]
+    },
+    {
+      "id": "cp-future-in-past-shift",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cp-future-in-past",
+      "claim": "过去时转述主句下的间接引语中，原话先将来时退格为条件式过去时，读到能认。",
+      "cue": "在间接引语中退格为条件式过去时",
+      "examples": ["Il a assuré qu'il {v:aurait terminé} le rapport avant midi."],
+      "drills": [
+        { "s": "Lundi dernier, le chef de chantier a assuré qu'il aurait terminé la toiture avant vendredi soir." },
+        { "s": "Le maire a déclaré au printemps que les travaux auraient pris fin avant l'automne." }
+      ],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "间接引语中先将来时退格为过去将来完成时", "status": "unchecked" }],
+      "from": ["F-45"],
+      "cross": {
+        "topic": "futur-anterieur-indirect-shift",
+        "owner": { "point": "futur-anterieur", "rule": "fa-indirect-shift" },
+        "peers": [{ "point": "cond-passe", "rule": "cp-future-in-past" }]
+      }
+    },
+    {
+      "id": "cp-future-in-past-non-counterfactual",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "cp-future-in-past",
+      "claim": "间接引语退格得到的条件式过去时仅表示过去视角下的将来完成，并不带反事实假设或遗憾意味，读到能认。",
+      "cue": "并不带反事实假设或遗憾意味",
+      "examples": ["Elle pensait que les invités {v:seraient} déjà {v:partis} à minuit."],
+      "drills": [{ "s": "En arrivant à la gare vers 22 h, elle pensait que les invités seraient déjà partis depuis longtemps." }],
+      "refs": [{ "source": "riegel", "title": "Grammaire méthodique du français", "topic": "条件式的时间值与语式值区分", "status": "unchecked" }],
+      "from": ["A-17"]
+    },
+    {
+      "id": "cp-on-aurait-dit-impression",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "cp-on-aurait-dit",
+      "claim": "固定说法 On aurait dit + 名词 / que + 未完成过去时描绘过去场景的主观印象（「简直像是……」），区别于转述他人发言，读到能认。",
+      "cue": "描绘过去场景给人的强烈主观印象",
+      "examples": [
+        "Dans ce brouillard épais, on {v:aurait dit} un décor de cinéma.",
+        "À le voir courir, on {v:aurait dit} qu'il {v:fuyait} quelqu'un."
+      ],
+      "drills": [
+        { "s": "Dans ce brouillard épais hier soir, on aurait dit un décor de film ancien." },
+        { "s": "À le voir courir hier soir, on aurait dit qu'il fuyait quelqu'un." }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "on aurait dit 比喻惯用语", "status": "unchecked" }],
+      "from": ["F-46", "A-18"]
+    },
+    {
+      "id": "cp-qui-laurait-cru",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-on-aurait-dit",
+      "claim": "Qui l'aurait cru ? 类条件式过去时反问句常用来表达惊叹，读到能认。",
+      "cue": "条件式过去时反问句常用来表达惊叹",
+      "examples": ["{c:Qui} l'{v:aurait cru} il y a encore dix ans ?"],
+      "drills": [{ "s": "Qui l'aurait cru il y a dix ans, quand ce quartier était encore désert ?" }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式过去时反问惊叹句", "status": "unchecked" }],
+      "from": ["F-49"]
+    },
+    {
+      "id": "cp-literary-second-form-identity",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-literary-second-form",
+      "claim": "古典文学第二形式 eût / fût + 过去分词在主从句中身份不同：si 后是虚拟式愈过去时，主句才是条件式过去时第二形式，读到能认。",
+      "cue": "须分清主从句身份",
+      "examples": [
+        "{k:S'}il l'{v:eût su}, il {v:fût venu} sans tarder.",
+        "On {v:eût dit} une ville endormie depuis des siècles."
+      ],
+      "drills": [
+        { "s": "Dans un roman du XIXe siècle : « S'il l'eût su, il fût venu sans tarder. »" },
+        { "s": "Dans un texte classique : « On eût dit une ville endormie depuis des siècles. »" }
+      ],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式过去时第二形式与虚拟式愈过去时", "status": "unchecked" }],
+      "from": ["F-47", "F-48", "A-19", "O-24"]
+    },
+    {
+      "id": "cp-literary-inversion-eut-il",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "cp-literary-second-form",
+      "claim": "文学语体中可用倒装 Eût-il su… 省略 si 引出过去反事实条件，读到能认。",
+      "cue": "省略 si 的倒装形式",
+      "examples": ["{v:Eût-il su} la vérité, il n'{v:eût} pas {v:agi} autrement."],
+      "drills": [{ "s": "Dans un récit littéraire : « Eût-il su la vérité, il n'eût pas agi autrement. »" }],
+      "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "条件式过去时第二形式的文学倒装", "status": "unchecked" }],
+      "from": ["O-24"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-cp-et-que-recognize",
+      "topic": "cp-et-que 语式口径与旧题处理",
+      "positions": {
+        "fable": "原讲义称 et que 现代也常见直陈式，但保留了把直陈式判错的选择题与只收虚拟式的键入/转换题",
+        "astra": "加「书面」提示消不掉现代直陈式合法的歧义，应 drop 旧题并另出不判直陈错的识读题",
+        "opus": "现代法语 et que 后虚拟与直陈均可，规则留 detail、考点降 recognize，避免判罚合法直陈式"
+      },
+      "ruling": "cp-et-que 留在 detail，仅保留 et que 语式变体与重复 si 两条 recognize 考点及 3 道原句正确识读题；按裁决 1 将判错条件式的 cp-et-que-no-cond（F-44）与两道排除条件式（不排斥直陈式）的选择题挂到非 detail 规则 cp-si-past 并定为 must；drop 原有 4 道把直陈判错或强制产出虚拟式的旧题。",
+      "reason": "严格满足裁决 1（*et que + 条件式须挂非 detail 规则的 must），同时消除讲义与练习口径矛盾并保留正文对「虚拟式」「直陈式」「条件式」三词的锁定表述。",
+      "items": ["cp-et-que-mood-variation", "cp-et-que-repeat-si", "cp-et-que-no-cond"],
+      "candidates": ["F-43", "F-44", "A-11", "O-23"]
+    },
+    {
+      "id": "dec-cp-au-cas-ou-register",
+      "topic": "au cas où 正误卡与口语直陈式变体口径",
+      "positions": {
+        "fable": "原正误卡写「不用直陈式现在时」，未区分规范书面与口语",
+        "opus": "应与 conditionnel#cond-au-cas-ou 一致：规范/考试用条件式为 must，口语直陈式为 recognize，卡加可见时间锚 demain"
+      },
+      "ruling": "正误卡改写为含时间锚 demain 的规范/考试口径并说明口语也听得到直陈式，单列 recognize 考点与口语原句正确改错题。",
+      "reason": "与已合入的 conditionnel 清单和 futur#quand-futur 先例完全统一，避免把口语变体说成绝对语病。",
+      "items": ["cp-au-cas-ou-norm", "cp-au-cas-ou-err-ind", "cp-au-cas-ou-oral"],
+      "candidates": ["F-29", "F-30", "F-31", "O-20"]
+    },
+    {
+      "id": "dec-cp-juxtaposed-and-si-boundary",
+      "topic": "并列条件式语域与 si 三搭配归属",
+      "positions": {
+        "fable": "原讲义把并列条件式标为口语专属，并在本点列出完整 si 三搭配",
+        "opus": "并列条件式在书面语中也可见，不写成口语专属；si 三搭配总体系归 hypothese-systeme，本点主讲过去反事实一支"
+      },
+      "ruling": "cp-without-clause 删去并列条件式「口语专属」表述；cp-si-three 明确总体系见 hypothese-systeme、本点聚焦过去反事实；新立 condition-without-si cross 由 hypothese-systeme#hyp-no-clause-prep 主讲。",
+      "reason": "法语语域更准确，跨点职责边界清晰。",
+      "items": ["cp-si-three-overview", "cp-without-clause-prep", "cp-without-clause-juxtaposed"],
+      "candidates": ["F-13", "F-42", "O-22"]
+    },
+    {
+      "id": "dec-cp-candidate-o22-and-cross",
+      "topic": "候选 O-22 压缩与本批双端 cross 取舍",
+      "positions": {
+        "fable": "O-22 原文「并列条件式代 si（Tu m'aurais appelé, je serais venu）」为 45 字超限；另可选接通 cond-passe 与 futur-anterieur 的 aurai/aurais 及间接引语退格互链",
+        "astra": "保留原意压缩至 40 字以内，并把 cond-passe 与 futur-anterieur 同批共享的两处边界直接双端互链"
+      },
+      "ruling": "O-22 压缩为「并列条件式代 si（如 Tu m'aurais appelé…）」（33 字）；启用 aurai-vs-aurais 与 futur-anterieur-indirect-shift 两个双端 cross topic，discours-indirect 侧留待 9c 补齐。",
+      "reason": "满足候选 40 字上限且本批即可完成 cond-passe 与 futur-anterieur 的机械互链校验。",
+      "items": ["cp-without-clause-juxtaposed", "cp-formation-aurais-vs-aurai", "cp-future-in-past-shift"],
+      "candidates": ["F-09", "F-45", "O-06", "O-22"]
+    }
+  ]
+}
