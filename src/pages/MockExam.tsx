@@ -4,7 +4,7 @@ import { ready, useAiConfig } from "../ai/config";
 import { assessRecording } from "../ai/pronunciation";
 import { debateQuestion, gradeEssay, gradeSpeaking } from "../ai/tasks";
 import { speakerVoices } from "../ai/tts";
-import { useGrammar } from "../atlas/grammar";
+import { useGrammarMeta } from "../atlas/grammar";
 import { stopAudio } from "../lib/audio";
 import { countWords, CRITERIA, ESSAY_TASKS, totalScore, type EssayTask } from "../lib/essay";
 import { BETWEEN_PLAYS, clock, FORM_SPEC, READ_MINUTES, SPEAK_CRITERIA, SPEAK_TIMES, SPEAKING_SUBJECTS, type DebateTurn, type SpeakingSubject } from "../lib/exam";
@@ -41,7 +41,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
   const ai = useAiConfig();
   const hasAi = ready.text(ai);
   const azure = ready.tts(ai);
-  const { data: grammar } = useGrammar();
+  const { data: grammar } = useGrammarMeta();
   const settings = useStore((s) => s.settings) as { targetScore?: number };
   const target = typeof settings.targetScore === "number" && settings.targetScore >= 50 ? settings.targetScore : 75;
   const progress = useStoreShallow((s) => ({
@@ -103,8 +103,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
   const listenPapers = useMemo(() => PRESET_PAPERS.filter((p) => p.kind === "listen"), []);
   const readPapers = useMemo(() => PRESET_PAPERS.filter((p) => p.kind === "read"), []);
   const paperOptions = useMemo(() => mockPaperOptions(listenPapers, readPapers), [listenPapers, readPapers]);
-  const points = useMemo(() => (grammar?.points ?? []).map((p) => ({ id: p.id, title: p.title })), [grammar]);
-  const pointTitle = useMemo(() => new Map(points.map((p) => [p.id, p.title])), [points]);
+  const pointTitle = useMemo(() => new Map((grammar?.points ?? []).map((p) => [p.id, p.title])), [grammar]);
   const coHeard = m?.coHeard ?? {};
   const toggleCeStrike = (optKey: string) => setCeStruck((s) => ({ ...s, [optKey]: !s[optKey] }));
 
@@ -356,20 +355,25 @@ export function MockExam({ onExit }: { onExit: () => void }) {
     const task: EssayTask = ESSAY_TASKS.find((t) => t.id === m.peTaskId) ?? ESSAY_TASKS.find((t) => t.level === "B2")!;
     if (!m.peText.trim() && !fromTimeout) return;
     if (hasAi && m.peText.trim()) {
+      if (poBusy) return;
+      const c = new AbortController();
+      ctrl.current = c;
       setPoBusy(true);
       try {
-        const fb = await gradeEssay({ task, text: m.peText, points });
+        const fb = await gradeEssay({ task, text: m.peText }, c.signal);
+        if (c.signal.aborted) return;
         saveEssay({ task: task.id, text: m.peText, fb, level: task.level });
         const sc = totalScore(fb);
         writtenTimer.stop();
         update({ peFb: fb, peScore: sc, stage: "break_po" });
       } catch (err) {
+        if (c.signal.aborted) return;
         toast((err as Error).message || "AI 批改失败，改用对照范文自评", "warn");
         saveEssay({ task: task.id, text: m.peText, level: task.level });
         writtenTimer.stop();
         update({ stage: "pe_grade" });
       } finally {
-        setPoBusy(false);
+        if (ctrl.current === c) setPoBusy(false);
       }
       return;
     }
@@ -699,7 +703,6 @@ export function MockExam({ onExit }: { onExit: () => void }) {
             subject,
             transcript: cur.poSaid,
             turns: answeredTurns,
-            points,
             monologueWords: countWords(cur.poSaid),
             monologueSec: cur.poMonologueSec ?? Math.max(0, poTalkTake?.seconds ?? 0),
             debateSec,
@@ -708,6 +711,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
           },
           c.signal,
         );
+        if (c.signal.aborted) return;
         if (fb.corrections.length) saveSpeakingCorrections(subject.title, fb.corrections);
         update({ poFb: fb, poTyped: finalTyped, poPhono: autoPhono !== null ? autoPhono : cur.poPhono, poDebateSec: debateSec, stage: "po_grade" });
       } catch (err) {
@@ -715,7 +719,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
         toast((err as Error).message || "口语批改失败，改用自评量表", "warn");
         update({ poFb: null, ...(autoPhono !== null ? { poSelf: { ...cur.poSelf, phono: cur.poSelf.phono ?? autoPhono } } : {}), poDebateSec: debateSec, stage: "po_grade" });
       } finally {
-        setPoBusy(false);
+        if (ctrl.current === c) setPoBusy(false);
       }
       return;
     }
