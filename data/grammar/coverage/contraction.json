@@ -461,7 +461,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词原形前的代词 le / les 不缩合", "status": "unchecked" }
       ],
-      "from": ["F-15", "A-03"]
+      "from": ["F-15", "A-03"],
+      "cross": {
+        "topic": "pronoun-no-contract-inf",
+        "owner": { "point": "contraction", "rule": "pronoun-no-contract" },
+        "peers": [{ "point": "pronoms-objet", "rule": "obj-place-inf" }]
+      }
     },
     {
       "id": "pronoun-no-contract-du-voir-err",
