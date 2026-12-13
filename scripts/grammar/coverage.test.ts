@@ -2052,8 +2052,9 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
     "subj-indicatif": { total: 50, preferred: 5, recognize: 6 },
     "subj-passe": { total: 34, preferred: 2, recognize: 4 },
   };
+  // Round-1 rework R7 expanded SI to cover every parallel branch and two-sided contrast; stays <= 200 (explained in PR draft).
   const newDrillRanges: Record<(typeof batch)[number], [number, number]> = {
-    "subj-indicatif": [60, 85],
+    "subj-indicatif": [60, 120],
     "subj-passe": [40, 65],
   };
   const origRules: Record<(typeof batch)[number], readonly string[]> = {
@@ -2138,7 +2139,10 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
 
   const ids = (prefix: string, count: number) =>
     Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
-  const MOOD_TENSE_LEAK = /虚拟式|直陈式|条件式|先将来时|简单将来时|将来时|复合过去时|未完成过去时|愈过去时|现在时|过去时/u;
+  const MOOD_TENSE_LEAK =
+    /虚拟|直陈|条件式|先将来|简单将来|将来时|复合过去|未完成过去|未完成时|愈过去|简单过去|现在时|过去时|subjonctif|indicatif|conditionnel|imparfait|futur|passé/iu;
+  const FIX_ANSWER_LEAK = /读到能认|能认即可|原句正确/u;
+  const FIX_QUESTION_RE = /(?:对吗|正确吗|可接受吗)？.*有错就改正/u;
 
   let totalNewDrills = 0;
   let totalChoice = 0;
@@ -2200,12 +2204,17 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
       assert.ok(ruleItems.length >= 2, `${id}/${rule.id}: expected >= 2 items, got ${ruleItems.length}`);
     }
 
-    // No duplicate drillIds across retained drills
+    // No duplicate drillIds across retained drills; check hint leaks & fix judgment questions across all retained drills
     const seenDrillIds = new Set<string>();
     for (const d of point.drills) {
       const did = drillId(id, d);
       assert.ok(!seenDrillIds.has(did), `${id}: duplicate drillId ${did} (${d.s})`);
       seenDrillIds.add(did);
+      assert.doesNotMatch(d.h ?? "", MOOD_TENSE_LEAK, `${id}: retained drill h leaks mood/tense: ${d.k === "x" ? d.q : d.s} (h=${d.h})`);
+      if (d.k === "f" && d.h) {
+        assert.doesNotMatch(d.h, FIX_ANSWER_LEAK, `${id}: fix drill h leaks answer: ${d.s} (h=${d.h})`);
+        assert.match(d.h, FIX_QUESTION_RE, `${id}: custom fix drill h must ask a judgment question: ${d.s} (h=${d.h})`);
+      }
     }
 
     // Every retained choice drill passes visible-clue check
@@ -2261,6 +2270,28 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
               `${id}: bad distractor tuple in ${plainS}`,
             );
             assert.equal(personLeak(m[2], tuple[0]), null, `${id}: person leak in ${plainS}: ${tuple[0]}`);
+            // Check clean word boundaries and French elision when substituting every distractor into the stem (R4)
+            const substituted = m[1] + tuple[0] + m[3];
+            assert.doesNotMatch(substituted, /\s{2,}/u, `${id}: double space after substituting ${tuple[0]} in ${plainS}`);
+            assert.doesNotMatch(substituted, /['’]\s/u, `${id}: space after apostrophe in ${substituted}`);
+            if (m[3].length > 0 && !/^(?:\s|[,.;:!?»])/u.test(m[3])) {
+              assert.doesNotMatch(
+                (tuple[0].slice(-1) || "") + m[3].slice(0, 1),
+                /[\p{L}][\p{L}]/u,
+                `${id}: glued word boundary after blank for ${tuple[0]} → ${substituted}`,
+              );
+            }
+            if (m[1].length > 0 && /[\p{L}]$/u.test(m[1])) {
+              assert.doesNotMatch(
+                tuple[0].slice(0, 1),
+                /^[\p{L}]/u,
+                `${id}: glued word boundary before blank for ${tuple[0]} → ${substituted}`,
+              );
+            }
+            const joinBefore = m[1].slice(-2) + tuple[0].slice(0, 2);
+            if (/['’][bcdfgjklmnpqrstvwxzç]/iu.test(joinBefore)) {
+              assert.fail(`${id}: invalid elision before consonant for ${tuple[0]} → ${substituted}`);
+            }
           }
           const built = point.drills.find(
             (d) =>
@@ -2313,7 +2344,7 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
   for (let i = 1; i <= 12; i++) {
     assert.ok(seenDecisions.has(`D${i}`), `3b decisions must cover D${i}`);
   }
-  assert.ok(totalNewDrills >= 100 && totalNewDrills <= 150, `3b total new drills=${totalNewDrills} not in 100..150`);
+  assert.ok(totalNewDrills >= 100 && totalNewDrills <= 200, `3b total new drills=${totalNewDrills} not in 100..200`);
   assert.ok(totalChoice / totalNewDrills >= 0.4, `3b choice ratio ${(totalChoice / totalNewDrills).toFixed(3)} < 0.4`);
   assert.ok(totalTyped / totalNewDrills >= 0.15, `3b typed ratio ${(totalTyped / totalNewDrills).toFixed(3)} < 0.15`);
   assert.ok(totalFix / totalNewDrills >= 0.15, `3b fix ratio ${(totalFix / totalNewDrills).toFixed(3)} < 0.15`);
@@ -2518,4 +2549,29 @@ test("3b coverage batch (subj-indicatif, subj-passe): contracts, pools, new dril
       assert.equal(checkTyped(ans, acc, ctx), "right", `${pt.id}: ${sentence} must accept « ${ans} »`);
     }
   }
+
+  // 8. Round-1 rework regressions: R1 (heureux + on rejects feminine plural), R3 (avant l'ouverture + terminer accepts both)
+  const onDrill = sp.drills.find(
+    (x) => x.k === "t" && x.s === "Mes chers amis, je suis heureux qu'on soit arrivés ensemble avant la pluie hier soir.",
+  );
+  assert.ok(onDrill && onDrill.k === "t", "R1: missing on agreement typed drill");
+  assert.deepEqual([...onDrill.a].sort(), ["soit arrivé", "soit arrivés"], "R1: accepted set must exclude feminine forms");
+  const onCtx = { before: onDrill.s.slice(0, onDrill.b[0]), after: onDrill.s.slice(onDrill.b[1]) };
+  for (const good of ["soit arrivés", "soit arrivé"]) {
+    assert.equal(checkTyped(good, onDrill.a, onCtx), "right", `R1: must accept « ${good} »`);
+  }
+  for (const bad of ["soit arrivées", "soit arrivée"]) {
+    assert.equal(checkTyped(bad, onDrill.a, onCtx), "wrong", `R1: must reject « ${bad} » when speaker is heureux`);
+  }
+
+  const deadlineDrill = sp.drills.find(
+    (x) => x.k === "t" && x.s === "Avant l'ouverture des portes à neuf heures, il faut que l'équipe ait terminé tous les préparatifs.",
+  );
+  assert.ok(deadlineDrill && deadlineDrill.k === "t", "R3: missing avant l'ouverture deadline typed drill");
+  assert.deepEqual([...deadlineDrill.a].sort(), ["ait terminé", "termine"], "R3: accepted set must include both ait terminé and termine");
+  const deadlineCtx = { before: deadlineDrill.s.slice(0, deadlineDrill.b[0]), after: deadlineDrill.s.slice(deadlineDrill.b[1]) };
+  for (const good of ["ait terminé", "termine"]) {
+    assert.equal(checkTyped(good, deadlineDrill.a, deadlineCtx), "right", `R3: must accept « ${good} »`);
+  }
+  assert.equal(checkTyped("aura terminé", deadlineDrill.a, deadlineCtx), "wrong", "R3: must reject futur antérieur");
 });

@@ -132,7 +132,7 @@
       "wrong": ["ayiez", "soyions"],
       "drills": [
         { "s": "Je suis désolé que vous soyiez venus pour rien ce matin." },
-        { "s": "Je suis ravi que vous ayez pu visiter cette exposition avant sa fermeture." },
+        { "s": "Je regrette que vous n'ayez pas pu venir." },
         { "s": "Bien que nous soyons arrivés en retard, on nous a laissés entrer." }
       ],
       "refs": [
@@ -145,13 +145,13 @@
       "kind": "condition",
       "strength": "must",
       "rule": "sp-anteriority",
-      "claim": "确认须用虚拟式后，只看从句相对主句参照时间的先后：与主句同时或在后（哪怕主句过去时，含起始动作）用虚拟式现在时，先于主句完成（哪怕主句现在时）用虚拟式过去时，由时间锚定先后（如 sois là vs aies été là）。",
+      "claim": "确认须用虚拟式后，只看从句相对主句参照时间的先后：与主句同时或在后（哪怕主句过去时，含起始动作）用虚拟式现在时，先于主句完成（哪怕主句现在时）用虚拟式过去时，由直接限定从句动作的时间锚定先后（如 sois là en ce moment vs aies été là hier soir）。",
       "cue": "只看从句动作相对于主句参照时间的先后与完成性",
       "examples": [
         "Je suis content {k:que} tu {v:sois venu} hier.",
         "J'étais ravi {k:qu'}elle {v:ait réussi} dès le premier essai.",
         "Hier, le médecin a exigé {k:que} le patient {v:prenne} ce traitement dès le lendemain.",
-        "Je suis ravi {k:que} tu {v:sois} là aujourd'hui pour nous aider.",
+        "Je suis ravi {k:que} tu {v:sois} là en ce moment même pour nous aider.",
         "Je suis ravi {k:que} tu {v:aies été} là hier soir pour accueillir nos invités.",
         "Nous étions contents {k:que} la salle {v:soit} prête à l'heure prévue."
       ],
@@ -170,8 +170,7 @@
         { "s": "Je suis ravi que tu aies réussi ton examen hier." },
         { "s": "Je suis heureux que tu sois venu hier soir." },
         { "s": "Je suis ravi que tu aies été là hier soir pour accueillir nos invités." },
-        { "s": "Je suis ravi que tu sois là aujourd'hui pour nous aider à préparer la salle." },
-        { "s": "Bien que le train ait eu une heure de retard hier matin, nous sommes arrivés à temps." }
+        { "s": "Je suis ravi que tu sois là en ce moment même pour nous aider à préparer la salle." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式现在时与过去时的相对先后原则", "status": "unchecked" }
@@ -212,7 +211,7 @@
       "claim": "情感评价、怀疑可能、推测过去的 il se peut que 及让步/排除连词（bien que / quoique / sans que）遇已完成动作用虚拟式过去时；直陈触发器（肯定 être sûr que、规范 après que）表过去完成仍用复合过去时。",
       "cue": "凡是触发虚拟式的结构，遇到已完成的动作就换虚拟式过去时",
       "examples": [
-        "{k:Bien qu'}il {v:ait plu} toute la nuit, nous sommes sortis.",
+        "{k:Bien qu'}il {v:ait plu} et {k:quoique} le vent {v:ait soufflé} toute la nuit, nous sommes sortis.",
         "L'accord a été signé {k:sans que} le comité {v:ait vérifié} les clauses.",
         "{k:Il se peut que} les voyageurs {v:aient manqué} leur correspondance hier.",
         "Je suis sûr {k:que} mon frère {v:a} déjà {v:envoyé} le colis hier matin.",
@@ -233,10 +232,9 @@
         { "s": "Je doute qu'ils aient compris la consigne." },
         { "s": "Il est possible qu'elle ait oublié notre rendez-vous." },
         { "s": "Il a oublié mon anniversaire. Ça me déçoit." },
-        { "s": "Il se peut que les voyageurs aient manqué leur correspondance à cause de la grève d'hier." },
+        { "s": "Il se peut que les voyageurs aient manqué leur correspondance hier soir à cause de la grève." },
         { "s": "Je suis sûr que mon frère a déjà envoyé le colis hier matin." },
-        { "s": "Dans un examen écrit, après que les témoins ont signé le procès-verbal, la séance a été levée." },
-        { "s": "Il est possible que notre voisine ait oublié de fermer le portail ce matin." }
+        { "s": "Dans un examen écrit, après que les témoins ont signé le procès-verbal, la séance a été levée." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "虚拟式过去时的触发条件与直陈触发边界", "status": "unchecked" }
@@ -251,11 +249,12 @@
       "claim": "否定看法动词（ne pas penser / croire que）表怀疑或保留立场时推荐用虚拟式过去时，保留事实断言时直陈式复合过去时也可。",
       "cue": "在表达怀疑或保留立场时推荐用虚拟式过去时",
       "examples": [
-        "Je ne crois pas {k:qu'}ils {v:aient reçu} notre dernier courriel."
+        "Je ne crois pas {k:qu'}ils {v:aient reçu} ce courriel, et il ne pense pas {k:que} le train {v:est} déjà {v:parti}."
       ],
       "drills": [
         { "s": "Je ne crois pas qu'ils aient reçu notre dernier courriel." },
-        { "s": "Je ne pense pas qu'il ait déjà fini son rapport." }
+        { "s": "Je ne pense pas qu'il ait déjà fini son rapport." },
+        { "s": "Il ne pense pas que son collègue a déjà envoyé le dossier : il en est convaincu." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定看法动词与虚拟式过去时", "status": "unchecked" }
@@ -304,8 +303,7 @@
         { "s": "Ça l'étonne que j'ait refusé une offre aussi avantageuse." },
         { "s": "Les enquêteurs doutent que les suspects aient agi seuls cette nuit-là." },
         { "s": "Les chercheurs ont déjà publié leurs résultats." },
-        { "s": "Attends jusqu'à ce que j'aie fini mon café." },
-        { "s": "Bien que tu aies préparé tous les justificatifs hier, la mairie réclame une pièce supplémentaire." }
+        { "s": "Attends jusqu'à ce que j'aie fini mon café." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "Bescherelle : La conjugaison pour tous", "topic": "avoir 虚拟式同音异形词尾辨析", "status": "unchecked" }
@@ -347,6 +345,7 @@
       "cue": "到将来某个截止时间之前必须已经完成",
       "examples": [
         "{k:Il faut que} tu {v:aies fini} ce dossier avant vendredi.",
+        "Nous attendrons {k:jusqu'à ce que} le technicien {v:ait réparé} la panne.",
         "Ne publiez aucun communiqué {k:avant que} le conseil {v:ait validé} la version finale.",
         "Demain à midi, {k:il faut que} l'équipe {v:ait installé} tout le matériel avant le concert.",
         "À partir de lundi prochain, {k:il faut que} chaque membre {v:remplisse} ce registre."
@@ -355,9 +354,9 @@
         { "s": "On ne peut pas voter avant que le rapporteur ait présenté ses conclusions." },
         { "s": "Je ne signerai pas le bail avant que le propriétaire ait réparé le chauffage." },
         { "s": "Il faut que vous ayez terminé ce dossier avant vendredi." },
+        { "s": "Nous attendrons jusqu'à ce que tu aies fini." },
         { "s": "Demain à midi, il faut que les techniciens aient déjà installé tout le matériel, car le concert commence à midi pile." },
         { "s": "À partir de lundi prochain, il faut que chaque membre remplisse ce registre chaque matin." },
-        { "s": "Ne publiez aucun communiqué avant que le conseil ait validé la version finale." },
         { "s": "Avant l'ouverture des portes à neuf heures, il faut que l'équipe ait terminé tous les préparatifs." }
       ],
       "refs": [
@@ -389,21 +388,28 @@
       "kind": "condition",
       "strength": "must",
       "rule": "sp-aux-switch",
-      "claim": "表位移或状态变化的不及物动词及所有代词式动词用 être 作助动词；双向动词 sortir / monter / descendre / rentrer / retourner / passer 带直接宾语时改用 avoir。",
-      "cue": "六个双向动词一旦带上直接宾语，就改用",
+      "claim": "约 17 个特定不及物位移/状态变化动词（aller / venir / arriver / partir / entrer / sortir / monter / descendre / naître / mourir / rester / tomber / retourner / passer 及 devenir / revenir / rentrer 等，不含 marcher / courir / grandir）与所有代词式动词用 être 作助动词；双向动词 sortir / monter / descendre / rentrer / retourner / passer 带直接宾语时改用 avoir。",
+      "cue": "约 17 个特定的不及物位移或状态变化动词",
       "examples": [
         "Je doute {k:qu'}elle {v:ait descendu} les cartons toute seule.",
         "Je suis surpris {k:qu'}elle {v:soit montée} au cinquième étage à pied.",
-        "Il est rare {k:que} ce visiteur {v:ait passé} moins de deux heures au musée."
+        "Il est rare {k:que} ce visiteur {v:ait passé} moins de deux heures au musée.",
+        "Je doute {k:qu'}il {v:ait sorti} le chien et {k:qu'}elle {v:ait rentré} les chaises avant l'orage.",
+        "Il est étonnant {k:qu'}ils {v:aient retourné} tout le bureau sans trouver ce contrat.",
+        "{k:Bien qu'}il {v:ait couru} jusqu'à la gare, il a manqué le dernier train."
       ],
       "drills": [
         { "s": "Je doute qu'elle ait descendu les cartons à la cave toute seule." },
         { "s": "Je suis surpris qu'elle soit montée au cinquième étage à pied malgré sa valise." },
         { "s": "Je suis surpris qu'elle ait monté toutes ces caisses lourdes jusqu'au grenier toute seule." },
-        { "s": "Il est rare que ce visiteur ait passé moins de deux heures dans ce musée." }
+        { "s": "Il est rare que ce visiteur ait passé moins de deux heures dans ce musée." },
+        { "s": "Je doute qu'il ait sorti les valises du coffre avant notre arrivée hier soir." },
+        { "s": "Il est surprenant qu'elle ait rentré toutes les plantes du balcon avant la gelée d'hier." },
+        { "s": "Je suis étonné que les déménageurs aient retourné toute l'armoire sans rien casser." },
+        { "s": "Bien qu'elle ait couru jusqu'au quai hier matin, le train venait de partir." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "位移状态动词与双向及物动词的助动词分工", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "特定 être 助动词组与双向及物动词的助动词分工", "status": "unchecked" }
       ],
       "from": ["F-25", "F-26", "F-27", "A-08"]
     },
@@ -412,8 +418,8 @@
       "kind": "error",
       "strength": "must",
       "rule": "sp-aux-switch",
-      "claim": "状态变化动词 naître 与代词式动词（如 se lever）在虚拟式过去时须用 être 作助动词，不能套用 avoir 写成 ait né 或 s'ait levée。",
-      "cue": "状态变化的不及物动词",
+      "claim": "être 助动词组的 naître 与代词式动词（如 se lever）在虚拟式过去时须用 être 作助动词，不能套用 avoir 写成 ait né 或 s'ait levée。",
+      "cue": "特定的不及物位移或状态变化动词",
       "examples": [
         "{k:Bien que} cet écrivain {v:soit né} à Marseille, il a vécu à Lyon.",
         "{k:Bien qu'}elle {c:se} {v:soit levée} avant six heures, elle a raté le train."
@@ -436,15 +442,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "sp-neg-adv-pronoun",
-      "claim": "常规否定词（ne … pas / rien / jamais）与常用短副词（déjà / beaucoup）夹在虚拟式助动词与过去分词之间；personne、aucun 放在过去分词后，限制结构 ne … que 的 que 紧挨被限定成分。",
-      "cue": "夹在虚拟式助动词与过去分词之间",
+      "claim": "否定词 ne 位于宾语代词和虚拟式助动词之前，pas / rien / jamais / plus 及常用短副词（déjà / beaucoup）位于助动词后、过去分词前；personne / aucun 作宾语时置于过去分词之后，限制结构 ne … que 的 que 紧挨被限定成分。",
+      "cue": "放在虚拟式助动词之后、过去分词之前",
       "examples": [
         "Ça m'étonne {k:qu'}elle n'{v:ait} {k:rien} {v:dit} pendant la séance.",
         "La directrice regrette {k:que} nous n'{v:ayons} {k:pas} {v:pris} le temps de relire le contrat.",
         "Je regrette {k:que} nous n'{v:ayons} {v:rencontré} {k:personne} dans les couloirs.",
         "C'est dommage {k:qu'}il n'{v:ait} {v:répondu} {k:qu'}à deux questions sur cinq.",
-        "Il est surprenant {k:qu'}ils {v:aient} déjà {v:quitté} la salle avant la conclusion.",
-        "Il est étonnant {k:qu'}il n'{v:ait} {v:lu} {k:aucun} chapitre avant l'examen."
+        "Il est surprenant {k:qu'}ils {v:aient} déjà {v:quitté} la salle et {k:qu'}elle {v:ait} beaucoup {v:insisté}.",
+        "Je doute {k:que} tu {k:ne} {c:le lui} {v:aies} {k:pas} {v:expliqué} et {k:qu'}elle {k:ne} {c:s'en} {v:soit} {k:jamais} {v:souvenue}.",
+        "Il est étonnant {k:qu'}il n'{v:ait} {v:lu} {k:aucun} chapitre avant l'examen.",
+        "Je regrette {k:qu'}il n'{v:ait} {k:plus} {v:pu} {c:le} voir avant son départ."
       ],
       "drills": [
         { "s": "La directrice regrette que nous n'ayons pas pris le temps de relire le contrat avant de le signer la semaine dernière." },
@@ -452,8 +460,10 @@
         { "s": "Ça m'étonne qu'elle n'ait rien dit." },
         { "s": "Je regrette que nous n'ayons rencontré personne dans les couloirs ce matin." },
         { "s": "Il est étonnant qu'il n'ait lu aucun chapitre de ce roman avant l'examen." },
-        { "s": "C'est dommage que cet étudiant n'ait répondu qu'à deux questions sur cinq lors de l'épreuve." },
-        { "s": "Il est surprenant qu'ils aient déjà quitté la salle avant la conclusion." }
+        { "s": "C'est dommage que cet étudiant n'ait répondu qu'à deux questions sur cinq : les trois autres sont restées blanches." },
+        { "s": "Il est surprenant qu'ils aient déjà quitté la salle avant la conclusion." },
+        { "s": "Il est étonnant qu'elle ne lui en ait jamais parlé avant la réunion d'hier." },
+        { "s": "C'est dommage qu'il n'ait plus pu le joindre avant le départ du train hier soir." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态中的否定词、限制 ne … que 与短副词位置", "status": "unchecked" }
@@ -465,14 +475,17 @@
       "kind": "condition",
       "strength": "must",
       "rule": "sp-neg-adv-pronoun",
-      "claim": "所有宾语代词与自反代词整体排在虚拟式助动词之前（le lui aies、s'en soit），ne 位于代词之前。",
-      "cue": "所有宾语代词与自反代词整体排在虚拟式助动词之前",
+      "claim": "该复合谓语自身的宾语代词与自反代词整体排在虚拟式助动词之前（le lui aies、s'en soit），ne 位于代词之前；后接不定式的宾语代词仍留在不定式前（qu'il ait pu le faire）。",
+      "cue": "该复合谓语自身的宾语代词与自反代词整体排在虚拟式助动词之前",
       "examples": [
-        "Je doute {k:que} tu {c:le lui} {v:aies} déjà {v:expliqué} avant la réunion."
+        "Je doute {k:que} tu {k:ne} {c:le lui} {v:aies} {k:pas} {v:expliqué} et {k:qu'}elle {k:ne} {c:s'en} {v:soit} {k:jamais} {v:souvenue}.",
+        "Je regrette {k:qu'}il n'{v:ait} {k:plus} {v:pu} {c:le} voir avant son départ."
       ],
       "drills": [
         { "s": "Je doute que tu le lui aies déjà expliqué avant la réunion d'hier." },
-        { "s": "Je suis ravi qu'elle s'en soit souvenue malgré toutes ces années." }
+        { "s": "Je suis ravi qu'elle s'en soit souvenue malgré toutes ces années." },
+        { "s": "Il est étonnant qu'elle ne lui en ait jamais parlé avant la réunion d'hier." },
+        { "s": "C'est dommage qu'il n'ait plus pu le joindre avant le départ du train hier soir." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态中宾语代词位于助动词前", "status": "unchecked" }
@@ -514,10 +527,12 @@
       "claim": "代词 on 泛指时取阳性单数，明确代指 nous 或特定群体时推荐按所指配复数，日常用阳性单数也接受。",
       "cue": "明确代指 nous / 特定群体",
       "examples": [
-        "Mes chers amis, je suis heureux {k:qu'}on {v:soit} arriv{a:és} ensemble avant la pluie."
+        "Mes chers amis, je suis heureux {k:qu'}on {v:soit} arriv{a:és} ensemble avant la pluie.",
+        "Quand on voyage seul en hiver, il est normal {k:qu'}on {v:soit} rentr{a:é} tôt avant la nuit."
       ],
       "drills": [
-        { "s": "Mes chers amis, je suis heureux qu'on soit arrivés ensemble avant la pluie hier soir." }
+        { "s": "Mes chers amis, je suis heureux qu'on soit arrivés ensemble avant la pluie hier soir." },
+        { "s": "En général, il est rare qu'on soit revenu de ce voyage sans rapporter de souvenirs." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "on 代指特定群体时的过去分词配合", "status": "unchecked" }
@@ -533,12 +548,14 @@
       "cue": "仅在遇到普通前置直接宾语",
       "examples": [
         "Ces consignes, je doute {k:qu'}il {c:les} {v:ait} l{a:ues} attentivement.",
-        "Je doute {k:que} le comité {v:ait approuvé} toutes ces propositions hier soir."
+        "Je doute {k:que} le comité {v:ait approuvé} toutes ces propositions hier soir.",
+        "Ses amies attendaient une réponse : je doute {k:qu'}il {c:leur} {v:ait répondu}."
       ],
       "drills": [
         { "s": "Ces consignes sont pourtant claires ; je doute qu'il les ait lues attentivement." },
         { "s": "C'est la meilleure décision que le conseil ait pris cette année." },
-        { "s": "Je doute que le comité ait approuvé toutes ces propositions hier soir." }
+        { "s": "Je doute que le comité ait approuvé toutes ces propositions hier soir." },
+        { "s": "Ses amies attendaient sa réponse : je doute qu'il leur ait répondu avant son départ hier soir." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir 前置与后置直接宾语的配合区分", "status": "unchecked" }
@@ -702,7 +719,7 @@
         { "s": "Bien que cette réforme ait été très débattue au Parlement, elle vient d'être adoptée." },
         { "s": "Nous regrettons que la réunion ait été annulée sans préavis." },
         { "s": "Je doute que toutes les invitations aient été envoyées avant le pont de mai." },
-        { "s": "Je suis ravi que ma collègue ait été récompensée par le jury hier soir." },
+        { "s": "C'est dommage que la directrice soit partie si brusquement hier soir avant la fin du dîner." },
         { "s": "Le comité a reporté la séance d'hier." }
       ],
       "refs": [
@@ -739,7 +756,7 @@
       "examples": [
         "Je suis content {p:d'}{v:être venu} te voir hier.",
         "Elle regrette {p:d'}{v:avoir raté} le début du concert.",
-        "Elle a quitté le bureau {p:sans} {v:avoir prévenu} son responsable.",
+        "Elle a quitté le bureau {p:sans} {v:avoir prévenu} son chef et {p:avant d'}{v:avoir rangé} ses dossiers.",
         "Nadia regrette {p:d'}{v:être} part{a:ie} si tôt sans saluer ses collègues."
       ],
       "wrong": ["Je suis content que je sois venu"],
@@ -747,6 +764,7 @@
         { "s": "Je suis content d'être venu te voir hier soir malgré la pluie." },
         { "s": "Nadia regrette d'être partie si tôt sans saluer ses collègues." },
         { "s": "Elle a quitté le bureau sans avoir prévenu son responsable, ce qui a créé un malentendu." },
+        { "s": "Il a signé ce contrat avant d'avoir lu toutes les annexes en petits caractères." },
         { "s": "Je suis content que je sois venu te féliciter hier." },
         { "s": "Elle a oublié les clés chez elle. Elle le regrette." }
       ],
@@ -768,10 +786,13 @@
       "claim": "bien que / quoique 没有对应不定式，jusqu'à ce que 表时间终点亦保留从句，即使同主语仍须用虚拟式过去时从句。",
       "cue": "没有对应不定式结构",
       "examples": [
-        "{k:Bien qu'}il {v:ait} déjà {v:présenté} ses excuses, il reste très inquiet."
+        "{k:Bien qu'}il {v:ait} déjà {v:présenté} ses excuses et {k:quoiqu'}il {v:ait fait} un geste, il reste inquiet.",
+        "Je resterai ici {k:jusqu'à ce que} j'{v:aie terminé} toute la vérification."
       ],
       "drills": [
-        { "s": "Bien qu'il avoir déjà présenté ses excuses, la tension reste vive." }
+        { "s": "Bien qu'il avoir déjà présenté ses excuses, il reste très inquiet pour la suite." },
+        { "s": "Quoiqu'elle ait déjà obtenu deux prix internationaux, elle continue de travailler avec la même modestie." },
+        { "s": "Je ne quitterai pas mon poste jusqu'à ce que j'aie vérifié chaque ligne de ce bilan." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique : Bien que", "topic": "bien que 同主语仍保留从句", "status": "unchecked" }
@@ -786,7 +807,8 @@
       "claim": "不定式过去时否定式日常推荐 ne pas 放助动词前（de ne pas avoir vérifié），正式书面语把 pas 置助动词后（de n'avoir pas vérifié）同样接受。",
       "cue": "其否定式日常推荐把 ne pas 放一起",
       "examples": [
-        "Elle regrette {p:de} {k:ne pas} {v:avoir vérifié} l'horaire du dernier train."
+        "Elle regrette {p:de} {k:ne pas} {v:avoir vérifié} l'horaire du dernier train.",
+        "En style soutenu, elle regrette {p:de} {k:n'}{v:avoir} {k:pas} {v:vérifié} ce détail à temps."
       ],
       "drills": [
         { "s": "Elle regrette de ne pas avoir vérifié l'horaire du dernier train hier soir." }
@@ -887,7 +909,7 @@
         "astra": "支持与 accord-pp#pp-etre-passive-vous-singular 和 pp-etre-passive-on-plural 完全一致，强调 a[0] 放最自然形式。",
         "opus": "建议补充 Madame Moreau 单人女性可见题，并把旧题 #71（vous soyez venus）迁入 sp-agreement 并在 h 标明人数性别未指明。"
       },
-      "ruling": "单人性别可见的尊称 vous 定为 must（新增 Madame Moreau 键入题），未指明人数性别的旧题 #71 保留四种答案并移至 sp-agreement；on 指特定群体定为 preferred（a[0]=soit arrivés，同时接受 soit arrivé / soit arrivées）。",
+      "ruling": "单人性别可见的尊称 vous 定为 must（新增 Madame Moreau 键入题），未指明人数性别的旧题 #71 保留四种答案并移至 sp-agreement；on 指特定群体定为 preferred（针对阳性说话人 heureux 与 amis 群体，a[0]=soit arrivés，同时仅接受 soit arrivé，不收 soit arrivées）。",
       "reason": "与已合并的 accord-pp 保持一致，避免在缺乏语境线索时把合法的单复数或性别形式判错。",
       "items": ["sp-agr-etre-vous-error", "sp-agr-on-plural-pref"],
       "candidates": ["F-34", "A-15", "A-16", "O-05"]

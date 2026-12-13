@@ -3465,6 +3465,16 @@
               "Je sais bien {k:que} ce projet {v:pourrait} réussir si nous avions plus de temps.",
               "我清楚如果时间更充裕，这个项目可能会成功。",
               "直陈式触发器遇假设条件可接条件式"
+            ],
+            [
+              "Mon collègue déclare {k:que} la réforme {v:est} en vigueur et affirme {k:qu'}elle {v:marche}.",
+              "我同事声明改革已经生效，并断言它正在发挥作用。",
+              "陈述动词 déclarer / affirmer que 接直陈式"
+            ],
+            [
+              "Je crois {k:que} ce plan {v:est} solide et je trouve {k:qu'}il {v:convient} à tous.",
+              "我相信这个方案很扎实，也觉得它适合所有人。",
+              "肯定看法动词 croire / trouver que 接直陈式"
             ]
           ]
         },
@@ -3480,19 +3490,19 @@
           ],
           "ex": [
             [
-              "{k:Puisque} tu {v:connais} bien la ville, c'est toi qui nous guideras.",
-              "既然你很熟悉这座城市，就由你来给我们带路吧。",
-              "puisque 引出已知原因 → 直陈式"
+              "{k:Puisque} tu {v:connais} bien la ville et {k:parce qu'}il {v:pleut}, c'est toi qui nous guideras en voiture.",
+              "既然你很熟悉这座城市，又下着雨，就由你开车给我们带路吧。",
+              "puisque 与 parce que 引出原因 → 直陈式"
             ],
             [
-              "{k:Pendant que} tu {v:fais} la cuisine, je mets la table.",
-              "你做饭的时候，我来摆餐具。",
-              "pendant que 表同时进行 → 直陈式"
+              "{k:Pendant que} tu {v:fais} la cuisine, je mets la table, et {k:dès que} tout {v:sera} prêt, nous dînerons.",
+              "你做饭的时候我来摆餐具，一切一准备好我们就吃晚饭。",
+              "pendant que 与 dès que 表客观时间 → 直陈式"
             ],
             [
-              "Elle aime le calme, {k:alors que} son frère {v:préfère} la ville.",
-              "她喜欢清静，而她哥哥更喜欢城市。",
-              "alors que 引导客观对比 → 直陈式"
+              "Elle aime le calme, {k:alors que} son frère {v:préfère} la ville, {k:tandis que} leurs parents {v:vivent} à la campagne.",
+              "她喜欢清静，她哥哥偏爱城市，而他们父母则住在乡下。",
+              "alors que 与 tandis que 引导客观对比 → 直陈式"
             ],
             [
               "{k:Même s'}il {v:pleut} demain, nous maintiendrons la sortie.",
@@ -3556,6 +3566,11 @@
               "Elle s'attend {k:à ce que} la réunion {v:prenne} du retard.",
               "她料想会议会推迟。",
               "s'attendre à ce que 接虚拟式"
+            ],
+            [
+              "L'association insiste {k:pour que} la salle {v:soit} ouverte et veille {k:à ce que} chacun {v:puisse} entrer.",
+              "协会坚持要求礼堂开放，并确保每个人都能入场。",
+              "insister pour que 与 veiller à ce que 均接虚拟式"
             ]
           ]
         },
@@ -3571,24 +3586,24 @@
           ],
           "ex": [
             [
-              "{k:Bien qu'}il {v:soit} tard, je préfère terminer ce chapitre.",
-              "虽然很晚了，我还是想把这一章读完。",
-              "bien que 表让步 → 虚拟式"
+              "{k:Bien qu'}il {v:soit} tard et {k:quoique} la route {v:soit} longue, nous rentrons ce soir.",
+              "虽然很晚了且路途遥远，我们今晚还是回去。",
+              "bien que 与 quoique 表让步 → 虚拟式"
             ],
             [
-              "Je parle lentement {k:pour que} tout le monde {v:comprenne}.",
-              "我说得慢一些，好让大家都听懂。",
-              "pour que 表目的 → 虚拟式"
+              "Je parle lentement {k:pour que} chacun {v:comprenne} et {k:afin que} vous {v:puissiez} noter l'essentiel.",
+              "我说得慢一些，好让大家都听懂，也方便你们记下要点。",
+              "pour que 与 afin que 表目的 → 虚拟式"
             ],
             [
-              "Nous attendrons {k:jusqu'à ce que} le comité {v:fasse} son choix.",
-              "我们会一直等到委员会作出决定。",
-              "jusqu'à ce que 表时间终点 → 虚拟式"
+              "Restez ici {k:en attendant que} la pluie {v:cesse} et {k:jusqu'à ce que} le bus {v:vienne}.",
+              "先待在这里等雨停，一直等到公交车来。",
+              "en attendant que 与 jusqu'à ce que 表等待与时间终点 → 虚拟式"
             ],
             [
-              "Il sortira {k:à condition qu'}il {v:fasse} beau.",
-              "只要天气好，他就会出门。",
-              "à condition que 表条件 → 虚拟式"
+              "Nous sortirons {k:à condition qu'}il {v:fasse} beau et {k:pourvu que} le vent {v:soit} calme.",
+              "只要天气晴朗、风平浪静，我们就出门。",
+              "à condition que 与 pourvu que 表限制条件 → 虚拟式"
             ],
             [
               "Elle est partie {k:sans que} nous {v:puissions} la saluer.",
@@ -3596,19 +3611,19 @@
               "sans que 表排除伴随 → 虚拟式"
             ],
             [
-              "Nous réservons tôt {k:de peur que} la salle ne {v:soit} complète.",
-              "我们提前预订，生怕大厅客满。",
-              "de peur que 表担忧 → 虚拟式"
+              "Nous réservons tôt {k:de peur que} la salle ne {v:soit} complète et {k:de crainte qu'}il n'y {v:ait} plus de place.",
+              "我们提前预订，生怕大厅客满、没有空位。",
+              "de peur que 与 de crainte que 表担忧 → 虚拟式"
             ],
             [
-              "Il reste, {k:non qu'}il {v:ait} peur, mais par prudence.",
-              "他留下来，并非因为害怕，而是出于谨慎。",
-              "non que 否定原因 → 虚拟式"
+              "Il hésite, {k:non qu'}il {v:ait} peur et {k:ce n'est pas qu'}il {v:veuille} reculer, mais par prudence.",
+              "他有些犹豫，并非出于害怕，也不是想退缩，而是出于谨慎。",
+              "non que 与 ce n'est pas que 否定原因 → 虚拟式"
             ],
             [
-              "{k:À supposer que} ce plan {v:échoue}, quelle sera la suite ?",
-              "姑且假设这个计划失败了，下一步怎么办？",
-              "à supposer que 表假设 → 虚拟式"
+              "{k:À supposer que} ce plan {v:échoue} ou {k:en admettant que} le budget {v:soit} réduit, quelle sera la suite ?",
+              "姑且假设这个计划失败，或者就算预算削减，下一步怎么办？",
+              "à supposer que 与 en admettant que 表假设 → 虚拟式"
             ]
           ]
         },
@@ -3624,19 +3639,19 @@
           ],
           "ex": [
             [
-              "J'ai tout vérifié {k:avant de} {v:partir}.",
-              "我出发前把一切都检查了一遍。",
-              "主语都是 je → avant de + 不定式"
+              "J'ai tout vérifié {k:avant de} {v:partir} et je travaille {k:pour} {v:réussir} {k:sans} {v:perdre} de temps.",
+              "我出发前把一切都检查了一遍，并努力争取成功而不浪费时间。",
+              "主语都是 je → avant de / pour / sans + 不定式"
             ],
             [
-              "Je suis content {p:d'}{v:être} ici avec vous.",
-              "我很高兴能和你们在这里。",
-              "主语相同 → content de + 不定式"
+              "Je veux {v:partir} tôt, mais je suis content {p:d'}{v:être} ici avec vous.",
+              "我想早点动身，但我很高兴能和你们在这里。",
+              "意愿与情感主句同主语 → 直接用不定式"
             ],
             [
-              "{k:Bien qu'}il {v:soit} fatigué, il continue à travailler.",
-              "尽管他很累，还是继续工作。",
-              "bien que 无对应不定式，同主语仍用虚拟式从句"
+              "{k:Bien qu'}il {v:soit} fatigué et {k:quoiqu'}il {v:ait} peu dormi, il continue à travailler.",
+              "尽管他很累且睡得很少，还是继续工作。",
+              "bien que 与 quoique 无对应不定式，同主语仍用虚拟式从句"
             ],
             [
               "{k:Bien que} très fatiguée, Claire a salué tous ses collègues.",
@@ -3667,9 +3682,9 @@
           ],
           "ex": [
             [
-              "Je {k:ne} pense {k:pas} qu'il {v:ait} raison.",
-              "我觉得他未必对。",
-              "否定后撤回断言 → 推荐虚拟式（视作事实时也可用 a）"
+              "Je {k:ne} pense {k:pas} qu'il {v:ait} raison, mais il {k:ne} croit {k:pas} que cette erreur {v:est} grave.",
+              "我觉得他未必对，但他不认为这个错误有多严重。",
+              "否定看法撤回断言推荐虚拟式，保留事实时直陈式亦成立"
             ],
             [
               "Crois-tu {k:qu'}il {v:vienne} ce soir ?",
@@ -3677,9 +3692,9 @@
               "倒装疑问悬置判断 → 推荐虚拟式（肯定预判也可说 viendra）"
             ],
             [
-              "{k:Est-ce que} tu penses {k:que} ce plan {v:va} marcher ?",
-              "你觉得这个计划行得通吗？",
-              "est-ce que 问句多保留直陈式"
+              "{k:Est-ce que} tu penses {k:que} ce plan {v:va} marcher ? Tu crois {k:qu'}il {v:réussira} ?",
+              "你觉得这个计划行得通吗？你觉得他会成功吗？",
+              "est-ce que 与语调问句多保留直陈式"
             ],
             [
               "Je {k:ne} suis {k:pas} sûr qu'elle {v:puisse} venir.",
@@ -3692,14 +3707,14 @@
               "否定 trouver que 表保留 → 推荐虚拟式"
             ],
             [
-              "Je {k:ne} doute {k:pas} qu'il {v:soit} sincère.",
-              "我毫不怀疑他是真诚的。",
-              "ne pas douter que 传统接虚拟式，强调事实时亦可用 est"
+              "Je {k:ne} doute {k:pas} qu'il {v:soit} sincère, et je {k:ne} doute {k:pas} qu'il {v:viendra}.",
+              "我毫不怀疑他是真诚的，也毫不怀疑他一定会来。",
+              "ne pas douter que 传统接虚拟式，强调事实时亦见直陈式"
             ],
             [
-              "Il nie {k:que} son équipe {v:ait} commis cette faute.",
-              "他否认自己的团队犯过这个错。",
-              "nier que 本身表否认 → 虚拟式"
+              "Il nie {k:que} son équipe {v:ait} commis cette faute et conteste {k:que} ce bilan {v:soit} exact.",
+              "他否认团队犯过这个错，并质疑这份总结是否准确。",
+              "nier que 与 contester que 本身表否认质疑 → 虚拟式"
             ],
             [
               "Il {k:n'}est {k:pas} certain {k:que} la salle {v:puisse} ouvrir demain.",
@@ -3738,6 +3753,11 @@
               "N'espérez pas {k:que} ce compromis {v:puisse} plaire à tous.",
               "别指望这个折中方案能让所有人都满意。",
               "否定 espérer que 可转用虚拟式"
+            ],
+            [
+              "Espérez-vous vraiment {k:que} cette mesure {v:suffise} à régler la crise ?",
+              "您真的指望靠这一措施就能解决危机吗？",
+              "疑问 espérer que 表怀疑保留时推荐虚拟式（直陈式 suffira 亦可用）"
             ]
           ]
         },
@@ -3759,9 +3779,9 @@
               "肯定 il est probable que → 直陈式"
             ],
             [
-              "{k:Il est possible qu'}il {v:pleuve} et {k:il se peut que} le vol {v:soit} retardé.",
-              "明天可能会下雨，航班也有可能延误。",
-              "il est possible que 与 il se peut que → 虚拟式"
+              "{k:Il est possible qu'}il {v:pleuve}, {k:il se peut que} le vol {v:soit} retardé, et {k:il est impossible qu'}on {v:parte} à l'heure.",
+              "可能会下雨，航班也可能延误，我们不可能准点出发。",
+              "il est possible / il se peut / il est impossible que → 虚拟式"
             ],
             [
               "{k:Il est peu probable qu'}il {v:vienne} et {k:il est improbable que} le vote {v:ait} lieu aujourd'hui.",
@@ -3771,7 +3791,12 @@
             [
               "{k:Est-il probable que} ce projet {v:aboutisse} avant l'été ?",
               "这个项目有可能在夏天前落地吗？",
-              "probable 疑问/否定推荐用虚拟式"
+              "probable 疑问推荐用虚拟式"
+            ],
+            [
+              "{k:Il n'est pas probable que} le chantier {v:soit} achevé avant l'automne.",
+              "这项工程不太可能在秋天前完工。",
+              "il n'est pas probable que 推荐用虚拟式（视作事实亦可见直陈式）"
             ],
             [
               "{k:Il me semble qu'}il {v:a} raison, mais {k:il ne me semble pas qu'}elle {v:soit} prête.",
@@ -3892,6 +3917,11 @@
               "J'entends {k:que} les voisins {v:font} des travaux, mais la directrice entend {k:que} la règle {v:soit} suivie.",
               "我听见邻居们在装修，但院长要求规章得到遵守。",
               "entendre que：听见用直陈式，要求用虚拟式"
+            ],
+            [
+              "Il m'a écrit {k:qu'}il {v:arrivait} lundi, mais écris-lui {k:qu'}il {v:vienne} dès dimanche.",
+              "他写信告诉我他周一到，但写信叫他周日就过来吧。",
+              "écrire que：转告事实用直陈式，转达命令用虚拟式"
             ]
           ]
         },
@@ -3900,10 +3930,10 @@
           "tier": "advanced",
           "group": "高频语式辨析",
           "h": "主句过去时虚拟式不做退格",
-          "text": "现代法语里虚拟式不随主句过去时或条件式做时态配合（退格）。即使主句是未完成过去时、复合过去时或礼貌条件式（如 J'aimerais que），从句仍只看两个动作的先后：同时或在后用虚拟式现在时，之前已完成用虚拟式过去时。对比直陈式间接引语：主句过去时，直陈式从句需要退格（如 il a expliqué qu'il viendrait），而同一句中的虚拟式从句保持不退格（il a demandé que le rapport soit prêt）。古典文学的退格形式（虚拟式未完成过去时）见细节层。",
+          "text": "现代法语里虚拟式不随主句过去时或条件式做时态配合（退格）。即使主句是未完成过去时、复合过去时或礼貌条件式（如 J'aimerais que），从句仍只看两个动作的先后：同时或在后用虚拟式现在时，之前已完成用虚拟式过去时。对比直陈式间接引语：以过去叙述点为参照时，直陈式从句按常规时态配合退格（如 il a expliqué qu'il viendrait；若是说话此刻依然成立的事实或普遍真理，可保留现在时，详见「间接引语」），而同一语境中的虚拟式从句保持不退格（il a demandé que le rapport soit prêt）。古典文学的退格形式（虚拟式未完成过去时）见细节层。",
           "formula": [
             "过去时 / 条件式主句（Je voulais / J'aimerais que）+ 虚拟式现在时（同时 / 在后）或虚拟式过去时（先完成）",
-            "直陈从句随过去主句退格 · 虚拟从句不退格"
+            "直陈从句以过去叙述点为参照常规退格（仍成立事实可留现在时）· 虚拟从句不退格"
           ],
           "ex": [
             [
@@ -3919,7 +3949,7 @@
             [
               "Il a expliqué {k:qu'}il {v:viendrait} le lendemain et a demandé {k:que} le rapport {v:soit} prêt.",
               "他说明第二天会来，并要求报告准备好。",
-              "直陈式从句退格为 viendrait，虚拟式从句不退格仍用 soit"
+              "以过去叙述点为参照，直陈式从句常规退格为 viendrait，虚拟式从句不退格仍用 soit"
             ],
             [
               "J'étais content {k:que} tu {v:sois venu}.",
@@ -3964,6 +3994,11 @@
               "C'est le premier homme {k:qui} {v:a marché} sur la Lune.",
               "他是第一个登上月球的人。",
               "le premier + 客观历史事实 → 常用直陈式（读到能认）"
+            ],
+            [
+              "C'est {k:le seul} candidat {k:qui} {v:sache} gérer ce dossier, et c'est {k:le dernier} train {k:qui} {v:part} ce soir.",
+              "他是唯一懂得处理这份材料的候选人，而这是今晚发出的最后一班列车。",
+              "le seul 主观评价常用虚拟式，le dernier 客观时刻常用直陈式（读到能认）"
             ]
           ]
         },
@@ -3989,6 +4024,16 @@
               "祈使句后的意图目的 → 虚拟式"
             ],
             [
+              "Hier, elle a réorganisé la salle {k:de manière que} tous les invités {v:ont pu} s'asseoir.",
+              "昨天她重新布置了礼堂，结果所有来宾都有了座位。",
+              "de manière que 表已发生的客观结果 → 直陈式"
+            ],
+            [
+              "Parlez plus fort {k:de manière qu'}on vous {v:entende}, et notez l'adresse {k:de façon qu'}il {v:puisse} venir.",
+              "请大声说以便大家听见，并记下地址好让他能过来。",
+              "de manière que 与 de façon que 表目的 → 虚拟式"
+            ],
+            [
               "L'ingénieur a réglé la vanne {k:de façon que} l'eau {v:est revenue} aussitôt.",
               "工程师调好了阀门，结果水马上就来了。",
               "de façon que 接直陈式表既成结果（少见用法，读到能认）"
@@ -4004,18 +4049,18 @@
           "formula": [
             "{k:le fait que} 推荐虚拟亦见直陈 · {k:du seul fait que} + 直陈式 · 句首 {k:Que} 主语从句 + 虚拟式",
             "同支配并列 {k:et que} 沿用原语式 · {k:si} … {k:et que} 两式皆可（虚拟读到能认）",
-            "独立句 {k:Que} + 虚拟式 · {k:quoi que}（无论什么）≠ {k:quoique}（尽管）"
+            "独立句 {k:Que} / {k:Pourvu que} + 虚拟式 · {k:qui que} / {k:où que} / {k:quoi que} ≠ {k:quoique}（尽管）"
           ],
           "ex": [
             [
-              "{k:Le fait que} la réunion {v:soit} reportée nous laisse plus de temps.",
-              "会议推迟这件事让我们多出一些时间。",
-              "le fait que 推荐虚拟式（亦见直陈式 est）"
+              "{k:Le fait que} la réunion {v:soit} reportée nous aide, et {k:le fait qu'}il {v:a} accepté confirme son accord.",
+              "会议推迟这件事帮了我们，而他已经同意这一事实证实了他的赞成。",
+              "le fait que 推荐虚拟式，强调既成事实时直陈式也常见"
             ],
             [
-              "{k:Du seul fait que} ce contrat {v:a été signé} hors délai, la pénalité s'applique.",
-              "单单因为合同逾期签署，违约金条款就会生效。",
-              "du seul fait que 表原因 → 直陈式"
+              "{k:Du fait que} les travaux {v:sont} finis et {k:du seul fait que} le contrat {v:a été signé} hors délai, la clause s'applique.",
+              "因为工程已完工且单单因为合同逾期签署，该条款随即适用。",
+              "du fait que 与 du seul fait que 表原因 → 直陈式"
             ],
             [
               "{k:Qu'}il {v:soit} arrivé en avance a surpris tout le monde.",
@@ -4028,19 +4073,24 @@
               "同一触发器支配的并列 et que 沿用虚拟式"
             ],
             [
-              "{k:Si} le train a du retard {k:et qu'}il {v:faille} changer de ligne, préviens-moi.",
-              "如果火车晚点而且需要换乘，告诉我一声。",
-              "si … et que 书面传统虚拟（读到能认），口语多直陈"
+              "{k:Si} le train a du retard {k:et qu'}il {v:faille} changer de ligne, préviens-moi ; à l'oral : {k:si} le bus tarde {k:et qu'}il {v:faut} marcher, appelle-moi.",
+              "如果火车晚点且需要换乘，通知我；口语里：要是公交晚点且得走路，给我打电话。",
+              "si … et que 书面传统虚拟（读到能认），口语多直陈，两式皆可"
             ],
             [
-              "{k:Qu'}il {v:vienne} me voir dès son retour !",
-              "让他一回来就来见我！",
-              "独立句 Que 表命令 → 虚拟式"
+              "{k:Qu'}il {v:vienne} me voir dès son retour, et {k:pourvu que} ce projet {v:réussisse} !",
+              "让他一回来就来见我，但愿这个项目成功！",
+              "独立句 Que 与 Pourvu que 表命令祝愿 → 虚拟式"
             ],
             [
               "{k:Quoi que} tu {v:dises}, reste calme et précis.",
               "无论你说什么，都要保持冷静、准确。",
               "分写 quoi que（无论什么）+ 虚拟式"
+            ],
+            [
+              "{k:Qui que} vous {v:soyez} et {k:où que} vous {v:alliez}, respectez les règles du parc.",
+              "无论您是谁、无论您去哪里，请遵守园区规定。",
+              "泛指让步 qui que 与 où que → 虚拟式"
             ]
           ]
         },
@@ -4049,9 +4099,9 @@
           "tier": "detail",
           "group": "书面语体与文学细节",
           "h": "书面赘词 ne 与 sans que 边界",
-          "text": "在正式书面语中，连词 {k:avant que}、{k:à moins que}、{k:de peur que}、{k:de crainte que} 以及肯定主句的恐惧动词 {k:craindre que}、{k:avoir peur que}、{k:redouter que}、{k:éviter que} 后面的虚拟式动词前常加上一个不表否定的赘词 {k:ne}（ne explétif，元音前作 n'），读到能认即可。它完全可选，不加同样正确；当恐惧主句本身为否定（如 Je ne crains pas que）时一般不加。务必区分赘词 ne 与真正否定 {k:ne … pas}：Je crains qu'il ne vienne（担心他来）与 Je crains qu'il ne vienne pas（担心他不来）语义正好相反。对于 {k:sans que}，产出时不加 ne 更稳妥；但在正式书面中遇 sans que personne / rien / aucun ne 也属常见写法，读到能认，不作错句处理。",
+          "text": "在正式书面语中，连词 {k:avant que}、{k:à moins que}、{k:de peur que}、{k:de crainte que} 以及肯定主句的恐惧动词 {k:craindre que}、{k:avoir peur que}、{k:redouter que}、{k:éviter que} 后面的虚拟式动词前常加上一个不表否定的赘词 {k:ne}（ne explétif，元音前作 n'），读到能认即可。它完全可选，不加同样正确；当恐惧主句本身为否定（如 Je ne crains pas que）时一般不加。务必区分赘词 ne 与真正否定 {k:ne … pas}：Je crains qu'il ne vienne（担心他来）与 Je crains qu'il ne vienne pas（担心他不来）语义正好相反。对于 {k:sans que}，产出时不加 ne 更稳妥；但在正式书面中遇 sans que personne / rien / aucun ne，或否定主句后的 sans que … ne 也属可见写法，读到能认，不作错句处理。",
           "formula": [
-            "正式书面：{k:avant que} / {k:à moins que} / {k:craindre que}（肯定）+ 主语 + ({k:ne}) + 虚拟式（读到能认）",
+            "正式书面：{k:avant que} / {k:à moins que} / {k:de peur que} / {k:craindre que}（肯定）+ 主语 + ({k:ne}) + 虚拟式（读到能认）",
             "语义对比：craindre qu'il {k:ne} vienne（担心他来）vs craindre qu'il {k:ne} vienne {k:pas}（担心他不来）"
           ],
           "ex": [
@@ -4079,6 +4129,16 @@
               "Elle est partie {k:sans que} personne {k:ne} s'en {v:rende} compte.",
               "她离开了，没有人察觉。",
               "sans que personne ne 书面可见，读到能认（产出不加 ne 更稳妥）"
+            ],
+            [
+              "Pars tôt {k:de peur que} la route {k:ne} {v:soit} bloquée, {k:à moins que} tu {k:ne} {v:veuilles} prendre le train.",
+              "早点出发免得堵路，除非你想坐火车。",
+              "de peur que 与 à moins que 后的书面赘词 ne，读到能认"
+            ],
+            [
+              "On ne peut pas évoquer ce projet {k:sans qu'}il {k:ne} {v:soit} aussitôt débattu.",
+              "一提起这个项目，就会立刻引发讨论。",
+              "否定主句后的 sans que 在正式书面中偶见赘词 ne，读到能认"
             ]
           ]
         },
@@ -4102,6 +4162,11 @@
               "Le roi ordonna {k:que} la porte {v:fût} fermée dès le crépuscule.",
               "国王下令黄昏一到便关闭城门。",
               "être 虚拟式未完成过去时 fût，当代写作 soit"
+            ],
+            [
+              "Il souhaitait {k:qu'}elle {v:parlât} plus lentement.",
+              "他当时希望她说得更慢一些。",
+              "第一组动词文学未完成虚拟式 parlât，当代写作 parle"
             ],
             [
               "Elle doutait {k:que} son frère {v:eût reçu} sa lettre à temps.",
@@ -4130,6 +4195,11 @@
               "{k:Vive} la liberté, et {k:soit}, admettons cette hypothèse !",
               "自由万岁！好吧，姑且承认这个假设！",
               "固定式 Vive 与 Soit 均源于虚拟式，读到能认"
+            ],
+            [
+              "Ils veulent terminer ce chantier {k:coûte que coûte} avant l'hiver.",
+              "他们想在冬天前不惜一切代价完成这项工程。",
+              "固定表达 coûte que coûte 保留古典虚拟句法，读到能认"
             ],
             [
               "À l'oral : « Il est venu {k:malgré qu'}il {v:ait} de la fièvre. »",
@@ -4802,7 +4872,7 @@
           "g": "mood-ind-certain"
         },
         {
-          "match": "Mon collègue déclare que cette réforme est déjà en vigueur depuis janvier.",
+          "match": "Mon collègue déclare que la loi est déjà votée et affirme que cette réforme est en vigueur depuis janvier.",
           "g": "mood-ind-certain"
         },
         {
@@ -4823,6 +4893,14 @@
         },
         {
           "match": "Les deux sœurs se ressemblent beaucoup, alors que leurs goûts sont totalement opposés.",
+          "g": "mood-ind-conjs"
+        },
+        {
+          "match": "Nous reportons la sortie parce que les routes sont encore verglacées ce matin.",
+          "g": "mood-ind-conjs"
+        },
+        {
+          "match": "Le train régional dessert chaque village, tandis que le TGV va directement jusqu'à Lyon.",
           "g": "mood-ind-conjs"
         },
         {
@@ -4850,6 +4928,14 @@
           "g": "mood-subj-triggers"
         },
         {
+          "match": "J'attends que le technicien vienne réparer la chaudière avant de relancer le chauffage.",
+          "g": "mood-subj-triggers"
+        },
+        {
+          "match": "Le chef de projet veille à ce que chaque équipe ait toutes les données avant l'audit.",
+          "g": "mood-subj-triggers"
+        },
+        {
           "match": "Nous avons pris des billets coupe-file de peur que l'attente soit trop longue à l'entrée.",
           "g": "mood-subj-conjs"
         },
@@ -4870,11 +4956,35 @@
           "g": "mood-subj-conjs"
         },
         {
+          "match": "Quoique ce quartier soit très calme le soir, les commerces y restent ouverts jusqu'à vingt heures.",
+          "g": "mood-subj-conjs"
+        },
+        {
+          "match": "Installez-vous dans le salon en attendant que le directeur puisse vous recevoir.",
+          "g": "mood-subj-conjs"
+        },
+        {
+          "match": "Le guide nous a fait partir à l'aube de crainte que le brouillard vienne couvrir le sentier.",
+          "g": "mood-subj-conjs"
+        },
+        {
+          "match": "Ce n'est pas que cette proposition soit mauvaise, mais son coût dépasse notre budget annuel.",
+          "g": "mood-subj-conjs"
+        },
+        {
+          "match": "En admettant que le comité fasse une exception cette fois, la règle générale reste inchangée.",
+          "g": "mood-subj-conjs"
+        },
+        {
           "match": "Bien qu'il ait très peu dormi la nuit dernière, il a assuré toute la présentation.",
           "g": "mood-same-subject"
         },
         {
           "match": "Je resterai au bureau jusqu'à ce que je finisse de relire tout ce rapport.",
+          "g": "mood-same-subject"
+        },
+        {
+          "match": "Quoiqu'elle soit déjà très occupée cette semaine, elle accepte d'animer l'atelier.",
           "g": "mood-same-subject"
         },
         {
@@ -4918,6 +5028,22 @@
           "g": "mood-neg-inv-opinion"
         },
         {
+          "match": "Il ne pense pas que cette erreur est si grave : il la tient pour bénigne.",
+          "g": "mood-neg-inv-opinion"
+        },
+        {
+          "match": "Tu crois que ce train va arriver à l'heure malgré la neige ?",
+          "g": "mood-neg-inv-opinion"
+        },
+        {
+          "match": "Je ne doute pas qu'il viendra nous prêter main-forte demain matin.",
+          "g": "mood-neg-inv-opinion"
+        },
+        {
+          "match": "Le syndicat conteste que cette mesure puisse réduire réellement le temps d'attente aux guichets.",
+          "g": "mood-neg-inv-opinion"
+        },
+        {
           "match": "J'espère vraiment que ton séjour à Lyon s'est bien passé la semaine dernière.",
           "g": "mood-esperer-souhaiter"
         },
@@ -4927,6 +5053,10 @@
         },
         {
           "match": "N'espérez pas que ce compromis puisse satisfaire tout le monde du premier coup.",
+          "g": "mood-esperer-souhaiter"
+        },
+        {
+          "match": "Espérez-vous vraiment que cette mesure suffise à régler toute la crise ?",
           "g": "mood-esperer-souhaiter"
         },
         {
@@ -4958,6 +5088,14 @@
           "g": "mood-probable-possible"
         },
         {
+          "match": "Il n'est pas probable que ce chantier soit achevé avant la rentrée de septembre.",
+          "g": "mood-probable-possible"
+        },
+        {
+          "match": "Il est impossible que ce train puisse arriver avant minuit vu l'ampleur de la panne.",
+          "g": "mood-probable-possible"
+        },
+        {
           "match": "À l'oral, un collègue dit : « On s'est revus après qu'il soit rentré de Marseille. »",
           "g": "mood-apres-avant-que"
         },
@@ -4966,19 +5104,15 @@
           "g": "mood-apres-avant-que"
         },
         {
-          "match": "Dans une rédaction formelle, après que la délégation aura signé l'accord, la conférence commencera.",
-          "g": "mood-apres-avant-que"
-        },
-        {
-          "match": "Les usagers trouvent scandaleux que la ligne soit interrompue trois fois par semaine.",
-          "g": "mood-trouver-eval"
-        },
-        {
           "match": "Il est essentiel que chaque participant puisse s'exprimer librement lors du forum.",
           "g": "mood-trouver-eval"
         },
         {
           "match": "Hier soir, le médecin nous a dit que le patient avait bien réagi au traitement la veille.",
+          "g": "mood-dual-meaning"
+        },
+        {
+          "match": "Écris-lui immédiatement qu'il prenne le train de huit heures, sinon il manquera l'entretien.",
           "g": "mood-dual-meaning"
         },
         {
@@ -5006,7 +5140,11 @@
           "g": "mood-relative-subj"
         },
         {
-          "match": "Nous recherchons un candidat qui puisse animer des réunions en français et en espagnol.",
+          "match": "À mes yeux, Claire est la seule candidate qui sache vraiment fédérer toute l'équipe.",
+          "g": "mood-relative-subj"
+        },
+        {
+          "match": "C'est le dernier train qui part pour Dijon avant minuit selon l'horaire affiché.",
           "g": "mood-relative-subj"
         },
         {
@@ -5034,6 +5172,10 @@
           "g": "mood-de-sorte-que"
         },
         {
+          "match": "Explique-lui bien le chemin de façon qu'il puisse trouver l'entrée du bâtiment sans se tromper.",
+          "g": "mood-de-sorte-que"
+        },
+        {
           "match": "La neige est tombée toute la nuit, de sorte que les routes soient encore bloquées ce matin.",
           "g": "mood-de-sorte-que"
         },
@@ -5043,6 +5185,10 @@
         },
         {
           "match": "Le fait que la réunion soit reportée nous laisse deux jours de plus pour vérifier les chiffres.",
+          "g": "mood-clause-syntax"
+        },
+        {
+          "match": "Le fait qu'il a déjà signé le contrat prouve qu'il accepte nos conditions.",
           "g": "mood-clause-syntax"
         },
         {
@@ -5062,7 +5208,23 @@
           "g": "mood-clause-syntax"
         },
         {
+          "match": "À l'oral, un ami te dit : « Si le bus a du retard et qu'il faut marcher un peu, préviens-moi. »",
+          "g": "mood-clause-syntax"
+        },
+        {
           "match": "Qu'il vienne me voir dans mon bureau dès son retour !",
+          "g": "mood-clause-syntax"
+        },
+        {
+          "match": "Pourvu que le train soit à l'heure : nous n'avons que cinq minutes de correspondance !",
+          "g": "mood-clause-syntax"
+        },
+        {
+          "match": "Qui que vous soyez, vous devez présenter un justificatif d'identité à l'entrée du site.",
+          "g": "mood-clause-syntax"
+        },
+        {
+          "match": "Où qu'il aille travailler l'an prochain, il gardera son logement à Nantes.",
           "g": "mood-clause-syntax"
         },
         {
@@ -5086,7 +5248,15 @@
           "g": "mood-ne-expletif"
         },
         {
+          "match": "Dans un style soutenu : « Nous partons tôt de peur que la route ne soit bloquée, à moins que tu ne veuilles prendre le train. »",
+          "g": "mood-ne-expletif"
+        },
+        {
           "match": "Dans un texte soutenu : « Elle est partie sans que personne ne s'en rende compte. »",
+          "g": "mood-ne-expletif"
+        },
+        {
+          "match": "Dans un essai classique : « On ne peut pas évoquer ce dossier sans qu'il ne soit aussitôt débattu. »",
           "g": "mood-ne-expletif"
         },
         {
@@ -5124,6 +5294,10 @@
         {
           "match": "Pour concéder un point dans un débat, on emploie la formule figée « Soit, admettons cette hypothèse ! »",
           "g": "mood-fixed-register"
+        },
+        {
+          "match": "Dans l'expression figée « Ils veulent réussir coûte que coûte avant la fin du mois », la formule signifie « à tout prix ».",
+          "g": "mood-fixed-register"
         }
       ]
     },
@@ -5135,9 +5309,9 @@
       "decide": [
         "先确认从句要不要用虚拟式？ → 主句表示情感、意愿、怀疑、可能、评价（être content que、regretter que、douter que、il est possible / il se peut que 等；否定看法动词如 ne pas croire / penser que 持怀疑或保留立场时推荐虚拟式，强调事实断言也可直陈）或连词 bien que、quoique、jusqu'à ce que、avant que、sans que → 用虚拟式（注意同主语时情感动词及 avant que / sans que 常规改不定式过去时；bien que、quoique 无不定式，jusqu'à ce que 表时间终点仍留从句；肯定看法动词及规范书面语里的 après que 用直陈式）",
         "判断从句动作相对主句的先后（不看主句时态）→ 从句动作已经完成，或发生在主句动作之前（含到将来某节点前完成）→ 虚拟式过去时；与主句同时或在其之后发生（即使主句是过去时）→ 虚拟式现在时",
-        "选助动词（分工同复合过去时）→ 一般动词（含 être、avoir 自身：ait été / ait eu，无人称 ait plu / ait fallu，情态动词 ait dû / ait pu + 不定式，以及带直接宾语的 sortir、descendre、monter、passer 等）用 avoir；表位移或状态变化的不及物动词及所有代词式动词用 être",
+        "选助动词（分工同复合过去时）→ 一般动词（含 être、avoir 自身：ait été / ait eu，无人称 ait plu / ait fallu，情态动词 ait dû / ait pu + 不定式，不在 être 组的 marcher、courir、grandir，以及带直接宾语的 sortir、monter、descendre、rentrer、retourner、passer）用 avoir；约 17 个特定不及物位移/状态变化动词（aller、venir、arriver、partir、entrer、sortir、monter、descendre、naître、mourir、rester、tomber、retourner、passer 及 devenir、revenir、rentrer 等）和所有代词式动词用 être",
         "核对助动词虚拟式现在时拼写 → avoir：que j'aie、tu aies、il/elle ait、nous ayons、vous ayez、ils/elles aient（aie / aies / ait / aient 同音 [ɛ] 异形，nous / vous 无多余 i）；être：que je sois、tu sois、il/elle soit、nous soyons、vous soyez、ils/elles soient",
-        "核对语序、过去分词与配合（规则同复合过去时）→ 否定词 pas / rien / jamais 与短副词夹住助动词，personne / aucun / ne … que 的 que 置于过去分词或被限定成分处，宾语代词在助动词前；être 非代动与主语配合（尊称单人 vous 性别可见时按单数配合，on 指 nous 推荐复数），avoir 仅遇普通前置直宾配合（en、fait + 不定式不配合），代动词区分 se = COD / 固有代动词与 se = COI"
+        "核对语序、过去分词与配合（规则同复合过去时）→ ne 位于该复合谓语自身宾语代词与助动词前，pas / rien / jamais / plus 及常用短副词置于助动词后、过去分词前；personne / aucun 作宾语时置于过去分词后，ne … que 的 que 紧挨被限定成分；该复合谓语自身的宾语代词与自反代词排在助动词前（后接不定式的宾语仍跟不定式，如 ait pu le faire）；être 非代动与主语配合（尊称单人 vous 性别可见时按单数配合，on 指 nous 推荐复数），avoir 仅遇普通前置直宾配合（en、fait + 不定式不配合），代动词区分 se = COD / 固有代动词与 se = COI"
       ],
       "walk": {
         "s": "Bien qu'elles se soient levées à l'aube, je doute qu'elles aient déjà atteint le refuge et je souhaite qu'elles puissent se reposer bientôt.",
@@ -5210,7 +5384,7 @@
           "tier": "core",
           "group": "构成、先后与拼写核心",
           "h": "按动作先后选现在或过去虚拟式",
-          "text": "在确认从句须用虚拟式之后，选虚拟式现在时还是过去时只看从句动作相对于主句参照时间的先后与完成性，不看主句本身是现在时、过去时还是将来时：从句与主句同时或在后（哪怕主句是过去时）→ 虚拟式现在时；从句先于主句完成（哪怕主句是现在时）→ 虚拟式过去时。句中时间锚（hier、l'année précédente、aujourd'hui、dès le lendemain 等）直接决定先后，例如 que tu {v:sois} là（今天在场）对比 que tu {v:aies été} là（昨晚来过）。注意区分「从某时间点起开始实施」（如 dès la rentrée suivante → 虚拟式现在时）与「在该节点前已完成」（→ 虚拟式过去时）。",
+          "text": "在确认从句须用虚拟式之后，选虚拟式现在时还是过去时只看从句动作相对于主句参照时间的先后与完成性，不看主句本身是现在时、过去时还是将来时：从句与主句同时或在后（哪怕主句是过去时）→ 虚拟式现在时；从句先于主句完成（哪怕主句是现在时）→ 虚拟式过去时。只有直接限定从句动作本身的时间锚（如 en ce moment même、hier soir、l'année précédente、dès le lendemain 等）才能决定先后（若时间词只修饰某个名词，如 la grève d'hier，则不直接限定从句动词的时间），例如 que tu {v:sois} là en ce moment（此刻在场）对比 que tu {v:aies été} là hier soir（昨晚来过）。注意区分「从某时间点起开始实施」（如 dès la rentrée suivante → 虚拟式现在时）与「在该节点前已完成」（→ 虚拟式过去时）。",
           "formula": [
             "从句同时或在后 → 虚拟式现在时（即使主句是过去时）",
             "从句先于主句完成 → 虚拟式过去时（即使主句是现在时）"
@@ -5232,9 +5406,9 @@
               "主句过去时，服药在后 → 仍用虚拟式现在时"
             ],
             [
-              "Je suis ravi {k:que} tu {v:sois} là aujourd'hui pour nous aider.",
-              "今天你在这里帮我们，我真高兴。",
-              "aujourd'hui 与主句同时 → 虚拟式现在时 sois"
+              "Je suis ravi {k:que} tu {v:sois} là en ce moment même pour nous aider.",
+              "此时此刻你在这里帮我们，我真高兴。",
+              "en ce moment même 直接限定「在场」与主句同时 → 虚拟式现在时 sois"
             ],
             [
               "Je suis ravi {k:que} tu {v:aies été} là hier soir pour accueillir nos invités.",
@@ -5260,9 +5434,9 @@
           ],
           "ex": [
             [
-              "{k:Bien qu'}il {v:ait plu} toute la nuit, nous sommes sortis.",
-              "虽然下了一整夜雨，我们还是出门了。",
-              "bien que 触发虚拟式 + 已完成 → ait plu"
+              "{k:Bien qu'}il {v:ait plu} et {k:quoique} le vent {v:ait soufflé} toute la nuit, nous sommes sortis.",
+              "虽然下了一整夜雨且刮了一夜风，我们还是出门了。",
+              "bien que 与 quoique 触发虚拟式 + 已完成 → ait plu / ait soufflé"
             ],
             [
               "L'accord a été signé {k:sans que} le comité {v:ait vérifié} les clauses.",
@@ -5275,9 +5449,9 @@
               "il se peut que 推测过去可能发生的事 → aient manqué"
             ],
             [
-              "Je ne crois pas {k:qu'}ils {v:aient reçu} notre dernier courriel.",
-              "我觉得他们大概还没收到我们最近那封邮件。",
-              "否定看法持怀疑立场推荐虚拟式过去时（强调事实时直陈式 ont reçu 也可）"
+              "Je ne crois pas {k:qu'}ils {v:aient reçu} ce courriel, et il ne pense pas {k:que} le train {v:est} déjà {v:parti}.",
+              "我觉得他们大概还没收到这封邮件，而他并不认为火车已经开走了。",
+              "否定看法持怀疑推荐虚拟式过去时，保留事实断言时直陈式复合过去时也可"
             ],
             [
               "Je suis sûr {k:que} mon frère {v:a} déjà {v:envoyé} le colis hier matin.",
@@ -5376,9 +5550,9 @@
           "tier": "advanced",
           "group": "期限、助动词、语序与配合",
           "h": "助动词分工与双向动词切 avoir",
-          "text": "虚拟式过去时的助动词分工与复合过去时一致：表位移或状态变化的不及物动词（aller、venir、arriver、partir、rester、tomber、naître、mourir 等）用 {v:être}（注意 naître 用 soit né，不用 avoir）；所有代词式动词的复合时态用 {v:être}（se soit levée，不用 avoir）。但 sortir、monter、descendre、rentrer、retourner、passer 六个双向动词一旦带上直接宾语，就改用 {v:avoir} 作助动词（如 ait descendu les cartons、ait passé deux heures）。",
+          "text": "虚拟式过去时的助动词分工与复合过去时一致：两类动词用 {v:être} 作助动词——一是约 17 个特定的不及物位移或状态变化动词（aller / venir、arriver / partir、entrer / sortir、monter / descendre、naître / mourir、rester、tomber、retourner、passer 及派生词 devenir、revenir、rentrer 等，注意 naître 用 soit né，不用 avoir；不在该组内的位移或变化动词如 marcher、courir、grandir 仍用 avoir）；二是所有代词式动词的复合时态（se soit levée，不用 avoir）。上述 sortir、monter、descendre、rentrer、retourner、passer 六个双向动词一旦带上直接宾语，就改用 {v:avoir} 作助动词（如 ait descendu les cartons、ait passé deux heures）。",
           "formula": [
-            "不及物位移 / 状态变化 / 代词式动词 → {v:être}",
+            "约 17 个特定不及物位移/状态变化动词（aller / venir / naître 等）+ 代词式动词 → {v:être}（marcher / courir / grandir 用 avoir）",
             "sortir / monter / descendre / rentrer / retourner / passer + 直接宾语 → {v:avoir}"
           ],
           "ex": [
@@ -5390,12 +5564,12 @@
             [
               "Je suis surpris {k:qu'}elle {v:soit montée} au cinquième étage à pied.",
               "她竟然走楼梯上了五楼，我真吃惊。",
-              "monter 无直接宾语、表位移 → 用 être 并配合"
+              "monter 无直接宾语、属特定 être 组 → 用 être 并配合"
             ],
             [
               "{k:Bien que} cet écrivain {v:soit né} à Marseille, il a vécu à Lyon.",
               "尽管这位作家出生在马赛，他却生活在里昂。",
-              "naître 表出生状态变化，用 être → soit né"
+              "naître 属于以 être 为助动词的特定状态变化动词 → soit né"
             ],
             [
               "{k:Bien qu'}elle {c:se} {v:soit levée} avant six heures, elle a raté le train.",
@@ -5406,6 +5580,21 @@
               "Il est rare {k:que} ce visiteur {v:ait passé} moins de deux heures au musée.",
               "这位参观者在博物馆里待的时间很少短于两小时。",
               "passer 带直接宾语 moins de deux heures → 改用 avoir"
+            ],
+            [
+              "Je doute {k:qu'}il {v:ait sorti} le chien et {k:qu'}elle {v:ait rentré} les chaises avant l'orage.",
+              "我怀疑暴风雨前他没遛狗，她也没把椅子搬进屋。",
+              "sortir 与 rentrer 带直接宾语 → 改用 avoir"
+            ],
+            [
+              "Il est étonnant {k:qu'}ils {v:aient retourné} tout le bureau sans trouver ce contrat.",
+              "他们把整间办公室都翻遍了也没找到合同，真让人吃惊。",
+              "retourner 带直接宾语 tout le bureau → 改用 avoir"
+            ],
+            [
+              "{k:Bien qu'}il {v:ait couru} jusqu'à la gare, il a manqué le dernier train.",
+              "尽管他一路跑到车站，还是错过了末班车。",
+              "courir 不在特定 être 组内，仍用 avoir → ait couru"
             ]
           ]
         },
@@ -5414,26 +5603,26 @@
           "tier": "advanced",
           "group": "期限、助动词、语序与配合",
           "h": "否定、短副词与宾语代词位置",
-          "text": "虚拟式过去时的语序遵循复合时态规则：常规否定词 {k:ne … pas}、{k:ne … rien}、{k:ne … jamais}、{k:ne … plus} 与常用短副词（déjà、beaucoup、bien、toujours）夹在虚拟式助动词与过去分词之间；但否定代词 {k:personne} 与限定词 {k:aucun}（紧贴名词）放在过去分词之后，限制结构 {k:ne … que} 的 {k:que} 紧挨被限定成分（常在过去分词之后，不插在助动词与分词中间）。所有宾语代词与自反代词整体排在虚拟式助动词之前（如 {c:le lui} aies expliqué、{c:s'en} soit souvenue），ne 位于宾语代词之前。",
+          "text": "虚拟式过去时的语序遵循复合时态规则：否定词 {k:ne} 放在该复合谓语自身的宾语代词和虚拟式助动词之前，而第二部分 {k:pas}、{k:rien}、{k:jamais}、{k:plus}（注意 rien 作主语时不在助动词后）与常用短副词（déjà、beaucoup、bien、toujours）放在虚拟式助动词之后、过去分词之前（即 ne 与 pas / rien / jamais / plus 夹住代词和助动词）；否定代词 {k:personne} 与限定词 {k:aucun}（紧贴名词）作宾语时放在过去分词之后；限制结构 {k:ne … que} 的 {k:que} 紧挨被限定成分（常在过去分词之后，不插在助动词与分词中间）。该复合谓语自身的宾语代词与自反代词整体排在虚拟式助动词之前（如 {c:le lui} aies expliqué、{c:s'en} soit souvenue，ne 仍在代词前；若复合谓语后接不定式，属于不定式的宾语代词仍留在不定式前，如 qu'il ait pu {c:le} faire）。",
           "formula": [
-            "{k:ne} + (宾语代词) + 虚拟式助动词 + {k:pas} / {k:rien} / 短副词 + 过去分词",
-            "{k:ne} + 助动词 + 过去分词 + {k:personne} / {k:aucun} N / {k:que} + 被限定成分"
+            "{k:ne} + (该复合谓语自身宾语/自反代词) + 虚拟式助动词 + {k:pas} / {k:rien} / {k:jamais} / {k:plus} / 短副词 + 过去分词",
+            "{k:ne} + 助动词 + 过去分词 + {k:personne} / {k:aucun} N（作宾语时）/ {k:que} + 被限定成分；不定式宾语留在不定式前（ait pu le faire）"
           ],
           "ex": [
             [
               "Ça m'étonne {k:qu'}elle n'{v:ait} {k:rien} {v:dit} pendant la séance.",
               "她在会上什么都没说，这让我很意外。",
-              "ne … rien 夹住虚拟式助动词 ait"
+              "ne 在助动词前，rien 在助动词后、过去分词前"
             ],
             [
               "La directrice regrette {k:que} nous n'{v:ayons} {k:pas} {v:pris} le temps de relire le contrat.",
               "主任遗憾我们没抽出时间重读合同。",
-              "ne … pas 夹住助动词 ayons"
+              "ne 在助动词前，pas 在助动词后、过去分词前"
             ],
             [
               "Je regrette {k:que} nous n'{v:ayons} {v:rencontré} {k:personne} dans les couloirs.",
               "很遗憾我们在走廊里一个人也没碰见。",
-              "personne 作直接宾语置于过去分词 rencontré 之后"
+              "personne 作宾语置于过去分词 rencontré 之后"
             ],
             [
               "C'est dommage {k:qu'}il n'{v:ait} {v:répondu} {k:qu'}à deux questions sur cinq.",
@@ -5441,19 +5630,24 @@
               "限制结构 ne … que 的 que 紧挨被限定成分 à deux questions"
             ],
             [
-              "Il est surprenant {k:qu'}ils {v:aient} déjà {v:quitté} la salle avant la conclusion.",
-              "他们在总结前就离开了会场，真让人意外。",
-              "短副词 déjà 夹在助动词与过去分词之间"
+              "Il est surprenant {k:qu'}ils {v:aient} déjà {v:quitté} la salle et {k:qu'}elle {v:ait} beaucoup {v:insisté}.",
+              "他们早已离开会场且她极力坚持，真让人意外。",
+              "短副词 déjà 与 beaucoup 放在助动词后、过去分词前"
             ],
             [
-              "Je doute {k:que} tu {c:le lui} {v:aies} déjà {v:expliqué} avant la réunion.",
-              "我怀疑你在开会前就已经向他解释过了。",
-              "双宾语代词 le lui 整体置于虚拟式助动词 aies 之前"
+              "Je doute {k:que} tu {k:ne} {c:le lui} {v:aies} {k:pas} {v:expliqué} et {k:qu'}elle {k:ne} {c:s'en} {v:soit} {k:jamais} {v:souvenue}.",
+              "我怀疑你没向他解释过，而她也从未记得这件事。",
+              "ne 在自身宾语/自反代词与助动词前，pas / jamais 在助动词后、分词前"
             ],
             [
               "Il est étonnant {k:qu'}il n'{v:ait} {v:lu} {k:aucun} chapitre avant l'examen.",
               "考试前他竟然一章都没读过，真让人吃惊。",
-              "aucun 紧贴名词 chapitre 置于过去分词 lu 之后"
+              "aucun 紧贴作宾语的名词 chapitre 置于过去分词 lu 之后"
+            ],
+            [
+              "Je regrette {k:qu'}il n'{v:ait} {k:plus} {v:pu} {c:le} voir avant son départ.",
+              "很遗憾他出发前再也没能见到他。",
+              "plus 在助动词后、分词前；不定式宾语 le 留在不定式 voir 前"
             ]
           ]
         },
@@ -5492,6 +5686,16 @@
               "Je doute {k:que} le comité {v:ait approuvé} toutes ces propositions hier soir.",
               "我怀疑委员会昨晚并未批准所有这些提案。",
               "直接宾语 toutes ces propositions 在动词后 → 不配合，保持 approuvé"
+            ],
+            [
+              "Quand on voyage seul en hiver, il est normal {k:qu'}on {v:soit} rentr{a:é} tôt avant la nuit.",
+              "冬天独自旅行时，人们天黑前早些返回是很正常的。",
+              "on 表泛指（「人们」）时，过去分词取阳性单数 rentré"
+            ],
+            [
+              "Ses amies attendaient une réponse : je doute {k:qu'}il {c:leur} {v:ait répondu}.",
+              "她的女性朋友们在等回复：我怀疑他还没回复她们。",
+              "前置的 leur 是间接宾语 → avoir 过去分词不配合，保持 répondu"
             ]
           ]
         },
@@ -5636,9 +5840,9 @@
               "同主语 regretter de + avoir + 过去分词"
             ],
             [
-              "Elle a quitté le bureau {p:sans} {v:avoir prévenu} son responsable.",
-              "她没事先通知主管就离开了办公室。",
-              "同主语 sans + 不定式过去时"
+              "Elle a quitté le bureau {p:sans} {v:avoir prévenu} son chef et {p:avant d'}{v:avoir rangé} ses dossiers.",
+              "她没事先通知主管、也没整理好文件就离开了办公室。",
+              "同主语 sans 与 avant de + 不定式过去时"
             ],
             [
               "Nadia regrette {p:d'}{v:être} part{a:ie} si tôt sans saluer ses collègues.",
@@ -5648,12 +5852,22 @@
             [
               "Elle regrette {p:de} {k:ne pas} {v:avoir vérifié} l'horaire du dernier train.",
               "她后悔没核对末班车时间。",
-              "不定式过去时否定推荐 ne pas avoir（正式书面 n'avoir pas 也可）"
+              "不定式过去时否定推荐 ne pas 放助动词前"
             ],
             [
-              "{k:Bien qu'}il {v:ait} déjà {v:présenté} ses excuses, il reste très inquiet.",
-              "尽管他已经道过歉了，他依然十分不安。",
-              "bien que 无对应不定式，同主语仍须保留虚拟式过去时从句"
+              "{k:Bien qu'}il {v:ait} déjà {v:présenté} ses excuses et {k:quoiqu'}il {v:ait fait} un geste, il reste inquiet.",
+              "尽管他已经道过歉也表达了善意，他依然十分不安。",
+              "bien que 与 quoique 无对应不定式，同主语仍保留虚拟式过去时从句"
+            ],
+            [
+              "Je resterai ici {k:jusqu'à ce que} j'{v:aie terminé} toute la vérification.",
+              "我会一直留在这里，直到把所有核查工作全部做完。",
+              "jusqu'à ce que 表时间终点，同主语仍保留虚拟式过去时从句"
+            ],
+            [
+              "En style soutenu, elle regrette {p:de} {k:n'}{v:avoir} {k:pas} {v:vérifié} ce détail à temps.",
+              "正式书面语中：她后悔未能及时核对这一细节。",
+              "正式书面语将 pas 置于助动词后（de n'avoir pas vérifié）同样接受"
             ]
           ]
         },
@@ -5831,29 +6045,29 @@
           ],
           "rows": [
             [
-              "pas / rien / jamais",
-              "夹在助动词与过去分词之间",
+              "ne … pas / rien / jamais / plus",
+              "ne 在代词与助动词前；pas / rien / jamais / plus 在助动词后、过去分词前",
               "qu'elle n'{v:ait} {k:rien} {v:dit}"
             ],
             [
-              "personne / aucun",
-              "位于过去分词之后（aucun 贴名词）",
+              "personne / aucun（作宾语）",
+              "ne 在助动词前；personne / aucun N 位于过去分词之后",
               "que nous n'{v:ayons} {v:rencontré} {k:personne}"
             ],
             [
               "限制 ne … que",
-              "que 紧挨被限定成分（常在分词后）",
+              "ne 在助动词前；que 紧挨被限定成分（常在分词后）",
               "qu'il n'{v:ait} {v:répondu} {k:qu'}à deux questions"
             ],
             [
               "短副词 déjà / beaucoup",
-              "夹在助动词与过去分词之间",
+              "位于助动词后、过去分词前",
               "qu'ils {v:aient} déjà {v:quitté} la salle"
             ],
             [
-              "宾语代词 / 自反代词",
-              "整体位于助动词之前",
-              "que tu {c:le lui} {v:aies} expliqué"
+              "该复合谓语自身宾语/自反代词",
+              "整体位于助动词之前（ne 仍在代词前；不定式宾语跟不定式）",
+              "que tu ne {c:le lui} {v:aies} pas expliqué / qu'il {v:ait pu} {c:le} faire"
             ]
           ]
         },
@@ -5916,7 +6130,7 @@
         {
           "wrong": "Bien que cet écrivain ait né à Marseille, il a vécu à Lyon.",
           "right": "{k:Bien que} cet écrivain {v:soit né} à Marseille, il a vécu à Lyon.",
-          "why": "naître 是表出生状态变化的不及物动词，在复合时态中以 être 作助动词，写作 soit né，不用 avoir。",
+          "why": "naître 属于以 être 为助动词的特定状态变化动词，在复合时态中写作 soit né，不用 avoir。",
           "tag": "sp-aux-switch"
         },
         {
@@ -6011,7 +6225,7 @@
         {
           "match": "Bien que cet écrivain ait né à Marseille, il a passé presque toute sa vie à Lyon.",
           "g": "sp-aux-switch",
-          "y": "naître 是表出生状态变化的不及物动词，复合时态以 être 作助动词，不用 avoir → soit né"
+          "y": "naître 属于以 être 为助动词的特定状态变化动词，复合时态以 être 作助动词，不用 avoir → soit né"
         },
         {
           "match": "Bien qu'elle ait beaucoup travaillé, elle a raté son examen.",
@@ -6336,10 +6550,6 @@
           "g": "sp-triggers"
         },
         {
-          "match": "Je suis ravi que vous ayez pu visiter cette exposition avant sa fermeture.",
-          "g": "sp-formation"
-        },
-        {
           "match": "Bien qu'il ait plu presque toute la semaine dernière, les randonneurs ont maintenu leur sortie.",
           "g": "sp-formation"
         },
@@ -6356,11 +6566,7 @@
           "g": "sp-anteriority"
         },
         {
-          "match": "Je suis ravi que tu sois là aujourd'hui pour nous aider à préparer la salle.",
-          "g": "sp-anteriority"
-        },
-        {
-          "match": "Bien que le train ait eu une heure de retard hier matin, nous sommes arrivés à temps.",
+          "match": "Je suis ravi que tu sois là en ce moment même pour nous aider à préparer la salle.",
           "g": "sp-anteriority"
         },
         {
@@ -6372,7 +6578,7 @@
           "g": "sp-triggers"
         },
         {
-          "match": "Il se peut que les voyageurs aient manqué leur correspondance à cause de la grève d'hier.",
+          "match": "Il se peut que les voyageurs aient manqué leur correspondance hier soir à cause de la grève.",
           "g": "sp-triggers"
         },
         {
@@ -6388,12 +6594,8 @@
           "g": "sp-triggers"
         },
         {
-          "match": "Il est possible que notre voisine ait oublié de fermer le portail ce matin.",
+          "match": "Il ne pense pas que son collègue a déjà envoyé le dossier : il en est convaincu.",
           "g": "sp-triggers"
-        },
-        {
-          "match": "Bien que tu aies préparé tous les justificatifs hier, la mairie réclame une pièce supplémentaire.",
-          "g": "sp-aie-spelling"
         },
         {
           "match": "Il est surprenant qu'elle a déjà terminé ce travail difficile.",
@@ -6409,10 +6611,6 @@
         },
         {
           "match": "Nous resterons sur place jusqu'à ce que le jury ait proclamé tous les résultats.",
-          "g": "sp-future-deadline"
-        },
-        {
-          "match": "Ne publiez aucun communiqué avant que le conseil ait validé la version finale.",
           "g": "sp-future-deadline"
         },
         {
@@ -6436,6 +6634,22 @@
           "g": "sp-aux-switch"
         },
         {
+          "match": "Je doute qu'il ait sorti les valises du coffre avant notre arrivée hier soir.",
+          "g": "sp-aux-switch"
+        },
+        {
+          "match": "Il est surprenant qu'elle ait rentré toutes les plantes du balcon avant la gelée d'hier.",
+          "g": "sp-aux-switch"
+        },
+        {
+          "match": "Je suis étonné que les déménageurs aient retourné toute l'armoire sans rien casser.",
+          "g": "sp-aux-switch"
+        },
+        {
+          "match": "Bien qu'elle ait couru jusqu'au quai hier matin, le train venait de partir.",
+          "g": "sp-aux-switch"
+        },
+        {
           "match": "Je regrette que nous n'ayons rencontré personne dans les couloirs ce matin.",
           "g": "sp-neg-adv-pronoun"
         },
@@ -6444,7 +6658,7 @@
           "g": "sp-neg-adv-pronoun"
         },
         {
-          "match": "C'est dommage que cet étudiant n'ait répondu qu'à deux questions sur cinq lors de l'épreuve.",
+          "match": "C'est dommage que cet étudiant n'ait répondu qu'à deux questions sur cinq : les trois autres sont restées blanches.",
           "g": "sp-neg-adv-pronoun"
         },
         {
@@ -6460,6 +6674,14 @@
           "g": "sp-neg-adv-pronoun"
         },
         {
+          "match": "Il est étonnant qu'elle ne lui en ait jamais parlé avant la réunion d'hier.",
+          "g": "sp-neg-adv-pronoun"
+        },
+        {
+          "match": "C'est dommage qu'il n'ait plus pu le joindre avant le départ du train hier soir.",
+          "g": "sp-neg-adv-pronoun"
+        },
+        {
           "match": "Madame Moreau, je suis ravi que vous soyez venue en personne à cette cérémonie.",
           "g": "sp-agreement"
         },
@@ -6469,6 +6691,14 @@
         },
         {
           "match": "Je doute que le comité ait approuvé toutes ces propositions hier soir.",
+          "g": "sp-agreement"
+        },
+        {
+          "match": "En général, il est rare qu'on soit revenu de ce voyage sans rapporter de souvenirs.",
+          "g": "sp-agreement"
+        },
+        {
+          "match": "Ses amies attendaient sa réponse : je doute qu'il leur ait répondu avant son départ hier soir.",
           "g": "sp-agreement"
         },
         {
@@ -6508,7 +6738,7 @@
           "g": "sp-passive"
         },
         {
-          "match": "Je suis ravi que ma collègue ait été récompensée par le jury hier soir.",
+          "match": "C'est dommage que la directrice soit partie si brusquement hier soir avant la fin du dîner.",
           "g": "sp-passive"
         },
         {
@@ -6532,11 +6762,23 @@
           "g": "sp-same-subject-inf"
         },
         {
+          "match": "Il a signé ce contrat avant d'avoir lu toutes les annexes en petits caractères.",
+          "g": "sp-same-subject-inf"
+        },
+        {
+          "match": "Quoiqu'elle ait déjà obtenu deux prix internationaux, elle continue de travailler avec la même modestie.",
+          "g": "sp-same-subject-inf"
+        },
+        {
+          "match": "Je ne quitterai pas mon poste jusqu'à ce que j'aie vérifié chaque ligne de ce bilan.",
+          "g": "sp-same-subject-inf"
+        },
+        {
           "match": "Elle regrette de ne pas avoir vérifié l'horaire du dernier train hier soir.",
           "g": "sp-same-subject-inf"
         },
         {
-          "match": "Bien qu'il avoir déjà présenté ses excuses, la tension reste vive.",
+          "match": "Bien qu'il avoir déjà présenté ses excuses, il reste très inquiet pour la suite.",
           "g": "sp-same-subject-inf"
         },
         {
