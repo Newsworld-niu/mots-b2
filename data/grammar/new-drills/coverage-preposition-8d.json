@@ -365,19 +365,19 @@
         "s": "En TGV, ce voyage est [beaucoup] plus rapide qu'en voiture.",
         "z": "坐高铁，这段行程比开车快得多。",
         "x": [
-          ["très", "修饰比较级 plus rapide 不能用 très，须用 beaucoup 或 bien"],
+          ["très", "修饰比较级 plus rapide 不能用 très；本题选 beaucoup，bien、nettement 等也可加强"],
           ["beaucoup de", "beaucoup de 后须接名词，不能直接修饰比较级 plus rapide"],
           ["très beaucoup", "修饰比较级 plus rapide 时 très 与 beaucoup 不能叠用"]
         ],
-        "y": "比较级 plus rapide 前须用 beaucoup（或 bien）加强程度，不用 très → beaucoup",
+        "y": "比较级 plus rapide 前不能用 très；本题选 beaucoup，bien、nettement 等也可加强 → beaucoup",
         "g": "adv-degree-intensifiers"
       },
       {
         "k": "f",
         "s": "Votre nouvelle maison est {très plus grande} que votre ancien appartement.",
-        "r": ["beaucoup plus grande", "bien plus grande"],
+        "r": ["beaucoup plus grande", "bien plus grande", "nettement plus grande"],
         "z": "你们的新房子比以前的公寓大得多。",
-        "y": "比较级 plus grande 前不能用 très，须改用 beaucoup 或 bien → beaucoup plus grande / bien plus grande",
+        "y": "比较级 plus grande 前不能用 très，可改用 beaucoup、bien、nettement 等加强 → beaucoup plus grande / bien plus grande / nettement plus grande",
         "g": "adv-degree-intensifiers"
       },
       {
@@ -1132,7 +1132,7 @@
         "s": "Ce livre est [beaucoup] plus court que le roman précédent.",
         "z": "这本书比上一本小说短得多。",
         "x": [
-          ["très", "比较级 plus court 前不能用 très，须用 beaucoup 或 bien"],
+          ["très", "比较级 plus court 前不能用 très；本题选 beaucoup，bien、nettement 等也可加强"],
           ["beaucoup de", "beaucoup de 后须接名词，不能修饰比较级 plus court"],
           ["très beaucoup", "修饰比较级 plus court 时 très 与 beaucoup 不能叠用"]
         ],
@@ -1772,7 +1772,7 @@
         "s": "Avec ce nouvel itinéraire, la route est [bien] meilleure qu'avant.",
         "z": "换了这条新路线后，路况比以前好得多。",
         "x": [
-          ["très", "修饰比较级 meilleure 不能用 très，须用 bien 或 beaucoup"],
+          ["très", "修饰比较级 meilleure 不能用 très；本题选 bien，beaucoup、nettement 等也可加强"],
           ["bon", "bon 是形容词，不能修饰比较级 meilleure"],
           ["biens", "副词 bien 修饰比较级 meilleure 时保持不变形，不加复数 -s"]
         ],
@@ -1891,33 +1891,33 @@
         "s": "Il est déjà minuit passé : il est [bien] trop tard pour l'appeler maintenant.",
         "z": "已经过了午夜：现在给他打电话实在太晚了。",
         "x": [
-          ["très", "后接副词 trop 修饰 tard 时不能用 très，须用 bien 或 beaucoup"],
-          ["bon", "后接副词 trop 修饰 tard 时，形容词 bon 不能修饰副词，须用副词 bien"],
+          ["très", "后接副词 trop 修饰 tard 时不能用 très；本题选 bien，beaucoup、un peu 等也可修饰 trop"],
+          ["bon", "后接副词 trop 修饰 tard 时，形容词 bon 不能修饰副词，此处应选副词 bien"],
           ["biens", "后接副词 trop 时副词 bien 保持不变形，不加复数 -s"]
         ],
         "y": "加强 trop 时可用 bien（bien trop）或 beaucoup（beaucoup trop），不用 très → bien",
         "g": "mc-tres-beaucoup"
       },
       {
-        "s": "En prenant le train de nuit, le trajet coûte [beaucoup] moins cher que l'avion.",
-        "z": "坐夜班火车的话，这趟行程比坐飞机便宜得多。",
+        "s": "Le trajet en train de nuit coûte [beaucoup] moins cher que le même trajet en avion.",
+        "z": "这趟夜班火车行程比同样路程坐飞机便宜得多。",
         "x": [
-          ["très", "后接比较级 moins cher 不能用 très 修饰，须用 beaucoup 或 bien"],
+          ["très", "后接比较级 moins cher 不能用 très 修饰；本题选 beaucoup，bien、nettement 等也可加强"],
           ["beaucoup de", "后接比较级 moins cher 而非名词，不能加介词 de 写成 beaucoup de"],
           ["très beaucoup", "后接比较级 moins cher 时程度副词 très 与 beaucoup 不能叠用"]
         ],
-        "y": "修饰比较级 moins（以及 plus / meilleur / mieux）须用 beaucoup 或 bien，不用 très → beaucoup",
+        "y": "修饰比较级 moins（以及 plus / meilleur / mieux）不能用 très；本题选 beaucoup，bien、nettement 等也可加强 → beaucoup",
         "g": "mc-tres-beaucoup"
       },
       {
         "s": "Depuis qu'il dort huit heures par nuit, il travaille [beaucoup] mieux en classe.",
         "z": "自从每晚睡足八小时以来，他在课堂上的表现好得多。",
         "x": [
-          ["très", "后接副词比较级 mieux 不能用 très 修饰，须用 beaucoup 或 bien"],
+          ["très", "后接副词比较级 mieux 不能用 très 修饰；本题选 beaucoup，bien、nettement 等也可加强"],
           ["beaucoup de", "后接副词比较级 mieux 而非名词，不能加介词 de 写成 beaucoup de"],
           ["très beaucoup", "后接副词比较级 mieux 时程度副词 très 与 beaucoup 不能叠用"]
         ],
-        "y": "修饰副词比较级 mieux 须用 beaucoup 或 bien，不能用 très → beaucoup",
+        "y": "修饰副词比较级 mieux 不能用 très；本题选 beaucoup，bien、nettement 等也可加强 → beaucoup",
         "g": "mc-tres-beaucoup"
       },
       {

@@ -632,7 +632,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "mc-tres-beaucoup",
-      "claim": "修饰比较级（plus / moins / meilleur / mieux）与 trop 时须用 beaucoup 或 bien，不用 très。",
+      "claim": "修饰比较级（plus / moins / meilleur / mieux）与 trop 时不能用 très，常用 beaucoup、bien（比较级亦可用 nettement 等，trop 亦可用 un peu 等）加强。",
       "cue": "或修饰比较级与 trop",
       "examples": [
         "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
@@ -645,7 +645,7 @@
         { "s": "Avec ce nouvel itinéraire, la route est bien meilleure qu'avant." },
         { "s": "Ce sac à dos est beaucoup trop lourd pour un enfant de six ans." },
         { "s": "Il est déjà minuit passé : il est bien trop tard pour l'appeler maintenant." },
-        { "s": "En prenant le train de nuit, le trajet coûte beaucoup moins cher que l'avion." },
+        { "s": "Le trajet en train de nuit coûte beaucoup moins cher que le même trajet en avion." },
         { "s": "Depuis qu'il dort huit heures par nuit, il travaille beaucoup mieux en classe." }
       ],
       "refs": [

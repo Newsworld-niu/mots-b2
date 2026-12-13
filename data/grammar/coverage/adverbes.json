@@ -1023,7 +1023,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "adv-degree-intensifiers",
-      "claim": "比较级（plus / moins / meilleur / mieux）与 trop 前须用 beaucoup 或 bien，不能用 très（*très plus grand）。",
+      "claim": "比较级（plus / moins / meilleur / mieux）与 trop 前不能用 très（*très plus grand），常用 beaucoup、bien（比较级亦可用 nettement 等，trop 亦可用 un peu 等）加强。",
       "cue": "不说 *très plus grand",
       "wrong": [
         "très plus grand",

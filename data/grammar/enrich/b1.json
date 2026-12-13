@@ -10922,7 +10922,7 @@
           "tier": "advanced",
           "group": "配合、程度与句首倒装",
           "h": "程度副词边界：比较级前与 bien / fort 强化",
-          "text": "修饰原级形容词或副词用 {k:très}、修饰动词用 {k:beaucoup}（详讲与典型错形见 A2「易混词」）。修饰比较级（plus、moins、meilleur、mieux）以及 trop 时，不能用 très（不说 *très plus grand），须用 {k:beaucoup} 或 {k:bien}（beaucoup plus grand、bien mieux、beaucoup trop cher）。此外，{k:bien} 与 {k:fort} 也可修饰形容词或副词表「很、非常」：bien 语气较温和中性（bien fatigué），fort 偏书面正式（fort intéressant、fort aimable），按语体选用更自然。",
+          "text": "修饰原级形容词或副词用 {k:très}、修饰动词用 {k:beaucoup}（详讲与典型错形见 A2「易混词」）。修饰比较级（plus、moins、meilleur、mieux）以及 trop 时，不能用 très（不说 *très plus grand），常用 {k:beaucoup}、{k:bien} 加强（beaucoup plus grand、bien mieux、beaucoup trop cher），也可按语义与差距选用 nettement（比较级）、un peu 等。此外，{k:bien} 与 {k:fort} 也可修饰形容词或副词表「很、非常」：bien 语气较温和中性（bien fatigué），fort 偏书面正式（fort intéressant、fort aimable），按语体选用更自然。",
           "formula": [
             "比较级 / trop 前：{k:beaucoup} / {k:bien} + plus / moins / mieux / trop（不说 *très plus grand）",
             "程度强化语体：{k:bien}（温和中性）· {k:fort}（书面正式）+ 形容词 / 副词"
@@ -11332,7 +11332,7 @@
         {
           "wrong": "Ce nouveau trajet est très plus court.",
           "right": "Ce nouveau trajet est {k:beaucoup} plus court.",
-          "why": "把 très 直接用在了比较级 plus 前。比较级前要用 beaucoup 或 bien，不能用 très。",
+          "why": "把 très 直接用在了比较级 plus 前。比较级前不能用 très，常用 beaucoup、bien（以及 nettement 等）加强。",
           "tag": "adv-degree-intensifiers"
         },
         {
