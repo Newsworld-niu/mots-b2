@@ -4853,13 +4853,13 @@
     "double-pronoms": {
       "format": "tiered",
       "category": "pronoun",
-      "intro": "两个宾语代词连用时，位置和先后顺序有固定套路：陈述句、否定句和否定命令式都按动词前五栏顺位排列，肯定命令式把代词搬到动词后面加连字符并改成「直宾 → 间宾 → y → en」。核心层先掌握动词前五栏顺位（一二人称在前、双第三人称直宾在前）、肯定命令式、否定命令式与复合 / 不定式结构；进阶层攻克肯定命令式 m'en / t'en、il y en a、一二人称与 lui / leur 的禁用组合和代动词 + y / en；细节层补充口语省直宾、少用的 m'y / t'y 与使役 faire 双代词。",
+      "intro": "两个宾语代词连用时，位置和先后顺序有固定套路：陈述句、否定句、倒装和否定命令式都按动词前五栏顺位排列，肯定命令式把代词搬到动词后面加连字符并改成「直宾 → 间宾 → y → en」。核心层先掌握动词前五栏顺位（一二人称在前、双第三人称直宾在前、le leur 辨析）、肯定命令式、否定命令式与复合 / 不定式 / 副动词结构；进阶层攻克肯定命令式 m'en / t'en、il y en a、禁用组合改述、代动词双代词、书面写全规范、罕用组合改述与使役 / laisser 双代词；细节层辨认口语 moi-le / moi-z-en / 省直宾、罕用 lui + y / m'y 与使役歧义。",
       "motto": "动词前五栏：me/te → le/la/les → lui/leur → y → en；肯定命令直宾在前",
       "decide": [
-        "先查是不是禁用组合：一、二人称或自反代词（me / te / se / nous / vous）+ 第三人称间宾（lui / leur）？ → 不能同放动词前，保留直宾代词，把间宾改成 à + 重读代词放动词后（Il m'a présenté à elle）",
-        "是肯定命令式吗？ → 代词放动词后加连字符，按「直宾 → 间宾 → y → en」排列（Donne-le-moi !、Envoyez-le-leur !）；moi / toi 遇 en 省音写 m'en / t'en（Donne-m'en !、Va-t'en !），不补 -s",
-        "是否定命令式或陈述句 / 否定句？ → 代词按五栏顺位放动词前：me / te / se / nous / vous → le / la / les → lui / leur → y → en（注意双第三人称直宾在前：le lui / la leur；y 在 en 前：il y en a）",
-        "放哪个动词前？ → 简单时态放变位动词前；复合时态齐放助动词前，注意前置直宾配合；半助动词 + 不定式齐放不定式前；使役 faire + 不定式齐放 faire 前且 fait 不配合"
+        "先查是不是禁用组合：一、二人称或自反代词（me / te / se / nous / vous）+ 第三人称间宾（lui / leur），或两个第一栏代词连用？ → 不能同放动词前，保留直宾代词，把间宾改成 à + 重读代词放动词后（Il m'a présenté à elle）",
+        "是肯定命令式吗？ → 代词放动词后加连字符，按「直宾 → 间宾 → y → en」排列（Donne-le-moi !、Envoyez-le-leur !）；moi / toi 遇 en 省音写 m'en / t'en（Donne-m'en !、Va-t'en !），有代词隔开不补 -s",
+        "是否定命令式或陈述句 / 否定句 / 倒装句？ → 代词按五栏顺位放动词前：me / te / se / nous / vous → le / la / les → lui / leur → y → en（双第三人称直宾在前：le lui / la leur；y 在 en 前：il y en a）",
+        "放哪个动词前？ → 简单时态放变位动词前；复合时态齐放助动词前，注意前置直宾配合；半助动词 + 不定式齐放不定式前；分属两个动词时各归其位；使役 faire + 不定式齐放 faire 前且 fait 不配合"
       ],
       "walk": {
         "s": "Cette lettre, je la leur ai déjà envoyée, mais ne me la renvoie pas ce soir.",
@@ -4884,10 +4884,11 @@
           "id": "dp-before-12-and-3",
           "tier": "core",
           "group": "动词前五栏顺位",
-          "h": "动词前顺位（一）：一、二人称 / 自反排在 le / la / les、y、en 前",
-          "text": "动词前的宾语代词按五栏从左到右排：第一栏 {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} 排在第二栏 {c:le} / {c:la} / {c:les}、第四栏 {c:y} 和第五栏 {c:en} 前面：je {c:te le} prête、je {c:vous les} envoie、je {c:t'en} garde、il {c:m'y} emmène、ils {c:se la} posent。同理，第二栏 le / la / les 也排在 y / en 前面（il {c:les y} accompagne）。",
+          "h": "动词前五栏顺位：一二人称在前与省音槽位",
+          "text": "动词前的宾语代词按五栏从左到右排：第一栏 {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} 排在第二栏 {c:le} / {c:la} / {c:les}、第四栏 {c:y} 和第五栏 {c:en} 前面：je {c:te le} prête、je {c:vous les} envoie、je {c:t'en} garde、il {c:m'y} emmène、ils {c:se la} posent。同理，第二栏 le / la / les 也排在 y / en 前面（il {c:les y} accompagne）。遇元音省音时仍按底层槽位先后排列：第一个代词遇 y / en 省音成 m' / t' / s'（je {c:m'en} souviens、il {c:m'y} emmène）；整组代词紧接元音开头的动词或助动词时，由紧贴动词的第二个代词省音（Paul {c:me l'}a envoyé、je {c:te l'}explique）。",
           "formula": [
-            "第1栏 {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} → 第2栏 {c:le} / {c:la} / {c:les} → 第4栏 {c:y} → 第5栏 {c:en} + 动词"
+            "第1栏 {c:me} / {c:te} / {c:se} / {c:nous} / {c:vous} → 第2栏 {c:le} / {c:la} / {c:les} → 第4栏 {c:y} → 第5栏 {c:en} + 动词",
+            "省音按底层槽位排：m' / t' / s' + y / en；元音动词 / 助动词前由第二个代词省音（{c:me l'}a envoyé）"
           ],
           "ex": [
             [
@@ -4904,6 +4905,16 @@
               "Les enfants adorent la patinoire ; leur oncle {c:les y} accompagne le dimanche.",
               "孩子们很喜欢滑冰场；他们叔叔星期天陪他们去。",
               "第2栏 les + 第4栏 y"
+            ],
+            [
+              "Ce message était urgent : Paul {c:me l'}a envoyé dès son arrivée.",
+              "这条消息很急：保罗一到就发给我了。",
+              "元音助动词 a 前，由紧贴助动词的第二个代词 le 省音写成 me l'a"
+            ],
+            [
+              "Nos stagiaires ont réussi leur mission : le directeur {c:les en} félicite aujourd'hui.",
+              "我们的实习生完成了任务：主任今天为此表扬了他们。",
+              "第2栏直宾 les 排在第5栏 en 前面"
             ]
           ]
         },
@@ -4911,11 +4922,11 @@
           "id": "dp-before-3-and-3",
           "tier": "core",
           "group": "动词前五栏顺位",
-          "h": "动词前顺位（二）：双第三人称直宾在前（le lui / la leur / lui en）",
-          "text": "两个代词都是第三人称时，第二栏直接宾语 {c:le} / {c:la} / {c:les} 排在第三栏间接宾语 {c:lui} / {c:leur} 前面：elle {c:la lui} donne、nous {c:les leur} montrons（不说 *lui la、*leur les）。第三栏 lui / leur 与第五栏 en 连用时，lui / leur 排在 en 前面：je {c:lui en} ai parlé。",
+          "h": "双第三人称直宾在前、lui / leur + en 与 le leur 辨析",
+          "text": "两个代词都是第三人称时，第二栏直接宾语 {c:le} / {c:la} / {c:les} 排在第三栏间接宾语 {c:lui} / {c:leur} 前面：elle {c:la lui} donne、nous {c:les leur} montrons（不说 *lui la、*leur les）。第三栏 lui / leur 与第五栏 en 连用时，lui / leur 排在 en 前面（je {c:lui en} ai parlé）；含数量词时先辨别数量替代用 en、还是独立定指直宾用 le / la / les，再按栏位排列（je {c:leur en} ai rapporté dix）。另外要注意辨析同形结构：放在动词前、后面紧跟动词且 leur 不加 s 的是双宾语代词（le facteur {c:le leur} apporte），而放在系动词后或独立指代「他们的那个」的是主有代词（celui-ci est le leur，复数变 les leurs）。",
           "formula": [
-            "第2栏 {c:le} / {c:la} / {c:les} → 第3栏 {c:lui} / {c:leur}（le lui / la leur，不说 *lui le）",
-            "第3栏 {c:lui} / {c:leur} → 第5栏 {c:en}（lui en / leur en）"
+            "第2栏 {c:le} / {c:la} / {c:les} → 第3栏 {c:lui} / {c:leur}（le lui / la leur，不说 *lui la）",
+            "第3栏 {c:lui} / {c:leur} → 第5栏 {c:en}（+ 数量词：je {c:leur en} ai rapporté dix）；区分动词前双代词 le leur vs 主有代词 le leur"
           ],
           "ex": [
             [
@@ -4932,6 +4943,16 @@
               "Tu as parlé de ce projet au directeur ? — Oui, je {c:lui en} ai parlé.",
               "你跟主任说过这个项目了吗？——说了。",
               "第3栏 lui + 第5栏 en"
+            ],
+            [
+              "Mes neveux collectionnent les timbres : je {c:leur en} ai rapporté dix.",
+              "我侄子们收藏邮票：我给他们带回十张。",
+              "含数量词 dix 用 en 替代名词，与 leur 组成 leur en"
+            ],
+            [
+              "Ce vélo est le leur, et le colis, le facteur {c:le leur} apporte ce matin.",
+              "这辆自行车是他们的，而包裹邮递员今早给他们送来。",
+              "前一个 le leur 是主有代词，动词前 le leur 是双宾语代词"
             ]
           ]
         },
@@ -4939,17 +4960,17 @@
           "id": "dp-imperatif-aff",
           "tier": "core",
           "group": "命令式与复合结构",
-          "h": "肯定命令式：动词后加连字符，直宾在前、间宾在后、y / en 最后",
-          "text": "肯定命令式把两个代词都搬到动词后面，用连字符连起来，顺序变成：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en。注意：和动词前不同，即使有 moi / nous，直宾也排在前面（{v:Rends}-{c:les-moi} !、{v:Prête}-{c:le-nous} !，不说 *apporte-moi-les），me / te 在末尾变成 {c:moi} / {c:toi}（对齐「命令式」与代词顺位矩阵）。",
+          "h": "肯定命令式：直宾在前、连字符、补 -s 与分属两动词",
+          "text": "规范法语肯定命令式把两个代词都搬到动词后面，用连字符连起来，顺序变成：动词 – 直接宾语（le / la / les）– 间接宾语（moi / toi / lui / nous / vous / leur）– y – en。即使有 moi / nous，直宾也排在前面（{v:Rends}-{c:les-moi} !、{v:Prête}-{c:le-nous} !，规范书面不说 *apporte-moi-les；口语 moi-le 见细节层），me / te 在末尾变成 {c:moi} / {c:toi}。当动词与 en 之间有 lui / leur / m' / t' 等中间代词相隔时，-er 动词 tu 命令式不补 -s（{v:Prête}-{c:lui-en} un !）；动词与代词间用连字符，省音处直接用撇号不叠连字符（Donne-m'en，不写 Donne-m'-en）。若命令式后还带不定式且两动词各有宾语，须分清单动词 Laisse-{c:le-moi}（把它留给我）与两动词 Laisse-{c:moi} {c:le} faire（让我来做它）。",
           "formula": [
-            "动词-{c:le / la / les}-{c:moi / lui / nous / leur}（直宾在前，me / te → moi / toi）",
-            "动词-间宾-{c:en}：{v:Parle}-{c:lui-en} !"
+            "动词-{c:le / la / les}-{c:moi / lui / nous / leur}；动词-间宾-{c:en}（有中间代词时不补 -s：{v:Prête}-{c:lui-en} !）",
+            "单动词 Laisse-{c:le-moi} ! vs 两动词 Laisse-{c:moi} {c:le} faire !（连字符与撇号不重叠）"
           ],
           "ex": [
             [
               "Mes clés ! {v:Rends}-{c:les-moi} tout de suite.",
               "我的钥匙！马上还给我。",
-              "肯定命令式：直宾 les 在前，moi 在后"
+              "肯定命令式规范语序：直宾 les 在前，moi 在后"
             ],
             [
               "Les clients attendent le devis : {v:envoyez}-{c:le-leur} avant midi !",
@@ -4957,9 +4978,24 @@
               "直宾 le + 间宾 leur"
             ],
             [
-              "Si ta sœur s'intéresse à ce concours, {v:parle}-{c:lui-en} ce soir.",
-              "如果你妹妹对这项竞赛感兴趣，今晚跟她谈谈这件事。",
-              "间宾 lui 在 en 前，en 排最后"
+              "Ta sœur aime ces romans : {v:prête}-{c:lui-en} un pour le week-end !",
+              "你妹妹喜欢这些小说：周末借给她一本吧！",
+              "lui 隔开 prête 与 en，不补 -s，三者用连字符相连"
+            ],
+            [
+              "Ce carton est trop lourd : {v:laisse}-{c:moi} {c:le} porter jusqu'à la voiture !",
+              "这个箱子太重了：让我把它搬到车边吧！",
+              "moi 归 laisse 后置，le 归不定式 porter 前置（对比 Laisse-le-moi）"
+            ],
+            [
+              "Ces framboises sont mûres : {v:donne}-{c:m'en} une poignée !",
+              "这些覆盆子熟了：给我一把吧！",
+              "省音处直接用撇号不叠连字符：donne-m'en"
+            ],
+            [
+              "Si ce dossier est complet, {v:laissez}-{c:le-moi} sur le bureau avant midi.",
+              "如果这份材料齐备，请在中午前把它留在我办公桌上。",
+              "单动词 laisser 带双宾语：直宾 le 在前、间宾 moi 在后（对比两动词 Laisse-moi le faire）"
             ]
           ]
         },
@@ -4967,16 +5003,16 @@
           "id": "dp-imperatif-neg",
           "tier": "core",
           "group": "命令式与复合结构",
-          "h": "否定命令式：代词回动词前，恢复五栏顺位",
-          "text": "只要命令式带否定（ne … pas / plus / jamais / rien），两个代词立刻回到动词前面，不加连字符，恢复动词前五栏顺位，且 moi / toi 变回 {c:me} / {c:te}：{k:Ne} {c:me le} renvoie {k:pas} !、{k:Ne} {c:la leur} raconte {k:pas} !、{k:Ne} {c:nous en} parlez {k:plus} !。",
+          "h": "否定命令式：代词回动词前，恢复弱式与五栏顺位",
+          "text": "只要命令式带否定（ne … pas / plus / jamais / rien），两个代词立刻回到动词前面，去掉连字符，恢复动词前五栏顺位，且重读形式 moi / toi 变回弱式 {c:me} / {c:te}：{k:Ne} {c:me le} renvoie {k:pas} !、{k:Ne} {c:la leur} raconte {k:pas} !、{k:Ne} {c:nous en} parlez {k:plus} !。",
           "formula": [
-            "{k:Ne} + 五栏顺位代词组 + 动词 + {k:pas} / plus / jamais（用 me / te，无连字符）"
+            "{k:Ne} + 五栏顺位代词组 + 动词 + {k:pas} / plus / jamais（恢复弱式 me / te，无连字符）"
           ],
           "ex": [
             [
               "J'ai déjà lu ce résumé : {k:ne} {c:me le} renvoie {k:pas}.",
               "我已经看过这份摘要了：别再发给我了。",
-              "否定命令式：me 在 le 前，回到动词前"
+              "否定命令式：恢复弱式 me，在 le 前且无连字符"
             ],
             [
               "Cette histoire, {k:ne} {c:la leur} raconte {k:pas} !",
@@ -4989,11 +5025,11 @@
           "id": "dp-compound-inf",
           "tier": "core",
           "group": "命令式与复合结构",
-          "h": "复合时态齐放助动词前；半助动词 + 不定式齐放不定式前",
-          "text": "复合时态里，两个代词必须一起放在助动词前面，不能拆开夹在助动词两边（il {c:nous les} a rendues，不说 *il nous a les rendues）；用 avoir 时，过去分词要和前置的直接宾语代词配合（je {c:la leur} ai envoy{a:ée}）。半助动词 + 不定式时，两个代词一起放在不定式前面（je vais {c:le lui} rapporter、elle va {c:nous le} rapporter）。",
+          "h": "复合时态、倒装、否定 / 过去不定式与副动词中的位置",
+          "text": "复合时态里，两个代词必须整组放在助动词前面，不能拆开夹在助动词两边（il {c:nous les} a rendues，不说 *il nous a les rendues）；用 avoir 时，过去分词与前置的直接宾语代词配合（je {c:la leur} ai envoy{a:ée}）。否定句中 ne 放在整组代词之前（je {k:ne} {c:le lui} ai {k:pas} envoyé）；主谓倒装（含复合倒装）中，双代词整组留在变位动词或助动词前，倒装主语位于其后（{c:La lui} as-tu envoyée ?）。半助动词 + 不定式、否定不定式（ne pas {c:le lui} montrer）、过去不定式（après {c:le lui} avoir dit）和副动词（en {c:le lui} expliquant）中，同属一个动词的双代词整组前置在该动词或助动词前；若两个代词分属不同动词（非使役），则各自放在支配它的动词前（je {c:lui} conseille de {c:le} lire）。",
           "formula": [
-            "复合时态：代词组 + 助动词 + 过去分词（与前置 COD 配合）",
-            "半助动词 + 不定式：半助动词 + 代词组 + 不定式"
+            "复合 / 倒装：({k:Ne}) + 双代词 + 助动词(-主语) (+ {k:pas}) + 过去分词（配前置 COD）",
+            "不定式 / 副动词：半助动词 / {k:ne pas} / en + 双代词 + 动词；分属两动词各自归位"
           ],
           "ex": [
             [
@@ -5005,6 +5041,26 @@
               "Julien a oublié son passeport ; je vais {c:le lui} rapporter avant son vol.",
               "朱利安忘了拿护照；我打算在他登机前给他送过去。",
               "le lui 齐放不定式 rapporter 前"
+            ],
+            [
+              "Cette lettre était urgente : {c:la lui} as-tu envoy{a:ée} avant midi ?",
+              "这封信很急：你中午前寄给他了吗？",
+              "复合倒装：双代词整组在助动词前，倒装主语 tu 在助动词后"
+            ],
+            [
+              "Je te prie de {k:ne pas} {c:le lui} montrer, et après {c:le lui} avoir dit, elle est partie.",
+              "请你别拿给他看；把这件事告诉他之后，她就走了。",
+              "否定不定式与过去不定式中双代词整组前置"
+            ],
+            [
+              "Elle a rassuré son frère en {c:le lui} expliquant calmement.",
+              "她耐心地向弟弟解释了这件事，让他安心下来。",
+              "副动词中双代词置于 en 与现在分词之间"
+            ],
+            [
+              "Paul n'a pas lu ce rapport : je {c:lui} conseille de {c:le} lire avant demain.",
+              "保罗没读这份报告：我建议他明天前读完。",
+              "lui 归 conseille，le 归 lire，分属两动词不合并"
             ]
           ]
         },
@@ -5013,9 +5069,9 @@
           "tier": "advanced",
           "group": "特殊连用与限制",
           "h": "肯定命令式：moi / toi 遇 en 省音成 m'en / t'en",
-          "text": "肯定命令式里，moi 和 toi 排在 en 前面时，规范法语省音写成 {c:m'en} 和 {c:t'en}，不写 *moi-en、*toi-en：{v:Donne}-{c:m'en} un peu !、{v:Achète}-{c:m'en} un kilo !、{v:Sers}-{c:t'en} !、{v:Va}-{c:t'en} !。注意：因为动词和 en 之间隔着 m' / t'，原本去 -s 的 tu 式（donne、achète、va）不补 -s（对齐「命令式」与「代词 y 和 en」）。",
+          "text": "肯定命令式里，moi 和 toi 排在 en 前面时，规范法语省音写成 {c:m'en} 和 {c:t'en}，不写 *moi-en、*toi-en：{v:Donne}-{c:m'en} un peu !、{v:Achète}-{c:m'en} un kilo !、{v:Sers}-{c:t'en} !、{v:Va}-{c:t'en} !、{v:Allez}-{c:vous-en} !。因为动词和 en 之间隔着 m' / t'，原本去 -s 的 tu 式（donne、achète、va）不补 -s（对齐「命令式」与「代词 y 和 en」；口语俗体 moi-z-en 见细节层）。",
           "formula": [
-            "肯定命令式：动词-{c:m'en} / 动词-{c:t'en}（不说 *moi-en / *toi-en，不补 -s）"
+            "肯定命令式：动词-{c:m'en} / 动词-{c:t'en}（不说 *moi-en / *toi-en，不补 -s；代动词 {v:Va}-{c:t'en} !）"
           ],
           "ex": [
             [
@@ -5027,6 +5083,16 @@
               "Voici mon dictionnaire : {v:sers}-{c:t'en} pour ton exposé !",
               "这是我的词典：拿去准备你的报告吧！",
               "se servir de → sers-t'en"
+            ],
+            [
+              "{v:Va}-{c:t'en} avant le début de l'orage !",
+              "趁暴风雨还没开始快走吧！",
+              "s'en aller 的 tu 肯定命令式为 Va-t'en，不补 -s"
+            ],
+            [
+              "L'alarme vient de sonner : {v:allez}-{c:vous-en} tout de suite par l'escalier !",
+              "警报刚响：快从楼梯离开！",
+              "s'en aller 的 vous 肯定命令式为 allez-vous-en，三词用两个连字符相连"
             ]
           ]
         },
@@ -5056,27 +5122,32 @@
           "id": "dp-forbidden-combo",
           "tier": "advanced",
           "group": "特殊连用与限制",
-          "h": "禁用组合：me / te / se / nous / vous 不能与 lui / leur 连用",
-          "text": "第一栏（me / te / se / nous / vous）和第三栏（lui / leur）不能同时出现在动词前（在肯定命令式里也不能拼成 *présente-moi-lui）。遇到「把某人介绍 / 推荐 / 托付 / 转介给某人」这类双人宾语时，只保留直接宾语代词在动词前（或命令式动词后），把间接宾语改成「{p:à} + 重读代词」放在动词后面：Il {c:m'}a présenté {p:à} elle、{v:Présente}-{c:moi} {p:à} lui !。",
+          "h": "禁用组合与改述：第一栏不能配第三栏或另一第一栏",
+          "text": "五栏顺位表只规定合法组合的先后次序，并不意味着任意两栏都能自由拼合。两类组合被句法禁止：一是第一栏（me / te / se / nous / vous）与第三栏（lui / leur）不能同现（肯定命令式也不能拼成 *présente-moi-lui）；二是两个第一栏代词本身也不能同时前置（不能写 Il me te présente 或 Le coordinateur te nous confiera）。遇到这类双人宾语时，只保留直接宾语代词在动词前（或肯定命令式动词后），把间接宾语改写成「{p:à} + 重读代词」放在动词后面：Il {c:m'}a présenté {p:à} elle、Il {c:te} confiera {p:à} nous、{v:Présente}-{c:moi} {p:à} lui !。",
           "formula": [
-            "禁：*me lui / *te leur / *vous leur / *présente-moi-lui",
-            "改：直宾代词 + 动词 + {p:à} + 重读代词（{c:lui} / {c:elle} / {c:eux} / {c:elles}）"
+            "禁：第1栏 + 第3栏（*me lui / *présente-moi-lui）及 第1栏 + 第1栏（*me te / *te nous）",
+            "改：直宾代词 + 动词 + {p:à} + 重读代词（肯定命令式：{v:Présente}-{c:moi} {p:à} lui !）"
           ],
           "ex": [
             [
               "Cette architecte recrute : mon professeur va {c:me} recommander {p:à} elle.",
               "这位女建筑师正在招人：我老师会把我推荐给她。",
-              "me 与 lui 不能连用 → 保留 me，间宾改 à elle"
+              "第1栏 me 与第3栏 lui 禁用 → 保留 me，间宾改 à elle"
             ],
             [
               "Le doyen {c:nous} a présent{a:és} {p:à} elles ce matin.",
               "院长今天上午把我们介绍给了她们。",
-              "nous 与 leur 不能连用 → 间宾改 à elles"
+              "nous 与 leur 禁用 → 间宾改 à elles"
             ],
             [
               "{v:Présente}-{c:moi} {p:à} lui après la conférence !",
               "讲座结束后把我介绍给他吧！",
-              "肯定命令式同样拆成 à lui"
+              "肯定命令式遇禁用组合同样拆成 à lui"
+            ],
+            [
+              "Tu ne connais pas encore ma sœur ? Mon frère va {c:te} présenter {p:à} elle, et le coordinateur {c:te} confiera {p:à} nous.",
+              "你还不认识我妹妹吗？我哥哥会把你介绍给她，协调员会把你托付给我们。",
+              "第1栏与第3栏、两个第1栏均改写为 à + 重读代词"
             ]
           ]
         },
@@ -5084,10 +5155,11 @@
           "id": "dp-reflexive-y-en",
           "tier": "advanced",
           "group": "特殊连用与限制",
-          "h": "代词式动词 + y / en（s'y、s'en）",
-          "text": "代词式动词的自反代词属于第一栏（me / te / se / nous / vous），排在 y 和 en 前面，元音前省音：s'adapter à → il {c:s'y} adapte，s'opposer à → elle {c:s'y} est opposée，se souvenir de → je {c:m'en} souviens，s'occuper de → nous {c:nous en} occupons。",
+          "h": "代词式动词 + y / en、中性 le 与身体部位直宾配合",
+          "text": "代词式动词的自反代词属于第一栏（me / te / se / nous / vous），排在第二栏、第四栏 y 和第五栏 en 前面，元音前省音：接 y / en 时写 il {c:s'y} adapte、je {c:m'en} souviens、elle {c:s'en} est bien sortie；接中性 le / en 时写 je {c:me le} demande、elle {c:s'en} doute、il {c:se le} rappelle。代词式动词再带一个直接宾语代词（如身体部位 les mains、les dents）时，自反代词 se 充当间接宾语，另一前置代词 le / la / les 充当直接宾语，复合时态用 être 且过去分词与前置直接宾语配合（Ses mains, elle {c:se les} est lav{a:ées}；Elle {c:se les} est bross{a:ées}）。",
           "formula": [
-            "自反代词（me / te / se / nous / vous）+ {c:y} / {c:en} + 动词 / 助动词"
+            "自反代词 + {c:y} / {c:en} / 中性 {c:le}（{c:s'y} / {c:m'en} / {c:me le} demande）",
+            "反身间宾 + 前置直宾 + être + 过去分词（与前置 COD 配合：elle {c:se les} est lav{a:ées}）"
           ],
           "ex": [
             [
@@ -5099,61 +5171,83 @@
               "Ce dossier est urgent ? Ne t'inquiète pas, je {c:m'en} occupe.",
               "这份文件很急吗？别担心，我来处理。",
               "me + en → m'en"
+            ],
+            [
+              "Est-il parti sans prévenir ? Je {c:me le} demande depuis ce matin.",
+              "他不辞而别了吗？我从今早起就一直纳闷。",
+              "代词式动词 + 中性 le：me 在 le 前"
+            ],
+            [
+              "Ses mains étaient pleines de farine : elle {c:se les} est lav{a:ées} aussitôt.",
+              "她两手沾满面粉：她立刻把手洗干净了。",
+              "se 为间宾，前置直宾 les（= ses mains）引发阴性复数配合 lavées"
             ]
           ]
         },
         {
           "id": "dp-spoken-drop-cod",
-          "tier": "detail",
-          "group": "细节",
-          "h": "口语常省第三人称直宾 vs 书面写全",
-          "text": "在日常口语里，面对 le / la / les + lui / leur，法国人常把前面的直宾省掉（如说 Je lui ai donné、Je leur ai dit）。但在书面语、DELF / DALF 写作以及考试语法题里，要把两个代词都写全：Je {c:le lui} ai donné、Je {c:le leur} ai dit。",
+          "tier": "advanced",
+          "group": "语体、改述与使役",
+          "h": "书面规范须写全第三人称双代词",
+          "text": "在正式书面语、行政公函、DELF / DALF 写作以及语法考试里，第三人称直接宾语（le / la / les）与间接宾语（lui / leur）同现时必须把两个代词都写全：Je {c:le lui} ai remis、Nous {c:la leur} avons annonc{a:ée}、Je {c:la lui} ai transmise（若省去直宾 la，既不合书面规范，也无法支撑阴性过去分词配合）。日常随意口语里省略直宾的现象及动词绝对用法的区别见细节层。",
           "formula": [
-            "口语偶省：Je lui ai dit → 书面规范写全：Je {c:le lui} ai dit."
+            "正式书面规范写全：Je {c:le lui} ai remis. / Nous {c:la leur} avons annonc{a:ée}."
           ],
           "ex": [
             [
               "Ta lettre ? Je {c:la lui} ai remise en main propre.",
               "你的信？我亲手交给他了。",
-              "书面规范保留直宾 la，不按口语简写成 je lui ai remis"
+              "书面规范写全直宾 la 与间宾 lui，remise 与 la 配合"
             ],
             [
               "Cette nouvelle, nous {c:la leur} avons annonc{a:ée} dès lundi.",
               "这个消息，我们星期一就通知他们了。",
               "写全 la leur，且 annoncée 与 la 配合"
+            ],
+            [
+              "Dans un compte rendu officiel : le secrétaire {c:le lui} a remis hier.",
+              "正式纪要：秘书昨天已把它交给了委员会。",
+              "正式公文语境必须写全 le lui"
             ]
           ]
         },
         {
           "id": "dp-imp-my-ty-rare",
-          "tier": "detail",
-          "group": "细节",
-          "h": "肯定命令式 m'y / t'y：表达少用，通常换说法",
-          "text": "在肯定命令式里，如果把 moi / toi 和 y 拼在一起，按省音规则会写成 m'y / t'y（如 Mène-m'y !），但现代法语里这种组合听起来拗口、极少使用。日常交流和写作中，通常会把 y 换成地点副词 là-bas，或改用陈述句 / 委婉请求：Emmène-moi là-bas !、Tu peux m'y emmener ?。",
+          "tier": "advanced",
+          "group": "语体、改述与使役",
+          "h": "罕用组合与多重代词的可读性改述（m'y / t'y、lui y）",
+          "text": "肯定命令式 m'y / t'y（如 Mène-m'y !）和第三人称 lui / leur + y（如 Je lui y ai parlé）在现代法语中听起来拗口、极罕使用，虽非语法错误，但日常交流和写作中更推荐改换说法：把 y 换成地点副词 là-bas（{v:Emmène}-{c:moi} là-bas !），或改用委婉问句把 m'y 放到不定式前（Tu pourrais {c:m'y} accompagner ?）。同样，当长句中叠用多重代词容易造成指代模糊或影响可读性时，更稳妥的做法是保留一个明确名词短语（je vais {c:le} transmettre au comptable），两个都用代词在语境清晰时也可以。古典或文学中罕见的 lui y 与 m'y 见细节层。",
           "formula": [
-            "少用：Mène-m'y ! → 更自然：{v:Emmène}-{c:moi} là-bas ! / Tu peux {c:m'y} emmener ?"
+            "肯定命令式推荐避开 m'y / t'y → {v:Emmène}-{c:moi} là-bas ! / Tu pourrais {c:m'y} accompagner ?",
+            "多重代词可读性改述：必要时保留一个明确名词（{c:le} transmettre au comptable）更稳妥"
           ],
           "ex": [
             [
               "Tu vas à la gare ? {v:Emmène}-{c:moi} là-bas, s'il te plaît !",
               "你去火车站吗？请带我去那儿吧！",
-              "用 là-bas 避开拗口的肯定命令式 m'y"
+              "推荐用 là-bas 避开拗口的肯定命令式 m'y"
             ],
             [
               "Tu pourrais {c:m'y} accompagner demain matin ?",
               "你明天早上能陪我去那里吗？",
-              "放到不定式前写成 m'y 则非常自然"
+              "改用委婉问句把 m'y 放到不定式前非常自然"
+            ],
+            [
+              "Pour éviter toute confusion, je vais {c:le} transmettre au comptable demain.",
+              "为了避免混淆，我明天把它转交给会计。",
+              "复杂语境保留一个明确名词比堆叠代词更稳妥"
             ]
           ]
         },
         {
           "id": "dp-causatif-faire",
-          "tier": "detail",
-          "group": "细节",
-          "h": "使役 faire + 不定式：双代词齐放 faire 前且 fait 不配合",
-          "text": "使役结构 {v:faire} + 不定式把两个动词看作一个整体，双代词一起放在 faire 前面（按动词前五栏顺位排列）：Je {c:le lui} fais lire（我让他读它）、Je {c:la leur} ai fait envoyer（我让人把信发给了他们）。复合时态里 fait 后接不定式时不配合（详见「过去分词的配合」）。",
+          "tier": "advanced",
+          "group": "语体、改述与使役",
+          "h": "使役 faire、se faire 与 laisser 的双代词与改述",
+          "text": "使役结构 {v:faire} + 不定式把两个动词视作一个整体，双代词按五栏顺位齐放 faire（或助动词）前面：Je {c:le lui} fais lire、Je {c:la leur} ai {v:fait} signer。复合时态里 {v:fait} 后接不定式时不配合，即使前置阴性或复数直宾也保持原型 fait；{c:se} {v:faire} + 不定式搭配双代词时同样整组前置且 fait 不变（Claire {c:se l'}est {v:fait} expliquer）。在 laisser 与感官动词 + 不定式中，现代用法更自然、推荐把逻辑主语放主句动词前、不定式宾语放不定式前（Je {c:le} laisse {c:la} lire），书面语也可把双代词整体提前（见细节层）。此外，使役双代词易在施事者与受益者之间产生歧义，必要时推荐改用明确名词或 par + 施事（je l'ai {v:fait} rédiger par Léa），两个都用代词在语境明确时也可以。",
           "formula": [
-            "五栏顺位双代词 + {v:faire} + 不定式（复合时态 {v:fait} 不变）"
+            "五栏顺位双代词 + {v:faire} + 不定式（{v:fait} 不变）；{c:se l'}est {v:fait} expliquer",
+            "laisser / 感官推荐分置：Je {c:le} laisse {c:la} lire；防歧义推荐用 par + 明确名词"
           ],
           "ex": [
             [
@@ -5165,6 +5259,92 @@
               "Cette lettre, je {c:la leur} ai {v:fait} signer ce matin.",
               "这封信，我今天早上让他们签了。",
               "la leur 齐放助动词 ai 前，fait + 不定式不配合"
+            ],
+            [
+              "Cette règle était obscure : Claire {c:se l'}est {v:fait} expliquer par sa professeure.",
+              "这条规则很晦涩：克莱尔请老师给自己讲解了一遍。",
+              "se faire + 不定式 + 双代词，se 在 l' 前且 fait 不变"
+            ],
+            [
+              "Mon chef {c:nous} laisse {c:le} signer.",
+              "我的主管让我们签了它。",
+              "laisser + 不定式现代推荐分置两代词（书面整体前置 nous le laisse signer 也合法）"
+            ],
+            [
+              "Pour lever toute ambiguïté, je l'ai {v:fait} rédiger par Léa.",
+              "为消除歧义，我让莱娅起草了它。",
+              "用 par + 明确名词消除使役双代词施事 / 受益歧义更稳妥"
+            ]
+          ]
+        },
+        {
+          "id": "dp-spoken-variants",
+          "tier": "detail",
+          "group": "细节与语体辨认",
+          "h": "口语变体辨认：moi-le、moi-z-en、省直宾与绝对用法",
+          "text": "以下口语现象在日常听力与电影对白中很常见，读到能认即可，不作为正式书面产出。肯定命令式里，口语常把直宾放到 moi 后面说 Passe-moi-le（规范书面写 Passe-le-moi）；moi + en 在极随意口语中甚至能听到插音的 donne-moi-z-en（规范书面写 donne-m'en）。面对 le / la / les + lui / leur，日常随意口语常省掉第三人称直宾只说 Je lui ai déjà dit（书面须写全 Je la lui ai déjà dite）。同时要把这种口语省直宾与动词本身的「绝对用法」区分开：例如 Chaque membre donne généreusement 中 donner 表示「捐款」，本身无需特指宾语，在正式书面语里也完全规范。",
+          "formula": [
+            "口语变体（读到能认，不作书面产出）：Passe-moi-le · donne-moi-z-en · Je lui ai déjà dit",
+            "区分动词绝对用法（规范书面合法）：Chaque membre donne généreusement."
+          ],
+          "ex": [
+            [
+              "Dans un dialogue familier : « Ce stylo ? Passe-moi-le une seconde ! »",
+              "日常对话：「这支笔？递给我用一秒！」",
+              "口语语序 moi-le，规范书面写 Passe-le-moi，读到能认"
+            ],
+            [
+              "À l'oral très familier, « donne-moi-z-en » correspond en français standard à « donne-m'en ».",
+              "极随意口语中的 donne-moi-z-en 对应规范标准法语 donne-m'en。",
+              "口语插音俗体，读到能认即可"
+            ],
+            [
+              "À l'oral familier : « Tu as annoncé la nouvelle ? — Oui, je lui ai déjà dit. »",
+              "日常口语：「你通知消息了吗？——是的，我已经跟他说了。」",
+              "口语常省第三人称直宾，书面写全 je la lui ai déjà dite，读到能认"
+            ],
+            [
+              "Dans cette association, chaque membre donne généreusement selon ses moyens.",
+              "在这家协会里，每位成员都量力慷慨捐助。",
+              "donner 的绝对用法本不带特指宾语，与口语省略直宾不同，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "dp-rare-and-ambiguous",
+          "tier": "detail",
+          "group": "细节与语体辨认",
+          "h": "书面罕用组合、laisser 前置与使役双代词歧义",
+          "text": "以下四类现象主要见于古典文献或雅致书面语，读到能认即可。第三人称间接宾语加 y（Je {c:lui y} ai trouvé un air grave）和肯定命令式 m'y / t'y（Conduis-{c:m'y} sans tarder）现代极少用，但在文学作品中合法可见。在 laisser 或感官动词 + 不定式中，除了现代常用的分置语序，书面语也允许把双代词整体提前到主句动词前（Cette lettre, il {c:la lui} a laissé lire）。此外，使役句的双代词在脱离上下文时常产生施事者与受益者的双解歧义：Je {c:le lui} ai fait écrire 既可理解为「我让他写了它」（lui 是施事者），也可理解为「我让人把它写给了他」（lui 是受益者），阅读时须结合语境判断。",
+          "formula": [
+            "书面罕用（读到能认）：Je {c:lui y} ai trouvé… · Conduis-{c:m'y} ! · il {c:la lui} a laissé lire",
+            "使役双代词歧义：Je {c:le lui} ai fait écrire（lui = 施事者 或 受益者）"
+          ],
+          "ex": [
+            [
+              "Dans un texte classique : « Je {c:lui y} ai trouvé un air grave et pensif. »",
+              "古典文本：「我在那儿看出他神情凝重而深思。」",
+              "lui + y 罕用组合在古典书面语中合法可见，读到能认"
+            ],
+            [
+              "Dans un dialogue littéraire : « Si ce sentier mène au sommet, conduis-{c:m'y} sans tarder. »",
+              "文学对白：「若这条小路通向山顶，请立刻带我前往。」",
+              "肯定命令式 m'y 见于文学语体，读到能认"
+            ],
+            [
+              "Dans un récit soutenu : « Cette lettre, il {c:la lui} a laissé lire jusqu'au bout. »",
+              "雅致叙事：「这封信，他让她从头读到了尾。」",
+              "laisser + 不定式的书面双代词整体前置，读到能认"
+            ],
+            [
+              "Sans contexte, « Je {c:le lui} ai fait écrire » peut désigner l'auteur ou le destinataire.",
+              "脱离语境时，「Je le lui ai fait écrire」中的 lui 既可指执笔人也可指收件人。",
+              "使役双代词的施事 / 受益双解歧义，读到能认"
+            ],
+            [
+              "Dans un récit littéraire : « Cette mission comporte des risques : prépare-{c:t'y} avec sérieux. »",
+              "文学叙事：「这项任务伴随风险：请认真为此做好准备。」",
+              "肯定命令式 t'y 见于文学语体，读到能认"
             ]
           ]
         }
@@ -5285,7 +5465,7 @@
         {
           "wrong": "Apporte-moi-les avant de partir !",
           "right": "{v:Apporte}-{c:les-moi} avant de partir !",
-          "why": "照陈述句 me les 的顺序搬到了动词后。肯定命令式里直宾 les 排在间宾 moi 前面。",
+          "why": "照陈述句 me les 的顺序搬到了动词后。按规范书面语，肯定命令式里直宾 les 排在间宾 moi 前面（口语偶闻 moi-les，但书面与考试须写 les-moi）。",
           "tag": "dp-imperatif-aff"
         },
         {
@@ -5337,7 +5517,20 @@
           "b": "Ne m'en donne pas !",
           "d": "肯定命令式 m'en 放动词后加连字符（不补 -s）；否定命令式回到动词前",
           "tag": "dp-imp-men-ten"
+        },
+        {
+          "a": "Laisse-le-moi jusqu'à demain !",
+          "b": "Laisse-moi le faire tout seul !",
+          "d": "单动词 laisser 两个宾语连挂动词后（Laisse-le-moi）；带不定式 faire 时两代词各归其动词（Laisse-moi le faire）",
+          "tag": "dp-imperatif-aff"
         }
+      ],
+      "related": [
+        "pronominaux",
+        "accord-pp",
+        "negation",
+        "verbes-prep",
+        "causatif"
       ],
       "drillPatches": [
         { "match": "Ce livre, je te le prête jusqu'à lundi.", "g": "dp-before-12-and-3" },
@@ -5352,13 +5545,13 @@
         { "match": "Le rythme de travail est soutenu dans ce service, mais les nouveaux employés s'y adaptent vite.", "g": "dp-reflexive-y-en" },
         { "match": "Le bibliothécaire nous prête ces revues pour deux semaines.", "g": "dp-before-12-and-3" },
         { "match": "Elle va nous rapporter le matériel demain.", "g": "dp-compound-inf" },
-        { "match": "Mes clés ! Rends-les-moi tout de suite.", "g": "dp-imperatif-aff" },
+        { "match": "Mes clés ! Rends-les-moi tout de suite.", "g": "dp-imperatif-aff", "h": "规范标准法语：肯定命令式双代词" },
         { "match": "Du pain ? Oui, donne-m'en un peu, s'il te plaît.", "g": "dp-imp-men-ten" },
         { "match": "Les clients attendent encore le devis : envoyez-le-leur avant midi !", "g": "dp-imperatif-aff" },
         { "match": "Voici mon dictionnaire bilingue : sers-t'en pour préparer ton exposé !", "g": "dp-imp-men-ten" },
         { "match": "Ce roman policier a l'air captivant : prête-le-nous quand tu l'auras fini !", "g": "dp-imperatif-aff" },
         { "match": "Ces abricots du marché sentent très bon : achète-m'en un kilo, s'il te plaît !", "g": "dp-imp-men-ten" },
-        { "match": "Ces billets de train sont sur ton bureau : apporte-moi-les avant qu'on parte pour la gare !", "g": "dp-imperatif-aff" },
+        { "match": "Ces billets de train sont sur ton bureau : apporte-moi-les avant qu'on parte pour la gare !", "g": "dp-imperatif-aff", "h": "按规范书面语判断划线部分语序" },
         { "match": "Si ta sœur s'intéresse à ce concours, parle-lui-en pendant le dîner.", "g": "dp-imperatif-aff" },
         { "match": "Explique cette méthode aux nouveaux collègues !", "g": "dp-imperatif-aff" },
         { "match": "Il a demandé de l'argent à ses parents et ils lui en ont donné.", "g": "dp-compound-inf" },
@@ -5405,7 +5598,7 @@
         { "match": "La lettre de démission ? Il la leur a remise hier, aux deux directeurs.", "g": "dp-before-3-and-3" },
         { "match": "Des places pour le concert ? Il y en a encore quelques-unes.", "g": "dp-y-en-order" },
         { "match": "Il me présentera à eux la semaine prochaine.", "g": "dp-forbidden-combo" },
-        { "match": "Ces photos, montre-les-moi !", "g": "dp-imperatif-aff" },
+        { "match": "Ces photos, montre-les-moi !", "g": "dp-imperatif-aff", "h": "规范标准法语：肯定命令式双代词" },
         { "match": "Le dossier, ne le leur envoie pas avant lundi.", "g": "dp-imperatif-neg" },
         { "match": "Des conseils ? Je vous en donnerai volontiers.", "g": "dp-before-12-and-3" },
         { "match": "Ces documents, Paul les attendait : je les lui ai envoyés hier.", "g": "dp-before-3-and-3" },
@@ -5430,7 +5623,52 @@
         { "match": "Il m'a présenté à lui hier.", "g": "dp-forbidden-combo" },
         { "match": "Mon nouveau collègue ? Je vais te présenter à lui demain.", "g": "dp-forbidden-combo" },
         { "match": "Ma fiancée ? Il me lui a présenté hier.", "g": "dp-forbidden-combo" },
-        { "match": "Tu as des bonbons ? Donne-m'en un, s'il te plaît.", "g": "dp-imp-men-ten" }
+        { "match": "Tu as des bonbons ? Donne-m'en un, s'il te plaît.", "g": "dp-imp-men-ten" },
+        { "match": "Ce message était urgent : Paul me l'a envoyé dès son arrivée.", "g": "dp-before-12-and-3" },
+        { "match": "Nos stagiaires ont brillamment réussi leur mission : le directeur les en félicite aujourd'hui.", "g": "dp-before-12-and-3" },
+        { "match": "Nos voisins ont vendu leur ancien vélo : celui-ci est le leur, ne le touche pas.", "g": "dp-before-3-and-3" },
+        { "match": "Nos voisins attendent ce colis depuis mardi : le facteur le leur apporte ce matin.", "g": "dp-before-3-and-3" },
+        { "match": "Mes neveux collectionnent les timbres anciens : je leur en ai rapporté dix de mon voyage.", "g": "dp-before-3-and-3" },
+        { "match": "Ta sœur adore ces romans policiers : prête-lui-en un pour le week-end !", "g": "dp-imperatif-aff" },
+        { "match": "Ce carton est bien trop lourd pour toi : laisse-moi le porter jusqu'à la voiture !", "g": "dp-imperatif-aff" },
+        { "match": "Dans une note officielle au service comptable : « Ces factures sont validées : transmettez-moi-les avant vendredi. »", "g": "dp-imperatif-aff" },
+        { "match": "Ces framboises ont l'air délicieuses : donne-m'-en une poignée, s'il te plaît !", "g": "dp-imperatif-aff" },
+        { "match": "Laisse-moi le faire tout seul !", "g": "dp-imperatif-aff" },
+        { "match": "L'alarme vient de sonner dans le bâtiment : allez-vous-en tout de suite par l'escalier !", "g": "dp-imp-men-ten" },
+        { "match": "Cette lettre recommandée était urgente : la lui as-tu envoyée avant midi ?", "g": "dp-compound-inf" },
+        { "match": "Ce document est strictement privé : je te prie de ne pas le lui montrer.", "g": "dp-compound-inf" },
+        { "match": "Elle a rassuré son petit frère en le lui expliquant calmement.", "g": "dp-compound-inf" },
+        { "match": "Paul n'a pas encore lu ce rapport : je lui conseille de le lire avant demain.", "g": "dp-compound-inf" },
+        { "match": "Après le lui avoir dit, elle est partie.", "g": "dp-compound-inf" },
+        { "match": "Va-t'en avant le début de l'orage !", "g": "dp-imp-men-ten" },
+        { "match": "Dans une note formelle à son assistant : « Si ce dossier est complet, laissez-le-moi sur le bureau avant midi. »", "g": "dp-imperatif-aff" },
+        { "match": "Ne t'inquiète pas pour l'accueil : le coordinateur te nous confiera dès ton arrivée.", "g": "dp-forbidden-combo" },
+        { "match": "Dans un récit littéraire : « Cette mission comporte des risques : prépare-t'y avec sérieux. »", "g": "dp-rare-and-ambiguous" },
+        { "match": "Est-il vraiment parti sans prévenir ? Je me le demande depuis ce matin.", "g": "dp-reflexive-y-en" },
+        { "match": "Ses mains étaient pleines de farine : elle se les est lavées aussitôt.", "g": "dp-reflexive-y-en" },
+        { "match": "Ces vacances en Corse étaient superbes : nous nous en souvenons encore.", "g": "dp-reflexive-y-en" },
+        { "match": "Elle se les est brossées avant de sortir.", "g": "dp-reflexive-y-en" },
+        { "match": "Elle s'en est très bien sortie.", "g": "dp-reflexive-y-en" },
+        { "match": "Dans un compte rendu officiel : « La commission attendait ce rapport ; le secrétaire le lui a remis hier. »", "g": "dp-spoken-drop-cod" },
+        { "match": "Dans un courrier administratif : « Votre attestation est prête ; nous vous l'enverrons demain. »", "g": "dp-spoken-drop-cod" },
+        { "match": "Dans un rapport officiel au directeur : « Cette note est urgente ; je lui ai transmise dès lundi. »", "g": "dp-spoken-drop-cod" },
+        { "match": "Tu vas à la gare tout à l'heure ? Emmène-moi là-bas, s'il te plaît !", "g": "dp-imp-my-ty-rare" },
+        { "match": "Le musée est assez loin : tu pourrais m'y accompagner demain matin ?", "g": "dp-imp-my-ty-rare" },
+        { "match": "Pour éviter toute confusion dans ce dossier complexe, je vais le transmettre au comptable demain.", "g": "dp-imp-my-ty-rare" },
+        { "match": "Ce contrat est prêt : le directeur le leur fait signer cet après-midi.", "g": "dp-causatif-faire" },
+        { "match": "Cette facture était urgente : la directrice la leur a fait vérifier ce matin.", "g": "dp-causatif-faire" },
+        { "match": "Cette règle était obscure : Claire se l'est fait expliquer par sa professeure.", "g": "dp-causatif-faire" },
+        { "match": "Ces photos de voyage sont réussies : je vais les lui faire voir ce soir.", "g": "dp-causatif-faire" },
+        { "match": "Pour lever toute ambiguïté sur l'auteur, je l'ai fait rédiger par Léa.", "g": "dp-causatif-faire" },
+        { "match": "Mon chef nous laisse le signer.", "g": "dp-causatif-faire" },
+        { "match": "Dans un dialogue familier à l'oral : « Ce stylo ? Passe-moi-le une seconde ! »", "g": "dp-spoken-variants" },
+        { "match": "À l'oral très familier, on entend parfois « donne-moi-z-en » ; la forme standard écrite correspondante est donne-m'en.", "g": "dp-spoken-variants" },
+        { "match": "À l'oral familier : « Tu as annoncé la nouvelle à Paul ? — Oui, je lui ai déjà dit. »", "g": "dp-spoken-variants" },
+        { "match": "Dans cette association caritative, chaque membre donne généreusement selon ses moyens.", "g": "dp-spoken-variants" },
+        { "match": "Dans un texte classique : « Je lui y ai trouvé un air grave et pensif. »", "g": "dp-rare-and-ambiguous" },
+        { "match": "Dans un dialogue littéraire : « Si ce sentier mène au sommet, conduis-m'y sans tarder. »", "g": "dp-rare-and-ambiguous" },
+        { "match": "Dans un récit soutenu : « Cette lettre, il la lui a laissé lire jusqu'au bout. »", "g": "dp-rare-and-ambiguous" },
+        { "match": "Dans la phrase isolée « Je le lui ai fait écrire », sans contexte, le pronom « lui » peut désigner l'auteur ou le destinataire de l'écrit.", "g": "dp-rare-and-ambiguous" }
       ]
     },
     "passif": {
