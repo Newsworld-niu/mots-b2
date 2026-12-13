@@ -8,6 +8,14 @@ export interface LinkableGrammarPoint {
   title: string;
 }
 
+/** Raised when the grammar catalogue (grammar-meta.json) cannot be loaded or is empty. */
+export class GrammarCatalogueError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "GrammarCatalogueError";
+  }
+}
+
 let cache: Promise<GrammarData> | null = null;
 let loadedFull: GrammarData | null = null;
 let metaCache: Promise<GrammarMeta> | null = null;
@@ -76,12 +84,12 @@ export function loadGrammarMeta(): Promise<GrammarMeta> {
   if (!metaCache)
     metaCache = fetch(`${import.meta.env?.BASE_URL ?? "/"}atlas/grammar-meta.json`)
       .then((r) => {
-        if (!r.ok) throw new Error(`语法目录加载失败（${r.status}），请稍后重试`);
+        if (!r.ok) throw new GrammarCatalogueError(`语法目录加载失败（${r.status}），请稍后重试`);
         return r.json() as Promise<GrammarMeta>;
       })
       .then((d) => {
         if (!d || !Array.isArray(d.points) || !d.points.length) {
-          throw new Error("语法目录数据为空，请稍后重试");
+          throw new GrammarCatalogueError("语法目录数据为空，请稍后重试");
         }
         loadedMeta = d;
         notifyMeta();
@@ -89,9 +97,9 @@ export function loadGrammarMeta(): Promise<GrammarMeta> {
       })
       .catch((e) => {
         metaCache = null;
-        if (e instanceof Error && /语法目录/.test(e.message)) throw e;
+        if (e instanceof GrammarCatalogueError) throw e;
         const detail = e instanceof Error && e.message ? `（${e.message}）` : "";
-        throw new Error(`语法目录加载失败，请稍后重试${detail}`);
+        throw new GrammarCatalogueError(`语法目录加载失败，请稍后重试${detail}`);
       });
   return metaCache;
 }
@@ -119,7 +127,7 @@ export async function loadLinkableGrammarPoints(signal?: AbortSignal): Promise<L
   if (!effective.points.length) {
     metaCache = null;
     loadedMeta = null;
-    throw new Error("语法目录数据为空，请稍后重试");
+    throw new GrammarCatalogueError("语法目录数据为空，请稍后重试");
   }
   return effective.points.map((p) => ({ id: p.id, title: p.title }));
 }

@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { transcribeAudio } from "../ai/clients";
 import { ready, useAiConfig } from "../ai/config";
 import { assessRecording } from "../ai/pronunciation";
 import { debateQuestion, gradeEssay, gradeSpeaking } from "../ai/tasks";
 import { speakerVoices } from "../ai/tts";
-import { useGrammarMeta } from "../atlas/grammar";
+import { GrammarCatalogueError, useGrammarMeta } from "../atlas/grammar";
 import { stopAudio } from "../lib/audio";
 import { countWords, CRITERIA, ESSAY_TASKS, totalScore, type EssayTask } from "../lib/essay";
 import { BETWEEN_PLAYS, clock, FORM_SPEC, READ_MINUTES, SPEAK_CRITERIA, SPEAK_TIMES, SPEAKING_SUBJECTS, type DebateTurn, type SpeakingSubject } from "../lib/exam";
@@ -96,9 +96,33 @@ export function MockExam({ onExit }: { onExit: () => void }) {
   const [poPresetIdx, setPoPresetIdx] = useState(0);
   const [poBusy, setPoBusy] = useState(false);
   const [poTranscribing, setPoTranscribing] = useState(false);
+  const [peLocked, setPeLocked] = useState(false);
+  const [peGradeError, setPeGradeError] = useState<string | null>(null);
+  const [poLocked, setPoLocked] = useState(false);
+  const [poGradeError, setPoGradeError] = useState<string | null>(null);
   const stopRec = useRef<(() => void) | null>(null);
-  const ctrl = useRef<AbortController | null>(null);
+  const pendingCtrls = useRef<Set<AbortController>>(new Set());
+  const gradingInFlightRef = useRef(false);
+  const peAutoLockedRef = useRef(false);
+  const sessionEpochRef = useRef(0);
   const dictation = canDictate();
+
+  const startController = () => {
+    const c = new AbortController();
+    pendingCtrls.current.add(c);
+    return c;
+  };
+
+  const finishController = (c: AbortController) => {
+    pendingCtrls.current.delete(c);
+  };
+
+  const cancelPendingRequests = useCallback(() => {
+    sessionEpochRef.current += 1;
+    for (const c of pendingCtrls.current) c.abort();
+    pendingCtrls.current.clear();
+    gradingInFlightRef.current = false;
+  }, []);
 
   const listenPapers = useMemo(() => PRESET_PAPERS.filter((p) => p.kind === "listen"), []);
   const readPapers = useMemo(() => PRESET_PAPERS.filter((p) => p.kind === "read"), []);
@@ -142,7 +166,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
     () => () => {
       run.current++;
       stopRec.current?.();
-      ctrl.current?.abort();
+      cancelPendingRequests();
       stopAudio();
       const { m: cur, w, s } = latestMockRef.current;
       if (cur && ["co", "ce", "pe", "po_prep", "po_talk", "po_debate"].includes(cur.stage)) {
@@ -157,7 +181,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
         });
       }
     },
-    [],
+    [cancelPendingRequests],
   );
 
   // Sync remaining clocks into persisted state every 15s (avoid per-second full-state serialization)
@@ -193,7 +217,8 @@ export function MockExam({ onExit }: { onExit: () => void }) {
       sectionTimer.stop();
       toast(`120 分钟阅读+写作共享计时已用尽，阅读已自动交卷（${num(sc)}/25）！`, "info");
       update({ ceScore: sc, ceLeftSec: 0, peLeftSec: 0, stage: "pe_grade" });
-    } else if (m.stage === "pe" && !poBusy) {
+    } else if (m.stage === "pe" && !poBusy && !peAutoLockedRef.current && !gradingInFlightRef.current) {
+      peAutoLockedRef.current = true;
       toast("120 分钟阅读+写作共享计时已到，已自动锁卷提交！", "info");
       void handleSubmitPe(true);
     }
@@ -203,7 +228,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
   useEffect(() => {
     if (!m || !m.strict || !writtenTimer.down || writtenTimer.sec > 0) return;
     if (m.stage !== "co" && m.stage !== "ce" && m.stage !== "pe") return;
-    if (poBusy) return;
+    if (poBusy || gradingInFlightRef.current) return;
     const { listenPaper: lp, readPaper: rp } = getMockPaperPair(listenPapers, readPapers, m.setIdx);
     const now = Date.now();
     if (m.stage === "co") {
@@ -226,7 +251,8 @@ export function MockExam({ onExit }: { onExit: () => void }) {
       sectionTimer.stop();
       toast("2h30 笔试总时间到，已自动锁卷！", "info");
       update({ ceScore: ceSc, writtenLeftSec: 0, ceLeftSec: 0, stage: "pe_grade" });
-    } else {
+    } else if (!peAutoLockedRef.current) {
+      peAutoLockedRef.current = true;
       toast("2h30 笔试总时间到，写作已自动锁卷提交！", "info");
       void handleSubmitPe(true);
     }
@@ -234,6 +260,13 @@ export function MockExam({ onExit }: { onExit: () => void }) {
   }, [writtenTimer.sec, writtenTimer.down, m?.stage, m?.strict]);
 
   const resetLiveSessionState = (lp: ReturnType<typeof getMockPaperPair>["listenPaper"]) => {
+    cancelPendingRequests();
+    peAutoLockedRef.current = false;
+    setPoBusy(false);
+    setPeLocked(false);
+    setPeGradeError(null);
+    setPoLocked(false);
+    setPoGradeError(null);
     setCoVoices(lp.exs.map((ex) => ex.docs.map(() => (azure ? pickVoices("mixed") : { voices: speakerVoices(), accents: [] }))));
     setCoPace(null);
     setCeHl({});
@@ -345,40 +378,73 @@ export function MockExam({ onExit }: { onExit: () => void }) {
     logExam({ part: "read", what: `mock-${rp.id}`, score: sc, total: 25, level: "B2", scope: "full" });
     addMisses(collectCompMisses(rp.exs, "read", m.cePicked, m.ceTyped ?? {}, Date.now()));
     const carrySec = sectionTimer.sec > 0 ? sectionTimer.sec : 60 * 60;
+    peAutoLockedRef.current = false;
+    setPeLocked(false);
+    setPeGradeError(null);
     sectionTimer.start(carrySec);
     update({ ceScore: sc, stage: "pe", ceLeftSec: carrySec, peLeftSec: carrySec });
   };
 
   const handleSubmitPe = async (fromTimeout = false) => {
-    if (!m) return;
+    const cur = latestMockRef.current.m;
+    if (!cur || cur.stage !== "pe" || gradingInFlightRef.current) return;
+    if (!cur.peText.trim() && !fromTimeout) return;
+    peAutoLockedRef.current = true;
     sectionTimer.stop();
-    const task: EssayTask = ESSAY_TASKS.find((t) => t.id === m.peTaskId) ?? ESSAY_TASKS.find((t) => t.level === "B2")!;
-    if (!m.peText.trim() && !fromTimeout) return;
-    if (hasAi && m.peText.trim()) {
-      if (poBusy) return;
-      const c = new AbortController();
-      ctrl.current = c;
+    const task: EssayTask = ESSAY_TASKS.find((t) => t.id === cur.peTaskId) ?? ESSAY_TASKS.find((t) => t.level === "B2")!;
+    if (hasAi && cur.peText.trim()) {
+      gradingInFlightRef.current = true;
+      const c = startController();
+      const epoch = sessionEpochRef.current;
       setPoBusy(true);
+      setPeLocked(true);
+      setPeGradeError(null);
+      writtenTimer.stop();
       try {
-        const fb = await gradeEssay({ task, text: m.peText }, c.signal);
-        if (c.signal.aborted) return;
-        saveEssay({ task: task.id, text: m.peText, fb, level: task.level });
+        const fb = await gradeEssay({ task, text: cur.peText }, c.signal);
+        if (c.signal.aborted || sessionEpochRef.current !== epoch) return;
+        saveEssay({ task: task.id, text: cur.peText, fb, level: task.level });
         const sc = totalScore(fb);
-        writtenTimer.stop();
+        setPeLocked(false);
+        setPeGradeError(null);
         update({ peFb: fb, peScore: sc, stage: "break_po" });
       } catch (err) {
-        if (c.signal.aborted) return;
+        if (c.signal.aborted || sessionEpochRef.current !== epoch) return;
+        if (err instanceof GrammarCatalogueError) {
+          setPeGradeError(err.message);
+          toast(err.message, "warn");
+          return;
+        }
         toast((err as Error).message || "AI 批改失败，改用对照范文自评", "warn");
-        saveEssay({ task: task.id, text: m.peText, level: task.level });
-        writtenTimer.stop();
+        saveEssay({ task: task.id, text: cur.peText, level: task.level });
+        setPeLocked(false);
+        setPeGradeError(null);
         update({ stage: "pe_grade" });
       } finally {
-        if (ctrl.current === c) setPoBusy(false);
+        finishController(c);
+        if (sessionEpochRef.current === epoch) {
+          gradingInFlightRef.current = false;
+          setPoBusy(false);
+        }
       }
       return;
     }
-    if (m.peText.trim()) saveEssay({ task: task.id, text: m.peText, level: task.level });
+    if (cur.peText.trim()) saveEssay({ task: task.id, text: cur.peText, level: task.level });
     writtenTimer.stop();
+    setPeLocked(false);
+    setPeGradeError(null);
+    update({ stage: "pe_grade" });
+  };
+
+  const fallbackOfflinePe = () => {
+    const cur = latestMockRef.current.m;
+    if (!cur || cur.stage !== "pe" || gradingInFlightRef.current) return;
+    const task: EssayTask = ESSAY_TASKS.find((t) => t.id === cur.peTaskId) ?? ESSAY_TASKS.find((t) => t.level === "B2")!;
+    sectionTimer.stop();
+    writtenTimer.stop();
+    if (cur.peText.trim()) saveEssay({ task: task.id, text: cur.peText, level: task.level });
+    setPeLocked(false);
+    setPeGradeError(null);
     update({ stage: "pe_grade" });
   };
 
@@ -613,24 +679,26 @@ export function MockExam({ onExit }: { onExit: () => void }) {
     setPoAskError(null);
     if (hasAi) {
       setPoAsking(true);
-      const c = new AbortController();
-      ctrl.current = c;
+      const c = startController();
+      const epoch = sessionEpochRef.current;
       try {
         const q = await debateQuestion({ subject, monologue: live.poSaid, turns: currentTurns, minutes: Math.floor(sectionTimer.sec / 60), strict: live.strict }, c.signal);
-        if (c.signal.aborted) return;
+        if (c.signal.aborted || sessionEpochRef.current !== epoch) return;
         const nextTurns = [...currentTurns, { q, a: "" }];
         update({ poTurns: nextTurns });
         setPoAsking(false);
         const r = await speakExaminer(q, currentTurns.length, live.setIdx, ai, c.signal);
-        if (r !== "stopped" && !stopRec.current && !c.signal.aborted) {
+        if (r !== "stopped" && !stopRec.current && !c.signal.aborted && sessionEpochRef.current === epoch) {
           void beginDebateTurn(nextTurns.length - 1);
         }
       } catch (err) {
-        if (c.signal.aborted) return;
+        if (c.signal.aborted || sessionEpochRef.current !== epoch) return;
         setPoAsking(false);
         const msg = (err as Error).message || "考官追问失败";
         setPoAskError(msg);
         toast(msg, "warn");
+      } finally {
+        finishController(c);
       }
       return;
     }
@@ -660,70 +728,111 @@ export function MockExam({ onExit }: { onExit: () => void }) {
     sectionTimer.start();
     setPoPresetIdx(0);
     setPoAskError(null);
+    setPoLocked(false);
+    setPoGradeError(null);
     update({ stage: "po_debate", poDebateVoice: false, poDebateSec: 0 });
     void askNextExaminer([], subject);
   };
 
   const finishPoDebate = async (so: DebateTurn[], subject: SpeakingSubject) => {
-    if (!latestMockRef.current.m) return;
-    let finalTurns = so;
-    if (so.length > 0 && (recorder.on || stopRec.current)) {
-      finalTurns = await stopDebateTurn(so.length - 1);
-    } else {
-      stopRec.current?.();
-      stopRec.current = null;
+    if (!latestMockRef.current.m || gradingInFlightRef.current) return;
+    gradingInFlightRef.current = true;
+    const epoch = sessionEpochRef.current;
+    try {
+      let finalTurns = so;
+      if (so.length > 0 && (recorder.on || stopRec.current)) {
+        finalTurns = await stopDebateTurn(so.length - 1);
+      } else {
+        stopRec.current?.();
+        stopRec.current = null;
+      }
+      if (sessionEpochRef.current !== epoch || !latestMockRef.current.m) return;
+      stopAudio();
+      const debateSec = sectionTimer.sec;
+      sectionTimer.stop();
+      setPoAskError(null);
+      const cur = latestMockRef.current.m;
+      const answeredTurns = finalTurns.filter((t) => t.a.trim());
+      const voiceSaid = cur.poVoiceSaid ?? (cur.poTyped ? "" : cur.poSaid);
+      const debateVoiceUsed = Boolean(cur.poDebateVoice || Object.keys(poTurnPronsRef.current).length > 0);
+      const finalTyped = isMockPoTyped({
+        hasAiFb: hasAi,
+        finalSaid: cur.poSaid,
+        voiceSaid,
+        recordedVoice: cur.poRecordedVoice,
+        answeredTurns: answeredTurns.length,
+        debateVoice: debateVoiceUsed,
+      });
+      const debateProns = Object.values(poTurnPronsRef.current);
+      const combinedPron = combineSpeakingProns(pron.state === "done" ? pron.result : null, debateProns);
+      const autoPhono = combinedPron ? phonoLevel(combinedPron) : null;
+      const acoustics = combinedPron ? summarizeAcoustics(combinedPron, cur.poNotes) : undefined;
+      if (hasAi) {
+        setPoBusy(true);
+        setPoLocked(true);
+        setPoGradeError(null);
+        const c = startController();
+        try {
+          const fb = await gradeSpeaking(
+            {
+              subject,
+              transcript: cur.poSaid,
+              turns: answeredTurns,
+              monologueWords: countWords(cur.poSaid),
+              monologueSec: cur.poMonologueSec ?? Math.max(0, poTalkTake?.seconds ?? 0),
+              debateSec,
+              typed: finalTyped,
+              ...(acoustics ? { acoustics } : {}),
+            },
+            c.signal,
+          );
+          if (c.signal.aborted || sessionEpochRef.current !== epoch) return;
+          if (fb.corrections.length) saveSpeakingCorrections(subject.title, fb.corrections);
+          setPoLocked(false);
+          setPoGradeError(null);
+          update({ poFb: fb, poTyped: finalTyped, poPhono: autoPhono !== null ? autoPhono : cur.poPhono, poDebateSec: debateSec, stage: "po_grade" });
+        } catch (err) {
+          if (c.signal.aborted || sessionEpochRef.current !== epoch) return;
+          if (err instanceof GrammarCatalogueError) {
+            setPoGradeError(err.message);
+            toast(err.message, "warn");
+            return;
+          }
+          toast((err as Error).message || "口语批改失败，改用自评量表", "warn");
+          setPoLocked(false);
+          setPoGradeError(null);
+          update({ poFb: null, ...(autoPhono !== null ? { poSelf: { ...cur.poSelf, phono: cur.poSelf.phono ?? autoPhono } } : {}), poDebateSec: debateSec, stage: "po_grade" });
+        } finally {
+          finishController(c);
+          if (sessionEpochRef.current === epoch) setPoBusy(false);
+        }
+        return;
+      }
+      setPoLocked(false);
+      setPoGradeError(null);
+      update({ poFb: null, ...(autoPhono !== null ? { poSelf: { ...cur.poSelf, phono: cur.poSelf.phono ?? autoPhono } } : {}), poDebateSec: debateSec, stage: "po_grade" });
+    } finally {
+      if (sessionEpochRef.current === epoch) gradingInFlightRef.current = false;
     }
+  };
+
+  const fallbackOfflinePo = () => {
+    const cur = latestMockRef.current.m;
+    if (!cur || cur.stage !== "po_debate" || gradingInFlightRef.current) return;
     stopAudio();
     const debateSec = sectionTimer.sec;
     sectionTimer.stop();
-    setPoAskError(null);
-    const cur = latestMockRef.current.m ?? m!;
-    const answeredTurns = finalTurns.filter((t) => t.a.trim());
-    const voiceSaid = cur.poVoiceSaid ?? (cur.poTyped ? "" : cur.poSaid);
-    const debateVoiceUsed = Boolean(cur.poDebateVoice || Object.keys(poTurnPronsRef.current).length > 0);
-    const finalTyped = isMockPoTyped({
-      hasAiFb: hasAi,
-      finalSaid: cur.poSaid,
-      voiceSaid,
-      recordedVoice: cur.poRecordedVoice,
-      answeredTurns: answeredTurns.length,
-      debateVoice: debateVoiceUsed,
-    });
     const debateProns = Object.values(poTurnPronsRef.current);
     const combinedPron = combineSpeakingProns(pron.state === "done" ? pron.result : null, debateProns);
     const autoPhono = combinedPron ? phonoLevel(combinedPron) : null;
-    const acoustics = combinedPron ? summarizeAcoustics(combinedPron, cur.poNotes) : undefined;
-    if (hasAi) {
-      setPoBusy(true);
-      const c = new AbortController();
-      ctrl.current = c;
-      try {
-        const fb = await gradeSpeaking(
-          {
-            subject,
-            transcript: cur.poSaid,
-            turns: answeredTurns,
-            monologueWords: countWords(cur.poSaid),
-            monologueSec: cur.poMonologueSec ?? Math.max(0, poTalkTake?.seconds ?? 0),
-            debateSec,
-            typed: finalTyped,
-            ...(acoustics ? { acoustics } : {}),
-          },
-          c.signal,
-        );
-        if (c.signal.aborted) return;
-        if (fb.corrections.length) saveSpeakingCorrections(subject.title, fb.corrections);
-        update({ poFb: fb, poTyped: finalTyped, poPhono: autoPhono !== null ? autoPhono : cur.poPhono, poDebateSec: debateSec, stage: "po_grade" });
-      } catch (err) {
-        if (c.signal.aborted) return;
-        toast((err as Error).message || "口语批改失败，改用自评量表", "warn");
-        update({ poFb: null, ...(autoPhono !== null ? { poSelf: { ...cur.poSelf, phono: cur.poSelf.phono ?? autoPhono } } : {}), poDebateSec: debateSec, stage: "po_grade" });
-      } finally {
-        if (ctrl.current === c) setPoBusy(false);
-      }
-      return;
-    }
-    update({ poFb: null, ...(autoPhono !== null ? { poSelf: { ...cur.poSelf, phono: cur.poSelf.phono ?? autoPhono } } : {}), poDebateSec: debateSec, stage: "po_grade" });
+    setPoLocked(false);
+    setPoGradeError(null);
+    update({
+      poFb: null,
+      ...(autoPhono !== null ? { poSelf: { ...cur.poSelf, phono: cur.poSelf.phono ?? autoPhono } } : {}),
+      poDebateSec: debateSec,
+      stage: "po_grade",
+    });
   };
 
   const confirmPoScore = () => {
@@ -828,6 +937,11 @@ export function MockExam({ onExit }: { onExit: () => void }) {
   const poSubject = SPEAKING_SUBJECTS.find((s) => s.id === m.poSubjectId) ?? SPEAKING_SUBJECTS[0];
   const poPreset = speakingPresetOf(poSubject.id);
   const writtenPhase = m.stage === "co" || m.stage === "ce" || m.stage === "pe";
+  const isPeLocked =
+    peLocked ||
+    (m.stage === "pe" &&
+      m.strict &&
+      ((writtenTimer.down && writtenTimer.sec === 0) || (sectionTimer.down && sectionTimer.sec === 0)));
 
   return (
     <div className="page practice">
@@ -838,7 +952,13 @@ export function MockExam({ onExit }: { onExit: () => void }) {
             onClick={() => {
               haltAudio();
               stopRec.current?.();
-              ctrl.current?.abort();
+              cancelPendingRequests();
+              peAutoLockedRef.current = false;
+              setPoBusy(false);
+              setPeLocked(false);
+              setPeGradeError(null);
+              setPoLocked(false);
+              setPoGradeError(null);
               if (m.stage !== "summary") saveMock(withClocks(m));
               writtenTimer.stop();
               sectionTimer.stop();
@@ -882,7 +1002,8 @@ export function MockExam({ onExit }: { onExit: () => void }) {
           ceStruck={ceStruck}
           setCeStruck={setCeStruck}
           toggleCeStrike={toggleCeStrike}
-          sectionTimerSec={sectionTimer.sec}
+          peLocked={isPeLocked}
+          peGradeError={peGradeError}
           poBusy={poBusy}
           hasAi={hasAi}
           pointTitle={pointTitle}
@@ -893,6 +1014,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
           onFinishCo={finishCo}
           onFinishCe={finishCe}
           onSubmitPe={(fromTimeout = false) => void handleSubmitPe(fromTimeout)}
+          onFallbackOfflinePe={fallbackOfflinePe}
           onConfirmOfflinePe={confirmOfflinePe}
         />
 
@@ -910,6 +1032,8 @@ export function MockExam({ onExit }: { onExit: () => void }) {
           poAsking={poAsking}
           poAskError={poAskError}
           poBusy={poBusy}
+          poLocked={poLocked}
+          poGradeError={poGradeError}
           poDebateSpeechFailed={poDebateSpeechFailed}
           poTalkTake={poTalkTake}
           poTurnTakes={poTurnTakes}
@@ -924,6 +1048,7 @@ export function MockExam({ onExit }: { onExit: () => void }) {
           onStartPoDebate={() => startPoDebate(poSubject)}
           onAskNextExaminer={(so) => void askNextExaminer(so, poSubject)}
           onFinishPoDebate={(so) => void finishPoDebate(so, poSubject)}
+          onFallbackOfflinePo={fallbackOfflinePo}
           onBeginDebateTurn={(turnIdx) => void beginDebateTurn(turnIdx)}
           onStopDebateTurn={(turnIdx) => void stopDebateTurn(turnIdx)}
           onConfirmPoScore={confirmPoScore}
