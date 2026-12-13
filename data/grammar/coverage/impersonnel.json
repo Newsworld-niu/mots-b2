@@ -415,7 +415,12 @@
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "s'agir de 的无人称主语限制", "status": "unchecked" }
       ],
-      "from": ["F-15"]
+      "from": ["F-15"],
+      "cross": {
+        "topic": "impersonal-sagir-subject-il",
+        "owner": { "point": "impersonnel", "rule": "imp-sagir-de" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-prepositions-impersonal" }]
+      }
     },
     {
       "id": "sest-agi-sagissant",
@@ -899,7 +904,12 @@
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称被动态 il est + 过去分词 + de", "status": "unchecked" }
       ],
-      "from": ["F-37"]
+      "from": ["F-37"],
+      "cross": {
+        "topic": "impersonal-passive-structure",
+        "owner": { "point": "impersonnel", "rule": "imp-passive" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-impersonal-passive" }]
+      }
     },
     {
       "id": "passive-pp-invariable",

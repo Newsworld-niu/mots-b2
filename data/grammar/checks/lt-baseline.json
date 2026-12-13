@@ -49,66 +49,6 @@
       "match": "plys"
     },
     {
-      "point": "pronominaux",
-      "text": "Elles se sont téléphoné hier soir et se sont parlé longtemps.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "téléphoné"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Elle s'est acheté des chaussures, voici les chaussures qu'elle s'est achetées.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "achetées"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Elles se sont téléphoné hier soir.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "téléphoné"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Claire ne s'est pas encore brossé les dents, alors je vais d'abord me doucher.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "brossé"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Après la réunion, les deux directrices se sont parlé longuement dans le couloir.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "parlé"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Quand mes cousines se sont vues sur le quai, elles se sont souri tout de suite.",
-      "rule": "WRONG_ETRE_VPPA",
-      "match": "sont"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Les deux candidates se sont répondu vivement pendant le débat.",
-      "rule": "WRONG_ETRE_VPPA",
-      "match": "sont répondu"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Ces deux amies se sont plu dès leur première rencontre.",
-      "rule": "WRONG_ETRE_VPPA",
-      "match": "sont"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Après la dispute, elles ne se sont plus parlé.",
-      "rule": "ETRE_VPPA_OU_ADJ",
-      "match": "parlé"
-    },
-    {
-      "point": "pronominaux",
-      "text": "Elles se sont souri sans rien dire.",
-      "rule": "WRONG_ETRE_VPPA",
-      "match": "sont"
-    },
-    {
       "point": "nombres-temps",
       "text": "Mon grand-père a quatre-vingts ans et habite au numéro deux cent.",
       "rule": "CENT",

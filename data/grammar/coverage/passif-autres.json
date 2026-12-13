@@ -1,0 +1,1361 @@
+{
+  "point": "passif-autres",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "on + 主动式" },
+    { "id": "F-02", "by": "fable", "text": "on 后动词三单" },
+    { "id": "F-03", "by": "fable", "text": "on 后不叠加被动" },
+    { "id": "F-04", "by": "fable", "text": "on=nous 表语配合" },
+    { "id": "F-05", "by": "fable", "text": "on 句不带 par" },
+    { "id": "F-06", "by": "fable", "text": "书面 l'on" },
+    { "id": "F-07", "by": "fable", "text": "物主语代动被动表规矩" },
+    { "id": "F-08", "by": "fable", "text": "代动被动不带 par 施事" },
+    { "id": "F-09", "by": "fable", "text": "代动被动可述具体过程" },
+    { "id": "F-10", "by": "fable", "text": "代动被动复合配合" },
+    { "id": "F-11", "by": "fable", "text": "代动被动、中性、自反/相互的边界" },
+    { "id": "F-12", "by": "fable", "text": "ça se dit 类规范判断" },
+    { "id": "F-13", "by": "fable", "text": "devoir/pouvoir + se + 不定式" },
+    { "id": "F-14", "by": "fable", "text": "se faire 请人做" },
+    { "id": "F-15", "by": "fable", "text": "se faire 遭遇" },
+    { "id": "F-16", "by": "fable", "text": "se faire 后接主动不定式" },
+    { "id": "F-17", "by": "fable", "text": "se faire 可带 par" },
+    { "id": "F-18", "by": "fable", "text": "se faire 里财物与身体的限定词" },
+    { "id": "F-19", "by": "fable", "text": "fait 不变" },
+    { "id": "F-20", "by": "fable", "text": "se faire 习语与语体" },
+    { "id": "F-21", "by": "fable", "text": "se faire + 形容词的边界" },
+    { "id": "F-22", "by": "fable", "text": "se laisser 听任" },
+    { "id": "F-23", "by": "fable", "text": "se faire 与 se laisser 对立" },
+    { "id": "F-24", "by": "fable", "text": "se laisser 配合两种口径" },
+    { "id": "F-25", "by": "fable", "text": "书面 se voir + 不定式" },
+    { "id": "F-26", "by": "fable", "text": "se voir + 不定式 vu 不变" },
+    { "id": "F-27", "by": "fable", "text": "主语为施事时 vue 配合" },
+    { "id": "F-28", "by": "fable", "text": "se voir + 分词/形容词配合" },
+    { "id": "F-29", "by": "fable", "text": "s'entendre dire" },
+    { "id": "F-30", "by": "fable", "text": "间宾动词不能以人作被动主语" },
+    { "id": "F-31", "by": "fable", "text": "间宾改写三路径" },
+    { "id": "F-32", "by": "fable", "text": "无人称被动" },
+    { "id": "F-33", "by": "fable", "text": "obéir/pardonner 历史例外" },
+    { "id": "F-34", "by": "fable", "text": "直宾为人的动词可被动" },
+    { "id": "F-35", "by": "fable", "text": "de 引情感类" },
+    { "id": "F-36", "by": "fable", "text": "de 引认知类" },
+    { "id": "F-37", "by": "fable", "text": "de 引伴随与先后" },
+    { "id": "F-38", "by": "fable", "text": "de 引覆盖与环绕" },
+    { "id": "F-39", "by": "fable", "text": "具体动作用 par" },
+    { "id": "F-40", "by": "fable", "text": "de 后冠词省略与特指" },
+    { "id": "F-41", "by": "fable", "text": "de/par 皆可不判错" },
+    { "id": "F-42", "by": "fable", "text": "语体分工" },
+    { "id": "F-43", "by": "fable", "text": "être 被动与 se faire 皆可" },
+    { "id": "A-01", "by": "astra", "text": "泛指施事 on 与受事 on" },
+    { "id": "A-02", "by": "astra", "text": "三单动词与实指性数分离" },
+    { "id": "A-03", "by": "astra", "text": "代动被动用于惯常与具体事件" },
+    { "id": "A-04", "by": "astra", "text": "par 施事与方式渠道之别" },
+    { "id": "A-05", "by": "astra", "text": "中性变化、被动与相互消歧" },
+    { "id": "A-06", "by": "astra", "text": "情态动词管辖与代动不定式" },
+    { "id": "A-07", "by": "astra", "text": "代动被动复合配合" },
+    { "id": "A-08", "by": "astra", "text": "se faire 安排与遭遇的可见语境" },
+    { "id": "A-09", "by": "astra", "text": "财物、身体与数量限定" },
+    { "id": "A-10", "by": "astra", "text": "fait 不变与非不定式结构边界" },
+    { "id": "A-11", "by": "astra", "text": "laisser 听任义与两套拼写" },
+    { "id": "A-12", "by": "astra", "text": "voir 的施事、直接受事与间接接受者" },
+    { "id": "A-13", "by": "astra", "text": "voir 后分词作表语及配合" },
+    { "id": "A-14", "by": "astra", "text": "间宾改写与事物主语保留间宾" },
+    { "id": "A-15", "by": "astra", "text": "无人称被动不随后置复数变" },
+    { "id": "A-16", "by": "astra", "text": "人作直宾与间宾的历史例外" },
+    { "id": "A-17", "by": "astra", "text": "de/par 重叠与覆盖物不是施事" },
+    { "id": "A-18", "by": "astra", "text": "口语习语与正式被动替代的辨义" },
+    { "id": "O-01", "by": "opus", "text": "替代路径的选择依据" },
+    { "id": "O-02", "by": "opus", "text": "on 三种读法与能否带 par" },
+    { "id": "O-03", "by": "opus", "text": "on=nous 后接主有形容词" },
+    { "id": "O-04", "by": "opus", "text": "泛指 on 的 vous/soi" },
+    { "id": "O-05", "by": "opus", "text": "on 后误加 être 被动" },
+    { "id": "O-06", "by": "opus", "text": "代动被动不限现在时" },
+    { "id": "O-07", "by": "opus", "text": "无人称代动被动" },
+    { "id": "O-08", "by": "opus", "text": "状态 être + 分词与动态代动被动" },
+    { "id": "O-09", "by": "opus", "text": "人作主语时优先读自反或相互" },
+    { "id": "O-10", "by": "opus", "text": "se faire 的设法达成义" },
+    { "id": "O-11", "by": "opus", "text": "se faire aimer de 类用 de" },
+    { "id": "O-12", "by": "opus", "text": "faire + 不定式与 se faire + 不定式" },
+    { "id": "O-13", "by": "opus", "text": "物作主语的 se faire 习语" },
+    { "id": "O-14", "by": "opus", "text": "se faire 的否定与疑问语序" },
+    { "id": "O-15", "by": "opus", "text": "se faire + 宾语代词" },
+    { "id": "O-16", "by": "opus", "text": "se laisser 固定组合" },
+    { "id": "O-17", "by": "opus", "text": "物作主语的 se laisser + 不定式" },
+    { "id": "O-18", "by": "opus", "text": "se laisser 施事与受事的判别" },
+    { "id": "O-19", "by": "opus", "text": "se voir 的非被动读法" },
+    { "id": "O-20", "by": "opus", "text": "se voir + 不定式的高频动词" },
+    { "id": "O-21", "by": "opus", "text": "se voir 受事读法与 contraint 对照" },
+    { "id": "O-22", "by": "opus", "text": "间宾动词分组" },
+    { "id": "O-23", "by": "opus", "text": "双宾动词以直宾作被动主语、保留间宾" },
+    { "id": "O-24", "by": "opus", "text": "il est + 分词 + que/de" },
+    { "id": "O-25", "by": "opus", "text": "de/par 语义转移组" },
+    { "id": "O-26", "by": "opus", "text": "de 后冠词" },
+    { "id": "O-27", "by": "opus", "text": "情态动词后三种写法均合法" },
+    { "id": "O-28", "by": "opus", "text": "à + 不定式的被动义" },
+    { "id": "O-29", "by": "opus", "text": "名词化替代被动" },
+    { "id": "O-30", "by": "opus", "text": "中文「被」负迁移" },
+    { "id": "O-31", "by": "opus", "text": "se faire 习语语体分档" },
+    { "id": "O-32", "by": "opus", "text": "s'entendre + 不定式与「相处」义" }
+  ],
+  "items": [
+    {
+      "id": "pa-on-active-path-selection",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-on-active",
+      "claim": "施动者不明、不重要或泛指时用 on + 主动式替代被动，并按主语类型与语体选择替代路径。",
+      "cue": "施动者不明、不重要或泛指「人们」时",
+      "examples": [
+        "{c:On} a volé ma voiture pendant la nuit.",
+        "Au Québec, {c:on} parle français.",
+        "À la mairie, {c:on} délivre les actes, tandis que les formulaires {c:se} remplissent en ligne."
+      ],
+      "drills": [
+        { "s": "Dans cette imprimerie artisanale, on relie encore les livres à la main." },
+        { "s": "Pendant la nuit, on a brisé la vitrine de la bijouterie." },
+        { "s": "Autrefois, dans ce quartier, on lavait le linge au lavoir communal." },
+        { "s": "Selon le communiqué de la mairie, on ouvrira la nouvelle médiathèque au printemps prochain." },
+        { "s": "Au bout de la rue, on construit actuellement une résidence universitaire." },
+        { "s": "Plusieurs pannes de réseau ont été signalées dans tout le quartier." },
+        { "s": "Au Québec, on parle français." },
+        { "s": "Dans cet institut, on enseigne à la fois l'architecture et l'urbanisme." },
+        { "s": "Les contrôles de sécurité sont renforcés dans tous les aéroports." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "被动语态的替代结构与泛指代词 on", "status": "unchecked" }
+      ],
+      "from": ["F-01", "A-01", "O-01"]
+    },
+    {
+      "id": "pa-on-third-singular-verb-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-on-active",
+      "claim": "即使语义涉及多人，语法上 on 后的动词与助动词保持第三人称单数。",
+      "cue": "语法上 on 后的动词与助动词保持第三人称单数",
+      "wrong": [
+        "En France, on mangent beaucoup de pain."
+      ],
+      "examples": [
+        "Dans ce laboratoire, {c:on} effectue plus de mille analyses par jour."
+      ],
+      "drills": [
+        { "s": "Cette année, dans cette région viticole, on ont vendangé dès la fin août." },
+        { "s": "Dans ce laboratoire, on effectue plus de mille analyses par jour." },
+        { "s": "À cause des travaux sur la ligne, on a dû mettre en place des bus de remplacement." },
+        { "s": "Dans ce village montagnard, on fabriquent encore des sabots en bois." },
+        { "s": "En cas d'alerte météo, on doivent immédiatement fermer les parcs publics." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词 on 的动词第三人称单数配合", "status": "unchecked" }
+      ],
+      "from": ["F-02", "A-02"]
+    },
+    {
+      "id": "pa-on-no-passive-stack-or-par-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-on-active",
+      "claim": "on 作主动施事且带直接宾语时不叠加 être 被动，也不能再加 par 引出施动者。",
+      "cue": "既不能叠加 être 被动",
+      "wrong": [
+        "on a été évacué l'immeuble"
+      ],
+      "examples": [
+        "{c:On} a volé ma voiture pendant la nuit."
+      ],
+      "drills": [
+        { "s": "Ce matin, on a été évacué l'immeuble après une alerte au gaz." },
+        { "s": "Hier soir, on a fermé le parc par le gardien dès vingt heures." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Pronom on et voix passive", "topic": "主动施事 on 不叠被动且不带 par 施动者", "status": "unchecked" }
+      ],
+      "from": ["F-03", "F-05", "O-05"]
+    },
+    {
+      "id": "pa-on-patient-passive-allowed",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-on-active",
+      "claim": "区分 on 的三种读法：当 on 指「我们」且充当受事时，构成标准 être 被动并带 par 完全合法。",
+      "cue": "当 on 指「我们」且充当受事时",
+      "examples": [
+        "Pendant nos vacances, {c:on} a été cambriol{a:és} par des inconnus."
+      ],
+      "drills": [
+        { "s": "Pendant notre séjour à l'étranger, on a été cambriolés par des inconnus qui avaient forcé le volet." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "受事 on 构成被动语态的合法性", "status": "unchecked" }
+      ],
+      "from": ["A-01", "O-02"]
+    },
+    {
+      "id": "pa-on-nous-predicate-possessive",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "pa-on-active",
+      "claim": "on 指「我们」时动词仍配第三人称单数，表语形容词或分词推荐按实指性数配合，物主限定词可用 notre / nos。",
+      "cue": "表语形容词或分词推荐按实指性数配合",
+      "examples": [
+        "Avec mes collègues, {c:on} est rest{a:és} calmes et {c:on} a fini {a:notre} rapport."
+      ],
+      "drills": [
+        { "s": "Samedi dernier, mes sœurs et moi, on est parties très tôt avec notre matériel de camping." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord avec le pronom on", "topic": "on 指代 nous 时的表语配合与物主限定词", "status": "unchecked" }
+      ],
+      "from": ["F-04", "A-02", "O-03"]
+    },
+    {
+      "id": "pa-on-generic-soi-vous",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-on-active",
+      "claim": "泛指「人们」的 on 对应的自反重读代词用 soi（口语泛指语境也可配合 vous）。",
+      "cue": "对应重读代词 soi / vous",
+      "examples": [
+        "Quand {c:on} travaille trop, il faut aussi penser à {c:soi} et se ménager."
+      ],
+      "drills": [
+        { "s": "Quand on vit seul loin de sa famille, il faut apprendre à compter sur soi." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "泛指主语 on 对应的重读代词 soi", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "pa-pronominal-passive-general-tenses",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-pronominal-passive",
+      "claim": "事物作主语时，代动式被动常用于说明一般习惯、做法、规矩或用法，且不限于现在时。",
+      "cue": "代动式被动常用于说明一般习惯、做法、规矩",
+      "examples": [
+        "Ce plat {c:se} mange froid.",
+        "En France, les demandes de passeport {c:se} déposent sur rendez-vous."
+      ],
+      "drills": [
+        { "s": "Ce plat se mange froid." },
+        { "s": "Ce mot ne s'emploie plus aujourd'hui." },
+        { "s": "En France, les demandes de passeport se déposent sur rendez-vous à la mairie." },
+        { "s": "Ce tissu délicat se lave à l'eau froide." },
+        { "s": "Ce pull en laine ne lave pas à la machine : il rétrécirait aussitôt." },
+        { "s": "Ce nom de famille breton ne se prononce pas comme il s'écrit." },
+        { "s": "On lit ce roman d'une seule traite." },
+        { "s": "Ces huiles essentielles se conservent à l'abri de la lumière." },
+        { "s": "Autrefois, dans ce petit port, le poisson frais se vendait à la criée dès l'aube." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "被动意义代词式动词的用法与时态", "status": "unchecked" }
+      ],
+      "from": ["F-07", "O-06"],
+      "cross": {
+        "topic": "pronominal-passive-sense",
+        "owner": { "point": "passif-autres", "rule": "pa-pronominal-passive" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-passive-sense" }]
+      }
+    },
+    {
+      "id": "pa-pronominal-passive-specific-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-pronominal-passive",
+      "claim": "代动式被动也可用于叙述具体事件过程，复合时态中过去分词随事物主语性数配合。",
+      "cue": "叙述具体事件过程的复合过去时均可使用",
+      "examples": [
+        "Hier, la vente {c:s'}est concl{a:ue} vite, et les billets {c:se} sont vend{a:us} en une heure."
+      ],
+      "drills": [
+        { "s": "Dès le premier matin de l'exposition, ces gravures anciennes se sont vendues en une heure." },
+        { "s": "Hier après-midi, le compromis de vente s'est signé chez le notaire sans le moindre retard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "被动意义代动词用于具体事件与复合时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-09", "F-10", "A-03", "A-07"]
+    },
+    {
+      "id": "pa-pronominal-passive-no-par-agent-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-pronominal-passive",
+      "claim": "代动式被动不能用 par 引出施动者，需要写出施动者须换回普通被动或主动句。",
+      "cue": "代动式被动不能用 par 引出施动者",
+      "wrong": [
+        "Ce roman se lit par tous les lycéens."
+      ],
+      "examples": [
+        "Ces tapis sont tissés à la main {p:par} des artisans locaux."
+      ],
+      "drills": [
+        { "s": "Ces tapis traditionnels sont tissés à la main par des artisans berbères." },
+        { "s": "Les candidatures sont examinées chaque trimestre par une commission indépendante." },
+        { "s": "Dans cet atelier, les violons sont fabriqués entièrement à la main par un luthier." },
+        { "s": "Ces fromages d'alpage se vendent directement par les éleveurs sur le marché." },
+        { "s": "Le texte de loi se rédige actuellement par une équipe de juristes." },
+        { "s": "Ce vin se produit dans la vallée du Rhône." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Forme pronominale de sens passif", "topic": "代动式被动排斥施动者补语 par", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-04"]
+    },
+    {
+      "id": "pa-pronominal-passive-par-means-allowed",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-pronominal-passive",
+      "claim": "par 引出方式、渠道或计量（如 par courrier、par virement）并非施动者，可合法用于代动式被动。",
+      "cue": "par 引出方式、渠道或计量",
+      "examples": [
+        "Les convocations {c:se} transmettent désormais {p:par} courrier électronique."
+      ],
+      "drills": [
+        { "s": "Dans cette librairie, les factures professionnelles se règlent par virement sous trente jours." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动式被动中的方式渠道补语 par", "status": "unchecked" }
+      ],
+      "from": ["A-04"]
+    },
+    {
+      "id": "pa-pronominal-passive-norm-expressions",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-pronominal-passive",
+      "claim": "ça se dit / ça ne se fait pas 等代动式被动表达用于语言习惯与行为规范判断。",
+      "cue": "语言用法或可能性",
+      "examples": [
+        "En français courant, cela ne {c:se} dit pas et ça ne {c:se} fait pas !"
+      ],
+      "drills": [
+        { "s": "Interrompre un orateur en pleine phrase, en français, ça ne se fait pas !" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代动式被动表语言与礼仪规范", "status": "unchecked" }
+      ],
+      "from": ["F-12"]
+    },
+    {
+      "id": "pa-se-faire-arranged-suffered-achieved",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-faire-laisser",
+      "claim": "人作主语时，se faire + 主动不定式依可见语境表达主动请人做、遭遇不快或设法达成某种效果。",
+      "cue": "主动安排请人为自己做",
+      "examples": [
+        "Elle {c:s'}est {v:fait} couper les cheveux hier.",
+        "Il {c:s'}est {v:fait} voler son téléphone dans le métro.",
+        "Dans cette salle bruyante, l'oratrice a réussi à {c:se} {v:faire} entendre et {c:se} {v:faire} respecter."
+      ],
+      "drills": [
+        { "s": "Il s'est fait voler son téléphone dans le métro." },
+        { "s": "En traversant sans regarder, tu risques de te faire renverser par une voiture." },
+        { "s": "Un dentiste lui a arraché une dent de sagesse hier." },
+        { "s": "Malgré le brouhaha de la cour, la conférencière parvient à se faire entendre de son auditoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire + 不定式的使役、遭遇与达成义", "status": "unchecked" }
+      ],
+      "from": ["F-14", "F-15", "A-08", "O-10"],
+      "cross": {
+        "topic": "se-faire-laisser-passive",
+        "owner": { "point": "causatif", "rule": "caus-se-faire-laisser" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-se-faire-laisser" }]
+      }
+    },
+    {
+      "id": "pa-se-faire-active-infinitive-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-se-faire-laisser",
+      "claim": "se faire / se laisser 后须接主动不定式，切忌受中文「被」影响改接过去分词。",
+      "cue": "两者后面都接主动不定式",
+      "wrong": [
+        "Il s'est fait volé son téléphone dans le métro."
+      ],
+      "examples": [
+        "Il {c:s'}est {v:fait} voler son téléphone dans le métro."
+      ],
+      "drills": [
+        { "s": "Hier soir, Hugo s'est fait piraté son compte bancaire en cliquant sur un faux lien." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se faire / se laisser 后接不定式结构", "status": "unchecked" }
+      ],
+      "from": ["F-16", "O-30"]
+    },
+    {
+      "id": "pa-se-faire-par-de-and-passive-choice",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-se-faire-laisser",
+      "claim": "se faire / se laisser 可带 par 引出施动者，情感类搭配 se faire aimer / apprécier 常用 de；很多语境中与标准被动皆可成立。",
+      "cue": "情感类动词（se faire aimer / apprécier）常用 de",
+      "examples": [
+        "Grâce à sa bienveillance, cette professeure {c:se} {v:fait} aimer {p:de} ses élèves.",
+        "Il {c:s'}est {v:fait} arrêter {p:par} la police (ou : il a été arrêté {p:par} la police)."
+      ],
+      "drills": [
+        { "s": "Grâce à son écoute attentive, cette directrice sait se faire apprécier de son équipe." },
+        { "s": "Dans ce quartier très animé, un visiteur peut facilement se faire comprendre par les commerçants." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire 后的施动者介词 par 与 de", "status": "unchecked" }
+      ],
+      "from": ["F-17", "F-43", "O-11"]
+    },
+    {
+      "id": "pa-se-laisser-allow-vs-se-faire",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-faire-laisser",
+      "claim": "se laisser + 主动不定式与 se faire 对立，表示听任或不阻拦地承受动作。",
+      "cue": "表示听任或不阻拦地承受动作",
+      "examples": [
+        "Il {c:s'}est {v:laissé} convaincre par ses amis."
+      ],
+      "drills": [
+        { "s": "Il s'est laissé convaincre par ses amis." },
+        { "s": "Malgré la fatigue, le coureur ne s'est pas laissé distancer dans la dernière montée." },
+        { "s": "Bien qu'il n'ait rien demandé, l'écrivain s'est laissé photographier par les passants sans les arrêter." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se laisser 与 se faire 的语义对立", "status": "unchecked" }
+      ],
+      "from": ["F-22", "F-23", "A-11"]
+    },
+    {
+      "id": "pa-se-laisser-thing-subject",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-faire-laisser",
+      "claim": "事物作主语时，se laisser + 主动不定式可表示「易于被……」（如 ce roman se laisse lire）。",
+      "cue": "物作主语时也可表「易于被……」",
+      "examples": [
+        "Malgré sa longueur, ce roman {c:se} {v:laisse} lire d'une traite."
+      ],
+      "drills": [
+        { "s": "Malgré ses six cents pages, ce roman policier se laisse lire très agréablement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "事物主语配 se laisser + 不定式", "status": "unchecked" }
+      ],
+      "from": ["O-17"]
+    },
+    {
+      "id": "pa-se-laisser-agent-vs-patient-role",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-se-faire-laisser",
+      "claim": "分析 se laisser + 不定式须判别主语是不定式动作的施事还是受事。",
+      "cue": "判别主语是受事还是不定式动作的施事",
+      "examples": [
+        "Il {c:s'}est {v:laissé} convaincre par ses amis."
+      ],
+      "drills": [
+        { "s": "Dans « Elle s'est laissé tomber sur le canapé », le sujet « elle » est l'agent qui accomplit l'action de tomber." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord du participe passé laissé", "topic": "判别 se laisser 主语是施事还是受事", "status": "unchecked" }
+      ],
+      "from": ["O-18"]
+    },
+    {
+      "id": "pa-coi-verbs-no-human-passive-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-coi-no-passive",
+      "claim": "赠予类、告知类与请求建议类间宾动词不能受中文「被」负迁移影响直接以人作 être 被动主语。",
+      "cue": "不能受中文「我被给了 / 我被告知」负迁移影响直接拿人作 être 被动主语",
+      "wrong": [
+        "J'ai été offert un livre",
+        "Je suis dit",
+        "Je suis permis",
+        "Vous êtes demandé de…"
+      ],
+      "examples": [
+        "{c:On} m'a offert ce livre pour mon anniversaire."
+      ],
+      "drills": [
+        { "s": "Hier, j'ai été dit que la réunion était reportée à vendredi." },
+        { "s": "Lors de l'entretien d'embauche, les candidats ont été posé des questions très techniques." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "间接及物动词不可构成以人为主语的被动式", "status": "unchecked" }
+      ],
+      "from": ["F-30", "O-22", "O-30"]
+    },
+    {
+      "id": "pa-coi-rewrite-on-and-se-voir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-coi-no-passive",
+      "claim": "间宾动词可通过三条路径规范改写：日常用 on + 间宾代词 + 主动式，正式书面用 se voir + 不定式，或用事物直宾作被动主语。",
+      "cue": "遇到这类动词有三条规范改写路径",
+      "examples": [
+        "{c:On} m'a offert ce livre pour mon anniversaire.",
+        "Lors de son arrivée, {c:on} lui a demandé sa carte d'identité.",
+        "Pour son départ, {c:on} lui a remis une médaille d'honneur.",
+        "La cheffe de projet {c:s'}est {v:vu} confier une nouvelle mission."
+      ],
+      "drills": [
+        { "s": "On m'a offert ce livre pour mon anniversaire." },
+        { "s": "Lors de son arrivée à l'hôtel, on lui a demandé sa carte d'identité." },
+        { "s": "À l'entrée de la salle, on nous a donné des badges nominatifs." },
+        { "s": "Pour son départ, on lui a remis une médaille d'honneur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接宾语动词的被动替代路径", "status": "unchecked" }
+      ],
+      "from": ["F-31", "A-14"]
+    },
+    {
+      "id": "pa-ditransitive-thing-subject-passive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-coi-no-passive",
+      "claim": "双宾动词可以事物直接宾语作 être 被动主语并保留间宾代词（如 Ce tableau m'a été offert）。",
+      "cue": "双宾动词可以事物直接宾语作被动主语、保留间宾代词",
+      "examples": [
+        "Ce tableau ancien {c:m'}a été offer{v:t} par ma grand-mère."
+      ],
+      "drills": [
+        { "s": "Pour son départ à la retraite, cette montre ancienne lui a été offerte par ses collègues." },
+        { "s": "On m'a confié les clés du laboratoire hier matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双宾动词事物直宾被动并保留间宾代词", "status": "unchecked" }
+      ],
+      "from": ["A-14", "O-23"]
+    },
+    {
+      "id": "pa-cod-human-verbs-passive-allowed",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-coi-no-passive",
+      "claim": "直接宾语为人的动词（prévenir、inviter、féliciter、aider、informer qqn）可以人作标准 être 被动主语。",
+      "cue": "直接宾语为人的动词（prévenir、inviter、féliciter",
+      "examples": [
+        "Nos voisines ont été préven{a:ues} et invit{a:ées} dès lundi matin."
+      ],
+      "drills": [
+        { "s": "En raison de l'alerte orageuse, les randonneurs ont été prévenus par SMS dès l'aube." },
+        { "s": "Après sa soutenance, la biologiste a été félicitée par le jury pour la précision de ses analyses." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "直宾为人的及物动词可直接构被动", "status": "unchecked" }
+      ],
+      "from": ["F-34", "A-16"]
+    },
+    {
+      "id": "pa-se-faire-fait-invariable-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-se-faire-invar",
+      "claim": "se faire + 不定式的复合时态里，过去分词 fait 保持阳性单数不变，不随阴性或复数主语配合。",
+      "cue": "过去分词 fait 与后面的不定式结合紧密，保持阳性单数不变",
+      "wrong": [
+        "Elle s'est faite opérer la semaine dernière.",
+        "Elle s'est faite opérer",
+        "Elles se sont faites applaudir"
+      ],
+      "examples": [
+        "Pauline {c:s'}est {v:fait} opérer du genou à Grenoble.",
+        "Les deux joueuses {c:se} sont {v:fait} applaudir par tout le stade.",
+        "Mes voisines {c:se} sont {v:fait} installer des panneaux solaires."
+      ],
+      "drills": [
+        { "s": "Elle s'est fait couper les cheveux hier." },
+        { "s": "Après son accident de ski, Pauline s'est fait opérer du genou à Grenoble." },
+        { "s": "Les touristes imprudents se sont fait piéger par la marée montante." },
+        { "s": "Elles se sont fait remarquer par la qualité de leur exposé." },
+        { "s": "Ma sœur s'est faite voler sa valise sur le quai de la gare." },
+        { "s": "Les deux joueuses se sont faites applaudir par tout le stade." },
+        { "s": "Mes voisines se sont fait installer des panneaux solaires sur le toit." },
+        { "s": "Un médecin a vacciné mes deux filles avant le voyage." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Fait suivi d'un infinitif", "topic": "se faire + 不定式过去分词 fait 不变", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-10"],
+      "cross": {
+        "topic": "se-faire-fait-invariable",
+        "owner": { "point": "causatif", "rule": "caus-fait-invar" },
+        "peers": [
+          { "point": "passif-autres", "rule": "pa-se-faire-invar" },
+          { "point": "pronominaux", "rule": "pron-se-faire-invar" }
+        ]
+      }
+    },
+    {
+      "id": "pa-se-faire-determiners-not-binary",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-faire-invar",
+      "claim": "se faire + 不定式中的限定词按语义选择：财物常用主有、身体常用定冠词、未特指单颗部位可用不定冠词，不机械二分。",
+      "cue": "结构里的限定词不搞机械二分",
+      "examples": [
+        "Il {c:s'}est {v:fait} voler {a:son} sac, couper {a:les} cheveux et arracher {a:une} dent."
+      ],
+      "drills": [
+        { "s": "Hier matin chez le dentiste, Chloé s'est fait soigner une dent qui la faisait souffrir." },
+        { "s": "Avant la rentrée, Léa s'est fait couper les cheveux très court dans un salon du centre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire + 不定式中身体部位与财物的限定词", "status": "unchecked" }
+      ],
+      "from": ["F-18", "A-09"]
+    },
+    {
+      "id": "pa-se-faire-negation-inversion",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-faire-invar",
+      "claim": "se faire + 不定式的否定由 ne … pas 夹住「自反代词 + 助动词」，倒装疑问将主语代词置于助动词后且 fait 不变。",
+      "cue": "否定由 ne … pas 夹住「自反代词 + 助动词」",
+      "examples": [
+        "Elle {k:ne} {c:s'}est {k:pas} {v:fait} piéger, mais {c:s'}est-elle {v:fait} rembourser ?"
+      ],
+      "drills": [
+        { "s": "Au cours du débat télévisé, la candidate ne s'est pas fait déstabiliser par les critiques." },
+        { "s": "Après cet incident de paiement, s'est-elle fait rembourser par la banque ?" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代词式使役结构的否定与倒装疑问语序", "status": "unchecked" }
+      ],
+      "from": ["O-14"]
+    },
+    {
+      "id": "pa-se-faire-object-pronoun-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-faire-invar",
+      "claim": "se faire + 不定式带直宾代词时，反身与直宾代词整组前置在助动词前（如 elle se l'est fait expliquer）。",
+      "cue": "带直宾代词时整组前置在助动词前",
+      "examples": [
+        "Ce règlement était flou : elle {c:se l'}est {v:fait} expliquer en détail."
+      ],
+      "drills": [
+        { "s": "Cette clause contractuelle restait obscure : Nadia se l'est fait traduire par une juriste." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire + 不定式带宾语代词的词序", "status": "unchecked" }
+      ],
+      "from": ["O-15"]
+    },
+    {
+      "id": "pa-se-faire-vs-non-reflexive-faire",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-se-faire-invar",
+      "claim": "区分主语亲自承受或受益的 se faire + 不定式与让他人去做的非代动 faire + 不定式。",
+      "cue": "主语亲自承受或受益的 se faire",
+      "examples": [
+        "Le patron {v:a fait} repeindre la façade, tandis que sa fille {c:s'}est {v:fait} tatouer l'épaule."
+      ],
+      "drills": [
+        { "s": "Pour améliorer le jeu des acteurs, le réalisateur a fait recommencer la scène trois fois." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "faire + 不定式与 se faire + 不定式的语义区分", "status": "unchecked" }
+      ],
+      "from": ["O-12"]
+    },
+    {
+      "id": "pa-modal-pronominal-passive-inf-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-pronominal-modal",
+      "claim": "事物主语配 devoir / pouvoir 表规矩或可能时须用代动式被动不定式「se + 动词原形」，不能漏 se 或改接过去分词。",
+      "cue": "devoir、pouvoir 常与代动式被动不定式「se + 动词原形」连用",
+      "wrong": [
+        "Ce vin doit boire frais."
+      ],
+      "examples": [
+        "Ce vin {v:doit} {c:se} boire bien frais.",
+        "Ce musée municipal {v:peut} {c:se} visiter gratuitement le dimanche.",
+        "Ces archives ne {v:peuvent} pas {c:se} consulter hors de la bibliothèque."
+      ],
+      "drills": [
+        { "s": "Ce médicament doit se prendre avant les repas." },
+        { "s": "Ce blanc sec de Loire doit se servir bien frais, autour de huit degrés." },
+        { "s": "Ce musée municipal peut se visiter gratuitement le premier dimanche du mois." },
+        { "s": "Ces archives historiques ne peuvent pas se consulter hors de la bibliothèque." },
+        { "s": "Ce formulaire administratif doit remplir à l'encre noire uniquement." },
+        { "s": "Ces billets électroniques peuvent se téléchargés dès la confirmation du paiement." },
+        { "s": "Ce gâteau aux amandes peut se préparer la veille sans perdre son moelleux." },
+        { "s": "On doit conserver ces vaccins entre deux et huit degrés." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "情态动词后接代动式被动不定式", "status": "unchecked" }
+      ],
+      "from": ["F-13", "A-06"]
+    },
+    {
+      "id": "pa-modal-three-legal-forms",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "pa-pronominal-modal",
+      "claim": "情态动词后代动被动不定式、标准被动不定式与 on 主动式三种写法均合法，说明一般规矩时用代动更自然。",
+      "cue": "情态动词后其实有三种写法均合法",
+      "examples": [
+        "Ce dossier {v:doit} {c:se} remplir en ligne, {v:doit} être rempli en ligne, ou on doit le remplir."
+      ],
+      "drills": [
+        { "s": "Avant l'envoi postal, ce formulaire officiel doit être rempli à l'encre noire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "情态动词后被动与代动替代的等价表达", "status": "unchecked" }
+      ],
+      "from": ["O-27"]
+    },
+    {
+      "id": "pa-dynamic-pronominal-vs-static-etre",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-pronominal-modal",
+      "claim": "区分表示动态过程的代动式被动（se ferme）与表示静态结果的 être + 过去分词（est fermée）。",
+      "cue": "动态代动被动（La boutique se ferme à 20 h",
+      "examples": [
+        "La boutique {c:se} ferme à vingt heures ; après vingt heures, elle {v:est fermée}."
+      ],
+      "drills": [
+        { "s": "Il est vingt et une heures et la grille est baissée : la boulangerie est fermée depuis une heure." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "动态代动被动与静态状态被动的界限", "status": "unchecked" }
+      ],
+      "from": ["O-08"]
+    },
+    {
+      "id": "pa-neutral-change-vs-pronominal-passive",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-pronominal-modal",
+      "claim": "区分无人类施事的中性自发变化（如 Le volet s'est fermé avec le vent）与隐含人类施事的代动式被动。",
+      "cue": "中性自发变化（Le volet s'est fermé avec le vent",
+      "examples": [
+        "Sous le vent, le volet {c:s'}est fermé tout seul, tandis que les voisins {c:se} saluent dans la rue."
+      ],
+      "drills": [
+        { "s": "Dans « La vitre s'est fissurée avec le gel », la forme « s'est fissurée » exprime un changement neutre sans agent humain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "中性自发代动词与被动义代动词消歧", "status": "unchecked" }
+      ],
+      "from": ["F-11", "A-05"]
+    },
+    {
+      "id": "pa-human-subject-blocks-passive-reading",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pa-pronominal-modal",
+      "claim": "人作主语时阻断代动式被动解读，代动词优先按自反或相互义理解。",
+      "cue": "人作主语时优先读自反或相互",
+      "examples": [
+        "Sous le vent, le volet {c:s'}est fermé tout seul, tandis que les voisins {c:se} saluent dans la rue."
+      ],
+      "drills": [
+        { "s": "Dans « Les deux témoins se sont reconnus sur le quai », la présence d'un sujet humain oriente l'interprétation vers un sens réciproque entre les deux personnes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "有生命人主语对被动义代动词的阻断", "status": "unchecked" }
+      ],
+      "from": ["F-11", "A-05", "O-09"]
+    },
+    {
+      "id": "pa-se-voir-inf-formal-verbs",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-se-voir",
+      "claim": "新闻、公文与议论文常用 se voir + 主动不定式优雅替代被动，高频搭配 refuser、proposer、attribuer、confier、imposer 等动词。",
+      "cue": "高频搭配 refuser、proposer、attribuer",
+      "examples": [
+        "La chercheuse {c:s'}est {v:vu} attribuer une bourse européenne.",
+        "Elle {c:s'}est {v:vu} refuser l'entrée du club.",
+        "L'entreprise {c:s'}est {v:vu} imposer une amende et confier un audit externe."
+      ],
+      "drills": [
+        { "s": "Elle s'est vu refuser l'entrée du club." },
+        { "s": "Grâce à la qualité de ses travaux, la chercheuse s'est vu attribuer une bourse européenne." },
+        { "s": "Après dix ans d'ancienneté, elle s'est vu proposer la direction du service." },
+        { "s": "Le jury a décerné le premier prix à cette jeune violoniste." },
+        { "s": "À la suite du contrôle sanitaire, la cantine s'est vu imposer de nouvelles normes." },
+        { "s": "Après des années d'engagement, cette association s'est vu confier la gestion du refuge." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "书面语 se voir + 不定式替代被动", "status": "unchecked" }
+      ],
+      "from": ["F-25", "O-20"]
+    },
+    {
+      "id": "pa-se-voir-patient-vu-invariable-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-se-voir",
+      "claim": "se voir + 不定式中主语为直接受事或间接接受者时，过去分词 vu 保持阳性单数不变。",
+      "cue": "过去分词 vu 保持阳性单数不变",
+      "wrong": [
+        "La conductrice s'est vue retirer son permis."
+      ],
+      "examples": [
+        "La conductrice {c:s'}est {v:vu} retirer son permis pour six mois."
+      ],
+      "drills": [
+        { "s": "Après cet excès de vitesse, la conductrice s'est vu retirer son permis pour six mois." },
+        { "s": "À la suite du contrôle sanitaire, la cantine s'est vu imposer de nouvelles normes." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord du participe passé de se voir", "topic": "se voir + 受事不定式 vu 不变", "status": "unchecked" }
+      ],
+      "from": ["F-26", "A-12", "O-21"],
+      "cross": {
+        "topic": "se-voir-inf-invariable",
+        "owner": { "point": "accord-pp", "rule": "pp-laisse-perception" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-se-voir" }]
+      }
+    },
+    {
+      "id": "pa-se-voir-non-passive-readings",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pa-se-voir",
+      "claim": "区分 se voir 的非被动读法：不接不定式表「彼此看见 / 看见自己」（vu 按直宾配合），接表语或施事结构表「想象自己……」。",
+      "cue": "区分 se voir 的非被动读法",
+      "examples": [
+        "À l'aéroport, les deux amies {c:se} sont v{a:ues} de loin, et elle {c:se} voit déjà architecte."
+      ],
+      "drills": [
+        { "s": "Dans le hall de la gare, mes deux cousines se sont vues au milieu de la foule et se sont embrassées." },
+        { "s": "En recevant son diplôme d'architecture, Sophie se voit déjà diriger son propre cabinet." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se voir 的相互义与想象义辨析", "status": "unchecked" }
+      ],
+      "from": ["O-19"]
+    },
+    {
+      "id": "pa-impersonal-passive-il-structure",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-impersonal-passive",
+      "claim": "公告与公文用无人称被动 il est / a été + 过去分词 + de 不定式 / que 从句 / 后置名词，动词与分词保持阳单不变。",
+      "cue": "常用无人称被动（il est interdit de",
+      "examples": [
+        "{c:Il} est interd{v:it} de fumer dans l'enceinte du musée.",
+        "{c:Il} a été décid{v:é} que la séance serait reportée à jeudi.",
+        "Au cours de l'année, {c:il} a été publi{v:é} trois rapports officiels."
+      ],
+      "drills": [
+        { "s": "Conformément au règlement municipal, il est interdit de stationner devant cette issue." },
+        { "s": "À l'issue du conseil municipal, il a été décidé que la place deviendrait piétonne." },
+        { "s": "Depuis l'ouverture de l'enquête, il a été recueilli plus de quarante témoignages." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称被动句及不随后置复数变化", "status": "unchecked" }
+      ],
+      "from": ["F-32", "A-15", "O-24"],
+      "cross": {
+        "topic": "impersonal-passive-structure",
+        "owner": { "point": "impersonnel", "rule": "imp-passive" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-impersonal-passive" }]
+      }
+    },
+    {
+      "id": "pa-impersonal-pronominal-passive",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-impersonal-passive",
+      "claim": "无人称代动被动（il se vend / il s'est construit）以中性 il 作语法主语，动词与过去分词保持第三人称阳单不变。",
+      "cue": "常见无人称代动被动（il se vend",
+      "examples": [
+        "Dans ce quartier animé, {c:il} {c:se} vend beaucoup de livres d'occasion.",
+        "Depuis cinq ans, {c:il} {c:s'}est constru{v:it} deux nouveaux lycées dans la commune."
+      ],
+      "drills": [
+        { "s": "Chaque été sur ce marché provençal, il se vendent des centaines de paniers en osier." },
+        { "s": "Depuis dix ans, il s'est construit plusieurs résidences autour de la nouvelle gare." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Tournure impersonnelle pronominale", "topic": "无人称代动被动的动词与分词不变", "status": "unchecked" }
+      ],
+      "from": ["A-15", "O-07"]
+    },
+    {
+      "id": "pa-register-choice-oral-vs-formal",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pa-impersonal-passive",
+      "claim": "语体分工上，日常交流用 on + 主动式或 se faire 更自然，新闻公文多用 se voir + 不定式与无人称被动。",
+      "cue": "日常交流用 on + 主动式或 se faire 更自然",
+      "examples": [
+        "À l'oral on dit plutôt « {c:on} a fermé le pont », alors qu'un arrêté écrit « {c:il} a été procédé à la fermeture »."
+      ],
+      "drills": [
+        { "s": "Dans une discussion quotidienne entre voisins : « On a refait toute la chaussée cette semaine. »" }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "被动替代结构的语体分工", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-18"]
+    },
+    {
+      "id": "pa-agent-de-emotion-cognition-accompaniment",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "pa-agent-de",
+      "claim": "情感类、认知类与先后伴随类被动分词侧重状态时更推荐用 de 引出对象或伴随物。",
+      "cue": "情感类（aimé、respecté、admiré、détesté de）与认知类",
+      "examples": [
+        "La signature de l'accord a été précédée {p:de} longues négociations.",
+        "Ce diplomate est connu et respecté {p:de} ses partenaires."
+      ],
+      "drills": [
+        { "s": "Cet acteur est aimé de tous." },
+        { "s": "La signature de l'accord a été précédée de longues négociations." },
+        { "s": "Ce diplomate chevronné est connu et respecté de tous ses partenaires étrangers." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "情感、认知与伴随类被动的介词 de", "status": "unchecked" }
+      ],
+      "from": ["F-35", "F-36", "F-37"]
+    },
+    {
+      "id": "pa-agent-de-coverage-bare-noun-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pa-agent-de",
+      "claim": "静态覆盖环绕类被动（覆盖物或伴随物往往不是施动者）后接无冠词裸名词时须用 de，不能用 par。",
+      "cue": "后接无冠词裸名词时须用 de",
+      "wrong": [
+        "En hiver, la route est couverte par neige."
+      ],
+      "examples": [
+        "La montagne est couverte {p:de} neige."
+      ],
+      "drills": [
+        { "s": "La montagne est couverte de neige." },
+        { "s": "Tout dossier d'inscription doit être accompagné de pièces justificatives." },
+        { "s": "Cette vieille bastide provençale est entourée de lavande et d'oliviers." },
+        { "s": "Après la tempête nocturne, les toits du village étaient couverts par neige." },
+        { "s": "En entrant dans l'atelier, on voit que l'étagère est remplie de vieux carnets reliés." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Complément d'agent : par ou de", "topic": "静态覆盖与无冠词裸名词必用 de", "status": "unchecked" }
+      ],
+      "from": ["F-38", "F-40", "A-17", "O-26"]
+    },
+    {
+      "id": "pa-agent-de-determined-article",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pa-agent-de",
+      "claim": "覆盖物或伴随物带修饰特指时，de 后按需加冠词（如 couverte d'une épaisse gelée）。",
+      "cue": "名词带修饰特指时按需加冠词",
+      "examples": [
+        "Au matin, la pelouse était couverte {p:d'}une épaisse gelée blanche."
+      ],
+      "drills": [
+        { "s": "Au réveil, le pare-brise était entièrement couvert d'une épaisse couche de givre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "被动 de 后特指名词的冠词使用", "status": "unchecked" }
+      ],
+      "from": ["F-40", "O-26"]
+    },
+    {
+      "id": "pa-agent-par-concrete-action-shift",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pa-agent-de",
+      "claim": "同一动词表达具体动态行为或语义转移（如 suivi par un détective、entouré par la police）时阻断静态 de，须用 par。",
+      "cue": "同一动词表示具体动态行为或语义转移时改用 par",
+      "examples": [
+        "Le suspect était suivi {p:par} deux enquêteurs, tandis que le bâtiment était entouré {p:par} la police."
+      ],
+      "drills": [
+        { "s": "Dans ce roman policier, le suspect est discrètement suivi par un détective depuis la gare." },
+        { "s": "À l'issue de l'opération, l'immeuble a été rapidement entouré par les forces de l'ordre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "de 与 par 的语义转移对照（suivi / entouré）", "status": "unchecked" }
+      ],
+      "from": ["F-39", "O-25"]
+    },
+    {
+      "id": "pa-agent-de-par-overlap-both-valid",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "pa-agent-de",
+      "claim": "在情感、伴随等带限定词的语境里，de 与 par 存在合法重叠，侧重状态时更推荐 de，两种写法均不判错。",
+      "cue": "de 与 par 存在合法重叠",
+      "examples": [
+        "Cette professeure est très appréciée {p:de} (ou {p:par}) ses étudiants.",
+        "La projection sera suivie {p:d'}un débat (ou {p:par} un débat) avec l'équipe."
+      ],
+      "drills": [
+        { "s": "Dans un article culturel : « La projection du documentaire sera suivie par un débat ouvert au public. »" }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Complément d'agent : par ou de", "topic": "情感与带冠词伴随语境下 de / par 两可", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-17"]
+    },
+    {
+      "id": "pa-se-voir-pp-adj-predicate-agree",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pa-se-voir-agree",
+      "claim": "se voir 后接过去分词或形容词表语（如 contrainte、obligées）时，se 作直接宾语，vu 与表语随主语配合，读到能认。",
+      "cue": "se voir 后直接接过去分词或形容词表语",
+      "examples": [
+        "Faute de financement, elle {c:s'}est {v:vue} contrainte de fermer son atelier.",
+        "Après l'annonce, elles {c:se} sont {v:vues} oblig{a:ées} de revoir tout leur plan."
+      ],
+      "drills": [
+        { "s": "Faute de subvention, la troupe de théâtre s'est vue contrainte d'annuler sa tournée." },
+        { "s": "Devant la panne prolongée, les deux ingénieures se sont vues obligées d'interrompre l'essai." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord du participe passé de se voir", "topic": "se voir + 过去分词表语配合", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-13", "O-21"]
+    },
+    {
+      "id": "pa-se-voir-agent-inf-agree",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pa-se-voir-agree",
+      "claim": "se voir + 不定式中主语亲自执行不定式动作（如看见自己奔跑）时，se 作直宾，vu 随主语配合，读到能认。",
+      "cue": "se voir + 不定式中主语亲自执行不定式动作",
+      "examples": [
+        "Dans la vieille vidéo, elle {c:s'}est {v:vue} courir sur la plage."
+      ],
+      "drills": [
+        { "s": "En revoyant le film de son enfance, Claire s'est vue courir dans le verger familial." },
+        { "s": "Dans un récit biographique : « Sur l'écran géant, la pianiste s'est vue jouer devant une salle comble. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se voir + 施事不定式的分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-27", "A-12"]
+    },
+    {
+      "id": "pa-se-laisser-inf-dual-norm",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "pa-se-voir-agree",
+      "claim": "se laisser + 不定式受事主语不变；施事主语时 1990 年正字法推荐 laissé 不变，传统按主语配合（laissée）同样接受。",
+      "cue": "1990 年正字法推荐 laissé 保持不变",
+      "examples": [
+        "Elles {c:se} sont {v:laissé} convaincre sans hésiter.",
+        "En glissant sur la glace, elle {c:s'}est {v:laissé} tomber (traditionnellement : {v:laissée} tomber)."
+      ],
+      "drills": [
+        { "s": "En perdant l'équilibre sur le verglas, Pauline s'est laissé glisser jusqu'au bas de la pente." },
+        { "s": "En relisant ces vieilles lettres, la romancière s'est laissée aller à la nostalgie." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Rectifications orthographiques : laissé suivi d'un infinitif", "topic": "se laisser + 不定式 1990 正字法推荐不变与传统口径", "status": "unchecked" }
+      ],
+      "from": ["F-24", "A-11"],
+      "cross": {
+        "topic": "se-laisser-inf-dual",
+        "owner": { "point": "accord-pp", "rule": "pp-laisse-perception" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-se-voir-agree" }]
+      }
+    },
+    {
+      "id": "pa-se-faire-idioms-register-tiers",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pa-se-faire-idioms",
+      "claim": "se faire 高频习语按语体分中性/报刊（se faire remarquer）、日常口语（se faire avoir）与通俗口语（se faire engueuler / virer）三档，读到能认。",
+      "cue": "区分语体分档：中性/报刊如 se faire remarquer",
+      "examples": [
+        "Attention à ce site, on {c:se} {v:fait} vite avoir.",
+        "Elles {c:se} sont {v:fait} remarquer par la qualité de leur exposé.",
+        "Il a craint de {c:se} {v:faire} virer après cette erreur."
+      ],
+      "drills": [
+        { "s": "Dans un dialogue familier, « il s'est fait virer » signifie qu'il a été licencié." },
+        { "s": "Dans « Méfie-toi de cette fausse annonce, on se fait vite avoir », l'expression « se faire avoir » signifie se faire tromper." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se faire 常用习语及语体分层", "status": "unchecked" }
+      ],
+      "from": ["F-20", "A-18", "O-31"]
+    },
+    {
+      "id": "pa-se-faire-thing-idiom-adj-boundary",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pa-se-faire-idioms",
+      "claim": "物主语习语 se faire attendre（姗姗来迟）与非不定式结构 se faire + 形容词（La nuit se fait fraîche）不属于使役不定式框架，读到能认。",
+      "cue": "注意区分非不定式结构 se faire + 形容词",
+      "examples": [
+        "Le train {c:se} fait attendre, et dehors la nuit {c:se} fait fraîche."
+      ],
+      "drills": [
+        { "s": "Dans « La réponse du comité se fait attendre depuis mars », la tournure signifie que la réponse tarde à arriver." },
+        { "s": "Dans « En octobre, la nuit se fait fraîche dès dix-huit heures », « se fait fraîche » signifie que la nuit devient fraîche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire attendre 习语与 se faire + 形容词系动词用法", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-10", "O-13"]
+    },
+    {
+      "id": "pa-se-laisser-fixed-idioms",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pa-se-faire-idioms",
+      "claim": "se laisser faire（任人摆布）、se laisser aller（放任自流）、se laisser tenter（禁不住诱惑）为固定习语组合，读到能认。",
+      "cue": "se laisser 也有固定组合：se laisser faire",
+      "examples": [
+        "Ne {c:te} laisse pas faire, même si l'on {c:se} laisse parfois tenter par la facilité."
+      ],
+      "drills": [
+        { "s": "Dans « Face à ces exigences abusives, ne te laisse pas faire ! », « se laisser faire » signifie accepter passivement sans réagir." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se laisser 固定搭配习语", "status": "unchecked" }
+      ],
+      "from": ["O-16"]
+    },
+    {
+      "id": "pa-sentendre-inf-vs-get-along",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "pa-se-faire-idioms",
+      "claim": "正式书面 s'entendre dire / reprocher（主语为受事时 entendu 不配合）须与日常表相处的 s'entendre bien 区分，读到能认。",
+      "cue": "s'entendre + 不定式",
+      "examples": [
+        "La directrice {c:s'}est {v:entendu} reprocher son retard, mais les deux collègues {c:s'}entendent très bien."
+      ],
+      "drills": [
+        { "s": "Dans un compte rendu officiel, la maire s'est entendu reprocher le retard du chantier." },
+        { "s": "Dans ce récit formel : « Lors de l'assemblée, la trésorière s'est entendu répondre que le budget était clos. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'entendre + 不定式受事配合与词义区分", "status": "unchecked" }
+      ],
+      "from": ["F-29", "O-32"]
+    },
+    {
+      "id": "pa-literary-lon-euphonic",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pa-literary-passive-variants",
+      "claim": "书面语中在 et、ou、où、que、si、qui 后常写作增音形式 l'on，语法功能与 on 一致，读到能认。",
+      "cue": "为避免元音碰撞常写作 l'on",
+      "examples": [
+        "Si {c:l'on} examine les chiffres, on constate une baisse régulière.",
+        "Dans un style soutenu, ce que {c:l'on} décide aujourd'hui engage l'avenir."
+      ],
+      "drills": [
+        { "s": "Dans un essai soutenu : « Si l'on observe les statistiques sur dix ans, la tendance paraît nette. »" }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique — Emploi de l'on", "topic": "书面语增音变体 l'on", "status": "unchecked" }
+      ],
+      "from": ["F-06"]
+    },
+    {
+      "id": "pa-historical-exceptions-obeir-pardonner",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pa-literary-passive-variants",
+      "claim": "少数带介词 à 的动词（obéir à、désobéir à、pardonner à）因历史遗留可构成被动，但不推及其他间宾动词，读到能认。",
+      "cue": "因历史遗留允许构成被动",
+      "examples": [
+        "Ce capitaine a toujours été obé{v:i}, et votre erreur vous est pardonn{a:ée}."
+      ],
+      "drills": [
+        { "s": "Dans un texte littéraire : « Malgré la tempête, les ordres du commandant furent obéis sans discussion. »" },
+        { "s": "Parmi ces verbes construits avec « à », lequel admet historiquement une forme passive en français soutenu ? obéir" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "obéir / désobéir / pardonner 被动语态历史例外", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-16"]
+    },
+    {
+      "id": "pa-a-plus-infinitive-passive-sense",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "pa-literary-passive-variants",
+      "claim": "名词后接「à + 不定式」（如 une maison à vendre、un appartement à rénover）在广告与说明中表被动待办义，读到能认。",
+      "cue": "名词后接「à + 不定式」",
+      "examples": [
+        "Voici une maison {p:à} vendre et un dossier urgent {p:à} vérifier avant midi."
+      ],
+      "drills": [
+        { "s": "Sur une annonce immobilière, « un appartement à rénover » désigne un logement qui doit être rénové." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "à + 不定式表达被动意义", "status": "unchecked" }
+      ],
+      "from": ["O-28"]
+    },
+    {
+      "id": "pa-nominalization-passive-alternative",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pa-literary-passive-variants",
+      "claim": "报刊标题与公文常用名词化（如 La publication du rapport）简洁替代整句被动，读到能认。",
+      "cue": "报刊和公文常用名词化",
+      "examples": [
+        "La publication du rapport a déclenché un vif débat au Parlement."
+      ],
+      "drills": [
+        { "s": "Dans un titre de presse, « La construction du nouveau pont débute en mai » remplace une tournure passive par une nominalisation." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "名词化替代被动语态", "status": "unchecked" }
+      ],
+      "from": ["O-29"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D2",
+      "topic": "se-faire-fait-invariable 三方共享签名",
+      "positions": {
+        "fable": "将 pronominaux#pron-se-faire-invar 与 passif-autres#pa-se-faire-invar 共同作为 peer 接入 causatif#caus-fait-invar。",
+        "astra": "同意三端共享 se-faire-fait-invariable，并同步 causatif.json 签名。",
+        "opus": "同意，并保持与 pronominal-se-faire-double-pron 分条。"
+      },
+      "ruling": "三方一致：se-faire-fait-invariable 由 causatif#caus-fait-invar 作 owner，passif-autres#pa-se-faire-invar 与 pronominaux#pron-se-faire-invar 作 peers。",
+      "reason": "三点均讲解 se faire + 不定式 fait 不变，统一三端签名可消除口径分歧。",
+      "items": ["pa-se-faire-fait-invariable-err"],
+      "candidates": ["F-19", "A-10"]
+    },
+    {
+      "id": "D7",
+      "topic": "pa-agent-de 旧改错题处理与 de / par 合法重叠",
+      "positions": {
+        "fable": "复核 pa-agent-de 既有题目，指出 «sera suivie par un débat» 把合法 par 判错，建议 drop 并新题替代。",
+        "astra": "同意 drop 并另写验证题，裸名词选择题保留并确认错因已点出裸名词线索。",
+        "opus": "同意，讲义明确情感与带冠词伴随语境下 de / par 均合法，侧重状态更推荐 de。"
+      },
+      "ruling": "三方一致：drop 旧改错题 «La projection du documentaire sera suivie par un débat avec la réalisatrice.»，新增原句正确题验证 par 合法性，保留裸名词选择题。",
+      "reason": "避免把语法和报刊中完全合法的 suivie par un débat 错判为错误。",
+      "items": ["pa-agent-de-par-overlap-both-valid", "pa-agent-de-coverage-bare-noun-err"],
+      "candidates": ["F-41", "A-17"]
+    },
+    {
+      "id": "D8",
+      "topic": "代动式被动用于具体事件与 par 方式渠道补语边界",
+      "positions": {
+        "fable": "将旧讲义「用于一般习惯」「不能带 par」改为「常用于」，允许具体事件过程，仅禁止 par + 施动者。",
+        "astra": "同意，明确 par 引出方式、渠道或计量（如 par virement）不属于施动者，不判错。",
+        "opus": "同意。"
+      },
+      "ruling": "三方一致：代动式被动可用于具体事件及复合过去时，仅 par + 施动者判错，方式渠道不判错。",
+      "reason": "纠正过度简化，确保 Le compromis s'est signé hier 与 se règlent par virement 等规范句不被误伤。",
+      "items": ["pa-pronominal-passive-specific-agree", "pa-pronominal-passive-no-par-agent-err", "pa-pronominal-passive-par-means-allowed"],
+      "candidates": ["F-08", "F-09", "A-03", "A-04"]
+    },
+    {
+      "id": "D10",
+      "topic": "无人称被动与 impersonnel 互链",
+      "positions": {
+        "fable": "在 passif-autres 新增无人称被动规则并与 impersonnel#imp-passive（owner）互链。",
+        "astra": "同意，强调动词与分词不随后置复数实主语变化。",
+        "opus": "同意，并补充 il est + 分词 + que / de 与无人称代动被动。"
+      },
+      "ruling": "三方一致：新建 topic impersonal-passive-structure，owner impersonnel#imp-passive，peer passif-autres#pa-impersonal-passive。",
+      "reason": "无人称被动是正式公文高频被动替代路径，与 impersonnel 形成完整双向交叉索引。",
+      "items": ["pa-impersonal-passive-il-structure", "pa-impersonal-pronominal-passive"],
+      "candidates": ["F-32", "A-15", "O-07", "O-24"]
+    },
+    {
+      "id": "D11",
+      "topic": "passif-autres 不加入既有 on-agreement 签名",
+      "positions": {
+        "fable": "初稿考虑跨点接入 on-agreement。",
+        "astra": "核查 passif-autres 与 passe-compose / present 无直接 related 互链，且强加会破坏 8d 尾锁。",
+        "opus": "赞同 Astra，仅 pronominaux 加入 on-agreement，passif-autres 在讲义中写清边界。"
+      },
+      "ruling": "采纳 Astra 与 Opus：passif-autres 不加入 on-agreement 签名，保持对端 8d 锁不受扰动。",
+      "reason": "本点聚焦被动替代中的泛指 on 与受事 on 边界，避免不必要地扩大跨批 related 修改面。",
+      "items": ["pa-on-nous-predicate-possessive"],
+      "candidates": ["F-04", "A-02", "O-03"]
+    },
+    {
+      "id": "D12",
+      "topic": "se laisser / se voir + 不定式配合与 accord-pp 互链",
+      "positions": {
+        "fable": "在 passif-autres 梳理 se voir 与 se laisser 配合规则。",
+        "astra": "主张以 accord-pp#pp-laisse-perception 作 owner 分别建立 se-laisser-inf-dual 与 se-voir-inf-invariable 两条 topic。",
+        "opus": "同意 Astra，分别对应 accord-pp 的 pp-laisse-inf-dual 与 pp-laisse-se-voir-inf。"
+      },
+      "ruling": "采纳 Astra 与 Opus：新建 se-laisser-inf-dual（peer pa-se-voir-agree）与 se-voir-inf-invariable（peer pa-se-voir），owner 均为 accord-pp#pp-laisse-perception。",
+      "reason": "配合主讲在 accord-pp，被动替代侧只讲构式应用并双向互链，避免重复维护。",
+      "items": ["pa-se-voir-patient-vu-invariable-err", "pa-se-laisser-inf-dual-norm"],
+      "candidates": ["F-24", "F-26", "A-11", "A-12"]
+    },
+    {
+      "id": "D16",
+      "topic": "受事 on 构成 être 被动并带 par 的合法性",
+      "positions": {
+        "fable": "初稿笼统强调 on 句不叠被动、不带 par。",
+        "astra": "指出该限制仅针对 on 作主动施事；当 on 指「我们」且为受事时，On a été cambriolés par des inconnus 完全合法。",
+        "opus": "赞同区分 on 的三种读法并明确受事 on 合法。"
+      },
+      "ruling": "采纳 Astra：将不叠被动与不带 par 的限制明确限定在主动施事 on，补充受事 on 合法边界与练习。",
+      "reason": "防止学习者误以为一切 on + être 被动都是错句。",
+      "items": ["pa-on-no-passive-stack-or-par-err", "pa-on-patient-passive-allowed"],
+      "candidates": ["F-03", "F-05", "A-01", "O-02"]
+    },
+    {
+      "id": "D17",
+      "topic": "se faire + 不定式中的限定词不机械二分",
+      "positions": {
+        "fable": "初稿按「财物主有 / 身体定冠词」二分讲解。",
+        "astra": "指出 se faire arracher / soigner une dent 等单颗或未特指成组身体部位用不定冠词完全合法，不应机械二分。",
+        "opus": "同意按语义选限定词。"
+      },
+      "ruling": "采纳 Astra：讲义写明财物常用主有、身体常用定冠词、未特指单颗部位可用不定冠词，并配题验证。",
+      "reason": "贴合真实法语用法，避免机械规则误判 une dent 类常见表达。",
+      "items": ["pa-se-faire-determiners-not-binary"],
+      "candidates": ["F-18", "A-09"]
+    },
+    {
+      "id": "D18",
+      "topic": "se laisser + 施事不定式 1990 正字法推荐口径",
+      "positions": {
+        "fable": "沿用旧讲义「亦允许 laissé 不变」的表述。",
+        "opus": "纠正旧表述不准确：1990 年正字法是推荐 laissé 不变，传统按主语配合（laissée）同样接受，t / f 题两种都收。",
+        "astra": "同意 Opus，并对齐 accord-pp 口径。"
+      },
+      "ruling": "采纳 Opus：修正讲义为「1990 正字法推荐 laissé 不变，传统配合 laissée 亦接受」，定 strength = preferred，键入与改错题均接受两套写法。",
+      "reason": "准确反映法国学术院 1990 年正字法调整与现行考试双轨接受标准。",
+      "items": ["pa-se-laisser-inf-dual-norm"],
+      "candidates": ["F-24", "A-11"]
+    },
+    {
+      "id": "D19",
+      "topic": "de 后覆盖物与伴随物不统称为施动者",
+      "positions": {
+        "fable": "初稿将被动 de 引出的成分统称施动者。",
+        "astra": "指出 couverte de neige、entourée de lavande 中的覆盖物与伴随物并非执行动作的施动者，讲义不应统称施动者。",
+        "opus": "同意区分施动者与覆盖物 / 伴随物。"
+      },
+      "ruling": "采纳 Astra：讲义与题解区分施动者、情感认知对象及静态覆盖物 / 伴随物。",
+      "reason": "语法语义更准确，也帮助学习者理解为何静态覆盖用 de 而动态执行用 par。",
+      "items": ["pa-agent-de-coverage-bare-noun-err", "pa-agent-de-emotion-cognition-accompaniment"],
+      "candidates": ["F-38", "A-17"]
+    }
+  ]
+}

@@ -123,13 +123,13 @@ const LOCKED_WRONG = [
   "comparatif r4 *plus pire",
   "comparatif r5 *il faut mieux",
   "comparatif r10 *ma la meilleure amie",
-  // pronoun batch (tiered point): pronominaux
-  "pronominaux r1 *Paul et Marc s'ont perdus",
-  "pronominaux r1 *se ne sont pas",
-  "pronominaux r8 *Je me lave mes mains",
-  "pronominaux r9 *Ce plat se mange froid par les Français",
-  "pronominaux r12 *faite",
-  "pronominaux r12 *faites",
+  // pronoun batch (tiered point) + coverage 5d: pronominaux
+  "pronominaux r2 *Paul et Marc s'ont perdus",
+  "pronominaux r2 *se ne sont pas",
+  "pronominaux r9 *Je me lave mes mains",
+  "pronominaux r11 *Ce plat se mange froid par les Français",
+  "pronominaux r14 *faite",
+  "pronominaux r14 *faites",
   // imperatif: r3 imp-irreg, r11 moi-toi-en
   "imperatif r3 *aies",
   "imperatif r11 *Donne-moi-en",
