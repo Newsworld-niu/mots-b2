@@ -1095,7 +1095,14 @@
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "习惯性先时动作中的愈过去时", "status": "unchecked" }
       ],
-      "from": ["F-50"]
+      "from": ["F-50"],
+      "cross": {
+        "topic": "pqp-habit-before",
+        "owner": { "point": "plus-que-parfait", "rule": "pqp-habit-before" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-tense-pairing" }
+        ]
+      }
     },
     {
       "id": "pqp-polite-attenuation",
@@ -1136,7 +1143,14 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "先过去时与简单过去时搭配", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "先过去时的文学用法", "status": "unchecked" }
       ],
-      "from": ["F-52"]
+      "from": ["F-52"],
+      "cross": {
+        "topic": "passe-anterieur-literary",
+        "owner": { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" },
+        "peers": [
+          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" }
+        ]
+      }
     },
     {
       "id": "pqp-vs-passe-ant-surcompose",
@@ -1160,7 +1174,8 @@
         "topic": "passe-surcompose",
         "owner": { "point": "passe-compose", "rule": "passe-surcompose" },
         "peers": [
-          { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" }
+          { "point": "plus-que-parfait", "rule": "pqp-vs-passe-ant" },
+          { "point": "anteriorite", "rule": "ant-passe-anterieur-idioms" }
         ]
       }
     }

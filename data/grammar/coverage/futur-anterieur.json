@@ -1,0 +1,1036 @@
+{
+  "point": "futur-anterieur",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "助动词简单将来时+过去分词" },
+    { "id": "F-02", "by": "fable", "text": "助动词分工同复合过去时" },
+    { "id": "F-03", "by": "fable", "text": "être 动词与主语配合" },
+    { "id": "F-04", "by": "fable", "text": "代动词先将来时与配合" },
+    { "id": "F-05", "by": "fable", "text": "avoir 遇前置直宾配合" },
+    { "id": "F-06", "by": "fable", "text": "双向动词带直宾改 avoir" },
+    { "id": "F-07", "by": "fable", "text": "*aurons arrivé 助动词错" },
+    { "id": "F-08", "by": "fable", "text": "否定夹助动词" },
+    { "id": "F-09", "by": "fable", "text": "déjà/bien/tout 位置" },
+    { "id": "F-10", "by": "fable", "text": "宾语代词在助动词前" },
+    { "id": "F-11", "by": "fable", "text": "quand/lorsque+先将来时" },
+    { "id": "F-12", "by": "fable", "text": "dès que/aussitôt que+先将来时" },
+    { "id": "F-13", "by": "fable", "text": "une fois que+先将来时" },
+    { "id": "F-14", "by": "fable", "text": "主句命令式同样适用" },
+    { "id": "F-15", "by": "fable", "text": "规范书面时间从句不用复过" },
+    { "id": "F-16", "by": "fable", "text": "口语时间从句复过/现在可识读" },
+    { "id": "F-17", "by": "fable", "text": "先完成 vs 同时的两种将来" },
+    { "id": "F-18", "by": "fable", "text": "状态动词多用简单将来时" },
+    { "id": "F-19", "by": "fable", "text": "après que+先将来时" },
+    { "id": "F-20", "by": "fable", "text": "tant que+否定先将来时" },
+    { "id": "F-21", "by": "fable", "text": "dans+时长届时已完成" },
+    { "id": "F-22", "by": "fable", "text": "d'ici/avant+节点" },
+    { "id": "F-23", "by": "fable", "text": "期限句先将来 vs 简单将来" },
+    { "id": "F-24", "by": "fable", "text": "推测已发生之事" },
+    { "id": "F-25", "by": "fable", "text": "推测近义 a dû+不定式" },
+    { "id": "F-26", "by": "fable", "text": "推测 vs 复过陈述事实" },
+    { "id": "F-27", "by": "fable", "text": "条件 si 不接先将来时" },
+    { "id": "F-28", "by": "fable", "text": "si+现在时主句先将来时" },
+    { "id": "F-29", "by": "fable", "text": "间接疑问 si 可接先将来时" },
+    { "id": "F-30", "by": "fable", "text": "aurai/aurais 拼写" },
+    { "id": "F-31", "by": "fable", "text": "aurai/aurais 读音合流" },
+    { "id": "F-32", "by": "fable", "text": "先将来时 vs 条件式过去时语境" },
+    { "id": "F-33", "by": "fable", "text": "关系从句里的先将来时" },
+    { "id": "F-34", "by": "fable", "text": "总结回顾性先将来时" },
+    { "id": "F-35", "by": "fable", "text": "On aura tout vu 类固定说法" },
+    { "id": "F-36", "by": "fable", "text": "被动 aura été+分词" },
+    { "id": "F-37", "by": "fable", "text": "间接引语退格为条件式过去时" },
+    { "id": "F-38", "by": "fable", "text": "主句现在时习惯配复过" },
+    { "id": "F-39", "by": "fable", "text": "主句过去时配愈过去时" },
+    { "id": "F-40", "by": "fable", "text": "avant que 不接先将来时" },
+    { "id": "A-01", "by": "astra", "text": "助动词将来式与过去分词" },
+    { "id": "A-02", "by": "astra", "text": "同一动词及物性改变助动词" },
+    { "id": "A-03", "by": "astra", "text": "代动词直间宾与前置直宾" },
+    { "id": "A-04", "by": "astra", "text": "被动été不变和实义分词配合" },
+    { "id": "A-05", "by": "astra", "text": "代词、否定与副词的相对位置" },
+    { "id": "A-06", "by": "astra", "text": "时间从句先完成与单述将来事件" },
+    { "id": "A-07", "by": "astra", "text": "将来命令与日常习惯的参照差异" },
+    { "id": "A-08", "by": "astra", "text": "tant que否定的未达终点" },
+    { "id": "A-09", "by": "astra", "text": "après que语式与时间选择分判" },
+    { "id": "A-10", "by": "astra", "text": "截止点不排除简单将来" },
+    { "id": "A-11", "by": "astra", "text": "条件si先完成用复过与主句先将来" },
+    { "id": "A-12", "by": "astra", "text": "是否si与关系从句先将来" },
+    { "id": "A-13", "by": "astra", "text": "aurai/serai与带s形式的语境" },
+    { "id": "A-14", "by": "astra", "text": "推测、已知事实与未证实转述" },
+    { "id": "A-15", "by": "astra", "text": "a dû的推测义与义务义" },
+    { "id": "A-16", "by": "astra", "text": "总结回顾与惊叹固定式" },
+    { "id": "A-17", "by": "astra", "text": "转述参照点与先将来退格" },
+    { "id": "O-01", "by": "opus", "text": "aurai/serai+过去分词，助动词同复过" },
+    { "id": "O-02", "by": "opus", "text": "*aurons arrivé；双向动词带直宾改 avoir" },
+    { "id": "O-03", "by": "opus", "text": "配合：être 配主语、代动词、前置直宾 l'aurai lue" },
+    { "id": "O-04", "by": "opus", "text": "quand/lorsque/dès que/une fois que+先将来时" },
+    { "id": "O-05", "by": "opus", "text": "时间从句简单将来时表同时也合法，不判错" },
+    { "id": "O-06", "by": "opus", "text": "规范书面不用复过或现在时；口语可识读，题须有锚" },
+    { "id": "O-07", "by": "opus", "text": "主句为命令式时同样配先将来时" },
+    { "id": "O-08", "by": "opus", "text": "*quand j'aurai fini, je partirais：主句失配" },
+    { "id": "O-09", "by": "opus", "text": "si 条件句用复过代先将来：Si tu as fini avant 18 h" },
+    { "id": "O-10", "by": "opus", "text": "间接疑问 si 可接先将来时（je ne sais pas si）" },
+    { "id": "O-11", "by": "opus", "text": "avant que+虚拟式过去时，不接先将来时" },
+    { "id": "O-12", "by": "opus", "text": "dans/d'ici/avant+时长或节点：届时已完成" },
+    { "id": "O-13", "by": "opus", "text": "dans deux heures（届时）/en deux heures（耗时）" },
+    { "id": "O-14", "by": "opus", "text": "推测过去 Il aura oublié ≈ a dû oublier，均合法" },
+    { "id": "O-15", "by": "opus", "text": "J'espère qu'il aura reçu：期望已完成" },
+    { "id": "O-16", "by": "opus", "text": "总结/愤慨：On aura tout vu 与 J'aurai tout…" },
+    { "id": "O-17", "by": "opus", "text": "aurai/aurais：拼写、读音[e]/[ɛ]、语境" },
+    { "id": "O-18", "by": "opus", "text": "先将来时（将来节点）vs 条件式过去时（反事实）" },
+    { "id": "O-19", "by": "opus", "text": "被动 aura été+分词，分词配主语" },
+    { "id": "O-20", "by": "opus", "text": "过去主句的间接引语退格为条件式过去时" },
+    { "id": "O-21", "by": "opus", "text": "口语 vais avoir fini（近先将来）可识读" },
+    { "id": "O-22", "by": "opus", "text": "状态或持续动词在时间从句里多用简单将来时" }
+  ],
+  "items": [
+    {
+      "id": "fa-formation-aux-pp",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-formation",
+      "claim": "先将来时由 avoir 或 être 的简单将来时加过去分词构成，助动词分工与复合过去时一致。",
+      "cue": "简单将来时加上动词的过去分词构成",
+      "examples": [
+        "J'{v:aurai terminé} ce dossier avant dix-huit heures.",
+        "Elle {v:sera} parti{a:e} avant notre retour."
+      ],
+      "drills": [
+        { "s": "D'ici la fin de l'année prochaine, l'entreprise aura atteint ses objectifs de réduction des émissions." },
+        { "s": "D'ici vendredi soir, les membres du conseil se seront réunis pour voter le budget." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "先将来时的构成与助动词分工", "status": "unchecked" },
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "先将来时变位结构", "status": "unchecked" }
+      ],
+      "from": ["F-01", "F-02", "A-01", "O-01"]
+    },
+    {
+      "id": "fa-formation-etre-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-formation",
+      "claim": "用 être 作助动词的非代词式动词在先将来时中过去分词与主语性数配合。",
+      "cue": "用 être 的非代词式动词过去分词与主语性数配合",
+      "examples": [
+        "Elle {v:sera} parti{a:e} avant notre retour."
+      ],
+      "drills": [
+        { "s": "Dès que les dernières participantes seront descendues du car, la visite guidée commencera." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être 助动词与主语性数配合", "status": "unchecked" }
+      ],
+      "from": ["F-03", "O-03"]
+    },
+    {
+      "id": "fa-formation-wrong-aux",
+      "kind": "error",
+      "strength": "must",
+      "rule": "fa-formation",
+      "claim": "arriver、s'installer 等以 être 作助动词的动词在先将来时中不能误用 avoir（如 *aurons arrivé、*s'auront installés）。",
+      "cue": "arriver 在复合时态中以 être 作助动词",
+      "examples": [
+        "Elle {v:sera} parti{a:e} avant notre retour."
+      ],
+      "wrong": [
+        "Dès que nous aurons arrivé à la gare demain, je t'appellerai."
+      ],
+      "drills": [
+        { "s": "Dès que nous aurons arrivé à la gare demain matin, je t'appellerai." },
+        { "s": "Une fois que les invités s'auront installés dans la salle, la conférence commencera." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "助动词 avoir 与 être 选错的典型偏误", "status": "unchecked" }
+      ],
+      "from": ["F-07", "O-02"]
+    },
+    {
+      "id": "fa-formation-neg-adv",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-formation",
+      "claim": "否定词 ne…pas 包围前置代词与助动词，déjà、bien、encore 等短副词及不定代词 tout 置于助动词与过去分词之间（否定句中放 pas 之后）。",
+      "cue": "包围前置代词和助动词",
+      "examples": [
+        "Ils ne se {v:seront} pas encore {v:levés} à sept heures.",
+        "Demain matin, je {c:le lui} {v:aurai} déjà {v:envoyé}.",
+        "D'ici ce soir, elle {v:aura} tout {v:rangé}.",
+        "D'ici demain soir, ils {v:auront} bien {v:compris} la consigne."
+      ],
+      "drills": [
+        { "s": "À sept heures demain matin, ils ne se seront pas encore levés." },
+        { "s": "D'ici demain soir, l'équipe aura déjà tout vérifié avant l'ouverture." },
+        { "s": "Ne t'inquiète pas : d'ici demain soir, les élèves auront bien compris cette règle." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态中的否定与短副词位置", "status": "unchecked" }
+      ],
+      "from": ["F-08", "F-09", "A-05"]
+    },
+    {
+      "id": "fa-formation-pronoun-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-formation",
+      "claim": "先将来时中宾语代词须放在助动词之前，双代词保持正确语序。",
+      "cue": "宾语代词放在助动词之前",
+      "examples": [
+        "Demain matin, je {c:le lui} {v:aurai} déjà {v:envoyé}."
+      ],
+      "drills": [
+        { "s": "Ne t'inquiète pas : demain matin, je le lui aurai envoyé avant la réunion." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "复合时态前置宾语代词语序", "status": "unchecked" }
+      ],
+      "from": ["F-10", "A-05"]
+    },
+    {
+      "id": "fa-time-clause-quand-lorsque",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-time-clause",
+      "claim": "quand、lorsque 引导的将来时间从句强调先于将来主句完成时，规范书面和考试中用先将来时。",
+      "cue": "强调从句动作先于主句完成，规范书面和考试中从句用先将来时",
+      "examples": [
+        "{k:Quand} tu {v:auras fini} tes exercices, nous sortirons.",
+        "{k:Lorsqu'}elle {v:aura signé} ce texte, nous l'enverrons, et {k:aussitôt qu'}il {v:sera arrivé}, nous commencerons."
+      ],
+      "drills": [
+        { "s": "Quand tu auras fini tes devoirs, tu pourras sortir." },
+        { "s": "Lorsque nous aurons reçu votre paiement, nous expédierons la commande." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "quand / lorsque 将来时间从句的先将来时", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "将来先时从句的时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-11", "O-04"],
+      "cross": {
+        "topic": "futur-time-clause-anterior",
+        "owner": { "point": "futur-anterieur", "rule": "fa-time-clause" },
+        "peers": [{ "point": "futur", "rule": "quand-futur" }]
+      }
+    },
+    {
+      "id": "fa-time-clause-des-une-fois",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-time-clause",
+      "claim": "dès que、aussitôt que、une fois que 引导的将来先完成时间从句在规范书面和考试中配先将来时。",
+      "cue": "规范书面和考试中从句用先将来时",
+      "examples": [
+        "{k:Dès qu'}il {v:sera arrivé} à la gare, appelle-moi.",
+        "{k:Une fois que} vous {v:aurez signé}, le contrat entrera en vigueur.",
+        "{k:Lorsqu'}elle {v:aura signé} ce texte, nous l'enverrons, et {k:aussitôt qu'}il {v:sera arrivé}, nous commencerons."
+      ],
+      "drills": [
+        { "s": "Dès que nous serons arrivés, nous vous téléphonerons." },
+        { "s": "Aussitôt qu'elle sera rentrée, dis-lui de me rappeler." },
+        { "s": "Une fois que vous aurez signé le contrat, nous commencerons les travaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dès que / aussitôt que / une fois que 与先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-12", "F-13", "O-04"],
+      "cross": {
+        "topic": "future-anterior-time-clause",
+        "owner": { "point": "futur-anterieur", "rule": "fa-time-clause" },
+        "peers": [{ "point": "anteriorite", "rule": "ant-tense-pairing" }]
+      }
+    },
+    {
+      "id": "fa-time-clause-imperative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-time-clause",
+      "claim": "主句为面向将来的命令式时，时间从句里先完成的动作同样配先将来时。",
+      "cue": "如果主句是简单将来时或面向将来的命令式",
+      "examples": [
+        "{k:Dès qu'}il {v:sera arrivé} à la gare, appelle-moi."
+      ],
+      "drills": [
+        { "s": "Aussitôt qu'elle sera rentrée, dis-lui de me rappeler." },
+        { "s": "Une fois que vous aurez vérifié les chiffres du bilan demain matin, transmettez-les au service comptable." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "命令式主句与时间从句先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-14", "A-07", "O-07"]
+    },
+    {
+      "id": "fa-time-clause-normative-pc",
+      "kind": "error",
+      "strength": "must",
+      "rule": "fa-time-clause",
+      "claim": "规范书面和考试中，将来先完成时间从句须用先将来时，不用复合过去时或现在时代替。",
+      "cue": "规范书面和考试中，quand 从句用先将来时",
+      "examples": [
+        "{k:Quand} tu {v:auras fini} tes exercices, nous sortirons."
+      ],
+      "wrong": [
+        "Quand tu as fini tes devoirs ce soir, tu pourras jouer."
+      ],
+      "drills": [
+        { "s": "Une fois que les candidats ont remis leur dossier, l'équipe de recrutement programmera les entretiens." },
+        { "s": "Quand tu as fini ce rapport, envoie-le-moi." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Emploi du futur antérieur", "topic": "规范书面将来时间从句不用复合过去时", "status": "unchecked" }
+      ],
+      "from": ["F-15", "O-06"]
+    },
+    {
+      "id": "fa-time-clause-spoken-pc",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "fa-time-clause",
+      "claim": "日常口语里将来时间从句也听得到复合过去时或现在时，读到能认即可。",
+      "cue": "日常口语里也听得到复合过去时或现在时，读到能认即可",
+      "examples": [
+        "À l'oral : « {k:Quand} tu {v:as fini} ton café, on partira ; {k:quand} tu {v:arrives} demain, appelle-moi. »"
+      ],
+      "drills": [
+        { "s": "À l'oral, un ami te dit : « Quand tu as fini ton café ce matin, on partira. »" },
+        { "s": "À l'oral, un ami te dit : « Quand tu arrives à la gare ce soir, appelle-moi. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "口语时间从句的复合过去时变体", "status": "unchecked" }
+      ],
+      "from": ["F-16", "O-06"]
+    },
+    {
+      "id": "fa-time-clause-main-mismatch",
+      "kind": "error",
+      "strength": "must",
+      "rule": "fa-time-clause",
+      "claim": "quand + 先将来时表达确定的将来顺序时，主句须配简单将来时或命令式，不可混用条件式。",
+      "cue": "主从句时态失配",
+      "examples": [
+        "{k:Quand} tu {v:auras fini} tes exercices, nous sortirons."
+      ],
+      "wrong": [
+        "Quand j'aurai fini ce dossier demain, je partirais plus tôt."
+      ],
+      "drills": [
+        { "s": "Quand j'aurai fini ce dossier demain, je partirais plus tôt." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "将来时间从句与主句时态一致", "status": "unchecked" }
+      ],
+      "from": ["O-08"]
+    },
+    {
+      "id": "fa-time-clause-simple-future",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "fa-time-clause",
+      "claim": "将来时间从句与主句同时发生或单纯陈述将来事件时，用简单将来时完全合法，读到能认。",
+      "cue": "与主句同时发生或单纯陈述将来事件时用简单将来时完全合法",
+      "examples": [
+        "{k:Quand} tu {v:seras} prêt demain matin, nous partirons aussitôt."
+      ],
+      "drills": [
+        { "s": "Quand le train arrivera à Lyon demain matin, nous descendrons ensemble." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "将来时间从句中简单将来时与先将来时的区分", "status": "unchecked" }
+      ],
+      "from": ["F-17", "A-06", "O-05"]
+    },
+    {
+      "id": "fa-time-clause-state-verb",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "fa-time-clause",
+      "claim": "状态或持续动词（être、avoir、rester 等）在将来时间从句里用简单将来时更自然。",
+      "cue": "在时间从句里用简单将来时更自然",
+      "examples": [
+        "{k:Quand} tu {v:seras} prêt demain matin, nous partirons aussitôt."
+      ],
+      "drills": [
+        { "s": "Quand tu seras prêt demain matin, nous partirons aussitôt." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "状态动词在将来时间从句中的体貌偏好", "status": "unchecked" }
+      ],
+      "from": ["F-18", "O-22"]
+    },
+    {
+      "id": "fa-time-clause-habit-axis",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "fa-time-clause",
+      "claim": "参照时间轴变化时先完成从句随之调整：主句现在时日常习惯配复合过去时，主句未完成过去时过去习惯配愈过去时。",
+      "cue": "主句为现在时表日常习惯，先完成动作配复合过去时",
+      "examples": [
+        "D'habitude, {k:quand} elle {v:a fini} ses cours, elle reste à la bibliothèque.",
+        "Autrefois, {k:quand} il {v:avait fini} son travail, il rentrait à pied."
+      ],
+      "drills": [
+        { "s": "D'habitude, quand elle a fini ses cours, elle reste travailler à la bibliothèque." },
+        { "s": "Autrefois, quand il avait fini son travail, il rentrait toujours à pied." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "三时段先后关系配对", "status": "unchecked" }
+      ],
+      "from": ["F-38", "F-39", "A-07"]
+    },
+    {
+      "id": "fa-deadline-dans",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-deadline",
+      "claim": "dans + 时长搭配先将来时表示「到了这段时间之后就已经完成」。",
+      "cue": "到了那个将来节点时，这件事就已经完成",
+      "examples": [
+        "{p:Dans} un an, j'{v:aurai terminé} mes études."
+      ],
+      "drills": [
+        { "s": "Dans dix ans, la ville aura beaucoup changé." },
+        { "s": "Dans deux heures, nous aurons atteint le sommet." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "dans + 时长与先将来时完成义", "status": "unchecked" }
+      ],
+      "from": ["F-21", "O-12"]
+    },
+    {
+      "id": "fa-deadline-dici-avant",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-deadline",
+      "claim": "d'ici / avant + 将来节点搭配先将来时强调在截止时间前已经完成。",
+      "cue": "d'ici + 将来节点、avant + 将来时刻",
+      "examples": [
+        "{k:D'ici} vendredi, nous {v:aurons livré} toute la commande.",
+        "{p:Avant} la fin du mois, nous {v:aurons réglé} toutes ces factures."
+      ],
+      "drills": [
+        { "s": "D'ici la fin du mois, j'aurai terminé ce rapport." },
+        { "s": "D'ici demain soir, l'équipe aura corrigé toutes les anomalies signalées." },
+        { "s": "Ne vous inquiétez pas : avant le début de la cérémonie, l'équipe technique aura déjà installé tous les micros." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "d'ici / avant 期限标记与先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-22", "O-12"]
+    },
+    {
+      "id": "fa-deadline-vs-simple-futur",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "fa-deadline",
+      "claim": "截止点本身并不排除简单将来时，单纯陈述将来要发生的事件仍可用简单将来时，读到能认。",
+      "cue": "截止点本身并不排除简单将来时",
+      "examples": [
+        "{p:Avant} vendredi soir, les techniciens {v:finiront} l'installation."
+      ],
+      "drills": [
+        { "s": "Avant vendredi soir, les techniciens finiront l'installation du réseau." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "期限句中简单将来时与先将来时的视角差异", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-10"]
+    },
+    {
+      "id": "fa-deadline-dans-vs-en",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "fa-deadline",
+      "claim": "区分 dans + 时长（届时已完成）与 en + 时长（完成动作所需的耗时）。",
+      "cue": "两小时后届时已完成",
+      "examples": [
+        "L'équipe effectuera ce bilan {p:en} deux heures seulement."
+      ],
+      "drills": [
+        { "s": "Grâce à ce nouvel outil, l'équipe effectuera ce bilan en deux heures seulement au lieu d'une journée entière." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Dans ou en devant une durée", "topic": "dans 与 en 搭配时长的语义边界", "status": "unchecked" }
+      ],
+      "from": ["O-13"]
+    },
+    {
+      "id": "fa-deadline-esperer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-deadline",
+      "claim": "肯定句 espérer que 后接直陈式，可用先将来时表达期望某事在将来节点前已完成。",
+      "cue": "表达期望某事届时已完成",
+      "examples": [
+        "J'{v:espère} qu'il {v:aura reçu} ma lettre avant vendredi."
+      ],
+      "drills": [
+        { "s": "J'espère qu'il aura reçu ma lettre avant son départ de vendredi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "espérer que 接直陈式先将来时", "status": "unchecked" }
+      ],
+      "from": ["O-15"]
+    },
+    {
+      "id": "fa-agreement-bidirectional",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "fa-agreement",
+      "claim": "sortir、monter、descendre 等双向动词不及物时用 être，带直接宾语时改用 avoir 作助动词。",
+      "cue": "双向动词不及物时用 être，一旦带直接宾语就改用 avoir",
+      "examples": [
+        "D'ici midi, Claire {v:aura descendu} tous les cartons à la cave.",
+        "Dès que Claire {v:sera descendue} du train, nous irons l'accueillir ; d'ici midi, nous {v:serons} déjà {v:sortis} de la gare.",
+        "D'ici midi, elle {v:aura monté} les valises et {v:aura sorti} les chaises sur la terrasse."
+      ],
+      "drills": [
+        { "s": "D'ici midi, Claire aura déjà descendu tous les cartons à la cave." },
+        { "s": "Dès qu'elle aura monté les valises au deuxième étage, nous pourrons fermer la voiture." },
+        { "s": "Dès que les étudiantes seront sorties de l'amphithéâtre demain, le gardien fermera les portes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "双向动词及物与不及物的助动词切换", "status": "unchecked" }
+      ],
+      "from": ["F-06", "A-02", "O-02"]
+    },
+    {
+      "id": "fa-agreement-avoir-cod",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-agreement",
+      "claim": "用 avoir 的先将来时遇普通前置直接宾语（le、la、l'、les、que）时过去分词随之配合。",
+      "cue": "用 avoir 时仅遇普通前置直接宾语",
+      "examples": [
+        "Ces factures, nous {c:les} {v:aurons} vérifi{a:ées} avant ce soir."
+      ],
+      "drills": [
+        { "s": "La préfecture a reçu nos demandes ; d'ici la fin du mois, elle les aura examinées." },
+        { "s": "Voici la brochure : une fois que je l'aurai traduite, le graphiste la mettra en page." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir 复合时态遇前置直接宾语配合", "status": "unchecked" }
+      ],
+      "from": ["F-05", "O-03"]
+    },
+    {
+      "id": "fa-agreement-pronominal",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-agreement",
+      "claim": "代词式动词先将来时中，se 作直宾时与主语配合，作间宾且无前置直宾时不配合，另有前置直宾时与前置直宾配合。",
+      "cue": "代词式动词区分自反代词作直宾",
+      "examples": [
+        "D'ici demain soir, elles {c:se} {v:seront} parl{a:é}, mais les lettres qu'elles {c:se} {v:seront} écrit{a:es} resteront privées."
+      ],
+      "drills": [
+        { "s": "Une fois que les deux candidates se seront inscrites sur la plateforme, elles recevront une confirmation." },
+        { "s": "D'ici demain soir, les deux directrices se seront parlé pour régler ce différend." },
+        { "s": "Voici les lettres qu'elles se seront écrites avant la fin du séjour." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词过去分词配合规则", "status": "unchecked" }
+      ],
+      "from": ["F-04", "A-03", "O-03"]
+    },
+    {
+      "id": "fa-si-boundary-no-futur",
+      "kind": "error",
+      "strength": "must",
+      "rule": "fa-si-boundary",
+      "claim": "表示「如果」的条件从句 si 后不用将来时态，先完成的将来条件改用复合过去时替代先将来时。",
+      "cue": "表示「如果」的条件 si 后不用将来时态",
+      "examples": [
+        "{k:Si} tu {v:as fini} avant dix-huit heures, nous irons au cinéma."
+      ],
+      "wrong": [
+        "Si tu auras fini avant 18 h, on ira au cinéma."
+      ],
+      "drills": [
+        { "s": "Si tu as remis ton compte rendu avant seize heures, tu pourras quitter le bureau plus tôt." },
+        { "s": "Si vous aurez déjà reçu l'attestation demain matin, apportez-la à l'entretien." },
+        { "s": "Si la mairie a délivré le permis de construire d'ici juillet, les travaux débuteront en septembre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "条件从句 si 后禁用将来时并改用复合过去时", "status": "unchecked" }
+      ],
+      "from": ["F-27", "A-11", "O-09"]
+    },
+    {
+      "id": "fa-si-boundary-main-fa",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-si-boundary",
+      "claim": "条件从句用 si + 现在时时，主句可以用先将来时表示到将来节点已完成。",
+      "cue": "条件从句用 si + 现在时时，主句完全可以用先将来时",
+      "examples": [
+        "{k:Si} la météo {v:reste} clémente, j'{v:aurai terminé} avant dimanche."
+      ],
+      "drills": [
+        { "s": "Si la circulation reste fluide cet après-midi, nous serons arrivés avant seize heures." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "si + 现在时配先将来时主句", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-11"]
+    },
+    {
+      "id": "fa-si-boundary-indirect-q",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "fa-si-boundary",
+      "claim": "引导间接疑问句（「是否」）的 si 不受条件从句限制，可以直接接先将来时。",
+      "cue": "引导间接疑问句、意思是「是否」",
+      "examples": [
+        "Je me demande {k:si} l'équipe {v:aura terminé} le prototype d'ici juin."
+      ],
+      "drills": [
+        { "s": "Je me demande si l'équipe aura achevé le prototype d'ici le mois prochain." },
+        { "s": "Je ne sais pas si le chauffagiste aura réparé la chaudière avant le retour du froid." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接疑问句 si 可接将来时与先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-29", "A-12", "O-10"]
+    },
+    {
+      "id": "fa-si-boundary-relative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-si-boundary",
+      "claim": "主句为将来时，关系从句中先于主句完成的动作用先将来时。",
+      "cue": "关系从句中先于主句完成的动作同样用先将来时",
+      "examples": [
+        "Ceux {c:qui} {v:auront terminé} les premiers pourront sortir."
+      ],
+      "drills": [
+        { "s": "Ceux qui auront terminé l'épreuve avant midi pourront quitter la salle en silence." },
+        { "s": "Les candidats qui auront validé cette première étape recevront une convocation en juin." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "关系从句中的先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-12"]
+    },
+    {
+      "id": "fa-vs-cond-passe-spelling",
+      "kind": "error",
+      "strength": "must",
+      "rule": "fa-vs-cond-passe",
+      "claim": "第一人称单数先将来时助动词 aurai / serai 无 -s，不可误写成条件式过去时的 aurais / serais。",
+      "cue": "说将来确定会完成的事，用先将来时 aurai，不加 -s",
+      "examples": [
+        "Dès que j'{v:aurai lu} ce dossier, je vous répondrai."
+      ],
+      "wrong": [
+        "Demain à midi, j'aurais terminé le rapport."
+      ],
+      "drills": [
+        { "s": "Demain à cette heure-ci, j'aurais terminé mes examens." },
+        { "s": "Une fois que j'aurais rédigé la note de synthèse, je vous la transmettrai aussitôt." },
+        { "s": "Rassure-toi : dès que je serai rentré demain soir, je t'enverrai un message." }
+      ],
+      "refs": [
+        { "source": "oqlf", "title": "Banque de dépannage linguistique : Futur simple ou conditionnel présent", "topic": "aurai 与 aurais 的拼写辨析", "status": "unchecked" }
+      ],
+      "from": ["F-30", "A-13", "O-17"],
+      "cross": {
+        "topic": "aurai-vs-aurais",
+        "owner": { "point": "futur-anterieur", "rule": "fa-vs-cond-passe" },
+        "peers": [{ "point": "cond-passe", "rule": "cp-formation" }]
+      }
+    },
+    {
+      "id": "fa-vs-cond-passe-pronunciation",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "fa-vs-cond-passe",
+      "claim": "标准读音区分 -ai [e] 与 -ais [ɛ]，但不少地区日常口语中两者接近甚至合流，须结合语境判断，读到能认。",
+      "cue": "标准法语多把 -ai 读作闭音 [e]、-ais 读作开音 [ɛ]",
+      "examples": [
+        "Dès que j'{v:aurai lu} ce dossier, je vous répondrai."
+      ],
+      "drills": [
+        { "s": "Je te rendrai ton livre quand je l'aurai lu." },
+        { "s": "Ne t'en fais pas : avant la tombée de la nuit, je serai rentré au refuge." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ai 与 -ais 的地区读音合流", "status": "unchecked" }
+      ],
+      "from": ["F-31", "O-17"]
+    },
+    {
+      "id": "fa-vs-cond-passe-context",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "fa-vs-cond-passe",
+      "claim": "确定安排与将来节点用先将来时（无 -s），与过去事实相反的假设与遗憾用条件式过去时（有 -s）。",
+      "cue": "确定安排、将来节点与将来时间从句用先将来时",
+      "examples": [
+        "Dès que j'{v:aurai lu} ce dossier, je vous répondrai.",
+        "Si tu m'avais prévenu, j'{v:aurais lu} ce dossier plus tôt."
+      ],
+      "drills": [
+        { "s": "Si tu m'avais averti de ce changement hier, j'aurais modifié mon billet aussitôt." },
+        { "s": "Sans ton message d'alerte hier matin, je serais allé à la gare pour rien." },
+        { "s": "Si nous avions réservé plus tôt, j'aurai trouvé des places beaucoup moins chères." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "先将来时与条件式过去时的语境分工", "status": "unchecked" }
+      ],
+      "from": ["F-32", "A-13", "O-18"]
+    },
+    {
+      "id": "fa-past-guess-infer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-past-guess",
+      "claim": "先将来时可根据眼前线索推测已经发生的事（「想必是……、准是……」），能借可见锚点辨识推测义。",
+      "cue": "先将来时可根据眼前线索推测已经发生的事",
+      "examples": [
+        "Il est encore en retard : il {v:aura raté} son train.",
+        "Les volets sont fermés : nos voisins {v:seront partis} tôt ce matin."
+      ],
+      "drills": [
+        { "s": "Il n'est pas encore là : il aura raté son train." },
+        { "s": "Tiens, la fenêtre du salon est ouverte : le vent l'aura poussée pendant l'averse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "先将来时的情态推测用法", "status": "unchecked" }
+      ],
+      "from": ["F-24", "O-14"]
+    },
+    {
+      "id": "fa-past-guess-a-du-synonym",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "fa-past-guess",
+      "claim": "推测已发生之事时，devoir 复合过去时（a dû + 不定式）与先将来时均合法，不用作对错对立，读到能认。",
+      "cue": "属于合法近义表达，日常中两者均成立",
+      "examples": [
+        "Il n'est pas encore là : il {v:a dû} oublier notre rendez-vous."
+      ],
+      "drills": [
+        { "s": "Il n'est pas encore arrivé : il a dû rater son bus." },
+        { "s": "Le téléphone de Bastien sonne dans le vide depuis midi : il l'aura laissé dans sa voiture." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "先将来时推测义与 devoir 复合过去时近义关系", "status": "unchecked" }
+      ],
+      "from": ["F-25", "A-15", "O-14"]
+    },
+    {
+      "id": "fa-past-guess-vs-fact-rumor",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "fa-past-guess",
+      "claim": "区分先将来时个人推测、复合过去时陈述既成事实/被迫义务或中性转述，与条件式过去时表明对未证实转述的保留态度。",
+      "cue": "分辨三类过去表达",
+      "examples": [
+        "Il est encore en retard : il {v:aura raté} son train.",
+        "Le train était annulé hier : j'{v:ai dû} prendre le bus de nuit.",
+        "{p:Selon} la radio locale, le conducteur {v:aurait oublié} de serrer le frein."
+      ],
+      "drills": [
+        { "s": "Hier soir, le dernier métro était supprimé : j'ai dû rentrer à pied sous la pluie, si bien que mes chaussures étaient trempées." },
+        { "s": "Il n'est toujours pas là ? Il aura encore raté son train !" },
+        { "s": "Selon des sources non confirmées, le voyageur aurait oublié sa valise dans le hall hier soir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "先将来时推测、复合过去时义务与条件式传闻边界", "status": "unchecked" }
+      ],
+      "from": ["F-26", "A-14", "A-15"]
+    },
+    {
+      "id": "fa-apres-tant-que-apres-ind",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-apres-tant-que",
+      "claim": "规范书面和考试中 après que 接直陈式，语式与时间分判：将来或命令主句下表先完成时配先将来时。",
+      "cue": "规范书面语与法语考试把 après que 视为相对先时连词",
+      "examples": [
+        "{k:Après que} le jury {v:aura délibéré}, la présidente annoncera les résultats."
+      ],
+      "drills": [
+        { "s": "Après que le conseil aura voté le budget demain, la maire présentera le bilan en direct." },
+        { "s": "Après que la déléguée sera revenue de Genève, nous tiendrons une conférence de presse." },
+        { "s": "Envoie ce communiqué à la presse après que la direction aura validé le texte." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Dire, ne pas dire : Après que", "topic": "après que 规范接直陈式与先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-09"]
+    },
+    {
+      "id": "fa-apres-tant-que-apres-spoken",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "fa-apres-tant-que",
+      "claim": "当代口语中 après que 受 avant que 类推常听得到虚拟式，读到能认即可。",
+      "cue": "当代口语中受 avant que 类推常听得到虚拟式，读到能认即可",
+      "examples": [
+        "À l'oral : « On mangera {k:après qu'}il {v:soit rentré}. »"
+      ],
+      "drills": [
+        { "s": "À l'oral, on entend parfois : « On mangera ensemble après qu'il soit rentré. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "après que 后接虚拟式的口语变体", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    },
+    {
+      "id": "fa-apres-tant-que-neg",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "fa-apres-tant-que",
+      "claim": "tant que 接直陈式，配否定先将来时表示「在……尚未完成之前（未达终点）」。",
+      "cue": "tant que 配否定先将来时表示",
+      "examples": [
+        "{k:Tant que} tu n'{v:auras} pas {v:rangé} ta chambre, tu ne sortiras pas."
+      ],
+      "drills": [
+        { "s": "Tant que tu n'auras pas rangé ta chambre, tu ne sortiras pas." },
+        { "s": "Tant que vous n'aurez pas signé ce formulaire, l'accès au bâtiment restera bloqué." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "tant que 否定句配先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-20", "A-08"]
+    },
+    {
+      "id": "fa-apres-tant-que-avant-blocker",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "fa-apres-tant-que",
+      "claim": "avant que 不接先将来时，强调先于某将来时刻完成时改用虚拟式过去时。",
+      "cue": "avant que 不接先将来时",
+      "examples": [
+        "Finis ce rapport {k:avant qu'}il n'{v:ait fermé} le bureau."
+      ],
+      "drills": [
+        { "s": "Finis ce rapport demain avant que le directeur n'ait fermé le bureau." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avant que 接虚拟式过去时代替先将来时", "status": "unchecked" }
+      ],
+      "from": ["F-40", "O-11"]
+    },
+    {
+      "id": "fa-passive-form",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "fa-passive",
+      "claim": "先将来时被动语态由 aura / auront été 加实义过去分词构成，多见于公文与通知，读到能认。",
+      "cue": "先将来时（aura été / auront été）再加实义动词的过去分词",
+      "examples": [
+        "Dès que votre demande {v:aura été} valid{a:ée}, vous recevrez un courriel."
+      ],
+      "drills": [
+        { "s": "Dès que votre demande aura été validée, vous recevrez un courriel de confirmation." },
+        { "s": "Une fois que les salles auront été nettoyées, le musée rouvrira ses portes." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "Bescherelle – La conjugaison pour tous", "topic": "先将来时被动语态构成", "status": "unchecked" }
+      ],
+      "from": ["F-36", "O-19"]
+    },
+    {
+      "id": "fa-passive-agreement",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "fa-passive",
+      "claim": "先将来时被动中 été 本身始终不变，实义过去分词与主语性数配合，读到能认。",
+      "cue": "其中 été 本身始终不变，实义过去分词须与主语性数配合",
+      "examples": [
+        "D'ici lundi, tous les dossiers {v:auront été} examin{a:és}."
+      ],
+      "drills": [
+        { "s": "D'ici lundi matin, tous les dossiers auront été examinés par la commission." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "被动语态复合时态的过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["A-04", "O-19"]
+    },
+    {
+      "id": "fa-indirect-shift-past",
+      "kind": "condition",
+      "strength": "recognize",
+      "rule": "fa-indirect-shift",
+      "claim": "转述主句为过去时时，原话里的先将来时在间接引语中退格为条件式过去时，读到能认。",
+      "cue": "原话里的先将来时在间接引语中退格为条件式过去时",
+      "examples": [
+        "Il a promis qu'il {v:aurait terminé} la traduction avant samedi.",
+        "Elle a dit qu'elle {v:serait rentrée} avant la tombée de la nuit."
+      ],
+      "drills": [
+        { "s": "Hier, il a promis qu'il aurait terminé la traduction avant le samedi suivant." },
+        { "s": "Elle a assuré hier qu'elle serait rentrée avant la tombée de la nuit." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "间接引语中先将来时向过去将来完成时退格", "status": "unchecked" }
+      ],
+      "from": ["F-37", "A-17", "O-20"],
+      "cross": {
+        "topic": "futur-anterieur-indirect-shift",
+        "owner": { "point": "futur-anterieur", "rule": "fa-indirect-shift" },
+        "peers": [{ "point": "cond-passe", "rule": "cp-future-in-past" }]
+      }
+    },
+    {
+      "id": "fa-indirect-shift-present",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "fa-indirect-shift",
+      "claim": "转述主句为现在时时，原话先将来时不退格，仍保留先将来时，读到能认。",
+      "cue": "主句为现在时（il promet que）时保持先将来时不变",
+      "examples": [
+        "Il promet qu'il {v:aura terminé} la traduction avant samedi."
+      ],
+      "drills": [
+        { "s": "Aujourd'hui, il promet qu'il aura terminé la traduction avant samedi soir." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "现在时转述主句下的时态保持", "status": "unchecked" }
+      ],
+      "from": ["A-17"]
+    },
+    {
+      "id": "fa-summary-retrospective",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "fa-summary-spoken",
+      "claim": "总结回顾性先将来时站在终点回望一段已经结束的经历，读到能认。",
+      "cue": "总结回顾性先将来时站在终点回望",
+      "examples": [
+        "Après dix ans d'efforts, cette équipe {v:aura réussi} à transformer le quartier."
+      ],
+      "drills": [
+        { "s": "Après dix ans d'efforts constants, cette équipe aura réussi à transformer tout le quartier." },
+        { "s": "J'aurai tout essayé pour les convaincre, mais personne ne veut écouter !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "先将来时的回顾与总结用法", "status": "unchecked" }
+      ],
+      "from": ["F-34", "A-16", "O-16"]
+    },
+    {
+      "id": "fa-summary-exclamation",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "fa-summary-spoken",
+      "claim": "表达惊叹或愤慨的先将来时固定说法（On aura tout vu !），读到能认。",
+      "cue": "表示惊叹或愤慨的固定说法",
+      "examples": [
+        "On {v:aura} tout {v:vu} ! J'{v:aurai} tout {v:essayé} pour les convaincre."
+      ],
+      "drills": [
+        { "s": "Quelle histoire incroyable : décidément, on aura tout vu !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "先将来时感叹固定表达", "status": "unchecked" }
+      ],
+      "from": ["F-35", "A-16", "O-16"]
+    },
+    {
+      "id": "fa-summary-near-fa-spoken",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "fa-summary-spoken",
+      "claim": "日常口语中可用 aller 现在时 + avoir / être + 过去分词构成近先将来（vais avoir fini），读到能认。",
+      "cue": "日常口语中还会听到用 aller 现在时",
+      "examples": [
+        "Attends cinq minutes, je {v:vais} bientôt {v:avoir fini} ce rapport."
+      ],
+      "drills": [
+        { "s": "À l'oral, un collègue te dit : « Attends cinq minutes, je vais bientôt avoir fini ce rapport. »" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语近先将来结构 aller + 过去不定式", "status": "unchecked" }
+      ],
+      "from": ["O-21"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-fa-time-clause-pitfall",
+      "topic": "fa-time-clause 正误卡口语变体口径",
+      "positions": {
+        "fable": "沿用时间从句先完成配先将来时的规范要求，口语复过/现在单列 recognize。",
+        "opus": "原卡 ✗「Quand tu as fini tes devoirs, tu pourras jouer.」写「不用复合过去时或现在时」，与已合入的 futur#quand-futur 口径冲突，应加时间锚并改为「规范书面和考试中…；口语里也听得到…」。",
+        "astra": "支持加可见锚点并统一规范与口语分层，选择与改错题须给可见语体线索。"
+      },
+      "ruling": "正误卡加时间锚 ce soir 并改为「规范书面和考试中…；口语里也听得到…」，与 futur#quand-futur 及 anteriorite#ant-tense-pairing 保持一致；卡由 must error 认领，另立 recognize 考点讲口语变体。",
+      "reason": "既守住考试和书面规范，又避免把真实法语口语变体判成绝对错误。",
+      "items": ["fa-time-clause-normative-pc", "fa-time-clause-spoken-pc"],
+      "candidates": ["F-15", "F-16", "O-06"]
+    },
+    {
+      "id": "dec-fa-simple-future-distractors",
+      "topic": "将来时间从句中简单将来时不作无锚干扰项",
+      "positions": {
+        "fable": "明确区分先完成与同时/单述将来事件，状态动词优先简单将来时。",
+        "astra": "une fois que…déposerez、après que…délibérera 与改错 Une fois que le conservatoire publiera… 无可见线索排除简单将来时读法，直接判错不成立。",
+        "opus": "赞同不把合法简单将来时当错项，并去掉选择题 h 中直接写出目标时态的提示。"
+      },
+      "ruling": "drop 三道把合法简单将来时判错的旧题；保留题补充「规范书面语」线索并去除 h 中的目标时态剧透；新增原句正确的简单将来时识读题与状态动词 preferred 题。",
+      "reason": "时间从句中简单将来时表同时或单述将来事件合法，无排除锚点不能判错。",
+      "items": ["fa-time-clause-simple-future", "fa-time-clause-state-verb", "fa-apres-tant-que-apres-ind"],
+      "candidates": ["F-17", "F-18", "A-06", "O-05", "O-22"]
+    },
+    {
+      "id": "dec-fa-past-guess-scope",
+      "topic": "fa-past-guess 的层级与出题方式",
+      "positions": {
+        "fable": "保留在 advanced 层，明确与 a dû + 不定式为合法近义。",
+        "opus": "不要求强行键入产出先将来时推测，a dû + 不定式不作干扰项。",
+        "astra": "支持 drop 强迫产出先将来时的键入题，改为借可见线索识别推测义的选择题，并补 a dû 义务义对照。"
+      },
+      "ruling": "fa-past-guess 保留在 advanced 层；drop 原强制产出先将来时的键入题；must 考点聚焦借眼前线索识选推测义，另设 recognize 考点确认 a dû 推测义同样合法。",
+      "reason": "推测过去在真实法语中有多个合法表达，强行键入先将来时会把等价表达误判为错。",
+      "items": ["fa-past-guess-infer", "fa-past-guess-a-du-synonym", "fa-past-guess-vs-fact-rumor"],
+      "candidates": ["F-24", "F-25", "F-26", "A-14", "A-15", "O-14"]
+    },
+    {
+      "id": "dec-fa-si-and-avant-que",
+      "topic": "条件 si 与 avant que 替代关系的明确表述",
+      "positions": {
+        "fable": "列明条件 si 与 avant que 不接先将来时。",
+        "opus": "须写明条件 si 用复合过去时替代先将来时、avant que 用虚拟式过去时替代先将来时。",
+        "astra": "支持明确替代目标并补齐间接疑问 si 与关系从句对照。"
+      },
+      "ruling": "正文与题目明确写出条件 si 改用复合过去时、avant que 改用虚拟式过去时，同时将原标记为 detail 的间接疑问 si 题恢复为随规则 advanced 层级。",
+      "reason": "给出清晰替代路径比单说「禁用」更有教学可操作性，且间接疑问 si 属 B2 高频边界。",
+      "items": ["fa-si-boundary-no-futur", "fa-si-boundary-indirect-q", "fa-apres-tant-que-avant-blocker"],
+      "candidates": ["F-27", "F-29", "F-40", "A-11", "A-12", "O-09", "O-10", "O-11"]
+    },
+    {
+      "id": "dec-fa-optional-crosses",
+      "topic": "与 cond-passe、anteriorite 的可选跨点互链取舍",
+      "positions": {
+        "fable": "定稿列明三条可选双端互链，实现期按教学价值取舍并记录。",
+        "astra": "aurai/aurais 拼写与间接引语退格是两批高频混淆点，建议互链。",
+        "opus": "fa-time-clause 与 ant-tense-pairing 共享将来时间从句主轴，建议互链。"
+      },
+      "ruling": "采纳全部三条可选互链：future-anterior-time-clause（fa-time-clause↔ant-tense-pairing）、aurai-vs-aurais（fa-vs-cond-passe↔cp-formation）、futur-anterieur-indirect-shift（fa-indirect-shift↔cp-future-in-past）。",
+      "reason": "三对规则均在本批闭环内，双端互链可防止两处讲义口径漂移。",
+      "items": ["fa-time-clause-des-une-fois", "fa-vs-cond-passe-spelling", "fa-indirect-shift-past"],
+      "candidates": ["F-12", "F-30", "F-37", "A-13", "A-17"]
+    },
+    {
+      "id": "dec-fa-candidate-compression",
+      "topic": "超 40 字提名文本压缩",
+      "positions": {
+        "fable": "按契约要求候选条目不超过 40 字，保留原意并在 decisions 记录。",
+        "opus": "O-08、O-13、O-14、O-16 原稿略超 40 字，可精简标点与重复词。"
+      },
+      "ruling": "按原意将 O-08（41→39 字）、O-13（41→39 字）、O-14（41→38 字）、O-16（43→37 字）压缩至 40 字以内，不改变考点内容。",
+      "reason": "满足 coverage.ts 对 candidate.text ≤ 40 字符的硬约束。",
+      "items": ["fa-time-clause-main-mismatch", "fa-deadline-dans-vs-en", "fa-past-guess-infer", "fa-summary-exclamation"],
+      "candidates": ["O-08", "O-13", "O-14", "O-16"]
+    }
+  ]
+}

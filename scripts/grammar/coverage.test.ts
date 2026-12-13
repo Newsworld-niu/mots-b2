@@ -46,6 +46,9 @@ const REQUIRED_ALL = [
   "nominalisation",
   "impersonnel",
   "causatif",
+  "cond-passe",
+  "futur-anterieur",
+  "anteriorite",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1716,4 +1719,322 @@ test("syntax-2 coverage batch: the parce que + noun correction accepts every cau
     assert.equal(checkTyped(answer, d.r, context), "wrong", answer);
   // The explanation gives examples instead of presenting two phrases as the only choices.
   assert.match(d.y, /如 à cause de l'orage、en raison de l'orage、du fait de l'orage/u);
+});
+
+test("3a coverage batch (cond-passe, futur-anterieur, anteriorite): contracts, pools, new drills, and semantic regressions", () => {
+  const batch = ["cond-passe", "futur-anterieur", "anteriorite"] as const;
+  const pools: Record<(typeof batch)[number], [number, number, number]> = {
+    "cond-passe": [52, 20, 25],
+    "futur-anterieur": [40, 17, 22],
+    anteriorite: [50, 21, 26],
+  };
+  const itemFloors: Record<(typeof batch)[number], number> = {
+    "cond-passe": 45,
+    "futur-anterieur": 32,
+    anteriorite: 40,
+  };
+  const newDrillRanges: Record<(typeof batch)[number], [number, number]> = {
+    "cond-passe": [40, 60],
+    "futur-anterieur": [25, 40],
+    anteriorite: [35, 50],
+  };
+
+  assert.deepEqual(COVERAGE_REQUIRED, REQUIRED_ALL);
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+
+  const newDrillsFile = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-3a.json", "utf8"),
+  ) as {
+    drills: Record<
+      string,
+      {
+        k?: string;
+        s?: string;
+        q?: string;
+        x?: [string, string][];
+        e?: unknown;
+        r?: string[];
+        g?: string;
+      }[]
+    >;
+  };
+  const enrichB1 = JSON.parse(readFileSync("data/grammar/enrich/b1.json", "utf8")) as {
+    points: Record<string, { drillPatches?: { match?: string; b?: [number, number]; drop?: true }[] }>;
+  };
+  const enrichB2 = JSON.parse(readFileSync("data/grammar/enrich/b2.json", "utf8")) as {
+    points: Record<string, { drillPatches?: { match?: string; b?: [number, number]; drop?: true }[] }>;
+  };
+
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+  let totalNewDrills = 0;
+  let totalChoice = 0;
+  let totalTyped = 0;
+  let totalFix = 0;
+
+  for (const id of batch) {
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: { id: string; rule: string; strength: string; drills?: unknown[] }[];
+    };
+    const [f, a, o] = pools[id];
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      `${id}: locked candidate nomination pool`,
+    );
+    for (const candidate of contract.candidates) {
+      assertPaired(candidate.text, "（", "）");
+      assertPaired(candidate.text, "「", "」");
+    }
+    assert.ok(
+      contract.items.length >= itemFloors[id],
+      `${id}: expected >= ${itemFloors[id]} items, got ${contract.items.length}`,
+    );
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length > 0, `${id}/${item.id}: missing drills`);
+    }
+
+    const point = data.points.find((p) => p.id === id);
+    assert.ok(point, id);
+    const groups = point.rules
+      .map((r) => r.group)
+      .filter((g, i, all) => i === 0 || g !== all[i - 1]);
+    assert.equal(new Set(groups).size, groups.length, `${id}: non-contiguous rule groups`);
+    for (const rule of point.rules) {
+      assert.ok([...rule.h].length <= 30, `${id}/${rule.id}: title length > 30`);
+      assertPaired(rule.h, "「", "」");
+      assert.ok(rule.ex.length >= 2 && rule.ex.length <= 8, `${id}/${rule.id}: ex.length=${rule.ex.length}`);
+      for (const [fr] of rule.ex) {
+        assert.doesNotMatch(fr, /\p{Script=Han}|↔|[（）]/u, `${id}/${rule.id}: non-French in ex[0]: ${fr}`);
+      }
+      const ruleDrills = point.drills.filter((d) => d.g === rule.id);
+      assert.ok(ruleDrills.length >= 3, `${id}/${rule.id}: expected >= 3 drills, got ${ruleDrills.length}`);
+      const ruleItems = contract.items.filter((it) => it.rule === rule.id);
+      assert.ok(ruleItems.length >= 2, `${id}/${rule.id}: expected >= 2 items, got ${ruleItems.length}`);
+    }
+
+    const pointNewDrills = newDrillsFile.drills[id] ?? [];
+    const [minNew, maxNew] = newDrillRanges[id];
+    assert.ok(
+      pointNewDrills.length >= minNew && pointNewDrills.length <= maxNew,
+      `${id}: expected ${minNew}-${maxNew} new drills, got ${pointNewDrills.length}`,
+    );
+    totalNewDrills += pointNewDrills.length;
+
+    const patches = (enrichB2.points[id] ?? enrichB1.points[id])?.drillPatches ?? [];
+    for (const drill of pointNewDrills) {
+      const kind = drill.k ?? "c";
+      if (kind === "c") totalChoice++;
+      if (kind === "t") totalTyped++;
+      if (kind === "f") totalFix++;
+
+      let plainS = "";
+      let blank: [number, number] | undefined;
+      if (kind === "c" || kind === "t") {
+        const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(drill.s ?? "");
+        assert.ok(m, `${id}: bad bracketed s: ${drill.s}`);
+        plainS = m[1] + m[2] + m[3];
+        blank = [m[1].length, m[1].length + m[2].length];
+        if (kind === "c") {
+          assert.equal("e" in drill, false, `${id}: new choice drill must not have top-level e: ${plainS}`);
+          assert.ok(
+            Array.isArray(drill.x) && drill.x.length >= 2 && drill.x.length <= 3,
+            `${id}: expected 2-3 distractors in x: ${plainS}`,
+          );
+          for (const tuple of drill.x) {
+            assert.ok(
+              Array.isArray(tuple) &&
+                tuple.length === 2 &&
+                typeof tuple[0] === "string" &&
+                tuple[0].trim().length > 0 &&
+                typeof tuple[1] === "string" &&
+                tuple[1].trim().length > 0,
+              `${id}: bad distractor tuple in ${plainS}`,
+            );
+            assert.equal(personLeak(m[2], tuple[0]), null, `${id}: person leak in ${plainS}: ${tuple[0]}`);
+          }
+          const built = point.drills.find(
+            (d) =>
+              d.k === "c" &&
+              d.s === plainS &&
+              d.b[0] === blank![0] &&
+              d.b[1] === blank![1] &&
+              (!drill.g || d.g === drill.g),
+          );
+          assert.ok(built && built.k === "c", `${id}: missing built choice drill: ${plainS}`);
+          for (const opt of built.o.slice(1)) {
+            assert.ok(
+              typeof built.e?.[opt] === "string" && built.e[opt].trim().length > 0,
+              `${id}: missing built e[${opt}] for ${plainS}`,
+            );
+          }
+        }
+      } else if (kind === "f") {
+        const m = /^([^{}]*)\{([^{}]+)\}([^{}]*)$/.exec(drill.s ?? "");
+        assert.ok(m, `${id}: bad braced s: ${drill.s}`);
+        plainS = m[1] + m[2] + m[3];
+        blank = [m[1].length, m[1].length + m[2].length];
+      } else if (kind === "x") {
+        plainS = drill.q ?? "";
+        assert.ok(plainS.length > 0, `${id}: empty q on transform drill`);
+      }
+
+      const matchedPatches = patches.filter(
+        (p) =>
+          p.match === plainS &&
+          !p.drop &&
+          (!p.b || (blank && p.b[0] === blank[0] && p.b[1] === blank[1])),
+      );
+      assert.equal(
+        matchedPatches.length,
+        1,
+        `${id}: new drill must hit exactly 1 non-drop drillPatch, got ${matchedPatches.length}: ${plainS}`,
+      );
+    }
+
+    const fixDrills = pointNewDrills.filter((d) => d.k === "f");
+    const okFix = fixDrills.filter((d) => Array.isArray(d.r) && d.r.length === 0).length;
+    assert.ok(okFix >= 2, `${id}: expected >= 2 right-sentence fix drills, got ${okFix}`);
+  }
+
+  assert.ok(totalNewDrills >= 100 && totalNewDrills <= 150, `3a total new drills=${totalNewDrills} not in 100..150`);
+  assert.ok(totalChoice / totalNewDrills >= 0.4, `3a choice ratio ${(totalChoice / totalNewDrills).toFixed(3)} < 0.4`);
+  assert.ok(totalTyped / totalNewDrills >= 0.15, `3a typed ratio ${(totalTyped / totalNewDrills).toFixed(3)} < 0.15`);
+  assert.ok(totalFix / totalNewDrills >= 0.15, `3a fix ratio ${(totalFix / totalNewDrills).toFixed(3)} < 0.15`);
+
+  // Regression assertions (fail on 306760b0 baseline, pass after root fix):
+  const pointOf = (id: string) => data.points.find((p) => p.id === id)!;
+
+  // 1. cp-et-que retained drills must not mark indicative wrong or require subjunctive-only production
+  const cp = pointOf("cond-passe");
+  const etQueDrills = cp.drills.filter((d) => d.g === "cp-et-que");
+  assert.ok(etQueDrills.length >= 3, "cp-et-que has >= 3 retained drills");
+  for (const d of etQueDrills) {
+    assert.ok(
+      d.k === "c" || (d.k === "f" && d.r.length === 0),
+      `cp-et-que recognize-only rule must keep only choice or right-sentence fix drills: ${d.s}`,
+    );
+    if (d.k === "c") {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        assert.doesNotMatch(
+          d.e?.[opt] ?? "",
+          /直陈式|须用虚拟式|必须用虚拟式/u,
+          `cp-et-que choice drill must not reject indicative: ${d.s} / ${opt}`,
+        );
+      }
+    }
+  }
+
+  // 2. fa-time-clause and ant-tense-pairing choice hints must not leak target tense/mood names
+  const TENSE_LEAK = /先将来时|简单将来时|将来时|条件式|愈过去时|复合过去时|虚拟式|直陈式/u;
+  for (const [pid, rid] of [
+    ["futur-anterieur", "fa-time-clause"],
+    ["anteriorite", "ant-tense-pairing"],
+  ] as const) {
+    for (const d of pointOf(pid).drills) {
+      if (d.k === "c" && d.g === rid) {
+        assert.doesNotMatch(d.h ?? "", TENSE_LEAK, `${pid}#${rid} choice hint leaks tense/mood: ${d.s} (h=${d.h})`);
+      }
+    }
+  }
+
+  // 3. No unanchored simple-future distractors or fix penalties in fa-time-clause / fa-apres-tant-que
+  const fa = pointOf("futur-anterieur");
+  for (const droppedStem of [
+    "Une fois que vous aurez déposé votre candidature en ligne, vous recevrez un numéro de dossier par courriel.",
+    "Après que le jury aura délibéré, la présidente annoncera les résultats en direct.",
+    "Une fois que le conservatoire publiera la liste des admis, les candidats retenus pourront s'inscrire aux cours.",
+  ]) {
+    const found = fa.drills.find((d) => d.s === droppedStem);
+    assert.equal(found, undefined, `futur-anterieur: unanchored simple-future penalty drill must be dropped: ${droppedStem}`);
+  }
+  for (const d of fa.drills) {
+    if (d.k === "c" && (d.g === "fa-time-clause" || d.g === "fa-apres-tant-que")) {
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        assert.doesNotMatch(
+          d.e?.[opt] ?? "",
+          /不能用简单将来时|不用简单将来时/u,
+          `futur-anterieur must not reject valid simple future in time clause: ${d.s} / ${opt}`,
+        );
+      }
+    }
+  }
+
+  // 4. Three register-variant pitfalls must carry normative/written/exam wording + spoken acknowledgment
+  const ant = pointOf("anteriorite");
+  for (const [pt, prefix] of [
+    [fa, "Quand tu as fini"],
+    [ant, "Quand tu finis"],
+    [cp, "Au cas où tu as besoin"],
+  ] as const) {
+    const pf = (pt.pitfalls ?? []).find((x) => x.wrong.startsWith(prefix));
+    assert.ok(pf, `${pt.id}: missing pitfall starting with « ${prefix} »`);
+    assert.match(pf.why, /规范|书面|考试/u, `${pt.id} pitfall why must state normative/written/exam scope: ${pf.why}`);
+    assert.match(pf.why, /口语/u, `${pt.id} pitfall why must acknowledge spoken usage: ${pf.why}`);
+  }
+
+  // 5. Rework regressions (R1/R2 valid alternatives accepted via checkTyped; R6 cp-et-que-no-cond is must on non-detail rule; R9 no PA+PC mix)
+  const typedCases: [GrammarPoint, string, string[]][] = [
+    [fa, "D'ici demain soir, l'équipe aura corrigé toutes les anomalies signalées.", ["aura corrigé", "corrigera"]],
+    [cp, "Si seulement tu m'avais prévenu avant le départ du car hier !", ["avais prévenu", "avais prévenue"]],
+    [ant, "Nous avons abordé ce sujet lors de la conférence de mardi dernier.", ["lors de", "au cours de", "pendant", "durant"]],
+    [cp, "J'aurais préféré que le directeur viendrait lui-même annoncer la décision hier.", ["vienne", "soit venu", "vînt", "fût venu"]],
+  ];
+  for (const [pt, sentence, answers] of typedCases) {
+    const drill = pt.drills.find((d) => (d.k === "t" || d.k === "f") && d.s === sentence);
+    assert.ok(drill && (drill.k === "t" || drill.k === "f"), `${pt.id}: missing drill ${sentence}`);
+    const acc = drill.k === "t" ? drill.a : drill.r;
+    const ctx = { before: drill.s.slice(0, drill.b[0]), after: drill.s.slice(drill.b[1]) };
+    for (const ans of answers) {
+      assert.equal(checkTyped(ans, acc, ctx), "right", `${pt.id}: ${sentence} should accept « ${ans} »`);
+    }
+  }
+  const cpContract = JSON.parse(readFileSync("data/grammar/coverage/cond-passe.json", "utf8")) as {
+    items: { id: string; rule: string; strength: string }[];
+  };
+  const noCondItem = cpContract.items.find((it) => it.id === "cp-et-que-no-cond");
+  assert.ok(noCondItem, "cond-passe: missing cp-et-que-no-cond");
+  assert.equal(noCondItem.strength, "must", "cp-et-que-no-cond must be strength=must");
+  const noCondRule = cp.rules.find((r) => r.id === noCondItem.rule);
+  assert.ok(noCondRule && noCondRule.tier !== "detail", "cp-et-que-no-cond must live on a non-detail rule");
+  const antUneFois = ant.rules.find((r) => r.id === "ant-une-fois-dici");
+  assert.ok(antUneFois, "anteriorite: missing ant-une-fois-dici");
+  assert.ok(
+    !antUneFois.ex.some(([fr]) => /eut-il.*a éclaté/.test(normCoverageText(fr))),
+    "ant-une-fois-dici must not mix passé antérieur with passé composé",
+  );
+  // 6. Round-2 rework regressions (R20 selon + PC reservation clue without mood leak; R21 no se s'étaient)
+  const selonDrill = fa.drills.find(
+    (d) =>
+      d.k === "c" &&
+      d.s === "Selon des sources non confirmées, le voyageur aurait oublié sa valise dans le hall hier soir.",
+  );
+  assert.ok(selonDrill && selonDrill.k === "c", "futur-anterieur: missing selon unconfirmed rumor drill");
+  assert.match(selonDrill.h ?? "", /保留态度/u, "R20: hint must state visible reservation requirement");
+  assert.doesNotMatch(selonDrill.h ?? "", TENSE_LEAK, "R20: hint must not leak tense or mood name");
+  assert.match(
+    selonDrill.e?.["a oublié"] ?? "",
+    /保留|中性转述/u,
+    "R20: a oublié reason must cite the visible reservation clue rather than calling selon+PC ungrammatical",
+  );
+  assert.doesNotMatch(
+    selonDrill.e?.["a oublié"] ?? "",
+    /直接陈述已证实/u,
+    "R20: a oublié reason must not claim passé composé asserts verified fact after selon",
+  );
+  const seParlerDrill = fa.drills.find(
+    (d) => d.k === "c" && d.s === "D'ici demain soir, les deux directrices se seront parlé pour régler ce différend.",
+  );
+  assert.ok(seParlerDrill && seParlerDrill.k === "c", "futur-anterieur: missing se seront parlé drill");
+  assert.ok(
+    !seParlerDrill.o.some((opt) => /^s['’]|^se\s/iu.test(opt)),
+    "R21: distractor after outside « se » must not repeat reflexive pronoun",
+  );
 });

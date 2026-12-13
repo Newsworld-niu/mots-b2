@@ -2989,7 +2989,8 @@
         "accord-pp",
         "futur-anterieur",
         "conditionnel",
-        "comparaison-nuances"
+        "comparaison-nuances",
+        "anteriorite"
       ],
       "motto": "过去回看更早用愈过去；助动词变未完成，配合同复合过去；条件 si 后不用条件式",
       "decide": [
@@ -7521,15 +7522,15 @@
     "anteriorite": {
       "format": "tiered",
       "category": "clause",
-      "intro": "表达两件事的先后与同时，先看接名词还是接动作，再看两个动作的主语是否相同：核心层掌握 avant、après + 不定式过去时、同时连词以及 jusqu'à / depuis que；进阶层攻克代动词不定式过去时、après que 规范直陈式、先完成时态配对、其他直陈连词与 avant que 赘词 ne；细节层补充 une fois + 过去分词、d'ici (à ce) que 与文学先过去时。",
+      "intro": "表达两件事的先后与同时，先看接名词还是接动作，再看两个动作的主语是否相同：核心层掌握 avant、après + 不定式过去时、同时连词以及 jusqu'à / depuis que；进阶层攻克代动词不定式过去时、après que 规范直陈式、先完成时态配对、其他直陈连词、avant que 赘词 ne 与 après manger / dîner 固定说法；细节层补充 une fois / aussitôt 过去分词压缩、à peine 倒装、d'ici (à ce) que、文学先过去时与超复合过去时。",
       "motto": "同主语 avant de / après + 不定式过去时；avant que 虚拟，après que 直陈",
       "decide": [
-        "后面接的是名词还是动作？ → 接名词直接用介词：avant + 名词、après + 名词、jusqu'à + 名词、depuis + 名词；接动作进入下一步",
-        "表达「之前 / 之后」且主从句主语相同吗？ → 主语相同用不定式：avant de + 不定式现在时；après + 不定式过去时（avoir / être + 过去分词）；主语不同，或连词没有对应不定式结构（pendant que、dès que、depuis que、tant que 等）则用从句",
-        "写 après + 不定式过去时时，先查助动词与代词 → 用 être 的动词须随主句主语配合（Après être rentrée, elle…）；代动词用 être，自反代词放 être 前并随主句主语变化（Après m'être levé, j'… / Après s'être douchée, elle…）",
-        "要用从句时，按连词定语式 → avant que、jusqu'à ce que、en attendant que、d'ici (à ce) que 用虚拟式（avant que 后可加书面赘词 ne）；après que、une fois que、dès que、aussitôt que、pendant que、tandis que、au moment où、lorsque、depuis que、tant que、chaque fois que、maintenant que、à mesure que 用直陈式",
-        "直陈式从句怎么选时态？ → 同时动作与主句处于同一时间层；先完成动作（quand、dès que、une fois que、après que）按主句配对应复合时态：现在时配复合过去时、未完成过去时配愈过去时、将来时或面向将来的祈使句配先将来时、简单过去时配先过去时",
-        "书面语想压缩「……之后」？ → 可用「une fois + 名词 + 过去分词」，过去分词随该名词配合（Une fois la lettre envoyée…）"
+        "后面接的是名词还是动作？ → 接名词直接用介词：avant + 名词、après + 名词、dès / lors de + 名词、jusqu'à + 名词、depuis + 名词；接动作进入下一步",
+        "表达「之前 / 之后」且主从句主语相同吗？ → 主语相同用不定式：avant de + 不定式现在时（强调先完成用 avant d'avoir + 过去分词）；après + 不定式过去时（avoir / être + 过去分词，逻辑主语须同主句）；主语不同或连词无对应不定式结构则用从句",
+        "写 après + 不定式过去时时，先查助动词与代词 → 用 être 的动词须随主句主语配合（Après être rentrée, elle…）；代动词用 être，自反代词放 être 前并随主句主语变化（Après m'être levé, j'…），se 作间宾时不配合（Après s'être parlé）",
+        "要用从句时，按连词定语式 → avant que、jusqu'à ce que、en attendant que、le temps que、d'ici (à ce) que 用虚拟式（avant que 后可加书面赘词 ne）；après que（规范）、une fois que、dès que、aussitôt que、pendant que、tandis que、au moment où、jusqu'au moment où、lorsque、depuis que、tant que、chaque fois que、maintenant que、à mesure que 用直陈式",
+        "直陈式从句怎么选时态？ → 同时动作与主句处于同一时间层；先完成动作（quand、dès que、une fois que、après que）按主句配对应复合时态：现在时配复合过去时、未完成过去时配愈过去时、将来时或面向将来的祈使句配先将来时（规范书面）、简单过去时配先过去时",
+        "书面语想压缩「……之后」？ → 可用「une fois + 名词 + 过去分词」（配该名词）或「aussitôt / une fois + 过去分词」（配主句主语），以及句首倒装 à peine … que"
       ],
       "walk": {
         "s": "Après s'être installée dans la salle, Nadia vérifie ses notes avant que le directeur ne prenne la parole ; elle publiera le compte rendu dès qu'il aura validé la version finale.",
@@ -7549,7 +7550,7 @@
           ],
           [
             "为什么 dès que 后面用先将来时 aura validé，而不用现在时或虚拟式？",
-            "dès que 后面用直陈式；主句 publiera 是将来时，且「批准定稿」先于「发布纪要」完成 → 配先将来时 aura validé"
+            "dès que 后面用直陈式；主句 publiera 是将来时，且「批准定稿」先于「发布纪要」完成 → 规范书面配先将来时 aura validé"
           ]
         ]
       },
@@ -7558,11 +7559,11 @@
           "id": "ant-avant",
           "tier": "core",
           "group": "先后与同时基本结构",
-          "h": "「在……之前」：avant / avant de / avant que",
-          "text": "「在……之前」按后面接什么选三种结构：接名词直接用 {p:avant}（avant le dîner）；前后动作主语相同用 {k:avant de} + 不定式现在时（元音前省音为 avant d'）；前后动作主语不同用 {k:avant que} + 虚拟式，因为「之前」的事在参照时刻尚未发生。",
+          "h": "avant / avant de / avant que",
+          "text": "「在……之前」按后面接什么选三种结构：接名词直接用 {p:avant}（avant le dîner）；前后动作逻辑主语相同时，规范书面和考试中须用 {k:avant de} + 不定式（元音或哑音 h 前省音为 avant d'），不把同主语写成 avant que；前后主语不同则用 {k:avant que} + 虚拟式，因为「之前」的事在参照时刻尚未发生。若强调在某事完全完成之前，同主语可用 {k:avant d'avoir} / {k:être} + 过去分词，异主语用 {k:avant que} + 虚拟式过去时。现代标准法语中，即使主句为过去时，avant que 后仍用虚拟式现在时（古典文学中的虚拟式未完成过去时见细节层）。",
           "formula": [
-            "{p:avant} + 名词 · 同主语：{k:avant de} + 不定式现在时",
-            "异主语：{k:avant que} + 虚拟式"
+            "{p:avant} + 名词 · 同主语：{k:avant de} / {k:avant d'} + 不定式（强调先完成用 {k:avant d'avoir / être} + 过去分词）",
+            "异主语：{k:avant que} + 虚拟式（现在时或过去时）"
           ],
           "ex": [
             [
@@ -7579,6 +7580,21 @@
               "Nous préparons la salle {p:avant} la réunion.",
               "我们在会议前布置房间。",
               "后接名词 la réunion → 介词 avant"
+            ],
+            [
+              "Vérifie ton billet {k:avant d'}{v:entrer} sur le quai.",
+              "进站台前先核对车票。",
+              "元音前省音 → avant d'"
+            ],
+            [
+              "Ne signe rien {k:avant d'}{v:avoir lu} le contrat, ni {k:avant qu'}il {v:soit revenu}.",
+              "在读完合同和他回来之前，什么都别签。",
+              "强调先完成：同主语 avant d'avoir + 分词，异主语 avant que + 虚拟式过去时"
+            ],
+            [
+              "Elle a téléphoné {k:avant qu'}il {v:arrive} au bureau.",
+              "她在他到办公室之前打了电话。",
+              "现代法语中主句过去时，avant que 后仍用虚拟式现在时"
             ]
           ]
         },
@@ -7587,10 +7603,10 @@
           "tier": "core",
           "group": "先后与同时基本结构",
           "h": "同主语「在……之后」：après + 名词 / 不定式过去时",
-          "text": "「在……之后」接名词用 {p:après}；前后主语相同时，{k:après} 后面按规范接不定式过去时（{v:avoir} 或 {v:être} + 过去分词，中间不加 de），不用不定式现在时（与 B2「不定式和从句」口径一致）。助动词分工和配合与复合过去时相同：用 être 的运动或状态动词，过去分词要随主句主语性数配合。",
+          "text": "「在……之后」接名词用 {p:après}；前后主语相同时，{k:après} 后面按规范接不定式过去时（{v:avoir} 或 {v:être} + 过去分词，中间不加 de），不用不定式现在时（少数饮食固定说法见进阶层；与 B2「不定式和从句」口径一致）。不定式短语的逻辑主语须与主句主语一致，避免悬垂错配。助动词分工和配合与复合过去时相同：用 être 的运动或状态动词，过去分词随主句主语性数配合。不定式过去时的否定通常把 ne pas 放在助动词前（après ne pas avoir dormi）；正式书面语也可见 n'avoir pas + 过去分词，读到能认即可。",
           "formula": [
-            "{p:après} + 名词 · 同主语：{k:après} + {v:avoir} / {v:être} + 过去分词（不加 de）",
-            "用 {v:être} 时，过去分词随主句主语性数配合"
+            "{p:après} + 名词 · 同主语：{k:après} + ({k:ne pas}) + {v:avoir} / {v:être} + 过去分词（不加 de）",
+            "不定式逻辑主语须与主句主语一致；用 {v:être} 时过去分词随主句主语配合"
           ],
           "ex": [
             [
@@ -7607,6 +7623,16 @@
               "{p:Après} le concert, ils sont rentrés à pied.",
               "音乐会结束后，他们步行回家了。",
               "后接名词 le concert → 介词 après"
+            ],
+            [
+              "{k:Après} {k:ne pas} {v:avoir dormi} de la nuit, il s'est reposé le matin.",
+              "整夜没睡之后，他上午休息了一会儿。",
+              "不定式过去时否定：ne pas 放在助动词前"
+            ],
+            [
+              "{k:Après} {k:n'}{v:avoir} {k:pas} {v:relu} sa note, l'auteur a reconnu son oubli.",
+              "未复核札记之后，作者承认了自己的疏漏。",
+              "正式书面变体 n'avoir pas + 过去分词，读到能认"
             ]
           ]
         },
@@ -7614,10 +7640,10 @@
           "id": "ant-simultaneite",
           "tier": "core",
           "group": "先后与同时基本结构",
-          "h": "「同时」：pendant que、tandis que、au moment où、quand / lorsque",
-          "text": "表达两个动作同时发生，用 {k:pendant que}（在……期间）、{k:tandis que}（同时、而）、{k:au moment où}（正当……之际）、{k:quand} / {k:lorsque}（当……时），这些连词后均接直陈式。叙述过去时，持续背景动作常用未完成过去时，突然介入的瞬间动作用复合过去时。",
+          "h": "同时：pendant / tandis / 副动词",
+          "text": "表达两个动作同时发生，按结构分工选择：接名词用介词 {p:pendant}；同主语同时做两件事常用副动词 {k:en} + 现在分词；异主语从句用 {k:pendant que}（在……期间）、{k:tandis que} / {k:alors que}（兼表同时进行与前后对比「而……」）、{k:au moment où}（正当……之际，不可把时间关系副词 où 误写成 que，如 le jour où / au moment où）、{k:quand} / {k:lorsque}（当……时），这些连词后均接直陈式。叙述过去时，持续背景动作常用未完成过去时，突然介入的瞬间动作用复合过去时。",
           "formula": [
-            "{k:pendant que} / {k:tandis que} / {k:au moment où} / {k:quand} / {k:lorsque} + 直陈式"
+            "{p:pendant} + 名词 · 同主语：{k:en} + 现在分词 · 异主语：{k:pendant que} / {k:tandis que} / {k:au moment où} / {k:quand} / {k:lorsque} + 直陈式"
           ],
           "ex": [
             [
@@ -7628,12 +7654,37 @@
             [
               "Il a téléphoné {k:au moment où} je {v:sortais}.",
               "我正要出门的时候他打来电话。",
-              "au moment où + 未完成过去时背景"
+              "au moment où + 未完成过去时背景（用 où 不用 que）"
             ],
             [
               "Il lit le journal {k:tandis qu'}elle {v:prépare} le café.",
               "他看报的同时，她在煮咖啡。",
               "tandis que + 直陈式表同时"
+            ],
+            [
+              "L'aîné préfère la musique, {k:tandis que} le cadet {v:choisit} le sport.",
+              "老大偏爱音乐，而老二偏向体育。",
+              "tandis que 也可表示前后对比"
+            ],
+            [
+              "Elle révise ses fiches {k:en prenant} le métro {p:pendant} le trajet.",
+              "她在乘地铁的路上顺便复习卡片。",
+              "同主语副动词 en + 现在分词；接名词用 pendant"
+            ],
+            [
+              "Nous {v:dînions} tranquillement {k:quand} la lumière {v:s'est éteinte}.",
+              "我们正安静地吃晚饭，突然灯灭了。",
+              "持续背景（未完成过去时）+ 突发动作（复合过去时）"
+            ],
+            [
+              "{k:Le jour où} nous avons déménagé, il pleuvait {k:lorsque} le camion est arrivé.",
+              "我们搬家那天，卡车到达时正下着雨。",
+              "le jour où 用关系副词 où；lorsque 表同时接直陈式"
+            ],
+            [
+              "Elle lit un roman {k:alors que} son voisin écoute la radio ; il préfère le calme, {k:alors qu'}elle aime la musique.",
+              "她看小说时邻居在听广播；他喜欢安静，而她爱听音乐。",
+              "alors que 后接直陈式，兼表同时进行与前后对比"
             ]
           ]
         },
@@ -7641,11 +7692,11 @@
           "id": "ant-jusqua-depuis",
           "tier": "core",
           "group": "先后与同时基本结构",
-          "h": "「直到」jusqu'à ce que / en attendant que 与「自从」depuis que",
-          "text": "表达时间终点「直到」：接名词用 {p:jusqu'à}；接从句用 {k:jusqu'à ce que} 或 {k:en attendant que}（等到、在……期间）+ 虚拟式（终点在参照时尚未到达，不可漏写 ce 写成 *jusqu'à que；与 B2「虚拟式还是直陈式」一致，即使主语相同表「直到」仍留从句）。表达时间起点「自从」：接名词或副词用 {p:depuis}，接完整从句用 {k:depuis que} + 直陈式（与「时间表达」一致）。",
+          "h": "直到 jusqu'à ce que 与自从 depuis",
+          "text": "表达时间终点「直到」：接名词用 {p:jusqu'à}；接从句用 {k:jusqu'à ce que}、{k:en attendant que}（等到）或 {k:le temps que}（趁……这段工夫）+ 虚拟式（不可漏写 ce 写成 *jusqu'à que；同主语「趁等……时」可用 {k:en attendant de} + 不定式；与 B2「虚拟式还是直陈式」一致，即使主语相同表「直到」仍留从句）。注意边界：{k:jusqu'au moment où} 引导的是直陈式从句，不用虚拟式。表达时间起点「自从」：接名词或副词用 {p:depuis}，接完整从句用 {k:depuis que} + 直陈式（持续至今的状态用现在时，一次性过去起点事件用复合过去时，与「时间表达」一致）。",
           "formula": [
-            "{p:jusqu'à} + 名词 · {k:jusqu'à ce que} / {k:en attendant que} + 虚拟式",
-            "{p:depuis} + 名词 / 时间副词 · {k:depuis que} + 直陈式"
+            "{p:jusqu'à} + 名词 · {k:jusqu'à ce que} / {k:en attendant que} / {k:le temps que} + 虚拟式 · {k:en attendant de} + 不定式",
+            "{k:jusqu'au moment où} + 直陈式 · {p:depuis} + 名词 · {k:depuis que} + 直陈式（持续用现在时，起点用复合过去时）"
           ],
           "ex": [
             [
@@ -7659,9 +7710,34 @@
               "en attendant que + 虚拟式"
             ],
             [
+              "Elle révise ses notes {k:en attendant de} {v:passer} l'oral.",
+              "她在等口试的工夫复习笔记。",
+              "同主语 → en attendant de + 不定式"
+            ],
+            [
+              "Il a attendu {k:jusqu'au moment où} le train {v:est arrivé}.",
+              "他一直等到火车进站。",
+              "jusqu'au moment où 后接直陈式"
+            ],
+            [
+              "Prends un siège {k:le temps que} je {v:finisse} cet appel.",
+              "你先坐一会儿，等我打完这通电话。",
+              "le temps que + 虚拟式"
+            ],
+            [
               "{k:Depuis qu'}il {v:habite} à la campagne, il est plus calme.",
               "自从住到乡下以来，他更平静。",
-              "depuis que + 直陈式"
+              "depuis que + 直陈式现在时（持续状态）"
+            ],
+            [
+              "{k:Depuis qu'}elle {v:a changé} de poste, elle travaille {p:depuis} la maison.",
+              "自从换了岗位以来，她在家里办公。",
+              "depuis que + 复合过去时（过去起点事件）；接名词用 depuis"
+            ],
+            [
+              "La bibliothèque reste ouverte {p:jusqu'à} la fermeture du campus.",
+              "图书馆一直开放到校园闭园。",
+              "后接名词短语直接用介词 jusqu'à"
             ]
           ]
         },
@@ -7669,21 +7745,32 @@
           "id": "ant-apres-pronominal",
           "tier": "advanced",
           "group": "进阶时态与代动词结构",
-          "h": "代动词的不定式过去时：après m'être / s'être / nous être",
-          "text": "代动词在 {k:après} 后构成不定式过去时，固定用 {v:être} 作助动词，自反代词放在 être 前并随主句主语变换人称（je → {c:m'}{v:être}、tu → {c:t'}{v:être}、il/elle/ils/elles → {c:s'}{v:être}、nous → {c:nous} {v:être}、vous → {c:vous} {v:être}）。自反代词作直接宾语时，过去分词与主句主语性数配合。",
+          "h": "代动词不定式过去时：après s'être",
+          "text": "代动词在 {k:après} 后构成不定式过去时，固定用 {v:être} 作助动词，自反代词放在 être 前并随主句主语变换人称（je → {c:m'}{v:être}、tu → {c:t'}{v:être}、il/elle/ils/elles → {c:s'}{v:être}、nous → {c:nous} {v:être}、vous → {c:vous} {v:être}）。配合须区分自反代词句法成分：作直接宾语或固有代动词时，过去分词与主句主语性数配合（Après s'être levée）；作间接宾语且无前置直接宾语时不配合（Après s'être parlé / Après s'être lavé les mains）。",
           "formula": [
-            "{k:après} + {c:m' / t' / s' / nous / vous} + {v:être} + 过去分词（代词随主句主语变）"
+            "{k:après} + {c:m' / t' / s' / nous / vous} + {v:être} + 过去分词（代词随主句主语变）",
+            "se 作直宾配合主语；se 作间宾且无前置直宾时不配合（s'être parlé / s'être lavé les mains）"
           ],
           "ex": [
             [
               "{k:Après} {c:s'}{v:être levée}, elle a pris un café.",
               "她起床后喝了杯咖啡。",
-              "主语 elle → s'être + 阴性单数 levée"
+              "主语 elle → s'être + 阴性单数 levée（s' 作直宾）"
             ],
             [
               "{k:Après} {c:nous} {v:être perdus}, nous avons demandé notre chemin.",
               "迷路以后，我们向人问了路。",
               "主语 nous → nous être + 复数 perdus"
+            ],
+            [
+              "{k:Après} {c:s'}{v:être parlé} longuement, les deux amies ont trouvé un accord.",
+              "长谈一番之后，两位女友达成了协议。",
+              "parler à 中 s' 作间宾，过去分词 parlé 不配合"
+            ],
+            [
+              "{k:Après} {c:s'}{v:être lavé} les mains, Léa est passée à table.",
+              "洗完手之后，莱娅坐到了餐桌旁。",
+              "直宾 les mains 在后，s' 作间宾，lavé 不配合"
             ]
           ]
         },
@@ -7691,10 +7778,10 @@
           "id": "ant-apres-que-ind",
           "tier": "advanced",
           "group": "进阶时态与代动词结构",
-          "h": "异主语「在……之后」：après que / dès que / une fois que + 直陈式",
-          "text": "前后主语不同、表示先于主句发生的动作，用 {k:après que}（在……之后）、{k:dès que} / {k:aussitôt que}（一……就）、{k:une fois que}（一旦），后面按规范接直陈式（过去多用复合过去时或愈过去时，将来配先将来时）。当代口语中 {k:après que} 受 avant que 类推也常见虚拟式，但规范书面语与 DELF / TCF 考试要求接直陈式（口径与「虚拟式现在时」「虚拟式还是直陈式」「先将来时」一致）。",
+          "h": "异主语之后：après / dès / une fois",
+          "text": "前后主语不同、表示先于主句发生的动作，用 {k:après que}（在……之后）、{k:dès que} / {k:aussitôt que}（一……就）、{k:une fois que}（一旦），后面按规范接直陈式（与接虚拟式的 avant que 正好相对；过去多用复合过去时或愈过去时，将来配先将来时）。当代口语中 {k:après que} 受 avant que 类推也常听得到虚拟式，读到能认即可，但规范书面语与 DELF / TCF 考试要求接直陈式（口径与「虚拟式现在时」「虚拟式还是直陈式」「先将来时」一致）。",
           "formula": [
-            "{k:après que} / {k:dès que} / {k:aussitôt que} / {k:une fois que} + 直陈式"
+            "{k:après que} / {k:dès que} / {k:aussitôt que} / {k:une fois que} + 直陈式（对比 {k:avant que} + 虚拟式）"
           ],
           "ex": [
             [
@@ -7711,6 +7798,16 @@
               "{k:Aussitôt qu'}elle {v:a reçu} la réponse, elle a prévenu l'équipe.",
               "她一收到回复，就通知了团队。",
               "aussitôt que + 直陈式复合过去时"
+            ],
+            [
+              "{k:Une fois que} le contrat {v:est signé}, nous lançons le chantier.",
+              "合同一旦签好，我们就启动工地。",
+              "une fois que + 直陈式"
+            ],
+            [
+              "À l'oral : « On est rentrés {k:après qu'}il {v:soit parti}. »",
+              "口语里会听到：「他走后我们就回去了。」",
+              "口语受 avant que 类推偶见虚拟式，读到能认"
             ]
           ]
         },
@@ -7719,10 +7816,10 @@
           "tier": "advanced",
           "group": "进阶时态与代动词结构",
           "h": "先完成动作的复合时态配对",
-          "text": "在 {k:quand}、{k:dès que}、{k:une fois que}、{k:après que} 引导的时间从句里，如果动作先于主句完成，从句用与主句时间层对应的复合时态：主句现在时（习惯）配复合过去时；主句未完成过去时（过去习惯）配愈过去时；主句简单将来时或面向将来的命令式配先将来时（说将来的事，从句不能用现在时替代将来时或先将来时）。",
+          "text": "在 {k:quand}、{k:dès que}、{k:une fois que}、{k:après que} 引导的时间从句里，先完成动作按主句时间层配对：主句现在时（现在习惯）配复合过去时；主句未完成过去时（过去习惯，与「愈过去时」呼应）配愈过去时；一次性过去叙事中，先后紧接顺承多用复合过去时配复合过去时，明显早于另一过去参照点的回溯动作用愈过去时；主句简单将来时或面向将来的命令式时，规范书面和考试中从句配先将来时（表同时或单述将来用简单将来时，与「先将来时」一致），日常口语里也听得到现在时或复合过去时，读到能认即可。",
           "formula": [
             "主句现在时 ↔ 从句复合过去时 · 主句未完成过去时 ↔ 从句愈过去时",
-            "主句将来时 / 命令式 ↔ 从句先将来时（或简单将来时）"
+            "一次性过去：紧接顺承（复过 ↔ 复过）vs 更早回溯（愈过去时）· 将来 / 命令式 ↔ 先将来时（规范书面）"
           ],
           "ex": [
             [
@@ -7733,12 +7830,32 @@
             [
               "{k:Dès qu'}il {v:avait fini} de dîner, il sortait se promener.",
               "他以前一吃完晚饭就出去散步。",
-              "主句未完成过去时 → 从句愈过去时"
+              "主句未完成过去时（过去习惯）→ 从句愈过去时"
             ],
             [
               "{k:Quand} tu {v:auras fini}, appelle-moi.",
               "等你做完以后，给我打电话。",
-              "主句面向将来 → 从句先将来时"
+              "主句面向将来 → 规范书面从句配先将来时"
+            ],
+            [
+              "{k:Quand} la porte {v:s'est ouverte}, les invités {v:ont applaudi}.",
+              "门一打开，客人们便鼓起掌来。",
+              "一次性过去顺承：复合过去时配复合过去时"
+            ],
+            [
+              "{k:Quand} il {v:avait enfin retrouvé} ses clés, le bus {v:était} déjà parti.",
+              "等他终于找回钥匙时，公交车早就开走了。",
+              "早于过去参照点的先时回溯 → 愈过去时"
+            ],
+            [
+              "À l'oral : « {k:Quand} tu {v:finis} ce rapport ce soir, tu pourras rentrer. »",
+              "口语里也听得到：「今晚你写完报告就可以回去。」",
+              "日常口语将来时间从句也听得到现在时，读到能认"
+            ],
+            [
+              "À l'oral : « {k:Quand} tu {v:as fini} tes courses ce soir, appelle-moi. »",
+              "口语里也听得到：「今晚你买完东西就给我打电话。」",
+              "日常口语将来时间从句也听得到复合过去时，读到能认"
             ]
           ]
         },
@@ -7746,10 +7863,11 @@
           "id": "ant-other-ind-conjs",
           "tier": "advanced",
           "group": "进阶时态与代动词结构",
-          "h": "其他直陈式时间连词：tant que、chaque fois que、maintenant que、à mesure que",
-          "text": "{k:tant que}（只要……就一直；否定配先将来时表「在……尚未完成之前」，呼应「先将来时」）、{k:chaque fois que}（每当）、{k:maintenant que}（既然现在）以及 {k:à mesure que} / {k:au fur et à mesure que}（随着）后面均接直陈式，按句意所在时间选现在时、过去时或将来时。",
+          "h": "其他直陈式时间连词与 dès / lors de + 名词",
+          "text": "{k:tant que}（持续期间「只要……就一直」；否定配先将来时表「在……尚未完成之前」，呼应「先将来时」）、{k:chaque fois que}（重复事件「每当」）、{k:maintenant que}（既成现实「既然现在」）以及 {k:à mesure que} / {k:au fur et à mesure que}（渐进变化「随着」）后面均接直陈式，按句意所在时间选现在时、过去时或将来时。若后面直接接名词而非从句，改用介词 {p:dès}（一……就、从……起）或 {p:lors de}（在……之际 / 期间）。",
           "formula": [
-            "{k:tant que} / {k:chaque fois que} / {k:maintenant que} / {k:à mesure que} + 直陈式"
+            "{k:tant que} / {k:chaque fois que} / {k:maintenant que} / {k:à mesure que} / {k:au fur et à mesure que} + 直陈式",
+            "{p:dès} + 名词 · {p:lors de} + 名词（接名词不加 que）"
           ],
           "ex": [
             [
@@ -7766,6 +7884,26 @@
               "{k:Chaque fois qu'}il {v:vient} à Lyon, il passe nous voir.",
               "他每次来里昂，都会顺路来看我们。",
               "chaque fois que + 直陈式现在时"
+            ],
+            [
+              "{k:Maintenant que} tu {v:connais} la route, tu peux y aller seul.",
+              "既然你现在认路，你可以自己去。",
+              "maintenant que + 直陈式现在时"
+            ],
+            [
+              "{k:Au fur et à mesure que} les invités {v:arrivent}, la salle se remplit.",
+              "随着客人们陆续到来，大厅渐渐坐满。",
+              "au fur et à mesure que + 直陈式表渐进"
+            ],
+            [
+              "{p:Dès} son arrivée et {p:lors de} la réunion, elle a présenté le projet.",
+              "从一抵达起以及在会议期间，她都介绍了这项计划。",
+              "接名词用介词 dès / lors de"
+            ],
+            [
+              "{k:Tant que} vous n'{v:aurez} pas {v:signé} l'accord, le chantier restera fermé.",
+              "在您签署协议之前，工地将一直关闭。",
+              "tant que 否定句配先将来时，表未达终点界限"
             ]
           ]
         },
@@ -7774,7 +7912,7 @@
           "tier": "advanced",
           "group": "进阶时态与代动词结构",
           "h": "avant que 后的可选书面赘词 ne",
-          "text": "在正式书面语中，{k:avant que} 后的虚拟式动词前常带一个不表否定的赘词 {k:ne}（元音前省音为 n'），省略完全正确。注意不能把赘词 ne 当成否定而补写 pas，否则句意会反转（与 B2「否定的细节」一致）。",
+          "text": "在正式书面语中，{k:avant que} 后的虚拟式动词前常带一个不表否定的赘词 {k:ne}（元音前省音为 n'），完全可选，省去不写同样正确，读到能认即可。注意不能把赘词 ne 当成否定而补写 pas，否则会变成真正的否定而使句意反转（与 B2「否定的细节」一致）。",
           "formula": [
             "{k:avant que} + 主语 + ({k:ne}) + 虚拟式（ne 为可选书面赘词，不加 pas）"
           ],
@@ -7788,18 +7926,23 @@
               "Ferme la fenêtre {k:avant que} la pluie {k:n'}{v:entre}.",
               "趁雨还没飘进来，把窗户关上。",
               "元音前省音为 n'，动词用虚拟式"
+            ],
+            [
+              "Préviens-moi {k:avant qu'}il {v:parte} en voyage.",
+              "趁他还没出发去旅行，提前通知我。",
+              "省略赘词 ne 完全正确"
             ]
           ]
         },
         {
           "id": "ant-une-fois-dici",
           "tier": "detail",
-          "group": "书面压缩与固定表达",
-          "h": "书面压缩 une fois + 名词 + 过去分词 与 d'ici (à ce) que",
-          "text": "书面语常省去从句主谓，用「{k:une fois} + 名词 + 过去分词」紧凑表达「某事完成后」，过去分词随该名词性数配合。表示「在……之前（期限截止前）」还可用 {k:d'ici à ce que}（或 d'ici que）+ 虚拟式。",
+          "group": "书面压缩与文学表达",
+          "h": "une fois 压缩、d'ici que 与倒装",
+          "text": "正式书面语有四类常见紧凑表达，读到能认即可：用「{k:une fois} + 名词 + 过去分词」压缩从句，过去分词按自身所配名词性数配合（Une fois la lettre envoyée）；省略助动词写成「{k:aussitôt} / {k:une fois} + 过去分词」，过去分词随主句逻辑主语配合（Aussitôt arrivée, Nadia… / Une fois rentrés, les enfants…）；表示期限「到……之前」用 {k:d'ici à ce que}（或 d'ici que）+ 虚拟式；表示「刚一……就……」把 {k:à peine} 置于句首时书面常触发主谓倒装（À peine eut-il franchi la porte que…）。",
           "formula": [
-            "{k:une fois} + 名词 + 过去分词（与该名词配合）",
-            "{k:d'ici (à ce) que} + 虚拟式（到……之前）"
+            "{k:une fois} + 名词 + 过去分词（配该名词）· {k:aussitôt} / {k:une fois} + 过去分词（配主句主语）",
+            "{k:d'ici (à ce) que} + 虚拟式 · {k:à peine} + 倒装动词 + {k:que} …"
           ],
           "ex": [
             [
@@ -7813,21 +7956,41 @@
               "la lettre 阴性单数 → envoyée"
             ],
             [
+              "{k:Aussitôt} {v:arrivée} à la gare, Nadia a appelé ses parents.",
+              "一抵达车站，纳迪亚就给父母打了电话。",
+              "aussitôt + 过去分词随逻辑主语 Nadia 配合"
+            ],
+            [
+              "{k:Une fois} {v:rentrés} chez eux, les enfants ont raconté leur journée.",
+              "一回到家，孩子们就讲起一天的见闻。",
+              "une fois + 过去分词随逻辑主语 les enfants 配合"
+            ],
+            [
               "{k:D'ici à ce que} le pont {v:soit} réparé, la route reste déviée.",
               "在大桥修好之前，道路继续改道。",
               "d'ici à ce que + 虚拟式"
+            ],
+            [
+              "{k:À peine} {v:eut-il} franchi la porte {k:que} l'orage {v:éclata}.",
+              "他刚一迈进门，暴风雨便骤然袭来。",
+              "句首 À peine 引发书面主谓倒装，先过去时配简单过去时"
+            ],
+            [
+              "{k:D'ici qu'}il {v:revienne} de mission, son adjoint gère les urgences.",
+              "在他出差回来之前，副手负责处理紧急事务。",
+              "简写形式 d'ici que 同样接虚拟式，读到能认"
             ]
           ]
         },
         {
           "id": "ant-passe-anterieur-idioms",
           "tier": "detail",
-          "group": "书面压缩与固定表达",
-          "h": "文学先过去时配对与 après manger / dîner 固定说法",
-          "text": "在文学叙事中，主句使用简单过去时时，{k:dès que}、{k:aussitôt que}、{k:quand}、{k:après que} 后紧接其前瞬间完成的动作用先过去时（passé antérieur = avoir / être 的简单过去时 eut / fut + 过去分词，呼应 B2「简单过去时」）。另外，日常里的 {k:après manger}、{k:après dîner}、{k:après boire} 是少数保留不定式现在时的固定说法，不能类推到其他动词（不说 *après finir）。",
+          "group": "书面压缩与文学表达",
+          "h": "文学先过去时、超复合过去时与虚拟式未完成过去时",
+          "text": "阅读小说与正式文献时会遇到三类先时形式，读到能认即可：文学叙事中主句用简单过去时，{k:dès que}、{k:aussitôt que}、{k:quand}、{k:après que} 后紧接其前瞬间完成的动作配先过去时（eut / fut + 过去分词，呼应「愈过去时」与 B2「简单过去时」）；主句用复合过去时且强调某动作刚完成即刻引发主句时，从句偶见超复合过去时（a eu fini，呼应「复合过去时」「愈过去时」）；古典文学里过去主句后的 {k:avant que} 可配虚拟式未完成过去时（avant qu'elle ne revînt），现代法语改用虚拟式现在时。",
           "formula": [
             "文学：{k:dès que} / {k:après que} + {v:eut} / {v:fut} + 过去分词 , 主句简单过去时",
-            "少数固定说法：{k:après manger} / {k:après dîner}（不可类推到一般动词）"
+            "超复合：{k:dès que} + {v:a eu} + 过去分词 , 主句复合过去时 · 古典：{k:avant que} + 虚拟式未完成过去时"
           ],
           "ex": [
             [
@@ -7836,9 +7999,47 @@
               "先过去时 eut terminé 配简单过去时 ferma"
             ],
             [
+              "{k:Quand} la lettre {v:fut arrivée}, le messager repartit aussitôt.",
+              "信一送到，信使便立刻动身返回。",
+              "être 类先过去时 fut arrivée 配主语配合"
+            ],
+            [
+              "{k:Dès qu'}il {v:a eu fini} son discours, la salle a applaudi.",
+              "他一讲完话，全场便响起掌声。",
+              "超复合过去时 a eu fini 配复合过去时主句"
+            ],
+            [
+              "Il quitta la salle {k:avant qu'}elle ne {v:revînt}.",
+              "在她回来之前，他便离开大厅。",
+              "古典文学 avant que + 虚拟式未完成过去时，读到能认"
+            ]
+          ]
+        },
+        {
+          "id": "ant-apres-fixed-inf",
+          "tier": "advanced",
+          "group": "常用固定说法",
+          "h": "固定例外：après manger / dîner",
+          "text": "法语中 {k:après manger}、{k:après dîner}、{k:après boire} 是极少数可保留不定式现在时的固定饮食说法（同义的 après avoir mangé / dîné / bu 同样完全合法，不构成对错对立）。这类固定例外不能类推到普通动词：表达「干完活后、读完书后」仍须按主规则用 après + 不定式过去时（见「同主语『在……之后』」）。",
+          "formula": [
+            "少数固定说法：{k:après manger} / {k:après dîner} / {k:après boire}（同义不定式过去时同样合法）",
+            "普通动词不可类推，仍用 {k:après} + {v:avoir} / {v:être} + 过去分词"
+          ],
+          "ex": [
+            [
               "Nous faisons souvent une courte promenade {k:après dîner}.",
               "我们晚饭后常常短暂散步。",
               "après dîner 为少数固定说法"
+            ],
+            [
+              "Il préfère se reposer vingt minutes {k:après manger}.",
+              "他喜欢午饭后休息二十分钟。",
+              "après manger 与 après avoir mangé 均合法"
+            ],
+            [
+              "On ne conduit jamais {k:après boire}, ni {k:après avoir bu} plusieurs verres.",
+              "饮酒后不要开车，喝上几杯之后更不能开车。",
+              "après boire 属固定说法，不定式过去时同样合法"
             ]
           ]
         }
@@ -7894,7 +8095,7 @@
             [
               "直到",
               "{p:jusqu'à}",
-              "—",
+              "{k:en attendant de}",
               "{k:jusqu'à ce que} / {k:en attendant que}",
               "虚拟式"
             ],
@@ -7946,6 +8147,12 @@
       ],
       "pitfalls": [
         {
+          "wrong": "Je range mon bureau avant que je parte en congé.",
+          "right": "Je range mon bureau {k:avant de} {v:partir} en congé.",
+          "why": "前后两个动作主语相同（都是 je）。规范书面和考试中，同主语表「在……之前」用 avant de + 不定式，不用 avant que 重复主语。",
+          "tag": "ant-avant"
+        },
+        {
           "wrong": "Après finir son travail, il est rentré.",
           "right": "{k:Après} {v:avoir fini} son travail, il est rentré.",
           "why": "照中文「做完工作后」直接用了不定式现在时。après 后面按规范用不定式过去时，体现前一个动作先完成。",
@@ -7958,15 +8165,27 @@
           "tag": "ant-apres-inf-passe"
         },
         {
+          "wrong": "Après avoir lu le rapport, la décision a été prise vite.",
+          "right": "{k:Après} {v:avoir lu} le rapport, le comité a pris la décision vite.",
+          "why": "悬垂不定式错误：après + 不定式过去时的逻辑主语须与主句主语相同，不能让无生命的 la décision 充当「读报告」的主语。",
+          "tag": "ant-apres-inf-passe"
+        },
+        {
+          "wrong": "Il a téléphoné au moment que je sortais.",
+          "right": "Il a téléphoné {k:au moment où} je {v:sortais}.",
+          "why": "受 pendant que / avant que 类推把关系副词 où 写成了 que。表示时间点的固定结构须用 où（au moment où / le jour où）。",
+          "tag": "ant-simultaneite"
+        },
+        {
           "wrong": "Après s'être levé tôt, j'ai pris le premier train.",
           "right": "{k:Après} {c:m'}{v:être levé} tôt, j'ai pris le premier train.",
           "why": "代动词的不定式过去时照搬了词典形式 s'être。主句主语是 je，自反代词必须同步变为 m'。",
           "tag": "ant-apres-pronominal"
         },
         {
-          "wrong": "Quand tu finis tes devoirs, tu pourras sortir.",
-          "right": "Quand tu {v:auras fini} tes devoirs, tu pourras sortir.",
-          "why": "中文「等你做完作业」不标将来时态。法语说将来的先完成动作，quand 从句须配先将来时。",
+          "wrong": "Quand tu finis tes devoirs ce soir, tu pourras sortir.",
+          "right": "Quand tu {v:auras fini} tes devoirs ce soir, tu pourras sortir.",
+          "why": "ce soir 与主句简单将来时 pourras 指明动作在今晚将来先完成。规范书面和考试中，quand 从句用先将来时（auras fini）；口语里也听得到现在时或复合过去时。",
           "tag": "ant-tense-pairing"
         },
         {
@@ -7992,7 +8211,7 @@
         {
           "a": "Dès qu'il avait fini de dîner, il sortait se promener.",
           "b": "Dès qu'il aura fini de dîner, il sortira se promener.",
-          "d": "主句是未完成过去时（过去习惯），先完成动作用愈过去时；主句是将来的事，先完成动作用先将来时",
+          "d": "主句是未完成过去时（过去习惯），先完成动作用愈过去时；主句是将来的事，规范书面先完成动作用先将来时",
           "tag": "ant-tense-pairing"
         },
         {
@@ -8024,41 +8243,119 @@
         { "match": "Pense à éteindre ton téléphone avant entrer dans la salle d'examen.", "g": "ant-avant" },
         { "match": "Je vérifie mon passeport, puis je vais à l'aéroport.", "g": "ant-avant" },
         { "match": "Termine ce dossier avant de partir.", "g": "ant-avant" },
-        { "match": "Après la conférence, les chercheurs ont échangé leurs coordonnées.", "g": "ant-apres-inf-passe" },
-        { "match": "Aussitôt qu'elle a reçu la réponse, elle a prévenu toute l'équipe.", "g": "ant-apres-que-ind" },
+        {
+          "match": "Après la conférence, les chercheurs ont échangé leurs coordonnées.",
+          "g": "ant-apres-inf-passe",
+          "e": {
+            "Après de": "après 后面不加 de，接名词 la conférence 直接用介词 après"
+          }
+        },
+        {
+          "match": "Aussitôt qu'elle a reçu la réponse, elle a prévenu toute l'équipe.",
+          "g": "ant-apres-que-ind",
+          "e": {
+            "recevrait": "条件式现在时；主句 a prévenu 为过去时且 aussitôt que 叙述既成过去事实，不用条件式"
+          }
+        },
         { "match": "Après de lire attentivement le contrat, Lucas l'a signé.", "g": "ant-apres-inf-passe" },
         { "match": "Après avoir signé le bail, les nouveaux locataires ont récupéré les clés.", "g": "ant-apres-inf-passe" },
         { "match": "J'ai relu mes réponses, puis j'ai rendu ma copie.", "g": "ant-apres-inf-passe" },
-        { "match": "Pendant que les enfants dormaient, elle lisait tranquillement.", "g": "ant-simultaneite" },
+        {
+          "match": "Pendant que les enfants dormaient, elle lisait tranquillement.",
+          "g": "ant-simultaneite",
+          "e": {
+            "Jusqu'à ce que": "jusqu'à ce que 后须接虚拟式，不能接直陈式未完成过去时 dormaient"
+          }
+        },
         { "match": "Il a téléphoné au moment où je sortais.", "g": "ant-simultaneite" },
-        { "match": "Tandis que tu faisais la queue au guichet, je gardais les valises sur le quai.", "g": "ant-simultaneite" },
+        {
+          "match": "Tandis que tu faisais la queue au guichet, je gardais les valises sur le quai.",
+          "g": "ant-simultaneite",
+          "e": {
+            "ferais": "条件式现在时；主句 je gardais 为过去时且 tandis que 陈述过去同时发生的事实，不用条件式"
+          }
+        },
         { "match": "Tandis que je conduisais sur l'autoroute, ma sœur suivait l'itinéraire sur la carte.", "g": "ant-simultaneite" },
         { "match": "Pendant que tu fasses la vaisselle, je range le salon.", "g": "ant-simultaneite" },
         { "match": "Lorsque je suis entré dans la bibliothèque, tout le monde travaillait en silence.", "g": "ant-simultaneite" },
         { "match": "Attends-moi ici jusqu'à ce que je revienne.", "g": "ant-jusqua-depuis" },
-        { "match": "Depuis qu'il a déménagé, on ne le voit plus.", "g": "ant-jusqua-depuis" },
-        { "match": "Je lis un peu en attendant que le dîner soit prêt.", "g": "ant-jusqua-depuis" },
+        {
+          "match": "Depuis qu'il a déménagé, on ne le voit plus.",
+          "g": "ant-jusqua-depuis",
+          "e": {
+            "Avant qu'": "avant que 后须接虚拟式，不能接直陈式复合过去时 a déménagé",
+            "Jusqu'à ce qu'": "jusqu'à ce que 后须接虚拟式，不能接直陈式复合过去时 a déménagé"
+          }
+        },
+        {
+          "match": "Je lis un peu en attendant que le dîner soit prêt.",
+          "g": "ant-jusqua-depuis",
+          "h": "规范书面语（表示「在等待……期间」）",
+          "e": {
+            "après que": "按提示的规范书面语要求，après que 后接直陈式，且意思为「在……之后」不表等待期间（仅日常口语偶见虚拟式）"
+          }
+        },
         { "match": "Depuis qu'elle vit à Bordeaux, elle va souvent à la mer le week-end.", "g": "ant-jusqua-depuis" },
         { "match": "Je reste dans le couloir en attendant que le bureau soit libre.", "g": "ant-jusqua-depuis" },
         { "match": "Le musée reste ouvert jusqu'à que tous les visiteurs soient sortis.", "g": "ant-jusqua-depuis" },
         { "match": "Nous avons discuté jusqu'à la fermeture du restaurant.", "g": "ant-jusqua-depuis" },
-        { "match": "Une fois que tu auras lu ce livre, prête-le-moi.", "g": "ant-tense-pairing" },
+        {
+          "match": "Une fois que tu auras lu ce livre, prête-le-moi.",
+          "g": "ant-tense-pairing",
+          "e": {
+            "lirais": "条件式现在时；主句 prête-le-moi 是面向将来的祈使句且 une fois que 表既定将来顺序，不用条件式"
+          }
+        },
         { "match": "Chaque matin, dès qu'elle a préparé son thé, elle ouvre les volets.", "g": "ant-tense-pairing" },
-        { "match": "Quand nous étions enfants, une fois que nous avions fini nos devoirs, nous allions jouer dans le jardin.", "g": "ant-tense-pairing" },
-        { "match": "Dès qu'elle eut ouvert l'enveloppe, elle reconnut l'écriture de son grand-père.", "g": "ant-passe-anterieur-idioms" },
+        {
+          "match": "Quand nous étions enfants, une fois que nous avions fini nos devoirs, nous allions jouer dans le jardin.",
+          "g": "ant-tense-pairing",
+          "e": {
+            "aurons fini": "先将来时；前文 Quand nous étions enfants 及主句 allions 标明过去习惯，不能用先将来时"
+          }
+        },
+        {
+          "match": "Dès qu'elle eut ouvert l'enveloppe, elle reconnut l'écriture de son grand-père.",
+          "g": "ant-passe-anterieur-idioms",
+          "e": {
+            "ouvrait": "未完成过去时不用于搭配主句简单过去时 reconnut 表示紧接其前瞬间完成的动作，书面语须配先过去时"
+          }
+        },
         { "match": "Quand j'habitais à Lyon, dès que j'avais terminé mon cours, je passais à la librairie.", "g": "ant-tense-pairing" },
         { "match": "Chaque été, une fois que nous avons récolté les tomates, ma grand-mère préparait de la sauce.", "g": "ant-tense-pairing" },
-        { "match": "Vous signerez le contrat, puis vous recevrez votre badge d'accès.", "g": "ant-tense-pairing" },
+        {
+          "match": "Vous signerez le contrat, puis vous recevrez votre badge d'accès.",
+          "g": "ant-apres-que-ind",
+          "h": "用 Une fois que 开头合并成一句（从句用先将来时强调先签完）：Une fois que …"
+        },
         { "match": "Tant que tu n'auras pas fini tes devoirs, tu ne sortiras pas.", "g": "ant-other-ind-conjs" },
-        { "match": "Une fois le dîner terminé, nous sommes sortis.", "g": "ant-une-fois-dici" },
+        {
+          "match": "Une fois le dîner terminé, nous sommes sortis.",
+          "g": "ant-une-fois-dici",
+          "e": {
+            "terminant": "现在分词；Une fois + 名词 le dîner 压缩结构须接过去分词表示先完成，不用现在分词"
+          }
+        },
         { "match": "D'ici à ce que le nouveau bâtiment soit inauguré, les cours auront lieu dans l'annexe.", "g": "ant-une-fois-dici" },
         { "match": "Maintenant que vous savez toute la vérité, quelle décision allez-vous prendre ?", "g": "ant-other-ind-conjs", "z": "既然您现在知道整个真相，您打算做什么决定？" },
         { "match": "Chaque fois qu'il vient à Strasbourg, il passe saluer son ancien professeur.", "g": "ant-other-ind-conjs" },
         { "match": "Une fois la lettre envoyée, il s'est senti soulagé.", "g": "ant-une-fois-dici" },
         { "match": "À mesure que le soleil disparaît, la température baisse rapidement.", "g": "ant-other-ind-conjs" },
         { "match": "Quand la décision a été prise, le comité a publié un communiqué.", "g": "ant-une-fois-dici" },
-        { "match": "Après avoir fini son travail, il est allé courir.", "g": "ant-apres-inf-passe" },
-        { "match": "Après avoir vérifié tous les chiffres, la comptable a transmis le bilan.", "g": "ant-apres-inf-passe" },
+        {
+          "match": "Après avoir fini son travail, il est allé courir.",
+          "g": "ant-apres-inf-passe",
+          "e": {
+            "fini": "介词 Après 后不能省略助动词 avoir，不定式过去时须完整写成 avoir fini"
+          }
+        },
+        {
+          "match": "Après avoir vérifié tous les chiffres, la comptable a transmis le bilan.",
+          "g": "ant-apres-inf-passe",
+          "e": {
+            "vérifié": "介词 Après 后缺少助动词 avoir，不定式过去时须写成 avoir vérifié"
+          }
+        },
         { "match": "Après avoir consulté son médecin, Julien a décidé de ralentir le rythme.", "g": "ant-apres-inf-passe" },
         { "match": "Après fermer les fenêtres, nous avons coupé le chauffage.", "g": "ant-apres-inf-passe" },
         { "match": "Après avoir bu un café serré, Marc s'est remis au travail.", "g": "ant-apres-inf-passe" },
@@ -8068,28 +8365,135 @@
         { "match": "Après être descendu du train, Amélie a immédiatement appelé sa mère.", "g": "ant-apres-inf-passe" },
         { "match": "Après être restés deux heures dans les embouteillages, mes collègues sont enfin arrivés.", "g": "ant-apres-inf-passe" },
         { "match": "Mes sœurs sont allées au marché, puis elles ont préparé le déjeuner.", "g": "ant-apres-inf-passe" },
-        { "match": "Le journaliste a publié l'article après que le ministre a fait sa déclaration.", "g": "ant-apres-que-ind" },
+        {
+          "match": "Le journaliste a publié l'article après que le ministre a fait sa déclaration.",
+          "g": "ant-apres-que-ind",
+          "h": "faire，规范书面语",
+          "y": "规范书面和考试中 après que 后接直陈式（口语偶见虚拟式）；过去已完成的动作 → a fait",
+          "e": {
+            "ait fait": "虚拟式过去时；按提示的规范书面语要求，après que 后接直陈式，不用虚拟式",
+            "fasse": "虚拟式现在时；按提示的规范书面语要求，après que 后接直陈式，且声明先于刊发完成"
+          }
+        },
         { "match": "Prévenez-moi avant que le livreur parte.", "g": "ant-avant" },
-        { "match": "La bibliothécaire ferme les portes après que le dernier lecteur est parti.", "g": "ant-apres-que-ind" },
-        { "match": "Le quartier redevient calme après que les touristes soient partis.", "g": "ant-apres-que-ind", "z": "游客离开以后，这个街区又恢复宁静。" },
+        {
+          "match": "La bibliothécaire ferme les portes après que le dernier lecteur est parti.",
+          "g": "ant-apres-que-ind",
+          "h": "partir，规范书面语",
+          "y": "规范书面和考试中 après que 后接直陈式（口语偶见虚拟式）；主句 ferme 是现在时，先完成的动作配复合过去时 → est parti"
+        },
+        {
+          "match": "Le quartier redevient calme après que les touristes soient partis.",
+          "g": "ant-apres-que-ind",
+          "h": "按规范书面语与考试要求修改划线处",
+          "z": "游客离开以后，这个街区又恢复宁静。",
+          "y": "规范书面和考试中 après que 后接直陈式（口语偶见虚拟式）；主句 redevient 是现在时 → 改用复合过去时 sont partis"
+        },
         { "match": "Nous avons quitté le quai après que le train est parti.", "g": "ant-apres-que-ind" },
-        { "match": "Ferme les volets avant qu'il ne pleuve.", "g": "ant-avant-ne-expletif" },
+        {
+          "match": "Ferme les volets avant qu'il ne pleuve.",
+          "g": "ant-avant-ne-expletif",
+          "e": {
+            "ne pleuve pas": "avant que 后的赘词 ne 不表否定，加上 pas 变成真正否定（「趁还没不下雨」），与主句 Ferme les volets 句意相反"
+          }
+        },
         { "match": "Parle-lui franchement avant qu'il n'apprenne la nouvelle par quelqu'un d'autre.", "g": "ant-avant-ne-expletif" },
         { "match": "Rappelle ton frère avant qu'il ne parte en voyage.", "g": "ant-avant-ne-expletif" },
         { "match": "Nous devons rentrer avant que le brouillard ne devienne trop épais.", "g": "ant-avant-ne-expletif" },
         { "match": "Explique-lui la situation avant qu'elle ne prenne pas une mauvaise décision.", "g": "ant-avant-ne-expletif" },
         { "match": "Dès qu'il aura son diplôme, il cherchera du travail.", "g": "ant-tense-pairing" },
-        { "match": "Quand tu seras à Paris la semaine prochaine, passe prendre un café chez moi.", "g": "ant-tense-pairing" },
+        {
+          "match": "Quand tu seras à Paris la semaine prochaine, passe prendre un café chez moi.",
+          "g": "ant-tense-pairing",
+          "h": "être，规范书面语",
+          "y": "la semaine prochaine 指将来的事，规范书面和考试中 quand 后配将来时 seras（口语偶见现在时）",
+          "e": {
+            "es": "直陈式现在时；按提示的规范书面语要求，la semaine prochaine 指将来的事，quand 后用将来时，不用现在时"
+          }
+        },
         { "match": "Dès que nous recevrons les résultats, nous vous contacterons.", "g": "ant-tense-pairing" },
-        { "match": "Quand tu verras Paul demain, transmets-lui mes amitiés.", "g": "ant-tense-pairing" },
-        { "match": "Une fois que tu finis cet exercice, nous passerons à la suite.", "g": "ant-tense-pairing" },
+        {
+          "match": "Quand tu verras Paul demain, transmets-lui mes amitiés.",
+          "g": "ant-tense-pairing",
+          "h": "voir，规范书面语"
+        },
+        {
+          "match": "Une fois que tu finis cet exercice, nous passerons à la suite.",
+          "g": "ant-tense-pairing",
+          "h": "按规范书面语与考试要求修改划线处（强调先做完，用先将来时）",
+          "y": "主句 passerons 是将来时，按提示用先将来时强调先做完（口语里也听得到现在时或复合过去时；若仅陈述将来事件，简单将来时 finiras 也可）→ auras fini"
+        },
         { "match": "Quand le printemps reviendra, nous planterons des fleurs sur le balcon.", "g": "ant-tense-pairing" },
-        { "match": "Après s'être douchée, Marie est sortie.", "g": "ant-apres-pronominal" },
-        { "match": "Après nous être perdus dans la vieille ville, nous avons demandé notre chemin.", "g": "ant-apres-pronominal" },
+        {
+          "match": "Après s'être douchée, Marie est sortie.",
+          "g": "ant-apres-pronominal",
+          "e": {
+            "s'avoir douché": "代词式动词 se doucher 在复合时态和不定式过去时中以 être 作助动词，不用 avoir",
+            "être se douchée": "Après 后代词式动词不定式过去时的自反代词 se 须放在助动词 être 之前（s'être douchée）"
+          }
+        },
+        {
+          "match": "Après nous être perdus dans la vieille ville, nous avons demandé notre chemin.",
+          "g": "ant-apres-pronominal",
+          "e": {
+            "être nous perdus": "Après 后代词式动词不定式过去时的自反代词 nous 须放在助动词 être 之前",
+            "nous avoir perdus": "代词式动词 se perdre 在不定式过去时中以 être 作助动词，不用 avoir"
+          }
+        },
         { "match": "Après t'être reposé un moment, tu te sentiras beaucoup mieux.", "g": "ant-apres-pronominal" },
         { "match": "Après s'être levé très tôt, j'ai pu prendre le premier train.", "g": "ant-apres-pronominal" },
         { "match": "Après m'être préparé en cinq minutes, je suis descendu ouvrir la porte.", "g": "ant-apres-pronominal" },
-        { "match": "Elle s'est inscrite au cours, puis elle a reçu le programme.", "g": "ant-apres-pronominal" }
+        { "match": "Elle s'est inscrite au cours, puis elle a reçu le programme.", "g": "ant-apres-pronominal" },
+        { "match": "Je range mon bureau avant que je parte en congé.", "g": "ant-avant" },
+        { "match": "Vous ne pouvez pas conduire seul avant d'avoir obtenu votre permis définitif.", "g": "ant-avant" },
+        { "match": "Nous devons vider cette pièce avant que les déménageurs soient arrivés.", "g": "ant-avant" },
+        { "match": "Hier soir, elle a fermé la boutique avant que l'orage éclate.", "g": "ant-avant" },
+        { "match": "Relis bien ce message avant d'envoyer ta candidature.", "g": "ant-avant" },
+        { "match": "Après avoir relu attentivement le dossier, le directeur a signé le contrat.", "g": "ant-apres-inf-passe" },
+        { "match": "Après ne pas avoir dormi pendant le vol, Clara a pris un taxi dès sa sortie de l'aéroport.", "g": "ant-apres-inf-passe" },
+        { "match": "Après avoir ne pas compris la consigne, l'élève a posé une question.", "g": "ant-apres-inf-passe" },
+        { "match": "Dans un texte soutenu : « Après n'avoir pas relu son discours, l'orateur a hésité. »", "g": "ant-apres-inf-passe" },
+        { "match": "Il a téléphoné au moment que je fermais la porte.", "g": "ant-simultaneite" },
+        { "match": "Le jour que nous sommes arrivés à Lyon, la ville préparait la fête des Lumières.", "g": "ant-simultaneite" },
+        { "match": "Nadia adore les romans historiques, tandis que son frère préfère les essais scientifiques.", "g": "ant-simultaneite" },
+        { "match": "Mon frère adore le ski alpin, alors que je préfère les randonnées d'été.", "g": "ant-simultaneite" },
+        { "match": "Léo écoute des podcasts en préparant le dîner.", "g": "ant-simultaneite" },
+        { "match": "Nous avons gardé un silence complet pendant toute la projection du film.", "g": "ant-simultaneite" },
+        { "match": "Nous marchions tranquillement dans le parc quand un orage violent a éclaté.", "g": "ant-simultaneite" },
+        { "match": "Les spectateurs ont patienté jusqu'au moment où le rideau s'est levé.", "g": "ant-jusqua-depuis" },
+        { "match": "Je relis le programme en attendant de rencontrer le jury.", "g": "ant-jusqua-depuis" },
+        { "match": "Installe-toi au salon le temps que je fasse chauffer l'eau.", "g": "ant-jusqua-depuis" },
+        { "match": "Depuis qu'elle a obtenu son diplôme l'an dernier, elle dirige ce laboratoire.", "g": "ant-jusqua-depuis" },
+        { "match": "Nous travaillons sur ce projet depuis le mois de mars.", "g": "ant-jusqua-depuis" },
+        { "match": "Après s'être parlé pendant une heure, les deux collègues ont réglé le malentendu.", "g": "ant-apres-pronominal" },
+        { "match": "Après s'être lavé les mains, Camille a préparé la salade.", "g": "ant-apres-pronominal" },
+        { "match": "Nous avons quitté la salle après que le président a conclu son discours.", "g": "ant-apres-que-ind" },
+        { "match": "Dès que la directrice a validé le budget ce matin, l'équipe a lancé les commandes.", "g": "ant-apres-que-ind" },
+        { "match": "À l'oral, on entend parfois : « On est sortis après que la pluie ait cessé. »", "g": "ant-apres-que-ind" },
+        { "match": "Hier matin, dès que le professeur est entré dans la salle, les étudiants se sont tus.", "g": "ant-tense-pairing" },
+        { "match": "Hier, quand nous sommes entrés dans la salle, la réunion avait déjà commencé depuis un quart d'heure.", "g": "ant-tense-pairing" },
+        { "match": "À l'époque, quand ils avaient terminé la moisson, tout le village organisait une fête.", "g": "ant-tense-pairing" },
+        { "match": "À l'oral, un ami te dit : « Quand tu finis cet appel ce soir, on dînera ensemble. »", "g": "ant-tense-pairing" },
+        { "match": "À l'oral, un ami te dit : « Quand tu as fini de ranger ce soir, on sortira dîner. »", "g": "ant-tense-pairing" },
+        { "match": "Au fur et à mesure que le brouillard disparaît, la vallée devient visible.", "g": "ant-other-ind-conjs" },
+        { "match": "Dès l'ouverture des portes à neuf heures, les visiteurs se sont pressés dans le hall.", "g": "ant-other-ind-conjs" },
+        { "match": "Nous avons abordé ce sujet lors de la conférence de mardi dernier.", "g": "ant-other-ind-conjs" },
+        { "match": "Tant que vous suivrez ce traitement cet hiver, vous devrez éviter les efforts intenses.", "g": "ant-other-ind-conjs" },
+        { "match": "Rentrons à la maison avant qu'il fasse nuit noire.", "g": "ant-avant-ne-expletif" },
+        { "match": "Dépêche-toi de fermer le portail avant que le chien ne sorte dans la rue.", "g": "ant-avant-ne-expletif" },
+        { "match": "Aussitôt arrivée à la gare de Lyon, Claire a prévenu son équipe.", "g": "ant-une-fois-dici" },
+        { "match": "Une fois rentrées de leur voyage en Bretagne, les deux sœurs ont trié leurs photos.", "g": "ant-une-fois-dici" },
+        { "match": "À peine avait-elle ouvert la fenêtre que la pluie s'est mise à tomber.", "g": "ant-une-fois-dici" },
+        { "match": "Dans un roman : « À peine eut-il refermé la porte que le téléphone sonna. »", "g": "ant-une-fois-dici" },
+        { "match": "D'ici que le rapport définitif soit publié en juin, le comité maintient les mesures actuelles.", "g": "ant-une-fois-dici" },
+        { "match": "Dans un roman : « Aussitôt qu'elle fut sortie du salon, il verrouilla la porte. »", "g": "ant-passe-anterieur-idioms" },
+        { "match": "Dès qu'il a eu terminé son discours, toute la salle a applaudi.", "g": "ant-passe-anterieur-idioms" },
+        { "match": "Dans un récit au passé composé : « Une fois qu'elle a eu rangé ses affaires, elle est partie. »", "g": "ant-passe-anterieur-idioms" },
+        { "match": "Dans un roman du XIXe siècle : « Il s'était éloigné avant qu'elle ne revînt. »", "g": "ant-passe-anterieur-idioms" },
+        { "match": "Chaque soir en été, nous faisons un tour dans le quartier après dîner.", "g": "ant-apres-fixed-inf" },
+        { "match": "Dans cette campagne de prévention, on rappelle qu'il ne faut pas conduire après boire.", "g": "ant-apres-fixed-inf" },
+        { "match": "En vacances, nous prenons volontiers un café sur la terrasse après manger.", "g": "ant-apres-fixed-inf" },
+        { "match": "En rentrant du bureau, Paul s'est reposé après travailler toute la journée.", "g": "ant-apres-fixed-inf" }
       ]
     },
     "interrogation": {
