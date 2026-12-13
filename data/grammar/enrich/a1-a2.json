@@ -13129,6 +13129,11 @@
               "Le train part bientôt : {v:dépêche}-{c:toi} de boucler ta valise !",
               "火车很快要开了：快把你的行李箱收拾好！",
               "肯定命令式后置加连字符，te 变为重读形式 toi"
+            ],
+            [
+              "{v:Repose}-{c:toi} un peu, mais {k:ne} {c:te} couche {k:pas} trop tard !",
+              "稍微休息一下，但别睡得太晚！",
+              "肯定命令式用重读 toi；否定命令式回动词前并恢复弱式 te"
             ]
           ]
         },
@@ -13833,7 +13838,7 @@
         { "match": "Ce mensonge me révolte : je le hais profondément.", "g": "obj-cod-basic" },
         { "match": "J'ai déposé ma candidature hier et le jury l'a acceptée ce matin.", "g": "obj-cod-basic" },
         { "match": "Tu connais le gâteau de cette pâtisserie ? — Oui, je le trouve délicieux.", "g": "obj-cod-basic" },
-        { "match": "Ce courriel de la mairie est urgent : j'y réponds avant midi.", "g": "obj-coi-basic" },
+        { "match": "Cet atelier de photographie a lieu samedi : nous y participons dès le matin.", "g": "obj-coi-basic" },
         { "match": "Cette pièce de théâtre t'a plu ? La recommandes-tu à tes collègues ?", "g": "obj-place-simple-compound" },
         { "match": "Ton voisin t'a écrit lundi : lui as-tu déjà répondu ?", "g": "obj-place-simple-compound" },
         { "match": "Ne l'avez-vous pas encore lu ?", "g": "obj-place-simple-compound" },
@@ -13847,7 +13852,7 @@
         { "match": "Viens nous aider dans la cuisine !", "g": "obj-place-imp" },
         { "match": "Le vacarme dans la rue empêche les voisins de dormir : il les empêche aussi de travailler.", "g": "obj-cod-traps" },
         { "match": "Paul est quelqu'un de très honnête : tout le monde le croit sur parole.", "g": "obj-cod-traps" },
-        { "match": "Cette vieille légende est poétique, mais les historiens n'y croient pas.", "g": "obj-cod-traps" },
+        { "match": "Les contes parlent souvent de la magie, mais les scientifiques n'y croient pas.", "g": "obj-cod-traps" },
         { "match": "Les stagiaires hésitent encore sur le plan : la cheffe leur conseille de suivre le modèle.", "g": "obj-coi-special-verbs" },
         { "match": "La nouvelle bibliothécaire est très disponible : les lecteurs s'adressent volontiers à elle.", "g": "obj-penser-a-tonic" },
         { "match": "— Tu aimes le fromage de chèvre ? — Oui, j'aime ça depuis l'enfance.", "g": "obj-generic-ca" },
@@ -13901,7 +13906,8 @@
         { "match": "C'est la que le jury a choisie pour ce poste, pas son collègue.", "g": "obj-special-constructions" },
         { "match": "Les stagiaires doivent connaître le règlement : le directeur leur fait lire la charte entière.", "g": "obj-faire-laisser-place" },
         { "match": "Cette lettre délicate, le directeur la laisse relire à son adjoint avant l'envoi.", "g": "obj-faire-laisser-place" },
-        { "match": "— Êtes-vous les responsables de ce colloque ? — Oui, nous les sommes.", "g": "obj-ellipsis-and-predicates" }
+        { "match": "— Êtes-vous les responsables de ce colloque ? — Oui, nous les sommes.", "g": "obj-ellipsis-and-predicates" },
+        { "match": "Tu as encore une heure avant le départ : ne te dépêche pas inutilement !", "g": "obj-place-imp" }
       ]
     },
     "y-en": {
@@ -14274,6 +14280,11 @@
               "Tu veux découvrir l'Alsace ? {v:Va} en train jusqu'à Strasbourg !",
               "你想游览阿尔萨斯吗？坐火车去斯特拉斯堡吧！",
               "en train 的 en 是介词，va 不补 -s 也不加连字符"
+            ],
+            [
+              "La bibliothèque est très calme ce matin : {v:va} y préparer ton exposé !",
+              "今天早上图书馆很安静：去那里准备你的报告吧！",
+              "y 属于下层不定式 préparer 的补语，不是命令式 va 的宾语，va 不补 -s 也不加连字符"
             ]
           ]
         },
@@ -14363,6 +14374,11 @@
               "Nadia répare des vélos depuis dix ans : elle s'{c:y} connaît en mécanique.",
               "娜迪亚修了十年自行车：她在机械方面很内行。",
               "s'y connaître en（在某领域内行）固化用 y"
+            ],
+            [
+              "Malgré le manque de temps, Claire s'{c:en} est très bien sortie.",
+              "尽管时间紧张，克莱尔还是应付得非常出色。",
+              "s'en sortir（应付过来、渡过难关）中的 en 已固化"
             ]
           ]
         },
@@ -14846,7 +14862,7 @@
         { "match": "— Penses-tu que la réunion sera reportée ? — Non, je ne crois pas.", "g": "en-literary-and-boundaries" },
         { "match": "Il commence à pleuvoir fort : vas-t'en vite avant l'averse !", "g": "yen-imp-no-s-boundary" },
         { "match": "Mon grand-père me manque beaucoup : cette nuit encore, j'ai rêvé de lui.", "g": "en-person-boundary" },
-        { "match": "Lyon est une ville superbe : Marc en revient à l'instant, tandis que nous y retournons dès vendredi.", "g": "y-place-and-a-thing" },
+        { "match": "Lyon est une ville superbe : Marc est déjà de retour parmi nous après son séjour ; il en revient à l'instant, tandis que nous y retournons dès vendredi.", "g": "y-place-and-a-thing" },
         { "match": "Dans la phrase « En rentrant du travail, elle en parle à son mari », « En rentrant » est un gérondif et le second « en » est un pronom qui remplace « du travail ».", "g": "en-de-partitif-place" },
         { "match": "Cette conférence sur le climat est gratuite : nous allons y assister ensemble.", "g": "yen-position-neg" },
         { "match": "Vous devez en acheter deux.", "g": "yen-position-neg" },
@@ -14857,7 +14873,8 @@
         { "match": "À l'oral familier : « Tu viendrais à cette exposition ? — Si j'étais libre samedi, j'y irais avec plaisir. »", "g": "yen-register-variants" },
         { "match": "À l'oral familier : « Tu penses encore à ton ancien camarade de classe ? — Oui, j'y pense parfois. »", "g": "yen-register-variants" },
         { "match": "À l'oral familier : « Il pleut toute la journée ? Tant pis, il s'en fiche complètement ! »", "g": "yen-register-variants" },
-        { "match": "— Êtes-vous les auteurs de cette étude ? — Oui, nous les sommes.", "g": "en-literary-and-boundaries" }
+        { "match": "— Êtes-vous les auteurs de cette étude ? — Oui, nous les sommes.", "g": "en-literary-and-boundaries" },
+        { "match": "Cette salle d'étude est libre tout l'après-midi : vas-y réviser tes notes !", "g": "yen-imp-no-s-boundary" }
       ]
     },
     "comparatif": {

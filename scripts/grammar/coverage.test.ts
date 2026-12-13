@@ -1786,8 +1786,8 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
     { k?: string; s: string; x?: unknown[]; y?: string; h?: string; z?: string }[]
   >;
   const newCount = BATCH_5A.reduce((n, id) => n + (rawNew[id]?.length ?? 0), 0);
-  // Expanded from 150 to 181 (<= 200) in R3/R4 rework so every enumerated form and discrimination claim has a dedicated drill.
-  assert.equal(newCount, 181, `batch 5a new drills count drifted: ${newCount}`);
+  // Expanded from 150 to 183 (<= 200) across R3/R4 reworks so every enumerated form and discrimination claim has a dedicated drill.
+  assert.equal(newCount, 183, `batch 5a new drills count drifted: ${newCount}`);
   assert.ok(newCount >= 100 && newCount <= 200, `batch 5a new drills ${newCount} not in 100..200`);
   assert.ok((rawNew["pronoms-objet"]?.length ?? 0) >= 35);
   assert.ok((rawNew["y-en"]?.length ?? 0) >= 35);
@@ -2089,4 +2089,47 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
       assert.equal(orderRight(d, alt), true, `${id}: legal alt rejected for ${stem}: ${alt.join(" ")}`);
     }
   }
+
+  // 8. Choice drill elision guard (R16) & R14/R15 regression guards
+  const PRE_APOS_RE = /(?:^|\s|—\s*|[«(])(?:j|n|l|m|t|s|d|c|qu)['’]$/iu;
+  const VOWEL_OR_H_RE = /^[aeéèêëiîïoôuùûüyh]/iu;
+  const PRE_ELIDABLE_RE = /(?:^|\s)(?:je|ne|me|te|se|le|la|de|que|ce)\s+$/iu;
+  const VOWEL_RE = /^[aeéèêëiîïoôuùûüy]/iu;
+  for (const id of BATCH_5A) {
+    const pt = data.points.find((p) => p.id === id)!;
+    for (const d of pt.drills) {
+      if (d.k !== "c") continue;
+      const before = d.s.slice(0, d.b[0]);
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        if (PRE_APOS_RE.test(before)) {
+          assert.match(opt, VOWEL_OR_H_RE, `${id}: elision apostrophe outside blank clashes with consonant option ${opt} in ${d.s}`);
+        }
+      }
+    }
+    for (const raw of rawNew[id] ?? []) {
+      if ((raw.k ?? "c") !== "c") continue;
+      const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(raw.s);
+      assert.ok(m, `${id}: invalid choice brackets in ${raw.s}`);
+      const before = m[1];
+      for (const [opt] of (raw.x ?? []) as [string, string][]) {
+        if (PRE_ELIDABLE_RE.test(before)) {
+          assert.doesNotMatch(opt, VOWEL_RE, `${id}: un-elided word before blank clashes with vowel option ${opt} in ${raw.s}`);
+        }
+      }
+    }
+  }
+  const r14 = yenPt.drills.find(
+    (d) =>
+      d.k === "c" &&
+      d.s === "Lyon est une ville superbe : Marc est déjà de retour parmi nous après son séjour ; il en revient à l'instant, tandis que nous y retournons dès vendredi.",
+  );
+  assert.ok(r14 && r14.k === "c", "R14 drill with visible origin anchor must exist");
+  assert.ok((r14.e?.["y"] ?? "").includes("déjà de retour parmi nous"), "R14 y distractor must cite visible origin anchor");
+  const r15 = poPt.drills.find(
+    (d) => d.k === "c" && d.s === "Cet atelier de photographie a lieu samedi : nous y participons dès le matin.",
+  );
+  assert.ok(r15 && r15.k === "c", "R15 inanimate à-thing drill must exist");
+  assert.equal(r15.o.includes("lui"), false, "R15 drill must not use lui as distractor");
 });

@@ -25,25 +25,25 @@
         "g": "obj-cod-basic"
       },
       {
-        "s": "Tu connais le gâteau de cette pâtisserie ? — Oui, je [le] trouve délicieux.",
+        "s": "Tu connais le gâteau de cette pâtisserie ? — Oui, [je le] trouve délicieux.",
         "x": [
-          ["en", "前文 le gâteau 是带定冠词的特指名词，不是部分或不定名词，不用 en"],
-          ["lui", "trouver qqch 直接接宾语，不能用间接宾语代词 lui 替代 le gâteau"],
-          ["y", "trouver qqch 不带介词 à，不能用 y 替代特指直宾 le gâteau"]
+          ["j'en", "前文 le gâteau 是带定冠词的特指名词，不是部分或不定名词，不用 en"],
+          ["je lui", "trouver qqch 直接接宾语，不能用间接宾语代词 lui 替代 le gâteau"],
+          ["j'y", "trouver qqch 不带介词 à，不能用 y 替代特指直宾 le gâteau"]
         ],
         "z": "你吃过这家糕点店的招牌蛋糕吗？——吃过，我觉得它很美味。",
-        "y": "le gâteau 是定指阳性单数直接宾语，用 le 替代（区别于不定 / 部分冠词用 en）→ le",
+        "y": "le gâteau 是定指阳性单数直接宾语，用 le 替代（区别于不定 / 部分冠词用 en）→ je le",
         "g": "obj-cod-basic"
       },
       {
-        "s": "Ce courriel de la mairie est urgent : j'[y] réponds avant midi.",
+        "s": "Cet atelier de photographie a lieu samedi : nous [y participons] dès le matin.",
         "x": [
-          ["lui", "前文 ce courriel de la mairie 是事物而非人，répondre à + 事物默认用 y 而非指人的 lui"],
-          ["le", "répondre 须通过介词 à 引出宾语（répondre à un courriel），不能用直接宾语代词 le"],
-          ["en", "répondre 搭配介词 à 而非 de，不能用替代 de 的 en"]
+          ["le participons", "participer à cet atelier 通过介词 à 引出活动对象，不能用直接宾语代词 le"],
+          ["en participons", "participer 固定搭配介词 à（participer à cet atelier）而非 de，不能用替代 de 的 en"],
+          ["participons-y", "后半句主语为 nous（陈述句而非肯定命令式），代词 y 须前置在动词 participons 前面，不能后置加连字符"]
         ],
-        "z": "市政府发来的这封邮件很急：我中午前就回复它。",
-        "y": "répondre à + 事物（ce courriel）默认用 y 替代，区别于 répondre à + 人用 lui / leur → y",
+        "z": "这场摄影工作坊周六举行：我们一早就去参加。",
+        "y": "participer à + 事物 / 活动（cet atelier de photographie）用 y 替代并置于动词前 → y participons",
         "g": "obj-coi-basic"
       },
       {
@@ -89,14 +89,14 @@
         "g": "obj-place-inf"
       },
       {
-        "s": "Ce dossier était dense : merci de [l'avoir relu] avant la séance.",
+        "s": "Ce dossier était dense : merci [de l'avoir relu] avant la séance.",
         "x": [
-          ["avoir l'relu", "过去不定式中宾语代词 l' 须放在助动词 avoir 前，不能插在 avoir 与过去分词之间"],
-          ["avoir relu le", "过去不定式的宾语代词不能放在过去分词 relu 后面，须置于 avoir 前并省音"],
-          ["lui avoir relu", "relire qqch 直接接宾语，ce dossier 是直宾，不能用间接宾语代词 lui"]
+          ["d'avoir l'relu", "过去不定式中宾语代词 l' 须放在助动词 avoir 前，不能插在 avoir 与过去分词之间"],
+          ["d'avoir relu le", "过去不定式的宾语代词不能放在过去分词 relu 后面，须置于 avoir 前并省音"],
+          ["de lui avoir relu", "relire qqch 直接接宾语，ce dossier 是直宾，不能用间接宾语代词 lui"]
         ],
         "z": "这份材料内容密集：感谢您在开会前重读了一遍。",
-        "y": "过去不定式中，宾语代词置于不定式助动词 avoir / être 前并按规则省音 → l'avoir relu",
+        "y": "过去不定式中，宾语代词置于不定式助动词 avoir / être 前并按规则省音 → de l'avoir relu",
         "g": "obj-place-inf"
       },
       {
@@ -181,14 +181,14 @@
         "g": "obj-cod-traps"
       },
       {
-        "s": "Cette vieille légende est poétique, mais les historiens n'[y] croient pas.",
+        "s": "Les contes parlent souvent de la magie, mais les scientifiques [n'y] croient pas.",
         "x": [
-          ["la", "croire à une légende（相信某事物存在）搭配介词 à，不能用直接宾语代词 la"],
-          ["lui", "前文 cette vieille légende 是抽象事物且搭配 croire à，不用指人的间接宾语 lui"],
-          ["en", "croire à 搭配介词 à 而非 de，不能用 en 替代 cette vieille légende"]
+          ["ne la", "表示「相信某抽象事物（la magie）的存在」用 croire à qqch，须用 y 替代，不能用直接宾语代词 la"],
+          ["ne lui", "动词 croire（无论 croire qqn 还是 croire à la magie）不接间接宾语代词 lui，不能用 lui"],
+          ["n'en", "前文虽出现 parler de la magie，但后半句 croient 搭配 croire à qqch（而非 de），须用 y 而非 en"]
         ],
-        "z": "这个古老传说很富诗意，但历史学家并不相信它。",
-        "y": "同一个动词 croire 义项不同结构随之改变：croire à qqch（相信某事物）用 y（对比 croire qqn 用 le / la）→ y",
+        "z": "童话故事里常常提到魔法，但科学家们并不相信它。",
+        "y": "同一个动词 croire 义项不同结构随之改变：croire à qqch（相信某抽象事物存在）用 y（对比 croire qqn 用 le / la）→ n'y",
         "g": "obj-cod-traps"
       },
       {
@@ -212,14 +212,14 @@
         "g": "obj-penser-a-tonic"
       },
       {
-        "s": "— Tu aimes le fromage de chèvre ? — Oui, j'[aime ça] depuis l'enfance.",
+        "s": "— Tu aimes le fromage de chèvre ? — Oui, [j'aime ça] depuis l'enfance.",
         "x": [
-          ["en aime", "aimer 直接接定冠词名词，不接部分冠词或 de，泛指奶酪不能单说 j'en aime"],
-          ["y aime", "aimer 不搭配介词 à，不能用 y 替代 le fromage de chèvre"],
-          ["lui aime", "aimer 直接接宾语，不能用间接宾语代词 lui 替代 le fromage de chèvre"]
+          ["j'en aime", "aimer 表达喜好时直接接定冠词名词（le fromage de chèvre），不接部分冠词或 de，泛指奶酪不能单说 j'en aime"],
+          ["j'y aime", "aimer 表达喜好时不搭配介词 à，不能用 y 替代 le fromage de chèvre"],
+          ["je lui aime", "aimer 直接接宾语（le fromage de chèvre），不能用间接宾语代词 lui"]
         ],
         "z": "——你喜欢山羊奶酪吗？——喜欢，我从小就爱吃。",
-        "y": "泛指一类食物（le fromage de chèvre）时，在 aimer 后用中性指示代词 ça（书面 cela）更自然 → aime ça",
+        "y": "泛指一类食物（le fromage de chèvre）时，在 aimer 后用中性指示代词 ça（书面 cela）更自然 → j'aime ça",
         "g": "obj-generic-ca"
       },
       {
@@ -332,14 +332,14 @@
         "g": "obj-faire-laisser-place"
       },
       {
-        "s": "— Sophie, es-tu satisfaite de ton stage ? — Oui, je [le] suis vraiment !",
+        "s": "— Sophie, es-tu satisfaite de ton stage ? — Oui, [je le] suis vraiment !",
         "x": [
-          ["la", "代替形容词表语 satisfaite 用不变的中性代词 le，不随主语阴阳性改为 la"],
-          ["lui", "être 后代替形容词表语用中性代词 le，不用间接宾语代词 lui"],
-          ["y", "être + 形容词表语不含介词 à 引导的补语，代替 satisfaite 不用 y"]
+          ["je la", "代替前文形容词表语 satisfaite 用不变的中性代词 le，不随主语阴阳性改为 la"],
+          ["je lui", "être 后代替前文形容词表语 satisfaite 用中性代词 le，不用间接宾语代词 lui"],
+          ["j'y", "être + 形容词表语 satisfaite 不含介词 à 引导的补语，不用 y"]
         ],
         "z": "——索菲，你对实习满意吗？——是的，我真的很满意！",
-        "y": "代替 être 后的形容词表语（satisfaite）用不变的中性 le → le",
+        "y": "代替 être 后的形容词表语（satisfaite）用不变的中性 le → je le",
         "g": "obj-neutral-le-preview"
       },
       {
@@ -549,25 +549,25 @@
         "g": "obj-cod-basic"
       },
       {
-        "s": "Tu bois parfois du jus d'orange le matin ? — Oui, j'[en] bois un grand verre.",
+        "s": "Tu bois parfois du jus d'orange le matin ? — Oui, [j'en] bois un grand verre.",
         "x": [
-          ["le", "前文 du jus d'orange 带部分冠词且后文保留数量 un grand verre，须用 en 而非定指直宾 le"],
-          ["lui", "boire 直接接饮品名词，不搭配 à + 人，不能用间接宾语代词 lui"],
-          ["y", "boire du jus d'orange 不搭配介词 à，不能用地点/事物代词 y"]
+          ["je le", "前文 du jus d'orange 带部分冠词且后文保留数量 un grand verre，须用 en 而非定指直宾 le"],
+          ["je lui", "boire 直接接饮品名词（du jus d'orange），不接间接宾语代词 lui"],
+          ["j'y", "boire du jus d'orange 不搭配介词 à，不能用地点/事物代词 y"]
         ],
         "z": "你早上有时喝橙汁吗？——喝，我会喝一大杯。",
-        "y": "du jus d'orange 为部分冠词引出的不定数量名词，用 en 替代（区别于定指名词用 le / la / les）→ en",
+        "y": "du jus d'orange 为部分冠词引出的不定数量名词，用 en 替代（区别于定指名词用 le / la / les）→ j'en",
         "g": "obj-cod-basic"
       },
       {
-        "s": "Chers collègues, vous attendez mon retour depuis lundi : je [vous] réponds dès aujourd'hui.",
+        "s": "Chers collègues, vous attendez mon retour depuis lundi : [je vous] réponds dès aujourd'hui.",
         "x": [
-          ["leur", "前文直接称呼 Chers collègues 并用 vous 作主语，回指「向你们」须用第二人称复数 vous 而非第三人称 leur"],
-          ["les", "前文为第二人称 vous 且 répondre à qqn 接间宾，不能用第三人称直宾 les"],
-          ["y", "前文 Chers collègues 是具体的人，répondre à + 人不能用 y"]
+          ["je leur", "前文直接称呼 Chers collègues 并用 vous 作主语，回指「向你们」须用第二人称复数 vous 而非第三人称 leur"],
+          ["je les", "前文为第二人称 vous 且 répondre à qqn 接间宾，不能用第三人称直宾 les"],
+          ["j'y", "前文 Chers collègues 是直接称呼的具体的人（vous），répondre à + 人不用 y"]
         ],
         "z": "各位同事，你们从周一起就在等我回复：我今天就答复你们。",
-        "y": "第一、二人称 me / te / nous / vous 直宾与间宾同形，répondre à + vous 用 vous → vous",
+        "y": "第一、二人称 me / te / nous / vous 直宾与间宾同形，répondre à + vous 用 vous → je vous",
         "g": "obj-cod-basic"
       },
       {
@@ -716,6 +716,17 @@
         "z": "——你们是这场研讨会的负责人吗？——是的，我们就是。",
         "y": "表语为带定冠词的特指复数身份名词（les responsables）时，书面语可用 les 替代，读到能认，原句正确",
         "g": "obj-ellipsis-and-predicates"
+      },
+      {
+        "s": "Tu as encore une heure avant le départ : [ne te dépêche pas] inutilement !",
+        "x": [
+          ["ne toi dépêche pas", "前半句主语 Tu 与 encore une heure avant le départ 构成否定命令式，代词前置在动词前须保持弱式 te，不能用重读形式 toi"],
+          ["ne dépêche-toi pas", "前文 encore une heure avant le départ 与句末 inutilement ! 构成否定命令式，代词须回到动词前并去掉连字符，不能后置"],
+          ["te ne dépêche pas", "句末 inutilement ! 与前文主语 Tu 构成否定命令式，否定词 ne 须放在弱式代词 te 之前，不能倒排"]
+        ],
+        "z": "离开前你还有一小时：别白白着急赶时间！",
+        "y": "否定命令式中宾语代词回到动词前、去掉连字符，te 保持弱式原形（区别于肯定命令式 dépêche-toi）→ ne te dépêche pas",
+        "g": "obj-place-imp"
       }
     ],
     "y-en": [
@@ -751,25 +762,25 @@
         "g": "y-place-and-a-thing"
       },
       {
-        "s": "Que penses-tu de cette exposition ? — J'[en] pense beaucoup de bien.",
+        "s": "Que penses-tu de cette exposition ? — [J'en] pense beaucoup de bien.",
         "x": [
-          ["y", "前文 penses-tu de 询问对展览的评价（penser de），搭配 de 而非 à，不能用 y"],
-          ["la", "penser de qqch 通过介词 de 引出，不能用直接宾语代词 la"],
-          ["lui", "cette exposition 是事物且搭配 de，不能用指人的 lui"]
+          ["J'y", "前文 penses-tu de 询问对展览的评价（penser de），搭配 de 而非 à，不能用 y"],
+          ["Je la", "前文 penses-tu de cette exposition 通过介词 de 引出，不能用直接宾语代词 la"],
+          ["Je lui", "前文 penses-tu de cette exposition 搭配介词 de，且 penser 不接前置间接宾语代词 lui"]
         ],
         "z": "你觉得这场展览怎么样？——我觉得很不错。",
-        "y": "penser de（对……的看法）用 en，区别于 penser à（想到……）用 y → en",
+        "y": "penser de（对……的看法）用 en，区别于 penser à（想到……）用 y → J'en",
         "g": "en-de-partitif-place"
       },
       {
-        "s": "Votre fille a remporté ce prix prestigieux : vous devez [en] être très fiers !",
+        "s": "Votre fille a remporté ce prix prestigieux : vous devez [en être] très fiers !",
         "x": [
-          ["y", "形容词 fier 搭配介词 de（être fier de ce prix），不能用代替 à 的 y"],
-          ["le", "être fier de qqch 的补语带介词 de，不用直接宾语代词 le"],
-          ["lui", "ce prix 是事物且搭配 de，不能用指人的间接宾语 lui"]
+          ["y être", "形容词 fiers 搭配介词 de（être fier de ce prix），不能用代替 à 的 y"],
+          ["l'être", "être fier de ce prix 的补语带介词 de，不能用直接宾语代词 l'"],
+          ["lui être", "être fier de ce prix 搭配介词 de，不接间接宾语代词 lui"]
         ],
         "z": "你们女儿赢得了这项享有盛誉的奖项：你们一定为此深感自豪！",
-        "y": "形容词补语「形容词 + de + 事物」（fier / satisfait / responsable de qqch）用 en 替代 → en",
+        "y": "形容词补语「形容词 + de + 事物」（fier / satisfait / responsable de qqch）用 en 替代 → en être",
         "g": "en-de-partitif-place"
       },
       {
@@ -782,14 +793,14 @@
         "g": "en-de-partitif-place"
       },
       {
-        "s": "Parmi tous ces romans policiers, j'[en] ai lu la moitié pendant l'été.",
+        "s": "Parmi tous ces romans policiers, [j'en ai lu] la moitié pendant l'été.",
         "x": [
-          ["les", "后文保留了表示提取比例的 la moitié，从集合中抽取部分须用 en 而非特指整体 les"],
-          ["y", "lire qqch 不搭配介词 à，不能用 y 替代 ces romans policiers"],
-          ["leur", "ces romans policiers 是书籍而非人，且 lire 直接接宾语，不用 leur"]
+          ["je les ai lus", "后文保留了表示提取比例的 la moitié，从集合中抽取部分须用 en 而非特指整体 les"],
+          ["j'y ai lu", "lire ces romans policiers 不搭配介词 à，不能用 y 替代"],
+          ["je leur ai lu", "lire ces romans policiers 直接接宾语（此处还带部分提取 la moitié），不能用间接宾语代词 leur"]
         ],
         "z": "在这些侦探小说里，我夏天读了一半。",
-        "y": "从复数集合中提取部分数量（la moitié / une partie / certains）时用 en 替代名词 → en",
+        "y": "从复数集合中提取部分数量（la moitié / une partie / certains）时用 en 替代名词，且现代标准过去分词 lu 不配合 → j'en ai lu",
         "g": "en-quantity-un"
       },
       {
@@ -802,25 +813,25 @@
         "g": "en-quantity-un"
       },
       {
-        "s": "— Tu as une seule valise pour ce voyage ? — Non, je n'[en ai pas une], j'en ai deux !",
+        "s": "— Tu as une seule valise pour ce voyage ? — Non, je [n'en ai pas une], j'en ai deux !",
         "x": [
-          ["ai pas une", "保留对比数词 une 时，前面仍不能省掉替代 valise 的代词 en"],
-          ["y ai pas une", "带数量的名词 une valise 须用 en 替代，不能用 y"],
-          ["l'ai pas une", "une valise 带不定冠词且后有数词对比，不能用定指直宾 l'"]
+          ["n'ai pas une", "后文 j'en ai deux 构成数词对比，保留对比数词 une 时，前面仍不能省掉替代 valise 的代词 en"],
+          ["n'y ai pas une", "前文 une seule valise 带不定冠词且后文 j'en ai deux 对比数量，须用 en 替代，不能用 y"],
+          ["ne l'ai pas une", "前文 une seule valise 带不定冠词且后文 j'en ai deux 对比数量，不能用定指直宾 l'"]
         ],
         "z": "——你这次旅行只带了一个行李箱吗？——不是，我不是带一个，我是带两个！",
-        "y": "普通否定去掉 un / une（je n'en ai pas），但后文 j'en ai deux 构成对比否定时保留数词 une → en ai pas une",
+        "y": "普通否定去掉 un / une（je n'en ai pas），但后文 j'en ai deux 构成对比否定时保留数词 une → n'en ai pas une",
         "g": "en-quantity-adj-nuances"
       },
       {
-        "s": "— As-tu gardé des tickets de bus ? — Non, je n'[en] ai plus aucun.",
+        "s": "— As-tu gardé des tickets de bus ? — Non, je [n'en] ai plus aucun.",
         "x": [
-          ["les", "后文 aucun 表示零数量，搭配数量否定词须用 en 而非特指直宾 les"],
-          ["y", "avoir des tickets 不搭配介词 à，不能用 y"],
-          ["leur", "des tickets 是物品而非人，不能用间接宾语代词 leur"]
+          ["ne les", "后文 aucun 表示零数量，搭配数量否定词须用 en 而非特指直宾 les"],
+          ["n'y", "avoir des tickets de bus 不搭配介词 à，不能用 y"],
+          ["ne leur", "avoir des tickets de bus 直接接名词而非间接宾语，不能用 leur"]
         ],
         "z": "——你还留着公交车票吗？——没有，我一张也不剩了。",
-        "y": "强调「一个也没有」时，用 en 配合动词后的 aucun(e) / pas un(e) seul(e) → en",
+        "y": "强调「一个也没有」时，用 en 配合动词后的 aucun(e) / pas un(e) seul(e) → n'en",
         "g": "en-quantity-adj-nuances"
       },
       {
@@ -1231,14 +1242,14 @@
         "g": "en-person-boundary"
       },
       {
-        "s": "Lyon est une ville superbe : Marc [en] revient à l'instant, tandis que nous y retournons dès vendredi.",
+        "s": "Lyon est une ville superbe : Marc est déjà de retour parmi nous après son séjour ; il [en] revient à l'instant, tandis que nous y retournons dès vendredi.",
         "x": [
-          ["y", "前文 Lyon 是 revenir de 的出发来源地，后半句 y retournons 才表去向，revenir 表「从那儿回来」须用 en"],
-          ["la", "revenir de Lyon 通过介词 de 表地点来源，不能用直接宾语代词 la"],
-          ["lui", "前文 Lyon 是城市地点而非人，不能用间接宾语代词 lui"]
+          ["y", "前文说明 Marc est déjà de retour parmi nous après son séjour，Lyon 是他刚离开的出发地而非此刻要返回的去向，revenir de 表来源须用 en 而非 y"],
+          ["la", "前文 Lyon 是 revenir de 的出发地点，须用地点来源代词 en，不能用直接宾语代词 la"],
+          ["lui", "前文 Lyon 是城市地点且 revenir de 搭配介词 de，不能用间接宾语代词 lui"]
         ],
-        "z": "里昂是座极美的城市：马克刚从那儿回来，而我们周五就又回那儿去。",
-        "y": "同句兼有来源与去向时，revenir de（来源）用 en，retourner à（去向）用 y → en",
+        "z": "里昂是座极美的城市：马克结束行程已经回到我们中间，他刚从那儿回来，而我们周五就又回那儿去。",
+        "y": "同句兼有来源与去向时，revenir de（从某地回来）表来源用 en，retourner à（再去某地）表去向用 y → en",
         "g": "y-place-and-a-thing"
       },
       {
@@ -1288,14 +1299,14 @@
         "g": "en-person-boundary"
       },
       {
-        "s": "Tu vois des taxis libres devant la gare ? — Non, je n'[en] vois pas un seul à cette heure-ci.",
+        "s": "Tu vois des taxis libres devant la gare ? — Non, je [n'en] vois pas un seul à cette heure-ci.",
         "x": [
-          ["les", "后文 pas un seul 强调零数量，搭配数量否定须用 en 而非定指复数代词 les"],
-          ["y", "voir des taxis 直接接宾语而非介词 à，不能用 y"],
-          ["leur", "des taxis 是交通工具而非人，且 voir 直接接宾语，不用 leur"]
+          ["ne les", "后文 pas un seul 强调零数量，搭配数量否定须用 en 而非定指复数代词 les"],
+          ["n'y", "voir des taxis libres 直接接宾语而非介词 à，不能用 y"],
+          ["ne leur", "voir des taxis libres 直接接宾语，不能用间接宾语代词 leur"]
         ],
         "z": "你在车站前面看见空出租车了吗？——没有，这会儿一辆也看不见。",
-        "y": "强调零数量「一个也没有」时，en 与动词后的 pas un(e) seul(e) 搭配 → en",
+        "y": "强调零数量「一个也没有」时，en 与动词后的 pas un(e) seul(e) 搭配 → n'en",
         "g": "en-quantity-adj-nuances"
       },
       {
@@ -1346,6 +1357,14 @@
         "z": "——你们是这项研究的作者吗？——是的，我们就是。",
         "y": "表语为带定冠词的特指复数身份名词（les auteurs）时，书面语可用 les 替代，读到能认，原句正确",
         "g": "en-literary-and-boundaries"
+      },
+      {
+        "k": "f",
+        "s": "Cette salle d'étude est libre tout l'après-midi : {vas-y} réviser tes notes !",
+        "r": ["va y"],
+        "z": "这间自习室整个下午都空着：去那里复习你的笔记吧！",
+        "y": "y 属于下层不定式 réviser 的补语（在那里复习），不是前面命令式动词 va 的宾语，因此 va 不补 -s 也不加连字符 → 改为 va y",
+        "g": "yen-imp-no-s-boundary"
       }
     ],
     "double-pronoms": [

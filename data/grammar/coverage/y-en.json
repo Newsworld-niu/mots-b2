@@ -311,7 +311,7 @@
       ],
       "drills": [
         { "s": "Il en revient et nous y allons." },
-        { "s": "Lyon est une ville superbe : Marc en revient à l'instant, tandis que nous y retournons dès vendredi." }
+        { "s": "Lyon est une ville superbe : Marc est déjà de retour parmi nous après son séjour ; il en revient à l'instant, tandis que nous y retournons dès vendredi." }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "来源 en 与去向 y 的处所对立", "status": "unchecked" }
@@ -915,13 +915,15 @@
       "cue": "后面跟的是介词 en 而不是代词 en",
       "examples": [
         "{v:Va} en chercher au magasin, il n'y a plus de lait !",
-        "Tu veux découvrir l'Alsace ? {v:Va} en train jusqu'à Strasbourg !"
+        "Tu veux découvrir l'Alsace ? {v:Va} en train jusqu'à Strasbourg !",
+        "La bibliothèque est très calme ce matin : {v:va} y préparer ton exposé !"
       ],
       "drills": [
         { "s": "Tu veux découvrir l'Alsace tranquillement ? Va en train jusqu'à Strasbourg !" },
         { "s": "Il n'y a plus de lait au frais : va en acheter à l'épicerie du coin !" },
         { "s": "Si tu aimes les plages du sud, vas en Espagne dès le mois de mai !" },
-        { "s": "Va en chercher au magasin maintenant !" }
+        { "s": "Va en chercher au magasin maintenant !" },
+        { "s": "Cette salle d'étude est libre tout l'après-midi : vas-y réviser tes notes !" }
       ],
       "cross": {
         "topic": "imperatif-no-s-boundary",
@@ -1111,7 +1113,9 @@
       "claim": "s'en aller、en vouloir à qqn、ne pas s'en faire、s'en sortir 中的 en 已固化，不可逐词还原先行词。",
       "cue": "带 en 的有 s'en aller（离开）",
       "examples": [
-        "Ne t'{c:en} fais pas, je ne t'{c:en} veux pas du tout."
+        "Ne t'{c:en} fais pas, je ne t'{c:en} veux pas du tout.",
+        "Ça {c:y} est, tout est prêt ! Il est tard, je m'{c:en} vais.",
+        "Malgré le manque de temps, Claire s'{c:en} est très bien sortie."
       ],
       "drills": [
         { "s": "Tu as oublié mon livre ? Ne t'inquiète pas, je ne t'en veux pas." },
@@ -1132,6 +1136,7 @@
       "claim": "ça y est、n'y être pour rien、s'y connaître en 中的 y 已固化，须整体记忆并辨别于自由代词。",
       "cue": "带 y 的有 n'y être pour rien",
       "examples": [
+        "Ça {c:y} est, tout est prêt ! Il est tard, je m'{c:en} vais.",
         "Ne te fâche pas contre Hugo : il n'{c:y} est pour rien.",
         "Nadia répare des vélos depuis dix ans : elle s'{c:y} connaît en mécanique."
       ],

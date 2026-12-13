@@ -264,7 +264,7 @@
         "J'ai parlé à mes collègues, je {c:leur} réponds vite ; quant à ce courriel, j'{c:y} réponds demain."
       ],
       "drills": [
-        { "s": "Ce courriel de la mairie est urgent : j'y réponds avant midi." },
+        { "s": "Cet atelier de photographie a lieu samedi : nous y participons dès le matin." },
         { "s": "Je téléphone à mes parents. Je leur téléphone chaque dimanche." }
       ],
       "refs": [
@@ -516,11 +516,13 @@
       "claim": "否定命令式中宾语代词回到动词前面，不加连字符，me / te 保持弱式原形。",
       "cue": "否定命令式里，代词回到动词前面",
       "examples": [
-        "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !"
+        "{v:Aide}-{c:moi} à porter ce carton, mais {k:ne} {c:me} bouscule {k:pas} !",
+        "{v:Repose}-{c:toi} un peu, mais {k:ne} {c:te} couche {k:pas} trop tard !"
       ],
       "drills": [
         { "s": "C'est une surprise pour Mehdi : ne lui dis rien avant samedi !" },
-        { "s": "Je travaille sur ce dossier urgent : ne me dérange pas avant midi !" }
+        { "s": "Je travaille sur ce dossier urgent : ne me dérange pas avant midi !" },
+        { "s": "Tu as encore une heure avant le départ : ne te dépêche pas inutilement !" }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "否定命令式代词前置", "status": "unchecked" }
@@ -667,7 +669,7 @@
       ],
       "drills": [
         { "s": "Paul est quelqu'un de très honnête : tout le monde le croit sur parole." },
-        { "s": "Cette vieille légende est poétique, mais les historiens n'y croient pas." }
+        { "s": "Les contes parlent souvent de la magie, mais les scientifiques n'y croient pas." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "croire qqn 与 croire à qqch 的及物性分工", "status": "unchecked" }
