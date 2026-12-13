@@ -1,0 +1,1572 @@
+{
+  "point": "mots-confondus",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "年龄与生理心理状态：avoir + 无冠词名词" },
+    { "id": "F-02", "by": "fable", "text": "错形 *Je suis faim、*Je suis vingt ans" },
+    { "id": "F-03", "by": "fable", "text": "天气 il fait、存在 il y a、物体冷热 être" },
+    { "id": "F-04", "by": "fable", "text": "avoir raison / tort / envie de / lieu" },
+    { "id": "F-05", "by": "fable", "text": "avoir faim 类加强：très、vraiment、si" },
+    { "id": "F-06", "by": "fable", "text": "错形 *J'ai beaucoup faim" },
+    { "id": "F-07", "by": "fable", "text": "je suis chaud / froid 的别义" },
+    { "id": "F-08", "by": "fable", "text": "avoir grand-faim 等书面加强（读到能认）" },
+    { "id": "F-09", "by": "fable", "text": "savoir + 不定式 / 从句；connaître + 名词" },
+    { "id": "F-10", "by": "fable", "text": "错形 *Je connais nager、*connais que" },
+    { "id": "F-11", "by": "fable", "text": "la vérité、la réponse 两者皆可的边界" },
+    { "id": "F-12", "by": "fable", "text": "connaître 复合过去时表「结识」" },
+    { "id": "F-13", "by": "fable", "text": "savoir 本领 vs pouvoir 条件 / 许可" },
+    { "id": "F-14", "by": "fable", "text": "比利时用法 savoir = pouvoir（读到能认）" },
+    { "id": "F-15", "by": "fable", "text": "aller 去别处 vs venir 来说话人 / 听话人处" },
+    { "id": "F-16", "by": "fable", "text": "邀请同行用 Tu viens avec nous ?" },
+    { "id": "F-17", "by": "fable", "text": "revenir / retourner / rentrer 三分" },
+    { "id": "F-18", "by": "fable", "text": "rentrer「进屋」、retourner「翻转」的别义" },
+    { "id": "F-19", "by": "fable", "text": "partir、sortir、quitter（带直宾）辨析" },
+    { "id": "F-20", "by": "fable", "text": "visiter + 地方；看望亲友 aller voir 等" },
+    { "id": "F-21", "by": "fable", "text": "错形 *rendre visite ses parents（漏 à）" },
+    { "id": "F-22", "by": "fable", "text": "visiter qqn 的职业、旧式与地区用法" },
+    { "id": "F-23", "by": "fable", "text": "rencontrer（初识 / 偶遇）vs retrouver（约见）" },
+    { "id": "F-24", "by": "fable", "text": "形容词 bon / rapide vs 副词 bien / vite" },
+    { "id": "F-25", "by": "fable", "text": "错形 *Elle conduit rapide" },
+    { "id": "F-26", "by": "fable", "text": "sentir bon、il fait bon、tenir bon" },
+    { "id": "F-27", "by": "fable", "text": "bien 作表语：être bien、des gens bien" },
+    { "id": "F-28", "by": "fable", "text": "très + 形容词 / 副词；beaucoup + 动词" },
+    { "id": "F-29", "by": "fable", "text": "错形 *très beaucoup、*beaucoup intéressant" },
+    { "id": "F-30", "by": "fable", "text": "beaucoup / bien + 比较级与 trop" },
+    { "id": "F-31", "by": "fable", "text": "très + 形容词性过去分词（très apprécié）" },
+    { "id": "F-32", "by": "fable", "text": "beaucoup de + 无冠词名词（回指 partitif）" },
+    { "id": "F-33", "by": "fable", "text": "C'est bon（味道 / 身体）vs C'est bien（评价）" },
+    { "id": "F-34", "by": "fable", "text": "C'est bon 表「行了、可以了」" },
+    { "id": "F-35", "by": "fable", "text": "对人 aimer bien < aimer beaucoup < aimer" },
+    { "id": "F-36", "by": "fable", "text": "对事物 aimer bien / beaucoup 与 adorer" },
+    { "id": "F-37", "by": "fable", "text": "an / jour 计数与年龄；année / journée 过程" },
+    { "id": "F-38", "by": "fable", "text": "错形 *toute la jour" },
+    { "id": "F-39", "by": "fable", "text": "数词 + années 强调整段时长亦合法" },
+    { "id": "F-40", "by": "fable", "text": "l'an dernier / l'année dernière 均可" },
+    { "id": "F-41", "by": "fable", "text": "nouveau 前置 vs neuf 后置" },
+    { "id": "F-42", "by": "fable", "text": "neuf 修饰抽象名词（une idée neuve）" },
+    { "id": "F-43", "by": "fable", "text": "Quoi de neuf ? 固定问候" },
+    { "id": "F-44", "by": "fable", "text": "amener、emmener（人）vs apporter、emporter" },
+    { "id": "F-45", "by": "fable", "text": "错形 *J'apporte mes enfants à l'école" },
+    { "id": "F-46", "by": "fable", "text": "口语 amener + 物，正式写作推荐 apporter" },
+    { "id": "F-47", "by": "fable", "text": "voir / entendre（结果）vs regarder / écouter" },
+    { "id": "F-48", "by": "fable", "text": "voir un film、entendre parler de 的边界" },
+    { "id": "F-49", "by": "fable", "text": "apprendre qqch à qqn（教）vs 学、enseigner" },
+    { "id": "F-50", "by": "fable", "text": "提问用 poser，*demander une question" },
+    { "id": "F-51", "by": "fable", "text": "passer du temps vs dépenser de l'argent" },
+    { "id": "A-01", "by": "astra", "text": "avoir 表年龄和感受的构式" },
+    { "id": "A-02", "by": "astra", "text": "天气、存在与物体温度表达" },
+    { "id": "A-03", "by": "astra", "text": "chaud/froid 人作主语时按意义选动词" },
+    { "id": "A-04", "by": "astra", "text": "avoir 感受短语的程度与名词扩展" },
+    { "id": "A-05", "by": "astra", "text": "avoir besoin/envie de 的补语边界" },
+    { "id": "A-06", "by": "astra", "text": "savoir 本领、事实与间接疑问" },
+    { "id": "A-07", "by": "astra", "text": "connaître 熟悉对象与初识事件" },
+    { "id": "A-08", "by": "astra", "text": "抽象名词能与两个认知动词搭配" },
+    { "id": "A-09", "by": "astra", "text": "savoir 与 pouvoir 的条件和许可" },
+    { "id": "A-10", "by": "astra", "text": "能力义的地域差异" },
+    { "id": "A-11", "by": "astra", "text": "aller/venir 的参照点和邀请同行" },
+    { "id": "A-12", "by": "astra", "text": "revenir/retourner/rentrer 的归向" },
+    { "id": "A-13", "by": "astra", "text": "已知目的地与地点补语省略" },
+    { "id": "A-14", "by": "astra", "text": "quitter 直宾与 partir/sortir 的结构" },
+    { "id": "A-15", "by": "astra", "text": "参观处所与日常看望亲友" },
+    { "id": "A-16", "by": "astra", "text": "rendre visite à 及直接宾语对照" },
+    { "id": "A-17", "by": "astra", "text": "visiter 人的特殊语域和对象" },
+    { "id": "A-18", "by": "astra", "text": "rencontrer/retrouver 不限于偶遇或约见" },
+    { "id": "A-19", "by": "astra", "text": "bon/bien、mauvais/mal 与修饰对象" },
+    { "id": "A-20", "by": "astra", "text": "sentir bon 与 être bien 的词类例外" },
+    { "id": "A-21", "by": "astra", "text": "rapide 与 vite/rapidement 的分工" },
+    { "id": "A-22", "by": "astra", "text": "très 修饰形容词性分词与动词程度" },
+    { "id": "A-23", "by": "astra", "text": "beaucoup de 泛指和限定集合的区别" },
+    { "id": "A-24", "by": "astra", "text": "比较级及 trop 的加强形式" },
+    { "id": "A-25", "by": "astra", "text": "C'est bon 味觉、合适与结束信号" },
+    { "id": "A-26", "by": "astra", "text": "C'est bien 的评价语境及重叠读法" },
+    { "id": "A-27", "by": "astra", "text": "aimer 加副词对人和事物的语用差别" },
+    { "id": "A-28", "by": "astra", "text": "年龄、计数与持续时间长短形" },
+    { "id": "A-29", "by": "astra", "text": "数词后长形及 tout le jour 的合法性" },
+    { "id": "A-30", "by": "astra", "text": "chaque 和 dernier 不唯一决定长短形" },
+    { "id": "A-31", "by": "astra", "text": "nouveau/nouvel 的位置和新换义" },
+    { "id": "A-32", "by": "astra", "text": "neuf 的未用义、抽象创新义及问候" },
+    { "id": "A-33", "by": "astra", "text": "amener/emmener 目的地和伴随离开" },
+    { "id": "A-34", "by": "astra", "text": "apporter/emporter 携带方向" },
+    { "id": "A-35", "by": "astra", "text": "可引导物与可携带物的区别" },
+    { "id": "A-36", "by": "astra", "text": "看听的感知与主动注意及直接宾语" },
+    { "id": "A-37", "by": "astra", "text": "voir un film 与 entendre parler de" },
+    { "id": "A-38", "by": "astra", "text": "apprendre 学与教的论元及 enseigner" },
+    { "id": "O-01", "by": "opus", "text": "年龄、饥渴、冷热：avoir + 无冠词名词" },
+    { "id": "O-02", "by": "opus", "text": "错形 *Je suis faim、*Je suis vingt ans" },
+    { "id": "O-03", "by": "opus", "text": "天气 il fait、人 avoir、物 être（冷热）" },
+    { "id": "O-04", "by": "opus", "text": "avoir besoin / envie / peur de + 名或不定式" },
+    { "id": "O-05", "by": "opus", "text": "avoir raison / tort，不加冠词" },
+    { "id": "O-06", "by": "opus", "text": "加强：très 最常见，vraiment、si 也可" },
+    { "id": "O-07", "by": "opus", "text": "错形 *J'ai beaucoup faim（标准语不用）" },
+    { "id": "O-08", "by": "opus", "text": "avoir grand-faim、grand-peur 书面（读到能认）" },
+    { "id": "O-09", "by": "opus", "text": "je suis chaud（跃跃欲试）/ froid（冷漠）" },
+    { "id": "O-10", "by": "opus", "text": "savoir + 不定式（会）/ que / 疑问词从句" },
+    { "id": "O-11", "by": "opus", "text": "connaître + 人、地方、作品（熟悉）" },
+    { "id": "O-12", "by": "opus", "text": "错形 *Je connais nager、*Je connais qu'…" },
+    { "id": "O-13", "by": "opus", "text": "la réponse、la vérité 两者皆可（不出两可题）" },
+    { "id": "O-14", "by": "opus", "text": "savoir sa leçon / par cœur：掌握内容" },
+    { "id": "O-15", "by": "opus", "text": "connaître 复合过去时 = 结识" },
+    { "id": "O-16", "by": "opus", "text": "savoir 复合过去时 = 得知（J'ai su que）" },
+    { "id": "O-17", "by": "opus", "text": "savoir（本领）vs pouvoir（条件、许可）" },
+    { "id": "O-18", "by": "opus", "text": "比利时 savoir = pouvoir（读到能认）" },
+    { "id": "O-19", "by": "opus", "text": "aller 去别处 vs venir 来说话人或听话人处" },
+    { "id": "O-20", "by": "opus", "text": "被叫时答 J'arrive !，不说 *Je vais" },
+    { "id": "O-21", "by": "opus", "text": "邀请同行：Tu viens avec nous ?" },
+    { "id": "O-22", "by": "opus", "text": "revenir/retourner/rentrer：回这里、回那里、回家" },
+    { "id": "O-23", "by": "opus", "text": "rentrer 也指「放进」，retourner 也指「翻面」" },
+    { "id": "O-24", "by": "opus", "text": "partir 不带直宾；quitter + 直宾" },
+    { "id": "O-25", "by": "opus", "text": "错形 *Je pars la maison（用 quitter/de）" },
+    { "id": "O-26", "by": "opus", "text": "sortir（出去、外出玩）vs partir（动身离开）" },
+    { "id": "O-27", "by": "opus", "text": "visiter + 地方；看望亲友 aller voir" },
+    { "id": "O-28", "by": "opus", "text": "rendre visite à + 人；*rendre visite 人" },
+    { "id": "O-29", "by": "opus", "text": "visiter qqn：出诊、探视、比加用法（读到能认）" },
+    { "id": "O-30", "by": "opus", "text": "rencontrer（初识、偶遇）vs retrouver（约见）" },
+    { "id": "O-31", "by": "opus", "text": "bon（形容词，修饰名词）vs bien（副词）" },
+    { "id": "O-32", "by": "opus", "text": "rapide（形）vs vite（副）：*Il conduit rapide" },
+    { "id": "O-33", "by": "opus", "text": "sentir bon、il fait bon、tenir bon：bon 作副词" },
+    { "id": "O-34", "by": "opus", "text": "bien 作表语：être bien、des gens bien" },
+    { "id": "O-35", "by": "opus", "text": "C'est bon（好吃；行了）vs C'est bien（做得好）" },
+    { "id": "O-36", "by": "opus", "text": "très + 形容词或副词；beaucoup + 动词" },
+    { "id": "O-37", "by": "opus", "text": "错形 *très beaucoup、*beaucoup intéressant" },
+    { "id": "O-38", "by": "opus", "text": "beaucoup de + 无冠词名词（回指 partitif）" },
+    { "id": "O-39", "by": "opus", "text": "beaucoup / bien + 比较级；*très plus 错" },
+    { "id": "O-40", "by": "opus", "text": "très + 形容词性过去分词（très apprécié）合法" },
+    { "id": "O-41", "by": "opus", "text": "beaucoup trop / bien trop，*très trop 错" },
+    { "id": "O-42", "by": "opus", "text": "对人：aimer bien < aimer beaucoup < aimer" },
+    { "id": "O-43", "by": "opus", "text": "对物：aimer、aimer bien、adorer 程度差小" },
+    { "id": "O-44", "by": "opus", "text": "an / jour 配基数；année / journée 强调过程" },
+    { "id": "O-45", "by": "opus", "text": "年龄只用 ans：*Il a vingt années" },
+    { "id": "O-46", "by": "opus", "text": "错形 *toute la jour → toute la journée" },
+    { "id": "O-47", "by": "opus", "text": "数词 + années 强调整段时长亦合法" },
+    { "id": "O-48", "by": "opus", "text": "l'an dernier / l'année dernière 均可" },
+    { "id": "O-49", "by": "opus", "text": "nouveau 前置（新换的）vs neuf 后置（全新）" },
+    { "id": "O-50", "by": "opus", "text": "neuf 修饰抽象名词：une idée neuve" },
+    { "id": "O-51", "by": "opus", "text": "Quoi de neuf ? 固定问候；remettre à neuf" },
+    { "id": "O-52", "by": "opus", "text": "amener/emmener（人）vs apporter/emporter" },
+    { "id": "O-53", "by": "opus", "text": "错形 *J'apporte mes enfants à l'école" },
+    { "id": "O-54", "by": "opus", "text": "口语 amener + 物常见，正式推荐 apporter" },
+    { "id": "O-55", "by": "opus", "text": "voir / entendre（结果）vs regarder / écouter" },
+    { "id": "O-56", "by": "opus", "text": "voir un film、entendre parler de 的边界" },
+    { "id": "O-57", "by": "opus", "text": "apprendre qqch à qqn（教）vs enseigner" },
+    { "id": "O-58", "by": "opus", "text": "poser une question，不说 *demander" },
+    { "id": "O-59", "by": "opus", "text": "passer du temps vs dépenser de l'argent" }
+  ],
+  "items": [
+    {
+      "id": "mc-avoir-age-states",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-avoir-etats",
+      "claim": "年龄及饿、渴、冷、热、怕、困、对错等状态用 avoir + 无冠词名词（含 avoir raison / tort / lieu）。",
+      "cue": "用 avoir + 无冠词名词",
+      "examples": [
+        "J'{v:ai} vingt ans et j'{v:ai} faim.",
+        "Tu {v:as} raison, mais la réunion {v:a} lieu demain."
+      ],
+      "drills": [
+        { "s": "Ma sœur a dix-huit ans." },
+        { "s": "Ferme la fenêtre, s'il te plaît, j'ai froid." },
+        { "s": "Tu as raison, j'aurais dû t'écouter." },
+        { "s": "Je pense que tu as tort de refuser cette proposition." },
+        { "s": "Le festival de cinéma a lieu chaque année en mai à Cannes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir + 无冠词名词短语", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词 avoir 构式", "status": "unchecked" }
+      ],
+      "from": ["F-01", "F-04", "A-01", "O-01", "O-05"],
+      "cross": {
+        "topic": "avoir-etats",
+        "owner": { "point": "mots-confondus", "rule": "mc-avoir-etats" },
+        "peers": [{ "point": "present", "rule": "etre-avoir-aller-faire" }]
+      }
+    },
+    {
+      "id": "mc-avoir-err-etre",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-avoir-etats",
+      "claim": "避免按中文或英语直译把年龄与饥饿用 être 表达（*Je suis faim、*Je suis vingt ans）。",
+      "cue": "不要按中文直译成 être",
+      "wrong": ["Je suis faim et je suis vingt ans."],
+      "examples": [
+        "J'{v:ai} vingt ans et j'{v:ai} faim."
+      ],
+      "drills": [
+        { "s": "Mon petit cousin est neuf ans aujourd'hui." },
+        { "s": "Nous sommes faim après ce long trajet en train." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir 与 être 的状态误用", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词 avoir 构式", "status": "unchecked" }
+      ],
+      "from": ["F-02", "O-02"]
+    },
+    {
+      "id": "mc-avoir-weather-exist-object",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "mc-avoir-etats",
+      "claim": "区分人感觉冷热用 avoir、天气冷暖用 il fait、存在用 il y a、物体本身冷热用 être。",
+      "cue": "天气冷暖晴阴改用无人称 il fait",
+      "examples": [
+        "J'{v:ai} froid, il {v:fait} très froid dehors, mais le thé {v:est} encore chaud."
+      ],
+      "drills": [
+        { "s": "Prends ton écharpe : il fait très froid dehors ce matin." },
+        { "s": "Attention, il y a beaucoup de voitures sur cette avenue le matin." },
+        { "s": "Ne touche pas la casserole : la soupe est encore brûlante." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "il fait、il y a 与 être 的分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "无人称构式与表语", "status": "unchecked" }
+      ],
+      "from": ["F-03", "A-02", "O-03"]
+    },
+    {
+      "id": "mc-avoir-besoin-envie-de",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-avoir-etats",
+      "claim": "avoir besoin de / envie de / peur de 后接名词或动词不定式时须保留介词 de。",
+      "cue": "后接名词或动词不定式时须保留介词 de",
+      "examples": [
+        "J'{v:ai} besoin {p:de} repos et elle {v:a} envie {p:de} voyager cet été."
+      ],
+      "drills": [
+        { "s": "Avant de partir en randonnée, nous avons besoin de bonnes chaussures." },
+        { "s": "Notre chat a peur de l'aspirateur et file sous le canapé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir besoin / envie / peur de 补语", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "名词短语补语", "status": "unchecked" }
+      ],
+      "from": ["F-04", "A-05", "O-04"]
+    },
+    {
+      "id": "mc-savoir-inf-clause",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-savoir-connaitre",
+      "claim": "savoir 接动词不定式表学会的本领，接 que / si / 疑问词从句表知道某事。",
+      "cue": "savoir 接动词不定式表示学会的本领",
+      "examples": [
+        "Je {v:sais} nager et je {v:sais} qu'il habite à Lyon.",
+        "Tu {v:connais} ce quartier ? Tu {v:sais} où se trouve la poste ?"
+      ],
+      "drills": [
+        { "s": "Tu sais conduire ?" },
+        { "s": "Je sais qu'elle parle couramment trois langues." },
+        { "s": "Est-ce que vous savez si la pharmacie est ouverte le dimanche ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "savoir 与 connaître 的补语区别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "认知动词补语结构", "status": "unchecked" }
+      ],
+      "from": ["F-09", "A-06", "O-10"]
+    },
+    {
+      "id": "mc-connaitre-noun",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-savoir-connaitre",
+      "claim": "connaître 接人、地方、作品或领域名词宾语，表认识或熟悉。",
+      "cue": "connaître 接名词宾语，表示认识某人、熟悉某地",
+      "examples": [
+        "Tu {v:connais} ce quartier ? Tu {v:sais} où se trouve la poste ?"
+      ],
+      "drills": [
+        { "s": "Je connais bien ce quartier, j'y ai habité dix ans." },
+        { "s": "Est-ce que tu connais le nouveau directeur de l'école ?" },
+        { "s": "Est-ce que vous connaissez ce roman de Marguerite Duras ?" },
+        { "s": "Nous savons très bien la ville de Strasbourg." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "connaître 的直接宾语", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "认知动词补语结构", "status": "unchecked" }
+      ],
+      "from": ["F-09", "A-07", "O-11"]
+    },
+    {
+      "id": "mc-savoir-connaitre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-savoir-connaitre",
+      "claim": "connaître 不能接动词不定式或从句（不说 *Je connais nager、*Je connais qu'il est parti）。",
+      "cue": "不说 *Je connais nager",
+      "wrong": [
+        "Je connais nager",
+        "Je connais qu'il est parti",
+        "Je connais qu'il habite à Lyon."
+      ],
+      "examples": [
+        "Je {v:sais} nager et je {v:sais} qu'il habite à Lyon."
+      ],
+      "drills": [
+        { "s": "Je ne connais pas quand le train de Bordeaux arrive." },
+        { "s": "Ma fille sait déjà faire du vélo sans petites roues." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "connaître 不可接不定式与从句", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "认知动词句法限制", "status": "unchecked" }
+      ],
+      "from": ["F-10", "O-12"]
+    },
+    {
+      "id": "mc-savoir-lecon-abstract",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-savoir-connaitre",
+      "claim": "savoir 可接 sa leçon / par cœur 表熟记掌握；la vérité、la réponse 等抽象名词两者皆可，按侧重选用更自然，不出两可题。",
+      "cue": "la vérité、la réponse、la nouvelle 两者皆可搭配",
+      "examples": [
+        "Les élèves {v:savent} leur leçon par cœur avant l'interrogation.",
+        "Personne ne {v:sait} la réponse exacte, mais cet historien {v:connaît} bien la vérité sur cette affaire."
+      ],
+      "drills": [
+        { "s": "Avant l'interrogation, l'élève sait sa leçon sur le bout des doigts." },
+        { "s": "Dans ce dossier délicat, seul le témoin connaît la vérité sur cette nuit." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "savoir 与 connaître 搭配抽象名词的边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "词汇语义边界", "status": "unchecked" }
+      ],
+      "from": ["F-11", "A-08", "O-13", "O-14"]
+    },
+    {
+      "id": "mc-savoir-connaitre-pc-shift",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-savoir-connaitre",
+      "claim": "复合过去时中，connaître 常表「结识、初次认识」，savoir 常表「得知、获悉」，叙事时推荐按此区分。",
+      "cue": "复合过去时里 connaître 常表「结识」",
+      "examples": [
+        "J'{v:ai connu} Nadia à Bordeaux, et j'{v:ai su} son mariage hier soir."
+      ],
+      "drills": [
+        { "s": "C'est en 2019, pendant mon année à Montréal, que j'ai connu mon meilleur ami." },
+        { "s": "Hier soir, j'ai su qu'elle avait obtenu une bourse pour Lyon." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "connaître 与 savoir 在完成体中的词义偏移", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "体貌与状态动词", "status": "unchecked" }
+      ],
+      "from": ["F-12", "A-07", "O-15", "O-16"]
+    },
+    {
+      "id": "mc-aller-venir-deixis",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-aller-venir-retour",
+      "claim": "aller 表离开此处去别处，venir 表朝说话人或听话人所在处移动；邀请同行说 Tu viens avec nous ?。",
+      "cue": "邀请对方同行要说 Tu viens avec nous ?",
+      "examples": [
+        "On {v:va} au cinéma ce soir. Tu {v:viens} avec nous ?"
+      ],
+      "drills": [
+        { "s": "On va au cinéma ce soir. Tu viens avec nous ?" },
+        { "s": "Demain soir, Thomas va dans un nouveau restaurant du quartier pour la première fois." },
+        { "s": "Je vais faire des courses au marché, tu veux venir avec moi ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aller 与 venir 的指示中心", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "移动动词的指示视角", "status": "unchecked" }
+      ],
+      "from": ["F-15", "F-16", "A-11", "O-19", "O-21"]
+    },
+    {
+      "id": "mc-aller-jarrive-response",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "mc-aller-venir-retour",
+      "claim": "被人呼唤回应「我来了！」时，法语习惯说 J'arrive !，比直译说 Je vais 更自然。",
+      "cue": "被人呼唤回应「我马上过来！」时，法语习惯说 J'arrive !",
+      "examples": [
+        "Paul, le dîner est prêt ! — Oui, j'{v:arrive} tout de suite !"
+      ],
+      "drills": [
+        { "s": "— Paul, les invités sont déjà à table ! — Oui, j'arrive tout de suite !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "呼唤回应表达 J'arrive", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "移动动词日常语用", "status": "unchecked" }
+      ],
+      "from": ["O-20"]
+    },
+    {
+      "id": "mc-revenir-retourner-rentrer",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-aller-venir-retour",
+      "claim": "revenir 回说话人此刻所在处，retourner 再去别处（常带地点补语，已知地点时偶可省），rentrer 回家、回国或回常住处。",
+      "cue": "revenir 指回到说话人此刻所在的这里",
+      "examples": [
+        "Attends-moi ici, je {v:reviens} dans cinq minutes.",
+        "J'ai adoré Rome, j'y {v:retournerai} l'an prochain, mais ce soir je dois {v:rentrer}."
+      ],
+      "drills": [
+        { "s": "Attends-moi ici, je reviens dans cinq minutes." },
+        { "s": "Tu sais ce qui m'est arrivé ce matin ? Il manquait un papier dans mon dossier, donc je dois retourner à la mairie demain." },
+        { "s": "Merci pour cette belle soirée, il est presque minuit : je dois rentrer." },
+        { "s": "Je passe à la boulangerie et je retourne ici dans dix minutes." },
+        { "s": "Tu as oublié ton parapluie à la mairie ? Oui, je dois y retourner cet après-midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "revenir、retourner 与 rentrer 辨析", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "返回义移动动词", "status": "unchecked" }
+      ],
+      "from": ["F-17", "A-12", "A-13", "O-22"]
+    },
+    {
+      "id": "mc-visiter-place-vs-aller-voir",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-visiter-aller-voir",
+      "claim": "法国当代日常语境中，visiter 接地方、建筑或房产，看望亲友用 aller voir / passer voir / rendre visite à。",
+      "cue": "在法国当代日常用法中，visiter 接地方",
+      "examples": [
+        "Nous avons {v:visité} le château et un appartement près du parc.",
+        "Dimanche, je {v:vais voir} mes parents et elle {v:rend visite} {p:à} sa grand-mère.",
+        "Avant de rentrer, je {v:passe voir} mon oncle quelques minutes."
+      ],
+      "drills": [
+        { "s": "Pendant notre voyage en Égypte, nous avons visité cette pyramide avec un guide." },
+        { "s": "Dimanche, je vais voir ma grand-mère." },
+        { "s": "En rentrant du travail, je vais passer voir mon oncle pour lui apporter son courrier." },
+        { "s": "Cet après-midi, nous allons visiter un appartement près du parc." }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Visiter son oncle",
+          "topic": "visiter 接地方与看望亲友的当代法国规范",
+          "status": "checked",
+          "url": "https://www.academie-francaise.fr/visiter-son-oncle"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "visiter 与 rendre visite à", "status": "unchecked" }
+      ],
+      "from": ["F-20", "A-15", "O-27"]
+    },
+    {
+      "id": "mc-visiter-err-daily-and-prep",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-visiter-aller-voir",
+      "claim": "rendre visite 接人不能漏介词 à（*rendre visite ses parents）；法国当代日常看望亲友也不用 visiter。",
+      "cue": "不说 *rendre visite ses parents",
+      "wrong": [
+        "rendre visite ses parents",
+        "À Lyon, ce week-end, je visite mes grands-parents pour dîner.",
+        "Dimanche, je vais rendre visite mes parents."
+      ],
+      "examples": [
+        "Dimanche, je {v:vais voir} mes parents et elle {v:rend visite} {p:à} sa grand-mère."
+      ],
+      "drills": [
+        { "s": "Dimanche après-midi, nous allons rendre visite nos grands-parents à Tours." },
+        { "s": "Samedi prochain, Camille va rendre visite à son oncle qui habite à Angers." },
+        { "s": "Samedi, je vais visiter mes grands-parents à Dijon." },
+        { "s": "Pendant les vacances, Léa va rendre visite à sa tante qui habite à Bordeaux." }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Visiter son oncle",
+          "topic": "rendre visite à 的介词要求与日常亲友拜访",
+          "status": "checked",
+          "url": "https://www.academie-francaise.fr/visiter-son-oncle"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "rendre visite à qqn 句法", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-16", "O-28"]
+    },
+    {
+      "id": "mc-bon-bien-adj-adv-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-bon-bien-adj-adv",
+      "claim": "bon / mauvais / rapide 为形容词修饰名词并配合，bien / mal / vite（或 rapidement）为副词修饰动词不变形。",
+      "cue": "bon、mauvais、rapide 是形容词，修饰名词或作表语",
+      "examples": [
+        "C'est un {a:bon} film et les acteurs jouent {a:bien}.",
+        "Sa voiture est {a:rapide}, mais elle ne conduit pas {a:vite}."
+      ],
+      "drills": [
+        { "s": "Elle chante très bien." },
+        { "s": "Nous avons mangé un très bon gâteau au chocolat." },
+        { "s": "C'est un mauvais moment pour lui parler de ce problème." },
+        { "s": "Nous avons pris un train rapide pour arriver avant midi." },
+        { "s": "Tu parles trop vite, je n'arrive pas à tout noter." },
+        { "s": "J'ai mal dormi à cause des travaux dans la rue." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bon/bien、mauvais/mal、rapide/vite 词类分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词与副词分布", "status": "unchecked" }
+      ],
+      "from": ["F-24", "A-19", "A-21", "O-31", "O-32"],
+      "cross": {
+        "topic": "bon-bien-adj-adv",
+        "owner": { "point": "mots-confondus", "rule": "mc-bon-bien-adj-adv" },
+        "peers": [{ "point": "adverbes", "rule": "adv-irregular-common" }]
+      }
+    },
+    {
+      "id": "mc-bon-bien-err-rapide",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-bon-bien-adj-adv",
+      "claim": "不能用形容词 rapide 直接修饰动词（*elle conduit rapide → elle conduit vite）。",
+      "cue": "不说 *elle conduit rapide",
+      "wrong": [
+        "elle conduit rapide",
+        "Elle conduit rapide sur l'autoroute."
+      ],
+      "examples": [
+        "Sa voiture est {a:rapide}, mais elle ne conduit pas {a:vite}."
+      ],
+      "drills": [
+        { "s": "Manon court très rapide pour son âge." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "rapide 与 vite 分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词与副词误用", "status": "unchecked" }
+      ],
+      "from": ["F-25", "O-32"]
+    },
+    {
+      "id": "mc-bon-bien-exceptions",
+      "kind": "exception",
+      "strength": "preferred",
+      "rule": "mc-bon-bien-adj-adv",
+      "claim": "词类例外搭配：sentir bon、il fait bon、tenir bon 中 bon 作不变形副词；être bien、des gens bien 中 bien 作不变形表语或定语。",
+      "cue": "bon 作不变形副词，使用更自然",
+      "examples": [
+        "Il fait {a:bon} sur la terrasse et ces fleurs sentent {a:bon}.",
+        "Nos voisins sont des gens {a:bien}, et je me sens {a:bien} dans ce quartier.",
+        "Nous sommes {a:bien} dans cet appartement lumineux, et l'équipe a tenu {a:bon} malgré la pluie."
+      ],
+      "drills": [
+        { "s": "En mai, il fait bon sur la terrasse et le jasmin sent très bon." },
+        { "s": "Quand on entre dans la boulangerie le matin, les croissants chauds sentent bon." },
+        { "s": "Depuis notre déménagement dans cette maison calme, nous sommes bien ici." },
+        { "s": "Ce quartier est calme : nos voisins sont des gens bien." },
+        { "s": "Malgré le froid, l'équipe a tenu bon jusqu'à la fin de la course." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sentir bon 与 être bien 的词类转用", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "bon 与 bien 的特殊搭配", "status": "unchecked" }
+      ],
+      "from": ["F-26", "F-27", "A-20", "O-33", "O-34"]
+    },
+    {
+      "id": "mc-tres-beaucoup-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-tres-beaucoup",
+      "claim": "très 修饰原级形容词和副词，beaucoup 修饰动词；本点为 très / beaucoup 主讲点，与 adverbes 互链。",
+      "cue": "très 修饰原级形容词、副词",
+      "examples": [
+        "Il est {k:très} bavard : il parle {k:beaucoup}."
+      ],
+      "drills": [
+        { "s": "Elle travaille beaucoup." },
+        { "s": "Cette valise est très lourde, je vais t'aider à la porter." },
+        { "s": "Mon frère cadet est très bavard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "très 与 beaucoup 的基本分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词分布", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-22", "O-36"],
+      "cross": {
+        "topic": "tres-beaucoup-degree",
+        "owner": { "point": "mots-confondus", "rule": "mc-tres-beaucoup" },
+        "peers": [{ "point": "adverbes", "rule": "adv-degree-intensifiers" }]
+      }
+    },
+    {
+      "id": "mc-tres-beaucoup-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-tres-beaucoup",
+      "claim": "禁止叠用 *très beaucoup、用 *beaucoup intéressant 修饰原级形容词、用 *très aimer 修饰动词或用 *très plus / *très trop 修饰比较级与 trop。",
+      "cue": "不把两者叠用成 *très beaucoup",
+      "wrong": [
+        "très aimer",
+        "très plus",
+        "très trop",
+        "très beaucoup",
+        "beaucoup intéressant",
+        "Ce film est très plus long que le premier."
+      ],
+      "examples": [
+        "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant."
+      ],
+      "drills": [
+        { "s": "Il fait beaucoup chaud dans cette salle aujourd'hui." },
+        { "s": "Mes parents très aiment la musique classique et vont souvent au concert." },
+        { "s": "Après cette randonnée, j'ai très beaucoup envie de me reposer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "très 与 beaucoup 的搭配禁忌", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词限制", "status": "unchecked" }
+      ],
+      "from": ["F-29", "O-37", "O-39", "O-41"]
+    },
+    {
+      "id": "mc-tres-beaucoup-comparatif-trop",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-tres-beaucoup",
+      "claim": "修饰比较级（plus / moins / meilleur / mieux）与 trop 时不能用 très，常用 beaucoup、bien（比较级亦可用 nettement 等，trop 亦可用 un peu 等）加强。",
+      "cue": "或修饰比较级与 trop",
+      "examples": [
+        "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
+        "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent.",
+        "Cette deuxième version est {k:bien} meilleure et {k:beaucoup} moins longue.",
+        "Ce manteau est {k:bien} trop cher, mais l'autre modèle te va {k:beaucoup} mieux."
+      ],
+      "drills": [
+        { "s": "Ce livre est beaucoup plus court que le roman précédent." },
+        { "s": "Avec ce nouvel itinéraire, la route est bien meilleure qu'avant." },
+        { "s": "Ce sac à dos est beaucoup trop lourd pour un enfant de six ans." },
+        { "s": "Il est déjà minuit passé : il est bien trop tard pour l'appeler maintenant." },
+        { "s": "Le trajet en train de nuit coûte beaucoup moins cher que le même trajet en avion." },
+        { "s": "Depuis qu'il dort huit heures par nuit, il travaille beaucoup mieux en classe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级与 trop 的程度加强", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比较结构程度词", "status": "unchecked" }
+      ],
+      "from": ["F-30", "A-24", "O-39", "O-41"]
+    },
+    {
+      "id": "mc-tres-adj-participle",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-tres-beaucoup",
+      "claim": "已形容词化的过去分词（très apprécié、très connu、très fatigué）前用 très 修饰更自然。",
+      "cue": "已形容词化的过去分词",
+      "examples": [
+        "Ce professeur est {k:très} apprécié et son livre est {k:très} connu."
+      ],
+      "drills": [
+        { "s": "Ce professeur est très apprécié de ses étudiants pour sa clarté." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "très 修饰形容词性过去分词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "分词形容词化", "status": "unchecked" }
+      ],
+      "from": ["F-31", "A-22", "O-40"]
+    },
+    {
+      "id": "mc-beaucoup-de-vs-des",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-tres-beaucoup",
+      "claim": "泛指数量用 beaucoup de + 无冠词名词（回指 partitif#quantity-de），接带定冠词的限定集合则缩合为 beaucoup des。",
+      "cue": "接 de + 无冠词名词表示泛指数量",
+      "examples": [
+        "Il a {k:beaucoup de} travail, mais ce projet est {k:beaucoup} plus intéressant.",
+        "Cette salle est {k:beaucoup} trop bruyante, mais {k:beaucoup des} étudiants de notre groupe y travaillent."
+      ],
+      "drills": [
+        { "s": "Sur cette avenue calme, il y a beaucoup de librairies indépendantes." },
+        { "s": "Parmi les candidats inscrits, beaucoup des étudiants que nous connaissons viennent déjà de cette université." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数量副词 + de 与限定集合 de + les", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "数量表达与冠词", "status": "unchecked" }
+      ],
+      "from": ["F-32", "A-23", "O-38"],
+      "cross": {
+        "topic": "quantity-de-beaucoup",
+        "owner": { "point": "partitif", "rule": "quantity-de" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-tres-beaucoup" }]
+      }
+    },
+    {
+      "id": "mc-avoir-tres-intensifiers",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-avoir-tres-etats",
+      "claim": "avoir faim / froid / peur / sommeil / mal 等感受短语最常用 très 加强，也可用 vraiment、si、tellement，名词带冠词时可扩展为 une grande faim。",
+      "cue": "加强程度最常用 très，也可用 vraiment、si、tellement",
+      "examples": [
+        "Après deux heures de marche, j'{v:ai} {k:très} soif et {k:très} faim.",
+        "Ce soir j'{v:ai} {k:vraiment} faim : j'ai une {a:grande} faim après ce voyage.",
+        "J'{v:ai} {k:si} froid que je tremble, et elle {v:a} {k:tellement} envie d'aller à la mer."
+      ],
+      "drills": [
+        { "s": "J'ai très faim." },
+        { "s": "En hiver, sans chauffage, nous avons très froid dans cette maison." },
+        { "s": "Ma petite nièce a très peur des chiens dans la rue." },
+        { "s": "Romain a très sommeil parce qu'il s'est couché à deux heures du matin." },
+        { "s": "Après six heures de route sans pause, j'ai une grande faim." },
+        { "s": "Après trois heures dans le vent, j'ai si froid que mes mains tremblent." },
+        { "s": "J'ai tellement envie de dormir après ce voyage de nuit !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir + 无冠词感受名词的程度修饰", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词短语的程度修饰", "status": "unchecked" }
+      ],
+      "from": ["F-05", "A-04", "O-06"]
+    },
+    {
+      "id": "mc-avoir-tres-err-beaucoup-etre",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-avoir-tres-etats",
+      "claim": "标准语不用 beaucoup 直接修饰 avoir faim / mal（*J'ai beaucoup faim）；人感觉冷热不能误用 être（Il fait chaud, je suis chaud）。",
+      "cue": "不说 *J'ai beaucoup faim",
+      "wrong": [
+        "J'ai beaucoup faim",
+        "J'ai beaucoup faim.",
+        "Il fait chaud, je suis chaud."
+      ],
+      "examples": [
+        "Je suis tombé dans l'escalier et j'{v:ai} {k:très} mal au genou."
+      ],
+      "drills": [
+        { "s": "Je suis tombé dans l'escalier et j'ai beaucoup mal au genou." },
+        { "s": "Baisse le chauffage, il fait étouffant dans la pièce et je suis très chaud !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "avoir chaud / froid 与 être chaud / froid 区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词与轻动词短语", "status": "unchecked" }
+      ],
+      "from": ["F-06", "A-03", "O-07"]
+    },
+    {
+      "id": "mc-savoir-vs-pouvoir-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-savoir-vs-pouvoir",
+      "claim": "接不定式时，savoir 表通过学习掌握的技能本领，pouvoir 表当下客观条件、身体容许或获得许可（回指 modaux#pouvoir-vs-savoir）。",
+      "cue": "savoir 指通过学习掌握的技能或本领",
+      "examples": [
+        "Je {v:sais} très bien nager, mais aujourd'hui j'ai mal à l'épaule : je ne {v:peux} pas nager.",
+        "Excusez-moi, est-ce que je {v:peux} ouvrir la fenêtre ?",
+        "Elle {v:sait} conduire, mais sans permis elle ne {v:peut} pas louer de voiture."
+      ],
+      "drills": [
+        { "s": "Je sais très bien nager, mais aujourd'hui j'ai mal à l'épaule : je ne peux pas aller à la piscine." },
+        { "s": "Excusez-moi, est-ce que je peux ouvrir la fenêtre ? Il fait chaud ici." },
+        { "s": "La porte est fermée à clé, je ne sais pas entrer dans le bureau." },
+        { "s": "Léo sait jouer de la guitare, mais ce soir il a mal aux doigts et ne peut pas jouer." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "savoir 与 pouvoir 接不定式对比", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态动词能力与许可", "status": "unchecked" }
+      ],
+      "from": ["F-13", "A-09", "O-17"],
+      "cross": {
+        "topic": "savoir-vs-pouvoir",
+        "owner": { "point": "modaux", "rule": "pouvoir-vs-savoir" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-savoir-vs-pouvoir" }]
+      }
+    },
+    {
+      "id": "mc-cest-bon-vs-bien-core",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-cest-bon-bien",
+      "claim": "评价食物味道与身体感受用 C'est bon，评价行为、习惯、做法用 C'est bien；不把食物好吃误说成 *Ce chocolat, c'est très bien !。",
+      "cue": "C'est bon 用于评价食物饮品味道好吃",
+      "wrong": ["Ce chocolat, c'est très bien !"],
+      "examples": [
+        "Goûte cette tarte aux poires : c'est vraiment {a:bon} !",
+        "Tu viens au bureau à vélo tous les matins ? C'est très {a:bien} !"
+      ],
+      "drills": [
+        { "s": "Goûte cette tarte aux poires maison : c'est vraiment bon !" },
+        { "s": "Tu prends le vélo au lieu de la voiture tous les matins ? C'est très bien !" },
+        { "s": "Mmm, cette soupe aux légumes maison, c'est vraiment bien !" },
+        { "s": "Tu as aidé ta voisine à monter ses courses ? C'est très bon !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est bon 与 c'est bien 的语义分工", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性表语 bon 与 bien", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-25", "A-26", "O-35"]
+    },
+    {
+      "id": "mc-cest-bon-done-signal",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-cest-bon-bien",
+      "claim": "日常对话中 C'est bon 也常作「够啦、行啦、搞定」的同意或结束信号，按语境选用更自然。",
+      "cue": "也在日常对话中表示「行了、够了、可以、搞定」",
+      "examples": [
+        "Tu veux encore un peu de café ? — Non, c'est {a:bon}, merci !"
+      ],
+      "drills": [
+        { "s": "— Je te sers encore un peu de soupe ? — Non, merci, c'est bon, j'ai assez mangé." },
+        { "s": "Tu as fini de ranger tes affaires ? — Oui, c'est bon, on peut y aller !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est bon 的话语结束功能", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语话语标记", "status": "unchecked" }
+      ],
+      "from": ["F-34", "A-25", "O-35"]
+    },
+    {
+      "id": "mc-cest-bon-bien-overlap",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-cest-bon-bien",
+      "claim": "在有益健康、放松或结果令人满意等语境下，c'est bon（侧重身体益处与感受）与 c'est bien（侧重行为习惯评价）存在重叠读法，按侧重选用更自然。",
+      "cue": "两者存在重叠读法",
+      "examples": [
+        "Marcher trente minutes par jour, c'est {a:bon} pour la santé ; le faire régulièrement, c'est {a:bien} !"
+      ],
+      "drills": [
+        { "s": "Dormir huit heures par nuit, c'est bon pour la santé et pour la mémoire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "c'est bon 与 c'est bien 的重叠评价语境", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性表语 bon 与 bien 边界", "status": "unchecked" }
+      ],
+      "from": ["A-26"]
+    },
+    {
+      "id": "mc-aimer-people-nuance",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-aimer-degres",
+      "claim": "对人说喜欢时，aimer bien 的程度弱于不加副词的 aimer（爱）；aimer beaucoup qqn 的强弱随关系与语境变化，不设固定三级标尺。",
+      "cue": "aimer bien qqn 弱于 aimer qqn",
+      "examples": [
+        "C'est un voisin sympa : je l'{v:aime bien}, mais nous ne sommes pas amis intimes.",
+        "Antoine est mon meilleur ami, je l'{v:aime beaucoup}."
+      ],
+      "drills": [
+        { "s": "Ce n'est qu'un collègue rencontré le mois dernier, pas un amour : je l'aime bien, sans plus." },
+        { "s": "Julien a demandé Claire en mariage en lui disant : « Je t'aime ! »" },
+        { "s": "Je ne suis pas amoureux de Clara, mais c'est ma meilleure amie depuis dix ans : je l'aime beaucoup." },
+        { "s": "La nouvelle comptable est très aimable, même si je la connais à peine : je l'aime." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aimer 与 aimer bien 对人的语义差别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情感动词副词修饰", "status": "unchecked" }
+      ],
+      "from": ["F-35", "A-27", "O-42"]
+    },
+    {
+      "id": "mc-aimer-things-degrees",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-aimer-degres",
+      "claim": "对食物、活动等事物时，aimer、aimer bien、aimer beaucoup 与 adorer 程度差较小，按喜爱程度选用更自然。",
+      "cue": "对食物、音乐、活动等事物时",
+      "examples": [
+        "J'{v:aime bien} le jazz, j'{v:aime beaucoup} le théâtre et j'{v:adore} le chocolat noir."
+      ],
+      "drills": [
+        { "s": "J'aime bien le thé vert, mais je préfère encore le café le matin." },
+        { "s": "Ma sœur adore la cuisine japonaise : elle en mange presque chaque semaine." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aimer / adorer 搭配事物", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情感动词与副词", "status": "unchecked" }
+      ],
+      "from": ["F-36", "A-27", "O-43"]
+    },
+    {
+      "id": "mc-an-jour-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-an-jour-duree",
+      "claim": "计数与频率常用阳性短形 an / jour / matin / soir，强调整段持续过程或带 tout、序数词、描述性形容词用阴性长形 année / journée / matinée / soirée。",
+      "cue": "强调整段持续过程，或带 tout、序数词",
+      "examples": [
+        "Il a vingt {a:ans} et il a passé toute l'{a:année} à Lyon.",
+        "J'ai travaillé toute la {a:journée}, puis nous avons passé une belle {a:soirée}.",
+        "Elle travaille tous les {a:matins} et tous les {a:soirs}, mais dimanche, elle a passé toute la {a:matinée} au marché."
+      ],
+      "drills": [
+        { "s": "J'ai passé toute l'année à Lyon." },
+        { "s": "Hier, il a plu sans arrêt toute la journée, donc nous sommes restés à la maison." },
+        { "s": "Nous avons passé une belle soirée au théâtre avec nos amis." },
+        { "s": "Mon fils a trois ans." },
+        { "s": "Dimanche, il a neigé sans interruption toute la matinée avant l'éclaircie de midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "an/année、jour/journée 对比", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词短长形体貌差异", "status": "unchecked" }
+      ],
+      "from": ["F-37", "A-28", "O-44"]
+    },
+    {
+      "id": "mc-an-jour-err-age-toute",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-an-jour-duree",
+      "claim": "表达年龄只用短形 ans（不说 *Il a vingt années），toute la 后强调整天过程须用阴性长形 journée（不说 *toute la jour）。",
+      "cue": "不说 *Il a vingt années",
+      "wrong": [
+        "Il a vingt années",
+        "toute la jour",
+        "J'ai passé toute la jour à la bibliothèque.",
+        "Mon frère a vingt années."
+      ],
+      "examples": [
+        "Il a vingt {a:ans} et il a passé toute l'{a:année} à Lyon."
+      ],
+      "drills": [
+        { "s": "Mon petit frère fêtera ses dix années samedi prochain." },
+        { "s": "Passe un bon jour au bord de la mer !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "年龄表达与 toute la journée", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词短长形限制", "status": "unchecked" }
+      ],
+      "from": ["F-38", "O-45", "O-46"]
+    },
+    {
+      "id": "mc-an-jour-num-duree-dernier",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-an-jour-duree",
+      "claim": "数词后强调漫长时长或带形容词时用 années 合法（纯计数推荐短形）；chaque 与 dernier / prochain 并不固定绑定短长形（l'an dernier / l'année dernière 均常见）。",
+      "cue": "数词后强调漫长时长或带形容词时，用 années",
+      "examples": [
+        "Ils ont travaillé ensemble pendant trois longues {a:années}.",
+        "Chaque {a:jour}, il court au parc ; l'{a:an} dernier il a couru dix kilomètres, et l'{a:année} dernière sa sœur l'a accompagné."
+      ],
+      "drills": [
+        { "s": "Il a travaillé sur ce dictionnaire pendant dix longues années." },
+        { "s": "L'an dernier, notre club a organisé un tournoi très réussi." },
+        { "s": "L'année dernière, notre école a ouvert une nouvelle médiathèque." },
+        { "s": "Chaque année, notre village organise une fête de la musique." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "数词配 années 与 l'an dernier 变体", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间名词搭配边界", "status": "unchecked" }
+      ],
+      "from": ["F-39", "F-40", "A-29", "A-30", "O-47", "O-48"]
+    },
+    {
+      "id": "mc-neuf-nouveau-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-neuf-nouveau",
+      "claim": "nouveau / nouvel / nouvelle 前置表「新换的、新来的」（如新同事、新老师），neuf / neuve 后置表全新未用，不表「新来的」义（主讲 adj-place#adj-nouveau-neuf-nuances）。",
+      "cue": "nouveau（阴性 nouvelle",
+      "examples": [
+        "Elle a une {a:nouvelle} voiture, mais elle n'est pas {a:neuve}.",
+        "Je te présente mon {a:nouveau} collègue ; il a acheté un vélo {a:neuf}.",
+        "Nous avons emménagé dans notre {a:nouvel} appartement ce mois-ci : il n'est pas {a:neuf}, mais il est très lumineux."
+      ],
+      "drills": [
+        { "s": "Je te présente mon nouveau collègue, il est arrivé lundi." },
+        { "s": "C'est ma nouvelle voiture, mais je l'ai achetée d'occasion." },
+        { "s": "J'ai rencontré mon neuf professeur de français ce matin." },
+        { "s": "Elle a acheté un vélo neuf dans un magasin de sport." },
+        { "s": "Après cinq ans dans son ancien studio, Marc s'installe dans ce nouvel appartement construit en 1980." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "nouveau 与 neuf 的位置与词义", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词位置与语义", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-31", "O-49"],
+      "cross": {
+        "topic": "nouveau-vs-neuf",
+        "owner": { "point": "adj-place", "rule": "adj-nouveau-neuf-nuances" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-neuf-nouveau" }]
+      }
+    },
+    {
+      "id": "mc-neuf-abstract-nouns",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-neuf-nouveau",
+      "claim": "neuf 后置也可修饰抽象名词表示「有新意的、崭新的」（une idée neuve、un regard neuf），表达创新义更自然。",
+      "cue": "也常修饰抽象名词表示「崭新的、有新意的」",
+      "examples": [
+        "Cette jeune chercheuse propose une idée {a:neuve} et un regard {a:neuf} sur le climat."
+      ],
+      "drills": [
+        { "s": "Pour relancer ce journal, la rédaction cherche un regard neuf sur l'actualité." },
+        { "s": "Cette jeune architecte propose des idées neuves pour économiser l'énergie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "neuf 修饰抽象名词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "neuf 的引申义", "status": "unchecked" }
+      ],
+      "from": ["F-42", "A-32", "O-50"]
+    },
+    {
+      "id": "mc-amener-apporter-four-way",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-amener-apporter",
+      "claim": "带人 / 动物用 amener（带来）/ emmener（带走），带手拿物品用 apporter（带来）/ emporter（带走）；可驾驶或引导移动的对象（如车辆）也可用 amener。",
+      "cue": "可驾驶或牵引移动的对象",
+      "examples": [
+        "J'{v:emmène} les enfants à l'école et j'{v:apporte} des croissants au bureau.",
+        "Tu peux {v:amener} ton ami samedi, mais n'oublie pas d'{v:emporter} ton parapluie !",
+        "Demain matin, j'{v:amène} ma voiture au garage, puis j'{v:apporte} le dossier au bureau."
+      ],
+      "drills": [
+        { "s": "Tu peux amener ton cousin à notre dîner samedi soir ?" },
+        { "s": "Merci pour l'invitation : je vous apporte un bouquet de fleurs." },
+        { "s": "Au restaurant, quand on est pressé, on commande des plats à emporter." },
+        { "s": "Demain matin, je dois amener ma voiture au garage pour la révision." },
+        { "s": "L'été prochain, mes parents emmènent mon petit frère en colonie de vacances." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Différence entre apporter et amener",
+          "topic": "amener / emmener 与 apporter / emporter 及可引导对象",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25222/le-vocabulaire/nuances-semantiques/difference-entre-apporter-et-amener"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "amener / emmener 与 apporter / emporter", "status": "unchecked" }
+      ],
+      "from": ["F-44", "A-33", "A-34", "A-35", "O-52"]
+    },
+    {
+      "id": "mc-amener-err-apporter-person",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-amener-apporter",
+      "claim": "带人（如送孩子去学校）不能用 apporter（*J'apporte mes enfants à l'école）。",
+      "cue": "法语带人离开出发地用 emmener",
+      "wrong": ["J'apporte mes enfants à l'école."],
+      "examples": [
+        "J'{v:emmène} les enfants à l'école et j'{v:apporte} des croissants au bureau."
+      ],
+      "drills": [
+        { "s": "Chaque matin, j'apporte mes deux enfants à l'école avant d'aller au bureau." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Différence entre apporter et amener",
+          "topic": "apporter 不用于带人",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25222/le-vocabulaire/nuances-semantiques/difference-entre-apporter-et-amener"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "apporter 与 emmener 误用", "status": "unchecked" }
+      ],
+      "from": ["F-45", "O-53"]
+    },
+    {
+      "id": "mc-amener-oral-vs-formal-object",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "mc-amener-apporter",
+      "claim": "日常口语里常听见用 amener 搭配随身物品，但标准正式写作里带物品推荐用 apporter / emporter。",
+      "cue": "标准正式写作里带物品推荐用 apporter / emporter",
+      "examples": [
+        "À l'oral on entend « J'{v:amène} le gâteau », mais à l'écrit soigné on préfère « J'{v:apporte} le gâteau »."
+      ],
+      "drills": [
+        { "s": "Dans une conversation familière entre amis, on entend souvent : « Tu amènes le dessert ce soir ? »" },
+        { "s": "Merci pour l'invitation : je vous apporte un bouquet de fleurs." },
+        { "s": "Au restaurant, quand on est pressé, on commande des plats à emporter." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Différence entre apporter et amener",
+          "topic": "口语 amener 与正式写作 apporter",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/25222/le-vocabulaire/nuances-semantiques/difference-entre-apporter-et-amener"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "amener 搭配物体的语体差异", "status": "unchecked" }
+      ],
+      "from": ["F-46", "O-54"]
+    },
+    {
+      "id": "mc-voir-entendre-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-voir-entendre-sens",
+      "claim": "自然接收感官结果用 voir（看见）/ entendre（听见），有意识专注用 regarder（看）/ écouter（听）；四者均直接接宾语。",
+      "cue": "四个动词都是直接及物动词，直接接宾语不加介词",
+      "examples": [
+        "J'{v:entends} de la musique dans la rue, mais je n'{v:écoute} pas la radio.",
+        "Regarde bien ce tableau : tu {v:vois} la signature en bas à droite ?"
+      ],
+      "drills": [
+        { "s": "Malgré ses écouteurs, Paul entend encore le bruit des travaux dans la rue." },
+        { "s": "Ne parle pas si fort : j'écoute les informations à la radio." },
+        { "s": "Regarde bien cette affiche : tu vois le numéro de téléphone en bas ?" },
+        { "s": "Ne dérange pas Lucas maintenant : il regarde un documentaire passionnant à la télévision." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "感官动词结果与主动动作区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "感知动词及物性", "status": "unchecked" }
+      ],
+      "from": ["F-47", "A-36", "O-55"]
+    },
+    {
+      "id": "mc-voir-entendre-err-ecouter-a",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-voir-entendre-sens",
+      "claim": "écouter 为直接及物动词，不能受英语 listen to 影响加介词 à（*J'écoute à la radio）。",
+      "cue": "受英语 listen to 影响多加了介词 à",
+      "wrong": ["J'écoute à la radio tous les matins."],
+      "examples": [
+        "J'{v:entends} de la musique dans la rue, mais je n'{v:écoute} pas la radio."
+      ],
+      "drills": [
+        { "s": "Chaque matin en préparant le café, j'écoute à la radio." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "écouter 的直接宾语结构", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "及物动词构造", "status": "unchecked" }
+      ],
+      "from": ["A-36", "O-55"]
+    },
+    {
+      "id": "mc-voir-film-entendre-parler",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-voir-entendre-sens",
+      "claim": "去影院看电影或看演出习惯用 voir un film / une pièce，表示「听说」用固定搭配 entendre parler de，按习惯选用更自然。",
+      "cue": "去影院看电影或看演出习惯说 voir un film",
+      "examples": [
+        "Ce soir, nous allons {v:voir} un film au cinéma ; tu as déjà {v:entendu parler de} ce réalisateur ?"
+      ],
+      "drills": [
+        { "s": "Vendredi soir, nous allons voir un film au cinéma du quartier." },
+        { "s": "Est-ce que tu as déjà entendu parler de cette exposition au Louvre ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "voir un film 与 entendre parler de", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "感知动词习惯搭配", "status": "unchecked" }
+      ],
+      "from": ["F-48", "A-37", "O-56"]
+    },
+    {
+      "id": "mc-partir-quitter-syntax",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-partir-sortir-quitter",
+      "claim": "quitter 必须接直接宾语（地点或人），partir 不带离去地点直宾（不说 *Je pars la maison，须加 de / pour 或单用）。",
+      "cue": "不说 *Je pars la maison",
+      "wrong": [
+        "Je pars la maison",
+        "Je pars la maison à huit heures."
+      ],
+      "examples": [
+        "Je {v:quitte} le bureau à dix-huit heures et je {v:pars} pour Lyon demain matin.",
+        "Il {v:part} de la maison très tôt, puis il {v:sort} du métro devant la gare."
+      ],
+      "drills": [
+        { "s": "À cause d'un nouveau poste, Paul quitte Paris à la fin du mois." },
+        { "s": "Ma cousine part pour le Canada dimanche matin." },
+        { "s": "Dépêche-toi, je pars la maison dans cinq minutes !" },
+        { "s": "Elle quitte Lyon demain matin." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "quitter 与 partir 的及物性区分", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词配价与宾语结构", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-14", "O-24", "O-25"]
+    },
+    {
+      "id": "mc-sortir-vs-partir-nuance",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-partir-sortir-quitter",
+      "claim": "sortir 强调从室内出来（sortir de）或外出消遣（sortir avec des amis），区别于动身离开的 partir，按语境选用更自然。",
+      "cue": "按「动身离开」还是「出门外出」区分更自然",
+      "examples": [
+        "Il {v:part} de la maison très tôt, puis il {v:sort} du métro devant la gare.",
+        "Vendredi soir, nous {v:sortons} avec des collègues dans le centre."
+      ],
+      "drills": [
+        { "s": "Vendredi soir, nous sortons avec des amis dans un petit bistrot." },
+        { "s": "À dix-huit heures, les employés sortent du bâtiment par la porte principale." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sortir 与 partir 的语义边界", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "移动动词语义区分", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-14", "O-26"]
+    },
+    {
+      "id": "mc-rencontrer-retrouver-distinction",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "mc-rencontrer-retrouver",
+      "claim": "rencontrer 用于初次结识、偶遇或正式会晤，retrouver 突出与熟人重逢会合或找回丢失物品，不机械局限于偶遇 / 约见二分。",
+      "cue": "突出重逢会合或失而复得",
+      "examples": [
+        "J'ai {v:rencontré} ma femme pendant mes études à Toulouse.",
+        "Demain matin, la directrice {v:rencontre} deux clients étrangers au siège.",
+        "Je {v:retrouve} mes amis devant le cinéma à vingt heures, et j'ai enfin {v:retrouvé} mes clés."
+      ],
+      "drills": [
+        { "s": "J'ai rencontré mon meilleur ami pour la première fois en première année de fac." },
+        { "s": "J'ai enfin retrouvé mes lunettes sous le canapé !" },
+        { "s": "Après cinq ans à l'étranger, je retrouve enfin ma famille à la gare." },
+        { "s": "Demain matin, le chef de projet rencontre les nouveaux clients au siège." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "rencontrer 与 retrouver 辨析", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "词汇语义对比", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-18", "O-30"]
+    },
+    {
+      "id": "mc-apprendre-enseigner-valency",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "mc-apprendre-enseigner",
+      "claim": "apprendre qqch / à + inf 表学，apprendre qqch à qqn 表教；enseigner 只表教授且偏正式职业或学科教学，按语境选用更自然。",
+      "cue": "说明教师职务或系统授课时用 enseigner 更自然",
+      "examples": [
+        "Claire {v:apprend} l'italien depuis un an et elle {v:apprend} à jouer du violoncelle.",
+        "Mon grand-père {v:apprend} les échecs {p:à} ma petite sœur chaque dimanche.",
+        "Monsieur Moreau {v:enseigne} la géographie dans un lycée de Nantes."
+      ],
+      "drills": [
+        { "s": "Mon grand-père apprend à jouer aux échecs à ma petite sœur chaque dimanche." },
+        { "s": "Madame Laurent enseigne les mathématiques au lycée depuis quinze ans." },
+        { "s": "Depuis septembre, Lucas apprend le japonais avec une professeure." },
+        { "s": "Elle apprend la natation à des enfants de six ans tous les mercredis." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "apprendre 的双义配价与 enseigner", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词配价与角色切换", "status": "unchecked" }
+      ],
+      "from": ["F-49", "A-38", "O-57"]
+    },
+    {
+      "id": "mc-poser-question-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-poser-question",
+      "claim": "「提问题」固定搭配 poser une question（不说 *demander une question）；demander 直接接询问的具体内容或间接疑问从句。",
+      "cue": "不能按中文或英语直译成 *demander une question",
+      "wrong": [
+        "demander une question",
+        "Je peux vous demander une question ?"
+      ],
+      "examples": [
+        "Excusez-moi, je peux vous {v:poser} une question ?",
+        "Les touristes {v:demandent} leur chemin au boulanger.",
+        "L'étudiante {v:demande} si la bibliothèque reste ouverte le samedi."
+      ],
+      "drills": [
+        { "s": "Excusez-moi, puis-je vous poser une question sur cet horaire ?" },
+        { "s": "Perdus dans le vieux quartier, les touristes demandent leur chemin à un passant." },
+        { "s": "À la fin de la conférence, le public peut poser des questions à l'auteur." },
+        { "s": "Pendant le cours, un étudiant a voulu demander une question au professeur." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "poser une question 固定搭配", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "轻动词固定搭配", "status": "unchecked" }
+      ],
+      "from": ["F-50", "O-58"]
+    },
+    {
+      "id": "mc-passer-depenser-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "mc-passer-depenser",
+      "claim": "中性「度过、陪伴、花时间做某事」用 passer，花费金钱或消耗资源用 dépenser（dépenser du temps 偏「耗费、消耗」义）；日常度过时间不混用 dépenser（如 *Nous avons dépensé deux heures au musée）。",
+      "cue": "中性地「度过、陪伴、花时间做某事」用 passer",
+      "wrong": ["Nous avons dépensé deux heures au musée."],
+      "examples": [
+        "Nous {v:passons} deux heures par semaine à lire des articles en français.",
+        "Il {v:dépense} trop d'argent en vêtements et peu en livres.",
+        "J'ai {v:passé} un excellent week-end sans {v:dépenser} beaucoup d'argent."
+      ],
+      "drills": [
+        { "s": "Pendant les vacances, nous passons beaucoup de temps avec nos grands-parents." },
+        { "s": "Pour rénover la cuisine, ils ont dépensé plus de trois mille euros." },
+        { "s": "Chaque week-end, il passe deux heures à cuisiner pour ses amis." },
+        { "s": "Samedi dernier, nous avons dépensé toute l'après-midi au musée d'Orsay." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "passer du temps 与 dépenser de l'argent", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "动词语义搭配", "status": "unchecked" }
+      ],
+      "from": ["F-51", "O-59"]
+    },
+    {
+      "id": "mc-variant-visiter-person",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mc-visiter-savoir-variants",
+      "claim": "医生巡诊、慈善 / 宗教探视及比利时、瑞士、加拿大法语中 visiter + 人属合法语域或地域用法，读到能认。",
+      "cue": "职业、慈善或宗教探视",
+      "examples": [
+        "Chaque matin, le médecin {v:visite} ses patients dans le service de cardiologie.",
+        "Au Québec ou en Belgique, on entend naturellement : « Dimanche, je vais {v:visiter} mes parents. »"
+      ],
+      "drills": [
+        { "s": "À l'hôpital, le médecin visite ses patients chaque matin dès huit heures." },
+        { "s": "À Montréal, il est tout à fait usuel de dire : « Dimanche, je vais visiter ma grand-mère. »" }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Visiter son oncle",
+          "topic": "visiter 接人的职业与地域用法",
+          "status": "checked",
+          "url": "https://www.academie-francaise.fr/visiter-son-oncle"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "visiter 接人的历史与地域变体", "status": "unchecked" }
+      ],
+      "from": ["F-22", "A-17", "O-29"]
+    },
+    {
+      "id": "mc-variant-belgian-savoir",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mc-visiter-savoir-variants",
+      "claim": "比利时法语口语中常用 savoir 代替 pouvoir 表示客观条件能力（Tu sais m'aider ?），读到能认。",
+      "cue": "比利时法语口语常用 savoir 代替 pouvoir",
+      "examples": [
+        "En Belgique, on entend couramment « Tu {v:sais} me passer le sel ? » pour demander si c'est possible."
+      ],
+      "drills": [
+        { "s": "À Bruxelles, un collègue belge demande naturellement : « Tu sais m'aider à porter ce carton ? »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比利时法语 savoir = pouvoir", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "法语区地域变体", "status": "unchecked" }
+      ],
+      "from": ["F-14", "A-10", "O-18"]
+    },
+    {
+      "id": "mc-variant-grand-faim",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mc-visiter-savoir-variants",
+      "claim": "书面语加强表达 avoir grand-faim / grand-soif / grand-peur，读到能认。",
+      "cue": "书面语见 avoir grand-faim",
+      "examples": [
+        "Dans ce récit classique, le voyageur marche {a:tout le jour} et finit par avoir {a:grand-faim}.",
+        "Après cette longue traversée du désert, ils avaient {a:grand-soif} et {a:grand-peur} de se perdre."
+      ],
+      "drills": [
+        { "s": "Dans ce récit littéraire, après une longue marche dans la neige, le voyageur a grand-faim." },
+        { "s": "Dans ce récit d'aventure, les marins avaient grand-soif après trois jours en mer." },
+        { "s": "Dans cette nouvelle classique, la voyageuse eut grand-peur en entendant le tonnerre." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "grand- 复合无冠词短语", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "书面语构式变体", "status": "unchecked" }
+      ],
+      "from": ["F-08", "O-08"]
+    },
+    {
+      "id": "mc-variant-tout-le-jour",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mc-visiter-savoir-variants",
+      "claim": "文学与书面语中 tout le jour（「整日」）为 Académie 词典收录用法，不作无条件错词，读到能认。",
+      "cue": "文学与书面语中 tout le jour",
+      "examples": [
+        "Dans ce récit classique, le voyageur marche {a:tout le jour} et finit par avoir {a:grand-faim}."
+      ],
+      "drills": [
+        { "s": "Dans ce roman du XIXe siècle, le héros marche tout le jour à travers la forêt." }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Dictionnaire de l'Académie française (9e éd.) — jour",
+          "topic": "tout le jour 词典收录",
+          "status": "checked",
+          "url": "https://www.dictionnaire-academie.fr/article/A9J0288"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout le jour 与 toute la journée", "status": "unchecked" }
+      ],
+      "from": ["A-29"]
+    },
+    {
+      "id": "mc-sec-rentrer-retourner-trans",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "mc-verb-secondary-senses",
+      "claim": "rentrer 作及物动词表「把……拿进屋 / 停进车库」，retourner 作及物动词表「翻转、翻面」，读到能认。",
+      "cue": "rentrer 作及物动词表「把……拿进屋 / 停进车库」",
+      "examples": [
+        "Il va pleuvoir : je {v:rentre} le linge et je {v:retourne} la crêpe dans la poêle."
+      ],
+      "drills": [
+        { "s": "L'orage approche : je vais vite rentrer la voiture dans le garage." },
+        { "s": "Fais attention à la poêle, il faut retourner la crêpe avant qu'elle ne brûle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "rentrer 与 retourner 的及物次生义", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "移动动词及物转用", "status": "unchecked" }
+      ],
+      "from": ["F-18", "O-23"]
+    },
+    {
+      "id": "mc-sec-etre-chaud-froid",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mc-verb-secondary-senses",
+      "claim": "人作主语时 être chaud 口语表「跃跃欲试」，être froid 表「性格冷淡」，与 avoir chaud / froid 语义不同，读到能认。",
+      "cue": "人作主语时 être chaud 口语表「对某事跃跃欲试」",
+      "examples": [
+        "On organise une randonnée dimanche, tu {v:es} {a:chaud} ? — Salut, quoi de {a:neuf} ?",
+        "Au premier abord, ce directeur {v:est} assez {a:froid}, mais il reste très juste."
+      ],
+      "drills": [
+        { "s": "Entre amis, on entend souvent : « On va au concert ce soir, tu es chaud ? »" },
+        { "s": "Lors de l'entretien, le recruteur était très froid, sans sourire une seule fois." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "être chaud / froid 的语义分化", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语语义引申", "status": "unchecked" }
+      ],
+      "from": ["F-07", "A-03", "O-09"]
+    },
+    {
+      "id": "mc-sec-quoi-de-neuf-entendre",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "mc-verb-secondary-senses",
+      "claim": "固定问候 Quoi de neuf ?、remettre à neuf 以及书面语 entendre 表「理解、打算」（J'entends bien…），读到能认。",
+      "cue": "固定问候 Quoi de neuf ?",
+      "examples": [
+        "On organise une randonnée dimanche, tu {v:es} {a:chaud} ? — Salut, quoi de {a:neuf} ?",
+        "Après les travaux, l'atelier est remis à {a:neuf} ; j'{v:entends} bien garder ce style sobre."
+      ],
+      "drills": [
+        { "s": "Salut Théo, ça fait longtemps ! Quoi de neuf depuis l'été dernier ?" },
+        { "s": "Après six mois de chantier, cet ancien théâtre a été remis à neuf." },
+        { "s": "Dans un registre soutenu, on peut répondre : « J'entends bien vos réserves, mais le délai reste fixe. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "Quoi de neuf 与 entendre 的书面义", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固定表达与书面语义", "status": "unchecked" }
+      ],
+      "from": ["F-43", "A-32", "O-51"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1-visiter-family",
+      "topic": "visiter + 亲友的语境限定与正误卡口径",
+      "positions": {
+        "fable": "限定为「法国当代标准」下的 must error；地域、旧式与职业用法另立 recognize；旧题错因改为限定式",
+        "astra": "采纳法国当代日常看望亲友限定并在题面可见；错误考点优先用漏 à；不作普遍禁令",
+        "opus": "正误卡、行内 *错形、速查表与 walk 全部同步限定，删改无条件 *Je visite mes amis 并同步 inline-zh 锁"
+      },
+      "ruling": "法国当代日常看望亲友定为 must error，行内 *错形改为 *rendre visite ses parents，旧正误卡加上法国当代日常语境限定并新增漏 à 正误卡；出诊、探视与比/瑞/加用法另立 detail 层 recognize",
+      "reason": "依据 Académie française「Visiter son oncle」，visiter 接人在特定职业与法语区合法，须避免普遍禁令并让题面语境清晰可判。",
+      "items": ["mc-visiter-place-vs-aller-voir", "mc-visiter-err-daily-and-prep", "mc-variant-visiter-person"],
+      "candidates": ["F-20", "F-21", "F-22", "A-15", "A-16", "A-17", "O-27", "O-28", "O-29"]
+    },
+    {
+      "id": "D2-nouveau-neuf",
+      "topic": "nouveau / neuf 由谁主讲",
+      "positions": {
+        "fable": "adj-place 主讲（已深讲且有错卡），mots-confondus 作 peer",
+        "astra": "同意 adj-place 主讲",
+        "opus": "同意 adj-place 主讲，保留锁定题在 mc-neuf-nouveau 且速查表 / walk 与抽象创新义口径同步"
+      },
+      "ruling": "owner 定 adj-place#adj-nouveau-neuf-nuances，mots-confondus#mc-neuf-nouveau 作 peer 并补齐 neuf 修饰抽象名词与 Quoi de neuf",
+      "reason": "三方一致；adj-place 已有完整主讲内容，mots-confondus 侧重词汇辨义并补齐创新义。",
+      "items": ["mc-neuf-nouveau-core", "mc-neuf-abstract-nouns", "mc-sec-quoi-de-neuf-entendre"],
+      "candidates": ["F-41", "F-42", "F-43", "A-31", "A-32", "O-49", "O-50", "O-51"]
+    },
+    {
+      "id": "D3-quantity-de",
+      "topic": "数量副词 + de 由谁主讲",
+      "positions": {
+        "fable": "列为 partitif#quantity-de 与 mots-confondus#mc-tres-beaucoup 互链，两点互加 related",
+        "astra": "主张 partitif 主讲",
+        "opus": "O-38 明确标注回指 partitif"
+      },
+      "ruling": "owner 定 partitif#quantity-de，mots-confondus#mc-tres-beaucoup 作 peer，并在本点同时区分泛指 beaucoup de 与限定集合 beaucoup des",
+      "reason": "数量表达去冠词规律主讲已在 partitif 落地，互链后口径统一。",
+      "items": ["mc-beaucoup-de-vs-des"],
+      "candidates": ["F-32", "A-23", "O-38"]
+    },
+    {
+      "id": "D6-new-rules",
+      "topic": "mots-confondus 新增规则与感官规则提层",
+      "positions": {
+        "fable": "候选 F-19、F-23、F-49、F-50、F-51，建议新增 3–6 条",
+        "astra": "不以 3–6 作硬上限，全部候选归并覆盖，罕见义放 detail",
+        "opus": "同意新增 3–6 条，优先 F-23、F-19、F-50；先定 group 与层级"
+      },
+      "ruling": "将 mc-voir-entendre-sens 移至 advanced，新增 5 条 advanced 辨义规则（partir/sortir/quitter、rencontrer/retrouver、apprendre/enseigner、poser une question、passer/dépenser）与 2 条 detail 辨认规则（地域书面变体、次生义与习惯表达）",
+      "reason": "高频主动产出辨义对进入进阶层，地域、书面与次生义归入细节层，每条规则职责单一。",
+      "items": ["mc-partir-quitter-syntax", "mc-rencontrer-retrouver-distinction", "mc-apprendre-enseigner-valency", "mc-poser-question-err", "mc-passer-depenser-err", "mc-variant-visiter-person", "mc-sec-rentrer-retourner-trans"],
+      "candidates": ["F-19", "F-23", "F-49", "F-50", "F-51", "A-14", "A-18", "A-38", "O-24", "O-30", "O-57", "O-58", "O-59"]
+    },
+    {
+      "id": "D-tout-le-jour",
+      "topic": "tout le jour 的合法性与旧题处理",
+      "positions": {
+        "fable": "认为疑似书面合法，须核查权威出处",
+        "astra": "Académie 词典收录 tout le jour，不能作无条件错项",
+        "opus": "另提 O-46 *toute la jour → toute la journée 作为确凿错形"
+      },
+      "ruling": "drop 原将 tout le jour 作干扰项的旧题并补以 *toute la jour 为干扰项的等价新题；tout le jour 按文学书面语 recognize 收入 detail 层",
+      "reason": "经核 Dictionnaire de l'Académie française（第 9 版）jour 词条确有收录 tout le jour，不得作错项。",
+      "items": ["mc-an-jour-err-age-toute", "mc-variant-tout-le-jour"],
+      "candidates": ["F-38", "A-29", "O-46"]
+    },
+    {
+      "id": "D-amener-object",
+      "topic": "amener 搭配物的界定",
+      "positions": {
+        "fable": "口语 amener + 物按口语 / preferred 或 register 处理",
+        "astra": "引 OQLF 指出可驾驶或引导移动的物（如 voiture）也合法用 amener，不能一概归为口语",
+        "opus": "O-54 写口语常见，正式写作推荐 apporter [p]"
+      },
+      "ruling": "区分可驾驶 / 引导对象（合法用 amener，如 amener sa voiture）与手拿随身物品（口语常见 amener，正式写作推荐 apporter），均不把 amener + 物当硬错干扰项",
+      "reason": "依据 OQLF「Différence entre apporter et amener」，兼顾语义边界与语体推荐。",
+      "items": ["mc-amener-apporter-four-way", "mc-amener-oral-vs-formal-object"],
+      "candidates": ["F-44", "F-46", "A-35", "O-52", "O-54"]
+    },
+    {
+      "id": "D-aimer-scale",
+      "topic": "对人 aimer 程度是否设固定三级标尺",
+      "positions": {
+        "fable": "F-35 写作 aimer bien < aimer beaucoup < aimer",
+        "astra": "不主张对 aimer 设固定强度标尺，aimer beaucoup 随语境变化",
+        "opus": "O-42 采同一标尺并标 [m]"
+      },
+      "ruling": "仅将对人时 aimer bien 弱于 aimer 定为 must，明确 aimer beaucoup 的位置随关系与语境变化，不设固定三级标尺，旧题改以题干显式线索定解",
+      "reason": "法语实际语用中 aimer beaucoup 可用于亲友、长辈或挚友，不应机械排成单一阶梯。",
+      "items": ["mc-aimer-people-nuance", "mc-aimer-things-degrees"],
+      "candidates": ["F-35", "F-36", "A-27", "O-42", "O-43"]
+    },
+    {
+      "id": "D-savoir-abstract-strength",
+      "topic": "抽象名词 la vérité / la réponse 两可边界的强度（O-13 对 F-11）",
+      "positions": {
+        "fable": "F-11 列出 la vérité、la réponse 两者皆可的边界",
+        "astra": "A-08 强调抽象名词能与两个认知动词搭配",
+        "opus": "O-13 建议标 preferred 且不出两可选择题"
+      },
+      "ruling": "采 preferred 强度，仅用合法原句改错题与讲义例句呈现，不出让学习者在 savoir / connaître 间二选一的两可题",
+      "reason": "两可搭配不适合设单选唯一解，标 preferred 并配原句确认题最稳妥。",
+      "items": ["mc-savoir-lecon-abstract"],
+      "candidates": ["F-11", "A-08", "O-13"]
+    }
+  ]
+}

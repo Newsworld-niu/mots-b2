@@ -169,12 +169,6 @@
       "match": "tout heureuse"
     },
     {
-      "point": "adverbes",
-      "text": "Elle est tout heureuse de te revoir.",
-      "rule": "TOUS_TOUT",
-      "match": "tout heureuse"
-    },
-    {
       "point": "cause-consequence",
       "text": "Il est parti tôt caril était fatigué.",
       "rule": "FR_SPELLING_RULE",

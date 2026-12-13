@@ -1,0 +1,1495 @@
+{
+  "point": "adverbes",
+  "v": 1,
+  "listers": [
+    {
+      "model": "fable",
+      "mode": "draft-author"
+    },
+    {
+      "model": "astra",
+      "mode": "saw-draft"
+    },
+    {
+      "model": "opus",
+      "mode": "saw-draft"
+    }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "辅音结尾形容词：阴性形式 + -ment" },
+    { "id": "F-02", "by": "fable", "text": "元音（含 -é、-i、-u）结尾：阳性形式 + -ment" },
+    { "id": "F-03", "by": "fable", "text": "-ant → -amment、-ent → -emment，同读 [amɑ̃]" },
+    { "id": "F-04", "by": "fable", "text": "lent、présent 按阴性 + -ment（例外）" },
+    { "id": "F-05", "by": "fable", "text": "错形 *lentemment、*prudentement 类推" },
+    { "id": "F-06", "by": "fable", "text": "-ément 组：précis、énorme、profond 等" },
+    { "id": "F-07", "by": "fable", "text": "gentil → gentiment、bref → brièvement" },
+    { "id": "F-08", "by": "fable", "text": "bon → bien、mauvais → mal、rapide → vite" },
+    { "id": "F-09", "by": "fable", "text": "不说 *vitement" },
+    { "id": "F-10", "by": "fable", "text": "gaiement（gaîment）、follement、nouvellement" },
+    { "id": "F-11", "by": "fable", "text": "assidûment / assidument 等新旧拼写并行" },
+    { "id": "F-12", "by": "fable", "text": "无 -ment 形式时用 d'une manière / avec + 名词" },
+    { "id": "F-13", "by": "fable", "text": "actuellement 等词义偏移（读到能认）" },
+    { "id": "F-14", "by": "fable", "text": "简单时态：副词放变位动词后" },
+    { "id": "F-15", "by": "fable", "text": "错形 *Il souvent vient（主谓间插副词）" },
+    { "id": "F-16", "by": "fable", "text": "复合时态 bien、mal、déjà、toujours 居中" },
+    { "id": "F-17", "by": "fable", "text": "souvent、beaucoup 后置于分词的合法变体" },
+    { "id": "F-18", "by": "fable", "text": "hier、demain 等时间指示副词放分词后" },
+    { "id": "F-19", "by": "fable", "text": "ici、dehors、partout 等地点副词放分词后" },
+    { "id": "F-20", "by": "fable", "text": "较长 -ment 副词居中或后置，后置突出方式" },
+    { "id": "F-21", "by": "fable", "text": "不定式前：bien、mal、trop、tout、rien" },
+    { "id": "F-22", "by": "fable", "text": "修饰形容词或副词时副词前置" },
+    { "id": "F-23", "by": "fable", "text": "宾语代词与动词之间不插副词" },
+    { "id": "F-24", "by": "fable", "text": "句首评注副词 + 逗号 vs 动词后方式义" },
+    { "id": "F-25", "by": "fable", "text": "coûter cher 等形容词作副词不变" },
+    { "id": "F-26", "by": "fable", "text": "错形 *coûtent chères" },
+    { "id": "F-27", "by": "fable", "text": "grand ouvert、frais cueilli 的配合例外" },
+    { "id": "F-28", "by": "fable", "text": "tout 在阳性及元音 / 哑音 h 阴性前不变" },
+    { "id": "F-29", "by": "fable", "text": "辅音 / 嘘音 h 阴性前写 toute(s)" },
+    { "id": "F-30", "by": "fable", "text": "错形 *tout honteuses" },
+    { "id": "F-31", "by": "fable", "text": "tout autre（全然不同）vs toute autre（任何别的）" },
+    { "id": "F-32", "by": "fable", "text": "très / beaucoup 分工（主讲 mots-confondus）" },
+    { "id": "F-33", "by": "fable", "text": "beaucoup / bien + 比较级，不说 *très plus" },
+    { "id": "F-34", "by": "fable", "text": "bien、fort 作强化副词的语体" },
+    { "id": "F-35", "by": "fable", "text": "peut-être / sans doute 句首书面倒装" },
+    { "id": "F-36", "by": "fable", "text": "Peut-être que + 正序；口语正序不判错" },
+    { "id": "F-37", "by": "fable", "text": "句首 aussi（因此）倒装 vs 动词后 aussi（也）" },
+    { "id": "F-38", "by": "fable", "text": "à peine 句首倒装 + que" },
+    { "id": "F-39", "by": "fable", "text": "peut-être（副词）vs peut être（动词）" },
+    { "id": "F-40", "by": "fable", "text": "plutôt vs plus tôt" },
+    { "id": "F-41", "by": "fable", "text": "quelquefois / quelques fois、davantage" },
+    { "id": "A-01", "by": "astra", "text": "辅音词尾取阴性词干及拼写变化" },
+    { "id": "A-02", "by": "astra", "text": "元音词尾与阴阳同形形容词的派生" },
+    { "id": "A-03", "by": "astra", "text": "-amment/-emment 同音与双写" },
+    { "id": "A-04", "by": "astra", "text": "lent、présent 不套用 -emment" },
+    { "id": "A-05", "by": "astra", "text": "-ément 词汇组与普通 -ement 边界" },
+    { "id": "A-06", "by": "astra", "text": "gentil、bref 的特殊派生" },
+    { "id": "A-07", "by": "astra", "text": "gai、fou、nouveau 词干和拼写" },
+    { "id": "A-08", "by": "astra", "text": "-ûment 新旧拼写并存" },
+    { "id": "A-09", "by": "astra", "text": "vite、rapidement 与旧式 vitement" },
+    { "id": "A-10", "by": "astra", "text": "缺常用派生时用介词短语替代" },
+    { "id": "A-11", "by": "astra", "text": "bien/mal 与 bon/mauvais 的词类" },
+    { "id": "A-12", "by": "astra", "text": "简单时态常位与主语代词后误插" },
+    { "id": "A-13", "by": "astra", "text": "宾语弱代词与动词或助动词不可拆" },
+    { "id": "A-14", "by": "astra", "text": "复合时态短副词中置及强调移位" },
+    { "id": "A-15", "by": "astra", "text": "时间定位与频率副词位置不同" },
+    { "id": "A-16", "by": "astra", "text": "地点副词常位与文体移位" },
+    { "id": "A-17", "by": "astra", "text": "长副词中置、后置和作用范围" },
+    { "id": "A-18", "by": "astra", "text": "不定式前后位置与所修饰动作" },
+    { "id": "A-19", "by": "astra", "text": "tout/rien 宾语与副词位置类比的限度" },
+    { "id": "A-20", "by": "astra", "text": "修饰形容词或副词的程度词前置" },
+    { "id": "A-21", "by": "astra", "text": "否定与副词作用域变化" },
+    { "id": "A-22", "by": "astra", "text": "评注、方式义与停顿及上下文" },
+    { "id": "A-23", "by": "astra", "text": "形容词作副词不变与表语配合" },
+    { "id": "A-24", "by": "astra", "text": "grand ouvert 等特殊配合" },
+    { "id": "A-25", "by": "astra", "text": "副词 tout 在阳性和阴性元音前" },
+    { "id": "A-26", "by": "astra", "text": "阴性辅音、嘘音 h 与哑音 h 对照" },
+    { "id": "A-27", "by": "astra", "text": "tout/tous 程度与全体的歧义" },
+    { "id": "A-28", "by": "astra", "text": "tout autre 与 toute autre 的词类" },
+    { "id": "A-29", "by": "astra", "text": "très、beaucoup、bien 的修饰范围" },
+    { "id": "A-30", "by": "astra", "text": "peut-être 句首倒装、que 与口语正序" },
+    { "id": "A-31", "by": "astra", "text": "sans doute 推测及确信表达的区别" },
+    { "id": "A-32", "by": "astra", "text": "aussi 的结果、追加与比较义" },
+    { "id": "A-33", "by": "astra", "text": "à peine 的时间衔接与程度义" },
+    { "id": "A-34", "by": "astra", "text": "peut-être 与 peut être 的谓语识别" },
+    { "id": "A-35", "by": "astra", "text": "plutôt 与 plus tôt 的选择或时间义" },
+    { "id": "A-36", "by": "astra", "text": "quelquefois 与 quelques fois 的频次计数" },
+    { "id": "O-01", "by": "opus", "text": "辅音结尾形容词：阴性形式 + -ment" },
+    { "id": "O-02", "by": "opus", "text": "元音结尾（-é、-i、-u）：阳性形式 + -ment" },
+    { "id": "O-03", "by": "opus", "text": "-ant → -amment、-ent → -emment，同读 [amɑ̃]" },
+    { "id": "O-04", "by": "opus", "text": "lent、présent 例外：阴性 + -ment" },
+    { "id": "O-05", "by": "opus", "text": "错形 *prudentement、*lentemment" },
+    { "id": "O-06", "by": "opus", "text": "-ément 组：précisément、énormément 等" },
+    { "id": "O-07", "by": "opus", "text": "-ément 组次常见：aveuglément、confusément" },
+    { "id": "O-08", "by": "opus", "text": "gentil → gentiment、bref → brièvement" },
+    { "id": "O-09", "by": "opus", "text": "bon → bien、mauvais → mal" },
+    { "id": "O-10", "by": "opus", "text": "vite 本身是副词，vitement 属旧式" },
+    { "id": "O-11", "by": "opus", "text": "新旧拼写并行：assidûment / assidument" },
+    { "id": "O-12", "by": "opus", "text": "gaiement（旧作 gaîment）、follement" },
+    { "id": "O-13", "by": "opus", "text": "无 -ment 形式时用 d'une façon + 形容词" },
+    { "id": "O-14", "by": "opus", "text": "contentement 是名词，不是副词" },
+    { "id": "O-15", "by": "opus", "text": "词义偏移：actuellement = 目前" },
+    { "id": "O-16", "by": "opus", "text": "éventuellement = 必要时、可能的话" },
+    { "id": "O-17", "by": "opus", "text": "简单时态：副词放变位动词后" },
+    { "id": "O-18", "by": "opus", "text": "错形 *Il souvent vient（主谓间插副词）" },
+    { "id": "O-19", "by": "opus", "text": "否定句：ne … pas 后接副词（pas souvent）" },
+    { "id": "O-20", "by": "opus", "text": "复合时态：bien、mal、déjà、encore 常居中" },
+    { "id": "O-21", "by": "opus", "text": "复合时态：souvent、beaucoup 可后置（居中更常见）" },
+    { "id": "O-22", "by": "opus", "text": "hier、demain、aujourd'hui 不放助动词后" },
+    { "id": "O-23", "by": "opus", "text": "地点副词 ici、là、partout 一般放分词后" },
+    { "id": "O-24", "by": "opus", "text": "partout 居中属少见书面变体（读到能认）" },
+    { "id": "O-25", "by": "opus", "text": "较长 -ment 副词居中或后置，后置更突出" },
+    { "id": "O-26", "by": "opus", "text": "不定式前：bien、mal、trop、tout、rien" },
+    { "id": "O-27", "by": "opus", "text": "否定不定式：ne pas bien comprendre 的次序" },
+    { "id": "O-28", "by": "opus", "text": "修饰形容词或副词时副词前置" },
+    { "id": "O-29", "by": "opus", "text": "宾语代词与动词间不插副词：*Je le bien connais" },
+    { "id": "O-30", "by": "opus", "text": "句首评注副词 + 逗号：Franchement, …" },
+    { "id": "O-31", "by": "opus", "text": "franchement 句首评注 vs 句末方式义" },
+    { "id": "O-32", "by": "opus", "text": "形容词作副词不变：coûter cher、parler fort" },
+    { "id": "O-33", "by": "opus", "text": "错形 *Ces robes coûtent chères" },
+    { "id": "O-34", "by": "opus", "text": "voir clair、travailler dur、chanter faux" },
+    { "id": "O-35", "by": "opus", "text": "grand ouvert、frais cueilli 书面配合（读到能认）" },
+    { "id": "O-36", "by": "opus", "text": "tout 在阳性和元音或哑音 h 阴性前不变" },
+    { "id": "O-37", "by": "opus", "text": "辅音或嘘音 h 阴性前写 toute(s)" },
+    { "id": "O-38", "by": "opus", "text": "错形 *Elles étaient tout honteuses" },
+    { "id": "O-39", "by": "opus", "text": "tout autre（全然不同）vs toute autre（任何别的）" },
+    { "id": "O-40", "by": "opus", "text": "副词 tout 与代词 tous [tus] 的区别" },
+    { "id": "O-41", "by": "opus", "text": "très 不修饰动词：*très aimer（主讲 mc）" },
+    { "id": "O-42", "by": "opus", "text": "beaucoup / bien + 比较级（主讲 mc）" },
+    { "id": "O-43", "by": "opus", "text": "bien、fort 作强化副词的语体（fort 偏书面）" },
+    { "id": "O-44", "by": "opus", "text": "peut-être、sans doute 句首书面倒装" },
+    { "id": "O-45", "by": "opus", "text": "Peut-être que + 正序；口语正序不判错" },
+    { "id": "O-46", "by": "opus", "text": "sans doute = 大概，sans aucun doute = 无疑" },
+    { "id": "O-47", "by": "opus", "text": "句首 aussi（因此）倒装 vs 句中 aussi（也）" },
+    { "id": "O-48", "by": "opus", "text": "à peine 句首倒装 + que；句中不倒装" },
+    { "id": "O-49", "by": "opus", "text": "ainsi、du moins 句首可选倒装（读到能认）" },
+    { "id": "O-50", "by": "opus", "text": "peut-être（副词）vs peut être（动词）" },
+    { "id": "O-51", "by": "opus", "text": "plutôt（宁可）vs plus tôt（更早）" },
+    { "id": "O-52", "by": "opus", "text": "bientôt vs bien tôt；davantage 拼写" }
+  ],
+  "items": [
+    {
+      "id": "adv-ment-consonant-fem",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-ment-basic",
+      "claim": "阳性以辅音结尾的形容词派生方式副词时，先变阴性（连带阴性拼写变化）再加 -ment。",
+      "cue": "辅音结尾的形容词，先变阴性",
+      "examples": [
+        "Il a répondu poli{a:ment} et l'équipe a participé active{a:ment}.",
+        "Elle ferme la porte douc{a:ement} pour ne réveiller personne."
+      ],
+      "drills": [
+        { "s": "L'équipe a participé activement à l'organisation du colloque." },
+        { "s": "Elle ferme la porte doucement pour ne réveiller personne dans la maison." },
+        { "s": "Les bénévoles ont accueilli les invités très chaleureuxment." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "方式副词 -ment 派生", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态派生", "status": "unchecked" }
+      ],
+      "from": ["F-01", "A-01", "O-01"]
+    },
+    {
+      "id": "adv-ment-vowel-direct",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-ment-basic",
+      "claim": "阳性以元音（-e、-i、-u、-é，含阴阳同形词）结尾的形容词直接在阳性词形后加 -ment。",
+      "cue": "直接在阳性词形后加 -ment",
+      "examples": [
+        "Il a répondu poli{a:ment} et l'équipe a participé active{a:ment}.",
+        "Grâce à cette carte, les touristes trouvent ais{a:ément} leur chemin.",
+        "Cet exercice se résout facile{a:ment} si l'on lit la consigne.",
+        "Il faut absolu{a:ment} vérifier ce détail avant d'envoyer le colis."
+      ],
+      "drills": [
+        { "s": "Il a répondu poliment à toutes les questions." },
+        { "s": "Grâce à cette carte, les touristes trouvent aisément leur chemin." },
+        { "s": "Vous devez absolument goûter cette spécialité locale." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "元音结尾形容词派生 -ment", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态派生", "status": "unchecked" }
+      ],
+      "from": ["F-02", "A-02", "O-02"]
+    },
+    {
+      "id": "adv-ment-err-e-extra",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-ment-basic",
+      "claim": "-é 结尾形容词派生副词时不能先变阴性多写一个 e（*aiséement、*spontanéement）。",
+      "cue": "不先变阴性写成 *aiséement",
+      "wrong": ["aiséement", "Il a répondu aiséement à la question."],
+      "examples": [
+        "Grâce à cette carte, les touristes trouvent ais{a:ément} leur chemin."
+      ],
+      "drills": [
+        { "s": "Grâce à ce schéma, les élèves comprennent aiséement la démonstration." },
+        { "s": "À la fin du discours, le public a applaudi spontanéement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-é 结尾副词拼写", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态派生", "status": "unchecked" }
+      ],
+      "from": ["F-02", "O-02"]
+    },
+    {
+      "id": "adv-ant-ent-double-m",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-ant-ent",
+      "claim": "-ant、-ent 结尾形容词派生副词双写 m 变为 -amment / -emment，两种词尾同读 [amɑ̃]。",
+      "cue": "两种词尾读音相同，都读 [amɑ̃]",
+      "examples": [
+        "Elle parle cour{a:amment} trois langues et conduit prud{a:emment}."
+      ],
+      "drills": [
+        { "s": "Elle parle couramment trois langues." },
+        { "s": "Elle conduit très prudemment." },
+        { "s": "Il s'agit évidamment d'une erreur de facturation." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-amment 与 -emment 派生", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态派生", "status": "unchecked" }
+      ],
+      "from": ["F-03", "A-03", "O-03"]
+    },
+    {
+      "id": "adv-ant-ent-exceptions",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adv-ant-ent",
+      "claim": "lent、présent 是 -ent 组常见例外，按普通阴性规则派生为 lentement、présentement。",
+      "cue": "常见例外：lent → lentement",
+      "examples": [
+        "En raison du brouillard, le ferry avance très lent{a:ement}.",
+        "Le directeur se trouve présent{a:ement} en déplacement à Lyon."
+      ],
+      "drills": [
+        { "s": "En raison du brouillard, le ferry avance très lentement." },
+        { "s": "La directrice se trouve présentement en déplacement à Bordeaux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "lent 与 présent 例外", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态例外", "status": "unchecked" }
+      ],
+      "from": ["F-04", "A-04", "O-04"]
+    },
+    {
+      "id": "adv-ant-ent-err-analogy",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-ant-ent",
+      "claim": "避免双向过度类推：lent 不写成 *lentemment，prudent 不写成 *prudentement。",
+      "cue": "不按阴性写成 *prudentement",
+      "wrong": [
+        "prudentement",
+        "lentemment",
+        "Parle plus lentemment, s'il te plaît."
+      ],
+      "examples": [
+        "Elle parle cour{a:amment} trois langues et conduit prud{a:emment}.",
+        "En raison du brouillard, le ferry avance très lent{a:ement}."
+      ],
+      "drills": [
+        { "s": "Les travaux de rénovation avancent trop lentemment à cause de la pluie." },
+        { "s": "Sur cette chaussée glissante, il faut conduire très prudentement." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-emment 类推错误", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态派生", "status": "unchecked" }
+      ],
+      "from": ["F-05", "O-05"]
+    },
+    {
+      "id": "adv-irreg-gentil-bref",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adv-irregular-common",
+      "claim": "高频特殊派生：gentil → gentiment、bref → brièvement。",
+      "cue": "日常也用 rapidement）、gentil → gentiment",
+      "examples": [
+        "Elle m'a parlé très gent{a:iment} et il a répondu bri{a:èvement}."
+      ],
+      "drills": [
+        { "s": "Elle m'a parlé très gentiment." },
+        { "s": "Pouvez-vous résumer brièvement la situation ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不规则方式副词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态例外", "status": "unchecked" }
+      ],
+      "from": ["F-07", "A-06", "O-08"]
+    },
+    {
+      "id": "adv-irreg-bon-mauvais-rapide",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-irregular-common",
+      "claim": "bon → bien、mauvais → mal、rapide → vite / rapidement；词类分工与 mots-confondus 互链。",
+      "cue": "高频形容词对应的副词形式要单独记",
+      "examples": [
+        "Il chante {a:bien}, mais son frère joue encore un peu {a:mal} du violon.",
+        "Ce train roule {a:vite} et rejoint rapidement le centre-ville."
+      ],
+      "drills": [
+        { "s": "Malgré le trac, Claire a bien chanté pendant tout le récital." },
+        { "s": "Comme le micro grésillait, on a mal entendu ses explications." },
+        { "s": "Dépêche-toi, le bus arrive dans deux minutes, marche plus vite !" },
+        { "s": "Grâce à cette mise à jour, l'application répond plus rapidement aux requêtes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "bien、mal 与 vite", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "常见不规则副词", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-11", "O-09"],
+      "cross": {
+        "topic": "bon-bien-adj-adv",
+        "owner": { "point": "mots-confondus", "rule": "mc-bon-bien-adj-adv" },
+        "peers": [{ "point": "adverbes", "rule": "adv-irregular-common" }]
+      }
+    },
+    {
+      "id": "adv-irreg-vitement-archaic",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adv-irregular-common",
+      "claim": "vitement 在词典中标为旧式用法（非杜撰词），当代法语用 vite 或 rapidement，旧文本读到能认。",
+      "cue": "vitement 标为旧式用法（读到能认",
+      "examples": [
+        "Ce train roule {a:vite} et rejoint rapidement le centre-ville.",
+        "Dans ce conte ancien, le courrier partit {a:vitement} porter la nouvelle."
+      ],
+      "drills": [
+        { "s": "Dans ce roman du XVIIe siècle, le messager part vitement prévenir le gouverneur." }
+      ],
+      "refs": [
+        {
+          "source": "academie",
+          "title": "Dictionnaire de l'Académie française (9e éd.) — vitement",
+          "topic": "vitement 旧式标记",
+          "status": "checked",
+          "url": "https://www.dictionnaire-academie.fr/article/A9V1001"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "vite 与旧式 vitement", "status": "unchecked" }
+      ],
+      "from": ["F-09", "A-09", "O-10"]
+    },
+    {
+      "id": "adv-pos-simple-tense",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-position-basic",
+      "claim": "简单时态中，修饰动词的副词放在变位动词之后。",
+      "cue": "简单时态里放在变位动词之后",
+      "examples": [
+        "Le week-end, il {v:se lève} souvent tard, mais il {v:rentre} rarement après minuit."
+      ],
+      "drills": [
+        { "s": "Le week-end, il se lève souvent vers dix heures." },
+        { "s": "En hiver, il rentre rarement avant dix-neuf heures." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "简单时态副词位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词句法位置", "status": "unchecked" }
+      ],
+      "from": ["F-14", "A-12", "O-17"]
+    },
+    {
+      "id": "adv-pos-err-subj-verb",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-position-basic",
+      "claim": "不能把副词夹在主语与变位动词之间（*Il souvent vient）。",
+      "cue": "不说 *Il souvent vient",
+      "wrong": [
+        "Il souvent vient",
+        "Il souvent vient me voir le dimanche."
+      ],
+      "examples": [
+        "Le week-end, il {v:se lève} souvent tard, mais il {v:rentre} rarement après minuit."
+      ],
+      "drills": [
+        { "s": "Pendant les vacances, nous toujours mangeons sur la terrasse." },
+        { "s": "Il vient souvent nous voir le dimanche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "主谓间不插副词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词句法位置", "status": "unchecked" }
+      ],
+      "from": ["F-15", "A-12", "O-18"]
+    },
+    {
+      "id": "adv-pos-err-clitic-split",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-position-basic",
+      "claim": "不能把副词插在宾语弱代词与动词或助动词之间（*Je le bien connais）。",
+      "cue": "不说 *Je le bien connais",
+      "wrong": [
+        "Je le bien connais",
+        "Je le bien connais depuis le lycée."
+      ],
+      "examples": [
+        "Je {c:le} {v:connais} bien et il conduit {a:trop} vite sur cette route."
+      ],
+      "drills": [
+        { "s": "Je le bien connais depuis le lycée, c'est un ami fidèle." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "宾语代词与动词紧邻", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "附着代词语序", "status": "unchecked" }
+      ],
+      "from": ["F-23", "A-13", "O-29"]
+    },
+    {
+      "id": "adv-pos-before-adj-adv",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-position-basic",
+      "claim": "副词修饰形容词或另一个副词时，放在被修饰词前面（trop vite、trop étroite）。",
+      "cue": "修饰形容词或另一个副词时放在它前面",
+      "examples": [
+        "Je {c:le} {v:connais} bien et il conduit {a:trop} vite sur cette route."
+      ],
+      "drills": [
+        { "s": "Mon frère parle trop vite quand il est stressé." },
+        { "s": "Cette route de montagne est trop étroite pour deux autocars." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "修饰形容词与副词的位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词句法位置", "status": "unchecked" }
+      ],
+      "from": ["F-22", "A-20", "O-28"]
+    },
+    {
+      "id": "adv-pos-compound-short-mid",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "adv-position-basic",
+      "claim": "复合时态里，bien、mal、déjà、toujours、encore、trop、beaucoup、souvent 等短副词中性语序推荐夹在助动词与过去分词之间，beaucoup、souvent 后置表强调也合法。",
+      "cue": "中性语序中更推荐夹在助动词和过去分词之间",
+      "examples": [
+        "Nous {v:avons} bien {v:compris} ce texte et vous {v:avez} trop {v:travaillé}.",
+        "Elle a {a:déjà} rendu son rapport, et elle a {a:beaucoup} lu cet été.",
+        "Il a {a:mal} dormi hier, et il n'a pas {a:encore} fini son devoir.",
+        "Nous avons {a:toujours} aimé ce quartier ; cet été, nous y sommes venus {a:souvent}.",
+        "Nous avons {a:souvent} invité nos voisins à dîner le samedi soir."
+      ],
+      "drills": [
+        { "s": "Nous avons bien compris ce texte dès la première lecture." },
+        { "s": "Tu as déjà réservé nos billets de train pour Marseille ?" },
+        { "s": "Pour le bilan du musée, j'ai beaucoup aimé cette exposition sur l'architecture." },
+        { "s": "L'hiver dernier, nous avons travaillé beaucoup pour préparer ce concours." },
+        { "s": "Il a mal compris la consigne." },
+        { "s": "Vous avez trop travaillé cette semaine, prenez un peu de repos." },
+        { "s": "Cet été, nous sommes venus souvent pique-niquer au bord du lac." },
+        { "s": "Tu n'as pas encore envoyé le rapport au directeur ?" },
+        { "s": "Ce vieux quartier, mes grands-parents y ont toujours vécu." },
+        { "s": "Ce petit bistrot du port, nous y avons souvent dîné pendant nos études." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态短副词位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "助动词与分词间的副词", "status": "unchecked" }
+      ],
+      "from": ["F-16", "F-17", "A-14", "O-20", "O-21"],
+      "cross": {
+        "topic": "compound-tense-adverb-order",
+        "owner": { "point": "adverbes", "rule": "adv-position-basic" },
+        "peers": [
+          { "point": "passe-compose", "rule": "pc-word-order" },
+          { "point": "plus-que-parfait", "rule": "pqp-adverbs" }
+        ]
+      }
+    },
+    {
+      "id": "adv-ement-high-freq",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adv-ement-accent",
+      "claim": "précis、énorme、profond、intense、commun、commode 派生副词将 -e 改为闭音 -ément，区别于保留 è 的 sincèrement / sévèrement。",
+      "cue": "将阴性词尾的 -e 改为闭音 -é 再加 -ment",
+      "examples": [
+        "Je vous remercie énorm{a:ément} pour votre aide.",
+        "Ce documentaire m'a profond{a:ément} marqué ; explique-moi précis{a:ément} la fin.",
+        "Je le regrette sincèr{a:ement}, mais il suit cette consigne aveugl{a:ément}.",
+        "Il vit intens{a:ément} chaque projet, et ce principe est commun{a:ément} admis.",
+        "Cet outil se range commod{a:ément} dans le tiroir ; le jury a réagi sévèr{a:ement}."
+      ],
+      "drills": [
+        { "s": "Il m'a énormément aidé." },
+        { "s": "Ce documentaire m'a profondément marqué." },
+        { "s": "Explique-moi précisément ce qui s'est passé hier." },
+        { "s": "Le proviseur a parlé sévèrement aux élèves après cet incident." },
+        { "s": "Pendant toute la semaine, l'équipe a travaillé intensément pour livrer le prototype." },
+        { "s": "Cette règle grammaticale est communément admise dans les manuels." },
+        { "s": "Ce petit bureau pliable se range commodement derrière la porte." },
+        { "s": "Je vous remercie sincèrement pour votre accueil chaleureux." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ément 副词组", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态例外", "status": "unchecked" }
+      ],
+      "from": ["F-06", "A-05", "O-06"]
+    },
+    {
+      "id": "adv-ement-less-common",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adv-ement-accent",
+      "claim": "次常见 -ément 词（aveuglément、confusément、obscurément）读到能认。",
+      "cue": "次常见词如 aveugle → aveuglément",
+      "examples": [
+        "Je le regrette sincèr{a:ement}, mais il suit cette consigne aveugl{a:ément}.",
+        "Elle s'en souvient confus{a:ément}, et il poursuit obscur{a:ément} ses recherches."
+      ],
+      "drills": [
+        { "s": "Il suit ce règlement aveuglément, sans jamais poser de questions." },
+        { "s": "Je me souviens confusément de cette rue que j'ai traversée enfant." },
+        { "s": "Dans ce roman policier, le témoin ressent obscurément qu'on lui cache la vérité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ément 副词词表", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词形态例外", "status": "unchecked" }
+      ],
+      "from": ["O-07"]
+    },
+    {
+      "id": "adv-alt-prep-phrases",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "adv-alternatives",
+      "claim": "缺乏常用 -ment 派生的形容词（如 fâché、intéressant、charmant），推荐改用 avec + 名词或 d'une manière / d'une façon + 形容词。",
+      "cue": "表达方式时推荐改用 avec + 抽象名词",
+      "examples": [
+        "Elle présente son projet {p:d'une manière} très intéressante.",
+        "Il range ses outils {p:avec} soin et répond {p:d'une façon} charmante."
+      ],
+      "drills": [
+        { "s": "Elle a répondu à mes questions d'une façon charmante." },
+        { "s": "Le client mécontent a quitté le bureau avec colère." },
+        { "s": "Ce conférencier présente ce sujet complexe d'une manière très claire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "方式副词的介词短语替代", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词派生限制", "status": "unchecked" }
+      ],
+      "from": ["F-12", "A-10", "O-13"]
+    },
+    {
+      "id": "adv-alt-ment-nouns-trap",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-alternatives",
+      "claim": "辨别以 -ment 结尾的名词（如 le contentement），不能当作副词直接修饰动词。",
+      "cue": "许多以 -ment 结尾的法语词其实是名词",
+      "examples": [
+        "Son sourire montre son {a:contentement}, et elle repart {p:avec} joie."
+      ],
+      "drills": [
+        { "s": "Les spectateurs applaudissent contentement à la fin du concert." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "-ment 名词与副词辨别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "后缀 -ment 的词类分化", "status": "unchecked" }
+      ],
+      "from": ["O-14"]
+    },
+    {
+      "id": "adv-pos-time-deictic-after",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-position-long-place-time",
+      "claim": "复合时态里，hier、demain、aujourd'hui、tôt、tard 等时间定位副词放在过去分词之后或句首，与频率副词位置不同。",
+      "cue": "时间定位副词（hier、demain、aujourd'hui",
+      "examples": [
+        "Je l'{v:ai cherché} partout et mon train {v:est arrivé} tard.",
+        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors.",
+        "Elle {v:est partie} tôt aujourd'hui, et son collègue {v:aura fini} ce rapport demain."
+      ],
+      "drills": [
+        { "s": "Hier soir, mon train est arrivé tard à cause d'un incident technique." },
+        { "s": "Le technicien est venu hier réparer la chaudière." },
+        { "s": "Les invités sont partis." },
+        { "s": "Le facteur avait du retard hier, mais il est passé aujourd'hui avant neuf heures." },
+        { "s": "Ne t'inquiète pas : l'architecte aura demain terminé et pourra nous appeler." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态时间副词位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间定位副词语序", "status": "unchecked" }
+      ],
+      "from": ["F-18", "A-15", "O-22"]
+    },
+    {
+      "id": "adv-pos-time-err-between",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-position-long-place-time",
+      "claim": "hier、tôt 等时间定位副词不能夹在助动词与过去分词之间（*Il a hier appelé ses parents）。",
+      "cue": "不说 *Il a hier appelé ses parents",
+      "wrong": [
+        "Il a hier appelé ses parents",
+        "Il a hier appelé ses parents."
+      ],
+      "examples": [
+        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors."
+      ],
+      "drills": [
+        { "s": "Paul l'a hier appelé dès son arrivée à Nice." },
+        { "s": "Ce matin, Paul s'est tôt réveillé pour aller courir au parc." },
+        { "s": "Ne t'inquiète pas : l'architecte aura demain terminé et pourra nous appeler." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "复合时态时间副词位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "时间定位副词语序", "status": "unchecked" }
+      ],
+      "from": ["F-18", "O-22"]
+    },
+    {
+      "id": "adv-pos-place-after",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-position-long-place-time",
+      "claim": "复合时态中，ici、là、dehors、partout 等地点副词常规放在过去分词之后。",
+      "cue": "地点副词（ici、là、dehors、partout）常规同样放在过去分词之后",
+      "examples": [
+        "Je l'{v:ai cherché} partout et mon train {v:est arrivé} tard.",
+        "Nous {v:avons rencontré} nos voisins hier et nous {v:avons déjeuné} dehors.",
+        "Nous {v:sommes venus} ici l'été dernier, et nous {v:avons laissé} nos valises là."
+      ],
+      "drills": [
+        { "s": "Comme il faisait doux, les enfants ont joué dehors toute l'après-midi." },
+        { "s": "Nous sommes revenus ici trois ans après notre premier voyage." },
+        { "s": "Je l'ai cherché partout dans la maison." },
+        { "s": "Ne cherche plus ton manteau : Paul l'a laissé là, près de l'entrée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地点副词在复合时态中的位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词句法位置", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-16", "O-23"]
+    },
+    {
+      "id": "adv-pos-partout-literary-mid",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adv-position-long-place-time",
+      "claim": "文学或书面语中偶见 partout 夹在助动词与分词之间（Je l'ai partout cherchée），属少见文体移位，读到能认。",
+      "cue": "书面语中偶见 partout 居中",
+      "examples": [
+        "Dans ce poème, le narrateur avoue qu'il l'{v:a} {a:partout} {v:cherchée}."
+      ],
+      "drills": [
+        { "s": "Dans ce roman classique, le narrateur avoue qu'il l'a partout cherchée sans jamais la revoir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "地点副词的文体前移", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词句法变体", "status": "unchecked" }
+      ],
+      "from": ["A-16", "O-24"]
+    },
+    {
+      "id": "adv-pos-long-ment-flex",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "adv-position-long-place-time",
+      "claim": "较长 -ment 副词在复合时态里居中或后置均可，放过去分词后更自然地突出方式，居中常偏程度或整句作用。",
+      "cue": "放在过去分词之后更自然地突出动作方式本身",
+      "examples": [
+        "L'avocat {v:a répondu} calmement aux journalistes, et il a {a:complètement} oublié son dossier."
+      ],
+      "drills": [
+        { "s": "L'avocat a répondu calmement aux questions des journalistes." },
+        { "s": "Elle a répondu très brièvement à la question." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "长方式副词在复合时态中的位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词位置与作用域", "status": "unchecked" }
+      ],
+      "from": ["F-20", "A-17", "O-25"]
+    },
+    {
+      "id": "adv-pos-inf-short-before",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "adv-position-inf-neg",
+      "claim": "修饰不定式时，bien、mal、trop、mieux 等短副词推荐放在不定式前面，长副词或地时副词多放后面，并随所修饰动作改变位置。",
+      "cue": "推荐放在不定式前面",
+      "examples": [
+        "Relis ce paragraphe pour {a:bien} comprendre, puis réponds lentement.",
+        "Pour {a:mieux} dormir, il vaut mieux ne pas {a:trop} manger ni {a:mal} digérer le soir.",
+        "Il préfère {v:parler} lentement et {v:partir} demain ; il veut {a:bien} rester ici."
+      ],
+      "drills": [
+        { "s": "Elle promet de ne pas trop travailler ce week-end pour se reposer." },
+        { "s": "J'ai peur de ne pas bien dormir dans cet hôtel près de la gare." },
+        { "s": "Ce manuel aide les débutants à mieux comprendre la phonétique." },
+        { "s": "Attention à ne pas mal interpréter cette clause du contrat." },
+        { "s": "Nous devons partir demain pour arriver avant l'ouverture du salon." },
+        { "s": "Pour se faire comprendre de tous, il faut parler lentement devant ce public." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式前后的副词位置", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定式短语语序", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-18", "O-26"]
+    },
+    {
+      "id": "adv-pos-inf-tout-rien-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-position-inf-neg",
+      "claim": "tout、rien 放在不定式前（tout vérifier、rien dire）作直接宾语代词，词类上区别于方式副词。",
+      "cue": "tout、rien 放在不定式前",
+      "examples": [
+        "Elle préfère ne {a:rien} dire et {a:tout} vérifier avant d'envoyer le courriel."
+      ],
+      "drills": [
+        { "s": "Avant de signer le contrat, je dois vérifier tout." },
+        { "s": "Par prudence, l'avocat lui conseille de ne rien signer avant demain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "不定式前 tout 与 rien 的代词身份", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定式与量化代词位置", "status": "unchecked" }
+      ],
+      "from": ["F-21", "A-19", "O-26"]
+    },
+    {
+      "id": "adv-pos-neg-scope",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-position-inf-neg",
+      "claim": "否定句中，一般副词放在 pas 之后（ne … pas souvent / pas vraiment），位置决定否定作用域。",
+      "cue": "一般副词放 pas 之后",
+      "examples": [
+        "Il ne sort {k:pas} souvent le soir, mais il n'est {k:pas} vraiment fatigué."
+      ],
+      "drills": [
+        { "s": "En hiver, il ne sort pas souvent le soir parce qu'il fait nuit très tôt." },
+        { "s": "Après cette courte sieste, il n'est pas vraiment reposé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定句中的副词位置与作用域", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "否定作用域", "status": "unchecked" }
+      ],
+      "from": ["A-21", "O-19"]
+    },
+    {
+      "id": "adv-pos-neg-inf-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-position-inf-neg",
+      "claim": "否定不定式中 ne pas 须整体前置，再接短副词与不定式（ne pas bien comprendre，不说 *ne bien pas comprendre）。",
+      "cue": "不说 *ne bien pas comprendre",
+      "wrong": [
+        "ne bien pas comprendre",
+        "Il essaie de ne bien pas comprendre."
+      ],
+      "examples": [
+        "J'ai peur de {k:ne pas} bien dormir avant l'examen."
+      ],
+      "drills": [
+        { "s": "J'ai peur de ne pas bien dormir dans cet hôtel près de la gare." },
+        { "s": "Il craint de ne bien pas dormir avant l'examen de demain." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定不定式与副词顺序", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "不定式否定语序", "status": "unchecked" }
+      ],
+      "from": ["O-27"]
+    },
+    {
+      "id": "adv-adj-invar-core",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-adj-invariable",
+      "claim": "coûter cher、parler fort、travailler dur、sentir bon、voir clair、chanter faux 等结构里形容词直接作副词不变形，区别于 être 后的表语配合。",
+      "cue": "形容词直接跟在特定动词后作副词使用",
+      "examples": [
+        "Ces chaussures coûtent {a:cher} et ces fraises sentent {a:bon}.",
+        "Parle plus {a:fort} : ces étudiantes travaillent {a:dur} chaque soir.",
+        "Sans ses lunettes, elle ne voit pas {a:clair}, mais elle chante toujours {a:juste}.",
+        "Ces choristes ne chantent jamais {a:faux}, même sans accompagnement."
+      ],
+      "drills": [
+        { "s": "Cette voiture coûte cher." },
+        { "s": "Parle plus fort, je ne t'entends pas." },
+        { "s": "Ces fraises du jardin sentent vraiment bon." },
+        { "s": "Sans ses lunettes, ma grand-mère ne voit plus très clair." },
+        { "s": "Ces choristes ne chantent jamais faux pendant les répétitions." },
+        { "s": "Pour préparer l'examen, ces deux étudiantes travaillent dur chaque soir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "形容词作副词不变", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词转用副词", "status": "unchecked" }
+      ],
+      "from": ["F-25", "A-23", "O-32", "O-34"],
+      "cross": {
+        "topic": "adj-as-adverb-invariable",
+        "owner": { "point": "adverbes", "rule": "adv-adj-invariable" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-as-adverb" }]
+      }
+    },
+    {
+      "id": "adv-adj-invar-err-cheres",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-adj-invariable",
+      "claim": "避免在 coûter cher 等结构中把副词性的 cher 随主语配合写成 *coûtent chères。",
+      "cue": "在 coûter cher 里 cher 作副词修饰动词",
+      "wrong": ["Ces chaussures coûtent chères."],
+      "examples": [
+        "Ces chaussures coûtent {a:cher} et ces fraises sentent {a:bon}."
+      ],
+      "drills": [
+        { "s": "Dans ce quartier touristique, les chambres d'hôtel coûtent très chères." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "coûter cher 不变形", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词转用副词", "status": "unchecked" }
+      ],
+      "from": ["F-26", "O-33"]
+    },
+    {
+      "id": "adv-adj-grand-ouvert-agree",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adv-adj-invariable",
+      "claim": "grand ouvert、frais cueilli 等固定搭配在书面语里随名词配合（grandes ouvertes、fraîches cueillies），读到能认。",
+      "cue": "少数与过去分词构成的固定搭配在书面语里习惯随名词配合",
+      "examples": [
+        "Elle laisse les fenêtres {a:grandes} ouvertes et pose des roses {a:fraîches} cueillies sur la table."
+      ],
+      "drills": [
+        { "s": "En été, elle laisse les fenêtres grandes ouvertes pour aérer le salon." },
+        { "s": "Sur l'étal du marché, on vend des fraises fraîches cueillies." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "grand ouvert 与 frais cueilli 的配合", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "形容词作副词的配合例外", "status": "unchecked" }
+      ],
+      "from": ["F-27", "A-24", "O-35"]
+    },
+    {
+      "id": "adv-tout-invar-masc-vowel",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "adv-tout-agree",
+      "claim": "副词 tout 在阳性形容词（无论单复数）及元音或哑音 h 开头阴性形容词前不变（de tout nouveaux modèles、tout heureuse）。",
+      "cue": "在阳性形容词（无论单复数）前不变",
+      "examples": [
+        "Elle est restée {a:tout} étonnée, mais sa sœur était {a:toute} contente.",
+        "La marque lance de {a:tout} nouveaux vélos ; après cette gaffe, elles étaient {a:toutes} honteuses.",
+        "Elle est {a:tout} heureuse de te revoir."
+      ],
+      "drills": [
+        { "s": "La marque lance de tout nouveaux modèles de vélos cet automne." },
+        { "s": "Elle est tout heureuse de te revoir." },
+        { "s": "À l'annonce du résultat, Nadia était tout émue." },
+        { "s": "Pour la rentrée, elle a acheté des carnets tout neufs." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Tout employé comme adverbe",
+          "topic": "副词 tout 不变条件",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22907/la-grammaire/ladverbe/tout-employe-comme-adverbe"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 tout 的性数变化", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-25", "O-36"],
+      "cross": {
+        "topic": "tout-adverb-agreement",
+        "owner": { "point": "adverbes", "rule": "adv-tout-agree" },
+        "peers": [{ "point": "adj-agree", "rule": "adj-agree-edge-cases" }]
+      }
+    },
+    {
+      "id": "adv-tout-agree-fem-cons-hasp",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "adv-tout-agree",
+      "claim": "副词 tout 在辅音或嘘音 h 开头的阴性形容词前配合为 toute / toutes，区别于哑音 h。",
+      "cue": "在辅音或嘘音 h 开头的阴性形容词前随性数配合",
+      "examples": [
+        "Elle est restée {a:tout} étonnée, mais sa sœur était {a:toute} contente.",
+        "La marque lance de {a:tout} nouveaux vélos ; après cette gaffe, elles étaient {a:toutes} honteuses."
+      ],
+      "drills": [
+        { "s": "Elle était toute contente de son cadeau." },
+        { "s": "Les deux sœurs étaient toutes contentes de partir en Bretagne." },
+        { "s": "Après cette gaffe, elles étaient toutes honteuses." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Tout employé comme adverbe",
+          "topic": "副词 tout 在辅音与嘘音 h 前配合",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22907/la-grammaire/ladverbe/tout-employe-comme-adverbe"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 tout 读音配合", "status": "unchecked" }
+      ],
+      "from": ["F-29", "A-26", "O-37"]
+    },
+    {
+      "id": "adv-tout-err-hasp",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-tout-agree",
+      "claim": "honteuses 为嘘音 h 开头，不能误按哑音 h 写成 *Elles étaient tout honteuses。",
+      "cue": "honte 是嘘音 h，按辅音处理",
+      "wrong": ["Elles étaient tout honteuses."],
+      "examples": [
+        "La marque lance de {a:tout} nouveaux vélos ; après cette gaffe, elles étaient {a:toutes} honteuses."
+      ],
+      "drills": [
+        { "s": "Après cette gaffe, elles étaient toutes honteuses." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Tout employé comme adverbe",
+          "topic": "嘘音 h 前的 toutes",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22907/la-grammaire/ladverbe/tout-employe-comme-adverbe"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词 tout 与嘘音 h", "status": "unchecked" }
+      ],
+      "from": ["F-30", "O-38"]
+    },
+    {
+      "id": "adv-tout-vs-tous-pron",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-tout-agree",
+      "claim": "区分修饰形容词程度的副词 tout（非常）与指代全体主语的泛指代词 tous 读 [tus]。",
+      "cue": "泛指代词 tous 读 [tus]",
+      "examples": [
+        "Ces enfants sont {a:tout} contents du cadeau, et ils sont {a:tous} prêts à partir."
+      ],
+      "drills": [
+        { "s": "À la fin du spectacle, les spectateurs étaient tous ravis : aucun n'est parti avant les applaudissements." },
+        { "s": "Pour la rentrée, elle a acheté des carnets tout neufs." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Tout employé comme adverbe",
+          "topic": "副词 tout 与代词 tous 辨析",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22907/la-grammaire/ladverbe/tout-employe-comme-adverbe"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout 与 tous 词类区分", "status": "unchecked" }
+      ],
+      "from": ["A-27", "O-40"]
+    },
+    {
+      "id": "adv-tout-autre-vs-toute-autre",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "adv-tout-agree",
+      "claim": "une tout autre histoire（副词，全然不同的）与 toute autre solution（限定词，任何其他的）词类不同，读到能认。",
+      "cue": "une tout autre histoire（副词，表「全然不同的」）",
+      "examples": [
+        "C'est une {a:tout} autre histoire ; nous acceptons {a:toute} autre proposition."
+      ],
+      "drills": [
+        { "s": "Ne confonds pas ces deux dossiers : c'est une tout autre affaire." },
+        { "s": "À défaut de billet de train, nous accepterons toute autre solution raisonnable." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Tout employé comme adverbe",
+          "topic": "tout autre 与 toute autre",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/22907/la-grammaire/ladverbe/tout-employe-comme-adverbe"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "tout autre 词类辨析", "status": "unchecked" }
+      ],
+      "from": ["F-31", "A-28", "O-39"]
+    },
+    {
+      "id": "adv-degree-tres-beaucoup-link",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-degree-intensifiers",
+      "claim": "修饰原级形容词 / 副词用 très，修饰动词用 beaucoup（不单独用 très 修饰动词）；主讲在 mots-confondus。",
+      "cue": "修饰原级形容词或副词用 très、修饰动词用 beaucoup",
+      "examples": [
+        "Claire est {k:très} curieuse et elle lit {k:beaucoup} le soir."
+      ],
+      "drills": [
+        { "s": "Ce spectacle m'a beaucoup plu." },
+        { "s": "Après ce long voyage en train, Claire est très fatiguée." },
+        { "s": "Cet été, il a très plu dans le nord de la France." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "très 与 beaucoup 的修饰范围", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词分布", "status": "unchecked" }
+      ],
+      "from": ["F-32", "A-29", "O-41"],
+      "cross": {
+        "topic": "tres-beaucoup-degree",
+        "owner": { "point": "mots-confondus", "rule": "mc-tres-beaucoup" },
+        "peers": [{ "point": "adverbes", "rule": "adv-degree-intensifiers" }]
+      }
+    },
+    {
+      "id": "adv-degree-comparatif-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-degree-intensifiers",
+      "claim": "比较级（plus / moins / meilleur / mieux）与 trop 前不能用 très（*très plus grand），常用 beaucoup、bien（比较级亦可用 nettement 等，trop 亦可用 un peu 等）加强。",
+      "cue": "不说 *très plus grand",
+      "wrong": [
+        "très plus grand",
+        "Ce nouveau trajet est très plus court."
+      ],
+      "examples": [
+        "Ce trajet est {k:beaucoup} plus rapide et ce train est {k:bien} mieux équipé.",
+        "Cette valise est {k:beaucoup} trop lourde pour monter quatre étages."
+      ],
+      "drills": [
+        { "s": "En TGV, ce voyage est beaucoup plus rapide qu'en voiture." },
+        { "s": "Votre nouvelle maison est très plus grande que votre ancien appartement." },
+        { "s": "Ce manteau d'hiver est beaucoup trop cher pour mon budget." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "比较级前的程度加强", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "比较级程度副词", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-29", "O-42"]
+    },
+    {
+      "id": "adv-degree-bien-fort-register",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adv-degree-intensifiers",
+      "claim": "bien（温和中性）与 fort（偏书面正式）均可作程度强化副词修饰形容词或副词，按语体选用更自然。",
+      "cue": "fort 偏书面正式（fort intéressant",
+      "examples": [
+        "Votre conférence était {k:fort} intéressante ; nous sommes {k:bien} satisfaits du résultat."
+      ],
+      "drills": [
+        { "s": "Dans son discours académique, l'historien a présenté une analyse fort pertinente." },
+        { "s": "Après cette longue journée de marche, les randonneurs sont bien fatigués." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "强化副词 bien 与 fort", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "程度副词语体", "status": "unchecked" }
+      ],
+      "from": ["F-34", "O-43"]
+    },
+    {
+      "id": "adv-front-peut-etre-sans-doute",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "adv-front-inversion",
+      "claim": "peut-être、sans doute 置于句首不加 que 时正式写作推荐主谓倒装，日常可用 Peut-être que + 正序或放动词后；口语正序不判硬错。",
+      "cue": "正式写作推荐主谓倒装",
+      "examples": [
+        "{k:Peut-être} {v:viendra-t-il} demain, mais {k:peut-être qu'}il préfère attendre.",
+        "{k:Sans doute} {v:a-t-elle} manqué son train, mais elle arrivera {k:sans aucun doute} avant midi."
+      ],
+      "drills": [
+        { "s": "L'auteur conclut son essai : « Peut-être faudra-t-il revoir tout le calendrier. »" },
+        { "s": "Sans doute a-t-elle préféré attendre notre retour avant de décider." },
+        { "s": "Peut-être qu'il a oublié son téléphone au bureau." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "句首副词倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "句首副词主谓倒装", "status": "unchecked" }
+      ],
+      "from": ["F-35", "F-36", "A-30", "O-44", "O-45"],
+      "cross": {
+        "topic": "adverb-fronted-inversion",
+        "owner": { "point": "registre-inversion", "rule": "ri-adverb-inv-basic" },
+        "peers": [{ "point": "adverbes", "rule": "adv-front-inversion" }]
+      }
+    },
+    {
+      "id": "adv-front-sans-doute-vs-aucun",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-front-inversion",
+      "claim": "sans doute 表示推测「大概、多半」，不等于「毫无疑问」；表确信须用 sans aucun doute / sans nul doute。",
+      "cue": "sans doute 表推测「大概」",
+      "examples": [
+        "{k:Sans doute} {v:a-t-elle} manqué son train, mais elle arrivera {k:sans aucun doute} avant midi."
+      ],
+      "drills": [
+        { "s": "Les nuages s'accumulent, mais rien n'est certain : il s'agit sans doute d'une simple averse." },
+        { "s": "Les preuves sont formelles : ce témoin dit sans aucun doute la vérité." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "sans doute 与 sans aucun doute 语义区别", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "情态副词", "status": "unchecked" }
+      ],
+      "from": ["A-31", "O-46"]
+    },
+    {
+      "id": "adv-front-aussi-therefore",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "adv-front-inversion",
+      "claim": "分句句首倒装的 aussi 表「因此」，放动词后表「也」，加形容词 / 副词表比较。",
+      "cue": "aussi 放动词后表「也」",
+      "examples": [
+        "Le musée était fermé ; {k:aussi} {v:avons-nous} décidé de longer le fleuve.",
+        "Il a {k:à peine} dix minutes avant son train, et il a {k:aussi} un sac à récupérer.",
+        "Ce train est {k:aussi} rapide que l'avion, et il est {k:aussi} plus silencieux."
+      ],
+      "drills": [
+        { "s": "Le musée était fermé ; aussi avons-nous décidé de longer le fleuve." },
+        { "s": "Paul aime beaucoup Lyon et il y travaille aussi depuis trois ans." },
+        { "s": "Ce nouveau train est aussi silencieux que le métro moderne." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "句首 aussi 倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "aussi 的位置与词义", "status": "unchecked" }
+      ],
+      "from": ["F-37", "A-32", "O-47"],
+      "cross": {
+        "topic": "aussi-therefore",
+        "owner": { "point": "registre-inversion", "rule": "ri-aussi-therefore" },
+        "peers": [
+          { "point": "cause-consequence", "rule": "cc-dou-aussi-inv" },
+          { "point": "adverbes", "rule": "adv-front-inversion" }
+        ]
+      }
+    },
+    {
+      "id": "adv-front-a-peine",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "adv-front-inversion",
+      "claim": "à peine 置于句首表「刚一……就」时书面多倒装并配 que，放动词后不倒装；接数词 / 名词表「几乎不、仅仅」。",
+      "cue": "à peine 放动词后不倒装",
+      "examples": [
+        "{k:À peine} {v:étions-nous} sortis que l'orage a éclaté.",
+        "Il a {k:à peine} dix minutes avant son train, et il a {k:aussi} un sac à récupérer."
+      ],
+      "drills": [
+        { "s": "À peine avions-nous fermé la porte que le téléphone s'est mis à sonner." },
+        { "s": "Il était à peine arrivé que la réunion a commencé." },
+        { "s": "La salle est minuscule : il y a à peine vingt places assises." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "à peine 句首倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "à peine … que 结构与倒装", "status": "unchecked" }
+      ],
+      "from": ["F-38", "A-33", "O-48"],
+      "cross": {
+        "topic": "a-peine-fronted-inversion",
+        "owner": { "point": "registre-inversion", "rule": "ri-a-peine-que" },
+        "peers": [{ "point": "adverbes", "rule": "adv-front-inversion" }]
+      }
+    },
+    {
+      "id": "adv-peut-etre-vs-verb",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-peut-etre-spelling",
+      "claim": "按分句是否另有变位谓语动词区分副词 peut-être 与动词组合 peut être，避免漏谓语写成 *Cette erreur peut-être évitée。",
+      "cue": "所在分句里必须另有变位谓语动词",
+      "wrong": ["Cette erreur peut-être évitée facilement."],
+      "examples": [
+        "Nadia arrivera {k:peut-être} en retard à cause de la neige.",
+        "Cette remarque {v:peut être} utile pour améliorer notre rapport.",
+        "Le rendez-vous {v:peut être} reporté à jeudi si vous préférez."
+      ],
+      "drills": [
+        { "s": "Cette erreur de calcul peut être corrigée avant l'impression." },
+        { "s": "Claire n'a pas encore répondu ; elle travaille peut-être encore au laboratoire." },
+        { "s": "Ce médicament peut être dangereux si l'on dépasse la dose indiquée." },
+        { "s": "Le train de Lyon peut-être retardé à cause des travaux sur la voie." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "peut-être 与 peut être 同音拼写", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同音词语法辨别", "status": "unchecked" }
+      ],
+      "from": ["F-39", "A-34", "O-50"],
+      "cross": {
+        "topic": "peut-etre-spelling",
+        "owner": { "point": "modaux", "rule": "il-se-peut-que" },
+        "peers": [{ "point": "adverbes", "rule": "adv-peut-etre-spelling" }]
+      }
+    },
+    {
+      "id": "adv-plutot-vs-plus-tot",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-plutot-quelquefois",
+      "claim": "区分 plutôt（连写，宁可 / 相当）与 plus tôt（分写，时间比较「更早」），不把时间比较误写成 plutôt。",
+      "cue": "plutôt（连写，表「宁可、相当」）",
+      "wrong": ["Le train est arrivé plutôt que prévu ce matin."],
+      "examples": [
+        "Je préfère {a:plutôt} partir {a:plus tôt} demain matin pour éviter les bouchons."
+      ],
+      "drills": [
+        { "s": "Pour éviter les embouteillages, nous partirons plus tôt que d'habitude demain matin." },
+        { "s": "Malgré la fraîcheur, il aime plutôt marcher que prendre le bus." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "plutôt 与 plus tôt", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同音副词辨别", "status": "unchecked" }
+      ],
+      "from": ["F-40", "A-35", "O-51"]
+    },
+    {
+      "id": "adv-quelquefois-bientot-davantage",
+      "kind": "error",
+      "strength": "must",
+      "rule": "adv-plutot-quelquefois",
+      "claim": "区分 quelquefois（有时）/ quelques fois（几次）、bientôt（很快）/ bien tôt（太早），以及连写副词 davantage（修饰动词，可接 que 比较、偏书面；不写成 d'avantage）。",
+      "cue": "quelquefois（连写，副词「有时」）",
+      "wrong": ["Il faut travailler d'avantage pour réussir."],
+      "examples": [
+        "Il vient {a:quelquefois} au marché, et nous l'y avons croisé {a:quelques fois} cet été.",
+        "Le concert commence {a:bientôt}, mais six heures, c'est {a:bien tôt} pour se lever.",
+        "Si tu veux progresser, il faut lire {a:davantage} en français."
+      ],
+      "drills": [
+        { "s": "Depuis son déménagement, elle vient quelquefois nous voir le dimanche." },
+        { "s": "Cette semaine, j'ai croisé notre voisin quelques fois devant la boulangerie." },
+        { "s": "Prends place dans la salle : le concert va bientôt commencer." },
+        { "s": "Il est cinq heures du matin : il est bien tôt pour appeler tes parents." },
+        { "s": "Si vous voulez réussir cet examen, il faut pratiquer d'avantage à l'oral." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "quelquefois、bientôt 与 davantage", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同音副词拼写", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-36", "O-52"]
+    },
+    {
+      "id": "adv-rare-gai-fou-nouveau",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "adv-rare-spelling",
+      "claim": "少见特殊派生 gaiement（旧作 gaîment / 1990 gaiment）、follement、nouvellement，读到能认。",
+      "cue": "少数以元音结尾的形容词变副词时拼写特殊",
+      "examples": [
+        "Les enfants chantaient gai{a:ement} sur le chemin du retour.",
+        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}.",
+        "Dans les éditions anciennes, on lit aussi ga{a:îment}, et l'orthographe de 1990 admet ga{a:iment}."
+      ],
+      "drills": [
+        { "s": "Les enfants chantaient gaiement sur le chemin du retour." },
+        { "s": "L'appartement a été nouvellement rénové avant l'arrivée des locataires." },
+        { "s": "Ce pianiste aime follement les sonates de Debussy." },
+        { "s": "Dans ce roman du XIXe siècle, les villageois dansaient gaîment sur la place." },
+        { "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'ils avancent gaiment sur le sentier." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "gaiement、follement 与 nouvellement", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "少见副词拼写", "status": "unchecked" }
+      ],
+      "from": ["F-10", "A-07", "O-12"]
+    },
+    {
+      "id": "adv-rare-ument-1990",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adv-rare-spelling",
+      "claim": "assidûment / assidument、crûment / crument 等传统与 1990 年正字法拼写并行接受，读到能认。",
+      "cue": "1990 年正字法允许省去长音符",
+      "examples": [
+        "Il suit ce cours assid{a:ûment} depuis septembre et il est nouvel{a:lement} inscrit au club.",
+        "Elle aime fol{a:lement} le théâtre et s'exprime parfois cr{a:ument}.",
+        "Dans ce témoignage, l'auteur expose cr{a:ûment} les erreurs de sa jeunesse."
+      ],
+      "drills": [
+        { "s": "Cet élève suit le séminaire assidûment depuis le début du semestre." },
+        { "s": "Avec l'orthographe rectifiée de 1990, on peut écrire qu'il assiste assidument à tous les cours." },
+        { "s": "Dans cet entretien, l'historien expose crûment les causes de l'échec." },
+        { "s": "Selon l'orthographe rectifiée de 1990, le critique décrit crument les défauts du film." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "1990 年正字法与 -ûment 副词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词正字法变体", "status": "unchecked" }
+      ],
+      "from": ["F-11", "A-08", "O-11"]
+    },
+    {
+      "id": "adv-comment-sentence-vs-manner",
+      "kind": "condition",
+      "strength": "preferred",
+      "rule": "adv-sentence-comment",
+      "claim": "heureusement、franchement 等置于句首并加逗号停顿时评注全句，放动词后通常表动作方式；表全句评注时推荐句首加逗号。",
+      "cue": "写作表达全句评注时推荐放在句首并加逗号",
+      "examples": [
+        "{k:Franchement}, je ne comprends pas sa décision.",
+        "{k:Heureusement}, personne n'a été blessé dans cet accident.",
+        "Il m'a parlé {a:franchement} ; {k:naturellement}, j'apprécie sa sincérité."
+      ],
+      "drills": [
+        { "s": "Heureusement, aucun voyageur n'a été blessé lors de cet arrêt d'urgence." },
+        { "s": "Franchement, je trouve que ce tarif est excessif pour un simple trajet." },
+        { "s": "L'architecte a répondu franchement aux questions des habitants." },
+        { "s": "Naturellement, nous confirmerons notre présence dès que la date sera fixée." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "句首评注副词与句中方式副词", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "句子副词与言说评注", "status": "unchecked" }
+      ],
+      "from": ["F-24", "A-22", "O-30", "O-31"]
+    },
+    {
+      "id": "adv-shift-false-friends",
+      "kind": "boundary",
+      "strength": "recognize",
+      "rule": "adv-sense-shifts",
+      "claim": "词义偏移副词 actuellement（目前，≠ en fait）与 éventuellement（必要时、可能的话，≠ finalement），读到能认。",
+      "cue": "actuellement 意为「目前、现在」",
+      "examples": [
+        "Elle travaille {a:actuellement} à Nantes, mais elle pourra {a:éventuellement} venir à Paris."
+      ],
+      "drills": [
+        { "s": "Mon frère habite actuellement à Strasbourg, mais il reviendra à Lyon l'an prochain." },
+        { "s": "Si la salle principale est complète, nous pourrons éventuellement réserver l'annexe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副词语义偏移", "status": "unchecked" },
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "副词词汇语义", "status": "unchecked" }
+      ],
+      "from": ["F-13", "O-15", "O-16"]
+    },
+    {
+      "id": "adv-shift-ainsi-du-moins-inv",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "adv-sense-shifts",
+      "claim": "书面语中 ainsi、du moins、en vain 置于句首时可触发可选主谓倒装，读到能认。",
+      "cue": "ainsi（如此、因此）、du moins（至少）",
+      "examples": [
+        "{k:Ainsi} {v:s'achève} cette exposition consacrée à l'architecture.",
+        "Il n'a pas gagné, mais {k:du moins} {v:a-t-il} essayé jusqu'au bout.",
+        "{k:En vain} {v:a-t-il} cherché la clé dans toute la maison."
+      ],
+      "drills": [
+        { "s": "Ainsi s'achève ce colloque consacré aux énergies renouvelables." },
+        { "s": "Le projet n'a pas été retenu, mais du moins a-t-il suscité un vrai débat." },
+        { "s": "En vain a-t-il tenté de joindre le service client avant la fermeture." }
+      ],
+      "refs": [
+        {
+          "source": "oqlf",
+          "title": "Inversion sujet-verbe après des adverbes comme peut-être en tête de phrase",
+          "topic": "ainsi 与 du moins 可选倒装",
+          "status": "checked",
+          "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23472/la-syntaxe/le-sujet-dans-la-phrase/inversion-sujet-verbe-apres-des-adverbes-comme-peut-etre-en-tete-de-phrase"
+        },
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "ainsi / du moins 句首倒装", "status": "unchecked" }
+      ],
+      "from": ["O-49"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D3-adj-adv",
+      "topic": "coûter cher 类（形容词作副词）由谁主讲",
+      "positions": {
+        "fable": "adverbes 主讲，因为现象是形容词作副词；adj-agree 作 peer",
+        "astra": "同意 adverbes 主讲",
+        "opus": "建议 adj-agree 主讲、adverbes 作 peer，以减少改动已审清单"
+      },
+      "ruling": "owner 定 adverbes#adv-adj-invariable，adj-agree#adj-as-adverb 作 peer",
+      "reason": "该现象本质是副词用法，且互惠检查要求两侧清单均同步，不存在少改一份清单的节省。",
+      "items": ["adv-adj-invar-core"],
+      "candidates": ["F-25", "A-23", "O-32"]
+    },
+    {
+      "id": "D3-tout",
+      "topic": "副词 tout 配合由谁主讲",
+      "positions": {
+        "fable": "列为 adj-agree#adj-agree-edge-cases 与 adverbes#adv-tout-agree 互链，owner 交三方裁决",
+        "astra": "主张 adverbes 主讲"
+      },
+      "ruling": "owner 定 adverbes#adv-tout-agree，adj-agree#adj-agree-edge-cases 作 peer，两边强度可按层各自设定",
+      "reason": "tout 修饰形容词属于副词配合规律，归入 adverbes 主讲并与既有译文锁保持一致。",
+      "items": ["adv-tout-invar-masc-vowel"],
+      "candidates": ["F-28", "A-25", "O-36"]
+    },
+    {
+      "id": "D4-degree",
+      "topic": "bon / bien 与 très / beaucoup 由谁主讲及 adv-irregular-common 拆分",
+      "positions": {
+        "fable": "mots-confondus 主讲；adv-irregular-common 可拆出程度副词或只留互链",
+        "astra": "同意 mots-confondus 主讲",
+        "opus": "建议 adv-irregular-common 只留构成部分，程度部分改互链并同步 inline-zh 锁"
+      },
+      "ruling": "bon / bien 与 très / beaucoup 均由 mots-confondus 主讲；adv-irregular-common 只保留构成，新增 adv-degree-intensifiers 承接比较级前、bien / fort 语体与互链，*très aimer 移入 mots-confondus#mc-tres-beaucoup",
+      "reason": "保证每条规则只讲一件事，同时完整保留 *très aimer 错误考点并消除跨点重复。",
+      "items": ["adv-irreg-bon-mauvais-rapide", "adv-degree-tres-beaucoup-link", "adv-degree-comparatif-err"],
+      "candidates": ["F-08", "F-32", "F-33", "A-11", "A-29", "O-09", "O-41", "O-42"]
+    },
+    {
+      "id": "D5-compound-order",
+      "topic": "复合时态短副词位置与强度分层（含 O-21 对 F-16 / F-17）",
+      "positions": {
+        "fable": "bien / mal / déjà / toujours 居中定 must，souvent / beaucoup 后置变体按 preferred，adverbes 主讲",
+        "astra": "总体定 preferred，有可靠依据的具体硬结构才定 must，避免把合法后置判错",
+        "opus": "总体强度应与 passe-compose#pc-word-order-adverbs 的 preferred 对齐，共享 topic 两侧不矛盾"
+      },
+      "ruling": "建三端 topic compound-tense-adverb-order（owner adverbes#adv-position-basic，peers passe-compose、plus-que-parfait）；总体居中定 preferred，主谓/代词间误插与 hier/demain 类定 must，撤除把合法后置 beaucoup 与居中 partout 判错的旧题",
+      "reason": "既与 passe-compose 的 preferred 一致、不把合法强调后置判错，又不与 plus-que-parfait 对短副词常规中置的讲法矛盾。",
+      "items": ["adv-pos-compound-short-mid", "adv-pos-err-subj-verb", "adv-pos-err-clitic-split", "adv-pos-time-err-between", "adv-pos-partout-literary-mid"],
+      "candidates": ["F-16", "F-17", "A-14", "A-15", "A-16", "O-20", "O-21", "O-22", "O-24"]
+    },
+    {
+      "id": "D6-new-rules",
+      "topic": "adverbes 新增规则范围与拆分",
+      "positions": {
+        "fable": "候选 F-12、F-21、F-27、F-39–F-41，建议新增 3–6 条",
+        "astra": "不以 3–6 作硬上限，全部候选归并覆盖，罕见义放 detail",
+        "opus": "同意 3–6 条，优先 F-12、F-21、F-39 与 F-40"
+      },
+      "ruling": "新增 6 条规则：adv-alternatives、adv-position-inf-neg、adv-degree-intensifiers、adv-peut-etre-spelling、adv-plutot-quelquefois（advanced）及 adv-sense-shifts（detail）",
+      "reason": "将替代说法、不定式否定、程度强化、同音拼写与词义偏移各归独立规则，满足单一职责与三层分布。",
+      "items": ["adv-alt-prep-phrases", "adv-pos-inf-short-before", "adv-degree-comparatif-err", "adv-peut-etre-vs-verb", "adv-plutot-vs-plus-tot", "adv-shift-false-friends"],
+      "candidates": ["F-12", "F-13", "F-21", "F-39", "F-40", "F-41", "O-14", "O-15", "O-16", "O-27", "O-49", "O-52"]
+    },
+    {
+      "id": "D-vitement",
+      "topic": "vitement 的定性与旧题处置",
+      "positions": {
+        "fable": "F-09 写作「不说 *vitement」",
+        "astra": "不能当杜撰错词，Académie 词典第九版标为旧用，按 recognize",
+        "opus": "O-10 写作「vitement 属旧式」[p]"
+      },
+      "ruling": "按 recognize 收录于 adv-irregular-common（detail 题），不作无条件错形或干扰项，drop 原把 vitement 判错的改错题并补等价 vite 选择题",
+      "reason": "依据 Dictionnaire de l'Académie française（第 9 版）vitement 属旧式收录词，不是拼写杜撰。",
+      "items": ["adv-irreg-vitement-archaic", "adv-irreg-bon-mauvais-rapide"],
+      "candidates": ["F-09", "A-09", "O-10"]
+    },
+    {
+      "id": "D-peut-etre-topic",
+      "topic": "peut-être / peut être 与 à peine 的跨点 topic 命名与挂载",
+      "positions": {
+        "fable": "peut-être 回指 modaux#il-se-peut-que；à peine 新建 topic 由 registre-inversion#ri-a-peine-que 主讲",
+        "astra": "挂在 modaux 已有 il-se-peut-que-err-peut-etre-verb 上且不覆盖语气 topic；à peine 建独立 topic",
+        "opus": "peut-être 另建拼写辨别 topic 不加入 peut-etre-que-mood；à peine topic 名须与 a-peine-passe-anterieur 区分"
+      },
+      "ruling": "新建 peut-etre-spelling（owner modaux#il-se-peut-que，管副词 vs 动词拼写，不碰 peut-etre-que-mood 语气）；新建 a-peine-fronted-inversion（owner registre-inversion#ri-a-peine-que，管句首倒装，区别于 passe-simple 主讲的先过去时配合 topic a-peine-passe-anterieur）",
+      "reason": "避免与既有语气 topic 和先过去时 topic 冲突，职责边界清晰。",
+      "items": ["adv-peut-etre-vs-verb", "adv-front-a-peine"],
+      "candidates": ["F-38", "F-39", "A-33", "A-34", "O-48", "O-50"]
+    },
+    {
+      "id": "D7-no-oneway-cross",
+      "topic": "无清单点的跨点互链处理",
+      "positions": {
+        "fable": "不写单向 cross，只列进 PR「待补 cross」",
+        "astra": "同意不建新单向 topic；aussi-therefore 按原签名追加 adverbes 并在 PR 注明 cause-consequence 后续回指",
+        "opus": "同意不写新单向 cross"
+      },
+      "ruling": "不新增指向无清单点的单向 cross；aussi-therefore 保持既有签名并追加 adverbes，其余未合并点统一列进 PR「待补 cross」",
+      "reason": "遵循互惠检查契约，避免跨批并行冲突。",
+      "items": ["adv-front-aussi-therefore"],
+      "candidates": ["F-37", "A-32", "O-47"]
+    }
+  ]
+}

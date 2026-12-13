@@ -1005,7 +1005,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "nouveau 与 neuf 的语义和位置分工", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "nouveau 与 neuf 的语义和位置分工", "status": "unchecked" }
       ],
-      "from": ["F-42"]
+      "from": ["F-42"],
+      "cross": {
+        "topic": "nouveau-vs-neuf",
+        "owner": { "point": "adj-place", "rule": "adj-nouveau-neuf-nuances" },
+        "peers": [{ "point": "mots-confondus", "rule": "mc-neuf-nouveau" }]
+      }
     },
     {
       "id": "adj-neuf-front-err",
