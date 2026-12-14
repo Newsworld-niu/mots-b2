@@ -115,12 +115,6 @@
       "match": "cent"
     },
     {
-      "point": "relatifs",
-      "text": "Il a posé cinq questions, dont une était vraiment difficile.",
-      "rule": "PAS_DE_VERBE_APRES_POSSESSIF_DEMONSTRATIF",
-      "match": "était"
-    },
-    {
       "point": "passif",
       "text": "Ces données ne peuvent pas être partagées sans accord écrit.",
       "rule": "ACCORD_SUJET_VERBE",

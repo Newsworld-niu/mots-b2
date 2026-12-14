@@ -89,3 +89,19 @@
 | run_5d5b36-R18 | open | quick | scripts/grammar/coverage.test.ts:2620–2622、:2912（合并 main 后行号）；PR 描述 | 本批自写测试题量上限 SI 85→120、合计 150→200，超出定稿 §4 的 SI 60–85；PR 已写明理由（185 ≤ 200 拆批线），上限是否回收待定。 | run_5d5b36、PR #61 | 2026-12-13 | — |
 | run_5d5b36-R19 | open | quick | data/grammar/new-drills/coverage-3b.json:1107–1115 | Du fait que le dossier [est] complet dès aujourd'hui… 干扰项 sera 在「今天稍后齐备」读法下有争议。 | run_5d5b36、PR #61 | 2026-12-13 | — |
 | run_5d5b36-R20 | open | quick | data/grammar/enrich/b2.json:3705–3707（subj-indicatif 例句） | il n'est pas sûr qu'elle a vraiment refusé 中译「他并不认为」偏强，且 il 人称 / 无人称有歧义。 | run_5d5b36、PR #61 | 2026-12-13 | — |
+| run_08c8d1-R7 | open | quick | data/grammar/new-drills/coverage-pronoun-5b.json（l'insecte contre qui）；coverage/relatifs-composes.json D9 | l'insecte contre qui 作错项，但 D9 改述把普通动物也纳入，裁决表述与题目口径不完全一致。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R8 | open | quick | scripts/grammar/coverage.test.ts（pronoun-5b 块合法变体守卫） | 5b 合法变体守卫测试覆盖面窄，按关键词或固定句取样。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R9 | open | quick | coverage-pronoun-5b.json / 旧题 Le quai d'où part le train；D17 | où 作错项有争议，D17 归属写法需理清。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R10 | open | quick | relatifs-composes 旧题 concours où participent / assemblée où | où 作错项可争议，需加语境锚或换干扰项。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R11 | open | quick | coverage-pronoun-5b.json：un des rares films qui m'a surpris | 单数一致缺语境支撑。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R12 | open | quick | coverage-pronoun-5b.json：la région où ils partent s'installer | d'où 读法可能成立。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R13 | open | quick | data/grammar/coverage/relatifs.json D12；enrich/b1.json 分组「边界与结构辨析」 | 新分组未在 D12 写明设立理由。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R14 | open | quick | data/grammar/coverage/relatifs.json D14 | cross 计数写 8 条，按 topic 去重实为 9 条。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R15 | open | quick | src/lib/grammar-discourse.ts（rcf1、rcf2） | 语篇层关系代词提示用了「绝不」「一律」绝对措辞，小批 5b 不碰 src。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R16 | open | quick | data/grammar/coverage/relatifs-composes.json:684–693；coverage-pronoun-5b.json:1111–1114 | se passer 个人式 ce qui se passe 只出现在例句和解析中，没有题直接呈现，可把 ce qu'il se passe 正误题改为两式对照题。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R17 | open | quick | coverage-pronoun-5b.json:~554（rel-restrictive-position） | 无逗号限定从句答案写「仅部分考生通过」，把限定范围说成实际通过比例，宜改为「按通过笔试这一条件界定获邀者」。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R18 | open | quick | scripts/grammar/coverage.test.ts（pronoun-5b 块题量区间）；PR 描述 | 本批自写断言把每点题量区间从 50–75 放宽到 50–100，超出定稿区间，理由已写入 PR 描述。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R19 | open | quick | relatifs-composes rc-rien-quoi | 泛指先行词+quoi、quelque chose de+形容词、avoir de quoi+不定式、介词+qui/quoi+不定式仍在同一规则，建议拆分。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R20 | open | quick | data/grammar/coverage/relatifs.json:1509–1522（rel-que-measure-duration） | claim 列出 peser，但没有对应例句和题。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R21 | open | quick | relatifs-composes g=rc-noun-inversion（Les principes sur lesquels s'appuie cette charte） | 选择题考 sur lesquels 与 sur qui 的区别，没有考名词主语后置的识别。 | run_08c8d1、PR #63 | 2026-12-13 | — |
+| run_08c8d1-R22 | open | quick | coverage-pronoun-5b.json procès-verbal 题 | 错项 après lequel 存在边缘读法。 | run_08c8d1、PR #63 | 2026-12-13 | — |

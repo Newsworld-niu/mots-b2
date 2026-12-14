@@ -1718,7 +1718,20 @@
       "from": [
         "F-I60",
         "A-53"
-      ]
+      ],
+      "cross": {
+        "topic": "indirect-question-ce-qui-que",
+        "owner": {
+          "point": "interrogation",
+          "rule": "int-indirect-q"
+        },
+        "peers": [
+          {
+            "point": "relatifs-composes",
+            "rule": "rc-indirect-q-quoi"
+          }
+        ]
+      }
     },
     {
       "id": "indirect-keep-wh",
@@ -3245,7 +3258,20 @@
       "from": [
         "F-I55",
         "A-19"
-      ]
+      ],
+      "cross": {
+        "topic": "lequel-a-de-contraction",
+        "owner": {
+          "point": "relatifs-composes",
+          "rule": "rc-contract-a-de"
+        },
+        "peers": [
+          {
+            "point": "interrogation",
+            "rule": "int-lequel-contract"
+          }
+        ]
+      }
     },
     {
       "id": "lequel-dentre",
