@@ -218,13 +218,15 @@
       "kind": "condition",
       "strength": "must",
       "rule": "pa-on-active",
-      "claim": "泛指「人们」的 on 对应的自反重读代词用 soi（口语泛指语境也可配合 vous）。",
-      "cue": "对应重读代词 soi / vous",
+      "claim": "泛指「人们」的 on 在介词后对应自反重读代词 soi，在动词宾语位常配合泛指 vous。",
+      "cue": "对应自反重读代词 soi，在动词宾语位常配合泛指 vous",
       "examples": [
-        "Quand {c:on} travaille trop, il faut aussi penser à {c:soi} et se ménager."
+        "Quand {c:on} travaille trop, il faut aussi penser à {c:soi} et se ménager.",
+        "Quand {c:on} arrive dans une ville inconnue, tout {c:vous} paraît nouveau au début."
       ],
       "drills": [
-        { "s": "Quand on vit seul loin de sa famille, il faut apprendre à compter sur soi." }
+        { "s": "Quand on ne peut s'appuyer sur personne d'autre, il faut apprendre à compter sur soi." },
+        { "s": "En montagne, quand on marche pendant des heures, l'air frais vous redonne vite des forces." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "泛指主语 on 对应的重读代词 soi", "status": "unchecked" }
@@ -337,7 +339,8 @@
         "En français courant, cela ne {c:se} dit pas et ça ne {c:se} fait pas !"
       ],
       "drills": [
-        { "s": "Interrompre un orateur en pleine phrase, en français, ça ne se fait pas !" }
+        { "s": "Interrompre un orateur en pleine phrase, en français, ça ne se fait pas !" },
+        { "s": "En français soutenu, cette tournure trop familière ne dit pas dans un discours officiel." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代动式被动表语言与礼仪规范", "status": "unchecked" }
@@ -360,7 +363,9 @@
         { "s": "Il s'est fait voler son téléphone dans le métro." },
         { "s": "En traversant sans regarder, tu risques de te faire renverser par une voiture." },
         { "s": "Un dentiste lui a arraché une dent de sagesse hier." },
-        { "s": "Malgré le brouhaha de la cour, la conférencière parvient à se faire entendre de son auditoire." }
+        { "s": "Malgré le brouhaha de la cour, la conférencière parvient à se faire entendre de son auditoire." },
+        { "s": "Dans « Après trois mois d'efforts, la nouvelle directrice a réussi à se faire respecter de toute son équipe », la tournure « se faire respecter » exprime un résultat obtenu volontairement par ses efforts." },
+        { "s": "Dans « Sur rendez-vous au garage, Paul s'est fait réparer sa voiture avant le départ », le contexte « sur rendez-vous » indique que « s'est fait réparer » exprime un service volontairement demandé à autrui." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire + 不定式的使役、遭遇与达成义", "status": "unchecked" }
@@ -459,10 +464,12 @@
       "claim": "分析 se laisser + 不定式须判别主语是不定式动作的施事还是受事。",
       "cue": "判别主语是受事还是不定式动作的施事",
       "examples": [
-        "Il {c:s'}est {v:laissé} convaincre par ses amis."
+        "Il {c:s'}est {v:laissé} convaincre par ses amis.",
+        "Épuisée, elle {c:s'}est {v:laissé} tomber sur le canapé."
       ],
       "drills": [
-        { "s": "Dans « Elle s'est laissé tomber sur le canapé », le sujet « elle » est l'agent qui accomplit l'action de tomber." }
+        { "s": "Dans « Elle s'est laissé tomber sur le canapé », le sujet « elle » est l'agent qui accomplit l'action de tomber." },
+        { "s": "Dans « Les élèves se sont laissé convaincre par leur professeure », le sujet « les élèves » est le patient qui subit l'action de convaincre." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord du participe passé laissé", "topic": "判别 se laisser 主语是施事还是受事", "status": "unchecked" }
@@ -511,7 +518,9 @@
         { "s": "On m'a offert ce livre pour mon anniversaire." },
         { "s": "Lors de son arrivée à l'hôtel, on lui a demandé sa carte d'identité." },
         { "s": "À l'entrée de la salle, on nous a donné des badges nominatifs." },
-        { "s": "Pour son départ, on lui a remis une médaille d'honneur." }
+        { "s": "Pour son départ, on lui a remis une médaille d'honneur." },
+        { "s": "Pour son départ à la retraite, cette montre ancienne lui a été offerte par ses collègues." },
+        { "s": "Lors de l'entretien d'embauche, les candidats ont été posé des questions très techniques." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "间接宾语动词的被动替代路径", "status": "unchecked" }
@@ -607,6 +616,7 @@
         "Il {c:s'}est {v:fait} voler {a:son} sac, couper {a:les} cheveux et arracher {a:une} dent."
       ],
       "drills": [
+        { "s": "En descendant du métro bondé, Julien s'est fait voler son passeport dans la poche de son manteau." },
         { "s": "Hier matin chez le dentiste, Chloé s'est fait soigner une dent qui la faisait souffrir." },
         { "s": "Avant la rentrée, Léa s'est fait couper les cheveux très court dans un salon du centre." }
       ],
@@ -675,7 +685,7 @@
       "kind": "error",
       "strength": "must",
       "rule": "pa-pronominal-modal",
-      "claim": "事物主语配 devoir / pouvoir 表规矩或可能时须用代动式被动不定式「se + 动词原形」，不能漏 se 或改接过去分词。",
+      "claim": "事物主语配 devoir / pouvoir 表规矩或可能时，不能直接接主动不定式；选择代动式被动路径时须用「se + 动词原形」、不能漏 se 或改接过去分词。",
       "cue": "devoir、pouvoir 常与代动式被动不定式「se + 动词原形」连用",
       "wrong": [
         "Ce vin doit boire frais."
@@ -711,7 +721,9 @@
         "Ce dossier {v:doit} {c:se} remplir en ligne, {v:doit} être rempli en ligne, ou on doit le remplir."
       ],
       "drills": [
-        { "s": "Avant l'envoi postal, ce formulaire officiel doit être rempli à l'encre noire." }
+        { "s": "Ce médicament doit se prendre avant les repas." },
+        { "s": "Avant l'envoi postal, ce formulaire officiel doit être rempli à l'encre noire." },
+        { "s": "On doit conserver ces vaccins entre deux et huit degrés." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "情态动词后被动与代动替代的等价表达", "status": "unchecked" }
@@ -755,11 +767,11 @@
       "from": ["F-11", "A-05"]
     },
     {
-      "id": "pa-human-subject-blocks-passive-reading",
-      "kind": "blocker",
+      "id": "pa-human-subject-prefers-refl-recip",
+      "kind": "boundary",
       "strength": "must",
       "rule": "pa-pronominal-modal",
-      "claim": "人作主语时阻断代动式被动解读，代动词优先按自反或相互义理解。",
+      "claim": "人作主语时代动词通常优先按自反或相互义理解，不易读作代动式被动（特定护理或规程语境如 Un nourrisson se pèse nu 除外）。",
       "cue": "人作主语时优先读自反或相互",
       "examples": [
         "Sous le vent, le volet {c:s'}est fermé tout seul, tandis que les voisins {c:se} saluent dans la rue."
@@ -768,7 +780,7 @@
         { "s": "Dans « Les deux témoins se sont reconnus sur le quai », la présence d'un sujet humain oriente l'interprétation vers un sens réciproque entre les deux personnes." }
       ],
       "refs": [
-        { "source": "grevisse", "title": "Le Bon Usage", "topic": "有生命人主语对被动义代动词的阻断", "status": "unchecked" }
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "有生命人主语下代动词优先读作自反或相互的倾向", "status": "unchecked" }
       ],
       "from": ["F-11", "A-05", "O-09"]
     },
@@ -808,11 +820,13 @@
         "La conductrice s'est vue retirer son permis."
       ],
       "examples": [
-        "La conductrice {c:s'}est {v:vu} retirer son permis pour six mois."
+        "La conductrice {c:s'}est {v:vu} retirer son permis pour six mois.",
+        "À l'issue de l'enquête, les deux dirigeantes {c:se} sont {v:vu} citer en justice."
       ],
       "drills": [
         { "s": "Après cet excès de vitesse, la conductrice s'est vu retirer son permis pour six mois." },
-        { "s": "À la suite du contrôle sanitaire, la cantine s'est vu imposer de nouvelles normes." }
+        { "s": "À la suite du contrôle sanitaire, la cantine s'est vu imposer de nouvelles normes." },
+        { "s": "Après la publication de son rapport, l'ancienne directrice s'est vue citer en justice par le cabinet." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord du participe passé de se voir", "topic": "se voir + 受事不定式 vu 不变", "status": "unchecked" }
@@ -856,7 +870,7 @@
         "Au cours de l'année, {c:il} a été publi{v:é} trois rapports officiels."
       ],
       "drills": [
-        { "s": "Conformément au règlement municipal, il est interdit de stationner devant cette issue." },
+        { "s": "Sur le panneau municipal : « Il est interdit de stationner devant cette issue de secours. »" },
         { "s": "À l'issue du conseil municipal, il a été décidé que la place deviendrait piétonne." },
         { "s": "Depuis l'ouverture de l'enquête, il a été recueilli plus de quarante témoignages." }
       ],
@@ -901,7 +915,9 @@
         "À l'oral on dit plutôt « {c:on} a fermé le pont », alors qu'un arrêté écrit « {c:il} a été procédé à la fermeture »."
       ],
       "drills": [
-        { "s": "Dans une discussion quotidienne entre voisins : « On a refait toute la chaussée cette semaine. »" }
+        { "s": "Dans une discussion quotidienne entre voisins : « On a refait toute la chaussée cette semaine. »" },
+        { "s": "Dans un arrêté préfectoral officiel, pour annoncer la fermeture temporaire d'un pont, la formulation la plus conforme au registre administratif est « Il a été procédé à la fermeture temporaire du pont »." },
+        { "s": "Dans un article de presse économique, pour dire qu'une entreprise a reçu une amende, la tournure typique du style journalistique soutenu est « L'entreprise s'est vu infliger une amende »." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "被动替代结构的语体分工", "status": "unchecked" }
@@ -1015,15 +1031,17 @@
       "kind": "condition",
       "strength": "recognize",
       "rule": "pa-se-voir-agree",
-      "claim": "se voir 后接过去分词或形容词表语（如 contrainte、obligées）时，se 作直接宾语，vu 与表语随主语配合，读到能认。",
+      "claim": "se voir 后接过去分词或形容词表语（如 contrainte、obligées、seule）时，se 作直接宾语，vu 与表语随主语配合，读到能认。",
       "cue": "se voir 后直接接过去分词或形容词表语",
       "examples": [
         "Faute de financement, elle {c:s'}est {v:vue} contrainte de fermer son atelier.",
-        "Après l'annonce, elles {c:se} sont {v:vues} oblig{a:ées} de revoir tout leur plan."
+        "Après l'annonce, elles {c:se} sont {v:vues} oblig{a:ées} de revoir tout leur plan.",
+        "Face à cette crise, elle {c:s'}est {v:vue} seule pour décider."
       ],
       "drills": [
         { "s": "Faute de subvention, la troupe de théâtre s'est vue contrainte d'annuler sa tournée." },
-        { "s": "Devant la panne prolongée, les deux ingénieures se sont vues obligées d'interrompre l'essai." }
+        { "s": "Devant la panne prolongée, les deux ingénieures se sont vues obligées d'interrompre l'essai." },
+        { "s": "Face au silence du comité, la directrice s'est vue seule pour trancher." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord du participe passé de se voir", "topic": "se voir + 过去分词表语配合", "status": "unchecked" }
@@ -1061,6 +1079,7 @@
         "En glissant sur la glace, elle {c:s'}est {v:laissé} tomber (traditionnellement : {v:laissée} tomber)."
       ],
       "drills": [
+        { "s": "Malgré ses premières réticences, la directrice s'est finalement laissé convaincre par les chiffres du rapport." },
         { "s": "En perdant l'équilibre sur le verglas, Pauline s'est laissé glisser jusqu'au bas de la pente." },
         { "s": "En relisant ces vieilles lettres, la romancière s'est laissée aller à la nostalgie." }
       ],
@@ -1084,9 +1103,10 @@
       "examples": [
         "Attention à ce site, on {c:se} {v:fait} vite avoir.",
         "Elles {c:se} sont {v:fait} remarquer par la qualité de leur exposé.",
-        "Il a craint de {c:se} {v:faire} virer après cette erreur."
+        "Il a craint de {c:se} {v:faire} virer ou {c:se} {v:faire} engueuler après cette erreur."
       ],
       "drills": [
+        { "s": "Dans un article de presse, « Cette jeune chercheuse s'est fait remarquer par la rigueur de son étude » relève du registre neutre ou journalistique et signifie qu'elle a attiré l'attention." },
         { "s": "Dans un dialogue familier, « il s'est fait virer » signifie qu'il a été licencié." },
         { "s": "Dans « Méfie-toi de cette fausse annonce, on se fait vite avoir », l'expression « se faire avoir » signifie se faire tromper." }
       ],
@@ -1122,10 +1142,13 @@
       "claim": "se laisser faire（任人摆布）、se laisser aller（放任自流）、se laisser tenter（禁不住诱惑）为固定习语组合，读到能认。",
       "cue": "se laisser 也有固定组合：se laisser faire",
       "examples": [
-        "Ne {c:te} laisse pas faire, même si l'on {c:se} laisse parfois tenter par la facilité."
+        "Ne {c:te} laisse pas faire, même si l'on {c:se} laisse parfois tenter par la facilité.",
+        "Après cet échec, il refuse de {c:se} laisser aller et reprend son entraînement."
       ],
       "drills": [
-        { "s": "Dans « Face à ces exigences abusives, ne te laisse pas faire ! », « se laisser faire » signifie accepter passivement sans réagir." }
+        { "s": "Dans « Face à ces exigences abusives, ne te laisse pas faire ! », « se laisser faire » signifie accepter passivement sans réagir." },
+        { "s": "Dans « Malgré la fatigue de l'hiver, il refuse de se laisser aller », l'expression « se laisser aller » signifie perdre courage et négliger ses efforts." },
+        { "s": "Dans « Devant cette vitrine de pâtisseries, elle s'est laissé tenter par une tartelette », « se laisser tenter » signifie céder à une envie séduisante." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se laisser 固定搭配习语", "status": "unchecked" }
@@ -1140,11 +1163,12 @@
       "claim": "正式书面 s'entendre dire / reprocher（主语为受事时 entendu 不配合）须与日常表相处的 s'entendre bien 区分，读到能认。",
       "cue": "s'entendre + 不定式",
       "examples": [
-        "La directrice {c:s'}est {v:entendu} reprocher son retard, mais les deux collègues {c:s'}entendent très bien."
+        "La directrice {c:s'}est {v:entendu} dire que le délai expirait et reprocher son retard, mais les deux collègues {c:s'}entendent très bien."
       ],
       "drills": [
         { "s": "Dans un compte rendu officiel, la maire s'est entendu reprocher le retard du chantier." },
-        { "s": "Dans ce récit formel : « Lors de l'assemblée, la trésorière s'est entendu répondre que le budget était clos. »" }
+        { "s": "Dans ce récit formel : « Lors de l'assemblée, la trésorière s'est entendu répondre que le budget était clos. »" },
+        { "s": "Dans « Elle s'est entendu dire que sa demande était refusée », la tournure « s'entendre dire » se distingue de « s'entendre bien avec quelqu'un » car elle signifie recevoir une annonce qu'on lui adresse." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'entendre + 不定式受事配合与词义区分", "status": "unchecked" }
@@ -1175,14 +1199,17 @@
       "kind": "exception",
       "strength": "recognize",
       "rule": "pa-literary-passive-variants",
-      "claim": "少数带介词 à 的动词（obéir à、désobéir à、pardonner à）因历史遗留可构成被动，但不推及其他间宾动词，读到能认。",
+      "claim": "少数带介词 à 的动词（obéir à、désobéir à、pardonner à）因历史遗留可构成被动（含以原间宾人作主语），但不推及其他间宾动词，读到能认。",
       "cue": "因历史遗留允许构成被动",
       "examples": [
-        "Ce capitaine a toujours été obé{v:i}, et votre erreur vous est pardonn{a:ée}."
+        "Ce capitaine a toujours été obé{v:i}, et après ses excuses, sa sœur a été pardonn{a:ée}.",
+        "Dans ce roman historique, le gouverneur ne supportait pas d'être désobé{v:i} par ses gardes."
       ],
       "drills": [
         { "s": "Dans un texte littéraire : « Malgré la tempête, les ordres du commandant furent obéis sans discussion. »" },
-        { "s": "Parmi ces verbes construits avec « à », lequel admet historiquement une forme passive en français soutenu ? obéir" }
+        { "s": "Parmi ces verbes construits avec « à », lequel admet historiquement une forme passive en français soutenu ? obéir" },
+        { "s": "Dans ce roman historique, « Le gouverneur ne tolère pas d'être désobéi par ses officiers » illustre une exception historique permettant le passif d'un verbe construit avec « à »." },
+        { "s": "Dans « Après ses aveux sincères, l'accusée a finalement été pardonnée par la famille », le sujet humain illustre l'exception historique de « pardonner à quelqu'un »." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "obéir / désobéir / pardonner 被动语态历史例外", "status": "unchecked" }

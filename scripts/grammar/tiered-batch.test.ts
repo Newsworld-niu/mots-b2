@@ -4195,7 +4195,7 @@ test("syntax-1 tables vs conj.json & Lexique383: passif-autres both tables cell 
   assert.ok(qr);
   assert.equal(qr.rows.length, 5);
   assert.equal(stripMarks(qr.rows[0][3]), `On ${avoir.f.pres[2]} ${conjByInf("voler").pp} ma voiture.`);
-  assert.equal(qr.rows[1][2], "不能带 par");
+  assert.equal(qr.rows[1][2], "不能带 par + 施事");
   assert.equal(stripMarks(qr.rows[1][3]), `Ce vin se ${conjByInf("boire").f.pres[2]} frais.`);
   assert.equal(stripMarks(qr.rows[2][3]), `Elle s'${etre.f.pres[2]} ${conjByInf("faire").pp} couper les cheveux.`);
   assert.equal(stripMarks(qr.rows[3][3]), `Il s'${etre.f.pres[2]} ${conjByInf("laisser").pp} convaincre.`);

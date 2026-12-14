@@ -14757,7 +14757,7 @@
           "tier": "core",
           "group": "四大替代路径",
           "h": "on + 主动式：泛指施事、三单变位、表语配合与受事边界",
-          "text": "选择替代路径先看主语与语体：施动者不明、不重要或泛指「人们」时，首选 {c:on} + 主动式；事物主语说规矩常用代动被动；人作主语表请人做或遭遇用 se faire / se voir。使用 {c:on} 注意三点：第一，即便语义涉及多人，语法上 on 后的动词与助动词保持第三人称单数（on parle、on a vendangé、on doit）；第二，当 on 作主动施事且已有直接宾语时，既不能叠加 être 被动（不说 *on a été évacué l'immeuble），也不能再加 par 引出施动者；第三，分清 on 的三种读法——泛指「人们」（对应重读代词 soi / vous）、未知某人（On a volé ma voiture），以及日常指代「我们」。当 on 指「我们」且充当受事时，构成标准 être 被动并带 par 完全合法（On a été cambriol{a:és} par des inconnus）；作「我们」时动词仍配三单，表语形容词或分词推荐按实指性数配合（On est part{a:ies}），物主限定词可用 notre / nos（与「复合过去时」的 on 配合规则呼应，此处侧重被动替代边界）。",
+          "text": "选择替代路径先看主语与语体：施动者不明、不重要或泛指「人们」时，首选 {c:on} + 主动式；事物主语说规矩常用代动被动；人作主语表请人做或遭遇用 se faire / se voir。使用 {c:on} 注意三点：第一，即便语义涉及多人，语法上 on 后的动词与助动词保持第三人称单数（on parle、on a vendangé、on doit）；第二，当 on 作主动施事且已有直接宾语时，既不能叠加 être 被动（不说 *on a été évacué l'immeuble），也不能再加 par 引出施动者；第三，分清 on 的三种读法——泛指「人们」（在介词后对应自反重读代词 soi，在动词宾语位常配合泛指 vous）、未知某人（On a volé ma voiture），以及日常指代「我们」。当 on 指「我们」且充当受事时，构成标准 être 被动并带 par 完全合法（On a été cambriol{a:és} par des inconnus）；作「我们」时动词仍配三单，表语形容词或分词推荐按实指性数配合（On est part{a:ies}），物主限定词可用 notre / nos（与「复合过去时」的 on 配合规则呼应，此处侧重被动替代边界）。",
           "formula": [
             "泛指 / 未知施事：{c:on} + 主动动词（第三人称单数）+ 宾语（不叠被动，不带 par 施事）",
             "受事 on（= 我们）：On a été cambriol{a:és} par…（合法）；on = nous 表语推荐按实指配合，泛指 on 对应 soi"
@@ -14797,6 +14797,11 @@
               "À la mairie, {c:on} délivre les actes, tandis que les formulaires {c:se} remplissent en ligne.",
               "市政厅负责签发证明，而表格是在网上填写的。",
               "替代路径分工：泛指机构用 on + 主动式，事物流程用代动被动"
+            ],
+            [
+              "Quand {c:on} arrive dans une ville inconnue, tout {c:vous} paraît nouveau au début.",
+              "刚到一座陌生城市时，起初一切都会让你觉得新鲜。",
+              "泛指 on 在非自反宾语位常配合泛指 vous"
             ]
           ]
         },
@@ -14888,6 +14893,11 @@
               "Malgré sa longueur, ce roman {c:se} {v:laisse} lire d'une traite.",
               "尽管篇幅很长，这部小说却能一口气读完。",
               "物作主语的 se laisser + 主动不定式表「易于被……」"
+            ],
+            [
+              "Épuisée, elle {c:s'}est {v:laissé} tomber sur le canapé.",
+              "精疲力竭之下，她顺势倒在了沙发上。",
+              "主语 elle 亲自执行 tomber，属于施事读法（对比 s'est laissé convaincre 为受事）"
             ]
           ]
         },
@@ -14987,7 +14997,7 @@
           "tier": "advanced",
           "group": "配合、情态与书面替代",
           "h": "情态动词 + 代动被动及代动被动、中性变化与静态边界",
-          "text": "说明事物的保存方式、饮用规范或操作可能时，devoir、pouvoir 常与代动式被动不定式「{c:se} + 动词原形」连用（不能漏掉反身代词 se，也不能接过去分词）。情态动词后其实有三种写法均合法：代动被动不定式（Ce dossier doit {c:se} remplir）、标准被动不定式（doit être rempli）与 on 主动式（On doit remplir ce dossier），表达一般规矩和属性时用代动被动更自然。语义边界上需分清四类：动态代动被动（La boutique {c:se} ferme à 20 h，隐含人去关门）、静态结果（La boutique {v:est fermée}，已经处于关闭状态）、中性自发变化（Le volet {c:s'}est fermé avec le vent，无人类施事），以及人作主语时优先读自反或相互（Les voisins {c:se} saluent）。",
+          "text": "说明事物的保存方式、饮用规范或操作可能时，devoir、pouvoir 常与代动式被动不定式「{c:se} + 动词原形」连用（选择代动路径时不能漏掉反身代词 se，也不能接过去分词）。情态动词后其实有三种写法均合法：代动被动不定式（Ce dossier doit {c:se} remplir）、标准被动不定式（doit être rempli）与 on 主动式（On doit remplir ce dossier），表达一般规矩和属性时用代动被动更自然。语义边界上需分清四类：动态代动被动（La boutique {c:se} ferme à 20 h，隐含人去关门）、静态结果（La boutique {v:est fermée}，已经处于关闭状态）、中性自发变化（Le volet {c:s'}est fermé avec le vent，无人类施事），以及人作主语时优先读自反或相互（Les voisins {c:se} saluent，仅在特定规程语境如 Un nourrisson se pèse nu 才读被动）。",
           "formula": [
             "事物主语 + devoir / pouvoir + {c:se} + 动词不定式（与 être + 分词、on 主动式三种均合法，说规矩用代动更自然）",
             "动态代动被动（se ferme）↔ 静态结果（est fermée）↔ 中性变化（s'est fermé avec le vent）"
@@ -15060,6 +15070,11 @@
               "À l'aéroport, les deux amies {c:se} sont v{a:ues} de loin, et elle {c:se} voit déjà architecte.",
               "在机场两位女友人远远看到了彼此，而她已想象着自己成为建筑师。",
               "非被动读法：彼此看见（直宾配合 vues）与想象自己"
+            ],
+            [
+              "À l'issue de l'enquête, les deux dirigeantes {c:se} sont {v:vu} citer en justice.",
+              "调查结束后，两位女负责人遭到传唤出庭。",
+              "citer qqn en justice 直接接人，主语为直接受事 → vu 同样不变"
             ]
           ]
         },
@@ -15189,6 +15204,11 @@
               "Après l'annonce, elles {c:se} sont {v:vues} oblig{a:ées} de revoir tout leur plan.",
               "消息公布后，她们被迫重新审视整个计划。",
               "se voir + 过去分词表语 obligées → vues 与主语配合"
+            ],
+            [
+              "Face à cette crise, elle {c:s'}est {v:vue} seule pour décider.",
+              "面对这场危机，她发觉自己孤立无援地独自作决定。",
+              "se voir + 形容词表语 seule → vue 与主语配合，读到能认"
             ]
           ]
         },
@@ -15214,9 +15234,9 @@
               "中性/报刊习语 se faire remarquer，fait 保持不变"
             ],
             [
-              "Il a craint de {c:se} {v:faire} virer après cette erreur.",
-              "这次失误后，他担心自己会被解雇。",
-              "通俗口语习语 se faire virer = 被解雇"
+              "Il a craint de {c:se} {v:faire} virer ou {c:se} {v:faire} engueuler après cette erreur.",
+              "这次失误后，他担心自己会被解雇或挨骂。",
+              "通俗口语习语 se faire virer / se faire engueuler"
             ],
             [
               "Le train {c:se} fait attendre, et dehors la nuit {c:se} fait fraîche.",
@@ -15229,9 +15249,14 @@
               "se laisser 固定组合：se laisser faire / se laisser tenter"
             ],
             [
-              "La directrice {c:s'}est {v:entendu} reprocher son retard, mais les deux collègues {c:s'}entendent très bien.",
-              "女主任遭到迟到指责，但两位同事平时相处得很融洽。",
-              "书面 s'entendre reprocher（entendu 不变）与「相处」义对照"
+              "La directrice {c:s'}est {v:entendu} dire que le délai expirait et reprocher son retard, mais les deux collègues {c:s'}entendent très bien.",
+              "女主任听对方告知期限将满并遭到迟到指责，但两位同事平时相处得很融洽。",
+              "书面 s'entendre dire / reprocher（entendu 不变）与「相处」义对照"
+            ],
+            [
+              "Après cet échec, il refuse de {c:se} laisser aller et reprend son entraînement.",
+              "这次失利后，他拒绝放任自流，重新投入了训练。",
+              "固定习语 se laisser aller = 放任自流、精神松懈"
             ]
           ]
         },
@@ -15257,9 +15282,9 @@
               "que 后写作 l'on，读到能认"
             ],
             [
-              "Ce capitaine a toujours été obé{v:i}, et votre erreur vous est pardonn{a:ée}.",
-              "这位船长一向令行禁止，您的过错也已得到宽恕。",
-              "obéir / pardonner 属少数历史例外，可构成被动"
+              "Ce capitaine a toujours été obé{v:i}, et après ses excuses, sa sœur a été pardonn{a:ée}.",
+              "这位船长一向令行禁止，道歉之后他的妹妹也得到了宽恕。",
+              "obéir / pardonner 属少数历史例外，可以原间接宾语人作被动主语"
             ],
             [
               "Voici une maison {p:à} vendre et un dossier urgent {p:à} vérifier avant midi.",
@@ -15270,6 +15295,11 @@
               "La publication du rapport a déclenché un vif débat au Parlement.",
               "报告的发布在议会引发了激烈辩论。",
               "名词化 La publication du rapport 简洁替代被动句"
+            ],
+            [
+              "Dans ce roman historique, le gouverneur ne supportait pas d'être désobé{v:i} par ses gardes.",
+              "在这部历史小说里，总督无法容忍卫兵违抗自己。",
+              "désobéir à 同样属于少数可在书面语构成被动的历史例外"
             ]
           ]
         }
@@ -15295,7 +15325,7 @@
             [
               "代动式被动",
               "事物（规矩 / 习惯 / 可能）",
-              "不能带 par",
+              "不能带 par + 施事",
               "Ce vin {c:se} boit frais."
             ],
             [
@@ -15387,7 +15417,7 @@
         {
           "wrong": "Ce vin doit boire frais.",
           "right": "Ce vin doit {c:se} boire frais.",
-          "why": "按汉语「这酒要冰着喝」直译漏了被动标记。事物作主语表饮用规矩，devoir 后须用代动式被动不定式 se boire。",
+          "why": "按汉语「这酒要冰着喝」直译漏了被动标记。事物作主语表饮用规矩时，devoir 后不能直接接主动不定式 boire；选择代动路径时不能漏掉 se（也可改用标准被动 être bu）。",
           "tag": "pa-pronominal-modal"
         },
         {
@@ -15477,7 +15507,7 @@
         { "match": "Grâce à la qualité de ses travaux, la chercheuse s'est vu attribuer une bourse européenne.", "g": "pa-se-voir" },
         { "match": "Un dentiste lui a arraché une dent de sagesse hier.", "g": "pa-se-faire-laisser" },
         { "match": "On m'a offert ce livre pour mon anniversaire.", "g": "pa-coi-no-passive" },
-        { "match": "Lors de son arrivée à l'hôtel, on lui a demandé sa carte d'identité.", "g": "pa-coi-no-passive" },
+        { "match": "Lors de son arrivée à l'hôtel, on lui a demandé sa carte d'identité.", "g": "pa-coi-no-passive", "e": { "on lui a été demandé": "此处 on 作泛指主动施事且后接直接宾语 sa carte d'identité，动词须用主动式，不能叠加被动语态 a été demandé" } },
         { "match": "Après dix ans d'ancienneté, elle s'est vu proposer la direction du service.", "g": "pa-se-voir" },
         { "match": "À l'entrée de la salle, on nous a donné des badges nominatifs.", "g": "pa-coi-no-passive" },
         { "match": "Hier, j'ai été dit que la réunion était reportée à vendredi.", "g": "pa-coi-no-passive" },
@@ -15514,16 +15544,16 @@
         { "match": "En cas d'alerte météo, on doivent immédiatement fermer les parcs publics.", "g": "pa-on-active" },
         { "match": "Dans cet institut, on enseigne à la fois l'architecture et l'urbanisme.", "g": "pa-on-active" },
         { "match": "Les contrôles de sécurité sont renforcés dans tous les aéroports.", "g": "pa-on-active" },
-        { "match": "Ce médicament doit se prendre avant les repas.", "g": "pa-pronominal-modal" },
+        { "match": "Ce médicament doit se prendre avant les repas.", "g": "pa-pronominal-modal", "e": { "prendre": "主动不定式；主语 ce médicament 是事物，不能自己「服用」，选择代动路径时不能漏掉 se（可用 se prendre 或标准被动 être pris）", "se pris": "前文情态动词 doit 后须接代动式被动不定式（se + 动词原形），不能接过去分词 pris", "être prendre": "前文 doit 后的 être 不能直接接不定式 prendre（标准被动不定式应是 être pris）" } },
         { "match": "Ce blanc sec de Loire doit se servir bien frais, autour de huit degrés.", "g": "pa-pronominal-modal" },
-        { "match": "Ce musée municipal peut se visiter gratuitement le premier dimanche du mois.", "g": "pa-pronominal-modal" },
+        { "match": "Ce musée municipal peut se visiter gratuitement le premier dimanche du mois.", "g": "pa-pronominal-modal", "e": { "visiter": "主动不定式；主语 Ce musée municipal 不能自己「参观」，选择代动路径时不能漏掉 se（可用 se visiter 或标准被动 être visité）", "être visiter": "前文 peut 后的 être 不能直接接动词不定式 visiter（标准被动不定式应是 être visité）" } },
         { "match": "Ces archives historiques ne peuvent pas se consulter hors de la bibliothèque.", "g": "pa-pronominal-modal" },
         { "match": "Ce formulaire administratif doit remplir à l'encre noire uniquement.", "g": "pa-pronominal-modal" },
         { "match": "Ces billets électroniques peuvent se téléchargés dès la confirmation du paiement.", "g": "pa-pronominal-modal" },
         { "match": "Ce gâteau aux amandes peut se préparer la veille sans perdre son moelleux.", "g": "pa-pronominal-modal" },
         { "match": "On doit conserver ces vaccins entre deux et huit degrés.", "g": "pa-pronominal-modal" },
         { "match": "Pendant notre séjour à l'étranger, on a été cambriolés par des inconnus qui avaient forcé le volet.", "g": "pa-on-active" },
-        { "match": "Quand on vit seul loin de sa famille, il faut apprendre à compter sur soi.", "g": "pa-on-active" },
+        { "match": "Quand on ne peut s'appuyer sur personne d'autre, il faut apprendre à compter sur soi.", "g": "pa-on-active" },
         { "match": "Samedi dernier, mes sœurs et moi, on est parties très tôt avec notre matériel de camping.", "g": "pa-on-active" },
         { "match": "Hier soir, on a fermé le parc par le gardien dès vingt heures.", "g": "pa-on-active" },
         { "match": "Dès le premier matin de l'exposition, ces gravures anciennes se sont vendues en une heure.", "g": "pa-pronominal-passive" },
@@ -15555,7 +15585,7 @@
         { "match": "Après des années d'engagement, cette association s'est vu confier la gestion du refuge.", "g": "pa-se-voir" },
         { "match": "Dans le hall de la gare, mes deux cousines se sont vues au milieu de la foule et se sont embrassées.", "g": "pa-se-voir" },
         { "match": "En recevant son diplôme d'architecture, Sophie se voit déjà diriger son propre cabinet.", "g": "pa-se-voir" },
-        { "match": "Conformément au règlement municipal, il est interdit de stationner devant cette issue.", "g": "pa-impersonal-passive" },
+        { "match": "Sur le panneau municipal : « Il est interdit de stationner devant cette issue de secours. »", "g": "pa-impersonal-passive" },
         { "match": "À l'issue du conseil municipal, il a été décidé que la place deviendrait piétonne.", "g": "pa-impersonal-passive" },
         { "match": "Depuis l'ouverture de l'enquête, il a été recueilli plus de quarante témoignages.", "g": "pa-impersonal-passive" },
         { "match": "Chaque été sur ce marché provençal, il se vendent des centaines de paniers en osier.", "g": "pa-impersonal-passive" },
@@ -15584,7 +15614,24 @@
         { "match": "Dans un texte littéraire : « Malgré la tempête, les ordres du commandant furent obéis sans discussion. »", "g": "pa-literary-passive-variants" },
         { "match": "Parmi ces verbes construits avec « à », lequel admet historiquement une forme passive en français soutenu ? obéir", "g": "pa-literary-passive-variants" },
         { "match": "Sur une annonce immobilière, « un appartement à rénover » désigne un logement qui doit être rénové.", "g": "pa-literary-passive-variants" },
-        { "match": "Dans un titre de presse, « La construction du nouveau pont débute en mai » remplace une tournure passive par une nominalisation.", "g": "pa-literary-passive-variants" }
+        { "match": "Dans un titre de presse, « La construction du nouveau pont débute en mai » remplace une tournure passive par une nominalisation.", "g": "pa-literary-passive-variants" },
+        { "match": "En montagne, quand on marche pendant des heures, l'air frais vous redonne vite des forces.", "g": "pa-on-active" },
+        { "match": "En français soutenu, cette tournure trop familière ne dit pas dans un discours officiel.", "g": "pa-pronominal-passive" },
+        { "match": "Dans « Après trois mois d'efforts, la nouvelle directrice a réussi à se faire respecter de toute son équipe », la tournure « se faire respecter » exprime un résultat obtenu volontairement par ses efforts.", "g": "pa-se-faire-laisser" },
+        { "match": "Dans « Sur rendez-vous au garage, Paul s'est fait réparer sa voiture avant le départ », le contexte « sur rendez-vous » indique que « s'est fait réparer » exprime un service volontairement demandé à autrui.", "g": "pa-se-faire-laisser" },
+        { "match": "Dans « Les élèves se sont laissé convaincre par leur professeure », le sujet « les élèves » est le patient qui subit l'action de convaincre.", "g": "pa-se-faire-laisser" },
+        { "match": "En descendant du métro bondé, Julien s'est fait voler son passeport dans la poche de son manteau.", "g": "pa-se-faire-invar" },
+        { "match": "Après la publication de son rapport, l'ancienne directrice s'est vue citer en justice par le cabinet.", "g": "pa-se-voir" },
+        { "match": "Dans un arrêté préfectoral officiel, pour annoncer la fermeture temporaire d'un pont, la formulation la plus conforme au registre administratif est « Il a été procédé à la fermeture temporaire du pont ».", "g": "pa-impersonal-passive" },
+        { "match": "Dans un article de presse économique, pour dire qu'une entreprise a reçu une amende, la tournure typique du style journalistique soutenu est « L'entreprise s'est vu infliger une amende ».", "g": "pa-impersonal-passive" },
+        { "match": "Malgré ses premières réticences, la directrice s'est finalement laissé convaincre par les chiffres du rapport.", "g": "pa-se-voir-agree" },
+        { "match": "Face au silence du comité, la directrice s'est vue seule pour trancher.", "g": "pa-se-voir-agree" },
+        { "match": "Dans un article de presse, « Cette jeune chercheuse s'est fait remarquer par la rigueur de son étude » relève du registre neutre ou journalistique et signifie qu'elle a attiré l'attention.", "g": "pa-se-faire-idioms" },
+        { "match": "Dans « Malgré la fatigue de l'hiver, il refuse de se laisser aller », l'expression « se laisser aller » signifie perdre courage et négliger ses efforts.", "g": "pa-se-faire-idioms" },
+        { "match": "Dans « Devant cette vitrine de pâtisseries, elle s'est laissé tenter par une tartelette », « se laisser tenter » signifie céder à une envie séduisante.", "g": "pa-se-faire-idioms" },
+        { "match": "Dans « Elle s'est entendu dire que sa demande était refusée », la tournure « s'entendre dire » se distingue de « s'entendre bien avec quelqu'un » car elle signifie recevoir une annonce qu'on lui adresse.", "g": "pa-se-faire-idioms" },
+        { "match": "Dans ce roman historique, « Le gouverneur ne tolère pas d'être désobéi par ses officiers » illustre une exception historique permettant le passif d'un verbe construit avec « à ».", "g": "pa-literary-passive-variants" },
+        { "match": "Dans « Après ses aveux sincères, l'accusée a finalement été pardonnée par la famille », le sujet humain illustre l'exception historique de « pardonner à quelqu'un ».", "g": "pa-literary-passive-variants" }
       ]
     },
     "articles-nuances": {

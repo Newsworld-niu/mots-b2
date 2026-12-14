@@ -13,14 +13,14 @@
         "g": "pron-forms-meanings"
       },
       {
-        "s": "En montagne, on [se prépare] bien avant de partir sur un long sentier.",
-        "z": "在山区，踏上长途小径之前人们会做好充分准备。",
+        "s": "En montagne, on [se méfie] souvent des changements brusques de météo.",
+        "z": "在山区，人们常常提防天气突变。",
         "x": [
-          ["nous prépare", "主语 on 在语法上属第三人称单数，配自反代词 se，不能配 nous"],
-          ["prépare", "主语 on 后没有另接直接宾语，表示「做好准备」须用代动词 se préparer，不能漏掉 se"],
-          ["me prépare", "主语是第三人称单数 on，自反代词须用 se，不能用第一人称 me"]
+          ["nous méfie", "se méfier de 是固有代动词，主语 on 语法上属第三人称单数，须配自反代词 se，不能配 nous"],
+          ["méfie", "se méfier de 是固有代动词，主语 on 后不能漏掉自反代词 se"],
+          ["me méfie", "主语是第三人称单数 on，固有代动词 se méfier de 须配第三人称自反代词 se，不能用第一人称 me"]
         ],
-        "y": "泛指主语 on 对应第三人称自反代词 se → on se prépare",
+        "y": "泛指主语 on 对应第三人称自反代词 se，固有代动词 se méfier de 须配 se → on se méfie",
         "g": "pron-forms-meanings"
       },
       {
@@ -110,10 +110,10 @@
       },
       {
         "k": "f",
-        "s": "Chaque soir après le dîner, je {me dors} très vite dès vingt-deux heures.",
+        "s": "En vacances à la montagne, je {me dors} profondément pendant neuf heures chaque nuit.",
         "r": ["dors"],
-        "z": "每天晚饭后，我十点钟就很快睡着了。",
-        "y": "规范法语里 dormir 不带代词，不能误加自反代词 me，直接用 dors（表「入睡」用 m'endors）",
+        "z": "在山里度假时，我每晚都熟睡九个小时。",
+        "y": "规范法语里 dormir 不带代词，句中 profondément pendant neuf heures 表持续熟睡，不能误加自反代词 me → dors",
         "g": "pron-meaning-types"
       },
       {
@@ -219,14 +219,14 @@
         "g": "pron-infinitive-match"
       },
       {
-        "s": "En [me promenant] le long du canal ce matin, j'ai croisé un ancien camarade.",
-        "z": "今天早上沿运河散步时，我偶遇了一位老同学。",
+        "s": "En [me réfugiant] sous l'auvent pendant l'averse, j'ai retrouvé un ancien camarade.",
+        "z": "阵雨时我躲在雨棚下，偶遇了一位老同学。",
         "x": [
-          ["se promenant", "主句主语是 j'（第一人称单数），副动词前的自反代词须随逻辑主语变为 me，不能保留 se"],
-          ["moi promenant", "接在 En 后的副动词现在分词前须用非重读自反代词 me，不能用重读形式 moi"],
-          ["te promenant", "主句主语是 j'，逻辑主语为第一人称单数，不能用第二人称 te"]
+          ["se réfugiant", "se réfugier 是固有代动词，主句主语是 j'（第一人称单数），副动词前的自反代词须随逻辑主语变为 me，不能保留 se"],
+          ["moi réfugiant", "接在 En 后的副动词现在分词前须用非重读自反代词 me，不能用重读形式 moi"],
+          ["te réfugiant", "se réfugier 是固有代动词（不接外部宾语），主句主语是 j'，逻辑主语为第一人称单数，不能用第二人称 te"]
         ],
-        "y": "副动词 en + 现在分词的自反代词随主句主语 j' 变为 me → en me promenant",
+        "y": "副动词 en + 现在分词的自反代词随主句主语 j' 变为 me → en me réfugiant",
         "g": "pron-infinitive-match"
       },
       {
@@ -582,12 +582,13 @@
         "g": "pron-sen-aller-imp"
       },
       {
-        "s": "La pluie redouble dehors : [ne t'en va pas] sans ton imperméable !",
+        "s": "La pluie redouble dehors : [ne t'en va] pas sans ton imperméable !",
+        "h": "s'en aller（tu，否定命令式）",
         "z": "外面雨越下越大：别不带雨衣就走！",
         "x": [
-          ["ne va-t'en pas", "前文出现否定框架，否定命令式中代词组 t'en 须回到动词 va 前面，去掉连字符"],
-          ["ne vas-t'en pas", "语境为否定命令式，代词须回到动词前，且 va 后不补 -s"],
-          ["t'en ne va pas", "语境为否定命令式，否定词 ne 须放在整组代词 t'en 之前，不能插在代词和动词中间"]
+          ["ne va-t'en", "题干空后已有否定词 pas 且提示要求否定命令式，代词组 t'en 须回到动词 va 前面并去掉连字符"],
+          ["ne vas-t'en", "题干空后有 pas（否定命令式），代词组须回到动词 va 前，且 s'en aller 的 tu 命令式不补 -s"],
+          ["t'en ne va", "题干空后有 pas（否定命令式），否定词 ne 须放在整组代词 t'en 之前，不能插在代词和动词中间"]
         ],
         "y": "否定命令式里代词组 t'en 回到动词前，ne 置于最前 → ne t'en va pas",
         "g": "pron-sen-aller-imp"
@@ -800,6 +801,394 @@
         "z": "在这篇冬日随笔中：「数周过去，村里的等待变得越来越漫长。」",
         "y": "se faire + 形容词表示「逐渐变得」，表语 longue 与阴性单数主语 l'attente 配合，读到能认，原句正确",
         "g": "pron-se-faire-adj-detail"
+      },
+      {
+        "s": "Chaque matin à sept heures, dès que Paul [se lève], il lève les volets du salon pour faire entrer le jour.",
+        "h": "区分自反动作「起床」与非代动及物动作",
+        "z": "每天早上七点，保罗一起床就把客厅的百叶窗拉起来透光。",
+        "x": [
+          ["lève", "空后没有直接宾语，表示主语 Paul 自己「起床」须用自反代动词 se lever（后半句带直宾 les volets 才用非代动 lève）"],
+          ["se lever", "连词 dès que 后主语 Paul 须接变位谓语 se lève，不能保留不定式 se lever"],
+          ["me lève", "主语是第三人称单数 Paul，自反代词须用 se，不能用第一人称 me"]
+        ],
+        "y": "动作落回主语 Paul 自身表「起床」用自反代动词 se lève，对比后半句接直宾 les volets 的非代动 lève",
+        "g": "pron-meaning-types"
+      },
+      {
+        "s": "Dans « Marie lave le bébé puis se lave », la forme « se lave » se distingue de « lave » parce que [l'action exercée par Marie revient sur elle-même].",
+        "h": "辨别自反代动词与非代动用法的语义区别",
+        "z": "在「玛丽给宝宝洗澡，然后给自己洗漱」一句中，se lave 与 lave 的区别在于玛丽发出的动作落回自身。",
+        "x": [
+          ["l'action porte sur un autre objet extérieur au sujet", "前半句 lave le bébé 才是作用于他人（非代动），而 se lave 去掉外部宾语后动作落回主语 Marie 自身"],
+          ["le verbe n'existe qu'à la forme pronominale", "前半句已出现非代动用法 lave le bébé，说明 laver 并非无非代动形式的固有代动词"],
+          ["le sujet subit passivement une habitude générale", "主语 Marie 是有意识执行洗漱动作的人，此处是主动自反义而非事物主语的代动被动"]
+        ],
+        "y": "同动词两用对照：非代动 laver 接外部宾语 le bébé，自反 se laver 则动作落回主语自身",
+        "g": "pron-meaning-types"
+      },
+      {
+        "s": "Avant l'examen oral, chaque élève répète seul dans sa chambre : ces candidats se parlent [à eux-mêmes].",
+        "h": "区分自反义与相互义，选用消歧短语",
+        "z": "口试前每位学生都在自己房间里独自演练：这些考生在自言自语。",
+        "x": [
+          ["l'un à l'autre", "前文 chaque élève répète seul dans sa chambre 表明各自独自练习而非彼此交谈，应选表自反的 à eux-mêmes，而非表相互的 l'un à l'autre"],
+          ["entre eux", "前文 seul dans sa chambre 排除彼此对话的相互义，不能用表相互的 entre eux"],
+          ["l'un l'autre", "前文 seul dans sa chambre 表明是自言自语而非相互，且 parler à qqn 须带介词 à"]
+        ],
+        "y": "语境 seul dans sa chambre 锁定自反义（自言自语），用 à eux-mêmes 消歧而非表相互的短语",
+        "g": "pron-meaning-types"
+      },
+      {
+        "s": "Dans « À la fin du spectacle, on se félicite entre collègues », l'ajout de « entre collègues » précise que « on se félicite » exprime [un sens réciproque entre plusieurs personnes].",
+        "h": "辨别指多人的 on 与代动词语义",
+        "z": "在「演出结束时，大家在同事之间互相祝贺」一句中，entre collègues 明确了 on se félicite 表达多人之间的相互义。",
+        "x": [
+          ["un sens réfléchi où chacun se félicite soi-même", "句末明确加了 entre collègues（在同事之间），将歧义锁定为彼此祝贺的相互义，而非自我夸奖"],
+          ["un sens passif sur un objet inanimé", "主语 on 结合 entre collègues 指代多位参与演出的同事，人作主语不读作事物代动被动"],
+          ["un changement naturel sans agent humain", "féliciter 是有意识的人类行为，且 entre collègues 标明同事间彼此祝贺，不是自然状态变化"]
+        ],
+        "y": "指代多人的 on 搭配 entre collègues 明确消歧为相互义「彼此祝贺」",
+        "g": "pron-meaning-types"
+      },
+      {
+        "s": "Comme aucun indice ne confirme cette rumeur, la journaliste [doute] sérieusement de sa véracité.",
+        "h": "区分「怀疑」（非代动）与「料到、猜到」（变义代动）",
+        "z": "因为没有任何线索证实这则传言，女记者严重怀疑它的真实性。",
+        "x": [
+          ["se doute", "前文 aucun indice ne confirme 与提示「怀疑」要求非代动词 douter de；变义代动词 se douter de 意为「料到、猜到」，语义相反"],
+          ["se trompe", "后文接 de sa véracité 且提示要求「怀疑」，se tromper de 表示「弄错某物」，与语境不符"],
+          ["s'enfuit", "后文接 de sa véracité 且提示要求「怀疑」，固有代动词 s'enfuir 意为「逃跑」，与语境矛盾"]
+        ],
+        "y": "变义对照：非代动 douter de 表「怀疑」，变义代动 se douter de 表「料到、猜到」→ doute",
+        "g": "pron-meaning-types"
+      },
+      {
+        "s": "Parmi ces verbes pronominaux, lequel est un verbe essentiellement pronominal (sans emploi actif correspondant en français moderne) ? [s'enfuir]",
+        "h": "区分固有代动词与变义代动词",
+        "z": "下列代动词中，哪一个是现代法语中没有对应非代动用法的固有代动词？s'enfuir。",
+        "x": [
+          ["se douter", "题干要求 essentiellement pronominal（无非代动用法），而 douter de（怀疑）存在非代动用法，se douter de 属变义代动词"],
+          ["s'apercevoir", "题干要求 essentiellement pronominal（无非代动用法），而 apercevoir qqn/qqch 存在非代动用法，s'apercevoir de 属变义代动词"],
+          ["se tromper", "题干要求 essentiellement pronominal（无非代动用法），而 tromper qqn 存在非代动用法，se tromper 属变义代动词"]
+        ],
+        "y": "s'enfuir 是无对应非代动形式的固有代动词；se douter / s'apercevoir / se tromper 均属变义代动词",
+        "g": "pron-meaning-types"
+      },
+      {
+        "k": "f",
+        "s": "Nous venons de {se lever} après un long voyage de nuit.",
+        "r": ["nous lever"],
+        "z": "经过漫长的夜间旅途，我们刚刚起床。",
+        "y": "半助动词 venir de 后接代动不定式，自反代词须随逻辑主语 nous 变为 nous，不能照抄 se → nous lever",
+        "g": "pron-infinitive-match"
+      },
+      {
+        "k": "f",
+        "s": "Ayant lu le plan à l'envers et {s'étant} trompée de quai, je suis arrivée en retard.",
+        "r": ["m'étant"],
+        "z": "由于看反了地图又走错了站台，我迟到了。",
+        "y": "复合分词结构中的自反代词须随主句逻辑主语 je 变为 m'，不能保留第三人称 s' → m'étant",
+        "g": "pron-infinitive-match"
+      },
+      {
+        "k": "t",
+        "s": "Mesdames et messieurs, [asseyez-vous] au premier rang avant le début du récital !",
+        "a": ["assoyez-vous"],
+        "h": "s'asseoir（vous，肯定命令式）",
+        "z": "女士们先生们，独奏会开始前请在前排就座！",
+        "y": "s'asseoir 的 vous 肯定命令式有两套规范变位，推荐 asseyez-vous，assoyez-vous 同样规范可接受",
+        "g": "pron-imperatif"
+      },
+      {
+        "s": "Ce concours est très sélectif : [préparez-vous-y] dès le début du semestre !",
+        "z": "这项竞赛选拔非常严格：学期一开始就做好准备吧！",
+        "x": [
+          ["préparez-y-vous", "前文 Ce concours 后的肯定命令式中，自反代词 vous 须排在 y 之前并用连字符连接，写成 préparez-vous-y，不能把 y 放前面"],
+          ["vous y préparez", "语境是肯定命令式（无否定词），代词组 vous-y 须后置在动词 préparez 之后并加连字符"],
+          ["préparez-vous-en", "se préparer à ce concours 搭配介词 à，替代事物用 y（préparez-vous-y），不用表 de 的 en"]
+        ],
+        "y": "代动词肯定命令式搭配 y 时，自反代词排在 y 前并用连字符连接 → préparez-vous-y",
+        "g": "pron-imperatif"
+      },
+      {
+        "k": "f",
+        "s": "En préparant le repas, Claire s'est coupée avec le couteau, puis sa sœur s'est {coupée} l'index.",
+        "r": ["coupé"],
+        "z": "做饭时克莱尔用刀割伤了自己，随后她妹妹又割破了食指。",
+        "y": "同一动词 se couper 换结构：前半句无后置直宾故 s'est coupée 配合；后半句带后置直宾 l'index，s' 退为间宾，分词不配合 → coupé",
+        "g": "pron-pp-cod-agree"
+      },
+      {
+        "s": "Pendant toute la négociation, les deux associées se sont [crues] capables de convaincre le jury.",
+        "z": "整个谈判过程中，两位女合伙人都相信自己有能力说服评审团。",
+        "x": [
+          ["cru", "se croire + 形容词表语 capables 中 se 作直接宾语，过去分词须与阴性复数主语 les deux associées 配合"],
+          ["crus", "主语 les deux associées 为阴性复数，过去分词不能漏掉阴性标志 -e"],
+          ["crue", "主语 les deux associées 为复数，过去分词不能漏掉复数标志 -s"]
+        ],
+        "y": "se croire + 形容词表语（capables）中 se 为直宾，过去分词与阴性复数主语配合 → crues",
+        "g": "pron-pp-cod-agree"
+      },
+      {
+        "k": "f",
+        "s": "Par son engagement bénévole, cette médecin s'est {rendu} indispensable dans tout le canton.",
+        "r": ["rendue"],
+        "z": "凭借志愿奉献，这位女医生在整个县区变得不可或缺。",
+        "y": "se rendre + 形容词表语（indispensable）中 s' 为直宾，过去分词须与阴性单数主语 cette médecin 配合 → rendue",
+        "g": "pron-pp-cod-agree"
+      },
+      {
+        "k": "f",
+        "s": "À cause du climat trop humide, mes cousines se sont {déplues} dans cette ville côtière.",
+        "r": ["déplu"],
+        "z": "由于气候过于潮湿，我的表姐妹们在这座海滨城市过得很不习惯。",
+        "y": "se déplaire 与 se plaire 同属 se 作间接宾语的不配合动词，即使主语 mes cousines 为阴性复数，分词仍保持 déplu",
+        "g": "pron-pp-coi-no-agree"
+      },
+      {
+        "s": "Face aux critiques, cette autrice s'est longtemps [complu] dans un silence dédaigneux.",
+        "z": "面对批评，这位女作家长久沉溺于轻蔑的沉默中。",
+        "x": [
+          ["complue", "se complaire 属于 se plaire 类，se 为间接宾语，过去分词不与阴性单数主语 cette autrice 配合"],
+          ["complus", "主语 cette autrice 为单数，且 se complaire 的过去分词保持阳性单数不变"],
+          ["complaire", "复合过去时助动词 est 后须接过去分词 complu，不能直接接不定式 complaire"]
+        ],
+        "y": "se complaire（沉溺于、自鸣得意）中 se 为间接宾语，过去分词保持阳性单数不变 → complu",
+        "g": "pron-pp-coi-no-agree"
+      },
+      {
+        "k": "f",
+        "s": "En voyant les nuages noirs, les randonneuses se sont {dites} qu'il valait mieux redescendre.",
+        "r": ["dit"],
+        "z": "看到乌云密布，女徒步者们心想还是下山为妙。",
+        "y": "se dire 后接 que 宾语从句时，从句作后置直接宾语、se 为间接宾语，过去分词不配合 → dit",
+        "g": "pron-pp-coi-no-agree"
+      },
+      {
+        "s": "En lisant cette annonce trop vague, mes amies se sont [imaginé] que le concert était gratuit.",
+        "z": "读着这则过于含糊的公告，我的女朋友们以为音乐会是免费的。",
+        "x": [
+          ["imaginées", "后文 que 宾语从句充当后置直接宾语，se 为间接宾语，过去分词不与阴性复数主语 mes amies 配合"],
+          ["imaginés", "s'imaginer 后接 que 宾语从句时 se 是间接宾语，过去分词不变，不加复数 -s"],
+          ["imaginée", "后文有 que 宾语从句，过去分词保持阳性单数不变，不加阴性 -e"]
+        ],
+        "y": "s'imaginer + que 从句中，从句作后置直宾、se 作间宾，过去分词不配合 → imaginé",
+        "g": "pron-pp-coi-no-agree"
+      },
+      {
+        "k": "f",
+        "s": "Dès qu'elles ont aperçu le train, les deux voyageuses se sont {faites} signe de loin.",
+        "r": ["fait"],
+        "z": "一看见火车，两位女旅客就远远互相挥手示意。",
+        "y": "固定表达 se faire signe 中 signe 为后置直宾、se 为间宾，过去分词不与阴性复数主语 les deux voyageuses 配合 → fait",
+        "g": "pron-pp-coi-no-agree"
+      },
+      {
+        "k": "f",
+        "s": "Cette écharpe en soie lui plaisait beaucoup : Claire se l'est {offert} pour son anniversaire.",
+        "r": ["offerte"],
+        "z": "她非常喜欢这条真丝围巾：克莱尔把它买来送给自己作生日礼物。",
+        "y": "前置直接宾语代词 l' 指代阴性单数 cette écharpe en soie，过去分词须与之配合 → offerte",
+        "g": "pron-pp-post-cod"
+      },
+      {
+        "k": "f",
+        "s": "En entendant le coup de tonnerre, les deux biches se sont {enfui} vers la lisière du bois.",
+        "r": ["enfuies"],
+        "z": "听到雷声，两头母鹿逃向了树林边缘。",
+        "y": "en 已并入词干的固有代动词 s'enfuir 过去分词须与阴性复数主语 les deux biches 配合 → enfuies",
+        "g": "pron-pp-essential"
+      },
+      {
+        "k": "f",
+        "s": "En relisant le contrat, la directrice s'est vite {aperçu} d'une clause ambiguë.",
+        "r": ["aperçue"],
+        "z": "重读合同时，女主任很快发觉了一条含糊的条款。",
+        "y": "变义不及物代动词 s'apercevoir de 的过去分词须与阴性单数主语 la directrice 配合 → aperçue",
+        "g": "pron-pp-essential"
+      },
+      {
+        "s": "Dès le lever du rideau, les spectatrices se sont [doutées] de la surprise préparée par la troupe.",
+        "z": "幕布一拉开，女观众们就猜到了剧团准备的惊喜。",
+        "x": [
+          ["douté", "变义代动词 se douter de 的过去分词须与阴性复数主语 les spectatrices 配合写成 doutées"],
+          ["doutés", "主语 les spectatrices 为阴性复数，不能漏掉阴性标志 -e"],
+          ["doutée", "主语 les spectatrices 为复数，不能漏掉复数标志 -s"]
+        ],
+        "y": "变义代动词 se douter de 的过去分词与阴性复数主语配合 → doutées",
+        "g": "pron-pp-essential"
+      },
+      {
+        "s": "Au cours du match, Marc a ressenti une douleur aiguë à [sa cheville gauche], celle qui l'avait déjà fait souffrir.",
+        "z": "比赛期间，马克感到左脚踝一阵剧痛——正是之前就让他疼过的那一只。",
+        "x": [
+          ["son cheville gauche", "后文 celle qui 指代阴性单数 cheville，且 cheville 以辅音开头，主有形容词须用阴性 sa，不能用阳性 son"],
+          ["ses cheville gauche", "后文 celle qui 为单数回指且 cheville gauche 是单数名词短语，不能搭配复数主有形容词 ses"],
+          ["leur cheville gauche", "主语是单数 Marc，不能用复数领属限定词 leur"]
+        ],
+        "y": "需要强调区分左右且带后文补充限定（celle qui…）时，身体部位可用主有形容词 → sa cheville gauche",
+        "g": "pron-body-def"
+      },
+      {
+        "s": "En Alsace, ce vin blanc sec [se boit] généralement bien frais à l'apéritif.",
+        "z": "在阿尔萨斯，这款干白葡萄酒通常在开胃酒时冰镇着喝。",
+        "x": [
+          ["boit", "主语 ce vin blanc sec 是无生命事物，不能自己「喝」，须用代动被动 se boit"],
+          ["se boire", "主语 ce vin blanc sec 后须用变位谓语动词 se boit，不能保留不定式 se boire"],
+          ["se bu", "主语 ce vin blanc sec 说明一般饮用规矩须用代动被动现在时 se boit，不能把 se 与过去分词 bu 直接连用"]
+        ],
+        "y": "物作主语说明一般饮用规矩且不带 par 施动者，用代动被动现在时 → se boit",
+        "g": "pron-passive-sense"
+      },
+      {
+        "k": "t",
+        "s": "La salle ferme dans deux minutes : [allons-nous-en] avant l'extinction des feux !",
+        "a": [],
+        "h": "s'en aller（nous，肯定命令式）",
+        "z": "展厅两分钟后关门：趁熄灯前我们快走吧！",
+        "y": "s'en aller 的 nous 肯定命令式将 nous 与 en 后置并用连字符连接 → allons-nous-en",
+        "g": "pron-sen-aller-imp"
+      },
+      {
+        "k": "f",
+        "s": "Les spectateurs attendent derrière le rideau : {allez-en-vous} vite par les coulisses !",
+        "r": ["allez-vous-en"],
+        "z": "观众在幕布后等着呢：大家快从后台离开！",
+        "y": "s'en aller 的 vous 肯定命令式中，自反代词 vous 须排在 en 之前并用连字符连接 → allez-vous-en",
+        "g": "pron-sen-aller-imp"
+      },
+      {
+        "s": "Ce retard vient d'une panne du réseau : pourquoi [t'en prends-tu] à la réceptionniste ?",
+        "z": "这次延误是网络故障造成的：你为什么要迁怒于前台接待员？",
+        "x": [
+          ["en te prends-tu", "疑问词 pourquoi 后接固定习语 s'en prendre à la réceptionniste 时，自反代词 t' 须排在 en 之前，不能把 en 放到前面"],
+          ["te en prends-tu", "疑问词 pourquoi 后接 à la réceptionniste 的固定习语中，自反代词 te 紧接元音开头的 en 须省音写成 t'en，不能分写 te en"],
+          ["t'y prends-tu", "后文 à la réceptionniste 搭配表示「迁怒于某人」的固定习语 s'en prendre à，须用 en 而非 y"]
+        ],
+        "y": "固定习语 s'en prendre à（迁怒于）中自反代词排在 en 前并省音 → t'en prends-tu",
+        "g": "pron-sen-aller-imp"
+      },
+      {
+        "k": "f",
+        "s": "Malgré la difficulté du dossier, notre équipe {en s'est sortie} grâce à une bonne organisation.",
+        "r": ["s'en est sortie"],
+        "z": "尽管案卷很棘手，我们团队凭借良好分工还是顺利脱困了。",
+        "y": "固定习语 s'en sortir 中自反代词排在 en 前，且整组 s'en 置于助动词 est 之前 → s'en est sortie",
+        "g": "pron-sen-aller-imp"
+      },
+      {
+        "s": "Dix ans plus tard, je me souviens encore [de] cette promenade au bord de la Loire.",
+        "z": "十年后，我依然记得在卢瓦尔河畔的那次散步。",
+        "x": [
+          ["que", "后文 cette promenade au bord de la Loire 是名词短语而非带谓语动词的完整从句，se souvenir 接名词用 de 不用 que"],
+          ["à", "前文 je me souviens 固定搭配介词 de 引出名词 cette promenade，不搭配介词 à"],
+          ["en", "后文已有完整名词短语 cette promenade，不能重复使用代词 en 代替介词 de"]
+        ],
+        "y": "se souvenir 后接名词短语用介词 de（接完整从句才用 que）→ je me souviens de",
+        "g": "pron-prepositions-impersonal"
+      },
+      {
+        "s": "Dans cet échange courant, « Tu te rappelles [de moi] ? » est attesté dans l'usage pour demander si l'interlocuteur se souvient de la personne qui parle.",
+        "h": "识读 se rappeler 接指人代词的实际用法",
+        "z": "在这段日常对话中，「Tu te rappelles de moi ?」是实际用法中可见的表达，用来询问对方是否记得说话人。",
+        "x": [
+          ["te moi", "前文 Tu te rappelles 中已有自反代词 te，不能再直接连放 moi，指人时实际用法在动词后用 de + 重读代词 moi"],
+          ["de me", "前文 Tu te rappelles 后的介词 de 须接重读代词 moi，不能接动词前非重读代词 me"],
+          ["à moi", "前文 Tu te rappelles 与指人重读代词搭配时用介词 de（de moi），不用 à"]
+        ],
+        "y": "实际用法中可见 se rappeler de + 指人重读代词（de moi / de lui），读到能认（规范书面也可改用 se souvenir de moi）",
+        "g": "pron-prepositions-impersonal",
+        "tier": "detail"
+      },
+      {
+        "s": "Dans une lettre, « Je me rappelle [d'avoir lu] cet article l'an dernier » signifie que l'auteur garde le souvenir de cette lecture.",
+        "h": "识读 se rappeler 接过去不定式的用法",
+        "z": "在一封信里，「Je me rappelle d'avoir lu cet article l'an dernier」表示写信人记得去年读过这篇文章。",
+        "x": [
+          ["de lire", "后文 l'an dernier 表明动作发生在去年且已完成，过去不定式须用 d'avoir lu，不用表示未完成的 de lire"],
+          ["d'être lu", "lire 是及物主动动词且后接直宾 cet article，过去不定式助动词用 avoir（d'avoir lu），不用 être"],
+          ["d'avoir lisant", "前文 Je me rappelle 搭配后文 l'an dernier 的过去不定式须由 avoir 接过去分词 lu 构成，不能接现在分词 lisant"]
+        ],
+        "y": "实际用法中也可见 se rappeler d'avoir + 过去分词，读到能认",
+        "g": "pron-prepositions-impersonal",
+        "tier": "detail"
+      },
+      {
+        "s": "Cette hausse des tarifs était prévisible : les usagers [s'y attendaient] depuis plusieurs mois.",
+        "z": "这次票价上涨早有预兆：乘客们几个月前就预料到了。",
+        "x": [
+          ["s'en attendaient", "s'attendre à qqch 搭配介词 à，替代前文事物 cette hausse des tarifs 须用 y（s'y），不用表 de 的 en"],
+          ["y s'attendaient", "主语 les usagers 后自反代词 s' 须排在 y 之前，不能把 y 置于前面"],
+          ["se l'attendaient", "s'attendre à 通过介词 à 间接接事物，不能用直接宾语代词 l' 替代"]
+        ],
+        "y": "变义代动词 s'attendre à（预料到）接事物用 y 替代，且自反代词排在 y 前 → s'y attendaient",
+        "g": "pron-prepositions-impersonal"
+      },
+      {
+        "s": "Après la réunion, Claire s'est vite [mise à] rédiger le rapport.",
+        "z": "会议结束后，克莱尔很快就开始起草报告。",
+        "x": [
+          ["mise de", "后文接不定式 rédiger le rapport 表示「开始着手做某事」，高频搭配是 se mettre à + 不定式，介词用 à 不用 de"],
+          ["mis à", "变义代动词 se mettre à 的过去分词须与阴性单数主语 Claire 配合写成 mise"],
+          ["mise pour", "se mettre 后接不定式 rédiger 固定搭配介词 à，不能用 pour"]
+        ],
+        "y": "高频代动词搭配 se mettre à + 不定式表「开始做」，与阴性单数主语 Claire 配合 → mise à",
+        "g": "pron-prepositions-impersonal"
+      },
+      {
+        "k": "f",
+        "s": "Ce dossier administratif est urgent : Paul {s'y occupe} dès cet après-midi.",
+        "r": ["s'en occupe"],
+        "z": "这份行政案卷很紧急：保罗今天下午就着手处理它。",
+        "y": "s'occuper de qqch 搭配介词 de，替代事物 ce dossier 须用 en（s'en occupe），不用表 à 的 y → s'en occupe",
+        "g": "pron-prepositions-impersonal"
+      },
+      {
+        "k": "f",
+        "s": "Ce vendeur multiplie les promesses vagues : nos voisins {se lui méfient} depuis leur dernière commande.",
+        "r": ["se méfient de lui"],
+        "z": "这位卖家满口空头支票：自从上次下单以来，我们邻居就一直在提防他。",
+        "y": "se 不与 lui 同现，且 se méfier de 指人时须用动词后「de + 重读代词」→ se méfient de lui",
+        "g": "pron-prepositions-impersonal"
+      },
+      {
+        "k": "f",
+        "s": "Chaque été sur cette place, il {se passent} de nombreux concerts gratuits en plein air.",
+        "r": ["se passe"],
+        "z": "每年夏天这座广场上都会举行许多免费露天音乐会。",
+        "y": "无人称代动 il se passe 的语法主语是中性单数 il，动词保持第三人称单数，不随后置复数 de nombreux concerts 变复数 → se passe",
+        "g": "pron-prepositions-impersonal"
+      },
+      {
+        "k": "f",
+        "s": "Après l'examen du dossier, cette candidate s'est {vue} refuser le financement demandé.",
+        "r": ["vu"],
+        "z": "审核材料后，这位女申请人被拒绝了所申请的资助。",
+        "y": "se voir + 不定式 refuser 中主语 cette candidate 是受事，过去分词 vu 不与阴性主语配合 → vu",
+        "g": "pron-se-faire-invar"
+      },
+      {
+        "s": "Après une heure de discussion, mes deux sœurs se sont [laissé] persuader par cet argument.",
+        "z": "讨论了一小时后，我两个姐妹被这个论点说服了。",
+        "x": [
+          ["laissées", "se laisser + 不定式 persuader 中主语 mes deux sœurs 是被说服的受事，过去分词 laissé 不与主语配合"],
+          ["laissés", "主语 mes deux sœurs 是受事且并非阳性，过去分词保持阳性单数 laissé"],
+          ["laisser", "复合过去时助动词 sont 后面须接过去分词 laissé，不能接不定式 laisser"]
+        ],
+        "y": "se laisser + 不定式 persuader 中主语为受事，过去分词 laissé 保持阳性单数不变 → laissé",
+        "g": "pron-se-faire-invar"
+      },
+      {
+        "s": "La chaleur étouffante de la salle a fait [s'évanouir] deux spectatrices au fond de l'allée.",
+        "h": "使役动词 faire + 固有代动词",
+        "z": "大厅里闷热的空气让走道尽头的两名女观众晕倒了。",
+        "x": [
+          ["évanouir", "s'évanouir 是固有代动词（无非代动形式），在使役动词 faire 后仍须保留自反代词 s'，不能省略"],
+          ["s'évanoui", "使役动词 a fait 后面须接动词不定式 s'évanouir，不能接过去分词 évanoui"],
+          ["se évanouir", "使役动词 a fait 后接以元音开头的 évanouir 时，自反代词 se 须省音成 s'，不能分写 se évanouir"]
+        ],
+        "y": "固有代动词 s'évanouir 在 faire 后保留自反代词并遇元音省音 → fait s'évanouir",
+        "g": "pron-se-faire-invar"
       }
     ],
     "passif-autres": [
@@ -812,12 +1201,13 @@
         "g": "pa-on-active"
       },
       {
-        "s": "Quand on vit seul loin de sa famille, il faut apprendre à compter sur [soi].",
-        "z": "当人远离家人独自生活时，必须学会依靠自己。",
+        "s": "Quand on ne peut s'appuyer sur personne d'autre, il faut apprendre à compter sur [soi].",
+        "h": "回指泛指主语 on 自身",
+        "z": "当人无法依靠其他任何人时，必须学会依靠自己。",
         "x": [
           ["se", "介词 sur 后面须接重读代词 soi，不能接动词前非重读代词 se"],
-          ["nous", "从句主语 Quand on vit seul 为泛指单数，对应的泛指重读代词用 soi，不用复数 nous"],
-          ["lui", "主语是泛指的 on（并非指代某个特定男性），介词 sur 后对应泛指重读代词 soi"]
+          ["nous", "前文 Quand on ne peut s'appuyer sur personne d'autre 与提示「回指泛指主语 on 自身」锁死同指泛指单数，不能用复数 nous"],
+          ["lui", "主语是泛指的 on（并非特定男性），且 personne d'autre 与提示锁死回指 on 自身，介词 sur 后须用 soi"]
         ],
         "y": "泛指主语 on 在介词后对应的自反重读代词是 soi → compter sur soi",
         "g": "pa-on-active"
@@ -978,12 +1368,12 @@
       },
       {
         "s": "En raison de l'alerte orageuse, les randonneurs [ont été prévenus] par SMS dès l'aube.",
-        "h": "prévenir qqn 直接接人",
+        "h": "prévenir qqn 直接接人，用标准 être 被动",
         "z": "由于雷暴预警，徒步者们天刚亮就收到了短信通知。",
         "x": [
           ["leur ont été prévenus", "prévenir qqn 直接接人作直宾，les randonneurs 已作被动主语，不能再加多余间宾代词 leur"],
           ["ont été prévenu", "主语 les randonneurs 是阳性复数，被动语态过去分词须配合加 -s 写成 prévenus"],
-          ["se sont vu prévenir", "prévenir 直接接人（非间宾动词），此处人直接作标准被动主语，且 ont été prévenus 与提示一致"]
+          ["ont été prévenir", "主语 les randonneurs 后的复合过去时标准被动由 ont été 接过去分词 prévenus 构成，不能直接接不定式 prévenir"]
         ],
         "y": "prévenir qqn 直接接人作直宾，人可直接作标准 être 被动句主语并配合 → ont été prévenus",
         "g": "pa-coi-no-passive"
@@ -1145,14 +1535,15 @@
         "g": "pa-se-voir"
       },
       {
-        "s": "Conformément au règlement municipal, [il est interdit] de stationner devant cette issue.",
-        "z": "根据市政规定，禁止在此出口前停车。",
+        "s": "Sur le panneau municipal : « [Il est interdit] de stationner devant cette issue de secours. »",
+        "h": "正式公告（无人称被动）",
+        "z": "市政公告牌上写着：「禁止在此紧急出口前停车。」",
         "x": [
-          ["on est interdit", "interdire qqch à qqn 的人是间宾，不能用 on 作被动主语；公文公告用无人称被动 il est interdit de"],
-          ["il s'interdit", "前文 Conformément au règlement municipal 表达客观禁令，并非某人自我克制，须用无人称被动"],
-          ["il est interdite", "后文接不定式短语 de stationner 作实主语，无人称被动分词保持阳性单数 interdit，不加阴性 -e"]
+          ["On est interdit", "interdire qqch à qqn 中人是间接宾语，不能用 on 作被动主语；公告须用无人称被动 Il est interdit"],
+          ["Il est interdire", "后文 de stationner 前的无人称被动结构由 Il est 接过去分词 interdit 构成，不能直接接不定式 interdire"],
+          ["Il est interdite", "后文接不定式短语 de stationner 作实主语，无人称被动分词保持阳性单数 interdit，不加阴性 -e"]
         ],
-        "y": "正式规章和公告中常用无人称被动「il est + 过去分词 + de + 不定式」→ il est interdit",
+        "y": "正式规章和公告中常用无人称被动「il est + 过去分词 + de + 不定式」→ Il est interdit",
         "g": "pa-impersonal-passive"
       },
       {
@@ -1161,7 +1552,7 @@
         "x": [
           ["il a été décidée", "无人称被动中中性主语 il 对应阳性单数过去分词 décidé，不能加阴性 -e"],
           ["on a été décidé", "on 后不能叠加被动语态引出 que 从句，正式公文用无人称被动 il a été décidé"],
-          ["il est décidé que", "前文 À l'issue du conseil municipal 结合后文条件式 deviendrait 表示过去已作出的决定，应用复合过去时"]
+          ["il a été décider", "前文 À l'issue du conseil municipal 后接 que 从句的复合过去时被动由 a été 接过去分词 décidé 构成，不能接不定式 décider"]
         ],
         "y": "公文语体用无人称被动复合过去时引出 que 从句，分词保持阳性单数 → il a été décidé",
         "g": "pa-impersonal-passive"
@@ -1447,6 +1838,195 @@
           ["Être construit", "被动不定式 Être construit 后不能接 du nouveau pont，且题干明确提示使用名词化"]
         ],
         "y": "新闻标题和正式文本常以动词派生的名词化结构（La construction de…）替代被动语态，读到能认",
+        "g": "pa-literary-passive-variants"
+      },
+      {
+        "s": "En montagne, quand on marche pendant des heures, l'air frais [vous] redonne vite des forces.",
+        "h": "泛指 on 搭配非自反间接宾语代词",
+        "z": "在山区连续步行几小时后，清新的空气很快就能让人恢复体力。",
+        "x": [
+          ["soi", "soi 是介词后的自反重读代词，不能放在变位动词 redonne 前作宾语代词"],
+          ["on", "on 作主语代词使用，不能放在动词 redonne 前充当间接宾语"],
+          ["se", "主语是事物 l'air frais 而非人，此处表示给泛指步行者恢复体力，不能用自反代词 se"]
+        ],
+        "y": "泛指 on 在动词宾语位常配合泛指 vous（动词前不用 soi 或 on）→ vous redonne",
+        "g": "pa-on-active"
+      },
+      {
+        "k": "f",
+        "s": "En français soutenu, cette tournure trop familière ne {dit} pas dans un discours officiel.",
+        "r": ["se dit"],
+        "z": "在正式法语里，这种过于随意的说法在官方讲话中不能用。",
+        "y": "表示语言规范「不能这样说」用代动式被动 ne se dit pas，不能漏掉反身代词 se → se dit",
+        "g": "pa-pronominal-passive"
+      },
+      {
+        "s": "Dans « Après trois mois d'efforts, la nouvelle directrice a réussi à se faire respecter de toute son équipe », la tournure « se faire respecter » exprime [un résultat obtenu volontairement par ses efforts].",
+        "h": "判别 se faire + 不定式的语境语义（请人做 / 遭遇 / 设法达成）",
+        "z": "在「经过三个月努力，新任女主任终于赢得了团队的尊重」中，se faire respecter 表达靠自身努力主动达成的效果。",
+        "x": [
+          ["un désagrément subi involontairement", "前文 Après trois mois d'efforts 与 a réussi à 表明是主动努力达成的积极结果，不是被动遭遇的不快"],
+          ["un service commandé à un prestataire extérieur", "respecter 并非委托外部工匠或服务人员代劳的事务，而是主语靠自身努力赢得尊重"],
+          ["une simple habitude concernant un objet inanimé", "主语 la nouvelle directrice 是具体的人，句中并非事物主语的代动被动规矩"]
+        ],
+        "y": "可见线索 Après trois mois d'efforts 与 a réussi à 锁定「设法达成某种效果」，区别于请人代做与遭遇不快",
+        "g": "pa-se-faire-laisser"
+      },
+      {
+        "s": "Dans « Sur rendez-vous au garage, Paul s'est fait réparer sa voiture avant le départ », le contexte « sur rendez-vous » indique que « s'est fait réparer » exprime [un service volontairement demandé à autrui].",
+        "h": "依可见语境判别 se faire 的含义",
+        "z": "在「保罗在修车厂预约了时间，出发前让人修好了车」中，sur rendez-vous 表明 s'est fait réparer 是主动请人代做的服务。",
+        "x": [
+          ["un incident subi contre son gré", "句首 Sur rendez-vous au garage 明确表明是主动预约请修车厂修理，不是意外遭遇的不快"],
+          ["un effet psychologique obtenu sur un public", "réparer sa voiture 是委托修理厂完成的实际服务，不同于 se faire entendre / respecter 类达成效果义"],
+          ["une action que Paul a accomplie lui-même sans aide", "se faire réparer 表示请他人（修车厂）替自己修理，而非 Paul 亲自动手修车"]
+        ],
+        "y": "线索 Sur rendez-vous au garage 锁定「主动安排请人为自己做」，区别于意外遭遇和设法达成",
+        "g": "pa-se-faire-laisser"
+      },
+      {
+        "s": "Dans « Les élèves se sont laissé convaincre par leur professeure », le sujet « les élèves » est [le patient qui subit l'action de convaincre].",
+        "h": "判别主语与不定式动词 convaincre 的施受关系",
+        "z": "在「学生们被女老师说服了」一句中，主语 les élèves 是承受 convaincre 动作的受事。",
+        "x": [
+          ["l'agent qui accomplit l'action de convaincre", "后文 par leur professeure 标明是老师说服学生，主语 les élèves 是被说服的受事而非施事"],
+          ["un complément de moyen", "les élèves 位于动词前充当语法主语，并非方式补语"],
+          ["un sujet impersonnel sans référent", "les élèves 指代具体的学生群体，不是无人称中性主语 il"]
+        ],
+        "y": "由 par leur professeure 可见 convaincre 由老师执行，主语 les élèves 是受事（与施事型的 s'est laissé tomber 相对）",
+        "g": "pa-se-faire-laisser"
+      },
+      {
+        "k": "t",
+        "s": "En descendant du métro bondé, Julien s'est fait voler [son] passeport dans la poche de son manteau.",
+        "a": [],
+        "h": "主有形容词（个人财物）",
+        "z": "挤下地铁时，朱利安大衣口袋里的护照被人偷了。",
+        "y": "se faire + 不定式涉及个人财物时常用主有形容词（阳性单数 passeport 配 son）→ son passeport",
+        "g": "pa-se-faire-invar"
+      },
+      {
+        "k": "f",
+        "s": "Après la publication de son rapport, l'ancienne directrice s'est {vue} citer en justice par le cabinet.",
+        "r": ["vu"],
+        "z": "报告发表后，这位前女主任被该事务所传唤出庭。",
+        "y": "citer qqn en justice 直接接人，主语 l'ancienne directrice 是不定式 citer 的直接受事，se voir + 不定式中 vu 保持不变 → vu",
+        "g": "pa-se-voir"
+      },
+      {
+        "s": "Dans un arrêté préfectoral officiel, pour annoncer la fermeture temporaire d'un pont, la formulation la plus conforme au registre administratif est « [Il a été procédé à la fermeture temporaire du pont] ».",
+        "h": "辨别正式公文与日常口语的被动替代语体",
+        "z": "在一份正式省政府法令中，宣布临时封桥时最符合行政公文语体的表述是「Il a été procédé à la fermeture temporaire du pont」。",
+        "x": [
+          ["On a fermé le pont pour quelques jours", "on + 主动式属于日常口语与通用表达，与题干指定的 arrêté préfectoral officiel（正式行政法令）语体不符"],
+          ["Le pont s'est fait fermer vite fait", "se faire + 不定式配口语短语 vite fait 带有明显口语色彩，不符合题干要求的 arrêté préfectoral officiel（正式行政法令）语体"],
+          ["Ça ferme le pont cette semaine", "口语 ça 引导主动句不符合题干要求的 arrêté préfectoral officiel（正式行政法令）公文语体"]
+        ],
+        "y": "行政法令等正式公文常用无人称被动（Il a été procédé à…），区别于日常口语的 on + 主动式",
+        "g": "pa-impersonal-passive"
+      },
+      {
+        "s": "Dans un article de presse économique, pour dire qu'une entreprise a reçu une amende, la tournure typique du style journalistique soutenu est « [L'entreprise s'est vu infliger une amende] ».",
+        "h": "辨别新闻正式语体与口语被动替代",
+        "z": "在一篇财经新闻报道中，表达某家企业被处以罚款时，典型的正式报刊表达是「L'entreprise s'est vu infliger une amende」。",
+        "x": [
+          ["On lui a collé une amende", "coller une amende 搭配 on 属于明显口语表达，与题干要求的 style journalistique soutenu（正式报刊语体）不符"],
+          ["L'entreprise s'est fait choper pour cette infraction", "se faire choper 属于通俗俚语表达，不符合题干要求的 style journalistique soutenu（正式财经报刊语体）"],
+          ["L'entreprise a été infligée une amende", "infliger qqch à qqn 中受罚者是间接宾语，不能直接作 être 被动主语"]
+        ],
+        "y": "正式新闻报刊常用 se voir + 不定式（s'est vu infliger une amende），区别于日常或通俗口语替代",
+        "g": "pa-impersonal-passive"
+      },
+      {
+        "s": "Malgré ses premières réticences, la directrice s'est finalement [laissé] convaincre par les chiffres du rapport.",
+        "h": "se laisser + 不定式（主语为受事）",
+        "z": "尽管起初有些犹豫，女主任最终还是被报告中的数据说服了。",
+        "x": [
+          ["laissée", "主语 la directrice 是被数据说服的受事（而非 convaincre 的施事），受事主语下 laissé 保持不变，不加阴性 -e"],
+          ["laissés", "主语 la directrice 是单数且为受事，过去分词保持阳性单数 laissé，不加复数 -s"],
+          ["laisser", "复合过去时助动词 est 后面须接过去分词 laissé，不能接不定式 laisser"]
+        ],
+        "y": "se laisser + 不定式（convaincre）中主语 la directrice 是受事，传统与 1990 年正字法下 laissé 均不配合 → laissé",
+        "g": "pa-se-voir-agree"
+      },
+      {
+        "s": "Face au silence du comité, la directrice s'est [vue] seule pour trancher.",
+        "h": "se voir + 形容词表语",
+        "z": "面对委员会的沉默，女主任发觉自己孤立无援地独自拍板。",
+        "x": [
+          ["vu", "se voir 后直接接形容词表语 seule 时，s' 作直接宾语，过去分词须与阴性主语 la directrice 配合写成 vue"],
+          ["vus", "主语 la directrice 是阴性单数，不能用阳性复数 vus"],
+          ["voir", "复合过去时助动词 est 后面须接过去分词 vue，不能接不定式 voir"]
+        ],
+        "y": "se voir + 形容词表语（seule）中 s' 为直宾，过去分词随阴性主语配合，读到能认 → vue",
+        "g": "pa-se-voir-agree"
+      },
+      {
+        "s": "Dans un article de presse, « Cette jeune chercheuse s'est fait remarquer par la rigueur de son étude » relève du registre [neutre ou journalistique] et signifie qu'elle a attiré l'attention.",
+        "h": "辨别 se faire 习语的语体分档",
+        "z": "在一篇新闻报道里，「这位年轻女研究员凭借研究的严谨引人注目」属于中性或报刊语体。",
+        "x": [
+          ["familier ou argotique, comme « se faire engueuler » ou « se faire virer »", "se faire remarquer（引人注目）属中性或报刊标准语体，不同于通俗口语 se faire engueuler / virer"],
+          ["purement oral et populaire, comme « se faire avoir »", "se faire remarquer 在正式新闻与学术报道中常见，不局限于日常口语 se faire avoir"],
+          ["archaïque et sorti d'usage depuis deux siècles", "se faire remarquer 是当代报刊和标准法语中的高频中性习语，并非古旧表达"]
+        ],
+        "y": "se faire remarquer 属中性/报刊语体（区别于日常口语 se faire avoir 与通俗口语 se faire engueuler / virer），读到能认",
+        "g": "pa-se-faire-idioms"
+      },
+      {
+        "s": "Dans « Malgré la fatigue de l'hiver, il refuse de se laisser aller », l'expression « se laisser aller » signifie [perdre courage et négliger ses efforts].",
+        "z": "在「尽管冬日疲惫，他仍拒绝放任自流」中，se laisser aller 意思是失去斗志、松懈怠惰。",
+        "x": [
+          ["partir en voyage sans billet", "固定习语 se laisser aller 在此表示精神松懈、放任自流，并非字面上的无票出行"],
+          ["inviter quelqu'un à sortir", "主语 il 搭配代词式 se laisser aller 指自身放弃努力，不表示邀请他人外出"],
+          ["accepter un cadeau avec plaisir", "前文 Malgré la fatigue 与 refuse de 提示克服颓废懈怠，与欣然接受礼物无关"]
+        ],
+        "y": "固定习语 se laisser aller 表示「放任自流、精神懈怠」，读到能认",
+        "g": "pa-se-faire-idioms"
+      },
+      {
+        "s": "Dans « Devant cette vitrine de pâtisseries, elle s'est laissé tenter par une tartelette », « se laisser tenter » signifie [céder à une envie séduisante].",
+        "z": "在「面对这家糕点店的橱窗，她经不住诱惑买了一块小水果塔」中，se laisser tenter 意思是禁不住诱惑而动心。",
+        "x": [
+          ["refuser poliment une offre", "se laisser tenter 表示禁不住诱惑而动心尝试，与礼貌拒绝语义相反"],
+          ["subir une punition imprévue", "前文 vitrine de pâtisseries 与 tartelette 营造美食诱惑语境，并非遭受惩罚"],
+          ["préparer soi-même le dessert", "se laisser tenter par une tartelette 指禁不住诱惑买来尝尝，不是亲手烘焙"]
+        ],
+        "y": "固定习语 se laisser tenter par 表示「禁不住……的诱惑」，读到能认",
+        "g": "pa-se-faire-idioms"
+      },
+      {
+        "s": "Dans « Elle s'est entendu dire que sa demande était refusée », la tournure « s'entendre dire » se distingue de « s'entendre bien avec quelqu'un » car elle signifie [recevoir une annonce qu'on lui adresse].",
+        "h": "区分书面 s'entendre dire 与日常「相处」义",
+        "z": "在「她听对方宣布说自己的申请被拒绝了」中，s'entendre dire 与表示相处的 s'entendre bien 不同，意为听到别人向自己宣告某事。",
+        "x": [
+          ["entretenir des relations harmonieuses avec une personne", "表「相处融洽」的是不接不定式的 s'entendre bien avec qqn；题干 s'est entendu dire que 后接不定式与拒绝内容，指听别人对自己宣布某事"],
+          ["s'écouter parler à voix haute toute seule", "后文 que sa demande était refusée 表明是他人向她宣布申请被拒，并非自言自语"],
+          ["conclure un accord amical sur un projet", "题干明确说 sa demande était refusée，不是达成友好协议"]
+        ],
+        "y": "正式书面 s'entendre dire（听别人对自己说……，entendu 不配合）须与表相处的 s'entendre bien 区分，读到能认",
+        "g": "pa-se-faire-idioms"
+      },
+      {
+        "s": "Dans ce roman historique, « Le gouverneur ne tolère pas d'être [désobéi] par ses officiers » illustre une exception historique permettant le passif d'un verbe construit avec « à ».",
+        "z": "在这部历史小说里，「总督不能容忍部下违抗自己」展示了带介词 à 的动词构成被动的历史例外。",
+        "x": [
+          ["téléphoné", "téléphoner à qqn 不属于历史例外，不能构成以人作主语的被动语态"],
+          ["parlé", "parler à qqn 不能构成以人作主语的标准被动语态"],
+          ["menti", "mentir à qqn 不允许以间接宾语人作被动主语"]
+        ],
+        "y": "désobéir à（与 obéir à、pardonner à 同样）是少数可在书面语构成被动的历史例外，读到能认 → désobéi",
+        "g": "pa-literary-passive-variants"
+      },
+      {
+        "s": "Dans « Après ses aveux sincères, l'accusée a finalement été [pardonnée] par la famille », le sujet humain illustre l'exception historique de « pardonner à quelqu'un ».",
+        "z": "在「真诚坦白后，女被告最终得到了家人的宽恕」中，人作主语展示了 pardonner à qqn 的被动历史例外。",
+        "x": [
+          ["répondue", "répondre à qqn 不能以间接宾语人作被动主语，不属于历史例外"],
+          ["sourie", "sourire à qqn 仅接间接宾语，没有以人作主语的被动语态"],
+          ["succédée", "succéder à qqn 不能构成以人作主语的标准被动语态"]
+        ],
+        "y": "pardonner à qqn 属于少数历史例外，可以间接宾语人（l'accusée）作被动主语并配合，读到能认 → pardonnée",
         "g": "pa-literary-passive-variants"
       }
     ]

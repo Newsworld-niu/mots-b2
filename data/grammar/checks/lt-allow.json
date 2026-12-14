@@ -128,7 +128,7 @@
   {"text":"Elles se sont téléphoné hier soir et se sont parlé longtemps.","rule":"ETRE_VPPA_OU_ADJ","match":"téléphoné","offset":14,"why":"téléphoner à qqn 中 se 作间接宾语，过去分词 téléphoné 不配合。"},
   {"text":"Ces deux artistes se sont plu à Lyon, et elles se sont permis d'innover.","rule":"WRONG_ETRE_VPPA","match":"sont","offset":21,"why":"se plaire 为代词式动词，复合过去时用助动词 être（se sont plu），plu 不配合。"},
   {"text":"Les directrices se sont demandé pourquoi le rapport tardait.","rule":"ETRE_VPPA_OU_ADJ","match":"demandé","offset":24,"why":"se demander 后接间接疑问作直接宾语，se 作间接宾语，demandé 不配合。"},
-  {"text":"Pendant le débat, elles se sont dit qu'un accord restait possible.","rule":"ETRE_VPPA_OU_ADJ","match":"dit","offset":32,"why":"se dire que 中 se 作间接宾语，从句作后置直接宾语，dit 不配合。"},
+  {"text":"Pendant le débat, elles se sont dit qu'un accord restait possible, puis elles se sont imaginé qu'il serait signé le soir même.","rule":"ETRE_VPPA_OU_ADJ","match":"dit","offset":32,"why":"se dire que 中 se 作间接宾语，从句作后置直接宾语，dit 不配合。"},
   {"text":"Elle s'est acheté des chaussures, voici les chaussures qu'elle s'est achetées.","rule":"ETRE_VPPA_OU_ADJ","match":"achetées","offset":69,"why":"que 回指前置阴性复数直宾 les chaussures，过去分词 achetées 与其配合。"},
   {"text":"Ses mains étaient tachées d'encre : elle se les est lavées au savon.","rule":"ETRE_VPPA_OU_ADJ","match":"lavées","offset":52,"why":"se 作间接宾语，前置直宾代词 les 回指阴性复数 ses mains，lavées 与 les 配合。"},
   {"text":"À l'oral populaire : « Elle s'est en allée sans prévenir. »","rule":"ETRE_EN_ALLE","match":"est en allée","offset":30,"why":"该例句特意标明 À l'oral populaire 展示 D14 裁决的通俗语体识读变体。"},
@@ -153,5 +153,8 @@
   {"text":"Dans un récit biographique : « Sur l'écran géant, la pianiste s'est vue jouer devant une salle comble. »","rule":"CONFUSION_E_ER","match":"jouer","offset":72,"why":"施事读法 se voir + 不定式（s'est vue jouer）表示主语看见自己演奏，jouer 须用不定式原形。"},
   {"text":"En perdant l'équilibre sur le verglas, Pauline s'est laissée glisser jusqu'au bas de la pente.","rule":"FAIT_LAISSE_INF","match":"laissée","offset":53,"why":"se laisser + 施事不定式按 D18 同时接受传统配合写法 laissée 与 1990 正字法不变写法 laissé。"},
   {"text":"En relisant ces vieilles lettres, la romancière s'est laissée aller à la nostalgie.","rule":"FAIT_LAISSE_INF","match":"laissée","offset":54,"why":"se laisser aller 中主语为施事，按 D18 同时接受传统配合写法 laissée 与 1990 正字法不变写法 laissé。"},
-  {"text":"Dans un essai soutenu : « Si l'on observe les statistiques sur dix ans, la tendance paraît nette. »","rule":"ADJ_INVARIABLE","match":"nette","offset":91,"why":"paraître 后接表语形容词 nette 修饰阴性单数主语 la tendance，须按阴性配合（非动词后副词 net）。"}
+  {"text":"Dans un essai soutenu : « Si l'on observe les statistiques sur dix ans, la tendance paraît nette. »","rule":"ADJ_INVARIABLE","match":"nette","offset":91,"why":"paraître 后接表语形容词 nette 修饰阴性单数主语 la tendance，须按阴性配合（非动词后副词 net）。"},
+  {"text":"Pendant le débat, elles se sont dit qu'un accord restait possible, puis elles se sont imaginé qu'il serait signé le soir même.","rule":"ETRE_VPPA_OU_ADJ","match":"imaginé","offset":86,"why":"s'imaginer que 中 se 作间接宾语，que 宾语从句作后置直接宾语，过去分词 imaginé 保持不变。"},
+  {"text":"En voyant les nuages noirs, les randonneuses se sont dit qu'il valait mieux redescendre.","rule":"ETRE_VPPA_OU_ADJ","match":"dit","offset":53,"why":"se dire que 中 se 作间接宾语，que 宾语从句作后置直接宾语，过去分词 dit 保持不变。"},
+  {"text":"En lisant cette annonce trop vague, mes amies se sont imaginé que le concert était gratuit.","rule":"ETRE_VPPA_OU_ADJ","match":"imaginé","offset":54,"why":"s'imaginer que 中 se 作间接宾语，que 宾语从句作后置直接宾语，过去分词 imaginé 保持不变。"}
 ]

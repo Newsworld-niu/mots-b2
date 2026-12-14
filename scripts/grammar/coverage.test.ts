@@ -2805,8 +2805,8 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
       }
     }
 
-    // New drills checks: count, tuple format, ABS_RE, personLeak
-    const expectedNewDrills: Record<string, number> = { pronominaux: 79, "passif-autres": 63 };
+    // New drills checks: count, tuple format, ABS_RE, personLeak (R6 rework: 118 + 80 = 198 <= 200)
+    const expectedNewDrills: Record<string, number> = { pronominaux: 118, "passif-autres": 80 };
     const srcList = drills[id] ?? [];
     assert.ok(srcList.length >= minNewDrills[id], `${id}: new drills ${srcList.length} < ${minNewDrills[id]}`);
     assert.equal(srcList.length, expectedNewDrills[id], `${id}: expected ${expectedNewDrills[id]} new drills, got ${srcList.length}`);
@@ -2867,7 +2867,36 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     }
   }
 
-  assert.ok(totalNew >= 100 && totalNew <= 150, `5d total new drills ${totalNew} not in 100..150`);
+  assert.ok(totalNew >= 100 && totalNew <= 200, `5d total new drills ${totalNew} not in 100..200`);
+
+  // Rework R1–R5 regression guards
+  {
+    const pron = pointById("pronominaux");
+    const pa = pointById("passif-autres");
+    // R1: ne t'en va pas keeps pas outside the blank; no il s'interdit distractor
+    const negVa = pron.drills.find((d) => d.k === "c" && d.s === "La pluie redouble dehors : ne t'en va pas sans ton imperméable !");
+    assert.ok(negVa && negVa.k === "c", "R1: missing ne t'en va pas drill");
+    assert.ok(negVa.s.slice(negVa.b[1]).trimStart().startsWith("pas"), "R1: pas must remain visible outside blank");
+    assert.ok(!pa.drills.some((d) => d.k === "c" && d.o.includes("il s'interdit")), "R1: il s'interdit must not be a distractor");
+    // R2: prévenus drill does not reject legal se sont vu prévenir; pa-se-voir has direct-patient vu invariable drill
+    const prevDrill = pa.drills.find((d) => d.k === "c" && d.s.includes("les randonneurs ont été prévenus"));
+    assert.ok(prevDrill && prevDrill.k === "c" && !prevDrill.o.includes("se sont vu prévenir"), "R2: se sont vu prévenir must not be distractor");
+    assert.ok(
+      pa.drills.some((d) => d.g === "pa-se-voir" && d.s.includes("citer en justice")),
+      "R2: pa-se-voir must drill direct-patient vu invariable",
+    );
+    // R4: vous vous appelez annotation explains single l on nous/vous
+    const appEx = pron.rules.find((r) => r.id === "pron-forms-meanings")?.ex.find(([fr]) => fr.includes("appelez"));
+    assert.ok(appEx && /单\s*l/.test(appEx[2] ?? ""), "R4: vous vous appelez note must clarify single l for nous/vous");
+    // R5: on lui a demandé scopes restriction to active agent on; human-subject item is boundary not blocker
+    const hotelDrill = pa.drills.find((d) => d.k === "c" && d.s.includes("on lui a demandé sa carte d'identité"));
+    assert.ok(hotelDrill && hotelDrill.k === "c" && /主动施事/.test(hotelDrill.e?.["on lui a été demandé"] ?? ""), "R5: hotel drill must scope on restriction to active agent");
+    const paContract = JSON.parse(readFileSync("data/grammar/coverage/passif-autres.json", "utf8")) as {
+      items: { id: string; kind: string }[];
+    };
+    const humanItem = paContract.items.find((i) => i.id === "pa-human-subject-prefers-refl-recip");
+    assert.ok(humanItem && humanItem.kind === "boundary", "R5: human-subject preference must be kind=boundary");
+  }
 
   // Legal variants ruled acceptable must never be distractors (D5, D7, D14, D15, D16, D18)
   for (const d of pointById("pronominaux").drills) {
