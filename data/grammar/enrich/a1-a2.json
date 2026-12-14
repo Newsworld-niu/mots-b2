@@ -15648,9 +15648,9 @@
               "regarder qqn 用 l'un l'autre；écrire à qqn 保留 à 用 l'une à l'autre"
             ],
             [
-              "Avant le match, les joueurs {c:se} motivent eux-mêmes en silence, puis on {c:se} félicite entre collègues.",
-              "比赛前球员们默默自我激励，随后大家在同事之间互相祝贺。",
-              "eux-mêmes 明确自反义；on 指多人配 entre collègues 明确相互义"
+              "Avant le match, les joueurs {c:se} motivent eux-mêmes en silence ; après la victoire, ils {c:se} félicitent entre eux, et au bureau on {c:se} félicite entre collègues.",
+              "比赛前球员们默默自我激励；获胜后他们彼此祝贺，办公室里大家也在同事之间互相祝贺。",
+              "eux-mêmes 明确自反义；entre eux 明确相互义；on 指多人配 entre collègues 同样表相互"
             ],
             [
               "Au premier bruit, le renard {c:s'}enfuit dans les bois ; deux témoins {c:se} sont même évanouis.",
@@ -16037,9 +16037,9 @@
               "se couvrir la tête → 定冠词 la，不用 sa"
             ],
             [
-              "En tombant à vélo, il s'est cassé {a:un} doigt et foulé {a:la} cheville droite.",
-              "骑车摔倒时，他摔断了一根手指，扭伤了右脚踝。",
-              "未特指哪一根手指用不定冠词 un；特指右脚踝用定冠词 la"
+              "En tombant à vélo, il s'est cassé {a:un} doigt, fracturé {a:un} orteil et foulé {a:la} cheville droite.",
+              "骑车摔倒时，他摔断了一根手指，一根脚趾骨折，还扭伤了右脚踝。",
+              "未特指哪一根手指、哪一根脚趾用不定冠词 un；特指右脚踝用定冠词 la"
             ],
             [
               "Elle aime {a:ses} longs cheveux bouclés, et {a:ses} mains tremblent de froid.",
@@ -16047,9 +16047,9 @@
               "带修饰描写或身体部位作主语时用主有形容词 ses"
             ],
             [
-              "Elle {c:se} sèche les mains, puis elle {c:lui} essuie le visage avec une serviette.",
-              "她擦干自己的手，再用毛巾给对方擦脸。",
-              "施于自己用 se；施于他人换间宾 lui + 定冠词"
+              "Elle {c:se} sèche les mains, puis elle {c:lui} essuie le visage ; aux jumeaux, elle {c:leur} lave les mains.",
+              "她擦干自己的手，再给他擦脸；至于那对双胞胎，她给他们洗手。",
+              "施于自己用 se；施于他人换间宾 lui（一人）/ leur（多人）+ 定冠词"
             ],
             [
               "Ses mains étaient tachées d'encre : elle {c:se les} est lav{a:ées} au savon.",
@@ -16133,9 +16133,9 @@
               "代动被动同样可用于叙述具体事件过程"
             ],
             [
-              "Les inscriptions {c:se} font uniquement {p:par} courrier électronique.",
-              "报名仅通过电子邮件办理。",
-              "par 引出方式渠道（而非人类施动者），合法"
+              "Les inscriptions {c:se} font {p:par} courrier électronique et {c:se} règlent {p:par} carte ; ces timbres {c:se} vendent {p:par} carnets de douze.",
+              "报名通过电子邮件办理、刷卡缴费；这些邮票按十二枚一本出售。",
+              "par 引出渠道、方式或计量（而非人类施动者），合法"
             ],
             [
               "Ces nouvelles éditions {c:se} sont vend{a:ues} en quelques heures.",
@@ -16683,11 +16683,11 @@
         { "match": "À cause d'une coupure de courant, toutes les lampes de l'avenue se sont éteintes d'un coup.", "g": "pron-neutral-vs-passive" },
         { "match": "Dans « La branche s'est cassée sous le poids de la neige », la forme « s'est cassée » exprime un changement spontané sans agent humain.", "g": "pron-neutral-vs-passive" },
         { "match": "Dans « Cette porte blindée s'ouvre uniquement avec un badge magnétique », la forme « s'ouvre » exprime un sens passif impliquant un utilisateur.", "g": "pron-neutral-vs-passive" },
-        { "match": "Pendant la tempête de cette nuit, deux vieilles branches se sont cassées dans le verger.", "g": "pron-neutral-vs-passive" },
+        { "match": "Sous une violente rafale, les deux fenêtres du grenier se sont ouvertes toutes seules pendant la nuit.", "g": "pron-neutral-vs-passive" },
         { "match": "En approchant du carrefour, le tramway s'est arrêté juste avant le passage piéton.", "g": "pron-neutral-vs-passive" },
         { "match": "Dès l'ouverture de la billetterie, ces places de concert se sont vendues en dix minutes.", "g": "pron-passive-sense" },
         { "match": "Chaque hiver, cette brioche traditionnelle est préparée par les boulangers du village.", "g": "pron-passive-sense" },
-        { "match": "Dans cette librairie en ligne, les commandes se règlent par carte bancaire dès la validation.", "g": "pron-passive-sense" },
+        { "match": "Sur ce site de papeterie, les cahiers se commandent par courriel, se vendent par lots de dix et se règlent par carte bancaire.", "g": "pron-passive-sense" },
         { "match": "Le mois dernier, l'accord commercial s'est signé après trois jours de discussions.", "g": "pron-passive-sense" },
         { "match": "En Bretagne, ces galettes de sarrasin se mangent traditionnellement par les familles le vendredi.", "g": "pron-passive-sense" },
         { "match": "La bibliothèque ferme dans cinq minutes : va-t'en avant que la grille ne se referme !", "g": "pron-sen-aller-imp" },
@@ -16699,7 +16699,7 @@
         { "match": "Je me rappelle très bien notre première randonnée dans les Pyrénées.", "g": "pron-prepositions-impersonal" },
         { "match": "Je me souviens que nous avions pris le dernier ferry ce soir-là.", "g": "pron-prepositions-impersonal" },
         { "match": "Dans une conversation courante : « Tu te rappelles de notre ancien professeur de géographie ? »", "g": "pron-prepositions-impersonal", "tier": "detail" },
-        { "match": "Paul gère ce dossier : pour obtenir une réponse rapide, la cliente s'adresse à lui dès l'ouverture.", "g": "pron-prepositions-impersonal" },
+        { "match": "Paul et Léa gèrent ce dossier : pour obtenir une réponse rapide, la cliente s'adresse à eux dès l'ouverture.", "g": "pron-prepositions-impersonal" },
         { "match": "Dans ce documentaire historique, l'histoire s'agit d'une expédition polaire méconnue.", "g": "pron-prepositions-impersonal" },
         { "match": "Depuis l'automne dernier, il s'est produit plusieurs pannes électriques dans ce tunnel.", "g": "pron-prepositions-impersonal" },
         { "match": "Avant le mariage, mes deux cousines se sont fait coiffer dans un salon du quartier.", "g": "pron-se-faire-invar" },
@@ -16718,7 +16718,7 @@
         { "match": "Avant l'examen oral, chaque élève répète seul dans sa chambre : ces candidats se parlent à eux-mêmes.", "g": "pron-meaning-types" },
         { "match": "Dans « À la fin du spectacle, on se félicite entre collègues », l'ajout de « entre collègues » précise que « on se félicite » exprime un sens réciproque entre plusieurs personnes.", "g": "pron-meaning-types" },
         { "match": "Comme aucun indice ne confirme cette rumeur, la journaliste doute sérieusement de sa véracité.", "g": "pron-meaning-types" },
-        { "match": "Parmi ces verbes pronominaux, lequel est un verbe essentiellement pronominal (sans emploi actif correspondant en français moderne) ? s'enfuir", "g": "pron-meaning-types" },
+        { "match": "Parmi ces paires de verbes pronominaux, laquelle ne réunit que des verbes essentiellement pronominaux (sans emploi actif correspondant en français moderne) ? s'enfuir et s'évanouir", "g": "pron-meaning-types" },
         { "match": "Nous venons de se lever après un long voyage de nuit.", "g": "pron-infinitive-match" },
         { "match": "Ayant lu le plan à l'envers et s'étant trompée de quai, je suis arrivée en retard.", "g": "pron-infinitive-match" },
         { "match": "Mesdames et messieurs, asseyez-vous au premier rang avant le début du récital !", "g": "pron-imperatif" },

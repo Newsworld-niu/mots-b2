@@ -505,11 +505,11 @@
       },
       {
         "k": "t",
-        "s": "Pendant la tempête de cette nuit, deux vieilles branches se sont [cassées] dans le verger.",
+        "s": "Sous une violente rafale, les deux fenêtres du grenier se sont [ouvertes] toutes seules pendant la nuit.",
         "a": [],
-        "h": "se casser（中性变化义，复合过去时过去分词）",
-        "z": "昨晚暴风雨期间，果园里有两根老树枝折断了。",
-        "y": "中性变化义 se casser 在复合过去时中与阴性复数主语 deux vieilles branches 配合 → cassées",
+        "h": "s'ouvrir（中性变化义，复合过去时过去分词）",
+        "z": "一阵狂风吹过，阁楼的两扇窗户夜里自己开了。",
+        "y": "风吹引起的自发变化，句中没有隐含的人类施事，属中性变化义；s'ouvrir 在复合过去时中与阴性复数主语 les deux fenêtres 配合 → ouvertes",
         "g": "pron-neutral-vs-passive"
       },
       {
@@ -545,10 +545,10 @@
       },
       {
         "k": "f",
-        "s": "Dans cette librairie en ligne, les commandes {se règlent par carte bancaire} dès la validation.",
+        "s": "Sur ce site de papeterie, les cahiers {se commandent par courriel, se vendent par lots de dix et se règlent par carte bancaire}.",
         "r": [],
-        "z": "在这家网上书店，订单一经确认即可刷银行卡支付。",
-        "y": "par carte bancaire 引出支付方式而非人类施动者，代动被动可以搭配，原句正确",
+        "z": "在这个文具网站上，练习本通过电子邮件订购，按十本一组出售，并用银行卡支付。",
+        "y": "par courriel（渠道）、par lots de dix（计量）、par carte bancaire（方式）引出的都不是人类施动者，代动被动可以搭配，原句正确",
         "g": "pron-passive-sense"
       },
       {
@@ -660,14 +660,14 @@
         "tier": "detail"
       },
       {
-        "s": "Paul gère ce dossier : pour obtenir une réponse rapide, la cliente [s'adresse à lui] dès l'ouverture.",
-        "z": "保罗负责这份案卷：为了尽快得到答复，女顾客一开门就去找他联系。",
+        "s": "Paul et Léa gèrent ce dossier : pour obtenir une réponse rapide, la cliente [s'adresse à eux] dès l'ouverture.",
+        "z": "保罗和莱娅负责这份案卷：为了尽快得到答复，女顾客一开门就去找他们联系。",
         "x": [
-          ["se lui adresse", "主语 la cliente 后第一栏自反代词 se 不能与第三栏代词 lui 同现，须改用 à + 重读代词 lui"],
-          ["lui s'adresse", "se 与 lui 不能连用前置，指前文人物 Paul 须放在动词后写成 à lui"],
-          ["s'y adresse", "前文指代具体的人 Paul，s'adresser à 指人时用 à lui，不用指物的 y"]
+          ["se leur adresse", "主语 la cliente 后的自反代词 se 不能与间宾代词 leur 同现，指前文 Paul et Léa 须改用 à + 重读代词 eux"],
+          ["leur s'adresse", "se 与 leur 不能连用前置，指前文人物 Paul et Léa 须放在动词后写成 à eux"],
+          ["s'y adresse", "前文指代具体的人 Paul et Léa，s'adresser à 指人时用 à eux，不用指物的 y"]
         ],
-        "y": "se 不与 lui / leur 同现，代动词后 à + 人（Paul）用动词后的 à + 重读代词 → s'adresse à lui",
+        "y": "se 不与 lui / leur 同现，代动词后 à + 人（Paul et Léa）用动词后的 à + 重读代词 → s'adresse à eux",
         "g": "pron-prepositions-impersonal"
       },
       {
@@ -860,15 +860,15 @@
         "g": "pron-meaning-types"
       },
       {
-        "s": "Parmi ces verbes pronominaux, lequel est un verbe essentiellement pronominal (sans emploi actif correspondant en français moderne) ? [s'enfuir]",
+        "s": "Parmi ces paires de verbes pronominaux, laquelle ne réunit que des verbes essentiellement pronominaux (sans emploi actif correspondant en français moderne) ? [s'enfuir et s'évanouir]",
         "h": "区分固有代动词与变义代动词",
-        "z": "下列代动词中，哪一个是现代法语中没有对应非代动用法的固有代动词？s'enfuir。",
+        "z": "下列几组代动词中，哪一组的两个动词都是现代法语中没有对应非代动用法的固有代动词？s'enfuir 和 s'évanouir。",
         "x": [
-          ["se douter", "题干要求 essentiellement pronominal（无非代动用法），而 douter de（怀疑）存在非代动用法，se douter de 属变义代动词"],
-          ["s'apercevoir", "题干要求 essentiellement pronominal（无非代动用法），而 apercevoir qqn/qqch 存在非代动用法，s'apercevoir de 属变义代动词"],
-          ["se tromper", "题干要求 essentiellement pronominal（无非代动用法），而 tromper qqn 存在非代动用法，se tromper 属变义代动词"]
+          ["s'évanouir et se douter", "题干要求两个动词都 essentiellement pronominaux（sans emploi actif）：s'évanouir 符合，但 douter de（怀疑）存在非代动用法，se douter de 属变义代动词"],
+          ["s'enfuir et s'apercevoir", "题干要求两个动词都 essentiellement pronominaux（sans emploi actif）：s'enfuir 符合，但 apercevoir qqn / qqch 存在非代动用法，s'apercevoir de 属变义代动词"],
+          ["s'évanouir et se tromper", "题干要求两个动词都 essentiellement pronominaux（sans emploi actif）：s'évanouir 符合，但 tromper qqn 存在非代动用法，se tromper 属变义代动词"]
         ],
-        "y": "s'enfuir 是无对应非代动形式的固有代动词；se douter / s'apercevoir / se tromper 均属变义代动词",
+        "y": "s'enfuir 与 s'évanouir 都是无对应非代动形式的固有代动词；se douter / s'apercevoir / se tromper 与非代动的 douter / apercevoir / tromper 词义不同，属变义代动词",
         "g": "pron-meaning-types"
       },
       {
@@ -1266,10 +1266,10 @@
       },
       {
         "k": "f",
-        "s": "Dans cette librairie, les factures professionnelles {se règlent par virement} sous trente jours.",
+        "s": "Dans cette coopérative, les commandes {se passent par courrier, se règlent par virement et se livrent par cartons de six}.",
         "r": [],
-        "z": "在这家书店，企业发票在三十天内通过银行转账结算。",
-        "y": "par virement 表示支付方式和渠道，不是施动者，可以与代动被动连用，原句正确",
+        "z": "在这家合作社，订单通过信函下达，用银行转账结算，并按六瓶一箱发货。",
+        "y": "par courrier（渠道）、par virement（方式）、par cartons de six（计量）引出的都不是施动者，可以与代动被动连用，原句正确",
         "g": "pa-pronominal-passive"
       },
       {
@@ -1304,14 +1304,14 @@
         "g": "pa-se-faire-laisser"
       },
       {
-        "s": "Grâce à son écoute attentive, cette directrice sait se faire apprécier [de] son équipe.",
-        "z": "凭借耐心倾听，这位女主任很懂得赢得团队的赏识。",
+        "s": "Grâce à son écoute attentive, cette directrice sait se faire aimer et apprécier [de] toute son équipe.",
+        "z": "凭借耐心倾听，这位女主任很懂得赢得整个团队的喜爱与赏识。",
         "x": [
-          ["à", "se faire apprécier 后引出情感态度发出者 son équipe 用介词 de，不用 à"],
-          ["avec", "表达「受到团队赏识」的搭配为 se faire apprécier de，不用 avec"],
-          ["pour", "pour 表目的或原因，不能在 apprécier 后引出施动对象 son équipe"]
+          ["à", "se faire aimer / apprécier 后引出情感态度的发出者 toute son équipe 用介词 de，不用 à"],
+          ["en", "en 不能在 se faire aimer et apprécier 后引出情感态度的发出者 toute son équipe，这里的搭配是 de"],
+          ["pour", "pour 表目的或原因，不能在 aimer et apprécier 后引出情感态度的发出者 toute son équipe"]
         ],
-        "y": "se faire 搭配情感类动词（aimer、apprécier、respecter）常用介词 de 引出对象 → apprécier de",
+        "y": "se faire 搭配情感类动词（aimer、apprécier、respecter）常用介词 de 引出对象 → se faire aimer et apprécier de",
         "g": "pa-se-faire-laisser"
       },
       {
@@ -1338,11 +1338,16 @@
         "g": "pa-se-faire-laisser"
       },
       {
-        "k": "f",
-        "s": "Dans ce quartier très animé, un visiteur peut facilement se faire {comprendre} par les commerçants.",
-        "r": [],
-        "z": "在这个热闹的街区，游客很容易让商贩听懂自己的意思。",
-        "y": "se faire + 主动不定式 comprendre 可带 par 引出对象，原句正确",
+        "k": "x",
+        "q": "Le cambrioleur a été arrêté par la police en pleine nuit.",
+        "h": "改用 se faire + 不定式，保留 par 引出的施动者：Le cambrioleur s'est…",
+        "a": [
+          "Le cambrioleur s'est fait arrêter par la police en pleine nuit.",
+          "Le cambrioleur s'est fait arrêter en pleine nuit par la police.",
+          "En pleine nuit, le cambrioleur s'est fait arrêter par la police."
+        ],
+        "z": "窃贼在深夜被警方逮捕了。",
+        "y": "人作主语的遭遇义可用 se faire + 主动不定式 arrêter，par 同样引出施动者 la police；标准被动 a été arrêté par la police 与 s'est fait arrêter par la police 两种写法皆可成立",
         "g": "pa-se-faire-laisser"
       },
       {
@@ -1509,6 +1514,18 @@
         "g": "pa-pronominal-modal"
       },
       {
+        "s": "Dans une notice de maternité, « Un nourrisson se pèse nu, avant la tétée » : malgré le sujet humain, « se pèse » exprime [une règle d'usage à sens passif : le personnel pèse le nourrisson].",
+        "h": "判断护理规程语境下人作主语的读法",
+        "z": "在产科须知里，「婴儿应在喂奶前裸身称重」：尽管主语是人，se pèse 表达的是带被动义的操作规程，即由医护人员给婴儿称重。",
+        "x": [
+          ["une action réfléchie : le nourrisson se pèse lui-même", "notice de maternité 是护理规程，nourrisson（新生儿）无法自己操作称重，这里不能读作自反"],
+          ["une action réciproque entre plusieurs nourrissons", "主语 un nourrisson 是单数，无法构成相互关系"],
+          ["un changement spontané sans aucun agent", "称重须由人操作，notice de maternité 说明这是医护人员执行的规程，不是无施事的自发变化"]
+        ],
+        "y": "人作主语通常优先读自反或相互，但在护理、规程语境（notice de maternité）里 Un nourrisson se pèse nu 读作代动被动，说明操作规矩",
+        "g": "pa-pronominal-modal"
+      },
+      {
         "s": "Dans « La vitre s'est fissurée avec le gel », la forme « s'est fissurée » exprime [un changement neutre sans agent humain].",
         "h": "区分中性变化与代动被动",
         "z": "在「玻璃在霜冻下裂开了」一句中，s'est fissurée 表达无人类施事的中性状态变化。",
@@ -1554,10 +1571,10 @@
       },
       {
         "k": "f",
-        "s": "En recevant son diplôme d'architecture, Sophie {se voit déjà} diriger son propre cabinet.",
+        "s": "Ce matin, Sophie {s'est vue dans le miroir avec son casque de chantier : elle se voit déjà ingénieure et se voit construire} des ponts.",
         "r": [],
-        "z": "拿到建筑学文凭时，索菲已经想象着自己掌管一家事务所了。",
-        "y": "se voir + 不定式在此作非被动读法（想象自己正在做某事，主语 Sophie 是 diriger 的施事），原句正确",
+        "z": "今天早上，索菲在镜子里看到了戴着工地安全帽的自己：她已经想象着自己成为工程师、建造桥梁了。",
+        "y": "不接不定式的 s'est vue 表「看见自己」，se 为直接宾语，vue 与主语 Sophie 配合；se voit déjà ingénieure（接表语）与 se voit construire（Sophie 是 construire 的施事）表「想象自己……」，都是非被动读法，原句正确",
         "g": "pa-se-voir"
       },
       {
@@ -1731,14 +1748,14 @@
         "g": "pa-se-voir-agree"
       },
       {
-        "s": "Dans un dialogue familier, « il s'est fait virer » signifie qu'il [a été licencié].",
-        "z": "在通俗对话里，「il s'est fait virer」意思是他被解雇了。",
+        "s": "Dans un dialogue familier, « il s'est fait engueuler par son chef, puis il s'est fait virer » signifie qu'il [a été réprimandé, puis licencié].",
+        "z": "在通俗对话里，「il s'est fait engueuler par son chef, puis il s'est fait virer」意思是他先挨了上司一顿骂，后来被解雇了。",
         "x": [
-          ["a démissionné de son plein gré", "习语 se faire virer 表示被动遭到解雇，与主动辞职意思相反"],
-          ["a été félicité pour ses résultats", "se faire virer 表示被辞退的负面遭遇，与受到表扬语境矛盾"],
-          ["a ouvert sa propre entreprise", "se faire virer 指失去工作被炒鱿鱼，并非自主创业"]
+          ["a été félicité, puis promu", "通俗习语 se faire engueuler 指挨骂、se faire virer 指被解雇，都是负面遭遇，与受表扬和升职相反"],
+          ["a réprimandé son chef, puis a démissionné", "se faire + 不定式里主语 il 是承受者：par son chef 标明骂人的是上司，se faire virer 是被解雇而非主动辞职"],
+          ["a été consulté par son chef, puis a pris sa retraite", "se faire engueuler 指挨上司的骂而非被征求意见，se faire virer 指被解雇而非退休"]
         ],
-        "y": "通俗习语 se faire virer 表示「被解雇、被炒」，读到能认",
+        "y": "通俗口语习语 se faire engueuler 表示「挨骂」，se faire virer 表示「被解雇、被炒」，读到能认",
         "g": "pa-se-faire-idioms"
       },
       {
@@ -1830,25 +1847,25 @@
         "g": "pa-literary-passive-variants"
       },
       {
-        "s": "Sur une annonce immobilière, « un appartement [à rénover] » désigne un logement qui doit être rénové.",
-        "z": "在一则房产广告上，「un appartement à rénover」指一套需要翻修的公寓。",
+        "s": "Dans la vitrine d'une agence immobilière, « une maison à vendre » et « un appartement à rénover » désignent des biens qui [doivent être vendus ou rénovés].",
+        "z": "在房产中介的橱窗里，「une maison à vendre」和「un appartement à rénover」指的是有待出售或有待翻修的房产。",
         "x": [
-          ["à rénové", "前文 un appartement 后介词 à 须接动词不定式 rénover，不能接过去分词 rénové"],
-          ["de rénover", "名词 un appartement 后表示被动待办义用「à + 不定式」（à vendre、à rénover），不用 de"],
-          ["rénovant", "现在分词 rénovant 表主动进行，与后文 qui doit être rénové 所示被动义矛盾"]
+          ["viennent d'être vendus ou rénovés", "名词后的 à vendre、à rénover 表示尚待完成的事，不是刚刚完成；agence immobilière 的橱窗展示的是待售、待修的房产"],
+          ["vendent ou rénovent eux-mêmes", "主语 des biens（房产）是事物，不能自己执行 vendre / rénover；à vendre、à rénover 在此表被动待办义"],
+          ["ne peuvent plus être vendus ni rénovés", "à vendre、à rénover 表示有待出售、有待翻修，与「不能再卖、不能再修」相反；agence immobilière 的橱窗展示的正是在售房产"]
         ],
-        "y": "名词后的「à + 不定式」常在公告、广告和标题中承担被动替代功能，读到能认 → à rénover",
+        "y": "名词后的「à + 不定式」（à vendre、à rénover）常在广告和说明中表被动待办义，读到能认 → doivent être vendus ou rénovés",
         "g": "pa-literary-passive-variants"
       },
       {
-        "s": "Dans un titre de presse, « [La construction] du nouveau pont débute en mai » remplace une tournure passive par une nominalisation.",
-        "z": "在一则新闻标题里，「新桥的建造将于五月启动」用名词化替代了被动句。",
+        "s": "Dans un titre de presse, « [La publication] du rapport annuel est prévue en mai » remplace une tournure passive par une nominalisation.",
+        "z": "在一则新闻标题里，「年度报告的发布定于五月」用名词化替代了被动句。",
         "x": [
-          ["Construit", "句首充当动词 débute 的主语且后接 du nouveau pont，须用名词短语 La construction，不用过去分词"],
-          ["Se construire", "动词不定式 Se construire 后不能直接接介词短语 du nouveau pont 作定语"],
-          ["Être construit", "被动不定式 Être construit 后不能接 du nouveau pont，且题干明确提示使用名词化"]
+          ["Publié", "句首须充当动词 est prévue 的主语且后接 du rapport annuel，要用名词短语 La publication，不用过去分词"],
+          ["Se publier", "动词不定式 Se publier 后不能直接接介词短语 du rapport annuel 作定语"],
+          ["Être publié", "被动不定式 Être publié 后不能接 du rapport annuel，且题干 nominalisation 明确提示使用名词化"]
         ],
-        "y": "新闻标题和正式文本常以动词派生的名词化结构（La construction de…）替代被动语态，读到能认",
+        "y": "新闻标题和正式文本常以动词派生的名词化结构（La publication de…）替代被动语态，读到能认",
         "g": "pa-literary-passive-variants"
       },
       {

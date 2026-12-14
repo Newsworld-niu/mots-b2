@@ -321,10 +321,10 @@
       "claim": "par 引出方式、渠道或计量（如 par courrier、par virement）并非施动者，可合法用于代动式被动。",
       "cue": "par 引出方式、渠道或计量",
       "examples": [
-        "Les convocations {c:se} transmettent désormais {p:par} courrier électronique."
+        "Dans ce club, les convocations {c:se} transmettent {p:par} courrier, les cotisations {c:se} règlent {p:par} virement et les billets {c:se} vendent {p:par} carnets de dix."
       ],
       "drills": [
-        { "s": "Dans cette librairie, les factures professionnelles se règlent par virement sous trente jours." }
+        { "s": "Dans cette coopérative, les commandes se passent par courrier, se règlent par virement et se livrent par cartons de six." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动式被动中的方式渠道补语 par", "status": "unchecked" }
@@ -411,13 +411,13 @@
       "claim": "se faire / se laisser 可带 par 引出施动者，情感类搭配 se faire aimer / apprécier 常用 de；很多语境中与标准被动皆可成立。",
       "cue": "情感类动词（se faire aimer / apprécier）常用 de",
       "examples": [
-        "Grâce à sa bienveillance, cette professeure {c:se} {v:fait} aimer {p:de} ses élèves.",
+        "Grâce à sa bienveillance, cette professeure {c:se} {v:fait} aimer et apprécier {p:de} ses élèves.",
         "Il {c:s'}est {v:fait} arrêter {p:par} la police (ou : il a été arrêté {p:par} la police).",
         "Il {c:s'}est {v:laissé} convaincre par ses amis."
       ],
       "drills": [
-        { "s": "Grâce à son écoute attentive, cette directrice sait se faire apprécier de son équipe." },
-        { "s": "Dans ce quartier très animé, un visiteur peut facilement se faire comprendre par les commerçants." },
+        { "s": "Grâce à son écoute attentive, cette directrice sait se faire aimer et apprécier de toute son équipe." },
+        { "s": "Le cambrioleur a été arrêté par la police en pleine nuit." },
         { "s": "Il s'est laissé convaincre par ses amis." }
       ],
       "refs": [
@@ -497,11 +497,15 @@
         "Vous êtes demandé de…"
       ],
       "examples": [
-        "{c:On} m'a offert ce livre pour mon anniversaire."
+        "{c:On} m'a offert ce livre pour mon anniversaire.",
+        "Lors de son arrivée, {c:on} lui a demandé sa carte d'identité.",
+        "Au guichet, {c:on} m'a dit que le train était supprimé, et {c:on} nous a conseillé de prendre le bus."
       ],
       "drills": [
         { "s": "Hier, j'ai été dit que la réunion était reportée à vendredi." },
-        { "s": "Lors de l'entretien d'embauche, les candidats ont été posé des questions très techniques." }
+        { "s": "Lors de l'entretien d'embauche, les candidats ont été posé des questions très techniques." },
+        { "s": "On m'a offert ce livre pour mon anniversaire." },
+        { "s": "Lors de son arrivée à l'hôtel, on lui a demandé sa carte d'identité." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "间接及物动词不可构成以人为主语的被动式", "status": "unchecked" }
@@ -784,10 +788,12 @@
       "claim": "人作主语时代动词通常优先按自反或相互义理解，不易读作代动式被动（特定护理或规程语境如 Un nourrisson se pèse nu 除外）。",
       "cue": "人作主语时优先读自反或相互",
       "examples": [
-        "Sous le vent, le volet {c:s'}est fermé tout seul, tandis que les voisins {c:se} saluent dans la rue."
+        "Sous le vent, le volet {c:s'}est fermé tout seul, tandis que les voisins {c:se} saluent dans la rue.",
+        "Dans une maternité, un nourrisson {c:se} pèse nu, avant la tétée."
       ],
       "drills": [
-        { "s": "Dans « Les deux témoins se sont reconnus sur le quai », la présence d'un sujet humain oriente l'interprétation vers un sens réciproque entre les deux personnes." }
+        { "s": "Dans « Les deux témoins se sont reconnus sur le quai », la présence d'un sujet humain oriente l'interprétation vers un sens réciproque entre les deux personnes." },
+        { "s": "Dans une notice de maternité, « Un nourrisson se pèse nu, avant la tétée » : malgré le sujet humain, « se pèse » exprime une règle d'usage à sens passif : le personnel pèse le nourrisson." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "有生命人主语下代动词优先读作自反或相互的倾向", "status": "unchecked" }
@@ -857,11 +863,12 @@
       "claim": "区分 se voir 的非被动读法：不接不定式表「彼此看见 / 看见自己」（vu 按直宾配合），接表语或施事结构表「想象自己……」。",
       "cue": "区分 se voir 的非被动读法",
       "examples": [
-        "À l'aéroport, les deux amies {c:se} sont v{a:ues} de loin, et elle {c:se} voit déjà architecte."
+        "À l'aéroport, les deux amies {c:se} sont v{a:ues} de loin ; dans une vitrine, Léa {c:s'}est v{a:ue} de profil.",
+        "Elle {c:se} voit déjà architecte et {c:se} voit diriger son propre cabinet."
       ],
       "drills": [
         { "s": "Dans le hall de la gare, mes deux cousines se sont vues au milieu de la foule et se sont embrassées." },
-        { "s": "En recevant son diplôme d'architecture, Sophie se voit déjà diriger son propre cabinet." }
+        { "s": "Ce matin, Sophie s'est vue dans le miroir avec son casque de chantier : elle se voit déjà ingénieure et se voit construire des ponts." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se voir 的相互义与想象义辨析", "status": "unchecked" }
@@ -1118,7 +1125,7 @@
       ],
       "drills": [
         { "s": "Dans un article de presse, « Cette jeune chercheuse s'est fait remarquer par la rigueur de son étude » relève du registre neutre ou journalistique et signifie qu'elle a attiré l'attention." },
-        { "s": "Dans un dialogue familier, « il s'est fait virer » signifie qu'il a été licencié." },
+        { "s": "Dans un dialogue familier, « il s'est fait engueuler par son chef, puis il s'est fait virer » signifie qu'il a été réprimandé, puis licencié." },
         { "s": "Dans « Méfie-toi de cette fausse annonce, on se fait vite avoir », l'expression « se faire avoir » signifie se faire tromper." }
       ],
       "refs": [
@@ -1236,10 +1243,10 @@
       "claim": "名词后接「à + 不定式」（如 une maison à vendre、un appartement à rénover）在广告与说明中表被动待办义，读到能认。",
       "cue": "名词后接「à + 不定式」",
       "examples": [
-        "Voici une maison {p:à} vendre et un dossier urgent {p:à} vérifier avant midi."
+        "Cette agence propose une maison {p:à} vendre et un appartement {p:à} rénover."
       ],
       "drills": [
-        { "s": "Sur une annonce immobilière, « un appartement à rénover » désigne un logement qui doit être rénové." }
+        { "s": "Dans la vitrine d'une agence immobilière, « une maison à vendre » et « un appartement à rénover » désignent des biens qui doivent être vendus ou rénovés." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "à + 不定式表达被动意义", "status": "unchecked" }
@@ -1257,7 +1264,7 @@
         "La publication du rapport a déclenché un vif débat au Parlement."
       ],
       "drills": [
-        { "s": "Dans un titre de presse, « La construction du nouveau pont débute en mai » remplace une tournure passive par une nominalisation." }
+        { "s": "Dans un titre de presse, « La publication du rapport annuel est prévue en mai » remplace une tournure passive par une nominalisation." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "名词化替代被动语态", "status": "unchecked" }

@@ -2805,8 +2805,8 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
       }
     }
 
-    // New drills checks: count, tuple format, ABS_RE, personLeak (R6 rework: 118 + 80 = 198 <= 200)
-    const expectedNewDrills: Record<string, number> = { pronominaux: 118, "passif-autres": 80 };
+    // New drills checks: count, tuple format, ABS_RE, personLeak (R6 escalation: 118 + 81 = 199 <= 200; +1 = nourrisson drill)
+    const expectedNewDrills: Record<string, number> = { pronominaux: 118, "passif-autres": 81 };
     const srcList = drills[id] ?? [];
     assert.ok(srcList.length >= minNewDrills[id], `${id}: new drills ${srcList.length} < ${minNewDrills[id]}`);
     assert.equal(srcList.length, expectedNewDrills[id], `${id}: expected ${expectedNewDrills[id]} new drills, got ${srcList.length}`);

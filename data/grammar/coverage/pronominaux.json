@@ -223,7 +223,7 @@
       "cue": "人作主语时优先理解为自反或相互",
       "examples": [
         "Les deux témoins {c:se} regardent l'un l'autre, puis les amies {c:s'}écrivent l'une à l'autre.",
-        "Avant le match, les joueurs {c:se} motivent eux-mêmes en silence, puis on {c:se} félicite entre collègues."
+        "Avant le match, les joueurs {c:se} motivent eux-mêmes en silence ; après la victoire, ils {c:se} félicitent entre eux, et au bureau on {c:se} félicite entre collègues."
       ],
       "drills": [
         { "s": "Les deux joueuses s'encouragent l'une l'autre avant chaque match décisif." },
@@ -250,7 +250,7 @@
       "drills": [
         { "s": "Malgré le silence de ses collègues, Claire se doute de la vérité depuis hier." },
         { "s": "Comme aucun indice ne confirme cette rumeur, la journaliste doute sérieusement de sa véracité." },
-        { "s": "Parmi ces verbes pronominaux, lequel est un verbe essentiellement pronominal (sans emploi actif correspondant en français moderne) ? s'enfuir" }
+        { "s": "Parmi ces paires de verbes pronominaux, laquelle ne réunit que des verbes essentiellement pronominaux (sans emploi actif correspondant en français moderne) ? s'enfuir et s'évanouir" }
       ],
       "refs": [
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词分类", "status": "unchecked" }
@@ -534,6 +534,7 @@
       ],
       "drills": [
         { "s": "Dépêche-toi, on est en retard !" },
+        { "s": "Calme-toi, ce n'est pas si grave !" },
         { "s": "Installez-vous dans le salon, je vous apporte du thé." },
         { "s": "Dépêchons-nous, le train part dans dix minutes !" }
       ],
@@ -944,7 +945,7 @@
       "claim": "意外受伤涉及多个同类部位中未特指的一个（指头、脚趾等）时常用不定冠词（如 se fracturer un orteil）。",
       "cue": "意外受伤涉及多个同类部位中未特指的一个",
       "examples": [
-        "En tombant à vélo, il s'est cassé {a:un} doigt et foulé {a:la} cheville droite."
+        "En tombant à vélo, il s'est cassé {a:un} doigt, fracturé {a:un} orteil et foulé {a:la} cheville droite."
       ],
       "drills": [
         { "s": "En trébuchant sur la marche, Pauline s'est fracturé un orteil du pied gauche." }
@@ -962,7 +963,7 @@
       "claim": "身体部位动作施于自己用自反代词 + 定冠词，施于他人用间接宾语（如 lui / leur）+ 定冠词。",
       "cue": "若动作施于他人，则把自反代词换成间接宾语",
       "examples": [
-        "Elle {c:se} sèche les mains, puis elle {c:lui} essuie le visage avec une serviette."
+        "Elle {c:se} sèche les mains, puis elle {c:lui} essuie le visage ; aux jumeaux, elle {c:leur} lave les mains."
       ],
       "drills": [
         { "s": "Elle se lave les mains avant de manger." },
@@ -1013,7 +1014,8 @@
       ],
       "drills": [
         { "s": "À cause d'une coupure de courant, toutes les lampes de l'avenue se sont éteintes d'un coup." },
-        { "s": "Pendant la tempête de cette nuit, deux vieilles branches se sont cassées dans le verger." },
+        { "s": "Sous une violente rafale, les deux fenêtres du grenier se sont ouvertes toutes seules pendant la nuit." },
+        { "s": "Dans « La branche s'est cassée sous le poids de la neige », la forme « s'est cassée » exprime un changement spontané sans agent humain." },
         { "s": "En approchant du carrefour, le tramway s'est arrêté juste avant le passage piéton." }
       ],
       "refs": [
@@ -1076,14 +1078,14 @@
       "claim": "代动被动不能用 par 引出人类施动者（不说 *Ce plat se mange froid par les Français），但 par 引出方式、渠道或计量不受此限。",
       "cue": "引出人类施动者",
       "examples": [
-        "Les inscriptions {c:se} font uniquement {p:par} courrier électronique."
+        "Les inscriptions {c:se} font {p:par} courrier électronique et {c:se} règlent {p:par} carte ; ces timbres {c:se} vendent {p:par} carnets de douze."
       ],
       "wrong": [
         "Ce plat se mange froid par les Français"
       ],
       "drills": [
         { "s": "Chaque hiver, cette brioche traditionnelle est préparée par les boulangers du village." },
-        { "s": "Dans cette librairie en ligne, les commandes se règlent par carte bancaire dès la validation." },
+        { "s": "Sur ce site de papeterie, les cahiers se commandent par courriel, se vendent par lots de dix et se règlent par carte bancaire." },
         { "s": "En Bretagne, ces galettes de sarrasin se mangent traditionnellement par les familles le vendredi." }
       ],
       "refs": [
@@ -1247,7 +1249,7 @@
         "Ce dossier est complexe, mais Paul {c:s'en} occupe sérieusement."
       ],
       "drills": [
-        { "s": "Paul gère ce dossier : pour obtenir une réponse rapide, la cliente s'adresse à lui dès l'ouverture." },
+        { "s": "Paul et Léa gèrent ce dossier : pour obtenir une réponse rapide, la cliente s'adresse à eux dès l'ouverture." },
         { "s": "Cette hausse des tarifs était prévisible : les usagers s'y attendaient depuis plusieurs mois." },
         { "s": "Après la réunion, Claire s'est vite mise à rédiger le rapport." },
         { "s": "Ce dossier administratif est urgent : Paul s'y occupe dès cet après-midi." },

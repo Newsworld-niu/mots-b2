@@ -14837,9 +14837,9 @@
               "具体事件用复合过去时，分词随事物主语配合"
             ],
             [
-              "Les convocations {c:se} transmettent désormais {p:par} courrier électronique.",
-              "通知单今后通过电子邮件发送。",
-              "par 引出方式渠道而非施动者，合法"
+              "Dans ce club, les convocations {c:se} transmettent {p:par} courrier, les cotisations {c:se} règlent {p:par} virement et les billets {c:se} vendent {p:par} carnets de dix.",
+              "在这家俱乐部，通知通过信函发送，会费用银行转账缴纳，门票按十张一本出售。",
+              "par 引出渠道、方式或计量而非施动者，合法"
             ],
             [
               "En français courant, cela ne {c:se} dit pas et ça ne {c:se} fait pas !",
@@ -14885,8 +14885,8 @@
               "se faire + 不定式表设法达成某种效果"
             ],
             [
-              "Grâce à sa bienveillance, cette professeure {c:se} {v:fait} aimer {p:de} ses élèves.",
-              "凭借和善待人，这位女老师深受学生喜爱。",
+              "Grâce à sa bienveillance, cette professeure {c:se} {v:fait} aimer et apprécier {p:de} ses élèves.",
+              "凭借和善待人，这位女老师深受学生喜爱和赏识。",
               "se faire aimer / apprécier 搭配介词 de"
             ],
             [
@@ -14951,6 +14951,11 @@
               "Les lauréates ont été félicit{a:ées}, aid{a:ées} et inform{a:ées} des prochaines étapes par le jury.",
               "获奖女选手受到了评审团的祝贺，得到了帮助，并获知了后续步骤。",
               "féliciter / aider / informer 直接接人作直宾 → 可以人作标准被动主语并配合"
+            ],
+            [
+              "Au guichet, {c:on} m'a dit que le train était supprimé, et {c:on} nous a conseillé de prendre le bus.",
+              "在售票窗口，有人告诉我那班火车取消了，并建议我们改乘大巴。",
+              "告知类 dire à qqn、建议类 conseiller à qqn 的人同样是间宾 → 用 on + 间宾代词 + 主动式"
             ]
           ]
         },
@@ -15042,6 +15047,11 @@
               "Sous le vent, le volet {c:s'}est fermé tout seul, tandis que les voisins {c:se} saluent dans la rue.",
               "风一吹，百叶窗自己关上了，而邻居们在街上互相打招呼。",
               "无人类施事的中性变化 vs 人作主语优先读相互"
+            ],
+            [
+              "Dans une maternité, un nourrisson {c:se} pèse nu, avant la tétée.",
+              "在产科，婴儿要在喂奶前裸身称重。",
+              "护理规程语境下，人作主语也读作代动被动（由医护人员给婴儿称重）"
             ]
           ]
         },
@@ -15077,9 +15087,9 @@
               "高频书面搭配 imposer / confier，主语为受事 → vu 不变"
             ],
             [
-              "À l'aéroport, les deux amies {c:se} sont v{a:ues} de loin, et elle {c:se} voit déjà architecte.",
-              "在机场两位女友人远远看到了彼此，而她已想象着自己成为建筑师。",
-              "非被动读法：彼此看见（直宾配合 vues）与想象自己"
+              "À l'aéroport, les deux amies {c:se} sont v{a:ues} de loin ; dans une vitrine, Léa {c:s'}est v{a:ue} de profil.",
+              "在机场，两位女友人远远看到了彼此；莱娅则在橱窗里看到了自己的侧影。",
+              "非被动读法：彼此看见与看见自己，se 为直宾 → vues / vue 配合"
             ],
             [
               "À l'issue de l'enquête, les deux dirigeantes {c:se} sont {v:vu} citer en justice.",
@@ -15090,6 +15100,11 @@
               "Après cette réorganisation, la responsable {c:s'}est {v:vu} proposer la direction du département de recherche.",
               "重组之后，这位女负责人获邀出任研究部主任。",
               "proposer qqch à qqn → 书面用 se voir + 不定式，vu 不配合"
+            ],
+            [
+              "Elle {c:se} voit déjà architecte et {c:se} voit diriger son propre cabinet.",
+              "她已经想象着自己成为建筑师、掌管自己的事务所。",
+              "非被动读法：接表语或施事不定式表「想象自己……」（elle 是 diriger 的施事）"
             ]
           ]
         },
@@ -15307,8 +15322,8 @@
               "obéir / pardonner 属少数历史例外，可以原间接宾语人作被动主语"
             ],
             [
-              "Voici une maison {p:à} vendre et un dossier urgent {p:à} vérifier avant midi.",
-              "这里有一栋待售房屋和一份中午前待核查的紧急案卷。",
+              "Cette agence propose une maison {p:à} vendre et un appartement {p:à} rénover.",
+              "这家中介有一栋待售的房屋和一套待翻修的公寓。",
               "名词 + à + 不定式表达被动待办义"
             ],
             [
@@ -15589,14 +15604,14 @@
         { "match": "Hier soir, on a fermé le parc par le gardien dès vingt heures.", "g": "pa-on-active" },
         { "match": "Dès le premier matin de l'exposition, ces gravures anciennes se sont vendues en une heure.", "g": "pa-pronominal-passive" },
         { "match": "Autrefois, dans ce petit port, le poisson frais se vendait à la criée dès l'aube.", "g": "pa-pronominal-passive" },
-        { "match": "Dans cette librairie, les factures professionnelles se règlent par virement sous trente jours.", "g": "pa-pronominal-passive" },
+        { "match": "Dans cette coopérative, les commandes se passent par courrier, se règlent par virement et se livrent par cartons de six.", "g": "pa-pronominal-passive" },
         { "match": "Hier après-midi, le compromis de vente s'est signé chez le notaire sans le moindre retard.", "g": "pa-pronominal-passive" },
         { "match": "Interrompre un orateur en pleine phrase, en français, ça ne se fait pas !", "g": "pa-pronominal-passive" },
         { "match": "Dans « Dans le métro bondé, Julien s'est fait voler son portefeuille sans rien remarquer », le contexte « sans rien remarquer » indique que « s'est fait voler » exprime un désagrément subi involontairement.", "g": "pa-se-faire-laisser" },
-        { "match": "Grâce à son écoute attentive, cette directrice sait se faire apprécier de son équipe.", "g": "pa-se-faire-laisser" },
+        { "match": "Grâce à son écoute attentive, cette directrice sait se faire aimer et apprécier de toute son équipe.", "g": "pa-se-faire-laisser" },
         { "match": "Bien qu'il n'ait rien demandé, l'écrivain s'est laissé photographier par les passants sans les arrêter.", "g": "pa-se-faire-laisser" },
         { "match": "Malgré ses six cents pages, ce roman policier se laisse lire très agréablement.", "g": "pa-se-faire-laisser" },
-        { "match": "Dans ce quartier très animé, un visiteur peut facilement se faire comprendre par les commerçants.", "g": "pa-se-faire-laisser" },
+        { "match": "Le cambrioleur a été arrêté par la police en pleine nuit.", "g": "pa-se-faire-laisser" },
         { "match": "Dans « Elle s'est laissé tomber sur le canapé », le sujet « elle » est l'agent qui accomplit l'action de tomber.", "g": "pa-se-faire-laisser" },
         { "match": "Pour son départ à la retraite, cette montre ancienne lui a été offerte par ses collègues.", "g": "pa-coi-no-passive" },
         { "match": "On m'a confié les clés du laboratoire hier matin.", "g": "pa-coi-no-passive" },
@@ -15612,11 +15627,12 @@
         { "match": "Avant l'envoi postal, ce formulaire officiel doit être rempli à l'encre noire.", "g": "pa-pronominal-modal" },
         { "match": "Il est vingt et une heures et la grille est baissée : la boulangerie est fermée depuis une heure.", "g": "pa-pronominal-modal" },
         { "match": "Dans « Les deux témoins se sont reconnus sur le quai », la présence d'un sujet humain oriente l'interprétation vers un sens réciproque entre les deux personnes.", "g": "pa-pronominal-modal" },
+        { "match": "Dans une notice de maternité, « Un nourrisson se pèse nu, avant la tétée » : malgré le sujet humain, « se pèse » exprime une règle d'usage à sens passif : le personnel pèse le nourrisson.", "g": "pa-pronominal-modal" },
         { "match": "Dans « La vitre s'est fissurée avec le gel », la forme « s'est fissurée » exprime un changement neutre sans agent humain.", "g": "pa-pronominal-modal" },
         { "match": "À la suite du contrôle sanitaire, la cantine s'est vu imposer de nouvelles normes.", "g": "pa-se-voir" },
         { "match": "Après des années d'engagement, cette association s'est vu confier la gestion du refuge.", "g": "pa-se-voir" },
         { "match": "Dans le hall de la gare, mes deux cousines se sont vues au milieu de la foule et se sont embrassées.", "g": "pa-se-voir" },
-        { "match": "En recevant son diplôme d'architecture, Sophie se voit déjà diriger son propre cabinet.", "g": "pa-se-voir" },
+        { "match": "Ce matin, Sophie s'est vue dans le miroir avec son casque de chantier : elle se voit déjà ingénieure et se voit construire des ponts.", "g": "pa-se-voir" },
         { "match": "Sur le panneau municipal : « Il est interdit de stationner devant cette issue de secours. »", "g": "pa-impersonal-passive" },
         { "match": "À l'issue du conseil municipal, il a été décidé que la place deviendrait piétonne.", "g": "pa-impersonal-passive" },
         { "match": "Depuis l'ouverture de l'enquête, il a été recueilli plus de quarante témoignages.", "g": "pa-impersonal-passive" },
@@ -15634,7 +15650,7 @@
         { "match": "En revoyant le film de son enfance, Claire s'est vue courir dans le verger familial.", "g": "pa-se-voir-agree" },
         { "match": "En perdant l'équilibre sur le verglas, Pauline s'est laissé glisser jusqu'au bas de la pente.", "g": "pa-se-voir-agree" },
         { "match": "En relisant ces vieilles lettres, la romancière s'est laissée aller à la nostalgie.", "g": "pa-se-voir-agree" },
-        { "match": "Dans un dialogue familier, « il s'est fait virer » signifie qu'il a été licencié.", "g": "pa-se-faire-idioms" },
+        { "match": "Dans un dialogue familier, « il s'est fait engueuler par son chef, puis il s'est fait virer » signifie qu'il a été réprimandé, puis licencié.", "g": "pa-se-faire-idioms" },
         { "match": "Dans « Méfie-toi de cette fausse annonce, on se fait vite avoir », l'expression « se faire avoir » signifie se faire tromper.", "g": "pa-se-faire-idioms" },
         { "match": "Dans « La réponse du comité se fait attendre depuis mars », la tournure signifie que la réponse tarde à arriver.", "g": "pa-se-faire-idioms" },
         { "match": "Dans « Face à ces exigences abusives, ne te laisse pas faire ! », « se laisser faire » signifie accepter passivement sans réagir.", "g": "pa-se-faire-idioms" },
@@ -15643,8 +15659,8 @@
         { "match": "Dans un essai soutenu : « Si l'on observe les statistiques sur dix ans, la tendance paraît nette. »", "g": "pa-literary-passive-variants" },
         { "match": "Dans un texte littéraire : « Malgré la tempête, les ordres du commandant furent obéis sans discussion. »", "g": "pa-literary-passive-variants" },
         { "match": "Dans un texte soutenu : « Dans cette région où l'on travaille et l'on vit, on lit ou l'on marche, et ce que l'on crée profite aux amis à qui l'on pense » ; chaque « l'on » est une variante euphonique du pronom « on » suivie d'un verbe au singulier.", "g": "pa-literary-passive-variants" },
-        { "match": "Sur une annonce immobilière, « un appartement à rénover » désigne un logement qui doit être rénové.", "g": "pa-literary-passive-variants" },
-        { "match": "Dans un titre de presse, « La construction du nouveau pont débute en mai » remplace une tournure passive par une nominalisation.", "g": "pa-literary-passive-variants" },
+        { "match": "Dans la vitrine d'une agence immobilière, « une maison à vendre » et « un appartement à rénover » désignent des biens qui doivent être vendus ou rénovés.", "g": "pa-literary-passive-variants" },
+        { "match": "Dans un titre de presse, « La publication du rapport annuel est prévue en mai » remplace une tournure passive par une nominalisation.", "g": "pa-literary-passive-variants" },
         { "match": "En montagne, quand on marche pendant des heures, l'air frais vous redonne vite des forces.", "g": "pa-on-active" },
         { "match": "En français soutenu, cette tournure trop familière ne dit pas dans un discours officiel.", "g": "pa-pronominal-passive" },
         { "match": "Dans « Après trois mois d'efforts, la nouvelle directrice a réussi à se faire respecter de toute son équipe », la tournure « se faire respecter » exprime un résultat obtenu volontairement par ses efforts.", "g": "pa-se-faire-laisser" },
