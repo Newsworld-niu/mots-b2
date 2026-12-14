@@ -1,3 +1,4 @@
+import { gradeWritten, clozeContext } from "../../lib/grammar-scoring";
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Repeat, RotateCcw, Sparkles, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ready, useAiConfig } from "../../ai/config";
@@ -593,12 +594,11 @@ function TypeQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAcce
   const [verifying, setVerifying] = useState(false);
   useNextKeys(pending, onNext);
   const right = answerOf(drill);
-  const before = drill.s.slice(0, drill.b[0]);
-  const after = drill.s.slice(drill.b[1]);
+  const { before, after } = clozeContext(drill);
   const submit = async () => {
     const v = value.trim();
     if (!v || verifying) return;
-    const det = checkTyped(v, drill.a, { before, after });
+    const { result: det } = gradeWritten(drill, v);
     if (det !== "wrong") return onAnswer(det, v);
     const orthoHint = explainOrthographyError(v, drill.a);
     if (!orthoHint && ready.text(ai) && grammarTokenOverlap(v, drill.a) >= 0.45) {
@@ -643,19 +643,17 @@ function TypeQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAcce
 function FixQuestion({ point, drill, pending, onAnswer, onNext, onAmend, onAccentCleared }: QuestionProps<FixDrill>) {
   const ai = useAiConfig();
   const segment = drill.s.slice(drill.b[0], drill.b[1]);
-  const before = drill.s.slice(0, drill.b[0]);
-  const after = drill.s.slice(drill.b[1]);
+  const { before, after } = clozeContext(drill);
   const [editing, setEditing] = useState(drill.g === ESSAY_TAG);
   const [value, setValue] = useState(segment);
   const [verifying, setVerifying] = useState(false);
-  const sayRight = () => onAnswer(drill.r.length ? "wrong" : "right", "（没有错）");
+  const sayRight = () => onAnswer(gradeWritten(drill, segment).result, "（没有错）");
   const submit = async () => {
     const v = value.trim();
     if (!v || verifying) return;
-    if (checkTyped(v, [segment], { before, after }) === "right") return sayRight();
-    if (!drill.r.length) return onAnswer("wrong", v);
-    const det = checkTyped(v, drill.r, { before, after });
-    if (det !== "wrong") return onAnswer(det, v);
+    const { result: det, branch } = gradeWritten(drill, v);
+    if (branch === "unchanged") return onAnswer(det, "（没有错）");
+    if (branch === "unnecessary" || det !== "wrong") return onAnswer(det, v);
     const orthoHint = explainOrthographyError(v, drill.r);
     if (!orthoHint && ready.text(ai) && grammarTokenOverlap(v, drill.r) >= 0.45) {
       setVerifying(true);
@@ -732,7 +730,7 @@ function TransformQuestion({ point, drill, pending, onAnswer, onNext, onAmend, o
   const submit = async () => {
     const v = value.trim();
     if (!v || verifying) return;
-    const det = checkTyped(v, drill.a);
+    const { result: det } = gradeWritten(drill, v);
     if (det !== "wrong") return onAnswer(det, v);
     const orthoHint = explainOrthographyError(v, drill.a);
     if (!orthoHint && ready.text(ai) && grammarTokenOverlap(v, drill.a) >= 0.45) {

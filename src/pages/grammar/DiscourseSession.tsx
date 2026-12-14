@@ -1,3 +1,4 @@
+import { slotContextsFor } from "../../lib/grammar-scoring";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ready, useAiConfig } from "../../ai/config";
@@ -57,26 +58,7 @@ export function DiscourseSession({
   }, [exercise.id]);
 
   const parts = useMemo(() => exercise.text.split(/(\{\{\d+\}\})/g), [exercise.text]);
-  const slotContexts = useMemo(() => {
-    const resolvePart = (part: string | undefined) => {
-      if (!part) return "";
-      const m = part.match(/^\{\{(\d+)\}\}$/);
-      if (!m) return part;
-      const sl = exercise.slots[Number(m[1])];
-      return (answers[sl.id] ?? "").trim() || sl.answer[0] || "";
-    };
-    const out: Record<string, { before: string; after: string }> = {};
-    parts.forEach((part, idx) => {
-      const m = part.match(/^\{\{(\d+)\}\}$/);
-      if (!m) return;
-      const slot = exercise.slots[Number(m[1])];
-      out[slot.id] = {
-        before: resolvePart(parts[idx - 1]),
-        after: resolvePart(parts[idx + 1]),
-      };
-    });
-    return out;
-  }, [parts, exercise.slots, answers]);
+  const slotContexts = useMemo(() => slotContextsFor(parts, exercise.slots, answers), [parts, exercise.slots, answers]);
 
   const filledCount = exercise.slots.filter((s) => (answers[s.id] ?? "").trim().length > 0).length;
   const discourseActive = !submitted && filledCount > 0;
