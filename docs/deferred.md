@@ -121,3 +121,13 @@
 | run_e2029f-R24 | open | quick | data/grammar/coverage/passif-autres.json:766 pa-neutral-change-vs-pronominal-passive | 例句后半用邻居相互问候，对照不够直接，可换挂护理规程被动例句。 | run_e2029f、PR #64 | 2026-12-14 | — |
 | run_e2029f-R25 | open | quick | data/grammar/coverage/passif-autres.json:1267（pa-literary-passive-variants 名词化题）；enrich/b2.json:15663 补丁 | 标题 La publication du rapport annuel est prévue en mai 本身含 être + 分词，讲名词化替代被动时易混淆。 | run_e2029f、PR #64 | 2026-12-14 | — |
 | run_e2029f-R26 | open | quick | data/grammar/new-drills/coverage-pronominaux-passif-5d.json:1343（cambrioleur se faire 改写题） | h 已给出 Le cambrioleur s'est…，判断量偏小。 | run_e2029f、PR #64 | 2026-12-14 | — |
+| run_384b45-R3 | open | quick | src/store/grammar-skip.ts editedSkips | 自有题只改标点时没有补写新句面的 legacyDrillId，旧客户端不再跳过这道题。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R4 | open | t123 | src/lib/drill-id.ts drillId | 缓存的 atlas 是旧版（无 id）时，skipDrill 对内置题写入 content id，旧客户端不认。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R5 | open | t123 | src/sync/merge.ts:482 | gramSkip 合并按字典序截到 5000 条，达到上限时丢的是字典序末尾的键而非最旧的键（按时间淘汰需记录时间，涉及数据格式）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R6 | open | quick | scripts/grammar/auto-examples.ts restore | restore 遇到 c/o 以外的自动题会抛错。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R7 | open | quick | src/lib/drill-id.ts:11 | markPunctuation 的单引号配对正则是贪婪匹配，ASCII 引号加省音空格组合时身份会漂移（全库目前 0 例）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R8 | open | t123 | scripts/grammar/drill-ledger.ts:80-103、check-progress-ids.ts:62 | 曾作为别名目标的题，在 append-only 台账下无法再退役。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R9 | open | quick | src/lib/expressions-more.ts:150 | 带程度副词的变体（ma très haute considération、ma considération très distinguée）判 wrong，和已收录的 plus haute 口径略不一致。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R10 | open | quick | present、negation×2、passe-compose、futur 既有自动题 | 另 5 道自动题缺标点前空格（同 pr53-R6），可按新台账机制保留原 ID 补空格。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R11 | open | t123 | src/store/types.ts:508 hasAnyProgress；跨标签合并 | hasAnyProgress 字段清单不含 gramSkip；跨标签合并可能不带回本标签的 skip（后者未复核）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R12 | open | t123 | src/lib/communication-schema.ts:18 | 交际内置短语 id 按位置序号生成，插入或调序会错配进度键（未深入证实）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
