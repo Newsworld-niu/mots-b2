@@ -5,12 +5,12 @@
 
 | ID | 状态 (open/fixed/wontfix) | 建议流程 (quick/t123) | 位置 | 问题 | 来源（run、PR#） | 首次提出 | 处理记录 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| pr53-R1 | fixed | t123 | data/grammar/new-drills/coverage-determiner.json | 撇号选项代入后出现 l' yaourt 等空格。沿用 68 道旧题的约定，需统一处理。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | run_384b45（处理 PR 待回填）· 按省音边界代入选项和改错备选。 |
+| pr53-R1 | fixed | t123 | data/grammar/new-drills/coverage-determiner.json | 撇号选项代入后出现 l' yaourt 等空格。沿用 68 道旧题的约定，需统一处理。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | run_384b45、PR #66· 按省音边界代入选项和改错备选。 |
 | pr53-R2 | open | quick | coverage-determiner.json · pluriel | 邮编例句有 deux a，法国邮编只含数字，需说明用含字母的邮编。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R3 | open | quick | coverage-determiner.json · articles-nuances | [Ses] mains tremblaient… 已加提示，但所指明确时 Les mains 也可能成立。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R4 | open | quick | contraction#partitif-vs-contract | 未采用 des amis → un ami 的辅助检验。已有 ce / ces 检验，终审判为可选。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
 | pr53-R5 | open | quick | src/lib/grammar-sprint.ts、grammar.test.ts | 「阴性国名用 en」缺少「一般」限定及阴性岛国例外。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | — |
-| pr53-R6 | fixed | t123 | art-gender、adj-agree 既有自动题 | la roue: le pneu 和 aux hommes! 缺标点前空格，改句面会改变哈希，需一并迁移学习记录。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | run_384b45（处理 PR 待回填）· 自动题按台账保留原 ID 和顺序，两处已补空格。 |
+| pr53-R6 | fixed | t123 | art-gender、adj-agree 既有自动题 | la roue: le pneu 和 aux hommes! 缺标点前空格，改句面会改变哈希，需一并迁移学习记录。 | run_52161d、PR #53 | 2026-12-12（PR 创建日代记） | run_384b45、PR #66· 自动题按台账保留原 ID 和顺序，两处已补空格。 |
 | pr53-R7 | open | quick | src/store/card-heavy.test.ts | 8,000 words…no long block 计时断言在多工作树高负载时偶发超时，单跑通过。 | run_52161d、PR #53；run_549839 也遇到（其 R21，PR #57）；run_9c1a79 也遇到（其 R22，PR #59）；run_5d5b36 收尾也遇到（同步 main 后负载约 60 时 41.5s 超时，低负载单跑 110/110 通过，PR #61） | 2026-12-12（PR 创建日代记） | — |
 | pr54-1 | open | quick | caus-pronominal-drop-se | 「当代规范写法保留 se」可改为「当代更常见」。同步规则正文、公式、清单、题目 y 和裁决记录五处，核对 cue。 | run_e836f1、PR #54 | 2026-12-12（PR 创建日代记） | — |
 | pr54-2 | open | quick | Ce gâteau ? Je [l'ai vu le] préparer | 键入题未收 recognize 层 le lui ai vu，需明确提示限定与该层答案接纳原则。 | run_e836f1、PR #54 | 2026-12-12（PR 创建日代记） | — |
@@ -21,7 +21,7 @@
 | pr28-H2 | open | quick | src/store/card-heavy-io.ts:506 | mergeHydratedCards 注释过时。重叠字段以 IDB 为准，完整副本补缺。 | run 见 PR #28 | 2026-12-07（PR 创建日代记） | — |
 | pr28-protectWhole | open | t123 | src/store/store.ts · protectWhole | 持续读库失败时保留磁盘唯一完整副本，轻字段新写入仅留内存，界面提示保存失败。需评估取舍。 | run 见 PR #28 | 2026-12-07（PR 创建日代记） | — |
 | pr45-pickDrills | open | t123 | src/store/grammar.ts · pickDrills | 按规则标签等权抽题，进阶标签稀释核心占比，present 从 46.2% 降至 30.8%。 | run_6c8c30、PR #45 | 2026-12-10（PR 创建日代记） | — |
-| pr47-fsrs-key | fixed | t123 | expressions-more.ts:150、expressions.ts:76 | fr 生成的 id 是 Progress.expr 的 FSRS 键。现仅标注 OQLF 不建议，属治标。更换词条需迁移旧键或引入显式 id。 | run_d4bca9、PR #47 | 2026-12-10（PR 创建日代记） | run_384b45（处理 PR 待回填）· 显式保留 196 个 FSRS 键，信末卡改教推荐搭配。 |
+| pr47-fsrs-key | fixed | t123 | expressions-more.ts:150、expressions.ts:76 | fr 生成的 id 是 Progress.expr 的 FSRS 键。现仅标注 OQLF 不建议，属治标。更换词条需迁移旧键或引入显式 id。 | run_d4bca9、PR #47 | 2026-12-10（PR 创建日代记） | run_384b45、PR #66· 显式保留 196 个 FSRS 键，信末卡改教推荐搭配。 |
 | run_dc406c-R3 | open | quick | scripts/e2e-ci-gates.mjs:91 | e2e:gates 87/88：首页 grammar-meta 请求晚于采样窗口（networkidle+400ms）。空闲时 main 与本分支均 88/88，负载下 main f6f9c1c8 同样复现，属既有时序问题。 | run_dc406c、PR #55；run_9c1a79 也遇到（其 R22，PR #59） | 2026-12-13 | — |
 | run_dc406c-R4 | open | t123 | .github/workflows/deploy.yml；scripts/grammar/distractors.ts checkChangedClues | CI 上 C1 实际不起作用：push main 时 merge-base=HEAD，变更集为空。 | run_dc406c、PR #55 | 2026-12-13 | — |
 | run_dc406c-R5 | open | quick | scripts/grammar/distractors.ts:20 | hasVisibleClue 用 \p{L}+ 切词，中法文无空格混排时切不出法语词。 | run_dc406c、PR #55 | 2026-12-13 | — |
@@ -121,13 +121,13 @@
 | run_e2029f-R24 | open | quick | data/grammar/coverage/passif-autres.json:766 pa-neutral-change-vs-pronominal-passive | 例句后半用邻居相互问候，对照不够直接，可换挂护理规程被动例句。 | run_e2029f、PR #64 | 2026-12-14 | — |
 | run_e2029f-R25 | open | quick | data/grammar/coverage/passif-autres.json:1267（pa-literary-passive-variants 名词化题）；enrich/b2.json:15663 补丁 | 标题 La publication du rapport annuel est prévue en mai 本身含 être + 分词，讲名词化替代被动时易混淆。 | run_e2029f、PR #64 | 2026-12-14 | — |
 | run_e2029f-R26 | open | quick | data/grammar/new-drills/coverage-pronominaux-passif-5d.json:1343（cambrioleur se faire 改写题） | h 已给出 Le cambrioleur s'est…，判断量偏小。 | run_e2029f、PR #64 | 2026-12-14 | — |
-| run_384b45-R3 | open | quick | src/store/grammar-skip.ts editedSkips | 自有题只改标点时没有补写新句面的 legacyDrillId，旧客户端不再跳过这道题。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R4 | open | t123 | src/lib/drill-id.ts drillId | 缓存的 atlas 是旧版（无 id）时，skipDrill 对内置题写入 content id，旧客户端不认。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R5 | open | t123 | src/sync/merge.ts:482 | gramSkip 合并按字典序截到 5000 条，达到上限时丢的是字典序末尾的键而非最旧的键（按时间淘汰需记录时间，涉及数据格式）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R6 | open | quick | scripts/grammar/auto-examples.ts restore | restore 遇到 c/o 以外的自动题会抛错。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R7 | open | quick | src/lib/drill-id.ts:11 | markPunctuation 的单引号配对正则是贪婪匹配，ASCII 引号加省音空格组合时身份会漂移（全库目前 0 例）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R8 | open | t123 | scripts/grammar/drill-ledger.ts:80-103、check-progress-ids.ts:62 | 曾作为别名目标的题，在 append-only 台账下无法再退役。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R9 | open | quick | src/lib/expressions-more.ts:150 | 带程度副词的变体（ma très haute considération、ma considération très distinguée）判 wrong，和已收录的 plus haute 口径略不一致。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R10 | open | quick | present、negation×2、passe-compose、futur 既有自动题 | 另 5 道自动题缺标点前空格（同 pr53-R6），可按新台账机制保留原 ID 补空格。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R11 | open | t123 | src/store/types.ts:508 hasAnyProgress；跨标签合并 | hasAnyProgress 字段清单不含 gramSkip；跨标签合并可能不带回本标签的 skip（后者未复核）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
-| run_384b45-R12 | open | t123 | src/lib/communication-schema.ts:18 | 交际内置短语 id 按位置序号生成，插入或调序会错配进度键（未深入证实）。 | run_384b45、PR #PRNUM | 2026-12-14 | — |
+| run_384b45-R3 | open | quick | src/store/grammar-skip.ts editedSkips | 自有题只改标点时没有补写新句面的 legacyDrillId，旧客户端不再跳过这道题。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R4 | open | t123 | src/lib/drill-id.ts drillId | 缓存的 atlas 是旧版（无 id）时，skipDrill 对内置题写入 content id，旧客户端不认。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R5 | open | t123 | src/sync/merge.ts:482 | gramSkip 合并按字典序截到 5000 条，达到上限时丢的是字典序末尾的键而非最旧的键（按时间淘汰需记录时间，涉及数据格式）。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R6 | open | quick | scripts/grammar/auto-examples.ts restore | restore 遇到 c/o 以外的自动题会抛错。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R7 | open | quick | src/lib/drill-id.ts:11 | markPunctuation 的单引号配对正则是贪婪匹配，ASCII 引号加省音空格组合时身份会漂移（全库目前 0 例）。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R8 | open | t123 | scripts/grammar/drill-ledger.ts:80-103、check-progress-ids.ts:62 | 曾作为别名目标的题，在 append-only 台账下无法再退役。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R9 | open | quick | src/lib/expressions-more.ts:150 | 带程度副词的变体（ma très haute considération、ma considération très distinguée）判 wrong，和已收录的 plus haute 口径略不一致。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R10 | open | quick | present、negation×2、passe-compose、futur 既有自动题 | 另 5 道自动题缺标点前空格（同 pr53-R6），可按新台账机制保留原 ID 补空格。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R11 | open | t123 | src/store/types.ts:508 hasAnyProgress；跨标签合并 | hasAnyProgress 字段清单不含 gramSkip；跨标签合并可能不带回本标签的 skip（后者未复核）。 | run_384b45、PR #66 | 2026-12-14 | — |
+| run_384b45-R12 | open | t123 | src/lib/communication-schema.ts:18 | 交际内置短语 id 按位置序号生成，插入或调序会错配进度键（未深入证实）。 | run_384b45、PR #66 | 2026-12-14 | — |
