@@ -1,3 +1,4 @@
+import { indicativeDistractors } from "./morphology.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -1500,86 +1501,6 @@ test("syntax-2 coverage batch: legal variants are never distractors, suffix-gend
   assert.equal(brittany.length, 1, "reviewed il arrive que drill");
   assert.equal(brittany[0].ans, "fasse");
   assert.deepEqual([...brittany[0].o].sort(), ["faire", "faisant", "fasse"]);
-  // General property, for every il arrive que choice drill of the rule whose blank is the verb of the que-clause
-  // (the answer contains a subjunctive form): the indicative form that agrees with the same subject is the legal
-  // variant in the simple and compound tenses checked below. No distractor may be rejected on the grounds of mood.
-  // A form that differs from the answer only in person is not a fair distractor either (GEN-SPEC, drill format: it can be ruled
-  // out at a glance); the person-leak assertion in the batch's contract test covers that.
-  const INDICATIVE: Tense[] = ["pres", "imp", "fut"];
-  const PERSONS = [0, 1, 2, 3, 4, 5];
-  const taught = Object.values(
-    (JSON.parse(readFileSync("data/conjugations.json", "utf8")) as { entries: Record<string, { inf: string }> }).entries,
-  ).flatMap((entry) => {
-    const c = conjugate(entry.inf);
-    if (!c) return [];
-    const at = (t: Tense, p: number) => [c.forms[t][p], ...(c.alt?.[`${t}:${p}`] ?? [])].filter(Boolean);
-    return [{ inf: c.inf, pp: new Set(["", "e", "s", "es"].map((end) => c.pp + end)), at }];
-  });
-  const auxiliaries = taught.filter((v) => v.inf === "avoir" || v.inf === "être");
-  const auxiliaryForms = new Set(auxiliaries.flatMap((v) => [
-    v.inf,
-    ...PERSONS.flatMap((p) => [...v.at("subj", p), ...INDICATIVE.flatMap((t) => v.at(t, p))]),
-  ]));
-  const words = (form: string) => form.toLowerCase().split(/[\s'’-]+/u).filter(Boolean);
-  const indicativeDistractors = (d: { s: string; b: [number, number]; ans: string; o: string[] }) => {
-    const head = ARRIVE_QUE.exec(d.s);
-    if (!head || d.b[0] < head.index + head[0].length) return { verbs: [] as string[], bad: [] as string[] };
-    const answer = words(d.ans);
-    // Persons the answer's subjunctive form stands for, then its verb(s): the conjugated one and, in a compound
-    // form, the verb of the past participle (« ait oublié » → avoir and oublier).
-    const persons = PERSONS.filter((p) => taught.some((v) => answer.some((w) => v.at("subj", p).includes(w))));
-    const verbs = taught.filter(
-      (v) => persons.length > 0 && answer.some((w) => v.pp.has(w) || persons.some((p) => v.at("subj", p).includes(w))),
-    );
-    const isIndicative = (v: (typeof taught)[number], w: string) =>
-      persons.some((p) => !v.at("subj", p).includes(w) && INDICATIVE.some((t) => v.at(t, p).includes(w)));
-    const legalIndicative = (opt: string) => {
-      const tokens = words(opt);
-      // In « ont été », avoir carries the person even though the answer « soient » only names être.
-      // Check the pair together: « fait » in « ont fait » is not a third-person singular present.
-      const aux = tokens.find((w, i) => auxiliaryForms.has(w) && verbs.some((v) => v.pp.has(tokens[i + 1])));
-      if (aux) return auxiliaries.some((v) => isIndicative(v, aux));
-      return tokens.some((w) => verbs.some((v) => isIndicative(v, w)));
-    };
-    return {
-      verbs: verbs.map((v) => v.inf),
-      bad: d.o.filter((opt) => opt !== d.ans && legalIndicative(opt)),
-    };
-  };
-  const probe = (s: string, ans: string, o: string[]) => {
-    const at = s.indexOf(ans);
-    return indicativeDistractors({ s, b: [at, at + ans.length], ans, o });
-  };
-  // The check must catch the forms that were once distractors here, and accept legal new drills.
-  assert.deepEqual(
-    probe("En Bretagne, même en juillet, il arrive qu'il fasse frais le soir.", "fasse", ["fasse", "fait", "fera", "faisait", "a fait", "faire", "font"]).bad,
-    ["fait", "fera", "faisait", "a fait"],
-  );
-  assert.deepEqual(
-    probe("Il arrive que les trains soient retardés.", "soient", ["soient", "sont", "seront", "étaient"]).bad,
-    ["sont", "seront", "étaient"],
-  );
-  assert.deepEqual(
-    probe("Il arrivait que les trains soient retardés.", "soient", ["soient", "ont été", "avaient été"]).bad,
-    ["ont été", "avaient été"],
-  );
-  assert.deepEqual(
-    probe("Il arrive qu'il fasse froid.", "fasse", ["fasse", "aura fait", "ont fait", "avaient fait", "avoir fait", "ait fait"]).bad,
-    ["aura fait"],
-  );
-  assert.deepEqual(
-    probe("Il arrive que les trains soient retardés.", "soient", ["soient", "soit", "est", "être", "étant"]),
-    { verbs: ["être"], bad: [] },
-  );
-  assert.deepEqual(
-    probe("Il arrivait que le directeur ait passé la nuit au bureau.", "ait passé", ["ait passé", "a passé", "avait passé", "passait", "avoir passé", "ont passé"]),
-    { verbs: ["avoir", "passer"], bad: ["a passé", "avait passé", "passait"] },
-  );
-  // A verb whose subjunctive and indicative share a form: the plural is wrong by agreement, not an indicative variant.
-  assert.deepEqual(
-    probe("Parfois, il arrive que le bus passe sans s'arrêter.", "passe", ["passe", "passent", "passer", "passant", "passera"]),
-    { verbs: ["passer"], bad: ["passera"] },
-  );
   assert.deepEqual(indicativeDistractors(brittany[0]).verbs, ["faire"], "the reviewed drill is covered by the general check");
   for (const d of arrive) {
     assert.deepEqual(indicativeDistractors(d).bad, [], `indicative form used as a distractor: ${d.s}`);
@@ -1972,18 +1893,8 @@ test("pronoun-5a coverage batch: complete contracts, locked nomination pools, dr
   const poPt = data.points.find((p) => p.id === "pronoms-objet")!;
   const yenPt = data.points.find((p) => p.id === "y-en")!;
   const dpPt = data.points.find((p) => p.id === "double-pronoms")!;
-  for (const d of poPt.drills) {
-    if (d.g === "obj-generic-ca" && d.k === "c") {
-      for (const forbidden of ["je l'aime", "les détestent", "l'adorons"]) {
-        assert.ok(!d.o.includes(forbidden), `pronoms-objet legal variant ${forbidden} must not be distractor in ${d.s}`);
-      }
-    }
-  }
   for (const d of yenPt.drills) {
     if (d.k === "c") {
-      for (const forbidden of ["j'y irai", "j'y irais", "j'en ai rêvé"]) {
-        assert.ok(!d.o.includes(forbidden), `y-en legal variant ${forbidden} must not be distractor in ${d.s}`);
-      }
       if (d.o.includes("j'y en achète")) {
         assert.ok(
           d.s.slice(d.b[1]).includes("là-bas") && (d.e?.["j'y en achète"] ?? "").includes("là-bas"),
@@ -2488,25 +2399,6 @@ test("preposition-8d coverage batch (adverbes, mots-confondus): contracts, locke
         assert.ok(typeof d.e?.[opt] === "string" && d.e[opt].trim().length > 0, `${id}: missing distractor explanation for ${d.s} / ${opt}`);
       }
     }
-  }
-
-  // Legal variants (dated, literary, spoken, emphatic) are never distractors in Batch 8d points.
-  const advChoices = pointById("adverbes").drills.filter((d) => d.k === "c");
-  for (const d of advChoices) {
-    const ans = d.s.slice(d.b[0], d.b[1]);
-    const distractors = d.o.filter((opt) => opt !== ans);
-    for (const forbidden of ["vitement", "l'ai partout cherché", "ai aimé beaucoup"]) {
-      assert.ok(!distractors.includes(forbidden), `adverbes: legal variant ${forbidden} used as distractor in ${d.s}`);
-    }
-    if (d.s.startsWith("Peut-être")) {
-      assert.ok(!distractors.some((opt) => /^il\s+viendra$/i.test(opt)), `adverbes: spoken Peut-être il viendra used as distractor in ${d.s}`);
-    }
-  }
-  const mcChoices = pointById("mots-confondus").drills.filter((d) => d.k === "c");
-  for (const d of mcChoices) {
-    const ans = d.s.slice(d.b[0], d.b[1]);
-    const distractors = d.o.filter((opt) => opt !== ans);
-    assert.ok(!distractors.includes("tout le jour"), `mots-confondus: attested tout le jour used as distractor in ${d.s}`);
   }
 
   // Related whitelist: exact tail-appends and every appended partner is actually used by a cross topic.
@@ -3289,54 +3181,20 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
   // Legal variants never appear as distractors or fix-drill errors
   for (const d of relPt.drills) {
     if (d.g === "rel-ou-time") {
-      if (d.k === "c" && d.s.slice(d.b[0], d.b[1]) === "où") {
-        assert.equal(d.o.includes("que"), false, `time noun que must not be distractor: ${d.s}`);
-      }
       if (d.k === "f" && d.r.length > 0) {
         assert.notEqual(d.s.slice(d.b[0], d.b[1]), "que", `time noun que must not be fix error: ${d.s}`);
       }
       assert.doesNotMatch(d.y ?? "", /不用[^。]*que|不说[^。]*que/u, `time noun y must not ban literary que: ${d.s}`);
     }
     if (d.g === "rel-fois-que-and-ce-preview" && /première fois|dernière fois/i.test(d.s)) {
-      if (d.k === "c") assert.equal(d.o.includes("où"), false, `première/dernière fois où must not be distractor: ${d.s}`);
       if (d.k === "f" && d.r.length > 0) assert.notEqual(d.s.slice(d.b[0], d.b[1]), "où");
     }
   }
   for (const d of rcPt.drills) {
-    if (d.g === "rc-person-vs-thing" && d.k === "c") {
-      const ans = d.s.slice(d.b[0], d.b[1]);
-      if (ans === "lesquels" || ans === "laquelle" || ans === "lequel") {
-        if (/les amis|collègue|professeur|voisin|chirurgien/i.test(d.s)) {
-          assert.equal(d.o.includes("qui"), false, `human prep variant qui must not be distractor: ${d.s}`);
-        }
-      }
-      if (ans === "de qui") assert.equal(d.o.includes("duquel"), false, `human à côté duquel must not be distractor: ${d.s}`);
-    }
-    if (d.g === "rc-ce-qui-que-dont" && d.k === "c" && /se passe|reste/.test(d.s)) {
-      assert.equal(d.o.includes("ce qu'il"), false, `ce qu'il se passe/reste must not be distractor: ${d.s}`);
-      assert.equal(d.o.includes("ce qu'il se passe"), false);
-    }
-    if (d.g === "rc-indirect-q-quoi") {
-      if (d.k === "c") {
-        const ans = d.s.slice(d.b[0], d.b[1]);
-        if (ans === "à quoi") assert.equal(d.o.includes("ce à quoi"), false, `indirect q ce à quoi must not be distractor: ${d.s}`);
-        if (ans === "de quoi") assert.equal(d.o.includes("ce dont"), false, `indirect q ce dont must not be distractor: ${d.s}`);
-      }
-    }
-    if (d.g === "rc-chez-lequel" && d.k === "c") {
-      assert.equal(d.o.includes("chez lequel"), false, `chez lequel must not be distractor: ${d.s}`);
-    }
     if (d.g === "rc-parmi-entre-lesquels") {
-      if (d.k === "c") {
-        assert.equal(d.o.includes("eux"), false, `parmi eux must not be distractor: ${d.s}`);
-        assert.equal(d.o.includes("entre qui"), false, `entre qui must not be distractor: ${d.s}`);
-      }
       if (d.k === "f" && d.r.length > 0) {
         assert.notEqual(d.s.slice(d.b[0], d.b[1]), "entre qui", `entre qui must not be fix error: ${d.s}`);
       }
-    }
-    if (d.g === "rc-ou-vs-dans-lequel" && d.k === "c" && /atelier|contexte|cadre/.test(d.s)) {
-      assert.equal(d.o.includes("où") && d.o.includes("dans lequel"), false, `où / dans lequel must not oppose each other: ${d.s}`);
     }
   }
 
@@ -3717,7 +3575,6 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     const negVa = pron.drills.find((d) => d.k === "c" && d.s === "La pluie redouble dehors : ne t'en va pas sans ton imperméable !");
     assert.ok(negVa && negVa.k === "c", "R1: missing ne t'en va pas drill");
     assert.ok(negVa.s.slice(negVa.b[1]).trimStart().startsWith("pas"), "R1: pas must remain visible outside blank");
-    assert.ok(!pa.drills.some((d) => d.k === "c" && d.o.includes("il s'interdit")), "R1: il s'interdit must not be a distractor");
     // R2: prévenus drill does not reject legal se sont vu prévenir; pa-se-voir has direct-patient vu invariable drill
     const prevDrill = pa.drills.find((d) => d.k === "c" && d.s.includes("les randonneurs ont été prévenus"));
     assert.ok(prevDrill && prevDrill.k === "c" && !prevDrill.o.includes("se sont vu prévenir"), "R2: se sont vu prévenir must not be distractor");
@@ -3739,7 +3596,6 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     // R15: fait s'évanouir is a correct-sentence fix drill (never penalizing literary faire évanouir as distractor)
     const evanDrill = pron.drills.find((d) => d.s.includes("a fait s'évanouir deux spectatrices"));
     assert.ok(evanDrill && evanDrill.k === "f" && evanDrill.r.length === 0, "R15: faire s'évanouir must be r=[] fix drill");
-    assert.ok(!pron.drills.some((d) => d.k === "c" && d.o.includes("évanouir")), "R15: literary évanouir must not be a distractor");
     // R17: douter drill distractors stay within douter / se douter forms (no unrelated verbs)
     const douteDrill = pron.drills.find((d) => d.k === "c" && d.s.includes("la journaliste doute sérieusement"));
     assert.ok(
@@ -3753,18 +3609,6 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     );
   }
 
-  // Legal variants ruled acceptable must never be distractors (D5, D7, D14, D15, D16, D18)
-  for (const d of pointById("pronominaux").drills) {
-    if (d.k !== "c") continue;
-    const ans = d.s.slice(d.b[0], d.b[1]);
-    const distractors = d.o.filter((opt) => opt !== ans);
-    for (const opt of distractors) {
-      assert.doesNotMatch(opt, /s'est en allé|s'est en allée|se sont en allé/i, `D14 colloquial s'est en allé as distractor in ${d.s}`);
-      assert.doesNotMatch(opt, /rapp(?:elle|elles|elons|elez|ellent|eler|elé)\s+d(?:e\b|')/i, `D5 se rappeler de as distractor in ${d.s}`);
-      assert.doesNotMatch(opt, /^Assois-toi$|^Assoyez-vous$/i, `legal Assois-toi/Assoyez-vous as distractor in ${d.s}`);
-      assert.doesNotMatch(opt, /^fait s'asseoir$|^fait se taire$/i, `D15 faire + se as distractor in ${d.s}`);
-    }
-  }
   assert.equal(
     pointById("passif-autres").drills.some(
       (d) => d.s === "La projection du documentaire sera suivie par un débat avec la réalisatrice.",
@@ -3772,15 +3616,6 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     false,
     "D7: old drill penalizing legal « suivie par un débat » must stay dropped",
   );
-  for (const d of pointById("passif-autres").drills) {
-    if (d.k !== "c") continue;
-    const ans = d.s.slice(d.b[0], d.b[1]);
-    const distractors = d.o.filter((opt) => opt !== ans);
-    for (const opt of distractors) {
-      assert.doesNotMatch(opt, /^On a été cambriolé/i, `D16 legal patient on passive as distractor in ${d.s}`);
-    }
-  }
-
   // Batch 5d cross-link signatures lock
   const expectedCross5d: Record<string, [string, ...string[]]> = {
     "causative-pronominal-drop-se": ["causatif#caus-pronominal-drop-se", "pronominaux#pron-se-faire-invar"],

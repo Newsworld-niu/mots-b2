@@ -1,0 +1,21 @@
+[
+  {"point":"pronoms-objet","tag":"obj-generic-ca","form":"^(je l'aime|les détestent|l'adorons)$","allOptions":true,"source":"data/grammar/coverage/pronoms-objet.json"},
+  {"point":"y-en","form":"^(j'y irais?|j'en ai rêvé)$","allOptions":true,"source":"data/grammar/coverage/y-en.json"},
+  {"point":"adverbes","form":"^(vitement|l'ai partout cherché|ai aimé beaucoup)$","source":"data/grammar/coverage/adverbes.json"},
+  {"point":"adverbes","form":"^il\\s+viendra$","stem":"^Peut-être","source":"data/grammar/coverage/adverbes.json"},
+  {"point":"mots-confondus","form":"^tout le jour$","source":"data/grammar/coverage/mots-confondus.json"},
+  {"point":"relatifs","tag":"rel-ou-time","form":"^que$","answer":"^où$","source":"data/grammar/coverage/relatifs.json"},
+  {"point":"relatifs","tag":"rel-fois-que-and-ce-preview","form":"^où$","stem":"première fois|dernière fois","allOptions":true,"source":"data/grammar/coverage/relatifs.json"},
+  {"point":"relatifs-composes","tag":"rc-person-vs-thing","form":"^qui$","answer":"^(lesquels|laquelle|lequel)$","stem":"les amis|collègue|professeur|voisin|chirurgien","source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-person-vs-thing","form":"^duquel$","answer":"^de qui$","source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-ce-qui-que-dont","form":"^ce qu'il( se passe)?$","stem":"se passe|reste","allOptions":true,"source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-indirect-q-quoi","form":"^ce à quoi$","answer":"^à quoi$","source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-indirect-q-quoi","form":"^ce dont$","answer":"^de quoi$","source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-chez-lequel","form":"^chez lequel$","allOptions":true,"source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-parmi-entre-lesquels","form":"^(eux|entre qui)$","allOptions":true,"source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"relatifs-composes","tag":"rc-ou-vs-dans-lequel","form":"^où$","stem":"atelier|contexte|cadre","companion":"dans lequel","allOptions":true,"source":"data/grammar/coverage/relatifs-composes.json"},
+  {"point":"pronominaux","form":"s'est en allée?|se sont en allé|rapp(?:elle|elles|elons|elez|ellent|eler|elé)\\s+d(?:e\\b|')|^Assois-toi$|^Assoyez-vous$|^fait s'asseoir$|^fait se taire$","source":"data/grammar/coverage/pronominaux.json"},
+  {"point":"passif-autres","form":"^On a été cambriolé","source":"data/grammar/coverage/passif-autres.json"},
+  {"point":"passif-autres","form":"^il s'interdit$","allOptions":true,"source":"data/grammar/coverage/passif-autres.json"},
+  {"point":"pronominaux","form":"^évanouir$","allOptions":true,"source":"data/grammar/coverage/pronominaux.json"}
+]

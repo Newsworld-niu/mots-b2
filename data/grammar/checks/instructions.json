@@ -1,0 +1,39 @@
+{
+  "anteriorite:z6s6ja": {
+    "cue": "Après 开头",
+    "starts": "Après",
+    "source": "run_3e3b25-R10"
+  },
+  "anteriorite:35kwq4": {
+    "cue": "Une fois que 开头",
+    "starts": "Une fois que",
+    "source": "run_3e3b25-R10"
+  },
+  "anteriorite:1tryadw": {
+    "cue": "Après 开头",
+    "starts": "Après",
+    "source": "run_3e3b25-R10"
+  },
+  "anteriorite:1o4lemn": {
+    "cue": "Après 开头",
+    "starts": "Après",
+    "source": "run_3e3b25-R10"
+  },
+  "futur-anterieur:1wde9n8": {
+    "cue": "先将来时",
+    "tense": "fut",
+    "compound": true,
+    "source": "run_3e3b25-R10"
+  },
+  "futur-anterieur:1j0vo2u": {
+    "cue": "用先将来时",
+    "tense": "fut",
+    "compound": true,
+    "source": "data/grammar/coverage/futur-anterieur.json"
+  },
+  "negation-nuances:nwao6s": {
+    "cue": "带无否定意义的 ne",
+    "structure": "expletive",
+    "source": "data/grammar/coverage/subj-indicatif.json"
+  }
+}
