@@ -81,6 +81,9 @@ export function analyze(input: string): Analysis[] {
   for (const token of value.matchAll(/\p{L}+/gu)) {
     const prefix = value.slice(0, token.index);
     if (!clitics.test(prefix)) continue;
+    // A rival read directly from the options must obey the same elision
+    // constraints as a generated inflection.
+    if (/(?:ce |[cl]')$/.test(prefix) && !withPrefix(prefix, token[0]).includes(prefix + token[0])) continue;
     const suffix = value.slice(token.index! + token[0].length);
     const tail = suffix.replace(/^-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles)(?= |$)/, "");
     if (tail && !tail.startsWith(" ")) continue;
@@ -103,19 +106,23 @@ export function analyze(input: string): Analysis[] {
   return result;
 }
 
-export function withPrefix(prefix: string, word: string) {
+function expandedPrefix(prefix: string) {
+  return prefix.replace(/\b([jnstmc])'/g, "$1e ");
+}
+export function withPrefix(prefix: string, word: string): string[] {
   const vowel = startsWithFrenchVowel(word.split(/[ -]/)[0]);
-  const full = prefix.replace(/([jnstm])'$/, "$1e ");
-  if (/[lc]'$/.test(prefix)) return prefix + word;
-  return (vowel ? full.replace(/(^| )([jnstm])e $/, "$1$2'") : full) + word;
+  // An elided object gives no evidence for choosing le over la or vice versa.
+  if (/l'$/.test(prefix) && !vowel) return [];
+  const full = prefix.replace(/([jnstmc])'$/, "$1e ");
+  return [(vowel ? full.replace(/(^| )([jnstmc])e $/, "$1$2'") : full) + word];
 }
 export function inflections(m: Analysis, tense: Tense) {
-  return forms(m.finite, tense, m.person).map((w) => withPrefix(m.prefix, w + m.suffix));
+  return forms(m.finite, tense, m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix));
 }
 export function alternateSpellings(m: Analysis) {
   return forms(m.finite, m.tense, m.person)
     .filter((w) => w !== m.word && !are1990OrthographyVariants(m.word, w))
-    .map((w) => withPrefix(m.prefix, w + m.suffix));
+    .flatMap((w) => withPrefix(m.prefix, w + m.suffix));
 }
 export function auxiliariesOnly(value: string) {
   return participles.has(value.split(/[ ,]/)[0]);
@@ -124,7 +131,7 @@ export function auxiliariesOnly(value: string) {
 export function futureAlternatives(m: Analysis, before: string) {
   if (m.tense !== "fut") return [];
   if (m.participle)
-    return forms(m.verb, "fut", m.person).map((w) => withPrefix(m.prefix, w + (m.middle ? " " + m.middle.trim() : "")));
+    return forms(m.verb, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + (m.middle ? " " + m.middle.trim() : "")));
   const reflexive =
     /(?:^|[ '])(?:me |te |se |[mst]'|nous |vous )$/.test(m.prefix.replace(subject, "")) ||
     /(?:^|[ '])(?:me |te |se |[mst]')$/.test(before);
@@ -134,7 +141,7 @@ export function futureAlternatives(m: Analysis, before: string) {
     const etre = aux.i === "être";
     if (reflexive ? !etre : !m.verb.a.includes(etre ? "e" : "a")) return [];
     const pp = etre ? agree(m.verb, feminine, plural) : m.verb.pp;
-    return forms(aux, "fut", m.person).map((w) => withPrefix(m.prefix, w + m.suffix + " " + pp));
+    return forms(aux, "fut", m.person).flatMap((w) => withPrefix(m.prefix, w + m.suffix + " " + pp));
   });
 }
 
@@ -150,7 +157,7 @@ export function samePredicate(a: Analysis, b: Analysis) {
   return (
     a.person === b.person &&
     a.verb.i === b.verb.i &&
-    a.prefix.replace(/([jnstm])e |([jnstm])'/g, "$1$2") === b.prefix.replace(/([jnstm])e |([jnstm])'/g, "$1$2")
+    expandedPrefix(a.prefix) === expandedPrefix(b.prefix)
   );
 }
 export function indicativeDistractors(d: { s: string; b: [number, number]; ans: string; o: string[] }) {

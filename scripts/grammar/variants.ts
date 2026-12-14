@@ -62,7 +62,7 @@ export const rules = readJson<Rule[]>("data/grammar/checks/rules.json").map((rul
   assert.ok(rule.id && rule.trigger && Number.isInteger(rule.version) && rule.version > 0);
   assert.ok(/^G[1-5]$/.test(rule.category), rule.category);
   if (rule.generate === "equivalent") assert.ok(rule.forms && rule.forms.length >= 2);
-  return { ...rule, pattern: new RegExp(rule.trigger, "iu") };
+  return { ...rule, pattern: new RegExp(rule.trigger, "giu") };
 });
 assert.equal(new Set(rules.map((r) => r.id)).size, rules.length);
 const proof = new Map(samples.map((s) => [s.id, new Set(s.right.map(keyOf))]));
@@ -120,6 +120,10 @@ function permitted(q: Question, value: string, instruction?: Instruction) {
   return true;
 }
 
+function negativeClause(text: string) {
+  return /(?:^|[ '])(?:ne |n')/.test(text) && negative.test(text);
+}
+
 function expletive(before: string, value: string, after: string, ms: Analysis[]) {
   if (
     /(?:^|[ '])(?:ne |n')\s*(?:(?:se|te|me|le|la|les|lui|nous|vous|y|en) )*$/.test(before) ||
@@ -134,8 +138,8 @@ function expletive(before: string, value: string, after: string, ms: Analysis[])
   const group = value.slice(subject.length);
   const hasNe = /^(?:ne |n')/.test(group);
   if (hasNe && /\bqu(?:e |')/.test(group + " " + after)) return [];
-  const changed = hasNe ? group.replace(/^(?:ne |n')/, "") : withPrefix("ne ", group);
-  return [withPrefix(left, changed)];
+  const changed = hasNe ? [group.replace(/^(?:ne |n')/, "")] : withPrefix("ne ", group);
+  return changed.flatMap((form) => withPrefix(left, form));
 }
 
 function inversion(value: string) {
@@ -220,6 +224,7 @@ function generate(rule: Rule, before: string, value: string, after: string, ms: 
     case "expletive":
       return expletive(before, value, after, ms);
     case "inversion":
+      if (before.trim() === "encore" && /^(?:faut-il|il faut)(?: |$)/.test(value)) return [];
       return inversion(value);
     case "causative":
       return /^(?:se |s')\p{L}+(?:er|ir|re)$/u.test(value) ? [value.replace(/^(?:se |s')/, "")] : [];
@@ -275,6 +280,8 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
   const original = q.shown && normAnswer(q.shown);
   const rivals = [...distractors, ...(original ? [original] : []), ...answers];
   const supported = new Set(proof.get(q.id));
+  supported.add(answers[0]);
+  const generated = new Map<string, Set<string>>();
   let analyzed = false;
   for (const value of answers) {
     if (!permitted(q, value, instruction)) add("instruction", "instruction", value);
@@ -282,7 +289,9 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
     const ms = analyze(value).filter((m) => person < 0 || m.person === person);
     if (ms.length) analyzed = true;
     for (const rule of rules) {
-      if (!rule.pattern.test(rule.generate === "equivalent" ? context : before)) continue;
+      const scope = rule.generate === "equivalent" ? context : before;
+      const trigger = [...scope.matchAll(rule.pattern)].at(-1);
+      if (!trigger) continue;
       if (
         rule.generate === "agreement" &&
         (/\b(?:madame|monsieur|mesdames|messieurs|heureux|heureuse|désolé|désolée|chers|chères)(?: |,|$)/iu.test(
@@ -294,8 +303,17 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
         continue;
       let readings = ms;
       if (["mood", "future", "scheduled", "expletive"].includes(rule.generate)) {
-        const tail = before.split(rule.pattern).at(-1)!;
+        const tail = before.slice(trigger.index + trigger[0].length);
         if (/(?:[,;:]|\bqu(?:e |')|\bqui )/.test(tail)) continue;
+        if (rule.generate === "expletive") {
+          const main = before.slice(0, trigger.index).split(",").at(-1)!;
+          if (trigger[0].startsWith("sans ")) {
+            if (!negativeClause(main) && !/^(?:personne|rien|aucune?s?)\b/.test(tail)) continue;
+          } else if (/^(?:peur|crainte|crai|redout)/.test(trigger[0]) && negativeClause(main)) continue;
+        }
+        if (rule.generate === "future" && trigger[0].startsWith("tant ")) {
+          if (!negativeClause(tail + value + " " + after.split(",")[0])) continue;
+        }
         // An overt noun subject, or relative qui with a noun antecedent,
         // cannot select first-person forms homographic with the third person.
         if (person < 0 && (tail.trim() || /qui $/.test(before)) && !/^(?:je |j'|tu |nous |vous )/.test(value)) {
@@ -307,7 +325,8 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
         if (!form || form === value) continue;
         analyzed = true;
         if (!permitted(q, form, instruction)) continue;
-        supported.add(form);
+        if (!generated.has(value)) generated.set(value, new Set());
+        generated.get(value)!.add(form);
         if (distractors.has(form)) add(rule.id, "distractor", form, rule.version);
         if (q.kind === "error") {
           // The indexed option is being called wrong. An admissible
@@ -318,6 +337,11 @@ export function inspect(q: Question, instruction = instructionFor(q)) {
           add(rule.id, "missing", form, rule.version);
       }
     }
+  }
+  // Set iteration visits newly added forms too. Only edges reachable from
+  // independent evidence or the primary answer can support an alternative.
+  for (const seed of supported) {
+    for (const form of generated.get(seed) ?? []) supported.add(form);
   }
   for (const form of answers.slice(1)) if (!supported.has(form)) add("evidence", "unsupported", form);
   const checkSpacing = (text: string, prefix: string) => {

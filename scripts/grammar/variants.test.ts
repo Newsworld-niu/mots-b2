@@ -21,6 +21,76 @@ function make(before: string, answer: string, after = ".", options?: string[], h
   );
 }
 
+test("superlatives require an article and a relative clause", () => {
+  for (const q of [
+    make("Je parle plus fort parce que la salle ", "est", " très bruyante.", ["soit", "ait été"]),
+    make("Parle moins fort parce que le bébé ", "dort", " encore."),
+    make("Il est le plus heureux parce qu'il ", "est", " libre."),
+    make("Il le soupçonne seulement parce qu'il ", "est", " absent."),
+  ]) assert.deepEqual(inspect(q).hits, [], q.stem);
+});
+
+test("mood changes elide ce in both directions without guessing the gender of l'", () => {
+  const hits = inspect(make("Il semble que ", "ce soit", " vrai.", ["c'est", "c'était", "ce est"])).hits;
+  assert.deepEqual(hits.map((h) => [h.rule, h.direction, h.form]), [
+    ["seems", "distractor", "c'est"],
+    ["seems", "distractor", "c'était"],
+  ]);
+  for (const [input, expected] of [["c'est", "ce soit"], ["ce soit", "c'est"]]) {
+    const typed = inspect(make("Je ne crois pas que ", input, " vrai."));
+    assert.deepEqual(typed.hits.map((h) => [h.direction, h.form]), [["missing", expected]]);
+  }
+  assert.deepEqual(inspect(make("Je ne pense pas qu'il ", "l'est")).hits, []);
+  assert.deepEqual(inspect(make("Je ne pense pas qu'il ", "l'est", ".", ["l'soit"])).hits, []);
+});
+
+test("evidence starts at normalized primary answers and cannot come from disconnected cycles", () => {
+  const unsupported = (answers: string[]) =>
+    inspect({ ...make("Avant qu'il ", answers[0], " nuit."), answers }).hits
+      .filter((h) => h.direction === "unsupported")
+      .map((h) => h.form);
+  assert.deepEqual(unsupported(["L'amour", "l’amour"]), []);
+  assert.deepEqual(unsupported(["Étant", "étant"]), []);
+  assert.deepEqual(unsupported(["fasse", "parte", "ne parte"]), ["parte", "ne parte"]);
+  const q = make("Avant que tu ", "sois venu");
+  const chain = inspect({ ...q, answers: ["sois venu", "ne sois venue", "sois venue"] });
+  assert.deepEqual(chain.hits.filter((h) => h.direction === "unsupported"), []);
+});
+
+test("expletive ne distinguishes negative fear and the licensed sans que contexts", () => {
+  for (const q of [
+    make("Il n'a pas peur qu'il ", "vienne"),
+    make("Elle part sans qu'il ", "vienne"),
+    make("Il travaille sans que nous ", "ayons", " à intervenir."),
+    make("Il part sans que l'utilisateur ", "perde", " ses fichiers."),
+  ]) assert.deepEqual(inspect(q).hits, [], q.stem);
+  for (const before of ["On ne peut pas partir sans qu'il ", "Elle part sans que personne ", "Sans qu'aucun témoin "])
+    assert.ok(inspect(make(before, "vienne")).hits.some((h) => h.form === "ne vienne"), before);
+});
+
+test("simultaneous pendant que and affirmative tant que do not imply anteriority", () => {
+  for (const before of ["Tant que vous ", "Pendant que vous "])
+    assert.deepEqual(inspect(make(before, "suivrez", " ce traitement, vous resterez ici.")).hits, []);
+  assert.ok(inspect(make("Tant que tu ", "n'auras pas fini")).hits.some((h) => h.form === "ne finiras pas"));
+  assert.ok(inspect(make("Quand il viendra, dès que tu ", "auras fini")).hits.some((h) => h.form === "finiras"));
+});
+
+test("inversion respects punctuation and fixed encore faut-il", () => {
+  assert.deepEqual(inspect(make("Ainsi, ", "on a pu", " réduire les coûts.")).hits, []);
+  assert.deepEqual(inspect(make("Encore ", "faut-il", " que les élus l'approuvent.", ["il faut"])).hits, []);
+  assert.ok(inspect(make("Ainsi ", "a-t-on pu")).hits.some((h) => h.form === "on a pu"));
+});
+
+test("memory alternatives require an indirect question, not a cleft", () => {
+  assert.deepEqual(inspect(make("", "Ce dont", " ils se souviennent, c'est de sa voix.")).hits, []);
+  assert.ok(inspect(make("Dis-moi ", "ce dont", " tu te souviens.")).hits.some((h) => h.form === "de quoi"));
+});
+
+test("time relatives exclude fixed temporal conjunctions", () => {
+  assert.deepEqual(inspect(make("Patientez le temps ", "que", " la secrétaire imprime le document.")).hits, []);
+  assert.ok(inspect(make("Un jour ", "que", " nous marchions.")).hits.some((h) => h.form === "où"));
+});
+
 test("syntax-2: indicative alternatives preserve the subject, including auxiliaries", () => {
   const probe = (s: string, ans: string, o: string[]) => {
     const at = s.indexOf(ans);
