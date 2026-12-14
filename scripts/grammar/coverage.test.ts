@@ -2896,6 +2896,27 @@ test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, d
     };
     const humanItem = paContract.items.find((i) => i.id === "pa-human-subject-prefers-refl-recip");
     assert.ok(humanItem && humanItem.kind === "boundary", "R5: human-subject preference must be kind=boundary");
+    // R15: fait s'évanouir is a correct-sentence fix drill (never penalizing literary faire évanouir as distractor)
+    const evanDrill = pron.drills.find((d) => d.s.includes("a fait s'évanouir deux spectatrices"));
+    assert.ok(evanDrill && evanDrill.k === "f" && evanDrill.r.length === 0, "R15: faire s'évanouir must be r=[] fix drill");
+    assert.ok(!pron.drills.some((d) => d.k === "c" && d.o.includes("évanouir")), "R15: literary évanouir must not be a distractor");
+    // R16: se méfier de lui also accepts legal s'en méfient
+    const mefDrill = pron.drills.find((d) => d.k === "f" && d.s.includes("nos voisins se lui méfient"));
+    assert.ok(
+      mefDrill && mefDrill.k === "f" && mefDrill.r.includes("se méfient de lui") && mefDrill.r.includes("s'en méfient"),
+      "R16: se lui méfient fix drill must accept both se méfient de lui and s'en méfient",
+    );
+    // R17: douter drill distractors stay within douter / se douter forms (no unrelated verbs)
+    const douteDrill = pron.drills.find((d) => d.k === "c" && d.s.includes("la journaliste doute sérieusement"));
+    assert.ok(
+      douteDrill && douteDrill.k === "c" && douteDrill.o.every((opt) => /dout/i.test(opt)),
+      "R17: douter drill distractors must stay within douter/se douter forms",
+    );
+    const leveMainDrill = pron.drills.find((d) => d.k === "c" && d.s.includes("l'étudiant lève la main"));
+    assert.ok(
+      leveMainDrill && leveMainDrill.k === "c" && !leveMainDrill.o.includes("s'élève"),
+      "R17: lève la main drill must not use unrelated verb s'élève",
+    );
   }
 
   // Legal variants ruled acceptable must never be distractors (D5, D7, D14, D15, D16, D18)

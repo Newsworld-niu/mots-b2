@@ -141,7 +141,8 @@
         "En France, on mangent beaucoup de pain."
       ],
       "examples": [
-        "Dans ce laboratoire, {c:on} effectue plus de mille analyses par jour."
+        "Dans ce laboratoire, {c:on} effectue plus de mille analyses par jour.",
+        "{c:On} a volé ma voiture pendant la nuit."
       ],
       "drills": [
         { "s": "Cette année, dans cette région viticole, on ont vendangé dès la fin août." },
@@ -203,10 +204,11 @@
       "claim": "on 指「我们」时动词仍配第三人称单数，表语形容词或分词推荐按实指性数配合，物主限定词可用 notre / nos。",
       "cue": "表语形容词或分词推荐按实指性数配合",
       "examples": [
-        "Avec mes collègues, {c:on} est rest{a:és} calmes et {c:on} a fini {a:notre} rapport."
+        "Avec mes collègues, {c:on} est rest{a:és} calmes : {c:on} a fini {a:notre} rapport et rangé {a:nos} dossiers."
       ],
       "drills": [
-        { "s": "Samedi dernier, mes sœurs et moi, on est parties très tôt avec notre matériel de camping." }
+        { "s": "Samedi dernier, mes sœurs et moi, on est parties très tôt avec notre matériel de camping." },
+        { "s": "Samedi matin, mes amis et moi, on a préparé notre tente et nos sacs avant le départ en randonnée." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Accord avec le pronom on", "topic": "on 指代 nous 时的表语配合与物主限定词", "status": "unchecked" }
@@ -242,7 +244,8 @@
       "cue": "代动式被动常用于说明一般习惯、做法、规矩",
       "examples": [
         "Ce plat {c:se} mange froid.",
-        "En France, les demandes de passeport {c:se} déposent sur rendez-vous."
+        "En France, les demandes de passeport {c:se} déposent sur rendez-vous.",
+        "Autrefois, le blé {c:se} coupait à la faux dès le mois de juillet."
       ],
       "drills": [
         { "s": "Ce plat se mange froid." },
@@ -363,7 +366,7 @@
         { "s": "Il s'est fait voler son téléphone dans le métro." },
         { "s": "En traversant sans regarder, tu risques de te faire renverser par une voiture." },
         { "s": "Un dentiste lui a arraché une dent de sagesse hier." },
-        { "s": "Malgré le brouhaha de la cour, la conférencière parvient à se faire entendre de son auditoire." },
+        { "s": "Dans « Dans le métro bondé, Julien s'est fait voler son portefeuille sans rien remarquer », le contexte « sans rien remarquer » indique que « s'est fait voler » exprime un désagrément subi involontairement." },
         { "s": "Dans « Après trois mois d'efforts, la nouvelle directrice a réussi à se faire respecter de toute son équipe », la tournure « se faire respecter » exprime un résultat obtenu volontairement par ses efforts." },
         { "s": "Dans « Sur rendez-vous au garage, Paul s'est fait réparer sa voiture avant le départ », le contexte « sur rendez-vous » indique que « s'est fait réparer » exprime un service volontairement demandé à autrui." }
       ],
@@ -388,10 +391,12 @@
         "Il s'est fait volé son téléphone dans le métro."
       ],
       "examples": [
-        "Il {c:s'}est {v:fait} voler son téléphone dans le métro."
+        "Il {c:s'}est {v:fait} voler son téléphone dans le métro.",
+        "Il {c:s'}est {v:laissé} convaincre par ses amis."
       ],
       "drills": [
-        { "s": "Hier soir, Hugo s'est fait piraté son compte bancaire en cliquant sur un faux lien." }
+        { "s": "Hier soir, Hugo s'est fait piraté son compte bancaire en cliquant sur un faux lien." },
+        { "s": "Malgré ses six cents pages, ce roman policier se laisse lire très agréablement." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "se faire / se laisser 后接不定式结构", "status": "unchecked" }
@@ -407,11 +412,13 @@
       "cue": "情感类动词（se faire aimer / apprécier）常用 de",
       "examples": [
         "Grâce à sa bienveillance, cette professeure {c:se} {v:fait} aimer {p:de} ses élèves.",
-        "Il {c:s'}est {v:fait} arrêter {p:par} la police (ou : il a été arrêté {p:par} la police)."
+        "Il {c:s'}est {v:fait} arrêter {p:par} la police (ou : il a été arrêté {p:par} la police).",
+        "Il {c:s'}est {v:laissé} convaincre par ses amis."
       ],
       "drills": [
         { "s": "Grâce à son écoute attentive, cette directrice sait se faire apprécier de son équipe." },
-        { "s": "Dans ce quartier très animé, un visiteur peut facilement se faire comprendre par les commerçants." }
+        { "s": "Dans ce quartier très animé, un visiteur peut facilement se faire comprendre par les commerçants." },
+        { "s": "Il s'est laissé convaincre par ses amis." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire 后的施动者介词 par 与 de", "status": "unchecked" }
@@ -512,6 +519,7 @@
         "{c:On} m'a offert ce livre pour mon anniversaire.",
         "Lors de son arrivée, {c:on} lui a demandé sa carte d'identité.",
         "Pour son départ, {c:on} lui a remis une médaille d'honneur.",
+        "Ce tableau ancien {c:m'}a été offer{v:t} par ma grand-mère.",
         "La cheffe de projet {c:s'}est {v:vu} confier une nouvelle mission."
       ],
       "drills": [
@@ -554,11 +562,13 @@
       "claim": "直接宾语为人的动词（prévenir、inviter、féliciter、aider、informer qqn）可以人作标准 être 被动主语。",
       "cue": "直接宾语为人的动词（prévenir、inviter、féliciter",
       "examples": [
-        "Nos voisines ont été préven{a:ues} et invit{a:ées} dès lundi matin."
+        "Nos voisines ont été préven{a:ues} et invit{a:ées} dès lundi matin.",
+        "Les lauréates ont été félicit{a:ées}, aid{a:ées} et inform{a:ées} des prochaines étapes par le jury."
       ],
       "drills": [
         { "s": "En raison de l'alerte orageuse, les randonneurs ont été prévenus par SMS dès l'aube." },
-        { "s": "Après sa soutenance, la biologiste a été félicitée par le jury pour la précision de ses analyses." }
+        { "s": "Après sa soutenance, la biologiste a été félicitée et invitée par le jury au colloque annuel." },
+        { "s": "Dès leur arrivée au centre d'accueil, les réfugiées ont été aidées et informées par les bénévoles." }
       ],
       "refs": [
         { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "直宾为人的及物动词可直接构被动", "status": "unchecked" }
@@ -794,7 +804,8 @@
       "examples": [
         "La chercheuse {c:s'}est {v:vu} attribuer une bourse européenne.",
         "Elle {c:s'}est {v:vu} refuser l'entrée du club.",
-        "L'entreprise {c:s'}est {v:vu} imposer une amende et confier un audit externe."
+        "L'entreprise {c:s'}est {v:vu} imposer une amende et confier un audit externe.",
+        "Après cette réorganisation, la responsable {c:s'}est {v:vu} proposer la direction du département de recherche."
       ],
       "drills": [
         { "s": "Elle s'est vu refuser l'entrée du club." },
@@ -912,7 +923,8 @@
       "claim": "语体分工上，日常交流用 on + 主动式或 se faire 更自然，新闻公文多用 se voir + 不定式与无人称被动。",
       "cue": "日常交流用 on + 主动式或 se faire 更自然",
       "examples": [
-        "À l'oral on dit plutôt « {c:on} a fermé le pont », alors qu'un arrêté écrit « {c:il} a été procédé à la fermeture »."
+        "À l'oral on dit plutôt « {c:on} a fermé le pont », alors qu'un arrêté écrit « {c:il} a été procédé à la fermeture ».",
+        "À l'oral on dit « il {c:s'}est {v:fait} refuser son visa », tandis que la presse préfère « il {c:s'}est {v:vu} refuser son visa »."
       ],
       "drills": [
         { "s": "Dans une discussion quotidienne entre voisins : « On a refait toute la chaussée cette semaine. »" },
@@ -1059,8 +1071,7 @@
         "Dans la vieille vidéo, elle {c:s'}est {v:vue} courir sur la plage."
       ],
       "drills": [
-        { "s": "En revoyant le film de son enfance, Claire s'est vue courir dans le verger familial." },
-        { "s": "Dans un récit biographique : « Sur l'écran géant, la pianiste s'est vue jouer devant une salle comble. »" }
+        { "s": "En revoyant le film de son enfance, Claire s'est vue courir dans le verger familial." }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "se voir + 施事不定式的分词配合", "status": "unchecked" }
@@ -1167,7 +1178,6 @@
       ],
       "drills": [
         { "s": "Dans un compte rendu officiel, la maire s'est entendu reprocher le retard du chantier." },
-        { "s": "Dans ce récit formel : « Lors de l'assemblée, la trésorière s'est entendu répondre que le budget était clos. »" },
         { "s": "Dans « Elle s'est entendu dire que sa demande était refusée », la tournure « s'entendre dire » se distingue de « s'entendre bien avec quelqu'un » car elle signifie recevoir une annonce qu'on lui adresse." }
       ],
       "refs": [
@@ -1184,10 +1194,13 @@
       "cue": "为避免元音碰撞常写作 l'on",
       "examples": [
         "Si {c:l'on} examine les chiffres, on constate une baisse régulière.",
-        "Dans un style soutenu, ce que {c:l'on} décide aujourd'hui engage l'avenir."
+        "Dans un style soutenu, ce que {c:l'on} décide aujourd'hui engage l'avenir.",
+        "Dans ce village où {c:l'on} vit au calme, on lit au jardin ou {c:l'on} marche dans les bois, et {c:l'on} oublie le bruit.",
+        "C'est une historienne à qui {c:l'on} confie volontiers les archives les plus fragiles."
       ],
       "drills": [
-        { "s": "Dans un essai soutenu : « Si l'on observe les statistiques sur dix ans, la tendance paraît nette. »" }
+        { "s": "Dans un essai soutenu : « Si l'on observe les statistiques sur dix ans, la tendance paraît nette. »" },
+        { "s": "Dans un texte soutenu : « Dans cette région où l'on travaille et l'on vit, on lit ou l'on marche, et ce que l'on crée profite aux amis à qui l'on pense » ; chaque « l'on » est une variante euphonique du pronom « on » suivie d'un verbe au singulier." }
       ],
       "refs": [
         { "source": "oqlf", "title": "Banque de dépannage linguistique — Emploi de l'on", "topic": "书面语增音变体 l'on", "status": "unchecked" }
@@ -1207,7 +1220,6 @@
       ],
       "drills": [
         { "s": "Dans un texte littéraire : « Malgré la tempête, les ordres du commandant furent obéis sans discussion. »" },
-        { "s": "Parmi ces verbes construits avec « à », lequel admet historiquement une forme passive en français soutenu ? obéir" },
         { "s": "Dans ce roman historique, « Le gouverneur ne tolère pas d'être désobéi par ses officiers » illustre une exception historique permettant le passif d'un verbe construit avec « à »." },
         { "s": "Dans « Après ses aveux sincères, l'accusée a finalement été pardonnée par la famille », le sujet humain illustre l'exception historique de « pardonner à quelqu'un »." }
       ],

@@ -15618,6 +15618,11 @@
               "Comment vous {c:vous} appelez et comment on {c:se} rappelle ce code ?",
               "您叫什么名字？这个密码怎么记？",
               "vous → vous vous；on → se；appeler / rappeler 在不发音词尾（-e/-es/-ent）前双写 l（如 on se rappelle），nous / vous 形式保持单 l（如 vous vous appelez）"
+            ],
+            [
+              "Chaque matin, tu {c:t'}habilles vite puis tu {c:t'}installes devant ton bureau.",
+              "每天早上你很快穿好衣服，然后坐到书桌前。",
+              "哑音 h（habiller）与元音（installer）前，te 均省音为 t'"
             ]
           ]
         },
@@ -15653,9 +15658,9 @@
               "固有代动词 s'enfuir / s'évanouir 没有对应的非代动形式"
             ],
             [
-              "Elle doute de ce résultat, mais elle {c:se} doute de la cause et craint de {c:se} tromper.",
-              "她怀疑这个结果，但心里猜到了原因，也怕自己弄错。",
-              "变义对照：douter de 怀疑 ↔ se douter de 猜到；se tromper 弄错"
+              "Elle doute de ce résultat, mais elle {c:se} doute de la cause, {c:s'}aperçoit d'une erreur et craint de {c:se} tromper.",
+              "她怀疑这个结果，但心里猜到了原因、察觉到一处错误，也怕自己弄错。",
+              "变义对照：douter de 怀疑 ↔ se douter de 猜到；s'apercevoir de 发觉；se tromper 弄错"
             ],
             [
               "En classe, l'élève {v:lève} la main avant de parler et {v:dort} tôt le soir.",
@@ -15762,6 +15767,11 @@
               "En {c:me} promenant au parc, j'ai croisé Paul, puis, {c:m'}étant trompé de rue, j'ai rebroussé chemin.",
               "在公园散步时我遇到了保罗，接着因走错街我折返了。",
               "副动词与复合现在分词里的自反代词都随主句主语 j' 用 me / m'"
+            ],
+            [
+              "Je vais {c:me} reposer, tu peux {c:t'}asseoir ici, et nous voulons {c:nous} inscrire au club.",
+              "我要去休息一下，你可以坐这儿，而我们想报名加入俱乐部。",
+              "半助动词 aller / pouvoir / vouloir 后自反代词随各自主语变 me / t' / nous"
             ]
           ]
         },
@@ -15782,9 +15792,9 @@
               "肯定命令式：te → toi，后置加连字符"
             ],
             [
-              "{k:Ne} {c:t'}inquiète {k:pas}, tout ira bien.",
-              "别担心，一切都会顺利。",
-              "否定命令式：代词回动词前，te 省音为 t'"
+              "{k:Ne} {c:t'}inquiète {k:pas} et {k:ne} {c:te} presse {k:pas}, tout ira bien.",
+              "别担心也别着急，一切都会顺利。",
+              "否定命令式：代词回动词前，还原 te 或省音为 t'"
             ],
             [
               "{v:Dépêchons}-{c:nous} et {v:installez}-{c:vous} au premier rang !",
@@ -15911,6 +15921,11 @@
               "Dans ce quartier bruyant, mes sœurs se sont dépl{v:u}, tandis que leur voisine s'est compl{v:u} dans la solitude.",
               "在这个喧闹街区，我姐妹们过得不舒心，而她们的女邻居却沉溺于独处。",
               "se déplaire / se complaire 中 se 同样为间宾 → déplu / complu 不配合"
+            ],
+            [
+              "En se croisant dans le hall, les deux voisines se sont sour{v:i} chaleureusement.",
+              "在大厅擦肩而过时，两位女邻居热情地相视一笑。",
+              "sourire à qqn：se 是间宾 → souri 不配合"
             ]
           ]
         },
@@ -15992,6 +16007,11 @@
               "Les deux joueuses se sont dout{a:ées} du piège et ne se sont pas moqu{a:ées} de leurs adversaires.",
               "两位女选手察觉到了陷阱，也没有嘲笑对手。",
               "变义代动词 se douter de / se moquer de 与阴性复数主语配合"
+            ],
+            [
+              "Dans la salle surchauffée, deux spectatrices se sont évanou{a:ies} pendant le discours.",
+              "在过热的大厅里，致辞期间有两名女观众晕倒了。",
+              "固有代动词 s'évanouir 与阴性复数主语配合 → évanouies"
             ]
           ]
         },
@@ -16078,6 +16098,11 @@
               "À cause du gel, la branche {c:s'}est cass{a:ée} pendant la nuit.",
               "因为上冻，树枝夜里自己断了。",
               "自然结冰引发的变化，无外部人类施事 → 中性变化义"
+            ],
+            [
+              "Au signal rouge, le train {c:s'}est arrêt{a:é} net devant le quai.",
+              "红灯亮起时，列车在站台前戛然而止。",
+              "中性变化义 s'arrêter 复合时态用 être 并与主语配合"
             ]
           ]
         },
@@ -16167,7 +16192,7 @@
           "tier": "advanced",
           "group": "用法、搭配与边界",
           "h": "代动词介词搭配、se rappeler / se souvenir 与无人称代动",
-          "text": "高频搭配 {v:se souvenir de} 后接名词用 de、后接完整从句直接用 que（je me souviens qu'il pleuvait，不加 de）；近义词 {v:se rappeler} 在规范用法中推荐直接接名词作直接宾语（je me rappelle cette soirée，不加 de）。日常口语中常见 se rappeler de + 名词，且实际用法中也可见 se rappeler de + 指人重读代词（de moi / de lui）或 se rappeler d'avoir + 过去分词（因 se 不能与第一栏代词连用，规范表达人称时也可改用 se souvenir de），这些带 de 的写法读到能认、不判错。其他变义和高频介词代动词（se mettre à、s'attendre à、s'occuper de、se méfier de）接事物时可替换为 y / en，接人时用动词后的「介词 + 重读代词」（Elle {c:s'}adresse {p:à} {c:lui}），因为第一栏自反代词 se 不能与第三栏 lui / leur 同现。无人称方面：{v:s'agir de} 仅用无人称主语 {c:il}（Il s'agit de…），不能以人或物作主语（见「无人称句」）；无人称代动 {c:il} {c:se} passe / {c:il} {c:s'}est produit 的动词和过去分词保持第三人称阳性单数，不随后置复数名词配合。",
+          "text": "高频搭配 {v:se souvenir de} 后接名词用 de、后接完整从句直接用 que（je me souviens qu'il pleuvait，不加 de）；近义词 {v:se rappeler} 在规范用法中推荐直接接名词作直接宾语（je me rappelle cette soirée，不加 de）。日常口语中常见 se rappeler de + 名词，且实际用法中也可见 se rappeler de + 指人重读代词（de moi / de lui）或 se rappeler d'avoir + 过去分词（因 se 不能与第一栏代词连用，规范表达人称时也可改用 se souvenir de），这些带 de 的写法读到能认、不判错。其他变义和高频介词代动词（se mettre à、s'attendre à、s'occuper de、se méfier de）接事物时可替换为 y / en，接人时通常用动词后的「介词 + 重读代词」（Elle {c:s'}adresse {p:à} {c:lui}；de + 人亦可见用 en 回指，如 s'en méfier），因为第一栏自反代词 se 不能与第三栏 lui / leur 同现。无人称方面：{v:s'agir de} 仅用无人称主语 {c:il}（Il s'agit de…），不能以人或物作主语（见「无人称句」）；无人称代动 {c:il} {c:se} passe / {c:il} {c:s'}est produit 的动词和过去分词保持第三人称阳性单数，不随后置复数名词配合。",
           "formula": [
             "se souvenir {p:de} + 名词 / se souvenir {k:que} + 从句；se rappeler + 名词直宾（推荐）",
             "à / de + 人 → 动词后用重读代词（{c:s'}adresser {p:à} {c:lui}）；{c:il} {c:s'}agit {p:de}… / {c:il} {c:s'}est produit + 复数"
@@ -16220,7 +16245,7 @@
           "tier": "advanced",
           "group": "用法、搭配与边界",
           "h": "se faire / se laisser / se voir + 不定式与使役后省留 se",
-          "text": "与使役结构 faire + 不定式一样，代动使役结构 {c:se} {v:faire} + 不定式（让人替自己做某事、或遭遇某事）在复合时态里，过去分词 {v:fait} 保持阳性单数不变，不与主语配合：Elle s'est {v:fait} couper les cheveux、Elles se sont {v:fait} opérer（不说 *faite、*faites，见「使役结构」「被动的替代表达」）。若句中另带直宾代词，代词组按顺位整组前置在助动词 être 前，fait 同样不变（Nadia {c:se l'}est {v:fait} expliquer，见「双宾语代词」）。对于 {c:se} {v:voir} / {c:se} {v:laisser} + 不定式：主语为受事时 vu / laissé 不配合（La candidate s'est {v:vu} refuser le visa、Elle s'est {v:laissé} convaincre）；se laisser 主语为施事时，1990 年正字法推荐 laissé 不变，传统按主语配合亦接受。使役动词 faire 后接 asseoir、taire、lever 等常见代动不定式时常省去 se、更自然（保留 se 不判错），本质代动词（s'évanouir、s'envoler）规范保留 se；laisser 后通常保留 se（Laisse les enfants {c:se} reposer）。",
+          "text": "与使役结构 faire + 不定式一样，代动使役结构 {c:se} {v:faire} + 不定式（让人替自己做某事、或遭遇某事）在复合时态里，过去分词 {v:fait} 保持阳性单数不变，不与主语配合：Elle s'est {v:fait} couper les cheveux、Elles se sont {v:fait} opérer（不说 *faite、*faites，见「使役结构」「被动的替代表达」）。若句中另带直宾代词，代词组按顺位整组前置在助动词 être 前，fait 同样不变（Nadia {c:se l'}est {v:fait} expliquer，见「双宾语代词」）。对于 {c:se} {v:voir} / {c:se} {v:laisser} + 不定式：主语为受事时 vu / laissé 不配合（La candidate s'est {v:vu} refuser le visa、Elle s'est {v:laissé} convaincre）；se laisser 主语为施事时，1990 年正字法推荐 laissé 不变，传统按主语配合亦接受。使役动词 faire 后接 asseoir、taire、lever 等常见代动不定式时常省去 se、更自然（保留 se 不判错），本质代动词（s'évanouir、s'envoler）当代规范保留 se（省 se 的写法见于较早或文学语体，读到能认）；laisser 后通常保留 se（Laisse les enfants {c:se} reposer）。",
           "formula": [
             "主语 + 自反代词 (+ 直宾代词) + être + {v:fait}（不变）+ 不定式",
             "faire + 常见代动不定式常省 se（推荐），本质代动保留 se；laisser 后常保留 se"
@@ -16615,6 +16640,7 @@
         { "match": "Il faut que tu te lèves avant sept heures pour prendre le premier train.", "g": "pron-forms-meanings" },
         { "match": "Si j'avais plus de temps libre, je me reposerais volontiers au bord de la mer.", "g": "pron-forms-meanings" },
         { "match": "Je souviens encore très bien de notre premier séjour à Lyon.", "g": "pron-forms-meanings" },
+        { "match": "Chaque lundi matin, tu t'installes près de la fenêtre dans la salle de lecture.", "g": "pron-forms-meanings" },
         { "match": "Pour signaler qu'il veut répondre, l'étudiant lève la main au fond de la salle.", "g": "pron-meaning-types" },
         { "match": "Les deux joueuses s'encouragent l'une l'autre avant chaque match décisif.", "g": "pron-meaning-types" },
         { "match": "Depuis leur départ du lycée, les deux correspondantes s'écrivent l'une à l'autre chaque mois.", "g": "pron-meaning-types" },
@@ -16633,19 +16659,17 @@
         { "match": "Après s'être reposée une heure dans le compartiment, Nadia a repris sa lecture.", "g": "pron-infinitive-match" },
         { "match": "En me réfugiant sous l'auvent pendant l'averse, j'ai retrouvé un ancien camarade.", "g": "pron-infinitive-match" },
         { "match": "Près de la fenêtre, assieds-toi ici pour profiter de la lumière du matin !", "g": "pron-imperatif" },
-        { "match": "Entrez dans le salon et assoyez-vous confortablement près de la cheminée.", "g": "pron-imperatif" },
+        { "match": "Ce dossier demande du temps : ne vous y prenez pas au dernier moment !", "g": "pron-imperatif" },
         { "match": "Ce dossier est prioritaire : occupe-t'en avant la réunion de midi !", "g": "pron-imperatif" },
         { "match": "Ce démarcheur insiste beaucoup trop : méfie-toi de lui et ne signe aucun papier !", "g": "pron-imperatif" },
         { "match": "Après cette explication rassurante, les étudiantes se sont senties bien plus confiantes.", "g": "pron-pp-cod-agree" },
         { "match": "Après cette répétition générale, les musiciennes se sont trouvé prêtes pour le concert.", "g": "pron-pp-cod-agree" },
-        { "match": "En courant sur le chemin glissant, Louise s'est blessée juste avant l'arrivée.", "g": "pron-pp-cod-agree" },
         { "match": "Pendant le colloque, les chercheuses se sont permis de contester cette hypothèse.", "g": "pron-pp-coi-no-agree" },
         { "match": "Devant la porte close du musée, les visiteuses se sont demandé si l'horaire avait changé.", "g": "pron-pp-coi-no-agree" },
         { "match": "Dès leur installation en Provence, mes tantes se sont plu dans ce petit village.", "g": "pron-pp-coi-no-agree" },
         { "match": "À l'issue de la finale, les deux joueuses se sont données rendez-vous pour le tournoi d'automne.", "g": "pron-pp-coi-no-agree" },
         { "match": "Les longues lettres qu'elles se sont écrites pendant leurs études restent dans ce coffret.", "g": "pron-pp-post-cod" },
         { "match": "Quelles tâches les deux associées se sont-elles partagées au début du chantier ?", "g": "pron-pp-post-cod" },
-        { "match": "Les promesses que ces deux collègues se sont fait au printemps ont toutes été tenues.", "g": "pron-pp-post-cod" },
         { "match": "À cause de la chaleur étouffante, deux spectatrices se sont évanouies dans la file.", "g": "pron-pp-essential" },
         { "match": "Quand la fenêtre s'est ouverte, les hirondelles se sont aussitôt envolées vers le toit.", "g": "pron-pp-essential" },
         { "match": "Pendant toute la délibération, les deux avocates se sont tues par prudence.", "g": "pron-pp-essential" },
@@ -16727,7 +16751,8 @@
         { "match": "Chaque été sur cette place, il se passent de nombreux concerts gratuits en plein air.", "g": "pron-prepositions-impersonal" },
         { "match": "Après l'examen du dossier, cette candidate s'est vue refuser le financement demandé.", "g": "pron-se-faire-invar" },
         { "match": "Après une heure de discussion, mes deux sœurs se sont laissé persuader par cet argument.", "g": "pron-se-faire-invar" },
-        { "match": "La chaleur étouffante de la salle a fait s'évanouir deux spectatrices au fond de l'allée.", "g": "pron-se-faire-invar" }
+        { "match": "La chaleur étouffante de la salle a fait s'évanouir deux spectatrices au fond de l'allée.", "g": "pron-se-faire-invar" },
+        { "match": "Après cette longue marche en montagne, laisse les enfants se reposer un moment avant le dîner.", "g": "pron-se-faire-invar" }
       ]
     },
     "imperatif": {

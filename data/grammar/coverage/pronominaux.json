@@ -135,11 +135,13 @@
       "cue": "遇嘘音 h 不省音",
       "examples": [
         "Chaque matin, je {c:m'}habille vite avant le bus.",
+        "Chaque matin, tu {c:t'}habilles vite puis tu {c:t'}installes devant ton bureau.",
         "Ces deux frères {c:s'}entendent très bien.",
         "À cause de l'orage, les randonneurs {c:se} hâtent de rentrer."
       ],
       "drills": [
         { "s": "Chaque matin, je m'habille vite avant de prendre le bus." },
+        { "s": "Chaque lundi matin, tu t'installes près de la fenêtre dans la salle de lecture." },
         { "s": "Chaque été, ma tante s'occupe du jardin pendant nos vacances." },
         { "s": "À l'approche de l'orage, le promeneur se hâte de rejoindre le refuge." }
       ],
@@ -243,7 +245,7 @@
       "cue": "变义代动词",
       "examples": [
         "Au premier bruit, le renard {c:s'}enfuit dans les bois ; deux témoins {c:se} sont même évanouis.",
-        "Elle doute de ce résultat, mais elle {c:se} doute de la cause et craint de {c:se} tromper."
+        "Elle doute de ce résultat, mais elle {c:se} doute de la cause, {c:s'}aperçoit d'une erreur et craint de {c:se} tromper."
       ],
       "drills": [
         { "s": "Malgré le silence de ses collègues, Claire se doute de la vérité depuis hier." },
@@ -422,7 +424,9 @@
       "cue": "不定式前的自反代词要跟着逻辑主语变人称",
       "examples": [
         "Demain, nous devons {c:nous} lever à cinq heures.",
-        "Je viens de {c:me} lever, et je te conseille de {c:te} reposer aussi."
+        "Avant de {c:te} coucher, éteins la lumière.",
+        "Je viens de {c:me} lever, et je te conseille de {c:te} reposer aussi.",
+        "Je vais {c:me} reposer, tu peux {c:t'}asseoir ici, et nous voulons {c:nous} inscrire au club."
       ],
       "wrong": [
         "Je dois se lever tôt demain.",
@@ -551,7 +555,7 @@
       "claim": "否定命令式中自反代词回到动词前、去连字符、toi 还原为 te / t'，且 ne 位于自反代词之前。",
       "cue": "否定命令式把代词放回动词前面",
       "examples": [
-        "{k:Ne} {c:t'}inquiète {k:pas}, tout ira bien."
+        "{k:Ne} {c:t'}inquiète {k:pas} et {k:ne} {c:te} presse {k:pas}, tout ira bien."
       ],
       "drills": [
         { "s": "Ne t'inquiète pas, tout ira bien." },
@@ -576,8 +580,7 @@
       ],
       "drills": [
         { "s": "Près de la fenêtre, assieds-toi ici pour profiter de la lumière du matin !" },
-        { "s": "Mesdames et messieurs, asseyez-vous au premier rang avant le début du récital !" },
-        { "s": "Entrez dans le salon et assoyez-vous confortablement près de la cheminée." }
+        { "s": "Mesdames et messieurs, asseyez-vous au premier rang avant le début du récital !" }
       ],
       "refs": [
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'asseoir 两套规范变位与命令式", "status": "unchecked" }
@@ -599,6 +602,7 @@
       "drills": [
         { "s": "Ce dossier est prioritaire : occupe-t'en avant la réunion de midi !" },
         { "s": "Ce concours est très sélectif : préparez-vous-y dès le début du semestre !" },
+        { "s": "Ce dossier demande du temps : ne vous y prenez pas au dernier moment !" },
         { "s": "Ce démarcheur insiste beaucoup trop : méfie-toi de lui et ne signe aucun papier !" }
       ],
       "refs": [
@@ -646,7 +650,6 @@
         "Elle s'est coup{a:ée} en cuisinant, puis elle s'est coup{v:é} le doigt."
       ],
       "drills": [
-        { "s": "En courant sur le chemin glissant, Louise s'est blessée juste avant l'arrivée." },
         { "s": "En préparant le repas, Claire s'est coupée avec le couteau, puis sa sœur s'est coupée l'index." }
       ],
       "refs": [
@@ -686,7 +689,8 @@
       "cue": "téléphoner à qqn 里 se 是间接宾语，过去分词不配合",
       "examples": [
         "Elles se sont téléphon{v:é} hier soir et se sont parl{v:é} longtemps.",
-        "Nadia et Sofia se sont écr{v:it} chaque semaine pendant deux ans."
+        "Nadia et Sofia se sont écr{v:it} chaque semaine pendant deux ans.",
+        "En se croisant dans le hall, les deux voisines se sont sour{v:i} chaleureusement."
       ],
       "wrong": [
         "Elles se sont téléphonées hier soir."
@@ -803,7 +807,6 @@
       "drills": [
         { "s": "Les longues lettres qu'elles se sont écrites pendant leurs études restent dans ce coffret." },
         { "s": "Quelles tâches les deux associées se sont-elles partagées au début du chantier ?" },
-        { "s": "Les promesses que ces deux collègues se sont fait au printemps ont toutes été tenues." },
         { "s": "Cette écharpe en soie lui plaisait beaucoup : Claire se l'est offert pour son anniversaire." }
       ],
       "refs": [
@@ -820,7 +823,8 @@
       "cue": "含 en 已并入词干的 s'enfuir / s'envoler",
       "examples": [
         "Au dernier moment, Émilie s'est souven{a:ue} de notre rendez-vous.",
-        "Au coup de tonnerre, les hirondelles se sont envol{a:ées} et les biches se sont enfu{a:ies}."
+        "Au coup de tonnerre, les hirondelles se sont envol{a:ées} et les biches se sont enfu{a:ies}.",
+        "Dans la salle surchauffée, deux spectatrices se sont évanou{a:ies} pendant le discours."
       ],
       "drills": [
         { "s": "Au dernier moment, Émilie s'est souvenue de notre rendez-vous." },
@@ -1002,7 +1006,10 @@
       "cue": "中性起动义表示事物自身状态的发生或转变",
       "examples": [
         "Depuis hier soir, le temps {c:s'}améliore et l'eau {c:se} réchauffe vite.",
-        "Au milieu du concert, les lumières {c:se} sont éteint{a:es} d'un seul coup."
+        "Au milieu du concert, les lumières {c:se} sont éteint{a:es} d'un seul coup.",
+        "Sous l'effet du vent, la porte {c:s'}est ouvert{a:e} brusquement.",
+        "À cause du gel, la branche {c:s'}est cass{a:ée} pendant la nuit.",
+        "Au signal rouge, le train {c:s'}est arrêt{a:é} net devant le quai."
       ],
       "drills": [
         { "s": "À cause d'une coupure de courant, toutes les lampes de l'avenue se sont éteintes d'un coup." },
@@ -1232,7 +1239,7 @@
       "kind": "condition",
       "strength": "must",
       "rule": "pron-prepositions-impersonal",
-      "claim": "变义与高频介词代动词（se mettre à、s'attendre à、s'occuper de、se méfier de）接事物用 y / en，接人用动词后 à / de + 重读代词，se 不与 lui / leur 同现。",
+      "claim": "变义与高频介词代动词（se mettre à、s'attendre à、s'occuper de、se méfier de）接事物用 y / en，接人时通常用动词后 à / de + 重读代词（de + 人亦可见 en 回指），se 不与 lui / leur 同现。",
       "cue": "第一栏自反代词 se 不能与第三栏 lui / leur 同现",
       "examples": [
         "Elle {c:se} met {p:à} travailler tôt et {c:s'}attend {p:à} une réponse ; elle {c:s'y} attend depuis lundi.",
@@ -1402,7 +1409,8 @@
       ],
       "drills": [
         { "s": "Pour ramener le calme, le proviseur a fait asseoir les élèves puis a laissé les petits se reposer." },
-        { "s": "La chaleur étouffante de la salle a fait s'évanouir deux spectatrices au fond de l'allée." }
+        { "s": "La chaleur étouffante de la salle a fait s'évanouir deux spectatrices au fond de l'allée." },
+        { "s": "Après cette longue marche en montagne, laisse les enfants se reposer un moment avant le dîner." }
       ],
       "cross": {
         "topic": "causative-pronominal-drop-se",

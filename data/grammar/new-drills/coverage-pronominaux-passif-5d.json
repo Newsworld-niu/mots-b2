@@ -52,11 +52,23 @@
         "g": "pron-forms-meanings"
       },
       {
+        "s": "Chaque lundi matin, tu [t'installes] près de la fenêtre dans la salle de lecture.",
+        "h": "s'installer（tu，直陈式现在时）",
+        "z": "每周一早上，你都会坐在阅览室靠窗的位置。",
+        "x": [
+          ["te installes", "installer 以元音 i 开头，主语 tu 后的自反代词 te 须省音写成 t'，不能分写 te installes"],
+          ["s'installes", "主语是第二人称单数 tu，自反代词须随主语用 t'，不能用第三人称 s'"],
+          ["installes", "后文 près de la fenêtre 没有直接宾语，表示自己入座须用代动词 s'installer，不能漏掉自反代词 t'"]
+        ],
+        "y": "installer 以元音开头，主语 tu 后的自反代词 te 须省音写成 t' → t'installes",
+        "g": "pron-forms-meanings"
+      },
+      {
         "s": "Pour signaler qu'il veut répondre, l'étudiant [lève] la main au fond de la salle.",
         "z": "为了示意想回答问题，那位学生在教室后排举起了手。",
         "x": [
           ["se lève", "后文已有直接宾语 la main，规范法语里表示「举手」直接用 lever la main，不带代词 se"],
-          ["s'élève", "s'élever 表示「升高、上升」，后文接 la main 时不能用来表示「举手」"],
+          ["s'est levé", "后文已有直接宾语 la main，规范法语里表示「举手」不用代动词 se lever，且前文 veut répondre 表明现在时语境"],
           ["est levé", "后文有直接宾语 la main，此处表示主动「举手」，不能用状态表达 est levé"]
         ],
         "y": "lever la main 表示「举手」是非代动用法，不加自反代词 se → lève la main",
@@ -239,11 +251,15 @@
         "g": "pron-imperatif"
       },
       {
-        "k": "f",
-        "s": "Entrez dans le salon et {assoyez-vous} confortablement près de la cheminée.",
-        "r": [],
-        "z": "请进客厅，在壁炉旁舒舒服服坐下吧。",
-        "y": "s'asseoir 的 vous 命令式有 asseyez-vous（常见推荐）与 assoyez-vous 两套规范变位，原句正确",
+        "s": "Ce dossier demande du temps : [ne vous y prenez] pas au dernier moment !",
+        "h": "s'y prendre（vous，否定命令式）",
+        "z": "这份案卷很耗时间：大家别拖到最后一刻才动手！",
+        "x": [
+          ["ne prenez-vous-y", "题干空后已有否定词 pas 且提示要求否定命令式，代词组 vous y 须回到动词 prenez 前面并去掉连字符"],
+          ["ne y vous prenez", "题干空后有 pas 构成否定命令式，动词前自反代词 vous 须排在 y 之前，不能倒置成 y vous"],
+          ["vous y ne prenez", "题干空后有 pas 构成否定命令式，否定词 ne 须置于代词组 vous y 之前，不能夹在代词与动词之间"]
+        ],
+        "y": "否定命令式兼带 y 时，代词组按「自反 + y」顺序回到动词前、去连字符，ne 放最前 → ne vous y prenez pas",
         "g": "pron-imperatif"
       },
       {
@@ -285,17 +301,6 @@
         "r": ["trouvées"],
         "z": "总彩排结束后，女乐手们觉得自己准备好登台演出了。",
         "y": "se trouver + 形容词表语 prêtes 中，se 作直接宾语，过去分词须与阴性复数主语 les musiciennes 配合 → trouvées",
-        "g": "pron-pp-cod-agree"
-      },
-      {
-        "s": "En courant sur le chemin glissant, Louise s'est [blessée] juste avant l'arrivée.",
-        "z": "在湿滑的小路上奔跑时，露易丝就在终点前受了伤。",
-        "x": [
-          ["blessé", "后文没有另外的身体部位直接宾语，s' 本身是直接宾语，须与阴性主语 Louise 配合加 -e"],
-          ["blessés", "主语 Louise 是阴性单数，不能误加复数词尾 -s"],
-          ["blessées", "主语 Louise 是单数，不能加复数词尾 -s"]
-        ],
-        "y": "blesser qqn 直接接人，句中无后置直接宾语，s' 为直宾 → 与 Louise 配合：blessée（若后接 le genou 则不配合）",
         "g": "pron-pp-cod-agree"
       },
       {
@@ -357,14 +362,6 @@
           ["partagée", "前置直接宾语 Quelles tâches 为复数，不能漏掉复数 -s"]
         ],
         "y": "前置疑问直接宾语 Quelles tâches（阴性复数）触发配合 → partagées",
-        "g": "pron-pp-post-cod"
-      },
-      {
-        "k": "f",
-        "s": "Les promesses que ces deux collègues se sont {fait} au printemps ont toutes été tenues.",
-        "r": ["faites"],
-        "z": "这两位同事春天许下的承诺全都兑现了。",
-        "y": "关系代词 que 指代前置阴性复数直接宾语 les promesses，过去分词须与之配合 → faites",
         "g": "pron-pp-post-cod"
       },
       {
@@ -856,8 +853,8 @@
         "z": "因为没有任何线索证实这则传言，女记者严重怀疑它的真实性。",
         "x": [
           ["se doute", "前文 aucun indice ne confirme 与提示「怀疑」要求非代动词 douter de；变义代动词 se douter de 意为「料到、猜到」，语义相反"],
-          ["se trompe", "后文接 de sa véracité 且提示要求「怀疑」，se tromper de 表示「弄错某物」，与语境不符"],
-          ["s'enfuit", "后文接 de sa véracité 且提示要求「怀疑」，固有代动词 s'enfuir 意为「逃跑」，与语境矛盾"]
+          ["s'en doute", "后文已有完整介词补语 de sa véracité，不能再用代词 en 重复，且 se douter de 意为「猜到」，与提示「怀疑」语义相反"],
+          ["douter", "主语 la journaliste 后面须接变位谓语动词 doute，不能保留不定式 douter"]
         ],
         "y": "变义对照：非代动 douter de 表「怀疑」，变义代动 se douter de 表「料到、猜到」→ doute",
         "g": "pron-meaning-types"
@@ -1146,9 +1143,9 @@
       {
         "k": "f",
         "s": "Ce vendeur multiplie les promesses vagues : nos voisins {se lui méfient} depuis leur dernière commande.",
-        "r": ["se méfient de lui"],
+        "r": ["se méfient de lui", "s'en méfient"],
         "z": "这位卖家满口空头支票：自从上次下单以来，我们邻居就一直在提防他。",
-        "y": "se 不与 lui 同现，且 se méfier de 指人时须用动词后「de + 重读代词」→ se méfient de lui",
+        "y": "第一栏自反代词 se 不与第三栏 lui 同现；se méfier de 指人时规范上推荐用动词后「de + 重读代词」（se méfient de lui），日常也常见用 en 回指人（s'en méfient），两种改法均正确",
         "g": "pron-prepositions-impersonal"
       },
       {
@@ -1179,15 +1176,19 @@
         "g": "pron-se-faire-invar"
       },
       {
-        "s": "La chaleur étouffante de la salle a fait [s'évanouir] deux spectatrices au fond de l'allée.",
-        "h": "使役动词 faire + 固有代动词",
+        "k": "f",
+        "s": "La chaleur étouffante de la salle a fait {s'évanouir} deux spectatrices au fond de l'allée.",
+        "r": [],
         "z": "大厅里闷热的空气让走道尽头的两名女观众晕倒了。",
-        "x": [
-          ["évanouir", "s'évanouir 是固有代动词（无非代动形式），在使役动词 faire 后仍须保留自反代词 s'，不能省略"],
-          ["s'évanoui", "使役动词 a fait 后面须接动词不定式 s'évanouir，不能接过去分词 évanoui"],
-          ["se évanouir", "使役动词 a fait 后接以元音开头的 évanouir 时，自反代词 se 须省音成 s'，不能分写 se évanouir"]
-        ],
-        "y": "固有代动词 s'évanouir 在 faire 后保留自反代词并遇元音省音 → fait s'évanouir",
+        "y": "本质代动词 s'évanouir 在 faire 后当代规范保留 se（省音为 s'），省 se 的写法见于较早或文学语体、读到能认，原句正确",
+        "g": "pron-se-faire-invar"
+      },
+      {
+        "k": "f",
+        "s": "Après cette longue marche en montagne, laisse les enfants {se reposer} un moment avant le dîner.",
+        "r": [],
+        "z": "山里长途步行之后，晚饭前让孩子们休息一会儿吧。",
+        "y": "使役动词 laisser 后接代词式不定式通常保留自反代词 se（se reposer），原句正确",
         "g": "pron-se-faire-invar"
       }
     ],
@@ -1218,6 +1219,18 @@
         "r": [],
         "z": "上周六，我姐妹们和我带着露营装备很早就出发了。",
         "y": "on 指代实指女性复数「我们」时，动词仍用三单 est，过去分词推荐按所指配合（parties）且物主限定词可用 notre，原句正确",
+        "g": "pa-on-active"
+      },
+      {
+        "s": "Samedi matin, mes amis et moi, on a préparé [notre tente et nos sacs] avant le départ en randonnée.",
+        "h": "on 指代「我们」时的单复数物主限定词",
+        "z": "周六早上，朋友们和我出发徒步前准备好了我们的帐篷和背包。",
+        "x": [
+          ["son tente et ses sacs", "tente 为辅音开头的阴性单数名词不能配阳性 son，且前文 mes amis et moi 表明主语 on 指代「我们」"],
+          ["nos tente et notre sacs", "前文 mes amis et moi 说明主语 on 指代「我们」，单数名词 tente 须配单数 notre、复数名词 sacs 须配复数 nos，两者单复数错置"],
+          ["notres tente et nos sacs", "前文 mes amis et moi 后修饰单数名词 tente 的主有形容词 notre 不加 -s，法语不存在 notres 这一形式"]
+        ],
+        "y": "on 指代「我们」（mes amis et moi）时，单数名词前用 notre、复数名词前用 nos → notre tente et nos sacs",
         "g": "pa-on-active"
       },
       {
@@ -1279,14 +1292,15 @@
         "g": "pa-pronominal-passive"
       },
       {
-        "s": "Malgré le brouhaha de la cour, la conférencière parvient à [se faire entendre] de son auditoire.",
-        "z": "尽管院子里人声嘈杂，女演讲者还是设法让听众听清了她的声音。",
+        "s": "Dans « Dans le métro bondé, Julien s'est fait voler son portefeuille sans rien remarquer », le contexte « sans rien remarquer » indique que « s'est fait voler » exprime [un désagrément subi involontairement].",
+        "h": "依可见语境判别 se faire 的含义（请人做 / 遭遇 / 设法达成）",
+        "z": "在「在拥挤的地铁里，朱利安在毫无察觉的情况下钱包被偷了」中，sans rien remarquer 表明 s'est fait voler 表达非自愿遭遇的不快。",
         "x": [
-          ["se faire entendu", "前文 parvient à 后的 se faire 须接主动不定式 entendre，不能接过去分词 entendu"],
-          ["être fait entendre", "主语 la conférencière 表示设法达成某结果，须用代词式 se faire entendre，不用被动 être fait"],
-          ["se faire entendue", "主语 la conférencière 后 se faire 须接不定式 entendre，不能接带配合词尾的过去分词 entendue"]
+          ["un service volontairement commandé à autrui", "后文 sans rien remarquer 与动词 voler（偷窃）表明这是意外失窃，不是主动请人代办的服务"],
+          ["un résultat positif obtenu grâce à ses efforts", "voler son portefeuille 与 sans rien remarquer 表明主语蒙受损失，不是靠自身努力达成的积极效果"],
+          ["une action que Julien a effectuée lui-même", "s'est fait voler 表达主语被动遭遇他人偷窃，而非 Julien 自己动手偷东西"]
         ],
-        "y": "se faire + 主动不定式可表设法达成某结果 → se faire entendre",
+        "y": "可见线索 dans le métro bondé 与 sans rien remarquer 锁定「遭遇不快」，区别于主动请人做与设法达成",
         "g": "pa-se-faire-laisser"
       },
       {
@@ -1380,10 +1394,22 @@
       },
       {
         "k": "f",
-        "s": "Après sa soutenance, la biologiste {a été félicitée} par le jury pour la précision de ses analyses.",
+        "s": "Après sa soutenance, la biologiste {a été félicitée et invitée} par le jury au colloque annuel.",
         "r": [],
-        "z": "答辩结束后，这位女生物学家因分析严谨受到评审团表扬。",
-        "y": "féliciter qqn 直接接人作直接宾语，可以人作标准 être 被动主语且分词与主语配合，原句正确",
+        "z": "答辩结束后，这位女生物学家受到评审团表扬并获邀参加年度研讨会。",
+        "y": "féliciter qqn 与 inviter qqn 均直接接人作直接宾语，可以人作标准 être 被动主语且过去分词与主语配合，原句正确",
+        "g": "pa-coi-no-passive"
+      },
+      {
+        "s": "Dès leur arrivée au centre d'accueil, les réfugiées [ont été aidées et informées] par les bénévoles.",
+        "h": "aider qqn 与 informer qqn 直接接人，用标准 être 被动",
+        "z": "一到达接待中心，女难民们就得到了志愿者的帮助并获知了相关信息。",
+        "x": [
+          ["leur ont été aidées et informées", "aider qqn 与 informer qqn 直接接人作直接宾语，主语 les réfugiées 已作被动主语，不能再加多余间宾代词 leur"],
+          ["ont été aidé et informé", "主语 les réfugiées 是阴性复数，标准 être 被动过去分词须配合写成 aidées et informées"],
+          ["ont été aider et informer", "主语 les réfugiées 后搭配 par les bénévoles 的复合过去时被动结构须由 ont été 接过去分词 aidées et informées，不能接不定式 aider et informer"]
+        ],
+        "y": "aider qqn 与 informer qqn 直接接人作直接宾语，可以人作标准被动主语并与阴性复数主语配合 → ont été aidées et informées",
         "g": "pa-coi-no-passive"
       },
       {
@@ -1688,14 +1714,6 @@
         "g": "pa-se-voir-agree"
       },
       {
-        "k": "f",
-        "s": "Dans un récit biographique : « Sur l'écran géant, la pianiste s'est {vue} jouer devant une salle comble. »",
-        "r": [],
-        "z": "一篇传记叙述中：「在大银幕上，女钢琴家看见自己在座无虚席的音乐厅演奏。」",
-        "y": "主语 la pianiste 是 jouer 的动作发出者，s' 作直接宾语，vue 随主语配合，读到能认，原句正确",
-        "g": "pa-se-voir-agree"
-      },
-      {
         "k": "t",
         "s": "En perdant l'équilibre sur le verglas, Pauline s'est [laissé] glisser jusqu'au bas de la pente.",
         "a": ["laissée"],
@@ -1769,14 +1787,6 @@
         "g": "pa-se-faire-idioms"
       },
       {
-        "k": "f",
-        "s": "Dans ce récit formel : « Lors de l'assemblée, la trésorière s'est {entendu} répondre que le budget était clos. »",
-        "r": [],
-        "z": "在这段正式叙述中：「大会上，女司库听到对方答复说预算已经封账。」",
-        "y": "s'entendre + 不定式表「听别人对自己说……」，主语为受事时 entendu 不配合（区别于表示「相处」的 s'entendre），读到能认，原句正确",
-        "g": "pa-se-faire-idioms"
-      },
-      {
         "s": "Dans « En octobre, la nuit se fait fraîche dès dix-huit heures », « se fait fraîche » signifie que la nuit [devient fraîche].",
         "z": "在「十月里傍晚六点夜色就转凉了」中，se fait fraîche 意思是夜晚变得凉爽。",
         "x": [
@@ -1808,14 +1818,15 @@
         "g": "pa-literary-passive-variants"
       },
       {
-        "s": "Parmi ces verbes construits avec « à », lequel admet historiquement une forme passive en français soutenu ? [obéir]",
-        "z": "在下列带介词 à 的动词中，哪一个在正式法语里因历史遗留而允许构成被动语态？obéir。",
+        "s": "Dans un texte soutenu : « Dans cette région où l'on travaille et l'on vit, on lit ou l'on marche, et ce que l'on crée profite aux amis à qui l'on pense » ; chaque « l'on » est [une variante euphonique du pronom « on » suivie d'un verbe au singulier].",
+        "h": "识读 et / ou / où / que / qui 后的 l'on",
+        "z": "在正式书面语中：「在这个人们工作和生活的地区，人们读书或散步，而人们所创造的一切惠及所牵挂的朋友」；其中的每个 l'on 都是代词 on 的增音变体，后接单数动词。",
         "x": [
-          ["téléphoner", "téléphoner à qqn 不属于历史被动例外，不能构成以人作主语的被动语态"],
-          ["parler", "parler à qqn 不能以间接宾语人作被动主语，提示要求历史例外动词"],
-          ["sourire", "sourire à qqn 仅接间接宾语，没有对应的标准被动语态"]
+          ["un pronom complément direct « l' » placé devant « on »", "前文 où / et / ou / que / à qui 后的 « l'on » 只是为避免元音碰撞添加的增音字母 l'，并非直接宾语代词"],
+          ["une forme plurielle remplaçant « ils » ou « elles »", "句中 travaille、vit、marche、crée、pense 均为第三人称单数，增音变体 l'on 语法功能与 on 一致，不改作复数"],
+          ["une tournure réservée à la langue familière orale", "题干标明 texte soutenu，l'on 属于正式书面增音变体，并非随意口语表达"]
         ],
-        "y": "obéir / désobéir / pardonner 是少数可构成被动的历史例外，读到能认 → obéir",
+        "y": "书面语中在 et、ou、où、que、si、qui 后常写作增音变体 l'on，语法功能与 on 一致，读到能认",
         "g": "pa-literary-passive-variants"
       },
       {
