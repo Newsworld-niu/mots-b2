@@ -147,7 +147,11 @@ export const LETTER: [fn: string, RawExpr[]][] = [
     ["lettre-dans-l-attente-de-votre-reponse", "dans l'attente de votre réponse", "期待您的回复", "[Dans l'attente de votre réponse], je vous prie d'agréer mes salutations distinguées.", "期待您的回复，此致敬礼。"],
     ["lettre-en-vous-remerciant-par-avance", "en vous remerciant par avance", "预先感谢", "[En vous remerciant par avance] de votre aide, je vous adresse mes salutations distinguées.", "预先感谢您的帮助，此致敬礼。", { alt: ["en vous remerciant d'avance"] }],
     ["lettre-veuillez-agreer", "veuillez agréer", "请接受（结尾敬语）", "[Veuillez agréer], Madame, Monsieur, mes salutations distinguées.", "女士/先生，请接受我诚挚的敬意。"],
-    ["lettre-l-expression-de-mes-salutations-distinguees", "l'expression de ma considération distinguée", "崇高的敬意（正式信末，用 considération）", "Je vous prie d'agréer, Monsieur, [l'expression de ma considération distinguée].", "先生，谨向您致以崇高的敬意。", { frDef: "Formule de fin de lettre avec les noms « expression » et « considération » et l’adjectif « distingué ». Vous écrivez en votre nom.", note: "l'expression de 后可接 ma considération distinguée 或 mes sentiments distingués。OQLF 不建议写 l'expression de mes salutations distinguées，因为 salutations 本身就是致意，可直接写 mes salutations distinguées。" }],
+    ["lettre-l-expression-de-mes-salutations-distinguees", "l'expression de ma considération distinguée", "崇高的敬意（正式信末，用 expression、considération 和形容词 haut 或 distingué）", "Je vous prie d'agréer, Monsieur, [l'expression de ma considération distinguée].", "先生，谨向您致以崇高的敬意。", {
+      alt: ["l'expression de ma haute considération", "l'expression de ma plus haute considération", "l'expression de ma considération la plus distinguée"],
+      frDef: "Formule de fin de lettre avec les noms « expression » et « considération » et l’adjectif « haut » ou « distingué ». Vous écrivez en votre nom.",
+      note: "可以表达敬意或感情（如 mes sentiments distingués）。OQLF 不建议写 l'expression de mes salutations distinguées，因为 salutations 本身就是致意，可直接写 mes salutations distinguées。",
+    }],
   ]],
 ];
 
