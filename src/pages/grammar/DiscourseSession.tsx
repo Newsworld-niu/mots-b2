@@ -1,4 +1,4 @@
-import { slotContextsFor } from "../../lib/grammar-scoring";
+import { gradeSlot, slotContextsFor } from "../../lib/grammar-scoring";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ready, useAiConfig } from "../../ai/config";
@@ -81,8 +81,7 @@ export function DiscourseSession({
   const evalLocalSlot = (slot: DiscourseSlot, overrides = aiVerdicts) => {
     const val = (answers[slot.id] ?? "").trim();
     const aiOv = overrides[slot.id];
-    const targets = aiOv?.corrected ? [...slot.answer, aiOv.corrected] : [...slot.answer];
-    const local = checkTyped(val, targets, slotContexts[slot.id]);
+    const local = gradeSlot(slot, val, slotContexts[slot.id], aiOv?.corrected);
     if (local === "right") return "right" as const;
     if (aiOv?.status === "right") return "right" as const;
     if (local === "accent" || aiOv?.status === "accent") return "accent" as const;

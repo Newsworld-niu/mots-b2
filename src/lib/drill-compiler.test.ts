@@ -116,7 +116,7 @@ test("order drill: elisions and hyphenated clitics are their own words, the sent
   const d = ok(compileOrderDrill({ sentence: "Je ne l'ai jamais vu." }));
   assert.equal(d.strict, true);
   assert.equal(joinOrderTokens(d.t, d.p).toLowerCase(), d.s.toLowerCase());
-  assert.ok(orderRight(d, [...d.t]));
+  assert.ok(orderRight(d, ["je", "ne", "l'", "ai", "jamais", "vu"]));
   assert.ok(!orderRight(d, [...d.t].reverse()));
   // proper nouns keep their capital
   assert.equal(ok(compileOrderDrill({ sentence: "Marie habite à Paris." })).t[0], "Marie");

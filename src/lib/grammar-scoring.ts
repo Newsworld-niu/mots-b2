@@ -41,3 +41,7 @@ export function slotContextsFor(parts: readonly string[], slots: readonly Discou
   });
   return out;
 }
+
+export function gradeSlot(slot: DiscourseSlot, value: string, context: { before: string; after: string }, corrected?: string) {
+  return checkTyped(value.trim(), corrected ? [...slot.answer, corrected] : [...slot.answer], context);
+}
