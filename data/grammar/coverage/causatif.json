@@ -348,7 +348,10 @@
       "cross": {
         "topic": "se-faire-fait-invariable",
         "owner": { "point": "causatif", "rule": "caus-fait-invar" },
-        "peers": [{ "point": "passif-autres", "rule": "pa-se-faire-invar" }]
+        "peers": [
+          { "point": "passif-autres", "rule": "pa-se-faire-invar" },
+          { "point": "pronominaux", "rule": "pron-se-faire-invar" }
+        ]
       }
     },
     {
@@ -602,7 +605,12 @@
       ],
       "drills": [{ "s": "Le professeur a fait taire toute la classe d'un simple regard." }],
       "refs": [{ "source": "grevisse", "title": "Le Bon Usage", "topic": "faire 后代词式动词省略与保留 se", "status": "unchecked" }],
-      "from": ["F-32", "F-33"]
+      "from": ["F-32", "F-33"],
+      "cross": {
+        "topic": "causative-pronominal-drop-se",
+        "owner": { "point": "causatif", "rule": "caus-pronominal-drop-se" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-se-faire-invar" }]
+      }
     },
     {
       "id": "laisser-keeps-se",

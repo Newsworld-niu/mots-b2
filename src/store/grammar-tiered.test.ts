@@ -1248,7 +1248,7 @@ test("syntax-1 batch runtime: detail exclusion across Batch 6, 课堂补充 over
     passif: 3,
     interrogation: 5,
     restriction: 1,
-    "passif-autres": 0,
+    "passif-autres": 24,
     "negation-nuances": 2,
   };
   for (const [id, wantDetail] of Object.entries(expectedDetail)) {

@@ -59,6 +59,8 @@ const REQUIRED_ALL = [
   "subj-passe",
   "relatifs",
   "relatifs-composes",
+  "pronominaux",
+  "passif-autres",
 ];
 
 test("normalization preserves full sentences", () => {
@@ -1173,6 +1175,11 @@ test("determiner batch: tiers, grouping, titles and cross topics", () => {
     "tout-adverb-agreement": ["adverbes#adv-tout-agree", "adj-agree#adj-agree-edge-cases"],
     "nouveau-vs-neuf": ["adj-place#adj-nouveau-neuf-nuances", "mots-confondus#mc-neuf-nouveau"],
     "que-relative-pp-agreement": ["accord-pp#pp-avoir-cod", "relatifs#rel-que-pp-agree"],
+    "pronominal-pp-agreement": ["pronominaux#pron-pp-cod-agree", "accord-pp#pp-pronominal-cod-coi", "passe-compose#pron-pp-agree"],
+    "pronominal-pp-essential": ["pronominaux#pron-pp-essential", "accord-pp#pp-pronominal-essential"],
+    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price"],
+    "se-laisser-inf-dual": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir-agree"],
+    "se-voir-inf-invariable": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir"],
   };
   const actualCross: Record<string, [string, ...string[]]> = {};
   for (const id of Object.keys(tiers)) {
@@ -3637,4 +3644,388 @@ test("pronoun-5b coverage batch (relatifs, relatifs-composes): contracts, pools,
     false,
     "lt-baseline.json must not contain any relatifs or relatifs-composes entries",
   );
+});
+
+test("5d coverage batch (pronominaux, passif-autres): contracts, locked pools, drills, distractors, tiers, rules, cross, legal variants, ABS_RE and related whitelist", () => {
+  const BATCH_5D = ["pronominaux", "passif-autres"] as const;
+  const files = readCoverageDir("data/grammar/coverage");
+  assert.deepEqual(checkCoverage(data, files), []);
+  for (const id of BATCH_5D) {
+    assert.ok(COVERAGE_REQUIRED.includes(id), `COVERAGE_REQUIRED missing ${id}`);
+  }
+
+  const ABS_RE = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+  const { drills } = JSON.parse(
+    readFileSync("data/grammar/new-drills/coverage-pronominaux-passif-5d.json", "utf8"),
+  ) as {
+    drills: Record<
+      string,
+      {
+        k?: string;
+        s?: string;
+        q?: string;
+        h?: string;
+        y?: string;
+        z?: string;
+        x?: unknown[];
+        e?: unknown;
+        r?: string[];
+        a?: string[];
+        g?: string;
+        tier?: string;
+      }[]
+    >;
+  };
+
+  const pools: Record<(typeof BATCH_5D)[number], readonly [number, number, number]> = {
+    pronominaux: [44, 18, 34],
+    "passif-autres": [43, 18, 32],
+  };
+  const minItems: Record<(typeof BATCH_5D)[number], number> = {
+    pronominaux: 40,
+    "passif-autres": 35,
+  };
+  const minNewDrills: Record<(typeof BATCH_5D)[number], number> = {
+    pronominaux: 55,
+    "passif-autres": 45,
+  };
+  const expectedRules5d: Record<
+    (typeof BATCH_5D)[number],
+    readonly [string, "core" | "advanced" | "detail", string][]
+  > = {
+    pronominaux: [
+      ["pron-forms-meanings", "core", "基本构成与位置"],
+      ["pron-meaning-types", "core", "基本构成与位置"],
+      ["pron-pc-etre-neg", "core", "基本构成与位置"],
+      ["pron-infinitive-match", "core", "基本构成与位置"],
+      ["pron-imperatif", "core", "基本构成与位置"],
+      ["pron-pp-cod-agree", "advanced", "过去分词配合"],
+      ["pron-pp-coi-no-agree", "advanced", "过去分词配合"],
+      ["pron-pp-post-cod", "advanced", "过去分词配合"],
+      ["pron-pp-essential", "advanced", "过去分词配合"],
+      ["pron-body-def", "advanced", "用法、搭配与边界"],
+      ["pron-neutral-vs-passive", "advanced", "用法、搭配与边界"],
+      ["pron-passive-sense", "advanced", "用法、搭配与边界"],
+      ["pron-sen-aller-imp", "advanced", "用法、搭配与边界"],
+      ["pron-prepositions-impersonal", "advanced", "用法、搭配与边界"],
+      ["pron-se-faire-invar", "advanced", "用法、搭配与边界"],
+      ["pron-pp-rare-exceptions", "detail", "细节"],
+      ["pron-se-faire-adj-detail", "detail", "细节"],
+    ],
+    "passif-autres": [
+      ["pa-on-active", "core", "四大替代路径"],
+      ["pa-pronominal-passive", "core", "四大替代路径"],
+      ["pa-se-faire-laisser", "core", "四大替代路径"],
+      ["pa-coi-no-passive", "core", "四大替代路径"],
+      ["pa-se-faire-invar", "advanced", "配合、情态与书面替代"],
+      ["pa-pronominal-modal", "advanced", "配合、情态与书面替代"],
+      ["pa-se-voir", "advanced", "配合、情态与书面替代"],
+      ["pa-impersonal-passive", "advanced", "配合、情态与书面替代"],
+      ["pa-agent-de", "advanced", "配合、情态与书面替代"],
+      ["pa-se-voir-agree", "detail", "书面配合与习语细节"],
+      ["pa-se-faire-idioms", "detail", "书面配合与习语细节"],
+      ["pa-literary-passive-variants", "detail", "书面配合与习语细节"],
+    ],
+  };
+
+  const ids = (prefix: string, count: number) =>
+    Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+  const pointById = (id: string): GrammarPoint => {
+    const pt = data.points.find((p) => p.id === id);
+    assert.ok(pt, `missing point ${id}`);
+    return pt;
+  };
+
+  let totalNew = 0;
+  const allCrossEndpoints = new Set<string>();
+  const actualCross5d: Record<string, [string, ...string[]]> = {};
+
+  for (const id of BATCH_5D) {
+    const [f, a, o] = pools[id];
+    const contract = JSON.parse(readFileSync(`data/grammar/coverage/${id}.json`, "utf8")) as {
+      candidates: { id: string; text: string }[];
+      items: {
+        id: string;
+        kind: string;
+        strength: string;
+        rule: string;
+        drills?: { s: string; b?: [number, number]; answer?: string }[];
+        cross?: {
+          topic: string;
+          owner: { point: string; rule: string };
+          peers: { point: string; rule: string }[];
+        };
+      }[];
+    };
+
+    assert.deepEqual(
+      contract.candidates.map((c) => c.id).sort(),
+      [...ids("A-", a), ...ids("F-", f), ...ids("O-", o)],
+      `${id}: candidate pool mismatch`,
+    );
+    for (const c of contract.candidates) {
+      assertPaired(c.text, "（", "）");
+      assertPaired(c.text, "「", "」");
+    }
+
+    assert.ok(contract.items.length >= minItems[id], `${id}: items ${contract.items.length} < ${minItems[id]}`);
+    const kinds = new Set(contract.items.map((i) => i.kind));
+    for (const k of ["condition", "blocker", "exception", "register", "boundary", "error"]) {
+      assert.ok(kinds.has(k), `${id}: missing kind ${k}`);
+    }
+    const mustCount = contract.items.filter((i) => i.strength === "must").length;
+    const prefCount = contract.items.filter((i) => i.strength === "preferred").length;
+    const recCount = contract.items.filter((i) => i.strength === "recognize").length;
+    assert.ok(mustCount > prefCount + recCount, `${id}: must (${mustCount}) <= pref (${prefCount}) + rec (${recCount})`);
+    assert.ok(prefCount >= 3, `${id}: preferred ${prefCount} < 3`);
+    assert.ok(recCount >= 4, `${id}: recognize ${recCount} < 4`);
+
+    const point = pointById(id);
+
+    // Rules lock (id, tier, group) and contiguous groups per tier
+    assert.deepEqual(
+      point.rules.map((r) => [r.id, r.tier, r.group]),
+      expectedRules5d[id],
+      `${id}: rules (id, tier, group) drifted`,
+    );
+    for (const tier of ["core", "advanced", "detail"] as const) {
+      const tierRules = point.rules.filter((r) => r.tier === tier);
+      assert.ok(tierRules.length >= 1, `${id}: tier ${tier} empty`);
+      const seen = new Set<string>();
+      let prev: string | undefined;
+      for (const r of tierRules) {
+        if (r.group !== prev && r.group && seen.has(r.group)) {
+          assert.fail(`${id}: non-contiguous group ${r.group} in tier ${tier}`);
+        }
+        if (r.group) seen.add(r.group);
+        prev = r.group;
+      }
+    }
+
+    // Every rule >= 3 drills; every item >= 1 drill; must items have non-detail rule & drill
+    for (const r of point.rules) {
+      const count = point.drills.filter((d) => d.g === r.id).length;
+      assert.ok(count >= 3, `${id}/${r.id}: only ${count} drills (need >= 3)`);
+    }
+    for (const item of contract.items) {
+      assert.ok(Array.isArray(item.drills) && item.drills.length >= 1, `${id}/${item.id}: needs >= 1 drill`);
+      if (item.strength === "must") {
+        const rule = point.rules.find((r) => r.id === item.rule)!;
+        assert.notEqual(rule.tier, "detail", `${id}/${item.id}: must item on detail rule ${item.rule}`);
+        const hasDefault = item.drills.some((ref) => {
+          const d = point.drills.find(
+            (x) =>
+              (x.k === "x" ? x.q : x.s) === ref.s &&
+              (!ref.b || ("b" in x && JSON.stringify(x.b) === JSON.stringify(ref.b))) &&
+              (!ref.answer || (x.k === "x" && x.s === ref.answer)),
+          );
+          return d && (d.tier ?? rule.tier) !== "detail";
+        });
+        assert.ok(hasDefault, `${id}/${item.id}: must item lacks default-layer drill`);
+      }
+      if (item.cross) {
+        const sig: [string, ...string[]] = [
+          `${item.cross.owner.point}#${item.cross.owner.rule}`,
+          ...item.cross.peers.map((p) => `${p.point}#${p.rule}`).sort(),
+        ];
+        if (actualCross5d[item.cross.topic]) {
+          assert.deepEqual(actualCross5d[item.cross.topic], sig, `inconsistent 5d cross ${item.cross.topic}`);
+        } else {
+          actualCross5d[item.cross.topic] = sig;
+        }
+        for (const ep of [item.cross.owner, ...item.cross.peers]) {
+          allCrossEndpoints.add(`${id}->${ep.point}`);
+          allCrossEndpoints.add(`${ep.point}->${id}`);
+        }
+      }
+    }
+
+    // New drills checks: count, tuple format, ABS_RE, personLeak (R6 escalation: 118 + 81 = 199 <= 200; +1 = nourrisson drill)
+    const expectedNewDrills: Record<string, number> = { pronominaux: 118, "passif-autres": 81 };
+    const srcList = drills[id] ?? [];
+    assert.ok(srcList.length >= minNewDrills[id], `${id}: new drills ${srcList.length} < ${minNewDrills[id]}`);
+    assert.equal(srcList.length, expectedNewDrills[id], `${id}: expected ${expectedNewDrills[id]} new drills, got ${srcList.length}`);
+    totalNew += srcList.length;
+    for (const raw of srcList) {
+      const kind = raw.k ?? "c";
+      if (raw.y) assert.doesNotMatch(raw.y, ABS_RE, `${id}: new drill y has ABS_RE: ${raw.y}`);
+      if (raw.h) assert.doesNotMatch(raw.h, ABS_RE, `${id}: new drill h has ABS_RE: ${raw.h}`);
+      if (id === "pronominaux" && raw.z) {
+        assert.doesNotMatch(raw.z, ABS_RE, `${id}: new drill z has ABS_RE: ${raw.z}`);
+      }
+      assert.ok(!JSON.stringify(raw).toLowerCase().includes("subjonctif"), `${id}: literal subjonctif in new drill`);
+      if (kind === "c") {
+        assert.ok(Array.isArray(raw.x) && raw.x.length >= 2 && raw.x.length <= 3, `${id}: choice x length: ${raw.s}`);
+        assert.equal("e" in raw, false, `${id}: choice must not have top-level e: ${raw.s}`);
+        const ansMatch = raw.s?.match(/\[([^\]]+)\]/);
+        const ans = ansMatch?.[1] ?? "";
+        for (const entry of raw.x) {
+          assert.ok(
+            Array.isArray(entry) &&
+              entry.length === 2 &&
+              typeof entry[0] === "string" &&
+              entry[0].trim().length > 0 &&
+              typeof entry[1] === "string" &&
+              entry[1].trim().length > 0,
+            `${id}: choice distractor must be [form, why]: ${raw.s}`,
+          );
+          assert.doesNotMatch(entry[1], ABS_RE, `${id}: distractor why has ABS_RE: ${entry[1]}`);
+          if (ans) {
+            const leak = personLeak(ans, entry[0]);
+            assert.equal(leak, null, `${id}: person leak in « ${raw.s} » (${ans} vs ${entry[0]}: ${leak})`);
+          }
+        }
+      }
+    }
+
+    // Built artifact: every choice distractor has non-empty explanation; pronominaux has zero ABS_RE anywhere
+    for (const d of point.drills) {
+      if (id === "pronominaux") {
+        assert.doesNotMatch(JSON.stringify(d), ABS_RE, `pronominaux drill has ABS_RE: ${JSON.stringify(d)}`);
+      } else {
+        assert.doesNotMatch(d.y, ABS_RE, `passif-autres drill y has ABS_RE: ${d.y}`);
+        if (d.k === "c") {
+          for (const why of Object.values(d.e ?? {})) {
+            assert.doesNotMatch(why, ABS_RE, `passif-autres drill e has ABS_RE: ${why}`);
+          }
+        }
+      }
+      if (d.k !== "c") continue;
+      const ans = d.s.slice(d.b[0], d.b[1]);
+      for (const opt of d.o) {
+        if (opt === ans) continue;
+        assert.ok(
+          typeof d.e?.[opt] === "string" && d.e[opt].trim().length > 0,
+          `${id}: missing distractor explanation for ${d.s} / ${opt}`,
+        );
+      }
+    }
+  }
+
+  assert.ok(totalNew >= 100 && totalNew <= 200, `5d total new drills ${totalNew} not in 100..200`);
+
+  // Rework R1–R5 regression guards
+  {
+    const pron = pointById("pronominaux");
+    const pa = pointById("passif-autres");
+    // R1: ne t'en va pas keeps pas outside the blank; no il s'interdit distractor
+    const negVa = pron.drills.find((d) => d.k === "c" && d.s === "La pluie redouble dehors : ne t'en va pas sans ton imperméable !");
+    assert.ok(negVa && negVa.k === "c", "R1: missing ne t'en va pas drill");
+    assert.ok(negVa.s.slice(negVa.b[1]).trimStart().startsWith("pas"), "R1: pas must remain visible outside blank");
+    assert.ok(!pa.drills.some((d) => d.k === "c" && d.o.includes("il s'interdit")), "R1: il s'interdit must not be a distractor");
+    // R2: prévenus drill does not reject legal se sont vu prévenir; pa-se-voir has direct-patient vu invariable drill
+    const prevDrill = pa.drills.find((d) => d.k === "c" && d.s.includes("les randonneurs ont été prévenus"));
+    assert.ok(prevDrill && prevDrill.k === "c" && !prevDrill.o.includes("se sont vu prévenir"), "R2: se sont vu prévenir must not be distractor");
+    assert.ok(
+      pa.drills.some((d) => d.g === "pa-se-voir" && d.s.includes("citer en justice")),
+      "R2: pa-se-voir must drill direct-patient vu invariable",
+    );
+    // R4: vous vous appelez annotation explains single l on nous/vous
+    const appEx = pron.rules.find((r) => r.id === "pron-forms-meanings")?.ex.find(([fr]) => fr.includes("appelez"));
+    assert.ok(appEx && /单\s*l/.test(appEx[2] ?? ""), "R4: vous vous appelez note must clarify single l for nous/vous");
+    // R5: on lui a demandé scopes restriction to active agent on; human-subject item is boundary not blocker
+    const hotelDrill = pa.drills.find((d) => d.k === "c" && d.s.includes("on lui a demandé sa carte d'identité"));
+    assert.ok(hotelDrill && hotelDrill.k === "c" && /主动施事/.test(hotelDrill.e?.["on lui a été demandé"] ?? ""), "R5: hotel drill must scope on restriction to active agent");
+    const paContract = JSON.parse(readFileSync("data/grammar/coverage/passif-autres.json", "utf8")) as {
+      items: { id: string; kind: string }[];
+    };
+    const humanItem = paContract.items.find((i) => i.id === "pa-human-subject-prefers-refl-recip");
+    assert.ok(humanItem && humanItem.kind === "boundary", "R5: human-subject preference must be kind=boundary");
+    // R15: fait s'évanouir is a correct-sentence fix drill (never penalizing literary faire évanouir as distractor)
+    const evanDrill = pron.drills.find((d) => d.s.includes("a fait s'évanouir deux spectatrices"));
+    assert.ok(evanDrill && evanDrill.k === "f" && evanDrill.r.length === 0, "R15: faire s'évanouir must be r=[] fix drill");
+    assert.ok(!pron.drills.some((d) => d.k === "c" && d.o.includes("évanouir")), "R15: literary évanouir must not be a distractor");
+    // R16: se méfier de lui also accepts legal s'en méfient
+    const mefDrill = pron.drills.find((d) => d.k === "f" && d.s.includes("nos voisins se lui méfient"));
+    assert.ok(
+      mefDrill && mefDrill.k === "f" && mefDrill.r.includes("se méfient de lui") && mefDrill.r.includes("s'en méfient"),
+      "R16: se lui méfient fix drill must accept both se méfient de lui and s'en méfient",
+    );
+    // R17: douter drill distractors stay within douter / se douter forms (no unrelated verbs)
+    const douteDrill = pron.drills.find((d) => d.k === "c" && d.s.includes("la journaliste doute sérieusement"));
+    assert.ok(
+      douteDrill && douteDrill.k === "c" && douteDrill.o.every((opt) => /dout/i.test(opt)),
+      "R17: douter drill distractors must stay within douter/se douter forms",
+    );
+    const leveMainDrill = pron.drills.find((d) => d.k === "c" && d.s.includes("l'étudiant lève la main"));
+    assert.ok(
+      leveMainDrill && leveMainDrill.k === "c" && !leveMainDrill.o.includes("s'élève"),
+      "R17: lève la main drill must not use unrelated verb s'élève",
+    );
+  }
+
+  // Legal variants ruled acceptable must never be distractors (D5, D7, D14, D15, D16, D18)
+  for (const d of pointById("pronominaux").drills) {
+    if (d.k !== "c") continue;
+    const ans = d.s.slice(d.b[0], d.b[1]);
+    const distractors = d.o.filter((opt) => opt !== ans);
+    for (const opt of distractors) {
+      assert.doesNotMatch(opt, /s'est en allé|s'est en allée|se sont en allé/i, `D14 colloquial s'est en allé as distractor in ${d.s}`);
+      assert.doesNotMatch(opt, /rapp(?:elle|elles|elons|elez|ellent|eler|elé)\s+d(?:e\b|')/i, `D5 se rappeler de as distractor in ${d.s}`);
+      assert.doesNotMatch(opt, /^Assois-toi$|^Assoyez-vous$/i, `legal Assois-toi/Assoyez-vous as distractor in ${d.s}`);
+      assert.doesNotMatch(opt, /^fait s'asseoir$|^fait se taire$/i, `D15 faire + se as distractor in ${d.s}`);
+    }
+  }
+  assert.equal(
+    pointById("passif-autres").drills.some(
+      (d) => d.s === "La projection du documentaire sera suivie par un débat avec la réalisatrice.",
+    ),
+    false,
+    "D7: old drill penalizing legal « suivie par un débat » must stay dropped",
+  );
+  for (const d of pointById("passif-autres").drills) {
+    if (d.k !== "c") continue;
+    const ans = d.s.slice(d.b[0], d.b[1]);
+    const distractors = d.o.filter((opt) => opt !== ans);
+    for (const opt of distractors) {
+      assert.doesNotMatch(opt, /^On a été cambriolé/i, `D16 legal patient on passive as distractor in ${d.s}`);
+    }
+  }
+
+  // Batch 5d cross-link signatures lock
+  const expectedCross5d: Record<string, [string, ...string[]]> = {
+    "causative-pronominal-drop-se": ["causatif#caus-pronominal-drop-se", "pronominaux#pron-se-faire-invar"],
+    "imperatif-reflexive": ["imperatif#reflexive-imp", "pronominaux#pron-imperatif"],
+    "impersonal-passive-structure": ["impersonnel#imp-passive", "passif-autres#pa-impersonal-passive"],
+    "impersonal-sagir-subject-il": ["impersonnel#imp-sagir-de", "pronominaux#pron-prepositions-impersonal"],
+    "on-agreement": ["passe-compose#agree-on-vous", "present#on-singular", "pronominaux#pron-pc-etre-neg"],
+    "pc-pronominal-etre": ["pronominaux#pron-pc-etre-neg", "passe-compose#etre-verbs"],
+    "pronominal-body-part-article": ["pronominaux#pron-body-def", "articles-nuances#art-body-and-price"],
+    "pronominal-body-part-double-pron": ["pronominaux#pron-body-def", "double-pronoms#dp-reflexive-y-en"],
+    "pronominal-passive-sense": ["passif-autres#pa-pronominal-passive", "pronominaux#pron-passive-sense"],
+    "pronominal-pp-agreement": [
+      "pronominaux#pron-pp-cod-agree",
+      "accord-pp#pp-pronominal-cod-coi",
+      "passe-compose#pron-pp-agree",
+    ],
+    "pronominal-pp-essential": ["pronominaux#pron-pp-essential", "accord-pp#pp-pronominal-essential"],
+    "pronominal-se-faire-double-pron": ["pronominaux#pron-se-faire-invar", "double-pronoms#dp-causatif-faire"],
+    "pronominal-sen-aller-imp": ["double-pronoms#dp-imp-men-ten", "pronominaux#pron-sen-aller-imp"],
+    "se-faire-fait-invariable": [
+      "causatif#caus-fait-invar",
+      "passif-autres#pa-se-faire-invar",
+      "pronominaux#pron-se-faire-invar",
+    ],
+    "se-faire-laisser-passive": ["causatif#caus-se-faire-laisser", "passif-autres#pa-se-faire-laisser"],
+    "se-laisser-inf-dual": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir-agree"],
+    "se-voir-inf-invariable": ["accord-pp#pp-laisse-perception", "passif-autres#pa-se-voir"],
+  };
+  assert.deepEqual(actualCross5d, expectedCross5d);
+
+  // Related tail-append whitelist & every appended partner actually used by a cross topic
+  const appended5d: Record<string, readonly string[]> = {
+    pronominaux: ["double-pronoms", "articles-nuances", "causatif", "impersonnel"],
+    "passif-autres": ["causatif"],
+    causatif: ["pronominaux"],
+    "articles-nuances": ["pronominaux"],
+    impersonnel: ["pronominaux"],
+    "accord-pp": ["passif-autres"],
+  };
+  for (const [pid, extras] of Object.entries(appended5d)) {
+    const rel = pointById(pid).related ?? [];
+    assert.deepEqual(rel.slice(rel.length - extras.length), extras, `${pid}: 5d related tail-append mismatch`);
+    for (const target of extras) {
+      assert.ok(allCrossEndpoints.has(`${pid}->${target}`), `${pid}: unused 5d related append ${target}`);
+    }
+  }
 });

@@ -2827,6 +2827,10 @@
           {
             "point": "present",
             "rule": "on-singular"
+          },
+          {
+            "point": "pronominaux",
+            "rule": "pron-pc-etre-neg"
           }
         ]
       }
@@ -2906,6 +2910,10 @@
           "rule": "pron-pp-cod-agree"
         },
         "peers": [
+          {
+            "point": "accord-pp",
+            "rule": "pp-pronominal-cod-coi"
+          },
           {
             "point": "passe-compose",
             "rule": "pron-pp-agree"

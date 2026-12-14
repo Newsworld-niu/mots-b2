@@ -1,0 +1,1646 @@
+{
+  "point": "pronominaux",
+  "v": 1,
+  "listers": [
+    { "model": "fable", "mode": "draft-author" },
+    { "model": "astra", "mode": "saw-draft" },
+    { "model": "opus", "mode": "saw-draft" }
+  ],
+  "candidates": [
+    { "id": "F-01", "by": "fable", "text": "自反代词随人称变（on→se）" },
+    { "id": "F-02", "by": "fable", "text": "me/te/se 省音，嘘音 h 不省" },
+    { "id": "F-03", "by": "fable", "text": "nous/vous 主语时代词同形" },
+    { "id": "F-04", "by": "fable", "text": "自反义" },
+    { "id": "F-05", "by": "fable", "text": "相互义与消歧" },
+    { "id": "F-06", "by": "fable", "text": "固有代动词" },
+    { "id": "F-07", "by": "fable", "text": "变义代动词" },
+    { "id": "F-08", "by": "fable", "text": "中性起动义与被动义边界" },
+    { "id": "F-09", "by": "fable", "text": "被动义代动" },
+    { "id": "F-10", "by": "fable", "text": "漏自反代词" },
+    { "id": "F-11", "by": "fable", "text": "非代动动词误加 se" },
+    { "id": "F-12", "by": "fable", "text": "复合时态用 être" },
+    { "id": "F-13", "by": "fable", "text": "否定语序" },
+    { "id": "F-14", "by": "fable", "text": "倒装疑问代词位置" },
+    { "id": "F-15", "by": "fable", "text": "不定式代词随逻辑主语" },
+    { "id": "F-16", "by": "fable", "text": "泛指结构用 se" },
+    { "id": "F-17", "by": "fable", "text": "副动词与分词结构的代词" },
+    { "id": "F-18", "by": "fable", "text": "肯定命令式后置、toi、去 -s" },
+    { "id": "F-19", "by": "fable", "text": "否定命令式代词回前" },
+    { "id": "F-20", "by": "fable", "text": "s'en aller 命令式与复合时态" },
+    { "id": "F-21", "by": "fable", "text": "s'asseoir 命令式两套" },
+    { "id": "F-22", "by": "fable", "text": "se 作直宾配合" },
+    { "id": "F-23", "by": "fable", "text": "se 作间宾不配合" },
+    { "id": "F-24", "by": "fable", "text": "se plaire 类不配合" },
+    { "id": "F-25", "by": "fable", "text": "se demander / se dire + 从句不配合" },
+    { "id": "F-26", "by": "fable", "text": "后有直宾不配合" },
+    { "id": "F-27", "by": "fable", "text": "前置直宾配合" },
+    { "id": "F-28", "by": "fable", "text": "固有代动词配合" },
+    { "id": "F-29", "by": "fable", "text": "变义代动词配合" },
+    { "id": "F-30", "by": "fable", "text": "se rendre compte 与 se rendre" },
+    { "id": "F-31", "by": "fable", "text": "se rire de 与 s'arroger" },
+    { "id": "F-32", "by": "fable", "text": "被动义代动配合" },
+    { "id": "F-33", "by": "fable", "text": "se faire + 不定式 fait 不变" },
+    { "id": "F-34", "by": "fable", "text": "se laisser / se voir + 不定式配合" },
+    { "id": "F-35", "by": "fable", "text": "身体部位用定冠词" },
+    { "id": "F-36", "by": "fable", "text": "身体部位带修饰时用主有（边界）" },
+    { "id": "F-37", "by": "fable", "text": "意外受伤的冠词" },
+    { "id": "F-38", "by": "fable", "text": "身体部位代词化后的配合" },
+    { "id": "F-39", "by": "fable", "text": "自反代词与 y/en 的顺序" },
+    { "id": "F-40", "by": "fable", "text": "se souvenir de 与 se rappeler 的语体" },
+    { "id": "F-41", "by": "fable", "text": "s'agir de 只用无人称 il" },
+    { "id": "F-42", "by": "fable", "text": "on=nous 复合时态配合" },
+    { "id": "F-43", "by": "fable", "text": "faire 后省 se、laisser 后保留 se" },
+    { "id": "F-44", "by": "fable", "text": "相互固定表达不配合" },
+    { "id": "A-01", "by": "astra", "text": "人称同指与两类 h 省音" },
+    { "id": "A-02", "by": "astra", "text": "自反相互消歧及 on 指多人" },
+    { "id": "A-03", "by": "astra", "text": "固有、变义与误加代词" },
+    { "id": "A-04", "by": "astra", "text": "中性变化与隐含外部施事" },
+    { "id": "A-05", "by": "astra", "text": "复合助动词、否定与倒装" },
+    { "id": "A-06", "by": "astra", "text": "不定式逻辑主语异于主句" },
+    { "id": "A-07", "by": "astra", "text": "过去不定式与分词结构人称" },
+    { "id": "A-08", "by": "astra", "text": "祈使正负、en/y 顺序与连字符" },
+    { "id": "A-09", "by": "astra", "text": "s'en aller 两种复合语序及语体" },
+    { "id": "A-10", "by": "astra", "text": "se 直间宾与另一直宾位置" },
+    { "id": "A-11", "by": "astra", "text": "同一动词换结构后配合改变" },
+    { "id": "A-12", "by": "astra", "text": "固有、变义配合及固定短语例外" },
+    { "id": "A-13", "by": "astra", "text": "身体归属、描写与左右区分" },
+    { "id": "A-14", "by": "astra", "text": "身体部位代词化及前置配合" },
+    { "id": "A-15", "by": "astra", "text": "se rappeler 接名词、重读代词与不定式" },
+    { "id": "A-16", "by": "astra", "text": "fait 不变与代词组位置" },
+    { "id": "A-17", "by": "astra", "text": "使役后固有代动保留 se 的边界" },
+    { "id": "A-18", "by": "astra", "text": "无人称 s'agir 与主语限制" },
+    { "id": "O-01", "by": "opus", "text": "代动与非代动两用辨义" },
+    { "id": "O-02", "by": "opus", "text": "自反相互歧义与 l'un à l'autre" },
+    { "id": "O-03", "by": "opus", "text": "状态 être assis 与动作 s'asseoir" },
+    { "id": "O-04", "by": "opus", "text": "se sentir 类 + 表语配合" },
+    { "id": "O-05", "by": "opus", "text": "se permettre de 类 se 为间宾" },
+    { "id": "O-06", "by": "opus", "text": "后有直宾与前置直宾对照" },
+    { "id": "O-07", "by": "opus", "text": "se taire、s'apercevoir de 配合" },
+    { "id": "O-08", "by": "opus", "text": "en 已并入动词的 s'enfuir 类" },
+    { "id": "O-09", "by": "opus", "text": "变义代动词的介词与 y/en" },
+    { "id": "O-10", "by": "opus", "text": "de/à + 人用重读代词" },
+    { "id": "O-11", "by": "opus", "text": "se 不与 lui/leur 同现" },
+    { "id": "O-12", "by": "opus", "text": "venir de / aller + 代动不定式" },
+    { "id": "O-13", "by": "opus", "text": "après s'être + 分词" },
+    { "id": "O-14", "by": "opus", "text": "否定代动不定式" },
+    { "id": "O-15", "by": "opus", "text": "倒装与 -t-" },
+    { "id": "O-16", "by": "opus", "text": "命令式 + en（t'en）及 nous/vous 后置" },
+    { "id": "O-17", "by": "opus", "text": "命令式 + 介词宾语人用重读代词" },
+    { "id": "O-18", "by": "opus", "text": "lever la main 类不加 se" },
+    { "id": "O-19", "by": "opus", "text": "施于自己 se / 施于他人 lui + 定冠词" },
+    { "id": "O-20", "by": "opus", "text": "身体部位作主语或带修饰时用主有" },
+    { "id": "O-21", "by": "opus", "text": "无人称代动 il se passe 单数不变" },
+    { "id": "O-22", "by": "opus", "text": "中性义高频动词与施动者判别" },
+    { "id": "O-23", "by": "opus", "text": "se mettre à 类高频搭配" },
+    { "id": "O-24", "by": "opus", "text": "虚拟式、条件式中代词随主语" },
+    { "id": "O-25", "by": "opus", "text": "高频代动词变位拼写" },
+    { "id": "O-26", "by": "opus", "text": "on s'est vus" },
+    { "id": "O-27", "by": "opus", "text": "口语省 ne（读到能认）" },
+    { "id": "O-28", "by": "opus", "text": "*s'ont 负迁移" },
+    { "id": "O-29", "by": "opus", "text": "否定命令式与复合时态中 ne 的位置" },
+    { "id": "O-30", "by": "opus", "text": "人作主语时优先读自反或相互" },
+    { "id": "O-31", "by": "opus", "text": "se faire + 形容词（读到能认）" },
+    { "id": "O-32", "by": "opus", "text": "se souvenir que" },
+    { "id": "O-33", "by": "opus", "text": "s'en prendre à 类 en/y 习语" },
+    { "id": "O-34", "by": "opus", "text": "间宾动词与直宾动词对照" }
+  ],
+  "items": [
+    {
+      "id": "pron-person-match",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-forms-meanings",
+      "claim": "自反代词随主语人称变化（on 对应 se），在虚拟式与条件式中同样随主语变化，高频代动词注意词干拼写微调。",
+      "cue": "泛指或口语主语 on 在语法上配第三人称单数",
+      "examples": [
+        "Il faut que tu {c:te} lèves tôt ; si tu avais plus de temps, tu {c:te} reposerais.",
+        "Comment vous {c:vous} appelez et comment on {c:se} rappelle ce code ?"
+      ],
+      "drills": [
+        { "s": "En montagne, on se méfie souvent des changements brusques de météo." },
+        { "s": "Il faut que tu te lèves avant sept heures pour prendre le premier train." },
+        { "s": "Si j'avais plus de temps libre, je me reposerais volontiers au bord de la mer." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代动词六人称自反代词与各语式变位", "status": "unchecked" }
+      ],
+      "from": ["F-01", "O-24", "O-25"]
+    },
+    {
+      "id": "pron-elision-h-aspire",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-forms-meanings",
+      "claim": "me / te / se 遇元音或哑音 h 省音为 m' / t' / s'，遇嘘音 h（如 se hâter）不省音。",
+      "cue": "遇嘘音 h 不省音",
+      "examples": [
+        "Chaque matin, je {c:m'}habille vite avant le bus.",
+        "Chaque matin, tu {c:t'}habilles vite puis tu {c:t'}installes devant ton bureau.",
+        "Ces deux frères {c:s'}entendent très bien.",
+        "À cause de l'orage, les randonneurs {c:se} hâtent de rentrer."
+      ],
+      "drills": [
+        { "s": "Chaque matin, je m'habille vite avant de prendre le bus." },
+        { "s": "Chaque lundi matin, tu t'installes près de la fenêtre dans la salle de lecture." },
+        { "s": "Chaque été, ma tante s'occupe du jardin pendant nos vacances." },
+        { "s": "À l'approche de l'orage, le promeneur se hâte de rejoindre le refuge." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "自反代词省音与嘘音 h 的阻断", "status": "unchecked" }
+      ],
+      "from": ["F-02", "A-01"]
+    },
+    {
+      "id": "pron-nous-vous-doubled",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-forms-meanings",
+      "claim": "nous / vous 作主语时自反代词与主语同形连写（nous nous、vous vous）。",
+      "cue": "nous / vous 作主语时自反代词与主语同形连写",
+      "examples": [
+        "Le dimanche, nous {c:nous} levons tard.",
+        "Comment vous {c:vous} appelez et comment on {c:se} rappelle ce code ?"
+      ],
+      "drills": [
+        { "s": "Le dimanche, nous nous levons tard." },
+        { "s": "Vous vous souvenez de notre premier voyage ?" },
+        { "s": "Mes collègues et moi, nous se retrouvons souvent dans ce café après le travail." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "nous / vous 主语的自反代词同形连写", "status": "unchecked" }
+      ],
+      "from": ["F-03"]
+    },
+    {
+      "id": "pron-missing-refl-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-forms-meanings",
+      "claim": "代动词不能漏掉与主语同人称的自反代词（不说 Je souviens de ce film）。",
+      "cue": "se souvenir de 是固有代动词，主语 je",
+      "examples": [
+        "Ces deux frères {c:s'}entendent très bien."
+      ],
+      "wrong": [
+        "Je souviens de ce film."
+      ],
+      "drills": [
+        { "s": "Je souviens encore très bien de notre premier séjour à Lyon." },
+        { "s": "Je ne me souviens plus de son nom." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "固有代动词不得省略自反代词", "status": "unchecked" }
+      ],
+      "from": ["F-10"]
+    },
+    {
+      "id": "pron-reflexive-vs-active",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-meaning-types",
+      "claim": "自反义表示动作落回主语自身，并与同动词非代动用法形成清晰语义对照（laver / se laver、lever / se lever）。",
+      "cue": "自反义指动作落回主语自身",
+      "examples": [
+        "Elle lave le bébé, puis elle {c:se} lave tranquillement.",
+        "Chaque matin, Paul {v:lève} les volets dès qu'il {c:se} lève."
+      ],
+      "drills": [
+        { "s": "Chaque matin à sept heures, dès que Paul se lève, il lève les volets du salon pour faire entrer le jour." },
+        { "s": "Dans « Marie lave le bébé puis se lave », la forme « se lave » se distingue de « lave » parce que l'action exercée par Marie revient sur elle-même." },
+        { "s": "Pour signaler qu'il veut répondre, l'étudiant lève la main au fond de la salle." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "自反代动词与对应非代动词的语义对照", "status": "unchecked" }
+      ],
+      "from": ["F-04", "O-01"]
+    },
+    {
+      "id": "pron-reciprocal-disambig",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-meaning-types",
+      "claim": "复数主语或指多人的 on 可表相互义，人作主语优先读自反或相互；有歧义时用 l'un l'autre / l'un à l'autre / entre eux 或 eux-mêmes 消歧。",
+      "cue": "人作主语时优先理解为自反或相互",
+      "examples": [
+        "Les deux témoins {c:se} regardent l'un l'autre, puis les amies {c:s'}écrivent l'une à l'autre.",
+        "Avant le match, les joueurs {c:se} motivent eux-mêmes en silence ; après la victoire, ils {c:se} félicitent entre eux, et au bureau on {c:se} félicite entre collègues."
+      ],
+      "drills": [
+        { "s": "Les deux joueuses s'encouragent l'une l'autre avant chaque match décisif." },
+        { "s": "Depuis leur départ du lycée, les deux correspondantes s'écrivent l'une à l'autre chaque mois." },
+        { "s": "Avant l'examen oral, chaque élève répète seul dans sa chambre : ces candidats se parlent à eux-mêmes." },
+        { "s": "Dans « À la fin du spectacle, on se félicite entre collègues », l'ajout de « entre collègues » précise que « on se félicite » exprime un sens réciproque entre plusieurs personnes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "相互代动词与 l'un l'autre / l'un à l'autre 消歧", "status": "unchecked" }
+      ],
+      "from": ["F-05", "A-02", "O-02", "O-30"]
+    },
+    {
+      "id": "pron-inherent-shifted-sense",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-meaning-types",
+      "claim": "区分固有代动词（如 s'enfuir、s'évanouir，无对应非代动形式）与变义代动词（如 se douter de、s'apercevoir de、se tromper，与非代动词义不同）。",
+      "cue": "变义代动词",
+      "examples": [
+        "Au premier bruit, le renard {c:s'}enfuit dans les bois ; deux témoins {c:se} sont même évanouis.",
+        "Elle doute de ce résultat, mais elle {c:se} doute de la cause, {c:s'}aperçoit d'une erreur et craint de {c:se} tromper."
+      ],
+      "drills": [
+        { "s": "Malgré le silence de ses collègues, Claire se doute de la vérité depuis hier." },
+        { "s": "Comme aucun indice ne confirme cette rumeur, la journaliste doute sérieusement de sa véracité." },
+        { "s": "Parmi ces paires de verbes pronominaux, laquelle ne réunit que des verbes essentiellement pronominaux (sans emploi actif correspondant en français moderne) ? s'enfuir et s'évanouir" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词分类", "status": "unchecked" }
+      ],
+      "from": ["F-06", "F-07", "A-03"]
+    },
+    {
+      "id": "pron-spurious-se-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-meaning-types",
+      "claim": "规范法语里不带代词的动词（如 dormir、lever la main）不能误加自反代词 se。",
+      "cue": "规范法语里不带代词的动词",
+      "examples": [
+        "En classe, l'élève {v:lève} la main avant de parler et {v:dort} tôt le soir."
+      ],
+      "wrong": [
+        "Chaque soir, je me dors vers vingt-deux heures.",
+        "Pour poser une question, l'élève se lève la main."
+      ],
+      "drills": [
+        { "s": "En vacances à la montagne, je me dors profondément pendant neuf heures chaque nuit." },
+        { "s": "Pour signaler qu'il veut répondre, l'étudiant lève la main au fond de la salle." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "非代动动词与 lever la main 不加自反代词", "status": "unchecked" }
+      ],
+      "from": ["F-11", "A-03", "O-18"]
+    },
+    {
+      "id": "pron-action-vs-state",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-meaning-types",
+      "claim": "区分表动作的代动词（s'asseoir、se coucher 等）与表静态结果的「être + 过去分词」（être assis、être couché）。",
+      "cue": "区分动作代动词",
+      "examples": [
+        "Lucas {c:s'}assoit sur le banc puis {v:est assis} face au lac ; le chat {c:se} couche puis {v:est couché}."
+      ],
+      "drills": [
+        { "s": "Au lieu de rester debout dans le couloir, viens t'asseoir sur cette chaise libre." },
+        { "s": "Depuis vingt minutes, le chat est couché tranquillement sur le tapis du salon." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "动作代动词 s'asseoir 与状态 être assis 辨析", "status": "unchecked" }
+      ],
+      "from": ["O-03"]
+    },
+    {
+      "id": "pron-pc-aux-etre-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-pc-etre-neg",
+      "claim": "代动词的复合时态助动词用 être，不用 avoir（不说 *Paul et Marc s'ont perdus）。",
+      "cue": "代动词的复合时态用助动词 être",
+      "examples": [
+        "Hier, elle {c:s'}{v:est} couch{a:ée} à minuit."
+      ],
+      "wrong": [
+        "Paul et Marc s'ont perdus dans la ville.",
+        "Paul et Marc s'ont perdus"
+      ],
+      "drills": [
+        { "s": "Hier, elle s'est couchée à minuit." },
+        { "s": "Pendant le voyage, Paul et Marc s'ont perdus dans le vieux quartier." }
+      ],
+      "cross": {
+        "topic": "pc-pronominal-etre",
+        "owner": { "point": "pronominaux", "rule": "pron-pc-etre-neg" },
+        "peers": [{ "point": "passe-compose", "rule": "etre-verbs" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词复合时态使用助动词 être", "status": "unchecked" }
+      ],
+      "from": ["F-12", "A-05", "O-28"]
+    },
+    {
+      "id": "pron-neg-word-order-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-pc-etre-neg",
+      "claim": "复合时态否定句中 ne 置于自反代词之前，pas / jamais 等否定副词置于助动词之后（不说 *se ne sont pas）。",
+      "cue": "放在自反代词前",
+      "examples": [
+        "Ce matin, Lucie {k:ne} {c:s'}{v:est} {k:pas} réveill{a:ée} à l'heure, mais elle {k:ne} {c:s'}{v:est} {k:jamais} plainte."
+      ],
+      "wrong": [
+        "se ne sont pas"
+      ],
+      "drills": [
+        { "s": "Je ne me suis pas reposé ce week-end." },
+        { "s": "Dimanche dernier, mes parents se ne sont pas promenés à cause de la pluie." },
+        { "s": "Mes sœurs ne se sont jamais ennuyées pendant leur séjour en Bretagne." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代动词复合时态否定语序", "status": "unchecked" }
+      ],
+      "from": ["F-13", "A-05", "O-29"]
+    },
+    {
+      "id": "pron-inversion-question",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pc-etre-neg",
+      "claim": "疑问倒装（含简单倒装、复合时态倒装及 -t- 补音）中，自反代词紧贴变位动词或助动词前，倒装主语居后。",
+      "cue": "主谓倒装疑问句",
+      "examples": [
+        "{c:Te} lèves-tu tôt et {c:se} couche-{k:t}-il tard en semaine ?",
+        "{c:S'}{v:est}-elle bien repos{a:ée} pendant ce long week-end ?"
+      ],
+      "drills": [
+        { "s": "En semaine, à quelle heure te lèves-tu pour arriver au lycée à temps ?" },
+        { "s": "Dans ce questionnaire formel : « Se couche-t-il généralement avant vingt-trois heures ? »" },
+        { "s": "En rentrant de son long voyage, s'est-elle bien reposée chez ses parents ?" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词简单与复合倒装疑问语序", "status": "unchecked" }
+      ],
+      "from": ["F-14", "A-05", "O-15"]
+    },
+    {
+      "id": "pron-on-nous-pp-agree",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pron-pc-etre-neg",
+      "claim": "on 指代「我们」时，助动词保持三单，代动复合时态过去分词推荐按所指性数配合（如 On s'est vus）。",
+      "cue": "过去分词推荐按所指性数配合",
+      "examples": [
+        "Avec mes amis, on {c:s'}est v{a:us} samedi soir, et entre sœurs, on {c:s'}est lev{a:ées} tôt."
+      ],
+      "drills": [
+        { "s": "Samedi dernier, Claire et moi, on s'est vus devant le théâtre avant la séance." }
+      ],
+      "cross": {
+        "topic": "on-agreement",
+        "owner": { "point": "passe-compose", "rule": "agree-on-vous" },
+        "peers": [
+          { "point": "present", "rule": "on-singular" },
+          { "point": "pronominaux", "rule": "pron-pc-etre-neg" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "on 指代「我们」时代动词过去分词的语义配合", "status": "unchecked" }
+      ],
+      "from": ["F-42", "O-26"]
+    },
+    {
+      "id": "pron-spoken-drop-ne",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pron-pc-etre-neg",
+      "claim": "日常随意口语中代动词否定常省去 ne（Je me suis pas réveillé），读到能认，规范写作须保留 ne。",
+      "cue": "日常随意口语否定常省去 ne",
+      "examples": [
+        "À l'oral familier : « Je {c:me} suis pas réveillé à temps ce matin. »"
+      ],
+      "drills": [
+        { "s": "Dans un dialogue familier entre amis : « Hier soir, je me suis pas couché avant minuit. »" }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "口语否定中 ne 的省略现象", "status": "unchecked" }
+      ],
+      "from": ["O-27"]
+    },
+    {
+      "id": "pron-inf-match-subject-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-infinitive-match",
+      "claim": "半助动词（aller / venir de / devoir / pouvoir / vouloir）或介词后接代动不定式，自反代词须随逻辑主语变人称，不能照抄 se。",
+      "cue": "不定式前的自反代词要跟着逻辑主语变人称",
+      "examples": [
+        "Demain, nous devons {c:nous} lever à cinq heures.",
+        "Avant de {c:te} coucher, éteins la lumière.",
+        "Je viens de {c:me} lever, et je te conseille de {c:te} reposer aussi.",
+        "Je vais {c:me} reposer, tu peux {c:t'}asseoir ici, et nous voulons {c:nous} inscrire au club."
+      ],
+      "wrong": [
+        "Je dois se lever tôt demain.",
+        "Nous allons se reposer ce week-end."
+      ],
+      "drills": [
+        { "s": "Je vais me doucher avant de sortir." },
+        { "s": "Demain, nous devons nous lever à cinq heures pour prendre l'avion." },
+        { "s": "Je veux m'inscrire au cours de natation ce trimestre." },
+        { "s": "Avant de te coucher, n'oublie pas d'éteindre la lumière." },
+        { "s": "Nous venons de se lever après un long voyage de nuit." },
+        { "s": "Vous pouvez se garer gratuitement derrière la mairie." },
+        { "s": "Je vais se reposer un peu avant le dîner." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "半助动词与介词后代动词不定式的人称一致", "status": "unchecked" }
+      ],
+      "from": ["F-15", "O-12"]
+    },
+    {
+      "id": "pron-inf-distinct-logical-subj",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-infinitive-match",
+      "claim": "不定式的逻辑主语异于主句主语时（如 Je te conseille de te reposer），自反代词随不定式自身的逻辑主语变化。",
+      "cue": "不定式的逻辑主语异于主句主语",
+      "examples": [
+        "Je viens de {c:me} lever, et je te conseille de {c:te} reposer aussi."
+      ],
+      "drills": [
+        { "s": "Vu ta fatigue après cette garde, je te conseille de te reposer tout l'après-midi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "异主语不定式结构中的自反代词人称一致", "status": "unchecked" }
+      ],
+      "from": ["A-06"]
+    },
+    {
+      "id": "pron-inf-generic-se",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-infinitive-match",
+      "claim": "无具体人称的泛指结构（Il est important de se reposer）保留自反代词 se。",
+      "cue": "没有具体人称的泛指结构里才保留 se",
+      "examples": [
+        "Il est important de {c:se} reposer le dimanche."
+      ],
+      "drills": [
+        { "s": "Pour garder un bon équilibre de vie, il est essentiel de se détendre régulièrement." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "泛指不定式结构保留 se", "status": "unchecked" }
+      ],
+      "from": ["F-16"]
+    },
+    {
+      "id": "pron-inf-neg-and-past",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-infinitive-match",
+      "claim": "否定代动不定式将 ne pas 置于自反代词前；过去不定式（après s'être + 分词）中自反代词随逻辑主语置 être 前并按规则配合。",
+      "cue": "否定代动不定式把",
+      "examples": [
+        "Elle essaie de {k:ne pas} {c:se} tromper d'itinéraire.",
+        "Après {c:m'}être prépar{a:ée}, je suis sortie aussitôt."
+      ],
+      "drills": [
+        { "s": "Lisez attentivement chaque consigne afin de ne pas vous tromper de salle." },
+        { "s": "Après s'être reposée une heure dans le compartiment, Nadia a repris sa lecture." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "否定代动不定式与过去不定式语序", "status": "unchecked" }
+      ],
+      "from": ["A-07", "O-13", "O-14"]
+    },
+    {
+      "id": "pron-gerund-participle-person",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-infinitive-match",
+      "claim": "副动词（en + 现在分词）与复合分词结构中，自反代词同样随主句逻辑主语变化。",
+      "cue": "副动词",
+      "examples": [
+        "En {c:me} promenant au parc, j'ai croisé Paul, puis, {c:m'}étant trompé de rue, j'ai rebroussé chemin."
+      ],
+      "drills": [
+        { "s": "En me réfugiant sous l'auvent pendant l'averse, j'ai retrouvé un ancien camarade." },
+        { "s": "Ayant lu le plan à l'envers et s'étant trompée de quai, je suis arrivée en retard." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "副动词与分词结构中自反代词的人称变化", "status": "unchecked" }
+      ],
+      "from": ["F-17", "A-07"]
+    },
+    {
+      "id": "pron-imp-aff-toi-no-s",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-imperatif",
+      "claim": "肯定命令式把自反代词置于动词后加连字符，te 变为 toi，-er 动词 tu 式去 -s；nous / vous 同形后置。",
+      "cue": "肯定命令式把自反代词放到动词后面并用连字符连接",
+      "examples": [
+        "{v:Calme}-{c:toi}, ce n'est pas si grave !",
+        "{v:Dépêchons}-{c:nous} et {v:installez}-{c:vous} au premier rang !"
+      ],
+      "drills": [
+        { "s": "Dépêche-toi, on est en retard !" },
+        { "s": "Calme-toi, ce n'est pas si grave !" },
+        { "s": "Installez-vous dans le salon, je vous apporte du thé." },
+        { "s": "Dépêchons-nous, le train part dans dix minutes !" }
+      ],
+      "cross": {
+        "topic": "imperatif-reflexive",
+        "owner": { "point": "imperatif", "rule": "reflexive-imp" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-imperatif" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代动词肯定命令式的代词后置与重读形", "status": "unchecked" }
+      ],
+      "from": ["F-18", "A-08", "O-16"]
+    },
+    {
+      "id": "pron-imp-neg-preposed",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-imperatif",
+      "claim": "否定命令式中自反代词回到动词前、去连字符、toi 还原为 te / t'，且 ne 位于自反代词之前。",
+      "cue": "否定命令式把代词放回动词前面",
+      "examples": [
+        "{k:Ne} {c:t'}inquiète {k:pas} et {k:ne} {c:te} presse {k:pas}, tout ira bien."
+      ],
+      "drills": [
+        { "s": "Ne t'inquiète pas, tout ira bien." },
+        { "s": "Le film commence, ne vous levez pas maintenant." },
+        { "s": "Il fait nuit, ne promène-toi pas seul dans ce parc." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "代动词否定命令式的代词前置与弱式恢复", "status": "unchecked" }
+      ],
+      "from": ["F-19", "A-08", "O-29"]
+    },
+    {
+      "id": "pron-imp-sasseoir-dual",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pron-imperatif",
+      "claim": "s'asseoir 命令式有两套规范变位，推荐 Assieds-toi / Asseyez-vous，Assois-toi / Assoyez-vous 同样规范可接受。",
+      "cue": "日常更常见、推荐",
+      "examples": [
+        "{v:Assieds}-{c:toi} ici ! / {v:Assois}-{c:toi} ici !",
+        "{v:Asseyez}-{c:vous} dans le salon ! / {v:Assoyez}-{c:vous} dans le salon !"
+      ],
+      "drills": [
+        { "s": "Près de la fenêtre, assieds-toi ici pour profiter de la lumière du matin !" },
+        { "s": "Mesdames et messieurs, asseyez-vous au premier rang avant le début du récital !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'asseoir 两套规范变位与命令式", "status": "unchecked" }
+      ],
+      "from": ["F-21"]
+    },
+    {
+      "id": "pron-imp-en-and-prep-tonic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-imperatif",
+      "claim": "命令式兼带 en / y 时肯定式按「动词-自反-en/y」后置加连字符（Occupe-t'en ! 不补 -s；Préparez-vous-y !），否定式回动词前；接介词 + 人时用动词后「介词 + 重读代词」。",
+      "cue": "命令式兼带代词 en / y 时",
+      "examples": [
+        "Ce dossier est urgent : {v:occupe}-{c:t'en} dès ce matin !",
+        "Le concours approche : {v:préparez}-{c:vous-y} sérieusement, et {k:ne} {c:vous y} prenez {k:pas} trop tard !",
+        "Cet inconnu semble peu fiable : {v:méfie}-{c:toi} {p:de} {c:lui} !"
+      ],
+      "drills": [
+        { "s": "Ce dossier est prioritaire : occupe-t'en avant la réunion de midi !" },
+        { "s": "Ce concours est très sélectif : préparez-vous-y dès le début du semestre !" },
+        { "s": "Ce dossier demande du temps : ne vous y prenez pas au dernier moment !" },
+        { "s": "Ce démarcheur insiste beaucoup trop : méfie-toi de lui et ne signe aucun papier !" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词命令式搭配 en / y 与介词重读代词", "status": "unchecked" }
+      ],
+      "from": ["A-08", "O-16", "O-17"]
+    },
+    {
+      "id": "pron-pp-direct-se",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-cod-agree",
+      "claim": "动词直接接人且后无其他直宾时，se 本身作前置直接宾语，过去分词与主语性数配合。",
+      "cue": "自反代词 se 本身就是前置直接宾语",
+      "examples": [
+        "En préparant la salade, Hélène s'est coup{a:ée} avec un couteau.",
+        "Les deux voisines se sont aid{a:ées} pendant le déménagement.",
+        "À la sortie, les deux avocates se sont regard{a:ées}, mais ne se sont pas parl{v:é}."
+      ],
+      "drills": [
+        { "s": "Les deux voisines se sont aidées pendant tout le déménagement." },
+        { "s": "En préparant la salade, Hélène s'est coupée avec un couteau." }
+      ],
+      "cross": {
+        "topic": "pronominal-pp-agreement",
+        "owner": { "point": "pronominaux", "rule": "pron-pp-cod-agree" },
+        "peers": [
+          { "point": "accord-pp", "rule": "pp-pronominal-cod-coi" },
+          { "point": "passe-compose", "rule": "pron-pp-agree" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词中 se 作直接宾语的过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-22", "O-34"]
+    },
+    {
+      "id": "pron-pp-same-verb-shift",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-pp-cod-agree",
+      "claim": "同一动词换结构时 se 的句法格位改变，过去分词配合随之改变（Elle s'est coupée vs Elle s'est coupé le doigt）。",
+      "cue": "同一动词换了结构",
+      "examples": [
+        "Elle s'est coup{a:ée} en cuisinant, puis elle s'est coup{v:é} le doigt."
+      ],
+      "drills": [
+        { "s": "En préparant le repas, Claire s'est coupée avec le couteau, puis sa sœur s'est coupée l'index." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "同一代动词不同论元结构下的过去分词配合变化", "status": "unchecked" }
+      ],
+      "from": ["A-11"]
+    },
+    {
+      "id": "pron-pp-se-sentir-attr",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-cod-agree",
+      "claim": "se sentir / se croire / se trouver / se rendre 后接形容词表语时，se 是直宾，过去分词与表语均随主语配合。",
+      "cue": "后接形容词表语时",
+      "examples": [
+        "Après l'annonce des résultats, Camille s'est sent{a:ie} soulag{a:ée}.",
+        "Grâce à ses découvertes, elle s'est rend{a:ue} célèbre, et ses collègues se sont cr{a:ues} prêtes à l'imiter.",
+        "Après la répétition, les violonistes se sont trouv{a:ées} prêtes pour la scène."
+      ],
+      "drills": [
+        { "s": "Après cette explication rassurante, les étudiantes se sont senties bien plus confiantes." },
+        { "s": "Après cette répétition générale, les musiciennes se sont trouvé prêtes pour le concert." },
+        { "s": "Pendant toute la négociation, les deux associées se sont crues capables de convaincre le jury." },
+        { "s": "Par son engagement bénévole, cette médecin s'est rendu indispensable dans tout le canton." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se sentir / se croire 等接形容词表语时的分词配合", "status": "unchecked" }
+      ],
+      "from": ["O-04"]
+    },
+    {
+      "id": "pron-pp-coi-indirect-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-pp-coi-no-agree",
+      "claim": "动词通过介词 à 接人（se téléphoner、se parler、se sourire 等）时 se 是间接宾语，过去分词不配合。",
+      "cue": "téléphoner à qqn 里 se 是间接宾语，过去分词不配合",
+      "examples": [
+        "Elles se sont téléphon{v:é} hier soir et se sont parl{v:é} longtemps.",
+        "Nadia et Sofia se sont écr{v:it} chaque semaine pendant deux ans.",
+        "En se croisant dans le hall, les deux voisines se sont sour{v:i} chaleureusement."
+      ],
+      "wrong": [
+        "Elles se sont téléphonées hier soir."
+      ],
+      "drills": [
+        { "s": "Elles se sont téléphoné hier soir." },
+        { "s": "Après la réunion, les deux directrices se sont parlé longuement dans le couloir." },
+        { "s": "Quand mes cousines se sont vues sur le quai, elles se sont souri tout de suite." },
+        { "s": "Les deux candidates se sont répondues vivement pendant le débat." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se 作间接宾语时过去分词不变", "status": "unchecked" }
+      ],
+      "from": ["F-23", "O-34"]
+    },
+    {
+      "id": "pron-pp-se-plaire-group",
+      "kind": "exception",
+      "strength": "must",
+      "rule": "pron-pp-coi-no-agree",
+      "claim": "se plaire、se déplaire、se complaire 及 se permettre de + 不定式中 se 为间接宾语，过去分词不配合。",
+      "cue": "se 同样是间接宾语，过去分词不配合",
+      "examples": [
+        "Ces deux artistes se sont pl{v:u} à Lyon, et elles se sont perm{v:is} d'innover.",
+        "Dans ce quartier bruyant, mes sœurs se sont dépl{v:u}, tandis que leur voisine s'est compl{v:u} dans la solitude."
+      ],
+      "drills": [
+        { "s": "Dès leur installation en Provence, mes tantes se sont plu dans ce petit village." },
+        { "s": "À cause du climat trop humide, mes cousines se sont déplues dans cette ville côtière." },
+        { "s": "Face aux critiques, cette autrice s'est longtemps complu dans un silence dédaigneux." },
+        { "s": "Pendant le colloque, les chercheuses se sont permis de contester cette hypothèse." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se plaire 类与 se permettre de 的过去分词不变", "status": "unchecked" }
+      ],
+      "from": ["F-24", "O-05"]
+    },
+    {
+      "id": "pron-pp-clause-object-no-agree",
+      "kind": "blocker",
+      "strength": "must",
+      "rule": "pron-pp-coi-no-agree",
+      "claim": "se demander、se dire、s'imaginer 后接宾语从句时，从句作后置直宾、se 为间宾，过去分词不变。",
+      "cue": "整个从句充当后置直接宾语",
+      "examples": [
+        "Les directrices se sont demand{v:é} pourquoi le rapport tardait.",
+        "Pendant le débat, elles se sont d{v:it} qu'un accord restait possible, puis elles se sont imagin{v:é} qu'il serait signé le soir même."
+      ],
+      "drills": [
+        { "s": "Devant la porte close du musée, les visiteuses se sont demandé si l'horaire avait changé." },
+        { "s": "En voyant les nuages noirs, les randonneuses se sont dites qu'il valait mieux redescendre." },
+        { "s": "En lisant cette annonce trop vague, mes amies se sont imaginé que le concert était gratuit." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se demander / se dire + 宾语从句的过去分词不变", "status": "unchecked" }
+      ],
+      "from": ["F-25"]
+    },
+    {
+      "id": "pron-pp-fixed-reciprocal-no-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-coi-no-agree",
+      "claim": "相互固定表达中名词直宾在分词之后（se serrer la main、se donner rendez-vous、se faire signe），过去分词不配合。",
+      "cue": "相互固定表达中名词直宾位于动词之后",
+      "examples": [
+        "À la fin du match, les deux capitaines se sont serr{v:é} la main, se sont fa{v:it} signe et se sont donn{v:é} rendez-vous."
+      ],
+      "drills": [
+        { "s": "Les deux candidats se sont serré la main avant le débat." },
+        { "s": "À l'issue de la finale, les deux joueuses se sont données rendez-vous pour le tournoi d'automne." },
+        { "s": "Dès qu'elles ont aperçu le train, les deux voyageuses se sont faites signe de loin." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "相互固定表达的后置直宾与过去分词不变", "status": "unchecked" }
+      ],
+      "from": ["F-44", "A-12"]
+    },
+    {
+      "id": "pron-pp-post-cod-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-pp-post-cod",
+      "claim": "动词后面另有直接宾语时，se 退作间接宾语，过去分词不与主语配合（不说 Elle s'est lavée les mains）。",
+      "cue": "这里直接宾语 les mains 在动词后面，s' 只是间接宾语，不配合",
+      "examples": [
+        "Avant de dormir, les filles se sont bross{v:é} les dents.",
+        "Elle s'est achet{v:é} des chaussures, voici les chaussures qu'elle s'est achet{a:ées}."
+      ],
+      "wrong": [
+        "Elle s'est lavée les mains."
+      ],
+      "drills": [
+        { "s": "Elle s'est lavé les mains." },
+        { "s": "En rentrant du travail, Sarah s'est préparée une grande tasse de thé." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词后置直接宾语阻断与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-26", "A-10", "O-06"]
+    },
+    {
+      "id": "pron-pp-fronted-cod-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-post-cod",
+      "claim": "代动词另带的直接宾语前置到动词前（que、quel + 名词或宾语代词 le / la / les）时，过去分词与该前置直宾配合。",
+      "cue": "过去分词就要和这个前置直接宾语配合性数",
+      "examples": [
+        "Les lettres {c:qu'}elles se sont écrit{a:es} durant l'été restent dans ce tiroir.",
+        "Quelles tâches les deux associées se sont-elles partag{a:ées} cette semaine ?",
+        "Cette robe verte, Alice {c:se l'}est offer{a:te} pour son diplôme."
+      ],
+      "drills": [
+        { "s": "Les longues lettres qu'elles se sont écrites pendant leurs études restent dans ce coffret." },
+        { "s": "Quelles tâches les deux associées se sont-elles partagées au début du chantier ?" },
+        { "s": "Cette écharpe en soie lui plaisait beaucoup : Claire se l'est offert pour son anniversaire." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词前置直接宾语引起过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-27", "A-10", "O-06"]
+    },
+    {
+      "id": "pron-pp-inherent-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-essential",
+      "claim": "固有代动词（se souvenir、s'enfuir、s'envoler、s'évanouir 等，含 en 并入词干者）的过去分词与主语性数配合。",
+      "cue": "含 en 已并入词干的 s'enfuir / s'envoler",
+      "examples": [
+        "Au dernier moment, Émilie s'est souven{a:ue} de notre rendez-vous.",
+        "Au coup de tonnerre, les hirondelles se sont envol{a:ées} et les biches se sont enfu{a:ies}.",
+        "Dans la salle surchauffée, deux spectatrices se sont évanou{a:ies} pendant le discours."
+      ],
+      "drills": [
+        { "s": "Au dernier moment, Émilie s'est souvenue de notre rendez-vous." },
+        { "s": "À cause de la chaleur étouffante, deux spectatrices se sont évanouies dans la file." },
+        { "s": "Quand la fenêtre s'est ouverte, les hirondelles se sont aussitôt envolées vers le toit." },
+        { "s": "En entendant le coup de tonnerre, les deux biches se sont enfui vers la lisière du bois." }
+      ],
+      "cross": {
+        "topic": "pronominal-pp-essential",
+        "owner": { "point": "pronominaux", "rule": "pron-pp-essential" },
+        "peers": [{ "point": "accord-pp", "rule": "pp-pronominal-essential" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词过去分词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-28", "A-12", "O-08"]
+    },
+    {
+      "id": "pron-pp-shifted-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-pp-essential",
+      "claim": "变义不及物代动词（s'apercevoir de、se taire、se douter de 等）的过去分词与主语性数配合。",
+      "cue": "代动后词义独立的不及物代动词",
+      "examples": [
+        "Elle s'est aperç{a:ue} de son oubli, mais elle ne s'est pas rend{v:u} compte de l'heure.",
+        "Lors de l'audience, les deux plaignantes se sont t{a:ues} dès l'entrée de la juge.",
+        "Les deux joueuses se sont dout{a:ées} du piège et ne se sont pas moqu{a:ées} de leurs adversaires."
+      ],
+      "drills": [
+        { "s": "Pendant toute la délibération, les deux avocates se sont tues par prudence." },
+        { "s": "En relisant le contrat, la directrice s'est vite aperçu d'une clause ambiguë." },
+        { "s": "Dès le lever du rideau, les spectatrices se sont doutées de la surprise préparée par la troupe." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "变义代动词 se taire / s'apercevoir de 的过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-29", "A-12", "O-07"]
+    },
+    {
+      "id": "pron-pp-rendre-compte-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-pp-essential",
+      "claim": "se rendre compte 中 compte 为后置直宾，rendu 不配合；对比 se rendre à（前往）正常与主语配合。",
+      "cue": "compte 是后置直宾，rendu 不配合",
+      "examples": [
+        "Elle s'est aperç{a:ue} de son oubli, mais elle ne s'est pas rend{v:u} compte de l'heure.",
+        "Hier matin, la ministre s'est rend{a:ue} à Marseille pour inaugurer le lycée."
+      ],
+      "wrong": [
+        "Elle s'est rendue compte de son erreur."
+      ],
+      "drills": [
+        { "s": "En vérifiant les comptes, la trésorière s'est vite rendu compte d'un écart important." },
+        { "s": "Malgré la grève ferroviaire, les déléguées se sont rendues à Bordeaux en covoiturage." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se rendre compte 不配合与 se rendre à 配合对照", "status": "unchecked" }
+      ],
+      "from": ["F-30", "A-12"]
+    },
+    {
+      "id": "pron-body-definite-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-body-def",
+      "claim": "代动词搭配未修饰的个人身体部位时用定冠词，不用主有形容词（不说 *Je me lave mes mains）。",
+      "cue": "未加修饰的身体部位前用定冠词",
+      "examples": [
+        "Je {c:me} brosse {a:les} dents après chaque repas.",
+        "Quand il fait froid, Lucas {c:se} couvre {a:la} tête avec un bonnet."
+      ],
+      "wrong": [
+        "Je me lave mes mains avant de manger.",
+        "Je me lave mes mains"
+      ],
+      "drills": [
+        { "s": "Elle se lave les mains avant de manger." },
+        { "s": "Le dimanche soir, je me coupe mes ongles avant de me coucher." }
+      ],
+      "cross": {
+        "topic": "pronominal-body-part-article",
+        "owner": { "point": "pronominaux", "rule": "pron-body-def" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-body-and-price" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代动词后身体部位名词的定冠词用法", "status": "unchecked" }
+      ],
+      "from": ["F-35", "A-13"]
+    },
+    {
+      "id": "pron-body-modified-or-subj",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-body-def",
+      "claim": "身体部位带形容词修饰描写、作句子主语，或需要强调左右与归属时，可用主有形容词，不作机械二分。",
+      "cue": "身体部位带形容词修饰描写、作句子主语",
+      "examples": [
+        "Elle aime {a:ses} longs cheveux bouclés, et {a:ses} mains tremblent de froid.",
+        "Il s'est blessé {a:sa} jambe gauche, celle qui le faisait déjà souffrir."
+      ],
+      "drills": [
+        { "s": "Après vingt kilomètres de randonnée, Claire sent que ses jambes fatiguées ne la portent plus." },
+        { "s": "Au cours du match, Marc a ressenti une douleur aiguë à sa cheville gauche, celle qui l'avait déjà fait souffrir." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位带修饰语或作主语时的主有形容词边界", "status": "unchecked" }
+      ],
+      "from": ["F-36", "A-13", "O-20"]
+    },
+    {
+      "id": "pron-body-injury-article",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-body-def",
+      "claim": "意外受伤涉及多个同类部位中未特指的一个（指头、脚趾等）时常用不定冠词（如 se fracturer un orteil）。",
+      "cue": "意外受伤涉及多个同类部位中未特指的一个",
+      "examples": [
+        "En tombant à vélo, il s'est cassé {a:un} doigt, fracturé {a:un} orteil et foulé {a:la} cheville droite."
+      ],
+      "drills": [
+        { "s": "En trébuchant sur la marche, Pauline s'est fracturé un orteil du pied gauche." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体受伤表达中的不定冠词与定冠词选择", "status": "unchecked" }
+      ],
+      "from": ["F-37", "A-13"]
+    },
+    {
+      "id": "pron-body-self-vs-other",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-body-def",
+      "claim": "身体部位动作施于自己用自反代词 + 定冠词，施于他人用间接宾语（如 lui / leur）+ 定冠词。",
+      "cue": "若动作施于他人，则把自反代词换成间接宾语",
+      "examples": [
+        "Elle {c:se} sèche les mains, puis elle {c:lui} essuie le visage ; aux jumeaux, elle {c:leur} lave les mains."
+      ],
+      "drills": [
+        { "s": "Elle se lave les mains avant de manger." },
+        { "s": "Comme le bébé ne peut pas encore le faire seul, son père lui lave les mains avant le repas." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "身体部位动作施于自身与施于他人的代词对照", "status": "unchecked" }
+      ],
+      "from": ["O-19"]
+    },
+    {
+      "id": "pron-body-clitic-pp-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-body-def",
+      "claim": "身体部位直接宾语代词化前置（如 se les）时，se 为间宾，过去分词与前置直宾代词性数配合。",
+      "cue": "当身体部位直宾代词化前置成",
+      "examples": [
+        "Ses mains étaient tachées d'encre : elle {c:se les} est lav{a:ées} au savon."
+      ],
+      "drills": [
+        { "s": "Ses dents étaient encore tachées de mûres : Alice se les est brossées une seconde fois." },
+        { "s": "Ses mains étaient couvertes de terre : Julie se les est lavées dès son retour du jardin." }
+      ],
+      "cross": {
+        "topic": "pronominal-body-part-double-pron",
+        "owner": { "point": "pronominaux", "rule": "pron-body-def" },
+        "peers": [{ "point": "double-pronoms", "rule": "dp-reflexive-y-en" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "身体部位直宾代词化后的过去分词配合", "status": "unchecked" }
+      ],
+      "from": ["F-38", "A-14"]
+    },
+    {
+      "id": "pron-neutral-inchoative",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-neutral-vs-passive",
+      "claim": "中性起动义代动词表示事物自身的发生或状态变化（s'ouvrir、s'arrêter、s'éteindre、se casser 等），复合时态过去分词与主语配合。",
+      "cue": "中性起动义表示事物自身状态的发生或转变",
+      "examples": [
+        "Depuis hier soir, le temps {c:s'}améliore et l'eau {c:se} réchauffe vite.",
+        "Au milieu du concert, les lumières {c:se} sont éteint{a:es} d'un seul coup.",
+        "Sous l'effet du vent, la porte {c:s'}est ouvert{a:e} brusquement.",
+        "À cause du gel, la branche {c:s'}est cass{a:ée} pendant la nuit.",
+        "Au signal rouge, le train {c:s'}est arrêt{a:é} net devant le quai."
+      ],
+      "drills": [
+        { "s": "À cause d'une coupure de courant, toutes les lampes de l'avenue se sont éteintes d'un coup." },
+        { "s": "Sous une violente rafale, les deux fenêtres du grenier se sont ouvertes toutes seules pendant la nuit." },
+        { "s": "Dans « La branche s'est cassée sous le poids de la neige », la forme « s'est cassée » exprime un changement spontané sans agent humain." },
+        { "s": "En approchant du carrefour, le tramway s'est arrêté juste avant le passage piéton." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性起动义代动词与复合时态配合", "status": "unchecked" }
+      ],
+      "from": ["F-08", "O-22"]
+    },
+    {
+      "id": "pron-neutral-vs-passive-boundary",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-neutral-vs-passive",
+      "claim": "区分中性变化义（自然力或自发过程，无隐含人类施事）与被动义代动（隐含人类常规或操作施事），依据语境和施事线索判别。",
+      "cue": "判别时先看语境和施事线索",
+      "examples": [
+        "Sous l'effet du vent, la porte {c:s'}est ouvert{a:e} brusquement.",
+        "Cette porte {c:s'}ouvre uniquement avec un badge magnétique.",
+        "À cause du gel, la branche {c:s'}est cass{a:ée} pendant la nuit."
+      ],
+      "drills": [
+        { "s": "Dans « La branche s'est cassée sous le poids de la neige », la forme « s'est cassée » exprime un changement spontané sans agent humain." },
+        { "s": "Dans « Cette porte blindée s'ouvre uniquement avec un badge magnétique », la forme « s'ouvre » exprime un sens passif impliquant un utilisateur." }
+      ],
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "中性变化义代动词与被动义代动词的语义边界", "status": "unchecked" }
+      ],
+      "from": ["F-08", "A-04", "O-22"]
+    },
+    {
+      "id": "pron-passive-sense-usage",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-passive-sense",
+      "claim": "物作主语的代动被动常用于表示常规、用法或属性，也可用于叙述具体事件的发生过程。",
+      "cue": "也可用于叙述具体事件的发生过程",
+      "examples": [
+        "Ce vin blanc {c:se} boit très frais.",
+        "Ces billets {c:se} vendent vite en été.",
+        "Le contrat {c:s'}est sign{a:é} hier après-midi au ministère."
+      ],
+      "drills": [
+        { "s": "En Alsace, ce vin blanc sec se boit généralement bien frais à l'apéritif." },
+        { "s": "Le mois dernier, l'accord commercial s'est signé après trois jours de discussions." }
+      ],
+      "cross": {
+        "topic": "pronominal-passive-sense",
+        "owner": { "point": "passif-autres", "rule": "pa-pronominal-passive" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-passive-sense" }]
+      },
+      "refs": [
+        { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代动被动用于一般规律与具体事件", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "pron-passive-no-par-agent-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-passive-sense",
+      "claim": "代动被动不能用 par 引出人类施动者（不说 *Ce plat se mange froid par les Français），但 par 引出方式、渠道或计量不受此限。",
+      "cue": "引出人类施动者",
+      "examples": [
+        "Les inscriptions {c:se} font {p:par} courrier électronique et {c:se} règlent {p:par} carte ; ces timbres {c:se} vendent {p:par} carnets de douze."
+      ],
+      "wrong": [
+        "Ce plat se mange froid par les Français"
+      ],
+      "drills": [
+        { "s": "Chaque hiver, cette brioche traditionnelle est préparée par les boulangers du village." },
+        { "s": "Sur ce site de papeterie, les cahiers se commandent par courriel, se vendent par lots de dix et se règlent par carte bancaire." },
+        { "s": "En Bretagne, ces galettes de sarrasin se mangent traditionnellement par les familles le vendredi." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动被动排斥 par 施动者但允许方式渠道补语", "status": "unchecked" }
+      ],
+      "from": ["F-09"]
+    },
+    {
+      "id": "pron-passive-pp-agree",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-passive-sense",
+      "claim": "被动义代动词在复合时态中，过去分词与主语保持性数配合。",
+      "cue": "被动义代动词的过去分词与主语性数配合",
+      "examples": [
+        "Ces nouvelles éditions {c:se} sont vend{a:ues} en quelques heures."
+      ],
+      "drills": [
+        { "s": "Dès l'ouverture de la billetterie, ces places de concert se sont vendues en dix minutes." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "被动义代动词的过去分词与主语配合", "status": "unchecked" }
+      ],
+      "from": ["F-32"]
+    },
+    {
+      "id": "pron-sen-aller-imp-form",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-sen-aller-imp",
+      "claim": "s'en aller 肯定命令式写 Va-t'en !（不补 -s）/ Allons-nous-en ! / Allez-vous-en !，否定命令式回动词前写 Ne t'en va pas !。",
+      "cue": "va 和 en 之间隔着 t'，所以不补 -s",
+      "examples": [
+        "{v:Va}-{c:t'en} tout de suite, et {k:ne} {c:t'en} va {k:pas} sans ton manteau !",
+        "L'orage arrive : {v:allons}-{c:nous-en} vite, et vous aussi, {v:allez}-{c:vous-en} par la porte nord !"
+      ],
+      "drills": [
+        { "s": "La bibliothèque ferme dans cinq minutes : va-t'en avant que la grille ne se referme !" },
+        { "s": "La salle ferme dans deux minutes : allons-nous-en avant l'extinction des feux !" },
+        { "s": "Les spectateurs attendent derrière le rideau : allez-en-vous vite par les coulisses !" },
+        { "s": "La pluie redouble dehors : ne t'en va pas sans ton imperméable !" }
+      ],
+      "cross": {
+        "topic": "pronominal-sen-aller-imp",
+        "owner": { "point": "double-pronoms", "rule": "dp-imp-men-ten" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-sen-aller-imp" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "s'en aller 肯定与否定命令式", "status": "unchecked" }
+      ],
+      "from": ["F-20"]
+    },
+    {
+      "id": "pron-sen-aller-pc-order",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-sen-aller-imp",
+      "claim": "规范法语中 s'en aller 的复合时态把 s'en 放在助动词 être 前，过去分词与主语配合（Elle s'en est allée）。",
+      "cue": "复合时态须将 s'en 整组放在助动词 être 前面",
+      "examples": [
+        "Elle {c:s'en} est all{a:ée} avant la fin de la réunion."
+      ],
+      "drills": [
+        { "s": "Avant la fin de la conférence, mes deux cousines s'en sont allées sans faire de bruit." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'en aller 规范复合时态语序与配合", "status": "unchecked" }
+      ],
+      "from": ["F-20", "A-09"]
+    },
+    {
+      "id": "pron-sen-aller-colloq-order",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pron-sen-aller-imp",
+      "claim": "通俗口语中可见 s'est en allé(e) 的语序变体，属语体差别，读到能认，规范写作不用。",
+      "cue": "通俗口语中可见将 en 移到分词前的语序",
+      "examples": [
+        "À l'oral populaire : « Elle s'est en allée sans prévenir. »"
+      ],
+      "drills": [
+        { "s": "Dans un échange populaire à l'oral : « Elle s'est en allée dès qu'elle a appris la nouvelle. »" }
+      ],
+      "refs": [
+        { "source": "other", "title": "Dictionnaire Larousse — s'en aller", "topic": "s'est en allé 通俗语体语序说明", "status": "unchecked" }
+      ],
+      "from": ["A-09"]
+    },
+    {
+      "id": "pron-refl-plus-y-en-idioms",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-sen-aller-imp",
+      "claim": "动词前自反代词位于第一栏，排在 y / en 前（s'y、s'en），含 en / y 的常见习语（s'en prendre à、s'en sortir、s'y connaître）同序。",
+      "cue": "动词前自反代词位于第一栏，排在 y / en 前面",
+      "examples": [
+        "Ce climat est humide, mais nous {c:nous y} habituons peu à peu.",
+        "Pourquoi {c:t'en} prends-tu à ton frère ? Il {c:s'y} connaît pourtant, et nous {c:nous en} sortirons ensemble !"
+      ],
+      "drills": [
+        { "s": "Ce nouveau logiciel paraît complexe, mais nos stagiaires s'y adaptent très rapidement." },
+        { "s": "Demande conseil à Marc pour ce vieux moteur : il s'y connaît très bien en mécanique." },
+        { "s": "Ce retard vient d'une panne du réseau : pourquoi t'en prends-tu à la réceptionniste ?" },
+        { "s": "Malgré la difficulté du dossier, notre équipe en s'est sortie grâce à une bonne organisation." }
+      ],
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "自反代词与 y / en 的顺位及常见习语", "status": "unchecked" }
+      ],
+      "from": ["F-39", "O-33"]
+    },
+    {
+      "id": "pron-se-rappeler-vs-souvenir",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pron-prepositions-impersonal",
+      "claim": "规范用法推荐 se rappeler 直接接名词直宾；se souvenir 后接名词用 de，接完整从句直接用 que（不加 de）。",
+      "cue": "规范用法中推荐直接接名词作直接宾语",
+      "examples": [
+        "Je {c:me} rappelle cette soirée, et je {c:me} souviens {p:de} ce concert et {k:qu'}il pleuvait."
+      ],
+      "drills": [
+        { "s": "Je me rappelle très bien notre première randonnée dans les Pyrénées." },
+        { "s": "Dix ans plus tard, je me souviens encore de cette promenade au bord de la Loire." },
+        { "s": "Je me souviens que nous avions pris le dernier ferry ce soir-là." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se rappeler 与 se souvenir de / que 的句法分工", "status": "unchecked" }
+      ],
+      "from": ["F-40", "A-15", "O-32"]
+    },
+    {
+      "id": "pron-se-rappeler-de-variants",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pron-prepositions-impersonal",
+      "claim": "口语常见 se rappeler de + 名词，且实际用法可见 se rappeler de + 指人重读代词或 + 过去不定式，读到能认，不判错。",
+      "cue": "这些带 de 的写法读到能认、不判错",
+      "examples": [
+        "À l'oral on entend « je me rappelle de cette rue », et l'usage atteste « tu te rappelles de moi » ou « je me rappelle d'avoir lu ce texte »."
+      ],
+      "drills": [
+        { "s": "Dans une conversation courante : « Tu te rappelles de notre ancien professeur de géographie ? »" },
+        { "s": "Dans cet échange courant, « Tu te rappelles de moi ? » est attesté dans l'usage pour demander si l'interlocuteur se souvient de la personne qui parle." },
+        { "s": "Dans une lettre, « Je me rappelle d'avoir lu cet article l'an dernier » signifie que l'auteur garde le souvenir de cette lecture." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se rappeler de + 名词、重读代词与不定式的语体和可接受度", "status": "unchecked" }
+      ],
+      "from": ["F-40", "A-15"]
+    },
+    {
+      "id": "pron-prep-collocations-tonic",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-prepositions-impersonal",
+      "claim": "变义与高频介词代动词（se mettre à、s'attendre à、s'occuper de、se méfier de）接事物用 y / en，接人时通常用动词后 à / de + 重读代词（de + 人亦可见 en 回指），se 不与 lui / leur 同现。",
+      "cue": "第一栏自反代词 se 不能与第三栏 lui / leur 同现",
+      "examples": [
+        "Elle {c:se} met {p:à} travailler tôt et {c:s'}attend {p:à} une réponse ; elle {c:s'y} attend depuis lundi.",
+        "Pour ce projet, elle {c:s'}adresse {p:à} {c:lui}, mais elle {c:se} méfie {p:d'}{c:eux}.",
+        "Ce dossier est complexe, mais Paul {c:s'en} occupe sérieusement."
+      ],
+      "drills": [
+        { "s": "Paul et Léa gèrent ce dossier : pour obtenir une réponse rapide, la cliente s'adresse à eux dès l'ouverture." },
+        { "s": "Cette hausse des tarifs était prévisible : les usagers s'y attendaient depuis plusieurs mois." },
+        { "s": "Après la réunion, Claire s'est vite mise à rédiger le rapport." },
+        { "s": "Ce dossier administratif est urgent : Paul s'y occupe dès cet après-midi." },
+        { "s": "Ce vendeur multiplie les promesses vagues : nos voisins se lui méfient depuis leur dernière commande." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词介词搭配与人称重读代词及 se / lui 共现禁令", "status": "unchecked" }
+      ],
+      "from": ["O-09", "O-10", "O-11", "O-23"]
+    },
+    {
+      "id": "pron-sagir-impersonal-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-prepositions-impersonal",
+      "claim": "s'agir de 仅用于无人称主语 il（Il s'agit de…），不能以具体人或物作主语。",
+      "cue": "仅用于无人称结构 il s'agit de，不能以具体人或物作主语",
+      "examples": [
+        "Dans cet article, {c:il} {c:s'}agit {p:d'}une réforme attendue depuis dix ans."
+      ],
+      "wrong": [
+        "Ce livre s'agit d'une enquête historique."
+      ],
+      "drills": [
+        { "s": "Dans ce documentaire historique, l'histoire s'agit d'une expédition polaire méconnue." }
+      ],
+      "cross": {
+        "topic": "impersonal-sagir-subject-il",
+        "owner": { "point": "impersonnel", "rule": "imp-sagir-de" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-prepositions-impersonal" }]
+      },
+      "refs": [
+        { "source": "bescherelle", "title": "La grammaire pour tous", "topic": "无人称代动词 il s'agit de 的主语限制", "status": "unchecked" }
+      ],
+      "from": ["F-41", "A-18"]
+    },
+    {
+      "id": "pron-impersonal-se-passer",
+      "kind": "boundary",
+      "strength": "must",
+      "rule": "pron-prepositions-impersonal",
+      "claim": "无人称代动（il se passe、il s'est produit）的动词和过去分词保持第三人称阳性单数，不随后置复数名词变化。",
+      "cue": "动词和过去分词保持第三人称阳性单数",
+      "examples": [
+        "Sur cette place, {c:il} {c:se} passe des événements culturels chaque été.",
+        "Cette nuit, {c:il} {c:s'}est produ{v:it} plusieurs pannes sur la ligne nord."
+      ],
+      "drills": [
+        { "s": "Chaque été sur cette place, il se passent de nombreux concerts gratuits en plein air." },
+        { "s": "Depuis l'automne dernier, il s'est produit plusieurs pannes électriques dans ce tunnel." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "无人称代动词的单数不变规则", "status": "unchecked" }
+      ],
+      "from": ["O-21"]
+    },
+    {
+      "id": "pron-se-faire-fait-invar-err",
+      "kind": "error",
+      "strength": "must",
+      "rule": "pron-se-faire-invar",
+      "claim": "se faire + 不定式的复合时态里，过去分词 fait 保持阳性单数不变，不与主语配合（不说 *faite、*faites）。",
+      "cue": "保持阳性单数不变，不与主语配合",
+      "examples": [
+        "Elle s'est {v:fait} couper les cheveux hier.",
+        "Mes sœurs se sont {v:fait} opérer dans cette clinique."
+      ],
+      "wrong": [
+        "faite",
+        "faites"
+      ],
+      "drills": [
+        { "s": "Avant le mariage, mes deux cousines se sont fait coiffer dans un salon du quartier." },
+        { "s": "Hier après-midi, Clara s'est faite réparer son vélo près de la gare." }
+      ],
+      "cross": {
+        "topic": "se-faire-fait-invariable",
+        "owner": { "point": "causatif", "rule": "caus-fait-invar" },
+        "peers": [
+          { "point": "passif-autres", "rule": "pa-se-faire-invar" },
+          { "point": "pronominaux", "rule": "pron-se-faire-invar" }
+        ]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire + 不定式过去分词 fait 不变", "status": "unchecked" }
+      ],
+      "from": ["F-33", "A-16"]
+    },
+    {
+      "id": "pron-se-faire-double-pron-pos",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-se-faire-invar",
+      "claim": "se faire + 不定式另带直宾代词时，代词组整组前置在助动词 être 前且 fait 不变（Nadia se l'est fait expliquer）。",
+      "cue": "代词组按顺位整组前置在助动词 être 前",
+      "examples": [
+        "Cette démarche était complexe : Nadia {c:se l'}est {v:fait} expliquer par un conseiller."
+      ],
+      "drills": [
+        { "s": "Cette procédure administrative semblait obscure : Julie se l'est fait expliquer par un conseiller." }
+      ],
+      "cross": {
+        "topic": "pronominal-se-faire-double-pron",
+        "owner": { "point": "pronominaux", "rule": "pron-se-faire-invar" },
+        "peers": [{ "point": "double-pronoms", "rule": "dp-causatif-faire" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se faire + 不定式双代词整组前置", "status": "unchecked" }
+      ],
+      "from": ["A-16"]
+    },
+    {
+      "id": "pron-se-laisser-voir-patient-invar",
+      "kind": "condition",
+      "strength": "must",
+      "rule": "pron-se-faire-invar",
+      "claim": "se laisser / se voir + 不定式中主语为受事时，过去分词 laissé / vu 保持阳性单数不变。",
+      "cue": "主语为受事时 vu / laissé 不配合",
+      "examples": [
+        "La candidate {c:s'}est {v:vu} refuser le visa, tandis que sa sœur {c:s'}est {v:laissé} convaincre."
+      ],
+      "drills": [
+        { "s": "Après l'examen du dossier, cette candidate s'est vue refuser le financement demandé." },
+        { "s": "Après une heure de discussion, mes deux sœurs se sont laissé persuader par cet argument." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se laisser / se voir + 受事不定式过去分词不变", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "pron-se-laisser-agent-dual",
+      "kind": "boundary",
+      "strength": "preferred",
+      "rule": "pron-se-faire-invar",
+      "claim": "se laisser + 不定式中主语为施事时，1990 年正字法推荐 laissé 不变，传统按主语配合亦接受。",
+      "cue": "1990 年正字法推荐 laissé 不变",
+      "examples": [
+        "En glissant sur la marche, Léa {c:s'}est {v:laissé} tomber (traditionnellement : {v:laissée} tomber)."
+      ],
+      "drills": [
+        { "s": "En glissant sur la marche mouillée, Léa s'est laissé tomber en arrière." }
+      ],
+      "refs": [
+        { "source": "academie", "title": "Rectifications de l'orthographe (1990)", "topic": "se laisser + 施事不定式过去分词 1990 正字法推荐不变", "status": "unchecked" }
+      ],
+      "from": ["F-34"]
+    },
+    {
+      "id": "pron-causatif-drop-keep-se",
+      "kind": "register",
+      "strength": "preferred",
+      "rule": "pron-se-faire-invar",
+      "claim": "faire 后接常见代动不定式（如 asseoir 等）常省去 se、更自然（保留不判错），本质代动保留 se；laisser 后通常保留 se。",
+      "cue": "常省去 se、更自然",
+      "examples": [
+        "L'hôtesse a {v:fait asseoir} les invités, et le vent a {v:fait s'envoler} les feuilles.",
+        "Laisse les enfants {c:se} {v:reposer} un moment avant de repartir."
+      ],
+      "drills": [
+        { "s": "Pour ramener le calme, le proviseur a fait asseoir les élèves puis a laissé les petits se reposer." },
+        { "s": "La chaleur étouffante de la salle a fait s'évanouir deux spectatrices au fond de l'allée." },
+        { "s": "Après cette longue marche en montagne, laisse les enfants se reposer un moment avant le dîner." }
+      ],
+      "cross": {
+        "topic": "causative-pronominal-drop-se",
+        "owner": { "point": "causatif", "rule": "caus-pronominal-drop-se" },
+        "peers": [{ "point": "pronominaux", "rule": "pron-se-faire-invar" }]
+      },
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "faire 与 laisser 后代词式不定式的 se 省略与保留", "status": "unchecked" }
+      ],
+      "from": ["F-43", "A-17"]
+    },
+    {
+      "id": "pron-se-rire-invar",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pron-pp-rare-exceptions",
+      "claim": "书面固有代动词 se rire de 的过去分词保持不变（Elle s'est ri de ces menaces），读到能认。",
+      "cue": "的过去分词不配合，保持阳性单数",
+      "examples": [
+        "Elle s'est r{v:i} de ces menaces."
+      ],
+      "drills": [
+        { "s": "Dans ce récit classique, face aux critiques acerbes, la romancière s'est ri des rumeurs." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "se rire de 过去分词不变例外", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "pron-sarroger-cod-rule",
+      "kind": "exception",
+      "strength": "recognize",
+      "rule": "pron-pp-rare-exceptions",
+      "claim": "书面固有代动词 s'arroger 按直接宾语位置判断配合：直宾在后不变，直宾前置则与之配合，读到能认。",
+      "cue": "按普通直宾位置判断是否配合",
+      "examples": [
+        "Les droits qu'ils se sont arrog{a:és} ont été contestés.",
+        "Sans mandat, ces responsables se sont arrog{v:é} des pouvoirs excessifs."
+      ],
+      "drills": [
+        { "s": "Dans un arrêt juridique : « Les prérogatives qu'elles se sont arrogées dépassent le cadre légal. »" },
+        { "s": "Dans cet éditorial, ces dirigeants se sont arrogé le monopole des décisions sans vote." }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "s'arroger 按直接宾语位置配合", "status": "unchecked" }
+      ],
+      "from": ["F-31"]
+    },
+    {
+      "id": "pron-se-faire-adj-recognize",
+      "kind": "register",
+      "strength": "recognize",
+      "rule": "pron-se-faire-adj-detail",
+      "claim": "偏书面或文学语体中 se faire + 形容词表示「逐渐变得……」，形容词随主语性数配合，读到能认。",
+      "cue": "表示事物或人「逐渐变得……」",
+      "examples": [
+        "Avec les années, le jardinier {c:se} fait vie{a:ux} et les hivers {c:se} font longs.",
+        "En octobre, la nuit {c:se} fait fraîch{a:e} dès dix-huit heures.",
+        "Depuis son déménagement, ses visites {c:se} font plus rar{a:es}."
+      ],
+      "drills": [
+        { "s": "Dans ce roman d'automne, à la tombée du jour, la brise se fait soudain fraîche." },
+        { "s": "Dans un récit littéraire, depuis la fermeture de la ligne, les trains se font rares en soirée." },
+        { "s": "Dans cette chronique d'hiver : « Au fil des semaines, l'attente se fait plus longue dans le village. »" }
+      ],
+      "refs": [
+        { "source": "grevisse", "title": "Le Bon Usage", "topic": "系动词用法 se faire + 形容词表语", "status": "unchecked" }
+      ],
+      "from": ["O-31"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "topic": "accord-pp#pp-pronominal-cod-coi 并入既有 topic pronominal-pp-agreement",
+      "positions": {
+        "fable": "将 accord-pp#pp-pronominal-cod-coi（条目 pp-pronominal-cod-coi-direct-se）并入既有 pronominal-pp-agreement，owner 保持 pronominaux#pron-pp-cod-agree，并同步 passe-compose.json 签名。",
+        "astra": "同意，三方端点与 related / prereq 均已互通。",
+        "opus": "同意。"
+      },
+      "ruling": "三方一致：accord-pp#pp-pronominal-cod-coi 以 peer 并入 pronominal-pp-agreement，并同步 passe-compose.json 签名。",
+      "reason": "避免为同一代动词直/间宾配合规则拆分重复 topic，并满足 C9 全局签名一致。",
+      "items": ["pron-pp-direct-se"],
+      "candidates": ["F-22", "O-34"]
+    },
+    {
+      "id": "D2",
+      "topic": "pron-se-faire-invar 升至 advanced 并拆分两条 cross 条目",
+      "positions": {
+        "fable": "pron-se-faire-invar 升至 advanced，以 peer 加入 se-faire-fait-invariable，同时与 pronominal-se-faire-double-pron 拆成两个 item。",
+        "astra": "同意，保留行内 *faite / *faites 错形并同步 causatif 与 passif-autres 签名。",
+        "opus": "同意，消除 detail 层承载 must error 的契约冲突。"
+      },
+      "ruling": "三方一致：pron-se-faire-invar 升 advanced，分别以两条 item 承接 se-faire-fait-invariable（三端同步）与 pronominal-se-faire-double-pron。",
+      "reason": "既解决 detail 层包含行内错形导致的 must 冲突，又保持 fait 不变与双代词前置两条考点各自独立清晰。",
+      "items": ["pron-se-faire-fait-invar-err", "pron-se-faire-double-pron-pos"],
+      "candidates": ["F-33", "A-16"]
+    },
+    {
+      "id": "D3",
+      "topic": "身体部位定冠词新建 topic 与 articles-nuances 互链",
+      "positions": {
+        "fable": "新建 pronominal-body-part-article，owner 为 pronominaux#pron-body-def，peer 为 articles-nuances#art-body-and-price（条目 art-body-pronominal-def）。",
+        "astra": "同意，并保留 articles-nuances 的 art-body-definite 原有 mal-a-body-part 互链不动。",
+        "opus": "同意，poss-dem 一侧待 5c 合并后在「待补 cross」补接。"
+      },
+      "ruling": "三方一致：新建 pronominal-body-part-article 挂在 art-body-pronominal-def，保留 art-body-definite 原 cross。",
+      "reason": "不破坏 determiner 批既有 mal-a-body-part 签名，同时打通第 4 批留给第 5 批的身体部位互链。",
+      "items": ["pron-body-definite-err"],
+      "candidates": ["F-35", "A-13"]
+    },
+    {
+      "id": "D4",
+      "topic": "固有代动词配合新建 topic 与 accord-pp 互链",
+      "positions": {
+        "fable": "新建 pronominal-pp-essential，owner 为 pronominaux#pron-pp-essential，peer 为 accord-pp#pp-pronominal-essential（条目 pp-pronominal-essential-inherent）。",
+        "astra": "同意。",
+        "opus": "同意。"
+      },
+      "ruling": "三方一致：新建 pronominal-pp-essential 互链 pronominaux#pron-pp-essential 与 accord-pp#pp-pronominal-essential。",
+      "reason": "按第 4 批遗留要求落地固有代动词配合跨点回指。",
+      "items": ["pron-pp-inherent-agree"],
+      "candidates": ["F-28", "A-12"]
+    },
+    {
+      "id": "D5",
+      "topic": "se rappeler 的语体分级与带 de 用法的处理",
+      "positions": {
+        "fable": "初稿区分 se souvenir de 与 se rappeler 的语体差异。",
+        "astra": "细化 se rappeler 接名词、指人重读代词（de moi / de lui）及不定式时的不同接受度，核不准标 unchecked。",
+        "opus": "明确 se rappeler + 名词直宾定 preferred，de + 名词及常见带 de 用法均定 recognize，不得作干扰项判错。"
+      },
+      "ruling": "采纳 Opus 与 Astra：se rappeler + 名词直宾定 preferred，de + 名词 / 指人代词 / 不定式归 recognize 且不当错项，出处标 unchecked。",
+      "reason": "避免把当代法语广泛使用的 se rappeler de 机械判错，同时明确规范书面推荐写法。",
+      "items": ["pron-se-rappeler-vs-souvenir", "pron-se-rappeler-de-variants"],
+      "candidates": ["F-40", "A-15", "O-32"]
+    },
+    {
+      "id": "D6",
+      "topic": "中性起动义与代动被动义辨义的强度与宿主规则",
+      "positions": {
+        "fable": "初稿列入中性起动义与被动义边界。",
+        "astra": "主张将其定为 must，强调区分自然变化与隐含外部施事。",
+        "opus": "建议单设非 detail 规则并配强制做出语义辨别的题目。"
+      },
+      "ruling": "采纳 Astra 与 Opus：新增 advanced 规则 pron-neutral-vs-passive，强度定 must，并配语义辨析题。",
+      "reason": "物作主语时极易混淆自然变化与代动被动，独立成条并设辨义题能真正落到教学掌握。",
+      "items": ["pron-neutral-inchoative", "pron-neutral-vs-passive-boundary"],
+      "candidates": ["F-08", "A-04", "O-22"]
+    },
+    {
+      "id": "D8",
+      "topic": "代动被动用于具体事件及 par 的界限",
+      "positions": {
+        "fable": "修改旧讲义「只表一般习惯 / 不能带 par」的过窄措辞，写明常用于规矩、也可述具体事件，仅排斥 par + 人类施动者。",
+        "astra": "同意，并补充 par 引出方式、渠道或计量（par courrier / par carte）合法。",
+        "opus": "同意。"
+      },
+      "ruling": "三方一致：讲义改「常用于」并允许具体事件过程，仅 par + 施事判错，方式渠道不判错。",
+      "reason": "消除把合法句子（Le contrat s'est signé hier、se règle par carte）误判为错的过度简化。",
+      "items": ["pron-passive-sense-usage", "pron-passive-no-par-agent-err"],
+      "candidates": ["F-09"]
+    },
+    {
+      "id": "D9",
+      "topic": "s'agir de 主语限制与 impersonnel 互链",
+      "positions": {
+        "fable": "在 pronominaux 设 s'agir 边界条目并回指 impersonnel#imp-sagir-de（owner，条目 sagir-subject-il）。",
+        "astra": "同意。",
+        "opus": "同意。"
+      },
+      "ruling": "三方一致：新建 topic impersonal-sagir-subject-il，由 impersonnel#imp-sagir-de 作 owner、pronominaux#pron-prepositions-impersonal 作 peer。",
+      "reason": "学习者常把 s'agir de 当普通代动词配事物主语，跨点互链可双向强化无人称限制。",
+      "items": ["pron-sagir-impersonal-err"],
+      "candidates": ["F-41", "A-18"]
+    },
+    {
+      "id": "D11",
+      "topic": "pronominaux 加入既有 on-agreement 签名",
+      "positions": {
+        "fable": "初稿担心加入 on-agreement 须改 passe-compose.related。",
+        "astra": "核查 passe-compose 与 present 的 related 均已包含 pronominaux，pronominaux 可直接以 peer 加入 on-agreement。",
+        "opus": "同意 pronominaux 加入，同时 passif-autres 不加入以免破坏 8d 尾锁。"
+      },
+      "ruling": "改判采纳 Astra 与 Opus：pronominaux#pron-pc-etre-neg 以 peer 加入 on-agreement，同步 passe-compose.json 与 present.json 签名。",
+      "reason": "三点 related / prereq 均已互通，无需改动 passe-compose 或 present 的 related 列表。",
+      "items": ["pron-on-nous-pp-agree"],
+      "candidates": ["F-42", "O-26"]
+    },
+    {
+      "id": "D13",
+      "topic": "已合并时态与从句点的代动条目本批是否逐点补链",
+      "positions": {
+        "fable": "cross-pending 未要求且需给多个已合并点尾增 related，本批不接，记入「后续互链备忘」。",
+        "astra": "主张按构式逐点回指全部已合并点。",
+        "opus": "赞同 Fable，本批控制跨点改动面，进备忘后续统一处理。"
+      },
+      "ruling": "采纳 Fable 与 Opus：cond-passe、futur-anterieur、interrogation、gerondif、subjonctif 等代动条目本批不接，写入 PR 备忘。",
+      "reason": "对端尚未指向本批、不违反 C9，控制跨点修改面可降低与并行分支冲突风险。",
+      "items": ["pron-person-match", "pron-inversion-question", "pron-gerund-participle-person"],
+      "candidates": ["F-14", "F-17", "O-24"]
+    },
+    {
+      "id": "D14",
+      "topic": "s'en aller 复合语序定性与规则层级",
+      "positions": {
+        "fable": "将 s'est en allé 视为俗误。",
+        "astra": "据 Larousse 视 s'est en allé 为通俗语体差别而非硬错，规范语序 s'en est allé(e) 定 must。",
+        "opus": "主张将 pron-sen-aller-imp 升至 advanced 以承接 must 的 Va-t'en 与 s'en est allé(e)。"
+      },
+      "ruling": "综合定案：pron-sen-aller-imp 升 advanced，Va-t'en 与 s'en est allé(e) 定 must；s'est en allé 归通俗语体 recognize，不作干扰项、行内错形或正误卡。",
+      "reason": "既保证规范语序与命令式在默认层充分训练，又避免把词典记录的通俗语体变体当语法硬错判罚。",
+      "items": ["pron-sen-aller-imp-form", "pron-sen-aller-pc-order", "pron-sen-aller-colloq-order"],
+      "candidates": ["F-20", "A-09"]
+    },
+    {
+      "id": "D15",
+      "topic": "faire / laisser 后代动不定式省留 se 的口径与可选互链",
+      "positions": {
+        "fable": "初稿对 faire 后省 se 与 laisser 后保留 se 偏绝对。",
+        "astra": "对齐 causatif 的 drop-se-preferred 与 essential-pronominal-se，faire 后「常省」不判错，本质代动保留 se。",
+        "opus": "同意，并与 causatif#caus-pronominal-drop-se 建立跨点互链。"
+      },
+      "ruling": "采纳 Astra 与 Opus：faire 后常见代动不定式常省 se 定 preferred（保留不判错），本质代动保留 se，laisser 后常保留 se，并互链 causatif#caus-pronominal-drop-se。",
+      "reason": "与已合并的 causatif 口径完全一致，消除跨点表述矛盾。",
+      "items": ["pron-causatif-drop-keep-se"],
+      "candidates": ["F-43", "A-17"]
+    }
+  ]
+}

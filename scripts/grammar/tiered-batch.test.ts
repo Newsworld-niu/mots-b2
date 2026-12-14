@@ -4195,7 +4195,7 @@ test("syntax-1 tables vs conj.json & Lexique383: passif-autres both tables cell 
   assert.ok(qr);
   assert.equal(qr.rows.length, 5);
   assert.equal(stripMarks(qr.rows[0][3]), `On ${avoir.f.pres[2]} ${conjByInf("voler").pp} ma voiture.`);
-  assert.equal(qr.rows[1][2], "不能带 par");
+  assert.equal(qr.rows[1][2], "不能带 par + 施事");
   assert.equal(stripMarks(qr.rows[1][3]), `Ce vin se ${conjByInf("boire").f.pres[2]} frais.`);
   assert.equal(stripMarks(qr.rows[2][3]), `Elle s'${etre.f.pres[2]} ${conjByInf("faire").pp} couper les cheveux.`);
   assert.equal(stripMarks(qr.rows[3][3]), `Il s'${etre.f.pres[2]} ${conjByInf("laisser").pp} convaincre.`);
@@ -6735,4 +6735,77 @@ test("preposition-8d coverage batch (adverbes, mots-confondus): locked pitfalls,
   assert.doesNotMatch(mcSurface, /aimer bien\s*<\s*aimer beaucoup\s*<\s*aimer/);
   assert.doesNotMatch(mcSurface, /固定用\s*très|固定加\s*très/);
   assert.match(mcQr.rows.find((row) => row[0].includes("参观"))?.[3] ?? "", /法国当代日常/);
+});
+
+test("5d coverage batch (pronominaux, passif-autres): locked pitfalls, <=8 examples, no absolutes, contiguous groups, quickref", () => {
+  const FORBIDDEN_ABS = /(一律|永远|永不|所有|只有|唯一|全部|绝不|总是)/;
+  const newDrills5d = JSON.parse(
+    readFileSync(resolve(ROOT, "data/grammar/new-drills/coverage-pronominaux-passif-5d.json"), "utf8"),
+  ).drills as Record<string, { y?: string; x?: [string, string][] }[]>;
+
+  assert.deepEqual(
+    pointOf("pronominaux").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]),
+    [
+      ["Je dois se lever tôt demain.", "Je dois {c:me} lever tôt demain.", "pron-infinitive-match"],
+      ["Nous allons se reposer ce week-end.", "Nous allons {c:nous} reposer ce week-end.", "pron-infinitive-match"],
+      ["Paul et Marc s'ont perdus dans la ville.", "Paul et Marc {c:se} {v:sont} perdus dans la ville.", "pron-pc-etre-neg"],
+      ["Elles se sont téléphonées hier soir.", "Elles se sont téléphon{v:é} hier soir.", "pron-pp-coi-no-agree"],
+      ["Elle s'est lavée les mains.", "Elle s'est lav{v:é} les mains.", "pron-pp-post-cod"],
+      ["Elle s'est rendue compte de son erreur.", "Elle s'est rend{v:u} compte de son erreur.", "pron-pp-essential"],
+      ["Je me lave mes mains avant de manger.", "Je me lave {a:les} mains avant de manger.", "pron-body-def"],
+      ["Je souviens de ce film.", "Je {c:me} souviens de ce film.", "pron-forms-meanings"],
+      ["Chaque soir, je me dors vers vingt-deux heures.", "Chaque soir, je {v:dors} vers vingt-deux heures.", "pron-meaning-types"],
+      ["Pour poser une question, l'élève se lève la main.", "Pour poser une question, l'élève {v:lève} la main.", "pron-meaning-types"],
+      ["Ce livre s'agit d'une enquête historique.", "Dans ce livre, {c:il} s'agit d'une enquête historique.", "pron-prepositions-impersonal"],
+    ],
+  );
+
+  assert.deepEqual(
+    pointOf("passif-autres").pitfalls!.map(({ wrong, right, tag }) => [wrong, right, tag]),
+    [
+      ["En France, on mangent beaucoup de pain.", "En France, {c:on} {v:mange} beaucoup de pain.", "pa-on-active"],
+      ["Ce roman se lit par tous les lycéens.", "Ce roman est lu {p:par} tous les lycéens. / Tous les lycéens lisent ce roman.", "pa-pronominal-passive"],
+      ["Elle s'est faite opérer la semaine dernière.", "Elle {c:s'}est {v:fait} opérer la semaine dernière.", "pa-se-faire-invar"],
+      ["Ce vin doit boire frais.", "Ce vin doit {c:se} boire frais.", "pa-pronominal-modal"],
+      ["La conductrice s'est vue retirer son permis.", "La conductrice {c:s'}est {v:vu} retirer son permis.", "pa-se-voir"],
+      ["Il s'est fait volé son téléphone dans le métro.", "Il {c:s'}est {v:fait} voler son téléphone dans le métro.", "pa-se-faire-laisser"],
+      ["En hiver, la route est couverte par neige.", "En hiver, la route est couverte {p:de} neige.", "pa-agent-de"],
+    ],
+  );
+
+  for (const id of ["pronominaux", "passif-autres"] as const) {
+    const p = pointOf(id);
+    for (const tier of GRAMMAR_TIERS) {
+      const tierRules = p.rules.filter((r) => r.tier === tier);
+      assert.ok(tierRules.length > 0, `${id}: tier ${tier} empty`);
+      const seen = new Set<string>();
+      let prev: string | undefined;
+      for (const r of tierRules) {
+        if (r.group !== prev && r.group && seen.has(r.group)) {
+          assert.fail(`${id}: non-contiguous group ${r.group} in tier ${tier}`);
+        }
+        if (r.group) seen.add(r.group);
+        prev = r.group;
+      }
+    }
+    const qrs = (p.tables ?? []).filter((t) => t.role === "quickref");
+    assert.equal(qrs.length, 1, `${id}: expected 1 quickref`);
+    assert.ok(qrs[0].rows.length <= 10, `${id}: quickref rows > 10`);
+    assert.ok(qrs[0].headers.length <= 4, `${id}: quickref cols > 4`);
+
+    for (const r of p.rules) {
+      assert.ok(r.ex.length >= 2 && r.ex.length <= 8, `${id}/${r.id}: ex count ${r.ex.length} out of [2, 8]`);
+      assert.doesNotMatch(r.text, FORBIDDEN_ABS, `${id}/${r.id}: forbidden absolute in text`);
+      assert.doesNotMatch(r.text, /[①②③④⑤⑥⑦⑧⑨⑩]|\*\*/, `${id}/${r.id}: circled digits or ** in text`);
+    }
+    for (const pf of p.pitfalls ?? []) {
+      assert.doesNotMatch(pf.why, FORBIDDEN_ABS, `${id}: forbidden absolute in pitfall why`);
+    }
+    for (const raw of newDrills5d[id] ?? []) {
+      if (raw.y) assert.doesNotMatch(raw.y, FORBIDDEN_ABS, `${id}: forbidden absolute in new drill y`);
+      for (const [, why] of raw.x ?? []) {
+        assert.doesNotMatch(why, FORBIDDEN_ABS, `${id}: forbidden absolute in new drill distractor why`);
+      }
+    }
+  }
 });

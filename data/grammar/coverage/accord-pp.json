@@ -615,7 +615,15 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代词式动词：判清 se 是直宾还是间宾", "status": "unchecked" }
       ],
-      "from": ["F-24"]
+      "from": ["F-24"],
+      "cross": {
+        "topic": "pronominal-pp-agreement",
+        "owner": { "point": "pronominaux", "rule": "pron-pp-cod-agree" },
+        "peers": [
+          { "point": "accord-pp", "rule": "pp-pronominal-cod-coi" },
+          { "point": "passe-compose", "rule": "pron-pp-agree" }
+        ]
+      }
     },
     {
       "id": "pp-pronominal-cod-coi-post-object",
@@ -926,7 +934,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "固有代动词与变义代动词与主语配合", "status": "unchecked" }
       ],
-      "from": ["F-38"]
+      "from": ["F-38"],
+      "cross": {
+        "topic": "pronominal-pp-essential",
+        "owner": { "point": "pronominaux", "rule": "pron-pp-essential" },
+        "peers": [{ "point": "accord-pp", "rule": "pp-pronominal-essential" }]
+      }
     },
     {
       "id": "pp-pronominal-essential-souvenir-err",
@@ -1173,7 +1186,12 @@
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" },
         { "source": "academie", "title": "Rectifications de l'orthographe (1990)", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" }
       ],
-      "from": ["F-49", "A-02"]
+      "from": ["F-49", "A-02"],
+      "cross": {
+        "topic": "se-laisser-inf-dual",
+        "owner": { "point": "accord-pp", "rule": "pp-laisse-perception" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-se-voir-agree" }]
+      }
     },
     {
       "id": "pp-laisse-perception-agent",
@@ -1211,7 +1229,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "laissé 与感官动词 + 不定式（含 se voir）", "status": "unchecked" }
       ],
-      "from": ["F-51"]
+      "from": ["F-51"],
+      "cross": {
+        "topic": "se-voir-inf-invariable",
+        "owner": { "point": "accord-pp", "rule": "pp-laisse-perception" },
+        "peers": [{ "point": "passif-autres", "rule": "pa-se-voir" }]
+      }
     },
     {
       "id": "pp-elliptic-prep-before",

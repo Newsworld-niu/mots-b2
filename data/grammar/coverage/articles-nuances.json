@@ -1163,7 +1163,12 @@
         { "source": "grevisse", "title": "Le Bon Usage", "topic": "代动词与身体部位定冠词", "status": "unchecked" },
         { "source": "riegel", "title": "Grammaire méthodique du français", "topic": "代动词与身体部位定冠词", "status": "unchecked" }
       ],
-      "from": ["F-47"]
+      "from": ["F-47"],
+      "cross": {
+        "topic": "pronominal-body-part-article",
+        "owner": { "point": "pronominaux", "rule": "pron-body-def" },
+        "peers": [{ "point": "articles-nuances", "rule": "art-body-and-price" }]
+      }
     },
     {
       "id": "art-price-unit-def",

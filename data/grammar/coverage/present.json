@@ -456,6 +456,10 @@
           {
             "point": "present",
             "rule": "on-singular"
+          },
+          {
+            "point": "pronominaux",
+            "rule": "pron-pc-etre-neg"
           }
         ]
       }
